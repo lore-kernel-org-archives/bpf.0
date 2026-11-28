@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910311;
-	b=uw7qW6J3Ejdp9OrZ6EZhe/mzArMhpntKP0ukhRZx3GDn09Gc3UXbNEjTkT704/sp/474
-	 POj95pRebJZ1b5SQuxXrhKe7ElO7WCD0ZMrxnLQNZpATgr2pPDqdAELYoq2i3C9hOJ74L
-	 QYIGBQ5rD2DSa8USWb5jQPgda2q0YYVy521rOCvM3eaRRUPtUIVyhHGo4r/3HiT40uYpC
-	 ECTty8KLZ1cterB1yiaNR0hvphgyUeCSFHOVfMNpEo8a/qGksf2zUaNlmGFBt9435qJwY
-	 QuiWKYFOVFIkapUC0clxjCGaOuZ82GjuBmaxv3KODfMH809i6YQfW0BCXfhGmHPcfjQ==
+	t=1795910327;
+	b=I2jrU6vkbYdzu9u87BmvzuPC8lPsO65lztSC4TiARXq1zMZq/1iETs7F+HW4zNek1JZW
+	 OS766anbpO4j9oNoAxr4zzjH24WwKJokFIc9z/ZlMR8bgjjfw71HswA16g3rxsiZy4g6R
+	 LRl5cjFShKm8ZmUCRv9FirsBUDCucQ9x03uKSzfMNdLINMgD/cZHnKee31mo/DImvCQCY
+	 ykCJzjTIs2IF1uapM5aQ1o6kroqgV0cysUiwgBwLPmbyWcJvTWWMS1+1H5HSLHtUsYq7w
+	 0rcaiQ/cJvZvZDJQhrl8/3Ew75zPxhPaML3tMGGou8XDA/xLWEkqUgMPCjBMs1E8J5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910327;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=M0Jcf1onBvCVtufFcrdOL5QCVPkyz3xxS4zQsg/IEp0=;
-	b=tqGxV3JSDK2NG4k+iU2scggUdQLqdng6M2TgyOBogVdHzJNPZwMYGmbcGCdHaFJ7D2q+
-	 CiIR0ANyG4URDDAx81Lgt0omX18etie64O6d0joWqP3irIfCpNMvUPue55z8RRDTClAr3
-	 TSNACwDXhNvTbXzWyKdcNFjr0YkIjutq7BsaxHhyEhPcg75H4569JE7L9kL2VtJvgokQz
-	 xQftBlS6YrGQSr/dA8XpMu66um5ldjpUyxan0tkSXmQEHthsoU7j82+yKIhJlt3zkuV/i
-	 mr+LJeXNcaS9OHhq+oJer2ip5FUAsOiVYq5+/nJzNVE6ADlldghkDPQwdm0hlMHwO0w==
+	bh=LRHW7KrdJm+gSovgiGxVgPV1JxEhlGgGanpdp7fC2h8=;
+	b=rph9Qe/adHtiwkeVQtdl/Gis3cTA9GDJsauEZtH8/1r79FsAnqqTyED9ogFZxJS6y6PJ
+	 KjECVr+TRDXKOUIV1lyz05ErMarUWBmjjYmbo+/9sKz75l15o6A0QtuPQsUIZRUH+WzIc
+	 9BhSZvW/zm6uIFTllC7LipCITpmiqO1PSVVd0GvRJTAFqH9rLJ/pBO/UTklvdQvwVrSnT
+	 RsgWGZysKEqmY4y+lj1TogciUNkeM/TFdhmzoddPkK23gCpoUvFaSLm0YOTDazBUk9+Gf
+	 2rfjm4JR+IGa9bUp1nxJxanekVrNvLerBIaL/qUapu1fdAZVSpmdjfurOdueLprb2xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S0j3UMuU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWoWwRH6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B1459606A323;
-	Sat, 28 Nov 2026 23:58:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2A07C606A325;
+	Sat, 28 Nov 2026 23:58:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S0j3UMuU
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8FB3A1F00932;
-	Sat, 28 Nov 2026 23:58:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWoWwRH6
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 11F3F1F00919;
+	Sat, 28 Nov 2026 23:58:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910311;
-	bh=M0Jcf1onBvCVtufFcrdOL5QCVPkyz3xxS4zQsg/IEp0=;
+	s=k20260515; t=1795910326;
+	bh=LRHW7KrdJm+gSovgiGxVgPV1JxEhlGgGanpdp7fC2h8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S0j3UMuU+eAdG1hw/+Sg46kKXVQ8aA6v/7Pua5xOMaG9vXHAYEruiYsaR5+QxxIpx
-	 1bCy+FhQGRE+ZnsLpk1hIoutvAhJAQetE6EH90WAqcp+KrtPdfEgbvCwrisx7JhNfV
-	 XZbEWrHrsHpI7+7LmZmLzuS9dGCbRte35NBRhChPplYn9m1aAgiRlBetcJjmCvBIyv
-	 Bm7r6lu9yMyHAAWBTKqPr+Ox8yRECk4esgkBitWRsgY0ptb+6rPx9dd48MtKqXuhrW
-	 HTX20NhdIarkBVIp0HwYEz9DR7i41Qm7L9lotury/f6p3lDle7fkIE2/nvjTyFUPjQ
-	 ji30yMQXLs5Hw==
+	b=mWoWwRH6YQYjuiKy5R0+pv70rAljmLwPQy28XtHP7o4rSBnj8Qzjt1uZ8394WYly3
+	 15kpegVxvaGpbD/F448KNTO1V40TwrjzOawxPfYPisZptN+damIIVzf2oMY/ZWtUK3
+	 Zkgfkt/YhaKal8cxtuiCdTJabvMyb19dDuOx/YvqXjMzQVx/XVQG/5/IxfSe8MoLyQ
+	 x+3xaczTJprH3lPrCUscdRchf6T4LrKzDZI9prUd+ElJTvC2MomZVonGbQEy/0rdpm
+	 VLCpzCoe2SPXfypgVxWVXPRcTS/8LQNwTgE4jlP3IQTlaaSmJ8TF1lC/jtlPP0BeHH
+	 W8UxVIutpgz+w==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -82,9 +82,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v8 03/29] arch: Wire up userns_set_idmap() system call
-Date: Sun, 29 Nov 2026 01:57:42 +0200
-Message-ID: <20261128235808.2369970-4-jarkko@kernel.org>
+Subject: [RFC PATCH v8 07/29] security: Pass flags to security_move_mount()
+Date: Sun, 29 Nov 2026 01:57:46 +0200
+Message-ID: <20261128235808.2369970-8-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128235808.2369970-1-jarkko@kernel.org>
 References: <20261128235808.2369970-1-jarkko@kernel.org>
@@ -99,328 +99,161 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Expose userns_set_idmap() (473, 583 on Alpha) across all architecture
-system call tables, asm-generic unistd.h, and the mirrored copies under
-tools/.
+Pass the MOVE_MOUNT_* flags from move_mount() to security_move_mount()
+and the move_mount LSM hook so security modules can distinguish mount
+operations that carry behavioral flags such as cloning versus moving.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- arch/alpha/kernel/syscalls/syscall.tbl              | 1 +
- arch/arm/tools/syscall.tbl                          | 1 +
- arch/arm64/tools/syscall_32.tbl                     | 1 +
- arch/m68k/kernel/syscalls/syscall.tbl               | 1 +
- arch/microblaze/kernel/syscalls/syscall.tbl         | 1 +
- arch/mips/kernel/syscalls/syscall_n32.tbl           | 1 +
- arch/mips/kernel/syscalls/syscall_n64.tbl           | 1 +
- arch/mips/kernel/syscalls/syscall_o32.tbl           | 1 +
- arch/parisc/kernel/syscalls/syscall.tbl             | 1 +
- arch/powerpc/kernel/syscalls/syscall.tbl            | 1 +
- arch/s390/kernel/syscalls/syscall.tbl               | 1 +
- arch/sh/kernel/syscalls/syscall.tbl                 | 1 +
- arch/sparc/kernel/syscalls/syscall.tbl              | 1 +
- arch/x86/entry/syscalls/syscall_32.tbl              | 1 +
- arch/x86/entry/syscalls/syscall_64.tbl              | 1 +
- arch/xtensa/kernel/syscalls/syscall.tbl             | 1 +
- include/uapi/asm-generic/unistd.h                   | 6 +++++-
- scripts/syscall.tbl                                 | 1 +
- tools/include/uapi/asm-generic/unistd.h             | 6 +++++-
- tools/perf/arch/arm/entry/syscalls/syscall.tbl      | 1 +
- tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl | 1 +
- tools/perf/arch/powerpc/entry/syscalls/syscall.tbl  | 1 +
- tools/perf/arch/s390/entry/syscalls/syscall.tbl     | 1 +
- tools/perf/arch/sh/entry/syscalls/syscall.tbl       | 1 +
- tools/perf/arch/sparc/entry/syscalls/syscall.tbl    | 1 +
- tools/perf/arch/x86/entry/syscalls/syscall_32.tbl   | 1 +
- tools/perf/arch/x86/entry/syscalls/syscall_64.tbl   | 1 +
- tools/perf/arch/xtensa/entry/syscalls/syscall.tbl   | 1 +
- tools/scripts/syscall.tbl                           | 1 +
- 29 files changed, 37 insertions(+), 2 deletions(-)
+ fs/namespace.c                | 9 +++++----
+ include/linux/lsm_hook_defs.h | 2 +-
+ include/linux/security.h      | 6 ++++--
+ security/apparmor/lsm.c       | 2 +-
+ security/landlock/fs.c        | 3 ++-
+ security/security.c           | 7 ++++---
+ security/selinux/hooks.c      | 2 +-
+ 7 files changed, 18 insertions(+), 13 deletions(-)
 
-diff --git a/arch/alpha/kernel/syscalls/syscall.tbl b/arch/alpha/kernel/syscalls/syscall.tbl
-index 52e3538cc7df..60d330a51476 100644
---- a/arch/alpha/kernel/syscalls/syscall.tbl
-+++ b/arch/alpha/kernel/syscalls/syscall.tbl
-@@ -512,3 +512,4 @@
- 580	common	listns				sys_listns
- 581	common	rseq_slice_yield		sys_rseq_slice_yield
- 582	common	fchroot				sys_fchroot
-+583	common	userns_set_idmap		sys_userns_set_idmap
-diff --git a/arch/arm/tools/syscall.tbl b/arch/arm/tools/syscall.tbl
-index 55717ed32c27..d055515e98cd 100644
---- a/arch/arm/tools/syscall.tbl
-+++ b/arch/arm/tools/syscall.tbl
-@@ -487,3 +487,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	userns_set_idmap		sys_userns_set_idmap
-diff --git a/arch/arm64/tools/syscall_32.tbl b/arch/arm64/tools/syscall_32.tbl
-index df2d1d82fb3c..a18982ead3bf 100644
---- a/arch/arm64/tools/syscall_32.tbl
-+++ b/arch/arm64/tools/syscall_32.tbl
-@@ -484,3 +484,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	userns_set_idmap		sys_userns_set_idmap
-diff --git a/arch/m68k/kernel/syscalls/syscall.tbl b/arch/m68k/kernel/syscalls/syscall.tbl
-index ba7a4d8903d0..e89ec7d54b8c 100644
---- a/arch/m68k/kernel/syscalls/syscall.tbl
-+++ b/arch/m68k/kernel/syscalls/syscall.tbl
-@@ -472,3 +472,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	userns_set_idmap		sys_userns_set_idmap
-diff --git a/arch/microblaze/kernel/syscalls/syscall.tbl b/arch/microblaze/kernel/syscalls/syscall.tbl
-index 76d7cbe2a133..0dfcd6f9e4e7 100644
---- a/arch/microblaze/kernel/syscalls/syscall.tbl
-+++ b/arch/microblaze/kernel/syscalls/syscall.tbl
-@@ -478,3 +478,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	userns_set_idmap		sys_userns_set_idmap
-diff --git a/arch/mips/kernel/syscalls/syscall_n32.tbl b/arch/mips/kernel/syscalls/syscall_n32.tbl
-index 9ae88e4eac61..882ff15f3e6d 100644
---- a/arch/mips/kernel/syscalls/syscall_n32.tbl
-+++ b/arch/mips/kernel/syscalls/syscall_n32.tbl
-@@ -411,3 +411,4 @@
- 470	n32	listns				sys_listns
- 471	n32	rseq_slice_yield		sys_rseq_slice_yield
- 472	n32	fchroot				sys_fchroot
-+473	n32	userns_set_idmap		sys_userns_set_idmap
-diff --git a/arch/mips/kernel/syscalls/syscall_n64.tbl b/arch/mips/kernel/syscalls/syscall_n64.tbl
-index 83dc93a0712f..daa95049baef 100644
---- a/arch/mips/kernel/syscalls/syscall_n64.tbl
-+++ b/arch/mips/kernel/syscalls/syscall_n64.tbl
-@@ -387,3 +387,4 @@
- 470	n64	listns				sys_listns
- 471	n64	rseq_slice_yield		sys_rseq_slice_yield
- 472	n64	fchroot				sys_fchroot
-+473	n64	userns_set_idmap		sys_userns_set_idmap
-diff --git a/arch/mips/kernel/syscalls/syscall_o32.tbl b/arch/mips/kernel/syscalls/syscall_o32.tbl
-index 9c62429c9b7b..9e0040399fef 100644
---- a/arch/mips/kernel/syscalls/syscall_o32.tbl
-+++ b/arch/mips/kernel/syscalls/syscall_o32.tbl
-@@ -460,3 +460,4 @@
- 470	o32	listns				sys_listns
- 471	o32	rseq_slice_yield		sys_rseq_slice_yield
- 472	o32	fchroot				sys_fchroot
-+473	o32	userns_set_idmap		sys_userns_set_idmap
-diff --git a/arch/parisc/kernel/syscalls/syscall.tbl b/arch/parisc/kernel/syscalls/syscall.tbl
-index 88adc4016cce..b77482e68d1a 100644
---- a/arch/parisc/kernel/syscalls/syscall.tbl
-+++ b/arch/parisc/kernel/syscalls/syscall.tbl
-@@ -471,3 +471,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	userns_set_idmap		sys_userns_set_idmap
-diff --git a/arch/powerpc/kernel/syscalls/syscall.tbl b/arch/powerpc/kernel/syscalls/syscall.tbl
-index cfbb70039ff0..973562f20a94 100644
---- a/arch/powerpc/kernel/syscalls/syscall.tbl
-+++ b/arch/powerpc/kernel/syscalls/syscall.tbl
-@@ -563,3 +563,4 @@
- 470	common	listns				sys_listns
- 471	nospu	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	nospu	userns_set_idmap		sys_userns_set_idmap
-diff --git a/arch/s390/kernel/syscalls/syscall.tbl b/arch/s390/kernel/syscalls/syscall.tbl
-index 1b45e68a217b..19d7b234b31b 100644
---- a/arch/s390/kernel/syscalls/syscall.tbl
-+++ b/arch/s390/kernel/syscalls/syscall.tbl
-@@ -399,3 +399,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	userns_set_idmap		sys_userns_set_idmap
-diff --git a/arch/sh/kernel/syscalls/syscall.tbl b/arch/sh/kernel/syscalls/syscall.tbl
-index ace068dff0de..252e6f9aa04c 100644
---- a/arch/sh/kernel/syscalls/syscall.tbl
-+++ b/arch/sh/kernel/syscalls/syscall.tbl
-@@ -476,3 +476,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	userns_set_idmap		sys_userns_set_idmap
-diff --git a/arch/sparc/kernel/syscalls/syscall.tbl b/arch/sparc/kernel/syscalls/syscall.tbl
-index 5b9fe0e8140f..1263d0e825c1 100644
---- a/arch/sparc/kernel/syscalls/syscall.tbl
-+++ b/arch/sparc/kernel/syscalls/syscall.tbl
-@@ -518,3 +518,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	userns_set_idmap		sys_userns_set_idmap
-diff --git a/arch/x86/entry/syscalls/syscall_32.tbl b/arch/x86/entry/syscalls/syscall_32.tbl
-index 2c172ef48dfd..0f8c81c584e0 100644
---- a/arch/x86/entry/syscalls/syscall_32.tbl
-+++ b/arch/x86/entry/syscalls/syscall_32.tbl
-@@ -478,3 +478,4 @@
- 470	i386	listns			sys_listns
- 471	i386	rseq_slice_yield	sys_rseq_slice_yield
- 472	i386	fchroot			sys_fchroot
-+473	i386	userns_set_idmap	sys_userns_set_idmap
-diff --git a/arch/x86/entry/syscalls/syscall_64.tbl b/arch/x86/entry/syscalls/syscall_64.tbl
-index d5b6045b0090..5452b7567bf8 100644
---- a/arch/x86/entry/syscalls/syscall_64.tbl
-+++ b/arch/x86/entry/syscalls/syscall_64.tbl
-@@ -397,6 +397,7 @@
- 470	common	listns			sys_listns
- 471	common	rseq_slice_yield	sys_rseq_slice_yield
- 472	common	fchroot			sys_fchroot
-+473	common	userns_set_idmap	sys_userns_set_idmap
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 8eea00d1dbdb..fadc4c3b1fb2 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -4782,12 +4782,13 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
  
- #
- # Due to a historical design error, certain syscalls are numbered differently
-diff --git a/arch/xtensa/kernel/syscalls/syscall.tbl b/arch/xtensa/kernel/syscalls/syscall.tbl
-index d354bb231796..f10b491c873c 100644
---- a/arch/xtensa/kernel/syscalls/syscall.tbl
-+++ b/arch/xtensa/kernel/syscalls/syscall.tbl
-@@ -443,3 +443,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	userns_set_idmap		sys_userns_set_idmap
-diff --git a/include/uapi/asm-generic/unistd.h b/include/uapi/asm-generic/unistd.h
-index 5b7e77a7c736..695eac2d356b 100644
---- a/include/uapi/asm-generic/unistd.h
-+++ b/include/uapi/asm-generic/unistd.h
-@@ -867,8 +867,12 @@ __SYSCALL(__NR_rseq_slice_yield, sys_rseq_slice_yield)
- #define __NR_fchroot 472
- __SYSCALL(__NR_fchroot, sys_fchroot)
+ static inline int vfs_move_mount(const struct path *from_path,
+ 				 const struct path *to_path,
++				 unsigned int flags,
+ 				 enum mnt_tree_flags_t mflags,
+ 				 struct mnt_namespace *target_mnt_ns)
+ {
+ 	int ret;
  
-+/* kernel/user_namespace.c */
-+#define __NR_userns_set_idmap 473
-+__SYSCALL(__NR_userns_set_idmap, sys_userns_set_idmap)
-+
- #undef __NR_syscalls
--#define __NR_syscalls 473
-+#define __NR_syscalls 474
+-	ret = security_move_mount(from_path, to_path);
++	ret = security_move_mount(from_path, to_path, flags);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -4909,8 +4910,8 @@ static int move_mount_mntns(int from_dfd, const char __user *from_pathname,
+ 	if (ret)
+ 		return ret;
+ 
+-	return vfs_move_mount(&from_path, &to_path, mflags | MNT_TREE_MNTNS,
+-			      target_mnt_ns);
++	return vfs_move_mount(&from_path, &to_path, flags,
++			      mflags | MNT_TREE_MNTNS, target_mnt_ns);
+ }
  
  /*
-  * 32 bit systems traditionally used different
-diff --git a/scripts/syscall.tbl b/scripts/syscall.tbl
-index 0ab531605120..7ba073cc0e80 100644
---- a/scripts/syscall.tbl
-+++ b/scripts/syscall.tbl
-@@ -413,3 +413,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	userns_set_idmap		sys_userns_set_idmap
-diff --git a/tools/include/uapi/asm-generic/unistd.h b/tools/include/uapi/asm-generic/unistd.h
-index 5b7e77a7c736..695eac2d356b 100644
---- a/tools/include/uapi/asm-generic/unistd.h
-+++ b/tools/include/uapi/asm-generic/unistd.h
-@@ -867,8 +867,12 @@ __SYSCALL(__NR_rseq_slice_yield, sys_rseq_slice_yield)
- #define __NR_fchroot 472
- __SYSCALL(__NR_fchroot, sys_fchroot)
+@@ -4980,7 +4981,7 @@ SYSCALL_DEFINE5(move_mount,
+ 	if (ret)
+ 		return ret;
  
-+/* kernel/user_namespace.c */
-+#define __NR_userns_set_idmap 473
-+__SYSCALL(__NR_userns_set_idmap, sys_userns_set_idmap)
-+
- #undef __NR_syscalls
--#define __NR_syscalls 473
-+#define __NR_syscalls 474
+-	return vfs_move_mount(&from_path, &to_path, mflags, NULL);
++	return vfs_move_mount(&from_path, &to_path, flags, mflags, NULL);
+ }
  
  /*
-  * 32 bit systems traditionally used different
-diff --git a/tools/perf/arch/arm/entry/syscalls/syscall.tbl b/tools/perf/arch/arm/entry/syscalls/syscall.tbl
-index 55717ed32c27..d055515e98cd 100644
---- a/tools/perf/arch/arm/entry/syscalls/syscall.tbl
-+++ b/tools/perf/arch/arm/entry/syscalls/syscall.tbl
-@@ -487,3 +487,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	userns_set_idmap		sys_userns_set_idmap
-diff --git a/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl b/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
-index 83dc93a0712f..daa95049baef 100644
---- a/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
-+++ b/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
-@@ -387,3 +387,4 @@
- 470	n64	listns				sys_listns
- 471	n64	rseq_slice_yield		sys_rseq_slice_yield
- 472	n64	fchroot				sys_fchroot
-+473	n64	userns_set_idmap		sys_userns_set_idmap
-diff --git a/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl b/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
-index cfbb70039ff0..973562f20a94 100644
---- a/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
-+++ b/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
-@@ -563,3 +563,4 @@
- 470	common	listns				sys_listns
- 471	nospu	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	nospu	userns_set_idmap		sys_userns_set_idmap
-diff --git a/tools/perf/arch/s390/entry/syscalls/syscall.tbl b/tools/perf/arch/s390/entry/syscalls/syscall.tbl
-index 1b45e68a217b..19d7b234b31b 100644
---- a/tools/perf/arch/s390/entry/syscalls/syscall.tbl
-+++ b/tools/perf/arch/s390/entry/syscalls/syscall.tbl
-@@ -399,3 +399,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	userns_set_idmap		sys_userns_set_idmap
-diff --git a/tools/perf/arch/sh/entry/syscalls/syscall.tbl b/tools/perf/arch/sh/entry/syscalls/syscall.tbl
-index ace068dff0de..252e6f9aa04c 100644
---- a/tools/perf/arch/sh/entry/syscalls/syscall.tbl
-+++ b/tools/perf/arch/sh/entry/syscalls/syscall.tbl
-@@ -476,3 +476,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	userns_set_idmap		sys_userns_set_idmap
-diff --git a/tools/perf/arch/sparc/entry/syscalls/syscall.tbl b/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
-index 5b9fe0e8140f..1263d0e825c1 100644
---- a/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
-+++ b/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
-@@ -518,3 +518,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	userns_set_idmap		sys_userns_set_idmap
-diff --git a/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl b/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
-index 2c172ef48dfd..0f8c81c584e0 100644
---- a/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
-+++ b/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
-@@ -478,3 +478,4 @@
- 470	i386	listns			sys_listns
- 471	i386	rseq_slice_yield	sys_rseq_slice_yield
- 472	i386	fchroot			sys_fchroot
-+473	i386	userns_set_idmap	sys_userns_set_idmap
-diff --git a/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl b/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
-index d5b6045b0090..5452b7567bf8 100644
---- a/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
-+++ b/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
-@@ -397,6 +397,7 @@
- 470	common	listns			sys_listns
- 471	common	rseq_slice_yield	sys_rseq_slice_yield
- 472	common	fchroot			sys_fchroot
-+473	common	userns_set_idmap	sys_userns_set_idmap
+diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
+index 87d9d06710cb..005a350681c3 100644
+--- a/include/linux/lsm_hook_defs.h
++++ b/include/linux/lsm_hook_defs.h
+@@ -80,7 +80,7 @@ LSM_HOOK(int, 0, sb_clone_mnt_opts, const struct super_block *oldsb,
+ 	 struct super_block *newsb, unsigned long kern_flags,
+ 	 unsigned long *set_kern_flags)
+ LSM_HOOK(int, 0, move_mount, const struct path *from_path,
+-	 const struct path *to_path)
++	 const struct path *to_path, unsigned int flags)
+ LSM_HOOK(int, -EOPNOTSUPP, dentry_init_security, struct dentry *dentry,
+ 	 int mode, const struct qstr *name, const char **xattr_name,
+ 	 struct lsm_context *cp)
+diff --git a/include/linux/security.h b/include/linux/security.h
+index 40831fab5470..9c8f8da83251 100644
+--- a/include/linux/security.h
++++ b/include/linux/security.h
+@@ -387,7 +387,8 @@ int security_sb_clone_mnt_opts(const struct super_block *oldsb,
+ 				struct super_block *newsb,
+ 				unsigned long kern_flags,
+ 				unsigned long *set_kern_flags);
+-int security_move_mount(const struct path *from_path, const struct path *to_path);
++int security_move_mount(const struct path *from_path,
++			const struct path *to_path, unsigned int flags);
+ int security_dentry_init_security(struct dentry *dentry, int mode,
+ 				  const struct qstr *name,
+ 				  const char **xattr_name,
+@@ -858,7 +859,8 @@ static inline int security_sb_clone_mnt_opts(const struct super_block *oldsb,
+ }
  
- #
- # Due to a historical design error, certain syscalls are numbered differently
-diff --git a/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl b/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
-index d354bb231796..f10b491c873c 100644
---- a/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
-+++ b/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
-@@ -443,3 +443,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	userns_set_idmap		sys_userns_set_idmap
-diff --git a/tools/scripts/syscall.tbl b/tools/scripts/syscall.tbl
-index 0ab531605120..7ba073cc0e80 100644
---- a/tools/scripts/syscall.tbl
-+++ b/tools/scripts/syscall.tbl
-@@ -413,3 +413,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	userns_set_idmap		sys_userns_set_idmap
+ static inline int security_move_mount(const struct path *from_path,
+-				      const struct path *to_path)
++				      const struct path *to_path,
++				      unsigned int flags)
+ {
+ 	return 0;
+ }
+diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
+index eaebc3c60c5a..aefa71bc1cd2 100644
+--- a/security/apparmor/lsm.c
++++ b/security/apparmor/lsm.c
+@@ -742,7 +742,7 @@ static int apparmor_sb_mount(const char *dev_name, const struct path *path,
+ }
+ 
+ static int apparmor_move_mount(const struct path *from_path,
+-			       const struct path *to_path)
++			       const struct path *to_path, unsigned int flags)
+ {
+ 	struct aa_label *label;
+ 	int error = 0;
+diff --git a/security/landlock/fs.c b/security/landlock/fs.c
+index 2ab67bcad198..32d882a79001 100644
+--- a/security/landlock/fs.c
++++ b/security/landlock/fs.c
+@@ -1547,7 +1547,8 @@ static int hook_sb_mount(const char *const dev_name,
+ }
+ 
+ static int hook_move_mount(const struct path *const from_path,
+-			   const struct path *const to_path)
++			   const struct path *const to_path,
++			   unsigned int flags)
+ {
+ 	size_t handle_layer;
+ 	const struct landlock_cred_security *const subject =
+diff --git a/security/security.c b/security/security.c
+index 4727b8347fc4..b4d60dcf4880 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -1185,15 +1185,16 @@ EXPORT_SYMBOL(security_sb_clone_mnt_opts);
+  * security_move_mount() - Check permissions for moving a mount
+  * @from_path: source mount point
+  * @to_path: destination mount point
++ * @flags: MOVE_MOUNT_* flags
+  *
+- * Check permission before a mount is moved.
++ * Check permission before a mount is moved or cloned.
+  *
+  * Return: Returns 0 if permission is granted.
+  */
+ int security_move_mount(const struct path *from_path,
+-			const struct path *to_path)
++			const struct path *to_path, unsigned int flags)
+ {
+-	return call_int_hook(move_mount, from_path, to_path);
++	return call_int_hook(move_mount, from_path, to_path, flags);
+ }
+ 
+ /**
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 6c4c64d6e904..67079105e9de 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -2833,7 +2833,7 @@ static int selinux_mount(const char *dev_name,
+ }
+ 
+ static int selinux_move_mount(const struct path *from_path,
+-			      const struct path *to_path)
++			      const struct path *to_path, unsigned int flags)
+ {
+ 	const struct cred *cred = current_cred();
+ 
 -- 
 2.47.3
 
