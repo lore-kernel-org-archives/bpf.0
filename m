@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910222;
-	b=qlDNdu3g+dwh3DkFdrfuQBx8/dIBut4L5Qdcg6eil8wk63vImu4veHVlBJJrBzJN+xHI
-	 Y1FO33RUS22JjYnmalJGTXkrQfcSPhBMvyMROcO88Vkk//1GghrWNkGKIlS9Wupahyy5E
-	 azrLefPVvC9aLsvUxg9H30TwEdHUU91jASGfhcVX+jfb3/fV2MSBrG9ssq8us4GAG8Wkr
-	 RcXOLlXWZLp89cw/lQPjSMoTRzcLDK1VeJxoYMG+Mgvu0lAqNQggf8JnBPx0ASXwCwZjO
-	 D4zBKfGMVlzA7AVNG8oGI5BSTjET6noBxVJppxQ8Ty5GwNhlWyshBgFHQB6mzmsUvGA==
+	t=1795910227;
+	b=4so1v9VJ7GONFNLGUqAjhDb147vzkiApkq4NwknF+R7n4eyYIyIq6EVXsBCba5PidIeT
+	 o7GKFUWP/6TYRWmzf+vSEqgJFt7ut1UXxyv68wziZxCwhMf+tuaQ3zjQvNqeeaLloJzBW
+	 Ysf6tena1CUg9n8xrwR65mU68mBzEiTOozOlNQWmnXTNC7orhjJd+J7eQZL4bZdmH5Khi
+	 yCCxqv2v8xd8UYHedMdc4v+Y+PnepX6CIzYdv/zHDjgNqrmsmEsOAxQ+VjG/mBc6yLxJC
+	 esCdndta4arCZGcwqFaapXmR6Z7L+8LZ3Uu0YVb8XAQnlT9EMjmEQ0kAwV8LBlGH4sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910227;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=8aaeBQp0/hPjhQAy/1Hp7rBN4MN9WESHeXU1oFId7cI=;
-	b=e5C6dK+/y/s+lIlQn8itIV1k75fklDTN+/NoI0TvAsgh+AAJV4PHYeuvJGYQE8Uwy6tS
-	 Lj9XFmtdkXRQMBAcsGUZIVhj/pGcgH1+6ux4IXp/if7k2b8xZalWv59obi8knB5z6gWbe
-	 QeUhsqIz+vr3Yso2r10ePNeH+JrGoAuVDOh9QoSoSsn3iKV6nXjtY+zCKiW2hFQ1Hdefk
-	 noYajbi3lqhGvgATmfr0FJh3vme8kTX9DItdiqv6jJL2J7EYlgyWtH3oXG+dZN1vCzpXR
-	 mnpDSMc191Oyxe2tnr60pIN2RJ/E5wbth+/AcAwILyl8MzKNOd33jyvgiL2OSkzxZlQ==
+	bh=Rf9xLgaCekJ7NS/rRE+hJxOaYGW3ntDK779TZqNuUac=;
+	b=JTQDZljRQdcs8D6qrf4gJuuJt9+2K8otWFN1Z/pG6X5CthItuODX6xRMDVIKF9zVZJE2
+	 hP5SDs0rFexkGxMB2skCpUyLCuXJEGAkC9JZ+dorz+yO3wAftD3AU5v+xFt6J75qwAOXP
+	 v9hxQaRWzfvSEKq0ILQillimc8MjoQd0R88RtyCEIVhDa2o0uRJpcMQ0bdPaJ28HwB06q
+	 YK7MEw8bFG9SpjXWzhTghjuuq5cJKrVR7GWk8XylEPkTsD5RmXdc80BPh6SwGT6MsQXmj
+	 AZIr1ISAvGChhKcH/pscH4eySNj95SFyw7ozFUfhkqfUFJU85d0HJ1Kkc31oa1ZsV0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mz9kjnCo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awsLZqxz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A2FF606A31C;
-	Sat, 28 Nov 2026 23:57:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EBA5606A684;
+	Sat, 28 Nov 2026 23:57:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mz9kjnCo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1F791F000C1;
-	Sat, 28 Nov 2026 23:56:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awsLZqxz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A8A91F0089A;
+	Sat, 28 Nov 2026 23:57:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910221;
-	bh=8aaeBQp0/hPjhQAy/1Hp7rBN4MN9WESHeXU1oFId7cI=;
+	s=k20260515; t=1795910227;
+	bh=Rf9xLgaCekJ7NS/rRE+hJxOaYGW3ntDK779TZqNuUac=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Mz9kjnCoefGR1QRA8bojRFQcXlx+2dU+u9slbcRzH6E1Hf9CyXSyhXePNmBQBAltn
-	 Z+sjPCMb1hR2vnR8l7w8PzS/2WyM042r7Udc+vABqmzqWBIL2oqXiAHQ5GoOiXm0LK
-	 NCcrlMxWwLhlmzkrV5aWWTJDNy/53m1Ed9pIebjkbTGvpGs/JPcBVk9EE3XL9IYDYS
-	 sFs5A4FfVqejbojgkYtN14a7KivQCldChMygqRI4l+kkPQxBw++gHToMEGK/OKsqQe
-	 cl17fy/5kcX32TcYYVX1301Ixwf6mWWue9LLyuyTO4EGgreXyA4NV5IZoNOFNazje/
-	 9HdoPaD05hGoA==
-Subject: Re: [PATCH net-next v3 05/12] net: add METADATA_PSP dst to carry a
- psp association on an skb
+	b=awsLZqxzSpevluHCefjiQ093TwsBqDwgwkSCYVtFSb7AFfHOH8j/SryBLq+17FEiw
+	 PxjPhhkt4irx8fgAvKeWN7uAn2iMzY+nf1OKws5xPB0q88A4D8M2V3VEcH8D27pBEL
+	 oJcxAXnTQIfoMVqLzm8OeDwfiGnOu9xaJU5KLUmeHwVc9QnR0oT5ZfzZlqj8MogVQF
+	 t11rnDBgf396T0rUhrEyfodZSllEZh5bzk8kXN4B6turITek8w5lKPPp7vBoduQj5S
+	 2OI+lbqEwf5bHXvc/8rw0nXv7aGGGHeoVIOs51VLwi/pSjiiqK9QPgVCuGzHmN/sj+
+	 E41//HnD6rW5w==
+Subject: Re: [PATCH net-next v3 07/12] net/sched: flower: add psp_spi,
+ psp_ver, and psp_dev matches
 From: netdev-bot+sashiko@kernel.org
 To: toddfreed@meta.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
@@ -57,10 +57,10 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
  corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
  matttbe@kernel.org, dsahern@kernel.org, j.koeppeler@tu-berlin.de,
  hangbin.liu@linux.dev
-Date: Sat, 28 Nov 2026 23:56:59 +0000
-Message-ID: <179591021919.3135.12606485020589214608@kernel.org>
-In-Reply-To: <20261124221758.3230929-6-toddfreed@meta.com>
-References: <20261124221758.3230929-6-toddfreed@meta.com>
+Date: Sat, 28 Nov 2026 23:57:04 +0000
+Message-ID: <179591022485.3135.15275082044719436517@kernel.org>
+In-Reply-To: <20261124221758.3230929-8-toddfreed@meta.com>
+References: <20261124221758.3230929-8-toddfreed@meta.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -80,77 +80,80 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] Concern: in this commit nothing sets skb->decrypted on socket-
-  less METADATA_PSP packets, and the psp_md_alloc() kerneldoc does not…
+- [Low] The new uAPI attribute TCA_FLOWER_KEY_PSP_VERSION is documented
+  in two places in a way that contradicts how it is validated.
 
 --
 
-net: add METADATA_PSP dst to carry a psp association on an skb
+net/sched: flower: add psp_spi, psp_ver, and psp_dev matches
 
-This commit adds a METADATA_PSP metadata_dst type that holds a reference
-on a PSP association, so that an association can be attached to an skb
-without a socket. psp_skb_get_assoc_rcu() now checks for it first.
-__dev_queue_xmit() and sk_validate_xmit_skb() drop such packets if they
-are on the wrong device or too big for the MTU.
+This adds a flow dissector key that is filled from the PSP Rx state
+(SKB_EXT_PSP) of a decrypted packet. It also adds flower matches on the Rx
+SPI, the PSP version and the PSP device ID. Rules that use these matches are
+never offloaded, and they are rejected when skip_sw is set.
 
-> diff --git a/net/psp/psp_main.c b/net/psp/psp_main.c
-> index 8f669304a9969..7c5291d5e9712 100644
-> --- a/net/psp/psp_main.c
-> +++ b/net/psp/psp_main.c
-> @@ -217,6 +217,37 @@ unsigned int psp_key_size(u32 version)
+> diff --git a/include/uapi/linux/pkt_cls.h b/include/uapi/linux/pkt_cls.h
+> index 14cff8f5da746..0cfa7425404bd 100644
+> --- a/include/uapi/linux/pkt_cls.h
+> +++ b/include/uapi/linux/pkt_cls.h
+> @@ -561,6 +561,11 @@ enum {
+>  	TCA_FLOWER_KEY_ENC_FLAGS,	/* be32 */
+>  	TCA_FLOWER_KEY_ENC_FLAGS_MASK,	/* be32 */
+>  
+> +	TCA_FLOWER_KEY_PSP_SPI,		/* be32 */
+> +	TCA_FLOWER_KEY_PSP_SPI_MASK,	/* be32 */
+> +	TCA_FLOWER_KEY_PSP_VERSION,	/* u8, enum psp_version */
+> +	TCA_FLOWER_KEY_PSP_DEV,		/* u32, PSP device ID */
+> +
+>  	__TCA_FLOWER_MAX,
+>  };
+>  
+> diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
+> index 23eba4a00a947..d7b6250f417bc 100644
+> --- a/net/sched/cls_flower.c
+> +++ b/net/sched/cls_flower.c
 
 [ ... ]
 
-> +/**
-> + * psp_md_alloc() - allocate a METADATA_PSP dst for an association
-> + * @pas: association, the dst takes over the caller's reference on success
-> + *
-> + * Context: process context, may sleep.
-> + * Return: the dst, or NULL on failure.
-> + */
-> +struct metadata_dst *psp_md_alloc(struct psp_assoc *pas)
+> @@ -745,6 +763,12 @@ static const struct nla_policy fl_policy[TCA_FLOWER_MAX + 1] = {
+>  	[TCA_FLOWER_KEY_SPI]		= { .type = NLA_U32 },
+>  	[TCA_FLOWER_KEY_SPI_MASK]	= { .type = NLA_U32 },
+>  	[TCA_FLOWER_L2_MISS]		= NLA_POLICY_MAX(NLA_U8, 1),
+> +	[TCA_FLOWER_KEY_PSP_SPI]	= { .type = NLA_BE32 },
+> +	[TCA_FLOWER_KEY_PSP_SPI_MASK]	= { .type = NLA_BE32 },
+> +	/* the version field of the PSP header has 4 bits */
+> +	[TCA_FLOWER_KEY_PSP_VERSION]	= NLA_POLICY_MAX(NLA_U8, 15),
 
 [Severity: Low]
-Should this kerneldoc say that whoever attaches the dst must also set
-skb->decrypted?
+Should the uAPI comment and this policy agree on what the attribute holds?
 
-In this commit nothing sets skb->decrypted on socket-less METADATA_PSP
-packets. psp_skb_get_assoc_rcu() also returns the md association without
-checking skb->decrypted.
+The pkt_cls.h comment above says "u8, enum psp_version". The kernel-doc for
+struct flow_dissector_key_psp in include/net/flow_dissector.h also says
+"PSP version (enum psp_version)". In include/uapi/linux/psp.h, that enum
+only defines the values 0 to 3:
 
-Suppose the METADATA_PSP dst is lost after it is attached, for example
-because a later action replaces the dst. sk_validate_xmit_skb() would then
-skip the skb_psp_md() branch. It would also skip the fail-closed branch,
-because that branch only runs when skb->decrypted is set:
+enum psp_version {
+	PSP_VERSION_HDR0_AES_GCM_128,
+	PSP_VERSION_HDR0_AES_GCM_256,
+	PSP_VERSION_HDR0_AES_GMAC_128,
+	PSP_VERSION_HDR0_AES_GMAC_256,
+};
 
-    } else if (unlikely(skb_is_decrypted(skb))) {
-        pr_warn_ratelimited("unencrypted skb with no associated socket - dropping\n");
+fl_policy accepts values up to 15 here. The key-psp-version entry in
+Documentation/netlink/specs/tc.yaml also uses "max: 15". The PSP genetlink
+family checks the same enum for PSP_A_ASSOC_VERSION with
+NLA_POLICY_MAX(NLA_U32, 3).
 
-In that case the packet would go out in clear text.
+So fl_set_key() accepts psp_ver 4 through 15, but those rules can never
+match. Rx SPIs and associations can only be created for versions 0 to 3
+that the device lists in psd->caps->versions. The key value comes from
+psp_dev_rcv(), which stores the raw 4-bit header field:
 
-As far as I can tell, this is handled later in the series. In
-"net/sched: add act_psp for psp transport mode", the encap path of
-tcf_psp_act() does:
+    pse->version = FIELD_GET(PSPHDR_VERFL_VERSION, psph->verfl);
 
-    skb_dst_set(skb, dst_clone(&params->md->dst));
-    ...
-    skb->decrypted = 1;
-
-That is currently the only caller of psp_md_alloc(). INET_PSP selects
-SKB_DECRYPTED and SOCK_VALIDATE_XMIT, so the drop path is always built in.
-
-Given that, there is no runtime effect. Could the psp_md_alloc() kerneldoc
-state the skb->decrypted rule, so that future callers keep this
-fail-closed behaviour?
-
-> +{
-> +	struct metadata_dst *md;
-> +
-> +	if (!static_branch_inc(&psp_md_needed.key))
-> +		return NULL;
-> +	md = metadata_dst_alloc(0, METADATA_PSP, GFP_KERNEL);
-
-[ ... ]
+This is new uAPI. Could the attribute be documented as the raw 4-bit PSP
+header version field instead? Or could the policy and the spec be capped
+at the highest enum psp_version value?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124221758.3230929-1-toddfreed%40meta.com
