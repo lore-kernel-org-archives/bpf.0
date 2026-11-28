@@ -1,59 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795908041;
-	b=1FZliQvTgTIIeJGL+6H5F9vxlgSOxY+3GjoCEWrNBiv+uAaTt6wzSMAB450j1gDVhZO9
-	 tX+S8VVnCDijVJnZS8NYQoZQ4KSidVc87tl0nA96PJ38/7PSb3JGhWcmKN45KhQcHrAib
-	 3ZUFSx3DJYsJ+2t/1vs48FQvbHK3xn95SGkf6UDxD9Q1+b3tiK3kL4xBl34wZrczMNUn3
-	 uWe/JDjkFy+JbwXXnP6hJ+A+lv8dhUfPS7Qcy1Azyp8j/1xEt5ICRiKkYvFY9cbRqfmyd
-	 EvxOTElXeCNlHceVZoqRAKz8Sdyb6G9/k46TezfO5sosX1flZYDn0UcK5augVqUT0qQ==
+	t=1795910222;
+	b=qlDNdu3g+dwh3DkFdrfuQBx8/dIBut4L5Qdcg6eil8wk63vImu4veHVlBJJrBzJN+xHI
+	 Y1FO33RUS22JjYnmalJGTXkrQfcSPhBMvyMROcO88Vkk//1GghrWNkGKIlS9Wupahyy5E
+	 azrLefPVvC9aLsvUxg9H30TwEdHUU91jASGfhcVX+jfb3/fV2MSBrG9ssq8us4GAG8Wkr
+	 RcXOLlXWZLp89cw/lQPjSMoTRzcLDK1VeJxoYMG+Mgvu0lAqNQggf8JnBPx0ASXwCwZjO
+	 D4zBKfGMVlzA7AVNG8oGI5BSTjET6noBxVJppxQ8Ty5GwNhlWyshBgFHQB6mzmsUvGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795908041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910222;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=wQOaNt/XodDD9Gl4ajo4DcUjoJSvHqs6eG7ibV/Pbtk=;
-	b=IBlGPP5/vmmfTuj9gS/UEMlDhQckYWYMiRTsqhumHLzxlZQ5hjKK+thR8MTx9lmfhpzn
-	 oEPWtee2pqXtdPnnxGX9ZspSPZsp3bldNSptWxvZeIrqoC8dGUrvjkva7P5FL7qtzB3mY
-	 4f+i1M29G4HzQG+l8zl55KL8KRgtDXdgc32IGBPuvUT82M1TjwfcTTqxd3Q863UOmKtW3
-	 v9jz1IAa4Ac8GV0Q9XGfmGzB8vD5vOXFGk60fA2r3Py7XcMgbZCjdg3oq1EvDjjFK0GIi
-	 aAsxVBgAQNuYnW4HIR1TwOyRy23yABTymNLaHEapUsJohlooPkE9bIKz+mJUjMUBg5w==
+	bh=8aaeBQp0/hPjhQAy/1Hp7rBN4MN9WESHeXU1oFId7cI=;
+	b=e5C6dK+/y/s+lIlQn8itIV1k75fklDTN+/NoI0TvAsgh+AAJV4PHYeuvJGYQE8Uwy6tS
+	 Lj9XFmtdkXRQMBAcsGUZIVhj/pGcgH1+6ux4IXp/if7k2b8xZalWv59obi8knB5z6gWbe
+	 QeUhsqIz+vr3Yso2r10ePNeH+JrGoAuVDOh9QoSoSsn3iKV6nXjtY+zCKiW2hFQ1Hdefk
+	 noYajbi3lqhGvgATmfr0FJh3vme8kTX9DItdiqv6jJL2J7EYlgyWtH3oXG+dZN1vCzpXR
+	 mnpDSMc191Oyxe2tnr60pIN2RJ/E5wbth+/AcAwILyl8MzKNOd33jyvgiL2OSkzxZlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bqd6XT0Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mz9kjnCo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2422F606A321;
-	Sat, 28 Nov 2026 23:20:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A2FF606A31C;
+	Sat, 28 Nov 2026 23:57:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bqd6XT0Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D08891F000C1;
-	Sat, 28 Nov 2026 23:20:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mz9kjnCo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1F791F000C1;
+	Sat, 28 Nov 2026 23:56:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795908040;
-	bh=wQOaNt/XodDD9Gl4ajo4DcUjoJSvHqs6eG7ibV/Pbtk=;
+	s=k20260515; t=1795910221;
+	bh=8aaeBQp0/hPjhQAy/1Hp7rBN4MN9WESHeXU1oFId7cI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Bqd6XT0Zm6ZJWwsAka11Mt+9Sw9xE99d+SvuZhwpSdfwnY4OaHgqL9Z3myTLOiQb0
-	 eBAbMAX9K7x+AGI67IwXzvdF8yfzw7GnBvKj43Hg8xmDu5DeG/1Fh+gtFLmlmqr2NQ
-	 LtJvoAF+L7/8jFuXUqd6t6CiU55+m7yX2BkHueibCn0C2vTl7fdlmtojp7IEW3FcxI
-	 BL55YBrN9kVw0aw4RdZgzJcphc8i4aSl4Rj9edXKjmbory+xxt62173s9Fan6sqqWL
-	 Z/vlD1E1X28J2RxM+r22y8mhageqeoqCoiJSdJfgK80932aIhnAPN3WpuAnqHGOTAL
-	 gz6YTZmkuT9Og==
-Subject: Re: [PATCH net] tcp: avoid NULL skb dereference in zerocopy receive
- with sockmap
+	b=Mz9kjnCoefGR1QRA8bojRFQcXlx+2dU+u9slbcRzH6E1Hf9CyXSyhXePNmBQBAltn
+	 Z+sjPCMb1hR2vnR8l7w8PzS/2WyM042r7Udc+vABqmzqWBIL2oqXiAHQ5GoOiXm0LK
+	 NCcrlMxWwLhlmzkrV5aWWTJDNy/53m1Ed9pIebjkbTGvpGs/JPcBVk9EE3XL9IYDYS
+	 sFs5A4FfVqejbojgkYtN14a7KivQCldChMygqRI4l+kkPQxBw++gHToMEGK/OKsqQe
+	 cl17fy/5kcX32TcYYVX1301Ixwf6mWWue9LLyuyTO4EGgreXyA4NV5IZoNOFNazje/
+	 9HdoPaD05hGoA==
+Subject: Re: [PATCH net-next v3 05/12] net: add METADATA_PSP dst to carry a
+ psp association on an skb
 From: netdev-bot+sashiko@kernel.org
-To: graypanda.inzag@gmail.com
-Cc: edumazet@kernel.org, ncardwell@google.com, gwanhyunlee@gmail.com,
- kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, john.fastabend@gmail.com, jakub@cloudflare.com,
- jiayuan.chen@linux.dev, netdev@vger.kernel.org, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sat, 28 Nov 2026 23:20:39 +0000
-Message-ID: <179590803936.3135.2220127989487378712@kernel.org>
-In-Reply-To: <20261124230228.3868519-1-graypanda.inzag@gmail.com>
-References: <20261124230228.3868519-1-graypanda.inzag@gmail.com>
-X-sashiko-severity: High
+To: toddfreed@meta.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
+ bjorn@kernel.org, borisp@nvidia.com, cratiu@nvidia.com,
+ daniel.zahka@gmail.com, donald.hunter@gmail.com, dtatulea@nvidia.com,
+ edumazet@kernel.org, kuba@kernel.org, jhs@mojatatu.com, jiri@resnulli.us,
+ leon@kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
+ mbloch@nvidia.com, pabeni@redhat.com, pctammela@mojatatu.com,
+ saeedm@nvidia.com, horms@kernel.org, tariqt@nvidia.com, weiwan@google.com,
+ willemdebruijn.kernel@gmail.com, kuniyu@google.com, bpf@vger.kernel.org,
+ ast@fiberby.net, qingfang.deng@linux.dev, toke@redhat.com, shuah@kernel.org,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ matttbe@kernel.org, dsahern@kernel.org, j.koeppeler@tu-berlin.de,
+ hangbin.liu@linux.dev
+Date: Sat, 28 Nov 2026 23:56:59 +0000
+Message-ID: <179591021919.3135.12606485020589214608@kernel.org>
+In-Reply-To: <20261124221758.3230929-6-toddfreed@meta.com>
+References: <20261124221758.3230929-6-toddfreed@meta.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -66,170 +74,83 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The patch fixes only the NULL return from tcp_recv_skb().
-- [Medium] On the page-sized path of tcp_zerocopy_receive(), the new `if
-  (!skb) break;` turns the crash into a result with no progress and…
+- [Low] Concern: in this commit nothing sets skb->decrypted on socket-
+  less METADATA_PSP packets, and the psp_md_alloc() kerneldoc does not…
 
 --
 
-tcp: avoid NULL skb dereference in zerocopy receive with sockmap
+net: add METADATA_PSP dst to carry a psp association on an skb
 
-This adds NULL checks on the tcp_recv_skb() results in
-tcp_zc_handle_leftover() and tcp_zerocopy_receive(). It also stops the
-mapping loop from advancing past the last skb in sk_receive_queue. The
-NULL dereference it fixes happens when a sockmap SK_SKB verdict consumes
-receive skbs without advancing tp->copied_seq, so tcp_inq() is non-zero
-while the native receive queue is empty.
+This commit adds a METADATA_PSP metadata_dst type that holds a reference
+on a PSP association, so that an association can be attached to an skb
+without a socket. psp_skb_get_assoc_rcu() now checks for it first.
+__dev_queue_xmit() and sk_validate_xmit_skb() drop such packets if they
+are on the wrong device or too big for the MTU.
 
-> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-> index 418842a2dfd98..fa3b4bcbc726a 100644
-> --- a/net/ipv4/tcp.c
-> +++ b/net/ipv4/tcp.c
-> @@ -2072,6 +2072,8 @@ static int tcp_zc_handle_leftover(struct tcp_zerocopy_receive *zc,
->  		offset = *seq - TCP_SKB_CB(skb)->seq;
->  	} else {
->  		skb = tcp_recv_skb(sk, *seq, &offset);
-> +		if (!skb)
-> +			return 0;
+> diff --git a/net/psp/psp_main.c b/net/psp/psp_main.c
+> index 8f669304a9969..7c5291d5e9712 100644
+> --- a/net/psp/psp_main.c
+> +++ b/net/psp/psp_main.c
+> @@ -217,6 +217,37 @@ unsigned int psp_key_size(u32 version)
 
-[Severity: High]
+[ ... ]
 
-This catches the NULL return. Can tcp_recv_skb() still return a non-NULL
-skb with a wrapped offset when copied_seq is out of sync like this?
+> +/**
+> + * psp_md_alloc() - allocate a METADATA_PSP dst for an association
+> + * @pas: association, the dst takes over the caller's reference on success
+> + *
+> + * Context: process context, may sleep.
+> + * Return: the dst, or NULL on failure.
+> + */
+> +struct metadata_dst *psp_md_alloc(struct psp_assoc *pas)
 
-The map-delete variant from the commit message is one way to get there.
-After the sockmap entry is deleted, tp->copied_seq stays behind. New
-segments are queued in sk_receive_queue with TCP_SKB_CB(skb)->seq greater
-than copied_seq. tcp_recv_skb() then does this:
+[Severity: Low]
+Should this kerneldoc say that whoever attaches the dst must also set
+skb->decrypted?
 
-net/ipv4/tcp.c:tcp_recv_skb() {
+In this commit nothing sets skb->decrypted on socket-less METADATA_PSP
+packets. psp_skb_get_assoc_rcu() also returns the md association without
+checking skb->decrypted.
+
+Suppose the METADATA_PSP dst is lost after it is attached, for example
+because a later action replaces the dst. sk_validate_xmit_skb() would then
+skip the skb_psp_md() branch. It would also skip the fail-closed branch,
+because that branch only runs when skb->decrypted is set:
+
+    } else if (unlikely(skb_is_decrypted(skb))) {
+        pr_warn_ratelimited("unencrypted skb with no associated socket - dropping\n");
+
+In that case the packet would go out in clear text.
+
+As far as I can tell, this is handled later in the series. In
+"net/sched: add act_psp for psp transport mode", the encap path of
+tcf_psp_act() does:
+
+    skb_dst_set(skb, dst_clone(&params->md->dst));
     ...
-	offset = seq - TCP_SKB_CB(skb)->seq;
-    ...
-	if (offset < skb->len || (TCP_SKB_CB(skb)->tcp_flags & TCPHDR_FIN)) {
-		*off = offset;
-		return skb;
-	}
-    ...
-	tcp_eat_recv_skb(sk, skb);
-}
+    skb->decrypted = 1;
 
-The u32 offset wraps and every non-FIN skb is eaten. The first skb that
-carries a FIN is returned with *off set to the wrapped value, and that
-skb passes the new !skb check.
+That is currently the only caller of psp_md_alloc(). INET_PSP selects
+SKB_DECRYPTED and SOCK_VALIDATE_XMIT, so the drop path is always built in.
 
-tcp_copy_straggler_data() then calls:
+Given that, there is no runtime effect. Could the psp_md_alloc() kerneldoc
+state the skb->decrypted rule, so that future callers keep this
+fail-closed behaviour?
 
-	err = skb_copy_datagram_msg(skb, *offset, &msg, copylen);
+> +{
+> +	struct metadata_dst *md;
+> +
+> +	if (!static_branch_inc(&psp_md_needed.key))
+> +		return NULL;
+> +	md = metadata_dst_alloc(0, METADATA_PSP, GFP_KERNEL);
 
-The offset parameter of skb_copy_datagram_msg() is an int, so the value
-becomes -gap. In __skb_datagram_iter(), copy = start - offset is positive.
-The copy then reads from skb->data + offset, which is before the skb's
-linear data, and writes the result to zc->copybuf_address.
-
-Would this leak up to copybuf_len bytes of kernel memory to userspace? For
-slab-backed heads, hardened usercopy could instead hit usercopy_abort().
-copied_seq then advances by copylen, so it looks like this can be repeated
-until copied_seq reaches the FIN skb.
-
-The page-sized path seems to end up in the same place:
-
-- tcp_recv_skb() in the mapping loop returns the FIN skb.
-- recv_skip_hint becomes skb->len + gap.
-- skb_advance_to_frag() fails and the loop breaks with skb still set.
-- tcp_zc_handle_leftover() recomputes the same wrapped offset:
-
-	if (skb) {
-		offset = *seq - TCP_SKB_CB(skb)->seq;
-
-tcp_recvmsg_locked() already guards against this state:
-
-			if (WARN(before(*seq, TCP_SKB_CB(skb)->seq),
-				 "TCP recvmsg seq # bug: copied %X, seq %X, rcvnxt %X, fl %X\n",
-				 *seq, TCP_SKB_CB(skb)->seq, tp->rcv_nxt,
-				 flags))
-				break;
-
-Should the zerocopy paths also reject before(seq, TCP_SKB_CB(skb)->seq),
-or offset >= skb->len for non-FIN data, before copying? Or should the
-copied_seq accounting be repaired instead?
-
->  		if (TCP_SKB_CB(skb)->has_rxtstamp) {
->  			tcp_update_recv_tstamps(skb, tss);
->  			zc->msg_flags |= TCP_CMSG_TS;
-> @@ -2274,10 +2276,14 @@ static int tcp_zerocopy_receive(struct sock *sk,
->  			if (skb) {
->  				if (zc->recv_skip_hint > 0)
->  					break;
-> +				if (skb_queue_is_last(&sk->sk_receive_queue, skb))
-> +					break;
->  				skb = skb->next;
->  				offset = seq - TCP_SKB_CB(skb)->seq;
->  			} else {
->  				skb = tcp_recv_skb(sk, seq, &offset);
-> +				if (!skb)
-> +					break;
-
-[Severity: Medium]
-
-What does userspace see when this break fires on a page-sized request?
-This is the in-map sockmap state the commit targets: tcp_inq() is at
-least PAGE_SIZE, sk_receive_queue is empty, and the data sits in
-psock->ingress_msg.
-
-Earlier in tcp_zerocopy_receive():
-
-	if (total_bytes_to_map) {
-		...
-		zc->length = total_bytes_to_map;
-		zc->recv_skip_hint = 0;
-
-After the break, tcp_zc_handle_leftover() computes copylen as
-min(copybuf_len, 0) and returns 0. With length + copylen == 0 the call
-returns success with zc->length == 0 and zc->recv_skip_hint == 0. At the
-same time, do_tcp_getsockopt() still reports zc.inq > 0.
-
-If a FIN has been received, SOCK_DONE is set, because tcp_fin() runs at
-queue time even though the skb went to the psock. In that case this check
-returns -EIO, even though read() could still return data through
-tcp_bpf_recvmsg():
-
-	} else {
-		if (!zc->recv_skip_hint && sock_flag(sk, SOCK_DONE))
-			ret = -EIO;
-	}
-
-For a small request in the same state, recv_skip_hint stays at avail_len,
-so the caller gets a fallback hint it can use.
-
-tools/testing/selftests/net/tcp_mmap.c only falls back to read() when
-zc.recv_skip_hint != 0. With a large zc.length it would seem to retry
-forever, or abort on -EIO after a FIN.
-
-Should a NULL return here set recv_skip_hint to something like
-inq/avail_len, or report an explicit error?
-
-There is also the map-delete state. There, tcp_recv_skb() has already
-freed every non-FIN skb whose seq is past copied_seq, via
-tcp_eat_recv_skb(), before it returns NULL. With the new early return in
-tcp_zc_handle_leftover(), is that already-ACKed data now dropped
-silently? The commit message only says the checks do not consume data in
-the sockmap ingress queue.
-
->  			}
->  
->  			if (!skb_frags_readable(skb))
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124230228.3868519-1-graypanda.inzag%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124221758.3230929-1-toddfreed%40meta.com
