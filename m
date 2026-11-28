@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910334;
-	b=xca82xIx3arOBIKXPFVUP4AezJuXnbIVIp1fgChzHAbdOpmuiqB09OmdTuFwnPh5seWE
-	 k87q5HCw7sOwug057Naau14GbFgtxFvozygaZsBvXUMvGuwUFuH37UUeo9c8UYXKMFsF5
-	 doeDeGrZidpvgMG6kH27fFpmu4m9U5pgcRIIfGmgKaAkv62y+8EWT35Rp3e4wNQfL6omc
-	 wvI7bJhtEA+q2EXFnDijkPw7jtol4S2Jz3XoI2QXtuYxtw5CIPSx+cjdw8ssu3sifYJL1
-	 XjBNQ0feGpERxozJlbhrcirSn9JUvWRM2M0ZW3kcSsxAqzJj+s0Rm1/epSDk4k9Lm3w==
+	t=1795910351;
+	b=UaQb3//dqNFqQEg7zm2g6vD/9rpHnwSaqOXLtlyhCYiVZOaowpP9L7lF5WRPzkVfG3z5
+	 XGHpfvBY9MEL0nnymNm7foieZjzBzFTr4eoETY766dflld+4NfTqqxc9MLL3o+HrgAUFX
+	 fmwm3yAvF/JuPGsxnfxapUFkM0w3LZmSk/mSsfKr7j5ij4BkdmXXcCnwP6V3iZoHH02zQ
+	 5bHzLWaBP6XM1K3mjURDgHPVAq+xR5Mh+hgIO+tiHUkTmH5dHrBCi8U1NvHVn+xvkHP1K
+	 g5J+qfJEwgfGRZc/7j8oJ0VZGG1UrYsdxb56qG/QpCW2I20D2YCPs9STSdaCcy+IzKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910351;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=t2jCrn0XBQDnJAlb1mgk9niYn/JkZAyZykFy426bAJE=;
-	b=DygDYqLH9dcAhInU2lz2qpx9mtD518YxLubEbYDIm++NrUZrxuXORc7GkjfC8RbGiSAh
-	 W9XyTcgYk+/f5jZ8BZM8pH+1QWGbceU9qtZ9EOZzEoqnIsrF79OSbvsm3U7oq8BxZ2Vpr
-	 ipPNlRp8tONX6ZZ2pPLadTWYHSE5A6FwUtodJ+e3nPNl6eBx6IA77Y1l76QBZuLYTUU+c
-	 qHa21ufi77kOIvubz60OnzeOkudagWD33s/OXmUYHvF0kz3yvAsOOkm10OLigL03GC8u7
-	 4WIt1DmQZtoe4k7f4jjX0ekI0BeJ+cTZZWSyeVwf4Z/tTTdEFkAc6ipERLW8+TyNtRQ==
+	bh=0lGnMzERnsiMlT4QYXratYlxAZnBUu58H+tVdA7/PHw=;
+	b=s8aTTyW0F+NuwOc4Hc/+cVSqCFOK5lboaN0NO2mIWu15BvUI9CeNxrmaAJUcxBSNCjyJ
+	 +oJ43960Q05SebesCYg4UdxL5uQrbdFtEAu5FsKxE7OgaxzrbBnZ8QKyZOYrSPq3rfwac
+	 cA93Gzvh1xcI/hfutSq9nVO8GZ5YoA/pVMKCBNBFiQ3rJJxlnaU1FO2r5+JnNUH2v0Z78
+	 glOq1LjyGMvb+/rHWksgTCSpZlOw+GUC5tKxjKWZqQc8sQ63hNw6uT0W4t+Fkgm9fwwH8
+	 p+Wm+R2mCCxLIkg4VoWYER7YFDfoACn2wjeDthPnh8WqgFeNaotc83qghTgEVS/dLIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EfY7joaJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eLaGQC1t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 91769606A681;
-	Sat, 28 Nov 2026 23:58:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CA8F3606A324;
+	Sat, 28 Nov 2026 23:59:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EfY7joaJ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B648B1F00919;
-	Sat, 28 Nov 2026 23:58:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eLaGQC1t
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 822681F0092A;
+	Sat, 28 Nov 2026 23:59:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910334;
-	bh=t2jCrn0XBQDnJAlb1mgk9niYn/JkZAyZykFy426bAJE=;
+	s=k20260515; t=1795910350;
+	bh=0lGnMzERnsiMlT4QYXratYlxAZnBUu58H+tVdA7/PHw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EfY7joaJ7q3GeOM6fXJg3bTRCE69QVZDU8CjxmcUy/PU3XsOe3+pz+bc1xqORaoWp
-	 hOBXcUTKqneVFH2NyPuC6mwTFhEz/SGcueQZ15qKfMAAm3GUJkivnTLNbqkoFAi7DP
-	 eq7JglhzPNF4iq3tFO/4blERjtdCp4YmAYTvyzXXkA5rO/K87EQ5t36irV2d7YlvuK
-	 YHlMapH/vazDPirD2pS0pqZHJkCketXh9sYbhH1MhFTgN0ZKVafLgDrQalSCo/8IIP
-	 OmWkjgAZ66r1pAsGVfRbzPHeeGsQDGLxzluatglaSxSNGVNKQng+Q+aN1UNPsMA/IR
-	 gkPS7BVZIm9Rw==
+	b=eLaGQC1t73r7YGM2v/SYrykLF1f9TQzFjZ75t3KAVnz8+zMNFMSfVvz1lMxQOXOYM
+	 zR1KQpkJ7QDiF/LiNr6FYjrVCsp1tp2rj/stwQzHL17tzBD/UgTYA799scGFr79V5T
+	 LsMab3Icid6F0MQtinyAW5Gfn6w4xhSllDXQBI7qw8INcFvzielx+yTKP1yWf1jeOL
+	 cAqwdjlH1KuB8IH8gSq8Ujkc6tFwTrVGteA4FFUqD6QdWrBr5k6NC5wO3zVTVngsVm
+	 2xABpZVtO4oHz/54Zts2euYePqAfVVdDxFAYA9DxAwfqmGce3bw2mVcQMXACn/NN9t
+	 n9/upHG0ZG3Gw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -82,9 +82,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v8 09/29] apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
-Date: Sun, 29 Nov 2026 01:57:48 +0200
-Message-ID: <20261128235808.2369970-10-jarkko@kernel.org>
+Subject: [RFC PATCH v8 13/29] userland: Track init lifecycle via copy_process() and pid_namespace
+Date: Sun, 29 Nov 2026 01:57:52 +0200
+Message-ID: <20261128235808.2369970-14-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128235808.2369970-1-jarkko@kernel.org>
 References: <20261128235808.2369970-1-jarkko@kernel.org>
@@ -99,93 +99,195 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When move_mount() is invoked with MOVE_MOUNT_CLONE, the source mount is
-recursively loopback-cloned from the caller's mount namespace rather
-than moved or attached from a detached anonymous mount.
+A userland needs to record its init thread group's PID when bootstrapped
+and capture its exit status and UID once all processes in the userland
+have terminated, without serializing normal fork() and exit() paths
+inside the userland.
 
-Pass flags through aa_move_mount() and mediate MOVE_MOUNT_CLONE as
-MS_BIND | MS_REC while keeping from_path so AppArmor checks both source
-and destination paths against recursive bind rules.
+Commit the bootstrap child reaper and bind pid_ns->userland in
+userland_copy() after copy_process() attaches PIDs and drops
+tasklist_lock, and invoke userland_exit() from zap_pid_ns_processes()
+after the userland's PID namespace has killed and reaped all member
+tasks.
 
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/apparmor/include/mount.h |  2 +-
- security/apparmor/lsm.c           |  2 +-
- security/apparmor/mount.c         | 12 +++++++-----
- 3 files changed, 9 insertions(+), 7 deletions(-)
+ include/linux/pid_namespace.h |  4 ++++
+ include/linux/userland.h      | 15 +++++++++++++
+ kernel/fork.c                 |  4 ++++
+ kernel/pid_namespace.c        |  2 ++
+ kernel/userland.c             | 41 +++++++++++++++++++++++++++++++++++
+ 5 files changed, 66 insertions(+)
 
-diff --git a/security/apparmor/include/mount.h b/security/apparmor/include/mount.h
-index 46834f828179..d771ee240d42 100644
---- a/security/apparmor/include/mount.h
-+++ b/security/apparmor/include/mount.h
-@@ -43,7 +43,7 @@ int aa_move_mount_old(const struct cred *subj_cred,
- 		      const char *old_name);
- int aa_move_mount(const struct cred *subj_cred,
- 		  struct aa_label *label, const struct path *from_path,
--		  const struct path *to_path);
-+		  const struct path *to_path, unsigned int flags);
+diff --git a/include/linux/pid_namespace.h b/include/linux/pid_namespace.h
+index b20baaa7e62b..ef703a3b8ed5 100644
+--- a/include/linux/pid_namespace.h
++++ b/include/linux/pid_namespace.h
+@@ -15,6 +15,7 @@
+ #define MAX_PID_NS_LEVEL 32
  
- int aa_new_mount(const struct cred *subj_cred,
- 		 struct aa_label *label, const char *dev_name,
-diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
-index aefa71bc1cd2..797944de8273 100644
---- a/security/apparmor/lsm.c
-+++ b/security/apparmor/lsm.c
-@@ -751,7 +751,7 @@ static int apparmor_move_mount(const struct path *from_path,
- 	label = __begin_current_label_crit_section(&needput);
- 	if (!unconfined(label))
- 		error = aa_move_mount(current_cred(), label, from_path,
--				      to_path);
-+				      to_path, flags);
- 	__end_current_label_crit_section(label, needput);
+ struct fs_pin;
++struct userland;
  
- 	return error;
-diff --git a/security/apparmor/mount.c b/security/apparmor/mount.c
-index 4ed7b9136beb..8d3db6bfdfb6 100644
---- a/security/apparmor/mount.c
-+++ b/security/apparmor/mount.c
-@@ -423,13 +423,15 @@ int aa_mount_change_type(const struct cred *subj_cred,
+ #if defined(CONFIG_SYSCTL) && defined(CONFIG_MEMFD_CREATE)
+ /* modes for vm.memfd_noexec sysctl */
+@@ -45,6 +46,9 @@ struct pid_namespace {
+ 	struct user_namespace *user_ns;
+ 	struct ucounts *ucounts;
+ 	int reboot;	/* group exit code if this pidns was rebooted */
++#ifdef CONFIG_USERLAND
++	struct userland *userland;
++#endif
+ 	struct ns_common ns;
+ 	struct work_struct	work;
+ } __randomize_layout;
+diff --git a/include/linux/userland.h b/include/linux/userland.h
+index 364dd27f0eb0..277a0568d8e9 100644
+--- a/include/linux/userland.h
++++ b/include/linux/userland.h
+@@ -9,6 +9,7 @@
  
- int aa_move_mount(const struct cred *subj_cred,
- 		  struct aa_label *label, const struct path *from_path,
--		  const struct path *to_path)
-+		  const struct path *to_path, unsigned int flags)
+ #include <linux/refcount.h>
+ #include <linux/spinlock.h>
++#include <linux/uidgid.h>
+ #include <linux/wait.h>
+ #include <uapi/linux/userland.h>
+ 
+@@ -17,6 +18,8 @@
+ struct file;
+ struct nsproxy;
+ struct pid;
++struct pid_namespace;
++struct task_struct;
+ struct user_namespace;
+ 
+ /**
+@@ -60,6 +63,7 @@ struct userland {
+ 	struct user_namespace	*user_ns;
+ 	struct nsproxy		*ns;
+ 	struct pid		*init_pid;
++	kuid_t			init_uid;
+ 	spinlock_t		lock;		/* Guards userland lifecycle state */
+ 	wait_queue_head_t	waitq;
+ 	unsigned int		flags;
+@@ -69,6 +73,8 @@ struct userland {
+ #ifdef CONFIG_USERLAND
+ void userland_put(struct userland *c);
+ bool userland_is_file(struct file *file);
++void userland_copy(struct pid *pid, struct userland *userland);
++void userland_exit(struct pid_namespace *pid_ns, struct task_struct *tsk);
+ #else
+ static inline void userland_put(struct userland *c)
  {
- 	struct aa_profile *profile;
- 	char *to_buffer = NULL, *from_buffer = NULL;
-+	unsigned long mnt_flags = (flags & MOVE_MOUNT_CLONE) ?
-+				  (MS_BIND | MS_REC) : MS_MOVE;
- 	int error;
- 	DEFINE_AUDIT_MOUNT(ad, OP_MOUNT, subj_cred);
--	ad.mnt.flags = MS_MOVE;
-+	ad.mnt.flags = mnt_flags;
+@@ -78,6 +84,15 @@ static inline bool userland_is_file(struct file *file)
+ {
+ 	return false;
+ }
++
++static inline void userland_copy(struct pid *pid, struct userland *userland)
++{
++}
++
++static inline void userland_exit(struct pid_namespace *pid_ns,
++				 struct task_struct *tsk)
++{
++}
+ #endif /* CONFIG_USERLAND */
  
- 	AA_BUG(!label);
- 	AA_BUG(!from_path);
-@@ -441,12 +443,12 @@ int aa_move_mount(const struct cred *subj_cred,
- 	if (!to_buffer || !from_buffer)
- 		goto out;
+ #endif /* _LINUX_USERLAND_H */
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 77d6c8fc38c6..47900d577cd1 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -83,6 +83,7 @@
+ #include <linux/fs_struct.h>
+ #include <linux/magic.h>
+ #include <linux/perf_event.h>
++#include <linux/userland.h>
+ #include <linux/posix-timers.h>
+ #include <linux/user-return-notifier.h>
+ #include <linux/oom.h>
+@@ -2584,6 +2585,9 @@ __latent_entropy struct task_struct *copy_process(
+ 	syscall_tracepoint_update(p);
+ 	write_unlock_irq(&tasklist_lock);
  
--	if (!our_mnt(from_path->mnt))
-+	if (!(flags & MOVE_MOUNT_CLONE) && !our_mnt(from_path->mnt))
- 		/* moving a mount detached from the namespace */
- 		from_path = NULL;
- 	error = fn_for_each(label, profile,
- 			match_mnt(profile, to_path, to_buffer, from_path,
--				  from_buffer, NULL, MS_MOVE, NULL, false,
-+				  from_buffer, NULL, mnt_flags, NULL, false,
- 				  &ad));
- out:
- 	aa_put_buffer(to_buffer);
-@@ -467,7 +469,7 @@ int aa_move_mount_old(const struct cred *subj_cred, struct aa_label *label,
- 	if (error)
- 		return error;
++	if (likely(p->pid) && thread_group_leader(p))
++		userland_copy(pid, NULL);
++
+ 	if (pidfile)
+ 		fd_install(pidfd, pidfile);
  
--	error = aa_move_mount(subj_cred, label, &old_path, path);
-+	error = aa_move_mount(subj_cred, label, &old_path, path, 0);
- 	path_put(&old_path);
+diff --git a/kernel/pid_namespace.c b/kernel/pid_namespace.c
+index 127a5fd23e70..70606d9c5b52 100644
+--- a/kernel/pid_namespace.c
++++ b/kernel/pid_namespace.c
+@@ -24,6 +24,7 @@
+ #include <linux/sched/signal.h>
+ #include <linux/idr.h>
+ #include <linux/nstree.h>
++#include <linux/userland.h>
+ #include <uapi/linux/wait.h>
+ #include "pid_sysctl.h"
  
- 	return error;
+@@ -280,6 +281,7 @@ void zap_pid_ns_processes(struct pid_namespace *pid_ns)
+ 		current->signal->group_exit_code = pid_ns->reboot;
+ 
+ 	acct_exit_ns(pid_ns);
++	userland_exit(pid_ns, me);
+ 	return;
+ }
+ 
+diff --git a/kernel/userland.c b/kernel/userland.c
+index 7be0c4b5385b..b7aa6caecafd 100644
+--- a/kernel/userland.c
++++ b/kernel/userland.c
+@@ -92,3 +92,44 @@ bool userland_is_file(struct file *file)
+ {
+ 	return file->f_op == &userland_fops;
+ }
++
++void userland_copy(struct pid *pid, struct userland *c)
++{
++	if (likely(!c || !is_child_reaper(pid)))
++		return;
++
++	scoped_guard(spinlock, &c->lock) {
++		if (c->state != USERLAND_FORKING)
++			return;
++		refcount_inc(&c->usage);
++		ns_of_pid(pid)->userland = c;
++		WRITE_ONCE(c->init_pid, get_pid(pid));
++		WRITE_ONCE(c->state, USERLAND_RUNNING);
++	}
++}
++
++void userland_exit(struct pid_namespace *pid_ns, struct task_struct *tsk)
++{
++	struct userland *c = pid_ns->userland;
++	struct task_struct *leader;
++	kuid_t uid;
++	int status;
++
++	if (!c)
++		return;
++
++	leader = tsk->group_leader;
++	uid = task_uid(leader);
++	status = (tsk->signal->flags & SIGNAL_GROUP_EXIT) ?
++		 tsk->signal->group_exit_code : leader->exit_code;
++
++	scoped_guard(spinlock, &c->lock) {
++		c->exit_code = status;
++		c->init_uid = uid;
++		WRITE_ONCE(c->state, USERLAND_DEAD);
++	}
++
++	pid_ns->userland = NULL;
++	__wake_up(&c->waitq, TASK_NORMAL, 0, poll_to_key(EPOLLHUP));
++	userland_put(c);
++}
 -- 
 2.47.3
 
