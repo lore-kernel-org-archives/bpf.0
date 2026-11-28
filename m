@@ -1,98 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795888388;
-	b=bTHERGhg6Rxr0NwcWV83ZloQTi9WgDcGdqaLiI/Y9+aApC35abRdlqjAho11T9FUsOV+
-	 K0WhS1SJJsgkh4iS7urMYJgMfHZKg3OyQX0WM/mXbP8UPqFWg4L6+wM8q/OyDc4O4ZYQG
-	 FR5GxCKBpa5S/1YkCA+4FQed1VqRcIIBQrIias/2JB2L1XOUQdQWsZnVCe9O+i0U/Hi7+
-	 U71ZWnbixcZMPtOZISqXYOf6sJaV/5YqRpirlLvCzd2+QZzae/0ykN+QkoQHKSLEW7XB3
-	 fI7+J194FsK7qNTTyoSbx+VKne/05m3U7wKqs09YPAaTDJ5EalgmkWGEsO3kCyFKOfg==
+	t=1795888509;
+	b=XDcziySZIYiwubZ3w11XV5HrUzCzyr0t81sqmQV/BBHcExL4QGuKVH4INJOqQdwS2JsS
+	 2CLJeSKzFuKctmgtwHv2jcdLk7jf2mLQcqa8E/B4oWTbG4OvE4CF7YwE4g2G2IIgfz+sf
+	 nloEVeR5BefoiGPErnpF+yyyePWMqb0qiUT4OChehgyYW6QxY6+BRSiTB4PReqcHasbdn
+	 j4B14SsJx1OhCpJIfagPnd3vQ6YESZvcU5Hn7MoVPmGVMz84rPcNRXp/BbmB323tAG7nP
+	 2VWV9U0IOAZHn6eCd4TNTCv0PBBgGb3EWIFOYqeFNZUAbiamv/RIZINao9EiU7S/qnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795888388;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
-	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=dW8fV5BhpFKTL9BnhpD8Sjy34YF2VbyezCmdTf5pcpM=;
-	b=WXSKqmMxHHYXyxd17DcjfI4RRMlwaAb1zlJVOdT7wgCIqlSdj1nHKYkwpoAtL8uRI2iK
-	 alX9oAmmBGwz/JwC2loD910RWC+f6he6c8+iAAg0bisSsTDwtYS8vsUVQGdGcnuQDhpa3
-	 eIsyBXbfnfsMnUK5R8d9gA/FU0aVEWykcOK1g2Ea3zk7IW53ccYDE7XJX4d6eHtlnVLDV
-	 BGCjEGSyS4zJVgXJWoswfXxk38DSdDbPq5oYYJjt5RklAoSYFpNu87qz7NFunIEZ35csE
-	 lxwZtSb4IKyDSSMUvzdQZZM4i7FGVi7RHbDzF8jA4CIDIFzfnDvO2MMS+ZGGc6zAxtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795888509;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=diPCJctt28WKiNtraULbGiIzJdaRnPUyrGlCnKZMbGQ=;
+	b=mObbIfqBCZqY1aOKAqCQxk6aOJtnvQS/FNTBPTstklR7AIcRGo3kIn46Lzg2N9HLeO+Y
+	 4kU7cRxzPAwJw1t3oF8oLradFPZ/1reRy8c9VbSwEeKNwVttV7ftvRpnJ6dj9p1Ts1HiV
+	 vzai0wTIVub7Gssf8ICRvl+mcYcRVKnjbzcrFHkNcnJLTR/LhiKKWocoZFDSw9nHKA1Fm
+	 38n34KJkIzkL4f/fz293udScc4a6wSN20Dhnd3LAY1ia6b4NXuKQ3OuGoOkE1OidOo/4J
+	 QsLI59170cuC9BO5iOMILbC/Az9zn1nL6ZS13ZXZN3ZtQ1/wTN9mMqAripGmFrceJeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BJP7LG1B;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4RKCAgd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB4E606A321
-	for <bpf@vger.kernel.org>; Sat, 28 Nov 2026 17:53:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BB4E606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1AE88606A323;
+	Sat, 28 Nov 2026 17:55:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BJP7LG1B
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so5829989b3a.3
-        for <bpf@vger.kernel.org>; Sat, 28 Nov 2026 09:53:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795888388; x=1796493188; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dW8fV5BhpFKTL9BnhpD8Sjy34YF2VbyezCmdTf5pcpM=;
-        b=BJP7LG1B1vTPfPU2xFOFZbjor2mdE7woVso8fnUAgAfb4xccNmyGsfZh9YeU7DKziw
-         CYjdxkAiDmsd59ZZOcFFv7Cwgq2iBEL1/aWM9c8qMkbnYwfL7lklSh2YSPR92lXTikFz
-         WF+ix8sWMDX0fZLkAw+8SM2gNYxsId6xtxB7+7KjjKrBPWp1REYlNrvnMg4URZIq0gYW
-         JxGaT12CO8BdlU0rN9PlFfIyKxXktXytABsGiPki3R4n2H/ZhfHqM7G6iknhrNIVNaLK
-         9vKYQvpPUOW7RTyrvn8/w38qeePcepSRCGIL128zpMNJVpWCv6AavmxUJWg23U2x8bu/
-         g3kw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795888388; x=1796493188;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dW8fV5BhpFKTL9BnhpD8Sjy34YF2VbyezCmdTf5pcpM=;
-        b=ShWDxAofiWKMZaStZ9Jd9H+PjTUxldn43XFMdvlxd5sUdlVMoZAkrvgraNBucrZMJa
-         Sf4lOfK9wDkbbxf1bqN/Hp/sy2U4hj2JdKCg91UgzW/+bnbNo21F3gc9W+XAaukVZ89x
-         cVKB+kQ48Zua8b5Nbv4YIB0abwqF2QmZRcqZ81t5EwDaHbPgvDx/r8/M1m5ZjSzULqm/
-         p/tBocC1NsBrQiESW/wDt62hH9uZUCLovzu8aUQTDfMfaGeQIDCTuD3K0N/9IsrGHwdO
-         00lzVzQhFH+3pXO4fetrgHbYhr3i9YK7Ss4SokfhfyvkMd2PlQcOEoErYzI5GbywUFSe
-         16oQ==
-X-Gm-Message-State: APuU4Z+IAtaXQNHlvzgg6oLQt/UgS2gUPTfdvqXg0h8vICk1To++g9NZ
-	BEGieXYExPjuROn2Aayn4HEdlolL/+AQr7zsDJDV9wrgFzKnPyHY1lIa
-X-Gm-Gg: AZFdTZed3gL5FWoG3iBesv26u+8zGkr1ETbEdiWTizLzh9mG7V0zBHLFj0vDmBpLgIJ
-	8rNEeYVSUuRO0UOsLl0knV3+4tVG3vrHwhtePMHAtly/x2e3/B+b4GWBrZU+3OZdjc5vr+Kku9R
-	n3nQE7+PCZ4b+KcvsCjU2bVZIGuEuL7bYZh9g9ERVf+2t9IKf5dVcjuePQ2jRNa9bHEk5rgiIq4
-	X1RFy+mzpb59K16JlwOwd7ZJntFGMyFAN+IZ0GG/3rPdgDk8P2Dl2ZHlh7Nu+bEVqCO6Ah2LQJk
-	ja9yAbj5mvOFrh4rTJtX8UkEL1fSO/U6sLn+EnL5Zr49QUBPnCAAE/ciVhZVkNrsGqHgnHr8Ubo
-	94jYZSTL1KdC1AZX1RewMRxe18wV1XdBbCDZeuuDiNNN5dKl5SdGfejkEiG2hr5EU8q0rJXEnBf
-	4yJFBqEJ6YScubBICqK7K0zAnn6jLBGElg/7Nu1/yrhW9QBj1EULNc3U0dvAyp5FyVKCg/wyCjb
-	2+RZvV6Ys9I57UqRLqO5YyiWAi1wDVwXnxr3NMVZjq3R8rcxLAQRzv6SgGqtLOTxeN+/j2WjaAF
-	hfeY/5J2u2zW3tiq7F8IUSbUMgMHcAi/R+s0lBDFjuDU7nEkjHmsayMWdbkXjaIjNXHAoc1C8xV
-	gfqp5Vif97m+f5sy9P73JtQs0QbxNApjN2RM=
-X-Received: by 2002:a05:6a00:4391:b0:899:5183:acdb with SMTP id d2e1a72fcca58-8c8796a7efemr25148090b3a.1.1795888387284;
-        Sat, 28 Nov 2026 09:53:07 -0800 (PST)
-Received: from localhost ([153.61.198.253])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c05fsm14713220b3a.17.2026.11.28.09.53.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 28 Nov 2026 09:53:06 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 28 Nov 2026 17:53:06 +0000
-Message-Id: <DN71AV8VDTH6.1S8NU2DSICAU0@gmail.com>
-Cc: <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v2 1/2] selftests/bpf: Move FUNC_REG_ARG_CNT to
- bpf_arch_regs.h
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Tiezhu Yang" <yangtiezhu@loongson.cn>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>
-In-Reply-To: <20261128091007.25084-2-yangtiezhu@loongson.cn>
-References: <20261128091007.25084-1-yangtiezhu@loongson.cn> <20261128091007.25084-2-yangtiezhu@loongson.cn>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4RKCAgd
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E340C1F00898;
+	Sat, 28 Nov 2026 17:55:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795888508;
+	bh=diPCJctt28WKiNtraULbGiIzJdaRnPUyrGlCnKZMbGQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=E4RKCAgdvAEPsLkv1go0Ewse7BOnAd67hKljyOA1cezEp2CIKw+DZFQ4K44qMULqj
+	 Klrv1XecPHZ+Ku1tRMwfOHYLjpTYMPkDbC5K6GNmcu2yRVN/M9iVeiCGGtlupgxzth
+	 0oTvOGIS8MUxX1Dm5hdP2pAFGbOwPZe6DyWnLt4mcbJeyyUbL38y4XswdlFI4Tqhl+
+	 h/UZIOyMhlLLkj5imqj0U35X01YbEvTM8tWcYUIL2midmsPlno+DGq+3OchTN1rema
+	 LPYqELdNo/7On7s7lK35L5WGa62oWAwZtQ0wldj3B+zYllZm9DrDjDFxgBrTx3n18q
+	 29zfNg2NPDmSg==
+Date: Sat, 28 Nov 2026 19:55:04 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, Jan Kara <jack@suse.cz>,
+	Jeff Layton <jlayton@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v7 00/26] userland: Userland containers
+Message-ID: <awsVeNYhLWEhZYId@kernel.org>
+References: <20261122193539.3334213-1-jarkko@kernel.org>
+ <awYJnFNt9kkBqj59@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -102,91 +80,29 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awYJnFNt9kkBqj59@kernel.org>
 
-On Sat, Nov 28, 2026 at 01:10 AM Tiezhu Yang <yangtiezhu@loongson.cn> wrote:
-> prog_tests/uprobe_autoattach.c and progs/test_uprobe_autoattach.c
-> to fix silent assertion skips.
+On Wed, Nov 25, 2026 at 12:03:08AM +0200, Jarkko Sakkinen wrote:
+> 1. Rebased RFC v7 patches with refined LSM support and fixes to the
+>    known issues as of today:
+>    https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=userland
+> 2. SystemD patches:
+>    https://github.com/jarkkojs/systemd/commits/userland/
 
-riscv still skips arg6, arg7 and arg8.
+Bubblewrap: https://github.com/jarkkojs/bubblewrap/commits/userland
 
-> +#elif defined(__TARGET_ARCH_riscv) || defined(__riscv__)
-> +#define FUNC_REG_ARG_CNT 8
-> +#else
-> +/* default to 5 for others */
-> +#define FUNC_REG_ARG_CNT 5
-> +#endif
+README.md update explains all this:
 
-User space doesn't need this macro.
-The skeleton takes the size of a[] from BTF.
-No need for a new header and a Makefile.skel rule.
+	When supported by the running kernel, bubblewrap opportunistically uses
+	userns_set_idmap() to configure user namespace ID mappings and
+	userland_open() with CLONE_INTO_USERLAND to populate the sandbox mount
+	namespace directly without pivot_root(), falling back to
+	/proc/<pid>/{uid_map,setgroups,gid_map} and classic namespace cloning
+	otherwise.
 
-The diff replaces both patches. 
+Podman ought to be similar wiring as SystemD so that does not have as
+much demonstrative value (but would be equally trivial to accomplish).
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_autoattach.c b/tools/testing/selftests/bpf/prog_tests/uprobe_autoattach.c
-index d5b3377..5d9e016 100644
---- a/tools/testing/selftests/bpf/prog_tests/uprobe_autoattach.c
-+++ b/tools/testing/selftests/bpf/prog_tests/uprobe_autoattach.c
-@@ -17,7 +17,7 @@ void test_uprobe_autoattach(void)
- {
- 	const char *devnull_str = "/dev/null";
- 	struct test_uprobe_autoattach *skel;
--	int trigger_ret;
-+	int trigger_ret, i;
- 	FILE *devnull;
- 
- 	skel = test_uprobe_autoattach__open_and_load();
-@@ -49,24 +49,8 @@ void test_uprobe_autoattach(void)
- 		  "check_uretprobe_byname2_rc");
- 	ASSERT_EQ(skel->bss->uretprobe_byname2_ran, 4, "check_uretprobe_byname2_ran");
- 
--	ASSERT_EQ(skel->bss->a[0], 1, "arg1");
--	ASSERT_EQ(skel->bss->a[1], 2, "arg2");
--	ASSERT_EQ(skel->bss->a[2], 3, "arg3");
--#if FUNC_REG_ARG_CNT > 3
--	ASSERT_EQ(skel->bss->a[3], 4, "arg4");
--#endif
--#if FUNC_REG_ARG_CNT > 4
--	ASSERT_EQ(skel->bss->a[4], 5, "arg5");
--#endif
--#if FUNC_REG_ARG_CNT > 5
--	ASSERT_EQ(skel->bss->a[5], 6, "arg6");
--#endif
--#if FUNC_REG_ARG_CNT > 6
--	ASSERT_EQ(skel->bss->a[6], 7, "arg7");
--#endif
--#if FUNC_REG_ARG_CNT > 7
--	ASSERT_EQ(skel->bss->a[7], 8, "arg8");
--#endif
-+	for (i = 0; i < ARRAY_SIZE(skel->bss->a); i++)
-+		ASSERT_EQ(skel->bss->a[i], i + 1, "arg");
- 
- 	fclose(devnull);
- cleanup:
-diff --git a/tools/testing/selftests/bpf/progs/bpf_misc.h b/tools/testing/selftests/bpf/progs/bpf_misc.h
-index 6b930cb..8a30827 100644
---- a/tools/testing/selftests/bpf/progs/bpf_misc.h
-+++ b/tools/testing/selftests/bpf/progs/bpf_misc.h
-@@ -270,6 +270,8 @@
- #define FUNC_REG_ARG_CNT 6
- #elif defined(__TARGET_ARCH_riscv) || defined(__riscv__)
- #define FUNC_REG_ARG_CNT 8
-+#elif defined(__TARGET_ARCH_loongarch)
-+#define FUNC_REG_ARG_CNT 8
- #else
- /* default to 5 for others */
- #define FUNC_REG_ARG_CNT 5
-diff --git a/tools/testing/selftests/bpf/progs/test_uprobe_autoattach.c b/tools/testing/selftests/bpf/progs/test_uprobe_autoattach.c
-index da4bf89..e59a4b8 100644
---- a/tools/testing/selftests/bpf/progs/test_uprobe_autoattach.c
-+++ b/tools/testing/selftests/bpf/progs/test_uprobe_autoattach.c
-@@ -20,7 +20,7 @@ int uretprobe_byname2_ran = 0;
- 
- int test_pid;
- 
--int a[8];
-+int a[FUNC_REG_ARG_CNT];
- 
- /* This program cannot auto-attach, but that should not stop other
-  * programs from attaching.
-
-pw-bot: cr
+Br, Jarkko
