@@ -1,102 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795887590;
-	b=d8aLRPcIEXKvFg37OThrbNVi3Ucp84Lem7ZND9z3aQqwqC+wAoeZI2f8A6cH5T7gc0cx
-	 BU+14RwuEy5iG0t1huWFMZXiBY27Q071y0qbWwlWnu9VsHo8Cbt5h/9loPmrPgMnDjbDz
-	 xDL8ogafYPBCw9OQOLbjtVrjUOepxr1RSikpsdagfprp4p3IusXcRcfT5zlN9mTYTgTH6
-	 /rIll4uEm9DXzG9F7C1wgSxTjcxRO0WXRlxixoHXp78oncBsNXPL4ZxT29g4g1VR0P9Ut
-	 b72NlI346Ee1CMWDJfxuwxxwtfkIVGbOfe07KhH2NuVkEinOrl3Bu7PaR0b8E/erVxA==
+	t=1795888388;
+	b=bTHERGhg6Rxr0NwcWV83ZloQTi9WgDcGdqaLiI/Y9+aApC35abRdlqjAho11T9FUsOV+
+	 K0WhS1SJJsgkh4iS7urMYJgMfHZKg3OyQX0WM/mXbP8UPqFWg4L6+wM8q/OyDc4O4ZYQG
+	 FR5GxCKBpa5S/1YkCA+4FQed1VqRcIIBQrIias/2JB2L1XOUQdQWsZnVCe9O+i0U/Hi7+
+	 U71ZWnbixcZMPtOZISqXYOf6sJaV/5YqRpirlLvCzd2+QZzae/0ykN+QkoQHKSLEW7XB3
+	 fI7+J194FsK7qNTTyoSbx+VKne/05m3U7wKqs09YPAaTDJ5EalgmkWGEsO3kCyFKOfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795887590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795888388;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=DPsvdnhtcQ/tR4f8xsM9lCoZbg2vyp43Jjo6UrqTse8=;
-	b=5d/xh9lJAsiAZ3eUgU5xZDFXcNp9808Xx+eJOdZ/nBwyAGkLhZG/VYivo9Ju+1UULLT+
-	 /GhPbGhgpVlmYR4fcXr8qfEi/vZtqB1WJOrOLdEed4x8CFS8yC3nV4T5PTydQiVSD5BWX
-	 nQa2c+v16NHjyAc6J1kMGi4Zc6pzHIeGSl3oZIPsbJ7xApzOnSpFBfZAbHdjVAs6yAMkm
-	 8u2fpgk/2MNbMLVjhmR5nhvacId9+VoIBHk5OhNuZ/BsoAk4ihtKHLriYiQnOYA9KYG2R
-	 H1TUFsXL14uhfGWWd6EXL4oRoBRTN2TtVWCx7MUg0Aem/81vF3UnLclMlRI/SYWzc0g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
+	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=dW8fV5BhpFKTL9BnhpD8Sjy34YF2VbyezCmdTf5pcpM=;
+	b=WXSKqmMxHHYXyxd17DcjfI4RRMlwaAb1zlJVOdT7wgCIqlSdj1nHKYkwpoAtL8uRI2iK
+	 alX9oAmmBGwz/JwC2loD910RWC+f6he6c8+iAAg0bisSsTDwtYS8vsUVQGdGcnuQDhpa3
+	 eIsyBXbfnfsMnUK5R8d9gA/FU0aVEWykcOK1g2Ea3zk7IW53ccYDE7XJX4d6eHtlnVLDV
+	 BGCjEGSyS4zJVgXJWoswfXxk38DSdDbPq5oYYJjt5RklAoSYFpNu87qz7NFunIEZ35csE
+	 lxwZtSb4IKyDSSMUvzdQZZM4i7FGVi7RHbDzF8jA4CIDIFzfnDvO2MMS+ZGGc6zAxtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="i/ipviWc";
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BJP7LG1B;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3497E606A321
-	for <bpf@vger.kernel.org>; Sat, 28 Nov 2026 17:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3497E606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB4E606A321
+	for <bpf@vger.kernel.org>; Sat, 28 Nov 2026 17:53:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BB4E606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i/ipviWc
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so1726125a91.3
-        for <bpf@vger.kernel.org>; Sat, 28 Nov 2026 09:39:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BJP7LG1B
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so5829989b3a.3
+        for <bpf@vger.kernel.org>; Sat, 28 Nov 2026 09:53:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795887589; x=1796492389; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DPsvdnhtcQ/tR4f8xsM9lCoZbg2vyp43Jjo6UrqTse8=;
-        b=i/ipviWcrQbf050UlNPYi8iFBOOLA44Z0qvA0fkZVlHK6U73/wnwLXMG7+FjBvOzJD
-         ebdm2E0c9GDzkERZE9mIevqSjmb8gFI3P6mZCv1m5pZjVuIVa3Zxt9n9uNXcdEhGSSGS
-         S5NW7xaYgsssrGF4ZAtlf083GtHZeaOIeT5KqlWiubDQzp4K/npPRToo0UTOppjhGZSM
-         N1MAcVJwYy96KdaxcMH95GL3hEWmRP6fSZdxb53ddyqUjHxId42GG4u2461y6avayZws
-         6YvhV2P898BIgTptvTv1yIe/bYerm6GVSP5y3+fuEVEiImTvsOBJe9q+MUEsfG/QyNxp
-         eFZg==
+        d=gmail.com; s=20260707; t=1795888388; x=1796493188; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dW8fV5BhpFKTL9BnhpD8Sjy34YF2VbyezCmdTf5pcpM=;
+        b=BJP7LG1B1vTPfPU2xFOFZbjor2mdE7woVso8fnUAgAfb4xccNmyGsfZh9YeU7DKziw
+         CYjdxkAiDmsd59ZZOcFFv7Cwgq2iBEL1/aWM9c8qMkbnYwfL7lklSh2YSPR92lXTikFz
+         WF+ix8sWMDX0fZLkAw+8SM2gNYxsId6xtxB7+7KjjKrBPWp1REYlNrvnMg4URZIq0gYW
+         JxGaT12CO8BdlU0rN9PlFfIyKxXktXytABsGiPki3R4n2H/ZhfHqM7G6iknhrNIVNaLK
+         9vKYQvpPUOW7RTyrvn8/w38qeePcepSRCGIL128zpMNJVpWCv6AavmxUJWg23U2x8bu/
+         g3kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795887589; x=1796492389;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1795888388; x=1796493188;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DPsvdnhtcQ/tR4f8xsM9lCoZbg2vyp43Jjo6UrqTse8=;
-        b=gMbrhAXE2UzA2VfeTBvZQpmhhrNqgmk4if/arhb0ayxRj56kkRui5RAZLFf9XRsPvZ
-         oAmHmiVtwBeE91rxOUOQS/q1jp1A+PJmr/E5fpfSG+aUIvL+v9XqCLPEUXO2l6sJ5VRU
-         LXLJ2QudvcjM69Q2cgYeJmSwiOgazM/Z7KhbIaNncqZgF1Pf1Oqhnlu2S/EP1Z5/PCyw
-         e1jMoPnKE19nCcsZNuGO95fUOBaym7IChdIstv2/A1YtcV8519DiLQDGDFaoZYDk/5fl
-         yymiSLvh2SgP/HpUeP007CNpN61PyStZDlZ20Toau/HS43u7b4nCHvJiEWKVvB5nXNN3
-         +oNw==
-X-Forwarded-Encrypted: i=1; AL+hErHbcbsZ3p+IgyGXBOlnnHQzBTw6X/jTZdx1zm61rTqFtMlWDFrLomH8hcGmAqbK3GHk+c8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8LOod2E+dTlbEnwUOwscsW437CINlFG2E+DWTPYZwYBy4gKeFt
-	7YwjACWQHYftFXlW60tHprsjUx7MD7b/3DEB6MwGRwcsH73pB2Heq1dz
-X-Gm-Gg: AZFdTZcBhD4taCTQ+ahbgFPSfjQtRWJaq7Wa90iQtePboCJz9UuM+t4+UZvqAhq+7N0
-	+eHcTjhlnuGDWQqhTfOQyAP19BSo0nqkPGnVnQ7vM63VrnBv679k+OjR5XuvQrGx7/lzcBp6LSK
-	1Gn6eCu4nl6Cs1Iepo/+feBgvjnoNeBoUnc8cEVYAeyvA1eDut4TAQm1bTX6iZMZQ3AYuEj38Y3
-	rxkOgkVFawKx4nuns+XKERlvlSfrcb6cNzOiHxgIAljx5As+/WkBkLYt6o3nwl5E3clKUUVGKhY
-	DMjqfpoHzKSEEp4ZiRRvfMdyuNZ5Nc1JJ9TToY7XPt0orQ3wXvOhHtTHA/Iham40WJYCxoH71np
-	EFI20YX4EQ0b7ac34/6kHnHx2G51gJY0icF0UBr4dYkNstp0xCy9FKIO59PGbIy3Jl8zYZLE93P
-	mtPqC7q860uCxJ/yqWWp+/NfDuRuZ595ImWxthNz1AjSnv754uaBz+/7fcuZW7yG5OsdpGAi8Bu
-	6iDkpWc9aZWx8beXymm3djG//H08wuA4WnhkYlGFNwxZITNW5mWPx+ScUO5o5dEHPbC6M642Rfv
-	prcc5Ezx8Kp/MQNG+1qBtXlG7TzFlWfxadVZPMv1hmFQpoKtbfU7LwZffFJrBmapUWCt66fD3zK
-	YkU+ikE9LD0Oec/kOLMM7XuDjsfZOMCl8WA==
-X-Received: by 2002:a17:90b:2701:b0:3aa:fdad:7d6e with SMTP id 98e67ed59e1d1-3b41c8d9224mr27424178a91.10.1795887589397;
-        Sat, 28 Nov 2026 09:39:49 -0800 (PST)
+        bh=dW8fV5BhpFKTL9BnhpD8Sjy34YF2VbyezCmdTf5pcpM=;
+        b=ShWDxAofiWKMZaStZ9Jd9H+PjTUxldn43XFMdvlxd5sUdlVMoZAkrvgraNBucrZMJa
+         Sf4lOfK9wDkbbxf1bqN/Hp/sy2U4hj2JdKCg91UgzW/+bnbNo21F3gc9W+XAaukVZ89x
+         cVKB+kQ48Zua8b5Nbv4YIB0abwqF2QmZRcqZ81t5EwDaHbPgvDx/r8/M1m5ZjSzULqm/
+         p/tBocC1NsBrQiESW/wDt62hH9uZUCLovzu8aUQTDfMfaGeQIDCTuD3K0N/9IsrGHwdO
+         00lzVzQhFH+3pXO4fetrgHbYhr3i9YK7Ss4SokfhfyvkMd2PlQcOEoErYzI5GbywUFSe
+         16oQ==
+X-Gm-Message-State: APuU4Z+IAtaXQNHlvzgg6oLQt/UgS2gUPTfdvqXg0h8vICk1To++g9NZ
+	BEGieXYExPjuROn2Aayn4HEdlolL/+AQr7zsDJDV9wrgFzKnPyHY1lIa
+X-Gm-Gg: AZFdTZed3gL5FWoG3iBesv26u+8zGkr1ETbEdiWTizLzh9mG7V0zBHLFj0vDmBpLgIJ
+	8rNEeYVSUuRO0UOsLl0knV3+4tVG3vrHwhtePMHAtly/x2e3/B+b4GWBrZU+3OZdjc5vr+Kku9R
+	n3nQE7+PCZ4b+KcvsCjU2bVZIGuEuL7bYZh9g9ERVf+2t9IKf5dVcjuePQ2jRNa9bHEk5rgiIq4
+	X1RFy+mzpb59K16JlwOwd7ZJntFGMyFAN+IZ0GG/3rPdgDk8P2Dl2ZHlh7Nu+bEVqCO6Ah2LQJk
+	ja9yAbj5mvOFrh4rTJtX8UkEL1fSO/U6sLn+EnL5Zr49QUBPnCAAE/ciVhZVkNrsGqHgnHr8Ubo
+	94jYZSTL1KdC1AZX1RewMRxe18wV1XdBbCDZeuuDiNNN5dKl5SdGfejkEiG2hr5EU8q0rJXEnBf
+	4yJFBqEJ6YScubBICqK7K0zAnn6jLBGElg/7Nu1/yrhW9QBj1EULNc3U0dvAyp5FyVKCg/wyCjb
+	2+RZvV6Ys9I57UqRLqO5YyiWAi1wDVwXnxr3NMVZjq3R8rcxLAQRzv6SgGqtLOTxeN+/j2WjaAF
+	hfeY/5J2u2zW3tiq7F8IUSbUMgMHcAi/R+s0lBDFjuDU7nEkjHmsayMWdbkXjaIjNXHAoc1C8xV
+	gfqp5Vif97m+f5sy9P73JtQs0QbxNApjN2RM=
+X-Received: by 2002:a05:6a00:4391:b0:899:5183:acdb with SMTP id d2e1a72fcca58-8c8796a7efemr25148090b3a.1.1795888387284;
+        Sat, 28 Nov 2026 09:53:07 -0800 (PST)
 Received: from localhost ([153.61.198.253])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d135e9sm46725942a91.4.2026.11.28.09.39.48
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c05fsm14713220b3a.17.2026.11.28.09.53.06
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 28 Nov 2026 09:39:49 -0800 (PST)
+        Sat, 28 Nov 2026 09:53:06 -0800 (PST)
 Content-Type: text/plain; charset=UTF-8
-Date: Sat, 28 Nov 2026 17:39:48 +0000
-Message-Id: <DN710OLH9HHX.1ZTIKOGZ6L7LG@gmail.com>
-Subject: Re: [PATCH v4] rcu: Mark rcu_read_unlock_special() notrace
+Date: Sat, 28 Nov 2026 17:53:06 +0000
+Message-Id: <DN71AV8VDTH6.1S8NU2DSICAU0@gmail.com>
+Cc: <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH bpf-next v2 1/2] selftests/bpf: Move FUNC_REG_ARG_CNT to
+ bpf_arch_regs.h
 From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Sechang Lim" <rhkrqnwk98@gmail.com>, "Paul E. McKenney"
- <paulmck@kernel.org>, "Frederic Weisbecker" <frederic@kernel.org>, "Neeraj
- Upadhyay" <neeraj.upadhyay@kernel.org>, "Joel Fernandes"
- <jfern@kernel.org>, "Josh Triplett" <josh@joshtriplett.org>, "Boqun Feng"
- <boqun@kernel.org>, "Uladzislau Rezki" <urezki@gmail.com>
-Cc: "Steven Rostedt" <rostedt@goodmis.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Lai Jiangshan" <jiangshanlai@gmail.com>,
- "Zqiang" <qiang.zhang@linux.dev>, "Puranjay Mohan" <puranjay@kernel.org>,
- "Bradley Morgan" <bradley.morgan@linux.dev>, <rcu@vger.kernel.org>,
- <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261128061955.174288-1-rhkrqnwk98@gmail.com>
-References: <20261128061955.174288-1-rhkrqnwk98@gmail.com>
+To: "Tiezhu Yang" <yangtiezhu@loongson.cn>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>
+In-Reply-To: <20261128091007.25084-2-yangtiezhu@loongson.cn>
+References: <20261128091007.25084-1-yangtiezhu@loongson.cn> <20261128091007.25084-2-yangtiezhu@loongson.cn>
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -108,11 +103,90 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Fri, Nov 27, 2026 at 10:19 PM Sechang Lim <rhkrqnwk98@gmail.com> wrote:
-> Mark rcu_read_unlock_special() notrace. rcu_unlock_needs_exp_handling()
-> also runs with .s set, so mark it notrace too.
+On Sat, Nov 28, 2026 at 01:10 AM Tiezhu Yang <yangtiezhu@loongson.cn> wrote:
+> prog_tests/uprobe_autoattach.c and progs/test_uprobe_autoattach.c
+> to fix silent assertion skips.
 
-Paul, Joel,
-pls take it via rcu tree.
+riscv still skips arg6, arg7 and arg8.
 
-Acked-by: Alexei Starovoitov <ast@kernel.org>
+> +#elif defined(__TARGET_ARCH_riscv) || defined(__riscv__)
+> +#define FUNC_REG_ARG_CNT 8
+> +#else
+> +/* default to 5 for others */
+> +#define FUNC_REG_ARG_CNT 5
+> +#endif
+
+User space doesn't need this macro.
+The skeleton takes the size of a[] from BTF.
+No need for a new header and a Makefile.skel rule.
+
+The diff replaces both patches. 
+
+diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_autoattach.c b/tools/testing/selftests/bpf/prog_tests/uprobe_autoattach.c
+index d5b3377..5d9e016 100644
+--- a/tools/testing/selftests/bpf/prog_tests/uprobe_autoattach.c
++++ b/tools/testing/selftests/bpf/prog_tests/uprobe_autoattach.c
+@@ -17,7 +17,7 @@ void test_uprobe_autoattach(void)
+ {
+ 	const char *devnull_str = "/dev/null";
+ 	struct test_uprobe_autoattach *skel;
+-	int trigger_ret;
++	int trigger_ret, i;
+ 	FILE *devnull;
+ 
+ 	skel = test_uprobe_autoattach__open_and_load();
+@@ -49,24 +49,8 @@ void test_uprobe_autoattach(void)
+ 		  "check_uretprobe_byname2_rc");
+ 	ASSERT_EQ(skel->bss->uretprobe_byname2_ran, 4, "check_uretprobe_byname2_ran");
+ 
+-	ASSERT_EQ(skel->bss->a[0], 1, "arg1");
+-	ASSERT_EQ(skel->bss->a[1], 2, "arg2");
+-	ASSERT_EQ(skel->bss->a[2], 3, "arg3");
+-#if FUNC_REG_ARG_CNT > 3
+-	ASSERT_EQ(skel->bss->a[3], 4, "arg4");
+-#endif
+-#if FUNC_REG_ARG_CNT > 4
+-	ASSERT_EQ(skel->bss->a[4], 5, "arg5");
+-#endif
+-#if FUNC_REG_ARG_CNT > 5
+-	ASSERT_EQ(skel->bss->a[5], 6, "arg6");
+-#endif
+-#if FUNC_REG_ARG_CNT > 6
+-	ASSERT_EQ(skel->bss->a[6], 7, "arg7");
+-#endif
+-#if FUNC_REG_ARG_CNT > 7
+-	ASSERT_EQ(skel->bss->a[7], 8, "arg8");
+-#endif
++	for (i = 0; i < ARRAY_SIZE(skel->bss->a); i++)
++		ASSERT_EQ(skel->bss->a[i], i + 1, "arg");
+ 
+ 	fclose(devnull);
+ cleanup:
+diff --git a/tools/testing/selftests/bpf/progs/bpf_misc.h b/tools/testing/selftests/bpf/progs/bpf_misc.h
+index 6b930cb..8a30827 100644
+--- a/tools/testing/selftests/bpf/progs/bpf_misc.h
++++ b/tools/testing/selftests/bpf/progs/bpf_misc.h
+@@ -270,6 +270,8 @@
+ #define FUNC_REG_ARG_CNT 6
+ #elif defined(__TARGET_ARCH_riscv) || defined(__riscv__)
+ #define FUNC_REG_ARG_CNT 8
++#elif defined(__TARGET_ARCH_loongarch)
++#define FUNC_REG_ARG_CNT 8
+ #else
+ /* default to 5 for others */
+ #define FUNC_REG_ARG_CNT 5
+diff --git a/tools/testing/selftests/bpf/progs/test_uprobe_autoattach.c b/tools/testing/selftests/bpf/progs/test_uprobe_autoattach.c
+index da4bf89..e59a4b8 100644
+--- a/tools/testing/selftests/bpf/progs/test_uprobe_autoattach.c
++++ b/tools/testing/selftests/bpf/progs/test_uprobe_autoattach.c
+@@ -20,7 +20,7 @@ int uretprobe_byname2_ran = 0;
+ 
+ int test_pid;
+ 
+-int a[8];
++int a[FUNC_REG_ARG_CNT];
+ 
+ /* This program cannot auto-attach, but that should not stop other
+  * programs from attaching.
+
+pw-bot: cr
