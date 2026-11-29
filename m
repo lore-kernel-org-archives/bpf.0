@@ -1,49 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795921285;
-	b=yyvNUmRy50een+cfl9m3MWg2mxBq25u/NZxbnlodAASQ2IpXUYnEAek9aF+jV6iqARqD
-	 D9Mlsx358dXtxxz4R86zWfxL2pzErtSqcem1a+gRGrofJ/45EEw2QRPsSqDI4bee1HXiG
-	 gzm38UiSU1HMUCRi/RDE4NofrSiFEnlnTUFGdOVBAHXyepUt/TDYlRkQeO5miBPCJCNzM
-	 g6dJLG5xmHMYKuoKjPeO0I1hirOB04nZryw2vdCldIar0ja059WlwbMQmbubU53iMxFi0
-	 C0oZqzoS+WSat3enDQUJ+2fCsPyRsgpauNHT4GFlf+Fx2CoYFXuRph85n7fYgUu0sbQ==
+	t=1795923508;
+	b=YB6IyjsaSPHZWYzR4jjEzRZci/EztcdIJnrTYfBqvTnnG+ypx92azlUgr9yUBQKaaW8I
+	 B356mv6G/hWm6JCl9U0PUo6GXg67Dz3k+GnK/xguB0qjkfvn5ziQmdqr4GlhUMeulpz+v
+	 JRV4OzNr1cMSSp/iobpADVCUUcP4/h3vI7lueY9A6dpdhHEZSGUH/yhEXsM4KmFi906Lk
+	 ZADnZbGN+AFS0H2zuhpzwyAupLc/2X0L2KAVm4S1GA7Z8h7sOEBl+G42ojhqbGq+2N9EC
+	 vi/etHiFKhr4ar0exDPBcR7wucFIW3tl2TZ4FAl1BamIkPWNHP4uI0w3jWMAaUTzHcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795921285;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=xg3Fv3vmO2b+DLB06euqXKUHGT/PRW4nQfc5wydXYJQ=;
-	b=uh2D4gxy4XK0/SdlEB7Sf2h/I5BQlmOeZDstLjgIAaUrCo7rsslkpJdhU6IaUlnVLIXt
-	 6cpbLqviId51jD/nI6HJ4KAft983PvkLT3ASfUDZa4LTAxQmugW4DGMV6fvHG8ruWHEZF
-	 MM7j7xqjQ5ssUgj5DxOkY9cCqQ5G9AMQHKO9G6HVfUovH7u/EgOq0Vz+7hRzsrj2pBnvw
-	 zeo95oA5sw7BCHB30BoPFiddQEOGWK6T6HVEWYyPS9qrnVf2vHxBPPBoNKKMEtPzYCCtJ
-	 PCG3faliX1beJNrTZFk2ORCRA6cpi4eqvggYOpZyLjcOu3PF7oISpPyFhhQg8F0KaZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795923508;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zsNGD1+N8rKRMiXjPHpc5OAXKVMzhLv7AHYUWBEXymc=;
+	b=UD2+G9axNR2gRRDlVrFjbbW0bRYM36pcktOH0A0nfZ4wUwsUFYzVQAYOX11deWCS/Cfm
+	 o4BFe7bCOSf2lzJvsdubNRLBrBqyUzx8Mt584RbJETVTJEbikkIUmqwue8elxxxY4C6ka
+	 ogZsoNcmdMflV/XtmFfoyOOgi6agI61n+hTZPgWwV0q90xO1zc3JEb0MaVALuWriNHzU0
+	 Rp1ge8STO66jLb5Jx6lN9SE/SpLIg268RXhv/g2mF4RQE94r31sRjNChbd4Fj3VNd17CR
+	 1ZF3S68cUiEmjliqKMiJjyC6LcVTNK4ORH2hWTYDrQ/9Q3nuoeFM0HCZRDN1AiosKQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UNi3Gu7b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeDNjA40;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D78606A337
-	for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 03:01:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 24AB2606A31C;
+	Sun, 29 Nov 2026 03:38:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UNi3Gu7b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C07B1F0089B;
-	Sun, 29 Nov 2026 03:01:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeDNjA40
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0AFBB1F00897;
+	Sun, 29 Nov 2026 03:38:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795921285;
-	bh=xg3Fv3vmO2b+DLB06euqXKUHGT/PRW4nQfc5wydXYJQ=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=UNi3Gu7bK0loj+1mZmKVBayZeWpAI6XizpwDJIWVzHD4elYMRYHBESqfNsWzv6vzi
-	 bpq8Ae3rzBjIokf1ehvdok9TGjSIsM96sISAzPHrXp5VOHwqJnv1oxAQaaZOcU9dTp
-	 Xe81YvX0z2jdOmxrI9rWkRj0j2Q/X1pmuTXLjvNnk6rMc5qotIKAG3XA1peY+/UaG9
-	 TnY4iXNMnG76P240J4KoDFRzNktB8uzyPqGAee3pXygCP+VTjY2v4K+35HiY1I6Qnh
-	 aY/EbpyMI+xxb4Mriyv4iUmsG2joS5Fnk2gR1GBxeop5XbM1jn9Wj1NUqYAashh0Vx
-	 QtZdvKNYhr/Qw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7193F392B1D8;
-	Sun, 29 Nov 2026 03:01:25 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1795923507;
+	bh=zsNGD1+N8rKRMiXjPHpc5OAXKVMzhLv7AHYUWBEXymc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZeDNjA40/XSmfaRQ1pD5adwgES5Qd5kp3TE8i9exVFueuzL24sSapJiRU6I4YMhWZ
+	 XQBmpNJTucvRboka+1nnzNLHCkfa5gZuCr0hPFoUk1FzAj8qn6o+B05tfvUCWOJXXa
+	 KKvnuT9fPu1m9u1vyx1fN7Wvq/ysBiQA0MzE5ioXqWN6GBM5DzS3L2YXLFIg0RhJpL
+	 r9WC1OL9dbfEzcugYJoJXCJYSJ/oXuMDMc8EwCt4mfGVS2l7/f+nAWwb01p4C1JvC7
+	 cEyp2KCLv06S8/1WH9a5/aFJqxwaRHISmVYlTvZZKc5jqkf8Nq8ouyWRxLbpEzLGcX
+	 n9xNq6r1+1NCw==
+Date: Sun, 29 Nov 2026 05:38:23 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 00/29] userland: Userland containers
+Message-ID: <awueLxbxjAW3Trqn@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
+ <awuPU1-MMtyDROlE@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -53,41 +86,48 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [GIT PULL] BPF fixes for 7.4-rc5
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179592128400.2140792.10500212916155864019.git-patchwork-notify@kernel.org>
-Date: Sun, 29 Nov 2026 03:01:24 +0000
-References: <20261127224422.3451200-1-alexei.starovoitov@gmail.com>
-In-Reply-To: <20261127224422.3451200-1-alexei.starovoitov@gmail.com>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: torvalds@linux-foundation.org, bpf@vger.kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awuPU1-MMtyDROlE@kernel.org>
 
-Hello:
-
-This pull request was applied to bpf/bpf.git (master)
-by Linus Torvalds <torvalds@linux-foundation.org>:
-
-On Fri, 27 Nov 2026 22:44:22 +0000 you wrote:
-> Hi Linus,
+On Sun, Nov 29, 2026 at 04:35:03AM +0200, Jarkko Sakkinen wrote:
+> On Sun, Nov 29, 2026 at 01:57:39AM +0200, Jarkko Sakkinen wrote:
+> > WIRING
+> > ======
+> > 
+> > Experimental userspace integrations probe userns_set_idmap() and
+> > userland_open() at runtime and fall back to
+> > /proc/<pid>/{setgroups,uid_map,gid_map} and classic namespace cloning on
+> > older kernels:
+> > 
+> > 1. SystemD: atomic ID mapping via userns_set_idmap(), systemd-nspawn
+> >    bootstrap via userland_open(), USERLAND_SHARE_NSFD,
+> >    MOVE_MOUNT_T_MNTNS, and clone3(CLONE_INTO_USERLAND), plus live
+> >    systemd-machined bind mounts and udev device hotplug.
+> >    https://github.com/jarkkojs/systemd/commits/userland
+> > 2. Bubblewrap: opportunistic userns_set_idmap() and direct sandbox mount
+> >    population via userland_open(), FSCONFIG_SET_USERLAND,
+> >    MOVE_MOUNT_T_MNTNS, and clone3(CLONE_INTO_USERLAND) without
+> >    pivot_root().
+> >    https://github.com/jarkkojs/bubblewrap/commits/userland
+> > 3. Podman: opportunistic userns_set_idmap() and a built-in "userland"
+> >    runtime (--runtime=userland, also used opportunistically for default
+> >    pod infra containers) backed by userland_open(), MOVE_MOUNT_T_MNTNS,
+> >    CLONE_INTO_USERLAND, waitid(P_USERLAND), and pidfd_send_signal().
+> >    https://github.com/jarkkojs/podman/commits/userland
 > 
-> The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
+> Two important pratical consequences:
 > 
->   Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
-> 
-> are available in the Git repository at:
-> 
-> [...]
+> 1. Userland features can be upgraded gradually across OS stack.
+> 2. Given the self-contained nature of the syscalls, they are relatively
+>    easy to backport e.g., for enterprise kernels.
 
-Here is the summary with links:
-  - [GIT,PULL] BPF fixes for 7.4-rc5
-    https://git.kernel.org/bpf/bpf/c/d3a5ea8a82fa
+Also, container upgrades work naturally with this scheme as old and
+new versions can hang to their own userland fd's, and there's proper
+staging before the live state.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+This type of extreme fluidity made me like David's approach and makes
+me like this even more given vast improvement over that already great
+groundwork.
 
-
+Br, Jarkko
