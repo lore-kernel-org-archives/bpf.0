@@ -1,82 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795923508;
-	b=YB6IyjsaSPHZWYzR4jjEzRZci/EztcdIJnrTYfBqvTnnG+ypx92azlUgr9yUBQKaaW8I
-	 B356mv6G/hWm6JCl9U0PUo6GXg67Dz3k+GnK/xguB0qjkfvn5ziQmdqr4GlhUMeulpz+v
-	 JRV4OzNr1cMSSp/iobpADVCUUcP4/h3vI7lueY9A6dpdhHEZSGUH/yhEXsM4KmFi906Lk
-	 ZADnZbGN+AFS0H2zuhpzwyAupLc/2X0L2KAVm4S1GA7Z8h7sOEBl+G42ojhqbGq+2N9EC
-	 vi/etHiFKhr4ar0exDPBcR7wucFIW3tl2TZ4FAl1BamIkPWNHP4uI0w3jWMAaUTzHcA==
+	t=1795930705;
+	b=0N85mDen61CiPeoK3ThIn/bgagXG5vSEh4xhq1BbDbVKy/Na9NmmnvaCjfvK2unVW7f3
+	 VfijgqG83xtSt+b2d7C6Oa4uHn6Nbm5USTwZKkVIm0IrTXtWOWEjW8eL/8Hpo/rnODQJA
+	 Ry9KPRDBrc8fSg3jivVFb6c7MfuwQsltvYZq57KWlivyTYBvaH3SMeAs4hMEv2eYnJ6k6
+	 JGhd8Eln5jDwjTwXIoAiCS7EdkFMfjELx7wLAOUCKI973V9C7tHfBPALhPtkAVVuAZFv9
+	 vBxpcolc5XZ4uGtUba0Ct/dS8QlNcBqZledPQsExT7+tvQ7jFFevOmvdbN8S93MI0nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795923508;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zsNGD1+N8rKRMiXjPHpc5OAXKVMzhLv7AHYUWBEXymc=;
-	b=UD2+G9axNR2gRRDlVrFjbbW0bRYM36pcktOH0A0nfZ4wUwsUFYzVQAYOX11deWCS/Cfm
-	 o4BFe7bCOSf2lzJvsdubNRLBrBqyUzx8Mt584RbJETVTJEbikkIUmqwue8elxxxY4C6ka
-	 ogZsoNcmdMflV/XtmFfoyOOgi6agI61n+hTZPgWwV0q90xO1zc3JEb0MaVALuWriNHzU0
-	 Rp1ge8STO66jLb5Jx6lN9SE/SpLIg268RXhv/g2mF4RQE94r31sRjNChbd4Fj3VNd17CR
-	 1ZF3S68cUiEmjliqKMiJjyC6LcVTNK4ORH2hWTYDrQ/9Q3nuoeFM0HCZRDN1AiosKQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795930705;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=9FttyNcYSVGzmj6T4rCZmInrhX5l+Xx6kfi60R/YjQg=;
+	b=iadiBopbcZcrMGNvcTE1KadHrsUVzcpYulqpZKqw3XYsbghVKfiRs6woPHo760HTs7vU
+	 0OVnOAVtFPYpgcV04sRv7fXXbEbdwNL7mxnd/JT3r2N0wcBspYx4zB+YU4/8hFOZqY9nM
+	 IIMlLO8/BrxsnwxhwU6c1qkPa+OQF6jFwrPlBXn43efPLdUq85VQwauGisF9CVGoGAXsN
+	 fZfWnfHmKDae9/GdlDk/tyF2/EdtC2FC0841iNOKyEo41qHE5ZLv3TTxS6SRbNAuBkDWm
+	 RX7bf2ZZKm5FVrfRMxwcbvDc3JqZXIGGjZNuZZdWvnWdlr1DQ7uok1pMap55cGa7XSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeDNjA40;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=BRoI8kx7;
+	arc=none smtp.remote-ip=74.125.224.51
+Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 24AB2606A31C;
-	Sun, 29 Nov 2026 03:38:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 639B5606A324
+	for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 05:38:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 639B5606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeDNjA40
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0AFBB1F00897;
-	Sun, 29 Nov 2026 03:38:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795923507;
-	bh=zsNGD1+N8rKRMiXjPHpc5OAXKVMzhLv7AHYUWBEXymc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZeDNjA40/XSmfaRQ1pD5adwgES5Qd5kp3TE8i9exVFueuzL24sSapJiRU6I4YMhWZ
-	 XQBmpNJTucvRboka+1nnzNLHCkfa5gZuCr0hPFoUk1FzAj8qn6o+B05tfvUCWOJXXa
-	 KKvnuT9fPu1m9u1vyx1fN7Wvq/ysBiQA0MzE5ioXqWN6GBM5DzS3L2YXLFIg0RhJpL
-	 r9WC1OL9dbfEzcugYJoJXCJYSJ/oXuMDMc8EwCt4mfGVS2l7/f+nAWwb01p4C1JvC7
-	 cEyp2KCLv06S8/1WH9a5/aFJqxwaRHISmVYlTvZZKc5jqkf8Nq8ouyWRxLbpEzLGcX
-	 n9xNq6r1+1NCw==
-Date: Sun, 29 Nov 2026 05:38:23 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 00/29] userland: Userland containers
-Message-ID: <awueLxbxjAW3Trqn@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <awuPU1-MMtyDROlE@kernel.org>
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=BRoI8kx7
+Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67da62357acso12177996d50.0
+        for <bpf@vger.kernel.org>; Sat, 28 Nov 2026 21:38:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1795930703; x=1796535503; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9FttyNcYSVGzmj6T4rCZmInrhX5l+Xx6kfi60R/YjQg=;
+        b=BRoI8kx77Lje6oujHU8+iDtqGQcJ9jZniMvT069JYqb53LmlJtH2b/stn2+6xcRbXj
+         jxtSqsfIeRiFFMK/Tx8gkQZqUtOld/JyXEnJQyS3c+t1egs1o/HbXsufc1UFp67WnZVS
+         3v9jzusJZbxuzM78E2hT9XOt4ih9BqLl31HVo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795930703; x=1796535503;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9FttyNcYSVGzmj6T4rCZmInrhX5l+Xx6kfi60R/YjQg=;
+        b=GoufcyZk9+Uo7UjCf/v/iAeEM66Q8qztOrKhw46N9U1ha/monuTD1zklmhtSxnWYrd
+         chqx6kUQyIt4Qpy147eFwAmiaN5I14UihW8b2soIBCduzUgh7Ci+6SPs6k9NvZlSkFlG
+         Pz/OsHLhbqYeravY/Yfx7USzUxuZaSsJ0PS4/OQ1uyYnBsVrCUkEYDcC60Vl1kjKVRP+
+         AO1xSsVwAd8Xd7bq1Yt3PaIVsVlXBL7XX2H8zDBWGmq0ll2y5p2gVf0vbn1VwEA/roDN
+         G9vjvhvmRSgtUOztoWxdQrRC56A1EpsD2cbiLobHcDyJ3ptqKuCwtXu5Rklkyfo5Hw7l
+         Vr6g==
+X-Forwarded-Encrypted: i=1; AL+hErEZ7w8mHXtsvNsWfCq77GV6m6zx3JKTWI9lxx1X0wZeqq1UhYIvi/yQRzqa260OE1eYkAI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ciq1ZbVIX2xdCsTvWRfp5zQfYy8Pr4+t0rS32G0iwBTjsLWQr
+	iRTKiEJ1eAfu92jk4NrLEJQ+g4WJ5TWDTrumi2FawpPfFfDxZwCn424rYOSJwRo4TiA=
+X-Gm-Gg: AZFdTZfngf7d3ylPWC/y4U6RDNsmL1ITd8LcD32gUPGnv/mfDUQyPRyy76pG74gAhU8
+	peKAW2HzRTa/0LbJfOS22l7zVmyHb+5q9TkEk80SEUJc/J4AsHwXROKYP6SAK6CXu+A4RJME7bG
+	MDcOipw874dgZGgiBeq/iog6+KvbytewFpiRCb1SzKHTzrfybrKu6Hj6+JxsKIPvjcX7TwsZHXf
+	biExBNU1y2ppFd4VYS82YW65PEXYLYithA62ky618+nxdp9Uznor5Gm9SfGhnQTeU3T3GoPMret
+	JTL/5nsvf8CpmzNOpq4SBVsrvtwBBrfiz6j8oKgQUfKF7CY89TzSBLFINb4dHytUbtmNIRmWkzX
+	DaUTx/B/1Lnh98dpXXWcTkEE+Q2SHNYfzWUgwLKuDakCitgJWDb1bhzYUT0FJYMCn74+du0UzE3
+	jYXPETt/JLp5iLZbL64kSOMW0io+GGVvnmgz0M9a+d5FhktK0TA5gDL9WEK/DnErmbe+1G3IRlt
+	W9ofUROQTdB6ZKDXmBcUhpoH9wgla2MlCmHW8FuD39WEJGBg0qbTYZpJp959e92qTZ94Ki/eHbZ
+	TyAbR+ijC9ZChEcICARFUHan/w7KDd8NLEfapJnAEsnqtch2qcNrAb+vZ8EFhaQYDVf1wYW4lp4
+	HyZnfhzzsKUvcdD4Ui9BZKUl7fx+qIRenFXlLEXRo+Tab/Q9CYUagtKegHi+uH51Zh40GIQkhzs
+	FSVtbfaEhW3rVF7VC0HnfZ4BzCbE0zTxgsOZLYMvet4kQTlIC+7FjOrswI3PY7SAFvn/S4iUW4Y
+	npsN1lQBS6a2mqrSXhm0vpLo4s/EqJBnLRDcmQ6P7KI
+X-Received: by 2002:a05:690e:4505:10b0:67d:be72:879b with SMTP id 956f58d0204a3-67df44c230emr9163292d50.81.1795930703490;
+        Sat, 28 Nov 2026 21:38:23 -0800 (PST)
+Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df3353258sm13785173d50.9.2026.11.28.21.38.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 21:38:22 -0800 (PST)
+Date: Sat, 28 Nov 2026 21:38:19 -0800
+Message-ID: <cover.1795930577.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH v2 0/3] kernfs: Build paths in linear time with respect to
+	depth
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+    Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+    =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+    Serge Hallyn <serge.hallyn@ubuntu.com>,
+    Ingo Molnar <mingo@redhat.com>,
+    Peter Zijlstra <peterz@infradead.org>,
+    Juri Lelli <juri.lelli@redhat.com>,
+    Vincent Guittot <vincent.guittot@linaro.org>,
+    Dietmar Eggemann <dietmar.eggemann@arm.com>,
+    Steven Rostedt <rostedt@goodmis.org>,
+    Ben Segall <bsegall@google.com>,
+    Mel Gorman <mgorman@suse.de>,
+    Valentin Schneider <vschneid@redhat.com>,
+    K Prateek Nayak <kprateek.nayak@amd.com>,
+    Yonghong Song <yonghong.song@linux.dev>,
+    Alexei Starovoitov <ast@kernel.org>,
+    Daniel Borkmann <daniel@iogearbox.net>,
+    Andrii Nakryiko <andrii@kernel.org>,
+    Eduard Zingerman <eddyz87@gmail.com>,
+    Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+    driver-core@lists.linux.dev,
+    cgroups@vger.kernel.org,
+    bpf@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    kernel-team@meta.com
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -88,46 +120,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <awuPU1-MMtyDROlE@kernel.org>
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Sun, Nov 29, 2026 at 04:35:03AM +0200, Jarkko Sakkinen wrote:
-> On Sun, Nov 29, 2026 at 01:57:39AM +0200, Jarkko Sakkinen wrote:
-> > WIRING
-> > ======
-> > 
-> > Experimental userspace integrations probe userns_set_idmap() and
-> > userland_open() at runtime and fall back to
-> > /proc/<pid>/{setgroups,uid_map,gid_map} and classic namespace cloning on
-> > older kernels:
-> > 
-> > 1. SystemD: atomic ID mapping via userns_set_idmap(), systemd-nspawn
-> >    bootstrap via userland_open(), USERLAND_SHARE_NSFD,
-> >    MOVE_MOUNT_T_MNTNS, and clone3(CLONE_INTO_USERLAND), plus live
-> >    systemd-machined bind mounts and udev device hotplug.
-> >    https://github.com/jarkkojs/systemd/commits/userland
-> > 2. Bubblewrap: opportunistic userns_set_idmap() and direct sandbox mount
-> >    population via userland_open(), FSCONFIG_SET_USERLAND,
-> >    MOVE_MOUNT_T_MNTNS, and clone3(CLONE_INTO_USERLAND) without
-> >    pivot_root().
-> >    https://github.com/jarkkojs/bubblewrap/commits/userland
-> > 3. Podman: opportunistic userns_set_idmap() and a built-in "userland"
-> >    runtime (--runtime=userland, also used opportunistically for default
-> >    pod infra containers) backed by userland_open(), MOVE_MOUNT_T_MNTNS,
-> >    CLONE_INTO_USERLAND, waitid(P_USERLAND), and pidfd_send_signal().
-> >    https://github.com/jarkkojs/podman/commits/userland
-> 
-> Two important pratical consequences:
-> 
-> 1. Userland features can be upgraded gradually across OS stack.
-> 2. Given the self-contained nature of the syscalls, they are relatively
->    easy to backport e.g., for enterprise kernels.
+kernfs_path_from_node() walks back up from the leaf for each name in the
+path, so the work grows with the square of the depth, and reading
+/proc/<pid>/cgroup does that with IRQs off and css_set_lock held.
+Patch 1 builds the path in a single walk instead. As Tejun suggested on
+v1, a path which doesn't fit now returns -E2BIG and keeps its end rather
+than its start. Reads of /proc/<pid>/cgroup, and of /proc/<pid>/mountinfo
+with a cgroup mount rooted at such a path, fail again as they did before
+v6.8, when the name loop stopped reporting truncation. Patches 2 and 3
+update sched/debug and cgroup_iter, which assumed that the start of the
+path would be kept or that nothing would be left in the buffer.
 
-Also, container upgrades work naturally with this scheme as old and
-new versions can hang to their own userland fd's, and there's proper
-staging before the live state.
+Patches 2 and 3 depend on patch 1. Patch 2 will conflict with tip's
+sched/core, where acf8d1424c1a ("sched/fair: Use
+list_for_each_entry_rcu() in print_cfs_stats()") moves
+SEQ_printf_task_group_path() to kernel/sched/sched.h. The resolution is
+to make the same change to the macro there, since otherwise the path
+gets "..." at both ends.
 
-This type of extreme fluidity made me like David's approach and makes
-me like this even more given vast improvement over that already great
-groundwork.
+v2:
 
-Br, Jarkko
+- Keep the end of the path and return -E2BIG when it doesn't fit,
+  instead of wrapping around the buffer to keep the start (Tejun)
+- Say which reads now fail when the path doesn't fit
+- Stop walking as soon as the buffer is full
+- Update the kernel-doc for the kernfs_path*() functions to match
+- Add patches to move sched/debug's "..." to the start of a truncated
+  path, and to update the comment in cgroup_iter's fdinfo
+- Add numbers for more realistic depths, and for the effect on fork and
+  exit on other CPUs (Tejun)
+- Say that it's up to the parent to set cgroup.max.depth when delegating
+  a subtree (Tejun)
+- Drop Fixes: and Cc: stable, since this now changes behaviour as well as
+  speed
+- Rebase onto driver-core-next
+
+v1: https://lore.kernel.org/r/au_pnu4s141ylqHD@chrisdown.name
+
+Chris Down (3):
+  kernfs: Build paths in linear time with respect to depth
+  sched/debug: Mark a truncated group path at the start
+  bpf: Describe cgroup_iter's fdinfo path for paths which don't fit
+
+ fs/kernfs/dir.c          | 70 ++++++++++++++++++++++++++--------------
+ include/linux/kernfs.h   |  6 ++--
+ kernel/bpf/cgroup_iter.c |  3 +-
+ kernel/sched/debug.c     | 12 +++----
+ 4 files changed, 55 insertions(+), 36 deletions(-)
+
+
+base-commit: f62fba71a846ebe59423bfd057af023b418935a0
+-- 
+2.56.1
+
