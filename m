@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795950863;
-	b=gOk5dFrXarvDAAIB901/B3U4znBE9IVw2ULXjlkbqqls5DcmRHNNT4GyK0HuRtBA0yrT
-	 LJPoTSNJ8OA3LZZMrCWz1RP3lZ7mUDvzo6CT78QruhUXJ1um1a0wrXQCvEcHfKEx5O/tZ
-	 OXeuhOMilBZXHHuTT5xxpKU+4yOUV17FECOy6hDaqw1g7+gJDUTvMRayqX+N762j4AUZy
-	 3Qq1fmIXG8U081GL/N1+L2wpfGPf7EuBJ6V7sFvkYExtGsMMTuCY47T0IQoTRx+RL8nbT
-	 2jhuU8XAvubD5b+fgkpXBzXVn5QxNWN5eDEbkx2FLJwEJnGsuAwgGChBtW9A0O8dYmQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795950863;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TV4C7XB3LNi4p7z1zIxCb2MeUti9wInUHmeOo6FpAFI=;
-	b=2DUtAnXvomBANwaw5FKlizxXJSx8ga4u9gdt6iNle7hSVXUNmKbJjIWVnpL+iDNqI9Lg
-	 UV7NFJmUErY5RhPeOAWft9KO7GhLSzRfyGdXPFUAHXYfbQk86uq+ULvBS8Im6LZATu6E9
-	 rfwLoawxKydt4bNfYRXqOE0F2uPcD8qtLjhq7G+A0AWWJqFzxecgPXyN4ajT18jvOU1TN
-	 8jSLH+XUA46/teCi6klXo0DqQqFY0SAGJ93w9OnNCzI59ppPpEmv4N7zLzyMCkWUvDtAC
-	 hlD31eELlANl/GrasWOSWEujIDK6avK3ky1l/zi0knbr0mVOWGRb/Fzfd24f/V/WxsQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozalfGVV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795957320;
+	b=dZuneDYLfUdzu3yzXBJVcxDo0SopFR75UHc8cjmytYTv5Z5MctbW3JII1PD60Y9N1K/n
+	 i6c12NR2W5ydxltMzgZOCUrKogPfQHSaU2Lj1i0uxVOdxj2A84GZ8cpqCvBsqNzmfv8X3
+	 ARt7bmnXjKhIY9+4qbviprmX2ZwJ0y9GtO8SCU/cUL8nepbD9WdKeWpqDMaoASOuzEbRG
+	 oyOSTyP3eEeD1TPSW98yAoOyqxvPAgYznqFdPkD9Vrk7mbhC4hlW+9yCtSSZmffrIuEab
+	 WVpqM9rdamnHhZT1N8P2mOHmkCntSE87JxvoIU0EsmoOqUztT2/I8d2bfcAEWbjFQzw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795957320;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=I7N1H8nRIUPfsq5YllUOQogPmWxLZ9/ie/GNDxTEQv0=;
+	b=mQO1JDrdawuxNqS190WMGQ5dIaHr/UGfCxFW7LXR/mbZFZt9NdRCesd1MXZrr1uJ8EiE
+	 iDs9AOO9Kgrx6ml8qJBujRDoqWb3FkN7L8XvUJ23FCDG6Jt0ccej98b0tZgyxK4tjeHkS
+	 UzxWiQVA69S37PMMlr4J+OJ5xOEMrTnWnEb/OqwogWb2LgEELB1ZxRZm+0Wm6JdG3rnVs
+	 8P5mO6L7aFggKIUFd/MirfKTLZFk4DfR/1JMnfI4PEIUPH17GGxKKGAySRFr9qb0gKbHj
+	 OSnECr3fgv1uwYHJn26E6Ril6cEDqWM6LqL5duYQuzzXDV2EdEn/oA/5ZuuaL55St/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zea0cnYi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69843606A325
-	for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 11:14:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69843606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12362606A323;
+	Sun, 29 Nov 2026 13:01:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozalfGVV
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c14f3dab09so4575561e87.0
-        for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 03:14:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795950860; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nJ+IEQU1YB89Ut9s79PhEfweY+aYbMW+a98fGeOm0DZbBEGCjMD6BJi1hdjQWvzizD
-         yFW9b9kdjQeXyfLi7oTeiJnfchzv3bQDRz2zySCQuzc4HAr32Fkf6Lw1g8VEHTg5AE6B
-         yR9lnhijQr4T533DRKK1RyvcDZVJyov/aU72DODxFocTwLQjJIiul8+Jgsdd+dKnUxmC
-         dCw4wOHJqNbPUOJ5lBINcH783jnZDd23RRAKd+13LaBGKh4OAkvccH/13+I0sGyVFNpP
-         SOWNk+YSFdsWaWYpctC55xDe2npkEYND33c2+DT+1HT3+bSFpp3fCFyuAdFZtaUke2ra
-         XtOw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=TV4C7XB3LNi4p7z1zIxCb2MeUti9wInUHmeOo6FpAFI=;
-        fh=hZP8PjxEfZ22bY0LMcX9DP0mKZAyeCStL9MANv2FuwU=;
-        b=seGncChG+W5B+fIqaO2a0Hjda82fTOW6cBYb8dHkhnCe66GzpjWCSj3yvdA9KV211A
-         KvA2pxwpfZcXpiQavo6kVj0QL1qfFDQ36H9P9DXtpOeaZg4YNVa50l/pfOnkbFyCwldM
-         pQQ319YYqSmb0lqYCsWKQMyi7hw9kYfaw9PDoiYpfRRw4mVtiPqjMvC+XnefDtprJPjM
-         foK7MUMYarGkckpg0yCqqNnJAvrDRJERottBKCmFGUlsUnldiHFD2lkH75GGl8jhQ4Sd
-         gZujeeJr1BfniELeR6aydOt0MSHHi8gb7i1vGTLnMpDqTe+L2Fzi1cxE+QRWRVSbMJs7
-         EtSQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795950860; x=1796555660; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TV4C7XB3LNi4p7z1zIxCb2MeUti9wInUHmeOo6FpAFI=;
-        b=ozalfGVVEN4cNGasTJ197ol50FgBDvEC26FiYss2DAMFFps+2YzMAuZesJVQ/rcd83
-         S4G1137HbJiSQPTAUe3RwTyIYdojV36w4bt71elCgal8eINgRHlQT7+4JxuQm7jKe6vt
-         bREYz5bM4xJRWa3Ymn8eYNeGz3l/mUsgFWpEmN78JwcynqWY0b00L2And3Ne0kpncz0t
-         q20EXAq60GPzt7DPc6sZZud36mYTn5GhZvteQ1kE++fiuJLtl0nrn/SWNaUplRnB3r7Y
-         V4MsTWVBgOOBQ4Cmvl5yVqHEv38Ws29plz1nL+TGK+hkc0ZJgSXdJp/OpYTNEGRdnQDQ
-         /UNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795950860; x=1796555660;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TV4C7XB3LNi4p7z1zIxCb2MeUti9wInUHmeOo6FpAFI=;
-        b=FvGWLywsTUDjIiPCOoEq5V8nHO27N7TrWx04Sp3mitOX3C4OCJ+9ib00lTmFBhfhdg
-         06vni4cIPUTJMoyGcJjSNfpCLKX34B6jZO6fimb/ZLRWKOyumU9CiB4DNMRV1tm85WRQ
-         mdaoPuiUlAaGCcgg9KMWEvKrJs8j8QdTZUO35e3L5i/I1f2ATR1ibCKIddKTzGY8GJlo
-         6iiYXJo8aZz9WFCWB6XcKHnH4dbVmZaJ02TJEk2NoJgt27wPG3avdq+J+bQPeGCqeF27
-         /qmoACO4pTTt19prrPiz3oFvt6V8bnuRXUWfTAap7/r0VEpUVYpuBCYha8rK7wo9WO3r
-         9/lQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCr5fl8xqmZ7zXc3GEWcEdvu1LsM061vWDKNR3zgBy6uFN6usT2HKFLwc5VncwgvDW7N4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/eFsAH5eO9L3z2qmT7G/NT1cFIPV6dh0t5rMydMiMevb5s6axY
-	i1krnFBjYc+2DL8YlJZ252c+pylmbq0s05cvzIt4sUK3MDbSa5SfuR+e/aZQ64KrJGRU2a4gSJp
-	Ag1bG3n/mXcqjjXSi63x0JHzHWJrnNy2shGmR
-X-Gm-Gg: AZFdTZeSw1l/pDnG8oVYmenIJfBg7fkQ2nw6qU/vipnQE8Y8XB6DXbfIPt2C5ChcKqN
-	urHOqPsr/ZsSnwX5HrrTf76j9vPTZ3Fu7FEkmX4qX3Jh4JnWl20fDB+1MWqHD5cY23/TDhH9TC/
-	TTyLUUaGJV42i8V32j7D4tOyHY+cEWS5uNK8wbIkiZ14VLM8SDu7t3+qqGcauwlkyOKsFiosIG0
-	5VX+NhkLQXrlgI5RnqPrLXJ8Zmou17SqEGg4LKI1LSR40JKzP28r3lRMdiJ0DtSCU7Io8YkO2+X
-	hRv1idVOQ7wOjEXQBQgBWb7Qy6RuCZaNRaKSl0g1n/FK/Fgutxu2pesxzvTq7v3MoQOgnEPHipn
-	7X7d74WsNOBFj2Nt4zCOz7FR8mJ6VNWlPLwL22tieKReBmys26Zv0+jZglhyNbURh0JFni2DQfd
-	Bs9zR2bg8uFYBCbp8D1h7GctVVnoKQfsOajcCLYBSy8kOoNH7pNjDHtj1UDoKW/plNnzP1o1ga
-X-Received: by 2002:a05:6512:3b89:b0:5c3:3dfd:c4e8 with SMTP id
- 2adb3069b0e04-5c33dfdc807mr2290862e87.2.1795950860276; Sun, 29 Nov 2026
- 03:14:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zea0cnYi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD08B1F00896;
+	Sun, 29 Nov 2026 13:01:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795957319;
+	bh=I7N1H8nRIUPfsq5YllUOQogPmWxLZ9/ie/GNDxTEQv0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Zea0cnYi+0Ov3v4++4YhY5SL13loU5lKbYNL9VRK7gt2EoBlx6yMLuVXdaKYqP7oN
+	 qJHKyjSqwg4CGq7H8FeW1pf59JP/SFfFWaiRMprHWpaQwk+/HQ8jZrl+kIAtz+dRJg
+	 NbjxJ3YiL7QYUXYjDCRPkcODhONlFwYdw30tMv+atG/8Y+/XK8eBSEFKDHayQSJyWN
+	 jDWgPVULyF4Bwqvv2oRkDqH1PIHhvwE9h3W23VkrnUw+vwJrSu33mv04Bwvqppo7bf
+	 wQdsXGYVTAp5Ufe5XFDZ/Omwe83/WTbXCLyS/VnTWRIn6PKjHCC1iSTcPqAq+tmJTm
+	 K8J3+2NpAariA==
+Subject: Re: [PATCH net-next] bonding: undo enslave state when XDP setup fails
+From: netdev-bot+sashiko@kernel.org
+To: hangbin.liu@linux.dev
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ bpf@vger.kernel.org
+Date: Sun, 29 Nov 2026 13:01:58 +0000
+Message-ID: <179595731839.3146.9352124638865415714@kernel.org>
+In-Reply-To: <20261125-bond_xdp_rollback-v1-1-35dddaa337ba@kylinos.cn>
+References: <20261125-bond_xdp_rollback-v1-1-35dddaa337ba@kylinos.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,346 +64,228 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127105347.72997-3-kerneljasonxing@gmail.com> <179586644541.3135.15029891543705593854@kernel.org>
-In-Reply-To: <179586644541.3135.15029891543705593854@kernel.org>
-From: Jason Xing <kerneljasonxing@gmail.com>
-Date: Sun, 29 Nov 2026 19:13:41 +0800
-X-Gm-Features: Aa3M54oLFgXMEdynoHHlbejl34tkA8DSIILADboFP_RA3CPxZ99yrRk12zgJlr8
-Message-ID: <CAL+tcoCoKJyD1zv2NBaECyuCjFpa+mSp_gzV1wF588cPfFpC-g@mail.gmail.com>
-Subject: Re: [PATCH net v2 2/2] xsk: fill in header offsets for TX checksum offload
-To: netdev-bot+sashiko@kernel.org
-Cc: willemb@google.com, magnus.karlsson@intel.com, 
-	maciej.fijalkowski@intel.com, sdf@fomichev.me, bjorn@kernel.org, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	horms@kernel.org, netdev@vger.kernel.org, bpf@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sat, Nov 28, 2026 at 7:47=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
-te:
->
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 3 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] This patch adds `skb_checksum_help()` calls in
->   `xsk_skb_sw_csum()` (net/xdp/xsk.c) that run even when=E2=80=A6
-> - [Medium] When `pool->tx_sw_csum` is false, `xsk_skb_sw_csum()` now
->   checksums on the CPU every Ethernet CHECKSUM_PARTIAL frame it cannot=E2=
-=80=A6
-> - [Medium] `xsk_skb_sw_csum()` now sets skb->protocol, network_header and
->   transport_header from a frame fully controlled by user space.
-> - [Medium] `xsk_skb_sw_csum()` now passes AF_XDP copy-mode
->   CHECKSUM_PARTIAL frames to protocol-aware or unit-constrained hardware=
-=E2=80=A6
->
-> --
->
-> xsk: fill in header offsets for TX checksum offload
->
-> This patch makes xsk_skb_sw_csum() parse the Ethernet and VLAN headers of
-> CHECKSUM_PARTIAL AF_XDP copy-mode frames. It then sets skb->protocol and
-> the network and transport headers so the checksum request can be offloade=
-d
-> to hardware. Frames whose L2 header can't be parsed, that aren't IPv4/IPv=
-6,
-> or whose csum_start leaves no room for an L3 header fall back to
-> skb_checksum_help().
->
-> > diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> > index 18cbd50047d80..3827d8e4b642a 100644
-> > --- a/net/xdp/xsk.c
-> > +++ b/net/xdp/xsk.c
->
-> [ ... ]
->
-> > @@ -1028,9 +1032,48 @@ static int xsk_skb_metadata(struct sk_buff *skb,=
- void *buffer,
-> >
-> >  static int xsk_skb_sw_csum(struct sk_buff *skb, struct xsk_buff_pool *=
-pool)
-> >  {
-> > -     if (unlikely(pool->tx_sw_csum &&
-> > -                  skb->ip_summed =3D=3D CHECKSUM_PARTIAL))
-> > +     struct ethhdr eth_buf, *eth;
-> > +     int nhoff =3D ETH_HLEN;
-> > +     unsigned int l3_min;
-> > +     __be16 proto;
-> > +
-> > +     if (unlikely(skb->ip_summed !=3D CHECKSUM_PARTIAL))
-> > +             return 0;
-> > +
-> > +     if (unlikely(pool->tx_sw_csum))
-> > +             return skb_checksum_help(skb);
-> > +
-> > +     if (unlikely(skb->dev->type !=3D ARPHRD_ETHER))
-> > +             return 0;
-> > +
-> > +     eth =3D skb_header_pointer(skb, 0, sizeof(*eth), &eth_buf);
-> > +     if (unlikely(!eth))
-> > +             return skb_checksum_help(skb);
->
-> [Severity: High]
-> Can this fallback, and the other new skb_checksum_help() fallbacks below,
-> break copy-mode transmit on IFF_TX_SKB_NO_LINEAR devices such as
-> virtio_net?
->
-> On those devices xsk_build_skb() goes through xsk_build_skb_zerocopy(),
-> which only reserves headroom in the linear area:
->
-> net/xdp/xsk.c:xsk_build_skb_zerocopy() {
->     ...
->                 skb =3D sock_alloc_send_skb(&xs->sk, hr, 1, &err);
->                 ...
->                 skb_reserve(skb, hr);
->     ...
-> }
->
-> That leaves skb_headlen() at 0. All of the payload sits in page frags
-> attached with skb_fill_page_desc(), which doesn't set SKBFL_SHARED_FRAG.
-> So skb_checksum_help() doesn't linearize, and it hits this check:
->
-> net/core/dev.c:skb_checksum_help() {
->     ...
->         if (unlikely(offset >=3D skb_headlen(skb))) {
->                 DO_ONCE_LITE(skb_dump, KERN_ERR, skb, false);
->                 WARN_ONCE(true, "offset (%d) >=3D skb_headlen() (%u)\n",
->     ...
-> }
->
-> It then returns -EINVAL, so __xsk_generic_xmit() drops the frame and
-> sendmsg() fails:
->
->                 err =3D xsk_skb_sw_csum(skb, xs->pool);
->                 if (unlikely(err)) {
->                         xsk_drop_skb(skb);
->                         goto out;
->                 }
->
-> User space can reach every one of these fallbacks, because
-> xsk_skb_metadata() only checks csum_start + csum_offset + 2 <=3D desc->le=
-n.
-> Any of these frames will do:
->
-> - a frame shorter than ETH_HLEN
-> - an unparsable VLAN stack
-> - a non-IPv4/IPv6 ethertype
-> - a csum_start below nhoff + 20 (IPv4) or nhoff + 40 (IPv6)
->
-> Before this patch, these frames returned 0 here when tx_sw_csum was off.
-> xp_assign_dev() also refuses tx_sw_csum on these devices, precisely so
-> that skb_checksum_help() is never reached for them:
->
->         if (pool->tx_sw_csum && (netdev->priv_flags & IFF_TX_SKB_NO_LINEA=
-R))
->                 return -EOPNOTSUPP;
->
-> virtio_net advertises NETIF_F_HW_CSUM, so the device computed the
-> checksum. With this patch the frame is dropped instead, and the user can
-> trigger a WARN_ONCE plus skb_dump. On panic_on_warn systems that is a
-> panic.
->
-> The commit message says these frames "keep being checksummed in software
-> exactly as before". Would returning 0 in the fallback cases work better?
-> That would leave the decision to validate_xmit_skb() as it was before.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Right, Bjorn also flagged this.
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 2
 
->
-> > +
-> > +     proto =3D eth->h_proto;
-> > +     if (eth_type_vlan(proto)) {
-> > +             proto =3D __vlan_get_protocol(skb, proto, &nhoff);
-> > +             if (unlikely(!proto))
-> > +                     return skb_checksum_help(skb);
-> > +     }
-> > +
-> > +     switch (proto) {
-> > +     case htons(ETH_P_IP):
-> > +             l3_min =3D sizeof(struct iphdr);
-> > +             break;
-> > +     case htons(ETH_P_IPV6):
-> > +             l3_min =3D sizeof(struct ipv6hdr);
-> > +             break;
-> > +     default:
-> >               return skb_checksum_help(skb);
->
-> [Severity: Medium]
-> Leaving the non-linear case aside, does this take checksum offload away
-> from frames that were offloaded before this patch?
->
-> Even with skb->protocol =3D=3D 0, a NETIF_F_HW_CSUM device still offloade=
-d
-> the frame:
->
-> include/linux/netdevice.h:can_checksum_protocol() {
->     ...
->         if (features & NETIF_F_HW_CSUM) {
->                 /* Can checksum everything */
->                 return true;
->         }
->     ...
-> }
->
-> skb_csum_hwoffload_help() also returns 0 for NETIF_F_HW_CSUM. On
-> virtio_net, veth and other HW_CSUM devices, non-IP or unparsable frames
-> are now checksummed on the CPU instead.
->
-> The policy also looks inconsistent. Non-ARPHRD_ETHER devices return 0
-> and keep offload, but Ethernet devices with an unknown L3 type are forced
-> into software.
->
-> Documentation/networking/xsk-tx-metadata.rst says XDP_TXMD_FLAGS_CHECKSUM
-> asks the device to compute the checksum. It describes CPU checksumming as
-> the XDP_UMEM_TX_SW_CSUM option.
->
-> For HW_CSUM devices the commit message doesn't match this behaviour
-> either:
->
->   However skb->protocol stays 0, the offload never actually reaches
->   the hardware and checksum ends up being computed in software every time
->
-> and:
->
->   ... cannot be described to the hardware, so it keeps being checksummed
->   in software exactly as before.
->
-> Since this is tagged for stable, could the commit message describe the
-> behaviour change accurately? Alternatively, could these fallbacks return
-> 0 so the core path keeps making the decision?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Will return 0 here.
+- [High] The second bond_slave_ns_maddrs_del() that the patch adds at
+  err_close in bond_enslave() (drivers/net/bonding/bond_main.c:2402)…
+- [Low] The patch fixes leaks visible to users after a failed
+  bond_enslave(): stale promiscuity/allmulti counts and synced uc/mc…
+- [Low] The commit author is 'Hangbin Liu <hangbin.liu@linux.dev>', but
+  the only Signed-off-by is 'Hangbin Liu <liuhangbin@kylinos.cn>'.
 
->
-> > +     }
-> > +
-> > +     if (unlikely(skb_checksum_start_offset(skb) < nhoff + l3_min))
-> > +             return skb_checksum_help(skb);
->
-> [Severity: Medium]
-> Is checking only the minimal L3 header size enough before handing the
-> frame to protocol-aware driver checksum paths?
->
-> xsk_skb_metadata() only guarantees csum_start + csum_offset + 2 <=3D
-> desc->len. Nothing guarantees that a full L4 header exists at
-> csum_start.
->
-> Before this patch, harmonize_features() or ice_features_check() kept
-> these frames away from the driver offload path. Now take ice E810, which
-> has IP_CSUM|IPV6_CSUM but no HW_CSUM. ice_tx_csum() takes the L4 protocol
-> from the user-controlled ip.v4->protocol, and for TCP it reads:
->
-> drivers/net/ethernet/intel/ice/ice_txrx.c:ice_tx_csum() {
->     ...
->         case IPPROTO_TCP:
->                 /* enable checksum offloads */
->                 cmd |=3D ICE_TX_DESC_CMD_L4T_EOFT_TCP;
->                 l4_len =3D l4.tcp->doff;
->     ...
-> }
->
-> For example, take eth(14) + IPv4 with protocol=3DTCP, csum_start=3D34,
-> csum_offset=3D6 and desc->len=3D42:
->
-> - skb_csum_hwoffload_help() accepts it, since csum_offset 6 equals
->   offsetof(struct udphdr, check)
-> - ice_features_check() accepts MACLEN 14 and IPLEN 20
->
-> doff is then read at transport_header + 12, up to 5 bytes past
-> skb->tail. The read stays inside the skb head allocation, but that memory
-> is uninitialized and KMSAN would flag it.
->
-> The value read is programmed into the descriptor's L4LEN field. Whether
-> a bogus L4LEN can trigger NIC malicious driver detection or TX hangs
-> hasn't been verified.
->
-> AF_PACKET with vnet_hdr has a similar weakness, but this patch newly
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the
+  bond_enslave() error labels the patch extends still do not undo…
 
-yes
+--
 
-> exposes the AF_XDP path to it.
->
-> Should this require a full TCP/UDP header past csum_start, consistent
-> with csum_offset, before setting the transport header and skipping the
-> software checksum?
+bonding: undo enslave state when XDP setup fails
 
-Same here.
+This patch adds undo steps at err_dec_slave_cnt in bond_enslave() for
+the ns maddrs, promiscuity, allmulti and synced addresses when one of
+the XDP checks fails. It also adds a second bond_slave_ns_maddrs_del()
+at err_close, meant for the case where the new slave was selected active
+and is then demoted on the error path.
 
->
-> > +
-> > +     skb->protocol =3D eth->h_proto;
-> > +     skb_set_network_header(skb, nhoff);
-> > +     skb_set_transport_header(skb, skb_checksum_start_offset(skb));
->
-> [Severity: Medium]
-> Can the hardware end up writing the checksum somewhere other than the
-> requested csum_start/csum_offset?
->
-> Only the ethertype and csum_start >=3D nhoff + l3_min are checked here.
-> Drivers, though, program these offsets in coarser units or take the L4
-> type from the packet itself. Three cases on ice show this.
->
-> First, the legacy path (E810) programs IPLEN in dwords:
->
->         l3_len =3D l4.hdr - ip.hdr;
->         offset |=3D (l3_len / 4) << ICE_TX_DESC_LEN_IPLEN_S;
->
-> ice_features_check() only rejects odd or oversized lengths:
->
->         len =3D skb_network_header_len(skb);
->         if (len > ICE_TXD_IPLEN_MAX || len & 0x1)
->                 goto out_rm_features;
->
-> An L3 length of 22 therefore becomes 5 dwords, and the L4 checksum starts
-> 2 bytes before csum_start.
->
-> Second, the L4 type comes from ip.v4->protocol or the IPv6 nexthdr, not
-> from csum_offset. skb_csum_hwoffload_help() only requires csum_offset to
-> be 16 or 6.
->
-> With protocol=3DTCP and csum_offset=3D6, the device writes the TCP checks=
-um
-> at L4+16 rather than L4+6. With protocol=3DSCTP (csum_not_inet is 0), it
-> writes a CRC32c at L4+8 rather than a 16-bit Internet checksum.
->
-> Third, the GCS path (E830, HW_CSUM) uses:
->
->                 u16 csum_offset =3D skb->csum_offset / 2;
->
-> That rounds an odd csum_offset down, so the result lands one byte early.
->
-> Before this patch, skb_checksum_help() computed all of these at exactly
-> csum_start/csum_offset. With this patch, other bytes of the transmitted
-> frame get overwritten. So the commit message's "exactly as before" claim
-> doesn't hold for these frames either.
->
-> Would it make sense to add these checks, or else leave the decision to
-> the core path?
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
 
-I don't think we need to parse each section in the header to do the
-strong check here.
+[Severity: Low]
+This isn't a bug, but the author address is hangbin.liu@linux.dev and
+the only Signed-off-by uses liuhangbin@kylinos.cn. checkpatch reports a
+From:/Signed-off-by: email address mismatch. Could the two addresses be
+made to match?
 
-Thanks,
-Jason
+[Severity: Low]
+Should this have Fixes: tags?
 
->
-> - IPv4 ihl * 4 (or the IPv6 header plus extension headers) equals
->   csum_start - nhoff
-> - the L4 protocol is TCP or UDP with a matching csum_offset (16 or 6)
-> - the offsets are even
->
-> [ ... ]
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261127105347.72997-1-kerneljasonxing%40gmail.com
+The promisc/allmulti/address leak on the XDP failure paths appears to
+come from 9e2ee5c7e7c3 ("net, bonding: Add XDP support to the bonding
+driver"). The ns maddr leak appears to come from 8eb36164d1a6
+("bonding: add ns target multicast address to slave device").
+
+The earlier related fix a978095699641d ("bonding: fix slave_cnt leak on
+XDP enslave failure") carries Fixes: 9e2ee5c7e7c3.
+
+> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> index 776afdb9df43e..a3daf005b444d 100644
+> --- a/drivers/net/bonding/bond_main.c
+> +++ b/drivers/net/bonding/bond_main.c
+> @@ -2364,7 +2364,16 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+>  
+>  /* Undo stages on error */
+>  err_dec_slave_cnt:
+> +	bond_slave_ns_maddrs_del(bond, new_slave);
+>  	WRITE_ONCE(bond->slave_cnt, bond->slave_cnt - 1);
+> +	if (!bond_uses_primary(bond)) {
+> +		if (bond_dev->flags & IFF_PROMISC)
+> +			dev_set_promiscuity(slave_dev, -1);
+> +		if (bond_dev->flags & IFF_ALLMULTI)
+> +			dev_set_allmulti(slave_dev, -1);
+> +		if (bond_dev->flags & IFF_UP)
+> +			bond_hw_addr_flush(bond_dev, slave_dev);
+> +	}
+
+[Severity: High]
+This is a pre-existing issue and this patch did not introduce it. The
+error labels being extended here still skip several steps that
+__bond_release_one() performs.
+
+In 802.3ad mode, bond_enslave() calls bond_3ad_bind_slave(new_slave).
+No error label calls bond_3ad_unbind_slave(). Only __bond_release_one()
+does:
+
+drivers/net/bonding/bond_main.c:__bond_release_one() {
+    ...
+	if (BOND_MODE(bond) == BOND_MODE_8023AD)
+		bond_3ad_unbind_slave(slave);
+    ...
+}
+
+bond_3ad_state_machine_handler() runs from ad_work under mode_lock and
+rcu_read_lock, not RTNL. That means it can run after the slave is linked
+and before the XDP or sysfs failure.
+
+The newly bound port is not AD_PORT_SELECTED, so ad_port_selection_logic()
+picks it up. With no matching LAG it takes the first free aggregator,
+which can belong to another existing slave:
+
+drivers/net/bonding/bond_3ad.c:ad_port_selection_logic() {
+    ...
+			free_aggregator->lag_ports = port;
+			free_aggregator->num_of_ports++;
+
+			rcu_assign_pointer(port->aggregator, free_aggregator);
+    ...
+}
+
+The error path then unlinks the slave, and bond_free_slave() calls
+kfree(SLAVE_AD_INFO(slave)).
+
+Can the other slave's aggregator->lag_ports then point to freed memory?
+Later ticks would read it through __agg_active_ports() and
+ad_agg_selection_logic(), and write through __set_agg_ports_ready().
+
+__bond_xdp_check() allows 802.3ad with XDP, so the XDP failure labels
+can reach this. The bond_sysfs_slave_add() failure path can reach it
+too.
+
+Separately, netdev_compute_master_upper_features() and bond_set_carrier()
+ran with the failing slave counted:
+
+	WRITE_ONCE(bond->slave_cnt, bond->slave_cnt + 1);
+	netdev_compute_master_upper_features(bond->dev, true);
+	bond_set_carrier(bond);
+
+They do not run again after slave_cnt is decremented and the slave is
+unlinked.
+
+Could the bond keep carrier on, or keep stale features, with zero
+slaves? One example is the first slave of a bond that already has an XDP
+program and that fails the XDP checks.
+
+Also, in TLB/ALB modes, the sysfs failure path never undoes
+bond_alb_init_slave() with bond_alb_deinit_slave().
+
+>  
+>  err_sysfs_del:
+>  	bond_sysfs_slave_del(new_slave);
+> @@ -2390,6 +2399,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+>  	slave_disable_netpoll(new_slave);
+>  
+>  err_close:
+> +	bond_slave_ns_maddrs_del(bond, new_slave);
+
+[Severity: High]
+Is there a matching add for this second bond_slave_ns_maddrs_del() on any
+path?
+
+The commit message says:
+
+  If the new slave was selected active before the failure, err_detach
+  demotes it via bond_change_active_slave(NULL) and bond_hw_addr_swap()
+  re-adds them after the first removal
+
+In bond_change_active_slave(), the swap runs before the old active slave
+is flagged inactive:
+
+drivers/net/bonding/bond_main.c:bond_change_active_slave() {
+    ...
+	if (bond_uses_primary(bond))
+		bond_hw_addr_swap(bond, new_active, old_active);
+    ...
+	if (BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP) {
+		if (old_active)
+			bond_set_slave_inactive_flags(old_active,
+						      BOND_SLAVE_NOTIFY_NOW);
+    ...
+}
+
+So when bond_hw_addr_swap() calls bond_slave_ns_maddrs_add(bond,
+old_active), the slave is still active and the gate rejects it:
+
+drivers/net/bonding/bond_options.c:slave_can_set_ns_maddr() {
+	return BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP &&
+	       !bond_is_active_slave(slave) &&
+	       slave->dev->flags & IFF_MULTICAST;
+}
+
+The re-add therefore does nothing. By the time err_close runs, though,
+the slave is flagged backup. This del then passes the gate and calls
+dev_mc_del() for every NS target MAC.
+
+In active-backup mode with arp_validate and ns_ip6_target set, each of
+these cases seems to end at net -1:
+
+  - The new slave was selected active. The add in bond_enslave() is +1.
+    The del of new_active in bond_hw_addr_swap() is -1. The
+    err_dec_slave_cnt del is skipped (slave active). The err_detach
+    re-add is skipped (still active). The err_close del is -1. This case
+    was balanced before the patch.
+
+  - The new slave stayed backup. The add is +1, the err_dec_slave_cnt
+    del is -1 and the err_close del is -1.
+
+  - Older failure paths reach err_close after
+    bond_set_slave_inactive_flags() in the BOND_MODE_ACTIVEBACKUP case.
+    These are the netpoll enable, netdev_rx_handler_register(),
+    bond_master_upper_dev_link() and bond_sysfs_slave_add() failures.
+    They now run a del even though bond_slave_ns_maddrs_add() never ran.
+
+The commit message also says:
+
+  on every other path it is a harmless no-op, since deleting an address
+  that is not on the mc list does nothing.
+
+dev_mc_del() ends up in __hw_addr_del_entry(), which decrements
+ha->refcount without checking who owns the reference, and frees the
+entry when it reaches zero.
+
+Another owner may hold the solicited-node MAC 33:33:ff:xx:xx:xx on the
+slave, for example a packet socket with PACKET_MR_MULTICAST, or a VLAN
+or macvlan upper. Can this del drop that owner's reference and remove
+the hardware filter? That owner's later delete would then fail with
+-ENOENT.
+
+The err_dec_slave_cnt del already undoes the add on the XDP failure
+paths. Could the err_close call be dropped?
+
+Related, and not introduced by this patch: because of the same ordering
+in bond_change_active_slave(), a slave demoted on an ordinary failover
+also becomes a backup without NS maddrs.
+
+>  	if (!netif_is_bond_master(slave_dev))
+>  		slave_dev->priv_flags &= ~IFF_BONDING;
+>  	dev_close(slave_dev);
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125-bond_xdp_rollback-v1-1-35dddaa337ba%40kylinos.cn
