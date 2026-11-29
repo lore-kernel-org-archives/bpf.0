@@ -1,87 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795965428;
-	b=BnUnxk+kI7hQuJ9wB7uS9UMLZTelbxzaijiDWK5cKERQnnYn97rtmDLxQy5mBMCznxLv
-	 82k5mCWQ/LNZh3HcqOj1VcpBL3xMcMGsX3aKvlx78iosC9BkPTF5QBnYOSjh1dd+NVw65
-	 kWYeLa07WZ6kLTA/0z1uA6HIvtr2c2xfJ12/GohgYVbtA0Dq3CKC5m/PBSjH3UrdOgeA+
-	 +VtUY5f6ADstxLbM3akRYsBYmXyhZSlpp3dbd6kMVZjezWh2SfT3/Mx+jnjjPgshHNE/K
-	 J5aBAcyUqlc4QEbpJaoB0SJB13D0ZuL1VKGtrqMHb+ypzD5MUjo3HLpbuJA1hWLH6Kg==
+	t=1795968767;
+	b=ebdRx9SSJX7lE6uy1eHx6AOROx0pDt2RLFlA5nQuGUI0+SdkMXHWP5dJBocjM4itupkK
+	 dNSFHAu/vLt/zv/2bC3pCo7tX4bbn0yIFiHqXQyaq81pv1w4QMAJBLTTQDclNMcpGiQtL
+	 lWsnczZeoa5QyV3rEnj9LZu18ULEMDVl6ARHsw/viN1/6zz7O15f6cR5HkWOgMsmcc09a
+	 XHEBX5ZLdeJ8IBmNLyGpsSKS/2ystJ5x/LCEe8qdpCf0bmb+Uxg0Rr/NJaW3Nix7H1FUb
+	 /tPxtwOOfsIu/3kHKvfqPuounQXx5aWspmThbS5vMQwA/IXxomXCmefTtdCxHDZrCSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795965428;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=/NwIHh/0rZrCm6Yb3uNPngpPCWfVOV40uAilEo8b6mg=;
-	b=jR6BqknSDaGaKxs5g454i+dsOZSpNOB9pbQq9vcspwu061Hl78I7aZNuclUt8QjJZ7Pv
-	 Z3yj/SsrBC8Yp3y2z53Vld6xEEZeyUm0TidzgtYjD/46xqKPmuSPRA11qTcOMmbd7X8TA
-	 BsiFJFVLqmbYH5Y24uKM6UhewJDg6DPZwLVjZiLt/rzyYcwLaVzsL4JReqEqCr3bTiFMS
-	 WXwoDnelAAE7Uk7pIy+m9cH4T5Q7OsWIXqLNYSXxMeOS5kPCbzCyKtvuSXIYhZxdEV8t0
-	 qFhD2aQAXSJ04wnRnpwRfI+LFehhdCx0VhUPjpmG4rYBuscg27OMFnmgzB3lX0mpqug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795968767;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PoaIMXS7lUjGzcDL9yXPGryF1HpvALJUYEoom4dTDsI=;
+	b=lfYV75aPDznBeYjnIIvK/EtKM2av0iFHhX6m8wRj1CO92bUaU58YCFHrg/raMHPCo2iq
+	 eDXo+EYHlsvoOQ38e7EZfB2Ft+g8wrua70YdjfshXOSJ/dtdt7rGcxv3KkMLxXrHUOScq
+	 XUgzkhx7/3J8CRLhE5sefYsoEnVomjvf2QpXXbGSw1Q0zYxtsxjgfHS4hbCk+NFinOWDw
+	 9tYacQHvDjUy1PUsbFa1aG35hQ1XQ2a3v3QTeAOu79NEXRaMATSYdRPGqysv5hKRQajhU
+	 NQRZb5YsTYRQ1xPCfgY0VghHDhGNzcVzjATZRw3ygviLiQnLAMltw4iwwdEeBjSVMTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GEWeMjD2;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tt2b5wb5;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CFCE606A33E;
-	Sun, 29 Nov 2026 15:17:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CFCE606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1165606A325
+	for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 16:12:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1165606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GEWeMjD2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795965427; x=1827501427;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=mNz/8UzKSN5cgwp7OJ21Hu2dU0S03CDF7y7Fpx6dCJk=;
-  b=GEWeMjD2qW5fSi/nryzmqma6x/Ky4juldbOftTH7iEZmGh0L4AaipioW
-   yj7Z/HBIlcFoRuaEeCoGJyX6zsc5vLLIL/3noukruSBtaS/ZNQpaLk0uo
-   TvAYyPz/h6NZvKV9hsjhMssYr5WACwUDzJXxD71GL1pldWi55mwBW4/XU
-   G+AsGnLuBrJT3GibW2ZTbZ7tbqeAzFmMNBzBTDZYkGpt5/OEcs1qqtJkN
-   vZBhnBjLa0CVcFVHe+sl5+s15iMEJ46E9KY6rLFi+DhxB9C+0GcuGtkea
-   NORjdbKICcvnzG1mzkq5jt/8U1ysVpr6B5jj9uXAMR3INV7icydhTr7HP
-   A==;
-X-CSE-ConnectionGUID: 8D0J4G59S2u7TOV5iPReeA==
-X-CSE-MsgGUID: y/dzB5RwSDmp7uBEgKfEGA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4709893"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4709893"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 07:15:49 -0800
-X-CSE-ConnectionGUID: nwz7+GVmRaaIIuCScthLiQ==
-X-CSE-MsgGUID: 5qQqdSYIS5G/s3LKmNyTQQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="13113427"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa009.jf.intel.com with ESMTP; 29 Nov 2026 07:15:45 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXgcw-00000001Z6f-0JTN;
-	Sun, 29 Nov 2026 15:15:42 +0000
-Date: Sun, 29 Nov 2026 23:15:09 +0800
-From: kernel test robot <lkp@intel.com>
-To: Gabriele Monaco <gmonaco@redhat.com>, linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
-	Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>,
-	Tobias Schaffner <tobias.schaffner@siemens.com>,
-	Viktor Malik <vmalik@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
- BPF kfuncs
-Message-ID: <20261129230741.qz8O6JBC-lkp@intel.com>
-References: <20261126130004.127155-6-gmonaco@redhat.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tt2b5wb5
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-385d8a00598so16277950eec.1
+        for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 08:12:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795968766; x=1796573566; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PoaIMXS7lUjGzcDL9yXPGryF1HpvALJUYEoom4dTDsI=;
+        b=Tt2b5wb5ikzhQPtekXqe+xem8N8JWVplr+MyP79HbN2HHlAPu0ehrKi/ER34INpspF
+         ArRLRe8JpHbfXZZIYEb5OxDzr+2Rpnf/tTWtSuFobt0VtpW/CILVWODTcke+volIfeAj
+         QPA0jBDnSdlPQMu3TlMXvornOR8vlIHlVpJrzWYnjQMCEl+o030CxvTSVQ9kZRH0ai3J
+         JWOAZulOwdw2ZkyuLSzFjuMQjAmS31Epk0MEr0rF4aRMKqXx1Klc4E1ih4F/MMUd+/QS
+         fbJTQxo0nx6a7kWii0AAzRb5AbGRm6rye5h+lSkU9oDhbs1zMO6bAWMdnxPoW2tXuMfI
+         e/AQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795968766; x=1796573566;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PoaIMXS7lUjGzcDL9yXPGryF1HpvALJUYEoom4dTDsI=;
+        b=K7FVFF9rG/fPVvaT4lvnXBwDUxtLcmlTwifo6ayqOp/Pmj944ORkd4AK6GIoeRLNI/
+         oPiV58385K1iDkp0nXiWrhKoJPuUUvHznbaIVpB8v7MvW8biwLNArNT1umGnCmSdRxyw
+         piISm4b7t+l3KyiWZ8Gpg3XPcS3rwC8OwgatdWTyeafj2gbw2TvJEa3JLmdkzkYnVcl3
+         ExMKVXmMCLY8Jk2t6RQEiO5gMzMg7ZerB+dv611KbJibT9TQs3FxzcrvxNCnj63S6sNU
+         aEY4QoZ7Sse/8e9hiRJJWum336d6eWQAbiRzqT9UnY8sE22vrExAx9NsMjdcWY9vLdFK
+         pnHw==
+X-Forwarded-Encrypted: i=1; AL+hErHFx4LHlcMOVhmmTrDhzGNFFCAVXgwxSpOxrAtiCU3piiBl4Jaa1EosmBQAlWeeYIIJLcg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/qjLRPeG4ESPIwV2G1bKopdB12+VVr3C8dvry4qCrmw4VAO5yS
+	phBAoI67Cwc3IRELdxuN5Yc45iDLmmqbSqvW3KmCk1xo/T4Ow/AvZ4If
+X-Gm-Gg: AZFdTZcAzTjviG/bQnRwGb+nmnGf5QOHYb1heWlcPSwDhzdtuSyYFJ9hsz2FZVmvDZo
+	35Oh35AwgZKRPKN2RIUH5WCBLU7Ne75TMaGCKYzittWm5dwW8FB8R3ZxMpybEi2vKkYbyL+RWPQ
+	y9lamZnVNR6gJLmgVxTtYQk5pqTGyVFEnwK0OApOsSJMwbH1PELwi77Zoe4Pu0sGK8AkwNUp8Tz
+	ikA8ExRWapLBxsO4zljRPF7B09LploUH9G9rc0fISRxawb2CwtNNNPfsfVuu8ikb3NFZ5j6m4dG
+	U4orVmX2rDULfc+9h+suAUjk7mnFPo/yZO9zeFJHTtQSSWqoKhMuQGaGmsmec9G8yiDVG9CvBGo
+	nM42rmVS5sEDnR6KpjOMXE5ifZrEx8FjUpt49vuTPPWjmV8I2RMkkdqTFC2NuYg8wozAPaCaJZM
+	k5Sxvt7xdliDla/SHf/2/8fwiIxF4XTIEsiyEHV1N/ow9XwEPbkt7W4PYn+gsfRKCnZUKIvVZuH
+	lSYdncw5adc/tL0lbv4Ek0FdAu5KlCHaFLCSArXc6HRlpItOlJO2tP81rK+py+HTfsBRQUjt9cr
+	I01ldJYoylcrglGiOfGsaV5mKHbrgoS2wxiR6bEIea8Kmk/CA1AP2BPAkdNAGwqNcyq9QCPDwzx
+	5/Q==
+X-Received: by 2002:a05:7301:d587:b0:381:d92e:ecab with SMTP id 5a478bee46e88-3856f25884emr28096451eec.11.1795968765942;
+        Sun, 29 Nov 2026 08:12:45 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm96677539eec.6.2026.11.29.08.12.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 08:12:45 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Cc: netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	co+685321905e91e206@bugs.sh
+Subject: [PATCH net] netfilter: nf_queue: do not queue BPF syncookie request sockets
+Date: Sun, 29 Nov 2026 08:12:29 -0800
+Message-ID: <20261129161228.4185092-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,53 +108,82 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126130004.127155-6-gmonaco@redhat.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Gabriele,
+bpf_sk_assign_tcp_reqsk() allocates a request socket with
+inet_reqsk_alloc(ops, sk, false), stores the listener in
+req->rsk_listener without taking a reference, and attaches it to the
+skb with skb->destructor = sock_pfree.  Because neither the request
+socket (rsk_refcnt == 0) nor req->rsk_listener is refcounted, the
+listener pointer is only valid within the ingress RCU read-side
+critical section.
 
-kernel test robot noticed the following build errors:
+__nf_queue() lets the skb outlive that critical section while waiting
+for a userspace verdict.  Its prefetched-socket check only handles
+!sk_is_refcounted(sk), which is false for TCP_NEW_SYN_RECV because
+sk_fullsock() is false for request sockets, and
+nf_queue_entry_get_refs() only pins state->sk (NULL at prerouting).
+If the listener is closed and its RCU grace period elapses while the
+packet is queued, reinjection returns the freed req->rsk_listener from
+skb_steal_sock() into inet_steal_sock() and tcp_v[46]_rcv():
 
-[auto build test ERROR on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
+  BUG: KASAN: slab-use-after-free in tcp_v4_rcv (include/net/sock.h:2295
+   include/net/inet_hashtables.h:458 include/net/inet_hashtables.h:496
+   net/ipv4/tcp_ipv4.c:2121)
+  Read of size 1 at addr ffff888025542812 by task exploit/194
+  Call Trace:
+   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2121)
+   ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207)
+   ip_local_deliver_finish (net/ipv4/ip_input.c:241)
+   ip_local_deliver (net/ipv4/ip_input.c:262)
+   ip_rcv_finish (net/ipv4/ip_input.c:492)
+   nfqnl_reinject (net/netfilter/nfnetlink_queue.c:544)
+   nfqnl_recv_verdict (net/netfilter/nfnetlink_queue.c:1905)
+   ...
+   __x64_sys_sendto (net/socket.c:2286)
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Gabriele-Monaco/sched-Add-task-enqueue-dequeue-trace-points/20261126-135947
-base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-patch link:    https://lore.kernel.org/r/20261126130004.127155-6-gmonaco%40redhat.com
-patch subject: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and BPF kfuncs
-config: i386-randconfig-r123-20250410 (https://download.01.org/0day-ci/archive/20261129/20261129230741.qz8O6JBC-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129230741.qz8O6JBC-lkp@intel.com/reproduce)
+Reject prefetched unrefcounted TCP_NEW_SYN_RECV request sockets in
+__nf_queue() with -ENOTCONN before the !sk_is_refcounted() check so
+nf_queue() drops the skb.  Calling skb_orphan() instead would discard
+the validated request socket and cause tcp_v[46]_rcv() to fail
+cookie_tcp_check() and send a spurious RST on reinjection.  Matching
+on !refcount_read(&sk->sk_refcnt) instead of inet_reqsk(sk)->syncookie
+also avoids a data race against reqsk_timer_handler() updating
+num_timeout in the same bitfield byte on hashed request sockets.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261129230741.qz8O6JBC-lkp@intel.com/
+Fixes: e472f88891ab ("bpf: tcp: Support arbitrary SYN Cookie.")
+Reported-by: <co+685321905e91e206@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Assisted-by: LLM
+---
+Note: this conflicts with "[PATCH RFC bpf-next 1/4] net: track references
+owned by prefetched socket assignments"
+(20261124151244.1423343-2-razor@blackwall.org), which rewrites the
+skb_sk_is_prefetched() block in __nf_queue() (patch 2/4 of that series,
+20261124151244.1423343-3-razor@blackwall.org, addresses the sibling
+skb_do_redirect() escape).  This check needs to stay outside the
+!sk_is_refcounted(skb->sk) branch.  If pinning req->rsk_listener on
+struct nf_queue_entry is preferred over dropping these packets, happy
+to send a v2 with that approach instead.
 
-All errors (new ones prefixed by >>):
+ net/netfilter/nf_queue.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_event_monitor':
->> kernel/trace/rv/rv_trace.h:324:(.text+0x2d): undefined reference to `__tracepoint_event_monitor'
->> ld: kernel/trace/rv/rv_trace.h:324:(.text+0x41): undefined reference to `__SCT__tp_func_event_monitor'
-   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_error_monitor':
->> kernel/trace/rv/rv_trace.h:328:(.text+0x135): undefined reference to `__tracepoint_error_monitor'
->> ld: kernel/trace/rv/rv_trace.h:328:(.text+0x149): undefined reference to `__SCT__tp_func_error_monitor'
->> ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x8): undefined reference to `__tracepoint_event_monitor'
->> ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x14): undefined reference to `__tracepoint_error_monitor'
-
-
-vim +324 kernel/trace/rv/rv_trace.h
-
-   323	
- > 324	DEFINE_EVENT(event_template_monitor, event_monitor,
-   325		TP_PROTO(const char *mon, const int *id, const char *msg),
-   326		TP_ARGS(mon, id, msg));
-   327	
- > 328	DEFINE_EVENT(event_template_monitor, error_monitor,
-   329		TP_PROTO(const char *mon, const int *id, const char *msg),
-   330		TP_ARGS(mon, id, msg));
-   331	
-
+diff --git a/net/netfilter/nf_queue.c b/net/netfilter/nf_queue.c
+index 166d05e994ac..ee9d2ee49855 100644
+--- a/net/netfilter/nf_queue.c
++++ b/net/netfilter/nf_queue.c
+@@ -198,6 +198,10 @@ static int __nf_queue(struct sk_buff *skb, const struct nf_hook_state *state,
+ 	if (skb_sk_is_prefetched(skb)) {
+ 		struct sock *sk = skb->sk;
+ 
++		if (READ_ONCE(sk->sk_state) == TCP_NEW_SYN_RECV &&
++		    !refcount_read(&sk->sk_refcnt))
++			return -ENOTCONN;
++
+ 		if (!sk_is_refcounted(sk)) {
+ 			if (!refcount_inc_not_zero(&sk->sk_refcnt))
+ 				return -ENOTCONN;
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1
+
