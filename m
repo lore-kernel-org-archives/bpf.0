@@ -1,104 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795968767;
-	b=ebdRx9SSJX7lE6uy1eHx6AOROx0pDt2RLFlA5nQuGUI0+SdkMXHWP5dJBocjM4itupkK
-	 dNSFHAu/vLt/zv/2bC3pCo7tX4bbn0yIFiHqXQyaq81pv1w4QMAJBLTTQDclNMcpGiQtL
-	 lWsnczZeoa5QyV3rEnj9LZu18ULEMDVl6ARHsw/viN1/6zz7O15f6cR5HkWOgMsmcc09a
-	 XHEBX5ZLdeJ8IBmNLyGpsSKS/2ystJ5x/LCEe8qdpCf0bmb+Uxg0Rr/NJaW3Nix7H1FUb
-	 /tPxtwOOfsIu/3kHKvfqPuounQXx5aWspmThbS5vMQwA/IXxomXCmefTtdCxHDZrCSQ==
+	t=1795970210;
+	b=TNqzp1jEqUziwP4wV5XUQUFVKndS0VWyM6mw4p+4lP8YTrqpL5xHZL41wq6Irgi1Hl8D
+	 odr5HRf6ZJxCeyGLZa8Fg4T08KTcP58lm0CVog23HZ00UETg/MYNeKUnnPyjt1aKX+gis
+	 10UeTXtYSS1+S+epWl/X68jpsJ7oGGWtgtlPoQhWaNhqB+fLA5iLBM00uiwuCdBQ85ahH
+	 8x0oOrrqMkqOxjhHFLnl4tvCgqhoKcFUGLzCGyTXDUu3VVpNOAPSnRUM61PZoD2KJkhwF
+	 IwbhYsgQg7nJXKbPEmT9lNOKypsaRsO7p5vvcvWJs2E0+cV3jgGh2FAPQBkEJJTpnfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968767;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795970210;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=PoaIMXS7lUjGzcDL9yXPGryF1HpvALJUYEoom4dTDsI=;
-	b=lfYV75aPDznBeYjnIIvK/EtKM2av0iFHhX6m8wRj1CO92bUaU58YCFHrg/raMHPCo2iq
-	 eDXo+EYHlsvoOQ38e7EZfB2Ft+g8wrua70YdjfshXOSJ/dtdt7rGcxv3KkMLxXrHUOScq
-	 XUgzkhx7/3J8CRLhE5sefYsoEnVomjvf2QpXXbGSw1Q0zYxtsxjgfHS4hbCk+NFinOWDw
-	 9tYacQHvDjUy1PUsbFa1aG35hQ1XQ2a3v3QTeAOu79NEXRaMATSYdRPGqysv5hKRQajhU
-	 NQRZb5YsTYRQ1xPCfgY0VghHDhGNzcVzjATZRw3ygviLiQnLAMltw4iwwdEeBjSVMTQ==
+	bh=V6a6nVLw7G1Bc9PPOqtpvClc+iVHYPZZ3fqGZ2ZSkzM=;
+	b=DAKGBA8B0HuxFhUZkM4tlIzeQTFeCsfbl6GF2whL6YjBLnsWu7tkVg8RxfiM/dbiMSyy
+	 LG7GKyuKy5w96kHLjja2KuCV2fuMka/SU3FFwO/xQy1HneHeB3tr3sPYdZybt16wWxfXG
+	 eyIsi8cmRLUpru3FH+2jZA8jKu4x+hv4ILDB2Tzs8zw4bk4wCP9vBZwve/r7wqkSLGS8r
+	 WtIfksN8Gvn331mV1KWreyQtwVX/OZ+sEpF35VY37qRieng0QBLw791VmA869PkB6Gu3b
+	 C+vihsvYK+RqrR94LSu+jGZA3EZ8UMmyumMDJW3JYmHhABVaRSEhRUT9+dbnHkYewZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tt2b5wb5;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igkq4Fia;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1165606A325
-	for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 16:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1165606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3492B606A31C;
+	Sun, 29 Nov 2026 16:36:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tt2b5wb5
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-385d8a00598so16277950eec.1
-        for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 08:12:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795968766; x=1796573566; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PoaIMXS7lUjGzcDL9yXPGryF1HpvALJUYEoom4dTDsI=;
-        b=Tt2b5wb5ikzhQPtekXqe+xem8N8JWVplr+MyP79HbN2HHlAPu0ehrKi/ER34INpspF
-         ArRLRe8JpHbfXZZIYEb5OxDzr+2Rpnf/tTWtSuFobt0VtpW/CILVWODTcke+volIfeAj
-         QPA0jBDnSdlPQMu3TlMXvornOR8vlIHlVpJrzWYnjQMCEl+o030CxvTSVQ9kZRH0ai3J
-         JWOAZulOwdw2ZkyuLSzFjuMQjAmS31Epk0MEr0rF4aRMKqXx1Klc4E1ih4F/MMUd+/QS
-         fbJTQxo0nx6a7kWii0AAzRb5AbGRm6rye5h+lSkU9oDhbs1zMO6bAWMdnxPoW2tXuMfI
-         e/AQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795968766; x=1796573566;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PoaIMXS7lUjGzcDL9yXPGryF1HpvALJUYEoom4dTDsI=;
-        b=K7FVFF9rG/fPVvaT4lvnXBwDUxtLcmlTwifo6ayqOp/Pmj944ORkd4AK6GIoeRLNI/
-         oPiV58385K1iDkp0nXiWrhKoJPuUUvHznbaIVpB8v7MvW8biwLNArNT1umGnCmSdRxyw
-         piISm4b7t+l3KyiWZ8Gpg3XPcS3rwC8OwgatdWTyeafj2gbw2TvJEa3JLmdkzkYnVcl3
-         ExMKVXmMCLY8Jk2t6RQEiO5gMzMg7ZerB+dv611KbJibT9TQs3FxzcrvxNCnj63S6sNU
-         aEY4QoZ7Sse/8e9hiRJJWum336d6eWQAbiRzqT9UnY8sE22vrExAx9NsMjdcWY9vLdFK
-         pnHw==
-X-Forwarded-Encrypted: i=1; AL+hErHFx4LHlcMOVhmmTrDhzGNFFCAVXgwxSpOxrAtiCU3piiBl4Jaa1EosmBQAlWeeYIIJLcg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/qjLRPeG4ESPIwV2G1bKopdB12+VVr3C8dvry4qCrmw4VAO5yS
-	phBAoI67Cwc3IRELdxuN5Yc45iDLmmqbSqvW3KmCk1xo/T4Ow/AvZ4If
-X-Gm-Gg: AZFdTZcAzTjviG/bQnRwGb+nmnGf5QOHYb1heWlcPSwDhzdtuSyYFJ9hsz2FZVmvDZo
-	35Oh35AwgZKRPKN2RIUH5WCBLU7Ne75TMaGCKYzittWm5dwW8FB8R3ZxMpybEi2vKkYbyL+RWPQ
-	y9lamZnVNR6gJLmgVxTtYQk5pqTGyVFEnwK0OApOsSJMwbH1PELwi77Zoe4Pu0sGK8AkwNUp8Tz
-	ikA8ExRWapLBxsO4zljRPF7B09LploUH9G9rc0fISRxawb2CwtNNNPfsfVuu8ikb3NFZ5j6m4dG
-	U4orVmX2rDULfc+9h+suAUjk7mnFPo/yZO9zeFJHTtQSSWqoKhMuQGaGmsmec9G8yiDVG9CvBGo
-	nM42rmVS5sEDnR6KpjOMXE5ifZrEx8FjUpt49vuTPPWjmV8I2RMkkdqTFC2NuYg8wozAPaCaJZM
-	k5Sxvt7xdliDla/SHf/2/8fwiIxF4XTIEsiyEHV1N/ow9XwEPbkt7W4PYn+gsfRKCnZUKIvVZuH
-	lSYdncw5adc/tL0lbv4Ek0FdAu5KlCHaFLCSArXc6HRlpItOlJO2tP81rK+py+HTfsBRQUjt9cr
-	I01ldJYoylcrglGiOfGsaV5mKHbrgoS2wxiR6bEIea8Kmk/CA1AP2BPAkdNAGwqNcyq9QCPDwzx
-	5/Q==
-X-Received: by 2002:a05:7301:d587:b0:381:d92e:ecab with SMTP id 5a478bee46e88-3856f25884emr28096451eec.11.1795968765942;
-        Sun, 29 Nov 2026 08:12:45 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm96677539eec.6.2026.11.29.08.12.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 08:12:45 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>
-Cc: netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	co+685321905e91e206@bugs.sh
-Subject: [PATCH net] netfilter: nf_queue: do not queue BPF syncookie request sockets
-Date: Sun, 29 Nov 2026 08:12:29 -0800
-Message-ID: <20261129161228.4185092-2-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igkq4Fia
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABC931F000C1;
+	Sun, 29 Nov 2026 16:36:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795970209;
+	bh=V6a6nVLw7G1Bc9PPOqtpvClc+iVHYPZZ3fqGZ2ZSkzM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=igkq4FiatoYoaJoF2yjhd8lSEK27B9vE/9wr3ckYcucj8E0xnTtb5AXU2S8SnTm+h
+	 tkzVgfg6rKRanlBjwXG8DUuclRYJNfixw+g0zuq+4+eM3uA3bj7YoxQ30tAilaevY5
+	 aSwayy0gzTRKushY3SY/hqwvWASFI3Go0wLhIu6CcBMvZvM2AHsZwUQ/TWBFbDc+3V
+	 5S2qTJtLR23CIrl163d9XnVbIQo/kxet/1N/mWHTzoWHzzA3CvNkwsVb9MiMCGtqET
+	 yytw7800L0V7NX4dwuUF41TTyy6v7VsQOW2NHouLo2O9v2G8wwa05N1fqHPjW6fbux
+	 o8qsb53jUXCxQ==
+Date: Sun, 29 Nov 2026 06:36:48 -1000
+Message-ID: <dfbd9b50c0347421de8438667a535ee7@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, Serge Hallyn <serge.hallyn@ubuntu.com>, Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, Yonghong Song <yonghong.song@linux.dev>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, driver-core@lists.linux.dev, cgroups@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v2 0/3] kernfs: Build paths in linear time with respect to depth
+In-Reply-To: <cover.1795930577.git.chris@chrisdown.name>
+References: <cover.1795930577.git.chris@chrisdown.name>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -108,82 +57,30 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-bpf_sk_assign_tcp_reqsk() allocates a request socket with
-inet_reqsk_alloc(ops, sk, false), stores the listener in
-req->rsk_listener without taking a reference, and attaches it to the
-skb with skb->destructor = sock_pfree.  Because neither the request
-socket (rsk_refcnt == 0) nor req->rsk_listener is refcounted, the
-listener pointer is only valid within the ingress RCU read-side
-critical section.
+Hello, Chris.
 
-__nf_queue() lets the skb outlive that critical section while waiting
-for a userspace verdict.  Its prefetched-socket check only handles
-!sk_is_refcounted(sk), which is false for TCP_NEW_SYN_RECV because
-sk_fullsock() is false for request sockets, and
-nf_queue_entry_get_refs() only pins state->sk (NULL at prerouting).
-If the listener is closed and its RCU grace period elapses while the
-packet is queued, reinjection returns the freed req->rsk_listener from
-skb_steal_sock() into inet_steal_sock() and tcp_v[46]_rcv():
+On Sat, Nov 28, 2026 at 09:38:19PM -0800, Chris Down wrote:
+> Patch 1 builds the path in a single walk instead. As Tejun suggested on
+> v1, a path which doesn't fit now returns -E2BIG and keeps its end rather
+> than its start.
+...
+> Patches 2 and 3
+> update sched/debug and cgroup_iter, which assumed that the start of the
+> path would be kept or that nothing would be left in the buffer.
 
-  BUG: KASAN: slab-use-after-free in tcp_v4_rcv (include/net/sock.h:2295
-   include/net/inet_hashtables.h:458 include/net/inet_hashtables.h:496
-   net/ipv4/tcp_ipv4.c:2121)
-  Read of size 1 at addr ffff888025542812 by task exploit/194
-  Call Trace:
-   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2121)
-   ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207)
-   ip_local_deliver_finish (net/ipv4/ip_input.c:241)
-   ip_local_deliver (net/ipv4/ip_input.c:262)
-   ip_rcv_finish (net/ipv4/ip_input.c:492)
-   nfqnl_reinject (net/netfilter/nfnetlink_queue.c:544)
-   nfqnl_recv_verdict (net/netfilter/nfnetlink_queue.c:1905)
-   ...
-   __x64_sys_sendto (net/socket.c:2286)
+The patches look good to me in general. Two things:
 
-Reject prefetched unrefcounted TCP_NEW_SYN_RECV request sockets in
-__nf_queue() with -ENOTCONN before the !sk_is_refcounted() check so
-nf_queue() drops the skb.  Calling skb_orphan() instead would discard
-the validated request socket and cause tcp_v[46]_rcv() to fail
-cookie_tcp_check() and send a spurious RST on reinjection.  Matching
-on !refcount_read(&sk->sk_refcnt) instead of inet_reqsk(sk)->syncookie
-also avoids a data race against reqsk_timer_handler() updating
-num_timeout in the same bitfield byte on hashed request sockets.
+- I think it'd be better to handle "..." in kernfs itself: when the path
+  doesn't fit, kernfs_path_from_node_locked() puts "..." at the start of
+  the buffer. Then sched/debug only needs to drop its suffix.
 
-Fixes: e472f88891ab ("bpf: tcp: Support arbitrary SYN Cookie.")
-Reported-by: <co+685321905e91e206@bugs.sh>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-Assisted-by: LLM
----
-Note: this conflicts with "[PATCH RFC bpf-next 1/4] net: track references
-owned by prefetched socket assignments"
-(20261124151244.1423343-2-razor@blackwall.org), which rewrites the
-skb_sk_is_prefetched() block in __nf_queue() (patch 2/4 of that series,
-20261124151244.1423343-3-razor@blackwall.org, addresses the sibling
-skb_do_redirect() escape).  This check needs to stay outside the
-!sk_is_refcounted(skb->sk) branch.  If pinning req->rsk_listener on
-struct nf_queue_entry is preferred over dropping these packets, happy
-to send a v2 with that approach instead.
+- Can you please also make pr_cont_kernfs_path() print what's in the
+  buffer when the path doesn't fit, instead of "(name too long)"?
 
- net/netfilter/nf_queue.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Thanks.
 
-diff --git a/net/netfilter/nf_queue.c b/net/netfilter/nf_queue.c
-index 166d05e994ac..ee9d2ee49855 100644
---- a/net/netfilter/nf_queue.c
-+++ b/net/netfilter/nf_queue.c
-@@ -198,6 +198,10 @@ static int __nf_queue(struct sk_buff *skb, const struct nf_hook_state *state,
- 	if (skb_sk_is_prefetched(skb)) {
- 		struct sock *sk = skb->sk;
- 
-+		if (READ_ONCE(sk->sk_state) == TCP_NEW_SYN_RECV &&
-+		    !refcount_read(&sk->sk_refcnt))
-+			return -ENOTCONN;
-+
- 		if (!sk_is_refcounted(sk)) {
- 			if (!refcount_inc_not_zero(&sk->sk_refcnt))
- 				return -ENOTCONN;
--- 
-2.56.1
-
+--
+tejun
