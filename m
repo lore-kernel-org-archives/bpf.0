@@ -1,53 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795970210;
-	b=TNqzp1jEqUziwP4wV5XUQUFVKndS0VWyM6mw4p+4lP8YTrqpL5xHZL41wq6Irgi1Hl8D
-	 odr5HRf6ZJxCeyGLZa8Fg4T08KTcP58lm0CVog23HZ00UETg/MYNeKUnnPyjt1aKX+gis
-	 10UeTXtYSS1+S+epWl/X68jpsJ7oGGWtgtlPoQhWaNhqB+fLA5iLBM00uiwuCdBQ85ahH
-	 8x0oOrrqMkqOxjhHFLnl4tvCgqhoKcFUGLzCGyTXDUu3VVpNOAPSnRUM61PZoD2KJkhwF
-	 IwbhYsgQg7nJXKbPEmT9lNOKypsaRsO7p5vvcvWJs2E0+cV3jgGh2FAPQBkEJJTpnfQ==
+	t=1795972122;
+	b=4u9T38LC25kd8PQR//0K/BQZft8CeRhK57ettS5XIt+CPukCVcZfRVuFWqHA1wa/Cb8Z
+	 9MiUlj62gvl8bQ3XjG6cQ9DLI+wTN1EbbydQ0NH/It7Pwa1zbLeFI56RFR+rShCW8BgZS
+	 2OAqbO/WEijarvnprilwId7Z0pXgyQsHHB56NaAP492KTcV9lVSUtpVHv6yx2JII+k5Sq
+	 FhLnIRNg8A/1TDp+L/TtdW0l06gdoJ0ze/e7xWZU67pecN6Ncgz3NLMIxKjQGSjYM0udL
+	 p4xHCvfJ7KyBSVVbF2U+I1f+5+6qCz39380GZ3Ej+0Pa7BrJ56qb6a0J5bu1IPI7t3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795970210;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=V6a6nVLw7G1Bc9PPOqtpvClc+iVHYPZZ3fqGZ2ZSkzM=;
-	b=DAKGBA8B0HuxFhUZkM4tlIzeQTFeCsfbl6GF2whL6YjBLnsWu7tkVg8RxfiM/dbiMSyy
-	 LG7GKyuKy5w96kHLjja2KuCV2fuMka/SU3FFwO/xQy1HneHeB3tr3sPYdZybt16wWxfXG
-	 eyIsi8cmRLUpru3FH+2jZA8jKu4x+hv4ILDB2Tzs8zw4bk4wCP9vBZwve/r7wqkSLGS8r
-	 WtIfksN8Gvn331mV1KWreyQtwVX/OZ+sEpF35VY37qRieng0QBLw791VmA869PkB6Gu3b
-	 C+vihsvYK+RqrR94LSu+jGZA3EZ8UMmyumMDJW3JYmHhABVaRSEhRUT9+dbnHkYewZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795972122;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=p6B8qMnc9/9Pi4KKGkKp0alNPDpy7Zj7RXTVbxfMtvg=;
+	b=m+cORHT6S2PniVrpfB0fIvB+feZXq9uLU4VZcjWbdyUD/+XrvBw1a8FQ7xkBu9I2420r
+	 JO1s4wKsZKk+CgmUS48xRbw5qOuWX4ub0pAojytvbWXRruwrHODLnrYTpyOpIFaIqsmi+
+	 8v9rk1h2kqLqYe11hb1nKcHqqNtn+Xbq1mL85nYcOiawUecT5LkHr2ydGX7gPOl6E0fOa
+	 bJ1rDFXma/LvP57pl1J1lK3L5lMR3v2QF0vd+ABb2ywNoepaxuc+VEUpgyWiRX8JdEGcp
+	 u9IUoByPcxd8nuYD4X1T0y4e68GhctNvn7nmhijN1cr1hbjzPZN6HcaQK1cNwIAXsAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igkq4Fia;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hAAr96iu;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3492B606A31C;
-	Sun, 29 Nov 2026 16:36:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6723606A323
+	for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 17:08:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6723606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igkq4Fia
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABC931F000C1;
-	Sun, 29 Nov 2026 16:36:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795970209;
-	bh=V6a6nVLw7G1Bc9PPOqtpvClc+iVHYPZZ3fqGZ2ZSkzM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=igkq4FiatoYoaJoF2yjhd8lSEK27B9vE/9wr3ckYcucj8E0xnTtb5AXU2S8SnTm+h
-	 tkzVgfg6rKRanlBjwXG8DUuclRYJNfixw+g0zuq+4+eM3uA3bj7YoxQ30tAilaevY5
-	 aSwayy0gzTRKushY3SY/hqwvWASFI3Go0wLhIu6CcBMvZvM2AHsZwUQ/TWBFbDc+3V
-	 5S2qTJtLR23CIrl163d9XnVbIQo/kxet/1N/mWHTzoWHzzA3CvNkwsVb9MiMCGtqET
-	 yytw7800L0V7NX4dwuUF41TTyy6v7VsQOW2NHouLo2O9v2G8wwa05N1fqHPjW6fbux
-	 o8qsb53jUXCxQ==
-Date: Sun, 29 Nov 2026 06:36:48 -1000
-Message-ID: <dfbd9b50c0347421de8438667a535ee7@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, Serge Hallyn <serge.hallyn@ubuntu.com>, Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, Yonghong Song <yonghong.song@linux.dev>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, driver-core@lists.linux.dev, cgroups@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v2 0/3] kernfs: Build paths in linear time with respect to depth
-In-Reply-To: <cover.1795930577.git.chris@chrisdown.name>
-References: <cover.1795930577.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hAAr96iu
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-92126ecb4b8so155465596d6.3
+        for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 09:08:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795972121; x=1796576921; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=p6B8qMnc9/9Pi4KKGkKp0alNPDpy7Zj7RXTVbxfMtvg=;
+        b=hAAr96iuNyV/aM/x2HjKrzJIPP6M35ykR6DL0hgyHfwzQTGc07a9YxF9Ecye1DuliG
+         hCrdUtP33llwi31fzYvJVV3prubVmlDCmfDwhG1EVUp0X11o5ITFHjoMruktnd5qmfmm
+         US4QANQ9xeTEIF6n1ztKnhHgN1U7NKJIHnZO1705lznvhcvDLozdHay2orqdYf4nSUAt
+         0KT4U9YCu+FbOudNOJf2dtwk7kEMX/UHfjbE9cgRWVZuOgZxtNCYsuK4bPZOK1HOlS/H
+         5NOwEZg/RKVsyYCLpBiIUt+A8nVM69I74xoBtRLCXMMPmuebtNag2RXdkJeuhtL5+tSJ
+         HTsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795972121; x=1796576921;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p6B8qMnc9/9Pi4KKGkKp0alNPDpy7Zj7RXTVbxfMtvg=;
+        b=LHKYYa7FVkZqu62lk+1k7X++7PMOxJkiozycbKa0au1iEnTJWg21DMHyeY96HPohkn
+         WQ0lMbLySKsWx3IUQtHd8ff/9/h3YkjLXhtkEZeRYxHboI/rNOGOKtx4qVdcewHs765U
+         GC4QYySBEgv8xRkBRigExnOj6yxDeu3+KS6nFSCndPova5kzD6TGlY+yOClY6fIAU2y0
+         FIzqDtb+GEufn0ihXirJ/QAJauuQ8UL5l60zRZk6WLGeafr7DuKBACriiCYt0qypphiI
+         6D1B42OSAI+WoQCeev5c6Z46bRZdgq8xGpOdLn9ED+oMaSQvdXchkfOVZbuOhWEBm/R1
+         sujw==
+X-Forwarded-Encrypted: i=1; AL+hErGVK6cDyMU9/Wy56lxu2NuGQVYlEs16uyGUtc/hpJP0rTvyjdfH8hgO+JYxlwBLHKci8MA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/CCm9j5x1deyvJHDzIeM71TPAkWo4iBo6J/GaLkRT7inP1j+k3
+	0WvQHS7763wDGaioZaYP7LFkYSXU9PQz4bvzcEvOpbxWnEl/QPGRAsVLQk2ID5XIF9u8gp0url1
+	bd5JSpHzJpQ==
+X-Received: from qvnu13.prod.google.com ([2002:a0c:f88d:0:b0:921:1046:1576])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ad4:5aa3:0:b0:921:3320:11d3
+ with SMTP id 6a1803df08f44-92134ab82a4mr572739776d6.14.1795972120320; Sun, 29
+ Nov 2026 09:08:40 -0800 (PST)
+Date: Sun, 29 Nov 2026 12:08:39 -0500
+In-Reply-To: <DN09UU4NHKLV.29WR92GGDPBP5@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -56,31 +77,48 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <CORE-J9UK.v1.r0.20261120103344@mojatatu.com> <CORE-J9UK.v1.r0.20261120103344-1@mojatatu.com>
+ <DN09UU4NHKLV.29WR92GGDPBP5@gmail.com>
+Message-ID: <willemb.22774a928906@google.com>
+Subject: Re: [PATCH net-next 1/1] net: neighbour: skip the stale dst lookup
+ for a redirected skb
+From: willemb@google.com
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Jamal Hadi Salim <jhs@mojatatu.com>, 
+	netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	bpf@vger.kernel.org, Jiri Pirko <jiri@resnulli.us>, 
+	Victor Nogueira <victor@mojatatu.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-Hello, Chris.
+Alexei Starovoitov wrote:
+> On Fri, Nov 20, 2026 at 07:42 AM Jamal Hadi Salim <jhs@mojatatu.com>  
+> wrote:
+> > Skip the lookup when skb->dev is already neigh->dev; the parking  
+> neighbour
+> > is the top-level one in that case and can reinject the packet itself. A
+> > dst that is a route via another device, which is the sch_teql shape,  
+> still
+> > takes the lookup.
 
-On Sat, Nov 28, 2026 at 09:38:19PM -0800, Chris Down wrote:
-> Patch 1 builds the path in a single walk instead. As Tejun suggested on
-> v1, a path which doesn't fit now returns -E2BIG and keeps its end rather
-> than its start.
-...
-> Patches 2 and 3
-> update sched/debug and cgroup_iter, which assumed that the start of the
-> path would be kept or that nothing would be left in the buffer.
+> It doesn't. The check never reads dst->dev:
 
-The patches look good to me in general. Two things:
+> 	if (dst && skb->dev != neigh->dev &&
 
-- I think it'd be better to handle "..." in kernfs itself: when the path
-  doesn't fit, kernfs_path_from_node_locked() puts "..." at the start of
-  the buffer. Then sched/debug only needs to drop its suffix.
 
-- Can you please also make pr_cont_kernfs_path() print what's in the
-  buffer when the path doesn't fit, instead of "(name too long)"?
+Please resend with this revised.
 
-Thanks.
+Also, typo in the reproducer: `10.10.0.2` should be `10.1.0.2`.
+
+Please do include a Fixes tag even if sending to net-next.
+
+No need for a series/cover-letter for a single line patch, and please
+do make explicit that this patch can be merged immediately, is not
+subject to the other patches that the cover letter refers to.
 
 --
-tejun
+
+pw-bot: cr
+
+
