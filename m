@@ -1,74 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795963378;
-	b=dO+ar06S6ov4EChHCthlasxTY+CPPy+PB0MgnVVnR2Fxy36eNTDu4AY8XCWqpLwlY4Ni
-	 jvGVNtH1DK1Fn+EqHNm9dTbdIPADBUvK3ZkEJTx0bwkrmEIsCjzpY8YmNsokvlolnwzNf
-	 s4NTWxFp1XZz9l/uhZ9pLZyg+gITMNvz2VAY3fj8Gk7KQUrS+5n7we7maHAZH6VKPDR5M
-	 am/Hlv5t6jRRglBA2jKqsJnizloij2dPuSDcIXxPZ47+1PYkoU6ZtxDqDkaoxmcmOyn6i
-	 XuufInvVR4OkLTfh6kGcqE/cEfyZySIW/f+FBrnXbW19zvJyLofXFHq4fnw93AamkGA==
+	t=1795965428;
+	b=BnUnxk+kI7hQuJ9wB7uS9UMLZTelbxzaijiDWK5cKERQnnYn97rtmDLxQy5mBMCznxLv
+	 82k5mCWQ/LNZh3HcqOj1VcpBL3xMcMGsX3aKvlx78iosC9BkPTF5QBnYOSjh1dd+NVw65
+	 kWYeLa07WZ6kLTA/0z1uA6HIvtr2c2xfJ12/GohgYVbtA0Dq3CKC5m/PBSjH3UrdOgeA+
+	 +VtUY5f6ADstxLbM3akRYsBYmXyhZSlpp3dbd6kMVZjezWh2SfT3/Mx+jnjjPgshHNE/K
+	 J5aBAcyUqlc4QEbpJaoB0SJB13D0ZuL1VKGtrqMHb+ypzD5MUjo3HLpbuJA1hWLH6Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963378;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=n9cznenDBjNMmqLcPw2270BvimHH6kMy/QStNpz2m28=;
-	b=3sgcLzL/TDHGnWDsRcqrNlrflaLX/4UOfObyNFjwLyDr515KzLPsHeb/YvEmiPSYAMNQ
-	 wjbndJNSFANg9+OBZR10HhtErpvrLRDZ9tIc+s4U+ufTbYi4sGoG0Mvco618cB07E2i2g
-	 /9bJC1i+9/0toIAWPY+E9kcxkLKTTKlJ4fE+6SprSfROEneYuiXutB2XftNwoN0aqb9i6
-	 CyrAJjLc3oX6qxgppbOzr/ydEfTX/1J5FMychG3FG17N6p5T4RqrYEifUTmJl/TW+YHp2
-	 SPMuqw7M5GQLRpYeC9Wl58wKYslyb1ktQYqdxiaHDxKn6O5Wkk8nYyLqB07DA6iu1Ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795965428;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=/NwIHh/0rZrCm6Yb3uNPngpPCWfVOV40uAilEo8b6mg=;
+	b=jR6BqknSDaGaKxs5g454i+dsOZSpNOB9pbQq9vcspwu061Hl78I7aZNuclUt8QjJZ7Pv
+	 Z3yj/SsrBC8Yp3y2z53Vld6xEEZeyUm0TidzgtYjD/46xqKPmuSPRA11qTcOMmbd7X8TA
+	 BsiFJFVLqmbYH5Y24uKM6UhewJDg6DPZwLVjZiLt/rzyYcwLaVzsL4JReqEqCr3bTiFMS
+	 WXwoDnelAAE7Uk7pIy+m9cH4T5Q7OsWIXqLNYSXxMeOS5kPCbzCyKtvuSXIYhZxdEV8t0
+	 qFhD2aQAXSJ04wnRnpwRfI+LFehhdCx0VhUPjpmG4rYBuscg27OMFnmgzB3lX0mpqug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KJDr8wLe;
-	arc=none smtp.remote-ip=209.85.219.69
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GEWeMjD2;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D546606A32D
-	for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 14:42:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D546606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CFCE606A33E;
+	Sun, 29 Nov 2026 15:17:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CFCE606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KJDr8wLe
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-9213659143bso116642486d6.0
-        for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 06:42:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795963377; x=1796568177; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=n9cznenDBjNMmqLcPw2270BvimHH6kMy/QStNpz2m28=;
-        b=KJDr8wLeJET6V/oMw9GoSzVeQHKW8RR1WNFPU6568DMViG7yBpWtx8H1whaTHHqTN/
-         gugvy17NwovrDLrCZvxXfjNbD7DeSED/MkDPBlCd8lnZZWFqG31HIQsbgbcq1OuB3I67
-         2moaj/tNS/lJPPK71rSj8+RLVB2ZYnkqb1ATMsPtFb/sNfFm8OTPwSWQAdK7/leuy8xb
-         o69U4HUYJ68qjzUanL9g3kyi6cVM96gMKeSTcUYzl+FHvwmCj7T/qUffa6x/LNLcEzlD
-         ErBsq3FhA64+ybuHcCy77Jz3V5u8d6gVq4/4Mbn1Vi8baytVbGu/kY1vYylJZS7q/ryM
-         XUVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795963377; x=1796568177;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n9cznenDBjNMmqLcPw2270BvimHH6kMy/QStNpz2m28=;
-        b=b3z432V7ZPGtkGOz1VL0lUw/xujfcknhRCfCCEwk0m+ZSX1qZqCWJGqBoreyU+IOcz
-         XbAyLQL8lL+TO9S/FKgIrUUljbe9I3Kylc3mpaDAZB4iEu3aYSVHqX2gVGRaNLcnffhz
-         a4MWkE92NdCcOmvL950ZkqAMnvWHTT+HQPfzumooKwak6qi38pO3TcakLBMGHHHUjtE9
-         IllGA+iDe87xnTazGruH5bJ8+oR/OFyWrv6jOl3HDQT6Uz294Q3qPcaLZ9mbYfBDX5KA
-         ZiuGOVSdKhWjbYnDTlQCR7iv+6aV+ToiIhchC47mdSWIFLV8NTrLGhrt8hxwMPRcqKsp
-         aZIQ==
-X-Forwarded-Encrypted: i=1; AL+hErH+bN8OtfX/+YMdAdzB71sbwReV22tDATSYnJkc132phqYIGuAsrQkiaYBTY5Vq56RAXEw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lngQx1M5k4TMwC09cRDggPGulTzG1ghy8XPKZOzjKS429y3Kr
-	Fk+FtgbUfka62kzWUDRGObmKioULHiABw8SwRRQSgw7YHt38HmIJYJMui1aL9XOs4jRNrXJFUzd
-	qezKaFkDrug==
-X-Received: from qvax19.prod.google.com ([2002:a05:6214:4153:b0:921:1c72:827b])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:4601:b0:921:5577:a429
- with SMTP id 6a1803df08f44-9215577a4d9mr422780006d6.6.1795963377035; Sun, 29
- Nov 2026 06:42:57 -0800 (PST)
-Date: Sun, 29 Nov 2026 09:42:56 -0500
-In-Reply-To: <20261124214025.11603-1-emmaonana18@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GEWeMjD2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1795965427; x=1827501427;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=mNz/8UzKSN5cgwp7OJ21Hu2dU0S03CDF7y7Fpx6dCJk=;
+  b=GEWeMjD2qW5fSi/nryzmqma6x/Ky4juldbOftTH7iEZmGh0L4AaipioW
+   yj7Z/HBIlcFoRuaEeCoGJyX6zsc5vLLIL/3noukruSBtaS/ZNQpaLk0uo
+   TvAYyPz/h6NZvKV9hsjhMssYr5WACwUDzJXxD71GL1pldWi55mwBW4/XU
+   G+AsGnLuBrJT3GibW2ZTbZ7tbqeAzFmMNBzBTDZYkGpt5/OEcs1qqtJkN
+   vZBhnBjLa0CVcFVHe+sl5+s15iMEJ46E9KY6rLFi+DhxB9C+0GcuGtkea
+   NORjdbKICcvnzG1mzkq5jt/8U1ysVpr6B5jj9uXAMR3INV7icydhTr7HP
+   A==;
+X-CSE-ConnectionGUID: 8D0J4G59S2u7TOV5iPReeA==
+X-CSE-MsgGUID: y/dzB5RwSDmp7uBEgKfEGA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4709893"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4709893"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 07:15:49 -0800
+X-CSE-ConnectionGUID: nwz7+GVmRaaIIuCScthLiQ==
+X-CSE-MsgGUID: 5qQqdSYIS5G/s3LKmNyTQQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="13113427"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa009.jf.intel.com with ESMTP; 29 Nov 2026 07:15:45 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXgcw-00000001Z6f-0JTN;
+	Sun, 29 Nov 2026 15:15:42 +0000
+Date: Sun, 29 Nov 2026 23:15:09 +0800
+From: kernel test robot <lkp@intel.com>
+To: Gabriele Monaco <gmonaco@redhat.com>, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>,
+	Tobias Schaffner <tobias.schaffner@siemens.com>,
+	Viktor Malik <vmalik@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	John Ogness <john.ogness@linutronix.de>
+Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
+ BPF kfuncs
+Message-ID: <20261129230741.qz8O6JBC-lkp@intel.com>
+References: <20261126130004.127155-6-gmonaco@redhat.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -77,77 +90,54 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261124214025.11603-1-emmaonana18@gmail.com>
-Message-ID: <willemb.18c9c8b6e72e4@google.com>
-Subject: Re: [PATCH net-next v7 0/2] selftests: net: veth: propagate check
- failures to exit status
-From: willemb@google.com
-To: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>, tianyi@cloudflare.com, hangbin.liu@linux.dev
-Cc: kuba@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, bpf@vger.kernel.org, davem@davemloft.net, 
-	edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, shuah@kernel.org, 
-	ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org, 
-	john.fastabend@gmail.com, sdf@fomichev.me, skhan@linuxfoundation.org, 
-	kernel-team@cloudflare.com, tianyi.gao@linux.dev, 
-	Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126130004.127155-6-gmonaco@redhat.com>
 
-Omokefe Emmanuel Onanaroghene wrote:
-> Four checks in tools/testing/selftests/net/veth.sh report failures
-> without setting ret, allowing the script to exit 0 even when a check
-> fails. Set ret=1 in chk_channels() and the three "bad setting"
-> negative tests identified by Tianyi during review of v2.
+Hi Gabriele,
 
-> Patch 1 fixes the invalid TX channel test, which used nproc + 1
-> to determine an out-of-range value. However, nproc can be lower
-> than num_possible_cpus() when CPU affinity or cpusets restrict
-> a process, meaning the kernel may accept the requested queue count.
-> This could cause false failures on a correctly functioning
-> kernel once the propagation patch makes failures honest.
+kernel test robot noticed the following build errors:
 
-> Use the kernel-reported max_tx + 1 instead, ensuring the
-> attempted value always exceeds the device's supported maximum.
-> Spotted by Sashiko AI review of v2.
+[auto build test ERROR on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
 
-> ---
-> v7:
->    - Fix [1/2] subject numbering, lost in v6's send
-> v6:  
-> https://lore.kernel.org/all/20261124211645.5751-1-emmaonana18@gmail.com/
->    - Squash the two propagation patches into one  and add
->      Tianyi's tags.
-> v5:  
-> https://lore.kernel.org/all/20261121182217.4609-1-emmaonana18@gmail.com/
->    - Retarget to net-next and drop the Fixes tags
->    - Move the invalid-tx fix first, so no commit in the series can
->      report a false failure on a correct kernel.
->    - Fix the subject prefix on the invalid-tx patch, lost in v4's
->      send.
-> v4:  
-> https://lore.kernel.org/all/20261119003003.40482-1-emmaonana18@gmail.com/
->    - Patch 2: use if/else instead of "&& { ...; } ||" chains, keep
->      lines within 80 columns (thanks Tianyi for the review).
->    - Add patch 3 deriving the invalid tx value from the kernel maximum.
-> v3:  
-> https://lore.kernel.org/all/20261116084107.6675-1-emmaonana18@gmail.com/
->    - Add Tianyi Gao's Tested-by to patch 1 (thanks!).
->    - Add patch 2 fixing the remaining three checks.
-> v2:  
-> https://lore.kernel.org/all/20261115214702.50817-1-emmaonana18@gmail.com/
->    - Correct Fixes tag to 1ec2230fc721.
-> v1:  
-> https://lore.kernel.org/all/20261115212117.48496-1-emmaonana18@gmail.com/
->    - Initial posting.
+url:    https://github.com/intel-lab-lkp/linux/commits/Gabriele-Monaco/sched-Add-task-enqueue-dequeue-trace-points/20261126-135947
+base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+patch link:    https://lore.kernel.org/r/20261126130004.127155-6-gmonaco%40redhat.com
+patch subject: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and BPF kfuncs
+config: i386-randconfig-r123-20250410 (https://download.01.org/0day-ci/archive/20261129/20261129230741.qz8O6JBC-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129230741.qz8O6JBC-lkp@intel.com/reproduce)
 
-> Omokefe Emmanuel Onanaroghene (2):
->    selftests: net: veth: derive invalid-tx test value from kernel max
->    selftests: net: veth: propagate check failures to exit status
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261129230741.qz8O6JBC-lkp@intel.com/
 
-This no longer applies cleanly to current net-next due to recent changes in  
-tools/testing/selftests/net/veth.sh; please rebase and resend while  
-retaining the existing Reviewed-by and Tested-by tags.
+All errors (new ones prefixed by >>):
 
---
+   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_event_monitor':
+>> kernel/trace/rv/rv_trace.h:324:(.text+0x2d): undefined reference to `__tracepoint_event_monitor'
+>> ld: kernel/trace/rv/rv_trace.h:324:(.text+0x41): undefined reference to `__SCT__tp_func_event_monitor'
+   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_error_monitor':
+>> kernel/trace/rv/rv_trace.h:328:(.text+0x135): undefined reference to `__tracepoint_error_monitor'
+>> ld: kernel/trace/rv/rv_trace.h:328:(.text+0x149): undefined reference to `__SCT__tp_func_error_monitor'
+>> ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x8): undefined reference to `__tracepoint_event_monitor'
+>> ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x14): undefined reference to `__tracepoint_error_monitor'
 
-pw-bot: cr
+
+vim +324 kernel/trace/rv/rv_trace.h
+
+   323	
+ > 324	DEFINE_EVENT(event_template_monitor, event_monitor,
+   325		TP_PROTO(const char *mon, const int *id, const char *msg),
+   326		TP_ARGS(mon, id, msg));
+   327	
+ > 328	DEFINE_EVENT(event_template_monitor, error_monitor,
+   329		TP_PROTO(const char *mon, const int *id, const char *msg),
+   330		TP_ARGS(mon, id, msg));
+   331	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
