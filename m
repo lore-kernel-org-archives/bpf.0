@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795911070;
-	b=KPX5RjkEYcT5W2R4aKMoNFOdgwPATQ3UE8xC333H+mx3E4Vz/qyIRtW3Pq/GTHzGlgeE
-	 Xh2zjGQHqlFyxqxvR9F2Jws3bwY0FJnpv+h+57nvLoP4rjVu6KsDeTpFMwpEj0aSgH8bI
-	 l8JxNTwSLuAUG2f313D268DP+xjeMTG3N/QozcCHs+SkFO1LzDuI30wyH5FYp8T8jFJsW
-	 LkZK0d/3N5B0gg2loAMzU1pr6lXW5JsVoI3t87HtR8zkItsBTz0XvqmDsb/5dB4/wRXvp
-	 /RwStU6Qx44itg1+aoxbX7RJj67ymlVZGE/bav0CQrI1+9lHPookkXGw7LTg49HNVoA==
+	t=1795912091;
+	b=Uuk2+g/9kOY4AbrPn6p/3rnp/0QrNToEwZJcSbM89SAjD/JExp+v0rPD4H78HUD4XIFA
+	 DS77yd5KbdcylA76E4KAldl8LeMFeQd0ELyUfp0IiiSQHnR1CZmT7chf3o13koeEb2wrn
+	 /E24ezKhQHdQarKfF/u5Sri3g9x1CSiIfRwujOB5G7fBKFp6e5Sjuvi1i52gY1F9rng5N
+	 6GLvKvHzgkrNTDMIVimEDt5yZ6JFec657PaXLLB9k924h21CnBknODEf0AIS065JFGL9C
+	 y7GhZeIUyEsASBI60Fwarevfnw0oNDKRyMPHYHsmaYeEW09ZDFKB73qcm1bSnH6XEvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795911070;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795912091;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=8T6m8x5OfcBAjrNh3r5xoitt1DJwqNhtz660bzbXerw=;
-	b=po05JpG6/txlPG8tlz8GKR5+rSohzzjUPxKQWlx3g/yjzusGRrcnXvKlAbF2L2Qz4iVx
-	 tc4pNCcbp78MKrmyUsWTL6MuDRC9FuyxjggQ3mDWuu9iA4zKPDcH5VO06spYg/STW60Cm
-	 uvj4TzEWEu+eAhPvu+YboL+KkHkFcpZ8xpJTuS9a9aJZUId14RcNmnBPHujvm6KuU97o/
-	 CVn8gwYdApL1/ZS4vbgtfpELSdyrNPT/9GLZe+kOnk/0bNNfZICuzRm4qAEQERdJQPera
-	 2fnWSukOwMtPrKwfezF9H3ZDgiIquvSQe5eCMcu5cM/YS74gHlP8lPrmXMk0+oTurhQ==
+	bh=68ZrrXp9LTUlXDDezLUtddhU27+VEeyGo8xIG15K2Gk=;
+	b=cdQkEeF7XBEM+sWJi036TLqEZI25aZXedJsYqMPC2l3PzExw+2qyGzLZ5UfzS9hj7tUZ
+	 AOIH/IpcrlJPn8y8VdBpAY/4tw53QyYoFjqZ+K3gCkqIUlZrh19wWf9xL7ZoRtd74fgNr
+	 226krfaRu4NWvRMm3KhZ1YRZHglonaBqfPSJlsSyZBCbnp00pWCSqdwwldR+3fzIEua8L
+	 CsNAu4mBsBFW5hvowaYIxhSgkHTR4QgEaBE/Cm09RI8sqHoBsEvcP2ULaTespagdPNm1A
+	 4hvhVSgMRIk93YxfBs3cMZW6kf/BUX+kihN+/WuNxr2zFkkfg7fXVAJLdL3UFdxQA8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JKsh+Sgx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HEUXOmMF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7348606A325;
-	Sun, 29 Nov 2026 00:11:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4D0606A31C;
+	Sun, 29 Nov 2026 00:28:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JKsh+Sgx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF1D61F000C1;
-	Sun, 29 Nov 2026 00:11:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HEUXOmMF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E11111F000C1;
+	Sun, 29 Nov 2026 00:28:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795911070;
-	bh=8T6m8x5OfcBAjrNh3r5xoitt1DJwqNhtz660bzbXerw=;
+	s=k20260515; t=1795912091;
+	bh=68ZrrXp9LTUlXDDezLUtddhU27+VEeyGo8xIG15K2Gk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JKsh+Sgx2kUginiZ0eACv4ffq6uI6xlYSOyGQsaz2OA+HIwTfIPonsiIq/ObFFsod
-	 hrArhPtqFX3wiGUggArjwbGTn5k73aKaQaI5GlYkdY3qW/l2/OmMMQq2x5La48gikd
-	 afW3ar2Af1H/Q+rQ/IS8dASk3kzsIqkzAOqIiohvIrDVRMw+fiLDiRA4Om0XNHk9Dv
-	 8VCHtMd18rRfBSW8pvY8u+UT8uOAIa3JZf1XWj4A4YC07/6GplE3KI/mTYk0XW3J+I
-	 W06i/8+AuIjGeL6YE6jySadH9TzByOkXTWLuTR97an2/Zk0WowtacG4vryi+q2TnFV
-	 HftrmNTlGTBPg==
-Message-ID: <sashiko-outbox-239173@kernel.org>
+	b=HEUXOmMFSVPQEm7qyDxVuZXdhUMP+HO5IiMJ0CclbEPQvtDk8ZotzV3qE+C//ej+W
+	 bzJpKMCQfJ4iE8ikY+1ZgDe9kcSwG/e8Phw5OpYvj4h6uCFpnOyIjanFaNgDZgzrIU
+	 +vH7sh8ChRHJpgmJ9GVV5Pm3Wrur7pacRFpcz0lhsv4Rm0IpnOdBjOWVevwvHvYfc9
+	 +eQS1dkhKAT0HPOGQKp7oFNqk562tFPBduHBrvrYs4lVfPwpQKgq1/34B/adKzDh5I
+	 rEzxwlaJSdOjyI0WToCOsK2+lu/xos5hv6d+ItG2891XA4Yxdc0iHLplVH0T7aUyk2
+	 B3w8kjukhc6+Q==
+Message-ID: <sashiko-outbox-239193@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v8 09/29] apparmor: Mediate MOVE_MOUNT_CLONE as
- recursive bind
+Subject: Re: [RFC PATCH v8 08/29] mount: Support MOVE_MOUNT_CLONE with
+ MOVE_MOUNT_T_MNTNS
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -60,12 +60,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Tikhomirov" <ptikhomirov@virtuozzo.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
  Khan" <skhan@linuxfoundation.org>, "Stephen Smalley" <stephen.smalley.work@gmail.com>, "Zygmunt
  Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261128235808.2369970-10-jarkko@kernel.org>
+In-Reply-To: <20261128235808.2369970-9-jarkko@kernel.org>
 References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-10-jarkko@kernel.org>
+ <20261128235808.2369970-9-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 00:11:08 +0000
+Date: Sun, 29 Nov 2026 00:28:09 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -77,88 +77,82 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] apparmor: aa_move_mount() fails with -EACCES on foreign
-  target_mnt_ns to_path
+- [High] mount: missing CL_LOCK_SOURCE in do_move_mount() cross-userns
+  clone
 --
 
-commit 0fe740e3c444486594296da1a53a300752de0fc2
+commit 0d1d8da112faced6c7bc49b0fc725fadd1aaab58
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
+mount: Support MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS
 
-This commit passes move_mount() flags through aa_move_mount() and maps
-MOVE_MOUNT_CLONE to MS_BIND | MS_REC while keeping from_path so AppArmor
-checks both source and destination paths against recursive bind rules.
+This commit adds MOVE_MOUNT_CLONE for use with MOVE_MOUNT_T_MNTNS so
+move_mount() can recursively loopback-clone a path from the caller's mount
+namespace directly into a target mount namespace file descriptor.
 
-> diff --git a/security/apparmor/mount.c b/security/apparmor/mount.c
-> index 4ed7b9136bebf..8d3db6bfdfb61 100644
-> --- a/security/apparmor/mount.c
-> +++ b/security/apparmor/mount.c
-> @@ -423,13 +423,15 @@ int aa_mount_change_type(const struct cred *subj_cr=
-ed,
-> =20
->  int aa_move_mount(const struct cred *subj_cred,
->  		  struct aa_label *label, const struct path *from_path,
-> -		  const struct path *to_path)
-> +		  const struct path *to_path, unsigned int flags)
->  {
->  	struct aa_profile *profile;
->  	char *to_buffer =3D NULL, *from_buffer =3D NULL;
-> +	unsigned long mnt_flags =3D (flags & MOVE_MOUNT_CLONE) ?
-> +				  (MS_BIND | MS_REC) : MS_MOVE;
->  	int error;
->  	DEFINE_AUDIT_MOUNT(ad, OP_MOUNT, subj_cred);
-> -	ad.mnt.flags =3D MS_MOVE;
-> +	ad.mnt.flags =3D mnt_flags;
-> =20
->  	AA_BUG(!label);
->  	AA_BUG(!from_path);
-> @@ -441,12 +443,12 @@ int aa_move_mount(const struct cred *subj_cred,
->  	if (!to_buffer || !from_buffer)
->  		goto out;
-> =20
-> -	if (!our_mnt(from_path->mnt))
-> +	if (!(flags & MOVE_MOUNT_CLONE) && !our_mnt(from_path->mnt))
->  		/* moving a mount detached from the namespace */
->  		from_path =3D NULL;
->  	error =3D fn_for_each(label, profile,
->  			match_mnt(profile, to_path, to_buffer, from_path,
-> -				  from_buffer, NULL, MS_MOVE, NULL, false,
-> +				  from_buffer, NULL, mnt_flags, NULL, false,
->  				  &ad));
+> diff --git a/fs/namespace.c b/fs/namespace.c
+> index fadc4c3b1fb2a..e60c589ae0152 100644
+> --- a/fs/namespace.c
+> +++ b/fs/namespace.c
+
+[ ... ]
+
+> @@ -3847,6 +3845,36 @@ static int do_move_mount(const struct path *old_pa=
+th,
+>  			if (m =3D=3D target_mnt_ns->root)
+>  				return beneath ? -EINVAL : -EBUSY;
+>  		}
+> +		if (flags & MNT_TREE_CLONE) {
+> +			unsigned int copy_flags;
+> +
+> +			if (!check_mnt(old) || old->mnt_ns =3D=3D target_mnt_ns ||
+> +			    (old->mnt.mnt_sb->s_flags & SB_NOUSER))
+> +				return -EINVAL;
+> +			src_user_ns =3D old->mnt_ns->user_ns;
+> +			copy_flags =3D (target_mnt_ns->user_ns !=3D src_user_ns) ?
+> +				     (CL_SLAVE | CL_COPY_UNBINDABLE) :
+> +				     CL_COPY_MNT_NS_FILE;
+> +			cloned =3D __do_loopback(old_path, true, copy_flags);
 
 [Severity: High]
-Does match_mnt() fail with -EACCES on to_path for every valid
-MOVE_MOUNT_CLONE call when the profile does not set attach_disconnected?
+Should copy_flags include CL_LOCK_SOURCE and test
+!in_userns(target_mnt_ns->user_ns, src_user_ns) when cloning across user
+namespaces?
 
-move_mount() only allows MOVE_MOUNT_CLONE together with
-MOVE_MOUNT_T_MNTNS, where move_mount_mntns() resolves to_path in
-target_mnt_ns, and do_move_mount() requires from_path to be in the
-caller's mount namespace while target_mnt_ns is a different mount
-namespace:
+Native non-expiring submounts in old->mnt_ns do not have MNT_LOCKED set
+before attach_recursive_mnt() runs:
 
-fs/namespace.c:do_move_mount() {
+fs/namespace.c:copy_tree() {
     ...
-		case MNT_TREE_CLONE:
-			if (!check_mnt(old) || old->mnt_ns =3D=3D target_mnt_ns ||
-			    (old->mnt.mnt_sb->s_flags & SB_NOUSER))
-				return -EINVAL;
+			bool src_locked =3D (src_mnt->mnt.mnt_flags & MNT_LOCKED) ||
+					  ((flag & CL_LOCK_SOURCE) &&
+					   list_empty(&src_mnt->mnt_expire));
+    ...
+			if (!(flag & CL_COPY_MNT_NS_FILE) &&
+			    is_mnt_ns_file(src_mnt->mnt.mnt_root)) {
+				if (src_locked) {
+					/* Both a mount namespace file and locked. */
+					dst_mnt =3D ERR_PTR(-EPERM);
+					goto out;
+				}
+				src_mnt =3D skip_mnt_tree(src_mnt);
+				continue;
+			}
     ...
 }
 
-Because to_path->mnt belongs to target_mnt_ns, our_mnt(to_path->mnt) is
-always false in match_mnt() -> match_mnt_path_str() -> aa_path_name() ->
-d_namespace_path().  Without PATH_CONNECT_PATH, disconnect() returns
--EACCES ("Failed name lookup - disconnected path") and
-match_mnt_path_str() aborts via aa_audit_perm_error() before
-do_match_mnt() is ever reached to evaluate recursive bind rules.
+Without CL_LOCK_SOURCE, copy_tree() sees src_locked as false and skips any
+nsfs submount and its overmounts via skip_mnt_tree() instead of returning
+-EPERM, exposing underlying files or directories covered in the source
+mount namespace.
 
-Also, because a valid MOVE_MOUNT_CLONE requires check_mnt(old),
-our_mnt(from_path->mnt) is already true for valid calls, so gating
-!our_mnt(from_path->mnt) with !(flags & MOVE_MOUNT_CLONE) only changes
-behavior for invalid detached or foreign source mounts that
-do_move_mount() will reject with -EINVAL.
+In addition, when target_mnt_ns->user_ns is an ancestor of src_user_ns,
+checking target_mnt_ns->user_ns !=3D src_user_ns passes CL_COPY_UNBINDABLE
+even though attach_recursive_mnt() computes
+cross_src =3D !in_userns(ns->user_ns, src_user_ns) as false, leaving copied
+unbindable submounts unlocked and causing attachment onto a shared
+destination mount to fail with -EINVAL in tree_contains_unbindable().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128235808.2369=
-970-1-jarkko@kernel.org?part=3D9
+970-1-jarkko@kernel.org?part=3D8
