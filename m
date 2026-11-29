@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795940875;
-	b=H2vOamQOYq5hBqUHcK+022TD6Gb/Em0e41ovZSDSlwAWOMlmAWubQuQD24lKYrOcyV8d
-	 qRtwT0sStvjbMq6VYaXc51RAQ91hepwHYOUWre40+9F5UgkG6w2Ed3dZLS3XaXry2z/zp
-	 iJSbjj57Z3yCRpuHZx+2t9Sw9knF5UO+uLcmhfh/uZg0vlysgzQYmsSwhzGLZusSOywNh
-	 QI+IUtbwLi+Z6h+1siHvajoYhryttbH08jmIz6Pdo35I4iMwpblB5AEO8vDwiTssTBmA7
-	 Gy98SiAO0eCUClXaJENJHFRuuUCrEKvHWlQ3S3unlGRqqNI0oI3e6sHnDxXHq1Hn/Wg==
+	t=1795940877;
+	b=QT0NhZahx6CnT/Z6FgdEaxQdd5RWRKnKEV8WbPlZr4ncnvwQPfuzb1LPRNTYzETVrYdl
+	 selyfCLPEE0Qvmmp9O3kBXGtH7+ouaYRzSHA+atBoXKAIqhRwLHc4shoc+QAF9HRDYiAE
+	 l+9nMofNTy40tTTL6LnbsQPnSzhp35fk1bjElzDkE0jaftkGv2W6Yvf6vo4dCblXwrJzI
+	 O8/WJNTLjDG882gh7wlgn0zw2LNjy8a3Lm7RNog6rneFRqk7So1JRc27DpjMksdutrUt9
+	 q/zuscJBtbCjpU0xMgXfcm8j2hFUJxdIvhZrty2mjaI4hSplAeeA6PHrVj9TGvj1SIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795940875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795940877;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=VgE0VLztb9OlLcXE1deHh0FqwpShzqmJWxCljADG9f4=;
-	b=Gs+jbHeNypuYNrkHQjNaZJmLAGzA4jF7pTsFx07PLwBJ9tXEWk2V7Rmf0G/Jqr3NQtCw
-	 p8zXXsNoZXv09tyYyBgzU3KA9/7Sqys0d+LR8+6UKlDIIHTpueueq1rhfSxpovQvWzwHm
-	 vy9Q8bjE6RP3raNZaQYUZnCXcHXfmxLeey3nij7bzO4rUan/UUTovjMqAfICQAEWvJTjk
-	 4yJ0Uzt0dLQs7LDKxRl4fHpUckZ78h7K0fUyVmQ58Gk0wuhxab5+7N+jVfoN06adr/0SB
-	 Q1wFJXhD6bCKntoYEt9UdqYwP51IebqkMdr6gcLs6Wb+KXAIvSOsTvV4ba2+uZquyoQ==
+	bh=LzMRAHUometdg54yhhZDhAm3bbj/wdX2smHuy6837qw=;
+	b=OdzmsBwgYq27hrPtgPb4TlsHNIN6GNeY3cxA+FdSJf//iKUCMytQwz6Wb3Y9VmIhdtAQ
+	 zFMfN3hZSQne9q7f1V8zjhjpwY8bO6TdJvZNwf4LPj7m09Lr4QbKJjxgTOKvlnalO0fEl
+	 jG23yXqPXNKPusJYUunRFDIpBg7UV9bL2VjyVDxqZm478BaM0gE9h5XJfv4bCZDPhA6Qa
+	 x9Dx/CbsPqpJNksT+cNBkNBpeYP7Qixxut/cJ7yExc5GRVY8SIYx1pd7H4or454UZbk+B
+	 F/10MyTjJvo0Wic1OHUlv5158aff725KT4wV/mJVvk6WS/dq3iIoERvLiSR7/GZCBkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXGXNvE1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDWKSQha;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C68BA606A31C;
-	Sun, 29 Nov 2026 08:27:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22384606A32D;
+	Sun, 29 Nov 2026 08:27:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXGXNvE1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 703841F000C1;
-	Sun, 29 Nov 2026 08:27:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDWKSQha
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04C9A1F000C1;
+	Sun, 29 Nov 2026 08:27:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795940875;
-	bh=VgE0VLztb9OlLcXE1deHh0FqwpShzqmJWxCljADG9f4=;
+	s=k20260515; t=1795940876;
+	bh=LzMRAHUometdg54yhhZDhAm3bbj/wdX2smHuy6837qw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cXGXNvE14U/nc2NuBQImYZugN+fFQ7bWlnp+1NYPjE1sWGL0ghrzK0BpFphK8pi9Z
-	 PBi3kCxREFhk7sZZ8Gkcb4mWhVMTE5N1UI0fmN/++r3ANuR/BLbY/PVPmP+NK0Ln7l
-	 1oIbtqz7yn9UiICc6lFuXU4+ipkE2QuH1Fq91HmLj1/zxHn6jBMdtdHHF3P8pUDJou
-	 9TXT2rEwaPxEMqAQTKGbJ+q+FPVXsR1IrcKPqj7lWFDdh/fMPaaB1ilJ68+ZJ443z2
-	 S4tf+vWkbgoFgu13R2Ro2vE4x/uHm/CHftcebLLL+YnaEjopm6PhsM5a9VcUKujnfT
-	 hdLDPa39uijOA==
-Subject:
- Re: [PATCH net v3 2/5] vmxnet3: fix the error path of XDP program setup
+	b=NDWKSQhalWsUdyUpaUQgTE/4bhqBK+4nLEEoQFt/1paNg76c1paSWGPSeitGeVu5D
+	 97O8rcndtz45n7r51hST5DK0onGEBaSwbW74VXazoSo6w32uDq5PkdvMSfbgmQJGDG
+	 njIGQwu1zASeXzEOxa4cFmYMv9oRRzxjhOcuOdLSyCeQ6JZ3gWPUxLrXPN58ja9Jep
+	 d88D4tK+vFn5eQnAa3IzuKA0HPvZBctL7xbIsqmZHd8st48KtyMJ9ZTGnAUuifzDLH
+	 nROQNAp9DCppT5K11RYe/K+o7CpEs0nDCfEU5GFpoZJc6SnVEZUIxQMjwdWmsJR6Im
+	 9xI3edMG/NAiQ==
+Subject: Re: [PATCH net v3 4/5] vmxnet3: drop XDP frames that do not fit in
+ one rx buffer
 From: netdev-bot+sashiko@kernel.org
 To: filzador@gmail.com
 Cc: ronak.doshi@broadcom.com, bcm-kernel-feedback-list@broadcom.com,
@@ -49,11 +49,11 @@ Cc: ronak.doshi@broadcom.com, bcm-kernel-feedback-list@broadcom.com,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
  john.fastabend@gmail.com, sdf@fomichev.me, u9012063@gmail.com
-Date: Sun, 29 Nov 2026 08:27:53 +0000
-Message-ID: <179594087397.3146.5891626181063918087@kernel.org>
-In-Reply-To: <20261125075255.1517-3-filzador@gmail.com>
-References: <20261125075255.1517-3-filzador@gmail.com>
-X-sashiko-severity: High
+Date: Sun, 29 Nov 2026 08:27:55 +0000
+Message-ID: <179594087560.3146.8294301865977150437@kernel.org>
+In-Reply-To: <20261125075255.1517-5-filzador@gmail.com>
+References: <20261125075255.1517-5-filzador@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -69,7 +69,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,133 +77,149 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The new err_close path in vmxnet3_xdp_set()
-  (drivers/net/vmxnet3/vmxnet3_xdp.c:121-129) can deadlock RTNL against…
+- [Medium] Besides the XDP crash, this patch fixes a second, older crash
+  in the non-XDP rx path, but its only Fixes: tag points at the XDP…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it is a
+  serious one in the same XDP rx path.
 
 --
 
-vmxnet3: fix the error path of XDP program setup
+vmxnet3: drop XDP frames that do not fit in one rx buffer
 
-This commit reworks the error handling in vmxnet3_xdp_set(). A failed
-attach now drops the new program and restarts the device without XDP, and
-a failed detach completes the detach. If the device cannot be restarted,
-the interface is closed with dev_close().
+With XDP enabled, a frame that spans a head and a body descriptor used to
+fall through to the skb path in vmxnet3_rq_rx_complete(). That path treated
+the page_pool page in rbi->skb as an skb and crashed. This patch drops such
+frames, starts each poll with skip_page_frags set when no frame is in
+progress, and adds drop_total accounting to the body buffer allocation
+failure paths.
 
-> diff --git a/drivers/net/vmxnet3/vmxnet3_xdp.c b/drivers/net/vmxnet3/vmxnet3_xdp.c
-> index 5f470499e6002..a57866753d0fb 100644
-> --- a/drivers/net/vmxnet3/vmxnet3_xdp.c
-> +++ b/drivers/net/vmxnet3/vmxnet3_xdp.c
+> diff --git a/drivers/net/vmxnet3/vmxnet3_drv.c b/drivers/net/vmxnet3/vmxnet3_drv.c
+> index e8be95c1d9f8e..234897abfe0ad 100644
+> --- a/drivers/net/vmxnet3/vmxnet3_drv.c
+> +++ b/drivers/net/vmxnet3/vmxnet3_drv.c
+> @@ -1614,7 +1614,8 @@ vmxnet3_rq_rx_complete(struct vmxnet3_rx_queue *rq,
+>  		adapter->rx_prod_offset, adapter->rx_prod2_offset
+>  	};
+>  	u32 num_pkts = 0;
+> -	bool skip_page_frags = false;
+> +	/* A frame dropped at its head may continue in the next poll. */
+> +	bool skip_page_frags = !rq->rx_ctx.skb;
+
+[Severity: Medium]
+This initialization also fixes an older crash in the non-XDP rx path. The
+commit message says so:
+
+  This also changes the non-XDP rx path, whose head buffer drops (skb
+  allocation or DMA mapping failure) had the same problem before XDP
+  support was added
+
+Here is the sequence in vmxnet3_rq_rx_complete(). If
+netdev_alloc_skb_ip_align() or dma_map_single() fails on a head buffer,
+ctx->skb is set to NULL and skip_page_frags to true. The loop then exits
+because rcd->gen does not yet match rq->comp_ring.gen for the body
+completion. The next poll used to start with skip_page_frags == false, so
+the orphan body hit:
+
+    BUG_ON(ctx->skb == NULL && !skip_page_frags);
+
+That BUG_ON and the skip_page_frags handling appear to come from commit
+5318d809d7b4 ("vmxnet3: fix starving rx ring whenoc_skb kb fails") from
+2011. The only tag here is:
+
+    Fixes: 54f00cce1178 ("vmxnet3: Add XDP support.")
+
+which landed in v6.6.
+
+Will stable trees that have the non-XDP code but not vmxnet3 XDP miss this
+crash fix? The fix is mixed in with XDP-only code (VMXNET3_RX_BUF_XDP,
+vmxnet3_xdp_enabled()), so it also looks hard to cherry-pick into those
+trees.
+
+Could the non-XDP part go into a separate patch with its own
+Fixes: 5318d809d7b4 tag? That part is the poll-start skip_page_frags
+initialization, the eop/err skip for an already dropped frame, and the
+extra drop_total accounting. Failing that, could this patch at least carry
+the additional tag?
+
+>  	bool encap_lro = false;
+>  	struct Vmxnet3_RxCompDesc *rcd;
+>  	struct vmxnet3_rx_ctx *ctx = &rq->rx_ctx;
 
 [ ... ]
 
-> @@ -55,46 +72,61 @@ vmxnet3_xdp_set(struct net_device *netdev, struct netdev_bpf *bpf,
-
-[ ... ]
-
-> +	vmxnet3_quiesce_dev(adapter);
->  	vmxnet3_xdp_exchange_program(adapter, new_bpf_prog);
-
-[ ... ]
-
-> +	err = vmxnet3_xdp_restart_dev(adapter);
-> +	if (err && new_bpf_prog) {
-> +		/* Attach failed (old_bpf_prog is NULL here): the core drops
-> +		 * its reference to the new program and keeps nothing
-> +		 * attached. Bring the device back up without XDP.
-> +		 */
-> +		NL_SET_ERR_MSG_MOD(extack, "failed to restart device for XDP");
-> +		vmxnet3_xdp_exchange_program(adapter, NULL);
-> +		if (vmxnet3_xdp_restart_dev(adapter))
-> +			goto err_close;
-> +		return err;
->  	}
-> -	err = vmxnet3_activate_dev(adapter);
->  	if (err) {
-> -		NL_SET_ERR_MSG_MOD(extack,
-> -				   "failed to activate device for XDP.");
-> -		return -EOPNOTSUPP;
-> +		/* Detach failed. The core may ignore an error here (XDP link
-> +		 * release), so complete the detach on a closed device.
-> +		 */
-> +		netdev_err(netdev, "XDP removal failed to restart, closing\n");
-> +		goto err_close;
->  	}
->  	clear_bit(VMXNET3_STATE_BIT_RESETTING, &adapter->state);
-
-[ ... ]
-
-> +err_close:
-> +	/* The device is left quiesced, with IRQs freed and NAPI disabled,
-> +	 * as vmxnet3_close() expects after a quiesce: close the interface.
-> +	 * vmxnet3_force_close() would quiesce it and free the IRQs again.
-> +	 */
-> +	dev_close(netdev);
+> +		if (rcd->sop && !rcd->eop &&
+> +		    rbi->buf_type == VMXNET3_RX_BUF_XDP &&
+> +		    !VMXNET3_RX_DATA_RING(adapter, rcd->rqID)) {
+> +			/* The frame did not fit one XDP buffer. XDP here is
+> +			 * single-buffer and the head holds a page, not an
+> +			 * skb: drop the frame, reuse the head buffer and
+> +			 * skip the body buffers.
+> +			 */
+> +			rq->stats.drop_total++;
+> +			ctx->skb = NULL;
+> +			skip_page_frags = true;
+> +			goto rcd_done;
+> +		}
+> +
+>  		if (rcd->sop && rcd->eop && vmxnet3_xdp_enabled(adapter)) {
+>  			struct sk_buff *skb_xdp_pass;
+>  			int act;
 
 [Severity: High]
-Can this dev_close() call deadlock RTNL against vmxnet3_reset_work()?
+This is a pre-existing issue, not one introduced by this patch, but it sits
+in the same XDP rx path. Can vmxnet3_process_xdp() in vmxnet3_xdp.c leave
+the rx descriptor pointing at a page it has already given away?
 
-vmxnet3_xdp_set() runs as ndo_bpf with RTNL held and never takes
-VMXNET3_STATE_BIT_RESETTING. dev_close() ends up in vmxnet3_close(), which
-waits for that bit with no timeout:
+On XDP_PASS the head page goes into an skb, and on a successful XDP_TX or
+XDP_REDIRECT it goes to the TX ring or the redirect target. Only then is a
+replacement allocated:
 
-drivers/net/vmxnet3/vmxnet3_drv.c:vmxnet3_close() {
+drivers/net/vmxnet3/vmxnet3_xdp.c:vmxnet3_process_xdp() {
     ...
-	while (test_and_set_bit(VMXNET3_STATE_BIT_RESETTING, &adapter->state))
-		usleep_range(1000, 2000);
+	if (act == XDP_PASS) {
+out_skb:
+		*skb_xdp_pass = vmxnet3_build_skb(rq, page, &xdp);
+		...
+	}
+
+	new_data = vmxnet3_pp_get_buff(rq->page_pool, &new_dma_addr,
+				       GFP_ATOMIC);
+	if (!new_data) {
+		rq->stats.rx_buf_alloc_failure++;
+		return XDP_DROP;
+	}
+	rbi->page = virt_to_page(new_data);
+	rbi->dma_addr = new_dma_addr;
+	rxd->addr = cpu_to_le64(rbi->dma_addr);
     ...
 }
 
-vmxnet3_reset_work() takes the bit first and RTNL second:
+When that GFP_ATOMIC allocation fails, rbi->page, rbi->dma_addr and
+rxd->addr are left unchanged. The caller in vmxnet3_rq_rx_complete() then
+sees XDP_DROP. It sets ctx->skb = NULL, which leaks the skb just built in
+the PASS case. It does not set need_flush for a redirect that already
+succeeded. Then it jumps to rcd_done.
 
-drivers/net/vmxnet3/vmxnet3_drv.c:vmxnet3_reset_work() {
-    ...
-	if (test_and_set_bit(VMXNET3_STATE_BIT_RESETTING, &adapter->state))
-		return;
+The refill at rcd_done sets rxd->gen = ring->gen and gives the descriptor
+back to the device with the old DMA address. The device can then DMA new rx
+data into a page that is being transmitted or is owned by a redirect target.
 
-	/* if the device is closed, we must leave it alone */
-	rtnl_lock();
-    ...
-}
+After TX completion that page can go back into the page pool and be handed
+to another rx descriptor. If the pool is full, it can be released and
+unmapped while this ring still points at it.
 
-reset_work can be queued by a tx timeout (vmxnet3_tx_timeout()) or a
-device error event (vmxnet3_process_events()) while an XDP attach or detach
-holds RTNL. If that happens, the sequence could be:
+The XDP_DROP and XDP_ABORTED verdicts, and failed TX or redirect, look safe
+because page_pool_recycle_direct() refills the alloc cache just before the
+allocation. Should the replacement buffer be allocated before the page is
+handed off, or should a failed refill keep the descriptor out of the ring?
 
-reset_work                        vmxnet3_xdp_set() (RTNL held)
-test_and_set_bit(RESETTING)
-rtnl_lock()  <- blocks
-                                  vmxnet3_quiesce_dev()
-                                  vmxnet3_xdp_restart_dev() fails
-                                  dev_close()
-                                    vmxnet3_close()
-                                      spins on RESETTING
+>  
+>  			if (VMXNET3_RX_DATA_RING(adapter, rcd->rqID)) {
+>  				ctx->skb = NULL;
 
-The RTNL holder then waits for a bit that only the RTNL waiter can clear.
-Both the failed detach path and the failed second restart on the attach
-path reach err_close.
-
-Before this patch these failure paths returned -EOPNOTSUPP without calling
-dev_close(), so reset_work would eventually get RTNL and run. The commit
-message lists "a pending vmxnet3_reset_work() can then hang or crash" as
-one of the hazards being fixed. A hang still looks reachable through the
-new dev_close() call.
-
-vmxnet3_force_close() guards against this case:
-
-	/*
-	 * we must clear VMXNET3_STATE_BIT_RESETTING, otherwise
-	 * vmxnet3_close() will deadlock.
-	 */
-	BUG_ON(test_bit(VMXNET3_STATE_BIT_RESETTING, &adapter->state));
-
-The err_close comment explains why dev_close() is used instead of
-vmxnet3_force_close() in terms of IRQ and NAPI state. It does not cover who
-owns RESETTING.
-
-The RESETTING-before-RTNL ordering in vmxnet3_reset_work() is older than
-this patch and also affects a plain ifdown, but this patch adds a new path
-into it. Would taking rtnl_lock() before test_and_set_bit() in
-vmxnet3_reset_work() be a reasonable complementary fix?
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125075255.1517-1-filzador%40gmail.com
