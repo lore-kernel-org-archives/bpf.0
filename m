@@ -1,106 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796000449;
-	b=jsIRbU54pmQtSbS6QZubGCraa9A0wXVJczng8+ciKRGVwQLepDYgkbliO1XxuczN0MMb
-	 jT+uYN5lkkolTn+mPT4y57iFBWDL5za2GTI0QhfLlQsOn6+DdCgJLJggl55qwnN9OZmUX
-	 SQUs+192PnhHqnMsjo/49BCNshG47o86ZabDM3M3iY5V9vj63duURTUU/Z16o03ZzUnCx
-	 IMevWQQbVJFJPY/b/ZrM9E8gTeFAM1pv1GbA8FIHX1uSJGvzn7q2VY/Q5jc4UrAMVPtAZ
-	 fY4QA9XbdSM9suyuEbA0dic5lVAA9y+96BtGeRp5aDPCpjlNfco2DAB+yYZsoEeRBYw==
+	t=1796002463;
+	b=vvlzGFDa0DBrgulDQpvBiRPq9cNut2Nr3pGzfShjMJbIFA98jKDMcY1xSXABFYvQ/W29
+	 262OOUTkbOBxf+3BWPfYQ+/7uY36xM5BbZ3/J66tiWKaRzRrVQ7QhlE0fj08SH228yhZc
+	 gGRXirebr6HKkeVw2dztFB7dH8PzGStqPjsxImueGRE1AXtNdubRnPRAhMLzuY8OrftsS
+	 KiXCLvQ9ONHm7EH4y88mRVDt/gjl4pEQ8Uj9PF9p3zP/BmoHs0XshRtN+Tv9LpZZUSPTe
+	 3iGLg5KP+bvCxRdH9u4Cp5am4niYUjITZU9PSjKjnRzpYglfVtnWyI6kQwEL7eVVZTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796000449;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=38cFzPvUMxtA7zizxQN7BCoRdpGhhcuH9gArMlGzi7s=;
-	b=WIHThFMSLmOX8ySKKKwY2TJm5ssPXXG0tEKZKzubG16A/nV+5EveOxtEo3TnQ+CwIyLN
-	 9b4NQO7E/0V2Ww85NEXYKbgIx9bHtQn826Rqjbc3LmWo16NJgcAznAAjsA/zPegqiF35c
-	 VX3p31fTvfQdMhs4KeViwf1yYvSUd6ht87+rGJiDke5ChsKuf5FSWKqjevU1G400oabSj
-	 HHgGfX8/YqjlSCxAs/itIbPVHKqUgFojvwKqPDDfa77RgRxBtlrulE6kH7GjaZvauG3QS
-	 bnLhz5e/NRcTf265p7aq4N/ArQEUSApqF289iLBOF7HDKuIUFAvn6japEAtXkoHwEzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796002463;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8XDQRKofvYnIuzDE9r6+QPnl1uR379mj6LaRdV3Et1s=;
+	b=EXfctJ1BynPqm2GRAe35XJjOVXpZ8jDsaGnk+kOfH+t3vpwJsFFCw5t5JozcOPxpklAM
+	 VhUJCkmtdiqZUieWTuK2gYFkAMNphFTLP1Pu8OWGnpGaFhHExpRqYJtFcMrWsQtVReey5
+	 a2ce6RrjmcrDpQor+ZHBZH+Oe9WYZym1TGP0Jzz4l7Z38SnO5W+ELmS6/edBgBtkrQNia
+	 KsQvY/oLjTvLyheVLcLuOUqWl7E9cgrUGsx4TOMMjiCeQ9nNSIn4SVrgzaX0l0NVg7aO0
+	 40l8hJbE/dLWQQqK+K3CgMhvukK60FP2SXf0QfLaL0eMgSKURwffIcC6g2ISP4+JflQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jNaj3oiK;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW90xlaV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9997606A327
-	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 01:00:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9997606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8DDEE606A31C;
+	Mon, 30 Nov 2026 01:34:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jNaj3oiK
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f02f04a426so77403595ad.1
-        for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 17:00:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796000448; x=1796605248; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=38cFzPvUMxtA7zizxQN7BCoRdpGhhcuH9gArMlGzi7s=;
-        b=jNaj3oiKhpk2nIatVvu8gpIwv0A6yLyAXzT444ESCHLy0w+E/3pEnnnIJ+OSRE3DMi
-         fgX1N1r8vSnvJk4qn2TXoSsiSppZ7PuEkGnK0UtPAnfZYhAgx8cXhtiteOMjbpR5+CP3
-         IEp37EQcP1oAz9wvzkiLL/NfWekv26GKFzI6a/mDOzGp9JSdi6Xwen0s6gZQiN8M32cC
-         lWFTtCRQyYkh6iuCbPcmErS1nG59pJsiumTfN1kCiJKNUDEZA0Yd2TShuALUDjwxdAD/
-         OoB4FN9LIouhsvwilwZniHvjKKbCfWctjVklqPlmXssirt/5GApIVUwldkhDJrWTWYdv
-         kfsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796000448; x=1796605248;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=38cFzPvUMxtA7zizxQN7BCoRdpGhhcuH9gArMlGzi7s=;
-        b=vecqVqd6yFlaEm4hx2lvBGPcg06Ir+p2yeAHF2LmWrD+XzCBzaI169RPqMpULd6QzI
-         fIn26xX4anAeDP5PgWo169yM1/iF6O0v+Hml/oY53Z34bl8tzDLsVNu0H71edZGDO9rr
-         qr1PPkszhL59f4ayBnOckhmmARIxhPlQo9bHQQCu3yc3NChfIKAk3SDT+JUeY/1PiFpD
-         n1Lfh7nxjch36NeFKhLwsgeEUcBD7N/obUx1sHK0jSp0vvgMpyiqYsXe1On5Wo9F4r4p
-         qRbaOK7faNecLxRnLFgmpJY9xEQNbC20qjw+xBnxpJTLyXSycsY4G+SMnKNb3m7TaxGH
-         19yA==
-X-Forwarded-Encrypted: i=1; AL+hErHae2rMRCM4iMxGrHlyrDe6/dTVdI+adiBCLQcFVs6CubEBBs5+GhfcUWaKP32CChnuD4g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DQZEkUWeuP0Ffh791O6lVWX9vKmkR3fcWL+DeN9lBeySRNGpq
-	u0jrcLNSdcxdXqNr0y3t/pKTedcXdkjnq0N36KCvAIcUVdPfPu208Grc
-X-Gm-Gg: AZFdTZeQ5ROil7PI7Qhc2chdtHYgqJVfzssAu+XIBJVfF1tHxWIKWTY6UOeE/5gSJEB
-	Ko+eUyt5+GYBx2K/+MfTAmjBH31+M2/tRk4CMBqvT6IpXWnSTy/kc4CRIevhGfxUxQhPVYc11GD
-	UrNZ0Qm1bCGnbPkQJ/JXZqLM2+ldRUpsv909agg7UNj7BdwA27T4e137woS1P6JZ+i6ur0S8TQi
-	tynbSO6JQwnUC9N/HwTJ05XkSA4XTUYflDe1T3CpumBhAbqBxQK1HGw2GeTf6EbGBDj1ZZeO+1u
-	g/z47e7bXpDVnsg14yzSQdBQfitzT2j45tr8eogvzAigSelXdTaMNbXIBKjzrN94WTDkqlh9mL+
-	KcOSb7ujZjIehxAdt+TlFI5rN7wQhSureyhisbvSbS+NdOZDD3JzssGfI8EEJ02oQpIMngJ6N3G
-	f00oodfbpLMAI7Jw/I9mvqMVrgsJuTqo6BNW3MKnYKFIoM576TGBUN898htef84o8LPkMWOEvDR
-	xmEER5M2JElqI0mJRzGcwLSjAAQMqJHIegvGdvk7Aa8x33/ewcNgaKcG9HsiAUXumsKADeQZ4oz
-	CkT7gatd35PohZNBeVJmg3F540zU1GGm/+VNZX8NdK7lDRbSU1af3S9VVpyZwYWI8+27YdYFUQP
-	PaAglAOLjvcowLAr4daCiV5WWgETJ6iYhtjE=
-X-Received: by 2002:a17:903:1745:b0:2f0:5b55:edf3 with SMTP id d9443c01a7336-2f05b55ee4bmr302842025ad.32.1796000447842;
-        Sun, 29 Nov 2026 17:00:47 -0800 (PST)
-Received: from localhost ([153.61.198.254])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f1207f1sm155588925ad.64.2026.11.29.17.00.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 17:00:47 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 01:00:46 +0000
-Message-Id: <DN850V177P5S.2F41971NJXQTD@gmail.com>
-Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
- <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
- <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "Richard Cochran" <richardcochran@gmail.com>,
- "David S. Miller" <davem@davemloft.net>, "Nicolas Schichan"
- <nschichan@freebox.fr>, <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v3] bpf, arm32: build constants inline instead
- of using a literal pool
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Ramin Moussavi" <ramin.moussavi@yacoub.de>, "Russell King"
- <linux@armlinux.org.uk>, "Puranjay Mohan" <puranjay@kernel.org>
-In-Reply-To: <20261129232844.2693843-1-ramin.moussavi@yacoub.de>
-References: <20261122195600.2573516-1-ramin.moussavi@yacoub.de> <20261129232844.2693843-1-ramin.moussavi@yacoub.de>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW90xlaV
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6A6641F000C1;
+	Mon, 30 Nov 2026 01:34:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796002463;
+	bh=8XDQRKofvYnIuzDE9r6+QPnl1uR379mj6LaRdV3Et1s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fW90xlaVyN+rXlamS4dWQmJb3odi0cL+rHTqlnEuVGfm8T5OSH31bbfAgRhU3Cf+t
+	 MQQT0RV5Rk2DogNVLEnRcvLXU16s1JKVLC+DF1L1twvNhjnyYzzZDo1qcTxV4ROC/3
+	 3VSuvDWo7FKWilqS00Ys2oE1i+gFpH3nk4c+oQ2qkWrph8S9LvZl8kDNLJXTAjjS/d
+	 8XkB3kJOtHyhtvEep5t8rY55QcW1NEG7mOV4VTnIWik0v19XHvT7H6yDEXTpWwFjHI
+	 lrtHFPCJH7Slz4bJML0uRMWUbTtlQbfw0niVWs1gNCk0pupZI0FnrM0/w6p+67ILbW
+	 3wJlQQaw1etzA==
+Date: Mon, 30 Nov 2026 03:34:19 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
+Message-ID: <awzSm7-0rV-fR9bx@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
+ <20261128235808.2369970-29-jarkko@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -110,13 +86,90 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128235808.2369970-29-jarkko@kernel.org>
 
-On Sun, Nov 29, 2026 at 03:28 PM Ramin Moussavi <ramin.moussavi@yacoub.de> wrote:
-> Ping.  v3 has been sitting in patchwork since Nov 22 with no reply, and
-> it still applies cleanly to bpf-next/master (fcd1857c35eb).
+On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
+> Verify the userland_open() control object, namespace sharing,
+> mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
+> and userns_set_idmap() uAPI and security invariants across privileged,
+> unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-Applied to bpf-next,
-but let me ask why do you care about arm32?
-You didn't test it on real HW. Only on qemu.
-Why bother touching a mostly dead architecture?
 
+At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
+
+	$ make
+	  make help                 Show this help
+	  make list                 List available defconfigs
+	  make download             Prime the download cache
+	  make sdk                  Build and cache SDK toolchains
+	  make configure            Force <BOARD> configuration
+	  make savedefconfig        Save minimal <BOARD> defconfig
+	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
+	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
+	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
+	  make ssh                  Open an SSH session to <BOARD>
+	  make burn                 Write existing image to DEVICE (does not build)
+	  make clean                Remove build artifacts
+	  make clean-sdk            Remove cached SDK toolchains
+	  make lint                 Run linters
+
+"userland" target builds a a hybrid ISO containing a bootc/composefs
+based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
+and Podman. My kernel testing suite has developed into  a Silverblue'ish
+environment because I needed something like that for testing lockdown
+hibernate patches.
+
+Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
+BOARD=tpmdd_amd64" running the kselftest:
+
+	TAP version 13
+	1..1
+	kselftest: Running tests in userland
+	# timeout set to 45
+	# selftests: userland: test_smoke.sh
+	# TAP version 13
+	# 1..17
+	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
+	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
+	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
+	# ok 5 UserlandUapiTest.test_create_flags
+	# ok 6 UserlandUapiTest.test_get_nsfd
+	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
+	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
+	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
+	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
+	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
+	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
+	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
+	# ok 13 UserlandUapiTest.test_share_nsfd
+	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
+	# ok 15 UserlandUapiTest.test_userns_set_idmap
+	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
+	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
+	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
+	ok 1 selftests: userland: test_smoke.sh
+	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+
+Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
+
+Generally I plan to make it model based stochastic test with seed
+printed at start so that failures can be replayed.
+
+I've used model based testing lately very successfully in my Landstrip
+stateless parametric agent sandbox (compatible with Anthtropic's policy
+format): https://github.com/landstrip/landstrip
+
+It feels like right way to go so that the syscall interface can be
+actually stressed.
+
+Br, Jarkko
