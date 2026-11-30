@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796076203;
-	b=am70/HaSaGngZxBepma0rx5Y4pLmplDNduJLujuc18IVaVoy73sqIdKxpvvyRnfAzMhx
-	 9EWwf0LQdGZGtQcUlvAnxrKNlCQCBFc5ODOFTPoHCBcUYU2t13Yzg8SgeX0SE+bZtoaca
-	 v2/lriYOVMl+PswvgbKgYBh3yQMFGt9beZVfxDar9R0QjhjGt5QmUGTCh8WBH+DqPOVYx
-	 qwKquyDv02IWaKCid+IAbSCcJXoYRDv4OwCgMkjx9ImnNfOflLnGDjO9TFBhpvqR78ty4
-	 VDs5u6SwYUJXQ+7hLh3AE2q21sugoK+U3XmKdL+4DTuL8LM1mEIsyYRsxLx6/D/Qg6w==
+	t=1796076308;
+	b=vlFplnOB/zwcyclf7ScJjHhWPBWCcGhDN6jtJz9OdFkm/9VCz4ZzluD1zwIwS3qLS6vh
+	 JDMrqLN70WkjcYYdAneAigQR5LknksdKQckeE032uU99+BbS/QRgY9s/tLkhibSE5D7a1
+	 qBRmlpX2ZWFIMXoHyHRcXFXotW1GzfvMTvAU4mTnItfFfLwuiWuQPiqvhtHnyoI+S581j
+	 pab4WokFYjBOm3tOtILORayCgwUyvesGAGCTmG4rDuPNt66/hVhYppkjcvMLO5jeUpDNn
+	 B+gxwZNrubL4puAGjX7osCVrrZIRmQYY/zhYFcBMhvRWo4Ihusy1eFRKVJsA6tTKrwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796076203;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kgwewPqHXLWmM2LyYGcmQt9tU1Au77refe9bUwkaAIU=;
-	b=IR1f6zGtY5YPRB5z8vp3N0sfSAxxeiLXTKpVehjpMJ/WQks88NMemksQ+c6BvygO6mQg
-	 T1CWqnXDTm3zAXYg48QNtjEVejH3DdY2LUbA6Xm95saZIeJfyWdbVv4TGiUhQVKuXRHUN
-	 WO4tlW0v+eW9i6Mb8TiH7cpA2MBd58nqnReu4IPF5oxG9irS4lcbLFGatuW+qVIb4Zb/5
-	 XmsjNG5BOrzIIaObeevOcLEV9EIE+rriFTYHaeJGezD1MOpSYtSUgcW4jWjpyuEnAfjEw
-	 AFMa0w+4VmPg/Nb8tgiqoIb0ZbmjxiAJEQhePyeENUiZfIcZtCqCeHvBi/hGrNM5OdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076308;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=nBV5+Qu8dH8wtLN7zW8rHT8V80RNqVIyTT/v3eobk2s=;
+	b=0LXW1n1H4K0MT6Iy/f1ho3f/MXXKBFuCNeGH7KKJObSwyvlwuEC2Ep94TMnVB3NRE2Ic
+	 U0Oj4KvWTcSib3yGqUSVVuy+lLSsvhp3FQcgZLURDiiisH17Xs2Zekf+ICeHQRu79eZBq
+	 rIs6VmrgCT1OPohNMiXU0rG8cSbxJBZEENZMZIM+RFMxaVyQQCBlkKDoMeQHl/j9WA5Mb
+	 0L60CqE1f6X/WJ0H9Qnh06xJ8eFn0e23tyxgdE1Loqy/Zrc+z/u25Uc73YEYjbHb7096V
+	 X5tyl5FX8kKylPrH/v8Dq+AKAfWipPy4CCtHwOZ1BgXhsU/ksWHKzc4cKvkeOiP/X+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=o89e93UO;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rdqp1D7f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC91606A33F
-	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 22:03:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EC91606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A54606A325
+	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 22:05:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=o89e93UO
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-15ea896ddc8so18094175c88.0
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 14:03:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1796076201; x=1796681001; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kgwewPqHXLWmM2LyYGcmQt9tU1Au77refe9bUwkaAIU=;
-        b=o89e93UOmkqAN+hrADDXS1kafhF1cvllox3c4AkFb9tiBq0RG7SvarWtQBNIObEXhg
-         MOkWubU1g07z1dCOvE+y3vexhKmgD3wPPlLrs/vsa0ZkXps02zUDfXgXoDpO+9r1Rn9c
-         c4uTbhn03joYd3+ghClgrn3eH5RXP8Qzky96MnaVtWdJsioGaKArNUe4nKQQ1wfarU8k
-         oPAWYaD0d/4t6jatQvTFuuSAKuEQRHlnXuYwY0Em9ixgVOCHY9p9F/hq+/Hmf7feBv0b
-         mNKGTXeEdfWtPX3Frr6CUjJPekPIxqXA2EZ7+brPqWat06mojv0rya6GotqkO8M/y99F
-         H3UA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796076201; x=1796681001;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kgwewPqHXLWmM2LyYGcmQt9tU1Au77refe9bUwkaAIU=;
-        b=Cv+x05CGGsDcSWINgbJRuc3EuXAt+YRTPdOI1xU/92Y0HQtlvlKHBTQ6lcPNpxvZF2
-         l1bv3KvZDXv8I1noNizTobpkxx/6FJ4mDdXtUjbpI3V2PZaP/DdzdWyggONkiOUJp6Ue
-         uNURIbRQ1owvsqaykTX2m8VXF9Wke8BGmOcaOIBLA25MgYwRjqFudCDirQXNvORvBoz4
-         lTXtFzhSn7xDS8Xz5CUHBh96Dn0B2F9x6wxW6X1U5d4CvnOsjbqscOWj4xJzl/fw3oS0
-         NyYZz970I2YWi4uaLxBRfPlaN1zboPCGVQgkf/oFwrWsdGgpV5jwedME9tBiX7p3Sp6X
-         XoSg==
-X-Forwarded-Encrypted: i=1; AL+hErH+A5OBLQSAEfNCdbaeHKCZBEwP8XjHMBngMZpTn2vaZe6FQN4djvFQROLGa7u3yeAEftc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/cZ/lx1uyeJh7um4unGjxL72xYzaes0v4vHokoaW8xF8ZUrw9c
-	VJm6HLcNxhH8am6GlfXnC21OJ1uXkAJRdfN4lwl6dNM9N551OIsrwutyOVY6WA+qbA==
-X-Gm-Gg: AZFdTZdOnDVaVzfTXXzAKUihKcH8ZWIb8Dmx8zlwOxKV+6zrkCukLLVjsuqs+QiTiJA
-	Ku9fQ6TrU0Zb86mCbC+iAR4OHMAdWdjbcXTwhKs+l1KrXI/24CigPrYXYIvADMxIua2eYsCmoTI
-	IUN3yrfQWaceww5uBwHnfzeDCl/8VUrN8rdLmrvxxtt23bjJEDspzUejMaU/QyNyo30l0TAj4Hm
-	a7Ydkrdt/dX5LNWKBlv4Wpcg4rOi93zgOWtDkNbULIqy/XAlh6hNRjhqYDaRejfTc45kW4PYmPr
-	wBLEAkRPFojwq68KWpr82LcoBgJ901WH9yJMYpPvHgK5DhNEEqhGJ9lYn0KsE5v2nypFIpzMAQJ
-	fqr8bf6vZa73QttFeuHDNCMnfXdD1xCb8hFEk5aXT7I/yhIGZzzcm0nCJx2oCrTeqtVcrYdC9j0
-	ikHx5L9eERtk05cwlmQxvbFYD7bKkxGvMf77+JdyWwdYHqPNafUMCGrcrSeak0wNLM3WLB/UQyU
-	6EgSVpx+AUg1BcOqCQkP7ssmIz+A89encLwTaR2Ifzw1Rt2uEZskX0bIIbJ8uNUNrhORSDg6sS6
-	iV8SndxUl7j8VK4aTHSfPh75ZfV+gAoiWBKKIdtzQORyHJP4j+HRVXe981ep+iO6sy6Rmvtlsax
-	7KgFcZFT01Fa/QHc=
-X-Received: by 2002:a05:701b:2051:20b0:1b2:4998:a0df with SMTP id a92af1059eb24-1b5568fa273mr34178950c88.35.1796076201213;
-        Mon, 30 Nov 2026 14:03:21 -0800 (PST)
-Received: from p1.. (209-147-138-4.nat.asu.edu. [209.147.138.4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f6651e2asm28885641eec.27.2026.11.30.14.03.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:03:20 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>,
-	co+86678873d3803945@bugs.sh,
-	co+9a1ebd50dd939705@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] HID: bpf: don't allocate the event buffer for an unbound device
-Date: Mon, 30 Nov 2026 15:03:15 -0700
-Message-ID: <20261130220315.659533-3-xmei5@asu.edu>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130220315.659533-1-xmei5@asu.edu>
-References: <20261130220315.659533-1-xmei5@asu.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rdqp1D7f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE43C1F000C1;
+	Mon, 30 Nov 2026 22:05:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796076307;
+	bh=nBV5+Qu8dH8wtLN7zW8rHT8V80RNqVIyTT/v3eobk2s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Rdqp1D7f4UCEZwhmQmJXo2+UCcFI7EktQDqHGqyOQc4ZvfZQ6TpxmsDU9I10yFoI/
+	 rJGBFdYO+hTcrJIeHVzbc9gQBE3kpAvOiUDMDuPEQENAuNWLvlKIBmBGhD9sU/a53G
+	 sQcHx07MKh9lZez1wU3j9IFX+ochm2QVVvOcXggla5q8ypda8nzZn28oM2xzGsJteC
+	 iGPMX8JaDopm9/1aknEmHLPZWbyvDUCWJJt7mvPHbydngGzs5dt4YPlQp0R4ia55eI
+	 g3/Vx/xYCG9Lp4v1jRhYbtZaU3gm7oirbEKfWvnobukGGrBHCymATieII1DMmqSLgr
+	 wAecaypwH7vWw==
+Message-ID: <sashiko-outbox-242072@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v2 1/4] bpf: Support struct_ops with object BTF
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Siddharth Nayyar" <sidnayyar@google.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261130-lskel-struct-ops-v2-1-8b76e65073ab@google.com>
+References: <20261130-lskel-struct-ops-v2-0-8b76e65073ab@google.com>
+ <20261130-lskel-struct-ops-v2-1-8b76e65073ab@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 22:05:07 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,71 +59,228 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-hid_bpf_reg() allocates hdev->bpf.device_data for a ->hid_device_event
-program even when the device is not bound.  hid_close_report() has then
-cleared the report enums, so the buffer is sized for no reports:
-kzalloc(0) returns ZERO_SIZE_PTR and allocated_data is 0.  The next
-successful hid_connect() keeps it, because hid_bpf_allocate_event_data()
-returns early when device_data is set, and the first input report is
-copied into it.  Attaching a ->hid_device_event program while a
-->hid_rdesc_fixup program keeps the device unbound, then detaching the
-latter, rebinds it with the original descriptor:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] bpf: out-of-bounds heap read in local_to_kern_value() on
+  crafted local BTF
+- [Medium] bpf: unlocked struct_ops_tab access in
+  find_desc_by_local_type()
+--
 
-  BUG: KASAN: null-ptr-deref in dispatch_hid_bpf_device_event (drivers/hid/bpf/hid_bpf_dispatch.c:54)
-  Write of size 1024 at addr 0000000000000010 by task exploit/87
-  Call Trace:
-   ...
-   __asan_memcpy (mm/kasan/shadow.c:106 (discriminator 1))
-   dispatch_hid_bpf_device_event (drivers/hid/bpf/hid_bpf_dispatch.c:54)
-   __hid_input_report (drivers/hid/hid-core.c:2150)
-   hid_safe_input_report (drivers/hid/hid-core.c:2227)
-   uhid_char_write (drivers/hid/uhid.c:609 drivers/hid/uhid.c:767)
-   vfs_write (fs/read_write.c:665)
-   ksys_write (fs/read_write.c:719)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-  ...
-  BUG: kernel NULL pointer dereference, address: 0000000000000010
-  Oops: Oops: 0002 [#1] SMP KASAN NOPTI
-  RIP: 0010:memcpy (arch/x86/lib/memcpy_64.S:37)
-  Call Trace:
-   dispatch_hid_bpf_device_event (drivers/hid/bpf/hid_bpf_dispatch.c:54)
-   __hid_input_report (drivers/hid/hid-core.c:2150)
-   hid_safe_input_report (drivers/hid/hid-core.c:2227)
-   uhid_char_write (drivers/hid/uhid.c:609 drivers/hid/uhid.c:767)
-   vfs_write (fs/read_write.c:665)
-   ksys_write (fs/read_write.c:719)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-  Kernel panic - not syncing: Fatal exception
+commit 358556cdd1778df7a46e8f700b565dd624b3828f
+Author: Siddharth Nayyar <sidnayyar@google.com>
 
-Only allocate when the report descriptor is parsed; otherwise
-hid_bpf_connect_device() allocates it when the device binds.
+bpf: Support struct_ops with object BTF
 
-Cc: stable@vger.kernel.org
-Fixes: ebc0d8093e8c ("HID: bpf: implement HID-BPF through bpf_struct_ops")
-Reported-by: co+9a1ebd50dd939705@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
----
- drivers/hid/bpf/hid_bpf_struct_ops.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This commit allows BPF_MAP_TYPE_STRUCT_OPS maps and BPF_PROG_TYPE_STRUCT_OPS
+programs to specify their target struct and members using the BPF object's
+own BTF, resolving the corresponding kernel struct_ops type and members by
+name.
 
-diff --git a/drivers/hid/bpf/hid_bpf_struct_ops.c b/drivers/hid/bpf/hid_bpf_struct_ops.c
-index c90b68956cb3..1039adeac8ae 100644
---- a/drivers/hid/bpf/hid_bpf_struct_ops.c
-+++ b/drivers/hid/bpf/hid_bpf_struct_ops.c
-@@ -216,7 +216,7 @@ static int hid_bpf_reg(void *kdata, struct bpf_link *link)
- 		hdev->bpf.rdesc_ops = ops;
- 	}
- 
--	if (ops->hid_device_event) {
-+	if (ops->hid_device_event && (hdev->status & HID_STAT_PARSED)) {
- 		err = hid_bpf_allocate_event_data(hdev);
- 		if (err)
- 			goto out_unlock;
--- 
-2.43.0
+> diff --git a/kernel/bpf/bpf_struct_ops.c b/kernel/bpf/bpf_struct_ops.c
+> index 3d334cd526c03..96eca8493892a 100644
+> --- a/kernel/bpf/bpf_struct_ops.c
+> +++ b/kernel/bpf/bpf_struct_ops.c
+[ ... ]
+> @@ -729,8 +736,152 @@ static void bpf_struct_ops_map_free_ksyms(struct bp=
+f_struct_ops_map *st_map)
+[ ... ]
+> +/*
+> + * 'id' is a local struct, e.g. tcp_congestion_ops or tcp_congestion_ops=
+___v2.
+> + * Find bpf_struct_ops_tcp_congestion_ops in the BTF of vmlinux or of a =
+module.
+> + * A module can have it for a struct of vmlinux. The caller does btf_put=
+(*kern_btf).
+> + */
+> +static const struct bpf_struct_ops_desc *
+> +find_desc_by_local_type(const struct btf *btf, u32 id, struct btf **kern=
+_btf)
+> +{
+> +	const struct btf_type *t =3D btf_type_by_id(btf, id);
+> +	const struct bpf_struct_ops_desc *st_ops_desc;
+> +	char name[KSYM_NAME_LEN];
+> +	const char *tname;
+> +	s32 value_id;
+> +
+> +	if (!t || !__btf_type_is_struct(t))
+> +		return ERR_PTR(-EINVAL);
+> +	tname =3D btf_name_by_offset(btf, t->name_off);
+> +	if (snprintf(name, sizeof(name), VALUE_PREFIX "%.*s",
+> +		     (int)bpf_core_essential_name_len(tname), tname) >=3D sizeof(name))
+> +		return ERR_PTR(-EINVAL);
+> +	value_id =3D bpf_find_btf_id(name, BTF_KIND_STRUCT, kern_btf);
+> +	if (value_id < 0)
+> +		return ERR_PTR(value_id);
+> +	st_ops_desc =3D bpf_struct_ops_find_value(*kern_btf, value_id);
+> +	if (!st_ops_desc) {
+> +		btf_put(*kern_btf);
+> +		return ERR_PTR(-EOPNOTSUPP);
+> +	}
+> +	return st_ops_desc;
+> +}
+> +
+> +/*
+> + * attach_btf_id is a local struct and expected_attach_type is the index=
+ of its
+> + * member. Replace them, and the BTF, with what the kernel has under the=
+ same names.
+> + */
+> +int bpf_struct_ops_resolve_attach(struct btf **btf, union bpf_attr *attr)
+> +{
+> +	const struct bpf_struct_ops_desc *st_ops_desc;
+> +	const struct btf_member *member;
+> +	const struct btf_type *t;
+> +	struct btf *kern_btf;
+> +
+> +	st_ops_desc =3D find_desc_by_local_type(*btf, attr->attach_btf_id, &ker=
+n_btf);
+> +	if (IS_ERR(st_ops_desc))
+> +		return PTR_ERR(st_ops_desc);
+> +	t =3D btf_type_by_id(*btf, attr->attach_btf_id);
+> +	if (attr->expected_attach_type >=3D btf_type_vlen(t)) {
+> +		btf_put(kern_btf);
+> +		return -EINVAL;
+> +	}
+> +	member =3D btf_type_member(t) + attr->expected_attach_type;
+> +	member =3D find_member(kern_btf, st_ops_desc->type,
+> +			     btf_name_by_offset(*btf, member->name_off));
 
+[Severity: Medium]
+Can find_desc_by_local_type() race with btf_add_struct_ops() and trigger a
+use-after-free on (*kern_btf)->struct_ops_tab?
+
+When a module loads, btf_module_notify() publishes the module BTF in
+btf_idr on MODULE_STATE_COMING before the module's init function runs and
+before BTF_MODULE_F_LIVE is set on MODULE_STATE_LIVE.  While init runs,
+register_bpf_struct_ops() calls btf_add_struct_ops(), which reallocates
+btf->struct_ops_tab via krealloc() once tab->cnt reaches tab->capacity:
+
+CPU0                                  CPU1
+module_init()
+  register_bpf_struct_ops()
+    btf_add_struct_ops()
+                                      bpf_struct_ops_resolve_attach()
+                                        find_desc_by_local_type()
+                                          bpf_find_btf_id()
+                                          bpf_struct_ops_find_value()
+      krealloc(btf->struct_ops_tab)
+                                        find_member(..., st_ops_desc->type)
+                                          <-- use-after-free
+
+Existing struct_ops paths (such as check_struct_ops_btf_id() and the
+BPF_F_VTYPE_BTF_OBJ_FD branch in bpf_struct_ops_map_alloc()) guard against
+this by calling btf_try_get_module() to verify BTF_MODULE_F_LIVE before
+calling bpf_struct_ops_find() or bpf_struct_ops_find_value().  Here,
+bpf_struct_ops_resolve_attach() never calls btf_try_get_module(), and
+local_to_kern_attr() calls it only after find_desc_by_local_type() has
+already searched struct_ops_tab and cached st_ops_desc.
+
+> +	if (!member) {
+> +		btf_put(kern_btf);
+> +		return -ENOENT;
+> +	}
+> +	attr->attach_btf_id =3D st_ops_desc->type_id;
+> +	attr->expected_attach_type =3D member - btf_type_member(st_ops_desc->ty=
+pe);
+> +	btf_put(*btf);
+> +	*btf =3D kern_btf;
+> +	return 0;
+> +}
+> +
+> +u32 bpf_struct_ops_map_update_size(const struct bpf_map *map)
+> +{
+> +	const struct bpf_struct_ops_map *st_map =3D (const struct bpf_struct_op=
+s_map *)map;
+> +
+> +	return st_map->local_type ? st_map->local_type->size : map->value_size;
+> +}
+> +
+> +/*
+> + * 'data' has the layout of the local struct. Copy every member to the p=
+lace
+> + * of the member with the same name in the struct of the kernel.
+> + */
+> +static void *local_to_kern_value(const struct bpf_struct_ops_map *st_map=
+, const void *data)
+> +{
+> +	const struct btf_type *t =3D st_map->local_type, *kern_t =3D st_map->st=
+_ops_desc->type;
+> +	const struct btf *btf =3D st_map->local_btf, *kern_btf =3D st_map->btf;
+> +	const struct btf_member *member, *kern_member;
+> +	const struct btf_type *mtype, *kern_mtype;
+> +	struct bpf_struct_ops_value *value;
+> +	u32 i, size, kern_size;
+> +	int err =3D -EINVAL;
+> +
+> +	value =3D kvzalloc(st_map->map.value_size, GFP_USER);
+> +	if (!value)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	for_each_member(i, t, member) {
+> +		const void *src =3D data + __btf_member_bit_offset(t, member) / 8;
+> +
+> +		if (__btf_member_bitfield_size(t, member) ||
+> +		    IS_ERR(btf_resolve_size(btf, btf_type_by_id(btf, member->type), &s=
+ize)))
+> +			goto err;
+> +		kern_member =3D find_member(kern_btf, kern_t,
+> +					  btf_name_by_offset(btf, member->name_off));
+> +		if (!kern_member) {
+> +			/* This kernel doesn't have the member. That's fine when it's not in =
+use. */
+> +			if (!memchr_inv(src, 0, size))
+> +				continue;
+> +			err =3D -ENOENT;
+> +			goto err;
+> +		}
+> +		if (__btf_member_bitfield_size(kern_t, kern_member) ||
+> +		    IS_ERR(btf_resolve_size(kern_btf,
+> +					    btf_type_by_id(kern_btf, kern_member->type),
+> +					    &kern_size)) ||
+> +		    size !=3D kern_size)
+> +			goto err;
+> +		mtype =3D btf_type_skip_modifiers(btf, member->type, NULL);
+> +		kern_mtype =3D btf_type_skip_modifiers(kern_btf, kern_member->type, NU=
+LL);
+> +		if (BTF_INFO_KIND(mtype->info) !=3D BTF_INFO_KIND(kern_mtype->info))
+> +			goto err;
+> +		if (btf_type_is_ptr(mtype) &&
+> +		    !!btf_type_resolve_func_ptr(btf, member->type, NULL) !=3D
+> +		    !!btf_type_resolve_func_ptr(kern_btf, kern_member->type, NULL))
+> +			goto err;
+> +		memcpy(value->data + __btf_member_bit_offset(kern_t, kern_member) / 8,=
+ src, size);
+> +	}
+> +	err =3D check_zero_holes(btf, t, data);
+
+[Severity: High]
+Can a crafted local BTF cause local_to_kern_value() to read past the end of
+data?
+
+map_update_elem() allocates data with size st_map->local_type->size
+(t->size).  Unlike kernel BTF, a user-loaded BTF validated by BPF_BTF_LOAD
+allows a BTF_KIND_INT member where member_type->size exceeds the remaining
+bytes in t->size: btf_int_check_meta() only requires
+BITS_ROUNDUP_BYTES(nr_bits) <=3D t->size, and btf_int_check_member() checks
+struct_size - bytes_offset >=3D BITS_ROUNDUP_BYTES(nr_copy_bits) rather than
+member_type->size, while btf_resolve_size() returns size =3D
+member_type->size.  Because neither local_to_kern_value() nor
+check_zero_holes() verifies that moff + size <=3D t->size, memchr_inv(src, =
+0,
+size) on an absent member (or memcpy() on a matched member) can read out of
+bounds on the kernel heap.
+
+Also, __btf_member_bitfield_size(t, member) returns 0 whenever
+!btf_type_kflag(t), so non-kflag bitfields and non-byte-aligned bit offsets
+(__btf_member_bit_offset(t, member) % 8 !=3D 0) are not rejected.  And
+because btf_struct_check_meta() only checks that member offsets are
+non-decreasing rather than non-overlapping (moff >=3D prev_mend), overlappi=
+ng
+members in t can move prev_mend backwards in check_zero_holes() and bypass
+padding hole checks.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-lskel-stru=
+ct-ops-v2-0-8b76e65073ab@google.com?part=3D1
