@@ -1,49 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010634;
-	b=X+/WYbr4YBZTJ4cTO7t4w6prcsIJMghX1GC0iw/1z9Fkn542XJMAWP9YOaYUPCeWUAOT
-	 f700QZyHGP+uKy5y0BFRPQqFeNl0XhA49qNTswzc9ZqvrT1RTNvb+wP/URAW/5nkbvO85
-	 DNzhm9F7+jMtR7Hn5FvZMBfovu/xTx/4G/ftPcaUnf+fJz1eUO068Gb0nwouMeWjT18G9
-	 JN+PhYZSqwxHDhupePXmRekj+TINlYqtZ+PThwwjaaSgKjA9YSREiPFnkOo/AmGwUq9ub
-	 Il6sq01aI+1hXdn7BzvOYl1JkXPgFl/fpvg+zNRLm48AiaIE8BBX2GS/1UJwYsIzWRg==
+	t=1796011937;
+	b=bwCpWFipq3AoM8Nb7/h2VGrn4USDMjdz/H0JK1vgyIFmdIsciJ50uf/gy1ET9Ge869op
+	 qTbnPK9pUYDZzzJuF/uevV5w1Lelz500LETWmbddHTzcbOpTNV/skcoLSBiRFrDVI+wlZ
+	 3tUojBgcyLGtN5F386dXWq3HuWYREQ3dIalOsKdNvU1Yf1jZhXY8fqDuMR4MtmPT+DJPp
+	 qx/g8SBBW9Qru3S4fqfobGWQIs7dq/AJCargCgEryBdtJrPRnx5XMvXq131ATilhBSwfx
+	 zkqTzQt3FFiwNBhlRkH44SnCFnpcwCfceVwXx1GuSvTHw3hGTjGQHKuNIcJ0ZBv3uQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010634;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=hzcjdjNbRapBm1LdlMQQAKvMw9S5j0yo+XejOQSafCc=;
-	b=wRGBiCpKy81CF2JmbdRsT3NolH3b5Ebist0njMOd3v0rNvzo4ucI+Goj9MnL2HVuT29S
-	 CJipOYWDHM6edgpitbvgYDoBpOtVBOyFVPxEkw1DDGP/8omv9mcMB+5PJEr9EXqnJN3y3
-	 tLyVvpx7z9fG6Z18u5C/pMHqlStKY8Y8eAZZ2PffGNZ83RRw+EvXMSS/JYXOi8zdX63nE
-	 xs4QFrY7eDpaVMX+8m6akRF3gMEI44/Br4kAb5TT0BuvM8c3kF70U9ut5Rczqh0T9H/o0
-	 f8Py6qRYFmlRKIoSAwCYtY5H8fu7nWhcQq0v1OQbKnKdbEK8jZJYDVBVfWcD1Y5RvnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796011937;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=gL2eji2Fpv/7VKV8c7Oit8JtTRYnjzctzB+TmLzrC74=;
+	b=iYLYY9tbjciEjMyqZ6cTKx8Wlssp9NVx2jykHsTGdhH+XzGSyWiuAej1ifs5+eHR6Q6G
+	 bXDUxBR5HbTdwhbpAiyYPBFUEo7lUyN5ApC9PtR04BUaR2RZvnGppuN9+iiloOaLNfKCx
+	 MEc88K8I5EDdJdJ+ZfsEjeW64zlfHTtMOkKuKBhF+FhNYbsDIKXmu7CKKststfjrvbrUu
+	 x2GK6OwMjEqOndUbeKgkbE2Z/kQYWzcsO1R95oJ0Vns6hkjqbRPDuoUmRnzPiBaUOn+ZN
+	 H+2UNvv+nqNtpnG83KEAiHeu62Xqyyw+/8bP5tVjnjX2nlWZB8/gloZj1Idp7xNmWtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEDMiy7H;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=prEwtPhf;
+	arc=none smtp.remote-ip=95.215.58.21
+Received: from mta1.migadu.com (out-21.mta1.migadu.com [95.215.58.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 372CE606A334;
-	Mon, 30 Nov 2026 03:50:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C13E606A332
+	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 04:12:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C13E606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEDMiy7H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8EE41F00925;
-	Mon, 30 Nov 2026 03:50:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796010633;
-	bh=hzcjdjNbRapBm1LdlMQQAKvMw9S5j0yo+XejOQSafCc=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=NEDMiy7HRGfsJRJtjfhGRs0oWV3uCkbtxUWGB/lyyGMkW2SDi9vNcJkUYinVIKLak
-	 iDMLn1N20UBB6rLD11jNeGAmgi4/godMICwTbIZdKP1+rF849ZDbZ5am3aaU5Fr050
-	 eyMb6V4upq+xqk+2mPdCNO7YS+12F0OT09Vk4z4yoqi0x4o0EIoTDaL+lrZwCvMJ5F
-	 a7Kr1RCvoZOB74BKF1WSSVdu8iwsrfY72mtqHd5E2mTYjQeucG4R/mcqRalrTfzO0D
-	 hAFixrhWMiG57N+1mqMpXqFqiF1cW8UrkhWNtKwSiLxuk0VHRD1vV/gHzQoUppVOQc
-	 q6Xm9aFQjV8tA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE775392EA7F;
-	Mon, 30 Nov 2026 03:50:33 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=prEwtPhf
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=MiYuhYt6sA/ttZV3otbGuB2Bl6EU5Vy+SMhznHH22Xk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796011933; v=1; x=1796616733;
+ b=prEwtPhfpN9SzfbTo4iiUdWnPbl2GiTZmDYMuJnB/KmnvGohW9QMD+yIErXfsHOP1G6c8Hx/
+ 5kpkDCwh2uDH/DmOVUGyvOa8kE77rVzL89iTmihwJIMq1caf+cLc5eIBr4AXwdOQuPBAhtCAICO
+ UdmlI76bj33xWkdXfLJ5274Q=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 62f28bbe57346f07;
+	Mon, 30 Nov 2026 04:12:11 +0000
+X-Mizu-Trace-ID: 62f28bbe57346f07
+X-Migadu-Flow: FLOW_OUT
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: bpf@vger.kernel.org
+Cc: sdf.kernel@gmail.com,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Shuah Khan <shuah@kernel.org>,
+	Xu Kuohai <xukuohai@huawei.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	netdev@vger.kernel.org,
+	mptcp@lists.linux.dev,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf v3 1/2] bpf, lsm: fix bpf_setsockopt() on a half set up child in inet_csk_clone
+Date: Mon, 30 Nov 2026 12:11:42 +0800
+Message-ID: <20261130041156.295524-1-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -54,49 +91,150 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] gve: add rx_critical_low_bufs ethtool statistic
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179601063224.3033121.14681537722765051061.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 03:50:32 +0000
-References: <20261124223009.331936-1-joshwash@google.com>
-In-Reply-To: <20261124223009.331936-1-joshwash@google.com>
-To: Joshua Washington <joshwash@google.com>
-Cc: netdev@vger.kernel.org, hramamurthy@google.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, jordanrhee@google.com,
- willemb@google.com, przemyslaw.kitszel@intel.com, maolson@google.com,
- jacob.e.keller@intel.com, debarghyak@google.com, nktgrg@google.com,
- eddiephillips@google.com, bpf@vger.kernel.org
 
-Hello:
+security_inet_csk_clone() is called at the end of inet_csk_clone_lock().
+The child is locked, which is why the hook is in
+bpf_lsm_locked_sockopt_hooks, but it is not set up yet. So
+bpf_setsockopt() from a lsm_cgroup prog is wrong there for:
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+ - SO_KEEPALIVE, TCP_KEEPIDLE: arm the keepalive timer before
+   tcp_init_xmit_timers() sets it up.
+ - IPV6_TCLASS: writes to the ipv6_pinfo of the listener.
+ - TCP_CONGESTION: puts icsk->icsk_ca_ops, which the child holds no
+   reference on.
 
-On Tue, 24 Nov 2026 14:30:09 -0800 you wrote:
-> From: Eddie Phillips <eddiephillips@google.com>
-> 
-> Commit b65352a1bac6 ("gve: fix Rx queue stall on alloc failure") added a
-> starvation recovery timer to the DQO Rx path to prevent permanent queue
-> stalls under severe memory pressure.
-> 
-> Existing allocation failure counters (such as rx_buf_alloc_fail and
-> netdev queue alloc_fail) count every individual failed buffer allocation
-> and do not distinguish transient, recoverable failures from severe
-> buffer exhaustion where fewer than GVE_RX_BUF_THRESH_DQO (32) buffers
-> remain available to hardware and starvation recovery is required.
-> 
-> [...]
+For example, SO_KEEPALIVE ends up with:
 
-Here is the summary with links:
-  - [net-next] gve: add rx_critical_low_bufs ethtool statistic
-    https://git.kernel.org/netdev/net-next/c/81159a672c33
+  Oops: general protection fault, probably for non-canonical address ...
+  KASAN: maybe wild-memory-access in range [0xdead000000000128-...]
+  RIP: 0010:__run_timers+0x5d2/0xab0
+  Call Trace:
+   <IRQ>
+   run_timer_base+0x107/0x190
+   run_timer_softirq+0x1a/0x40
+   handle_softirqs+0x251/0xa70
+   __irq_exit_rcu+0x1a8/0x260
+   irq_exit_rcu+0xe/0x30
+   sysvec_apic_timer_interrupt+0xc2/0x110
+   </IRQ>
 
-You are awesome, thank you!
+Options considered:
+ 1. Remove the hook from bpf_lsm_locked_sockopt_hooks, as commit
+    5416c9aea832 ("bpf: Fix the kernel crash caused by bpf_setsockopt().")
+    did for socket_sock_rcv_skb. Not done, setting options like
+    SO_PRIORITY on the child is what the hook is used for and it works.
+ 2. Reject these options in the hook. Not done, it is a deny list
+    that has to follow every change of the child set up.
+ 3. Call the hook after the child is set up.
+
+Go with 3, as V1 suggested. Call the hook right before
+__inet_inherit_port() in tcp_v4_syn_recv_sock() and
+tcp_v6_syn_recv_sock(), the two callers of tcp_create_openreq_child().
+The child is still locked and not in bhash and ehash yet. Options
+like SO_MARK and IP_TOS now drop the dst the child just got,
+tcp_init_transfer() looks it up again.
+
+MPTCP is not covered by the move. A passive subflow inherits
+sk_write_space = subflow_write_space() from the listener, but its
+subflow->conn is only set in subflow_syn_recv_sock() after the child
+is in ehash, too late for the hook. SO_SNDBUF and TCP_NOTSENT_LOWAT
+call sk->sk_write_space(), and subflow_write_space() derefs the NULL
+conn. There is no msk to wake up yet, so return early there.
+
+A bpf CC hits the same NULL without the lsm hook, set_state() is
+called from tcp_ca_openreq_child():
+
+  Oops: general protection fault, probably for non-canonical address ...
+  KASAN: null-ptr-deref in range [0x00000000000008c0-0x00000000000008c7]
+  RIP: 0010:subflow_write_space+0x142/0xb80
+  Call Trace:
+   <IRQ>
+   do_tcp_setsockopt+0x18e0/0x2500
+   sol_tcp_sockopt+0x415/0xaa0
+   __bpf_setsockopt+0xd8/0x180
+   _bpf_setsockopt+0x77/0x130
+   bpf_sk_setsockopt_nodelay+0x41/0x60
+   bpf_prog_47b652bba9e6db3d_repro_set_state+0x40/0x46
+   bpf__tcp_congestion_ops_set_state+0x4c/0xac
+   tcp_set_ca_state+0xaf/0x250
+   tcp_ca_openreq_child+0x126/0x460
+   tcp_v4_syn_recv_sock+0x5b7/0x1240
+   subflow_syn_recv_sock+0x2ae/0x1570
+   tcp_check_req+0x531/0x2a30
+   tcp_v4_rcv+0x142d/0x3e00
+   ...
+   </IRQ>
+
+Fixes: 9113d7e48e91 ("bpf: expose bpf_{g,s}etsockopt to lsm cgroup")
+Fixes: eb18b49ea758 ("bpf: tcp: Allow bpf-tcp-cc to call bpf_(get|set)sockopt") # MPTCP NULL deref
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+---
+v1 -> v2: Both Stanislav and Alexei asked whether we can keep those options supported by moving
+          the hook rather than disabled them.
+v1 : https://lore.kernel.org/bpf/20261125070330.16625-1-jiayuan.chen@linux.dev/
+---
+ net/ipv4/inet_connection_sock.c | 2 --
+ net/ipv4/tcp_ipv4.c             | 3 +++
+ net/ipv6/tcp_ipv6.c             | 3 +++
+ net/mptcp/subflow.c             | 4 ++++
+ 4 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index 9a3b05edb62b..759f8267f805 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1276,8 +1276,6 @@ struct sock *inet_csk_clone_lock(const struct sock *sk,
+ 
+ 	inet_clone_ulp(req, newsk, priority);
+ 
+-	security_inet_csk_clone(newsk, req);
+-
+ 	return newsk;
+ }
+ 
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index 2fc92a7884fc..d03b50ba41f5 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -1761,6 +1761,9 @@ struct sock *tcp_v4_syn_recv_sock(const struct sock *sk, struct sk_buff *skb,
+ 		goto put_and_exit; /* OOM, release back memory */
+ #endif
+ 
++	/* The child is set up, but is not in bhash and ehash yet. */
++	security_inet_csk_clone(newsk, req);
++
+ 	if (__inet_inherit_port(sk, newsk) < 0)
+ 		goto put_and_exit;
+ 	*own_req = inet_ehash_nolisten(newsk, req_to_sk(req_unhash),
+diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+index 5c7ed38f1f56..d704d9820b83 100644
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -1516,6 +1516,9 @@ static struct sock *tcp_v6_syn_recv_sock(const struct sock *sk, struct sk_buff *
+ 		goto put_and_exit; /* OOM */
+ #endif
+ 
++	/* The child is set up, but is not in bhash and ehash yet. */
++	security_inet_csk_clone(newsk, req);
++
+ 	if (__inet_inherit_port(sk, newsk) < 0)
+ 		goto put_and_exit;
+ 	*own_req = inet_ehash_nolisten(newsk, req_to_sk(req_unhash),
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index 00677fb3efcd..a0fd3ce812c8 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -1602,6 +1602,10 @@ static void subflow_write_space(struct sock *ssk)
+ {
+ 	struct sock *sk = mptcp_subflow_ctx(ssk)->conn;
+ 
++	/* bpf_setsockopt() on a passive subflow that has no msk yet */
++	if (!sk)
++		return;
++
+ 	mptcp_propagate_sndbuf(sk, ssk);
+ 	mptcp_write_space(sk);
+ }
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.43.0
 
