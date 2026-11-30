@@ -1,58 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023186;
-	b=nFi228wFUlMbrdK7iVLUPd97k6YQLxSrRrfPsXQm9XIx7uxOVSUXEGN1F2t9A73T9mYP
-	 0WpDhrOBKPWaaM6wihF8STJtNi/ZIlKXQWQS+/JCs2cTbqhO2GH2mk85GP57yHaP4O1x4
-	 lhSiX9pFlwgAoWW+o+2dNQOLvGwgwbECoW30mb8HToEgvJ0KFlj5DtaPCFt9D2WbO1PwS
-	 lD/8TBTb0jNAdsaZowus44CD89k+a6mUARw2BUnGLbJVYCWrCMDwTtkg0KVaUz4Hp3eOl
-	 QG1R+ZbSTygI2qvkjBuqIv0v/U0iHah8Ic095iy7IWM1xuKUgKMn29j5XPEHW1Gca3w==
+	t=1796023422;
+	b=N1TI4FEbNgEl9/M/RSUL9z59mWbSec0XLvS0ZUa1+cCqD5tehFr3igIiWeuDCa5j1z/7
+	 qTTNuYagT0QqzRE2z7D7TANnMpWw/0bYF/5pFo4pq5wRzOEENniFlhBSRKuwdZftFNOn2
+	 q0dlqmF+ddc1stCmzxXxQvlrLJuIFigTuu79ZBmhs8RuV7kyc8IoCfcPfzKNxZnEAgi3c
+	 PnTttf4Oa6z1mux1KZQV7kZbKysyjFRxuw1mVpOUE5ZpN7sucwfegYTKmw2Grro06yFip
+	 5tbjXNNJRKd/eHMEp2OX32U03rg5lHZbQRtWBFrrIlKzQOKTKW6HO/G09eFYtUDuHXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023186;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
-	bh=WVTjusthUtUConniueOOXuJ+SucljDxqKbJCtOdb4gQ=;
-	b=EJ6tqXwFtgZJTWn4x7FGyEkto4ifylul4u4kx8y3GPE1DaSj6Bd5I7TTqIgtGAJ52rAc
-	 Ed1G7rQxJr+OwZYiG9uh0/Yxd/dUpxOPBa3iPoQfUWqkYy2C/lOnpwdragD14T5U/sbuL
-	 5jBfjHndia8FIW8LpaMlG5YR29z/fI9kk27gBVdRW154UOXPyNg4VX8VOP7AOvBUKn8bC
-	 5PzRptnfKUsU/1gHVoq85oXqUYUQ1dgXDggu3WuHIiKcYFhzuXrzcbQn/4CZARpmn39ef
-	 0b9cTpp0rrBaXlI+IDzNxQxUg4zdCizo9RjZcuNtgA/rtoMWt8ZmT7iuINLFqyXa6SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023422;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=4lmRTELMlpCy6+ZG9aGwdQz+OGJ2UOvXtN+KxObfFwM=;
+	b=agLK+L9K3gNIPanhJxlrOpQPeL8blZGi8gsXwRUKhvUzVZYVI3sDOCITfDVITprB9ZAL
+	 zwtFma2b9sNWyD3qBhEI9rmYXn0zNV4GCtCCVS7oAjNtAFCZi6V8gqLvM1TCUKmTyIjZZ
+	 3zRm6U09FIobEMlEBnGCTsWyLeQXcO4wwZtkRsaBZorOwsEzj5S7KKFiGznuueTvk+1VW
+	 xb6uEfTA6Hfe7oTtMGYuDpiiA2w/l8EqOGEtFmMyWjbntCPhLMWwzlN1z88SLc6GD/N+3
+	 u8Gw4anoB9xnDp6BTUrmc8I9eai+esA7YTcue/JMyt8rpQFwhHyohQ2vomycuEG5I2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="aBl/U8QV";
-	arc=none smtp.remote-ip=113.46.200.221
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HYPwWbwp;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1469A606A325;
-	Mon, 30 Nov 2026 07:19:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1469A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F50606A320;
+	Mon, 30 Nov 2026 07:23:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18F50606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=aBl/U8QV
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=WVTjusthUtUConniueOOXuJ+SucljDxqKbJCtOdb4gQ=;
-	b=aBl/U8QVhCOXR1EPBx1xX8plax+2DeoaxWK9BEHVcD09YsW04wEkt7e4ZyvwQYY4DEFrZXjTQ
-	TLYV+I1SAvtjJAJPYy5r2bxHHPyGTG4B5T7dS0w/q6vkNknSquLVLSrKX0cE7BwchwWGPO6mZFh
-	TCkanAXyzRJCfYEERUCBvdE=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jdFks6KLMzRhVC;
-	Mon, 30 Nov 2026 15:19:17 +0800 (CST)
-Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
-	by mail.maildlp.com (Postfix) with ESMTPS id 7480F4057F;
-	Mon, 30 Nov 2026 15:19:39 +0800 (CST)
-Received: from [10.67.110.140] (10.67.110.140) by
- whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 15:19:38 +0800
-Message-ID: <be0d3732-6c95-4503-b79e-5e4698f86182@huawei.com>
-Date: Mon, 30 Nov 2026 15:19:36 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HYPwWbwp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796023422; x=1827559422;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=4lmRTELMlpCy6+ZG9aGwdQz+OGJ2UOvXtN+KxObfFwM=;
+  b=HYPwWbwpZK8IhbR+4BR5VUWznd73vtY5zTppJFZpPs+pdxTZv5m1WYyp
+   CyuK9Cp4pRPLJ1IyVSvgVBM/ujxNUcupyIwkeXog6A4yXrWjLoHTXvjmt
+   MSvqX/udy3LTLChmre0YcUwn8JAxOVvG7tYdl9YJ/BIcpWTXidhQsfSnK
+   p7qNQBCFUf/Ugx8TlqRjba7zOKUDwOljiATY1Mg0GkC88BaCwgEpdzeRS
+   3TNpGyOg+0dYeuRZiEt61lBX36fDMUCOCqYOFPjiYJAy0fsHfXPjr7Kmx
+   NEblwvH5/ukN2foMUEJQGj8bZAFwp+LzI8bQ7TuUPHnoBtP4lqn4OW7Kg
+   g==;
+X-CSE-ConnectionGUID: Okt48itASjig3522oEqINw==
+X-CSE-MsgGUID: iY1W5tGDTja9ktQuRPSsJg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4746469"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4746469"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:23:41 -0800
+X-CSE-ConnectionGUID: /H3fuvB9TyWZ4NweqUYeHg==
+X-CSE-MsgGUID: TMI8hmWrR2ibk2EktL1TEw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12765285"
+Received: from guptapa-desk.jf.intel.com (HELO desk) ([10.165.239.46])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:23:41 -0800
+Date: Sun, 29 Nov 2026 23:23:34 -0800
+From: Pawan Gupta <pawan.kumar.gupta@linux.intel.com>
+To: Chengfeng Lin <lin2530632123@gmail.com>
+Cc: Dave Hansen <dave.hansen@intel.com>, 
+	Daniel Borkmann <daniel@iogearbox.net>, x86@kernel.org, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [linus:master] [x86/bugs] a3af84b0fa:
+ stress-ng.seccomp.ops_per_sec 95.7% regression
+Message-ID: <nlywljnbg664edkfoju7gfajt5whnord7f7st2rr625gsqy6ap@lxppcspzvjj7>
+References: <202608191340.98574fe2-lkp@intel.com>
+ <4h7zrdfpu3ailx5ajkyqohmcfuxgrk3tn7i7n3dkp3ksy5xehk@xqg5j6pqzocv>
+ <179361623876.3.16264907931792312619.redis-ibpb-report@gmail.com>
+ <99b9d530-d962-4739-8f6e-83ee5c0e18a2@intel.com>
+ <CANGjgdkmNTRUNebXcUVnmXfx=ofCTmioGw10jZsGfbShG5e1mA@mail.gmail.com>
+ <CANGjgdmcVPwq0+1ch6wO4_j4iaiyQEp1p90yYg=i5LMyNS9k9g@mail.gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,63 +85,40 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 8/8] selftests/lsm: add lockdown securityfs test
-To: Guicai Ma <maguicai@kylinos.cn>, <nicolas.bouchinet@oss.cyber.gouv.fr>,
-	<xiujianfeng@huawei.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
-	<serge@hallyn.com>, <shuah@kernel.org>, <kalevi@kolttonen.fi>
-CC: <linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
-	<lujialin4@huawei.com>
-References: <20261126131315.1256553-1-caixinchen1@huawei.com>
- <20261126131315.1256553-9-caixinchen1@huawei.com>
- <20261127021029.2562038-1-maguicai@kylinos.cn>
-Content-Language: en-US
-From: Cai Xinchen <caixinchen1@huawei.com>
-In-Reply-To: <20261127021029.2562038-1-maguicai@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- whupemk100010.china.huawei.com (7.152.184.41)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CANGjgdmcVPwq0+1ch6wO4_j4iaiyQEp1p90yYg=i5LMyNS9k9g@mail.gmail.com>
 
-Thanks for your review.
+On Fri, Nov 13, 2026 at 12:09:28AM +0800, Chengfeng Lin wrote:
+> Hi Dave, Pawan,
+>
+> Following up on the Redis result, libMicro 0.4.3 [1] provides a smaller
+> reproducer: single-threaded loopback TCP. In an unmodified
+> parent / a3af84b0fa00 / parent comparison, native time/op increased
+> 29.84% for 1 byte and 28.76% for 4 KiB. Each condition had nine
+> unprofiled runs per boot; the TCP baselines differed by less than 0.10%.
+> The pipe control was essentially unchanged.
 
-I will change $(call RUN_TESTS, lockdown_test) to $(call RUN_TESTS, 
-$(OUTPUT)/lockdown_test) in v4. And I will add CAP_DAC_OVERRIDE check 
-for non-root user and allow non-root user check read-format in v4.
+Thanks for the smaller reproducer, it was helpful in narrowing it down to a
+TA-RET mitigation in microcode for CVE-2023-38575 (INTEL-SA-00982) [1].
+This microcode mitigation may disable alternate predictions for RET after
+IBPB is invoked.
 
-Thanks for your tests.
+On server parts there is a knob available to keep RET alternate predictions
+enabled. On supported CPUs this can be done by setting bit 0 of
+IA32_PBOPT_OPT_CTRL as described in [2]. Also, these alternate predictions
+are re-enabled after the core enters C6 state (even on CPUs that don't
+support the knob).
 
-On 11/27/2026 10:10 AM, Guicai Ma wrote:
-> On Thu, Nov 26, 2026 at 09:13:15PM +0800, Cai Xinchen wrote:
->> +run_lockdown_test: all
->> +	$(call RUN_TESTS, lockdown_test)
-> As Sashiko noted, out-of-tree builds fail here because the binary lives
-> under $(OUTPUT).  Running with OUTPUT= set produces:
->
->    # Warning: file lockdown_test is missing!
->    not ok 1 selftests: lsm: lockdown_test
->
-> Using $(OUTPUT)/lockdown_test here works both in-tree and out-of-tree.
->
->> +	if (geteuid() != 0)
->> +		SKIP(return, "requires root");
->> +	if (status_writable())
->> +		SKIP(return, "cannot open %s for writing: %s",
->> +		     LOCKDOWN_PATH, strerror(errno));
-> Having both checks in FIXTURE_SETUP() makes non-root runs skip
-> read_format as well, leaving the 0644 / open(O_WRONLY) EACCES behavior
-> documented in 7/8 uncovered.  Moving the write/root gate out of
-> read_format (or adding an unprivileged open() check) would cover that
-> part of the ABI too.
->
-> I also ran the lockdown_test binary under QEMU/KVM on arm64 (mainline
-> 9437ee8b6cf6 with this series applied, KASAN + lockdep,
-> CONFIG_SECURITY_LOCKDOWN_LSM=y).  Under lsm=lockdown, uid 65534 skipped
-> all 5 cases, while root runs passed none -> integrity (5/5),
-> integrity -> confidentiality (5/5), and confidentiality (4 pass, 1 skip
-> on upgrade).  Booting with lsm=yama skipped all 5 cases on ENOENT, with
-> no KASAN or lockdep warnings.
->
-> Thanks,
-> Guicai Ma
+I have shared your report with HW folks, and hopefully in near future we
+will have a microcode update that avoids disabling RET alternate
+predictions.
+
+Thanks,
+Pawan
+
+[1] Intel® Processor Return Predictions Advisory
+    https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00982.html
+[2] CPUID Enumeration and Architectural MSRs
+    https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/cpuid-enumeration-and-architectural-msrs.html
