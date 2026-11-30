@@ -1,74 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040353;
-	b=tHJjCOerg0D5PF8q4MGGZvXhQlVjeAWshG1KNgrgA35CIp6zB90ueVlqIyMIK4diy4Nz
-	 qNmc5tmMwq/OJ7HxMmZvawJzYJxTswG20NOZ6Al2e2S8Nh4ptRFKMyTeW91eTu6UC66qx
-	 y978lUg9rD0nFYWQqQ6RNGek0ok8GrgknSj/z7kM9iJD6INaY1i2cBKqS0qft3PrpVlUx
-	 wqyfWJncZ6dPLivG/rYb+oWEJkMZNDkniKRVA8xnR6Q/iVFXBm80x8S7Xl6UY6OXij/zo
-	 N29kCxizu+X8Ls3/XwyI8XmUiFo+hQhIBzt4OAg9YaSuRmbcZWHHgVpEyMKjcBhBC2w==
+	t=1796040447;
+	b=1MOpC4tMFXRk9d0vzBne+0EK8mUS+rLcSY0G/osU3EiYKx8PvOh3aIUzd+RovkmK+lEj
+	 ksQWXIrdhAbrihPO2DXlXngpMQ9yVTx/7dRlpl1HTEh7mp7UkPzG2oFpl1ttZxxN/owBZ
+	 CGcNcPACklEtGOlP3CQ4Jug/W7BqdfhDHUh5rFwvmOrGvXGWqcocYGjW3xoIX8qA/Vm6Q
+	 A1adrIv4RwmxIafWQPSNk/3w6RKFtULnOTt6+iBD/WVx89Xny1hBCmWeslECrTDWRPXke
+	 M8J/Od9bX5Umo3pgX2OD60ciZfP4EltQtew8VzNZhHZ9NdoMnr6fvTMkHfqaLglvW7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040353;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Vmpj+dgt3SgVJ3+YtA1/zdKW3wNLlkWR2+/6TT50Lig=;
-	b=mbSVxP35OXr6x101lV5bBWp8FqirrPa3EamA519tcRco23o1kKzEtveW/9bTj8X3LofL
-	 Cyg5Hs0paadPr+PrsDzgXbmq5gwfT2INBCjmHvWua0N7ZuEQAjYFaMXlIgN0tobB/JZ7F
-	 ZIcjb3qcDeZORb1P948Z2ia+HfuKPMXES2aderPE+CCHKFlQPqWAM0kOaa+LylIbWAs6p
-	 OBfEMMmSj19GAyYFB1eajcj4qF2Tls97KDuU2SKsRvQWPOmr70CccB4fLlksvVlpDMXPx
-	 MybwRK0pb7GrD2TgburONCwQtnBwtAWNYbDA8HH6/WGPlB0mCtxkdTfGfAs9KTNiJbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040447;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=RdMUOh70dkkxA4OjJn5fscumwXLHPvniMWdiuCVHbxo=;
+	b=mo+g/JMQOarWVLTfxpd0IeV468WsefBzbz9nSctzc2RwE0JESeVj0ZHK0FJ5T6hifh9Q
+	 BtrfduaBlc6N78HpYi8bY8bzRhCBNVO5tP8UaOkar/NSDijDTECdiu9Oq6C8AsPOvMS2Y
+	 4Iv3cB9LvrUcjots9eZmmeiTlPsUzsbGBpUSeSrHVDp5y8kSqM3QY3UF2WKLY7crOmiTc
+	 Jyl3DdeEcFQJK+RiWcKaO4F18e/T6uUlWjOmrM1TSeTmz3p9LAOnISth73MMzjiVS9nQs
+	 +w9UHYefFLbZMIXM6Bi6CNSasXvfi2ANLEHOnneVkwt/XvV08D6SVZlAqzliwNvbAzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnegZSG5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qvudp5GU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA56606A327;
-	Mon, 30 Nov 2026 12:05:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E6E0606A31C;
+	Mon, 30 Nov 2026 12:07:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnegZSG5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7C2D1F00934;
-	Mon, 30 Nov 2026 12:05:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qvudp5GU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DC611F00897;
+	Mon, 30 Nov 2026 12:07:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796040352;
-	bh=Vmpj+dgt3SgVJ3+YtA1/zdKW3wNLlkWR2+/6TT50Lig=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=hnegZSG5Tv5y8BMQ3Sv6j9Cx2x2v8QUXqQ6qMggaX6QVA9f4t/3ujnjznKi1PZzKq
-	 f+PCOc/Fv6n0FLhI8O59qPlfsplRaih78xu4eg+z8JanwGMDEjF6jVQdsZ5jUtFVdU
-	 u70Xx3C6+KInd2Ls0PmAMUGXmPws+jL4J3jJL/ZJztx1qWUF3BkzmPnwhiTPhlDbC+
-	 9wqaz1Lz9bBPzhqDFCoeZF7Ryx64iDhJPNXbDzWilLUymMOHwxWsZbZ5C22ZvVjrhC
-	 ymM9hPEDrftiOUgXSlsiHGpLXbisYpnP7/G64QvNw1Qc+wKfO7Mkb1A/rgVgRBrAV/
-	 CH6nr+JESgHMw==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Cc: Magnus Karlsson <magnus.karlsson@intel.com>, Alexander Lobakin
- <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel
- Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
- <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
- <willemb@google.com>, Andrii Nakryiko <andrii@kernel.org>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
- bpf@vger.kernel.org, Simon
- Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin
- KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
- <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Tony
- Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>, Larysa Zaremba <larysa.zaremba@intel.com>,
- Tushar Vyavahare <tushar.vyavahare@intel.com>, Jason Xing
- <kerneljasonxing@gmail.com>, Bastien Curutchet
- <bastien.curutchet@bootlin.com>, Colin Ian King <colin.i.king@gmail.com>,
- intel-wired-lan@lists.osuosl.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net 2/3] xsk: Keep the shared info of zero-copy buffers
- in kernel memory
-In-Reply-To: <awnZgwW2z3fDj1Jx@boxer>
-References: <20261127142131.3527737-1-bjorn@kernel.org>
- <20261127142131.3527737-3-bjorn@kernel.org> <awnZgwW2z3fDj1Jx@boxer>
-Date: Mon, 30 Nov 2026 13:05:49 +0100
-Message-ID: <87y0aazfqa.fsf@all.your.base.are.belong.to.us>
+	s=k20260515; t=1796040446;
+	bh=RdMUOh70dkkxA4OjJn5fscumwXLHPvniMWdiuCVHbxo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Qvudp5GUAV6uw7p5jEjiHio1O7ST1UAYExZx7HvxYMuIocjZEfOtW6d2+oT4iF797
+	 tvkstAA0151xf06LBhsXbFNPEQ3su7us0BGUmwUDZUOMlfG0EX06n6W7JYAPtkWxwL
+	 ePQazgw7EVq8hBEsU9Uwm4QJFAC4MJtE06b+DiCh0MXEtIarUa0j2aPt2gdfj5fw8S
+	 RWh3aRInbzgX3yJZzGToninNZr94/a+3XxG+1LFwSUjX5+xEIaeWLV49+QZVyyYgBJ
+	 1QO1Z+jCDVn89WjTDGm/uGU+ISdDBnN/KwJuG+RsXu5EGFtYLPPJkS1/MefYClX1aX
+	 oEjcuDBVOyp+Q==
+Message-ID: <sashiko-outbox-241024@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v4 1/6] bpf: Avoid per-CPU private stack in
+ preemptible tracing progs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mike Bazov" <mikeba@sentinelone.com>, bpf@vger.kernel.org
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261130-bpf-preempt-v2-r2-v4-1-bd28389dfd64@sentinelone.com>
+References: <20261130-bpf-preempt-v2-r2-v4-0-bd28389dfd64@sentinelone.com>
+ <20261130-bpf-preempt-v2-r2-v4-1-bd28389dfd64@sentinelone.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 12:07:26 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -77,48 +60,59 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-Maciej Fijalkowski <maciej.fijalkowski@intel.com> writes:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] bpf: missing Fixes trailer for commit a76ab5731e32 in commit
+  message
+--
 
-> On Fri, Nov 27, 2026 at 03:21:28PM +0100, Bj=C3=B6rn T=C3=B6pel wrote:
->> A packet that a driver receives in zero-copy mode over several buffers
->> keeps its shared info, the fragment list and its count, in the
->> tailroom of the UMEM chunk of its head. Userspace may write the UMEM
->> at any time, also while the kernel walks the fragments, and a
->> rewritten list or count makes the kernel read and write out of bounds.
->>=20
->> Keep the shared info in the buffer pool, which outlives its buffers
->> and the queues that point to it, and let the device write up to the
->> end of the chunk. One shared info per pool is enough, as a pool builds
->> one multi-buffer packet at a time. libeth read it later, at an XDP_TX
->> bulk flush, which the previous patch fixes.
->>=20
->> Multi-buffer pools now give the device the whole chunk, as
->> single-buffer pools already do, and allow a larger UMEM headroom.
->> bpf_xdp_adjust_tail() can grow a packet up to the end of its chunk.
->> Copy mode does not change.
->>=20
->> Found by an AI code review agent, in its review of another series.
->>=20
->> Suggested-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
->> Fixes: 24ea50127ecf ("xsk: support mbuf on ZC RX")
->> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+commit 1135e0f53c94db70e9dfbc351c5cf570c2c631bd
+Author: Mike Bazov <mikeba@sentinelone.com>
+
+> bpf: Avoid per-CPU private stack in preemptible tracing progs
 >
-> I applied this change on top of my changes implementing xsk.py in drv-net
-> selftests and gave this a run, plus a patch 3/3 was adjusted to fit the
-> new python runner but intent stayed the same.
+> A per-CPU private stack is only safe if a program never runs in two
+> tasks at once on one CPU. Commit a76ab5731e32 ("bpf: Find eligible
+> subprogs for private stack support") gave one to tracing, raw_tp and
+> tracepoint programs, but they run preemptibly, and two tasks can
+> already be inside one of them on a CPU:
 >
-> Test used Intel's e810 (ice) back-to-back connection, 84 cases passed 0
-> failed.
+> - Two raw_tp dispatchers that tail-call the same handler each pass
+>   their own per-CPU recursion check, so both tasks run the handler.
+> - A tracepoint program attached to a syscall tracepoint and to a
+>   regular tracepoint can be entered by a second task through the
+>   regular one, which only checks bpf_prog_active.
 >
-> Tested-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-> Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+> The second task then overwrites the preempted task's stack. Neither
+> case can be seen when the program is loaded, so never give these
+> program types a private stack. The next patches make such overlap the
+> normal case.
+>
+> check_recursion() told tracing programs apart by whether they can get a
+> private stack. Make it check the program type instead, so that
+> recursive subprograms stay rejected in these program types.
+>
+> Move the selftests that relied on these program types having a private
+> stack to kprobe.multi and perf_event programs.
+>
+> Trade-offs:
+>
+> - These programs use the kernel stack again.
+> - A program with two 2000-byte frames no longer loads: "combined stack
+>   size of 2 calls is 4000. Too large".
+> - Unwinding on a private stack is no longer tested at run time: raw_tp
+>   was the only such program type that BPF_PROG_TEST_RUN runs.
+>
+> Signed-off-by: Mike Bazov <mikeba@sentinelone.com>
 
-Thanks a lot! Sashiko found a few real issues, so v2 changes this
-patch...
+[Severity: Low]
+Since this fixes per-CPU private stack corruption in preemptible tracing,
+raw_tp and tracepoint programs, should it include a Fixes tag?
 
+  Fixes: a76ab5731e32 ("bpf: Find eligible subprogs for private stack suppo=
+rt")
 
-Bj=C3=B6rn
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-bpf-preemp=
+t-v2-r2-v4-0-bd28389dfd64@sentinelone.com?part=3D1
