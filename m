@@ -1,61 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796014821;
-	b=BCUJikjNB0aVnEpXIGnU2jQrcGrtembWJy/OfRa9s151yBMA9W/tFMC21qo5SI1OGbV1
-	 L66oQkWzuo+CGPn+bOJWdvGbcvPGmcfYd8hjQbrrQy7VKGrycxgSkOuvKlMDDCVa7e8X3
-	 HnQGOTkgneX6AU8vNP6n9ns2lwhid0CF/8k2KEQbC25zmDu3yXXWaIotupWPaIEG35Iio
-	 8pb6ILRcYZRNKKUD5larwtheAlwaVhGD80BMfCVVlyDLO2EXAX2dZsHnmn6vgXy2Srnio
-	 Ra6UiA8xSl13fqiLebDVFyxPDF6akuS9vfWCxpPX6+K/3Rp3DD6VGwgQa/9tTvRLZgA==
+	t=1796015134;
+	b=eeTzMi4ktye6rfcI9KPKzdFiCArCIE3vlUXdK+/ZHLzzvIN0f5xQQkwl+FS+8PDaQRSp
+	 wJ1AJzzByXEKDOzJzGBLxR2cfQpB90WUqmRtrwJIzPie5mJrXa6t/VncAxOzQYSNg12qw
+	 vhtBsOYs/C/Pv487vxJarlc5aHHnOa6EsYbNGnjGaeiShqQ1fWwbmnqA3t9qE8wRbFfu9
+	 BEIAavYwNG6vhmIakLq8GZxF3FTTWelOHRM06WOjgp4h067WYegon3MRocy2uQifRRVlw
+	 xgnca1USOBi2as/sVTxdHrD82GTe+780Zq4AdCsAsfWgrPbumVc/MqutfwrCk+2wRwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014821;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=cpLoyrBdlwc3YCYCJ4J5K3zTliek5BPH3WGs3eNR7Ak=;
-	b=LjrcpBxW3VBiVH+nxihnOTELFpDkDZcajdNanG/ms2yecyW3MOExzfguFiqInmsfRrwv
-	 nDtY6D8BB1YsFJIMG+kIHc9AifLrWntLrty77e+eF8m1IgKnw1RX4E+TlrtySY44+PATj
-	 iVr8MHTmCfm+8aTkq6XXLb2lQgkMpXSL/1QVQd8eJ7sWDZnsfIkhnZNIVRLgLmcQZ22Eb
-	 ja4asunDIN66JZ8Cnhs5uFIIcUlhirMVyjK7GkMYJhJmCW/MRzGEx2t3Vw57oy29UVE+F
-	 9Hq0mdXt70w/U+quZvKRZAH3K/fHy3KggowDIoBSyTs695QBcifMpUO60z6FHPI2QbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796015134;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=Si1B1PCmUAKIf+UVyhBOSGHrIG/KYiHI9j01oktfvOU=;
+	b=i5v966F3O63nsFqvcMotbKevvEYyeT1a+ad/OccSJN5GvhzmvdtTuUx+8Q+9H2FZwKYS
+	 JcGTjAQ6QvQeWeVdJy+4J7gNGuy/aEkD3zIU9hI0yix1KzqBhZ/DzdhHtCxfDU1AUA3qe
+	 aow3oWxbrRlPntD/JoXASCTP0vxm3V3vhO6nD+BsQ5/g7GvVq7HZjaR9zlCq2KV2YgB4o
+	 BmH/sU3SQJSlC43CYqT0oLCj3XnXMhMzoP4rZuELOWpY/9uPdS0yGU08emgZr+GmvOVRT
+	 EfZ0iQGelF+J9ffKrg7Lx54+2p7A3eE4VkwfEIhMfOogaIBYljfTNkhrANyBpbLgbYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinsec.com.cn;
-	spf=pass smtp.mailfrom=kylinsec.com.cn;
-	arc=none smtp.remote-ip=52.59.177.22
-Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D76F606A31C;
-	Mon, 30 Nov 2026 05:00:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D76F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
-X-QQ-mid: zesmtpgz9t1796014805t1503eb51
-X-QQ-Originating-IP: e0XPuOiEJQRBVxbZh3LtIf+Bv0v7+0woxmAu4DaFBfM=
-Received: from kylinsec-189.localdomain ( [175.0.188.152])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 30 Nov 2026 13:00:02 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 12600412298096727925
-From: Hu Xinyao <huxinyao@kylinsec.com.cn>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 51A84606A325;
+	Mon, 30 Nov 2026 05:05:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51A84606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8Bx79IbBA1rWykkAA--.36841S3;
+	Mon, 30 Nov 2026 13:05:31 +0800 (CST)
+Received: from linux.localdomain (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJDxxMwZBA1rri44AA--.18425S4;
+	Mon, 30 Nov 2026 13:05:31 +0800 (CST)
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>,
+	Andrii Nakryiko <andrii@kernel.org>,
 	Eduard Zingerman <eddyz87@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Willem de Bruijn <willemb@google.com>,
-	Chris Mason <mason@kernel.org>,
-	bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf] bpf: Handle unset mac_header in bpf_skb_adjust_room() and
- bpf_skb_change_proto()
-Date: Mon, 30 Nov 2026 14:00:02 +0900
-Message-ID: <7917559651CE563A+1796014802.205272-1-huxinyao@kylinsec.com.cn>
+Subject: [PATCH bpf-next v3 2/2] selftests/bpf: Define FUNC_REG_ARG_CNT for LoongArch
+Date: Mon, 30 Nov 2026 13:05:28 +0800
+Message-ID: <20261130050528.21781-3-yangtiezhu@loongson.cn>
+X-Mailer: git-send-email 2.42.0
+In-Reply-To: <20261130050528.21781-1-yangtiezhu@loongson.cn>
+References: <20261130050528.21781-1-yangtiezhu@loongson.cn>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -65,128 +57,75 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Mailer: git-send-email-compatible/1.0
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz5b-2
-X-QQ-XMAILINFO: NCjYbQ0FTrEVOpy6qNNJRH1XbX6/6Ejdw6+9Kls7ZYB+FYO5B1coJTRW
-	x7E8iTCTjKj0EgKkvNSBzT1F69zllivPcwh3qmSDcaA6bvZOsJYK2PwJ/j2pCccVfQLd4MQ
-	xkTmAwwRpeJoxC2pHhN4JecV+pnOlN6M0CflXLeKjOKJewFRbQs5Q7TZ5LMvb6OuTPNv2tx
-	/Nq89QoN/d30jWpAdNE4AQLOR/M7XP2lxFbPhYW11zXqHoKE7JPH00catd6NPTxEKnNOybz
-	0jFJmUJBEhy/iPpsj6CCkYxAeoY4kLDT3CMTIcLwgHKN7FfXEDxMwkjsBw6sborcj8yokX4
-	X2WOlSKzZth6r49MyIo8MxZ9s0WLGSoc5t2ubwRphUbA7AM0lJSfW3VW4j7QyLTlnAHhRzL
-	WubyXANeHxznpE4JHjNl9ABF6JQmAgsqvQmZLgSJj+04CRehBLOKxqez6RlPQCbRG3rmtaF
-	rZHUpwo2eOoJLpgml333cJ1KQ8Rp5r+H8WpLdUXkXiemuuI6HfnVp6T1UkvNjnFkPFXEpV4
-	qy/BQWft6SAipCiSyAKnbD4Zqs0GMFsLCoe0mxLYcY1nE5yTdQcQl7WziGdYy5754gJgaYy
-	6Zd8LNyVgWSAQIkWpMiT2CA42wPSz/6wh1v4yHyTQZK1ZzTnehvEWuXvwQ2drN6qSpIcLC7
-	JTNgkce4FQ6mVvnk3XM8058pjkpNNfs7y17J7qNf7LZZdF3bCZyIcT9AQgfu9bJuLFwJbr9
-	i44Mc+Gx06kzcAxdkcYlzRZZ8IxfwX4kWVujmPzxmUFuiY8CvUHOCNYtFl52qtVYIVH23JC
-	P7GB7jee7eD1rWsrxFHw7qj74BJI7ipknLLaom6eMEo2DI+KrgYZXcM8NFLq6/6VNtXzMT2
-	WiMwozxzEmo72HigrBb3XUZGb28fxEDk8GbKeu/Kx32dzdtxU2BTWuY7YFRjy76fuKlJGOW
-	E0mEpZ2XilKmTLnI0mDxcc/HtFswjT1wsReY2e8HD1vw32q04HDdkNIGW67cwR3ZjrBQO/S
-	Tkikqdp3rUjPJCkYuk+RRnggnz8BeqGmpVN+xQkeLtV3I4F5+8
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-X-QQ-RECHKSPAM: 0
+X-CM-TRANSID:qMiowJDxxMwZBA1rri44AA--.18425S4
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoW7tw1UJF1xXry8WrWkGw4DAwc_yoW8CFyxpa
+	9FvFyakF90q3y3XFyUGayUWr4Fqrn2qr1UAFZI934fZF1rGw4ktwn7tr43KwnxXrsaqr45
+	Zwnrt3yrXFWkAFgCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUk2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
+	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q6rW5McIj6I8E87Iv
+	67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
+	Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
+	vE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
+	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6x
+	kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUcHUqUUUUU
 
-On L3 interfaces such as IFF_TUN and wireguard, ingress packets enter TC
-BPF programs with skb->mac_header unset (~0U) and skb->data at the
-network header.
+According to the Procedure Call Standard for the LoongArch Architecture,
+LoongArch uses 8 general-purpose argument registers ($a0 - $a7) to pass
+function arguments on both 32-bit and 64-bit ABIs.
 
-bpf_skb_adjust_room() and bpf_skb_change_proto() call
-skb_mac_header_len() unconditionally, triggering DEBUG_NET_WARN_ON_ONCE()
-and wrapping the u32 offset to ~4GiB (which causes
-bpf_skb_generic_{push,pop}() to fail with -ENOMEM since commit
-ee36c9aa44ef ("bpf: Check the offset in bpf_skb_generic_{push,pop}()")).
-In addition, bpf_skb_net_hdr_{push,pop}() adjust skb->mac_header even
-when it is unset, and bpf_skb_net_grow() computes mac_len from the unset
-header during encapsulation.
+Define FUNC_REG_ARG_CNT as 8 for LoongArch in bpf_misc.h rather than
+falling back to the default value of 5, so that uprobe_autoattach can
+test all 8 register arguments ($a0 - $a7) on LoongArch.
 
-Use a helper that returns 0 when !skb_mac_header_was_set(skb) and only
-update skb->mac_header in bpf_skb_net_hdr_{push,pop}() when it is set.
+Before:
+  $ sudo ./test_progs -v -t uprobe_autoattach
+  ...
+  test_uprobe_autoattach:PASS:arg1 0 nsec
+  test_uprobe_autoattach:PASS:arg2 0 nsec
+  test_uprobe_autoattach:PASS:arg3 0 nsec
+  test_uprobe_autoattach:PASS:arg4 0 nsec
+  test_uprobe_autoattach:PASS:arg5 0 nsec
+  #659     uprobe_autoattach:OK
 
-Found during a GLM-5.4-assisted code audit and verified manually against
-mainline; compile-tested only (not triggered at runtime).
+After:
+  $ sudo ./test_progs -v -t uprobe_autoattach
+  ...
+  test_uprobe_autoattach:PASS:arg1 0 nsec
+  test_uprobe_autoattach:PASS:arg2 0 nsec
+  test_uprobe_autoattach:PASS:arg3 0 nsec
+  test_uprobe_autoattach:PASS:arg4 0 nsec
+  test_uprobe_autoattach:PASS:arg5 0 nsec
+  test_uprobe_autoattach:PASS:arg6 0 nsec
+  test_uprobe_autoattach:PASS:arg7 0 nsec
+  test_uprobe_autoattach:PASS:arg8 0 nsec
+  #659     uprobe_autoattach:OK
 
-Fixes: 6578171a7ff0 ("bpf: add bpf_skb_change_proto helper")
-Fixes: 2be7e212d541 ("bpf: add bpf_skb_adjust_room helper")
-Signed-off-by: Hu Xinyao <huxinyao@kylinsec.com.cn>
+Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
 ---
- net/core/filter.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ tools/testing/selftests/bpf/progs/bpf_misc.h | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index ea20fd2..978f4c0 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -3419,6 +3419,11 @@ static bool bpf_skb_trans_hdr_moves(const struct sk_buff *skb, u32 off)
- 	       (u32)skb_transport_offset(skb) < off;
- }
- 
-+static u32 bpf_skb_mac_header_len(const struct sk_buff *skb)
-+{
-+	return skb_mac_header_was_set(skb) ? skb_mac_header_len(skb) : 0;
-+}
-+
- static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
- {
- 	bool trans_moves = bpf_skb_trans_hdr_moves(skb, off);
-@@ -3430,7 +3435,8 @@ static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
- 	 */
- 	ret = bpf_skb_generic_push(skb, off, len);
- 	if (likely(!ret)) {
--		skb->mac_header -= len;
-+		if (skb_mac_header_was_set(skb))
-+			skb->mac_header -= len;
- 		skb->network_header -= len;
- 		if (trans_moves)
- 			skb->transport_header -= len;
-@@ -3447,7 +3453,8 @@ static int bpf_skb_net_hdr_pop(struct sk_buff *skb, u32 off, u32 len)
- 	/* Same here, __skb_push()/__skb_pull() pair not needed. */
- 	ret = bpf_skb_generic_pop(skb, off, len);
- 	if (likely(!ret)) {
--		skb->mac_header += len;
-+		if (skb_mac_header_was_set(skb))
-+			skb->mac_header += len;
- 		skb->network_header += len;
- 		if (trans_moves) {
- 			skb->transport_header += len;
-@@ -3469,7 +3476,7 @@ static int bpf_skb_proto_4_to_6(struct sk_buff *skb)
- {
- 	const u32 len_diff = sizeof(struct ipv6hdr) - sizeof(struct iphdr);
- 	const u8 meta_len = skb_metadata_len(skb);
--	u32 off = skb_mac_header_len(skb);
-+	u32 off = bpf_skb_mac_header_len(skb);
- 	int ret;
- 
- 	ret = skb_cow(skb, meta_len + len_diff);
-@@ -3500,7 +3507,7 @@ static int bpf_skb_proto_4_to_6(struct sk_buff *skb)
- static int bpf_skb_proto_6_to_4(struct sk_buff *skb)
- {
- 	const u32 len_diff = sizeof(struct ipv6hdr) - sizeof(struct iphdr);
--	u32 off = skb_mac_header_len(skb);
-+	u32 off = bpf_skb_mac_header_len(skb);
- 	int ret;
- 
- 	ret = skb_unclone(skb, GFP_ATOMIC);
-@@ -3696,7 +3703,7 @@ static int bpf_skb_net_grow(struct sk_buff *skb, u32 off, u32 len_diff,
- 		if (skb->encapsulation)
- 			return -EALREADY;
- 
--		mac_len = skb->network_header - skb->mac_header;
-+		mac_len = bpf_skb_mac_header_len(skb);
- 		inner_net = skb->network_header;
- 		if (inner_mac_len > len_diff)
- 			return -EINVAL;
-@@ -3948,7 +3955,7 @@ BPF_CALL_4(bpf_skb_adjust_room, struct sk_buff *, skb, s32, len_diff,
- 		     proto != htons(ETH_P_IPV6)))
- 		return -ENOTSUPP;
- 
--	off = skb_mac_header_len(skb);
-+	off = bpf_skb_mac_header_len(skb);
- 	switch (mode) {
- 	case BPF_ADJ_ROOM_NET:
- 		off += bpf_skb_net_base_len(skb);
+diff --git a/tools/testing/selftests/bpf/progs/bpf_misc.h b/tools/testing/selftests/bpf/progs/bpf_misc.h
+index 6b930cb48f8d..8a30827aaa3d 100644
+--- a/tools/testing/selftests/bpf/progs/bpf_misc.h
++++ b/tools/testing/selftests/bpf/progs/bpf_misc.h
+@@ -270,6 +270,8 @@
+ #define FUNC_REG_ARG_CNT 6
+ #elif defined(__TARGET_ARCH_riscv) || defined(__riscv__)
+ #define FUNC_REG_ARG_CNT 8
++#elif defined(__TARGET_ARCH_loongarch)
++#define FUNC_REG_ARG_CNT 8
+ #else
+ /* default to 5 for others */
+ #define FUNC_REG_ARG_CNT 5
 -- 
-2.43.0
+2.42.0
 
