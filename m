@@ -1,52 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041276;
-	b=lUS+cg7X/C7IA/cNrqpbM06Ot4NjZECDZq06v+0IQlLWN1cGZKYhPOb3xbkkskLwF1qK
-	 vb43Sagy0k5H6YS1hgoWclxG25PrNkpR0lUoAacML5k5mcyb8JZ3/ODEAeqjmLSmx0mxB
-	 FbNwR06ZMsVXwZYXw9v+3u8eNOkIOld7Ot99RmKj30Finwe4UD4JKzimUl+5v1a7cpp2Y
-	 kA4Ywmn6OhW7uGYsu1rrIDAIAHuG8mOK9cgSZwdQbeZ+soaR+G5+sa9y7tUnG9HphqlJn
-	 h3YFqpeV3ORcIgYrRyjeblQ+JP0I+Aye7vTqrbp5i7V+78jVC0+C4XFXbG+JWDdHBMA==
+	t=1796041588;
+	b=mKHIB6kRiR8pWyjdgZkv/JTWZF6e8En5KXmwtPH14ChcBfDWWfWde0xeSNuMyqs9Ud8G
+	 5OHZloq8BYxEnkUlUKU9gyXhvh93U2lk3sxqKTPTl1Sl1sMNtkuOhukSa/Myo+b0aw774
+	 hyF/ppNqgQ1Mkf7qO36fUiFpr8jJkTeJB+xSeB6v7TDefT5aBjvO6D0GfR8ycxLMWFPoq
+	 wiO/ifhDC6i8H2aCVcd1Yt3R0GiYJf38DbCcTWSvkwMILEHQQVwjcWPCjh/31PluSv4sH
+	 xePbCvcT7oTd2KyeyJKJwEhRGGKrAOUTHvqAxyFjueJK5eC7XbP/7BXj2b2OPR/aGpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041276;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=40k8x5dOe1GaVCWx2Arz1yt8p89FfaRS0fuzTypMT7A=;
-	b=LBmGEpXqXI6fdk8pcRQ3SeOPTuFHo0UoBHjdnX/wn+JEnXh0ajPOwMHs8IgXxsW+KMEF
-	 lXOB859zyTarbaWnPZ0Tz0bLiCORP6u8+lI7hcH4WxJ3lWufDe0BPytfGjLiekE83rss2
-	 ZKDDho1EX79CMnJgaFp4xkEF8lRlMjBg1/Uht3vNmCV3t6W3JtWQq5uqFe3kDkwdJAtDF
-	 OkRScZ7KqGivdDaL+tsORykeaXgOJMRvZrqJTzYd8mgx+DdS53T6kPqCqtsHxSdNsdEhI
-	 1Cin3NqPyhgSvkmJeTskuHiUc6Q1jkcBxmTljjV5qFPvLZkofYSHS1YWYHwEpvBH9Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041588;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=SsKQ7F4EjPq1sjTmSGsXjsV2U3Y2KR5YH41F7xr4CsE=;
+	b=UYiNUt6/hjeUZ0WD0iN6AJE1Zl0NEUK8sORvnh1vRy3psDi1EzilGM5sznfVfqplARuq
+	 3eC7hs/Khe5QLJtsuZqCl+vhqDsYgPgep5ydjqXMnJFOCME0RK7oKKgog1YUXFtA+6BfG
+	 CbOVNeawCZ9Z9ZBzD1RBYCli9QJO4sKtJM+09gB4jBTiqJ4soCM2GdGOBhXgdZqWl/TqB
+	 JUOK26wj61S7cNN/6Cdy5sv3Ui+umrRPkjuNXwlEpv5+bAHc9fpoZj+RJYMNVD9jLF18F
+	 BJAm7DDHSs0JCO5UUeLUtOwjddqYx9iAwUEckBhJI0ztnRR/9GgTGZXDvjbX8ayxG3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4943606A32C;
-	Mon, 30 Nov 2026 12:21:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4943606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8CxyLU4ag1rvkgkAA--.8736S3;
-	Mon, 30 Nov 2026 20:21:12 +0800 (CST)
-Received: from [127.0.0.1] (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJDxg8w1ag1rCEc4AA--.17830S2;
-	Mon, 30 Nov 2026 20:21:10 +0800 (CST)
-Subject: Re: [PATCH bpf-next v1] riscv, bpf: Remove invoke_bpf_mod_ret in code
- comment
-To: Pu Lehui <pulehui@huawei.com>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
- <bjorn@kernel.org>, Puranjay Mohan <puranjay@kernel.org>
-Cc: linux-riscv@lists.infradead.org, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261130090000.2848-1-yangtiezhu@loongson.cn>
- <676a79e8-2c68-4d04-85c1-ab94ea7656cf@huawei.com>
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-Message-ID: <0e7d9ed9-bfa2-a66d-c6b5-76427dddcf7d@loongson.cn>
-Date: Mon, 30 Nov 2026 20:21:08 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5ntIDW3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCB9E606A320;
+	Mon, 30 Nov 2026 12:26:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5ntIDW3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DC4E1F00897;
+	Mon, 30 Nov 2026 12:26:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796041588;
+	bh=SsKQ7F4EjPq1sjTmSGsXjsV2U3Y2KR5YH41F7xr4CsE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=X5ntIDW3oyAbjhXAYAv/1S4MxygKHt1BqBgYh/p83Nz6KDtZOKJNIiZ1ATHQarJb9
+	 FSdHHhmpbrMmfAic8KJCNylKH6kZbMgECDC4S/h4GYuMS73dkdkKxchZo4WUpymzhd
+	 JhDnRAUotRZ/2gc1y7PA/qGSVimt4SRWy7hheRS1FWQATYIqNBQjDqu8/hxTrEuTHv
+	 Fjc4EreULj7hrGQ4E+juzSZACZBSUtu3FjgHsD43JqTs6wILh0QThb3kaHSCYwEYX0
+	 oRFubKf2wwQyubngXnHJQDGqWiVcNqDThdNiW8QDlDNR73iTsM/l7yHUsFu3LD+ed0
+	 uDkxG0GYHO8Hw==
+Message-ID: <sashiko-outbox-241049@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v4 4/6] bpf: Check program recursion per task
+ via bpf_ctx
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mike Bazov" <mikeba@sentinelone.com>, bpf@vger.kernel.org
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261130-bpf-preempt-v2-r2-v4-4-bd28389dfd64@sentinelone.com>
+References: <20261130-bpf-preempt-v2-r2-v4-0-bd28389dfd64@sentinelone.com>
+ <20261130-bpf-preempt-v2-r2-v4-4-bd28389dfd64@sentinelone.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 12:26:28 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -55,92 +60,194 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-In-Reply-To: <676a79e8-2c68-4d04-85c1-ab94ea7656cf@huawei.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxg8w1ag1rCEc4AA--.17830S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxCF48Ary8GF48Zw4kuF48AFc_yoW5Gw4rpr
-	WrJF4fArWq9rnYqFyIqa18XFy7Jr1qg3ZrGry8KFWrAanFqryjqr1Sqa1Y9FW5Ar4FyF40
-	vrWUKwn8u3WkZFXCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUU9Sb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
-	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv
-	67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07
-	AlzVAYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwCFI7km07C2
-	67AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI
-	8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWU
-	CwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r
-	1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBI
-	daVFxhVjvjDU0xZFpf9x07jYSoJUUUUU=
 
-On 11/30/26 7:56 PM, Pu Lehui wrote:
-> 
-> 
-> On 2026/11/30 17:00, Tiezhu Yang wrote:
->> There is no function invoke_bpf_mod_ret(), remove it in the code comment
->> to reflect the reality.
->>
->> Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
->> ---
->> I guess this is a copy-paste issue from other architectures,
->> because there was already no invoke_bpf_mod_ret() in the initial
->> commit 49b5e77ae3e2 ("riscv, bpf: Add bpf trampoline support for RV64"):
->>
->> $ grep -rn "branches saved in invoke_bpf_mod_ret with" .
->> ./arch/x86/net/bpf_jit_comp.c:4552:        /* Update the branches 
->> saved in invoke_bpf_mod_ret with the
->> ./arch/arm64/net/bpf_jit_comp.c:3524:    /* update the branches saved 
->> in invoke_bpf_mod_ret with cbnz */
->> ./arch/powerpc/net/bpf_jit_comp.c:1150:    /* Update branches saved in 
->> invoke_bpf_mod_ret with address of do_fexit */
->> ./arch/riscv/net/bpf_jit_comp64.c:1300:    /* update branches saved in 
->> invoke_bpf_mod_ret with bnez */
->>
->>   arch/riscv/net/bpf_jit_comp64.c | 2 +-
->>   1 file changed, 1 insertion(+), 1 deletion(-)
->>
->> diff --git a/arch/riscv/net/bpf_jit_comp64.c 
->> b/arch/riscv/net/bpf_jit_comp64.c
->> index a7a7d2f9da85..fb58524cd095 100644
->> --- a/arch/riscv/net/bpf_jit_comp64.c
->> +++ b/arch/riscv/net/bpf_jit_comp64.c
->> @@ -1297,7 +1297,7 @@ static int __arch_prepare_bpf_trampoline(struct 
->> bpf_tramp_image *im,
->>           emit_sd(RV_REG_FP, -(retval_off - 8), regmap[BPF_REG_0], ctx);
->>       }
->> -    /* update branches saved in invoke_bpf_mod_ret with bnez */
-> 
-> I think this is a bit vague. How about:
-> /* patch fmod_ret nops with bnez to skip orig_call */
-> 
->> +    /* update branches with bnez */
->>       for (i = 0; ctx->insns && i < fmod_ret->nr_nodes; i++) {
->>           offset = ninsns_rvoff(ctx->ninsns - branches_off[i]);
->>           insn = rv_bne(RV_REG_T1, RV_REG_ZERO, offset >> 1);
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] bpf: preempt_enable_notrace() in bpf_prog_exit_run_ctx() runs
+  before ctx reset
+- [Medium] bpf: softirq async callbacks bypass percpu_state in
+  bpf_prog_enter_run_ctx()
+- [Medium] bpf: missing prog->sleepable check in
+  bpf_prog_recur_per_task()
+--
 
-The reason I wrote
-/* update branches with bnez */
-is to keep it symmetric with the earlier comment
-/* update branch with beqz */
-in invoke_bpf_prog(), and also consistent with the LoongArch
-BPF JIT implementation (arch/loongarch/net/bpf_jit.c), which
-uses the exact same phrasing in both places.
+commit 32586a3ce8e3d947d639f3b9940d0d310222d699
+Author: Mike Bazov <mikeba@sentinelone.com>
 
-Also, branches_off[] is populated right above this loop with
-the comment /* nop reserved for conditional jump */, so the
-context is quite close and clear here.
+bpf: Check program recursion per task via bpf_ctx
 
-I am fine with either way, let's see what Björn and Puranjay
-think, and I can send a v2 if the more descriptive comment is
-preferred.
+This commit replaces the per-CPU recursion counter for tracing, raw
+tracepoint, and syscall tracepoint programs with a per-task recursion check
+walking the current->bpf_ctx chain, while disabling preemption for
+non-sleepable programs with per-CPU state.
 
-Thanks,
-Tiezhu
+> diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+> index 95e0d1bcc1d52..b24f26a48b771 100644
+> --- a/include/linux/bpf.h
+> +++ b/include/linux/bpf.h
+[ ... ]
+> @@ -2818,27 +2827,81 @@ struct bpf_tramp_run_ctx {
+[ ... ]
+> +/*
+> + * Check whether @prog may run in the frame that the caller has just lin=
+ked on
+> + * top of @old_ctx. It must not if a frame from @old_ctx outward runs @p=
+rog
+> + * already: that would be recursion. Interrupts and NMIs run on top of t=
+he chain
+> + * of the task they interrupt, so recursion through them is caught too.
+> + *
+> + * A program with per-CPU state (prog->percpu_state) runs with preemption
+> + * disabled, so that no other run of it starts on this CPU before it exi=
+ts. A
+> + * sleepable one has to use bpf_preempt_disable() itself.
+> + *
+> + * Returns false if @prog must not run. Call bpf_prog_exit_run_ctx() eit=
+her way.
+> + * Always inline: the callers are notrace.
+> + */
+> +static __always_inline bool bpf_prog_enter_run_ctx(struct bpf_prog *prog,
+> +						   struct bpf_run_ctx *old_ctx)
+> +{
+> +	struct bpf_run_ctx *ctx;
+> +
+> +	if (prog->percpu_state && !prog->sleepable)
+> +		preempt_disable_notrace();
+> +	for (ctx =3D old_ctx; ctx; ctx =3D READ_ONCE(ctx->saved_run_ctx)) {
+> +		if (READ_ONCE(ctx->prog) =3D=3D prog)
+> +			return false;
+> +	}
+> +	return true;
+> +}
 
+[Severity: Medium]
+Can a softirq async callback re-enter a prog->percpu_state program on the
+same CPU before the interrupted run exits?
+
+preempt_disable_notrace() does not disable softirqs, so if a hardware IRQ
+interrupts a percpu_state program and runs HRTIMER_SOFTIRQ or RCU_SOFTIRQ on
+IRQ exit, bpf_run_async_cb() replaces current->bpf_ctx with
+&bpf_async_run_ctx (whose saved_run_ctx is NULL):
+
+kernel/bpf/helpers.c:bpf_run_async_cb() {
+	struct bpf_run_ctx *old_ctx =3D READ_ONCE(current->bpf_ctx);
+	struct bpf_timed_may_goto saved;
+
+	/* All CPUs share bpf_async_run_ctx, so link it without writing to it */
+	WRITE_ONCE(current->bpf_ctx, &bpf_async_run_ctx);
+	bpf_timed_may_goto_save(prog, &saved);
+	callback_fn((u64)(long)map, (u64)(long)key, (u64)(long)value, 0, 0);
+	...
+}
+
+That leads to overlapping execution on the same CPU:
+
+__bpf_prog_enter_recur(prog)
+  bpf_set_run_ctx_prog(&run_ctx->run_ctx, prog)
+  bpf_prog_enter_run_ctx(prog, old_run_ctx)
+    preempt_disable_notrace()
+  prog()
+    <hardirq>
+      __irq_exit_rcu()
+        handle_softirqs()
+          bpf_timer_cb()
+            bpf_run_async_cb()
+              WRITE_ONCE(current->bpf_ctx, &bpf_async_run_ctx)
+              callback_fn()
+                ...
+                  __bpf_prog_enter_recur(prog)
+                    bpf_prog_enter_run_ctx(prog, &bpf_async_run_ctx)
+                      --> returns true, re-entering prog on same CPU
+
+This corrupts per-CPU map state or overwrites the active per-CPU private
+stack frame of a private-stack struct_ops program.
+
+> +
+> +static __always_inline void bpf_prog_exit_run_ctx(struct bpf_prog *prog,
+> +						  struct bpf_run_ctx *run_ctx)
+> +{
+> +	if (prog->percpu_state && !prog->sleepable)
+> +		preempt_enable_notrace();
+> +}
+
+[Severity: Medium]
+Does calling bpf_prog_exit_run_ctx() before bpf_reset_run_ctx() allow the
+task to be preempted while its frame is still linked in current->bpf_ctx?
+
+In __bpf_prog_exit_recur(), __bpf_trace_run(),
+__bpf_prog_test_run_raw_tp(), and bpf_prog_run_array_sleepable(),
+bpf_prog_exit_run_ctx() runs before current->bpf_ctx is restored (or before
+run_ctx.run_ctx.prog is cleared).  Under CONFIG_PREEMPT_RCU,
+rcu_read_lock_dont_migrate() only disables migration, so
+preempt_enable_notrace() drops preempt_count to 0 and can call
+__preempt_schedule_notrace() immediately:
+
+__bpf_prog_exit_recur(prog)
+  bpf_prog_exit_run_ctx(prog, &run_ctx->run_ctx)
+    preempt_enable_notrace()
+      __preempt_schedule_notrace()
+        __schedule()
+          trace_sched_switch()
+            __bpf_trace_run(prog)
+              bpf_prog_enter_run_ctx(prog, old_run_ctx)
+                --> sees run_ctx->run_ctx.prog =3D=3D prog, false recursion=
+ miss
+  bpf_reset_run_ctx(run_ctx->run_ctx.saved_run_ctx)
+  update_prog_stats(prog, start)
+
+Besides falsely dropping the program if it fires during schedule() while
+current is still the outgoing task, __bpf_prog_exit_recur() charges the
+entire off-CPU preemption duration to update_prog_stats() and preempts
+before rcu_read_unlock_migrate().  Also, the run_ctx parameter of
+bpf_prog_exit_run_ctx() is unused.
+
+> diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
+> index 50b3f8ab9720a..787e019cd8075 100644
+> --- a/include/linux/bpf_verifier.h
+> +++ b/include/linux/bpf_verifier.h
+> @@ -2039,6 +2039,29 @@ static inline bool bpf_prog_check_recur(const stru=
+ct bpf_prog *prog)
+>  	}
+>  }
+> =20
+> +/* Is @prog run through bpf_prog_enter_run_ctx()? */
+> +static inline bool bpf_prog_enters_run_ctx(const struct bpf_prog *prog)
+> +{
+> +	switch (resolve_prog_type(prog)) {
+> +	case BPF_PROG_TYPE_RAW_TRACEPOINT:
+> +	case BPF_PROG_TYPE_RAW_TRACEPOINT_WRITABLE:
+> +	/* It may be attached to a syscall tracepoint */
+> +	case BPF_PROG_TYPE_TRACEPOINT:
+> +		return true;
+> +	case BPF_PROG_TYPE_TRACING:
+> +	case BPF_PROG_TYPE_STRUCT_OPS:
+> +		return bpf_prog_check_recur(prog);
+> +	default:
+> +		return false;
+> +	}
+> +}
+> +
+> +/* Can two tasks run @prog at once on a CPU: it is checked per task and =
+runs preemptibly? */
+> +static inline bool bpf_prog_recur_per_task(const struct bpf_prog *prog)
+> +{
+> +	return !prog->percpu_state && bpf_prog_enters_run_ctx(prog);
+> +}
+
+[Severity: Medium]
+Should bpf_prog_recur_per_task() return true when prog->sleepable is set,
+even if prog->percpu_state is also true?
+
+bpf_prog_enter_run_ctx() only disables preemption when
+prog->percpu_state && !prog->sleepable, so a sleepable target program with
+percpu_state set still runs preemptibly.  Because func_has_rcu_read_lock()
+allows a non-sleepable BPF_PROG_TYPE_EXT program to replace a global
+subprogram of a sleepable target when called under bpf_rcu_read_lock(),
+bpf_tracing_prog_attach() will permit attaching a percpu_state extension to=
+ a
+sleepable target that also has percpu_state set, allowing two tasks to
+overlap inside the extension on the same CPU.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-bpf-preemp=
+t-v2-r2-v4-0-bd28389dfd64@sentinelone.com?part=3D4
