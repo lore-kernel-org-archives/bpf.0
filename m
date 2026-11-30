@@ -1,102 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796016639;
-	b=OwlQIkSPQYooDG9oyXX1RLMeVroLVvwppT99G6BEgUUqOWISCVgBQ2yRI/ACMSmIrO74
-	 YNrF04MCqAmIQp8hkXoLMPD4qgCpSGmSPw+c25032+BT3lf8o4RyRI4tLhaQ5lbVMyTmg
-	 WVU7oDp+MG5w8xMoaXl+lQPyhTsLWIaI83kWNrtyYAvB32eTxeqhjuYl+GTPm/0Fnb99y
-	 NPbf8GLsE2+ewOYPkbLkNJCM5MqgLxJ7AKKdev6zMMvTDHvc93dTUS1vmtXFXnUVwvJS5
-	 4yyyY0KDjIZcZ8CGhT0Y6UvlssJiz12AYxSY1IC4X4FRzJpPIGNUc+s9doeEDdmOqog==
+	t=1796018220;
+	b=u66ScfvhDSX1PhwMCdBamdApQMg5jLX5pYijBsUNNjkiS4UgoOGep9aVFOViIvYYDJ+P
+	 aSvK7kZ6hwhkHokHj9ErlcKKPDbzbXrC9+mXedMY6HXQ0gJZ3leqvRQASM51eA5wZ+EIG
+	 CwDdIv/Lh/cRvIDF9rhWQdyg34wN/CIzx0ay2UiHoGtQYkcb+Nhx8K7XgwONcCfNu6hNE
+	 L40K11+Rn6qfN8XXzW6eMYZPQhs/svZQBlnV0dUrIi1ZNQCxdLzuggB+jk93t+wUR+EZP
+	 Ya3wkoERmFkAoOYt0SmedwIrVwDVUjEJeeJMVs8lwmwpBfAvwUl39sORbAzXW3K11mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796016639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018220;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
-	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=8HOeCYB/1hF0udg+4PCL5Qvw9hRXA7kGDf5bP+m/X2w=;
-	b=PesPEjIA/pAnK6vIjlXfkuH6s5wuVcNGh88pTiGHP7uLLYs7kJVc1PljrZkWMOIhE1DP
-	 3DsV+Riak2JhMwIS2riGTgzf6yABEOieQs4YA9+VQyEdIoSEFt8CB4C1lvGaPkztaOmHY
-	 PWCwPAQg9cMrXXaiGd1gl5BBM0P1zDdqDxOWK7QawJEbSELc5CT6ROP9Qbagn+JjnQB+5
-	 Yx7v34AU90LPuEz1y5+mPoRu0dOZEJ5TIldrynCXYxnKJr3DwleSYI/yypE3DZwLPdZrc
-	 GWtULK0zR5FDbZz8RnqNCkiBfaQcTKwFTNboQ16aKR2y08O8DSux0y6SSRJSYkSveTQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=p3jBaGB/LnoWv0SbOFYL1021eSjb0LqxkKMeHGLWTdE=;
+	b=KDzCR3NMx7ddBYck+k6B0ik4sjV06W6nMZLn/v7r5W6gfI1JfxnWzBC0T0+NJKq1g+Vz
+	 4cNcUjSvQK+Jycgbpnq8AU6Q2R6tzej5VSreX1A1/sXnd+jveYxOw0Yezc7SSQscR3EUc
+	 YVgtSd6m/ACppPY72V3OhgL0sVE28uAnayEQjB+SlBfvN+W36D2wrz+at7PyfkH4cScDu
+	 PDaOiLAy3e33fbDM5IMdxr4EFE/MZ0SROIWfWC7oajYXdrG6iBPj+ySmZMyrxnfBGVheT
+	 xBS98+KRFolijQJq42Gh7kPLRvDi5msYWlb4hRnf0i1oWdtofqdv0f70aZGig8b3/5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AMQrECtJ;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t5+oSs1y;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D379606A31C
-	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 05:30:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D379606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1371E606A32E
+	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 05:57:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1371E606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AMQrECtJ
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f0464dd6b6so60309315ad.1
-        for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 21:30:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t5+oSs1y
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f0464dd6b6so60427665ad.1
+        for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 21:57:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796016638; x=1796621438; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8HOeCYB/1hF0udg+4PCL5Qvw9hRXA7kGDf5bP+m/X2w=;
-        b=AMQrECtJe4O5QmpFMO65irPd5qszUdcN6DgbDGw2UPgXS7sMEOmSZ2eK9HU1ly6+2x
-         eFW9SAgHUFHqPL29gIsf8XF3BlmTHEY0dG2xk4IsA/3NRpzCs0Yg9+/0MI3RzTPN1Fno
-         QKDkHfA2TE7RXmSk/jxw6kgmAJxXXOud5fjqLmSRvkXLWreIKqFTg7OtGPiNBLjVkuXn
-         nYpiPjlcUlupO8p9rhEe8FruOnYdLRTnNwzgU8M79u4y3LMGXcLp/Dtf15EbqIF83EH2
-         V+AoSpd+nrySTpppLTJfnOw/LEsDDeh2vMInz+z/7COBmPfZBbLjOJc5ZaGeN2jWuSbz
-         DmLQ==
+        d=gmail.com; s=20260707; t=1796018219; x=1796623019; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p3jBaGB/LnoWv0SbOFYL1021eSjb0LqxkKMeHGLWTdE=;
+        b=t5+oSs1ynQwok4ZGxMDftpJx7ib1JRkJX/Zrb93bvYk5+1PNklaorgTGknngVcOwx7
+         5n+aFbtvBTghAn0YULZCDkcHVrhh2WUf4h0ACaZwWiXV97A1LQNEhRVuagjTZY4eeJjN
+         AbRgUnSn6fWn2wNYX9b9x+9iBSFqMcJdeJjmrPQW4+8MjTIqrybUuqj0a1FIJZhnbSeS
+         J1o0uIC1IT99worM5akHuhvUlJFb6kYgLvVjlb2G4GJm1eysrwWbXr9cvF3QPV+ijA2i
+         lJuOY3GsI0X+GulICpYCGj02m7Fs9WiTIXPvPurerZRXcpGRuDdcmYUiummMUTiHWcTM
+         zxrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796016638; x=1796621438;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8HOeCYB/1hF0udg+4PCL5Qvw9hRXA7kGDf5bP+m/X2w=;
-        b=pV2oy6E6vSZt+GjL43RLigd1/OGmC2E86POYQKsQLB0I4HFGCJOYWzNoLCY6X3mGHN
-         n/20eYrhRXHNvUuC7gFAyFvUDMx6RpO+6Llue3NdbIscqZai29nLMWbS8gACRhouByRd
-         8L1xXi2ceo2393bmH5EDQob+U4uKfby5f2edanWTkwJcTVj70cHiGaS2qQMWpKKq2d2d
-         vhGJkiS8yMtHeOGWuMncrZNonnNLvUf7dDlepGNBNsHUjVVXb4r16r6+FozvPfD6XtqX
-         vGze9LTsnkuJNmEoVXFlweeczDrqCMveRRhSNKhjV47nQa4HkRtU34vcQRk06M8JlcvK
-         57oQ==
-X-Gm-Message-State: APuU4Z/eDSoFQb0HlOT3NV3soWtl5/x4eo8ehExsi10ay7YHA5zuLgZ1
-	Pn0wgHYck8k2RNk7fGqTzYJ0prTpoxsIjV1/7/NOgapJ4xjyZrdR/zY6
-X-Gm-Gg: AZFdTZdi0RaXHYSAN7WPA1U2lRF9NgqqHGw5Nu3tQgZXQWa6mM1a8l4VoUlbbFVZUl2
-	cfrc78aKy8cL08Dp3vcuN7uiFtQ3cOKVRVHq5XFX9jAlNFamKR35t0ut3LusF9YTeSzeMTpI/Ef
-	Cw4/CL6RgP+Fbua/Y7uTMsay3w0vVdZkSz13LC+6JQ0rf821G6/UmtuMAJuIsjEWoT+2ujW9rJi
-	Lm30vwQnsQU2vXtm3/uPJpZkglAHg7oVCm9mLv+0j9C04X6TcNB25DQTF68TdZ/lhv+Sni/GTfc
-	06/lUWU742krzvXP83bN6pLWBf2d7oSU1OtzWfKNoRw3upDXYZtPylVfC3neggSnUdliOs9wxUC
-	U5S2YwdqBMFO/hDET6FCn4XJBDJRT6ARs8GhL32LJJfIM/UXWTbUSqkt11p+typ/yLm6uJELnPr
-	zZYeWfdGCbqYzWcul481xF3OS/2sKjEBEqJAxNwIPO/vHETZQEYZDi1ivQl6KZv7UuHV6u0J9UN
-	4MNyMkbzarDFMgtDbEJSaou72IsxIb3Rn2AXLUm2jPNTuelV6tIEcvnp5sUrDjKHLx0BBsgeV8+
-	Dhi/NA9vxhd2llxSX5W13an1jfn7drHm6RZ039h9yxc0vwf1CPfEB3rEiqfEmbA75g/LLfC0Lp9
-	t2IOozBGnWZ5smlYyI55joD9FO1EbZ/3h/YE=
-X-Received: by 2002:a17:903:41cc:b0:2ee:1a20:2276 with SMTP id d9443c01a7336-2f03ef870ffmr339094655ad.8.1796016638303;
-        Sun, 29 Nov 2026 21:30:38 -0800 (PST)
-Received: from localhost ([153.61.198.250])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f10c9casm159853045ad.52.2026.11.29.21.30.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 21:30:37 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 05:30:37 +0000
-Message-Id: <DN8ARGULOD13.2ES34FRWS1M2B@gmail.com>
-Cc: <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] lib/buildid: Prevent overflow when aligning ELF note
- sizes
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Thorsten Blum" <blum@kernel.org>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu"
- <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa"
- <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Andrew Morton"
- <akpm@linux-foundation.org>, "Shakeel Butt" <shakeel.butt@linux.dev>
-In-Reply-To: <20261123142510.51241-2-blum@kernel.org>
-References: <20261123142510.51241-2-blum@kernel.org>
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1796018219; x=1796623019;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p3jBaGB/LnoWv0SbOFYL1021eSjb0LqxkKMeHGLWTdE=;
+        b=tNePvG9t51ZUxULwyNzhveiD6WNel7grKtK+hZyWXgU94gOWxG9PMj6beZNGJxJAhr
+         DZvx4kZ1qqPWKQuzdwYgxqdoZPaEyUaXJZxfC44MDd4Lcbb4QZpz5KxqWQgGZXbClRvp
+         jgfLT3wJct8qpRR5tIzHC0mPVBRbLdd0yUnRjupKzg8prDrKYpQquLF3EVZV6QT5chnF
+         zyNn+lINzsFUNloi0uuyvbrK1gFxKixpQrsFpM6bGgvv/2JERcW0O2fKCBDHB7MgEsX2
+         wiDLQH3hwYv1k28Og9kg5BvRlZkWub8DdZ5nU4803uDwJO6Q1pRHwrAwh4phC+y7mSj3
+         I1mw==
+X-Gm-Message-State: APuU4Z9NdDjQUk7R53bICwM1rUZkvbjRfb+w5Cbt/eb4HNm4ERk3VJGL
+	g42g8ca0ZpURtPs9EA3I/8+F8Gb6GFUV4/za+fevxoJvyjOVjquJt0w/dXWyrg==
+X-Gm-Gg: AZFdTZeWfDEUzyj7r7WzlY6E8cyoIrI5pEJEbdzHqoSRAPAcONlNVdK/hq8/8BNgudL
+	Q9ttzif5M3GEDSnOnDYexynvWPdtqKB8xpm5l+bQwmqBkhWM2bcKsWLkOuaHIoUBAQin5tUy2oR
+	DX5LO3twpGqrMVRCqskkmpLg6wUO7p0XkBTuIzJk9F/MFWjLgQvuj2gL2dU1EONlLVsmwrGpDnT
+	xtR+HAXadW/Eo6+lvGfyORPwZVpBUm8fmTEc85WLDlTLOmhMC4Y3knJPO5GxBSTNVkxuhhvDpwR
+	NUVBBwutd3XfDHzzErgw5Na4DGqWu+EsS9l7ZWSpwIwPusDeYRgFM9SE/eezPvyNVPFsyYqMpeg
+	sdazNN7IYwFl/znsi+0u6mMKYDOii4ubRP7XajJad4yLtjqqEwWQ+12sdXubi0A+jU+CQHcM1wH
+	rPXlryQAjFYWU45eCTORqBGNES0cBhdcy7FBi8Igh1nqM9HopRZUsyvudkjQJzcPjvPkLoJgqgI
+	NDj/lTDG3cQNiS/MqTFO2ZQ+BHLNGgEiMBunPKBYPCrmWNF7EFBvYo9VZhMTg+cAjHvZEsWqt7q
+	s6z1oyebpkpDkIgRob19pdm5HSz8WaqkytIItUdo8ejEUrEcUsI1hvIMKkgcU3Pb
+X-Received: by 2002:a17:902:e542:b0:2e9:3dd2:a90c with SMTP id d9443c01a7336-2f03f15617dmr327841435ad.20.1796018219493;
+        Sun, 29 Nov 2026 21:56:59 -0800 (PST)
+Received: from cps-manycore-1 ([147.46.174.222])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c1f2csm160323635ad.22.2026.11.29.21.56.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 21:56:59 -0800 (PST)
+From: Sechang Lim <rhkrqnwk98@gmail.com>
+To: bpf@vger.kernel.org
+Cc: netdev@vger.kernel.org,
+	edumazet@kernel.org,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	john.fastabend@gmail.com,
+	jakub@cloudflare.com,
+	jiayuan.chen@linux.dev,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org
+Subject: [PATCH bpf] bpf, sockmap: Don't replace a ULP's sk_prot when leaving a sockmap
+Date: Mon, 30 Nov 2026 05:56:46 +0000
+Message-ID: <20261130055650.686483-1-rhkrqnwk98@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -106,18 +101,41 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 23, 2026 at 06:25 AM Thorsten Blum <blum@kernel.org> wrote:
-> Commit de3ec364c3c3 ("lib/buildid: add single folio-based file reader
-> abstraction") changed name_sz and desc_sz from u64 to u32. As a result,
-> ALIGN() could wrap malformed sizes near U32_MAX to 0, which would allow
-> such values to bypass the overflow checks and parsing to continue with
-> an incorrect note offset.
+A socket can get the TLS ULP after it was added to a sockmap. If the
+map has an sk_skb program, removing the socket from it calls
+tcp_bpf_update_proto() with restore=false, which puts a tcp_bpf proto
+in sk->sk_prot over the TLS one.
 
-That's not a fix. Nothing is broken.
-Only 0xfffffffd, 0xfffffffe and 0xffffffff wrap. They act like size 0.
-Size 0 is valid in n_namesz and n_descsz and gives the same new_off.
-new_off still moves by 12 bytes or more and stays within note_end.
-Such a note never matches: that needs name_sz == 4 and desc_sz <= 20.
+When the psock is dropped, the restore path sees the ULP and only calls
+tcp_update_ulp(), which updates the TLS context but leaves sk->sk_prot
+alone. close() then enters sock_map_close() with no psock, reads
+sock_map_close() again from sk->sk_prot->close and retries forever. The
+task can't be killed and the socket is never freed.
 
-pw-bot: cr
+Don't replace sk->sk_prot when a ULP is installed.
+
+Fixes: e34a07c0ae39 ("sock: redo the psock vs ULP protection check")
+Signed-off-by: Sechang Lim <rhkrqnwk98@gmail.com>
+---
+ net/ipv4/tcp_bpf.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index 788ce08eef4d..035894e5d923 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -810,6 +810,9 @@ int tcp_bpf_update_proto(struct sock *sk, struct sk_psock *psock, bool restore)
+ 		return 0;
+ 	}
+ 
++	if (inet_csk_has_ulp(sk))
++		return -EINVAL;
++
+ 	if (sk->sk_family == AF_INET6) {
+ 		if (tcp_bpf_assert_proto_ops(psock->sk_proto))
+ 			return -EINVAL;
+-- 
+2.56.1
+
