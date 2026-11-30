@@ -1,87 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040863;
-	b=TO+dx/yeaYp1SRKx/71xwyfYr9OIQ1rvoFGam54oV0UhXKCvZgs/txC+3laEjVgefvcJ
-	 kXE9v73NZPMarCN0vlPElq/q+O09+m9HlQ4T48mFWAfrjZnufIPvtbtMTTlEF+xVIbsBk
-	 E5WK5tr1/KE2nojJS0XpX50htFW76RJx1U0LszKd2yLeZ9l89H/rP+spOx1p/4EKYxqvg
-	 UUovqUFRtUW5kEW0GxZssoApqTaPSXJ0uwYoo9MslAT0tMaE4tvMClTBBXNyrXKJGV5Hw
-	 H+lHG1uy+O2p9Ra4WMlDmnd2WfOGudh2e2X1tkj/ExbqUTMEJEmkRonlI4J+WvNsrPg==
+	t=1796041276;
+	b=lUS+cg7X/C7IA/cNrqpbM06Ot4NjZECDZq06v+0IQlLWN1cGZKYhPOb3xbkkskLwF1qK
+	 vb43Sagy0k5H6YS1hgoWclxG25PrNkpR0lUoAacML5k5mcyb8JZ3/ODEAeqjmLSmx0mxB
+	 FbNwR06ZMsVXwZYXw9v+3u8eNOkIOld7Ot99RmKj30Finwe4UD4JKzimUl+5v1a7cpp2Y
+	 kA4Ywmn6OhW7uGYsu1rrIDAIAHuG8mOK9cgSZwdQbeZ+soaR+G5+sa9y7tUnG9HphqlJn
+	 h3YFqpeV3ORcIgYrRyjeblQ+JP0I+Aye7vTqrbp5i7V+78jVC0+C4XFXbG+JWDdHBMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040863;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=emIpb712CX4AH+szvCOuwgms8R5xjDtOHTFrCx2OIBM=;
-	b=t8bAmr0PgA5IcOx+I+IWsiNuFULahuImbfktpC+CXzDNTHF3EUF7qAU0fEzia5HX4HR4
-	 wuPhdJT2F6UA5kI7lIE2fDcICVWPMILY6sc1ri8qgd2iQJGjUCZNO0Reaw5Z+kH4UeHMy
-	 rxQ/aRNNNwQTUCSpPHkUGWHd5y3j+08R6aDvTSIW/RizQHB2fmcunNS+XlVFV/Jrm956R
-	 3h4bzv8GKkK7SuLpG1FVPBl55GgXAV7gZEthyFRvE0U9zR4ngka3o7LBmEdhxFGsty6gs
-	 MesADXNV9sjh558jGnT8YGl7/S72dTxKUFuauYx7VdZDvIR/WXRuX1kQ/XU/AcZotGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041276;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=40k8x5dOe1GaVCWx2Arz1yt8p89FfaRS0fuzTypMT7A=;
+	b=LBmGEpXqXI6fdk8pcRQ3SeOPTuFHo0UoBHjdnX/wn+JEnXh0ajPOwMHs8IgXxsW+KMEF
+	 lXOB859zyTarbaWnPZ0Tz0bLiCORP6u8+lI7hcH4WxJ3lWufDe0BPytfGjLiekE83rss2
+	 ZKDDho1EX79CMnJgaFp4xkEF8lRlMjBg1/Uht3vNmCV3t6W3JtWQq5uqFe3kDkwdJAtDF
+	 OkRScZ7KqGivdDaL+tsORykeaXgOJMRvZrqJTzYd8mgx+DdS53T6kPqCqtsHxSdNsdEhI
+	 1Cin3NqPyhgSvkmJeTskuHiUc6Q1jkcBxmTljjV5qFPvLZkofYSHS1YWYHwEpvBH9Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RF7GNolb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 55F10606A332;
-	Mon, 30 Nov 2026 12:14:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RF7GNolb
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1F5011F00897;
-	Mon, 30 Nov 2026 12:14:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796040862;
-	bh=emIpb712CX4AH+szvCOuwgms8R5xjDtOHTFrCx2OIBM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RF7GNolbAI4/pp9wlXROoUhPzxCXnmdZG9y68k1n86gH/ViRaqQfHrFTi6eMqUXmC
-	 xaIEybA9CPdMj4zN5zsOljjJ9I648OEcif8fXC0yyLv1Mbm0L87N2TQ//sSqB5u1Vw
-	 wW0NSrowRLgIoTBU9wt6nwD0XErajyefLeCS3A3dQMgZ+4NfJv0dNr/G/8ji3Yw2wo
-	 5s6KFkRXCHxyx+vAnWG6KlKEfh4aowVtdGioGuTiSmq8S9w0ITpABwTj/vtC+jtoJA
-	 mL5RrOnifldSDlkVFsKowuHPUcwD58dpiA4KtkZc3etzGWvp3cauMD4eYyUsc8ohOF
-	 xZLzDEfnsTxgg==
-Date: Mon, 30 Nov 2026 14:14:18 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
-Message-ID: <aw1omhddq3c-_gtM@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-29-jarkko@kernel.org>
- <awzSm7-0rV-fR9bx@kernel.org>
- <awzh6QL5y30wmTHr@kernel.org>
- <aw0cgk4LT71qxZj1@kernel.org>
- <aw0fSTHHo9vMYyEH@kernel.org>
- <aw1Ltw6fvcuDX2sq@kernel.org>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4943606A32C;
+	Mon, 30 Nov 2026 12:21:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4943606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8CxyLU4ag1rvkgkAA--.8736S3;
+	Mon, 30 Nov 2026 20:21:12 +0800 (CST)
+Received: from [127.0.0.1] (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJDxg8w1ag1rCEc4AA--.17830S2;
+	Mon, 30 Nov 2026 20:21:10 +0800 (CST)
+Subject: Re: [PATCH bpf-next v1] riscv, bpf: Remove invoke_bpf_mod_ret in code
+ comment
+To: Pu Lehui <pulehui@huawei.com>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
+ <bjorn@kernel.org>, Puranjay Mohan <puranjay@kernel.org>
+Cc: linux-riscv@lists.infradead.org, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261130090000.2848-1-yangtiezhu@loongson.cn>
+ <676a79e8-2c68-4d04-85c1-ab94ea7656cf@huawei.com>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+Message-ID: <0e7d9ed9-bfa2-a66d-c6b5-76427dddcf7d@loongson.cn>
+Date: Mon, 30 Nov 2026 20:21:08 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,393 +56,91 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw1Ltw6fvcuDX2sq@kernel.org>
+In-Reply-To: <676a79e8-2c68-4d04-85c1-ab94ea7656cf@huawei.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJDxg8w1ag1rCEc4AA--.17830S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxCF48Ary8GF48Zw4kuF48AFc_yoW5Gw4rpr
+	WrJF4fArWq9rnYqFyIqa18XFy7Jr1qg3ZrGry8KFWrAanFqryjqr1Sqa1Y9FW5Ar4FyF40
+	vrWUKwn8u3WkZFXCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUU9Sb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
+	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv
+	67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07
+	AlzVAYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwCFI7km07C2
+	67AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI
+	8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWU
+	CwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r
+	1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBI
+	daVFxhVjvjDU0xZFpf9x07jYSoJUUUUU=
 
-On Mon, Nov 30, 2026 at 12:11:08PM +0200, Jarkko Sakkinen wrote:
-> On Mon, Nov 30, 2026 at 09:01:34AM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
-> > > On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
-> > > > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
-> > > > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
-> > > > > > Verify the userland_open() control object, namespace sharing,
-> > > > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
-> > > > > > and userns_set_idmap() uAPI and security invariants across privileged,
-> > > > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
-> > > > > > 
-> > > > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > > > > 
-> > > > > 
-> > > > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
-> > > > > 
-> > > > > 	$ make
-> > > > > 	  make help                 Show this help
-> > > > > 	  make list                 List available defconfigs
-> > > > > 	  make download             Prime the download cache
-> > > > > 	  make sdk                  Build and cache SDK toolchains
-> > > > > 	  make configure            Force <BOARD> configuration
-> > > > > 	  make savedefconfig        Save minimal <BOARD> defconfig
-> > > > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
-> > > > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
-> > > > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
-> > > > > 	  make ssh                  Open an SSH session to <BOARD>
-> > > > > 	  make burn                 Write existing image to DEVICE (does not build)
-> > > > > 	  make clean                Remove build artifacts
-> > > > > 	  make clean-sdk            Remove cached SDK toolchains
-> > > > > 	  make lint                 Run linters
-> > > > > 
-> > > > > "userland" target builds a a hybrid ISO containing a bootc/composefs
-> > > > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
-> > > > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
-> > > > > environment because I needed something like that for testing lockdown
-> > > > > hibernate patches.
-> > > > > 
-> > > > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
-> > > > > BOARD=tpmdd_amd64" running the kselftest:
-> > > > > 
-> > > > > 	TAP version 13
-> > > > > 	1..1
-> > > > > 	kselftest: Running tests in userland
-> > > > > 	# timeout set to 45
-> > > > > 	# selftests: userland: test_smoke.sh
-> > > > > 	# TAP version 13
-> > > > > 	# 1..17
-> > > > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
-> > > > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
-> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
-> > > > > 	# ok 5 UserlandUapiTest.test_create_flags
-> > > > > 	# ok 6 UserlandUapiTest.test_get_nsfd
-> > > > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
-> > > > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
-> > > > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
-> > > > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
-> > > > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
-> > > > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
-> > > > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
-> > > > > 	# ok 13 UserlandUapiTest.test_share_nsfd
-> > > > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
-> > > > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
-> > > > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
-> > > > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
-> > > > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > > > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
-> > > > > 	ok 1 selftests: userland: test_smoke.sh
-> > > > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> > > > > 
-> > > > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
-> > > > > 
-> > > > > Generally I plan to make it model based stochastic test with seed
-> > > > > printed at start so that failures can be replayed.
-> > > > > 
-> > > > > I've used model based testing lately very successfully in my Landstrip
-> > > > > stateless parametric agent sandbox (compatible with Anthtropic's policy
-> > > > > format): https://github.com/landstrip/landstrip
-> > > > > 
-> > > > > It feels like right way to go so that the syscall interface can be
-> > > > > actually stressed.
-> > > > 
-> > > > It's also "crypto-ready" architecture. I.e. given that entities are
-> > > > inspired by confidential computing workloads, there's a clean staging
-> > > > phase, and that provides integration points for having cryptograhic
-> > > > measurement, if that is ever wanted. Obviously, that would be still
-> > > > non-trivial problem but architecture is doing best effort on helping
-> > > > to resolve it.
-> > > 
-> > > This could be useful actually in lockdown-hibernate. It could have
-> > > more zeroing host OS state mode as long as boostrap can decrypt
-> > > the container after powering up back from S4.
-> > > 
-> > > Unconsidered idea, and partly off-topic but had to write this down
-> > > as lockdown-hibernate is active review process.
-> > > 
-> > > I.e., possibly in addition to PCR 5 trampoline, it should have
-> > > "container mode".
-> > 
-> > In container-S4-wakeup the same trampoline would be used but I'm
-> > thinking could you only sign a critical portion of the RAM and
-> > forget rest and wake up rest of the state from a container.
-> > 
-> > Might be a bad idea but highlights how important it would be for a
-> > container abstraction to be relatively opaque object so that other
-> > things like authentication and power management have also room for
-> > consideration.
-> > 
-> > I think where the design is going wrong all the time is to consider this
-> > as Linux namespaces feature while container is actually more like "soft
-> > arch" and the feature that I've been doing can be imagined as "soft
-> > kexec".
+On 11/30/26 7:56 PM, Pu Lehui wrote:
 > 
-> I have now rudimentary model-based test. Initially it just generates a
-> test case per category but before I push this I'll make it generate a
-> bunch of test cases per category; each randomized per run.
 > 
-> I also pixel-perfected Cells-emulator quite a lot and it is much more
-> comparable than the one in this patch set. These obviously exercise
-> also kselftest/cells/userland stack. The test is now in fact in good
-> shape enough that it would be easy to to make it even cross patch
-> set compatible.
+> On 2026/11/30 17:00, Tiezhu Yang wrote:
+>> There is no function invoke_bpf_mod_ret(), remove it in the code comment
+>> to reflect the reality.
+>>
+>> Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+>> ---
+>> I guess this is a copy-paste issue from other architectures,
+>> because there was already no invoke_bpf_mod_ret() in the initial
+>> commit 49b5e77ae3e2 ("riscv, bpf: Add bpf trampoline support for RV64"):
+>>
+>> $ grep -rn "branches saved in invoke_bpf_mod_ret with" .
+>> ./arch/x86/net/bpf_jit_comp.c:4552:        /* Update the branches 
+>> saved in invoke_bpf_mod_ret with the
+>> ./arch/arm64/net/bpf_jit_comp.c:3524:    /* update the branches saved 
+>> in invoke_bpf_mod_ret with cbnz */
+>> ./arch/powerpc/net/bpf_jit_comp.c:1150:    /* Update branches saved in 
+>> invoke_bpf_mod_ret with address of do_fexit */
+>> ./arch/riscv/net/bpf_jit_comp64.c:1300:    /* update branches saved in 
+>> invoke_bpf_mod_ret with bnez */
+>>
+>>   arch/riscv/net/bpf_jit_comp64.c | 2 +-
+>>   1 file changed, 1 insertion(+), 1 deletion(-)
+>>
+>> diff --git a/arch/riscv/net/bpf_jit_comp64.c 
+>> b/arch/riscv/net/bpf_jit_comp64.c
+>> index a7a7d2f9da85..fb58524cd095 100644
+>> --- a/arch/riscv/net/bpf_jit_comp64.c
+>> +++ b/arch/riscv/net/bpf_jit_comp64.c
+>> @@ -1297,7 +1297,7 @@ static int __arch_prepare_bpf_trampoline(struct 
+>> bpf_tramp_image *im,
+>>           emit_sd(RV_REG_FP, -(retval_off - 8), regmap[BPF_REG_0], ctx);
+>>       }
+>> -    /* update branches saved in invoke_bpf_mod_ret with bnez */
 > 
-> Example output:
+> I think this is a bit vague. How about:
+> /* patch fmod_ret nops with bnez to skip orig_call */
 > 
-> 	TAP version 13
-> 	1..1
-> 	# timeout set to 120
-> 	# selftests: userland: test_smoke.sh
-> 	# TAP version 13
-> 	# 1..6
-> 	# # seed 0xdeac25bb4153280d (replay: USERLAND_SEED=0xdeac25bb4153280d)
-> 	# ok 1 reproduce 
-> 	# ok 2 lifecycle 
-> 	# ok 3 idmap 
-> 	# ok 4 mounts 
-> 	# ok 5 cells 
-> 	# # landlock: Landlock not enabled
-> 	# ok 6 landlock # SKIP
-> 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> 	# # Totals: pass:5 fail:0 xfail:0 xpass:0 skip:1 error:0
-> 	ok 1 selftests: userland: test_smoke.sh
-> 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+>> +    /* update branches with bnez */
+>>       for (i = 0; ctx->insns && i < fmod_ret->nr_nodes; i++) {
+>>           offset = ninsns_rvoff(ctx->ninsns - branches_off[i]);
+>>           insn = rv_bne(RV_REG_T1, RV_REG_ZERO, offset >> 1);
 
-Perhaps this should be named as userns_* something i.e. from
-userland_open to userns_something() (userns_container()?). It's userns
-subsystem "enough" feature so that I don't think it really even needs a
-subsystem. Subsystem partitioning has not been considered much yet.
+The reason I wrote
+/* update branches with bnez */
+is to keep it symmetric with the earlier comment
+/* update branch with beqz */
+in invoke_bpf_prog(), and also consistent with the LoongArch
+BPF JIT implementation (arch/loongarch/net/bpf_jit.c), which
+uses the exact same phrasing in both places.
 
-I just had a well-though solution for the long-running problem,
-and wanted to address that. MAINTAINERS exists in the patch set
-only because the current partitioning enforces to do so.
+Also, branches_off[] is populated right above this loop with
+the comment /* nop reserved for conditional jump */, so the
+context is quite close and clear here.
 
-I wanted to address that because I'm not seeking for "influential power"
-willingly or eagerly.
+I am fine with either way, let's see what Björn and Puranjay
+think, and I can send a v2 if the more descriptive comment is
+preferred.
 
-I look at different things in Linux, and namespaces is more alien world
-to me. Sometimes it helps to look at alien topics because it enforced me
-to play flipper with the sequencing to see what happens, what works and
-what does not.
+Thanks,
+Tiezhu
 
-Informal reasoning is a great thing, isn't it? :-)
-
-And I absolutely had to do all the wiring and Python-Cells because it
-would be ultimately stupid (or trolling) to put out something like this
-if you are not bullet proof on what you're saying about your work. Or
-alternatively, be wrong but from honest grounds.
-
-I extended tests to 16 per category (and will enable landlock):
-
-	TAP version 13
-	1..1
-	# timeout set to 120
-	# selftests: userland: test_smoke.sh
-	# TAP version 13
-	# 1..192
-	# # seed 0x7c037cb17bfb774a (replay: USERLAND_SEED=0x7c037cb17bfb774a)
-	# ok 1 reproduce.00 
-	# ok 2 reproduce.01 
-	# ok 3 reproduce.02 
-	# ok 4 reproduce.03 
-	# ok 5 reproduce.04 
-	# ok 6 reproduce.05 
-	# ok 7 reproduce.06 
-	# ok 8 reproduce.07 
-	# ok 9 reproduce.08 
-	# ok 10 reproduce.09 
-	# ok 11 reproduce.10 
-	# ok 12 reproduce.11 
-	# ok 13 reproduce.12 
-	# ok 14 reproduce.13 
-	# ok 15 reproduce.14 
-	# ok 16 reproduce.15 
-	# ok 17 reproduce.16 
-	# ok 18 reproduce.17 
-	# ok 19 reproduce.18 
-	# ok 20 reproduce.19 
-	# ok 21 reproduce.20 
-	# ok 22 reproduce.21 
-	# ok 23 reproduce.22 
-	# ok 24 reproduce.23 
-	# ok 25 reproduce.24 
-	# ok 26 reproduce.25 
-	# ok 27 reproduce.26 
-	# ok 28 reproduce.27 
-	# ok 29 reproduce.28 
-	# ok 30 reproduce.29 
-	# ok 31 reproduce.30 
-	# ok 32 reproduce.31 
-	# ok 33 lifecycle.00 
-	# ok 34 lifecycle.01 
-	# ok 35 lifecycle.02 
-	# ok 36 lifecycle.03 
-	# ok 37 lifecycle.04 
-	# ok 38 lifecycle.05 
-	# ok 39 lifecycle.06 
-	# ok 40 lifecycle.07 
-	# ok 41 lifecycle.08 
-	# ok 42 lifecycle.09 
-	# ok 43 lifecycle.10 
-	# ok 44 lifecycle.11 
-	# ok 45 lifecycle.12 
-	# ok 46 lifecycle.13 
-	# ok 47 lifecycle.14 
-	# ok 48 lifecycle.15 
-	# ok 49 lifecycle.16 
-	# ok 50 lifecycle.17 
-	# ok 51 lifecycle.18 
-	# ok 52 lifecycle.19 
-	# ok 53 lifecycle.20 
-	# ok 54 lifecycle.21 
-	# ok 55 lifecycle.22 
-	# ok 56 lifecycle.23 
-	# ok 57 lifecycle.24 
-	# ok 58 lifecycle.25 
-	# ok 59 lifecycle.26 
-	# ok 60 lifecycle.27 
-	# ok 61 lifecycle.28 
-	# ok 62 lifecycle.29 
-	# ok 63 lifecycle.30 
-	# ok 64 lifecycle.31 
-	# ok 65 idmap.00 
-	# ok 66 idmap.01 
-	# ok 67 idmap.02 
-	# ok 68 idmap.03 
-	# ok 69 idmap.04 
-	# ok 70 idmap.05 
-	# ok 71 idmap.06 
-	# ok 72 idmap.07 
-	# ok 73 idmap.08 
-	# ok 74 idmap.09 
-	# ok 75 idmap.10 
-	# ok 76 idmap.11 
-	# ok 77 idmap.12 
-	# ok 78 idmap.13 
-	# ok 79 idmap.14 
-	# ok 80 idmap.15 
-	# ok 81 idmap.16 
-	# ok 82 idmap.17 
-	# ok 83 idmap.18 
-	# ok 84 idmap.19 
-	# ok 85 idmap.20 
-	# ok 86 idmap.21 
-	# ok 87 idmap.22 
-	# ok 88 idmap.23 
-	# ok 89 idmap.24 
-	# ok 90 idmap.25 
-	# ok 91 idmap.26 
-	# ok 92 idmap.27 
-	# ok 93 idmap.28 
-	# ok 94 idmap.29 
-	# ok 95 idmap.30 
-	# ok 96 idmap.31 
-	# ok 97 mounts.00 
-	# ok 98 mounts.01 
-	# ok 99 mounts.02 
-	# ok 100 mounts.03 
-	# ok 101 mounts.04 
-	# ok 102 mounts.05 
-	# ok 103 mounts.06 
-	# ok 104 mounts.07 
-	# ok 105 mounts.08 
-	# ok 106 mounts.09 
-	# ok 107 mounts.10 
-	# ok 108 mounts.11 
-	# ok 109 mounts.12 
-	# ok 110 mounts.13 
-	# ok 111 mounts.14 
-	# ok 112 mounts.15 
-	# ok 113 mounts.16 
-	# ok 114 mounts.17 
-	# ok 115 mounts.18 
-	# ok 116 mounts.19 
-	# ok 117 mounts.20 
-	# ok 118 mounts.21 
-	# ok 119 mounts.22 
-	# ok 120 mounts.23 
-	# ok 121 mounts.24 
-	# ok 122 mounts.25 
-	# ok 123 mounts.26 
-	# ok 124 mounts.27 
-	# ok 125 mounts.28 
-	# ok 126 mounts.29 
-	# ok 127 mounts.30 
-	# ok 128 mounts.31 
-	# ok 129 cells.00 
-	# ok 130 cells.01 
-	# ok 131 cells.02 
-	# ok 132 cells.03 
-	# ok 133 cells.04 
-	# ok 134 cells.05 
-	# ok 135 cells.06 
-	# ok 136 cells.07 
-	# ok 137 cells.08 
-	# ok 138 cells.09 
-	# ok 139 cells.10 
-	# ok 140 cells.11 
-	# ok 141 cells.12 
-	# ok 142 cells.13 
-	# ok 143 cells.14 
-	# ok 144 cells.15 
-	# ok 145 cells.16 
-	# ok 146 cells.17 
-	# ok 147 cells.18 
-	# ok 148 cells.19 
-	# ok 149 cells.20 
-	# ok 150 cells.21 
-	# ok 151 cells.22 
-	# ok 152 cells.23 
-	# ok 153 cells.24 
-	# ok 154 cells.25 
-	# ok 155 cells.26 
-	# ok 156 cells.27 
-	# ok 157 cells.28 
-	# ok 158 cells.29 
-	# ok 159 cells.30 
-	# ok 160 cells.31 
-	# # landlock: Landlock not enabled
-	# ok 161 landlock.00 # SKIP
-	# ok 162 landlock.01 # SKIP
-	# ok 163 landlock.02 # SKIP
-	# ok 164 landlock.03 # SKIP
-	# ok 165 landlock.04 # SKIP
-	# ok 166 landlock.05 # SKIP
-	# ok 167 landlock.06 # SKIP
-	# ok 168 landlock.07 # SKIP
-	# ok 169 landlock.08 # SKIP
-	# ok 170 landlock.09 # SKIP
-	# ok 171 landlock.10 # SKIP
-	# ok 172 landlock.11 # SKIP
-	# ok 173 landlock.12 # SKIP
-	# ok 174 landlock.13 # SKIP
-	# ok 175 landlock.14 # SKIP
-	# ok 176 landlock.15 # SKIP
-	# ok 177 landlock.16 # SKIP
-	# ok 178 landlock.17 # SKIP
-	# ok 179 landlock.18 # SKIP
-	# ok 180 landlock.19 # SKIP
-	# ok 181 landlock.20 # SKIP
-	# ok 182 landlock.21 # SKIP
-	# ok 183 landlock.22 # SKIP
-	# ok 184 landlock.23 # SKIP
-	# ok 185 landlock.24 # SKIP
-	# ok 186 landlock.25 # SKIP
-	# ok 187 landlock.26 # SKIP
-	# ok 188 landlock.27 # SKIP
-	# ok 189 landlock.28 # SKIP
-	# ok 190 landlock.29 # SKIP
-	# ok 191 landlock.30 # SKIP
-	# ok 192 landlock.31 # SKIP
-	# # 32 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-	# # Totals: pass:160 fail:0 xfail:0 xpass:0 skip:32 error:0
-	ok 1 selftests: userland: test_smoke.sh
-	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-
-Not yet pushed. I think it could generate a test name just for the
-output based on the sequence.
-
-Just wanted to address maintainer part. Nope. Not that interested.
-
-Br, Jarkko
