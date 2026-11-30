@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796042272;
-	b=eRNCc930qE6c4QSGlL+huQxinBEJFQyS6wu4KkC/s8ecsDGAa0NPys7Nmu2H/eA3iCrr
-	 3PoggWzK6f6TvaWMimeLKfYzmCSB+n+OQ/TyOnDT1TFEF5/q0VAOOCbC27b9eN9d0iQ8a
-	 2QxDy6bRptvvFLyz0D6NryOxLlmEjcC2ARuzm7NyWc3OzCuT2lVjv5OOx1JFsv8teIhwT
-	 3H17seQ5mWx8UlNDEwstqgUf4f6IeihpItnTthswEZ7vRn09U7eFlUFPDTlAgyU2Abyok
-	 IJK5lkJu31dsmkXoFBN7rROBr7aJRzFIEb5J+ustgN2KSBHUv5S21D8C1KhSbkg/ZeQ==
+	t=1796042278;
+	b=3kWpm/vUEuGlJgaqLYLebmsk4a78ciQs1p/g6tDPxcLlELXv+xqj+MnBJhfjlfj1AyRd
+	 LoHsJn301e1hffRGo6ibS8i7aXhKPEqnW2eZhPHca1vMWdBwP1u7Zf3cmsOO4qLwsyzWp
+	 CBGzdRPkS5KxJfAl1fhLpw93p9crOQtTrCI7T2+YXVd0sRGFQsKwvPmFaa19FIVbi5OFb
+	 3RKsvf+UNBYZIiuD6laKAUynp18QxzcXG3wlvKRLhMeKnFBOy0jljPsKW2BCcOmlfIil2
+	 xahOTvzmhW5oO7Uwyi2x5lKQWkBwzd/9znv65Ja/13HeGtBA/Xxky82RHPhIeEeF3Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042278;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=IqUnybaBKLXaG+PAN/2isXsn5ciPicC+Ck/+NBew9+E=;
-	b=WtXigPJ/UErwu1nT/Atb9D9hbaYgI1jf8vjPLHdFugUazgGDLoiM0Slmou/+uwNtwMi6
-	 W9yLlgIFdJtYC2Oirpdgk5f7e/9bqxT1pOyEnIR5L0q3BZAL/eAkBr3e27JGto8doJpZI
-	 IjvbDe5jYkveM6HJbJQjpG+s9V4mq0se9MaY2VQxB558zC7Ihh67cfBBF/uIRAYtzZ+33
-	 obBnM8nDt1uKKXCbT1Q50WaRbtWDKTHEGr7p/rDf9xKcZpja+HITi+DDpKc9CMgr3Jrkb
-	 L05PUXiEdVQVzX+fm77Biu5iYwYJXx4M/Nib4wPsJjYVmOQcoMaRcVb0rBeVN+ak0Hg==
+	bh=NDz/XFLS7is7xTvXkt8FpdsgSqL0b4z/Pc+pKdjj6sA=;
+	b=ddLLfX/ML/ybgEYZK7zyWERpwPugScr5SXZhEd89uAXHFaRWhGsagH2GeWdGsX+x76vS
+	 fXJb7PkFjcrMWX5hsiyGyvFt9USs3FnTvpuWyy5IFAuOldBjyKhmBUaIBT+az6wB9L2kS
+	 B4+xqa1TUmbRlCYXK4wtH0FJMtutikKS01z77q9ogLTCqPPHtKK2z/vj7rTY7MGYEWaeH
+	 /kCkTRGQ/t44TgDT0tuNPBqrn+/7timcbvwGYIElHWUo3XMjdcVkg050KBkvBn9cTMEfw
+	 5/oWqhaTxu2WLHqw1A5/tj95npnxwNB1lrDbTemwnWfs7wTHpHSabzZHY93o0BLeyew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwVypcLh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2piCtSU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 790CA606A31C;
-	Mon, 30 Nov 2026 12:37:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D66FE606A31C;
+	Mon, 30 Nov 2026 12:37:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwVypcLh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67B0D1F00896;
-	Mon, 30 Nov 2026 12:37:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2piCtSU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76FA31F00897;
+	Mon, 30 Nov 2026 12:37:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796042272;
-	bh=IqUnybaBKLXaG+PAN/2isXsn5ciPicC+Ck/+NBew9+E=;
+	s=k20260515; t=1796042278;
+	bh=NDz/XFLS7is7xTvXkt8FpdsgSqL0b4z/Pc+pKdjj6sA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BwVypcLhyQr0D/otHe+OzCJTSlCHG/yjA7cXaxSIxQ2wgvjgXsMIA/uHXkJwFXGdj
-	 WOdj/42zQIZidvRUovSiQjdm66Ra83yq0KUo8GdbYx6jX1lb0IIrvVnbU5klOw89Ry
-	 rmL+5qpW0Uih4hS8vA6oQxF08ftyTDNdr2CUAl6G1ZX7WrQJCgZhBC7q+PAUaVH9fb
-	 paiq9FPgu63RWzjBWJZbAPnWAhM8dT/IuD7NQqg49nIVlYTq1QsYZCCkB7viikvWtJ
-	 9hEKL2MgsiZ59yK1nUgbapPYCj62uwEJc4SRs0HiqKavbX+srd5lM7pEHkheF9IYJE
-	 e0qRboFTX0cHg==
+	b=d2piCtSUUZPpJhYFnQb6XRuxjZApf1IgfAfBT1Uk51y9yLXOADNRi9WVS7GqHVRts
+	 Fr8jRn4QjclE5ymY11ymNEug8+gpZSZjujd4AzLs+g4dKQ0NfIjiUx7JnEalRWnpo+
+	 1EVJLEce/SLGLaqZecnS/1dvU1JHARDvMv+wbWDVyhD3ndJC0AvvPyRdBp+u6CV9Lj
+	 JeqsvlIZVLr7YejMvEKdpLf68OdFoBDWHwkZi9kmJ6mperDwtEFw71wwiAQcqIgxp0
+	 zDcsc8c89wrBzxQ7ckOX5kOAqgV+UX0DfVK1vucCbE5s1neWr1RNisFqF8bfvmW0uy
+	 JcEwwJFd9E5rQ==
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
 To: Magnus Karlsson <magnus.karlsson@intel.com>,
 	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
@@ -71,9 +71,9 @@ Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
 	intel-wired-lan@lists.osuosl.org,
 	=?UTF-8?q?Cl=C3=A9ment=20Lecigne?= <clecigne@google.com>
-Subject: [PATCH net v2 1/4] libeth: xsk: Count each XDP_TX buffer on its own
-Date: Mon, 30 Nov 2026 13:37:32 +0100
-Message-ID: <20261130123737.125432-2-bjorn@kernel.org>
+Subject: [PATCH net v2 2/4] xdp: Size zero-copy skbs from the data, not the frame size
+Date: Mon, 30 Nov 2026 13:37:33 +0100
+Message-ID: <20261130123737.125432-3-bjorn@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130123737.125432-1-bjorn@kernel.org>
 References: <20261130123737.125432-1-bjorn@kernel.org>
@@ -89,110 +89,125 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libeth takes the number of buffers of an XSk XDP_TX frame from its
-shared info, and reports that many completed buffers to the driver. It
-reads the shared info when it flushes the bulk, not when it queues the
-frame. The shared info of a zero-copy buffer lives in the UMEM, which
-userspace may write at any time, so a rewritten count makes libeth
-report a wrong number. Once the last patch of this series moves the
-shared info into the buffer pool, the next multi-buffer frame of the
-same poll can overwrite it before the flush.
+xdp_build_skb_from_zc() gives the skb head the frame size of the XSk
+buffer, and the skb shared info takes the end of it. A device may fill
+a single-buffer XSk frame to its end, so a long packet overwrites the
+shared info of the new skb with packet data. For example, with 4K
+chunks, MTU 3800, an xdp.frags program that returns XDP_PASS and a
+socket bound without XDP_USE_SG, a 3814 byte frame needs 256 + 3814 +
+320 = 4390 bytes and gets 4096. The last patch of this series lets
+multi-buffer pools and bpf_xdp_adjust_tail() reach the end of the
+frame as well.
 
-A wrong number breaks the in-flight count of XDP_TX buffers that idpf
-keeps on its XSk queues, and idpf may then complete XDP_TX buffers as
-XSk xmit frames.
+The copies of the head and of the fragments also round the length up
+to 16 bytes, and read and write past the end of the data.
 
-Make libeth count each buffer on its own SQE. Head and fragments each
-count one completed buffer, and the head counts the packet. Stats stay
-the same for frames sent in full.
+Size the head from the data, and copy the exact length. A head that
+does not fit into a page of the system page pool, such as one that
+fills a whole 4K chunk, gets a kmalloc'd head from
+__netdev_alloc_skb() instead.
 
-Found by an AI agent while reviewing this code. Not triggered at
-runtime.
+Reported by Clément Lecigne, and found again by an AI code review
+agent. Reproduced only with out-of-tree code: a test module, and the
+AF_XDP page-pool RFC on fbnic in QEMU.
 
-Fixes: b3ad8450b4dc ("libeth: xsk: add XSk XDP_TX sending helpers")
+Reported-by: Clément Lecigne <clecigne@google.com>
+Link: https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.com/
+Fixes: 560d958c6c68 ("xsk: add generic XSk &xdp_buff -> skb conversion")
 Signed-off-by: Björn Töpel <bjorn@kernel.org>
 ---
- include/net/libeth/tx.h  | 8 +++++---
- include/net/libeth/xdp.h | 9 ++++++++-
- include/net/libeth/xsk.h | 6 ++++--
- 3 files changed, 17 insertions(+), 6 deletions(-)
+ net/core/xdp.c | 40 ++++++++++++++++++++++++++++------------
+ 1 file changed, 28 insertions(+), 12 deletions(-)
 
-diff --git a/include/net/libeth/tx.h b/include/net/libeth/tx.h
-index c3db5c6f1641..a8cf03c8be71 100644
---- a/include/net/libeth/tx.h
-+++ b/include/net/libeth/tx.h
-@@ -22,7 +22,8 @@
-  * @LIBETH_SQE_XDP_XMIT: &xdp_frame, unmap and xdp_return_frame_bulk(), stats
-  * @LIBETH_SQE_XDP_XMIT_FRAG: &xdp_frame frag, only unmap DMA
-  * @LIBETH_SQE_XSK_TX: &libeth_xdp_buff on XSk queue, xsk_buff_free(), stats
-- * @LIBETH_SQE_XSK_TX_FRAG: &libeth_xdp_buff frag on XSk queue, xsk_buff_free()
-+ * @LIBETH_SQE_XSK_TX_FRAG: &libeth_xdp_buff frag on XSk queue, xsk_buff_free(),
-+ *			    stats
-  */
- enum libeth_sqe_type {
- 	LIBETH_SQE_EMPTY		= 0U,
-@@ -50,9 +51,10 @@ enum libeth_sqe_type {
-  * @xsk: XSk Rx frame from XDP_TX action
-  * @dma: DMA address to unmap
-  * @len: length of the mapped region to unmap
-- * @nr_frags: number of frags in the frame this buffer belongs to
-+ * @nr_frags: number of frags in the frame this buffer belongs to, not for XSk
-  * @packets: number of physical packets sent for this frame
-- * @bytes: number of physical bytes sent for this frame
-+ * @bytes: number of physical bytes sent for this frame, or for this buffer
-+ *	   on XSk
-  * @priv: driver-private scratchpad
-  */
- struct libeth_sqe {
-diff --git a/include/net/libeth/xdp.h b/include/net/libeth/xdp.h
-index 898723ab62e8..66a3c4ec9967 100644
---- a/include/net/libeth/xdp.h
-+++ b/include/net/libeth/xdp.h
-@@ -1794,12 +1794,19 @@ __libeth_xdp_complete_tx(struct libeth_sqe *sqe, struct libeth_cq_pp *cp,
- 	switch (type) {
- 	case LIBETH_SQE_XDP_TX:
- 	case LIBETH_SQE_XDP_XMIT:
--	case LIBETH_SQE_XSK_TX:
- 		cp->xdp_tx -= sqe->nr_frags;
+diff --git a/net/core/xdp.c b/net/core/xdp.c
+index 1d679e8fd649..33a6740b411f 100644
+--- a/net/core/xdp.c
++++ b/net/core/xdp.c
+@@ -709,7 +709,7 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
+ 		}
  
- 		cp->xss->packets++;
- 		cp->xss->bytes += sqe->bytes;
- 		break;
-+	case LIBETH_SQE_XSK_TX:
-+		cp->xss->packets++;
-+		fallthrough;
-+	case LIBETH_SQE_XSK_TX_FRAG:
-+		/* One buffer per SQE, see libeth_xsk_tx_fill_buf() */
-+		cp->xdp_tx--;
-+		cp->xss->bytes += sqe->bytes;
-+		break;
- 	default:
- 		break;
- 	}
-diff --git a/include/net/libeth/xsk.h b/include/net/libeth/xsk.h
-index 249b1c740788..2cd4252a3445 100644
---- a/include/net/libeth/xsk.h
-+++ b/include/net/libeth/xsk.h
-@@ -129,6 +129,10 @@ libeth_xsk_tx_fill_buf(struct libeth_xdp_tx_frame frm, u32 i,
+ 		memcpy(page_address(page) + offset, skb_frag_address(frag),
+-		       LARGEST_ALIGN(len));
++		       len);
+ 		__skb_fill_page_desc_noacc(sinfo, i, page, offset, len);
  
- 	sqe = &sq->sqes[i];
- 	sqe->xsk = xdp;
-+	/* Count each buffer on its own SQE. The shared info of the frame
-+	 * may change before the bulk is flushed.
-+	 */
-+	sqe->bytes = desc.len;
- 
- 	if (!(desc.flags & LIBETH_XDP_TX_FIRST)) {
- 		sqe->type = LIBETH_SQE_XSK_TX_FRAG;
-@@ -136,8 +140,6 @@ libeth_xsk_tx_fill_buf(struct libeth_xdp_tx_frame frm, u32 i,
- 	}
- 
- 	sqe->type = LIBETH_SQE_XSK_TX;
--	libeth_xdp_tx_fill_stats(sqe, &desc,
--				 xdp_get_shared_info_from_buff(&xdp->base));
- 
- 	return desc;
+ 		tsize += truesize;
+@@ -723,6 +723,27 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
+ 	return true;
  }
+ 
++static struct sk_buff *xdp_zc_alloc_head(struct page_pool *pp,
++					 struct net_device *dev, u32 size)
++{
++	u32 truesize = SKB_HEAD_ALIGN(size);
++	struct sk_buff *skb;
++	void *data;
++
++	if (truesize > PAGE_SIZE)
++		return __netdev_alloc_skb(dev, size, GFP_ATOMIC | __GFP_NOWARN);
++
++	data = page_pool_dev_alloc_va(pp, &truesize);
++	if (unlikely(!data))
++		return NULL;
++
++	skb = napi_build_skb(data, truesize);
++	if (unlikely(!skb))
++		page_pool_free_va(pp, data, true);
++
++	return skb;
++}
++
+ /**
+  * xdp_build_skb_from_zc - create an skb from XSk &xdp_buff
+  * @xdp: source XSk buff
+@@ -730,7 +751,8 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
+  * Similar to xdp_build_skb_from_buff(), but for XSk frames. Allocate an skb
+  * head, new buffer for the head, copy the data and initialize the skb fields.
+  * If there are frags, allocate new buffers for them and copy.
+- * Buffers are allocated from the system percpu pools to try recycling them.
++ * Buffers are allocated from the system percpu pools to try recycling them,
++ * except a head that does not fit into a page.
+  * If new skb was built successfully, @xdp is returned to XSk pool's freelist.
+  * On error, it remains untouched and the caller must take care of this.
+  *
+@@ -738,33 +760,27 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
+  */
+ struct sk_buff *xdp_build_skb_from_zc(struct xdp_buff *xdp)
+ {
++	u32 size = xdp->data_end - xdp->data_hard_start;
+ 	const struct xdp_rxq_info *rxq = xdp->rxq;
+ 	u32 len = xdp->data_end - xdp->data_meta;
+-	u32 truesize = xdp->frame_sz;
+ 	struct sk_buff *skb = NULL;
+ 	struct page_pool *pp;
+ 	int metalen;
+-	void *data;
+ 
+ 	if (!IS_ENABLED(CONFIG_PAGE_POOL))
+ 		return NULL;
+ 
+ 	local_lock_nested_bh(&system_page_pool.bh_lock);
+ 	pp = this_cpu_read(system_page_pool.pool);
+-	data = page_pool_dev_alloc_va(pp, &truesize);
+-	if (unlikely(!data))
+-		goto out;
+ 
+-	skb = napi_build_skb(data, truesize);
+-	if (unlikely(!skb)) {
+-		page_pool_free_va(pp, data, true);
++	skb = xdp_zc_alloc_head(pp, rxq->dev, size);
++	if (unlikely(!skb))
+ 		goto out;
+-	}
+ 
+ 	skb_mark_for_recycle(skb);
+ 	skb_reserve(skb, xdp->data_meta - xdp->data_hard_start);
+ 
+-	memcpy(__skb_put(skb, len), xdp->data_meta, LARGEST_ALIGN(len));
++	memcpy(__skb_put(skb, len), xdp->data_meta, len);
+ 
+ 	metalen = xdp->data - xdp->data_meta;
+ 	if (metalen > 0) {
 -- 
 2.56.1
 
