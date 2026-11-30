@@ -1,88 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796069868;
-	b=ouSzelqGA8wWUNPHJevJ9gjIuQSWtknDVA9ZZye+jnZuUVgKfLEtdZqhBhgV/tt9wX90
-	 8wlK94OxvujXdp+sR6xFluD+9r4Uh5WIZryQhgQApS82ibXfXBMInpja0E9xqGUigPTms
-	 XQqb9OBL7ZymO1r+uIBWx14KWwmGp8kzBD57cSOC3ifpgdXhGVSQfrKYjfXFLLsgbOS6u
-	 TjXGmFVW1Ktqd3oSU8lqHU/Bf6jXgXXO7InWGR1g/Hh0ZRlWAhRBSRBnvMSgRhC6vYgbb
-	 Cz7qI3lHB/B6sAlvgydUgBkyZfUd6XWIIbfHVfmwp3Ee3yNIRv/vasKstFlILN9lU4Q==
+	t=1796070984;
+	b=UzyugsRA76fFW2ELMbim8QA4VpQ1ILQOfhjezwaMAbQLfcT5xNZc6ZwEXenMeDdheo2q
+	 1m8JbPJOYuvrXJsEHYVXinJjHLRalz3Lx5D+SXdLdFqLmqTyLt9n3AnH2cFveh+a6R4YY
+	 vDSihJcenHXAzjofsA2mepF972xcQm67NjKqRO7mPUKfD5uS3Wkrk7LXxXtO+g2tKWhWA
+	 bSDbisZQp31THXFJhDKF00HCZVlgna398u8nOM9tkdQXYr97L0CXr5a398GETqcdm9fx2
+	 FvQBHmdUadnG/r9a+HN2gLCrvfEygJzwl0junHCw+KmcGm6rwRorlnV97KcHq33HNZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069868;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oYIzlhbKG1vDNnVnObVA8NNvgz/s38KqJ+tsMtXJPWI=;
-	b=kLUQxpPrEId+VYj6QJDeCK4koGi/jDpypU9C5/Ic9z1LVNmFI5Qi5Jw+snzKZSTLP2UW
-	 ru9/O+Ua7GLwlHPnmdQ0E43KwEcWEAJFy4sxM7TLpEwS56S5AfxuohhXgkBOv4Z6rI2KR
-	 KV2uDyV1lcD824dD1jvzDnokV5NRVNiJPXBc4u2m/igQfwlzV1h9jHSmYjPAnr5U3oDSg
-	 E+xi2uRx+XH1j2CkvWHn0mjR6C/lgLaR4oGQErtQC3kAMniBTfrtYLkTJHeIZ3CnbBh2r
-	 qERwP9DQx/3rntirXwcGIDAaGutdM5Zcfmtvkd0G/0feYge7xMHaI49+YAOGnbXuWgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070984;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=iUjI8g1SjgBEXz1gPSkDls0po6ght+dpV+9clfWgavY=;
+	b=dw5HyfVLOoQb7CR6LdMhecLmOkEiwQYH7XXupBQnGVHs0roVbYdGrAKWxMQzPz662w1/
+	 f3o4rf6HUV7qqK7p/URSn8k2g70Um4e4pwFTxrXDU+CSPb9g6l0XF3BfuPFJD1kyHQO6c
+	 FqZPm/3gXKKLYOPSLQBoYVxcBz61UprOmsBTT/tHl7Q4KV5uQ8QgndW2CaQlcxhdYRxCT
+	 GvvSCFnCTDJduVNVGuHTPX1qEhrw/sCFFIvm6lLMLqe5srcfwBVJ7OQ38q4bzcGntb0W8
+	 XG87WfK3aw8KPYUML2JLhC3HMjvkKfJMVIZsBEl/UcoRy+VeIbLh8Z1HzEvvOdItG9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=WAaWkurN;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h98rWuE5;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E04606A329
-	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:17:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82E04606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16854606A32D;
+	Mon, 30 Nov 2026 20:36:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16854606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=WAaWkurN
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1176081f8f.0
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 12:17:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h98rWuE5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1796069867; x=1796674667; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oYIzlhbKG1vDNnVnObVA8NNvgz/s38KqJ+tsMtXJPWI=;
-        b=WAaWkurNiIF7Wkkb0Nx+gnnoxIPCtsolIoYryIEOyoFXsEoWGj+j57Ly1HIwmeMKLg
-         ZkmrT53VuVTfTud8ol7xM648Y6wBYhAxsB8G6gpIlijvx4TquxGEGgmzRyBR4ABomwKf
-         XMkDX0leZMhgE/hc2s7gY6CI/2DDKA1YNIZzaZwpoz9WSgBp/Plwmwd7duLGZha6o5h5
-         ejg03mAJ/iVQ1LTnoCLzqqXF5r+52C/FOolafoezKTsD10C3VN/4uiBUha+HZ9kIXEYE
-         PL02/Wmjlmgomcpdh80YAs/e+1NE6wsm9NhP+pZEh8DPLF/bJqJ28S0ZPmet2USBZELB
-         5U9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796069867; x=1796674667;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oYIzlhbKG1vDNnVnObVA8NNvgz/s38KqJ+tsMtXJPWI=;
-        b=zr96REvgey4DX2seB9qLPC/N7LnuoDHBDfsLAC0xSbkZtW1ckM93Ot5IJI3HaeuWbe
-         MWlCHLQM+ZWINI6xR29/jxiyCaU9sPVQmhM9Xy6EWDJp5uLTF6NrEXmp1nzBzOrtwlsN
-         9p+dAfGPcE8lFgBdg7sbu+6vpiXJkOaxMNrUjQhavOqGiMZPDafutgDnRPAEiAZAoTii
-         NHAQAYNSu9q1xtK/vR1D4BDnT61xq7SMnIlhpEn4BvoitLU/kFtc/w/b+gi++vNNT3a7
-         5bv/OGBhm8pthZzvVE9nDI2XrzSKoPx0nbopKdbrvkMzjp082/LnfUY8YhzPF7fc1D+4
-         YRKQ==
-X-Forwarded-Encrypted: i=1; AL+hErHfhJ1YLufvaI+wI7CxxhG55Z06ko5xl2NNc/Imkxt39A4K1mV1ysFBvdCKmkiqJJOBwxs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8hePf0UfFi1vkGBZCxWCZolKkAovZTyGOSuzWAojUVvPs7ykCF
-	zhF13w5hvYg58lL8xK1oVhmbVnPlrWoX6jSgVFcWSjA2a2TbuytIWeIZvKBX+mhPgLcR5tSSk/H
-	BoWxLrVu3XA==
-X-Gm-Gg: AZFdTZfRqQWrUkHTVf7aJqOSA52ArMZpELdEvD3IA8sGEnuDnj7QcVLRPzqti+oFzkd
-	mrIRKliSWK3LivKPdIJzR8+ObsXvOnHdUNNnX4pNNIe7KxK/yS1R23RjmIGmOCPBACEUOYNQPbM
-	wD4Z5KM4mPOVhUjSymLUjOQRmj+DHjoEn5uoMs/0cmP+nV2TYzaWORnp2H1Ellq/mCzbRSKbXHQ
-	SV1AgAoQAOJYiQM8K4tsp+ycqGk5knka7ROd9R21CARKT8XHp/Ds6MuO/DCeVQb2AUwAQlAUEbh
-	ilJiTDA51fcHwAbgAOj0NcMUaEQKgCsPtWyK6WimnirepNgg7i2EMoO8ggsYfjKLu8j2G/AiYYa
-	Tj1Xqs7d6WXcnsWN05CP+RHSp2daGg2mlAkNjUI9aa1rnFotkb6+HmPP7mMNywmT5EriUEPcE3/
-	2o/SAGcsub6mNLFk6SPRIb3mobE2XZGsR9PpslueK7NPY/58WLPTk+qYbqTBdvagzM0RKXbMCNJ
-	wDNt8aYwyFHUlr/HqdWYnx+YUOQ/S47Us4jKn49Wi9yLF3Qwp6i2ORhHebrNxQLiA6xDr+OdMnq
-	FEmTKbJGiLDMSPBYgdJjLCPwQK17Vgh5tiPMGY25MBLeGOwMKbCmuBx+xvw=
-X-Received: by 2002:a05:6000:2b94:b0:4a8:714:7ad4 with SMTP id ffacd0b85a97d-4abb59e28a5mr42889009f8f.32.1796069866325;
-        Mon, 30 Nov 2026 12:17:46 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a68048esm69872817f8f.29.2026.11.30.12.17.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 12:17:45 -0800 (PST)
-Message-ID: <b6a545aa-0327-459b-9400-1d6fae012ff1@blackwall.org>
-Date: Mon, 30 Nov 2026 22:17:44 +0200
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796070983; x=1827606983;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=iUjI8g1SjgBEXz1gPSkDls0po6ght+dpV+9clfWgavY=;
+  b=h98rWuE52N8+uTCQg5PUgsGnp0kZq0oWcAr6ec7rt8DIL2pskVyI9U58
+   p9PiZOIonBFk/rLE8EWo/HAe4yxOunYeDjAzEcwKBZO6F59oRNd73RHWb
+   5cPaN60KGuG3YGy0uvuYkVd3/d4p2+T8YWwvul9fehmX+5t4XnHk1WEHp
+   WD2Kc2aFsaWhKNws1BFaSkMLrA42hPakOYPPh8COuBOmWbPCqg8Ri2fV5
+   pJU6r8YPT9tAqcvyn5E1geq8Fpmxo2Jif/sDMtKQ3me0PFVxDT6frkV7H
+   M5CrBAyh4FXKnfOemFPanfsaQCGKsLLb023v5VVx1k/ONO7Aw/40pBsUw
+   Q==;
+X-CSE-ConnectionGUID: Q2/PSmClTBuHRVrorZgpew==
+X-CSE-MsgGUID: ROEojaNtQAGMMnGcaCohNA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4858896"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4858896"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 12:36:23 -0800
+X-CSE-ConnectionGUID: ilwlhheeSo+N+Af3tT+WjA==
+X-CSE-MsgGUID: j9zjtHF2Q6WhfrerGX7+XA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13344863"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa006.fm.intel.com with ESMTP; 30 Nov 2026 12:36:19 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xY86i-000000001Ry-41nD;
+	Mon, 30 Nov 2026 20:36:16 +0000
+Date: Mon, 30 Nov 2026 21:35:46 +0100
+From: kernel test robot <lkp@intel.com>
+To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, davem@davemloft.net, kuba@kernel.org,
+	edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Willem de Bruijn <willemb@google.com>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Jakub Sitnicki <jakub@cloudflare.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>, bpf@vger.kernel.org
+Subject: Re: [PATCH net-next v4 04/16] tcp: move protocol agnostic TCP
+ functions out of tcp_ipv4.c
+Message-ID: <20261130212921.KnXCWQHj-lkp@intel.com>
+References: <20261127171824.27362-5-fmancera@suse.de>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -92,83 +90,194 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] netfilter: nf_queue: do not queue BPF syncookie
- request sockets
-Content-Language: en-US, bg
-To: Pablo Neira Ayuso <pablo@netfilter.org>, Weiming Shi <bestswngs@gmail.com>
-Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- netdev@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- Xiang Mei <xmei5@asu.edu>, co+685321905e91e206@bugs.sh
-References: <20261129161228.4185092-2-bestswngs@gmail.com>
- <aw1ieNBG88kMLaob@chamomile>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <aw1ieNBG88kMLaob@chamomile>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127171824.27362-5-fmancera@suse.de>
 
-On 30/11/2026 13:48, Pablo Neira Ayuso wrote:
-> On Sun, Nov 29, 2026 at 08:12:29AM -0800, Weiming Shi wrote:
->> bpf_sk_assign_tcp_reqsk() allocates a request socket with
->> inet_reqsk_alloc(ops, sk, false), stores the listener in
->> req->rsk_listener without taking a reference, and attaches it to the
->> skb with skb->destructor = sock_pfree.  Because neither the request
->> socket (rsk_refcnt == 0) nor req->rsk_listener is refcounted, the
->> listener pointer is only valid within the ingress RCU read-side
->> critical section.
->>
->> __nf_queue() lets the skb outlive that critical section while waiting
->> for a userspace verdict.  Its prefetched-socket check only handles
->> !sk_is_refcounted(sk), which is false for TCP_NEW_SYN_RECV because
->> sk_fullsock() is false for request sockets, and
->> nf_queue_entry_get_refs() only pins state->sk (NULL at prerouting).
->> If the listener is closed and its RCU grace period elapses while the
->> packet is queued, reinjection returns the freed req->rsk_listener from
->> skb_steal_sock() into inet_steal_sock() and tcp_v[46]_rcv():
->>
->>    BUG: KASAN: slab-use-after-free in tcp_v4_rcv (include/net/sock.h:2295
->>     include/net/inet_hashtables.h:458 include/net/inet_hashtables.h:496
->>     net/ipv4/tcp_ipv4.c:2121)
->>    Read of size 1 at addr ffff888025542812 by task exploit/194
->>    Call Trace:
->>     tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2121)
->>     ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207)
->>     ip_local_deliver_finish (net/ipv4/ip_input.c:241)
->>     ip_local_deliver (net/ipv4/ip_input.c:262)
->>     ip_rcv_finish (net/ipv4/ip_input.c:492)
->>     nfqnl_reinject (net/netfilter/nfnetlink_queue.c:544)
->>     nfqnl_recv_verdict (net/netfilter/nfnetlink_queue.c:1905)
->>     ...
->>     __x64_sys_sendto (net/socket.c:2286)
->>
->> Reject prefetched unrefcounted TCP_NEW_SYN_RECV request sockets in
->> __nf_queue() with -ENOTCONN before the !sk_is_refcounted() check so
->> nf_queue() drops the skb.  Calling skb_orphan() instead would discard
->> the validated request socket and cause tcp_v[46]_rcv() to fail
->> cookie_tcp_check() and send a spurious RST on reinjection.  Matching
->> on !refcount_read(&sk->sk_refcnt) instead of inet_reqsk(sk)->syncookie
->> also avoids a data race against reqsk_timer_handler() updating
->> num_timeout in the same bitfield byte on hashed request sockets.
-> 
-> Cc: Nikolay.
-> 
-> I have seen working on this. I am not sure if this will require more
-> checks in more spots (and more follow up incremental patches), which
-> would be better to avoid.
-> 
+Hi Fernando,
 
-Indeed, this has been a part of larger set of fixes that were deferred
-recently since a different proposal has been discussed in the past[2]:
-https://lore.kernel.org/bpf/20261123084138.723275-1-razor@blackwall.org/
-https://lore.kernel.org/bpf/3c96d878-0326-43c2-9869-e941cae675f4@linux.dev/
+kernel test robot noticed the following build warnings:
 
-[2] and before that has been discussed:
-https://lore.kernel.org/netdev/20260403015851.148209-1-jiayuan.chen@linux.dev/
-https://lore.kernel.org/netdev/20260608125846.157004-1-jiayuan.chen@linux.dev/
+[auto build test WARNING on net-next/main]
 
-Cheers,
-  Nik
+url:    https://github.com/intel-lab-lkp/linux/commits/Fernando-Fernandez-Mancera/ipv4-introduce-CONFIG_IPV4-to-decouple-the-IPv4-stack/20261127-181746
+base:   net-next/main
+patch link:    https://lore.kernel.org/r/20261127171824.27362-5-fmancera%40suse.de
+patch subject: [PATCH net-next v4 04/16] tcp: move protocol agnostic TCP functions out of tcp_ipv4.c
+config: i386-randconfig-2302-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130212921.KnXCWQHj-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+sparse: v0.6.5-rc1-21-g84ec0658
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130212921.KnXCWQHj-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130212921.KnXCWQHj-lkp@intel.com/
+
+sparse warnings: (new ones prefixed by >>)
+>> net/ipv4/tcp.c:6466:41: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const *data @@     got struct tcp_congestion_ops const [noderef] __rcu *tcp_congestion_control @@
+   net/ipv4/tcp.c:6466:41: sparse:     expected void const *data
+   net/ipv4/tcp.c:6466:41: sparse:     got struct tcp_congestion_ops const [noderef] __rcu *tcp_congestion_control
+>> net/ipv4/tcp.c:6592:45: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void const *data @@     got struct tcp_congestion_ops const [noderef] __rcu *extern [addressable] [toplevel] tcp_congestion_control @@
+   net/ipv4/tcp.c:6592:45: sparse:     expected void const *data
+   net/ipv4/tcp.c:6592:45: sparse:     got struct tcp_congestion_ops const [noderef] __rcu *extern [addressable] [toplevel] tcp_congestion_control
+>> net/ipv4/tcp.c:6596:50: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct tcp_congestion_ops const [noderef] __rcu *tcp_congestion_control @@     got struct tcp_congestion_ops * @@
+   net/ipv4/tcp.c:6596:50: sparse:     expected struct tcp_congestion_ops const [noderef] __rcu *tcp_congestion_control
+   net/ipv4/tcp.c:6596:50: sparse:     got struct tcp_congestion_ops *
+>> net/ipv4/tcp.c:6467:41: sparse: sparse: dereference of noderef expression
+>> net/ipv4/tcp.c:6467:41: sparse: sparse: dereference of noderef expression
+   net/ipv4/tcp.c:6593:45: sparse: sparse: dereference of noderef expression
+   net/ipv4/tcp.c:6593:45: sparse: sparse: dereference of noderef expression
+
+vim +6466 net/ipv4/tcp.c
+
+  6462	
+  6463	static void __net_exit tcp_sk_exit(struct net *net)
+  6464	{
+  6465		if (net->ipv4.tcp_congestion_control)
+> 6466			bpf_module_put(net->ipv4.tcp_congestion_control,
+> 6467				       net->ipv4.tcp_congestion_control->owner);
+  6468	}
+  6469	
+  6470	static void __net_init tcp_set_hashinfo(struct net *net)
+  6471	{
+  6472		struct inet_hashinfo *hinfo;
+  6473		unsigned int ehash_entries;
+  6474		struct net *old_net;
+  6475	
+  6476		if (net_eq(net, &init_net))
+  6477			goto fallback;
+  6478	
+  6479		old_net = current->nsproxy->net_ns;
+  6480		ehash_entries = READ_ONCE(old_net->ipv4.sysctl_tcp_child_ehash_entries);
+  6481		if (!ehash_entries)
+  6482			goto fallback;
+  6483	
+  6484		ehash_entries = roundup_pow_of_two(ehash_entries);
+  6485		hinfo = inet_pernet_hashinfo_alloc(&tcp_hashinfo, ehash_entries);
+  6486		if (!hinfo) {
+  6487			pr_warn("Failed to allocate TCP ehash (entries: %u) "
+  6488				"for a netns, fallback to the global one\n",
+  6489				ehash_entries);
+  6490	fallback:
+  6491			hinfo = &tcp_hashinfo;
+  6492			ehash_entries = tcp_hashinfo.ehash_mask + 1;
+  6493		}
+  6494	
+  6495		net->ipv4.tcp_death_row.hashinfo = hinfo;
+  6496		net->ipv4.tcp_death_row.sysctl_max_tw_buckets = ehash_entries / 2;
+  6497		net->ipv4.sysctl_max_syn_backlog = max(128U, ehash_entries / 128);
+  6498	}
+  6499	
+  6500	static int __net_init tcp_sk_init(struct net *net)
+  6501	{
+  6502		net->ipv4.sysctl_tcp_ecn = TCP_ECN_IN_ECN_OUT_NOECN;
+  6503		net->ipv4.sysctl_tcp_ecn_option = TCP_ACCECN_OPTION_FULL;
+  6504		net->ipv4.sysctl_tcp_ecn_option_beacon = TCP_ACCECN_OPTION_BEACON;
+  6505		net->ipv4.sysctl_tcp_ecn_fallback = 1;
+  6506	
+  6507		net->ipv4.sysctl_tcp_base_mss = TCP_BASE_MSS;
+  6508		net->ipv4.sysctl_tcp_min_snd_mss = TCP_MIN_SND_MSS;
+  6509		net->ipv4.sysctl_tcp_probe_threshold = TCP_PROBE_THRESHOLD;
+  6510		net->ipv4.sysctl_tcp_probe_interval = TCP_PROBE_INTERVAL;
+  6511		net->ipv4.sysctl_tcp_mtu_probe_floor = TCP_MIN_SND_MSS;
+  6512	
+  6513		net->ipv4.sysctl_tcp_keepalive_time = TCP_KEEPALIVE_TIME;
+  6514		net->ipv4.sysctl_tcp_keepalive_probes = TCP_KEEPALIVE_PROBES;
+  6515		net->ipv4.sysctl_tcp_keepalive_intvl = TCP_KEEPALIVE_INTVL;
+  6516	
+  6517		net->ipv4.sysctl_tcp_syn_retries = TCP_SYN_RETRIES;
+  6518		net->ipv4.sysctl_tcp_synack_retries = TCP_SYNACK_RETRIES;
+  6519		net->ipv4.sysctl_tcp_syncookies = 1;
+  6520		net->ipv4.sysctl_tcp_reordering = TCP_FASTRETRANS_THRESH;
+  6521		net->ipv4.sysctl_tcp_retries1 = TCP_RETR1;
+  6522		net->ipv4.sysctl_tcp_retries2 = TCP_RETR2;
+  6523		net->ipv4.sysctl_tcp_orphan_retries = 0;
+  6524		net->ipv4.sysctl_tcp_fin_timeout = TCP_FIN_TIMEOUT;
+  6525		net->ipv4.sysctl_tcp_notsent_lowat = UINT_MAX;
+  6526		net->ipv4.sysctl_tcp_tw_reuse = 2;
+  6527		net->ipv4.sysctl_tcp_tw_reuse_delay = 1 * MSEC_PER_SEC;
+  6528		net->ipv4.sysctl_tcp_no_ssthresh_metrics_save = 1;
+  6529	
+  6530		refcount_set(&net->ipv4.tcp_death_row.tw_refcount, 1);
+  6531		tcp_set_hashinfo(net);
+  6532	
+  6533		net->ipv4.sysctl_tcp_sack = 1;
+  6534		net->ipv4.sysctl_tcp_window_scaling = 1;
+  6535		net->ipv4.sysctl_tcp_timestamps = 1;
+  6536		net->ipv4.sysctl_tcp_early_retrans = 3;
+  6537		net->ipv4.sysctl_tcp_recovery = TCP_RACK_LOSS_DETECTION;
+  6538		net->ipv4.sysctl_tcp_slow_start_after_idle = 1; /* By default, RFC2861 behavior.  */
+  6539		net->ipv4.sysctl_tcp_retrans_collapse = 1;
+  6540		net->ipv4.sysctl_tcp_max_reordering = 300;
+  6541		net->ipv4.sysctl_tcp_dsack = 1;
+  6542		net->ipv4.sysctl_tcp_app_win = 31;
+  6543		net->ipv4.sysctl_tcp_adv_win_scale = 1;
+  6544		net->ipv4.sysctl_tcp_frto = 2;
+  6545		net->ipv4.sysctl_tcp_moderate_rcvbuf = 1;
+  6546		net->ipv4.sysctl_tcp_rcvbuf_low_rtt = USEC_PER_MSEC;
+  6547		/* This limits the percentage of the congestion window which we
+  6548		 * will allow a single TSO frame to consume.  Building TSO frames
+  6549		 * which are too large can cause TCP streams to be bursty.
+  6550		 */
+  6551		net->ipv4.sysctl_tcp_tso_win_divisor = 3;
+  6552		/* Default TSQ limit of 4 MB */
+  6553		net->ipv4.sysctl_tcp_limit_output_bytes = 4 << 20;
+  6554	
+  6555		/* rfc5961 challenge ack rate limiting, per net-ns, disabled by default. */
+  6556		net->ipv4.sysctl_tcp_challenge_ack_limit = INT_MAX;
+  6557	
+  6558		net->ipv4.sysctl_tcp_min_tso_segs = 2;
+  6559		net->ipv4.sysctl_tcp_tso_rtt_log = 9;  /* 2^9 = 512 usec */
+  6560		net->ipv4.sysctl_tcp_min_rtt_wlen = 300;
+  6561		net->ipv4.sysctl_tcp_autocorking = 1;
+  6562		net->ipv4.sysctl_tcp_invalid_ratelimit = HZ / 2;
+  6563		net->ipv4.sysctl_tcp_pacing_ss_ratio = 200;
+  6564		net->ipv4.sysctl_tcp_pacing_ca_ratio = 120;
+  6565		if (net != &init_net) {
+  6566			memcpy(net->ipv4.sysctl_tcp_rmem,
+  6567			       init_net.ipv4.sysctl_tcp_rmem,
+  6568			       sizeof(init_net.ipv4.sysctl_tcp_rmem));
+  6569			memcpy(net->ipv4.sysctl_tcp_wmem,
+  6570			       init_net.ipv4.sysctl_tcp_wmem,
+  6571			       sizeof(init_net.ipv4.sysctl_tcp_wmem));
+  6572		}
+  6573		net->ipv4.sysctl_tcp_comp_sack_delay_ns = NSEC_PER_MSEC;
+  6574		net->ipv4.sysctl_tcp_comp_sack_slack_ns = 10 * NSEC_PER_USEC;
+  6575		net->ipv4.sysctl_tcp_comp_sack_nr = 44;
+  6576		net->ipv4.sysctl_tcp_comp_sack_rtt_percent = 33;
+  6577		net->ipv4.sysctl_tcp_backlog_ack_defer = 1;
+  6578		net->ipv4.sysctl_tcp_fastopen = TFO_CLIENT_ENABLE;
+  6579		net->ipv4.sysctl_tcp_fastopen_blackhole_timeout = 0;
+  6580		atomic_set(&net->ipv4.tfo_active_disable_times, 0);
+  6581	
+  6582		/* Set default values for PLB */
+  6583		net->ipv4.sysctl_tcp_plb_enabled = 0; /* Disabled by default */
+  6584		net->ipv4.sysctl_tcp_plb_idle_rehash_rounds = 3;
+  6585		net->ipv4.sysctl_tcp_plb_rehash_rounds = 12;
+  6586		net->ipv4.sysctl_tcp_plb_suspend_rto_sec = 60;
+  6587		/* Default congestion threshold for PLB to mark a round is 50% */
+  6588		net->ipv4.sysctl_tcp_plb_cong_thresh = (1 << TCP_PLB_SCALE) / 2;
+  6589	
+  6590		/* Reno is always built in */
+  6591		if (!net_eq(net, &init_net) &&
+> 6592		    bpf_try_module_get(init_net.ipv4.tcp_congestion_control,
+  6593				       init_net.ipv4.tcp_congestion_control->owner))
+  6594			net->ipv4.tcp_congestion_control = init_net.ipv4.tcp_congestion_control;
+  6595		else
+> 6596			net->ipv4.tcp_congestion_control = &tcp_reno;
+  6597	
+  6598		net->ipv4.sysctl_tcp_syn_linear_timeouts = 4;
+  6599		net->ipv4.sysctl_tcp_shrink_window = 0;
+  6600	
+  6601		net->ipv4.sysctl_tcp_pingpong_thresh = 1;
+  6602		net->ipv4.sysctl_tcp_rto_min_us = jiffies_to_usecs(TCP_RTO_MIN);
+  6603		net->ipv4.sysctl_tcp_rto_max_ms = TCP_RTO_MAX_SEC * MSEC_PER_SEC;
+  6604	
+  6605		return 0;
+  6606	}
+  6607	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
