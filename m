@@ -1,68 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031618;
-	b=vr+/ie8QblrNUZsj9EudtEEtWlyQaHlqX62EUsXZ4WLV/xsnonPjuD/NYAFklgUYSzPs
-	 TZqSbrR7GD3I8Qec30q50kbeyqnOypw+t9MqJD/7gwmz9oa2c8CJjMzctHLhDcJ4jDvOv
-	 ArRGkA7oBlJLG3lYY9PIxtzL1clnFXe69YYwuvd+6XPaw1garq2lqbHP182g0U6JlymzW
-	 5NMs4qGkqvVHMsJMOLL7aD0vDSXjcTElf+tlYRIpSiVEBmRha9U7Zqy7v/lAcnKbKT9jY
-	 0WuWrY/8UnWVbQO53vwOnc89sHjFTHeXYVWT6PqucBCVjkyIkKy7XvuknfTjXFmhCAw==
+	t=1796032263;
+	b=Bikg/IvuJOXwRTAufX24XshMRs6Gxk/yvq3jdlkfgzFzXseRJDQeI6nNFKX0Hb9TRf23
+	 rzTFKlfAC668VozCV/edLt15NqA2O1WP/LOe2nhpktiCtkkkAzeRWHvhFfL8qwY5MGgNQ
+	 d+EiYQeD/BCO1eIYiXzp+Vj3RkzYeDm4PidEQs/DolrCByy2I/JNevVssmVxN0fBzcPEp
+	 yKHDdq7sraq+d1DDWWPvGV3o/HzHzKqPeSmUfiOUIczr4NBipz90drTuKuyvgvsr2thNw
+	 nHkD2OjKuUNItWBw+ZqFQcxsuydSmPIRk0fc3nG1vWWJWsVLqYhhim+5gDvST3U+tNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031618;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=O5crPKc58BajUv/xf7URTgDl9j4EfyVk4NGq4Tk7/Xo=;
-	b=V6WC6vLV5j6dj+QwXcY120vKM1oUUR+0jM3YODC6aMhN4wL53KhGKL0obyjnJ0LKr4zz
-	 sVon6TBeYFLnGfcx1eXf4zvH24Hh1xjg93RkTNW3+rJqReLxXdW9ocWOnV1XQ+uMToCBZ
-	 h4LDFIUapsCgVyhG1hkaEFsUivNNDSA5EljeLs/KR3pfVmggmVl+LIckbdCUKKg1+9O+x
-	 ZyNeDjv+5HATZV4E3t3tQ+1bYTanfs9HTOW9iuk2BnKVHVHxowqd3ATKzOO6PDFB67JaL
-	 0XUOkmuvTFaq8z7KYgO9SD5PrX+kMBHeYtuj9yaZ3QmzHun+sgog656+BZ6WagbWicg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032263;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=Hu7CqjJm1ASOq89K1ALmbiEQL/VVELUyjwr6ve/PlE8=;
+	b=ejjK4fhPQpPOlwAUtEwY7ow21o9mdlHddmqNNEm+x7f4KCsu8b1TOKnq73cd+gczKQVu
+	 sKZhZpnGptLBIKfLxRIjPnNzr+uINIZ2cooOgpRVGeJ+4125OUlMlpgc4EVi8BT8Af5qU
+	 sQEgvDJ8rUnR1LA+YVCz0WkUBBssMKel2giTaAMzTstiLUGR1QkDOBvP2e9pk/ucFNMva
+	 nKBo7X13P1mBbzuLGVa3vdtH313aTYj6krxdH7Uf4R/kTKaeD65MeCE5SdOhSG6xly0PO
+	 qV5prQd9wqH+tnxLEipb4bv+dTZF26D4PtSH3JO3xdhe1CxIj4V/uNJtHbUqOdRNUMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVIHj+Tf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91334606A325;
-	Mon, 30 Nov 2026 09:40:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVIHj+Tf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97E371F00897;
-	Mon, 30 Nov 2026 09:40:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796031617;
-	bh=O5crPKc58BajUv/xf7URTgDl9j4EfyVk4NGq4Tk7/Xo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DVIHj+TfGTDihlQxLAIfr9qSINEm2qd8z/GbVvj9gzeqVspqrP0i7MdsyYQoJDBfG
-	 +0pTXg8KPyYLIg6IdFUDQ4DuXCkjBxC3JDIM0v2uTq5S3vLSVSTzkcm++1rY65C7aa
-	 KoOTZ7ZcOwnxtT9smIwsXT+a7jyKJDW9pAQzDAqCQTurU23SUgUhPESVPWDhdUUxQr
-	 pNi/zQvwFVa652U4pkic6X/N8i+PYdRLdPn9amOJ/SGfUSePQ5RibW+hDUy9BVcZPL
-	 CYhhUtPMcB7LSnrX/QWwY9TCLWTeYI8cNyPE5QsSn1I0g2USA5XH0dJNE1TBnxs8HF
-	 3pp5rSxB/vsbw==
-From: hawk@kernel.org
-To: netdev@vger.kernel.org
-Cc: bpf@vger.kernel.org,
-	mkroemeke@cloudflare.com,
-	matt@readmodwrite.com,
-	kernel-team@cloudflare.com,
-	hawk@kernel.org,
-	simon.schippers@tu-dortmund.de,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Toshiaki Makita <toshiaki.makita1@gmail.com>
-Subject: [PATCH net 3/3] veth: order rx_notify_masked store in the veth_poll() re-arm path
-Date: Mon, 30 Nov 2026 10:40:00 +0100
-Message-ID: <20261130094000.2022376-4-hawk@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130094000.2022376-1-hawk@kernel.org>
-References: <20261130094000.2022376-1-hawk@kernel.org>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5CB5E606A331;
+	Mon, 30 Nov 2026 09:51:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CB5E606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8BxNrUDRw1rcj0kAA--.8632S3;
+	Mon, 30 Nov 2026 17:50:59 +0800 (CST)
+Received: from [127.0.0.1] (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJAxFs3_Rg1r9D04AA--.53616S2;
+	Mon, 30 Nov 2026 17:50:57 +0800 (CST)
+Subject: Re: [PATCH v3 5/5] LoongArch: BPF: Add support for arena atomics
+To: George Guo <dongtai.guo@linux.dev>, chenhuacai@kernel.org
+Cc: hengqi.chen@gmail.com, guodongtai@kylinos.cn, bpf@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261126034048.7370-1-dongtai.guo@linux.dev>
+ <20261126034048.7370-6-dongtai.guo@linux.dev>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+Message-ID: <12faac41-62be-eeb6-5706-7788e0a923d1@loongson.cn>
+Date: Mon, 30 Nov 2026 17:50:55 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -72,105 +54,116 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261126034048.7370-6-dongtai.guo@linux.dev>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:qMiowJAxFs3_Rg1r9D04AA--.53616S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxGrWrZF48Jr47Wr1fKw4fXrc_yoW5Gr1xpF
+	4kG39Ykay8JFW2gaykJF1UCw43Kr4rCrZxJ345Jayxt3y3Xr13WFy8KFySv3s8CrWvkryx
+	Xr1q9r9Iv3W3JFgCm3ZEXasCq-sJn29KB7ZKAUJUUUU7529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUB2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07
+	AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWU
+	XVWUAwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI4
+	8JMxk0xIA0c2IEe2xFo4CEbIxvr21l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
+	Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8Gjc
+	xK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0
+	cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8V
+	AvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E
+	14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU4oGQDUUUU
 
-From: Jesper Dangaard Brouer <hawk@kernel.org>
+On 11/26/26 11:40 AM, George Guo wrote:
+> From: George Guo <guodongtai@kylinos.cn>
+> 
+> In order to support the atomic instructions on arena pointers
+> (BPF_PROBE_ATOMIC), add the arena base held in REG_ARENA to the address
+> and add an exception table entry for the memory access instruction of
+> read-modify-write, fetch, xchg, cmpxchg, load-acquire and store-release.
 
-The re-arm path at the end of veth_poll() has the same store sequence
-as __veth_xdp_flush(), without the barrier added in the previous patch.
+...
 
-Normally this is safe. The next poll runs in the same NAPI kthread, or
-in softirq on the same CPU, so program order keeps the two stores in
-order. Busy polling breaks this. veth GRO sets the NAPI ID on the skb,
-so a socket can busy-poll the veth NAPI from another CPU. When the busy
-poll loop ends, busy_poll_stop() calls veth_poll() on the busy-polling
-CPU, and the re-arm hands NAPI to the kthread on another CPU:
+>   static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+>   {
+>   	const u8 t1 = LOONGARCH_GPR_T1;
+> @@ -429,9 +436,15 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+>   	const s16 off = insn->off;
+>   	const s32 imm = insn->imm;
+>   	const bool isdw = BPF_SIZE(insn->code) == BPF_DW;
 
-  busy-poll CPU                   NAPI kthread
-  -------------                   ------------
-  busy_poll_stop()
-    veth_poll()
-      napi_schedule_prep()
-      WRITE_ONCE(masked, true)
-      set_bit(SCHED_THREADED)
-                                  test_bit(SCHED_THREADED)
-                                  veth_poll()
-                                    napi_complete_done()
-                                    smp_store_mb(masked, false)
-  store masked = true lands, overwrites false
+...
 
-The race needs all three: threaded NAPI, busy polling on the same
-queue, and an awake kthread. A kthread that sleeps is woken by
-wake_up_process(), which orders the stores. The result is the same
-latch as in the previous patch. We found this by code review, not in
-production. herd7 confirms it: with the barrier only in
-__veth_xdp_flush(), the veth-busypoll-rearm litmus tests still reach
-the latch. With the helper, they do not. The tests are here:
+> +	bool zext = false;
+> +	u8 zext_reg = src;
 
-  https://github.com/netoptimizer/veth-backpressure-performance-testing/pull/15
+...
 
-Move the schedule sequence into a helper, veth_napi_schedule(), and use
-it in both places. Both callers schedule NAPI the same way, so the
-ordering rule now lives in one place.
+>   	switch (imm) {
+> @@ -502,15 +515,14 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+>   			emit_insn(ctx, amadddbd, src, t1, t3);
+>   			break;
+>   		}
+> -		if (!isdw)
+> -			emit_insn(ctx, bstrpickd, src, src, 31, 0);
+> +		zext = !isdw;
+>   		break;
+>   	case BPF_AND | BPF_FETCH:
+>   		if (isdw) {
+>   			emit_insn(ctx, amanddbd, src, t1, t3);
+>   		} else {
+>   			emit_insn(ctx, amanddbw, src, t1, t3);
+> -			emit_insn(ctx, bstrpickd, src, src, 31, 0);
+> +			zext = true;
+>   		}
+>   		break;
+>   	case BPF_OR | BPF_FETCH:
+> @@ -518,7 +530,7 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+>   			emit_insn(ctx, amordbd, src, t1, t3);
+>   		} else {
+>   			emit_insn(ctx, amordbw, src, t1, t3);
+> -			emit_insn(ctx, bstrpickd, src, src, 31, 0);
+> +			zext = true;
+>   		}
+>   		break;
+>   	case BPF_XOR | BPF_FETCH:
+> @@ -526,7 +538,7 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+>   			emit_insn(ctx, amxordbd, src, t1, t3);
+>   		} else {
+>   			emit_insn(ctx, amxordbw, src, t1, t3);
+> -			emit_insn(ctx, bstrpickd, src, src, 31, 0);
+> +			zext = true;
+>   		}
+>   		break;
+>   	/* src = atomic_xchg(dst + off, src); */
+> @@ -553,11 +565,30 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+>   			emit_insn(ctx, amswapdbd, src, t1, t3);
+>   			break;
+>   		}
+> -		if (!isdw)
+> -			emit_insn(ctx, bstrpickd, src, src, 31, 0);
+> +		zext = !isdw;
 
-No functional change for __veth_xdp_flush().
+...
 
-Fixes: 68468d8c4cd4 ("veth: fix races around rq->rx_notify_masked")
-Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
----
- drivers/net/veth.c | 28 +++++++++++++++-------------
- 1 file changed, 15 insertions(+), 13 deletions(-)
+> +
+> +	if (zext)
+> +		emit_insn(ctx, bstrpickd, zext_reg, zext_reg, 31, 0);
+> +
+>   	return 0;
+>   }
 
-diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index 0988c7aadb5e..b0fd49dc839a 100644
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@ -299,17 +299,23 @@ static void veth_ptr_free(void *ptr)
- 		kfree_skb(ptr);
- }
- 
-+static void veth_napi_schedule(struct veth_rq *rq)
-+{
-+	if (!napi_schedule_prep(&rq->xdp_napi))
-+		return;
-+
-+	WRITE_ONCE(rq->rx_notify_masked, true);
-+	/* Order rx_notify_masked before NAPI_STATE_SCHED_THREADED */
-+	smp_wmb();
-+	__napi_schedule(&rq->xdp_napi);
-+}
-+
- static void __veth_xdp_flush(struct veth_rq *rq)
- {
- 	/* Write ptr_ring before reading rx_notify_masked */
- 	smp_mb();
--	if (!READ_ONCE(rq->rx_notify_masked) &&
--	    napi_schedule_prep(&rq->xdp_napi)) {
--		WRITE_ONCE(rq->rx_notify_masked, true);
--		/* Order rx_notify_masked before NAPI_STATE_SCHED_THREADED */
--		smp_wmb();
--		__napi_schedule(&rq->xdp_napi);
--	}
-+	if (!READ_ONCE(rq->rx_notify_masked))
-+		veth_napi_schedule(rq);
- }
- 
- static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
-@@ -1001,12 +1007,8 @@ static int veth_poll(struct napi_struct *napi, int budget)
- 	if (done < budget && napi_complete_done(napi, done)) {
- 		/* Write rx_notify_masked before reading ptr_ring */
- 		smp_store_mb(rq->rx_notify_masked, false);
--		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring))) {
--			if (napi_schedule_prep(&rq->xdp_napi)) {
--				WRITE_ONCE(rq->rx_notify_masked, true);
--				__napi_schedule(&rq->xdp_napi);
--			}
--		}
-+		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring)))
-+			veth_napi_schedule(rq);
- 	}
- 
- 	/* Release backpressure per NAPI poll */
--- 
-2.43.0
+To make this patch easier to review, please split the refactoring
+of the 5 bstrpick.d zero-extensions on src (using the zext flag)
+into a separate preparatory cleanup patch right before this one.
+
+That way, the preparatory patch is a pure no-op refactoring, and
+this patch will focus solely on the arena atomics additions.
+
+Thanks,
+Tiezhu
 
