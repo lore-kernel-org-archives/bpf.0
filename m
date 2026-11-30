@@ -1,56 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796012743;
-	b=c6IoHZe3k8PubaZR2hREyYPg1Gc6C7mR+TFn79xwOhxBH069UAMCJFNWvAVN9N6sxq3T
-	 QIkT+fIMR14+Ils5pQ0ieVcxPyEc4I8JgTGPiC1ah81qqVNa7omJjVgEzMOQVmWSnZXls
-	 XSwPYvAlZxohBEqnM2EHnxHU22IdM/HRwdcrozRK8WEXZi0SnhMJYZQGTB26roKtOvp3f
-	 NDI6kH9z5PRf7nfjG0t45W/hvRkIgn4G9rjdV2v8TWAofWUWl0Zc/UwffJdTl8ii/8pUv
-	 NVpFh78V+WfDXq4vOSiNPETzFvOpZbwfjkIu1JVq7nrkySqTP/8ocVMAoNmjEKY+arw==
+	t=1796013280;
+	b=BFTsX78OBD9C6O2ZX5LCLb2euWi7Zsy0bd0gUnIkhwKo9lHZqwwHJv42iNkxIn+cmOVL
+	 /BeINJHa7VrMj7DtRT19UvrJmm1ksIdJq7CWOuzxWvLShcW3YopAMnOw2mvXxr14WeggH
+	 EodGqrclBLp9WDsMOcSW+rPWGq5C959im4kY3OyDUWFGQ7+lb8mqVIiy+8fPZaKLAhhB0
+	 Y8RlVttXZNlS2N1o4FoLWDSLxUMHGSAMX9iB/nqeLhLlrouGQJmGKIz9ynukPb1WXCHtK
+	 G16fKR47lsL/6d66NPhj7hGpQfwu5md0DJL4eCQgsQbZkEy0taiJg4qRbS+Pf/TJw2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796012743;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=k9vg8xImJJ6OokelZt+oRe+rHYw722wZBRxDpz0sg7M=;
-	b=SY8YnZW2tn9ko+xget+Id8R6afpycs/r+H8KBNv3usdgM2Rncv+Wm+sevEgJUgoCLl1s
-	 9DDlHjAMHfWZDpY+lho+IGsmgTKfGvklyCWranpb4MX5gk1l7guGyeYunefMCiIMTOiIR
-	 FnTCMJ8Tb/IJ/iNCBl7ootO8kXQotIZ2T5cwKgOkFiSHBVWvirAKW2SHWpK6i98WUoANp
-	 W5sYsO9U94z0YcfB6WDrBPspAH7A7m7iaC2GQ2qj7WiXfMb3JImV+KF2L0Xz3SSPJQim/
-	 u0e/CfbZRQDVZuWmoNvoPkRMPSlUK6mn6qvROygnY6JH9+y26IWKqy8XmTn42In9WeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796013280;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3UYm6L97WiG4/sOrCa38d1+XzZbLjtCMJh8nv2u4zeE=;
+	b=zbPssJvYt6FCO2nTPWuI7kd3RxwhYiiAaG8aUXF85JZt7HT/YhxDKmvw95z0qqg1OJGc
+	 XJV5Z+y4XAxm6moe51z6l5+Tlt3u4tYRE0JhSn1NCjrDcg/oYFBEoNdMSsGuqnAZmG4Dk
+	 /sa0Ddel8mowD4pqgnxnLWvrFB/r5dWoj0LQo91bGHmDvpU+Yo8lHxy4A17RJ+L53ffVt
+	 3gwmY+WtAOsNvucpsSIHUnKfnhEuhGcHZRuGNvPpVWYJfndwEX2l78NkgyHVcX2S75fqn
+	 CAoS5ZF4cqJWMC/zh93dORMeI5fWt0ycSMbPkMRHe4zGbH7X42kR2tbdZzsg0gzosxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPHkXPdo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mdoFcVRu;
+	arc=none smtp.remote-ip=91.218.175.16
+Received: from mta0.migadu.com (out-16.mta0.migadu.com [91.218.175.16])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8EE9606A31C;
-	Mon, 30 Nov 2026 04:25:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14BD606A33E
+	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 04:34:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D14BD606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPHkXPdo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B7D71F000C1;
-	Mon, 30 Nov 2026 04:25:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796012743;
-	bh=k9vg8xImJJ6OokelZt+oRe+rHYw722wZBRxDpz0sg7M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oPHkXPdoKhRnYqE37Hx77dtqNRe/lnaXJ8wKLXmF+R7GTsMdIlil8dlzVT4elxnk6
-	 CYjHMtsz4aSJvb1FIKh5VlArHBCnoEbXEmQ9F8qCuCcsAZaop4oQKYYWLRvIG1kIwq
-	 0CN1kZQZnyxvMQ9MQQ+ER7t4dPAaXO8x0Pu3B2VTZPm577ldcYRfKZO7ecbLjTBm4Q
-	 N/0dFqa1Mspa+wKpFibDRtrfyvBw074D3OzThZiRaB92mLik2iYkY/GtMKRjKHYNDV
-	 YJUX1VQ/9hlO3nCPNXs5Yej9ZtBiZ2zToDoBsfOtlUQF0n1cvnNWSNgZ0L2GDQpbkN
-	 OgP+vf0HH7Fqw==
-Message-ID: <sashiko-outbox-240348@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf v3 1/2] bpf, lsm: fix bpf_setsockopt() on a half set
- up child in inet_csk_clone
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiayuan Chen" <jiayuan.chen@linux.dev>, bpf@vger.kernel.org
-Cc: mptcp@lists.linux.dev
-In-Reply-To: <20261130041156.295524-1-jiayuan.chen@linux.dev>
-References: <20261130041156.295524-1-jiayuan.chen@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 04:25:42 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mdoFcVRu
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=BwwYiFebuwXuIZ/ovDQDKB4z/tfliAStAKvMVoKvF4Y=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796013276; v=1; x=1796618076;
+ b=mdoFcVRu/j/8Wv38wbAu1So+Ovfhxre4QDXWIE2fMyQ7nhBkFklQO2uscpD2yDrXN3gjn649
+ 7WJYTmV/oLeYuwjeACJX/rwYM8vr4Ld1NAAU7ect4DZc7WakxWhvN3ZoXN/rHBoF/RynT58aicH
+ HGwg2f4YVrVbvupHJbRWcU0I=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 3a63024b67896a95;
+	Mon, 30 Nov 2026 04:34:36 +0000
+X-Mizu-Trace-ID: 3a63024b67896a95
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 30 Nov 2026 12:34:27 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Nikolay Aleksandrov <razor@blackwall.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH net-next v2] bonding: check XDP support before enslaving
+ changes state
+Message-ID: <awz80xvZeZK1PQpN@fedora>
+References: <20261127-bond_xdp_fix-v2-1-1e05818a41ef@kylinos.cn>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,102 +72,45 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-bond_xdp_fix-v2-1-1e05818a41ef@kylinos.cn>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] bpf, lsm: malformed Fixes trailer with trailing inline comment
---
+On Fri, Nov 27, 2026 at 02:37:28PM +0800, Hangbin Liu wrote:
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
+> 
+> The XDP capability checks in bond_enslave() - ndo_bpf/ndo_xdp_xmit
+> presence and whether the slave already runs an XDP program - run only
+> after the slave has been opened, linked and published to the
+> datapath. On failure the slave may already be bond->curr_active_slave
+> or reachable through bond->slave_cnt and the upper device list, so a
+> lot of state has to be undone, and bond_xdp_xmit() can observe the
+> slave before its capability was ever verified.
+> 
+> Move both checks into the validation section at the top of
+> bond_enslave(), before the first state change, so a rejected slave
+> returns directly with nothing mutated. bond_xdp_set() repeats the
+> same two checks for every slave, so factor them into a common
+> bond_slave_xdp_check() helper used by both paths.
+> 
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> ---
+> For Sashiko:
+> 
+> please ignore the bond's promiscuity/allmulti/ns maddrs leak issue
+> when xdp setup failed. It will be addressed in another patch.
+> 
+> please ignore the no unwind for bond_3ad_bind_slave if
+> dev_xdp_propagate failed. It will be addressed in another patch.
+> ---
+> Changes in v2:
+> - move the duplicate checking in bond_xdp_set to the new check function.
+> - Move the bond_xdp_xmit() fix in another patch and target to net (sashiko)
+> - Link to v1: https://patch.msgid.link/20261124-bond_xdp_fix-v1-1-e67983924324@kylinos.cn
+> ---
 
-commit f644a7db922e05a1990460caa80c5118da46a9eb
-Author: Jiayuan Chen <jiayuan.chen@linux.dev>
-
-> bpf, lsm: fix bpf_setsockopt() on a half set up child in inet_csk_clone
->
-> security_inet_csk_clone() is called at the end of inet_csk_clone_lock().
-> The child is locked, which is why the hook is in
-> bpf_lsm_locked_sockopt_hooks, but it is not set up yet. So
-> bpf_setsockopt() from a lsm_cgroup prog is wrong there for:
->
->  - SO_KEEPALIVE, TCP_KEEPIDLE: arm the keepalive timer before
->    tcp_init_xmit_timers() sets it up.
->  - IPV6_TCLASS: writes to the ipv6_pinfo of the listener.
->  - TCP_CONGESTION: puts icsk->icsk_ca_ops, which the child holds no
->    reference on.
->
-> For example, SO_KEEPALIVE ends up with:
->
->   Oops: general protection fault, probably for non-canonical address ...
->   KASAN: maybe wild-memory-access in range [0xdead000000000128-...]
->   RIP: 0010:__run_timers+0x5d2/0xab0
->   Call Trace:
->    <IRQ>
->    run_timer_base+0x107/0x190
->    run_timer_softirq+0x1a/0x40
->    handle_softirqs+0x251/0xa70
->    __irq_exit_rcu+0x1a8/0x260
->    irq_exit_rcu+0xe/0x30
->    sysvec_apic_timer_interrupt+0xc2/0x110
->    </IRQ>
->
-> Options considered:
->  1. Remove the hook from bpf_lsm_locked_sockopt_hooks, as commit
->     5416c9aea832 ("bpf: Fix the kernel crash caused by bpf_setsockopt().")
->     did for socket_sock_rcv_skb. Not done, setting options like
->     SO_PRIORITY on the child is what the hook is used for and it works.
->  2. Reject these options in the hook. Not done, it is a deny list
->     that has to follow every change of the child set up.
->  3. Call the hook after the child is set up.
->
-> Go with 3, as V1 suggested. Call the hook right before
-> __inet_inherit_port() in tcp_v4_syn_recv_sock() and
-> tcp_v6_syn_recv_sock(), the two callers of tcp_create_openreq_child().
-> The child is still locked and not in bhash and ehash yet. Options
-> like SO_MARK and IP_TOS now drop the dst the child just got,
-> tcp_init_transfer() looks it up again.
->
-> MPTCP is not covered by the move. A passive subflow inherits
-> sk_write_space =3D subflow_write_space() from the listener, but its
-> subflow->conn is only set in subflow_syn_recv_sock() after the child
-> is in ehash, too late for the hook. SO_SNDBUF and TCP_NOTSENT_LOWAT
-> call sk->sk_write_space(), and subflow_write_space() derefs the NULL
-> conn. There is no msk to wake up yet, so return early there.
->
-> A bpf CC hits the same NULL without the lsm hook, set_state() is
-> called from tcp_ca_openreq_child():
->
->   Oops: general protection fault, probably for non-canonical address ...
->   KASAN: null-ptr-deref in range [0x00000000000008c0-0x00000000000008c7]
->   RIP: 0010:subflow_write_space+0x142/0xb80
->   Call Trace:
->    <IRQ>
->    do_tcp_setsockopt+0x18e0/0x2500
->    sol_tcp_sockopt+0x415/0xaa0
->    __bpf_setsockopt+0xd8/0x180
->    _bpf_setsockopt+0x77/0x130
->    bpf_sk_setsockopt_nodelay+0x41/0x60
->    bpf_prog_47b652bba9e6db3d_repro_set_state+0x40/0x46
->    bpf__tcp_congestion_ops_set_state+0x4c/0xac
->    tcp_set_ca_state+0xaf/0x250
->    tcp_ca_openreq_child+0x126/0x460
->    tcp_v4_syn_recv_sock+0x5b7/0x1240
->    subflow_syn_recv_sock+0x2ae/0x1570
->    tcp_check_req+0x531/0x2a30
->    tcp_v4_rcv+0x142d/0x3e00
->    ...
->    </IRQ>
->
-> Fixes: 9113d7e48e91 ("bpf: expose bpf_{g,s}etsockopt to lsm cgroup")
-> Fixes: eb18b49ea758 ("bpf: tcp: Allow bpf-tcp-cc to call bpf_(get|set)soc=
-kopt") # MPTCP NULL deref
-> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-
-[Severity: Low]
-The trailing "# MPTCP NULL deref" comment on the second Fixes: trailer
-breaks canonical Fixes: tag parsing.  Should this be formatted as:
-
-  Fixes: eb18b49ea758 ("bpf: tcp: Allow bpf-tcp-cc to call bpf_(get|set)soc=
-kopt")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130041156.2955=
-24-1-jiayuan.chen@linux.dev?part=3D1
+Patch doesn't apply to latest net-next due to recent 802.3ad update.
+I will rebase the code and repost a new version.
+---
+pw-bot: cr
