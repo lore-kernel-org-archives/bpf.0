@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.94
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796014049;
-	b=QDuACEwH8ZMgo6teOrTO4dI2XIn9g3pPj7qTqOIp57SRCeowIiFzHgGUtfFNDX3wA6ku
-	 anudEWWCQk4w2PhywT2EAeYw9p9MqFGFWk0vfXNlGQPOIGXEWWJV9urrU6XUw1/aHYIx9
-	 2e0xSDQ+cynUvkFd8FsSZqvBveAEtYFNccRF66Dt1hnb+2Ny0tziz9+86Qa5S4zWNmFVN
-	 U6WUqomsACdTBmsoaAlHuBY9ywAI3hidQa8r+FVXsE51Niq9sLA3gKo7qeBrB1J+9aaCK
-	 Aw473wg5U4nBvt9Bc0OZP6fQ/P4E8OwLNPbGzMODmXtGY0s+1YNsGKffI/JesKBHo1Q==
+	t=1796014737;
+	b=2BOTJ1kIi3xclnk+/mOSAZ8t4Um9cgMxUgnkP4QtqlZHSrpRrqeOh7jK2+3FFfRJAmSz
+	 Y4YjDxhzIwTj1pbeY3mzbKBpFXNPAQB3rRv65tuV//bK5R24vTwDYg6K3F11BkUakmEB+
+	 VcuyrM7E7BWUM2gQ7cfYbywgJq+34LPkO2eG1BKh3AvNmB5bnr1TWoD57Kx9OUnjLsYxx
+	 FDhtutUitop3kqWbJZ2gKXfItdTdlDiy6qkL3mbvSmLSW3fA2pIm0Kr/sxYd5QK4mf4vA
+	 l+LgCsGt9tHNaZL/+oWiimNoZADaDF1NJpQMni28yrXcW4sJhsTzcTZtpVK18aaBykA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014049;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=92vjNxn7OyQVpDLRUdycOOF5FPWIfmDBPZb49eJSwh0=;
-	b=luN2C5f0vC/qXthF6ne1Lf5keywEeiAMWSnMmEb+TSuPZCbNNK7Fj3ck4M4/OIIB4mUA
-	 0qeWi1LR1ikw+G6VYJRdIZd+TlZcsCy3BndVbi35jgChGO+Ea10STdwqGQomgimebvWAb
-	 3V5CLjXnSHJUfgv4xp95upRDkbG0UXmtXigcTScgjkSbdxCupoWPNnb+1GK9TNLUjBU43
-	 F3v4Cat/INtU/rKyl3N14EiT3/2dMEkHkRKZcUyKVUDkrojJoxht610S4wauWp0ZSDfex
-	 vjxrurTpMdzeykl7U9tBpSXwT7mc3Xt3T4Pd7XEgr+qnd7p1v69nblQ793p/xj/SYyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796014737;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=kELmVG7nY7jil/OplI3Y2Q83M/cR9DkzCQZVdR80wBE=;
+	b=o8aH+BZZnMDjNZV72EAg9IipzBnUGer318yHBrBGY+W67xOJ9oCgvnIm1KcESmqcRikW
+	 fRZ+560wjQEWRkvJklaGwDcLplZGbMQjYFrJWLaS2WMGEqsnLXBgtSPBq+CA6a5V3JkJR
+	 70uTeGS8v9HW+jTuY5sRB+joEXHjkk0j+jZpA+h1OjCpHPEJbSXvfTrJt8+pLNBQP2LqZ
+	 KAzrWajsa54uTsrBP/ePfn0AwFmX6uKsA8JYho/UjKX/5mENcwiMDXtmM9Mxmgob3xqKL
+	 SG7zNzyRxRg4Lv1f0dG8F22D6I7w+FoPv4OCAHuFgw1JNgPsIWy0dIHtJDHV0O5PiOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="GgfhU/73";
-	arc=none smtp.remote-ip=91.218.175.94
-Received: from mta0.migadu.com (out-94.mta0.migadu.com [91.218.175.94])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="TF5d4h/e";
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3675E606A327
-	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 04:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3675E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F37F1606A31C
+	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 04:58:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F37F1606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GgfhU/73
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=XmRwlfhapukD3zXVNJpE1nLZ3UORTZ6T7R4Eo+bojSY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796014046; v=1; x=1796618846;
- b=GgfhU/73RZy7jZwq4ODLgXNaJORTecEKfCHQeXT4wLPeARdeJxSCr0wmlV7ldlMg8ToSjvUX
- ON3RHoGy/udWVx6Luiww7nvJ50wAXhx0JnN7VCVWrY9E+NTPmOoHtsOVKKK7xmJKiDA8eaY5YvH
- CnsAo9O2g3YnUdpx47pg4jjw=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 3d7f987855c6879b;
-	Mon, 30 Nov 2026 04:47:25 +0000
-X-Mizu-Trace-ID: 3d7f987855c6879b
-X-Migadu-Flow: FLOW_OUT
-From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Mon, 30 Nov 2026 12:47:09 +0800
-Subject: [PATCH net-next v3] bonding: check XDP support before enslaving
- changes state
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TF5d4h/e
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f0213202fdso50760535ad.3
+        for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 20:58:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796014736; x=1796619536; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kELmVG7nY7jil/OplI3Y2Q83M/cR9DkzCQZVdR80wBE=;
+        b=TF5d4h/e4NZUWCjDOvhsCQUDhvmAN6lMdJmYCoHqeWtRLRboJ2weqW/ik1ZySd7VMK
+         Mp95reVO19zR0BNBlkYiamA9lzQfliL8tlCSnW7t2ruWmaSBRVlD+0Wu49NAAiDNZkhm
+         2dCABwVPEqmtDOUH7uPfef60lZqlY7xCXJ2xar1D9Kuu0hD/tD/pgHWO8J+M+6HSZd2+
+         iuJs3Mrmo1vxYKGzNgrNdHhG1KKhsNrLKi/3AumI9CTmwceHm/dzhd6VCxa1z+F8T4wv
+         R8bZaMGI8NgtUXfr6Dshs14nKpVO82Y8MnLvQlmJ3EIXKt+TzTw50bsknStN00QQt9op
+         clkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796014736; x=1796619536;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kELmVG7nY7jil/OplI3Y2Q83M/cR9DkzCQZVdR80wBE=;
+        b=IYC1TNXC/kgJb1FunqbsiBNXJnc/ynnFadHqdOqJJYD/BdGBN77DXqrAkxZ7JSUd30
+         D0aLkT3OTmR7lZYpMJ5Y3xzAkHJcdt3aCFm9Dr8Dw6atwh33QlZ7UZhbWdmOkXiaoHT6
+         d/xmXCg3PxcGac6B6Xdl5d7k7I3+Fpku2GHEct1yh3t3TiaV57CnBQkqQfCMyAKtz0rg
+         5stV9cetSXzGSTtwzSYgyilUpndeQyZ/yyO6Pv0bqMisbyX3c3h7kUrmoR7WqLHCBAf7
+         yTzTBjlZIhwi9UrhUMWxjW6H2sBuEg6P08q73f3CpKS2+pBd51MT8+juhUHW/JakkK3K
+         L2Fw==
+X-Forwarded-Encrypted: i=1; AL+hErHLwFBh4TaoCBFh7+jrZJqBuUS3sjxKtetqMJvRMllB2kpfw7AscRS2PT86yabTaXrCqfQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+iYDcNF7KN4D6T096S6I3weJWdfRvsMs0puFVfCa7fLjrlHQWg
+	tz+V1qCV0HiqI0VaQNsj5GcJaX+RMkrbLPLe2JIhMDO0KWAO+e24QJUl
+X-Gm-Gg: AZFdTZfIKam3CDsoJPnuzL7jLZKHn+yENzCyYuH3xKB/Ysd9JNnqD3hvzI8XQwgmIDh
+	enqnPs9rQFOTOkvIKjGxaCXV9pXiWAxx1xGk82ucdqPTJPDPXesuA1wOyG1kFzMftpunekYOQOm
+	SGv1uNvp1X3Dvj4SGwI6W+iGPsxNpUjeauxELEYZCnEhlCsP7tr7ePfwSzj2lGEgjFaSqH6FEzj
+	f+88sSCeVXcIyfZ0a0k0U/G8Y7CHm2xd5korfaJnO2cGcA0nd1LcRclAuy2KWfvB1Bt7mE8oy6K
+	nzx5S0R3Rn5fEv/doBkB3DNac+mjo5z+mo8t1X/nJGYAo3QzPXcSecCTeesgQdMvCdV6j5WUJ8M
+	+BWbWLea2/F7XKIaLS8dbz/HW2uZUiabkziExGzhvSpmyTw2JrVQYA3mTdbQt0wgalIcGmIrZys
+	tvD5aU7AzFGKBdsSrWYsCRdlk1kRG+acITiQrUt5L4tY8ny1SRC+10xtUF/Hrs6EFU8cfkxgehR
+	5hCahK3Y+iFHAYVSjjuf5IhR0uIXtBqCrGOMBbeORI+I8bNQ48hBYfhdaXkfescmnmVJHqOIzVv
+	ALNUe9cY/zkDcFT9x2TmYZGWlQHYByS31DYW9OcDSuKYP3a/u7UEVdI11pAlAK3LzgD2Cts3xpF
+	fRkgsyRCVumyTGHGdj2qGTmZM20ZrAVT90Q==
+X-Received: by 2002:a17:902:ecc1:b0:2f0:f6a2:213c with SMTP id d9443c01a7336-2f0f6a223afmr136515125ad.8.1796014735751;
+        Sun, 29 Nov 2026 20:58:55 -0800 (PST)
+Received: from localhost ([153.61.198.242])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f191464sm162196255ad.1.2026.11.29.20.58.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 20:58:55 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 04:58:54 +0000
+Message-Id: <DN8A36W906WG.1BTUYRC2FIIR@gmail.com>
+Cc: "Mykyta Yatsenko" <yatsenko@meta.com>, <edumazet@kernel.org>,
+ <ncardwell@google.com>, <kuniyu@google.com>, <martin.lau@linux.dev>,
+ <netdev@vger.kernel.org>
+Subject: Re: [PATCH bpf-next v2 00/13] bpf: Embed local storage values in
+ the storage object
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Mykyta Yatsenko" <mykyta.yatsenko5@gmail.com>, <bpf@vger.kernel.org>,
+ <andrii@kernel.org>, <daniel@iogearbox.net>, <kernel-team@meta.com>,
+ <eddyz87@gmail.com>
+In-Reply-To: <DN84Y298SZZL.3GHOLS9WYETHQ@gmail.com>
+References: <20261123-sls_f1-v2-0-76474de9b052@meta.com> <DN84Y298SZZL.3GHOLS9WYETHQ@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,169 +104,221 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-bond_xdp_fix-v3-1-49be5fcd9376@kylinos.cn>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Nyw7CIBBFf8WwFtMB+nLlfxjT9DG1qIEGkLRp+
- u9S3KhxNbkzc85diEUj0ZLjbiEGvbRSqxD4fkfaoVZXpLILmbCEZQBM0Earrpq6serlRHmfYpO
- lPMyEBGQ0GNZRdyYKHVU4OXJ5X+yzuWHrNtv2O0jrtJljs4dI/C/xQIFilpcFL5ngTJzu80Mqb
- Q+tim7PPun8h2aBBkzSAopaAPZf9LquLycBeLkDAQAA
-X-Change-ID: 20261124-bond_xdp_fix-3f5eb6533f50
-To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>, 
- Nikolay Aleksandrov <razor@blackwall.org>
-Cc: Hangbin Liu <hangbin.liu@linux.dev>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, 
- Hangbin Liu <hangbin.liu@linux.dev>
-X-Mailer: b4 0.16.0
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+On Sun, Nov 29, 2026 at 04:57 PM Alexei Starovoitov <alexei.starovoitov@gmail.com> wrote:
+> 1. Move sk_bpf_storage to a tx-hot line. It's a one-line change that may remove the first miss.
+> 2. Prefetch early. Under a static key, prefetch sk->sk_bpf_storage in the TCP transmit path, well before tc egress runs. That hides the second miss.
+> 3. Prefetch the sibling. Once cache[] is loaded, the other map's pointer is already there, so the first lookup can do prefetch(cache[B]).
 
-The XDP capability checks in bond_enslave() - ndo_bpf/ndo_xdp_xmit
-presence and whether the slave already runs an XDP program - run only
-after the slave has been opened, linked and published to the
-datapath. On failure the slave may already be bond->curr_active_slave
-or reachable through bond->slave_cnt and the upper device list, so a
-lot of state has to be undone, and bond_xdp_xmit() can observe the
-slave before its capability was ever verified.
+Numbers are back...
+1 gives nothing.
+2 and 3 together are on par with this series.
+It's better to do 3 early too. The diff below hides both misses:
 
-Move both checks into the validation section at the top of
-bond_enslave(), before the first state change, so a rejected slave
-returns directly with nothing mutated. bond_xdp_set() repeats the
-same two checks for every slave, so factor them into a common
-bond_slave_xdp_check() helper used by both paths.
+  tcp_sendmsg(), __tcp_transmit_skb()   prefetch storage->cache[]
+  right before ->queue_xmit()           prefetch cache[i] of hot maps
+  tc, cgroup, fentry, ...               lookup hits
 
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
----
-For Sashiko:
+A map is hot when it was looked up for the socket that has just sent a
+packet. It's learned per cpu and ages out after 256 packets, so it
+doesn't depend on the prog type or the hook.
+No uapi, no new limits, no change to the layout.
 
-Please ignore the bond's promiscuity/allmulti/ns maddrs leak issue
-when xdp setup failed. It will be addressed in another patch.
+A copy of your workload: 131k loopback connections, 9 maps per socket,
+2 progs, Zen 5 KVM guest. ns per request against bpf-next, +- 60:
 
-Please ignore the no unwind for bond_3ad_bind_slave if
-dev_xdp_propagate failed. It will be addressed in another patch.
----
-Changes in v3:
-- rebase to latest net-next, no code change
-- Link to v2: https://patch.msgid.link/20261127-bond_xdp_fix-v2-1-1e05818a41ef@kylinos.cn
+                        this series   selem in the tail   diff below
+  --------------------  -----------   -----------------   ----------
+  tcx egress                   -540                -550         -840
+  tcx egress, quickack         -570                -380         -860
+  cgroup egress                -300                   -         -700
+  fentry/ip_output             -340                   -         -530
+  cold, no progs               +100                   -          +60
+  hot, 8 connections            -20                   -          +15
 
-Changes in v2:
-- move the duplicate checking in bond_xdp_set to the new check function.
-- Move the bond_xdp_xmit() fix in another patch and target to net (sashiko)
-- Link to v1: https://patch.msgid.link/20261124-bond_xdp_fix-v1-1-e67983924324@kylinos.cn
----
- drivers/net/bonding/bond_main.c | 58 ++++++++++++++++++++---------------------
- 1 file changed, 29 insertions(+), 29 deletions(-)
+The two lookups in tcx go from 190 and 85 ns to 10 and 1 ns.
+Prefetch of all entries of cache[] is simpler, but it's ~200 ns worse
+with 9 maps.
 
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 754048ef4835..23f78f0f80fc 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -1866,6 +1866,26 @@ static void bond_ether_setup(struct net_device *bond_dev)
- 	bond_dev->priv_flags &= ~IFF_TX_SKB_SHARING;
- }
+The static key is on while an sk storage map exists. Then the hooks cost
+~10 ns per packet.
+Only TCP transmit and sk storage are covered. IPv6 is not measured.
+
+Could you pls run it on your setup?
+
+diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storage.h
+index 2926f1f00d65..b7e78c4739cc 100644
+--- a/include/net/bpf_sk_storage.h
++++ b/include/net/bpf_sk_storage.h
+@@ -13,6 +13,8 @@
+ #include <uapi/linux/sock_diag.h>
+ #include <uapi/linux/btf.h>
+ #include <linux/bpf_local_storage.h>
++#include <linux/jump_label_ratelimit.h>
++#include <linux/prefetch.h>
  
-+static int bond_slave_xdp_check(struct net_device *bond_dev,
-+				struct net_device *slave_dev,
-+				struct netlink_ext_ack *extack)
+ struct sock;
+ 
+@@ -29,6 +31,27 @@ struct sk_buff;
+ struct nlattr;
+ 
+ #ifdef CONFIG_BPF_SYSCALL
++extern struct static_key_false_deferred bpf_sk_storage_needed;
++void __bpf_sk_storage_prefetch_values(const struct sock *sk);
++
++static inline void bpf_sk_storage_prefetch_cache(const struct sock *sk)
 +{
-+	if (!slave_dev->netdev_ops->ndo_bpf ||
-+	    !slave_dev->netdev_ops->ndo_xdp_xmit) {
-+		SLAVE_NL_ERR(bond_dev, slave_dev, extack,
-+			     "Slave does not support XDP");
-+		return -EOPNOTSUPP;
-+	}
++	if (static_branch_unlikely(&bpf_sk_storage_needed.key)) {
++		void *storage = rcu_access_pointer(sk->sk_bpf_storage);
 +
-+	if (dev_xdp_has_own_prog(slave_dev)) {
-+		SLAVE_NL_ERR(bond_dev, slave_dev, extack,
-+			     "Slave has XDP program loaded, please unload before enslaving");
-+		return -EOPNOTSUPP;
++		if (storage) {
++			prefetch(storage);
++			prefetch(storage + SMP_CACHE_BYTES);
++		}
 +	}
-+
-+	return 0;
 +}
 +
- void bond_xdp_set_features(struct net_device *bond_dev)
- {
- 	struct bonding *bond = netdev_priv(bond_dev);
-@@ -1962,6 +1982,12 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 		return -EINVAL;
- 	}
- 
-+	if (bond->xdp_prog) {
-+		res = bond_slave_xdp_check(bond_dev, slave_dev, extack);
-+		if (res)
-+			return res;
-+	}
++static inline void bpf_sk_storage_prefetch_values(const struct sock *sk)
++{
++	if (static_branch_unlikely(&bpf_sk_storage_needed.key))
++		__bpf_sk_storage_prefetch_values(sk);
++}
 +
- 	/* set bonding device ether type by slave - bonding netdevices are
- 	 * created with ether_setup, so when the slave type is not ARPHRD_ETHER
- 	 * there is a need to override some of the type dependent attribs/funcs.
-@@ -2319,15 +2345,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 		unblock_netpoll_tx();
- 	}
+ int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk);
+ struct bpf_sk_storage_diag *
+ bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs);
+@@ -38,6 +61,8 @@ int bpf_sk_storage_diag_put(struct bpf_sk_storage_diag *diag,
+ 			    int stg_array_type,
+ 			    unsigned int *res_diag_size);
+ #else
++static inline void bpf_sk_storage_prefetch_cache(const struct sock *sk) {}
++static inline void bpf_sk_storage_prefetch_values(const struct sock *sk) {}
+ static inline int bpf_sk_storage_clone(const struct sock *sk,
+ 				       struct sock *newsk)
+ {
+diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
+index 67288177492a..b1fedc161bde 100644
+--- a/net/core/bpf_sk_storage.c
++++ b/net/core/bpf_sk_storage.c
+@@ -17,6 +17,46 @@
  
--	if (!slave_dev->netdev_ops->ndo_bpf ||
--	    !slave_dev->netdev_ops->ndo_xdp_xmit) {
--		if (bond->xdp_prog) {
--			SLAVE_NL_ERR(bond_dev, slave_dev, extack,
--				     "Slave does not support XDP");
--			res = -EOPNOTSUPP;
--			goto err_dec_slave_cnt;
--		}
--	} else if (bond->xdp_prog) {
-+	if (bond->xdp_prog) {
- 		struct netdev_bpf xdp = {
- 			.command = XDP_SETUP_PROG,
- 			.flags   = 0,
-@@ -2335,13 +2353,6 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 			.extack  = extack,
- 		};
+ DEFINE_BPF_STORAGE_CACHE(sk_cache);
  
--		if (dev_xdp_has_own_prog(slave_dev)) {
--			SLAVE_NL_ERR(bond_dev, slave_dev, extack,
--				     "Slave has XDP program loaded, please unload before enslaving");
--			res = -EOPNOTSUPP;
--			goto err_dec_slave_cnt;
--		}
--
- 		res = dev_xdp_propagate(slave_dev, &xdp);
- 		if (res < 0) {
- 			/* ndo_bpf() sets extack error message */
-@@ -5740,20 +5751,9 @@ static int bond_xdp_set(struct net_device *dev, struct bpf_prog *prog,
- 	bond_for_each_slave(bond, slave, iter) {
- 		struct net_device *slave_dev = slave->dev;
++DEFINE_STATIC_KEY_DEFERRED_FALSE(bpf_sk_storage_needed, HZ);
++
++/* A hint. A race costs a cache miss. */
++struct sk_storage_xmit {
++	const struct sock *sk;	/* The last socket that has sent a packet */
++	u16 seen;		/* Entries of cache[] looked up for such sockets */
++	u16 mask;		/* "seen" of the previous round */
++	u8 round;
++};
++
++static DEFINE_PER_CPU(struct sk_storage_xmit, sk_storage_xmit);
++
++void __bpf_sk_storage_prefetch_values(const struct sock *sk)
++{
++	struct sk_storage_xmit *xmit = raw_cpu_ptr(&sk_storage_xmit);
++	struct bpf_local_storage *storage;
++	unsigned long mask;
++	void *sdata;
++	int i;
++
++	xmit->sk = sk;
++	if (!++xmit->round) {
++		xmit->mask = xmit->seen;
++		xmit->seen = 0;
++	}
++	mask = xmit->mask;
++	if (!mask)
++		return;
++
++	guard(rcu)();
++	storage = rcu_dereference(sk->sk_bpf_storage);
++	if (!storage)
++		return;
++	for_each_set_bit(i, &mask, BPF_LOCAL_STORAGE_CACHE_SIZE) {
++		sdata = rcu_access_pointer(storage->cache[i]);
++		if (sdata)
++			prefetch(sdata);
++	}
++}
++
+ static struct bpf_local_storage_data *
+ bpf_sk_storage_lookup(struct sock *sk, struct bpf_map *map, bool cacheit_lockit)
+ {
+@@ -29,6 +69,8 @@ bpf_sk_storage_lookup(struct sock *sk, struct bpf_map *map, bool cacheit_lockit)
+ 		return NULL;
  
--		if (!slave_dev->netdev_ops->ndo_bpf ||
--		    !slave_dev->netdev_ops->ndo_xdp_xmit) {
--			SLAVE_NL_ERR(dev, slave_dev, extack,
--				     "Slave device does not support XDP");
--			err = -EOPNOTSUPP;
-+		err = bond_slave_xdp_check(dev, slave_dev, extack);
-+		if (err)
- 			goto err;
--		}
--
--		if (dev_xdp_has_own_prog(slave_dev)) {
--			SLAVE_NL_ERR(dev, slave_dev, extack,
--				     "Slave has XDP program loaded, please unload before enslaving");
--			err = -EOPNOTSUPP;
--			goto err;
--		}
+ 	smap = (struct bpf_local_storage_map *)map;
++	if (raw_cpu_read(sk_storage_xmit.sk) == sk)
++		raw_cpu_or(sk_storage_xmit.seen, BIT(smap->cache_idx));
+ 	return bpf_local_storage_lookup(sk_storage, smap, cacheit_lockit);
+ }
  
- 		err = dev_xdp_propagate(slave_dev, &xdp);
- 		if (err < 0) {
-
----
-base-commit: 81159a672c331993566a12ad8e07532b38355cba
-change-id: 20261124-bond_xdp_fix-3f5eb6533f50
-
-Best regards,
---  
-Hangbin Liu <liuhangbin@kylinos.cn>
-
+@@ -64,11 +106,16 @@ void bpf_sk_storage_free(struct sock *sk)
+ static void bpf_sk_storage_map_free(struct bpf_map *map)
+ {
+ 	bpf_local_storage_map_free(map, &sk_cache);
++	static_branch_slow_dec_deferred(&bpf_sk_storage_needed);
+ }
+ 
+ static struct bpf_map *bpf_sk_storage_map_alloc(union bpf_attr *attr)
+ {
+-	return bpf_local_storage_map_alloc(attr, &sk_cache);
++	struct bpf_map *map = bpf_local_storage_map_alloc(attr, &sk_cache);
++
++	if (!IS_ERR(map))
++		static_branch_deferred_inc(&bpf_sk_storage_needed);
++	return map;
+ }
+ 
+ static int notsupp_get_next_key(struct bpf_map *map, void *key,
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 80de376a9d2e..f8c03b6d4fb0 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -273,6 +273,7 @@
+ #include <net/inet_common.h>
+ #include <net/inet_ecn.h>
+ #include <net/tcp.h>
++#include <net/bpf_sk_storage.h>
+ #include <net/tcp_ecn.h>
+ #include <net/mptcp.h>
+ #include <net/proto_memory.h>
+@@ -1463,6 +1464,7 @@ int tcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
+ {
+ 	int ret;
+ 
++	bpf_sk_storage_prefetch_cache(sk);
+ 	lock_sock(sk);
+ 	ret = tcp_sendmsg_locked(sk, msg, size);
+ 	release_sock(sk);
+diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
+index cf3ddc055d48..53dcbe563568 100644
+--- a/net/ipv4/tcp_output.c
++++ b/net/ipv4/tcp_output.c
+@@ -38,6 +38,7 @@
+ #define pr_fmt(fmt) "TCP: " fmt
+ 
+ #include <net/tcp.h>
++#include <net/bpf_sk_storage.h>
+ #include <net/tcp_ecn.h>
+ #include <net/mptcp.h>
+ #include <net/smc.h>
+@@ -1605,6 +1606,7 @@ static int __tcp_transmit_skb(struct sock *sk, struct sk_buff *skb,
+ 	int err;
+ 
+ 	BUG_ON(!skb || !tcp_skb_pcount(skb));
++	bpf_sk_storage_prefetch_cache(sk);
+ 	tp = tcp_sk(sk);
+ 	prior_wstamp = tp->tcp_wstamp_ns;
+ 	tp->tcp_wstamp_ns = max(tp->tcp_wstamp_ns, tp->tcp_clock_cache);
+@@ -1769,6 +1771,7 @@ static int __tcp_transmit_skb(struct sock *sk, struct sk_buff *skb,
+ 
+ 	tcp_add_tx_delay(skb, tp);
+ 
++	bpf_sk_storage_prefetch_values(sk);
+ 	err = INDIRECT_CALL_INET(icsk->icsk_af_ops->queue_xmit,
+ 				 inet6_csk_xmit, ip_queue_xmit,
+ 				 sk, skb, &inet->cork.fl);
