@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796018531;
-	b=NbH0ZCvbg3PHJtX+xZLc+5f8SPI4DmJjz+f/aIxscaA9mYs9ppjjJiCGdJwLvVhzbVnH
-	 dnHV2gnQGj/m8XCoeVj6zs+2KSDUNnSl49HH9DbATIG168fYvF7lI3d0nV+JxfexB+j89
-	 q5acMhUPG6lcuHMoCq011sEc6HWwbOvE+S+b0baEfcnDWLSlfjm4qum7hFYcL/Q0VM68R
-	 FMzT2t7X4M9adb/u7Ckm9dtARFqPbIH1Vcj/qypzlJPwe68ihkJ+YEraSqSiKhjT/0gE2
-	 WVps69+4n50C5CjlsLxgVopOnQ/xzJVfpcemwnti1QwJ7vQlm8oiLoVkXyomp9iA7SA==
+	t=1796019477;
+	b=bxfrZWwPyZwsmNIzxhmoRDlVeSesmHs6Pmx+06G9w1SzqVLsrFzwv95T9x6YUDdPGeXI
+	 RjM5L50UIR0hn2tYNVmtsnhL+9T6pylfqYvXzrxU7P9JXAWPd7EQ8plyDQku/geYMzwii
+	 XWTAoDHaT9hyU8dZ0ibx+yzDA8ZmV7ODmHnHBt7g+k3iiADhkjbmnDiG6rPF3OWfeQFrx
+	 WkK7KTzU2nFLZETP9lhIhchoJdE1zOZDY2ff6GL1IlQYNjYWLQHtEGfC1I/C6hu6yLC/h
+	 grHigkxCmsdbHMJjjc9U4JvJ1U8CJjcisFXci4k2irEbN4Wv8UKT7PpmLuRrpwttGpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796018531;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=tlTUw0o3V9petdu18trztsK18DRWtt4JmQB34+FZjq0=;
-	b=RIhzBshOUZPH5n4aOVStTTdPAZv4aT/pLonFuWrmczwJ+IwFN8ig5aNj9FIdGVL3X+Md
-	 PURTKpePSw4yr4OewhLUdp8hj5T09sWguZE8oSOw8X6g2Pnz6X+emW6tX6CwHHacuKNr2
-	 qLZEeiV+ujFjakYqWn/d0cqWHsiMk8I+0N3gKis33wrOtowfigtA71n06fQUD65MQXFL7
-	 hrkO/6qjSGphxTYg1fEcBtg9CLVZ/BSU9PXIupVkdd3X5jhJHsAkDVshJ3BC/ZvwnrOhE
-	 qSeCPJ56fHwGOum7xDsDJ0+yErGjtq2TBilJWXNjgfEywvVzvCYrG30u9tID6EfXsSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019477;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=zuaB64XpSG2vZMIY9Cs2bje7SPQUGGW4hdkrNVoQHoo=;
+	b=LCC9YsEEZGNOB5O53dLFUHZ4TZ+3JjqSwsBb9bSLLxXnTS3+WQQVMO/UNuedri10H9cU
+	 Dg4QrJQi7oVfh9I/noH/ullK6uofIGHHNWwDcU1A5J//KXQQ1CkjFogmDxK9JqoA7J3OP
+	 nBEFB/BFDqY4hlyvSA2R2tSA8Ee+M2RGH11GHJt5mpVLHY1r8N82bOUemoeUDLlxQbNrd
+	 NtYnjEPGHpN2WEm8ec1A2cNGi4e+oz0VfC8PKUos4Yac6cmXko3YTymWqOWUEWP98eceI
+	 EDqGF2R1qzap0SgpnRClLGS+0avVh+ksdTrltXK3oTxA+3W6kB59IItlobWiKlqvPFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJhM2NnZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAVV7Fh4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB038606A31C;
-	Mon, 30 Nov 2026 06:02:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35A27606A31C
+	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 06:17:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJhM2NnZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48B231F0089F;
-	Mon, 30 Nov 2026 06:02:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAVV7Fh4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FDCD1F00927;
+	Mon, 30 Nov 2026 06:17:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796018531;
-	bh=tlTUw0o3V9petdu18trztsK18DRWtt4JmQB34+FZjq0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dJhM2NnZRZOt2od+fSW831WURdzizQqiQjjJuK5S0g/VwOqXaSRdKUTXsFgbZejuU
-	 kajGzohEWI8xw4tmvo+TM+lsbwtvmV9Ca2k8PjuSV25zluYhJkqPL++neIgcaMrFmx
-	 rlXfXxVjKRy0kTJCgbqKKTaDtO8+x38A+S2/U5CenJyld3ykpDU6ydnHe+fYwpEd4i
-	 jw6sGNn4Dh4SwH4JAnHGyw8ultkJe5XWusGYTpntZLn5Ur/XosI45ubvdfnGBfM0zj
-	 podRBnty9c6D0ziOqjs/32u/vOhArngw8em01q5MoUxkkm9880EdO0qUdAFyD6KkZO
-	 1xj0LZonDhe0A==
-Subject: Re: [PATCH net] ice: fix XDP ring leaks on setup failures
-From: netdev-bot+sashiko@kernel.org
-To: lee@jaeyeong.cc
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, bpf@vger.kernel.org,
- stable@vger.kernel.org
-Date: Mon, 30 Nov 2026 06:02:09 +0000
-Message-ID: <179601852983.3146.4821173856827528209@kernel.org>
-In-Reply-To: <20261129055937.273668-1-lee@jaeyeong.cc>
-References: <20261129055937.273668-1-lee@jaeyeong.cc>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796019476;
+	bh=zuaB64XpSG2vZMIY9Cs2bje7SPQUGGW4hdkrNVoQHoo=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=bAVV7Fh40EpDaUEgjQjnDJQQH7D462v+NAik8wMIsAGq4VrmV1CTGAnl/+6x0jjxO
+	 NUVVbOBfC7Az/tl/j5VkheaBDpAPvdV5Q2UdeQS4QdwATJEpv7exyD3p+u/0XX0Qgx
+	 nqOT0aVyEkMP1qdlQtGavPRaSzhFSHeJ2LqfIihk/Hs4MVJFnlRl8yLFdLI178dbv8
+	 UmBzasY/oOd83DY/BOPeYBm/MXcqqzzkkO3d2fNMSJnuN67bz0m3x2t3SKXm7cgDQB
+	 lF+pm2+OmFwKreBylNQcddN2BP6ph6tunTqu17FZxg6szzi9L9StOPajSPd1rjgU71
+	 VdlKlfINaXqWA==
+Message-ID: <sashiko-outbox-240436@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf] bpf, sockmap: Don't replace a ULP's sk_prot when
+ leaving a sockmap
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sechang Lim" <rhkrqnwk98@gmail.com>, bpf@vger.kernel.org
+In-Reply-To: <20261130055650.686483-1-rhkrqnwk98@gmail.com>
+References: <20261130055650.686483-1-rhkrqnwk98@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 06:17:55 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,95 +58,66 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
 Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The patch is titled "ice: fix XDP ring leaks on setup failures"
-  and blames 288ecf491b16, but one setup-failure path in…
-
+issue to consider:
+- [Medium] bpf, sockmap: unrestored sk_write_space and tls_prots
+  pollution on ULP socket
 --
 
-ice: fix XDP ring leaks on setup failures
+commit 73c8b9838a60a20d7579f5fb528badbe18cba8d1
+Author: Sechang Lim <rhkrqnwk98@gmail.com>
 
-This patch changes the error unwind in ice_xdp_alloc_setup_rings(). If
-the ring_stats allocation fails, the unpublished XDP ring is now freed
-directly. The free_xdp_rings loop now unwinds every published ring,
-including those whose descriptor allocation did not complete.
+bpf, sockmap: Don't replace a ULP's sk_prot when leaving a sockmap
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-> index 47c6798c97e8f..522492d58c507 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_main.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
+This commit makes tcp_bpf_update_proto() return -EINVAL when restore is
+false and the socket has a ULP installed, preventing it from overwriting
+the ULP's sk->sk_prot when a socket is removed from a sockmap.
 
-[ ... ]
+> diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+> index 788ce08eef4d7..035894e5d9235 100644
+> --- a/net/ipv4/tcp_bpf.c
+> +++ b/net/ipv4/tcp_bpf.c
+> @@ -810,6 +810,9 @@ int tcp_bpf_update_proto(struct sock *sk, struct sk_p=
+sock *psock, bool restore)
+>  		return 0;
+>  	}
+> =20
+> +	if (inet_csk_has_ulp(sk))
+> +		return -EINVAL;
+> +
+>  	if (sk->sk_family =3D=3D AF_INET6) {
+>  		if (tcp_bpf_assert_proto_ops(psock->sk_proto))
+>  			return -EINVAL;
 
-> @@ -2568,7 +2568,7 @@ static int ice_xdp_alloc_setup_rings(struct ice_vsi *vsi)
->  
->  free_xdp_rings:
->  	for (; i >= 0; i--) {
-> -		if (vsi->xdp_rings[i] && vsi->xdp_rings[i]->desc) {
-> +		if (vsi->xdp_rings[i]) {
->  			kfree_rcu(vsi->xdp_rings[i]->ring_stats, rcu);
->  			vsi->xdp_rings[i]->ring_stats = NULL;
->  			ice_free_tx_ring(vsi->xdp_rings[i]);
+[Severity: Medium]
+Does allowing a socket in a sockmap to attach the TLS ULP still leave
+sk->sk_write_space and tls_prots corrupted when the socket leaves the
+map?
 
-[Severity: High]
-This fixes the two unwind cases inside ice_xdp_alloc_setup_rings(). Is
-there still a setup failure in the caller, ice_prepare_xdp_rings(), that
-leaks the same ring_stats allocation from 288ecf491b16?
+When a socket is added to a sockmap with a verdict or stream parser
+program, sk->sk_write_space is set to sk_psock_write_space and
+sk->sk_prot is set to tcp_bpf_prots.  Attaching the TLS ULP via
+tls_init() leaves tx_conf at TLS_BASE (do_tls_setsockopt_conf() rejects
+sockets while sk_psock(sk) is set), so sk->sk_write_space stays
+sk_psock_write_space.  When the psock is later dropped, the restore path
+in tcp_bpf_update_proto() calls tcp_update_ulp() -> tls_update(), which
+only writes ctx->sk_write_space =3D psock->saved_write_space and never
+restores sk->sk_write_space.  Once sk->sk_user_data is cleared,
+sk->sk_write_space remains sk_psock_write_space with no psock, turning
+write-space wakeups into a permanent no-op.
 
-When ice_xdp_alloc_setup_rings() succeeds, every vsi->xdp_rings[i] owns
-a kzalloc'd ring_stats, a devm tx_buf array and a dmam descriptor ring.
-When cfg_type is not ICE_XDP_CFG_PART, the caller then does:
+In addition, tls_init() calls tls_build_proto() while sk->sk_prot points
+to tcp_bpf_prots, which rebuilds the global tls_prots[ip_ver] table from
+tcp_bpf_prots and overwrites its callbacks with tcp_bpf_recvmsg_parser,
+sk_msg_is_readable, sock_map_destroy and tcp_bpf_ioctl.  And if the
+socket was in two sockmaps (one with an sk_skb program and one without)
+before attaching TLS, removing it from the first map stops the verdict
+program via sk_psock_stop_verdict() and calls tcp_bpf_update_proto() with
+restore=3Dfalse; returning -EINVAL here leaves ctx->sk_proto and tls_prots
+using tcp_bpf_recvmsg_parser without a verdict program, causing
+subsequent recvmsg() calls to fail with -EAGAIN.
 
-drivers/net/ethernet/intel/ice/ice_main.c:ice_prepare_xdp_rings() {
-    ...
-	status = ice_cfg_vsi_lan(vsi->port_info, vsi->idx, vsi->tc_cfg.ena_tc,
-				 max_txqs);
-	if (status) {
-		dev_err(dev, "Failed VSI LAN queue config for XDP, error: %d\n",
-			status);
-		goto unmap_xdp_rings;
-	}
-    ...
-unmap_xdp_rings:
-	ice_unmap_xdp_rings(vsi);
-clear_xdp_rings:
-	ice_for_each_xdp_txq(vsi, i)
-		if (vsi->xdp_rings[i]) {
-			kfree_rcu(vsi->xdp_rings[i], rcu);
-			vsi->xdp_rings[i] = NULL;
-		}
-    ...
-}
-
-ice_unmap_xdp_rings() only restores the q_vector->tx.tx_ring pointers.
-The clear_xdp_rings loop then frees only the ring struct.
-
-ring->ring_stats is never freed on this path, and once the ring is gone
-nothing points to it. ice_free_tx_ring() is never called either, so
-tx_buf and desc stay on the devres list until the driver unbinds. Each
-failed XDP attach or channel reconfiguration would add one more leak per
-XDP Tx queue.
-
-The normal teardown in ice_destroy_xdp_rings() calls ice_free_tx_ring(),
-then kfree_rcu() on ring_stats, then kfree_rcu() on the ring. Could the
-clear_xdp_rings label in ice_prepare_xdp_rings() do the same full
-per-ring teardown instead?
-
-That would cover the ice_cfg_vsi_lan() failure as well as both failure
-points inside ice_xdp_alloc_setup_rings(). It would also make the
-separate unwind in ice_xdp_alloc_setup_rings() unnecessary.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129055937.273668-1-lee%40jaeyeong.cc
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130055650.6864=
+83-1-rhkrqnwk98@gmail.com?part=3D1
