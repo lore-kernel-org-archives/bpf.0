@@ -1,50 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032263;
-	b=Bikg/IvuJOXwRTAufX24XshMRs6Gxk/yvq3jdlkfgzFzXseRJDQeI6nNFKX0Hb9TRf23
-	 rzTFKlfAC668VozCV/edLt15NqA2O1WP/LOe2nhpktiCtkkkAzeRWHvhFfL8qwY5MGgNQ
-	 d+EiYQeD/BCO1eIYiXzp+Vj3RkzYeDm4PidEQs/DolrCByy2I/JNevVssmVxN0fBzcPEp
-	 yKHDdq7sraq+d1DDWWPvGV3o/HzHzKqPeSmUfiOUIczr4NBipz90drTuKuyvgvsr2thNw
-	 nHkD2OjKuUNItWBw+ZqFQcxsuydSmPIRk0fc3nG1vWWJWsVLqYhhim+5gDvST3U+tNw==
+	t=1796033468;
+	b=TmWMQVilpGV9jdh6cVcPUuBM0Df+sz8A2qndWk0l1Ot8QQ3JuuLZjPR42bOsw8toZuon
+	 0Q8dyIBceSrM5jbRqaWsFMRYoRjxDw7dJC1PXpOsHZNSrZhYgcNYKqLkuJf+gazTJPp95
+	 0Fgi0qJgtZDYq405RCLPh45aYrRnT4M5wcX30r2WwAjGQqm4Mp4kp79il3C5GaxJAEGpG
+	 e5b/zDLgYBSwywqU27OtV6+1BH9K9vWREvEM78ItVesCtuHvwzu2XNpDN/lsciHG+rVor
+	 ZUhQGie+TGSYqlSimBaDkK7YNMVzvE8h6aOjNUu81RJpmQR7PeaqVnfVDE3L7pa5QHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032263;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=Hu7CqjJm1ASOq89K1ALmbiEQL/VVELUyjwr6ve/PlE8=;
-	b=ejjK4fhPQpPOlwAUtEwY7ow21o9mdlHddmqNNEm+x7f4KCsu8b1TOKnq73cd+gczKQVu
-	 sKZhZpnGptLBIKfLxRIjPnNzr+uINIZ2cooOgpRVGeJ+4125OUlMlpgc4EVi8BT8Af5qU
-	 sQEgvDJ8rUnR1LA+YVCz0WkUBBssMKel2giTaAMzTstiLUGR1QkDOBvP2e9pk/ucFNMva
-	 nKBo7X13P1mBbzuLGVa3vdtH313aTYj6krxdH7Uf4R/kTKaeD65MeCE5SdOhSG6xly0PO
-	 qV5prQd9wqH+tnxLEipb4bv+dTZF26D4PtSH3JO3xdhe1CxIj4V/uNJtHbUqOdRNUMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033468;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zAgG/+yspsokeAfWiv2bYM5arPE+3xOuj36WClXPxpI=;
+	b=ebYDr8M0kIBNCpeOXMOZ9idLmFbPq+bJzLGodMTx3g9rmefrdG7iJo1XaXM9uGQNRemV
+	 QvMJZzmA68gK3qtuN5scu7LfG/pp0MqekfFW+ICJufrwgmLmMEmxk1hBBLjrKSt7yFFYD
+	 xTYhm3y15oYbdR2WyPTffVA3tFGIukDQy6cCYqiSthkAxbXIUK0BwJbHiZgkFbZaVlLkX
+	 v+z/3NG3VXIAr9a93HH0ceDb98IPuNShEKwmyv6SMHuVzB9M3FixoTArS1qFXo9pyVPlx
+	 g8N/c+H9PGl+pRRjTDQ+Dw+K9EKv05U4D8lOvTOmnfYe2aILV1TTOSNNEIiB9w7G1Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5CB5E606A331;
-	Mon, 30 Nov 2026 09:51:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CB5E606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8BxNrUDRw1rcj0kAA--.8632S3;
-	Mon, 30 Nov 2026 17:50:59 +0800 (CST)
-Received: from [127.0.0.1] (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJAxFs3_Rg1r9D04AA--.53616S2;
-	Mon, 30 Nov 2026 17:50:57 +0800 (CST)
-Subject: Re: [PATCH v3 5/5] LoongArch: BPF: Add support for arena atomics
-To: George Guo <dongtai.guo@linux.dev>, chenhuacai@kernel.org
-Cc: hengqi.chen@gmail.com, guodongtai@kylinos.cn, bpf@vger.kernel.org,
- loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261126034048.7370-1-dongtai.guo@linux.dev>
- <20261126034048.7370-6-dongtai.guo@linux.dev>
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-Message-ID: <12faac41-62be-eeb6-5706-7788e0a923d1@loongson.cn>
-Date: Mon, 30 Nov 2026 17:50:55 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YzQyjGV/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C739C606A320;
+	Mon, 30 Nov 2026 10:11:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzQyjGV/
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 69FEB1F00934;
+	Mon, 30 Nov 2026 10:11:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796033467;
+	bh=zAgG/+yspsokeAfWiv2bYM5arPE+3xOuj36WClXPxpI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YzQyjGV/d94RasbwJKgzxbULUjRFtkiFzfnjfA/6AhU9674Q0yv6Riqy/WsKzomR+
+	 L9tmzXwJtZQ8HzQd1oEsXE/UgrkWzFogqkheUQo7sXdI+wLF/BzrlakaXJUcrCBDO2
+	 KXvnac24OyXJh5z8T5KQ9FrUlN1WUY1DeRjAk4NZnVEeirh0W9iJLA87nxGz91EB5c
+	 hXNvE3aTm+t2QqUWcAF3DzOPqjo+O/lL3Fzc2rhWzWGl3zgtBqSNNdo04Ri9oSdcYi
+	 Kzy086/CmfrwygTjvE9uIx16GTyDLjzL3EdLLcvhv/z8d5Bge4udaeyg5cM3JJU1vX
+	 gJYK3nFNEHTGQ==
+Date: Mon, 30 Nov 2026 12:11:03 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
+Message-ID: <aw1Ltw6fvcuDX2sq@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
+ <20261128235808.2369970-29-jarkko@kernel.org>
+ <awzSm7-0rV-fR9bx@kernel.org>
+ <awzh6QL5y30wmTHr@kernel.org>
+ <aw0cgk4LT71qxZj1@kernel.org>
+ <aw0fSTHHo9vMYyEH@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -54,116 +90,158 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261126034048.7370-6-dongtai.guo@linux.dev>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:qMiowJAxFs3_Rg1r9D04AA--.53616S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxGrWrZF48Jr47Wr1fKw4fXrc_yoW5Gr1xpF
-	4kG39Ykay8JFW2gaykJF1UCw43Kr4rCrZxJ345Jayxt3y3Xr13WFy8KFySv3s8CrWvkryx
-	Xr1q9r9Iv3W3JFgCm3ZEXasCq-sJn29KB7ZKAUJUUUU7529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUB2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07
-	AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWU
-	XVWUAwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI4
-	8JMxk0xIA0c2IEe2xFo4CEbIxvr21l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
-	Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8Gjc
-	xK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0
-	cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8V
-	AvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E
-	14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU4oGQDUUUU
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw0fSTHHo9vMYyEH@kernel.org>
 
-On 11/26/26 11:40 AM, George Guo wrote:
-> From: George Guo <guodongtai@kylinos.cn>
+On Mon, Nov 30, 2026 at 09:01:34AM +0200, Jarkko Sakkinen wrote:
+> On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
+> > On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
+> > > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
+> > > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
+> > > > > Verify the userland_open() control object, namespace sharing,
+> > > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
+> > > > > and userns_set_idmap() uAPI and security invariants across privileged,
+> > > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
+> > > > > 
+> > > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > > > 
+> > > > 
+> > > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
+> > > > 
+> > > > 	$ make
+> > > > 	  make help                 Show this help
+> > > > 	  make list                 List available defconfigs
+> > > > 	  make download             Prime the download cache
+> > > > 	  make sdk                  Build and cache SDK toolchains
+> > > > 	  make configure            Force <BOARD> configuration
+> > > > 	  make savedefconfig        Save minimal <BOARD> defconfig
+> > > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
+> > > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
+> > > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
+> > > > 	  make ssh                  Open an SSH session to <BOARD>
+> > > > 	  make burn                 Write existing image to DEVICE (does not build)
+> > > > 	  make clean                Remove build artifacts
+> > > > 	  make clean-sdk            Remove cached SDK toolchains
+> > > > 	  make lint                 Run linters
+> > > > 
+> > > > "userland" target builds a a hybrid ISO containing a bootc/composefs
+> > > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
+> > > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
+> > > > environment because I needed something like that for testing lockdown
+> > > > hibernate patches.
+> > > > 
+> > > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
+> > > > BOARD=tpmdd_amd64" running the kselftest:
+> > > > 
+> > > > 	TAP version 13
+> > > > 	1..1
+> > > > 	kselftest: Running tests in userland
+> > > > 	# timeout set to 45
+> > > > 	# selftests: userland: test_smoke.sh
+> > > > 	# TAP version 13
+> > > > 	# 1..17
+> > > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
+> > > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
+> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
+> > > > 	# ok 5 UserlandUapiTest.test_create_flags
+> > > > 	# ok 6 UserlandUapiTest.test_get_nsfd
+> > > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
+> > > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
+> > > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
+> > > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
+> > > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
+> > > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
+> > > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
+> > > > 	# ok 13 UserlandUapiTest.test_share_nsfd
+> > > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
+> > > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
+> > > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
+> > > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
+> > > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> > > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
+> > > > 	ok 1 selftests: userland: test_smoke.sh
+> > > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+> > > > 
+> > > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
+> > > > 
+> > > > Generally I plan to make it model based stochastic test with seed
+> > > > printed at start so that failures can be replayed.
+> > > > 
+> > > > I've used model based testing lately very successfully in my Landstrip
+> > > > stateless parametric agent sandbox (compatible with Anthtropic's policy
+> > > > format): https://github.com/landstrip/landstrip
+> > > > 
+> > > > It feels like right way to go so that the syscall interface can be
+> > > > actually stressed.
+> > > 
+> > > It's also "crypto-ready" architecture. I.e. given that entities are
+> > > inspired by confidential computing workloads, there's a clean staging
+> > > phase, and that provides integration points for having cryptograhic
+> > > measurement, if that is ever wanted. Obviously, that would be still
+> > > non-trivial problem but architecture is doing best effort on helping
+> > > to resolve it.
+> > 
+> > This could be useful actually in lockdown-hibernate. It could have
+> > more zeroing host OS state mode as long as boostrap can decrypt
+> > the container after powering up back from S4.
+> > 
+> > Unconsidered idea, and partly off-topic but had to write this down
+> > as lockdown-hibernate is active review process.
+> > 
+> > I.e., possibly in addition to PCR 5 trampoline, it should have
+> > "container mode".
 > 
-> In order to support the atomic instructions on arena pointers
-> (BPF_PROBE_ATOMIC), add the arena base held in REG_ARENA to the address
-> and add an exception table entry for the memory access instruction of
-> read-modify-write, fetch, xchg, cmpxchg, load-acquire and store-release.
+> In container-S4-wakeup the same trampoline would be used but I'm
+> thinking could you only sign a critical portion of the RAM and
+> forget rest and wake up rest of the state from a container.
+> 
+> Might be a bad idea but highlights how important it would be for a
+> container abstraction to be relatively opaque object so that other
+> things like authentication and power management have also room for
+> consideration.
+> 
+> I think where the design is going wrong all the time is to consider this
+> as Linux namespaces feature while container is actually more like "soft
+> arch" and the feature that I've been doing can be imagined as "soft
+> kexec".
 
-...
+I have now rudimentary model-based test. Initially it just generates a
+test case per category but before I push this I'll make it generate a
+bunch of test cases per category; each randomized per run.
 
->   static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
->   {
->   	const u8 t1 = LOONGARCH_GPR_T1;
-> @@ -429,9 +436,15 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
->   	const s16 off = insn->off;
->   	const s32 imm = insn->imm;
->   	const bool isdw = BPF_SIZE(insn->code) == BPF_DW;
+I also pixel-perfected Cells-emulator quite a lot and it is much more
+comparable than the one in this patch set. These obviously exercise
+also kselftest/cells/userland stack. The test is now in fact in good
+shape enough that it would be easy to to make it even cross patch
+set compatible.
 
-...
+Example output:
 
-> +	bool zext = false;
-> +	u8 zext_reg = src;
+	TAP version 13
+	1..1
+	# timeout set to 120
+	# selftests: userland: test_smoke.sh
+	# TAP version 13
+	# 1..6
+	# # seed 0xdeac25bb4153280d (replay: USERLAND_SEED=0xdeac25bb4153280d)
+	# ok 1 reproduce 
+	# ok 2 lifecycle 
+	# ok 3 idmap 
+	# ok 4 mounts 
+	# ok 5 cells 
+	# # landlock: Landlock not enabled
+	# ok 6 landlock # SKIP
+	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+	# # Totals: pass:5 fail:0 xfail:0 xpass:0 skip:1 error:0
+	ok 1 selftests: userland: test_smoke.sh
+	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
 
-...
+Yep, it's again landlock ;-)
 
->   	switch (imm) {
-> @@ -502,15 +515,14 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
->   			emit_insn(ctx, amadddbd, src, t1, t3);
->   			break;
->   		}
-> -		if (!isdw)
-> -			emit_insn(ctx, bstrpickd, src, src, 31, 0);
-> +		zext = !isdw;
->   		break;
->   	case BPF_AND | BPF_FETCH:
->   		if (isdw) {
->   			emit_insn(ctx, amanddbd, src, t1, t3);
->   		} else {
->   			emit_insn(ctx, amanddbw, src, t1, t3);
-> -			emit_insn(ctx, bstrpickd, src, src, 31, 0);
-> +			zext = true;
->   		}
->   		break;
->   	case BPF_OR | BPF_FETCH:
-> @@ -518,7 +530,7 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
->   			emit_insn(ctx, amordbd, src, t1, t3);
->   		} else {
->   			emit_insn(ctx, amordbw, src, t1, t3);
-> -			emit_insn(ctx, bstrpickd, src, src, 31, 0);
-> +			zext = true;
->   		}
->   		break;
->   	case BPF_XOR | BPF_FETCH:
-> @@ -526,7 +538,7 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
->   			emit_insn(ctx, amxordbd, src, t1, t3);
->   		} else {
->   			emit_insn(ctx, amxordbw, src, t1, t3);
-> -			emit_insn(ctx, bstrpickd, src, src, 31, 0);
-> +			zext = true;
->   		}
->   		break;
->   	/* src = atomic_xchg(dst + off, src); */
-> @@ -553,11 +565,30 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
->   			emit_insn(ctx, amswapdbd, src, t1, t3);
->   			break;
->   		}
-> -		if (!isdw)
-> -			emit_insn(ctx, bstrpickd, src, src, 31, 0);
-> +		zext = !isdw;
-
-...
-
-> +
-> +	if (zext)
-> +		emit_insn(ctx, bstrpickd, zext_reg, zext_reg, 31, 0);
-> +
->   	return 0;
->   }
-
-To make this patch easier to review, please split the refactoring
-of the 5 bstrpick.d zero-extensions on src (using the zext flag)
-into a separate preparatory cleanup patch right before this one.
-
-That way, the preparatory patch is a pure no-op refactoring, and
-this patch will focus solely on the arena atomics additions.
-
-Thanks,
-Tiezhu
-
+Br, Jarkko
