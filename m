@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055014;
-	b=Le5I5ZqN4q99bjjryY8MsQGfFSp8/iiwDtHUqfvFREKa0FU8u0cqaJry7WX0fKHP7wwO
-	 0Mu977/Pxlh0Fc92Pi3t5X4eSPP/fYAd3NXEyDrLMEi8vlvtfOVXDbD24LlRs/Uaopjg1
-	 zPtJPFcgoabxN6pHIvew9B1vnl2hgt+mMCPV103Ccr19jF0l1WQkVrtYIiRTs6P60/M4O
-	 OmGWLGXRtk/1aOp4MVDMVqnqT2gxpVGQB+vaa8GgvlsAqSV8IZviY+oP9S4Lwnp1OofSs
-	 pZPPd/Zuoj4rEwge7n+2hZCGISPkech2Unb31tZuRSjFuSRQsUHmG+eAEkXRAqDxF7Q==
+	t=1796055015;
+	b=mOfInNCmZNHYGAuextlNozycdbwl/QlZK3EggPrAEJGFme4FLPukBETnDdjheMk4wQCC
+	 XqG0FVgpQtlIS2C1WXm9suRuv8s/S8+aAUTqmXuHGHASp9ipOKry1ENLuNpbynH6ovWrW
+	 QSnbSbh2xlqWoUyqpv/2rTXFrCIdyqFS0ai4GXqjLNjdEZF4yl+FjQd+9SFr2Zmq59IYC
+	 Fm0rHc8CiB20UZg8+tjmsNd09obuMDEA375QVeP9vZlBtcBlpjoX5eO57TF1vb+xuio4a
+	 Eu8dAvbg2iwsfjk0zcpxct6uGgXihbD2bvL/VH8Bo3Q249YmuAJXWGoAW466oTnTclA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055015;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=5WpZW3JnR1rgL7FDbS3qTu3sadNnCifxpzXzt+BguG8=;
-	b=xc9qYolYTmQWh+Jnt6wsLpnp7laptGmy+uo/NMJC5EE3tDWotAEfdvK3NK+7giiCZe1V
-	 NmzD6VdGFqkFhE/OSrb9IrskFj8p5jTfFjcHYrEkUfHG8dRKHFV+Bqm/79PdN6kYjrERX
-	 1uJoqJFXHrlm7gqb3mdMms7y7DStkC4SqaRLRLURRRTVnkrtIkzedh4pgV5pccQ1FtcwH
-	 Ge/ymjZvuW88V+hQHT86T1KFoYB+O6t7W+02wgwR9dxJ0hxl63jDXJQmXA+U+GH71d0Za
-	 ZmyjNjaR6R4/Q+CAmj5pYkwpKuHeaGolcrPcOQJdnp5KKsAL0C6PZOg/tdn8c+EC5mg==
+	bh=PXccZAJ+Wt/OMIInyayag8YEE2SXzKFLPLgAMvvmDBE=;
+	b=d4AqWeyA7rqkA7pjhq8ZxcaLLUChAFPRQVhnTzAAjQPA2fsOmg/5HZA8zHgbTozwEuYM
+	 YHhIRy31ZzIB/3Kl2wVd0gMCyFVIeXCi+PjpIISgjYmkp04ODtLOfNJykz2CciuvhcErm
+	 FLbvw4MNMoIdsIHelC0h6OtmerL6K5myBzbAiDq1o6dzuGEeLNJmExGemr7sHBh0HATFR
+	 Ok89j/YEs5QmW2wSgXUhWqPbM3SdV2YQqc2rX1fgBWxThQavq9Qz22WewY2umZveONRwU
+	 wBbQS2ZmSMUnNgnNQZVyrd02U1EQqs0jfOobr1zVjWlDEuAuP8VNFf4VXUc2WfZmnNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cN0N55Sj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzWG2ZVT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 397C0606A693;
-	Mon, 30 Nov 2026 16:10:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAEE0606A33D;
+	Mon, 30 Nov 2026 16:10:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cN0N55Sj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0374D1F00A24;
-	Mon, 30 Nov 2026 16:10:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzWG2ZVT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A4F91F0089B;
+	Mon, 30 Nov 2026 16:10:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055014;
-	bh=5WpZW3JnR1rgL7FDbS3qTu3sadNnCifxpzXzt+BguG8=;
+	s=k20260515; t=1796055015;
+	bh=PXccZAJ+Wt/OMIInyayag8YEE2SXzKFLPLgAMvvmDBE=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=cN0N55Sj+WC807NEk0ohUdF3p0hTbhqKGvXFYsBvwto6IpmDOYGIHNW0uZ0xu/iHV
-	 sHSAW19yaty0/ZJshiwoy8/bzywRMAgqsoQLIbCS08jD1NU7QeXH2ibkUF0+AhbNCj
-	 oRlI9tW7EZaWyopnd0AGHSXi3J6rXqqSlj1hXGGGgbGqYVVXg2WkUc7tkiFdmeIQF3
-	 escce2947iwncYanDyOQnTA/l2EEMqUwhjhuazz+qDE0cpCh1EdmjzkOk+QYbzTxVM
-	 pVPI+/Ajf4eHoMQPW7QJPFYUviQO8wH6y0WSf/cpMFnj0juvFwRdXzY3qB/Jv1gHWj
-	 RXTN8cHURtY2Q==
+	b=kzWG2ZVTKeB5Ni8w/QoWdP/aLqTBHRrYx1FnVHN71BHlT89s+4GsXgDFvt03yOeJ/
+	 3WIDUrBNrqNmkpef0O8YAQZdWKZ8zHh0B0xvZJjmvplYUnDM4akOYe5iPvIeNwtFfv
+	 nq2iObLP4q7XB3DZUMx8HkqL8Y79qjROakoq7VxEMAuvNS44NYtuxstPBoWrizrAgW
+	 s1wsIZ6LXNa0ZrXV/DuzDt0kFsw7I5vNkLrCY9APr09gazr5KlcKtdJ3R2HRGCkIo6
+	 p7LzRMGVzKDTEQ5Y92EgESVP1B0R0ggn9/sOkOdghMetAY392u9UZBcFq8enppz8Af
+	 3TeJU6ZLH1jdg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB7B039E4DAB;
-	Mon, 30 Nov 2026 16:10:13 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 717CB39E4DAB;
+	Mon, 30 Nov 2026 16:10:15 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -54,40 +54,41 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] tcp: fix CA module refcount underflow in
- tcp_v4_syn_recv_sock()
+Subject: Re: [PATCH net] net: reuseport: honour SO_LOCK_FILTER in
+ SO_DETACH_REUSEPORT_BPF
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179605501249.3403811.13807749240665028294.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 16:10:12 +0000
-References: <20261124062625.264148-1-jiayuan.chen@linux.dev>
-In-Reply-To: <20261124062625.264148-1-jiayuan.chen@linux.dev>
-To: Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: netdev@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com,
- kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, fw@strlen.de, daniel@iogearbox.net,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org
+ <179605501400.3403811.14566651768406430340.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 16:10:14 +0000
+References: <20261122-reuseport-lock-filter-v1-1-a3e5324c8d55@gmail.com>
+In-Reply-To: <20261122-reuseport-lock-filter-v1-1-a3e5324c8d55@gmail.com>
+To: Wong Steve <shyckless@gmail.com>
+Cc: pabeni@redhat.com, edumazet@kernel.org, davem@davemloft.net,
+ kuba@kernel.org, kuniyu@google.com, willemb@google.com,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, martin.lau@linux.dev,
+ linux-kernel@vger.kernel.org, horms@kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 24 Nov 2026 14:26:24 +0800 you wrote:
-> Issue found by sashiko [1].
+On Sun, 22 Nov 2026 08:17:26 +0000 you wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
 > 
-> tcp_v4_syn_recv_sock() creates the child with tcp_create_openreq_child(),
-> which inherits icsk->icsk_ca_ops from the listener without taking a
-> reference. The reference is only taken later in tcp_ca_openreq_child().
-> If inet_csk_route_child_sock() fails in between, we go to put_and_exit
-> and tcp_done() ends up in tcp_cleanup_congestion_control(), which puts
-> the reference unconditionally. The one dropped belongs to the listener.
+> SO_LOCK_FILTER lets a process lock the filters on a socket before
+> handing it to a less privileged one. Once it is set, the existing attach
+> and detach paths reject changes to the socket's BPF filters with -EPERM,
+> but SO_DETACH_REUSEPORT_BPF does not check SOCK_FILTER_LOCKED. So an
+> unprivileged process that receives a locked socket can still remove the
+> reuseport program, which then changes how packets and connections are
+> spread over the whole reuseport group.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] tcp: fix CA module refcount underflow in tcp_v4_syn_recv_sock()
-    https://git.kernel.org/netdev/net/c/431f957cb67c
+  - [net] net: reuseport: honour SO_LOCK_FILTER in SO_DETACH_REUSEPORT_BPF
+    https://git.kernel.org/netdev/net/c/2b63c96c723c
 
 You are awesome, thank you!
 -- 
