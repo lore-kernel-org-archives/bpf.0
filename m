@@ -1,100 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796066436;
-	b=VbDm1eNlvYKzS8GjM4ZX04IrKeSemasG3NrNtxTFUqcqkMfaja+XR+QvqUY5TCa/qjEt
-	 JmjTqNHpdR3CfoaoxtfImNnnPznzyc0Vc2pC49qy0x9+vW7oGXQb8UiE1lbUs8r3Vnc6O
-	 TR1qS7QlP24QVaN+lwkpjTGvm+j+//8mf6KrtmRpL8032onOWWyYyrx4BHFb14Jhv3LPV
-	 REN/RDFD6TyTEBwFCMxyo3u89/Hw9wa2Zc6uyZns/ky4I3XRps72/oez+spw45q4att+5
-	 jEnma9Fo8gwLseAZeOkjqmIMziXarhLzNh8NWAORSkkMXZS/HzQk+huOoV8DoYrvZEQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796066436;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796067173;
+	b=yihGhMaGg7QFU5HjIBdWk/JMXHXjl1oI8hRdsDpbwMmngMoSr8PAlzzok9uS6aS0K+mJ
+	 V6XYpjUStq7/HdeqTphp4LkiC8mvCfCRCnbbirbG2eljs+/Mx6YhUSit5K8mwx9jWI5ct
+	 Jdl2HYN3kupickTMijx+4gHJvwbogatnD3wzr6SM6xmk89L8tAxdMH61k7Se2o10hw92R
+	 s2pONrWPTQlGTEhnXnE2nrOsQkrT+3wBCfSi41UEas2kcxTZtWeSJj95tCfSfrzoGBZAD
+	 f65qf92hMT8xCF0tHSsTf5CMJtlMMmPneo7hu2BeqAxzrpy6qzLNVFKBIQbwAM3s53w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796067173;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Hhh8312VPXRNVlIzUlxtd7mx4IMGQU3qFPnBJvJV7NQ=;
-	b=UXY0rOHEjQh3avUUo/Fl7isyGcNIOE2RVZC8OXU6gQVJgMXOtNATCldDg9stfYEVscHY
-	 qdPpzYnUJsgHx4wNl8Y9D7RnDzktlJBf0PPaOYVMFuotHO27Jyi5C2nTi7zJm5AUmMNnP
-	 19xdCiyv7Ybg0car/veNSb7n9ZDT/JIkr/GZprnCWALMOTkSOmUyDkxcZJe+9CA0EVf80
-	 x6Z7YHyTa4Ayo+Ovrdn0DMZb7kpVtSBlB/zTSpu3x1/Qd3vNd5pWViRFvA8ZLG4/EHZPa
-	 Buxvxyesx3avE6RzaHTuOJWfhWVatIRl+u6NfB7Z1ESLLGh6k6Di6N9+2H71HQ/JNog==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=bIkf2a1YClCjVcNrv0nJWlD1UQVq2Lnt/JFCet4xaj0=;
+	b=KokCsO4MjiJy4gNOL+iqxA3Dpx7KpXU1N+4IVwGP9icXk7BNqIccTwDbEzK5UmeOwzx0
+	 5jEzI0RGN4sugR9Gq5qq8w0L2XhUq0PJHH52Yia0GofGDlP6/4Md5FF/Vn9jmPm3elILf
+	 JrjVocgoGoWAy2Cq//R7f2Tc3Q1LTiedo5ywaFZ6i/6joglVdBFWmwnMFHnXWIuis+rPU
+	 KxmrOmGl8aSgVVzisyfBLN31eXKrDyTPl3OOjUl2Wl2juS60vmNoVv+pYCNJ+TgsSSTiL
+	 X8fqIsCeOdMx0ruOgURDUqZY0K2PcEbvZmVzizesb2lr4nd3pXkHmEaDhqfIOlSGRaA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MlpB9APd;
-	arc=fail smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OGxlrLI4;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60A6606A320
-	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 19:20:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A60A6606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13753606A32D
+	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 19:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13753606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MlpB9APd
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c51c294cef6so465090266b.3
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 11:20:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796066434; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DCITbT3XwK2yXMH+V/VNsKZw2jwd6/CWX+hojqsui9oazfWIcHNq+WCHPawbzZ918M
-         DCs7DJ7jQluOp5Ca6aMN7J5kt5Ui4betPa6m6IjaKY4PMW+edgZaAsGmOcyK9bLQFPvq
-         lWrqbG+OhERZLRZ5eIrY/SPyvWHvZqYz79xBXUIFTG9zkJdjxm69C9mGOZL6zTRuou7n
-         ba0Kb1W7gSZhMe262clUzIuxIfv044KIVK1TK9gcoclLrgAgXzo8/GWEBRbLSBYu8YW2
-         PS0ENrE2SXHz+RZJKzcRW6LPrYlo7aAUmNMWI4r/kjUOJJZJTvUGJtQ9vA+WKjQARSkJ
-         Show==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Hhh8312VPXRNVlIzUlxtd7mx4IMGQU3qFPnBJvJV7NQ=;
-        fh=VosCx18ervxmYt091Z0lMnsJA9t4WJ4s65W6XYR30LE=;
-        b=MFywIXxTq8whgfQ/T6ZlDxVCKCSPDO/7eZurg9S8rRW+xyTXpqon+Q1O6mjn9pA8aX
-         kj30Qy79/0pjSm1uSuJVVxv602JmtmVJdkbXbqbbzHihrNxWJYd3AvEqERrBigRWNj7w
-         L7eEED9tri8O7A8IhNagxjFfLF9AAXJqwpsPwallVZsQHkcubz01fXVyvrOmsnoQ7ctL
-         pG7rpA1QAcS0kl012lDPr+NqXywx4E7wjy3wzBX5BIxkV5bSsmcWcGeLU0/+EDgb5h7k
-         lLSjBpzgh8w6KeLh/p8oUAmGysCuPvv0qC0LzEtpleK4PEz+ZGCtGb1E7GQsm3szids4
-         5waw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OGxlrLI4
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386ad819860so5231457eec.0
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 11:32:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796066434; x=1796671234; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Hhh8312VPXRNVlIzUlxtd7mx4IMGQU3qFPnBJvJV7NQ=;
-        b=MlpB9APdnN0GpK+4NNfOGJtcsEZE55HzqteBB4tUWX0550e2maQLQ+v2gOSVjdHXTt
-         t9l9adyhx5YbD4Z+LTnsBVNiA814NCQXR8wtUQ2prVpmhnIROwJQ7oMRSUiYDbspGkn9
-         VeE9snu+Otx437Y5HuRlLYZ23k3GqE6swPHX8QXlJDWZde6OmdGn3JWeZxOfOhZcdDzi
-         Kpuj0GODe6d9jg99Owt1Jp+2h/4jTVMzZ7LhOw+45b8lcaeQr5bYoqtU8g2Kq6As5yXH
-         wosm12nqC3XMpCSWS+1HwYzSA0ijx4+9cgIY/0tvc90esNi+/w3sg3MFnWLGSMnCAjyZ
-         4Clg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796066434; x=1796671234;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796067172; x=1796671972; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Hhh8312VPXRNVlIzUlxtd7mx4IMGQU3qFPnBJvJV7NQ=;
-        b=C+AtdKwgKnaoECIbNr7fNxpCIySAZal0VvBuTDxlb62yqwAJGhwgsh9aizK/CpB5T9
-         pX50wnfeXfrny+D+r24cZV4MN5ljtVECIBTOI/hd6iSa2l+wicptGH/sY/xB8Ga0D322
-         ZMb4nAxNNFbBj90QyZXZimcG4EzA5aATzYRXLqDP6Un08fUAqBDgYORXLhRnZjPlIiAl
-         YrHg3CalcMjTs1pQX/WfnHASej0vUZ6SNqS1tJd4eGUkJQXv+6X1nyBvnoiQl4bTEez6
-         V+Vxm+eod63i2/iDnVn02VTOXt/Nj9BxnDZbNqdso9WR24WA8m/ElaxDXho/Mbu0cB5G
-         CUdQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCuoyOiJXbmikr904EbT4MeuEb6zjMOFbHMDSvvBKVlr9UR/CSwD8MrRg35mPphq1u0I0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z817pzft8BRKxGq5Aee0bFtty2zz//8BZIM8xiK/1aYMZ40Qg7E
-	i70FsN20M0aOG3V0cBaKsuvJ0bctlC8ZFxFuXQLNuY2Gw3L0ebzgx0Lcf9nsuSR03QscFHrll7C
-	96BEehjh5B0c/ZEWAE0OWlb2E38bF5dHa0OmOjIBp
-X-Gm-Gg: AZFdTZdQJHTyzm33lVTqv0Ii4iU7BFgvkxkLrFJNOs8z3RwhPxk4Djy6ZFhWVZ7IRCT
-	hLZNXruxojXbRJhqhRq77LH4VC+P5lyir8+Qf/hTOjDJ54F2t15DX7EnwjlS4VEp4MK2z3u9loF
-	CBOdvA63nyMaiR1W7aZ46yjfs1HTj90ToaCpiiNYbRhJVo6Bclcfa2to02f6BYL8A646WPdLuYF
-	iF9ykY+aaICiyjX31yFb0AODzEPbrcVwurkYEf39syby+ih9zKeFZbyFJFmRoisJ4QhnvFHseW9
-	CYA5F8fQylPlgiiToEtWUfFkJUGZDjevzKxRTGc4u3giFYHRUPHJvygkXyN/o1/+iMXMcxeiZQe
-	NaOSg4szEh41DoyTZgK7wSytN2XfE3HnvZAl58cGM6pUnALC9N2V8et/Jk9E=
-X-Received: by 2002:a17:906:240e:b0:c4c:eb17:3da with SMTP id
- a640c23a62f3a-c513ab09d39mr1811032566b.22.1796066433327; Mon, 30 Nov 2026
- 11:20:33 -0800 (PST)
+        bh=bIkf2a1YClCjVcNrv0nJWlD1UQVq2Lnt/JFCet4xaj0=;
+        b=OGxlrLI4sHyXtKCzxrd0TRSFvYZJWLnan2MGsbmtYgiWzNarOu9g0fWGvtkZlylJFb
+         175IaHzkoJ6lAg3qp3KAUuR/e+awu6vw8KaxC5nDhLnakKZY8x8C19ubDm29h2rramKi
+         KFtzVIUOMHvOZh5lASisbi24NPXPyAhHc6hR/NmqWM0C6PdaupNlWjM3xxo+x3Y12+hb
+         bPgKZ/Gj7I5eFsbTndMBTQg2GcafYPmRBPQd+g5Bu/z5res66V/lGsb5SEWVPQpny7ZF
+         Qb/H10sv9Ryjh/aEr1v1M8YRibkhxpb3k8zV9u+M2zIqK8XUCUZdYPbPHlQye32FR5GZ
+         tgnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796067172; x=1796671972;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bIkf2a1YClCjVcNrv0nJWlD1UQVq2Lnt/JFCet4xaj0=;
+        b=G7HNvKqSPXdrlPN5h6a6FeN0H0Z0wRuBEwOsHaFQfPY0zH5fPNThXePBLz5xz/1dJH
+         uF6qsb9DX9B5gfGpKHzUzfDYDRGRxxa/35S0usPYv7qEx69qkVxt0S1bXPb4Yutl1R7a
+         h0xOr1I74HA4Zu1xbvPGma5Wh2/HMQAXmOHpr+VmF1y3sSSMFd4n7tnpiCu2t4zE22TD
+         n2jb3s3D/5jOsbK3F95/coA3/BfwmOWaK7KtY2bYfYmBwF9Z4Vdiw/SpN9n2G30wcWQr
+         FtgONVnnr04XUGzGdga0G5+Zd83/c207/0pZY7TymgzuDnL88uUbXHjtfwz+kfm2/uDn
+         Tg2w==
+X-Forwarded-Encrypted: i=1; AL+hErFhbDXiOxUu2Azer35oDsrfXy1blDE8Dy5nAxoLEstsrJYfK5QcZsAN3kBD7PENU4GFaJo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/cgVZRl0NLqkO76oNTHxK6nPPhMUkp20jyIHutvsNoAQg5ACjo
+	edoiCfl29ee8fY1ovb+bhG8ISl+rdTyT+IGqXYTLT85XtcpkmI0ceuCchJG8c1Lgcjdxt493V0H
+	Q/ZIAThg5Eg==
+X-Received: from dybou2.prod.google.com ([2002:a05:7300:e5c2:b0:384:c70c:3c65])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:269e:b0:376:5b99:a816
+ with SMTP id 5a478bee46e88-3856c2c3fb4mr33170224eec.3.1796067171665; Mon, 30
+ Nov 2026 11:32:51 -0800 (PST)
+Date: Mon, 30 Nov 2026 11:32:48 -0800
+In-Reply-To: <B9100586-CCA8-4A7B-B72C-40566CD32DB5@linux.ibm.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -103,49 +78,61 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261106-lskel-struct-ops-v1-0-a4486ffc79cb@google.com>
- <f5a22a46-0fd8-4739-bf11-a20e0b3a443b@linux.dev> <DMR088J2OR6L.9TOD4IDBHTZ8@gmail.com>
- <CAGn_ityW5Z+JEcTL9wKnQOgLXhjXxC357Q=h95AgR9xP+pcmjA@mail.gmail.com>
- <CA+OvW8ZADPDZJYURT+a2kwvWcsgdJvzP5Q9sJuvXnnL2kgZ2dQ@mail.gmail.com>
- <aw29CkSnTXrly6az@gmail.com> <DN8R5S3LNSEC.3PYC9L01LXHW9@gmail.com>
-In-Reply-To: <DN8R5S3LNSEC.3PYC9L01LXHW9@gmail.com>
-From: Sid Nayyar <sidnayyar@google.com>
-Date: Mon, 30 Nov 2026 19:20:21 +0000
-X-Gm-Features: Aa3M54qmPh_FZVcLziBFkIXlNvDSnWkj90ms-X4HyXuPnc58ZhrwpImeSiZtfEw
-Message-ID: <CA+OvW8YZ5pHx9Q0sQEskjDVO6M7ArGyVtj4NmHarJpteC69=Jg@mail.gmail.com>
-Subject: Re: [PATCH RFC bpf-next 0/7] bpf: Support struct_ops in light skeletons
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Mahe Tardy <mahe.tardy@gmail.com>, Anton Protopopov <aspsk2@gmail.com>, 
-	Ihor Solodrai <ihor.solodrai@linux.dev>, Daniel Borkmann <daniel@iogearbox.net>, 
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Quentin Monnet <qmo@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, Giuliano Procida <gprocida@google.com>, 
-	Neill Kapron <nkapron@google.com>, =?UTF-8?Q?Thi=C3=A9baud_Weksteen?= <tweek@google.com>, 
-	Maxime Ripard <mripard@kernel.org>
+Mime-Version: 1.0
+References: <20261116074414.3174737-1-irogers@google.com> <20261116074414.3174737-4-irogers@google.com>
+ <6F41ABBE-16A3-4B1F-96C0-D6369D5A5A55@linux.ibm.com> <CAP-5=fU-tWJM7brF=YJGfX0fbdivH-oFDo0s=PCt-UcQcqEEfA@mail.gmail.com>
+ <awdaOldoL7p1Y_Sz@google.com> <B9100586-CCA8-4A7B-B72C-40566CD32DB5@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130193248.3573249-1-irogers@google.com>
+Subject: Re: [PATCH v3 03/19] perf/uapi: Add BUILD_ID_OFFSET sample types to UAPI
+From: Ian Rogers <irogers@google.com>
+To: Athira Rajeev <atrajeev@linux.ibm.com>, Namhyung Kim <namhyung@kernel.org>
+Cc: Ian Rogers <irogers@google.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Leo Yan <leo.yan@linux.dev>, Dmitry Vyukov <dvyukov@google.com>, 
+	"Steinar H . Gunderson" <sesse@google.com>, Stephen Brennan <stephen.s.brennan@oracle.com>, 
+	Thomas Falcon <thomas.falcon@intel.com>, linux-perf-users@vger.kernel.org, 
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 6:21=E2=80=AFPM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
->
-> On Mon Nov 30, 2026 at 6:14 PM UTC, Mahe Tardy wrote:
-> >
-> > Hey Sid, I'm working with Anton and we are interested into merging this
-> > to have this for 7.5 eventually. We've been following this and since
-> > it's been something like 20 days, would that help if we re-send this
-> > patch set with Alexei's proposal. Thanks!
->
-> Pls send it asap, since I was about to do it myself as well.
->
+On Thu, Nov 26, 2026 at 02:06:57PM +0530, Athira Rajeev wrote:
+> Thanks Ian, Namhyung, that clears up the non-resolved cases. One follow-up on the callchain form:
+> 
+> Where does the build-ID table live: per sample, or per event?
+> 
+>     * If it is per sample, the same binary appearing in many samples gets a table entry in each one.
+> Is that duplication acceptable, and is it how the format is meant to work?
+> 
+>     * If it is per event, so that common addresses and binaries across samples share one table,
+> how does a reader find the table for a given sample? Does the 8-bit index mean at most 255 distinct build-IDs per event?  What happens when the table exceeds 255 entries, or when a file offset needs more than 56 bits?
+> Do those entries fall back to the unresolved form (raw IP, 0x00 top byte), or does the event fail?
 
-Apologies for keeping everyone waiting, I will send out the updated
-patch series in the next few hours. I was held up with other work, so
-I couldn't finish testing the patch series earlier.
+In v3/v4 the build-ID table is per sample (or per
+PERF_RECORD_CALLCHAIN_DEFERRED record), so each record is completely
+self-contained and can be decoded independently without cross-sample
+state. Within a single sample it deduplicates frames from the same
+binary, while separate samples do repeat the build IDs they reference.
 
-Regards,
-Sid
+Because it is per sample, the limit is 254 distinct build IDs per
+sample (indices 1..254; 0x00 is unresolved user IP and 0xff is reserved
+for PERF_CONTEXT_* markers), which is well above the default
+perf_event_max_stack of 127. If a sample exceeds 254 unique build IDs
+(or a file offset exceeds 56 bits), the frame falls back to the
+unresolved raw user virtual address (0x00 top byte) rather than failing
+the event (note: perf inject currently checks offset >> 56 == 0, and
+the kernel path should do the same rather than masking).
+
+That said, Peter Zijlstra just pushed back on the per-sample bit-packed
+table on the v4 03/19 thread, and Namhyung also raised the idea of a
+global/per-session table there -- so this callchain encoding is
+actively under discussion on v4 and may change for v5 depending on
+where that lands.
+
+Thanks,
+Ian
