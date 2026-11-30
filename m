@@ -1,67 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.145.95.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039294;
-	b=SYzR5+2mi8Y4RclyEm6Z0jTkShAErdMekJZwrBL6CvDMATJTOimr8hxCq6Z7ft0qUGlw
-	 dTNtpjuo4ezG5AXy5EHR0HBZsX1ofGECcYT3Dczu007TZ+hbFV2z/C3Yh3HMgwzXSr4SZ
-	 +6k7QekzxOwVu5mzC8KlfZXS4TYZEUB3xBcTZmd4e2DPXCTfiXPtE8eBntVjQpKq1PSmy
-	 dx4osUmso5vL46uMOwpjf+PfNKYBrXjA+gCnrogTYoMsmgHsBhgoT1rJPLm3BrlwHvDnc
-	 Swn9kbArb7qenMRrBkyLI325aP+LeG1dM7HRySBlPCEUF75iNwJUqydKiWI3bzi4N7w==
+	t=1796039394;
+	b=lMWSOFqGlB19dLoYVkTj+Y9rf/wEFAYtUEYnYXkvAQhUcQDJ2Lzjuu9vCSqjYSJ9gp3M
+	 0Zx9akTk3IGl7lvL7wuzDyemXDAV0XGGoKAOjfiFgDACSZCV3Dz4Sv+AgkLnS9W81qr6J
+	 LwX0l8Wk6SZFXo7xZdyw9XnJbHV7W/zlyapvst5jseXH/NgiJxscd4eGRCxUvgTl4eARC
+	 ibYOL8d34X1fO4d49WQNW8E6navy/VyIZckrWhrNkLc1NR9hSrFVx8TMkKGqIYO1Y4vyF
+	 z4Np1kfiLuX7nEL2gId2WoJDhgauQ7OdGKYkCEGyPnWVGP2FOI/edWRX253LyWR2tYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039294;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
-	bh=2h0EeiKQJ4FtQHuyABcPacYvHHK8At6ckj816AI0fR8=;
-	b=SsstsBmncWAgDr9P7cpzdtJR14AQlCSn5DdFFLFlEzRVB/SHJEJb8BUiy2pkCokYKOOz
-	 dwiqox8DI6H76eqpcC7GvWDUXyLUQW4iHskQzAzKow0gYyvozLa81HeLsXcWeh4iKW7me
-	 gmcKfxKoiV/mBWyhPE8QRdG2Me2RaV+sQmwEHTQL3N5Z3Z8K5buQbARO/D1+IQmjEgxii
-	 ct7fmd8HoNrZd+pXFoemS9VEP6Axg8U1hA2tfDEG1HFXaez9+19rOu27KyWVMxsA4X+mU
-	 yHR/31DqhP9Jy/wUcV3SEQfqsngtRX/unr4huRUmYHZsI+UIVsIhuM4wX5tdgmZ8djQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039394;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:X-Clacks-Overhead:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=2G5JXeWXoVGYjqoQZNfilSdeSci5A+Ksyr+Y7yuDT5I=;
+	b=n2XjQDA6gqnn9at2YkGzGakxLqpQ0Keoj7p38Hesa1AcKZLGg4+M5pVEEfeRL9mN7dVG
+	 55BzJKwGiH5DoufzIs2sM93RCo7PkcDTrbZV47EVaFPLEeUDd+OFNaty2houVbZfVCCFN
+	 045dJC+RcgEmrsu4I+09pYo0rO4oW6YaA8wuQzIWjwwVOLGM4arD1yI1EtiKUENsLc3sC
+	 4s/bhUoGxMIuoa5PWpn70N8aaDzJu6DoU7IZajx6vu/rYf7C3YqXGaeqTxzGtmM/9fEBW
+	 DxEJpduvUSaQPMVgAUgLPpca2T/D7q4MxkgY6+9r/9szIAyHkxCDP73dxjzqy5pJO3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=iJzDAsOh;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	dmarc=pass header.from=toke.dk;
+	spf=pass smtp.mailfrom=toke.dk;
+	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=TQbSamr+;
+	arc=none smtp.remote-ip=45.145.95.4
+Received: from mail.toke.dk (mail.toke.dk [45.145.95.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 210BB606A31C;
-	Mon, 30 Nov 2026 11:48:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 210BB606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C5C606A320
+	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 11:49:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6C5C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=toke.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toke.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=iJzDAsOh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796039291;
-	bh=2h0EeiKQJ4FtQHuyABcPacYvHHK8At6ckj816AI0fR8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=iJzDAsOhZY3iDds9L3JksVbQ6l2HXjQUUaPJgsIyLMGAHPzNclt336lRnWqHQNWnb
-	 MExlwPv6aIHTIT3shAcXDxZMGQpe1jUNBQGqLGW4c/aU+VUt6g4rsy5s4JiK3fGQhy
-	 Yl4R4F4Nd9+4NjADX5jTb2yIAMf4dnsjuAb9VL49pUuVEmG1J+gSzRR6vXp+ElZJAj
-	 8jpr/7BZ8HIT8psJFcCNyU3Wzy0UGO7N0hS8IhKySI56USC8ZwAvyN/EJNLIclZGpm
-	 UNWIDpEUGgcZPdnnyeEQW5xwyPI2CHmN76xOZdDYlljsKLHfv0bAeDk1+Y/Mtyoi5P
-	 DK07gwpM8ANEw==
-Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 739C16005E;
-	Mon, 30 Nov 2026 12:48:11 +0100 (CET)
-Date: Mon, 30 Nov 2026 12:48:08 +0100
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org, netdev@vger.kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>,
-	co+685321905e91e206@bugs.sh,
-	Nikolay Aleksandrov <razor@blackwall.org>
-Subject: Re: [PATCH net] netfilter: nf_queue: do not queue BPF syncookie
- request sockets
-Message-ID: <aw1ieNBG88kMLaob@chamomile>
-References: <20261129161228.4185092-2-bestswngs@gmail.com>
+	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=TQbSamr+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
+	t=1796039391; bh=8UHB/fIl/1k/TPFe+UDz4iXhZ0dlEsoAF0TEz1xREGQ=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=TQbSamr+faJNAKk7yN3OB+yZS2NAbaer3R7PkJx7tLjizjSHt9qoPByddEBJeJlKX
+	 vOJOjIiyR9Io/KaBpMD+656EauiOqiXm8MxSqfPldO36/guqiGUXPuI5xAx3Vo2hzp
+	 y67ftVrPde9lUaCQ+fsezCu0ozb3x/UD6dD9Kj9nbNrpPyJUzrkYQ0eSl4rb1Jt7JJ
+	 utw+0Uh5EYb09ZkEZrNVNccnDnITzde6CQ1xQHtf7QCZeEhIaqiqcTC61HMsEKzqXT
+	 SqIv4/WjNNGAhM1u4fFembAOx/owPAl2ePb8//+TaOC4lzj2IbO0GcvzoD9ENZ6c9n
+	 pU2TNTxbcSVBQ==
+From: Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+To: sashiko-reviews@lists.linux.dev
+Cc: bpf@vger.kernel.org
+Subject: Re: [PATCH bpf-next v4 4/6] libbpf: Pass in token_fd when iterating
+ kernel BTF objects
+In-Reply-To: <sashiko-outbox-240964@kernel.org>
+References: <20261130-bpf-relax-get-next-id-v4-0-807e2b53cc22@toke.dk>
+ <20261130-bpf-relax-get-next-id-v4-4-807e2b53cc22@toke.dk>
+ <sashiko-outbox-240964@kernel.org>
+Date: Mon, 30 Nov 2026 12:49:51 +0100
+X-Clacks-Overhead: GNU Terry Pratchett
+Message-ID: <877bhuczds.fsf@toke.dk>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -72,90 +64,83 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261129161228.4185092-2-bestswngs@gmail.com>
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Nov 29, 2026 at 08:12:29AM -0800, Weiming Shi wrote:
-> bpf_sk_assign_tcp_reqsk() allocates a request socket with
-> inet_reqsk_alloc(ops, sk, false), stores the listener in
-> req->rsk_listener without taking a reference, and attaches it to the
-> skb with skb->destructor = sock_pfree.  Because neither the request
-> socket (rsk_refcnt == 0) nor req->rsk_listener is refcounted, the
-> listener pointer is only valid within the ingress RCU read-side
-> critical section.
-> 
-> __nf_queue() lets the skb outlive that critical section while waiting
-> for a userspace verdict.  Its prefetched-socket check only handles
-> !sk_is_refcounted(sk), which is false for TCP_NEW_SYN_RECV because
-> sk_fullsock() is false for request sockets, and
-> nf_queue_entry_get_refs() only pins state->sk (NULL at prerouting).
-> If the listener is closed and its RCU grace period elapses while the
-> packet is queued, reinjection returns the freed req->rsk_listener from
-> skb_steal_sock() into inet_steal_sock() and tcp_v[46]_rcv():
-> 
->   BUG: KASAN: slab-use-after-free in tcp_v4_rcv (include/net/sock.h:2295
->    include/net/inet_hashtables.h:458 include/net/inet_hashtables.h:496
->    net/ipv4/tcp_ipv4.c:2121)
->   Read of size 1 at addr ffff888025542812 by task exploit/194
->   Call Trace:
->    tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2121)
->    ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207)
->    ip_local_deliver_finish (net/ipv4/ip_input.c:241)
->    ip_local_deliver (net/ipv4/ip_input.c:262)
->    ip_rcv_finish (net/ipv4/ip_input.c:492)
->    nfqnl_reinject (net/netfilter/nfnetlink_queue.c:544)
->    nfqnl_recv_verdict (net/netfilter/nfnetlink_queue.c:1905)
->    ...
->    __x64_sys_sendto (net/socket.c:2286)
-> 
-> Reject prefetched unrefcounted TCP_NEW_SYN_RECV request sockets in
-> __nf_queue() with -ENOTCONN before the !sk_is_refcounted() check so
-> nf_queue() drops the skb.  Calling skb_orphan() instead would discard
-> the validated request socket and cause tcp_v[46]_rcv() to fail
-> cookie_tcp_check() and send a spurious RST on reinjection.  Matching
-> on !refcount_read(&sk->sk_refcnt) instead of inet_reqsk(sk)->syncookie
-> also avoids a data race against reqsk_timer_handler() updating
-> num_timeout in the same bitfield byte on hashed request sockets.
+sashiko-bot@kernel.org writes:
 
-Cc: Nikolay.
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] libbpf: commit message mismatch with EINVAL handling in
+>   load_module_btfs()
+> --
+>
+> commit 5b2c115a6b84d1a2dda07a4ba224595597f8f78d
+> Author: Toke H=C3=B8iland-J=C3=B8rgensen <toke@toke.dk>
+>
+> libbpf: Pass in token_fd when iterating kernel BTF objects
+>
+> This commit passes obj->token_fd to bpf_btf_get_next_id_opts() and
+> bpf_btf_get_fd_by_id_opts() when iterating and loading kernel module BTFs
+> in load_module_btfs().
+>
+>> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+>> index 2aa3d3e33cc2d..ce748b8bde96e 100644
+>> --- a/tools/lib/bpf/libbpf.c
+>> +++ b/tools/lib/bpf/libbpf.c
+>> @@ -6020,6 +6020,9 @@ static bool is_btf_mod_allowed(const struct bpf_ob=
+ject *obj, const char *name)
+>>=20=20
+>>  static int load_module_btfs(struct bpf_object *obj)
+>>  {
+>> +	DECLARE_LIBBPF_OPTS(bpf_get_fd_by_id_opts, opts,
+>> +			    .open_flags =3D obj->token_fd ? BPF_F_TOKEN_FD : 0,
+>> +			    .token_fd =3D obj->token_fd);
+>>  	struct bpf_btf_info info;
+>>  	struct module_btf *mod_btf;
+>>  	struct btf *btf;
+>> @@ -6044,10 +6047,10 @@ static int load_module_btfs(struct bpf_object *o=
+bj)
+>>  		return 0;
+>>=20=20
+>>  	while (true) {
+>> -		err =3D bpf_btf_get_next_id(id, &id);
+>> +		err =3D bpf_btf_get_next_id_opts(id, &id, &opts);
+>>  		if (err && errno =3D=3D ENOENT)
+>>  			return 0;
+>> -		if (err && errno =3D=3D EPERM) {
+>> +		if (err && (errno =3D=3D EPERM || (errno =3D=3D EINVAL && opts.token_=
+fd))) {
+>>  			pr_debug("skipping module BTFs loading, missing privileges\n");
+>>  			return 0;
+>>  		}
+>> @@ -6057,10 +6060,14 @@ static int load_module_btfs(struct bpf_object *o=
+bj)
+>>  			return err;
+>>  		}
+>>=20=20
+>> -		fd =3D bpf_btf_get_fd_by_id(id);
+>> +		fd =3D bpf_btf_get_fd_by_id_opts(id, &opts);
+>>  		if (fd < 0) {
+>>  			if (errno =3D=3D ENOENT)
+>>  				continue; /* expected race: BTF was unloaded */
+>> +			if (errno =3D=3D EPERM) {
+>> +				pr_debug("skipping module BTFs loading, missing privileges\n");
+>> +				return 0;
+>> +			}
+>
+> [Severity: Low]
+> Does the commit message match how load_module_btfs() handles EINVAL?
+>
+> The changelog states that on EINVAL from older kernels, load_module_btfs()
+> resets any tokens and tries again, but the code instead treats
+> (errno =3D=3D EINVAL && opts.token_fd) the same as EPERM, logs a debug me=
+ssage
+> about missing privileges, and returns 0 without retrying.  The changelog
+> also does not mention the new EPERM check after
+> bpf_btf_get_fd_by_id_opts().
 
-I have seen working on this. I am not sure if this will require more
-checks in more spots (and more follow up incremental patches), which
-would be better to avoid.
+Ah, oops, forgot to update the commit message when changing the code.
+Will do a quick respin fixing this and the dead code complaint in the
+other commit.
 
-> Fixes: e472f88891ab ("bpf: tcp: Support arbitrary SYN Cookie.")
-> Reported-by: <co+685321905e91e206@bugs.sh>
-> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-> Assisted-by: LLM
-> ---
-> Note: this conflicts with "[PATCH RFC bpf-next 1/4] net: track references
-> owned by prefetched socket assignments"
-> (20261124151244.1423343-2-razor@blackwall.org), which rewrites the
-> skb_sk_is_prefetched() block in __nf_queue() (patch 2/4 of that series,
-> 20261124151244.1423343-3-razor@blackwall.org, addresses the sibling
-> skb_do_redirect() escape).  This check needs to stay outside the
-> !sk_is_refcounted(skb->sk) branch.  If pinning req->rsk_listener on
-> struct nf_queue_entry is preferred over dropping these packets, happy
-> to send a v2 with that approach instead.
-> 
->  net/netfilter/nf_queue.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/net/netfilter/nf_queue.c b/net/netfilter/nf_queue.c
-> index 166d05e994ac..ee9d2ee49855 100644
-> --- a/net/netfilter/nf_queue.c
-> +++ b/net/netfilter/nf_queue.c
-> @@ -198,6 +198,10 @@ static int __nf_queue(struct sk_buff *skb, const struct nf_hook_state *state,
->  	if (skb_sk_is_prefetched(skb)) {
->  		struct sock *sk = skb->sk;
->  
-> +		if (READ_ONCE(sk->sk_state) == TCP_NEW_SYN_RECV &&
-> +		    !refcount_read(&sk->sk_refcnt))
-> +			return -ENOTCONN;
-> +
->  		if (!sk_is_refcounted(sk)) {
->  			if (!refcount_inc_not_zero(&sk->sk_refcnt))
->  				return -ENOTCONN;
-> -- 
-> 2.56.1
-> 
+pw-bot: cr
