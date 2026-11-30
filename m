@@ -1,85 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022094;
-	b=k3ZHVSPuUKlzM6ED1OWF6+gS/aNrhYGhxwlOLCPxJN8MQxa5XK7rpdWvUinCEo9C5WVF
-	 Ry0jiGBEnkbcFJSBiuECYn/NYRt5weNw2YcTKWQ3YuT2p1BTrcVlgTC1wYqTzTTbBfUI3
-	 TMK2vtlxftfPCXrLsgtHVnYm0HpdxFtx3goLuCGpuXzXqPZ8/6O81bpNUfnA24wT4XMHF
-	 zhz15OtufZTDLlGhJbSHwVndP6RPS/BGnuvPJC8dCnHSmoYY0s2Gl0dEC6whdJqFDEikw
-	 u7LZiM6w2vzLkgLv+4EuJ8qXS7jFcL2FrXiOhUvjKD2sqTOewCl8yQLt2pb4BO2axOA==
+	t=1796022225;
+	b=LGc8iGPHCnc6Xh+LZU2eVcsSpTbwZLsihb1XPi8hWcHZaIs3rZeWPpdNM31YFDN8kuur
+	 cMykk+GJuUFHnk87Zc052/83ZXVrkTa4Bxf9/hrTn8wgREmYfr3G8KIeQpyfED2stoZ/k
+	 p/KP9DWR6jIAb4xUlSqCx5TS+Ggpj6M796XfGspHcUqiA1UYZG6MbiWxedEqLOVsXYthw
+	 4yy4uP78fV+4GMdfWuWUgB4bjxTPiElTCAuZX/tKnddk6GsMKqvRBR8Yk4ivpDdCR6BN4
+	 kCrafPcKT5Sv4GF3J6ZyU99BwQPD2bOcGSxtpSL4djYXo9Uf/TnsZqPkea18I9IbKXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022094;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ARUbyOW6oDdqHU2Am5c0RFGp7MqPYOgntEFcH1qv1Yw=;
-	b=E0chqKawBftDWdY5VboJNu15wuVlef0bcvcqfrxmcvKMeTP2lJxYSTv5I5JriNvPbS+H
-	 d3IRSMHRzzjW6BOrlfe8I3iRYwqVXoO0z928G6zvYWO/g9tzqbbEr0ehHXZ6HAuyv/wTg
-	 BU3W1BIxEhyQ62Jc5FGpT/nV2n6PpvZk/F4P/7euIsZg3qeVq5+mHdHVKRf4dDymMo6O7
-	 pRzJtrqsOb5Po0wTIZLmju0rvehQVPpFwcrVWFdZCy+WW7l5KpjaLzR2p816nVjOxnpf8
-	 9vrGNg46HmVuf+25PzsUtW5uDvrFhNL+z2Uw/TFiKDZqalxiJhWwOd9/E5IepFBTGgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796022225;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=5EFrsday66WdfAupEkAl1GJxLxmWNltRCgFoK6P/mfo=;
+	b=314H1TmqllyGrgq/NlZN4KdqUYFHMjpDQbfLFMaj7538/LvKCyO/kYp1wGZeXdXGd4LP
+	 p+gs6j4l/WqWYulj2pDzoeowpmrgy5HsrjMEMHdD6iznjROWeGTzBvfGgiO6iC7mNvNPJ
+	 p4pelDKYCWeJuxQ30HTRalJ1gp0PYRKo9JU8JKy+7G9uxTKhp3x9mIKkwuUeOlN/Ze5J4
+	 Gjlob2WLdr33mwWDiZ0JVZ5eoC7AC9SPOIxN5MPBJZ+CgQ1rp7ABgJ4au4pyWoOVonjw+
+	 7poOyJryifTxyJaRNdEMX4Xmdh1GRGKzNMJeAWONfOsZUhKUWur6Og79fOMNbxqZTCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNhK8fkn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MzA5hiVZ;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4CC49606A31C;
-	Mon, 30 Nov 2026 07:01:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D400606A335;
+	Mon, 30 Nov 2026 07:03:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D400606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNhK8fkn
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 04F4D1F00897;
-	Mon, 30 Nov 2026 07:01:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796022093;
-	bh=ARUbyOW6oDdqHU2Am5c0RFGp7MqPYOgntEFcH1qv1Yw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XNhK8fknodkDoaWHtAWMGTItoqk+iQFMoqsmWDgo+W3ZvtiZRlxJOS7aSY/7qdynm
-	 RsEkDvyrPkkni4CK0wNz6Auat3YDshdAMx3R43cJXuB/St02BDpqnqy9QQhoWpr0l4
-	 XaLUwL5hhrJ6QaWObuQWTkbOHI9khxsqI/Q38nG67Atrfjbq63jENyaWWR0iv6D0X3
-	 iAD9DYlFnmg4rWhKg0BKNYvJYJQ4cuWbzwt50oAYw2Vntka/bfwQWaZ1mFB2vdPy+F
-	 qoslJXYaKj/1z7TGD0X8h3Y6iZAPmu8SXl7+1tpqpjEY5P3oEXmk9ATxJPDE24aEy4
-	 dDuUckzaaZWHg==
-Date: Mon, 30 Nov 2026 09:01:29 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
-Message-ID: <aw0fSTHHo9vMYyEH@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-29-jarkko@kernel.org>
- <awzSm7-0rV-fR9bx@kernel.org>
- <awzh6QL5y30wmTHr@kernel.org>
- <aw0cgk4LT71qxZj1@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MzA5hiVZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796022224; x=1827558224;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=5EFrsday66WdfAupEkAl1GJxLxmWNltRCgFoK6P/mfo=;
+  b=MzA5hiVZlsXu5fR/syvCzXQ7xl6SgHQtxOBbLGs2zQfd4NgSwBBkINxu
+   qR1uRtYUOAXytNe+6lx52elk+4mgeJS9s7axalytGkXdANMhGbAbaURB8
+   tQ2bS1XrCH4A6OFJ7GoD6r1njBN2gXcKFW4VY7IbFoerFbYjD5x7qIefj
+   2IS1cwu3TfT4v7+eo0WiNzs2PPL1oEt/6Qa9t8vQ5PoVD9eBXQb2+GROq
+   bzz/aZz0ij13qJrSr8kpMf6JwDF0ZJ7S+yNSawT+ks/cUVgd8txGP52A1
+   w1aHzS03k6TmMLZEY3Po0k7yGlaiwnqZvnJYzD+I9VEtDnm3Fjw8FmDam
+   A==;
+X-CSE-ConnectionGUID: rKaXgl6JSqiY8R7E/Ay/Cg==
+X-CSE-MsgGUID: 7XtEn17TQIqUieoZiUS+AA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4889410"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4889410"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:03:44 -0800
+X-CSE-ConnectionGUID: E/VuOe47QiWj1tP7VtZu8w==
+X-CSE-MsgGUID: TfGlecjeRPOvDTbk6TDeDg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12645220"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa008.jf.intel.com with ESMTP; 29 Nov 2026 23:03:41 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXvQH-00000001aBB-39N1;
+	Mon, 30 Nov 2026 07:03:37 +0000
+Date: Mon, 30 Nov 2026 15:03:15 +0800
+From: kernel test robot <lkp@intel.com>
+To: Gabriele Monaco <gmonaco@redhat.com>, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>,
+	Tobias Schaffner <tobias.schaffner@siemens.com>,
+	Viktor Malik <vmalik@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	John Ogness <john.ogness@linutronix.de>
+Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
+ BPF kfuncs
+Message-ID: <20261130145356.NslWEbDE-lkp@intel.com>
+References: <20261126130004.127155-6-gmonaco@redhat.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,122 +93,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aw0cgk4LT71qxZj1@kernel.org>
+In-Reply-To: <20261126130004.127155-6-gmonaco@redhat.com>
 
-On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
-> > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
-> > > > Verify the userland_open() control object, namespace sharing,
-> > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
-> > > > and userns_set_idmap() uAPI and security invariants across privileged,
-> > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
-> > > > 
-> > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > > 
-> > > 
-> > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
-> > > 
-> > > 	$ make
-> > > 	  make help                 Show this help
-> > > 	  make list                 List available defconfigs
-> > > 	  make download             Prime the download cache
-> > > 	  make sdk                  Build and cache SDK toolchains
-> > > 	  make configure            Force <BOARD> configuration
-> > > 	  make savedefconfig        Save minimal <BOARD> defconfig
-> > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
-> > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
-> > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
-> > > 	  make ssh                  Open an SSH session to <BOARD>
-> > > 	  make burn                 Write existing image to DEVICE (does not build)
-> > > 	  make clean                Remove build artifacts
-> > > 	  make clean-sdk            Remove cached SDK toolchains
-> > > 	  make lint                 Run linters
-> > > 
-> > > "userland" target builds a a hybrid ISO containing a bootc/composefs
-> > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
-> > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
-> > > environment because I needed something like that for testing lockdown
-> > > hibernate patches.
-> > > 
-> > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
-> > > BOARD=tpmdd_amd64" running the kselftest:
-> > > 
-> > > 	TAP version 13
-> > > 	1..1
-> > > 	kselftest: Running tests in userland
-> > > 	# timeout set to 45
-> > > 	# selftests: userland: test_smoke.sh
-> > > 	# TAP version 13
-> > > 	# 1..17
-> > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
-> > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
-> > > 	# ok 5 UserlandUapiTest.test_create_flags
-> > > 	# ok 6 UserlandUapiTest.test_get_nsfd
-> > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
-> > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
-> > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
-> > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
-> > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
-> > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
-> > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
-> > > 	# ok 13 UserlandUapiTest.test_share_nsfd
-> > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
-> > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
-> > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
-> > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
-> > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
-> > > 	ok 1 selftests: userland: test_smoke.sh
-> > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> > > 
-> > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
-> > > 
-> > > Generally I plan to make it model based stochastic test with seed
-> > > printed at start so that failures can be replayed.
-> > > 
-> > > I've used model based testing lately very successfully in my Landstrip
-> > > stateless parametric agent sandbox (compatible with Anthtropic's policy
-> > > format): https://github.com/landstrip/landstrip
-> > > 
-> > > It feels like right way to go so that the syscall interface can be
-> > > actually stressed.
-> > 
-> > It's also "crypto-ready" architecture. I.e. given that entities are
-> > inspired by confidential computing workloads, there's a clean staging
-> > phase, and that provides integration points for having cryptograhic
-> > measurement, if that is ever wanted. Obviously, that would be still
-> > non-trivial problem but architecture is doing best effort on helping
-> > to resolve it.
-> 
-> This could be useful actually in lockdown-hibernate. It could have
-> more zeroing host OS state mode as long as boostrap can decrypt
-> the container after powering up back from S4.
-> 
-> Unconsidered idea, and partly off-topic but had to write this down
-> as lockdown-hibernate is active review process.
-> 
-> I.e., possibly in addition to PCR 5 trampoline, it should have
-> "container mode".
+Hi Gabriele,
 
-In container-S4-wakeup the same trampoline would be used but I'm
-thinking could you only sign a critical portion of the RAM and
-forget rest and wake up rest of the state from a container.
+kernel test robot noticed the following build errors:
 
-Might be a bad idea but highlights how important it would be for a
-container abstraction to be relatively opaque object so that other
-things like authentication and power management have also room for
-consideration.
+[auto build test ERROR on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
 
-I think where the design is going wrong all the time is to consider this
-as Linux namespaces feature while container is actually more like "soft
-arch" and the feature that I've been doing can be imagined as "soft
-kexec".
+url:    https://github.com/intel-lab-lkp/linux/commits/Gabriele-Monaco/sched-Add-task-enqueue-dequeue-trace-points/20261126-135947
+base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+patch link:    https://lore.kernel.org/r/20261126130004.127155-6-gmonaco%40redhat.com
+patch subject: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and BPF kfuncs
+config: x86_64-randconfig-008-20250618 (https://download.01.org/0day-ci/archive/20261130/20261130145356.NslWEbDE-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130145356.NslWEbDE-lkp@intel.com/reproduce)
 
-Br, Jarkko
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130145356.NslWEbDE-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_event_monitor':
+   kernel/trace/rv/rv_trace.h:324:(.text+0xc6): undefined reference to `__tracepoint_event_monitor'
+   ld: kernel/trace/rv/rv_trace.h:324:(.text+0xde): undefined reference to `__SCT__tp_func_event_monitor'
+   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_error_monitor':
+   kernel/trace/rv/rv_trace.h:328:(.text+0x266): undefined reference to `__tracepoint_error_monitor'
+   ld: kernel/trace/rv/rv_trace.h:328:(.text+0x27e): undefined reference to `__SCT__tp_func_error_monitor'
+   ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x8): undefined reference to `__tracepoint_event_monitor'
+   ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x18): undefined reference to `__tracepoint_error_monitor'
+>> ld: kernel/trace/rv/rv_bpf.o:(.static_call_sites+0x4): undefined reference to `__SCK__tp_func_event_monitor'
+>> ld: kernel/trace/rv/rv_bpf.o:(.static_call_sites+0x14): undefined reference to `__SCK__tp_func_error_monitor'
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
