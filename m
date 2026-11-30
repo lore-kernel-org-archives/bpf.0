@@ -1,75 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796071885;
-	b=ObI5wBlhEtjjI4pmteFhc8KGrjrHlt3wXcFksRXS0g/UYuf4a05DYmMDQ4DU1LrH3q0v
-	 80azvc0qZWK1PPc/2DDN4Iuqvu3r2Q8eTXSOgpGwrg36zTu5iU0+bPdYW2RRekPGlrtYn
-	 2lu/aBW0Pa/ETJy9fn2yZdvtR/mMPNM6yF2lxwPahtNZKK4VqKr3vv72ogs6R2cWaeVXm
-	 uJxuOhcBY587YkPOiRsYGv4suRTdumv+lL1Ezf2M5oKOGWKzLG8rvLIDgjfS9w+/8cepM
-	 Rq/DHmEo8fwsw49/JGmWkQQRQGFsIEH7Drw7i09ogz3trHgMCqaViUbtoxMh8o2fp9A==
+	t=1796072926;
+	b=Y6CbA0W9iLc1JldNKqUxo+OHyyztN8+vC0haXZHXOocBxuKnM+bKfpew4j9nZW1od3WS
+	 HU5Payiak7OCpTdNP1mzAGrkqI1sg9KJiQT0Vx1oGbnApISimA6fg0HAEdyMJxv7QXXPI
+	 +O4zx67rUQoCTFJe3Xpysqh0k0Wu9saIXQIXjMXUyUkzaoti/pH8DlWDIvsdFGNx7P74x
+	 VL/+obajvivgWn4XpgIvRaL7c+Kpifk7y1uxzAf5Bwyv3W0ACfk3EcdbNpWojWXMSwUme
+	 aT0AQSC5Gw2qNjoY12v61Dx8RU0f63aPUsLE9nb3WSBFDwNNp+yI1Lf3cenqb9nM5Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796071885;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Scanned-By;
-	bh=SX/zQAK1kWCaGeiNsXUP5//PrX2PxDOvmifwS0/cLws=;
-	b=TxT2GgqpP2It3BvKsthXv2sssrPJyRaWsAg+YisqNImWELVvjaeddaJBSIsHc7Rgk1cD
-	 G/1OLkuV1qRpbH3RWAc1vUfGcaHMxX7sIlYT7g+XWcMEGZ117vgAPwMCvwVCRsLIDELnn
-	 75g1U7oGP/xmXMXFe8S8lOzmWrnSmW4XL74ojM81jbcC8FdyLmkHg022eo3bCsg1bAXNy
-	 CsmGX0EpKZP3uc/pCyflWJk7PKtMDdsoGgO/aGTgkMO5lGwO+0XfOpMAJwtPPOcBipxEk
-	 x0YZt+jKBbSbBuBz+QXvVS6OrE3UPkzWzJrevNGnsI8CXQrwNMd/rahDY5r7RzFdqng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796072926;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=iSaK6pRGQCSOG9W/qo4eQtSKm1iAoD3hxlrnHJrNiQM=;
+	b=BvCB5K+pxsW0225nKVfYfUa9fwIvICzR7MtOHK5KARM2GFQAuDJSrh/Zjonfd7Vzve+T
+	 WqlBsK0m7LG47+i4MJx9PYrbrduwdzjv1uD1X26DsL/sAIBuV3Ced2w6A+awOfMNRpNuQ
+	 0dbVXLHj0tp/oz79bQUpZyG8yYE7zkf8EspqtyodusuxJ4nQLNg7/jlNU7lD0yJp1RcJL
+	 3JQUsaRDmMAxI0/dwwtufzNLXZYogHnXf/8Kr65HhQyyPI+IH7ohZ6DVO3tmladzSVFuH
+	 b5skRPm5SlJqzylCbYzPDK5fxk6Z3vKcGpBwDrju+beLA1dJ6K0QeK4h2WbwSA1vrtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MuUAUd7V;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=2nWQUtMZ;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95176606A329
-	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:51:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95176606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2BEF606A31A;
+	Mon, 30 Nov 2026 21:08:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2BEF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MuUAUd7V
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796071883;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SX/zQAK1kWCaGeiNsXUP5//PrX2PxDOvmifwS0/cLws=;
-	b=MuUAUd7Vkhx7+Hb5ChXkDxetLYWVYWf0SROvfrqieHXLUzuYrqLxtPUquFlwiprVKofR8K
-	WkzE0zuK83c+eUWZpsL48px/wDQcFPQdVu1d3vmb/YwakO9C04rsuNZHzanlDvlmD+H1Fe
-	TRcF15iUL7zTVSzKcoeSIqZjyBBjdvU=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-588-Kl4a1CQgPICZOToGwigL5g-1; Mon,
- 30 Nov 2026 20:51:19 +0000
-X-MC-Unique: Kl4a1CQgPICZOToGwigL5g-1
-X-Mimecast-MFC-AGG-ID: Kl4a1CQgPICZOToGwigL5g_1796071878
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D68F51955F08;
-	Mon, 30 Nov 2026 20:51:17 +0000 (UTC)
-Received: from redhat.com (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7A5CE18004F5;
-	Mon, 30 Nov 2026 20:51:16 +0000 (UTC)
-Date: Mon, 30 Nov 2026 15:51:14 -0500
-From: Joe Lawrence <joe.lawrence@redhat.com>
-To: Seke Kazuru <kazuruuni@gmail.com>
-Cc: live-patching@vger.kernel.org, jpoimboe@kernel.org, mbenes@suse.cz,
-	"pmladek@suse.com" <pmladek@suse.com>,
-	"song@kernel.org" <song@kernel.org>, peterz@infradead.org,
-	bpf@vger.kernel.org
-Subject: Re: objtool/klp: ___bpf_prog_run jumptable is correlated to the
- original, fix never runs
-Message-ID: <aw3hwnJKWXXF8KUE@redhat.com>
-References: <CAJATrkz6CgsaAFjeGT_1TuUTxrpVYEo=9rGuobnhpU-LPxv_dA@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=2nWQUtMZ
+Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 642351A0B50;
+	Mon, 30 Nov 2026 21:08:43 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id EEAB320015;
+	Mon, 30 Nov 2026 21:08:40 +0000 (UTC)
+Date: Mon, 30 Nov 2026 16:08:39 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Temitope obabi <obabitemitope765@gmail.com>
+Cc: mhiramat@kernel.org, mathieu.desnoyers@efficios.com, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, dhowells@redhat.com,
+ brauner@kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [PATCH] cachefiles: Remove unused cachefiles_prep_read
+ tracepoint
+Message-ID: <20261130160839.7a07359f@gandalf.local.home>
+In-Reply-To: <20261116154852.7765-1-obabitemitope765@gmail.com>
+References: <20261116154852.7765-1-obabitemitope765@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -79,104 +62,148 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAJATrkz6CgsaAFjeGT_1TuUTxrpVYEo=9rGuobnhpU-LPxv_dA@mail.gmail.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: EEAB320015
+X-Stat-Signature: dgttpfs851q4duppgcorz3fjdsxwagdr
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19d0CAD0TwQXKYVj4WfhhwzHI7L4go2HiY=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=iSaK6pRGQCSOG9W/qo4eQtSKm1iAoD3hxlrnHJrNiQM=; b=2nWQUtMZF+9W0NwR4ZDnr3vMLbAHebbqwOabo5SAo0Pm7jrsuCoxFexg6NApkNcdDy8xYGWtUHMvm8DxQBVI9Fzk5YJ8cJkACWB9j6NegIXO98KHxr+ETeWOMo606bc7qxJlASMYwvfsK9DGN3na1tU43NlQjxfPC+nMVvv3MLo=
+X-HE-Tag: 1796072920-297524
+X-HE-Meta: U2FsdGVkX196IuJcP5ANqcfvl9yN1bQrY2F6KvSlhPZIW7xqncfMv55DTFRLi5QQEix5vs16jCZa5CV4GReIq7MM+6ev8GObOO443ch0YO7HA4zlbUqiFkfE9LyHXHPGaL+mmOrY4fQJPIeX3KNIK9EBRNA8P0gu+Rq/2CztG9ZaWY59Ucq3ciTY0ycdhMg1nl2x501Osh48y2gciNZlEyEMPfomADY4iQkvHTSAqReDj5NkvqoKCSBJbXzUt+W1sM6BzGWN0hpQQ33IbqjOnmr0Oc5zHR0EQ/TY3qv/Uxa6sXYERIP/mK2MxyrR7LTIvt6tp9Kf62OZi6mJzqc/PkNGulSgMscZxDGcuZDNz6m8NCwWEIX6C20MXPN6uJB51uruLyLyq7A+AxmPEhsJVg==
 
-On Sat, Nov 28, 2026 at 08:51:14AM +0200, Seke Kazuru wrote:
-> Hello,
-> 
-> A livepatch module built by klp-build for a fix to ___bpf_prog_run()
-> loads, reports "patching complete", and lists ___bpf_prog_run as
-> patched, but the fixed instruction handlers never run. The replaced
-> function dispatches through vmlinux's copy of its static jumptable,
-> whose entries point into the original function body.
-> 
-> Setup: Linux 6.19, x86_64, gcc 13, a config without BPF JIT (so every
-> program runs in the interpreter), klp-build from the same tree:
-> 
->   ./scripts/livepatch/klp-build -T --no-replace -o lp.ko fix.patch
-> 
-> The fix is c77b30bd1dcb ("bpf: Fix undefined behavior in interpreter
-> sdiv/smod for INT_MIN"), which changes the signed DIV and MOD handlers
-> inside ___bpf_prog_run(). Those handlers are reached only through the
-> computed-goto table:
-> 
->   static const void * const jumptable[256] = { ... &&label ... };
-> 
-> klp diff refers every static local of a changed function to the
-> original kernel's copy unless is_uncorrelated_static_local() exempts its
-> name. "jumptable" is not on that list (6.19, and still not in
-> 7.4-rc4). The module's ___bpf_prog_run therefore carries a relocation
-> to .klp.sym.vmlinux.jumptable.12 (R_X86_64_32S at +0x40), and every
-> dispatch lands in the original handlers.
-> 
-> Test, under KVM: a small helper module runs a three-instruction
-> program through the interpreter (r0 = S32_MIN; r0 s/= 2 as ALU32 DIV K
-> with off 1; exit) and prints r0. Unfixed code returns 0x40000000,
-> fixed code 0xc0000000.
-> 
->   boot 1, klp-build module as built:
->     before load:              0x40000000 (6 of 6 runs)
->     after load, enabled=1, transition=0, "patching complete",
->     /sys/kernel/livepatch/<mod>/vmlinux/___bpf_prog_run,1 present:
->                               0x40000000 (6 of 6 runs)
-> 
->   boot 2, same command and same fix, with "jumptable." added to the
->   list in is_uncorrelated_static_local():
->     before load:              0x40000000 (6 of 6)
->     after load:               0xc0000000 (6 of 6)
-> 
-> The build prints no warning, and every kernel signal reports success.
-> Any klp-build fix to ___bpf_prog_run has this effect on kernels that run
-> the interpreter, that is without CONFIG_BPF_JIT_ALWAYS_ON when the JIT
-> is off or unavailable.
-> 
-> Two possible fixes:
-> 
-> 1. Add "jumptable" to is_uncorrelated_static_local(). This is the change
->    tested in boot 2. It covers this function only.
-> 
-> 2. More generally, do not correlate a static local whose relocations
->    point into the changed function's own text (label addresses). Such a
->    table describes the code, not shared state, so it has to follow the
->    new function. This would also cover any other computed-goto table.
-> 
-> I can send the helper module, the program, the kernel config and the
-> two klp-build logs. I am glad to test a patch on the same setup.
-> 
-> This came up in a study of live-patch module fidelity. Of 70 klp-build
-> modules built from real stable fixes on 6.19, this is the only one in
-> which a changed function's new code does not run.
-> 
-> Thank you for your time.
+On Mon, 16 Nov 2026 17:48:52 +0200
+Temitope obabi <obabitemitope765@gmail.com> wrote:
 
-Hi Seke,
+> Nothing calls trace_cachefiles_prep_read(), so the tracepoint is
+> unused. Remove it, along with the cachefiles_prepare_read_trace enum
+> and its name table, and the entry in the BPF raw tracepoint null-args
+> table, which exist only for this tracepoint.
+> 
+> Fixes: c990057233d1 ("cachefiles: Don't rely on backing fs storage map for most use cases")
 
-Thanks for the detailed report. 
+So the above commit removed the use cases of this code?
 
-On the fixes: option 2 seems preferable.  Option 1 (adding "jumptable"
-to the list) may work but sounds fragile, it only catches tables spelled
-"jumptable", right?
+If it's not used then it should be removed.
 
-On the other hand, keying on "a static local whose relocations point
-into the changed function's own text" would be compiler/name-agnostic I
-believe.
+Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
 
-Before settling on a fix, could you turn this repro into a regression
-test for the objtool klp suite?  It'd be fix-independent (any correct
-fix makes it pass) and would guard this going forward.  See
-tools/objtool/Documentation/{klp-write-tests.txt,klp-test-design.txt}
-and tools/objtool/tests/generic/test-switch-rodata.sh, which covers a
-similar Clang switch-table test.
+-- Steve
 
-A computed-goto test, run under both gcc and clang, should reproduce it.
-In my experience, AI agents can usually create a reasonable test from
-the docs and a report like your own.
 
-Thanks,
-
---
-Joe
+> Signed-off-by: Temitope obabi <obabitemitope765@gmail.com>
+> ---
+>  include/trace/events/cachefiles.h | 64 -------------------------------
+>  kernel/bpf/btf.c                  |  1 -
+>  2 files changed, 65 deletions(-)
+> 
+> diff --git a/include/trace/events/cachefiles.h b/include/trace/events/cachefiles.h
+> index a19233e8ae78..8380a4156c4e 100644
+> --- a/include/trace/events/cachefiles.h
+> +++ b/include/trace/events/cachefiles.h
+> @@ -72,17 +72,6 @@ enum cachefiles_trunc_trace {
+>  	cachefiles_trunc_zap,
+>  };
+>  
+> -enum cachefiles_prepare_read_trace {
+> -	cachefiles_trace_read_after_eof,
+> -	cachefiles_trace_read_found_hole,
+> -	cachefiles_trace_read_found_part,
+> -	cachefiles_trace_read_have_data,
+> -	cachefiles_trace_read_no_data,
+> -	cachefiles_trace_read_no_file,
+> -	cachefiles_trace_read_seek_error,
+> -	cachefiles_trace_read_seek_nxio,
+> -};
+> -
+>  enum cachefiles_error_trace {
+>  	cachefiles_trace_alignment_error,
+>  	cachefiles_trace_create_nospace,
+> @@ -163,16 +152,6 @@ enum cachefiles_error_trace {
+>  	EM(cachefiles_trunc_shrink,		"SHRINK")		\
+>  	E_(cachefiles_trunc_zap,		"ZAP   ")
+>  
+> -#define cachefiles_prepare_read_traces					\
+> -	EM(cachefiles_trace_read_after_eof,	"after-eof ")		\
+> -	EM(cachefiles_trace_read_found_hole,	"found-hole")		\
+> -	EM(cachefiles_trace_read_found_part,	"found-part")		\
+> -	EM(cachefiles_trace_read_have_data,	"have-data ")		\
+> -	EM(cachefiles_trace_read_no_data,	"no-data   ")		\
+> -	EM(cachefiles_trace_read_no_file,	"no-file   ")		\
+> -	EM(cachefiles_trace_read_seek_error,	"seek-error")		\
+> -	E_(cachefiles_trace_read_seek_nxio,	"seek-enxio")
+> -
+>  #define cachefiles_error_traces						\
+>  	EM(cachefiles_trace_alignment_error,	"align")		\
+>  	EM(cachefiles_trace_create_nospace,	"create-nospace")	\
+> @@ -210,7 +189,6 @@ cachefiles_obj_kill_traces;
+>  cachefiles_obj_ref_traces;
+>  cachefiles_coherency_traces;
+>  cachefiles_trunc_traces;
+> -cachefiles_prepare_read_traces;
+>  cachefiles_error_traces;
+>  
+>  /*
+> @@ -468,48 +446,6 @@ TRACE_EVENT(cachefiles_vol_coherency,
+>  		      __entry->ino)
+>  	    );
+>  
+> -TRACE_EVENT(cachefiles_prep_read,
+> -	    TP_PROTO(struct cachefiles_object *obj,
+> -		     uoff_t start,
+> -		     size_t len,
+> -		     unsigned short flags,
+> -		     enum netfs_io_source source,
+> -		     enum cachefiles_prepare_read_trace why,
+> -		     ino_t cache_inode, ino_t netfs_inode),
+> -
+> -	    TP_ARGS(obj, start, len, flags, source, why, cache_inode, netfs_inode),
+> -
+> -	    TP_STRUCT__entry(
+> -		    __field(unsigned int,		obj)
+> -		    __field(unsigned short,		flags)
+> -		    __field(enum netfs_io_source,	source)
+> -		    __field(enum cachefiles_prepare_read_trace,	why)
+> -		    __field(size_t,			len)
+> -		    __field(uoff_t,			start)
+> -		    __field(unsigned int,		netfs_inode)
+> -		    __field(unsigned int,		cache_inode)
+> -			     ),
+> -
+> -	    TP_fast_assign(
+> -		    __entry->obj	= obj ? obj->debug_id : 0;
+> -		    __entry->flags	= flags;
+> -		    __entry->source	= source;
+> -		    __entry->why	= why;
+> -		    __entry->len	= len;
+> -		    __entry->start	= start;
+> -		    __entry->netfs_inode = netfs_inode;
+> -		    __entry->cache_inode = cache_inode;
+> -			   ),
+> -
+> -	    TP_printk("o=%08x %s %s f=%02x s=%llx %zx ni=%x B=%x",
+> -		      __entry->obj,
+> -		      __print_symbolic(__entry->source, netfs_sreq_sources),
+> -		      __print_symbolic(__entry->why, cachefiles_prepare_read_traces),
+> -		      __entry->flags,
+> -		      __entry->start, __entry->len,
+> -		      __entry->netfs_inode, __entry->cache_inode)
+> -	    );
+> -
+>  TRACE_EVENT(cachefiles_read,
+>  	    TP_PROTO(struct cachefiles_object *obj,
+>  		     struct inode *backer,
+> diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+> index 538129ed2418..c6403edf97a4 100644
+> --- a/kernel/bpf/btf.c
+> +++ b/kernel/bpf/btf.c
+> @@ -7264,7 +7264,6 @@ static const struct bpf_raw_tp_null_args raw_tp_null_args[] = {
+>  	{ "cachefiles_lookup", 0x1 | 0x200 },
+>  	{ "cachefiles_unlink", 0x1 },
+>  	{ "cachefiles_rename", 0x1 },
+> -	{ "cachefiles_prep_read", 0x1 },
+>  	{ "cachefiles_mark_active", 0x1 },
+>  	{ "cachefiles_mark_failed", 0x1 },
+>  	{ "cachefiles_mark_inactive", 0x1 },
 
