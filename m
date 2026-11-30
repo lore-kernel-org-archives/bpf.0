@@ -1,81 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023422;
-	b=N1TI4FEbNgEl9/M/RSUL9z59mWbSec0XLvS0ZUa1+cCqD5tehFr3igIiWeuDCa5j1z/7
-	 qTTNuYagT0QqzRE2z7D7TANnMpWw/0bYF/5pFo4pq5wRzOEENniFlhBSRKuwdZftFNOn2
-	 q0dlqmF+ddc1stCmzxXxQvlrLJuIFigTuu79ZBmhs8RuV7kyc8IoCfcPfzKNxZnEAgi3c
-	 PnTttf4Oa6z1mux1KZQV7kZbKysyjFRxuw1mVpOUE5ZpN7sucwfegYTKmw2Grro06yFip
-	 5tbjXNNJRKd/eHMEp2OX32U03rg5lHZbQRtWBFrrIlKzQOKTKW6HO/G09eFYtUDuHXA==
+	t=1796024656;
+	b=vYKlgnwAneAfNS8mKdQSWTeWI8ai43Jzdk0St6lvVtoG28uwPan60P3BZ1Tk6lm3tyYe
+	 s4zkG/uPNel7St0Ijx7s8mLruUoOGPbq6CSWTP1MJdF5REWrpXhxUSbLKrbhsLrQJONkl
+	 0/sABYkPvQhrjiYOgYH1TP0l50bFGB8Hk2OJs83VdAB+XnRU+uyz04GTfJKeJAG3hmTd+
+	 FD88zf5dHUaCxpBF1EG9fJqbUlxGFaLVz2KyWqFxB/ezgrOIBVr8cX4d60YQbfMTXy15y
+	 kYR0lSpwrFzjXDG4UvwsaHR9EZWY4bUt2yT8fRjuWPdMkFq0MZ4wFdPbc1BvoAtgiRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023422;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=4lmRTELMlpCy6+ZG9aGwdQz+OGJ2UOvXtN+KxObfFwM=;
-	b=agLK+L9K3gNIPanhJxlrOpQPeL8blZGi8gsXwRUKhvUzVZYVI3sDOCITfDVITprB9ZAL
-	 zwtFma2b9sNWyD3qBhEI9rmYXn0zNV4GCtCCVS7oAjNtAFCZi6V8gqLvM1TCUKmTyIjZZ
-	 3zRm6U09FIobEMlEBnGCTsWyLeQXcO4wwZtkRsaBZorOwsEzj5S7KKFiGznuueTvk+1VW
-	 xb6uEfTA6Hfe7oTtMGYuDpiiA2w/l8EqOGEtFmMyWjbntCPhLMWwzlN1z88SLc6GD/N+3
-	 u8Gw4anoB9xnDp6BTUrmc8I9eai+esA7YTcue/JMyt8rpQFwhHyohQ2vomycuEG5I2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024656;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=AGzArNwmKp6sTjxRBAccjpa7hvnacMZ6r03r3PiM6ac=;
+	b=sNz2MnC6YvfkKXMHMxQnb09SxqVKL/xY449k8KwtAHRlX+IPAI20cFYg28sDoEfzYvI9
+	 rBc/0xS08ShnqZiXsiC0P+QWcuYoGfRj+9qsrlkXIL9ENJNcEb5CG6saoM0zhPV5i8gUC
+	 92Iw4QDiE+cWcQ7NvURTNBRrRoFzIUOdujfLUuyThOdgC0qZWcDG6DQoCeKOZHICoDs0W
+	 K8RXrdDgTcOEuLOmD4S5oc+82hOs2QaSQW+v9Pxsj/YCs99JEcJsOe1/GEbfRPxpr1NFW
+	 bfojMW/Edg9EgTEjYwGwUd2Ih5YyHa3EVBVDomFr/3ev4OPhb4sCDgperoGj7tFTpwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HYPwWbwp;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p9tAYMCj;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F50606A320;
-	Mon, 30 Nov 2026 07:23:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18F50606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70793606A325
+	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 07:44:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70793606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HYPwWbwp
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p9tAYMCj
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso7177671a91.2
+        for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 23:44:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796023422; x=1827559422;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=4lmRTELMlpCy6+ZG9aGwdQz+OGJ2UOvXtN+KxObfFwM=;
-  b=HYPwWbwpZK8IhbR+4BR5VUWznd73vtY5zTppJFZpPs+pdxTZv5m1WYyp
-   CyuK9Cp4pRPLJ1IyVSvgVBM/ujxNUcupyIwkeXog6A4yXrWjLoHTXvjmt
-   MSvqX/udy3LTLChmre0YcUwn8JAxOVvG7tYdl9YJ/BIcpWTXidhQsfSnK
-   p7qNQBCFUf/Ugx8TlqRjba7zOKUDwOljiATY1Mg0GkC88BaCwgEpdzeRS
-   3TNpGyOg+0dYeuRZiEt61lBX36fDMUCOCqYOFPjiYJAy0fsHfXPjr7Kmx
-   NEblwvH5/ukN2foMUEJQGj8bZAFwp+LzI8bQ7TuUPHnoBtP4lqn4OW7Kg
-   g==;
-X-CSE-ConnectionGUID: Okt48itASjig3522oEqINw==
-X-CSE-MsgGUID: iY1W5tGDTja9ktQuRPSsJg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4746469"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4746469"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:23:41 -0800
-X-CSE-ConnectionGUID: /H3fuvB9TyWZ4NweqUYeHg==
-X-CSE-MsgGUID: TMI8hmWrR2ibk2EktL1TEw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12765285"
-Received: from guptapa-desk.jf.intel.com (HELO desk) ([10.165.239.46])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:23:41 -0800
-Date: Sun, 29 Nov 2026 23:23:34 -0800
-From: Pawan Gupta <pawan.kumar.gupta@linux.intel.com>
-To: Chengfeng Lin <lin2530632123@gmail.com>
-Cc: Dave Hansen <dave.hansen@intel.com>, 
-	Daniel Borkmann <daniel@iogearbox.net>, x86@kernel.org, bpf@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [linus:master] [x86/bugs] a3af84b0fa:
- stress-ng.seccomp.ops_per_sec 95.7% regression
-Message-ID: <nlywljnbg664edkfoju7gfajt5whnord7f7st2rr625gsqy6ap@lxppcspzvjj7>
-References: <202608191340.98574fe2-lkp@intel.com>
- <4h7zrdfpu3ailx5ajkyqohmcfuxgrk3tn7i7n3dkp3ksy5xehk@xqg5j6pqzocv>
- <179361623876.3.16264907931792312619.redis-ibpb-report@gmail.com>
- <99b9d530-d962-4739-8f6e-83ee5c0e18a2@intel.com>
- <CANGjgdkmNTRUNebXcUVnmXfx=ofCTmioGw10jZsGfbShG5e1mA@mail.gmail.com>
- <CANGjgdmcVPwq0+1ch6wO4_j4iaiyQEp1p90yYg=i5LMyNS9k9g@mail.gmail.com>
+        d=gmail.com; s=20260707; t=1796024655; x=1796629455; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AGzArNwmKp6sTjxRBAccjpa7hvnacMZ6r03r3PiM6ac=;
+        b=p9tAYMCjDnYpHQ0tKX4DHt1RM4LRSj2Ze9AOZpa3sk9dIlfNxuBHit9LKjB3JpFwpd
+         ffRfzYPkV5xHeNclO0ctnMkMhW4mLPIivHzdfw6N8EwgHsmlzu+IBvMa+jEKUrg4L8Q4
+         RIIZASfQ9QqX/zTn2I0zG8X7oGSMtdtg1jePSF3dL4gQRkrPkWrRgEv8dTBVuem8IFqc
+         c+YLPZaGdmpjuB864FCWf+ZUwdnj143x78YxYYvmyalUvZlveulkZTrcJblkhQo0gGdD
+         WIQm2g7v3GOI1iXsy+wofy7tGNvxpgOA22AF84edKwbjR8+3Z5no04BF32J75JX9SSqF
+         1mhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796024655; x=1796629455;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AGzArNwmKp6sTjxRBAccjpa7hvnacMZ6r03r3PiM6ac=;
+        b=0KwmXmuLePNWCiUCKTemjcS9PGgpgJM5fTq/wVMrVzM6Iym04gWQFKS7+MrPK6NOnX
+         4gS9ZWVcSZ6DM/bDENewsAoD28FLgIFIS4zq+RWZ7NCALFTz8oupopf6Y3UezekwTph4
+         1auwnkeNd4YBpgVqjf0p1sqPqnNPwEvcd0R0XKRSoOYK9qQmWXSBvV6ahMzgWzO82bgF
+         yjqDPlWuIW/Ibp2JJSDMwg9I373IaV4PslJokrlTC7V2q24TxUAWNjosHewmA3NqIsch
+         51bX6P09lQnsmK7KoxVaOVrL2pkQlabPndH6QzVMRQiRLgTkiFLxa55e28YpLv+FGw0c
+         08sA==
+X-Forwarded-Encrypted: i=1; AL+hErFqIvDFnBGzDb126tvwWnLjPnYGXnH0NakQhsCJCzjj9i+/F/Hsof4rCWHPAVx5ZRVmFYI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8FvDLFKZWc+SHhyLY4zso8h7jZpayBIJZxrVb8XFvSGy1KGGne
+	J+cvT1PMIS2VEmH8AeeGc7gC8UexKtawG8XlBUuv705+mBhmgyUkYGZF
+X-Gm-Gg: AZFdTZeK5x6+8GPkZmE0fNSxvZz3SXB7VyuFQHJ9H9Y90/YrKa6RYIK/OpW7r+a8RTE
+	Ys2e+hq9fDrGupzvOkStz2DU0eSGTMn8Q9A5nmuy27VJqSqZSWDOUOQLf5fJj2lm6dZYa/beLU5
+	GNRJ9v7lmt9D17aXnzKuNbgwdD4A3up/hH9K+JmIv8Dj1Xabfj6Ti7xqZ9CL8rL9CYKBlo8xUB1
+	FdmYBJiJYnGyCEZrfBvyD+i8+Xxws4Vq2x1g8h9oBunXeqy5ugy+90/1RumHJp5BSlihXUGLLKM
+	1YzUvSf8XX8H6YoO025NFoh9PQEYgRKhXeHGbD/M0lEuT/sayLRZ5w3h7Tms8tIWw+z6mk4HOhv
+	LQkGeKRQJ6sWCBh6cL96doz8O4xRk+aDXh9l3Mm+ofbB684GQltkfzbmNjhUa9p7CqkaE47yBtY
+	ZXfgMM/TT79Bllwty+UKQFMhTggIZTtInnGMw7WvJLDCIgT0Bqu/gnrmu6ZPVuYHEzBbgz401nn
+	5/r52KpfRQmo8yaycTMgPcPvlinVS4PIvERmvsxMHKs2dRSTXpYZLykXHduEVB5sYJxDp3lSbYc
+	GmhpzjcvDDRR2LmQSTiqzl59yV0qVa8A/ZKV9EsVF0hHAOzORMKbdb647W8Kh/qPB8fUqcjd1+U
+	oZRo=
+X-Received: by 2002:a17:90a:e70c:b0:3ab:4f1:4f7e with SMTP id 98e67ed59e1d1-3b41c92a182mr34045542a91.28.1796024654721;
+        Sun, 29 Nov 2026 23:44:14 -0800 (PST)
+Received: from LDYT9Q2G2M ([2a09:bac5:cad0:1caa::2db:4c])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d97356sm53139703a91.13.2026.11.29.23.44.10
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 23:44:14 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: Ioana Ciornei <ioana.ciornei@nxp.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Zhiqi Zhang <zhiqizhangg@gmail.com>
+Subject: [PATCH net] net: dpaa2-eth: recycle XDP_TX buffers on partial enqueue
+Date: Mon, 30 Nov 2026 15:44:06 +0800
+Message-ID: <20261130074406.98151-1-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -85,40 +106,54 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANGjgdmcVPwq0+1ch6wO4_j4iaiyQEp1p90yYg=i5LMyNS9k9g@mail.gmail.com>
 
-On Fri, Nov 13, 2026 at 12:09:28AM +0800, Chengfeng Lin wrote:
-> Hi Dave, Pawan,
->
-> Following up on the Redis result, libMicro 0.4.3 [1] provides a smaller
-> reproducer: single-threaded loopback TCP. In an unmodified
-> parent / a3af84b0fa00 / parent comparison, native time/op increased
-> 29.84% for 1 byte and 28.76% for 4 KiB. Each condition had nine
-> unprofiled runs per boot; the TCP baselines differed by less than 0.10%.
-> The pipe control was essentially unchanged.
+dpaa2_eth_xdp_flush() clears xdp_fds->num before returning. That
+makes the XDP_TX flush path lose the number of descriptors it tried
+to enqueue. When enqueue retries stop after only a subset of the batch
+has been accepted, dpaa2_eth_xdp_tx_flush() therefore skips its
+cleanup loop and leaves the remaining frame buffers unrecycled while
+still accounting only the successful descriptors.
 
-Thanks for the smaller reproducer, it was helpful in narrowing it down to a
-TA-RET mitigation in microcode for CVE-2023-38575 (INTEL-SA-00982) [1].
-This microcode mitigation may disable alternate predictions for RET after
-IBPB is invoked.
+Keep the batch length valid until the caller has handled the result.
+The XDP_TX path already clears its queue after recycling the failed
+descriptors; clear the redirect batch in dpaa2_eth_xdp_xmit() after
+updating stats so its behaviour stays unchanged.
 
-On server parts there is a knob available to keep RET alternate predictions
-enabled. On supported CPUs this can be done by setting bit 0 of
-IA32_PBOPT_OPT_CTRL as described in [2]. Also, these alternate predictions
-are re-enabled after the core enters C6 state (even on CPUs that don't
-support the knob).
+Fixes: 74a1c059168b ("dpaa2-eth: add bulking to XDP_TX")
+Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+---
+AI assistance disclosure: I found the bug. Codex modified the code.
+I reviewed the change.
 
-I have shared your report with HW folks, and hopefully in near future we
-will have a microcode update that avoids disabling RET alternate
-predictions.
+Build-tested with ARCH=arm64 allmodconfig object builds.
+I did not test on hardware.
 
-Thanks,
-Pawan
+ drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-[1] Intel® Processor Return Predictions Advisory
-    https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00982.html
-[2] CPUID Enumeration and Architectural MSRs
-    https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/cpuid-enumeration-and-architectural-msrs.html
+diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+index bb3c55d84d..0e50e33cc6 100644
+--- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
++++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+@@ -355,7 +355,6 @@ static int dpaa2_eth_xdp_flush(struct dpaa2_eth_priv *priv,
+ 		}
+ 		total_enqueued += enqueued;
+ 	}
+-	xdp_fds->num = 0;
+ 
+ 	return total_enqueued;
+ }
+@@ -2895,6 +2894,7 @@ static int dpaa2_eth_xdp_xmit(struct net_device *net_dev, int n,
+ 	percpu_stats->tx_packets += enqueued;
+ 	for (i = 0; i < enqueued; i++)
+ 		percpu_stats->tx_bytes += dpaa2_fd_get_len(&fds[i]);
++	xdp_redirect_fds->num = 0;
+ 
+ 	return enqueued;
+ }
+
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+-- 
+2.54.0 (Apple Git-157)
+
