@@ -1,93 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074687;
-	b=OBmGEfR+TQMPaBfSY73JnMwGvV3S1gzElyjV9es4w9WbompLVEe6f5qh9ycMFBzV3XwC
-	 SINtRiqfWvEPUe+jbJHo5dhNU1kmYoXqK2mtOPE8yNw9AA+9lqfbxomcsWlGno69Shr7G
-	 Lkg5bu5iQR8q8LCSrXIUpgCeDo8oTmvjwG+p7d1mD4VwJPJgB3pNW9RuziuY/YXrVheJ7
-	 bCj7VOnOBrQgp2C7OewzIC6+PNAfWeoXMTUrX7NNcvXg07CD+tYDGpitxHQ0XdEPUz5iU
-	 ZpXQRSkMIS8cEBs4VR0AHjc9AUX3VYQNAWJVw5W6qzZWS2Z88U8D21HZUSg0hdIBTIg==
+	t=1796075144;
+	b=zVmzQx5abtxhsnNYbsnlbwdrUq0bIRXln9bsGDEzNQfhOSwINYnL9Yn37y8zhVuh1bTM
+	 1YGQ/lofXSac18JfbWcPL7KQS9vyRjmFizKucGPUCqkgNjxYsCVnsMMJvpisBMIUv7uDO
+	 nHCGU44RRT03jyba46J9M4xGi6hl1IwuoM2USDPIcARKAqU7BrjMjmWTsetZC9pXoj54T
+	 bLY1HzlfRhcZGqDO9Lu/4uipDO6tia8Gw6IrsjTqlRoMXJEOj2vPemSoTT4iu/g7pGOP7
+	 5h6xy+dY3npJSl4bT6bVJRHobcOEcMIBVDh16bJf6vOtJLF3zzK3VFMmwvJlBW0pclg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074687;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=gBXyZuhUUEh27uMgE1yVOfS2WVz9LEGN9AcnMwp+R+c=;
-	b=g09BbbGiXePgge1FANN+5yszEgSTJYRBlqAzXMAhW1Iv9qCHU/oJugPx/VSyVQc81+yg
-	 pnqFcyT8W3728kMqhwdsOyRQXUxD+2QaDM5iVuooCcnQ/0/b98EkNzZ1oqnKJcp8RvadI
-	 36uEbEo8j9RQcX3SAH0DMjPjz6DznhgijvLcLDqkKfO1Bkh1bpA7wcfBIZPGjsRab0yC0
-	 TEqMFBxFRpYPe8COgctLKICYZ7zVSBS9upJT9YkQSQJ9yykTb1VULeECjJ5+E++Goq1Id
-	 fQn5paxTYpHoz1HyQgJ0wNajW47BzoRLqvj0d9wzSdwlFPlh7xtnzCcQ3jC0l8cxWxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075144;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-B4-Tracking:
+	 X-Change-Id:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=o5Ckmh6l6VmGsjbNdINxLqWmayyKrzIiIxB8oqF1y7o=;
+	b=D39cBk2E7Y05mFaYq14SHosKWqWoVmwEPxbzWk8Dc08oXKoSqvO4xEg9FWMyLvmt2Ep2
+	 BwO6yw+garp8XSOQTHjdIMPfEt/EubwtkDabTWZscTWzVaVlyDCDuEYEPnAFd4BpN5E7z
+	 x35DlZ86J6lCx89Z+DvXOK8tCETIGMcdVzC/n203taFu1cG7OI8RoFWSY39EmdjFAQXPx
+	 8BO5jgx1rIGAJSOFtOqUXz6ULj5i7B8WRnoEcZx64VhKliGP2I04vO0PswQMgBZa81V1o
+	 fHzEgj1XjCOQT9AEAfNFyBphNnezXQd11+OsFF2ryvRiGpMYZQowjkFovx1xCguM2Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=DphwwjVq;
-	arc=none smtp.remote-ip=195.10.208.61
-Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--sidnayyar.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=POR4UFrY;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54BA606A68E;
-	Mon, 30 Nov 2026 21:38:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A54BA606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10B9F606A325
+	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 21:45:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10B9F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--sidnayyar.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=DphwwjVq
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jdcnc3Y74zLm37;
-	Mon, 30 Nov 2026 22:37:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796074676;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gBXyZuhUUEh27uMgE1yVOfS2WVz9LEGN9AcnMwp+R+c=;
-	b=DphwwjVqu6LNAEm3sA8DD2Ho96BS5MNVqmJNwjwV3n791bZXWqms+pGt/HKA1xmA8X/5QE
-	d/mcn5zSzRrZk2lI9fGHJqZHmvbk8XEBcCclQmG1FCEedfHrF0SRabGEy+6gAFjkw0xTK1
-	iWps1TSOo/FDd7tQOHGPxJj64jbj2ZUnCifp9xi2WeY+tDP7UGKNIHalWvOUNAXPeZDift
-	EXQmI/+wihH8lbNy8Fz+rhTNRVTe/H8xpbkC+BlfUVq/5qxigHaBcJMAV7g8WGIhWqIHig
-	O0sHJy2cG1oOuqTTI/2lhdOXTK6qaoTVTWd9xSKOjlpzr5e+Yqsv/3vfOBgX3A==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Janis Edvarts Lacis <janislacis06@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Joe Damato <joe@dama.to>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sven Auhagen <sven.auhagen@voleatech.de>,
-	netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v6 5/7] igb: link queues to NAPIs under RTNL after runtime resume
-Date: Mon, 30 Nov 2026 22:37:35 +0100
-Message-ID: <20261130213740.3323814-6-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130213740.3323814-1-antonio@mandelbit.com>
-References: <20261130213740.3323814-1-antonio@mandelbit.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=POR4UFrY
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f32050e72so2368457085a.1
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 13:45:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796075143; x=1796679943; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o5Ckmh6l6VmGsjbNdINxLqWmayyKrzIiIxB8oqF1y7o=;
+        b=POR4UFrYjc12uSHiXHxWQvniXKp1KQDbsZMEPeFngvioOUjDmR/fjrYmW2EZ+Tto0t
+         fUgBJ1NSq+CDiD3cA2dRPamx84GS5TSxfs2IAITNmRgu5NENee7KorGWl/OtMDorPXkE
+         dF48qUNAFTt9MaM+HNbhNqmqVK/A5v1USyoBZiLadZ+W7nEewvDVPHZxGf+tOHKrPqM6
+         LAb9KePl644COjJh0Te2heYrAIpvcPFlgd1gkyimO4nrNyCNuoFGy+1f66BNX4D3PiB3
+         h5fZ5H4EbcFfZ2T8iklQLPsFiefL7Wak8hHuFNz6TsLvI8aHxsuWG1EEjKJFprNlUIXx
+         K7mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796075143; x=1796679943;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=o5Ckmh6l6VmGsjbNdINxLqWmayyKrzIiIxB8oqF1y7o=;
+        b=EH8G2r+SMsYwsndaAFTgWWkWQUGrNaS3q1hl105XCBP4ENsvvlYSP6+hqoOStp0Awc
+         iSGdKpIKnj4DnvKOpz3UMCcWrBk3z644c2DtUa2Xq945U1sR32Tef1Vv4npTB8UGT+vM
+         5tLQW8TfY3S4Niz25n6G5kpvWqKlUL2xbX4sc6QwNDbt9Ei760WS+7wz0BlYaVIqccKL
+         T4sWQMsH0a0I+xmsupvKMpwQu/zJSeIzQ9ThnB/Uji1gvepAbVZPN6Yfymq6XN12NMhz
+         zyMGg2j9RL8RuT9FDCq99IgJ/iYD2Wo3Y1dCuFPAAH3tJxBS/6wZOm1I0TcQ+8xLELJk
+         WRDQ==
+X-Gm-Message-State: APuU4Z/9bzZE4ndSZJjT5xhocg9CjhvVuGzV1NPTi6qcnBcZ8fMuVCPB
+	s3pLRMm2ajfvP5YEwpta0AKbf9AHFaBbOSzWsjHwyh0e6vFmglEX/vEDnmy4AX0KdB0XUbpgvq2
+	3VykP8hLDj0kdkdSL+A==
+X-Received: from qkax2-n2.prod.google.com ([2002:a05:620a:2242:20b0:93f:31eb:2292])
+ (user=sidnayyar job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:620a:a710:b0:94a:3880:e654 with SMTP id af79cd13be357-94a3880e676mr1144709685a.80.1796075142627;
+ Mon, 30 Nov 2026 13:45:42 -0800 (PST)
+Date: Mon, 30 Nov 2026 21:44:45 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -96,87 +74,138 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jdcnc3Y74zLm37
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAE7uDWsC/2WNQQ6CMBBFr0Jm7Zi2NlVceQ/DAuoUGpGSTiUY0
+ rvbEHcuX17++xswRU8M12qDSItnH6YC6lCBHdqpJ/SPwqCEMlIKhSM/aURO8W0ThplRnEQttNL
+ WtQrKbI7k/Lon79DNDidaEzTFDJ5TiJ/9a5G7/2XNf3aRKLDV+mKcs+fadrc+hH6kow0vaHLOX 9gfRoy7AAAA
+X-Change-Id: 20261102-lskel-struct-ops-03090424cfa2
+X-Mailer: b4 0.14.3
+Message-ID: <20261130-lskel-struct-ops-v2-0-8b76e65073ab@google.com>
+Subject: [PATCH bpf-next v2 0/4] bpf: Support struct_ops in light skeletons
+From: Siddharth Nayyar <sidnayyar@google.com>
+To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Quentin Monnet <qmo@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, Anton Protopopov <a.s.protopopov@gmail.com>, 
+	Giuliano Procida <gprocida@google.com>, Neill Kapron <nkapron@google.com>, 
+	"=?utf-8?q?Thi=C3=A9baud_Weksteen?=" <tweek@google.com>, Maxime Ripard <mripard@kernel.org>, 
+	Siddharth Nayyar <sidnayyar@google.com>, Alexei Starovoitov <ast@kernel.org>
+Content-Type: text/plain; charset="utf-8"
 
-__igb_open() links queues to NAPIs with netif_queue_set_napi(), which
-requires RTNL, but RTNL isn't held when resuming from runtime suspend:
-this triggers "RTNL: assertion failed".
+BPF light skeletons (bpftool gen skeleton -L) compile BPF object loading
+into a self-contained BPF_PROG_TYPE_SYSCALL loader program (gen_loader)
+embedded in a C header, removing any runtime dependency on libbpf or
+userspace BTF parsing. Currently, light skeletons do not support
+BPF_MAP_TYPE_STRUCT_OPS maps or BPF_PROG_TYPE_STRUCT_OPS programs
+because preparing a struct_ops map normally relies on libbpf parsing the
+target vmlinux or kernel module BTF in userspace to resolve type IDs,
+struct sizes, member byte offsets, and member indices.
 
-Link them in __igb_open() only when RTNL is held, and from the work
-item that sets the real queue counts on runtime resume. The links can't
-be kept across a suspend, because __igb_shutdown() frees the q_vectors.
-The work item resumes the device and checks __IGB_DOWN under RTNL
-first, so the q_vectors exist when it links them.
+Since the kernel already has access to both the BPF object's BTF (loaded
+by the light skeleton via btf_fd) and vmlinux/module BTFs, the loader
+can pass static object-BTF metadata known at skeleton generation time
+and let the kernel match the target struct_ops type and members by name.
+This avoids adding a new BPF helper or kfunc, eliminates runtime BTF
+queries and module BTF FD management from the loader program, and avoids
+pre-allocating a fixed-size kernel value buffer in the loader blob.
 
-Tested with the 82576 emulated by QEMU.
+This series adds BPF_MAP_TYPE_STRUCT_OPS support for link-based
+(SEC(".struct_ops.link")) maps in light skeletons across both vmlinux
+and kernel module BTF targets:
 
-Fixes: b75a1dea500f ("igb: Link queues to NAPI instances")
-Cc: stable@vger.kernel.org # 6.16+
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+- Patch 1 teaches the kernel to resolve BPF_MAP_TYPE_STRUCT_OPS maps and
+  BPF_PROG_TYPE_STRUCT_OPS attach targets from the BPF object's BTF by
+  name (stripping any CO-RE ___flavor suffix). BPF_MAP_CREATE accepts a
+  local struct btf_value_type_id and value_size, BPF_PROG_LOAD accepts
+  the object BTF FD in attach_btf_obj_fd with the local struct ID and
+  member index, and BPF_MAP_UPDATE_ELEM validates and copies the local
+  struct layout into the kernel struct_ops value buffer.
+- Patch 2 updates libbpf's gen_loader to record local struct_ops type
+  IDs and member indices, retain btf_value_type_id on BPF_MAP_CREATE,
+  pass the object btf_fd in attach_btf_obj_fd on BPF_PROG_LOAD, and emit
+  bpf_gen__struct_ops_update_elem() to populate callback FDs and issue
+  BPF_MAP_UPDATE_ELEM.
+- Patch 3 teaches bpftool to generate per-map skel_link_create() attach
+  functions and skel__attach() / skel__detach() plumbing for BPF_F_LINK
+  struct_ops maps in light skeletons, skips gen_st_ops_shadow() so the
+  light skeleton ctx layout is preserved, and rejects non-link
+  struct_ops maps.
+- Patch 4 adds light skeleton struct_ops selftests covering both vmlinux
+  (tcp_congestion_ops) and bpf_testmod (bpf_testmod_ops, including a
+  reordered subset struct bpf_testmod_ops___v2 with a zeroed member
+  absent from the kernel, shared callbacks, scalar fields, detach, and
+  per-map re-attachment).
+
+Non-link struct_ops support
+===========================
+Non-link struct_ops maps (SEC(".struct_ops") without BPF_F_LINK) remain
+rejected in light skeletons for now. Because BPF_MAP_UPDATE_ELEM runs
+inside the loader program during skel__load(), a non-link struct_ops map
+would register and activate callbacks before skel__attach() is called,
+prevent re-attaching after detach, and leak an active registration if a
+later loader step fails. Supporting non-link struct_ops can be added as
+follow-up work by deferring BPF_MAP_UPDATE_ELEM to userspace
+skel__attach().
+
+AI assistance and testing
+=========================
+This series (code, selftests, commit messages, and cover letter) was
+developed interactively with an AI coding assistant (Google Gemini),
+with me guiding the design step by step across each patch and reviewing
+all changes.
+
+The series was built with clang/LLVM and tested in a QEMU x86_64 VM
+using test_progs (covering the new struct_ops_lskel selftests for both
+vmlinux tcp_congestion_ops and bpf_testmod_ops, as well as existing
+struct_ops and light skeleton tests).
+
+Signed-off-by: Siddharth Nayyar <sidnayyar@google.com>
 ---
-v6: don't cancel the work item in __igb_shutdown() anymore: it resumes
-the device first (patch 3), and a runtime suspend no longer waits for
-RTNL (patch 1), so cancelling it there could deadlock (Sashiko); dropped
-Janis's Reviewed-by
-v5: cancel the work item before a suspend (Sashiko)
-v4: no changes
-v3: link the NAPIs from the work item added by the previous patch, and
-in __igb_open() whenever RTNL is held (also on system sleep resume);
-dropped Joe's Reviewed-by, as the patch changed
-v2: no code changes; mention the tested hardware
+Changes in v2:
+- Replaced the BPF helper approach from v1 with kernel-side object-BTF
+  name matching as suggested by Alexei Starovoitov, replacing patches
+  1-5 with two patches (kernel and libbpf).
+- Added kernel validation for local member BTF kind/func-ptr matching,
+  non-zero padding holes, and non-kernel btf_fd, and synced
+  st_ops->progs from st_ops->data in libbpf.
+- Updated bpftool light skeleton skel__detach() to zero detached
+  struct_ops link FDs.
+- Updated struct_ops_lskel selftests to assert detached link FDs are
+  zeroed and to test skipping a zeroed field absent from the kernel.
+- Dropped the RFC prefix.
+- Link to v1: https://lore.kernel.org/r/20261106-lskel-struct-ops-v1-0-a4486ffc79cb@google.com
 
-Note: igc has the same issue: __igc_open() also links queues to NAPIs
-(igc_set_queue_napi()) on the RTNL-less runtime resume path. A fix will
-follow separately once it has been tested on igc hardware.
+---
+Siddharth Nayyar (4):
+      bpf: Support struct_ops with object BTF
+      libbpf: Support struct_ops in light skeleton loader
+      bpftool: Generate attach and detach for struct_ops in light skeletons
+      selftests/bpf: Add light skeleton struct_ops tests
 
- drivers/net/ethernet/intel/igb/igb_main.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ include/linux/bpf.h                                |  14 ++
+ include/uapi/linux/bpf.h                           |  17 +-
+ kernel/bpf/bpf_struct_ops.c                        | 236 ++++++++++++++++++++-
+ kernel/bpf/syscall.c                               |  14 +-
+ tools/bpf/bpftool/gen.c                            |  72 ++++++-
+ tools/include/uapi/linux/bpf.h                     |  17 +-
+ tools/lib/bpf/bpf_gen_internal.h                   |   3 +
+ tools/lib/bpf/gen_loader.c                         |  35 +++
+ tools/lib/bpf/libbpf.c                             | 110 +++++++++-
+ tools/testing/selftests/bpf/Makefile.skel          |   3 +-
+ .../selftests/bpf/prog_tests/struct_ops_lskel.c    | 122 +++++++++++
+ tools/testing/selftests/bpf/progs/struct_ops_mod.c |  52 +++++
+ .../selftests/bpf/progs/struct_ops_vmlinux.c       |  42 ++++
+ 13 files changed, 715 insertions(+), 22 deletions(-)
+---
+base-commit: b7a509bd447085118d03dd962d2cca308e283b57
+change-id: 20261102-lskel-struct-ops-03090424cfa2
 
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 8b8e8c3..55352df 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -4152,9 +4152,18 @@ static int igb_set_real_num_queues(struct igb_adapter *adapter)
- 	return netif_set_real_num_queues(netdev, adapter->num_tx_queues, rxq);
- }
- 
-+static void igb_link_queue_napis(struct igb_adapter *adapter)
-+{
-+	int i;
-+
-+	for (i = 0; i < adapter->num_q_vectors; i++)
-+		igb_set_queue_napi(adapter, i, &adapter->q_vector[i]->napi);
-+}
-+
- /* Some settings need RTNL, which isn't held when resuming from runtime
-  * suspend: apply them from here instead, if the device is still up.
-- * Resuming the device first waits for a resume or suspend in progress.
-+ * Resuming the device first waits for a resume or suspend in progress, so
-+ * that the q_vectors aren't being freed or allocated meanwhile.
-  */
- static void igb_rtnl_resume_task(struct work_struct *work)
- {
-@@ -4168,6 +4177,7 @@ static void igb_rtnl_resume_task(struct work_struct *work)
- 		if (igb_set_real_num_queues(adapter))
- 			netdev_err(adapter->netdev,
- 				   "error setting real queue count\n");
-+		igb_link_queue_napis(adapter);
- 	}
- 	pm_runtime_put(&adapter->pdev->dev);
- 	rtnl_unlock();
-@@ -4246,7 +4256,8 @@ static int __igb_open(struct net_device *netdev, bool resuming,
- 	for (i = 0; i < adapter->num_q_vectors; i++) {
- 		napi = &adapter->q_vector[i]->napi;
- 		napi_enable(napi);
--		igb_set_queue_napi(adapter, i, napi);
-+		if (rtnl_held)
-+			igb_set_queue_napi(adapter, i, napi);
- 	}
- 
- 	/* Clear any pending interrupts. */
+Best regards,
 -- 
-2.56.1
+Siddharth Nayyar <sidnayyar@google.com>
 
