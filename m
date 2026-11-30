@@ -1,66 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.145.95.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039888;
-	b=CEqH3qyhGKy55p4EALHIS3i0raQQnmWLDfgbpBCul86ElUZwouC9ZWFMu5dXNfROwJ/6
-	 3A3aicape5gvpovFbcrhhuZqHC89KMtd2PhpUJUI6YZtoYJh6DvFGTeNoS+fcxUh3jXgf
-	 tvpUWwpkjZVR1Qidsmx3cGX1fPGNCgXYX3sv9AkRAun0rndJJeBcSzbExJLFCDaLhXRTl
-	 SsjBq+Jx2DppF0VYRFBZMMtOaVh7O15komKKkgZ6VFfWRIsnC8NuuYwiXB87Hvm0zlAzc
-	 +1A2f5NEXgSkJfGEIa86M7hlZHO+dmcexYuyCnA0jJ0ymoKuJPnCs8861/zW1q5T6Cg==
+	t=1796039905;
+	b=1A/uTqbbu82PQOD2PZ/28nQAi5LlWhKZruAOVMa4mNetIw9xd29UpF0vLzj59LmTmDx+
+	 eQpNkJcn4dcjLdf2gATXBHDuEBeCa3PUuzMJq2seTNhAHg94LwfKJSNpo4SV+YVwR27Yu
+	 wt1SjoeqQADIUoTCx2GxGwTFDXDgP3733kJmdI/LQ/Hs/Tv35MDnus0xKrlec2HLGy8Tb
+	 JXln9u1UZDquopFHD2mKf9iGcRStVr+u0HyCrW4sBEnCqQIm1PQNgPDTubGxhjCj7a5ya
+	 wwL/vBq3HorCavTXrRqJH8qCHAngMf20QPgN1YVIMO7VIK5NxroYz+uAOYK3mppxk/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039888;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YOTBarLJXs6OqJiPEFGsJVGvFiGvOf115rh0mcUxoJk=;
-	b=W3a4L2TBcyXMoblW9HPlKagNDonFAeMCt4mp5zDP7xBjq4V7dQ58KNWGe8yzTFPZFwKA
-	 pScgTVnnEcne3mIFRrmPPTLnKYHQLgGa8HbbjLZJqkvqrnM5dZH3dwPOTKqvSPm9jDf29
-	 Su4Y2YzTEgIcDz8qdorm5YhgCRsH/fUBhv4phr08q5tetODGyMW3zFezTSjyDRrQcVilw
-	 cVq4H4iVhoKdzIS78S9C59pQgtcjsqJSY0IK2Y7OFCXGWqbBgPixBVj1wA1W+siLk0LFz
-	 j+2olIDYE9lJ37E2NbuNQ9Q+1URWqK5kLrcaUFkQ18n2c7yqC64EPFGHsQw8sOnjNag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039905;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc;
+	bh=Ekt7lE1kfW9PP7cH2fM145WPk70XpQRjK38IkVjWclM=;
+	b=Iyx9/JtWGNldDXUnKHExK6k7eGMYutsQlYD6ZehgZ6dzXze5cMlp96KLawNpRGZM7R9V
+	 GYDdwsCJv8ifklCWgpAUsHzvrTxSWyaHHQeH2GMZ19uaddEgSIgViuOmpeH2K9qYvyC7k
+	 e2fdvv9DuA6Hz3X9ZYlCOjWtEuyGcnnqo2IKS+WAY3KyyC1sFlOiPR7gShDQ++BN0i341
+	 4kHm98ZNm4PQ+1KGDSUelf2O1V3S/spA/qdOL0EAU6sxbGoWpJOsZkg5WRpHGHHPXUwXy
+	 MMxIEoKgHsibgDwFUujtcyYrKioOX7Cl9CKts7Nqtzpp4jNHe9fYYGiQPJuOwi+x+7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEePQfYQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=toke.dk;
+	spf=pass smtp.mailfrom=toke.dk;
+	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=iKvbYozy;
+	arc=none smtp.remote-ip=45.145.95.4
+Received: from mail.toke.dk (mail.toke.dk [45.145.95.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE2C606A31C;
-	Mon, 30 Nov 2026 11:58:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 575E6606A31C
+	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 11:58:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 575E6606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=toke.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toke.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEePQfYQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B361F00898;
-	Mon, 30 Nov 2026 11:58:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796039888;
-	bh=YOTBarLJXs6OqJiPEFGsJVGvFiGvOf115rh0mcUxoJk=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=gEePQfYQKVM9h0jkgj7FK7RL2gRQdp51V9h6HRAV6Atmy3Gw6E7DHSz0rRxvqifR7
-	 ynWBV8HhrpNCzLPKQN1O8x7v8WDK5BHweQ1P6W/cE4P5SJ1F0LaIETIrONIDoPFuZe
-	 HZLhRT0aoUXvwu4v60XSLKa1x4YEL8hd2R4x4GyhEaxDTYnfmHEWiZialg3US66ZtU
-	 gIzCRpl1GIhc+QT8Or8ud1GtUh/QJlsZIvR0/MaBwKrbYqts1EREq1JCHDrVcQsEM1
-	 ykPXXgu/DtWw9qRYKdK4uzHEkP5E24+B92MUhaSvbyCFBmtnAr+ZAL4GmO6enYr4NB
-	 y7GKJ5Km6OpqQ==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
- aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, shuah@kernel.org, netdev@vger.kernel.org,
- bpf@vger.kernel.org, horms@kernel.org, sdf@fomichev.me,
- martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- larysa.zaremba@intel.com, tushar.vyavahare@intel.com,
- kerneljasonxing@gmail.com, bastien.curutchet@bootlin.com,
- colin.i.king@gmail.com, intel-wired-lan@lists.osuosl.org,
- linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net 1/3] libeth: xsk: Count each XDP_TX buffer on its own
-In-Reply-To: <179587888871.3135.18266598324203799547@kernel.org>
-References: <20261127142131.3527737-2-bjorn@kernel.org>
- <179587888871.3135.18266598324203799547@kernel.org>
-Date: Mon, 30 Nov 2026 12:58:05 +0100
-Message-ID: <87cxrm1qgi.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=iKvbYozy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
+	t=1796039902; bh=LBWdcLnk+eUIlkYDnLCi9wGaRQe+hPdRm8NeCb1+gJA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=iKvbYozywP99nE4uXu3MQG31OrylzUYcR4N3qv8aaB+oHgRdLTnZsjtiTk43gfU8Z
+	 dkDqPSd7Rl2b4HgYZVOyVe+0XiojJyVJpZtdAZoeiaJsA2M4G866S1x46Ai6wXo9c6
+	 UVl8DVxk7tI6g6al5t/fCd5GzVP1Si6iVgUb+My/kqmzFwElhVguSkojL9dtEVejbF
+	 QhBMTXNBOxrKd+SDE2BLeZr4w4FszcpQkoyv0t1k7Jci3NVKz4tCwXkzGiua/TmnUc
+	 oT3JI2AXneDW9uOsiLmC5LQR0OmGuXqnJ9WjpGCX5rjzRUkZqLnTfIGtR0tviqxSpk
+	 lrG3vyx7hekoQ==
+From: =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+Date: Mon, 30 Nov 2026 12:56:52 +0100
+Subject: [PATCH bpf-next v5 5/6] selftests/bpf: Explicitly disable token in
+ token/obj_priv_freplace_prog_fail test
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -70,61 +55,95 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261130-bpf-relax-get-next-id-v5-5-0a5507bc4d6e@toke.dk>
+References: <20261130-bpf-relax-get-next-id-v5-0-0a5507bc4d6e@toke.dk>
+In-Reply-To: <20261130-bpf-relax-get-next-id-v5-0-0a5507bc4d6e@toke.dk>
+To: Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ John Fastabend <john.fastabend@gmail.com>
+Cc: bpf@vger.kernel.org, 
+ =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
 
-netdev-bot+sashiko@kernel.org writes:
+Now that we changed the behaviour of libbpf to automatically load the
+token fd on object creation, we can no longer rely on the absence of
+bpf_object__prepare() preventing the token from being present. Instead,
+explicitly disable the token by setting token_path to and empty string
+in the token/obj_priv_freplace_prog_fail test.
 
-> [Severity: Low]
-> The enum doc is updated here. Should the struct libeth_sqe kernel-doc in
-> the same file be updated as well? It still describes per-frame values:
+Drop the now redundant bpf_object__prepare() call in the succeeding
+test, and update the test comment accordingly.
 
-Will fix.
+Signed-off-by: Toke Høiland-Jørgensen <toke@toke.dk>
+---
+ tools/testing/selftests/bpf/prog_tests/token.c | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-> [Severity: High]
-> Does this decrement move the in-flight count the right way once idpf
-> applies it?
+diff --git a/tools/testing/selftests/bpf/prog_tests/token.c b/tools/testing/selftests/bpf/prog_tests/token.c
+index f2f5d36ae00a..6499db1704bb 100644
+--- a/tools/testing/selftests/bpf/prog_tests/token.c
++++ b/tools/testing/selftests/bpf/prog_tests/token.c
+@@ -797,7 +797,7 @@ static int userns_obj_priv_prog(int mnt_fd, struct token_lsm *lsm_skel)
+ }
+ 
+ static int userns_obj_priv_freplace_setup(int mnt_fd, struct priv_freplace_prog **fr_skel,
+-					  struct priv_prog **skel, int *tgt_fd)
++					  struct priv_prog **skel, int *tgt_fd, bool fr_token)
+ {
+ 	LIBBPF_OPTS(bpf_object_open_opts, opts);
+ 	int err;
+@@ -813,6 +813,8 @@ static int userns_obj_priv_freplace_setup(int mnt_fd, struct priv_freplace_prog
+ 	if (!ASSERT_OK(err, "priv_prog__load"))
+ 		return -EINVAL;
+ 
++	if (!fr_token)
++		opts.bpf_token_path = "";
+ 	*fr_skel = priv_freplace_prog__open_opts(&opts);
+ 	if (!ASSERT_OK_PTR(*skel, "priv_freplace_prog__open_opts"))
+ 		return -EINVAL;
+@@ -821,23 +823,17 @@ static int userns_obj_priv_freplace_setup(int mnt_fd, struct priv_freplace_prog
+ 	return 0;
+ }
+ 
+-/* Verify that freplace works from user namespace, because bpf token is loaded
+- * in bpf_object__prepare
+- */
++/* Verify that freplace works from user namespace */
+ static int userns_obj_priv_freplace_prog(int mnt_fd, struct token_lsm *lsm_skel)
+ {
+ 	struct priv_freplace_prog *fr_skel = NULL;
+ 	struct priv_prog *skel = NULL;
+ 	int err, tgt_fd;
+ 
+-	err = userns_obj_priv_freplace_setup(mnt_fd, &fr_skel, &skel, &tgt_fd);
++	err = userns_obj_priv_freplace_setup(mnt_fd, &fr_skel, &skel, &tgt_fd, true);
+ 	if (!ASSERT_OK(err, "setup"))
+ 		goto out;
+ 
+-	err = bpf_object__prepare(fr_skel->obj);
+-	if (!ASSERT_OK(err, "freplace__prepare"))
+-		goto out;
+-
+ 	err = bpf_program__set_attach_target(fr_skel->progs.new_xdp_prog2, tgt_fd, "xdp_prog1");
+ 	if (!ASSERT_OK(err, "set_attach_target"))
+ 		goto out;
+@@ -858,7 +854,7 @@ static int userns_obj_priv_freplace_prog_fail(int mnt_fd, struct token_lsm *lsm_
+ 	struct priv_prog *skel = NULL;
+ 	int err, tgt_fd;
+ 
+-	err = userns_obj_priv_freplace_setup(mnt_fd, &fr_skel, &skel, &tgt_fd);
++	err = userns_obj_priv_freplace_setup(mnt_fd, &fr_skel, &skel, &tgt_fd, false);
+ 	if (!ASSERT_OK(err, "setup"))
+ 		goto out;
+ 
 
-[...]
+-- 
+2.56.1
 
-> Should libeth accumulate a positive count here (cp->xdp_tx++, and
-> cp->xdp_tx +=3D sqe->nr_frags above)? Or should idpf add cp.xdp_tx
-> instead of subtracting it?
-
-Correct, but it is older than this patch. Since 26ce8eb0bb7d ("libeth:
-xdp: add XDPSQE completion helpers") libeth counts completed buffers
-down from zero and idpf subtracts the result, so xdp_tx only grows. This
-patch keeps that convention. It is not related to the shared info, so
-that's a separate series.
-
-> [Severity: Low]
-> This isn't a bug introduced by this patch, but the kernel-doc for
-> struct libeth_cq_pp in include/net/libeth/tx.h says:
->
->  * @xdp_tx: number of XDP-not-XSk frames processed
->
-> __libeth_xdp_complete_tx() actually counts buffers, and that includes
-> XSk XDP_TX buffers. The old code already counted LIBETH_SQE_XSK_TX
-> here. Could the wording be fixed while this code is being changed?
-
-Ya, but with the separate fix above.
-
-> [Severity: High]
-> This is a pre-existing issue and was not introduced by this patch. It
-> is in the same XSk XDP_TX path: does libeth_xsk_tx_queue_bulk() in this
-> file handle a flush failure in the middle of a frame correctly?
-
-[...]
-
-> This goes back to b3ad8450b4dc, and 90e5d84086d9 only covered the
-> success exit. Would it help to free the popped frag (or put it back) on
-> this error path, and handle the head's frags flag consistently?
-
-This one is real too. It only happens when the XDP queue has no free
-descriptor at all, and then the popped frag leaks, the frags after it
-stay on the pool's list, and the head keeps its frags flag. It is not
-related to the shared info, so separate fix on its own instead of
-growing this series.
-
-
-Bj=C3=B6rn
