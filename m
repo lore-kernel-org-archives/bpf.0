@@ -1,50 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796038609;
-	b=vBxqoWkCxHTyaCxT+YgvcbX0tcGouJSA2T/6nm0Hg05wSVrObevJYjpCV+5jCGUCGn8G
-	 kssarLOClcjQQQSe5Drg0I4fhuMF15JvNqLaIj3Vtc+VOdRHOuMMzEBVxZ6NhrA8c5o+I
-	 DIt1Plzb16MsiBlznRjx/crcDZx8eR4hfX7/NOEnPCadXiajaC8pCHgzIeKyQvwHxQj/a
-	 GAALR0uAWh0e5STmRhjwdNDDY8gP1uGPz4VtgPL2FYQSy2mcHkwLIqNdgBHox/ICpEaSH
-	 Jz56fk9WynlVhUy2S7Kwstu1t9EYE9rc0w/dGnmQvXQfJgY7USYHctxYFXxsRb+Cfmw==
+	t=1796038681;
+	b=U+ZpX6laQw8NDbkV2+6aFyUp09ARIpHD8amVXKty+4+gczwk+ywbVV0wyFIASZmKYjeE
+	 goWLripmYnEWtkOek6MgXitXl2TGkNcSP4IYxffMAQwLNJ2OUtXudP/RcfARFRaPRbo1i
+	 nZHYq+FYhLTmUhR/1ZwARES6bX9njM2WyiPsle2IzXKCjP6N75aOh1odyv7VYgsPWAHKU
+	 5zP0u62hGFsMQs0MDnM+QMDGUwH0dmTaA0PumvYoyTtpz5GtdudDli6kWVFKH4zUipxNX
+	 CZph4uY950RhW9lBO6g6hqFQBBSHqiLucTo59uSt/nexs2AYXOPz7GvIrlHjHBsIe9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796038609;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=GY8H+EtTlAUtMCEGmVvRSWqmjn5l50f4H8HEDaJG4t8=;
-	b=gxmO2X6wsko4zKy9v4P2/MEU2ArxNNd32Fs7Sn6uo6fmXd0XWu4e/MgiptvVkLy/Y7un
-	 DWizeqIWcJyG8+y/ZpEzqQXie3GxL4/OiOtCKOxPO+C4yQg+4VWxgxqR42M5GoD9gHZTI
-	 MYOiugswWLRnaaNr+Pi7WkqYpopI9ipYhCq9PA8kEI8WptcnAsltNJEioBFQW45T7l9VA
-	 7srvaI9JlvzB7c47yslXEWtdQBGwSNZOw5ShJyOADozkN9Ki8pPj8f7nj1Mp5dST3xWrA
-	 cUwzpbrBtR0t1HzmeV5zPhlcePvo3uJdqhoZbebZGuyD8xDVIAwxww9LwR7ipUkjqOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038681;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Hc3JtPizKukRDpSyinIYIIE7wc3YU1jwKZXqagIkHu8=;
+	b=BbvWnM9880hVaFX/mXdeLfq6dS54wg+LcZ8kR99giIBFIzoQWQBQSOiJPk53Mh1+Y7Su
+	 iyKXwYWTruM8Kimj3ty2av8jjLx8BFdK6l8hHWnvmS03mh1c751jtfhHsfz/VV27nBT5M
+	 +NXWhQA/L45YenmdyZj523NXBe2MvDfvjrq5Tf05F1BSJy+Rn3U1/WTz7YCBYM3hmUrJO
+	 1uO13dBzsMmNEdOfofuir2Eh1oqB/dhmheTLxFxEf31oqzKzwy+zuFA+bAvMZmVwNtaUf
+	 UqdmLww/p1BuRko6OjYhvRCBdzG/yG0uJlkA+I6+2ERDttrE0B7lh4TerFUg/zWxnwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8715F606A31C;
-	Mon, 30 Nov 2026 11:36:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8715F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8CxvtDMXw1rpUUkAA--.9128S3;
-	Mon, 30 Nov 2026 19:36:44 +0800 (CST)
-Received: from [127.0.0.1] (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJAx1czGXw1r4UM4AA--.17281S2;
-	Mon, 30 Nov 2026 19:36:40 +0800 (CST)
-Subject: Re: [PATCH v3 3/5] LoongArch: BPF: Allow programs 2 KiB of stack
-To: George Guo <dongtai.guo@linux.dev>, chenhuacai@kernel.org
-Cc: hengqi.chen@gmail.com, guodongtai@kylinos.cn, bpf@vger.kernel.org,
- loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261126034048.7370-1-dongtai.guo@linux.dev>
- <20261126034048.7370-4-dongtai.guo@linux.dev>
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-Message-ID: <a4e07c34-3cb7-caf0-002b-63386b80f726@loongson.cn>
-Date: Mon, 30 Nov 2026 19:36:38 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgVXj0Iu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEEC8606A325
+	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 11:38:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgVXj0Iu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73E9D1F000C1;
+	Mon, 30 Nov 2026 11:38:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796038681;
+	bh=Hc3JtPizKukRDpSyinIYIIE7wc3YU1jwKZXqagIkHu8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BgVXj0IuAL8aoK4t5yCQF3IEtn8+4c3kU67HBKWblWoaU+l3XdyknJkLYYoGZI12Y
+	 Z8AW4pwKEgBLwqcQM+QNnxM/ulPXQw/teOiP2+nTbbUkRbl5ToaWPpZnvC5TdBKuML
+	 +rRRF9bNd0F8NCt/TSF1/tmcXOkqz3amHqRh3Sfz8fupekit37goBc034gFU0x1zeL
+	 tc0+eY6Y/OAd2s3KQFKhMD4e/3W0WZaNOdBmB1vj4EueJ/Pr66/S0re26P+Elh3pJc
+	 roe5wkZ49EkBki9f1E2Pvnt0TlbQKviM+GWM6r+IdR3rWxU34XqNEjaRhn5vhlos6c
+	 CuVtxctZY84Ig==
+Message-ID: <sashiko-outbox-240964@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v4 4/6] libbpf: Pass in token_fd when iterating
+ kernel BTF objects
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@toke.dk>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261130-bpf-relax-get-next-id-v4-4-807e2b53cc22@toke.dk>
+References: <20261130-bpf-relax-get-next-id-v4-0-807e2b53cc22@toke.dk>
+ <20261130-bpf-relax-get-next-id-v4-4-807e2b53cc22@toke.dk>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 11:38:00 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -53,66 +60,78 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-In-Reply-To: <20261126034048.7370-4-dongtai.guo@linux.dev>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:qMiowJAx1czGXw1r4UM4AA--.17281S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj9xXoWrKF17Jr4fGr1UJr1rAr4rCrX_yoWkGrgEkw
-	nFvrW8WrZYyr4kAr1rKF47XrW8Ka13ArW0qr1UXryxJ3y3t3y09rWvvF1UZa47JF48tr4f
-	Cas2qayDAasFqosvyTuYvTs0mTUanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUj1kv1TuYvT
-	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
-	cSsGvfJTRUUUbS8YFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
-	vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	W8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1ln4kS14v26r1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12
-	xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q
-	6rW5McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr4
-	1lc7I2V7IY0VAS07AlzVAYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWU
-	JVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4
-	vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IY
-	x2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26c
-	xKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAF
-	wI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jz2NtUUUUU=
 
-On 11/26/26 11:40 AM, George Guo wrote:
-> From: George Guo <guodongtai@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] libbpf: commit message mismatch with EINVAL handling in
+  load_module_btfs()
+--
 
-...
+commit 5b2c115a6b84d1a2dda07a4ba224595597f8f78d
+Author: Toke H=C3=B8iland-J=C3=B8rgensen <toke@toke.dk>
 
-> @@ -140,27 +144,25 @@ static void build_prologue(struct jit_ctx *ctx)
->   	 */
->   	const bool is_exception_prog = prog->aux->exception_boundary ||
->   				       prog->aux->exception_cb;
-> -
-> -	bpf_stack_adjust = round_up(ctx->prog->aux->stack_depth, 16);
-> -
-> -	/* To store ra, fp, s0, s1, s2, s3, s4, s5 */
-> -	stack_adjust += sizeof(long) * 8;
-> -
-> -	/* To store tcc and tcc_ptr */
-> -	stack_adjust += sizeof(long) * 2;
-> +	/* To store ra, fp, s0, s1, s2, s3, s4, s5, tcc and tcc_ptr */
-> +	int size = sizeof(long) * 10;
->   
->   	if (ctx->arena_vm_start || is_exception_prog)
-> -		stack_adjust += sizeof(long);
-> +		size += sizeof(long);
->   
-> -	stack_adjust = round_up(stack_adjust, 16);
-> +	return round_up(size, 16);
-> +}
+libbpf: Pass in token_fd when iterating kernel BTF objects
 
-Patch 2 modifies the frame size calculation and this patch
-immediately refactors it into jit_save_area_size(). Please
-order the 2 KiB stack patch before the exceptions patch.
+This commit passes obj->token_fd to bpf_btf_get_next_id_opts() and
+bpf_btf_get_fd_by_id_opts() when iterating and loading kernel module BTFs
+in load_module_btfs().
 
-That way, the exception frame changes (s6-s8) only need to
-be added once in jit_save_area_size(), IMO.
+> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+> index 2aa3d3e33cc2d..ce748b8bde96e 100644
+> --- a/tools/lib/bpf/libbpf.c
+> +++ b/tools/lib/bpf/libbpf.c
+> @@ -6020,6 +6020,9 @@ static bool is_btf_mod_allowed(const struct bpf_obj=
+ect *obj, const char *name)
+> =20
+>  static int load_module_btfs(struct bpf_object *obj)
+>  {
+> +	DECLARE_LIBBPF_OPTS(bpf_get_fd_by_id_opts, opts,
+> +			    .open_flags =3D obj->token_fd ? BPF_F_TOKEN_FD : 0,
+> +			    .token_fd =3D obj->token_fd);
+>  	struct bpf_btf_info info;
+>  	struct module_btf *mod_btf;
+>  	struct btf *btf;
+> @@ -6044,10 +6047,10 @@ static int load_module_btfs(struct bpf_object *ob=
+j)
+>  		return 0;
+> =20
+>  	while (true) {
+> -		err =3D bpf_btf_get_next_id(id, &id);
+> +		err =3D bpf_btf_get_next_id_opts(id, &id, &opts);
+>  		if (err && errno =3D=3D ENOENT)
+>  			return 0;
+> -		if (err && errno =3D=3D EPERM) {
+> +		if (err && (errno =3D=3D EPERM || (errno =3D=3D EINVAL && opts.token_f=
+d))) {
+>  			pr_debug("skipping module BTFs loading, missing privileges\n");
+>  			return 0;
+>  		}
+> @@ -6057,10 +6060,14 @@ static int load_module_btfs(struct bpf_object *ob=
+j)
+>  			return err;
+>  		}
+> =20
+> -		fd =3D bpf_btf_get_fd_by_id(id);
+> +		fd =3D bpf_btf_get_fd_by_id_opts(id, &opts);
+>  		if (fd < 0) {
+>  			if (errno =3D=3D ENOENT)
+>  				continue; /* expected race: BTF was unloaded */
+> +			if (errno =3D=3D EPERM) {
+> +				pr_debug("skipping module BTFs loading, missing privileges\n");
+> +				return 0;
+> +			}
 
-Thanks,
-Tiezhu
+[Severity: Low]
+Does the commit message match how load_module_btfs() handles EINVAL?
 
+The changelog states that on EINVAL from older kernels, load_module_btfs()
+resets any tokens and tries again, but the code instead treats
+(errno =3D=3D EINVAL && opts.token_fd) the same as EPERM, logs a debug mess=
+age
+about missing privileges, and returns 0 without retrying.  The changelog
+also does not mention the new EPERM check after
+bpf_btf_get_fd_by_id_opts().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-bpf-relax-=
+get-next-id-v4-0-807e2b53cc22@toke.dk?part=3D4
