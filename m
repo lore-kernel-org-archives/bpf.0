@@ -1,57 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041588;
-	b=mKHIB6kRiR8pWyjdgZkv/JTWZF6e8En5KXmwtPH14ChcBfDWWfWde0xeSNuMyqs9Ud8G
-	 5OHZloq8BYxEnkUlUKU9gyXhvh93U2lk3sxqKTPTl1Sl1sMNtkuOhukSa/Myo+b0aw774
-	 hyF/ppNqgQ1Mkf7qO36fUiFpr8jJkTeJB+xSeB6v7TDefT5aBjvO6D0GfR8ycxLMWFPoq
-	 wiO/ifhDC6i8H2aCVcd1Yt3R0GiYJf38DbCcTWSvkwMILEHQQVwjcWPCjh/31PluSv4sH
-	 xePbCvcT7oTd2KyeyJKJwEhRGGKrAOUTHvqAxyFjueJK5eC7XbP/7BXj2b2OPR/aGpA==
+	t=1796042266;
+	b=Nd8vqOp2NpwvgWPBN0dBHDw54eXN8bCEMWRX0ntoeD1ObQ9suUObmZtvSZr42Puz64uL
+	 7gqIpQcE5leLls8Jp15m3p6TJP6idwB2DiM4v3Leg7U1n0QYFnUCcDDa+d8L1Ret7Kgjv
+	 61x6KDobkEziLYo9RFJc1rtO2QXygMl/gB9hleDfsT5KIxXs18fqMtrwQ8lyribkOS+aR
+	 fvu8OUDHMsBnCMMEyla67zNmScKjpVUu2lJsQ2tlvBxinVS18Pg27+PK7kna4h8vDrHAO
+	 slBr4sefy9fN+rTJ5R9f9yib8spBw1gtAeuquPkvg3Tg62/Iu2SnU/zQENYv2aJBSxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041588;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=SsKQ7F4EjPq1sjTmSGsXjsV2U3Y2KR5YH41F7xr4CsE=;
-	b=UYiNUt6/hjeUZ0WD0iN6AJE1Zl0NEUK8sORvnh1vRy3psDi1EzilGM5sznfVfqplARuq
-	 3eC7hs/Khe5QLJtsuZqCl+vhqDsYgPgep5ydjqXMnJFOCME0RK7oKKgog1YUXFtA+6BfG
-	 CbOVNeawCZ9Z9ZBzD1RBYCli9QJO4sKtJM+09gB4jBTiqJ4soCM2GdGOBhXgdZqWl/TqB
-	 JUOK26wj61S7cNN/6Cdy5sv3Ui+umrRPkjuNXwlEpv5+bAHc9fpoZj+RJYMNVD9jLF18F
-	 BJAm7DDHSs0JCO5UUeLUtOwjddqYx9iAwUEckBhJI0ztnRR/9GgTGZXDvjbX8ayxG3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042266;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=CsyZkGScgsCyjR1qttJlr6HlghTp3a3IoGwpVY/6tM8=;
+	b=ZL1SCDDBtTK+U9kFrqu07BDHzmPAPRh7xa5pMXAmGlZNEs0CvzWYfmYoRrxHM4hH2r9U
+	 8og5PbzsCg4Y5wCrX1vd2mTYV3zQWEL+iEqvO/o74QY8k2Nydgb2lHjvVK1/dzgTTmZ+W
+	 tYKxp7YHyVKzndrW973GCYDPqBU+njWklzad/Nr+13/jkW74UMjc7UMUWHrdmhRR/9Axh
+	 C8BySGXbUCB5lWctAZ1HpkWLZwulZ3gGUTGUmeBXVtCOadK89ucZM9InjeBjm0v3ZCT65
+	 Xt/41OAb9/THkLuyT+Ru/O8XPXS5YroaHRAprX+y/+FR3ecOiXMcCNn0q6gs0eZGbvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5ntIDW3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ju0fELF8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCB9E606A320;
-	Mon, 30 Nov 2026 12:26:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE11606A31C;
+	Mon, 30 Nov 2026 12:37:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5ntIDW3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DC4E1F00897;
-	Mon, 30 Nov 2026 12:26:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ju0fELF8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53FE11F00897;
+	Mon, 30 Nov 2026 12:37:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041588;
-	bh=SsKQ7F4EjPq1sjTmSGsXjsV2U3Y2KR5YH41F7xr4CsE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=X5ntIDW3oyAbjhXAYAv/1S4MxygKHt1BqBgYh/p83Nz6KDtZOKJNIiZ1ATHQarJb9
-	 FSdHHhmpbrMmfAic8KJCNylKH6kZbMgECDC4S/h4GYuMS73dkdkKxchZo4WUpymzhd
-	 JhDnRAUotRZ/2gc1y7PA/qGSVimt4SRWy7hheRS1FWQATYIqNBQjDqu8/hxTrEuTHv
-	 Fjc4EreULj7hrGQ4E+juzSZACZBSUtu3FjgHsD43JqTs6wILh0QThb3kaHSCYwEYX0
-	 oRFubKf2wwQyubngXnHJQDGqWiVcNqDThdNiW8QDlDNR73iTsM/l7yHUsFu3LD+ed0
-	 uDkxG0GYHO8Hw==
-Message-ID: <sashiko-outbox-241049@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v4 4/6] bpf: Check program recursion per task
- via bpf_ctx
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mike Bazov" <mikeba@sentinelone.com>, bpf@vger.kernel.org
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261130-bpf-preempt-v2-r2-v4-4-bd28389dfd64@sentinelone.com>
-References: <20261130-bpf-preempt-v2-r2-v4-0-bd28389dfd64@sentinelone.com>
- <20261130-bpf-preempt-v2-r2-v4-4-bd28389dfd64@sentinelone.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 12:26:28 +0000
+	s=k20260515; t=1796042266;
+	bh=CsyZkGScgsCyjR1qttJlr6HlghTp3a3IoGwpVY/6tM8=;
+	h=From:To:Cc:Subject:Date;
+	b=Ju0fELF8qI+9s6zHpN9lZDTOWcb8nKg7Ht3iP/UdmnOnTOQdi5wVlx19oqwC1761u
+	 HabDg13fGg1AA79Wr0iIR/Hr3KTmALR5Qd3GaHsCWpWMdIrXYNt8XuXLSNcLTrb6XB
+	 rjmdLBOOxGb40GyggOdxtOmb+Ga8FoXSUknuvnbYI0S181uq/vs40lxtx0OK7edJle
+	 iTMzNn5AU9BswbjB/znz1jmsUvdar6BddsUkd+fhHNNZa0r4Bdh2nLUSR7ES41l15Z
+	 dj05LqAIkEjQ4h/1rZ6pMv8TLP91RHCOjcN7SOV80ixzf54zaafSBh2QJNqDbKrZsu
+	 9k0vbVytErr3g==
+From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
+To: Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	intel-wired-lan@lists.osuosl.org,
+	=?UTF-8?q?Cl=C3=A9ment=20Lecigne?= <clecigne@google.com>
+Subject: [PATCH net v2 0/4] xsk: Keep the shared info of zero-copy buffers in kernel memory
+Date: Mon, 30 Nov 2026 13:37:31 +0100
+Message-ID: <20261130123737.125432-1-bjorn@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,194 +82,90 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] bpf: preempt_enable_notrace() in bpf_prog_exit_run_ctx() runs
-  before ctx reset
-- [Medium] bpf: softirq async callbacks bypass percpu_state in
-  bpf_prog_enter_run_ctx()
-- [Medium] bpf: missing prog->sleepable check in
-  bpf_prog_recur_per_task()
---
+A packet that AF_XDP receives in zero-copy mode over several buffers
+keeps its shared info, the fragment list and its count, in the UMEM,
+which userspace can write while the kernel uses it. A rewritten list
+or count makes the kernel read and write out of bounds.
 
-commit 32586a3ce8e3d947d639f3b9940d0d310222d699
-Author: Mike Bazov <mikeba@sentinelone.com>
+Patch 4 moves the shared info into the buffer pool and lets the device
+write up to the end of each chunk. Patch 1 makes libeth count XSk
+XDP_TX buffers one by one, as it read the shared info at a later bulk
+flush. Patches 2 and 3 fix skb builders that relied on the old
+tailroom: the generic one sized the skb head from the frame size, and
+i40e, igb, igc and ixgbe read past the data.
 
-bpf: Check program recursion per task via bpf_ctx
+Sashiko found the shared info issue in its review of the AF_XDP device
+buffer layout series [1], and the issues fixed by patches 2 and 3 in
+its review of v1. Clément reported the issue of patch 2 earlier [2].
+Patch 3 was reproduced on igb in QEMU; the others were not triggered
+at runtime.
 
-This commit replaces the per-CPU recursion counter for tracing, raw
-tracepoint, and syscall tracepoint programs with a per-task recursion check
-walking the current->bpf_ctx chain, while disabling preemption for
-non-sleepable programs with per-CPU state.
+I tested this on mlx5 hardware, and on igb, virtio-net and veth in
+QEMU. None of them receives multi-buffer packets in zero copy or uses
+the generic skb builder, so i40e, ice, idpf and gve are only
+build-tested. Intel folks, could you run your multi-buffer zero-copy
+tests on them?
 
-> diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-> index 95e0d1bcc1d52..b24f26a48b771 100644
-> --- a/include/linux/bpf.h
-> +++ b/include/linux/bpf.h
-[ ... ]
-> @@ -2818,27 +2827,81 @@ struct bpf_tramp_run_ctx {
-[ ... ]
-> +/*
-> + * Check whether @prog may run in the frame that the caller has just lin=
-ked on
-> + * top of @old_ctx. It must not if a frame from @old_ctx outward runs @p=
-rog
-> + * already: that would be recursion. Interrupts and NMIs run on top of t=
-he chain
-> + * of the task they interrupt, so recursion through them is caught too.
-> + *
-> + * A program with per-CPU state (prog->percpu_state) runs with preemption
-> + * disabled, so that no other run of it starts on this CPU before it exi=
-ts. A
-> + * sleepable one has to use bpf_preempt_disable() itself.
-> + *
-> + * Returns false if @prog must not run. Call bpf_prog_exit_run_ctx() eit=
-her way.
-> + * Always inline: the callers are notrace.
-> + */
-> +static __always_inline bool bpf_prog_enter_run_ctx(struct bpf_prog *prog,
-> +						   struct bpf_run_ctx *old_ctx)
-> +{
-> +	struct bpf_run_ctx *ctx;
-> +
-> +	if (prog->percpu_state && !prog->sleepable)
-> +		preempt_disable_notrace();
-> +	for (ctx =3D old_ctx; ctx; ctx =3D READ_ONCE(ctx->saved_run_ctx)) {
-> +		if (READ_ONCE(ctx->prog) =3D=3D prog)
-> +			return false;
-> +	}
-> +	return true;
-> +}
+Also for Intel, found while auditing the drivers and not touched here:
+ice no longer sizes its zero-copy RX buffers from the XSK pool. Commit
+3a4f419f7509 ("ice: drop page splitting and recycling") programmed a
+fixed 3072 bytes, and 93f53db9f9dc ("ice: switch to Page Pool")
+changed ice_setup_rx_ctx() to use ring->rx_buf_len, which only the
+page pool path sets. An XSK ring gets the length of its last page pool
+setup, 3456 bytes on 4K pages, or 0 if it never had one. With 2K
+chunks the device can write past the chunk into the next one. I found
+this by reading the code and did not test it.
 
-[Severity: Medium]
-Can a softirq async callback re-enter a prog->percpu_state program on the
-same CPU before the interrupted run exits?
+Changes in v2:
+- Patch 1: fix the kernel-doc of struct libeth_sqe (Sashiko)
+- New patch 2: size zero-copy skbs from the data, and copy the exact
+  length (Sashiko, Clément)
+- New patch 3: copy the exact length in i40e, igb, igc and ixgbe
+  (Sashiko)
+- Patch 4: set the flag on every buffer when the pool is created, and
+  again in xp_alloc() and xsk_buff_set_size(), as virtio_net clears
+  the flags of some buffers (Sashiko)
+- Patch 4: publish the shared info before the buffers point to the
+  queue (Sashiko)
+- Patch 4: update the comment in bpf_xdp_adjust_tail() (Sashiko)
+- Drop the selftest patch, it goes to net-next once net is merged
+  (Maciej)
+- The libeth XDP_TX completion count that Sashiko found going the
+  wrong way is older and unrelated to the shared info; Separate fix
 
-preempt_disable_notrace() does not disable softirqs, so if a hardware IRQ
-interrupts a percpu_state program and runs HRTIMER_SOFTIRQ or RCU_SOFTIRQ on
-IRQ exit, bpf_run_async_cb() replaces current->bpf_ctx with
-&bpf_async_run_ctx (whose saved_run_ctx is NULL):
+v1: https://lore.kernel.org/netdev/20261127142131.3527737-1-bjorn@kernel.org/
 
-kernel/bpf/helpers.c:bpf_run_async_cb() {
-	struct bpf_run_ctx *old_ctx =3D READ_ONCE(current->bpf_ctx);
-	struct bpf_timed_may_goto saved;
+[1] https://lore.kernel.org/netdev/179561567996.3135.9952128421877275714@kernel.org/
+[2] https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.com/
 
-	/* All CPUs share bpf_async_run_ctx, so link it without writing to it */
-	WRITE_ONCE(current->bpf_ctx, &bpf_async_run_ctx);
-	bpf_timed_may_goto_save(prog, &saved);
-	callback_fn((u64)(long)map, (u64)(long)key, (u64)(long)value, 0, 0);
-	...
-}
+Björn Töpel (4):
+  libeth: xsk: Count each XDP_TX buffer on its own
+  xdp: Size zero-copy skbs from the data, not the frame size
+  intel: Copy the exact length of XSk packets to skbs
+  xsk: Keep the shared info of zero-copy buffers in kernel memory
 
-That leads to overlapping execution on the same CPU:
+ drivers/net/ethernet/intel/i40e/i40e_xsk.c   |  3 +-
+ drivers/net/ethernet/intel/igb/igb_xsk.c     |  3 +-
+ drivers/net/ethernet/intel/igc/igc_main.c    |  3 +-
+ drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c |  3 +-
+ include/net/libeth/tx.h                      |  8 ++--
+ include/net/libeth/xdp.h                     |  9 ++++-
+ include/net/libeth/xsk.h                     |  6 ++-
+ include/net/xdp.h                            | 32 +++++++++++++---
+ include/net/xdp_sock_drv.h                   | 26 +++----------
+ include/net/xsk_buff_pool.h                  |  1 +
+ net/core/filter.c                            |  2 +-
+ net/core/xdp.c                               | 40 ++++++++++++++------
+ net/xdp/xdp_umem.c                           |  3 +-
+ net/xdp/xsk_buff_pool.c                      | 20 ++++++----
+ 14 files changed, 96 insertions(+), 63 deletions(-)
 
-__bpf_prog_enter_recur(prog)
-  bpf_set_run_ctx_prog(&run_ctx->run_ctx, prog)
-  bpf_prog_enter_run_ctx(prog, old_run_ctx)
-    preempt_disable_notrace()
-  prog()
-    <hardirq>
-      __irq_exit_rcu()
-        handle_softirqs()
-          bpf_timer_cb()
-            bpf_run_async_cb()
-              WRITE_ONCE(current->bpf_ctx, &bpf_async_run_ctx)
-              callback_fn()
-                ...
-                  __bpf_prog_enter_recur(prog)
-                    bpf_prog_enter_run_ctx(prog, &bpf_async_run_ctx)
-                      --> returns true, re-entering prog on same CPU
 
-This corrupts per-CPU map state or overwrites the active per-CPU private
-stack frame of a private-stack struct_ops program.
+base-commit: e2fb9368a41662bc54624f9be87ea8989b109306
+-- 
+2.56.1
 
-> +
-> +static __always_inline void bpf_prog_exit_run_ctx(struct bpf_prog *prog,
-> +						  struct bpf_run_ctx *run_ctx)
-> +{
-> +	if (prog->percpu_state && !prog->sleepable)
-> +		preempt_enable_notrace();
-> +}
-
-[Severity: Medium]
-Does calling bpf_prog_exit_run_ctx() before bpf_reset_run_ctx() allow the
-task to be preempted while its frame is still linked in current->bpf_ctx?
-
-In __bpf_prog_exit_recur(), __bpf_trace_run(),
-__bpf_prog_test_run_raw_tp(), and bpf_prog_run_array_sleepable(),
-bpf_prog_exit_run_ctx() runs before current->bpf_ctx is restored (or before
-run_ctx.run_ctx.prog is cleared).  Under CONFIG_PREEMPT_RCU,
-rcu_read_lock_dont_migrate() only disables migration, so
-preempt_enable_notrace() drops preempt_count to 0 and can call
-__preempt_schedule_notrace() immediately:
-
-__bpf_prog_exit_recur(prog)
-  bpf_prog_exit_run_ctx(prog, &run_ctx->run_ctx)
-    preempt_enable_notrace()
-      __preempt_schedule_notrace()
-        __schedule()
-          trace_sched_switch()
-            __bpf_trace_run(prog)
-              bpf_prog_enter_run_ctx(prog, old_run_ctx)
-                --> sees run_ctx->run_ctx.prog =3D=3D prog, false recursion=
- miss
-  bpf_reset_run_ctx(run_ctx->run_ctx.saved_run_ctx)
-  update_prog_stats(prog, start)
-
-Besides falsely dropping the program if it fires during schedule() while
-current is still the outgoing task, __bpf_prog_exit_recur() charges the
-entire off-CPU preemption duration to update_prog_stats() and preempts
-before rcu_read_unlock_migrate().  Also, the run_ctx parameter of
-bpf_prog_exit_run_ctx() is unused.
-
-> diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-> index 50b3f8ab9720a..787e019cd8075 100644
-> --- a/include/linux/bpf_verifier.h
-> +++ b/include/linux/bpf_verifier.h
-> @@ -2039,6 +2039,29 @@ static inline bool bpf_prog_check_recur(const stru=
-ct bpf_prog *prog)
->  	}
->  }
-> =20
-> +/* Is @prog run through bpf_prog_enter_run_ctx()? */
-> +static inline bool bpf_prog_enters_run_ctx(const struct bpf_prog *prog)
-> +{
-> +	switch (resolve_prog_type(prog)) {
-> +	case BPF_PROG_TYPE_RAW_TRACEPOINT:
-> +	case BPF_PROG_TYPE_RAW_TRACEPOINT_WRITABLE:
-> +	/* It may be attached to a syscall tracepoint */
-> +	case BPF_PROG_TYPE_TRACEPOINT:
-> +		return true;
-> +	case BPF_PROG_TYPE_TRACING:
-> +	case BPF_PROG_TYPE_STRUCT_OPS:
-> +		return bpf_prog_check_recur(prog);
-> +	default:
-> +		return false;
-> +	}
-> +}
-> +
-> +/* Can two tasks run @prog at once on a CPU: it is checked per task and =
-runs preemptibly? */
-> +static inline bool bpf_prog_recur_per_task(const struct bpf_prog *prog)
-> +{
-> +	return !prog->percpu_state && bpf_prog_enters_run_ctx(prog);
-> +}
-
-[Severity: Medium]
-Should bpf_prog_recur_per_task() return true when prog->sleepable is set,
-even if prog->percpu_state is also true?
-
-bpf_prog_enter_run_ctx() only disables preemption when
-prog->percpu_state && !prog->sleepable, so a sleepable target program with
-percpu_state set still runs preemptibly.  Because func_has_rcu_read_lock()
-allows a non-sleepable BPF_PROG_TYPE_EXT program to replace a global
-subprogram of a sleepable target when called under bpf_rcu_read_lock(),
-bpf_tracing_prog_attach() will permit attaching a percpu_state extension to=
- a
-sleepable target that also has percpu_state set, allowing two tasks to
-overlap inside the extension on the same CPU.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-bpf-preemp=
-t-v2-r2-v4-0-bd28389dfd64@sentinelone.com?part=3D4
