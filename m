@@ -1,50 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796016037;
-	b=VHcJXAs/aE3n15sWoMeOa3PquPzNqBJM2dn1QQy6wcjW/GR65NuaEmnic0NNs3G9777J
-	 a9YD2Ssp/7uKEELgWs/ETriSI/yJkM6ZzuEI+bvHitfnpPlSNCxoC2jMRqOPyy5DYoORG
-	 Ca0gCoCBhUzPaY5LgUN1jFqt9c+nJDvvas0v9XcHnmItp/64XG40clDLAPAPfl2+B/1Bf
-	 9y9UKhfmAsn87ikVtvwfMZRjfcPKYwno/6Of5jGgQKI93I3fz13VoGmazQcVdbXTlB2QH
-	 WKXaxu5/QcVh7ntm7fJ2A1ug3sPrqrmfnbcQwvAAkqVIYC5JetIt+ML3VYoDAQRfNAA==
+	t=1796016488;
+	b=vI5FSSNVnWRmCoV/Ti6Wi8VXHlKbbQZJetbxzYc84TERYDPDbBxnvOsURyTEDgZKKAuV
+	 XYp8MrjDPNqFJQemXXDYnsrWCNpt/InJMAeJJ4U/OfYWgqbQjY+sVV72Jcbuag5d/aWk6
+	 H8dwh+NRZj/Ac+rnlQWT2gB9gM768/zCJwr6lCGPnEddGuOfpCIvgT4BVGYqh39cQHoxI
+	 gFHdeySzA8pyTeFX2ShURqCr09r8cV0OJPSgi1NClAetGigz6K0q4yMFzewmtUk2QObvG
+	 5/wsDtd2iZFEOGfDBxvVnG1pjvBQcT7VFcKvREp0aP6VPQ4gCEWS81xXLawAVhSODWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796016037;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=PTlOzZPhDSnieeXmYVJralh3FjspDd+H0zk0EEz9bwQ=;
-	b=bP1etMRp6ykWPMjBpZ9pD+K27/72cMMPPuFMQXqjHj0hjF0UX00srm20o6qGiciPMm34
-	 wxgVOeESbk/O3nnYXl9/fxTHM+w0qJnpM2Sv5wE0L4hdW4EcAIrxtate7m1t4NVewyjI1
-	 ua/7ErCc7a0MmnU+dYrffLJOOPYuAiqpSgUoO1hFYt7yl5at0TOAa2zUCTpdEcV+vsw9h
-	 MQ7Ggi0KUKBFqjTtDzrKXHuXDGBJJMKjVf4xV6c45TeglOBd/7CbGmAp0soPxoAvhwkeA
-	 NO3gaHvQEE4Elst0bNYxa6Q85T34/WeyMv5w1c3mtXZbxfkbLfToP8ZnVW455kRwcxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796016488;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=D1GdOwsN8xTjIppwPV5c6f7yow6xqrQ2f7lvehhfMZk=;
+	b=cYG5NygwVvLgW5BpyHaW7uMfIdR5BopLuuvXe35IMCBhPfqFHP9r2M4RVrEeP/vl//O/
+	 nOllzyDPKMU0TGNkjESmhiEuLuNsQ4PMlXGmNahMtACl15pln7tDRbI7ouNeOB5NoCIuq
+	 lmhdHSboATELW2jNIf43DzyzfgZ4dEKFervAyqhvqA3OB0ULHhKK5px7XFZ3DUpicG82k
+	 PweTITO/cDTH/kJ0x0Wsbp1OsP7GKCZ+LJJh/LNHE4kDg4rPdkAg1Jll7dOCE+ylxPg/P
+	 u5276n0B0JAs9SzQxMizK8Cm00sG4u0HByQqu24wsf2YXFVgxg9FPnkdE9JBEwCinPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 117D1606A31C;
-	Mon, 30 Nov 2026 05:20:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 117D1606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8DxztKiBw1rPSokAA--.35891S3;
-	Mon, 30 Nov 2026 13:20:34 +0800 (CST)
-Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJCx9cyfBw1rJi84AA--.18079S2;
-	Mon, 30 Nov 2026 13:20:31 +0800 (CST)
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf-next] selftests/bpf: Remove unused arch macros in bpf_misc.h
-Date: Mon, 30 Nov 2026 13:20:30 +0800
-Message-ID: <20261130052030.26742-1-yangtiezhu@loongson.cn>
-X-Mailer: git-send-email 2.42.0
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qW/YNL32";
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE594606A31C
+	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 05:28:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE594606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qW/YNL32
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b487f44ee0so4434784a91.0
+        for <bpf@vger.kernel.org>; Sun, 29 Nov 2026 21:28:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796016487; x=1796621287; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=D1GdOwsN8xTjIppwPV5c6f7yow6xqrQ2f7lvehhfMZk=;
+        b=qW/YNL32FYG2CLTGIkDf9+8fDgmZkjA5//1lfpmhsLKuWP+BQ7ccEy7g2icW3/u7Bs
+         HB3axj/8F8F+Nmmcv1X8gOu4Hb1PHvlgS1CK9baAmQnIhg+VECHeY1duX4Ys+6QwSTdS
+         jMAl0SdfK9dPw7aTGusQtoBkIhy//qEwvOnWfDjnHSvL6ikDKkPlpIGWQLw54u6gV4kf
+         SKtxHprkcY66ovyE9C1VaTN5IvlFHCIQl1S1cLfU3VJcqCWE6QMXsvys336o3nQYvNaB
+         AD5Z50GezjxV2WpK0k9bhibPvLm8Fe8LVz1D0+Symd6fbiKW3p9MLCsV1P6Seu0SbuVm
+         iPPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796016487; x=1796621287;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D1GdOwsN8xTjIppwPV5c6f7yow6xqrQ2f7lvehhfMZk=;
+        b=uEIIVTjp8MsBbWPu5hEDBJSXztJJz4PyedSnrM8P/NOFp9UB1Wf8WnxI8lmyNNMO4o
+         Cy8Vwqxdv/ifG/98/dxxI5rZa9sOhaLiZ+NDWU62+EnGFUJidPeH5FMgAHPoW7NNIm76
+         biWFgvkS/uG3NuZSDoIHUfPTc+vWJOBaBOMZV2l0A9LVawAbze8JfNaI3+LTDKmoDSWi
+         82It2ryFdIORqkWXXUlALZTmP9pt43kMwwfJg3XBdusYVhkIGsx1MneuwgjEEVPrFqtt
+         hbSxzpQd4EG9NPwQyyyxmOFAJk+adsS/CM4Eb3fXXjZrzIooZ8ggZcpXHjv5pJtvZV0b
+         mypA==
+X-Forwarded-Encrypted: i=1; AL+hErGVIj+ITHvaARniQQBYoOMMBTvfgH7e7rd5XxWiEZ//5VTRBfWhlVzIcSziLt88dSe3lDo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8OGMNbJU1szKL/AUBgrcNh+LOxSoQDSz87p1BdFha++T/d19SK
+	wwT7qICF4SELKUyA8XxMe/XfwpaxHV48tKhQ7nrTnPZMm9EYZuoOUcge
+X-Gm-Gg: AZFdTZdY/EaYzXBwdVGUo/IF3GzCPVuFEOwQoFUIG74d6bA8r6OncfZumTM7I3eLCub
+	14pxD+c8RL4+DTp9z8YHoVvkeNIYa0g8k29trmhBUkOsAjcB4GE9Lma9AC9VBhyHPI3B8ayDyPV
+	7k0q+shD9YV+uQClmTTgYQWZyReNbK8/YKAGGsuXgPFQL0ovXa6MAwGtOhKHtt/QAjOtwLg9QlJ
+	oeQatnualsP3dNZJLwwauO/cwWh9sbtSJDGkX6SCKFOg5J7U7BBGq4c/sXaJhCN40uK5LXt/k6M
+	8Y8qR5umTqCRvYcSmHNvUbWJyCOWKwY9eIejfZtjmnInGB/KbdfMFfJazE79GkLCzcJzQpTBnIi
+	CRExgPw7aVAEcj2tVB6LJ1UeXool8Z06JIVEj+5EFLCD8p+iDPGz53poX9f+Xd4CLoC2TxS3AF1
+	1bKdZhkFnsfroAbimGJasEVtGdti4IFhMgIkvb0kGYrE4OC5qQ9RmixeAWRiEmxMqoU+8tYAaf1
+	F6Auy0qHVVBMX/+Xq8zAhgXHg84VyyS2ULsGo+DCPNUlqdeX8pEfsmZBydrDMsi8vfPrXa6F41K
+	mud7ev9/NI2YLV8kgv9tu8F5/GJasV0xAklfxBaZWa/TH7W2gVMHEyTO5fDaGdfmkPb7KN85BTC
+	tvogVWgE0MXbFGxlZt2OHP7lXQzkQDOig9H0=
+X-Received: by 2002:a17:90b:4e83:b0:3b3:ff70:4d06 with SMTP id 98e67ed59e1d1-3b41c9b324emr31183123a91.16.1796016486889;
+        Sun, 29 Nov 2026 21:28:06 -0800 (PST)
+Received: from localhost ([153.61.198.255])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b56bb13205sm7087888a91.14.2026.11.29.21.28.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 21:28:06 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 05:28:06 +0000
+Message-Id: <DN8APJC61A66.1KO9ZDY5IPHWL@gmail.com>
+Cc: "Martin KaFai Lau" <martin.lau@linux.dev>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Stanislav Fomichev" <sdf@fomichev.me>, "Willem
+ de Bruijn" <willemb@google.com>, "Chris Mason" <mason@kernel.org>,
+ <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH bpf] bpf: Handle unset mac_header in
+ bpf_skb_adjust_room() and bpf_skb_change_proto()
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Hu Xinyao" <huxinyao@kylinsec.com.cn>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>
+In-Reply-To: <7917559651CE563A+1796014802.205272-1-huxinyao@kylinsec.com.cn>
+References: <7917559651CE563A+1796014802.205272-1-huxinyao@kylinsec.com.cn>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -54,84 +106,26 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJCx9cyfBw1rJi84AA--.18079S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxur48Gr4kCr1rXw47Gw13Jrc_yoW5GF1Up3
-	W8ua4DKryqgr4a9a4fKFWYvF4fGr48JrW8AFyFvr4UCa4UJayxJF1qgrZ8JrZIgay0vrW5
-	Aw1DJwnxXFW8A3gCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUk2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
-	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv
-	67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
-	Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
-	kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUcyxRUUUUU
 
-The header progs/bpf_misc.h is only meant to be included by BPF programs
-compiled for the BPF target, where architecture macros are not predefined
-by the compiler.
+On Sun, Nov 29, 2026 at 09:00 PM Hu Xinyao <huxinyao@kylinsec.com.cn> wrote:
+> On L3 interfaces such as IFF_TUN and wireguard, ingress packets enter TC
+> BPF programs with skb->mac_header unset (~0U) and skb->data at the
+> network header.
 
-Instead, the build system explicitly passes -D__TARGET_ARCH_$(SRCARCH) via
-BPF_CFLAGS in Makefile.buildvars, where $(SRCARCH) is "x86" for 32-bit and
-64-bit x86.
+No. Both drivers call skb_reset_mac_header() before the skb gets to tc:
 
-Remove all the unused compiler predefined architecture macros (including
-the unreachable __i386__ check) from the FUNC_REG_ARG_CNT definitions in
-progs/bpf_misc.h, keeping only __TARGET_ARCH_* to match the rest of the
-file.
+  driver     where
+  ---------  ------------------------------------------------
+  tun        __virtio_net_hdr_to_skb(), from tun_get_user()
+  wireguard  wg_reset_packet(), from wg_packet_rx_poll()
 
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
----
-Based on the following series:
-[PATCH bpf-next v3 0/2] selftests/bpf: Fix uprobe_autoattach test
-https://lore.kernel.org/bpf/20261130050528.21781-1-yangtiezhu@loongson.cn/T/#u
+skb->data is at the network header at that point.
+So skb_mac_header_len() returns 0 and both helpers work.
 
- tools/testing/selftests/bpf/progs/bpf_misc.h | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+> Found during a GLM-5.4-assisted code audit and verified manually against
+> mainline; compile-tested only (not triggered at runtime).
 
-diff --git a/tools/testing/selftests/bpf/progs/bpf_misc.h b/tools/testing/selftests/bpf/progs/bpf_misc.h
-index 8a30827aaa3d..bb5a4733dd07 100644
---- a/tools/testing/selftests/bpf/progs/bpf_misc.h
-+++ b/tools/testing/selftests/bpf/progs/bpf_misc.h
-@@ -252,23 +252,21 @@
- #endif
- 
- /* How many arguments are passed to function in register */
--#if defined(__TARGET_ARCH_x86) || defined(__x86_64__)
-+#if defined(__TARGET_ARCH_x86)
- #define FUNC_REG_ARG_CNT 6
--#elif defined(__i386__)
--#define FUNC_REG_ARG_CNT 3
--#elif defined(__TARGET_ARCH_s390) || defined(__s390x__)
-+#elif defined(__TARGET_ARCH_s390)
- #define FUNC_REG_ARG_CNT 5
--#elif defined(__TARGET_ARCH_arm) || defined(__arm__)
-+#elif defined(__TARGET_ARCH_arm)
- #define FUNC_REG_ARG_CNT 4
--#elif defined(__TARGET_ARCH_arm64) || defined(__aarch64__)
-+#elif defined(__TARGET_ARCH_arm64)
- #define FUNC_REG_ARG_CNT 8
--#elif defined(__TARGET_ARCH_mips) || defined(__mips__)
-+#elif defined(__TARGET_ARCH_mips)
- #define FUNC_REG_ARG_CNT 8
--#elif defined(__TARGET_ARCH_powerpc) || defined(__powerpc__) || defined(__powerpc64__)
-+#elif defined(__TARGET_ARCH_powerpc)
- #define FUNC_REG_ARG_CNT 8
--#elif defined(__TARGET_ARCH_sparc) || defined(__sparc__)
-+#elif defined(__TARGET_ARCH_sparc)
- #define FUNC_REG_ARG_CNT 6
--#elif defined(__TARGET_ARCH_riscv) || defined(__riscv__)
-+#elif defined(__TARGET_ARCH_riscv)
- #define FUNC_REG_ARG_CNT 8
- #elif defined(__TARGET_ARCH_loongarch)
- #define FUNC_REG_ARG_CNT 8
--- 
-2.42.0
+It cannot be triggered on tun or wireguard.
+Pls don't send fixes for bugs that you didn't reproduce.
 
+pw-bot: cr
