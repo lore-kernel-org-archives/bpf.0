@@ -1,134 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036196;
-	b=LZWC4dvAajgcrkMrW+KK8A3ztZlGFWVwwJpGOsHNGf90gKPTewrB2/7QBRB9ALwn9sJD
-	 yzTkC20WinDK3DcB9smkr05t97cdS4B6xU4UgerU+DLEDoKskPW5268tclPE7fdkqUP9o
-	 M8UD+7zp46hD82+C4lFzQezOEGpkXtUMwKD1C+GbG3+8OHn7eAXS7sPDcSzxOHZGvK9Fh
-	 CKfj+q3mMApRmuWIq0/oFNsSDCIViaz1DRqk0eyF6Lig8QOxk00vtD75M5unYU6/M2PUj
-	 noD95OM+0wgknpKiX4tgn+8w7ZsJRA1X4zDUMlGWUpDDxQx5fLGp8BeAQuLSxHJL3DA==
+	t=1796037155;
+	b=p2QvXw/e2dEj+bfcB2vQ70hWwiqyYuvGI1G0Ro518BEH+/NJKxrXUNQhwVs1DlBflSI2
+	 f5IsQHVr6BHRD2Ke1X9/0cIpUN+0ZOZ53T2nflKJg4Nqu3ADkMbssbZOAiL0ieCSfMVZF
+	 58tM/0+v/vMWXLCKmbEv3MZOxY7tzAtx1/vdilYyG3GilM+hKQQ42HaWKKOH6YLun10J7
+	 Xs/TqlIn6TzAK+Gca6hzT9sJqSgVgb2keIMx/7GyIoON5MrNZ/2KSX3i6S4QzqOX36+1s
+	 NVdbvlrOdM3UCoo+fseA9/0PbJfmp/gdorw91aAb1b+Mq/3f/C9Ur1JpHnmZ0YWOYaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036196;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=e3+LzxCptEJ0YSEFaGEkWo7h2gGICOn9BNBijF0fe40=;
-	b=TTTdWbgWAPP9Tez17ZGTTotqv9GBopjHs2X82EhY9xpDfPIuI8ZRdGbFuGgNPnRCvFq/
-	 jqmCvmxdji12icVjNGEFh87Xt4UkhLBpV6R/RRH2xi2z7iTXFXk3B+bmcltCNOIM9WT6Z
-	 iig6q0R27WYNhg7ymLjfrPxwR8xJ9NWGVQaeAF9TZJnylfRcw9keTKC5LmIt40WoPWELM
-	 iaoKKA6HOE5QYkoI5u4chZ8mMYyTa453D3BMEcZLQdWk45Qb8Jnm1i01QgbRxi8P6Q0Cw
-	 MbCb1hyVujlHkguNbiQpxaX0QBbpHxnK74hWJrVD0Uovq8RxAmTXGbBb5+8wsp3Y99w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037155;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=VCm3s459m6x3Dl6cfPl5XFF9gdWcW3YA7u2ii5nU7eo=;
+	b=pepOsq4McZErU70eOADBOYL0UI3qjG/KpceTI3bt8mS12crRx/CZ87fDgVVCKTVSCXqF
+	 hQnqGQWjFs/dtQDFQNPvOrxHbP9ugmNhDmn3RP4nYhdXjFrnpxHuW1vD9J3fE1fnsUk7g
+	 Jb4yzOW5DlwtGTqrT9TKdbS09U8YaN+BncQHjVeIGxek0oY1uKutqTCVGhGj1ykFyL5/s
+	 b5f9X/C06tnqmyEzAr9Ci6Ba3bedTJlYMbJRR2Pg+N5wEy9TpB+r6u45LHAH20+cVz7MO
+	 GFWRU1p8GKeUYdV15PTSDXfWY+qLzPAQ5ZJ2tXZrXErbk75DY2Mg9XkXXV9joaBfK0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BnucwQCs;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=irW6+qq+;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpH+Lfwc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0C54606A32A
-	for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 10:56:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0C54606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BAF2606A320;
+	Mon, 30 Nov 2026 11:12:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BnucwQCs;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=irW6+qq+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796036194;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=e3+LzxCptEJ0YSEFaGEkWo7h2gGICOn9BNBijF0fe40=;
-	b=BnucwQCs7briWY2OyX+ze2Si1NlrtmO5PKIUDTwi/8mObyqcG1HVLt3YF7G4k1Jms8wkRj
-	Ks8QadR2uQN7rPDeiNuwK+atEDIXY/F8RDVjF0+x48zP6K0wYtZ32w3F0VbpT08Uj9XnaN
-	KMFYitAuNR5hgCbz+8qK+8Xb76aI1w0=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-591-qkTFQGdaNcCFsjeugDLOdQ-1; Mon, 30 Nov 2026 10:56:33 +0000
-X-MC-Unique: qkTFQGdaNcCFsjeugDLOdQ-1
-X-Mimecast-MFC-AGG-ID: qkTFQGdaNcCFsjeugDLOdQ_1796036192
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a1f03f2e8aso90384085e9.1
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 02:56:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796036192; x=1796640992; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e3+LzxCptEJ0YSEFaGEkWo7h2gGICOn9BNBijF0fe40=;
-        b=irW6+qq+JbFUUqEBMpWQ9f1FeIED/DXO1PGrf9x3DBTl1isOrDV1PzGKXuKcmQw3Lr
-         8CuXJH/Rhmn4m1V5H/V9NvP0L/PiDy9mCkRhgv5GYkMxDNKE2s/FRdK3XgGsL4K5j5v3
-         EQrZLqU7NouEZqXCGu/4R+Kjw7fpPbqARQOhbvgup6zDeNPDJZcY7YGxt2rvZI0wb6Nk
-         exDzVsMZa+k6jhgfOl31cckicM8BGgDxodgoeFnlYL7T8ZNiE3XryDtKfAfWPjwg7dC5
-         y9RFbG0ueVJBpzlsqPa5Kr/dVyVu+F2PBFYcjTFx3IBUoR4vz/Jhtp/o/6DGYuWEe+ZI
-         seGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796036192; x=1796640992;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=e3+LzxCptEJ0YSEFaGEkWo7h2gGICOn9BNBijF0fe40=;
-        b=Dkq6eMwqZ+W+h85uEBy/pb7XQY33iib78bjx8gYPHa2PqDhq98QgebDT0yHJyeoBWc
-         aCBHY5a7CMH08v9nQxGNkyI0VX9trlqrkIKL3haCZAg4iV5LRf4Y8T7OO5XM/Swh9+Mq
-         1BmUCg3DcufQh7CENE0wYGIqCXtkwOEWN4Vv9q1bp1kaJyjBCkCvZVAggOVvUcl3lrrz
-         dNZISi7lcRWFiC/xGeNG0zDd/RP0+2nC0E+UanYeZKRqno4vELfuaP4VRRB+/WxVhJvx
-         VEr02v69WGSJjLKEm4okY8NzemOYU9pem3X3hyVnfh8gLmNxPFsDLB3P+nxKevHmTTsq
-         Nmbg==
-X-Forwarded-Encrypted: i=1; AL+hErEcizSvFtQhGKUZ784H9ktPGDjagZigXDSyofwL6XEwDf/6wV30ZHeD68tCLI4+BFnmOBc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9dh839Lt7Pse0IqV6VBMvM/ar+NgLVyMyVS2xIzbdp8hmuLmxz
-	k2tXU2jOjiZ2YB6zGaGbATT/9xmtX637VuwwU+D8BS6357ODwi7x/Y8lW722xXY3EXgmd6VrkXU
-	n8KKH1EeEMLA7UBERiCDoxXP7JnniAmn93PTODjtQkrjHbnN6fBEAVQ==
-X-Gm-Gg: AZFdTZc0RsmeF5G9X90kt8X2ANC4hiNw1/EHhvHluxhlw37JKCl8rIH/Wc9rx2ym0qC
-	PFKYHqh6eqQNekbjPSH9TIb6m95+DWbekkKTNA2OVyiUPHbYfqv9vQN5z3+49r1pVPcoCbDOcud
-	hrPBlqYYzTOBE+4B3IwKsOrNR1shoAYqcCEVQWn7Tngvudgu54rbHNBtWaY2vJqWkLHh/dNJpsp
-	ldigN2eSn82cBKc9Y3v16Pj/Sfb6LVgVLCO+YW3nu3zUr2aNN0IFhzjgUz2Yjo+6psj31FrzcFm
-	tq3XISu8Vt7cnBVsNw8/VNca0d+g7VossBsg0P2FATPwitxqRgBul8DkWPY4se9WkmkUo5VzIAc
-	wG/zfGm+GMxGjfeumjU0Sm9b7QVcBrwsa+PzeGlJqtD/2dns1TwP1iNlrd0rzlVSn9Q209jM+T2
-	hvlg==
-X-Received: by 2002:a05:600c:3b99:b0:4a1:777b:8a12 with SMTP id 5b1f17b1804b1-4bb8880b984mr752910905e9.14.1796036192256;
-        Mon, 30 Nov 2026 02:56:32 -0800 (PST)
-X-Received: by 2002:a05:600c:3b99:b0:4a1:777b:8a12 with SMTP id 5b1f17b1804b1-4bb8880b984mr752910275e9.14.1796036191792;
-        Mon, 30 Nov 2026 02:56:31 -0800 (PST)
-Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.134.236])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a3a3dsm914267595e9.10.2026.11.30.02.56.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:56:31 -0800 (PST)
-Message-ID: <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
-Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
- BPF kfuncs
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, 
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	bpf@vger.kernel.org, Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
-	 <mhiramat@kernel.org>
-Cc: Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>, Tobias
- Schaffner <tobias.schaffner@siemens.com>, Viktor Malik <vmalik@redhat.com>,
- Peter Zijlstra	 <peterz@infradead.org>, John Ogness
- <john.ogness@linutronix.de>
-Date: Mon, 30 Nov 2026 11:56:29 +0100
-In-Reply-To: <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com>
-References: <20261126130004.127155-1-gmonaco@redhat.com>
-	 <20261126130004.127155-6-gmonaco@redhat.com>
-	 <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com>
-Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
- keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
- 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
- Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
- Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
- cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
- T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
- eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
- 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpH+Lfwc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B14631F00898;
+	Mon, 30 Nov 2026 11:12:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796037154;
+	bh=VCm3s459m6x3Dl6cfPl5XFF9gdWcW3YA7u2ii5nU7eo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=EpH+LfwcOKBMy2jMmV3wa04UVudq69/GNNJRHUzb0JYhQCUBeEQ6rXDG52rnpPIvM
+	 0dPWULXmG/GIgpd/WkwDMCQrlQILgeR0GxYeRfywKi3fM7hvZF6WG7qZLLuL5MDhTZ
+	 R+VlPPYccTjYDVPMTpv7NxeKV7giFUcUux+5ws1WtP/KW2yb9lqHqy2HtK6GKZ/3D5
+	 t3TzG5qjOXjr7NtenO89PrxpeC982G1+BTNt1pE6WWF7Fq4KRmyB98cv2WByP9sZ2B
+	 7H/ePwtovtDIBpU9RaS5/0CXfS7Z1Pc+dRuYgGD2iMuW0ZM/jNHHcTzlDwLsdK1QmJ
+	 xp1+KyF6gEKtw==
+Subject:
+ Re: [PATCH net v3 2/2] xsk: fill in header offsets for TX checksum offload
+From: netdev-bot+sashiko@kernel.org
+To: kerneljasonxing@gmail.com
+Cc: willemb@google.com, magnus.karlsson@intel.com,
+ maciej.fijalkowski@intel.com, sdf@fomichev.me, bjorn@kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, netdev@vger.kernel.org, bpf@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Mon, 30 Nov 2026 11:12:33 +0000
+Message-ID: <179603715316.3146.17515519924922655886@kernel.org>
+In-Reply-To: <20261129111056.11124-3-kerneljasonxing@gmail.com>
+References: <20261129111056.11124-3-kerneljasonxing@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -139,323 +66,169 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Fri, 2026-11-27 at 23:33 +0000, Alexei Starovoitov wrote:
-> On Thu, Nov 26, 2026 at 04:59 AM Gabriele Monaco <gmonaco@redhat.com> wro=
-te:
-> > Add also bpf_rv_event_monitor() / bpf_rv_error_monitor() kfuncs wrappin=
-g
-> > them, so BPF monitors can emit similar events to in-kernel monitors.
-> >=20
-> > Userspace callers need now to use ftrace filters to get the right event=
-s
-> > but events and errors are separate channels to ease the most common
-> > filtering and account for dramatically different volume (errors are
-> > rare).
->=20
-> I thought we agreed that plain bpf_printk() works with glob filtering on =
-top.
-> Why do you need these new kfuncs?
-> See below diff that illustrates the point.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Thanks for the diff.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-I tried this alternative as it offers separate channels for events, errors =
-and
-standard bpf_printk users.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Especially the events channel has the potential to flood other bpf_printk
-readers, I'm not sure whether that's acceptable.
+- [Medium] xsk_skb_csum() (net/xdp/xsk.c:1071-1076) assumes that the
+  user-supplied csum_start is the L4 header right after the outermost L3…
+- [Low] The commit message of "xsk: fill in header offsets for TX
+  checksum offload" relies on its companion commit "net: reset the mac…
 
-We can apply filters for rv, but then any other user interested in bpf_prin=
-tk
-would need to filter rv out.
+--
 
-Other ergonomics advantages are actually minor, though.
-I would have liked structured fields but it gets unnecessarily complicated.
+xsk: fill in header offsets for TX checksum offload
 
-If the amount of messages isn't an issue on the standard bpf_printk, we can=
- just
-use that, users are going to need to parse strings either ways.
+This commit changes xsk_skb_sw_csum() into xsk_skb_csum(). For
+CHECKSUM_PARTIAL skbs built from AF_XDP TX metadata, the new function
+parses the Ethernet header and any VLAN tags. It then sets skb->protocol,
+the network header and the transport header, so that the checksum
+request can be offloaded to hardware.
 
-Thanks,
-Gabriele
+> skb->protocol is set to the outer ethertype, as the rest of the stack does
+> for in-band VLAN tags, so skb_vlan_tagged() and vlan_features_check()
+> keep seeing the tags. can_checksum_protocol() and the drivers get the L3
+> type through vlan_get_protocol(). The mac header is anchored by
+> __dev_direct_xmit() in the previous patch.
 
->=20
-> > +=09if (strnlen(msg, msg__sz) =3D=3D msg__sz)
-> > +=09=09return -EINVAL;
-> > +
-> > +=09trace_event_monitor(mon__str, id__nullable, msg);
->=20
-> This will read out of bounds. msg can point to a map value.
-> Take a BPF_F_MMAPABLE array with one page size value. NUL is the last byt=
-e:
->=20
-> =C2=A0 prog=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 user space
-> =C2=A0 strnlen(msg, msg__sz) finds the NUL
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 writes 'x' over the NUL
-> =C2=A0 __string(msg, msg) -> strlen(msg)
-> =C2=A0 runs into the vmalloc guard page
->=20
-> There is no limit on msg__sz either.
-> When perf is on the event, a msg above 8192 bytes hits WARN_ONCE() in
-> perf_trace_buf_alloc().
->=20
->=20
-> diff --git a/tools/verification/rv/bpf_monitors/da_monitor_bpf.h
-> b/tools/verification/rv/bpf_monitors/da_monitor_bpf.h
-> index e9e673c..6996c01 100644
-> --- a/tools/verification/rv/bpf_monitors/da_monitor_bpf.h
-> +++ b/tools/verification/rv/bpf_monitors/da_monitor_bpf.h
-> @@ -24,8 +24,6 @@
-> =C2=A0#define da_implicit_guard()
-> =C2=A0#define IS_ENABLED(conf) 0
-> =C2=A0
-> -#define DA_TRACE_MSG_MAX 128
-> -
-> =C2=A0/*
-> =C2=A0 * Also used to filter out events higher values imply lower ones.
-> =C2=A0 * Userspace will parse this enum but expects EVENT to imply ERROR(=
-s) and
-> ERROR
-> @@ -328,10 +326,9 @@ static inline void da_reset_bpf(da_id_type id,
-> monitor_target_bpf target)
-> =C2=A0
-> =C2=A0#endif /* RV_MON_TYPE */
-> =C2=A0
-> -extern int bpf_rv_event_monitor(const char *mon, const int *id__nullable=
-,
-> -=09=09=09=09const char *msg, u32 msg__sz) __ksym;
-> -extern int bpf_rv_error_monitor(const char *mon, const int *id__nullable=
-,
-> -=09=09=09=09const char *msg, u32 msg__sz) __ksym;
-> +/* "rv: <type>: <monitor>: <text>" in bpf_trace:bpf_trace_printk */
-> +#define rv_printk(type, fmt, ...) \
-> +=09bpf_printk("rv: " type ": " __stringify(MONITOR_NAME) ": " fmt,
-> __VA_ARGS__)
-> =C2=A0
-> =C2=A0#if RV_MON_TYPE =3D=3D RV_MON_GLOBAL || RV_MON_TYPE =3D=3D RV_MON_P=
-ER_CPU
-> =C2=A0/*
-> @@ -345,28 +342,22 @@ static inline void da_trace_event(struct da_monitor
-> *da_mon,
-> =C2=A0=09=09=09=09=C2=A0 const char *next_state, bool is_final,
-> =C2=A0=09=09=09=09=C2=A0 da_id_type id)
-> =C2=A0{
-> -=09char msg[DA_TRACE_MSG_MAX];
-> -
-> =C2=A0=09if (trace_level < RV_TRACE_EVENT)
-> =C2=A0=09=09return;
-> =C2=A0
-> -=09BPF_SNPRINTF(msg, sizeof(msg), "%s x %s -> %s%s",
-> -=09=09curr_state, event, next_state, is_final ? " (final)" : "");
-> -=09bpf_rv_event_monitor(__stringify(MONITOR_NAME), NULL, msg,
-> sizeof(msg));
-> +=09rv_printk("event", "%s x %s -> %s%s",
-> +=09=09=C2=A0 curr_state, event, next_state, is_final ? " (final)" : "");
-> =C2=A0}
-> =C2=A0
-> =C2=A0static inline void da_trace_error(struct da_monitor *da_mon,
-> =C2=A0=09=09=09=09=C2=A0 const char *curr_state, const char *event,
-> =C2=A0=09=09=09=09=C2=A0 da_id_type id)
-> =C2=A0{
-> -=09char msg[DA_TRACE_MSG_MAX];
-> -
-> =C2=A0=09if (trace_level < RV_TRACE_ERROR)
-> =C2=A0=09=09return;
-> =C2=A0
-> -=09BPF_SNPRINTF(msg, sizeof(msg), "event %s not expected in the state
-> %s",
-> -=09=09 event, curr_state);
-> -=09bpf_rv_error_monitor(__stringify(MONITOR_NAME), NULL, msg,
-> sizeof(msg));
-> +=09rv_printk("error", "event %s not expected in the state %s",
-> +=09=09=C2=A0 event, curr_state);
-> =C2=A0}
-> =C2=A0
-> =C2=A0#elif RV_MON_TYPE =3D=3D RV_MON_PER_TASK || RV_MON_TYPE =3D=3D RV_M=
-ON_PER_OBJ
-> @@ -379,28 +370,22 @@ static inline void da_trace_event(struct da_monitor
-> *da_mon,
-> =C2=A0=09=09=09=09=C2=A0 const char *next_state, bool is_final,
-> =C2=A0=09=09=09=09=C2=A0 da_id_type id)
-> =C2=A0{
-> -=09char msg[DA_TRACE_MSG_MAX];
-> -
-> =C2=A0=09if (trace_level < RV_TRACE_EVENT)
-> =C2=A0=09=09return;
-> =C2=A0
-> -=09BPF_SNPRINTF(msg, sizeof(msg), "%d: %s x %s -> %s%s", id,
-> -=09=09curr_state, event, next_state, is_final ? " (final)" : "");
-> -=09bpf_rv_event_monitor(__stringify(MONITOR_NAME), &id, msg,
-> sizeof(msg));
-> +=09rv_printk("event", "%d: %s x %s -> %s%s", id,
-> +=09=09=C2=A0 curr_state, event, next_state, is_final ? " (final)" : "");
-> =C2=A0}
-> =C2=A0
-> =C2=A0static inline void da_trace_error(struct da_monitor *da_mon,
-> =C2=A0=09=09=09=09=C2=A0 const char *curr_state, const char *event,
-> =C2=A0=09=09=09=09=C2=A0 da_id_type id)
-> =C2=A0{
-> -=09char msg[DA_TRACE_MSG_MAX];
-> -
-> =C2=A0=09if (trace_level < RV_TRACE_ERROR)
-> =C2=A0=09=09return;
-> =C2=A0
-> -=09BPF_SNPRINTF(msg, sizeof(msg), "%d: event %s not expected in the
-> state %s",
-> -=09=09 id, event, curr_state);
-> -=09bpf_rv_error_monitor(__stringify(MONITOR_NAME), &id, msg,
-> sizeof(msg));
-> +=09rv_printk("error", "%d: event %s not expected in the state %s",
-> +=09=09=C2=A0 id, event, curr_state);
-> =C2=A0}
-> =C2=A0#endif /* RV_MON_TYPE */
-> =C2=A0
-> diff --git a/tools/verification/rv/src/trace.c
-> b/tools/verification/rv/src/trace.c
-> index 629b4f6..91f86bf 100644
-> --- a/tools/verification/rv/src/trace.c
-> +++ b/tools/verification/rv/src/trace.c
-> @@ -15,7 +15,7 @@
-> =C2=A0#include <trace.h>
-> =C2=A0#include <utils.h>
-> =C2=A0
-> -#define FILTER_MAX 128
-> +#define FILTER_MAX 256
-> =C2=A0
-> =C2=A0/**
-> =C2=A0 * collect_registered_events - print an event collected from the tr=
-ace buffer
-> @@ -176,20 +176,25 @@ static int enable_specific_event(struct trace_insta=
-nce
-> *inst, const char *event_
-> =C2=A0}
-> =C2=A0
-> =C2=A0/*
-> - * enable_generic_event - enable a generic event with filters
-> + * enable_bpf_events - collect the messages of a BPF monitor
-> + *
-> + * BPF monitors report via bpf_printk("rv: <event|error>: <monitor>: ...=
-").
-> + *
-> + * Returns 0 on success, -1 otherwise.
-> =C2=A0 */
-> -static int enable_generic_event(struct trace_instance *inst, const char
-> *event_name, char *name)
-> +static int enable_bpf_events(struct trace_instance *inst, char *name)
-> =C2=A0{
-> -=09struct tep_event *tevent =3D tep_find_event_by_name(inst->tep, "rv",
-> event_name);
-> +=09struct tep_event *tevent;
-> =C2=A0=09char filter[FILTER_MAX] =3D "";
-> =C2=A0=09size_t len;
-> =C2=A0
-> +=09tevent =3D tep_find_event_by_name(inst->tep, "bpf_trace",
-> "bpf_trace_printk");
-> =C2=A0=09if (!tevent) {
-> -=09=09err_msg("trace: fail finding the rv:%s event\n", event_name);
-> +=09=09err_msg("trace: fail finding the bpf_trace_printk event\n");
-> =C2=A0=09=09return -1;
-> =C2=A0=09}
-> =C2=A0
-> -=09len =3D snprintf(filter, sizeof(filter), "mon =3D=3D \"%s\"", name);
-> +=09len =3D snprintf(filter, sizeof(filter), "bpf_string ~ \"rv: *: %s:
-> *\"", name);
-> =C2=A0=09if (len >=3D sizeof(filter)) {
-> =C2=A0=09=09err_msg("trace: monitor name %s too long\n", name);
-> =C2=A0=09=09return -1;
-> @@ -197,31 +202,12 @@ static int enable_generic_event(struct trace_instan=
-ce
-> *inst, const char *event_n
-> =C2=A0
-> =C2=A0=09if (config.my_pid > 0)
-> =C2=A0=09=09snprintf(filter + len, sizeof(filter) - len,
-> -=09=09=09 " && common_pid !=3D %d && !(has_id =3D=3D 1 && id =3D=3D
-> %d)",
-> -=09=09=09 config.my_pid, config.my_pid);
-> +=09=09=09 " && common_pid !=3D %d && !(bpf_string ~ \"rv: *: %s:
-> %d: *\")",
-> +=09=09=09 config.my_pid, name, config.my_pid);
-> =C2=A0
-> =C2=A0=09return apply_filter_enable(inst, tevent, filter);
-> =C2=A0}
-> =C2=A0
-> -/*
-> - * enable_bpf_events - enable rv:event_monitor and rv:error_monitor for =
-a
-> monitor
-> - *
-> - * BPF monitors report via generic rv:event_monitor and rv:error_monitor
-> events.
-> - * Enable the events and filter them to only collect the messages of the
-> given monitor.
-> - *
-> - * Returns 0 on success, -1 otherwise.
-> - */
-> -static int enable_bpf_events(struct trace_instance *inst, char *name)
-> -{
-> -=09if (!config.trace_errors_only && enable_generic_event(inst,
-> "event_monitor", name))
-> -=09=09return -1;
-> -
-> -=09if (enable_generic_event(inst, "error_monitor", name))
-> -=09=09return -1;
-> -
-> -=09return 0;
-> -}
-> -
-> =C2=A0/**
-> =C2=A0 * trace_enable_monitor_events - enable a monitor's events in a tra=
-ce
-> instance
-> =C2=A0 *
-> diff --git a/tools/verification/rv/tests/rv_mon.t
-> b/tools/verification/rv/tests/rv_mon.t
-> index 30d1dda..f51f194 100644
-> --- a/tools/verification/rv/tests/rv_mon.t
-> +++ b/tools/verification/rv/tests/rv_mon.t
-> @@ -104,16 +104,16 @@ cpu=3D"\[[0-9]\{3\}\][[:space:]]\+"
-> =C2=A0state=3D"[a-z_]\+ "
-> =C2=A0id=3D"[0-9]\+"
-> =C2=A0selfid=3D"\$pid"
-> -# BPF monitors report via the common rv:event_monitor/rv:error_monitor
-> -# events, which add a "<mon>: " prefix to the message.
-> +# BPF monitors report via bpf_printk()
-> +type_bpf=3D"bpf_trace_printk: rv: \(event\|error\)"
-> =C2=A0trace_task=3D"${genpid}${cpu}${type}: ${id}: ${state}"
-> =C2=A0trace_task_self=3D"${genpid}${cpu}${type}: ${selfid}: ${state}"
-> =C2=A0trace_cpu=3D"${genpid}${cpu}${type}: ${state}"
-> =C2=A0trace_cpu_self=3D"${selfpid}${cpu}${type}: ${state}"
-> -trace_task_bpf=3D"${genpid}${cpu}${type}: ${mon}: ${id}: ${state}"
-> -trace_task_bpf_self=3D"${genpid}${cpu}${type}: ${mon}: ${selfid}: ${stat=
-e}"
-> -trace_cpu_bpf=3D"${genpid}${cpu}${type}: ${mon}: ${state}"
-> -trace_cpu_bpf_self=3D"${selfpid}${cpu}${type}: ${mon}: ${state}"
-> +trace_task_bpf=3D"${genpid}${cpu}${type_bpf}: ${mon}: ${id}: ${state}"
-> +trace_task_bpf_self=3D"${genpid}${cpu}${type_bpf}: ${mon}: ${selfid}: ${=
-state}"
-> +trace_cpu_bpf=3D"${genpid}${cpu}${type_bpf}: ${mon}: ${state}"
-> +trace_cpu_bpf_self=3D"${selfpid}${cpu}${type_bpf}: ${mon}: ${state}"
-> =C2=A0
-> =C2=A0check_if_exists "run per-task monitor with tracing" \
-> =C2=A0=09"$RV mon sssw -t" "$RVDIR/monitors/sched/sssw" \
-> @@ -154,10 +154,10 @@ check_if_exists "run per-task monitor tracing only
-> errors" \
-> =C2=A0
-> =C2=A0check_if_exists "run per-task BPF monitor tracing only errors" \
-> =C2=A0=09"$RV mon tqueue -t -E" "$RVTOOL/bpf_monitors/tqueue.o" \
-> -=09"$header" "event_monitor"
-> +=09"$header" "rv: event"
-> =C2=A0
-> =C2=A0check_if_exists "run per-cpu BPF monitor tracing only errors" \
-> =C2=A0=09"$RV mon nohz -t -E" "$RVTOOL/bpf_monitors/nohz.o" \
-> -=09"error_monitor" "event_monitor"
-> +=09"rv: error" "rv: event"
-> =C2=A0
-> =C2=A0test_end
->=20
+[Severity: Low]
+This has no runtime effect in this tree, but could the dependency be
+named explicitly? "the previous patch" seems to mean "net: reset the mac
+header in __dev_direct_xmit()". That commit has a different Fixes tag
+(35fcde7f8deb) and is also Cc stable.
+
+Before this patch, skb->protocol stayed 0 for xsk skbs, so
+skb_vlan_tagged_multi() returned early:
+
+include/linux/if_vlan.h:skb_vlan_tagged_multi() {
+    ...
+		if (likely(!eth_type_vlan(protocol)))
+			return false;
+		...
+		veh = skb_vlan_eth_hdr(skb);
+    ...
+}
+
+skb->protocol is now set to ETH_P_8021Q/ETH_P_8021AD for in-band VLAN
+frames, so this dereferences skb_mac_header(). That is only valid
+because the companion patch calls skb_reset_mac_header() in
+__dev_direct_xmit() before validate_xmit_skb_list().
+
+Suppose this patch is backported to stable without the companion. Would
+a VLAN-tagged copy-mode frame that requests XDP_TXMD_FLAGS_CHECKSUM then
+read through an unset mac header?
+
+Could the companion commit be referenced by subject, or could a stable
+dependency annotation be added?
+
+> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+> index 18cbd50047d80..ea94ba07db813 100644
+> --- a/net/xdp/xsk.c
+> +++ b/net/xdp/xsk.c
+
+[ ... ]
+
+> @@ -1026,12 +1030,51 @@ static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
+
+[ ... ]
+
+> +	switch (proto) {
+> +	case htons(ETH_P_IP):
+> +		l3_min = sizeof(struct iphdr);
+> +		break;
+> +	case htons(ETH_P_IPV6):
+> +		l3_min = sizeof(struct ipv6hdr);
+> +		break;
+> +	default:
+> +		return 0;
+> +	}
+> +
+> +	if (unlikely(skb_checksum_start_offset(skb) < nhoff + l3_min))
+> +		return 0;
+> +
+> +	skb->protocol = eth->h_proto;
+> +	skb_set_network_header(skb, nhoff);
+> +	skb_set_transport_header(skb, skb_checksum_start_offset(skb));
+
+[Severity: Medium]
+Is a lower bound on csum_start enough here? The commit message says
+"request.csum_start is already the offset of the L4 header from the
+start of the frame, so the transport header is known exactly". However,
+nothing ties csum_start to the real L3 header length or to the L4
+protocol in the IP header.
+
+Before this patch skb->protocol was 0. On IP_CSUM/IPV6_CSUM-only devices
+the sequence was:
+
+  can_checksum_protocol() fails
+  harmonize_features() strips the checksum features
+  skb_checksum_help() writes the checksum at csum_start + csum_offset
+
+Now an IPv4 frame keeps NETIF_F_IP_CSUM. In this case
+skb_csum_hwoffload_help() only looks at csum_offset:
+
+net/core/dev.c:skb_csum_hwoffload_help() {
+    ...
+	if (features & (NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM)) {
+		if (skb_has_ipv6_extension_hdr(skb))
+			goto sw_checksum;
+
+		switch (skb->csum_offset) {
+		case offsetof(struct tcphdr, check):
+		case offsetof(struct udphdr, check):
+			return 0;
+    ...
+}
+
+The catch for tunnels without skb->encapsulation only exists for IPv6.
+
+Drivers whose checksum engines pick the L4 type from the IP header then
+ignore csum_offset. For example, ice_tx_csum() on E810 (no ICE_F_GCS)
+and i40e_tx_enable_csum() both do:
+
+	l4_proto = ip.v4->protocol;
+
+and ice programs IPLEN as (l3_len / 4).
+
+Take Eth/IPv4(proto=UDP)/UDP/IPv4/TCP, where user space asks for the
+inner TCP checksum with csum_start=62 and csum_offset=16. The check
+above passes (62 >= 14 + 20), and ice programs L4T=UDP with IPLEN=48/4.
+
+The NIC would then write a UDP checksum at 62 + 6 = 68, which is inside
+the inner TCP sequence number. The real checksum field at 78 keeps the
+pseudo-header seed.
+
+There is a separate case. ice_features_check() only rejects odd network
+header lengths:
+
+	len = skb_network_header_len(skb);
+	if (len > ICE_TXD_IPLEN_MAX || len & 0x1)
+		goto out_rm_features;
+
+A length like 70 (VXLAN inner TCP, 84 - 14) is truncated to 68 in the
+dword-granular IPLEN field. The hardware L4 start then no longer matches
+csum_start.
+
+Could UDP-encapsulated IPv4 frames that used to get a correct software
+checksum now leave the NIC with a corrupted checksum?
+
+Would it be safer to leave the skb untouched unless both of these hold?
+
+  csum_start - nhoff equals the real L3 header length (IHL * 4 for IPv4,
+  40 for IPv6)
+  the L3 next protocol (TCP/UDP) matches csum_offset
+
+Another option might be to set up the headers only for devices with
+NETIF_F_HW_CSUM.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129111056.11124-1-kerneljasonxing%40gmail.com
