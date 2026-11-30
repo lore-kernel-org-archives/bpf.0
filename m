@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022225;
-	b=LGc8iGPHCnc6Xh+LZU2eVcsSpTbwZLsihb1XPi8hWcHZaIs3rZeWPpdNM31YFDN8kuur
-	 cMykk+GJuUFHnk87Zc052/83ZXVrkTa4Bxf9/hrTn8wgREmYfr3G8KIeQpyfED2stoZ/k
-	 p/KP9DWR6jIAb4xUlSqCx5TS+Ggpj6M796XfGspHcUqiA1UYZG6MbiWxedEqLOVsXYthw
-	 4yy4uP78fV+4GMdfWuWUgB4bjxTPiElTCAuZX/tKnddk6GsMKqvRBR8Yk4ivpDdCR6BN4
-	 kCrafPcKT5Sv4GF3J6ZyU99BwQPD2bOcGSxtpSL4djYXo9Uf/TnsZqPkea18I9IbKXQ==
+	t=1796022223;
+	b=yu7E0OpS0WQ058do0BqWayhyHoo46kA8sd1ph7H96urKby4cLZ/tS7QqcXy8hX8juTrR
+	 5m2uPIA1Fi0Ut7Y/AINM4nKsHFJbNyqV/tcyhx5amumKCVZ6koNoLS1BbS+hDrwAfxAgD
+	 rwynn3hy+jAzkNoTiAYOVgQiVhOCzU6Er0kRJX+CDifaqrlDRxIAz1MRtqcY2eFG37Eq2
+	 sDLN1xoxUkwBCBFS+q/r5kRiYFKrAcM6UcpgnMAqFoa0/vrvprw+ypVfLqINcH1I0/tH7
+	 6Qrz17dW/3i9HouUfdqEOr/wJ7dopmK87C79/yTkN6zaHbDKSU+UrKbWCTc5z81T8Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022225;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=5EFrsday66WdfAupEkAl1GJxLxmWNltRCgFoK6P/mfo=;
-	b=314H1TmqllyGrgq/NlZN4KdqUYFHMjpDQbfLFMaj7538/LvKCyO/kYp1wGZeXdXGd4LP
-	 p+gs6j4l/WqWYulj2pDzoeowpmrgy5HsrjMEMHdD6iznjROWeGTzBvfGgiO6iC7mNvNPJ
-	 p4pelDKYCWeJuxQ30HTRalJ1gp0PYRKo9JU8JKy+7G9uxTKhp3x9mIKkwuUeOlN/Ze5J4
-	 Gjlob2WLdr33mwWDiZ0JVZ5eoC7AC9SPOIxN5MPBJZ+CgQ1rp7ABgJ4au4pyWoOVonjw+
-	 7poOyJryifTxyJaRNdEMX4Xmdh1GRGKzNMJeAWONfOsZUhKUWur6Og79fOMNbxqZTCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796022223;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=wEr6R+duqW9IevVEavNBDwUVJHDiozi3GJcAdNMNOSU=;
+	b=haE3tcSz0f3QKE+snh1qH/OntD1GKI3HJ8tdG4HfOdaehT0KsvRLShXhVNd3nyZPXUTi
+	 lUyggDPkfoOBzzXhsWVgKoGfwYmmpbsEEb2bBTHoOsX1VbcYvSnNLXaH1mojuVZcM1Pc+
+	 Wf8v3hhSGAj9KsKbCNidnacTyI/2LCKtvO7F1gfiiabNP6kM69kKx54quOO8CHvE6YrDK
+	 +Inj+crHFQcD7nJOSKJl3hCF76Ywn0qC1iYAnqQcH7kq3/ctGJmUcz4CnezlYTca1QzE6
+	 ElCt4ogRUSUhDp+Z7WwqYm/h32f/sEp4qLRiYX6sjtqXu9y45SsLG7D2ATBex+t+zdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MzA5hiVZ;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="LCP8/Zx2";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D400606A335;
-	Mon, 30 Nov 2026 07:03:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D400606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6E5E606A320;
+	Mon, 30 Nov 2026 07:03:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6E5E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MzA5hiVZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796022224; x=1827558224;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=5EFrsday66WdfAupEkAl1GJxLxmWNltRCgFoK6P/mfo=;
-  b=MzA5hiVZlsXu5fR/syvCzXQ7xl6SgHQtxOBbLGs2zQfd4NgSwBBkINxu
-   qR1uRtYUOAXytNe+6lx52elk+4mgeJS9s7axalytGkXdANMhGbAbaURB8
-   tQ2bS1XrCH4A6OFJ7GoD6r1njBN2gXcKFW4VY7IbFoerFbYjD5x7qIefj
-   2IS1cwu3TfT4v7+eo0WiNzs2PPL1oEt/6Qa9t8vQ5PoVD9eBXQb2+GROq
-   bzz/aZz0ij13qJrSr8kpMf6JwDF0ZJ7S+yNSawT+ks/cUVgd8txGP52A1
-   w1aHzS03k6TmMLZEY3Po0k7yGlaiwnqZvnJYzD+I9VEtDnm3Fjw8FmDam
-   A==;
-X-CSE-ConnectionGUID: rKaXgl6JSqiY8R7E/Ay/Cg==
-X-CSE-MsgGUID: 7XtEn17TQIqUieoZiUS+AA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4889410"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4889410"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:03:44 -0800
-X-CSE-ConnectionGUID: E/VuOe47QiWj1tP7VtZu8w==
-X-CSE-MsgGUID: TfGlecjeRPOvDTbk6TDeDg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12645220"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa008.jf.intel.com with ESMTP; 29 Nov 2026 23:03:41 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXvQH-00000001aBB-39N1;
-	Mon, 30 Nov 2026 07:03:37 +0000
-Date: Mon, 30 Nov 2026 15:03:15 +0800
-From: kernel test robot <lkp@intel.com>
-To: Gabriele Monaco <gmonaco@redhat.com>, linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
-	Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>,
-	Tobias Schaffner <tobias.schaffner@siemens.com>,
-	Viktor Malik <vmalik@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
- BPF kfuncs
-Message-ID: <20261130145356.NslWEbDE-lkp@intel.com>
-References: <20261126130004.127155-6-gmonaco@redhat.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LCP8/Zx2
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5YZGe690743;
+	Mon, 30 Nov 2026 07:03:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=wEr6R+duqW9IevVEavNBDwUVJHDiozi3GJcAdNMNO
+	SU=; b=LCP8/Zx2CCjDMzz5PTIAY1RjRCQ5OajFRfXBuHj09Ye01d02YHbLYoTor
+	YmocEhnBRTIP9oozssQgI72Nn8Z+VSirUJhDxNd+vWF9c7xOBjh2ElNqCzXPuf6O
+	lkxyVMnRMBrj90rvEUfgEVlmOsjORPI820lCSwid5lMcGeL00gyUMMuxTOKPJgFK
+	rSsnWJ+4Az6mDBZmFnwA2h3T4oCqYrPWjgnomk5ld1JMolmwvGUQ0rDzFjapvIJ2
+	AyBdkweV2qf5fJl0bA9IBI2V52fceBrnIFB0vbV0c/jX5bZOAldTwgOqSpuL91Ak
+	24sIF5jEFo68X5AN81MUtE2owkC3A==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmsxka2-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 07:03:16 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5JO8w634116;
+	Mon, 30 Nov 2026 07:03:15 GMT
+Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j8asgktx8-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 07:03:15 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (smtpav07.fra02v.mail.ibm.com [10.20.54.106])
+	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AU73BFJ49283360
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 07:03:11 GMT
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 952112004B;
+	Mon, 30 Nov 2026 07:03:11 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2355820040;
+	Mon, 30 Nov 2026 07:03:09 +0000 (GMT)
+Received: from li-1f41034c-3387-11b2-a85c-e9b9dc24f310.bl1-in.ibm.com (unknown [9.123.2.4])
+	by smtpav07.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 30 Nov 2026 07:03:08 +0000 (GMT)
+From: Shivani Nittor <shivani@linux.ibm.com>
+To: linuxppc-dev@lists.ozlabs.org
+Cc: maddy@linux.ibm.com, hbathini@linux.ibm.com, chleroy@kernel.org,
+        ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+        eddyz87@gmail.com, shuah@kernel.org, bpf@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] powerpc/bpf: Support indirect calls to BPF subprograms
+Date: Mon, 30 Nov 2026 12:33:06 +0530
+Message-ID: <20261130070307.126765-1-shivani@linux.ibm.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,42 +92,107 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126130004.127155-6-gmonaco@redhat.com>
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: JOLp6SV0e8IOevKO83I18CVDpPZOtI-S
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyNiBTYWx0ZWRfX+9m5XMlhWZ9j
+ /ZFruhcDoQsI7Mj6iy3wNERplCIgk+cPVgMd7Xtl+k23JXp0qInHddO4dIAywuwpFVPrfJK6p1m
+ u5Bijr7cV3XoZyPijA1aO/R8FeIOQW2cnc+cdeHevbOWFOT0ZFZ5lVV2c2y59ERtJq3IHdLlYzK
+ oJcEWVfStMJtRANt63KVUQ32vepz8xHUDD9TZIJLRYaWqEStOpcCIrATg0UwbBIcd2ghugzSuDj
+ 8Nj26pv97uFwrLTTu4qkrh9FoVH807OmMngAvpniJ4PxrhO/BuoglFVhBVWbF7sI418DYCmF/Hy
+ UDPdJw7iVyGAuOyyZePAX20k/ce/91yXJlNdKFYSCDpXFBu8ClqyFmbxtGoOoAiGGSMjHj/bO5g
+ EYMCRJcfb068F9FVC894OgSR6uY7n0rePm2yoVa7lfSe5gmtjkYG4E9Vy7G5VJghgkDEB8uEJCV
+ 0nJPK+ccxfgUYqJ+Brg==
+X-Proofpoint-GUID: 7QwcXJNEinppqWXi20Eszoro9gYGhJ9g
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyNiBTYWx0ZWRfXx9D2MovQidpJ
+ BkZSLYn6Lfkn0Mj3NIMAEW00SpS0obcm2LXHmTwUBVS66qDSnihatWSHSSZm0vFrRXzwaAr2MzQ
+ mxq5z+ONmho03D/48yzMIJaPMaDfCAU=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0d1fb5 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=TVIZ5HJPoGsvUMDor7cA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1011 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300026
 
-Hi Gabriele,
+The BPF callx instruction allows indirect calls to BPF subprograms
+through function pointers. Unlike direct calls, where the target
+subprogram is known at JIT compilation time, callx requires the
+target address to be obtained at runtime.
 
-kernel test robot noticed the following build errors:
+Add callx instruction support to the PowerPC BPF JIT for PPC64
+ELF ABI v2.
 
-[auto build test ERROR on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
+Implement handling of BPF_CALL | BPF_X instructions by loading
+the target register into the count register (CTR) using mtctr
+and invoking the target subprogram using bctrl. Move the return
+value from r3 into BPF_REG_0 after the call. Setting SEEN_FUNC
+ensures the Link Register (LR) is preserved by the prologue and
+epilogue.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Gabriele-Monaco/sched-Add-task-enqueue-dequeue-trace-points/20261126-135947
-base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-patch link:    https://lore.kernel.org/r/20261126130004.127155-6-gmonaco%40redhat.com
-patch subject: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and BPF kfuncs
-config: x86_64-randconfig-008-20250618 (https://download.01.org/0day-ci/archive/20261130/20261130145356.NslWEbDE-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130145356.NslWEbDE-lkp@intel.com/reproduce)
+Add bpf_jit_supports_callx() in bpf_jit_comp.c to indicate that
+CALLX is supported when CONFIG_PPC64_ELF_ABI_V2 is enabled.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130145356.NslWEbDE-lkp@intel.com/
+Signed-off-by: Shivani Nittor <shivani@linux.ibm.com>
+---
+ arch/powerpc/net/bpf_jit_comp.c   |  5 +++++
+ arch/powerpc/net/bpf_jit_comp64.c | 21 +++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
 
-All errors (new ones prefixed by >>):
-
-   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_event_monitor':
-   kernel/trace/rv/rv_trace.h:324:(.text+0xc6): undefined reference to `__tracepoint_event_monitor'
-   ld: kernel/trace/rv/rv_trace.h:324:(.text+0xde): undefined reference to `__SCT__tp_func_event_monitor'
-   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_error_monitor':
-   kernel/trace/rv/rv_trace.h:328:(.text+0x266): undefined reference to `__tracepoint_error_monitor'
-   ld: kernel/trace/rv/rv_trace.h:328:(.text+0x27e): undefined reference to `__SCT__tp_func_error_monitor'
-   ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x8): undefined reference to `__tracepoint_event_monitor'
-   ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x18): undefined reference to `__tracepoint_error_monitor'
->> ld: kernel/trace/rv/rv_bpf.o:(.static_call_sites+0x4): undefined reference to `__SCK__tp_func_event_monitor'
->> ld: kernel/trace/rv/rv_bpf.o:(.static_call_sites+0x14): undefined reference to `__SCK__tp_func_error_monitor'
-
+diff --git a/arch/powerpc/net/bpf_jit_comp.c b/arch/powerpc/net/bpf_jit_comp.c
+index ce2966c52ac5..42762dc24198 100644
+--- a/arch/powerpc/net/bpf_jit_comp.c
++++ b/arch/powerpc/net/bpf_jit_comp.c
+@@ -564,6 +564,11 @@ bool bpf_jit_supports_subprog_tailcalls(void)
+ 	return IS_ENABLED(CONFIG_PPC64);
+ }
+ 
++bool bpf_jit_supports_callx(void)
++{
++	return IS_ENABLED(CONFIG_PPC64_ELF_ABI_V2);
++}
++
+ bool bpf_jit_supports_timed_may_goto(void)
+ {
+ 	return IS_ENABLED(CONFIG_PPC64);
+diff --git a/arch/powerpc/net/bpf_jit_comp64.c b/arch/powerpc/net/bpf_jit_comp64.c
+index c1e86fe0bd79..e5fda9cbb44b 100644
+--- a/arch/powerpc/net/bpf_jit_comp64.c
++++ b/arch/powerpc/net/bpf_jit_comp64.c
+@@ -1745,6 +1745,27 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
+ 			/* else fall through to the epilogue */
+ 			break;
+ 
++		/*
++		 * Indirect call to a BPF subprogram
++		 * Supported only on PPC64 ELF ABI v2 (gated via
++		 * bpf_jit_supports_callx()).
++		 *
++		 * Note: The verifier guarantees that the target is a JITed BPF
++		 * subprog, whose prologue does not depend on r12 (the ELFv2
++		 * global entry point convention): r2 is reloaded from
++		 * paca->kernel_toc, or isn't used with PCREL. So the target
++		 * only needs to be in CTR, and r12 need not be set up.
++		 */
++		case BPF_JMP | BPF_CALL | BPF_X:
++			ctx->seen |= SEEN_FUNC;
++
++			EMIT(PPC_RAW_MTCTR(dst_reg));
++			EMIT(PPC_RAW_BCTRL());
++
++			/* Move return value from r3 to BPF_REG_0 */
++			EMIT(PPC_RAW_MR(bpf_to_ppc(BPF_REG_0), _R3));
++			break;
++
+ 		/*
+ 		 * Call kernel helper or bpf function
+ 		 */
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.52.0
+
