@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.4
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796043432;
-	b=vAXvkfhXar2sifgUnG4bsd3yjGRQlIknfpEbTBbIGWvmbt/y6qTIZLKxpGzM3ySyvrVV
-	 7ApEt+x4+nGRXEkWdhuESH8X28bGzdmTxUWB/Kr3oZteS3DMd7q7zMTv0MCcHS6fEUJNu
-	 iu1JIkBuHQyqqIBSsj2EehHIXPPbv9Z1laZmm/ZqwknmYAyPV+oDKjuOW2iUOopcopESq
-	 hZMaUo6a/N3gxlPjMDx5gxVAs8gdilZXZeEFtoxmsKZERUcMdPAcGwJ3gcMpq5tsrgOMy
-	 LQwRpoCrWNEEYkeq21EuxBPKXxnKbUySWVdGa18qg0Nh4xVBI129R4UkWqlT8OYfv+w==
+	t=1796043429;
+	b=jI8qDGBXldTkubMCVELUH6p/EgtZd9t0wkhH0esfyUi6c4cS7P0iQrCZfw9/Yb0Bb9my
+	 PA5LE4EiREwnckiavjQeGHXmqM8QLkrJd2xxiIYlCyQZ+OFqCroFsK4NAx0ucx/CRGkyo
+	 z27jqoxYTDnhhmKKbA0rs8/XpIdx8PAPudBwRGWUFwjFkJMBOQNYz3Wk2dDxK4rSKF3p/
+	 YVpdzNcxaDAHRrCxYdJtYRdIpnBmHrKU5PRA9atC7yNYXyMFuqvsyxrBpW+acppQLniBU
+	 zfx0FH3lrenDdkqrTP8V49WYvt5GoRv4w50qK0wSXF+EfkwlkcstYVEKT+eXTbi6l3g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043429;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
@@ -25,35 +25,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Amd4BzwrJSzV+NUYrh0kHRa99CuIZbAlGfPwVkzvQWE=;
-	b=gO3yk0U5qGPEiE5gzagu9BxgAde4LWrjPI294vmRsCGLO8rpsUmt7HOF7hL4xzOplxfq
-	 zLY61YPKpHHeVWW/ATQHUcWS8kM4taW0WW8Z/DdNDPvkhHMiBYOIVp5QcuqVc7Q91Rhhy
-	 /DnmHMAM0dXuWs9ZhCOEXGlAopl7TPM9eQtCWF9BV2v/ThuzyZWDK9i1sTB+hIvPW31k3
-	 q5l2c1GWdcegmyyXbnBxOQutmjvy9pVPOKHBhgj2nZvT1q+YtOi2pMSuJ5BmnCVMgOU5K
-	 EF8/zGvEKHv6o1cDPesoEqmXsmCxjh3AgSYZV1WURwsKVa0VN4AjS6xqWplbYC8t1rA==
+	bh=9ZxaCtcss/W7aqfuH31dHZKnp//v0/V/cdFmsJ1P9bo=;
+	b=KStZo6mgP5BHBLjCKkXGmvlldIHSBjJlLFXuCe8ETSPCIHvp6fUgEojeisJ+pq+3qzdb
+	 D6sF7u1OgiY6xhtsRKHuq1B/uxd1C0+8bJWKxqb1LmjkhKquJXZeCKdMWGp/Hsj3fd0YX
+	 bzE9Brm760SqAqSGbiVPDw2r2ju3RsRyHWj2fy7ZcQ1mLOrUv5xvNCMY1rHJJQ0Q/ml0W
+	 E3QekjUNru5wZyhCZs8rlTaLjd/ijvwDpXbjLTPboyyvXchrzniNqU7s3chkOnJ6QTxzT
+	 PH08p9Gx1qz6pZw161dvbj9Ss+aYRf0di1Li4wVDNT1hmzt9czNUUfitjXbfiomwHXQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nokia-bell-labs.com;
 	spf=fail smtp.mailfrom=nokia-bell-labs.com;
-	dkim=pass header.d=nokia-bell-labs.com header.i=@nokia-bell-labs.com header.a=rsa-sha256 header.s=selector1 header.b=hS+Kw5I7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.52
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010052.outbound.protection.outlook.com [52.101.69.52])
+	dkim=pass header.d=nokia-bell-labs.com header.i=@nokia-bell-labs.com header.a=rsa-sha256 header.s=selector1 header.b=iBLhU4Ic;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.4
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011004.outbound.protection.outlook.com [52.101.65.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96FC2606A687;
-	Mon, 30 Nov 2026 12:57:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96FC2606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49665606A336;
+	Mon, 30 Nov 2026 12:57:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49665606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nokia-bell-labs.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nokia-bell-labs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nokia-bell-labs.com header.i=@nokia-bell-labs.com header.a=rsa-sha256 header.s=selector1 header.b=hS+Kw5I7
+	dkim=pass (2048-bit key, unprotected) header.d=nokia-bell-labs.com header.i=@nokia-bell-labs.com header.a=rsa-sha256 header.s=selector1 header.b=iBLhU4Ic
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=S5VzKIQLCjXRynTBL2tZnMQqnK82rSMEdAnMonN98EV54wANXGdFiqtmjnJMmDMHq2+8LN9lyNrHdn43a8LGLPkvIyHSA809LJwbQwKeYWjhe34pqdOU3J3AGbGmp/bI/C1oJCMsPcnGzvXI8rdNprJ5VIy3K9o/Sbi0fYTbXV2FAnS8tBqvmopVe6aH3rAwooDLWpjPIaWVGQ8LDLVgiRMyejLiu5AS1J2rdt2/w+pWgaYVk/I4Gc3mOzXvlfXxwZ+OKxB/6XRwJt1FkkcyxHOSbFdtO2WyZLeQ3u3APk1UBgU469smK+rLqm7f/yDNCnfilPXHIQrn4R+lCFG6pg==
+ b=HovD8Yj9M9uanj8Qujm7gEEIog/Gl+z63jguBg2IqiJ57JWgt8zlOlEbN0QK5qNkjRYCIFK+FDcdzwNl90LxX1vaxOiYxUbRdOFCdS0CXV2XwKUkbq4ICoKpHWMWZwqiaJz5/HDzUqULasJjaCj/HNZGaMH38fpWGDeTz5y/hWiIF6beD7ElQn9GIraXxUe0O1GmdQ59j8Gk5Qoe+SHgmPKtSNDekszIzdFv3FzXLz67tpkXTQp7YkS3R/IRbQukyt9JrRq0I4OLX3zxI/T6yIAk/w2jJTmIICa6dU4N7PArXYX30EuwunPm8d0RG2cWR5FJjSPwOJDDKhIcDKHzFQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Amd4BzwrJSzV+NUYrh0kHRa99CuIZbAlGfPwVkzvQWE=;
- b=IgMgVforDff0BYMXnB1qCQbN2vG+8iXF6cwQIaNMWvKlf1E4o9P6BopgfpkQndo5/XUHGrdPQGP0oMtH6/N94/IsnmRCc3YDWj/fsW39BYGpi+LFXYPLtNC3BCWBF0nlW7DPb7sHtmEXWXK2B56LWyjCaXplSi/ZdI+ht/ugGr6CW7uVXtrd3XJ0UTGUoKu4KB26aoH5mhMAEwumfGdI4wnBrw2lm2POpnDydtQ/x+t8smfdDD5Lc9kFcwaGcDXruuFw7Byga9eN9JP63ygLvXahWhclsMRK4a6m39dEOpoMW38zsfKhH3fjl+/c4c3XGqeVBxNud8BluV2ZzFo89Q==
+ bh=9ZxaCtcss/W7aqfuH31dHZKnp//v0/V/cdFmsJ1P9bo=;
+ b=lXptsqaHJA2AtmFaPAD7w4MN9VfIVEXf6ubiXLtdawE2xlApssYSeSYshBVBmzMeI6GAFzesqT8LYJn2L/L3p8pq1eyHemUtvgdML4oI8Tv4GWQxdY4MgrQea706CEcy51FohOi1M3SOzh8wAKpr7JIWbjxfr73BsqwTjGV3q3XHO/F/AZAmkQWNq7E9uswMDYTydjYz8LxixW9XQjrEwuntXoelHDRi/AWvM60ZmPBsWyIoBNu8tuHjzyRbjQyb1O5so2hMToeuGdPXXR1Jn+O5KWYnn+4cB037MLmzYraDvN3b7YeqUBzDJghCia5LVe8A8O3h3+i+AEzDhABYMA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  131.228.2.29) smtp.rcpttodomain=apple.com smtp.mailfrom=nokia-bell-labs.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none
@@ -61,18 +61,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia-bell-labs.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Amd4BzwrJSzV+NUYrh0kHRa99CuIZbAlGfPwVkzvQWE=;
- b=hS+Kw5I79agNnERAOUhWbVO/oTf2FtEubzSBe4t3drvwbyXpIQmMAm/4CZ4PhfuPtrHYAXR1gDS6Kyg/VPWgZS2QEIuOr1A0dOFOuu8LvGIxDf+6FFmr48ZFZ0tMr/zRQfovO3e5DYenxM8R2db1k10gH7fJPOnm0h1HmjdXRE/xqNexetABMBliMYMyQSiwWIweWNc2ZF95QAF0sIgYt8Mq9n5aZtn4mhPx9CFcLuWt43FYzcJ+Bf9PtHxnQ5oEGUgwnUdaqJ2nxO3LRN8GP10dEFAdy5ctOQK2hXYz3KXzB+1irON1fDb5QqMI1TvQAooPq3rTHfpJogEPqiO05A==
-Received: from DUZP191CA0015.EURP191.PROD.OUTLOOK.COM (2603:10a6:10:4f9::14)
- by GV4PR07MB10361.eurprd07.prod.outlook.com (2603:10a6:150:29d::18) with
+ bh=9ZxaCtcss/W7aqfuH31dHZKnp//v0/V/cdFmsJ1P9bo=;
+ b=iBLhU4IcUEhur19RH/pcGqCQw+1r4WNVOiNtdmQDqyYm4M/2OPprHjLll5rn89ZNuQHPH/ZF+035/w/qLubLxjy4M0csknS0Z105DyVPhE9bg14JiXor1VvXOV84MN1u09orDUoJ+I1kPqJgPK0kHfQQhRg1iHFZZDUW4WqgQBeiQF2cXZeNOvgVN81JUvFzyfn0nCeSSAGPxSY4ttfCGYiLvrSzvdu9s+0SOj5a5vwB89iy82GHRabkea57RnC+DKaxvDMcP7hqcuXf45fIQVKH/ht20V9ob5QsFDkWm9/nYBYCb/XjZiaFCWEoGtXRiVOh8nCwQlSdAtwxsD+B/w==
+Received: from AS9PR06CA0054.eurprd06.prod.outlook.com (2603:10a6:20b:463::14)
+ by BR2PR07MB997887.eurprd07.prod.outlook.com (2603:10a6:2c8:1d::13) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 12:57:06 +0000
-Received: from DU2PEPF00028D11.eurprd03.prod.outlook.com
- (2603:10a6:10:4f9:cafe::6f) by DUZP191CA0015.outlook.office365.com
- (2603:10a6:10:4f9::14) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 12:57:05 +0000
+Received: from CPH1EPF00000528.eurprd05.prod.outlook.com
+ (2603:10a6:20b:463:cafe::23) by AS9PR06CA0054.outlook.office365.com
+ (2603:10a6:20b:463::14) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 12:57:06 +0000
+ 30 Nov 2026 12:57:05 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 131.228.2.29) smtp.mailfrom=nokia-bell-labs.com; dkim=none (message not
  signed) header.d=none;dmarc=pass action=none header.from=nokia-bell-labs.com;
@@ -80,12 +80,12 @@ Received-SPF: Pass (protection.outlook.com: domain of nokia-bell-labs.com
  designates 131.228.2.29 as permitted sender) receiver=protection.outlook.com;
  client-ip=131.228.2.29; helo=fihe3nok0735.emea.nsn-net.net; pr=C
 Received: from fihe3nok0735.emea.nsn-net.net (131.228.2.29) by
- DU2PEPF00028D11.mail.protection.outlook.com (10.167.242.25) with Microsoft
+ CPH1EPF00000528.mail.protection.outlook.com (10.167.241.139) with Microsoft
  SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
- via Frontend Transport; Mon, 30 Nov 2026 12:57:05 +0000
+ via Frontend Transport; Mon, 30 Nov 2026 12:57:04 +0000
 Received: from sarah.nbl.nsn-rdnet.net (sarah.nbl.nsn-rdnet.net [10.0.73.150])
-	by fihe3nok0735.emea.nsn-net.net (Postfix) with ESMTP id 7284D21339;
-	Mon, 30 Nov 2026 14:57:04 +0200 (EET)
+	by fihe3nok0735.emea.nsn-net.net (Postfix) with ESMTP id 63A5F211C4;
+	Mon, 30 Nov 2026 14:57:03 +0200 (EET)
 From: chia-yu.chang@nokia-bell-labs.com
 To: emil@etsalapatis.com,
 	martin.lau@kernel.org,
@@ -115,9 +115,9 @@ To: emil@etsalapatis.com,
 	Jeff_Howe@comcast.com,
 	srichard@netapp.com
 Cc: Chia-Yu Chang <chia-yu.chang@nokia-bell-labs.com>
-Subject: [PATCH net-next v5 4/4] tcp: add MSS ceiling callback for congestion control
-Date: Mon, 30 Nov 2026 13:56:58 +0100
-Message-Id: <20261130125658.20292-5-chia-yu.chang@nokia-bell-labs.com>
+Subject: [PATCH net-next v5 3/4] tcp: add TCP_ECN_SEND_ECT_1 flag for congestion control
+Date: Mon, 30 Nov 2026 13:56:57 +0100
+Message-Id: <20261130125658.20292-4-chia-yu.chang@nokia-bell-labs.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130125658.20292-1-chia-yu.chang@nokia-bell-labs.com>
 References: <20261130125658.20292-1-chia-yu.chang@nokia-bell-labs.com>
@@ -133,175 +133,153 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DU2PEPF00028D11:EE_|GV4PR07MB10361:EE_
+X-MS-TrafficTypeDiagnostic: CPH1EPF00000528:EE_|BR2PR07MB997887:EE_
 Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 943ad651-d57b-4eea-b6cc-08df4ee16fc6
+X-MS-Office365-Filtering-Correlation-Id: 6da75cf1-a744-4270-8593-08df4ee16f22
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|376014|7416014|23010399003|82310400026|921020|10067099003|56012099006|5023799004|11063799006|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|261028144727099003|261102130727099003|261102123227099003|22082099003|18002099003|6133799003|13003099007|3023799007;
+	BCL:0;ARA:13230040|7416014|376014|82310400026|36860700016|1800799024|23010399003|5023799004|11063799006|6133799003|261009223027099003|22082099003|18002099003|3023799007|921020|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261102123227099003|261021121427099003|261021123027099003;
 X-Microsoft-Antispam-Message-Info:
-	RNJysYc/zre1GBRsaYw1mL2JDZV6AD9kaYOnmc0PuRhfCyo8iY2jknV8kD7V/Y6gz1jtK+60aREch8ic6tKotSUolz6qkn2k8rzwG0953Bm0EJKCWEky07arBDCQSmSJfpAIkerD4yUqK/mw+m8jRGynNVl1r0BMXRh9a6Wd/6Z8vmL881F/coC5v3TcvuYcQrKkCzZAYUAo3MeN8OTnDXP7+V8spCjW28nmh2l3VCM1uNi3w2JDH4cApdQLJAjpAZ3che7/iOsnD76MVSVhLocIpuvRzB1JgAcThXtCbChe1KS3QdB+4N1Qyv3/SqNhc3IkTuOwjnXbjoy5J+Y7OWZxkA9YGXREMk3ehBCbL0aNTRaXl4GTX3OLPPP2m7mwjrQiZ8tfWw5tVLnHMqpCQrmdoJAqTgbk+qdaCwpVXmAywfFr/nKuV5AKXN9jXQ+e6WZCqTqcgO/JwQUCTJj4uaKpvHK138E5+ePqijipOGInXCzXqXkIbWhfFi075Z9cCo5k+LLkT4kgy7rhXcd2JH/TIZsBLTviRiAIKXN+t4jt29GeSOeOdNinIhU8Z1Nx9G4NNkSmzDITHqQqr7lhqj477ycZX7vIOR0vIU4ELGhT6xLiGCgfjLs/lfDLsgiQEbEbUoDJ9iu5t6ruoGSAxmJndWwkrNR8edMkNd9o4RGiPK/ZKSmVBg5B4HBqinHVSY8rlUXDsW8/mNFBkC3TL0GDfxfxKZHPV/61QvXEAeGK9w+8N4Jg2TySmUcDH9e4
+	XsAcp72codpp7FM3wEQrIWI+RbtlKHqkTH9Xkz3jXROByQTT+RfNSf0EqqfxdFXNguSIUoYwYR4Go86oKuAsRlDdbqkeHE5PI7TUA3gYCvt4zQbdCCGOWror0vA+aES3cknCp14lG5K2z1oyC6FarW0eKr1icObuOW1G57x0tT8jTAzDJZBaiqn30Oxjhdyfea5S5R7GTdsIR2eAiJ9FfVasUvnbkq/xfftK0IKIUh46SYDvp3M0PEPAjNQVPO34dNdovD7F1se8k2BT79RvHhilg9MNzLw9iSEEAZ9QrEI68YPPL36MS4QQpCDSpj687a5axc+NTGIlOx1pPhwUWhK8Mdg2KvJxz9xK3Mgo+e4rCFqjuKmoKnDM6TClR+zzB+/MQwS7Mao7fCXLFqKpOlFOB4aS8Lfv5ty1J53tCcvitcUP9OulUHfcSGc1KZN+cV9yoMPyQUJzwslAusl7XfuWmITnrEYja0ryXGJPOOq6xAvGnq6quRplrk/5mP34UPrYvV6SrhfPTGYbMFbpNA4wqecY/IyfZf6d2VqUR6JqlMjJKrXRDe7TPQios6SGIXBTPx1WcAex64J+QTNXwzGdPC+H2LXt2Owqb/nRMZcDtQk4lXYqNuOmWeWTjNvkOQcvhV//FGQR2HV/9Lhx48FCjzWOPvXu3GakG7/i8Cw6yIDCdyH/CdgI8UY1UpC0xy/VH1MEvj7BmQazboObxYLUTvCzXaSdlcOwMt7/gTEIbAKj7eoSHSR2ZOTh5a1J
 X-Forefront-Antispam-Report:
-	CIP:131.228.2.29;CTRY:FI;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:fihe3nok0735.emea.nsn-net.net;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(7416014)(23010399003)(82310400026)(921020)(10067099003)(56012099006)(5023799004)(11063799006)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(261028144727099003)(261102130727099003)(261102123227099003)(22082099003)(18002099003)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+	CIP:131.228.2.29;CTRY:FI;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:fihe3nok0735.emea.nsn-net.net;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(5023799004)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(3023799007)(921020)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261102123227099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	8H4iWI1pTsliBdCC1zxZcEBn6kd2rycWdmlANIvM0f3jx/8qRRk7nt1viH2cY3mcZDriuI2G2nePSkHeAys0aR9JNNqTtGuMzJyOYUghNkPtax1mZ30hPkcjgCX8crZkcdzMXbskGFGVsksafmw4k7uLTitcdyH4MOr/B4z7+z2bqS6vzrwxPIEkrbi6IXNUEMHGjmBN8mQw8T4tadMbbBZVQaKbgtwpg224zWfHnxmXmFEkad0Sm2Er4kr1vJ1XdSn56PPwngC97wJiy4y2TPBqraF1Ho5afp49VczWfRY4TDZDaN59MuHFvzY/d1Wmls9AEyfb2MH9KW6jCQiIWZFrTV3c8JHwyl+KA55af7XTfpweRrTZSfvvIg4woTxp7qH1ZlnKava1uslR2Klq7PLbJMTlK9bp34STjx0XUzBtKJugsPBzLtxL1O9LItLM
+	EXLetC8D4fdu3cfliWP9epR218+zcQozekdEY7lYkqD7v3a0TFy+BSXa67puR+LcJfDjRq1oYvBDeMGF7ZgLlsbauJVwi34awp7VsE6u3Vrk8rPHFmopHTw+J5Tiy8WFGwEaPb5mmOYyXbJoAiEwqrqvxpYmsWEBKM0R0v1mSeQpXzeXJH+oWhNZlduJXW4Tl+kC2n1H/8GwaI37RZ+Nw1ytPtfsmUNhOjFzrq2wkRRo24R5KWQjkvarwZTRisOFd+uuNxSR95JuGdEPmK/v1Qt4MxnwDL+P55N7NAQNqTD+LdIQbpkmAuCahXK0jz82FRMQBuGkIlsG/i7LWWT9pyWkLJOTUxzKSn+rFu79s9pd+JNY+xqweHIqtZAWbVfirnbJj6WKtQIAqMmA1cSZY6bgbJUDl5OwpPxOkPeW3QRDvq2DUUSr2Fcwl4PXIu5s
 X-OriginatorOrg: nokia-bell-labs.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 12:57:05.8661
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 12:57:04.7800
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 943ad651-d57b-4eea-b6cc-08df4ee16fc6
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6da75cf1-a744-4270-8593-08df4ee16f22
 X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=5d471751-9675-428d-917b-70f44f9630b0;Ip=[131.228.2.29];Helo=[fihe3nok0735.emea.nsn-net.net]
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-DU2PEPF00028D11.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-CPH1EPF00000528.eurprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR07MB10361
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR2PR07MB997887
 
 From: Chia-Yu Chang <chia-yu.chang@nokia-bell-labs.com>
 
-Allow congestion control modules to provide an optional MSS ceiling
-through the new mss_ceiling() callback. The callback returns an upper
-bound for tp->mss_cache and therefore uses the same units and semantics
-as mss_cache.
+This patch introduces the new TCP_ECN_SEND_ECT_1 bit, which enables
+a congestion control module to control whether the connection
+transmits using ECT(1) (if the bit is set) or ECT(0) (otherwise),
+when congestion control is initialized after ECN negotiation.
 
-The TCP stack derives MSS from PMTU discovery and other existing
-constraints, while congestion control may further reduce the effective
-MSS when needed. The ceiling is applied during MSS calculation and
-remains subject to existing PMTU updates and other TCP MSS constraints.
-
-Add tcp_update_mss_ceiling() to allow congestion control modules to
-request immediate recomputation of mss_cache after changing their MSS
-ceiling. This will be used by upcoming congestion controls, e.g., TCP
-Prague, that perform fine-grained rate control at very low rates
-(e.g., sub-Mbps) to improve latency characteristics.
-
-The motivation for this facility and its performance impact on low-rate
-Prague traffic are in: https://dl.acm.org/doi/10.1145/3822163.3827934
+A congestion control module, such as the upcoming TCP Prague
+using L4S ECN, can set this new TCP_ECN_SEND_ECT_1 bit if it
+wants to send the ECT(1) code point in outgoing IP headers.
 
 Signed-off-by: Chia-Yu Chang <chia-yu.chang@nokia-bell-labs.com>
 
 ---
 v5:
-- Apply mss_ceiling() in tcp_sync_mss() instead of __tcp_mtu_to_mss()
-- Only invoke mss_ceiling() after congestion control initialization
-- Document mss_ceiling() callback semantics and update commit message
-- Add tcp_update_mss_ceiling() helper to recompute mss_cache after
-  congestion-control MSS ceiling updates
-- Clamp excessively small MSS ceilings to the effective minimum send MSS
-- Add BPF struct_ops support for mss_ceiling()
+- Document detailed comments for INET_ECN_xmit_established_ect()
+- Clear ECT(1) selection from prior CC in tcp_reinit_congestion_control()
 
 v3:
-- Replace mss_cache_set_by_cca with mss_ceiling() callback
-- Add tcp_update_mss() helper for immediate MSS recomputation
+- Update commit message
+- Update flag name and helper function name to eliminate confusion
 ---
- include/net/tcp.h     |  7 +++++++
- net/ipv4/bpf_tcp_ca.c |  7 +++++++
- net/ipv4/tcp_output.c | 27 +++++++++++++++++++++++++++
- 3 files changed, 41 insertions(+)
+ include/net/tcp.h     |  1 +
+ include/net/tcp_ecn.h | 22 ++++++++++++++++++++++
+ net/ipv4/tcp_cong.c   | 12 +++++++++++-
+ net/ipv4/tcp_output.c |  2 +-
+ 4 files changed, 35 insertions(+), 2 deletions(-)
 
 diff --git a/include/net/tcp.h b/include/net/tcp.h
-index 1cc3f60da8d6..01402ccad477 100644
+index 12129ae8b06b..1cc3f60da8d6 100644
 --- a/include/net/tcp.h
 +++ b/include/net/tcp.h
-@@ -865,6 +865,7 @@ static inline void tcp_clear_xmit_timers(struct sock *sk)
+@@ -435,6 +435,7 @@ static inline void tcp_dec_quickack_mode(struct sock *sk)
+ #define	TCP_ECN_DEMAND_CWR	BIT(2)
+ #define	TCP_ECN_SEEN		BIT(3)
+ #define	TCP_ECN_MODE_ACCECN	BIT(4)
++#define	TCP_ECN_SEND_ECT_1	BIT(5)
  
- unsigned int tcp_sync_mss(struct sock *sk, u32 pmtu);
- unsigned int tcp_current_mss(struct sock *sk);
-+unsigned int tcp_update_mss_ceiling(struct sock *sk);
- u32 tcp_clamp_probe0_to_user_timeout(const struct sock *sk, u32 when);
- 
- u32 tcp_tso_autosize(const struct sock *sk, unsigned int mss_now,
-@@ -1439,6 +1440,12 @@ struct tcp_congestion_ops {
- 	/* returns the multiplier used in tcp_sndbuf_expand (optional) */
- 	u32 (*sndbuf_expand)(struct sock *sk);
- 
-+	/*
-+	 * Return the maximum value allowed for tp->mss_cache (optional)
-+	 * The returned value uses the same units and semantics as mss_cache.
-+	 */
-+	u32 (*mss_ceiling)(struct sock *sk);
-+
- /* control/slow paths put last */
- 	/* get info for inet_diag (optional) */
- 	size_t (*get_info)(struct sock *sk, u32 ext, int *attr,
-diff --git a/net/ipv4/bpf_tcp_ca.c b/net/ipv4/bpf_tcp_ca.c
-index 2a71dc81562f..b03cc9e9c064 100644
---- a/net/ipv4/bpf_tcp_ca.c
-+++ b/net/ipv4/bpf_tcp_ca.c
-@@ -195,6 +195,7 @@ BTF_ID_FLAGS(func, tcp_reno_undo_cwnd)
- BTF_ID_FLAGS(func, tcp_slow_start)
- BTF_ID_FLAGS(func, tcp_cong_avoid_ai)
- BTF_ID_FLAGS(func, tcp_tso_autosize)
-+BTF_ID_FLAGS(func, tcp_update_mss_ceiling)
- BTF_KFUNCS_END(bpf_tcp_ca_check_kfunc_ids)
- 
- static const struct btf_kfunc_id_set bpf_tcp_ca_kfunc_set = {
-@@ -290,6 +291,11 @@ static u32 bpf_tcp_ca_tso_segs(struct sock *sk, u32 mss_now)
- 	return 0;
+ #define	TCP_ECN_DISABLED	0
+ #define	TCP_ECN_MODE_PENDING	(TCP_ECN_MODE_RFC3168 | TCP_ECN_MODE_ACCECN)
+diff --git a/include/net/tcp_ecn.h b/include/net/tcp_ecn.h
+index 3bb0b2f692f4..a8a64be25c1e 100644
+--- a/include/net/tcp_ecn.h
++++ b/include/net/tcp_ecn.h
+@@ -55,6 +55,28 @@ static inline void INET_ECN_xmit_negotiation_ect(struct sock *sk)
+ 	__INET_ECN_xmit(sk, tcp_ca_ect_1_negotiation(sk));
  }
  
-+static u32 bpf_tcp_ca_mss_ceiling(struct sock *sk)
++/**
++ * INET_ECN_xmit_established_ect - set the ECT codepoint after CA init
++ * @sk: TCP socket
++ *
++ * Unlike INET_ECN_xmit_negotiation_ect(), which selects the codepoint
++ * used during ECN negotiation (SYN/SYN-ACK), this helper selects the
++ * ECN codepoint used by the established flow.
++ *
++ * The codepoint is chosen according to TCP_ECN_SEND_ECT_1:
++ * ECT(1) when the bit is set, ECT(0) otherwise.
++ *
++ * This helper does not determine whether ECN should be enabled.
++ * Callers invoke it only after congestion control initialization,
++ * with the congestion control module selecting the codepoint to use.
++ *
++ * This changes the socket TOS/tclass rather than a single packet.
++ */
++static inline void INET_ECN_xmit_established_ect(struct sock *sk)
 +{
-+	return 0;
++	__INET_ECN_xmit(sk, tcp_sk(sk)->ecn_flags & TCP_ECN_SEND_ECT_1);
 +}
 +
- static void bpf_tcp_ca_cong_control(struct sock *sk, u32 ack, int flag,
- 				    const struct rate_sample *rs)
+ static inline void tcp_ecn_queue_cwr(struct tcp_sock *tp)
  {
-@@ -322,6 +328,7 @@ static struct tcp_congestion_ops __bpf_ops_tcp_congestion_ops = {
- 	.in_ack_event = bpf_tcp_ca_in_ack_event,
- 	.pkts_acked = bpf_tcp_ca_pkts_acked,
- 	.tso_segs = bpf_tcp_ca_tso_segs,
-+	.mss_ceiling = bpf_tcp_ca_mss_ceiling,
- 	.cong_control = bpf_tcp_ca_cong_control,
- 	.undo_cwnd = bpf_tcp_ca_undo_cwnd,
- 	.sndbuf_expand = bpf_tcp_ca_sndbuf_expand,
+ 	/* Do not set CWR if in AccECN mode! */
+diff --git a/net/ipv4/tcp_cong.c b/net/ipv4/tcp_cong.c
+index 3331679c81d7..34617106f5e5 100644
+--- a/net/ipv4/tcp_cong.c
++++ b/net/ipv4/tcp_cong.c
+@@ -240,7 +240,14 @@ void tcp_init_congestion_control(struct sock *sk)
+ 	tcp_sk(sk)->prior_ssthresh = 0;
+ 	if (icsk->icsk_ca_ops->init)
+ 		icsk->icsk_ca_ops->init(sk);
+-	if (tcp_ca_needs_ecn(sk))
++	/*
++	 * Select the initial ECN codepoint based on the congestion
++	 * control module flag, while each module is responsible for
++	 * handling fallback cases when negotiation did not succeed.
++	 */
++	if (tcp_ca_needs_accecn(sk))
++		INET_ECN_xmit_established_ect(sk);
++	else if (tcp_ca_needs_ecn(sk))
+ 		INET_ECN_xmit(sk);
+ 	else
+ 		INET_ECN_dontxmit(sk);
+@@ -251,12 +258,15 @@ static void tcp_reinit_congestion_control(struct sock *sk,
+ 					  const struct tcp_congestion_ops *ca)
+ {
+ 	struct inet_connection_sock *icsk = inet_csk(sk);
++	struct tcp_sock *tp = tcp_sk(sk);
+ 
+ 	tcp_cleanup_congestion_control(sk);
+ 	WRITE_ONCE(icsk->icsk_ca_ops, ca);
+ 	icsk->icsk_ca_setsockopt = 1;
+ 	memset(icsk->icsk_ca_priv, 0, sizeof(icsk->icsk_ca_priv));
+ 
++	/* Reset ECT(1) selection before initializing a new CC */
++	tp->ecn_flags &= ~TCP_ECN_SEND_ECT_1;
+ 	if (ca->flags & TCP_CONG_NEEDS_ECN)
+ 		INET_ECN_xmit_negotiation_ect(sk);
+ 	else
 diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index 7b694479095e..96ed9ba7abe6 100644
+index 08d0d4a639fe..7b694479095e 100644
 --- a/net/ipv4/tcp_output.c
 +++ b/net/ipv4/tcp_output.c
-@@ -2147,6 +2147,21 @@ unsigned int tcp_sync_mss(struct sock *sk, u32 pmtu)
- 	mss_now = tcp_mtu_to_mss(sk, pmtu);
- 	mss_now = tcp_bound_to_half_wnd(tp, mss_now);
- 
-+	/*
-+	 * Apply an optional MSS ceiling requested by the congestion control
-+	 * module. Values below the effective minimum send MSS are clamped.
-+	 */
-+	if (icsk->icsk_ca_initialized && icsk->icsk_ca_ops->mss_ceiling) {
-+		u32 mss_ceiling = icsk->icsk_ca_ops->mss_ceiling(sk);
-+
-+		if (mss_ceiling && mss_ceiling < mss_now) {
-+			u32 min_snd_mss = READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_min_snd_mss) -
-+					  (tcp_sk(sk)->tcp_header_len - sizeof(struct tcphdr));
-+
-+			mss_now = max(mss_ceiling, min_snd_mss);
-+		}
-+	}
-+
- 	/* And store cached results */
- 	icsk->icsk_pmtu_cookie = pmtu;
- 	if (icsk->icsk_mtup.enabled)
-@@ -2190,6 +2205,18 @@ unsigned int tcp_current_mss(struct sock *sk)
- 	return mss_now;
- }
- 
-+__bpf_kfunc unsigned int tcp_update_mss_ceiling(struct sock *sk)
-+{
-+	struct inet_connection_sock *icsk = inet_csk(sk);
-+
-+	if (icsk->icsk_ca_initialized &&
-+	    icsk->icsk_ca_ops->mss_ceiling &&
-+	    icsk->icsk_pmtu_cookie)
-+		return tcp_sync_mss(sk, icsk->icsk_pmtu_cookie);
-+	return tcp_sk(sk)->mss_cache;
-+}
-+EXPORT_SYMBOL_GPL(tcp_update_mss_ceiling);
-+
- /* RFC2861, slow part. Adjust cwnd, after it was not full during one rto.
-  * As additional protections, we do not touch cwnd in retransmission phases,
-  * and if application hit its sndbuf limit recently.
+@@ -350,7 +350,7 @@ static void tcp_ecn_send(struct sock *sk, struct sk_buff *skb,
+ 	if (tcp_ecn_mode_accecn(tp)) {
+ 		if (!tcp_accecn_ace_fail_recv(tp) &&
+ 		    !tcp_accecn_ace_fail_send(tp))
+-			INET_ECN_xmit(sk);
++			INET_ECN_xmit_established_ect(sk);
+ 		else
+ 			INET_ECN_dontxmit(sk);
+ 		tcp_accecn_set_ace(tp, skb, th);
 -- 
 2.34.1
 
