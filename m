@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796095589;
-	b=Lu+A1Y/ZcFZn6COCpjm9TuIOoEXroaqMARqPWs813XiekkAbLfGZ54WAtw6TfcKl72o1
-	 jmLga4G45znLeozqIdSJQQnrq/8v7PCHOFROE3/2S4OPXbHOTABHozc2LYHY3aOond3EU
-	 iBJ/AWZkIZE1ARprpTWN9ZLlshDwwe9xlJO7orMinuBPnRH5yK8Qipew1RRx8z3kj6VBs
-	 q3D/QJdrkx2gzCAvqOZULuHFuevV14LFQOF7wnsNQS/4EmnpoSVXZe47W92SfdaGCELq0
-	 nkLz618CzIraK7Y/Zn3D2XgNEZQQ/Cda1/jkZfO0qDACto2Qy3JyIQd4PSVai0fiSew==
+	t=1796096184;
+	b=Os5fJ3gaOyVeQDtYCZEGjhpbMt2gRKLOqvdZVmqvLnArmuFZyN2J/h/LGnR1HxxaSW/l
+	 w4lFkAUsuyxoewF8VWh4kzIqC5ECGyPOCFhHtOFi+6BVGLtaYwFntP7JtlR3jJ9sdeuRD
+	 uG3/ozp4GlrGeF+YFHt44EsTKM9pw1vDaOXc7hiRzPwI9o6l2kcnOMhOe6wqSEvSQ2Or9
+	 KPhSz8DkAwUYwM/gUF7eyra1fE8YygoJ1Eos/hNvMlHtKgC39/1c4AZnXdO4mzWEwn3JX
+	 7CcTON1JstmKFJasJOuUuliTUPiFUD/KCWOCMGjoIulHsarYuIe9gYu6BiKC0KA7Icg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796095589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796096184;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=E0scMMTFf3cEAJCLXJ2LDAtU+DW460lJlZpIsPvZfDs=;
-	b=A+9Gt9Rl5zlC0OZL5C/J0L2f53vExkcHTF/Erlx/frzRkzEgTyET0v4Jkw8mYZSczn4G
-	 gGgnJRrpRSxCSoieXlJ7X+F9tl0HxJgJq/gdvd+RDqEUfQnXDoKDKLRkAuX7MI+gj1FDU
-	 4XR3Ios8jur8bEeyJrELuisA4RFOAG44+aRNpQkt8Tj3mVy+n0H3Uoflb2ixg0pZHu42k
-	 yyIUeE5f4DCJ+8a5RoxRNJ3/am81ypKaHsXzA5oofnhFdYnx2Qoou/4HYfz1DGICeBe4I
-	 mobg/D+NrgJgSvtnscpRqniSUWkgbae4G3AZzycbONKoIi9sf8bZqA2T6C0cvT0AHYw==
+	bh=dw2/gT4ak5f0grXDZ+Ig9gpBvMsLSJZaUnOosThdD6A=;
+	b=h5kFqfOC78Pj/SfeCSYklnsQMQsjOxtgPBsjoQ1bTSuWXwvaZV1WyKIegFvKCBeAuTkU
+	 LrDEQGJIVPqE1P5p25NLmjHmwFlnup1cURqqTlY5Pt1JPEwC4tbATX7jUVWUfVnoFA6u2
+	 hITTDZ8JFCwklAXECFWXnP+HnEuRDtmZEkwCFxw5E/moGCemywDrHgQjBb7EuXp1J17B2
+	 afTq6Tf2rFmVV2QoPnpQDtkDJ/LcaV6K5D/zCjRmv9cZ2dmY5aX8MV8O0gZC/n4S8psMe
+	 5rVV8znMDGXP4JW6ZXdz4MF/JForgDIwQagRzRdLErs3rix1ZTFJWrr3wMxHlry1hpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcfHjjyy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQChpq53;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A25606A33B;
-	Tue,  1 Dec 2026 03:26:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48803606A320;
+	Tue,  1 Dec 2026 03:36:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcfHjjyy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51B861F000C1;
-	Tue,  1 Dec 2026 03:26:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQChpq53
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0C3B1F000C1;
+	Tue,  1 Dec 2026 03:36:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796095588;
-	bh=E0scMMTFf3cEAJCLXJ2LDAtU+DW460lJlZpIsPvZfDs=;
+	s=k20260515; t=1796096183;
+	bh=dw2/gT4ak5f0grXDZ+Ig9gpBvMsLSJZaUnOosThdD6A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fcfHjjyyHIAIoCzdROcnsbNssv7+zLnmaZt+94KXfW608HRc9ozSlh8mS3ffnTl2C
-	 3AvHdPk1kVUyUoPSwOaBi+K/Dd3g1CELTEsIZrYQt0WzL0D7boLI45lZyRpzNikOdn
-	 /SfGWuIRwiN93z+Hb/PSs6AV8iS2vyA3/ENRBVbXMPuFtXbuVoWhftjodAyxHbKqX1
-	 gGpcvzoPStCiQc3gviPa0WU2nxFZ87a4sWMz0ya7Hej+7y+6zDIAKi9afVuoAt0S70
-	 3EYi+F2JZ4zMD0V276Y0/Jm8djqFEnUWubvi3W+E8IVjx9VnLJUVz81Aq6qqTh/sxi
-	 +gGZIb25zXuYw==
-Message-ID: <sashiko-outbox-242433@kernel.org>
+	b=nQChpq53/lswvGdF9ReKJhnpVvDjL/yphOgB0ohTSDo0ZqhWeAK29BA7qlQx5sqzw
+	 rg5sHho2pqbmgQ0cqcgL9nGBTVgLy5rwGVmP+Sjp8YtoaMuMGy0K77Y4xMnjF9jyGA
+	 Eea4xY4kwrzFiGpz5WPfRAlj9KE3k9PUj2A89/k+2Hwuf+kaiu7X9vlOG4dTinnZtN
+	 /eC9Um+2OT7wQ2YoWcW9uciDJKoHNLt6ZGmMzd5x59qQnPp9Nzi0g5kGugV2WtZfZr
+	 uRBWOaLegSomWWCaa7zTAK26FsLyp62qwwIJ2mjuQ1pX0a5zjktQYxMH3m5PN8TTRu
+	 qU1MTsnZn1OKg==
+Message-ID: <sashiko-outbox-242449@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v9 22/29] ipc/mqueue: Implement ->set_nsexec()
- fs_context operation
+Subject: Re: [RFC PATCH v9 06/29] mount: Support MOVE_MOUNT_T_MNTNS in
+ move_mount()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -77,12 +77,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261201031002.593830-23-jarkko@kernel.org>
+In-Reply-To: <20261201031002.593830-7-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
- <20261201031002.593830-23-jarkko@kernel.org>
+ <20261201031002.593830-7-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 03:26:24 +0000
+Date: Tue, 01 Dec 2026 03:36:20 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -94,63 +94,107 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Critical] ipc/mqueue: unlocked s_fs_info access in
-  mqueue_init_fs_context()
+- [High] fs: wrong cross-userns mount locking in attach_recursive_mnt()
+  propagation
 --
 
-commit 067998e02a49b9e15984753bd84467279b66c72f
+commit 01b19cb52ebce04625295530b64ccf410f04c2f8
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-ipc/mqueue: Implement ->set_nsexec() fs_context operation
+mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
 
-This commit implements the ->set_nsexec() fs_context operation for mqueue
-so that FSCONFIG_SET_NSEXEC binds the mount context to the target nsexec's
-IPC and user namespaces, and marks mqueue with FS_NSEXEC_MOUNT.
+This commit adds the MOVE_MOUNT_T_MNTNS flag to move_mount() to attach
+detached anonymous mount trees into a target mount namespace specified by
+an nsfs file descriptor.
 
-> diff --git a/ipc/mqueue.c b/ipc/mqueue.c
-> index 322c3dd98c447..026462d9b40f9 100644
-> --- a/ipc/mqueue.c
-> +++ b/ipc/mqueue.c
+> diff --git a/fs/namespace.c b/fs/namespace.c
+> index 1bb9f90a65239..8eea00d1dbdbf 100644
+> --- a/fs/namespace.c
+> +++ b/fs/namespace.c
+
 [ ... ]
-> @@ -453,9 +468,13 @@ static int mqueue_init_fs_context(struct fs_context =
-*fc)
->  	if (!ctx)
->  		return -ENOMEM;
+
+> @@ -2632,13 +2647,15 @@ enum mnt_tree_flags_t {
+>   *         Otherwise a negative error code is returned.
+>   */
+>  static int attach_recursive_mnt(struct mount *source_mnt,
+> -				const struct pinned_mountpoint *dest)
+> +				const struct pinned_mountpoint *dest,
+> +				struct user_namespace *src_user_ns)
+>  {
+>  	struct mount *dest_mnt =3D dest->parent;
+>  	struct mountpoint *dest_mp =3D dest->mp;
+>  	HLIST_HEAD(tree_list);
+>  	struct mnt_namespace *ns =3D dest_mnt->mnt_ns;
+>  	struct user_namespace *user_ns =3D ns->user_ns;
+> +	bool cross_src =3D src_user_ns && !in_userns(ns->user_ns, src_user_ns);
+>  	struct pinned_mountpoint root =3D {};
+>  	struct mountpoint *shorter =3D NULL;
+>  	struct mount *child, *p;
+> @@ -2688,7 +2705,8 @@ static int attach_recursive_mnt(struct mount *sourc=
+e_mnt,
+>  		err =3D invent_group_ids(source_mnt, true);
+>  		if (err)
+>  			goto out;
+> -		err =3D propagate_mnt(dest_mnt, dest_mp, source_mnt, &tree_list);
+> +		err =3D propagate_mnt(dest_mnt, dest_mp, source_mnt, &tree_list,
+> +				    cross_src);
+>  	}
+>  	lock_mount_hash();
+>  	if (err)
+> @@ -2725,11 +2743,22 @@ static int attach_recursive_mnt(struct mount *sou=
+rce_mnt,
+>  	hlist_add_head(&source_mnt->mnt_hash, &tree_list);
 > =20
-> -	ctx->ipc_ns =3D get_ipc_ns(current->nsproxy->ipc_ns);
-> -	put_user_ns(fc->user_ns);
-> -	fc->user_ns =3D get_user_ns(ctx->ipc_ns->user_ns);
-> +	if (fc->purpose =3D=3D FS_CONTEXT_FOR_RECONFIGURE) {
-> +		ctx->ipc_ns =3D get_ipc_ns(fc->root->d_sb->s_fs_info);
+>  	hlist_for_each_entry_safe(child, n, &tree_list, mnt_hash) {
+> +		struct user_namespace *child_user_ns =3D
+> +			child->mnt_parent->mnt_ns->user_ns;
+> +		bool cross_child_src =3D cross_src &&
+> +				       !in_userns(child_user_ns, src_user_ns);
+>  		struct mount *q;
+> +
+>  		hlist_del_init(&child->mnt_hash);
+> -		/* Notice when we are propagating across user namespaces */
+> -		if (child->mnt_parent->mnt_ns->user_ns !=3D user_ns)
+> +		/*
+> +		 * Notice when we are propagating or attaching a foreign
+> +		 * source tree across user namespaces.
+> +		 */
+> +		if (child_user_ns !=3D user_ns || cross_child_src) {
+>  			lock_mnt_tree(child);
+> +			if (cross_child_src && list_empty(&child->mnt_expire))
+> +				child->mnt.mnt_flags |=3D MNT_LOCKED;
+> +		}
+>  		q =3D __lookup_mnt(&child->mnt_parent->mnt,
+>  				 child->mnt_mountpoint);
+>  		commit_tree(child);
 
-[Severity: Critical]
-Can this race with put_ipc_ns() and cause a use-after-free on struct
-ipc_namespace?
+[Severity: High]
+Does gating cross_child_src and propagate_mnt()'s lock_source on cross_src
+mishandle shared mount propagation across different user namespaces?
 
-An mqueue superblock does not hold a reference to the ipc_namespace in
-sb->s_fs_info; instead, put_ipc_ns() drops the last reference and clears
-sb->s_fs_info under mq_lock (which is why get_ns_from_inode() takes
-mq_lock around get_ipc_ns(inode->i_sb->s_fs_info)).  Without mq_lock, a
-reconfiguration context created via fspick() can read s_fs_info as the
-last reference is dropped:
+cross_src only compares src_user_ns against the primary destination
+ns->user_ns.  When in_userns(ns->user_ns, src_user_ns) is true (so
+cross_src is false), but dest_mnt propagates to a slave or peer mount in a
+less-privileged user namespace where !in_userns(child_user_ns, src_user_ns)
+holds, propagate_mnt() runs without CL_LOCK_SOURCE and copy_tree()
+silently drops unlocked unbindable or nsfs submounts instead of returning
+-EPERM, exposing the underlying covered directories.  In the tree_list
+loop, cross_child_src also stays false, leaving child without MNT_LOCKED
+even when child_user_ns =3D=3D user_ns does not hold or when lock_mnt_tree()
+only locks submounts below child.
 
-CPU0                                  CPU1
-mqueue_init_fs_context()              put_ipc_ns(ns)
-  ns =3D fc->root->d_sb->s_fs_info
-                                        ns_ref_put_and_lock(ns, &mq_lock)
-                                        mq_clear_sbinfo(ns)
-                                        spin_unlock(&mq_lock)
-                                        schedule_work(&free_ipc_work)
-  get_ipc_ns(ns)  <-- refcount inc on 0
-                                      free_ipc()
-                                        free_ipc_ns(ns)  <-- frees ns
-mqueue_fs_context_free()
-  put_ipc_ns(ctx->ipc_ns)  <-- use-after-free
+Conversely, when cross_src is true, propagate_mnt() passes CL_LOCK_SOURCE
+to copy_tree() for every secondary mount n regardless of
+n->mnt_ns->user_ns (and chains copy =3D this with MNT_LOCKED already set on
+submounts), rejecting unbindable/nsfs submounts with -EPERM and locking
+submounts even in peer namespaces that are privileged over src_user_ns.
 
-Acquiring ctx->ipc_ns under spin_lock(&mq_lock) (or leaving ctx->ipc_ns as
-NULL for FS_CONTEXT_FOR_RECONFIGURE, since mqueue does not use it during
-reconfiguration) would avoid this race.
+Checking !in_userns(n->mnt_ns->user_ns, src_user_ns) per secondary target
+in propagate_mnt() (without mutating the source tree used for subsequent
+peers) and dropping cross_src from the cross_child_src condition would
+evaluate each target namespace against src_user_ns directly.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201031002.5938=
-30-1-jarkko@kernel.org?part=3D22
+30-1-jarkko@kernel.org?part=3D6
