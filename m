@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100093;
-	b=SSyU6ZjM5/HWUkpqRN0OVMunUugjx+Gp8zIHIXmjULvt1J7UKfp/kwgMhKaR2mqrXyKj
-	 XiO3zNq2wEFSISDlM6JCsmzF8Dhscz3A1NPTD6OMk4ap/mi5B2AcHKHRLBstpZTfZSmiC
-	 TEycHE0Z2MhRX168ptk7NfEvLAn8uBXyjv9qgJhZgBHbvyRmjmJHjaA3sIqZubOfX2myK
-	 gX8qKLXuTS2ElETfId1dzSfI4Akm8adRUHzq99YReFGWTRKaqtgX8lbrlX5idst9n50E5
-	 F/kAUcgn1yOqOL9QVvp8oPxPbbbE6VMP2R+FQspwMAkJgD2k38JkXKfWDkKoFVAVxHg==
+	t=1796100096;
+	b=L2Xo1sS4c67m54xKMvkHCvgtE9uAwlY3UCkZCzEAs42D6DGMN2tkPLn/jROmvFaHBmCP
+	 AwUeWEIRDl/D//mYseUXVPWiJBg/0us13l/xkcnClbSeqw1OoH7OkdIOqsqNDkuEkO9Sf
+	 tlIL/Oi7ztiz8PxeL5XyLOMxlQ6forHml8UWSa5q2RyvaBfduR8Hdv/980ywLrZa/8KJE
+	 VEqKyDJHIE4fk9i86g0H4DMpIC07GkqOzF0CzpvMz29Mx2tN4+R19IaGnOG8Nb8aWdQpR
+	 /IHJHreyRL0GLQ45ySq+w9ofXkaeQAm+i4AAoSBD5c1kU4lq80JdUl7pEE/yqkXrb8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100096;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=Qf6msurXA4VpXYJmr3yyLdakcx+MyOSGtaoEZRqP5FY=;
-	b=C2puFGxgACGP8JL6CLuzY5mbr2TDqbDMA1ylwEVYNGjFxdA5s3dSCsyGExF/ZMAGahlQ
-	 OgRiMe2MkPM2XipzMiqvx7MNL6w7vytlira2UehKzEm1IFdHKnRJdXXQxGkv1OtdQvGxg
-	 QTET+oj2yyQ7CQx8i4mes3ZQoK+utXfd51lSlOtwHWfPFGnZtErzM4YfTJ8KBOvouIcl9
-	 qoaCSmMmw/k9Sx2Ba3O6H9Cnk3c/nRRehOGcemnJsNztZTWWyu+VIa24E1FknR7F5dFCV
-	 8pCOWTJtrxQ1XOyguBiNMf3Xt6xWl+qqRzIvXA49JQmnXC36n7KxbyKCYGRHIxSw48Q==
+	bh=q4zh8LsrftEM1PGs9y0LRvhsPkNYpLHzrSE4FojMB1Q=;
+	b=XjD57qVEnRSGTsk5dMX5J3VyJqh14WpmYB9edQpTExKSLi/rlt8MWUHNCNJ9nprU5zhm
+	 ztyxbkWx9iO/0wVaUZvOgnOeCmzyR6KhMFLGMw0YT03Zc/324wOi82RM02q4fe7sAkfSl
+	 n95pRewrCYs8AO04tP9I8SKI9MZdTPT7JZj8OucQoiQltQ8B3/OEoR2M4x/J2MFW7oIoG
+	 tjs+TL0AMBsHzN7Uua+o5FKvn2Jif4h/6vtVUSC7r2UUGYgR1e0lSJTagsudV4dbcCO73
+	 GI1/5MQtQn0jFxvekvqVX93GIiLwN6SIBr1gyKRCduVXC8MVUiRkUgohnT6Y22uRZFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y8bY9SCM;
-	arc=none smtp.remote-ip=74.125.231.138
-Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0jhbL1xb;
+	arc=none smtp.remote-ip=74.125.231.130
+Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E2C606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:41:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90E2C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C552606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:41:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C552606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y8bY9SCM
-Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-862ac6a951dso4925084a34.1
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:41:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0jhbL1xb
+Received: by mail-oo2-f2.google.com with SMTP id 006d021491bc7-71ad760fdddso3837754eaf.1
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:41:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796100091; x=1796704891; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796100094; x=1796704894; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Qf6msurXA4VpXYJmr3yyLdakcx+MyOSGtaoEZRqP5FY=;
-        b=Y8bY9SCMoPrfFp40M3jquv8oEIAvWBjPQgYFDaCxEFrpcNOtP9EOrHejO9Gh4wI9HT
-         ofizYq0Nu1KFiBV9HEjylILY9gP+/vkGsn2O/jmmoUzoU/vjBqaaSRjti7sG4Aww/h8K
-         VfCt5YONX2k0NQLHfyxrc99Qmu0QgH9Mhy42HcmngKSbb5CWgXq3H4BA60eeoozJKC9D
-         OltX50+vWsVlSxCiQhJVQd6jGgo/5MjNs7Qxuc/8X8mD+nQvbBNetI1q3uhmmp/K2E3k
-         t1qODZfIvFEXz6EoPYgF07SntasCVvFRNGKsd0E9uywjG+YBF/zhkXsXPlOwiz3wRYHh
-         TFNQ==
+        bh=q4zh8LsrftEM1PGs9y0LRvhsPkNYpLHzrSE4FojMB1Q=;
+        b=0jhbL1xbtZjsnxo0pNi8OAMnuW5wpencc9Wf/xWEdJCLIYYD4m3T0XEv3KoGYdreuz
+         wH7XHA7NGrPv2sZinDGQfJKskTva3sa61UXV+PXd4YHEKS6xEb4NrdZ5Kwqp4IF0Zq2T
+         7bhtI6njq2aKIVt1WhdsXgh9FJdGOm/KVUuVws+WlafFIp6jbFPUfrEPnPTmviFi8j11
+         6g7iTxuSINv11kmEKXdV8TbeK1DigvhrbGV8iceXjemjfOjapBe/8785IhRtox4OQ2+G
+         M6FyDEmE4JKNlvAuuV9bik8HNEqeZCFz5qyRyCZUlq05OnsM5tIUQQ7ueG8MErWv2IlW
+         K7ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796100091; x=1796704891;
+        d=1e100.net; s=20260707; t=1796100094; x=1796704894;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Qf6msurXA4VpXYJmr3yyLdakcx+MyOSGtaoEZRqP5FY=;
-        b=SW+bIEr8rVh0E11VQvGcts49yQSs/j1XvRObcL+91NE/hH7HEo4epcwR6/YFrGYnip
-         471b1rV9jQ1eYTFC1L+Ho2CgUsIoSgCimgl/DbxMvQxvMLNApmuACWNEbWhzwKsC5VQm
-         Vx+M60NrdXV7S35VyPKwmv2VEUlR0OmT8IgFjSQtfQ9nM7LcfBASMu+aNV0DRMa180fC
-         rxi8VPQYUrHbF1/fTDdElN7MWFD5McBGzRXbszFTk7KnMr2C419DhrRsRUDT5Wm+4voF
-         6hiYbC7NPw5nd7DS3aEXEsrEd8oERsqFKCgayt+q6UdC0xQT7ckyt2cGTwpmnbqZsg0D
-         mR/w==
-X-Gm-Message-State: APuU4Z9tM8ZUgMQqj9UZHY/+6gMDoSi4FvV7h8OG1/8Qu6Ivo5/+VH2t
-	OSbm0u0z+z1wGNHyq1qKSTCDjBnRipZnk6mME4Oq1Y6SBfUmIPdig7mmFv7CrbqaUzc=
-X-Gm-Gg: AZFdTZebudDEdAqAVqZlfsfVcCxPjB99EkrC9oDKhfL6Ar9A2nDYdHV+KTW6Lrewqi8
-	JmMC9zXY+DrwcshpfGVPpE1l/2sAtYyVRdqMuDH0WGwgSwYH8K3dU5F8InVyaEtGc2QLvfUSkxX
-	UQ32/heW71V9HulfBe0VTRCVDZflz8RePm0hLhSJacsEDbClSElVyxNTqACnA3iI2svfP/QKaSY
-	wZxQwYXuGOGFxK/1bWPVgHadkUeUBTyqi9SqoJ/Ln5Xluj+VoYYtTBCcBXdavnxvRU3chR4FrAY
-	xFKRC4otnmGUelL5HJpNZKfLSo4kxAB0iDkmt1jUsYOdZ3rbkS+Re064JFHQtbPEG2IRO7F4r/m
-	lE1xJIaaKsazUfj3TWbvHCidyZ6sLfYx3i5yGjBcCnsS3FYZVzDFJq7djzHuB808j167B0o+lgv
-	FdyBEjmHH2pd/mBHfDcBRZ+bg6eey73BndVceZDQpiSlI4qY9xFrEuG91TXNtdriVOnHmsBgwus
-	xVhBZFTwOWZ/nNiCYmAZjR97vltCv7+DZLA5RvbV6pqeAWqg8ZaNO9w0tzkDW+f95Zcgzw4rmU5
-	ym1WOlKUs2Ejdg70WYZrgABzirXCDWdowUeNrUkuqPKrQtgLvheptjVmJf7mVIwVFBsRyCJmbUp
-	U7hiHO1v2OFrd+KyydWdFVhfcVYxWvTbg
-X-Received: by 2002:a05:6820:83c7:20b0:71a:fb85:d05e with SMTP id 006d021491bc7-71b392aab2dmr20721459eaf.10.1796100091089;
-        Mon, 30 Nov 2026 20:41:31 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff::])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5b07d57csm30295539fac.1.2026.11.30.20.41.28
+        bh=q4zh8LsrftEM1PGs9y0LRvhsPkNYpLHzrSE4FojMB1Q=;
+        b=vB6tOtifwp7wW7HmjstSv3gFrYdgmbY0PtJhN48W0moYiLtiBMyaFMvzC3uX6qtnu8
+         nH9UIo0aF6r6yBhsg4ZZTGRQGSZkAJ96vcxZSegxgQ0AKL06CS8lwgqQoE13AHQR3GRN
+         uucdWeq1CHqTNT6sFgr90XS4lJzF2mi6gD8Rpe+fhf1iLJiovaSVegLak6x2WLu9e9Se
+         nstOplu3XPPt+HDvL+LWZ9UJAjpXQjTe+btLNp0uCrFVONWPDyD5k5sVbKh8WsqBfLvv
+         TdMQDb0wuchTojx/e0PXAG45UyCOTmgHsbEOFG5ThkpMiCfdggiZb0nUZn78gp48rXkn
+         24Kg==
+X-Gm-Message-State: APuU4Z8FP2rL0hQzE8E+IrE+ENvss+VNCyuZyaNXQM0xVFRbNkhyJyrF
+	/iZixWsIYgVvMW9BhBC1bxJnu/vMOs9pT4gbXj3etYeOxUi/MUg56mcbJ0w5hiy3Fvw=
+X-Gm-Gg: AZFdTZeQdKuuTGsOWkhTvOcrL0sQHJzS8U5xHt5b4lAkGKkw016EN/hIZUpKobhCm87
+	fib1wz7zyDINh6xD4J6hvUEMGYJirpeXt4UwaDskq5Z6eArGY1wb19DB3RAdjwNhxewTAA1byy3
+	LK+zUJeECRVCqZQATKByQ+FoQMPbTgN0s8AJN6HThvHlG9xYzTSIhEHcaMjXAijuFq5Tx+LaF6f
+	jsWWfYtevtbbgPuehoP+0fxXZtuYp1Rk9Xf7ajHGihuK+TV1PoaDZoW1QB1bTcWKsLh7lrAYU6G
+	xDmptlk3/lXAU1A1AZXyz1Xyz3MPdIWPemTZgax9/B5QGT5dOu6s2n9kOYdHREjLgV7OnR+PsI+
+	GDb5ByELYWd8M+YvkBQrl/1pIZNUH078lJVQ8DAWFYloPSp/uzlU4FATXeXU7MaO5F1idV9Mz/O
+	/kIp4cKrTTYLXFF/5qwPosNJIFOQ1+9Egab66xwn7UaQVOz1YQpB6raj8JRDiWpt3cQGe4aFH+d
+	BZ75iuFOQUyjR8DZf9wLKSXV1kGJQkWfURGNWURe1+pC5dnbogcvdTKXJ0hdjjkF75VtKsPGXSO
+	KMv+2NuR8M2eMKKJ2HoVxfkP600TRtAO2vMQagwgt+me2ICnihr6B/t3yKdSxpe9nx3EDzhsl8O
+	9/Jr/aZKaGz8QdjsjKG3CV5JaVpOvDdno6o8HVoawTT7JzaeOzZyJ7TbJ
+X-Received: by 2002:a05:6820:340a:10b0:71a:df61:2f8 with SMTP id 006d021491bc7-71b39624064mr22100755eaf.85.1796100093739;
+        Mon, 30 Nov 2026 20:41:33 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:4::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b38015c51sm24228344eaf.3.2026.11.30.20.41.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:41:29 -0800 (PST)
+        Mon, 30 Nov 2026 20:41:32 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 29/73] bpf: Let a callee hold a reference that its call hands over
-Date: Tue,  1 Dec 2026 05:38:56 +0100
-Message-ID: <8b9397f5cbbf2090d16e197ef9ca822494fdff8d.1796099737.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 30/73] bpf: Let a call clear the hidden slot of what its callee releases
+Date: Tue,  1 Dec 2026 05:38:57 +0100
+Message-ID: <95d7f16ef4483a76c6301815e9c1331bb9bb2a7c.1796099737.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1796099737.git.memxor@gmail.com>
 References: <cover.1796099737.git.memxor@gmail.com>
@@ -103,665 +103,800 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=31203; h=from:subject:message-id; bh=ZMOAz8gTmQm787xdP9chr7ni62wQd4XnpoZV5PHPBPw=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb55ptxJDRJ6cv9T2/zkOtpFhWtJz4zxsg7d1iv0+we68 Z2dHKQuDGBeDrJgiS8n/fUzGJyp/B9ou44aZw8oEMoSBi1MAJrJWhOGvZLDo7L/bBVa8Oh+zqoBN2I 5hrX+35LLji/Mq1soKNMnFMTLMZmRvE3200tz+D8PxW52NWcW2E9KEt7rNtdnL8prh/lEOAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=39830; h=from:subject:message-id; bh=PRy9+fn3h5nMa5d8i1Ve/mYL2iuMqXackuBKCiFIdz8=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb96lnn9F+vYlLX2xer+fvV5rvsL2d/PvvxNO1qiufLNg s3ZsRykLgxgXg6yYIkvJ/31MxicqfwfaLuOGmcPKBDKEgYtTACayXZHhn9p634SdC4r0CtYGyhVISX 8+sXzdLsPS2eKv871lj69ojGH4K3ZKLfZ1wG3+1jabp1v3Kj6wDtmue6T8gcMLjZvcBmsaGAE=
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-Currently a reference that a function passes to a static subprog stays
-with the frame of the caller, and a landing pad releases what its own
-frame holds. A caller that passes a pointer to a subprog which releases it
-keeps no copy:
+Currently a function gets no hidden slots for references once a static
+subprog that it calls releases one of them, because no store of the caller
+follows the release. A hand-over does not help where the caller needs the
+slot at a site of its own:
 
-  static void consume(struct task_struct *t)
-  {
-          while (!ready)
-                  ;
-          bpf_task_release(t);
-  }
+        t = bpf_task_from_pid(pid);
+        put = put_if(t, x);             /* releases t on some returns */
+        do { ... } while (!p);
+        if (!put)
+                bpf_task_release(t);
 
-  t = bpf_task_from_pid(1);       /* and a NULL check */
-  consume(t);
+At the loop only 'put' says whether the frame still holds t, and the
+program is rejected.
 
-When the loop is out of time, the landing pad of the call has to release
-t, and no register or stack slot of the caller has t any more. A hidden
-slot of the caller cannot have it either, because no store of the caller
-follows the release in consume(). If consume() can be cancelled after its
-release as well, the pad of the call cannot even tell whether t is still
-held. Either way the program is rejected, and no pass that keeps more
-apart changes that.
+Let the call stand for the release, as it does for a lock that a callee
+unlocks. The argument register waits in the pending word of the function
+over the call. After the call the slot that has the same pointer is
+cleared, if R0 says that the callee released:
 
-The subprog has the pointer until it releases it, and each of its sites
-has a landing pad of its own. So let the call hand the reference over: the
-callee owns it from its entry, as long as the call lasts. The landing pads
-of the callee release it, and if the callee returns with it, the caller
-holds it again. Nothing is added at run time. The pad of the loop above is
+        *(u64 *)(r10 - 16) = r1
+        call put_if
+        if w0 == 0 goto 1f
+        r1 = *(u64 *)(r10 - 16)
+        ax = *(u64 *)(r10 - 8)
+        if ax != r1 goto 1f
+        *(u64 *)(r10 - 8) = 0
+     1:
 
-  pad:  r1 = r6
-        call bpf_task_release
-        r0 = 0
-        unwind_exit
+A callee that releases on some returns only has to tell by R0: its lower
+half is 0 on all returns of one kind and not 0 on all others. The insn
+that releases gets no stores in the callee.
 
-and the pad of the call releases nothing. In the main pass,
-hand_over_refs() moves the reference to the frame of the callee, and such
-a call is verified in the frames of its caller.
+These are stores on the normal path, which a hand-over does not need, so
+they come last. Where the passes would end in a reject, try_more() goes
+through three steps, each when the one before it has nothing more to give:
 
-A hand-over can cost a location: a caller that keeps the pointer for the
-path on which the callee does not release it has one today, and the callee
-may have none. A program that loads without a hand-over has to load as it
-did, with the same landing pads. So a hand-over is tried only where the
-program would be rejected:
+1. Calls hand over what the last pass with an error asks for, as before.
+2. Calls clear hidden slots. Once that is on, it stays on for the load.
+3. What was handed over is taken back, once. A callee that owns a
+   reference can be what stands in the way, for example where its landing
+   pad would release under a lock of the caller. The caller then releases
+   out of its hidden slot, and calls hand over again what the following
+   passes ask for.
 
-- The main pass records which functions release a reference that their
-  caller holds and passed to them in an argument register.
-- When a pass fails at the landing pad of a call because no location holds
-  a pointer, or because nothing tells whether a reference is held, the
-  callees of that call that release an argument ask for it.
-- When the load would end in a reject, each function that asked owns its
-  argument from the next pass on, see hand_over_more(), and the passes
-  continue.
+Steps 2 and 3 are tried only if a callee released a reference that its
+call had in a register, and the last pass with an error failed at a
+landing pad that has no location for a reference, cannot tell whether it
+is held, or can call nothing that releases it. Any other program is
+rejected as before.
 
-A call does not hand over a pointer that can be NULL, an iterator or a
-dynptr, a reference that was made from another one or that another one was
-made from, or an argument on the stack. It hands nothing over to a
-recursive subprog or to a callback.
+Each step starts a round of passes. A round starts from what is kept apart
+and ends as soon as the program loads, so a step costs at most about as
+many passes as the round before it took. A program whose calls hand over
+again after the take-back pays those rounds a second time.
 
-These cases are still rejected:
+The caller still gets no slots for references, and is rejected where a
+landing pad needs them, if:
 
-- The callee has no location for the pointer at one of its sites, or gets
-  to a site with the reference on some paths only.
-- The callee or one of its callers needs hidden slots for references. No
-  store follows a reference from one frame to another, so where a call
-  hands over, no function on the stack gets such slots.
-- The landing pad of the callee would release under a lock of the caller
-  what the program could not release there.
-- The callee leaves with an unwind_exit of the program while it holds the
-  reference. The caller holds it again and has no location for it.
+- the callee does not return to the store after the call: it is cancelled
+  after the release, by itself or in a function that it calls, it leaves
+  with unwind_exit, or a callback is between the caller and the release,
+- the call did not have the pointer in one of R1-R5 at offset 0, or the
+  reference is one that a call does not hand over either, such as a
+  pointer that can be NULL,
+- R0 does not tell whether the callee released,
+- one call releases two references, or also saves irq flags for the
+  caller: a function has one pending word.
+
+Two more cases need care:
+
+- The frame of the callee records which reference each argument had and
+  which one it has released. That is not part of the join key. The
+  verifier may merge two states that differ in it. A caller that would
+  need the store after such a call then gets no hidden slots for
+  references.
+- When the verifier checks a function separately from its callers, a
+  reference released by the function belongs to no frame, and the function
+  gets no slots for its own references in that pass. Only a function that
+  is verified in the frames of its callers on every call releases for its
+  caller and has such slots.
 
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- Documentation/bpf/verifier.rst |  72 ++++++++++++++++-
- include/linux/bpf_verifier.h   |  18 +++++
- kernel/bpf/join.c              |   4 +
- kernel/bpf/pads.c              | 143 +++++++++++++++++++++++++++++++--
- kernel/bpf/verifier.c          | 107 ++++++++++++++++++++++--
- 5 files changed, 330 insertions(+), 14 deletions(-)
+ Documentation/bpf/verifier.rst |  61 +++++++--
+ include/linux/bpf_verifier.h   |  46 ++++++-
+ kernel/bpf/join.c              |   3 +
+ kernel/bpf/pads.c              | 229 ++++++++++++++++++++++++++-------
+ kernel/bpf/states.c            |   6 +-
+ kernel/bpf/verifier.c          |  75 +++++++++--
+ 6 files changed, 349 insertions(+), 71 deletions(-)
 
 diff --git a/Documentation/bpf/verifier.rst b/Documentation/bpf/verifier.rst
-index 21c92b7e829a..03bf363b3d30 100644
+index 03bf363b3d30..d2ea1b4c2a61 100644
 --- a/Documentation/bpf/verifier.rst
 +++ b/Documentation/bpf/verifier.rst
-@@ -848,8 +848,9 @@ static, in frames   at each call, with the       the state at the exit
- A function that is checked *on its own* has a state without the frames of its
- callers. A static function is checked *in frames* if it can change what its
- callers see: it gets a pointer to the stack, tests a pointer for the caller,
--moves packet data, or releases what the caller holds. A callback is always in
--frames. See ``func_is_on_its_own()``. If only the exit state shows such a
-+moves packet data, releases what the caller holds, or owns a reference that its
-+call hands over, see `Calls that release for the caller`_. A callback is always
-+in frames. See ``func_is_on_its_own()``. If only the exit state shows such a
- change, the call is checked again in frames. An error can ask for frames too,
- see IN_FRAMES in `Partition`_.
+@@ -1034,7 +1034,39 @@ Where a call hands over, the caller and the functions above it get no hidden
+ slots for references: a slot of the caller would keep the pointer that the
+ callee releases. The callee gets none either.
  
-@@ -976,6 +977,16 @@ things:
-   tells. If some do not, the pad tests the location for NULL, as the program
-   does. The location has to be 0 in the states that do not hold it.
+-A hand-over is tried only where the program would be rejected without it, see
++A hand-over does not help where the caller needs a hidden slot at a site of its
++own. There the call clears the slot for the callee::
++
++  t = bpf_task_from_pid(pid);           *(u64 *)(r10 - 16) = r1
++  put = put_if(t, x);                   call put_if
++  do { ... } while (!p);                if w0 == 0 goto 1f
++  if (!put)                             r1 = *(u64 *)(r10 - 16)
++          bpf_task_release(t);          ax = *(u64 *)(r10 - 8)
++                                        if ax != r1 goto 1f
++                                        *(u64 *)(r10 - 8) = 0
++                                     1: ...
++
++At the loop only ``put`` says whether the frame still holds ``t``. The argument
++register waits in a hidden word of the caller over the call. After the call the
++slot that has the same pointer is cleared, if ``R0`` says that the callee
++released. A callee that releases on some returns only has to tell by ``R0``:
++its lower half is 0 on all returns of one kind and not 0 on all others.
++
++The caller gets no slots for references, and the program is rejected where a
++landing pad needs them, in these cases:
++
++- The callee does not return to the stores after the call: it is cancelled
++  after the release, by itself or in a function that it calls, it leaves with
++  ``unwind_exit``, or a callback is between the caller and the release.
++- The pointer was not in one of ``R1`` - ``R5`` at offset 0, or the call would
++  not hand the reference over either.
++- ``R0`` does not tell whether the callee released, or the returns of the
++  callee release what was in different registers.
++- One call releases two references, or also saves irq flags for its caller.
++- The verifier merged two states of the callee that differ in what they
++  released or in what the arguments held.
++
++Both are tried only where the program would be rejected without them, see
+ `All passes`_.
  
-+Where a site has no such location or no such test, the function gets *hidden
-+slots*: stack slots that the verifier adds below the stack of the function,
-+where no access of the program gets. A store after each call that acquires
-+fills a slot, a store at each call that releases clears it, and the landing
-+pads of the function release what they find in the slots. These stores are on
-+the normal path, so hidden slots are the fallback, and a function gets them
-+only for the kind of resource that needs them: RCU sections, preempt sections,
-+locks and irq flags, or references. Where no store can follow what happens to a
-+resource, the function cannot have slots for that kind.
-+
- If the verifier cannot generate one pad for all states at a site, that is an
- error of the pass, like an unproven insn: a later pass that keeps more states
- apart may not have it. If the error stays, the program is rejected, and the log
-@@ -983,6 +994,49 @@ says why::
- 
-   landing pad of may_goto at 7: conflict: the number of sections differs
- 
-+Calls that release for the caller
-+---------------------------------
-+
-+A static function can release a reference of its caller, and the caller keeps
-+no copy of the pointer. When the kernel cancels the program in the callee, the
-+landing pad of the call has no location for the pointer. A hidden slot of the
-+caller does not help, because no store of the caller follows the release.
-+
-+The call can *hand* the reference *over*: the callee owns it from its entry, as
-+long as the call lasts. The landing pads of the callee release it, and if the
-+callee returns with it, the caller holds it again, see ``hand_over_refs()``::
-+
-+  t = bpf_task_from_pid(pid);           consume:
-+  consume(t);                              r6 = r1
-+                                        1: ...
-+  static void consume(...)                 may_goto pad
-+  {                                        if r0 == 0 goto 1b
-+          do { ... } while (!p);           r1 = r6
-+          bpf_task_release(t);             call bpf_task_release
-+  }                                        exit
-+                                      pad: r1 = r6
-+                                           call bpf_task_release
-+                                           r0 = 0
-+                                           unwind_exit
-+
-+The landing pad of the call releases nothing, and nothing is added at run time.
-+A call hands over a pointer in one of ``R1`` - ``R5`` that the callee reads and
-+that cannot be NULL. It does not hand over an iterator, a dynptr, a reference
-+that was made from another one, or one that another one was made from. It hands
-+nothing over to a recursive function or to a callback.
-+
-+The program is still rejected if the callee has no location for the pointer at
-+one of its sites, if a landing pad of the callee would release under a lock of
-+the caller what the program could not release there, or if the callee leaves
-+with ``unwind_exit`` while it owns the reference.
-+
-+Where a call hands over, the caller and the functions above it get no hidden
-+slots for references: a slot of the caller would keep the pointer that the
-+callee releases. The callee gets none either.
-+
-+A hand-over is tried only where the program would be rejected without it, see
-+`All passes`_.
-+
  After an error
- ==============
- 
-@@ -1222,6 +1276,16 @@ The last answer is no in three cases:
+@@ -1276,15 +1308,24 @@ The last answer is no in three cases:
  - No partition adds something.
  - The budget is used up.
  
-+One more step comes before the REJECT, see ``hand_over_more()``. If the last
-+pass with an error failed at a landing pad because of a reference that a callee
-+releases for its caller, the passes continue with the limit of the load, and
-+calls hand over what that pass asks for.
+-One more step comes before the REJECT, see ``hand_over_more()``. If the last
+-pass with an error failed at a landing pad because of a reference that a callee
+-releases for its caller, the passes continue with the limit of the load, and
+-calls hand over what that pass asks for.
+-
+-`Calls that release for the caller`_ explains the hand-over. This is no
+-partition: it changes which function releases a reference. So it comes last,
+-and a program that loads without it loads as before, with the same landing
+-pads.
++One more step comes before the REJECT, see ``try_more()``. If the last pass with
++an error failed at a landing pad because of a reference that a callee releases
++for its caller, the passes continue with the limit of the load. There are three
++steps, each when the one before it has nothing more to give:
 +
-+`Calls that release for the caller`_ explains the hand-over. This is no
-+partition: it changes which function releases a reference. So it comes last,
-+and a program that loads without it loads as before, with the same landing
-+pads.
++1. Calls hand over what the last pass with an error asks for.
++2. Calls clear hidden slots. These are stores on the normal path, so they come
++   after the hand-over.
++3. What was handed over is taken back, once: a callee that owns a reference can
++   be what stands in the way. Calls then hand over again what the passes ask
++   for.
 +
++`Calls that release for the caller`_ explains the hand-over and the slots. This
++is no partition: it changes which function releases a reference. So it comes
++last, and a program that loads without it loads as before, with the same
++landing pads. Each step starts a round of passes, which costs at most about as
++many passes as the round before it took. A program whose calls hand over again
++after step 3 pays those rounds a second time.
+ 
  A pass that is over the limit of the load ends it too. The next chapter explains
  "pessimized".
- 
-@@ -1551,10 +1615,14 @@ gap                 a value of a join that is in neither state
- good pass           a pass without errors
- guess               a choice that can be wrong and cannot accept an unsafe
-                     program
-+hand over           a call gives a reference of the caller to the callee, which
-+                    owns it as long as the call lasts
- header              the insn where each trip of a loop starts
- held                references, locks, dynptrs, iterators, irq flags
- helped              after a partition the first unproven insn of the last pass
-                     has no error, and no old error came back
-+hidden slot         a stack slot that the verifier adds to a function, it
-+                    records what the frame holds for the landing pads
- id                  the name of a set of xregs that hold copies of one pointer
- imprecise           a state of the pass possibly has values that no path has
- in frames           a function is checked with the frames of its callers
 diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index b4b19cc605df..a7ea1433f323 100644
+index a7ea1433f323..0f68e01ce036 100644
 --- a/include/linux/bpf_verifier.h
 +++ b/include/linux/bpf_verifier.h
-@@ -746,6 +746,11 @@ struct bpf_func_state {
- 	struct bpf_pad_arg call_args[MAX_BPF_FUNC_REG_ARGS];
- 	);
- 	bool no_stack_arg_load;
+@@ -647,6 +647,17 @@ struct bpf_pad_note {
+ 	u8 group;		/* enum bpf_pad_group */
+ 	u8 reg;			/* the register that has the pointer plus 'delta' */
+ 	s16 delta;
 +	/*
-+	 * Per argument register: 1 + the index in refs[] of a reference of the caller that the
-+	 * call can hand over, see bpf_pad_handed_ref(). 0 if none. Not compared between states.
++	 * In the first note of the call of a subprog that released a reference of the frame: the
++	 * register that had the pointer at the call, and BPF_RET_ZERO and BPF_RET_NONZERO of the
++	 * returns on which it had released (take_r0) and had not (keep_r0).
 +	 */
-+	u8 arg_refs[MAX_BPF_FUNC_REG_ARGS];
++	u8 take_arg: 3;
++	u8 take_cond: 2;	/* enum bpf_pad_cond, see subprog_take_slots() */
++	u8 take_r0: 2;
++	u8 keep_r0: 2;
++	/* The insn releases a reference of a caller of the frame, see took_ref_of_caller() */
++	u8 for_caller: 1;
+ };
+ 
+ /* The plans and the notes of an insn in the snapshot of a pass, see bpf_pads_move() */
+@@ -751,6 +762,13 @@ struct bpf_func_state {
+ 	 * call can hand over, see bpf_pad_handed_ref(). 0 if none. Not compared between states.
+ 	 */
+ 	u8 arg_refs[MAX_BPF_FUNC_REG_ARGS];
++	/* bit per argument register: its pointer was not at offset 0, as a hidden slot has it */
++	u8 args_off: 5;
++	/*
++	 * The argument register whose reference the frame, or a subprog that returned to it,
++	 * released for its caller, 0 if none. Not compared either, see bpf_pad_states_meet().
++	 */
++	u8 took_arg: 3;
  	/*
  	 * Unique diagnostic identity for this function invocation. Frame depth is
  	 * reused after returns, while this ID is preserved across state clones.
-@@ -1493,6 +1498,16 @@ struct bpf_subprog_info {
+@@ -1425,8 +1443,9 @@ struct bpf_subprog_info {
+ 	u16 arena_stack_depth; /* size of the frame in the stack in arena */
+ 	u32 cycle; /* the first subprog of its cycle of the call graph, 0 if it is on none */
+ 	/*
+-	 * The pending word: the address of irq flags waits there over the call of a subprog that
+-	 * saves them, see bpf_pad_note_return(). An offset from R10, 0: none.
++	 * The pending word: an argument waits there over the call of a subprog, the address of irq
++	 * flags that the subprog saves or a pointer that it releases, see bpf_pad_note_return().
++	 * An offset from R10, 0: none.
+ 	 */
+ 	s16 pend_off;
+ 	u32 insns_total;
+@@ -1494,6 +1513,11 @@ struct bpf_subprog_info {
+ 	bool unwinds_for_sure: 1;
+ 	/* scratch of bpf_pads_note_causes(): its insns are searched for causes of the error */
+ 	bool below_conflict: 1;
++	/*
++	 * In this pass the verifier merged states in a callee of it that differ in which
++	 * references the arguments of the call had, see bpf_pad_states_meet()
++	 */
++	bool arg_refs_differ: 1;
+ 	/* in this pass it cannot have hidden slots for these groups, bits by enum bpf_pad_group */
  	u8 no_slots: 4;
  	/* the groups that it has hidden slots for. Each bpf_pads_settle() decides again. */
- 	u8 slots: 4;
+@@ -1684,6 +1708,21 @@ struct bpf_verifier_env {
+ 	bool replay;			/* the good pass, once more for the driver */
+ 	bool path_sensitive;		/* no joins, see run_path_sensitive() */
+ 	bool for_log;			/* the verdict is known, see do_check_all() */
 +	/*
-+	 * Bits by argument register, R1 first, see bpf_pad_handed_ref().
-+	 * releases_args: it, or a function below it, released a reference that its caller held and
-+	 * passed in the register, in some pass so far.
-+	 * asks_args: of those, the arguments that the last pass with an error wants handed over.
-+	 * owns_args: its call hands the reference over, in every pass from now on.
++	 * A call clears the hidden slot of a reference that its callee releases, see
++	 * took_ref_of_caller(). try_more() turns it on when a hand-over does not make the program
++	 * load.
 +	 */
-+	u8 releases_args;
-+	u8 asks_args;
-+	u8 owns_args;
- 	/* its hidden slots and words take that many words of 8 bytes below its stack */
- 	u8 hidden_words;
- 	u8 code_stack_args;
-@@ -2188,6 +2203,8 @@ void bpf_pad_no_slots(struct bpf_verifier_env *env, enum bpf_pad_group group);
++	bool takes_refs;
++	/* with takes_refs off, a callee released a reference that its call had in a register */
++	bool could_take_refs;
++	/*
++	 * The last pass with an error had a landing pad that has no location for a reference,
++	 * cannot tell whether it is held, or can call nothing that releases what the frame holds,
++	 * see bpf_pads_note_causes(). Only then has try_more() more to try than a hand-over.
++	 */
++	bool ref_conflict;
++	bool handed_back;		/* what was handed over was taken back, see try_more() */
+ 	bool fallthrough_first;		/* see find_failing_path() */
+ 	bool run_has_guess;		/* see run_path_sensitive() */
+ 	u32 failing_path_budget_shift;	/* see func_failing_path_budget() */
+@@ -2202,6 +2241,9 @@ int bpf_pad_note_callee(struct bpf_verifier_env *env, int call_idx, int callee);
+ void bpf_pad_no_slots(struct bpf_verifier_env *env, enum bpf_pad_group group);
  void bpf_pad_note_acquire(struct bpf_verifier_env *env, const struct bpf_reg_state *reg);
  void bpf_pad_note_release(struct bpf_verifier_env *env, int idx);
++bool bpf_pad_reg_is_handle(const struct bpf_reg_state *reg, const struct bpf_reference_state *ref);
++void bpf_pad_states_meet(struct bpf_verifier_env *env, const struct bpf_verifier_state *a,
++			 const struct bpf_verifier_state *b);
  void bpf_pad_note_args(struct bpf_func_state *callee, const struct bpf_func_state *caller);
-+int bpf_pad_handed_ref(struct bpf_verifier_env *env, const struct bpf_verifier_state *st,
-+		       const struct bpf_func_state *caller, int subprog, int regno);
- size_t bpf_pad_note_free(struct bpf_pad_note *note);
- void bpf_pad_note_section(struct bpf_verifier_env *env, enum bpf_pad_class class, bool enter);
- void bpf_pad_note_return(struct bpf_verifier_env *env, const struct bpf_verifier_state *st,
-@@ -2202,6 +2219,7 @@ struct bpf_pad_plan *bpf_pad_visit(struct bpf_verifier_env *env,
- int bpf_pad_insns(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan, int subprog,
- 		  struct bpf_insn *buf, struct bpf_insn_aux_data *aux);
- void bpf_pad_log(struct bpf_verifier_env *env, int insn_idx, const struct bpf_pad_plan *plan);
-+void bpf_pad_log_handed_over(struct bpf_verifier_env *env, int subprog, u8 args);
- void bpf_pads_mark_used(struct bpf_verifier_env *env);
- int bpf_pads_settle(struct bpf_verifier_env *env);
- bool bpf_pads_conflict(const struct bpf_insn_aux_data *aux);
+ int bpf_pad_handed_ref(struct bpf_verifier_env *env, const struct bpf_verifier_state *st,
+ 		       const struct bpf_func_state *caller, int subprog, int regno);
 diff --git a/kernel/bpf/join.c b/kernel/bpf/join.c
-index caaf711570a4..c6c250231aca 100644
+index c6c250231aca..d07019e9e764 100644
 --- a/kernel/bpf/join.c
 +++ b/kernel/bpf/join.c
-@@ -218,6 +218,10 @@ static void join_func(struct join *j, struct bpf_func_state *dst, struct bpf_fun
- 			 bpf_stack_arg(dst, src, i) ? bpf_stack_arg(src, dst, i) : NULL);
- 	dst->no_stack_arg_load |= src->no_stack_arg_load;
- 	dst->callback_depth = min(dst->callback_depth, src->callback_depth);
-+	/* an argument keeps its reference only if both states agree on it, see hand_over_refs() */
-+	for (i = 0; i < MAX_BPF_FUNC_REG_ARGS; i++)
-+		if (dst->arg_refs[i] != src->arg_refs[i])
-+			dst->arg_refs[i] = 0;
+@@ -222,6 +222,8 @@ static void join_func(struct join *j, struct bpf_func_state *dst, struct bpf_fun
+ 	for (i = 0; i < MAX_BPF_FUNC_REG_ARGS; i++)
+ 		if (dst->arg_refs[i] != src->arg_refs[i])
+ 			dst->arg_refs[i] = 0;
++	dst->args_off |= src->args_off;
++	dst->took_arg = dst->took_arg ?: src->took_arg;
  }
  
  /*
+@@ -239,6 +241,7 @@ int bpf_states_join(struct bpf_verifier_env *env, struct bpf_verifier_state *dst
+ 	env->pkt_pair_cnt = 0;
+ 	env->imprecise |= !env->err;
+ 	dst->suspect_loops |= src->suspect_loops;
++	bpf_pad_states_meet(env, dst, src);
+ 	bpf_equations_pre_join(env, dst, src, leftover_loop, leftover_loop && widen);
+ 	for (j.fr = 0; j.fr <= dst->curframe; j.fr++)
+ 		join_func(&j, dst->frame[j.fr], src->frame[j.fr],
 diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
-index 01c5c23f8c5c..f9e959b6a3df 100644
+index f9e959b6a3df..7d768e4aa8fd 100644
 --- a/kernel/bpf/pads.c
 +++ b/kernel/bpf/pads.c
-@@ -105,6 +105,13 @@
-  * A subprog can acquire or release for its caller, as lock() and unlock() functions do. Where the
-  * caller has hidden slots, the call stands for what the subprog does, like the call of a kfunc. The
-  * stores are in the caller, after the call, see bpf_pad_note_return().
-+ *
-+ * A call can also HAND a reference OVER: the callee owns it from its entry, as long as the call
-+ * lasts, and the pads of the callee release it. This serves a caller that passes a pointer to a
-+ * subprog which releases it, and keeps no copy. Take 'consume(t)', where consume() waits in a loop
-+ * and then calls bpf_task_release(t): the pad of the loop in consume() releases t, and the pad
-+ * after the call of consume() releases nothing. A hand-over is tried only where the program would
-+ * be rejected without it, see bpf_pad_handed_ref() and hand_over_more() in verifier.c.
+@@ -111,7 +111,7 @@
+  * subprog which releases it, and keeps no copy. Take 'consume(t)', where consume() waits in a loop
+  * and then calls bpf_task_release(t): the pad of the loop in consume() releases t, and the pad
+  * after the call of consume() releases nothing. A hand-over is tried only where the program would
+- * be rejected without it, see bpf_pad_handed_ref() and hand_over_more() in verifier.c.
++ * be rejected without it, see bpf_pad_handed_ref() and try_more() in verifier.c.
   */
  #include <linux/bpf.h>
  #include <linux/bpf_verifier.h>
-@@ -1451,6 +1458,34 @@ void bpf_pad_no_slots(struct bpf_verifier_env *env, enum bpf_pad_group group)
- 		env->subprog_info[st->frame[f]->subprogno].no_slots |= BIT(group);
+@@ -1314,6 +1314,34 @@ static void took_locks_no_slots(struct bpf_verifier_env *env, const struct bpf_v
+ 				     BIT(BPF_PAD_GROUP_LOCKS));
  }
  
 +/*
-+ * The current insn releases refs[@idx], a reference that a caller of its frame holds. Record in
-+ * 'releases_args' each function, from the callee of that caller down to this frame, that got the
-+ * pointer in an argument which its call could hand over, see bpf_pad_handed_ref(). Such a function
-+ * can own the argument from the next pass on, see note_causes(). A function that got the pointer in
-+ * another way ends the walk.
++ * The verifier is about to let one of @a and @b stand for both. It does not compare what their
++ * frames recorded about the arguments of their calls and about the references that they released
++ * for their callers, and the stores after a call rely on both, see took_ref_of_caller(). Where
++ * 'took_arg' differs, the function of the caller gets no hidden slots for references. Where the
++ * arguments differ, no call of that function can clear a slot for what its callee releases
++ * ('arg_refs_differ'). bpf_state_subsumes() also calls this where no state is dropped, which only
++ * costs slots.
 + */
-+static void released_arg_of_caller(struct bpf_verifier_env *env, int idx)
++void bpf_pad_states_meet(struct bpf_verifier_env *env, const struct bpf_verifier_state *a,
++			 const struct bpf_verifier_state *b)
 +{
-+	const struct bpf_verifier_state *st = env->cur_state;
-+	const struct bpf_func_state *frame;
-+	int f, k;
++	const struct bpf_func_state *fa, *fb;
++	struct bpf_subprog_info *sub;
++	int j;
 +
-+	for (f = st->curframe; f >= 0 && st->frame[f]->entry_refs > idx; f--)
-+		;
-+	/* the function is verified separately: no frame of the state holds the reference */
-+	if (f < 0)
-+		return;
-+	for (f++; f <= st->curframe; f++) {
-+		frame = st->frame[f];
-+		for (k = 0; k < MAX_BPF_FUNC_REG_ARGS && frame->arg_refs[k] != idx + 1; k++)
-+			;
-+		if (k == MAX_BPF_FUNC_REG_ARGS)
-+			return;
-+		env->subprog_info[frame->subprogno].releases_args |= BIT(k);
++	for (j = 1; j <= a->curframe; j++) {
++		fa = a->frame[j];
++		fb = b->frame[j];
++		sub = &env->subprog_info[a->frame[j - 1]->subprogno];
++		if (fa->took_arg != fb->took_arg)
++			sub_no_slots(sub, a, BIT(BPF_PAD_GROUP_REFS));
++		if (fa->args_off != fb->args_off ||
++		    memcmp(fa->arg_refs, fb->arg_refs, sizeof(fa->arg_refs)))
++			sub->arg_refs_differ = true;
 +	}
 +}
 +
  /*
-  * The current insn leaves a section of @class that a caller of its frame entered. From here on the
-  * function is in one section less than it was called in, which no hidden slot can say, so it gets
-@@ -1645,10 +1680,12 @@ void bpf_pad_note_release(struct bpf_verifier_env *env, int idx)
+  * The current frame of @st is about to be cancelled at the site of @kind at @insn_idx. Add what it
+  * holds to the record of the site, also if it holds nothing. Returns the record, whose 'conflict'
+@@ -1523,6 +1551,57 @@ static void took_lock_of_caller(struct bpf_verifier_env *env, int idx)
+ 		st->frame[j]->took_locks |= BIT(f);
+ }
+ 
++/* Does @reg hold the pointer of @ref at offset 0, as a hidden slot does? See add_ref_cand(). */
++bool bpf_pad_reg_is_handle(const struct bpf_reg_state *reg, const struct bpf_reference_state *ref)
++{
++	struct bpf_pad_place place;
++	int nr = 0;
++
++	add_ref_cand(&place, &nr, reg, ref, BPF_PLACE_REG, 0);
++	return nr && !place.delta;
++}
++
++/*
++ * The current insn releases refs[@idx], a pointer that a caller of its frame holds. If the call
++ * that this caller made had the pointer in an argument register, see hand_over_refs() in
++ * verifier.c, the call is what clears the hidden slot of the caller when the callee returns, as
++ * it is for a lock, see took_lock_of_caller(): the callee notes the register, 'took_arg'. Nothing
++ * else tells the slot at run time: the register waits in the pending word of the caller, and the
++ * store behind the call looks for the slot that has the same, see bpf_pad_note_return().
++ * The callee can be left before it returns, by itself or because a frame below it is unwound.
++ * Then the slot is not cleared and the reference is gone: see bpf_pad_note_return().
++ * False if the call cannot do that: no frame of this state holds the reference, no argument had
++ * the pointer at offset 0, the call took another reference before, or a callback is on the way,
++ * which returns to a helper.
++ * And false until the program would be rejected without it: these are stores on the normal path,
++ * and a call that hands the reference over needs none, see try_more() in verifier.c.
++ */
++static bool took_ref_of_caller(struct bpf_verifier_env *env, int idx)
++{
++	struct bpf_verifier_state *st = env->cur_state;
++	struct bpf_func_state *callee;
++	int f, j, k;
++
++	for (f = st->curframe - 1; f > 0 && st->frame[f]->entry_refs > idx; f--)
++		;
++	if (f < 0 || st->frame[f]->entry_refs > idx)
++		return false;
++	callee = st->frame[f + 1];
++	for (k = 0; k < MAX_BPF_FUNC_REG_ARGS && callee->arg_refs[k] != idx + 1; k++)
++		;
++	if (k == MAX_BPF_FUNC_REG_ARGS || (callee->args_off & BIT(k)) || callee->took_arg)
++		return false;
++	for (j = f + 1; j <= st->curframe; j++)
++		if (st->frame[j]->in_callback_fn)
++			return false;
++	/* try_more() has something to turn on, if a landing pad turns out to need it */
++	env->could_take_refs = true;
++	if (!env->takes_refs)
++		return false;
++	callee->took_arg = BPF_REG_1 + k;
++	return true;
++}
++
+ /*
+  * Fill @ent with the release of @ref, one of refs[] of @st, through a hidden slot. The slot gets
+  * what is in @reg: the pointer that the release takes, plus a constant. @by_type: no insn of the
+@@ -1657,14 +1736,20 @@ static void note_release(struct bpf_verifier_env *env, struct bpf_subprog_info *
+ 		note->reg = reg;
+ 		note->delta = delta;
+ 	}
+-	if (note->group != group || note->reg != reg || note->delta != delta)
++	/* the search for the slot is code: it would run for the reference of a caller too */
++	if (note->group != group || note->reg != reg || note->delta != delta || note->for_caller)
+ 		sub->no_slots |= BIT(group) | BIT(note->group);
+ }
+ 
+ /*
+- * The current insn releases refs[@idx] of the current state. The slot that has the handle is found
+- * at run time, by the register among R1-R5 that has it too. A register that the insn does not
+- * read may have anything in a state that was not looked at.
++ * The current insn releases refs[@idx] of the current state. Record for the hidden slots which of
++ * R1-R5 holds the pointer, so that the insns before the call can find the slot at run time. Only a
++ * register that the insn reads counts: a dead one can hold anything in a state that was pruned.
++ *
++ * A resource of a caller is in no slot of this frame. The call of that caller clears the slot, see
++ * took_lock_of_caller() and took_ref_of_caller(), or no function on the stack gets slots for the
++ * group. That includes a function that is verified separately, see call_func_on_its_own() in
++ * verifier.c: what it releases for its caller belongs to no frame.
+  */
+ void bpf_pad_note_release(struct bpf_verifier_env *env, int idx)
+ {
+@@ -1675,17 +1760,27 @@ void bpf_pad_note_release(struct bpf_verifier_env *env, int idx)
+ 	int r, nr = 0, group = class_group(ref_class(ref));
+ 	const struct bpf_stack_state *obj;
+ 	struct bpf_pad_place place = {};
++	struct bpf_pad_note *note;
+ 	struct bpf_reg_state addr;
+ 
  	if (env->pad_releases)
  		return;
++	if (idx < frame->entry_refs && group == BPF_PAD_GROUP_LOCKS) {
++		took_lock_of_caller(env, idx);
++		return;
++	}
  	if (idx < frame->entry_refs) {
--		if (group == BPF_PAD_GROUP_LOCKS)
-+		if (group == BPF_PAD_GROUP_LOCKS) {
- 			took_lock_of_caller(env, idx);
--		else
-+		} else {
+-		if (group == BPF_PAD_GROUP_LOCKS) {
+-			took_lock_of_caller(env, idx);
++		if (took_ref_of_caller(env, idx)) {
++			/* no slot of this frame is cleared: it may hold the same object itself */
++			note = pad_note_get(env, env->insn_idx);
++			if (!note || note->releases)
++				sub->no_slots |= BIT(group);
++			if (note)
++				note->for_caller = true;
+ 		} else {
  			bpf_pad_no_slots(env, group);
-+			released_arg_of_caller(env, idx);
-+		}
+-			released_arg_of_caller(env, idx);
+ 		}
++		released_arg_of_caller(env, idx);
  		return;
  	}
  	obj = find_obj(st, ref, &addr);
-@@ -1714,6 +1751,41 @@ void bpf_pad_note_args(struct bpf_func_state *callee, const struct bpf_func_stat
- 	}
- }
- 
-+/*
-+ * A call of @subprog out of @caller, a frame of @st, has a pointer in R@regno whose reference
-+ * @caller holds: its index in refs[], which is what the call can HAND OVER, see the comment at the
-+ * top. -1 if there is none, or if it is not one that changes frames without more:
-+ *   - A pointer that can be NULL: nothing is held where it is.
-+ *   - An object in the stack, a reference that was made from another one, and one that another
-+ *     one was made from: they are released in the order of refs[].
-+ *   - @subprog is recursive: the check at its entry takes a frame that holds something for one
-+ *     that got there by a jump, see check_recursion_guard() in verifier.c.
-+ */
-+int bpf_pad_handed_ref(struct bpf_verifier_env *env, const struct bpf_verifier_state *st,
-+		       const struct bpf_func_state *caller, int subprog, int regno)
-+{
-+	const struct bpf_subprog_info *sub = &env->subprog_info[subprog];
-+	const struct bpf_reg_state *reg = &caller->regs[regno];
-+	u32 i, idx, end = st->acquired_refs;
-+	struct bpf_reg_state addr;
-+
-+	if (!(env->insn_aux_data[sub->start].live_regs_before & BIT(regno)) || sub->recursive ||
-+	    !reg->id || reg->type == SCALAR_VALUE || type_may_be_null(reg->type))
-+		return -1;
-+	/* @caller cannot hand over what a frame below it acquired */
-+	if (caller->frameno < st->curframe)
-+		end = st->frame[caller->frameno + 1]->entry_refs;
-+	for (idx = caller->entry_refs; idx < end; idx++)
-+		if (st->refs[idx].type == REF_TYPE_PTR && st->refs[idx].id == reg->id)
-+			break;
-+	if (idx >= end || st->refs[idx].parent_id || find_obj(st, &st->refs[idx], &addr))
-+		return -1;
-+	for (i = 0; i < st->acquired_refs; i++)
-+		if (ref_is_child(st, i, idx))
-+			return -1;
-+	return idx;
-+}
-+
- /* What is known about the lower half of R0 at a return: BPF_RET_ZERO, NONZERO or UNKNOWN */
- static u8 ret_class(const struct bpf_reg_state *r0)
- {
-@@ -2166,6 +2238,32 @@ static u8 plan_needs_slots(struct bpf_verifier_env *env, const struct bpf_pad_pl
- 	return groups;
- }
- 
-+/*
-+ * Is the pad of @plan impossible because of a reference, BPF_PAD_GROUP_REFS: no location holds the
-+ * pointer, or nothing tells whether it is held? 'no_place' is always about a pointer. Otherwise the
-+ * reason is that of the first release at which settle_plan() stopped.
-+ */
-+static bool conflict_of_ref(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan)
-+{
-+	int i;
-+
-+	switch (plan->conflict) {
-+	case BPF_CONFLICT_NO_PLACE:
-+		return plan->no_place;
-+	case BPF_CONFLICT_CALLER_SAVED:
-+		if (plan->no_place)
-+			return true;
-+		fallthrough;
-+	case BPF_CONFLICT_NOT_ALWAYS_HELD:
-+		for (i = 0; i < plan->nr_ents; i++)
-+			if (settle_ent(env, plan, &plan->ents[i]) == plan->conflict)
-+				return class_group(plan->ents[i].class) == BPF_PAD_GROUP_REFS;
-+		return false;
-+	default:
-+		return false;
-+	}
-+}
-+
- /* The slot of bpf_res_spin_lock_irqsave() has a second word, for the irq flags */
- static int slot_words(const struct bpf_pad_note *note)
- {
-@@ -2668,9 +2766,32 @@ static void print_plan(struct bpf_verifier_env *env, int i, const struct bpf_pad
- 			plan->sections[BPF_PAD_PREEMPT]);
- }
- 
-+/*
-+ * Log that @subprog owns the references that its calls hand over in the argument registers @args,
-+ * see bpf_pad_handed_ref(). The log of an error about a reference at one of its sites says so,
-+ * because no insn of the function acquired what its pad has to release.
-+ */
-+void bpf_pad_log_handed_over(struct bpf_verifier_env *env, int subprog, u8 args)
-+{
-+	int k;
-+
-+	for (k = 0; k < MAX_BPF_FUNC_REG_ARGS; k++)
-+		if (args & BIT(k))
-+			verbose(env, "func#%d holds the reference that its call hands over in R%d\n",
-+				subprog, BPF_REG_1 + k);
-+}
-+
- /* Log what the pad of the site of @plan at @insn_idx releases, or why it cannot be generated */
- void bpf_pad_log(struct bpf_verifier_env *env, int insn_idx, const struct bpf_pad_plan *plan)
- {
-+	const struct bpf_subprog_info *sub = bpf_find_containing_subprog(env, insn_idx);
-+
-+	if (plan->conflict) {
-+		/* a release that the pad may not make is one of a pointer or of an object */
-+		if (sub->owns_args && (plan->conflict == BPF_CONFLICT_NO_RELEASE ||
-+				       conflict_of_ref(env, plan)))
-+			bpf_pad_log_handed_over(env, sub - env->subprog_info, sub->owns_args);
-+	}
- 	print_plan(env, insn_idx, plan);
- }
- 
-@@ -2790,12 +2911,22 @@ static bool jump_leaves_loop(struct bpf_verifier_env *env, int h, int n)
+@@ -1867,25 +1962,11 @@ static int irq_arg(const struct bpf_verifier_state *st, const struct bpf_func_st
+  * argument register is dead after the call, so what it had waits over the call in a hidden word of
+  * the function, the PENDING WORD.
   *
-  * Kept apart, neither call is cancelled. The calls do not say what to keep apart, because their
-  * arguments are constants, so the causes are recorded in the callee.
-+ *
-+ * No pass that keeps more apart gives the frame of the call a place for a pointer that it passed
-+ * on and kept no copy of, or a way to tell whether the callee has released it. Where that is the
-+ * conflict, see conflict_of_ref(), and the callee is one that releases what the call could hand
-+ * over, the callee asks for it, see hand_over_more() in verifier.c.
-+ * @insn_idx: the site of @plan.
+- * What a call can stand for:
+- *   - One pointer that is in R0 is what a kfunc returns. What releases it follows from its type:
+- *     states with the same pointer from different insns are the same to the main pass. The store
+- *     takes R0 as it is, so it has to be 0 when nothing comes with it.
+- *   - One section more of a class.
+- *   - Irq flags that the subprog saved where an argument of the call points, see irq_arg(). The
+- *     argument is gone behind the call: it waits in a hidden word of the function, the PENDING
+- *     WORD, which the store behind the call reads.
+- *   - One section less of a class, of those that the frame itself is in. The first slot of the
+- *     class that is not 0 is cleared.
+- *   - The lock or the irq flags that the frame holds are released: a frame with slots for them
+- *     holds one at a time, see note_acquire(), so all of those slots are cleared.
+- * A subprog that returns with something on some returns only is like bpf_res_spin_lock(): R0 has
+- * to tell, 0 or not 0 in its lower half on all returns of the one kind and the opposite on all
+- * others. Each return is noted, and subprog_take_slots() decides when all have been here. One
+- * that has released on some returns only cannot be told: no slots for the group.
+- * Anything else that comes back has no store either, and the function gets no slots for its
+- * group: two pointers, an iterator, a lock, a section that the frame is not in, more than one
+- * section.
++ * A subprog that returns with something, or releases a pointer, on some returns only has to tell by
++ * R0: its lower half is 0 on all returns of one kind and not 0 on all others. Each return is
++ * recorded here, and subprog_take_slots() decides when all are known. What a call cannot stand for
++ * costs the function its slots for the group: two pointers, an iterator, a lock, or a lock or a
++ * section that is released on some returns only.
   */
--static void note_causes(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan)
-+static void note_causes(struct bpf_verifier_env *env, int insn_idx, const struct bpf_pad_plan *plan)
+ void bpf_pad_note_return(struct bpf_verifier_env *env, const struct bpf_verifier_state *st,
+ 			 const struct bpf_func_state *caller, int call_idx, bool plain)
+@@ -1915,6 +1996,9 @@ void bpf_pad_note_return(struct bpf_verifier_env *env, const struct bpf_verifier
+ 		for (i = 0; i < nr; i++)
+ 			sub_no_slots(sub, st, BIT(class_group(ref_class(&ref[i]))));
+ 		took_locks_no_slots(env, st, callee->took_locks & BIT(caller->frameno));
++		/* the same for a reference that the frame has released for the caller */
++		if (callee->took_arg)
++			sub_no_slots(sub, st, BIT(BPF_PAD_GROUP_REFS));
+ 		goto out;
+ 	}
+ 	for (i = 0; i < nr; i++) {
+@@ -1961,6 +2045,15 @@ void bpf_pad_note_return(struct bpf_verifier_env *env, const struct bpf_verifier
+ 		takes |= BIT(BPF_PAD_GROUP_LOCKS);
+ 	else
+ 		keeps |= BIT(BPF_PAD_GROUP_LOCKS);
++	if (callee->took_arg) {
++		takes |= BIT(BPF_PAD_GROUP_REFS);
++		/* one register goes to the pending word */
++		if (head->take_arg && head->take_arg != callee->took_arg)
++			sub->no_slots |= BIT(BPF_PAD_GROUP_REFS);
++		head->take_arg = callee->took_arg;
++	} else {
++		keeps |= BIT(BPF_PAD_GROUP_REFS);
++	}
+ 
+ 	if (nr_refs == 1 && ptr->type == REF_TYPE_PTR && !ptr->parent_id)
+ 		add_ref_cand(&place, &in_r0, r0, ptr, BPF_PLACE_REG, BPF_REG_0);
+@@ -1982,6 +2075,13 @@ void bpf_pad_note_return(struct bpf_verifier_env *env, const struct bpf_verifier
+ 		else
+ 			head->nohold_r0[i] |= cls;
+ 	}
++	/* two bits: one that is not known is both */
++	if (cls == BPF_RET_UNKNOWN)
++		cls = BPF_RET_ZERO | BPF_RET_NONZERO;
++	if (takes & BIT(BPF_PAD_GROUP_REFS))
++		head->take_r0 |= cls;
++	else
++		head->keep_r0 |= cls;
+ 	head->takes |= takes;
+ 	head->keeps |= keeps;
+ out:
+@@ -2357,8 +2457,26 @@ static int subprog_take_slots(struct bpf_verifier_env *env, int s, int group)
+ 	for (i = sub->start; i < sub[1].start; i++) {
+ 		head = aux[i].pad_note;
+ 		/* a lock or section was released on some returns only: no store fits all returns */
+-		if (head && (head->takes & head->keeps & BIT(group)))
++		if (head && (head->takes & head->keeps & BIT(group)) && group != BPF_PAD_GROUP_REFS)
+ 			return 0;
++		/* a pointer that the call had in a register: R0 has to tell */
++		if (head && (head->takes & BIT(group)) && group == BPF_PAD_GROUP_REFS) {
++			if (sub->arg_refs_differ)
++				return 0;
++			if (!(head->keeps & BIT(group)))
++				head->take_cond = BPF_PAD_ALWAYS;
++			else if (head->take_r0 == BPF_RET_ZERO && head->keep_r0 == BPF_RET_NONZERO)
++				head->take_cond = BPF_PAD_IF_ZERO;
++			else if (head->take_r0 == BPF_RET_NONZERO && head->keep_r0 == BPF_RET_ZERO)
++				head->take_cond = BPF_PAD_IF_NONZERO;
++			else
++				return 0;
++			/* the pending word has the address of the irq flags over this call */
++			for (note = head; note; note = note->next)
++				if (note->by_callee && note->ent.class == BPF_PAD_IRQ)
++					return 0;
++			pend_off = -1;
++		}
+ 		for (note = head; note; note = note->next) {
+ 			if (!note->acquires || class_group(note->ent.class) != group)
+ 				continue;
+@@ -2397,8 +2515,10 @@ static int subprog_take_slots(struct bpf_verifier_env *env, int s, int group)
+ 	}
+ 	if (!nr)
+ 		return 0;
++	/* one pending word per function: it is written before a call and read after it */
+ 	if (pend_off)
+-		pend_off = -(int)bpf_stack_depth_with_slots(sub) - ++words * BPF_REG_SIZE;
++		pend_off = sub->pend_off ?:
++			   -(int)bpf_stack_depth_with_slots(sub) - ++words * BPF_REG_SIZE;
+ 	for (i = sub->start; i < sub[1].start; i++) {
+ 		for (plan = aux[i].pad_plans; plan; plan = plan->next) {
+ 			for (j = 0, left = 0; j < plan->nr_ents; j++)
+@@ -2551,13 +2671,14 @@ static int set_insns(const struct bpf_pad_note *note, int src, struct bpf_insn *
+ }
+ 
+ /*
+- * The call of @rel releases: the slot of the group that has the handle is cleared, whichever call
+- * filled it in this run. The first match ends the search: two references to one object are the
+- * same handle in two slots, and one of them is released. No match: the call was given NULL.
+- * Sections are all alike: the first slot that is not 0.
++ * Emit the insns that clear the hidden slot of what the call of @rel releases: the slot of the
++ * group that holds the same pointer, whichever call filled it. The search stops at the first match:
++ * two references to one object are the same pointer in two slots, and one of them is released.
++ * Without a match the call was given NULL. For a section the first slot that is not 0 is cleared.
++ * @scratch is a register that is dead here.
+  */
+ static int clear_insns(const struct bpf_pad_note **notes, int nr, const struct bpf_pad_note *rel,
+-		       struct bpf_insn *buf)
++		       int scratch, struct bpf_insn *buf)
  {
+ 	int i, k, n = 0, off, delta, reg;
+ 
+@@ -2566,11 +2687,10 @@ static int clear_insns(const struct bpf_pad_note **notes, int nr, const struct b
+ 			continue;
+ 		delta = rel->delta - notes[i]->ent.cand[0][0].delta;
+ 		/*
+-		 * The delta is made of constants that the program chose, the offsets of a node in
+-		 * its object. It is added in R0, which a call is about to clobber: there the JIT
++		 * The offset is a constant of the program. It is added in @scratch, where a JIT
+ 		 * blinds it like any other constant of the program. An insn on AX is not blinded.
+ 		 */
+-		reg = delta ? BPF_REG_0 : BPF_REG_AX;
++		reg = delta ? scratch : BPF_REG_AX;
+ 		for (k = 0; k < notes[i]->nr_slots; k++) {
+ 			off = notes[i]->off - k * BPF_REG_SIZE;
+ 			buf[n++] = BPF_LDX_MEM(BPF_DW, reg, BPF_REG_FP, off);
+@@ -2601,8 +2721,12 @@ int bpf_pad_insns_before(const struct bpf_subprog_info *sub, const struct bpf_pa
+ {
+ 	int n = 0;
+ 
++	/* a call is about to clobber R0 */
+ 	if (note && note->releases && (sub->slots & BIT(note->group)))
+-		n = clear_insns(notes, nr, note, buf);
++		n = clear_insns(notes, nr, note, BPF_REG_0, buf);
++	/* the pointer that the callee may release waits in the pending word */
++	if (note && (note->takes & sub->slots & BIT(BPF_PAD_GROUP_REFS)))
++		buf[n++] = BPF_STX_MEM(BPF_DW, BPF_REG_FP, note->take_arg, sub->pend_off);
+ 	for (; note; note = note->next) {
+ 		if (!note_has_slots(sub, note))
+ 			continue;
+@@ -2620,11 +2744,11 @@ int bpf_pad_insns_before(const struct bpf_subprog_info *sub, const struct bpf_pa
+ }
+ 
+ /*
+- * The insns that go after the insn of @note, the first note of the insn, which is in @sub. @notes:
+- * the @nr calls with slots.
+- * Behind a call of a subprog, see bpf_pad_note_return(): the slots of what the subprog has
+- * released are cleared, then the slots of what it returned with are filled, if R0 says that it
+- * returned with it. R1-R5 are dead there: R1 takes the address from the pending word.
++ * Emit the insns that go after the insn of @note, the first note of an insn in @sub. @notes are the
++ * @nr calls that have slots. After the call of a subprog, see bpf_pad_note_return(), the slots of
++ * what the subprog released are cleared, and then the slots of what it returned with are filled,
++ * under a test of R0 where needed. R1 and R3-R5 are dead there, and R1 takes what waited in the
++ * pending word. R2 can be the second half of what the subprog returns.
+  */
+ int bpf_pad_insns_after(const struct bpf_subprog_info *sub, const struct bpf_pad_note **notes,
+ 			int nr, const struct bpf_pad_note *note, struct bpf_insn *buf)
+@@ -2640,7 +2764,20 @@ int bpf_pad_insns_after(const struct bpf_subprog_info *sub, const struct bpf_pad
+ 		if (!(takes & BIT(g)))
+ 			continue;
+ 		rel.group = g;
+-		n += clear_insns(notes, nr, &rel, &buf[n]);
++		n += clear_insns(notes, nr, &rel, BPF_REG_3, &buf[n]);
++	}
++	if (takes & BIT(BPF_PAD_GROUP_REFS)) {
++		first = n;
++		/* the upper half of an int is not defined */
++		if (note->take_cond != BPF_PAD_ALWAYS)
++			buf[n++] = BPF_JMP32_IMM(note->take_cond == BPF_PAD_IF_ZERO ?
++						 BPF_JNE : BPF_JEQ, BPF_REG_0, 0, 0);
++		buf[n++] = BPF_LDX_MEM(BPF_DW, BPF_REG_1, BPF_REG_FP, sub->pend_off);
++		rel.group = BPF_PAD_GROUP_REFS;
++		rel.reg = BPF_REG_1;
++		n += clear_insns(notes, nr, &rel, BPF_REG_3, &buf[n]);
++		if (note->take_cond != BPF_PAD_ALWAYS)
++			buf[first].off = n - first - 1;
+ 	}
+ 	/* the frame holds one lock or set of irq flags at a time: whichever slot had it */
+ 	for (i = 0; (takes & BIT(BPF_PAD_GROUP_LOCKS)) && i < nr; i++) {
+@@ -2923,6 +3060,9 @@ static void note_causes(struct bpf_verifier_env *env, int insn_idx, const struct
  	struct bpf_subprog_info *sub = env->subprog_info;
  	int s;
  
-+	if (plan->kind == BPF_SITE_CALL && conflict_of_ref(env, plan)) {
-+		bpf_pad_for_each_callee(plan, s)
-+			sub[s].asks_args |= sub[s].releases_args;
-+	}
- 	if (plan->kind != BPF_SITE_CALL)
- 		return;
- 	bpf_pad_for_each_callee(plan, s)
-@@ -2895,12 +3026,14 @@ void bpf_pads_note_causes(struct bpf_verifier_env *env)
- 	const struct bpf_pad_plan *plan;
- 	int i, s;
- 
--	for (s = 0; s < env->subprog_cnt; s++)
-+	for (s = 0; s < env->subprog_cnt; s++) {
++	/* what try_more() in verifier.c is for, see 'ref_conflict' */
++	env->ref_conflict |= conflict_of_ref(env, plan) ||
++			     plan->conflict == BPF_CONFLICT_NO_RELEASE;
+ 	if (plan->kind == BPF_SITE_CALL && conflict_of_ref(env, plan)) {
+ 		bpf_pad_for_each_callee(plan, s)
+ 			sub[s].asks_args |= sub[s].releases_args;
+@@ -3030,6 +3170,7 @@ void bpf_pads_note_causes(struct bpf_verifier_env *env)
  		env->subprog_info[s].below_conflict = false;
-+		env->subprog_info[s].asks_args = 0;
-+	}
+ 		env->subprog_info[s].asks_args = 0;
+ 	}
++	env->ref_conflict = false;
  	for (i = 0; i < env->prog->len; i++)
  		for (plan = env->insn_aux_data[i].pad_plans; plan; plan = plan->next)
  			if (plan->failed || (plan->used && plan->conflict))
--				note_causes(env, plan);
-+				note_causes(env, i, plan);
- 	note_causes_below(env);
- 	/* The caller checks the limits before the next pass. This is for a load that ends here. */
- 	bpf_check_limits(env);
+diff --git a/kernel/bpf/states.c b/kernel/bpf/states.c
+index d80262956446..18f82546fa09 100644
+--- a/kernel/bpf/states.c
++++ b/kernel/bpf/states.c
+@@ -667,5 +667,9 @@ bool bpf_state_subsumes(struct bpf_verifier_env *env, const struct bpf_verifier_
+ 				       bpf_frame_insn_idx(old, i)))
+ 			return false;
+ 
+-	return bpf_equations_subsume(env, old, cur);
++	if (!bpf_equations_subsume(env, old, cur))
++		return false;
++	/* @old may stand for @cur from here on, see bpf_pad_states_meet() */
++	bpf_pad_states_meet(env, old, cur);
++	return true;
+ }
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 34238772cc7a..602d058dc107 100644
+index 602d058dc107..ab7658f943bb 100644
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
-@@ -1624,13 +1624,23 @@ static int acquire_irq_state(struct bpf_verifier_env *env, int insn_idx)
- 
- static void release_reference_state(struct bpf_verifier_state *state, int idx)
- {
--	int last_idx, fr;
-+	struct bpf_func_state *frame;
-+	int last_idx, fr, i;
- 	size_t rem;
- 
- 	/* the frames that were entered with it don't hold it ever since */
--	for (fr = 0; fr <= state->curframe; fr++)
--		if (idx < state->frame[fr]->entry_refs)
--			state->frame[fr]->entry_refs--;
-+	for (fr = 0; fr <= state->curframe; fr++) {
-+		frame = state->frame[fr];
-+		if (idx < frame->entry_refs)
-+			frame->entry_refs--;
-+		/* arg_refs[] has 1 + an index of refs[]: clear the released one, shift the rest */
-+		for (i = 0; i < MAX_BPF_FUNC_REG_ARGS; i++) {
-+			if (frame->arg_refs[i] == idx + 1)
-+				frame->arg_refs[i] = 0;
-+			else if (frame->arg_refs[i] > idx + 1)
-+				frame->arg_refs[i]--;
-+		}
-+	}
- 
- 	/* IRQ state requires the relative ordering of elements remaining the
- 	 * same, since it relies on the refs array to behave as a stack, so that
-@@ -11843,6 +11853,10 @@ static bool func_is_on_its_own(struct bpf_verifier_env *env, struct bpf_verifier
- 			return false;
- 		if (arg_needs_caller(env, state, sub, &caller->regs[i]))
- 			return false;
-+		/* A call that hands a reference over is verified in the frames of its caller. */
-+		if ((sub->owns_args & BIT(i - BPF_REG_1)) &&
-+		    bpf_pad_handed_ref(env, state, caller, subprog, i) >= 0)
-+			return false;
- 	}
- 	/* callx of one function of a set asks before it is checked that the arguments are there */
- 	for (i = 0; i < bpf_in_stack_arg_cnt(sub) && i < caller->out_stack_arg_cnt; i++) {
-@@ -12059,6 +12073,41 @@ int bpf_flow_return(struct bpf_verifier_env *env, struct bpf_verifier_state *cal
- 	return 0;
+@@ -12099,6 +12099,8 @@ static void hand_over_refs(struct bpf_verifier_env *env, struct bpf_verifier_sta
+ 		if (idx < 0)
+ 			continue;
+ 		callee->arg_refs[i] = idx < U8_MAX ? idx + 1 : 0;
++		if (!bpf_pad_reg_is_handle(&caller->regs[BPF_REG_1 + i], &state->refs[idx]))
++			callee->args_off |= BIT(i);
+ 		if (!(owns & BIT(i)))
+ 			continue;
+ 		ref = state->refs[idx];
+@@ -24442,16 +24444,12 @@ static int log_failing_path(struct bpf_verifier_env *env, struct bpf_snapshot *i
  }
  
-+/*
-+ * The call that made the current frame of @state has pointers in its argument registers whose
-+ * references the caller holds, see bpf_pad_handed_ref(). The frame notes each of them, for
-+ * bpf_pad_note_release(). Where the function owns the argument, see hand_over_more(), the call
-+ * HANDS the reference OVER, see kernel/bpf/pads.c: its entry goes to the end of refs[], where what
-+ * a frame acquires is, and the frame of the callee was entered without it. All that looks at
-+ * refs[] takes the reference for one of the callee from here on: its landing pads release it, and
-+ * when it returns with the reference the caller holds it again, as it holds what a callee acquired
-+ * and returned with. The id stays, so the registers of every frame mean what they meant, and the
-+ * locks and irq flags stay in their order.
-+ * No store follows a reference from one frame to another: the functions on the stack get no hidden
-+ * slots for references.
-+ */
-+static void hand_over_refs(struct bpf_verifier_env *env, struct bpf_verifier_state *state)
-+{
-+	const struct bpf_func_state *caller = state->frame[state->curframe - 1];
-+	struct bpf_func_state *callee = state->frame[state->curframe];
-+	u8 owns = env->subprog_info[callee->subprogno].owns_args;
-+	struct bpf_reference_state ref;
-+	int i, idx;
-+
-+	for (i = 0; i < MAX_BPF_FUNC_REG_ARGS; i++) {
-+		idx = bpf_pad_handed_ref(env, state, caller, callee->subprogno, BPF_REG_1 + i);
-+		if (idx < 0)
-+			continue;
-+		callee->arg_refs[i] = idx < U8_MAX ? idx + 1 : 0;
-+		if (!(owns & BIT(i)))
-+			continue;
-+		ref = state->refs[idx];
-+		release_reference_state(state, idx);
-+		state->refs[state->acquired_refs++] = ref;
-+		bpf_pad_no_slots(env, BPF_PAD_GROUP_REFS);
-+	}
-+}
-+
  /*
-  * Call of a static subprog. Unless the callee is verified on its own it is
-  * verified in the context of the caller, hence set up a new frame and
-@@ -12107,6 +12156,7 @@ static int check_static_func_call(struct bpf_verifier_env *env, int subprog,
- 	err = setup_func_entry(env, subprog, *insn_idx, set_callee_state, state);
- 	if (err)
- 		return err;
-+	hand_over_refs(env, state);
- 
- 	bpf_diag_record_scrub(env, &caller->regs[BPF_REG_0], BPF_DIAG_MOD_CALLER_SAVED);
- 	clear_caller_saved_regs(env, caller->regs);
-@@ -24228,10 +24278,14 @@ static int check_funcs(struct bpf_verifier_env *env, struct bpf_snapshot *initia
- 	u32 level = env->log.level;
- 	int i, ret;
- 
--	/* see settle_late_unwinds() */
--	for (i = 1; i < env->subprog_cnt; i++)
-+	for (i = 1; i < env->subprog_cnt; i++) {
-+		/* did_unwind and did_cancel of a global subprog go to the next pass. */
- 		if (bpf_subprog_is_global(env, i))
- 			initial->subprogs[i].did_unwind |= env->subprog_info[i].did_unwind;
-+		/* releases_args adds up. asks_args is that of the last pass with an error. */
-+		initial->subprogs[i].releases_args |= env->subprog_info[i].releases_args;
-+		initial->subprogs[i].asks_args = env->subprog_info[i].asks_args;
-+	}
- 	restore_snapshot(env, initial);
- 	kvfree(env->callx_edges);
- 	kvfree(env->callx_index.slots);
-@@ -24387,6 +24441,34 @@ static int log_failing_path(struct bpf_verifier_env *env, struct bpf_snapshot *i
- 	return ret;
+- * No pass is going to keep more apart, and the last one that had an error had a conflict that a
+- * function which releases what its call could hand over asks for: 'asks_args', see note_causes()
+- * in pads.c. From the next pass on the function owns such a reference while the call lasts, see
+- * hand_over_refs(), and its landing pads release what the frame of the call has no place for.
+- * That is no partition. It changes which frame releases, in every pass that follows, and a
+- * program that loads without it could load with other landing pads, or not at all: a callee
+- * that keeps no copy has no place either. So it is tried where the program would be rejected
+- * and nowhere else: what loads without it loads as it did.
+- * A function only ever owns more, so this comes to an end.
+- * Returns true if a function owns more than before.
++ * Called when the load would end in a reject. A function asks for an argument ('asks_args', see
++ * note_causes() in pads.c) if it releases a reference that its caller holds and the last pass with
++ * an error failed at the landing pad of its call. From the next pass on the function owns that
++ * reference from its entry, see hand_over_refs(). A hand-over can cost a location, where the
++ * caller has one for the pointer and the callee has none, so it is tried only here: a program that
++ * loads without it loads as before. Returns true if a function owns more than before.
+  */
+ static bool hand_over_more(struct bpf_verifier_env *env, struct bpf_snapshot *initial)
+ {
+@@ -24469,6 +24467,55 @@ static bool hand_over_more(struct bpf_verifier_env *env, struct bpf_snapshot *in
+ 	return more;
  }
  
 +/*
-+ * No pass is going to keep more apart, and the last one that had an error had a conflict that a
-+ * function which releases what its call could hand over asks for: 'asks_args', see note_causes()
-+ * in pads.c. From the next pass on the function owns such a reference while the call lasts, see
-+ * hand_over_refs(), and its landing pads release what the frame of the call has no place for.
-+ * That is no partition. It changes which frame releases, in every pass that follows, and a
-+ * program that loads without it could load with other landing pads, or not at all: a callee
-+ * that keeps no copy has no place either. So it is tried where the program would be rejected
-+ * and nowhere else: what loads without it loads as it did.
-+ * A function only ever owns more, so this comes to an end.
-+ * Returns true if a function owns more than before.
++ * The answer would be REJECT. What is tried then, each step where the one before it has nothing
++ * more to give:
++ *   - Calls hand over what the last pass with an error asks for, see hand_over_more(). That
++ *     stores nothing at run time.
++ *   - A call clears the hidden slot of a reference that its callee releases, see
++ *     took_ref_of_caller() in pads.c. These are stores on the normal path, so hand-over comes
++ *     first. Once on, it stays on for the load.
++ *   - What was handed over is taken back, once: a callee that holds what it was handed can be
++ *     what stands in the way, where its landing pad would release under a lock of the caller.
++ *     The caller releases then, out of its hidden slots, and from there on calls hand over
++ *     again what the passes ask for.
++ * The last two are only for a load in which a callee released a reference that its call had in
++ * a register, and whose last pass with an error had a landing pad that has no place for a
++ * reference, cannot tell whether it is held, or can call nothing that releases what the frame
++ * holds: any other program is rejected as it was. They happen once per load, and a function
++ * only ever owns more in between, so this comes to an end.
++ * Each step costs at most about as many passes as the round before it took: a round starts from
++ * what is kept apart and ends as soon as the program loads. A program whose calls hand over
++ * again after the take-back pays those rounds a second time.
++ * Returns true if the passes are to go on.
 + */
-+static bool hand_over_more(struct bpf_verifier_env *env, struct bpf_snapshot *initial)
++static bool try_more(struct bpf_verifier_env *env, struct bpf_snapshot *initial)
 +{
-+	bool more = false;
-+	u8 args;
++	bool owned = false;
 +	int s;
 +
-+	for (s = 1; s < env->subprog_cnt; s++) {
-+		args = env->subprog_info[s].asks_args & ~initial->subprogs[s].owns_args;
-+		initial->subprogs[s].owns_args |= args;
-+		more |= args;
++	if (hand_over_more(env, initial))
++		return true;
++	if (!env->ref_conflict || !env->could_take_refs)
++		return false;
++	if (!env->takes_refs) {
++		env->takes_refs = true;
 +		if (env->log.level & BPF_LOG_LEVEL2)
-+			bpf_pad_log_handed_over(env, s, args);
++			verbose(env, "calls clear the hidden slots of what their callees release\n");
++		return true;
 +	}
-+	return more;
++	if (env->handed_back)
++		return false;
++	env->handed_back = true;
++	for (s = 1; s < env->subprog_cnt; s++) {
++		owned |= initial->subprogs[s].owns_args;
++		initial->subprogs[s].owns_args = 0;
++	}
++	if (owned && (env->log.level & BPF_LOG_LEVEL2))
++		verbose(env, "no call hands a reference over\n");
++	return owned;
 +}
 +
  /*
   *          pass 0: join all numbers
   *                    |
-@@ -24419,6 +24501,10 @@ static int log_failing_path(struct bpf_verifier_env *env, struct bpf_snapshot *i
-  * The log has the failing path. If there is none, or if it has a guess and the error of a pass
+@@ -24502,9 +24549,9 @@ static bool hand_over_more(struct bpf_verifier_env *env, struct bpf_snapshot *in
   * is real, the log has the basic block of an error. Below level 2 the later passes and the
   * path-sensitive runs write no log. The one that gives the log runs once more.
-+ *
-+ * Where the answer would be REJECT and the last pass with an error had a conflict that a call
-+ * which hands a reference to its callee can settle, the callee owns the reference from the next
-+ * pass on, see hand_over_more(), and the passes go on with what is kept apart.
+  *
+- * Where the answer would be REJECT and the last pass with an error had a conflict that a call
+- * which hands a reference to its callee can settle, the callee owns the reference from the next
+- * pass on, see hand_over_more(), and the passes go on with what is kept apart.
++ * Before the answer is REJECT, try_more() lets calls hand references over to their callees and
++ * clear hidden slots for what their callees release. If it finds something to try, the passes
++ * continue with what is kept apart.
   */
  static int do_check_all(struct bpf_verifier_env *env)
  {
-@@ -24428,7 +24514,7 @@ static int do_check_all(struct bpf_verifier_env *env)
- 	struct bpf_snapshot *initial, *good_pass = NULL;
- 	int ret, more, path_err = 0, err = 0;
- 	bool guess = false, real;
--	u64 max_cost = 0;
-+	u64 max_cost = 0, load_max_cost = env->max_cost;
- 
- 	initial = save_snapshot(env, NULL);
- 	if (!initial || bpf_precision_init(env)) {
-@@ -24527,6 +24613,13 @@ static int do_check_all(struct bpf_verifier_env *env)
- 		if (!last)
+@@ -24614,7 +24661,7 @@ static int do_check_all(struct bpf_verifier_env *env)
  			continue;
  reject:
-+		/* There is more to try: the passes continue, with the limit of the load. */
-+		if (!limit && hand_over_more(env, initial)) {
-+			path_err = 0;
-+			guess = logged = false;
-+			env->max_cost = load_max_cost;
-+			continue;
-+		}
- 		if (logged || !quiet || (limit && !env->pass))
- 			break;
- 		/* Run a pass with an error once more, for the log. It has a limit of its own. */
+ 		/* There is more to try: the passes continue, with the limit of the load. */
+-		if (!limit && hand_over_more(env, initial)) {
++		if (!limit && try_more(env, initial)) {
+ 			path_err = 0;
+ 			guess = logged = false;
+ 			env->max_cost = load_max_cost;
 -- 
 2.53.1-Meta
 
