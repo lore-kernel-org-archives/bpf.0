@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100232;
-	b=e/N5HOD1m2tGb7qdaE5O1u1nMjRgRIXimyVOq+CnH2oM5ri4deMpWjOBxeE4bXXn/36n
-	 ZYaKeaLgK+z//UlucfifPGwXmlTmHlkFRQ1B9n+GQ2g4sjIvdXk8Q/Yazkx81pm7FYOC8
-	 VVsxEZU3L9u4SHfQAJgCFcsI2/uBesUrs6eb9VlW3q2aizszmj6doVTfQW/xCxIm12UYu
-	 VWaZ3E757CxegMwP8XNCKz+5bHHt38jrNXWBA5d5wNlLAMOwox7oGJ/20tBbZ3kTb2i/a
-	 CPyYhY+R2WnQoKiLTZeBtvUSF+Ty5dg2nRvStG25AoeIVZneYt1OYwWIlsGdCQzEGvg==
+	t=1796100326;
+	b=fMJjNTFxvlzcPdgd0v9Bzyvh6qQded65n8cLQjbBJzWpmsKCw0jSRCQAb2EUfvaiC2hd
+	 WxdfHci9eFsF+86OQGC69VhAU3LFiq4vYg7jwELclCmF/9xOHI8LCMNMbqt2F55jnELRO
+	 golz2yNc7ox2ii77tqR8czTfiIE+0Qgkpf03bALX2g8rASAtnSLFDDuDB/LfcWy2ICIHc
+	 6IUuKmEtTtn3XgqYQC+GYw5Lm5KqgvAXun48zjJQAP+OZs+mxXVTCRS/XCRx0Kl30PPWm
+	 7zu2wiwndnOKTc0dEoQGhhVccjkrWj+O4S6FxRVQZ7sGCcJ/082d5eIiat/90nEE+rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100232;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=LA2cPqB2XjRXTGfVMHy+VPtgREBa+cbpDzViWUOFeoI=;
-	b=0ZVKVhqQLSLniPjc50jGKQakqmqVP3Uo37FQAIigpPNbwGULDC0xOkgN5iWJKCkJo+d6
-	 t87VE8aR61YADOhxqcDfyDCOWES1kp8feRsLDjwdfc4SJxuu0PZeF3wSmj3la/lvt+PVc
-	 oTmErxw5BZpBzY0AcjkcwVWo47DM/WBUpQzWYX70xJ+/O9pWQheNgwEnJh41lJpf6rl31
-	 +MoS+Ur/Hvxzs0v//E7IVkhf4LvVl1FkRvlccsrlN+Ftg2tfhTl7xiOU04BBC8zF9cIde
-	 JUeVFeNt3qlHDFUNnwnrrSEiHFWBgOwsp13DAOsHK9ruYbFT8rxgAC+HdIASpwLtOdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100326;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=uxIkHOrluOzm3OSl+sHiwg4VZyc2RdNY2FKMq2zWCII=;
+	b=y83tIotr6IjLKMnzGvbYxnwVH4tXQlWJeGVa7vPzbhyJm+Da2cmE+zEDHLHPQW9wEgwV
+	 UP1vG+UwoaptQB4Tg59LFOSSxcYFVIs1PhkhtoBb8CX0DvoAUq4JWBjtb4p6T2EBpKkDD
+	 RS8ZjRj1d2M0OU3UN/Ufhdl45LyPWFmZIOsiROQiWDpL33xpD+B7r2quUctczSmZukqcu
+	 Yon/o2RxB0qpZ6KzgvvS1Ri3n9PeVTe0cT40BJeNKJY4WoWEi4YBgfn1vMsuAtsYn2ZDJ
+	 BEBsQnt0owDRRy8fpYYjJS+mI6upKEGjHFcOQh0SI5yO3cqUXUEKtg9YJS3EIofgAJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ml7U6oLE;
-	arc=none smtp.remote-ip=74.125.231.74
-Received: from mail-oa2-f10.google.com (mail-oa2-f10.google.com [74.125.231.74])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UeR6fWkp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F31606A329
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:43:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33F31606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6CF1606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ml7U6oLE
-Received: by mail-oa2-f10.google.com with SMTP id 586e51a60fabf-4b592eda75aso3100579fac.0
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:43:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796100231; x=1796705031; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LA2cPqB2XjRXTGfVMHy+VPtgREBa+cbpDzViWUOFeoI=;
-        b=Ml7U6oLEkCBIRszd3LY3xcx9tj3dxYHE2CVnFSMkrD3YC59PCIXqzlZ3HMrFIL6CCL
-         RxsVW5TGWA1atuibTKIVyNOZiSRMIMQU9Ckf7tq+tiB7qjs0R6fVmpx5TtyoNOYoL4p0
-         zCEbv4k57/ruMkJS1bP88/5jtWwojauq8YK2Fcw0ZvDYuggK/VCQ/jtnwnLbATeI7g6o
-         Cu3OQndQMbb0FGi5oru6S6177pjLmvVipRZMPNmDLCSa+Ir6cxA1wF/lqs6FEYln0O/5
-         K5MkPo343etXF8uX9NDbngKYozSRcufuWRYRDpx9E6Yfpfiy4Q/V+jiWhre38WSK+umA
-         WjWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796100231; x=1796705031;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LA2cPqB2XjRXTGfVMHy+VPtgREBa+cbpDzViWUOFeoI=;
-        b=UHkt7v1rMYXpRlXc81W2xSDPeGd8yNTm0PsbVE3BPUwgdUFmsp+N5zUBHpRab2gLVe
-         r7mku4ZnzbhmIaU6Ao9xKl06Ktx2Fh+nUKoZjyR7CglqcYOPhP530ghsydlIE3x1Mtal
-         YVApnLF2VpPFXcufrVOgMHDoktEsdvqJUC3fmIjz+1VhvC3HfWQlRMexwzUxvh3aZLMB
-         RZxEzUsuE+RyDGb0zN2VQe2w5laDdtIvhUvT+Ny1qBwZ4455N1OXp5W7pjumx0msPbdd
-         DBfZrM7fgn28lyUYzXK0gLgK+HNPNw7fbdDIniOgmCQPq/AeWY18yB+Vr2ae7yO0S24o
-         uNyQ==
-X-Gm-Message-State: APuU4Z8uvG3M3v7WiYGK3aKEMal9i++HACpE5zwQ5OlbDhVSICrwn5Tt
-	KTrRfF4gDZTp9Xzef9oNysktwbw/aXc3U6Gvmclrw1QkQIffHBgALBcQD50zKOOGvbM=
-X-Gm-Gg: AZFdTZeOVEVUA+C360bn0GUWkQNW9g17330gUH2VKW67mMBkDD/kHElYUxp96lh4TPv
-	GZwpsoJzZmP1BWN9DHp1dmENwGPuTdwwa0xgPvX2CUg6aUK4Zkrtghf0NBV0BQJMzKwDhMbeAta
-	Bt1oeLoB0m30J3IaCDJvk87TkHHSDj+f/D5wg/OdCq1+IYkckO0R+DtTDxeul4KH1jpH6PsfRK6
-	cUaS2N8z9kvBhOlsQlMoKQESOFOeCDhUY1YB3NFyrzzMZb3302/fQfoUbroS9Ca2kxGFcVsj2N6
-	JthAutm67hfK2u26hmQHYu5ySZzdAMShLrPZZFTQkxKirypTM54DVc/qv3vCMYk9Jr1GO8io5+A
-	YLYQd7PKpw2id+iZTwCN+1MwzENNBgAYPDZ8zrXWAKCz7qxFtBzTBeuHNdd7z+ftxF8WJ7Vn53Q
-	jCGMfpJh+kN9CpmMF+kNqfb/tkxfjMGdxvHgMGvSQBqk5Zr403swzD+g1miFeEJn8oD38TeSpuM
-	Qn992RQaCrhfKpeM+DJgmGhmnYw1aq27XBk/OiZfmPsJWCbfDM7rJf8C5daK3/knn7GiPyqE223
-	doA/OXhGXZNpwNbd7VfrZX6owqY2duzlWMC1s8WWdP7aIjkN+HgcF2CjDYCNV7JMV1K236xgepq
-	Qm2LxzTVJn9w51wibwpuT9DTyuMorD+i7+5Q=
-X-Received: by 2002:a05:6870:c26e:b0:47b:7709:5568 with SMTP id 586e51a60fabf-4bc8259a824mr33562432fac.10.1796100231234;
-        Mon, 30 Nov 2026 20:43:51 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:c::])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5fc97bb2sm30451795fac.9.2026.11.30.20.43.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:43:49 -0800 (PST)
-From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-To: bpf@vger.kernel.org
-Cc: Tejun Heo <tj@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	kkd@meta.com,
-	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 73/73] sched_ext: Treat a cancelled program as a scheduler error
-Date: Tue,  1 Dec 2026 05:39:40 +0100
-Message-ID: <48315625f3762d677648ac0786736eec034c54c2.1796099738.git.memxor@gmail.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <cover.1796099737.git.memxor@gmail.com>
-References: <cover.1796099737.git.memxor@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UeR6fWkp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C7841F00893;
+	Tue,  1 Dec 2026 04:45:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796100325;
+	bh=uxIkHOrluOzm3OSl+sHiwg4VZyc2RdNY2FKMq2zWCII=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UeR6fWkpw+AfnGtk2Xr03ubfk66ZkcY9oJT/S+FPixosQw5ZB0FnoXOYGGVznhDFE
+	 bEEodUGlyt6GhGgO1S7PCj/sNz1WuI9HQUvMyFPQpCW58jXHL5BjHQDbftfyCkrxcg
+	 Q3QoXPd4zgrf7ljUAIPja+K4kxALCgiwS91EJ0R7hw7CycxDRPSAAD2Vub0jpMuYSj
+	 YBxnofffPiNMZgkG0lBfiyvXYxvaHX6IopQEtuzgPjX13fGO64GtixuGV18im2n2wK
+	 mA4wczK0gT9kq+7JL+tlVrrdKq6KnMOSumbKicM2idXpLPmwT5tOo0uuHDwJSb3Cw/
+	 6j2J8CoLpdh+w==
+Message-ID: <sashiko-outbox-242539@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/6] fs: add fs_dp BPF struct_ops for file data
+ placement
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Naohiro Aota" <naohiro.aota@wdc.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261201043452.3866039-2-naohiro.aota@wdc.com>
+References: <20261201043452.3866039-1-naohiro.aota@wdc.com>
+ <20261201043452.3866039-2-naohiro.aota@wdc.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 04:45:25 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -103,105 +60,49 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3903; h=from:subject:message-id; bh=6gQ+PxzhB3IuVRhRMbQfBi8Jb1r+/mmc5SlO6uG52Zk=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb4kwv6Zt6MqXvY/ldK9UR6SecF6oZ3bAL/umjbboqZMW v3Z3lLIwiHExyIopspT838dkfKLyd6DtMm6YOaxMIEMYuDgFYCLzDzD8U7nEqv7k5LyybV932CzeUn f2wGX2r27NYsu1z90/OE0h6hsjw7anP75N3Gu+rWn6ZyUP11MbbwjO0tHdcOpORvqL+d3WQTwA
-X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
-Content-Transfer-Encoding: 8bit
 
-The kernel can now cancel a BPF program. It ends the program early at a
-loop that runs out of time, at a fault in arena or at bpf_throw(). The
-program returns a default value, which is 0 for a program of a scheduler,
-and does not finish its work.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] fs: missing __nullable suffix on fa parameter in
+  __fs_dp_file_open()
+--
 
-Currently sched_ext keeps calling a scheduler whose program was cancelled,
-until the watchdog finds a task that has not run:
+commit 70c18d0e6fb82f627357fe30e49bdb298b3c5a44
+Author: Naohiro Aota <naohiro.aota@wdc.com>
 
-  void BPF_STRUCT_OPS(cs_enqueue, struct task_struct *p, u64 flags)
-  {
-          nr_enqueued++;          <- in arena, the page is gone
-          scx_bpf_dsq_insert(p, SCX_DSQ_GLOBAL, slice, flags);
-  }
+fs: add fs_dp BPF struct_ops for file data placement
 
-ops.enqueue() is cancelled at the fault, and the task gets into no queue.
-A cancelled ops.select_cpu() returns 0, which is a CPU, and a cancelled
-ops.init_task() returns 0, which is success.
+This commit adds the fs_dp_ops BPF struct_ops interface and registry so a
+BPF program can select a write lifetime hint when a file is opened for
+writing.
 
-The BPF core calls ->cancelled() of struct bpf_struct_ops when a program of
-the struct_ops was cancelled. Implement it for sched_ext_ops and
-sched_ext_ops_cid. It finds the scheduler of the program with
-scx_prog_sched() and calls scx_error() for it, so the error goes exactly
-where scx_bpf_error() of that program would go. The first cancelled
-program disables the scheduler, with a runtime error:
+> diff --git a/fs/fs_dp.c b/fs/fs_dp.c
+> new file mode 100644
+> index 0000000000000..1c370f6ffa42b
+> --- /dev/null
+> +++ b/fs/fs_dp.c
+[ ... ]
+> +static int __fs_dp_file_open(const struct file *file, unsigned long pare=
+nt_ino,
+> +			     const struct file_kattr *fa,
+> +			     struct fs_dp_file_open_res *res)
+> +{
+> +	return 0;
+> +}
 
-  program <name> (ops.<member>, id <id>) was unwound, see its stderr stream
+[Severity: High]
+Should the fa parameter in __fs_dp_file_open() (and struct fs_dp_ops) be
+named fa__nullable?
 
-The stderr stream of the program says why the kernel cancelled it.
+The comment on struct fs_dp_ops in include/linux/fs_dp.h states that fa
+may be NULL if the filesystem does not provide file attributes.  However,
+prepare_arg_info() and btf_ctx_access() check the BTF parameter name on
+the cfi_stubs function for the __nullable suffix.  Without fa__nullable,
+the verifier marks fa as a non-NULL PTR_TO_BTF_ID | PTR_TRUSTED pointer
+instead of adding PTR_MAYBE_NULL, allowing a BPF program to dereference
+fa without a NULL check and trigger a kernel NULL pointer dereference when
+a filesystem passes NULL.
 
-->cancelled() runs in the context of the cancelled program. scx_error() is
-safe there: it takes no lock and can be called under the rq lock, in a
-timer callback and in NMI.
-
-Two things stay as they are:
-
-- The callbacks of the scheduler are still called until the disable path
-  has finished, as after scx_bpf_error() today.
-- A cancelled program for which scx_prog_sched() finds no scheduler is not
-  reported.
-
-Cc: Tejun Heo <tj@kernel.org>
-Co-developed-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
----
- kernel/sched/ext/ext.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
-
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index efa1d01d03af..3a5928e1a500 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -9435,6 +9435,25 @@ static int bpf_scx_validate(void *kdata)
- 	return 0;
- }
- 
-+/*
-+ * @prog, an op of a scheduler or an async callback of one, was unwound.
-+ * The op returns 0 without having computed it, which would be taken for a
-+ * CPU or for success, so this is as fatal to the scheduler as scx_bpf_error().
-+ * The rq lock of the op's caller may be held here. scx_error() only
-+ * claims the exit and leaves the disabling to irq_work and the helper kthread.
-+ */
-+static void bpf_scx_cancelled(const struct bpf_prog *prog)
-+{
-+	struct scx_sched *sch;
-+
-+	guard(rcu)();
-+
-+	sch = scx_prog_sched(prog->aux);
-+	if (sch)
-+		scx_error(sch, "program %s (ops.%s, id %u) was unwound, see its stderr stream",
-+			  prog->aux->name, prog->aux->attach_func_name, prog->aux->id);
-+}
-+
- static s32 sched_ext_ops__select_cpu(struct task_struct *p, s32 prev_cpu, u64 wake_flags) { return -EINVAL; }
- static void sched_ext_ops__enqueue(struct task_struct *p, u64 enq_flags) {}
- static void sched_ext_ops__dequeue(struct task_struct *p, u64 enq_flags) {}
-@@ -9528,6 +9547,7 @@ static struct bpf_struct_ops bpf_sched_ext_ops = {
- 	.init = bpf_scx_init,
- 	.update = bpf_scx_update,
- 	.validate = bpf_scx_validate,
-+	.cancelled = bpf_scx_cancelled,
- 	.name = "sched_ext_ops",
- 	.owner = THIS_MODULE,
- 	.cfi_stubs = &__bpf_ops_sched_ext_ops
-@@ -9605,6 +9625,7 @@ static struct bpf_struct_ops bpf_sched_ext_ops_cid = {
- 	.init = bpf_scx_init,
- 	.update = bpf_scx_update,
- 	.validate = bpf_scx_validate,
-+	.cancelled = bpf_scx_cancelled,
- 	.name = "sched_ext_ops_cid",
- 	.owner = THIS_MODULE,
- 	.cfi_stubs = &__bpf_ops_sched_ext_ops_cid
--- 
-2.53.1-Meta
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201043452.3866=
+039-1-naohiro.aota@wdc.com?part=3D1
