@@ -1,113 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796109374;
-	b=ltnk3DwTnXtVaVuaTEoWjch/Mcf7ONDA7+X9yzw/wBizLIz36VPMGwxPwD7ZmFq+rh5U
-	 oblbumF0F8fDqMMpL1z5vYOp3w+G0udCTN3SF5hKpX582+SzUof+PuToaLBVE36TOkcpa
-	 ctsnES51GVfa+d0z2cqmayskLEVbzNyR+6pdsyCKSbHWZqGA0lCULYR6DOkb8MlOx4rnL
-	 amnJBBd/rhuTxtBgYEPTYnNZMY2o+HqQETzkoA2stQ4bDIS/c1RuUKuNAqgp2hPPNqqg4
-	 YyzniEH6GzPh3XBRdTJIXRuUD77+IFQKistZrArjHEwS/zPhQvmlZ307QLAnf2LCfmg==
+	t=1796109424;
+	b=QdmpDoFSxujfnTQsnh/OVtEir/r5xnuH9pAO9etvXkSbpJOIn/FC/6bCibM8a/MMIEzG
+	 bhLGzBp0Dwu4yzwJDZuQ22ZdIwhaBo5xLfBuk0tr1Z6fsneBgB7BRqJoMFfzhamRvAZwJ
+	 5uqYsKWt1ALHvk/i2LJqZCEre44gOqXQaDfnDu8iRAzsie72MfAsq/Rl7HjbPaPXQCUNm
+	 OQJCNGPxqAkpAP79w0RF5ez5luKK2+SAcRvUU9CkoSbs6EmuHWPyBLdFyDAdQA2MCGiu7
+	 WPqJMkqTOOG6EyxcIvo13Ivh1+Vw0RodwAWev/1CcKYAp+D0CI4LmGImzqHy8cOoHnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796109374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109424;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nu6KyfgRoJbfPhejdKDYVFE1rytq3/qsVbcDolO2Lsg=;
-	b=fRhxzjMFbk5hESTV/r8+0wweFwgsacYIAWEZ7zoJ+u4VfU6hNq4TD1rGVH40KNNJWlx9
-	 WxoxAyj60xTTWGx9KQ5Rnq6lSFo7c7pHEIaduD+6FNbV9/9jowRKxCdrbXdtDK58wnKNL
-	 ATVFUfxqkunJ1rgsj6I/bVoGk0HQFZbAw9qXTgkNBpUR9gcbJ7/3YZf0VeMVTUomgzKLs
-	 cm/C+Ptbvy+3vUNwlux40Ldc75RrPQZPP23mmPFDlb7f6zlR3djA+aiBIqAfW7ZGNHGDK
-	 MdPeeyElXZlHQfOY70yqaAtug0bKmhq30v1Vyy6Tgcl0Nq+0A0S0zPzVke6S8ZmBK5w==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=KXCTsRp7Z37OAv8qQjZfOyrXSd8eOs5tpuYp56Zo53k=;
+	b=3QvwM6d9o68wqrmf/fFZnvNzaPGDj6MCHOC0+cDTi+nOqo2sZjbOetoYFydip7Ambkki
+	 VPMxa0V+pQrEDbh+YAKo5ijehNTXXHjBtla4ejk94v6/SeFGGIbC8Q7GLtwXPooIEwcCe
+	 1b9wG7ACS++5axIkj6bVgdfkZTkMoCnf+qO4PnCwgtYmA6o9txwQK+HpVoF/x606jJCF0
+	 l+Rc3dMvpqMojJecp5M8qxI7PiPN0Iv2geFYUM8ReBSERFX0ks8uHIJ3fAIf5h3t377e6
+	 Ub5DY+fkNBAVk1ym4wZKE08HuvnTbSAxUTJPcl/6B79Q3y2kHkSfP6Xg2Tun6fywMwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wlnUWmz4;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="F5Xz/Wz6";
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9802C606A6A2
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 07:16:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9802C606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 178EF606A691
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 07:17:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 178EF606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wlnUWmz4
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c504707acfeso127086666b.1
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 23:16:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F5Xz/Wz6
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-375bac6bd21so10887559eec.0
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 23:17:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796109372; x=1796714172; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nu6KyfgRoJbfPhejdKDYVFE1rytq3/qsVbcDolO2Lsg=;
-        b=wlnUWmz48yNi6CX9g8kUblkkfPak4hcasgEG3r5ZSfh+/ewu4PsBD0R0wjSs0/VIoa
-         8vpomULVoLjjcjlo6b3RdCxHJUvN2GKtfWwclq1VZfzxa0IaNkijbrJR7hRXW2y1+JkJ
-         G4KhM14j8vmVYJ13lmWjsj+jamLWighlkOrOzvyNwk5p2u1SN49yKRB1wdne+rf3oBsY
-         KctLxrJ5mklynJen5lInOqAvs4RJZLXRFNvL7wtdSDeCqVW3dA0SKF75A7w3V+q4p0Gj
-         W9+KvI3Xiu5cNrh9b9zw331fPs4oB4zRkYPAr6sjNhNQK+as9NqvMFmRLHWBj0/WDxjw
-         I30Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796109372; x=1796714172;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=google.com; s=20260707; t=1796109421; x=1796714221; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nu6KyfgRoJbfPhejdKDYVFE1rytq3/qsVbcDolO2Lsg=;
-        b=ACJ2KJfX0XqRNEDLXdbW6c2qyJH+taOCWaSlvmbyoRxKQxE8Dx2zok8LxdGyan5VGG
-         EFhPTCjU613gSW7cFopACtV7xnvj9hVSQa2IqOo1oiVOy53kmhbq5YVLtiDi/PQdQTBx
-         OyljGl8G4s6FqSHUYw+MYJZnaD7sN6pdAcYGkfH+/ONx1B5zMBe4vmnOvPEbobUM1Qly
-         obyC7j/Ghuuyjir9vZ7/s9sv59j6bVKxyPIfqeHWch4oO7uDSRNzLYW++D+/THoGfqLh
-         aCgE2ZKWwlbzoQgUKgDA7l+NRUjvLlzQ8++FfT8CfhCcloGc18JI1UiMiVjoJ3hTMYE7
-         3a+g==
-X-Forwarded-Encrypted: i=1; AL+hErHSPxs/m5x5cjfVYDet7Cph+/w0VyOV1l7CH7B0AnU45FixJQgnlUT1zzA/29wZrxSJwYM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z97I8Na5i8tm1/XKPxRgBm6ymFOXK5L5pg4gcKIkcKfaIGlll9S
-	rX/wjHW2g+LkXot+F6wIh/cNm56Vjh1hR4wvFRl2VGNnrZtaa7lWsE43
-X-Gm-Gg: AZFdTZdVhLgDTMYjH2eOq60CXZZm7s6lFQEIWE69xWDNMEPsBonNRVubhs0jgHv0tWp
-	nyaUYa9882Hw3XsDL2Da9MbE/+qPcr8CY1O2qrWWYZjXG0rHFFFW6EegrommUMjpp/e1PY9PZIy
-	bapVAZwcL/lI8ZVhXrrOCpe+22i7ocEPpF6xLL6I9fFSnEyGvLYT/AYpkZroK9J6cxNMuJFLg3c
-	nMfkoh6bkslvPz2IL4/Sc+C8nefNOGmnSDSlXs0MmjDHzIS+mcRLI5tSBkoECVhPTGwbZXD31jl
-	S5U/8ShEKJUGJoVDAg8w8Dv6CJ8X4wRJyp7HbuC+T5sEoBJWBhHqOMBOJp1IuZmGPcViXKNa6Y5
-	C+ukLKm3KSAVFts2LPuxXyyAv24OOEh9CigkmTjfZrg7tSKPkc9RD/MI4Pq9QxqOVvh/h7+zGZB
-	d7oGvduvBHvTGHlLpdcchiVN4LEZAqQo0v6oVJKbIfbOvMjuwuVyQDiW5k21t/LWe1TW7hLWRgz
-	GFCWef9VJ9/dbSLJ60Uq4641CKjZacEUgy5KMY4xLWmE2Fmg0Pp/YaA/0sN7Cn++RZus6WQNf46
-	Z+8Y6o7LbyPjvt7l3ExNhhiomokdAuF1gEphvBR03491GUV/+A4aNTkMrsBjf4G/jMbu4RQDPQ=
-	=
-X-Received: by 2002:a17:906:ad93:b0:c41:8e21:4d62 with SMTP id a640c23a62f3a-c513a4391ffmr2495745566b.1.1796109371847;
-        Mon, 30 Nov 2026 23:16:11 -0800 (PST)
-Received: from Nuel20.localdomain ([105.117.39.242])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b030ed9sm1248376466b.86.2026.11.30.23.16.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 23:16:11 -0800 (PST)
-From: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-To: willemb@google.com,
-	tianyi@cloudflare.com
-Cc: hangbin.liu@linux.dev,
-	kuba@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	shuah@kernel.org,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	skhan@linuxfoundation.org,
-	kernel-team@cloudflare.com,
-	tianyi.gao@linux.dev,
-	emmaonana18@gmail.com
-Subject: Re: [PATCH net-next v7 0/2] selftests: net: veth: propagate check failures to exit status
-Date: Tue,  1 Dec 2026 08:16:02 +0100
-Message-ID: <20261201071602.7924-1-emmaonana18@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <willemb.18c9c8b6e72e4@google.com>
-References: <willemb.18c9c8b6e72e4@google.com>
+        bh=KXCTsRp7Z37OAv8qQjZfOyrXSd8eOs5tpuYp56Zo53k=;
+        b=F5Xz/Wz6xGdH9LyqnAqH/1Fjhfqw7kptMmUKcX1c+FY4/cYzHB7vgAQ+09bf7K2691
+         lYn5ehgOFeFwQpIvcyHFwIDM4+W3x4ujau7Muxa+7wlmuTU3D2gzF8C3Vi/my5pldO/u
+         UEkt99l4dh2Fk0teLysj2M67HfW1M34M5jizEEKgwdc7EAD6VXRrtRBx8F0vljjeLN1Y
+         ki5KXrIxT5vtc/fmqkj77goYZEVI3YexwTz6GjgEbGAMr0RN5D6eAmyY5XDvC/oxxnql
+         hBTYkOG+CqVV4iHKcLPAoYw8JyOg7dWCrpr6UiypswGcLNTuq8RQSIQsto2qyLF7BgvL
+         ycqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796109421; x=1796714221;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KXCTsRp7Z37OAv8qQjZfOyrXSd8eOs5tpuYp56Zo53k=;
+        b=RRSW8K2i6gYb6JHKpRlAtgf4f2E1QpcTqlloDxhwvEmmgI1KbwEm4KyWdDeH04DIsT
+         RxHRcAFMMPYGRXa6lXB78fjvwEBbxfvkAFe5XAbbgNQNqJWBwT9oJXPjUSep2PMhuK24
+         8awDlNrTn4h1+ULF7MG31uQn0PHeYdvmBmT/RYf/rJen1u7pfh21MDIl2jMWVqN4GQ9Y
+         Rh8AEIzD8WNLfRaF/Y+57MG/lB9VvXGmEqNDi3PPTMV4sKdUmDqQ7ilc0GY9IRrPFNpF
+         nWCxd/iPACfg+U3F/f4AbPX+XduvEs1Ens3tyOK9cF2dVSsoqQVy34LKC08Vsaw4qxUM
+         5MPA==
+X-Forwarded-Encrypted: i=1; AL+hErG6cU/FPXgvbyaK4j5rSINDSKAOKgRjXI8dujImLtgZCvGxDEmgOoNmr9djwA8AIb4ZKhE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8mFetVsRDs0Tozy2yB0TGphSPfHKD+Av9WsCuxgBw0BNTRZ5s
+	OEXxfNurjMg6xJ/U187Mj3qsmDxerNiM/dNzOdMW1q8IUkyOPtGywNIVse77LgDsnw0L2oqz89p
+	KajpIwRnWRQ==
+X-Received: from dlev19.prod.google.com ([2002:a05:701b:4653:b0:196:8199:c26c])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:51d4:b0:384:fef7:5876
+ with SMTP id 5a478bee46e88-384fef75c78mr39799417eec.24.1796109420923; Mon, 30
+ Nov 2026 23:17:00 -0800 (PST)
+Date: Mon, 30 Nov 2026 23:16:51 -0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -116,16 +75,80 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261201071653.827828-1-irogers@google.com>
+Subject: [PATCH v1 0/2] perf/bpf: Fix BPF program inheritance and overflow races
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>
+Cc: Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
+	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, 29 Nov 2026 09:42:56 -0500 Willem de Bruijn wrote:
-> This no longer applies cleanly to current net-next due to recent
-> changes in tools/testing/selftests/net/veth.sh; please rebase and
-> resend while retaining the existing Reviewed-by and Tested-by tags.
+This two-patch series fixes pre-existing races, cookie handling, and a
+reference leak in how perf_event handles BPF programs attached to
+non-tracing and tracing events:
 
-Done in v8.
-https://lore.kernel.org/all/20261201071206.7311-1-emmaonana18@gmail.com/
+1. perf_event_alloc() / perf_event_set_bpf_handler() /
+   perf_event_free_bpf_handler():
+   - Skip inheriting parent_event->prog on tracing events (tracepoints,
+     kprobes, uprobes), where copying event->prog without attaching to
+     tp_event->prog_array caused child teardown to detach the parent's
+     program.
+   - Protect lockless inheritance of parent_event->prog with
+     rcu_tasks_trace + rcu read locks, smp_load_acquire()/
+     smp_store_release(), xchg(), synchronize_rcu() for sleepable
+     programs, and bpf_prog_inc_not_zero().
+   - Preserve parent_event->bpf_cookie across event inheritance.
+   - Move perf_event_free_bpf_prog() into __free_event() so
+     perf_event_alloc() error paths cannot leak the inherited bpf_prog
+     reference.
 
-Thanks,
-Omokefe
+2. __perf_event_overflow() / bpf_overflow_handler():
+   - Avoid dereferencing event->prog->type outside an RCU read-side
+     critical section in __perf_event_overflow().
+   - Check prog->type == BPF_PROG_TYPE_PERF_EVENT under rcu_read_lock()
+     using smp_load_acquire(), returning 1 if event->prog was
+     concurrently cleared so samples are not dropped.
+
+These issues were identified via code audit and Sashiko automated
+review while developing perf/BPF changes; the fixes, regression tests,
+and changelogs were drafted with an AI coding assistant.
+
+Testing:
+- Build-tested kernel/events/core.o across x86_64, arm64, riscv,
+  loongarch, CONFIG_BPF_SYSCALL=n (W=1 clean), and
+  CONFIG_BPF_SYSCALL=y + CONFIG_EVENT_TRACING=y + CONFIG_BPF_EVENTS=n.
+- Runtime-tested in x86_64 QEMU/KVM with CONFIG_PROVE_LOCKING=y and
+  CONFIG_PROVE_RCU=y using targeted C regression tests covering:
+  (1) inherited tracepoint BPF program continuing to fire after an
+      inherited child exits,
+  (2) bpf_get_attach_cookie_pe() returning the parent's cookie on an
+      inherited child event, and
+  (3) concurrent sampling overflow and bpf_perf_link_release() detach
+      stress loops (40 iterations, zero lockdep/RCU splats).
+
+Both patches are based on torvalds/master (and apply cleanly to
+tip/perf/urgent).
+
+Ian Rogers (2):
+  perf/bpf: Fix BPF program inheritance races, cookie, and leak in
+    perf_event_alloc()
+  perf/bpf: Fix racy event->prog dereference in __perf_event_overflow()
+
+ kernel/events/core.c | 84 ++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 65 insertions(+), 19 deletions(-)
+
+
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+-- 
+2.56.1.839.g22a8290db9-goog
+
