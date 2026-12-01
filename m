@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167294;
-	b=HYUuY3mJb4dj6okl8kvjKPISAO3UDeqn+bDJxfkbly9CmTU4ps0+w2lmrPZ7FSlsBTKf
-	 P+4D3VcZ4mncIzo63OevaojmWfogwP1c1RyOBteakp2aOMF8r+AhoBpnFlF3gbuIwmzQS
-	 ILQ7p3kYzIjKBdbxp4QXSSTHxnClDgmg51UY/4dhs9Lzith5yO+r5oCz0/s3rtHlxbCBo
-	 UwlbIaOwwnZO72YWoTN7ENV2U+CTI5PffTSznifOgBXWSCBk8pnvV1fJ0wV11+8AVFCcT
-	 rbgrANgZO7QYdvwIB0z08d8SUeOnkLjEF3+Tu5ocBxPCAOvMx9asmAsW/KUg4nXLvkA==
+	t=1796167296;
+	b=arGoTmCKy2OinjVRaFhFUViS1LGAtBSftsYdMetxsGJsyDakt3795jXH6E7qXjsvwpPL
+	 zgQbcnRj6acmRkVRn+VusudhIL089zG4IKfTMF0ZiOqV14FKaj83DBLoDNCW5NAJn7dFl
+	 r56LxQPIX/bHlM5bP6pffEbSR4g+hxgRxT/x6qwl/GzYvzb4lg9jh9QC0UBcRz+7mbyVg
+	 ocIL/daxBsCY2gNnELV+NjNHKx8BnXT9mZ+P/JK7kmCWDLrx8HHGcl0g+jHOQBLv3MTTR
+	 JmUHiPxBROVNuv1oZnFKhjGk5kH8PturomqP7Crq/6X7TI8jAMZX68WxktcGtnVzefg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167294;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167296;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=Rtm+gnc/aytnQuSUhTh3x1p2hd65zCnN1Z2VGT6Ukzo=;
-	b=VWBtUaRpXXnmuDPD8CEBp8Mo5F+nHi8jQIYzEhsBa8J2eY7zYAYxDv5w4vQmIM42PU0c
-	 pDFunjJNU4DJpJfAnnUY+kVzjkqzqsdswANga/22EdJpwgMBwEo465RySu64AAeAcR451
-	 otfZAmPJz+ZnVCrHAY3Y21kcc4tVAH0wmyIcntC+tJfGXlZ5XHOEApODbURJokfDsIfUy
-	 UiEVRGnIGQVqdMLkhxyEB0e2InTLg6z4rE+9tlA9SlggxLw7BxIuPkp40HQpHMse59K1n
-	 I4IU1d3dzlRiUxBBTt2xOAQc4KEMFoIFdANHlXiLbCYC8FFPOurYb3YvlrJGlLV+4nQ==
+	bh=K/H1NjAauKcAjBS43PT/T6L8WtAmUCA9JDQhWwMuTMw=;
+	b=2uH2422Rhnm28IvF8R/bQ8XOxycouf4EZ1qIAS8N+HFtHn+RftA/X0hZlQDbEEZYnlN3
+	 NKTZx1jYowfIsx9/cO2cx8pctSj6fX5yYKACij2pJz5joWwlLfe9ajgZX2Mp6K6jsR0U4
+	 zuvfzQMDfPEAjDxIvHablj5jT1LYZV0PFkl1bYI9jT9X7AK/SqlHQKBrVteBII8U9pUAu
+	 7weygFx4x9W/BXyHmeRe6473xE+00aq350jTlqTWnxkp3GbYwCfFtkNxp5DOmNg0/VYQv
+	 GhZPnjFq11IlWLkHaUyG01cuF8cqiR0UahJiN79emC2qEB/dffvhART2jWFfRHy2uSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LVQkoRC3;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MGJaXbB4;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202D1606A6A5
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 23:21:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202D1606A6A5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5EDC606A6B5
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 23:21:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5EDC606A6B5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LVQkoRC3
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3846d5f54c1so13433762eec.1
-        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 15:21:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MGJaXbB4
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-383ec96a7deso14491198eec.1
+        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 15:21:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796167293; x=1796772093; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796167295; x=1796772095; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Rtm+gnc/aytnQuSUhTh3x1p2hd65zCnN1Z2VGT6Ukzo=;
-        b=LVQkoRC3izJ44Qst+N3EmUTznTdzobAXArL2QwcSTQwLBhBRHq+fmOyC6+Ey7kdYuV
-         AcFgaIir8fVHkbLYescKkZzmpQT8pEk0qOl9bfnqRRIFwKzpLCk3xwgsLqbSHAOD5OAv
-         gEoS/y4/Dub150V3VQYMVnrJ7GqYETByScMpES+CVDT9Oh32uEvDATeiwlfEKNg6uh1a
-         +hZyhLSyhIFTdDt1nriUehDSllYwWPWLoulXr9xC/qQYoIixmwG6jNsDJiHTRti5jZvD
-         /y53KXVUh4GQeWj5lvoAxQQQbn8tP0eP0bqFjjQ1eIJMrit9O4um7qGPyiqxiz2RVmGd
-         HvtQ==
+        bh=K/H1NjAauKcAjBS43PT/T6L8WtAmUCA9JDQhWwMuTMw=;
+        b=MGJaXbB435PrSTB88nRm+njxsBkLpjN53hKnDmSH0aZzvKERT5rpP8cAP8VtfGOagN
+         NCK9w4MD7x5Yzpq2pVmfoUnlm2608lmoFKKcP76Lhjxv1WZJnQgyRa0nKLy0nMv7aJK9
+         7Cnvlugx8oonQkUreStFcgcGTZ88eiHhXoZUYxVsttDq3+hnqt/MB1sxjZxaUk4iFARZ
+         45ab5rONX0YcJPiZQPq8mzVrWDQTHddlLq+L8V4M9ehnaj7ukhdE+KsmTFPdWCH8KKlH
+         VnLC7fDBOJNx8KBU4p8D/LVQScJMcQxUMCRvTnB/P876IFTXIpdY2MxUwsyiwOFk6PRy
+         Jtvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796167293; x=1796772093;
+        d=1e100.net; s=20260707; t=1796167295; x=1796772095;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Rtm+gnc/aytnQuSUhTh3x1p2hd65zCnN1Z2VGT6Ukzo=;
-        b=UZdK4l+2s/ROEQ2sUDzQDh+ZefDPn5SNf8hW/0SvcKR9k9s1yVCFi6IDyFIxXdujJ7
-         lzMFvQuotgtRvrMiKYFR1GOaJzVygrpuwnNlnb/UDN/Qasldikxgrsx/fuVDYzmIg+V0
-         zoP2RGQjZEVZBYxvUsHA3WXknboFuECO7W4Qb/3Lofi/k23PhCR8t3lAVWqOBf8qMM3B
-         ujRlHA5ci4SaclPUqabXluxJo99B56bPx+lTlMlexQypfXR75WPTDRqjqUQZlOpAvfB0
-         FsI46RynOUlN1WMIe7GuavlL5C+2eyqaNfSGQUIkGkxKGl0dSTk72zTKjysmt63W8mYJ
-         aydw==
-X-Forwarded-Encrypted: i=1; AL+hErEOkXEMWjh1yRwLQ8J5KNjszjJVpYx8QDYwXZlU4lFlLbAOWCd7qYnN5bpbvxV4kyN9tJk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9qo/r/Y1lPWy0/UDlMWR8rqVjc/kfMa7odDkNBqZv+CxpvQRZW
-	vDZyj9+c0U5Kp1v2yqi5BIRqgy0/JbXRggYc0V1Rq9AyfLaIhVesTfIL5div3OCur6X+zegskFZ
-	MT28jryISSg==
-X-Received: from dyw11.prod.google.com ([2002:a05:7300:880b:b0:36a:de0:d28a])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:f401:b0:385:e4d9:e0e7
- with SMTP id 5a478bee46e88-385e4d9e3f5mr29894693eec.5.1796167292653; Tue, 01
- Dec 2026 15:21:32 -0800 (PST)
-Date: Tue,  1 Dec 2026 15:21:02 -0800
+        bh=K/H1NjAauKcAjBS43PT/T6L8WtAmUCA9JDQhWwMuTMw=;
+        b=CsVowo9W9ClrKYQhtQOHkzmXEEmZrVsghLfzdzc4/wAKvfWwvzSdqlf7eymtAlykjK
+         2STDccN6S3X+asmJ/zeou+S7HSbOW17HZtI3i23V42S8VWgMzKTx6wYseVqcDP6efzrT
+         1txGITyTzRfYyUiEfK4Oxs9pCSCxUx4CG14fjmlHdVdqhBam+BRt07j3JkMAM1OgJ4re
+         ZF/cjwVSwbRxLFB2BVm3HRSYE1wTyejQYRaML+gaCqSnknWXQxPweNxzBkCQ0f+h8egg
+         wPHYnMTvFQ7RFQ1alhqBFH2XEd5WIysRf8A7X31d21t0VdzuxZr2t4GNd3A+a4TDF3x0
+         23BA==
+X-Forwarded-Encrypted: i=1; AL+hErHQjz84gBc40/ifDSv/XKnFD5a61DgGFS5ZKXj2UKpSz1ef+ggPuOtsQqaMiwPlkOViTs4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9HAseatGtiQeHdRKNN9BibTkOHDU0RK4PZ3zZtD2zfoVVTNKlk
+	99X/m6VFx2KuFdgcMzXDrCM1caj+4fMtaApZQXkyAzR8Ld76XuAl87TtddEHed5swL6qjo5y9DH
+	A533ipGA4ow==
+X-Received: from dloo13-n1.prod.google.com ([2002:a05:7023:a4d:10b0:1b5:35b8:3a82])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:8457:20b0:1b2:42e3:e5f0
+ with SMTP id a92af1059eb24-1b55689edb4mr34680140c88.12.1796167294757; Tue, 01
+ Dec 2026 15:21:34 -0800 (PST)
+Date: Tue,  1 Dec 2026 15:21:03 -0800
 In-Reply-To: <20261201232116.1988791-1-irogers@google.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261201232116.1988791-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261201232116.1988791-3-irogers@google.com>
-Subject: [RFC PATCH 02/16] perf/core, bpf: Support BPF filtering of mmap_data events
+Message-ID: <20261201232116.1988791-4-irogers@google.com>
+Subject: [RFC PATCH 03/16] KVM: Add NMI-safe guest-to-host IP translation infrastructure
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -92,195 +92,143 @@ Cc: Marc Zyngier <maz@kernel.org>, Alexei Starovoitov <ast@kernel.org>, linux-pe
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add attr.mmap_bpf to struct perf_event_attr and expose the target
-struct vm_area_struct *vma in struct bpf_perf_event_data_kern.
+Wire up kvm_guest_get_host_ip() in common KVM code and provide the
+NMI-safe primitives architectures need to implement
+kvm_arch_vcpu_get_ip_gpa() for PERF_SAMPLE_HOST_IP.
 
-When attr.mmap_data and attr.mmap_bpf are both set on an event,
-perf_event_mmap_match() invokes the attached BPF_PROG_TYPE_PERF_EVENT
-program before emitting non-executable PERF_RECORD_MMAP/MMAP2 records.
-This allows tools such as perf record --host-ip to capture file-backed
-mappings in hypervisor processes without flooding the ring buffer with
-anonymous data mappings across the system.
+Because perf PMIs run in NMI or hardirq-disabled context and cannot
+sleep or mix SRCU flavors on kvm->srcu:
+
+- Pair synchronize_srcu_expedited(&kvm->srcu) with
+  synchronize_rcu_expedited() in kvm_swap_active_memslots() and add an
+  RCU-protected, read-only memslot lookup helper
+  (kvm_vcpu_gfn_to_hva_nofault()) so NMI callers never touch kvm->srcu
+  or last_used_slot caches.
+- Add kvm_vcpu_read_guest_nofault() using copy_from_user_nofault() so
+  arch guest page-table reads are non-faulting, NMI-safe, and support
+  KVM_MEM_READONLY memslots.
+- Add a __weak kvm_arch_vcpu_get_ip_gpa() default returning INVALID_GPA
+  and wire kvm_guest_get_host_ip() into kvm_guest_cbs.get_host_ip.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- include/linux/perf_event.h      |  3 ++
- include/uapi/linux/perf_event.h |  3 +-
- kernel/events/core.c            | 87 +++++++++++++++++++++++++++++++--
- 3 files changed, 88 insertions(+), 5 deletions(-)
+ include/linux/kvm_host.h |  3 ++
+ virt/kvm/kvm_main.c      | 64 ++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 67 insertions(+)
 
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index 8ce5383e4b0a..c31e1bf278ec 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -1167,10 +1167,13 @@ struct perf_output_handle {
- 	int				page;
- };
+diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
+index fe300a22ab0f..c3e5366d01ea 100644
+--- a/include/linux/kvm_host.h
++++ b/include/linux/kvm_host.h
+@@ -1468,6 +1468,8 @@ DEFINE_VCPU_MAP_CLASS(_readonly);
  
-+struct vm_area_struct;
-+
- struct bpf_perf_event_data_kern {
- 	bpf_user_pt_regs_t *regs;
- 	struct perf_sample_data *data;
- 	struct perf_event *event;
-+	struct vm_area_struct *vma;
- };
+ unsigned long kvm_vcpu_gfn_to_hva(struct kvm_vcpu *vcpu, gfn_t gfn);
+ unsigned long kvm_vcpu_gfn_to_hva_prot(struct kvm_vcpu *vcpu, gfn_t gfn, bool *writable);
++int kvm_vcpu_read_guest_nofault(struct kvm_vcpu *vcpu, gpa_t gpa, void *data,
++				unsigned long len);
+ int kvm_vcpu_read_guest_page(struct kvm_vcpu *vcpu, gfn_t gfn, void *data, int offset,
+ 			     int len);
+ int kvm_vcpu_read_guest_atomic(struct kvm_vcpu *vcpu, gpa_t gpa, void *data,
+@@ -1821,6 +1823,7 @@ static inline bool kvm_arch_intc_initialized(struct kvm *kvm)
  
- #ifdef CONFIG_CGROUP_PERF
-diff --git a/include/uapi/linux/perf_event.h b/include/uapi/linux/perf_event.h
-index 75ed8e968d30..146df3041c31 100644
---- a/include/uapi/linux/perf_event.h
-+++ b/include/uapi/linux/perf_event.h
-@@ -469,7 +469,8 @@ struct perf_event_attr {
- 				sigtrap        :  1, /* send synchronous SIGTRAP on event */
- 				defer_callchain:  1, /* request PERF_RECORD_CALLCHAIN_DEFERRED records */
- 				defer_output   :  1, /* output PERF_RECORD_CALLCHAIN_DEFERRED records */
--				__reserved_1   : 24;
-+				mmap_bpf       :  1, /* filter mmap_data events with BPF prog */
-+				__reserved_1   : 23;
+ #ifdef CONFIG_GUEST_PERF_EVENTS
+ unsigned long kvm_arch_vcpu_get_ip(struct kvm_vcpu *vcpu);
++gpa_t kvm_arch_vcpu_get_ip_gpa(struct kvm_vcpu *vcpu);
  
- 	union {
- 		__u32		wakeup_events;	  /* wake up every n events */
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 6da956ceead0..d32aaf141c9e 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -9880,6 +9880,9 @@ struct perf_mmap_event {
- 	} event_id;
- };
+ void __kvm_register_perf_callbacks(unsigned int (*pt_intr_handler)(void),
+ 				   void (*mediated_pmi_handler)(void));
+diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+index 83e727bf6452..7935d4a346a3 100644
+--- a/virt/kvm/kvm_main.c
++++ b/virt/kvm/kvm_main.c
+@@ -1658,6 +1658,7 @@ static void kvm_swap_active_memslots(struct kvm *kvm, int as_id)
+ 	mutex_unlock(&kvm->slots_arch_lock);
  
-+static int bpf_mmap_handler(struct perf_event *event,
-+			    struct vm_area_struct *vma);
-+
- static int perf_event_mmap_match(struct perf_event *event,
- 				 void *data)
- {
-@@ -9887,8 +9890,16 @@ static int perf_event_mmap_match(struct perf_event *event,
- 	struct vm_area_struct *vma = mmap_event->vma;
- 	int executable = vma->vm_flags & VM_EXEC;
- 
--	return (!executable && event->attr.mmap_data) ||
--	       (executable && (event->attr.mmap || event->attr.mmap2));
-+	if (executable)
-+		return event->attr.mmap || event->attr.mmap2;
-+
-+	if (!event->attr.mmap_data)
-+		return 0;
-+
-+	if (event->attr.mmap_bpf && !bpf_mmap_handler(event, vma))
-+		return 0;
-+
-+	return 1;
- }
- 
- static void perf_event_mmap_output(struct perf_event *event,
-@@ -10878,6 +10889,58 @@ static int bpf_overflow_handler(struct perf_event *event,
- 	return ret;
- }
- 
-+static int bpf_mmap_handler(struct perf_event *event,
-+			    struct vm_area_struct *vma)
-+{
-+	struct pt_regs caller_regs = {};
-+	struct pt_regs *regs = &caller_regs;
-+	struct perf_sample_data data = {
-+		.addr = vma->vm_start,
-+		.period = vma->vm_end - vma->vm_start,
-+		.sample_flags = PERF_SAMPLE_ADDR | PERF_SAMPLE_PERIOD,
-+	};
-+	struct bpf_perf_event_data_kern ctx = {
-+		.data = &data,
-+		.event = event,
-+		.vma = vma,
-+	};
-+	struct bpf_prog *prog;
-+	int ret = 0;
-+
-+	perf_fetch_caller_regs(regs);
-+	ctx.regs = perf_arch_bpf_user_pt_regs(regs);
-+
-+	preempt_disable();
-+	if (unlikely(__this_cpu_inc_return(bpf_prog_active) != 1))
-+		goto out;
-+	rcu_read_lock();
-+	/* Pairs with smp_store_release() in perf_event_set_bpf_handler() */
-+	prog = smp_load_acquire(&event->prog);
-+	if (prog && prog->type == BPF_PROG_TYPE_PERF_EVENT) {
-+		if (prog->call_get_stack &&
-+		    (event->attr.sample_type & PERF_SAMPLE_CALLCHAIN)) {
-+			data.callchain = get_perf_callchain(regs,
-+				!event->attr.exclude_callchain_kernel,
-+				!event->attr.exclude_callchain_user &&
-+				is_user_task(current) && current->mm,
-+				event->attr.sample_max_stack,
-+				event->ctx->task &&
-+				event->ctx->task != current,
-+				true, 0);
-+			if (!data.callchain)
-+				data.callchain = &__empty_callchain;
-+			data.sample_flags |= PERF_SAMPLE_CALLCHAIN;
-+		}
-+		ret = bpf_prog_run(prog, &ctx);
-+	}
-+	rcu_read_unlock();
-+out:
-+	__this_cpu_dec(bpf_prog_active);
-+	preempt_enable();
-+
-+	return ret;
-+}
-+
- static inline int perf_event_set_bpf_handler(struct perf_event *event,
- 					     struct bpf_prog *prog,
- 					     u64 bpf_cookie)
-@@ -10934,6 +10997,12 @@ static inline int bpf_overflow_handler(struct perf_event *event,
- 	return 1;
- }
- 
-+static inline int bpf_mmap_handler(struct perf_event *event,
-+				   struct vm_area_struct *vma)
-+{
-+	return 1;
-+}
-+
- static inline int perf_event_set_bpf_handler(struct perf_event *event,
- 					     struct bpf_prog *prog,
- 					     u64 bpf_cookie)
-@@ -10978,8 +11047,8 @@ static int __perf_event_overflow(struct perf_event *event,
- 	if (event->attr.aux_pause)
- 		perf_event_aux_pause(event->aux_event, true);
- 
--	if (!perf_event_is_tracing(event) && READ_ONCE(event->prog) &&
--	    !bpf_overflow_handler(event, data, regs))
-+	if (!event->attr.mmap_bpf && !perf_event_is_tracing(event) &&
-+	    READ_ONCE(event->prog) && !bpf_overflow_handler(event, data, regs))
- 		goto out;
+ 	synchronize_srcu_expedited(&kvm->srcu);
++	synchronize_rcu_expedited();
  
  	/*
-@@ -11917,6 +11986,9 @@ static int __perf_event_set_bpf_prog(struct perf_event *event,
- 	if (!perf_event_is_tracing(event))
- 		return perf_event_set_bpf_handler(event, prog, bpf_cookie);
+ 	 * Increment the new memslot generation a second time, dropping the
+@@ -2880,6 +2881,41 @@ unsigned long kvm_vcpu_gfn_to_hva_prot(struct kvm_vcpu *vcpu, gfn_t gfn, bool *w
+ 	return gfn_to_hva_memslot_prot(slot, gfn, writable);
+ }
  
-+	if (event->attr.mmap_bpf)
++static unsigned long kvm_vcpu_gfn_to_hva_nofault(struct kvm_vcpu *vcpu,
++						 gfn_t gfn)
++{
++	int as_id = kvm_arch_vcpu_memslots_id(vcpu);
++	struct kvm_memslots *slots;
++	struct kvm_memory_slot *slot;
++
++	guard(rcu)();
++	as_id = array_index_nospec(as_id, KVM_MAX_NR_ADDRESS_SPACES);
++	slots = rcu_dereference(vcpu->kvm->memslots[as_id]);
++	slot = search_memslots(slots, gfn, false);
++	return __gfn_to_hva_many(slot, gfn, NULL, false);
++}
++
++int kvm_vcpu_read_guest_nofault(struct kvm_vcpu *vcpu, gpa_t gpa, void *data,
++				unsigned long len)
++{
++	gfn_t gfn = gpa >> PAGE_SHIFT;
++	int offset = offset_in_page(gpa);
++	unsigned long addr;
++
++	if (WARN_ON_ONCE(offset + len > PAGE_SIZE))
 +		return -EINVAL;
 +
- 	is_kprobe = event->tp_event->flags & TRACE_EVENT_FL_KPROBE;
- 	is_uprobe = event->tp_event->flags & TRACE_EVENT_FL_UPROBE;
- 	is_tracepoint = event->tp_event->flags & TRACE_EVENT_FL_TRACEPOINT;
-@@ -13958,6 +14030,13 @@ static int perf_copy_attr(struct perf_event_attr __user *uattr,
- 	    (attr->sample_type & PERF_SAMPLE_WEIGHT_STRUCT))
- 		return -EINVAL;
- 
-+#if !defined(CONFIG_BPF_SYSCALL) || !defined(CONFIG_EVENT_TRACING)
-+	if (attr->mmap_bpf)
-+		return -EOPNOTSUPP;
-+#endif
-+	if (attr->mmap_bpf && !attr->mmap_data)
-+		return -EINVAL;
++	addr = kvm_vcpu_gfn_to_hva_nofault(vcpu, gfn);
++	if (kvm_is_error_hva(addr))
++		return -EFAULT;
 +
- 	if (!attr->inherit && attr->inherit_thread)
- 		return -EINVAL;
++	if (copy_from_user_nofault(data, (const void __user *)(addr + offset), len))
++		return -EFAULT;
++
++	return 0;
++}
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_vcpu_read_guest_nofault);
++
+ static bool kvm_is_ad_tracked_page(struct page *page)
+ {
+ 	/*
+@@ -6578,9 +6614,37 @@ static unsigned long kvm_guest_get_ip(void)
+ 	return kvm_arch_vcpu_get_ip(vcpu);
+ }
  
++gpa_t __weak kvm_arch_vcpu_get_ip_gpa(struct kvm_vcpu *vcpu)
++{
++	return INVALID_GPA;
++}
++
++static unsigned long kvm_guest_get_host_ip(void)
++{
++	struct kvm_vcpu *vcpu = kvm_get_running_vcpu();
++	unsigned long hva = 0;
++	gpa_t gpa;
++
++	/* Retrieving the IP must be guarded by a call to kvm_guest_state(). */
++	if (WARN_ON_ONCE(!kvm_arch_pmi_in_guest(vcpu)))
++		return 0;
++
++	gpa = kvm_arch_vcpu_get_ip_gpa(vcpu);
++	if (gpa != INVALID_GPA) {
++		hva = kvm_vcpu_gfn_to_hva_nofault(vcpu, gpa_to_gfn(gpa));
++		if (kvm_is_error_hva(hva))
++			hva = 0;
++		else
++			hva += offset_in_page(gpa);
++	}
++
++	return hva;
++}
++
+ static struct perf_guest_info_callbacks kvm_guest_cbs = {
+ 	.state			= kvm_guest_state,
+ 	.get_ip			= kvm_guest_get_ip,
++	.get_host_ip		= kvm_guest_get_host_ip,
+ 	.handle_intel_pt_intr	= NULL,
+ 	.handle_mediated_pmi	= NULL,
+ };
 -- 
 2.56.1.915.g69d5ec7298-goog
 
