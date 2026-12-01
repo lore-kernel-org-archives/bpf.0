@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100145;
-	b=ZXZ/EYSZTaF7/ugfKHtCph0kB+T0RMGntnBcKsyqofpBPqZAneUXymkECO1MWi3ZWKrg
-	 wOFjvti7Df9KuZTwYKr3fYqfSUBnWpCO0shL5uDVmm/UaiAtJUvOWCzOXdJTJhBlTLSY1
-	 FHFCbDFar6dZPgq14OFyMBlnM+Z8H/Q1AiIizTtcyOgSPRJZxNyDDhWQWU7pK0EdLBs8c
-	 6BDhdYIZ1czp4beTfJZnTvPhIV9T+SfB6mvQUySmZ+VD9/FyUnIuMimF1Uk62jKPuvPnM
-	 afR/L5kot/MU6BtaYd13RZgoPD2vIhJVmTiA5xgUb7FiQ4eP850Fn/VrOqOoMSdLgtQ==
+	t=1796100148;
+	b=GxPXP1yj5+8G9MYJfz7g8/b8eHMco+yqBn+BHnRtCJFHK6PsFvgH2WOrXwtKfjJ/w3yU
+	 XwNUT2Kt2jU+h/0P4UQAcVsXugb9gu6ZbePSvzICgwElb8FWkpQKH0ISqNn46F6nM66iO
+	 VR72KyE6Mon21ksx97ycSH/fw4ptA8uhTQR99Ft9zKsEpxPkJ9W/HQ6W7eTnvusm3EkJV
+	 UV6pO2Yc/LdjDGrjOGgLfshvFMlmjqNVfwz8AbZBBjKbDKUxnXrq7PI3unrTwJtG6ko3z
+	 YFv3XU9XNqGtQW+lX2RwJXfVlbPhmr4uYVi3kbQrIqvxtsvd9SMMstoFPlfDGYR9Hsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100148;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=4vXURyMcaXrjg1JIEZi/127W7OHNTVDuYyd/n3MR8G0=;
-	b=j6juvCs40pBTqc6hmZJYFCl1ognZt06R1PHGkxjsdZr7QHVgSKFkU+ilu3mrncnMXYiO
-	 3SM0ACbTGH2eKFT4xbhTx2OWOTGfzQnN15dnmEmlZyU9npiCP85G30nGAe45hZ5D52uGW
-	 2jeD1rQq+ghddW04Qbyw0rGEp9OhDtPP0smshZPxBtw+Z2HR0GOkz5h4iJlhbOOHD+C6T
-	 ABezL2ct7d66PEXfub3a6fAWq7yyJ6XRBT+eQcgQi3z7hagK2DGGKgFNdmK9JC0D7Y8kz
-	 ZET0U760fI+/5pQe4N/iDXMkSjqouLE/rrQlwoEsnTp/9oYBmxct9P33MzJ2co5nwNw==
+	bh=15UnvjHvr3EJqtKLsWn0KSNNDlhscewkzGyy6z81pZo=;
+	b=T3WlnwMeM6wmOGpzDcu97Ep8MuVLYY1Hu7Nf6Rb0RvKFq3KoG+GKDK9xBacdOMGxEFAB
+	 Wefzd36YQpYNBtaSMGewBRxhnUw0PYm6cx3M3UOJasdMahjV/QSmkxf9Q9Q+wYkkX34Z5
+	 f192omr6NMfkWWYNUBXwHGgufPoAo0KWbwCg7LO4+DuxtHXcIWZV/46NFzVTsnhg5HMdR
+	 qGE+IGKMx9kCsZm+tDsQ5j7pehF4vtVwbTVgzgN3NB6Dqo6eSN8Vurx5eiER3NTRao0/7
+	 9fyBrWjfwe6AgXBjpmWZl+g92RKXv4NjRcn2wAcOCFUCU3eHoywhL3UqmSZ5wEcdSWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yUWaMjMB;
-	arc=none smtp.remote-ip=74.125.231.75
-Received: from mail-oa2-f11.google.com (mail-oa2-f11.google.com [74.125.231.75])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h4TZYRx+;
+	arc=none smtp.remote-ip=74.125.231.130
+Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5BF606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:42:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A5BF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD48606A329
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:42:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CD48606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yUWaMjMB
-Received: by mail-oa2-f11.google.com with SMTP id 586e51a60fabf-49e2cb73ba3so3751036fac.1
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:42:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h4TZYRx+
+Received: by mail-oo2-f2.google.com with SMTP id 46e09a7af769-862a5ac28e9so4926724a34.1
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:42:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796100143; x=1796704943; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796100147; x=1796704947; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4vXURyMcaXrjg1JIEZi/127W7OHNTVDuYyd/n3MR8G0=;
-        b=yUWaMjMBruO8C9mcjuG1GyIV9Ieh0cF/xIIK5rljl81h/eANZPTBHy+amAeXtrdC2E
-         ApklQNT+9Y21Olxbd/21yPCmN5p6IlgjPYjrwk1v4hgO1seLCoM6yxnGxthLSO0EZPHC
-         P5SxyOGoCevIYjnyZb9Aibo6V79o/VN+La05OW6Tx98Xs317rbow2+bm9OAA37sxmny0
-         NWLbdvgPhIxVzrkZDbcAJ/LKKXBBVbiFhW8e6VwWQhDvuLGdhRUpI4mvWfQxQMzLbl+j
-         EjF7O+WU+Squx2H/zDIDsijsiM4su23YaoFLMR69vUfRHECTLqc+SPT6JYAPSqQls5tZ
-         oSPA==
+        bh=15UnvjHvr3EJqtKLsWn0KSNNDlhscewkzGyy6z81pZo=;
+        b=h4TZYRx+1sZ2pcnVkzxOzelR83zzDLgeayZ4GRo2f7HUaFEDiryTJHG6I7kuf+vgHR
+         L7DtecsVs+wVTrSfEeeeDMVF1SLgM1KPl3BkbwdJNjtIks1KHceGsYqVgC/RHDdxzE6K
+         61NqRnNA0NS3An61A2ScSsllUwmdGdGGTO2tqnubDUQex5Lz3150QSmvagSfoDAwRzXB
+         0sy39gx/ewLWH7odIxgxM6PR8HOieh1r3IbJBgEc1N4O2ehqRKe4AXtSF3Aca6P0OSLb
+         55WOdAXlQWgGYIdg1+59erslDdSS0P0uX5LwcGiv9wqLNsiLTAKpTGa10CbvGiU9amNJ
+         jFJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796100143; x=1796704943;
+        d=1e100.net; s=20260707; t=1796100147; x=1796704947;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4vXURyMcaXrjg1JIEZi/127W7OHNTVDuYyd/n3MR8G0=;
-        b=MfAKpffztqW3JptbhlvDgf02e569rd1uHsvGk28vBJ/oQcbG/i2p8FtUf/leeWAzzs
-         3EXpz3TayU/5WmYZQ5zEm9dpSfJQgla+DZOortzFdwM57ovN4lDoVp/We6X2lBQFee1k
-         XhMUskRjKPIjFrx1cUNG8al+xSyuTHXBuPc0utMz2JBaKocySRg8aONNxnm+i30+Z8GB
-         2v2rjAuyh8R9G1DUCfDyrzFlDI3neunZhGutYzOy54Nmb1vNAJ+lflkX5mWwhqsQfAl3
-         n+vx/OKt0R/ZrLChmSneKyQmZA1y68OoUty9wwfwDcv4D9HibIzdiC3EkChR5x0DAac0
-         Zxpw==
-X-Gm-Message-State: APuU4Z+/3ujJYcn3PPqGsQG86n02W5yDxo5+UXXveiFbvIcC9KLny2wx
-	+cjdFBRWYu2HTBcRaU9uLUDFNPALDCvuBPsHgxdcO3eMxwEfbhvLO3j3RO5RBDRaYiU=
-X-Gm-Gg: AZFdTZeHiZiZ+/uXsoS14uFOwnklhTgYYjushiKGz5mh+XfpXP2829n/wclImG7K4ac
-	YBuZcRC+DHat2Bq9ujeoMyBiLR2ILnl8R9gwUYwzUqaHjHCYkxV9+PxtL40QjnM6HlxIZx00yJm
-	xVyt7Xb4elUMvgnZLeiCrNlCiluvG7YTKx0uHV2Ggx5+vfucz+REeKv4LRy522e6wEvKDmlFfl5
-	daF1r+IsGPH3eGUCzRCti6FcNRsTDjE09u03xdvTPfQphB9cG/Jy8ZIIMDGum7pjisUGnaOKstf
-	cl/JASDncGqztPAbQUJ634p5WiS+2ybj2v7LPdK3v5N/v2DUJLKYvJTEmfNzFNstVOjDez08E0U
-	bAxsRI9d26fcRcF2bgQpFcOhKDr9vsgbg64mY9ED0/12J76v4angssho0S0q0IMBWIiuo/vTssm
-	xrlkLrI3aXf7pQtTuYWktP1SectbhDRwT9gDzLAKCpw+TiUDTWuIsZ+t2j3ioZKyD6JT4km9AyL
-	UHQSx/mHIKwO9U924thmSPMKzKfdzvmTjAG/2oEbX2Tl7B+t1rAyYMYasHtZBAUdit/7wx1oNDp
-	gfOX7Z434yBcWFFMq5kybh7wYhQeFQOar+TpqLUSmL4UDm4NkPW9+Kme2yIl98GcuEfwMq5XTXy
-	AVs1aXTM7dpdwkDhtuWsZrfGClHEuBVevllE=
-X-Received: by 2002:a05:6871:384b:b0:4b7:f1be:44aa with SMTP id 586e51a60fabf-4bc84c23c1cmr32289828fac.49.1796100143517;
-        Mon, 30 Nov 2026 20:42:23 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:6::])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bcf0794755sm30203570fac.10.2026.11.30.20.42.21
+        bh=15UnvjHvr3EJqtKLsWn0KSNNDlhscewkzGyy6z81pZo=;
+        b=Xr4Ws0DXXWcIKMnZmYTM0Fq2QFtr96PYtFoIBV28Z11kq41+OY/oWqNe86VEjQmngH
+         kAOcLN4TU+uukcnijP4C7NGhiaGIsSOWNdADX+ECiXHQS9EorcHreEjUJ5dqy6Q2um67
+         7fssiVZP8ziF5bXDF56YuIbuCWxO+9RhI2sKgr1ccohM7aIeiSgDmudGwGw/Hs902y/m
+         1jFza+JybDg47/CHl2B6HSu6+Dz+pRXagX1hP+4oq99369RhYkvIlNWiSh+qQ9pIyNCg
+         u3ToruMeHz9Bc5SEexcxC6Umjp+zFKqDIkToWJ19ZXsE7U0tlAtsPLp14+vX3btWJjIf
+         kLdg==
+X-Gm-Message-State: APuU4Z/GtQOBGLRXCHWwuwUVue1oiS0gLy8KrWZSPevDDWL1mwwc87y9
+	fq80k5D/dPwwCnzwd7Psh9ywqggrPYQkE80th7HWyNAbmSrdVk8k37JlhqUyjiwzB+U=
+X-Gm-Gg: AZFdTZexZP46gtnfdnjDqMZ9T7sRp4S/tHq2DTOBipm9G+gdfa6cS75HDRgdkqP/h/j
+	SV70UlyBUd4+FGsd8r/uahAMShmSEaHxiYVPF1SObzwJBydWme9yX5Y/iYVor9w/J/N93Y5tOiu
+	WFhtm7e94m/FDOO9KDj4Rp4FmXhwNb2P+qcFFxC7nLdhGoSdi3y9bNytoXgXVgnMD3IEtH0E9gh
+	msvdB6xkJOf3xiWpTz68bNzUqE/kG4SxWCEZhxfaCnG5TdQ1aQpIPcyE9t9qAfLYP9z1V9HlvdD
+	RIylg3GgGwzqmtU9Aadl8iQFA21nbDGqcivOvMWr3asjgi2SYyD89aEMU3re3+zyeG4i5kFiZer
+	WyUpZcLO+R1OyhCCMoq3FBsZiR2TU+JwEsamVDUzEts9lLmgJfk4McbUF3161xpP/rCZh699Nm2
+	hTPn1Q7nsPZ2OibiXvbd6r2qxjKPDdUr1SprKsR+isXp4M/UCtdlGUkwlWi0c4o1n2X7kBe2pzr
+	Sl/6sYKb1wHfE6pHH1dGgffKXjfolKmyOLn8uHeaDXV0YNcM+fGC9iRQme4gdePcRelV/sHm+kd
+	tciSmWKjrbRQKWxLP0P2N+b7p/AvnPnefzQf1Gr1eDidrjUW/5T1bj5VeR8IbOxMdR8JaEPtUcb
+	dpRragvobH7XjVG2gAUiEz423nWyL3OGl6AJg
+X-Received: by 2002:a05:6830:34aa:b0:85e:ff79:a340 with SMTP id 46e09a7af769-863157af8a5mr42503573a34.11.1796100147172;
+        Mon, 30 Nov 2026 20:42:27 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:56::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168f6d33sm24768023a34.18.2026.11.30.20.42.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:42:22 -0800 (PST)
+        Mon, 30 Nov 2026 20:42:25 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 46/73] powerpc64/bpf: Remove the exception boundary
-Date: Tue,  1 Dec 2026 05:39:13 +0100
-Message-ID: <efe7c56faccfc6d0130a18e4d0aa43338906f2ee.1796099738.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 47/73] bpf: Remove the stack walk of bpf_throw()
+Date: Tue,  1 Dec 2026 05:39:14 +0100
+Message-ID: <371b1a748170595d41456a8c2b3114d5f02535c6.1796099738.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1796099737.git.memxor@gmail.com>
 References: <cover.1796099737.git.memxor@gmail.com>
@@ -103,321 +103,390 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12348; i=memxor@gmail.com; h=from:subject:message-id; bh=ed3+khqatliN4QRbqxw1gIE+IdWJhkwelb9B19GR9nc=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPbyHj7NpiZ0exbVc2iM4p3nhPzW5m7jLlz5s9Vq03vy6+ 2vVjRykLgxgXg6yYIkvJ/31MxicqfwfaLuOGmcPKBDKEgYtTACbycT8jwyEb4WKZm+ctvxpM9dqaPm /xBv4iqXcN8ntXB7fpGq0Uamf4n88WbtLPG7fzcZNd6aXNMzhPJ2TnKy3se2jWnviAqaiPDwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=14630; i=memxor@gmail.com; h=from:subject:message-id; bh=f7dIMEJon7eKqcVJq06Z0VqW1UWzVw1jjn9N6a4hQ3o=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb6HQQoklZd8vTZy/uvHzwnPPNtsKrY6f/MNR6OjOxLc+ rrnXO0pZGMS4GGTFFFlK/u9jMj5R+TvQdhk3zBxWJpAhDFycAjCRry8ZfrN8s3Dtv/NytaqqcIziBe P1ArvT8l9nX+HKbGRcnnBI/RHDX6GbEUanX/PoJCXsjfpVKfW9cvld39D90xjqmdy+PNDmYQcA
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-The powerpc64 JIT still has the code of the exception boundary, which
-served the stack walk of bpf_throw(). A main program that could throw had
-a larger frame and saved r14-r25 in each invocation, on top of the
-registers that hold R6-R10. The exception callback took over that frame
-and restored them in its epilogue.
+bpf_throw() still has a body that walks the stack up to the main program
+and calls the exception callback there. No program calls the kfunc any
+more: the verifier replaces each call of it by a jump to a landing pad.
+Programs and libbpf name the function, so it stays in BTF, with a
+WARN_ON_ONCE() for a body.
 
-A call of bpf_throw() is a jump to a landing pad now, and landing pads
-need unwind_exit and unwind_goto in the JIT. The powerpc64 JIT has
-neither, so the verifier rejects a program that calls bpf_throw() there
-with "JIT does not support unwinding" until the JIT has the two insns.
-Nothing sets exception_boundary and exception_cb of a program any more.
+Remove what served the walk. For each piece, what it did and what
+replaces it:
 
-Remove the code that reads them: the two flags of the codegen context,
-the larger frame with its save area for r14-r25, and the prologue and
-epilogue of the callback.
+  bpf_stack_walker(),             The walk from bpf_throw() up to the
+  struct bpf_throw_ctx            main program. Each frame leaves
+                                  through its landing pad instead.
+  bpf_exception_cb                The pointer through which bpf_throw()
+                                  called the exception callback. A
+                                  landing pad of the main program calls
+                                  the callback with a call insn.
+  exception_boundary,             The bits that told a JIT to emit the
+  exception_cb                    exception boundary and the prologue of
+                                  the callback. Nothing sets or reads
+                                  them any more.
+  stack_arg_sp_adjust             Where bpf_throw() found the registers
+                                  that the main program saved on x86-64.
+                                  Nothing sets or reads it any more.
+  real_func_cnt                   func_cnt plus the hidden subprog of the
+                                  default exception callback, which no
+                                  longer exists. Its readers use
+                                  func_cnt.
+  bpf_jit_supports_exceptions()   "The stack can be walked from a kfunc
+                                  up to the main program." A program
+                                  with bpf_throw() needs
+                                  bpf_jit_supports_unwind() instead.
 
-arch_bpf_stack_walk() stays, because BPF streams print the stack with it.
+bpf_throw() was notrace, NOKPROBE_SYMBOL() and not instrumented by KASAN,
+because it did not return. It is an ordinary function now.
+
+bpf_prog_has_invocation_budget() asked bpf_jit_supports_exceptions() too,
+because the report of a recursion that is out of stack walks the stack.
+So a recursive program was rejected where the stack cannot be walked, on
+x86-64 without ORC, with "JIT does not support recursive calls". Such a
+program loads there now. When its recursion is out of stack,
+arch_bpf_stack_walk() finds nothing and there is no report.
+
+arch_bpf_stack_walk() stays: BPF streams and bpf_prog_find_from_stack()
+use it.
 
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- arch/powerpc/net/bpf_jit.h        |   2 -
- arch/powerpc/net/bpf_jit_comp.c   |   2 -
- arch/powerpc/net/bpf_jit_comp64.c | 145 ++++--------------------------
- 3 files changed, 19 insertions(+), 130 deletions(-)
+ arch/arm64/net/bpf_jit_comp.c   | 10 -------
+ arch/powerpc/net/bpf_jit_comp.c |  5 ----
+ arch/s390/net/bpf_jit_comp.c    |  9 ------
+ arch/x86/net/bpf_jit_comp.c     |  9 ------
+ include/linux/bpf.h             |  5 ----
+ include/linux/filter.h          |  5 +---
+ kernel/bpf/core.c               | 15 ++++------
+ kernel/bpf/fixups.c             |  2 --
+ kernel/bpf/helpers.c            | 53 +++++----------------------------
+ kernel/bpf/syscall.c            |  4 +--
+ scripts/gdb/linux/bpf.py        |  4 +--
+ 11 files changed, 17 insertions(+), 104 deletions(-)
 
-diff --git a/arch/powerpc/net/bpf_jit.h b/arch/powerpc/net/bpf_jit.h
-index 4da8bde92e1e..f65c06039ac5 100644
---- a/arch/powerpc/net/bpf_jit.h
-+++ b/arch/powerpc/net/bpf_jit.h
-@@ -183,8 +183,6 @@ struct codegen_context {
- 	u64 arena_vm_start;
- 	u64 user_vm_start;
- 	bool is_subprog;
--	bool exception_boundary;
--	bool exception_cb;
- 	void __percpu *priv_sp;
- 	unsigned int priv_stack_size;
- };
-diff --git a/arch/powerpc/net/bpf_jit_comp.c b/arch/powerpc/net/bpf_jit_comp.c
-index c246709a15ce..b7147bb31ce3 100644
---- a/arch/powerpc/net/bpf_jit_comp.c
-+++ b/arch/powerpc/net/bpf_jit_comp.c
-@@ -272,8 +272,6 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 		cgctx.user_vm_start = bpf_arena_get_user_vm_start(fp->aux->arena);
- 	}
- 	cgctx.is_subprog = bpf_is_subprog(fp);
--	cgctx.exception_boundary = fp->aux->exception_boundary;
--	cgctx.exception_cb = fp->aux->exception_cb;
- 	cgctx.priv_sp = priv_stack_ptr;
- 	cgctx.priv_stack_size = 0;
- 	if (priv_stack_ptr) {
-diff --git a/arch/powerpc/net/bpf_jit_comp64.c b/arch/powerpc/net/bpf_jit_comp64.c
-index c1e86fe0bd79..63606a123275 100644
---- a/arch/powerpc/net/bpf_jit_comp64.c
-+++ b/arch/powerpc/net/bpf_jit_comp64.c
-@@ -33,14 +33,10 @@
-  *		[	prev sp		] <-------------
-  *		[    tail_call_info	] 8		|
-  *		[   nv gpr save area	] (6 * 8)	|
-- *		[ addl. nv gpr save area] (12 * 8)	| <--- exception boundary/callback program
-  *		[    local_tmp_var	] 24		|
-  * fp (r31) -->	[   ebpf stack space	] upto 512	|
-  *		[     frame header	] 32/112	|
-  * sp (r1) --->	[    stack pointer	] --------------
-- *
-- * Additional (12 * 8) in 'nv gpr save area' only in case of
-- * exception boundary/callback.
-  */
- 
- /* BPF non-volatile registers save area size */
-@@ -48,11 +44,6 @@
- 
- /* for bpf JIT code internal usage */
- #define BPF_PPC_STACK_LOCALS	24
--/*
-- * for additional non volatile registers(r14-r25) to be saved
-- * at exception boundary
-- */
--#define BPF_PPC_EXC_STACK_SAVE (12 * 8)
- 
- /* stack frame excluding BPF stack, ensure this is quadword aligned */
- #define BPF_PPC_STACKFRAME	(STACK_FRAME_MIN_SIZE + \
-@@ -60,13 +51,6 @@
- 				 BPF_PPC_STACK_SAVE   + \
- 				 BPF_PPC_TAILCALL)
- 
--/*
-- * same as BPF_PPC_STACKFRAME with save area for additional
-- * non volatile registers saved at exception boundary.
-- * This is quad-word aligned.
-- */
--#define BPF_PPC_EXC_STACKFRAME (BPF_PPC_STACKFRAME + BPF_PPC_EXC_STACK_SAVE)
--
- /* BPF register usage */
- #define TMP_REG_1	(MAX_BPF_JIT_REG + 0)
- #define TMP_REG_2	(MAX_BPF_JIT_REG + 1)
-@@ -108,16 +92,8 @@ static inline bool bpf_has_stack_frame(struct codegen_context *ctx)
- 	 * - we call other functions (kernel helpers), or
- 	 * - the bpf program uses its stack area
- 	 * The latter condition is deduced from the usage of BPF_REG_FP
--	 *
--	 * bpf_throw() leads to exception callback from a BPF (sub)program.
--	 * The (sub)program is always marked as SEEN_FUNC, creating a stack
--	 * frame. The exception callback uses the frame of the exception
--	 * boundary, so the exception boundary program must have a frame.
- 	 */
--	return ctx->seen & SEEN_FUNC ||
--	       bpf_is_seen_register(ctx, bpf_to_ppc(BPF_REG_FP)) ||
--	       ctx->exception_cb ||
--	       ctx->exception_boundary;
-+	return ctx->seen & SEEN_FUNC || bpf_is_seen_register(ctx, bpf_to_ppc(BPF_REG_FP));
+diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
+index 475a7ae2c356..86f49bf96036 100644
+--- a/arch/arm64/net/bpf_jit_comp.c
++++ b/arch/arm64/net/bpf_jit_comp.c
+@@ -4002,16 +4002,6 @@ u64 bpf_arch_uaddress_limit(void)
+ 	return 0;
  }
  
- /*
-@@ -130,12 +106,8 @@ static inline bool bpf_has_stack_frame(struct codegen_context *ctx)
-  * sp (r1) --->	[    stack pointer	] --------------
-  *		[    tail_call_info	] 8
-  *		[   nv gpr save area	] (6 * 8)
-- *		[ addl. nv gpr save area] (12 * 8) <--- exception boundary/callback program
-  *		[    local_tmp_var	] 24
-  *		[   unused red zone	] 224
-- *
-- * Additional (12 * 8) in 'nv gpr save area' only in case of
-- * exception boundary/callback.
-  */
- static int bpf_jit_stack_local(struct codegen_context *ctx)
- {
-@@ -144,12 +116,7 @@ static int bpf_jit_stack_local(struct codegen_context *ctx)
- 		return STACK_FRAME_MIN_SIZE + ctx->stack_size;
- 	} else {
- 		/* Stack layout with redzone */
--		return -(BPF_PPC_TAILCALL
--			+BPF_PPC_STACK_SAVE
--			+(ctx->exception_boundary || ctx->exception_cb ?
--						BPF_PPC_EXC_STACK_SAVE : 0)
--			+BPF_PPC_STACK_LOCALS
--			);
-+		return -(BPF_PPC_TAILCALL + BPF_PPC_STACK_SAVE + BPF_PPC_STACK_LOCALS);
- 	}
- }
- 
-@@ -160,19 +127,9 @@ static int bpf_jit_stack_tailcallinfo_offset(struct codegen_context *ctx)
- 
- static int bpf_jit_stack_offsetof(struct codegen_context *ctx, int reg)
- {
--	int min_valid_nvreg = BPF_PPC_NVR_MIN;
--	/* Default frame size for all cases except exception boundary */
--	int frame_nvr_size = BPF_PPC_STACKFRAME;
--
--	/* Consider all nv regs for handling exceptions */
--	if (ctx->exception_boundary || ctx->exception_cb) {
--		min_valid_nvreg = _R14;
--		frame_nvr_size = BPF_PPC_EXC_STACKFRAME;
--	}
--
--	if (reg >= min_valid_nvreg && reg < 32)
-+	if (reg >= BPF_PPC_NVR_MIN && reg < 32)
- 		return (bpf_has_stack_frame(ctx) ?
--			(frame_nvr_size + ctx->stack_size) : 0)
-+			(BPF_PPC_STACKFRAME + ctx->stack_size) : 0)
- 				- (8 * (32 - reg)) - BPF_PPC_TAILCALL;
- 
- 	pr_err("BPF JIT is asking about unknown registers");
-@@ -226,17 +183,6 @@ static void emit_fp_priv_stack(u32 *image, struct codegen_context *ctx)
- 			PRIV_STACK_GUARD_SZ + round_up(ctx->priv_stack_size, 16)));
- }
- 
--/*
-- * For exception boundary & exception_cb progs:
-- *     return increased size to accommodate additional NVRs.
-- */
--static int bpf_jit_stack_size(struct codegen_context *ctx)
+-bool bpf_jit_supports_exceptions(void)
 -{
--	return ctx->exception_boundary || ctx->exception_cb ?
--					BPF_PPC_EXC_STACKFRAME :
--					BPF_PPC_STACKFRAME;
+-	/* We unwind through both kernel frames starting from within bpf_throw
+-	 * call and BPF frames. Therefore we require FP unwinder to be enabled
+-	 * to walk kernel frames and reach BPF frames in the stack trace.
+-	 * ARM64 kernel is always compiled with CONFIG_FRAME_POINTER=y
+-	 */
+-	return true;
 -}
 -
- void bpf_jit_build_prologue(u32 *image, struct codegen_context *ctx)
+ bool bpf_jit_supports_arena(void)
+ {
+ 	return true;
+diff --git a/arch/powerpc/net/bpf_jit_comp.c b/arch/powerpc/net/bpf_jit_comp.c
+index b7147bb31ce3..df44afc79378 100644
+--- a/arch/powerpc/net/bpf_jit_comp.c
++++ b/arch/powerpc/net/bpf_jit_comp.c
+@@ -552,11 +552,6 @@ void bpf_jit_free(struct bpf_prog *fp)
+ 	bpf_prog_unlock_free(fp);
+ }
+ 
+-bool bpf_jit_supports_exceptions(void)
+-{
+-	return IS_ENABLED(CONFIG_PPC64);
+-}
+-
+ bool bpf_jit_supports_subprog_tailcalls(void)
+ {
+ 	return IS_ENABLED(CONFIG_PPC64);
+diff --git a/arch/s390/net/bpf_jit_comp.c b/arch/s390/net/bpf_jit_comp.c
+index 5d3cfa3fe49e..7f9e1c7b7b10 100644
+--- a/arch/s390/net/bpf_jit_comp.c
++++ b/arch/s390/net/bpf_jit_comp.c
+@@ -3059,15 +3059,6 @@ bool bpf_jit_supports_insn(struct bpf_insn *insn, bool in_arena)
+ 	return true;
+ }
+ 
+-bool bpf_jit_supports_exceptions(void)
+-{
+-	/*
+-	 * Exceptions require unwinding support, which is always available,
+-	 * because the kernel is always built with backchain.
+-	 */
+-	return true;
+-}
+-
+ void arch_bpf_stack_walk(bool (*consume_fn)(void *, u64, u64, u64),
+ 			 void *cookie)
+ {
+diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
+index aa0d760deeb5..3a0143c4d212 100644
+--- a/arch/x86/net/bpf_jit_comp.c
++++ b/arch/x86/net/bpf_jit_comp.c
+@@ -5141,15 +5141,6 @@ void bpf_jit_free(struct bpf_prog *prog)
+ 	bpf_prog_unlock_free(prog);
+ }
+ 
+-bool bpf_jit_supports_exceptions(void)
+-{
+-	/* We unwind through both kernel frames (starting from within bpf_throw
+-	 * call) and BPF frames. Therefore we require ORC unwinder to be enabled
+-	 * to walk kernel frames and reach BPF frames in the stack trace.
+-	 */
+-	return IS_ENABLED(CONFIG_UNWINDER_ORC);
+-}
+-
+ bool bpf_jit_supports_private_stack(void)
+ {
+ 	return true;
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 88dd179ff712..a8e9d12dbe80 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -1918,7 +1918,6 @@ struct bpf_prog_aux {
+ 	u32 stack_depth;
+ 	u32 id;
+ 	u32 func_cnt; /* used by non-func prog as the number of func progs */
+-	u32 real_func_cnt; /* includes hidden progs, only used for JIT and freeing progs */
+ 	u32 exception_callback_subprog; /* index in func[], 0 if there is none */
+ 	u32 func_idx; /* 0 for non-func prog, the index in func array for func prog */
+ 	u32 attach_btf_id; /* in-kernel BTF type id to attach to */
+@@ -1949,8 +1948,6 @@ struct bpf_prog_aux {
+ 	bool func_proto_unreliable;
+ 	bool tail_call_reachable;
+ 	bool xdp_has_frags;
+-	bool exception_cb;
+-	bool exception_boundary;
+ 	bool jits_use_priv_stack;
+ 	bool priv_stack_requested;
+ 	bool changes_pkt_data;
+@@ -2007,8 +2004,6 @@ struct bpf_prog_aux {
+ 	int cgroup_atype; /* enum cgroup_bpf_attach_type */
+ 	struct bpf_map *cgroup_storage[MAX_BPF_CGROUP_STORAGE_TYPE];
+ 	char name[BPF_OBJ_NAME_LEN];
+-	u64 (*bpf_exception_cb)(u64 cookie, u64 sp, u64 bp, u64, u64);
+-	u16 stack_arg_sp_adjust;
+ 	u16 freplace_link_cnt; /* counts freplace links extending this prog */
+ #ifdef CONFIG_SECURITY
+ 	void *security;
+diff --git a/include/linux/filter.h b/include/linux/filter.h
+index c2ebd258e275..05a0bf8689a4 100644
+--- a/include/linux/filter.h
++++ b/include/linux/filter.h
+@@ -1410,7 +1410,6 @@ u64 bpf_fault_unwind_target(u64 end);
+ bool bpf_jit_supports_stack_args(void);
+ bool bpf_jit_supports_arena_args(void);
+ bool bpf_jit_supports_far_kfunc_call(void);
+-bool bpf_jit_supports_exceptions(void);
+ bool bpf_jit_supports_ptr_xchg(void);
+ bool bpf_jit_supports_arena(void);
+ bool bpf_jit_supports_insn(struct bpf_insn *insn, bool in_arena);
+@@ -1427,13 +1426,11 @@ bool bpf_jit_supports_fsession(void);
+  *    emit_stack_check() knows.
+  *  - All may_goto of the prog share one time slice. That is the timed form, which only JITed
+  *    progs get, see bpf_do_misc_fixups(). The other form counts in each frame.
+- *  - A walk of the stack finds the prog when there is no room, to tell user space, see
+- *    bpf_prog_report_recursion().
+  */
+ static inline bool bpf_prog_has_invocation_budget(const struct bpf_prog *prog)
+ {
+ 	return (IS_ENABLED(CONFIG_X86_64) || IS_ENABLED(CONFIG_ARM64)) && prog->jit_requested &&
+-	       bpf_jit_supports_timed_may_goto() && bpf_jit_supports_exceptions();
++	       bpf_jit_supports_timed_may_goto();
+ }
+ 
+ struct bpf_jit_arg_abi {
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index 3582cde3cfe3..52fbca734d13 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -844,7 +844,7 @@ static void bpf_prog_kallsyms_del_subprogs(struct bpf_prog *fp)
  {
  	int i;
-@@ -262,11 +208,8 @@ void bpf_jit_build_prologue(u32 *image, struct codegen_context *ctx)
- 		EMIT(PPC_RAW_LI(bpf_to_ppc(TMP_REG_1), 0));
- 		/* this goes in the redzone */
- 		EMIT(PPC_RAW_STD(bpf_to_ppc(TMP_REG_1), _R1, -(BPF_PPC_TAILCALL)));
--	} else if (!ctx->exception_cb) {
-+	} else {
- 		/*
--		 * Tailcall jitting for non exception_cb progs only.
--		 * exception_cb won't require tail_call_info to be setup.
--		 *
- 		 * tail_call_info interpretation logic:
- 		 *
- 		 * if tail_call_info < MAX_TAIL_CALL_CNT
-@@ -283,7 +226,7 @@ void bpf_jit_build_prologue(u32 *image, struct codegen_context *ctx)
- 		EMIT(PPC_RAW_STD(bpf_to_ppc(TMP_REG_1), _R1, -(BPF_PPC_TAILCALL)));
+ 
+-	for (i = 0; i < fp->aux->real_func_cnt; i++)
++	for (i = 0; i < fp->aux->func_cnt; i++)
+ 		bpf_prog_kallsyms_del(fp->aux->func[i]);
+ }
+ 
+@@ -1636,7 +1636,7 @@ int bpf_jit_get_func_addr(const struct bpf_prog *prog,
+ 		if (!extra_pass)
+ 			addr = NULL;
+ 		else if (prog->aux->func &&
+-			 imm >= 0 && imm < prog->aux->real_func_cnt)
++			 imm >= 0 && imm < prog->aux->func_cnt)
+ 			addr = (u8 *)prog->aux->func[imm]->bpf_func;
+ 		else
+ 			return -EINVAL;
+@@ -3586,7 +3586,7 @@ static void bpf_prog_free_images(struct work_struct *work)
+ 	int i;
+ 
+ 	aux = container_of(to_rcu_work(work), struct bpf_prog_aux, rwork);
+-	for (i = 0; i < aux->real_func_cnt; i++) {
++	for (i = 0; i < aux->func_cnt; i++) {
+ 		/* We can just unlink the subprog poke descriptor table as
+ 		 * it was originally linked to the main program and is also
+ 		 * released along with it.
+@@ -3594,7 +3594,7 @@ static void bpf_prog_free_images(struct work_struct *work)
+ 		aux->func[i]->aux->poke_tab = NULL;
+ 		bpf_jit_free(aux->func[i]);
  	}
- 
--	if (bpf_has_stack_frame(ctx) && !ctx->exception_cb) {
-+	if (bpf_has_stack_frame(ctx)) {
- 		/*
- 		 * We need a stack frame, but we don't necessarily need to
- 		 * save/restore LR unless we call other functions
-@@ -293,63 +236,22 @@ void bpf_jit_build_prologue(u32 *image, struct codegen_context *ctx)
- 			EMIT(PPC_RAW_STD(_R0, _R1, PPC_LR_STKOFF));
- 		}
- 
--		EMIT(PPC_RAW_STDU(_R1, _R1,
--				-(bpf_jit_stack_size(ctx) + ctx->stack_size)));
-+		EMIT(PPC_RAW_STDU(_R1, _R1, -(BPF_PPC_STACKFRAME + ctx->stack_size)));
- 	}
- 
- 	/*
--	 * Program acting as exception boundary pushes R14..R25 in addition to
--	 * BPF callee-saved non volatile registers. Exception callback uses
--	 * the boundary program's stack frame, recover additionally saved
--	 * registers in epilogue of exception callback.
-+	 * Back up non-volatile regs -- BPF registers 6-10
-+	 * If we haven't created our own stack frame, we save these
-+	 * in the protected zone below the previous stack frame
+-	if (aux->real_func_cnt) {
++	if (aux->func_cnt) {
+ 		kvfree(aux->func);
+ 		bpf_prog_unlock_free(aux->prog);
+ 	} else {
+@@ -3612,7 +3612,7 @@ static void bpf_prog_free_deferred(struct work_struct *work)
+ 	 * A prog that still runs when its last reference goes needs its symbols,
+ 	 * by which its exception table is found.  It has ended by now.
  	 */
--	if (ctx->exception_boundary) {
--		for (i = _R14; i <= _R25; i++)
--			EMIT(PPC_RAW_STD(i, _R1, bpf_jit_stack_offsetof(ctx, i)));
--	}
+-	ksyms = aux->real_func_cnt || !list_empty(&aux->ksym.lnode);
++	ksyms = aux->func_cnt || !list_empty(&aux->ksym.lnode);
+ 	bpf_prog_kallsyms_del_all(aux->prog);
+ #ifdef CONFIG_BPF_SYSCALL
+ 	bpf_free_kfunc_btf_tab(aux->kfunc_btf_tab);
+@@ -4042,11 +4042,6 @@ int __weak bpf_arch_text_invalidate(void *dst, size_t len)
+ 	return -ENOTSUPP;
+ }
+ 
+-bool __weak bpf_jit_supports_exceptions(void)
+-{
+-	return false;
+-}
 -
--	if (!ctx->exception_cb) {
--		/*
--		 * Back up non-volatile regs -- BPF registers 6-10
--		 * If we haven't created our own stack frame, we save these
--		 * in the protected zone below the previous stack frame
--		 */
--		for (i = BPF_REG_6; i <= BPF_REG_10; i++)
--			if (ctx->exception_boundary || bpf_is_seen_register(ctx, bpf_to_ppc(i)))
--				EMIT(PPC_RAW_STD(bpf_to_ppc(i), _R1,
--					bpf_jit_stack_offsetof(ctx, bpf_to_ppc(i))));
-+	for (i = BPF_REG_6; i <= BPF_REG_10; i++)
-+		if (bpf_is_seen_register(ctx, bpf_to_ppc(i)))
-+			EMIT(PPC_RAW_STD(bpf_to_ppc(i), _R1, bpf_jit_stack_offsetof(ctx, bpf_to_ppc(i))));
+ bool __weak bpf_jit_supports_private_stack(void)
+ {
+ 	return false;
+diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
+index 91aba7d99290..97e147cc73ab 100644
+--- a/kernel/bpf/fixups.c
++++ b/kernel/bpf/fixups.c
+@@ -2177,7 +2177,6 @@ static int jit_subprogs(struct bpf_verifier_env *env)
+ 		 */
+ 		func[i]->aux->func = func;
+ 		func[i]->aux->func_cnt = env->subprog_cnt;
+-		func[i]->aux->real_func_cnt = env->subprog_cnt;
+ 	}
+ 	for (i = 0; i < env->subprog_cnt; i++) {
+ 		old_bpf_func = func[i]->bpf_func;
+@@ -2238,7 +2237,6 @@ static int jit_subprogs(struct bpf_verifier_env *env)
+ 	prog->aux->fault_pad = func[0]->aux->fault_pad;
+ 	prog->aux->func = func;
+ 	prog->aux->func_cnt = env->subprog_cnt;
+-	prog->aux->real_func_cnt = env->subprog_cnt;
+ 	prog->aux->exception_callback_subprog = env->exception_callback_subprog;
+ 	bpf_prog_jit_attempt_done(prog);
+ 	return 0;
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index d59b1d27324d..1c637c70b1da 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -3509,53 +3509,14 @@ __bpf_kfunc void bpf_rcu_read_unlock(void)
+ 	rcu_read_unlock();
+ }
  
--		if (ctx->exception_boundary || ctx->arena_vm_start)
--			EMIT(PPC_RAW_STD(bpf_to_ppc(ARENA_VM_START), _R1,
-+	if (ctx->arena_vm_start)
-+		EMIT(PPC_RAW_STD(bpf_to_ppc(ARENA_VM_START), _R1,
- 				 bpf_jit_stack_offsetof(ctx, bpf_to_ppc(ARENA_VM_START))));
--	} else {
--		/*
--		 * Exception callback receives Frame Pointer of boundary
--		 * program(main prog) as third arg
--		 */
--		EMIT(PPC_RAW_MR(_R1, _R5));
--		/*
--		 * Exception callback reuses the stack frame of exception boundary.
--		 * But BPF stack depth of exception callback and exception boundary
--		 * don't have to be same. If BPF stack depth is different, adjust the
--		 * stack frame size considering BPF stack depth of exception callback.
--		 * The non-volatile register save area remains unchanged. These non-
--		 * volatile registers are restored in exception callback's epilogue.
--		 */
--		EMIT(PPC_RAW_LD(bpf_to_ppc(TMP_REG_1), _R5, 0));
--		EMIT(PPC_RAW_SUB(bpf_to_ppc(TMP_REG_2), bpf_to_ppc(TMP_REG_1), _R1));
--		EMIT(PPC_RAW_ADDI(bpf_to_ppc(TMP_REG_2), bpf_to_ppc(TMP_REG_2),
--			-BPF_PPC_EXC_STACKFRAME));
--		EMIT(PPC_RAW_CMPLDI(bpf_to_ppc(TMP_REG_2), ctx->stack_size));
--		PPC_BCC_CONST_SHORT(COND_EQ, 12);
--		EMIT(PPC_RAW_MR(_R1, bpf_to_ppc(TMP_REG_1)));
--		EMIT(PPC_RAW_STDU(_R1, _R1, -(BPF_PPC_EXC_STACKFRAME + ctx->stack_size)));
--	}
- 
+-struct bpf_throw_ctx {
+-	struct bpf_prog_aux *aux;
+-	u64 sp;
+-	u64 bp;
+-	int cnt;
+-};
+-
+-static bool bpf_stack_walker(void *cookie, u64 ip, u64 sp, u64 bp)
++/*
++ * Never called: the verifier replaces each call with a jump to a landing pad, see
++ * kernel/bpf/pads.c. The function stays so that programs find it in BTF.
++ */
++__bpf_kfunc void bpf_throw(u64 cookie)
+ {
+-	struct bpf_throw_ctx *ctx = cookie;
+-	struct bpf_prog *prog;
+-
 -	/*
--	 * Exception_cb not restricted from using stack area or arena.
--	 * Setup frame pointer to point to the bpf stack area
+-	 * The RCU read lock is held to safely traverse the latch tree, but we
+-	 * don't need its protection when accessing the prog, since it has an
+-	 * active stack frame on the current stack trace, and won't disappear.
 -	 */
- 	if (bpf_is_seen_register(ctx, bpf_to_ppc(BPF_REG_FP))) {
- 		if (ctx->priv_sp) {
- 			/* Set up fp in private stack */
-@@ -371,27 +273,18 @@ static void bpf_jit_emit_common_epilogue(u32 *image, struct codegen_context *ctx
- 
- 	/* Restore NVRs */
- 	for (i = BPF_REG_6; i <= BPF_REG_10; i++)
--		if (ctx->exception_cb || bpf_is_seen_register(ctx, bpf_to_ppc(i)))
-+		if (bpf_is_seen_register(ctx, bpf_to_ppc(i)))
- 			EMIT(PPC_RAW_LD(bpf_to_ppc(i), _R1, bpf_jit_stack_offsetof(ctx, bpf_to_ppc(i))));
- 
--	if (ctx->exception_cb || ctx->arena_vm_start)
-+	if (ctx->arena_vm_start)
- 		EMIT(PPC_RAW_LD(bpf_to_ppc(ARENA_VM_START), _R1,
- 				bpf_jit_stack_offsetof(ctx, bpf_to_ppc(ARENA_VM_START))));
- 
--	if (ctx->exception_cb) {
--		/*
--		 * Recover additionally saved non volatile registers from stack
--		 * frame of exception boundary program.
--		 */
--		for (i = _R14; i <= _R25; i++)
--			EMIT(PPC_RAW_LD(i, _R1, bpf_jit_stack_offsetof(ctx, i)));
--	}
+-	rcu_read_lock();
+-	prog = bpf_prog_ksym_find(ip);
+-	rcu_read_unlock();
+-	if (!prog)
+-		return !ctx->cnt;
+-	ctx->cnt++;
+-	if (bpf_is_subprog(prog))
+-		return true;
+-	ctx->aux = prog->aux;
+-	ctx->sp = sp;
+-	ctx->bp = bp;
+-	return false;
+-}
 -
- 	/* Tear down our stack frame */
- 	if (bpf_has_stack_frame(ctx)) {
--		EMIT(PPC_RAW_ADDI(_R1, _R1, bpf_jit_stack_size(ctx) + ctx->stack_size));
-+		EMIT(PPC_RAW_ADDI(_R1, _R1, BPF_PPC_STACKFRAME + ctx->stack_size));
+-/* It does not return. What a tracer keeps for the return would stay behind, redzones too. */
+-__bpf_kfunc notrace __no_sanitize_address void bpf_throw(u64 cookie)
+-{
+-	struct bpf_throw_ctx ctx = {};
+-
+-	arch_bpf_stack_walk(bpf_stack_walker, &ctx);
+-	WARN_ON_ONCE(!ctx.aux);
+-	if (ctx.aux)
+-		WARN_ON_ONCE(!ctx.aux->exception_boundary);
+-	WARN_ON_ONCE(!ctx.bp);
+-	WARN_ON_ONCE(!ctx.cnt);
+-	/* arm64 drops one entry of the shadow call stack, don't move the call to a callee */
+-	ctx.aux->bpf_exception_cb(cookie, ctx.sp + ctx.aux->stack_arg_sp_adjust, ctx.bp, 0, 0);
+-	WARN(1, "A call to BPF exception callback should never return\n");
+-}
+-NOKPROBE_SYMBOL(bpf_throw);
++	WARN_ON_ONCE(1);
++}
  
--		if (ctx->seen & SEEN_FUNC || ctx->exception_cb) {
-+		if (ctx->seen & SEEN_FUNC) {
- 			EMIT(PPC_RAW_LD(_R0, _R1, PPC_LR_STKOFF));
- 			EMIT(PPC_RAW_MTLR(_R0));
- 		}
+ __bpf_kfunc int bpf_wq_init(struct bpf_wq *wq, void *p__const_map, unsigned int flags)
+ {
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 198438b95849..70112c2c1e40 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -3216,7 +3216,7 @@ static int bpf_prog_load(union bpf_attr *attr, bpfptr_t uattr, struct bpf_log_at
+ 	 * period before we can tear down JIT memory since symbols
+ 	 * are already exposed under kallsyms.
+ 	 */
+-	__bpf_prog_put_noref(prog, prog->aux->real_func_cnt);
++	__bpf_prog_put_noref(prog, prog->aux->func_cnt);
+ 	return err;
+ 
+ free_prog:
+@@ -5071,7 +5071,7 @@ static int bpf_prog_map_addrs(const struct bpf_prog *prog, struct maple_tree *mt
+ /* the id of the subprog that starts at insn 'start' */
+ static u32 bpf_prog_find_func(const struct bpf_prog *prog, u32 start)
+ {
+-	u32 l = 0, r = prog->aux->real_func_cnt, m;
++	u32 l = 0, r = prog->aux->func_cnt, m;
+ 
+ 	while (r - l > 1) {
+ 		m = (l + r) / 2;
+diff --git a/scripts/gdb/linux/bpf.py b/scripts/gdb/linux/bpf.py
+index 1870534ef6f9..3a6d69d7ed5b 100644
+--- a/scripts/gdb/linux/bpf.py
++++ b/scripts/gdb/linux/bpf.py
+@@ -88,8 +88,8 @@ def list_progs():
+         # func[0] is the current prog.
+         aux = prog["aux"]
+         func = aux["func"]
+-        real_func_cnt = int(aux["real_func_cnt"])
+-        for i in range(1, real_func_cnt):
++        func_cnt = int(aux["func_cnt"])
++        for i in range(1, func_cnt):
+             progs.append(func[i])
+     return progs
+ 
 -- 
 2.53.1-Meta
 
