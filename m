@@ -1,111 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134029;
-	b=gRDNfJFTGn2hod/W7y1bFxXH0tChPvqOKXuNl5cRgzBnI0R9FrEu75VakO0je0iPbS32
-	 WgGKW2U15NLmYN2OimN08CTyPMrcVyNuxUDVBcELsy7YSK+nXcwYDKq/hp6POb0FY5Dj+
-	 b2uy3xN/Jl63GKqm9zxV53wuB7wQWtor0+XPZSO2juQ6smxbms0yG3pk7KFIRUkS1d5m8
-	 pDBTGtLPyc2L0ZgebGs74+8Vhfeu8p18LU1skoorPu59zWOgVvqyBqk4wUPmN2ebokMqv
-	 MWGqCvtl3w+J1lJippxRnh+oMv8UypgWuRfaQHKI5uVaAZkmq1peCe6sBqNui9MYJHg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134029;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Y2NacEGCr5cUU5pJ/UiR5w6AlzeeVaQwJ4z7BrjqmCY=;
-	b=HvaJHUXIRjcM+eNO8zq/V7khrf+i4nrCK4z4uHi9Mwxw9gRAAf5SrKvTrB5gbwrdP5RX
-	 XCzihjsio4uSBEH9Um06zLJNNj/25sdDrn3XIQJpytEbjbbme69fEFfFxSUXckhXVJEty
-	 C+ZylJAsSyI7hr0fRZAZjDlytt4cTcKQrDY+gxi/JGpftG1Faf5KP+GIO3KwX7tKb+UQR
-	 hezRUr9KKtvGnV5IRnWzZjQwhpX4JUnc4bMlPqNi1DVe+SLsBy9hsNYMNFxS97LYjE3sE
-	 CBJbEgbJ9zhV3TNv7In+Ze9lDGQAB8C6hFTkC/gFy575Q7N3w4oyIOjyBBa55S9FmdA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.im;
-	spf=pass smtp.mailfrom=fastmail.im;
-	dkim=pass header.d=fastmail.im header.i=@fastmail.im header.a=rsa-sha256 header.s=fm3 header.b=FxHFicbA;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=uHy6GxaO;
-	arc=none smtp.remote-ip=202.12.124.156
-Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796134308;
+	b=F8qN0yrs8rJ3UV9UezXHQPKlbbHpxqFok8koNGoTzn2H+JykPtKvwISn6evIEydJRNif
+	 K4GyO9CcNmnE5vf8VBFxC5r6B8in0z2cVi4VsofrmwWQTWb5aOBjjG+4T3D3u+XJkixKU
+	 wMkzSkAijAdawiPtRTH43UX207z+KMOOqMMMN2NyxcCsbCUk4cfBsvQaAkhsdtgzdtJQ0
+	 Z8wNxQNoVG+1GDu1R+4aZCye+2iTJsq9KhPb+Gc7AFPDPcEKoih6RY8W4yqkhGpkEWTMG
+	 jH8tZdZiLwua5Lj/mJ8/CEkF5i4XJbpDcx+XCCdmADzApcpvSCUUT1P53m+sCjT+tng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134308;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=W238x+VGxunpwojFYFTZBsdPwS3FZF93XZAZmc4XYt8=;
+	b=4DzEBf/Ufk6z+6ZSgAqQDbMkSmi8A1YVRVzdB31DHf2SeA3QjrjIChLVcPkN6wX0iDiF
+	 bUjaud9K4Oe/UxlS7IMq5Y1v6JY3LM85n4Pr++NNlkXW4FqU+j6bANd38yhS7kqZH9wK+
+	 Ka038sR7o25QI4h/sE6mANpCR6Yu8aU4lcC/CFvl0NfgILY7fdqcghKdkHucveIaz0A4A
+	 dv+WQRoy/sOx1bUZIa4r9JYvv+HMMpCQaMXNxxS6IwwFB3ajbGKviRmAlgHZ0AF03y4nv
+	 2lFWRJI4vyp37cQY0LaT68ZBxNFOfubaUDNC4Gd+5flQkiFHOJXfVGmX7gy9NOGlCQw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TpF3sukc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB12606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 14:07:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FB12606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA995606A31A;
+	Tue,  1 Dec 2026 14:11:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA995606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.im header.i=@fastmail.im header.a=rsa-sha256 header.s=fm3 header.b=FxHFicbA;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=uHy6GxaO
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 7BD607A03A8
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 09:07:07 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Tue, 01 Dec 2026 09:07:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.im; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796134010;
-	 x=1796220410; bh=Y2NacEGCr5cUU5pJ/UiR5w6AlzeeVaQwJ4z7BrjqmCY=; b=
-	FxHFicbAa7GC7qvJU8eHgqNym0WtghQPxeG5pcCmyOttK/EI+yg7ntuclIcHSeEW
-	8U4ZC9JoqtvAHFb3RuIPuhzIOTaQ45rIZdkPTxNCE6jOTwGGNJaXyrF9n5rNGr0I
-	WemROklpH5BrH+Mjrkd0PQl70rOYIeaZiyBQUVn5XI2D9Lz7W0mbUelEGnE+GApO
-	p4DE5YthXzq2BXdkG0eicZyWl7o0r3GB1WOiHKK7Tv3wnaxHB2ZfM1d0nVwl+7uD
-	tys1Dffilcun2vtEV4hMbFzAGRu67EqwnjodaS86Sz4eEwyPCQIBL7+OvY84jlZs
-	VVZWz0oHCPyQqiW0wtrtCQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796134010; x=
-	1796220410; bh=Y2NacEGCr5cUU5pJ/UiR5w6AlzeeVaQwJ4z7BrjqmCY=; b=u
-	Hy6GxaOAynh1I40608DjfQXkF1FYze57JI91fs1wkkcOohtL50Lu8kyoPS0g2ggz
-	cel9Cp864un8Lw1fbAGQq9GoOqh+6G1/cZufNUY40a5GJ8PE6e/uYMnKTaGWXlc6
-	Jwp6cCa2yj0vNfGJsq9f4v8VXHopbJJwE/BDRHS+j46+TBthekEJLTVVBNK3MVt2
-	Dg50mVLaKXoo0QIt4f3ON8F4LCJAuuWNqOOSKx1zAu2ydyUo/cGmX2DEe4oU82If
-	QL2ValI8uKJL7yJSzFOnGVA2y4AxI+jnAV6qIvSKZkRE1ySrmBE89eyIJp3IOcIv
-	mNLiytomIbuq9PvnSTRkQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.im a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796134010; d=fastmail.im;
-	mf=PGFsaWNlLmtlcm5lbEBmYXN0bWFpbC5pbT4=;
-	rt=PGJwZkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:liGBzV6T4kxWh9cATiBbhmVR+lNGb8Ry4kI5WuacuRH/dUR
-	ppA4rbd9BdsQKu7cEgrp9/JiUfG+P1I3nqJFyPJMXARbRAncAscuboxFsdSMwC/x
-	OI3DpyE9Y/DdWjEwHh+7iwvHkur1oiAQfuWRDb32g5OU1s+tPSoe2/oKD4DRmEjK
-	WfwxqTdZwH/a4wWTzFrJuf2BA9EmkpG4iHrCT72YU0/3WS9/4jkMnvG+D9xVtaq1
-	TQUHsbBMaZ1IHwks+18okN5dROYAnTgLlK9eitLoyBKHfCgdh4cWdue17osK1qUd
-	ZNVmjmLfJlBXg90fX4knJwkav/ByxLPvPoPzG6g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:/SDDh+WslnKbIqEaJyNB3wg2BV9s1dJb6/rNc9jTIqo=:G7oGpQK/eiHomJ/sXn6EJ2PJ2CjFx1XMO/VpVaPYEhg=;
-X-ME-Sender: <xms:ctQOaw-DHJZc66RCNenIGygqNUDQ598RtbyTiR1SMKD6CmBf8WJMsw>
-    <xme:ctQOazgbRjfDs82TS-U0yfU9d3GYpWIhk-EL8yUpEw6Z1r-DDpwc9XGmmGltfxEGH
-    1kEATrgJWkVYmUpxsv96OfsU-RCqPj6r0-lDZIJmXrNSe3_Aajqjfum>
-X-ME-Proxy-Cause: dmFkZTFzFwqURzZj1hnTQOc+tXmK8uOu+feYxP00GyNFiMtjQ/8ARIjYJspiUh8ciUEyDP
-    PqLCSxU4VGGFXI4P6HMn865wN/yAw66VD19kwdPXKdZfOBviyFGWqCvNcHNthuuTQoSvkX
-    41iNQ04Boh3QW43APmBm6D3LA2RUqt1JqmdtlcF473AsMV8YFJ4UpfrXKVovnhXJZ0uc3d
-    BvnEOX/lTYYeH6Z4zvo3RSOLcezelUXIcXTkOJuGh6VG5IZRSL0cGmv8hweMOv9pg6V/DQ
-    HnSTEMpz6XHNtFqGWYC7o25Lh+zqvmMbfiwymv5Sbcr4g2IXOqw82p2sT8meNFlnL7laj9
-    lsrmWlXtinV6VVBT3+copmy9kUi/Ol2oGu5ryjLkJT6SFAy5Q/2HatN8lp4EgMjAZ9xvLo
-    nRE9q6IzK5sGJhAdYNqm6K/W4WBfUwTxuCrDeEiUT4kebn6OwFSysyCnrV3c7wfbASKb9/
-    eSbNsJIpkBkATogvTrumbLlGwzgC0osjpRRPpr+VtqRAJpvp3Fk16u+zciyhIRaWofOzzR
-    vfbamW31v5mxlSW9zKGLp3nQZZmJt1aMcX2j331SC+aM4unBt2uftCLDquzT+HFLIbyoNd
-    9AapLBbtpgmlULB8nAPEIuMta7avfSzjN7lgvTU+SrWfsi+j+Bw0yg+m3PMA
-X-ME-Proxy: <xmx:dtQOa_BtowmompvDub4bDTLxvyNVfXgJknvjGLqBzelLRjICFQmw7g>
-    <xmx:dtQOa3LOqqxV2Pc045Fb2V0pJdYsKxS5_aZsrtnkK9uLJsLuv14fDQ>
-    <xmx:dtQOa5T8Pcs5lzmdSer79HdcXsySrGaJmwqrmFnkx4YxJ4GvN9TZRQ>
-    <xmx:dtQOa6TauCIXQY3NYgeGNHEi_BTDnLgMk7rHY3xJ0-La7dVMhXd-Uw>
-    <xmx:etQOa_RbzMU8lDvu9A_1IqNRvjUxn_YRenV12tMBdCOkN9tBc9sfcgcV>
-Feedback-ID: i559e4809:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id B6D822F8005B; Tue,  1 Dec 2026 09:06:42 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TpF3sukc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796134308; x=1827670308;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=W238x+VGxunpwojFYFTZBsdPwS3FZF93XZAZmc4XYt8=;
+  b=TpF3sukcXuGJLNQ3n4pVmJI+PpS2MogH14dXeurixG7ZN36kmHJ6WIyW
+   Fe5Hxwpwro59kgKEiiLXzhO9I29pMAwEE4Lxdv3tW/pmxXJqItXdzLbPW
+   OT/vIY4aq6wgXB39XChb/VMFMOFs6dvvrEUy1MkjsJP/FT+5prJiADuqX
+   hubHw8Kbry+GsX/bB0KfhUpfTVhFw8NEWzYhmrIUwPFw/YxXI6lFdD0Hk
+   vs1RCsqCyVqtmmUo2KqeQMDz3wz425qiI1bzi6V5AN9Lo7UxZVuuM0vz9
+   sTZpLlfiUKi7dfCsNXmA5BS2STzJDRg+QhYIm6ePwxFNT4lvwYbdcBdQ8
+   g==;
+X-CSE-ConnectionGUID: Tp90FqqLTtGybO+z8aX6Qg==
+X-CSE-MsgGUID: Sefrxx98T7iBM2shcVFr3Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5014245"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="5014245"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:11:47 -0800
+X-CSE-ConnectionGUID: GRiO/qi8Tf6j8oxEgZEBMw==
+X-CSE-MsgGUID: l8ngDSybSlypP0kU6/vJlA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13115807"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:11:47 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 06:11:46 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 06:11:46 -0800
+Received: from CY7PR03CU001.outbound.protection.outlook.com (40.93.198.28) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 06:11:46 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=npRGi1k5ScJDVbtADVt9wWX2pJEVN49WoIePiQ0fEpzNiFsT+ScKpgJOpJIWHypL0IA3EPD2RK0neBD8r5hrLjwTW54tXB9+0gengQQJQ3DpDQ75e98OyItZoQPSY6kuqfVfobK0RNarX1Azz07o47raqcqd/I9WDkX0wtnj8L1N9WvHbjG2T6FcJbnONuRJGWQH+HG81Bw4uXMFjQc53FCdhh2SUkcRuI9lK4nW4NPxtY31TTHS6pHU1adJg7lbUdkkHPgbSSeB1pJBGxv5UAlBGiIjZifqEkpfrsB0rZDHOM/R59RtBlf1zubtvMQUiMs2tsOaAJkJZxHNQ9Nykg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=W238x+VGxunpwojFYFTZBsdPwS3FZF93XZAZmc4XYt8=;
+ b=oPbp/GcwHfZob2V4kTTu+g5D8qS9Esi3kRGIHtp+ugOKMoR1MJdUBG9isMQ8Q6OoFNWVlL/9jdJXPl7EpbvIp8CX2UiLyxCZIwTgodERF6VMooRvOjELPwlN8q0g7dY7YYt6dioSj3w9dAXxkinqCmNcEgUNH7qARyB+pJ+Z1D7MRXi3lnxsm+pP8e7kCT7PoEgfbA5E9Y+J1F1AI4xfvxAKnNZHIu9J0baj+nX8Yb3PgNzb2mpe+ckktnSP/viFp4sPxzQJLYYzOw/97NAxEZdggdMfAzJsqOXGM35MJR+isgYIIqaTn4nsp0W16HH6i3XD7QB2I8ninhYto6fXeA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS0PR11MB8718.namprd11.prod.outlook.com (2603:10b6:8:1b9::20)
+ by CYYPR11MB8432.namprd11.prod.outlook.com (2603:10b6:930:be::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 14:11:32 +0000
+Received: from DS0PR11MB8718.namprd11.prod.outlook.com
+ ([fe80::6aa:411d:4bfa:619c]) by DS0PR11MB8718.namprd11.prod.outlook.com
+ ([fe80::6aa:411d:4bfa:619c%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 14:11:32 +0000
+Message-ID: <70b2dc98-9cbb-4e40-881c-4026d9e44b0d@intel.com>
+Date: Tue, 1 Dec 2026 15:08:56 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 2/4] xdp: Size zero-copy skbs from the data, not
+ the frame size
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+CC: Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+	<maciej.fijalkowski@intel.com>, Alexei Starovoitov <ast@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko
+	<andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, "Kumar Kartikeya
+ Dwivedi" <memxor@gmail.com>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+	<netdev@vger.kernel.org>, <bpf@vger.kernel.org>, Simon Horman
+	<horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
+	<martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
+	<yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
+	<emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Tony Nguyen
+	<anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	<intel-wired-lan@lists.osuosl.org>, =?UTF-8?Q?Cl=C3=A9ment_Lecigne?=
+	<clecigne@google.com>
+References: <20261130123737.125432-1-bjorn@kernel.org>
+ <20261130123737.125432-3-bjorn@kernel.org>
+ <d260c8da-e0b4-438a-b77c-d3f2c0e01e3c@intel.com>
+ <87mrqpzd8a.fsf@all.your.base.are.belong.to.us>
+From: Alexander Lobakin <aleksander.lobakin@intel.com>
+Content-Language: en-US
+In-Reply-To: <87mrqpzd8a.fsf@all.your.base.are.belong.to.us>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TLZP290CA0014.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:9::13) To DS0PR11MB8718.namprd11.prod.outlook.com
+ (2603:10b6:8:1b9::20)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -115,247 +151,126 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 01 Dec 2026 16:06:22 +0200
-From: "Alice Mikityanska" <alice.kernel@fastmail.im>
-To: =?UTF-8?Q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>
-Cc: "Kuniyuki Iwashima" <kuniyu@google.com>,
- "Simon Horman" <horms@kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>,
- "John Fastabend" <john.fastabend@gmail.com>,
- "Stanislav Fomichev" <sdf@fomichev.me>, "Song Liu" <song@kernel.org>,
- "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
- "Emil Tsalapatis" <emil@etsalapatis.com>,
- "Ihor Solodrai" <ihor.solodrai@linux.dev>,
- "Lorenz Bauer" <lmb@cloudflare.com>, "Petar Penkov" <ppenkov@google.com>,
- "Tariq Toukan" <tariqt@nvidia.com>, "Alexei Starovoitov" <ast@kernel.org>,
- "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "Eric Dumazet" <edumazet@kernel.org>, "Neal Cardwell" <ncardwell@google.com>,
- "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
- "Paolo Abeni" <pabeni@redhat.com>, "Willem de Bruijn" <willemb@google.com>,
- "Jesper Dangaard Brouer" <hawk@kernel.org>, bpf@vger.kernel.org,
- netdev@vger.kernel.org
-Message-Id: <2dba3fd8-a599-456e-9c47-66fcfc73341d@app.fastmail.com>
-In-Reply-To: <20261201091755.1130605-1-bjorn@kernel.org>
-References: <20261201091755.1130605-1-bjorn@kernel.org>
-Subject: Re: [PATCH bpf] bpf: Use the checked TCP header length in the syncookie
- helpers
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR11MB8718:EE_|CYYPR11MB8432:EE_
+X-MS-Office365-Filtering-Correlation-Id: f9d70430-4f86-4ba8-1db0-08df4fb50043
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|11063799006|4143699003|18002099003|22082099003|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: 7jMIT3ocuYJnt99opaUt2pfVwcCsSLbtWXa53s3ImGunCJ+c9NTjUNpyTJxve01aZl1BWolLD2HC7BMoT8U6G+AFu08PdRtJVoS1Iqw4Qxq2HHkRmfImO57UI4HltLEfkTIVzab3mb5DbCp6w5BmAmqLumcvraD7La79Q/LQ548kDFpmQXN75+K+7e39zD485IxycrPb3g/G1L4nM6biMLY/mB9wka5A+0rhPdxNG4BboRIc8yI15oU+FZodvONPsoUEzVJaCd05BiMcP+kXn5z7XVFP/VQxQxMyG+uiCzCgR7RVdyDvSqNH99rCKNkU/pqMzl4eOLVNhXr/KknJMIlF4SdFP8AQzjvkKKYY70LSAGdlAPoIuGf5gpGQiFNqr4/ZVS1kdqY38fa8iVbz6+RKjXCEa2F3L762vMY/6fQsxEXbUOMOSN2Lt0ZWSLogm4ir50uPWDJrkhjvRibQn8TumO8AE8GL6Z4Tfi7US9ZoM6GcGum48CTPfUiIyPzp4cbv2WbpHh8wDeh7dHrv5/de0hcGdqNnrhO/mjJu905gsN78lBi5iBmU3IW1K3RYA2Eqn4uD7zEc7KsqfKqNIt1yHSI3am1gfmqvA915n9RK6qYd9SVfvWz0EsETsXj/jaYRGldCv0Zpj3GmUF745U9dA/kIEv876vWfGl+mpQ4=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR11MB8718.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(11063799006)(4143699003)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?a25ENGVHYzFlNDljUXg5RUY3UmJoYU04SmlWbXRSWHkzUngxdVVOVGVEbldC?=
+ =?utf-8?B?SHJMZmNnOEFKZXhuTnhDajdzTUhyNXBKR1hRZDZYU29FRzF1Nk5RMm04K1Mr?=
+ =?utf-8?B?Y2ZyYnEvU3MyY0NtSEo2MVgySnNsWlRXM1hMWktWRzVrK0o1S3RIK0hjaUFM?=
+ =?utf-8?B?S0xHMy9YNGFkSzhqTzlXR1VheXE5UWVTRXJML2hpdUVSaDZxUWhNNTA2ZnNP?=
+ =?utf-8?B?QU1oS0tXdTluNFdFdWl4LzJYbHZRemc1U3FRdllpSUNWa1VURmluRDZILzNu?=
+ =?utf-8?B?QmdidmtVeUdYUVFYSCtQVjBZeXZLR1lpVnd6WHN5UE1iaC83eTBLYjlaM2M4?=
+ =?utf-8?B?OTYvdmFVTDJEYkJKTkV4Z3YvaXo5QzRjSFQ0Zy9VcDFQSDZDaWd3WlljYitw?=
+ =?utf-8?B?QWw2OWNjOXRtYVc2cmVMLzBFWXhNNTBwQUo5YjZ2emN6alRRZ3pHdzYyQVp3?=
+ =?utf-8?B?M1pYWHlwcmFYaEJkeFE0MkxMQXlnREZIcmtaUDdRZ1kzSlVGZnNMc2g3TlJm?=
+ =?utf-8?B?THFnVzJ5aVQ3SGJlTWF2L3pyVVlJYzkxbitHK2F6K0Z6YklaRjNZazgxdnVi?=
+ =?utf-8?B?RWR2RlFYMmpoRWUrbHFnSjJKd0lWVFRvZUNmcEtVdkFKUGNTK29GdktKc21K?=
+ =?utf-8?B?Y0RXYlo5V1YzQzZWM1k5Nm5hUkYxQjIzK0pmV2dBYjJTNkl5bkJ4MWpRRi9p?=
+ =?utf-8?B?aW14MmhJMWd5ZWZPZjErb3dEWUhFTzZJNUhWWGtTYUJaT2FKaFlWTklWS3pn?=
+ =?utf-8?B?OVBnNGVEd0pKaWFvRHQ3bGw4bnNubk9qVFBWNklEOVZabzBTYlNMYTBDWnNG?=
+ =?utf-8?B?QnppUjhPWjEwMW5wektKRG5yWW9vVVNZYlVvWVNOcmhVS3JBUnJuVUtvVHJB?=
+ =?utf-8?B?d3c2T2JQSktEQkNtK0RBZ0pQNUJiN1NxL1ZpblVWZEtITkdGQ1ZKUnZPd3Mr?=
+ =?utf-8?B?ZEdCUG5OOU5RUlBuYTN4dTAzWjhnaVMyd09qYUpveDUwd1J4Y3FnelhFWTF1?=
+ =?utf-8?B?ZnBzTVdTcVhtKzI4cmM0S3l1VXY2SCs2VFpoZ09lcW5Bb1N4MkY4cWVyaG9i?=
+ =?utf-8?B?cHdMeitVVEVMbkhuVCtCbnY5WUptcTNGUkZ2bkNvbUhzZUlhUEFLM2tYUjVL?=
+ =?utf-8?B?ek90NVF3TmwvOG1KNmdtUXBBRmlKQWlwWVNkemFqa2ZVTmN6aFJyZWI0SWxL?=
+ =?utf-8?B?T1ZrRmVHbUZONTR4T3NPUjQ3d2pzM01zbUpxdzg2ZEQ4YTlucCtlaWZTVGpV?=
+ =?utf-8?B?Y0Vma1JGS2lSMm1hZ1BwMGRHUHdGL2FodStDcEJnc24vNnFUMjdVV1BydXh5?=
+ =?utf-8?B?SFh1Y1I0Q3dtL0Z0R01uNFJMbjFQMzI1OWIrYURvWmNDZ3pCa2tTdUF3QTJZ?=
+ =?utf-8?B?UFBwOWJhSS9JZkxEQUZBVG5NRUJKV3ZEU2tNL0t1aVY4aVF1TXA4OFRZdXRr?=
+ =?utf-8?B?dGhkei8waU9DUEZIOENDZDRhakZzTmZKV0l0N0QwN0w5N25CbXYySm5GU1Ey?=
+ =?utf-8?B?OGtJYjdoRE1XWENta0xqZGl6amhYWWJiWi9Ja2VOcjh6T3NrTzhOUWJRdFIy?=
+ =?utf-8?B?VHo5dnRjcncvNkJkRnV3OGlLL2VySVBuRzgzOE42T0FjS2cyTjR3eEpURll6?=
+ =?utf-8?B?dTd0dnpPVE9DZS90ZnN3QlpBRGlyOTc5S2ZaUVk3SDRteHFXS1FYYXQ1bWE2?=
+ =?utf-8?B?N1FBT1U4a0NnV1BGS056WTdlMmZTRS9hOVNJaUxRam0wMDdNbHA0b0ZRbzVw?=
+ =?utf-8?B?cGZkTllnNE5GbkRFR2pEMDVxSks3VGd6aW1COVBzYmFUVFNINFRJUklTVDc1?=
+ =?utf-8?B?dVJmeCtuRzllOXhwbHROSGxZL09jMExQWTI5MStvR0dyd3Z2OUpWUyt1YUpt?=
+ =?utf-8?B?QXdSUjNsNTRSR29XYTJabWxUKzN6K21JSHR6UlBLSDMxVGE2YVVrSFhyOU11?=
+ =?utf-8?B?S01kbWdDWjZiMzlkeGZ4QXE4K0x4YkRxWXo0OFJib2VMUDFWaUp6b2s1Z01N?=
+ =?utf-8?B?WEFLNkkzdXFwaE1rVElmRG1kc2pkV1hCNlVkMkhPOTRXOU00cVdiNjNrbmRJ?=
+ =?utf-8?B?QWZaUU55UjNHR1pNb0RZV3ZjVE5PQXRhQnR3SlZGV2EzMnRTMlA3WVFGWERD?=
+ =?utf-8?B?OWpuZm9WY3ovMEdKSlFXT1dzOTQ5b2plL3V4L2tFbUpEdFVqUWpkSUFrNFB4?=
+ =?utf-8?B?YTMrRmtncnNlWkxhbXZWVEV1bHNCNnkwRDdyQVI3dWFlYzc1SkZmQ2xWdSs1?=
+ =?utf-8?B?OTJqODFxVTZQdnZkRVVDdVpYNUkzRFdwVHd6UXNKZGowckFlOVd0cmtRblVC?=
+ =?utf-8?B?M0hLMEdEMW9FSjh2MGticlIrRDF4dTZjYVYyQ1UvM0phZGFnUnZkNEJqTElC?=
+ =?utf-8?Q?yHPpAbEL1rIzJ2gY=3D?=
+X-Exchange-RoutingPolicyChecked: Fc8C1TnLC/7erJEBpYhW54Ne8lw3SIs1P/rpdGYZPSY7l+v6b7PvAlM8sNJ8S/W14aOxzFgm2C8eM52IqFHNDcfTTFyVadHEkQaDNMhG5e/iLxMJIHzftZHx/N6WCJYU3Rb0YExaBulo8Osul694ln8Y+xq8MLU31EQNw6AudkTKbkXg5UT9sJabyr0+SQK7HBqnCZ9ZuxJLrMKHJ+Pf4qCshJfz5MWQ8IJQde9Pd2uDUjFkgbI+hg4smy+DQsls5rhFyBkMfHcnD9xNzncy/jJaZ1bUZuSo3udu07bt46GhYjv+qV6UdWWv/NW9HJdWg4e/I8fyejSs3DcsqFo0Ng==
+X-MS-Exchange-CrossTenant-Network-Message-Id: f9d70430-4f86-4ba8-1db0-08df4fb50043
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB8718.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:11:32.5793
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZECaXTPsjZUNyQC1Ot24WXQhYRN9DR3SoP+1X+CzTFLmgcsmPK0bMBV4Q/VNOL/sZH7GbojCu+kmdeyDNhstpNraeT5DtvSUyrikzIUcGQY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR11MB8432
+X-OriginatorOrg: intel.com
 
-On Tue, Dec 1, 2026, at 11:17, Bj=C3=B6rn T=C3=B6pel wrote:
-> Each call to bpf_tcp_gen_syncookie(), bpf_tcp_raw_gen_syncookie_ipv4()
-> or bpf_tcp_raw_gen_syncookie_ipv6() reads th->doff twice. The helper
-> first checks that th->doff matches th_len, the header length that the
-> verifier allowed. tcp_parse_mss_option(), called directly or through
-> tcp_get_syncookie_mss(), then reads th->doff again to find the end of
-> the options.
->
-> The header can change between the two reads when userspace can write
-> the memory it lives in. That is the case for packets in the UMEM of an
-> AF_XDP zero-copy socket,
+From: Björn Töpel <bjorn@kernel.org>
+Date: Tue, 01 Dec 2026 08:12:05 +0100
 
-Good catch, thanks for the fix!
+> Alexander Lobakin <aleksander.lobakin@intel.com> writes:
+> 
+>> From: Björn Töpel <bjorn@kernel.org>
+>> Date: Mon, 30 Nov 2026 13:37:33 +0100
+>>> diff --git a/net/core/xdp.c b/net/core/xdp.c
+>>> index 1d679e8fd649..33a6740b411f 100644
+>>> --- a/net/core/xdp.c
+>>> +++ b/net/core/xdp.c
+>>> @@ -738,33 +760,27 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
+>>>   */
+>>>  struct sk_buff *xdp_build_skb_from_zc(struct xdp_buff *xdp)
+>>>  {
+>>> +	u32 size = xdp->data_end - xdp->data_hard_start;
+>>>  	const struct xdp_rxq_info *rxq = xdp->rxq;
+>>>  	u32 len = xdp->data_end - xdp->data_meta;
+>>> -	u32 truesize = xdp->frame_sz;
+>>>  	struct sk_buff *skb = NULL;
+>>>  	struct page_pool *pp;
+>>>  	int metalen;
+>>> -	void *data;
+>>>  
+>>>  	if (!IS_ENABLED(CONFIG_PAGE_POOL))
+>>>  		return NULL;
+>>>  
+>>>  	local_lock_nested_bh(&system_page_pool.bh_lock);
+>>>  	pp = this_cpu_read(system_page_pool.pool);
+>>> -	data = page_pool_dev_alloc_va(pp, &truesize);
+>>> -	if (unlikely(!data))
+>>> -		goto out;
+>>>  
+>>> -	skb = napi_build_skb(data, truesize);
+>>> -	if (unlikely(!skb)) {
+>>> -		page_pool_free_va(pp, data, true);
+>>> +	skb = xdp_zc_alloc_head(pp, rxq->dev, size);
+>>> +	if (unlikely(!skb))
+>>>  		goto out;
+>>> -	}
+>>>  
+>>>  	skb_mark_for_recycle(skb);
+>>
+>> I'd move this call to the bottom of xdp_zc_alloc_head() -- kmalloc'd
+>> skbs shouldn't be marked for PP recycling.
+> 
+> Thanks for the acks, Olek!
+> 
+> I think we need to keep the mark here. A head from kmalloc can still
+> carry pp frags from xdp_copy_frags_from_zc(). pp_recycle applies to
+> those frags too, so marking only the pp head would make the kmalloc case
+> bypass the pp release path.
+> 
+> The mark does not change how the head is freed. __alloc_skb() leaves
+> head_frag clear, so skb_free_head() calls kfree() without checking
+> pp_recycle.
 
-Acked-by: Alice Mikityanska <alice.kernel@fastmail.im>
+Ack, I completely forgot about the frags =\
 
-Luckily, packets XDP_PASSed from UMEM are copied, otherwise such
-corruptions would be inevitable.
-
-> and for values of a BPF_F_MMAPABLE array map.
-> If th->doff grows from 5 to 15 in between, the option walk reads 40
-> bytes past the header that the verifier allowed, and faults when the
-> header ends a mapping.
->
-> Pass the checked length to tcp_parse_mss_option(), so that each call
-> reads th->doff once.
->
-> A header that changes during the call can still give another MSS or
-> cookie, as any rewritten packet would, but the walk stays within
-> th_len. The helpers that check cookies read no length from the header
-> and stay as they are. The functions that take the new argument have no
-> other callers.
->
-> Overhead; This costs nothing measurable. A BPF_PROG_TEST_RUN loop that
-> calls bpf_tcp_raw_gen_syncookie_ipv4() on a 40-byte header takes 136
-> ns per run with and without this patch.
->
-> Found by an AI code review agent, and reproduced in QEMU without
-> kernel changes. An XDP program on an igb zero-copy queue calls the raw
-> IPv4 helper on a header in the last 20 bytes of the UMEM, while a
-> userspace thread flips th->doff between 5 and 15. The kernel oopses in
-> tcp_parse_mss_option() on the guard page after the UMEM within
-> seconds. A BPF_PROG_TEST_RUN program with the header at the end of an
-> mmap()ed array map value oopses the same way. With this patch, neither
-> oopses, and the test_progs tests xdp_synproxy, btf_skc_cls_ingress,
-> tcp_custom_syncookie and cls_redirect pass.
->
-> Fixes: 70d66244317e ("bpf: add bpf_tcp_gen_syncookie helper")
-> Fixes: 33bf9885040c ("bpf: Add helpers to issue and check SYN cookies =
-in XDP")
-> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
-> ---
->  include/net/tcp.h    | 8 ++++----
->  net/core/filter.c    | 8 ++++----
->  net/ipv4/tcp_input.c | 8 ++++----
->  net/ipv4/tcp_ipv4.c  | 4 ++--
->  net/ipv6/tcp_ipv6.c  | 4 ++--
->  5 files changed, 16 insertions(+), 16 deletions(-)
->
-> diff --git a/include/net/tcp.h b/include/net/tcp.h
-> index 869e780fcb48..c5348b358290 100644
-> --- a/include/net/tcp.h
-> +++ b/include/net/tcp.h
-> @@ -547,13 +547,13 @@ void tcp_parse_options(const struct net *net,=20
-> const struct sk_buff *skb,
->   *	BPF SKB-less helpers
->   */
->  u16 tcp_v4_get_syncookie(struct sock *sk, struct iphdr *iph,
-> -			 struct tcphdr *th, u32 *cookie);
-> +			 struct tcphdr *th, u32 th_len, u32 *cookie);
->  u16 tcp_v6_get_syncookie(struct sock *sk, struct ipv6hdr *iph,
-> -			 struct tcphdr *th, u32 *cookie);
-> -u16 tcp_parse_mss_option(const struct tcphdr *th, u16 user_mss);
-> +			 struct tcphdr *th, u32 th_len, u32 *cookie);
-> +u16 tcp_parse_mss_option(const struct tcphdr *th, u32 th_len, u16=20
-> user_mss);
->  u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
->  			  const struct tcp_request_sock_ops *af_ops,
-> -			  struct sock *sk, struct tcphdr *th);
-> +			  struct sock *sk, struct tcphdr *th, u32 th_len);
->  /*
->   *	TCP v4 functions exported for the inet6 API
->   */
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index ea20fd2be65c..7f90099ae99c 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -8073,7 +8073,7 @@ BPF_CALL_5(bpf_tcp_gen_syncookie, struct sock *,=20
-> sk, void *, iph, u32, iph_len,
->  		if (sk->sk_family =3D=3D AF_INET6 && ipv6_only_sock(sk))
->  			return -EINVAL;
->=20
-> -		mss =3D tcp_v4_get_syncookie(sk, iph, th, &cookie);
-> +		mss =3D tcp_v4_get_syncookie(sk, iph, th, th_len, &cookie);
->  		break;
->=20
->  #if IS_ENABLED(CONFIG_IPV6)
-> @@ -8084,7 +8084,7 @@ BPF_CALL_5(bpf_tcp_gen_syncookie, struct sock *,=20
-> sk, void *, iph, u32, iph_len,
->  		if (sk->sk_family !=3D AF_INET6)
->  			return -EINVAL;
->=20
-> -		mss =3D tcp_v6_get_syncookie(sk, iph, th, &cookie);
-> +		mss =3D tcp_v6_get_syncookie(sk, iph, th, th_len, &cookie);
->  		break;
->  #endif /* CONFIG_IPV6 */
->=20
-> @@ -8434,7 +8434,7 @@ BPF_CALL_3(bpf_tcp_raw_gen_syncookie_ipv4, struc=
-t=20
-> iphdr *, iph,
->  	if (unlikely(th_len < sizeof(*th) || th_len !=3D th->doff * 4))
->  		return -EINVAL;
->=20
-> -	mss =3D tcp_parse_mss_option(th, 0) ?: TCP_MSS_DEFAULT;
-> +	mss =3D tcp_parse_mss_option(th, th_len, 0) ?: TCP_MSS_DEFAULT;
->  	cookie =3D __cookie_v4_init_sequence(iph, th, &mss);
->=20
->  	return cookie | ((u64)mss << 32);
-> @@ -8463,7 +8463,7 @@ BPF_CALL_3(bpf_tcp_raw_gen_syncookie_ipv6, struc=
-t=20
-> ipv6hdr *, iph,
->  	if (unlikely(th_len < sizeof(*th) || th_len !=3D th->doff * 4))
->  		return -EINVAL;
->=20
-> -	mss =3D tcp_parse_mss_option(th, 0) ?: mss_clamp;
-> +	mss =3D tcp_parse_mss_option(th, th_len, 0) ?: mss_clamp;
->  	cookie =3D __cookie_v6_init_sequence(iph, th, &mss);
->=20
->  	return cookie | ((u64)mss << 32);
-> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-> index d9a66a1342ef..0b14b92a37e5 100644
-> --- a/net/ipv4/tcp_input.c
-> +++ b/net/ipv4/tcp_input.c
-> @@ -4560,10 +4560,10 @@ static bool smc_parse_options(const struct=20
-> tcphdr *th,
->  /* Try to parse the MSS option from the TCP header. Return 0 on=20
-> failure, clamped
->   * value on success.
->   */
-> -u16 tcp_parse_mss_option(const struct tcphdr *th, u16 user_mss)
-> +u16 tcp_parse_mss_option(const struct tcphdr *th, u32 th_len, u16=20
-> user_mss)
->  {
->  	const unsigned char *ptr =3D (const unsigned char *)(th + 1);
-> -	int length =3D (th->doff * 4) - sizeof(struct tcphdr);
-> +	int length =3D th_len - sizeof(struct tcphdr);
->  	u16 mss =3D 0;
->=20
->  	while (length > 0) {
-> @@ -7703,7 +7703,7 @@ static void tcp_reqsk_record_syn(const struct=20
-> sock *sk,
->   */
->  u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
->  			  const struct tcp_request_sock_ops *af_ops,
-> -			  struct sock *sk, struct tcphdr *th)
-> +			  struct sock *sk, struct tcphdr *th, u32 th_len)
->  {
->  	struct tcp_sock *tp =3D tcp_sk(sk);
->  	u16 mss;
-> @@ -7720,7 +7720,7 @@ u16 tcp_get_syncookie_mss(struct request_sock_op=
-s=20
-> *rsk_ops,
->  		return 0;
->  	}
->=20
-> -	mss =3D tcp_parse_mss_option(th, READ_ONCE(tp->rx_opt.user_mss));
-> +	mss =3D tcp_parse_mss_option(th, th_len, READ_ONCE(tp->rx_opt.user_m=
-ss));
->  	if (!mss)
->  		mss =3D af_ops->mss_clamp;
->=20
-> diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-> index 2fc92a7884fc..6c004f42f3b4 100644
-> --- a/net/ipv4/tcp_ipv4.c
-> +++ b/net/ipv4/tcp_ipv4.c
-> @@ -1808,12 +1808,12 @@ static struct sock *tcp_v4_cookie_check(struct=20
-> sock *sk, struct sk_buff *skb)
->  }
->=20
->  u16 tcp_v4_get_syncookie(struct sock *sk, struct iphdr *iph,
-> -			 struct tcphdr *th, u32 *cookie)
-> +			 struct tcphdr *th, u32 th_len, u32 *cookie)
->  {
->  	u16 mss =3D 0;
->  #ifdef CONFIG_SYN_COOKIES
->  	mss =3D tcp_get_syncookie_mss(&tcp_request_sock_ops,
-> -				    &tcp_request_sock_ipv4_ops, sk, th);
-> +				    &tcp_request_sock_ipv4_ops, sk, th, th_len);
->  	if (mss) {
->  		*cookie =3D __cookie_v4_init_sequence(iph, th, &mss);
->  		tcp_synq_overflow(sk);
-> diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-> index 5c7ed38f1f56..82849d80faaa 100644
-> --- a/net/ipv6/tcp_ipv6.c
-> +++ b/net/ipv6/tcp_ipv6.c
-> @@ -1303,12 +1303,12 @@ static struct sock *tcp_v6_cookie_check(struct=20
-> sock *sk, struct sk_buff *skb)
->  }
->=20
->  u16 tcp_v6_get_syncookie(struct sock *sk, struct ipv6hdr *iph,
-> -			 struct tcphdr *th, u32 *cookie)
-> +			 struct tcphdr *th, u32 th_len, u32 *cookie)
->  {
->  	u16 mss =3D 0;
->  #ifdef CONFIG_SYN_COOKIES
->  	mss =3D tcp_get_syncookie_mss(&tcp6_request_sock_ops,
-> -				    &tcp_request_sock_ipv6_ops, sk, th);
-> +				    &tcp_request_sock_ipv6_ops, sk, th, th_len);
->  	if (mss) {
->  		*cookie =3D __cookie_v6_init_sequence(iph, th, &mss);
->  		tcp_synq_overflow(sk);
->
-> base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
-> --=20
-> 2.56.1
+Thanks,
+Olek
