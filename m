@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100220;
-	b=4DC6Y972TBkW7J7g023w+qQHbl/XhsFjThHPhlxnUDTmkQC274YUh/yhC8kqCusay6U9
-	 3eg3B4gc6WA3OTR/PZHA5Oyoy7aIte2BLOvFBlrmG3ZDLYDzs7XPiz6LBX0BnjnzMTE0M
-	 QaVO4CQ2i0C+Mrj6vMhyVeBU8C2A/3brZmX7aff+elUviaRYuB28PqZPtoZecq4qC+Bfv
-	 gYzBNTeq95E+71BfjcNdyuUeImJpq9aqXKVcQTjY8IslH+HUfqP0Llc6hAbD6FVLwUXWJ
-	 LGhbS2YoLSSqQFUWXA1ct9quif7qfx3pJGuu4vdPWNVGSAU0fI/Dd9rO6ZBwmMvYx1g==
+	t=1796100223;
+	b=Tqz0tdhBbOB+UGFDJO9vQtvNJdgk3j9au9jlRRRvx5DHqn0SXaYoN2kaA+Y6MifeHh4J
+	 2S8FrltJQ4QXC4pe0te5OKqnBDuINKEjd4ILG64jcLZHfHMmbn3rmgw5J5dfpPWzSRxrL
+	 fU6y2Xtp2mjWjuu17Eg5+nmAaArZnWP6c/8zwkPqO3kQtvwDgbl7MDGZrf09RV7Q1UYiT
+	 N4pMZhV/fUaTT8eb0fAy600fFS2sWmPsQ3dYMwq3voy2vnKfOuYorxhVv7Q/asWIh/rzL
+	 Egh2X4sZVFKAmuYBmVaCHQxwrAueL/GT/F2e55FiPhb1LcEnkl/ZZlEDm61pCzEvvXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100223;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=aimzqgpvR1cCTkhglNgD8/mwh5WIGxzNNgHZhwkLL7w=;
-	b=UMNJx8m9nH+UDy4ocrRbOdVhCbr2jKrvJsDvez1cSqqJU460iMgZYwFyKvtq1zj9vw8L
-	 ocJy6MhoB21M2GGxNf09TrGuY9lXPRfany5QeUXNtd/94GqetHETXlBlpRsOGdzqgXwxq
-	 GafKWHkwu00x1vr1ct/PnidAX4P7fAAO+9C+BBmGyiKw689Uyjj12PdBtTjD43Px7zAKf
-	 zprSOM3hl3MPgbh+gzuWBw4FH0NvaI8ZfsDg2MljJ/XuaUrjSzMiCo4Hp6yBYfUR29uVg
-	 y84/zGPgAxL4CYOVjhUIZCbx0mFzYkEmfnNcW4lsK2SGN3LikPm7I2uMndRIeTtQeqQ==
+	bh=ajoFlZqVHFEmjKWltNlQhRAvGM9FGnv9GOxztaa/v7w=;
+	b=rWlUa4ST9y7APaEiT3WxZ//FwKlsfIrk8M34fKWm4OJtFyu2AoK8N/AWfne9UKMFZvfj
+	 z7nfnbRJj8JM6x0Qsh5CsNXcPEOQ7ID3XoOAadvep8cVKtA1JkC3w45BHNgBOXHTKFZ8t
+	 OiherSthFXt12OoFNpmWZI8Qg2cW9jfkJ3rxbE1nyRWjIygIPOCoTEPvGAvstFgdqo/qz
+	 agF8/2kfMVoICk5X4/pnQLuIDNZV3zdblIZ9HufRpm3ZBkoXMqErsue69Y8oCEPtYybHy
+	 a49FipCpnHXxw1219lHFFIpskUQFcqzzuK+z411PXEn3Qkg5Os8Dq2FAk0+NEo3RknA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0DDqyol;
-	arc=none smtp.remote-ip=74.125.231.74
-Received: from mail-oa2-f10.google.com (mail-oa2-f10.google.com [74.125.231.74])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aVcL7PM6;
+	arc=none smtp.remote-ip=74.125.231.130
+Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9FF4606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:43:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9FF4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C92606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:43:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7C92606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0DDqyol
-Received: by mail-oa2-f10.google.com with SMTP id 586e51a60fabf-4ae5a7c2df9so8539980fac.1
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:43:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aVcL7PM6
+Received: by mail-oo2-f2.google.com with SMTP id 46e09a7af769-862a50e0f92so1883355a34.1
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:43:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796100218; x=1796705018; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796100222; x=1796705022; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aimzqgpvR1cCTkhglNgD8/mwh5WIGxzNNgHZhwkLL7w=;
-        b=c0DDqyoljxIwawLHVMWtfNWXajRn1u5QltwiFeoRR39BSSJKHB90GiF4a8AUUx2r9s
-         HF25+2C+ELWq+akgXEtBafyRgmR/JM/yWzNqi6QM2QkTfqh8Kb4oWXl4l9Qh6Epa0kZZ
-         camQ+4QuwnRV+lK6xRJ0c34QMx2qNbUS0odN+bjEgOGr1nSWl1HulJYRhBANvmSHYLec
-         1A1D/lS9lDKSP8mObrFvWu23rfaUawlA5wqY6LOZp77s7dzDUd90pjNuZATLEGw401zm
-         x653smrxKJU9UF4uU09qk0wnEEwWZbAehgYh7Rb8RHnMSVpHkrFRrer0WgdXSAex0Au8
-         9y/Q==
+        bh=ajoFlZqVHFEmjKWltNlQhRAvGM9FGnv9GOxztaa/v7w=;
+        b=aVcL7PM6cf22DrQ5PHbuASVOTkqBOZW9NMsZ1a3zA98KCboMAjp1zObqXg3eKfLzt+
+         UyEaTcrnzaSSWLQMo7qh89XhEruMlIK3SU8eBXpNPw7Xx9n9kPtG8tM5+Z0KN7PPB7er
+         +ixsk8mwj9IoIeALaTLSpBMVJ9/uSUyrSlkJQML2g0rnmphYM3kCWJKn0MWQ02cb8vbr
+         2Ndpvw6n1yLcvz1yILgphvJFISyAAFQmQUbYvmyYGsvhPl0oYqAYjJrhIZ2li84FKggH
+         vo4B1+cp7k0PExS/P6Dubd9bCmb/xRa2W7vrNlMUw1kIIEPTj2t2HZrNcxxUFVftauYf
+         mshA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796100218; x=1796705018;
+        d=1e100.net; s=20260707; t=1796100222; x=1796705022;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aimzqgpvR1cCTkhglNgD8/mwh5WIGxzNNgHZhwkLL7w=;
-        b=NeQ+xUi9iPxTkwNJwTop8m/yn91c6kjAREuDdt+A3NOygua7T2Ng2qaIOOfiiuhbsr
-         uoA21m+Mf0SXw0w300MfSsqJS9XJRVdC7nRMhFZPJy4lx4V4VPZ/FGl6Ky6rIgkLo3BY
-         SiJ/IeMAhbalUc/jkdL2TLWH0lVRFFOB1q4dkezRFnMi7lhzSgbJLzQR3HjOch6idfhT
-         rInDdDqqImH2LcgvG4/zKwYm8op35ZoCY0vOdTnczNj211y1OnllAMe7lxc9TCHTa4wz
-         88BwDRZQRsJlZpACQt3KpUxZLiIxqv3FldH38TD52f/CYvFh3qJGQiC/i3ttlUbKU1tG
-         zHOw==
-X-Gm-Message-State: APuU4Z/CZIiOrgWDvseSbVLFyKMJao7U8h73UvpxbpKqesjHOdDpmBwS
-	UszLrzhvdYA0XwfHntVC48bj3zvTWH7flc2iPbB3o9+6AZosUO1RD9IqtwKdyiZyYAU=
-X-Gm-Gg: AZFdTZcHR7O6V7H4N6VNSxizUz+qTNG52O/hVP8QvfkspecZpjlDFESBAtAz7OkAGG2
-	dR0TwRIae+HmSSqiYoiOWSP9yq8jr56NFXKlI399M8i5jdQOxZJYxnzvkc2IovU+Kb8RCqRxGEv
-	bW+qs/LyhyH00QRtjEWtpPAx6IhsV5fSuCocHfXNvQ5SB5Fx8KmD6pVHEDL4npfbJVthtNQOzjP
-	JdwOekooTWx63Mo2hrRa/AMM9zs0WtLaxAWk2jtEP84gAt3TNZj7iAeW828z4wHlkiZCyd1Jb7i
-	vB/V7Pgnvz7jcKMbZMW65xz6wZmbWxIXCZN2WyOak+eTgeW5ZphAXSrYUV14H7sUB/MIDsq95xK
-	lqRs8j2pz94IrzUHc6eYEH2erKs6YUfWnxsFRruHnzcFhk41U/EhCO6setOOCGqc592+kIdnjBv
-	Nn4sn+9CRWJXSd2pu+lNFq57y5nY0AMSXqMdnVTpU597Tu2clzSjwvY0hOTK+ovhsnP0vHyLF/m
-	tHnTdNeiOwrKB6+wFYnbS2ax4B0QNASETpVLN9Jap84O4A5/dRoWonkmPSPfpDzich9wDBdfwyl
-	0149ZoJS2s+VwsHiEpYNP7411BYmBJXxez3TGBfc6SqQpokpK5GTqsFfaKR5y1xi5ssAJeW3r27
-	FWvIxWHHSTlxxApC+lIv4MO2hYqyRMVhPLR4=
-X-Received: by 2002:a05:6820:3284:b0:715:2787:e1e3 with SMTP id 006d021491bc7-71b39404b4dmr27498963eaf.14.1796100218475;
-        Mon, 30 Nov 2026 20:43:38 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:b::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168f3964sm24983954a34.14.2026.11.30.20.43.36
+        bh=ajoFlZqVHFEmjKWltNlQhRAvGM9FGnv9GOxztaa/v7w=;
+        b=OC4TicWj6c36MSjl3cXCS+TOLBjmw6IvEfAmUcO4RzULf/87C8ifbGib6uL+/yV7Cl
+         qggAaDEJDmt5kNmdyiFT+63r6rtF/cJ4nYojEFO8Io1Jl1vz2wySnBJOum1mCDC9TnEf
+         h56O87+LIN/PHotu6I1zWKHPXWBC+87UPfiMQ9/5tXeEe1u7IDta1ELvG1110sVEFPzG
+         Fi/xUQyMFqfS9T7W/1h8LJEaHS9jgfKviyfHYSic+EAWVQ3wM/TvC8xUVAlu4v1czKTA
+         5wXcIEq33DctmfLqfjjB9REbNl859CkMMhm9hS718pxj6hHGmec8xlctXYvR3w/gYJY9
+         aKLw==
+X-Gm-Message-State: APuU4Z/1ZGKkxx0G7vSDfaclm4UaruvGbLnJ7g3EO3FtjeCtjXdat9xi
+	/1usrb4SCFosvnAzPYlVeazulXeipBYfWheFhNILknJaUlrWeflCBvY2JBTqhC1h5nM=
+X-Gm-Gg: AZFdTZf8WjC7GsxIi5f610a4QTT+59Uk28Q0+RrLKdi6ohVeHfyVUB+81CoOx52qhNr
+	vKw6afveb+vg5hnTzptcAo13UIKbpiEWEKjkBXArPsbZbi+TtTebSPo/c6qLflO6mCfzbcJiCtl
+	3AqXmuc93MOxftRX2uBTt0rZ1bMHC/HmWgaMwMueSZgBNml33heIjpVMKrrNDAueUK9xZvO/TCk
+	YD0mYlvYJwbi6seImmZHj7lSnkE+emycRjrqEHEGf8CaPXTjP2vE1uOXqrbr9W/zaEKEBHNuTUB
+	VYlLqTdzTH7wf57Ux3RSOq20I94P9+efUQM/N25aX0ZSqdUP4B0cq6H+bQcAsfgeNfei/7QLBab
+	sWQbhs3upgV/j+qX0p9XD1mxCtpOIjHVvefIDWYSLWyqjX1agV9dksligNL20ffFgjLbQq/emif
+	o03gBzor8GO9ctYtA/mf6ODa8QvlAu/ykj1oHy+9V7p2QxggieaQHZV7A0daxwB/E9Nic9rHnEB
+	w6qfMw+H9t9m7sTP4SzATe//yWKox+vuYNWFfRwR56nO7jddPKAqcnJgD3vgzcHYwE1faifxUUM
+	ySwMHzMU59rQFd7r/GGjTP8LZ7YDdytyK85/7YNIaU4mboGdmhnoENVzIRlWixiHB5mb71tuufT
+	bRhEN347mC0Re5zpA5GwAwDNWJi+DsWAYrsD/+G807uUBKdNtyuE4m/atpw==
+X-Received: by 2002:a05:6808:1314:b0:53d:c86f:d331 with SMTP id 5614622812f47-57a06b2181bmr34513750b6e.5.1796100221711;
+        Mon, 30 Nov 2026 20:43:41 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:5a::])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a35e5ab03sm26446807b6e.16.2026.11.30.20.43.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:43:37 -0800 (PST)
+        Mon, 30 Nov 2026 20:43:40 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 69/73] bpf: Tell struct_ops when a program was cancelled
-Date: Tue,  1 Dec 2026 05:39:36 +0100
-Message-ID: <180df8546fd4e33593235d9d7b327b34ed251768.1796099738.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 70/73] bpf: Tell struct_ops when cancel_exit returns to the kernel
+Date: Tue,  1 Dec 2026 05:39:37 +0100
+Message-ID: <44fb85933f86c5a16bf392203cf38d26da79c013.1796099738.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1796099737.git.memxor@gmail.com>
 References: <cover.1796099737.git.memxor@gmail.com>
@@ -103,268 +103,333 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12730; h=from:subject:message-id; bh=oNLb0sqE4jSGXqra0T9H2GCfC2TpPEyriS/ISbE/iao=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb4nsk2j1HMWH7vqTD1UGv13qlLdWf0G4Wuh/kd+TLP+l Pj/dUcrCIMbFICumyFLyfx+T8YnK34G2y7hh5rAygQxh4OIUgIk8v8rIcLd40dbgpV1LhLM6j4cG7x ZeeGjyraucG3g3lIcp7759NoGR4f6k+3uOnuOewWZUu39uvV1JcduMI4nWe58faH8xr2PCenYA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=14682; h=from:subject:message-id; bh=uDoW4MBh2YpXBWtl/RPWVEWVL1unCDWv84GnhEsUrvc=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb8mKDVK3A+5yVCpufJo9gfWx/UH/uMTcNufSvYauB3LP FEZ0lLIwiHExyIopspT838dkfKLyd6DtMm6YOaxMIEMYuDgFYCIavxgZHhzJKJx/z3PqIskLKnw1u9 vnMS9J8RT5IV56IkXH8OeOF4wMh+RUcg48W37z1pHs1Yqrdz1+WtMV1xbe5/A9QmCB0pbFnAA=
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-Currently the kernel code that calls a struct_ops program cannot tell a
-program that was cancelled from one that ran to its end. A cancelled
-struct_ops program returns 0, and what 0 means is up to the struct_ops.
-For ops.select_cpu() of sched_ext it is a CPU. The work of the program is
-also left half done. When ops.enqueue() of sched_ext faults in arena
-before it queues its task, the task is in no queue, and sched_ext keeps
-calling the scheduler until its watchdog finds a task that has not run.
+Currently ->cancelled() of a struct_ops is called only by landing pads that
+end with exit. An async callback that may have a caller in the program has
+landing pads that end with cancel_exit. When the kernel called such a
+callback and cancels it, nobody tells the struct_ops:
 
-Add a callback, ->cancelled(), to struct bpf_struct_ops. In a program of a
-struct_ops that sets it, the landing pad that returns to the kernel calls
-it after all frames have released what they held:
+  static int tick(void *map, int *key, struct elem *e)
+  {
+          while (!ready)          <- the time of the loop is up
+                  ;
+          return 0;
+  }
 
-  pad: r1 = r6
-       call bpf_task_release
-  +    r1 = prog->aux
-  +    call bpf_prog_report_cancelled    <- calls st_ops->unwound(prog)
-       r0 = 0
-       exit
+  bpf_timer_set_callback(&e->timer, tick);    the kernel calls tick()
+  tick(&timers, &key, e);                     and so does the program
 
-Only landing pads that end with exit get the call. They belong to the
-functions that only the kernel calls: the main program, and an async
-callback for which the verifier finds no caller in the program. Every
-other landing pad ends with cancel_exit, and the cancellation continues in
-the caller.
+The landing pad of tick() ends with cancel_exit for both callers. When the
+program called tick(), cancel_exit returns to the cancel_goto after the
+call, and a landing pad of the main program tells the struct_ops. When the
+timer called tick(), cancel_exit finds no cancel_goto and returns to the
+kernel like exit.
 
-Three cases need care:
+The verifier also assumes a caller in the program for an async callback
+that calls itself, that has an unwind_exit, or whose address is not loaded
+directly before the call of the helper that stores it.
 
-- An async callback that may have a caller in the program has landing
-  pads that end with cancel_exit. When the kernel called such a callback
-  and cancels it, the struct_ops is not told yet.
-- The landing pads of the exception callback make no call. The landing
-  pad of the main program that calls it has called ->cancelled() before.
-- The call is also made where the program's own unwinding ends the
-  program, at a call without unwind_goto to which an unwind_exit comes
-  back. An unwinding that the program catches is not reported.
+cancel_exit looks up its return address at run time. When it finds no
+cancel_goto and no unwind label of a helper there, and the address is in
+no BPF program, the kernel called the frame. Call ->cancelled() at that
+point, through the new bpf_prog_cancelled_to_kernel(). Every cancellation
+that ends a program now calls ->cancelled() exactly once.
 
-->cancelled() runs in the context of the kernel code that called the
-program, with the locks that this code holds, and it can be reentered. It
-must not sleep or take a lock that is held around a call of a program.
+The JITed code of cancel_exit calls the lookup from the frame that it
+leaves, so the lookup returns into the program, and bpf_prog_ksym_find()
+finds the program from that address. A kretprobe or an fexit trampoline
+would replace the address, so the lookup functions are notrace and on the
+kprobe blacklist. That now includes the two that the arm64 JIT calls.
 
-An async callback can run when no struct_ops map holds the module of the
-struct_ops any more. So a struct_ops program now holds a reference on that
-module, and drops it after the grace period that waits for the program to
-stop running. A module therefore cannot be unloaded while a program of one
-of its struct_ops is loaded, also when no struct_ops map exists.
+Two cases need care:
 
-Co-developed-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+- An unwind_exit of the program that returns to the kernel does not call
+  ->cancelled(). The program chose this way out, as it chooses exit.
+- Every helper passes a cancellation on from its unwind label. Kernel code
+  that calls a program with bpf_call_cb() and ends the cancellation there
+  has to call ->cancelled() itself.
+
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- include/linux/bpf.h          | 13 +++++++++++++
- include/linux/bpf_verifier.h |  7 ++++---
- include/linux/filter.h       |  1 +
- kernel/bpf/core.c            | 12 ++++++++++++
- kernel/bpf/pads.c            | 34 +++++++++++++++++++++++++++++++++-
- kernel/bpf/syscall.c         |  7 ++++++-
- kernel/bpf/verifier.c        |  8 ++++++++
- 7 files changed, 77 insertions(+), 5 deletions(-)
+ arch/arm64/net/bpf_jit_comp.c | 45 +++++++++++++++++++++++------------
+ arch/x86/net/bpf_jit_comp.c   | 30 +++++++++++++++--------
+ include/linux/bpf_unwind.h    |  4 +++-
+ include/linux/filter.h        |  1 +
+ kernel/bpf/core.c             | 37 ++++++++++++++++++++++++----
+ kernel/bpf/pads.c             | 21 +++++++---------
+ 6 files changed, 95 insertions(+), 43 deletions(-)
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index a8e9d12dbe80..269ad54faf5b 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -2297,6 +2297,18 @@ struct btf_member;
-  *	      reason, if this callback is not defined, the check is skipped as
-  *	      the struct_ops map will have final verification performed in
-  *	      @reg.
-+ * @cancelled: A callback that is invoked when an invocation of a program of
-+ *	       this struct_ops, an op or an async callback of one, was unwound
-+ *	       up to the kernel, before the invocation returns. No path of the
-+ *	       program chose what it returns then: it is 0, NULL for a pointer,
-+ *	       or what bpf_throw() was passed. A struct_ops that cannot take
-+ *	       this for the result of an op reacts here. The callback runs in
-+ *	       the context of the program, which for an op is that of its caller
-+ *	       with the locks that it holds, and it can be reentered. It must
-+ *	       not sleep and must not take a lock that is held around a call of
-+ *	       an op: it notes the event and defers the rest. A program of the
-+ *	       struct_ops holds a reference on @owner for as long as it lives,
-+ *	       so the callback is there whenever one runs.
-  * @cfi_stubs: Pointer to a structure of stub functions for CFI. These stubs
-  *	       provide the correct Control Flow Integrity hashes for the
-  *	       trampolines generated by BPF struct_ops.
-@@ -2333,6 +2345,7 @@ struct bpf_struct_ops {
- 	void (*unreg)(void *kdata, struct bpf_link *link);
- 	int (*update)(void *kdata, void *old_kdata, struct bpf_link *link);
- 	int (*validate)(void *kdata);
-+	void (*cancelled)(const struct bpf_prog *prog);
- 	void *cfi_stubs;
- 	struct module *owner;
- 	const char *name;
-diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index f71f116f74f3..112354168ce7 100644
---- a/include/linux/bpf_verifier.h
-+++ b/include/linux/bpf_verifier.h
-@@ -561,14 +561,15 @@ enum bpf_stuck_by {
+diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
+index c41e649c735f..c3547c7e4c55 100644
+--- a/arch/arm64/net/bpf_jit_comp.c
++++ b/arch/arm64/net/bpf_jit_comp.c
+@@ -1779,16 +1779,18 @@ static int build_landings(struct jit_ctx *ctx)
+ }
  
  /*
-  * The limits of a landing pad. BPF_PAD_MAX_INSNS: a release is two insns per argument, a test and
-- * the call. The 5 are two insns that save the value, two that load the value, and 'r2 = 0'.
-- * emit_pad() adds the insn that leaves the frame, or the call of the exception callback.
-+ * the call. The 8 are two insns that save the value, three that tell the struct_ops, two that
-+ * load the value, and 'r2 = 0'. emit_pad() adds the insn that leaves the frame, or the call of
-+ * the exception callback.
+- * Where a frame that leaves with unwind_exit, @key UNWIND_EXKEY, or with
+- * cancel_exit, @key CANCEL_EXKEY, returns to.
+- * The verifier made sure that unwind_goto follows a call in a prog, and
+- * cancel_goto where the callee has cancel_exit. When the kernel called an async
+- * callback, it's exit. A helper that calls a callback has a pad when it wants
+- * one, see bpf_call_cb().
++ * Return where a frame with the return address @ret_addr returns to when it
++ * leaves with unwind_exit (@key is UNWIND_EXKEY) or cancel_exit (CANCEL_EXKEY).
++ *
++ * @ip is the return address of the lookup. It is in the frame itself when an
++ * insn of a prog asks, and in a helper for bpf_unwind_leave(). A kretprobe, the
++ * function graph tracer and an fexit trampoline replace it, so the callers are
++ * notrace and on the kprobe blacklist.
   */
- #define BPF_PAD_MAX_SECTIONS	8
- #define BPF_PAD_MAX_ENTS	8
- #define BPF_PAD_MAX_ARGS	2
- #define BPF_PAD_MAX_INSNS	(BPF_PAD_MAX_ENTS * (2 * BPF_PAD_MAX_ARGS + 2) + \
--				 BPF_PAD_NR_SECTIONS * BPF_PAD_MAX_SECTIONS + 5)
-+				 BPF_PAD_NR_SECTIONS * BPF_PAD_MAX_SECTIONS + 8)
- #define BPF_PAD_MAX_CANDS	6
- /* The most save words of a function, see 'save_off' of struct bpf_subprog_info */
- #define BPF_PAD_MAX_SAVES	BPF_PAD_MAX_ENTS
+-static u64 unwind_target(u64 ret_addr, int key)
++static u64 unwind_target(u64 ret_addr, int key, unsigned long ip)
+ {
+ 	const struct exception_table_entry *e;
++	bool lost;
+ 
+ 	e = search_bpf_extables(ret_addr - key);
+ 	if (e)
+@@ -1815,19 +1817,27 @@ static u64 unwind_target(u64 ret_addr, int key)
+ 	 * for that at load time, see check_cb_pad().
+ 	 */
+ 	scoped_guard(rcu)
+-		WARN_ON_ONCE(bpf_prog_ksym_find(ret_addr - 1));
++		lost = bpf_prog_ksym_find(ret_addr - 1);
++	/*
++	 * A cancelled frame that returns to the kernel ends the invocation, and
++	 * only here is that known, so tell the struct_ops. unwind_exit is the
++	 * program's own way out, like exit, and is not reported. See
++	 * bpf_prog_cancelled_to_kernel().
++	 */
++	if (!WARN_ON_ONCE(lost) && key == CANCEL_EXKEY)
++		bpf_prog_cancelled_to_kernel(ip);
+ 	return ret_addr;
+ }
+ 
+ u64 notrace bpf_unwind_target(u64 ret_addr)
+ {
+-	return unwind_target(ret_addr, UNWIND_EXKEY);
++	return unwind_target(ret_addr, UNWIND_EXKEY, _RET_IP_);
+ }
+ NOKPROBE_SYMBOL(bpf_unwind_target);
+ 
+ u64 notrace bpf_cancel_target(u64 ret_addr)
+ {
+-	return unwind_target(ret_addr, CANCEL_EXKEY);
++	return unwind_target(ret_addr, CANCEL_EXKEY, _RET_IP_);
+ }
+ NOKPROBE_SYMBOL(bpf_cancel_target);
+ 
+@@ -1843,21 +1853,26 @@ u64 bpf_fault_unwind_target(u64 end)
+ 	return e ? end + e->fixup : end;
+ }
+ 
+-/* The offset that the epilogue adds to LR once it is authenticated */
+-static long bpf_unwind_fixup(u64 lr)
++/*
++ * unwind_exit calls this with the signed LR of its frame. Return the offset
++ * that the epilogue adds to LR after it has authenticated it.
++ */
++static notrace long bpf_unwind_fixup(u64 lr)
+ {
+ 	u64 ret_addr = ptrauth_strip_kernel_insn_pac(lr);
+ 
+-	return bpf_unwind_target(ret_addr) - ret_addr;
++	return unwind_target(ret_addr, UNWIND_EXKEY, _RET_IP_) - ret_addr;
+ }
++NOKPROBE_SYMBOL(bpf_unwind_fixup);
+ 
+ /* The same for cancel_exit */
+-static long bpf_cancel_fixup(u64 lr)
++static notrace long bpf_cancel_fixup(u64 lr)
+ {
+ 	u64 ret_addr = ptrauth_strip_kernel_insn_pac(lr);
+ 
+-	return bpf_cancel_target(ret_addr) - ret_addr;
++	return unwind_target(ret_addr, CANCEL_EXKEY, _RET_IP_) - ret_addr;
+ }
++NOKPROBE_SYMBOL(bpf_cancel_fixup);
+ 
+ /*
+  * unwind_exit, cancel_exit: return to the pad. LR in the frame record is
+diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
+index fc57ab6a238c..c3edda0392fd 100644
+--- a/arch/x86/net/bpf_jit_comp.c
++++ b/arch/x86/net/bpf_jit_comp.c
+@@ -2412,16 +2412,18 @@ static int add_unwind_exentry(struct bpf_prog *prog, u8 *image, u8 *rw_image, in
+ }
+ 
+ /*
+- * Where a frame that leaves with unwind_exit, @key UNWIND_EXKEY, or with
+- * cancel_exit, @key CANCEL_EXKEY, returns to.
+- * The verifier made sure that unwind_goto follows a call in a prog, and
+- * cancel_goto where the callee has cancel_exit. When the kernel called an async
+- * callback, it's exit. A helper that calls a callback has a pad when it wants
+- * one, see bpf_call_cb().
++ * Return where a frame with the return address @ret_addr returns to when it
++ * leaves with unwind_exit (@key is UNWIND_EXKEY) or cancel_exit (CANCEL_EXKEY).
++ *
++ * @ip is the return address of the lookup. It is in the frame itself when an
++ * insn of a prog asks, and in a helper for bpf_unwind_leave(). A kretprobe, the
++ * function graph tracer and an fexit trampoline replace it, so the callers are
++ * notrace and on the kprobe blacklist.
+  */
+-static u64 unwind_target(u64 ret_addr, int key)
++static u64 unwind_target(u64 ret_addr, int key, unsigned long ip)
+ {
+ 	const struct exception_table_entry *e;
++	bool lost;
+ 
+ 	e = search_bpf_extables(ret_addr - key);
+ 	if (e)
+@@ -2448,19 +2450,27 @@ static u64 unwind_target(u64 ret_addr, int key)
+ 	 * for that at load time, see check_cb_pad().
+ 	 */
+ 	scoped_guard(rcu)
+-		WARN_ON_ONCE(bpf_prog_ksym_find(ret_addr - 1));
++		lost = bpf_prog_ksym_find(ret_addr - 1);
++	/*
++	 * A cancelled frame that returns to the kernel ends the invocation, and
++	 * only here is that known, so tell the struct_ops. unwind_exit is the
++	 * program's own way out, like exit, and is not reported. See
++	 * bpf_prog_cancelled_to_kernel().
++	 */
++	if (!WARN_ON_ONCE(lost) && key == CANCEL_EXKEY)
++		bpf_prog_cancelled_to_kernel(ip);
+ 	return ret_addr;
+ }
+ 
+ u64 notrace bpf_unwind_target(u64 ret_addr)
+ {
+-	return unwind_target(ret_addr, UNWIND_EXKEY);
++	return unwind_target(ret_addr, UNWIND_EXKEY, _RET_IP_);
+ }
+ NOKPROBE_SYMBOL(bpf_unwind_target);
+ 
+ u64 notrace bpf_cancel_target(u64 ret_addr)
+ {
+-	return unwind_target(ret_addr, CANCEL_EXKEY);
++	return unwind_target(ret_addr, CANCEL_EXKEY, _RET_IP_);
+ }
+ NOKPROBE_SYMBOL(bpf_cancel_target);
+ 
+diff --git a/include/linux/bpf_unwind.h b/include/linux/bpf_unwind.h
+index 71512d96688b..2c0d1a327533 100644
+--- a/include/linux/bpf_unwind.h
++++ b/include/linux/bpf_unwind.h
+@@ -34,7 +34,9 @@
+  * which follows bpf_call_cb(), must not fault or have a fixup of its own.
+  *
+  * Without asm goto outputs, and on other architectures, bpf_call_cb() is a plain call and
+- * BPF_HAS_CB_PADS is 0: the verifier rejects a callback that can unwind.
++ * BPF_HAS_CB_PADS is 0: the verifier rejects a callback that can unwind. Kernel code that ends a
++ * cancellation at its label, without bpf_unwind_leave(), has to tell the struct_ops itself, see
++ * bpf_prog_cancelled_to_kernel().
+  */
+ 
+ #include <linux/bug.h>
 diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 74e61ef02285..16ab07f41aae 100644
+index 16ab07f41aae..3b91990512c7 100644
 --- a/include/linux/filter.h
 +++ b/include/linux/filter.h
-@@ -1505,6 +1505,7 @@ void bpf_timed_may_goto_check_time(const struct bpf_prog *prog);
- void bpf_timed_may_goto_save(const struct bpf_prog *prog, struct bpf_timed_may_goto *saved);
+@@ -1506,6 +1506,7 @@ void bpf_timed_may_goto_save(const struct bpf_prog *prog, struct bpf_timed_may_g
  void bpf_timed_may_goto_restore(const struct bpf_prog *prog, struct bpf_timed_may_goto *saved);
  u64 bpf_prog_report_recursion(void);
-+u64 bpf_prog_report_cancelled(struct bpf_prog_aux *aux);
+ u64 bpf_prog_report_cancelled(struct bpf_prog_aux *aux);
++void bpf_prog_cancelled_to_kernel(unsigned long ip);
  bool bpf_helper_changes_pkt_data(enum bpf_func_id func_id);
  
  static inline bool bpf_dump_raw_ok(const struct cred *cred)
 diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 288963919afd..588800956bea 100644
+index 588800956bea..023606ae570c 100644
 --- a/kernel/bpf/core.c
 +++ b/kernel/bpf/core.c
-@@ -4138,6 +4138,18 @@ u64 bpf_prog_report_recursion(void)
+@@ -4139,10 +4139,10 @@ u64 bpf_prog_report_recursion(void)
+ }
+ 
+ /*
+- * Called by the landing pad that ends an invocation, when the frames have released what they held.
+- * What the value of an unwound op means is up to the struct_ops. This is the context of the
+- * program, with the locks of the caller of the op: see what ->cancelled() may do.
+- * Only programs of a struct_ops that has the callback call it, see bpf_pad_insns().
++ * Tell the struct_ops that its program was cancelled. A landing pad that ends the program with
++ * exit calls this after all frames have released what they held. Only a program of a struct_ops
++ * that has ->cancelled() gets the call, see pad_reports() in pads.c. It runs in the context of the
++ * program, with the locks of the kernel code that called the program.
+  */
+ u64 bpf_prog_report_cancelled(struct bpf_prog_aux *aux)
+ {
+@@ -4150,6 +4150,35 @@ u64 bpf_prog_report_cancelled(struct bpf_prog_aux *aux)
  	return 0;
  }
  
 +/*
-+ * Called by the landing pad that ends an invocation, when the frames have released what they held.
-+ * What the value of an unwound op means is up to the struct_ops. This is the context of the
-+ * program, with the locks of the caller of the op: see what ->cancelled() may do.
-+ * Only programs of a struct_ops that has the callback call it, see bpf_pad_insns().
++ * Tell the struct_ops that its program was cancelled, where cancel_exit returns to the kernel.
++ * bpf_cancel_target() of a JIT calls this when it finds no cancel_goto and no unwind label of a
++ * helper at the return address of the frame, and that address is in no program. The frame is an
++ * async callback that may also have callers in the program. Its landing pads end in cancel_exit
++ * for every caller, so they cannot make the call, see pad_reports() in pads.c. Together with
++ * bpf_prog_report_cancelled(), a cancellation that ends a program calls ->cancelled() exactly once.
++ *
++ * @ip is in the code that asked. If that is a helper, in bpf_unwind_leave(), nothing is done. An
++ * unwind_exit of the program that returns to the kernel does not get here: the program chose that
++ * way out, as it chooses exit. Kernel code that calls a program with bpf_call_cb() and does not
++ * pass a cancellation on has to call ->cancelled() itself.
 + */
-+u64 bpf_prog_report_cancelled(struct bpf_prog_aux *aux)
++void bpf_prog_cancelled_to_kernel(unsigned long ip)
 +{
-+	aux->st_ops->cancelled(aux->prog);
-+	return 0;
++	const struct bpf_struct_ops *st_ops;
++	struct bpf_prog *prog;
++
++	scoped_guard(rcu)
++		prog = bpf_prog_ksym_find(ip);
++	if (!prog)
++		return;
++	/* The frame keeps the program alive. The struct_ops is that of the main program. */
++	prog = prog->aux->main_prog_aux->prog;
++	st_ops = prog->aux->st_ops;
++	if (st_ops && st_ops->cancelled)
++		st_ops->cancelled(prog);
 +}
 +
  u64 bpf_check_timed_may_goto(struct bpf_timed_may_goto *p)
  {
  	u64 time = ktime_get_mono_fast_ns();
 diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
-index 8c77525f4967..df0c8b211048 100644
+index df0c8b211048..a1d93af26bb9 100644
 --- a/kernel/bpf/pads.c
 +++ b/kernel/bpf/pads.c
-@@ -2593,6 +2593,31 @@ static int release_ents(struct bpf_verifier_env *env, const struct bpf_pad_plan
- 	return n;
+@@ -2594,19 +2594,14 @@ static int release_ents(struct bpf_verifier_env *env, const struct bpf_pad_plan
  }
  
-+/*
-+ * The kernel called @subprog, and its pads end the invocation with exit: the main program, whose
-+ * unwind_exit is exit to the JITs as well, see bpf_prog_can_unwind(), and an async callback that
-+ * cannot leave unwound, see unwind_exit_insn(). They tell a struct_ops that wants to know, see
-+ * bpf_prog_report_cancelled().
-+ * An async callback that can leave unwound has callers in the program, or is expected to. It has
-+ * one pad for all its frames, which ends in cancel_exit, or in unwind_exit for what the program
-+ * unwinds, and cannot tell who called. Such a pad tells nobody.
-+ * A pad that ends the invocation tells whatever its site is: also the pad of a call without
-+ * unwind_goto to which unwind_exit of a callee came back, which is an unwind of the program's own.
-+ * That tells about more than the kernel has stopped, and it misses nothing that the kernel has: such
-+ * a pad of the main program calls the exception callback, which the kernel can unwind in turn, and
-+ * the pads of that callback tell nobody.
-+ * The exception callback is called by a pad of the main program, which has told already.
-+ */
-+static bool pad_reports(const struct bpf_verifier_env *env, int subprog)
-+{
-+	const struct bpf_struct_ops *st_ops = env->prog->aux->st_ops;
-+	const struct bpf_subprog_info *sub = &env->subprog_info[subprog];
-+
-+	if (!st_ops || !st_ops->cancelled || sub->is_exception_cb)
-+		return false;
-+	return !subprog || (sub->is_async_cb && !sub->bail_unwinds);
-+}
-+
  /*
-  * Does the pad of a site of @kind in @subprog pass R2 on with R0, see bpf_pad_passes_on()? Only in
-  * a subprog that returns two registers. Its other pads leave with 0 in R2.
-@@ -2608,7 +2633,8 @@ static bool plan_saves_value(struct bpf_verifier_env *env, const struct bpf_pad_
+- * The kernel called @subprog, and its pads end the invocation with exit: the main program, whose
+- * unwind_exit is exit to the JITs as well, see bpf_prog_can_unwind(), and an async callback that
+- * cannot leave unwound, see unwind_exit_insn(). They tell a struct_ops that wants to know, see
+- * bpf_prog_report_cancelled().
+- * An async callback that can leave unwound has callers in the program, or is expected to. It has
+- * one pad for all its frames, which ends in cancel_exit, or in unwind_exit for what the program
+- * unwinds, and cannot tell who called. Such a pad tells nobody.
+- * A pad that ends the invocation tells whatever its site is: also the pad of a call without
+- * unwind_goto to which unwind_exit of a callee came back, which is an unwind of the program's own.
+- * That tells about more than the kernel has stopped, and it misses nothing that the kernel has: such
+- * a pad of the main program calls the exception callback, which the kernel can unwind in turn, and
+- * the pads of that callback tell nobody.
+- * The exception callback is called by a pad of the main program, which has told already.
++ * Does a pad of @subprog tell the struct_ops that the program was cancelled, see
++ * bpf_prog_report_cancelled()? Only a pad that ends the invocation with exit does, at every kind of
++ * site: in the main program, and in an async callback that cannot leave with cancel_exit.
++ *
++ * An async callback that may have a caller in the program has pads that end in cancel_exit and
++ * cannot tell who called. There cancel_exit itself reports when it returns to the kernel, see
++ * bpf_prog_cancelled_to_kernel(). The exception callback does not report: the pad of the main
++ * program that calls it has reported already.
+  */
+ static bool pad_reports(const struct bpf_verifier_env *env, int subprog)
  {
- 	return (bpf_site_has_value(env, subprog, plan->kind) ||
- 		bpf_pad_passes_on(env, subprog, plan->kind)) &&
--	       (plan->nr_ents || plan->sections[BPF_PAD_RCU] || plan->sections[BPF_PAD_PREEMPT]);
-+	       (plan->nr_ents || plan->sections[BPF_PAD_RCU] || plan->sections[BPF_PAD_PREEMPT] ||
-+		pad_reports(env, subprog));
- }
- 
- 
-@@ -2620,6 +2646,7 @@ static bool plan_saves_value(struct bpf_verifier_env *env, const struct bpf_pad_
- int bpf_pad_insns(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan, int subprog,
- 		  struct bpf_insn *buf, struct bpf_insn_aux_data *aux)
- {
-+	struct bpf_insn ld_aux[2] = { BPF_LD_IMM64(BPF_REG_1, (long)env->prog->aux) };
- 	int value_off = env->subprog_info[subprog].value_off;
- 	int src = bpf_site_value_reg(plan->kind), dst = BPF_REG_0;
- 	bool passes_on = bpf_pad_passes_on(env, subprog, plan->kind);
-@@ -2645,6 +2672,11 @@ int bpf_pad_insns(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan,
- 	for (class = 0; class < BPF_PAD_NR_SECTIONS; class++)
- 		for (i = 0; i < pad_enters(plan, class); i++)
- 			buf[n++] = enter_call(class);
-+	if (pad_reports(env, subprog)) {
-+		buf[n++] = ld_aux[0];
-+		buf[n++] = ld_aux[1];
-+		buf[n++] = BPF_EMIT_KERNEL_CALL(bpf_prog_report_cancelled);
-+	}
- 	if (bpf_site_is_cancelled(plan->kind) && env->has_throw) {
- 		/* the value of the first cancellation, which the entry of the cleanup pad stored */
- 		buf[n++] = BPF_LDX_MEM(BPF_DW, dst, BPF_REG_FP, value_off);
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 70112c2c1e40..15738dc042a3 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -2463,6 +2463,9 @@ static void __bpf_prog_put_rcu(struct rcu_head *rcu)
- {
- 	struct bpf_prog_aux *aux = container_of(rcu, struct bpf_prog_aux, rcu);
- 
-+	/* A prog that ran until now may have called ->cancelled(), which is code of the module */
-+	if (aux->prog->type == BPF_PROG_TYPE_STRUCT_OPS)
-+		module_put(aux->mod);
- 	btf_put(aux->btf);
- 	kvfree(aux->jited_linfo);
- 	kvfree(aux->linfo);
-@@ -2490,7 +2493,9 @@ static void __bpf_prog_put_rcu_tasks(struct rcu_head *rcu)
- 
- static void __bpf_prog_put_noref(struct bpf_prog *prog, bool deferred)
- {
--	module_put(prog->aux->mod);
-+	/* A struct_ops prog keeps its module over the grace period, see __bpf_prog_put_rcu() */
-+	if (prog->type != BPF_PROG_TYPE_STRUCT_OPS)
-+		module_put(prog->aux->mod);
- 	bpf_free_kfunc_tab(prog->aux->kfunc_tab);
- 	kfree(prog->aux->ctx_arg_info);
- 	if (prog->aux->attach_btf)
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index d154a7891d07..4506ff1fbcbf 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -25643,6 +25643,14 @@ static int check_struct_ops_btf_id(struct bpf_verifier_env *env)
- 
- 	prog->aux->st_ops = st_ops;
- 	prog->aux->attach_st_ops_member_off = member_off;
-+	/*
-+	 * The program holds the module of its struct_ops for as long as it lives: an async callback
-+	 * of the program can run when no struct_ops map holds the module any more.
-+	 */
-+	if (env->attach_btf_mod) {
-+		__module_get(env->attach_btf_mod);
-+		prog->aux->mod = env->attach_btf_mod;
-+	}
- 
- 	prog->aux->attach_func_proto = func_proto;
- 	prog->aux->attach_func_name = mname;
 -- 
 2.53.1-Meta
 
