@@ -1,82 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.71.154.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099348;
-	b=tVyf94ZNz05s2zi7p/N3gHuUmnXSanRKk3bXgbL14u7I1lS/1t3cTnI+Tqtk1Ygn7h2J
-	 97cweDttMQ7pS39P3aXGQp9odoB6DVOS95sHV680fPu7b14Ba1hPf6/HrlAS0E+JlR3y/
-	 RhCEggziFGhsfd/XoG3wm/z/g3FmYIeRvMmRytRVa4XVvIBEJyWi6HumB1DBCqz6uWNt6
-	 Zte9CnWwHUG9snf7GlzV1SVzOHoYMFbTpyr7iKUmK7AaYcRavTLFQxzFKBjXS4F20yMTE
-	 sJcgq1DEDWqV5SBKfMlvtoRSWzNmOzDUzEyzzsdTqPogihsdKkLIySgKPf240vbPPAg==
+	t=1796099717;
+	b=zcN4Yz4kuujeKBN8VDuVTBUgB0y6adt7xFv8BfHQ1M0Kb5v3JRoDMspxmeTzT2dIUK97
+	 SKZQeRbVUGO3EVCq85CbZFFlHCyCtRRjJsxuq3UaEXCu81o0T9L5YzVElwqbL0b8FfJsd
+	 vtMfdU5p/b5DamzuQ4BgRIxfzVUMqB1coRYoKiQ4T+Lki+WGXobNCydgd/gn7JHznD/Sz
+	 n9yX9ToO2k9ppg+yUHiDlXPVbhkXgoCkR17B2L+/oa7I5IDuMgTsv8iovkK+xrY/hyhuj
+	 7vpCmPumcxn49QfvLuSCaTTN/UMmnEete53YVYPqaqxnsyKzvaSaXNrC7/9i3MY1H+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099348;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pikHyg43itw1qKYXF+g+7QRY9QwaAjLz6993IUpQ0ws=;
-	b=mM0Qt8QZzFm084Ir9jxyDO4YFOq/YgnfEh9g3YyJWMzmSYnAhOO9hDoRz2lMAFZazutZ
-	 TpEhI/R2SuZs6Ch3IMMJraVwxu2ilowfQg0zR66mD9LUcmS4MCnAIiKDlP5gjSSpObmmi
-	 LiZYcf+4w5/FyQIXoYNC9DtERndxF9u8TFMsdAQ944+FYgbCu9UrVXkxnj/5+KfO4gviX
-	 rklvQ+ljWsPQYTfWPOqa4YgRHNh1+Q4+tWoD6yv+FVB9K9GdvsWyByw8KRRfowKWXedWQ
-	 hwZFDI5xn49eo733iMV56+hS25SZ8gSCfVvssJ4hR/+93q+Z0MZa8Ms1hYJzfocih2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099717;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 IronPort-SDR:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 WDCIronportException:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9P+wtL8Sjl/R8dEXgdBL7NVXAGUf8sALBo7C0b1zNnE=;
+	b=w/itLGtwovgl1Lxo9OOKWzFt6vG6uCRPA51XUpzUhhMfszomcK7zQjPK8+plUROi7Jx8
+	 vRpi3DNzIl0Z/wszdk65i3XmkzuHpx//yVUltw5WdIMrsn4QU8s6fBrFomR2OjYTSEbwI
+	 goHUfO29VnQ+FR6eeBrHlfvVtsh0URohhJtpVclGAfeHVdG0Mvm4EOBHz9uN6qxehLbGt
+	 xiXQ6QGa7HL/lXN55k0gWizCVYdq2Uug28C/GuNFtd4O+b9m38giEFXj6AjAGBDoE4NQl
+	 oW40DY0CYm0W1s5ckO+cwAGAfSQ+VCNQ4NjNOb0lSB0+rwGK18aWoBb4kJN9we7kWbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+9Ewufk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wdc.com;
+	spf=pass smtp.mailfrom=wdc.com;
+	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=esn9gxjL;
+	arc=none smtp.remote-ip=216.71.154.42
+Received: from esa4.hgst.iphmx.com (esa4.hgst.iphmx.com [216.71.154.42])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2874B606A31A;
-	Tue,  1 Dec 2026 04:29:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A4A606A33B;
+	Tue,  1 Dec 2026 04:35:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91A4A606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+9Ewufk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 041461F00898;
-	Tue,  1 Dec 2026 04:28:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796099347;
-	bh=pikHyg43itw1qKYXF+g+7QRY9QwaAjLz6993IUpQ0ws=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X+9Ewufk298IuLiPP6Wv9D6IRr+u+uzQ8+QH0us9EC0co1+8TyKxqTHzn/Bc20mgZ
-	 hYjPXXd87cksC2k/2/aG9FopcqJpGn2rf2AsO4UEkqSKTsUVZrNxs6xEB6Sv0xeWYK
-	 ee590yGuaBnV+xSSqWGRe7gw4rco/0Npr0aDcs6x1AUX7OoGchBSswFL2sxsL8NrAJ
-	 mK1UJp7AuJTf1Jg+NpdkpjpyfG3GtViVMM+NvVxJM6GusUAFHyDLm8yf3hPM/d/vz1
-	 wRsx46oSrttkkVOKrRDmg0QyH0fkK0FMrSJpk80zph1u6pgJQlbtjAKM3uBZii0lsP
-	 2Yuu1cYgkWW3Q==
-From: Song Liu <song@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	live-patching@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-riscv@lists.infradead.org,
-	bpf@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	peterz@infradead.org,
-	tglx@kernel.org,
-	frederic@kernel.org,
-	paulmck@kernel.org,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	ojeda@kernel.org,
-	kernel-team@meta.com,
-	Song Liu <song@kernel.org>
-Subject: [PATCH v3 22/22] compiler_types: Move notrace from inline to __always_inline
-Date: Mon, 30 Nov 2026 20:22:01 -0800
-Message-ID: <20261201042201.3199928-23-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
-References: <20261201042201.3199928-1-song@kernel.org>
+	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=esn9gxjL
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
+  t=1796099716; x=1827635716;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=QcaSWXdWwm8x0FYR2ecfHnGrhFo98MNm/X21SaBLxgs=;
+  b=esn9gxjL1wFKJKkcJHmGxM2unspCrsX6Jse0khfi5p5RMithJCaORD9X
+   MsFL7oRxXSYiw4HO9La7zumDAGDMdDIGEAAgKjP+bnh/EAo/c1N16xEAF
+   d5LIESjodLDO/8ZYqdZaTaGisYARLhnyuWHZNfjQxsKLOIb412TvyvnTt
+   9/22whhyuzLclcBc99YyX9ujppPZZe4bI1B+vlg0LM+Gp/R15dbONASUo
+   fWEq42dTIEAHkHZuNZ3UpLMebXzTRS7nlpV/6GeqgmVVkuT7d5BwlZG9A
+   Y0PrinNmu+BjQG0HT+IIqKkXBLpRQkeClI2inHVpI8pCKvn/qu/yeFG4u
+   A==;
+X-CSE-ConnectionGUID: 4GPJuvdiQ6SsSeQ1jzYyew==
+X-CSE-MsgGUID: eo1NHDtsRfejtZfSFz+9bw==
+X-IronPort-AV: E=Sophos;i="6.27,244,1786982400"; 
+   d="scan'208";a="157926324"
+Received: from h199-255-45-15.hgst.com (HELO uls-op-esad3-o.wdc.com) ([199.255.45.15])
+  by ob1.hgst.iphmx.com with ESMTP; 01 Dec 2026 12:35:16 +0800
+X-CSE-ConnectionGUID: 2Xx8KlyoSwyMj4roJzjZEw==
+X-CSE-MsgGUID: gw0ei/mgTWephOICSRzaKA==
+IronPort-SDR: 6b0e4e84_xVMr5yEIrIVNcv/78ff5XOGBglpS1foEo6rRE4HhBas+T9q
+ tm6rRsUQhTDHfk3xLpvmotX0dCXbYAR+R84zx/w==
+Received: from uls-op-esai2-o.wdc.com ([10.248.3.38])
+  by uls-op-esad3-o.wdc.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 30 Nov 2026 20:35:16 -0800
+X-CSE-ConnectionGUID: W4VmHtr/Q9WQW8ldVktFcA==
+X-CSE-MsgGUID: yLWlQfDITo2JefOMEplqSA==
+WDCIronportException: Internal
+Received: from wdap-zlpaht3eun.ad.shared (HELO naota-xeon) ([10.224.105.143])
+  by uls-op-esai2-o.wdc.com with ESMTP; 30 Nov 2026 20:35:14 -0800
+From: Naohiro Aota <naohiro.aota@wdc.com>
+To: viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	cem@kernel.org,
+	hch@lst.de
+Cc: ast@kernel.org,
+	djwong@kernel.org,
+	dgc@kernel.org,
+	jack@suse.cz,
+	linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	dlemoal@kernel.org,
+	Hans Holmberg <hans.holmberg@wdc.com>,
+	Anuj Gupta <anuj20.g@samsung.com>,
+	Kanchan Joshi <joshi.k@samsung.com>,
+	Naohiro Aota <naohiro.aota@wdc.com>
+Subject: [PATCH 1/6] fs: add fs_dp BPF struct_ops for file data placement
+Date: Tue,  1 Dec 2026 13:34:47 +0900
+Message-ID: <20261201043452.3866039-2-naohiro.aota@wdc.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201043452.3866039-1-naohiro.aota@wdc.com>
+References: <20261201043452.3866039-1-naohiro.aota@wdc.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -88,86 +100,329 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 45959ee7aa64 ("ftrace: Do not function trace inlined functions")
-added notrace to the inline macro. At the time, inline was only a hint
-with CONFIG_OPTIMIZE_INLINING, and whether a given inline function got
-an mcount call depended on the gcc version. Some functions that must
-not be traced, such as the paravirt native_*() helpers, were marked
-inline and relied on being inlined, so a different gcc could silently
-break the function tracer. Making all inline functions notrace removed
-that dependency on the compiler.
+Add a BPF struct_ops, fs_dp_ops, that lets a BPF program pick the write
+lifetime hint of a file when it is opened. The struct_ops has a single
+file_open() callback that is called when a file is opened for writing. It
+receives the file being opened, the inode number of its parent directory
+and the file's attributes (struct file_kattr), and returns the hint in
+struct fs_dp_file_open_res. The caller side is responsible for reflecting
+the hint to proper in-kernel structures. Filesystems call file_open() under
+rcu_read_lock(), so reject sleepable programs.
 
-That trade-off no longer makes sense. CONFIG_OPTIMIZE_INLINING was made
-always on by commit ac7c3e4ff401 ("compiler: enable
-CONFIG_OPTIMIZE_INLINING forcibly") and removed by commit 889b3c1245de
-("compiler: remove CONFIG_OPTIMIZE_INLINING entirely"). The compiler
-also inlines static functions that are not marked inline, and creates
-.constprop, .isra and .part clones, so the set of traceable functions
-already depends on the compiler. notrace on inline does not make it
-consistent. It only hides the inline functions that the compiler chose
-not to inline. Hidden functions cannot be traced with ftrace or used
-as BPF fentry/fexit targets. They also cannot be livepatched, because
-livepatch redirects functions through ftrace, so a fix to one of them
-has to be shipped by livepatching its callers instead.
+Registered policies are kept in a named registry. fs_dp_ops_get() looks one
+up by name and takes a reference on it; fs_dp_ops_put() drops it. A
+filesystem uses these to attach a policy and keep it alive while in use.
 
-A function that must not be traced should say so. The previous patches
-mark notrace the inline helpers that relied on inline implying notrace:
-the paravirt native helpers, the helpers used by resume and kexec, the
-helpers used by bpf_spin_lock, the BPF trampoline and bpf_mem_alloc,
-the helpers used by ftrace recursion protection, tracepoints, SRCU, the
-trace clocks, core_kernel_text() and the nofault accessors, and the
-helpers that noinstr code calls on arm64, powerpc and riscv, including
-the generic exception_enter(), exception_exit() and thread flag
-helpers, and the arm64 stack unwinder helpers.
-
-Keep notrace on __always_inline. Such functions are meant to be inlined
-into their callers. An out-of-line copy exists only when the address of
-the function is taken or when it has external linkage, and those copies
-are mostly low-level helpers used by entry, context switch and tracing
-code.
-
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Song Liu <song@kernel.org>
+Signed-off-by: Naohiro Aota <naohiro.aota@wdc.com>
 ---
- include/linux/compiler_attributes.h | 6 +++++-
- include/linux/compiler_types.h      | 3 +--
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ fs/Kconfig            |  10 +++
+ fs/Makefile           |   1 +
+ fs/fs_dp.c            | 203 ++++++++++++++++++++++++++++++++++++++++++
+ include/linux/fs_dp.h |  52 +++++++++++
+ 4 files changed, 266 insertions(+)
+ create mode 100644 fs/fs_dp.c
+ create mode 100644 include/linux/fs_dp.h
 
-diff --git a/include/linux/compiler_attributes.h b/include/linux/compiler_attributes.h
-index 476c4c560d17..5fdc07b3e380 100644
---- a/include/linux/compiler_attributes.h
-+++ b/include/linux/compiler_attributes.h
-@@ -49,10 +49,14 @@
-  * to its docs (and also "warning: always_inline function might not be
-  * inlinable [-Wattributes]" is emitted).
-  *
-+ * The compiler still emits an out-of-line copy of an __always_inline function
-+ * when its address is taken or when it has external linkage. These functions
-+ * are often used by code that must not be traced, so mark them notrace.
+diff --git a/fs/Kconfig b/fs/Kconfig
+index 70a1d0760d28..99a9624698cf 100644
+--- a/fs/Kconfig
++++ b/fs/Kconfig
+@@ -30,6 +30,16 @@ config LEGACY_DIRECT_IO
+ 	depends on BUFFER_HEAD
+ 	bool
+ 
++config FS_DP_BPF
++	bool "BPF data placement policies"
++	depends on BPF_SYSCALL && BPF_JIT && DEBUG_INFO_BTF
++	help
++	  Allow a BPF struct_ops program to pick the data placement hint of a
++	  file, so that a filesystem can place file data according to a policy.
++	  Filesystems that support this attach a registered policy.
++
++	  If you don't know what to answer at this point, say N.
++
+ if BLOCK
+ 
+ source "fs/ext2/Kconfig"
+diff --git a/fs/Makefile b/fs/Makefile
+index 16f1108b64e1..1bb8ca967ca8 100644
+--- a/fs/Makefile
++++ b/fs/Makefile
+@@ -18,6 +18,7 @@ obj-y :=	open.o read_write.o file_table.o super.o \
+ 		kernel_read_file.o mnt_idmapping.o remap_range.o pidfs.o \
+ 		file_attr.o fserror.o nullfs.o failfs.o
+ 
++obj-$(CONFIG_FS_DP_BPF)		+= fs_dp.o
+ obj-$(CONFIG_BUFFER_HEAD)	+= buffer.o mpage.o
+ obj-$(CONFIG_PROC_FS)		+= proc_namespace.o
+ obj-$(CONFIG_LEGACY_DIRECT_IO)	+= direct-io.o
+diff --git a/fs/fs_dp.c b/fs/fs_dp.c
+new file mode 100644
+index 000000000000..1c370f6ffa42
+--- /dev/null
++++ b/fs/fs_dp.c
+@@ -0,0 +1,203 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * BPF struct_ops for file data placement policies.
 + *
-  *   gcc: https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.html#index-always_005finline-function-attribute
-  * clang: mentioned
-  */
--#define __always_inline                 inline __attribute__((__always_inline__))
-+#define __always_inline                 inline __attribute__((__always_inline__)) notrace
- 
- /*
-  * The second argument is optional (default 0), so we use a variadic macro
-diff --git a/include/linux/compiler_types.h b/include/linux/compiler_types.h
-index c5921f139007..ea7f2a928b4d 100644
---- a/include/linux/compiler_types.h
-+++ b/include/linux/compiler_types.h
-@@ -230,9 +230,8 @@ struct ftrace_likely_data {
-  * externally visible function. This makes extern inline behave as per gnu89
-  * semantics rather than c99. This prevents multiple symbol definition errors
-  * of extern inline functions at link time.
-- * A lot of inline functions can cause havoc with function tracing.
-  */
--#define inline inline __gnu_inline __inline_maybe_unused notrace
-+#define inline inline __gnu_inline __inline_maybe_unused
- 
- /*
-  * gcc provides both __inline__ and __inline as alternate spellings of
++ * A fs_dp_ops struct_ops program picks the data placement hint of a file.
++ * A filesystem looks up a registered policy by name with
++ * fs_dp_ops_get() and attaches it to a mount/directory/file.
++ *
++ * Copyright (C) 2025 Western Digital Corporation or its affiliates.
++ */
++
++#include <linux/bpf_verifier.h>
++#include <linux/bpf.h>
++#include <linux/btf.h>
++#include <linux/cleanup.h>
++#include <linux/fs.h>
++#include <linux/fs_dp.h>
++#include <linux/list.h>
++#include <linux/slab.h>
++#include <linux/spinlock.h>
++
++/* A registered fs_dp_ops. */
++struct fs_dp_ops_reg {
++	struct list_head	list;
++	struct fs_dp_ops	*ops;
++	struct bpf_link		*link;
++};
++
++static DEFINE_SPINLOCK(fs_dp_ops_lock);
++static LIST_HEAD(fs_dp_ops_list);
++
++static int bpf_fs_dp_btf_struct_access(struct bpf_verifier_log *log,
++				       const struct bpf_reg_state *reg, int off, int size)
++{
++	const struct btf_type *t;
++	s32 res_type_id;
++	const struct btf_type *res_type;
++
++	res_type_id = btf_find_by_name_kind(reg->btf, "fs_dp_file_open_res",
++					    BTF_KIND_STRUCT);
++	if (res_type_id < 0)
++		return -EINVAL;
++	res_type = btf_type_by_id(reg->btf, res_type_id);
++
++	t = btf_type_by_id(reg->btf, reg->btf_id);
++	if (t != res_type)
++		return -EACCES;
++
++	if (off != offsetof(struct fs_dp_file_open_res, i_write_hint) ||
++	    size != sizeof_field(struct fs_dp_file_open_res, i_write_hint))
++		return -EACCES;
++
++	return SCALAR_VALUE;
++}
++
++static const struct bpf_verifier_ops bpf_fs_dp_verifier_ops = {
++	.get_func_proto = bpf_base_func_proto,
++	.is_valid_access = bpf_tracing_btf_ctx_access,
++	.btf_struct_access = bpf_fs_dp_btf_struct_access,
++};
++
++static int bpf_fs_dp_init(struct btf *btf)
++{
++	return 0;
++}
++
++static int bpf_fs_dp_check_member(const struct btf_type *t,
++				  const struct btf_member *member,
++				  const struct bpf_prog *prog)
++{
++	if (prog->sleepable)
++		return -EINVAL;
++	return 0;
++}
++
++static int bpf_fs_dp_init_member(const struct btf_type *t,
++				 const struct btf_member *member, void *kdata,
++				 const void *udata)
++{
++	const struct fs_dp_ops *uops = udata;
++	struct fs_dp_ops *ops = kdata;
++	u32 moff = __btf_member_bit_offset(t, member) / 8;
++
++	switch (moff) {
++	case offsetof(struct fs_dp_ops, name):
++		if (bpf_obj_name_cpy(ops->name, uops->name, sizeof(ops->name)) <= 0)
++			return -EINVAL;
++		return 1;
++	}
++	return 0;
++}
++
++static int bpf_fs_dp_validate(void *kdata)
++{
++	struct fs_dp_ops *ops = kdata;
++
++	if (!ops->file_open)
++		return -EINVAL;
++	return 0;
++}
++
++static struct fs_dp_ops_reg *fs_dp_ops_find(const char *name)
++{
++	struct fs_dp_ops_reg *reg;
++
++	lockdep_assert_held(&fs_dp_ops_lock);
++
++	list_for_each_entry(reg, &fs_dp_ops_list, list) {
++		if (!strcmp(reg->ops->name, name))
++			return reg;
++	}
++	return NULL;
++}
++
++static int bpf_fs_dp_reg(void *kdata, struct bpf_link *link)
++{
++	struct fs_dp_ops *ops = kdata;
++	struct fs_dp_ops_reg *reg;
++
++	reg = kzalloc_obj(*reg, GFP_KERNEL_ACCOUNT);
++	if (!reg)
++		return -ENOMEM;
++	reg->ops = ops;
++	reg->link = link;
++
++	guard(spinlock)(&fs_dp_ops_lock);
++	if (fs_dp_ops_find(ops->name)) {
++		kfree(reg);
++		return -EEXIST;
++	}
++	list_add(&reg->list, &fs_dp_ops_list);
++	return 0;
++}
++
++static void bpf_fs_dp_unreg(void *kdata, struct bpf_link *link)
++{
++	struct fs_dp_ops_reg *reg;
++
++	guard(spinlock)(&fs_dp_ops_lock);
++	list_for_each_entry(reg, &fs_dp_ops_list, list) {
++		if (reg->ops == kdata && reg->link == link) {
++			list_del(&reg->list);
++			kfree(reg);
++			return;
++		}
++	}
++}
++
++/* Look up a registered ops by name and take a reference on it. */
++struct fs_dp_ops *fs_dp_ops_get(const char *name)
++{
++	struct fs_dp_ops_reg *reg;
++
++	guard(spinlock)(&fs_dp_ops_lock);
++	reg = fs_dp_ops_find(name);
++	if (!reg)
++		return NULL;
++	if (!bpf_struct_ops_get(reg->ops))
++		return NULL;
++	return reg->ops;
++}
++EXPORT_SYMBOL_GPL(fs_dp_ops_get);
++
++void fs_dp_ops_put(struct fs_dp_ops *ops)
++{
++	bpf_struct_ops_put(ops);
++}
++EXPORT_SYMBOL_GPL(fs_dp_ops_put);
++
++static int __fs_dp_file_open(const struct file *file, unsigned long parent_ino,
++			     const struct file_kattr *fa,
++			     struct fs_dp_file_open_res *res)
++{
++	return 0;
++}
++
++static struct fs_dp_ops __bpf_ops_fs_dp_ops = {
++	.file_open = __fs_dp_file_open,
++};
++
++static struct bpf_struct_ops bpf_fs_dp_ops = {
++	.verifier_ops = &bpf_fs_dp_verifier_ops,
++	.init = bpf_fs_dp_init,
++	.check_member = bpf_fs_dp_check_member,
++	.init_member = bpf_fs_dp_init_member,
++	.validate = bpf_fs_dp_validate,
++	.reg = bpf_fs_dp_reg,
++	.unreg = bpf_fs_dp_unreg,
++	.name = "fs_dp_ops",
++	.cfi_stubs = &__bpf_ops_fs_dp_ops,
++	.owner = THIS_MODULE,
++};
++
++static int __init fs_dp_init(void)
++{
++	int ret;
++
++	ret = register_bpf_struct_ops(&bpf_fs_dp_ops, fs_dp_ops);
++	if (ret)
++		pr_err("fs_dp: failed to register struct_ops (%d)\n", ret);
++	return ret;
++}
++late_initcall(fs_dp_init);
+diff --git a/include/linux/fs_dp.h b/include/linux/fs_dp.h
+new file mode 100644
+index 000000000000..ec918c316751
+--- /dev/null
++++ b/include/linux/fs_dp.h
+@@ -0,0 +1,52 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * BPF struct_ops for file data placement policies.
++ *
++ * Copyright (C) 2025 Western Digital Corporation or its affiliates.
++ */
++#ifndef _LINUX_FS_DP_H
++#define _LINUX_FS_DP_H
++
++#include <linux/fs.h>
++
++#define FS_DP_OPS_NAME_MAX	16
++
++struct file;
++struct file_kattr;
++
++/* Result a data placement policy returns from its file_open() callback. */
++struct fs_dp_file_open_res {
++	enum rw_hint i_write_hint;
++};
++
++/*
++ * A data placement policy, implemented as a BPF struct_ops. @name identifies
++ * a registered policy for fs_dp_ops_get().
++ *
++ * file_open() is called when a regular file is opened for writing
++ * (FMODE_WRITE), from the filesystem's ->open().
++ *
++ * @file is the file being opened.
++ * @parent_ino is the inode number of the parent directory.
++ * @fa carries the file's attributes (project ID, xflags, ...) and may be NULL
++ * if the filesystem does not provide them.
++ */
++struct fs_dp_ops {
++	char name[FS_DP_OPS_NAME_MAX];
++	int (*file_open)(const struct file *file, unsigned long parent_ino,
++			 const struct file_kattr *fa,
++			 struct fs_dp_file_open_res *res);
++};
++
++#ifdef CONFIG_FS_DP_BPF
++struct fs_dp_ops *fs_dp_ops_get(const char *name);
++void fs_dp_ops_put(struct fs_dp_ops *ops);
++#else
++static inline struct fs_dp_ops *fs_dp_ops_get(const char *name)
++{
++	return NULL;
++}
++static inline void fs_dp_ops_put(struct fs_dp_ops *ops) { }
++#endif
++
++#endif /* _LINUX_FS_DP_H */
 -- 
-2.53.1-Meta
+2.56.1
 
