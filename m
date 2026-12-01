@@ -1,56 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119909;
-	b=1nQDb7KwlAJDbjMWtV53OBs7nnkr8W+LwJxwCWTRK9yUUuu3g9YFmDTPTEzWzkqYiVlC
-	 GrADmRBbSoHSzoCoPolhFbFMvKcC1pWH7K4fh3H1D2YrlrvQiKriUQH787nHhzMZmT6II
-	 7HVjO6HL5HGYBDAxURfzqXSzOoL71lbot56Bl9DB2thV0jY8KjKr4u6fMDDQ8liSir2uV
-	 CrQ2wJdfqt7fdHghdecZRyCpWR+qtby25oBcl1wvFKPaWpKVcAAF0IzfIEY1iGnKurnfd
-	 j0NUb/FCE9snhOxiujLzz38/9jjieBav24abK+vHhFjlGAK9G09Q3B9vrns8MFrpSxw==
+	t=1796120448;
+	b=bwcx62a/Xp1OiJWhcojXpA8JeNrV35605WEne88fxPpZEHbzwev7GoVnMgIuieezrBRW
+	 TQvbLunRsvsAhEl7MLudGdKr4SEEzgUqfgqdweEBO5u1Iev2Q8GyCy+6zhwh0+vFDyQKC
+	 Ye/Ui4V9MHMccKIiD0w/dleFxuzOf3BDuD3nWegFnshZUyPUvxp8z6j3KWDdHuTBdQfO4
+	 egvF/E3NVToa1uebh5pR3jjg0xgKaXmtR5/hDIpAdrpN1yhlU0j3nfnW8ZMItdNVQjSdN
+	 OBskpdDMoTmUr/ocrgQnnb7NR7rcdgW4RB1dGDs6RNTHAOasB8yxgOuc8sHRULgFFog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119909;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2c5QVdmSToqfOeFyZ5hczdxInFOMye7jx1xZh042Sss=;
-	b=LI+YETh5xNtIFGdP9d/02PnTtWSCFUE2wCb+sO/KEBzeHZFY6EEjKBJwhgJzv/IjCgxl
-	 aFpLqGiRx3UvuyxDoHHyN58zNb1VFMaYJ6PmrOZndRLlbthUD7LwSiRrzA5IrniRdvjb+
-	 G3w9eso5SVw8EV8oojGDqaHDoXdQMId0fRdG9l4OabNkOQ2U6G1uBtoX6jFhaAhlhF7jK
-	 rB9TA8Bvfj8jZ/zBhwaC9MTVc31tHr89ue0kXNnRg/kqcYpGUYz7DneCiBNaKJ1XOC69O
-	 /4bsEBZwJYHWmSf4I/PcddHHYVX82rfjcDt+KSlcAxlcg2V3hx5aZm0x8hThGKXhZuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120448;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=YzToTHgXqSTtGvFpeZieabWJRRGRa42FKF51rGD34kY=;
+	b=QIVzv/ac4mzRXqnfZgZJUPZIbLHzChsUSpenqHyRf7V4jigR+AL/M7niFG7PWqaPXFt5
+	 SuQdFd+tEj1IjOMosagO9UM7SUSxtorS7bf2jg4qOMto+oiUUtvv5zxSqIBHmWkdbA4c2
+	 2gBLo9rH0Md+4fXHrckGR7tCbfTzRmgGuepLBPC2DAzgmNb7FugcdL3bmTxgSNQwNmOrx
+	 GaaMP/NmqJTOMYU5rJdp3MsV+lxZVLSby8JJfbUWHBQ/ju/4sXPwxymSYa7OH8b2+HTjb
+	 7C2uV6CEFzlcToUEk/heN/tl7/N4tOrKdXRcvwtw/j1h1QwIw4UttnZnpelkZivpgcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcXhCoSf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUSvtLfz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D484F606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 10:11:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A91E606A320;
+	Tue,  1 Dec 2026 10:20:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcXhCoSf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086621F00899;
-	Tue,  1 Dec 2026 10:11:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUSvtLfz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9DD71F0089C;
+	Tue,  1 Dec 2026 10:20:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119909;
-	bh=2c5QVdmSToqfOeFyZ5hczdxInFOMye7jx1xZh042Sss=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dcXhCoSfJ7YVN/A7+XbL8lTMXWaCbJKZ/LbkNDp0U3Dnjd6npiHUIcqqijm7xUrxA
-	 quMnDHIseU+7Nr2u79JkPLKtqCFz2KQZA79keOxgAQp/lazXCQ8UPEzOUBLfesuwrq
-	 3xxGrk9Kzo3ToYQ6OQ7A4F1W6wJf8ejTA3pFg4AhsmC47Ke6eIWUqyVKBlopU6AEe3
-	 kC7yX1spcu2oPCBzAD2MtVaJO6np7pfrZe3dTZsGsLU0uFMAAHm2mE4SBmFZqULXDo
-	 vF0EjWDMh7EqvUsxaLIDYjc+IUjxniWKio5ujJi0wvrnTy+s0dc8ykk0fnrp983y78
-	 /qWKdm6wtsHQg==
-Message-ID: <sashiko-outbox-243049@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 6/6] LoongArch: BPF: Add support for arena atomics
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "George Guo" <dongtai.guo@linux.dev>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261201095106.468000-7-dongtai.guo@linux.dev>
-References: <20261201095106.468000-1-dongtai.guo@linux.dev>
- <20261201095106.468000-7-dongtai.guo@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 10:11:48 +0000
+	s=k20260515; t=1796120447;
+	bh=YzToTHgXqSTtGvFpeZieabWJRRGRa42FKF51rGD34kY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=bUSvtLfzDEXS1JiZN7t3D6XT4rmQL13fpGJfain8WmC5ruW6UDzdIPRr5x3rfg5S+
+	 NeMyDEGDkkAA1ywqVgHXGjIUiGYYzySRmGqZfpVmo8BmrcjC65ieBg5JVvMNV4ux6W
+	 JqPl+v29UTV5/6jhqvy7JoK+xEX6jvIDTlxDLjeVNL3+p3gG9DzROCHeYCENEOTlzd
+	 WH15HqnzbV5EGNiLZyxpyoWMY/4Cbo/0e1XnN8WLGvk7PeBX5uFBuLjOlCQTrwvowo
+	 z66qrWskcOrHqmvdhlvz31b4IV2muAU5DywA1D4czGHiDX00FgsccRDGb3P1crPWg/
+	 CRbwD3i2z2JpQ==
+Message-ID: <210531b3-3c45-4bc2-ae94-585a455957bd@kernel.org>
+Date: Tue, 1 Dec 2026 11:20:41 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,81 +50,140 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] powerpc/bpf: Support indirect calls to BPF
+ subprograms
+To: Shivani Nittor <shivani@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
+Cc: maddy@linux.ibm.com, hbathini@linux.ibm.com, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+ shuah@kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261130070307.126765-1-shivani@linux.ibm.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261130070307.126765-1-shivani@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] loongarch: bpf: unhandled ALE fault on unaligned
-  BPF_PROBE_ATOMIC in do_ale()
---
 
-commit 816bae6b80f89e3bbb5bce679c6317c6a3a89d2d
-Author: George Guo <guodongtai@kylinos.cn>
 
-LoongArch: BPF: Add support for arena atomics
+Le 30/11/2026 à 08:03, Shivani Nittor a écrit :
+> The BPF callx instruction allows indirect calls to BPF subprograms
+> through function pointers. Unlike direct calls, where the target
+> subprogram is known at JIT compilation time, callx requires the
+> target address to be obtained at runtime.
+> 
+> Add callx instruction support to the PowerPC BPF JIT for PPC64
+> ELF ABI v2.
+> 
+> Implement handling of BPF_CALL | BPF_X instructions by loading
+> the target register into the count register (CTR) using mtctr
+> and invoking the target subprogram using bctrl. Move the return
+> value from r3 into BPF_REG_0 after the call. Setting SEEN_FUNC
+> ensures the Link Register (LR) is preserved by the prologue and
+> epilogue.
+> 
+> Add bpf_jit_supports_callx() in bpf_jit_comp.c to indicate that
+> CALLX is supported when CONFIG_PPC64_ELF_ABI_V2 is enabled.
 
-This commit adds LoongArch BPF JIT support for atomic instructions on arena
-pointers (BPF_PROBE_ATOMIC), including exception table registration and
-amcas.{w/d} emission for arena cmpxchg.
+Can you also add support for PPC32:
 
-> diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
-> index b78d38559598d..abf96ed6cd649 100644
-> --- a/arch/loongarch/net/bpf_jit.c
-> +++ b/arch/loongarch/net/bpf_jit.c
-[ ... ]
-> @@ -613,8 +645,23 @@ static int emit_atomic_rmw(const struct bpf_insn *in=
-sn, struct jit_ctx *ctx)
->  		return -EINVAL;
->  	}
-> =20
-> +	/*
-> +	 * On arena, the memory access is the last instruction emitted so far.
-> +	 * If it faults, clear the register it loads into, as the verifier
-> +	 * expects, and resume at the next instruction: zero-extending the
-> +	 * cleared register keeps it zero.
-> +	 */
-> +	if (arena) {
-> +		int load_reg =3D bpf_atomic_load_reg(insn);
+diff --git a/arch/powerpc/net/bpf_jit_comp.c 
+b/arch/powerpc/net/bpf_jit_comp.c
+index 233ea7472a15..c2bd925b21f0 100644
+--- a/arch/powerpc/net/bpf_jit_comp.c
++++ b/arch/powerpc/net/bpf_jit_comp.c
+@@ -566,7 +566,7 @@ bool bpf_jit_supports_subprog_tailcalls(void)
+
+  bool bpf_jit_supports_callx(void)
+  {
+-	return IS_ENABLED(CONFIG_PPC64_ELF_ABI_V2);
++	return IS_ENABLED(CONFIG_PPC64_ELF_ABI_V2) || IS_ENABLED(CONFIG_PPC32);
+  }
+
+  bool bpf_jit_supports_timed_may_goto(void)
+diff --git a/arch/powerpc/net/bpf_jit_comp32.c 
+b/arch/powerpc/net/bpf_jit_comp32.c
+index f5b9441cf46a..2ec64a4e53e1 100644
+--- a/arch/powerpc/net/bpf_jit_comp32.c
++++ b/arch/powerpc/net/bpf_jit_comp32.c
+@@ -1157,6 +1157,19 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 
+*image, u32 *fimage, struct code
+  			/* else fall through to the epilogue */
+  			break;
+
++		/*
++		 * Indirect call to a BPF subprogram
++		 */
++		case BPF_JMP | BPF_CALL | BPF_X:
++			ctx->seen |= SEEN_FUNC;
++
++			EMIT(PPC_RAW_MTCTR(dst_reg));
++			EMIT(PPC_RAW_BCTRL());
++
++			EMIT(PPC_RAW_MR(bpf_to_ppc(BPF_REG_0) - 1, _R3));
++			EMIT(PPC_RAW_MR(bpf_to_ppc(BPF_REG_0), _R4));
++			break;
++
+  		/*
+  		 * Call kernel helper or bpf function
+  		 */
+
+
+> 
+> Signed-off-by: Shivani Nittor <shivani@linux.ibm.com>
+> ---
+>   arch/powerpc/net/bpf_jit_comp.c   |  5 +++++
+>   arch/powerpc/net/bpf_jit_comp64.c | 21 +++++++++++++++++++++
+>   2 files changed, 26 insertions(+)
+> 
+> diff --git a/arch/powerpc/net/bpf_jit_comp.c b/arch/powerpc/net/bpf_jit_comp.c
+> index ce2966c52ac5..42762dc24198 100644
+> --- a/arch/powerpc/net/bpf_jit_comp.c
+> +++ b/arch/powerpc/net/bpf_jit_comp.c
+> @@ -564,6 +564,11 @@ bool bpf_jit_supports_subprog_tailcalls(void)
+>   	return IS_ENABLED(CONFIG_PPC64);
+>   }
+>   
+> +bool bpf_jit_supports_callx(void)
+> +{
+> +	return IS_ENABLED(CONFIG_PPC64_ELF_ABI_V2);
+> +}
 > +
-> +		ret =3D add_exception_handler(insn, ctx, load_reg < 0 ?
-> +					    REG_DONT_CLEAR_MARKER : regmap[load_reg]);
-> +		if (ret)
-> +			return ret;
-> +	}
+>   bool bpf_jit_supports_timed_may_goto(void)
+>   {
+>   	return IS_ENABLED(CONFIG_PPC64);
+> diff --git a/arch/powerpc/net/bpf_jit_comp64.c b/arch/powerpc/net/bpf_jit_comp64.c
+> index c1e86fe0bd79..e5fda9cbb44b 100644
+> --- a/arch/powerpc/net/bpf_jit_comp64.c
+> +++ b/arch/powerpc/net/bpf_jit_comp64.c
+> @@ -1745,6 +1745,27 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
+>   			/* else fall through to the epilogue */
+>   			break;
+>   
+> +		/*
+> +		 * Indirect call to a BPF subprogram
+> +		 * Supported only on PPC64 ELF ABI v2 (gated via
+> +		 * bpf_jit_supports_callx()).
+> +		 *
+> +		 * Note: The verifier guarantees that the target is a JITed BPF
+> +		 * subprog, whose prologue does not depend on r12 (the ELFv2
+> +		 * global entry point convention): r2 is reloaded from
+> +		 * paca->kernel_toc, or isn't used with PCREL. So the target
+> +		 * only needs to be in CTR, and r12 need not be set up.
+> +		 */
+> +		case BPF_JMP | BPF_CALL | BPF_X:
+> +			ctx->seen |= SEEN_FUNC;
+> +
+> +			EMIT(PPC_RAW_MTCTR(dst_reg));
+> +			EMIT(PPC_RAW_BCTRL());
+> +
+> +			/* Move return value from r3 to BPF_REG_0 */
+> +			EMIT(PPC_RAW_MR(bpf_to_ppc(BPF_REG_0), _R3));
+> +			break;
+> +
+>   		/*
+>   		 * Call kernel helper or bpf function
+>   		 */
 
-[Severity: High]
-Can an unaligned BPF_PROBE_ATOMIC read-modify-write access trigger a kernel
-Oops in do_ale() instead of recovering through ex_handler_bpf()?
-
-check_ptr_alignment() returns 0 unconditionally for PTR_TO_ARENA, so the
-verifier allows unaligned arena addresses to reach the atomic instructions
-emitted by emit_atomic_rmw().  On LoongArch, AM* atomic instructions require
-natural alignment and raise EXCCODE_ALE when unaligned.
-
-However, neither do_ale() nor emulate_load_store_insn() consults
-fixup_exception(regs) on kernel alignment faults:
-
-arch/loongarch/kernel/traps.c:do_ale() {
-	...
-#ifndef CONFIG_ARCH_STRICT_ALIGN
-	die_if_kernel("Kernel ale access", regs);
-	...
-}
-
-arch/loongarch/kernel/unaligned.c:emulate_load_store_insn() {
-	...
-	if (!size)
-		goto sigbus;
-	...
-sigbus:
-	die_if_kernel("Unhandled kernel unaligned access", regs);
-	...
-}
-
-Since AM* opcodes are not emulated in emulate_load_store_insn() (size =3D=
-=3D 0),
-an unaligned arena atomic RMW faults into die_if_kernel() rather than
-invoking the BPF exception table fixup.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201095106.4680=
-00-1-dongtai.guo@linux.dev?part=3D6
