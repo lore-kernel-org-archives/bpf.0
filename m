@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127788;
-	b=zG93bw8qsAmcnq0PtllSkehUbvObRWUkylMkBpzxY7+HxoG/vtfr1c69Cw6GtAmpCabA
-	 yzus8GIMFvPuguyjYA3KQgWuYJAcSM5mEmPAblcJZ9CvA2adjubh3Tb7cCdzFx4YrERgD
-	 R5IUQxdJwvn0obvcp5rImtbX6nTAcm/X0HdoRUqVG6B2MyFlIWpC3AMkqTi8iB1fHSwrB
-	 KJEh28nEly3rnbFdxa/Mx+kSzo/NHKt7c/VorD5vOQI3gp5wMo8eK4VKflevT3rqe4zF2
-	 hQqsMcuGXn4wyY7AwL1eP8lBwJLMrUnXtcjfyyeC9ZjAzt5NhP3MRpQvjxTzC9m7W1Q==
+	t=1796127813;
+	b=iqmKlr6LlsHh2zcQKKC6mREu5iGoB3ZQTVi2QS9CI9NbpgqRa4z4HqWuVq8jSpI8AVqo
+	 H9LiXlrIqdOD/D41mv94aKplSSv5Ux8LXQomIfM1rXLKU+WYIREGMZEEgjQtlR7/R/hOf
+	 P+qVYnJn5r9Hv3V/y4Y8FyDpHmY42BJbC2YsFLUUpGqb+zzB8zY8gIYCXUxC6paiklvDS
+	 3/8GuxOvloid68vP2x2sxG5VnPzZCwVYW/w60y5CbHRFDw3OTmqHYTKu7dsXFoyOIEmmi
+	 XPguUKNOTth9sWvMJcjJxPCUBG8+NdrG8v/lmVCWAWiPfVhC1gZLIvkwbllrd3Mh5Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127813;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xdl5WmIdbMW7+KGkfjURAsNx83WH1y9YHMn7yN0nztc=;
-	b=FO4SUtTOGU/RyDYUyn1J0q5COhw3PWm/1JNBW2e/NZoKoE/dmgpDlVbVFpr72xNPYPVf
-	 s/hcf49APW8NAWWGhsm+afqtng6YpWOAVNWHrm772FrTWWfXCpIMvti4SUEIoIn5Z+c2m
-	 e0ef/GtRkFa+TJ5deMrPbDqFGr9nHJGsjGWys9JEmtqZfCzTQNDKb6Jo38iFMv0RGItkV
-	 vrDjiS3bQMVpob46fptNo6dWI3SVtu6NS4qVEKWkU8omVwiy9Zc5GxiUArIhCkiK/Ti+m
-	 eZpTODdwnOPCOGJg3g0NHZbL5pm30vcl7c9yxe0wevZIgkbKCuKxt3ZLg406TypnByA==
+	bh=FxSOrWKRnSEv1HJINb67Oek4LmeFriLhvnZl0943Edc=;
+	b=ImUzA0FA0JrdIFNeUqFtpXOrQIWG7NzFBmaXPO46wDn1AfZJpFlrOzyW0+cj6bFi4HtL
+	 pqchjXyeO/oeqaY6ZvUyWa/25qOfRbDYi9VqX/YU7pbHaBeTEOPteW9N38RSXhC63kBck
+	 ln/VXujsjpyDvYeFFMHsSggxh5YsF6dxEhBbQWkTzkuC/ZbLIxM7O3HRDyjNCc+VpDUjI
+	 uUD6cLfqEz9c4qZypOln3pmY8Xx9AgO0hL7vJ6Yr0MhncuLYciTgPJ9VkNPOqYbuw2xoe
+	 ZLCIqrB9bxdtHnb7zMx2GNBLyvx44ZHfB3v5S2FvBsa0Lbq1pJJ74RUR6Gp9E+TVDww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HgAyJMgk;
-	arc=none smtp.remote-ip=95.215.58.145
-Received: from mta1.migadu.com (out-145.mta1.migadu.com [95.215.58.145])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="B5/XrmFG";
+	arc=none smtp.remote-ip=91.218.175.106
+Received: from mta0.migadu.com (out-106.mta0.migadu.com [91.218.175.106])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7627606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 12:23:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7627606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E32606A327
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 12:23:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91E32606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HgAyJMgk
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=B5/XrmFG
 X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=AsgQBXUDB0Jj+z7dRPBkFD8vX57Y9zxV85IR6AF0xp8=;
+DKIM-Signature: a=rsa-sha256; bh=QOy+adxB3SW/tdfutYzC2SM+BY62IFFOH9W42lND2U8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796127785; v=1; x=1796732585;
- b=HgAyJMgkCd8XD0yphcqpe7Pff2y00V5f1bPUIzb9DAuodcAMUAQzOuuQvgr+pnWcUXDk6a+P
- eW7P2NoS0BE7qWYMFLCfPe6O/7cYrHg88BPoiQLEUnHrCN5ETMgPSUbw3yb6FM0B3oN68S7aEl0
- C7cR9DWV8KKvAEQvaGGwzcrg=
+ t=1796127810; v=1; x=1796732610;
+ b=B5/XrmFGS5TF2VZe/KaUJP4aAZ1TEJYZ/Bclc3Slfd0lSUzD3zJ7JQ7txaDnype060nVXpgI
+ 23KwygqagEAxqMdqoXt2leBi3n1Ezpbijd3o0Pw4yCYTHvAULgXN04apClxPUFSuf3jwgPYQUnE
+ 0Is1OBGAFmMNTIbluh0q1XZo=
 X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a036d0a3566caa34;
-	Tue, 01 Dec 2026 12:23:05 +0000
-X-Mizu-Trace-ID: a036d0a3566caa34
+Received: by smtp.migadu.com with ESMTPS id 2b9dd9ab733baa16;
+	Tue, 01 Dec 2026 12:23:30 +0000
+X-Mizu-Trace-ID: 2b9dd9ab733baa16
 X-Migadu-Flow: FLOW_OUT
 From: Jiayuan Chen <jiayuan.chen@linux.dev>
 To: bpf@vger.kernel.org
@@ -79,9 +79,9 @@ Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
 	linux-kernel@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf v2 04/10] bpf, sockmap: Fix concurrent senders on one psock
-Date: Tue,  1 Dec 2026 20:18:52 +0800
-Message-ID: <20261201122055.269577-5-jiayuan.chen@linux.dev>
+Subject: [PATCH bpf v2 05/10] bpf, sockmap: Fix reconnect with a psock by rejecting connect
+Date: Tue,  1 Dec 2026 20:18:53 +0800
+Message-ID: <20261201122055.269577-6-jiayuan.chen@linux.dev>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201122055.269577-1-jiayuan.chen@linux.dev>
 References: <20261201122055.269577-1-jiayuan.chen@linux.dev>
@@ -96,118 +96,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tcp_bpf_sendmsg() keeps the state of the current send in the psock:
-the verdict in eval, the byte budget in apply_bytes, the redirect
-target in sk_redir and the message being built in cork. The socket lock
-does not protect that state all the way through. tcp_bpf_push() drops
-it in sk_stream_wait_memory(), and the SK_REDIRECT branch of
-tcp_bpf_send_verdict() drops it around tcp_bpf_sendmsg_redir(). A
-second sendmsg() on the same socket then runs with the state of the
-first one.
+Commit 8cc3aef0cb19 ("tcp: Do not allow buggy transitions between ehash
+and lhash2.") rejects connect() -> disconnect -> listen(), but
+connect() -> disconnect -> connect() is still allowed.
 
-The cork is the worst case. The SK_PASS branch pushes psock->cork while
-it is still attached. When the push sleeps, the second sender picks the
-same cork up through psock->cork, appends to it, runs the prog on it,
-and on SK_REDIRECT frees it. The first sender wakes up in
-tcp_bpf_push() and writes to a freed sk_msg. The other fields are not
-freed, but the second sender sends without a verdict, or with the
-verdict and the budget of the first one.
+A socket in a sockmap keeps its psock across tcp_disconnect(), and the
+new connection runs into what the old one left there:
 
-Plain TCP has no state of this kind, and two senders on one stream
-socket only get their bytes interleaved. Add a mutex to the psock and
-hold it for the whole tcp_bpf_sendmsg(). A second sender waits for it.
+ - recvmsg() returns the old data still queued on psock->ingress_msg.
+ - psock->copied_seq and psock->ingress_bytes still account for it, so
+   copied_seq runs ahead of rcv_nxt for the rest of the connection.
+ - sk_psock_backlog() does not take the socket lock for ingress, so it
+   can queue old skbs from psock->ingress_skb after the reconnect.
 
-tls_sw_sendmsg() does the same with tx_lock, and the wait is the same
-as there. The mutex is taken with MSG_DONTWAIT as well, and SO_SNDTIMEO
-does not apply to it. A trylock that returns -EAGAIN has nothing to wake
-the sender up later, since the send buffer is not full.
+Cleaning all of this up on disconnect is hard.
 
-sk_psock_backlog() is a sender too when an skb is redirected to the
-egress of a socket with an sk_msg prog. So a bit in psock->state that
-fails the second sender with -EBUSY is smaller, but it breaks the
-backlog and a single user sender that runs into it.
+TLS rejects the disconnect instead, see commit 5071a1e606b3 ("net: tls:
+explicitly disallow disconnect"). That does not work here.
+sk_prot->disconnect is not only called for connect(AF_UNSPEC). close()
+with a zero linger time and inet_child_forget() call it too and do not
+look at the return value. tcp_bpf_disconnect() has no good way to tell
+them apart. A bit set on the psock by sock_map_close() is not enough,
+a BPF prog can add the socket back to a map in the middle of close()
+and it gets a new psock. Rejecting the disconnect of close() by mistake
+leaves a socket that is never reset and never freed.
 
-Redirects to another socket go through tcp_bpf_push_locked() and
-bpf_tcp_ingress() and do not touch the target's send state, so they are
-not affected.
+So let the disconnect through and reject the connect() after it. TCP
+does the same for listen() in the commit above, the disconnect succeeds
+and it is the listen() after it that fails. A TCP socket in TCP_CLOSE
+can't be added to a sockmap, and __inet_stream_connect() only calls
+sk_prot->connect in TCP_CLOSE. A socket with a psock gets there only
+after a disconnect, so no other connect() is affected.
 
-tcp_bpf_send_verdict() already has a few checks for a second sender,
-added by earlier fixes. They do no harm with the mutex and are left
-as they are, comments included, to keep this patch small.
-
-Fixes: 4f738adba30a ("bpf: create tcp_bpf_ulp allowing BPF to monitor socket TX/RX data")
+Fixes: b8b8315e39ff ("bpf, sockmap: Remove unhash handler for BPF sockmap usage")
 Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
 ---
- include/linux/skmsg.h |  1 +
- net/core/skmsg.c      |  2 ++
- net/ipv4/tcp_bpf.c    | 14 +++++++++++++-
- 3 files changed, 16 insertions(+), 1 deletion(-)
+ net/ipv4/tcp_bpf.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/include/linux/skmsg.h b/include/linux/skmsg.h
-index f0e27b4b929f1..a86d58088f2ad 100644
---- a/include/linux/skmsg.h
-+++ b/include/linux/skmsg.h
-@@ -118,6 +118,7 @@ struct sk_psock {
- 				     bool restore);
- 	struct proto			*sk_proto;
- 	struct mutex			work_mutex;
-+	struct mutex			tx_mutex;
- 	struct sk_psock_work_state	work_state;
- 	struct delayed_work		work;
- 	struct sock			*sk_pair;
-diff --git a/net/core/skmsg.c b/net/core/skmsg.c
-index b81abb3da379a..dcae3cd968edc 100644
---- a/net/core/skmsg.c
-+++ b/net/core/skmsg.c
-@@ -801,6 +801,7 @@ struct sk_psock *sk_psock_init(struct sock *sk, int node)
- 
- 	INIT_DELAYED_WORK(&psock->work, sk_psock_backlog);
- 	mutex_init(&psock->work_mutex);
-+	mutex_init(&psock->tx_mutex);
- 	INIT_LIST_HEAD(&psock->ingress_msg);
- 	spin_lock_init(&psock->ingress_lock);
- 	skb_queue_head_init(&psock->ingress_skb);
-@@ -889,6 +890,7 @@ static void sk_psock_destroy(struct work_struct *work)
- 	cancel_delayed_work_sync(&psock->work);
- 	__sk_psock_zap_ingress(psock);
- 	mutex_destroy(&psock->work_mutex);
-+	mutex_destroy(&psock->tx_mutex);
- 
- 	psock_progs_drop(&psock->progs);
- 
 diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index 7191b95c7b1c7..49b34941bf13c 100644
+index 49b34941bf13c..37d90ed5d8298 100644
 --- a/net/ipv4/tcp_bpf.c
 +++ b/net/ipv4/tcp_bpf.c
-@@ -602,8 +602,19 @@ static int tcp_bpf_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
- 	if (unlikely(!psock))
- 		return tcp_sendmsg(sk, msg, size);
+@@ -711,12 +711,23 @@ static struct proto *tcpv6_prot_saved __read_mostly;
+ static DEFINE_SPINLOCK(tcpv6_prot_lock);
+ static struct proto tcp_bpf_prots[TCP_BPF_NUM_PROTS][TCP_BPF_NUM_CFGS];
  
--	lock_sock(sk);
- 	timeo = sock_sndtimeo(sk, msg->msg_flags & MSG_DONTWAIT);
++static int tcp_bpf_connect(struct sock *sk, struct sockaddr_unsized *uaddr,
++			   int addr_len)
++{
 +	/*
-+	 * The verdict, apply_bytes, sk_redir and the cork live in the psock
-+	 * and span the places where the socket lock is dropped below. They
-+	 * can only serve one sender at a time.
++	 * Only a socket that was disconnected gets here with a psock. A new
++	 * connection must not reuse it.
 +	 */
-+	err = mutex_lock_interruptible(&psock->tx_mutex);
-+	if (err) {
-+		sk_psock_put(sk, psock);
-+		return sock_intr_errno(timeo);
-+	}
++	return -EOPNOTSUPP;
++}
 +
-+	lock_sock(sk);
- 	while (msg_data_left(msg)) {
- 		bool enospc = false;
- 		u32 copy, osize;
-@@ -677,6 +688,7 @@ static int tcp_bpf_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
- 	if (err < 0)
- 		err = sk_stream_error(sk, msg->msg_flags, err);
- 	release_sock(sk);
-+	mutex_unlock(&psock->tx_mutex);
- 	sk_psock_put(sk, psock);
- 	return copied > 0 ? copied : err;
- }
+ static void tcp_bpf_rebuild_protos(struct proto prot[TCP_BPF_NUM_CFGS],
+ 				   struct proto *base)
+ {
+ 	prot[TCP_BPF_BASE]			= *base;
+ 	prot[TCP_BPF_BASE].destroy		= sock_map_destroy;
+ 	prot[TCP_BPF_BASE].close		= sock_map_close;
++	prot[TCP_BPF_BASE].connect		= tcp_bpf_connect;
+ 	prot[TCP_BPF_BASE].recvmsg		= tcp_bpf_recvmsg;
+ 	prot[TCP_BPF_BASE].sock_is_readable	= sk_msg_is_readable;
+ 	prot[TCP_BPF_BASE].ioctl		= tcp_bpf_ioctl;
 -- 
 2.43.0
 
