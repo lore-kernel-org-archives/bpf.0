@@ -1,45 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100943;
-	b=AAyWukk1xk4Nu0ICUHLyd0SEBtYa2nMiiPC+ERLfL1csRGogAgacd6Ad05OjyN39/wxZ
-	 03fs1pTTZef8Mj85L7shnbcJJGA5+K6oQm74IMeYVDdgSZ18IhMHaubwzq/IncaYNyOIu
-	 35zR2mHFvUZXvqSDVtgsnZ3JTDsrTb1TToC18WyCZWNfIG3It17G8tdLEVd7JcUDNEnt6
-	 GyTk07d73MMmoAjg/fP9V0Tk4J4nXvr4XsnTqA541OEg53AGE+yVt8rUTyh9q0SsBHSug
-	 iH5eRLJfDbIynbMwJRCwsvxaXdvFuNJPmArD6svJJVfQFh1HC3+7oPJDTNcmQhNrltQ==
+	t=1796101012;
+	b=zQPkQnCl2z7KrAT9eboUzzn260Wiyd5RDopn3SR1gwyPGuhvFSmYCIcqmwILxgDHBPxY
+	 bP3essUiUvQ1LD1SQy/T0AQ3+wr1tHZbnqWs0AT+2xx+tey/Vo3fGIBMbtCqjcqb7r8oA
+	 wC7dV0YSoMiiV2YsuV8e50w8poxXG5tU2TG8IluwUMcVjAzr6XMAb3AgPlwYrrkS18JAl
+	 q6xG6xfbi/m64yW9FtiqrB5XM7nBCOVPCq5YmTi7w9XPiRAPuKdKG4R3wZJlg6kRSwYaN
+	 kQA4NVy80pzxwu4D75i172bJv6gFxDU6us06DxIhfoIrrKHKY4uSv8kaAq1hCDpg5hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100943;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=TEWBLNcda2ayhDx9vRg7cYwkBzpabkVYGurnYgxVhKg=;
-	b=sOh5rBlncCC8mkpWRlb3EODfclsjd+XID26k2uhKbb8Wh6wLQkPN/Ia4ix3xmBhq4P6L
-	 4umZfaHS1nLkYqWusEyeZT2bFb5w84CP8HALBUwsTB8wKY8jJesh1sVlZOsgt6Pv5PMNF
-	 r6Tgjbf0GyWTm4lYs4PoR+LL9R7twoqwdf4NqAdA4T+1kxSp/c/SEdTkZ6ACk/1Cnp2pq
-	 KAlZfhOTmODGfLXTO6+N7lYREYzTPGjCgGzXmiRSaqR5G7lD+PpX93QW69mm4b9e/OKrr
-	 bwKwhSGvx68cBIDiAK257FzYaY+6qMXNNP79KGcGFjMEVjDbLU8Al7rsSEoNunEmhyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796101012;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=FGKT9ChZb7WhrEMVqsSmd5I4ABpOcbDEQWGXPM/PImc=;
+	b=faYMPNkNC7qVUDomVfdqjsA4AxlZ0sOMrbu9wbMOESNgpWvPvWC6QR0Q3pg+QuF7YjSs
+	 p7COpW2XmzUC6XVcd0HwpNq6myFZI3ZaH+bdWCqriW3Dq5mKdXKMsifO3+k8wddijDg4P
+	 OfGuP7pj9sjPIIDq2RXtKDAomRls/mj+LVbMdkXIiHhfu42ku6JkEzQZufWG9a/xD4oHv
+	 QIcoxIc1CfF9+hmfLj5SL/rTrdcI3JTvdwSRD+QpPiV9W+A3cCIrISUio/aH+z3CxcU11
+	 Bo5MI1HXSEy2MbOY2+FZ0bfVfpu+/Z6M2LJQHEWsUH91Xhp5h1WmCDIXMiusWD3ossQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1AcdiCg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ZF+M/dy3";
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95954606A31A;
-	Tue,  1 Dec 2026 04:55:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D795606A329
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:56:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D795606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1AcdiCg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D798B1F00893;
-	Tue,  1 Dec 2026 04:55:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796100943;
-	bh=TEWBLNcda2ayhDx9vRg7cYwkBzpabkVYGurnYgxVhKg=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=k1AcdiCgSnUTKA+DzmoygZZFJ3dbGuUyeypmlADD2rKRIdKprIYNtybjRE/iGAjYl
-	 HnnZzCdjZJhnRvpqiahlSX3FIQY3PZNU00UUuD9UIeYwYjAnGchAv/oSS2ZaU2Frlr
-	 zmXzFZLs+FZom+18cGEk2yBktmqrf6JRCX7XKe4Twd93HW/D05bgLGmSWQfsrih9TO
-	 xdso2ma4ecppBMKigGEZd9L0n66VJD/totZ5aQAjytNxB32YdFrHHc/bYnVKww8zcs
-	 j2uTS1gLIF+m29UCtjByCVcJRFR+QFGkNljk4LP8ZulpXmXteeJlCaut2GwDbzx3sK
-	 H0tKeK5fY5eCQ==
-Content-Type: multipart/mixed; boundary="===============8360390418620704777=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZF+M/dy3
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b5c3288e6cso4460568b3a.3
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:56:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796101012; x=1796705812; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FGKT9ChZb7WhrEMVqsSmd5I4ABpOcbDEQWGXPM/PImc=;
+        b=ZF+M/dy3tQiw2azZ2HSWNEHhs/bWiWjH7h9l1DK16FndfOJeITq91p8TDNxZCYe1dH
+         Vb60s1S2aq0hXwZtxifJMwOB9C4mnftu6JKtvvDHRLo3Wy3BxsrgYbe9goXqFFPUO/GN
+         0jVMDiqK+IESkbrYw3+d9fINQAWdC8OiUF8C3viKIeq9qBFpeuTXfFLGp6HBRA+bFtI3
+         T8iylJx3D/Rh7RuxzP0srrrz4P0N9C85s9U2XIg0WRHjXBO2cUK9rGcz1Depbc8ACoX7
+         rvqHUsqgqlFwRzmYVIz6zff/YphRuaT7eE6N/ZLOp1pDHtQsf9+8ZthrFp9qH1wkk/bQ
+         7/lQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796101012; x=1796705812;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FGKT9ChZb7WhrEMVqsSmd5I4ABpOcbDEQWGXPM/PImc=;
+        b=r/d/clGOFuEWmEZPhFFYlJFsbCmRuiudi+AVtKEKyt6kXiqtZYQn8XuI5ThJbuSUfM
+         5pCIpp3lDBdzaSFQQ/ZbPtu9H40rpSgFg5zgzBUOUvMwtdQyeA9rBH0qEUMdIfTII5RD
+         62xEovkR9Z1x4piCVM/5BmtifudvRXEJtSHySryPDjrRZuNeFhxz0dy8EPrX4gEMvdTF
+         VuH1A50N3lklLKZIFNZj03JGu6mzb/ogd3QysbBcfvzhQvqDhX27yspcBTNqCsQNCZVT
+         dmJZpaXUtKcFZiU0oABZxlc98BnJaALoI8YxQhFx0l0zbBiiJuCu9IZqzRfCmjuowVJE
+         UjBw==
+X-Forwarded-Encrypted: i=1; AL+hErGHY3EPF/a0IEbD7iA5dmgyZ+XMTgjO5KtVd7+xRwXjA8CISIv4h0t2ztgujbtTZWN0t8E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9lw+uCFeDwsbIl3Pz7rBRH8v7YbIEvCWGvnig9nZMRHmQgb5z0
+	VTgmEEf3Ut/fvEaC9uj34yGyHwmIAhkVzR4PCDxWx4CjwIOY36/dcGKe
+X-Gm-Gg: AZFdTZc05+zCczGjkJcvROox8jwwXJhyCe6cAZZwPk0p9SuOBMmrqH2z/rQk3aSzxNv
+	aLEBtSoKw1Bt6jnuGgnHTgJeXSjhBWwzFN3GwRS5F/86Y0gPSVo1WCic5F+jQQ+A3UE/wB28xQS
+	bmQvTOvOoyVqGOb804dU9AEd/vVZIV4ldCxgvyDNrfaPfTM0Si+6USijD1lCz+wfTKs1ZIC80M3
+	a9sdSAxEHvGdIbGh4EoVn2EEi2lL0IYK0jnQI825hLL2LXg1H/L4Oew9DA3MftdfGyuR2s1JeYF
+	zyklttNVdZsXld+5zItsJ/fWSIqI3g/BEwSFlsyChlzdOAO3eErJz+6BgZjYsCr/ppGfQ0T81+E
+	ec8C+A4xjR/ChUnOnV1ULTu0PiDleGcZJsoHWeA5GDpu35+EBDiIIkUSjLt0DF4WvB/AU6ixJUI
+	LOdk+F0LbY21dOlLBdW165bTWtS2MQNgxiIgUn11Z5BXfw8yZRhWaZc0rvwS46YTJIqMTKO3iJZ
+	Up+bkVRVhiqthyw7cAPsP9PuH2S0595xI6TIAHzK+Cz1rL0T4M1KfiPwIbd9tugygdGtL60GpLf
+	hL0lSeNxzHKbZS1js2QB3BPSc4xLyNVhn61Du97/g9YSCZb0zUR0MybsnmwX8DidIdKspjaTWUY
+	/HjlW14/cm5/KPYcR7oIp993Ho4jEOjJ6Yzc=
+X-Received: by 2002:a05:6a00:2e12:b0:886:d769:615 with SMTP id d2e1a72fcca58-8c8794b8e3emr32168247b3a.1.1796101011365;
+        Mon, 30 Nov 2026 20:56:51 -0800 (PST)
+Received: from localhost ([153.61.198.244])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87353b333sm18822170b3a.40.2026.11.30.20.56.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 20:56:50 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 04:56:50 +0000
+Message-Id: <DN94O5A0VHG4.20DQ0YGD1VAAA@gmail.com>
+Cc: <djwong@kernel.org>, <dgc@kernel.org>, <jack@suse.cz>,
+ <linux-xfs@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <dlemoal@kernel.org>, "Hans Holmberg" <hans.holmberg@wdc.com>, "Anuj Gupta"
+ <anuj20.g@samsung.com>, "Kanchan Joshi" <joshi.k@samsung.com>
+Subject: Re: [PATCH 0/6] xfs: BPF data placement policy for zoned file
+ systems
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Naohiro Aota" <naohiro.aota@wdc.com>, <viro@zeniv.linux.org.uk>,
+ <brauner@kernel.org>, <cem@kernel.org>, <hch@lst.de>
+In-Reply-To: <20261201043452.3866039-1-naohiro.aota@wdc.com>
+References: <20261201043452.3866039-1-naohiro.aota@wdc.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,74 +105,98 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <e329490ffb6be11c7bb9714de7b478abb0671b1d368e921644e2ab2133f9b76d@mail.kernel.org>
-In-Reply-To: <20261201042201.3199928-4-song@kernel.org>
-References: <20261201042201.3199928-4-song@kernel.org>
-Subject: Re: [PATCH v3 03/22] bpf: Mark bpf_spin_lock helpers notrace
-From: bot+bpf-ci@kernel.org
-To: song@kernel.org,linux-kernel@vger.kernel.org,linux-trace-kernel@vger.kernel.org,live-patching@vger.kernel.org,linux-arch@vger.kernel.org,linux-arm-kernel@lists.infradead.org,linuxppc-dev@lists.ozlabs.org,linux-riscv@lists.infradead.org,bpf@vger.kernel.org
-Cc: rostedt@goodmis.org,mhiramat@kernel.org,mark.rutland@arm.com,peterz@infradead.org,tglx@kernel.org,frederic@kernel.org,paulmck@kernel.org,catalin.marinas@arm.com,will@kernel.org,maddy@linux.ibm.com,mpe@ellerman.id.au,npiggin@gmail.com,chleroy@kernel.org,pjw@kernel.org,palmer@dabbelt.com,aou@eecs.berkeley.edu,alex@ghiti.fr,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,ojeda@kernel.org,kernel-team@meta.com,song@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  1 Dec 2026 04:55:39 +0000 (UTC)
 
---===============8360390418620704777==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-> bpf: Mark bpf_spin_lock helpers notrace
-
-TL;DR: Commit message only: the claim that nothing called by
-bpf_spin_lock()/unlock() is traceable looks inaccurate, since out-of-line
-callees like queued_spin_release_traced() and the qspinlock slowpath remain
-traceable; narrow it or cover them.
-
->     bpf: Mark bpf_spin_lock helpers notrace
+On Mon, Nov 30, 2026 at 08:34 PM Naohiro Aota <naohiro.aota@wdc.com> wrote:
+> We can help GC by setting the file's lifetime hint, as zoned XFS
+> separates file data into zones by the hint. But most applications do
+> not set the hint, and changing the application code itself is often not
+> realistic.
 >
->     [ ... ]
->     __bpf_spin_unlock_irqrestore(), __bpf_spin_unlock()
->     and queued_spin_unlock() run with the lock held, so an fentry program
->     attached to an out-of-line copy of one of them can hit the same
->     deadlock. These copies are untraced today only because inline implies
->     notrace.
->     Mark all of these helpers notrace explicitly, so that nothing called by
->     bpf_spin_lock() and bpf_spin_unlock() is traceable. No functional
->     change.
->     [ ... ]
->     Signed-off-by: Song Liu <song@kernel.org>
+> This series adds a struct_ops, fs_dp_ops, whose file_open callback picks
+> the hint when a file is opened, e.g. based on its name, path, or project
+> ID.
 
-Is the claim that "nothing called by bpf_spin_lock() and bpf_spin_unlock()
-is traceable" accurate?
+You waited since ALPSS to send this?
+Sorry, but the whole thing is an overkill if 'hint' is the only goal. 
+Here is a much simpler alternative:
 
-The patch only covers the inline helpers, and btf_id_deny in
-kernel/bpf/verifier.c has no lock entries.  Some out-of-line callees
-remain traceable.
+  struct key {
+          u64 dev;
+          u64 dir;
+  };
 
-With CONFIG_QUEUED_SPINLOCKS_TRACE_CONTENDED_RELEASE and no x86
-PARAVIRT_SPINLOCKS, the generic queued_spin_unlock() calls the extern
-queued_spin_release_traced():
+  struct {
+          __uint(type, BPF_MAP_TYPE_HASH);
+          __uint(max_entries, 1024);
+          __type(key, struct key);
+          __type(value, u64);
+  } hints SEC(".maps");
 
-  kernel/locking/qspinlock.c:queued_spin_release_traced()
+  SEC("lsm/file_open")
+  int BPF_PROG(set_hint, struct file *file)
+  {
+          struct dentry *dentry = file->f_path.dentry;
+          struct key key = {
+                  .dev = dentry->d_sb->s_dev,
+                  .dir = dentry->d_parent->d_inode->i_ino,
+          };
+          u64 *hint;
 
-It runs with the lock still held, which is the same deadlock the message
-describes, and it is not marked notrace (qspinlock.o is not built without
--pg).
-
-queued_spin_lock_slowpath() / native_queued_spin_lock_slowpath() in
-qspinlock.c is also a traceable out-of-line function called from the
-bpf_spin_lock() path.
-
-The x86 "static inline queued_spin_lock_slowpath" wrapper and
-native_queued_spin_unlock() in paravirt-spinlock.h are plain inline and
-are not marked.  The end of this series (a833438864c3) removes notrace from
-inline, so an out-of-line copy of that wrapper in helpers.c would then
-become traceable.
-
-Could the sentence be narrowed, or should these callees be covered as well?
+          if (!(file->f_mode & FMODE_WRITE))
+                  return 0;
+          hint = bpf_map_lookup_elem(&hints, &key);
+          if (hint)
+                  bpf_file_set_write_hint(file, *hint);
+          return 0;
+  }
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+and the kernel bit:
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46577721107
---===============8360390418620704777==--
+diff --git a/fs/bpf_fs_kfuncs.c b/fs/bpf_fs_kfuncs.c
+index 35ccd98..937c278 100644
+--- a/fs/bpf_fs_kfuncs.c
++++ b/fs/bpf_fs_kfuncs.c
+@@ -498,6 +498,24 @@ __bpf_kfunc struct inode *bpf_real_data_inode(struct file *file)
+ 	return d_real_inode(file_dentry(file));
+ }
+
++/**
++ * bpf_file_set_write_hint - set the write lifetime hint of a file's inode
++ * @file: file to set the hint on
++ * @hint: one of RWH_WRITE_LIFE_*
++ *
++ * The in-kernel equivalent of fcntl(F_SET_RW_HINT).
++ *
++ * Return: 0 on success, -EINVAL if @hint is not a valid hint.
++ */
++__bpf_kfunc int bpf_file_set_write_hint(struct file *file, u64 hint)
++{
++	if (hint >= WRITE_LIFE_HINT_NR)
++		return -EINVAL;
++
++	WRITE_ONCE(file_inode(file)->i_write_hint, hint);
++	return 0;
++}
++
+ __bpf_kfunc_end_defs();
+
+ BTF_KFUNCS_START(bpf_fs_kfunc_set_ids)
+@@ -509,6 +527,7 @@ BTF_ID_FLAGS(func, bpf_get_file_xattr, KF_SLEEPABLE)
+ BTF_ID_FLAGS(func, bpf_set_dentry_xattr, KF_SLEEPABLE)
+ BTF_ID_FLAGS(func, bpf_remove_dentry_xattr, KF_SLEEPABLE)
+ BTF_ID_FLAGS(func, bpf_real_data_inode, KF_SLEEPABLE | KF_RET_NULL)
++BTF_ID_FLAGS(func, bpf_file_set_write_hint)
+ BTF_ID_FLAGS(func, bpf_inode_init_xattr)
+ #ifdef CONFIG_NET
+ BTF_ID_FLAGS(func, bpf_sock_read_xattr, KF_RCU)
+@@ -519,6 +538,7 @@ BTF_KFUNCS_END(bpf_fs_kfunc_set_ids)
+ BTF_SET_START(bpf_fs_kfunc_lsm_only_ids)
+ BTF_ID(func, bpf_set_dentry_xattr)
+ BTF_ID(func, bpf_remove_dentry_xattr)
++BTF_ID(func, bpf_file_set_write_hint)
+ BTF_SET_END(bpf_fs_kfunc_lsm_only_ids)
+
+ BTF_ID_LIST_SINGLE(bpf_inode_init_xattr_ids, func, bpf_inode_init_xattr)
+
+pw-bot: cr
