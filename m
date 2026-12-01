@@ -1,86 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796112887;
-	b=WEIn0MRdut7MeytD6IM4Y1u46wuHBlJIwqi8+95F3UmNgLE6SxVGV/8fMi4+j5E4AoZG
-	 C53I4RZq+hbE6Lj2o75J90bRP+xXir0Db17grMuh7QAWcrIxAIVrciuzrqijWLuQ1Aqdy
-	 o6KE26Ey8LaiDr4y3+g2Feo4SWoKeIMqSW5Vxd0DHJlPHHvk3bNM+tXUHrOZEINH/Hf7c
-	 SMtmaDNZaZXK9XjNDw3Th29Ti32b5Pt7iYTEBaWMu9nX1c9EXI28KhOAK342L/428h3fc
-	 zlnQ2mh+47v+MuCTu7GB+zoEgGL7SXKsYdHa1moTSfDgvzGF78j5S5dmPvT8p1/F0Ag==
+	t=1796113262;
+	b=Q+40xjViqto7fbUEweJIKXZpvVMLHzBzrwe1FAQpnQT4TcgSNsmGsKxlQ4FJu2YI2opS
+	 WjCOtZCOpfPaIJeOc/444Myn4aj9r2rd7nSU92gK/nSm4ZnWIwL5nHy73meSMyEEtP7pq
+	 Vcv7zL5UB+iE8pyPzeeFza+BgEMtXjNeZkxiYHB8r8UB6q/5hPCE3By6+LyKJ+HPn1RXe
+	 mjJGfas7+oOTEt4GQwvB/szAu+jND6SVeaQSJupSESLavQEy7FnnDRHflgXcIaIwsX9dH
+	 wFFDdROO2c5zD1jvw80UwkE0nWHC8i0AZdjM8HzTr9sKufSWQyTVDGWG4ldgpzlTI0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112887;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=h8+LYBqP4CtMDaBHHfzYu0Pw5EB3HGOwqR/dq43ZFTc=;
-	b=i7SINX9GrjT6sV1r4t+XZZda7TFuZC5i9erTWUCfWrl8vCrGiSaRhpJMvbB1UcUYcFmN
-	 LjmZLKFyvB808Hi4DMcWSQchMuOhUUz7HfP7BSosSVU4ZkW72LLv4mPp+lkjWo/pQCDU0
-	 a6xAWRCzq4ZvXDDbh1PH3UmothQTnCCBJnIkiYayPPRMArOBnOtcGwi8oS3edBlWGiV8Q
-	 bc7gTr5rVcJRqSoYE7IYMgUO4ESUDAIoV7B8kn7ydmrQU1CgPw1p3dx3T1TPcg98Pkk+D
-	 rgLwKD95TPQ/koYTbwqIFa+CFzfWt9lrgU8fIgWWr2buNX6//2dI/gu9dVy8sHeH05A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113262;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TzTfyHEz9/iTjeRgLAucXfVlJVrIETef6MQshJoqwtc=;
+	b=viQSoouopxNFPMRg+9WwIxk8KWMHuiW2Bhqt72rViT/wUI0uzT2FrKNTusyLSHYK92l5
+	 JiqOCwc5xRcSdiL7yEP9NUfJox+ghVKtp9JpID32ks8/0eMzC0dHKxmUPpIisRly7lwUS
+	 99WgrKUK9Ry5x8nnKbrJJwtD79kxdMY5/egaEpqVEm/Bsk2NkseI9RQXtzm0OuSeTdTgJ
+	 uDT1bGX8gKnMKRtqm+8cXZvmUi3FaKN48vLs/ehIidOJEEyxQ5syQPhjLJlXnLbzwnvNj
+	 lrB2LB38UcbrcBrw4HsgXYCtDGyx5zyXqq6jJ0zCiLbOOaq5bmXWU8+WFSpoTV0jnoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Z4e6RGxF;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=clAwGzMn;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 900E0606A31A;
-	Tue,  1 Dec 2026 08:14:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 900E0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5691606A320
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 08:21:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5691606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Z4e6RGxF
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=h8+LYBqP4CtMDaBHHfzYu0Pw5EB3HGOwqR/dq43ZFTc=; b=Z4e6RGxF5m6aZf6S/hCnzTNMF8
-	0l6vCbpDBklI3GHhOrsPNB5nub32awCHP/Ur7LLOwThehc134H2PkWcQyY+m5iRadW5tkE7VdHoPq
-	T3m7ioQKWXNM5cMhRFNDybFZr0C7SFZRx5A968vBDtlSFU8ndEOiSMZEtDBC3oiNn+c5l5UyjIPnz
-	xNxVIxTH4/DzYPLlY4iJK/FjcoUfysEvxZR7sK5zZcXAv6eSGC3PTSS/oP11MXIHgYhzJmBgBCpJO
-	h6a0ikxlE92o5iyuHhE3IP/LtaGshqCvHUYAuYNnrfhuplTCZHGMBrsVgCgeJgJ9uTfqaOuTXlzJx
-	WOOkJeFw==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJ0X-0000000AmIe-1NX9;
-	Tue, 01 Dec 2026 08:14:37 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id E2E42300673; Tue, 01 Dec 2026 09:14:35 +0100 (CET)
-Date: Tue, 1 Dec 2026 09:14:35 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Namhyung Kim <namhyung@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Athira Rajeev <atrajeev@linux.ibm.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Leo Yan <leo.yan@linux.dev>, Dmitry Vyukov <dvyukov@google.com>,
-	"Steinar H . Gunderson" <sesse@google.com>,
-	Stephen Brennan <stephen.s.brennan@oracle.com>,
-	Thomas Falcon <thomas.falcon@intel.com>,
-	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 03/19] perf/uapi: Add BUILD_ID_OFFSET sample types to
- UAPI
-Message-ID: <20261201081435.GD2883950@noisy.programming.kicks-ass.net>
-References: <20261125005108.1020003-1-irogers@google.com>
- <20261125005108.1020003-4-irogers@google.com>
- <20261125132512.GB2668804@noisy.programming.kicks-ass.net>
- <awdW_Al_OhIVCimV@google.com>
- <20261130193846.3582553-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=clAwGzMn
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so120271885e9.0
+        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 00:21:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blackwall.org; s=google; t=1796113259; x=1796718059; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TzTfyHEz9/iTjeRgLAucXfVlJVrIETef6MQshJoqwtc=;
+        b=clAwGzMnqPn9y+wdjQqn+PS/uPkjJRDDaAPIcmc3fUkaB0anFMOi/Pd9LmGRo/6PMM
+         +dVYhE88gP98Lb6J7rPYkH5W4Ch8uHcnDQCGelnN2I9P+ih4SUCqR06VUpBbVkvy2gzI
+         p7TuQhSgUqBK+VXhEt5LuqGLEFFBQdCdf3/43XIl8Vq7rXYg5gSHAqlrNcYElHbT6Br2
+         yAWti9VM//Y/HBX9Ju1FoTmN1nomOqZnWgLi4eD+PTaScnCt6FV6WP8FOOA+2Vnvpg2d
+         067QE/9wYKaFSgkWdOzmmhrFfHcRAgAz+JA8JycIGZAArSJM/LOwFdyhpbQOFqHIM7Ck
+         3ajQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796113259; x=1796718059;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TzTfyHEz9/iTjeRgLAucXfVlJVrIETef6MQshJoqwtc=;
+        b=VlwZqMKT6FpgKIh3ITPBu/rxqRyPEVY612WGJQIY59eOY9p3w3VLl4jSNIPwfFXacd
+         7N17wMMHqRAvCrO0CAI9KEzlrTjT7Jdol6YVdlk3g0gVsDaKLynXdMPa/psgFwsfHJmK
+         TK8ncAHsYiADEqdh2YauJ1cjL6QeYF9mFWPGiiFTKbsLD5v7ufv9WrGZ8ooHGRGSXTiQ
+         QZbn0YW9dislq3ASuDZn3HlieUpg5Gj/k2Fxsg9+LAjScynsapknr3I2WdwOmn09sAIn
+         FBQzdjF1kqh80GhX7sSwEwvxKzLGqf9BMSafQc24aJpndNSbmoeznyH40m8RJQ208eoN
+         ZuTA==
+X-Forwarded-Encrypted: i=1; AL+hErGr3YXJdQx8A0bii4Lg6nf64tOjESStmdfJxBxYLNZuSqK0QBqEMw0D2aLGE5ldM5pkdIY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pk+ayl7FUCTKwdPhYHZFLwcCwSbNKpXrOAFLK3RTECBkfR5K+
+	/fdbFv203ZXBUkEtPiJvvnbmau60chLcIS5uZM6jcUcpTElwGHVAJGQntaV19xA74nM=
+X-Gm-Gg: AZFdTZdA3sw/MjHCtQaUbzYwQAE3aihhNK0Ow31yXTjmJuIqxYec1FGIR8jyWSim9wx
+	XE3QnTgGKdKXIoErfXfUB/Sr5RmDcFktuPOnHoMFbEFox0awmH2D+X/iUO+CwhDTUogcJZdTwuI
+	qh+lMZnmFcepJSOjBbFRa3jLx267lvmpVuvHG6cd54lgiGhBLCD1K+WaLDWJPs0jO0Tih5w4IC4
+	cMNGy0Js2qjrUY1OvAiP14He33OzAPrCVgTstYopRJlFsXdI3Qy0Ab6XwilJoC4Qd0Xw0Uhrp1I
+	6GRnTjR5PKqEoASwv8yVJlINfcQ75cVgrg88vu58Yanfg39s3KmHoVnGCUFfdCP6/U3dtB9QIHH
+	Mv+lkLsiQzk0GzOnLGrmrO+yV+Nt6PtcfY0zpbzORM3QxVEIUXYtmdclBxvX6QSvik6HmM29CuA
+	6j6sqW5wi7C0g+6XorkXlF4le9pUAXfbWTv8/4FqGJiMpLbL7isMSEi69gxRZjw7G9buFIpTlWW
+	Qk9+/jJVpqz5a4SLM+YbjcxEYPGtONJlyweuuXdFwWKvB4GObYifFe44VfZItlJes8PuKy0o7Nb
+	/LmWZoegE7TlRlb2HSXGf07TkOvpHzXrZunb8rg5MWDjo5TtgT7FQ5lNEXbfPAOfSG164v7F4cU
+	ld00=
+X-Received: by 2002:a05:600d:18:b0:4bb:be79:2d with SMTP id 5b1f17b1804b1-4bbbe79011fmr156511685e9.12.1796113258749;
+        Tue, 01 Dec 2026 00:20:58 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906640a2sm606143455e9.0.2026.12.01.00.20.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 00:20:58 -0800 (PST)
+Message-ID: <37e53378-23ea-4366-99dc-bf1cdd79bcda@blackwall.org>
+Date: Tue, 1 Dec 2026 10:20:57 +0200
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -90,59 +92,60 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130193846.3582553-1-irogers@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf] bpf: orphan unsafe prefetched sockets in
+ skb_do_redirect
+Content-Language: en-US, bg
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Martin KaFai Lau <kafai@fb.com>, Daniel Borkmann <daniel@iogearbox.net>,
+ Joe Stringer <joe@wand.net.nz>, Kuniyuki Iwashima <kuniyu@google.com>,
+ netdev@vger.kernel.org
+References: <20261130182424.2879469-1-razor@blackwall.org>
+ <DN92I9DOA37V.E50EY1A57O2O@gmail.com>
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <DN92I9DOA37V.E50EY1A57O2O@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 11:38:46AM -0800, Ian Rogers wrote:
-> On Wed, Nov 25, 2026 at 01:45:32PM -0800, Namhyung Kim wrote:
-> > On Wed, Nov 25, 2026 at 02:25:12PM +0100, Peter Zijlstra wrote:
-> > > > 64-bit offsets whose top 8 bits encode the 1-based build ID index (or
-> > > > 0x00 for unresolved user addresses and 0xff for kernel/context entries).
-> > > > In common cases where multiple callchain frames belong to the same
-> > > > binary, each unique build ID is encoded only once.
-> > > 
-> > > Why ?!? This is insane
-> > 
-> > This is basically to save space for callchains.  When multiple entries
-> > fall into the same binary, it can have a table of binaries/build-ids
-> > and use indices instead of repeating full build-id for each entry.
-> > 
-> > It'd be great if it could have a global (or per-session) table.  This is
-> > a per-sample table.  Please let us know if you have a better idea.
+On 01/12/2026 05:15, Alexei Starovoitov wrote:
+> On Mon, Nov 30, 2026 at 10:24 AM Nikolay Aleksandrov <razor@blackwall.org> wrote:
+>> +	sk = skb->sk;
+>> +	if (!skb_at_tc_ingress(skb) || flags != BPF_F_INGRESS ||
+>> +	    !net_eq(sock_net(sk), dev_net(dev)) || !sk_fullsock(sk) ||
+>> +	    !sk_is_refcounted(sk))
+>> +		skb_orphan(skb);
 > 
-> For context on how we arrived here: in v1/v2 each callchain frame was
-> simply a fixed 32-byte { struct perf_build_id bid; u64 offset; } entry
-> (4x larger than raw u64 IPs, ~4 KiB for a 127-frame stack). The
-> per-sample table + 8-bit index in v3/v4 was an attempt to cut that size
-> overhead while keeping each sample self-contained.
+> Can we orphan every prefetched socket instead?
+> tcf_bpf_act() does that for every verdict but TC_ACT_OK.
 > 
-> Fair enough if the bit-packing / per-sample table complexity is too
-> ugly for UAPI. Before spinning v5, what direction would you prefer?
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index ea20fd2..1f4641e 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+> @@ -2565,6 +2565,9 @@ int skb_do_redirect(struct sk_buff *skb)
+>   	ri->flags = 0;
+>   	if (unlikely(!dev))
+>   		goto out_drop;
+> +	/* sk_assign is for local delivery, same as in tcf_bpf_act() */
+> +	if (skb_sk_is_prefetched(skb))
+> +		skb_orphan(skb);
 
-Personally, I would much prefer buildid to cease existing ;-) It is an
-abomination.
+This is exactly what Daniel had initially, I will just send his patch instead.
 
-> Some alternatives:
+>   	if (flags & BPF_F_PEER) {
+>   		dev = skb_get_peer_dev(dev);
+>   		if (unlikely(!dev ||
 > 
-> 1. Simple fixed-size entries per frame (no table, no bit-packing):
->    back to { struct perf_build_id bid; u64 offset; } per entry, trading
->    extra ring-buffer bytes for a trivial UAPI and kernel path.
+> Also imo bpf-next is fine for this bug.
 > 
-> 2. Per-sample table without bit-packing into offsets: e.g. fixed
->    struct perf_build_id build_ids[nr_build_ids] plus explicit
->    { u64 offset; u32 bid_idx; u32 reserved; } (or separate u8/u16
->    index array) so 64-bit offsets/addresses stay untouched.
-> 
-> 3. A session/ring-buffer sideband record (e.g. assigning a monotonic
->    ID per build ID when first encountered, or emitting a build-ID table
->    record) so samples only carry { id, offset } instead of repeating
->    20-byte build IDs across samples.
-> 
-> Which aspect is the main objection here -- the 8-bit/56-bit packing,
-> the per-sample deduplication in the kernel, or repeating build IDs per
-> sample instead of a sideband mapping?
 
-Like I just replied; I don't see why we need it at all; we already have
-buildid in the mmap sideband data. That is sufficient to reconstruct at
-post processing.
+Fair enough, I'll send it for next.
+
+> pw-bot: cr
+
+Thanks,
+  Nik
+
