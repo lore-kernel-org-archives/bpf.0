@@ -1,90 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.88
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127942;
-	b=2UL5D+WFaMs+6tm95dUU6Jgc/um+3/gDd8ZzmvUULsBCyHBtYXXBUbiSG2HjLoTpmtup
-	 3mR2fw92JmPayLvzCo/QKfeL/twwT6z3SrwZTHkk61oOIpgpz/ZNGcLwn4sd7B6/VwUEr
-	 5QiMBzvHFcKSFFvPr9maqDWerHUJc7ckwxxmA0e2R1BJCBeN0huzpJwCiP3vP/Eqa04n6
-	 cqczjWzO0VMzpg61pnV/BHMUwZZxxjx3kepVL+WzHUxfBt2ajJGF1j2SLu2qZ68+kHr7y
-	 W2FtSDbBKZU3eotZrNvxcnv/FgO0RGcnSsD65ZCfhOttzOLvkmuS+Ildsr2rJuoP+WA==
+	t=1796128756;
+	b=nnqaIptSnaolQ2eLZ2cRgh1E4KdZelZoXS60bTYsfzuPbxiDhhcKxauKDc2j3Wxbigdv
+	 HyqY+5cxemZWvlDUtiaYxYd7VLqpirlj9BLI/svfzxNuP5fg50pQibOGNgS/cgJAFoQUY
+	 ZqA+Jnjv2smuHCGaAClvMe0bsfD3fhJaVuOZHA9fBCMgZQOybl8p3E5xDXygMOACQeAnX
+	 OrcVkRxZW/E0X6TaE/pdTH5jixuWShcsl2T2mWHIYz2yxfzBw6SH3tujkReF4cvqbjQch
+	 B4oTPkINEcOmJKSwaHYLRmDIPK0+dCyUIYbo4IGrVXYP1D5mCC1NwyzceisFdaKlasQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127942;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vzL7OZ78FCJCA7+dBpZt/8Px2Lw+1L+aRqKuEWDIegk=;
-	b=siA17sR81DhZOy3P6fHQhpo5dPVMI8+ycLjP2MXx5N9kLLUjUbDkg0xazGN/kIi2vnpf
-	 HubR94cbwVf7VN5goqdgChqptceCvWSo/sph4BNbWeFjCv0uYi3EYxtPIspl/v3NvbYOH
-	 rnJvFZdec8WCk1i26rnw6w9T07X8fTG7cDC5aO3Sxa6OMbsQZXyK2zsla1U+Z7uFOAqIj
-	 TiAVlpKjmee6mG6GUlS6paUQawkwL735z2+/w9XV1VcW3O4hiv4u1/xF266rcNH10wf78
-	 8dhAYVv4TGuK22x2+JLhIuF2BxPdNJWBWZ4na9qqTLcyEwxXvDaQwMjgfJwC/MQ+/tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128756;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=K6zl8YKeskOlOtznJtW97ZpUSZeVZqxKltRE18zDrXc=;
+	b=LHhu9fHiHh84jaP9eJoH9Y4K5VfIQQY1Sn6o1VDNDa0TqMm4FPKgg9F48AO8mTyidmJm
+	 qJq42UOQfnFLY9wnUQXi2CaNk2k+44zd7PVfHH/Fj0bVw/Ua3IgGbnhOxeEWulswC5RlZ
+	 +/ZLoz4YhtGwkLzez4XYuzEQVcMggVonG+43r5M2w7rRXjqO4Erp3IjJWCwODC3K3s1v1
+	 wKM+DKcWRgkd5YFJA5PxBtYMqfvvMSOfdFF+I5PBh9AX1HsdetaubHuS/V/itaHWJKNm6
+	 5kOrcmaIIDA/ERo9KchO3yoYAvaXO5XGSOC+rtqTyAUE+3EN+NX6QBJNRCaENZ5R/xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JKSbGToQ;
-	arc=none smtp.remote-ip=95.215.58.88
-Received: from mta1.migadu.com (out-88.mta1.migadu.com [95.215.58.88])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhJim6GY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A6F2606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 12:25:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A6F2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92FF2606A31A;
+	Tue,  1 Dec 2026 12:39:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JKSbGToQ
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=w0drH2z2Hn/mfe5505Dfkw+sLs+x0GacfO7VVM4vud4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796127940; v=1; x=1796732740;
- b=JKSbGToQ2SP45PE9KUWwubR2XYR4wnrd0Qyr+kEqIYV0U+j5xuYde5+MdptA/tlvXIg+I8FM
- Xdnu/zZ/4Yn3mdXilcx9jLpmuFNQD46MP95Q5V3fZj47xy78hHYMjXYWIWf8L+S+RnfYERdz/Gw
- LW2srdeB0L1ynHwJSxMcA7qU=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 512eab753d8e8ba3;
-	Tue, 01 Dec 2026 12:25:34 +0000
-X-Mizu-Trace-ID: 512eab753d8e8ba3
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Jakub Sitnicki <jakub@cloudflare.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Neal Cardwell <ncardwell@google.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Sechang Lim <rhkrqnwk98@gmail.com>,
-	Mattia Meleleo <mattia.meleleo@coralogix.com>,
-	Michal Luczaj <mhal@rbox.co>,
-	Zijian Zhang <zijianzhang@bytedance.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf v2 10/10] selftests/bpf: Add test for apply_bytes when a redirect sends a part
-Date: Tue,  1 Dec 2026 20:18:58 +0800
-Message-ID: <20261201122055.269577-11-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201122055.269577-1-jiayuan.chen@linux.dev>
-References: <20261201122055.269577-1-jiayuan.chen@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhJim6GY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AA0C1F0089B;
+	Tue,  1 Dec 2026 12:39:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796128755;
+	bh=K6zl8YKeskOlOtznJtW97ZpUSZeVZqxKltRE18zDrXc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=XhJim6GYWCzByF3IsupA0ZfQZ8HJXrQSgxWVfYYELi5mCA+J5BXsQAm/Uu5lzR4GL
+	 91OEbwdIPWnRkOX2wIhPWwXohGsBe+qIIxuggJsrB5rasCDgr3pKJ83CN5im3MsSfk
+	 D3il7lT28+qBAxqmS972drJjmKLRgqX2C+Om6F0d4IZvw6uzh4bEelfbggef2J1R/h
+	 duvqM4kOJJJpOVCsh+l72D7U9fJ2I883syYnlcI3saFduujNnICjgFuXgvVWAcRLIx
+	 M1jR1a3rYhKfPoHpQJSZEXPM9uzysgg7V9qqrqTZuV5e7JuSZOi02klKc9YdjyVUt5
+	 8DAVBLpMV07hg==
+Subject:
+ Re: [PATCH net v2 1/4] libeth: xsk: Count each XDP_TX buffer on its own
+From: netdev-bot+sashiko@kernel.org
+To: bjorn@kernel.org
+Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
+ aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, horms@kernel.org,
+ sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, intel-wired-lan@lists.osuosl.org,
+ clecigne@google.com
+Date: Tue, 01 Dec 2026 12:39:13 +0000
+Message-ID: <179612875384.3146.6108168327530476978@kernel.org>
+In-Reply-To: <20261130123737.125432-2-bjorn@kernel.org>
+References: <20261130123737.125432-2-bjorn@kernel.org>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -94,240 +71,125 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-An sk_msg prog parses the header of a message and applies its verdict
-to the whole message with bpf_msg_apply_bytes(), so it runs once per
-message, at the header:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-  +-----+-----------+-----+-------+------
-  | hdr |   body    | hdr | body  | ...
-  +-----+-----------+-----+-------+------
-  ^                 ^
-  prog: apply(len1) prog: apply(len2)
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-The test sends one such message and redirects it to the egress of a
-socket that has the smallest send buffer, whose peer has the smallest
-receive buffer. The redirect sends only a part, so send() returns
-early, and the test sends the rest:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-  +-----+-----------+
-  | hdr |   body    |
-  +-----+-----------+
-  |<-- send -->|
-               |<-->| send again
+- [High] The patch does not repair the idpf in-flight XDP_TX count it
+  says it fixes.
 
-Check that the prog ran once, at the header, and that the peer gets the
-whole message.
+--
 
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
----
- .../selftests/bpf/prog_tests/sockmap_basic.c  | 126 ++++++++++++++++++
- .../bpf/progs/test_sockmap_msg_apply.c        |  46 +++++++
- 2 files changed, 172 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/progs/test_sockmap_msg_apply.c
+libeth: xsk: Count each XDP_TX buffer on its own
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-index 1fef6ec2ba7ae..3979cbab7dc76 100644
---- a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-+++ b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-@@ -14,6 +14,7 @@
- #include "test_sockmap_drop_prog.skel.h"
- #include "test_sockmap_change_tail.skel.h"
- #include "test_sockmap_msg_pop_data.skel.h"
-+#include "test_sockmap_msg_apply.skel.h"
- #include "bpf_iter_sockmap.skel.h"
- 
- #include "sockmap_helpers.h"
-@@ -1362,6 +1363,129 @@ static void test_sockmap_no_verdict_fionread(void)
- 	test_sockmap_pass_prog__destroy(skel);
- }
- 
-+#define APPLY_MSG_MAGIC 0xbeefcafe
-+
-+/*
-+ * One message: a header with its length, then the body. The sk_msg prog
-+ * applies the verdict to the whole message and redirects it to the egress
-+ * of b. b has the smallest send buffer and its peer the smallest receive
-+ * buffer, so the first send() stops in the middle of the message. The rest
-+ * must still go to b without another run of the prog.
-+ */
-+static void test_sockmap_msg_verdict_apply_partial(void)
-+{
-+	int a = -1, a_peer = -1, b = -1, b_peer = -1, s = -1;
-+	struct test_sockmap_msg_apply *skel;
-+	int err, map, one = 1, zero = 0;
-+	struct sockaddr_storage addr;
-+	size_t len, off = 0, got = 0;
-+	char *buf = NULL, *rbuf = NULL;
-+	int sndbuf, rcvbuf;
-+	socklen_t optlen;
-+	struct {
-+		__u32 magic;
-+		__u32 len;
-+	} hdr;
-+	ssize_t n;
-+
-+	skel = test_sockmap_msg_apply__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+	map = bpf_map__fd(skel->maps.sock_map);
-+
-+	err = bpf_prog_attach(bpf_program__fd(skel->progs.prog_msg_apply_redir),
-+			      map, BPF_SK_MSG_VERDICT, 0);
-+	if (!ASSERT_OK(err, "bpf_prog_attach"))
-+		goto out;
-+
-+	err = create_pair(AF_INET, SOCK_STREAM, &a_peer, &a);
-+	if (!ASSERT_OK(err, "create_pair"))
-+		goto out;
-+
-+	/* The peer of b gets its receive buffer before the handshake */
-+	s = socket_loopback(AF_INET, SOCK_STREAM);
-+	if (!ASSERT_GE(s, 0, "socket_loopback"))
-+		goto out_close;
-+	if (xsetsockopt(s, SOL_SOCKET, SO_RCVBUF, &one, sizeof(one)))
-+		goto out_close;
-+	b = xsocket(AF_INET, SOCK_STREAM, 0);
-+	if (b < 0)
-+		goto out_close;
-+	if (xsetsockopt(b, SOL_SOCKET, SO_SNDBUF, &one, sizeof(one)))
-+		goto out_close;
-+	optlen = sizeof(addr);
-+	if (xgetsockname(s, sockaddr(&addr), &optlen))
-+		goto out_close;
-+	if (xconnect(b, sockaddr(&addr), optlen))
-+		goto out_close;
-+	b_peer = xaccept_nonblock(s, NULL, NULL);
-+	if (b_peer < 0)
-+		goto out_close;
-+
-+	optlen = sizeof(sndbuf);
-+	if (xgetsockopt(b, SOL_SOCKET, SO_SNDBUF, &sndbuf, &optlen))
-+		goto out_close;
-+	optlen = sizeof(rcvbuf);
-+	if (xgetsockopt(b_peer, SOL_SOCKET, SO_RCVBUF, &rcvbuf, &optlen))
-+		goto out_close;
-+	/* Larger than what b and its peer can hold */
-+	len = 4 * (sndbuf + rcvbuf);
-+
-+	err = bpf_map_update_elem(map, &zero, &b, BPF_NOEXIST);
-+	if (!ASSERT_OK(err, "bpf_map_update_elem(b)"))
-+		goto out_close;
-+	err = bpf_map_update_elem(map, &one, &a, BPF_NOEXIST);
-+	if (!ASSERT_OK(err, "bpf_map_update_elem(a)"))
-+		goto out_close;
-+
-+	buf = malloc(len);
-+	rbuf = calloc(len, 1);
-+	if (!ASSERT_OK_PTR(buf, "malloc") || !ASSERT_OK_PTR(rbuf, "calloc"))
-+		goto out_close;
-+	memset(buf, 0xaa, len);
-+	hdr.magic = APPLY_MSG_MAGIC;
-+	hdr.len = len;
-+	memcpy(buf, &hdr, sizeof(hdr));
-+
-+	while (got < len) {
-+		if (off < len) {
-+			n = send(a, buf + off, len - off, MSG_DONTWAIT);
-+			if (!ASSERT_TRUE(n >= 0 || errno == EAGAIN, "send"))
-+				break;
-+			if (n > 0) {
-+				if (!off && !ASSERT_LT(n, len, "first send partial"))
-+					break;
-+				off += n;
-+			} else {
-+				usleep(1000);
-+			}
-+		}
-+		while (got < off) {
-+			n = recv_timeout(b_peer, rbuf + got, off - got, 0,
-+					 IO_TIMEOUT_SEC);
-+			if (!ASSERT_GT(n, 0, "recv_timeout"))
-+				goto out_close;
-+			got += n;
-+		}
-+	}
-+
-+	ASSERT_EQ(got, len, "received");
-+	ASSERT_OK(memcmp(buf, rbuf, len), "data");
-+	ASSERT_EQ(skel->bss->good_hdrs, 1, "prog runs on the header");
-+	ASSERT_EQ(skel->bss->bad_hdrs, 0, "prog runs in the body");
-+
-+out_close:
-+	free(buf);
-+	free(rbuf);
-+	close(s);
-+	close(a);
-+	close(a_peer);
-+	close(b);
-+	close(b_peer);
-+out:
-+	test_sockmap_msg_apply__destroy(skel);
-+}
-+
- void test_sockmap_basic(void)
- {
- 	if (test__start_subtest("sockmap create_update_free"))
-@@ -1438,4 +1562,6 @@ void test_sockmap_basic(void)
- 		test_sockmap_multi_channels(SOCK_STREAM);
- 	if (test__start_subtest("sockmap udp multi channels"))
- 		test_sockmap_multi_channels(SOCK_DGRAM);
-+	if (test__start_subtest("sockmap msg_verdict apply_bytes partial redirect"))
-+		test_sockmap_msg_verdict_apply_partial();
- }
-diff --git a/tools/testing/selftests/bpf/progs/test_sockmap_msg_apply.c b/tools/testing/selftests/bpf/progs/test_sockmap_msg_apply.c
-new file mode 100644
-index 0000000000000..6e24117933d03
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_sockmap_msg_apply.c
-@@ -0,0 +1,46 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_SOCKMAP);
-+	__uint(max_entries, 2);
-+	__type(key, int);
-+	__type(value, int);
-+} sock_map SEC(".maps");
-+
-+#define MSG_MAGIC 0xbeefcafe
-+
-+struct msg_hdr {
-+	__u32 magic;
-+	__u32 len;
-+};
-+
-+int good_hdrs;
-+int bad_hdrs;
-+
-+/*
-+ * Each message starts with a header. Apply the verdict to the whole
-+ * message, so the prog runs again at the next header.
-+ */
-+SEC("sk_msg")
-+int prog_msg_apply_redir(struct sk_msg_md *msg)
-+{
-+	struct msg_hdr *hdr;
-+
-+	if (bpf_msg_pull_data(msg, 0, sizeof(*hdr), 0))
-+		goto bad;
-+
-+	hdr = msg->data;
-+	if ((void *)(hdr + 1) > msg->data_end || hdr->magic != MSG_MAGIC)
-+		goto bad;
-+
-+	good_hdrs++;
-+	bpf_msg_apply_bytes(msg, hdr->len);
-+	return bpf_msg_redirect_map(msg, &sock_map, 0, 0);
-+bad:
-+	bad_hdrs++;
-+	return SK_DROP;
-+}
-+
-+char _license[] SEC("license") = "GPL";
+This patch stops libeth from reading the XSk XDP_TX buffer count from
+the frame's shared info at flush time. Each XSk XDP_TX SQE, head or
+fragment, now counts as one completed buffer and carries its own byte
+count. The head SQE also counts the packet.
+
+> diff --git a/include/net/libeth/xdp.h b/include/net/libeth/xdp.h
+> index 898723ab62e81..66a3c4ec9967e 100644
+> --- a/include/net/libeth/xdp.h
+> +++ b/include/net/libeth/xdp.h
+> @@ -1794,12 +1794,19 @@ __libeth_xdp_complete_tx(struct libeth_sqe *sqe, struct libeth_cq_pp *cp,
+>  	switch (type) {
+>  	case LIBETH_SQE_XDP_TX:
+>  	case LIBETH_SQE_XDP_XMIT:
+> -	case LIBETH_SQE_XSK_TX:
+>  		cp->xdp_tx -= sqe->nr_frags;
+>  
+>  		cp->xss->packets++;
+>  		cp->xss->bytes += sqe->bytes;
+>  		break;
+> +	case LIBETH_SQE_XSK_TX:
+> +		cp->xss->packets++;
+> +		fallthrough;
+> +	case LIBETH_SQE_XSK_TX_FRAG:
+> +		/* One buffer per SQE, see libeth_xsk_tx_fill_buf() */
+> +		cp->xdp_tx--;
+
+[Severity: High]
+Does the sign of this decrement match what idpf expects?
+
+The count is now one per SQE. On the send side, though,
+libeth_xdp_tx_xmit_bulk() adds to the same counter:
+
+include/net/libeth/xdp.h:libeth_xdp_tx_xmit_bulk() {
+    ...
+	if (sq.xdp_tx)
+		*sq.xdp_tx += n;
+    ...
+}
+
+For XSk XDP_TX, idpf_xsk_tx_prep() points sq.xdp_tx at
+xdpsq->xdp_tx.
+
+On completion, idpf_xsksq_complete_slow() starts with a zeroed cp. After
+k XSk XDP_TX buffers complete, cp.xdp_tx holds (u32)-k. The driver then
+does this:
+
+drivers/net/ethernet/intel/idpf/xsk.c:idpf_xsksq_complete_slow() {
+    ...
+	xdpsq->next_to_clean = ntc;
+	xdpsq->xdp_tx -= cp.xdp_tx;
+    ...
+}
+
+That adds k to xdpsq->xdp_tx instead of subtracting it. Doesn't the
+in-flight counter then grow on both send and completion?
+
+The kernel-doc for struct libeth_cq_pp describes xdp_tx as "number of
+XDP-not-XSk frames processed", which is a positive count. In idpf/xdp.c,
+idpf_xdpsq_complete() uses the same "xdpsq->xdp_tx -= cp.xdp_tx" pattern
+with the existing "cp->xdp_tx -= sqe->nr_frags" line. The new XSk case
+copies that sign.
+
+idpf_xsksq_complete() uses this counter to choose its fast path:
+
+	if (likely(!xdpsq->xdp_tx)) {
+		tx_ntc += done_frames;
+		...
+		xsk_frames = done_frames;
+
+		goto finalize;
+	}
+
+After the first XSk XDP_TX the counter never goes back to zero, so the
+slow path is always taken. Each XDP_TX buffer adds 2 to the counter. After
+about 2^31 buffers the u32 wraps, and it can read exactly zero while
+XDP_TX SQEs are still on the ring.
+
+In that case, would the fast path pass those XDP_TX buffers to
+xsk_tx_completed() as xmit completions and never call xsk_buff_free() on
+them? Userspace would then see completion ring entries that were never
+reserved for xmit, and those UMEM buffers would leak from the pool. That
+looks like the same outcome the commit message describes: "idpf may then
+complete XDP_TX buffers as XSk xmit frames".
+
+The later patch in this series, "xsk: Keep the shared info of zero-copy
+buffers in kernel memory", leaves both cp->xdp_tx-- and
+xdpsq->xdp_tx -= cp.xdp_tx unchanged. The mismatch is still present at
+the end of the series.
+
+Would it work to have libeth return a positive count (cp->xdp_tx++ and
+cp->xdp_tx += sqe->nr_frags)? Changing the idpf consumers to += would
+also work.
+
+> +		cp->xss->bytes += sqe->bytes;
+> +		break;
+>  	default:
+>  		break;
+>  	}
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130123737.125432-1-bjorn%40kernel.org
