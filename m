@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796140735;
-	b=CBz9+DdsbFQSKFyti2LH1s3OlR0/8dHlPTu1VwoWkXMt9+jNK0kx73jIYKKMIAhV9B/G
-	 +LwZqDjLVOjy08EleOo25CSZWRzit0++xe4jnNn0XX0tem5T3hJsfS4DZ97y2GJcnmILm
-	 jR/E7yF59rFWi48RlZN65m1rpNXk+rMCNhiJofrgTKwaWHZGuZsCChidpNeVzrOFIt6zj
-	 Tw9Txt0Dpc2TSKe4b6Cw2CFL1qtvN4kEgBDQLx36GM4q9x8fyKermlkc/y/j6j8rwLGTk
-	 ysQYlJaWqiiJHiiq0xdhqAV1rcxWWT+cR8JVcbza9mrSjPs0UOMXD402NBSb8S9izFw==
+	t=1796140871;
+	b=E7/cZzjVFmzcxIEDZrEq+dGSod79K26OtBIrmhC0wat4s18INMM15UWgmPBioXHnEDkV
+	 mcbGcKFlTinQa5uw8/QG71B8ZzQywTANhdhAKW7MmLQmZ+lfL/qTyk0tF6/yol4aCRKMa
+	 qv//U/P0T79cdLsgoxB3XTOkE0X3vm62w+8Aik3BlOkjADCvQYr5zahKMeQ14BC1T1oFM
+	 en9LGKEfGJ4FJAovO4HURH0PIU848ZIBrSHsmE03/7k4IWyeYbXzO5KQlnbpJTTRZtHjS
+	 kFnrHLWepXdk104a0aRdxPaN+KmtYLQN9bt/Pll7/Wvdkb54m60lg+baelgZd+K/4Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796140735;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796140871;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=txk8zDNJL6KthPqsHuETQ4MO/mMGYkoTfhnD02V4n7c=;
-	b=TrRrp/DI6/BZwdN0A/PyrhNBOJoZNjcYVFOWhxJWNka/vBjFiFeDU4TSS4PzgKQKL+sV
-	 bw6QlNx98RUmBP01wMmZiklgFKkGd+jiv30q/jAK0V76FTx9t83gI84OgT45cvVzLrUiW
-	 BBqWYQUN7G2Xs6ugdxR7WDrMWBubp9Zd0XJ6l6YWmBAmfgegYvA88plG3M6tMi8SUleKP
-	 j+EYnYUG/9d6DV3ksOgV5uMSB46mAkOEVrFBbca9Y6Py6ZlundASLuDwtfjbw8GklqvTP
-	 8zS42evRIbgSMF09sDqMn7dn1ZNJOa9awVp3SVXHluJbpDHPnms+faBwI0adWjEXaDw==
+	bh=h0s7CYnO1nNOZMWWDMxYC9vyT/oa44FjfhQ+dvMLHbQ=;
+	b=goqF8bELbWGwbEVrm2aVCSP/MfvHAO/m0I9Z5AHzfcwZlbrNRElNLGfyojbe1vNjrnKp
+	 QQARepAFy2/zy3nvuR/LE0ZFpiQ0tDrSbNkUBJGxfTR198iESNVFrrJqekXOIa21OWB3j
+	 gSRmvXb4X29mXw1SlrAMKLrlRg2Mr5XbsACmo5y5haaU69XDgrF80ZM/KSsPuX4zPRMNo
+	 CO7orS/s+dcEw9GuCKOPC85oVyOPJ8/miEHnxJXvQwU8vsh8ua9o5RrGusEHX0HWL1HFt
+	 xkUG1iebqhZuzd8WkGHTd0eL8qmfLMabRZhUgLQ4TisoQVuhiIj47q1pb9s3pidNiXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SV6VuSgK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfwWpieF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B74606A320;
-	Tue,  1 Dec 2026 15:58:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E73606A31A;
+	Tue,  1 Dec 2026 16:01:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SV6VuSgK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 536DD1F00893;
-	Tue,  1 Dec 2026 15:58:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfwWpieF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B88AB1F00897;
+	Tue,  1 Dec 2026 16:01:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796140734;
-	bh=txk8zDNJL6KthPqsHuETQ4MO/mMGYkoTfhnD02V4n7c=;
+	s=k20260515; t=1796140871;
+	bh=h0s7CYnO1nNOZMWWDMxYC9vyT/oa44FjfhQ+dvMLHbQ=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=SV6VuSgKzN+m3nL1VAkmgEh3q0rtYzgCaBW8PsF3Kbmg/duGMFtzjF3C6ThfzSmyi
-	 ZCBj+FX4eOHe2JC6c1x+d2uKFAkPRcyAmSLNQJwaKAYDAu4QdHzK6VLDWGS+jCyn/R
-	 JpHOgNegkhaCoqm3VuF43BM74rEeiIczPy0GRN/XUwshl78Xvc6kyD7WR6XzSgmpnO
-	 MRHrMlKpV80JztMvuHJJoxx+75+UGvBbW3Emm/SeOPaKkx+usTt/GCmMX8jk0VlDUl
-	 337shuSWuHtPG17+uXcMv6HCcmk439LlrRQ3g1ie4gmee2oRzMnQ2wdZez2LicoV7S
-	 0PCzdrwwFcncQ==
+	b=BfwWpieF0f8w8SLb8iRpz5meqXEXimzmlh1fcSKTh/xSKpUwbnIhsj0JiPOxOB6rd
+	 Do4GtRuEkrwUiP6Tabrm3HuUAKOOYStKl2Hz8I51XBmqsa6dMyeRIeuEdZWuYtKaEV
+	 EnW+iYm/DFxJEHT3bQPMd82FLCwXDYHN8ktW6/6FOI8Z51yEs2J797IP37NAWlP5ms
+	 MQUoO4DhhQuGPZLBiWlZh1NYOzAgHG1ZTFl9H8/3ynWdTrg22Ol5kcmci4reiaarq4
+	 hYDovvsvwNm2ZPvbWLSIo84+k1oLtw22cwjh44NMExSXBsOSwH8pZneLm1pxwDi+Tp
+	 DdVdDHDiIDQ7g==
 From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
 To: netdev-bot+sashiko@kernel.org
 Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
@@ -52,13 +52,13 @@ Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
  ihor.solodrai@linux.dev, anthony.l.nguyen@intel.com,
  przemyslaw.kitszel@intel.com, intel-wired-lan@lists.osuosl.org,
  clecigne@google.com
-Subject: Re: [PATCH net v2 2/4] xdp: Size zero-copy skbs from the data, not
- the frame size
-In-Reply-To: <179612875635.3146.8031227810272631513@kernel.org>
-References: <20261130123737.125432-3-bjorn@kernel.org>
- <179612875635.3146.8031227810272631513@kernel.org>
-Date: Tue, 01 Dec 2026 16:58:52 +0100
-Message-ID: <874icxouv7.fsf@all.your.base.are.belong.to.us>
+Subject: Re: [PATCH net v2 4/4] xsk: Keep the shared info of zero-copy
+ buffers in kernel memory
+In-Reply-To: <179612875904.3146.8079683295083998736@kernel.org>
+References: <20261130123737.125432-5-bjorn@kernel.org>
+ <179612875904.3146.8079683295083998736@kernel.org>
+Date: Tue, 01 Dec 2026 17:01:08 +0100
+Message-ID: <87y0a9ng6z.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -72,14 +72,30 @@ Content-Type: text/plain
 
 netdev-bot+sashiko@kernel.org writes:
 
+> [Severity: Low]
+> The message names only the libeth prerequisite. Does this patch also
+> depend on two other commits from the same series?
+
+Yes. A backport of this patch needs patches 1 to 3 of this series, which
+stop libeth and the skb builders from relying on the shared info at the
+end of the frame.
+
 > [Severity: Medium]
-> Does this description make the overflow look harder to hit than it is?
+> With XDP_FLAGS_SINFO_EXT set, bpf_xdp_adjust_tail() can now grow
+> data_end up to data_hard_start + frame_sz. xsk_rcv_check() in
+> net/xdp/xsk.c was not updated. Does it still agree with this new bound?
 
-Yes, agreed. With 2K chunks, no UMEM headroom and the default MTU, a
-full-size frame that a program passes on ice, idpf or gve already
-overwrites the shared info of the new skb. Head needs 256 + 1514 + 320 =
-2090 bytes and gets 2048, so up to 48 bytes of the shared info come from
-the packet.
+The larger tail only lets a packet that still fits in its own chunk
+reach xsk_rcv_check(), which drops it and counts rx_dropped, as for any
+packet longer than the socket's frame size. Nothing reads or writes
+outside the chunk, and bpf_xdp_adjust_head() could already reach the
+same check. Changing the frame size limit would change what userspace
+sees, so I'd rather not do that in a net fix.
 
-The fix is the same for both cases, so I'd rather not respin only for
-the changelog.
+> [Severity: Critical]
+> This is a pre-existing issue and was not introduced by this patch, but
+> it is in the class of bug this patch closes. dpaa2 stores a kernel
+> pointer inside the UMEM chunk, which userspace can write.
+
+Agreed, that is real and separate from this series. I'll report it to
+the dpaa2 maintainer.
