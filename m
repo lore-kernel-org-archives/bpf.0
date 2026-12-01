@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100101;
-	b=LPbKzvLGufTR7xKuGT+CvUdFzgbaxgxskEpWm5UBtPwwJYPr4G70KZ5mdVsTeZ47lDXW
-	 ZtnNY0rq26flyoNw/otNGNuqA8cT96OTDqqK6YC5DTc5Er7S9c6JCy5ukUZ0LF/Byo6gP
-	 UJM5YW4+0SpxE1vp0OV/2i2uP7XrF+cdfz1cg0E64QMKfsjifG39aooanfGbgfsOkxlzK
-	 uErdMd7Q4JLMJMiYnFO0J7YXY0WYm7iAEH/U+KomKoYhT/eZphTOqBuprfrYDHBoSO9ak
-	 6FQca8SSU1jP5OBM49MdBVlffzdUqrJP5yAeFeNtQk115jLlSzHbNC74AcaQLegsNDA==
+	t=1796100104;
+	b=fr8qfQTVmMMJj7a8VzVx15hkodt24a5pJrkZTZwFUUggb4IszzB6Vago+jNydWRP3D/L
+	 5ci7conXg/DNOfrGZ3WRRXmsGfLW7DukO2RKBP87LVtAS22ZyxhBgADnv3mF4jWIoTQOS
+	 4Egm90QGDmFZ/2bB9zZpQkuOSTzqDZGkH2pL/7sN8jKH1Nlf7XxGcKlOSJGjdsUMxlu22
+	 CRYDBpgVLAs819NXor4og0UYHZYjd39H7Ov5znQd6CBCkaVt7vAoaIXUmaFRHdKG9NfLQ
+	 E6aH4avpH9CACJhtqPl+TXJPGGfeu+3KGrDFqp9w9625nbWXCN/YfaFv3cnkoJGQ6fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100104;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=FB5rWcZowkKNwm3K/M6CbxFOwRR4SgfpiUSIl5xoLU4=;
-	b=gvBgoYcbVWSOm0eKU2qIaJwp5OSaqk+gCSOW9vqa/N2ysAHD6dXaY1J7iA7dpgfujKio
-	 BKotZ4AVa2Bw8txmNZl2Ph+lf6V/89iLLVzIZrTzboRrX+95ZxOvdjSwspuS2PN+zHiSq
-	 asxuQps6UPTPoTU8xfrGjoG5iYNEqHjSuY8xUwF8HOfvRfN8Vd3eoRTrH5EjTuzjmo2el
-	 mqc264NjOdi61YJnAhh4H8Pxa9nhUj8C+aXs7AoGnwtuyx+J6KpQ3nmnvBGu3p+0iqr2z
-	 INm+/wRA4dDbDPj4S31RO8lsNPlHMygjsNpfqe7JIVT+TM6oOBm1lY8pagyca7m6mOA==
+	bh=XZD4I1JSRSqGlyQAlf7Rahu7+X+RpZ80Y9IIsGuJmOs=;
+	b=OlK4/RNAK0IiAypkRr+88CvU5xRud11kNqbtkSQhl+3Wsp9EoAgR6yDbnre1gcxKCTJ/
+	 1j0jwx86WWk07Shsz19K2RYf2LX/tiezeNqrigunhmeSVUVaXmUCJjoEsmxMba3+ffN9M
+	 Z5XARJG+X+ZMsPa7KBk245HyZKVrHeckUCqoN0tsZrOTq8u5z2SlCQzk8YtfyOG+Gun7P
+	 vV0BS1VBgeQibbOS1QxYgJOmQdswVr8Ybho9mSvpHmH42fgdPR5HOUQnlrKIaODc3ZOGS
+	 2PbAJUnD0+nBaa2sfqaKlEUtYQ7lP/gl1MTZ/GP+XVGXjzC6OL3QI1fkyXS+2Fy/YOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aRFieutk;
-	arc=none smtp.remote-ip=74.125.231.130
-Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R4tAEP4K;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72CE1606A320
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:41:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72CE1606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C5DC606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:41:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C5DC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aRFieutk
-Received: by mail-oo2-f2.google.com with SMTP id 46e09a7af769-862a50e0f92so1882948a34.1
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:41:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R4tAEP4K
+Received: by mail-oo2-f10.google.com with SMTP id 006d021491bc7-71ad9f62e49so1295924eaf.0
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:41:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796100100; x=1796704900; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796100103; x=1796704903; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FB5rWcZowkKNwm3K/M6CbxFOwRR4SgfpiUSIl5xoLU4=;
-        b=aRFieutkidWpstzJ+1GkYXjlQTVNdqK4wvOZbmgepzLHfI7jiZAXmacUFYrUnX08vQ
-         nkr7pysHsOn/8HYqpJhJnGZuxVPnDxqpRgTilrMdowxKFpWK86pj+kiQxq+6538xa5Bt
-         oW+0ecicWRRfV28DEPIckFVEMMEfIunIH0Nwj5lMuZXAZQXc42FTLyXq/46zpUqdA8kZ
-         Gp+XPbNMnG2nf7CswHh0pR9hlCpqPDPIiUcYsogZLd0VwpZEYhw7lipyj7is6FduaA+2
-         THMngxMEn/aaZbsluAfK3t7LKwIz80dB3BHlZlkOYRoJAen1W37JJNaQt+UlXBfpSSWO
-         0JCQ==
+        bh=XZD4I1JSRSqGlyQAlf7Rahu7+X+RpZ80Y9IIsGuJmOs=;
+        b=R4tAEP4K8NposN+C3uzSr8U6qk9kRg51BRgESslcyQfkoAoqkWd39/rfSxafZkEXMx
+         J0XmSk0PGs1IwUo+qbrJozwtojpRTyCVXz78qgslfuPah8ucvYqByhlQm1eWbJqf8fl5
+         NXnC9b06JLUTbAEW2uNNPRYqIoFJN3yDtaR8TCIt+QBrRsBkrNy1Fid09BUgSd8mIUXh
+         ecxAzZL2qBIv9cSgkUv5Bhz+zlEAYjSVOWGk1nOF5IA+/BIIl6rlY5jlTHerwzjTQA/V
+         v2LGNlc4+6fn511q51P5nx3iSZY6elnsfja7MgvGSs5WTiP9beX5cCbcDPwFT3rwERFB
+         l/PQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796100100; x=1796704900;
+        d=1e100.net; s=20260707; t=1796100103; x=1796704903;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FB5rWcZowkKNwm3K/M6CbxFOwRR4SgfpiUSIl5xoLU4=;
-        b=Zfyjq33tuZVzQK8KCI59e/nFGr9ysjaz9jP2dYAC2oXkea3TQDPs0xI5fA7tSFXxwC
-         Ls7SazdN1YTZMhZwZctSuN719yNCdt4aH9dJMwuuckZ5YbTR4iQ0BgP+ybaaX6D+HnU3
-         jOVAISbN3uENzdMq/oyGsY26u+2jgY3XCEZWEA5yEgyCC3R/PNSF3EZyBgFBhoc/1V2d
-         RCws98LVGPcZP3JqQ1Plj5wQIt8k2ETHZ5PY1I5WCQMDfG4aPGx/yloBjbUaEGVDThfR
-         i+dhWL71cpzeUTBRPNSJJDfAnMQkfKz30bpWHWFo3TxV/2qJ75ipgC4hITO+wzKB7iys
-         6vxA==
-X-Gm-Message-State: APuU4Z8vj3ACW59S9LbxECxr6Vecy+j37r9RMHqKj4QCW5HX+522a/dd
-	ueLu2zat8NkEX+sXVJ8GeH+BcbuUv5TzAHHc/OEO54Mt3+bHF5Nt+xU9uJLSqgcIvFc=
-X-Gm-Gg: AZFdTZcq6lXJp8gOaa9XZoVXF/ueKBcCAC2fFsaiykYYJvMKk6S6mHiPyIzBI5JVJvj
-	WDxJSy6bNLmETcjAVKeJUiSQa1sa9dhvOWkZ8R3MtbBeF33rCzO4dUdOJEUVxG/HCvV7zlk4IcX
-	y8rmzNahAzKK2VRY+DVA5CT85xrMFvXmHu+5KmC+wMfk3GFP8CvdEo1fyW+ZA8q3QuGfHFU2aiP
-	tVA1/9io4fLUSuF7Sd53CWpjryXv2HW2/MrjQEvTw+m7GufvluXrjrlep8sqYi7Xz9ZIyLW0AiH
-	ST17W6p37ErAFYQHrXHiGPoMQeAlXfGPDJImTbf6Mpy8VWgImYr1NnkcP4oldq/FvsVvV3UM6LF
-	KkZ9Ah5Rdt2U4zAcYHKRPxaxxcHBPbYqKpVrK75UB6RYXxpyRiAZ3+SctHwVNELP62C4qbDW6+W
-	/Xg7mcsQQUUTWaX20di9n3hn9XfXx88KLhF5JiZCzYYWxRP9ENyRwbJ9ofXfoWp3Y5dY3xw86tn
-	vEiu9TDIlHZEP2Bo5A3QYS8obSicJT2kQ2YGHiIkbEfKXEaQNpfJXO1pf722Qw0ZIGvF1jnGtRY
-	MEQV2+Uug9pDXXmI+qc9NpJk7fqFwIsoI4H3/0wQIRQAvmbB+9lFdo7vX4KGNEm6Yzk6srEruiM
-	vF03oFUPDVwmLbnH6yKtXXUmxE0BzkZXXStE=
-X-Received: by 2002:a05:6830:7181:b0:804:d4b0:a36 with SMTP id 46e09a7af769-86315922242mr38988212a34.27.1796100100518;
-        Mon, 30 Nov 2026 20:41:40 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:c::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168f6d9asm26640864a34.17.2026.11.30.20.41.38
+        bh=XZD4I1JSRSqGlyQAlf7Rahu7+X+RpZ80Y9IIsGuJmOs=;
+        b=CMr9SoZ3XxSavPuB4FRoGk2DbJHY/1B5Yhim+/B4xO4fCAWBhclIOFzqscQzJd0VC3
+         VarRqMrgjKYWwY7Mh3S5PHbo8RZHRaPs2r2qtLwGfQb+ju6lyoQP7CDYmE1RpfK8APdG
+         VL4R+adXWs7jyO3IoARisOfvlJ6ACEuoGGPxklLPOoF5J+Y/qFEBdSh6DRpzdHvcopEu
+         OC1jh/cfZRrApTxB0fBFc9zWUYwR4W3koNRmZu34xLxV+Ek8H3LIG98obW+RTHWRzllE
+         AHaViCj+6itzSy9vdOnD5qlxId46NGp/tVMMpzqcvh2ihNPYxbZMYm8BL6KIFS75sYmd
+         pOYQ==
+X-Gm-Message-State: APuU4Z/bZCvQ6l3QgkHYd9jKmdgnbeaJNn0PwXHmFRTR45JC6m3WvPWP
+	ck0vaT/L0jpOVQuoo4uYXaKr8iloxLkYUcnSpCmq9LLwRUO6bkuZvMPElnbEVBz8dRo=
+X-Gm-Gg: AZFdTZdEVurHhPigMpOn/tSQoaxzZqDU0doRDzqLmGVGIdc2H/GNxo+0WLZhVPhr/Ze
+	Wv1LEwHaSo5lMZ5nr1hWaGxKLumzqcOosUEJ0xaFoVFQdDMF7ZKObSmJnOWHcLAE4hX3CQXZ1gF
+	OUi1uyIEm2GRJpmsOk1ZCZjnkQTKiTf2t1d3s07WHt677jwnvVXB3q2BB95L12sEE//I6yINhr5
+	e5PE7i+TVsJ/K3QYEdWeRVoKrZ4OBIfgmMPDUlzOLact7kz/kQl3MhNNHyN1tjXZ4bATRZiwZ8z
+	pfT1IXMIDuWoo2i7xx/ltGfnaELf2JlLiT2055W5c4e4XpQbp7l/ee/7lPcDuR2dWLn58GR2Gak
+	0pCQ0ScymhcTLJG4ygVnkBui7cdxWXW2rKtpqbXrMTpvNf3jxRslwTIHsWLsMrNSS4sLAagfdLc
+	4NQgVHcHCWyoIauPfhLqUALRR8oeuZ4ngdI73HqueCEIS8CldUlrB/2GXpC62doza/IQIAaWzPl
+	U1yKIb2hV7N7pFJX92+2055KJsx0qbG8mksMKlJnWqwpoE4ovlMwsz6l3pVgYHqyTxSvvcM/cHr
+	MtD87Z7INHjPW1sutIMGQfXtQK0bRLnR7/8ez8QzuV+bukhZigvyFEVv6CXy9xlG5jK3XnFadX0
+	K3//vUXqgP60Z70KYhqBVE85955XsJBbHHkhTQzS23+w+jarkgiDLbRcIJQ==
+X-Received: by 2002:a05:6820:571c:10b0:6cd:3fdc:a932 with SMTP id 006d021491bc7-71b3958daaamr20172618eaf.79.1796100103140;
+        Mon, 30 Nov 2026 20:41:43 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:5c::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b3806ef20sm24286029eaf.7.2026.11.30.20.41.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:41:39 -0800 (PST)
+        Mon, 30 Nov 2026 20:41:41 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 32/73] bpf: Give unwind_goto a 32 bit offset and prepare it for arena accesses
-Date: Tue,  1 Dec 2026 05:38:59 +0100
-Message-ID: <2a69678e18dae2f7cecaeca35a5c461c6989de42.1796099737.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 33/73] bpf, x86: Go to the landing pad when an access to arena faults
+Date: Tue,  1 Dec 2026 05:39:00 +0100
+Message-ID: <73c248bdef0ac4f7ffadffc76449d8caeb915bd7.1796099737.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1796099737.git.memxor@gmail.com>
 References: <cover.1796099737.git.memxor@gmail.com>
@@ -103,290 +103,430 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12419; i=memxor@gmail.com; h=from:subject:message-id; bh=XJWosvxNXqXf+3RBwTiO6CaeljIZns4pfwcHpqLw6MM=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb/4fKykzlxTLLTandvnOf9rydXrMlh/XUpeymS/TqPlZ vS6so5SFQYyLQVZMkaXk/z4m4xOVvwNtl3HDzGFlAhnCwMUpABOxOMPIMGnjrTuCF6uPqTHwXijRWT n1+b09dUcCGmpvM7NcDSq04mX4H51mnL9awv8Yk7bJrueb0yo9PefeuMbP1TXXwMY6ZIMXFwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=19139; h=from:subject:message-id; bh=MNn5STQ4QjYxsGRhM8cljJ2jWvIuz68/XGV225HCzrI=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb/7t6rV6c//J+k3qeG6g/km2l89UKpD1lHOE3ZYtjLpn Oo06SlkYxLgYZMUUWUr+72MyPlH5O9B2GTfMHFYmkCEMXJwCMJHvYQz/rCYtKu/ftOe9q89SdbkT/Z eXV3GW7NnssuuVv8UmtYRuY4b/FaI3GnsWmBhf+DEveD6fNT+v3/yyhfP3bnwkHXKBl+E/KwA=
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-From: Alexei Starovoitov <ast@kernel.org>
+Currently ex_handler_bpf() skips an access to arena that faults. It
+reports the fault to the stream of the program, clears the destination
+register of a load and resumes after the access. Add what the x86-64 JIT
+and the fault handler need to cancel the program there instead. The
+verifier does not add unwind_goto after an access yet, so no program
+changes.
 
-Currently a program that faults in an access to arena continues: the fault
-handler skips the access. The kernel is going to cancel the program there
-instead. An access to arena will get an unwind_goto after it, like a call,
-and a fault will go to the landing pad that the unwind_goto names. Nothing
-emits unwind_goto after an access yet. Three things have to change first.
+An access to arena already has an exception table entry, which tells the
+handler how to skip it. unwind_goto after the access is a second entry and
+no code. Its key is the last byte of the native code of the access, E - 1,
+as after a call it is the return address minus one:
 
-unwind_goto has 16 bits for its offset. A landing pad stands after the
-last insn of its function, so it can be more than 32767 insns away. The
-patch list then relaxes unwind_goto like any conditional jump:
+      r1 = *(u64 *)(r7 + 8)    mov rdi, [r13 + r12 + 8]   <- S
+      unwind_goto pad          no code                    <- E
 
-    today                           with this change
-      call foo                        call foo
-      unwind_goto +1 ---.             unwind_goto pad
-      goto +1           |             r6 = r0
-      gotol pad <-------'
-      r6 = r0
+    the table entry of the access     { S, E - S, rdi, r13, 8 }
+    the table entry of unwind_goto    { E - 1, pad - E }
 
-unwind_goto itself is no code, only an exception table entry. 'goto +1' is
-code that runs each time the call returns, and after an access to arena it
-would run at each access. Add a second form of the insn: BPF_JMP32 |
-BPF_JCOND with BPF_UNWIND_GOTO in src_reg and the offset in imm, as in
-gotol. The unwind_goto that the verifier adds has this form, and
-bpf_jmp_offset() returns the offset of either form. A program cannot use
-the new form: the verifier rejects it with "unknown opcode e6". The
-unwind_goto of a program keeps its 16 bits.
+At a fault ex_handler_bpf() calls the new bpf_arena_fault(), which reports
+the fault as before and returns where the program continues. If E - 1 has
+an entry of unwind_goto, that is the landing pad: R0-R9 stay as they are,
+and the report ends with ". The program is unwound". Otherwise it is E,
+and the access is skipped as today.
 
-The pass that zero extends 32 bit results appends insns to the insn that
-writes the result, such as 'w0 = w0' after a cmpxchg. They would stand
-between an access and its unwind_goto. A JIT keys the exception table
-entry of unwind_goto at the end of the native code of the insn before it,
-so a fault in the access would not find the entry, and the access would be
-skipped. Put the appended insns after unwind_goto. The landing pad does
-not need them: an access that faults has not written the register.
+bpf_arena_fault() looks the entry up with the new
+bpf_fault_unwind_target(). bpf_unwind_target() does not fit, because it
+warns when it finds no entry, and after an access a missing entry is no
+bug. The generic version returns E, so arm64 keeps skipping until its JIT
+gets the same.
 
-jit_subprogs() counts the exception table entries of unwind_goto, but it
-runs only for a program with subprogs. An access to arena needs no callee,
-and a program of one function would fail to load. Count unwind_goto in
-bpf_convert_ctx_accesses() as well.
+Two cases need care:
 
+ - The landing pad has to get the registers as they were before the
+   access. An access is one native insn, which writes nothing when it
+   faults. A fetching AND, OR or XOR is the exception. It is a cmpxchg
+   loop that keeps R0 in r10 (BPF_REG_AX) while rax serves the cmpxchg,
+   and its last insn puts R0 back. Today the handler resumes at that insn.
+   Now both table entries of the loop give its end as E, and a new bit in
+   them, R0_IN_AX, tells the handler to copy r10 to rax itself.
+ - After a call the JIT may emit a landing for unwind_goto, which redoes
+   what follows the native call. After an access there is nothing to redo,
+   so unwind_goto is the exception table entry alone.
+
+Co-developed-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- arch/arm64/net/bpf_jit_comp.c |  5 +++--
- arch/x86/net/bpf_jit_comp.c   |  6 ++++--
- include/linux/bpf_verifier.h  |  1 -
- include/linux/filter.h        | 14 +++++++++++++-
- kernel/bpf/core.c             |  4 ++--
- kernel/bpf/disasm.c           |  4 ++++
- kernel/bpf/fixups.c           | 28 +++++++++++++++++++++++-----
- kernel/bpf/liveness.c         |  9 ---------
- 8 files changed, 49 insertions(+), 22 deletions(-)
+ arch/arm64/net/bpf_jit_comp.c |  2 +-
+ arch/x86/net/bpf_jit_comp.c   | 97 +++++++++++++++++++++--------------
+ include/linux/bpf.h           |  8 +--
+ include/linux/filter.h        |  1 +
+ kernel/bpf/arena.c            | 25 ++++++---
+ kernel/bpf/core.c             | 10 ++++
+ 6 files changed, 92 insertions(+), 51 deletions(-)
 
 diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
-index fe41871e3d1c..00667ce5303c 100644
+index 00667ce5303c..d1bf402bc42b 100644
 --- a/arch/arm64/net/bpf_jit_comp.c
 +++ b/arch/arm64/net/bpf_jit_comp.c
-@@ -1768,7 +1768,7 @@ static int build_landings(struct jit_ctx *ctx)
- 		}
- 		k++;
- 		emit(A64_MOV(1, bpf2a64[BPF_REG_0], A64_R(0)), ctx);
--		jmp_offset = ctx->offset[i + 1 + insn->off] - ctx->idx;
-+		jmp_offset = ctx->offset[i + 1 + bpf_jmp_offset(insn)] - ctx->idx;
- 		check_imm26(jmp_offset);
- 		emit(A64_B(jmp_offset), ctx);
- 	}
-@@ -2455,9 +2455,10 @@ static int build_insn(const struct bpf_verifier_env *env, const struct bpf_insn
- 		break;
- 	/* unwind_goto. The verifier expanded may_goto. */
- 	case BPF_JMP | BPF_JCOND:
-+	case BPF_JMP32 | BPF_JCOND:
- 	{
- 		int ret_addr = ctx->idx - 1;
--		int target = ctx->offset[i + 1 + off];
-+		int target = ctx->offset[i + 1 + bpf_jmp_offset(insn)];
+@@ -1595,7 +1595,7 @@ bool ex_handler_bpf(const struct exception_table_entry *ex,
  
- 		/*
- 		 * 'bl foo; mov x8, x0' is in front. After the call of a subprog
+ 	if (is_arena) {
+ 		addr = regs->regs[arena_reg] + off;
+-		bpf_prog_report_arena_violation(is_write, addr, regs->pc);
++		bpf_arena_fault(is_write, addr, regs->pc, regs->pc + AARCH64_INSN_SIZE);
+ 	}
+ 
+ 	if (dst_reg != DONT_CLEAR)
 diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
-index 4a934bab9c79..4d4dd004df20 100644
+index 4d4dd004df20..0f35aed5df7e 100644
 --- a/arch/x86/net/bpf_jit_comp.c
 +++ b/arch/x86/net/bpf_jit_comp.c
-@@ -3491,9 +3491,11 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+@@ -1815,14 +1815,12 @@ static int emit_atomic_ld_st_index(u8 **pprog, u32 atomic_op, u32 size,
+  * in @dst_reg and @src_reg.
+  *
+  * Both the load and the CMPXCHG can fault when accessing the arena, so their
+- * addresses are handed back in @fault[0] and @fault[1]. A fault has to resume
+- * at @resume, which is past the loop and past the move that delivers the old
+- * value, but before R0 is restored. Both are NULL for the non-arena case,
+- * which needs no fixup.
++ * addresses are handed back in @fault[0] and @fault[1]. @fault is NULL for the
++ * non-arena case, which needs no fixup. At a fault ex_handler_bpf() skips the
++ * rest of the sequence and restores R0 itself, see FIXUP_ARENA_R0_IN_AX.
+  */
+ static int emit_atomic_fetch_rmw(u8 **pprog, struct bpf_insn *insn, u32 dst_reg,
+-				 u32 src_reg, int index_reg,
+-				 u8 **fault, u8 **resume)
++				 u32 src_reg, int index_reg, u8 **fault)
+ {
+ 	bool is64 = BPF_SIZE(insn->code) == BPF_DW;
+ 	u8 *branch_target, *prog = *pprog;
+@@ -1867,9 +1865,6 @@ static int emit_atomic_fetch_rmw(u8 **pprog, struct bpf_insn *insn, u32 dst_reg,
+ 	/* Return the pre-modification value */
+ 	emit_mov_reg(&prog, is64, src_reg, BPF_REG_0);
  
- 			/* unwind_goto. The verifier expanded may_goto. */
- 		case BPF_JMP | BPF_JCOND:
-+		case BPF_JMP32 | BPF_JCOND:
- 			if (!after_call_len) {
- 				err = add_unwind_exentry(bpf_prog, image, rw_image, &excnt,
--							 addrs[i - 1], addrs[i + insn->off]);
-+							 addrs[i - 1],
-+							 addrs[i + bpf_jmp_offset(insn)]);
+-	if (resume)
+-		*resume = prog;
+-
+ 	/* Restore R0 after clobbering RAX */
+ 	emit_mov_reg(&prog, true, BPF_REG_0, BPF_REG_AX);
+ 
+@@ -1884,18 +1879,18 @@ static int emit_atomic_fetch_rmw(u8 **pprog, struct bpf_insn *insn, u32 dst_reg,
+  *
+  * Bit layout of `fixup` (32-bit):
+  *
+- * +-----------+-------------+--------+-----------+---------+----------+
+- * | 31        | 30          | 29-24  |   23-16   |   15-8  |    7-0   |
+- * |           |             |        |           |         |          |
+- * | ARENA_ACC | ARENA_WRITE | Unused | ARENA_REG | DST_REG | INSN_LEN |
+- * +-----------+-------------+--------+-----------+---------+----------+
++ * +-----------+-------------+----------+--------+-----------+---------+----------+
++ * | 31        | 30          | 29       | 28-24  |   23-16   |   15-8  |    7-0   |
++ * |           |             |          |        |           |         |          |
++ * | ARENA_ACC | ARENA_WRITE | R0_IN_AX | Unused | ARENA_REG | DST_REG | INSN_LEN |
++ * +-----------+-------------+----------+--------+-----------+---------+----------+
+  *
+- * - INSN_LEN (8 bits): How far past the faulting insn to resume. That is its own length
+- *                      for a single-insn access, but the distance to the end of the whole
+- *                      sequence where one BPF insn became several, as for the CMPXCHG loop
+- *                      of a fetching AND/OR/XOR. A sequence long enough to overflow this
+- *                      field would first have to exceed BPF_MAX_INSN_SIZE, which do_jit()
+- *                      rejects with -EFAULT before the image is used.
++ * - INSN_LEN (8 bits): How far the end of the code of the BPF insn is from the faulting insn.
++ *                      That is its own length for a single-insn access, but the distance to
++ *                      the end of the whole sequence where one BPF insn became several, as for
++ *                      the CMPXCHG loop of a fetching AND/OR/XOR. A sequence long enough to
++ *                      overflow this field would first have to exceed BPF_MAX_INSN_SIZE, which
++ *                      do_jit() rejects with -EFAULT before the image is used.
+  * - DST_REG  (8 bits): Offset of dst_reg from reg2pt_regs[] (max offset = 112 (fits in 8 bits)).
+  *                      This is set to DONT_CLEAR if the insn does not read into a register.
+  * - ARENA_REG (8 bits): Offset of the register that is used to calculate the
+@@ -1904,6 +1899,9 @@ static int emit_atomic_fetch_rmw(u8 **pprog, struct bpf_insn *insn, u32 dst_reg,
+  *                        It is independent of DST_REG, since a read-modify-write both writes to
+  *                        memory and reads the old value into a register.
+  * - ARENA_ACCESS (1 bit): This bit is set when the faulting instruction accessed the arena region.
++ * - R0_IN_AX (1 bit): R0 is in BPF_REG_AX while the faulting insn runs: the CMPXCHG loop of a
++ *                     fetching AND/OR/XOR keeps it there while RAX serves the CMPXCHG. The
++ *                     handler puts it back, since it leaves the sequence.
+  *
+  * Bit layout of `data` (32-bit):
+  *
+@@ -1921,6 +1919,7 @@ static int emit_atomic_fetch_rmw(u8 **pprog, struct bpf_insn *insn, u32 dst_reg,
+ #define FIXUP_INSN_LEN_MASK	GENMASK(7, 0)
+ #define FIXUP_REG_MASK		GENMASK(15, 8)
+ #define FIXUP_ARENA_REG_MASK	GENMASK(23, 16)
++#define FIXUP_ARENA_R0_IN_AX	BIT(29)
+ #define FIXUP_ARENA_WRITE	BIT(30)
+ #define FIXUP_ARENA_ACCESS	BIT(31)
+ #define DATA_ARENA_OFFSET_MASK	GENMASK(31, 16)
+@@ -1931,6 +1930,7 @@ bool ex_handler_bpf(const struct exception_table_entry *x, struct pt_regs *regs)
+ 	u32 insn_len = FIELD_GET(FIXUP_INSN_LEN_MASK, x->fixup);
+ 	bool is_arena = !!(x->fixup & FIXUP_ARENA_ACCESS);
+ 	bool is_write = !!(x->fixup & FIXUP_ARENA_WRITE);
++	unsigned long end = regs->ip + insn_len, pad = end;
+ 	unsigned long addr;
+ 	s16 off;
+ 	u32 arena_reg;
+@@ -1939,13 +1939,18 @@ bool ex_handler_bpf(const struct exception_table_entry *x, struct pt_regs *regs)
+ 		arena_reg = FIELD_GET(FIXUP_ARENA_REG_MASK, x->fixup);
+ 		off = FIELD_GET(DATA_ARENA_OFFSET_MASK, x->data);
+ 		addr = *(unsigned long *)((void *)regs + arena_reg) + off;
+-		bpf_prog_report_arena_violation(is_write, addr, regs->ip);
++		pad = bpf_arena_fault(is_write, addr, regs->ip, end);
+ 	}
+ 
+-	/* jump over the faulting access, or the sequence it is part of, and clear dest register */
+-	if (reg != DONT_CLEAR)
++	/*
++	 * Without a landing pad, jump over the faulting access, or the sequence it is part of, and
++	 * clear dest register. A landing pad gets the registers as they were before the access.
++	 */
++	if (pad == end && reg != DONT_CLEAR)
+ 		*(unsigned long *)((void *)regs + reg) = 0;
+-	regs->ip += insn_len;
++	if (x->fixup & FIXUP_ARENA_R0_IN_AX)
++		regs->ax = regs->r10;
++	regs->ip = pad;
+ 
+ 	return true;
+ }
+@@ -1954,11 +1959,11 @@ bool ex_handler_bpf(const struct exception_table_entry *x, struct pt_regs *regs)
+  * Record an arena access that may fault. @fault_ip is the address of the
+  * faulting insn in the RO image, @resume_off how far past it execution has to
+  * resume: for a multi-insn lowering that is the end of the whole sequence, not
+- * the end of the one insn.
++ * the end of the one insn. @flags are the FIXUP_ARENA_* bits of the entry.
+  */
+ static int emit_arena_exentry(struct bpf_prog *bpf_prog, u8 *image, u8 *rw_image,
+ 			      int *excnt, u8 *fault_ip, u32 resume_off,
+-			      u32 fixup_reg, u32 arena_reg, bool is_write, s16 off)
++			      u32 fixup_reg, u32 arena_reg, u32 flags, s16 off)
+ {
+ 	struct exception_table_entry *ex;
+ 	s64 delta;
+@@ -1981,9 +1986,7 @@ static int emit_arena_exentry(struct bpf_prog *bpf_prog, u8 *image, u8 *rw_image
+ 	ex->fixup = FIELD_PREP(FIXUP_INSN_LEN_MASK, resume_off) |
+ 		    FIELD_PREP(FIXUP_ARENA_REG_MASK, arena_reg) |
+ 		    FIELD_PREP(FIXUP_REG_MASK, fixup_reg) |
+-		    FIXUP_ARENA_ACCESS;
+-	if (is_write)
+-		ex->fixup |= FIXUP_ARENA_WRITE;
++		    FIXUP_ARENA_ACCESS | flags;
+ 
+ 	return 0;
+ }
+@@ -2409,6 +2412,18 @@ u64 bpf_unwind_target(u64 ret_addr)
+ 	return ret_addr;
+ }
+ 
++/*
++ * Return where a program continues after a fault in an access to arena whose
++ * code ends at @end: at the target of the unwind_goto after the access, or at
++ * @end when none follows it. A missing entry is not a bug here.
++ */
++u64 bpf_fault_unwind_target(u64 end)
++{
++	const struct exception_table_entry *e = search_bpf_extables(end - 1);
++
++	return e ? end + e->fixup : end;
++}
++
+ /*
+  * unwind_exit: fix the return address of this frame. r0 and r2 are returned.
+  * So is BPF_REG_ARENA_SP, when it's used.
+@@ -3121,8 +3136,9 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 
+ 				err = emit_arena_exentry(bpf_prog, image, rw_image, &excnt,
+ 							 image + proglen + (start_of_ldx - temp),
+-							 prog - start_of_ldx, fixup_reg,
+-							 arena_reg, is_write, insn->off);
++							 prog - start_of_ldx, fixup_reg, arena_reg,
++							 is_write ? FIXUP_ARENA_WRITE : 0,
++							 insn->off);
+ 				if (err)
+ 					return err;
+ 			}
+@@ -3299,8 +3315,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 			}
+ 			if (is_atomic_fetch) {
+ 				err = emit_atomic_fetch_rmw(&prog, insn, real_dst_reg,
+-							    real_src_reg, -1,
+-							    NULL, NULL);
++							    real_src_reg, -1, NULL);
  				if (err)
  					return err;
  				break;
-@@ -3515,7 +3517,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 			EMIT2(0xEB, after_call_len + 5);
- 			memcpy(prog, after_call, after_call_len);
- 			prog += after_call_len;
--			EMIT1_off32(0xE9, addrs[i + insn->off] -
-+			EMIT1_off32(0xE9, addrs[i + bpf_jmp_offset(insn)] -
- 					  (addrs[i - 1] + 2 + after_call_len + 5));
- 			break;
+@@ -3328,7 +3343,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 		case BPF_STX | BPF_PROBE_ATOMIC | BPF_DW:
+ 			if (is_atomic_fetch_op(insn)) {
+ 				u32 real_src_reg = src_reg, real_dst_reg = dst_reg;
+-				u8 *fault[2], *resume;
++				u8 *fault[2];
+ 				int j;
  
-diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index 79b0d5f7d4fa..f03ecb8fe288 100644
---- a/include/linux/bpf_verifier.h
-+++ b/include/linux/bpf_verifier.h
-@@ -2585,7 +2585,6 @@ const char *bpf_disasm_kfunc_name(void *data, const struct bpf_insn *insn);
+ 				/* Will need RAX as a CMPXCHG operand so save R0 */
+@@ -3339,25 +3354,26 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 					real_dst_reg = BPF_REG_AX;
  
- struct bpf_subprog_info *bpf_find_containing_subprog(struct bpf_verifier_env *env, int off);
- const char *bpf_subprog_name(const struct bpf_verifier_env *env, int subprog);
--int bpf_jmp_offset(struct bpf_insn *insn);
- struct bpf_iarray *bpf_insn_successors(struct bpf_verifier_env *env, u32 idx);
+ 				err = emit_atomic_fetch_rmw(&prog, insn, real_dst_reg,
+-							    real_src_reg, X86_REG_R12,
+-							    fault, &resume);
++							    real_src_reg, X86_REG_R12, fault);
+ 				if (err)
+ 					return err;
  
- bool bpf_subprog_is_global(const struct bpf_verifier_env *env, int subprog);
+ 				/*
+ 				 * The page may be unmapped between the load and the
+ 				 * CMPXCHG, so both need an entry. Both report a write,
+-				 * since the BPF insn is a read-modify-write.
++				 * since the BPF insn is a read-modify-write, and both
++				 * say that R0 is in BPF_REG_AX.
+ 				 */
+ 				for (j = 0; j < 2; j++) {
+ 					err = emit_arena_exentry(bpf_prog, image, rw_image,
+ 								 &excnt,
+ 								 image + proglen +
+ 									 (fault[j] - temp),
+-								 resume - fault[j],
++								 prog - fault[j],
+ 								 reg2pt_regs[real_src_reg],
+ 								 reg2pt_regs[real_dst_reg],
+-								 true, insn->off);
++								 FIXUP_ARENA_WRITE |
++								 FIXUP_ARENA_R0_IN_AX, insn->off);
+ 					if (err)
+ 						return err;
+ 				}
+@@ -3492,6 +3508,9 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 			/* unwind_goto. The verifier expanded may_goto. */
+ 		case BPF_JMP | BPF_JCOND:
+ 		case BPF_JMP32 | BPF_JCOND:
++			/* an access to arena is in front: no call, nothing to redo */
++			if (BPF_CLASS(insn[-1].code) != BPF_JMP)
++				after_call_len = 0;
+ 			if (!after_call_len) {
+ 				err = add_unwind_exentry(bpf_prog, image, rw_image, &excnt,
+ 							 addrs[i - 1],
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 915034e8acc2..f7ac105d9dd3 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -3511,7 +3511,8 @@ void bpf_dynptr_init(struct bpf_dynptr_kern *ptr, void *data,
+ 		     enum bpf_dynptr_type type, u32 offset, u32 size);
+ void bpf_dynptr_set_null(struct bpf_dynptr_kern *ptr);
+ void bpf_dynptr_set_rdonly(struct bpf_dynptr_kern *ptr);
+-void bpf_prog_report_arena_violation(bool write, unsigned long addr, unsigned long fault_ip);
++unsigned long bpf_arena_fault(bool write, unsigned long addr, unsigned long fault_ip,
++			      unsigned long end);
+ 
+ static __always_inline u32
+ bpf_prog_run_array_sleepable(const struct bpf_prog_array *array,
+@@ -3856,9 +3857,10 @@ static inline void bpf_dynptr_set_rdonly(struct bpf_dynptr_kern *ptr)
+ {
+ }
+ 
+-static inline void bpf_prog_report_arena_violation(bool write, unsigned long addr,
+-						   unsigned long fault_ip)
++static inline unsigned long bpf_arena_fault(bool write, unsigned long addr,
++					    unsigned long fault_ip, unsigned long end)
+ {
++	return end;
+ }
+ #endif /* CONFIG_BPF_SYSCALL */
+ 
 diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 5e30a4e70660..5e71c55f3307 100644
+index 5e71c55f3307..3ce4609af05f 100644
 --- a/include/linux/filter.h
 +++ b/include/linux/filter.h
-@@ -295,9 +295,21 @@ static inline bool insn_is_mov_percpu_addr(const struct bpf_insn *insn)
- 		.off   = 0,					\
- 		.imm   = 1 })
+@@ -1412,6 +1412,7 @@ bool bpf_jit_supports_kfunc_ret_reg_pair(void);
+ bool bpf_jit_supports_unwind(void);
+ bool bpf_jit_supports_hmul(void);
+ u64 bpf_unwind_target(u64 ret_addr);
++u64 bpf_fault_unwind_target(u64 end);
+ bool bpf_jit_supports_stack_args(void);
+ bool bpf_jit_supports_arena_args(void);
+ bool bpf_jit_supports_far_kfunc_call(void);
+diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
+index 1c118f3da5a4..2890c65ad26a 100644
+--- a/kernel/bpf/arena.c
++++ b/kernel/bpf/arena.c
+@@ -1399,7 +1399,8 @@ static int __init kfunc_init(void)
+ late_initcall(kfunc_init);
  
-+/* gotol, and unwind_goto that the verifier adds, have 32 bits for the offset */
-+static inline bool bpf_jmp_offset_is_imm(const struct bpf_insn *insn)
-+{
-+	return insn->code == (BPF_JMP32 | BPF_JA) || insn->code == (BPF_JMP32 | BPF_JCOND);
-+}
-+
-+static inline int bpf_jmp_offset(const struct bpf_insn *insn)
-+{
-+	return bpf_jmp_offset_is_imm(insn) ? insn->imm : insn->off;
-+}
-+
- static inline bool bpf_is_unwind_goto(const struct bpf_insn *insn)
+ static void __bpf_prog_report_arena_violation(struct bpf_prog *prog, bool write,
+-					      unsigned long addr, unsigned long fault_ip)
++					      unsigned long addr, unsigned long fault_ip,
++					      bool unwound)
  {
--	return insn->code == (BPF_JMP | BPF_JCOND) && insn->src_reg == BPF_UNWIND_GOTO;
-+	return (insn->code == (BPF_JMP | BPF_JCOND) || insn->code == (BPF_JMP32 | BPF_JCOND)) &&
-+	       insn->src_reg == BPF_UNWIND_GOTO;
+ 	struct bpf_stream_stage ss;
+ 	u64 user_vm_start;
+@@ -1411,8 +1412,9 @@ static void __bpf_prog_report_arena_violation(struct bpf_prog *prog, bool write,
+ 	addr += clear_lo32(user_vm_start);
+ 
+ 	bpf_stream_stage(ss, prog, BPF_STDERR, ({
+-		bpf_stream_printk(ss, "ERROR: Arena %s access at unmapped address 0x%lx\n",
+-				  write ? "WRITE" : "READ", addr);
++		bpf_stream_printk(ss, "ERROR: Arena %s access at unmapped address 0x%lx%s\n",
++				  write ? "WRITE" : "READ", addr,
++				  unwound ? ". The program is unwound" : "");
+ 		bpf_stream_dump_stack(ss);
+ 	}));
+ }
+@@ -1450,7 +1452,7 @@ bool bpf_arena_handle_page_fault(unsigned long addr, bool is_write, unsigned lon
+ 
+ 	if (prog && prog->aux->arena == arena)
+ 		__bpf_prog_report_arena_violation(prog, is_write,
+-						  page_addr - kbase, fault_ip);
++						  page_addr - kbase, fault_ip, false);
+ 	else if (__ratelimit(&rs))
+ 		printk_deferred(KERN_ERR "BPF arena %u: %s fault at offset 0x%lx, IP %pS\n",
+ 				arena->map.id, is_write ? "WRITE" : "READ",
+@@ -1461,8 +1463,15 @@ bool bpf_arena_handle_page_fault(unsigned long addr, bool is_write, unsigned lon
+ 	return handled;
  }
  
- static inline bool bpf_is_unwind_exit(const struct bpf_insn *insn)
+-void bpf_prog_report_arena_violation(bool write, unsigned long addr, unsigned long fault_ip)
++/*
++ * JITed code faulted at @fault_ip, in an access to arena at @addr. The code of the BPF insn ends at
++ * @end. Report it. Returns where the program goes on: at the landing pad when unwind_goto follows
++ * the insn, else at @end: the access is skipped.
++ */
++unsigned long bpf_arena_fault(bool write, unsigned long addr, unsigned long fault_ip,
++			      unsigned long end)
+ {
++	unsigned long pad = bpf_fault_unwind_target(end);
+ 	struct bpf_prog *prog;
+ 
+ 	/*
+@@ -1473,7 +1482,7 @@ void bpf_prog_report_arena_violation(bool write, unsigned long addr, unsigned lo
+ 	rcu_read_lock();
+ 	prog = bpf_prog_ksym_find(fault_ip);
+ 	rcu_read_unlock();
+-	if (!prog)
+-		return;
+-	__bpf_prog_report_arena_violation(prog, write, addr, fault_ip);
++	if (prog)
++		__bpf_prog_report_arena_violation(prog, write, addr, fault_ip, pad != end);
++	return pad;
+ }
 diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 87262e4d4c0c..737db347de97 100644
+index 737db347de97..0f7199c5c1b8 100644
 --- a/kernel/bpf/core.c
 +++ b/kernel/bpf/core.c
-@@ -399,8 +399,8 @@ static bool insn_get_rel(const struct bpf_insn *insn, s64 *rel, bool *is_imm)
- 	    code == (BPF_JMP | BPF_TAIL_CALL) || code == (BPF_JMP | BPF_JA | BPF_X))
- 		return false;
- 
--	*is_imm = code == (BPF_JMP32 | BPF_JA);
--	*rel = *is_imm ? insn->imm : insn->off;
-+	*is_imm = bpf_jmp_offset_is_imm(insn);
-+	*rel = bpf_jmp_offset(insn);
- 	return true;
+@@ -3845,6 +3845,16 @@ u64 __weak bpf_unwind_target(u64 ret_addr)
+ 	return ret_addr;
  }
  
-diff --git a/kernel/bpf/disasm.c b/kernel/bpf/disasm.c
-index 2e377a7ea262..43aa0656a588 100644
---- a/kernel/bpf/disasm.c
-+++ b/kernel/bpf/disasm.c
-@@ -404,6 +404,10 @@ void print_bpf_insn(const struct bpf_insn_cbs *cbs,
- 			   insn->src_reg == BPF_UNWIND_GOTO) {
- 			verbose(cbs->private_data, "(%02x) unwind_goto pc%+d",
- 				insn->code, insn->off);
-+		} else if (insn->code == (BPF_JMP32 | BPF_JCOND) &&
-+			   insn->src_reg == BPF_UNWIND_GOTO) {
-+			verbose(cbs->private_data, "(%02x) unwind_goto pc%+d",
-+				insn->code, insn->imm);
- 		} else if (insn->code == (BPF_JMP32 | BPF_JA)) {
- 			verbose(cbs->private_data, "(%02x) gotol pc%+d",
- 				insn->code, insn->imm);
-diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-index b3a7f739bde1..89a6bd52ef35 100644
---- a/kernel/bpf/fixups.c
-+++ b/kernel/bpf/fixups.c
-@@ -738,10 +738,13 @@ static int collect_pads(struct bpf_verifier_env *env, int s, struct bpf_insn *ne
-  * between a call and its unwind_goto, and jumps to the insn that follows the call go past it.
-  * The pads are in the program: a call that has may_goto before it would need two jumps of one
-  * patch, see bpf_patch_list_jump(). @added: how many insns the pads after each subprog have.
-+ *
-+ * unwind_goto is no code, the jumps that take a conditional jump to a target that is too far for
-+ * 16 bits would be, see patch_image_relax(). So it has 32 bits for the offset.
-  */
- static int insert_unwind_gotos(struct bpf_verifier_env *env, const int *added)
- {
--	struct bpf_insn unwind_goto = BPF_RAW_INSN(BPF_JMP | BPF_JCOND, 0, BPF_UNWIND_GOTO, 0, 0);
-+	struct bpf_insn unwind_goto = BPF_RAW_INSN(BPF_JMP32 | BPF_JCOND, 0, BPF_UNWIND_GOTO, 0, 0);
- 	struct bpf_insn_aux_data *aux = env->insn_aux_data;
- 	struct bpf_patch_list *pl = &env->patch_list;
- 	const struct bpf_subprog_info *sub;
-@@ -1095,7 +1098,7 @@ void bpf_opt_hard_wire_dead_code_branches(struct bpf_verifier_env *env)
- 	int i;
- 
- 	for (i = 0; i < insn_cnt; i++, insn++) {
--		unwinds = bpf_is_unwind_goto(insn) && aux_data[i + 1 + insn->off].seen;
-+		unwinds = bpf_is_unwind_goto(insn) && aux_data[i + 1 + bpf_jmp_offset(insn)].seen;
- 		calls = (bpf_pseudo_call(insn) || bpf_is_callx(insn)) && aux_data[i].seen;
- 		/*
- 		 * The callee never exits. Its unwind_exit needs unwind_goto all the same.
-@@ -1428,7 +1431,7 @@ int bpf_opt_subreg_zext_lo32_rnd_hi32(struct bpf_verifier_env *env,
- 	struct bpf_insn *zext_patch = env->insn_buf;
- 	struct bpf_insn *rnd_hi32_patch = &env->insn_buf[2];
- 	struct bpf_insn_aux_data *aux = env->insn_aux_data;
--	int i, patch_len, len = env->prog->len;
-+	int i, err, patch_len, len = env->prog->len;
- 	struct bpf_insn *insns = env->prog->insnsi;
- 	bool rnd_hi32;
- 
-@@ -1503,6 +1506,16 @@ int bpf_opt_subreg_zext_lo32_rnd_hi32(struct bpf_verifier_env *env,
- 		patch = zext_patch;
- 		patch_len = 2;
- apply_patch_buffer:
-+		/*
-+		 * Nothing stands between an insn and its unwind_goto. On the way to the
-+		 * landing pad the insn has not written the register.
-+		 */
-+		if (bpf_is_unwind_goto(&insns[i + 1])) {
-+			err = bpf_patch_list_insert(env, i + 2, patch + 1, patch_len - 1);
-+			if (err)
-+				return err;
-+			continue;
-+		}
- 		patch = bpf_patch_list_add(env, i, patch, patch_len);
- 		if (IS_ERR(patch))
- 			return PTR_ERR(patch);
-@@ -1673,6 +1686,10 @@ int bpf_convert_ctx_accesses(struct bpf_verifier_env *env)
- 			insn->code = BPF_STX | BPF_PROBE_ATOMIC | BPF_SIZE(insn->code);
- 			env->prog->aux->num_exentries++;
- 			continue;
-+		} else if (bpf_is_unwind_goto(insn)) {
-+			/* jit_subprogs() counts them too, but only for a prog with subprogs */
-+			env->prog->aux->num_exentries++;
-+			continue;
- 		} else if (insn->code == (BPF_STX | BPF_ATOMIC | BPF_DW) &&
- 			   insn->imm == BPF_LOAD_ACQ &&
- 			   env->insn_aux_data[i].arena_member) {
-@@ -3508,9 +3525,10 @@ static int inline_bpf_loop(struct bpf_verifier_env *env, int position,
- 	int reg_loop_ctx = BPF_REG_8;
- 	struct bpf_insn *unwind_goto = &env->prog->insnsi[position + 1];
- 	bool has_unwind_goto = bpf_is_unwind_goto(unwind_goto);
-+	int pad_off = bpf_jmp_offset(unwind_goto);
- 	bool pad = has_unwind_goto &&
- 		   bpf_subprog_unwinds(&env->subprog_info[callback_subprogno]) &&
--		   env->insn_aux_data[position + 2 + unwind_goto->off].seen;
-+		   env->insn_aux_data[position + 2 + pad_off].seen;
- 
- 	struct bpf_insn *insn_buf = env->insn_buf;
- 	struct bpf_insn *last;
-@@ -3582,7 +3600,7 @@ static int inline_bpf_loop(struct bpf_verifier_env *env, int position,
- 	 */
- 	if (pad)
- 		bpf_patch_list_jump(&env->patch_list, last - (cnt - 1 - 6),
--				    position + 2 + unwind_goto->off, 0);
-+				    position + 2 + pad_off, 0);
- 	/* The unwind_goto after the call of bpf_loop follows no call anymore. */
- 	if (has_unwind_goto)
- 		*unwind_goto = BPF_JMP_A(0);
-diff --git a/kernel/bpf/liveness.c b/kernel/bpf/liveness.c
-index aac5f2860121..a7120ecb0e80 100644
---- a/kernel/bpf/liveness.c
-+++ b/kernel/bpf/liveness.c
-@@ -322,15 +322,6 @@ static int mark_stack_mask(struct func_instance *instance, u32 frame, u32 insn_i
- 	return 0;
- }
- 
--int bpf_jmp_offset(struct bpf_insn *insn)
--{
--	u8 code = insn->code;
--
--	if (code == (BPF_JMP32 | BPF_JA))
--		return insn->imm;
--	return insn->off;
--}
--
- __diag_push();
- __diag_ignore_all("-Woverride-init", "Allow field initialization overrides for opcode_info_tbl");
- 
++/*
++ * Where the program continues after a fault in an access to arena whose native code ends at @end:
++ * at the target of the unwind_goto after the access, or at @end, which skips the access. A JIT
++ * that cancels the program at a fault overrides this.
++ */
++u64 __weak bpf_fault_unwind_target(u64 end)
++{
++	return end;
++}
++
+ /*
+  * How this arch places a by-value kfunc argument, or NULL for one that has
+  * not opted in and so only takes an argument of a single eightbyte, which
 -- 
 2.53.1-Meta
 
