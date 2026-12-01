@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796104281;
-	b=dzyZw1/S/yADFTTiz2Xwjdhjg1PgSypKZt0u2SpvEOzRjwWr8FzPH/V2S89UqTA83+Ga
-	 1MzEo7/Hec/J+O/S/kIXYVICrJwimjylvRg54tWqFfihGn3MqaT74rCl98UTg5R1itjB/
-	 6JGK49n82YH9oo3Yam0WATrznL1jTe1Ii/9u1XNMrjG8r7uLzpZPzoCFTwmqmgmzq/cYn
-	 9npZPYtEzQWDfHkcdfsYL7fmywzf/d9InoKHV6m3Wu3ic4C9kjE2RYHJRVfnI+AoQKESx
-	 dfZvnKCe9yDvcLPokaud2N2T2YQXK7arjamHqjRclkZQBPuMDYU3OELR01Oe0vN81rw==
+	t=1796104322;
+	b=w+Iaj8Ts+5BPjmtRcDYn737D9RDwSCN4RGBH2HyF2FF5Vr9YdU/UthWtwuPIcfNi+E1D
+	 imatBn8NEwZ5VCEv6xcqQ1vglBlB+kiCap4l2+79mn/8fTx6lGnUfDaRP4zewiX4lawn2
+	 aEAf1Ht/Po6uxuQ9Evb8jK0okT+zX0bghtC50W/iZ0Ja2LBx603A6qCHIB4p38MR35eot
+	 glIiEEHBF+6OPRqCzVtHRNGW+B/wkkYQ8O9GDdYL6ZHzMAQVrYkRtcoEaGpUTqFk0R+ju
+	 pIfzlmC+9chiZcVbTeQF702SSCgJS45pDkKyPWJwD14BsbRlYZzr0MmSimmMWmoOEKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796104281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796104322;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=hIp0vPX1fLgimg42kLPVqOTRJSESP4iU4Neuc8FKoUM=;
-	b=H+JH1noAHYZciJ7TLisx3stx9ow6QoNVegKF98i9FH0NyNL3BH67xsruh83qm8+nGkxa
-	 8RPB8Y9af5B2tcfpEqFZ8sV7+87gcN/15dMdWsIVzvNeh8jZXcpDiCpKPUFw01X0BSS9+
-	 CC4dQPpIYJL/nmCXUwVjqNjQCsfXVxaFRCuZ76iVkT4PuD5hiY5FLhUfhlAY6vbrg/3a1
-	 qa3DEFnFVF/a/2ZFeyBKo0lfyO6RND77yolkiGwQ/qGms9KVMTXSPFZLMLp0K3+gL9KzF
-	 uNW7+MkkhVZuAMGqK7XlEPR5jf1nGmd1MeRADcFqrCWb4nhzs7/bRAYjkp4C6G5NRIA==
+	bh=kb/Ephes1HfVYWWhwGJ5zpyTNUIuxKSJRk5EA+8lf6s=;
+	b=RcQJeUhbx2PFjXU6rPuUsTntr23EGV3zidmM8aMrG++gAPth+8KC9vHe6a2/F/EAT5FN
+	 LCEjG1ySDmlNhl2gpPWywELm812kEy9D5V8WEjFokImYXKQZd2BwNEBMW02qQ5mF2cnMn
+	 JKhTNLSC0OVV8usS51VB8uG4dbkglut5Yy2VX66yGI7Z7R1ZV8wF9CVCgHyH1nu/InLDy
+	 nkXs0GGIbb//Nvh+0BYpE2mLwe/Jhyd5qT0XdX/m9txMbWNHG3lGd3jdADQ7fkeXUKxeJ
+	 QCM9tyFXHfGfC3kxMasatBgTqga0f1ElFgmtBSVKw6jD/szpYNYmHH6Zj/NAEg1X8dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdjScd73;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRcHjeGO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26AF7606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:51:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E047606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:52:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdjScd73
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 964ED1F00893;
-	Tue,  1 Dec 2026 05:51:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRcHjeGO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 116B61F00893;
+	Tue,  1 Dec 2026 05:52:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796104280;
-	bh=hIp0vPX1fLgimg42kLPVqOTRJSESP4iU4Neuc8FKoUM=;
+	s=k20260515; t=1796104322;
+	bh=kb/Ephes1HfVYWWhwGJ5zpyTNUIuxKSJRk5EA+8lf6s=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=GdjScd73qj/ZA/sil9tN4H/6S5ClWK7goRgR4lEYftsCVEtANxqjXQJj+GMJOgsOR
-	 LMrTF9vDyX9DkKw6AQliYcYEOSjJrOpQk2GlBbqrBFmwoykQPxBoD+hxLyL8vlDapi
-	 GpYVLrNsUuARySjpymllG0EZwCaS+TKDSEjk+sktG5M6nFZt3GG9UQDei0he1z1F6V
-	 IVfB6kWdSLKj8c2vC0aYFxQrILN+PopAwMa/I2gW+q5N0XiI2CUk53lwpKhOF1uM76
-	 C1fnrZwyzgpo6cWVhPPV7w3XhBQoArv0LsP4tqcdHK9EKjeTUtGh/8KKp781iznHjG
-	 nyPalUkhJCjiw==
-Message-ID: <sashiko-outbox-242639@kernel.org>
+	b=QRcHjeGO0eCPs0mtkz1p6soLqGmIwuXip5PHNrGvI7SyvPOn0aMzC4c+PEn1u+THL
+	 bzWBCiL16wuK+fbNBB6CjLbTYPx1ogUxXyMPjOKU6rI/cRIwF3Txgabcw0igRox/+V
+	 jbGtzVJaVYI5IA5sLKWV3B/pNko1fjYkN6IFsXZYiYKhXp06FYs53oepY1bYqV2QVX
+	 uFX/6H3HWalPamqH3sB+xCMs/20VDlHML3YmbsF6XybKhJItgOQ9SeivAR+d0n8NXJ
+	 UvieqNzp9jSTF/YLiDHwJc/Q8nZoaCMZii2FksWbRKDExP35NyvTNH3ov0UsYHkESt
+	 nj7QRLytFG7jg==
+Message-ID: <sashiko-outbox-242641@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v1 39/73] bpf: Refuse freplace on a function
- that can unwind
+Subject: Re: [PATCH bpf-next v1 36/73] bpf: Cancel a program at a fault in
+ arena
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <a09358564d03e7a1da849fa23b256545ad6983f7.1796099737.git.memxor@gmail.com>
+In-Reply-To: <85a0e0f6e6efc12be58fd3a7765d8ff07ef58731.1796099737.git.memxor@gmail.com>
 References: <cover.1796099737.git.memxor@gmail.com>
- <a09358564d03e7a1da849fa23b256545ad6983f7.1796099737.git.memxor@gmail.com>
+ <85a0e0f6e6efc12be58fd3a7765d8ff07ef58731.1796099737.git.memxor@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 05:51:20 +0000
+Date: Tue, 01 Dec 2026 05:52:01 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,88 +62,58 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] bpf: false late unwinds for subprog 0 in
-  settle_late_unwinds()
+- [Medium] bpf: stale must_unwind from loop guards in unwind_frame()
+  rejects valid progs
 --
 
-commit 4a1e048f994fc17a773dbe271079f0b7119352ca
-Author: Alexei Starovoitov <ast@kernel.org>
+commit af6a8f2fbfcbcd96ae67354d19f5ed09116636d1
+Author: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-bpf: Refuse freplace on a function that can unwind
+bpf: Cancel a program at a fault in arena
 
-This commit marks subprog 0 as able to unwind when it has an unwind or
-cancellation site and rejects freplace attachment to functions (including
-the main program) that can unwind.
+This commit treats arena accesses as cancellation sites so that a fault in
+arena unwinds and cancels the BPF program through a landing pad when one
+can be generated, or falls back to skipping the faulting access when a
+landing pad cannot be generated.
 
-> diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-> index 75ad6f567e145..a20830a628e75 100644
-> --- a/kernel/bpf/fixups.c
-> +++ b/kernel/bpf/fixups.c
-> @@ -650,7 +650,8 @@ bool bpf_site_is_used(struct bpf_verifier_env *env, i=
-nt i, const struct bpf_pad_
->   * The main pass looked at more ways to unwind than the program has in t=
-he end: a loop that has a
->   * trip count after all has no may_goto. Find the subprogs that get unwi=
-nd_exit: those that are
->   * left at a site. A call is a site if it calls one of them. The main pa=
-ss asks the same when a
-> - * global subprog unwinds, see settle_late_unwinds().
-> + * global subprog unwinds, see settle_late_unwinds(). The main program l=
-eaves with exit: it is
-> + * marked for bpf_check_attach_target(), see bpf_insert_sites().
->   */
->  void bpf_mark_subprogs_that_unwind(struct bpf_verifier_env *env)
->  {
-> @@ -664,7 +665,7 @@ void bpf_mark_subprogs_that_unwind(struct bpf_verifie=
-r_env *env)
->  		changed =3D false;
->  		for (s =3D 0; s < env->subprog_cnt; s++) {
->  			sub =3D &env->subprog_info[s];
-> -			if (sub->can_unwind || !sub->bail_unwinds)
-> +			if (sub->can_unwind || (s && !sub->bail_unwinds))
->  				continue;
+> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+> index 478fdc2d66424..07fdc4fc7ebcc 100644
+> --- a/kernel/bpf/verifier.c
+> +++ b/kernel/bpf/verifier.c
+[ ... ]
+> @@ -22110,7 +22227,8 @@ static int unwind_frame(struct bpf_verifier_env *=
+env, struct bpf_verifier_state
+>  		env->pads_late =3D true;
+>  	}
+>  	sub->did_unwind |=3D st->unwound;
+> -	sub->unwinds_for_sure |=3D st->unwound && certain;
+> +	sub->must_unwind |=3D st->unwound && plan && bpf_pad_must_unwind(env, p=
+lan);
+> +	sub->unwinds_for_sure |=3D st->unwound && plan && bpf_pad_must_unwind(e=
+nv, plan) && certain;
+>  	if (env->log.level & BPF_LOG_LEVEL2)
+>  		verbose(env, "from %d to %s of func#%d\n", insn_idx,
+>  			st->unwound ? "unwind_exit" : "exit", frame->subprogno);
 
 [Severity: Medium]
-Can setting subprog_info[0].can_unwind here cause settle_late_unwinds() to
-falsely keep env->pads_late set?
+Can a speculative loop guard leave sub->must_unwind set after the loop is
+proven bounded, causing the verifier to reject a valid program instead of
+skipping its arena faults?
 
-bpf_mark_subprogs_that_unwind() is also called by settle_late_unwinds() at
-the end of check_funcs() whenever env->pads_late was set during the pass:
+During pass 0, every non-rt_bounded loop starts with loop->guarded set, so
+check_loop_guard() pushes a speculative BPF_SITE_GUARD unwind edge where
+site_is_certain() is false.  unwind_frame() sets sub->must_unwind without
+checking certain, and bpf_pads_must_unwind() only propagates must_unwind
+upward across calls without recomputing it after bpf_flow_drop_guards()
+clears loop_guard on bounded loops.
 
-kernel/bpf/verifier.c:settle_late_unwinds() {
-    ...
-	bpf_mark_subprogs_that_unwind(env);
-	for (s =3D 0; s < env->subprog_cnt; s++, sub++) {
-		unwinds =3D sub->can_unwind;
-		sub->can_unwind =3D initial->subprogs[s].can_unwind;
-		late |=3D unwinds && !initial->subprogs[s].did_unwind &&
-			bpf_subprog_is_global(env, s);
-		sub->did_unwind =3D unwinds;
-	}
-	env->pads_late =3D late;
-}
-
-For the main program (s =3D=3D 0), bpf_subprog_is_global(env, 0) is true, w=
-hile
-initial->subprogs[0].did_unwind remains false across pass restarts because
-check_funcs() only propagates did_unwind into initial->subprogs[i] for
-i >=3D 1.
-
-When a global subprog (s >=3D 1) speculatively triggers unwind_frame() on a
-loop whose guard is later dropped by bpf_flow_drop_guards(), and subprog 0
-has any kept site of its own, the s =3D=3D 0 iteration of settle_late_unwin=
-ds()
-sets env->pads_late =3D true. In pass 0 this forces an unnecessary pass
-restart; if reached on a later pass where bpf_flow_new_pass() no longer
-updates loop->guarded (flow->start_cnt >=3D 3), do_check_all() restarts the
-pass repeatedly until bpf_check_limits() fails with -E2BIG.
-
-Starting the loop in settle_late_unwinds() at s =3D 1 (or excluding s =3D=
-=3D 0
-from the late calculation) would avoid treating subprog 0 as a late-unwindi=
-ng
-global subprog.
+If a subprogram contains both a bounded loop and an arena access,
+sub->must_unwind stays true even though the subprogram only unwinds at the
+arena fault.  When that subprogram is used as a non-unwinding callback or
+called from a site with a landing pad conflict (such as a caller in nine
+RCU sections), subprog_cannot_unwind() or bpf_pads_settle() rejects the
+program with -EINVAL instead of calling skip_faults().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796099737.gi=
-t.memxor@gmail.com?part=3D39
+t.memxor@gmail.com?part=3D36
