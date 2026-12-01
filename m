@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094623;
-	b=qiqSfhIkAvtuVT7nPBvtPRkGs0CueW/NRhZIn5yCS3fLg94v3lcmcblnluKppQRNjB8B
-	 3iTMLysThPM+rzEgcA0QadtRvX5GdoG9qaUbrdT5JO3nSDheyTDEV0XuXgLuyZv4JlrZr
-	 eX/TEXy4El8d7NonbfD2gxEez15q29NrTtA38WUHaRTS3K2hbyCKqVSg3fC4cAMqUhdn3
-	 pGTqbq+mzAQaUSg4UhFF7ppWMLArKcCPwRQ/1V5gKCG1r1NRpYJOXH2S+/ea5i1OicelB
-	 /fIMqmYYIel5qoL1Lr8W6hf3einRYR7PTn7nId5iOWgOnImHTyyLkBGbte4sWPpxBCw==
+	t=1796094632;
+	b=sBeq2ron4DhsGAbBx+XQedd/BMzbY0sVpNdPC62/RVXZs9V//6llG+pV7ptNgWnOJIMs
+	 10bVfEOn5sLF0v+c3AvZGntcwveMcLWwaxgg/7ReaG7Cbxgi6PkgkZ/XtJ3IP/R1smpyU
+	 tUs1ARkA5IkgYCprZXyYMSJ5Z14GsfwbygTXj4O/gPeDqOJabS5609dfy2CaK47Q8mCp1
+	 /QXLtHcQR79gWQB+k1P0JMT9bcDV8wQYaxjO+FyhTufdLYtONuqax6M9iCX1lSeDOhB24
+	 /a8YLrJC/iYUqsbcB1g50LxJIHPCxecWpGADhaJqtpTQ3zmX14+gOt+xItUUi2TGgTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094623;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094632;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=KtvWorkX0G9YrG9dzUfn0l6wre6C6wBZlfwUzcMbNeI=;
-	b=ue4y9QbE3B8objNdF52Rjmw1VzXg3m+J5813j0iApH4ES2Il1lNve5S4RnWTKrUin56u
-	 meu6+aYa6FRQIpfDhaguc2a+SB/lXub2ZoNJ4+1e5kNmUmd1wkd+DpUzWLpqGDnpIlroJ
-	 4b9nxX5pnWWUqOhgUuem2OWDDxLlhDbFEPbL1n3RI4x86pOa4ZCikR+mlrbG4zv8Senws
-	 oGwp+0RIR65y3lnYjT3ENZ7LHapeCoqRI7ncbQugE1Rwn7seotCunAHO4II4uNKyF+9u0
-	 nyvKkMPzd8BFvrFGVvdZeHdsb3SObUnRA4/Du61dIL82axtLZiZDxLVHfMXg6gC8y9w==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=WTm92FlTnZ4onKXtXE8bdQStO05026F9bcqI2ruaTwg=;
+	b=FGFfqi8ogpStAXqwKSW19kUcS7aYH2MYHsOBzf3mCjHMUIuCyhz3RwYmSDj1ucP7CSjI
+	 3FxdeZFtWFf6heaPIcaUJBUwqYCznvBlXg027d/c5V5dg1H8fPRo9xggiVrm6ICryqgOi
+	 YkUXtl8ClQ+xp4BhvtgrzeX5e0GAdx/Ih/Giqw21VCW8b0x2BD4ktvylUkShsNv6sd4VY
+	 UugzR36iPsuO15Csw3bmXnf5XR/qhya8yRvV4Bp5CTSz9YHW7guOVx86wwpnloysvQqfm
+	 1esJ7GEI3muapidb52BIph4qgCfXlBVt7rujWNM8mMC8yehfUUQ9d2RzYliNKGUi5eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff1FGyJi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz0HmGLX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7C146606A320;
-	Tue,  1 Dec 2026 03:10:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id ABA9E606A327;
+	Tue,  1 Dec 2026 03:10:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff1FGyJi
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 647801F00893;
-	Tue,  1 Dec 2026 03:10:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz0HmGLX
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6E8F91F00919;
+	Tue,  1 Dec 2026 03:10:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094623;
-	bh=KtvWorkX0G9YrG9dzUfn0l6wre6C6wBZlfwUzcMbNeI=;
-	h=From:To:Cc:Subject:Date;
-	b=ff1FGyJi/LMUDGURyZwSvJq86WABTYYqr6+IO8d9S9PL/WRuht2FY23hsns4Nptw8
-	 p97hqr4leOAUeVTs8KLyscpAZTWR1jNr47OmP7SbdOrNlVh7HYqTWD1jGiol+QFN03
-	 7okxPxxQqE67lRLBkvxpd4BSwk/FgOnRtPG3sPdqDB07l8SZIA6PtBoyn/HsnTUPIo
-	 ZjC3iGuLCbpGobktI31H55NF99nW9ffMw6UwLLk8opWxSn8+5SbaEvCzVB1rtro/KJ
-	 0vomZdJwvwRn6NKBMFNe/lAzqG+wsDnrrszGhiSTgRiCPxGb3DPeWaSB5Qf+Csj7vd
-	 us7m9iU91UJNg==
+	s=k20260515; t=1796094631;
+	bh=WTm92FlTnZ4onKXtXE8bdQStO05026F9bcqI2ruaTwg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Bz0HmGLXmBZugyhCgcALwRiK2Tq5N7s3jV8EfCeeVJ483BdG/Mx0/sJS5A8S8Wc2k
+	 Iju/Oh+JbH8jcHG6AsgdivmDzCdQpr2M7tKPeULTRw/j3uoqEb/z8xeePFRHV2QRWS
+	 KGzAp44yKawLSRrh0u+kKQF5RohIeLpCGH9+yXFo3+1CxyDNjCm7qR3JruaPy275Gx
+	 QbC5mNfFObyaAkIwQ0/b9tpk0+a187GctOAOHjUQBiVjRyH2/Kj1vIu7jhfM3Xa89R
+	 xSjp9cVousZwskcpoqIRMaQICqWOTAu3ZG4kEHYZKOg7gTGdcsDf5s1pQw9u7OAL+z
+	 a8haHh2otN2bQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,10 +117,12 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 00/29] nsexec: Staged namespace execution
-Date: Tue,  1 Dec 2026 05:09:32 +0200
-Message-ID: <20261201031002.593830-1-jarkko@kernel.org>
+Subject: [RFC PATCH v9 02/29] userns: Add userns_set_idmap() system call
+Date: Tue,  1 Dec 2026 05:09:34 +0200
+Message-ID: <20261201031002.593830-3-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
+References: <20261201031002.593830-1-jarkko@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -130,494 +132,382 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MOTIVATION
-==========
+Configuring UID, GID, and project ID mappings currently requires writing
+formatted text to /proc/<pid>/{uid_map,gid_map,projid_map,setgroups},
+which depends on a live task in /proc and enforces write(2) file-opener
+CAP_SETUID/CAP_SETGID checks that prevent passing an unprivileged userns
+file descriptor over SCM_RIGHTS to a dedicated CAP_SETUID/CAP_SETGID
+mapping helper.
 
-Self-modifying uninitialized state in containers is probably one of the
-biggest security challenges we have at the moment.
+Add userns_set_idmap() to atomically configure setgroups policy and UID,
+GID, and project ID extents directly on a CLONE_NEWUSER nsfs file
+descriptor. Expose USERNS_SETGROUPS_ALLOWED in uapi/linux/nsfs.h as the
+flags bitmask when installing a GID mapping so setgroups(2) is disabled
+by default unless explicitly preserved. Require CAP_SYS_ADMIN over the
+target user namespace in either the caller's or the file opener's
+credentials, and check parent ID-range capabilities strictly against the
+caller's credentials.
 
-The primitives for namespaces, credentials, and mounts were designed to be
-invoked from inside the process being isolated, one step at a time.
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+ include/linux/syscalls.h       |   4 +
+ include/linux/user_namespace.h |   2 -
+ include/uapi/linux/nsfs.h      |  46 +++++++
+ kernel/sys_ni.c                |   1 +
+ kernel/user_namespace.c        | 226 +++++++++++++++++++++++++++++++++
+ 5 files changed, 277 insertions(+), 2 deletions(-)
 
-Container runtimes and sandboxes (runc, systemd-nspawn, bubblewrap, etc.)
-approach the problem with a chain of short-lived helper processes, which
-are managed by pausing them behind pipes or socket pairs.
-
-While this is happening, the parent process does the whole shebang of
-obscure management tasks:
-
-1. Writes /proc/<pid>/uid_map and /proc/<pid>/gid_map.
-2. Clones the host's entire mount table only to tear it back down with
-   pivot_root() and fork yet again before PID 1 can finally call execve().
-
-   runc has one of the worst-case scenarios in this regard given that the
-   Go runtime is always multi-threaded. This disallows calling
-   unshare(CLONE_NEWUSER | CLONE_NEWNS) or setns(CLONE_NEWUSER) directly
-   from Go. The workaround addressing this is based on a C trampoline.
-
-I.e., packing the cargo happens exactly at the time when the ship is
-lifting the anchor and detaching from the harbor, and with the current
-syscall API there's no common-sense way around this.
-
-For what it is worth, any practical cryptography such as authenticated
-measurement is also not doable, because the primitives can only measure a
-static and immutable target.
-
-OVERVIEW
-========
-
-If the root of the problem is that an isolated process has to assemble its
-own prison from the inside while already running, the natural alternative
-is to invert the sequence: construct the entire execution environment from
-the outside while it is still inert, and only spawn a process once setup
-is complete.
-
-Building on David Howells' earlier work on kernel container objects [1],
-this series introduces nsexec: an anonymous-inode control descriptor that
-splits namespace setup and process execution into distinct build and live
-phases.
-
-Opening an nsexec descriptor allocates a fresh user namespace together
-with a detached set of mount, PID, UTS, IPC, network, cgroup, and time
-namespaces. Crucially, the mount namespace starts completely empty
-(CLONE_EMPTY_MNTNS) rather than cloning the caller's mount table, and no
-task exists inside any of the new namespaces during the build phase
-(NSEXEC_INIT).
-
-Because the caller's own credentials, root directory, and thread group are
-never mutated during construction, even a multi-threaded runtime such as Go
-can drive the entire setup directly over file descriptors without helper
-processes or C trampolines. Rather than introducing a parallel namespace
-API, nsexec plugs into existing descriptor-based syscalls for ID mapping,
-filesystem configuration, mount placement, process creation, waiting, and
-signaling.
-
-[1] https://lwn.net/Articles/780364/
-
-SOLUTION
-========
-
-The standalone primitives at the front of the series (patches 01-09) make
-both user namespaces and mount namespaces configurable via nsfs file
-descriptors without a paused child task, while the remaining patches tie
-them together around the nsexec lifecycle.
-
-1. Allocating namespaces and programming ID maps
-
-A manager begins by calling nsexec_open(), which returns a close-on-exec
-control descriptor in NSEXEC_INIT. While in this build phase, the manager
-can optionally opt individual cgroup, IPC, UTS, network, or time
-namespaces into existing nsfs descriptors via ioctl(NSEXEC_SHARE_NSFD), or
-extract nsfs descriptors for member namespaces via ioctl(NSEXEC_GET_NSFD).
-
-Instead of formatting text into /proc/<pid>/uid_map and gid_map while a
-helper blocks on a pipe, userns_set_idmap() programs UID, GID, and project
-ID extents (along with USERNS_SETGROUPS_ALLOWED) atomically on the user
-namespace descriptor:
-
-    nsexec_fd = nsexec_open(NSEXEC_AUTOKILL);
-    userns_fd = ioctl(nsexec_fd, NSEXEC_GET_NSFD, CLONE_NEWUSER);
-    mntns_fd  = ioctl(nsexec_fd, NSEXEC_GET_NSFD, CLONE_NEWNS);
-
-    struct userns_idmap_extent ext = {
-            .first = 0,
-            .lower_first = 1000,
-            .count = 1,
-    };
-    struct userns_idmap map = {
-            .nr_uid_extents = 1,
-            .nr_gid_extents = 1,
-            .uid_extents = (__u64)(uintptr_t)&ext,
-            .gid_extents = (__u64)(uintptr_t)&ext,
-    };
-
-    userns_set_idmap(userns_fd, &map, sizeof(map), 0);
-
-Parent ID ranges are authorized against the caller of userns_set_idmap(),
-allowing an unprivileged runtime to pass userns_fd over SCM_RIGHTS to a
-privileged mapping helper without keeping an embryonic child alive.
-
-2. Assembling the mount tree without pivot_root()
-
-With ID mappings in place, superblocks can be instantiated directly inside
-the nsexec's user, network, PID (proc), and IPC (mqueue) namespaces by
-binding a mount-API context via FSCONFIG_SET_NSEXEC. Filesystems opt into
-unprivileged delegation with FS_NSEXEC_MOUNT (tmpfs, ramfs, devpts, proc,
-and mqueue) or FS_USERNS_DELEGATABLE.
-
-To populate the empty mount namespace without entering it, move_mount()
-learns two flags: MOVE_MOUNT_T_MNTNS resolves to_dfd as a mount namespace
-descriptor (attaching "/" onto its nullfs root once, and resolving
-relative paths beneath that root thereafter), and MOVE_MOUNT_CLONE
-recursively bind-clones a source tree without requiring OPEN_TREE_CLONE or
-host CAP_SYS_ADMIN:
-
-    fs_fd = fsopen("tmpfs", FSOPEN_CLOEXEC);
-    fsconfig(fs_fd, FSCONFIG_SET_NSEXEC, NULL, NULL, nsexec_fd);
-    fsconfig(fs_fd, FSCONFIG_CMD_CREATE, NULL, NULL, 0);
-    root_fd = fsmount(fs_fd, FSMOUNT_CLOEXEC, 0);
-
-    mkdirat(root_fd, "usr", 0755);
-    move_mount(root_fd, "", mntns_fd, "/",
-               MOVE_MOUNT_F_EMPTY_PATH | MOVE_MOUNT_T_MNTNS);
-    move_mount(AT_FDCWD, "/usr", mntns_fd, "usr",
-               MOVE_MOUNT_T_MNTNS | MOVE_MOUNT_CLONE);
-
-Mounts crossing user namespace boundaries are locked with MNT_LOCKED, and
-LSMs mediate MOVE_MOUNT_CLONE as MS_BIND | MS_REC. The same
-MOVE_MOUNT_T_MNTNS path remains available after boot for live mount
-hotplug, which workloads can observe via fanotify(FAN_MNT_ATTACH) and
-statmount().
-
-3. Spawning PID 1 and supervising the lifecycle
-
-Once "/" has been installed, clone3() with CLONE_INTO_NSEXEC spawns the
-first child directly into the configured environment as PID 1,
-transitioning the descriptor from NSEXEC_INIT through NSEXEC_FORKING to
-NSEXEC_RUNNING:
-
-    struct clone_args args = {
-            .flags = CLONE_INTO_NSEXEC,
-            .nsexec = nsexec_fd,
-    };
-
-    pid = clone3(&args, sizeof(args));
-    if (pid == 0)
-            execve("/sbin/init", argv, envp);
-
-    waitid(P_NSEXEC, nsexec_fd, &info, WEXITED);
-
-Subsequent CLONE_INTO_NSEXEC calls join the running PID namespace directly
-for management or diagnostic sessions. To prevent half-transitioned task
-state, CLONE_VM, CLONE_FILES, CLONE_FS, and CLONE_SIGHAND are rejected;
-when the caller originates outside the target user namespace,
-exec_state->user_ns stays anchored in that outer namespace with
-dumpability reset to suid_dumpable until execve(), blocking member tasks
-from tracing the child or reading /proc/<pid>/{exe,mem,fd}.
-
-At runtime, pidfd_send_signal() broadcasts signals across member thread
-groups, poll() reports EPOLLHUP once PID 1 exits and the PID namespace is
-reaped, and waitid(P_NSEXEC) reads init's exit status without consuming
-it. Dedicated LSM hooks (wired into Landlock and BPF LSM) mediate
-allocation, namespace sharing, process entry, and signaling.
-
-Experimental userspace support with runtime fallback on older kernels is
-maintained for systemd [2], bubblewrap [3], and podman [4], integrated end
-to end in linux-tpmdd-test [5].
-
-[2] https://github.com/jarkkojs/systemd/commits/nsexec
-[3] https://github.com/jarkkojs/bubblewrap/commits/nsexec
-[4] https://github.com/jarkkojs/podman/commits/nsexec
-[5] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/
-
-CHANGES
-=======
-
-v9:
-- The main theme is the refactorization of userland_open() into nsexec()
-  and rewriting the cover letter to be focused on execution rather than
-  data structures, as latter should be only consequence of the former.
-- Rewrite the kselftest as a seed-replayable model-based fuzzer.
-- Rename userland to nsexec across syscalls, ioctls, clone3(), waitid(),
-  fsconfig(), LSM hooks, documentation, selftests, and MAINTAINERS.
-- Rename USERLAND_KILL_ON_CLOSE to NSEXEC_AUTOKILL and drop
-  USERLAND_CLOEXEC in favor of unconditional O_CLOEXEC on nsexec_open().
-- Recheck CAP_SYS_ADMIN on fc->user_ns after ->set_nsexec(), gate
-  FSCONFIG_SET_NSEXEC on CONFIG_NSEXEC, preserve proc and mqueue
-  namespaces on FS_CONTEXT_FOR_RECONFIGURE, and validate proc gid= against
-  fc->user_ns via fsparam_gid().
-- NOTE: Despite the patch set size grows, the feature size does not,
-  which is about 2400 lines added and 260 removed. This patch set is
-  dominated by the Python test suite (for a good reason).
-
-v8:
-- Pass MOVE_MOUNT_* flags to security_move_mount(), mediate
-  MOVE_MOUNT_CLONE as MS_BIND | MS_REC in AppArmor, and enforce Landlock
-  namespace restrictions on userland entry and sharing (Sashiko).
-- Move USERLAND_ALL_FLAGS out of uAPI, rename USERLAND_CLOSE_ON_EXEC to
-  USERLAND_CLOEXEC, drop unused userland_copy(), userland_exit(), and
-  fsconfig_set_userland() code, and reset exec_state->dumpable whenever
-  exec_state->user_ns originates outside the target user namespace
-  (Sashiko, Askar Safin).
-- Fix sys_userns_set_idmap() kernel-doc range syntax and document
-  CLONE_INTO_USERLAND pre-execve() ptrace_may_access() isolation
-  (Sashiko, Askar Safin).
-- Route unshare() and setns() via ctypes for Python 3.9 compatibility,
-  isolate /tmp mount propagation when running as root, and derive the
-  E2BIG buffer size from SC_PAGE_SIZE in selftests/userland (Sashiko).
-
-v7:
-- Move userland_copy() outside tasklist_lock, loop in userland_waitid()
-  across bootstrap retries, defer fsmount() may_mount() on
-  userland_bound contexts, and clean up mount/idmap helpers (Sashiko).
-- Move userland.rst prose into modular kernel-doc comments, document
-  ->set_userland() in mount_api.rst, and harden selftests/userland for
-  x32/i386, CONFIG_TIME_NS=n, and SOCK_SEQPACKET fd passing (Sashiko).
-
-v6:
-- Rename rootns to userland, replace ROOTNS_WAIT and ROOTNS_KILL ioctls
-  with waitid(P_USERLAND) and pidfd_send_signal(), and add
-  USERLAND_SHARE_NSFD plus security_userland_share().
-- Gate FSCONFIG_SET_USERLAND on FS_USERLAND_MOUNT, pass
-  USERNS_SETGROUPS_ALLOWED via syscall flags, bound userns_set_idmap()
-  size to PAGE_SIZE, and tighten mount and pidns checks (Sashiko).
-
-v5:
-- Split standalone fd-based user and mount namespace setup ahead of core
-  control object patches, and add userns_set_idmap() (Andy Lutomirski)
-  plus MOVE_MOUNT_CLONE.
-
-v4:
-- Consolidate control syscalls into an anonymous-inode fd, add LSM hooks
-  and bpf_lsm wiring, disallow CLONE_VM, and rewrite kselftests in
-  Python (Sashiko).
-
-v3:
-- Replace MOVE_MOUNT_T_ROOTNS_ROOT with MOVE_MOUNT_T_MNTNS, add
-  GET_NSFD ioctl, and support unprivileged FSCONFIG_SET_ROOTNS mount
-  configuration (Andy Lutomirski, Sashiko).
-
-v2:
-- Rely on user_namespace ownership for setns() isolation and replace
-  rootns_enter() with clone3() entry (Andy Lutomirski).
-
-VERSIONS
-========
-
-v8: https://lore.kernel.org/linux-fsdevel/20261128235808.2369970-1-jarkko@kernel.org/
-v7: https://lore.kernel.org/linux-fsdevel/20261122193539.3334213-1-jarkko@kernel.org/
-v6: https://lore.kernel.org/linux-fsdevel/20261122011809.2667684-1-jarkko@kernel.org/
-v5: https://lore.kernel.org/linux-fsdevel/20261121000844.1863324-1-jarkko@kernel.org/
-v4: https://lore.kernel.org/linux-fsdevel/20261119224312.1037966-1-jarkko@kernel.org/
-v3: https://lore.kernel.org/linux-fsdevel/20261118193539.240065-1-jarkko@kernel.org/
-v2: https://lore.kernel.org/linux-fsdevel/20261117231352.3816603-1-jarkko@kernel.org/
-v1: https://lore.kernel.org/linux-fsdevel/20261117050841.3289652-1-jarkko@kernel.org/
-
-Cc: bpf@vger.kernel.org
-Cc: containers@lists.linux.dev
-Cc: linux-api@vger.kernel.org
-Cc: linux-arch@vger.kernel.org
-Cc: linux-doc@vger.kernel.org
-Cc: linux-fsdevel@vger.kernel.org
-Cc: linux-integrity@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-kselftest@vger.kernel.org
-Cc: linux-mm@kvack.org
-Cc: linux-security-module@vger.kernel.org
-Cc: Aleksa Sarai <aleksa@amutable.com>
-Cc: Alexander Mikhalitsyn <alex@amutable.com>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Alexei Starovoitov <ast@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: Andrii Nakryiko <andrii@kernel.org>
-Cc: Andy Lutomirski <luto@amacapital.net>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Ben Segall <bsegall@google.com>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Daniel Borkmann <daniel@iogearbox.net>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: David Howells <dhowells@redhat.com>
-Cc: David Woodhouse <dwmw2@infradead.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
-Cc: Eduard Zingerman <eddyz87@gmail.com>
-Cc: Emil Tsalapatis <emil@etsalapatis.com>
-Cc: Eric Biggers <ebiggers@kernel.org>
-Cc: Georgia Garcia <georgia.garcia@canonical.com>
-Cc: Giuseppe Scrivano <giuseppe@scrivano.org>
-Cc: "Günther Noack" <gnoack@google.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Ihor Solodrai <ihor.solodrai@linux.dev>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: James Morris <jmorris@namei.org>
-Cc: Jan Kara <jack@suse.cz>
-Cc: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Jeff Layton <jlayton@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: John Johansen <john.johansen@canonical.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: Juri Lelli <juri.lelli@redhat.com>
-Cc: Kees Cook <kees@kernel.org>
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: KP Singh <kpsingh@kernel.org>
-Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: Lennart Poettering <lennart@poettering.net>
-Cc: "Liam R. Howlett" <liam@infradead.org>
-Cc: Manfred Spraul <manfred@colorfullife.com>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>
-Cc: Matt Bobrowski <matt@bobrowski.net>
-Cc: Mel Gorman <mgorman@suse.de>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: "Mickaël Salaün" <mic@digikod.net>
-Cc: Mickaël Salaün <mic@digikod.net>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Neal Gompa <neal@gompa.dev>
-Cc: Oleg Nesterov <oleg@redhat.com>
-Cc: Paul Moore <paul@paul-moore.com>
-Cc: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>
-Cc: Serge Hallyn <sergeh@kernel.org>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Song Liu <song@kernel.org>
-Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>
-Cc: Valentin Schneider <vschneid@redhat.com>
-Cc: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Yonghong Song <yonghong.song@linux.dev>
-Cc: Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-
-Jarkko Sakkinen (29):
-  userns: Factor out idmap validation and commit helpers
-  userns: Add userns_set_idmap() system call
-  arch: Wire up userns_set_idmap() system call
-  mount: Add mnt_ns_get_root()
-  mount: Enforce mount_too_revealing() for foreign mntns
-  mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
-  security: Pass flags to security_move_mount()
-  mount: Support MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS
-  apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
-  userns: Factor out install_user_ns_cred()
-  nsproxy: Expose create_new_namespaces()
-  nsexec: Add core infrastructure
-  nsexec: Track init lifecycle via copy_process() and pid_namespace
-  nsexec: Add nsexec_open() system call
-  nsexec: Add NSEXEC_GET_NSFD ioctl
-  nsexec: Add NSEXEC_SHARE_NSFD ioctl
-  exit: Support P_NSEXEC in waitid()
-  signal: Support nsexec fds in pidfd_send_signal()
-  fork: Support CLONE_INTO_NSEXEC in clone3()
-  fs: Support FSCONFIG_SET_NSEXEC in fsconfig()
-  proc: Implement ->set_nsexec() fs_context operation
-  ipc/mqueue: Implement ->set_nsexec() fs_context operation
-  security: Add nsexec LSM hooks
-  landlock: Enforce namespace use restrictions on nsexec
-  bpf: Register nsexec LSM hooks
-  arch: Wire up nsexec_open() system call
-  docs: Document nsexec uAPI
-  selftests/nsexec: Add nsexec test suite
-  MAINTAINERS: Add entry for NSEXEC
-
- Documentation/filesystems/mount_api.rst       |   35 +-
- Documentation/userspace-api/index.rst         |    1 +
- .../userspace-api/ioctl/ioctl-number.rst      |    1 +
- Documentation/userspace-api/nsexec.rst        |   77 +
- MAINTAINERS                                   |   11 +
- arch/alpha/kernel/syscalls/syscall.tbl        |    2 +
- arch/arm/tools/syscall.tbl                    |    2 +
- arch/arm64/tools/syscall_32.tbl               |    2 +
- arch/m68k/kernel/syscalls/syscall.tbl         |    2 +
- arch/microblaze/kernel/syscalls/syscall.tbl   |    2 +
- arch/mips/kernel/syscalls/syscall_n32.tbl     |    2 +
- arch/mips/kernel/syscalls/syscall_n64.tbl     |    2 +
- arch/mips/kernel/syscalls/syscall_o32.tbl     |    2 +
- arch/parisc/kernel/syscalls/syscall.tbl       |    2 +
- arch/powerpc/kernel/syscalls/syscall.tbl      |    2 +
- arch/s390/kernel/syscalls/syscall.tbl         |    2 +
- arch/sh/kernel/syscalls/syscall.tbl           |    2 +
- arch/sparc/kernel/syscalls/syscall.tbl        |    2 +
- arch/x86/entry/syscalls/syscall_32.tbl        |    2 +
- arch/x86/entry/syscalls/syscall_64.tbl        |    2 +
- arch/xtensa/kernel/syscalls/syscall.tbl       |    2 +
- fs/devpts/inode.c                             |    8 +-
- fs/filesystems.c                              |   15 +
- fs/fs_context.c                               |   21 +-
- fs/fsopen.c                                   |  131 +-
- fs/internal.h                                 |    7 +-
- fs/namespace.c                                |  376 ++-
- fs/pnode.c                                    |    7 +-
- fs/pnode.h                                    |    3 +-
- fs/proc/root.c                                |   61 +-
- fs/ramfs/inode.c                              |    2 +-
- include/linux/cred.h                          |    4 +-
- include/linux/fs.h                            |    1 +
- include/linux/fs_context.h                    |    6 +
- include/linux/lsm_hook_defs.h                 |   10 +-
- include/linux/lsm_hooks.h                     |    3 +
- include/linux/mnt_namespace.h                 |    2 +
- include/linux/nsexec.h                        |  136 +
- include/linux/nsfs.h                          |    1 +
- include/linux/nsproxy.h                       |    8 +-
- include/linux/pid_namespace.h                 |    4 +
- include/linux/sched/task.h                    |    6 +
- include/linux/security.h                      |   43 +-
- include/linux/syscalls.h                      |    5 +
- include/linux/user_namespace.h                |    9 +-
- include/uapi/asm-generic/unistd.h             |   10 +-
- include/uapi/linux/mount.h                    |    5 +-
- include/uapi/linux/nsexec.h                   |   55 +
- include/uapi/linux/nsfs.h                     |   46 +
- include/uapi/linux/sched.h                    |    5 +
- include/uapi/linux/wait.h                     |    1 +
- init/Kconfig                                  |   10 +
- ipc/mqueue.c                                  |   28 +-
- kernel/Makefile                               |    2 +
- kernel/bpf/bpf_lsm.c                          |   11 +
- kernel/cred.c                                 |   20 +-
- kernel/exit.c                                 |    4 +
- kernel/fork.c                                 |   85 +-
- kernel/nsexec.c                               |  760 +++++
- kernel/nsproxy.c                              |   15 +-
- kernel/pid_namespace.c                        |    2 +
- kernel/signal.c                               |    4 +
- kernel/sys_ni.c                               |    4 +
- kernel/user_namespace.c                       |  459 ++-
- mm/shmem.c                                    |    5 +-
- scripts/syscall.tbl                           |    2 +
- security/apparmor/include/mount.h             |    2 +-
- security/apparmor/include/path.h              |    1 +
- security/apparmor/lsm.c                       |    4 +-
- security/apparmor/mount.c                     |   50 +-
- security/apparmor/path.c                      |    6 +-
- security/apparmor/policy_unpack.c             |    6 +-
- security/landlock/fs.c                        |    3 +-
- security/landlock/ns.c                        |   63 +-
- security/lsm_init.c                           |    6 +
- security/security.c                           |   79 +-
- security/selinux/hooks.c                      |    2 +-
- tools/include/uapi/asm-generic/unistd.h       |   10 +-
- .../perf/arch/arm/entry/syscalls/syscall.tbl  |    2 +
- .../arch/mips/entry/syscalls/syscall_n64.tbl  |    2 +
- .../arch/powerpc/entry/syscalls/syscall.tbl   |    2 +
- .../perf/arch/s390/entry/syscalls/syscall.tbl |    2 +
- tools/perf/arch/sh/entry/syscalls/syscall.tbl |    2 +
- .../arch/sparc/entry/syscalls/syscall.tbl     |    2 +
- .../arch/x86/entry/syscalls/syscall_32.tbl    |    2 +
- .../arch/x86/entry/syscalls/syscall_64.tbl    |    2 +
- .../arch/xtensa/entry/syscalls/syscall.tbl    |    2 +
- tools/scripts/syscall.tbl                     |    2 +
- tools/testing/selftests/Makefile              |    1 +
- tools/testing/selftests/nsexec/Makefile       |    7 +
- tools/testing/selftests/nsexec/cells.py       | 1560 +++++++++
- tools/testing/selftests/nsexec/config         |   13 +
- tools/testing/selftests/nsexec/machine.py     |  333 ++
- tools/testing/selftests/nsexec/oracle.py      |  386 +++
- tools/testing/selftests/nsexec/selftest.py    | 2887 +++++++++++++++++
- tools/testing/selftests/nsexec/settings       |    1 +
- tools/testing/selftests/nsexec/test_smoke.sh  |   11 +
- 97 files changed, 7745 insertions(+), 265 deletions(-)
- create mode 100644 Documentation/userspace-api/nsexec.rst
- create mode 100644 include/linux/nsexec.h
- create mode 100644 include/uapi/linux/nsexec.h
- create mode 100644 kernel/nsexec.c
- create mode 100644 tools/testing/selftests/nsexec/Makefile
- create mode 100644 tools/testing/selftests/nsexec/cells.py
- create mode 100644 tools/testing/selftests/nsexec/config
- create mode 100644 tools/testing/selftests/nsexec/machine.py
- create mode 100644 tools/testing/selftests/nsexec/oracle.py
- create mode 100755 tools/testing/selftests/nsexec/selftest.py
- create mode 100644 tools/testing/selftests/nsexec/settings
- create mode 100755 tools/testing/selftests/nsexec/test_smoke.sh
-
-
-base-commit: fd7e96c6c90bb18c9b23f2bbfbbde4d89ac6d88a
---
+diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
+index 552d9710a0d5..72308cc11908 100644
+--- a/include/linux/syscalls.h
++++ b/include/linux/syscalls.h
+@@ -77,6 +77,7 @@ struct cachestat;
+ struct statmount;
+ struct mnt_id_req;
+ struct ns_id_req;
++struct userns_idmap;
+ struct xattr_args;
+ struct file_attr;
+ 
+@@ -909,6 +910,9 @@ asmlinkage long sys_clock_adjtime32(clockid_t which_clock,
+ 				struct old_timex32 __user *tx);
+ asmlinkage long sys_syncfs(int fd);
+ asmlinkage long sys_setns(int fd, int nstype);
++asmlinkage long sys_userns_set_idmap(int fd,
++				     const struct userns_idmap __user *map,
++				     size_t size, unsigned int flags);
+ asmlinkage long sys_pidfd_open(pid_t pid, unsigned int flags);
+ asmlinkage long sys_sendmmsg(int fd, struct mmsghdr __user *msg,
+ 			     unsigned int vlen, unsigned flags);
+diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
+index 91232053775d..b4a50edfe003 100644
+--- a/include/linux/user_namespace.h
++++ b/include/linux/user_namespace.h
+@@ -35,8 +35,6 @@ struct uid_gid_map { /* 64 bytes -- 1 cache line */
+ 	};
+ };
+ 
+-#define USERNS_SETGROUPS_ALLOWED 1UL
+-
+ #define USERNS_INIT_FLAGS USERNS_SETGROUPS_ALLOWED
+ 
+ struct ucounts;
+diff --git a/include/uapi/linux/nsfs.h b/include/uapi/linux/nsfs.h
+index e5909266ec3f..f919b19a2c74 100644
+--- a/include/uapi/linux/nsfs.h
++++ b/include/uapi/linux/nsfs.h
+@@ -44,6 +44,52 @@ struct mnt_ns_info {
+ #define NS_GET_MNTNS_ID		_IOR(NSIO, 5,  __u64)
+ #define NS_GET_ID		_IOR(NSIO, 13, __u64)
+ 
++/**
++ * struct userns_idmap_extent - Single ID mapping range for userns_set_idmap()
++ * @first: First ID inside the target user namespace.
++ * @lower_first: First ID inside the parent user namespace.
++ * @count: Number of consecutive IDs in the range.
++ * @reserved: Reserved for future use; must be zero.
++ */
++struct userns_idmap_extent {
++	__u32 first;
++	__u32 lower_first;
++	__u32 count;
++	__u32 reserved;
++};
++
++/**
++ * enum userns_flags - User namespace flags
++ * @USERNS_SETGROUPS_ALLOWED: Allow setgroups(2) inside the user namespace
++ *                            once its GID mapping is established.
++ */
++enum userns_flags {
++	USERNS_SETGROUPS_ALLOWED	= (1 << 0),
++};
++
++/**
++ * struct userns_idmap - Arguments for userns_set_idmap()
++ * @nr_uid_extents: Number of entries in @uid_extents.
++ * @nr_gid_extents: Number of entries in @gid_extents.
++ * @nr_projid_extents: Number of entries in @projid_extents.
++ * @reserved: Reserved for future use; must be zero.
++ * @uid_extents: User pointer to array of &struct userns_idmap_extent for UIDs.
++ * @gid_extents: User pointer to array of &struct userns_idmap_extent for GIDs.
++ * @projid_extents: User pointer to array of &struct userns_idmap_extent for
++ *                  project IDs.
++ */
++struct userns_idmap {
++	__u32 nr_uid_extents;
++	__u32 nr_gid_extents;
++	__u32 nr_projid_extents;
++	__u32 reserved;
++	__aligned_u64 uid_extents;
++	__aligned_u64 gid_extents;
++	__aligned_u64 projid_extents;
++};
++
++#define USERNS_IDMAP_SIZE_VER0 40 /* sizeof first published struct */
++
+ enum init_ns_ino {
+ 	IPC_NS_INIT_INO		= 0xEFFFFFFFU,
+ 	UTS_NS_INIT_INO		= 0xEFFFFFFEU,
+diff --git a/kernel/sys_ni.c b/kernel/sys_ni.c
+index c8be0abaa407..e3202e7cc2a1 100644
+--- a/kernel/sys_ni.c
++++ b/kernel/sys_ni.c
+@@ -172,6 +172,7 @@ COND_SYSCALL_COMPAT(fadvise64_64);
+ COND_SYSCALL(lsm_get_self_attr);
+ COND_SYSCALL(lsm_set_self_attr);
+ COND_SYSCALL(lsm_list_modules);
++COND_SYSCALL(userns_set_idmap);
+ 
+ /* CONFIG_MMU only */
+ COND_SYSCALL(swapon);
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index caba2ac33077..e5054e273e93 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -22,7 +22,11 @@
+ #include <linux/fs_struct.h>
+ #include <linux/bsearch.h>
+ #include <linux/sort.h>
++#include <linux/file.h>
+ #include <linux/nstree.h>
++#include <linux/proc_fs.h>
++#include <linux/syscalls.h>
++#include <uapi/linux/nsfs.h>
+ 
+ static struct kmem_cache *user_ns_cachep __ro_after_init;
+ static DEFINE_MUTEX(userns_state_mutex);
+@@ -1176,6 +1180,228 @@ static ssize_t map_write(struct file *file, const char __user *buf,
+ 	return ret;
+ }
+ 
++static bool caller_idmap_permitted(struct user_namespace *ns, int cap_setid,
++				   unsigned long ns_flags,
++				   const struct uid_gid_map *new_map)
++{
++	const struct cred *cred = current_cred();
++
++	if (cap_setid == CAP_SETUID && idmap_maps_root(new_map)) {
++		if (cred->user_ns == ns) {
++			if (!ns->parent_could_setfcap)
++				return false;
++		} else {
++			if (!ns_capable(ns->parent, CAP_SETFCAP))
++				return false;
++		}
++	}
++
++	if (unpriv_idmap_permitted(ns, cred, cap_setid, ns_flags, new_map))
++		return true;
++
++	if (!cap_valid(cap_setid))
++		return ns_capable(ns, CAP_SYS_ADMIN) ||
++		       ns_capable(ns->parent, CAP_SETUID);
++
++	return ns_capable(ns->parent, cap_setid);
++}
++
++static int prepare_caller_idmap(struct user_namespace *ns, int cap_setid,
++				unsigned long ns_flags,
++				struct uid_gid_map *new_map,
++				struct uid_gid_map *parent_map)
++{
++	if (!caller_idmap_permitted(ns, cap_setid, ns_flags, new_map))
++		return -EPERM;
++
++	return resolve_new_idmap(new_map, parent_map);
++}
++
++static int parse_user_idmap_extents(__u64 uptr, __u32 nr_extents,
++				    struct uid_gid_map *new_map)
++{
++	const struct userns_idmap_extent __user *uext = u64_to_user_ptr(uptr);
++	unsigned int i;
++	int ret;
++
++	if (!nr_extents || nr_extents > UID_GID_MAP_MAX_EXTENTS || !uptr)
++		return -EINVAL;
++
++	for (i = 0; i < nr_extents; i++) {
++		struct userns_idmap_extent kext;
++		struct uid_gid_extent extent;
++
++		if (copy_from_user(&kext, &uext[i], sizeof(kext)))
++			return -EFAULT;
++		if (kext.reserved)
++			return -EINVAL;
++
++		extent.first = kext.first;
++		extent.lower_first = kext.lower_first;
++		extent.count = kext.count;
++
++		ret = validate_and_insert_extent(new_map, &extent);
++		if (ret < 0)
++			return ret;
++	}
++	return 0;
++}
++
++/**
++ * sys_userns_set_idmap - Configure ID mappings on a user namespace fd
++ * @fd: File descriptor referencing a %CLONE_NEWUSER ``nsfs`` namespace
++ * @map: User pointer to &struct userns_idmap configuration
++ * @size: Size of @map structure in bytes (%USERNS_IDMAP_SIZE_VER0 to %PAGE_SIZE)
++ * @flags: Bitmask of &enum userns_flags values (%USERNS_SETGROUPS_ALLOWED)
++ *
++ * Atomically configure UID, GID, and project ID mappings (and, when
++ * @map->nr_gid_extents is non-zero, the %USERNS_SETGROUPS_ALLOWED policy) of
++ * @fd. Requires ``CAP_SYS_ADMIN`` over the target user namespace in the
++ * caller's or @fd opener's credentials, with parent ID ranges authorized
++ * against the caller's credentials.
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++SYSCALL_DEFINE4(userns_set_idmap, int, fd,
++		const struct userns_idmap __user *, map,
++		size_t, size, unsigned int, flags)
++{
++	struct uid_gid_map new_uid = {}, new_gid = {}, new_projid = {};
++	struct userns_idmap req = {};
++	struct ns_common *ns_common;
++	struct user_namespace *ns;
++	unsigned long new_flags;
++	struct file *filp;
++	bool file_ok;
++	int ret;
++
++	BUILD_BUG_ON(sizeof(struct userns_idmap) != USERNS_IDMAP_SIZE_VER0);
++
++	if (flags & ~USERNS_SETGROUPS_ALLOWED)
++		return -EINVAL;
++
++	CLASS(fd, f)(fd);
++	if (fd_empty(f))
++		return -EBADF;
++
++	filp = fd_file(f);
++	if (!proc_ns_file(filp))
++		return -EINVAL;
++
++	ns_common = get_proc_ns(file_inode(filp));
++	if (ns_common->ns_type != CLONE_NEWUSER)
++		return -EINVAL;
++	ns = to_user_ns(ns_common);
++
++	if (!map || size < USERNS_IDMAP_SIZE_VER0)
++		return -EINVAL;
++	if (unlikely(size > PAGE_SIZE))
++		return -E2BIG;
++	ret = copy_struct_from_user(&req, sizeof(req), map, size);
++	if (ret)
++		return ret;
++	if (req.reserved)
++		return -EINVAL;
++	if (!req.nr_uid_extents != !req.uid_extents ||
++	    !req.nr_gid_extents != !req.gid_extents ||
++	    !req.nr_projid_extents != !req.projid_extents)
++		return -EINVAL;
++	if (!req.nr_uid_extents && !req.nr_gid_extents &&
++	    !req.nr_projid_extents)
++		return -EINVAL;
++	if ((flags & USERNS_SETGROUPS_ALLOWED) && !req.nr_gid_extents)
++		return -EINVAL;
++
++	if (!ns->parent)
++		return -EPERM;
++	if (current_user_ns() != ns && current_user_ns() != ns->parent)
++		return -EPERM;
++
++	file_ok = (filp->f_cred->user_ns == ns ||
++		   filp->f_cred->user_ns == ns->parent) &&
++		  file_ns_capable(filp, ns, CAP_SYS_ADMIN);
++	if (!ns_capable(ns, CAP_SYS_ADMIN) && !file_ok)
++		return -EPERM;
++
++	if (req.nr_uid_extents) {
++		ret = parse_user_idmap_extents(req.uid_extents,
++					       req.nr_uid_extents, &new_uid);
++		if (ret < 0)
++			goto out_free;
++	}
++	if (req.nr_gid_extents) {
++		ret = parse_user_idmap_extents(req.gid_extents,
++					       req.nr_gid_extents, &new_gid);
++		if (ret < 0)
++			goto out_free;
++	}
++	if (req.nr_projid_extents) {
++		ret = parse_user_idmap_extents(req.projid_extents,
++					       req.nr_projid_extents,
++					       &new_projid);
++		if (ret < 0)
++			goto out_free;
++	}
++
++	mutex_lock(&userns_state_mutex);
++	new_flags = ns->flags;
++	ret = -EPERM;
++
++	if (req.nr_uid_extents && ns->uid_map.nr_extents != 0)
++		goto out_unlock;
++	if (req.nr_gid_extents && ns->gid_map.nr_extents != 0)
++		goto out_unlock;
++	if (req.nr_projid_extents && ns->projid_map.nr_extents != 0)
++		goto out_unlock;
++
++	if (req.nr_gid_extents) {
++		if ((flags & USERNS_SETGROUPS_ALLOWED) &&
++		    !(new_flags & USERNS_SETGROUPS_ALLOWED))
++			goto out_unlock;
++		if (!(flags & USERNS_SETGROUPS_ALLOWED))
++			new_flags &= ~USERNS_SETGROUPS_ALLOWED;
++	}
++
++	if (req.nr_uid_extents) {
++		ret = prepare_caller_idmap(ns, CAP_SETUID, new_flags, &new_uid,
++					   &ns->parent->uid_map);
++		if (ret < 0)
++			goto out_unlock;
++	}
++	if (req.nr_gid_extents) {
++		ret = prepare_caller_idmap(ns, CAP_SETGID, new_flags, &new_gid,
++					   &ns->parent->gid_map);
++		if (ret < 0)
++			goto out_unlock;
++	}
++	if (req.nr_projid_extents) {
++		ret = prepare_caller_idmap(ns, -1, new_flags, &new_projid,
++					   &ns->parent->projid_map);
++		if (ret < 0)
++			goto out_unlock;
++	}
++
++	if (new_flags != ns->flags)
++		WRITE_ONCE(ns->flags, new_flags);
++	if (req.nr_uid_extents)
++		commit_new_idmap(&ns->uid_map, &new_uid);
++	if (req.nr_gid_extents)
++		commit_new_idmap(&ns->gid_map, &new_gid);
++	if (req.nr_projid_extents)
++		commit_new_idmap(&ns->projid_map, &new_projid);
++
++	mutex_unlock(&userns_state_mutex);
++	return 0;
++
++out_unlock:
++	mutex_unlock(&userns_state_mutex);
++out_free:
++	free_new_idmap(&new_uid);
++	free_new_idmap(&new_gid);
++	free_new_idmap(&new_projid);
++	return ret;
++}
++
+ ssize_t proc_uid_map_write(struct file *file, const char __user *buf,
+ 			   size_t size, loff_t *ppos)
+ {
+-- 
 2.47.3
 
