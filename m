@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796103113;
-	b=MBsJszoKLFkqO8HkX8099lkGxP8ZqjiQ6SDBdZQXWTCc+DKFYbgcFPvk0i7pc1iMnK/1
-	 BwVLDm5/J9n95IA3r1ok0OyJ3u34Eg+zwQXxtzMWBSrU7I2KcrP+om7QMAveH03pQO10P
-	 oTcJQPo7heTma3AmbWrPcLOF8XYFzepiFYROX/e73hRmwfLrYO+fFbi/Xm8Sff3hiqp6w
-	 FaZsQ5wrULVATJlZK1e3EC6CRcgT4McUnZVJTy6c6ONcRCCnrUKDDFeySsYGqmDjLcTuB
-	 Q3OWccxo0rnb/OJbo7jdjEEx+dhMPtnDOTtwSPfeNZjQcgvwRCFcMX7Kv6OVETqGiqQ==
+	t=1796103660;
+	b=q2U8mYWEydD7jbDZCZ+05yxw1YfQBke4ifyUMDzXzul/V/Y28pxJaI2EpdwAfYik0LzV
+	 xDtJpYsd4ev7+1+nR487ItbBIhxcSDnygnZuDdRLGq3ByRYBdiHWVqNshtu8Mv2ATT6Ct
+	 TdpDmDmrqz054VJUnl+rL0w9cFAzjdvQwgs4YQ3ucM+PZN3hueN99nCGo4QLZlhlPSRRj
+	 qZ/lz2KmqEEOyQHVwR0LljOz1nZmla4X0LfljtUXJw1Qf3PifU0oIJLmmx4BONA4etMVa
+	 wrjg6IQ6e1koq3M5e9km+4z1+EZE6UgZ7rY7bjgeC4sx2X3TQ4De6vMaDTPU1evt5yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796103113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796103660;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zIHjRM3SVAjY0ODhhsflSRciP/l+KCL/UmyWMlVVpik=;
-	b=h0WIxIt7l6cu1dtIQ24N5ZJsUPQy0FHPz6wdyrcx0KsyVCZJooxcA6kuNpZeJ2K2CE5d
-	 d//7PC48xQAa6kn7qiA3gsJJhnnEjr9UhPYWbCmumsL6PGTODR6ZqcRPVHOtkBVxCu3cU
-	 6+L7MxAX0Umzm70133cck+IFs7IYH3AJem+nSlfI/Lt0841a2xhvR3Gwd9/pdIbOTFPeC
-	 8MhbJ2nmVhznBq9q6lufXzz/jplrATbsOAlWhxer6o3Ok0j6Un8zpPb66E8+axhrEd2Uv
-	 ZAAIndKg/5AW6IV6su+LXS7Su+F/hIx4iyokvlIjvCQg8BviFINxRp9LjvWM7MnZY2w==
+	bh=sLgKyaIX/LwRT0KlsPSsXefcNvV1+oZHU8OLr8+MLt4=;
+	b=HxXu0xaI/ROwH0pvg3aZgRSgsfas8Gm6FP7M4oyVR/8ofjKHI+8+a86jS2ydMedYXpsh
+	 bYTbtq7thTjg9j0/gVHZNNn3JXZcGfIIeLs4JLL5VzvLtsSMPOsNOO00VZelmwSiBvlRY
+	 nAl1MNhHOgEMWXmo3vQf4V26ELBzPQChSyqUXRZGb7WEIABmeP8L3rF2+Sg1MfBLPYk4U
+	 spD7jipaQwnyqCTK3Ofh01tYltsSv7ChW41NE22YBtEC0ImCgfqOX/7Fb6O0EENjQgDT+
+	 Vj16B7F7LVqknJWdqmudg0Ox0ePMSjYhl4msZwjKnQ1C8ZFoF7vghzqEe0zD3Vo0rGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+X4IL5p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpqrVCuv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96726606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:31:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D24C1606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:41:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+X4IL5p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC5511F00893;
-	Tue,  1 Dec 2026 05:31:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpqrVCuv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6648D1F000C1;
+	Tue,  1 Dec 2026 05:41:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796103113;
-	bh=zIHjRM3SVAjY0ODhhsflSRciP/l+KCL/UmyWMlVVpik=;
+	s=k20260515; t=1796103660;
+	bh=sLgKyaIX/LwRT0KlsPSsXefcNvV1+oZHU8OLr8+MLt4=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=W+X4IL5p2cQNrYyEnP1KWxzatW+bu+OlaFsijbTYbYonNSEA1nmvVDaNrGRizxSC6
-	 JY+Lpclb91WWtSFdktQN47XlrvjKR3tx08h9LJ/yuDE5aaby9akaRfPKbdZpssaPJK
-	 mcx0X9D6d/4mww7N5vXsqpwb/H5FEBtWgc9IIuSmK2On6DRNBzYm4fWmJKnC2SR/CZ
-	 g9xKYipEImaGT84v33qc3c0/TP6mA4rVqSW8pv75OMn+dCXX7r/D3KW5fxpIBcb1xa
-	 Zf7T6LXtttxVmOKCuhrUiqEc8ZYYCzoaheMhfqtLmvTBA4zlsPV8n8dr0scPm1t0dA
-	 mRdTPXHydp+IA==
-Message-ID: <sashiko-outbox-242601@kernel.org>
+	b=bpqrVCuvO+DUYb4QTJHvHdlMRoOdfOuLupj0hmWqKEEicyM+Cyx6okm2zlMfu5D9f
+	 6YvKtNZSiNx88gPrAIAdxRa+p3Fg6kJoLbGqAGiBKtUVP+i1dOydjfdNH14jyEVRLz
+	 7L1jBmhrdrL4ZkFR1D86p7uida+HmnzJ6AA/qJHFOm79FDhVYe+K+3a27DdBlNy8BG
+	 6L+3sc9ZSTnvFlpx9pOLR4rvGLmZ55zgXrxPMNRlpPUJ/HM6WiJwmIhLYF+CV/uV5L
+	 cqSPmg6n9YYyvB1pGuIHcc2o/oeUE79ucYvc+0399CAOy+msT0c+eFgNOtT8CqL/kT
+	 mW9eVLXbqHu9Q==
+Message-ID: <sashiko-outbox-242620@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v1 24/73] bpf: Record what each call acquires
- and releases
+Subject: Re: [PATCH bpf-next v1 25/73] bpf: Add hidden stack slots for
+ landing pads
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <e20a17a5d172179e6c13276b6fe9747e213a078a.1796099737.git.memxor@gmail.com>
+In-Reply-To: <d900a27eff4df580fd1b0853ae793975435194c6.1796099737.git.memxor@gmail.com>
 References: <cover.1796099737.git.memxor@gmail.com>
- <e20a17a5d172179e6c13276b6fe9747e213a078a.1796099737.git.memxor@gmail.com>
+ <d900a27eff4df580fd1b0853ae793975435194c6.1796099737.git.memxor@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 05:31:52 +0000
+Date: Tue, 01 Dec 2026 05:40:59 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,77 +62,94 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] bpf: under-counted note->held on NULL return in
-  bpf_pad_note_return()
+- [Medium] bpf: wrong release register in bpf_pad_note_release() clears
+  wrong slot
 --
 
-commit 8812639e48841c61905030b2e860b98938bc3bc3
+commit 9104e9a3b93e493a258c21287cd7baded3ef930f
 Author: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-bpf: Record what each call acquires and releases
+bpf: Add hidden stack slots for landing pads
 
-This commit records in struct bpf_pad_note what each call instruction
-acquires or releases during the main verification pass, preparing for
-hidden stack slots that landing pads will use to release resources.
+This commit adds hidden stack slots below a function's stack frame to track
+held resources at run time when landing pads cannot determine from the PC
+or a NULL check whether a resource is held.
 
 > diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
-> index 5c0973e2e2411..657f17f2aaabb 100644
+> index 657f17f2aaabb..a9a2b56364abe 100644
 > --- a/kernel/bpf/pads.c
 > +++ b/kernel/bpf/pads.c
 [ ... ]
-> @@ -1144,6 +1155,278 @@ struct bpf_pad_plan *bpf_pad_visit(struct bpf_ver=
-ifier_env *env,
-[ ... ]
-> +void bpf_pad_note_return(struct bpf_verifier_env *env, const struct bpf_=
-verifier_state *st,
-> +			 const struct bpf_func_state *caller, int call_idx, bool plain)
+> +/*
+> + * The call of @rel releases: the slot of the group that has the handle =
+is cleared, whichever call
+> + * filled it in this run. The first match ends the search: two reference=
+s to one object are the
+> + * same handle in two slots, and one of them is released. No match: the =
+call was given NULL.
+> + * Sections are all alike: the first slot that is not 0.
+> + */
+> +static int clear_insns(const struct bpf_pad_note **notes, int nr, const =
+struct bpf_pad_note *rel,
+> +		       struct bpf_insn *buf)
 > +{
-> +	const struct bpf_func_state *callee =3D st->frame[st->curframe];
-> +	const struct bpf_reference_state *ref =3D &st->refs[callee->entry_refs];
-> +	struct bpf_subprog_info *sub =3D &env->subprog_info[caller->subprogno];
-> +	struct bpf_insn_aux_data *aux =3D &env->insn_aux_data[call_idx];
-> +	const struct bpf_reg_state *r0 =3D &callee->regs[BPF_REG_0];
-> +	int i, nr =3D st->acquired_refs - callee->entry_refs, in_r0 =3D 0;
-> +	struct bpf_pad_place place;
-> +	struct bpf_pad_ent ent;
+> +	int i, k, n =3D 0, off, delta, reg;
 > +
-> +	for (i =3D 0; i < BPF_PAD_NR_SECTIONS; i++)
-> +		if (frame_sections(st, i))
-> +			sub->no_slots |=3D BIT(i);
-> +	if (plain && nr =3D=3D 1 && ref->type =3D=3D REF_TYPE_PTR && !ref->pare=
-nt_id)
-> +		add_ref_cand(&place, &in_r0, r0, ref, BPF_PLACE_REG, BPF_REG_0);
-> +	if (in_r0 && slot_ent(env, &ent, st, ref, r0, true) &&
-> +	    can_release_under_lock(env, st, caller, &ent)) {
-> +		note_acquire(env, sub, call_idx, &ent, BPF_REG_0,
-> +			     count_refs(st, caller->entry_refs, callee->entry_refs,
-> +					BPF_PAD_GROUP_REFS));
-> +	} else {
-> +		for (i =3D 0; i < nr; i++)
-> +			sub->no_slots |=3D BIT(class_group(ref_class(&ref[i])));\
-> +		aux->call_brings_nothing |=3D plain && !reg_is_null(r0);
+> +	for (i =3D 0; i < nr; i++) {
+> +		if (class_group(notes[i]->ent.class) !=3D rel->group)
+> +			continue;
+> +		delta =3D rel->delta - notes[i]->ent.cand[0][0].delta;
+> +		/*
+> +		 * The delta is made of constants that the program chose, the offsets =
+of a node in
+> +		 * its object. It is added in R0, which a call is about to clobber: th=
+ere the JIT
+> +		 * blinds it like any other constant of the program. An insn on AX is =
+not blinded.
+> +		 */
+> +		reg =3D delta ? BPF_REG_0 : BPF_REG_AX;
+> +		for (k =3D 0; k < notes[i]->nr_slots; k++) {
+> +			off =3D notes[i]->off - k * BPF_REG_SIZE;
+> +			buf[n++] =3D BPF_LDX_MEM(BPF_DW, reg, BPF_REG_FP, off);
+> +			if (delta)
+> +				buf[n++] =3D BPF_ALU64_IMM(BPF_ADD, reg, delta);
+> +			if (rel->group < BPF_PAD_NR_SECTIONS)
+> +				buf[n++] =3D BPF_JMP_IMM(BPF_JEQ, reg, 0, 2);
+> +			else
+> +				buf[n++] =3D BPF_JMP_REG(BPF_JNE, reg, rel->reg, 2);
+> +			buf[n++] =3D BPF_ST_MEM(BPF_DW, BPF_REG_FP, off, 0);
+> +			buf[n++] =3D BPF_JMP_A(0);
+> +		}
 > +	}
-> +	if (aux->call_brings_nothing && aux->pad_note && aux->pad_note->acquire=
-s)
-> +		sub->no_slots |=3D BIT(BPF_PAD_GROUP_REFS);
-> +}
 
 [Severity: Medium]
-Can bpf_pad_note_return() leave aux->pad_note->held under-counted when a
-subprogram returns NULL (nr =3D=3D 0 and reg_is_null(r0)) while the caller
-already holds references of BPF_PAD_GROUP_REFS?
+Can clear_insns() zero the wrong hidden slot when a release helper takes
+the reference in R2-R5 while R1 also points into the same object?
 
-When a subprogram called in a loop acquires and returns a reference on
-trip 0 (while the caller holds 0 references) and returns NULL on a later
-trip (while the caller still holds the reference from trip 0), the NULL
-return takes the else branch with aux->call_brings_nothing remaining false
-and never updates aux->pad_note->held with the caller's held count (or
-checks it against BPF_PAD_MAX_ENTS).  Once hidden slots are wired up in
-commit "bpf: Add hidden stack slots for landing pads", the call is given
-only 1 + note->held =3D 1 slot with an unconditional store of R0, so the
-NULL return overwrites the active pointer in that slot with 0 and a
-subsequent landing pad leaks the reference.
+bpf_pad_note_release() finds rel->reg by scanning R1..R5 in order and
+stopping at the first register matching ref:
+
+kernel/bpf/pads.c:bpf_pad_note_release() {
+    ...
+	for (r =3D BPF_REG_1; r <=3D BPF_REG_5 && !nr; r++)
+		if (env->insn_aux_data[env->insn_idx].live_regs_before & BIT(r))
+			add_cand(&place, &nr, &frame->regs[r], ref, obj ? &addr : NULL,
+				 BPF_PLACE_REG, r);
+	if (!nr || place.delta !=3D (s16)place.delta)
+		sub->no_slots |=3D BIT(group);
+	else
+		note_release(env, sub, group, place.at, place.delta);
+}
+
+If one path calls bpf_kptr_xchg(&p->next, p), R1 and R2 share p's ref id,
+so bpf_pad_note_release() records R1 and offsetof(typeof(*p), next) as
+rel->reg and rel->delta instead of R2.  If another path reaches the same
+call instruction with R1 =3D &p->next and R2 =3D NULL, release_reg() returns
+early on NULL without calling bpf_pad_note_release().  At run time on the
+R2 =3D NULL path, the instructions emitted by clear_insns() match R1 against
+p's slot + delta and zero p's hidden slot even though nothing was
+released, so a subsequent unwind pad will skip releasing p and leak it.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796099737.gi=
-t.memxor@gmail.com?part=3D24
+t.memxor@gmail.com?part=3D25
