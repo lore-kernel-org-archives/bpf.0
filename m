@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796161096;
-	b=mY6pL0dudJ0oTYrgNd7BfJcB2GqtZQSOISysxsdnP7raHg6phY65D0JbzO/OJcuta3ZQ
-	 MfYpI/92hvzCr99PSPNtwBwXkAlQaQf2xAuODeeYX3bbO9FJvbTrtK3FyRbCM0HnfdwD5
-	 IqmRMvoQBcwzLMbXjx/s9MBQc7oN6jXSkOEPtWDiz+nDLjX3lTC0k9lMcBgHmajBHfdby
-	 I/xo+SxQ92SMMIEbOgrihTrJFHetMvH+iNtM2KZwvcjZGmMTQzmA2qxy8Y2c08PJuJFCr
-	 o8h34o+Kxr9gA2FTNrmPYmdW1yisHEBzdjbwlQ2gjpb5LrGMEBlgAKwVGcdqKCl+UwA==
+	t=1796161567;
+	b=S1m7sqm+EYEOtWpICEmrYX/QcygjBXAn8DrTcra+8Bytc1bNPfOMxO3k2vKVsOmbQjSy
+	 +L66FRLmX3FOAEL5j69Ez3MPuLakQpxZ7QgBXlPnaI1wSkKz/N/lchCwekIDCyjhb4ZI9
+	 DLtnZvWoFm3N/SuvWF+KJa0kHR7MxDPYO+63yPTjHxJfqI5rcQ8qv0xmM5v1WyEx4w7kF
+	 0tWiFClR+xAbke/z81Dx1QGjPrzW0ArT/dSsvXW5RQ5T4ok6mbwE1AjO2j3PTkU6H942O
+	 +QH5uGN9nMJk45l89A6+i3b9txx2Qq9DbyVbO1zGW4CLNOQKntnQKuMAi/ce25v8cnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796161096;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=qtDJApcT9uMjAGTduwQ5DGrbPnt9chxocSrOmIhQdUk=;
-	b=Uu9xaPrJ40ZHWWGbDOIXYzNSV5UjfDUWns7AYg5fjonCYnzJxWE5lqaKY6iFAtdfnTP3
-	 DcB4JfyFGcrUr0rpDYYeqo+Zj6kALLcvEe3aLV0kpHS2AGvfQ106YFG5dFFobRv0SSATQ
-	 mWzRnTCewzaHmpb5hKdj0WDczsQG4Ytrt/otKjcDRRlLORSWVvBkj94HdIz+3vZf8aw0d
-	 iku2ik4vDuf/tRvO4dwmPhR8Ncu1Z/1828GwMmw2HSueHm1GZ9WtkKt+uHK9ZDEAU9qlE
-	 sog4teK57C8p1I8QxAzTKZKa9ueAJzlxEAclBizmiSBic3bcd7ifUPNPHLZlhvsAFJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796161567;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wUXSBYaUe6vHrh++UBlUPfAhplbrKQAGaYCULaMZXRA=;
+	b=MEpMQ3Whb2NRQ/yPFw/G/Cv5xO9bPqVDXlt8xEgxN0ASAEuAYa1Jt7mEKTltY3ObDTfW
+	 BxoGR2JgE/2ccz1BhKkjw1tQEeYTjjOmINyWPZEQ/UMT2XFtvA3mLv95aKyvrOOno2Y60
+	 //H8biHlBDtMaFqsaAGHamyiklWeBuUPFv//Vi5B4nBA2GmT3oYfs1mrmgEjc2PbmrTiv
+	 bA87MGvjgGd/8tugK6Cz5fOSyu7x0I81mXKJ9JaS8prO5ZyiviUicxeaK30q1Es9TZ0G+
+	 6ZgEdi/mquouhZYtCAUOabUtlThXhDVBrFlcK8z9+LU/g59iE2REhA1b1yPOnLlDXgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gH/i9AeX";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3fTBgFE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9500606A320
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 21:38:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480E4606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 21:46:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gH/i9AeX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32E261F00899;
-	Tue,  1 Dec 2026 21:38:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3fTBgFE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DA861F00899
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 21:46:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796161096;
-	bh=qtDJApcT9uMjAGTduwQ5DGrbPnt9chxocSrOmIhQdUk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gH/i9AeXD2DbedGbPh6yB7UdM41DcR4Y8mJ+kDj5sBrFJXpqZMx13ha8/WUR2ffYA
-	 JAUdQYBkdoixTUssx9ZT5ANBHaNLZ9m9jp+8Bkkx7PRhdMOlx+nkp7qQvejFqseqS9
-	 FXAlkBaKIH11dxiolyc0RE8+AKLMSfPBZEyKsaB3d5aba6fhz0qSBapRVGQykgx78K
-	 Fazbt8Ylt36pJ9NsKv6Okcd1/7S+0r7XVrm+igMIQ+vnSPD6SOJF3lccAbgJstoj61
-	 N5lgPCkgy7Ctvc18b+d7GXWLv+O3MQxtSy6COtJKm8cMyyqKyLucF5u/Jk7o6Vom8K
-	 T5pBSRvxsJKxQ==
-Message-ID: <sashiko-outbox-244286@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v6 6/7] igb: resume the device before changing XDP
- or XSK settings
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Antonio Quartulli" <antonio@mandelbit.com>, intel-wired-lan@lists.osuosl.org
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261130213740.3323814-7-antonio@mandelbit.com>
-References: <20261130213740.3323814-1-antonio@mandelbit.com>
- <20261130213740.3323814-7-antonio@mandelbit.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 21:38:15 +0000
+	s=k20260515; t=1796161567;
+	bh=wUXSBYaUe6vHrh++UBlUPfAhplbrKQAGaYCULaMZXRA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=K3fTBgFEeoiUqz4c5A5Iyko6PMvXI88r0IjL063lm7fued40mbXWdvLqWGi24XEwG
+	 4/BcNKCei3ms8Wjc/Ny+zpVsM7lYP9QzZnC6FDN1Oxtqhjpqf5UP2Apy9TaM6UWDND
+	 tw7yn40vV9Fgm2blws7hSyKPVl6k/u4+lzVQktCC7OHJN4qEQr0BILHivG8uov/MaF
+	 nxIi65ybJpkceVwdMnwN5R4FhfAHzpgp6WEf3u2BpJ9y4CtMSKmCWmm6bZzDoFiAXZ
+	 /4x8BD8E0L7XuHN0GttAKtyd53zGGm/nXSUT8EQuN0O2gs4SYbJduAI3ohSOqF0jrE
+	 4rorD9VQpg78A==
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-9213f004a14so158540546d6.3
+        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 13:46:07 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGDtUFa9ipwgKrgzStyRR2EhM5VyB1Iefs9yPPFm8AtS0juW6LqVoI4WTUprKIDHTsuja8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/+MCKi1dsAQFrHUiWJOkRP/F3Q/phqdbWRMv75ISz0/2vXaFgB
+	oqk6/8gbU5c2pv7RFG26f7x94O81l8vM6b7655BNmLTzRVL6UHC72mQH1YGLfTVT64DwNEWG0sk
+	dy0QIF4kkpWDwdVURlQxhsnXInbxseq4=
+X-Received: by 2002:a05:620a:448e:b0:949:673f:72b8 with SMTP id
+ af79cd13be357-949bab7c484mr6588776885a.82.1796161566275; Tue, 01 Dec 2026
+ 13:46:06 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,79 +58,55 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261201042201.3199928-1-song@kernel.org> <20261201042201.3199928-2-song@kernel.org>
+ <20261201074353.GB2883950@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261201074353.GB2883950@noisy.programming.kicks-ass.net>
+From: Song Liu <song@kernel.org>
+Date: Tue, 1 Dec 2026 13:45:54 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW5MhbQqfGxrvp9LyT2W6_7C=w5qxDF1y8PiktASztYdzQ@mail.gmail.com>
+X-Gm-Features: Aa3M54r49r9vyLEjdDfWC1tX6EcCpBukCGA9PCKoevK80h8X1fUKb0drYHdd5N4
+Message-ID: <CAPhsuW5MhbQqfGxrvp9LyT2W6_7C=w5qxDF1y8PiktASztYdzQ@mail.gmail.com>
+Subject: Re: [PATCH v3 01/22] x86/paravirt: Mark native pv_ops helpers notrace
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	live-patching@vger.kernel.org, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, 
+	linux-riscv@lists.infradead.org, bpf@vger.kernel.org, rostedt@goodmis.org, 
+	mhiramat@kernel.org, mark.rutland@arm.com, tglx@kernel.org, 
+	frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, 
+	will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
+	chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, 
+	alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
+	ojeda@kernel.org, kernel-team@meta.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] igb: broken failed-resume and 3K-buffer checks in
-  igb_xdp_setup()
---
+On Tue, Dec 1, 2026 at 12:46=E2=80=AFAM Peter Zijlstra <peterz@infradead.or=
+g> wrote:
+>
+> On Mon, Nov 30, 2026 at 08:21:40PM -0800, Song Liu wrote:
+> > The native implementations of several pv_ops are static inline function=
+s
+> > in headers. pv_ops stores their address, so with CONFIG_PARAVIRT_XXL th=
+e
+> > compiler emits an out-of-line copy of each one, and pv_ops calls go to
+> > that copy. Today these copies are not traced only because the inline
+> > macro implies notrace.
+> >
+> > Some callers of these helpers must not be traced:
+> > restore_processor_state() is notrace and runs during resume,
+> > __switch_to() is __notrace_funcgraph, and arch/x86/kernel/cpu/common.c
+> > and arch/x86/kernel/tsc.c, which call several of them, are built
+> > without -pg.
+> >
+> > Mark these helpers notrace explicitly, like native_write_msr() and
+> > native_write_msr_safe() already are, so they stay untraced if inline no
+> > longer implies notrace. No functional change.
+>
+> I must say.. I hate this with a passion. This is unmaintainable garbage.
 
-commit 7c39c9b9bbe9f71a6d6b0fe773ef6680942f2a1f
-Author: Antonio Quartulli <antonio@mandelbit.com>
+For these header files, shall we just s/inline/__always_inline/g?
 
-igb: resume the device before changing XDP or XSK settings
-
-This commit resumes the device across igb_xdp() via pm_runtime_get_sync()
-and handles failed resumes in igb_xdp_setup() and the XSK pool setup paths.
-
-> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethe=
-rnet/intel/igb/igb_main.c
-> index 11c136d7bea75..79652ccbfdf00 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_main.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-> @@ -2909,6 +2909,16 @@ static int igb_xdp_setup(struct net_device *dev, s=
-truct netdev_bpf *bpf)
->  		}
->  	}
-> =20
-> +	/* After a failed resume the device is detached and its rings have no
-> +	 * resources: only update the software state, and don't add a program
-> +	 */
-> +	if (running && !netif_device_present(dev) &&
-> +	    (!adapter->num_rx_queues || !adapter->rx_ring[0]->desc)) {
-> +		if (prog && !adapter->xdp_prog)
-> +			return -ENODEV;
-> +		running =3D false;
-> +	}
-> +
->  	old_prog =3D xchg(&adapter->xdp_prog, prog);
->  	need_reset =3D (!!prog !=3D !!old_prog);
-
-[Severity: Medium]
-Can this failed-resume check miss detached devices when !running, or be
-blocked from removing an XDP program by the earlier igb_rx_bufsz() check?
-
-__igb_shutdown() detaches the netdev and calls igb_clear_interrupt_scheme(),
-which frees all rings and zeroes adapter->num_rx_queues even when the
-interface is down.  If resuming fails while !running (or the interface is
-brought down after a failed resume), gating this check on running lets a new
-XDP program be attached on a detached device and skips the frame_size >
-igb_rx_bufsz(ring) loop completely when adapter->num_rx_queues is 0.
-igb_xsk_pool_enable() similarly gates its !adapter->rx_ring[qid]->desc check
-on netif_running(netdev) instead of !netif_device_present(netdev).
-
-Conversely, IGB_RING_FLAG_RX_3K_BUFFER is only set on rx_ring during
-igb_configure_rx() in __igb_open(), not when igb_init_interrupt_scheme()
-allocates the rings:
-
-drivers/net/ethernet/intel/igb/igb_main.c:igb_set_rx_buffer_len() {
-    ...
-	if (adapter->max_frame_size > IGB_MAX_FRAME_BUILD_SKB ||
-	    IGB_2K_TOO_SMALL_WITH_PADDING ||
-	    rd32(E1000_RCTL) & E1000_RCTL_SBP)
-		set_ring_uses_large_buffer(rx_ring);
-    ...
-}
-
-If an XDP program was attached with a frame_size requiring 3K buffers (2048=
- <
-frame_size <=3D 3072) and __igb_resume() later allocates fresh rings in
-igb_init_interrupt_scheme() without reaching igb_configure_rx() (because
-__igb_open() fails when allocating ring resources, or the interface is
-down), igb_rx_bufsz(ring) returns 2048 and the loop above returns -EINVAL
-before reaching the failed-resume check, preventing removal or replacement
-of the program and leaking old_prog.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130213740.3323=
-814-1-antonio@mandelbit.com?part=3D6
+Thanks,
+Song
