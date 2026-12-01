@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102759;
-	b=w3jCiiNTYDMQKsM0jNxWwNDzWD+cPSr0ZcBy0Ss0du3FABwyOa3GW9Ufp8v6lW4cxD4W
-	 rKZV8wjOqgQpX2XgJ5GzJrejS0ZHu3PDadDk4lJo5Ob/+V+39Bvfgeegai1/K/ci8+Atj
-	 Qu5je31UmloP9QSwI07+6K1DVagfOrxVyp+aqev4ndGmPGGJ502zVTIsBd7XsZu1aPjtY
-	 Ij6Unzx3ptRsmOfKzrkWRw0BEA/7qPa00+3B88kZXtQh3d6nw+Gs73E/8g7M26kRi3z1X
-	 sTiR9llGrBkl92f/JgoStvHELrSkrdcrQDe5ZdPx6RJaZ62Czx9khl84RjDq4V2V6MA==
+	t=1796102762;
+	b=yGBvGeU5KCQjz5IgpZjQOguW+En35+daKxyvu49roLoWWI2H4Wasbd39/u3UobsO/U91
+	 dtHhGtj1wslugETlRtfdI08D+09q9bNh29gXLJut0z7Ejn+YbKjkbH42zLfNqJsvyFxpo
+	 USFz3mNADmCX6rMsmnCBgJF1RKbifp/LX9kZ2YKqLOrLhJVYp1JfjGMa6fGLZd0kxgsEG
+	 JJ1xTCGZCElNs7W3ufdFGdBnmnoF8BQ8SFtiLcT3hp0/VueNeWasrRG/1OgFt5KBIWBIJ
+	 yboSWukBH6lczdBuXLURHTv+mJO5Ee4tmGm17a85GNg0cYI3OPSlIWFCWghzORmSjZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102762;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=xL9Vn0rGj6K4pT/cu8F9Po8RoXpdrzI9WVXOLqgOMOg=;
-	b=XDPlUyCvO+2VCci22hzSMSJ3tC25TaqFuuLgOca+5tFVuKZFwZH1QMG6fcd6QLLh6YaK
-	 a/HxWP0X3qMxWCvzZ0iDOF5IGMam4ETgbiv/L0qjtdIvGMUj/T1RAQKkacs86pjU31UHe
-	 n3hnovJveciCUB8ts+2j02yaHYSyflTeax4Vv34wB7I+vvmgDiCGAbK5sD8nEYfC2PCMt
-	 yRHh+unJzOka55aMX4hOQOK3tp+K3nC55wlcxZwdtbDz5s1FpEbfuqMZIhVxtJ2dvZrx9
-	 wB+54dnSDKp628b8Tjlz4lTvVZcU3R1YCv7hMNtdxTVmm1AbF7zzdJ7kjavRiXAfUKA==
+	bh=cz4gOiSzCsKNiRpRKa+f58QlBOjcdLCkoUpEGotHae4=;
+	b=gLCeYeCd4F3ofnkOI9m6zgJ3hC/y0ZUzblr6NtWzfT9j449Lsqhh2tnGnhPhn0FdjSS+
+	 p4rys51glan7yGkktJ59lhdL1KMf19UoIN9z4ug1vr3RSe8nsuak1c4c6XJ7auuHKP8OM
+	 Rfz0OW0HK9uL5VxwgZwCAp/nGR42eP1fnQv2LT79dj+fySeQqsdL/4qLPkUp4E2ezKFl7
+	 0h+ZGwgBVJiENU5vXWGKxSelfGWNSwEJNCAIKd6lovITsV+CA6Pm1kCDUz5r+OCbIwGWE
+	 Awi/FWOMEb0l0wM1oviuhZEuItYOoQuHn2jd4fEcTU36wcBX81ZuNyg2vyB6OodIwGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQiSl3Y4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPppLAGd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E74606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:25:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2826606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:26:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQiSl3Y4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1824F1F000C1;
-	Tue,  1 Dec 2026 05:25:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPppLAGd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EF411F00893;
+	Tue,  1 Dec 2026 05:26:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796102759;
-	bh=xL9Vn0rGj6K4pT/cu8F9Po8RoXpdrzI9WVXOLqgOMOg=;
+	s=k20260515; t=1796102762;
+	bh=cz4gOiSzCsKNiRpRKa+f58QlBOjcdLCkoUpEGotHae4=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=IQiSl3Y4uxKBxST0zWAA/d2kxA6I7eAkC9Eot3pYUpdbTS7Ws2EkxHfucmTLzzWLB
-	 Qf7MBbOAjRtBl1Sk5DR09jNNBKnh4g1aC80FG+b7GgJGiKrkwD6GhOvUV4JGpHeliY
-	 KA8KmWhg7js3FX7aCuu9A0QoQOgPr45fd5+ZN6tmCWFhQttkazgmjwY7LpLrFFwH0d
-	 zSMzi1pl4dvhv3t+B/Yzh9uUOL95QavhNZZorH1m9R0AdGAh/UTHgy1bhdASnoh323
-	 LkIexxvuF5QPxnw19izLLHMIQ7+LwW31vcKcVxvjy+GspeswEIs+OP5p7TlrAcjuBz
-	 wAPpg1ACT+qIg==
-Content-Type: multipart/mixed; boundary="===============6989984149304906719=="
+	b=kPppLAGdLRmZ3WNE/xfszRoxCjP19OS7q3buH81PwX/28fCQKPhjlRDReOAw1VCSO
+	 nG8bWyRq6Mk19s39ULxlT72jMhgdlSgNwL0soH1MV1iFbF0ZKuLlG7EqYyGLYoPJXj
+	 PDXpuIWaTuroHVs9FxikQyR12GU8H9BBjrbTUkXfs0aQPC+rSABgEm0wQsBAf+Iz2t
+	 i6haVfAfI+718QZ1aURLY97vstICH/w44K2J/JeSmaaBovfXMPXGnyfBYj/EEw+iww
+	 IHVX1qOJN145PvY9UUMhFz/IDsFcno0gVY34NJahpUkic8LtHtvhDjSoHsaSQQsbo0
+	 CdtNlUqQPe90A==
+Content-Type: multipart/mixed; boundary="===============4527937720936982908=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,83 +49,67 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <1be71aea156acf31ece385628560e0f746425aac168fef2c5c2dd3e39c8800f1@mail.kernel.org>
-In-Reply-To: <a09358564d03e7a1da849fa23b256545ad6983f7.1796099737.git.memxor@gmail.com>
-References: <a09358564d03e7a1da849fa23b256545ad6983f7.1796099737.git.memxor@gmail.com>
-Subject: Re: [PATCH bpf-next v1 39/73] bpf: Refuse freplace on a function that can unwind
+Message-Id: <4862bfec2582c838f9c587b9653763017e97a35304f146ad4251f69feecf3505@mail.kernel.org>
+In-Reply-To: <2907dc24ce96eb35a94b4d43a2b89928b3284905.1796099738.git.memxor@gmail.com>
+References: <2907dc24ce96eb35a94b4d43a2b89928b3284905.1796099738.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v1 58/73] bpf: Check that a helper whose callback may unwind has an unwind label
 From: bot+bpf-ci@kernel.org
 To: memxor@gmail.com,bpf@vger.kernel.org
 Cc: ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  1 Dec 2026 05:25:58 +0000 (UTC)
+Date: Tue,  1 Dec 2026 05:26:01 +0000 (UTC)
 
---===============6989984149304906719==
+--===============4527937720936982908==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> bpf: Refuse freplace on a function that can unwind
+> bpf: Check that a helper whose callback may unwind has an unwind label
 
-TL;DR: Marking the main program as can_unwind may make settle_late_unwinds()
-trigger a needless extra verification pass, possibly doubling verification
-cost and hitting the cost limit on large programs.
+TL;DR: Commit message only: the quoted "verifier bug" log line omits the
+appended condition suffix and the possible WARN_ONCE splat.
 
-> diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-> --- a/kernel/bpf/fixups.c
-> +++ b/kernel/bpf/fixups.c
+>     bpf: Check that a helper whose callback may unwind has an unwind label
+>
+>     Currently the verifier knows which helpers and kfuncs have an unwind
+>     label from two lists that are kept by hand, helper_has_cb_pad() and
+>     kfunc_has_cb_pad(), and it takes every map_for_each_callback() op to have
+>     one. Nothing checks the lists against the functions.
+>     A function that is in a list and has no unwind label is not noticed at
+>     run time. unwind_exit or cancel_exit of its callback looks up a return
+>     address in the text of the kernel and finds no exception table entry.
+>     That is no error for the lookup, because a frame that the kernel called,
+>     such as an async callback, has no entry either. So the callback returns
+>     to its helper as if it had not unwound, the program continues, and
+>     nothing warns.
+>     Check when a program is loaded. Where the lists say that a call has an
+>     unwind label, check_cb_pad() looks for an exception table entry of
+>     bpf_call_cb() in the function that is called: the helper, the kfunc, and
+>     for bpf_for_each_map_elem() also the op of the map. If there is none, the
+>     load fails with a verifier bug. If bpf_find_vma() lost its label, the
+>     message would be:
+>       verifier bug: bpf_find_vma has no landing pad for its callback
+>     The message says "landing pad" where it means the unwind label.
+>     [ ... ]
+>     Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-[ ... ]
+The commit message quotes the log line for a missing unwind label as:
 
-> @@ -664,7 +665,7 @@ void bpf_mark_subprogs_that_unwind(struct bpf_verifier_env *env)
->  		changed = false;
->  		for (s = 0; s < env->subprog_cnt; s++) {
->  			sub = &env->subprog_info[s];
-> -			if (sub->can_unwind || !sub->bail_unwinds)
-> +			if (sub->can_unwind || (s && !sub->bail_unwinds))
->  				continue;
+  verifier bug: bpf_find_vma has no landing pad for its callback
 
-The added comment says the main program is marked only for
-bpf_check_attach_target(), but bpf_mark_subprogs_that_unwind() is also called
-during every verification pass, from settle_late_unwinds() and
-mark_used_sites().
+check_cb_pad() reports through verifier_bug_if(), which appends the
+stringified condition to the format:
 
-Can this change the restart decision in settle_late_unwinds()?
+  verifier_bug(env, fmt " (" #cond ")", ##args);
 
-    bpf_mark_subprogs_that_unwind(env);
-    for (s = 0; s < env->subprog_cnt; s++, sub++) {
-        unwinds = sub->can_unwind;
-        sub->can_unwind = initial->subprogs[s].can_unwind;
-        late |= unwinds && !initial->subprogs[s].did_unwind &&
-                bpf_subprog_is_global(env, s);
-        sub->did_unwind = unwinds;
-    }
-    ...
-    env->pads_late = late;
+so the printed line would be:
 
-Before this patch subprog 0 was skipped, so its can_unwind never changed
-here.  Now it is set whenever the main program keeps a site (a loop that
-needs may_goto, an arena access that can fault, a used call site).
+  verifier bug: bpf_find_vma has no landing pad for its callback (!func_has_cb_pad(addr))
 
-initial->subprogs[0].did_unwind is never updated, since check_funcs() copies
-did_unwind into @initial only for i >= 1, and the main program is a global
-subprog, so bpf_subprog_is_global(env, 0) is true.  That makes late true and
-leaves env->pads_late set even when no global subprog unwinds late.
+verifier_bug() also goes through BPF_WARN_ONCE(), which is WARN_ONCE() under
+CONFIG_DEBUG_KERNEL.
 
-For example, take a global main with a "while (!ready)" loop that calls a
-global subprog g() which has a loop with a trip count.  In pass 0 g() takes
-its guard edge and unwinds in-pass, which sets env->pads_late.  At the end
-of the pass bpf_flow_drop_guards() drops g()'s guard and g() no longer
-can_unwind.  Before the patch late was false and the pass was accepted.  Now
-main has loop_guard set, so late is true, pass_needs_restart() is true and
-do_check_all() runs another full pass.
-
-env->cost and env->insn_processed accumulate across passes, so this doubles
-the verification work for such programs and raises the reported
-verified_insns.  Could a large program that fit in one pass now hit "the
-limit on cost or memory ended pass N"?
-
-Would skipping s == 0 in settle_late_unwinds(), or marking subprog 0 only in
-bpf_insert_sites(), avoid this?  The issue does not appear to be fixed later
-in the series.
+Should the quoted message include the " (!func_has_cb_pad(addr))" suffix,
+and mention the warning splat?
 
 
 ---
@@ -133,4 +117,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46579809730
---===============6989984149304906719==--
+--===============4527937720936982908==--
