@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796104046;
-	b=dL+Kt+u0URr5d2/EwB7//l33L8UBinoY0P1JX+D46ChgHyiDLF6P+XiSEom2YRFO07Cb
-	 oMJIWe7u9hcg13nx1suwf8Fz2shGcu7K7wBaj9BdnrIr9/+fneyLLSVThuQ29K0WAEbqQ
-	 GQarLJvs5wPN+/xW4orm7Ux0D+uYvMJ8QP5ACVdPboe1PCSgJQejQjnQoLUPg5wCnnFMi
-	 hnRYClBu/4avatWhDqCckHvvsmiqwpAMfYNRm4Dtbymnx9aCNgZgUnXLvTX78ebOnqfyN
-	 uDLsDnXGGe7JUtSFF1Flo7wjRjklwq0cAdszLjiAq5ZCVAFoE/o6Vpupwu6kO3Zi0wg==
+	b=CI2ge6x945SAycYI3D2vw0X8lxj3JGsFC0hs3IF7k2hy7SefhxwNkzGhzt7YaNALksP1
+	 IgZhrg+rjI0V6X8GOAjqhQkbdS2XuXW8aAlXcbqFKkNNadgpidEGPKCcOAwStXNISaBK2
+	 pHibSALEj4aUePdZooH77C5C2qaE3PpIIVTq7Tf6/WZ0uQRfZQV9FBSsPHr4wVnfqb1hT
+	 HPSl2R8CuXxe3JmBbQyYYr70lov8KsdM5u5aAInNYDuY/2cp58yTkt6R/kf6RXOq344kx
+	 0GZIq7+BNeOAX1wUQupx+ON4c/w3Bl/PAHWvifuny87cqPJ1KaI4DEznZLsICGRkX0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796104046;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=gb800qsJRHdxzm1+4ta6rofHEiYBdjAdVQhPKfVSumM=;
-	b=T+nsoUllMe0UmRDj2bMLJLt2c7uSObQK955D7Of7/a2byBS5uvrZx1/ZHbFgw+cdsKGj
-	 JZYG+0ph6R0y8fB18OkF9mN/k95DY/DtOYVaTxbkGrIxbBA7ocXPXP3COdjXuBm6jSdvA
-	 a9OoAwrO4Sn3OIiqApJ25Tm2LYk1M9Xr3O2cQfVjjBkemjRpP939JAMeHlMiAP9VIf/OJ
-	 ji20GYX6GGQVUBUa+LGnYsyxD9n364ZlgkfOb1cAS+De+9jRaeN3BwT/Tr+01YO5gu7kB
-	 OFtM2ELAIr7yN4rvLj5ZXvLdrF8IxN76vzzqvE7iLKt4rTR8CZCRZKZBeQPsCoKSTMQ==
+	bh=v9TecpP+baDMFJaHJXe4yQqRHsK9G66qI1VxjMoQ8MY=;
+	b=B9thhldkyhPrcGtxL2LGDtgVNfHykVktgSvqvm3mi31HecGJEIFoqnasj1Bkr1sBIa5p
+	 lp+u48mVhfBvRE4oGDk9xo5Cov/86DQwCA8v/5NDupJlP0m+BkS+056jS28gd26L7BZvE
+	 gBV5zt8SMsR+bf8TPDkztIX+C7PndoFmYUKuY5zX+7Na73m9aHonUaXYzb4vQQnrbxKG3
+	 UBUxZOFLjoY7i/eEIPcdW3tMa/rRQnUXdOngC1pzLZMWG+uHlPMxQS/NQDz/WrwfmF34d
+	 UdxfUXcOmpJvdrJFLvdfxVnOCBxrdt+eE7skdsYRBXqFqo158Jegyt7yDXfTdWT+52g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVlyvivA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AyCIcRPE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49014606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:47:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89600606A325
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:47:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVlyvivA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCBE81F00897;
-	Tue,  1 Dec 2026 05:47:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AyCIcRPE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52A0E1F00893;
+	Tue,  1 Dec 2026 05:47:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796104045;
-	bh=gb800qsJRHdxzm1+4ta6rofHEiYBdjAdVQhPKfVSumM=;
+	s=k20260515; t=1796104046;
+	bh=v9TecpP+baDMFJaHJXe4yQqRHsK9G66qI1VxjMoQ8MY=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=iVlyvivAYWrjqXB9s+JOnhaSxnemA6lqnIyRzbSmhSms4gjjZnVExEEsVcGkCKSV7
-	 fsqJG9vEfjpVRTVUmXRbVpTCXM31zAFQHSXeaZeptCPP4ki5CJScmxKKFtr2+Mux4Q
-	 qcTccgs62VqDji2EFqbVEq9aTQvFcbZmKXAp1D4FE+ZmY3+Nde1IkMoswULUQaaUok
-	 x/ZRKII2/uaIjOXNpkNFQ54KvP/1RU3BA/RfJfp9FY0eh8U5bi1ZFU6Jw0OR59Dhdz
-	 IWpQRtuS04z8QEO8MwBsdXWRPjlJj3FLgq9Iv/JrL1G/zrZ1p3REHwKYS8Cj3MuWpw
-	 dk0iIJj9+HABQ==
-Message-ID: <sashiko-outbox-242630@kernel.org>
+	b=AyCIcRPEjdCZpmE5tLh8DhVoGVkv5q6lLSDUlNoaUChplMriakYq2OnC5vRYtVFek
+	 qYkOpcfHSEoMl0POzA/0zku+acR2cgcDstBlqEcnUyPfAWKpRDFfjOWTQ9xHZ51VLJ
+	 hB9f1Yt/egrYrW2rWXzyefEx2/XhwLb5Cs98QYlae+XtH5OIBkk/Exc8geruqgud3B
+	 2px5EbeeoyNzIwbOpGivtHss3iFzSovMc85XTX1be7If2CnA3huer4nPdgenXxAYm+
+	 FPuUab+8DlozYRQ6NBqE5h4zVuIrXx9ZilAgky6RLRrA8REZQ6vC2oBTipJsm8jpPp
+	 QRv9ZbdPjiP5w==
+Message-ID: <sashiko-outbox-242631@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v1 58/73] bpf: Check that a helper whose
- callback may unwind has an unwind label
+Subject: Re: [PATCH bpf-next v1 71/73] bpf: Let a struct_ops say what a
+ cancelled program returns
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <2907dc24ce96eb35a94b4d43a2b89928b3284905.1796099738.git.memxor@gmail.com>
+In-Reply-To: <cb007f163bf69529d824f96a66358f60e2e309d2.1796099738.git.memxor@gmail.com>
 References: <cover.1796099737.git.memxor@gmail.com>
- <2907dc24ce96eb35a94b4d43a2b89928b3284905.1796099738.git.memxor@gmail.com>
+ <cb007f163bf69529d824f96a66358f60e2e309d2.1796099738.git.memxor@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 Date: Tue, 01 Dec 2026 05:47:25 +0000
@@ -62,48 +62,44 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] bpf: cb_pads placed in per_pass resets check_cb_pad() cache
-  every pass
+- [Low] bpf: non-standard multi-line comment style above
+  bpf_qdisc_cancelled_retval()
 --
 
-commit 380cfb3192a5afe13d0abaeae652daee9480f8e4
+commit 244ad2a9c98f183d25b7f3f7eb78663a3d90e39b
 Author: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-bpf: Check that a helper whose callback may unwind has an unwind label
+bpf: Let a struct_ops say what a cancelled program returns
 
-This commit checks at program load time that helpers, kfuncs, and map
-callback ops listed as having an unwind label have a bpf_call_cb()
-exception table entry.
+This commit adds a cancelled_retval() callback to struct bpf_struct_ops so
+struct_ops implementations can specify the return value of a cancelled
+program, and implements it for bpf_qdisc.
 
-> diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-> index c500504cbfe17..6efe11f458b7e 100644
-> --- a/include/linux/bpf_verifier.h
-> +++ b/include/linux/bpf_verifier.h
-> @@ -1902,6 +1902,9 @@ struct bpf_verifier_env {
->  	bool run_over_budget;		/* in one of its functions, see find_failing_pat=
-h() */
->  	bool restart;			/* see bpf_flow_next_is_no_bound() */
->  	bool guards_late;		/* see bpf_flow_needs_guard() */
-> +	/* the helpers and kfuncs whose unwind label was found, see check_cb_pa=
-d() */
-> +	unsigned long cb_pads[8];
-> +	u8 cb_pad_cnt;
->  	bool pads_late;			/* a global subprog unwinds: see settle_late_unwinds(=
-) */
->  	bool faults_late;		/* a site is not what it seemed: see check_arena_sit=
-e() */
->  	bool pad_releases;		/* see release_frame_resources() */
+> diff --git a/net/sched/bpf_qdisc.c b/net/sched/bpf_qdisc.c
+> index 5098cf5a487c0..4b274c76163af 100644
+> --- a/net/sched/bpf_qdisc.c
+> +++ b/net/sched/bpf_qdisc.c
+> @@ -453,6 +453,26 @@ static int bpf_qdisc_validate(void *kdata)
+>  	return 0;
+>  }
+> =20
+> +/* What a program returns when the kernel cancels it, which ends the pro=
+gram
+> + * early, for example at a loop that runs out of time:
+> + *
+> + * ->enqueue()	NET_XMIT_DROP. The program may not have queued the packet=
+, and
+> + *		the kernel has freed the packet if the program still held it.
+> + * ->init()	-ECANCELED, so that qdisc_create() calls ->destroy() and fre=
+es
+> + *		the qdisc, as for any ->init() that fails.
+> + * ->dequeue() returns NULL. ->reset() and ->destroy() return nothing.
+> + */
 
 [Severity: Low]
-Should cb_pads and cb_pad_cnt be placed outside the per_pass group in
-struct bpf_verifier_env?
-
-check_cb_pad() caches verified functions so each is checked once per load,
-but fields in per_pass are restored from the initial snapshot by
-check_funcs() -> restore_snapshot(env, initial) at the start of every
-verifier pass and path-sensitive run, resetting cb_pad_cnt to 0 and
-repeating the kallsyms and exception table scan on each pass.
+This isn't a bug, but BPF multi-line comments place the opening /* on its
+own line with the comment text starting on the next line.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796099737.gi=
-t.memxor@gmail.com?part=3D58
+t.memxor@gmail.com?part=3D71
