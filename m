@@ -1,57 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796077318;
-	b=sWws4SP8mne9r0CGm/uWqFQfaQLB+6W87UMZuOsqFYTgCXEsK4Pu5CnDzAcZF1AqkRRg
-	 k7Lpx4WRDqoawCFGigCFPbdbH7Dehh0Vh+Rn0LDTN2ilE13IBMI+0HyfmAAWGBAq8ns7Q
-	 OJc27hX7kyV3OQ4LbMgyUYcuvwLJRkPQKnWYOd3tkTSysGg3iBuAyRfKtEzHQGU66D5sH
-	 PgoIjk850/ZXmoUQK2lj4Z2SNMQ0zqxb+Z506T2L9uwUm1V9m2neKhwMcmzSMkNiIFVB+
-	 t/iHveO40hZLfd+NxQdBFxS3j0GWjVT83iRyjwMk1DX+2JpgtbKcQvQhunI7NfsDcRA==
+	t=1796084376;
+	b=n95eJTaBoglbH72V06JvJL7zSoIPcERhKCYyowjL9o/FEEqJhVv5cwomCLOCj9eCHkn/
+	 twrdQPYFJkTY6Hp4SGtEETUjEoo0LAkgQm1qWzvC37ChkH6mxAh5B5XBk0luL2EnRM2nq
+	 uLxF443u63tFlDz/GVn2ZiVU58c0O6+9CONYA+yqKxY1qUlS59L7XKCWiMWhCX+wggBiM
+	 S7a5eSm7DGJ53xf10R1T0+d4t2+d32MXaTSs1VN0E4sp8g+NnTQl/1ct13Z2dqLqWllCM
+	 G2cjMFcDco6LneOb8hryVH3zZJNH312oYEA4wdepwAW5rfCeJ6GTWEBUgEiSow3BCUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796077318;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=pGBTJh4V9RXHflKhzPO74jWiUCyrLDQEBJohrXnFM5k=;
-	b=KkPk7BxLZ4/CDjOgiBlyWu7jT3oZHrjHYMG0J/yn1SufLpnBhDx8iEhxX8GJrlBUz8rv
-	 4ijHD1RojMKBDIiEQgISm6YqAHDQWqEt5MbseGK+rPxv4s3E3EDjgZT9zVjG/Rb5hPHFL
-	 TgXH4cYVN0WTMKGllIf4FfR3kNaHlARblb2I3oIo488NjFX2N/Zw8FdmI20bHt1qmHwwh
-	 10eZEZmnVCL3Pd5FOXyWvC2SV+p5wKCQu/liAyC46nSzCPDinPEugQJwYvZSYc3tQjfkG
-	 TnA60Mt6+cbQMdO1wFeKrj5mbIuMviOunuYTAIcApUraDI3SQTzoegG/bxhMnvPWiyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796084376;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=LQICodlXh2p8AliFWD9vma+7Kdaw+lThDzlcTxOhaQI=;
+	b=T4l2AEDp2vh8wug9B0vvihGgdqO62++yGBQDR0rzbnsD9pwfb97SOCZQzoITfz2MB5Ui
+	 zDX9HpMkzmNu6XEFaFQsV+ciFhv24QTY2a5M88Csum6Sm0rYtmPsSZoUtW0tLSWSqcNEC
+	 jL3+xmJC8GCxdoPrfPnKnZ5t/WHsjjacuibgw9SBetUY7LyIFovM3/LRP4trk0lUBSxb2
+	 zqLDlCNmbI+KGtJAmWQ3O/IDeSKNyiRHOTLrpbOmyHKjwgYWVaUahJ4Ly5sxOylTeTLS8
+	 Qi/p/9BGI1iFMRFRamviz6lwAx8qsqhdQqIN0InG73xy/9S1Az/9gC0xLparbV9Lnqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QCwT22ol;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p7NJivji;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B3BA606A31A;
-	Mon, 30 Nov 2026 22:21:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D25606A320
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 00:19:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72D25606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QCwT22ol
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A3321F00896;
-	Mon, 30 Nov 2026 22:21:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796077317;
-	bh=pGBTJh4V9RXHflKhzPO74jWiUCyrLDQEBJohrXnFM5k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QCwT22olTDghRVcYzzmLqVKfZBrvwUbTx2UlGnp/oNZqW8YF40EGwj+rV98nS7pyD
-	 zDHqXsLLsj3lX8dC9hk55qDEEybGf/afWSdHX+4P+X61LsvT7NZbWYm3rc/PBEpZ75
-	 ty6M6srcTR3o4YyVzBW+LDP92Kw7CbAYYbGddkzzkg8Cn4V6aItSsot67q2dCCfA6D
-	 QFiahi2PxyIQop7FKnTkRDaUy9vBACVmj3JqadVw3o7+4vPz2hx5uzNRFQqAi1tv2f
-	 RuhVYv+HVdLOf/PS6RNZxbduwxNPTk9scll2c3ogP5F7j8HZ3MJ11vChOLxHfni9MF
-	 LihBIuoWYBQPg==
-Message-ID: <sashiko-outbox-242099@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] HID: bpf: don't allocate the event buffer for an
- unbound device
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xiang Mei" <xmei5@asu.edu>
-Cc: linux-input@vger.kernel.org, bpf@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261130220315.659533-3-xmei5@asu.edu>
-References: <20261130220315.659533-1-xmei5@asu.edu>
- <20261130220315.659533-3-xmei5@asu.edu>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 22:21:57 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p7NJivji
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f05b674e3eso86434215ad.0
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 16:19:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796084376; x=1796689176; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LQICodlXh2p8AliFWD9vma+7Kdaw+lThDzlcTxOhaQI=;
+        b=p7NJivjiiHgcSRyiE61l0//1CTEzcsphCiphUVicVXBDO2fTBTUlVGutLMDOLuhE/Y
+         6Vah/goaev92cXc+7HYpiwH7S+DiMPFLdykvM58BpflXBIX/z06TyOVNZxTOTj0ezOS3
+         c9dbVtf6x77+w52pPLgWpgGBJHNPRfMtPc92lFaxPuYBxB6EvafN7/gTXb8O8ii1wK1m
+         Zzwje/CldWl12Tiy60Ss3QDWfA1w8bH48GID8hsZDE7efbXcyeMlll/6VOWkCtDpmKZZ
+         0RDBGINS8i6ZxjttyU7UdqT1zCpwBr8P96GXwcAa0aiOsppiUm3ebYV39MnaACD3OkmJ
+         Gl5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796084376; x=1796689176;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LQICodlXh2p8AliFWD9vma+7Kdaw+lThDzlcTxOhaQI=;
+        b=L3K/NNVTZc/3e3eOEzowko8025teQTitLX9/9V5eoQVgKykSSs1GiMTvOcR3omcfwA
+         70bum6VHR+Oms5Gnh8iivwc3CoRnqUdBcmYbnMIyv2befxww7gj3gGwZ1EwiBqgxQr+c
+         b4EoxJxuCh6LRzPkj8Y+GqbgPMRPuu5/rLQ0zzLPIphY3lbed8xR5FCHkOqLUGFozyKO
+         hG9d1/KBp2MkP+RKKCMRVIqvv+mAg9MU8Ntq2o+nGmaufymuEIn5l1BPx5CL4Cm+1P/d
+         FU4mGgWGjaeLlPwQIDc+NEWQJsAZCK8+gVKvnyY3/E14on9DkwKpYnm1W740V8NfQxI5
+         dQ/g==
+X-Forwarded-Encrypted: i=1; AL+hErGiqWWO+hkSmRYorHq2DFfrMRK5MS9LoLR71Zm9CSRyOd8Pnhk0B2+aH8LWgmma/p1gwyY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/UuB83ReUHVb+7RM1yckxy6rBMu6wFFOc3MhCp0hYQX2+k5Nf+
+	MJhgU9m4aDREKdqsBKdqtJYlsdaHZNpeB596g/nSurs5lZqOmX+Kj0PLEofSduXAyHvdytfWFYb
+	xfuyTIg==
+X-Received: from plog24.prod.google.com ([2002:a17:902:8698:b0:2f0:2741:753a])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:32cc:b0:2f0:2e6d:f2e5
+ with SMTP id d9443c01a7336-2f03f1c08bamr373672785ad.41.1796084375518; Mon, 30
+ Nov 2026 16:19:35 -0800 (PST)
+Date: Tue, 1 Dec 2026 09:19:35 +0900
+In-Reply-To: <da0323dd-441a-46a6-ad9a-39def5fc08dc@linux.dev>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,136 +77,128 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+References: <20261123-net-mptcp-misc-fixes-7-4-rc5-v1-0-278042217e8d@kernel.org>
+ <20261123-net-mptcp-misc-fixes-7-4-rc5-v1-10-278042217e8d@kernel.org> <da0323dd-441a-46a6-ad9a-39def5fc08dc@linux.dev>
+Message-ID: <aw4Q1x1eN4yPZ8ZH@google.com>
+Subject: Re: [PATCH net 10/10] tcp: do not pass a BPF reqsk to an MPTCP listener
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, Eric Dumazet <edumazet@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
+	Christoph Paasch <cpaasch@openai.com>, Florian Westphal <fw@strlen.de>, netdev@vger.kernel.org, 
+	mptcp@lists.linux.dev, Davide Caratti <dcaratti@redhat.com>, Chris Mason <mason@kernel.org>, 
+	stable@vger.kernel.org, Neal Cardwell <ncardwell@google.com>, 
+	Martin KaFai Lau <kafai@fb.com>, Daniel Borkmann <daniel@iogearbox.net>, Alexei Starovoitov <ast@kernel.org>, 
+	Martin KaFai Lau <martin.lau@kernel.org>, bpf@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] HID: bpf: ZERO_SIZE_PTR alloc in __hid_bpf_allocate_data() when
-  reports empty
-- [Medium] HID: bpf: unsynchronized HID_STAT_PARSED check in
-  hid_bpf_reg() races unbind
-- [Medium] HID: bpf: missing event buffer alloc when hid_hw_start()
-  skips hid_connect()
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [Critical] HID: bpf: data race in hid_bpf_disconnect_device() [1]
---
+On Fri, 27 Nov 2026 19:10:01 +0800, Jiayuan Chen wrote:
+> 
+> 
+> On 11/23/26 9:24 PM, Matthieu Baerts (NGI0) wrote:
+> > From: Chris Mason <mason@kernel.org>
+> > 
+> > A slab-out-of-bounds write and a panic can occur if a tc BPF program
+> > that validates SYN cookies assigns an ACK to a TCP listener, and the ACK
+> > then goes to an MPTCP listener of the same SO_REUSEPORT group.
+> > 
+> > bpf_sk_assign_tcp_reqsk() attaches a plain TCP request sock to the skb,
+> > and returns -EINVAL if the program passes in an MPTCP listener. But
+> > inet_steal_sock() and inet6_steal_sock() select a listener again from
+> > the SO_REUSEPORT group of the listener that was passed in, and the
+> > result can be an MPTCP listener.
 
-commit 0ebd0ca34564242602066bbb7c6f117841d9ff5a
-Author: Xiang Mei <xmei5@asu.edu>
+Hmm... do we want to support this setup ... ?
 
-HID: bpf: don't allocate the event buffer for an unbound device
+Maybe only useful when someone wants to migrate TCP to MPTCP gradually ?
 
-This commit gates hid_bpf_allocate_event_data() in hid_bpf_reg() on
-HID_STAT_PARSED so that hdev->bpf.device_data is not allocated as
-ZERO_SIZE_PTR when attaching a hid_device_event program to an unbound devic=
-e.
 
-> diff --git a/drivers/hid/bpf/hid_bpf_struct_ops.c b/drivers/hid/bpf/hid_b=
-pf_struct_ops.c
-> index c90b68956cb3b..1039adeac8ae2 100644
-> --- a/drivers/hid/bpf/hid_bpf_struct_ops.c
-> +++ b/drivers/hid/bpf/hid_bpf_struct_ops.c
-> @@ -216,7 +216,7 @@ static int hid_bpf_reg(void *kdata, struct bpf_link *=
-link)
->  		hdev->bpf.rdesc_ops =3D ops;
->  	}
-> =20
-> -	if (ops->hid_device_event) {
-> +	if (ops->hid_device_event && (hdev->status & HID_STAT_PARSED)) {
->  		err =3D hid_bpf_allocate_event_data(hdev);
->  		if (err)
->  			goto out_unlock;
-
-[Severity: High]
-Can __hid_bpf_allocate_data() still store ZERO_SIZE_PTR in
-hdev->bpf.device_data even when HID_STAT_PARSED is set?
-
-hid_open_report() -> hid_parse_collections() sets HID_STAT_PARSED even when
-the report descriptor defines no reports (or only zero-length unnumbered
-reports), and hidraw_connect() still claims the device during hid_connect().
-When hid_bpf_allocate_event_data() runs on such a device, max_report_len is
-0, so __hid_bpf_allocate_data() calls kzalloc(0, GFP_KERNEL) and sets
-hdev->bpf.device_data to ZERO_SIZE_PTR with allocated_data =3D=3D 0.  Deliv=
-ering
-an input report then hits the same memcpy() into ZERO_SIZE_PTR in
-dispatch_hid_bpf_device_event().
-
-[Severity: Medium]
-What prevents hid_bpf_reg() from racing with hid_device_remove() and
-hid_close_report() while checking HID_STAT_PARSED and walking
-hdev->report_enum?
-
-hid_bpf_reg() holds only hdev->bpf.prog_list_lock, whereas probe and remove
-update hdev->report_enum and HID_STAT_PARSED under device_lock(&hdev->dev)
-and hdev->driver_input_lock.  During unbind, hid_disconnect() calls
-hid_bpf_disconnect_device() before hid_close_report() frees the reports and
-clears HID_STAT_PARSED at the very end:
-
-CPU0                                  CPU1
-hid_device_remove()
-  hid_hw_stop()
-    hid_disconnect()
-      hid_bpf_disconnect_device()
-  ...
-  hid_close_report()
-    hid_free_report(report)
-                                      hid_bpf_reg()
-                                        if (hdev->status & HID_STAT_PARSED)
-                                          hid_bpf_allocate_event_data()
-                                            __hid_bpf_allocate_data()
-                                              hid_report_len(report)
-                                                <-- use-after-free
-    memset(report_enum, 0, ...)
-    device->status &=3D ~HID_STAT_PARSED
-
-If __hid_bpf_allocate_data() runs after memset(report_enum, 0, ...) and
-before HID_STAT_PARSED is cleared, it sees all reports zeroed and allocates
-ZERO_SIZE_PTR into hdev->bpf.device_data after hid_bpf_disconnect_device()
-has already run, crashing on the next input report after rebind.  If it runs
-before hid_close_report() frees the reports (or during a failing
-__hid_device_probe() after hid_open_report()), hdev->bpf.device_data is left
-allocated on the unbound device.
-
-[Severity: Medium]
-Does skipping hid_bpf_allocate_event_data() here leave hdev->bpf.device_data
-NULL for drivers that do not call hid_connect()?
-
-When a hid_device_event program is attached while the device is unbound (or
-reprobed via hid_rdesc_fixup), allocation is deferred to
-hid_bpf_connect_device(), which is only called from hid_connect().  Drivers
-such as hid-ft260, hid-mcp2200, hid-mcp2221 and hid-picolcd_core call
-hid_parse() and hid_hw_start(hdev, 0) without calling hid_connect(), so
-hdev->bpf.device_data stays NULL and dispatch_hid_bpf_device_event() silent=
-ly
-skips all attached hid_device_event programs.
-
-[Severity: Critical]
-This problem wasn't introduced by this patch, but nothing serializes
-[1] hid_bpf_allocate_event_data() in hid_bpf_reg() against
-hid_bpf_disconnect_device() during device unbind:
-
-CPU0                                  CPU1
-                                      hid_bpf_reg()
-                                        mutex_lock(&hdev->bpf.prog_list_loc=
-k)
-                                        hid_bpf_allocate_event_data()
-                                          hdev->bpf.device_data =3D alloc_d=
-ata
-hid_bpf_disconnect_device()
-  kfree(hdev->bpf.device_data)
-  hdev->bpf.device_data =3D NULL
-                                        mutex_unlock(&hdev->bpf.prog_list_l=
-ock)
-
-hid_bpf_disconnect_device() runs under hdev->driver_input_lock without taki=
-ng
-hdev->bpf.prog_list_lock, so concurrent attach and unbind race directly on
-hdev->bpf.device_data and hdev->bpf.allocated_data, either freeing the newly
-allocated buffer while attach is in progress or leaking it if the allocation
-stores into hdev->bpf.device_data after hid_bpf_disconnect_device() returns.
-
-[1] https://sashiko.dev/#/bug/linux-a4c268e1-ac73-484a-9c4c-064a698eb6e6
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130220315.6595=
-33-1-xmei5@asu.edu?part=3D2
+> > cookie_bpf_check() then passes the
+> > request sock to mptcp_subflow_init_cookie_req(), which writes to members
+> > of the larger struct mptcp_subflow_request_sock, so the writes can land
+> > in the next object of the slab.
+> > 
+> > The fix used here is to drop the segment in cookie_bpf_check() if the
+> > listener is an MPTCP listener. The connection then fails, instead of
+> > corrupting the memory.
+> > 
+> > This issue has been found with the help of an LLM, and reproduced in a
+> > VM, with the reproducer shared with the original version of this patch:
+> > a tc BPF program validating SYN cookies -- the one from the BPF
+> > selftests -- and an SO_REUSEPORT group with a TCP listener and an MPTCP
+> > one, the latter being selected. With KASAN, the original version of this
+> > patch reported:
+> > 
+> >   BUG: KASAN: slab-out-of-bounds in mptcp_subflow_init_cookie_req
+> >   Write of size 1 at addr ... by task python3
+> >    mptcp_subflow_init_cookie_req
+> >    cookie_bpf_check
+> >    cookie_v4_check
+> >    tcp_v4_do_rcv
+> >    tcp_v4_rcv
+> > 
+> > Without debug options, and with request sockets of half-open connections
+> > next to the corrupted one, the kernel panicked a second later, when the
+> > timer of a request socket fired:
+> > 
+> >   BUG: kernel NULL pointer dereference, address: 000000000000058f
+> >   #PF: supervisor read access in kernel mode
+> >   #PF: error_code(0x0000) - not-present page
+> >   Oops: Oops: 0000 [#1] SMP NOPTI
+> >   CPU: 3 UID: 0 PID: 0 Comm: swapper/3 Not tainted 7.4.0-rc1+ #1 PREEMPT(lazy)
+> >   RIP: 0010:tcp_syn_ack_timeout+0xd/0x30
+> >   Call Trace:
+> >    <IRQ>
+> >    reqsk_timer_handler+0x22e/0x500
+> >    call_timer_fn+0x2a/0x140
+> >    __run_timers+0x1f7/0x280
+> >    run_timer_softirq+0x49/0xf0
+> >    handle_softirqs+0xfa/0x300
+> >    __irq_exit_rcu+0xb5/0xf0
+> >    sysvec_apic_timer_interrupt+0x73/0x80
+> >    </IRQ>
+> >   Kernel panic - not syncing: Fatal exception in interrupt
+> > 
+> > Fixes: e472f88891ab ("bpf: tcp: Support arbitrary SYN Cookie.")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Chris Mason <mason@kernel.org>
+> > [ Shorter comment. Commit message: how the issue was found, its
+> >   symptoms, and that the connection then fails. ]
+> > Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+> 
+> 
+> Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+> 
+> 
+> Actually, we still have a few issues with bpf_sk_assign semantics...
+> 
+> > ---
+> > Cc: Neal Cardwell <ncardwell@google.com>
+> > Cc: Kuniyuki Iwashima <kuniyu@google.com>
+> > Cc: Martin KaFai Lau <kafai@fb.com>
+> > Cc: Daniel Borkmann <daniel@iogearbox.net>
+> > Cc: Alexei Starovoitov <ast@kernel.org>
+> > Cc: Martin KaFai Lau <martin.lau@kernel.org>
+> > Cc: bpf@vger.kernel.org
+> > ---
+> >  net/ipv4/syncookies.c | 3 ++-
+> >  1 file changed, 2 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/net/ipv4/syncookies.c b/net/ipv4/syncookies.c
+> > index 89169c82431c..f39600ee3f17 100644
+> > --- a/net/ipv4/syncookies.c
+> > +++ b/net/ipv4/syncookies.c
+> > @@ -312,7 +312,8 @@ struct request_sock *cookie_bpf_check(struct sock *sk, struct sk_buff *skb)
+> >  	skb->sk = NULL;
+> >  	skb->destructor = NULL;
+> >  
+> > -	if (cookie_tcp_reqsk_init(sk, skb, req)) {
+> > +	/* reuseport can pick an MPTCP listener: req is too small for it */
+> > +	if (sk_is_mptcp(sk) || cookie_tcp_reqsk_init(sk, skb, req)) {
+> >  		reqsk_free(req);
+> >  		req = NULL;
+> >  	}
+> 
