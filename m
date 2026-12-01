@@ -1,64 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130622;
-	b=d9oxSg/FQ2bpdDz/ZhJF9t2XWvjNigTZHTdRPwW2VIlAPc/HQK7pO/n1M/gX8kR7uv1C
-	 lmyNjlr9z3+17e2hbCLPzRA+YBRjQWVRxb3aJlEaV7XNrT8bgH/snIjFSnMoDXv53q/Lm
-	 XqtZeSbVrLInsVNKVxAEoS+yHWlVZqybgNehPwoYZQfKWLK+Y5bDi6XyoXug/seHkdsBV
-	 9tkV2KlyNKduGo8RihHxopOntqATo4m4kCCQTMoawTSiSjNhvrV84hwtuhVfyCKIvi3OR
-	 bDRE6badjpDYX/LGS6N26FukP2HkAIHjMlFH1fVI67mj2nNl8EjYGEjj8mUMOFlJCkw==
+	t=1796131592;
+	b=cMO8sfcCkWi31JcOP8LGHEE0yLHuwaadf6pPi9ZIyGdoK13+vnujzGZTaVUlWMD36WVq
+	 LFQYKNVFtC5yRIK+9rW89N82jxv1xW7UbFJOicYAQds6AaJehjejzhcwPsoN6aQhD36zJ
+	 vftZMAHMF5JSqnvZPm2nAziJ/U8h3NPgOQZ8p49galj7BhZITwHlNViwu1zpeydLYv2xf
+	 /hpzA4809+uP2WzzecOskS35KZILVTAM/ELxLAF6MNFKv4aXkGXR2xzBnqAvi/AGvpXek
+	 hNl6PR7K58pn9BU34//x8+8AQI5gCAov/tNKLbkfTJnxfVC/JIysZvlzFsSIJw4RX+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130622;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1MQpttziBFjx69tmJnWlPIOtDGiPf5sCcsWEWN2nz4g=;
-	b=FlV0v65fzpRzF8YRya5J/AKezKzAUuvgnlX26MLgFgQD4vF/teSZ4E7+nwL6u0iQoexK
-	 FvgEHKMEGOapI4d8w6vr4mcRNA4lQCKEjsglui6vPAp9WKqfrYgh/1/q/euS7XGNIz9uC
-	 UcIEWXkzxUlDZMwADT4PUDXgO3PK2tmgJS2I5cHMnEueggxt64ziX0+SQnZac1aIPAEUj
-	 JDQAqak/2GR3oE6ft4xB6zr1TkbDJIQy6jcbm1E7ibrrAx+sBsW8Spd+kf0x5zGA/c3O5
-	 hKi915GQykzk/3HL4il5SugJYMXi3TdgJEpr/dCMB9sn2lWnBLQ8NXac2aUm7uO47bQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131592;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uDa+i15PKQk1mI4F5gkGY6r2anRkXlXKYyJ+BzEvwaw=;
+	b=ewdMX+RBF8r8K9+rDSrOENclsIWuR6pbsjihXrFIQMU94ohwpcxrilk4bMHxT6J4cY+c
+	 LSaU4dWPStM4fKfQ0+IIFY7xR+Qan0XKVLZ40mROkRNbjCWj7Pm0X9QsEUCyOsG8x/ZCU
+	 InoCRLYCkL97wh1KsU2jP4nh3ZZKsxdYoY48EkDelaRJ/kux2z5KHpqpPATYYXQCF+bXe
+	 Ln65w513wDtGuBpNgCZfHKeClesWoNPN0QwZfzEQkz/WpFpyQM9T3nfeWr1NUW2XrmMh8
+	 tMghT53nDWpzERtrU3dUg4NMi/1WCMhGmZ4jfdnUAFzfPmj0iOiBBvtoLLJmmwDbvOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6+QRPJS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AOTJg28Q;
+	arc=none smtp.remote-ip=91.218.175.157
+Received: from mta0.migadu.com (out-157.mta0.migadu.com [91.218.175.157])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F301F606A31A;
-	Tue,  1 Dec 2026 13:10:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8EE606A327
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 13:26:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB8EE606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6+QRPJS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A15011F00899;
-	Tue,  1 Dec 2026 13:10:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130621;
-	bh=1MQpttziBFjx69tmJnWlPIOtDGiPf5sCcsWEWN2nz4g=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=e6+QRPJSg4Y721lCnRHwg6TeWd5yPQiaporzdXL2I4EZH8IcS0+fvTwy6sEl93z1I
-	 z1T6UMNhLsBM4DQHZXxn16q3DDjglbxSR6xwUCC7/JixqFy1HWkMzy63cIkojw7nQJ
-	 0GzMYz2nxRuuEUUFGvwS7Ru5pkf7EM6ORITFcvet8skKF30zk/gMqiiWHk4L7j1YpN
-	 vBppc/3+otS9xegzt0BjZTVSolw1e70sQwfsXnJ8YVWqp4WUTjqEPMucY54X8rBNE8
-	 yqE4hi4cPC0EXEoxWcjOJXjNGNduMYHyY0x8xnVvzPhOamJ/DgiNGs79muACNGg9kC
-	 z7uWaC1Kmalbw==
-Subject: Re: [PATCH net-next v5 1/4] tcp: export CE count in rate_sample
-From: netdev-bot+sashiko@kernel.org
-To: chia-yu.chang@nokia-bell-labs.com
-Cc: emil@etsalapatis.com, martin.lau@kernel.org, ast@kernel.org,
- kafai.wan@linux.dev, bpf@vger.kernel.org, willemb@google.com,
- horms@kernel.org, linux-kernel@vger.kernel.org, kuba@kernel.org,
- netdev@vger.kernel.org, pabeni@redhat.com, davem@davemloft.net,
- edumazet@kernel.org, kuniyu@google.com, ij@kernel.org, ncardwell@google.com,
- koen0607@gmail.com, g.white@cablelabs.com, ingemar.s.johansson@ericsson.com,
- mirja.kuehlewind@ericsson.com, cheshire@apple.com, rs.ietf@gmx.at,
- Jason_Livingood@comcast.com, vidhi_goel@apple.com, Mike_Rudolph@comcast.com,
- Jeff_Howe@comcast.com, srichard@netapp.com
-Date: Tue, 01 Dec 2026 13:10:19 +0000
-Message-ID: <179613061918.3146.18307347617095764135@kernel.org>
-In-Reply-To: <20261130125658.20292-2-chia-yu.chang@nokia-bell-labs.com>
-References: <20261130125658.20292-2-chia-yu.chang@nokia-bell-labs.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AOTJg28Q
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=qwaxDJ5ucYda6T0hQLi4nUIezys1kXQxsIAzqiBba7w=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796131589; v=1; x=1796736389;
+ b=AOTJg28Qvs5dfxzSv25p5gVMxyY65q7Tj35vHCO3oSbXn0V71pu64UrQr545yMoyXYGuIuz2
+ JRQWP7mvt+M9l/Pnquoo19rYHBscyuuyyYYR9nNn9iWDhx2HvGpXRlrnXUFujaYcbw3aw+V+vFi
+ AMyZmKoln47s715kLNo1aZdY=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id abe8a60d076bfac6;
+	Tue, 01 Dec 2026 13:26:28 +0000
+X-Mizu-Trace-ID: abe8a60d076bfac6
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <2f386c09-dce8-4d0a-8947-c216738b352c@linux.dev>
+Date: Tue, 1 Dec 2026 21:26:21 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -68,90 +58,51 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: cui.tao@linux.dev, cgroups@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-kernel@vger.kernel.org, bpf@vger.kernel.org, andrii@kernel.org,
+ eddyz87@gmail.com, daniel@iogearbox.net, linux-kselftest@vger.kernel.org,
+ cuitao@kylinos.cn, ameryhung@gmail.com
+Subject: Re: [RFC PATCH v14 0/4] blk-iocost: BPF struct_ops cost model
+To: tj@kernel.org, josef@toxicopanda.com, axboe@kernel.dk, ast@kernel.org,
+ alexei.starovoitov@gmail.com
+References: <20261118131029.797007-1-cui.tao@linux.dev>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <20261118131029.797007-1-cui.tao@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Hello, Tejun,
 
-Low priority / nit picks for your consideration:
+在 2026/11/18 21:10, Tao Cui 写道:
+> This series lets a BPF program take over the cost model of one
+> device. The BPF model provides calc_cost() for charged IOs plus two
+> transfer coefficients for the completion-time sizing, io.cost.model
+> selects between the attached model and the builtin one, and enabling
+> and disabling the controller stays with io.cost.qos.
+> 
+> The builtin model is a linear formula derived from a handful of device
+> parameters, and the right formula is device specific. A BPF model can
+> be adapted to the device and updated without rebuilding the kernel.
 
-- [Low] The new comment on struct rate_sample::acked_sacked_ce
-  (include/net/tcp.h:1372-1378) calls the field the "Number of packets…
+I've been testing the model switching from this series locally. One
+test runs two sequential 4K direct readers in the same cgroup, first
+with model=linear, then switched to the BPF model.
 
---
+With model=linear, both streams get priced as random by the cursor
+heuristic and the cgroup builds up a large abs_vdebt; throughput drops
+to about 2 MB/s. Switching to the BPF model prices the same streams
+sequential and throughput goes back to around 30 MB/s.
 
-tcp: export CE count in rate_sample
+The question is what happens to the per-iocg vtime state on the
+switch. The debt and delays built up under the old model were priced
+with coefficients that don't apply anymore, and paying them back can
+keep the cgroup stalled for a long time. My current branch treats a
+model switch as a fresh start: abs_vdebt and delay are cleared and
+each active iocg's vtime is moved to the activation target budget, the
+same one iocg_activate() gives a newly activated iocg.
 
-This commit adds an acked_sacked_ce field to struct rate_sample. The field
-holds the number of newly ACKed/SACKed CE-marked packets, for use by
-upcoming congestion control modules such as TCP Prague. In RFC3168 mode it
-is set to the delivered count when FLAG_ECE is present. In AccECN mode it
-holds the delta derived from the ACE field or the AccECN options.
+I'd like to hear your opinion on this.
 
-> diff --git a/include/net/tcp.h b/include/net/tcp.h
-> index 68a60268d19da..12129ae8b06b5 100644
-> --- a/include/net/tcp.h
-> +++ b/include/net/tcp.h
-> @@ -1369,6 +1369,13 @@ struct rate_sample {
->  	long rtt_us;		/* RTT of last (S)ACKed packet (or -1) */
->  	int  losses;		/* number of packets marked lost upon ACK */
->  	u32  acked_sacked;	/* number of packets newly (S)ACKed upon ACK */
-> +	/*
-> +	 * Number of packets newly (S)ACked associated with congestion
-> +	 * signalling upon ACK.
-> +	 * For AccECN, this is the number of newly CE-marked packets.
-> +	 * For RFC3168, this equals acked_sacked when the ECE flag is present.
-> +	 */
-> +	u32  acked_sacked_ce;
-
-[Severity: Low]
-Does this comment hold for the AccECN case? It describes the field as a
-subset of the newly (S)ACKed packets, which implies acked_sacked_ce never
-exceeds acked_sacked. The AccECN path doesn't seem to guarantee that.
-
-__tcp_accecn_process() keeps going on timestamp progress alone, so
-delivered_pkts can be 0:
-
-net/ipv4/tcp_input.c:__tcp_accecn_process() {
-    ...
-	if (!(flag & (FLAG_FORWARD_PROGRESS | FLAG_TS_PROGRESS)))
-		return 0;
-    ...
-	corrected_ace = tcp_accecn_ace(th) - TCP_ACCECN_CEP_INIT_OFFSET;
-	delta = (corrected_ace - tp->delivered_ce) & TCP_ACCECN_CEP_ACE_MASK;
-	if (delivered_pkts <= TCP_ACCECN_CEP_ACE_MASK)
-		return delta;
-    ...
-}
-
-Take an ACK on the slowpath that doesn't ack the SYN. Here delta can be
-1..7, taken from the peer's ACE field, even when delivered_pkts is 0 or
-smaller than delta. tcp_accecn_process() then stores it without any clamp:
-
-	rs->acked_sacked_ce = delta;
-
-Later, tcp_rate_gen() sets rs->acked_sacked = delivered without checking
-it against acked_sacked_ce.
-
-The ACE bits are set by the peer. A peer can therefore make
-acked_sacked_ce larger than acked_sacked, including when acked_sacked is 0.
-This can happen maliciously, or simply because the peer counts CE-marked
-pure ACKs or retransmits, which RFC 9768 allows.
-
-The value is also visible right away to BPF struct_ops cong_control
-programs. A consumer that trusts this comment and computes acked_sacked_ce
-/ acked_sacked could get a ratio above 1, or a non-zero numerator over a
-zero denominator.
-
-Nothing in the tree reads acked_sacked_ce yet, and the stored value has the
-same meaning as the old ecn_count. So this is mostly a mismatch between the
-comment and the code.
-
-Could the comment say that under AccECN this is the ACE/option-derived CE
-count, which is not bounded by acked_sacked? Or should the value be clamped
-to the delivered count?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130125658.20292-1-chia-yu.chang%40nokia-bell-labs.com
+Thanks,
+Tao
