@@ -1,128 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094754;
-	b=FOTuUHIa1z9REti76p913znHfOdjdkhc7jyWDRUFnyTP0sDZXKQ4dcfCJ8eUPnkSUIsy
-	 V7Lh94O0OLAKalJnxmlhQ5BRTy+wr/40d8sbBI9455LlbZ9OuQO/JIRoE32DkjUclgDy0
-	 Myi+L7qOXni6mMygpc6n3bG5F1gFDPKmY0Xx/qv/By+k1Zg+b06Gf1NpA6AKtcEFWnwMy
-	 oE4bGYRMRkMDcvFxi5lVDw2w5AomAK4FIZOQa1WWlhmA+txw8NPlrjUg3nVKIp40x6mb0
-	 r3ojtlm/6vmpYEPmN7leQZOQbT6kwJjCy/9T8oOaZO3L1UZgArPTD3DcMa0UQJu7WHQ==
+	t=1796094782;
+	b=aQQJf7FhCuMspqBBZRbulSWmWwYhq+wasok2DCVqS/fO4Zb4qLUzff6WTULaVOzcfHuK
+	 Oo/6de3XTsinRSFLggbRf+IZcmoqi6ObemtZmAvkAw66KaXGubiA2nbNrTyYjjnszBSWQ
+	 +BRlMjZteL4VPJJhd3UoGTbocSSGiUwv3ARrglCHb1hePyz/8BwRA38sTTOXw4NpZeO8z
+	 dRm/vc/LOSxH8sL0URz33wgauNA+Q12TQP+DOrXWOecHQeOwqRV5a1g4PJ4h/ubFdqo4w
+	 eZdhjDoXCPqWmpwwVOFjoWPpR3PyJZuQx592ZoB0FF10ZqPD3ydI+/hMWEpFY1d8W7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094754;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=nbcMXYM/F/M6nbn7I5hxoxTNIhkT2lz0KbbNX71fUiM=;
-	b=CUGeVRHb5su+pXYs1UUIecH8b9/PFESDFSA6gluvzMgXygIQMhiEyutuN/KhsdbYRwXw
-	 yVkKUEa7yl0dgSIWrbElinB3+FLVqtDxzq30cG/axhPyK4RtnasD0q3LyR4wgTb2UQXD4
-	 3yFGxWDMHsvoKqP0jXfUre/JVNHBP9/TZe7EuPeJSbxp4i/zl6prl076Y1ufJ5d1w/Y1i
-	 O933bxkzCpvlJsEZF5TC86u4vA8CoIJPsx7h/w23KuaNsfKwr7LDr+128mNbEeW2Cfo21
-	 cxR+nYeTkWisotC6sfEk1Hmf9Xv3O7xy0ZkgFfsl1IEH1iaFp5ZL7XuO3FbLxftwxFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094782;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=0dAJqg+WB8c3Blf75LeOmuahjd8CX1+1647P4lDaJzQ=;
+	b=A71Wv55NZJKF2hmsyxleErSAq3NR4JdAWFKZy1aNZnKrhoBqb/XYeAKqkztabqU7Kek4
+	 3VggRrcCgpjTpqaZvw9rzPddk5rWgyZOx9dbOlH9+10EfNmlZZJvsy1Xh6L3WwaOSzniy
+	 EaxfSfrzTzfrVzGE2107avnkqI/aVCgiTpizEoEcP0R7OKGOR5d81zMzx9qzPFBjGZB+O
+	 DDRdvCh3KRjyfpMqwc1jcayeHYWw5AdoEZnbX90EaI5WIE4T4RE5m9xcmSowEVFU+ig4g
+	 H+3R4Vq7GOpl1RluHTqJoMoNDJFcizB4dD3DfciuCs9sLsNv+AVOTxgS0jwnKt2KDjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAyiewPR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vAjZl9Vj;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3EE26606A692;
-	Tue,  1 Dec 2026 03:12:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59CB606A338
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 03:13:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D59CB606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAyiewPR
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1E53D1F00A17;
-	Tue,  1 Dec 2026 03:12:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094753;
-	bh=nbcMXYM/F/M6nbn7I5hxoxTNIhkT2lz0KbbNX71fUiM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FAyiewPRGaW0Se9mWo7RdeTgTQtH/Qc5ngX5wjSuJvxr9ELEs7ZKkwlWbc6sF4D76
-	 QgzRMPDLXsC0Isep/LCXfuaEaX/6Vp267l9iiJQUosHr5DMcCxAyENBF7Xex7lanDC
-	 3TUuKC4L+MIEhqHGV12MLdJMKl27Q4l0R1sp6u2nrLuoEP1mx/TOd9LSBtW8MFh4lZ
-	 KFv/DjAnNILaNF7O74ycmw7UaDKYUtk4mAu+xcXng7idAU9sF7xxYXW6Y5quPKNrcy
-	 i1A8ghDwWyluzus3zB6/LgS2vAKamlm2CH/cZOYrw0QsAY5YCY3BUvN5Hd1VuPklz5
-	 fAAm1i++9A4iQ==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	bpf@vger.kernel.org,
-	containers@lists.linux.dev,
-	linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>,
-	James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>,
-	Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
-Date: Tue,  1 Dec 2026 05:10:01 +0200
-Message-ID: <20261201031002.593830-30-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
-References: <20261201031002.593830-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vAjZl9Vj
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8a07078200fso5924892b3a.2
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 19:13:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796094781; x=1796699581; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0dAJqg+WB8c3Blf75LeOmuahjd8CX1+1647P4lDaJzQ=;
+        b=vAjZl9VjdSfSDxjeW8zgHtnkZcTiM6jrIGxMui6W/NR58ErYb1SvCTY8XvL5R1zfWD
+         ZjO3tQXfvLPXqMKn0tsrly63CVOyWMcHYBrlRWqo3LsOMWQTFw9yGkegQnL2k4ZLR6zy
+         fAY1LYcrzvFp/tzUMTxwyDv61tJgPoiMGV1v/gKoH7rUIehD8GP9UUj7wKIwVKSXKYGQ
+         tu4+QNQ6h97cciVi8LW3zpY5QmR0H7sDORC2DnBJspf9elM9xXh7UrAtuKa87PYvS5q4
+         raTjnExj0fJ76KjSa/DU3PX528vhLMTOHoKRNkgPt5Y7+igRrLsam9nTzgDcL6RYKehE
+         ToEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796094781; x=1796699581;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0dAJqg+WB8c3Blf75LeOmuahjd8CX1+1647P4lDaJzQ=;
+        b=B0/9Tvu8zpSbC31uMycVTOejCBuD++WxoY/pelL0+PhRh7xuE0991Duq7/31w0D7xS
+         6ONUFCQlHz5kL0xCz7dSE50XML8DxuOjuCnTsHS/G+xPiUGqkAVDAolCNFYkF9M4j/4M
+         rgglgwOxsZoF8m5ut4w3rFrHZgqaSi+cJ+AMKPepDpAuxafr8fkMjyR0rhYXOf8nib9b
+         k9D2UfWutIqigEEMIvGUa0wp2eXmrim2bTecBbHPo3LsfJxE1RNFvwCOZoh921LBaWOW
+         WCySpLB6sD6ojQ3Y7u9a06+xAgxS45DXYitp9STaCMRZIgZVPOItoDw2N/+KTs90O/gW
+         wfhQ==
+X-Forwarded-Encrypted: i=1; AL+hErFQQSIxCtot9/23IT6OiwOiDrPBssDU9LNFLgWi+iZNRvk4zX6B04dYBc6otp8hgQ13MPM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/YEppKPBIEjXaFFEMCblsXt/DKXLU0h/ZWMlQbYuH4tfyft3s/
+	51y+aS2xJFo56RBi6+XkJtEOnM7M46WefA/SzPMzc28x5p8Xsh8PPQjc
+X-Gm-Gg: AZFdTZe3nyiVNaQ3X3+TmqmMSSb1lJpCuXUBFLmHUsVdD/S3zDF/D7346YBzzAlnBOX
+	WJ4i/8ET8+Sr74J7XpoeBp2vjxQJywKVyQNx0tQZvAChYn2ce2jbuXILlJGxsbylSotsOYGBPle
+	3siGQW+E8ApYTBqDPzKsrdrMyuMN8BhzJfAY+0Fbm8CtoUezT88bvuU3JM2zJTkvzZAEJJZ+LzU
+	hK8tWFPLyV4GdVlGLNlS+93GUpCEEWBuEX0FFiUXscmrqIoAl0+1bPHrVoS/STYE2pSxlEf1NEG
+	PPRiQKRrsggo1QItfeAt9WHAJzROSxMCdCiTWIMj/BVk4veRY2b6bykeQVm3dnA9hbKf6/TJQ0H
+	bH6fGFHQzY/53oeEaeMz94w0hSWE37tn8UBKOCQpXXyZD1JKRSv0HB5dlZKutysF9v3F+hC/H+c
+	KMiBHdFZYVlKp7jPot2cP0bufibWfy80+HpFaAgNro8tZgp/SW+6dqDmwRB1nH07bBoxAYAevBc
+	FwnYCyg5NBqvxJb5x+cdQ15E4RS8TIGoUb31C3a8MEYKH/dCEOopotAQ94cX4rssRBoD7AsG+V+
+	bP839rWybyz38fqEdiYW8OazXMKk7+7MkKXqkhHJYWkjYTpZU/3fveryu7jpe5WnjAAmD7RSUWd
+	kGRdeBJ8ZUFCtqQ5vMZQXB9jdYTamoXtYGdRZZU5CQXahP3D2SIDdFAdK
+X-Received: by 2002:a05:6a20:c915:b0:3cd:7ba2:e669 with SMTP id adf61e73a8af0-4014a276b5bmr37000075637.10.1796094781014;
+        Mon, 30 Nov 2026 19:13:01 -0800 (PST)
+Received: from localhost ([153.61.198.254])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde9bb05981sm13384929a12.26.2026.11.30.19.13.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 19:13:00 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 03:13:00 +0000
+Message-Id: <DN92GN5BC8QR.24JHOM6ZS3X8N@gmail.com>
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Ramin Moussavi" <ramin.moussavi@yacoub.de>, "Russell King"
+ <linux@armlinux.org.uk>, "Puranjay Mohan" <puranjay@kernel.org>
+Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
+ <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "Richard Cochran" <richardcochran@gmail.com>,
+ "David S. Miller" <davem@davemloft.net>, "Nicolas Schichan"
+ <nschichan@freebox.fr>, <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH bpf-next v3] bpf, arm32: build constants inline instead
+ of using a literal pool
+In-Reply-To: <20261130201337.3299286-1-ramin.moussavi@yacoub.de>
+References: <DN850V177P5S.2F41971NJXQTD@gmail.com> <20261130201337.3299286-1-ramin.moussavi@yacoub.de>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -132,38 +110,25 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Record maintainership and mailing list routing for nsexecs across
-their uAPI headers, core implementation, documentation, and selftests.
+On Mon, Nov 30, 2026 at 12:13 PM Ramin Moussavi <ramin.moussavi@yacoub.de> wrote:
+> It is also not limited to v5 and v6 silicon.  __LINUX_ARM_ARCH__ is 6 on
+> any kernel built for v6 and v7 together, which imx_v6_v7_defconfig and
+> omap2plus_defconfig both do, so current i.MX6 hardware takes this path
+> as well.
 
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
----
- MAINTAINERS | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+hmm.
+No arm defconfig sets BPF_JIT, and nothing selects it on arm.
+i.MX6 takes this path only with ARCH_MULTI_V6=y and BPF_JIT=y.
+multi_v7_defconfig supports i.MX6 too. It gets 7, which means MOVW/MOVT.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index c72a281a8167..9a856e611796 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -19976,6 +19976,17 @@ S:	Maintained
- F:	Documentation/core-api/symbol-namespaces.rst
- F:	scripts/nsdeps
- 
-+NSEXEC
-+M:	David Howells <dhowells@redhat.com>
-+M:	Jarkko Sakkinen <jarkko@kernel.org>
-+L:	linux-fsdevel@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/userspace-api/nsexec.rst
-+F:	include/linux/nsexec.h
-+F:	include/uapi/linux/nsexec.h
-+F:	kernel/nsexec.c
-+F:	tools/testing/selftests/nsexec/
-+
- NTB AMD DRIVER
- M:	Basavaraj Natikar <Basavaraj.Natikar@amd.com>
- M:	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
--- 
-2.47.3
+> Neither this patch nor the follow-up series started in qemu - both came
+> out of product kernels running on real hardware.  What I verified under
+> qemu is the version rewritten for bpf-next, because that is where I can
+> run the whole test_bpf suite across several configurations and compare
+> the emitted code.
+
+bpf-next doesn't have test_bpf since October. See
+commit 4532e525b286 ("selftests/bpf: Remove the old test_bpf module").
+I doubt your claims.
 
