@@ -1,76 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120776;
-	b=Wo8ibLbB+drFgF5WXBU9bUUhCQYi4IrI6IZgZXR/5lnPo4nW1gXJcIVvplSSEmOElGx8
-	 OegzfWyczNXAegCbTw4vNEV0Mtun/tZGt1NztvFUBUiG7qhd8CfYAi9vxfza/wlLACm9I
-	 EVZ4BseSSONs/ZTwXL6e1Gc9n3O48T5lWdFp8XvUyUl8ZjaNePXQGngx33LNu0+Bg3DG+
-	 D3FnXOiw51BMUeg/+uFpLetm0B/B0FkSOXs2jHMx46XAbC30fRB/BDDLefG5ZoZTzH3IE
-	 6dRyHLuTu/QztXMMmIHkFDRWAkNglURWJJr517vtbUZUEJyPi8WUIwvfNCy+C6MIZIw==
+	t=1796120947;
+	b=yuGVkB4ehmvJqjHwV2zTWMRUYzSc9kDrCUgcQxsk1iaGDgep0a9kM6N0j+cOOrZOz5Bn
+	 WxJ5sv/Oi7Tlu+Pf6K2GLqidwBAbH5D0wQbr6Jx4g/u06+2NnN/Jl5GKMxIo+w4+bTHOm
+	 VuAm8W0Li/uuBqlHMZ69EIKnqtPmzYLSm1AZSslL2XrwECqnRib0isJDL1ANdRpIK0OHG
+	 gW8vtfS4mZrn5ILfqp5IqLDloF1HTs3JOYHB6UXvIH0HYmHCY1sOCXis8DHXtsG6cYaMO
+	 8blzXT4c+QvxAzt4uxJ0JikUbyzv9EhJyCjLIr/XQDXniEm+o5TNnPEmu5BZGgH1pVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120776;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=mWbNxFqPeapjGgJVMF07CG23aGlzA3mBep2F8cClKag=;
-	b=WnatdSnY15XFCgq0svtUWqpuyoyJKZNxJILbMvz1BK2Q1knIX/WKw0TDjNtcHwI85jHS
-	 4vgtURopxHLgBcQo7dDTWJv8r0pvfyD/jV95i0yGi33DMhrz/2eLD50W95bYOO43RJ7gI
-	 7SSbtf3rZx0sAEdBtddaMyTVAts9RYlAA7Czf0EUK6UsruhS02qhAUeFINSn5rSKqlS1h
-	 lPjdourMb+5XfWJGiU6uGRUFT/Cl6sxvNDrEOArJuhS9KIzF1SsFZGrEi436hgLyBV/SZ
-	 w0G4GDvQxvUECZeGyc6WOy77fuFUIKfTKifxCDVHvTeWlz8pHvG2YKPZYKHfaefYibg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120947;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=7ElPXH0mt2w+9chTTQZ0Yo/OXxZRdwjdAac6IWZZVL8=;
+	b=xK3VXKS8a0omzUvx02wJaTdsh+7ccNdNvrxEdtqhl2jGXiqcgTgj9pdUaylDO9Q8p8kt
+	 m6FoKyMLsSqhoMJNIL5h/+n8wPILvY6lNSRE0sGlxoKGCbZ47L/tWRpYDiDo6KPsMVuXn
+	 fk7r9xnd6JUTVqfE8Xpr8O9Twy/5kA7p+Q83nQxvyexXYR/JM8OiKH5KYelNf8qSfWmsG
+	 bYLNepLaVJCc0QG1c9btHiqQNA1IXJIDv66q0u8Wg/R+LV+9r/qNfI1+ZNN8fTz8b35Pi
+	 i8lfNbzx+bAC3ecSreXevpEHniiNcVe/k8Hr44DnlH2svg3NIkd4telR1jE1eURpu2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="27nitV/R";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GTBbjeJb;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SB/UXTHA";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9909606A31A;
-	Tue,  1 Dec 2026 10:26:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9909606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42063606A31A;
+	Tue,  1 Dec 2026 10:29:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=27nitV/R;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GTBbjeJb
-From: John Ogness <john.ogness@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796120773;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=mWbNxFqPeapjGgJVMF07CG23aGlzA3mBep2F8cClKag=;
-	b=27nitV/RV5k+bIB7KjX+0rj2DZSgC5jpfETR+7IipapTrZf4Eu9qPNmmEXP34Y6aspsFsQ
-	81cKhnaeAoO9YbfEkjHQTokKy7rP96MIZeQOAAv5C8uq2/a7VkFx6HtkYa6Rh+8CJ8qoij
-	/TKAEmYhFkV+alllpk2pfEoSy94ioD49snR7chV33Eo8BPqNFNmZ3yJjRco2VZypVkZA6V
-	IY2D1zCE26kakTAG2SdSCbLysfQchWITy0Y4ph57X6IuMWg9CWjAw5vlfbfi6ZAkSnF5x4
-	mAY5pHdZ5qXiMs3NDFP5R9mg+yI4g8DNcNW/0polhdi4fmI7TgJxaMMw3FxX0w==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796120773;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=mWbNxFqPeapjGgJVMF07CG23aGlzA3mBep2F8cClKag=;
-	b=GTBbjeJbQ77q2/LPjYENk3jr9zAjnj+1/WhdH6FH0iLdtVcMh3FXQhFnP3XMXFYPKCMbaV
-	c8e0d3OY0LkaCBAw==
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Gabriele Monaco
- <gmonaco@redhat.com>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org, Steven
- Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>, Tobias
- Schaffner <tobias.schaffner@siemens.com>, Viktor Malik
- <vmalik@redhat.com>, Peter Zijlstra <peterz@infradead.org>
-Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
- BPF kfuncs
-In-Reply-To: <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
-References: <20261126130004.127155-1-gmonaco@redhat.com>
- <20261126130004.127155-6-gmonaco@redhat.com>
- <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com>
- <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
- <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
-Date: Tue, 01 Dec 2026 11:32:13 +0106
-Message-ID: <87o6b570vu.fsf@jogness.linutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SB/UXTHA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91F861F000C1;
+	Tue,  1 Dec 2026 10:29:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796120946;
+	bh=7ElPXH0mt2w+9chTTQZ0Yo/OXxZRdwjdAac6IWZZVL8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=SB/UXTHA5uU3jTfTTaFd7bItmwYHSIGxXE7HCLI1EdCSNUoMA5Ygqn4SmsxJZ/Nif
+	 nuU896fALhj1YRSlAFAMu+d6qNDWNQD0GFqhqhyYPSkaTE1crpC2PskC4mC9Yx8GOB
+	 E/4at2yEVZGI6cYHjMQ8WwQkhFShj4tNzBTFV/WjaJKFAaYAn3a5cRkIvX9flkIii9
+	 yy4ndHDCL2e0XVTlU6hPTl509S5yqBl9llc0A2Ppj5sp18DEBwujo4fOK7sHQjfBCv
+	 olLdwPKiuTPocCrZOYDwfTs8IKrgHxkiZV6/7qqKRSlt13j1j9KzWfeOiafKK6xSMw
+	 jvdRlLqsmZkGw==
+Message-ID: <45f32b99-e7ca-4cb6-bd43-677f1ab6c225@kernel.org>
+Date: Tue, 1 Dec 2026 11:29:01 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -80,15 +51,105 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] selftests/bpf: Add callx tests for PPC64
+To: Shivani Nittor <shivani@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
+Cc: maddy@linux.ibm.com, hbathini@linux.ibm.com, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+ shuah@kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261130070307.126765-1-shivani@linux.ibm.com>
+ <20261130070307.126765-2-shivani@linux.ibm.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261130070307.126765-2-shivani@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-01, "Alexei Starovoitov" <alexei.starovoitov@gmail.com> wrote:
-> bpf_printk is based on ftrace/tracing/ring_buffer and it's definitely flood-proof.
-> Last time I checked it worked from NMI and from page fault handlers where
-> normal printk isn't an option.
 
-When there is no legacy console registered, I would be very interested
-if you can point out any location in the kernel where a printk() will
-not work.
 
-John Ogness
+Le 30/11/2026 à 08:03, Shivani Nittor a écrit :
+> Extend the existing BPF CALLX selftests to support PPC64.
+> 
+> Enable the callx_func_ptr_map and callx_rodata_lskel tests for PPC64
+> by adding a PPC64 ELF ABI v2 condition to their architecture checks.
+> The gate uses (defined(__powerpc64__) && defined(_CALL_ELF) &&
+> _CALL_ELF == 2) to ensure tests run only on ELF ABI v2 builds,
+> where JIT CALLX support is enabled, and skip cleanly on ELF ABI v1
+> builds.
+
+But this check ensures only that the application is built with ELF ABI 
+v2, not that kernel was built with ELF ABI v2.
+
+> 
+> Also enable verifier_callx and verifier_callx_rodata for the PPC64
+> BPF target by adding __TARGET_ARCH_powerpc to their architecture
+> checks. This allows the verifier tests to exercise indirect calls
+> through function pointers, including pointers stored in read-only
+> data, for the PPC64 BPF target.
+> 
+> Signed-off-by: Shivani Nittor <shivani@linux.ibm.com>
+> ---
+>   tools/testing/selftests/bpf/prog_tests/callx_func_ptr_map.c | 3 ++-
+>   tools/testing/selftests/bpf/prog_tests/callx_rodata_lskel.c | 3 ++-
+>   tools/testing/selftests/bpf/progs/verifier_callx.c          | 3 ++-
+>   tools/testing/selftests/bpf/progs/verifier_callx_rodata.c   | 3 ++-
+>   4 files changed, 8 insertions(+), 4 deletions(-)
+> 
+> diff --git a/tools/testing/selftests/bpf/prog_tests/callx_func_ptr_map.c b/tools/testing/selftests/bpf/prog_tests/callx_func_ptr_map.c
+> index cc63b84e4d94..ddb488708b94 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/callx_func_ptr_map.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/callx_func_ptr_map.c
+> @@ -9,7 +9,8 @@
+>   #include <bpf/btf.h>
+>   
+>   #if defined(__x86_64__) || defined(__aarch64__) || \
+> -    (defined(__riscv) && __riscv_xlen == 64)
+> +    (defined(__riscv) && __riscv_xlen == 64) || \
+> +    (defined(__powerpc64__) && defined(_CALL_ELF) && _CALL_ELF == 2)
+>   
+>   #define CALLEE_INSN	6
+>   #define DATA		0x1234
+> diff --git a/tools/testing/selftests/bpf/prog_tests/callx_rodata_lskel.c b/tools/testing/selftests/bpf/prog_tests/callx_rodata_lskel.c
+> index f6ef67c3141e..80f029f358e1 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/callx_rodata_lskel.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/callx_rodata_lskel.c
+> @@ -4,7 +4,8 @@
+>   #include "callx_rodata.lskel.h"
+>   
+>   #if defined(__x86_64__) || defined(__aarch64__) || \
+> -    (defined(__riscv) && __riscv_xlen == 64)
+> +    (defined(__riscv) && __riscv_xlen == 64) || \
+> +    (defined(__powerpc64__) && defined(_CALL_ELF) && _CALL_ELF == 2)
+>   
+>   static void run(int prog_fd, int expected, const char *name)
+>   {
+> diff --git a/tools/testing/selftests/bpf/progs/verifier_callx.c b/tools/testing/selftests/bpf/progs/verifier_callx.c
+> index a12bc421e75c..b99eab7b3725 100644
+> --- a/tools/testing/selftests/bpf/progs/verifier_callx.c
+> +++ b/tools/testing/selftests/bpf/progs/verifier_callx.c
+> @@ -8,7 +8,8 @@
+>   
+>   /* gcc doesn't support indirect calls */
+>   #if defined(__clang__) && (defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64) || \
+> -    (defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64))
+> +    (defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64) || \
+> +    defined(__TARGET_ARCH_powerpc))
+>   
+>   #define CALLX_INSN(DST, SRC, OFF, IMM) \
+>   	BPF_RAW_INSN(BPF_JMP | BPF_CALL | BPF_X, DST, SRC, OFF, IMM)
+> diff --git a/tools/testing/selftests/bpf/progs/verifier_callx_rodata.c b/tools/testing/selftests/bpf/progs/verifier_callx_rodata.c
+> index 6cf58ca9ac5b..56be21e7bbcd 100644
+> --- a/tools/testing/selftests/bpf/progs/verifier_callx_rodata.c
+> +++ b/tools/testing/selftests/bpf/progs/verifier_callx_rodata.c
+> @@ -8,7 +8,8 @@
+>   
+>   /* gcc doesn't support indirect calls */
+>   #if defined(__clang__) && (defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64) || \
+> -    (defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64))
+> +    (defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64) || \
+> +    defined(__TARGET_ARCH_powerpc))
+>   
+>   /*
+>    * Read-only data with pointers to functions, where the compiler puts tables
+
