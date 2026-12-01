@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796109153;
-	b=jym/dvrl+fUlu79j2M2WBAfDv135MnD7VdsQUpiZIhiWPft0FEPrMFKimwlu7DY/s8oW
-	 ZeceZD3bxbCQbgi94Yul1+pd3dRXdsJ4KfNlkR3G5cw6Cr64pT5i9Xzic10cKURpBu7PB
-	 DQWe+CkmhAf2SxRhkzoveAlyn5U8+d1YnW2NNxZlmbA/V5GG1g35qxlZOC9Yh2suJyEvo
-	 dyGmRsc0kXEojlw945GaYUKu5KP7bvsnKiU+w3ldyhVGqsl0ruZoh3NT6IeM73D0FfaUC
-	 uTxvMmCybBk63ITfiPUYh2KkChVuYaaV+2R59RXTMncKQJvYxa9Ma785r33TML3bj5w==
+	t=1796109158;
+	b=0pYrfrj75deaRmXxhWEfazvlvMaFRlk7DfkhgcBx6kpmLakKDe1g+TmrkdTi4NJFJSAf
+	 9IneuMGLPUE793BCeV/tnkXgp25w63+XjIKoIBe/MB9ymfdnhsKQ/2NvnDYxc/5b5NsoD
+	 efhZw6AUqXnOis1vYOhICu3qktEoG9FNbBMbWRcyM4PO6eZFF3/1WF4BhnjmGIrBONuhp
+	 /CURVxbZzvE1JpfRIBiqDFT3cNvbKUR+F2EWml52ipewQL82uBfqwsrn99H6v4oWBgSdr
+	 5S1NRGu6hLU2GQrY2xGaTDWMSWdfPtovxgydIRMFlb9huVR78laM++h/Qw34z/xvHJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796109153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109158;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SCkeh/4SofD8/HNEqXbmQ4GFyT9+MwRxZtwqeib/gbU=;
-	b=2v+ZFrD5Ndp7PXOozpUY8T0DL7k+TIPjiE+CmP5374vDpuyNK3zyf4bLfsf9FVWYsYq7
-	 HJWY3XYBJ5u/sY7tSdH2XRLSH8gBcdAMRldNuH/0qZokLTdTN/8/d6HuLgrW9AHUe2LPZ
-	 wULPUvxdGt7A4xF4KFKlaPmA9Cyt/smAmbrxZgq39teaU0/nM6QUniVbrVQDx/dcA8Hgg
-	 i66BxZlv1Ottxf72WAAu8CgofNBp0xXS/ldzTcuAhfkS54hbLxQBCSdiSrLVofpEtDWMu
-	 NSOL6sqqeNufhaZveLu5M8Md3vVF/NLu3RwWdhlbQfHWav7k8WoqJN3r6+lOZNQjl9w==
+	bh=afuEn+fTWtxwoY+AOvVFfOeJIlm1wspbK0tiq7QXcXE=;
+	b=s/eVAvqkqdyzm8IZDHMEB5JZQ0pAAHHe/IMeoyyh6PMNqLb9+MCOspicuyUgHV99lEzF
+	 GaTCQBlkUQofRROeCdoTOcCnYfm3ZeZv0XDmALBUnOVd7PeJbL+tOJCAjq6jDBgwJKPrl
+	 wrnBL2TC71zC+Oxi3rCdFF1kS7+KXhcLOhvqWFsVD+zK2ZUmEk6TXcUIWIbIVewPD/5Kp
+	 l/+j2sN9jKUcAIXjuX06Or2oylTHpnRoDSN9fnWlTJskXBa6HAWYFCizuR8xNld0soZaJ
+	 M7FNApg1lql96U6lFrXhs+oEFfEU/fadki6nvOgXwkNGTNcDbkZarxnS50bFgRcn0Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aVDxuzOi;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="FO/A2iO/";
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC24D606A6A1
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 07:12:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC24D606A6A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2720606A6B4
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 07:12:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2720606A6B4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aVDxuzOi
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b896db8f9bso1144092a12.1
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 23:12:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FO/A2iO/
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b89399d92cso1769062a12.3
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 23:12:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796109147; x=1796713947; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796109155; x=1796713955; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SCkeh/4SofD8/HNEqXbmQ4GFyT9+MwRxZtwqeib/gbU=;
-        b=aVDxuzOirOl7Ke3QEqoFrdkd/IBIOPmXygCr1TmZhiFa7QB8inlZb+ZjCwVHgTPmmt
-         p4oqG0ytIj3sWhoQVcX+EFoYeYg1FrarbpcG++Tu/RQgTRjWQ0uP2FZ24DGXgc/tOznL
-         sRDGOy+4Qkr1cygeokDG5kY6i8BDrLCnrI3iBiy32gjzVskuXRmutQQZ21ivvRmmTaJL
-         OJut58OsuNp2/78XH1APl30FMgXp3gQMBDYazImUej7R/taWeA3UaKVD/cRpvZplfcIs
-         9lKAf0jiIqxEZwZShWlSZu3VnjvfpVuA1kJDprrMhJAJ+WkI0HIk+hUF7Bs+eWPYOCKx
-         4G0w==
+        bh=afuEn+fTWtxwoY+AOvVFfOeJIlm1wspbK0tiq7QXcXE=;
+        b=FO/A2iO/c10JUdFZU18aR3PAnQhmaWFIRWT2+XLQdmtZdr0qpyAPeJUoQqmvIb37Ha
+         G3OWZo7iJmpLF4ZrSLBDAN3RQWONB8KpMhl07rk7jOnhjNRh36paNNn1y3RDnVXIN7K6
+         UxVa7DlAH9h/SgrhBCNkM4sFNJQRbzU26+KAgL8yCadA3019/E+HHkElBYXzGrLKcwyy
+         iujt13qTDILZyOCkYzi2brPWIcVVcMNBi6mvMVSHnGnDpk9R+M8vy0UsARKL5Uj0XUg2
+         nKi5+YADHceHV/cKf+fpVCG40zSowfmrcZUjF8fD4tDysdtWkfKFKfDNh7J+pSSQhP1o
+         6Fng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796109147; x=1796713947;
+        d=1e100.net; s=20260707; t=1796109155; x=1796713955;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SCkeh/4SofD8/HNEqXbmQ4GFyT9+MwRxZtwqeib/gbU=;
-        b=JB2horLFJxq9YVHl/K2EP51vtMJwkX4yDFLDurgBwWgP02iIMKk086lhTeWOFyV8Vs
-         HYlaMXgNiRNwAkkcNCH04i//eoylp4qO7YiDvDCAFIMNj5KPnfR+824/KxntBVOD7o6c
-         GSn/AELY3UmEU3QV/Z6MOY+OWotF7uHLo4oSQhi3alL2kgVcMAfa+Bj9TQAU1S+bJ5ZD
-         SfPnf/CXbs02IFPJotU4fxwor1mMBBKJcDGj0rtUE5V48EHlUF3SH7Rsfx+4gMTT77K5
-         4fbQjdamq17iuXkLxIDDZdFkDgk/M4REpyBQ/yLrog3pfVXwml5LKZlTujSwgjsEKh9f
-         rdAw==
-X-Forwarded-Encrypted: i=1; AL+hErGW7T7DW0kMl7HsFdxgDS6rbJj0AN06XlBjhdvqajqaGTceP6RSTEcF+FGiDQ0aJtFoApA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+DU7PvNhYLhd6lrZDA7ZZnkQ1cnuEpG9So822oBqykSsGtAh9i
-	GU2Sa60TUu3Kj+OFvsOIt9ieXHEny04SrPwXZEVhEbz3RIk0qGVAlvKA
-X-Gm-Gg: AZFdTZeVz3iMCQlAqT3o6Ea2UDxXLLf8+Av7fF92UIWKavjtV4iFvthtlYfknxo+Rvz
-	FXbVKgnWMGY3KZzWxSRjp6FqHS4eGRLETt5GyoSXtFo3vrplqME9XxvUiIAuAUu16+rxzlYzGsN
-	69Chiej+/X80gPjTV5+5nYzeoojUo+omjaIjY85WtzYuUd61HuhXtFW7QCWyyRWYp6q0xKzlfgE
-	ZBZu+qYKS/PHE+T8wJj2N8M3bji7rOCsqzoDR9H7rU3aYpsZequyQC5SawgGD5LvBgs44AVWVtz
-	EzbubA3fW3joQKRXjDRqnCYBCxETCn5RM7Ii6JW/a8fO87LJ+p8PNQBSKyyD9+6AT/TXzwIRVYW
-	23vYoT+l/zXBzR2ATKC0a98q00UKhbifqqLIqmfRJU75Xvuvx3dkl0Z0jIee22pLpDAhHVgL/Rz
-	jk1rm2DQFIbBWq0LUxwmA68ECRz2/H20G2qk+wLO4+PGEzRkNo3+9//p9vac7c8gd4qqDq5diXh
-	v5CqaodZl2VMcVDxCLCjZ/DxBqDAdHT4qbKqaUMF0N8juCTKmxLkmFqTl8nvqma6jjfWWWGqGbq
-	N1Q08haLQ5hf3v7Uy1E0DduciNo9bDfCbNPwEAyX2Wq8NAarlaqyxGdiPi7d2XlPcFxx4ru3
-X-Received: by 2002:a17:906:26c5:b0:c51:3b84:6fb8 with SMTP id a640c23a62f3a-c513b84886cmr2562803966b.4.1796109146531;
-        Mon, 30 Nov 2026 23:12:26 -0800 (PST)
+        bh=afuEn+fTWtxwoY+AOvVFfOeJIlm1wspbK0tiq7QXcXE=;
+        b=Gbd78CyBNjYUh/BgTviCB9M0K6lzZAugDsiza+NLoyCM46jNevfNLbiIt0esoBNxsO
+         kpy6bUqtd9MmTiazAPmOtjuZ8T49k5R1VbYp9ePvKFr+cCUWR1Pn+FX367spW9qhaJXC
+         v0Bje6yZTCoI7WkbUxYQkgFIN1IFw4wnJ6usb6GGF8YekEqY65L6+1e6IS4ksnxY+IUw
+         2F3kK1699386wOoy6zmb4J7Ee1KBvpcMhb/iLCgcYTWDCCTGOcDGTmIrigA/UWPxpIF6
+         Hb/Z3yDJgkd9avuyNclUvyqqLam4Mtj9SeUTfKn9JgZdcjFUjKG1RRsFGnTt1uf9eHD7
+         WYDQ==
+X-Forwarded-Encrypted: i=1; AL+hErGvDBvYpD1SujAVDCYblcYvNSHpJTgPLHUtZ4lUdc6aHi06pWCZAfjmoQ5YIfhZjE6mFvI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+phPAuxKGTWE3lumc2KZb7EL/1I5Ue6mC+/tA8cT2Vmx2+y4Vd
+	M0xGXV2Fzmfl8KaG21YfJ1mlrl+y3jlWu1Vfm4VpY47ZgrZrPenwZtQu
+X-Gm-Gg: AZFdTZeO++A3bJC2ssxkowcwGKouZcB0YFMoAK/L+M1F99MFE+4Lorrrmp2WF+QO62Q
+	T8EK5oP5SV0bvU9h7sfpLL4Lk1pq1z4ipWKAbQ/r6RW6ZP8ZKW3lvjYqwS08QUypl/3PICOapg7
+	2np3RXZlbLwWw5FuLtKxmqsgLWmN0RMz2atiHayW8ESFNcbPv+JD+Ohm7Lc2guKv5DvIW5NzLz0
+	U7198UtZ1s0b8+OT5YtymWnk9u/pxCpQLoFJOvYzRqmryoHoi6VCi74fnqqaqEE5zZb7MX6AfS4
+	7MMgoBlbM7Ew9h3jJ1Wnhw8+4y0DNzA4VQ1jNwRE/RFNtg6e1gExewXMMrFvpsjb0Ks+TGAnkt0
+	YMn1MULBnCSGHAHIToHo+au8dDIQfYShWJqPM1+aa9eeWHeA7obSJ0KTvAz9RLt6aghS1+iUnto
+	EZEtWHDaIgyD9ivjBExn/1yOedFP+kxMCxCl1Yb961Zsk3Mh6SradUGvWqqKmrpMhj6k9m0VmYm
+	Xu9y7Cz2BcTu7l/WvQDstW2JldhDJTC4Z9+T1sjwjaEtlyHCEwjSLKNeFV4OYsyFK5YqWmMEzqQ
+	rDuz5VqRqt/TZJJWzKOV1aUBy+a9uY7hCZri3tZ+zxWNPVOtTjZQxAsUfdtTFlgrTZXQjQ0Rtg=
+	=
+X-Received: by 2002:a17:907:e83:b0:c50:a6c8:2606 with SMTP id a640c23a62f3a-c513a1cf79fmr2696618466b.0.1796109154872;
+        Mon, 30 Nov 2026 23:12:34 -0800 (PST)
 Received: from Nuel20.localdomain ([105.117.39.242])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef91efsm593366066b.14.2026.11.30.23.12.21
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef91efsm593366066b.14.2026.11.30.23.12.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 23:12:25 -0800 (PST)
+        Mon, 30 Nov 2026 23:12:34 -0800 (PST)
 From: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
 To: tianyi@cloudflare.com,
 	hangbin.liu@linux.dev
@@ -102,9 +103,9 @@ Cc: willemb@google.com,
 	tianyi.gao@linux.dev,
 	Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>,
 	Hangbin Liu <liuhangbin@kylinos.cn>
-Subject: [PATCH net-next v8 1/2] selftests: net: veth: derive invalid-tx test value from kernel max
-Date: Tue,  1 Dec 2026 08:12:05 +0100
-Message-ID: <20261201071206.7311-2-emmaonana18@gmail.com>
+Subject: [PATCH net-next v8 2/2] selftests: net: veth: propagate check failures to exit status
+Date: Tue,  1 Dec 2026 08:12:06 +0100
+Message-ID: <20261201071206.7311-3-emmaonana18@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201071206.7311-1-emmaonana18@gmail.com>
 References: <20261201071206.7311-1-emmaonana18@gmail.com>
@@ -119,40 +120,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The "setting invalid channels nr" check treats CPUS+1 (CPUS=`nproc`)
-as an invalid tx count, but the kernel allows up to max_tx, for veth
-that is num_possible_cpus(). On hosts where nproc < num_possible_cpus
-(taskset/cpuset confinement, QEMU maxcpus slots, hotplug firmware),
-the ethtool -L call succeeds and chk_channels() reports a false
-failure. With failure propagation fixed, this fails the whole script.
+chk_channels() reports mismatches with a "fail" line but never sets
+ret, so the script exits 0 even when channel counts are wrong. Every
+other check helper in the file (__chk_flag, chk_xdp_feature, chk_gro)
+sets ret=1 on failure, and all chk_channels() call sites expect the
+check to pass. Set ret=1 on mismatch.
 
-Query the kernel-reported maximum with ethtool -l (the same parsing
-idiom chk_channels() uses, first match) and attempt max+1, which is
-invalid on every host.
+Three more checks in veth.sh print "fail - set operation successful
+?!?" without setting ret: "bad setting: XDP with RX nr less than TX",
+"bad setting: reducing RX nr below peer TX with XDP set", and "bad
+setting: increasing peer TX nr above RX with XDP set". A kernel that
+wrongly accepts any of these invalid operations would be reported yet
+the script would still exit 0. Wrap each fail branch so it sets ret=1.
 
-Reviewed-by: Tianyi Gao <tianyi@cloudflare.com>
+Reported-by: Tianyi Gao <tianyi@cloudflare.com>
+Link: https://lore.kernel.org/all/CAG4wq-cd01i7YrcFPmma=BXUcwn_PK=wneKW=vyEBYzQ3Bn7QA@mail.gmail.com/
 Tested-by: Tianyi Gao <tianyi@cloudflare.com>
+Reviewed-by: Tianyi Gao <tianyi@cloudflare.com>
 Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
 Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
 ---
- tools/testing/selftests/net/veth.sh | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ tools/testing/selftests/net/veth.sh | 27 ++++++++++++++++++++-------
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
 diff --git a/tools/testing/selftests/net/veth.sh b/tools/testing/selftests/net/veth.sh
-index 9496b599d722c..bd0d19c49b7cd 100755
+index bd0d19c49b7cd..a7aa1a677916a 100755
 --- a/tools/testing/selftests/net/veth.sh
 +++ b/tools/testing/selftests/net/veth.sh
-@@ -569,7 +569,9 @@ fi
- ip netns exec $NS_DST ethtool -L veth$DST combined 2 2>/dev/null
- chk_channels "bad setting: combined channels" $DST $CUR_RX $CUR_TX
+@@ -192,6 +192,7 @@ chk_channels() {
+ 		echo " ok "
+ 	else
+ 		echo " fail rx:$rx:$cur_rx tx:$tx:$cur_tx combined:n/a:$cur_combined"
++		ret=1
+ 	fi
+ }
  
--ip netns exec $NS_DST ethtool -L veth$DST tx $((CPUS + 1)) 2>/dev/null
-+MAX_TX=`ip netns exec $NS_DST ethtool -l veth$DST |\
-+	grep TX: | head -n 1 | awk '{print $2}'`
-+ip netns exec $NS_DST ethtool -L veth$DST tx $((MAX_TX + 1)) 2>/dev/null
- chk_channels "setting invalid channels nr" $DST $CUR_RX $CUR_TX
+@@ -579,9 +580,13 @@ if [ $CPUS -gt 1 ]; then
+ 	ip netns exec $NS_DST ethtool -L veth$DST rx 1 tx 2 2>/dev/null
+ 	ip netns exec $NS_SRC ethtool -L veth$SRC rx 1 tx 2 2>/dev/null
+ 	printf "%-60s" "bad setting: XDP with RX nr less than TX"
+-	ip -n $NS_DST link set dev veth$DST xdp object ${BPF_FILE} \
+-		section xdp 2>/dev/null &&\
+-		echo "fail - set operation successful ?!?" || echo " ok "
++	if ip -n $NS_DST link set dev veth$DST xdp object ${BPF_FILE} \
++		section xdp 2>/dev/null; then
++		echo "fail - set operation successful ?!?"
++		ret=1
++	else
++		echo " ok "
++	fi
  
- if [ $CPUS -gt 1 ]; then
+ 	# the following tests will run with multiple channels active
+ 	ip netns exec $NS_SRC ethtool -L veth$SRC rx 2
+@@ -589,16 +594,24 @@ if [ $CPUS -gt 1 ]; then
+ 	ip -n $NS_DST link set dev veth$DST xdp object ${BPF_FILE} \
+ 		section xdp 2>/dev/null
+ 	printf "%-60s" "bad setting: reducing RX nr below peer TX with XDP set"
+-	ip netns exec $NS_DST ethtool -L veth$DST rx 1 2>/dev/null &&\
+-		echo "fail - set operation successful ?!?" || echo " ok "
++	if ip netns exec $NS_DST ethtool -L veth$DST rx 1 2>/dev/null; then
++		echo "fail - set operation successful ?!?"
++		ret=1
++	else
++		echo " ok "
++	fi
+ 	CUR_RX=2
+ 	CUR_TX=2
+ fi
+ 
+ if [ $CPUS -gt 2 ]; then
+ 	printf "%-60s" "bad setting: increasing peer TX nr above RX with XDP set"
+-	ip netns exec $NS_SRC ethtool -L veth$SRC tx 3 2>/dev/null &&\
+-		echo "fail - set operation successful ?!?" || echo " ok "
++	if ip netns exec $NS_SRC ethtool -L veth$SRC tx 3 2>/dev/null; then
++		echo "fail - set operation successful ?!?"
++		ret=1
++	else
++		echo " ok "
++	fi
+ 	chk_channels "setting invalid channels nr" $DST 2 2
+ fi
+ 
 -- 
 2.43.0
 
