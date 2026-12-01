@@ -1,66 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796096724;
-	b=wYx9hkoyKdAFBDx/XTWPrw3BaVTVoS7NdCEvCpLcjln+I2IphGrTCzyOsc3vcg3+w7vI
-	 tzUQ+QgYSUGBP8RqbhEvLzqh3V2y5kQBIp9ccrjVzjJvg85TQ6j9WpTY4wsaoqE7BN64P
-	 A9Av1eviFyi0B/A+wjUAtU0mNoZv3QE3lfHrBpc7mZkKsH3TEMDXsZUouiirG0qaCB9k6
-	 mSnQMeIUGY+pR3hFVjmx6YHD+rCk8Su4qwvHSEWFpB57ePMU5sHJGcrkxY6XVaiG8RDae
-	 s4AVz/STa9XwGYunOp1TGWW0Xg7TEV0nKsdkmrdUTK4ApJL9FII8BokrUoIkHMLITHw==
+	t=1796096991;
+	b=VJN0nRdmHg0RLTtH3Wmx5AgF1rGxAr9xsWtrBmdVDLS9wXDkS9SFfcvMjX25P179rKLo
+	 HwcU/l41L/0mBkxTBjNXyCZhmm/Em0yJoNDhTYPnvCws0UxieFNg9PnuE4oKftaO9LsR3
+	 NtgxjTiMhUlSdiF89qGVd/RGaERxxojGLmu2ffcmBkA2QXImx2cSl4B/HDp8AFfMlxH/g
+	 bM5G6KtKHRWke+vWGlSkb3i8roVcksJAcG1k3/Su266teiiW96aKuVyQEknqv49j7oD5c
+	 ZiZ4ZJSqK3gGSZZC/QUAshRWjdaUaV7n0yFMai4qH1viuQPQ68Zt04V/oEl8CjfmNwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796096724;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=MtwpdxBF1ExNsba9x4LXsrkH8UFlNRZ7/IqaA9Xkbvw=;
-	b=F/WvOuB18hWNd6K0hus1MOre3qEya5T3dbA40U1m1Tut6rq9QiZbzh+C68rZSjUOH+tS
-	 iS82kJRR3v7PjzcYfYEiGUE3N7GY6Q1fz9eUDTLCY+/WQczNq0sXC+SSfaM1Anf5ZEfNm
-	 8Ra7KHhGDoo8UnaDbYD8Maqi+R8sqbIDbDp4AK83xYLoGKxgGGkNJFf1rg6KjokO1jC44
-	 En1dks+Hs84vKok8c8I1UN2z4VVlFSArhIh/U3sghHGDylLImRQLgtheYRsewZYnw1SL7
-	 BRIT2l0YMaGIuUYkfzt2Y8OlUJ5nzDmmsPMxLwMhS7en15MO9u5aunwft+G8lzvWa1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796096991;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=Oe8ui4P/HovZLgk7EUu6zbx8gPW5WY2PL1FaiSn5+lo=;
+	b=0QxVi75W6BA0E0CsmV6DawmRgDkycy1vzs5WeuKC31drh0LV00VTD5S5qzziIzK0VRZT
+	 5HIvX4jD8eRLNgja/PZM4n4aofn4jflAaxZ28ZfueVHy+vaHsZjCfS9we39J31V9Is2ea
+	 SYhFctCEauIrKGZt1tH1oIkLMkMwNJ3F/DaIj/h2Da4b1Hg/lGltCicAmpwYbtTUBXj19
+	 GNrd1+CzrxajV+8uZ0HYAMhPfS10UZLJ2bLlVlTbc0nZ3VkQnQznA0SGm5TaH2LSililo
+	 /F+fjJmIPXJ08L5aq8PqHoFw0C/swCr6WmtR2J0wI9m+4rE5o0dZwhle+q+Z/CcmRWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vZC6tKol;
-	arc=none smtp.remote-ip=95.215.58.152
-Received: from mta1.migadu.com (out-152.mta1.migadu.com [95.215.58.152])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SzRwjELK;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0F5606A339
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 03:45:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE0F5606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC4E606A325
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 03:49:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EC4E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vZC6tKol
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=MFkBsh+4YgAG/m2SsBinS6ZUkDc1nlC9B3csev8MOvk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796096720; v=1; x=1796701520;
- b=vZC6tKolBsvf7wvGc0cDqYuymcssW876IjObpExFBd7Kx0mCkxN1vzoqidFEwy/npJs/6pF4
- AU2fHPwuWSc24wJPw/7wH3to353A/St/MUMqHQQVfocc5JeXyqCHSscMsLEEyL6plwA/QGXpE4d
- W3TsCuChKa7HhvD5psatXUxw=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5f9d44a14c1160c5;
-	Tue, 01 Dec 2026 03:45:20 +0000
-X-Mizu-Trace-ID: 5f9d44a14c1160c5
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com
-Cc: emil@etsalapatis.com,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	George Guo <guodongtai@kylinos.cn>
-Subject: [PATCH bpf-next v2] selftests/bpf: Use unsigned loop counter in test_buddy_alloc_free
-Date: Mon, 30 Nov 2026 19:44:59 -0800
-Message-ID: <20261201034459.20785-1-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SzRwjELK
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cdadf7e248aso5055863a12.3
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 19:49:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796096991; x=1796701791; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Oe8ui4P/HovZLgk7EUu6zbx8gPW5WY2PL1FaiSn5+lo=;
+        b=SzRwjELKJkhQk0Jdh8kUTKS8qDhh/j9auTgxNCOG5WIUEJQWuWNqcJVCZ/iRcH08RD
+         sJtYH/L4gFZOq3L0QA6S32oaurnU9ICyVkbmNxVBIHzd7BJzz9eeIfJz+wY3X7pLM/q1
+         /mXjhRGhbLX69qN4AkbWjTBPBLbDjEqQAgMUAAQr8xc+OTWDZaDVL5F2SCy9Og01gKXM
+         eSguDZMU4tAQNIfP+0ndwUkr4RKoVhAXdc8Y8zdybdK83ow6TKm4MuW/TRrtbnEBpmUR
+         tghQX4sisHQm8x0J2I67EjHV7W145uZPjjdGPjMc5JQZxyduXmBtXffuhRAGfKyDtiVb
+         uYpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796096991; x=1796701791;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Oe8ui4P/HovZLgk7EUu6zbx8gPW5WY2PL1FaiSn5+lo=;
+        b=SbJRr/NHF5LCa3vo7YuSZSiQvIDTCnI9PvESsWinIyQlCIpe7A3IAGI0UZQMjiCPs9
+         A7M2Wr7s498blh3ueWFOCjdmR1vATbb80eedJNZoPafMJyMay9KVIMXQAUVdJ/AublKg
+         LrQ9uWmtxFZPR4dxLAJxQKMEJN0eZjmf9z1Vt7Zjnwuio/KsoixgfHiDP9kN8WJWLZl9
+         OfDt+HgxEJ6X4dNv/vmGLu7vaDwMOK1ez5GgzBcipInQjfWCVxeTDDm3mWWq3e0doVSc
+         4S4shUBbbuM9OU/r0uEfhxKHTIMxNqOexX/TZsIGC2mll8ipxrtbN2YzG0QgZ3ViXMN3
+         WIag==
+X-Forwarded-Encrypted: i=1; AL+hErE0ZeRLswtZOq9Sh8ndcRS5oNrSuFqfca/KvOcdtV/KzN/1DTAjBlUQZh7G7lIxFIHIhzc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8IWW2XZqQ4aoo/o17+g+Fjuj29IW6TUvAqHvlvOV9280QqbEKh
+	QPVlG2U+t3D13CIUX+AcWSSjH03ZQ0JNd58lZKu8vthk67mbgKQRQraC
+X-Gm-Gg: AZFdTZeM4v8ahRYqUzT5ezDMTdchWwRFLlPL5/UOlZqhrpjArgYmBOkiDAtzLJ1txNG
+	YdgyzZButE7mkzO2ydDyEAX8vi6CDkyBu1Zp2aS3X3Itk+oH91Wk2RajAvw8WSGbo1cngM0vWK6
+	hKIlHt2TjRS8DNLBX8rnv3PatNhfyP5QVexCgV1LqtUTydvl6tTcMA8cHdLo9kfoXyOQ6HkW/+w
+	UdnnPwAN5Kv/ANlhHygyF2w7Efl+Il4aJlGDKFw26soTAKfxL66sOXIhDyY9Bn9fWYiBrHZDFyJ
+	sPNOY3zRwEnY8u7ZIbKDoQLDFmpc9wokA3PV13MX/CFr6bg75p1XNnHmEgg2I0ZpU/Oldl9Z2yy
+	g5tlhu41KVOFLiPqqDYzOR+OcZq8yUAHWkftUuY3Azi++BrkfJuyzhw5KMpLpeqA90DUOaKMYqU
+	XToo7suYVJc6qchD405M3mg45/2RSQK5gGCJ2j38VRcQ8hS1co9M9ou5hQ2jPNiVmF2KprnjF09
+	YX5DKhXepA90G5E1Th/Z5jjr/DvcEzRN2rLDz/nZXbcwfGlAM9ba3qrxtuEwSLPyk2xLdNOMVR6
+	EVS6rTvoAn6gazYnf0ekTy4Re1p7xhRkWx1p8RGTYcCd4KOfX6pfh1W0SyNLGUbcAHZ/qB52ph+
+	ISkaKFGM5vHoSkrNinfz98kLYGLr12Lu9zA==
+X-Received: by 2002:a17:90b:2f8c:b0:3ac:b867:81df with SMTP id 98e67ed59e1d1-3b41c959e23mr34282836a91.39.1796096990628;
+        Mon, 30 Nov 2026 19:49:50 -0800 (PST)
+Received: from localhost ([153.61.198.248])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0a34asm55065457a91.3.2026.11.30.19.49.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 19:49:50 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 03:49:49 +0000
+Message-Id: <DN938U8IT4I1.QQIHQPWJ0X86@gmail.com>
+Cc: "Martin KaFai Lau" <martin.lau@linux.dev>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Song
+ Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
+ Olsa" <jolsa@kernel.org>, "John Fastabend" <john.fastabend@gmail.com>,
+ "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
+ <mathieu.desnoyers@efficios.com>, "JP Kobryn" <jp.kobryn@linux.dev>,
+ <linux-trace-kernel@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH bpf-next v4 3/6] bpf: Link the async run context without
+ writing to it
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: <mikeba@sentinelone.com>, <bpf@vger.kernel.org>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>
+In-Reply-To: <20261130-bpf-preempt-v2-r2-v4-3-bd28389dfd64@sentinelone.com>
+References: <20261130-bpf-preempt-v2-r2-v4-0-bd28389dfd64@sentinelone.com> <20261130-bpf-preempt-v2-r2-v4-3-bd28389dfd64@sentinelone.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -70,52 +109,91 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: George Guo <guodongtai@kylinos.cn>
+On Mon, Nov 30, 2026 at 03:54 AM Mike Bazov via B4 Relay <devnull+mikeba.sentinelone.com@kernel.org> wrote:
+> Set current->bpf_ctx directly instead, so that the frame is never
+> written. No functional change.
 
-test_buddy_alloc_free() picks an allocation size with
-alloc_free_sizes[(i * 5) % 8], where i is a signed int. That is a
-signed remainder, and building the BPF selftests with clang 19 fails:
+This doens't look right. Consider:
 
-  test_buddy.bpf.c:109:54: error: unsupported signed division, please convert to unsigned div/mod.
+  task A, cpu 0
+  X runs, marked, preemption is off
+    irq
+      softirq on irq exit
+        bpf_timer_cb() or bpf_rcu_run_callback()
+          the callback hits the hook of X
+            the chain is X -> bpf_async_run_ctx -> NULL
+            X runs, overwrites the per-cpu data of the first run
 
-i only counts up from zero, so make it a u32, like the loop counter in
-test_buddy_alloc_multiple() and the u32 zero it starts from. The
-remainder becomes unsigned and the selected sizes are unchanged.
+preempt_disable() doesn't hold softirqs back.
+A softirq that hits the hook of X without a callback is refused.
 
-Fixes: b1487dc1b181 ("selftests/bpf: Add selftests for libarena buddy allocator")
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
-v1 was patch 1/5 of "selftests/bpf: Enable private stack, large stack
-and arena tests for LoongArch":
-https://lore.kernel.org/bpf/20261126055355.9967-2-dongtai.guo@linux.dev/
+bpf_in_async_cb() only needs a way to recognize the frame.
+Put the frame on the stack and link it like the other frames.
+Then this patch and its trade-off in the cover letter go away.
+Pls fold it into patch 4.
 
-Changes in v2:
-- Send it on its own. The fix does not depend on LoongArch, while the
-  rest of that series waits for the LoongArch JIT changes.
-- Fix the line number in the quoted error (109, not 80).
-- Reword the commit message.
+I built it together with patch 4 and didn't run it. The first hunk
+repeats struct bpf_run_ctx of patch 4, the define is the new part:
 
- .../testing/selftests/bpf/libarena/selftests/test_buddy.bpf.c  | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 4f9c2bf..e42705b 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -2800,7 +2801,19 @@ int bpf_prog_array_copy(struct bpf_prog_array *old_array,
+ 			struct bpf_prog_array **new_array);
+ struct bpf_prog *bpf_prog_dummy(void);
 
-diff --git a/tools/testing/selftests/bpf/libarena/selftests/test_buddy.bpf.c b/tools/testing/selftests/bpf/libarena/selftests/test_buddy.bpf.c
-index 886a09019566..00f1efe931af 100644
---- a/tools/testing/selftests/bpf/libarena/selftests/test_buddy.bpf.c
-+++ b/tools/testing/selftests/bpf/libarena/selftests/test_buddy.bpf.c
-@@ -99,7 +99,8 @@ __weak int test_buddy_alloc_free(void)
+-struct bpf_run_ctx {};
++/*
++ * A frame in the chain of the programs that a task is running, from
++ * current->bpf_ctx to the outermost one.
++ */
++struct bpf_run_ctx {
++	/* The next outer frame, NULL in the outermost one */
++	struct bpf_run_ctx *saved_run_ctx;
++	/* The program that runs in the frame, see bpf_prog_enter_run_ctx() */
++	const struct bpf_prog *prog;
++};
++
++/* ->prog of the frame of an async callback, see bpf_in_async_cb() */
++#define BPF_PROG_ASYNC_CB	((const struct bpf_prog *)1)
+
+ struct bpf_cg_run_ctx {
+ 	struct bpf_run_ctx run_ctx;
+@@ -3497,11 +3567,11 @@ static inline bool has_current_bpf_ctx(void)
+ }
+
+ /* An async callback runs in no hook, and current is not the task that has armed it */
+-extern struct bpf_run_ctx bpf_async_run_ctx;
+-
+ static inline bool bpf_in_async_cb(void)
  {
- 	const int iters = 800;
- 	void __arena *mem;
--	int ret, i;
-+	int ret;
-+	u32 i;
- 
- 	ret = buddy_init(&buddy);
- 	if (ret)
+-	return current->bpf_ctx == &bpf_async_run_ctx;
++	struct bpf_run_ctx *ctx = current->bpf_ctx;
++
++	return ctx && ctx->prog == BPF_PROG_ASYNC_CB;
+ }
 
-base-commit: 0dbb0bea76960c41194677d39da65cdfd9f813ad
--- 
-2.53.0
+ void notrace bpf_prog_inc_misses_counter(struct bpf_prog *prog);
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index 7b3e10a..aea624c 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -1235,14 +1235,13 @@ static DEFINE_PER_CPU(struct bpf_hrtimer *, hrtimer_running);
 
+ static void bpf_async_refcount_put(struct bpf_async_cb *cb);
+
+-struct bpf_run_ctx bpf_async_run_ctx;
+-
+ static void bpf_run_async_cb(struct bpf_prog *prog, bpf_callback_t callback_fn,
+ 			     struct bpf_map *map, void *key, void *value)
+ {
+-	struct bpf_run_ctx *old_ctx = bpf_set_run_ctx(&bpf_async_run_ctx);
++	struct bpf_run_ctx run_ctx, *old_ctx;
+ 	struct bpf_timed_may_goto saved;
+
++	old_ctx = bpf_set_run_ctx_prog(&run_ctx, BPF_PROG_ASYNC_CB);
+ 	bpf_timed_may_goto_save(prog, &saved);
+ 	callback_fn((u64)(long)map, (u64)(long)key, (u64)(long)value, 0, 0);
+ 	bpf_timed_may_goto_restore(prog, &saved);
