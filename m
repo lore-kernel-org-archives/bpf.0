@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113262;
-	b=Q+40xjViqto7fbUEweJIKXZpvVMLHzBzrwe1FAQpnQT4TcgSNsmGsKxlQ4FJu2YI2opS
-	 WjCOtZCOpfPaIJeOc/444Myn4aj9r2rd7nSU92gK/nSm4ZnWIwL5nHy73meSMyEEtP7pq
-	 Vcv7zL5UB+iE8pyPzeeFza+BgEMtXjNeZkxiYHB8r8UB6q/5hPCE3By6+LyKJ+HPn1RXe
-	 mjJGfas7+oOTEt4GQwvB/szAu+jND6SVeaQSJupSESLavQEy7FnnDRHflgXcIaIwsX9dH
-	 wFFDdROO2c5zD1jvw80UwkE0nWHC8i0AZdjM8HzTr9sKufSWQyTVDGWG4ldgpzlTI0A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113262;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TzTfyHEz9/iTjeRgLAucXfVlJVrIETef6MQshJoqwtc=;
-	b=viQSoouopxNFPMRg+9WwIxk8KWMHuiW2Bhqt72rViT/wUI0uzT2FrKNTusyLSHYK92l5
-	 JiqOCwc5xRcSdiL7yEP9NUfJox+ghVKtp9JpID32ks8/0eMzC0dHKxmUPpIisRly7lwUS
-	 99WgrKUK9Ry5x8nnKbrJJwtD79kxdMY5/egaEpqVEm/Bsk2NkseI9RQXtzm0OuSeTdTgJ
-	 uDT1bGX8gKnMKRtqm+8cXZvmUi3FaKN48vLs/ehIidOJEEyxQ5syQPhjLJlXnLbzwnvNj
-	 lrB2LB38UcbrcBrw4HsgXYCtDGyx5zyXqq6jJ0zCiLbOOaq5bmXWU8+WFSpoTV0jnoQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=clAwGzMn;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796113964;
+	b=Zyst2dvu0cNNSZ1j8yWxpTWe4ASXKpHgiU7NTrM4fIvrd6McSb1TaEsA4XP2i6cm+ZKX
+	 P3KqkjrBWEnSolN4SDoGrViZdFxnwTxLtORux9+4IHj+DkypgCuETf54VdAJGdN2N6zMz
+	 dw4EMrGe6KqJ6fefIu6LGb8f6v2R8kKx0qfYI2aFMcOTWjdBjjEw6rAANd283xes3+CQG
+	 uNlAIdipWWZnARloypVMHb6FR6fQijn8Q8OJL2O+DN9eav42MSKjbyEaTfAOXpcZP1e4v
+	 C8ZJzyfP5KSHD9NOvNH3bXGm0wBIofPTxdI6lYUaZRRmRHi1Q8PxF49/i09vTDGU1kQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113964;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2WoPnsB29hUckWtcGnITcBWAYkI4fEkgOq/g+GkQSrg=;
+	b=t0wUNjNyveEuOegR8KrCy35/P/TAg3k+ktsMFKMqp9Nj6G4gU0t5VR5cfy8eNjdO7WJP
+	 W+FSCV2XmO1xkFW1GSnhxBHI6M1rovfxjEicr46oHSP40hE4eC6b02j5Ct7RhD4NHkbsy
+	 GdcxTnsOOh/ngjevDZqHGCPevjWki5ytvJDEvC+99HEh54WH8Ky1wHQjUM3zelQ2n0W7O
+	 I7cJr7JmTw4QWX9cFRgFUmI7ppFDZ99TuFQzlUxu0GehNVVrt1Wm5mTcg9KHNOmJMFEjp
+	 C+P8/bjAePY+9TNFLFUdAKDLngUHcRBsTBd8UXhpKpDbtTE8QGxix5WWnfI2y9sKm7A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CdUjq1lm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B375E606A31A;
+	Tue,  1 Dec 2026 08:32:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CdUjq1lm
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796113964;
+	b=sgXhLM7JAi7WesSvzYM78Sv50U7FwByi135bT50oVYAGKysA1/GrmLyq3bSgey3RHz/b
+	 cM1ghJkvzBYqOWrFndCeBL6SS+s8WRnS8gCWa+IpnpyXAzhCLr6Ttvw1pwtiir+wSrhQc
+	 7Gukz9mMBt4e5FfYWTBQdOucGApRP0pCvGuVLjJd7MHkeibCYMIQhu2IXgSSJG9xcy2zQ
+	 5ncUV7PAv10+Z1DGhz2OSiBwTTiOswn0pseShHYWupg+Tg8GSuqM01+TMbJyTcILQYQ4R
+	 fL5H8QPgXmV9PTEmelkp9qBgJE9mPC/byvYD9jDkpnY9v9QK15CqLGVRbv6sAeu2aHA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796113964;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2WoPnsB29hUckWtcGnITcBWAYkI4fEkgOq/g+GkQSrg=;
+	b=vSdDNav+hgCWKyURo9sflEv6u9jHD0/oS0VVc4ZucRJdhrepOhqc6DNhuQBMnXKQNUcL
+	 a0jxojMZh+L3ZKXzG1jjawrKahnsoO0Tpe7vUp3iYhPGE0SlpEYrvTK0ldbpe6qoaJZl0
+	 F8jO2+gUDbtHfXjXCp+qaocpbAxFV1f97JSEgqZHudvFZ0NUzV2w0D1LS/JZAjkGrXL62
+	 XBsDyvc08Ni41y+TwqnPiU67wDZYr3bYiAzJODBKuYBdEZj2tdFSat10X3eM1SRZFIfQL
+	 i17gzmqu7gi+9IV73M76R1zPFlpdfOwJ4vR0Ghz109ztyb4QpuloBvr1s8of9xpdd+Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5691606A320
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 08:21:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5691606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=clAwGzMn
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so120271885e9.0
-        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 00:21:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1796113259; x=1796718059; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TzTfyHEz9/iTjeRgLAucXfVlJVrIETef6MQshJoqwtc=;
-        b=clAwGzMnqPn9y+wdjQqn+PS/uPkjJRDDaAPIcmc3fUkaB0anFMOi/Pd9LmGRo/6PMM
-         +dVYhE88gP98Lb6J7rPYkH5W4Ch8uHcnDQCGelnN2I9P+ih4SUCqR06VUpBbVkvy2gzI
-         p7TuQhSgUqBK+VXhEt5LuqGLEFFBQdCdf3/43XIl8Vq7rXYg5gSHAqlrNcYElHbT6Br2
-         yAWti9VM//Y/HBX9Ju1FoTmN1nomOqZnWgLi4eD+PTaScnCt6FV6WP8FOOA+2Vnvpg2d
-         067QE/9wYKaFSgkWdOzmmhrFfHcRAgAz+JA8JycIGZAArSJM/LOwFdyhpbQOFqHIM7Ck
-         3ajQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796113259; x=1796718059;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TzTfyHEz9/iTjeRgLAucXfVlJVrIETef6MQshJoqwtc=;
-        b=VlwZqMKT6FpgKIh3ITPBu/rxqRyPEVY612WGJQIY59eOY9p3w3VLl4jSNIPwfFXacd
-         7N17wMMHqRAvCrO0CAI9KEzlrTjT7Jdol6YVdlk3g0gVsDaKLynXdMPa/psgFwsfHJmK
-         TK8ncAHsYiADEqdh2YauJ1cjL6QeYF9mFWPGiiFTKbsLD5v7ufv9WrGZ8ooHGRGSXTiQ
-         QZbn0YW9dislq3ASuDZn3HlieUpg5Gj/k2Fxsg9+LAjScynsapknr3I2WdwOmn09sAIn
-         FBQzdjF1kqh80GhX7sSwEwvxKzLGqf9BMSafQc24aJpndNSbmoeznyH40m8RJQ208eoN
-         ZuTA==
-X-Forwarded-Encrypted: i=1; AL+hErGr3YXJdQx8A0bii4Lg6nf64tOjESStmdfJxBxYLNZuSqK0QBqEMw0D2aLGE5ldM5pkdIY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9pk+ayl7FUCTKwdPhYHZFLwcCwSbNKpXrOAFLK3RTECBkfR5K+
-	/fdbFv203ZXBUkEtPiJvvnbmau60chLcIS5uZM6jcUcpTElwGHVAJGQntaV19xA74nM=
-X-Gm-Gg: AZFdTZdA3sw/MjHCtQaUbzYwQAE3aihhNK0Ow31yXTjmJuIqxYec1FGIR8jyWSim9wx
-	XE3QnTgGKdKXIoErfXfUB/Sr5RmDcFktuPOnHoMFbEFox0awmH2D+X/iUO+CwhDTUogcJZdTwuI
-	qh+lMZnmFcepJSOjBbFRa3jLx267lvmpVuvHG6cd54lgiGhBLCD1K+WaLDWJPs0jO0Tih5w4IC4
-	cMNGy0Js2qjrUY1OvAiP14He33OzAPrCVgTstYopRJlFsXdI3Qy0Ab6XwilJoC4Qd0Xw0Uhrp1I
-	6GRnTjR5PKqEoASwv8yVJlINfcQ75cVgrg88vu58Yanfg39s3KmHoVnGCUFfdCP6/U3dtB9QIHH
-	Mv+lkLsiQzk0GzOnLGrmrO+yV+Nt6PtcfY0zpbzORM3QxVEIUXYtmdclBxvX6QSvik6HmM29CuA
-	6j6sqW5wi7C0g+6XorkXlF4le9pUAXfbWTv8/4FqGJiMpLbL7isMSEi69gxRZjw7G9buFIpTlWW
-	Qk9+/jJVpqz5a4SLM+YbjcxEYPGtONJlyweuuXdFwWKvB4GObYifFe44VfZItlJes8PuKy0o7Nb
-	/LmWZoegE7TlRlb2HSXGf07TkOvpHzXrZunb8rg5MWDjo5TtgT7FQ5lNEXbfPAOfSG164v7F4cU
-	ld00=
-X-Received: by 2002:a05:600d:18:b0:4bb:be79:2d with SMTP id 5b1f17b1804b1-4bbbe79011fmr156511685e9.12.1796113258749;
-        Tue, 01 Dec 2026 00:20:58 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906640a2sm606143455e9.0.2026.12.01.00.20.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 00:20:58 -0800 (PST)
-Message-ID: <37e53378-23ea-4366-99dc-bf1cdd79bcda@blackwall.org>
-Date: Tue, 1 Dec 2026 10:20:57 +0200
+	by smtp.kernel.org (Postfix) with ESMTPS id 3964C1F00893;
+	Tue,  1 Dec 2026 08:32:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796113964;
+	bh=2WoPnsB29hUckWtcGnITcBWAYkI4fEkgOq/g+GkQSrg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=CdUjq1lmGLSEkceVIsPK4mcMvoTlU6mzYX85UcediW9nGRqjHSuVu9sg2DayYT96A
+	 N+okn6D7dxr8EWgMB4x/KM+skZh3kTHzzpZ38tiW9WmmJbulBl8ivHTfpaILlWOR4z
+	 7au9/ebGN6ddyqmMJ0mg5oJHr4FI72szWOMQmSvVi9zIVLrWYHcxEBeGH+RvGI94IF
+	 oWuwprZALkVJfkJ5AxUqylf+19VtAH1UNLa/+EZ/VuS+dNoWIJm4Mze5HVz5QN847f
+	 JW7Y7TOKkGJIScZEJx5IrRsfbQ1XNTUhGMqVml7kjeypIhF8hGAJy9CDgUhSXNNsKK
+	 JUF0tswDjFfnQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A9B7E4EC57;
+	Tue,  1 Dec 2026 08:32:40 +0000 (UTC)
+From: Jerome Mohm via B4 Relay <devnull+jrmmhm.kernel.eldare.de@kernel.org>
+Date: Tue, 01 Dec 2026 09:32:33 +0100
+Subject: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data to
+ read
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -92,60 +83,106 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf] bpf: orphan unsafe prefetched sockets in
- skb_do_redirect
-Content-Language: en-US, bg
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Martin KaFai Lau <kafai@fb.com>, Daniel Borkmann <daniel@iogearbox.net>,
- Joe Stringer <joe@wand.net.nz>, Kuniyuki Iwashima <kuniyu@google.com>,
- netdev@vger.kernel.org
-References: <20261130182424.2879469-1-razor@blackwall.org>
- <DN92I9DOA37V.E50EY1A57O2O@gmail.com>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <DN92I9DOA37V.E50EY1A57O2O@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqDMAwAf0XyvIAp2IK/MvZgbeaikEmjIoj/b
+ t0e7+DuAOMsbNBWB2TexOSrBehRQf/pdGCUVBhc7Ty5mnBa54CiQ2YztCmisSZ0XfCJqEnBRyj
+ tnPkt++/7BOUFXn9paxy5X+4jnOcFraP4gX4AAAA=
+X-Change-ID: 20261201-kup7-ingress-skb-send-2a76d115d76b
+To: Stefano Garzarella <sgarzare@redhat.com>, 
+ Bobby Eshleman <bobbyeshleman@meta.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Alexei Starovoitov <ast@kernel.org>
+Cc: Michal Luczaj <mhal@rbox.co>, linux-kernel@vger.kernel.org, 
+ virtualization@lists.linux.dev, netdev@vger.kernel.org, bpf@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
+ Jerome Mohm <jrmmhm.kernel@eldare.de>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796113960; l=3154;
+ i=jrmmhm.kernel@eldare.de; s=20260928; h=from:subject:message-id;
+ bh=l/C6wOTK3kAY5rP7XR2Bqf/RMz5IeQOwhkMDLELMwv4=;
+ b=CVTQ9tZGKDiDd8YN+DmyOJIbE+iLHt+qBtlJGl2pQXjc3aOdPDazvN90DwI3cSOcAy5lbcDkO
+ 8zJWAe0Z2G5CgcS6xu7XU7Aur0sKLF6X5vr2ZaaxVlGok4T82oIQMMp
+X-Developer-Key: i=jrmmhm.kernel@eldare.de; a=ed25519;
+ pk=xRCxNXbnNottaHpmvPDAOC9NuMJxqKo24abkehKRVlo=
+X-Endpoint-Received: by B4 Relay for jrmmhm.kernel@eldare.de/20260928 with
+ auth_id=1075
+X-Original-From: Jerome Mohm <jrmmhm.kernel@eldare.de>
+Reply-To: jrmmhm.kernel@eldare.de
 Content-Transfer-Encoding: 7bit
 
-On 01/12/2026 05:15, Alexei Starovoitov wrote:
-> On Mon, Nov 30, 2026 at 10:24 AM Nikolay Aleksandrov <razor@blackwall.org> wrote:
->> +	sk = skb->sk;
->> +	if (!skb_at_tc_ingress(skb) || flags != BPF_F_INGRESS ||
->> +	    !net_eq(sock_net(sk), dev_net(dev)) || !sk_fullsock(sk) ||
->> +	    !sk_is_refcounted(sk))
->> +		skb_orphan(skb);
-> 
-> Can we orphan every prefetched socket instead?
-> tcf_bpf_act() does that for every verdict but TC_ACT_OK.
-> 
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index ea20fd2..1f4641e 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -2565,6 +2565,9 @@ int skb_do_redirect(struct sk_buff *skb)
->   	ri->flags = 0;
->   	if (unlikely(!dev))
->   		goto out_drop;
-> +	/* sk_assign is for local delivery, same as in tcf_bpf_act() */
-> +	if (skb_sk_is_prefetched(skb))
-> +		skb_orphan(skb);
+From: Jerome Mohm <jrmmhm.kernel@eldare.de>
 
-This is exactly what Daniel had initially, I will just send his patch instead.
+A blocking recv() on a vsock socket in a sockmap can keep sleeping
+after its data has become readable, until its timeout or a signal.
 
->   	if (flags & BPF_F_PEER) {
->   		dev = skb_get_peer_dev(dev);
->   		if (unlikely(!dev ||
-> 
-> Also imo bpf-next is fine for this bug.
-> 
+vsock_sk_has_data() counts skbs in psock->ingress_skb, which recvmsg
+cannot read. With skbs only there, vsock_bpf_recvmsg() falls back to
+__vsock_recvmsg(), which waits for transport data and never looks at
+ingress_msg, where a verdict program puts the data. This happens when
+the socket is the target of an egress redirect and its peer does not
+read: the socket's own data queues behind the redirected skbs.
 
-Fair enough, I'll send it for next.
+Do not count ingress_skb (tcp_bpf does not either), so the reader
+stays in vsock_msg_wait_data() until the backlog has moved the data to
+ingress_msg. Before the prerequisite named in the stable tag that wait
+held the socket lock, so this must not be backported without it.
 
-> pw-bot: cr
+One behaviour change, read in the code and not run: a stream read of
+at least the buffer size with MSG_WAITALL (or with SO_RCVLOWAT that
+high) got -ENOMEM at once while skbs sat only in ingress_skb. It now
+waits for data, as it already does when ingress_skb is empty.
 
-Thanks,
-  Nik
+Found by the netdev Sashiko review of an earlier patch to this file.
+A way to trigger it, an egress redirect to a socket whose peer does
+not read, was found with the help of Anthropic's Claude. Reproduced on
+an unmodified kernel in a VM over vsock loopback, with stream and
+seqpacket sockets: the reader got -EAGAIN when its SO_RCVTIMEO ran out
+with its data queued. With the fix it gets the data. The vsock
+vmtest.sh single-VM tests and the BPF sockmap_basic, sockmap_listen
+and sockmap_redir tests pass but do not reach this case. I did not run
+this case over the virtio transport and did not test a tree without
+that prerequisite.
+
+Fixes: 634f1a7110b4 ("vsock: support sockmap")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/netdev/179123556339.434549.8635789838298158117@kernel.org/
+Cc: stable@vger.kernel.org # cfd56c8720f8: vsock/bpf: release sock lock while waiting for data in recvmsg
+Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
+---
+The review named an ingress redirect as the way into ingress_skb. For
+vsock that returns SK_DROP since commit 9c5bd93edf7b ("bpf, sockmap:
+SK_DROP on attempted redirects of unsupported af_vsock"); hence the
+egress redirect above.
+
+Also run: with skbs in ingress_skb the read still ends on timeout,
+signal, shutdown and socket error. The test programs are available
+on request.
+---
+ net/vmw_vsock/vsock_bpf.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/net/vmw_vsock/vsock_bpf.c b/net/vmw_vsock/vsock_bpf.c
+index 41307759da99..c1bc4ed04680 100644
+--- a/net/vmw_vsock/vsock_bpf.c
++++ b/net/vmw_vsock/vsock_bpf.c
+@@ -14,7 +14,6 @@
+ 
+ #define vsock_sk_has_data(__sk, __psock)				\
+ 		({	!skb_queue_empty(&(__sk)->sk_receive_queue) ||	\
+-			!skb_queue_empty(&(__psock)->ingress_skb) ||	\
+ 			!list_empty(&(__psock)->ingress_msg);		\
+ 		})
+ 
+
+---
+base-commit: 656683f2e292a8ab28b1863a9a8aa0f9417b58a5
+change-id: 20261201-kup7-ingress-skb-send-2a76d115d76b
+
+Best regards,
+--  
+Jerome Mohm <jrmmhm.kernel@eldare.de>
+
 
