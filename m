@@ -1,54 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796125800;
-	b=w7fSjwvF8jB5pDRMHkmI60GvHLnj0GlWVDj8Y3veZb3QSjUVrsBa603RoEfc3/c1Qm5j
-	 gkkud9mSJ/GKtSfd20KRxYRkp+8iIBvPy2Zbt77tEDHWdcXCT4vXG7m4z16J/FKe7w748
-	 Olgq/ukBkJVNRB7M4UJ09uq2xeNDA7r8YMwsmZt6YxvqnWsofgDjZFLVRVTxMtuyQAQxS
-	 XtQBHuzMaX3//s2AXi2l0tDEbbgnDsDCJX4AZva3uEpU1inhFAoYhvy57bMbhhwYoncfM
-	 yn5UesE38u8mNx7lRuvDb4DIAevqyMY8wUCoaPrVQzzEecx0cueTUiwVNyZxilDi1ew==
+	t=1796126407;
+	b=sNm0HZ8ZFo3Dd43GMGXnjGATv1Unfy0f0JiaQSAnlM+3E2YVgMc7wzTFeuGL4Dg8dKZC
+	 g/fSQnuwrhFztSxlyFJhJ4qA7zNzBawVb6BSpGL6QiQbV23aWSuvP95RXW5wtS0Kiidwp
+	 2te5aM8Xa2ulITicYX0YSF/igjiX4/iOJyYq10Zs/56GGWyxyyOLZ5e7gCa4UUJ34zVhl
+	 Z075/GkAZmKs/gaUjx+93E6IzddXOP9aiTiLGAzRR3sr4z6zciLD+Ozto4E6IcS/oICTM
+	 ett10zD2C1zq5J6ICzYuSoL3/51V1voO0aabH4Pipi6H4jiaar9OZ2NR0LWoODDt6AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796125800;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=2MRJd6rEYK6BVgR+4anjEAKollKbo9cv71naWDv9p5E=;
-	b=yDFqRer1SUPXYeWY+0hNs9Zci6Mz+Rwrh/z2SCJd7nLE5LjyweOgmrw3ue+1Vn0D9ASw
-	 I3JGe0W/uB5rf3wnxrwjiasNMc9d6eIL2GIHJZK6WPtt5lRnQxPq1PRZjMEW/r4MZ0eq9
-	 TXtRCznR5HxSwBL+noq83G5B1GvyYe8EGlDgNZCWmA4YobcpkbzNUpQv+tTbZkXUY6e04
-	 t/nz8jc1utqyJDv6n5lm9fCEAq7H3+XFF6SpPtIJDyS5Iy+jDGCId9J0uTeynqyHuK+BP
-	 v1d/pYfWehRZAvqBwJhKghxshOdWmuIRtKVbuqGUYaRH4K1bhDfttk0INyKsIbUtfGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126407;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=Ks8SFYKYvqilKcQztcm4gRlnRR6QNiuRKVpriPa4Wkk=;
+	b=KDT/UJTka1W5Vfdggr/fPtKgy9wSSS+uvje6IP1LjAKed+8GYliboC46YH/LiL9nIsH8
+	 Q/RndJN8dc8wkP/MnQI5csy+2OXIJQknDep3rwpKKQYZtpciUmT+M4H+kTgonVZaz0r6Q
+	 e+Tvp4ryuvOnMlPHaPTRuB/AnyTzEJSNiIP1aG/L7HsrmjOkrU1Lhw5jVF7OBmTEa2/4Q
+	 jl/fTv+M1nfDB4khcNUKwaW5UZi+wNZrlTRxveHMvE2AKkDe/FD9TkPHoAUlaTEK+du9g
+	 IQFJ+aX8q94T1mZbE74UbkbAcNZycOsCboHaih9JHl9dG8FF9VWId1JvB5bU4Cuo5sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KqG/ReK7";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EmiWR/mz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48491606A320;
-	Tue,  1 Dec 2026 11:49:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C02BF606A335;
+	Tue,  1 Dec 2026 12:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KqG/ReK7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0C951F00893;
-	Tue,  1 Dec 2026 11:49:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmiWR/mz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D2A91F0092A;
+	Tue,  1 Dec 2026 12:00:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796125799;
-	bh=2MRJd6rEYK6BVgR+4anjEAKollKbo9cv71naWDv9p5E=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=KqG/ReK7keEqSVh37hPy1BE9orcbfW6fhMPf0lJ1BgQ0A3OKPPgDJYCpg1QpXJTcs
-	 HJZG+ALfWhGQ3f5kzBs3mqZr9SCTk+J/ivJ8UE9fGgD3zVQxC2bKzuSMCqJMgkmcuU
-	 B0fSdXvqegbDHjFBavPgi7fpkQdaoWsFKZ/4ZY3bh5Ahd1QSnnGqDihY3eVzHe3Ou2
-	 oSQELy4xKyqNMh81ylL/k15niyXmwWqp9e8Cfk5wPg8ptPgFq9Xzgcx6xAfCPdVvuT
-	 vYa/FgYCxL+lVUB8VuSUEYO+diO2gcRFTnlCRI/NhyH2Q+hDGRbYgY40Ha7Q+LDB4d
-	 eoN+exZrGcCrQ==
-Date: Tue, 1 Dec 2026 12:49:56 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: Tristan Madani <tristmd@gmail.com>
-cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
-    bpf@vger.kernel.org, stable@vger.kernel.org, 
-    Tristan Madani <tristan@talencesecurity.com>
-Subject: Re: [PATCH v2] HID: core: fix device cleanup on allocation failure
-In-Reply-To: <20261007162808.373024-1-tristmd@gmail.com>
-Message-ID: <q38q8orp-sp32-r5nr-4686-9n8r878s5rp4@xreary.bet>
-References: <20260904080524.3872926-1-tristmd@gmail.com> <20261007162808.373024-1-tristmd@gmail.com>
+	s=k20260515; t=1796126407;
+	bh=Ks8SFYKYvqilKcQztcm4gRlnRR6QNiuRKVpriPa4Wkk=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=EmiWR/mzb5NS8RV2NJj6TF9//WyhPW7WrIaZ26binZI6cjL26WvDh41aGCPl2/rQ3
+	 zdO32Y2c+LZeDCYkOWkqpcmi3QKmegrxgAbVaM1YOaUAjk0zeexqpRmZZ/vKGrFR+X
+	 ICZ/mQlTTMvNKUtFLCDU8faiNZsnYAK4HUGj1VheUS1TJFcZs32yfLRmvQPk5LeunT
+	 JZKTX5ouggx8pSiAxmLy5nEIHYpKwwzMTfapbHrA9xyMUkxIl0mAztqQKaDpoLY2S3
+	 mQ50kvdiiWek4TWSHREC3ma899ehaiacF2ZIWZ6FapUkLHlclUMFj0P4KywftWGzpD
+	 18wG7LVpSy7Vw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7186638068C0;
+	Tue,  1 Dec 2026 12:00:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,39 +53,49 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] xen-netfront: unregister the XDP rxq before
+ destroying
+ its page_pool
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179612640599.224468.4845447770690951692.git-patchwork-notify@kernel.org>
+Date: Tue, 01 Dec 2026 12:00:05 +0000
+References: <20261124091806.2736453-1-mark.syms@citrix.com>
+In-Reply-To: <20261124091806.2736453-1-mark.syms@citrix.com>
+To: Mark Syms <mark.syms@citrix.com>
+Cc: jgross@suse.com, sstabellini@kernel.org, oleksandr_tyshchenko@epam.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, hawk@kernel.org, ast@kernel.org,
+ daniel@iogearbox.net, john.fastabend@gmail.com, sdf@fomichev.me,
+ netdev@vger.kernel.org, xen-devel@lists.xenproject.org, bpf@vger.kernel.org,
+ stable@vger.kernel.org
 
-On Wed, 7 Oct 2026, Tristan Madani wrote:
+Hello:
 
-> From: Tristan Madani <tristan@talencesecurity.com>
-> 
-> hid_allocate_device() calls hid_destroy_device() in its error path when
-> hid_bpf_device_init() fails.  hid_destroy_device() invokes
-> hid_bpf_destroy_device(), which calls synchronize_srcu() and
-> cleanup_srcu_struct() on the SRCU structure.  However,
-> hid_bpf_device_init() returns the result of init_srcu_struct(), so
-> when it fails, init_srcu_struct() was called but did not succeed and
-> its failure path rolled the SRCU internal pointers back to NULL.
-> Dereferencing them causes a general protection fault.
-> 
-> Use put_device() directly in the error path to release the device
-> without invoking SRCU cleanup on the failed state.
-> 
-> Fixes: 6cd735f0e57a ("HID: bpf: protect HID-BPF prog_list access by a SRCU")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
-> ---
-> 
-> Changes since v1:
->   - Updated commit message to clarify that init_srcu_struct() was called
->     but failed (rolled pointers back to NULL), not that it was never called.
->   - Updated code comment to match.
->   Per bpf-ci bot review feedback.
->  drivers/hid/hid-core.c | 6 +++++-
+This patch was applied to netdev/net.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-Applied, thanks.
+On Tue, 24 Nov 2026 09:18:06 +0000 you wrote:
+> Each receive queue registers its page_pool as the XDP memory model,
+> which takes a second reference on the pool. On disconnect,
+> xennet_disconnect_backend() calls page_pool_destroy() but never
+> unregisters the rxq, so the pool's user count never reaches zero and
+> the pool is never released, together with the receive buffers that
+> xennet_release_rx_bufs() has just recycled into it. Every
+> suspend/resume or backend reconnect therefore leaks one pool per
+> receive queue. The pool never begins shutdown, so the page_pool stall
+> warning does not fire and the leak is silent.
+> 
+> [...]
 
+Here is the summary with links:
+  - [net] xen-netfront: unregister the XDP rxq before destroying its page_pool
+    https://git.kernel.org/netdev/net/c/98a283a1f3d6
+
+You are awesome, thank you!
 -- 
-Jiri Kosina
-SUSE Labs
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
