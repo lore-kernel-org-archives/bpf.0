@@ -1,88 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135353;
-	b=N8YeiUJoxre4XT3JVNY4eSgfsS+mlCbNqb52/LvqANaxWF+I3je1hEBAybJdiLhK2SS4
-	 /M5icnrxhD049hTmiYz63g12EuwS0wogXL5IstcNo+okAjakoqKoc8vd5XXhYSC5/gAh1
-	 9NSgtTKpjz3SXK+tmAP58PPRCwxu92tI33En00IU0VVHj/wKTzh5SbgGA56/EWivprBxI
-	 wkUZAZ1baXGsXz2PVihvN6J5mzZ0DwANC9gE9rfEnMReH6N2sGl3JqZP4N0bN45LGsXT4
-	 9tPZCfMmDu3QyXYUlzqyf1FdqpYEn6YqB+YFf/b5D5K8ioSpQ59wFPCsNMlKfWb4oww==
+	t=1796135406;
+	b=5p5UwPCX6KsetMdRsfHEg05qKT0vNz1oZzrEXMW0Ej7Ya7SMFAlYtluZOOZupQaUChde
+	 /Cls7EZn+AeatnuNxYy8edSWocKBf+yClVLpJLfmU52cEU/gNH6bDx58uv21VNCItfihB
+	 a/qC4SCJXEKXKb78NK5x8hK40b/OCgDyH+DSmiX/AtkuJFG8b5R67eypnMho1fWIiEwjC
+	 nH7OV9pgMjCAb7kp5v9XsDg4D1jIvUc1aQlDkjpWjpKC4yVgZfn/h6qhFiD9YzUEKQUPy
+	 3KEROb5Jxyo8Qa/VZSvalbMqJVEmuuN+rom5ozvM+lVVyqlDeoo9w5UMUhgXNlpBp+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135353;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=5T8UIMH0DIlSDCHbclznas6Q0aOWfl7xZ5OGbFqno7Q=;
-	b=wXrdp8jfgn4uwIASavpzxVOlLTwCeDOV0UpSuy1Iz2BRKSrw5qVdTyZrrfIweqtOALXB
-	 yR7QeGgI6SfAgzVWJ/11Dw74ma6R7ERxv3yPSJ/INKFJdm+lT76x9UFGt837Xm3z5fSY8
-	 bh6GvZ+2JWwYbqKhKQ+PC8+CPE07WrInsVudiwQh+dv9vSF15aoG9kGIUOR00JZohEFVV
-	 8IvW06PovW9XGJys3yebDIpclBqZgFzgazrNLE7pqSWNXtrTkM+63rLpmV2B12syBMCyY
-	 y06ixuNF0ZvdGgsmrXMGsI9TwtrnasX3ea5PhmeOFYSRLivDniHvEMOItxf8ub68YkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135406;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=nnfuIqfHPy4epfqHKMl+Eq2Dx1M+qfJp8jEE6lDpcYg=;
+	b=maVjI497JDxbAoiMIGG+a6cWUViFzCmDNoQAvf/7+43h5jXSg5gMuDVAHZT1tsKcnlme
+	 Ta/i7zzM9mJxPKtV5a9+oXjNyUFGzxmjlY8DZR15O0VHy0t0+XrmLImME4Rdwa2xnE9n7
+	 gqWmW20XZycOWZWjU1mjJOsdKJ88rHBUu8xHrTdxse9zz5Ymsa8lUcoPcdfU7wo5Yu4H8
+	 I2FGRmh8jNp0uOMLiUAHqpuwSvEvjiON+QIWsItq8BnqcP0icjrbdcWrfmL8f/4CV0TRU
+	 TAIGgJu1KQiDeUx3ElPxLmx28yQdqefyWYMhPDUc/323SatGauR2+0vY57SYn4GWDCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=pTLpqmEt;
-	arc=none smtp.remote-ip=195.10.208.40
-Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkHUhA1p;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E48D0606A6B6;
-	Tue,  1 Dec 2026 14:29:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E48D0606A6B6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A9C9606A31A;
+	Tue,  1 Dec 2026 14:30:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=pTLpqmEt
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jf3DN5fZ2zFpVG;
-	Tue, 01 Dec 2026 15:29:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796135348;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5T8UIMH0DIlSDCHbclznas6Q0aOWfl7xZ5OGbFqno7Q=;
-	b=pTLpqmEtVYK++Lg3QUV+salgV4uBQZnHJ8rqMw7QgnuFeq7opGTqkNu7L+F2qh6k4e8qdO
-	uJAgQIhgvvgXVyWUTO6amdgCyiFBVvpsHxLsgChueT3zRUsf4XFxc39+qj3g84u3ewSTkJ
-	1vApPnCjkP5reP6YcwEKJvVU7ThnxOP2I/WTztlsW66XXf+LWeFh3senRvjJu/jDMWLd62
-	mv4n/VNX6V3hyNAmqI8zxfebQBPGoMaBL5aOZbz/6IJak8GaTLhZ5D5G+8WoLvH3LcxrMz
-	ZsXv07oweQol+czGnZ3lYeQlBjUwbgpRuG+nM8eZN2RaHBAuU7DI6/kTZEp2Ew==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: Alexandre Cassen <acassen@corp.free.fr>
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	netdev@vger.kernel.org,
-	saeedm@nvidia.com,
-	tariqt@nvidia.com,
-	mbloch@nvidia.com,
-	leon@kernel.org,
-	dtatulea@nvidia.com,
-	cratiu@nvidia.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	linux-rdma@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides ahead in the linear MPWQE path
-Date: Tue,  1 Dec 2026 15:29:02 +0100
-Message-ID: <20261201142903.1791860-1-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <c3f3dd4c-5dfa-4fb0-9a64-016192be5782@corp.free.fr>
-References: <20261104195241.1883539-1-antonio@mandelbit.com> <c3f3dd4c-5dfa-4fb0-9a64-016192be5782@corp.free.fr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkHUhA1p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D9A61F00898;
+	Tue,  1 Dec 2026 14:30:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796135405;
+	bh=nnfuIqfHPy4epfqHKMl+Eq2Dx1M+qfJp8jEE6lDpcYg=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=SkHUhA1paUWZbcZPWS3z2op8LjlM5nLWAEM6oGEkIH9VYhmc1VheTPK+y58we+Uvc
+	 pPOK0QXTeyDSEIZ3xGSbldYtAaF6RET2wG32jfmVETKFhhr2oxU43zyk/YE6E9Wzai
+	 v7olMSlvEUpxZgYdPVLVMcgiRjiKrcywsipx9xjfPYL4pVq0i1PNu3XszFgrKXC5Mn
+	 Be7wDOanRGtLu0lGmnjUSMtQOrRVvA5KwSoI6XRwZNnUjxkfAlnN1nRpPEPCy4qj83
+	 qQJlBPzoS5ODv1z5wyGfxRg7KcWUOUVYXNy9Vc/wikFV2JRi38hnoBzTHX7nVKF9U5
+	 tCg6Q6NCKwUYQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 71835380821E;
+	Tue,  1 Dec 2026 14:30:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -93,53 +54,44 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jf3DN5fZ2zFpVG
+Subject: Re: [PATCH net] qede: Don't advertise XDP features on VFs without XDP
+ support
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179613540400.312977.6296607526325241198.git-patchwork-notify@kernel.org>
+Date: Tue, 01 Dec 2026 14:30:04 +0000
+References: <20261124-qede-vf-xdp-v1-1-6fd99227d178@gmail.com>
+In-Reply-To: <20261124-qede-vf-xdp-v1-1-6fd99227d178@gmail.com>
+To: Wong Steve <shyckless@gmail.com>
+Cc: john.fastabend@gmail.com, pabeni@redhat.com, davem@davemloft.net,
+ daniel@iogearbox.net, andrew+netdev@lunn.ch, edumazet@kernel.org,
+ hawk@kernel.org, ast@kernel.org, kuba@kernel.org, netdev@vger.kernel.org,
+ lorenzo@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ sdf@fomichev.me
 
-Hi Alexandre,
+Hello:
 
-On 26/11/2026 14:43, Alexandre Cassen wrote:
-> setup is Xeon Gold 6342 (DDIO) wiht ConnectX-7 (fw 28.48.1000): 2 ports
-> x 8 queues. 5G UPF in XDP (GTP-U and MAP-E, ~3200 insns per packet,
-> XDP_TX only) with 100k sessions running live mobile network traffic
-> pattern.
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-Thanks a lot for testing this on a DDIO system with CX-7!
-This is exactly the data I was missing :-)
+On Tue, 24 Nov 2026 04:28:02 +0000 you wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+> 
+> A VF without XDP support gets qede_netdev_vf_ops, which has neither
+> .ndo_bpf nor .ndo_xdp_xmit, but qede_init_ndev() still sets
+> 
+> 	ndev->xdp_features = NETDEV_XDP_ACT_BASIC | NETDEV_XDP_ACT_REDIRECT |
+> 			     NETDEV_XDP_ACT_NDO_XMIT;
+> 
+> [...]
 
-> With DDIO the gain depends on the history of the RQ. Under XDP a stride
-> is a page. While the pages of a WQE are adjacent the L1 stride
-> prefetcher fetches the next packet by itself. Once XDP_TX completions
-> overflow the page pool cache then pages come back shuffled where the
-> vanilla driver loses 5%.
+Here is the summary with links:
+  - [net] qede: Don't advertise XDP features on VFs without XDP support
+    https://git.kernel.org/netdev/net-next/c/7ef38f320e43
 
-Interesting...That fits the idea behind the patch: once the pages of a
-WQE are no longer adjacent, only the explicit look-ahead can still find
-the next packet.
-
-> cosmetics: BIT(rq->mpwqe.page_shift) - 1
-
-Agreed, I'll switch to BIT() if a v3 is needed..
-
-> For our tunneling use-case I just added:
->
-> +       net_prefetch(va + rq->buff.headroom + 128);
-
-Makes sense for GTP-U, where the inner headers you parse start beyond
-the first two lines.
-This said, I'd keep the driver at the outer headers, though: for
-untunnelled traffic the extra line is never touched, and the right
-amount depends on the encapsulation.
-
-> I will run production with your patch with the +128 for our stuff...
-> thanks for that !
-
-Thank you! Please let us know how it behaves! :-)
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
-Cheers,
-
---
-Antonio Quartulli
-
-Mandelbit Srl
-https://www.mandelbit.com
