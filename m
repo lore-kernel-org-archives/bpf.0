@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102772;
-	b=rHp576AN5Bp+heSEM9s4gwCbAmI4Jwn0NVBesKR22VhRcT+xyjWEnHyhxz5JcWLYOw6f
-	 x/3gfC9eylWLW940Bx8+DC7E2wiNM1MrX5MMtkvtWJ3VfidYB5z6oAFzboKuH6rrWInK7
-	 bxrOXnXpXLiDxluI5NdcRfpgTRKg33VlQCx4vThIvNI2cLRt+rGdXv7ptwetMBk1zZkxP
-	 xaBH/6AYfpDR6wUx/KfJVAY3Rj9XPfRmwkSvg0NS2FGvk+5qRf93VIwHdDOmYMfAmWaqb
-	 TIKmjT51shIm9FX65QuhCLA4lMWvDccU9dDQVEda/eM6LAJNitnQCr/zYNDvsQxkYSg==
+	t=1796102775;
+	b=RnlZhQASN3gZq/vNQnBM04R9ZrBJAvzeVl5TuS/9e4AJL/dGBDw3FlmTr9VGsXeFb8kb
+	 Eio1OOmfTgpboiqpQiza5AvU4JhK8pTCGSk+y/BBsJgQCLZxwjYVs+1hCUJv547f/jpZk
+	 1IDLXPsxwb0QQAhXCb7zFnw9hmNI+NAHOccw71DfJbD934X487QFuos09aFA9NPMJIk7v
+	 +2fGeb0/k9pKYSNun/qz210rbAGR2V8epWJixPc9vZiM5wc+RyEeFwbRulxxrzBR5Flak
+	 bQXGi7EnD6or+pas+igPp7cgOc9Ksz9BY0UyrDIEkIv/s5r4g1b0i8repIgFMt2uNUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102772;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102775;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=6mlETx9X90iC+US+uXHU0uhLRbaO5VjbAeG3U0X8nRc=;
-	b=Aum74GrfyIqpFqXfibns9/ah9Mw9Pw2SY37s1H7lYejiPG5JA0nbtzlwoAXgMPZh45/4
-	 HmnV1ifAzoSXaXqgfaXH6DuI1I4jQ+P+Vu7xbwbX1PBmwMHt24rWX0fGkn6Cm4YsL3516
-	 Q0PhEjiU7VDM3gnV1uQtQZVNQyc+jwx7s3G4dwOYxRVBl84caQa5sz/3fXNvwCpRlVHJf
-	 iuHN8sDGFdQhFyNjA8MegKeEAKvdHLrMmVC4KG9tEP7jIqloL/LcjRUxEX2mUakORdXTN
-	 fo50dnFFGxdlQV9fuY/JtORBT+FMhce6HqiSkh+VLegF4rDfRjeV739C9XIpx387FJA==
+	bh=rWWA/K88Cmj7oIvuYSGT7BZ0pekzrDcaxtm+ZXkB9BM=;
+	b=btqc/yEszTJf6fZKCkahsNdHXJnyuFJmymQT3WIBfFLiwhvqltZVF9Esb7JUp6Fhzy8j
+	 2to4PRDE1/dGAXvRiZ3D7BTvT0Z1mcQt4RRJESgMEtNx6dzfr8fHDhS4pDD4XvgT7ljqD
+	 hCXw397usBVe8ghkXLKtDxrUcy7Tac5sacbVnaqbcPxeMZmDcCnEt8TTQE5rLXGkbNWfx
+	 xIzuYg7Gcktmss/aSWhf7lXt9bQ0UUM1MvDvMCxG6C4Sv7sxTnOElHv7iDxE6fl6UTpW7
+	 PAD88nJ+O0HHvSwhL+IxjkANCAqBbjd0jJPEj3oK8/P4LNa3cbR25x+VkRO7VxaV+uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9Rwa0ck;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgoPCY5W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BAD0606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:26:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DDF606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:26:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9Rwa0ck
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCB2A1F00897;
-	Tue,  1 Dec 2026 05:26:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgoPCY5W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 458551F00893;
+	Tue,  1 Dec 2026 05:26:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796102772;
-	bh=6mlETx9X90iC+US+uXHU0uhLRbaO5VjbAeG3U0X8nRc=;
+	s=k20260515; t=1796102775;
+	bh=rWWA/K88Cmj7oIvuYSGT7BZ0pekzrDcaxtm+ZXkB9BM=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=J9Rwa0ckGPh+RZn89Cdjz0IMBIDlS5V2lkkPDtGNYJbxEGQejmcTB7YuPw/bnBiwh
-	 NA8i2GD4vc+bkf2LFHkkGg+KNjStNDOwUwSWhfg7eRkKaHqRt/1CdCZGKxfF0XjO6r
-	 97fyxI781XoJd/q/LeMLVxb1LPTFptfxyv1oj80MazdhWJc1Zt49P6CAzEsJTz8w0g
-	 0f126iIimvotLFnTX0FXEFRuGjjl+mPMsmXGaVEltjiVNOXJXFZ1MGgxRS25U2aqH9
-	 dIKhVg/n5xf5TiUBrRCTLN6mVRsy+4QeApPKNG69hIadgL7zPUw4gQgXrjmSfD1leJ
-	 3y3E7nMhH1spg==
-Content-Type: multipart/mixed; boundary="===============0618530129156766541=="
+	b=SgoPCY5WvC4ZdfIl7/2+aze/9Fl+sMJE1HNCuCniAFzbLgz3UPLAG6HtzSIFmlymy
+	 0v62PdwUziMZ4ST8uKOZZfg5irreL5woUDhWhobmwlP1uQTNtTKzbH0jf1sDSEsh8k
+	 ztWQdR4dYlWNBv8kpga3wSRel6lDsHfCZH5ygR/9qMvnKhggCZtLokByv2Ci3dIjT+
+	 QcYCY9wZ82eeLKEWYPpUvYypg3vx56sElgLeH2hH6iCOtIx5th2wzP4qYuC4wo2cHN
+	 /YI4zUvA5ptxZKm/VtHYLMfK2It3fOLsgPi5s/fkUr3UaMnVN/8TjSTSOOzFOmSO1B
+	 g3urVo4JYCALQ==
+Content-Type: multipart/mixed; boundary="===============3140579947564610449=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,89 +49,127 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <adc9a969e2898a68b416fd7a6da6faca610932e7706ebbdff1f2ebb054144b76@mail.kernel.org>
-In-Reply-To: <180df8546fd4e33593235d9d7b327b34ed251768.1796099738.git.memxor@gmail.com>
-References: <180df8546fd4e33593235d9d7b327b34ed251768.1796099738.git.memxor@gmail.com>
-Subject: Re: [PATCH bpf-next v1 69/73] bpf: Tell struct_ops when a program was cancelled
+Message-Id: <7495f51413841c11cb74f41621b87a4894e34afdbe520f34f3189ac8bab85b10@mail.kernel.org>
+In-Reply-To: <1c939772ffa4ca6566a0ae0956b0750751b436e8.1796099738.git.memxor@gmail.com>
+References: <1c939772ffa4ca6566a0ae0956b0750751b436e8.1796099738.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v1 50/73] bpf: Reject a program that has no landing pad for a fault in arena
 From: bot+bpf-ci@kernel.org
 To: memxor@gmail.com,bpf@vger.kernel.org
 Cc: ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  1 Dec 2026 05:26:10 +0000 (UTC)
+Date: Tue,  1 Dec 2026 05:26:14 +0000 (UTC)
 
---===============0618530129156766541==
+--===============3140579947564610449==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> bpf: Tell struct_ops when a program was cancelled
+> bpf: Reject a program that has no landing pad for a fault in arena
 
-TL;DR:
-- The ->cancelled() doc may be inaccurate: with an exception callback, program
-  code chooses the returned value after the call, which could mislead
-  struct_ops authors
-- Commit message example names st_ops->unwound(), not ->cancelled() (nit)
+TL;DR: Nits only: three code comments in the arena landing-pad patch look
+inaccurate or incomplete (the "faulted access not verified" claim, a dropped
+kfunc case, the bail_unwinds restart description). No functional bug is
+reported.
 
->     bpf: Tell struct_ops when a program was cancelled
->
->     [ ... ]
->     Add a callback, ->cancelled(), to struct bpf_struct_ops. In a program of a
->     struct_ops that sets it, the landing pad that returns to the kernel calls
->     it after all frames have released what they held:
->
->       pad: r1 = r6
->            call bpf_task_release
->       +    r1 = prog->aux
->       +    call bpf_prog_report_cancelled    <- calls st_ops->unwound(prog)
->            r0 = 0
->            exit
-
-This isn't a bug, but the example says bpf_prog_report_cancelled() "calls
-st_ops->unwound(prog)".  The patch adds no ->unwound() member, and
-bpf_prog_report_cancelled() calls aux->st_ops->cancelled(aux->prog).  Should
-this read st_ops->cancelled(prog), to match the "->cancelled()" name used
-elsewhere in the message?
-
-> diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-> --- a/include/linux/bpf.h
-> +++ b/include/linux/bpf.h
+> diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
 
 [ ... ]
 
-> @@ -2297,6 +2297,18 @@ struct btf_member;
-> + * @cancelled: A callback that is invoked when an invocation of a program of
-> + *	       this struct_ops, an op or an async callback of one, was unwound
-> + *	       up to the kernel, before the invocation returns. No path of the
-> + *	       program chose what it returns then: it is 0, NULL for a pointer,
-> + *	       or what bpf_throw() was passed. A struct_ops that cannot take
+> /*
+> + * Is the conflict of @plan an error? It is one at every site: a prog that goes on from a loop that
+> + * was out of time, or from an access that faulted, was not verified. But not where the frame cannot
+> + * unwind and the site has another way out, see bpf_pad_must_unwind(): what comes back to a call
+> + * there is stuck, see bpf_pad_skip_faults().
+>   */
+>  static bool plan_rejects(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan)
+>  {
+> +	return plan->conflict && (bpf_pad_must_unwind(env, plan) || !plan_is_stuck(plan));
+>  }
 
-Is this description of the return value accurate when the program has an
-exception callback?
+This isn't a bug, but is the claim that a prog that goes on "from an access
+that faulted, was not verified" accurate?
 
-In the main program, bpf_pad_insns() emits the call of
-bpf_prog_report_cancelled(), and emit_pad() then appends the call of the
-exception callback:
+In a function that can be cancelled, check_arena_site() pushes the cancelled
+copy of the state with push_unwind_edge() and the normal path goes on
+through the access:
 
-    n += bpf_pad_insns(env, plan, s, buf + n, aux + n);
-    if (!s && cb) {
-        ...
-        buf[n++] = BPF_CALL_REL(0);    /* call exception_cb */
+    frame->fault_edge = true;
+    return push_unwind_edge(env, BPF_SITE_FAULT);
 
-The op then returns the exception callback's R0.  For a struct_ops member
-returning an integer, check_return_code() accepts any value from it, and the
-comment of bpf_cancelled_retval() says "If the program has an exception
-callback, the callback gets the value and chooses what the program returns."
+On that normal path check_mem_access() leaves the destination of an arena
+load unknown:
 
-So ->cancelled() can be called for an invocation whose result is chosen by
-program code after the callback ran.  The same applies to the BPF_SITE_CALL
-pad of the main program, which pad_reports() also reports: with bpf_throw()
-in the program, the pad returns the R0 that the callee chose.
+    } else if (reg->type == PTR_TO_ARENA) {
+        if (t == BPF_READ && value_regno >= 0)
+            mark_reg_unknown(env, regs, value_regno);
 
-A struct_ops that relies on this text to treat the result of the op as
-meaningless could be wrong.  Could the doc mention that the exception
-callback, which runs after ->cancelled(), chooses the returned value?  The
-rewrite of this text later in the series (9fda643a105f, "bpf: Let a
-struct_ops say what a cancelled program returns") still does not cover the
-exception callback case.
+So a skipped fault (load reads 0, store not done) is an execution that the
+main pass already verified.  bpf_pad_must_unwind() itself says the access
+can be skipped when it faults, and check_arena_site() keeps the skip as the
+fallback for stuck functions and JITs without unwind_exit.
+
+The statement holds for may_goto of the program, where check_may_goto_site()
+returns 1 and no state takes the jump.  For faults the reason given in the
+commit message is that "a program that loads does not tell which of its
+faults end it".  Could the comment say that instead?
+
+> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+
+[ ... ]
+
+>  /*
+> + * The current frame calls @subprog, with a call, callx or a helper that has an unwind label. If the
+> + * frame cannot be cancelled, or its function is 'stuck' and has a caller in the program, a
+> + * cancellation of @subprog would have nowhere to go. So mark @subprog 'stuck' too, see
+> + * check_may_goto_site(). If a state has left @subprog before, or a frame of @subprog has made a
+> + * call before, the pass is repeated with the mark set from its start.
+>   */
+>  static void stuck_frame_calls(struct bpf_verifier_env *env, int subprog)
+
+This isn't a bug, but the old comment listed "a call, callx, a helper or a
+kfunc that has a landing pad for its callback", and the new one drops the
+kfunc.
+
+push_callback_call() is reached from check_kfunc_call() as well as
+check_helper_call(), and it calls stuck_frame_calls(env, subprog)
+unconditionally, before the insn_has_cb_pad() test:
+
+    stuck_frame_calls(env, subprog);
+    ...
+    if (!insn_has_cb_pad(insn)) {
+        err = subprog_cannot_unwind(env, subprog);
+
+That covers the bpf_rbtree_add kfunc, which has an unwind label through
+kfunc_has_cb_pad().  Could the comment say "a helper or a kfunc" again, and
+mention that the call is made whether or not the helper has an unwind label?
+
+[ ... ]
+
+>  		/*
+> +		 * A repeated run starts with bail_unwinds as subprog_cannot_unwind() left it. Any
+> +		 * other run starts from the first value: it may not get to the call that clears it.
+>  		 */
+>  		if (!env->pass_again)
+>  			initial->subprogs[i].bail_unwinds =
+>  				initial->subprogs[i].bail_unwinds_at_first;
+>  		else if (env->faults_late)
+>  			initial->subprogs[i].bail_unwinds &= env->subprog_info[i].bail_unwinds;
+
+This isn't a bug, but the comment says a repeated run starts with
+bail_unwinds as subprog_cannot_unwind() left it, while the code carries the
+value over only when env->faults_late is set.
+
+do_check_all() also repeats a pass through pass_needs_restart() for
+env->restart with bpf_flow_loops_lost_bound(), env->guards_late and
+env->pads_late.  In that case pass_again is true, faults_late is false, and
+the snapshot keeps its old value.  For example push_callback_call() ->
+subprog_cannot_unwind() sets sub->bail_unwinds = false for a callback
+without a callback pad without setting faults_late, and a pass repeated for
+a loop or guard reason then starts with bail_unwinds == true again.
+
+The value is cleared again at the call, so nothing breaks, but could the
+comment say that the value is carried only when the pass is repeated
+because of faults_late, and why other repeats may start from the snapshot
+value?
 
 
 ---
@@ -139,4 +177,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46579809730
---===============0618530129156766541==--
+--===============3140579947564610449==--
