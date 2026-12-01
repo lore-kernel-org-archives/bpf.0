@@ -1,49 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116808;
-	b=s+avcA7GGsFZVgv78mAtXkOAmeiPrT//QqP7n9g7THOBKGRC/xub21KmTguUiQ/VCpwD
-	 4yDghqMVZ43AR7JU4Ljxji0Tsb/RnNlZ14LNcyXiXfDXehAaGj2bHT88EQwUH5+XVaLWc
-	 XCqI7PF/eC5hk4AZyFMt1VFeIWaeca84M7smNxJ7Z950yUdU+PjgLJLJelQKabfDBHeW5
-	 8k87hZo+RLagWJCkfA+46HZpvsYhjYbb81PDP7nOejxHRTnaJm7QQ6yFG5CGJ11Bx+H1W
-	 ihfNrlxjY3vW+Ont+UVS4OpqBLzWRIet3PxSrjJ/tbKCPoz5e76i85xD9fq6EMVCDgA==
+	t=1796118682;
+	b=XZeiIIxnRgCrjQjaCWd0s8/Q9Xaf/vBgeYZNZ2BeOoNmEryf/D1KrRbv7nLPxpCLsmVi
+	 uRhesJ7eczK56xdxlAnzYotLeXK9vuAtX7GOdsvLBCY5UOc2zbZcRKfyGOMwa+sdpOsLt
+	 pZKKIuYO2qQK7zbHpjRY56XItgqKuI+UzD1uXoeAN/5CZwkhaEBnSKtebNqPYIaWlByOX
+	 hPN+7IvB2mG3N1xzM7v9RidMBIDlVi2MDq7olYbVWws6jI1xQN3hFWuCCKhc7RTf3XdOw
+	 wMi7jtFwZ5BYVcVh5pgRz0RyJW/RtAibzpjTJ4CXGra2UjhVqzaknv1H0fQY6WUwFrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116808;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=qvYzXCPwPdb5sXJBm1aACtJi0jcW58Ukd5QwFSTJxPY=;
-	b=JzeYIfTyR4yXBy5rhzviuv7FXCY0RkFwjlux10rwapwSaPxAxrwljqa51tOPjiKZYW4J
-	 Zo7OZjVj6hopMUlQESOJpt8MCAbJSDJArgt7gNvzFGXH39wCoZVrqhF0Dk409EQLWliDs
-	 z59kHpvJajiBxgZiprs6YXHTZiGXehTJ+4+OAaoFgfcaHJzz/jwCiXRz6H29P1Wh5ayAe
-	 jsg5XAfLUa7Tbutl5frS57wmLuCtJuEub2xXE189n+FKfVQ9Ola2OhpmlPxrijvX6PweW
-	 1vvknhxvCKWDmYkmyxhBnrQEBjh3/c4IfNennq8UM+vf/3/7axzcJHbTtPbeBRNAxxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118682;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=vU9CTCvhqlGJ7GMZlQvEpEUoB6YJMF+mQHYBusW5DgI=;
+	b=GUf9+4QzloApOAXLrxr+Dpa7J+h3lbcToGUO2mJdyHyHQqwH0s7dALU3pr/OwYtWVFGi
+	 /R2vfubpxbgoIc0VB3NC9dcOVv7d3xI8OwKnREW3ej6JDNdb0eP35zEOaI7g0VmjMt9lz
+	 +p4PGQbWPZOGPoG/y0S84+Z5p9NqRzKZ55ckbZAtPMw2u20YPBjYRaNOgjIszSI+LHbys
+	 dG0MQ9XdH+3iFw7o0jKE7DNMuTdeASOmxOndvf12K87+0Zbn7K6SYIc6NeSY7XALyQ/x7
+	 7UWad65IpHR/j+JiN4kr60OdbgZFg4FUmdTrkK6G/fzqfpitp+qvmQ/WT5ROP/+Chug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksLN4Y0E;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="V/87kurY";
+	arc=none smtp.remote-ip=95.215.58.227
+Received: from mta1.migadu.com (out-227.mta1.migadu.com [95.215.58.227])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B5B606A31A;
-	Tue,  1 Dec 2026 09:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83FE9606A33B
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 09:51:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83FE9606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksLN4Y0E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00C1E1F000C1;
-	Tue,  1 Dec 2026 09:20:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796116808;
-	bh=qvYzXCPwPdb5sXJBm1aACtJi0jcW58Ukd5QwFSTJxPY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ksLN4Y0EJLM6uWDYYIPBCyBvBb8YYkEeIgIpIuM4DHDtfNWed3AlmibiiMh37D3Qz
-	 vTpp2t7v4gZY1WNg3QMfpB2lZ6Mp+5VIEep3u6YO18I2FcN3CAX0r9wnw/mbZBuVsC
-	 6sYp0fP+VlRfe/CSOTgzzEL1ZnWiUoZ75MTsRiSlluPtjy1EYbZ3nT0d/e3jo5gNif
-	 YiFsEb/lq7j06xJ4VFKkP0gybEQjoF8GzVdh2QKfjoa7UUY1WwMhG/RbyiU8l1zqN5
-	 /PU10B+YGCWVJAJeTw7IRsIIwbWCD8AfodDwoqpicOjAe4c4mxR/47oo1lTsVmhvQw
-	 8YKfrZ+0woFcA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB95238068C0;
-	Tue,  1 Dec 2026 09:20:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V/87kurY
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=TeG/ragKnEJvXhxl+BMqy8hy77tOW6AmaxiFKHpUWLU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796118678; v=1; x=1796723478;
+ b=V/87kurYCVmpE6Ql0dEm6UC+dSsrNnu78aoVc0xoT6BHTObCsRPj94qeWkMZCI+Ju8kJ5VR2
+ V8PQf02S35AxiG8n5PpfAxp0hCvNWGI95rRgl/11vNTLpA6xJZxkC1LVZsBoT5wKm8sbSP5BozL
+ 49nhR3iB1DoxiAYTpZPQAT7s=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e47258469b381997;
+	Tue, 01 Dec 2026 09:51:18 +0000
+X-Mizu-Trace-ID: e47258469b381997
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: chenhuacai@kernel.org,
+	yangtiezhu@loongson.cn
+Cc: hengqi.chen@gmail.com,
+	guodongtai@kylinos.cn,
+	bpf@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/6] LoongArch: BPF: Add private stack, exceptions, large stack and arena support
+Date: Tue,  1 Dec 2026 01:51:00 -0800
+Message-ID: <20261201095106.468000-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -54,66 +68,111 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 00/10] mptcp: misc fixes for v7.4-rc5
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179611680675.134962.818359084118093022.git-patchwork-notify@kernel.org>
-Date: Tue, 01 Dec 2026 09:20:06 +0000
-References: 
- <20261123-net-mptcp-misc-fixes-7-4-rc5-v1-0-278042217e8d@kernel.org>
-In-Reply-To: 
- <20261123-net-mptcp-misc-fixes-7-4-rc5-v1-0-278042217e8d@kernel.org>
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: edumazet@kernel.org, davem@davemloft.net, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- martineau@kernel.org, geliang@kernel.org, cpaasch@openai.com, fw@strlen.de,
- netdev@vger.kernel.org, mptcp@lists.linux.dev, dcaratti@redhat.com,
- mason@kernel.org, stable@vger.kernel.org, ncardwell@google.com,
- kuniyu@google.com, imv4bel@gmail.com, josef@toxicpanda.com, kafai@fb.com,
- daniel@iogearbox.net, ast@kernel.org, martin.lau@kernel.org,
- bpf@vger.kernel.org
 
-Hello:
+From: George Guo <guodongtai@kylinos.cn>
 
-This series was applied to netdev/net.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+This series adds the following features to the LoongArch BPF JIT:
 
-On Mon, 23 Nov 2026 14:24:48 +0100 you wrote:
-> Here are some unrelated fixes:
-> 
-> - Patches 1-2: drain the queues of a TCP or MPTCP socket when listen()
->   fails, not to leak sockets and their netns. Fixes for v4.4 and v5.11.
-> 
-> - Patch 3: clear inet_opt in the child of an IPv6 listener, to avoid a
->   double free with SELinux and NetLabel. A fix for v5.6.
-> 
-> [...]
+  - private stack
+  - 2 KiB of stack for programs, the same as on x86-64 and arm64
+  - exceptions (bpf_throw)
+  - sign-extending loads from arena (BPF_PROBE_MEM32SX)
+  - atomics on arena pointers (BPF_PROBE_ATOMIC)
 
-Here is the summary with links:
-  - [net,01/10] tcp: drain the queues of a listen() that fails
-    https://git.kernel.org/netdev/net/c/90fecf474972
-  - [net,02/10] mptcp: drain the queues of a listen() that fails
-    https://git.kernel.org/netdev/net/c/767e6df88441
-  - [net,03/10] mptcp: clear inet_opt in the child of an IPv6 listener
-    https://git.kernel.org/netdev/net/c/0eee4a53c8b2
-  - [net,04/10] mptcp: fix use-after-free of the subflow context on the delegated list
-    https://git.kernel.org/netdev/net/c/308bf0d44e1d
-  - [net,05/10] mptcp: leave an orphan's DATA_FIN to the worker
-    https://git.kernel.org/netdev/net/c/7f1c51dce304
-  - [net,06/10] mptcp: don't leak an orphan when the PM closes its last subflow
-    https://git.kernel.org/netdev/net/c/78289c2e39ef
-  - [net,07/10] net: add __sk_net_refcnt_upgrade() with a GFP mask
-    https://git.kernel.org/netdev/net/c/fc9aa6e5c0fa
-  - [net,08/10] mptcp: pm: don't let listeners pin their netns
-    https://git.kernel.org/netdev/net/c/724ee40d2dda
-  - [net,09/10] mptcp: initialize drop_req in subflow_init_req()
-    https://git.kernel.org/netdev/net/c/ff3a60db8ee8
-  - [net,10/10] tcp: do not pass a BPF reqsk to an MPTCP listener
-    https://git.kernel.org/netdev/net/c/84050f6a6892
+The series is based on 7.4-rc5 with the following patches applied:
 
-You are awesome, thank you!
+  1. My 1 fix patch:
+     LoongArch: BPF: Fix the offset of stptr.w and stptr.d stores
+     https://lore.kernel.org/loongarch/20261118071444.10258-1-dongtai.guo@linux.dev/
+
+  2. Tiezhu's 1 optimization patch:
+     LoongArch: BPF: Optimize doubleword loads with ld.d and ldptr.d
+     https://lore.kernel.org/loongarch/20261118081201.10498-1-yangtiezhu@loongson.cn/
+
+  3. Tiezhu's 4 feature patches:
+     LoongArch: BPF: Support instructions array, indirect jumps and calls
+     https://lore.kernel.org/loongarch/20261123043907.20225-1-yangtiezhu@loongson.cn/
+
+"LoongArch: BPF: Allow programs 2 KiB of stack" needs the stptr fix:
+stack stores beyond the signed 12-bit offset range use stptr.{w/d}.
+
+With this series, the following tests passed on a Loongson-3C6000:
+
+  $ sudo ./test_progs -t exceptions
+  Summary: 1/119 PASSED, 0 SKIPPED, 0/0 FAILED
+
+  $ sudo ./test_progs -a verifier_large_stack
+  Summary: 1/17 PASSED, 1 SKIPPED, 0/0 FAILED
+
+  $ sudo ./test_progs -t tailcalls
+  Summary: 1/43 PASSED, 0 SKIPPED, 0/0 FAILED
+
+  $ sudo ./test_progs -t struct_ops_private_stack
+  Summary: 1/4 PASSED, 0 SKIPPED, 0/0 FAILED
+
+  $ sudo ./test_progs -t verifier_ldsx | tail -1
+  Summary: 1/24 PASSED, 0 SKIPPED, 0/0 FAILED
+
+  $ sudo ./test_progs -t arena_atomics | tail -1
+  Summary: 1/11 PASSED, 0 SKIPPED, 0/0 FAILED
+
+  $ sudo ./test_progs -t libarena | tail -1
+  Summary: 2/43 PASSED, 0 SKIPPED, 0/0 FAILED
+
+The skipped verifier_large_stack test only runs without large stack
+support.
+
+libarena also needs commit 27f2cf406a35 ("selftests/bpf: libarena: Raise
+arena spinlock CPU limits") from bpf-next, since CONFIG_NR_CPUS is 2048
+by default on LoongArch.
+
+The struct_ops_private_stack, arena_atomics load-acquire/store-release
+and libarena parallel tests, the arena tests in verifier_ldsx and the
+"private stack: two frames of 2048 bytes" test in verifier_large_stack
+are not enabled for LoongArch in mainline yet. They were enabled locally
+for these runs, and the selftests patches will go to bpf-next once this
+series is merged.
+
+Changes since v3:
+  - Move "Allow programs 2 KiB of stack" before "Add support for
+    exceptions", so that the exception frame changes are added only
+    once in jit_save_area_size() (Tiezhu).
+  - Patch 3: save and restore $s7 and $s8 for the exception boundary
+    and callback programs, since bpf_throw() skips the epilogues of the
+    C functions it unwinds (Sashiko).
+  - New patch 5: consolidate the five zero-extensions of src in
+    emit_atomic_rmw() into one, as a no-op preparation for patch 6
+    (Tiezhu).
+  - Patch 6: keep only the arena atomics changes.
+  - Test the arena atomics with LAMCAS and SCQ reported by the CPU under
+    KVM, instead of forcing them on in cpu_probe_common().
+  - Rebase onto 7.4-rc5.
+
+v3: https://lore.kernel.org/loongarch/20261126034048.7370-1-dongtai.guo@linux.dev/
+v2: https://lore.kernel.org/loongarch/20260702022322.51033-1-dongtai.guo@linux.dev/
+
+George Guo (6):
+  LoongArch: BPF: Add support for private stack
+  LoongArch: BPF: Allow programs 2 KiB of stack
+  LoongArch: BPF: Add support for exceptions
+  LoongArch: BPF: Add support for signed arena loads
+  LoongArch: BPF: Consolidate zero-extension in emit_atomic_rmw()
+  LoongArch: BPF: Add support for arena atomics
+
+ Documentation/bpf/bpf_design_QA.rst |  13 +-
+ arch/loongarch/include/asm/inst.h   |   4 +
+ arch/loongarch/net/bpf_jit.c        | 421 ++++++++++++++++++++++++----
+ arch/loongarch/net/bpf_jit.h        |   1 +
+ 4 files changed, 386 insertions(+), 53 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+prerequisite-patch-id: ee451ad20d651112f42e66d7ba6fa4242b124fb4
+prerequisite-patch-id: 403cb992a7f660379bedce79e3068f1bc6facf05
+prerequisite-patch-id: 221fa3fc56a55b9a7462ae7b21330a660240c8d2
+prerequisite-patch-id: 08e033b51cefbf1d41f2e5325d591ff900ab81ef
+prerequisite-patch-id: ffd6050832069f626c1f55492f0a1898137f6aa4
+prerequisite-patch-id: 25f0b3ea5219dfd0676bdf22466453f2bf5dd5ea
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.53.0
 
