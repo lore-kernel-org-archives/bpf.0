@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102724;
-	b=jiAT6vDQwz6VtSEYH/93AhS3hdL2pgoDFqWBIM68nzc2/33x2MQ3GvgetpG65Bc42a6E
-	 dvojVo0nHmdlwHsrAAGTHwr1562wHl39fiRkOhSX1a8Qf2GVH6OHWxXamEjL5dRG6ivjv
-	 SqHXxauoepWur63eDqAxu821+d6v5IXcrhZscjN2gs9UCeryukrcTkpOIVs7Kb3u7/m8C
-	 frzxsHbieykqIEWKKFFNb7U7+jUNzeB6ucGiS0zH3yA/Ywfe45taWck4sEHU5FFo1zlxW
-	 ANSA5YAoj4AapFGFDPP4njsZptXfNp2aKOLLLkPCf4LUwqtgC50rVvdjYP1LBPcQqNA==
+	t=1796102733;
+	b=zR+qNyZT8QXjPKKohLsSTcBoC2ZFMISOkLduhxuTSTB/dU6ocJiFNii/bG6vqMadxeNp
+	 acQ2S9jmiMSHDzNIGFBxomsVQIwiF+QY/wH0hDNqm6zoSWJ04QH3nklZD/A2RI+MQFAql
+	 WLB0vJbStNYk2MXJiN9mCK3WSnaK1OeYkjnpPcfT1vjUTT+5esqBcT8OaYZxVd9XW/2CB
+	 aQmNaioP4rq72OxfAnqOx7gOzBq7zfBUs8/EadhMFiduOxxxY8EFg7o3gObO70kJnoOtQ
+	 EMObAJ6IE1hwqVfGXWzA5TqUXhrikX4MNhUilt69n4/5F70gD8HV1dc5VKGMYH8IYcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102724;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Uo4FKGrxXP2qjptaZ0TQveS5lEIj3GwDdYZQAMZErDw=;
-	b=ivCkLs5f9Y5CVeTPSy4fiwj7FrSU8IJCciVfn/KJUDuPt9I1XgrgBCBMOh4y/RsDIF6h
-	 AavKy1inMlUsgslmEuaYf1FEgqYmyXoFQwSLrB6j+9+0f8TGOwLX1YhiN1KuKvRqJdKXw
-	 odh7UsS15c5qmTyjsyRL6nCMcTfKzi77LnHaxoVuCaImiMRVwhaXKG615HkuYqMFj5S7Z
-	 cYRvdEiCTKYYc9PXif0m61qIwLvsWOJRZyz5hVLGZAnTWHPO6t5fzrou9G6mfojuyXQ0k
-	 wKhDeEZph7xC3/olTgIm5kXL8jUmiuUBh7pb6d4BNy6UDva3Iagx1q6VgQ/ptzJeXRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102733;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=VvNJ5tEYOsbDlsAsmmwFXpoCfdVs4l8xAemLXvoXkAE=;
+	b=waDLepXmxurUx0nELBRAHLh6fjAI3NOJ5XW/PJm39ja5uQeX8D6/o5EI06AI4JrUYDyG
+	 AkOliCn4ZLx7Db3M7lZWI9eSPC0V9yfo6SHGy+jffosH0bk7kEBcZRvJ59AEbuTbBP6id
+	 j/qWw0vVyZiTetCWxa/84tlXeFma4e9JMiSzi+L+YxDEnHrL3yayUznjmTZohVumWUgpj
+	 CnGWSbG+TyHgK2Tm1XOd5st4ztOBUxThOEq/h+UKGDRdf+wslG3MyK7YNwH4qUiL6T0es
+	 wvsHmakFt6L9+2sQgJEHlD1FTB4yVijqByj4dXqH2n50uNuP+sldn9n17/8M7W3a3/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QRkb82F/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zg4eTKmw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD61B606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:25:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D41606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:25:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRkb82F/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 824EE1F00893;
-	Tue,  1 Dec 2026 05:25:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zg4eTKmw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E51C1F00893;
+	Tue,  1 Dec 2026 05:25:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796102724;
-	bh=Uo4FKGrxXP2qjptaZ0TQveS5lEIj3GwDdYZQAMZErDw=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=QRkb82F/tNx++rlSuj33XGuPaVRLs40CejYnJVuQqAkm07FLEAB0sCkWQXZ3TgQSO
-	 q4TO7L0lf7+gZFKFNmKIMmuKm9B8+Rt2x9Vo0YdECp5dTFeJr9IlJ5r/nLssBBGU3I
-	 YEllGe4ND5hMc2clxPMo1UpbC2naoMZ/BgQeWYigZCxnl/+ego5qKPCazzhJvOQHdD
-	 quIYK1UQw1ZklfppCiYUyU3ZBatoKyBiyTKR3fSmJOXYuK6C83dJiGxJIZCxuGhBPO
-	 +//DgXYsUlzbQhQKHgAnOh0qqGFMOSo39F0MCLxvhEyPeDl+CVIqEFFu87VCVi8uar
-	 PhAAPJLOqZ2Mw==
-Message-ID: <sashiko-outbox-242588@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v1 11/73] bpf: Let a state leave its frame at
- may_goto without an exit insn
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <06b67b943e30f8edcee49a59217a91114cd882d9.1796099737.git.memxor@gmail.com>
-References: <cover.1796099737.git.memxor@gmail.com>
- <06b67b943e30f8edcee49a59217a91114cd882d9.1796099737.git.memxor@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 05:25:24 +0000
+	s=k20260515; t=1796102732;
+	bh=VvNJ5tEYOsbDlsAsmmwFXpoCfdVs4l8xAemLXvoXkAE=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=Zg4eTKmw6J3c5LXndzO83pwPKKt3aPcAMWvLSLkJV/yHO5FSt6SPhpCYfNriSXjmA
+	 hfC0+MMmiNYXZTSngSGS+L7cYY2nYWy8sZdSXRtDLTyPYOnQdftFVqcMjll5oOej0s
+	 LGVvWZGTxhmoGitcBlVtXzDU2x6uKx35M/R4jtwa1sMaPduOJsMSzkaOQH/8hcEm/5
+	 uxKJCOorf8HxP2a5rft+CVUWb7DE+SzhsnxTI2URrVQspY1LSRxbAIa9UsS1fRvnkJ
+	 zlpqMOBUk4iXzddGJYhwa/q1n7kn8mvJmj/cF58lPhJOtpgGP8xVE1s3pxJcUjtq2U
+	 lKFfTPQnTYZoA==
+Content-Type: multipart/mixed; boundary="===============6988554738535653955=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,58 +48,93 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Message-Id: <5a040a80d6b891c96407a0ee54947a8acccd509b54de1d184e4aee64d9a4f0f4@mail.kernel.org>
+In-Reply-To: <48315625f3762d677648ac0786736eec034c54c2.1796099738.git.memxor@gmail.com>
+References: <48315625f3762d677648ac0786736eec034c54c2.1796099738.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v1 73/73] sched_ext: Treat a cancelled program as a scheduler error
+From: bot+bpf-ci@kernel.org
+To: memxor@gmail.com,bpf@vger.kernel.org
+Cc: tj@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Tue,  1 Dec 2026 05:25:31 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] bpf: false R2 entry liveness when exit_idx is bpf_throw() at
-  subprog start
---
+--===============6988554738535653955==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 9ee4059c1175b782fb337afa593df33f1f44177a
-Author: Alexei Starovoitov <ast@kernel.org>
+> sched_ext: Treat a cancelled program as a scheduler error
 
-bpf: Let a state leave its frame at may_goto without an exit insn
+TL;DR:
+- sched_ext now disables schedulers on bpf_throw() with a usable return value;
+  is that intended?
+- Comment, changelog and exit message ("see its stderr stream") may be
+  inaccurate for bpf_throw()
 
-This commit adds unwind_frame() so a state can leave its frame directly at
-a verifier-inserted may_goto or recursion guard during the main pass, and
-removes bail_insn in favor of exit_idx.
+> diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+> --- a/kernel/sched/ext/ext.c
+> +++ b/kernel/sched/ext/ext.c
 
-> diff --git a/kernel/bpf/liveness.c b/kernel/bpf/liveness.c
-> index f6456e5be5fd1..4d04d17603ae2 100644
-> --- a/kernel/bpf/liveness.c
-> +++ b/kernel/bpf/liveness.c
-> @@ -2991,10 +2991,10 @@ int bpf_compute_live_registers(struct bpf_verifie=
-r_env *env)
->  		 */
->  		insn_aux[i].zext_dst =3D def32 >=3D 0 && (mask_hi(out) & BIT(def32));
->  	}
-> -	/* the exit that stands for 'r0 =3D 0; exit' may be dead code, see push=
-_unwind_exit() */
-> +	/* unwind_frame() compares states at this exit of the subprog, which ma=
-y be dead code */
->  	for (i =3D 0; i < env->subprog_cnt; i++)
-> -		if (env->subprog_info[i].bail_insn >=3D 0)
-> -			insn_aux[env->subprog_info[i].bail_insn].live_regs_before |=3D
-> +		if (env->subprog_info[i].exit_idx !=3D U32_MAX)
-> +			insn_aux[env->subprog_info[i].exit_idx].live_regs_before |=3D
->  				BIT(BPF_REG_0) | (bpf_ret_reg_pair(env, i) ? BIT(BPF_REG_2) : 0);
+[ ... ]
 
-[Severity: Medium]
-Can replacing bail_insn with exit_idx mark R2 live at subprogram entry when
-exit_idx is a bpf_throw() call at sub->start?
+> @@ -9435,6 +9435,25 @@ static int bpf_scx_validate(void *kdata)
+>  	return 0;
+>  }
+>  
+> +/*
+> + * @prog, an op of a scheduler or an async callback of one, was unwound.
+> + * The op returns 0 without having computed it, which would be taken for a
+> + * CPU or for success, so this is as fatal to the scheduler as scx_bpf_error().
+> + * The rq lock of the op's caller may be held here. scx_error() only
+> + * claims the exit and leaves the disabling to irq_work and the helper kthread.
+> + */
+> +static void bpf_scx_cancelled(const struct bpf_prog *prog)
+> +{
+> +	struct scx_sched *sch;
+> +
+> +	guard(rcu)();
+> +
+> +	sch = scx_prog_sched(prog->aux);
+> +	if (sch)
+> +		scx_error(sch, "program %s (ops.%s, id %u) was unwound, see its stderr stream",
+> +			  prog->aux->name, prog->aux->attach_func_name, prog->aux->id);
+> +}
 
-Unlike bail_insn, which was only set on BPF_EXIT instructions, exit_idx
-falls back to the first bpf_throw() call when a subprogram has no BPF_EXIT.
-If a static subprogram returns a register pair in R0:R2 (ret_reg_pair is
-true), takes 0 or 1 argument (arg_slot_cnt <=3D 1), has no BPF_EXIT, and
-begins with bpf_throw() at sub->start, exit_idx equals sub->start and
-BIT(BPF_REG_2) is added to insn_aux[sub->start].live_regs_before.
+The comment says "The op returns 0 without having computed it", and the
+commit message says "The program returns a default value, which is 0 for
+a program of a scheduler".  Is that accurate for bpf_throw()?
 
-code_arg_slots() then sees R2 live at sub->start and returns 2, causing
-btf_check_func_arg_match() to fail with -EINVAL, and analyze_subprog() and
-func_is_on_its_own() treat caller-saved R2 as a live incoming argument of
-the callee, rejecting valid callers that leave a stack pointer in R2.
+The documentation of ->cancelled in include/linux/bpf.h says the program
+is about to return the value of @cancelled_retval, or the argument of
+bpf_throw().  Also, bpf_pad_insns() does this:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796099737.gi=
-t.memxor@gmail.com?part=3D11
+    if (!subprog && env->exception_callback_subprog)
+            dst = BPF_REG_1;
+
+so after bpf_throw(), or after any cancellation in a scheduler that has an
+exception callback, the op returns a value the program chose.
+pad_reports() returns true for every pad of subprog 0, including the
+bpf_throw() site, so bpf_scx_cancelled() runs for these cases too.
+
+A scheduler that uses bpf_throw() or bpf_assert() with a usable cookie or
+a fallback exception callback kept running before this series, and is now
+disabled.  Is that intended?  If so, could the comment and changelog say
+that sched_ext deliberately treats bpf_throw() as fatal, rather than
+giving the unreturned-value rationale?
+
+Also, the exit message says "see its stderr stream", and the commit message
+says "The stderr stream of the program says why the kernel cancelled it."
+For bpf_throw() nothing is written to the program's BPF_STDERR stream,
+since the verifier turns the call into a jump to the landing pad.  The
+cookie passed to bpf_throw() is not in the exit message either.
+
+Could the message say that the program may have called bpf_throw(), or
+leave out the stream reference when there is nothing to read?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46579809730
+--===============6988554738535653955==--
