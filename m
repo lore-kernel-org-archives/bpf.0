@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796113964;
-	b=Zyst2dvu0cNNSZ1j8yWxpTWe4ASXKpHgiU7NTrM4fIvrd6McSb1TaEsA4XP2i6cm+ZKX
-	 P3KqkjrBWEnSolN4SDoGrViZdFxnwTxLtORux9+4IHj+DkypgCuETf54VdAJGdN2N6zMz
-	 dw4EMrGe6KqJ6fefIu6LGb8f6v2R8kKx0qfYI2aFMcOTWjdBjjEw6rAANd283xes3+CQG
-	 uNlAIdipWWZnARloypVMHb6FR6fQijn8Q8OJL2O+DN9eav42MSKjbyEaTfAOXpcZP1e4v
-	 C8ZJzyfP5KSHD9NOvNH3bXGm0wBIofPTxdI6lYUaZRRmRHi1Q8PxF49/i09vTDGU1kQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113964;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2WoPnsB29hUckWtcGnITcBWAYkI4fEkgOq/g+GkQSrg=;
-	b=t0wUNjNyveEuOegR8KrCy35/P/TAg3k+ktsMFKMqp9Nj6G4gU0t5VR5cfy8eNjdO7WJP
-	 W+FSCV2XmO1xkFW1GSnhxBHI6M1rovfxjEicr46oHSP40hE4eC6b02j5Ct7RhD4NHkbsy
-	 GdcxTnsOOh/ngjevDZqHGCPevjWki5ytvJDEvC+99HEh54WH8Ky1wHQjUM3zelQ2n0W7O
-	 I7cJr7JmTw4QWX9cFRgFUmI7ppFDZ99TuFQzlUxu0GehNVVrt1Wm5mTcg9KHNOmJMFEjp
-	 C+P8/bjAePY+9TNFLFUdAKDLngUHcRBsTBd8UXhpKpDbtTE8QGxix5WWnfI2y9sKm7A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CdUjq1lm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796116157;
+	b=LRLYJRTEYeW/e0a9ek/TEU/3XVFCzncKWv646tYqxSYb3cSYLy7G7P8oL0UvJzSkiBt4
+	 Ws5Yje+iSGsbiJI6zz2L8718OjVlJFPRYx2zCyOOatQ8vFb1mz5v99x8LGycoj1NDH7/m
+	 fJe35Lys9l5qGJo6RVURkRbmJaNzJ0hmKmRH56J5X4ZKVA7DEkCfATIAQkoNyYbCpmcJi
+	 VtlaOst1ylPUyOIY5da80Knv/5SsXKtgsF0H0JGJ0NIqdEPhwEntieEzS0TTkuI/+g1O3
+	 7JT5q6+CCzRIkv+L8t9E9aiAAkdOF+oa71IiX0XTRo3a4KdE/R3Z19Kaqac7h6mYh2g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116157;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=fitoFKtcKOHFd4+ISQk35YyZpEp430ytCE+/Cena90w=;
+	b=GrJ3c6WzrPsJHl+KFMDnt4jp9zSLClkqUCghHg2UDXGixbqonMk/82gc0OK+ANFNULe1
+	 mNQGGOO1uHkUhaUEkBanuAEndMxzhp4kj2VZfkIHTdxhOs2n9bma+NwEn+QzKAgqgikYz
+	 WYeaZ7eVAHG1PO23upAyegxGgC71UYo4pBmgk+w3FVGgn3JDnOb2fmEWkrgL3ZX8cjHLh
+	 aXHaHO166iFKvUjk9x8aWUPHRltRWdP9ApbnQCC9JOyFKKbu9nJ60pshB74k3RydY41pz
+	 kFwXaxpOsR0D5dcZOT+pGwbsuEafCRr5AEJ0JgWfi+rTEfWBdhavjORxVPMB6sPCvWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8RLUlSX;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B375E606A31A;
-	Tue,  1 Dec 2026 08:32:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C325606A31A;
+	Tue,  1 Dec 2026 09:09:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CdUjq1lm
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796113964;
-	b=sgXhLM7JAi7WesSvzYM78Sv50U7FwByi135bT50oVYAGKysA1/GrmLyq3bSgey3RHz/b
-	 cM1ghJkvzBYqOWrFndCeBL6SS+s8WRnS8gCWa+IpnpyXAzhCLr6Ttvw1pwtiir+wSrhQc
-	 7Gukz9mMBt4e5FfYWTBQdOucGApRP0pCvGuVLjJd7MHkeibCYMIQhu2IXgSSJG9xcy2zQ
-	 5ncUV7PAv10+Z1DGhz2OSiBwTTiOswn0pseShHYWupg+Tg8GSuqM01+TMbJyTcILQYQ4R
-	 fL5H8QPgXmV9PTEmelkp9qBgJE9mPC/byvYD9jDkpnY9v9QK15CqLGVRbv6sAeu2aHA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796113964;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2WoPnsB29hUckWtcGnITcBWAYkI4fEkgOq/g+GkQSrg=;
-	b=vSdDNav+hgCWKyURo9sflEv6u9jHD0/oS0VVc4ZucRJdhrepOhqc6DNhuQBMnXKQNUcL
-	 a0jxojMZh+L3ZKXzG1jjawrKahnsoO0Tpe7vUp3iYhPGE0SlpEYrvTK0ldbpe6qoaJZl0
-	 F8jO2+gUDbtHfXjXCp+qaocpbAxFV1f97JSEgqZHudvFZ0NUzV2w0D1LS/JZAjkGrXL62
-	 XBsDyvc08Ni41y+TwqnPiU67wDZYr3bYiAzJODBKuYBdEZj2tdFSat10X3eM1SRZFIfQL
-	 i17gzmqu7gi+9IV73M76R1zPFlpdfOwJ4vR0Ghz109ztyb4QpuloBvr1s8of9xpdd+Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3964C1F00893;
-	Tue,  1 Dec 2026 08:32:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8RLUlSX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB4ED1F0089B;
+	Tue,  1 Dec 2026 09:09:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796113964;
-	bh=2WoPnsB29hUckWtcGnITcBWAYkI4fEkgOq/g+GkQSrg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=CdUjq1lmGLSEkceVIsPK4mcMvoTlU6mzYX85UcediW9nGRqjHSuVu9sg2DayYT96A
-	 N+okn6D7dxr8EWgMB4x/KM+skZh3kTHzzpZ38tiW9WmmJbulBl8ivHTfpaILlWOR4z
-	 7au9/ebGN6ddyqmMJ0mg5oJHr4FI72szWOMQmSvVi9zIVLrWYHcxEBeGH+RvGI94IF
-	 oWuwprZALkVJfkJ5AxUqylf+19VtAH1UNLa/+EZ/VuS+dNoWIJm4Mze5HVz5QN847f
-	 JW7Y7TOKkGJIScZEJx5IrRsfbQ1XNTUhGMqVml7kjeypIhF8hGAJy9CDgUhSXNNsKK
-	 JUF0tswDjFfnQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A9B7E4EC57;
-	Tue,  1 Dec 2026 08:32:40 +0000 (UTC)
-From: Jerome Mohm via B4 Relay <devnull+jrmmhm.kernel.eldare.de@kernel.org>
-Date: Tue, 01 Dec 2026 09:32:33 +0100
-Subject: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data to
- read
+	s=k20260515; t=1796116157;
+	bh=fitoFKtcKOHFd4+ISQk35YyZpEp430ytCE+/Cena90w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=O8RLUlSXH+f3UZXbFrxNLwGoELDkQJJZqCtzEIwDIOwG386h6Fk1Vxeje7CkpTRU7
+	 Wq/pix7ngppNcOgsVzWWQ7ydAdmPnOGNe83m+p15CrsMnSsnZ0Azzow4OA16MCnaNN
+	 zH4pHzW12GqvVH57gjkUkVGDb5bCzebiEV8scrQsmvQZrRx84+/05TE532w2NLBP/p
+	 z4ibp1ueo4UzJ16YHVRqVNQWa+eZHuvlfygC9tikZHB6d3XNP5rE4qA+R1NrlLRCxv
+	 J3dog99D+F+0AN/ZByncTbEVcibGbPzscu55sntA73hfLtK6t6zoqzlSttfFhWn2ox
+	 +DvsXK+tM+Eog==
+Message-ID: <b3e67ffc-5610-4598-9291-ee0264983a4a@kernel.org>
+Date: Tue, 1 Dec 2026 10:09:04 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -83,106 +51,142 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqDMAwAf0XyvIAp2IK/MvZgbeaikEmjIoj/b
- t0e7+DuAOMsbNBWB2TexOSrBehRQf/pdGCUVBhc7Ty5mnBa54CiQ2YztCmisSZ0XfCJqEnBRyj
- tnPkt++/7BOUFXn9paxy5X+4jnOcFraP4gX4AAAA=
-X-Change-ID: 20261201-kup7-ingress-skb-send-2a76d115d76b
-To: Stefano Garzarella <sgarzare@redhat.com>, 
- Bobby Eshleman <bobbyeshleman@meta.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- "Michael S. Tsirkin" <mst@redhat.com>, Alexei Starovoitov <ast@kernel.org>
-Cc: Michal Luczaj <mhal@rbox.co>, linux-kernel@vger.kernel.org, 
- virtualization@lists.linux.dev, netdev@vger.kernel.org, bpf@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
- Jerome Mohm <jrmmhm.kernel@eldare.de>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796113960; l=3154;
- i=jrmmhm.kernel@eldare.de; s=20260928; h=from:subject:message-id;
- bh=l/C6wOTK3kAY5rP7XR2Bqf/RMz5IeQOwhkMDLELMwv4=;
- b=CVTQ9tZGKDiDd8YN+DmyOJIbE+iLHt+qBtlJGl2pQXjc3aOdPDazvN90DwI3cSOcAy5lbcDkO
- 8zJWAe0Z2G5CgcS6xu7XU7Aur0sKLF6X5vr2ZaaxVlGok4T82oIQMMp
-X-Developer-Key: i=jrmmhm.kernel@eldare.de; a=ed25519;
- pk=xRCxNXbnNottaHpmvPDAOC9NuMJxqKo24abkehKRVlo=
-X-Endpoint-Received: by B4 Relay for jrmmhm.kernel@eldare.de/20260928 with
- auth_id=1075
-X-Original-From: Jerome Mohm <jrmmhm.kernel@eldare.de>
-Reply-To: jrmmhm.kernel@eldare.de
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 00/15] xdp: add SKB core extensions to keep RX
+ metadata until skb creation
+To: Tianyi Gao <tianyi@cloudflare.com>,
+ Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Jakub Kicinski <kuba@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Vladimir Vdovin <deliran@verdict.gg>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Donald Hunter
+ <donald.hunter@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Magnus Karlsson <magnus.karlsson@intel.com>,
+ Tushar Vyavahare <tushar.vyavahare@intel.com>,
+ Jason Xing <kerneljasonxing@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Madalin Bucur <madalin.bucur@nxp.com>, Ioana Ciornei
+ <ioana.ciornei@nxp.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Chris J Arges <carges@cloudflare.com>, Jakub Sitnicki
+ <jakub@cloudflare.com>, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ llvm@lists.linux.dev, kernel-team@cloudflare.com
+References: <cover.1794281983.git.tianyi@cloudflare.com>
+ <DMST78XBB2RK.2BKP3O07GEWZQ@gmail.com>
+ <CAG4wq-cXJtTzG2GO9KTL04b=prS+X67fRBJ=nriOO0G-24Rjzw@mail.gmail.com>
+Content-Language: en-US
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+In-Reply-To: <CAG4wq-cXJtTzG2GO9KTL04b=prS+X67fRBJ=nriOO0G-24Rjzw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Jerome Mohm <jrmmhm.kernel@eldare.de>
-
-A blocking recv() on a vsock socket in a sockmap can keep sleeping
-after its data has become readable, until its timeout or a signal.
-
-vsock_sk_has_data() counts skbs in psock->ingress_skb, which recvmsg
-cannot read. With skbs only there, vsock_bpf_recvmsg() falls back to
-__vsock_recvmsg(), which waits for transport data and never looks at
-ingress_msg, where a verdict program puts the data. This happens when
-the socket is the target of an egress redirect and its peer does not
-read: the socket's own data queues behind the redirected skbs.
-
-Do not count ingress_skb (tcp_bpf does not either), so the reader
-stays in vsock_msg_wait_data() until the backlog has moved the data to
-ingress_msg. Before the prerequisite named in the stable tag that wait
-held the socket lock, so this must not be backported without it.
-
-One behaviour change, read in the code and not run: a stream read of
-at least the buffer size with MSG_WAITALL (or with SO_RCVLOWAT that
-high) got -ENOMEM at once while skbs sat only in ingress_skb. It now
-waits for data, as it already does when ingress_skb is empty.
-
-Found by the netdev Sashiko review of an earlier patch to this file.
-A way to trigger it, an egress redirect to a socket whose peer does
-not read, was found with the help of Anthropic's Claude. Reproduced on
-an unmodified kernel in a VM over vsock loopback, with stream and
-seqpacket sockets: the reader got -EAGAIN when its SO_RCVTIMEO ran out
-with its data queued. With the fix it gets the data. The vsock
-vmtest.sh single-VM tests and the BPF sockmap_basic, sockmap_listen
-and sockmap_redir tests pass but do not reach this case. I did not run
-this case over the virtio transport and did not test a tree without
-that prerequisite.
-
-Fixes: 634f1a7110b4 ("vsock: support sockmap")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/netdev/179123556339.434549.8635789838298158117@kernel.org/
-Cc: stable@vger.kernel.org # cfd56c8720f8: vsock/bpf: release sock lock while waiting for data in recvmsg
-Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
----
-The review named an ingress redirect as the way into ingress_skb. For
-vsock that returns SK_DROP since commit 9c5bd93edf7b ("bpf, sockmap:
-SK_DROP on attempted redirects of unsupported af_vsock"); hence the
-egress redirect above.
-
-Also run: with skbs in ingress_skb the read still ends on timeout,
-signal, shutdown and socket error. The test programs are available
-on request.
----
- net/vmw_vsock/vsock_bpf.c | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/net/vmw_vsock/vsock_bpf.c b/net/vmw_vsock/vsock_bpf.c
-index 41307759da99..c1bc4ed04680 100644
---- a/net/vmw_vsock/vsock_bpf.c
-+++ b/net/vmw_vsock/vsock_bpf.c
-@@ -14,7 +14,6 @@
- 
- #define vsock_sk_has_data(__sk, __psock)				\
- 		({	!skb_queue_empty(&(__sk)->sk_receive_queue) ||	\
--			!skb_queue_empty(&(__psock)->ingress_skb) ||	\
- 			!list_empty(&(__psock)->ingress_msg);		\
- 		})
- 
-
----
-base-commit: 656683f2e292a8ab28b1863a9a8aa0f9417b58a5
-change-id: 20261201-kup7-ingress-skb-send-2a76d115d76b
-
-Best regards,
---  
-Jerome Mohm <jrmmhm.kernel@eldare.de>
 
 
+On 11/12/26 15:55, Tianyi Gao wrote:
+> Hi Alexei,
+> 
+> On Thu, 12 Nov 2026 00:34:54 +0000, Alexei Starovoitov wrote:
+>> I'm with Stan on this. It looks heavy.
+>>
+>> How about the following idea:
+> 
+> Thank you very much for the patch and the idea. I really appreciate it!
+> 
+> v1 uses the skb_ext-like layout mainly because of the earlier pushback
+> on a fixed struct [1][2]. This series adds only the three most commonly
+> needed types of RX metadata. A 12-byte fixed struct that takes headroom
+> only when any RX metadata is stored can be a reasonable middle ground.
+> 
+> I would like to hear from Jesper and Jakub before I move to v2.
+> 
+
+Short version: the RX metadata must travel with the xdp_frame, in a
+format the kernel knows. Fixed struct or skb_ext-like is secondary.
+Jakub, this builds on your "driver always populates" idea [1].
+
+I like Alexei's fixed struct, and I have changed my mind. In July I
+proposed the skb_ext-like layout [2]. A fixed struct is simpler and
+good enough. The fields are HW offloads that map to fixed skb members
+(hash, VLAN, csum). The list is short and stable: 12 bytes today, and
+below 24 bytes even with RX timestamp and RX queue index. It stays
+inside the cache line of the xdp_frame.
+
+Our main use case is XDP_REDIRECT into cpumap and veth. There, core
+code builds the skb from the xdp_frame on another CPU: the cpumap
+kthread, or veth in threaded NAPI mode, which we run in production.
+Today the RX hash and the csum status are lost on the way. GRO on the
+remote CPU then puts all flows in one bucket, and veth verifies every
+checksum in software.
+
+The values could travel in data_meta, with a second XDP prog at the
+target that calls a setter. We do not want that. data_meta is a
+contract between BPF progs, in a format the kernel does not know. And
+it needs a BPF prog at every place an skb is built, also on veths
+where a service owns the XDP prog.
+
+Jakub, I know your objection is the model, not only the layout [3].
+How I see it: the RX descriptor is a HW ABI. The NIC defines and
+writes it, the kernel only reads it. The xmo callbacks (xmo_rx_hash,
+xmo_rx_vlan_tag, ...) read the descriptor and decode it into one
+common format, which maps to the skb.
+
+A per-driver setter must store the value in one of two places:
+  - Back in the descriptor, in HW format. That is device-owned memory,
+    and some values have no field there (e.g. csum_level).
+  - In driver memory, in the decoded format. Then every driver keeps
+    its own copy of the same struct, with the same setter.
+A kernel-known area after the xdp_frame is that copy, done once.
+
+The bigger reason is the direction. When the kernel knows the format
+(fixed struct or skb_ext-like), the xdp_frame becomes a mini-SKB: it
+carries what the skb needs, so core code can build the skb. The end
+goal is that NIC drivers stop allocating skbs, and send the xdp_frame
+into the netstack instead. ice is already close: it builds the skb
+with the generic xdp_build_skb_from_buff(), and then fills the fields
+from its descriptor. Later, GRO can check an xdp_frame against the
+current GRO packet, and skip the skb for every packet it merges. A
+per-driver setter cannot get there. Driver-local state is gone when
+the frame leaves the driver, and core code cannot read it.
+
+Jakub, I agree with you that the driver should always populate the
+area [1]. The difference is when: after the XDP prog has run.
+  1. The prog runs first. Nothing is populated, so XDP_DROP stays as
+     fast as today.
+  2. The prog stores the values it changed, for example the csum status
+     after a decap [4], or a new or cleared VLAN tag.
+  3. On XDP_PASS and XDP_REDIRECT, the driver fills the other fields
+     from its descriptor.
+
+This also fixes XDP_PASS. Today the kernel does not know what XDP
+changed, so the driver applies HW info that may no longer match the
+packet, and XDP cannot change a stripped VLAN tag at all. We run with
+VLAN offload disabled for this reason. A return code like
+XDP_PASS_MODIFIED would only say "something changed". With a store,
+the BPF-prog corrects exactly the fields it changed. This is the
+explicit update/invalidate plan Jakub asked for [5].
+
+--Jesper
+
+[1] https://lore.kernel.org/all/20250805172831.213ddd8d@kernel.org/
+[2] 
+https://lore.kernel.org/all/1d5521eb-84fc-4417-a3f5-6366694d160a@kernel.org/
+[3] https://lore.kernel.org/all/20261117161856.6f6c2ce9@kernel.org/
+[4] https://lore.kernel.org/all/20260227153231.78d16b69@kernel.org/
+[5] https://lore.kernel.org/all/20260722113525.34092660@kernel.org/
