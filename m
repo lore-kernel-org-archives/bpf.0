@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796093830;
-	b=0Smzh8XQ6Kp4tbeWldGwWN92ax1W7UODdyGTYlPRD4G6NMmOVLedssqZVO7TQgKMFCls
-	 4YLklbY2TPoOr5DlanKva7zaswAg1ILNVGjx3MVp+1NcEYPQvcyshoJ1HrnnsJ7NdAizr
-	 YsOdFV+AWhE7anP40PodfL1/QPsZ2hwb5+QVWsHT+ClPXOCL67m6AgoiASBj+xODxCDEU
-	 ur6WnmPP0bGPQ8Jyv+hFTI3fsnYNLRs8bv8vKVxGMySPgs24H5jYaijPsZWzcihjA72B+
-	 9rFExeafHuAt1ReKDXZDAZeZMSAwlLF64RYCoGPSThCTmSXht2NxXFxBZXpgbnSsi1g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093830;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796094406;
+	b=YB3sBQ7IPZDAQj5UaA58G7eK9ZJ8zVuOn0cozBN//lQ5To0IfWNJcfcyw/wSWx1/8Rps
+	 DTfZdt6hg+je+NegGr7mXPrB978v4le+QSMk4i4mTzkFJdjAOJrtYYw6f9BQLMgH4KI7+
+	 NukGdwki3gbCREr83GmoiEXlcHVtl7P227hOMtlM9/fL+fCPTC8aqamA8E2x06Y26ljXO
+	 qOE5OGcAxOMFkqj+E6Wvc6jrVlBtetsKqnm8ob0zFyLJXf7twqLObOlk5Ja+07w5LL1wN
+	 zJX80ClINXwYP8BGHo4dJWOj3WnM7F/wxGiedPTQfRIx2E8H7jHCVMDw9CvEInIVXhA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094406;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=doR3v1aR8qdLcspSbr+mWAizDo7OWmoPaRZ+X7UkHLU=;
-	b=X3RI8wrNxWswON9nR2rqhIcpd1DtGjA4vovB2t7NjmB9ePtkX/MKhCTnq2ghBBf64pBa
-	 H3Bn1pCgiIK9KNRNlXmYrBxQkMPLRK0JXcky3XbP6MFXlIH3S53xpePTNpjFU27b1CGLV
-	 s+SdQOba/Ew+MlXan7Jg9LLSzScE5M6NzMeN5N+lW4MZDXvzEEyrgJj8cF4g62twCed9P
-	 mPY/92YrfGeIVhEzzG3SGhWiD4l0LiIJkajwIDQjUt0PDfaRmyb8R7E4Mj+fP+1QFnkUx
-	 WkGvW7hpcHQ5NUAnbROTppghvByG9KZhkTx9euuD4wPlZzw3qD7U0KTh6MnIbzFEVGg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=vNkA+9n9a8TbTHdBwKSSfsyNYeAknIo90DPGZmdIwcE=;
+	b=HPiVhKjGsENvE0R2BcMLTQ/UBY06s5/aYxZ0wL7dvLuL1Rb23YfAK2Lqh0AgPEa/V9+/
+	 1IA3lIcItJRcc4Q+4uZGeX6/YzhN+Zhtmms0WinAsHLGLzvRQ0E9IcYXOCt5ev8vJp+Dp
+	 NqfCAR3lAGjGgLJ4KE3dgjsiC1/hwnDx6RU4aHJaGcnClwsMd0kRkusa6b9BB3b40jVXo
+	 llsBtQQEkc4rKlkI7QiguGZS0SlptujpjWEjrP/rc1MYlwY4SmEGr7WDrb4LAxOD/V1aG
+	 8g/2vrFmTEolbkrCLCwwMnVUsaFfjAdsWnsYdPQ8dq4pQberjFOLsZKi3PQ7IfuiHbg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wNphWPz2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GitD5Yeu;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43B48606A32E
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 02:57:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43B48606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C416A606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 03:06:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C416A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wNphWPz2
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c14f3dab66so10772014e87.0
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 18:57:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796093828; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kSL0QmU3AFU9alXCaFB/9fhEZXCa3o7zmsif4ZH/7TlME1cUHbOPLRf0QwOtwRz3/h
-         RRkrNudisruo7PdWV6YjDfI5YWqsvwkczoFSnv1dzcoymvXnH+LwdxZgjZrGHQNCQCqr
-         rXsz9OUk8FSnIV4vo/6BZVnewhiBNSP74sFoE+vt/RDijMwcKKDTQvfp8RzSzLT/D3h/
-         VL6wSPwRUsI7+QT1cOyFkcJS6VRQ6Iq03nEIHj+AZtTD+4bo5X3whecD4pntcW5I30g5
-         rijGSc7GkXarP0tDFeVafM5ukiRPE7ztTlo9Gog98SeVmhPmwE+H1R5TKxgb7DV9UJs5
-         GNOQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=doR3v1aR8qdLcspSbr+mWAizDo7OWmoPaRZ+X7UkHLU=;
-        fh=8nfILB5aoYv4rH73dzUtPcm32vuayJQuUi6lDyINeE8=;
-        b=C3jd5SBOcXbwrqpoImPx/tCeqmsQ71mMgH8+Xg1JUQHuSkfNWdzERmNEPTmm9i+JhB
-         mHHBY/vYGyD5GU8bzeJFwFtoiRCegDAk94c1gZCDEKBrUlnXZozRCuCqNANikPQ+1Uwm
-         5yNNy3DU8TS8nDPbWeQtW7CVxhCF1zwmfN2sEiT1WzPryqLNKG7FbeJGW+MPedBsGSQs
-         fR0SkiVu+yIERSi9vZXytSyS5XAA/qGhon73zrxacuyQZYFlUP8TglQCpzxCNVc4+/o/
-         eEKdQv7HOgMSgNAo8J2rj1dSzxNsEUVnoYJ9J+bH3Ho/Q2KSXii23CKSjpJLGXn6EFqg
-         YnAA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GitD5Yeu
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso2069089a91.2
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 19:06:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796093828; x=1796698628; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=doR3v1aR8qdLcspSbr+mWAizDo7OWmoPaRZ+X7UkHLU=;
-        b=wNphWPz2XnUQqGH8jqSo/tXud0bU1sjTgemU9vylfL/TrD0dKxb9jxVT/aa/8h0M9c
-         zwjHykebNgHwotyFxM11HmnfddfzspQFtfAyM20URSrWl8ls7txYdlvvJdkomH7qPey9
-         6WBViEqi7dUOOVnH5J4YL7bJRr9+Ru0+DmFii1c1iw/+mwCZFwGDRFMLgbNIpEiqN8rM
-         QwCHZpNhA8KBbdBVex7upDXooqux04rbCY0K7WzZ4dty9lMeEAwgKA2ZRDj9aM882dBA
-         lEWr4om6Bo3jsc7nwFw6CkYeR701MVePrgnyx8ZDIO9J08D05G93AdObthxe5I2hMGp1
-         /7Bg==
+        d=gmail.com; s=20260707; t=1796094405; x=1796699205; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
+         :from:subject:message-id:date:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vNkA+9n9a8TbTHdBwKSSfsyNYeAknIo90DPGZmdIwcE=;
+        b=GitD5Yeu2hYAmY+mOOYq0z+RbOKylRMnV1wPLpoH0tXyb+oqGO5BX+S1trIW0eaREh
+         qGTMo6HikDIaFeMs8FIEGr8ssq4+W/kN8i9AIRq18EG/bOmFMVIg8mpRuwpSUUYXy1Ad
+         X5gpY+wUpVoB8RXixtyplZbZHVJTaajn0wMt0QrlWMD0DNdB33mDpXzF1OsT8Phord3P
+         PIPzsA/xcpIW3oxdGlPJeidk/c5IGCmargmPX+ANiTBELTZaujqOU2eDfPZJWDoAnNCF
+         NKAdbzxed8QQxAp7VlSfjF6b3ktvQh1/UGyiUQcAtR/SFtzrLQPWhI5wW3E1/SKw1Qgc
+         2qww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796093828; x=1796698628;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796094405; x=1796699205;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
+         :from:subject:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=doR3v1aR8qdLcspSbr+mWAizDo7OWmoPaRZ+X7UkHLU=;
-        b=kbP7YCtj3F3W1wpJS6qyNd4fDnMP4XapAQCCUQazVtSTxTAEUIb2e9TiY57i38pgXh
-         gXVPowSxwF0vNm86Gdr6nWSbr4iXGc3mLc7bAEmGjlBoJnu3wYTZWvLlURHxJRCuScPZ
-         gtk0HgvqyQLyDDVzVcw6/BC8/n4isqAzGGdOrmYTIX9tB0jmgkUH4yvo9mD95M8ZBQc1
-         t70Ed9c6ftTZnB5IswnmWHoQO66Wkn2ENHERFhwUbEi7qqIHIM/Zg0iVu1vRSmmLHTmz
-         ymRgXTZrm3hzF7Eghx4gQ5HuddTME6uhGGjJgIeJNR6vGb7wTxqH192KhHdux/Rbmz/N
-         LuJg==
-X-Forwarded-Encrypted: i=1; AL+hErGYqoEq6cHt6DwLNt7kGu5JQ+/tiNRXx2AXWy/ST6rtZZ49HSCHyiijs2xnWcZ9sdMFETA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8taI70PJ7fCi1KSfCX8igh91tb7TNGRzRkKPXs3wAUI3JGlLIN
-	wISwQgWd+a7Gn40zCKxioIyogMfVgulNBJUk8p1/+jOnIR91H+kJ5fLPXW++YjOFEnkaoVRIR23
-	98SIHBeb48x42dsx/zIE3XVI6eor6ofA=
-X-Gm-Gg: AZFdTZc5SuoDpo4VqxLF77oVkwE4RGig6Fs5D3u1mgg+tx8wEH6O8PuASzsQvABhbHY
-	MGHRfc7uOfU3zY/etH6ol6N61XSaQAYG576bhhmFaIxsKzRQ2Rymbjo6em+bVVpRMcEjM+j8Zjz
-	97Ww5cjw8AcpxfPYsVL5fosdd+KEFetlBPIMYGA0A3OVSrV1agWSitmUA7UA873At8atGeq/AtI
-	yQ7+Z4rA0NbRFC8WYdLqm5V+LdSTENYXRQjFEMfhlyU9UAl9EV7faWJU6iVrh8fKYiRygA2J0c5
-	VNipseRVYrlEksajEmwLtiCE093cptv6KCWrBEK7yK5wVa67SSKHdP6Z1v9XJbYLxWHcuX1Vk/T
-	7SuaS8aFCx0sOOKer9qX8e67J6z+GiZOFNubmMSf0dS2wiKZf/X9NI7QrJselhZmA8HmndX2eG+
-	X1/72OE3GDL7jR96oRrlDSVKrlrOcArsvt8rhw2T9myY8yqt9ffe0=
-X-Received: by 2002:a05:6512:158b:b0:5c1:5b12:1f87 with SMTP id
- 2adb3069b0e04-5c1bc8f4c81mr9211473e87.26.1796093828181; Mon, 30 Nov 2026
- 18:57:08 -0800 (PST)
+        bh=vNkA+9n9a8TbTHdBwKSSfsyNYeAknIo90DPGZmdIwcE=;
+        b=tDFEmeccI04bKq0avjpUjfChX92tZI1LI3n3Dzgkmv43hpwqLoQk8Gz9TahP9DkamJ
+         SFYGTMC4p183B6Oj1lBfe5zI3B6SB4NXAOVYbDQqRVamW6JHUr9b/9QA6K6ekFticLRY
+         I3al2BPF2a+zgGarU9s6KyT529j5ox1zdy6CFX2c+jc+EaY4h8pHltW/M0MEbfKrk3mW
+         B/tAonBVJYVIWhGKVCBfcdbBYilM2eBYwtTZHRod+Kz9kogmrIF/XX1oJ79zAFr0mifP
+         GsplLelOVvP0u4OALcNZMEKkemprA0k49/LCos84DjEwCpuzLaE+0fVrikps7xGSc+oQ
+         9SIg==
+X-Forwarded-Encrypted: i=1; AL+hErHteZb3A8Cl6v/zvngOHxtQ5y2WdZzJFsQLJ3J959wLYuIxJcK7K1mcntT61RhgoF/LJcc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+pXML+e0li8IBre/q4JZqWj9BKrCYXHWQVKe8BhAUR34oJe32A
+	+Ug+rYWTiAwmLB/ZHYGeaZkmNLq8fVRoiwODtIvqlIwhcTaqp0vXYoBC
+X-Gm-Gg: AZFdTZd2WOcybDJal11eqvOU3s4V80+RmJkS9fzEm55zhEtRuQQJOrKxEt9j4kKsM3f
+	9nWkcrXBqRpIopJlFzKbzQ3K84O9IxLTcjeKAOa8G511CQfCY4Hz3qXbeV7R+gHdg/hz61i5CUA
+	OVjyayF2fC+8Lsm1/DtxvYRsjBzMRzAYYoh36Iai579n8JmyqZgwgAAuFqmspjzjHZ9btnYER7H
+	75ipdty1InbbvMdDJFfca44TZi92oUitDrp3HyivcdtfICadQp9rOSIRRlibW5fZNdwQholh5hI
+	wgia73VdwErL/fJAsB0xfJHwnTdIgRNNanwltIbLRuoSOpz17+F6K7RZUOuWgvUVdBZDJSnj3sB
+	Y8zcqxlkPMR5F0yL3k9Ejn9kYeOkcBcAbLQHCpLIivFD63QWLUsLEilEIFzg8sdQL/ur6mcDyfW
+	T59mDdXZIwPGzLUsoRa8y3cfkKLO4aMU84utCOx/h02vePQwIstTNCOtJWD6OIADwZwHYvNmDf/
+	AoYB8LYVTIWUomwG1jLrfwMnF+a6BIdfur1p3Kxs29RDj5fHszyIhGNooNOvtnfctVToYRSjtib
+	1zi08ImBsojhCDcyAy47t5JXbReO09OGN/ZPoVZv/0mg5kZ34+L+EBChESl2Km8VAwChMxQWwXu
+	xtH57mMt+3+3UnZSL0RrvYQusEvPJQjPXFsvQrThA5dez+Hq0snq8EAE=
+X-Received: by 2002:a17:90a:e7d0:b0:3b0:aaa3:ce8c with SMTP id 98e67ed59e1d1-3b41c8debe8mr34326863a91.14.1796094404888;
+        Mon, 30 Nov 2026 19:06:44 -0800 (PST)
+Received: from localhost ([153.61.198.246])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d97356sm57000078a91.13.2026.11.30.19.06.44
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 19:06:44 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 03:06:43 +0000
+Message-Id: <DN92BUAQMX7H.3NKLFY0FRORT7@gmail.com>
+Subject: Re: [PATCH bpf-next v2 00/13] bpf: Embed local storage values in
+ the storage object
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Mykyta Yatsenko" <mykyta.yatsenko5@gmail.com>, <bpf@vger.kernel.org>,
+ <andrii@kernel.org>, <daniel@iogearbox.net>, <kernel-team@meta.com>,
+ <eddyz87@gmail.com>
+Cc: "Mykyta Yatsenko" <yatsenko@meta.com>, <edumazet@kernel.org>,
+ <ncardwell@google.com>, <kuniyu@google.com>, <martin.lau@linux.dev>,
+ <netdev@vger.kernel.org>
+In-Reply-To: <1f34507a-bca5-4c7a-83ad-19b9dd5b03ce@gmail.com>
+References: <20261123-sls_f1-v2-0-76474de9b052@meta.com> <DN84Y298SZZL.3GHOLS9WYETHQ@gmail.com> <DN8A36W906WG.1BTUYRC2FIIR@gmail.com> <1f34507a-bca5-4c7a-83ad-19b9dd5b03ce@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,41 +104,98 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129111056.11124-1-kerneljasonxing@gmail.com>
- <20261129111056.11124-3-kerneljasonxing@gmail.com> <87tskyyu3b.fsf@all.your.base.are.belong.to.us>
-In-Reply-To: <87tskyyu3b.fsf@all.your.base.are.belong.to.us>
-From: Jason Xing <kerneljasonxing@gmail.com>
-Date: Tue, 1 Dec 2026 10:56:30 +0800
-X-Gm-Features: Aa3M54rDOen2bcR2ZqCHNOyOjXX7ps1WGDsKWIreZ51ziqr3q_Ugd1UFcUJ130w
-Message-ID: <CAL+tcoDPcWeawPzgRpKepGLa5d8-CXtPRkKED4-yUXTzHKtvkw@mail.gmail.com>
-Subject: Re: [PATCH net v3 2/2] xsk: fill in header offsets for TX checksum offload
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: willemb@google.com, magnus.karlsson@intel.com, 
-	maciej.fijalkowski@intel.com, sdf@fomichev.me, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	netdev@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 3:53=E2=80=AFAM Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.=
-org> wrote:
-...
-> > +     skb->protocol =3D eth->h_proto;
-> > +     skb_set_network_header(skb, nhoff);
-> > +     skb_set_transport_header(skb, skb_checksum_start_offset(skb));
->
-> I think you can drop skb_set_transport_header(). The core does it in
-> validate_xmit_skb().
+On Mon, Nov 30, 2026 at 04:33 PM Mykyta Yatsenko <mykyta.yatsenko5@gmail.com> wrote:
+> On my setup prefetch works faster as well. The only case where my series
+> worked better was when value is absent, prefetch does not optimise that.
+> Either way, I'm happy to move forward with the prefetch approach.
 
-Actually, no. validate_xmit_skb() calls
-netif_skb_features()->ice_features_check()->skb_network_header_len()
-(which uses transport_header to compute) first, then
-skb_set_transport_header(). So if we remove this one, ICE driver will
-run into trouble.
+Interesting.
+I explored couple ideas and the following looks the best to me...
 
-While trying to fix this bug, I found the contract between the core
-stack and drivers is a bit hard to read. There are so many cases to
-consider carefully before getting my hands on it.
+Lets fill the slot at link time and refill it at unlink time.
+Then a NULL slot means no value, and the lookup stops at the first load.
+More than 16 maps share slots. These still walk the list.
+Delete and map_free() do one walk under the lock instead.
 
-Thanks,
-Jason
+Could you pls try it on top of the prefetch and send both if it helps?
+
+It goes on bpf-next b7a509bd4470, with or without the prefetch diff.
+I haven't built this one yet.
+
+diff --git a/include/linux/bpf_local_storage.h b/include/linux/bpf_local_storage.h
+index 6c643ac..4eaa76f 100644
+--- a/include/linux/bpf_local_storage.h
++++ b/include/linux/bpf_local_storage.h
+@@ -85,7 +85,8 @@ struct bpf_local_storage_elem {
+ 						 */
+ 	};
+ 	atomic_t state;
+-	/* 4 bytes hole */
++	u16 cache_idx;		/* Copy of smap->cache_idx. smap can be NULL */
++	/* 2 bytes hole */
+ 	/* The data is stored in another cacheline to minimize
+ 	 * the number of cachelines access during a cache hit.
+ 	 */
+@@ -164,10 +165,13 @@ bpf_local_storage_lookup(struct bpf_local_storage *local_storage,
+ 	/* Fast path (cache hit) */
+ 	sdata = rcu_dereference_check(local_storage->cache[smap->cache_idx],
+ 				      bpf_rcu_lock_held());
+-	if (sdata && rcu_access_pointer(sdata->smap) == smap)
++	/* The slot is NULL only if no selem on the list has this cache_idx */
++	if (!sdata)
++		return NULL;
++	if (rcu_access_pointer(sdata->smap) == smap)
+ 		return sdata;
+ 
+-	/* Slow path (cache miss) */
++	/* Slow path (another map has the slot) */
+ 	hlist_for_each_entry_rcu(selem, &local_storage->list, snode,
+ 				  rcu_read_lock_trace_held())
+ 		if (rcu_access_pointer(SDATA(selem)->smap) == smap)
+diff --git a/kernel/bpf/bpf_local_storage.c b/kernel/bpf/bpf_local_storage.c
+index b12fcec..6cff8ff 100644
+--- a/kernel/bpf/bpf_local_storage.c
++++ b/kernel/bpf/bpf_local_storage.c
+@@ -172,6 +172,20 @@ static void bpf_selem_free_list(struct hlist_head *list, bool reuse_now)
+ 		bpf_selem_free(selem, reuse_now);
+ }
+ 
++/* Another sdata for the cache[] slot of @selem. local_storage->lock is held. */
++static struct bpf_local_storage_data *
++selem_cache_sibling(struct bpf_local_storage *local_storage,
++		    struct bpf_local_storage_elem *selem)
++{
++	struct bpf_local_storage_elem *pos;
++
++	hlist_for_each_entry(pos, &local_storage->list, snode)
++		if (pos != selem && pos->cache_idx == selem->cache_idx)
++			return SDATA(pos);
++
++	return NULL;
++}
++
+ static void bpf_selem_unlink_storage_nolock_misc(struct bpf_local_storage_elem *selem,
+ 						 struct bpf_local_storage_map *smap,
+ 						 struct bpf_local_storage *local_storage,
+@@ -182,7 +196,8 @@ static void bpf_selem_unlink_storage_nolock_misc(struct bpf_local_storage_elem *
+ 
+ 	if (rcu_access_pointer(local_storage->cache[smap->cache_idx]) ==
+ 	    SDATA(selem))
+-		RCU_INIT_POINTER(local_storage->cache[smap->cache_idx], NULL);
++		rcu_assign_pointer(local_storage->cache[smap->cache_idx],
++				   selem_cache_sibling(local_storage, selem));
+ 
+ 	if (pin_owner && !refcount_inc_not_zero(&local_storage->owner_refcnt))
+ 		return;
+@@ -236,8 +251,10 @@ void bpf_selem_link_storage_nolock(struct bpf_local_storage *local_storage,
+ 	smap = rcu_dereference_check(SDATA(selem)->smap, bpf_rcu_lock_held());
+ 	local_storage->mem_charge += smap->elem_size;
+ 
++	selem->cache_idx = smap->cache_idx;
+ 	RCU_INIT_POINTER(selem->local_storage, local_storage);
+ 	hlist_add_head_rcu(&selem->snode, &local_storage->list);
++	rcu_assign_pointer(local_storage->cache[smap->cache_idx], SDATA(selem));
+ }
+ 
+ /* Must be called with the owning local_storage->lock held. */
