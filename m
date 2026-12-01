@@ -1,65 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.125
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796112597;
-	b=VrSL+nqZb3CdcX5Ti1YsA9N6+u3cUQC4Urvxjl//OYRS3z5YnJ843lb/tGAU5OyTalpA
-	 BC7EAqiZsFClV3pFZjIFCxIROU8lsk8r1UQNHiYRen5ez6GYwDyzB4lEM3g29/GHaq+18
-	 s3Q1/y62RaqH5mjgdQKKiIehRbMFt/L+NWCTcFV4aBhp/CW1ntkt/qk4i04t7kqVRgVCw
-	 JDoi0yiD2JP5dDirVzX1oPWj0+NNBHRwiA7v/vCneTmEArdVKga3n7I0idZnD2fFgcTRW
-	 EwEZRuODGyssk7X4RSDMKHLcp8bIxPnu7/ouszMm+nf/bhBFGzpk61M6c0CI2stWlYw==
+	t=1796112645;
+	b=tGkPBf6hCm0CnZw3F64aKueINrU5QlIulkoGH3rBh1R2oZZbXwvPIgpmVIWn1YldgDAg
+	 7WcG9kRnXvpVsKBOuHolaA2o5x/G/RnoWTdDptGWKi8RrXTy/VBwQfkLGkQvzDURw2VRM
+	 xDRyhvGLIjfF8LPk2aSM155NTG9Ue4tSinkHAgTw6MTMYcu8OOFs/cJF7Vb0F7rVMgDHI
+	 Slpdfld/Ig8YsQEYsvfgjbDGFMvnCqNDDZ20iZlbnBS3fL0SpR2Bxm1D3JQ99/tH7Jk0a
+	 mJLMW8XIMsVU/S5WB5lKzvXmMBbGTl8iMk1Kx6M4W+urwljxYSi3+NCQCiI7TJ9p11Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112597;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ikdeaaeQRTeKFqLHFUXgCpT78dT2PeUGjeeJLjsHyRo=;
-	b=nBtLvKEo97Vswf5C/KJaw6oDv7hHy7Blu2Ndc0R5U1jrCfU/HlhxKKuWqgkuk3fwIQ5C
-	 8BHSLjziBdEZfGB/kyESXKPaJHv94Lzg4zAK9ivBqkVdGKJ+I1PI97fNpyi6f29FhcTq8
-	 7VeU7k/PskWUC7XJacz44YVS1wIaULcxngVACupJI081LL44YpU31AuiB6vxWEdfr18Mo
-	 Bv/Hf7p+YlyBjl3XEkkw3GCm137epnwLIafUXB98RJE9OoWH4pDDFKpcY4RMbKOGJ6crk
-	 UAb14kZThX9rnGjW2SIZFKQPVPpBuv7NPK42PCnEkZ5RBEKBDzw0mQiKRqdmozpGlsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112645;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=NHaoGVi5CA55rZV9uORMtiZrY3jLShHB8Aqr9a+a12w=;
+	b=nk+8qeSsNiYyHJF1Sh0Ng/ntnzqb3XQTNJsa6XCMf46JYoskbvTxh+OkXExU7USVd7nE
+	 Y4/uFK2Njft+EZKyhrmVrwuJOcSj+Qsh72g5PG0DUt/GnBY6T7STVOBNvk3JUeKBetibh
+	 dhLfO4kzedJu21AipP+65Es27VZujxY7ASjHKLP/O83Rv64cE8SUvnHqyotugEEeU+zc1
+	 eo8gsWv+wt0wmd9zxp3z0ZQ5stdAiT99y7QW9Y1TcNeEos6yQQsCIvmO34CtELKSREV0K
+	 LQOu8d3h52zJzg0xITHU/1QBiyvMPcQfqvnNIUgWjvbI4Rokt4KgA7w5ii0HZVaP2/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FirSiI7v;
-	arc=none smtp.remote-ip=95.215.58.125
-Received: from mta1.migadu.com (out-125.mta1.migadu.com [95.215.58.125])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=TKk4Itaf;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D335A606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 08:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D335A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2A45606A31A;
+	Tue,  1 Dec 2026 08:10:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2A45606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FirSiI7v
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ikdeaaeQRTeKFqLHFUXgCpT78dT2PeUGjeeJLjsHyRo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796112594; v=1; x=1796717394;
- b=FirSiI7vK35gS2R4Qmxptr5DPfBVkEPc79LQWQbVB64ddBiLRmxbczLAADABzH7rwAF12974
- KRIeAUGwfY5AmgvSOSbUhbALkE45T2csSdWryeKcYQlNg0v9lo/oCnT6XGk1Q9enrcQ7065HdsZ
- +bCZNURVga4ytAu70UqiVf9Y=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ab3cc96539fa735e;
-	Tue, 01 Dec 2026 08:09:54 +0000
-X-Mizu-Trace-ID: ab3cc96539fa735e
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: yangtiezhu@loongson.cn
-Cc: chenhuacai@kernel.org,
-	hengqi.chen@gmail.com,
-	loongarch@lists.linux.dev,
-	bpf@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=TKk4Itaf
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=NHaoGVi5CA55rZV9uORMtiZrY3jLShHB8Aqr9a+a12w=; b=TKk4Itafl4V8KXWiboe5YzUvau
+	riNtZr6n95Fkv0em9BvR4HsJ25q6RP+r/MFE/j5ymJSH6xvszCAR+k8F42KQLIumMsCLiAlzTQbZp
+	nm39lr4IR32twRSa+Vc7lJdFgzGEa3oyahB1ZGzen/meqw4tAa6j4HcbEenWTIxWon1DwWEgL5eFD
+	1vPwyHemSI00GcjvTqFDqh4wV3Wm91L10D25SBP8FMGMis31mvsgYVY8TFlvxNJjLrhlmkTsEZpMd
+	y6vAHWDWeiUEuK3ZvqSmJX8U96/8TQgC1bRY8JbIDCcwBTLDMm64+3wfbUSSgS1U4DrOP/cOg7eU7
+	UQ6z02Jg==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYIwT-0000000Am6x-0Yhu;
+	Tue, 01 Dec 2026 08:10:26 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 8395E300359; Tue, 01 Dec 2026 09:10:23 +0100 (CET)
+Date: Tue, 1 Dec 2026 09:10:23 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Ian Rogers <irogers@google.com>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Athira Rajeev <atrajeev@linux.ibm.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Leo Yan <leo.yan@linux.dev>, Dmitry Vyukov <dvyukov@google.com>,
+	"Steinar H . Gunderson" <sesse@google.com>,
+	Stephen Brennan <stephen.s.brennan@oracle.com>,
+	Thomas Falcon <thomas.falcon@intel.com>,
+	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 3/5] LoongArch: BPF: Allow programs 2 KiB of stack
-Date: Tue,  1 Dec 2026 00:09:39 -0800
-Message-ID: <20261201080939.286311-1-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <a4e07c34-3cb7-caf0-002b-63386b80f726@loongson.cn>
-References: <a4e07c34-3cb7-caf0-002b-63386b80f726@loongson.cn>
+Subject: Re: [PATCH v4 03/19] perf/uapi: Add BUILD_ID_OFFSET sample types to
+ UAPI
+Message-ID: <20261201081023.GC2883950@noisy.programming.kicks-ass.net>
+References: <20261125005108.1020003-1-irogers@google.com>
+ <20261125005108.1020003-4-irogers@google.com>
+ <20261125132512.GB2668804@noisy.programming.kicks-ass.net>
+ <awdW_Al_OhIVCimV@google.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -69,22 +89,37 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awdW_Al_OhIVCimV@google.com>
 
-Hi Tiezhu,
+On Wed, Nov 25, 2026 at 01:45:32PM -0800, Namhyung Kim wrote:
+> Hi Peter,
+> 
+> On Wed, Nov 25, 2026 at 02:25:12PM +0100, Peter Zijlstra wrote:
+> > On Tue, Nov 24, 2026 at 04:50:52PM -0800, Ian Rogers wrote:
+> > > Introduce PERF_SAMPLE_BUILD_ID_OFFSET and
+> > > PERF_SAMPLE_CALLCHAIN_BUILD_ID_OFFSET in enum perf_event_sample_format.
+> > > 
+> > > For PERF_SAMPLE_CALLCHAIN_BUILD_ID_OFFSET (and
+> > > PERF_RECORD_CALLCHAIN_DEFERRED when PERF_RECORD_MISC_MMAP_BUILD_ID is
+> > > set), encode a deduplicated table of variable-length build IDs
+> > > (u32 nr_build_ids, u32 nr_offsets, followed by packed { u8 size;
+> > > u8 data[size]; } entries padded to 8-byte alignment) and an array of
+> > > 64-bit offsets whose top 8 bits encode the 1-based build ID index (or
+> > > 0x00 for unresolved user addresses and 0xff for kernel/context entries).
+> > > In common cases where multiple callchain frames belong to the same
+> > > binary, each unique build ID is encoded only once.
+> > 
+> > Why ?!? This is insane
+> 
+> This is basically to save space for callchains.  When multiple entries
+> fall into the same binary, it can have a table of binaries/build-ids
+> and use indices instead of repeating full build-id for each entry.
+> 
+> It'd be great if it could have a global (or per-session) table.  This is
+> a per-sample table.  Please let us know if you have a better idea.
 
-On 2026/11/30 19:36, Tiezhu Yang wrote:
-> Patch 2 modifies the frame size calculation and this patch
-> immediately refactors it into jit_save_area_size(). Please
-> order the 2 KiB stack patch before the exceptions patch.
->
-> That way, the exception frame changes (s6-s8) only need to
-> be added once in jit_save_area_size(), IMO.
-
-Thanks, that makes sense. Will do in v4: "Allow programs 2 KiB of stack"
-moves before "Add support for exceptions", so jit_save_area_size() comes
-first and the exceptions patch only adds the $s6, $s7 and $s8 slots to
-it.
-
-Thanks,
-George
+I'm most confused; not having build id crap at all saves even more
+space. Why do you need it in callchains? We already have it in the mmap
+data.
