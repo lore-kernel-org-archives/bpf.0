@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102775;
-	b=RnlZhQASN3gZq/vNQnBM04R9ZrBJAvzeVl5TuS/9e4AJL/dGBDw3FlmTr9VGsXeFb8kb
-	 Eio1OOmfTgpboiqpQiza5AvU4JhK8pTCGSk+y/BBsJgQCLZxwjYVs+1hCUJv547f/jpZk
-	 1IDLXPsxwb0QQAhXCb7zFnw9hmNI+NAHOccw71DfJbD934X487QFuos09aFA9NPMJIk7v
-	 +2fGeb0/k9pKYSNun/qz210rbAGR2V8epWJixPc9vZiM5wc+RyEeFwbRulxxrzBR5Flak
-	 bQXGi7EnD6or+pas+igPp7cgOc9Ksz9BY0UyrDIEkIv/s5r4g1b0i8repIgFMt2uNUQ==
+	t=1796102779;
+	b=u2bsTb/sVPAYvvT7EiDHO9C4fgS0y0PgiWxljiIY57czO337sqeQbWkBt9xUtHEZtldX
+	 HSdflnlLBMvtUWCdPP0cMy0Q8PxUXi/yS5TF6B2q+WzyMinAFjPQ4ywARFJ1xUbaZEkyq
+	 KyKmfPKe1u6KVU4XPrAO+RgEvfT7vRqjHLiGKaldYf01tSgn+7j6YCq/NdTgDhMClrNkv
+	 73aMg0FdUBuoPClbSxXCS5yLE9Fzri7gYzDZ08bkp++pSJqU5169UTWHE8ZfeUqoUgqT9
+	 DCI6rQS/TzYo96FKa2NEz+9uDzWTwc49r99KEhb7GqJUoig+AG7san02CuPcv3Wh74g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102779;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=rWWA/K88Cmj7oIvuYSGT7BZ0pekzrDcaxtm+ZXkB9BM=;
-	b=btqc/yEszTJf6fZKCkahsNdHXJnyuFJmymQT3WIBfFLiwhvqltZVF9Esb7JUp6Fhzy8j
-	 2to4PRDE1/dGAXvRiZ3D7BTvT0Z1mcQt4RRJESgMEtNx6dzfr8fHDhS4pDD4XvgT7ljqD
-	 hCXw397usBVe8ghkXLKtDxrUcy7Tac5sacbVnaqbcPxeMZmDcCnEt8TTQE5rLXGkbNWfx
-	 xIzuYg7Gcktmss/aSWhf7lXt9bQ0UUM1MvDvMCxG6C4Sv7sxTnOElHv7iDxE6fl6UTpW7
-	 PAD88nJ+O0HHvSwhL+IxjkANCAqBbjd0jJPEj3oK8/P4LNa3cbR25x+VkRO7VxaV+uQ==
+	bh=TyUYvMjtDyjCGGaG8EJo8nLSLOXtNLBmAt+Eg3LqjGU=;
+	b=g39212teuDT8n32VHjpriB+qmi2asDL7AbgKF3RKt2twfw2/v9PgClpJoQ+KoAxuY9NK
+	 kkio6RbEd0g+5uKmbS1z4CawImPgMBpWQKhIKCy0qUhLW1Ej/fSCAuCSSch8eWwiwVJn3
+	 Brtwc/l13rERgng6HTgI5CySs3/wOkxGFhCz3wDNrBlbMb3Y4zMOIeRPVgf7jDYNcD0Xp
+	 CbJjiSVW5BnJcwxRV4BT/d7IgIUMtZN/v0FHkvBRbe+bVpzr3CDIiZ0EJdgYdgBZ7sDoo
+	 DRP+ssIe5JDM29dqdFmN6ljX4w/1yTTgTIeptYqvO72XX8WNce+5GKeCP/DUvqqcZGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgoPCY5W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYbGGAVq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DDF606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:26:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E59606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:26:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgoPCY5W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 458551F00893;
-	Tue,  1 Dec 2026 05:26:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYbGGAVq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AC4E1F00893;
+	Tue,  1 Dec 2026 05:26:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796102775;
-	bh=rWWA/K88Cmj7oIvuYSGT7BZ0pekzrDcaxtm+ZXkB9BM=;
+	s=k20260515; t=1796102778;
+	bh=TyUYvMjtDyjCGGaG8EJo8nLSLOXtNLBmAt+Eg3LqjGU=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=SgoPCY5WvC4ZdfIl7/2+aze/9Fl+sMJE1HNCuCniAFzbLgz3UPLAG6HtzSIFmlymy
-	 0v62PdwUziMZ4ST8uKOZZfg5irreL5woUDhWhobmwlP1uQTNtTKzbH0jf1sDSEsh8k
-	 ztWQdR4dYlWNBv8kpga3wSRel6lDsHfCZH5ygR/9qMvnKhggCZtLokByv2Ci3dIjT+
-	 QcYCY9wZ82eeLKEWYPpUvYypg3vx56sElgLeH2hH6iCOtIx5th2wzP4qYuC4wo2cHN
-	 /YI4zUvA5ptxZKm/VtHYLMfK2It3fOLsgPi5s/fkUr3UaMnVN/8TjSTSOOzFOmSO1B
-	 g3urVo4JYCALQ==
-Content-Type: multipart/mixed; boundary="===============3140579947564610449=="
+	b=GYbGGAVq0IeJxnkMlvQsh1n3qShFLL+EN/Aa0o8KRXgI+HxdSv/siznTM6rbKfhj7
+	 XjRBDH/lfsKmGUXRReEhzrdf93Crp22nkDmXp849rcmNNMpiXMAYnYszSfmz/NGpM5
+	 tlzVWjWl6jawl+2iFqTK2h3RMMhtXcdJTSMQYE23nQHgX31sZBefbPQEyezW2R2YtP
+	 FkgwALutIV73fgf3am6iuOpXfjebzLDeeeJ1iO5Egx3oquNgzCqCVwBxahFU7dQgRT
+	 kvuUGEld/ssd742PwoGzIk68djy5nJ2eYobB+3rp4O3lfLJgfGgRY3+vYIcrCCMKta
+	 6aJQM3baD/d2A==
+Content-Type: multipart/mixed; boundary="===============8654426544982610197=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,127 +49,79 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <7495f51413841c11cb74f41621b87a4894e34afdbe520f34f3189ac8bab85b10@mail.kernel.org>
-In-Reply-To: <1c939772ffa4ca6566a0ae0956b0750751b436e8.1796099738.git.memxor@gmail.com>
-References: <1c939772ffa4ca6566a0ae0956b0750751b436e8.1796099738.git.memxor@gmail.com>
-Subject: Re: [PATCH bpf-next v1 50/73] bpf: Reject a program that has no landing pad for a fault in arena
+Message-Id: <c08bf22e45e79b1d7aa9dff6d13003a499b0b30843289aff16bbe30c98bbfcfb@mail.kernel.org>
+In-Reply-To: <8880338a36e9af1e3ce6bd5b94ae675f70c62bdf.1796099738.git.memxor@gmail.com>
+References: <8880338a36e9af1e3ce6bd5b94ae675f70c62bdf.1796099738.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v1 53/73] bpf: Give the unwind label of a helper a second way in
 From: bot+bpf-ci@kernel.org
 To: memxor@gmail.com,bpf@vger.kernel.org
 Cc: ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  1 Dec 2026 05:26:14 +0000 (UTC)
+Date: Tue,  1 Dec 2026 05:26:17 +0000 (UTC)
 
---===============3140579947564610449==
+--===============8654426544982610197==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> bpf: Reject a program that has no landing pad for a fault in arena
+> bpf: Give the unwind label of a helper a second way in
 
-TL;DR: Nits only: three code comments in the arena landing-pad patch look
-inaccurate or incomplete (the "faulted access not verified" claim, a dropped
-kfunc case, the bail_unwinds restart description). No functional bug is
-reported.
+TL;DR: On x86, the new unwind stub's nop may let an optimized kprobe on the
+preceding function's tail corrupt the return target, executing garbage. Fixed
+later in the series; please fold the fix in for bisectability.
 
-> diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
-
-[ ... ]
-
-> /*
-> + * Is the conflict of @plan an error? It is one at every site: a prog that goes on from a loop that
-> + * was out of time, or from an access that faulted, was not verified. But not where the frame cannot
-> + * unwind and the site has another way out, see bpf_pad_must_unwind(): what comes back to a call
-> + * there is stuck, see bpf_pad_skip_faults().
->   */
->  static bool plan_rejects(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan)
->  {
-> +	return plan->conflict && (bpf_pad_must_unwind(env, plan) || !plan_is_stuck(plan));
->  }
-
-This isn't a bug, but is the claim that a prog that goes on "from an access
-that faulted, was not verified" accurate?
-
-In a function that can be cancelled, check_arena_site() pushes the cancelled
-copy of the state with push_unwind_edge() and the normal path goes on
-through the access:
-
-    frame->fault_edge = true;
-    return push_unwind_edge(env, BPF_SITE_FAULT);
-
-On that normal path check_mem_access() leaves the destination of an arena
-load unknown:
-
-    } else if (reg->type == PTR_TO_ARENA) {
-        if (t == BPF_READ && value_regno >= 0)
-            mark_reg_unknown(env, regs, value_regno);
-
-So a skipped fault (load reads 0, store not done) is an execution that the
-main pass already verified.  bpf_pad_must_unwind() itself says the access
-can be skipped when it faults, and check_arena_site() keeps the skip as the
-fallback for stuck functions and JITs without unwind_exit.
-
-The statement holds for may_goto of the program, where check_may_goto_site()
-returns 1 and no state takes the jump.  For faults the reason given in the
-commit message is that "a program that loads does not tell which of its
-faults end it".  Could the comment say that instead?
-
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+> diff --git a/include/linux/bpf_unwind.h b/include/linux/bpf_unwind.h
+> --- a/include/linux/bpf_unwind.h
+> +++ b/include/linux/bpf_unwind.h
 
 [ ... ]
 
->  /*
-> + * The current frame calls @subprog, with a call, callx or a helper that has an unwind label. If the
-> + * frame cannot be cancelled, or its function is 'stuck' and has a caller in the program, a
-> + * cancellation of @subprog would have nowhere to go. So mark @subprog 'stuck' too, see
-> + * check_may_goto_site(). If a state has left @subprog before, or a frame of @subprog has made a
-> + * call before, the pass is repeated with the mark set from its start.
->   */
->  static void stuck_frame_calls(struct bpf_verifier_env *env, int subprog)
+> @@ -99,13 +117,21 @@ do {
+>  	asm_goto_output(BPF_KCFI_CHECK(type)					\
+>  		 "	" CALL_NOSPEC "\n"					\
+>  		 "1:\n"								\
+> -		 _ASM_EXTABLE_TYPE(1b, %l[unwound], EX_TYPE_BPF)		\
+> +		 "	.subsection 1\n"					\
+> +		 "4:	nop\n"							\
+> +		 "	clc\n"							\
+> +		 "	.byte 0x73, 0x01\n"	/* jnc 6f */			\
+> +		 "5:	stc\n"							\
+> +		 "6:	sbb %%ecx, %%ecx\n"					\
+> +		 "	jmp %l[" __stringify(unwound) "]\n"			\
+> +		 "	.previous\n"						\
+> +		 _ASM_EXTABLE_TYPE(1b, 4b, EX_TYPE_BPF)				\
 
-This isn't a bug, but the old comment listed "a call, callx, a helper or a
-kfunc that has a landing pad for its callback", and the new one drops the
-kfunc.
+In this commit the x86 bpf_unwind_target() is unchanged and still returns
+'(unsigned long)&e->fixup + e->fixup', which is now stub+0, the nop.  The
+commit message says so: "the lookup of both JITs still returns the start of
+the stub, which runs into the first entry point."
 
-push_callback_call() is reached from check_kfunc_call() as well as
-check_helper_call(), and it calls stuck_frame_calls(env, subprog)
-unconditionally, before the insn_has_cb_pad() test:
+Since x86 does not select LD_DEAD_CODE_DATA_ELIMINATION, the subsection 1
+stubs of a translation unit land after the last function in that unit's
+.text, with no symbol covering them.  kallsyms then counts the stubs as
+part of that last function, which need not be on the kprobe blacklist.
 
-    stuck_frame_calls(env, subprog);
-    ...
-    if (!insn_has_cb_pad(insn)) {
-        err = subprog_cannot_unwind(env, subprog);
+Can an optimized kprobe on the tail of that function cover the stub's nop?
+can_optimize() looks only for extable keys and jumps into the range, so it
+cannot see a ret target such as the stub entry, and nop and ret are both
+boostable in can_boost().
 
-That covers the bpf_rbtree_add kfunc, which has an unwind label through
-kfunc_has_cb_pad().  Could the comment say "a helper or a kfunc" again, and
-mention that the call is made whether or not the helper has an unwind label?
+For example, if the tail is 'pop %rbx; pop %r12; ret' (4 bytes), a probe at
+'pop %rbx' copies those 4 bytes plus the stub's nop.  The 5-byte jmp then
+covers stub+0.  A callback that leaves bpf_loop() or
+bpf_for_each_map_elem() through unwind_exit would return into the last byte
+of the jmp's rel32 and execute garbage.  Before this commit the target was
+a label inside the helper, which is notrace/NOKPROBE.
 
-[ ... ]
+The same intermediate state also contradicts the rule documented at
+BPF_CB_PAD_OFF, "A stack walk looks up the insn before a return address ...
+that has to be an insn of the stub", because stub+0-1 is outside the stub.
 
->  		/*
-> +		 * A repeated run starts with bail_unwinds as subprog_cannot_unwind() left it. Any
-> +		 * other run starts from the first value: it may not get to the call that clears it.
->  		 */
->  		if (!env->pass_again)
->  			initial->subprogs[i].bail_unwinds =
->  				initial->subprogs[i].bail_unwinds_at_first;
->  		else if (env->faults_late)
->  			initial->subprogs[i].bail_unwinds &= env->subprog_info[i].bail_unwinds;
-
-This isn't a bug, but the comment says a repeated run starts with
-bail_unwinds as subprog_cannot_unwind() left it, while the code carries the
-value over only when env->faults_late is set.
-
-do_check_all() also repeats a pass through pass_needs_restart() for
-env->restart with bpf_flow_loops_lost_bound(), env->guards_late and
-env->pads_late.  In that case pass_again is true, faults_late is false, and
-the snapshot keeps its old value.  For example push_callback_call() ->
-subprog_cannot_unwind() sets sub->bail_unwinds = false for a callback
-without a callback pad without setting faults_late, and a pass repeated for
-a loop or guard reason then starts with bail_unwinds == true again.
-
-The value is cleared again at the call, so nothing breaks, but could the
-comment say that the value is carried only when the pass is repeated
-because of faults_late, and why other repeats may start from the snapshot
-value?
+This is fixed later in the series by 6d04b6a4d90c ("bpf, x86: Return to
+cancel_goto at cancel_exit"), which changes the nop to int3 and makes the
+lookup add BPF_CB_PAD_OFF/BPF_CB_CANCEL_OFF.  Could those two changes be
+folded into this commit so it is safe to bisect on x86?  Otherwise, could
+the old in-function target be kept until the JIT lookup honours
+BPF_CB_PAD_OFF?
 
 
 ---
@@ -177,4 +129,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46579809730
---===============3140579947564610449==--
+--===============8654426544982610197==--
