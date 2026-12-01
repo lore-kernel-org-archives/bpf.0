@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167309;
-	b=BwZMkvYREoTcBCPn/eTl1z1TyZ6v+4aGM+YF1ZBfyEG9KLmzUUuVmG5oBQAewj1bjgi8
-	 PZq5r0B7J/1SYyGBmqpwdeE/sW9rXKj4tu7HHIAt9Qm+gPRCVtVnuMssf4UmIlLzMGx+r
-	 zenXc8rbP4LmncrD+/2T9h3ntOs/7I5yjQTit9EeBwi6fUVJTmmaNAUwH0cmAH3xnObft
-	 qeQ3z2gUPzGvERhQWg30BjevjJECQ01bXP+33HjfsByYefnOHDPWSeKlopVTYs76eUpj9
-	 Btb+tSHqRRxNo+Zy8yb62ZC6Djx34LiZXbY6a79nXajH3yIEccxdJvljIoIQeNfxtuA==
+	t=1796167311;
+	b=j4n3cun0sMd2zu2GSz6E9BRSXXQuZnE0LmrO6Tn57suIyO7pJN0aAR1y1YwP15HD0URz
+	 /sv1BzZ5Ux3NiNzRoDM0o9717MMMA1DI5QSOQkUOnEUA0pJvZ+tbrLEextRime9Yi3djO
+	 I/6Oc8+6UU5mUGJwbLrgPU4T9oYFcP7ejHegcmBS0kQHQJThdDd3aO7Is4jHVe7wLWtv1
+	 bfaahdbBe9lZ/2QpCQ38p0t/uIf/c+EAJ9I/rNBlWlwCHF5wfp65EnOIQxthipM4Ehrrh
+	 a+hv4wCQELgvFzSCiivhUTSbD4DUZqf2VDLG0+0i0m4mGHjx6UKqI9u1yHwtOUQl/bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167311;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=cVA6L0IWzwc1A4cmR2XO2kpLPOmtpqE/6dgVK9ypfx4=;
-	b=s6JZ7yvA4I7H1PSdk0PnxuYQ/kABItPB3NLQMZFWRsIL17cLyggWba5L4Fkx/pRJ9g4J
-	 H7NYVfzjE4sHbyl4Wuxl8a1hbTkUkL+tks5x5MzvcYJ67m7RwaFbpYJnpdTGH7XvDgOTY
-	 LWfevZnyE5OSI0SvUnceW6yXwoQr8ZMQbgc7gsvdX9psxHInqA4uDd//jAVwoEd5Q3tXO
-	 Q62fhI6B25QNfy3ZwpmNssKLUx1NEhsdYjLMaiAhGCCc2RVjrbXyLnxNh6jIJ4xrDsBXA
-	 hNydFIFhgyM8SkUyv+h+0irF4JqAAxBx878/wuAo2gsKt+jGlpW+w/FXxi9Xm8eVPQg==
+	bh=dh4FoS1eR5EgQnu+3OnyGBQnSqw3Y6HtOU25q9dSWFQ=;
+	b=2jTS4EEmeqq1zAx69xvQcLtexyRxUgHhO0or4TtY76Ev8x59KX/8oN6nRTWf6DcspnCV
+	 Xj4BLdeXFOTgwO+znbUR6pNmzVhvUQHE0r+nQdw+wfOLXttXeq7BlPtdoR5nzb84j3Ztt
+	 hvZXIPooD2qQJ2/AnPrMQ7gBc2NpnFu21cHjzl8Y9/RCXyFWDma0OEFbmMFDYwO1bZt+u
+	 wKOo7+ctOBbq2OUS3YAocED2GIskonpLngVH3W5WRZltJWl27X72sDCkb/ZR4Sk3Hbg9v
+	 RmqtkTvDNypaNEFKy0ttS+Bmhiv36b8d/e/f+mFJHRyuP9CVhj212tSIknbWYszS1xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XpqXeDib;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WyJ0Ws9K;
+	arc=none smtp.remote-ip=209.85.160.72
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB5F606A6B6
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 23:21:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DB5F606A6B6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CFA260A5BE8
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 23:21:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CFA260A5BE8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XpqXeDib
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-341eff9e381so18069062eec.1
-        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 15:21:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WyJ0Ws9K
+Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-4ab90cdf747so15370660fac.1
+        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 15:21:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796167308; x=1796772108; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796167310; x=1796772110; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cVA6L0IWzwc1A4cmR2XO2kpLPOmtpqE/6dgVK9ypfx4=;
-        b=XpqXeDib/6xC3gYr3nzYRFk/JXhPzqJ59A3jyVzNO/RyVXzO1i+8d0bBlEhIbUuZfC
-         F2NSUxP9A/CjJgZ2M3Li8P6D6tlhVP5NBPipBd6lQiSwDMg6v5mAr3YQ1RoXkt9yZEEZ
-         +fXAqhutWPbeuUAU2aHgWINegxakzDuj6NgehgwUQAKupwMQVJlZHr8R3nfKh+XYiRRZ
-         SLYsyJA1XOTcPxzWqjF1PegNBwUhfvIbzSHkiy4/K5vQn6JBm4nYBBdGujdj+lKnmDpj
-         l9nEcpkjPWMpIy5kaValIevI5IGwToXVMBafRGAnY7SXc5gXPQMn6gRo7tHNYkyK3N15
-         nOGg==
+        bh=dh4FoS1eR5EgQnu+3OnyGBQnSqw3Y6HtOU25q9dSWFQ=;
+        b=WyJ0Ws9KPJmudm2S9GX7Zk462iUZrGZNCfO5yJBWxJjy4Jq1XjjLDDLPjlmST7mGyn
+         T2n2JM7HHVKp77OhUr0595GCJf1dYQMI+BkjSj6D0A/ZCgBWTG+hOOcWoYvLlwSzjHcI
+         O4UCvNWEASsT9hDVoMC1+2+phTnknbntlF/atV8UBt1VC8/KQSog/dkf+e0bk7KBR3ti
+         nlkdPJPxcQGOSRBdN2jJW+IBf3mJwmECYRt5Fm2HJyPCw3wYAkx6oiLIdv+E3Qjmq4Ny
+         mt1Ar6Zry9cf7K4ZJ0BYfehVBK86gheOgbA4VckpFfMBPVQcpvHmxZhAp1LKX5Y9cHdk
+         XkCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796167308; x=1796772108;
+        d=1e100.net; s=20260707; t=1796167310; x=1796772110;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cVA6L0IWzwc1A4cmR2XO2kpLPOmtpqE/6dgVK9ypfx4=;
-        b=s2fdhUwZMDtZ0ShmfNeWJbogg4cLt+TT67fX/Bd/CJxxEgh40eYTUt98ZXFwuCVAnI
-         4XsPYwQ1in+pd82ec4M7g1OHAazBJgCA71yYiw9AhbjqwRhggQQrxgw3PQVebR0vxMOz
-         odeh/reCNl2sKDWR4y5sWjAlgnDH6E1GmazHquBAikQ1DoSEXR2ktDXKeP9hPWi9RjZ/
-         tdFqEBHynYU+bZWjNVGpYhXf3TWFoBalk9K+PBzhqvl476pgiZWH++WKWwhflVX8mGrO
-         ENIDZ2T3xMp0lHE+IqMNU0fok8DIpKvWXLVTZVgHitDm25qZSyqViXYoMVXad+HPriLA
-         uZng==
-X-Forwarded-Encrypted: i=1; AL+hErGZKeb2anlo14KSX2JzoMEW4wxJZCgAYUOSvvPdB2KU1h1zRt83uK5jLDprxXRm2FpplBY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9yrAO7o8h3160nhQD/XrLSzCiypyLOHAArwvVzIdY2kmtAXSsC
-	LnrfiLe8OANL+WuI/Dulv1S/O46c3BBsXkvp4xgWhs+yWW0rYvZBzhotIWHfBC1Wq0pjx2zfzDG
-	9Fn3Jq03M3w==
-X-Received: from dyay19.prod.google.com ([2002:a05:693c:62d3:b0:386:9fbb:9f3e])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:2419:b0:367:185e:867a
- with SMTP id 5a478bee46e88-38571027a5dmr41107540eec.38.1796167307397; Tue, 01
- Dec 2026 15:21:47 -0800 (PST)
-Date: Tue,  1 Dec 2026 15:21:09 -0800
+        bh=dh4FoS1eR5EgQnu+3OnyGBQnSqw3Y6HtOU25q9dSWFQ=;
+        b=W0WVhK7e2x4+yOcXagQ26kXBxD1Dh77O12dDRnZI8A1y0MEgyRDWLpzDipIrHC4I+0
+         BgWGTlHGd3454vIqPDkEOHupH5em9c0esVIQhjJdZM4TD1DSdYcr+z6QtQmbT0ftu+/B
+         4DPiT4+6LLgU+6dzA6006c3hk1wPUyDxT5VPMvxj4P2bNXcd3MA69a4K+955jOLVX/4+
+         p5xfqbkDgf3F2rFZ7nCTf/iyAthBqR2Nr6O4SLaUXzfhuNF7hkF97GO6JiEq5kk9IGq3
+         UA6s3tF7thgpvtsjkQsqFB7G+wKS9TKFZmRJB6BEGrcarBhZsSLRKJ41Sla6x15NGMoD
+         ojlQ==
+X-Forwarded-Encrypted: i=1; AL+hErEJHAh1alk20OTNZ1C8VZ+obgSmW23KN2AaVffJY0T/MGbdPSPliLHcn5zJprPQpsXTfIo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+MUM5x4EAz2Nm4YgqyEhyTAKI+YvwUfZewNaPwmPSbHp2uchDJ
+	pX50yBq0r9Wk04K/UUOE6Vt7b6ZZoGtOi4azuASw12PljlYbBYaEXCeaQt8T09G12jInsvfkrvA
+	If50ZYpUWRA==
+X-Received: from oadxh27-n1.prod.google.com ([2002:a05:6871:ed1b:10b0:4dc:6ca2:5869])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:31ab:b0:4ad:60e2:474b
+ with SMTP id 586e51a60fabf-4bc77f2d42amr26508417fac.0.1796167309694; Tue, 01
+ Dec 2026 15:21:49 -0800 (PST)
+Date: Tue,  1 Dec 2026 15:21:10 -0800
 In-Reply-To: <20261201232116.1988791-1-irogers@google.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261201232116.1988791-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261201232116.1988791-10-irogers@google.com>
-Subject: [RFC PATCH 09/16] perf tools: Add PERF_SAMPLE_HOST_IP parsing,
- synthesis, and record --host-ip
+Message-ID: <20261201232116.1988791-11-irogers@google.com>
+Subject: [RFC PATCH 10/16] perf symbol: Support host IP resolution and guest
+ fallback symbolization
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -93,116 +93,98 @@ Cc: Marc Zyngier <maz@kernel.org>, Alexei Starovoitov <ast@kernel.org>, linux-pe
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add core userspace plumbing for PERF_SAMPLE_HOST_IP:
+Store resolved host mapping state (host_map, host_sym, host_addr,
+raw_host_ip) in struct addr_location and resolve sample->host_ip against
+machines->host in machine__resolve().
 
-- Add host_ip to struct perf_sample and wire __evsel__parse_sample(),
-  perf_event__sample_event_size(), perf_event__synthesize_sample(),
-  dump_sample(), and perf_event_attr__fprintf() (placing
-  PERF_SAMPLE_HOST_IP right after PERF_SAMPLE_CODE_PAGE_SIZE and before
-  PERF_SAMPLE_AUX).
-- Add --host-ip to perf record (and perf kvm record) to request
-  PERF_SAMPLE_HOST_IP on non-dummy events, probe kernel support in
-  evsel__detect_missing_features(), and report a helpful message in
-  evsel__open_strerror().
-- Mark host DSOs hit via sample->host_ip in build_id__mark_dso_hit() so
-  perf record --host-ip caches their build-ids.
-- Update the sample-parsing test to cover PERF_SAMPLE_HOST_IP
-  (standalone, combined with all sample bits, and truncated bounds
-  checking).
+When a guest sample cannot be symbolized in the guest machine,
+automatically fall back to the resolved host mapping and symbol (and
+clear HIST_FILTER__GUEST when perf_host or perf_guest is active), so
+guest code backed by host DAX or file-backed mappings symbolizes
+transparently without guest symbol state.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/Documentation/perf-record.txt  |  7 ++++++
- tools/perf/builtin-record.c               |  2 ++
- tools/perf/tests/sample-parsing.c         |  7 +++++-
- tools/perf/util/build-id.c                | 27 +++++++++++++++++++++++
- tools/perf/util/evsel.c                   | 22 ++++++++++++++++++
- tools/perf/util/evsel.h                   |  1 +
- tools/perf/util/perf_event_attr_fprintf.c |  3 ++-
- tools/perf/util/record.h                  |  1 +
- tools/perf/util/sample.h                  |  2 ++
- tools/perf/util/session.c                 |  3 +++
- tools/perf/util/synthetic-events.c        |  8 +++++++
- 11 files changed, 81 insertions(+), 2 deletions(-)
+ tools/perf/util/addr_location.c |  7 ++++
+ tools/perf/util/addr_location.h |  4 +++
+ tools/perf/util/event.c         | 58 +++++++++++++++++++++++++++++++--
+ 3 files changed, 67 insertions(+), 2 deletions(-)
 
-diff --git a/tools/perf/Documentation/perf-record.txt b/tools/perf/Documentation/perf-record.txt
-index 2351f7b4f5fc..fb3029f82a08 100644
---- a/tools/perf/Documentation/perf-record.txt
-+++ b/tools/perf/Documentation/perf-record.txt
-@@ -534,6 +534,13 @@ sets are allowed like -I.
- --running-time::
- Record running and enabled time for read events (:S)
+diff --git a/tools/perf/util/addr_location.c b/tools/perf/util/addr_location.c
+index 57e8217a00f9..ca0380260ee6 100644
+--- a/tools/perf/util/addr_location.c
++++ b/tools/perf/util/addr_location.c
+@@ -9,8 +9,12 @@ void addr_location__init(struct addr_location *al)
+ 	al->thread = NULL;
+ 	al->map = NULL;
+ 	al->sym = NULL;
++	al->host_map = NULL;
++	al->host_sym = NULL;
+ 	al->srcline = NULL;
+ 	al->addr = 0;
++	al->host_addr = 0;
++	al->raw_host_ip = 0;
+ 	al->level = 0;
+ 	al->filtered = 0;
+ 	al->cpumode = 0;
+@@ -28,6 +32,7 @@ void addr_location__init(struct addr_location *al)
+ void addr_location__exit(struct addr_location *al)
+ {
+ 	map__zput(al->map);
++	map__zput(al->host_map);
+ 	thread__zput(al->thread);
+ }
  
-+--host-ip::
-+Record host virtual IP addresses alongside sampled instruction addresses
-+(PERF_SAMPLE_HOST_IP). When profiling virtual machines with direct-access (DAX)
-+or file-backed hypervisor mappings, this allows host mappings to symbolize guest
-+samples without requiring guest symbol information, and filters non-executable
-+hypervisor file mappings via BPF when supported.
+@@ -35,7 +40,9 @@ void addr_location__copy(struct addr_location *dst, struct addr_location *src)
+ {
+ 	thread__put(dst->thread);
+ 	map__put(dst->map);
++	map__put(dst->host_map);
+ 	*dst = *src;
+ 	dst->thread = thread__get(src->thread);
+ 	dst->map = map__get(src->map);
++	dst->host_map = map__get(src->host_map);
+ }
+diff --git a/tools/perf/util/addr_location.h b/tools/perf/util/addr_location.h
+index fdc4d3f3a68b..d4148d7df998 100644
+--- a/tools/perf/util/addr_location.h
++++ b/tools/perf/util/addr_location.h
+@@ -13,8 +13,12 @@ struct addr_location {
+ 	struct thread *thread;
+ 	struct map    *map;
+ 	struct symbol *sym;
++	struct map    *host_map;
++	struct symbol *host_sym;
+ 	const char    *srcline;
+ 	u64	      addr;
++	u64	      host_addr;
++	u64	      raw_host_ip;
+ 	char	      level;
+ 	u8	      cpumode;
+ 	u16	      filtered;
+diff --git a/tools/perf/util/event.c b/tools/perf/util/event.c
+index ea75816d126a..96d88d88ba06 100644
+--- a/tools/perf/util/event.c
++++ b/tools/perf/util/event.c
+@@ -808,6 +808,11 @@ int machine__resolve(struct machine *machine, struct addr_location *al,
+ 	struct thread *thread;
+ 	struct dso *dso;
+ 
++	map__zput(al->host_map);
++	al->host_sym = NULL;
++	al->host_addr = 0;
++	al->raw_host_ip = sample->host_ip;
 +
- -k::
- --clockid::
- Sets the clock id to use for the various time fields in the perf_event_type
-diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
-index 085d3648a30a..4ff929191211 100644
---- a/tools/perf/builtin-record.c
-+++ b/tools/perf/builtin-record.c
-@@ -3546,6 +3546,8 @@ static struct option __record_options[] = {
- 		    "Record the sampled data address data page size"),
- 	OPT_BOOLEAN(0, "code-page-size", &record.opts.sample_code_page_size,
- 		    "Record the sampled code address (ip) page size"),
-+	OPT_BOOLEAN(0, "host-ip", &record.opts.sample_host_ip,
-+		    "Record host virtual IP addresses for sampled instructions"),
- 	OPT_BOOLEAN(0, "sample-mem-info", &record.opts.sample_data_src,
- 		    "Record the data source for memory operations"),
- 	OPT_BOOLEAN(0, "sample-cpu", &record.opts.sample_cpu, "Record the sample cpu"),
-diff --git a/tools/perf/tests/sample-parsing.c b/tools/perf/tests/sample-parsing.c
-index acbd353d3588..9c04eaba813d 100644
---- a/tools/perf/tests/sample-parsing.c
-+++ b/tools/perf/tests/sample-parsing.c
-@@ -209,6 +209,9 @@ static bool samples_same(struct perf_sample *s1,
- 	if (type & PERF_SAMPLE_CODE_PAGE_SIZE)
- 		COMP(code_page_size);
- 
-+	if (type & PERF_SAMPLE_HOST_IP)
-+		COMP(host_ip);
-+
- 	if (type & PERF_SAMPLE_AUX) {
- 		COMP(aux_sample.size);
- 		if (memcmp(s1->aux_sample.data, s2->aux_sample.data,
-@@ -295,6 +298,7 @@ static int do_test(u64 sample_type, u64 sample_regs, u64 read_format)
- 			.size	= sizeof(aux_data),
- 			.data	= (void *)aux_data,
- 		},
-+		.host_ip	= 119,
- 	};
- 	struct sample_read_value values[] = {{1, 5, 0}, {9, 3, 0}, {2, 7, 0}, {6, 4, 1},};
- 	struct sample_read_value packed_values[ARRAY_SIZE(values)];
-@@ -554,6 +558,7 @@ static int test_truncated_u64_fields(void)
- 		PERF_SAMPLE_CGROUP,
- 		PERF_SAMPLE_DATA_PAGE_SIZE,
- 		PERF_SAMPLE_CODE_PAGE_SIZE,
-+		PERF_SAMPLE_HOST_IP,
- 	};
- 
- 	for (size_t i = 0; i < ARRAY_SIZE(types); i++) {
-@@ -606,7 +611,7 @@ static int test__sample_parsing(struct test_suite *test __maybe_unused, int subt
- 	 * were added.  Please actually update the test rather than just change
- 	 * the condition below.
+ 	if (symbol_conf.guest_code && !machine__is_host(machine))
+ 		thread = machine__findnew_guest_code(machine, sample->pid);
+ 	else
+@@ -862,6 +867,57 @@ int machine__resolve(struct machine *machine, struct addr_location *al,
  	 */
--	if (PERF_SAMPLE_MAX > PERF_SAMPLE_WEIGHT_STRUCT << 1) {
-+	if (PERF_SAMPLE_MAX > PERF_SAMPLE_HOST_IP << 1) {
- 		pr_debug("sample format has changed, some new PERF_SAMPLE_ bit was introduced - test needs updating\n");
- 		return -1;
- 	}
-diff --git a/tools/perf/util/build-id.c b/tools/perf/util/build-id.c
-index 02233ef0eaff..cc5ce39ddacd 100644
---- a/tools/perf/util/build-id.c
-+++ b/tools/perf/util/build-id.c
-@@ -74,6 +74,33 @@ int build_id__mark_dso_hit(const struct perf_tool *tool __maybe_unused,
+ 	al->latency = sample->period * 1000 / al->parallelism;
  
- 	addr_location__exit(&al);
- 
++	if (al->map)
++		al->sym = map__find_symbol(al->map, al->addr);
++
 +	if (sample->host_ip) {
 +		struct machine *host_machine = machine__is_host(machine) ?
 +			machine : (machine->machines ? &machine->machines->host : NULL);
@@ -212,179 +194,57 @@ index 02233ef0eaff..cc5ce39ddacd 100644
 +									     sample->pid,
 +									     sample->tid);
 +			struct maps *host_maps = NULL;
++			bool load_host_map = false;
 +
-+			if (machine__kernel_ip(host_machine, sample->host_ip))
++			if (machine__kernel_ip(host_machine, sample->host_ip)) {
 +				host_maps = machine__kernel_maps(host_machine);
-+			else if (host_thread)
++				load_host_map = !symbol_conf.lazy_load_kernel_maps;
++			} else if (host_thread) {
 +				host_maps = thread__maps(host_thread);
++			}
 +
 +			if (host_maps) {
-+				struct map *host_map = maps__find(host_maps, sample->host_ip);
-+
-+				if (host_map) {
-+					dso__set_hit(map__dso(host_map));
-+					map__put(host_map);
++				al->host_map = maps__find(host_maps, sample->host_ip);
++				if (al->host_map) {
++					if (load_host_map)
++						map__load(al->host_map);
++					al->host_addr = map__map_ip(al->host_map,
++								    sample->host_ip);
++					al->host_sym = map__find_symbol(al->host_map,
++									al->host_addr);
 +				}
 +			}
 +			thread__put(host_thread);
 +		}
-+	}
 +
- 	sample__for_each_callchain_node(thread, sample, PERF_MAX_STACK_DEPTH,
- 					/*symbols=*/false, mark_dso_hit_callback, /*data=*/NULL);
- 
-diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-index 90269b8d1745..5950a383eff4 100644
---- a/tools/perf/util/evsel.c
-+++ b/tools/perf/util/evsel.c
-@@ -1769,6 +1769,9 @@ void evsel__config(struct evsel *evsel, const struct record_opts *opts,
- 	if (opts->sample_code_page_size)
- 		evsel__set_sample_bit(evsel, CODE_PAGE_SIZE);
- 
-+	if (opts->sample_host_ip && !evsel__is_dummy_event(evsel))
-+		evsel__set_sample_bit(evsel, HOST_IP);
-+
- 	if (opts->record_switch_events)
- 		attr->context_switch = track;
- 
-@@ -2825,6 +2828,13 @@ static bool evsel__detect_missing_features(struct evsel *evsel, struct perf_cpu
- 
- 	/* Please add new feature detection here. */
- 
-+	attr.sample_type = PERF_SAMPLE_HOST_IP;
-+	if (has_attr_feature(&attr, /*flags=*/0))
-+		goto found;
-+	perf_missing_features.host_ip = true;
-+	pr_debug2_peo("Kernel has no PERF_SAMPLE_HOST_IP support\n");
-+	attr.sample_type = 0;
-+
- 	attr.defer_callchain = true;
- 	if (has_attr_feature(&attr, /*flags=*/0))
- 		goto found;
-@@ -3898,6 +3908,13 @@ int __evsel__parse_sample(struct evsel *evsel, union perf_event *event,
- 		array++;
- 	}
- 
-+	data->host_ip = 0;
-+	if (type & PERF_SAMPLE_HOST_IP) {
-+		OVERFLOW_CHECK_u64(array);
-+		data->host_ip = *array;
-+		array++;
-+	}
-+
- 	if (type & PERF_SAMPLE_AUX) {
- 		OVERFLOW_CHECK_u64(array);
- 		sz = *array++;
-@@ -4677,6 +4694,11 @@ int evsel__open_strerror(struct evsel *evsel, struct target *target,
- 							   size - printed);
- 		break;
- 	case EINVAL:
-+		if ((evsel->core.attr.sample_type & PERF_SAMPLE_HOST_IP) &&
-+		    perf_missing_features.host_ip) {
-+			return scnprintf(msg, size,
-+					 "Asking for the host IP isn't supported by this kernel.");
++		if ((sample->cpumode == PERF_RECORD_MISC_GUEST_USER ||
++		     sample->cpumode == PERF_RECORD_MISC_GUEST_KERNEL) &&
++		    !al->sym && al->host_map && (al->host_sym || !al->map)) {
++			map__zput(al->map);
++			al->map = map__get(al->host_map);
++			al->addr = al->host_addr;
++			al->sym = al->host_sym;
++			dso = map__dso(al->map);
++			if (perf_host || perf_guest) {
++				al->filtered &= ~(1 << HIST_FILTER__GUEST);
++				al->level = (sample->cpumode == PERF_RECORD_MISC_GUEST_KERNEL) ?
++					    'g' : 'u';
++			}
 +		}
- 		if (evsel->core.attr.sample_type & PERF_SAMPLE_CODE_PAGE_SIZE && perf_missing_features.code_page_size)
- 			return scnprintf(msg, size, "Asking for the code page size isn't supported by this kernel.");
- 		if (evsel->core.attr.sample_type & PERF_SAMPLE_DATA_PAGE_SIZE && perf_missing_features.data_page_size)
-diff --git a/tools/perf/util/evsel.h b/tools/perf/util/evsel.h
-index 53f3641b66e1..ce38cea0f729 100644
---- a/tools/perf/util/evsel.h
-+++ b/tools/perf/util/evsel.h
-@@ -236,6 +236,7 @@ struct perf_missing_features {
- 	bool aux_action;
- 	bool inherit_sample_read;
- 	bool defer_callchain;
-+	bool host_ip;
- };
- 
- extern struct perf_missing_features perf_missing_features;
-diff --git a/tools/perf/util/perf_event_attr_fprintf.c b/tools/perf/util/perf_event_attr_fprintf.c
-index 2e8be9a357dc..492dcc04bd99 100644
---- a/tools/perf/util/perf_event_attr_fprintf.c
-+++ b/tools/perf/util/perf_event_attr_fprintf.c
-@@ -40,7 +40,7 @@ static void __p_sample_type(char *buf, size_t size, u64 value)
- 		bit_name(IDENTIFIER), bit_name(REGS_INTR), bit_name(DATA_SRC),
- 		bit_name(WEIGHT), bit_name(PHYS_ADDR), bit_name(AUX),
- 		bit_name(CGROUP), bit_name(DATA_PAGE_SIZE), bit_name(CODE_PAGE_SIZE),
--		bit_name(WEIGHT_STRUCT),
-+		bit_name(WEIGHT_STRUCT), bit_name(HOST_IP),
- 		{ .name = NULL, }
- 	};
- #undef bit_name
-@@ -384,6 +384,7 @@ int perf_event_attr__fprintf(FILE *fp, struct perf_event_attr *attr,
- 		PRINT_ATTRf_bf(sigtrap, p_unsigned);
- 		PRINT_ATTRf_bf(defer_callchain, p_unsigned);
- 		PRINT_ATTRf_bf(defer_output, p_unsigned);
-+		PRINT_ATTRf_bf(mmap_bpf, p_unsigned);
- 	}
- 
- 	PRINT_ATTRn("{ wakeup_events, wakeup_watermark }", wakeup_events, p_unsigned, false);
-diff --git a/tools/perf/util/record.h b/tools/perf/util/record.h
-index 411bb7276ad7..99f20019dbf8 100644
---- a/tools/perf/util/record.h
-+++ b/tools/perf/util/record.h
-@@ -23,6 +23,7 @@ struct record_opts {
- 	bool	      sample_phys_addr;
- 	bool	      sample_data_page_size;
- 	bool	      sample_code_page_size;
-+	bool	      sample_host_ip;
- 	bool	      sample_weight;
- 	bool	      sample_time;
- 	bool	      sample_time_set;
-diff --git a/tools/perf/util/sample.h b/tools/perf/util/sample.h
-index cb4b16654876..c27f21db45e1 100644
---- a/tools/perf/util/sample.h
-+++ b/tools/perf/util/sample.h
-@@ -163,6 +163,8 @@ struct perf_sample {
- 	u64 code_page_size;
- 	/** @cgroup: The sample event PERF_SAMPLE_CGROUP value. */
- 	u64 cgroup;
-+	/** @host_ip: The sample event PERF_SAMPLE_HOST_IP value. */
-+	u64 host_ip;
- 	/** @file_offset: Byte offset of this event in the perf.data file. */
- 	u64 file_offset;
- 	/** @flags: Extra flag data from auxiliary events like intel-pt. */
-diff --git a/tools/perf/util/session.c b/tools/perf/util/session.c
-index 56a5e57ec512..f143ffbd7f8b 100644
---- a/tools/perf/util/session.c
-+++ b/tools/perf/util/session.c
-@@ -1734,6 +1734,9 @@ static void dump_sample(struct machine *machine, union perf_event *event,
- 	if (sample_type & PERF_SAMPLE_CODE_PAGE_SIZE)
- 		printf(" .. code page size: %s\n", get_page_size_name(sample->code_page_size, str));
- 
-+	if (sample_type & PERF_SAMPLE_HOST_IP)
-+		printf(" .. host_ip: %#" PRIx64 "\n", sample->host_ip);
-+
- 	if (sample_type & PERF_SAMPLE_TRANSACTION)
- 		printf("... transaction: %" PRIx64 "\n", sample->transaction);
- 
-diff --git a/tools/perf/util/synthetic-events.c b/tools/perf/util/synthetic-events.c
-index b9dbd105cdc3..92e9b086b1b3 100644
---- a/tools/perf/util/synthetic-events.c
-+++ b/tools/perf/util/synthetic-events.c
-@@ -1704,6 +1704,9 @@ size_t perf_event__sample_event_size(const struct perf_sample *sample, u64 type,
- 	if (type & PERF_SAMPLE_CODE_PAGE_SIZE)
- 		result += sizeof(u64);
- 
-+	if (type & PERF_SAMPLE_HOST_IP)
-+		result += sizeof(u64);
-+
- 	if (type & PERF_SAMPLE_AUX) {
- 		result += sizeof(u64);
- 		result += sample->aux_sample.size;
-@@ -1958,6 +1961,11 @@ int perf_event__synthesize_sample(union perf_event *event, u64 type, u64 read_fo
- 		array++;
- 	}
- 
-+	if (type & PERF_SAMPLE_HOST_IP) {
-+		*array = sample->host_ip;
-+		array++;
 +	}
 +
- 	if (type & PERF_SAMPLE_AUX) {
- 		sz = sample->aux_sample.size;
- 		*array++ = sz;
+ 	if (al->map) {
+ 		if (symbol_conf.dso_list &&
+ 		    (!dso || !(strlist__has_entry(symbol_conf.dso_list,
+@@ -871,8 +927,6 @@ int machine__resolve(struct machine *machine, struct addr_location *al,
+ 						   dso__long_name(dso)))))) {
+ 			al->filtered |= (1 << HIST_FILTER__DSO);
+ 		}
+-
+-		al->sym = map__find_symbol(al->map, al->addr);
+ 	} else if (symbol_conf.dso_list) {
+ 		al->filtered |= (1 << HIST_FILTER__DSO);
+ 	}
 -- 
 2.56.1.915.g69d5ec7298-goog
 
