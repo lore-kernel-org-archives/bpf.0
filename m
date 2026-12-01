@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796095570;
-	b=LVq2P3WDiQTRu8JsKvw/xW0Lc0vXZtX90mzpVeUK8etOc8IxvHA46Go1V8ps5WpWTbe8
-	 GVqvB9nsDhOXZhdmMgoReABNEB58o5An+ZXqBCEMczd/nfOOIRKxhsP9zC/hyeE4zKRWn
-	 zv1KL6ncTtg8jgG4Y2ZdXuizvz9G/qqmAyQ81Xmt7YkH034KcgxwjFKQ/W6bOaGQ19qa5
-	 0QDaALbNeaZdr0ng7UdGYHUGSSWb47oK1dAefiGLpMayI9qCgh2CZGCRtf582ftcDbCdK
-	 32US8igK4gxkRPT24mh7CSdUaKph8rVJVbXFhCzgFhczNDUU5xUXsS9VD4Xm0dy4OQw==
+	t=1796095589;
+	b=Lu+A1Y/ZcFZn6COCpjm9TuIOoEXroaqMARqPWs813XiekkAbLfGZ54WAtw6TfcKl72o1
+	 jmLga4G45znLeozqIdSJQQnrq/8v7PCHOFROE3/2S4OPXbHOTABHozc2LYHY3aOond3EU
+	 iBJ/AWZkIZE1ARprpTWN9ZLlshDwwe9xlJO7orMinuBPnRH5yK8Qipew1RRx8z3kj6VBs
+	 q3D/QJdrkx2gzCAvqOZULuHFuevV14LFQOF7wnsNQS/4EmnpoSVXZe47W92SfdaGCELq0
+	 nkLz618CzIraK7Y/Zn3D2XgNEZQQ/Cda1/jkZfO0qDACto2Qy3JyIQd4PSVai0fiSew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796095570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796095589;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=WBRrOj+k/47+8//7HQPCE19NKxTc++zLrbarSjmCeWc=;
-	b=qFhGniM62EhCS1l7bOXPfR17YIKoMELDii1/WMy3h3FdCtoBEOrKLwB1D6JF1m2ZNoTK
-	 dmCEkkQafYOIKkxHfPofwgeSrV9aiKAKIPU7Kbv/r+BtBNkBPq/bPsni9Ix5slvZNimT0
-	 yGrbu5TjMSoI4IONrsUP9z4GWizO308baYUQ8ri2BL6vm6gnT3y5H5Ec40EVSBEBng4Zw
-	 kD/bEf2+tb21oBbNSjz8Rbfh50iRex/2jY0zrEhgS5RGnhbfvP+P8Jtcd+LmqN4mrXP8s
-	 F30u5nFxDFppao8hMoEzMJsWQyXiE6xw7ZXPNMNAT9r2puLEeMU2XIWlswK6NLZZaWA==
+	bh=E0scMMTFf3cEAJCLXJ2LDAtU+DW460lJlZpIsPvZfDs=;
+	b=A+9Gt9Rl5zlC0OZL5C/J0L2f53vExkcHTF/Erlx/frzRkzEgTyET0v4Jkw8mYZSczn4G
+	 gGgnJRrpRSxCSoieXlJ7X+F9tl0HxJgJq/gdvd+RDqEUfQnXDoKDKLRkAuX7MI+gj1FDU
+	 4XR3Ios8jur8bEeyJrELuisA4RFOAG44+aRNpQkt8Tj3mVy+n0H3Uoflb2ixg0pZHu42k
+	 yyIUeE5f4DCJ+8a5RoxRNJ3/am81ypKaHsXzA5oofnhFdYnx2Qoou/4HYfz1DGICeBe4I
+	 mobg/D+NrgJgSvtnscpRqniSUWkgbae4G3AZzycbONKoIi9sf8bZqA2T6C0cvT0AHYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFRCxtRs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcfHjjyy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F7E3606A33A;
-	Tue,  1 Dec 2026 03:26:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A25606A33B;
+	Tue,  1 Dec 2026 03:26:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFRCxtRs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6BD31F000C1;
-	Tue,  1 Dec 2026 03:26:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcfHjjyy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51B861F000C1;
+	Tue,  1 Dec 2026 03:26:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796095569;
-	bh=WBRrOj+k/47+8//7HQPCE19NKxTc++zLrbarSjmCeWc=;
+	s=k20260515; t=1796095588;
+	bh=E0scMMTFf3cEAJCLXJ2LDAtU+DW460lJlZpIsPvZfDs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dFRCxtRsB8Sk7q45eXioBLfpGdm50wC6EGF9zkngaU+JKjoQ4IjW0z6f1F0z6wo/L
-	 9QqyWtLNdT/B6on7xEcDH2xtr8EoT6Ookk/T5LQmAUy/7lkx2e4MWFw//Kl99mIHop
-	 gE8asi+4bqO7Bxtts09aSijdeloQGTGlywoP9dgQp4Y8nUwLd+cBxna6b+IS3ygf5l
-	 7YtfkskB4PIWlk0ENozhqpHIQpY4Y9aruhZsZfubAAcwzjs39BF0RM3Tv+KZ0O+9zt
-	 n+zAPJ2JnAYOLPRpd8b+SeJEvD9mcTApZ+szAEwikjkFzqygM/VKCaL3OJ5LCWPNWn
-	 /LaFjTjrT/V4Q==
-Message-ID: <sashiko-outbox-242432@kernel.org>
+	b=fcfHjjyyHIAIoCzdROcnsbNssv7+zLnmaZt+94KXfW608HRc9ozSlh8mS3ffnTl2C
+	 3AvHdPk1kVUyUoPSwOaBi+K/Dd3g1CELTEsIZrYQt0WzL0D7boLI45lZyRpzNikOdn
+	 /SfGWuIRwiN93z+Hb/PSs6AV8iS2vyA3/ENRBVbXMPuFtXbuVoWhftjodAyxHbKqX1
+	 gGpcvzoPStCiQc3gviPa0WU2nxFZ87a4sWMz0ya7Hej+7y+6zDIAKi9afVuoAt0S70
+	 3EYi+F2JZ4zMD0V276Y0/Jm8djqFEnUWubvi3W+E8IVjx9VnLJUVz81Aq6qqTh/sxi
+	 +gGZIb25zXuYw==
+Message-ID: <sashiko-outbox-242433@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v9 02/29] userns: Add userns_set_idmap() system call
+Subject: Re: [RFC PATCH v9 22/29] ipc/mqueue: Implement ->set_nsexec()
+ fs_context operation
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -76,12 +77,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261201031002.593830-3-jarkko@kernel.org>
+In-Reply-To: <20261201031002.593830-23-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
- <20261201031002.593830-3-jarkko@kernel.org>
+ <20261201031002.593830-23-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 03:26:06 +0000
+Date: Tue, 01 Dec 2026 03:26:24 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -93,68 +94,63 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] userns: caller_idmap_permitted() rejects delegated projid_map
-  without CAP_SETUID
+- [Critical] ipc/mqueue: unlocked s_fs_info access in
+  mqueue_init_fs_context()
 --
 
-commit 58bf5f681d11a23cb6edc84d8207c82688e2ecbb
+commit 067998e02a49b9e15984753bd84467279b66c72f
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-userns: Add userns_set_idmap() system call
+ipc/mqueue: Implement ->set_nsexec() fs_context operation
 
-This commit adds the userns_set_idmap() system call to atomically configure
-UID, GID, and project ID mappings as well as the setgroups policy on a
-user namespace file descriptor.
+This commit implements the ->set_nsexec() fs_context operation for mqueue
+so that FSCONFIG_SET_NSEXEC binds the mount context to the target nsexec's
+IPC and user namespaces, and marks mqueue with FS_NSEXEC_MOUNT.
 
-> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-> index caba2ac33077e..e5054e273e939 100644
-> --- a/kernel/user_namespace.c
-> +++ b/kernel/user_namespace.c
-
+> diff --git a/ipc/mqueue.c b/ipc/mqueue.c
+> index 322c3dd98c447..026462d9b40f9 100644
+> --- a/ipc/mqueue.c
+> +++ b/ipc/mqueue.c
 [ ... ]
-
-> @@ -1176,6 +1180,228 @@ static ssize_t map_write(struct file *file, const=
- char __user *buf,
->  	return ret;
->  }
+> @@ -453,9 +468,13 @@ static int mqueue_init_fs_context(struct fs_context =
+*fc)
+>  	if (!ctx)
+>  		return -ENOMEM;
 > =20
-> +static bool caller_idmap_permitted(struct user_namespace *ns, int cap_se=
-tid,
-> +				   unsigned long ns_flags,
-> +				   const struct uid_gid_map *new_map)
-> +{
-> +	const struct cred *cred =3D current_cred();
-> +
-> +	if (cap_setid =3D=3D CAP_SETUID && idmap_maps_root(new_map)) {
-> +		if (cred->user_ns =3D=3D ns) {
-> +			if (!ns->parent_could_setfcap)
-> +				return false;
-> +		} else {
-> +			if (!ns_capable(ns->parent, CAP_SETFCAP))
-> +				return false;
-> +		}
-> +	}
-> +
-> +	if (unpriv_idmap_permitted(ns, cred, cap_setid, ns_flags, new_map))
-> +		return true;
-> +
-> +	if (!cap_valid(cap_setid))
-> +		return ns_capable(ns, CAP_SYS_ADMIN) ||
-> +		       ns_capable(ns->parent, CAP_SETUID);
+> -	ctx->ipc_ns =3D get_ipc_ns(current->nsproxy->ipc_ns);
+> -	put_user_ns(fc->user_ns);
+> -	fc->user_ns =3D get_user_ns(ctx->ipc_ns->user_ns);
+> +	if (fc->purpose =3D=3D FS_CONTEXT_FOR_RECONFIGURE) {
+> +		ctx->ipc_ns =3D get_ipc_ns(fc->root->d_sb->s_fs_info);
 
-[Severity: Medium]
-Should !cap_valid(cap_setid) return true here, matching new_idmap_permitted=
-()
-for project ID mappings?
+[Severity: Critical]
+Can this race with put_ipc_ns() and cause a use-after-free on struct
+ipc_namespace?
 
-sys_userns_set_idmap() already verifies that either the caller or the file
-opener holds CAP_SYS_ADMIN in ns, and project ID mappings do not require any
-parent namespace capability.  Requiring the caller itself to hold
-CAP_SYS_ADMIN in ns or CAP_SETUID in ns->parent causes configuring
-projid_extents via a delegated userns fd to fail with -EPERM when the caller
-does not have CAP_SETUID (for example, an unprivileged process or a helper
-holding only CAP_SETGID).
+An mqueue superblock does not hold a reference to the ipc_namespace in
+sb->s_fs_info; instead, put_ipc_ns() drops the last reference and clears
+sb->s_fs_info under mq_lock (which is why get_ns_from_inode() takes
+mq_lock around get_ipc_ns(inode->i_sb->s_fs_info)).  Without mq_lock, a
+reconfiguration context created via fspick() can read s_fs_info as the
+last reference is dropped:
+
+CPU0                                  CPU1
+mqueue_init_fs_context()              put_ipc_ns(ns)
+  ns =3D fc->root->d_sb->s_fs_info
+                                        ns_ref_put_and_lock(ns, &mq_lock)
+                                        mq_clear_sbinfo(ns)
+                                        spin_unlock(&mq_lock)
+                                        schedule_work(&free_ipc_work)
+  get_ipc_ns(ns)  <-- refcount inc on 0
+                                      free_ipc()
+                                        free_ipc_ns(ns)  <-- frees ns
+mqueue_fs_context_free()
+  put_ipc_ns(ctx->ipc_ns)  <-- use-after-free
+
+Acquiring ctx->ipc_ns under spin_lock(&mq_lock) (or leaving ctx->ipc_ns as
+NULL for FS_CONTEXT_FOR_RECONFIGURE, since mqueue does not use it during
+reconfiguration) would avoid this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201031002.5938=
-30-1-jarkko@kernel.org?part=3D2
+30-1-jarkko@kernel.org?part=3D22
