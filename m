@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116157;
-	b=LRLYJRTEYeW/e0a9ek/TEU/3XVFCzncKWv646tYqxSYb3cSYLy7G7P8oL0UvJzSkiBt4
-	 Ws5Yje+iSGsbiJI6zz2L8718OjVlJFPRYx2zCyOOatQ8vFb1mz5v99x8LGycoj1NDH7/m
-	 fJe35Lys9l5qGJo6RVURkRbmJaNzJ0hmKmRH56J5X4ZKVA7DEkCfATIAQkoNyYbCpmcJi
-	 VtlaOst1ylPUyOIY5da80Knv/5SsXKtgsF0H0JGJ0NIqdEPhwEntieEzS0TTkuI/+g1O3
-	 7JT5q6+CCzRIkv+L8t9E9aiAAkdOF+oa71IiX0XTRo3a4KdE/R3Z19Kaqac7h6mYh2g==
+	t=1796116365;
+	b=JHVIJSfdq5KoXvRdIW0LXDJHkVs5bjTyLUW/n8ti/KWBZ8LKYK2Jr9onjovvesKWt8nI
+	 0Zmh8smrBKCQEDx83+IUw5BHeBjylLO/QpEV+g1pu0NjCVwTHvfPRlwt+Xi2Qu7AlU+6V
+	 jzDctYPSIuoxHPhHC+GZWGqhT6o6xOpaYKluB4E5ipzxMyjhPofIqgoFthveBw73bo/Y3
+	 88hJKJK6y67dC1dYjg+L11Q4+ryEiDqThZs4PSu9+mM2pTUqrPphH1q0LU0B4af9nkCsk
+	 dkrdd2f6xrg3oK7Ylie1e+sisHjRWSJ2ur2gfCF9fiZmQQYnVWxD2Z00QxPxdb9aJLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116365;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fitoFKtcKOHFd4+ISQk35YyZpEp430ytCE+/Cena90w=;
-	b=GrJ3c6WzrPsJHl+KFMDnt4jp9zSLClkqUCghHg2UDXGixbqonMk/82gc0OK+ANFNULe1
-	 mNQGGOO1uHkUhaUEkBanuAEndMxzhp4kj2VZfkIHTdxhOs2n9bma+NwEn+QzKAgqgikYz
-	 WYeaZ7eVAHG1PO23upAyegxGgC71UYo4pBmgk+w3FVGgn3JDnOb2fmEWkrgL3ZX8cjHLh
-	 aXHaHO166iFKvUjk9x8aWUPHRltRWdP9ApbnQCC9JOyFKKbu9nJ60pshB74k3RydY41pz
-	 kFwXaxpOsR0D5dcZOT+pGwbsuEafCRr5AEJ0JgWfi+rTEfWBdhavjORxVPMB6sPCvWg==
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=RD2R//9r4UBJSijirw9neNk93IgpAYjS80hS6xwW7uA=;
+	b=wuwjG4C06snSvrLRDOvqQ9H/edM/SUo4ajxXUz6NmuGIb0WdcpWS+ecoyVVBR78LFwPM
+	 YqOPk+L4gS18O1TkRlZGgSTYDIqUcotzPTuz4s9OQtWG+D3oj8dqa175zmqE5fOA7/tYh
+	 lCr2m+e0rEG3JD99HP+k3zHjHa1EoCvE9JvI7A2AvlwW/gmyOyB9Oo1JuVOxzT7yyeuqW
+	 nY0JszcNRzHXDFvFWC6tXQ7k0uvBDPh+fyU8kYOQi6RUaBws8bZCaz+x0l1uAETsjbpKy
+	 77N/SjIPtBCVeh/JS2r+aV56Fh03/4MViEGJqEw/KMqCkE67jsRuKp95ew4/bw5dFHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8RLUlSX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElIkTqOD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C325606A31A;
-	Tue,  1 Dec 2026 09:09:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52518606A31A;
+	Tue,  1 Dec 2026 09:12:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8RLUlSX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB4ED1F0089B;
-	Tue,  1 Dec 2026 09:09:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElIkTqOD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AFFB1F000C1;
+	Tue,  1 Dec 2026 09:12:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796116157;
-	bh=fitoFKtcKOHFd4+ISQk35YyZpEp430ytCE+/Cena90w=;
+	s=k20260515; t=1796116364;
+	bh=RD2R//9r4UBJSijirw9neNk93IgpAYjS80hS6xwW7uA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=O8RLUlSXH+f3UZXbFrxNLwGoELDkQJJZqCtzEIwDIOwG386h6Fk1Vxeje7CkpTRU7
-	 Wq/pix7ngppNcOgsVzWWQ7ydAdmPnOGNe83m+p15CrsMnSsnZ0Azzow4OA16MCnaNN
-	 zH4pHzW12GqvVH57gjkUkVGDb5bCzebiEV8scrQsmvQZrRx84+/05TE532w2NLBP/p
-	 z4ibp1ueo4UzJ16YHVRqVNQWa+eZHuvlfygC9tikZHB6d3XNP5rE4qA+R1NrlLRCxv
-	 J3dog99D+F+0AN/ZByncTbEVcibGbPzscu55sntA73hfLtK6t6zoqzlSttfFhWn2ox
-	 +DvsXK+tM+Eog==
-Message-ID: <b3e67ffc-5610-4598-9291-ee0264983a4a@kernel.org>
-Date: Tue, 1 Dec 2026 10:09:04 +0100
+	b=ElIkTqODLJa4F8qHdW0hgXkernQTaUcTlEu8LXEtHsj2UWbGglTj1w0hCJvMoOJO/
+	 VE/x69MX8RlLA6+W7RCTSJmys5rdlb/4JlrlrIiTlZSUu5Imq8tjTRT9MnFhkDXFp9
+	 +3da7psHrdfkDlf9nMbpm51QXWJmjCWLfFHVPtu80ckxsGZu4etKmo01lMxvSAjMkd
+	 BXvpxzq7duMc/8vaIjvNcJpoeb3ULA2aulv/g1pWvuVCzZpbWo5MGIZuu8sDs0C6Gj
+	 nb9CeyU40CCuFIZ/HC5AwphM7pSC9xUtq1CVGHzUUchAP5fkJ4VOZvBewFqudydc5G
+	 rja4k406aZ/Zg==
+Message-ID: <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
+Date: Tue, 1 Dec 2026 10:12:29 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -51,142 +51,111 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 00/15] xdp: add SKB core extensions to keep RX
- metadata until skb creation
-To: Tianyi Gao <tianyi@cloudflare.com>,
- Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Martin KaFai Lau <martin.lau@linux.dev>, Jakub Kicinski <kuba@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Vladimir Vdovin <deliran@verdict.gg>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Donald Hunter
- <donald.hunter@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Magnus Karlsson <magnus.karlsson@intel.com>,
- Tushar Vyavahare <tushar.vyavahare@intel.com>,
- Jason Xing <kerneljasonxing@gmail.com>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Madalin Bucur <madalin.bucur@nxp.com>, Ioana Ciornei
- <ioana.ciornei@nxp.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
- <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Chris J Arges <carges@cloudflare.com>, Jakub Sitnicki
- <jakub@cloudflare.com>, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- llvm@lists.linux.dev, kernel-team@cloudflare.com
-References: <cover.1794281983.git.tianyi@cloudflare.com>
- <DMST78XBB2RK.2BKP3O07GEWZQ@gmail.com>
- <CAG4wq-cXJtTzG2GO9KTL04b=prS+X67fRBJ=nriOO0G-24Rjzw@mail.gmail.com>
-Content-Language: en-US
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-In-Reply-To: <CAG4wq-cXJtTzG2GO9KTL04b=prS+X67fRBJ=nriOO0G-24Rjzw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
+Content-Language: fr
+To: Todd Freed <toddfreed@meta.com>, Alexandre Cassen <acassen@corp.free.fr>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
+ <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
+ Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
+ Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
+ <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
+ Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
+ Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+ Wei Wang <weiwan@google.com>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Qingfang Deng <qingfang.deng@linux.dev>,
+ =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+ Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+ Hangbin Liu <hangbin.liu@linux.dev>
+References: <20261124221758.3230929-1-toddfreed@meta.com>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261124221758.3230929-1-toddfreed@meta.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
+Hi Todd, Alexandre,
 
-
-On 11/12/26 15:55, Tianyi Gao wrote:
-> Hi Alexei,
+On 24/11/2026 23:17, Todd Freed wrote:
+> PSP associations today are bound to a TCP socket when created. Traffic
+> on that socket is encapsulated in transport mode PSP, and encrypted.
 > 
-> On Thu, 12 Nov 2026 00:34:54 +0000, Alexei Starovoitov wrote:
->> I'm with Stan on this. It looks heavy.
->>
->> How about the following idea:
-> 
-> Thank you very much for the patch and the idea. I really appreciate it!
-> 
-> v1 uses the skb_ext-like layout mainly because of the earlier pushback
-> on a fixed struct [1][2]. This series adds only the three most commonly
-> needed types of RX metadata. A 12-byte fixed struct that takes headroom
-> only when any RX metadata is stored can be a reasonable middle ground.
-> 
-> I would like to hear from Jesper and Jakub before I move to v2.
-> 
+> This series adds PSP which isn't bound to a socket, which allows PSP
+> encapsulation and encryption to be applied to forwarded traffic. You can
+> use this to transparently apply PSP to flows, with help from userspace
+> to manage the tc rules and orchestrate key exchange.
 
-Short version: the RX metadata must travel with the xdp_frame, in a
-format the kernel knows. Fixed struct or skb_ext-like is secondary.
-Jakub, this builds on your "driver always populates" idea [1].
+FYI, this series is conflicting with the one from Alexandre:
 
-I like Alexei's fixed struct, and I have changed my mind. In July I
-proposed the skb_ext-like layout [2]. A fixed struct is simpler and
-good enough. The fields are HW offloads that map to fixed skb members
-(hash, VLAN, csum). The list is short and stable: 12 bytes today, and
-below 24 bytes even with RX timestamp and RX queue index. It stays
-inside the cache line of the xdp_frame.
 
-Our main use case is XDP_REDIRECT into cpumap and veth. There, core
-code builds the skb from the xdp_frame on another CPU: the cpumap
-kthread, or veth in threaded NAPI mode, which we run in production.
-Today the RX hash and the csum status are lost on the way. GRO on the
-remote CPU then puts all flows in one bucket, and veth verifies every
-checksum in software.
+https://lore.kernel.org/netdev/20261122213200.3207385-1-acassen@corp.free.fr/
 
-The values could travel in data_meta, with a second XDP prog at the
-target that calls a setter. We do not want that. data_meta is a
-contract between BPF progs, in a format the kernel does not know. And
-it needs a BPF prog at every place an skb is built, also on veths
-where a service owns the XDP prog.
+Especially in include/uapi/linux/pkt_cls.h.
 
-Jakub, I know your objection is the model, not only the layout [3].
-How I see it: the RX descriptor is a HW ABI. The NIC defines and
-writes it, the kernel only reads it. The xmo callbacks (xmo_rx_hash,
-xmo_rx_vlan_tag, ...) read the descriptor and decode it into one
-common format, which maps to the skb.
+It would be good if you could sync to avoid such conflicts: for the
+moment, the CI cannot validate both series at the same time. The same
+conflict is visible in the IPRoute2 patches.
 
-A per-driver setter must store the value in one of two places:
-  - Back in the descriptor, in HW format. That is device-owned memory,
-    and some values have no field there (e.g. csum_level).
-  - In driver memory, in the decoded format. Then every driver keeps
-    its own copy of the same struct, with the same setter.
-A kernel-known area after the xdp_frame is that copy, done once.
+Regarding IPRoute2 patches, Alexandre's ones were used, but now that
+this series is in "changes-requested" status, I switched to Todd's ones.
+Before sending a new version, please ping me to know what to put in
+place there.
 
-The bigger reason is the direction. When the kernel knows the format
-(fixed struct or skb_ext-like), the xdp_frame becomes a mini-SKB: it
-carries what the skb needs, so core code can build the skb. The end
-goal is that NIC drivers stop allocating skbs, and send the xdp_frame
-into the netstack instead. ice is already close: it builds the skb
-with the generic xdp_build_skb_from_buff(), and then fills the fields
-from its descriptor. Later, GRO can check an xdp_frame against the
-current GRO packet, and skip the skb for every packet it merges. A
-per-driver setter cannot get there. Driver-local state is gone when
-the frame leaves the driver, and core code cannot read it.
+Cheers,
+Matt
 
-Jakub, I agree with you that the driver should always populate the
-area [1]. The difference is when: after the XDP prog has run.
-  1. The prog runs first. Nothing is populated, so XDP_DROP stays as
-     fast as today.
-  2. The prog stores the values it changed, for example the csum status
-     after a decap [4], or a new or cleared VLAN tag.
-  3. On XDP_PASS and XDP_REDIRECT, the driver fills the other fields
-     from its descriptor.
-
-This also fixes XDP_PASS. Today the kernel does not know what XDP
-changed, so the driver applies HW info that may no longer match the
-packet, and XDP cannot change a stripped VLAN tag at all. We run with
-VLAN offload disabled for this reason. A return code like
-XDP_PASS_MODIFIED would only say "something changed". With a store,
-the BPF-prog corrects exactly the fields it changed. This is the
-explicit update/invalidate plan Jakub asked for [5].
-
---Jesper
-
-[1] https://lore.kernel.org/all/20250805172831.213ddd8d@kernel.org/
-[2] 
-https://lore.kernel.org/all/1d5521eb-84fc-4417-a3f5-6366694d160a@kernel.org/
-[3] https://lore.kernel.org/all/20261117161856.6f6c2ce9@kernel.org/
-[4] https://lore.kernel.org/all/20260227153231.78d16b69@kernel.org/
-[5] https://lore.kernel.org/all/20260722113525.34092660@kernel.org/
