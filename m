@@ -1,101 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.225.134
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796090828;
-	b=R9CEPylezJ8pQSl1jfmAusmfqsLk14iTPjss+8p/sOZdEBweaJqdPhqSAemrt1uppSyJ
-	 4/74+c+SBAOflEEUUYEwJ1JjY7jJ7tUMdrsMRoj30NcIRS8CBCeR1BRO9xkuT5e9F9yVX
-	 y/0pPXSQKouW/Bx9dpM4O5wMCHOWSti6VMlErtYBebN7x2a7AyooCW/mS/0iUP/eDFxIn
-	 1/wm5soZSC8ZpP/ssvQ92oQdWnt1drQqfTZ7s1wuum/2p8m0ctmtPy3I7mUtn+bbOKIFq
-	 P89ukhVdniZ9pj0UuOE7KV9qLoGXTDsQU02LPYW14tjXGEJ/8rSoiK34G/WHTcXbUSw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796090828;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=EKbkSWIxocp/9d6hX0Gxd661wQYJnRc4Iuaj7LYMZTg=;
-	b=1SbBM7ge1YqP62qUVm9KnNFj2xRI09pXV8mkbV1/DG+dcXIHZ8OVC3B+dzv+Xtjcs/jL
-	 jMeHvnieMlSrok7QO22XjqWX/6cNSXUFGDl5UdQRX4QTZ046BE3C+SQg/ddC0BEPjNMms
-	 RAq2YLMesigOUjZ5PRvDPfrnIR1AP3xvY01sVsfoj6dZA1ZIhPrHSkG5eRtMRm4JgxU4P
-	 Cw12UAbKysm6ya4aH3KlF4po3AIq344YZ33Hk3PmI7jIsoXz/t+7TATAj9l6fu5BpB8gS
-	 XjoxSfTezVnwXderZPZAna+t/xcnJnqyZkVjTXBLvMKL9u5KISfFMEkw6dGdWS1Eliw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KawCCXuY;
-	arc=fail smtp.remote-ip=74.125.225.134
-Received: from mail-wm2-f6.google.com (mail-wm2-f6.google.com [74.125.225.134])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796092721;
+	b=bawEkC8cqXH8FaBds004S8eoVGfB3S0OcMAsqVBZpYvX7OEHj3skwtMW3Zh8U4HGzK/k
+	 FvWF1hrbq+9VPV1ESRQk07707bh0rEm1rnH25GCFpSA0zYGIlMdfcvSRUgMvbYnyxW8Sw
+	 XRAQls6a3tKXTaLhzmhEaDFKdA+dAbIqEkenH+ik3L23fu04xbxrQ+3JmQ25m2z9nqavz
+	 7rmJ45crue6jU4BuMYANlKbtzWDMj3Eu1lqkRBCUG490gSrwUCKxJMJfwuZeEGFDWDckD
+	 kpqEQsiefNebQ27XSYDMIWsX/rUsyRwEKIADhGm1VO+KicIDdXmu8aRUFd9seUS3Pzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796092721;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=cuHZGN7KRSV5ePQMmmIBrIUK9HamD3Q/faO64j5QqyQ=;
+	b=xIQiUiqM3N5tKWfQSAIyKdPsk24rLq1HhNuTXBjsp5ey4+dkIe37gR7NBQUPVh/B+BOQ
+	 UCAfpt77V/BThFYEHqGlzwM/gRysa7dGcQOIRqWDTwlwV/EGM8VI8KwIhisbsR3jE6yXt
+	 SKxP7buvZ2ZRjg1xX9jOK8/lv6FYaebTENzfGLfGYn/u7mvX+xtZJLk+VBuVrM3SSoG3L
+	 tkrcuhGtDQQWbzJjNyh2+cnIgbRGSRYq+ysdSDzbCdqB4Rd7X4s4ayMD/GP6I8Q+2/rHu
+	 mg3bhewyF6GYmeltPd/x1A2q+c9wK4h49dWKjylfegl0jIW1AJSzZEjnaKKlgBDTGBw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TS5OGyRb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 881C8606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 02:07:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 881C8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2FA0606A325
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 02:38:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KawCCXuY
-Received: by mail-wm2-f6.google.com with SMTP id 5b1f17b1804b1-4bbb6342717so4793795e9.0
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 18:07:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796090827; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ApUfAj1y/SG4dWcXRDRmbY29Q0P2HTiVodz+MEvuu4Vn3GeTUEhCM35QEOiPHcYHO5
-         4IP1x806vcmpRj4A//SnIGtoXsLtrNjpo/l4XeY3N+gGztF5StD77JHrdgm5bQhqNZYr
-         r1sJ6vlHAqJwNl7en7rQ7Zxd6u8eJwHDRzpaUQvS/uAiTCK251/26DdC4m5Y8pNx/ErX
-         Hfy6qapedf5iOLsGo72GbwLgRrtiw904uqFFCJb3xscdJmudZlEiyBkVxuSgaAi7mUJN
-         q3qPMSJeUXh8U9l02qauYvkKrK/FRtWu9HQwHPumOexvx0PWTg0MDMNCA0ISgw9cVbtv
-         Rwbw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=EKbkSWIxocp/9d6hX0Gxd661wQYJnRc4Iuaj7LYMZTg=;
-        fh=ih3fQ57B/6l37YEWUMSiyVQ7qDuCBc87NYEofpqx2nI=;
-        b=UPulqK3/NEaP4sobogxGXLy0fCZSiCZFfVdjKx+yGFmOQneTb4q8Po87B37H22dsDQ
-         R5dQKGtGAYxsWA3/LNcabvAYmXIyauWotFqc4OgMWNzgQSxWKAByrG7BcRWLBajzSLxY
-         CgZx7Qp+CPrPmmaqVUW6rfEJLNfAWU7Fmda536s1ik1D9yfhWLs2IwyOmX8h0PBuTmdO
-         XxInJNzsHjeKnpceoh6YsJZcTK7j+kXp46En2GLsAIBpz8rKiahtgghBjSLZjIg/pb/k
-         ept80Zi28/z3AiTPUDi+vAVwYf2N94K9ZqX9/xrUxDbpSARJobo56O+zF9xrGWVDyP0I
-         W92Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796090827; x=1796695627; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EKbkSWIxocp/9d6hX0Gxd661wQYJnRc4Iuaj7LYMZTg=;
-        b=KawCCXuYW2OO3TRWcYm3Zz9wO1JY0UZyEXSJRx3zx+SW8ISxTEvScf4z2Ivi9WjrAl
-         cmqt1vEHq8zj/yt+7U8BJYhPuoqSHY+ut4tqJwpYEswjLP7uwQNblruR0fHiMxPMjqyz
-         ZlxiH7zMXKFATlVG0hp/R7WRaKv51ytHiykwEb9S4Z/tv3GwzJNsJPmXTT7dNVX+fHhc
-         LsUULyWiUtsqK2bFEB+DrtbeVV48KoP574uB+IZtT8ogNOmfC+ATH3ckpSmmfchSWkUf
-         nOD0I7dy3+o0BguNMUWWNEO+CJTGMaLWMiYcjRYM+I6Y5zvDtPkXFJZPuqmQxyoWlmnv
-         Dx3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796090827; x=1796695627;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EKbkSWIxocp/9d6hX0Gxd661wQYJnRc4Iuaj7LYMZTg=;
-        b=EG+Sm2U5ICNaMLSp6nXxzYul8vP4tQigKfZGNPR69iNeYQfBm0IgN2MMAPN0WxyjPc
-         Hl2H6iCwOUreQd6QONF9jagTt7kFkZHxGPeUk59Mpg0Hiosae0zRpcb9RMiL0t7yBVyL
-         mEEJ1+SjgmyRur2loK4rV6ScGymh6tpKByK/wuhr3zo6GriIH/deTen40I9V6SVMkslt
-         s996h7XXWdd0Vh8/LAewOmZzqaaCnWGvCiO9A92k8KSwcjY+mLtmgcJnO6XnQqyMKREK
-         6/fg7l/97nySUtPDFRrU4+jNy9ncNm/wjivm3LPazTu+GnefsoLiEbxcTvTd1WTQ96V+
-         juZg==
-X-Forwarded-Encrypted: i=1; AL+hErEeMN3idt3E31TVGQaiCAbP+6hOk403oWDldzz5JnYJ6HdybhycV6d9JGWT9c1UsezIoKU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+SuaBpem0SvVtxpCelUVVZ0Sj+rGeafyEkoO43LWA2NKiYmqCy
-	o/PGUYs8s587oycyScc3ZCSNPGloFI7YZyeA77elvXvZEPAimDFja+iLlFQqXhEWBY8c8CsMWkL
-	6zZzqUqGDer/aPV9WsfHrQgShQD9Kv9Y=
-X-Gm-Gg: AZFdTZe45zewWL0KXC2E2iSyHfjQ+VPB3Gjizya10XlI8pC25TXVH26NQSp1nXI9SJ/
-	3vO6ic2GbfNofbfKMvLDkd1lKaduytuTVrVnJ6A0lWfw0UL22OpEFn/M3ME/FiS+3iDI9MT/Eho
-	oY2r+LKusMjnotHNI+jq+pF0png78KZft7/HT+V9mgsGAEVk4ZyNg9wI3DIZ54Om/urPN13bTBB
-	GoFsL0kTwGuqTDfqDv11qYJC0C1Sg6ZZc7IKy9TY/eXbYVKFtlzqlqRHbzoanLa22B+7O3A4fnk
-	+OYiFXe/qwpJC9/ym5x6nJYD8Nkor0cQnwhGNnclbmgVJGadu/VUIpk6kD/KfV46BG4fqqcvvAF
-	751pj6mv3ivuweup4iOb+LWD5XsPcsKQpEpf5PXSDorgm1ORdWqAUm3/HXPB+wJo0g+8S2pdpkY
-	4Fv+ns+VWmzI/rRpO5RlcAwKN8l2M+DE8vT3NNSY0sfegT237jeoklhP0q
-X-Received: by 2002:a05:6000:4304:b0:4b7:6d41:f12d with SMTP id
- ffacd0b85a97d-4b76d608a13mr45687596f8f.27.1796090826657; Mon, 30 Nov 2026
- 18:07:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TS5OGyRb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBDD21F00898;
+	Tue,  1 Dec 2026 02:38:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796092721;
+	bh=cuHZGN7KRSV5ePQMmmIBrIUK9HamD3Q/faO64j5QqyQ=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=TS5OGyRbfGtj3TkyIZcq/VMTXNodKrtMxDhz5Hp6Pk9YH8u11LtacJKpfFwxe2WZp
+	 WXbYZknQCKO3WZ77voGNx+4IaRQM6S9gjKFltddATn/8pDIDuEymA+V7l8sYlZmdyh
+	 RXHmgyeGQixpXNFtWVdInownygEy/wG69ASDbMlaCiC/GYPdpCWizgQ0+kWUa49pe6
+	 mdCf2n/H4cDD8bomAWCMrIzMdTtGb6WDyT/OsHc0i5M+i16JP5fxAmVexPK4OH/FlW
+	 SHYTHeNYoyLR8u8HIcQ7BdUgIjBgODdl730+4wWh2UsDmZWnboIGJiuoTqZXqEeBVC
+	 fZeolc0WKKouA==
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 12629F40067;
+	Mon, 30 Nov 2026 21:38:40 -0500 (EST)
+Received: from phl-imap-02 ([10.202.2.81])
+  by phl-compute-01.internal (MEProxy); Mon, 30 Nov 2026 21:38:40 -0500
+X-ME-Sender: <xms:MDMOawZPAB29hWd0VBe-1cA4w_uSWBvi6hQ4ZjvawuixHDhapX7xgw>
+    <xme:MDMOa2PdN4lQQF9XLAzkwyZUXZEN9TF7XzXY3QKZvjM5_FK5YOFSrokNOYPshdsRv
+    oS7uELlZQMVBi2zKvS4CA5ZcCwwYH4RvEBQ6qnEQRVGHLQ9cFMkgEdqww>
+X-ME-Proxy-Cause: dmFkZTE7YnmrppjgYk7cOl39QfRBg5eCl7/tvcpc8bvwTAA+EXAUxJ/Az85xVnixA0GOve
+    lttICnlJbZUVCLmz57Xj3EFm94bputgQKLQbIav8ZtkZZSK3ZpqXCkQhETB/WuMFBT7dhz
+    eVLvzOmaR72G6EbZeMxrQMcb3xoQig2GvRxaj6v5/9YI1zuWwxq9klaqFBIow4BrZSijRV
+    Aq4Q7gubC5+qT9+QkCBaXcvszjr95aaEfBf6Uo7oCCfb7xd3MAwslGcU3vyoD++Y+73rqD
+    Oy/oqKJVTbKWXPhyRFSJe3okiq0fICb1Cm5Vox7Jv2oE1Yq+yxYJex1yXn5F2do7vqgNdn
+    HJ+ydjKCO/YkB5/fGtayiRU5cxulpkUDsSyNrjkyuDn1Qct9Ez8KX6ZSVHehg+R7qu3r13
+    +1j7R/SOIZxO9ElvoRbmhDzSyhWcPhjlE+rC4X1bNTcmNWoUbyRWeKM0pEBUTjhvWZFmw+
+    kKkJn9bR6CUuDUkeGnNx5Lqkg02t82NqzyfwGKb8MuM5VhVIusQ9Vjm6j1SAA7SyXuxnAr
+    5kNLZi44GF8aq9d8b4x9GXdI+8DyarqZXMg7uueV7Z7v6bCWG4uHvfBnpXNXJxtveIoXH1
+    jFVa+67kQIr5pbz2hNMJzczcl7LXgfFR+91cOraVnJ4D7lueo0gFFcdDzxEQ
+X-ME-Proxy: <xmx:MDMOa48wRdFQNxcq5PWH89lQh9ZcvKj4hN8iU2oc6HBAaDq1hrIDUA>
+    <xmx:MDMOa5fCEqcz-KLIBeUzzsYn0JaZJnS86psn1gHZWEdkwRWdVh32Qw>
+    <xmx:MDMOa8ujo52tqFhLsb4XJyYyI8o4ct56kZxpc2tEjgBrUl5USqJnUw>
+    <xmx:MDMOa622E49hrXXWMWioWDaTnYECrWKjfqQ7yGWCTks8PWHD97fgqw>
+    <xmx:MDMOaxD1tqoL6Y4zh202vpBpkxmnR8vWJ4nntYT8qlV9q9cUnl4jaaTX>
+Feedback-ID: ieff94742:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id DF8DF700065; Mon, 30 Nov 2026 21:38:39 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,109 +77,106 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261009024925.3169077-1-memxor@gmail.com> <20261009024925.3169077-2-memxor@gmail.com>
- <df69ab5d-bc97-4651-8668-a2b3e4bb272a@app.fastmail.com> <DN437OYZ5FGP.20VLV7ZEXQ5YY@gmail.com>
- <5f46d1c1-fdce-4f3b-9d56-675a822b2d65@app.fastmail.com> <DN4X9KVYMONH.VHKD1QED1BUQ@gmail.com>
- <03275761-8de2-41be-92fd-8e3012a87eeb@app.fastmail.com> <DN5K8Y9824AE.3GPOE0WP9ELFN@gmail.com>
- <DN6GS9V7A3HS.1COD0JUQQDHQ@gmail.com> <DN6GXEDDDMGG.16VXQP61BMM2P@gmail.com> <1ba7d551-32e1-4020-b898-502cd9ab8fb7@app.fastmail.com>
-In-Reply-To: <1ba7d551-32e1-4020-b898-502cd9ab8fb7@app.fastmail.com>
-From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Date: Tue, 1 Dec 2026 03:06:29 +0100
-X-Gm-Features: Aa3M54rYlSHdyV49MHWY3xqG-yXHjEFTe9XHdJSA7OFnlojq_vYxExo8M1EXyS0
-Message-ID: <CAP01T74XuUQ7+SNJYAQGxhekcXDxXjPguMzj3tn3dTCrRS=0mQ@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v1 1/3] x86/mm: Resolve BPF exception fixups for
- user address faults under SMAP
-To: Andy Lutomirski <luto@kernel.org>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, 
-	Puranjay Mohan <puranjay@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, 
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, kkd@meta.com, kernel-team@meta.com, 
-	"the arch/x86 maintainers" <x86@kernel.org>, Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: AisSLPdYCdlo
+Date: Mon, 30 Nov 2026 18:38:19 -0800
+From: "Andy Lutomirski" <luto@kernel.org>
+To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
+Cc: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
+ "Puranjay Mohan" <puranjay@kernel.org>,
+ "Andrii Nakryiko" <andrii@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Emil Tsalapatis" <emil@etsalapatis.com>,
+ "Ihor Solodrai" <ihor.solodrai@linux.dev>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>, kkd@meta.com, kernel-team@meta.com,
+ "the arch/x86 maintainers" <x86@kernel.org>,
+ "Linux Kernel Mailing List" <linux-kernel@vger.kernel.org>
+Message-Id: <bb61ebdf-624c-43c9-bca6-04872a66efe9@app.fastmail.com>
+In-Reply-To: 
+ <CAP01T74XuUQ7+SNJYAQGxhekcXDxXjPguMzj3tn3dTCrRS=0mQ@mail.gmail.com>
+References: <20261009024925.3169077-1-memxor@gmail.com>
+ <20261009024925.3169077-2-memxor@gmail.com>
+ <df69ab5d-bc97-4651-8668-a2b3e4bb272a@app.fastmail.com>
+ <DN437OYZ5FGP.20VLV7ZEXQ5YY@gmail.com>
+ <5f46d1c1-fdce-4f3b-9d56-675a822b2d65@app.fastmail.com>
+ <DN4X9KVYMONH.VHKD1QED1BUQ@gmail.com>
+ <03275761-8de2-41be-92fd-8e3012a87eeb@app.fastmail.com>
+ <DN5K8Y9824AE.3GPOE0WP9ELFN@gmail.com> <DN6GS9V7A3HS.1COD0JUQQDHQ@gmail.com>
+ <DN6GXEDDDMGG.16VXQP61BMM2P@gmail.com>
+ <1ba7d551-32e1-4020-b898-502cd9ab8fb7@app.fastmail.com>
+ <CAP01T74XuUQ7+SNJYAQGxhekcXDxXjPguMzj3tn3dTCrRS=0mQ@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v1 1/3] x86/mm: Resolve BPF exception fixups for user
+ address faults under SMAP
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Tue, 1 Dec 2026 at 02:49, Andy Lutomirski <luto@kernel.org> wrote:
+
+
+On Mon, Nov 30, 2026, at 6:06 PM, Kumar Kartikeya Dwivedi wrote:
+> On Tue, 1 Dec 2026 at 02:49, Andy Lutomirski <luto@kernel.org> wrote:
+>>
+>>
+>>
+>> If you believe that the BPF verifier can statically verify that a BPF program doing a PROBE_MEM access is referencing a valid (or maybe only mildly stale) kernel address, then I encourage you and Kumar to drop all of the x86 patches you keep sending, remove all the code that BPF emits to avoid tripping over SMAP, and be completely confident that the kernel will never OOPS or otherwise malfunction as a result.
+>>
+>> If you don't believe that, for example if you think a program might do x = a->b->c where the *a cannot be proven to still be alive and intact at the time that a->b is read, then I don't think that __iomem will save you, and maybe you should not believe anything in the previous paragraph, and maybe you should rethink this.
 >
+> Hi Andy,
 >
+> I think that part is clear to me, __iomem based rejections are useful
+> but not sufficient to prevent the problem you mentioned. I should have
+> been clearer in my earlier reply.
 >
-> On Fri, Nov 27, 2026, at 5:55 PM, Alexei Starovoitov wrote:
-> > On Sat Nov 28, 2026 at 1:48 AM UTC, Kumar Kartikeya Dwivedi wrote:
-> >> On Fri Nov 27, 2026 at 1:18 AM CET, Alexei Starovoitov wrote:
-> >>> On Thu, Nov 26, 2026 at 09:30 AM Andy Lutomirski <luto@kernel.org> wr=
-ote:
-> >>>> Okay.  So maybe there should be a nice patch set to *fix* it.
-> >>>
-> >>> [[...]
-> >>>
-> >>> The main point that it's orgonal to this patchset.
-> >>>
-> >>
-> >> I was wondering whether one concrete improvement could be to emit BTF =
-type tags
-> >> for __iomem annotations in the kernel, then reject accesses on BTF poi=
-nters
-> >> formed using such walks in the verifier, so such programs would fail t=
-o load.
-> >>
-> >> I think in practice, at least for BPF users, this will close the issue=
-.
-> >
-> > That's a great idea. Much better than Andy's 1-3 options.
+> That said, some of the options you outlined would be too expensive
+> (like walking a table at each access) and would just make tracing
+> programs prohibitively slow due to potential overhead. If you look at
+> the cover letter, some programs consist largely of probe reads, and
+> are often used in performance critical paths for observability and
+> statistics collection.
 >
-> Alexei, I've genuinely tried to engage with this patchset in good faith.
+> Taking a step back, we agree that ioremap() pages are also a problem
+> for every user of copy_from_kernel_nofault(). My impression is that
+> exploring a region based approach, so we can isolate ioremap() regions
+> in a range and using a range check to cheaply work around those
+> addresses would be the best fit. I haven't spent time exploring this
+> option, but I'm happy to follow up separately.
 >
-> If you believe that the BPF verifier can statically verify that a BPF pro=
-gram doing a PROBE_MEM access is referencing a valid (or maybe only mildly =
-stale) kernel address, then I encourage you and Kumar to drop all of the x8=
-6 patches you keep sending, remove all the code that BPF emits to avoid tri=
-pping over SMAP, and be completely confident that the kernel will never OOP=
-S or otherwise malfunction as a result.
->
-> If you don't believe that, for example if you think a program might do x =
-=3D a->b->c where the *a cannot be proven to still be alive and intact at t=
-he time that a->b is read, then I don't think that __iomem will save you, a=
-nd maybe you should not believe anything in the previous paragraph, and may=
-be you should rethink this.
 
-Hi Andy,
+As I understand the situation, there's a class of eBPF programs that contain memory accesses that cannot be statically verified to be correct, and eBPF is does not actually trust the programs enough to run them despite the lack of verification.  And presumably the SMAP check (or the range check that avoids it) actually gets hit in practice, so eBPF can't get away with just ignoring the issue, because it will OOPS on occasion.
 
-I think that part is clear to me, __iomem based rejections are useful
-but not sufficient to prevent the problem you mentioned. I should have
-been clearer in my earlier reply.
+I'll assume for the sake of this discussion that it is actually reasonable for eBPF to have a primitive that means, approximately, "read this address and produce either a garbage result or zero in case the pointer is bogus".  (And that it's okay that a malicious attacker might control the result, etc.)
 
-That said, some of the options you outlined would be too expensive
-(like walking a table at each access) and would just make tracing
-programs prohibitively slow due to potential overhead. If you look at
-the cover letter, some programs consist largely of probe reads, and
-are often used in performance critical paths for observability and
-statistics collection.
+Given this, eBPF needs an implementation of the primitive.  Apparently the pointers really are wild enough that they hit user-half addresses with some frequency and they've even hit the vsyscall page.  So I'll assume that they are genuinely completely wild.
 
-Taking a step back, we agree that ioremap() pages are also a problem
-for every user of copy_from_kernel_nofault(). My impression is that
-exploring a region based approach, so we can isolate ioremap() regions
-in a range and using a range check to cheaply work around those
-addresses would be the best fit. I haven't spent time exploring this
-option, but I'm happy to follow up separately.
+And you want good performance.
 
-However, it seems like a bigger change that will require more discussion.
+And there is no plan that I'm aware of to improve the verifier and the tools available to eBPF programs to get actual static verification.
 
-At the same time, getting rid of the user space address check which is
-feasible when SMAP is enabled, and closing the case where __iomem
-tagged pointers are rejected from the verifier, both seem useful
-additions to me. They do not fix everything we discussed but are
-orthogonal improvements to the status quo, reducing overhead and
-preventing potential mistakes.
+So I think this is a catch-22.  x86 could make an arch change (the ignore-bpf-smap-violations thing) that will make most, but not all, wild pointer reads "safe" in the sense that they will return zero instead of oopsing.  But it will do nothing to help the smaller fraction that hit side-effect-ful memory out of bounds.  And it will encourage everyone to forget about the issue even while it's known buggy.
 
-Even if we have to keep instrumentation for the ioremap() range (since
-we don't have potential ways to cheaply activate hardware protection
-on such accesses), that will still be much cheaper (perhaps a single
-branch) than emitting a longer sequence for each load instruction, as
-we do today.
 
-Does this seem reasonable to you?
+> At the same time, getting rid of the user space address check which is
+> feasible when SMAP is enabled, and closing the case where __iomem
+> tagged pointers are rejected from the verifier, both seem useful
+> additions to me. They do not fix everything we discussed but are
+> orthogonal improvements to the status quo, reducing overhead and
+> preventing potential mistakes.
+
+I think the __iomem change makes sense.  Those programs are presumably just wrong.
+
+But I'm not seeing why the SMAP change is actually a good idea, since it just papers over the issue by suppressing most of the OOPSes.
+
+In any case, if eBPF needs a dynamic check for address safety, then it needs a dynamic check or address safety.  x86 has PKS, which can do this (on some CPUs), coherently with the page tables.  And it can be done as ordinary code.  Using a temporary mm will be slow.  I don't really see another option.
 
 >
-> --Andy
+> Even if we have to keep instrumentation for the ioremap() range (since
+> we don't have potential ways to cheaply activate hardware protection
+> on such accesses), that will still be much cheaper (perhaps a single
+> branch) than emitting a longer sequence for each load instruction, as
+> we do today.
+>
+
+Can you explain what the sequence is?  I'm not really seeing why SMAP is expensive but MMIO checks would be cheap.
