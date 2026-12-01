@@ -1,49 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796103006;
-	b=UGFHTVbjN+fvjTADwiC5mZh07155Zrer2prViEDaPCK+KhOhP7yXx9jphZ9A3e/WtITa
-	 0wybGXpM4MP6PhyC6B/lk2iUjphA/GpyZBZLGt/QfweMz8c7k6Cl2z31lIKYzegLbwni0
-	 vpRf7T58Qa17K+XTTpE+ZsftmEcEyhvY480Z3sQvFC1ZQc52poC5+ybOTbgIvu/feLHYC
-	 WGG2JeDyE5w0ziVnguWgB4AVsIuKLCQJEXwbKlnGJDGzV7NC7U3BLHeTwDgH7ShcboMBK
-	 NZ1TivUcU7zTGOIfvMStIkwuIGOY/Z2Jt04OjwFctpp6dI+vlLSS48jzdQ8liPFLQAQ==
+	t=1796103113;
+	b=MBsJszoKLFkqO8HkX8099lkGxP8ZqjiQ6SDBdZQXWTCc+DKFYbgcFPvk0i7pc1iMnK/1
+	 BwVLDm5/J9n95IA3r1ok0OyJ3u34Eg+zwQXxtzMWBSrU7I2KcrP+om7QMAveH03pQO10P
+	 oTcJQPo7heTma3AmbWrPcLOF8XYFzepiFYROX/e73hRmwfLrYO+fFbi/Xm8Sff3hiqp6w
+	 FaZsQ5wrULVATJlZK1e3EC6CRcgT4McUnZVJTy6c6ONcRCCnrUKDDFeySsYGqmDjLcTuB
+	 Q3OWccxo0rnb/OJbo7jdjEEx+dhMPtnDOTtwSPfeNZjQcgvwRCFcMX7Kv6OVETqGiqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796103006;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=6fQkOCnWCzZpZNDWUoC1uQzzqgtz7BLIcmohrHayAKs=;
-	b=lb4+3fxaKyR3MwXjtglJiHT4jSYXJjy906Qs4jqrdmOaHLg5xjrL8i9nt9dLwGk66W/k
-	 5RaCoHLE4NAmJfAyXkimUYoWePYlvgkRXkq5dFJUiS+NN20e151kRE2vRtiRsxROHRTDj
-	 cfAFN56LBPZmybXmiUxHGmgGItMvpZYmfnowSCgB8Fi8jdV1emYif6E2cxYVY/6lUdR/A
-	 UZhvnM/mge6zywmpIngo6tlOtFOzNZMVXcz5mV3Qb3oJJzmiJ3DPK4MC8nS1jSrckKFYK
-	 i1eLKvUL9wRg6I+szs3yuAcnpxEoFDCccLvwM19AY0VES6V4vDORAErdKjOObZsratA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796103113;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=zIHjRM3SVAjY0ODhhsflSRciP/l+KCL/UmyWMlVVpik=;
+	b=h0WIxIt7l6cu1dtIQ24N5ZJsUPQy0FHPz6wdyrcx0KsyVCZJooxcA6kuNpZeJ2K2CE5d
+	 d//7PC48xQAa6kn7qiA3gsJJhnnEjr9UhPYWbCmumsL6PGTODR6ZqcRPVHOtkBVxCu3cU
+	 6+L7MxAX0Umzm70133cck+IFs7IYH3AJem+nSlfI/Lt0841a2xhvR3Gwd9/pdIbOTFPeC
+	 8MhbJ2nmVhznBq9q6lufXzz/jplrATbsOAlWhxer6o3Ok0j6Un8zpPb66E8+axhrEd2Uv
+	 ZAAIndKg/5AW6IV6su+LXS7Su+F/hIx4iyokvlIjvCQg8BviFINxRp9LjvWM7MnZY2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmS4anbZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+X4IL5p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF77606A327;
-	Tue,  1 Dec 2026 05:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96726606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:31:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmS4anbZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7D81F00893;
-	Tue,  1 Dec 2026 05:30:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+X4IL5p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC5511F00893;
+	Tue,  1 Dec 2026 05:31:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796103006;
-	bh=6fQkOCnWCzZpZNDWUoC1uQzzqgtz7BLIcmohrHayAKs=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=JmS4anbZcanX/7QOyKQLrZdPFCC1d54Wp/tm0qH5WGzvCTwxBpnsIUZ41o/atxHAG
-	 KH4VPk2bPuJ3iwGBCCGPdyhoKC8Bq6JGdRuNBJ5Ti7trlaP1lCJdz/2w2K4Y4bCnkQ
-	 M8/o1Z7OicHU6kzyvpHJehwcPfMgCWmV2NvOcAfsYBUIjht6i5wbhnLD6zKYMq4qQL
-	 mi07HESinoueokTe/vSMPJ6g8rMjinEtIvOz2BfopA0q3W/r9r6/bcsESY3MFEdVnH
-	 Yp6ERHYWq4q26+oNpQzoqLMyQcvhZ1S1e2pV5zABpmhsWf5jSLiMx8I8688p6ELnh1
-	 idh77D5gyATyA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3496B38068C0;
-	Tue,  1 Dec 2026 05:30:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796103113;
+	bh=zIHjRM3SVAjY0ODhhsflSRciP/l+KCL/UmyWMlVVpik=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=W+X4IL5p2cQNrYyEnP1KWxzatW+bu+OlaFsijbTYbYonNSEA1nmvVDaNrGRizxSC6
+	 JY+Lpclb91WWtSFdktQN47XlrvjKR3tx08h9LJ/yuDE5aaby9akaRfPKbdZpssaPJK
+	 mcx0X9D6d/4mww7N5vXsqpwb/H5FEBtWgc9IIuSmK2On6DRNBzYm4fWmJKnC2SR/CZ
+	 g9xKYipEImaGT84v33qc3c0/TP6mA4rVqSW8pv75OMn+dCXX7r/D3KW5fxpIBcb1xa
+	 Zf7T6LXtttxVmOKCuhrUiqEc8ZYYCzoaheMhfqtLmvTBA4zlsPV8n8dr0scPm1t0dA
+	 mRdTPXHydp+IA==
+Message-ID: <sashiko-outbox-242601@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v1 24/73] bpf: Record what each call acquires
+ and releases
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
+In-Reply-To: <e20a17a5d172179e6c13276b6fe9747e213a078a.1796099737.git.memxor@gmail.com>
+References: <cover.1796099737.git.memxor@gmail.com>
+ <e20a17a5d172179e6c13276b6fe9747e213a078a.1796099737.git.memxor@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 05:31:52 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -52,50 +59,80 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next v2 1/2] bpf: Reject offloaded maps as map-in-map
- inner maps
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179610300479.21192.18178203665458795202.git-patchwork-notify@kernel.org>
-Date: Tue, 01 Dec 2026 05:30:04 +0000
-References: <20261118161632.177820-1-shlomojune6@gmail.com>
-In-Reply-To: <20261118161632.177820-1-shlomojune6@gmail.com>
-To: Shihuang Liu <shlomojune6@gmail.com>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, kuba@kernel.org, qmo@kernel.org
 
-Hello:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] bpf: under-counted note->held on NULL return in
+  bpf_pad_note_return()
+--
 
-This series was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
+commit 8812639e48841c61905030b2e860b98938bc3bc3
+Author: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-On Thu, 19 Nov 2026 00:16:31 +0800 you wrote:
-> Offloaded ARRAY/HASH maps share map_type with the software maps but use
-> bpf_map_offload_ops and a different object layout.  bpf_map_meta_equal()
-> compares map_type, key/value size, flags and the btf record only, so an
-> offloaded map can be inserted into an outer map created from a software
-> template.  The verifier and JIT then use the software layout on the
-> offloaded object: an ARRAY lookup writes to bpf_offloaded_map.dev_priv
-> and a HASH lookup reads bpf_htab fields past the 320-byte allocation.
-> An offloaded map used as inner_map_fd is accepted too and leads to a
-> NULL map_lookup_elem call.
-> 
-> [...]
+bpf: Record what each call acquires and releases
 
-Here is the summary with links:
-  - [bpf-next,v2,1/2] bpf: Reject offloaded maps as map-in-map inner maps
-    https://git.kernel.org/bpf/bpf-next/c/27ab6f2933c0
-  - [bpf-next,v2,2/2] bpf: Reject maps without iter_seq_info in bpf_iter_attach_map
-    https://git.kernel.org/bpf/bpf-next/c/f3789ae7e900
+This commit records in struct bpf_pad_note what each call instruction
+acquires or releases during the main verification pass, preparing for
+hidden stack slots that landing pads will use to release resources.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
+> index 5c0973e2e2411..657f17f2aaabb 100644
+> --- a/kernel/bpf/pads.c
+> +++ b/kernel/bpf/pads.c
+[ ... ]
+> @@ -1144,6 +1155,278 @@ struct bpf_pad_plan *bpf_pad_visit(struct bpf_ver=
+ifier_env *env,
+[ ... ]
+> +void bpf_pad_note_return(struct bpf_verifier_env *env, const struct bpf_=
+verifier_state *st,
+> +			 const struct bpf_func_state *caller, int call_idx, bool plain)
+> +{
+> +	const struct bpf_func_state *callee =3D st->frame[st->curframe];
+> +	const struct bpf_reference_state *ref =3D &st->refs[callee->entry_refs];
+> +	struct bpf_subprog_info *sub =3D &env->subprog_info[caller->subprogno];
+> +	struct bpf_insn_aux_data *aux =3D &env->insn_aux_data[call_idx];
+> +	const struct bpf_reg_state *r0 =3D &callee->regs[BPF_REG_0];
+> +	int i, nr =3D st->acquired_refs - callee->entry_refs, in_r0 =3D 0;
+> +	struct bpf_pad_place place;
+> +	struct bpf_pad_ent ent;
+> +
+> +	for (i =3D 0; i < BPF_PAD_NR_SECTIONS; i++)
+> +		if (frame_sections(st, i))
+> +			sub->no_slots |=3D BIT(i);
+> +	if (plain && nr =3D=3D 1 && ref->type =3D=3D REF_TYPE_PTR && !ref->pare=
+nt_id)
+> +		add_ref_cand(&place, &in_r0, r0, ref, BPF_PLACE_REG, BPF_REG_0);
+> +	if (in_r0 && slot_ent(env, &ent, st, ref, r0, true) &&
+> +	    can_release_under_lock(env, st, caller, &ent)) {
+> +		note_acquire(env, sub, call_idx, &ent, BPF_REG_0,
+> +			     count_refs(st, caller->entry_refs, callee->entry_refs,
+> +					BPF_PAD_GROUP_REFS));
+> +	} else {
+> +		for (i =3D 0; i < nr; i++)
+> +			sub->no_slots |=3D BIT(class_group(ref_class(&ref[i])));\
+> +		aux->call_brings_nothing |=3D plain && !reg_is_null(r0);
+> +	}
+> +	if (aux->call_brings_nothing && aux->pad_note && aux->pad_note->acquire=
+s)
+> +		sub->no_slots |=3D BIT(BPF_PAD_GROUP_REFS);
+> +}
 
+[Severity: Medium]
+Can bpf_pad_note_return() leave aux->pad_note->held under-counted when a
+subprogram returns NULL (nr =3D=3D 0 and reg_is_null(r0)) while the caller
+already holds references of BPF_PAD_GROUP_REFS?
 
+When a subprogram called in a loop acquires and returns a reference on
+trip 0 (while the caller holds 0 references) and returns NULL on a later
+trip (while the caller still holds the reference from trip 0), the NULL
+return takes the else branch with aux->call_brings_nothing remaining false
+and never updates aux->pad_note->held with the caller's held count (or
+checks it against BPF_PAD_MAX_ENTS).  Once hidden slots are wired up in
+commit "bpf: Add hidden stack slots for landing pads", the call is given
+only 1 + note->held =3D 1 slot with an unconditional store of R0, so the
+NULL return overwrites the active pointer in that slot with 0 and a
+subsequent landing pad leaks the reference.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796099737.gi=
+t.memxor@gmail.com?part=3D24
