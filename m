@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102260;
-	b=IJJ+6uqPJbPWZvwmDFz2u3NMV45L/jmxdOthpRR+QfDc6GZ8Nt/rKI7cNlm9OIs8cNnt
-	 3dmJAxcsxg88vLm3Li9jq+kYMzp3vjlgS7NsJBGSp1XWom+3DvB3B0WC17zYyee2Uh7qj
-	 FYsFtsie3+eoscp5dcMspeZlYJ58puVvXeT28FXD2mbT5bCCIvpSzxTza7kLdymDW5VlT
-	 PIdtv8uSFcM6huMdkx0U56rgJ9FMt7VO+Gy4y1Ghqfslb6HxAlW1GPOLe19YZW1lHCNNs
-	 3zFGAVRImhYJHAeWVV0QvMaxpgeuKMHLGH9xAecR5pwMalia9B2eKjsW/rsgvnoJpfA==
+	t=1796102366;
+	b=LGOK5iFO6q0VDIz+JwEx5vkzyQ2rpTPyH4LN9DX5VrZkR5GH/F2VHAiHztzOPQ2FQpkn
+	 O4snRbKXmnD7ZBnfwuMy0IlCAUTiQ/dFOZFlZSH1Xn6MRKpMfUFiU2dpZhsGssBY/ao18
+	 dzqg36vvEz16re4FLor3tQUgTcyk9XqGwugkWihRjFw3oX12hsDJDa9G0A4mMQRNz92fb
+	 Xyfjk0HGbKsQ/FNfFpX2DQUXQt9JAMUlPsNpMUD3+PNQmtXWmqhITpQ+CAyWJwyscln0+
+	 jPKLs+tqrToX1/ktFGF1NvEnHRWu19moK01wbgofvCykj0x7n5wpdelQER4vkOTND9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102260;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=NPL+8yqLPGWDoTwXkvXfNNyVXQSzzoWUG/6kISBKGUs=;
-	b=ZI1rICuHKo5ERUWm3erVfQmpmlsrmzwDp/qxH1YYA+nR7ZA33D5GpwTF4RgahCkAtpjC
-	 +jVVFylxG9kirM3Jz81diUt0P22nVd3oe2gkLZUEtWkBRh7GzbeB/d4QkFH3E5b0HAA8M
-	 YlsXnkfCqCKDfznzvMvJ6VXYIM8ijVUGbJrk6jcslr776KaS0qHcz1TWsziWqJPZWWMLB
-	 8fzWrqgCNE4/OoBve4fNDiK3iMh464lExNmvkDgfKJgmYDdAFjkX6It2C2eix0DiQZ7QR
-	 k6zu79+Zka5OJ4KhaS1oQximCEVpNnT5LCCfcWP5i7r3MSpz5vjWZ4OuYkmstVz+0PA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102366;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
+	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=aBFaqDqBffN4PjnP5hw+HEsRtoElkknxec6V0T6193k=;
+	b=JaCC059WoWTVSRnDRnuGIOTfN9Lqv3VdPhLq4TSch4gVVPp0OoIvql1JeEmnyNXb66Be
+	 PXPXVMMGSqQxOmevJ4NHC2my/7RhrMBWOdjwxy9qXoK8k1yCqanllXsIzDUCWCA5bTFoo
+	 4/DDSYxeMPWRTooepBtOKqufm4i7AHf4gDIT0roA5NmikgRX8o/3ZE7LE6r4SvJqVa5Gi
+	 GiJEmQ7tkxlZEqaMw+unCyDEJPH2rBP6Ikfpj6V5znGzdrPCcO8f0cY6aDhTuZMsFx+vT
+	 aFmtVA2ZTkT3USCldGvuiIvv/nfpM5SoEj08fH4fE4BcIpRv2aTLr9d6jg+qUxBS58A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRegl0LD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SUZB0IEA;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D14606A31A;
-	Tue,  1 Dec 2026 05:17:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E412D606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:19:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E412D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRegl0LD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B11341F000C1;
-	Tue,  1 Dec 2026 05:17:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796102259;
-	bh=NPL+8yqLPGWDoTwXkvXfNNyVXQSzzoWUG/6kISBKGUs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HRegl0LDaq7fVS0Sx5df6i5QM3gnr/sH85tQlijIBMkNCe19xHvwUNkJt676oK0Os
-	 GckxJwGcpFDQpbW3rjXV0mpmIM21JL8dOsODmM3hsCWt2Jg7PjDA8VgEKs+3SlyK4o
-	 cCAOX4vbDHUnuInDpAySCXP9fOuh38j1htj58ZuCfQ14S+8QS/BA41ToK3nv0ftDAR
-	 hTf8Rv5fty+5JabO3jliQ/yFKgIbsT5L+9u60fiyi5zUAgPQUPHDO6Rtp6AI0SYxCj
-	 PyghZXl8aI1bQneXl73C31RlHOyZF2bySqPn7LWI6llDrpHKQIkLAEVYF4oqWUvuzx
-	 c1+Z695V/K0Vg==
-Message-ID: <sashiko-outbox-242570@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 22/22] compiler_types: Move notrace from inline to
- __always_inline
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Song Liu" <song@kernel.org>, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, bpf@vger.kernel.org
-Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
-In-Reply-To: <20261201042201.3199928-23-song@kernel.org>
-References: <20261201042201.3199928-1-song@kernel.org>
- <20261201042201.3199928-23-song@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 05:17:38 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SUZB0IEA
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0621eec70so81852675ad.2
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 21:19:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796102365; x=1796707165; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aBFaqDqBffN4PjnP5hw+HEsRtoElkknxec6V0T6193k=;
+        b=SUZB0IEAE8gPJpVUpfuka/HUA3CfEEPLnFtH2Vxfl1LtIiO2aMuubXQWwT3J0PVc4F
+         oiLaJHgR4vSIwRRimmcVtNRdk5m89RdIk0/4MzOG7crT2BDMAaBAFIs/sMhYgr3SGvuo
+         nrhDiRQoRP6xFik4mF11Raue1l5ZyMEl5gOs8C7oXMPEN2MniFCwguso2iwhk2ecC1cl
+         vwTdz6Vp4jFqWjtvT8aH6nuWj7ctHDM9j9UjiVH9tylYkKXImqGqbDS/GDeefSXhHRAr
+         sIUlbStTtFJR0cDHDZS7lXBfb+gAf26PUcvH0AENpRq5apvneeRRVDLCkJ/TPFEwatNB
+         SfGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796102365; x=1796707165;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aBFaqDqBffN4PjnP5hw+HEsRtoElkknxec6V0T6193k=;
+        b=SIRzackhdZY7XNSzelYjejMnr6BPG25WOyNn4LJO2wSZS7tNrO1bGJZpQfdeeFQscM
+         1B4YQJVyJUzX4EFUiK51BYJJF0EyFFDfqYp83q08CG4Yos4gEhzz3ki0hEn5KlaWjZXQ
+         l6OiXUQW39dy/EgCe57uAE990PfFHYhNLWQOCuY840o6gpHacTcZiCa8NEefvfk17T32
+         4jvO08S5u1u5tAQNomUTBEdM6sfhSz4plYitEUYLdM+OcEABk19cRNoPsIQj1RJlu5pG
+         gjYoMTLBORarmoM7Jj6aHKOcXdkrpNBvpJ6skqWoMdFpbrZawuRx13Gy4Ii75JK6Xj3J
+         dZwQ==
+X-Gm-Message-State: APuU4Z9Y8NIrc8mCimEDa1exqkOd7xfBK92dyP+ATK+TVi+InwmkY5a3
+	di76EGpjZmunlOZRS2mtfJ97R+RLREhANGqnhohqBzJR6y032u0yPv5E
+X-Gm-Gg: AZFdTZdtQn+SvvSpndAO2EfN8Zuwo1ZIK+juJTnersKoXh1+BS1yUSyhxwlcc0cma8X
+	I6Jl94t/2tONqs2/RPCvjqYKrZh5ANdJ9CJC+4H9zDmyR7JsOba7ekqlWFkf4Jmc54manozCP2Z
+	uuPBwKHcOTT6y9VNoSqhLZQwaTzijSy2IKSDeJDH6h8sVkL19Gk79trAFkYJ8kHN56DsfhmhTJC
+	jDQ7cTSVsGe8+WeV28lV7xDOWY8plFjWl32HKxNLhhy6JpEGdnwat1VXAzHX+lcCv1LFf+ppLcg
+	+KDKDmpAnsvrtFJestVF9QrVLShO1iGrYulTciwqy7JyM6oRRo/OmnDKNVWAJ3O936wlIyzYmVa
+	rixHI/uI3C9MQU11DQBa6km4oEltDiAiPrSfPU41dYSOHe9pB0CxAl51QupPKBCLVZNCsEZzJPD
+	gCeOVLI9npEUaW/XL1dMdtNNwQBvkXR16UeVtuFx3MdCGbDJCb+zPDhEaecvTQzY7YJifzGz1a5
+	tjIDv+6z7rxgYp0M5BE2U1QSLyKjd5O9O4XkJGOZK5fbP9y+nICBRUD15/8dfCZSSRfuhwQ6Qx6
+	yNqeoXwe+jbJ4LkeKLjAR5h2PM/s/YLAQYy+ixuf9VPRbuCGRepimZK9XDuy0IFtK2+WaXkkBRj
+	OKA0d6bn+YJTQnDm1zUA+W+KZOxxROAD8apNIt6Fq5w7PKFWz9NsEZ2IM
+X-Received: by 2002:a17:90a:d2cf:b0:3b3:ffb2:6ae3 with SMTP id 98e67ed59e1d1-3b41c902f49mr37180521a91.32.1796102364831;
+        Mon, 30 Nov 2026 21:19:24 -0800 (PST)
+Received: from localhost ([153.61.198.245])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b56bb13205sm12236700a91.14.2026.11.30.21.19.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 21:19:24 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 05:19:23 +0000
+Message-Id: <DN955F4UGP18.1O0VV0HJGRUQ7@gmail.com>
+Cc: <bpf@vger.kernel.org>
+Subject: Re: [PATCH] bpf: Use isdigit() in bpf_bprintf_prepare()
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Thorsten Blum" <blum@kernel.org>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu"
+ <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa"
+ <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>
+In-Reply-To: <20261121005306.942603-2-blum@kernel.org>
+References: <20261121005306.942603-2-blum@kernel.org>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,163 +103,40 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] compiler_attributes: undefined notrace in __always_inline
-  breaks powerpc build
-- [Medium] microblaze: missing notrace on current_thread_info() after
-  inline change
-- [Medium] compiler_types: missing notrace on powerpc/loongarch local_t
-  and seqlock helpers
-- [Medium] srcu: tiny SRCU helpers called by notrace paths lack notrace
-  after inline change
-- [Medium] context_tracking: missing notrace on
-  !CONFIG_CONTEXT_TRACKING_USER stubs
---
+On Fri, Nov 20, 2026 at 04:53 PM Thorsten Blum <blum@kernel.org> wrote:
+>  		if (fmt[i] >= '1' && fmt[i] <= '9') {
+>  			i++;
+> -			while (fmt[i] >= '0' && fmt[i] <= '9')
+> +			while (isdigit(fmt[i]))
+>  				i++;
+>  		}
 
-commit 5cd366f4e5c4bf3ecfbc5c1521c4971b8756f081
-Author: Song Liu <song@kernel.org>
+The '1'..'9' check stays open-coded.
+The loop in front of it skips every '0', so fmt[i] is not '0' here.
+One isdigit() loop covers both. No need for the 'if'.
 
-compiler_types: Move notrace from inline to __always_inline
+helpers.o builds with it, the snprintf test was not run:
 
-This commit removes notrace from the inline macro in
-include/linux/compiler_types.h and adds it to __always_inline in
-include/linux/compiler_attributes.h so that out-of-line copies of plain
-inline functions can be traced and livepatched.
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index 937a0d7..6bf36a4 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -928,11 +928,8 @@ int bpf_bprintf_prepare(const char *fmt, u32 fmt_size, const u64 *raw_args,
+ 		while (fmt[i] == '0' || fmt[i] == '+'  || fmt[i] == '-' ||
+ 		       fmt[i] == ' ')
+ 			i++;
+-		if (fmt[i] >= '1' && fmt[i] <= '9') {
++		while (isdigit(fmt[i]))
+ 			i++;
+-			while (fmt[i] >= '0' && fmt[i] <= '9')
+-				i++;
+-		}
 
-> diff --git a/include/linux/compiler_attributes.h b/include/linux/compiler=
-_attributes.h
-> index 476c4c560d174..5fdc07b3e380d 100644
-> --- a/include/linux/compiler_attributes.h
-> +++ b/include/linux/compiler_attributes.h
-> @@ -49,10 +49,14 @@
->   * to its docs (and also "warning: always_inline function might not be
->   * inlinable [-Wattributes]" is emitted).
->   *
-> + * The compiler still emits an out-of-line copy of an __always_inline fu=
-nction
-> + * when its address is taken or when it has external linkage. These func=
-tions
-> + * are often used by code that must not be traced, so mark them notrace.
-> + *
->   *   gcc: https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.=
-html#index-always_005finline-function-attribute
->   * clang: mentioned
->   */
-> -#define __always_inline                 inline __attribute__((__always_i=
-nline__))
-> +#define __always_inline                 inline __attribute__((__always_i=
-nline__)) notrace
+ 		if (fmt[i] == 'p') {
+ 			sizeof_cur_arg = sizeof(long);
 
-[Severity: High]
-Does adding notrace to __always_inline in compiler_attributes.h break
-translation units that include compiler_attributes.h without
-compiler_types.h?
+Pls tag the respin as [PATCH bpf-next v2].
 
-notrace is only defined in include/linux/compiler_types.h under
-__KERNEL__.  In arch/powerpc/boot/Makefile, the pre-boot wrapper is built
-with -include include/linux/compiler_attributes.h and without
-compiler_types.h or -D__KERNEL__.  When CONFIG_KERNEL_XZ=3Dy,
-arch/powerpc/boot/decompress.c includes lib/decompress_unxz.c and
-lib/xz/xz_dec_lzma2.c, where static __always_inline helpers such as
-rc_normalize() expand with an undeclared notrace token and fail to
-compile.
-
-> diff --git a/include/linux/compiler_types.h b/include/linux/compiler_type=
-s.h
-> index c5921f1390079..ea7f2a928b4da 100644
-> --- a/include/linux/compiler_types.h
-> +++ b/include/linux/compiler_types.h
-> @@ -230,9 +230,8 @@ struct ftrace_likely_data {
->   * externally visible function. This makes extern inline behave as per g=
-nu89
->   * semantics rather than c99. This prevents multiple symbol definition e=
-rrors
->   * of extern inline functions at link time.
-> - * A lot of inline functions can cause havoc with function tracing.
->   */
-> -#define inline inline __gnu_inline __inline_maybe_unused notrace
-> +#define inline inline __gnu_inline __inline_maybe_unused
-
-[Severity: Medium]
-Can removing notrace from inline cause infinite ftrace recursion via
-current_thread_info() on MicroBlaze?
-
-MicroBlaze selects HAVE_FUNCTION_TRACER and uses generic preempt_count()
-and preempt_count_ptr() from include/asm-generic/preempt.h, which both
-call current_thread_info().  In include/linux/trace_recursion.h,
-trace_test_and_set_recursion() calls trace_get_context_bit() ->
-interrupt_context_level() -> preempt_count() before setting
-current->trace_recursion.  Because current_thread_info() in
-arch/microblaze/include/asm/thread_info.h is a plain static inline
-function without notrace or __always_inline, any out-of-line copy emitted
-by the compiler will be instrumented by ftrace and recurse indefinitely.
-
-[Severity: Medium]
-Does dropping notrace from inline leave the PowerPC and LoongArch local_t
-helpers and the 32-bit seqlock helpers traceable from notrace BPF paths?
-
-The notrace BPF trampoline helpers (__bpf_prog_enter_recur() ->
-bpf_prog_inc_misses_counter() and __bpf_prog_exit_recur() ->
-__update_prog_stats()) and bpf_mem_alloc helpers (unit_alloc(),
-unit_free(), unit_free_rcu()) call local_inc(), local_dec(), local_add(),
-local_inc_return() and __u64_stats_update_begin() /
-__u64_stats_update_end().  Both 64-bit PowerPC and LoongArch implement
-BPF trampolines, but local_add(), local_add_return() and
-local_sub_return() in arch/powerpc/include/asm/local.h,
-local_add_return() in arch/loongarch/include/asm/local.h, and
-arch_atomic64_add() / arch_atomic64_sub() in
-arch/loongarch/include/asm/atomic-amo.h remain plain static inline
-functions without notrace.  On 32-bit builds, __u64_stats_update_begin()
-and __u64_stats_update_end() also call write_seqcount_begin() and
-write_seqcount_end(), whose underlying helpers in include/linux/seqlock.h
-(such as do_raw_write_seqcount_begin()) are plain static inline.  If the
-compiler emits an out-of-line copy of any of these helpers, attaching a
-BPF fentry/fexit program to it can trigger infinite trampoline recursion
-or re-enter bpf_mem_alloc around c->active updates.
-
-[Severity: Medium]
-Should __srcu_read_lock(), __srcu_ptr_to_ctr() and __srcu_ctr_to_ptr() in
-include/linux/srcutiny.h also be marked notrace?
-
-With CONFIG_TINY_SRCU=3Dy, the notrace helpers __srcu_read_lock_fast(),
-__srcu_read_unlock_fast() and srcu_read_lock_notrace() call those three
-functions directly:
-
-include/linux/srcutiny.h:__srcu_read_lock_fast() {
-	return __srcu_ctr_to_ptr(ssp, __srcu_read_lock(ssp));
-}
-
-Because __srcu_read_lock(), __srcu_ptr_to_ctr() and __srcu_ctr_to_ptr()
-are still plain static inline without notrace, any out-of-line copy
-emitted by the compiler will be instrumented by ftrace when called from
-tracepoints or other notrace SRCU paths.
-
-[Severity: Medium]
-Can the !CONFIG_CONTEXT_TRACKING_USER stubs in
-include/linux/context_tracking.h be traced when inline loses notrace?
-
-When CONFIG_CONTEXT_TRACKING_USER is disabled, user_enter_irqoff(),
-user_exit_irqoff(), exception_enter() and exception_exit() in
-include/linux/context_tracking.h are defined as plain static inline
-functions without __always_inline or notrace:
-
-include/linux/context_tracking.h:
-static inline void user_enter_irqoff(void) { }
-static inline void user_exit_irqoff(void) { }
-static inline int exception_enter(void) { return 0; }
-static inline void exception_exit(enum ctx_state prev_ctx) { }
-
-user_exit_irqoff() and user_enter_irqoff() are called from noinstr entry
-and exit paths (enter_from_user_mode() and exit_to_user_mode() in
-include/linux/irq-entry-common.h) and from notrace exit paths in
-arch/powerpc/kernel/interrupt.c, while exception_enter() and
-exception_exit() are called from preempt_schedule_notrace() in
-kernel/sched/core.c.  If the compiler emits an out-of-line copy of these
-stubs, it will be instrumented by ftrace and cause noinstr violations or
-trace within non-traceable entry and preemption paths.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201042201.3199=
-928-1-song@kernel.org?part=3D22
+pw-bot: cr
