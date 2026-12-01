@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102750;
-	b=L4L8sqUzyLxH7/sabduufJGo1YHhxTivzmsvGqKBWW8ZqndejqitqPh6+1Aqiazx+73G
-	 13jSW+9wZ//mF93gL5dx9z+84b2JoPGMXiDoqN6BcTt1ojy2+tKqdD/+Lh3EXeNIgdVHi
-	 CLbGYx5lfjPjGa8qstY2VqHHxyb6vhmIyaUHFHw5cH/PGiUCSLAx7xrt2JV95i5qiWsdK
-	 JGafxCEk1EAlYkYt+rcQ4CyXhA6Yi5avYIKQY9AZohRGpQhz7WfSk16SGIbR8jW5hi3WE
-	 nJzS++0CNSB7mHrbivEOoP3m5QptXrZDhU6bOiuTH9H/BuXF3usE7H1gUTp7UheaU5A==
+	t=1796102753;
+	b=esBELn8s2wbWy5MAI0HnrTUp/3dKmssXXPBcjV3sSiTlNZBTOqM6jOCtRCYCZ8rI8FSU
+	 QqCszTqGciKqzEbAq+QJqo6+qYS+eKI2Jo6RFuG5cVkfopTP6r3MncHYcWCj5RmCtxODr
+	 RG35NdyHmYYRP71IHdJOIqsP5sRW2oVAPp01XNRPnO3y/b+xCgTVHB85Xtd4sYShPXG3i
+	 oOpZKxDl2mxOCKi1NrMUdV0lJ/rSTyfImoW0ppMCZmJfV1Q1aUvTcKEFKHo3k5j4mz3Az
+	 W0Hr/Np4VbRlxB0PVxjYhaROrDl8D9fNLyKyY6HpMBDVeF48JbygBm2NDgRSUkqF4kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102753;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=fTd5V9S6U4e8uZn+g8eUGbj07wOfZez0MMjqx/K+RYQ=;
-	b=w7gUKDPlaea1kMsIQ+S1TBkj9jY5ZcYqWMUgv6MU515XEVto3UZ6QS49BftNmHx5EdzJ
-	 vEzWJlea1Y7XE9qLkQEkfe0YAurs9KDsxBoLyzjgtZhc3paHjuFETTKXmlRcbnjLhXYmS
-	 AN5E6s8pRUX2SDHDgw/b6Jx5jG+VocR2krlgOKA9gMpGxj9FGTTa4VBPOWiLsDG0rLEpS
-	 dP98en0e0nYrF3sWHVQcVItbE7PY7TDXkIT0Vtm8Wm36s6pbAEM4Kd+pAp7g90P72FPFr
-	 fA+Tt3blYYmxZIc1TFLLfnBKWBM7mm440HEVq5nzMEUsfsfu/fS0ZN+aHu+mInnHM/A==
+	bh=X8GlKOAvmwqnTawxlTVI3gPVkAcnMYmUJrteg0+5QC8=;
+	b=CkCe6eED2QkYHufN6x/1cDaSIdYrqpxWJvVKgZ6cMQx3DoOeDCF7uW80sPGmpeIKnde6
+	 Dhc3NHMVVWvvkmK6UcUZJI0JdtOJHzcimtyxt0RkYaTmCF9Lw53A+z+rprypWTZVDXdPk
+	 wL/vF8XlFJ2D03QH1yOqK3Eu6Mk53ITPZ3wuIr0c4GPZxmouJ5KxonE6bxAHsGF3nJfha
+	 T55aNhL7J1Ups7mT7suyMk7E5A5TISTCHhz9XIqi3N2t7HUWBnADH+kAI/qehdErmhu6u
+	 XoESWWzLLwMX5xf9zzkxLoRHOtdDeNcJZCmoz+igoMNkdDaklknU8nNCbstkZIU1KqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEtZdgqo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BqnBYG/r";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B3E4606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:25:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8233B606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:25:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEtZdgqo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F6FF1F000C1;
-	Tue,  1 Dec 2026 05:25:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BqnBYG/r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B4421F00893;
+	Tue,  1 Dec 2026 05:25:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796102749;
-	bh=fTd5V9S6U4e8uZn+g8eUGbj07wOfZez0MMjqx/K+RYQ=;
+	s=k20260515; t=1796102753;
+	bh=X8GlKOAvmwqnTawxlTVI3gPVkAcnMYmUJrteg0+5QC8=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=kEtZdgqoRVDa4Fy/tXJEXq5/qXcpBIiLjoXH25ZhckzbKgWIQTTZ2X8QhAHaDpbkh
-	 LcSEWa73YPnoN5kG3Zpi3IB7J89BGZWeeBHpnieqdliCG5biiGffAj+ZwCsSfCvkBR
-	 3Td2YS4muXUEwExAVT3q7x2svisImT0FZGaHeCk3m7oLHsWBSCxE44hMZ7UAOv0DPY
-	 CwfYgmJaSpY/2SO00wwQlwMt6ofgmnS9AAN6qhizR6dLkn0dSoE7EMFg+Fwcn1O5r8
-	 8/h1rDCwY+tYhakO5Uw0vSuq5dddorWpMvhn+LZ5HivMf6KiUNmtlu9lt3IkLiqBGq
-	 uuvYnCOq9bajA==
-Content-Type: multipart/mixed; boundary="===============1862228995369778653=="
+	b=BqnBYG/rUS3uldwsBr//KjYRsqZUf8/030k2DcNgFaAtfyDaCDGzCkGvgoG+S1qtd
+	 LQc4hHm+8ASBSmSKTh6C3RDdTdq5Q7SnZKHlGtvpom6wggLQfLma/paoSApuRlueaH
+	 spA2iYpEA1xybYYrKfWBtPriSFB/LZWRdZItMMWBBGfSjxQAR/GJ8CCo+qg6kw9AeW
+	 G0ZIEpYa+C8kzINRnGTP8UfnjZ8WZ88BWF7aMONHsX00+IAgtJET/3+/tNhg+9PN7A
+	 jbg30emWD1iuivLaLmjcp9KDHlbS+fZ3USQqpJgH4ym2UryIdGuzTLepP1KYZdfmQa
+	 aPoI65NeQ9ImA==
+Content-Type: multipart/mixed; boundary="===============7894550149598978265=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,85 +49,105 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <fe3df1eda42befab749701a498b87960af3caa55ffa18fe99db779f68d498de1@mail.kernel.org>
-In-Reply-To: <6cfcc9682569a0a297a8b65a8a858d8757cf6c97.1796099738.git.memxor@gmail.com>
-References: <6cfcc9682569a0a297a8b65a8a858d8757cf6c97.1796099738.git.memxor@gmail.com>
-Subject: Re: [PATCH bpf-next v1 48/73] bpf: Find at a site that a frame holds more than a landing pad releases
+Message-Id: <da23c3bb5bbfb07b69c826c5c8172f66d41a55e5eba1ccfd47b71e8eaf3c35f6@mail.kernel.org>
+In-Reply-To: <eb3cae5e701839f5bf7fb0cc0fc0b3dac0bb26a1.1796099738.git.memxor@gmail.com>
+References: <eb3cae5e701839f5bf7fb0cc0fc0b3dac0bb26a1.1796099738.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v1 63/73] bpf: Reject a program whose cleanup pad a cancellation cannot enter
 From: bot+bpf-ci@kernel.org
 To: memxor@gmail.com,bpf@vger.kernel.org
 Cc: ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  1 Dec 2026 05:25:48 +0000 (UTC)
+Date: Tue,  1 Dec 2026 05:25:51 +0000 (UTC)
 
---===============1862228995369778653==
+--===============7894550149598978265==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> bpf: Find at a site that a frame holds more than a landing pad releases
+> bpf: Reject a program whose cleanup pad a cancellation cannot enter
 
-TL;DR: The new early count in visit_refs() may reject programs that loaded
-before: at call sites, the hand-over retry that would move a passed reference
-into the callee is never tried, so loading fails with "too much is held".
+TL;DR:
+- Comment and log text may misstate why a function lost hidden slots (e.g.
+  callee returning with a lock); verifier log only
+- Comment saying only rejected loads pay for the marks may be inaccurate; nit
 
-> diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
-> --- a/kernel/bpf/pads.c
-> +++ b/kernel/bpf/pads.c
+> diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
+> --- a/include/linux/bpf_verifier.h
+> +++ b/include/linux/bpf_verifier.h
 
 [ ... ]
 
-> @@ -1269,8 +1278,9 @@ static int visit_refs(struct bpf_verifier_env *env, struct bpf_pad_plan *plan,
+> @@ -1708,8 +1718,13 @@ struct bpf_subprog_info {
+>  	/* where it is cancelled or unwinds, callees included: bits by enum bpf_site_kind */
+>  	u16 left_at;
+>  	/* in this pass it cannot have hidden slots for these groups, bits by enum bpf_pad_group */
+>  	u8 no_slots: 4;
 > +	/*
-> +	 * Each reference needs a release of its own, also a pointer without a location, which takes
-> +	 * a hidden slot. A loop that acquires in each trip and has no exit but this site is
-> +	 * rejected here: no state of it reaches an exit, where a leak is found.
+> +	 * Of those, the groups that it lost because a state in a cleanup pad for a cancellation
+> +	 * released something of a caller. For the log, see bpf_pad_log().
 > +	 */
-> +	for (i = st->frame[st->curframe]->entry_refs, pos = 0; i < st->acquired_refs; i++)
-> +		pos += !i || st->refs[i - 1].type != REF_TYPE_RES_LOCK_IRQ;
-> +	if (pos > BPF_PAD_MAX_ENTS)
-> +		return BPF_CONFLICT_TOO_MUCH;
+> +	u8 no_slots_cleanup_pad: 4;
 
-Can this early count make a program fail to load that loaded before the
-patch?
+Does this comment match what sub_no_slots() records?
 
-At a BPF_SITE_CALL plan (check_unwound_arrival()->unwind_frame()->
-bpf_pad_visit()->visit_refs()), the caller frame's refs[] can include a
-pointer P that the caller passed to a static subprog in R1 and kept no copy
-of.  The callee releases P on its normal path, but it can unwind before that
-release.
+The writer sets the bit for any reason, not only for a release of a caller:
 
-Before the patch, a state holding 8 located references plus P filled 8
-entries, and P took the no-location branch (plan->no_place = err;
-continue;).  settle_plan() then returned BPF_CONFLICT_NO_PLACE, which
-conflict_of_ref() treats as a reference conflict, so note_causes() set
-env->ref_conflict and sub[s].asks_args |= sub[s].releases_args.
-try_more()->hand_over_more() then made the callee own the argument, and on
-the next pass the caller held 8 at the call site, which fits.
+static void sub_no_slots(struct bpf_subprog_info *sub, const struct bpf_verifier_state *st,
+			 u8 groups)
+{
+	sub->no_slots |= groups;
+	if (state_is_in_cleanup_pad(st))
+		sub->no_slots_cleanup_pad |= groups;
+}
 
-With the patch, the same first-pass state gives pos = 9 > BPF_PAD_MAX_ENTS,
-and visit_refs() returns BPF_CONFLICT_TOO_MUCH before the main loop.
-conflict_of_ref() has no case for it:
+Some callers in bpf_pad_note_return() are about what the callee acquired:
 
-	switch (plan->conflict) {
-	case BPF_CONFLICT_NO_PLACE:
-	...
-	default:
-		return false;
+	sub_no_slots(sub, st, BIT(BPF_PAD_GROUP_LOCKS)); /* callee returns holding a lock */
 
-So note_causes() sets neither ref_conflict nor asks_args, try_more() returns
-false because of !env->ref_conflict, and the load fails with "too much is
-held".  The hand-over that would have brought the frame within the limit is
-never tried.  The same applies to the takes_refs and handing back steps of
-try_more(), which are also gated on ref_conflict.
+A cancelled frame's cleanup pad can call a static subprog that returns
+holding a bpf_res_spin_lock.  In that case nr_locks reaches sub_no_slots()
+with state_is_in_cleanup_pad(st) true, so no_slots_cleanup_pad gets LOCKS
+although nothing of a caller was released.
 
-The commit message says "If it is more than a landing pad releases, the
-verifier cannot generate a pad for that state".  That holds for one pass,
-but at a call site the count includes references that the hand-over passes
-would move into the callee.
+print_cleanup_pad_conflict() then prints "what its code releases of a
+caller may keep func#%d from getting hidden slots", and the stated reason
+is wrong for that case.
 
-Could the early check skip BPF_SITE_CALL states where the excess is
-references that bpf_pad_handed_ref() could hand over, or could
-conflict_of_ref() return true for BPF_CONFLICT_TOO_MUCH when plan->no_place
-is set?
+Should the recording be limited to the release paths, or should the comment
+and the log line say "what its code did"?  Only the verifier log is
+affected, not acceptance or rejection.
+
+[ ... ]
+
+> @@ -3976,7 +4288,9 @@ static bool insn_returns(const struct bpf_insn *insn)
+ [ ... ]
+
+>   * The pass has an error, and a cancellation entered a cleanup pad in it: a state went through the
+>   * entry of a call, see bpf_pad_enter(). That may be so only because two calls are verified
+>   * together, like the calls of count() above with a cleanup pad after them. The error can then be
+>   * anywhere, and the pass that keeps the two calls apart has none. So after a pass with any error,
+>   * mark every function in which a state entered a cleanup pad, for note_causes_below(). No verdict
+>   * rests on the marks. Only a load that is rejected pays for them, in load time.
+>   */
+>  static void note_entered(struct bpf_verifier_env *env)
+
+Is "Only a load that is rejected pays for them" accurate?
+
+note_entered() runs from bpf_pads_note_causes() after any pass with an
+error, and check_pass() does:
+
+	if (ret && env->err)
+		bpf_pads_note_causes(env);
+
+Say pass 0 fails on a conflict at a site in function G that has nothing to
+do with cleanup pads, while a cancellation entered a cleanup pad in
+function F without a conflict.  note_entered() marks F, so pass 1 also
+keeps apart the jumps around F's calls and the loops below them.  If pass 1
+has no error, do_check_all() accepts the load, which has still paid for the
+marks.
+
+The count() case described in the same comment also has the accepted load
+paying for the extra pass.  Would something like "Only a load that has a
+pass with an error pays for them, in load time" be closer to the code?
 
 
 ---
@@ -135,4 +155,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46579809730
---===============1862228995369778653==--
+--===============7894550149598978265==--
