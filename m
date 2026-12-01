@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796103690;
-	b=cOOBHw+5LHs6F3yJ4tosQezm+b4Vfvx7er4uagdem8JxGwFHog9q1OYWoaxhuzYRxGCV
-	 No7jX38bFfT3zN8yPoVG/WmBiQ8ajlKmKJwHHiY6PAgFj+OWidNovNqS3BMHJsSblWLrG
-	 jV0Z6j09T7dGIdNUjQpSC8H4pUQ/eECvPDDmkuGMCzP7VUrAcTrVbAywGrzjveK0nmbNU
-	 NXyR8SzPBgF/xsqjHnAx6zYHx68QY+1CFPiKtcvg9nOQR48uq3ec1Phaioierom/zdNQE
-	 aVI2NBtVCZWGXUtzsXs2acNVxXG3cR7CTqXx9tJufGhbws18v/yAq80jzLRj06kx/aA==
+	t=1796103693;
+	b=SgjiRAuwJz6V8O3aX4xWKFUFAeBGdeud31wKYxdA6WBgKf/Rk2nqqptdZBGzCqmijZs1
+	 ZaFW/PSUyE1uPbKLLopp8nxGnfg8euopokVaYL6PCi1TTrPxoA9EzDELnrh/IPDXnDV+h
+	 cb+CSd8rkA2PZk4wgfAyUtkk/3KGX49Bmq14S0Kd0qFZmfYq/A8V/BGuOtDAOe2Jx73f1
+	 VHjJIt+FVFrYeceQuDQewGiBGps1uL816s9z6AD5bByzdVgJb+x1XIwuIWMVkLkzyg865
+	 SlBiqHET23wQoB/vJg+anYKCdI2kT+/EcGZuIVyfe5jMwCaD7haaYZvp/QEBRWkcdHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796103690;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796103693;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=8VBOemXJPX1RLwQdKfiCs2cZvH6i5I5HuRhEpFiE5ME=;
-	b=qI/T8v6M6orUxvVBmEZDtg2zDGQJbq0hiS155Bl+IvDRhtN09fMj/TcobNPYPptIGzla
-	 RSCAueJGwHZW7A8unErP+IjhkxCXIaS+0f/eBkpQ0mSfiNNL+sWYUBpoc4pOhu20gsy5p
-	 nET5n+9wuSnmzRKlLjJpm3NilYlIV6xuwpFJm2eiWezChaKloKqoLYFLgc19MFl/vVdN4
-	 p4/lOQLkgPWVSbmpjGZQuGIAAvv6yadSt+rUAul/me7gMr0RfBNm4sc6aKR7EEEGrcw3Y
-	 z1IhncG1da8/OAqITV5O0fK4KWFMQoiLduk3zzEUH7nNKrEiEJrwB/uJrG1VmE9I6NA==
+	bh=vfSLjdNRC+nSfFl0n993ki0Uym//IWS4wXyqmQUmyo8=;
+	b=FZ/4xmSirY7nMZOt8zCxeDpbqie3lTt2YS9zpTT3jnhFruZU8YmUg91zH6KsaVNbHvZz
+	 z8bBsV37M3LHD6NcJEkBm2jcFVEfqcwGhiF8C8CQhFnxaMlPUV2LH1nvAcaPzl97mXi+6
+	 57oeBX9H413+KrYL1U48YLSAN78b7Rwhra3G7BSwGJoBxvP/1YliF0qzINo4nDWJb8M7k
+	 CRd1YakqprTxRhUxZ7j+2xrUeACKMOJMBZ/C/cvOQjnQshDQU7o+EF1MMZ8l8c9Y8CVrP
+	 104xJEZlw/LuoCMHXtjQ0ydDwHMRkWQQHrA9rzboSvGBKObr2mjwrAeNDvGhlSJR9ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foqnw76l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmBjGMrB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49F45606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:41:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65CE2606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foqnw76l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70C501F00893;
-	Tue,  1 Dec 2026 05:41:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmBjGMrB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0EDD1F000C1;
+	Tue,  1 Dec 2026 05:41:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796103689;
-	bh=8VBOemXJPX1RLwQdKfiCs2cZvH6i5I5HuRhEpFiE5ME=;
+	s=k20260515; t=1796103693;
+	bh=vfSLjdNRC+nSfFl0n993ki0Uym//IWS4wXyqmQUmyo8=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=foqnw76lcoYFG1IM/koUAJ2oMRiXAklPHiBZ7eeoOCPhrbC6cZTgoUnDcgr3dtHOJ
-	 GrMltnlOwK+XMmZBJmhhVVPotGPfhRsTQbEFLopg2JKtJn2SQlAZp0IGqXpjCcSj61
-	 BqqCnJjmmLy45lgZsQmAyMrN2K2BjuXCuPmdQRcwOfT3mjo6PfT0c4XaeCOux1SVox
-	 0FeUMUJA/C3UIwW1i5Rto8lITIYd4bYIjKJCmtMKttha5KbmggScMg9UkYGxvgm2Z+
-	 O2YvKKcNEGwMa9TmtlIro6C9AyqgHt42yVkIPLeuOfj7DUYNoDN8O5D78Iol7hwCYn
-	 eVNr/ePfZb6xg==
-Content-Type: multipart/mixed; boundary="===============3335678185429316728=="
+	b=jmBjGMrBsj3kVCqZA7ivnAcdsfGiiCJOjiYA0nAfptpuhjnQebzzzWQSGuUSxOv6k
+	 Gdj8OUDiDAE2FjEUvCFbWfnYZMZzNbNSH7cG2Dqe2I4rjjnBBBltMwOL3WvvvgsM3P
+	 BFIx+qFIBSL3NAMcZHJAVRpeYwrU121LHtZvKVexgirKOCux+rVLjcnoDhH4TuDVBp
+	 uagTJAut2+MVkHyTCh+kbEwkVgpuOPaMDLJhitOI+ojFXCh/Ff1rze/xKtooyN3bLR
+	 KtpSHLbbcd1e8l9Kju/x3m8+4Q76IrnRZEnMki75LVoVQiYikm1S4XyzHbgBn2ett5
+	 CUA2+3EnDtaVg==
+Content-Type: multipart/mixed; boundary="===============8505317671849950241=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,31 +49,57 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <58abdd363368a540b12260050911693015034b568da20430de48b4a1b2b42ad5@mail.kernel.org>
-In-Reply-To: <7f9d2815cc3feaddff9dc26e1e877edc8331dab3.1796099738.git.memxor@gmail.com>
-References: <7f9d2815cc3feaddff9dc26e1e877edc8331dab3.1796099738.git.memxor@gmail.com>
-Subject: Re: [PATCH bpf-next v1 64/73] bpf: Find the code that a cleanup pad can reach
+Message-Id: <c47393c0574617f84f8fab7d81713edcd017ee76d4150f3d315adc26b30a3c34@mail.kernel.org>
+In-Reply-To: <34d26948820d3bdbeea1541cc08b691feee86ad4.1796099737.git.memxor@gmail.com>
+References: <34d26948820d3bdbeea1541cc08b691feee86ad4.1796099737.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v1 28/73] bpf: Let hidden slots follow what a subprog does for its caller
 From: bot+bpf-ci@kernel.org
 To: memxor@gmail.com,bpf@vger.kernel.org
 Cc: ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  1 Dec 2026 05:41:28 +0000 (UTC)
+Date: Tue,  1 Dec 2026 05:41:31 +0000 (UTC)
 
---===============3335678185429316728==
+--===============8505317671849950241==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> bpf: Find the code that a cleanup pad can reach
+> bpf: Let hidden slots follow what a subprog does for its caller
 
-TL;DR: The comment and commit message say a function with no exit is "mixed",
-but the code only sets that when an insn is both pad and normal code. The
-wording looks inaccurate and may mislead readers of later commits.
+TL;DR:
+- pads.c: if pad_note_get() allocation fails on a plain subprog return, the
+  caller may get wrong hidden slots, so a pad could release an unheld resource
+  or skip one
+- nit: bpf_pad_arg split from bpf_func_state's comment
 
-> A function is mixed if one of its insns is pad code and on the normal
-> path as well: the normal path falls into a cleanup pad or jumps to it, a
-> cleanup pad jumps back before its call, or the function has no exit. In
-> any other function a frame gets from the normal path into pad code in
-> two ways only: by the jump of an unwind_goto, and through an entry.
+> diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
+> --- a/include/linux/bpf_verifier.h
+> +++ b/include/linux/bpf_verifier.h
+
+[ ... ]
+
+> @@ -651,12 +685,19 @@ static inline bool bpf_trip_is_saved(const struct loop_stack_entry *entry)
+>  
+>  #define LOOP_STACK_SIZE 16
+>  
+>  /* state of the program:
+>   * type of all registers and stack info
+>   */
+> +/* What an argument register had when a frame was called. All 0 if it is no such pointer. */
+> +struct bpf_pad_arg {
+> +	s16 off;
+> +	u8 frame;
+> +	bool stack;	/* a pointer to the stack of 'frame', at the constant offset 'off' */
+> +};
+> +
+>  struct bpf_func_state {
+
+This isn't a bug, but struct bpf_pad_arg is now between struct
+bpf_func_state and the comment that documents it.  The "state of the
+program: type of all registers and stack info" comment now sits above
+the bpf_pad_arg comment and definition, and bpf_func_state is left
+without one.
+
+Could the bpf_pad_arg definition move above the old comment?
 
 [ ... ]
 
@@ -83,57 +109,91 @@ wording looks inaccurate and may mislead readers of later commits.
 
 [ ... ]
 
-> + * A function is MIXED ('cleanup_pads_mixed') if one of its insns is pad code and on the normal path
-> + * as well: the normal path falls or jumps into a cleanup pad, a cleanup pad jumps back before its
-> + * call, or the function has no exit. In any other function a frame gets from the normal path into
-> + * pad code in two ways only: by the jump of an unwind_goto, and through an entry.
+> +	head = plain ? pad_note_get(env, call_idx) : NULL;
+> +	/*
+> +	 * No store follows this return: the frame is a callback, which returns to its helper, it
+> +	 * left with unwind_exit, or there is no memory for the note. The caller gets no slots for
+> +	 * what the frame returns with, nor for a lock that the frame has released for it.
+> +	 */
+> +	if (!head) {
+> +		for (i = 0; i < BPF_PAD_NR_SECTIONS; i++)
+> +			if (frame_sections(st, i))
+> +				sub_no_slots(sub, st, BIT(i));
+> +		for (i = 0; i < nr; i++)
+> +			sub_no_slots(sub, st, BIT(class_group(ref_class(&ref[i]))));
+> +		took_locks_no_slots(env, st, callee->took_locks & BIT(caller->frameno));
+> +		goto out;
+> +	}
 
-[ ... ]
+When pad_note_get() fails on a plain return, does this branch drop
+information that the return carries?
 
-> +	for (s = 0; s < env->subprog_cnt; s++) {
-> +		sub = &env->subprog_info[s];
-> +		for (i = sub->start; sub->has_cleanup_pads && i < sub[1].start; i++) {
-> +			aux[i].cleanup_pad_code = test_bit(i, pad);
-> +			if (sub->cleanup_pads_mixed || !test_bit(i, pad) || !test_bit(i, normal))
-> +				continue;
-> +			sub->cleanup_pads_mixed = true;
+The comment says "No store follows this return".  That holds for a
+callback return and for unwind_exit, but not for the allocation failure.
+That return is a normal exit and reaches the stores that
+insert_slot_stores() emits after the call.  Those stores are built only
+from the notes that other returns record.
 
-Is "or the function has no exit" accurate, both in this comment and in the
-commit message?  cleanup_pads_mixed is only set when one insn has both the
-pad and the normal bit set, and there is no separate no-exit case.
+For the failed return, the branch marks no_slots only for groups that the
+frame comes back holding.  It skips what this return contributes
+otherwise:
 
-If "no exit" means exit_idx == U32_MAX, as in frame_cannot_unwind(), such a
-function has no unwind_exit, so bpf_find_cleanup_pads() finds no cleanup pad
-in it.  has_cleanup_pads stays false and find_pad_code() never looks at the
-function.
+  aux->call_brings_nothing |= !reg_is_null(r0);   (set only in the head path)
+  head->nohold_r0[] and head->hold_r0[]
+  head->keeps
 
-If it means no plain exit, the function is still not necessarily mixed:
+Only the first plain return to a call allocates the note, since
+aux->pad_note is NULL until then in each pass.  The allocation uses
+BPF_VERIFIER_GFP (GFP_KERNEL_ACCOUNT | __GFP_RETRY_MAYFAIL | __GFP_NOWARN),
+so it can fail under memcg pressure or failslab, and a later return to the
+same call can then allocate successfully.
 
-    call g
-    unwind_goto +2
-    r0 = 0
-    unwind_exit
-    call dtor
-    unwind_exit
+For example, a callee returns a non-NULL scalar with nothing acquired on
+its first explored path (state B, R0 = 1), and returns an acquired pointer
+in R0 on another path (state A):
 
-The normal path is {0,1,2,3} and the pad code is {4,5}.  They share no insn,
-so the function is not mixed although it has no exit.
+1. B returns first and the allocation fails.  nr == 0 and
+   frame_sections() == 0, so nothing is marked and call_brings_nothing
+   stays false.
 
-A function without a plain exit only becomes mixed indirectly: its landing
-pads that continue the function are classified as cleanup pads, and the code
-they run then overlaps the normal path.
+2. A returns, the allocation succeeds, and note_acquire() records a REFS
+   note with src R0.  At out: the test
+   "aux->call_brings_nothing && insn_acquires(aux, BPF_PAD_GROUP_REFS)"
+   is false.
 
-The next commit, 696e1c8c75a1 ("bpf: Emit the stub, the entry and the
-remainder of a cleanup pad"), uses cleanup_pads_mixed to decide whether a
-function clears the "cancelled" word at its first insn and gets no stubs.
-A reader who trusts this sentence would expect any function without an exit
-to take that path.
+3. If a site in the caller needs a slot for the pointer (for instance it
+   is only in R1 at a call of a cancellable subprog), subprog_take_slots()
+   gives the caller REFS slots with cond BPF_PAD_ALWAYS, and
+   bpf_pad_insns_after() emits an unconditional "*(fp - off) = r0" after
+   the call.
 
-The comment also contains a second paragraph that repeats the claim as "any
-pad of a function that has no exit".  b27a88cc13c8 ("bpf: End the path at a
-call of a global subprog that never returns") removes that second copy, but
-the first paragraph keeps the sentence up to c916df4614a0, the end of the
-series.
+4. On the runtime path of B the slot holds 1.  plan_take_slots() added the
+   slot to every pad of the subprog, so a pad reached on that path calls
+   the release kfunc on 1.
+
+Before this patch, B's return set
+"aux->call_brings_nothing |= plain && !reg_is_null(r0)" without allocating
+anything, and the later aux->pad_note->acquires test removed the REFS
+slots.
+
+Sections fail the same way.  Take a return without the section and with
+R0 == 0 that fails the allocation, followed by a return with the section
+and R0 == 0.  nohold_r0 stays 0, subprog_take_slots() picks
+BPF_PAD_ALWAYS, and the slot is set to 1 on a path that holds no section,
+so the pad calls rcu_read_unlock() or preempt_enable() without a matching
+lock.  A lost 'keeps' does the same for a 'takes' clear: the slot is
+cleared on a path that still holds the resource, so the pad never releases
+it.
+
+Should this give the caller no slots for any group when plain is true and
+head is NULL, for example:
+
+  sub->no_slots |= GENMASK(BPF_PAD_NR_GROUPS - 1, 0);
+
+Or at minimum keep "aux->call_brings_nothing |= plain && !reg_is_null(r0)"
+on this path?  The branch is unchanged up to the end of the series
+(c916df4614a0, "sched_ext: Treat a cancelled program as a scheduler
+error"), and I did not find a later fix.
 
 
 ---
@@ -141,4 +201,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46579809730
---===============3335678185429316728==--
+--===============8505317671849950241==--
