@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100099;
-	b=Ry8fK7zcmmhwnl30lZaDLZcV349Mretm3QQwqlzqEZ7FohPlmC2AWuzycAvaV3ya/E5n
-	 a1sn3LLEQ5GZGuWEKevYBq5knsb0Xj5iz1gkdxGftlwCNO/wrtxE8QxOSk36xIV40lXPG
-	 KB2LErRtWuTNQZ1dMHqNjI/Vxcckd4Phye8N38Tx3keBGELkE8StkMnCPB5ecmX3X4GkY
-	 y4bqFQIZK+wZhf/kOaAaZDQ6Y5R9YKh6SifhTUM9J1uIz6nyBpcIgCL/jhEQyNxuaVOny
-	 XCQYj5siM2wdWgj99KhRamAm4sAkP6GF6hc69DCydfkmYeX3Iqy/153EXkBcT3V9iSw==
+	t=1796100101;
+	b=LPbKzvLGufTR7xKuGT+CvUdFzgbaxgxskEpWm5UBtPwwJYPr4G70KZ5mdVsTeZ47lDXW
+	 ZtnNY0rq26flyoNw/otNGNuqA8cT96OTDqqK6YC5DTc5Er7S9c6JCy5ukUZ0LF/Byo6gP
+	 UJM5YW4+0SpxE1vp0OV/2i2uP7XrF+cdfz1cg0E64QMKfsjifG39aooanfGbgfsOkxlzK
+	 uErdMd7Q4JLMJMiYnFO0J7YXY0WYm7iAEH/U+KomKoYhT/eZphTOqBuprfrYDHBoSO9ak
+	 6FQca8SSU1jP5OBM49MdBVlffzdUqrJP5yAeFeNtQk115jLlSzHbNC74AcaQLegsNDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100101;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=73tXi9L2wxpsmFSw75+iE1PCbrWx0EBNtCDEvrvW4uw=;
-	b=OasOf0cznUho/fJCyxKjZw/VA1eqObKXi7rIKVgW90Y0SVANV9fg53M6w/yZESku6Wv4
-	 suiNp8IgboVfpQ4U36x74wCrwI9lKa2OkRtzF3vDgzBLqBtYwiWsgx6OOaCBCBRONO4Oh
-	 LS7CKIuF0OYK1ur2phFrKE+kxLkRC3bphAkRMwg2+TutsAwDZkTanlzdDEOAqYQDxA51c
-	 wEP68atAmSyxzrvGKBqqiLw2DCamuqfIsmqeJ+AlkvZ0J8/i8gJZOaPQZaYXuiL1EdMV0
-	 3X8ANaWB4njcnkPDGpRlXnvjEcyQyHSUUfiiD+Qun73WZezdrqh+Y0q6cfkyTahSeDQ==
+	bh=FB5rWcZowkKNwm3K/M6CbxFOwRR4SgfpiUSIl5xoLU4=;
+	b=gvBgoYcbVWSOm0eKU2qIaJwp5OSaqk+gCSOW9vqa/N2ysAHD6dXaY1J7iA7dpgfujKio
+	 BKotZ4AVa2Bw8txmNZl2Ph+lf6V/89iLLVzIZrTzboRrX+95ZxOvdjSwspuS2PN+zHiSq
+	 asxuQps6UPTPoTU8xfrGjoG5iYNEqHjSuY8xUwF8HOfvRfN8Vd3eoRTrH5EjTuzjmo2el
+	 mqc264NjOdi61YJnAhh4H8Pxa9nhUj8C+aXs7AoGnwtuyx+J6KpQ3nmnvBGu3p+0iqr2z
+	 INm+/wRA4dDbDPj4S31RO8lsNPlHMygjsNpfqe7JIVT+TM6oOBm1lY8pagyca7m6mOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wEHAPT6d;
-	arc=none smtp.remote-ip=74.125.231.201
-Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aRFieutk;
+	arc=none smtp.remote-ip=74.125.231.130
+Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE42F606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:41:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE42F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72CE1606A320
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:41:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72CE1606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wEHAPT6d
-Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-57ec8937737so515811b6e.0
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:41:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aRFieutk
+Received: by mail-oo2-f2.google.com with SMTP id 46e09a7af769-862a50e0f92so1882948a34.1
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:41:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796100098; x=1796704898; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796100100; x=1796704900; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=73tXi9L2wxpsmFSw75+iE1PCbrWx0EBNtCDEvrvW4uw=;
-        b=wEHAPT6dhUM461sLNptjIjwJo7k+TSOJYryEv0Bk5TSeyOYmFUTLGgcOQEWHAVQBMk
-         bqZvH9qxA+wzFa75PYy+qnTcLnADm01KU8NTunx3f+IJSrZD3iI85qa0/Z4VEilUtyNZ
-         5CjmEdkCgUvOSpdNWVoSY7XP2mrqzAcPNyYgxlW96Dykm3IaL4W+l+if/QtrEAmy4CIz
-         AwlZxdrPOITN1eByKj0K9lgz5s7KwM16SYoF78Tp+GWPOPDuaxyGSqi/8LhyqeN2b4w5
-         /BsrC1k+oQzLlsumwN9JVlRCkSmjziiIElyHEr6RDzIKpR3clc8Kl50izbdlkVwQcwXV
-         eSTQ==
+        bh=FB5rWcZowkKNwm3K/M6CbxFOwRR4SgfpiUSIl5xoLU4=;
+        b=aRFieutkidWpstzJ+1GkYXjlQTVNdqK4wvOZbmgepzLHfI7jiZAXmacUFYrUnX08vQ
+         nkr7pysHsOn/8HYqpJhJnGZuxVPnDxqpRgTilrMdowxKFpWK86pj+kiQxq+6538xa5Bt
+         oW+0ecicWRRfV28DEPIckFVEMMEfIunIH0Nwj5lMuZXAZQXc42FTLyXq/46zpUqdA8kZ
+         Gp+XPbNMnG2nf7CswHh0pR9hlCpqPDPIiUcYsogZLd0VwpZEYhw7lipyj7is6FduaA+2
+         THMngxMEn/aaZbsluAfK3t7LKwIz80dB3BHlZlkOYRoJAen1W37JJNaQt+UlXBfpSSWO
+         0JCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796100098; x=1796704898;
+        d=1e100.net; s=20260707; t=1796100100; x=1796704900;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=73tXi9L2wxpsmFSw75+iE1PCbrWx0EBNtCDEvrvW4uw=;
-        b=xJiWCv/vso0+U7WDJQMc53vMMP7UzG8bGtZvh6VsJ1j6bJ3Kugp1+z11ol1/RzHzG8
-         qxlK082sbZURNfhd6UK1AMm1fKaFiOTMn0FwmWVACZh5QYyg1RH36ufBfaWXcyviWBpE
-         0++bnFCrIjfLAbxA/PSg50poEjV3VtjukZjKrlFQj6UPbrPLreup/GCAmX4S9h/4XcAd
-         NAQRwmclGVaCwVaFjhVONFDnxcJWn9cm+5Tt1Tnp0PlzXviFi+/Ij8QmRqWK8RW9PQsl
-         RIa5x2m7ss0GPWiDC6DXgIzl53yzf9TZsnaDf/yUVScZiakoEBvLi/tlS0L0nzUQLS/Z
-         /49g==
-X-Gm-Message-State: APuU4Z/LAyPp5M/oc4QJHdTzq3J+GWud1Z/qYzh6N7FsZ+P4RcVvLHb3
-	YQYZjlvS4EpM8cGO+DRcTG9NI80/uKlSNP2+QkaDpNi7SY55zYKe3skG8lFulgxcEE8=
-X-Gm-Gg: AZFdTZdVxf6WSRavqfM2Utce+p34ev43rrJx8hzThPxj63ShWtZJbWNqtxrO11sGw3u
-	Usy8oXfD9n/8SsqpKivJ5biCfJZJQuQo0GLkJ1Yt+aL1Rxjvq9aolNY4zFE7a61nRfShhDW0bAf
-	dGFQ44okD2tXocqtAq/lC6j26GjPyr3t8qMLiWButJ4RXyx43flObc6uZ9SiLAEkf+ssCCnuY1S
-	ixhNCDelizgZxr/yEgItF1Zrd8KPaj6lKvQjgJ8IbDcadNrtJSUdUrhNu5QgeXz42BH/q+Qhr2/
-	9GgRQznpoT5O3gUxFByEG5u7g4IyYw+KNBn4LbzY/W11g8Jsv0M65M3BgtvM8ob1js8oq+MMiBP
-	u45V8bChGda95m5Ne4uZVMS7eqtESc6IozWsXCEhKz1tRub6YUtxJ/MbYGHlMT7LgSJOLTJf0bE
-	RmnAOjZoMwLq4w0Kw3LgpoNp9OcwyvAaT+obhb6VCnoh3UKUxF4c5aVK6ibdHtJxsoLXD3rmwOC
-	kKT51Em/cHaigNF/x/1DefMjESpopyCauN0IKIC4WUB6kRsEpNf0EBFE0oND3K4dEay1jAj9JK/
-	u9tox8fs56DWwgV6PhJuzpQNuAR1CuWDjS7r6LzlD2QSXzvxFYjGwwYRKdTMaKFKGfqb5N/lcWE
-	/f+wLknhMxpgUr9IAZkNCo/1TPh6PNfb0ZbE6+ehuK9fsf1jW9sdZuS9UhQ==
-X-Received: by 2002:a05:6808:19a8:b0:564:36f8:ee76 with SMTP id 5614622812f47-57a06b269d2mr34635379b6e.7.1796100097777;
-        Mon, 30 Nov 2026 20:41:37 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:40::])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a34763004sm25319830b6e.8.2026.11.30.20.41.34
+        bh=FB5rWcZowkKNwm3K/M6CbxFOwRR4SgfpiUSIl5xoLU4=;
+        b=Zfyjq33tuZVzQK8KCI59e/nFGr9ysjaz9jP2dYAC2oXkea3TQDPs0xI5fA7tSFXxwC
+         Ls7SazdN1YTZMhZwZctSuN719yNCdt4aH9dJMwuuckZ5YbTR4iQ0BgP+ybaaX6D+HnU3
+         jOVAISbN3uENzdMq/oyGsY26u+2jgY3XCEZWEA5yEgyCC3R/PNSF3EZyBgFBhoc/1V2d
+         RCws98LVGPcZP3JqQ1Plj5wQIt8k2ETHZ5PY1I5WCQMDfG4aPGx/yloBjbUaEGVDThfR
+         i+dhWL71cpzeUTBRPNSJJDfAnMQkfKz30bpWHWFo3TxV/2qJ75ipgC4hITO+wzKB7iys
+         6vxA==
+X-Gm-Message-State: APuU4Z8vj3ACW59S9LbxECxr6Vecy+j37r9RMHqKj4QCW5HX+522a/dd
+	ueLu2zat8NkEX+sXVJ8GeH+BcbuUv5TzAHHc/OEO54Mt3+bHF5Nt+xU9uJLSqgcIvFc=
+X-Gm-Gg: AZFdTZcq6lXJp8gOaa9XZoVXF/ueKBcCAC2fFsaiykYYJvMKk6S6mHiPyIzBI5JVJvj
+	WDxJSy6bNLmETcjAVKeJUiSQa1sa9dhvOWkZ8R3MtbBeF33rCzO4dUdOJEUVxG/HCvV7zlk4IcX
+	y8rmzNahAzKK2VRY+DVA5CT85xrMFvXmHu+5KmC+wMfk3GFP8CvdEo1fyW+ZA8q3QuGfHFU2aiP
+	tVA1/9io4fLUSuF7Sd53CWpjryXv2HW2/MrjQEvTw+m7GufvluXrjrlep8sqYi7Xz9ZIyLW0AiH
+	ST17W6p37ErAFYQHrXHiGPoMQeAlXfGPDJImTbf6Mpy8VWgImYr1NnkcP4oldq/FvsVvV3UM6LF
+	KkZ9Ah5Rdt2U4zAcYHKRPxaxxcHBPbYqKpVrK75UB6RYXxpyRiAZ3+SctHwVNELP62C4qbDW6+W
+	/Xg7mcsQQUUTWaX20di9n3hn9XfXx88KLhF5JiZCzYYWxRP9ENyRwbJ9ofXfoWp3Y5dY3xw86tn
+	vEiu9TDIlHZEP2Bo5A3QYS8obSicJT2kQ2YGHiIkbEfKXEaQNpfJXO1pf722Qw0ZIGvF1jnGtRY
+	MEQV2+Uug9pDXXmI+qc9NpJk7fqFwIsoI4H3/0wQIRQAvmbB+9lFdo7vX4KGNEm6Yzk6srEruiM
+	vF03oFUPDVwmLbnH6yKtXXUmxE0BzkZXXStE=
+X-Received: by 2002:a05:6830:7181:b0:804:d4b0:a36 with SMTP id 46e09a7af769-86315922242mr38988212a34.27.1796100100518;
+        Mon, 30 Nov 2026 20:41:40 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:c::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168f6d9asm26640864a34.17.2026.11.30.20.41.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:41:35 -0800 (PST)
+        Mon, 30 Nov 2026 20:41:39 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 31/73] bpf: Give a callee a hidden slot for the reference that it is handed
-Date: Tue,  1 Dec 2026 05:38:58 +0100
-Message-ID: <2a0ba738d3b79890759270c0f02f510ffbb28481.1796099737.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 32/73] bpf: Give unwind_goto a 32 bit offset and prepare it for arena accesses
+Date: Tue,  1 Dec 2026 05:38:59 +0100
+Message-ID: <2a69678e18dae2f7cecaeca35a5c461c6989de42.1796099737.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1796099737.git.memxor@gmail.com>
 References: <cover.1796099737.git.memxor@gmail.com>
@@ -103,414 +103,290 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=19733; h=from:subject:message-id; bh=jhK8eOZBRKen/cUousPaPKOSKs9mJB7fDn5R1riJACk=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb/5bxtQzi39IfX5h1rLcZLEVv5LwqYsSrww0JcxXhV9O ORnZUcrCIMbFICumyFLyfx+T8YnK34G2y7hh5rAygQxh4OIUgIlsaWVk+CqveTzn/dcokbdaHYqP/X 0ELKRq/B9MDfef9NXzWZiDMiPD3F/9uwQ3LF6weu6rSMF99/UcFrOL+5w4o/+lM+PhjHtH2QA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12419; i=memxor@gmail.com; h=from:subject:message-id; bh=XJWosvxNXqXf+3RBwTiO6CaeljIZns4pfwcHpqLw6MM=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb/4fKykzlxTLLTandvnOf9rydXrMlh/XUpeymS/TqPlZ vS6so5SFQYyLQVZMkaXk/z4m4xOVvwNtl3HDzGFlAhnCwMUpABOxOMPIMGnjrTuCF6uPqTHwXijRWT n1+b09dUcCGmpvM7NcDSq04mX4H51mnL9awv8Yk7bJrueb0yo9PefeuMbP1TXXwMY6ZIMXFwA=
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-Currently a function that owns a reference which its call hands over gets
-no hidden slots for references, because no insn of the function fills a
-slot with the pointer. So a callee is rejected when it can be cancelled
-where its paths with and without the reference meet, or where no register
-or stack slot has the pointer:
+From: Alexei Starovoitov <ast@kernel.org>
 
-        static int consume(struct task_struct *t, bool put)
-        {
-                if (put)
-                        bpf_task_release(t);
-                do { ... } while (!p);
-                return put;
-        }
+Currently a program that faults in an access to arena continues: the fault
+handler skips the access. The kernel is going to cancel the program there
+instead. An access to arena will get an unwind_goto after it, like a call,
+and a fault will go to the landing pad that the unwind_goto names. Nothing
+emits unwind_goto after an access yet. Three things have to change first.
 
-Give such a function one more slot, which its entry fills from the
-argument register. Its release clears the slot like any other, and its
-landing pads release through the slots:
+unwind_goto has 16 bits for its offset. A landing pad stands after the
+last insn of its function, so it can be more than 32767 insns away. The
+patch list then relaxes unwind_goto like any conditional jump:
 
-        consume:
-                *(u64 *)(r10 - 8) = r1
-                ...
-        pad:    r1 = *(u64 *)(r10 - 8)
-                if r1 == 0 goto 1f
-                call bpf_task_release
-             1: ...
+    today                           with this change
+      call foo                        call foo
+      unwind_goto +1 ---.             unwind_goto pad
+      goto +1           |             r6 = r0
+      gotol pad <-------'
+      r6 = r0
 
-The store at the entry runs however the function is entered. So the
-function still gets no slots for references, and is rejected where it
-needs them, if it is entered anywhere with nothing to hand over:
+unwind_goto itself is no code, only an exception table entry. 'goto +1' is
+code that runs each time the call returns, and after an access to arena it
+would run at each access. Add a second form of the insn: BPF_JMP32 |
+BPF_JCOND with BPF_UNWIND_GOTO in src_reg and the offset in imm, as in
+gotol. The unwind_goto that the verifier adds has this form, and
+bpf_jmp_offset() returns the offset of either form. A program cannot use
+the new form: the verifier rejects it with "unknown opcode e6". The
+unwind_goto of a program keeps its 16 bits.
 
-- by a call that passes a pointer which the caller does not hold,
-- by a call that is verified separately from its callers,
-- as a callback or as an exception callback.
+The pass that zero extends 32 bit results appends insns to the insn that
+writes the result, such as 'w0 = w0' after a cmpxchg. They would stand
+between an access and its unwind_goto. A JIT keys the exception table
+entry of unwind_goto at the end of the native code of the insn before it,
+so a fault in the access would not find the entry, and the access would be
+skipped. Put the appended insns after unwind_goto. The landing pad does
+not need them: an access that faults has not written the register.
 
-A hand-over is no longer free at run time for such a callee. It stores
-each argument that it owns at its entry, and its release of one clears the
-slot. A callee that needs no hidden slots pays nothing, as before.
+jit_subprogs() counts the exception table entries of unwind_goto, but it
+runs only for a program with subprogs. An access to arena needs no callee,
+and a program of one function would fail to load. Count unwind_goto in
+bpf_convert_ctx_accesses() as well.
 
-The caller and the frames above it get no slots for references, as before:
-a slot of the caller would keep the pointer that the callee releases. If
-the callee passes the pointer on to a function that releases it, that call
-clears the slot which the entry filled, like any other slot of its caller.
-
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- Documentation/bpf/verifier.rst |  6 ++-
- include/linux/bpf_verifier.h   |  7 +++
- kernel/bpf/pads.c              | 92 +++++++++++++++++++++++++++-------
- kernel/bpf/verifier.c          | 77 +++++++++++++++-------------
- 4 files changed, 129 insertions(+), 53 deletions(-)
+ arch/arm64/net/bpf_jit_comp.c |  5 +++--
+ arch/x86/net/bpf_jit_comp.c   |  6 ++++--
+ include/linux/bpf_verifier.h  |  1 -
+ include/linux/filter.h        | 14 +++++++++++++-
+ kernel/bpf/core.c             |  4 ++--
+ kernel/bpf/disasm.c           |  4 ++++
+ kernel/bpf/fixups.c           | 28 +++++++++++++++++++++++-----
+ kernel/bpf/liveness.c         |  9 ---------
+ 8 files changed, 49 insertions(+), 22 deletions(-)
 
-diff --git a/Documentation/bpf/verifier.rst b/Documentation/bpf/verifier.rst
-index d2ea1b4c2a61..447df36c380b 100644
---- a/Documentation/bpf/verifier.rst
-+++ b/Documentation/bpf/verifier.rst
-@@ -1032,7 +1032,11 @@ with ``unwind_exit`` while it owns the reference.
+diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
+index fe41871e3d1c..00667ce5303c 100644
+--- a/arch/arm64/net/bpf_jit_comp.c
++++ b/arch/arm64/net/bpf_jit_comp.c
+@@ -1768,7 +1768,7 @@ static int build_landings(struct jit_ctx *ctx)
+ 		}
+ 		k++;
+ 		emit(A64_MOV(1, bpf2a64[BPF_REG_0], A64_R(0)), ctx);
+-		jmp_offset = ctx->offset[i + 1 + insn->off] - ctx->idx;
++		jmp_offset = ctx->offset[i + 1 + bpf_jmp_offset(insn)] - ctx->idx;
+ 		check_imm26(jmp_offset);
+ 		emit(A64_B(jmp_offset), ctx);
+ 	}
+@@ -2455,9 +2455,10 @@ static int build_insn(const struct bpf_verifier_env *env, const struct bpf_insn
+ 		break;
+ 	/* unwind_goto. The verifier expanded may_goto. */
+ 	case BPF_JMP | BPF_JCOND:
++	case BPF_JMP32 | BPF_JCOND:
+ 	{
+ 		int ret_addr = ctx->idx - 1;
+-		int target = ctx->offset[i + 1 + off];
++		int target = ctx->offset[i + 1 + bpf_jmp_offset(insn)];
  
- Where a call hands over, the caller and the functions above it get no hidden
- slots for references: a slot of the caller would keep the pointer that the
--callee releases. The callee gets none either.
-+callee releases. The callee can have them. Its entry then stores the argument
-+register in one more slot, however the function is entered. So the callee gets
-+no such slots if it is entered anywhere with nothing to hand over: as a
-+callback, by a call that is checked on its own, or with a pointer that the
-+caller does not hold.
+ 		/*
+ 		 * 'bl foo; mov x8, x0' is in front. After the call of a subprog
+diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
+index 4a934bab9c79..4d4dd004df20 100644
+--- a/arch/x86/net/bpf_jit_comp.c
++++ b/arch/x86/net/bpf_jit_comp.c
+@@ -3491,9 +3491,11 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
  
- A hand-over does not help where the caller needs a hidden slot at a site of its
- own. There the call clears the slot for the callee::
+ 			/* unwind_goto. The verifier expanded may_goto. */
+ 		case BPF_JMP | BPF_JCOND:
++		case BPF_JMP32 | BPF_JCOND:
+ 			if (!after_call_len) {
+ 				err = add_unwind_exentry(bpf_prog, image, rw_image, &excnt,
+-							 addrs[i - 1], addrs[i + insn->off]);
++							 addrs[i - 1],
++							 addrs[i + bpf_jmp_offset(insn)]);
+ 				if (err)
+ 					return err;
+ 				break;
+@@ -3515,7 +3517,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 			EMIT2(0xEB, after_call_len + 5);
+ 			memcpy(prog, after_call, after_call_len);
+ 			prog += after_call_len;
+-			EMIT1_off32(0xE9, addrs[i + insn->off] -
++			EMIT1_off32(0xE9, addrs[i + bpf_jmp_offset(insn)] -
+ 					  (addrs[i - 1] + 2 + after_call_len + 5));
+ 			break;
+ 
 diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index 0f68e01ce036..79b0d5f7d4fa 100644
+index 79b0d5f7d4fa..f03ecb8fe288 100644
 --- a/include/linux/bpf_verifier.h
 +++ b/include/linux/bpf_verifier.h
-@@ -658,6 +658,11 @@ struct bpf_pad_note {
- 	u8 keep_r0: 2;
- 	/* The insn releases a reference of a caller of the frame, see took_ref_of_caller() */
- 	u8 for_caller: 1;
-+	/*
-+	 * A note of the first insn of a function: its call hands over the reference in R'src', and
-+	 * a store at the first insn fills the slot, see bpf_pad_note_entry()
-+	 */
-+	u8 entry: 1;
- };
+@@ -2585,7 +2585,6 @@ const char *bpf_disasm_kfunc_name(void *data, const struct bpf_insn *insn);
  
- /* The plans and the notes of an insn in the snapshot of a pass, see bpf_pads_move() */
-@@ -2241,6 +2246,8 @@ int bpf_pad_note_callee(struct bpf_verifier_env *env, int call_idx, int callee);
- void bpf_pad_no_slots(struct bpf_verifier_env *env, enum bpf_pad_group group);
- void bpf_pad_note_acquire(struct bpf_verifier_env *env, const struct bpf_reg_state *reg);
- void bpf_pad_note_release(struct bpf_verifier_env *env, int idx);
-+void bpf_pad_note_entry(struct bpf_verifier_env *env, const struct bpf_verifier_state *st,
-+			int regno, int idx);
- bool bpf_pad_reg_is_handle(const struct bpf_reg_state *reg, const struct bpf_reference_state *ref);
- void bpf_pad_states_meet(struct bpf_verifier_env *env, const struct bpf_verifier_state *a,
- 			 const struct bpf_verifier_state *b);
-diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
-index 7d768e4aa8fd..985369fbb57c 100644
---- a/kernel/bpf/pads.c
-+++ b/kernel/bpf/pads.c
-@@ -1437,6 +1437,19 @@ static struct bpf_pad_note *pad_note_get(struct bpf_verifier_env *env, int insn_
- 	return aux->pad_note;
- }
+ struct bpf_subprog_info *bpf_find_containing_subprog(struct bpf_verifier_env *env, int off);
+ const char *bpf_subprog_name(const struct bpf_verifier_env *env, int subprog);
+-int bpf_jmp_offset(struct bpf_insn *insn);
+ struct bpf_iarray *bpf_insn_successors(struct bpf_verifier_env *env, u32 idx);
  
-+/* One more note for the insn of @head. NULL if there is no memory. */
-+static struct bpf_pad_note *chain_note(struct bpf_verifier_env *env, struct bpf_pad_note *head)
+ bool bpf_subprog_is_global(const struct bpf_verifier_env *env, int subprog);
+diff --git a/include/linux/filter.h b/include/linux/filter.h
+index 5e30a4e70660..5e71c55f3307 100644
+--- a/include/linux/filter.h
++++ b/include/linux/filter.h
+@@ -295,9 +295,21 @@ static inline bool insn_is_mov_percpu_addr(const struct bpf_insn *insn)
+ 		.off   = 0,					\
+ 		.imm   = 1 })
+ 
++/* gotol, and unwind_goto that the verifier adds, have 32 bits for the offset */
++static inline bool bpf_jmp_offset_is_imm(const struct bpf_insn *insn)
 +{
-+	struct bpf_pad_note *note = kzalloc_obj(*note, BPF_VERIFIER_GFP);
-+
-+	if (!note)
-+		return NULL;
-+	env->mem += sizeof(*note);
-+	note->next = head->next;
-+	head->next = note;
-+	return note;
++	return insn->code == (BPF_JMP32 | BPF_JA) || insn->code == (BPF_JMP32 | BPF_JCOND);
 +}
 +
- /*
-  * Returns the note of the insn at @insn_idx for what it acquires of @group, or NULL if there is no
-  * memory. An insn has one note. With @chain, for the call of a subprog, it has one per group: the
-@@ -1450,15 +1463,9 @@ static struct bpf_pad_note *acquire_note_get(struct bpf_verifier_env *env, int i
- 	if (!head || !chain)
- 		return head;
- 	for (note = head; note; note = note->next)
--		if (!note->acquires || class_group(note->ent.class) == group)
-+		if (!note->entry && (!note->acquires || class_group(note->ent.class) == group))
- 			return note;
--	note = kzalloc_obj(*note, BPF_VERIFIER_GFP);
--	if (!note)
--		return NULL;
--	env->mem += sizeof(*note);
--	note->next = head->next;
--	head->next = note;
--	return note;
-+	return chain_note(env, head);
- }
- 
- /* Does the insn of @aux acquire something of @group, itself or through its callee? */
-@@ -1467,7 +1474,7 @@ static bool insn_acquires(const struct bpf_insn_aux_data *aux, int group)
- 	const struct bpf_pad_note *note;
- 
- 	for (note = aux->pad_note; note; note = note->next)
--		if (note->acquires && class_group(note->ent.class) == group)
-+		if (note->acquires && !note->entry && class_group(note->ent.class) == group)
- 			return true;
- 	return false;
- }
-@@ -1574,7 +1581,8 @@ bool bpf_pad_reg_is_handle(const struct bpf_reg_state *reg, const struct bpf_ref
-  * the pointer at offset 0, the call took another reference before, or a callback is on the way,
-  * which returns to a helper.
-  * And false until the program would be rejected without it: these are stores on the normal path,
-- * and a call that hands the reference over needs none, see try_more() in verifier.c.
-+ * and a call that hands the reference over needs none in its caller, see try_more() in
-+ * verifier.c.
-  */
- static bool took_ref_of_caller(struct bpf_verifier_env *env, int idx)
- {
-@@ -1644,11 +1652,10 @@ static bool slot_ent(struct bpf_verifier_env *env, struct bpf_pad_ent *ent,
-  * agree on them, or @sub gets no hidden slots for the group. It gets none for locks either if a
-  * frame can hold two of them at once: slots do not record the order of release.
-  */
--static void note_acquire(struct bpf_verifier_env *env, struct bpf_subprog_info *sub, int insn_idx,
--			 const struct bpf_pad_ent *ent, int src, int held, bool chain, bool by_callee)
-+static void note_fill(struct bpf_subprog_info *sub, struct bpf_pad_note *note, int insn_idx,
-+		      const struct bpf_pad_ent *ent, int src, int held, bool by_callee)
- {
- 	int group = class_group(ent->class);
--	struct bpf_pad_note *note = acquire_note_get(env, insn_idx, group, chain);
- 
- 	if (!note) {
- 		sub->no_slots |= BIT(group);
-@@ -1672,6 +1679,50 @@ static void note_acquire(struct bpf_verifier_env *env, struct bpf_subprog_info *
- 		note->held = max_t(int, note->held, held);
- }
- 
-+static void note_acquire(struct bpf_verifier_env *env, struct bpf_subprog_info *sub, int insn_idx,
-+			 const struct bpf_pad_ent *ent, int src, int held, bool chain, bool by_callee)
++static inline int bpf_jmp_offset(const struct bpf_insn *insn)
 +{
-+	note_fill(sub, acquire_note_get(env, insn_idx, class_group(ent->class), chain), insn_idx,
-+		  ent, src, held, by_callee);
++	return bpf_jmp_offset_is_imm(insn) ? insn->imm : insn->off;
 +}
 +
-+/*
-+ * The call that created the current frame of @st hands refs[@idx] over in R@regno, see
-+ * hand_over_refs() in verifier.c. No insn of the function acquires that reference. If the function
-+ * has hidden slots for references, its first insns fill a slot from the register, and its pads
-+ * release the pointer by its type. The store runs however the function is entered, so every call
-+ * has to hand the argument over, or the function gets no such slots, see enter_empty_handed() in
-+ * verifier.c.
-+ */
-+void bpf_pad_note_entry(struct bpf_verifier_env *env, const struct bpf_verifier_state *st,
-+			int regno, int idx)
-+{
-+	const struct bpf_func_state *callee = st->frame[st->curframe];
-+	struct bpf_subprog_info *sub = &env->subprog_info[callee->subprogno];
-+	const struct bpf_reg_state *reg = &st->frame[st->curframe - 1]->regs[regno];
-+	struct bpf_pad_note *head = pad_note_get(env, sub->start), *note;
-+	struct bpf_pad_place place;
-+	struct bpf_pad_ent ent;
-+	int nr = 0;
-+
-+	for (note = head; note && !(note->entry && note->src == regno); note = note->next)
-+		;
-+	if (head && !note) {
-+		note = chain_note(env, head);
-+		if (note) {
-+			note->entry = true;
-+			note->src = regno;
-+		}
-+	}
-+	/* not another socket with the id of the reference, see add_ref_cand() */
-+	add_ref_cand(&place, &nr, reg, &st->refs[idx], BPF_PLACE_REG, regno);
-+	if (!nr || !slot_ent(env, &ent, st, &st->refs[idx], reg, true) ||
-+	    !can_release_under_lock(env, st, callee, &ent))
-+		sub->no_slots |= BIT(BPF_PAD_GROUP_REFS);
-+	else
-+		note_fill(sub, note, sub->start, &ent, regno, 0, false);
-+}
-+
- /*
-  * The current insn acquired the youngest of refs[]. Record it for the hidden slots. @reg holds the
-  * pointer that the release takes: R0, or the argument with the address of the lock or of the object
-@@ -2629,16 +2680,23 @@ int bpf_pad_slot_notes(struct bpf_verifier_env *env, int s, const struct bpf_pad
- 
- /*
-  * The entry of a function: all words of its hidden slots are 0. The frame holds nothing of its own,
-- * and a pad reads all slots, also at a site that is before the calls that fill them.
-+ * and a pad reads all slots, also at a site that is before the calls that fill them. But for the
-+ * slot of a reference that the call hands over: it takes the argument register.
-  */
- int bpf_pad_entry_insns(const struct bpf_pad_note **notes, int nr, struct bpf_insn *buf)
+ static inline bool bpf_is_unwind_goto(const struct bpf_insn *insn)
  {
- 	int i, k, n = 0;
+-	return insn->code == (BPF_JMP | BPF_JCOND) && insn->src_reg == BPF_UNWIND_GOTO;
++	return (insn->code == (BPF_JMP | BPF_JCOND) || insn->code == (BPF_JMP32 | BPF_JCOND)) &&
++	       insn->src_reg == BPF_UNWIND_GOTO;
+ }
  
--	for (i = 0; i < nr; i++)
-+	for (i = 0; i < nr; i++) {
-+		/* what the call handed over, see bpf_pad_note_entry() */
-+		if (notes[i]->entry) {
-+			buf[n++] = BPF_STX_MEM(BPF_DW, BPF_REG_FP, notes[i]->src, notes[i]->off);
+ static inline bool bpf_is_unwind_exit(const struct bpf_insn *insn)
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index 87262e4d4c0c..737db347de97 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -399,8 +399,8 @@ static bool insn_get_rel(const struct bpf_insn *insn, s64 *rel, bool *is_imm)
+ 	    code == (BPF_JMP | BPF_TAIL_CALL) || code == (BPF_JMP | BPF_JA | BPF_X))
+ 		return false;
+ 
+-	*is_imm = code == (BPF_JMP32 | BPF_JA);
+-	*rel = *is_imm ? insn->imm : insn->off;
++	*is_imm = bpf_jmp_offset_is_imm(insn);
++	*rel = bpf_jmp_offset(insn);
+ 	return true;
+ }
+ 
+diff --git a/kernel/bpf/disasm.c b/kernel/bpf/disasm.c
+index 2e377a7ea262..43aa0656a588 100644
+--- a/kernel/bpf/disasm.c
++++ b/kernel/bpf/disasm.c
+@@ -404,6 +404,10 @@ void print_bpf_insn(const struct bpf_insn_cbs *cbs,
+ 			   insn->src_reg == BPF_UNWIND_GOTO) {
+ 			verbose(cbs->private_data, "(%02x) unwind_goto pc%+d",
+ 				insn->code, insn->off);
++		} else if (insn->code == (BPF_JMP32 | BPF_JCOND) &&
++			   insn->src_reg == BPF_UNWIND_GOTO) {
++			verbose(cbs->private_data, "(%02x) unwind_goto pc%+d",
++				insn->code, insn->imm);
+ 		} else if (insn->code == (BPF_JMP32 | BPF_JA)) {
+ 			verbose(cbs->private_data, "(%02x) gotol pc%+d",
+ 				insn->code, insn->imm);
+diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
+index b3a7f739bde1..89a6bd52ef35 100644
+--- a/kernel/bpf/fixups.c
++++ b/kernel/bpf/fixups.c
+@@ -738,10 +738,13 @@ static int collect_pads(struct bpf_verifier_env *env, int s, struct bpf_insn *ne
+  * between a call and its unwind_goto, and jumps to the insn that follows the call go past it.
+  * The pads are in the program: a call that has may_goto before it would need two jumps of one
+  * patch, see bpf_patch_list_jump(). @added: how many insns the pads after each subprog have.
++ *
++ * unwind_goto is no code, the jumps that take a conditional jump to a target that is too far for
++ * 16 bits would be, see patch_image_relax(). So it has 32 bits for the offset.
+  */
+ static int insert_unwind_gotos(struct bpf_verifier_env *env, const int *added)
+ {
+-	struct bpf_insn unwind_goto = BPF_RAW_INSN(BPF_JMP | BPF_JCOND, 0, BPF_UNWIND_GOTO, 0, 0);
++	struct bpf_insn unwind_goto = BPF_RAW_INSN(BPF_JMP32 | BPF_JCOND, 0, BPF_UNWIND_GOTO, 0, 0);
+ 	struct bpf_insn_aux_data *aux = env->insn_aux_data;
+ 	struct bpf_patch_list *pl = &env->patch_list;
+ 	const struct bpf_subprog_info *sub;
+@@ -1095,7 +1098,7 @@ void bpf_opt_hard_wire_dead_code_branches(struct bpf_verifier_env *env)
+ 	int i;
+ 
+ 	for (i = 0; i < insn_cnt; i++, insn++) {
+-		unwinds = bpf_is_unwind_goto(insn) && aux_data[i + 1 + insn->off].seen;
++		unwinds = bpf_is_unwind_goto(insn) && aux_data[i + 1 + bpf_jmp_offset(insn)].seen;
+ 		calls = (bpf_pseudo_call(insn) || bpf_is_callx(insn)) && aux_data[i].seen;
+ 		/*
+ 		 * The callee never exits. Its unwind_exit needs unwind_goto all the same.
+@@ -1428,7 +1431,7 @@ int bpf_opt_subreg_zext_lo32_rnd_hi32(struct bpf_verifier_env *env,
+ 	struct bpf_insn *zext_patch = env->insn_buf;
+ 	struct bpf_insn *rnd_hi32_patch = &env->insn_buf[2];
+ 	struct bpf_insn_aux_data *aux = env->insn_aux_data;
+-	int i, patch_len, len = env->prog->len;
++	int i, err, patch_len, len = env->prog->len;
+ 	struct bpf_insn *insns = env->prog->insnsi;
+ 	bool rnd_hi32;
+ 
+@@ -1503,6 +1506,16 @@ int bpf_opt_subreg_zext_lo32_rnd_hi32(struct bpf_verifier_env *env,
+ 		patch = zext_patch;
+ 		patch_len = 2;
+ apply_patch_buffer:
++		/*
++		 * Nothing stands between an insn and its unwind_goto. On the way to the
++		 * landing pad the insn has not written the register.
++		 */
++		if (bpf_is_unwind_goto(&insns[i + 1])) {
++			err = bpf_patch_list_insert(env, i + 2, patch + 1, patch_len - 1);
++			if (err)
++				return err;
 +			continue;
 +		}
- 		for (k = 0; k < notes[i]->nr_slots * slot_words(notes[i]); k++)
- 			buf[n++] = BPF_ST_MEM(BPF_DW, BPF_REG_FP, notes[i]->off - k * BPF_REG_SIZE,
- 					      0);
-+	}
- 	return n;
- }
+ 		patch = bpf_patch_list_add(env, i, patch, patch_len);
+ 		if (IS_ERR(patch))
+ 			return PTR_ERR(patch);
+@@ -1673,6 +1686,10 @@ int bpf_convert_ctx_accesses(struct bpf_verifier_env *env)
+ 			insn->code = BPF_STX | BPF_PROBE_ATOMIC | BPF_SIZE(insn->code);
+ 			env->prog->aux->num_exentries++;
+ 			continue;
++		} else if (bpf_is_unwind_goto(insn)) {
++			/* jit_subprogs() counts them too, but only for a prog with subprogs */
++			env->prog->aux->num_exentries++;
++			continue;
+ 		} else if (insn->code == (BPF_STX | BPF_ATOMIC | BPF_DW) &&
+ 			   insn->imm == BPF_LOAD_ACQ &&
+ 			   env->insn_aux_data[i].arena_member) {
+@@ -3508,9 +3525,10 @@ static int inline_bpf_loop(struct bpf_verifier_env *env, int position,
+ 	int reg_loop_ctx = BPF_REG_8;
+ 	struct bpf_insn *unwind_goto = &env->prog->insnsi[position + 1];
+ 	bool has_unwind_goto = bpf_is_unwind_goto(unwind_goto);
++	int pad_off = bpf_jmp_offset(unwind_goto);
+ 	bool pad = has_unwind_goto &&
+ 		   bpf_subprog_unwinds(&env->subprog_info[callback_subprogno]) &&
+-		   env->insn_aux_data[position + 2 + unwind_goto->off].seen;
++		   env->insn_aux_data[position + 2 + pad_off].seen;
  
-@@ -2728,7 +2786,7 @@ int bpf_pad_insns_before(const struct bpf_subprog_info *sub, const struct bpf_pa
- 	if (note && (note->takes & sub->slots & BIT(BPF_PAD_GROUP_REFS)))
- 		buf[n++] = BPF_STX_MEM(BPF_DW, BPF_REG_FP, note->take_arg, sub->pend_off);
- 	for (; note; note = note->next) {
--		if (!note_has_slots(sub, note))
-+		if (!note_has_slots(sub, note) || note->entry)
- 			continue;
- 		/*
- 		 * The callee saves irq flags where the argument points. The address waits in the
-@@ -2788,7 +2846,7 @@ int bpf_pad_insns_after(const struct bpf_subprog_info *sub, const struct bpf_pad
- 					      notes[i]->off - k * BPF_REG_SIZE, 0);
- 	}
- 	for (; note; note = note->next) {
--		if (!note_has_slots(sub, note))
-+		if (!note_has_slots(sub, note) || note->entry)
- 			continue;
- 		if (note->by_callee) {
- 			first = n;
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index ab7658f943bb..478fdc2d6642 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -11673,6 +11673,17 @@ static int check_cb_unwind(struct bpf_verifier_env *env, struct bpf_insn *insn,
+ 	struct bpf_insn *insn_buf = env->insn_buf;
+ 	struct bpf_insn *last;
+@@ -3582,7 +3600,7 @@ static int inline_bpf_loop(struct bpf_verifier_env *env, int position,
+ 	 */
+ 	if (pad)
+ 		bpf_patch_list_jump(&env->patch_list, last - (cnt - 1 - 6),
+-				    position + 2 + unwind_goto->off, 0);
++				    position + 2 + pad_off, 0);
+ 	/* The unwind_goto after the call of bpf_loop follows no call anymore. */
+ 	if (has_unwind_goto)
+ 		*unwind_goto = BPF_JMP_A(0);
+diff --git a/kernel/bpf/liveness.c b/kernel/bpf/liveness.c
+index aac5f2860121..a7120ecb0e80 100644
+--- a/kernel/bpf/liveness.c
++++ b/kernel/bpf/liveness.c
+@@ -322,15 +322,6 @@ static int mark_stack_mask(struct func_instance *instance, u32 frame, u32 insn_i
  	return 0;
  }
  
-+/*
-+ * @subprog is entered without a call that hands a reference over: as a callback, or verified
-+ * separately from its callers. If it owns an argument, the store at its entry would fill a hidden
-+ * slot with a pointer that the frame does not hold. So it gets no hidden slots for references.
-+ */
-+static void enter_empty_handed(struct bpf_verifier_env *env, int subprog)
-+{
-+	if (env->subprog_info[subprog].owns_args)
-+		env->subprog_info[subprog].no_slots |= BIT(BPF_PAD_GROUP_REFS);
-+}
-+
- static int push_callback_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
- 			      int insn_idx, int subprog,
- 			      set_callee_state_fn set_callee_state_cb)
-@@ -11700,6 +11711,7 @@ static int push_callback_call(struct bpf_verifier_env *env, struct bpf_insn *ins
- 	 * callbacks
- 	 */
- 	env->subprog_info[subprog].is_cb = true;
-+	enter_empty_handed(env, subprog);
- 	if (bpf_pseudo_kfunc_call(insn) &&
- 	    !is_callback_calling_kfunc(insn->imm)) {
- 		verifier_bug(env, "kfunc %s#%d not marked as callback-calling",
-@@ -11920,6 +11932,7 @@ static int call_func_on_its_own(struct bpf_verifier_env *env, int subprog, int i
+-int bpf_jmp_offset(struct bpf_insn *insn)
+-{
+-	u8 code = insn->code;
+-
+-	if (code == (BPF_JMP32 | BPF_JA))
+-		return insn->imm;
+-	return insn->off;
+-}
+-
+ __diag_push();
+ __diag_ignore_all("-Woverride-init", "Allow field initialization overrides for opcode_info_tbl");
  
- 	account_current_path(env);
- 	env->subprog_info[subprog].on_its_own = true;
-+	enter_empty_handed(env, subprog);
- 	err = bpf_flow_call(env, state, &entry, subprog, insn_idx);
- 	bpf_free_verifier_state(env, &entry, false);
- 	/* the call waits, there is nothing to go on with */
-@@ -12074,39 +12087,42 @@ int bpf_flow_return(struct bpf_verifier_env *env, struct bpf_verifier_state *cal
- }
- 
- /*
-- * The call that made the current frame of @state has pointers in its argument registers whose
-- * references the caller holds, see bpf_pad_handed_ref(). The frame notes each of them, for
-- * bpf_pad_note_release(). Where the function owns the argument, see hand_over_more(), the call
-- * HANDS the reference OVER, see kernel/bpf/pads.c: its entry goes to the end of refs[], where what
-- * a frame acquires is, and the frame of the callee was entered without it. All that looks at
-- * refs[] takes the reference for one of the callee from here on: its landing pads release it, and
-- * when it returns with the reference the caller holds it again, as it holds what a callee acquired
-- * and returned with. The id stays, so the registers of every frame mean what they meant, and the
-- * locks and irq flags stay in their order.
-- * No store follows a reference from one frame to another: the functions on the stack get no hidden
-- * slots for references.
-+ * At the entry of the current frame of @state, record which argument registers have a pointer whose
-+ * reference the caller holds (arg_refs[]). If the function owns such an argument, see
-+ * hand_over_more(), the call hands the reference over: it moves to the end of refs[] and counts as
-+ * acquired by the callee, whose landing pads release it. The caller holds it again if the callee
-+ * returns with it. No store follows a reference from one frame to another, so the callers get no
-+ * hidden slots for references. Nor does the callee if a call passes an owned argument that the
-+ * caller does not hold.
-  */
- static void hand_over_refs(struct bpf_verifier_env *env, struct bpf_verifier_state *state)
- {
- 	const struct bpf_func_state *caller = state->frame[state->curframe - 1];
- 	struct bpf_func_state *callee = state->frame[state->curframe];
--	u8 owns = env->subprog_info[callee->subprogno].owns_args;
-+	struct bpf_subprog_info *sub = &env->subprog_info[callee->subprogno];
-+	u8 owns = sub->owns_args;
- 	struct bpf_reference_state ref;
--	int i, idx;
-+	int i, f, idx;
- 
- 	for (i = 0; i < MAX_BPF_FUNC_REG_ARGS; i++) {
- 		idx = bpf_pad_handed_ref(env, state, caller, callee->subprogno, BPF_REG_1 + i);
--		if (idx < 0)
-+		if (idx < 0) {
-+			if (owns & BIT(i))
-+				sub->no_slots |= BIT(BPF_PAD_GROUP_REFS);
- 			continue;
-+		}
- 		callee->arg_refs[i] = idx < U8_MAX ? idx + 1 : 0;
- 		if (!bpf_pad_reg_is_handle(&caller->regs[BPF_REG_1 + i], &state->refs[idx]))
- 			callee->args_off |= BIT(i);
- 		if (!(owns & BIT(i)))
- 			continue;
-+		bpf_pad_note_entry(env, state, BPF_REG_1 + i, idx);
- 		ref = state->refs[idx];
- 		release_reference_state(state, idx);
- 		state->refs[state->acquired_refs++] = ref;
--		bpf_pad_no_slots(env, BPF_PAD_GROUP_REFS);
-+		for (f = 0; f < state->curframe; f++)
-+			env->subprog_info[state->frame[f]->subprogno].no_slots |=
-+				BIT(BPF_PAD_GROUP_REFS);
- 	}
- }
- 
-@@ -23855,6 +23871,7 @@ static int do_check_common(struct bpf_verifier_env *env, int subprog,
- 			BPF_MAIN_FUNC /* callsite */,
- 			0 /* frameno */,
- 			subprog);
-+	enter_empty_handed(env, subprog);
- 	state->last_insn_idx = -1;
- 
- 	regs = state->frame[state->curframe]->regs;
-@@ -24468,26 +24485,16 @@ static bool hand_over_more(struct bpf_verifier_env *env, struct bpf_snapshot *in
- }
- 
- /*
-- * The answer would be REJECT. What is tried then, each step where the one before it has nothing
-- * more to give:
-- *   - Calls hand over what the last pass with an error asks for, see hand_over_more(). That
-- *     stores nothing at run time.
-- *   - A call clears the hidden slot of a reference that its callee releases, see
-- *     took_ref_of_caller() in pads.c. These are stores on the normal path, so hand-over comes
-- *     first. Once on, it stays on for the load.
-- *   - What was handed over is taken back, once: a callee that holds what it was handed can be
-- *     what stands in the way, where its landing pad would release under a lock of the caller.
-- *     The caller releases then, out of its hidden slots, and from there on calls hand over
-- *     again what the passes ask for.
-- * The last two are only for a load in which a callee released a reference that its call had in
-- * a register, and whose last pass with an error had a landing pad that has no place for a
-- * reference, cannot tell whether it is held, or can call nothing that releases what the frame
-- * holds: any other program is rejected as it was. They happen once per load, and a function
-- * only ever owns more in between, so this comes to an end.
-- * Each step costs at most about as many passes as the round before it took: a round starts from
-- * what is kept apart and ends as soon as the program loads. A program whose calls hand over
-- * again after the take-back pays those rounds a second time.
-- * Returns true if the passes are to go on.
-+ * The load would end in a reject. Try three steps, each when the one before it has nothing more to
-+ * give. Returns true if the passes are to continue.
-+ *   1. Calls hand over what the last pass with an error asks for, see hand_over_more().
-+ *   2. Calls clear the hidden slot of a reference that their callee releases, see
-+ *      took_ref_of_caller() in pads.c. These are stores on the normal path, so they come second.
-+ *   3. What was handed over is taken back, once: a callee that owns a reference can be what stands
-+ *      in the way. Calls then hand over again what the following passes ask for.
-+ * Steps 2 and 3 happen once per load. They need a callee that released a reference which its call
-+ * had in a register ('could_take_refs'), and a last pass with an error that failed at a landing
-+ * pad because of a reference ('ref_conflict').
-  */
- static bool try_more(struct bpf_verifier_env *env, struct bpf_snapshot *initial)
- {
 -- 
 2.53.1-Meta
 
