@@ -1,47 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120448;
-	b=bwcx62a/Xp1OiJWhcojXpA8JeNrV35605WEne88fxPpZEHbzwev7GoVnMgIuieezrBRW
-	 TQvbLunRsvsAhEl7MLudGdKr4SEEzgUqfgqdweEBO5u1Iev2Q8GyCy+6zhwh0+vFDyQKC
-	 Ye/Ui4V9MHMccKIiD0w/dleFxuzOf3BDuD3nWegFnshZUyPUvxp8z6j3KWDdHuTBdQfO4
-	 egvF/E3NVToa1uebh5pR3jjg0xgKaXmtR5/hDIpAdrpN1yhlU0j3nfnW8ZMItdNVQjSdN
-	 OBskpdDMoTmUr/ocrgQnnb7NR7rcdgW4RB1dGDs6RNTHAOasB8yxgOuc8sHRULgFFog==
+	t=1796120776;
+	b=Wo8ibLbB+drFgF5WXBU9bUUhCQYi4IrI6IZgZXR/5lnPo4nW1gXJcIVvplSSEmOElGx8
+	 OegzfWyczNXAegCbTw4vNEV0Mtun/tZGt1NztvFUBUiG7qhd8CfYAi9vxfza/wlLACm9I
+	 EVZ4BseSSONs/ZTwXL6e1Gc9n3O48T5lWdFp8XvUyUl8ZjaNePXQGngx33LNu0+Bg3DG+
+	 D3FnXOiw51BMUeg/+uFpLetm0B/B0FkSOXs2jHMx46XAbC30fRB/BDDLefG5ZoZTzH3IE
+	 6dRyHLuTu/QztXMMmIHkFDRWAkNglURWJJr517vtbUZUEJyPi8WUIwvfNCy+C6MIZIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120448;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=YzToTHgXqSTtGvFpeZieabWJRRGRa42FKF51rGD34kY=;
-	b=QIVzv/ac4mzRXqnfZgZJUPZIbLHzChsUSpenqHyRf7V4jigR+AL/M7niFG7PWqaPXFt5
-	 SuQdFd+tEj1IjOMosagO9UM7SUSxtorS7bf2jg4qOMto+oiUUtvv5zxSqIBHmWkdbA4c2
-	 2gBLo9rH0Md+4fXHrckGR7tCbfTzRmgGuepLBPC2DAzgmNb7FugcdL3bmTxgSNQwNmOrx
-	 GaaMP/NmqJTOMYU5rJdp3MsV+lxZVLSby8JJfbUWHBQ/ju/4sXPwxymSYa7OH8b2+HTjb
-	 7C2uV6CEFzlcToUEk/heN/tl7/N4tOrKdXRcvwtw/j1h1QwIw4UttnZnpelkZivpgcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120776;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=mWbNxFqPeapjGgJVMF07CG23aGlzA3mBep2F8cClKag=;
+	b=WnatdSnY15XFCgq0svtUWqpuyoyJKZNxJILbMvz1BK2Q1knIX/WKw0TDjNtcHwI85jHS
+	 4vgtURopxHLgBcQo7dDTWJv8r0pvfyD/jV95i0yGi33DMhrz/2eLD50W95bYOO43RJ7gI
+	 7SSbtf3rZx0sAEdBtddaMyTVAts9RYlAA7Czf0EUK6UsruhS02qhAUeFINSn5rSKqlS1h
+	 lPjdourMb+5XfWJGiU6uGRUFT/Cl6sxvNDrEOArJuhS9KIzF1SsFZGrEi436hgLyBV/SZ
+	 w0G4GDvQxvUECZeGyc6WOy77fuFUIKfTKifxCDVHvTeWlz8pHvG2YKPZYKHfaefYibg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUSvtLfz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="27nitV/R";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GTBbjeJb;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A91E606A320;
-	Tue,  1 Dec 2026 10:20:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9909606A31A;
+	Tue,  1 Dec 2026 10:26:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9909606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUSvtLfz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9DD71F0089C;
-	Tue,  1 Dec 2026 10:20:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120447;
-	bh=YzToTHgXqSTtGvFpeZieabWJRRGRa42FKF51rGD34kY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=bUSvtLfzDEXS1JiZN7t3D6XT4rmQL13fpGJfain8WmC5ruW6UDzdIPRr5x3rfg5S+
-	 NeMyDEGDkkAA1ywqVgHXGjIUiGYYzySRmGqZfpVmo8BmrcjC65ieBg5JVvMNV4ux6W
-	 JqPl+v29UTV5/6jhqvy7JoK+xEX6jvIDTlxDLjeVNL3+p3gG9DzROCHeYCENEOTlzd
-	 WH15HqnzbV5EGNiLZyxpyoWMY/4Cbo/0e1XnN8WLGvk7PeBX5uFBuLjOlCQTrwvowo
-	 z66qrWskcOrHqmvdhlvz31b4IV2muAU5DywA1D4czGHiDX00FgsccRDGb3P1crPWg/
-	 CRbwD3i2z2JpQ==
-Message-ID: <210531b3-3c45-4bc2-ae94-585a455957bd@kernel.org>
-Date: Tue, 1 Dec 2026 11:20:41 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=27nitV/R;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GTBbjeJb
+From: John Ogness <john.ogness@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796120773;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=mWbNxFqPeapjGgJVMF07CG23aGlzA3mBep2F8cClKag=;
+	b=27nitV/RV5k+bIB7KjX+0rj2DZSgC5jpfETR+7IipapTrZf4Eu9qPNmmEXP34Y6aspsFsQ
+	81cKhnaeAoO9YbfEkjHQTokKy7rP96MIZeQOAAv5C8uq2/a7VkFx6HtkYa6Rh+8CJ8qoij
+	/TKAEmYhFkV+alllpk2pfEoSy94ioD49snR7chV33Eo8BPqNFNmZ3yJjRco2VZypVkZA6V
+	IY2D1zCE26kakTAG2SdSCbLysfQchWITy0Y4ph57X6IuMWg9CWjAw5vlfbfi6ZAkSnF5x4
+	mAY5pHdZ5qXiMs3NDFP5R9mg+yI4g8DNcNW/0polhdi4fmI7TgJxaMMw3FxX0w==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796120773;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=mWbNxFqPeapjGgJVMF07CG23aGlzA3mBep2F8cClKag=;
+	b=GTBbjeJbQ77q2/LPjYENk3jr9zAjnj+1/WhdH6FH0iLdtVcMh3FXQhFnP3XMXFYPKCMbaV
+	c8e0d3OY0LkaCBAw==
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Gabriele Monaco
+ <gmonaco@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org, Steven
+ Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>, Tobias
+ Schaffner <tobias.schaffner@siemens.com>, Viktor Malik
+ <vmalik@redhat.com>, Peter Zijlstra <peterz@infradead.org>
+Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
+ BPF kfuncs
+In-Reply-To: <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
+References: <20261126130004.127155-1-gmonaco@redhat.com>
+ <20261126130004.127155-6-gmonaco@redhat.com>
+ <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com>
+ <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
+ <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
+Date: Tue, 01 Dec 2026 11:32:13 +0106
+Message-ID: <87o6b570vu.fsf@jogness.linutronix.de>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -51,139 +80,15 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] powerpc/bpf: Support indirect calls to BPF
- subprograms
-To: Shivani Nittor <shivani@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
-Cc: maddy@linux.ibm.com, hbathini@linux.ibm.com, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- shuah@kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261130070307.126765-1-shivani@linux.ibm.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261130070307.126765-1-shivani@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
+On 2026-12-01, "Alexei Starovoitov" <alexei.starovoitov@gmail.com> wrote:
+> bpf_printk is based on ftrace/tracing/ring_buffer and it's definitely flood-proof.
+> Last time I checked it worked from NMI and from page fault handlers where
+> normal printk isn't an option.
 
+When there is no legacy console registered, I would be very interested
+if you can point out any location in the kernel where a printk() will
+not work.
 
-Le 30/11/2026 à 08:03, Shivani Nittor a écrit :
-> The BPF callx instruction allows indirect calls to BPF subprograms
-> through function pointers. Unlike direct calls, where the target
-> subprogram is known at JIT compilation time, callx requires the
-> target address to be obtained at runtime.
-> 
-> Add callx instruction support to the PowerPC BPF JIT for PPC64
-> ELF ABI v2.
-> 
-> Implement handling of BPF_CALL | BPF_X instructions by loading
-> the target register into the count register (CTR) using mtctr
-> and invoking the target subprogram using bctrl. Move the return
-> value from r3 into BPF_REG_0 after the call. Setting SEEN_FUNC
-> ensures the Link Register (LR) is preserved by the prologue and
-> epilogue.
-> 
-> Add bpf_jit_supports_callx() in bpf_jit_comp.c to indicate that
-> CALLX is supported when CONFIG_PPC64_ELF_ABI_V2 is enabled.
-
-Can you also add support for PPC32:
-
-diff --git a/arch/powerpc/net/bpf_jit_comp.c 
-b/arch/powerpc/net/bpf_jit_comp.c
-index 233ea7472a15..c2bd925b21f0 100644
---- a/arch/powerpc/net/bpf_jit_comp.c
-+++ b/arch/powerpc/net/bpf_jit_comp.c
-@@ -566,7 +566,7 @@ bool bpf_jit_supports_subprog_tailcalls(void)
-
-  bool bpf_jit_supports_callx(void)
-  {
--	return IS_ENABLED(CONFIG_PPC64_ELF_ABI_V2);
-+	return IS_ENABLED(CONFIG_PPC64_ELF_ABI_V2) || IS_ENABLED(CONFIG_PPC32);
-  }
-
-  bool bpf_jit_supports_timed_may_goto(void)
-diff --git a/arch/powerpc/net/bpf_jit_comp32.c 
-b/arch/powerpc/net/bpf_jit_comp32.c
-index f5b9441cf46a..2ec64a4e53e1 100644
---- a/arch/powerpc/net/bpf_jit_comp32.c
-+++ b/arch/powerpc/net/bpf_jit_comp32.c
-@@ -1157,6 +1157,19 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 
-*image, u32 *fimage, struct code
-  			/* else fall through to the epilogue */
-  			break;
-
-+		/*
-+		 * Indirect call to a BPF subprogram
-+		 */
-+		case BPF_JMP | BPF_CALL | BPF_X:
-+			ctx->seen |= SEEN_FUNC;
-+
-+			EMIT(PPC_RAW_MTCTR(dst_reg));
-+			EMIT(PPC_RAW_BCTRL());
-+
-+			EMIT(PPC_RAW_MR(bpf_to_ppc(BPF_REG_0) - 1, _R3));
-+			EMIT(PPC_RAW_MR(bpf_to_ppc(BPF_REG_0), _R4));
-+			break;
-+
-  		/*
-  		 * Call kernel helper or bpf function
-  		 */
-
-
-> 
-> Signed-off-by: Shivani Nittor <shivani@linux.ibm.com>
-> ---
->   arch/powerpc/net/bpf_jit_comp.c   |  5 +++++
->   arch/powerpc/net/bpf_jit_comp64.c | 21 +++++++++++++++++++++
->   2 files changed, 26 insertions(+)
-> 
-> diff --git a/arch/powerpc/net/bpf_jit_comp.c b/arch/powerpc/net/bpf_jit_comp.c
-> index ce2966c52ac5..42762dc24198 100644
-> --- a/arch/powerpc/net/bpf_jit_comp.c
-> +++ b/arch/powerpc/net/bpf_jit_comp.c
-> @@ -564,6 +564,11 @@ bool bpf_jit_supports_subprog_tailcalls(void)
->   	return IS_ENABLED(CONFIG_PPC64);
->   }
->   
-> +bool bpf_jit_supports_callx(void)
-> +{
-> +	return IS_ENABLED(CONFIG_PPC64_ELF_ABI_V2);
-> +}
-> +
->   bool bpf_jit_supports_timed_may_goto(void)
->   {
->   	return IS_ENABLED(CONFIG_PPC64);
-> diff --git a/arch/powerpc/net/bpf_jit_comp64.c b/arch/powerpc/net/bpf_jit_comp64.c
-> index c1e86fe0bd79..e5fda9cbb44b 100644
-> --- a/arch/powerpc/net/bpf_jit_comp64.c
-> +++ b/arch/powerpc/net/bpf_jit_comp64.c
-> @@ -1745,6 +1745,27 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
->   			/* else fall through to the epilogue */
->   			break;
->   
-> +		/*
-> +		 * Indirect call to a BPF subprogram
-> +		 * Supported only on PPC64 ELF ABI v2 (gated via
-> +		 * bpf_jit_supports_callx()).
-> +		 *
-> +		 * Note: The verifier guarantees that the target is a JITed BPF
-> +		 * subprog, whose prologue does not depend on r12 (the ELFv2
-> +		 * global entry point convention): r2 is reloaded from
-> +		 * paca->kernel_toc, or isn't used with PCREL. So the target
-> +		 * only needs to be in CTR, and r12 need not be set up.
-> +		 */
-> +		case BPF_JMP | BPF_CALL | BPF_X:
-> +			ctx->seen |= SEEN_FUNC;
-> +
-> +			EMIT(PPC_RAW_MTCTR(dst_reg));
-> +			EMIT(PPC_RAW_BCTRL());
-> +
-> +			/* Move return value from r3 to BPF_REG_0 */
-> +			EMIT(PPC_RAW_MR(bpf_to_ppc(BPF_REG_0), _R3));
-> +			break;
-> +
->   		/*
->   		 * Call kernel helper or bpf function
->   		 */
-
+John Ogness
