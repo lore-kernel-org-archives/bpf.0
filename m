@@ -1,101 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796101585;
-	b=AEmRUWCARUiVLgRhOt/8WxI2MMljm9XnupfHLCA66OQABAAxYgqbo0SqbAZh/0iP3Vwh
-	 8l7QzMw4sqJaQZePjtM+WXbI6IIDYQFwj1xjTqMd1oD3wlK6GLw3/Ntb/9jk1fby8ng9e
-	 oEcdsmzVruIbDvKNFn3RXg3iRygb9t5MA234ww0Ni5Ba7d0pkIR3SQiwcz3XwD/cOUEIy
-	 GTN2mswgjh3E6+oN4NzJ4blRWKt7XLm64lKCwkdj4L8Skfsd7mGmy69iWZ6Ysune1D1yV
-	 w0XP/kgPJTFkd+v/lHQRqFd+IcGIzl3tlnWG7YE9nmlwKo0idcmmO2HprVrNfzzQxEg==
+	t=1796101695;
+	b=k0R6kFeNcFnvanxc45HJT3vSaQ9G8JRD2umHtUsAbOV/O7VooURlk/LIgiuMq/zvwtah
+	 zwwE9YoGbkP/ckxFYW1U5aAhFDJFMJ877jT9Z8qf4XndBngnuqNIjAGtIr4KnMKxuX7bp
+	 XhQWBSXgUljHNxmTds9HDt08AM1a6JHGJ/xNK1n3Yl8rRaQzUfTipNeVnUV4WxmUEEKWf
+	 o2vJlgPZs27RME5L5ZTtRtXjEe6jWtdxAACOUmQ6vDSHQLsjYRdOGkWcxvc7KrcYDTsMm
+	 lTUGyojgwF67IfeL3oMLr1U31WDGBjCXf/90aFYxLauvIFEE/fOFSsyFmR+wZS3N0pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796101585;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=30kZAbpGOEHoPU43MvXqX3D2rWgO17hqwIKgi0KC4jE=;
-	b=JfcIrMp+FVSSGQMInf/KaowIrHmAbMOPE+XQZw/fRTf4bJZ/DvGbJc91GYepDW382QgF
-	 TWSTV+NF5t55zpsuam9kvzMsIoPgpKBKSNy5IqmXmh5ZB7WTuXPQB4OS6NES79ADNvasa
-	 jTUt+85hmN6CC9ljxiN3iR1r5M07xOfB/T8qsGZTzpgFC6HiO2GVRcRKwIIg1NvKT5AYn
-	 5LpEMAAM+A3cQ2kZXXMnTjrJoTcQ88ild2e6mT0FWpNKDVgP7oc+haKWT/kEVR50mezw1
-	 86jcmRXfrHkjudPHaPH9LzGhYTZJZgOBBWyj9km9I0s0lgj3ULlUJqJjULsh22n4aKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796101695;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=fe/PCCGRv1HmD0PFjrAZXTDg3TWdqAD3CqFVeF3gD9w=;
+	b=vgF8mgW0sr41zRrPvNON3eZ00cf9wXu8oaY9vippIWe7VCOM31itRlAcfX5ZW/yvtzgT
+	 1wqCOMb0jUX7KDIe9ZZhOyyZ3LYNv5Y12H9+ojdxawrNRoM7WJGUzpmiUlv9eHCtpGZRT
+	 qh0f3ql76e9+tP6i28TQe149Y3/rRLxZ5Hu9oeEf+g5ejyyCpH/2Ei16BmHN+iTf7o92f
+	 7xn/LzeiQxw4Yx1hILM/0C/iVtLdd8Umx06hugdLl1g2X3A5CBYICnUmcGGxuo74ruOCW
+	 AgAcdc0MBG9VUcNED8CKSVxbhGkbtMsbaUP+pSm5Tt0PcZm3oO7jxvefDE5be4nuPRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FG27rbwb;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2tk3GSF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F8AC606A325
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:06:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F8AC606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A865E606A31A;
+	Tue,  1 Dec 2026 05:08:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FG27rbwb
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so6385397a91.1
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 21:06:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796101584; x=1796706384; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=30kZAbpGOEHoPU43MvXqX3D2rWgO17hqwIKgi0KC4jE=;
-        b=FG27rbwbMZmqTJAhoUIAWNl9dJZYzfFwCWFUjpYoP+e+pvP8r+RSiiPZ3S/RkQfL3K
-         +Hy0F4b2yWSqUVSptEnlXtQbnM+PkfkKKceHiFnXNbUFZxeAyJTTW3EtEcSvyp5MZGIf
-         qir5mtlYXIlU3B/pkQRLCSzPfP0zZYVvAP0F2Gq/SdRwpqXS3kmgAXTs6cVhSLPJGOYO
-         PaMTpFQw2+DAEq79ybKR6K2g3t4I/lLLEtYuz+kwqGRvfXyZ3GeGWtLyl7ERhTmfHgWB
-         LOkZwkIjZVuldUSvwaRUB2wTzINu5nUxYKOfNi9vNDvqX0R1SmCGRZEk5gZEUI2f6t/I
-         MhuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796101584; x=1796706384;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=30kZAbpGOEHoPU43MvXqX3D2rWgO17hqwIKgi0KC4jE=;
-        b=xnJofciTgfaBBoNTKYyXWtSd1cMmCbL6XzHinB3rv1oWeB4sqGMap4fb7896V6s+gk
-         FGoHNMIRkaXLCAhgXddUVDudL1LMSJ+cXjx/8xJMhjjIybUGYBG6mznkPxX8+kAvc9R7
-         pyAnrkt5WOFGm6qUuSVAKnMqeATkEmEBuJbX8DjrVJYYvbkANwzHVbdGGr1QiiuSS7bA
-         5ziJzvqNxQtx/Sj9JAsvhKmv9H/lSmnIvtrIB9VjAVxodlrLASGSKMeN0l1fij7ejRzc
-         aXQ+Fb+FMLeQVHWQzIzq4oXBOIN+kTuvdfsPQEgnsofovEFi003vNJn+1JsDGiFWrQ1T
-         Wu3g==
-X-Forwarded-Encrypted: i=1; AL+hErFJIo4aRIJ3SpmblkHPBFZEL2qmO2IKjcQX1lf5lPRE1FBqx1nGEwpLc1waZV7DljiDqzQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/TbYfStpNRW4HW6TVe8rog3k28galN0lcUC/sUJqJR6BW112j
-	06jMciphLy2ErUn8qDdD5j9bdUbSF7q5cfewn53pIHFoDP3z896nbh6p
-X-Gm-Gg: AZFdTZc4X8fZVVWWzN3e6WeqDqVOk71M7jWwAR2FyliRDXAL0kZuHzaCpGcVBcktv71
-	1zmvrGnmkXm2xlmVJVFa1qv0EYLLu310KRXzdmkoSQe30E4gcU5tkI2ePFxAw/EJX7HhsAV3672
-	O+6+OqDyLMAWS0nLDkgAeZxCy+MP5owxScx2hktkPqONDAE6aK47UgdgM9s8AEsmOfJaC+w8bq2
-	Jfj0FJ0xZ3u7CXTjpVFWEit8GocyjtPatlXMrzRsx30y2mtfCksOU+VURHAjq6KW74lKoJQib/r
-	85RlfsygwDYzk9EkPZSAipccOylBrvJkfn6o/DvR1A0g2Cj5z8zAq0XFHE9ST9Gb984us/WaxjD
-	4IJG1FNHEW5fUe+cH6u++RSw/MGFMw4z+iSoa7t3O6K2CnSeHPUdOItmmosf0YxeNX1+9+t0BnX
-	bKm9tdvNtuSfW3sfD5MkKXSq1QvgKR0G0FpGgh2tOq8USGk+O3BDx7pkbQKFPCiHAs8LhFNqyLY
-	4zitdCrojuE7/7BQ1oNeclWrXHoTLh2DuWoULMXIbGVtuDLrUZj3Hnibm32T2zpp530FQ2gxpCP
-	0yG9jpwmlKzFPxUxT0cWhd1Jvu+Y29dUwz75m2RnyrU+FC1taD5R9VxZcDSzjuiU87zF76k7RRr
-	ODEiC+zpoAlnjiHZ2O9ARiSfLGdeQANn8IkQ=
-X-Received: by 2002:a17:90a:e70c:b0:3b3:c04e:4b61 with SMTP id 98e67ed59e1d1-3b41cafe407mr37970536a91.47.1796101584267;
-        Mon, 30 Nov 2026 21:06:24 -0800 (PST)
-Received: from localhost ([153.61.198.245])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405ffa98esm58322987a91.17.2026.11.30.21.06.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 21:06:23 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 05:06:23 +0000
-Message-Id: <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
-To: "Gabriele Monaco" <gmonaco@redhat.com>, <linux-kernel@vger.kernel.org>,
- <linux-trace-kernel@vger.kernel.org>, <bpf@vger.kernel.org>, "Steven
- Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>
-Cc: "Nam Cao" <namcao@linutronix.de>, "Wen Yang" <wen.yang@linux.dev>,
- "Tobias Schaffner" <tobias.schaffner@siemens.com>, "Viktor Malik"
- <vmalik@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "John Ogness"
- <john.ogness@linutronix.de>
-Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
- BPF kfuncs
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-In-Reply-To: <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
-References: <20261126130004.127155-1-gmonaco@redhat.com> <20261126130004.127155-6-gmonaco@redhat.com> <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com> <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2tk3GSF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F7B41F000C1;
+	Tue,  1 Dec 2026 05:08:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796101695;
+	bh=fe/PCCGRv1HmD0PFjrAZXTDg3TWdqAD3CqFVeF3gD9w=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=h2tk3GSFmPBwe31po8j5FqLVG9u8jb+UGJG9eHlS77BmR0iW2IIs3rg35WJLIn8Nl
+	 ROTH7I48kKsHlMYY6iCtYyQmm9hdmFjniLf02Gj0M86QTITCB22GE5zZCLpQbi3BTw
+	 3Ic2PUBNXcDoSb+RsG9a8vSket8XIlv0r6EUg5gpkgukEBtKrh9JNMvzJ5/hZ3wbNt
+	 wHA1bu3J8XpMDm7x5r9jyBCli+9HkA9dwnP+HEvizkhDcUET1IpQZyFBumspu2dNku
+	 XU9O7X9FiBVJR7NRCnhdgA8bvo3h+dG2JTwJht31/8eK1afKGMV7cyEN6taG68ODcz
+	 kD6RTOPGx9RZw==
+Content-Type: multipart/mixed; boundary="===============6543000562624551542=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,25 +49,96 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Message-Id: <df58688b80602d9a0bec24b41712d781c3673607217bb750fe9f13adbc94f756@mail.kernel.org>
+In-Reply-To: <20261201042201.3199928-11-song@kernel.org>
+References: <20261201042201.3199928-11-song@kernel.org>
+Subject: Re: [PATCH v3 10/22] powerpc, csky, mips, sh: Mark the accessors behind current notrace
+From: bot+bpf-ci@kernel.org
+To: song@kernel.org,linux-kernel@vger.kernel.org,linux-trace-kernel@vger.kernel.org,live-patching@vger.kernel.org,linux-arch@vger.kernel.org,linux-arm-kernel@lists.infradead.org,linuxppc-dev@lists.ozlabs.org,linux-riscv@lists.infradead.org,bpf@vger.kernel.org
+Cc: rostedt@goodmis.org,mhiramat@kernel.org,mark.rutland@arm.com,peterz@infradead.org,tglx@kernel.org,frederic@kernel.org,paulmck@kernel.org,catalin.marinas@arm.com,will@kernel.org,maddy@linux.ibm.com,mpe@ellerman.id.au,npiggin@gmail.com,chleroy@kernel.org,pjw@kernel.org,palmer@dabbelt.com,aou@eecs.berkeley.edu,alex@ghiti.fr,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,ojeda@kernel.org,kernel-team@meta.com,song@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Tue,  1 Dec 2026 05:08:11 +0000 (UTC)
 
-On Mon, Nov 30, 2026 at 02:56 AM Gabriele Monaco <gmonaco@redhat.com> wrote:
-> Especially the events channel has the potential to flood other bpf_printk
-> readers, I'm not sure whether that's acceptable.
->
-> We can apply filters for rv, but then any other user interested in bpf_printk
-> would need to filter rv out.
+--===============6543000562624551542==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Well, yes, but one filter drops them for all trace_pipe readers:
+> powerpc, csky, mips, sh: Mark the accessors behind current notrace
 
-  cd /sys/kernel/tracing/events/bpf_trace/bpf_trace_printk
-  echo '!(bpf_string ~ "rv: *")' > filter
+TL;DR: Microblaze's current_thread_info() is not marked notrace; once inline
+stops implying notrace, ftrace may possibly recurse without bound before the
+recursion bit is set. Should it get the same annotation?
 
-trivial thing, so I really don't get the idea of introducing extra kfuncs
-to behave like printk-s.
+> diff --git a/arch/csky/include/asm/thread_info.h b/arch/csky/include/asm/thread_info.h
+> --- a/arch/csky/include/asm/thread_info.h
+> +++ b/arch/csky/include/asm/thread_info.h
+> @@ -42,7 +42,7 @@ struct thread_info {
+>  #define thread_saved_lr(tsk) \
+>  	((unsigned long)(((struct switch_stack *)(tsk->thread.sp))->r15))
+>  
+> -static inline struct thread_info *current_thread_info(void)
+> +static inline notrace struct thread_info *current_thread_info(void)
+>  {
+>  	unsigned long sp;
+>  
 
-> If the amount of messages isn't an issue on the standard bpf_printk, we can just
-> use that, users are going to need to parse strings either ways.
+[ ... ]
 
-bpf_printk is based on ftrace/tracing/ring_buffer and it's definitely flood-proof.
-Last time I checked it worked from NMI and from page fault handlers where
-normal printk isn't an option.
+Microblaze also selects HAVE_FUNCTION_TRACER and does not select
+THREAD_INFO_IN_TASK, and its current_thread_info() is still a plain inline:
+
+arch/microblaze/include/asm/thread_info.h:
+    static inline struct thread_info *current_thread_info(void)
+    {
+        register unsigned long sp asm("r1");
+
+        return (struct thread_info *)(sp & ~(THREAD_SIZE-1));
+    }
+
+On microblaze, current is the r31 register variable, so this helper is not
+behind current.  It is behind preempt_count() though, because microblaze
+uses the generic include/asm-generic/preempt.h:
+
+    static __always_inline int preempt_count(void)
+    {
+        return READ_ONCE(current_thread_info()->preempt_count);
+    }
+
+The recursion protection reaches it before the recursion bit is set:
+
+function_trace_call()
+  ftrace_test_recursion_trylock()
+    trace_test_and_set_recursion()
+      trace_get_context_bit()
+        interrupt_context_level()
+          preempt_count()
+            current_thread_info()
+
+preempt_disable_notrace() at the end of trace_test_and_set_recursion() also
+reaches it through preempt_count_ptr().
+
+Right now the helper is still notrace because inline implies notrace.  Once
+a833438864c3 ("compiler_types: Move notrace from inline to __always_inline")
+removes that, can an out-of-line copy of microblaze's current_thread_info()
+get an mcount call, so that tracing it re-enters the callback before the
+recursion bit is set and recurses without bound?
+
+This is the same condition the patch handles on csky, mips and sh, where
+current_thread_info() is behind both current and the generic
+preempt_count().  The arm64 patch 4a65f9d5e118 says the generic preempt count
+helpers are __always_inline, but they depend on the arch's
+current_thread_info().
+
+No commit in this series touches arch/microblaze.  m68k, nios2 and arc keep
+a plain inline current_thread_info() but do not select HAVE_FUNCTION_TRACER.
+
+Should arch/microblaze/include/asm/thread_info.h get the same notrace
+annotation, here or in the preempt count patch?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46577721107
+--===============6543000562624551542==--
