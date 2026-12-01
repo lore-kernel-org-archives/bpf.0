@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100014;
-	b=Uyp2RybzI+aiHalLS2E0o2dPXZpKLPk3ElL2Dfht9wjJDAnE+g59h61ps3uO/mLUiqMv
-	 FTUhNcSTNWwiUnKRRrVcZA2Oize7/6sP9NI0OK1dSuscKkQzKh57a/RB0fVcvn/OIaZWA
-	 R1RfTcCfVxw6uEque7ZKmTpChFIDa6CmDqddwvLnbl//LrLFN8VVmBn97eImaE23vO1by
-	 iMbw+wYrFr+zeKFHNxAe/BA7eJx1+Yp9OO2Z1OIZnwwdnrKmF1ijLLsxSjGBSIjugdXmY
-	 2nRjuBp+kMC6KKbp0C4ubzs1c1pQ0EiH3ymDqnmH7SLU3D3dnm92E9JhQq60G3oAJpA==
+	t=1796100020;
+	b=gKsWrFNERrPeJBA/usEjfsW42tsDuwKTvJUZNuTdcGlXSojt86t2epVTK+TVcLjFL1oe
+	 Q1r7SkPs7LK1DZGcNSFgEGDd7iA3bnJTprdivvD3gUUy3DKRWWzg/PlyxmfX/lHxnf3uh
+	 eTECWknP4M7FSMootjpj8h8KVcQsD9fXE0pxt4YBvmGUpxyRpcb0kKlo/w2RFLXckeepO
+	 ycMBAmLorF/0+ByhUykfw4nzYaP+zyBk/9ZXV8xakgHHl4HYvJ7+YJMGNEa7mCiLELfpj
+	 vWFWHIY2UeaKzQcdC6kH9oKLBf1tre/LgnVPjq4h01RccZI4xwgR0MqZq0EXCGkmZcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100020;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=qE++vgIhYpxrJZud9BdqeG5r31A5A8YC9Bp+9lXDG8Q=;
-	b=4aQpxCLbo7j11PB0O4e1pf+qB7UdfD0kLAEvtrKqA0mUsmmyDvuT1PzNBfFTCzdGzCsZ
-	 Y+HZz/q3iJ0MeDdWTf+xPo7bOelJ7ztDfd7ySemB3ydGPjBChnngQypZ8iTIcuWiW3W9a
-	 XUiZJOx3c4gJZOUKq5FeCW51QDRBNMKOUk2ZMBv7JRMHOWQfJXX3XeZr4UGVPqAnQ+l6i
-	 5KG5B/f5Ii7n3a2f0lM7eYS0qfOKlVssKKtKUz9yQ598scwcFg4zB+YWaTIAYbP25fMMj
-	 T2mW4CqHe/FlWIKlMFdPZ+J20M5yTg6GhPqxLhSO6CjC6TnSne0ZLrUmDfBlGO7B0cA==
+	bh=EUXeHtGPF21YAS+Y8Xw/X23N5HUVSAHd/HB7MPdiP6Q=;
+	b=5IekKGxNFmyakWIXRhqIPovCNLyqQjDJE6TTmdC8PqG7Jev8tzXUEoFNkgbqiUqjIgH+
+	 2zUPkeWaq977sZObC2MyTkNuIkshgSsYHB2dDvoIzknK4vYSCN4Hugpz3iHAc2nd8DFFb
+	 M1PmKHnU7Ey2UWcfA+yZv/p09xeUSrZN7w3SpatyGs6tKCid3smBtGQ8UV1XyI1B/qQyL
+	 ur+pkn6rnlSMFN7kUTBOvD+HULbSdCuFCAzJpjeyZdXXTUWAqDnmBL+isQFBMuRRaVxy1
+	 l5U/BGEUzuNfXFHtIf/EJoB++4e9MwKbzvJwgcTLUvH4Q104GbTl21tpC4a4CYaw7hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=03q6D2BP;
-	arc=none smtp.remote-ip=74.125.231.135
-Received: from mail-oo2-f7.google.com (mail-oo2-f7.google.com [74.125.231.135])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vfWUJYht;
+	arc=none smtp.remote-ip=74.125.231.74
+Received: from mail-oa2-f10.google.com (mail-oa2-f10.google.com [74.125.231.74])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E758E606A327
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:40:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E758E606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F37B606A327
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:40:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F37B606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=03q6D2BP
-Received: by mail-oo2-f7.google.com with SMTP id 46e09a7af769-861ab2b429bso4772807a34.0
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:40:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vfWUJYht
+Received: by mail-oa2-f10.google.com with SMTP id 586e51a60fabf-4ae5a7c2df9so8537363fac.1
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:40:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796100013; x=1796704813; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796100019; x=1796704819; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qE++vgIhYpxrJZud9BdqeG5r31A5A8YC9Bp+9lXDG8Q=;
-        b=03q6D2BPPMqYeFcmqcbQd4qeTcd9dZRgxOx8OjPoqeG1pLS67oH4tEiSNJ0kexdtXo
-         TzKmFzZ6XatC9nj4VL3kJQKbHkd1kUVL8itl+wOZUPozKANr73Kl37umlONrGtrRoEDp
-         lpzVG3E0/fvG19D1dUiY92dWscTotY9VU72ii6Chmas3fhTCrXvHD0syNrMefR4SfgWv
-         RAKT6Svs7iwJBan9evvls3tcUzS+NPtwJwd8lfCjuSoLAj1dYRHlxl+JA+S56bI1VpOG
-         qy1ZXthw+waNh1T0l0D52+hwH/u3BdRWWsYoVLjxx4C3RDhuzFRutyeN6BKChHOJX7Vu
-         +xVg==
+        bh=EUXeHtGPF21YAS+Y8Xw/X23N5HUVSAHd/HB7MPdiP6Q=;
+        b=vfWUJYht8pfkA+DTfI6z5zACfI8GFw2+tkwo41tV8Wl95O/zlTqkQqtYGMuRiiiDO6
+         Q02tKJl1UrkgucgJ2zdg2/Ow1p5N0J11P7CHuVXJMHqKzJnnBs08gR3CPSgq1dfs2tBj
+         PLthahB9CZNLux/DM58M8ljX4NBosVyndT7IASi0L8nkDEzWKhDNSqrrUi35xEYZUxQm
+         cUFcVVz1qcHfnC2VbViSx6caKc+lfCFT7CsogUX/1ceH/tQT7t7DWz6a4ODab05kmhiz
+         jHxYiLkuaK/hXjjtvWgTtXIaCXrJBiH9BawzoO7UqeuaoasmcT1mIdjLUqooTLEGEwZ0
+         EKUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796100013; x=1796704813;
+        d=1e100.net; s=20260707; t=1796100019; x=1796704819;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qE++vgIhYpxrJZud9BdqeG5r31A5A8YC9Bp+9lXDG8Q=;
-        b=SlCzAPg0Blv7OsDbfW05ygmE8OFaz7MD8Yb3cadtghk2+PS/njlBL6jwWKxuq4Fdvu
-         eSMCwpaDTVL4AhDSdn3684TPiDiP7oAod7FnPPtXv6cgBArfjHnFs3SszKC9nDzlrC3b
-         FujqAtwGwVe05DQyHBiZ8JXRlsKVDRvaz737kUy5ZowuuSoMK3QaGxHRJJiH2hIK/xQb
-         1CWPHciO5+aeN6smS1jjn/M7hyxnKSpa0V+vFy8vPQ6FXx/kNkLpA12Wk1EFwMdEmdBv
-         pAWlcAmivPzpPorThT+fhLacxhWuu1YsIsRWtju4YeOkdDN4I9s5+Tl/KBD2vtQJO62q
-         Y/9A==
-X-Gm-Message-State: APuU4Z9Qtal8TjadQ+QqNbq1Xd3KFZKIC6Kp4/enbsdp1od/CmCm74M2
-	mCWS1I0IBndW9q3/CEm1DxyB67AB3OHbSUADX5bMmqTAMsA4yim5gXQb8M6daE71aog=
-X-Gm-Gg: AZFdTZcbXuHl6/6WKanTcAdoCYGEqDkScmAfBqIhABEYIyWToAc83WkAfQhfHZMzSQB
-	n+2sUpSO7YaQ9aG5feuM4UA5uEUWq2y84WqB/iVw8G3itEGGKpuJwmTHKlqrXTh1VeT8OblcZQx
-	3cL3Nptb7ztLv49s6Z6PlAWQZuUUImD3oOrfD5jojqDRyo71ipt+tKD+6v3YbAcwmdh/1jI+e7g
-	ZIZLtwWFx0TILTQFwpnPun8LAI7R+LsZCtRJlX/zdJCsrszt3OoLuQlducKNwnEe6y8iDeycmED
-	UJL8Umm8KPMUF0EpjGs2ZDpKoJmMBa3dgYPpzS+LnKE7dNIXr3AE7KiU0voKazDOtJ5YLBIBWIy
-	+P3teeRQiiHYG9ynNO2ilcj5t5Kg0XYPDkKCCBThzyXQsGxYhiKU8b7YsPKOyB9/qj+OftRDazy
-	7Lzojf9biX+R1G4bqtUZC8d0dR2LQSgFPu6G9alEs+ohkUkKrhzoYQxnuW2G1ZHLA4mE+eVid/d
-	k0BUNFyQB/leh8uIJhmtA1Ilbu9OJZCFQ7QEE0ytsV8O/Oq0DFUn7Z/QJgO+eK64dCMvv8XwkOj
-	mxNpaYvdXxj+FbSi2rgM+nAScWkgkwn+JRRYtfyWgaYRaVQxIgH5VDAA0hsBkFHRhT4r7WIpQ5Q
-	335naGVOmYhLRF+GnbGf1X9KGo49SHJHI5BchO0aUkLzbHkRTAwBosIX9yw==
-X-Received: by 2002:a05:6820:c0cf:20b0:71a:f5b7:e0ce with SMTP id 006d021491bc7-71b39402c5fmr21273638eaf.24.1796100012757;
-        Mon, 30 Nov 2026 20:40:12 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:5b::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168f784fsm25336680a34.16.2026.11.30.20.40.10
+        bh=EUXeHtGPF21YAS+Y8Xw/X23N5HUVSAHd/HB7MPdiP6Q=;
+        b=d+dgU94DyfzFyTxO2N8pgvthl9QNWnu0V/NVp+q2W72LLVD+EYZIhqh5Y8k9ENxFnf
+         cvgh5dMQ+aT5PNBoiXyYQC03Nq1XXzysGnVfhZTpl9WKd8xs0VOMD9xTsDtX7sub7exl
+         6F3TsygnQOEcwj8aCvqTNFjlWerFarkbewtpNtR0T7LF+FQchoS+JzJdQvFXFjiKJjWZ
+         9ndXkiut5wc88w55u6lkyA3ptZiaz7WQsC8nzRz7TgBr4HgMZDCKHs675AbQPja34Luk
+         713llyexjwU85Cu/vKR1NDVR+okPdAIvHZ+AwdGgbycF/8+hHMOmqDGeX522bhzwQj9m
+         09Gw==
+X-Gm-Message-State: APuU4Z9LCa/ck86yKAr7OATy5UBpTw0rnllfWRVuN6cL3id1TGODfLx0
+	AqF0TApfK0qHO1AWPFH2OKqAq7Y4rW0rVoQiBYu7QighKu3cfm3FsrhOsKVoyUMbUEo=
+X-Gm-Gg: AZFdTZeXx7VtfdCTnZ83uk6vs5pr/Ar2n9K4COprJya1q6LxQVhJ+OYf0kJdvVHlHNQ
+	OkPeNZ/qQDgjktlSVYkz6GSKTCptCrvK+uKbyw2M+qoo3CyPp2WeuThDCIjbn+Mq80I9ZlmyPiL
+	UVzzbzFKZoHogDgtnoocBJNAplsbq5RpGnyNCfLjYlEFo52TXxxjcs8HRuWIa2xLlMY0V5095Ua
+	MKnaHoEwZjKnxCn7M1DFVH6vLKpYfQA+b0Ys/OU4GOwJQ6DbcKdh+icva6S/sSM86XlZSQ70tlA
+	jA2E+LuOaqX3g5lX4JcielyuMU0Qa7xjOVnP9gE1kYCkaBP9tsyNGoFuoQAX6Z9AfpePuUB4fzN
+	SyAGQMSYLLlOfkpWhuQ8cbgzFXheCtdkZ/bmXvXw683WY1JEsEnCSmt8tUFKiNYjpr5b9oUsb8t
+	LXfotJgAzxDxmuvooWs2l6z2cbIELBqma5oltOVH4f522xfolye6HZYdKj7tU7wx1tBF4ikuqTi
+	iQZnkdjM1NQ7lGQSovn7R0rX5SH4LZvM83zM2bkeuhvLGEYJNGy2DJjYO56qK9ixdpxxQ/zyn6M
+	/EaMAytlDaAhORML/HGf21cct7lnsVM9ZLFCzdvCcKUdBNfUQhZeBnANfXPZGmbRStjRzXJcWWJ
+	hBCrUWVMpzaLZqIRGAtCw2g3k2qIXdiO4GCQ=
+X-Received: by 2002:a05:6871:e7c5:b0:448:a3d6:c2d2 with SMTP id 586e51a60fabf-4bc802e97admr33829696fac.10.1796100019291;
+        Mon, 30 Nov 2026 20:40:19 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:9::])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5b07d57csm30293226fac.1.2026.11.30.20.40.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:40:11 -0800 (PST)
+        Mon, 30 Nov 2026 20:40:17 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 06/73] bpf, x86, arm64: Add landings that redo what follows a helper call
-Date: Tue,  1 Dec 2026 05:38:33 +0100
-Message-ID: <746f95b5a4d2a638263cb8b365312327c6538ba6.1796099737.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 08/73] bpf: Let the inlined bpf_loop pass on a callback that unwinds
+Date: Tue,  1 Dec 2026 05:38:35 +0100
+Message-ID: <ab468505701536dc3f87a9211e88b3961b9b4d0c.1796099737.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1796099737.git.memxor@gmail.com>
 References: <cover.1796099737.git.memxor@gmail.com>
@@ -103,368 +103,238 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14083; h=from:subject:message-id; bh=o4gvzFypXj5PmZEG8vz0HsyKAim6A6OgcEQZuKYjSAQ=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb/ax9O0hq25Gn+vx3+I/V3zK1sYnW+U0TfdVLZvxpGdz Vc6SjlIWBjEuBlkxRZaS//uYjE9U/g60XcYNM4eVCWQIAxenAEzk3gKG/wW1r2f90hFiCImTVO2YVf nYV9G5SswvXcPoue2BiuMXzRgZ7p5ZV7D/plxomc251TuE3zRoHa7qOmHiOin/3swQ18QwBgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10414; h=from:subject:message-id; bh=3DNpX6URaFG4cgficNefKPg1PD3G6ti9A2QHo+cc+G4=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb3addf/CvT2/s/SC/y0RFtm845x+fuPCxnUHAme08nzK k5TtKGVhEONikBVTZCn5v4/J+ETl70DbZdwwc1iZQIYwcHEKwEReP2VkuGc/Y6fCooO5Pge2/o0Uft GbXskiMj/v4wYuEeu2zsJDRowMexj1XjxmvODQlzJJ3cPgX84D1hscn96wTlB4deHcriezeAA=
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-A helper that leaves through bpf_unwind_leave() returns to the target of
-the unwind_goto after its call. It skips the code that the JIT emits after
-the native call, which the program needs done before it continues at the
-target:
+The verifier inlines bpf_loop() when the flags are zero and the callback
+is the same at every visit of the call. The inlined loop is BPF insns, so
+there is no helper and no unwind label. unwind_exit of the callback would
+find no unwind_goto after its call and return to the loop like exit, and
+the loop would continue.
 
-- arm64: R0 is x8, so a call is 'bl foo; mov x8, x0'. After a subprog the
-  mov is not missed, because the epilogue of the subprog leaves R0 in x8
-  as well as in x0. A helper returns R0 in x0 alone.
-- x86-64: the JIT emits 'pop r9' with a private stack, 'mov rsi, rdx'
-  after a kfunc that returns a pair of registers, and in a program that
-  has its stack in arena 'sub rsp, 8' after a kfunc with stack arguments
-  and the reload of the arena stack pointer.
+Give the inlined loop insns that pass an unwinding callback on. An
+unwind_goto follows the call of the callback. Its target is four insns
+that restore R6-R8, which the loop uses for its own variables, and jump
+to the target of the unwind_goto after the call of bpf_loop(), with R0 as
+the callback left it. That is the path that the verifier checked. The new
+insns are marked with +:
 
-On x86-64 the helper would not even find the target. bpf_unwind_leave()
-looks up the return address of the helper, but except for 'pop r9' the
-JIT keys the exception table entry of unwind_goto at the end of all the
-code of the call insn. The helper would return to the code after the call
-as if the callback had returned, on a path that the verifier never
-checked.
+  before                       after
+    if r1 <= MAX goto +2         if r1 <= MAX goto +6
+    r0 = -E2BIG                  r0 = -E2BIG
+    goto end                     goto end
+    spill r6 - r8              + pad: fill r6 - r8
+    loop:                      +      gotol <target of the caller>
+      call cb                    spill r6 - r8
+      ...                        loop:
+    fill r6 - r8                   call cb
+    end:                       +   unwind_goto pad
+                                   ...
+                                 fill r6 - r8
+                                 end:
 
-Add landings. A landing is native code that a JIT emits for an
-unwind_goto. The exception table entry points to the landing, the landing
-does again what follows the native call, and then it jumps to the target
-of the unwind_goto. A landing is not a landing pad: it only repeats code
-of the JIT and jumps on.
+The unwind_goto that followed the call of bpf_loop() follows no call
+after the inlining and becomes a jump to the next insn. The patch that
+inlines the loop now has two insns whose target is outside the patch, the
+call of the callback and the jump to the target of the caller, so struct
+bpf_insn_patch gets room for a second one (jmp2, jmp2_to).
 
-The x86-64 JIT already has a landing for 'pop r9', in line, which the
-normal path jumps over. Make it general. The JIT keeps the bytes that it
-emits after the native call, none of which depends on its address, and
-emits them again in the landing:
+An inlined loop gets the new insns only when all of this holds:
 
-  call foo      <- its last byte is the key of the table entry
-  pop r9        <- foo returns here
-  jmp 1f
-  pop r9        <- the landing, the fixup of the table entry
-  jmp target
-  1:
+- The callback can unwind. bpf_subprog_unwinds() is asked, because a
+  recursive callback gets its check of the stack after the inlining.
+- An unwind_goto follows the call of bpf_loop(). The verifier requires
+  none when it never saw the loop run its callback.
+- The verifier visited the target of that unwind_goto. Otherwise the
+  target is dead code, which is removed after the inlining, and a jump
+  into it would end up at whatever follows.
 
-On arm64 an unwind_goto after the call of a helper or a kfunc gets the
-landing 'mov x8, x0; b target'. build_landings() emits the landings after
-the epilogue, so the normal path is unchanged.
+The verifier still rejects a callback of bpf_loop() that unwinds, so
+nothing takes the new jump yet.
 
-After a call that no code follows, and on arm64 after the call of a
-subprog, unwind_goto emits no code, as before. The verifier accepts no
-unwind_goto after the call of a helper yet.
-
+Co-developed-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- arch/arm64/net/bpf_jit_comp.c | 98 +++++++++++++++++++++++++++++++----
- arch/x86/net/bpf_jit_comp.c   | 27 +++++++---
- include/linux/bpf_unwind.h    |  4 +-
- 3 files changed, 110 insertions(+), 19 deletions(-)
+ include/linux/bpf_verifier.h |  2 ++
+ kernel/bpf/core.c            | 20 ++++++++++--
+ kernel/bpf/fixups.c          | 59 +++++++++++++++++++++++++++++++-----
+ 3 files changed, 71 insertions(+), 10 deletions(-)
 
-diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
-index 0108b66b5619..fe41871e3d1c 100644
---- a/arch/arm64/net/bpf_jit_comp.c
-+++ b/arch/arm64/net/bpf_jit_comp.c
-@@ -84,6 +84,8 @@ struct jit_ctx {
- 	int epilogue_offset;
- 	int *offset;
- 	int exentry_idx;
-+	int *landing_ex;	/* the extable entry of each landing, see build_landings() */
-+	int landing_idx;
- 	int nr_used_callee_reg;
- 	u8 used_callee_reg[8]; /* r6~r9, fp, arena_vm_start */
- 	__le32 *image;
-@@ -1695,19 +1697,24 @@ static int add_exception_handler(const struct bpf_insn *insn,
- 	return 0;
- }
+diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
+index 117c3a3f7cbb..3f6de7caa0ad 100644
+--- a/include/linux/bpf_verifier.h
++++ b/include/linux/bpf_verifier.h
+@@ -1321,6 +1321,8 @@ struct bpf_insn_patch {
+ 	u32 jmp;		/* 1 + insn of the patch that goes to insn 'jmp_to', 0 if none */
+ 	u32 jmp_to;
+ 	u32 jmp_back;		/* or to that many insns in front of the patch of it */
++	u32 jmp2;		/* 1 + one more insn of the patch, which goes to 'jmp2_to' */
++	u32 jmp2_to;
+ 	struct bpf_insn orig;	/* the replaced insn when the patch was queued */
+ };
  
-+/* unwind_goto after the call of a helper or a kfunc, which return r0 in x0 alone */
-+static bool unwind_goto_after_helper(const struct bpf_insn *insn)
-+{
-+	const struct bpf_insn *call = insn - 1;
-+
-+	return call->code == (BPF_JMP | BPF_CALL) && call->src_reg != BPF_PSEUDO_CALL;
-+}
-+
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index 2b1d655aa070..87262e4d4c0c 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -435,6 +435,8 @@ static int patch_insn_target(const struct bpf_patch_image *img, const struct bpf
+ 
+ 	if (idx + 1 == p->jmp) {
+ 		tgt = p->jmp_to;
++	} else if (idx + 1 == p->jmp2) {
++		tgt = p->jmp2_to;
+ 	} else if (idx == p->self) {
+ 		tgt = p->off + rel + 1;
+ 	} else {
+@@ -558,6 +560,7 @@ int __bpf_patch_list_insert(struct bpf_patch_list *pl, const struct bpf_prog *pr
+ 		p->target += cnt;
+ 		p->self += cnt;
+ 		p->jmp += p->jmp ? cnt : 0;
++		p->jmp2 += p->jmp2 ? cnt : 0;
+ 	}
+ 	memcpy(insn, insns, cnt * sizeof(*insns));
+ 	p->len += cnt;
+@@ -568,14 +571,25 @@ int __bpf_patch_list_insert(struct bpf_patch_list *pl, const struct bpf_prog *pr
  /*
-  * There is no branch for unwind_goto, only an extable entry
-- *   { .insn = ret_addr - 1, .fixup = pad - ret_addr }
-- * where ret_addr is the return address of the call in front of it. unwind_exit
-- * adds .fixup to its LR.
-+ *   { .insn = ret_addr - 1, .fixup = target - ret_addr }
-+ * where ret_addr is the return address of the call in front of it, and target
-+ * the pad, or the way into it. unwind_exit adds .fixup to its LR.
-  * ret_addr - 1, because what follows the call can have an entry of its own.
-  * No insn starts there, so a fault cannot hit the entry.
-- * 'bl foo; mov x8, x0' is in front of unwind_goto. The pad doesn't miss the mov:
-- * r0 is x8 and the epilogue of the callee copies it to x0 and leaves x8 as it is.
+  * 'insn' of the last patch goes to insn 'to' of the old image, however far that is.
+  * With 'back' it goes to the last insns of the patch of insn 'to - 1'.
+- * A patch has one such jump.
++ * A patch has two such jumps at most, and the second one has no 'back'.
   */
--static int add_unwind_exentry(struct jit_ctx *ctx, int pad)
-+static int add_unwind_exentry(struct jit_ctx *ctx, int ret_addr, int target)
+ void bpf_patch_list_jump(struct bpf_patch_list *pl, const struct bpf_insn *insn, u32 to, u32 back)
  {
--	int ret_addr = ctx->idx - 1;
- 	struct exception_table_entry *ex;
- 	off_t ins_offset;
+ 	struct bpf_insn_patch *p = &pl->patches[pl->cnt - 1];
++	u32 jmp = insn - &pl->insns[p->start] + 1;
  
-@@ -1727,13 +1734,47 @@ static int add_unwind_exentry(struct jit_ctx *ctx, int pad)
- 	/* switch ex to rw buffer for writing */
- 	ex = (void *)ctx->image + ((void *)ex - (void *)ctx->ro_image);
- 	ex->insn = ins_offset;
--	ex->fixup = (ctx->offset[pad] - ret_addr) * AARCH64_INSN_SIZE;
-+	ex->fixup = (target - ret_addr) * AARCH64_INSN_SIZE;
- 	ex->type = EX_TYPE_BPF;
- 
- 	ctx->exentry_idx++;
+-	WARN_ON_ONCE(p->jmp);
+-	p->jmp = insn - &pl->insns[p->start] + 1;
++	if (p->jmp) {
++		/*
++		 * There is no room for a third one, nor for 'back' of the second one. Such a jump
++		 * goes out of the program: bpf_patch_list_build() fails for it.
++		 */
++		if (WARN_ON_ONCE(p->jmp2 || back))
++			to = U32_MAX;
++		p->jmp2 = jmp;
++		p->jmp2_to = to;
++		return;
++	}
++	p->jmp = jmp;
+ 	p->jmp_to = to;
+ 	p->jmp_back = back;
+ }
+diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
+index ad0ea7803332..f3faa7c300ec 100644
+--- a/kernel/bpf/fixups.c
++++ b/kernel/bpf/fixups.c
+@@ -3199,6 +3199,21 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
  	return 0;
  }
  
 +/*
-+ * The landings of the pads after the calls of helpers and kfuncs, past the
-+ * epilogue, where nothing falls into them: 'mov x8, x0; b pad' each, see the
-+ * unwind_goto case of build_insn(). They go in after the body, when the pads
-+ * are placed and the entries are in, and each fills in the fixup of its entry.
++ * When the callback can unwind and unwind_goto follows the call of bpf_loop,
++ * unwind_goto follows the call of the callback, and the pad restores r6-r8 and
++ * jumps to the pad after the call of bpf_loop with the r0 of the callback, which
++ * the verifier has checked with the state of that r0. The callback may have no
++ * unwind_exit yet: bpf_insert_recursion_checks() adds the one of the check of a
++ * recursive callback when the loop is inlined already. That pad has to be one the
++ * verifier saw: a loop of no rounds never runs its callback, and an unwind_exit
++ * may sit on a path never taken, so the pad can be dead, and dead code is
++ * removed after the inlining, which sends a jump into it to whatever follows.
++ * The unwind_goto that followed the call of bpf_loop doesn't follow a call
++ * anymore and becomes a no-op jump either way. A loop of no rounds may have no
++ * unwind_goto at all, since the verifier asked for none, and then the insn after
++ * the call is some other insn.
 + */
-+static int build_landings(struct jit_ctx *ctx)
-+{
-+	const struct bpf_prog *prog = ctx->prog;
-+	int i, k = 0;
-+
-+	for (i = 1; i < prog->len; i++) {
-+		const struct bpf_insn *insn = &prog->insnsi[i];
-+		int ret_addr, jmp_offset;
-+
-+		if (!bpf_is_unwind_goto(insn) || !unwind_goto_after_helper(insn))
-+			continue;
-+		ret_addr = ctx->offset[i] - 1;
-+		if (ctx->image) {
-+			struct exception_table_entry *ex;
-+
-+			ex = &prog->aux->extable[ctx->landing_ex[k]];
-+			ex = (void *)ctx->image + ((void *)ex - (void *)ctx->ro_image);
-+			ex->fixup = (ctx->idx - ret_addr) * AARCH64_INSN_SIZE;
-+		}
-+		k++;
-+		emit(A64_MOV(1, bpf2a64[BPF_REG_0], A64_R(0)), ctx);
-+		jmp_offset = ctx->offset[i + 1 + insn->off] - ctx->idx;
-+		check_imm26(jmp_offset);
-+		emit(A64_B(jmp_offset), ctx);
-+	}
-+	return 0;
-+}
-+
- /*
-  * The verifier made sure that unwind_goto follows a call in a prog. When the
-  * kernel called an async callback, it's exit. A helper that calls a callback
-@@ -2414,10 +2455,27 @@ static int build_insn(const struct bpf_verifier_env *env, const struct bpf_insn
- 		break;
- 	/* unwind_goto. The verifier expanded may_goto. */
- 	case BPF_JMP | BPF_JCOND:
--		ret = add_unwind_exentry(ctx, i + 1 + off);
-+	{
-+		int ret_addr = ctx->idx - 1;
-+		int target = ctx->offset[i + 1 + off];
-+
+ static int inline_bpf_loop(struct bpf_verifier_env *env, int position,
+ 			   s32 stack_base, u32 callback_subprogno)
+ {
+@@ -3208,10 +3223,15 @@ static int inline_bpf_loop(struct bpf_verifier_env *env, int position,
+ 	int reg_loop_max = BPF_REG_6;
+ 	int reg_loop_cnt = BPF_REG_7;
+ 	int reg_loop_ctx = BPF_REG_8;
++	struct bpf_insn *unwind_goto = &env->prog->insnsi[position + 1];
++	bool has_unwind_goto = bpf_is_unwind_goto(unwind_goto);
++	bool pad = has_unwind_goto &&
++		   bpf_subprog_unwinds(&env->subprog_info[callback_subprogno]) &&
++		   env->insn_aux_data[position + 2 + unwind_goto->off].seen;
+ 
+ 	struct bpf_insn *insn_buf = env->insn_buf;
+ 	struct bpf_insn *last;
+-	u32 cnt = 0;
++	u32 cnt = 0, call;
+ 
+ 	/* This represents an inlined version of bpf_iter.c:bpf_loop,
+ 	 * be careful to modify this code in sync.
+@@ -3220,9 +3240,20 @@ static int inline_bpf_loop(struct bpf_verifier_env *env, int position,
+ 	/* Return error and jump to the end of the patch if
+ 	 * expected number of iterations is too big.
+ 	 */
+-	insn_buf[cnt++] = BPF_JMP_IMM(BPF_JLE, BPF_REG_1, BPF_MAX_LOOPS, 2);
++	insn_buf[cnt++] = BPF_JMP_IMM(BPF_JLE, BPF_REG_1, BPF_MAX_LOOPS, pad ? 6 : 2);
+ 	insn_buf[cnt++] = BPF_MOV64_IMM(BPF_REG_0, -E2BIG);
+-	insn_buf[cnt++] = BPF_JMP_IMM(BPF_JA, 0, 0, 16);
++	insn_buf[cnt++] = BPF_JMP_IMM(BPF_JA, 0, 0, pad ? 21 : 16);
++	if (pad) {
 +		/*
-+		 * 'bl foo; mov x8, x0' is in front. After the call of a subprog
-+		 * the pad doesn't miss the mov: r0 is x8 in the subprog too, its
-+		 * epilogue copies x8 to x0 and leaves x8 as it is. A helper that
-+		 * leaves to the pad returns r0 in x0 alone, so the pad after its
-+		 * call is entered through a landing past the epilogue, see
-+		 * build_landings(), which fills in the fixup of the entry.
++		 * The pad: r0 is what the callback unwound with. Nothing falls through to this
++		 * place, so no jump around the pad is needed.
 +		 */
-+		if (unwind_goto_after_helper(insn)) {
-+			ctx->landing_ex[ctx->landing_idx++] = ctx->exentry_idx;
-+			target = ret_addr;
-+		}
-+		ret = add_unwind_exentry(ctx, ret_addr, target);
- 		if (ret)
- 			return ret;
- 		break;
++		insn_buf[cnt++] = BPF_LDX_MEM(BPF_DW, BPF_REG_6, BPF_REG_10, r6_offset);
++		insn_buf[cnt++] = BPF_LDX_MEM(BPF_DW, BPF_REG_7, BPF_REG_10, r7_offset);
++		insn_buf[cnt++] = BPF_LDX_MEM(BPF_DW, BPF_REG_8, BPF_REG_10, r8_offset);
++		/* to the pad of the caller, the target is set below */
++		insn_buf[cnt++] = BPF_JMP32_A(0);
 +	}
- 	/* function return */
- 	case BPF_JMP | BPF_EXIT:
- 		if (bpf_is_unwind_exit(insn) && bpf_prog_can_unwind(ctx->prog)) {
-@@ -2725,7 +2783,9 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 	u8 *ro_image_ptr;
- 	int body_idx;
- 	int exentry_idx;
-+	int nr_landings = 0;
- 	int out_cnt;
-+	int i;
+ 	/* spill R6, R7, R8 to use these as loop vars */
+ 	insn_buf[cnt++] = BPF_STX_MEM(BPF_DW, BPF_REG_10, BPF_REG_6, r6_offset);
+ 	insn_buf[cnt++] = BPF_STX_MEM(BPF_DW, BPF_REG_10, BPF_REG_7, r7_offset);
+@@ -3234,15 +3265,19 @@ static int inline_bpf_loop(struct bpf_verifier_env *env, int position,
+ 	/* loop header,
+ 	 * if reg_loop_cnt >= reg_loop_max skip the loop body
+ 	 */
+-	insn_buf[cnt++] = BPF_JMP_REG(BPF_JGE, reg_loop_cnt, reg_loop_max, 5);
++	insn_buf[cnt++] = BPF_JMP_REG(BPF_JGE, reg_loop_cnt, reg_loop_max, pad ? 6 : 5);
+ 	/* callback call, the offset is set below */
+ 	insn_buf[cnt++] = BPF_MOV64_REG(BPF_REG_1, reg_loop_cnt);
+ 	insn_buf[cnt++] = BPF_MOV64_REG(BPF_REG_2, reg_loop_ctx);
++	call = cnt;
+ 	insn_buf[cnt++] = BPF_CALL_REL(0);
++	if (pad)
++		/* to the pad above when the callback left with unwind_exit */
++		insn_buf[cnt++] = BPF_RAW_INSN(BPF_JMP | BPF_JCOND, 0, BPF_UNWIND_GOTO, -15, 0);
+ 	/* increment loop counter */
+ 	insn_buf[cnt++] = BPF_ALU64_IMM(BPF_ADD, reg_loop_cnt, 1);
+ 	/* jump to loop header if callback returned 0 */
+-	insn_buf[cnt++] = BPF_JMP_IMM(BPF_JEQ, BPF_REG_0, 0, -6);
++	insn_buf[cnt++] = BPF_JMP_IMM(BPF_JEQ, BPF_REG_0, 0, pad ? -7 : -6);
+ 	/* return value of bpf_loop,
+ 	 * set R0 to the number of iterations
+ 	 */
+@@ -3255,9 +3290,19 @@ static int inline_bpf_loop(struct bpf_verifier_env *env, int position,
+ 	last = bpf_patch_list_add(env, position, insn_buf, cnt);
+ 	if (IS_ERR(last))
+ 		return PTR_ERR(last);
+-	/* insn_buf[12] is the BPF_CALL_REL instruction */
+-	bpf_patch_list_jump(&env->patch_list, last - (cnt - 1 - 12),
++	/* the BPF_CALL_REL instruction */
++	bpf_patch_list_jump(&env->patch_list, last - (cnt - 1 - call),
+ 			    env->subprog_info[callback_subprogno].start, 0);
++	/*
++	 * insn_buf[6] goes where the unwind_goto after the call of bpf_loop goes, whichever side
++	 * of the call that is. A long jump, since an unwind_goto may jump as far as a jump can.
++	 */
++	if (pad)
++		bpf_patch_list_jump(&env->patch_list, last - (cnt - 1 - 6),
++				    position + 2 + unwind_goto->off, 0);
++	/* The unwind_goto after the call of bpf_loop follows no call anymore. */
++	if (has_unwind_goto)
++		*unwind_goto = BPF_JMP_A(0);
+ 	return 0;
+ }
  
- 	if (!prog->jit_requested)
- 		return prog;
-@@ -2773,6 +2833,16 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 	if (ctx.tb == NULL)
- 		goto out_off;
- 
-+	for (i = 1; i < prog->len; i++)
-+		if (bpf_is_unwind_goto(&prog->insnsi[i]) &&
-+		    unwind_goto_after_helper(&prog->insnsi[i]))
-+			nr_landings++;
-+	if (nr_landings) {
-+		ctx.landing_ex = kvzalloc_objs(int, nr_landings);
-+		if (ctx.landing_ex == NULL)
-+			goto out_off;
-+	}
-+
- 	if (bpf_prog_uses_arena_insns(prog)) {
- 		ctx.user_vm_start = bpf_arena_get_user_vm_start(prog->aux->arena);
- 		ctx.arena_vm_start = bpf_arena_get_kern_vm_start(prog->aux->arena);
-@@ -2803,6 +2873,8 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 
- 	ctx.epilogue_offset = ctx.idx;
- 	build_epilogue(&ctx, was_classic, false);
-+	if (build_landings(&ctx))
-+		goto out_off;
- 	build_plt(&ctx);
- 
- 	extable_align = __alignof__(struct exception_table_entry);
-@@ -2836,6 +2908,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- skip_init_ctx:
- 	ctx.idx = 0;
- 	ctx.exentry_idx = 0;
-+	ctx.landing_idx = 0;
- 	ctx.write = true;
- 
- 	build_prologue(&ctx, was_classic);
-@@ -2851,6 +2924,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 
- 	ctx.epilogue_offset = ctx.idx;
- 	ctx.exentry_idx = exentry_idx;
-+	ctx.landing_idx = 0;
- 	ctx.idx = body_idx;
- 	ctx.write = true;
- 
-@@ -2860,6 +2934,8 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 		goto out_free_hdr;
- 
- 	build_epilogue(&ctx, was_classic, false);
-+	if (build_landings(&ctx))
-+		goto out_free_hdr;
- 	build_plt(&ctx);
- 
- 	/* Extra pass to validate JITed code. */
-@@ -2901,8 +2977,6 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 	prog->jited_len = prog_size - cfi_get_offset();
- 
- 	if (!prog->is_func || extra_pass) {
--		int i;
--
- 		/* offset[prog->len] is the size of program */
- 		for (i = 0; i <= prog->len; i++)
- 			ctx.offset[i] *= AARCH64_INSN_SIZE;
-@@ -2921,6 +2995,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 		}
- 		kvfree(ctx.offset);
- 		kvfree(ctx.tb);
-+		kvfree(ctx.landing_ex);
- out_priv_stack:
- 		kfree(jit_data);
- 		prog->aux->jit_data = NULL;
-@@ -4024,6 +4099,7 @@ void bpf_jit_free(struct bpf_prog *prog)
- 			bpf_jit_binary_pack_finalize(jit_data->ro_header, jit_data->header);
- 			kvfree(jit_data->ctx.offset);
- 			kvfree(jit_data->ctx.tb);
-+			kvfree(jit_data->ctx.landing_ex);
- 			kfree(jit_data);
- 		}
- 		prog->bpf_func = (void *)prog->bpf_func - cfi_get_offset();
-diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
-index 5558dbc80669..4a934bab9c79 100644
---- a/arch/x86/net/bpf_jit_comp.c
-+++ b/arch/x86/net/bpf_jit_comp.c
-@@ -2455,6 +2455,9 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 	/* it has to be saved around calls of helpers and kfuncs */
- 	bool arena_sp_save = arena_sp && calls_clobber_arena_sp(bpf_prog);
- 	s32 arena_sp_off = 0;
-+	/* the bytes emitted after the native call of the last call insn */
-+	u8 after_call[16], *ret_addr;
-+	int after_call_len = 0;
- 	int err;
- 
- 	stack_depth = bpf_prog->aux->stack_depth;
-@@ -3443,6 +3446,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 			ip += x86_call_depth_emit_accounting(&prog, func, ip);
- 			if (emit_call(&prog, func, ip))
- 				return -EINVAL;
-+			ret_addr = prog;
- 			if (priv_frame_ptr)
- 				pop_r9(&prog);
- 			if (arena_sp_args)
-@@ -3457,6 +3461,10 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 			 */
- 			if (fm && fm->ret_size > 8)
- 				emit_mov_reg(&prog, true, BPF_REG_2, BPF_REG_3);
-+			after_call_len = prog - ret_addr;
-+			if (WARN_ON_ONCE(after_call_len > sizeof(after_call)))
-+				return -EFAULT;
-+			memcpy(after_call, ret_addr, after_call_len);
- 			break;
- 		}
- 
-@@ -3474,13 +3482,16 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 			}
- 			if (emit_indirect_call(&prog, insn->dst_reg, ip))
- 				return -EINVAL;
-+			ret_addr = prog;
- 			if (priv_frame_ptr)
- 				pop_r9(&prog);
-+			after_call_len = prog - ret_addr;
-+			memcpy(after_call, ret_addr, after_call_len);
- 			break;
- 
- 			/* unwind_goto. The verifier expanded may_goto. */
- 		case BPF_JMP | BPF_JCOND:
--			if (!priv_frame_ptr) {
-+			if (!after_call_len) {
- 				err = add_unwind_exentry(bpf_prog, image, rw_image, &excnt,
- 							 addrs[i - 1], addrs[i + insn->off]);
- 				if (err)
-@@ -3488,8 +3499,8 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 				break;
- 			}
- 			/*
--			 * 'pop r9' after the call has to be done on the way to
--			 * the pad too:
-+			 * What follows the native call, like 'pop r9', has to be
-+			 * done on the way to the pad too:
- 			 *   call foo
- 			 *   pop r9      <- exit returns here
- 			 *   jmp 1f
-@@ -3498,12 +3509,14 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 			 * 1:
- 			 */
- 			err = add_unwind_exentry(bpf_prog, image, rw_image, &excnt,
--						 addrs[i - 1] - 2, addrs[i - 1] + 2);
-+						 addrs[i - 1] - after_call_len, addrs[i - 1] + 2);
- 			if (err)
- 				return err;
--			EMIT2(0xEB, 7);
--			pop_r9(&prog);
--			EMIT1_off32(0xE9, addrs[i + insn->off] - (addrs[i - 1] + 9));
-+			EMIT2(0xEB, after_call_len + 5);
-+			memcpy(prog, after_call, after_call_len);
-+			prog += after_call_len;
-+			EMIT1_off32(0xE9, addrs[i + insn->off] -
-+					  (addrs[i - 1] + 2 + after_call_len + 5));
- 			break;
- 
- 		case BPF_JMP | BPF_TAIL_CALL:
-diff --git a/include/linux/bpf_unwind.h b/include/linux/bpf_unwind.h
-index 097e540b1844..2a3bb47e2b10 100644
---- a/include/linux/bpf_unwind.h
-+++ b/include/linux/bpf_unwind.h
-@@ -209,7 +209,9 @@ do {										\
- 
- /*
-  * See x86-64 above. The return address is the second word of the frame record. A missing target
-- * is a bug: the helper would return as if the callback had returned.
-+ * is a bug: the helper would return as if the callback had returned. It shows as a target that
-+ * is the return address itself, which no unwind_goto gives here, because after the call of a
-+ * helper the JIT emits a landing for it.
-  *
-  * With pointer authentication the return address is signed with the stack pointer at entry, so
-  * the new one is signed the same way. pacia1716 is a hint, a nop without pointer authentication,
 -- 
 2.53.1-Meta
 
