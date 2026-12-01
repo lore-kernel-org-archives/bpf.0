@@ -1,56 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796087802;
-	b=Q7lxmXNnR6TMovveVY48q8jhaRBeO9Cw3M6iG1yjex0PO7jK5xbzQFO0drEbSq6tndCq
-	 mTAwDotqP3g8yFTYISKAmF9MgueHY0ql188lunOPGErNDKmNGvh2rMxBN+ozei0daKZLV
-	 IsJHDWWuzP50jM6A8E9aMPp9Si8WzapM36kDD5HCYWV3ZiggS1tstF5rCG1ijVWSMYJDg
-	 lnxKDi4I4dlsvbOLWRcTOsmlwzAtH5l0nVjc6Tp3z5kh/leYWTrBnEOx5oYmRWA4SB2ge
-	 WbbqAb9xLBUckK4gwzUxhrbjxcRxuTGnN7gJX0s6Ik9yalgaU1xWMCpMkUGn1FBczDQ==
+	t=1796088593;
+	b=jaU4CnAr+L4iyVIqLZLjptrcX4ZP48bkSxhw8zu3A1OG27x1anseF4sJ/1qGdJSRs+CY
+	 Uxlrhqoo4pIlMbfeEeTcOxCYeMssUfk0GYr4noXosgNjMwvikEy+6xTSyg6zoe7vUPlI1
+	 2st78UttcwZPCgijUV1qe5/naWLvXdn+S7n3hDRlynq53E5DOe3jKreqsDmQnD6QmRMaF
+	 0TA5VnGrJHGHN6vZANpNgW+q7Ln4wwOoEM2/fLAVizQ4qV6H260U34/1itUYEdtHoJL1u
+	 QHAZrLPghLmFQxVeTK0IqFce+n68ZJXxQjiLMkHWBS+Ghqg3RC2vQK8GMN0/d0PrmCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796087802;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=BqC0CtAvNYP9NQLD/CvL9o+UFTL0SO72RXwBxNvZhzQ=;
-	b=bAzEe3wp9hBAbuP1f9MdlY6w5OiIW5HQ6ye0GbMf8XL6sE5HIEOddWPgtd0H3ZgljVsO
-	 jRUot/sSEawSWFvEhpZdH+inuyJK2PZaKuBDdgf+r1ceZ9a0qNcUcFoqjTf8mpNkFriyM
-	 04PhXIHaoUhJ/Ry9IKxEsfuAs7BjaNcvA1eGxq9Gz83YvLq8vByP6txqPDKKChmlqhuiG
-	 TPGEAnURzU22VqmO1y+DNfN26W3Yz6Lz1J6EZTGymMK/0MkaAwmrXs2EAlQVdDdODtGAo
-	 Tebx+4TZApPxTl1A2ap3zNzfQI56EQbHmrqpX0vQUbp983uvp43rO7F4SyqwDcmudsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796088593;
+	h=DMARC-Filter:Received:Received:Subject:From:To:Cc:References:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=TbJiX8vrOPSu50O6UFI+/suCFy1l5yUlJU2aMApvNMA=;
+	b=dBY7sL0rm5he3Xjvtp4TVR6cBQ4L5XXktqAZalYv7E05GZ+Y3mTVRCMv1jA6+ZkaPfYX
+	 +Udl9VLnMYQZAEptiTGGaAN9lUc3hzQDuS24f0HBulVwCQuN8c0okTdnhRX93xsLrRJie
+	 pU6INvqt74gOR2EUVcTkBrkGLzm9rrbjxzciY81GcIXRS8VSCIB5KT6CS7ty3awtVS6fT
+	 0xCxjlRHJUha6dlgcNQi5w0KORQdAEUjGX4lN9pDETVhRz2+j6h5orG/U6mWHg1VtqtgS
+	 7UCZZy6DlOTHLzH2dIr/Z2/u/dZH9kvucTGlekgCJOjmvNVvwbLWub6wg59KMMCrPVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xe2kW9Do;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 130C3606A32C
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 01:16:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xe2kW9Do
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B4421F00897;
-	Tue,  1 Dec 2026 01:16:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796087801;
-	bh=BqC0CtAvNYP9NQLD/CvL9o+UFTL0SO72RXwBxNvZhzQ=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Xe2kW9DoflaRGbsKmWfSyfaHuBLg23wThnU0FZp4r3y66WqXF32uMnGXdftPOwLgT
-	 nueDPY1aWnc/aLoiBJEOAjCszynKNBCuTqlMlCGI3fBACRAevzWo4i3QFJ8kfzr1HN
-	 EAGq9gHeAwRU6M4z4t5eur5bko3ujg+ewQUOqZY9HcXfHJ68hpZ6j6gtdw7EgEd7yy
-	 y/9Ojn9mN2UNSXTj3EQfhImoL+u3cYlKW0jJJ0j6Z/Cp2gfCDGUIXLKGSFEj9sv56O
-	 0jkgX+mSL5oMBpPiESQvAqOR1QY42eNcmV11+p2JNirLg2fA2T5WNnBXRH8akbTCXc
-	 z/fE96/jv4aGQ==
-Message-ID: <sashiko-outbox-242313@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v3 3/3] selftests/bpf: Test PROBE_MEM loads
- from invalid addresses
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <bc5804a5e45cb8e30e31a0305a56255e23204867.1796086624.git.memxor@gmail.com>
-References: <cover.1796086624.git.memxor@gmail.com>
- <bc5804a5e45cb8e30e31a0305a56255e23204867.1796086624.git.memxor@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 01:16:40 +0000
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94181606A31A;
+	Tue,  1 Dec 2026 01:29:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94181606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8Bx9bQMIw5riIAkAA--.9258S3;
+	Tue, 01 Dec 2026 09:29:48 +0800 (CST)
+Received: from [127.0.0.1] (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJCxf88JIw5rS2Q4AA--.47682S2;
+	Tue, 01 Dec 2026 09:29:45 +0800 (CST)
+Subject: Re: [PATCH bpf-next v3 0/4] selftests/bpf: Handle unexpected failures
+ on unsupported hardware
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+To: Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: bpf@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261116035907.4215-1-yangtiezhu@loongson.cn>
+Message-ID: <cd9c378d-fd48-facb-2190-9e7773f162c9@loongson.cn>
+Date: Tue, 1 Dec 2026 09:29:45 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,69 +56,54 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+In-Reply-To: <20261116035907.4215-1-yangtiezhu@loongson.cn>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:qMiowJCxf88JIw5rS2Q4AA--.47682S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj9xXoWrZF4UWw15Zw17Wry7WFyDArc_yoWDuFXE9w
+	48t34kXFWkAFyayF1jg3Z5AFWkCw4rZryUtryDW343Jw15ZF15WF4kAryFva48WrZ3tr9I
+	vFs5Aasakr4UWosvyTuYvTs0mTUanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvT
+	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
+	cSsGvfJTRUUUbxxYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
+	vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+	WUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280aVCY1x0267AKxVW8
+	JVW8Jr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4
+	xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE14v2
+	6r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCYjI0SjxkI62AI1cAE67
+	vIY487MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAF
+	wI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc4
+	0Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AK
+	xVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr
+	1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxU7_MaUUUU
+	U
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] selftests/bpf: probe_mem_fault uses LoongArch64 DMW0 base as
-  non-canonical
---
+On 11/16/26 11:59 AM, Tiezhu Yang wrote:
+> v3:
+>    - Introduce SKIP_TESTS() as a generic utility to avoid fragile
+>      hardcoded string arrays in test runners.
+>    - Add missing Fixes tag to the fexit_bpf2bpf alignment fix patch.
+>    - Add a new patch (PATCH 4) to handle another unaligned access
+>      failure encountered in jit_insns/tail_call.
+> 
+> Tiezhu Yang (4):
+>    selftests/bpf: Add SKIP_TESTS() helper for test_loader
+>    selftests/bpf: Skip jit_insns_arena tests if not supported
+>    selftests/bpf: Fix unaligned access failure in fexit_bpf2bpf
+>    selftests/bpf: Allow unaligned access in jit_insns/tail_call
+> 
+>   tools/testing/selftests/bpf/prog_tests/jit_insns.c  | 7 ++++++-
+>   tools/testing/selftests/bpf/progs/fexit_bpf2bpf.c   | 1 +
+>   tools/testing/selftests/bpf/progs/test_pkt_access.c | 1 +
+>   tools/testing/selftests/bpf/test_loader.c           | 5 +++++
+>   tools/testing/selftests/bpf/test_progs.h            | 8 ++++++++
+>   5 files changed, 21 insertions(+), 1 deletion(-)
 
-commit 86780e4477a0aeef39bfb4a6c844fecd37572420
-Author: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+A gentle ping on this series. Any comments?
 
-selftests/bpf: Test PROBE_MEM loads from invalid addresses
+Thanks,
+Tiezhu
 
-This commit adds a BPF selftest that checks PROBE_MEM loads of three sizes
-from various invalid addresses and verifies that each load produces zero
-without oopsing the kernel.
-
-> diff --git a/tools/testing/selftests/bpf/prog_tests/probe_mem_fault.c b/t=
-ools/testing/selftests/bpf/prog_tests/probe_mem_fault.c
-> new file mode 100644
-> index 0000000000000..9b89864b9ac24
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/probe_mem_fault.c
-> @@ -0,0 +1,77 @@
-[ ... ]
-> +static const struct {
-> +	const char *name;
-> +	__u64 addr;
-> +} bad_addrs[] =3D {
-> +#if !defined(__s390x__)
-> +	/* s390x has its lowcore at these addresses, so the loads read it. */
-> +	{ "null", 0 },
-> +	{ "low_user", 4096 },
-> +#endif
-> +	{ "last_user_page_4l", (1ULL << 47) - 2 * 4096 },
-> +	{ "guard_page_4l", (1ULL << 47) - 4096 },
-> +	{ "last_user_page_5l", (1ULL << 56) - 2 * 4096 },
-> +	{ "guard_page_5l", (1ULL << 56) - 4096 },
-> +	{ "non_canonical", 1ULL << 63 },
-
-[Severity: Medium]
-Is 1ULL << 63 guaranteed to fault or be rejected in bad_addrs[] on 64-bit
-LoongArch?
-
-On LoongArch64, do_misc_fixups() only zeroes addresses whose upper 32 bits
-are at or below TASK_SIZE >> 32, and 0x8000000000000000 is CSR_DMW0_BASE
-(UNCACHE_BASE), the base of Direct Mapping Window 0 enabled in kernel mode:
-
-arch/loongarch/include/asm/loongarch.h:
-    #define CSR_DMW0_PLV0		_CONST64_(1 << 0)
-    #define CSR_DMW0_VSEG		_CONST64_(0x8000)
-    #define CSR_DMW0_BASE		(CSR_DMW0_VSEG << DMW_PABITS)
-    #define CSR_DMW0_INIT		(CSR_DMW0_BASE | CSR_DMW0_PLV0)
-
-Instead of raising an exception, the PROBE_MEM loads access physical address
-0x0 directly with uncached attributes, which fails the zero assertions in
-test_probe_mem_fault() if low physical memory contains non-zero data or
-triggers an uncached MMIO read if physical address 0x0 is not backed by RAM.
-Using an address outside the direct mapping windows such as 1ULL << 60 (as =
-in
-bpf_testmod_return_ptr()) faults on LoongArch64 while remaining non-canonic=
-al
-on x86-64.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796086624.gi=
-t.memxor@gmail.com?part=3D3
