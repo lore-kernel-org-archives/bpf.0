@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144003;
-	b=4seiZVHuVBvF8LYRBVZ80P3Yo41JZHIL/vEGOA3k4Bs0O/cDpo93UByRID19ix0kGSH8
-	 8OSLPTSLV0P7W/7oSmyO6FIhwqtjWX8GpcwP7a7VlHoy0MFGEWmAPf8xLVS5sVZUPKXql
-	 kyle1QeHUmKgIfZFMGuf/Ld2KQ4NvGMJQlGrXuLve4PUTQ9pbB3XhA9adfuIejPfP7fp3
-	 YCHHjTOV9YZ0AkgJn8XlvV3p/JlWt7fqsVN0Bvh0CzVoWCJMLEWMj8pVq4OwHuL5qeTev
-	 J9H5MjESOaNuzXfs6yj/NxxBDgSeGL314OU2hiWlAC5F3GTw3edNhMywSedBBUybowA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144003;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796145064;
+	b=u04lqUVYR1IxP+GgQh+edPpDpluT8jaqvIazhbiXJTr1BYesLRbfrvOoEW9OeXaqXJTn
+	 n3dKKt8v2o0puQ+DfGPYWlKhOnoxB9tIGPcC+BSoYNM7IN/YdZG8NeoPmbmYRDdSSn0WV
+	 KeWVziIatskRQQZq1pnZgMnOTCmH2JAXSyR2nlnk5ZiogeXmw4wtHS8fP8NLZvOMGUqNl
+	 q7BizuFKRbG29ZqmrZWlxwTJztcfSpmP/wE8aiYtUoRhTkI7/9AMR8q0Rc2Qopb6j2WLQ
+	 J1ifphQpjcPKbNJ8G3WdbjQNx48qiKj7cPM6SSNpiI0wV42nrmQzsAARYBTzSJhiI0Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145064;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=zrqSTPUROAnUHv+YEvsHuBuJbjUdkEiMhSkqWKMgPNY=;
-	b=TPHTw3XYRKXv8EXQ43Z0OugyeXDBfMUuHULxFj+2iEznoinaeByDdnEsTeRiPZLGwTE+
-	 T4hTdjuNqqrv8nw7isLtP7sVgMsYAXixO7ABPy2k+6VsB56HkHIC+4sqA4trWDnQqGHA8
-	 9w1Kj6tfupyiDgQX2B8w7Dc+KH/xQ6sQfUnU0V9m/T5L0N5fY4A25sDPOwRl8JoEex2qf
-	 0nwnmMh1XJOMXIH5nEPxq6KcvbGadXcHwVEmxLZc209lME0dCmfgCcCpa1gdXqGXydbhs
-	 3h8wCVMkJ9J48x8A4l39X2iD5fDoR69sqpLqLbfo3jLLDQREQ76Zu1p8lHj1qpEsWdw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=lukasstockner.de;
-	spf=pass smtp.mailfrom=lukasstockner.de;
-	dkim=pass header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JG+5JOAt;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QWdsnBVYoyJDl1XJ6K6hFn+wbvV3N1lhHJgwmbiy7gw=;
+	b=TU5Fd850N58EE2gsz2aBqQ8mjqcWa2E1fgG7x8uWjTuFCscnKMPSG0cAl6DAH4Va/D8P
+	 6KTHQcYDyzjs1YEByO+6JvsuLX5zc3mmjfoX8MS9z9zpx0fJqwFKkyjASkieb5kQ5O4Kp
+	 6P0euNMZzc094bFy1t2HlKuorSie0XFPKXPIIS1VyobJLaXHKV/sWowJSL6ZVAjNgDj9C
+	 p+sIQtoWZQFukZz21mezEeVTFH7Ox50jS2zFYbU+6Xmx/6mMenyqz5xe32Pb7E2wZF0WV
+	 ksx2b3NzC/esv4zC9vsy/fXcEzO9IIMoOM3utGiD9RndmF+v95XnJyoz8pQuvQ6cTwg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LPxLkesf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB95606A681
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 16:53:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBB95606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=lukasstockner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lukasstockner.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D44B606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 17:11:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D44B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lukasstockner-de.20260707.gappssmtp.com header.i=@lukasstockner-de.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JG+5JOAt
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so89784225e9.3
-        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 08:53:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LPxLkesf
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55be673e029so2823121cf.1
+        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 09:11:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796145063; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VYSasuYoKNwSxffupejqUafhkQFrfqUzwDwMtdQiE3dFppMx1gpVM9WKcV+drf28mz
+         S2uLOc0kjXQFwdt3NdLSXytrd/LOc73aJr5BpZUmTIXoltJhxHo/cxfQK5g97oFHkSrg
+         t4PAJB/GorQJ+j7za+p5S/hWq3LUe9dRJpUVyxGHh/BdIjNIj/PRqe+o4c4gDvaP5jhH
+         p/Hb0DSqy0r35F6E1KFZx03NP7KzUrqsGmPGlaDqspYyEX95PSUGQB/TxnPxOqAhQgQ/
+         dcn0Jwf9YZRbKCFLK7woJQU/2qwNlKc80mwB2jKp+rDS8YsnhHTW07ZerhoHQWMSqc6b
+         EQ4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=QWdsnBVYoyJDl1XJ6K6hFn+wbvV3N1lhHJgwmbiy7gw=;
+        fh=t4YgTBmxcshTLtciJ16U5mW+e5XW740qJeZpMGDBVjk=;
+        b=Et1h1jrrgrLVzgslGCMtZZaZTit7ydqMvg5jDYOp00GvucFMVFoy4rari+CGyKqrjj
+         WspBvkSAxOFmrW7n0qjujNxOogkd0cdmb5XMyKW/YPu+BHQexcfq511ahC6OHjMME8FA
+         a5AhXDsd9VuATRKuvHDfG1N+b7hoRFY07Gtvj7Aa3xLF2G1KZo73x/GaMu/8a4UpT+K8
+         CcOOf3dm+1JUt5nhWUn6lcGEMT1rPz/NuE3LxOC+f/APtuG0Dxe4fKxUbRGcJB+S/Mdo
+         jEmZYH4IKph8rf2XuFZpThpJ3mxQd8tBzEjAhgradCa7rtN8ndeYuOvABobt4tw8W9ku
+         pMvg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=lukasstockner-de.20260707.gappssmtp.com; s=20260707; t=1796144001; x=1796748801; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zrqSTPUROAnUHv+YEvsHuBuJbjUdkEiMhSkqWKMgPNY=;
-        b=JG+5JOAtpYhpSMuvCFWFyntZlumJ5VOsisXJxgQnztWmOBiXNGtuvdNZJLgxcZ9KMu
-         RtXxCKJXS8mbpcSZ6V9VkP7MkSXb7Y52nuYQ4nDiTnpEG7hZhqXUWetB/q7vn+JoCVOw
-         +ez2zW8RYLOSO4EhA1V+Qu0bMhc3OcvCH5Pivhym1zgEFATv0BGvtCcWn1C/GnkFyQi1
-         EyR46x4dUbAhIFbS7bfOqx3GSwLo1Oh5cB0/OYppCFIPz9HLm6KzxmeOR3Q0hJAdswxF
-         F4zvtt9pYQpPR1fx85XQKZkjHeh/kcANGJFU6bUBkyHJzpdKA0kaAK0xBaIJHx2efpkk
-         HcfA==
+        d=google.com; s=20260707; t=1796145063; x=1796749863; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QWdsnBVYoyJDl1XJ6K6hFn+wbvV3N1lhHJgwmbiy7gw=;
+        b=LPxLkesfpVuYmfVUxrg3QRWToOWp6LsIWlMNkeOtKzeg5JA1mLUTy/PK82gOR45wmE
+         XaV5UJ0PVmD8hrziIcpaK2RHzYCc6FaHUay4DFZ1nU3Mrmqh9oQ2GAQK2c2B6YQnyaVZ
+         xtCxsm6N9nbzs4G8fmJI7tX3zbJR4erjDz1xDcj/angPFQukIhbY/xLWvO8YnzGA0Uwz
+         CSqepjfwkwjDHtiEX+YB6OZhLvgI1s3KRGZnX6JG42PYboMPU341lYyCMRjAtBFjl8TC
+         Ob8CiIE4mx0R3SCbOyTD4R8LuLoUvxtdIdXmCor6vfsRvOAIw+H6tuP7FFHo6QOznghk
+         8pwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796144001; x=1796748801;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zrqSTPUROAnUHv+YEvsHuBuJbjUdkEiMhSkqWKMgPNY=;
-        b=1TStntKMj66eWdIzsrAREjXyqIHN8cJmU2FROw3Sq0aXbjG39lbfWWmlbdBt5q1IrX
-         Yj1QnihU28w5agT18ceVEgT48a/DNphTqYOJAoIw1huu+veVF0L6ka1u9I82v8BGKp6Y
-         twMRG6bJoYRQ+o5EoAnp7XvyUB0UHwohwGVia4sOZAIA3bOLQfu00gKF2DwXu6gxBBro
-         GU8h8LHdJJzOSeyQdGwr9LdFor+KPWnugC250AibAJ1M49x1iwNmlWwVu/hFFNC5Ss1e
-         yB838OCMyhkOf3000eQHLz3sC0yKEPuyUcdLsdaPAjx5m2IUrFJe97EmNRLXaIr8yYkl
-         bveA==
-X-Forwarded-Encrypted: i=1; AL+hErFSU+grZ0XlaYxNobjbj+umfX8wB0GgAU2lcYlpMJlLRr9pO5EEgUYyFS8Pb8uUDngWZOU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/A9O2K+ujG/adhtUCMTit6JdHxne66KOOUGNywJi3c406rqtQT
-	F8Y6UfeMW587XmL8zWXlCLTl4Wv+ngjO8oabpionHL8ja5FlZzKhUw5QpEEKkxjcBwE=
-X-Gm-Gg: AZFdTZdeKDG42a3E3csHsfbCwu/a+gn8y2yPCEiS4q7/fqm8G4NcvKu+bKKyq3If4J8
-	2PkBSm3hpZc808EJoco/rIdohy39ULqqfjIBhfc6j7ROH2ha4FZYxOznsyEmY1rOlHyYcfz9aOw
-	vr4Ap00yXzuqxUqOk+LKJ4N2nezm5CPp52gSsQF88JhtnZhjn33WZsAZCoFr3IhXQT95RL+3wFF
-	z71wmDCSRmDsFFOzF/U/PyRbdcATWmG/5xs0lHJ7izLD/T8jKC2im3zaBjnPoCZi68UtEIYsJcO
-	T3iph9VWE6vKiv9P9LIgzo0L8e+8oTi9+zCeEcSf8VidEeuarrFD1L1Xl6uquqURq2CTSdq+JMa
-	qzJGEESI6CbR2laelcgYoAXw9jRYo/zaWvWa3sl+xw4wVL+0eKWwzlkCHKowPLVavTb7938DNG7
-	GVEFnnBm5MVyU3AIebZoJSXKOXy7sz2JzOP10Fu0OPdx7gqRgi2NgW8C7L1VeFYkWoTenG2qFSx
-	x1pI2S7Qi6pcoLFVhG+BpW9WXTWTBU6qtcBEVYpA1lMTmlRL+SsUXtkhRI0WR2h7c44Wwto7rSQ
-	ksO2YNjz7/edK8m1FZGNLmtyudTUARRap/aue5WBg5CYaPEbb69R2STEbmwWNUShT46dXCCb8Sq
-	9JCxhJS2qEAJQgRWSMCUX
-X-Received: by 2002:a05:600c:3ba3:b0:4bb:6118:4c9a with SMTP id 5b1f17b1804b1-4bb88819940mr878921315e9.30.1796144001115;
-        Tue, 01 Dec 2026 08:53:21 -0800 (PST)
-Received: from lukas-laptop (p200300feff05c900f3466834a17f39d0.dip0.t-ipconnect.de. [2003:fe:ff05:c900:f346:6834:a17f:39d0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb42absm71207855f8f.1.2026.12.01.08.53.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:53:20 -0800 (PST)
-From: Lukas Stockner <lukas@lukasstockner.de>
-To: Hari Bathini <hbathini@linux.ibm.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Naveen N Rao <naveen@kernel.org>,
-	bpf@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Lukas Stockner <lukas@lukasstockner.de>
-Subject: [PATCH v2 7/7] powerpc32/bpf: don't fold MOV into jump targets
-Date: Tue,  1 Dec 2026 17:53:13 +0100
-Message-ID: <20261201165313.413960-8-lukas@lukasstockner.de>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201165313.413960-1-lukas@lukasstockner.de>
-References: <20261201165313.413960-1-lukas@lukasstockner.de>
+        d=1e100.net; s=20260707; t=1796145063; x=1796749863;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QWdsnBVYoyJDl1XJ6K6hFn+wbvV3N1lhHJgwmbiy7gw=;
+        b=fG4cfsEqZZRsDqH7qcff8FHYTZi8722lRZ9Y6NZVVpDBmrTNSoJdqw3R2urebbtGXo
+         TIkOj9AUSy6oFGaPJrgDSv9rzSaFWm3rpkwqyLnJJZmppkPRvdK4sM3KrC5SRBBd9EjV
+         J7grlwbxib9xQJGDGA0BEVRFmDCE/RTnUKqKIpg2VKTDjKa0gkZO5jMwtj4Lh+FbqLQ1
+         7PIHuppZGO3P3QOzfOJAv4+rAzTdFUgQP60zlrOeEJ1dDRBH22FwTSqmILBkk9NZtDT3
+         +451h1R2cH79QY2cUFlTmmI6guPjlCGKk1tDp61PhDnPY6atVV548DzwIaQLMyy1vD77
+         92/w==
+X-Forwarded-Encrypted: i=1; AL+hErHxmcm+jshnlAW3xEt0ZLOlB5C9NYd3N4HXJ5Te/WvQ6m1eCanLrbPe3R8qsuSqsyNToaY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+LxWPLo6EpPZbAQx5SdmRe1CpALaBj4RQWG2P51dB2QnDWjsLQ
+	ny9MYpAEl3yLZ7jmtmx5Ui3fHAVzTwWE2OPbAoQQpRpaGcbVUVYKiBuZLqMGVF266EC5SRJDjFO
+	FAzsggI9L2H6iqgQbVztZW2/+zGIrKTNyhA0Q46pD
+X-Gm-Gg: AZFdTZcJ6E3NM+0lizbBxp/dHqA7KFUJS9STocALzmQ12z4xf5+kABbYUn6GvE6Z2vZ
+	Q4BAI5N5TunqMO7dZWQGUaqZuVNZxN591lEb7AJROd/gUWjWJZv/l3gLXicrx140gqZK0G/rFst
+	yTpoRitiJ415QehVgKOUuDAEwFZ8RwBFHpLyrB0W/bMkOh8ev3aR9H9ChMzR7SN//L+PKKIqE7Y
+	GEDi66pUnsI1XE7tqm4GYcDiL8ZAOU7fpzmrt9Wzr23e3U8flIAep2gSu9M5RkSWHLr3aeFvHff
+	6cO1Ruk8G0rs+oPFeYLT9f2QlXbo3cxjif8WpfVblUo2c1MtnrDOVMhKLHLXNsVc84IDZEHowhb
+	3XQi4/8mSMwp+ULs4aFlPc5RZhsGSF8iovg8ej6nGwp6WTPVH1qGXEBa7z6lZ6koGn7Y=
+X-Received: by 2002:a05:622a:2598:b0:533:9731:f0f1 with SMTP id
+ d75a77b69052e-55d890363cbmr4337491cf.10.1796145062531; Tue, 01 Dec 2026
+ 09:11:02 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -106,147 +104,129 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261125005108.1020003-1-irogers@google.com> <20261125005108.1020003-4-irogers@google.com>
+ <20261125132512.GB2668804@noisy.programming.kicks-ass.net>
+ <awdW_Al_OhIVCimV@google.com> <20261130193846.3582553-1-irogers@google.com> <20261201081435.GD2883950@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261201081435.GD2883950@noisy.programming.kicks-ass.net>
+From: Ian Rogers <irogers@google.com>
+Date: Tue, 1 Dec 2026 09:10:49 -0800
+X-Gm-Features: Aa3M54qMzzFWqJ4GjuQNfgwGEfGcDAiivj0v7UZvKcoXnOkw0uMeApiehCtpGzo
+Message-ID: <CAP-5=fUoXm-5=8-Oy4ri=v44+5LZF7Yrbj37QS_VE-By6-PApQ@mail.gmail.com>
+Subject: Re: [PATCH v4 03/19] perf/uapi: Add BUILD_ID_OFFSET sample types to UAPI
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Namhyung Kim <namhyung@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Athira Rajeev <atrajeev@linux.ibm.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Leo Yan <leo.yan@linux.dev>, Dmitry Vyukov <dvyukov@google.com>, 
+	"Steinar H . Gunderson" <sesse@google.com>, Stephen Brennan <stephen.s.brennan@oracle.com>, 
+	Thomas Falcon <thomas.falcon@intel.com>, linux-perf-users@vger.kernel.org, 
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-If a BPF program jumps to an ALU instruction that was combined with
-a preceding MOV, it will incorrectly execute both the MOV and the
-ALU operation.
+On Tue, Dec 1, 2026 at 12:14=E2=80=AFAM Peter Zijlstra <peterz@infradead.or=
+g> wrote:
+>
+> On Mon, Nov 30, 2026 at 11:38:46AM -0800, Ian Rogers wrote:
+> > On Wed, Nov 25, 2026 at 01:45:32PM -0800, Namhyung Kim wrote:
+> > > On Wed, Nov 25, 2026 at 02:25:12PM +0100, Peter Zijlstra wrote:
+> > > > > 64-bit offsets whose top 8 bits encode the 1-based build ID index=
+ (or
+> > > > > 0x00 for unresolved user addresses and 0xff for kernel/context en=
+tries).
+> > > > > In common cases where multiple callchain frames belong to the sam=
+e
+> > > > > binary, each unique build ID is encoded only once.
+> > > >
+> > > > Why ?!? This is insane
+> > >
+> > > This is basically to save space for callchains.  When multiple entrie=
+s
+> > > fall into the same binary, it can have a table of binaries/build-ids
+> > > and use indices instead of repeating full build-id for each entry.
+> > >
+> > > It'd be great if it could have a global (or per-session) table.  This=
+ is
+> > > a per-sample table.  Please let us know if you have a better idea.
+> >
+> > For context on how we arrived here: in v1/v2 each callchain frame was
+> > simply a fixed 32-byte { struct perf_build_id bid; u64 offset; } entry
+> > (4x larger than raw u64 IPs, ~4 KiB for a 127-frame stack). The
+> > per-sample table + 8-bit index in v3/v4 was an attempt to cut that size
+> > overhead while keeping each sample self-contained.
+> >
+> > Fair enough if the bit-packing / per-sample table complexity is too
+> > ugly for UAPI. Before spinning v5, what direction would you prefer?
+>
+> Personally, I would much prefer buildid to cease existing ;-) It is an
+> abomination.
+>
+> > Some alternatives:
+> >
+> > 1. Simple fixed-size entries per frame (no table, no bit-packing):
+> >    back to { struct perf_build_id bid; u64 offset; } per entry, trading
+> >    extra ring-buffer bytes for a trivial UAPI and kernel path.
+> >
+> > 2. Per-sample table without bit-packing into offsets: e.g. fixed
+> >    struct perf_build_id build_ids[nr_build_ids] plus explicit
+> >    { u64 offset; u32 bid_idx; u32 reserved; } (or separate u8/u16
+> >    index array) so 64-bit offsets/addresses stay untouched.
+> >
+> > 3. A session/ring-buffer sideband record (e.g. assigning a monotonic
+> >    ID per build ID when first encountered, or emitting a build-ID table
+> >    record) so samples only carry { id, offset } instead of repeating
+> >    20-byte build IDs across samples.
+> >
+> > Which aspect is the main objection here -- the 8-bit/56-bit packing,
+> > the per-sample deduplication in the kernel, or repeating build IDs per
+> > sample instead of a sideband mapping?
+>
+> Like I just replied; I don't see why we need it at all; we already have
+> buildid in the mmap sideband data. That is sufficient to reconstruct at
+> post processing.
 
-Therefore, avoid 3-op folding if the second instruction is a jump
-target.
+The point of having build ID + offset in samples is to avoid needing
+MMAP2 sideband and /proc synthesis altogether -- with a symbol server /
+debuginfod, samples carry everything needed to symbolize without
+tracking every process's address space.
 
-Fixes: 19daf0aef84f ("powerpc/bpf/32: perform three operands ALU operations")
-Signed-off-by: Lukas Stockner <lukas@lukasstockner.de>
----
- arch/powerpc/net/bpf_jit.h        | 4 ++--
- arch/powerpc/net/bpf_jit_comp.c   | 8 ++++----
- arch/powerpc/net/bpf_jit_comp32.c | 6 +++---
- arch/powerpc/net/bpf_jit_comp64.c | 5 +++--
- include/linux/bpf.h               | 2 ++
- kernel/bpf/core.c                 | 9 +++++++++
- 6 files changed, 23 insertions(+), 11 deletions(-)
+Relying on MMAP2 sideband only gives new mappings; for system-wide
+profiling, perf still has to crawl /proc/<pid>/maps for every existing
+task at startup and record every subsequent mmap/fork across the
+machine, even for processes that are never sampled. On large
+consolidated servers that overhead is substantial:
 
-diff --git a/arch/powerpc/net/bpf_jit.h b/arch/powerpc/net/bpf_jit.h
-index 4da8bde92e1e..fea87cc88b85 100644
---- a/arch/powerpc/net/bpf_jit.h
-+++ b/arch/powerpc/net/bpf_jit.h
-@@ -224,8 +224,8 @@ static inline void bpf_clear_seen_register(struct codegen_context *ctx, int i)
- 
- void bpf_jit_init_reg_mapping(struct codegen_context *ctx);
- int bpf_jit_emit_func_call_rel(u32 *image, u32 *fimage, struct codegen_context *ctx, u64 func);
--int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct codegen_context *ctx,
--		       u32 *addrs, int pass, bool extra_pass);
-+int bpf_jit_build_body(struct bpf_verifier_env *env, struct bpf_prog *fp, u32 *image, u32 *fimage,
-+		       struct codegen_context *ctx, u32 *addrs, int pass, bool extra_pass);
- void bpf_jit_build_prologue(u32 *image, struct codegen_context *ctx);
- void bpf_jit_build_epilogue(u32 *image, u32 *fimage, struct codegen_context *ctx);
- void bpf_jit_build_fentry_stubs(u32 *image, u32 *fimage, struct codegen_context *ctx);
-diff --git a/arch/powerpc/net/bpf_jit_comp.c b/arch/powerpc/net/bpf_jit_comp.c
-index ce2966c52ac5..01151a78f2b2 100644
---- a/arch/powerpc/net/bpf_jit_comp.c
-+++ b/arch/powerpc/net/bpf_jit_comp.c
-@@ -289,7 +289,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 	}
- 
- 	/* Scouting faux-generate pass 0 */
--	if (bpf_jit_build_body(fp, NULL, NULL, &cgctx, addrs, 0, false))
-+	if (bpf_jit_build_body(env, fp, NULL, NULL, &cgctx, addrs, 0, false))
- 		/* We hit something illegal or unsupported. */
- 		goto out_err;
- 
-@@ -303,7 +303,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 	if (cgctx.seen & SEEN_TAILCALL || !is_offset_in_branch_range((long)cgctx.idx * 4)) {
- 		cgctx.idx = 0;
- 		cgctx.alt_exit_addr = 0;
--		if (bpf_jit_build_body(fp, NULL, NULL, &cgctx, addrs, 0, false))
-+		if (bpf_jit_build_body(env, fp, NULL, NULL, &cgctx, addrs, 0, false))
- 			goto out_err;
- 	}
- 
-@@ -344,8 +344,8 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 		cgctx.exentry_idx = 0;
- 		cgctx.alt_exit_addr = 0;
- 		bpf_jit_build_prologue(code_base, &cgctx);
--		if (bpf_jit_build_body(fp, code_base, fcode_base, &cgctx, addrs, pass,
--				       extra_pass)) {
-+		if (bpf_jit_build_body(env, fp, code_base, fcode_base, &cgctx, addrs,
-+				       pass, extra_pass)) {
- 			bpf_arch_text_copy(&fhdr->size, &hdr->size, sizeof(hdr->size));
- 			bpf_jit_binary_pack_free(fhdr, hdr);
- 			goto out_err;
-diff --git a/arch/powerpc/net/bpf_jit_comp32.c b/arch/powerpc/net/bpf_jit_comp32.c
-index 83457b21d0a8..ec2d5ce2f70a 100644
---- a/arch/powerpc/net/bpf_jit_comp32.c
-+++ b/arch/powerpc/net/bpf_jit_comp32.c
-@@ -334,8 +334,8 @@ static int bpf_jit_emit_tail_call(u32 *image, struct codegen_context *ctx, u32 o
- }
- 
- /* Assemble the body code between the prologue & epilogue */
--int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct codegen_context *ctx,
--		       u32 *addrs, int pass, bool extra_pass)
-+int bpf_jit_build_body(struct bpf_verifier_env *env, struct bpf_prog *fp, u32 *image, u32 *fimage,
-+		       struct codegen_context *ctx, u32 *addrs, int pass, bool extra_pass)
- {
- 	const struct bpf_insn *insn = fp->insnsi;
- 	int flen = fp->len;
-@@ -368,7 +368,7 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 		    (BPF_CLASS(prevcode) == BPF_ALU64 || BPF_CLASS(prevcode) == BPF_ALU) &&
- 		    BPF_OP(prevcode) == BPF_MOV && BPF_SRC(prevcode) == BPF_X &&
- 		    insn[i - 1].dst_reg == insn[i].dst_reg && insn[i - 1].imm != 1 &&
--		    insn[i - 1].off == 0) {
-+		    insn[i - 1].off == 0 && !bpf_insn_is_jump_target(env, fp, i)) {
- 			src2_reg = bpf_to_ppc(insn[i - 1].src_reg);
- 			src2_reg_h = src2_reg - 1;
- 			if (BPF_SRC(code) == BPF_X && insn[i].src_reg == insn[i - 1].dst_reg) {
-diff --git a/arch/powerpc/net/bpf_jit_comp64.c b/arch/powerpc/net/bpf_jit_comp64.c
-index c1e86fe0bd79..d7edb2723f42 100644
---- a/arch/powerpc/net/bpf_jit_comp64.c
-+++ b/arch/powerpc/net/bpf_jit_comp64.c
-@@ -964,8 +964,9 @@ static int emit_atomic_ld_st(const struct bpf_insn insn, struct codegen_context
- }
- 
- /* Assemble the body code between the prologue & epilogue */
--int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct codegen_context *ctx,
--		       u32 *addrs, int pass, bool extra_pass)
-+int bpf_jit_build_body(struct bpf_verifier_env *env __always_unused, struct bpf_prog *fp,
-+		       u32 *image, u32 *fimage, struct codegen_context *ctx, u32 *addrs, int pass,
-+		       bool extra_pass)
- {
- 	enum stf_barrier_type stf_barrier = stf_barrier_type_get();
- 	bool sync_emitted, ori31_emitted;
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 1dd9db16f324..c1a7a0be3a9c 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -1697,6 +1697,8 @@ void bpf_jit_uncharge_modmem(u32 size);
- bool bpf_prog_has_trampoline(const struct bpf_prog *prog);
- bool bpf_insn_is_indirect_target(const struct bpf_verifier_env *env, const struct bpf_prog *prog,
- 				 int insn_idx);
-+bool bpf_insn_is_jump_target(const struct bpf_verifier_env *env, const struct bpf_prog *prog,
-+				 int insn_idx);
- u16 bpf_out_stack_arg_cnt(const struct bpf_verifier_env *env, const struct bpf_prog *prog);
- #else
- static inline int bpf_trampoline_link_prog(struct bpf_tramp_node *node,
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 0bfd23a41401..27c200f43dd5 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -1662,6 +1662,15 @@ bool bpf_insn_is_indirect_target(const struct bpf_verifier_env *env, const struc
- 	return env->insn_aux_data[insn_idx].indirect_target;
- }
- 
-+bool bpf_insn_is_jump_target(const struct bpf_verifier_env *env, const struct bpf_prog *prog,
-+				 int insn_idx)
-+{
-+	if (!env)
-+		return false;
-+	insn_idx += prog->aux->subprog_start;
-+	return env->insn_aux_data[insn_idx].jump_target;
-+}
-+
- u16 bpf_out_stack_arg_cnt(const struct bpf_verifier_env *env, const struct bpf_prog *prog)
- {
- 	const struct bpf_subprog_info *sub;
--- 
-2.56.0
+- For infrequent system-wide events (e.g. bus lock), synthesizing and
+  recording all system-wide mmaps dwarfs the cost and size of the
+  actual samples.
+- Even for high-frequency events like cycles, on a large server with
+  lots of consolidated work we see over half of perf.data consisting of
+  mmap events, and that share keeps growing as more work (including
+  guest VMs / containers) is consolidated onto larger machines.
+- On a loaded machine, just allocating the procfs inodes to scan
+  /proc/<pid>/maps at perf startup can trigger memory reclaim and
+  latency spikes -- worst when you are profiling a machine because it
+  is already under stress.
 
+So build ID + offset samples make sense today for infrequent
+system-wide events (like bus lock) and for profiling machines under
+stress without an upfront synthesis storm (reusing the kernel's
+existing stack_map_get_build_id_offset() helper via defer_callchain).
+
+Longer term, for general profiling this also lets us optimize sideband
+overhead by running two events -- one with build ID + offset and one
+with raw virtual addresses -- starting with build-ID samples while
+lazily synthesizing mappings in the background, then switching over to
+compact virtual-address samples once mappings are ready.
+
+Given those use cases, is your objection specifically to the packed
+table encoding in v4 (where a simpler UAPI layout could work), or to
+having build-ID + offset samples in perf at all?
+
+Thanks,
+Ian
