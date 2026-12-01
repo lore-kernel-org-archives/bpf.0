@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796101012;
-	b=zQPkQnCl2z7KrAT9eboUzzn260Wiyd5RDopn3SR1gwyPGuhvFSmYCIcqmwILxgDHBPxY
-	 bP3essUiUvQ1LD1SQy/T0AQ3+wr1tHZbnqWs0AT+2xx+tey/Vo3fGIBMbtCqjcqb7r8oA
-	 wC7dV0YSoMiiV2YsuV8e50w8poxXG5tU2TG8IluwUMcVjAzr6XMAb3AgPlwYrrkS18JAl
-	 q6xG6xfbi/m64yW9FtiqrB5XM7nBCOVPCq5YmTi7w9XPiRAPuKdKG4R3wZJlg6kRSwYaN
-	 kQA4NVy80pzxwu4D75i172bJv6gFxDU6us06DxIhfoIrrKHKY4uSv8kaAq1hCDpg5hQ==
+	t=1796101585;
+	b=AEmRUWCARUiVLgRhOt/8WxI2MMljm9XnupfHLCA66OQABAAxYgqbo0SqbAZh/0iP3Vwh
+	 8l7QzMw4sqJaQZePjtM+WXbI6IIDYQFwj1xjTqMd1oD3wlK6GLw3/Ntb/9jk1fby8ng9e
+	 oEcdsmzVruIbDvKNFn3RXg3iRygb9t5MA234ww0Ni5Ba7d0pkIR3SQiwcz3XwD/cOUEIy
+	 GTN2mswgjh3E6+oN4NzJ4blRWKt7XLm64lKCwkdj4L8Skfsd7mGmy69iWZ6Ysune1D1yV
+	 w0XP/kgPJTFkd+v/lHQRqFd+IcGIzl3tlnWG7YE9nmlwKo0idcmmO2HprVrNfzzQxEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796101012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796101585;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
 	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=FGKT9ChZb7WhrEMVqsSmd5I4ABpOcbDEQWGXPM/PImc=;
-	b=faYMPNkNC7qVUDomVfdqjsA4AxlZ0sOMrbu9wbMOESNgpWvPvWC6QR0Q3pg+QuF7YjSs
-	 p7COpW2XmzUC6XVcd0HwpNq6myFZI3ZaH+bdWCqriW3Dq5mKdXKMsifO3+k8wddijDg4P
-	 OfGuP7pj9sjPIIDq2RXtKDAomRls/mj+LVbMdkXIiHhfu42ku6JkEzQZufWG9a/xD4oHv
-	 QIcoxIc1CfF9+hmfLj5SL/rTrdcI3JTvdwSRD+QpPiV9W+A3cCIrISUio/aH+z3CxcU11
-	 Bo5MI1HXSEy2MbOY2+FZ0bfVfpu+/Z6M2LJQHEWsUH91Xhp5h1WmCDIXMiusWD3ossQ==
+	bh=30kZAbpGOEHoPU43MvXqX3D2rWgO17hqwIKgi0KC4jE=;
+	b=JfcIrMp+FVSSGQMInf/KaowIrHmAbMOPE+XQZw/fRTf4bJZ/DvGbJc91GYepDW382QgF
+	 TWSTV+NF5t55zpsuam9kvzMsIoPgpKBKSNy5IqmXmh5ZB7WTuXPQB4OS6NES79ADNvasa
+	 jTUt+85hmN6CC9ljxiN3iR1r5M07xOfB/T8qsGZTzpgFC6HiO2GVRcRKwIIg1NvKT5AYn
+	 5LpEMAAM+A3cQ2kZXXMnTjrJoTcQ88ild2e6mT0FWpNKDVgP7oc+haKWT/kEVR50mezw1
+	 86jcmRXfrHkjudPHaPH9LzGhYTZJZgOBBWyj9km9I0s0lgj3ULlUJqJjULsh22n4aKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ZF+M/dy3";
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FG27rbwb;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D795606A329
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:56:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D795606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F8AC606A325
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:06:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F8AC606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZF+M/dy3
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b5c3288e6cso4460568b3a.3
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:56:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FG27rbwb
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so6385397a91.1
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 21:06:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796101012; x=1796705812; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FGKT9ChZb7WhrEMVqsSmd5I4ABpOcbDEQWGXPM/PImc=;
-        b=ZF+M/dy3tQiw2azZ2HSWNEHhs/bWiWjH7h9l1DK16FndfOJeITq91p8TDNxZCYe1dH
-         Vb60s1S2aq0hXwZtxifJMwOB9C4mnftu6JKtvvDHRLo3Wy3BxsrgYbe9goXqFFPUO/GN
-         0jVMDiqK+IESkbrYw3+d9fINQAWdC8OiUF8C3viKIeq9qBFpeuTXfFLGp6HBRA+bFtI3
-         T8iylJx3D/Rh7RuxzP0srrrz4P0N9C85s9U2XIg0WRHjXBO2cUK9rGcz1Depbc8ACoX7
-         rvqHUsqgqlFwRzmYVIz6zff/YphRuaT7eE6N/ZLOp1pDHtQsf9+8ZthrFp9qH1wkk/bQ
-         7/lQ==
+        d=gmail.com; s=20260707; t=1796101584; x=1796706384; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=30kZAbpGOEHoPU43MvXqX3D2rWgO17hqwIKgi0KC4jE=;
+        b=FG27rbwbMZmqTJAhoUIAWNl9dJZYzfFwCWFUjpYoP+e+pvP8r+RSiiPZ3S/RkQfL3K
+         +Hy0F4b2yWSqUVSptEnlXtQbnM+PkfkKKceHiFnXNbUFZxeAyJTTW3EtEcSvyp5MZGIf
+         qir5mtlYXIlU3B/pkQRLCSzPfP0zZYVvAP0F2Gq/SdRwpqXS3kmgAXTs6cVhSLPJGOYO
+         PaMTpFQw2+DAEq79ybKR6K2g3t4I/lLLEtYuz+kwqGRvfXyZ3GeGWtLyl7ERhTmfHgWB
+         LOkZwkIjZVuldUSvwaRUB2wTzINu5nUxYKOfNi9vNDvqX0R1SmCGRZEk5gZEUI2f6t/I
+         MhuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796101012; x=1796705812;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1796101584; x=1796706384;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FGKT9ChZb7WhrEMVqsSmd5I4ABpOcbDEQWGXPM/PImc=;
-        b=r/d/clGOFuEWmEZPhFFYlJFsbCmRuiudi+AVtKEKyt6kXiqtZYQn8XuI5ThJbuSUfM
-         5pCIpp3lDBdzaSFQQ/ZbPtu9H40rpSgFg5zgzBUOUvMwtdQyeA9rBH0qEUMdIfTII5RD
-         62xEovkR9Z1x4piCVM/5BmtifudvRXEJtSHySryPDjrRZuNeFhxz0dy8EPrX4gEMvdTF
-         VuH1A50N3lklLKZIFNZj03JGu6mzb/ogd3QysbBcfvzhQvqDhX27yspcBTNqCsQNCZVT
-         dmJZpaXUtKcFZiU0oABZxlc98BnJaALoI8YxQhFx0l0zbBiiJuCu9IZqzRfCmjuowVJE
-         UjBw==
-X-Forwarded-Encrypted: i=1; AL+hErGHY3EPF/a0IEbD7iA5dmgyZ+XMTgjO5KtVd7+xRwXjA8CISIv4h0t2ztgujbtTZWN0t8E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9lw+uCFeDwsbIl3Pz7rBRH8v7YbIEvCWGvnig9nZMRHmQgb5z0
-	VTgmEEf3Ut/fvEaC9uj34yGyHwmIAhkVzR4PCDxWx4CjwIOY36/dcGKe
-X-Gm-Gg: AZFdTZc05+zCczGjkJcvROox8jwwXJhyCe6cAZZwPk0p9SuOBMmrqH2z/rQk3aSzxNv
-	aLEBtSoKw1Bt6jnuGgnHTgJeXSjhBWwzFN3GwRS5F/86Y0gPSVo1WCic5F+jQQ+A3UE/wB28xQS
-	bmQvTOvOoyVqGOb804dU9AEd/vVZIV4ldCxgvyDNrfaPfTM0Si+6USijD1lCz+wfTKs1ZIC80M3
-	a9sdSAxEHvGdIbGh4EoVn2EEi2lL0IYK0jnQI825hLL2LXg1H/L4Oew9DA3MftdfGyuR2s1JeYF
-	zyklttNVdZsXld+5zItsJ/fWSIqI3g/BEwSFlsyChlzdOAO3eErJz+6BgZjYsCr/ppGfQ0T81+E
-	ec8C+A4xjR/ChUnOnV1ULTu0PiDleGcZJsoHWeA5GDpu35+EBDiIIkUSjLt0DF4WvB/AU6ixJUI
-	LOdk+F0LbY21dOlLBdW165bTWtS2MQNgxiIgUn11Z5BXfw8yZRhWaZc0rvwS46YTJIqMTKO3iJZ
-	Up+bkVRVhiqthyw7cAPsP9PuH2S0595xI6TIAHzK+Cz1rL0T4M1KfiPwIbd9tugygdGtL60GpLf
-	hL0lSeNxzHKbZS1js2QB3BPSc4xLyNVhn61Du97/g9YSCZb0zUR0MybsnmwX8DidIdKspjaTWUY
-	/HjlW14/cm5/KPYcR7oIp993Ho4jEOjJ6Yzc=
-X-Received: by 2002:a05:6a00:2e12:b0:886:d769:615 with SMTP id d2e1a72fcca58-8c8794b8e3emr32168247b3a.1.1796101011365;
-        Mon, 30 Nov 2026 20:56:51 -0800 (PST)
-Received: from localhost ([153.61.198.244])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87353b333sm18822170b3a.40.2026.11.30.20.56.50
+        bh=30kZAbpGOEHoPU43MvXqX3D2rWgO17hqwIKgi0KC4jE=;
+        b=xnJofciTgfaBBoNTKYyXWtSd1cMmCbL6XzHinB3rv1oWeB4sqGMap4fb7896V6s+gk
+         FGoHNMIRkaXLCAhgXddUVDudL1LMSJ+cXjx/8xJMhjjIybUGYBG6mznkPxX8+kAvc9R7
+         pyAnrkt5WOFGm6qUuSVAKnMqeATkEmEBuJbX8DjrVJYYvbkANwzHVbdGGr1QiiuSS7bA
+         5ziJzvqNxQtx/Sj9JAsvhKmv9H/lSmnIvtrIB9VjAVxodlrLASGSKMeN0l1fij7ejRzc
+         aXQ+Fb+FMLeQVHWQzIzq4oXBOIN+kTuvdfsPQEgnsofovEFi003vNJn+1JsDGiFWrQ1T
+         Wu3g==
+X-Forwarded-Encrypted: i=1; AL+hErFJIo4aRIJ3SpmblkHPBFZEL2qmO2IKjcQX1lf5lPRE1FBqx1nGEwpLc1waZV7DljiDqzQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/TbYfStpNRW4HW6TVe8rog3k28galN0lcUC/sUJqJR6BW112j
+	06jMciphLy2ErUn8qDdD5j9bdUbSF7q5cfewn53pIHFoDP3z896nbh6p
+X-Gm-Gg: AZFdTZc4X8fZVVWWzN3e6WeqDqVOk71M7jWwAR2FyliRDXAL0kZuHzaCpGcVBcktv71
+	1zmvrGnmkXm2xlmVJVFa1qv0EYLLu310KRXzdmkoSQe30E4gcU5tkI2ePFxAw/EJX7HhsAV3672
+	O+6+OqDyLMAWS0nLDkgAeZxCy+MP5owxScx2hktkPqONDAE6aK47UgdgM9s8AEsmOfJaC+w8bq2
+	Jfj0FJ0xZ3u7CXTjpVFWEit8GocyjtPatlXMrzRsx30y2mtfCksOU+VURHAjq6KW74lKoJQib/r
+	85RlfsygwDYzk9EkPZSAipccOylBrvJkfn6o/DvR1A0g2Cj5z8zAq0XFHE9ST9Gb984us/WaxjD
+	4IJG1FNHEW5fUe+cH6u++RSw/MGFMw4z+iSoa7t3O6K2CnSeHPUdOItmmosf0YxeNX1+9+t0BnX
+	bKm9tdvNtuSfW3sfD5MkKXSq1QvgKR0G0FpGgh2tOq8USGk+O3BDx7pkbQKFPCiHAs8LhFNqyLY
+	4zitdCrojuE7/7BQ1oNeclWrXHoTLh2DuWoULMXIbGVtuDLrUZj3Hnibm32T2zpp530FQ2gxpCP
+	0yG9jpwmlKzFPxUxT0cWhd1Jvu+Y29dUwz75m2RnyrU+FC1taD5R9VxZcDSzjuiU87zF76k7RRr
+	ODEiC+zpoAlnjiHZ2O9ARiSfLGdeQANn8IkQ=
+X-Received: by 2002:a17:90a:e70c:b0:3b3:c04e:4b61 with SMTP id 98e67ed59e1d1-3b41cafe407mr37970536a91.47.1796101584267;
+        Mon, 30 Nov 2026 21:06:24 -0800 (PST)
+Received: from localhost ([153.61.198.245])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405ffa98esm58322987a91.17.2026.11.30.21.06.23
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 20:56:50 -0800 (PST)
+        Mon, 30 Nov 2026 21:06:23 -0800 (PST)
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 04:56:50 +0000
-Message-Id: <DN94O5A0VHG4.20DQ0YGD1VAAA@gmail.com>
-Cc: <djwong@kernel.org>, <dgc@kernel.org>, <jack@suse.cz>,
- <linux-xfs@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <dlemoal@kernel.org>, "Hans Holmberg" <hans.holmberg@wdc.com>, "Anuj Gupta"
- <anuj20.g@samsung.com>, "Kanchan Joshi" <joshi.k@samsung.com>
-Subject: Re: [PATCH 0/6] xfs: BPF data placement policy for zoned file
- systems
+Date: Tue, 01 Dec 2026 05:06:23 +0000
+Message-Id: <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
+To: "Gabriele Monaco" <gmonaco@redhat.com>, <linux-kernel@vger.kernel.org>,
+ <linux-trace-kernel@vger.kernel.org>, <bpf@vger.kernel.org>, "Steven
+ Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>
+Cc: "Nam Cao" <namcao@linutronix.de>, "Wen Yang" <wen.yang@linux.dev>,
+ "Tobias Schaffner" <tobias.schaffner@siemens.com>, "Viktor Malik"
+ <vmalik@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "John Ogness"
+ <john.ogness@linutronix.de>
+Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
+ BPF kfuncs
 From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Naohiro Aota" <naohiro.aota@wdc.com>, <viro@zeniv.linux.org.uk>,
- <brauner@kernel.org>, <cem@kernel.org>, <hch@lst.de>
-In-Reply-To: <20261201043452.3866039-1-naohiro.aota@wdc.com>
-References: <20261201043452.3866039-1-naohiro.aota@wdc.com>
+In-Reply-To: <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
+References: <20261126130004.127155-1-gmonaco@redhat.com> <20261126130004.127155-6-gmonaco@redhat.com> <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com> <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -106,97 +106,24 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Mon, Nov 30, 2026 at 08:34 PM Naohiro Aota <naohiro.aota@wdc.com> wrote:
-> We can help GC by setting the file's lifetime hint, as zoned XFS
-> separates file data into zones by the hint. But most applications do
-> not set the hint, and changing the application code itself is often not
-> realistic.
+On Mon, Nov 30, 2026 at 02:56 AM Gabriele Monaco <gmonaco@redhat.com> wrote:
+> Especially the events channel has the potential to flood other bpf_printk
+> readers, I'm not sure whether that's acceptable.
 >
-> This series adds a struct_ops, fs_dp_ops, whose file_open callback picks
-> the hint when a file is opened, e.g. based on its name, path, or project
-> ID.
+> We can apply filters for rv, but then any other user interested in bpf_printk
+> would need to filter rv out.
 
-You waited since ALPSS to send this?
-Sorry, but the whole thing is an overkill if 'hint' is the only goal. 
-Here is a much simpler alternative:
+Well, yes, but one filter drops them for all trace_pipe readers:
 
-  struct key {
-          u64 dev;
-          u64 dir;
-  };
+  cd /sys/kernel/tracing/events/bpf_trace/bpf_trace_printk
+  echo '!(bpf_string ~ "rv: *")' > filter
 
-  struct {
-          __uint(type, BPF_MAP_TYPE_HASH);
-          __uint(max_entries, 1024);
-          __type(key, struct key);
-          __type(value, u64);
-  } hints SEC(".maps");
+trivial thing, so I really don't get the idea of introducing extra kfuncs
+to behave like printk-s.
 
-  SEC("lsm/file_open")
-  int BPF_PROG(set_hint, struct file *file)
-  {
-          struct dentry *dentry = file->f_path.dentry;
-          struct key key = {
-                  .dev = dentry->d_sb->s_dev,
-                  .dir = dentry->d_parent->d_inode->i_ino,
-          };
-          u64 *hint;
+> If the amount of messages isn't an issue on the standard bpf_printk, we can just
+> use that, users are going to need to parse strings either ways.
 
-          if (!(file->f_mode & FMODE_WRITE))
-                  return 0;
-          hint = bpf_map_lookup_elem(&hints, &key);
-          if (hint)
-                  bpf_file_set_write_hint(file, *hint);
-          return 0;
-  }
-
-
-and the kernel bit:
-
-diff --git a/fs/bpf_fs_kfuncs.c b/fs/bpf_fs_kfuncs.c
-index 35ccd98..937c278 100644
---- a/fs/bpf_fs_kfuncs.c
-+++ b/fs/bpf_fs_kfuncs.c
-@@ -498,6 +498,24 @@ __bpf_kfunc struct inode *bpf_real_data_inode(struct file *file)
- 	return d_real_inode(file_dentry(file));
- }
-
-+/**
-+ * bpf_file_set_write_hint - set the write lifetime hint of a file's inode
-+ * @file: file to set the hint on
-+ * @hint: one of RWH_WRITE_LIFE_*
-+ *
-+ * The in-kernel equivalent of fcntl(F_SET_RW_HINT).
-+ *
-+ * Return: 0 on success, -EINVAL if @hint is not a valid hint.
-+ */
-+__bpf_kfunc int bpf_file_set_write_hint(struct file *file, u64 hint)
-+{
-+	if (hint >= WRITE_LIFE_HINT_NR)
-+		return -EINVAL;
-+
-+	WRITE_ONCE(file_inode(file)->i_write_hint, hint);
-+	return 0;
-+}
-+
- __bpf_kfunc_end_defs();
-
- BTF_KFUNCS_START(bpf_fs_kfunc_set_ids)
-@@ -509,6 +527,7 @@ BTF_ID_FLAGS(func, bpf_get_file_xattr, KF_SLEEPABLE)
- BTF_ID_FLAGS(func, bpf_set_dentry_xattr, KF_SLEEPABLE)
- BTF_ID_FLAGS(func, bpf_remove_dentry_xattr, KF_SLEEPABLE)
- BTF_ID_FLAGS(func, bpf_real_data_inode, KF_SLEEPABLE | KF_RET_NULL)
-+BTF_ID_FLAGS(func, bpf_file_set_write_hint)
- BTF_ID_FLAGS(func, bpf_inode_init_xattr)
- #ifdef CONFIG_NET
- BTF_ID_FLAGS(func, bpf_sock_read_xattr, KF_RCU)
-@@ -519,6 +538,7 @@ BTF_KFUNCS_END(bpf_fs_kfunc_set_ids)
- BTF_SET_START(bpf_fs_kfunc_lsm_only_ids)
- BTF_ID(func, bpf_set_dentry_xattr)
- BTF_ID(func, bpf_remove_dentry_xattr)
-+BTF_ID(func, bpf_file_set_write_hint)
- BTF_SET_END(bpf_fs_kfunc_lsm_only_ids)
-
- BTF_ID_LIST_SINGLE(bpf_inode_init_xattr_ids, func, bpf_inode_init_xattr)
-
-pw-bot: cr
+bpf_printk is based on ftrace/tracing/ring_buffer and it's definitely flood-proof.
+Last time I checked it worked from NMI and from page fault handlers where
+normal printk isn't an option.
