@@ -1,56 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796153120;
-	b=IIAcOVCkLTL5fSJOXnTXxPDFuj+XEF4H3TUEFzVNtNhsY50i9nQTWcDJ2F3uMBcCSHDX
-	 Rhovnzhl7HQjz44uZNGFbv1ZTbwkc2RQ7VPtS0us7zrVLMYeNxhDyjX1N/YDp9iSbUrC3
-	 a5Cv0A0FDRGelm4rFvm5l9ZHYAiLdSJ6VWDjrxvpOgFtxgAayrbOWVPlXYSZu3/1XnQ9O
-	 auwPnLIhsNwNwpzICZzPIFZUCS+FHSVYMaO5WwDUHgLY+DDcSDWASz5SbFvN0c3+mJ40a
-	 YURS8JjdqS5NkkIS+bs+Los5KZygAgNxH4bKcBWoB4VLuTGp2fxhziiYdRAshLE0WFw==
+	t=1796153393;
+	b=L8MnBXrS75vyqEd3hyxI/jZpXrI3OLPZXVas2AE7TaKpiwQ2b0SlzLHB6Mj8mfgvurlf
+	 gcItHd8yVW89HKKP3o/Ni74XUkcnSRLQofLTAzJcVqVF818wfP3cmPlMTgLV6EqROW2Qo
+	 u3i+yY+KxbuO4zrE/GSpPwXnAvTg/3F9GD9dumlpGO/Zd2FQcLFnKYOGa3Efdfpc714HE
+	 nU+S5A4QmyvSnEPSvRFp+t6tr4tzI7mrbwJ4XMy6k62mWgvJbCGBz1bi17sVdIdhA6ooh
+	 V7LLaEsRK7caNjZU4twiT7+/KllMmWjw9Mb2X8B4ahAhcS/LHXyILNErqWzwB2erFUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153120;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=CktmAte0G21L3XLwvrJpZ+zvfqOfZW3Tb9UaoBygX8A=;
-	b=uIh3NZTpLXogrWcjnEiEK4dBD692T04hGuy3WnYMtaomo9PpOkN/nym2qv7PSfaAP//G
-	 Vb3CrEorLGCFCWXWaChp6BHioKDDSVSaxG0UkFR4kshFKMM8wb0tqUu4UNWNs1i6qycb8
-	 9rphF6mco4wodMVBhcmfHa+7tuk/h/NfGWLvj3PVv/0TGbqcYcZTfq1QnICG5TlDvR7eB
-	 kRL1hBghK06TXxIeyAejEJnQZrOidrfT8yLe/3sTSQrbUhhqhtnXuj9UhHV5sMINAOmpG
-	 Nvd0V2cz+r9RsxS3EOlMiGJCUJlB6dxb06saFQGfX6wdJ/nmsYdsJ54e0WC0R3xCZCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153393;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KJrcDNy9lf99MCMp3Vg7r+Q2gCjYwF2jExXylRFNa78=;
+	b=CJNVaU1e3D1RD8VzGFmlVshKD43JcW3NVgy/9e4lURxW+9nTrlLQf2hrps+na4wJVsrk
+	 ggBCnVUz2mu+kkBfKTmyDYyyq+sWZwSmSXi12BjTHfbyYYrBepCYfVpFeONC1oB7eLL4s
+	 yrHq5ho0qNcw8u0GbvXJRujqDvP99VWkhxGI+5Pzu2eDyDengqZP622BKgvByy/NBOCDP
+	 yxeEVN/lION7EpYyzkie4s7i2ml99BiHnId+CHat2/f+eP5SYwt2VOOpneg3MQTez6mvq
+	 uDWu5kRZiTSJtlJCMIggxXLic3X2EQ3S/o/zz4Np8qDjSSy6ANjj+tyihy7ZWcoqiqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Nxts/x5S";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIOGfXSv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FF93606A31A;
-	Tue,  1 Dec 2026 19:25:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2EE3C606A320;
+	Tue,  1 Dec 2026 19:29:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nxts/x5S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A43B61F00893;
-	Tue,  1 Dec 2026 19:25:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIOGfXSv
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 435A31F00893;
+	Tue,  1 Dec 2026 19:29:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153119;
-	bh=CktmAte0G21L3XLwvrJpZ+zvfqOfZW3Tb9UaoBygX8A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Nxts/x5SaJq6YHguND9K8NQsnrifJJ8JSC4tC+rhqrHRdOgef/fk5cOLmOI/5ryte
-	 jzMhb0R2BRSbYG6/Z9kYkhtoVmKPKUGhgxdXQ617mBUXKlhLQdc5oi37jQ1IM3gNNw
-	 DesSWlMtzjnh4+UponMVW/4+v+wwbWtigFajjwkulrZMD5ure8Q1IK3iDJPVufsHHf
-	 B7P4b950rlI2+S34g82ujbKOIwpJQUL8/Y26rwidrQw/KIeVo2PvwuLmlkdYkpN7DJ
-	 NGFSOXcJqMs/u0SvuAapQOidLPdgy8Ic8071vakYlcHNPGrwsSUaNWDvwzRrPIWBk0
-	 B4U/5KJdaPaAA==
-Message-ID: <sashiko-outbox-244051@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] rcu-tasks-trace: Let TASKS_TRACE_RCU_NO_MB default on
- without RCU_EXPERT
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Josef Bacik" <josef@bacik.io>
-Cc: bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <179614881389.4.17347597738097573591@bacik.io>
-References: <179614881389.4.17347597738097573591@bacik.io>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 19:25:19 +0000
+	s=k20260515; t=1796153393;
+	bh=KJrcDNy9lf99MCMp3Vg7r+Q2gCjYwF2jExXylRFNa78=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nIOGfXSvxbAr+KJUQtHdmNpfYtwtzzcwguAq9P0p5A2x5PGrxvokqmRntRRXjat92
+	 CKbHtye0kyWJRbtxnl51vwNrrfKXN2/3Iav2JIBHULNrEBXjbddcdXwvLkeL/VlnNb
+	 /Xbn/uYDAuDkrcf/Y1lo0q0mXjK/6fJxs3m0HXexpmAtm09AGfipNWeERr5qI9olSh
+	 6irfUDORffcFzptgsxAh4WJDqEHZhKUqh4c1mRKh8AntuTgAXRDKf7zATfRjdpyfQY
+	 MDYurt2iLLszomJqV9wz0+Okyh9+37r4EjiO72l/srTiHCILbTGpJ8MbPQDolPuMfI
+	 ED9TCcojKnR6g==
+Date: Tue, 1 Dec 2026 21:29:49 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v9 28/29] selftests/nsexec: Add nsexec test suite
+Message-ID: <aw8gLX1GWGqcUI7h@kernel.org>
+References: <20261201031002.593830-1-jarkko@kernel.org>
+ <20261201031002.593830-29-jarkko@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,43 +116,49 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201031002.593830-29-jarkko@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] rcu-tasks-trace: missing Fixes: trailer for
-  TASKS_TRACE_RCU_NO_MB default fix
---
+On Tue, Dec 01, 2026 at 05:10:00AM +0200, Jarkko Sakkinen wrote:
+> Add a model-based stochastic kselftest suite for nsexec_open(),
+> NSEXEC_GET_NSFD, NSEXEC_SHARE_NSFD, waitid(P_NSEXEC),
+> pidfd_send_signal(), userns_set_idmap(), FSCONFIG_SET_NSEXEC,
+> MOVE_MOUNT_T_MNTNS, CLONE_INTO_NSEXEC, and Landlock namespace
+> mediation.
+> 
+> Drive lifecycle, ID-mapping, mount-tree, multi-cell supervisor, and
+> Landlock scenarios from a seeded choice stream against a reference uAPI
+> oracle. Each case is a pure function of the seed, scenario, and case
+> index, and shrinking is bounded by attempt count, so NSEXEC_SEED and
+> NSEXEC_CASE replay both a failure and its minimal trace.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-commit d71d7e9e103039a6b076033176283fcd4cbeaded
-Author: Josef Bacik <josef@toxicpanda.com>
+I'm dropping this if there ever will be a new patch version (no need
+for new for the time being, it's as good as it gets for PoC).
 
-> rcu-tasks-trace: Let TASKS_TRACE_RCU_NO_MB default on without RCU_EXPERT
->
-> TASKS_TRACE_RCU_NO_MB defaults to ARCH_WANTS_NO_INSTR, on the grounds
-> (see 1a72f4bb6f3e) that architectures with noinstr entry code only ever
-> run tracing where RCU is watching and so can dispense with the read-side
-> smp_mb() in rcu_read_lock_trace() and friends.  But the option also
-> depends on RCU_EXPERT, and a Kconfig default is not applied to a symbol
-> whose dependencies are unmet, so on an ordinary RCU_EXPERT=3Dn build of
-> such an architecture the option is simply absent and every Tasks Trace
-> reader pays for two full barriers that the architecture does not need.
->
-> Keep the prompt behind RCU_EXPERT, so that overriding the default in
-> either direction remains an expert decision, but let the default itself
-> apply unconditionally.  On x86-64 and arm64 defconfig this turns the
-> barriers off, as intended; architectures without ARCH_WANTS_NO_INSTR
-> are unchanged.
->
-> Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-> Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+What I'm doing now instead is a separate project called ucellsd. It's a
+daemon with libucells + seccomp_unotify runner. ucellsd traps directly
+Cells kernel uAPI and offloads the syscalls to the daemon.
 
-[Severity: Low]
-This fixes the TASKS_TRACE_RCU_NO_MB Kconfig default when RCU_EXPERT is
-not enabled.  Should this include:
+The daemon provides both stock kernel and nsexec code paths for the
+sake of enabling tri-comparative testing.
 
-  Fixes: 1a72f4bb6f3e ("rcu: Add noinstr-fast rcu_read_{,un}lock_tasks_trac=
-e() APIs")
+This way can leave this patch set as it is while at the same time having
+tools for testing issues reported for Cells patch set against my
+implementation.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179614881389.4.1734=
-7597738097573591@bacik.io?part=3D1
+The other option is to let this just rot, which would be viable if I had
+to take extra length maintaining this but with the new daemon I can
+gradually improve with a low effort.
+
+For the sake of full transparency I'll also write down the lore links of
+addressed issues and add them to the next version of this patch set;
+just in case if there would be a next version.
+
+It's an asymmetric advantage but on fair grounds as it inherits from the
+author-chosen complexity and fluidity properties.
+
+Br, Jarkko
