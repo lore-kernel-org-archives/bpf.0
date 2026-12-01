@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099997;
-	b=iqJzliQlNrccDOgQ+VoWttWD6R6ynmCYU03hIQ0h8CM5AfFvDyugknT5H8EQmtnz/+AP
-	 jdkEeMvsCMVGsIKzNSAMzMxHh9vLLqhfoRfJQO6TvtFXKxL6hoJpJbMTuLbX6CNfh4jIi
-	 23a1Rv4uO+q3YeH9RQa/dh1YqLX31KacyKdaomiZj8THL/f3wHFRrMNqBFnZP3FIjNC/U
-	 hlT1Ckult4dk3PQOdmjtDtfvpvmeBybAL07RFmaGL4oT8+QPsmGKHnsLBDswX/Ij3mGPv
-	 rFMGAiceRCoOn0Zvu6tDvnKlupmBoOZiu4EpkUH/jybvSOVY+9cRGA26yXHqJrTgrOQ==
+	t=1796100000;
+	b=J+q0Kolv+GybLKeFFxWK1ye4Dpy8gNlJZupwSQ+hwc/Wfv+7GzmNpQICZc8JfFA6hDXn
+	 wxobOzWoCdpbRsE2gQuJ2TpI1+k86CGfP9zYIRaK0T1XDMcTcL2X9CAJnARs9rPnlVQrh
+	 oJB29/YWDOUA+mkPPq1OUO3Xa9HlZg7dPvSUwDYx5zWsJhMtE5ANkL2e4n7V21ZPFF+fP
+	 jhO2xksLRoBYXSqBgOtl04N5tChPRTOOs7NT41sFu10VEqRDWVpUe8yDxTQVO4YJn2FZi
+	 9F4lj1ztrJpEX5b0WgmB/G1QsxndLXDrG02X/KWWmMjLWwvE5XMS1ia5tpZenIQvy2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100000;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=E5tp62AL2oPWxTvPr6x+PmJTL9y5FG9zgMv5FAjLWe4=;
-	b=Y5HUCMeOL/W3nZveSFw7lx2j9dP5bxEMntFFNGiTmwLMvb5n25q8B0vWSyNGP6MOr4U3
-	 thx2FLcUgvlWT1YpUNXOUXLAL+VPgMwq4YI0gqaz49GD4maxdPBoSKd+s5Z7eyYs1NuFx
-	 sCJxwA85h/rBSreXwS6KTat9F3kDrORBDtKMZZtq1BxBV/7143mU+A6PiddVBibEnASHE
-	 Lt7LONlgikvE9sMl7OLlmJ35szsLbmQCdsEl+Mn3zGBzMnNlzG0MjuDIAllJITZ6CdN4f
-	 zsyErXl020Nrz2LJEyoGpGiRNBpsWjOwU//lqGry8VJ9we+3SwwHy2VaMVZAnpllHtA==
+	bh=jypckw6jXM7XDoCmamIl/+6AeipLNBH/5Ah8ioaunTI=;
+	b=Ii3voTClS6bmUhWEs98Ntgwiq+G58FUgjF/GI5eGL3cicYcqrxX5pSZJqK7G1q+BSzFB
+	 TwRQIYb5oluIzNP2DifNJJl62h4MpBQiP94tWbTPZOM4xob8fXfeKsITXrXSaKWKSWnex
+	 C/BCmguAv6JXUK7wJYTgkQ30tsrsq/tpdi1pNhr5o4KXJKwP4tp+O0acnLdeDAr0ZINKB
+	 4bAFFS8flgys5YJ10ToVgHz2BLwWVzvlHkj6sa4npANgtDlL7wDLlKuEPDlq1JrlGYdcZ
+	 8Y4f2tN+cmsCg+XMU08XbRmwjvIUkmu8SPWe6qfKaI22srLr1fPYmuJs+Yc2S8D/OiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NSQZ2V0T;
-	arc=none smtp.remote-ip=74.125.231.72
-Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ngH8KCcr;
+	arc=none smtp.remote-ip=74.125.231.133
+Received: from mail-oo2-f5.google.com (mail-oo2-f5.google.com [74.125.231.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10918606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:39:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10918606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35D20606A320
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:40:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35D20606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NSQZ2V0T
-Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-4ad654ea104so2721146fac.1
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:39:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ngH8KCcr
+Received: by mail-oo2-f5.google.com with SMTP id 46e09a7af769-862a1dbb516so2091566a34.0
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:40:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796099996; x=1796704796; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796099999; x=1796704799; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=E5tp62AL2oPWxTvPr6x+PmJTL9y5FG9zgMv5FAjLWe4=;
-        b=NSQZ2V0ThBNxpEadXU/NFA6gAE/RoiQAkmCmtNyJeSpi3UPYuQQuIBzY7W1tkho1X6
-         iphGsK9ZEnoZJXkiYLECJQKDS0075FYocePiLosAnF/qcmIm3ykusuyImxrg59HW6PxO
-         PltxzFp1MKFxsepz2F7x0c1+DaldgZqjKyEPb1jCk5xSnH8DiO9bHqEQaXDNdoqbOGPq
-         BlbCkrMkEqX5RhkhbwG1kZmwK2qpFvP2TqS3hJWoipF657hMZ8BWjc+mOLuagEUJfoaa
-         ERKeeH3LKMt4Bg/I2aXx4AxZKbbRLayYrBpCHXVfTdcSyq4luUa//uTeuXaaV7jfuQVh
-         wrBA==
+        bh=jypckw6jXM7XDoCmamIl/+6AeipLNBH/5Ah8ioaunTI=;
+        b=ngH8KCcrwkHCbrEGKpiqJpsxHdelVS8jmZvE4aHRyuXmFx3NLTGbrwTmkivjn/bvjQ
+         R1KY4UOaPvCieaQ38IWS7S8bfJG2WLC9BPcVBb1Ds55CHH42YhrRAxZUOQZZcbjbm/ua
+         juGKRK9reewnC0fkmgzrBkiRVFcI9sGHuPVM8R0jYq5Jwn3UZK2119x0BqttDIAWyRw7
+         ZxPUPC1+JFG0P7v4OCIQVpErjB/EcjJSGP81slg23TPBW5l4nLi2UqxV7b8TJEb206p8
+         KYNqOMBoc5ENfjJu/9Uv3OgjsFaSJJUptuVD5XwipqpQNU+XPT9zE7mJ3NSetT/qgT8M
+         ExzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796099996; x=1796704796;
+        d=1e100.net; s=20260707; t=1796099999; x=1796704799;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E5tp62AL2oPWxTvPr6x+PmJTL9y5FG9zgMv5FAjLWe4=;
-        b=bYTm2QhNN6L4ImVWEOWoAiipBi+6tjCmRsrKtzYOtAy64Z4LpdyTcMsWM7R/EqiPid
-         RO2JVGWn4wvgP+NlBWF14E6ystLxs7tm7R9fSimV49lxYZCwnbIIAdWwXbUoZVj5zjjM
-         zcvRcZyn7kmM06FamjwMueee/JbgPqlrdCIhH0Y9y5WpqBTVNQCFTWoL7SGotER0e+VC
-         w2IGSeEqf1KIeuE8d9JSpEfbIsx2lgM2KI4mxUkv5B8GL19HC4T2UXYmgEJSVd4b/ImI
-         vd6MZLfEPKMImIrGxNZEWS6y8tkFt8Ei7vGGyCKMgVUZzYYDLvXGdpi5RqcpDzcUC/Si
-         5Cww==
-X-Gm-Message-State: APuU4Z+/M4GHRjpvKqqubnDl/YiYR5tqT5YGiMIVM+/WVwc5iFFRvTwk
-	50AiFbJNyIVjQr1V0G4Lw8rez5AKhUueIa/CKJnydvO66CTr5+p1ihGL9+pX6+Alw8o=
-X-Gm-Gg: AZFdTZco8Tky1D1P4jpYhBV364bRyAvzQAEOX+96Lc9kfQFNBW8QNQJlZCPZzzpYaXD
-	Xe1zPUXgOWgJ2QgDJA2DquGFTIj4/eXLqA5xa6qY03AxqzhotNCNnBYGR44lm5VdPKgWLLy23bf
-	oS+VmE+FvQ7eFriSRU2DuJAtEBwQGi1oINKtws0FxVBYqGFTYVblh8d9RpNuFdvEOhiaYvuI12K
-	7+XjlDjwRJ/JC9sIFoHkXX7rSTezzULDV67UWSspASMyFDx9s24ESaGI8nZj09AQB6qlQxxGAlN
-	JdC1a0NeBYRCBUwA/UdBleHh3GPWqgprni3wkZg+yL574dDOqqlqnY0/DJKHFPmGsesuf5JyjBk
-	Irrzxsb19WZ1WaCUAM/oWxG7BrZoLXvz8adt3R5bCSJ2wRMhFLghkSsWY/sjw3Hz8Ub5ZvjMvC0
-	sk5l7DmOywqjkKsWpp8bnE1L2co9gODakfMY1xB2ADKy3kTLi+gKUvkYhyo3o4SMM2gd0HyCRAu
-	wJB66fJ/KzckLVA0hxTL3xLlW4URm0Srq5f2rhUxNTsaPSgYH9YEMXz8+RMm2pm4YlRKrfs1lsF
-	O2ncyzVsbrJ13rLL/ynIgC6jXHD2XuKD8yYGjJ0gT/LnHY0uRiBkWQDtB1bWiwyvNksBFxeFZyc
-	D45JyWJZP7KN3GS+pKrypjJ9darIr1Mk/ZixXjl0Z8qD8r4ctEr56CSja
-X-Received: by 2002:a05:6871:c923:b0:4a7:75e:fc7f with SMTP id 586e51a60fabf-4bc7beaf099mr31883242fac.7.1796099995907;
-        Mon, 30 Nov 2026 20:39:55 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:8::])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5b07d57csm30292358fac.1.2026.11.30.20.39.53
+        bh=jypckw6jXM7XDoCmamIl/+6AeipLNBH/5Ah8ioaunTI=;
+        b=SKhGbztHb550ZeZhB0o/FIIQQyHV60oPQVif3nsC4imZd7vEyC4KW11BitqqIv0jR7
+         /yHlLz5J9ROOfPy3F4UYRns3sLBYSJBPgk/FmSW0qZRUvejui3C6cRtA3pb9zQJMHXMv
+         4AjpI7EZPtudghvYjE9dLVbuz15gl3z1IPEtSbOkfSC2/EByn7PcTvWN3oDid62Vv7qi
+         q3qbe69Fzo9IBJ7L1uilyFWLsBhLwHZ3S/InTGDeG776DX6+1lgJfsCq88SfFyJf8qys
+         4m3dAIrYrnZCPP82tnVHB8G2S+QrRoLv8qjERd4SsUDU5I7qHOrHZ9v2AO0T+sixAH/o
+         n+Nw==
+X-Gm-Message-State: APuU4Z+mgE9tyjLNJD1Onc1xC6mXC7WZyQ2/M43mxkzj7g+SPfBRvl9w
+	gBQkid+0KE4t18r5Cd59ZjzPNR8SjLjGydHk+dHrB3B3RUCfaakJ/cy00RqwWP0fw5Q=
+X-Gm-Gg: AZFdTZcV1WutqTBRpuVRvKBknOJBK5rIZ545Vny+ALjX0JSyzzDHrUJqqFpU/Yxc3jH
+	An6HM11YaxDWOQz1S0o0Vpmru6RosIOaS1o86IM3RGgWVX3Bpj4tJlbDiYM//fUzWno4G+cTghP
+	bvP7XBdFO0NTeF/Ku/mnGR8ECR9i8LP2m76YUDibNPBhWtgKzDZJAvqZgpLJWJhqsjH07ZAdp12
+	WZwGG5uuTtc+MGzdWxFuM22Iw4XpIFtStjc2GBnqM8MbKFCwilOnrAD3GhkX3lEh4C1lGl1u/UB
+	jjxKSVTNkfBmTbbUuQBVRUCQlbR/see3knuBj5+uTbaYNobzOQ824McYMMW3X778BrwU+tsesdA
+	kGd7EboXP2C1PfnZLC7MCv55Crt6SrGzXnZrnhcwadaiQSD0ImHXPqaVL6GfIwzpjWze8ZUzeFE
+	zK7Q4WZBMrcIpChAnbXUwABeXwP/XT7NAlDLaTkv+ENKl5y8YLQHi10QEg2SNYKsuGKNIv0aMJw
+	QckjGFSI1M3RZzDxyfuVY5iubKTs6cFToMzAb4oDG8FePqFeqJK2TaozF+FuS+bwITMZH8HqIfb
+	QaVZN33P5KEJf8+VXBAI3qOpiiO5tCLaKHTQ5BaSCF2Y6Lt0Fvk5T6GLq+isCiDGuCIhXV3sgfh
+	fuhXVtPOVMU7K0XVop17v4KphXqzAK7ANJhfbDdizh/1ZzG6NF+dGAzezzu0=
+X-Received: by 2002:a05:6871:4713:b0:48f:e0f6:c45c with SMTP id 586e51a60fabf-4d1fe089c6fmr12912129fac.42.1796099999212;
+        Mon, 30 Nov 2026 20:39:59 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:53::])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bcf0794755sm30198523fac.10.2026.11.30.20.39.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:39:54 -0800 (PST)
+        Mon, 30 Nov 2026 20:39:57 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 01/73] bpf: Refuse a program that is too large for bpf_prog->pages
-Date: Tue,  1 Dec 2026 05:38:28 +0100
-Message-ID: <07a8472de2d0c8f833302f12ad788c0b7bcf7b9a.1796099737.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 02/73] bpf: Require CAP_PERFMON for unwind_exit and unwind_goto
+Date: Tue,  1 Dec 2026 05:38:29 +0100
+Message-ID: <734a4b633e84835af238cb69140e099b2c9e7be4.1796099737.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1796099737.git.memxor@gmail.com>
 References: <cover.1796099737.git.memxor@gmail.com>
@@ -103,119 +103,143 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4700; h=from:subject:message-id; bh=7wyZz+kjQrdGo4S3cb+gaHDaTUn6lhbOyfPK2FTabm4=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb9amJy+S+kWSVk1dEVbB8WZ6LFtEasOp6mcp65fIJBQ4 lTl2lLIwiHExyIopspT838dkfKLyd6DtMm6YOaxMIEMYuDgFYCKF2owM/x4uT6wwtOO8s0YzO2eFRI 5NyOtJ02apsv5tU1t/gaPlE8P/sG35Ohu/PAq8cNAhxkHuVszadez2N41qLpVIXnQp4i9lAgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5624; h=from:subject:message-id; bh=02uWa7jsm22Kz5q2a7gaUtKWanw+0gfZTxw6fC7opns=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb/YM5yuF3yaunb8gZq7ZtcfyTXWnsxcVN/V9ZrRZ0mN8 59X/jlIWBjEuBlkxRZaS//uYjE9U/g60XcYNM4eVCWQIAxenAEyEYQojw5oZmY1Kn1/+n1ax622Bv3 uUupqt+zTz54/OL9/7lLG9LpqR4U4D361ZSSe/PT87yc7uwXNFx9alZ9++FX//SJBLQvx/ED8A
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-Currently nothing limits the size that a program reaches when it is
-rewritten. bpf_prog->pages is a u16, and bpf_prog_realloc() stores the
-page count of the new size there without a check. Above 65535 pages the
-count wraps. bpf_prog_lock_ro() then protects only that many pages, and
-bpf_prog_clone_create() copies only that many, so constant blinding reads
-past the end of its clone. With 4K pages the count wraps at about 33.5M
-insns. No rewrite is known to add that many today.
+Currently a program that has unwind_exit or unwind_goto loads without
+CAP_PERFMON. unwind_exit changes its return address, so the cpu
+mispredicts the return and runs the code after unwind_goto with the R0 of
+unwind_exit. For such a loader the verifier checks that path as a
+speculative state.
 
-Refuse a program that 'pages' cannot count. Every rewrite of the verifier
-and constant blinding build the new image in bpf_patch_list_build(). Let
-it return -E2BIG for an image of more than BPF_PROG_MAX_LEN insns, before
-anything of that size is allocated. A rewrite of the verifier then fails
-the load, with the reason in the log. Constant blinding treats it like
-its other errors: the program is interpreted where that is possible, and
-the load fails where it is not.
+Later patches make the verifier generate the code that releases what a
+frame holds when the frame is unwound. That code tests whether a call has
+to be made and passes kernel pointers as arguments, and the verifier
+checks no speculative state in it. Instead of hardening it for a loader
+without CAP_PERFMON, keep such a loader away from it.
 
-Let bpf_prog_alloc_no_stats() and bpf_prog_realloc(), the two functions
-that set 'pages', return NULL for a size that it cannot count, so that no
-other caller can make the count wrap.
+Require CAP_PERFMON for a program that unwinds, as for a program that
+uses an arena, and remove the speculative path after unwind_goto. The
+test is bpf_may_unwind(). It needs allow_ptr_leaks, bypass_spec_v1 and
+bypass_spec_v4 all set, because each comes from its own query of the
+capability.
+
+A program that has unwind_exit or unwind_goto and loads today without
+CAP_PERFMON is now rejected with "CAP_PERFMON is required to unwind".
 
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- include/linux/filter.h |  4 ++++
- kernel/bpf/core.c      | 14 +++++++++++++-
- kernel/bpf/fixups.c    |  3 +++
- 3 files changed, 20 insertions(+), 1 deletion(-)
+ include/linux/bpf_verifier.h                  | 10 +++++++++
+ kernel/bpf/verifier.c                         | 21 +++++--------------
+ .../selftests/bpf/progs/verifier_unwind.c     | 12 ++++-------
+ 3 files changed, 19 insertions(+), 24 deletions(-)
 
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 06f128632d5c..5f038006ecbc 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -1247,6 +1247,10 @@ static inline unsigned int bpf_prog_size(unsigned int proglen)
- 		   offsetof(struct bpf_prog, insns[proglen]));
+diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
+index 50b3f8ab9720..c48584a960e9 100644
+--- a/include/linux/bpf_verifier.h
++++ b/include/linux/bpf_verifier.h
+@@ -1571,6 +1571,16 @@ static inline bool bpf_ret_reg_pair(struct bpf_verifier_env *env, int subprog)
+ 	return subprog_info(env, subprog)->ret_reg_pair;
  }
  
-+/* The most insns that a program has room for: bpf_prog->pages counts its pages in 16 bits */
-+#define BPF_PROG_MAX_LEN \
-+	((U16_MAX * PAGE_SIZE - offsetof(struct bpf_prog, insnsi)) / sizeof(struct bpf_insn))
++/*
++ * No speculative state is verified on the way to a landing pad or in one, so a program may unwind
++ * only if it is loaded with CAP_PERFMON and neither mitigation applies to it. The three flags come
++ * from three queries of the capability, which need not give the same answer.
++ */
++static inline bool bpf_may_unwind(const struct bpf_verifier_env *env)
++{
++	return env->allow_ptr_leaks && env->bypass_spec_v1 && env->bypass_spec_v4;
++}
 +
- bool bpf_prog_has_arena_insns(const struct bpf_prog *prog);
+ struct bpf_call_summary {
+ 	u8 arg_slot_cnt;
+ 	/* the last of them are filled in by the verifier, the prog doesn't pass them */
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 18c59ae784eb..c725fd09490c 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -3396,6 +3396,10 @@ static int check_unwind_insns(struct bpf_verifier_env *env)
+ 	}
+ 	if (!seen)
+ 		return 0;
++	if (!bpf_may_unwind(env)) {
++		verbose(env, "CAP_PERFMON is required to unwind\n");
++		return -EPERM;
++	}
+ 	if (!bpf_jit_supports_unwind() || bpf_prog_is_offloaded(env->prog->aux)) {
+ 		verbose(env, "JIT does not support unwinding\n");
+ 		return -ENOTSUPP;
+@@ -16609,13 +16613,7 @@ static void sanitize_mark_insn_seen(struct bpf_verifier_env *env)
+ static void need_nospec(struct bpf_verifier_env *env, u32 idx)
+ {
+ 	struct bpf_insn_aux_data *aux = &env->insn_aux_data[idx];
+-	struct bpf_insn *insn = &env->prog->insnsi[idx];
+ 
+-	/* nothing fits between it and the call */
+-	if (bpf_is_unwind_goto(insn)) {
+-		need_nospec(env, idx + 1);
+-		return need_nospec(env, idx + insn->off + 1);
+-	}
+ 	note_pessimized_insn(env, idx);
+ 	aux->nospec = true;
+ 	aux->alu_state = 0;
+@@ -19333,15 +19331,6 @@ static int check_cond_jmp_op(struct bpf_verifier_env *env,
+ 		if (!env->cur_state->unwound)
+ 			return 0;
+ 		env->cur_state->unwound = false;
+-		/*
+-		 * unwind_exit changed its return address, so the return is
+-		 * mispredicted and what follows unwind_goto runs speculatively.
+-		 */
+-		if (!env->bypass_spec_v1) {
+-			err = sanitize_speculative_path(env, NULL, *insn_idx + 1, *insn_idx);
+-			if (err)
+-				return err;
+-		}
+ 		*insn_idx += insn->off;
+ 		return 0;
+ 	}
+@@ -21507,7 +21496,7 @@ static int check_loop_guard(struct bpf_verifier_env *env)
+ 	return err;
+ }
+ 
+-/* The states that the insn pushed go where they were pushed to. */
++/* Deliver the states that the insn pushed: to their next insn, or out of their frame at a site. */
+ static int flow_drain(struct bpf_verifier_env *env)
+ {
+ 	struct bpf_verifier_stack_elem *elem;
+diff --git a/tools/testing/selftests/bpf/progs/verifier_unwind.c b/tools/testing/selftests/bpf/progs/verifier_unwind.c
+index 596e5e0301e5..be3992ed8eed 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_unwind.c
++++ b/tools/testing/selftests/bpf/progs/verifier_unwind.c
+@@ -527,21 +527,17 @@ static unsigned long ctx_or_unwind(void)
  
  /*
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index facb0d6d2e8d..b1c8c246dc25 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -109,6 +109,9 @@ struct bpf_prog *bpf_prog_alloc_no_stats(unsigned int size, gfp_t gfp_extra_flag
- 	struct bpf_prog *fp;
- 
- 	size = round_up(size, __PAGE_SIZE);
-+	/* fp->pages cannot count more */
-+	if (size / PAGE_SIZE > U16_MAX)
-+		return NULL;
- 	fp = __vmalloc(size, gfp_flags);
- 	if (fp == NULL)
- 		return NULL;
-@@ -269,6 +272,9 @@ struct bpf_prog *bpf_prog_realloc(struct bpf_prog *fp_old, unsigned int size,
- 	pages = size / PAGE_SIZE;
- 	if (pages <= fp_old->pages)
- 		return fp_old;
-+	/* fp->pages cannot count more */
-+	if (pages > U16_MAX)
-+		return NULL;
- 
- 	fp = __vmalloc(size, gfp_flags);
- 	if (fp) {
-@@ -668,6 +674,8 @@ static int patch_image_relax(struct bpf_patch_image *img, u32 *tgt)
- 	/* like kvmalloc(): the size of a prog fits into 32 bits */
- 	if (map[cnt] > INT_MAX / sizeof(*insns))
- 		return -ENOMEM;
-+	if (map[cnt] > BPF_PROG_MAX_LEN)
-+		return -E2BIG;
- 	insns = kvrealloc(insns, array_size(map[cnt], sizeof(*insns)), BPF_VERIFIER_GFP);
- 	if (!insns)
- 		return -ENOMEM;
-@@ -697,7 +705,9 @@ static int patch_image_relax(struct bpf_patch_image *img, u32 *tgt)
-  * its patch, img->new_tgt[] to where jumps to it land, both map a removed insn
-  * to the next one that stays. img->new_linfo[] is there when insns are
-  * removed, see patch_image_map_linfo(). On -EFAULT, img->bad is the old insn
-- * whose jump is wrong. No list has both removed and inserted insns.
-+ * whose jump is wrong. On -E2BIG, the image would have more than
-+ * BPF_PROG_MAX_LEN insns, and nothing of that size was allocated.
-+ * No list has both removed and inserted insns.
+  * unwind_exit changes its return address, so the cpu mispredicts the return and
+- * runs what follows unwind_goto with r0 of unwind_exit.
++ * runs what follows unwind_goto with r0 of unwind_exit. No speculative state is
++ * verified there: the insns need CAP_PERFMON.
   */
- int bpf_patch_list_build(const struct bpf_patch_list *pl, const struct bpf_prog *prog,
- 			 struct bpf_patch_image *img)
-@@ -725,6 +735,8 @@ int bpf_patch_list_build(const struct bpf_patch_list *pl, const struct bpf_prog
- 		}
- 	}
- 	img->short_cnt = img->new_cnt = cnt + img->grow;
-+	if (img->new_cnt > BPF_PROG_MAX_LEN)
-+		return -E2BIG;
- 
- 	if (img->del && prog->aux->nr_linfo) {
- 		err = patch_image_map_linfo(img, prog);
-diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-index a7116e2cb7d6..ad0ea7803332 100644
---- a/kernel/bpf/fixups.c
-+++ b/kernel/bpf/fixups.c
-@@ -533,6 +533,9 @@ int bpf_patch_list_commit(struct bpf_verifier_env *env)
- 	if (verifier_bug_if(err == -EFAULT, env, "insn %u jumps out of the program",
- 			    img.bad))
- 		goto out;
-+	if (err == -E2BIG)
-+		verbose(env, "BPF program is too large after the rewrites: more than %lu insns\n",
-+			BPF_PROG_MAX_LEN);
- 	if (err)
- 		goto out;
- 
+ SEC("socket")
+-__description("unwind: what follows unwind_goto runs speculatively")
++__description("unwind: unwind_exit and unwind_goto need CAP_PERFMON")
+ __arch_x86_64
+ __arch_arm64
+ __load_if_JITed()
+ __success __retval(50) /* 64 without the ethernet header */
+-__success_unpriv __retval_unpriv(50)
++__failure_unpriv __msg_unpriv("CAP_PERFMON is required to unwind")
+ __caps_unpriv(CAP_BPF)
+-#ifdef SPEC_V1
+-__xlated_unpriv("unwind_goto pc+{{.*}}")
+-__xlated_unpriv("nospec") /* inserted to prevent `R0 invalid mem access 'scalar'` */
+-__xlated_unpriv("r0 = *(u32 *)(r0 +{{.*}})")
+-#endif
+ __naked int speculative_fall_through(void)
+ {
+ 	asm volatile (
 -- 
 2.53.1-Meta
 
