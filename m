@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100011;
-	b=qQtHPMBJmb901ceRlgo5s43Q9sSDHjWNVQHiQMYNO6flDRRfp00ctnS+7PFGU+cdHBKb
-	 vTiiLcXUOAOVfEhgPpEnGrHw9TH3BznH1+OL6ExHgkV4yoH2BC1S1oypnQCRMxLiUaVZQ
-	 uLhbOcswikdZZPb/Kcxi+M4FMGfXDCCfvRRnnzQm00LGqvVy0OvwCyKlOsq6S8EN9GiAw
-	 YTTdZemfkv2s8OLmVcaC3JzFBxxuU1tCS1WKvW66UgCXAf0vxRiL+/rCPzR0hx7DdnQH5
-	 w3ANR9JeQh47Wa/eVWBC86eBYbzfsMulZB3v8wX9yfTH36mVQ4Bm+i2wjx/YVbPPD9w==
+	t=1796100018;
+	b=1HWVCxi7n/prDamWBRvLTRyV2h4krL6onvGOwvGLQzJ9ZLiJHYw4gHfA3atuT1ju4v1s
+	 2gpAXKUSZy+ssL905SgTQWYsiCkI8VmExLLLYk4A+1Nt919D5dH+F6m2d83AQuYxmJ53n
+	 LRId9qYJ7B3DUT8e38qy4IrpZQliEKsoUF4Fuqhot5+JoTJ8QeapgURgy/FgswZgmTJFa
+	 82fHNx97fsaF8h5DutZNiZ5BRNvOnA77bCAU7W+UNrxG+X/WnvDLvA8eyvRwctikmQpKW
+	 k+TQpDhuit+8iqjJuzUZGovcRfla2J4J4aidL0zmhd0tUiRJEGMyjBP+pwTXqpqxBLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100011;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100018;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=LDmJogdjnnEhrkE4M2f+uwYeR+tO2fBY3ZVpi6A3OUs=;
-	b=Zh8y33SabCRXbcAXYArZ+/8874tjQvDXiHFbESUzNrNroUbF7eLFGRDH0JAbLzHHa47J
-	 qd9x5kUy1XNJzYZEOcZXQEoXvGLaO7MAMtFGc9l09Tnv8SfufPtlk9cMiYed/2G0bxPto
-	 Z//P8Pg6MiTvRxuU3j2GWCeUHqRz2E91cwbalRguvTHJTNSmExjZl+3uj2K4kTXP3RRWK
-	 zEh8Mbdwgna6sULf/c3785ucLIQ5aJgMIVexjmVIxmJBnJQGSA0Qi0MKxqRtCBSelNTI4
-	 aI+7s/Ko1lJM9YPpVotcgTYs9e16EN7HZFLYDFz94nlpgAAh2+GP8zVfEQ3iaTDpg8A==
+	bh=7sReh3VxtY2wHUyg3LOwzJJ5HqyE/k+Ri4qgkeqHgxQ=;
+	b=WUfStbGDElEQWUy5+26rVybiW0h8+euhjRprApsBHg1V42rzU/wJCaxsM8cHoeywYvFb
+	 lAhANFgJhGLTdjuzZF6Q0cZawT93VyZrDQ6rSCVyGgUDbE6rwZq9kS0j8oPTtVe32vamy
+	 YBhPTb9oNAWEtNVNeCCemLix23fJ6ObovUQNX3ggSqX6RzHmIYLIZeFQAvJuProh9pNsd
+	 iEWMde3UCC3SL7MYjZXjbtyxdd1ljNCJTD1EDSGlxoGmtr5H3idx2N3WPCXG3I1bMp2EA
+	 SvojHZ3S8H3G1o5VpeeSf/Eoy2MEjRJ72LzRlwHDUyueihZPfUm65kz4qisWXngK7DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b6oA5DH4;
-	arc=none smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vmTfdyge;
+	arc=none smtp.remote-ip=74.125.231.74
+Received: from mail-oa2-f10.google.com (mail-oa2-f10.google.com [74.125.231.74])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD81606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:40:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FD81606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 589B9606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:40:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 589B9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b6oA5DH4
-Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71b7aac1211so2140273eaf.0
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:40:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vmTfdyge
+Received: by mail-oa2-f10.google.com with SMTP id 586e51a60fabf-4ae5a7c2df9so8537327fac.1
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:40:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796100009; x=1796704809; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796100016; x=1796704816; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LDmJogdjnnEhrkE4M2f+uwYeR+tO2fBY3ZVpi6A3OUs=;
-        b=b6oA5DH4/Bxrr9KQdTmljocs5+0i2is7UPQlwxQ2pBxKWidifO/XLF8sq9nlLGriqB
-         79oNlEXcHiCvusBL8KNnqK11V/rfXj0CESqF1CLw9yZbt7I/vk95d/1mm54614+0uzV0
-         QO5wm38p1UOh8a16+YY4zLpwogoC7jl9cFmOBK1p5J1aI6ZfqzgTFFynt72BZ+v6ml72
-         H5yFj6Xmiy++weUQ+tw7wwPfDUBFwUDZdbqmNj3EcpHCxrR5fFLgXvmByXp6XgoNlKIE
-         QgN68xHREr2jbDSeI9r2nupoNRXu9MW4A+WaH2jjipFj+m70jhk2dokDReiCIfChkyBH
-         ifng==
+        bh=7sReh3VxtY2wHUyg3LOwzJJ5HqyE/k+Ri4qgkeqHgxQ=;
+        b=vmTfdygeTana/IcCQb3tTt23PW9QdKpGkDoSLrYhiTChnzPop5p3iWD51DDIoGDUce
+         jDjYMf2BPZoQBEBtYJ9f+eKp9CT++aKTDlXYvnVMEf57lwhmAGSDPYkPok29p47GQBSR
+         +pCOyxvH1X2cUihIiR76U+aLag9tRgmAaYXWZ+grGgADbW4JQ9S7DQbHDBX/fnIWNG7w
+         T1BAxJj7UeOX1HRKsEsRYz9/X9kZTDIKsc5vEagTMdv4LwEMrQl0W7zw12tgoTAzFm8a
+         z4Z8hG1j7GLRXN7DJLTbDgxaeQRPfMLXancap9D5NWtBganRi3hK7E2Lc/Y5ixsIQ/zw
+         NUXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796100009; x=1796704809;
+        d=1e100.net; s=20260707; t=1796100016; x=1796704816;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LDmJogdjnnEhrkE4M2f+uwYeR+tO2fBY3ZVpi6A3OUs=;
-        b=PqdNVr4OkUk43KXltS5CyN0H7qNOssgia2y49ikMZ6zEC8Jqxsvq+VHEzRQxIkcynv
-         XT5Qt+sf9+NIuESCcAQPAOx2dtKC24hKHIR8WkiVAphOi+kL/KDsI2osY4WGmVXsuiro
-         ElxFxeP47SiWpDVHnkcivfhJUYX/TP/0QEfodE7SCPIF7mudxyMPgRHKuowV2u4Ldacw
-         kjuq8CQUsjhf98MfDAiGjqFjbmp2vuIv7BwY6apUaQ6a9sYdYR5LDuEy2fSQrtbsHaeK
-         PkGbwOOnVPk3kJIRLrLKXA5uLD0MSgT2ErOD1PoHGafp6ypyplVEoKZucH13XZ5Eg0A6
-         yfXw==
-X-Gm-Message-State: APuU4Z/OTyUumU6ojd9X7FcnrNPOtouFyWj5S+YFH27hI17KPCzN6LAk
-	1qIqngNDNzOgRrWNwF301KjjxxEkgJ4TPCGhh3603YmgZT5/KTxKV6f7D9uOlbuWasE=
-X-Gm-Gg: AZFdTZd6lI/JmuBzJupeOA6ws8ACLrG5p42y68f2B3/SJ9UAvgRHWBMIHWQ5DrRs3Hs
-	jGVWXeH4JeskK3w1ZilwYqtbkHkFQue1mLqP5ZjECmCMlyUQLVNCHYvHQA6wJWikbZ68bs64X1V
-	O0jzjQ2Wvhir+3z36AGMo9vmCiZZd/tMSIIFJORXo64PmFVbGgedpm+KRP32UtYeI/G89cbJ2Jm
-	ofRTscWwGc3+XQCrml1ozCR2KUPxFEZ4YCj3CHuK7/smqUam4j5MDsWh8Et31LP9kVzuu1wdS7P
-	YYjrFn2yM/HOFYMb60ulEaVUVaM3J5vlTf6euoNbDeAmbLEdXWPAUFsfmUugnRsJIL2epXvOjQD
-	5LtERpr4ZlN4aeKkwG9kgQz7FTsOFVYT7ZYU1AMW7BCYubJUmtJ9X+/fOXkqEu0KrqXmsU/RrmD
-	O4tQeeGxc80FImu89LctMQRibcgOUIGPWBLli7+5UlsX54qMNE6tTbskfJiAAkCG8ckJGSW/W66
-	qFjN767SMMk/4zWUjcNbIxTNvTjDLjSqBkmfUr+m41Cp1G1pgdwDTmhF7RmZm4EFwORJftUJV+m
-	Z4K6A283Alc2OtYoECkkaFS2YyaVlbyDSPUjYmHth4nc9Mmf+X0kFIusLn9AdKEuf5N566pUuOk
-	gv+GCtNOHaed7+6/NDko+BxTcjPg/yuTjNt+X
-X-Received: by 2002:a05:6820:1ca8:b0:71b:85a5:c1a1 with SMTP id 006d021491bc7-71b85a5cc23mr15310155eaf.44.1796100009378;
-        Mon, 30 Nov 2026 20:40:09 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:5f::])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b3806fc45sm23826917eaf.8.2026.11.30.20.40.06
+        bh=7sReh3VxtY2wHUyg3LOwzJJ5HqyE/k+Ri4qgkeqHgxQ=;
+        b=iEUrEFHVkxtFvpFckz8SUGobVZsEIb//67MALvtvRgdivfth0vNn2WIrvDwWWVrUFU
+         nVni8oiIZ2YsaFFhxtOwP+YrmcZN16kxmr3KjnESWDJCtgg5aAyHAtcMpsNXOzeGQZ53
+         yRrnGrvayCQS5LG9YevuLz6Ppa2Hd9cNY1pzs2i0xU1d3Qr+LBuhK9TVf0sLBYRvqD2C
+         AHJGDnrvLdvO7N7jA24cD+waMzaYBc1HzlrcIvqEqXAF+G4PSdvuhl+V37BnE4h1N50s
+         +URaybVfp3mQsIXPqJMqJGVTeTGMiBzDx4r2ehp1KwK2W1B1+e2DyWg302Uj888V7nIm
+         tY1A==
+X-Gm-Message-State: APuU4Z+Oal86/QxsvsHI4VLUZ18qJxWjwRWwEOsMeKzupWUHM4ZWpbNy
+	2gZtitNbs0jEYp0pGE3AFMe8IirEZfCmpH7CbqaIEIGQ85KnJhaT8W1k0OPc+xrcB5k=
+X-Gm-Gg: AZFdTZc4mTTJXKsXzjU4sbtwSfj02Rgfb6xVLrXggfjMgpOVRZnFwDsDunSiGtKU1OC
+	0fbV8Eb/r+0hfuhzVCksTksNnj+Qgr1De8uFtagz6ruiYxvAGw5UxcQkpGK7/eANnQGVcS4Eber
+	luas8icU2EAdHc6pvwrddG32aa20bUTTYzcyO1BwiUZoaQsY0i4YcY6vhg2967XdQORrEBjNpRA
+	1wtTKLJt0+5Q62pjOGLl1Im4/eAml1ABQiknFQUoIy/3HTYg4Bi8SM8xEB8DuS75aFurUZm6+UT
+	Pfvg02aaFhdVG5Ekd+eW+FB097kKbLe77W6IJAEFyxStcGK797/epnC3GMKYxN7Ldhuv6YtuSCb
+	xS8SzU3AyYVY6e/6aCXJBYrVP7xsFRT/a/Oz4eW8i3MuOXxbVouI9h0WRutxOXYEtvRSVOWnl1a
+	SmI2QrhvJgO7kLIL4A1YwragYcw/VaoQX2WSqYyCNEBGh3s+mooOTanB8xkGbgAbU5LCzWoj0GF
+	aGgbD15EYun892XNeHoMdiHTN8cOBKVL3ZDCT6LWLGaGeifiy8IiaXs2vj5adxkAeRh/vBsopVz
+	q24peBuHaxlosqYYU3VoBrAoGgkyAEjv0z9OOZJCdgI7J6a5GH8S7Ee+voSoMoEiHQHuftpBN9M
+	xlUAruub4DLYCCXvYMVw8Ey04zeOrfAgpH0Fm
+X-Received: by 2002:a05:6820:1391:b0:71b:8969:9d1d with SMTP id 006d021491bc7-71b8969a594mr15196834eaf.31.1796100016062;
+        Mon, 30 Nov 2026 20:40:16 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:53::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b380bdff9sm24977676eaf.11.2026.11.30.20.40.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:40:07 -0800 (PST)
+        Mon, 30 Nov 2026 20:40:14 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 05/73] bpf: Let a helper call its callback with an unwind label
-Date: Tue,  1 Dec 2026 05:38:32 +0100
-Message-ID: <29b6ba5660c9d8caa606b30c36b1ab190965b276.1796099737.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 07/73] bpf: Let a callback unwind out of a helper that has an unwind label
+Date: Tue,  1 Dec 2026 05:38:34 +0100
+Message-ID: <e041104e5829b2f0b9d8dff4cd117b1667c19dca.1796099737.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1796099737.git.memxor@gmail.com>
 References: <cover.1796099737.git.memxor@gmail.com>
@@ -103,535 +103,529 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=22123; h=from:subject:message-id; bh=K1bD3GHclfSco/3j+TVpholFwNOfSVpmXQ6vfSbvWhg=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb/b2/nnzimVzQ9IXH5hygddbR9f1zMVulsN6jUEMRj+O 67h2lLIwiHExyIopspT838dkfKLyd6DtMm6YOaxMIEMYuDgFYCJbFjIyTFyvEBWxXeLVEu4TjzQFQ6 3ST3RcOsFSUb7ef4/6oRP/5zH8s+XQEjgr/H+PmN6m3rCmzuCvYfprjJd+yhEpSry7o2ciDwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=22433; h=from:subject:message-id; bh=RqTkKb7fBtuWKCgxckc8p6I/3YuMGqvuE4uLHyN9Gpk=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb3a1QpZcF8NXRhk5k6f+9m+6lv31fDjzHZvRBk+7GsuN X2s6SlkYxLgYZMUUWUr+72MyPlH5O9B2GTfMHFYmkCEMXJwCMBHpBEaGbws7nAq3xhb2Lp4uMdPkma /YhMmLZtTFOm85xhTA3C9TyPDfb9OPh5tLt5SHBc4P2vf3vqrd84mnM5ZOSBLJq+FJ2pvHBAA=
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-Currently a callback of bpf_loop() or of another helper cannot unwind. The
-helper is a C frame between the callback and the BPF code that called the
-helper. unwind_exit of the callback would find no unwind_goto at its
-return address and return like exit, and the helper would continue as if
-the callback had returned. The callback cannot skip the frame of the
-helper either, because the helper holds things that only its own code
-releases, such as the mmap lock in bpf_find_vma().
+Currently the verifier rejects a callback that reaches unwind_exit with
+"callback cannot unwind". A helper that calls its callback with
+bpf_call_cb() can now pass the unwinding on: it leaves from its unwind
+label to the unwind_goto after its own call, with the R0 of the callback.
 
-Add the unwind label of a helper. It is a C label in the helper at which
-the helper continues when its callback leaves with unwind_exit. The
-identifiers call it a pad (BPF_HAS_CB_PADS). A helper that a program calls
-with 'call helper; unwind_goto pad' uses it like this:
+Treat the call of a helper or kfunc whose callback can unwind like the
+call of a subprog that can unwind: unwind_goto may follow the call, and
+it has to follow when the callback can unwind. Here cb is the callback of
+bpf_loop():
 
-        rcu_read_lock();
-        bpf_call_cb(cb, a1, a2, a3, a4, a5, r0, unwound);
-        rcu_read_unlock();
-        return 0;
-  unwound:                      <- 1. unwind_exit of cb returns here
-        rcu_read_unlock();      <- 2. the helper releases what it holds
-        bpf_unwind_leave();     <- 3. makes the helper return to 'pad'
-        return r0;
+        call bpf_loop           <- 1. enters cb      3. visited again
+        unwind_goto +1          <- 4. taken
+        exit
+        r0 += 41                <- R0 is 5 here
+        exit
+  cb:
+        r0 = 5
+        unwind_exit             <- 2. back to the call, marked unwound
 
-bpf_call_cb() calls the callback from inline assembly and adds an
-exception table entry at the return address that points to the label.
-unwind_exit of the callback looks up its return address as before, finds
-that entry and returns to the label. The callee-saved registers and the
-stack are as after a return, and r0 is the R0 of the callback.
+The verifier models the call of a helper with a callback as a loop: each
+time the callback exits, the state goes back to the call insn. A state
+that leaves the callback with unwind_exit goes back too, marked
+state->unwound, because the helper has effects of its own on its way out:
+bpf_rbtree_add(), for example, takes the node from the program whichever
+way it leaves. On this second visit the call starts no further iteration,
+applies the effects of the helper and keeps R0 as the callback left it.
+The marked state then takes the unwind_goto.
 
-bpf_unwind_leave() replaces the return address of the helper with what
-bpf_unwind_target() gives for it, which is the target of the unwind_goto
-after the call of the helper. So the helper leaves the way a subprog
-leaves at unwind_exit, with the R0 that the callback unwound with. The
-slot of the return address is found where the compiler keeps it, so a
-helper pays nothing on the path on which nothing unwinds. One cost
-remains: on x86-64 clang reaches the slot through a frame pointer, so
-with clang a function with an unwind label gets one.
+check_cb_unwind() checks the call where the verifier enters a callback
+that can unwind, in this order:
 
-A function with an unwind label must be:
+- No unwind_goto follows the call: "no unwind_goto after the call of
+  bpf_loop()", -EINVAL.
+- The kernel has no unwind labels (BPF_HAS_CB_PADS is 0): "callback
+  cannot unwind: the helpers have no pads", -ENOTSUPP. This comes second,
+  so that a missing unwind_goto gets the same message on every kernel.
+- This helper has no unwind label: "callback cannot unwind", -EINVAL.
+  helper_has_cb_pad() and kfunc_has_cb_pad() list those that have one.
+  Both lists are empty, so every such program is still rejected.
 
-- noinline. bpf_unwind_leave() rewrites the return address of the function
-  that it is in. So the label has to be in the function that the BPF code
-  called, or in one that such a function called through bpf_call_cb(). A
-  body that two kfuncs share has to be inlined into both.
-- notrace and on the kprobe blacklist. An fexit or fmod_ret trampoline,
-  the function graph tracer, an fprobe and a kretprobe put a return
-  address of their own into the slot, and bpf_unwind_target() would find
-  nothing for it.
+The code at the target of unwind_goto gets R0 in the state that the
+callback unwound with, as after the call of a subprog. The helper passes
+that value on bit for bit, so the range of a callback's return value does
+not apply to it, and a pointer keeps its type and its reference. What a
+callback can leave in R0 this way it can already store through
+callback_ctx.
 
-The exception table entry of bpf_call_cb() has the type EX_TYPE_BPF and is
-keyed at the return address itself, because objtool wants the key to be an
-insn. The JITs key their entries for unwind_goto one byte earlier. So
-bpf_unwind_target(), which the JITs and the helpers now share, searches
-the tables of the BPF programs first, as before. Then it searches the
-tables of the kernel and of the modules for the return address itself,
-and takes only an entry of the type EX_TYPE_BPF there.
+These cases need care:
 
-Two cases need care:
+- The dynptr of bpf_user_ringbuf_drain() and the key of an array element
+  live in the frame of the helper. The exit of the callback invalidates
+  them and everything derived from them, in R0 too.
+- A callback passes on R0 alone, whatever its prototype says. R2 stays
+  the caller's, because the second visit of the call reads an argument
+  there.
+- A callback can unwind without an unwind_exit of its own. The check of
+  the stack at the start of a recursive subprog leaves with unwind_exit
+  when unwind_goto follows every call of the subprog that the verifier
+  found before the main pass (bail_unwinds). The call of a helper that
+  takes its callback from an array of function addresses in read-only
+  data is not among them. So check_cb_unwind() asks the new
+  bpf_subprog_unwinds(): can_unwind, or recursive with bail_unwinds.
+- No speculative state gets to unwind_exit of a callback. Only a load
+  without CAP_PERFMON has such states, and its program has no
+  unwind_exit.
 
-- fixup_exception() searches the same tables. So the insn at the key must
-  be one that cannot fault and has no fixup of its own. On x86-64 that is
-  the insn after bpf_call_cb() in the helper. On arm64 it is a mov of the
-  assembly itself.
-- When bpf_unwind_target() finds nothing, unwind_exit returns like exit.
-  That is right when the kernel called the function: an async callback,
-  or the main program of an extension. It is a bug when BPF code called
-  it, so bpf_unwind_target() now warns once when such a return address is
-  inside a program.
+One hole is known and stays open. The vma that bpf_find_vma() gives its
+callback is valid only under the mmap lock, and a callback that unwinds
+with the vma in R0 passes it to code that runs without the lock. A
+callback can do the same today when it stores the vma through
+callback_ctx. Either way the program holds a PTR_TO_BTF_ID without a
+trust flag, and loads through it are fault-safe and can return stale
+data. One fix has to close both, and it is not part of this series.
 
-All of this needs asm goto with outputs. Without it, and on every
-architecture other than x86-64 and arm64, bpf_call_cb() is a plain call
-and BPF_HAS_CB_PADS is 0, so that the verifier can keep rejecting a
-callback that unwinds there.
-
-Nothing calls bpf_call_cb() yet. A helper that leaves from its label
-skips the code that a JIT emits after the native call of the helper, and
-the JITs have to handle that first. Later patches also rely on the labels
-when the kernel ends a program inside a callback, for example at a loop
-whose time is up.
+Liveness, the backward slice from an unproven insn and constant folding
+learn that R0 flows through a call with a callback when unwind_goto
+follows the call.
 
 Co-developed-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- arch/arm64/net/bpf_jit_comp.c |  41 ++++-
- arch/x86/net/bpf_jit_comp.c   |  34 +++-
- include/linux/bpf_unwind.h    | 289 ++++++++++++++++++++++++++++++++++
- include/linux/filter.h        |   1 +
- kernel/bpf/core.c             |  10 ++
- 5 files changed, 365 insertions(+), 10 deletions(-)
- create mode 100644 include/linux/bpf_unwind.h
+ include/linux/bpf_verifier.h                  |  10 ++
+ include/uapi/linux/bpf.h                      |   3 +-
+ kernel/bpf/const_fold.c                       |   9 ++
+ kernel/bpf/liveness.c                         |   7 +
+ kernel/bpf/precision.c                        |  12 +-
+ kernel/bpf/verifier.c                         | 147 +++++++++++++++---
+ tools/include/uapi/linux/bpf.h                |   3 +-
+ .../selftests/bpf/progs/verifier_unwind.c     |   2 +-
+ 8 files changed, 168 insertions(+), 25 deletions(-)
 
-diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
-index 85008d55233e..0108b66b5619 100644
---- a/arch/arm64/net/bpf_jit_comp.c
-+++ b/arch/arm64/net/bpf_jit_comp.c
-@@ -1734,16 +1734,47 @@ static int add_unwind_exentry(struct jit_ctx *ctx, int pad)
- 	return 0;
- }
+diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
+index b8617d364f9c..117c3a3f7cbb 100644
+--- a/include/linux/bpf_verifier.h
++++ b/include/linux/bpf_verifier.h
+@@ -1234,6 +1234,16 @@ struct bpf_subprog_info {
+ 	u16 max_out_stack_arg_cnt;
+ };
  
--static long bpf_unwind_fixup(u64 lr)
 +/*
-+ * The verifier made sure that unwind_goto follows a call in a prog. When the
-+ * kernel called an async callback, it's exit. A helper that calls a callback
-+ * has a pad when it wants one, see bpf_call_cb().
++ * The subprog can leave with unwind_exit, so a helper that calls it needs an unwind label, see
++ * check_cb_unwind(). A recursive subprog counts before it has the insn: its stack check gets one
++ * after the main pass.
 + */
-+u64 bpf_unwind_target(u64 ret_addr)
++static inline bool bpf_subprog_unwinds(const struct bpf_subprog_info *sub)
++{
++	return sub->can_unwind || (sub->recursive && sub->bail_unwinds);
++}
++
+ static inline u16 bpf_in_stack_arg_cnt(const struct bpf_subprog_info *sub)
  {
- 	const struct exception_table_entry *e;
- 
--	e = search_bpf_extables(ptrauth_strip_kernel_insn_pac(lr) - 1);
-+	e = search_bpf_extables(ret_addr - 1);
-+	if (e)
-+		return ret_addr + e->fixup;
-+	/*
-+	 * The pad of a helper that called a callback with bpf_call_cb(): its
-+	 * entries are the EX_TYPE_BPF ones of the kernel and module tables.
-+	 * Anything else at a return address is some caller's own fixup, and
-+	 * what a JIT keyed there is a fixup of the insn after the call.
-+	 */
-+	e = search_kernel_exception_table(ret_addr);
-+	if (!e)
-+		e = search_module_extables(ret_addr);
-+	if (e && e->type == EX_TYPE_BPF)
-+		return (unsigned long)&e->fixup + e->fixup;
+ 	if (sub->stack_args_from_code)
+diff --git a/include/uapi/linux/bpf.h b/include/uapi/linux/bpf.h
+index 28904c6f0787..95b41ae6584d 100644
+--- a/include/uapi/linux/bpf.h
++++ b/include/uapi/linux/bpf.h
+@@ -63,7 +63,8 @@ enum bpf_mul_variant {
+ enum bpf_cond_pseudo_jmp {
+ 	BPF_MAY_GOTO = 0,
  	/*
--	 * The verifier made sure that unwind_goto follows a call in a prog. When
--	 * the kernel called an async callback, it's exit.
-+	 * No pad. That is how it ends when the kernel called an async callback
-+	 * or the main prog of an extension: it's exit. A call in a prog of what
-+	 * can unwind has unwind_goto behind it, which is an entry also when the
-+	 * pad is the next insn. So a return address in a prog without an entry
-+	 * is an unwind_exit that gets lost: the verifier sent it to a pad.
+-	 * Follows a call of a bpf subprog. Taken when the subprog left with
++	 * Follows a call of a bpf subprog, callx, or a call of a helper or kfunc
++	 * that calls a callback. Taken when the subprog or the callback left with
+ 	 * BPF_EXIT that has src_reg == BPF_UNWIND_EXIT.
  	 */
--	return e ? e->fixup : 0;
-+	scoped_guard(rcu)
-+		WARN_ON_ONCE(bpf_prog_ksym_find(ret_addr - 1));
-+	return ret_addr;
-+}
-+
-+/* The offset that the epilogue adds to LR once it is authenticated */
-+static long bpf_unwind_fixup(u64 lr)
-+{
-+	u64 ret_addr = ptrauth_strip_kernel_insn_pac(lr);
-+
-+	return bpf_unwind_target(ret_addr) - ret_addr;
- }
+ 	BPF_UNWIND_GOTO = 1,
+diff --git a/kernel/bpf/const_fold.c b/kernel/bpf/const_fold.c
+index 3310a55afa3b..1524166cf6db 100644
+--- a/kernel/bpf/const_fold.c
++++ b/kernel/bpf/const_fold.c
+@@ -311,6 +311,15 @@ int bpf_compute_const_regs(struct bpf_verifier_env *env)
+ 		for (r = BPF_REG_0; r < ARRAY_SIZE(aux->const_reg_vals); r++) {
+ 			struct const_arg_info *c = &ci[r];
  
- /*
-diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
-index 2b2a81e02cfc..5558dbc80669 100644
---- a/arch/x86/net/bpf_jit_comp.c
-+++ b/arch/x86/net/bpf_jit_comp.c
-@@ -2374,15 +2374,39 @@ static int add_unwind_exentry(struct bpf_prog *prog, u8 *image, u8 *rw_image, in
- 	return 0;
- }
++			/*
++			 * The revisit of a call with a callback that unwound
++			 * carries the r0 of the callback, see check_helper_call():
++			 * r0 is no constant of that insn.
++			 */
++			if (r == BPF_REG_0 && i + 1 < insn_cnt &&
++			    bpf_is_sync_callback_calling_insn(&insns[i]) &&
++			    bpf_is_unwind_goto(&insns[i + 1]))
++				continue;
+ 			switch (c->state) {
+ 			case CONST_ARG_CONST: {
+ 				u64 val = c->val;
+diff --git a/kernel/bpf/liveness.c b/kernel/bpf/liveness.c
+index 2c93798e1f15..f6456e5be5fd 100644
+--- a/kernel/bpf/liveness.c
++++ b/kernel/bpf/liveness.c
+@@ -2832,6 +2832,13 @@ static void compute_insn_live_regs(struct bpf_verifier_env *env,
+ 			 */
+ 			if (bpf_is_callx(insn))
+ 				use = dst;
++			/*
++			 * A callback that unwinds goes back to the call of its helper, see
++			 * check_helper_call(). R0 of the callback has to get through the call to
++			 * the target of the unwind_goto, so it is live before the call.
++			 */
++			if (bpf_is_sync_callback_calling_insn(insn) && bpf_is_unwind_goto(insn + 1))
++				use |= r0;
+ 			break;
+ 		default:
+ 			def = 0;
+diff --git a/kernel/bpf/precision.c b/kernel/bpf/precision.c
+index 33b180b35c88..f2ef763684f4 100644
+--- a/kernel/bpf/precision.c
++++ b/kernel/bpf/precision.c
+@@ -767,7 +767,7 @@ static bool compute_insn_deps(struct bpf_verifier_env *env, unsigned long *masks
+ 	u16 use = aux->use_regs, def = aux->def_regs, args = 0;
+ 	bool changed = false, stores, reads, loads, call, held_after;
+ 	struct taken_funcs *taken = &env->precision->taken;
+-	u8 class = BPF_CLASS(insn->code), needs;
++	u8 class = BPF_CLASS(insn->code), needs, cb_ret;
+ 	u16 ptrs = 0;
+ 	int t, callee;
  
--static u64 bpf_unwind_target(u64 ret_addr)
-+/*
-+ * The verifier made sure that unwind_goto follows a call in a prog. When the
-+ * kernel called an async callback, it's exit. A helper that calls a callback
-+ * has a pad when it wants one, see bpf_call_cb().
-+ */
-+u64 bpf_unwind_target(u64 ret_addr)
+@@ -818,8 +818,14 @@ static bool compute_insn_deps(struct bpf_verifier_env *env, unsigned long *masks
+ 		reads = is_seed;
+ 		needs = ret[callee];
+ 	} else if (callee > 0) {
+-		reads |= compute_call_deps(env, masks, ret, callee, needs & ~RET_REGS, &held,
+-					   &changed);
++		/*
++		 * The callback returns to the helper, so R0 after the call is the helper's. With an
++		 * unwind_goto after the call it can also be R0 of a callback that unwound, see
++		 * check_cb_unwind().
++		 */
++		cb_ret = bpf_is_unwind_goto(insn + 1) ? BIT(BPF_REG_0) : 0;
++		reads |= compute_call_deps(env, masks, ret, callee, needs & ~(RET_REGS & ~cb_ret),
++					   &held, &changed);
+ 		needs = ret[callee];
+ 	} else if (bpf_is_callx(insn) || aux->calls_callback) {
+ 		changed |= needs & ~taken->needs;
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index f10f3660208f..4b65f537668c 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -10,6 +10,7 @@
+ #include <linux/types.h>
+ #include <linux/slab.h>
+ #include <linux/bpf.h>
++#include <linux/bpf_unwind.h>
+ #include <linux/btf.h>
+ #include <linux/bpf_verifier.h>
+ #include <linux/filter.h>
+@@ -3363,6 +3364,8 @@ static int record_callx_edge(struct bpf_verifier_env *env, int caller, int calle
+  * 'call foo; unwind_goto pad' goes to the pad when foo left with unwind_exit.
+  * JITs don't emit a branch for it. unwind_exit finds the pad by its return
+  * address. So unwind_goto has to follow the call and nothing may jump to it.
++ * The call can be of a helper or a kfunc that calls a callback: it leaves the
++ * way the callback does, see check_cb_unwind().
+  */
+ static int check_unwind_insns(struct bpf_verifier_env *env)
  {
--	const struct exception_table_entry *e = search_bpf_extables(ret_addr - 1);
-+	const struct exception_table_entry *e;
+@@ -3388,8 +3391,10 @@ static int check_unwind_insns(struct bpf_verifier_env *env)
+ 		if (!bpf_is_unwind_goto(insn))
+ 			continue;
+ 		seen = true;
+-		if (!i || !(bpf_pseudo_call(insn - 1) || bpf_is_callx(insn - 1))) {
+-			verbose(env, "unwind_goto at insn %d doesn't follow a call of a subprog\n",
++		if (!i || !(bpf_pseudo_call(insn - 1) || bpf_is_callx(insn - 1) ||
++			    bpf_is_sync_callback_calling_insn(insn - 1))) {
++			verbose(env,
++				"unwind_goto at insn %d doesn't follow a call of a subprog or of a helper with a callback\n",
+ 				i);
+ 			return -EINVAL;
+ 		}
+@@ -11448,6 +11453,66 @@ static void leave_callback(struct bpf_func_state *caller)
+ 		leave_loops(caller, caller->loop_stack_cnt - 1);
+ }
  
-+	e = search_bpf_extables(ret_addr - 1);
-+	if (e)
-+		return ret_addr + e->fixup;
-+	/*
-+	 * The pad of a helper that called a callback with bpf_call_cb(): its
-+	 * entries are the EX_TYPE_BPF ones of the kernel and module tables.
-+	 * Anything else at a return address is some caller's own fixup, and
-+	 * what a JIT keyed there is a fixup of the insn after the call.
-+	 */
-+	e = search_kernel_exception_table(ret_addr);
-+	if (!e)
-+		e = search_module_extables(ret_addr);
-+	if (e && (e->data & EX_DATA_TYPE_MASK) == EX_TYPE_BPF)
-+		return (unsigned long)&e->fixup + e->fixup;
- 	/*
--	 * The verifier made sure that unwind_goto follows a call in a prog. When
--	 * the kernel called an async callback, it's exit.
-+	 * No pad. That is how it ends when the kernel called an async callback
-+	 * or the main prog of an extension: it's exit. A call in a prog of what
-+	 * can unwind has unwind_goto behind it, which is an entry also when the
-+	 * pad is the next insn. So a return address in a prog without an entry
-+	 * is an unwind_exit that gets lost: the verifier sent it to a pad.
++/* The helper calls its callback with a pad, see bpf_call_cb(). None yet. */
++static bool helper_has_cb_pad(enum bpf_func_id func_id)
++{
++	return false;
++}
++
++/* The kfunc calls its callback with a pad. None yet. */
++static bool kfunc_has_cb_pad(u32 btf_id)
++{
++	return false;
++}
++
++static bool insn_has_cb_pad(struct bpf_insn *insn)
++{
++	return (bpf_helper_call(insn) && helper_has_cb_pad(insn->imm)) ||
++	       (bpf_pseudo_kfunc_call(insn) && kfunc_has_cb_pad(insn->imm));
++}
++
++/*
++ * A sync callback is called by a helper or a kfunc, a C frame between the
++ * callback and the BPF code that called it. unwind_exit of the callback returns
++ * to the pad of its caller when there is one, and a helper or a kfunc that
++ * calls a callback has one where BPF_HAS_CB_PADS and insn_has_cb_pad(): it
++ * calls the callback with bpf_call_cb(), drops what it holds when the callback
++ * unwinds and leaves to the pad of its own caller with the r0 of the callback.
++ * So a call with such a callback that can unwind is a call of something that
++ * can unwind, and unwind_goto has to follow it.
++ *
++ * A callback has no unwind_exit and unwinds all the same when it is recursive
++ * and unwind_goto follows every call of it that mark_recursive_subprogs() saw:
++ * its check of the recursion leaves with unwind_exit then, see
++ * check_recursion_guard(). The call of a helper that got the callback from a
++ * table of functions is not one of those calls. It is known here.
++ */
++static int check_cb_unwind(struct bpf_verifier_env *env, struct bpf_insn *insn,
++			   int insn_idx, int subprog)
++{
++	if (!bpf_subprog_unwinds(&env->subprog_info[subprog]))
++		return 0;
++	if (!bpf_is_unwind_goto(insn + 1)) {
++		if (bpf_helper_call(insn))
++			verbose(env, "no unwind_goto after the call of %s()\n",
++				func_id_name(insn->imm));
++		else
++			verbose(env, "no unwind_goto after the call of the kfunc at insn %d\n",
++				insn_idx);
++		return -EINVAL;
++	}
++	/* The helpers have unwind labels only with asm goto outputs, see bpf_call_cb(). */
++	if (!BPF_HAS_CB_PADS) {
++		verbose(env, "callback cannot unwind: the helpers have no pads\n");
++		return -ENOTSUPP;
++	}
++	if (!insn_has_cb_pad(insn)) {
++		verbose(env, "callback cannot unwind\n");
++		return -EINVAL;
++	}
++	return 0;
++}
++
+ static int push_callback_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
+ 			      int insn_idx, int subprog,
+ 			      set_callee_state_fn set_callee_state_cb)
+@@ -11457,6 +11522,11 @@ static int push_callback_call(struct bpf_verifier_env *env, struct bpf_insn *ins
+ 	int err;
+ 
+ 	caller = state->frame[state->curframe];
++	/* The callback unwound. This second visit only applies the effects of the helper. */
++	if (state->unwound) {
++		leave_callback(caller);
++		return 0;
++	}
+ 	err = btf_check_subprog_call(env, subprog);
+ 	if (err == -EFAULT)
+ 		return err;
+@@ -11527,6 +11597,10 @@ static int push_callback_call(struct bpf_verifier_env *env, struct bpf_insn *ins
+ 	else
+ 		env->subprog_info[subprog].is_other_cb = true;
+ 
++	err = check_cb_unwind(env, insn, insn_idx, subprog);
++	if (err)
++		return err;
++
+ 	/* for callback functions enqueue entry to callback and
+ 	 * proceed with next instruction within current frame.
  	 */
--	return e ? ret_addr + e->fixup : ret_addr;
-+	scoped_guard(rcu)
-+		WARN_ON_ONCE(bpf_prog_ksym_find(ret_addr - 1));
-+	return ret_addr;
- }
+@@ -11685,10 +11759,10 @@ static int call_func_on_its_own(struct bpf_verifier_env *env, int subprog, int i
+  * A void function can leave a pointer to the stack in r0. The caller cannot read it. That holds
+  * for the stack of a caller too: for stack liveness a call returns no pointer to the stack.
+  */
+-static void hide_returned_stack_ptrs(struct bpf_verifier_env *env, int subprog,
++static void hide_returned_stack_ptrs(struct bpf_verifier_env *env, u32 nregs,
+ 				     struct bpf_reg_state *regs)
+ {
+-	u32 i, nregs = bpf_ret_reg_pair(env, subprog) ? 2 : 1;
++	u32 i;
  
- /*
-diff --git a/include/linux/bpf_unwind.h b/include/linux/bpf_unwind.h
-new file mode 100644
-index 000000000000..097e540b1844
---- /dev/null
-+++ b/include/linux/bpf_unwind.h
-@@ -0,0 +1,289 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _LINUX_BPF_UNWIND_H
-+#define _LINUX_BPF_UNWIND_H
-+
-+/*
-+ * The unwind label of a helper, which the identifiers call a pad.
-+ *
-+ * A helper that calls a callback is a C frame between the callback and the BPF code that called
-+ * the helper. For the callback to leave with unwind_exit, the helper calls it with bpf_call_cb()
-+ * and names a label, at which it continues when the callback does not return:
-+ *
-+ *		bpf_call_cb(cb, a1, a2, a3, a4, a5, r0, unwound);
-+ *		...
-+ *	unwound:
-+ *		rcu_read_unlock();		<- the helper releases what it holds
-+ *		bpf_unwind_leave();		<- and returns to the unwind_goto after its own
-+ *		return r0;			   call, with R0 of the callback alone
-+ *
-+ * The return address of the callback has an exception table entry, EX_TYPE_BPF, for the label.
-+ * unwind_exit of the callback finds the entry with bpf_unwind_target() and returns there.
-+ *
-+ * A function with an unwind label must be:
-+ *  - noinline. bpf_unwind_leave() rewrites the return address of the function that it is in, so
-+ *    the label has to be in the function that BPF code called, or in one that such a function
-+ *    called with bpf_call_cb(). A body that two kfuncs share is inlined into both. noinline also
-+ *    keeps gcc from splitting the label out of the function (ipa-split).
-+ *  - notrace and on the kprobe blacklist. An fexit or fmod_ret trampoline, the function graph
-+ *    tracer, an fprobe and a kretprobe put a return address of their own into the slot.
-+ *
-+ * The key of the entry is the return address itself, not ret_addr - 1 as in the JITs, because
-+ * objtool wants the key to be an insn. fixup_exception() searches the same table, so that insn,
-+ * which follows bpf_call_cb(), must not fault or have a fixup of its own.
-+ *
-+ * Without asm goto outputs, and on other architectures, bpf_call_cb() is a plain call and
-+ * BPF_HAS_CB_PADS is 0: the verifier rejects a callback that can unwind.
-+ */
-+
-+#include <linux/bug.h>
-+#include <linux/compiler.h>
-+#include <linux/kprobes.h>
-+#include <linux/types.h>
-+#include <linux/filter.h>
-+#include <linux/stringify.h>
-+
-+/* UML on x86-64 has no JIT, and the x86 headers below are not for it */
-+#if defined(CONFIG_X86_64) && !defined(CONFIG_UML) && defined(CONFIG_CC_HAS_ASM_GOTO_OUTPUT)
-+
-+#include <asm/asm.h>
-+#include <asm/extable_fixup_types.h>
-+#include <asm/nospec-branch.h>
-+
-+#define BPF_HAS_CB_PADS 1
-+
-+#ifdef CONFIG_CFI
-+/*
-+ * The kCFI check as the compiler emits it, byte for byte, so that apply_fineibt() and
-+ * handle_cfi_failure() take it for one of the compiler: the hash where the compiler and the JIT
-+ * put it, the trap in .kcfi_traps, the target in r11 for FineIBT. The type id is the symbol that
-+ * clang emits for a declaration of the type whose address is taken, see BPF_CB_PAD_TYPE(). The
-+ * symbol is absolute, so the assembler can negate it.
-+ */
-+#define BPF_CB_PAD_TYPE(name, type)						\
-+	extern type name;							\
-+	__ADDRESSABLE(name)
-+
-+#ifdef CONFIG_CALL_PADDING
-+#define BPF_KCFI_HASH_OFF	(4 + CONFIG_FUNCTION_PADDING_CFI)
-+#else
-+#define BPF_KCFI_HASH_OFF	4
-+#endif
-+
-+#define BPF_KCFI_CHECK(type)							\
-+	"	movl $-__kcfi_typeid_" #type ", %%r10d\n"			\
-+	"	addl -" __stringify(BPF_KCFI_HASH_OFF) "(%%r11), %%r10d\n"	\
-+	"	je 2f\n"							\
-+	"3:	ud2\n"								\
-+	"	.pushsection .kcfi_traps, \"ao\", @progbits, .text\n"		\
-+	"	.long 3b - .\n"							\
-+	"	.popsection\n"							\
-+	"2:\n"
-+#else
-+#define BPF_CB_PAD_TYPE(name, type)
-+#define BPF_KCFI_CHECK(type)
-+#endif
-+
-+/*
-+ * The registers that the call clobbers are outputs, so that the compiler uses none of them for
-+ * another operand. r0 is rax after the call and at the label: the outputs of an asm goto are
-+ * valid on both edges, see CC_HAS_ASM_GOTO_OUTPUT. apply_retpolines() and apply_fineibt() pad
-+ * before the call, never after it, so the return address stays the byte after the call. The
-+ * arguments are evaluated before the register variables are set, because a call among them,
-+ * instrumentation included, would clobber the variables.
-+ */
-+#define __bpf_call_cb(type, fn, a1, a2, a3, a4, a5, r0, unwound)		\
-+do {										\
-+	u64 __f = (u64)(long)(fn), __1 = (u64)(long)(a1), __2 = (u64)(long)(a2),	\
-+	    __3 = (u64)(long)(a3), __4 = (u64)(long)(a4), __5 = (u64)(long)(a5);	\
-+	register u64 __fn asm("r11") = __f;					\
-+	register u64 __a5 asm("r8") = __5;					\
-+	register u64 __c5 asm("r8");						\
-+	register u64 __c11 asm("r11");						\
-+	u64 __c1, __c2, __c3, __c4;						\
-+										\
-+	asm_goto_output(BPF_KCFI_CHECK(type)					\
-+		 "	" CALL_NOSPEC "\n"					\
-+		 "1:\n"								\
-+		 _ASM_EXTABLE_TYPE(1b, %l[unwound], EX_TYPE_BPF)		\
-+		 : "=a"(r0), "=D"(__c1), "=S"(__c2), "=d"(__c3), "=c"(__c4),	\
-+		   "=r"(__c5), "=r"(__c11)					\
-+		 : [thunk_target] "r"(__fn), "D"(__1), "S"(__2), "d"(__3),	\
-+		   "c"(__4), "r"(__a5)						\
-+		 : "r9", "r10", "memory", "cc"					\
-+		 : unwound);							\
-+} while (0)
-+
-+/*
-+ * Make the function that this is inlined into return to the target of the unwind_goto after its
-+ * call. The return address is the word below the canonical frame address. Nothing checks that a
-+ * target was found: after 'unwind_goto +0' the target is the return address itself, because the
-+ * JIT emits no code for unwind_goto.
-+ * The store is the last thing before the return, into the frame of the function itself, so a
-+ * compiler may take it for a dead store. Hence WRITE_ONCE().
-+ */
-+static __always_inline void bpf_unwind_leave(void)
-+{
-+	unsigned long *slot = (unsigned long *)__builtin_dwarf_cfa() - 1;
-+
-+	WRITE_ONCE(*slot, bpf_unwind_target(*slot));
-+}
-+
-+#elif defined(CONFIG_ARM64) && defined(CONFIG_CC_HAS_ASM_GOTO_OUTPUT)
-+
-+#include <linux/scs.h>
-+#include <asm/asm-extable.h>
-+#include <asm/brk-imm.h>
-+#include <asm/compiler.h>
-+
-+#define BPF_HAS_CB_PADS 1
-+
-+#ifdef CONFIG_CFI
-+/*
-+ * The kCFI check as the compiler emits it: the type id is in w17 and the target in x15, and the
-+ * brk says so. The hash of the callee is the word before its first insn.
-+ */
-+#define BPF_CB_PAD_TYPE(name, type)						\
-+	extern type name;							\
-+	__ADDRESSABLE(name)
-+
-+#define BPF_KCFI_CHECK(type)							\
-+	"	ldur w16, [x15, #-4]\n"						\
-+	"	movz w17, #:abs_g0_nc:__kcfi_typeid_" #type "\n"		\
-+	"	movk w17, #:abs_g1_nc:__kcfi_typeid_" #type "\n"		\
-+	"	cmp w16, w17\n"							\
-+	"	b.eq 2f\n"							\
-+	"	brk #" __stringify((CFI_BRK_IMM_BASE | (17 << 5) | 15)) "\n"	\
-+	"2:\n"
-+#else
-+#define BPF_CB_PAD_TYPE(name, type)
-+#define BPF_KCFI_CHECK(type)
-+#endif
-+
-+/* x18 is a temporary, unless it holds the shadow call stack: then the callee keeps it */
-+#ifdef CONFIG_SHADOW_CALL_STACK
-+#define BPF_CB_CLOBBER_X18
-+#else
-+#define BPF_CB_CLOBBER_X18	"x18",
-+#endif
-+
-+/*
-+ * r0 is x0, which only a register variable can name, and gcc does not keep such a variable across
-+ * a call. KCOV puts a call at the head of each block, and an asm goto ends its block, so C code
-+ * after it would read x0 too late on either edge. So the assembly moves x0 to r0 itself, after
-+ * the call and where unwind_exit returns to, out of line. For the same reason the arguments are
-+ * evaluated before the register variables are set.
-+ */
-+#define __bpf_call_cb(type, fn, a1, a2, a3, a4, a5, r0, unwound)		\
-+do {										\
-+	u64 __f = (u64)(long)(fn), __1 = (u64)(long)(a1), __2 = (u64)(long)(a2),	\
-+	    __3 = (u64)(long)(a3), __4 = (u64)(long)(a4), __5 = (u64)(long)(a5);	\
-+	register u64 __fn asm("x15") = __f;					\
-+	register u64 __a0 asm("x0") = __1;					\
-+	register u64 __a1 asm("x1") = __2;					\
-+	register u64 __a2 asm("x2") = __3;					\
-+	register u64 __a3 asm("x3") = __4;					\
-+	register u64 __a4 asm("x4") = __5;					\
-+	register u64 __c0 asm("x0");						\
-+	register u64 __c1 asm("x1");						\
-+	register u64 __c2 asm("x2");						\
-+	register u64 __c3 asm("x3");						\
-+	register u64 __c4 asm("x4");						\
-+	register u64 __c15 asm("x15");						\
-+										\
-+	asm_goto_output(BPF_KCFI_CHECK(type)					\
-+		 "	blr x15\n"						\
-+		 "1:	mov %[ret], x0\n"					\
-+		 "	.subsection 1\n"					\
-+		 "3:	mov %[ret], x0\n"					\
-+		 "	b %l[" __stringify(unwound) "]\n"			\
-+		 "	.previous\n"						\
-+		 __ASM_EXTABLE_RAW("1b", "3b", __stringify(EX_TYPE_BPF), "0")	\
-+		 : [ret] "=r"(r0), "=r"(__c0), "=r"(__c1), "=r"(__c2),		\
-+		   "=r"(__c3), "=r"(__c4), "=r"(__c15)				\
-+		 : "r"(__fn), "r"(__a0), "r"(__a1), "r"(__a2), "r"(__a3),	\
-+		   "r"(__a4)							\
-+		 : "x5", "x6", "x7", "x8", "x9", "x10", "x11", "x12", "x13",	\
-+		   "x14", "x16", "x17", BPF_CB_CLOBBER_X18 "x30", "memory", "cc"	\
-+		 : unwound);							\
-+} while (0)
-+
-+/*
-+ * See x86-64 above. The return address is the second word of the frame record. A missing target
-+ * is a bug: the helper would return as if the callback had returned.
-+ *
-+ * With pointer authentication the return address is signed with the stack pointer at entry, so
-+ * the new one is signed the same way. pacia1716 is a hint, a nop without pointer authentication,
-+ * like paciasp. On arm64 clang gives the frame pointer for __builtin_dwarf_cfa() and the stack
-+ * pointer at entry for __builtin_sponentry().
-+ *
-+ * A shadow call stack holds a copy of the return address, which the epilogue prefers. A dynamic
-+ * one is off where there is pointer authentication. A static one holds what the compiler pushed:
-+ * gcc and clang from 21 on sign first, so the copy is the word of the frame record. clang up to
-+ * 20 pushes first, so the copy is plain. The copy is read and written in assembly, because KASAN
-+ * poisons the shadow call stack.
-+ */
-+static __always_inline void bpf_unwind_leave(void)
-+{
-+	unsigned long *slot = (unsigned long *)__builtin_frame_address(0) + 1;
-+	unsigned long old = *slot;
-+	unsigned long from = ptrauth_strip_kernel_insn_pac(old);
-+	unsigned long to = bpf_unwind_target(from), sig = to;
-+
-+	WARN_ON_ONCE(to == from);
-+#ifdef CONFIG_ARM64_PTR_AUTH_KERNEL
-+	{
-+		register unsigned long x17 asm("x17") = to;
-+#ifdef __clang__
-+		register unsigned long x16 asm("x16") = (unsigned long)__builtin_sponentry();
-+#else
-+		register unsigned long x16 asm("x16") = (unsigned long)__builtin_dwarf_cfa();
-+#endif
-+
-+		asm("pacia1716" : "+r"(x17) : "r"(x16));
-+		sig = x17;
-+	}
-+#endif
-+	/* the store is the last before the return, see x86-64 above */
-+	WRITE_ONCE(*slot, sig);
-+#ifdef CONFIG_SHADOW_CALL_STACK
-+	if (scs_is_enabled()) {
-+		unsigned long copy;
-+
-+		asm volatile("ldur %0, [x18, #-8]" : "=r"(copy));
-+		asm volatile("stur %0, [x18, #-8]"
-+			     : : "r"(copy == old ? sig : to) : "memory");
-+	}
-+#endif
-+}
-+
-+#else
-+
-+#define BPF_HAS_CB_PADS 0
-+
-+#define BPF_CB_PAD_TYPE(name, type)
-+
-+#define __bpf_call_cb(type, fn, a1, a2, a3, a4, a5, r0, unwound)		\
-+do {										\
-+	(r0) = ((bpf_callback_t)(void *)(fn))((u64)(long)(a1), (u64)(long)(a2),	\
-+					      (u64)(long)(a3), (u64)(long)(a4),	\
-+					      (u64)(long)(a5));			\
-+	if (0)									\
-+		goto unwound;							\
-+} while (0)
-+
-+static __always_inline void bpf_unwind_leave(void)
-+{
-+}
-+
-+#endif
-+
-+/*
-+ * bpf_call_cb() checks the call against the type of a callback, bpf_callback_t. A function of
-+ * another type is called with __bpf_call_cb() and a name that BPF_CB_PAD_TYPE() declares for it.
-+ */
-+BPF_CB_PAD_TYPE(__bpf_callback_fn, typeof(*(bpf_callback_t)0));
-+
-+#define bpf_call_cb(fn, a1, a2, a3, a4, a5, r0, unwound)			\
-+	__bpf_call_cb(__bpf_callback_fn, fn, a1, a2, a3, a4, a5, r0, unwound)
-+
-+#endif /* _LINUX_BPF_UNWIND_H */
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 5f038006ecbc..4aad10c3c8e9 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -1400,6 +1400,7 @@ bool bpf_jit_supports_callx(void);
- bool bpf_jit_supports_kfunc_ret_reg_pair(void);
- bool bpf_jit_supports_unwind(void);
- bool bpf_jit_supports_hmul(void);
-+u64 bpf_unwind_target(u64 ret_addr);
- bool bpf_jit_supports_stack_args(void);
- bool bpf_jit_supports_arena_args(void);
- bool bpf_jit_supports_far_kfunc_call(void);
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index b1c8c246dc25..2b1d655aa070 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -3821,6 +3821,16 @@ bool __weak bpf_jit_supports_hmul(void)
- 	return false;
- }
+ 	for (i = 0; i < nregs; i++) {
+ 		if (regs[ret_regs[i]].type != PTR_TO_STACK)
+@@ -11706,7 +11780,8 @@ static int exit_func_on_its_own(struct bpf_verifier_env *env)
+ 	struct bpf_func_state *callee = state->frame[0];
+ 	int err;
  
-+/*
-+ * Where unwind_exit returns to: the target of the unwind_goto after the call if the caller has
-+ * one, and where exit returns to otherwise. A JIT that supports unwinding overrides this. Without
-+ * such a JIT no callback unwinds, so no helper asks.
-+ */
-+u64 __weak bpf_unwind_target(u64 ret_addr)
-+{
-+	return ret_addr;
-+}
-+
- /*
-  * How this arch places a by-value kfunc argument, or NULL for one that has
-  * not opted in and so only takes an argument of a single eightbyte, which
+-	hide_returned_stack_ptrs(env, callee->subprogno, callee->regs);
++	hide_returned_stack_ptrs(env, bpf_ret_reg_pair(env, callee->subprogno) ? 2 : 1,
++				 callee->regs);
+ 	state->unwound |= bpf_is_unwind_exit(&env->prog->insnsi[env->insn_idx]);
+ 
+ 	/* Invalidate callee-local dynptrs and their slices before the frame goes away. */
+@@ -12463,20 +12538,30 @@ static int prepare_func_exit(struct bpf_verifier_env *env, int *insn_idx)
+ 	struct bpf_verifier_state *state = env->cur_state;
+ 	struct bpf_func_state *caller, *callee;
+ 	struct bpf_reg_state *r0;
++	bool unwinds;
+ 	u32 i, nregs;
+ 	int err;
+ 
+ 	callee = state->frame[state->curframe];
+ 	r0 = &callee->regs[BPF_REG_0];
+-	nregs = bpf_ret_reg_pair(env, callee->subprogno) ? 2 : 1;
++	/*
++	 * A callback passes on R0 alone, whatever its prototype says, both when it returns to
++	 * the helper and when it unwinds through the unwind label of the helper. R2 stays the
++	 * caller's, because the second visit of the call reads the arguments.
++	 */
++	nregs = !callee->in_callback_fn && bpf_ret_reg_pair(env, callee->subprogno) ? 2 : 1;
+ 
+ 	caller = state->frame[state->curframe - 1];
+-	if (bpf_is_unwind_exit(&env->prog->insnsi[*insn_idx]) || state->unwound) {
+-		/* the helper or the kfunc that called it doesn't expect that */
+-		if (callee->in_callback_fn) {
+-			verbose(env, "callback cannot unwind\n");
+-			return -EINVAL;
+-		}
++	unwinds = bpf_is_unwind_exit(&env->prog->insnsi[*insn_idx]) || state->unwound;
++	if (unwinds) {
++		/*
++		 * A callback returns into the helper that called it, and to the
++		 * pad of the helper when the helper has one. check_cb_unwind()
++		 * has seen to that, and to the unwind_goto after the call of
++		 * the helper, where the helper leaves to right away, with the
++		 * r0 of the callback as it is: the pad gets its state, as the
++		 * pad after a subprog call does.
++		 */
+ 		if (!bpf_is_unwind_goto(&env->prog->insnsi[callee->callsite + 1])) {
+ 			verbose(env, "unwind_exit, but no unwind_goto after the call at insn %d\n",
+ 				callee->callsite);
+@@ -12484,7 +12569,7 @@ static int prepare_func_exit(struct bpf_verifier_env *env, int *insn_idx)
+ 		}
+ 		state->unwound = true;
+ 	}
+-	if (callee->in_callback_fn) {
++	if (callee->in_callback_fn && !unwinds) {
+ 		/* the helper continues after the barrier of its call */
+ 		if (state->speculative)
+ 			return -EACCES;
+@@ -12527,7 +12612,7 @@ static int prepare_func_exit(struct bpf_verifier_env *env, int *insn_idx)
+ 			caller->regs[regno] = callee->regs[regno];
+ 			bpf_diag_mod_end(env);
+ 		}
+-		hide_returned_stack_ptrs(env, callee->subprogno, caller->regs);
++		hide_returned_stack_ptrs(env, nregs, caller->regs);
+ 	}
+ 
+ 	/* Invalidate callee-local dynptrs and their slices before the frame goes away. */
+@@ -12545,6 +12630,11 @@ static int prepare_func_exit(struct bpf_verifier_env *env, int *insn_idx)
+ 	/* for callbacks like bpf_loop or bpf_for_each_map_elem go back to callsite,
+ 	 * there function call logic would reschedule callback visit.
+ 	 */
++	/*
++	 * A callback that unwound goes back to the call too, because the helper has effects of
++	 * its own, such as releasing what it consumed. For a state that is marked unwound the
++	 * call starts no further iteration, and R0 stays what the callback unwound with.
++	 */
+ 	if (callee->in_callback_fn)
+ 		*insn_idx = callee->callsite;
+ 	else
+@@ -13011,7 +13101,7 @@ static int check_helper_call(struct bpf_verifier_env *env, struct bpf_insn *insn
+ 	const struct bpf_func_proto *fn = NULL;
+ 	enum bpf_return_type ret_type;
+ 	enum bpf_type_flag ret_flag;
+-	struct bpf_reg_state *regs;
++	struct bpf_reg_state *regs, unwound_r0;
+ 	struct bpf_call_arg_meta meta;
+ 	const char *operation;
+ 	int insn_idx = *insn_idx_p;
+@@ -13261,12 +13351,20 @@ static int check_helper_call(struct bpf_verifier_env *env, struct bpf_insn *insn
+ 
+ 	/* reset caller saved regs */
+ 	bpf_diag_record_caller_saved(env, regs);
+-	bpf_diag_mod_begin(env, &regs[BPF_REG_0], NULL, BPF_DIAG_MOD_WRITE);
++	/* The callback unwound: the helper leaves with the R0 of the callback, so keep R0. */
++	if (env->cur_state->unwound)
++		unwound_r0 = regs[BPF_REG_0];
++	else
++		bpf_diag_mod_begin(env, &regs[BPF_REG_0], NULL, BPF_DIAG_MOD_WRITE);
+ 	for (i = 0; i < CALLER_SAVED_REGS; i++) {
+ 		bpf_mark_reg_not_init(env, &regs[caller_saved[i]]);
+ 		check_reg_arg(env, caller_saved[i], DST_OP_NO_MARK);
+ 	}
+ 	invalidate_outgoing_stack_args(env, cur_func(env));
++	if (env->cur_state->unwound) {
++		regs[BPF_REG_0] = unwound_r0;
++		goto unwound;
++	}
+ 
+ 	/* update return register (already marked as written above) */
+ 	ret_type = fn->ret_type;
+@@ -13453,7 +13551,7 @@ static int check_helper_call(struct bpf_verifier_env *env, struct bpf_insn *insn
+ 		return err;
+ 
+ 	bpf_diag_mod_end(env);
+-
++unwound:
+ 	err = check_map_func_compatibility(env, meta.map.ptr, func_id);
+ 	if (err)
+ 		return err;
+@@ -15827,7 +15925,7 @@ static int check_kfunc_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
+ {
+ 	bool sleepable, rcu_lock, rcu_unlock, preempt_disable, preempt_enable;
+ 	enum bpf_prog_type prog_type = resolve_prog_type(env->prog);
+-	struct bpf_reg_state *regs = cur_regs(env);
++	struct bpf_reg_state *regs = cur_regs(env), unwound_r0;
+ 	const char *func_name, *ptr_type_name;
+ 	const struct btf_type *t, *ptr_type;
+ 	struct bpf_call_arg_meta meta;
+@@ -16116,13 +16214,23 @@ static int check_kfunc_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
+ 	}
+ 
+ 	bpf_diag_record_caller_saved(env, regs);
+-	bpf_diag_mod_begin(env, &regs[BPF_REG_0], NULL, BPF_DIAG_MOD_WRITE);
++	/* The callback unwound: keep its R0, see check_helper_call(). */
++	if (env->cur_state->unwound) {
++		unwound_r0 = regs[BPF_REG_0];
++		ret_nregs = 0;
++	} else {
++		bpf_diag_mod_begin(env, &regs[BPF_REG_0], NULL, BPF_DIAG_MOD_WRITE);
++	}
+ 	for (i = 0; i < CALLER_SAVED_REGS; i++) {
+ 		u32 regno = caller_saved[i];
+ 
+ 		bpf_mark_reg_not_init(env, &regs[regno]);
+ 	}
+ 	invalidate_outgoing_stack_args(env, cur_func(env));
++	if (env->cur_state->unwound) {
++		regs[BPF_REG_0] = unwound_r0;
++		goto unwound;
++	}
+ 
+ 	/* Check return type */
+ 	t = btf_type_skip_modifiers(desc_btf, meta.func_proto->type, NULL);
+@@ -16316,6 +16424,7 @@ static int check_kfunc_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
+ 		}
+ 	}
+ 
++unwound:
+ 	if (is_kfunc_dynptr_write(&meta) ?
+ 	    dynptr_write_changes_pkt_data(meta.dynptr_write_type) :
+ 	    bpf_is_kfunc_pkt_changing(&meta))
+diff --git a/tools/include/uapi/linux/bpf.h b/tools/include/uapi/linux/bpf.h
+index 28904c6f0787..95b41ae6584d 100644
+--- a/tools/include/uapi/linux/bpf.h
++++ b/tools/include/uapi/linux/bpf.h
+@@ -63,7 +63,8 @@ enum bpf_mul_variant {
+ enum bpf_cond_pseudo_jmp {
+ 	BPF_MAY_GOTO = 0,
+ 	/*
+-	 * Follows a call of a bpf subprog. Taken when the subprog left with
++	 * Follows a call of a bpf subprog, callx, or a call of a helper or kfunc
++	 * that calls a callback. Taken when the subprog or the callback left with
+ 	 * BPF_EXIT that has src_reg == BPF_UNWIND_EXIT.
+ 	 */
+ 	BPF_UNWIND_GOTO = 1,
+diff --git a/tools/testing/selftests/bpf/progs/verifier_unwind.c b/tools/testing/selftests/bpf/progs/verifier_unwind.c
+index be3992ed8eed..6fd8e56485ed 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_unwind.c
++++ b/tools/testing/selftests/bpf/progs/verifier_unwind.c
+@@ -929,7 +929,7 @@ __description("unwind: callback unwinds")
+ __arch_x86_64
+ __arch_arm64
+ __load_if_JITed()
+-__failure __msg("callback cannot unwind")
++__failure __msg("no unwind_goto after the call of bpf_loop()")
+ __naked int callback_unwinds(void)
+ {
+ 	asm volatile (
 -- 
 2.53.1-Meta
 
