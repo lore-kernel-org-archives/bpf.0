@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100050;
-	b=izkjk/F1A034P2w0m+MZyHB6yX1zG0Oa+zYws/yJV3qN99pPlZN/iPFsHAovqztZtoa0
-	 pQuiaBw5qvkxfzIcdxJIQ0ati9OuWlp7sOMRWMPDJpZdo2qsG11lQYD5ig+QN/WhyR6eT
-	 8I0Wkk9f+Od+Q0cua8dgUnReuBQt9ctRtCiOGr3MelU1eSblH1jp0m/pc0ne2ouE1sCqT
-	 G9AgmVLyA4Bj40oq//TsROeczlhR91P3lPd8FCV3dGsP9TQcJXke+I17pvsBcEgqjoamc
-	 Do8f3IoTyAlUVeeydaAtsLI0ZCjwYmEDoxqnK0RnGh9qbLuu5NXSVA/1n+8tlx5yhpA==
+	t=1796100056;
+	b=DqW8HBR+/UAaPwV72/6IBAHNlsANppcPLVwjKu+t8nclQ/qMHSbQH8KdEH8OwlWVPCpQ
+	 d6pS+hqbyymdjl8L1GlTwH0Xqo/HI93yx/rdac9b/cpw44rGUIQ6eC0WGNWGQtWhRhVSS
+	 ehJ8qfQ90hcy4HX9iY8ieJA4Tu6daWAkWp4ivw/Tn+zScwZpvHuImUQOa0AYY+7FdInQ8
+	 GIIZ4J1U6tQmjJ+C8+qA56Rv0INJ4ZMKSyhV9uzeBMTgOFP5Z7eKmUdodnX1w20GdjEFz
+	 +fD6nXohaKx9DynYWR/g+btpTQfqDCqVbJd9IWNpa44N9H6dkHerk4Pu4BGUGNfYt0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100056;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=1iZv9NKCxarW8JVV92f3RqZtFWahmj189cWShDjztEA=;
-	b=aJuh3usI65ZcN+RqnO7ZHohOsZ/heXSWExHPeIl1fWUNdlqr1/cQ3AoafasqtJ3tBJyy
-	 VV5c2A/gkvivnmSEH3X7UzuxC4soni7g1lPV18kwfjhytnB5Wt34hdRKm7ZDO7BtUu28J
-	 /SaofWU2sSaH0B8FvNo9oRrGIa2gZv+3gu3h+8ng/35/x58OE4D+1xhvfsevaL3BVVWTy
-	 etrxThOk7ShvOigDlVgvvLs7iXF2kbtHRax10qEDgAi4TiDj7jWqXIEqWRJu3L3Gul1kE
-	 jB7DVq2p7rVzPwH7BvEVPVFQr7AjprlklEDY8S7ZF8YthPjnTggQjvdoSQj9EV4n+Pw==
+	bh=06mP+mubWnkeqx87qMTubFKwTYIZo5nPP0SiqEOWe4M=;
+	b=KKovoab+BD2a/GdmTfQIelFJq/zG2OVlSewk0mYUIxpBSycsNdjQpqJrhZ3s7m9hkLZJ
+	 XdVVgwec4qRyGRTz5nY9F9+7zNEygyrWu6GsEBadJXjZeqPP8hwj+AbaFV5XJTpXmYmrX
+	 t8+eWpPhauTduJyB/Qb/cc6szyCMVnJulpwD82++bT9lUFuMTxLvkPbE/JgvW4hBrA8h2
+	 aPEr13VCAC80zAJ7PbPw+MsjcCfIu2zfnm868t2oauBzMf6frP/Ab/KsDRTtnQsNmdpkH
+	 N9tsl7Eqyw67fcSHOO8Dnz9qtKp40TiEv2rpJW4Sq6TrhcB52csmKoBlPlyE6pwzIuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNrr7mhB;
-	arc=none smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RJ2ym44m;
+	arc=none smtp.remote-ip=74.125.231.75
+Received: from mail-oa2-f11.google.com (mail-oa2-f11.google.com [74.125.231.75])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E04606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:40:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87E04606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C583E606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:40:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C583E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNrr7mhB
-Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71b7aac1211so2140391eaf.0
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:40:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RJ2ym44m
+Received: by mail-oa2-f11.google.com with SMTP id 586e51a60fabf-462dec1c4c5so4791012fac.0
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:40:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796100048; x=1796704848; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796100055; x=1796704855; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1iZv9NKCxarW8JVV92f3RqZtFWahmj189cWShDjztEA=;
-        b=SNrr7mhBCU62nf8ZOpAJru9NYG3MzYLSLYqryJ+Y1c8qnqHqo907Eay9xQpxAWKuTT
-         tZnQ7ibPEF1D1Vb+Fm7ZnWdmZsiN4a2cUqO6X2guWozlqDP1UhOUoEvJLFNly2WgadLc
-         x3anERvZldUkW1hSgAUAqKfGFI0d603oqRkarLJ3gEMtaQBZh56i7ZOcOiZN/1tOlGIz
-         dlxqFs2xll3kzIf0zoc36UgFFoce0Gal0ZZlSCYeWl50d9VPoF/jizn6+156JG5fhX/F
-         Qk81tdWja5i1XUI2FNbAKnUf4DXCp3rvp5ShkkTow40rlGWPKUsU0Rb14Bsdh/PKNbeQ
-         JGcQ==
+        bh=06mP+mubWnkeqx87qMTubFKwTYIZo5nPP0SiqEOWe4M=;
+        b=RJ2ym44mVH074RSZL2XAMS+AdU4F4YN/pFO5vttwErHExe5yV161U3U1zyTZkf1oRx
+         cv9G0nMsP/NhhV4So3vmpofHd30yymNUbJUMpLKd9wo70sIqlehRfLczQqiDYQmDt94d
+         Guc8S2g/zJput31RMWk6GyQRf7EX7/HVlvPRV8IW9HL/qPOPxV03A/pF5uOCeII+jfUE
+         qpZ8c6tPTEGFs5NhEohuHRvTUD5nUY5XYRJjRxyqYXIMW7eJ0hytHg1bCfrFLu1foIJi
+         /sQh9vLjpyUvIm0nOCMMdPSd/3ZKQvDgTpmCNSBpyAeOyiPElpw6VgkyeR7nMIDxqKTN
+         HBew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796100048; x=1796704848;
+        d=1e100.net; s=20260707; t=1796100055; x=1796704855;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1iZv9NKCxarW8JVV92f3RqZtFWahmj189cWShDjztEA=;
-        b=UwfqCYwSjQ9YZcVN7iRwBHU2t5JMF329uJtAF2+JlBeEZi+37EXdW+cnVStt2eQ5dH
-         NAXjQcEqLejt9E+tJoXJ+X1bCvhJAGXvxpAXfQjsdafc1+t3pyW9S2w4VmnD9J+GuOJW
-         oNscFY2ewpu/J+8dEtovxJ32jlLMxbuCtIz8Utk3QjN/R5GpE50ryUMg8jxDJPD88wSx
-         iXNTiaqkXWcvUnxF40WVFq+E9dF5IYBUBRzye4nvCu0RgDArTfQ756yndU12Un2zlSoZ
-         DcTcb06pL53STIhgaueJKiMCnXnrF42QOjYmLj88Y3Jm949X0qt36uDn1Gw16S+a6K6M
-         0urQ==
-X-Gm-Message-State: APuU4Z/uT1v2ebaUv/FRH1KDOTkJkAH+c+mGi8Yp0U+oIWjBDdPMhcXZ
-	J18dx4gAgADc8tjojh7V4EH05h6n6HJqCzdy4+i3DR7JvBBb9oXvLjeDmTV/TW32cvw=
-X-Gm-Gg: AZFdTZdsCnQ2DnLi/kLaPJ+4UW5WMEU7bln3JMjYzKTW5WVNTp3fx0ivaQGtuYP3lxa
-	uR8A/FH69poaBzQdtTKnblxKHa1NaFUmC7ONzSi8evc5ejL9pKmQOco9waBqT0dtJv0SUxuxKgW
-	FCnDUc+Mf1P/wujXntMmNaiWPFCXxURA8yYBtNyNhhlHyshUmNALLvVvfe8BjT60qsE2yIVZ87g
-	GQOA72xcS7AlE6qhCoq+oUZXREWhAoscwQ9asXEvV/WD2fOKKUeXuJ9tYqX4WTTeKeRnKXygE9h
-	foMwpFB0D2wuQ1FRdY1kHV7cUQJtk9x2yDkQgxlewk1keMEiYGArNChm3HDaM6Wt7nro4SC7Err
-	S3m4khgQipcgUXSWDps85mG5y9lQkF2JQZkM+xYjJjead2lc6lFGyhz58TfUGmx8hqk5Wcu8TPl
-	tsOk+TEPNwBfsiDOTJHsiKXtO8Fgkcu+i2xKL9bUwnlAtd8Wn5ZTXzRwwnRmtyadqDMNRdHUnLV
-	/k9d/Q1Te/oamyBAJjtA0JY/3HVEDD2gDMiTGA69AMQm3BmsHizSY6d5BofsaERE5tKP3RdFloF
-	4wxyesJ6Ffoih0Rt3GcjSN3X70PlbOEM5Hb5yGj/IVZRHi7DhmevxGB3f41S534FeJB6v5pG3lq
-	VKKEc0zuPCONtT5gheDwwoAkssl+osAgRfuUA
-X-Received: by 2002:a05:6820:4403:b0:71a:f64a:2fe2 with SMTP id 006d021491bc7-71b394df59cmr25391610eaf.48.1796100048038;
-        Mon, 30 Nov 2026 20:40:48 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:49::])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b37c52ae6sm24287840eaf.0.2026.11.30.20.40.45
+        bh=06mP+mubWnkeqx87qMTubFKwTYIZo5nPP0SiqEOWe4M=;
+        b=Pm3nvhD4QI6FsKvzxNINBK9bLSfZ/HdgNXTaMeMYO4zIfADbi+Skn0c07x5lvowP7X
+         yd/d6I8vnRlyOFetClwPK6qxhSwVIsLjgKWB2Yoa886PnBEbZdFNrUzLbvlc92KqwjMn
+         duNdRT7di+ENzPEorny0G21wNh6hf1AT6SftSF4A6FgOcK4eZCwVSOyP7+h+Txu/SNs1
+         BmSAvFzF8/UFR/pAM+lwee/uTP9FeH01p5OMFu8uLJhwrJQmPRSNdCEH40CiZTZcFFRR
+         4fI9J+IwhuRfg3CDr1Kbi0WzqOrgAXEqHVg11xZ67nIgs1SEoIp3ZAdBsiQ/IfBRKZ+f
+         ie4A==
+X-Gm-Message-State: APuU4Z/LaUA0bBnLHW3eBIyqLjCYjbplaJ+w43lUxL83nGiFLDfow43n
+	0e1pLVoETvNzvdFQ1CIQ5DFekCOCT27DLgMNnEJHEjLUCAgOOwv+vD2tRJ646Eyf/7U=
+X-Gm-Gg: AZFdTZdYM6uqvBmQv0sQqCS7IwRS1SRvTOv/YOfG++YJGlIu2w1lUVrVCVzEFQOgbc/
+	GYBrPuEFlw4ldW64TAQ4bmn1UIclZvyU9sPOuootZg+wIEYeogKyLKwRp4Jz+31+cQE4KGUakHG
+	js1EVw7mMTb195S0KNl8ACo5VS2M0a3W7GGBPFSVlDPNiPDDeLlG1ktg3h0f8retatRJcNQ5W3C
+	34MovOtp3BStpi13kkS+hu1KcESxCLATNgREBIRB9LgrLumfzWbv41qr197KyHOGlkzZZN1FAYG
+	NQh0RwIhlhNLQswbaoSZOeb0ajirlAhyCw7GH7MescOxv59ggfffDWKUEXT1nBVF7a0xdc2jOpc
+	sVmslk6EGBuBFCiaX6o3+oV4Bi5knazIZLPqtKJVUVh0oqUOZf5vivTLtBzMvD+VrjadRkVINIY
+	w2MyKZ4RG9yBXVg0yMtZ7bqQdk28E3FmXspbMHyaGUt26lhTVbxwE7vmtYnyplkEyds6vjX2MCt
+	eN2DyNOAvLZGduCqlofhyeHRbEiFdDVNn0wv18Wg27g43Y37JcLw9slTpX3LFxFzRZZjdQbhmSo
+	Ho7OgBQdaQAG5q4c4UzEgXE8oCbwFwqTk9LnKhR5ldImxJ8J6oxc6Md59SQcmdxSMmiqYbalJrr
+	VxdjS+6ebpyPNeyMX+UAHxdCxou8JT8O2EVXI
+X-Received: by 2002:a05:6870:d285:b0:4a2:4c5c:ff22 with SMTP id 586e51a60fabf-4bc872cdc66mr35685930fac.56.1796100054603;
+        Mon, 30 Nov 2026 20:40:54 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:b::])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc60497300sm32480202fac.11.2026.11.30.20.40.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:40:46 -0800 (PST)
+        Mon, 30 Nov 2026 20:40:53 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 17/73] bpf: Release references in landing pads
-Date: Tue,  1 Dec 2026 05:38:44 +0100
-Message-ID: <a7ca92501a95cb12865fd4706c4315afa6c3c2ae.1796099737.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 18/73] bpf: Release iterators and dynptrs in landing pads
+Date: Tue,  1 Dec 2026 05:38:45 +0100
+Message-ID: <f32dcb0322ac1c989f9709dd3862fa49e24e2f26.1796099737.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1796099737.git.memxor@gmail.com>
 References: <cover.1796099737.git.memxor@gmail.com>
@@ -103,959 +103,490 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=42055; h=from:subject:message-id; bh=3zwBgFkrFGiuqlGii09pBiX9mrvQXkya9NSMeFo95ag=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb+76jDerRXyDsjrVeyOXLavz1pwX/C2U27vuTnr8HJsJ r5M6SlkYxLgYZMUUWUr+72MyPlH5O9B2GTfMHFYmkCEMXJwCMBH32YwMPQwbz/dXH7Hr64h7r5ZvPq XjT9J3Ja7wX+GT8h+3cR48y/C/+sg9iecFdr2zf5txMcbzXPX1MTnolBehcaj23KXiGae4AQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=23049; h=from:subject:message-id; bh=VHf9nzhx4HMT/azNkL2shtLQ7vnbZzdvtu3ciyi4bUA=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb+5+br+a6roOtksXxe4anYi+cWi+aa714XUL52zY/fTZ HsMPHaUsDGJcDLJiiiwl//cxGZ+o/B1ou4wbZg4rE8gQBi5OAZiIbC7DP63ZNTf2HQ7pqBY/cNg0vC 5S4vCqIw8tL305dLCz8qcStxsjw6EwZcHQK2ZhPVurri/d2y5a82W+2ILvqmsrDqZ1FjId4gYA
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-Currently no landing pad releases a reference: a pointer that a helper or
-a kfunc returned and that the program has to release. In a frame that
-holds one, a may_goto of the verifier still leaves the loop.
+Currently no landing pad releases an open-coded iterator, or a dynptr that
+has to be released: the dynptr of a ring buffer or of a file. To the
+verifier both are references, but their release takes the address of the
+object in the stack. Release them where they are, as irq flags are
+released. For the iterator of a bpf_for_each(scx_dsq, ...) loop:
 
-Teach landing pads to release a reference. For a frame that keeps a task
-from bpf_task_from_pid() in R6:
-
-  pad: r1 = r6
-       call bpf_task_release
+  pad: r1 = r10
+       r1 += -48
+       call bpf_iter_scx_dsq_destroy
        r0 = 0; exit
 
-No frame that holds a reference gets such a pad yet. A later patch turns
-that on, once pads also release iterators and dynptrs and test a pointer
-for NULL.
+The release function follows from what the verifier compares between
+states: bpf_iter_<type>_destroy() for the type of an iterator, and
+bpf_ringbuf_discard_dynptr() or bpf_dynptr_file_discard() for the kind of
+a dynptr. The location is R10 plus an offset, or a pointer to the object
+when a caller has it.
 
-The pad calls:
-
-- bpf_sk_release() for a socket from bpf_sk_lookup_tcp(),
-  bpf_sk_lookup_udp(), bpf_skc_lookup_tcp() or a map lookup, also after a
-  helper has cast it;
-- bpf_ringbuf_discard() for a record from bpf_ringbuf_reserve();
-- bpf_obj_drop() or bpf_percpu_obj_drop() for an object of the program;
-- for a kernel object from a kfunc or bpf_kptr_xchg(), or a __ref
-  argument of struct_ops, the kfunc that the new
-  btf_find_release_kfunc() finds for its type.
-
-btf_find_release_kfunc() uses a rule that the verifier already has: a
-program may release a reference to struct T with any kfunc that is
-KF_RELEASE and takes a struct T *, whichever kfunc acquired it. It returns
-the first kfunc that the program may call, that has the prototype
-void (*)(struct T *), and that has no flag beside KF_RELEASE, KF_SLEEPABLE
-and KF_SPINLOCK_SAFE. No subsystem has to register anything. Of the 16
-types that have such a kfunc today, only struct cpumask has two, and both
-are empty functions.
-
-A pad also serves states that were pruned or joined on the way. So the
-choice depends only on what the verifier compares between states: the
-type of the pointer, and whether the reference came with a __ref argument.
-It does not compare the insn that acquired the reference. That insn is
-used only for what the type does not say: which helper made a socket or a
-record, and where the BTF of a module is in fd_array.
-
-The pointer has a location, as the address of a lock has. A copy, a
-pointer to a node in the object and a cast socket are locations too. So
-are R0-R5, but only for the first argument of the first call of the pad,
-which clobbers them. That now holds for a lock and for the irq flags of a
-caller as well. A pad releases pointers last, after locks, irq flags and
-sections, because few functions may be called under a lock and a release
-may sleep.
+The order of a pad gets two rules. An iterator that RCU protects is
+destroyed first, because irq flags or a section may be all that protects
+it. All other iterators and the dynptrs are released with the pointers,
+and a dynptr before the pointer that it was made from.
 
 Three cases need care:
 
-- The locks of the callers are still held when the pad releases pointers.
-  Under a bpf_spin_lock or a resilient lock the pad calls only what the
-  program could call there, a kfunc that is KF_SPINLOCK_SAFE, which no
-  release is today. It does free an object of the program there, unless
-  the object has a list head, an rb root or a referenced kptr. Without
-  them the free only gives the memory back.
-- The pad may free an object under the lock of a caller, who may have a
-  non-owning reference to it. So non-owning references are invalidated
-  when a frame that releases something is cancelled. A function that is
-  verified separately records that at its exit (invalidated_non_owning),
-  and a caller that holds something has the function verified again in
-  its own frames, as for changed_pkt_data.
-- A cancelled frame also releases a reference that a subprog acquired and
-  returned to it.
+- An iterator that RCU protects is destroyed under the locks of the
+  frame, where only a kfunc that is KF_SPINLOCK_SAFE may be called. No
+  such destructor has the flag today, so the verifier cannot generate a
+  pad for a frame that holds such an iterator and a lock.
+- The pad may be the only caller of the destructor, and then no other
+  check looks at the iterator. So the pad destroys an iterator only if
+  bpf_iter_slots_valid_init() accepts it. That is the check of the
+  argument of the destructor, split out of is_iter_reg_valid_init().
+- For an iterator type of a module, the insn that acquired the iterator
+  has to be a kfunc call of the same BTF, which gives the index of the
+  BTF in fd_array. Otherwise the verifier cannot generate the pad.
 
-The verifier cannot generate a pad when:
-
-- the pointer may be NULL, only some of the states hold it, or no
-  location holds it in all states. Later patches lift these;
-- a location has pointers of two types, as after a bpf_kptr_xchg() that
-  returns two types;
-- nothing releases the pointer, as for what bpf_xdp_ct_alloc() returns,
-  or a kfunc of a module releases it and the insn that acquired the
-  pointer does not say where the BTF of the module is;
-- the object has NMI unsafe fields and the program may run in NMI
-  context, or it is a per-cpu object of a type with special fields, which
-  bpf_percpu_obj_drop() does not free;
-- a caller holds a lock under which the pad may not release the pointer.
+Nothing changes for programs yet: a frame that holds a reference still
+gets no landing pad.
 
 Co-developed-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- include/linux/bpf_verifier.h |  18 +-
- include/linux/btf.h          |   6 +
- kernel/bpf/btf.c             |  43 ++++
- kernel/bpf/fixups.c          |   2 +-
- kernel/bpf/pads.c            | 381 +++++++++++++++++++++++++++++++++--
- kernel/bpf/verifier.c        |  39 ++--
- 6 files changed, 457 insertions(+), 32 deletions(-)
+ include/linux/bpf_verifier.h |   6 ++
+ kernel/bpf/pads.c            | 179 +++++++++++++++++++++++++++--------
+ kernel/bpf/verifier.c        |  40 +++++---
+ 3 files changed, 173 insertions(+), 52 deletions(-)
 
 diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index b2cd2f42b951..f658a8aeeae0 100644
+index f658a8aeeae0..dc4694dc55f9 100644
 --- a/include/linux/bpf_verifier.h
 +++ b/include/linux/bpf_verifier.h
-@@ -377,8 +377,9 @@ struct bpf_reference_state {
- 	 * instruction creates the reference multiple times (eg, via CALL).
- 	 */
- 	int id;
--	/* Instruction where the allocation of this reference occurred. This
--	 * is used purely to inform the user of a reference leak.
-+	/*
-+	 * Instruction where the allocation of this reference occurred. It is reported with a
-+	 * reference leak, and it tells a landing pad which function releases the reference.
- 	 */
- 	int insn_idx;
- 	u32 diag_id;	/* finds the acquire in the report of a leak, it is not renumbered */
-@@ -467,6 +468,7 @@ enum bpf_pad_class {
- 	BPF_PAD_RES_LOCK,	/* bpf_res_spin_lock() */
+@@ -469,6 +469,9 @@ enum bpf_pad_class {
  	BPF_PAD_RES_LOCK_IRQ,	/* bpf_res_spin_lock_irqsave(): two of refs[], one release */
  	BPF_PAD_SPIN_LOCK,	/* bpf_spin_lock() */
-+	BPF_PAD_REF,		/* a pointer that a helper or a kfunc returned, REF_TYPE_PTR */
+ 	BPF_PAD_REF,		/* a pointer that a helper or a kfunc returned, REF_TYPE_PTR */
++	/* Objects in the stack, which are REF_TYPE_PTR too */
++	BPF_PAD_ITER,		/* bpf_iter_<type>_new() */
++	BPF_PAD_DYNPTR,		/* bpf_ringbuf_reserve_dynptr(), bpf_dynptr_from_file() */
  };
  
  /* Why the verifier cannot generate one landing pad for all states that reach a site */
-@@ -479,6 +481,7 @@ enum bpf_pad_conflict {
- 	BPF_CONFLICT_NO_PLACE,
- 	BPF_CONFLICT_ORDER_DIFFERS,
- 	BPF_CONFLICT_CANNOT_UNWIND,
-+	BPF_CONFLICT_CALLER_SAVED,
- };
- 
- /*
-@@ -497,6 +500,7 @@ enum bpf_place_loc {
- 	BPF_PLACE_REG,		/* a register. R10: the pointer is an address in the stack */
- 	BPF_PLACE_SPILL,	/* 8 bytes of the stack of the frame */
- 	BPF_PLACE_MAP_VALUE,	/* the address of the only value of a map */
-+	BPF_PLACE_IMM,		/* not a pointer: the constant 'delta', the flags of a release */
- };
- 
- /* A location: where a landing pad finds the pointer that a release takes */
-@@ -511,6 +515,7 @@ struct bpf_pad_ent {
- 	u32 origin;		/* the lowest 'origin' of the references that it stands for */
- 	int ref;		/* its index in refs[] of the state that is being recorded, or -1 */
+@@ -517,6 +520,7 @@ struct bpf_pad_ent {
  	struct bpf_insn release; /* the call that releases it */
-+	u32 obj_type;		/* the BTF id of the type, if it is an object of the program */
+ 	u32 obj_type;		/* the BTF id of the type, if it is an object of the program */
  	u8 class;		/* enum bpf_pad_class */
++	bool rcu;		/* an iterator that RCU protects: it is destroyed first */
  	/* per argument of the call: the locations that all states share. The pad uses the first. */
  	u8 nr_cands[BPF_PAD_MAX_ARGS];
-@@ -723,7 +728,11 @@ struct bpf_verifier_state {
- 	 * and their packet pointers are not in the state, see bpf_flow_return().
- 	 */
- 	bool changed_pkt_data;
--	u8 unused;	/* the join_key has no holes */
-+	/*
-+	 * The same for non-owning references: the function invalidated them while a lock stayed
-+	 * held, which may be a lock of its caller.
-+	 */
-+	bool invalidated_non_owning;
- 	);
- 	/* Not zero in a function that is verified on its own, see bpf_flow_call() */
- 	u32 instance_id;
-@@ -2031,6 +2040,7 @@ int bpf_pad_insns(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan,
- void bpf_pad_log(struct bpf_verifier_env *env, int insn_idx, const struct bpf_pad_plan *plan);
- int bpf_pads_settle(struct bpf_verifier_env *env);
- bool bpf_pads_conflict(const struct bpf_insn_aux_data *aux);
-+bool bpf_pad_can_be_shared(const struct bpf_pad_plan *plan);
- void bpf_pads_log(struct bpf_verifier_env *env);
- 
- int bpf_copy_verifier_state(struct bpf_verifier_env *env, struct bpf_verifier_state *dst_state,
-@@ -2361,6 +2371,8 @@ static inline int bpf_head_guard_target(const struct bpf_verifier_env *env, int
- }
- bool bpf_subprog_is_global(const struct bpf_verifier_env *env, int subprog);
+ 	struct bpf_pad_place cand[BPF_PAD_MAX_ARGS][BPF_PAD_MAX_CANDS];
+@@ -2373,6 +2377,8 @@ bool bpf_subprog_is_global(const struct bpf_verifier_env *env, int subprog);
  int bpf_cancelled_retval(struct bpf_verifier_env *env, int subprog);
-+bool bpf_prog_may_run_in_nmi(const struct bpf_verifier_env *env);
-+bool bpf_obj_free_runs_dtor(const struct btf *btf, u32 btf_id);
+ bool bpf_prog_may_run_in_nmi(const struct bpf_verifier_env *env);
+ bool bpf_obj_free_runs_dtor(const struct btf *btf, u32 btf_id);
++int bpf_iter_slots_valid_init(const struct bpf_func_state *state, int spi, const struct btf *btf,
++			      u32 btf_id, int nr_slots);
  
  /* The first field that ends behind 'off'. The fields are sorted and do not overlap. */
  static inline u32 btf_record_first_field(const struct btf_record *rec, s64 off)
-diff --git a/include/linux/btf.h b/include/linux/btf.h
-index 7bb3cc973c1f..6014282feacb 100644
---- a/include/linux/btf.h
-+++ b/include/linux/btf.h
-@@ -623,6 +623,7 @@ struct btf *bpf_prog_get_target_btf(const struct bpf_prog *prog);
- u32 *btf_kfunc_flags(const struct btf *btf, u32 kfunc_btf_id, const struct bpf_prog *prog);
- int btf_kfunc_check_flag(const struct btf *btf, u32 kfunc_btf_id, u32 flag);
- bool btf_kfunc_is_allowed(const struct btf *btf, u32 kfunc_btf_id, const struct bpf_prog *prog);
-+s32 btf_find_release_kfunc(const struct btf *btf, u32 btf_id, const struct bpf_prog *prog);
- u32 *btf_kfunc_is_modify_return(const struct btf *btf, u32 kfunc_btf_id,
- 				const struct bpf_prog *prog);
- int register_btf_kfunc_id_set(enum bpf_prog_type prog_type,
-@@ -723,6 +724,11 @@ static inline s32 btf_find_dtor_kfunc(struct btf *btf, u32 btf_id)
- {
- 	return -ENOENT;
- }
-+static inline s32 btf_find_release_kfunc(const struct btf *btf, u32 btf_id,
-+					 const struct bpf_prog *prog)
-+{
-+	return -ENOENT;
-+}
- static inline int register_btf_id_dtor_kfuncs(const struct btf_id_dtor_kfunc *dtors,
- 					      u32 add_cnt, struct module *owner)
- {
-diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-index f2d2f4fdeca5..477947829b25 100644
---- a/kernel/bpf/btf.c
-+++ b/kernel/bpf/btf.c
-@@ -10211,6 +10211,49 @@ int btf_kfunc_check_flag(const struct btf *btf, u32 kfunc_btf_id, u32 flag)
- 	return res;
- }
- 
-+/* Does @func_id of @btf have the prototype void (*)(struct T *), where T is @btf_id? */
-+static bool btf_kfunc_takes_only(const struct btf *btf, u32 func_id, u32 btf_id)
-+{
-+	const struct btf_type *proto, *t;
-+	u32 arg_id;
-+
-+	proto = btf_type_by_id(btf, btf_type_by_id(btf, func_id)->type);
-+	if (btf_type_vlen(proto) != 1 || !btf_type_is_void(btf_type_by_id(btf, proto->type)))
-+		return false;
-+	t = btf_type_skip_modifiers(btf, btf_params(proto)[0].type, NULL);
-+	if (!btf_type_is_ptr(t))
-+		return false;
-+	t = btf_type_skip_modifiers(btf, t->type, &arg_id);
-+	return __btf_type_is_struct(t) && arg_id == btf_id;
-+}
-+
-+/*
-+ * Find a kfunc of @btf that @prog may call to release a reference to struct @btf_id. A program may
-+ * release a reference with any KF_RELEASE kfunc that takes the type, whichever kfunc acquired it,
-+ * so the first one that takes nothing else will do. A kfunc with a flag other than KF_SLEEPABLE or
-+ * KF_SPINLOCK_SAFE is skipped: such a flag asks for what the caller may not have, like a
-+ * capability or an RCU section. Returns the BTF id of the kfunc, or -ENOENT.
-+ */
-+s32 btf_find_release_kfunc(const struct btf *btf, u32 btf_id, const struct bpf_prog *prog)
-+{
-+	enum btf_kfunc_hook hooks[] = { BTF_KFUNC_HOOK_COMMON,
-+					bpf_prog_type_to_kfunc_hook(resolve_prog_type(prog)) };
-+	const struct btf_id_set8 *set;
-+	u32 i, h, id;
-+
-+	for (h = 0; btf->kfunc_set_tab && h < ARRAY_SIZE(hooks); h++) {
-+		set = hooks[h] < BTF_KFUNC_HOOK_MAX ? btf->kfunc_set_tab->sets[hooks[h]] : NULL;
-+		for (i = 0; set && i < set->cnt; i++) {
-+			id = set->pairs[i].id;
-+			if ((set->pairs[i].flags & ~(KF_SLEEPABLE | KF_SPINLOCK_SAFE)) == KF_RELEASE &&
-+			    btf_kfunc_takes_only(btf, id, btf_id) &&
-+			    __btf_kfunc_is_allowed(btf, hooks[h], id, prog))
-+				return id;
-+		}
-+	}
-+	return -ENOENT;
-+}
-+
- u32 *btf_kfunc_is_modify_return(const struct btf *btf, u32 kfunc_btf_id,
- 				const struct bpf_prog *prog)
- {
-diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-index 9e4e4a239ed9..25c0b0552b4d 100644
---- a/kernel/bpf/fixups.c
-+++ b/kernel/bpf/fixups.c
-@@ -699,7 +699,7 @@ static int collect_pads(struct bpf_verifier_env *env, int s, struct bpf_insn *ne
- 			if (!plan_has_pad(env, i, plan))
- 				continue;
- 			n = emit_pad(env, s, plan, new, new_aux);
--			for (pad = 0; pad < cnt; pad += len) {
-+			for (pad = bpf_pad_can_be_shared(plan) ? 0 : cnt; pad < cnt; pad += len) {
- 				for (len = 1; buf[pad + len - 1].code != (BPF_JMP | BPF_EXIT);
- 				     len++)
- 					;
 diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
-index bd6d1b2cd642..b13ba84269ff 100644
+index b13ba84269ff..1a0229f754bc 100644
 --- a/kernel/bpf/pads.c
 +++ b/kernel/bpf/pads.c
-@@ -41,10 +41,11 @@
-  * the record has a count. Every other resource is one release of the record (struct bpf_pad_ent): a
-  * call, and for each argument a LOCATION (struct bpf_pad_place). A location is a register or a
-  * stack slot of the program that holds the pointer at the site, plus a constant offset. For a frame
-- * that holds a lock at R6 the pad is 'r1 = r6; call bpf_spin_unlock; r0 = 0; exit'. A pointer into
-+ * that keeps a task in R6 the pad is 'r1 = r6; call bpf_task_release; r0 = 0; exit'. A pointer into
-  * a map value is a location for the lock in that value, and R10 is one for an object in the stack
-  * of the frame. A location has to be live at the site, because later passes reuse dead registers
-- * and remove dead stores, see find_cands().
-+ * and remove dead stores, see find_cands(). The type of a pointer says which function releases it,
-+ * see ref_release().
-  *
-  * All states at a site have to share a location for each release, and the pad has to know whether
-  * the resource is held. Only the program counter tells the pad, so all states have to hold it.
-@@ -80,12 +81,16 @@ BTF_ID(func, bpf_local_irq_restore)
- BTF_ID(func, bpf_res_spin_unlock)
- BTF_ID(func, bpf_res_spin_unlock_irqrestore)
+@@ -85,6 +85,9 @@ BTF_ID_LIST(pad_obj_drop)
+ BTF_ID(func, bpf_obj_drop)
+ BTF_ID(func, bpf_percpu_obj_drop)
  
-+BTF_ID_LIST(pad_obj_drop)
-+BTF_ID(func, bpf_obj_drop)
-+BTF_ID(func, bpf_percpu_obj_drop)
++/* Releases the dynptr of bpf_dynptr_from_file() */
++BTF_ID_LIST_SINGLE(pad_file_discard, func, bpf_dynptr_file_discard)
 +
  static struct bpf_insn helper_call(enum bpf_func_id func_id)
  {
  	return BPF_RAW_INSN(BPF_JMP | BPF_CALL, 0, 0, 0, func_id);
+@@ -117,6 +120,30 @@ static bool takes_flags(const struct bpf_insn *insn)
+ 	return false;
  }
  
--/* The insn of a pad that releases one resource of @class */
-+/* The call that releases a section, a lock or irq flags of @class */
- static struct bpf_insn release_call(enum bpf_pad_class class)
- {
- 	if (class == BPF_PAD_SPIN_LOCK)
-@@ -93,6 +98,123 @@ static struct bpf_insn release_call(enum bpf_pad_class class)
- 	return BPF_CALL_KFUNC(0, pad_kfuncs[class]);
- }
- 
-+static bool is_obj_drop(const struct bpf_insn *insn)
-+{
-+	return bpf_pseudo_kfunc_call(insn) && !insn->off &&
-+	       (insn->imm == pad_obj_drop[0] || insn->imm == pad_obj_drop[1]);
-+}
-+
-+/* Does the helper that @insn calls take flags as its second argument? */
-+static bool takes_flags(const struct bpf_insn *insn)
-+{
-+	if (!bpf_helper_call(insn))
-+		return false;
-+	switch (insn->imm) {
-+	case BPF_FUNC_ringbuf_discard:
-+	case BPF_FUNC_ringbuf_discard_dynptr:
-+		return true;
-+	}
-+	return false;
-+}
-+
-+/* Does bpf_sk_release() take @reg: a socket, or what a helper has cast a socket to? */
-+static bool reg_is_sock(const struct bpf_reg_state *reg)
-+{
-+	if (type_is_sk_pointer(base_type(reg->type)))
-+		return true;
-+#ifdef CONFIG_NET
-+	if (base_type(reg->type) == PTR_TO_BTF_ID && btf_is_vmlinux(reg->btf))
-+		for (int i = 0; i < MAX_BTF_SOCK_TYPE; i++)
-+			if (reg->btf_id == btf_sock_ids[i])
-+				return true;
-+#endif
-+	return false;
-+}
-+
 +/*
-+ * Set *@release to the call that releases the pointer in @reg, by its type alone: an object of the
-+ * program is freed, and for a kernel object btf_find_release_kfunc() finds the kfunc, in the BTF of
-+ * a module before that of vmlinux. @off is the index in fd_array of the BTF of the module whose
-+ * kfunc returned the pointer, or 0. Returns 0, or a negative errno if nothing releases the pointer.
++ * Returns the BTF id of bpf_iter_<type>_destroy() for the iterator whose first slot is @iter, or a
++ * negative errno. For a type of a module, *@off gets the index of its BTF in fd_array. It is taken
++ * from @insn, which has to be a call of a kfunc of the same BTF.
 + */
-+static int type_release(struct bpf_verifier_env *env, const struct bpf_reg_state *reg, s16 off,
-+			struct bpf_insn *release)
++static s32 iter_destroy_kfunc(struct bpf_verifier_env *env, const struct bpf_reg_state *iter,
++			      const struct bpf_insn *insn, s16 *off)
 +{
-+	const struct btf *btf = reg->btf;
-+	s32 id = -ENOENT;
++	const struct btf *btf = iter->iter.btf;
++	const struct btf_type *t = btf_type_by_id(btf, iter->iter.btf_id);
++	struct bpf_call_arg_meta meta;
++	char name[128];
 +
-+	if (base_type(reg->type) != PTR_TO_BTF_ID)
-+		return -ENOENT;
-+	if (!btf_is_kernel(btf)) {
-+		*release = BPF_CALL_KFUNC(0, pad_obj_drop[!!(reg->type & MEM_PERCPU)]);
-+		return 0;
-+	}
++	*off = 0;
 +	if (btf_is_module(btf)) {
-+		id = btf_find_release_kfunc(btf, reg->btf_id, env->prog);
-+		/* the module has the kfunc, and nothing says where its BTF is in fd_array */
-+		if (id >= 0 && !off)
++		if (!bpf_pseudo_kfunc_call(insn) || !insn->imm ||
++		    bpf_fetch_kfunc_arg_meta(env, insn->imm, insn->off, &meta) || meta.btf != btf)
 +			return -ENOENT;
-+		if (id < 0) {
-+			btf = btf_base_btf(btf);
-+			off = 0;
-+		}
++		*off = insn->off;
 +	}
-+	if (id < 0)
-+		id = btf_find_release_kfunc(btf, reg->btf_id, env->prog);
-+	*release = BPF_CALL_KFUNC(off, id);
-+	return min(id, 0);
++	snprintf(name, sizeof(name), "%s_destroy", btf_name_by_offset(btf, t->name_off));
++	return btf_find_by_name_kind(btf, name, BTF_KIND_FUNC);
 +}
 +
-+/*
-+ * The call that releases the pointer @ref, which is in @reg.
-+ * What the main pass compares before one state stands for another decides: the type of what is in
-+ * @reg and whether @ref came with a __ref argument, see same_refs() and bpf_same_join_key(). The
-+ * insn that acquired @ref is not compared, and a join keeps one of two.
-+ * It is asked what the type leaves open:
-+ *   - Which helper made a socket or a record of a ring buffer. That is believed only where @reg
-+ *     is what such a helper returns.
-+ *   - Where the BTF of a module is in fd_array, if the insn is a call of a kfunc. Its index is
-+ *     taken as it is, with no test of @reg. R0 of a kfunc has the BTF of that kfunc, see
-+ *     check_kfunc_call(), a helper that casts a socket gives it a type of vmlinux, and a join
-+ *     keeps a register only where both states have one type in it. So a pointer to a type of
-+ *     a module that a kfunc acquired came out of a kfunc of that module, and the index is that
-+ *     of the BTF in which type_release() finds the kfunc. Where @reg has a type of vmlinux and
-+ *     the index is one of a module, the kfunc is looked up in the sets of that module like any
-+ *     call of the program, see get_release(): unless the module has registered that very
-+ *     function it is no kfunc there, and that is a conflict.
-+ */
-+static int ref_release(struct bpf_verifier_env *env, const struct bpf_reference_state *ref,
-+		       const struct bpf_reg_state *reg, struct bpf_insn *release)
-+{
-+	const struct bpf_insn *insn = &env->prog->insnsi[ref->insn_idx];
-+
-+	/* no insn acquired a __ref argument of struct_ops */
-+	if (ref->ctx_arg)
-+		return type_release(env, reg, 0, release);
-+	if (bpf_pseudo_kfunc_call(insn))
-+		return type_release(env, reg, insn->off, release);
-+	if (!bpf_helper_call(insn))
-+		return type_release(env, reg, 0, release);
-+	switch (insn->imm) {
-+	case BPF_FUNC_sk_lookup_tcp:
-+	case BPF_FUNC_sk_lookup_udp:
-+	case BPF_FUNC_skc_lookup_tcp:
-+	case BPF_FUNC_map_lookup_elem:
-+		if (!reg_is_sock(reg))
-+			break;
-+		*release = helper_call(BPF_FUNC_sk_release);
-+		return 0;
-+	case BPF_FUNC_ringbuf_reserve:
-+		if (base_type(reg->type) != PTR_TO_MEM || !(reg->type & MEM_RINGBUF))
-+			break;
-+		*release = helper_call(BPF_FUNC_ringbuf_discard);
-+		return 0;
-+	case BPF_FUNC_kptr_xchg:
-+		return type_release(env, reg, 0, release);
-+	}
-+	return -ENOENT;
-+}
-+
- /*
-  * Check that the program may call what @insn calls, and add the kfunc descriptor that the passes
-  * after the emission look up. Returns 0, BPF_CONFLICT_NO_RELEASE or -ENOMEM.
-@@ -256,6 +378,8 @@ static u32 frame_sections(const struct bpf_verifier_state *st, enum bpf_pad_clas
- static int ref_class(const struct bpf_reference_state *ref)
+ /* Does bpf_sk_release() take @reg: a socket, or what a helper has cast a socket to? */
+ static bool reg_is_sock(const struct bpf_reg_state *reg)
  {
- 	switch (ref->type) {
-+	case REF_TYPE_PTR:
-+		return BPF_PAD_REF;
- 	case REF_TYPE_IRQ:
- 		return BPF_PAD_IRQ;
- 	case REF_TYPE_LOCK:
-@@ -306,6 +430,28 @@ static void add_lock_cand(struct bpf_pad_place *cand, int *nr, const struct bpf_
- 	cand[(*nr)++] = (struct bpf_pad_place){ .loc = loc, .at = at, .delta = delta };
- }
- 
-+/*
-+ * Add (@loc, @at) to @cand if @reg, which is there, is the pointer of @ref plus a constant: a copy,
-+ * a pointer to a node in the object, a socket that a helper has cast. The result of
-+ * bpf_skc_to_mptcp_sock() does not count: it has the id of the socket and is another socket.
-+ */
-+static void add_ref_cand(struct bpf_pad_place *cand, int *nr, const struct bpf_reg_state *reg,
-+			 const struct bpf_reference_state *ref, enum bpf_place_loc loc, int at)
-+{
-+	s64 delta = reg->var_off.value;
-+
-+	if (*nr == BPF_PAD_MAX_CANDS || reg->id != ref->id || reg->type == SCALAR_VALUE ||
-+	    reg->type == NOT_INIT || !tnum_is_const(reg->var_off) ||
-+	    delta < -S32_MAX || delta > S32_MAX)
-+		return;
-+#ifdef CONFIG_NET
-+	if (base_type(reg->type) == PTR_TO_BTF_ID && btf_is_vmlinux(reg->btf) &&
-+	    reg->btf_id == btf_sock_ids[BTF_SOCK_TYPE_MPTCP])
-+		return;
-+#endif
-+	cand[(*nr)++] = (struct bpf_pad_place){ .loc = loc, .at = at, .delta = delta };
-+}
-+
- /* Add (@loc, @at) to @cand if @reg points to the stack of the frame of @obj at a constant offset */
- static void add_obj_cand(struct bpf_pad_place *cand, int *nr, const struct bpf_reg_state *reg,
- 			 const struct bpf_reg_state *obj, enum bpf_place_loc loc, int at)
-@@ -324,13 +470,16 @@ static void add_cand(struct bpf_pad_place *cand, int *nr, const struct bpf_reg_s
- {
- 	if (obj)
- 		add_obj_cand(cand, nr, reg, obj, loc, at);
-+	else if (ref->type == REF_TYPE_PTR)
-+		add_ref_cand(cand, nr, reg, ref, loc, at);
- 	else
- 		add_lock_cand(cand, nr, reg, ref, loc, at);
+@@ -166,28 +193,37 @@ static int type_release(struct bpf_verifier_env *env, const struct bpf_reg_state
  }
  
  /*
-- * The places of the current frame of @st that have the address of the lock @ref at @insn_idx: R6-R9
-- * and stack slots. If @ref is an object in the stack of a caller @obj is its address.
-+ * The places of the current frame of @st that have the handle of @ref, a lock or a pointer, at
-+ * @insn_idx: R6-R9 and stack slots, then R0-R5, which are dead after a call. If @ref is an object
-+ * in the stack of a caller @obj is its address.
-  * A register or a stack slot that is not live there is no place: the passes that follow use
-  * such a register, remove the store to such a slot, and states that differ in it are the same to
-  * the main pass. Nor is a slot of the spills around bpf_fastcall calls: they are removed unless the
-@@ -356,6 +505,9 @@ static int find_cands(struct bpf_verifier_env *env, const struct bpf_verifier_st
- 		    off >= fastcall_off)
- 			add_cand(cand, &nr, &slot->spilled_ptr, ref, obj, BPF_PLACE_SPILL, off);
- 	}
-+	for (i = BPF_REG_0; i < BPF_REG_6; i++)
-+		if (aux->live_regs_before & BIT(i))
-+			add_cand(cand, &nr, &frame->regs[i], ref, obj, BPF_PLACE_REG, i);
- 	return nr;
- }
+- * The call that releases the pointer @ref, which is in @reg.
+- * What the main pass compares before one state stands for another decides: the type of what is in
+- * @reg and whether @ref came with a __ref argument, see same_refs() and bpf_same_join_key(). The
+- * insn that acquired @ref is not compared, and a join keeps one of two.
+- * It is asked what the type leaves open:
+- *   - Which helper made a socket or a record of a ring buffer. That is believed only where @reg
+- *     is what such a helper returns.
+- *   - Where the BTF of a module is in fd_array, if the insn is a call of a kfunc. Its index is
+- *     taken as it is, with no test of @reg. R0 of a kfunc has the BTF of that kfunc, see
+- *     check_kfunc_call(), a helper that casts a socket gives it a type of vmlinux, and a join
+- *     keeps a register only where both states have one type in it. So a pointer to a type of
+- *     a module that a kfunc acquired came out of a kfunc of that module, and the index is that
+- *     of the BTF in which type_release() finds the kfunc. Where @reg has a type of vmlinux and
+- *     the index is one of a module, the kfunc is looked up in the sets of that module like any
+- *     call of the program, see get_release(): unless the module has registered that very
+- *     function it is no kfunc there, and that is a conflict.
++ * Set *@release to the call that releases the reference @ref, whose pointer is in @reg. For an
++ * object in the stack @reg is its first slot, and @iter says that it is an iterator. Returns 0, or
++ * a negative errno if nothing releases it.
++ *
++ * The choice depends only on what the verifier compares before it merges two states: the type in
++ * @reg, the kind of the object, and whether @ref is a __ref argument of struct_ops. The insn that
++ * acquired @ref is not compared. It only says which helper made a socket or a record of a ring
++ * buffer, which is believed only if @reg has the type that the helper returns, and where the BTF of
++ * a module is in fd_array. get_release() looks a kfunc up there like any call of the program.
+  */
+ static int ref_release(struct bpf_verifier_env *env, const struct bpf_reference_state *ref,
+-		       const struct bpf_reg_state *reg, struct bpf_insn *release)
++		       const struct bpf_reg_state *reg, bool iter, struct bpf_insn *release)
+ {
+ 	const struct bpf_insn *insn = &env->prog->insnsi[ref->insn_idx];
++	s16 off;
++	s32 id;
  
-@@ -381,6 +533,28 @@ static int find_lock_cands(struct bpf_verifier_env *env, const struct bpf_verifi
- 	return ref->id ? find_cands(env, st, insn_idx, ref, NULL, cand) : nr;
- }
- 
-+/*
-+ * Returns a register of the current frame of @st, spilled or not, live or not, that holds the
-+ * pointer of @ref: it tells the type. R0-R5 are tried last. NULL if there is none.
-+ */
-+static const struct bpf_reg_state *ref_reg(const struct bpf_verifier_state *st,
-+					   const struct bpf_reference_state *ref)
-+{
-+	const struct bpf_func_state *frame = st->frame[st->curframe];
-+	const struct bpf_stack_state *slot;
-+	int i;
-+
-+	for (i = 0; i < bpf_stack_nr_slots(frame); i++) {
-+		slot = bpf_stack_slot(frame, i);
-+		if (bpf_is_spilled_reg(slot) && slot->spilled_ptr.id == ref->id)
-+			return &slot->spilled_ptr;
++	if (iter) {
++		id = iter_destroy_kfunc(env, reg, insn, &off);
++		*release = BPF_CALL_KFUNC(off, id);
++		return min(id, 0);
 +	}
-+	for (i = BPF_REG_9; i >= BPF_REG_0; i--)
-+		if (frame->regs[i].type != NOT_INIT && frame->regs[i].id == ref->id)
-+			return &frame->regs[i];
-+	return NULL;
++	if (reg->type == CONST_PTR_TO_DYNPTR) {
++		if (reg->dynptr.type == BPF_DYNPTR_TYPE_FILE)
++			*release = BPF_CALL_KFUNC(0, pad_file_discard[0]);
++		else if (reg->dynptr.type == BPF_DYNPTR_TYPE_RINGBUF)
++			*release = helper_call(BPF_FUNC_ringbuf_discard_dynptr);
++		else
++			return -ENOENT;
++		return 0;
++	}
+ 	/* no insn acquired a __ref argument of struct_ops */
+ 	if (ref->ctx_arg)
+ 		return type_release(env, reg, 0, release);
+@@ -555,7 +591,23 @@ static const struct bpf_reg_state *ref_reg(const struct bpf_verifier_state *st,
+ 	return NULL;
+ }
+ 
+-/* Is slot @spi of @frame the irq flags @ref? */
++/*
++ * Slot @spi of @frame is the first slot of an iterator. Does its destructor accept it? Not if the
++ * program wrote to another of its slots, or left what protects an iterator that RCU protects.
++ */
++static bool iter_is_valid(const struct bpf_func_state *frame, int spi)
++{
++	const struct bpf_reg_state *reg = &bpf_stack_slot(frame, spi)->spilled_ptr;
++	const struct btf_type *t = btf_type_by_id(reg->iter.btf, reg->iter.btf_id);
++
++	return !bpf_iter_slots_valid_init(frame, spi, reg->iter.btf, reg->iter.btf_id,
++					  t->size / BPF_REG_SIZE);
 +}
 +
- /* Is slot @spi of @frame the irq flags @ref? */
++/*
++ * Is slot @spi of @frame the first slot of the object @ref: irq flags, an iterator or a dynptr? A
++ * store to a slot of irq flags or of a dynptr leaves nothing of them.
++ */
  static bool slot_is_obj(const struct bpf_func_state *frame, int spi,
  			const struct bpf_reference_state *ref)
-@@ -447,6 +621,93 @@ static int common_cands(const struct bpf_pad_ent *ent, const struct bpf_pad_ent
- 	return n;
+ {
+@@ -564,15 +616,22 @@ static bool slot_is_obj(const struct bpf_func_state *frame, int spi,
+ 	switch (bpf_stack_slot(frame, spi)->slot_type[BPF_REG_SIZE - 1]) {
+ 	case STACK_IRQ_FLAG:
+ 		return reg->id == ref->id;
++	case STACK_ITER:
++		return reg->id == ref->id && iter_is_valid(frame, spi);
++	case STACK_DYNPTR:
++		/* any other dynptr is made from a pointer, and @ref is that pointer */
++		return reg->dynptr.first_slot && reg->parent_id == ref->id &&
++		       (reg->dynptr.type == BPF_DYNPTR_TYPE_RINGBUF ||
++			reg->dynptr.type == BPF_DYNPTR_TYPE_FILE);
+ 	}
+ 	return false;
  }
  
-+/*
-+ * Can a pad free an object of type @btf_id of the program with the call @release? The free runs the
-+ * destructors of the fields. A program that may run in NMI context must not do that to fields that
-+ * are not NMI safe, see check_kfunc_call(). And bpf_fixup_kfunc_call() takes bpf_percpu_obj_drop()
-+ * of a type with special fields for a verifier bug.
-+ */
-+static bool can_free_obj(struct bpf_verifier_env *env, const struct bpf_insn *release, u32 btf_id)
+ /*
+- * If @ref is an object in the stack: the places that have its address at @insn_idx. R10 if the
+- * current frame of @st has the object. If a caller has it, what find_cands() finds: the function
+- * got a pointer and made the object there, like the constructor of a guard.
+- * *@obj: the first slot of the object.
++ * If @ref is an object in the stack, find the locations of its address at @insn_idx and set *@obj
++ * to its first slot. The location is R10 if the current frame of @st has the object. If a caller
++ * has it, the function got a pointer to it, like the constructor of a guard, which find_cands()
++ * finds. A clone of a dynptr is one more location. Returns the number of candidates in @cand.
+  */
+ static int find_obj_cands(struct bpf_verifier_env *env, const struct bpf_verifier_state *st,
+ 			  int insn_idx, const struct bpf_reference_state *ref,
+@@ -641,25 +700,25 @@ static bool can_free_obj(struct bpf_verifier_env *env, const struct bpf_insn *re
+ 
+ /*
+  * Can a pad of @frame make the call of @ent, which releases a pointer, an iterator or a dynptr,
+- * under the locks of its callers? What the callers hold is in the first entry_refs of refs[] of
+- * @st. The pad has released the locks of its own frame by then.
+- * Under a lock a program may call only a kfunc that is KF_SPINLOCK_SAFE, see do_check_insn(), and
+- * so may its pad: the release of a kernel object runs code of its owner. The program has no such
+- * call for an object of its own. The pad frees one there all the same if that runs no destructor
+- * of a field, see bpf_obj_free_runs_dtor(): it only gives the memory back.
++ * under the locks that are held then? The pad has released the locks of its own frame, so those are
++ * the locks of the callers, in the first entry_refs of refs[] of @st. An iterator that RCU protects
++ * is destroyed first, see enum pad_turn, so every lock in refs[] counts for it. Under a lock a pad
++ * calls what the program may call there, a kfunc that is KF_SPINLOCK_SAFE. It also frees an object
++ * of the program if that runs no destructor of a field and only gives the memory back, see
++ * bpf_obj_free_runs_dtor().
+  */
+ static bool can_release_under_lock(struct bpf_verifier_env *env,
+ 				   const struct bpf_verifier_state *st,
+ 				   const struct bpf_func_state *frame, const struct bpf_pad_ent *ent)
+ {
++	u32 i, nr = ent->rcu ? st->acquired_refs : frame->entry_refs;
+ 	struct bpf_call_arg_meta meta;
+-	u32 i;
+ 
+ 	if (ent->class < BPF_PAD_REF)
+ 		return true;
+-	for (i = 0; i < frame->entry_refs && !(st->refs[i].type & REF_TYPE_LOCK_MASK); i++)
++	for (i = 0; i < nr && !(st->refs[i].type & REF_TYPE_LOCK_MASK); i++)
+ 		;
+-	if (i == frame->entry_refs)
++	if (i == nr)
+ 		return true;
+ 	if (is_obj_drop(&ent->release))
+ 		return !bpf_obj_free_runs_dtor(env->prog->aux->btf, ent->obj_type);
+@@ -700,7 +759,7 @@ static int ptr_ent(struct bpf_verifier_env *env, struct bpf_pad_ent *ent,
+ 		return BPF_CONFLICT_NO_PLACE;
+ 	if (type_may_be_null(reg->type))
+ 		return BPF_CONFLICT_NOT_ALWAYS_HELD;
+-	if (ref_release(env, ref, reg, &ent->release))
++	if (ref_release(env, ref, reg, false, &ent->release))
+ 		return BPF_CONFLICT_NO_RELEASE;
+ 	ent->nr_cands[0] = find_cands(env, st, insn_idx, ref, NULL, ent->cand[0]);
+ 	if (!ent->nr_cands[0] && reg >= &regs[BPF_REG_0] && reg <= &regs[BPF_REG_5])
+@@ -708,6 +767,21 @@ static int ptr_ent(struct bpf_verifier_env *env, struct bpf_pad_ent *ent,
+ 	return ent_imm(env, ent, reg);
+ }
+ 
++/* The part of ref_ent() for @ref that is an iterator or a dynptr. @slot is its first slot. */
++static int obj_ent(struct bpf_verifier_env *env, struct bpf_pad_ent *ent,
++		   const struct bpf_reference_state *ref, const struct bpf_stack_state *slot)
 +{
-+	const struct btf *btf = env->prog->aux->btf;
-+	const struct btf_struct_meta *meta = btf_find_struct_meta(btf, btf_id);
-+
-+	if (meta && release->imm == pad_obj_drop[1])
-+		return false;
-+	if (meta && bpf_prog_may_run_in_nmi(env) && btf_record_has_nmi_unsafe_fields(meta->record))
-+		return false;
-+	return true;
-+}
-+
-+/*
-+ * Can a pad of @frame make the call of @ent, which releases a pointer, an iterator or a dynptr,
-+ * under the locks of its callers? What the callers hold is in the first entry_refs of refs[] of
-+ * @st. The pad has released the locks of its own frame by then.
-+ * Under a lock a program may call only a kfunc that is KF_SPINLOCK_SAFE, see do_check_insn(), and
-+ * so may its pad: the release of a kernel object runs code of its owner. The program has no such
-+ * call for an object of its own. The pad frees one there all the same if that runs no destructor
-+ * of a field, see bpf_obj_free_runs_dtor(): it only gives the memory back.
-+ */
-+static bool can_release_under_lock(struct bpf_verifier_env *env,
-+				   const struct bpf_verifier_state *st,
-+				   const struct bpf_func_state *frame, const struct bpf_pad_ent *ent)
-+{
-+	struct bpf_call_arg_meta meta;
-+	u32 i;
-+
-+	if (ent->class < BPF_PAD_REF)
-+		return true;
-+	for (i = 0; i < frame->entry_refs && !(st->refs[i].type & REF_TYPE_LOCK_MASK); i++)
-+		;
-+	if (i == frame->entry_refs)
-+		return true;
-+	if (is_obj_drop(&ent->release))
-+		return !bpf_obj_free_runs_dtor(env->prog->aux->btf, ent->obj_type);
-+	return bpf_pseudo_kfunc_call(&ent->release) &&
-+	       !bpf_fetch_kfunc_arg_meta(env, ent->release.imm, ent->release.off, &meta) &&
-+	       (meta.kfunc_flags & KF_SPINLOCK_SAFE);
-+}
-+
-+/*
-+ * Set what the release of @ent needs beside the pointer, which is in @reg: 0 for the flags of a
-+ * helper, and for a free of an object of the program the BTF id of its type. The type is aux data
-+ * of the call, see kptr_struct_meta, so one call of a pad frees one type. Returns 0 or why the pad
-+ * cannot be generated.
-+ */
-+static int ent_imm(struct bpf_verifier_env *env, struct bpf_pad_ent *ent,
-+		   const struct bpf_reg_state *reg)
-+{
-+	if (is_obj_drop(&ent->release)) {
-+		if (reg->btf != env->prog->aux->btf)
-+			return BPF_CONFLICT_NO_PLACE;
-+		if (!can_free_obj(env, &ent->release, reg->btf_id))
-+			return BPF_CONFLICT_NO_RELEASE;
-+		ent->obj_type = reg->btf_id;
-+	}
-+	if (takes_flags(&ent->release))
-+		ent->cand[1][ent->nr_cands[1]++] = (struct bpf_pad_place){ .loc = BPF_PLACE_IMM };
-+	return 0;
-+}
-+
-+/* The part of ref_ent() for @ref that is a pointer */
-+static int ptr_ent(struct bpf_verifier_env *env, struct bpf_pad_ent *ent,
-+		   const struct bpf_verifier_state *st, int insn_idx,
-+		   const struct bpf_reference_state *ref)
-+{
-+	const struct bpf_reg_state *regs = st->frame[st->curframe]->regs, *reg = ref_reg(st, ref);
-+
-+	if (!reg)
-+		return BPF_CONFLICT_NO_PLACE;
-+	if (type_may_be_null(reg->type))
-+		return BPF_CONFLICT_NOT_ALWAYS_HELD;
-+	if (ref_release(env, ref, reg, &ent->release))
++	if (ref_release(env, ref, &slot->spilled_ptr, slot->slot_type[0] == STACK_ITER, &ent->release))
 +		return BPF_CONFLICT_NO_RELEASE;
-+	ent->nr_cands[0] = find_cands(env, st, insn_idx, ref, NULL, ent->cand[0]);
-+	if (!ent->nr_cands[0] && reg >= &regs[BPF_REG_0] && reg <= &regs[BPF_REG_5])
-+		return BPF_CONFLICT_CALLER_SAVED;
-+	return ent_imm(env, ent, reg);
++	if (slot->slot_type[0] == STACK_ITER) {
++		ent->class = BPF_PAD_ITER;
++		ent->rcu = slot->spilled_ptr.type & MEM_RCU;
++	} else {
++		ent->class = BPF_PAD_DYNPTR;
++	}
++	return ent_imm(env, ent, &slot->spilled_ptr);
 +}
 +
  /*
   * Fill @ent with the release of @ref, one of refs[] of @st, for a pad at @insn_idx: the call that
   * releases it, and the candidate locations of its arguments in the current frame. Returns 0, the
-@@ -457,18 +718,21 @@ static int ref_ent(struct bpf_verifier_env *env, struct bpf_pad_ent *ent,
- 		   const struct bpf_reference_state *ref)
- {
- 	const struct bpf_stack_state *obj = NULL;
--	int class = ref_class(ref);
-+	int class = ref_class(ref), err = 0;
- 
- 	if (verifier_bug_if(class < 0, env, "no landing pad releases reference type %d", ref->type))
- 		return -EFAULT;
- 	memset(ent, 0, sizeof(*ent));
- 	ent->origin = ref->origin;
- 	ent->class = class;
--	ent->release = release_call(class);
--	if (class == BPF_PAD_IRQ)
-+	if (class != BPF_PAD_REF)
-+		ent->release = release_call(class);
-+	if (class == BPF_PAD_REF || class == BPF_PAD_IRQ)
+@@ -731,7 +805,9 @@ static int ref_ent(struct bpf_verifier_env *env, struct bpf_pad_ent *ent,
  		ent->nr_cands[0] = find_obj_cands(env, st, insn_idx, ref, ent->cand[0], &obj);
  	else
  		ent->nr_cands[0] = find_lock_cands(env, st, insn_idx, ref, ent->cand[0]);
-+	if (class == BPF_PAD_REF)
-+		err = ptr_ent(env, ent, st, insn_idx, ref);
+-	if (class == BPF_PAD_REF)
++	if (class == BPF_PAD_REF && obj)
++		err = obj_ent(env, ent, ref, obj);
++	else if (class == BPF_PAD_REF)
+ 		err = ptr_ent(env, ent, st, insn_idx, ref);
  	if (class == BPF_PAD_RES_LOCK_IRQ) {
  		/* the same insn saved irq flags, the next of refs[]: the second argument */
- 		if (verifier_bug_if(ref + 1 == st->refs + st->acquired_refs ||
-@@ -479,7 +743,11 @@ static int ref_ent(struct bpf_verifier_env *env, struct bpf_pad_ent *ent,
- 		if (!ent->nr_cands[1])
- 			return BPF_CONFLICT_NO_PLACE;
- 	}
--	return ent->nr_cands[0] ? 0 : BPF_CONFLICT_NO_PLACE;
-+	if (!err && !can_release_under_lock(env, st, st->frame[st->curframe], ent))
-+		return BPF_CONFLICT_NO_RELEASE;
-+	if (!err && !ent->nr_cands[0])
-+		return BPF_CONFLICT_NO_PLACE;
-+	return err;
- }
- 
- /* Returns the release of @plan that refs[@ref] of the current state was matched with, or NULL */
-@@ -508,7 +776,8 @@ static struct bpf_pad_ent *match_ent(const struct bpf_pad_plan *plan, const stru
- 	for (i = 0; i < plan->nr_ents; i++) {
+@@ -777,7 +853,7 @@ static struct bpf_pad_ent *match_ent(const struct bpf_pad_plan *plan, const stru
  		ent = &plan->ents[i];
  		if (ent->ref >= 0 || (origin && ent->origin != new->origin) ||
--		    memcmp(&ent->release, &new->release, sizeof(ent->release)))
-+		    memcmp(&ent->release, &new->release, sizeof(ent->release)) ||
-+		    ent->obj_type != new->obj_type)
+ 		    memcmp(&ent->release, &new->release, sizeof(ent->release)) ||
+-		    ent->obj_type != new->obj_type)
++		    ent->obj_type != new->obj_type || ent->rcu != new->rcu)
  			continue;
  		for (arg = 0; arg < BPF_PAD_MAX_ARGS; arg++)
  			if (new->nr_cands[arg] && !common_cands(ent, new, arg, cand))
-@@ -578,7 +847,7 @@ static int visit_refs(struct bpf_verifier_env *env, struct bpf_pad_plan *plan,
- 	}
- 	for (i = st->frame[st->curframe]->entry_refs, pos = 0; i < st->acquired_refs; i++) {
- 		ent = held_ent(plan, i);
--		if (!ent)
-+		if (!ent || ent->class >= BPF_PAD_REF)
- 			continue;
- 		if (ent - plan->ents < pos)
- 			return BPF_CONFLICT_ORDER_DIFFERS;
-@@ -657,23 +926,45 @@ static int load_handle(struct bpf_verifier_env *env, struct bpf_insn *buf,
- 					(u32)addr);
- 		buf[n++] = BPF_RAW_INSN(0, 0, 0, 0, addr >> 32);
- 		return n;
-+	case BPF_PLACE_IMM:
-+		buf[n++] = BPF_MOV64_IMM(reg, place->delta);
-+		return n;
- 	}
- 	if (place->delta)
- 		buf[n++] = BPF_ALU64_IMM(BPF_ADD, reg, -place->delta);
- 	return n;
+@@ -799,13 +875,23 @@ static struct bpf_pad_ent *add_ent(struct bpf_pad_plan *plan, const struct bpf_p
+ 	return &plan->ents[plan->nr_ents++];
  }
  
--/* The insns that release the entries of @plan, the youngest first */
-+/*
-+ * The turns of a pad. Few functions can be called under a lock, and a release may sleep: locks and
-+ * irq flags go first, then the pad leaves the sections, pointers go last.
-+ */
-+enum pad_turn {
-+	PAD_TURN_LOCKS,
-+	PAD_TURN_POINTERS,
-+};
-+
-+static enum pad_turn release_turn(const struct bpf_pad_ent *ent)
++/* Was refs[@child] of @st made from the pointer refs[@parent]? See invalidate_reference(). */
++static bool ref_is_child(const struct bpf_verifier_state *st, int child, int parent)
 +{
-+	return ent->class < BPF_PAD_REF ? PAD_TURN_LOCKS : PAD_TURN_POINTERS;
++	return st->refs[child].type == REF_TYPE_PTR && st->refs[parent].type == REF_TYPE_PTR &&
++	       st->refs[child].parent_id == st->refs[parent].id;
 +}
 +
-+/* Emit the releases of @plan whose turn it is, the last one first. Returns the number of insns. */
- static int release_ents(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan,
--			struct bpf_insn *buf, struct bpf_insn_aux_data *aux)
-+			enum pad_turn turn, struct bpf_insn *buf, struct bpf_insn_aux_data *aux)
+ /*
+  * The resources with a handle that the current frame of @st acquired: refs[] from
+  * entry_refs on, oldest first. Which entry is one of them? What a pad does with an entry is a call
+  * with what it finds at a place, so that is what an entry is, like a variable with a destructor. It
+- * does not matter which insn acquired what is there. Where that leaves a choice the origin decides.
++ * does not matter which insn acquired what is there: an iterator that is destroyed and made again
++ * is one entry, two nodes that one insn in a loop took off a list are two. Where that leaves a
++ * choice the origin decides.
+  * Every visit has to hold every entry.
+- * Locks and irq flags have to be in refs[] in the order of the plan.
++ * Locks and irq flags have to be in refs[] in the order of the plan, and so do a pointer and what
++ * was made from it.
+  * Returns the reason of a conflict.
+  */
+ static int visit_refs(struct bpf_verifier_env *env, struct bpf_pad_plan *plan,
+@@ -813,7 +899,7 @@ static int visit_refs(struct bpf_verifier_env *env, struct bpf_pad_plan *plan,
  {
- 	const struct bpf_pad_ent *ent;
- 	int i, arg, n = 0;
+ 	const struct bpf_reference_state *ref;
+ 	struct bpf_pad_ent new, *ent;
+-	int i, arg, pass, pos, err;
++	int i, j, arg, pass, pos, err;
  
- 	for (i = plan->nr_ents - 1; i >= 0; i--) {
- 		ent = &plan->ents[i];
-+		if (release_turn(ent) != turn)
-+			continue;
- 		for (arg = 0; arg < BPF_PAD_MAX_ARGS && ent->nr_cands[arg]; arg++)
- 			n += load_handle(env, &buf[n], &aux[n], BPF_REG_1 + arg, &ent->cand[arg][0]);
-+		if (is_obj_drop(&ent->release))
-+			aux[n].kptr_struct_meta = btf_find_struct_meta(env->prog->aux->btf,
-+								       ent->obj_type);
- 		buf[n++] = ent->release;
+ 	/* the pad of a call runs after it: its locations are what is live at the next insn */
+ 	insn_idx += plan->kind == BPF_SITE_CALL;
+@@ -853,6 +939,11 @@ static int visit_refs(struct bpf_verifier_env *env, struct bpf_pad_plan *plan,
+ 			return BPF_CONFLICT_ORDER_DIFFERS;
+ 		pos = ent - plan->ents;
  	}
- 	return n;
-@@ -689,16 +980,56 @@ int bpf_pad_insns(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan,
++	for (i = 0; i < plan->nr_ents; i++)
++		for (j = 0; j < i; j++)
++			if (plan->ents[i].ref >= 0 && plan->ents[j].ref >= 0 &&
++			    ref_is_child(st, plan->ents[j].ref, plan->ents[i].ref))
++				return BPF_CONFLICT_ORDER_DIFFERS;
+ 	for (i = 0; i < plan->nr_ents; i++)
+ 		if (plan->ents[i].ref < 0)
+ 			return BPF_CONFLICT_NOT_ALWAYS_HELD;
+@@ -936,16 +1027,21 @@ static int load_handle(struct bpf_verifier_env *env, struct bpf_insn *buf,
+ }
+ 
+ /*
+- * The turns of a pad. Few functions can be called under a lock, and a release may sleep: locks and
+- * irq flags go first, then the pad leaves the sections, pointers go last.
++ * The order of the releases in a pad. Few functions may be called under a lock, and a release may
++ * sleep. So locks and irq flags go first, then the pad leaves the sections, and pointers and
++ * objects go last. An iterator that RCU protects goes before all of them, under the locks of the
++ * frame: a section or irq flags may be all that protects it, see in_rcu_cs().
+  */
+ enum pad_turn {
++	PAD_TURN_RCU_ITERS,
+ 	PAD_TURN_LOCKS,
+ 	PAD_TURN_POINTERS,
+ };
+ 
+ static enum pad_turn release_turn(const struct bpf_pad_ent *ent)
+ {
++	if (ent->rcu)
++		return PAD_TURN_RCU_ITERS;
+ 	return ent->class < BPF_PAD_REF ? PAD_TURN_LOCKS : PAD_TURN_POINTERS;
+ }
+ 
+@@ -980,7 +1076,8 @@ int bpf_pad_insns(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan,
  {
  	int class, i, n;
  
--	n = release_ents(env, plan, buf, aux);
-+	n = release_ents(env, plan, PAD_TURN_LOCKS, buf, aux);
+-	n = release_ents(env, plan, PAD_TURN_LOCKS, buf, aux);
++	n = release_ents(env, plan, PAD_TURN_RCU_ITERS, buf, aux);
++	n += release_ents(env, plan, PAD_TURN_LOCKS, &buf[n], &aux[n]);
  	for (class = 0; class < BPF_PAD_NR_SECTIONS; class++)
  		for (i = 0; i < plan->sections[class]; i++)
  			buf[n++] = release_call(class);
-+	n += release_ents(env, plan, PAD_TURN_POINTERS, &buf[n], &aux[n]);
- 	buf[n++] = BPF_MOV64_IMM(BPF_REG_0, bpf_cancelled_retval(env, subprog));
- 	if (bpf_ret_reg_pair(env, subprog))
- 		buf[n++] = BPF_MOV64_IMM(BPF_REG_2, 0);
- 	return n;
- }
- 
-+/* Is the release of @ent the first call of the pad of @plan? See bpf_pad_insns(). */
-+static bool released_first(const struct bpf_pad_plan *plan, const struct bpf_pad_ent *ent)
-+{
-+	const struct bpf_pad_ent *other;
-+	int i;
-+
-+	for (i = 0; i < plan->nr_ents; i++) {
-+		other = &plan->ents[i];
-+		if (release_turn(other) < release_turn(ent) ||
-+		    (release_turn(other) == release_turn(ent) && other > ent))
-+			return false;
-+	}
-+	return release_turn(ent) != PAD_TURN_POINTERS ||
-+	       (!plan->sections[BPF_PAD_RCU] && !plan->sections[BPF_PAD_PREEMPT]);
-+}
-+
-+/* Is @place one of R0-R5, which the calls of a pad clobber? */
-+static bool place_is_caller_saved(const struct bpf_pad_place *place)
-+{
-+	return place->loc == BPF_PLACE_REG && place->at < BPF_REG_6;
-+}
-+
-+/*
-+ * The first candidate of @ent is emitted. Can the pad of @plan use it?
-+ * Returns the reason of a conflict.
-+ */
-+static int settle_ent(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan,
-+		      struct bpf_pad_ent *ent)
-+{
-+	struct bpf_pad_place *cand = ent->cand[0];
-+
-+	if (place_is_caller_saved(&cand[0]) && !released_first(plan, ent))
-+		return BPF_CONFLICT_CALLER_SAVED;
-+	/* R1 is loaded first */
-+	if (ent->nr_cands[1] && place_is_caller_saved(&ent->cand[1][0]))
-+		return BPF_CONFLICT_CALLER_SAVED;
-+	return get_release(env, &ent->release);
-+}
-+
- /* All states have reached the site of @plan. Returns 0 or why its pad cannot be generated. */
- static int settle_plan(struct bpf_verifier_env *env, struct bpf_pad_plan *plan)
- {
-@@ -706,7 +1037,7 @@ static int settle_plan(struct bpf_verifier_env *env, struct bpf_pad_plan *plan)
- 	int i, class, err = plan->conflict;
- 
- 	for (i = 0; !err && i < plan->nr_ents; i++)
--		err = get_release(env, &plan->ents[i].release);
-+		err = settle_ent(env, plan, &plan->ents[i]);
- 	for (class = 0; !err && class < BPF_PAD_NR_SECTIONS; class++) {
- 		release = release_call(class);
- 		if (plan->sections[class])
-@@ -715,6 +1046,20 @@ static int settle_plan(struct bpf_verifier_env *env, struct bpf_pad_plan *plan)
- 	return err;
- }
- 
-+/*
-+ * Sites whose pads have the same insns share one pad. A pad that frees an object of the program is
-+ * not shared: the same insns free another type at another site, see ent_imm().
-+ */
-+bool bpf_pad_can_be_shared(const struct bpf_pad_plan *plan)
-+{
-+	int i;
-+
-+	for (i = 0; i < plan->nr_ents; i++)
-+		if (is_obj_drop(&plan->ents[i].release))
-+			return false;
-+	return true;
-+}
-+
- /* 'spin_lock@5(r6-8)': what insn 5 brought to the frame, the arguments of its release */
- static void print_ent(struct bpf_verifier_env *env, const struct bpf_pad_ent *ent)
- {
-@@ -723,6 +1068,7 @@ static void print_ent(struct bpf_verifier_env *env, const struct bpf_pad_ent *en
- 		[BPF_PAD_RES_LOCK]		= "res_lock",
+@@ -1069,6 +1166,8 @@ static void print_ent(struct bpf_verifier_env *env, const struct bpf_pad_ent *en
  		[BPF_PAD_RES_LOCK_IRQ]		= "res_lock_irq",
  		[BPF_PAD_SPIN_LOCK]		= "spin_lock",
-+		[BPF_PAD_REF]			= "ref",
+ 		[BPF_PAD_REF]			= "ref",
++		[BPF_PAD_ITER]			= "iter",
++		[BPF_PAD_DYNPTR]		= "dynptr",
  	};
  	const struct bpf_pad_place *place;
  	int arg;
-@@ -735,11 +1081,13 @@ static void print_ent(struct bpf_verifier_env *env, const struct bpf_pad_ent *en
- 			verbose(env, "*fp%d", place->at);
- 		else if (place->loc == BPF_PLACE_MAP_VALUE)
- 			verbose(env, "map#%d", place->at);
-+		else if (place->loc == BPF_PLACE_IMM)
-+			verbose(env, "%d", place->delta);
- 		else if (place->at == BPF_REG_FP)
- 			verbose(env, "fp");
- 		else
- 			verbose(env, "r%d", place->at);
--		if (place->delta)
-+		if (place->delta && place->loc != BPF_PLACE_IMM)
- 			verbose(env, "%+d", -place->delta);
- 	}
- 	verbose(env, ") ");
-@@ -761,6 +1109,7 @@ static void print_plan(struct bpf_verifier_env *env, int i, const struct bpf_pad
- 		[BPF_CONFLICT_NO_PLACE]		= "no place has the handle on all paths",
- 		[BPF_CONFLICT_ORDER_DIFFERS]	= "the order of the releases differs",
- 		[BPF_CONFLICT_CANNOT_UNWIND]	= "the frame cannot unwind",
-+		[BPF_CONFLICT_CALLER_SAVED]	= "a handle is in R0-R5 only",
- 	};
- 	int j;
- 
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 6a3c539ebead..1419f5e3fe2d 100644
+index 1419f5e3fe2d..7549ddd3968c 100644
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
-@@ -11223,6 +11223,9 @@ static void invalidate_non_owning_refs(struct bpf_verifier_env *env)
- 			mark_reg_invalid(env, reg);
- 		}
- 	}));
-+	/* Verified separately, the lock that is still held may be a caller's: tell the caller. */
-+	if (env->cur_state->instance_id && env->cur_state->active_locks)
-+		env->cur_state->invalidated_non_owning = true;
+@@ -1143,15 +1143,11 @@ static bool is_iter_reg_valid_uninit(struct bpf_verifier_env *env,
+ 	return true;
  }
  
- static void invalidate_rcu_protected_refs(struct bpf_verifier_env *env)
-@@ -11898,9 +11901,11 @@ int bpf_flow_return(struct bpf_verifier_env *env, struct bpf_verifier_state *cal
- 	/*
- 	 * Keep only what the function held all the time. The state at its exit looks the same if
- 	 * the function released a lock and acquired it again. Else verify the function in the
--	 * instance of the caller.
-+	 * instance of the caller. The caller has non-owning references only under a lock, which
-+	 * is one of what it holds.
- 	 */
--	if (callee->entry_refs < nheld || callee->entry_rcu_locks < caller->active_rcu_locks ||
-+	if (callee->entry_refs < nheld || (exit->invalidated_non_owning && nheld) ||
-+	    callee->entry_rcu_locks < caller->active_rcu_locks ||
- 	    callee->entry_preempt_locks < caller->active_preempt_locks) {
- 		if (exit->speculative)
- 			return -EACCES;
-@@ -16004,7 +16009,7 @@ static int check_return_code(struct bpf_verifier_env *env, int regno, const char
-  * destructors of a list head and of an rb root take the bpf_spin_lock in the object, and the
-  * destructor of a kptr releases another object. No other field runs code when it is freed.
-  */
--static bool obj_free_runs_dtor(const struct btf *btf, u32 btf_id)
-+bool bpf_obj_free_runs_dtor(const struct btf *btf, u32 btf_id)
+-static int is_iter_reg_valid_init(struct bpf_verifier_env *env, struct bpf_reg_state *reg,
+-				   struct btf *btf, u32 btf_id, int nr_slots)
++/* Returns 0 if the @nr_slots stack slots of @state from @spi down hold an iterator of @btf_id. */
++int bpf_iter_slots_valid_init(const struct bpf_func_state *state, int spi, const struct btf *btf,
++			      u32 btf_id, int nr_slots)
  {
- 	const struct btf_struct_meta *meta = btf_find_struct_meta(btf, btf_id);
+-	struct bpf_func_state *state = bpf_func(env, reg);
+-	int spi, i, j;
+-
+-	spi = iter_get_spi(env, reg, nr_slots);
+-	if (spi < 0)
+-		return -EINVAL;
++	int i, j;
  
-@@ -16016,7 +16021,6 @@ static int check_kfunc_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
- 			    int *insn_idx_p)
- {
- 	bool sleepable, rcu_lock, rcu_unlock, preempt_disable, preempt_enable, nmi_prog;
--	enum bpf_prog_type prog_type = resolve_prog_type(env->prog);
- 	struct bpf_reg_state *regs = cur_regs(env), unwound_r0;
- 	const char *func_name, *ptr_type_name;
- 	const struct btf_type *t, *ptr_type;
-@@ -16133,10 +16137,7 @@ static int check_kfunc_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
- 	if (err)
- 		return err;
- 
--	nmi_prog = is_tracing_prog_type(prog_type) ||
--		   /* is_tracing_prog_type() for now doesn't cover non-iterator tracing progs. */
--		   (prog_type == BPF_PROG_TYPE_TRACING && env->prog->expected_attach_type != BPF_TRACE_ITER
--		    && !env->prog->sleepable);
-+	nmi_prog = bpf_prog_may_run_in_nmi(env);
- 	if ((is_bpf_obj_drop_kfunc(meta.func_id) ||
- 	     is_bpf_percpu_obj_drop_kfunc(meta.func_id)) && nmi_prog) {
- 		struct_meta = btf_find_struct_meta(meta.arg_btf, meta.arg_btf_id);
-@@ -16179,7 +16180,7 @@ static int check_kfunc_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
- 		 * the lock in the node, and bpf_spin_locks of a cpu share one word for irq flags.
- 		 */
- 		if (bpf_subprog_unwinds(&env->subprog_info[meta.subprogno]) &&
--		    obj_free_runs_dtor(meta.arg_btf, meta.arg_btf_id)) {
-+		    bpf_obj_free_runs_dtor(meta.arg_btf, meta.arg_btf_id)) {
- 			verbose(env,
- 				"%s with a comparator that unwinds cannot be used on types that take a lock when freed\n",
- 				func_name);
-@@ -21845,14 +21846,16 @@ static int release_frame_resources(struct bpf_verifier_env *env)
- {
- 	struct bpf_verifier_state *st = env->cur_state;
- 	struct bpf_func_state *frame = cur_func(env);
--	u32 locks = st->active_locks;
-+	u32 refs = st->acquired_refs;
- 	struct bpf_reference_state *ref;
- 	int id, err;
- 
- 	while (st->acquired_refs > frame->entry_refs) {
- 		ref = &st->refs[st->acquired_refs - 1];
- 		id = ref->id;
--		if (ref->type == REF_TYPE_IRQ)
-+		if (ref->type == REF_TYPE_PTR)
-+			err = release_reference(env, ref->id);
-+		else if (ref->type == REF_TYPE_IRQ)
- 			err = release_irq_state(env, ref->id);
- 		else
- 			err = release_lock_state(env, ref->type, ref->id, ref->ptr);
-@@ -21860,7 +21863,8 @@ static int release_frame_resources(struct bpf_verifier_env *env)
- 			return -EFAULT;
- 		unmark_stack_obj(env, id);
- 	}
--	if (st->active_locks != locks)
-+	/* A lock is gone, or an object was freed under the lock of a caller who may point to it. */
-+	if (st->acquired_refs != refs)
- 		invalidate_non_owning_refs(env);
- 	st->active_rcu_locks = frame->entry_rcu_locks;
- 	st->active_preempt_locks = frame->entry_preempt_locks;
-@@ -22762,6 +22766,17 @@ static bool is_tracing_prog_type(enum bpf_prog_type type)
- 	}
+ 	for (i = 0; i < nr_slots; i++) {
+ 		struct bpf_stack_state *slot = bpf_stack_slot(state, spi - i);
+@@ -1175,6 +1171,16 @@ static int is_iter_reg_valid_init(struct bpf_verifier_env *env, struct bpf_reg_s
+ 	return 0;
  }
  
-+/* A program that may run in NMI context must not free an object with NMI unsafe fields. */
-+bool bpf_prog_may_run_in_nmi(const struct bpf_verifier_env *env)
++static int is_iter_reg_valid_init(struct bpf_verifier_env *env, struct bpf_reg_state *reg,
++				   struct btf *btf, u32 btf_id, int nr_slots)
 +{
-+	enum bpf_prog_type prog_type = resolve_prog_type(env->prog);
++	int spi = iter_get_spi(env, reg, nr_slots);
 +
-+	return is_tracing_prog_type(prog_type) ||
-+	       /* is_tracing_prog_type() for now doesn't cover non-iterator tracing progs. */
-+	       (prog_type == BPF_PROG_TYPE_TRACING &&
-+		env->prog->expected_attach_type != BPF_TRACE_ITER && !env->prog->sleepable);
++	if (spi < 0)
++		return -EINVAL;
++	return bpf_iter_slots_valid_init(bpf_func(env, reg), spi, btf, btf_id, nr_slots);
 +}
 +
- static bool bpf_map_is_cgroup_storage(struct bpf_map *map)
+ static int acquire_irq_state(struct bpf_verifier_env *env, int insn_idx);
+ static int release_irq_state(struct bpf_verifier_env *env, int id);
+ 
+@@ -21820,17 +21826,27 @@ static int check_loop_guard(struct bpf_verifier_env *env)
+ 	return err;
+ }
+ 
+-/* Irq flags, @id, are released. A caller may have the object: it is none any more. */
++/*
++ * A landing pad releases the irq flags or the iterator with @id. The object can be in the stack of
++ * a caller, so invalidate its stack slots in every frame.
++ */
+ static void unmark_stack_obj(struct bpf_verifier_env *env, int id)
  {
- 	return (map->map_type == BPF_MAP_TYPE_CGROUP_STORAGE ||
+-	u32 mask = 1 << STACK_IRQ_FLAG;
++	u32 mask = (1 << STACK_IRQ_FLAG) | (1 << STACK_ITER);
+ 	struct bpf_stack_state *slot;
+ 	struct bpf_func_state *frame;
+ 	struct bpf_reg_state *reg;
++	int nr;
+ 
+ 	bpf_for_each_reg_in_vstate_mask(env->cur_state, frame, reg, slot, mask, ({
+-		if (slot && reg->id == id) {
+-			bpf_mark_reg_not_init(env, reg);
++		/* a lock in a global variable has no id, nor have the other slots of an iterator */
++		if (!slot || !id || reg->id != id)
++			continue;
++		nr = 1;
++		if (slot->slot_type[0] == STACK_ITER)
++			nr = btf_type_by_id(reg->iter.btf, reg->iter.btf_id)->size / BPF_REG_SIZE;
++		for (; nr; nr--, slot--) {
++			bpf_mark_reg_not_init(env, &slot->spilled_ptr);
+ 			memset(slot->slot_type, STACK_INVALID, sizeof(slot->slot_type));
+ 		}
+ 	}));
 -- 
 2.53.1-Meta
 
