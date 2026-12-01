@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796103687;
-	b=iA1L6CKsjs7Hxw1ygQeAWsZmxgLfekVYIP7RQORQYQ4Dd1KBDqEYlktu5Na17IOhSnoR
-	 9aTwF0RxbGhjMh+WRC50/H7wDbRpZSv5ByeF5twQo9fag85abMkKwPwswkdTsWUFqBnUX
-	 NMMNNIrA6XPze/3qs7CfuPn+9zQ0A4bDCal34T0txsX4X/20LrfFDhNE8DzxiFSBApIh7
-	 6fXV4VDys7kI1VJhps5cSwtVnW68f92/QA7xhdcghGV62br/hoGxnu823B1ZPYHzrOuuQ
-	 T3qPx0QVMN0qgULpd0Owpk9mZTuZS4/xjUZlWoD4KUCJK8tni070m8a9NXU/FnrT4ew==
+	t=1796103690;
+	b=cOOBHw+5LHs6F3yJ4tosQezm+b4Vfvx7er4uagdem8JxGwFHog9q1OYWoaxhuzYRxGCV
+	 No7jX38bFfT3zN8yPoVG/WmBiQ8ajlKmKJwHHiY6PAgFj+OWidNovNqS3BMHJsSblWLrG
+	 jV0Z6j09T7dGIdNUjQpSC8H4pUQ/eECvPDDmkuGMCzP7VUrAcTrVbAywGrzjveK0nmbNU
+	 NXyR8SzPBgF/xsqjHnAx6zYHx68QY+1CFPiKtcvg9nOQR48uq3ec1Phaioierom/zdNQE
+	 aVI2NBtVCZWGXUtzsXs2acNVxXG3cR7CTqXx9tJufGhbws18v/yAq80jzLRj06kx/aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796103687;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796103690;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=LxbLXft9cH3pg4nvy8NRes6+0pmMgrZNV5vTeecRfqU=;
-	b=gRZFFy4ZMrjPLgTrxqvSA4h0bRK0YawcclFgImoiSuO6i+RuwM0RumYjD+5T/3DWpMyV
-	 YXvlBLQWS7yWM8MDztDtJrbXo03RRtTr6iASmrUWPHlWreGUYC+Fzd8Ms6ff4tPaIFL0c
-	 6JSPGPVGFquuOCmMbzUcxQzrGsAx5WQpFfrY0vTH91OuQ7RTSgST9bBoOxfNlS7r8Diu7
-	 AitpCzRyN2uNP+0dOMagdTXGj4sEZkROJxTtBRCuWINAv8VXg9z02JhwXNgotiCQEfRFi
-	 61plSRPSr785pEYLEO5khcz6v8+EXh4DM696a5LusTQxYxnmXY7VvAjr/XIbUDsC+nQ==
+	bh=8VBOemXJPX1RLwQdKfiCs2cZvH6i5I5HuRhEpFiE5ME=;
+	b=qI/T8v6M6orUxvVBmEZDtg2zDGQJbq0hiS155Bl+IvDRhtN09fMj/TcobNPYPptIGzla
+	 RSCAueJGwHZW7A8unErP+IjhkxCXIaS+0f/eBkpQ0mSfiNNL+sWYUBpoc4pOhu20gsy5p
+	 nET5n+9wuSnmzRKlLjJpm3NilYlIV6xuwpFJm2eiWezChaKloKqoLYFLgc19MFl/vVdN4
+	 p4/lOQLkgPWVSbmpjGZQuGIAAvv6yadSt+rUAul/me7gMr0RfBNm4sc6aKR7EEEGrcw3Y
+	 z1IhncG1da8/OAqITV5O0fK4KWFMQoiLduk3zzEUH7nNKrEiEJrwB/uJrG1VmE9I6NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKayECxm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foqnw76l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E835606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:41:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49F45606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:41:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKayECxm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CCA61F00893;
-	Tue,  1 Dec 2026 05:41:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foqnw76l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70C501F00893;
+	Tue,  1 Dec 2026 05:41:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796103686;
-	bh=LxbLXft9cH3pg4nvy8NRes6+0pmMgrZNV5vTeecRfqU=;
+	s=k20260515; t=1796103689;
+	bh=8VBOemXJPX1RLwQdKfiCs2cZvH6i5I5HuRhEpFiE5ME=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=IKayECxmsWh4lVqs67k7t7Wts7iBFhzzkXnz5v7areEr4uH8mKaXo5ZoVC+U+y6Oo
-	 oif1vZoNWMMUUOmrZfPuSuWxmPRL8nZdFZHhBDdzFj36Ldf296AHKtxDfF+VFESFPE
-	 EslUlWR8tTbM/q8F7O9NiemEhtbLTQZZVu/lMMNb6CFy0Yel3WqD5ZFH912Q8+ntmL
-	 DERb92d3/pD0xMsIB97Lh5DenP0BX3D6mYu7fkWd8ksZxXtNjesxB/vm9UEuYAAMiL
-	 8APz9mtxDUwJukN2CdoVoXypzDTASY6wqq/eW1RP+UAWedw4c/FIBaOXaqW/FZCBsK
-	 Lgq5g0CydVlQQ==
-Content-Type: multipart/mixed; boundary="===============8969656407672918484=="
+	b=foqnw76lcoYFG1IM/koUAJ2oMRiXAklPHiBZ7eeoOCPhrbC6cZTgoUnDcgr3dtHOJ
+	 GrMltnlOwK+XMmZBJmhhVVPotGPfhRsTQbEFLopg2JKtJn2SQlAZp0IGqXpjCcSj61
+	 BqqCnJjmmLy45lgZsQmAyMrN2K2BjuXCuPmdQRcwOfT3mjo6PfT0c4XaeCOux1SVox
+	 0FeUMUJA/C3UIwW1i5Rto8lITIYd4bYIjKJCmtMKttha5KbmggScMg9UkYGxvgm2Z+
+	 O2YvKKcNEGwMa9TmtlIro6C9AyqgHt42yVkIPLeuOfj7DUYNoDN8O5D78Iol7hwCYn
+	 eVNr/ePfZb6xg==
+Content-Type: multipart/mixed; boundary="===============3335678185429316728=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,26 +49,33 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <037720ce5b73524014cdb169bea2433bb544c0b7a0d683c72aa9600e097addd7@mail.kernel.org>
-In-Reply-To: <8b9397f5cbbf2090d16e197ef9ca822494fdff8d.1796099737.git.memxor@gmail.com>
-References: <8b9397f5cbbf2090d16e197ef9ca822494fdff8d.1796099737.git.memxor@gmail.com>
-Subject: Re: [PATCH bpf-next v1 29/73] bpf: Let a callee hold a reference that its call hands over
+Message-Id: <58abdd363368a540b12260050911693015034b568da20430de48b4a1b2b42ad5@mail.kernel.org>
+In-Reply-To: <7f9d2815cc3feaddff9dc26e1e877edc8331dab3.1796099738.git.memxor@gmail.com>
+References: <7f9d2815cc3feaddff9dc26e1e877edc8331dab3.1796099738.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v1 64/73] bpf: Find the code that a cleanup pad can reach
 From: bot+bpf-ci@kernel.org
 To: memxor@gmail.com,bpf@vger.kernel.org
 Cc: ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  1 Dec 2026 05:41:25 +0000 (UTC)
+Date: Tue,  1 Dec 2026 05:41:28 +0000 (UTC)
 
---===============8969656407672918484==
+--===============3335678185429316728==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> bpf: Let a callee hold a reference that its call hands over
+> bpf: Find the code that a cleanup pad can reach
 
-TL;DR: Possible logging gap: bpf_pad_log() is only reached for visit-time
-conflicts, so errors found later in bpf_pads_settle() may not print the
-"callee holds a handed-over reference" line the comment promises. Diagnostics
-only.
+TL;DR: The comment and commit message say a function with no exit is "mixed",
+but the code only sets that when an insn is both pad and normal code. The
+wording looks inaccurate and may mislead readers of later commits.
+
+> A function is mixed if one of its insns is pad code and on the normal
+> path as well: the normal path falls into a cleanup pad or jumps to it, a
+> cleanup pad jumps back before its call, or the function has no exit. In
+> any other function a frame gets from the normal path into pad code in
+> two ways only: by the jump of an unwind_goto, and through an entry.
+
+[ ... ]
 
 > diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
 > --- a/kernel/bpf/pads.c
@@ -76,61 +83,57 @@ only.
 
 [ ... ]
 
-> +/*
-> + * Log that @subprog owns the references that its calls hand over in the argument registers @args,
-> + * see bpf_pad_handed_ref(). The log of an error about a reference at one of its sites says so,
-> + * because no insn of the function acquired what its pad has to release.
-> + */
-> +void bpf_pad_log_handed_over(struct bpf_verifier_env *env, int subprog, u8 args)
+> + * A function is MIXED ('cleanup_pads_mixed') if one of its insns is pad code and on the normal path
+> + * as well: the normal path falls or jumps into a cleanup pad, a cleanup pad jumps back before its
+> + * call, or the function has no exit. In any other function a frame gets from the normal path into
+> + * pad code in two ways only: by the jump of an unwind_goto, and through an entry.
 
 [ ... ]
 
->  /* Log what the pad of the site of @plan at @insn_idx releases, or why it cannot be generated */
->  void bpf_pad_log(struct bpf_verifier_env *env, int insn_idx, const struct bpf_pad_plan *plan)
->  {
-> +	const struct bpf_subprog_info *sub = bpf_find_containing_subprog(env, insn_idx);
-> +
-> +	if (plan->conflict) {
-> +		/* a release that the pad may not make is one of a pointer or of an object */
-> +		if (sub->owns_args && (plan->conflict == BPF_CONFLICT_NO_RELEASE ||
-> +				       conflict_of_ref(env, plan)))
-> +			bpf_pad_log_handed_over(env, sub - env->subprog_info, sub->owns_args);
-> +	}
->  	print_plan(env, insn_idx, plan);
->  }
+> +	for (s = 0; s < env->subprog_cnt; s++) {
+> +		sub = &env->subprog_info[s];
+> +		for (i = sub->start; sub->has_cleanup_pads && i < sub[1].start; i++) {
+> +			aux[i].cleanup_pad_code = test_bit(i, pad);
+> +			if (sub->cleanup_pads_mixed || !test_bit(i, pad) || !test_bit(i, normal))
+> +				continue;
+> +			sub->cleanup_pads_mixed = true;
 
-The comment on bpf_pad_log_handed_over() says the log of an error about a
-reference at one of its sites says that the function holds a handed-over
-reference.  Does that happen for the cases the commit message lists as
-still rejected?
+Is "or the function has no exit" accurate, both in this comment and in the
+commit message?  cleanup_pads_mixed is only set when one insn has both the
+pad and the normal bit set, and there is no separate no-exit case.
 
-bpf_pad_log() is only called from unwind_frame() during the main pass, which
-sees only the conflict that bpf_pad_visit() set.  A pointer without a
-location is not a visit conflict, because visit_refs() stores it in
-plan->no_place and continues.  BPF_CONFLICT_NOT_ALWAYS_HELD and
-BPF_CONFLICT_CALLER_SAVED for a reference come only from
-settle_ent()/settle_plan().
+If "no exit" means exit_idx == U32_MAX, as in frame_cannot_unwind(), such a
+function has no unwind_exit, so bpf_find_cleanup_pads() finds no cleanup pad
+in it.  has_cleanup_pads stays false and find_pad_code() never looks at the
+function.
 
-Those are found later in bpf_pads_settle(), which logs them directly:
+If it means no plain exit, the function is still not necessarily mixed:
 
-    plan->conflict = err;
-    if (plan->conflict) {
-            print_plan(env, i, plan);
-            return -EINVAL;
-    }
+    call g
+    unwind_goto +2
+    r0 = 0
+    unwind_exit
+    call dtor
+    unwind_exit
 
-So when the callee has no location for the handed-over pointer at one of
-its sites, or holds it on some paths only, the final log shows only
-"landing pad of ... conflict: no place has the handle on all paths" (or "...
-held on some paths only"), and the "func#%d holds the reference that its
-call hands over" line is not printed.  At log level 1 the hand_over_more()
-message is not printed either.
+The normal path is {0,1,2,3} and the pad code is {4,5}.  They share no insn,
+so the function is not mixed although it has no exit.
 
-Later commits in the series change this print_plan() in bpf_pads_settle()
-to bpf_pad_log(): c68ba30b8446 ("bpf: Log why a call is a site and which
-functions cannot be cancelled") and then 2fc97018416d ("bpf: Verify a
-cleanup pad for a frame that is cancelled").  In this commit, does the
-conflict_of_ref() branch of bpf_pad_log() do what its comment says?
+A function without a plain exit only becomes mixed indirectly: its landing
+pads that continue the function are classified as cleanup pads, and the code
+they run then overlaps the normal path.
+
+The next commit, 696e1c8c75a1 ("bpf: Emit the stub, the entry and the
+remainder of a cleanup pad"), uses cleanup_pads_mixed to decide whether a
+function clears the "cancelled" word at its first insn and gets no stubs.
+A reader who trusts this sentence would expect any function without an exit
+to take that path.
+
+The comment also contains a second paragraph that repeats the claim as "any
+pad of a function that has no exit".  b27a88cc13c8 ("bpf: End the path at a
+call of a global subprog that never returns") removes that second copy, but
+the first paragraph keeps the sentence up to c916df4614a0, the end of the
+series.
 
 
 ---
@@ -138,4 +141,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46579809730
---===============8969656407672918484==--
+--===============3335678185429316728==--
