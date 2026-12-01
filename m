@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128756;
-	b=nnqaIptSnaolQ2eLZ2cRgh1E4KdZelZoXS60bTYsfzuPbxiDhhcKxauKDc2j3Wxbigdv
-	 HyqY+5cxemZWvlDUtiaYxYd7VLqpirlj9BLI/svfzxNuP5fg50pQibOGNgS/cgJAFoQUY
-	 ZqA+Jnjv2smuHCGaAClvMe0bsfD3fhJaVuOZHA9fBCMgZQOybl8p3E5xDXygMOACQeAnX
-	 OrcVkRxZW/E0X6TaE/pdTH5jixuWShcsl2T2mWHIYz2yxfzBw6SH3tujkReF4cvqbjQch
-	 B4oTPkINEcOmJKSwaHYLRmDIPK0+dCyUIYbo4IGrVXYP1D5mCC1NwyzceisFdaKlasQ==
+	t=1796128758;
+	b=MUOzFwVRgfGVW2AMyCuB3agnkZ901gQhGCMTPUd/MTLt/KA2eEd+AJPmDUWr78qsGmcv
+	 YIe2JfdNpmKjtpvMor5/7ny3rrfJ6UJVNy70SLNuf/VgJ39nkYCEqMVal5LhWf6ydC3ht
+	 luKw1neGQkelHev45awrCL/bmyC1X0ZgC6EtRkuuLTcHQkFjHVsMhScZ4pR7K1TcoWauf
+	 av3M4a4kDSXE2KZYRAHVNqI4rZXo7VNvqrVR1vpB6zmm9lOpF9oeO7mrge8rofpll9xZk
+	 OpwkquvR+diInl7zUyJi0w9EKynyzG9bUNp7xq7N6sd63fYk7EnyrpGh+jie7G1qeNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128758;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=K6zl8YKeskOlOtznJtW97ZpUSZeVZqxKltRE18zDrXc=;
-	b=LHhu9fHiHh84jaP9eJoH9Y4K5VfIQQY1Sn6o1VDNDa0TqMm4FPKgg9F48AO8mTyidmJm
-	 qJq42UOQfnFLY9wnUQXi2CaNk2k+44zd7PVfHH/Fj0bVw/Ua3IgGbnhOxeEWulswC5RlZ
-	 +/ZLoz4YhtGwkLzez4XYuzEQVcMggVonG+43r5M2w7rRXjqO4Erp3IjJWCwODC3K3s1v1
-	 wKM+DKcWRgkd5YFJA5PxBtYMqfvvMSOfdFF+I5PBh9AX1HsdetaubHuS/V/itaHWJKNm6
-	 5kOrcmaIIDA/ERo9KchO3yoYAvaXO5XGSOC+rtqTyAUE+3EN+NX6QBJNRCaENZ5R/xQ==
+	bh=M1SYmdFe7BALv0lj9LIeV+RaNfoTb3vaTEODieEJmFo=;
+	b=WCDSvaYYTqzCDPMNXfX12S7Visbr0IkrUx29MTlXNRs98kUu8OlkI+uIZI/b8KBVDiPw
+	 f4crk4NkFHXtjy6CVAueexAMKPQNxylsaL86HavK5iZIv45goc4nick52+FitewSWqzao
+	 RBNBWWE+KGoh28exzc5SqFXdE03+R5afG/Pu9BfhpEF2uTXwZ6iYtXSeAl6U1z1JnK4GM
+	 rYvPoo999edlJ4ui13K5K9X3yugDAFqNYu6lRr500yF33HTZYm6/U74hLmJpnIYz5i4Yn
+	 QM34XDPPlyreNEZwgNUHsA9yVQY6PEVeIha5dZaJ+5OjyKfF7D6oiYFtQ82a/QhNGQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhJim6GY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crMsqrSZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92FF2606A31A;
-	Tue,  1 Dec 2026 12:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6D03606A338;
+	Tue,  1 Dec 2026 12:39:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhJim6GY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AA0C1F0089B;
-	Tue,  1 Dec 2026 12:39:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crMsqrSZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD52F1F000C1;
+	Tue,  1 Dec 2026 12:39:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796128755;
-	bh=K6zl8YKeskOlOtznJtW97ZpUSZeVZqxKltRE18zDrXc=;
+	s=k20260515; t=1796128758;
+	bh=M1SYmdFe7BALv0lj9LIeV+RaNfoTb3vaTEODieEJmFo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XhJim6GYWCzByF3IsupA0ZfQZ8HJXrQSgxWVfYYELi5mCA+J5BXsQAm/Uu5lzR4GL
-	 91OEbwdIPWnRkOX2wIhPWwXohGsBe+qIIxuggJsrB5rasCDgr3pKJ83CN5im3MsSfk
-	 D3il7lT28+qBAxqmS972drJjmKLRgqX2C+Om6F0d4IZvw6uzh4bEelfbggef2J1R/h
-	 duvqM4kOJJJpOVCsh+l72D7U9fJ2I883syYnlcI3saFduujNnICjgFuXgvVWAcRLIx
-	 M1jR1a3rYhKfPoHpQJSZEXPM9uzysgg7V9qqrqTZuV5e7JuSZOi02klKc9YdjyVUt5
-	 8DAVBLpMV07hg==
-Subject:
- Re: [PATCH net v2 1/4] libeth: xsk: Count each XDP_TX buffer on its own
+	b=crMsqrSZIHMd6ImtF1P1VAigt4kFpS4qFGNAEGECG6d42/fAUfrkqQ7RYHxdBiMwo
+	 uj+fPrGDU3odovfnkSUES/x8s3SdnxTmymKABkVfV20LsISPrc7vBJn/EKHCs2bGOn
+	 JOyBUm57KcjveMoe8D0++yonuMYjlyp/n55D4WNFu8a5iC9r/URRRLJWN8SwbpPNrF
+	 rdeEa4YRNMqE3/2U5U2RNCNsfuCxUJ7wF/gI+Hxc1soF8+FexgO6r2jVD6FLieju1A
+	 0FNFhyZNoQ91Nmm8PZWTqefe1Ku7/63RafHrNqrhAasvfpv+Y+FdeAkmJJtoodG90o
+	 4C9MCsc6G3b5w==
+Subject: Re: [PATCH net v2 2/4] xdp: Size zero-copy skbs from the data, not
+ the frame size
 From: netdev-bot+sashiko@kernel.org
 To: bjorn@kernel.org
 Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
@@ -55,11 +55,11 @@ Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
  ihor.solodrai@linux.dev, anthony.l.nguyen@intel.com,
  przemyslaw.kitszel@intel.com, intel-wired-lan@lists.osuosl.org,
  clecigne@google.com
-Date: Tue, 01 Dec 2026 12:39:13 +0000
-Message-ID: <179612875384.3146.6108168327530476978@kernel.org>
-In-Reply-To: <20261130123737.125432-2-bjorn@kernel.org>
-References: <20261130123737.125432-2-bjorn@kernel.org>
-X-sashiko-severity: High
+Date: Tue, 01 Dec 2026 12:39:16 +0000
+Message-ID: <179612875635.3146.8031227810272631513@kernel.org>
+In-Reply-To: <20261130123737.125432-3-bjorn@kernel.org>
+References: <20261130123737.125432-3-bjorn@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -75,7 +75,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -83,113 +83,105 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The patch does not repair the idpf in-flight XDP_TX count it
-  says it fixes.
+- [Medium] The commit message makes the overflow fixed by this patch look
+  narrower than it is.
 
 --
 
-libeth: xsk: Count each XDP_TX buffer on its own
+xdp: Size zero-copy skbs from the data, not the frame size
 
-This patch stops libeth from reading the XSk XDP_TX buffer count from
-the frame's shared info at flush time. Each XSk XDP_TX SQE, head or
-fragment, now counts as one completed buffer and carries its own byte
-count. The head SQE also counts the packet.
+This commit changes xdp_build_skb_from_zc() to size the skb head from the
+data instead of the XSk frame size, so long packets no longer overwrite
+the skb shared info. It also stops rounding the head and fragment copies
+up with LARGEST_ALIGN(). Heads that do not fit in a page now get a
+kmalloc'd head from __netdev_alloc_skb().
 
-> diff --git a/include/net/libeth/xdp.h b/include/net/libeth/xdp.h
-> index 898723ab62e81..66a3c4ec9967e 100644
-> --- a/include/net/libeth/xdp.h
-> +++ b/include/net/libeth/xdp.h
-> @@ -1794,12 +1794,19 @@ __libeth_xdp_complete_tx(struct libeth_sqe *sqe, struct libeth_cq_pp *cp,
->  	switch (type) {
->  	case LIBETH_SQE_XDP_TX:
->  	case LIBETH_SQE_XDP_XMIT:
-> -	case LIBETH_SQE_XSK_TX:
->  		cp->xdp_tx -= sqe->nr_frags;
->  
->  		cp->xss->packets++;
->  		cp->xss->bytes += sqe->bytes;
->  		break;
-> +	case LIBETH_SQE_XSK_TX:
-> +		cp->xss->packets++;
-> +		fallthrough;
-> +	case LIBETH_SQE_XSK_TX_FRAG:
-> +		/* One buffer per SQE, see libeth_xsk_tx_fill_buf() */
-> +		cp->xdp_tx--;
+Link: https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.com/
 
-[Severity: High]
-Does the sign of this decrement match what idpf expects?
-
-The count is now one per SQE. On the send side, though,
-libeth_xdp_tx_xmit_bulk() adds to the same counter:
-
-include/net/libeth/xdp.h:libeth_xdp_tx_xmit_bulk() {
-    ...
-	if (sq.xdp_tx)
-		*sq.xdp_tx += n;
-    ...
-}
-
-For XSk XDP_TX, idpf_xsk_tx_prep() points sq.xdp_tx at
-xdpsq->xdp_tx.
-
-On completion, idpf_xsksq_complete_slow() starts with a zeroed cp. After
-k XSk XDP_TX buffers complete, cp.xdp_tx holds (u32)-k. The driver then
-does this:
-
-drivers/net/ethernet/intel/idpf/xsk.c:idpf_xsksq_complete_slow() {
-    ...
-	xdpsq->next_to_clean = ntc;
-	xdpsq->xdp_tx -= cp.xdp_tx;
-    ...
-}
-
-That adds k to xdpsq->xdp_tx instead of subtracting it. Doesn't the
-in-flight counter then grow on both send and completion?
-
-The kernel-doc for struct libeth_cq_pp describes xdp_tx as "number of
-XDP-not-XSk frames processed", which is a positive count. In idpf/xdp.c,
-idpf_xdpsq_complete() uses the same "xdpsq->xdp_tx -= cp.xdp_tx" pattern
-with the existing "cp->xdp_tx -= sqe->nr_frags" line. The new XSk case
-copies that sign.
-
-idpf_xsksq_complete() uses this counter to choose its fast path:
-
-	if (likely(!xdpsq->xdp_tx)) {
-		tx_ntc += done_frames;
-		...
-		xsk_frames = done_frames;
-
-		goto finalize;
-	}
-
-After the first XSk XDP_TX the counter never goes back to zero, so the
-slow path is always taken. Each XDP_TX buffer adds 2 to the counter. After
-about 2^31 buffers the u32 wraps, and it can read exactly zero while
-XDP_TX SQEs are still on the ring.
-
-In that case, would the fast path pass those XDP_TX buffers to
-xsk_tx_completed() as xmit completions and never call xsk_buff_free() on
-them? Userspace would then see completion ring entries that were never
-reserved for xmit, and those UMEM buffers would leak from the pool. That
-looks like the same outcome the commit message describes: "idpf may then
-complete XDP_TX buffers as XSk xmit frames".
-
-The later patch in this series, "xsk: Keep the shared info of zero-copy
-buffers in kernel memory", leaves both cp->xdp_tx-- and
-xdpsq->xdp_tx -= cp.xdp_tx unchanged. The mismatch is still present at
-the end of the series.
-
-Would it work to have libeth return a positive count (cp->xdp_tx++ and
-cp->xdp_tx += sqe->nr_frags)? Changing the idpf consumers to += would
-also work.
-
-> +		cp->xss->bytes += sqe->bytes;
-> +		break;
->  	default:
->  		break;
->  	}
+> xdp_build_skb_from_zc() gives the skb head the frame size of the XSk
+> buffer, and the skb shared info takes the end of it. A device may fill
+> a single-buffer XSk frame to its end, so a long packet overwrites the
+> shared info of the new skb with packet data. For example, with 4K
+> chunks, MTU 3800, an xdp.frags program that returns XDP_PASS and a
+> socket bound without XDP_USE_SG, a 3814 byte frame needs 256 + 3814 +
+> 320 = 4390 bytes and gets 4096. The last patch of this series lets
+> multi-buffer pools and bpf_xdp_adjust_tail() reach the end of the
+> frame as well.
 
 [ ... ]
+
+> Reported by Clément Lecigne, and found again by an AI code review
+> agent. Reproduced only with out-of-tree code: a test module, and the
+> AF_XDP page-pool RFC on fbnic in QEMU.
+
+[Severity: Medium]
+Does this description make the overflow look harder to hit than it is?
+
+The example needs 4K chunks, MTU 3800, an xdp.frags program and a non-SG
+socket. In the baseline tree, the old xdp_build_skb_from_zc() also seems
+to overflow with a common setup:
+
+  - 2K chunks
+  - no UMEM headroom
+  - the default 1500 MTU
+  - any XDP program that returns XDP_PASS on a zero-copy queue
+
+No frags program is needed.
+
+In-tree drivers reach this function on every XDP_PASS:
+
+  ice_clean_rx_irq_zc()->xdp_build_skb_from_zc()
+  __libeth_xsk_run_pass()->xdp_build_skb_from_zc()   (idpf via libeth)
+  gve_rx_xsk_dqo()->xdp_build_skb_from_zc()
+
+The pool sizes for that setup come from here:
+
+net/xdp/xsk_buff_pool.c:xp_create_and_assign_umem() {
+    ...
+    pool->frame_len = umem->chunk_size - umem->headroom -
+        XDP_PACKET_HEADROOM;
+    ...
+    xskb->xdp.frame_sz = umem->chunk_size - umem->headroom;
+    ...
+}
+
+This gives frame_sz = 2048 and frame_len = 1792.
+
+For a pool without XDP_UMEM_SG_FLAG, xsk_pool_get_rx_frame_size() reserves
+no tailroom. It returns ALIGN_DOWN(1792, 128) = 1792, and libeth gives
+that to the device as fq->buf_len.
+
+The old code then did:
+
+    u32 truesize = xdp->frame_sz;
+    ...
+    skb = napi_build_skb(data, truesize);
+    ...
+    skb_reserve(skb, xdp->data_meta - xdp->data_hard_start);
+    memcpy(__skb_put(skb, len), xdp->data_meta, LARGEST_ALIGN(len));
+
+The system page pool returns a 2048-byte fragment. Then
+napi_build_skb()->__finalize_skb_around() puts skb->end at
+2048 - 320 = 1728.
+
+skb_reserve(256) plus __skb_put(1514) moves tail to 1770. The memcpy() of
+LARGEST_ALIGN(1514) = 1520 bytes then writes up to offset 1776.
+
+That overwrites 48 bytes of the skb_shared_info that was just initialised
+(nr_frags, frag_list, gso_*, dataref, destructor_arg). The sender of any
+full-size 1500 MTU frame controls those bytes.
+
+The new code handles this case: size = 1770, SKB_HEAD_ALIGN(1770) = 2112,
+and end = 1792. The concern is only with the changelog.
+
+Could the commit message describe the 2K chunk / standard MTU case on
+in-tree drivers and the remote memory corruption impact? It currently
+says "Reproduced only with out-of-tree code". The fuller description
+would help stable and CVE triage judge how urgent the fix is.
+
+The changelogs of the later patches in the series, "intel: Copy the exact
+length of XSk packets to skbs" and "xsk: Keep the shared info of zero-copy
+buffers in kernel memory", don't seem to cover this case either.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130123737.125432-1-bjorn%40kernel.org
