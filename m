@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796103704;
-	b=sPCTeBjFcukbD68ffy3HPkSE2IpotUhTN61ste6roU867GkR+UlUEdec+Ti3pOMCoeYZ
-	 JuoaLSCtzT+r6pfgrQzlRnO7+DGsezQK0dY2IX3qRdcZyksYIbq/cC8JZQHL2PwIgL4yM
-	 jztoZA/IzbCBQC0gVXaArBuANIhYY/6b1840R32HS8GKnC19XraCcfBTlrBMwYX+gagEh
-	 9Q9yYet99kykYlVkodI63BB7RybzCB8PJjjAu7Lt63aqFTnLpQAhp3TL7S/zWpLXo4w+T
-	 xMfQqGmakdtap5xqtB4+7lNN9IrZWhukJO7Dpm4JlDr0YcdVB9EOnHt/10390E1hvIg==
+	t=1796103707;
+	b=chKGpCSGwSU7HlriTCp3C+3NHU1BIXzoAbfyNr1jb/OMLxtsOQaUB0sjZD/9uMLVnvi7
+	 9iXuXZmQY8DWOUkcZ+vGluDkkSeIUBgYF7hHm5Q9asvGGI83ZIqbBLdsmbAhes6108GYu
+	 r0wp7uDBIAn4zvdb2MbwIo6YvpHIrwBw0wvFpQaNo0ab8Tg8mjWI6OCl8PvoJGLXJloDQ
+	 wj9Nvvy1EPbDorEm9hzbl2AMucLJKAlgjWVfTjgOvuuiiPOZ7wbmFEMgqsR33BL15M3bB
+	 7xuTp3zlevipCREqqWnXK3RQnzjpPv984xe6F83LOEBM1zild6t57jbvp3jiZz1dR0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796103704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796103707;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=fh/4E9qHCMwEaKBZOiyv7C7YCj/YkVmn/kh+x+A1uPY=;
-	b=Ghy8x363XSmb73chejCPS8lvnBVDur4euHolLiXQYzvZ7m0NGs/0HOkdisdVokECceBP
-	 56hvb9VwpxdObRMi4nwRqbn2f16Oa+RQBqb/MhFgt6ed1kmGPvP3ieN0P7KkZMDATjswd
-	 ljfq70ZgIO66brluS8HEIWB2hkrJnxTScYHIFeml8DmNHoVl4sOgK7ruiXZ3FbjxzFpCe
-	 5J6Z2Vk7UlHxh7C6vNcadrNm3/j2XAfOCW0u5weaCTRcJyAvHhpIjyfGAcAtrEaQ/6N5k
-	 oxa50BxYZYTibWWooLfNLq/fHSlcaCM/c1AXvNHPyfsaHL92Uk6gJTMNQqWkDeJuESg==
+	bh=DsvIaV5WJXKycMP+z6pQv3mxQNAQuRmovhmSjbKCV7o=;
+	b=wc4pQza+iHFsnL/FFMDPPTZf7XqFdzfrNTOpU15vQCoxPYK+0t2ZtiAdBgOPAmqfEY30
+	 BUVRs2FIYmE5hCb5Qa5cZzH4bcm8/Mr5Ito2IwPyHsfgIIHa6h6zTuy39XoU2DdxNen1u
+	 yqpUMaRQJvce+wC2PV+JRavDvYvwBGovrs24r47hwHmWxM+CG5+R26AscBuchXvaSv9f+
+	 EKmqqnU+ppPMK9sGfFI4cPWoAF8GcFqwIDVj9rvl70ON59S5ZbsGHdRmMP+yOzKBiQWlj
+	 wzjViqJDdreXXUeHwzOLkFDnYBdwvVE8ChnQ+2vR0r1UhTUcEvLqAmipWE7P2JXKEsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lR1put4o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3dS0+4L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7518C606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:41:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF0B9606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:41:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lR1put4o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84C1F1F000C1;
-	Tue,  1 Dec 2026 05:41:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3dS0+4L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7B1D1F000C1;
+	Tue,  1 Dec 2026 05:41:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796103704;
-	bh=fh/4E9qHCMwEaKBZOiyv7C7YCj/YkVmn/kh+x+A1uPY=;
+	s=k20260515; t=1796103707;
+	bh=DsvIaV5WJXKycMP+z6pQv3mxQNAQuRmovhmSjbKCV7o=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=lR1put4o+6oWhWNVpB0LZv6B4NBu0hLHpIsILb8vGWiojs6J4trhCR12BDnGJMjcQ
-	 K1M/oMcoDhxIzo55RkuOztJDpQhX3OW0wkn8IWwfHOLSWsfosSMRillNiEzfcPU8+g
-	 7w5QxFdWyQnZDWGUKDAhBLBv2O1o73RG6WmC4OcnANihabUYMn5VxpUmbbPmE7zJHc
-	 ZpsXHWHNH1OD2p7p0QurzwDiO7rwXMmZWmhXvLHrDd0kQRSCPkDvhi9y1vEPZFp2GP
-	 juh+OG6qDlbRJ2Vb5Qhu8E5RY2ItIjS/HcXoKFMZH1psQyNXpPyQ/MIPgI9G9URuc7
-	 +EjWRc5Uh3cJw==
-Content-Type: multipart/mixed; boundary="===============5178933958467668561=="
+	b=o3dS0+4LtFRxwosiwhsEW1DCWDYxpJn4OdkPk6AxXYkCjIL4F4QyqTK0xkczSZ8nF
+	 MVbKY5gMYSrSJ8TeMD998gjaOzDUIgtfak2xy2giUetsrCiuKkh4xSf42BBVSYCu/1
+	 tC7oUPOePWss9C08AGz80ApB51Tgbn2qg2n0GV8UJ368l8tkvW6JgTl4JG26W5DRmr
+	 /EgYfhvMIfAETg437eQtEqTfRQf5DfG5o6jNHQ76PhA5Slvpkoabm9FReoBwXF+npD
+	 q/x4729dKZkCJlpD3mrcDxBmgiG/N4fwUcK3As1hNeTI4/pprLlDFC74TJ2480ujev
+	 2+P9RBi/J+ZeQ==
+Content-Type: multipart/mixed; boundary="===============8237861881171521276=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,273 +49,134 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <5c1c7662068e540ceed7b077830dc1d66ae2c0a283e3684e550a871c9d561b84@mail.kernel.org>
-In-Reply-To: <41bf0d2933ec449a5c55a45416f89680de6dab1f.1796099737.git.memxor@gmail.com>
-References: <41bf0d2933ec449a5c55a45416f89680de6dab1f.1796099737.git.memxor@gmail.com>
-Subject: Re: [PATCH bpf-next v1 15/73] bpf: Add unwind_goto after calls of subprogs
+Message-Id: <1492a807f4e307d95cbb59e1d4201a7ab79da2702685bd1ebd7cfc5bd08692ce@mail.kernel.org>
+In-Reply-To: <597464264538bb260baa90d8cc6b6e600bb39c9b.1796099737.git.memxor@gmail.com>
+References: <597464264538bb260baa90d8cc6b6e600bb39c9b.1796099737.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v1 22/73] bpf: Let a may_goto that the verifier adds go to its landing pad only
 From: bot+bpf-ci@kernel.org
 To: memxor@gmail.com,bpf@vger.kernel.org
 Cc: ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  1 Dec 2026 05:41:42 +0000 (UTC)
+Date: Tue,  1 Dec 2026 05:41:45 +0000 (UTC)
 
---===============5178933958467668561==
+--===============8237861881171521276==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> bpf: Add unwind_goto after calls of subprogs
+> bpf: Let a may_goto that the verifier adds go to its landing pad only
 
 TL;DR:
-- Programs using function-table callbacks may be rejected by the verifier,
-  depending on call order, though they loaded before
-- Possible NULL write to cg.marks in mark_recursive_subprogs() on allocation
-  failure
+- Docs claim frames are cancelled, but a program's own unwind_goto after a
+  call can run its landing pad and continue
+- Fixups.c comment describes code from later commits and wrongly says each
+  site has its own pad
 
-> diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-> --- a/include/linux/bpf_verifier.h
-> +++ b/include/linux/bpf_verifier.h
-
-[ ... ]
-
-> @@ -1311,12 +1330,15 @@ struct bpf_subprog_info {
-> +	/*
-> +	 * It can leave with unwind_exit: the verifier adds the unwind_goto that its calls lack. Not
-> +	 * if a helper calls it, see subprog_cannot_unwind().
-> +	 */
->  	bool bail_unwinds: 1;
-> -	/* some call of it is not followed by unwind_goto */
-> -	bool plain_call: 1;
-> +	/* it has an unwind_exit, or a state left it with unwind_exit in this pass */
-> +	bool did_unwind: 1;
-
-The comment says a subprog that a helper calls does not get bail_unwinds.
-Is that true for a subprog whose address comes from a table of functions
-(env->func_ptrs) rather than from ld_imm64?
-
-mark_recursive_subprogs() marks only ld_imm64 callbacks as CB/BELOW_CB.  A
-subprog in env->func_ptrs gets CALLED only:
-
-	for (i = 0; i < env->func_ptr_cnt; i++) {
-		...
-			cg.marks[j] |= CALLED;
-
-So with CAP_PERFMON and an unwinding JIT it starts the pass with
-bail_unwinds set.  The program can still read the pointer from the table
-and pass it to a helper (check_func_ptr_read(), see the selftest
-callx_rodata_callback_one_of_two), and then two programs that loaded before
-this patch are now rejected:
-
-(a) The subprog is recursive (it calls itself, or it does callx and is in
-the table).  In push_callback_call() check_cb_unwind() runs before
-subprog_cannot_unwind(), and bpf_subprog_unwinds() still returns
-sub->recursive && sub->bail_unwinds.  So bpf_loop(n, table[0], ctx, 0)
-without an unwind_goto fails with "no unwind_goto after the call of
-bpf_loop()".  Before the patch the plain call that forms the recursion set
-plain_call, so bail_unwinds was false and the program loaded.
-
-(b) The subprog has a loop that gets a may_goto.  If the program first
-calls it with callx and later passes it to bpf_loop(), check_loop_guard()
--> frame_can_unwind() sees bail_unwinds and unwinds, and unwind_frame() sets
-did_unwind.  At the bpf_loop() call subprog_cannot_unwind() then fails with
-"callback cannot unwind at insn N: X() does".  If bpf_loop() comes first,
-bail_unwinds is cleared and the same subprog loads, so the result depends on
-insn order.  Before the patch, plain_callx && addr_taken set plain_call and
-the may_goto left the loop.
-
-did_unwind combines two things: the subprog has an unwind_exit of its own,
-and the verifier chose to unwind it at a site where it could have fallen
-back.  Because of that, subprog_cannot_unwind() cannot tell a real conflict
-from a choice it could undo.
-
-The commit message lists the cases that fail with "the frame cannot
-unwind".  It does not mention these two errors, and no selftest covers
-"callback cannot unwind at insn".
-
-Later commits in the series fix this.  0c46504b2d72 ("bpf: Add unwind_goto
-after helpers with a callback") removes the unwind_goto requirement from
-check_cb_unwind(), which fixes (a) for helpers that have a callback pad such
-as bpf_loop().  e25530913ac3 ("bpf: Check that a helper whose callback may
-unwind has an unwind label") makes subprog_cannot_unwind() repeat the pass
-(env->faults_late) instead of failing on did_unwind, which fixes (b).  The
-regression is present in this commit and in the commits between.
-
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
+> diff --git a/Documentation/bpf/verifier.rst b/Documentation/bpf/verifier.rst
+> --- a/Documentation/bpf/verifier.rst
+> +++ b/Documentation/bpf/verifier.rst
 
 [ ... ]
 
-> @@ -3359,12 +3359,30 @@ static int record_callx_edge(struct bpf_verifier_env *env, int caller, int calle
-> +static int subprog_cannot_unwind(struct bpf_verifier_env *env, int subprog)
-> +{
-> +	struct bpf_subprog_info *sub = &env->subprog_info[subprog];
-> +
-> +	if (sub->did_unwind) {
-> +		verbose(env, "callback cannot unwind at insn %d: %s() does\n",
-> +			env->insn_idx, bpf_subprog_name(env, subprog));
-> +		return -EINVAL;
-> +	}
-> +	sub->bail_unwinds = false;
-> +	return 0;
-> +}
+> +The pad of a function that the program called ends in ``unwind_exit``. That
+> +insn returns to the ``unwind_goto`` after the call, which jumps to the landing
+> +pad of the call in the caller. So the frames are cancelled one by one. When a
+> +callback is cancelled, its helper returns to the ``unwind_goto`` after its own
+> +call. The verifier adds the ``unwind_goto`` where the program has none.
 
-Can this reject programs that loaded before this commit, depending on the
-order in which the verifier explores the program?
+Is this description accurate when the caller has an unwind_goto of its own
+after the call?
 
-A subprog F that is reached through a function-pointer table in a frozen map
-only gets CALLED, so it has bail_unwinds when JIT unwind and CAP_PERFMON are
-available.  check_func_ptr_read() turns a single-target read of the table
-into a PTR_TO_FUNC, and ARG_PTR_TO_FUNC accepts it, so F can also be the
-callback of bpf_loop().
+check_unwound_return() returns 0 without recording a BPF_SITE_CALL when the
+program already has an unwind_goto:
 
-Consider a program that calls F directly (or through callx) and later passes
-table[0] == F to bpf_loop(), with no unwind_goto after the helper call, and
-F contains a loop with no trip count:
+    if (bpf_is_unwind_goto(&env->prog->insnsi[call_idx + 1]))
+            return 0;
 
-On the direct call, check_loop_guard() finds that frame_can_unwind() is true
-for F's frame.  push_unwind_edge() is followed by unwind_frame(), which does:
+and check_cond_jmp_op() then jumps to the program's own target:
 
-	st->unwound = sub->bail_unwinds && !frame_is_top(st);
-	...
-	sub->did_unwind |= st->unwound;
+    if (bpf_is_unwind_goto(insn)) {
+            if (!env->cur_state->unwound)
+                    return 0;
+            env->cur_state->unwound = false;
+            *insn_idx += insn->off;
 
-Later push_callback_call() runs for bpf_loop().  check_cb_unwind() returns 0
-because F neither can_unwind nor is recursive.  bpf_is_unwind_goto(insn + 1)
-is false, so subprog_cannot_unwind() runs, sees did_unwind and fails with
-"callback cannot unwind at insn N: F() does".
+So with 'call wait; unwind_goto catch; ... catch: r0 = 42; exit', where
+wait() has a loop that gets a verifier may_goto, the pad of wait() leaves
+with unwind_exit, the program's own landing pad runs, and the program
+returns 42.  It is not cancelled and does not return
+bpf_cancelled_retval().  The program's unwind_goto jumps to program code
+that can continue running, not to "the landing pad of the call in the
+caller".
 
--EINVAL is recoverable, but every pass explores in the same order and
-restores did_unwind from the snapshot, so do_check_all() ends in REJECT.
-Before the patch the plain call (or plain_callx) set plain_call, so
-bail_unwinds was false, the may_goto left the loop and the program loaded.
-If the helper call happens to be explored first, bail_unwinds is cleared and
-the same program loads.
+The same guarantee is stated in the intro of the Cancellation section ("Each
+frame of the program then releases what it holds, and the program returns a
+value that the kernel chooses") and in the glossary entry for 'cancel'.
 
-The comment says "Fails if @subprog already left at a site", but the commit
-message's list of what changes for programs that load today does not mention
-this rejection.
+Later commits in the series describe this gap: 4faf343a962e ("bpf: Add
+cancel_goto and cancel_exit, which only the verifier emits") says the
+cancellation lands in the program's landing pad, which can continue
+running, and 0d9be4be994d ("bpf: Use cancel_exit to leave a frame that the
+kernel cancels") fixes the code and rewrites this paragraph.  At this
+commit the documentation describes a guarantee that the code does not yet
+provide.
 
-The same root cause has a second effect.  subprog_cannot_unwind() clears
-bail_unwinds only for the callback itself.  The callees of such a
-function-table callback keep bail_unwinds, because nothing marks them
-BELOW_CB.  A may_goto in a callee then unwinds into the callback frame,
-where frame_can_unwind() returns false (in_callback_fn), and the program is
-rejected with "landing pad of call at N: conflict: the frame cannot unwind".
-This contradicts the commit message's statement that in a callback and in
-what it calls 'a may_goto still leaves the loop'.  A recursive
-function-table callback fails even earlier, in check_cb_unwind() ("no
-unwind_goto after the call of bpf_loop()"), because recursive &&
-bail_unwinds holds before subprog_cannot_unwind() can clear it.
-
-Later in the series, 0c46504b2d72 ("bpf: Add unwind_goto after helpers with
-a callback") stops calling subprog_cannot_unwind() for helpers that have an
-unwind label, such as bpf_loop().  e49eff9842d3 ("bpf: Cancel a program at a
-fault in arena") and e67560bb7d19 ("bpf: Cancel the program when the time of
-its own may_goto is up") change subprog_cannot_unwind() to repeat the pass
-instead of failing, and e67560bb7d19 adds stuck_frame_calls().  The
-regression still exists at this commit.
+> diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
+> --- a/kernel/bpf/fixups.c
+> +++ b/kernel/bpf/fixups.c
 
 [ ... ]
 
-> @@ -6007,55 +6023,62 @@ static int mark_recursive_subprogs(struct bpf_verifier_env *env)
-[ ... ]
->  	for (i = 0; i < env->func_ptr_cnt; i++) {
->  		j = bpf_find_subprog(env, env->func_ptrs[i].xlated_off);
-> -		if (j >= 0)
-> +		if (j >= 0) {
->  			si[j].addr_taken = true;
-> +			cg.marks[j] |= CALLED;
-> +		}
->  	}
+>  /*
+>   * Emit what the main pass decided about the sites: may_goto before the insns that it
+> - * marked, see check_loop_guard(), unwind_goto after calls, and the landing pads. It verified the
+> - * edge from the insn to where may_goto goes. What a pad does it did to the states that left the
+> - * frame at the site, see unwind_frame().
+> + * marked, see check_loop_guard(), unwind_goto after calls, and the landing pads. What a pad does it
+> + * did to the states that left the frame at the site, see unwind_frame().
+>   *
+> - *	may_goto to		or	may_goto pad
+> - *	insn				insn
+> - *					...
+> - *					last insn of the subprog
+> - *				pad:	the releases
+> - *					r0 = bpf_cancelled_retval()
+> - *					exit
+> + *	may_goto pad		before an insn of a loop, see check_loop_guard(). A may_goto
+> + *	insn			of the program that is a site jumps to its pad too.
+> + *	call foo		or an access to arena
+> + *	unwind_goto pad		or cancel_goto, or both, see insert_unwind_gotos()
+> + *	gotol pad		in place of a call of bpf_throw()
+> + *	...
+> + *	last insn of the subprog
+> + * pad:	the releases		each site has its own pad, see collect_pads()
+> + *	r0 = bpf_cancelled_retval()
+> + *	cancel_exit		or exit, see unwind_exit_insn()
 
-Can this write through a NULL cg.marks?  This loop has no check of err,
-unlike the loops around it that are guarded by !err.
+This isn't a bug, but does this diagram describe code that this commit does
+not have?
 
-bpf_call_graph_init() allocates cg->marks with kvcalloc(cnt, sizeof(u16),
-BPF_VERIFIER_GFP), and BPF_VERIFIER_GFP is GFP_KERNEL_ACCOUNT |
-__GFP_RETRY_MAYFAIL | __GFP_NOWARN, so it can fail, for example when the
-loader's memcg is at its limit:
+enum bpf_site_kind has only BPF_SITE_GUARD, BPF_SITE_RECURSION and
+BPF_SITE_CALL here, so "A may_goto insn of the program that is a site" does
+not exist yet, and the commit message says "A may_goto of the program
+itself is not changed."  There are also no arena-access sites, no
+cancel_goto, no bpf_throw() rewrite to gotol, and no BPF_CANCEL_EXIT at
+this commit; insert_unwind_gotos() emits only:
 
-	cg->marks = kvcalloc(cnt, sizeof(u16), BPF_VERIFIER_GFP);
-	if (!cg->first || !cg->marks)
-		return -ENOMEM;
+    struct bpf_insn unwind_goto = BPF_RAW_INSN(BPF_JMP | BPF_JCOND, 0, BPF_UNWIND_GOTO, 0, 0);
 
-On failure cg->marks is NULL.  Before this patch the loop only set
-si[j].addr_taken.  Now it also does 'cg.marks[j] |= CALLED;', which writes
-through NULL whenever env->func_ptr_cnt > 0.
+These arrive later in e67560bb7d19 ("bpf: Cancel the program when the time
+of its own may_goto is up"), e49eff9842d3 ("bpf: Cancel a program at a
+fault in arena"), 4faf343a962e, 8df41abc2f1f ("bpf: Make bpf_throw() cancel
+the program through landing pads") and 0d9be4be994d.
 
-resolve_func_ptrs() fills env->func_ptrs before this function runs
-(bpf_check() calls it before mark_recursive_subprogs()), for any program
-that uses callx and has a frozen map holding function offsets (this needs
-allow_ptr_leaks).  So a privileged loader under memory pressure, or with
-failslab injection, can hit a NULL write during program load instead of
-getting -ENOMEM.  The code is unchanged at the end of the series
-(c916df4614a0).  Would gating the loop on !err, or jumping to out right
-after a failed init, avoid this?
+The line "each site has its own pad, see collect_pads()" also seems to
+contradict collect_pads(), which shares a pad between sites whose insns are
+the same:
 
-[ ... ]
+    if (pad < cnt)
+            continue;
 
->  		si[s].bail_unwinds = si[s].can_unwind ||
-> -				     (s && !si[s].plain_call && !bpf_subprog_is_global(env, s) &&
-> -				      bpf_jit_supports_unwind() &&
-> -				      !bpf_prog_is_offloaded(env->prog->aux));
-> +				     (s && !bpf_subprog_is_global(env, s) &&
-> +				      env->prog->jit_requested && bpf_jit_supports_unwind() &&
-> +				      !bpf_prog_is_offloaded(env->prog->aux) && bpf_may_unwind(env) &&
-> +				      (cg.marks[s] & (CALLED | BELOW_CB)) == CALLED);
-
-Can valid programs that loaded before this patch be rejected here when a
-helper calls a callback whose address comes from a table of functions
-(env->func_ptrs) rather than from ld_imm64?
-
-CB, and through it BELOW_CB, is set only for a bpf_pseudo_func ld_imm64.  A
-subprog in func_ptrs gets only CALLED.  push_callback_call() expects such a
-callback ("might be taken in another function or read from a map, see
-check_func_ptr_read()"), and its callees do not get BELOW_CB, so they keep
-bail_unwinds too.
-
-Before this patch, any plain callx set plain_callx, which made every
-addr_taken subprog plain_call.  Their plain calls made their callees
-plain_call too.  None of them had bail_unwinds, and a may_goto there left
-the loop.  Now:
-
-1. A table-derived callback X passed to bpf_loop() calls static Y, and Y has
-a loop without a trip count.  frame_can_unwind(Y) is true, because Y has
-bail_unwinds and no reference and is not in_callback_fn.  So the guard
-unwinds Y.  The state comes back to X at the call, and
-check_unwound_arrival() runs unwind_frame(BPF_SITE_CALL).
-frame_can_unwind(X) is false because X's frame is in_callback_fn, so the
-plan gets BPF_CONFLICT_CANNOT_UNWIND and bpf_pads_settle() rejects the
-program with "conflict: the frame cannot unwind".  The commit message says
-that in a callback and in what it calls 'a may_goto still leaves the loop',
-and that does not hold here.
-
-2. If X itself contains a callx, then X -> node cnt -> X is a cycle, so X is
-recursive with bail_unwinds.  In push_callback_call(), check_cb_unwind() runs
-before the new subprog_cannot_unwind() block, bpf_subprog_unwinds(X) is
-true, and the program fails with "no unwind_goto after the call of
-bpf_loop()" before bail_unwinds can be cleared.
-
-3. If X is also reached through callx earlier in the pass, its guard unwinds
-and sets did_unwind.  The later bpf_loop(X) then fails in
-subprog_cannot_unwind() with "callback cannot unwind at insn N: X() does".
-Each pass restores subprog_info from the initial snapshot, so every pass
-repeats the same order and the program is rejected.  Whether it loads
-depends on the order of the two calls.
-
-The comment above check_cb_unwind() also still describes the old rule
-("unwinds ... when it is recursive and unwind_goto follows every call of it
-that mark_recursive_subprogs() saw").  That rule no longer decides
-bail_unwinds.
-
-Later in the series this is reworked.  0c46504b2d72 ("bpf: Add unwind_goto
-after helpers with a callback") removes CB/BELOW_CB and lets callbacks of
-helpers with an unwind label unwind.  0d9be4be994d ("bpf: Use cancel_exit to
-leave a frame that the kernel cancels") adds stuck_frame_calls(), which
-marks the callees of a frame that cannot unwind at run time and repeats the
-pass, and e49eff9842d3 ("bpf: Cancel a program at a fault in arena") makes
-subprog_cannot_unwind() repeat the pass instead of failing.  At this commit
-the rejection is real.
+That one is still the case at the end of the series.
 
 
 ---
@@ -323,4 +184,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46579809730
---===============5178933958467668561==--
+--===============8237861881171521276==--
