@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102740;
-	b=CDa6B9xSp4m7UnLXrVqdhRAPUXaInlqmbwlJf2kDdZmIGMCcxxF0kMoFNAaOKCwH6lBw
-	 pWqcCKSg2qD2eZ5OG3xnVKvYG6/wX9Cqirj6VvspLuPxLw+3XoQG9gpaCezE8yJ0uG6Fm
-	 OtOh8+fRiDhYYrUgXtM85f+o4XQ7rKglO+Rx9orF2j0Qqj6cpk7bGBw8/+kkpHlIYUG1V
-	 0neicZf8p6/4IWIbZC93C0DnUBauSPts5eJSXsAf1j3H+V2jdH1Wkiqvv4u843FJTzHlv
-	 9a5usL7MAndkc79vbRf6/SR9s7NdX/HikZKgKeXj3LpNI+icZyzl+wtNFGCvjRpKYfA==
+	t=1796102744;
+	b=ecW1sR0OlyEC5HG+yOJf6ir8i5LMJYWxqlqztmGcTWRNKdWJ24y07THiXo4YKzYzA3NF
+	 88EndrnOAjqjsfZIVpwK9cctgalCGT9Tcdp8UIEU1lx8g9R45xj7ysY/v30RhLeY80izI
+	 ZXgEGcDW+uPr4YApgrpXAY6kjQK3D9ADZldRzyDQHF/aktvKoJHWwY7hRbh2fHj4+z4sw
+	 jho+nhhRZfDyoZ7eYQtaGnP5NCjJxpUZ5ZkEjVKKL0ur53NTHbYlBKJ+nKruJsHWxg722
+	 wWB7ZN/u3+TTR3CXhA4TWhNt0TetjK1KPqLWtXtKaKNCCcjAaD+LnBhE08QhRRKn/Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102744;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=wij99yWq8kjG0652IHOaLdOI6dm0jUVQSmyj6nTatn4=;
-	b=ZhpT/n37X2Pxy6ERdHUkQhwVnhbfa7vOMWO4i0I9gCfYboG1S/XVY+PDk7JW/JslLghM
-	 Eaj0hi+B5pMSQuI5ms2lgUEIUDbQkSWYB3qgczo6E3pxUeUu/L1sw8Dkl6l1K33IqhkI8
-	 8r+OipBUjihP0snYZ89EcEhO0ROoS25Kwxpo9k6KpahQlZcuVPsTUOuZ3GL94yAcM1C57
-	 OlF6oKEwoXgQY0UC/VFnNetWdzY3a7tYc8exacbV1FST0ibsLMFRqWrZKgE3kosDtz9eo
-	 B6zyznJiMMMpRNav5EyGw1pgKDOPshGuUDxq0jCxr3vDWdPdq2JEWzTGO3U8VwdVvwg==
+	bh=fEiGvY4AaQQuFpcrJ5gpKIolfnYAlLnbRrhPji/AMjc=;
+	b=JcCq4PL2IFrfkBngeQe7X0DtV6vt7WJjc5mxCKYdnprWcAVLbigQwdcVqO7dSMt5i/0s
+	 09ZLf39bcFbDDboXKu1B9kmioYNZhOBKNmuc6fALWyxbeeLYII2E9FPWCC2RC6eiRYuAh
+	 k7Es6kuED1ihZrg7ePt3awEXtG6qqbtYF7QlCcy4af+grXZ2bceAFFkg/cm7KurbQ/cGV
+	 +islJh8va+j89AiWOnN02QimVpkC9AvNOP4Znq92GlWWFiX22BoJUcTM/qPIRN3yKFuwx
+	 VENtIC2qCeRZRl8yqOK4cLYlED6RNVcGL95zO8m4H4ngnQhmeWFPkOHk16zjrEFNnjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIxDkb8Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtC2Hrvx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9253E606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:25:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E283D606A31A
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:25:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIxDkb8Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1B3A1F00893;
-	Tue,  1 Dec 2026 05:25:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtC2Hrvx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 356661F000C1;
+	Tue,  1 Dec 2026 05:25:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796102740;
-	bh=wij99yWq8kjG0652IHOaLdOI6dm0jUVQSmyj6nTatn4=;
+	s=k20260515; t=1796102743;
+	bh=fEiGvY4AaQQuFpcrJ5gpKIolfnYAlLnbRrhPji/AMjc=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=RIxDkb8Y2iQhpVvUaHzwXg1nDUnzuqmLBreyv5nYhvjZY8FumHC+yUimHFnHnRN77
-	 ZUcKSjcShP1yeeyRKZQGEPL0UI/pFHJgwl9rJ3zGnoCQi95KUI2S53LjwewActpZje
-	 scpqxK1MFIqNwr1q4+M0guORfwvfIBgigZ1l757SCsQ2rPtPE/rnKvvt5ndoUIMjhm
-	 Ka+T5IczR8s05y7UKGsgbXqfZBgpzrzyZz1VV+s3/F50CwT3Pe5+TNhQ8GN6p2VBHY
-	 IQKk8lA3QXywE3GquwiTw5i/j3S25ghe49+Ny/TzP6a+grQyl1i9n5aTCKUxS3UU2a
-	 EJoMGnGTclg9w==
-Content-Type: multipart/mixed; boundary="===============7678179271979361862=="
+	b=mtC2Hrvxf/InmFdO8NTp7NtAHfiFsy/cj4zOrum3pO3Sdj6RelOg57BqFWd517HdP
+	 iOQcBu3HdjUEKvAWNumn5lCIkUmW9Jt2ARFHBMJ0FSGP4ExE/2DsJ9tdu2ju52Lc7w
+	 bX7FbucqylNvM6RAm1nvGwKiSIrKrRTejlT1HU05tKl/6hziNflN9fHEb2p1RSPuPZ
+	 N/Ja1ynvu2QF3pQ7GieNLGfdb4w9OhJheJPw8lUJ4PWkDJs4EKLdtTcVOAllGB4sfJ
+	 OI8PJ4VWt7qvgivnDJ6wOi2QKq0OwSsTO3x4klF3eQGiDVBxqat1klKKc9MKTCmoH9
+	 yINS0GIbaRTpw==
+Content-Type: multipart/mixed; boundary="===============0313057738562721191=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,99 +49,89 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <9605ac5fd98efc8708ea3d68cb53c476331e58e75be597ddc70321ac6744136a@mail.kernel.org>
-In-Reply-To: <90b48c3d28c7a042a23f4acd5f41fbecc048cf48.1796099738.git.memxor@gmail.com>
-References: <90b48c3d28c7a042a23f4acd5f41fbecc048cf48.1796099738.git.memxor@gmail.com>
-Subject: Re: [PATCH bpf-next v1 51/73] bpf: Log why a call is a site and which functions cannot be cancelled
+Message-Id: <f4ea6e82aa45bc09a1d55c7c0188f0741733bec1ec080654985b56eea39a1d62@mail.kernel.org>
+In-Reply-To: <cb007f163bf69529d824f96a66358f60e2e309d2.1796099738.git.memxor@gmail.com>
+References: <cb007f163bf69529d824f96a66358f60e2e309d2.1796099738.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v1 71/73] bpf: Let a struct_ops say what a cancelled program returns
 From: bot+bpf-ci@kernel.org
 To: memxor@gmail.com,bpf@vger.kernel.org
 Cc: ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  1 Dec 2026 05:25:38 +0000 (UTC)
+Date: Tue,  1 Dec 2026 05:25:42 +0000 (UTC)
 
---===============7678179271979361862==
+--===============0313057738562721191==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> bpf: Log why a call is a site and which functions cannot be cancelled
+> bpf: Let a struct_ops say what a cancelled program returns
 
-TL;DR: Verifier log may misreport why a bpf_rbtree_add comparator cannot
-unwind, blaming a missing landing pad instead of the node's fields; the
-BPF_STUCK_NO_PAD comment and commit message are inaccurate.
+TL;DR: Commit message claim that a cancelled hid_bpf program returning 0
+behaves as without a program looks inaccurate: hid-core may get a
+half-rewritten descriptor or event. Fix the changelog, or return a negative
+errno for hid_bpf?
 
-> diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-> --- a/include/linux/bpf_verifier.h
-> +++ b/include/linux/bpf_verifier.h
+> bpf: Let a struct_ops say what a cancelled program returns
+>
+> Currently a cancelled struct_ops program returns 0, or NULL for a pointer.
+> The verifier chooses the value by the program type, and all struct_ops
+> programs have one type. What 0 means is up to the member. For
+> Qdisc_ops::enqueue() it is NET_XMIT_SUCCESS, so the sender is told that
+> the packet is on its way. A cancelled enqueue() did not queue the packet,
+> and its landing pad frees the packet if the program still holds it.
+> Add a callback, ->cancelled_retval(), to struct bpf_struct_ops. The
+> verifier calls it at load time with the program, and the callback returns
+> the value for the member that the program is attached to, or 0. The value
+> becomes a constant in the program, so it must depend on nothing but the
+> member.
+> The verifier does not run check_return_code() on the value. So it asks
+> only about a member that returns an integer, for which every value is
+> accepted. A member that returns nothing or a pointer keeps 0, and so does
+> a struct_ops without the callback.
+> Implement the callback for bpf_qdisc:
+>   enqueue()   NET_XMIT_DROP
+>   init()      -ECANCELED. With 0, qdisc_create() would attach a qdisc
+>               whose init() was cancelled halfway. With the error it calls
+>               destroy() and frees the qdisc, as for any init() that fails.
+> The other struct_ops in the tree keep 0 for every member:
+> - For hid_bpf, 0 lets hid-core handle the event or the request as it does
+>   without a program.
+> - bpf_tcp_ops, smc_hs_ctrl and io_uring have no member that returns an
+>   errno.
+> [ ... ]
 
-[ ... ]
+The commit message says that for hid_bpf, 0 lets hid-core handle the event
+or the request as it does without a program. Is that accurate for
+hid_bpf_ops::hid_rdesc_fixup()?
 
-> +/* How a subprog was found to be one that cannot be cancelled, see 'stuck' of bpf_subprog_info */
-> +enum bpf_stuck_by {
-> +	BPF_STUCK_NO_PAD = 1,	/* a call passes it to a helper that has no unwind label for it */
+call_hid_bpf_rdesc_fixup() in drivers/hid/bpf/hid_bpf_dispatch.c copies the
+descriptor into ctx_kern.data, which the program rewrites in place, and then
+does:
 
-Is this description accurate for every user of BPF_STUCK_NO_PAD?
+    ret = hdev->bpf.rdesc_ops->hid_rdesc_fixup(&ctx_kern.ctx);
+    if (ret < 0)
+        goto ignore_bpf;
+    ...
+    return krealloc(ctx_kern.data, *size, GFP_KERNEL);
+  ignore_bpf:
+    kfree(ctx_kern.data);
+    return rdesc;
 
-subprog_cannot_unwind() is also called from check_kfunc_call() for the
-comparator of bpf_rbtree_add, and that kfunc does have an unwind label:
+If a cancelled rdesc_fixup returns 0, for example from a bpf_for() loop that
+ran out of time halfway through rewriting the buffer, hid-core receives the
+half-rewritten copy as the report descriptor.
 
-static bool kfunc_has_cb_pad(u32 btf_id)
-{
-        return is_bpf_rbtree_add_kfunc(btf_id);
-}
+A negative value such as -ECANCELED would take the ignore_bpf path and keep
+the original descriptor, which is what happens without a program. This is
+the same kind of case that this patch fixes for Qdisc_ops::init().
 
-The comparator is marked there because the node type has fields with
-destructors (or NMI-unsafe fields in a tracing program), not because a
-label is missing.
+hid_device_event() looks similar: with 0, hid-core processes the program's
+partly modified copy of the event (ctx_kern.data) rather than the original
+data.
 
-With BPF_HAS_CB_PADS, a level 2 log then prints "func#C cannot unwind, the
-call at N has no landing pad for it" for the bpf_rbtree_add call, which
-points at the call instead of the node type.
-
-Should the comment and the log text say that the helper or kfunc cannot
-pass on a cancelled callback, or should the bpf_rbtree_add case get its own
-stuck_by value?
-
-[ ... ]
-
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
-
-[ ... ]
-
-> @@ -3426,7 +3426,7 @@ static int subprog_cannot_unwind(struct bpf_verifier_env *env, int subprog)
->  	/* If a state left @subprog or a frame of it made a call before, the pass is repeated. */
->  	env->faults_late |= did_unwind || ((sub->soft_unwinds || sub->made_calls) && !sub->stuck);
->  	sub->bail_unwinds = false;
-> -	sub->stuck = true;
-> +	bpf_subprog_set_stuck(sub, BPF_STUCK_NO_PAD, env->insn_idx);
->  	return 0;
->  }
-
-subprog_cannot_unwind() always records BPF_STUCK_NO_PAD, and the commit
-message says the resulting line means "the call hands the function to a
-helper that has no unwind label for it".
-
-That is only true for the push_callback_call() caller, which calls it when
-!insn_has_cb_pad(insn).  The two callers in the is_bpf_rbtree_add_kfunc()
-branch of check_kfunc_call() mark the comparator because dropping the node
-would run field destructors (or NMI-unsafe code), even though
-bpf_rbtree_add has an unwind label:
-
-check_kfunc_call()
-    if (is_bpf_rbtree_add_kfunc(meta.func_id)) {
-        /* When the comparator unwinds, the kfunc drops the node at its
-         * unwind label. ...
-        err = subprog_cannot_unwind(env, meta.subprogno);
-
-These calls run before push_callback_call() -> stuck_frame_calls(), so a
-comparator that is not yet stuck gets BPF_STUCK_NO_PAD, and the log claims
-a missing landing pad when the real reason is the node's fields.
-
-Could this use a separate enum value for the rbtree_add cases, or wording
-that does not claim a missing label?
-
-[ ... ]
+This patch does not change hid behaviour, and no later commit in the series
+adds a hid_bpf callback. Could the changelog state this correctly?
+Alternatively, should hid_bpf return a negative errno from a cancelled
+hid_rdesc_fixup()?
 
 
 ---
@@ -149,4 +139,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46579809730
---===============7678179271979361862==--
+--===============0313057738562721191==--
