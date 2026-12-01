@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100026;
-	b=IdcdYk9SLjTMTDov1FjNnh6AzkwAM4li82r0u1I9XbQcIoBs0Bww0Xp4IV/iQocpplv+
-	 g+KVQK9BiuFF+kpYO5FxaUnBYH9ShDZQIUs3o1Gn3CRFvf54VblnsUB3PosKmj91fqWwW
-	 ETIU5MEePjGndzLrzbB4yZwBwgPcgpQqPMQV5g7a1GsbnggVdX3JYP1YDTd/rmmdloHhr
-	 BwEcXm/d0SG6ZUS6W15S7xTb0Mhyikvwidakdcxo4RZ3izJnBTIEf5DgWaOTWzKOxQ0jo
-	 htDbbWoypNOOaP73VQREV+NmyZNJRhKgmiNsjh+iQ9NpPyP/NfR+S4LMNs7SJOG5VUg==
+	t=1796100029;
+	b=THegO8mberbvgMGxJMJ1sXlDvS0dYp+sv7ipWzWyvwwv9lu9umq0E7qhRIrrBofQdzXC
+	 o4cRYmMSLfOd0TvZQV71/7kSIbUZRX6fxYkckjht0v2R+sVUnaSfSBMJczjp6qJ4Utta3
+	 r1elFhJgFeglHFBE4XucmRVRtUmgcCnyrhTYi0LJhOZBq78jnuiM2FGfrJDeoYXLnJPJn
+	 ivVQy10Bt/vSbp1Yl8UY7zf8RHa27/8AS4AImxvh0Satm2GavZdbdma9xI3KJZm3YGl+C
+	 Qh1/AyRb1cHkoUa6E6pgMYxM07Ap8U2LS3JQv4JbeOumNlNIyZP2f8GPShdGSv2zIoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100029;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=srGRz+ZhCNMAUQgeKyzJUU1c239/JL8WHuC4oExo9Cw=;
-	b=ycQcT25pzpTtYUvsaeaLXKpudBA8+ntCTzsUW1Aii45eUspxH3W1Cnsd1Mq4s2lmk87b
-	 C06yR+uHNi6Mhq/b9bOX+7L23EC993jAgtNbZW5I5VaXYv5gPRrHrkLZqj+zNWbZTFcd1
-	 FcRvw2FBqLE608ptGlwfLNVrNujoNQHZdIw8YtjpB2JVfNA5BR5uyEVpGKmcQUFtnwnu5
-	 kp1MDhHXD4o/MNWVefZDeovO6jG1XiuuZdu9qDfO0Krec50eq2G4W1GahmT1sC5gC6umF
-	 md6xlvWCZak7A3Fsk849ZuR+sDldO555qecaU+WZUJd1sT0k6+tNBfvuJb0IC6aAhWQ==
+	bh=OgcbLenOci0x1Hg20HbKs1BxPuyCc0qfAsjMwSqX+gs=;
+	b=XZ5JaXnHt1iRws8rcSvvbnVOvRQ+H3VnO+OIxZEUGY3YVRJ08dAqsBJ4UhxNMcHEIBTi
+	 n0IfjCkhRNacWKWOv58/pY+X6BaSiUkoQ21anD5s2GrtbanOOsHpofCR9xq5psxJHyXbx
+	 NT4N2sPTQACVUnTU0i8WJviLOyNz2zgd1h774lDVaMRnsQYfEQIHdGRXZD7M5CRExz5Il
+	 hOEqq8nBFNJSesRPz73GTnerDvvrYkO+xm1dj70RCI8/YvSHEq4tF+rT68Cx3O7IWcVRR
+	 V7BmOu4VKB5dYxQfL9R8sfVMZCYTwVdfynf5DUDYflDuPxXyIyJ1rY+sedphOb/UMsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H3W0nidY;
-	arc=none smtp.remote-ip=74.125.231.134
-Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EH+i4b1S;
+	arc=none smtp.remote-ip=74.125.231.203
+Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D38606A320
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:40:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D38606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FF6B606A327
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 04:40:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FF6B606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H3W0nidY
-Received: by mail-oo2-f6.google.com with SMTP id 46e09a7af769-8629eb92bebso3903519a34.1
-        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:40:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EH+i4b1S
+Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-5716f65170dso2339223b6e.0
+        for <bpf@vger.kernel.org>; Mon, 30 Nov 2026 20:40:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796100025; x=1796704825; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796100028; x=1796704828; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=srGRz+ZhCNMAUQgeKyzJUU1c239/JL8WHuC4oExo9Cw=;
-        b=H3W0nidY2jQnqtttdMRu3p4h5l7de42NDeTyWuIkkDoLkDwk9Zi+Y7jnB8AhPANgTD
-         uO8PHXBqtt6tyUQZz7c3pjGkPsQixdBmI8jB31vwDS+mn8QdewbL/DldQiMPE7As3Egy
-         hnRx/lAUccRMZLLYdYB+0NDh/lKHRJnUVWXaXqLnHbgkt/yNOWKkZlyL2y7lyx5BxmQp
-         tPHj89FT9hUi5XoG3PZkLqHR/pbYQ0PDmEPH0UpD2RIWRvGbGRowHwAcc6F77+kUEdE+
-         zLtUozefWIHmNCwVAfRxL86ntgpqZD0WpSQ+wEKEzbgyUg8+9ms2+sfPMFJIE4FTGKX6
-         J9QQ==
+        bh=OgcbLenOci0x1Hg20HbKs1BxPuyCc0qfAsjMwSqX+gs=;
+        b=EH+i4b1SRBh6kOVylUlprv2Iy2J9kglO6eSQ3/pEcvz4qEGFLDJczPBJ+Za0MhKkUR
+         CIvurcAOeATdDYkGwtgLyZV8bEQUhR69/lJXpSfNLtXRY9lEnxCAnLo2vLd/eZb/L1c7
+         TmuVVWJmpaiFvoEZfl/vMiBSH4rV6jxmE08nuUdfvFoN2fM2yrKO9EEHzRZPDGxq6Dnd
+         22y+LR+kHLMWcIynzKOqsm1TsleFh6driGgRF5hOKf5K/WJ//ubZVoXT1fpKhLp1e5TE
+         CYdJ1FKFYZGFmX/envNNbMFugi4UOFkEIgMgA0oURr4GD+E2kUPZWTvwJYCB9C8vGOuo
+         c0rw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796100025; x=1796704825;
+        d=1e100.net; s=20260707; t=1796100028; x=1796704828;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=srGRz+ZhCNMAUQgeKyzJUU1c239/JL8WHuC4oExo9Cw=;
-        b=skZeu/ZmdZa6VHZ6W9ttkmMPpT05qem8t7muwkDJSKcsiYhaKrHbpOwJhSdI5e80h9
-         kPRaiRXEzNYDo8a/6ppPfeApokyhf0gM1+k5AHNQHDLY/OGGpwvWy1nBYSJFtX6BdB1X
-         zjWzOHfATEOEl7lg/CXF0Jon8h9nhFaq3SlIqA/1tM6UtQEnbxqykDDhl4B7Vqk6yZMz
-         ji+fFjSP8UcThmuQY+NSDuUdqVHCNP7s7sEm1ds4PPcGTuBzkeCnIqkovXpDuV9UPFHT
-         nrBmfvEWesG9WZV58Zf5eqEKpevWwWu/bHHddntQ+kumnS62h0Ytum/nGdukLMBYWf32
-         dspQ==
-X-Gm-Message-State: APuU4Z+HJE7OmW4tg3wSeADAcRSGC2YnOFeIiG1UWT+8qAg1TQ3WmRNG
-	WmrzCqrE56BhTIQ1OiLsdmhxxNM/Y+LEgSLx4am1Z5+FVcdyv2OS8ojSkdNBfqJcz9Q=
-X-Gm-Gg: AZFdTZfSKLLj6RyEBECpAU1vMhsIWXmUtIHJ29JwVQpdU+NPUDg5wpDGTC2T2HFy7Lw
-	GNQtpMyslC/tSF4KjZc08tSwmgd5S8DajDNscm+GPSIe0HrMsukrT+w+gGOKAkRZc4/9ZMtryb8
-	x1DO0qqBHHqvnI6DQ833Lv+1F0RBrCByhlfGy8OuwemiVmv/7wP4Q6t/8ger1wX6tPKECtF8SLa
-	gCtRqiWSXwkQDFkm0KJ7FSK3K3BZqWtTf0UU+BiViCfNLY6Gy33lK6cZWGjCFCAaK/vHDvXNgR+
-	iXj8rmK0qkAX/DzPaEe3Z19HrusnAsegzpE00WwHZ2FfxKZOkrC6paZaa+eX874Lzh0dN5x8XQL
-	Gr+jeFgBihBwbchVxQ40lQSstx6OB6xvqlavnWliolB+6U2JxzdWKuSEWm02RQ8Qjt2oS6kyt8N
-	BKMFJvMoRtp6VG+6P9kWtYHATlq3zawJdnnJjk3f0u0MhqSs47slhLBJiP221tabSlX7antBmA4
-	PtFyShrdJgBNfVXuPWhfRHUAQjU5t03El7S7Ypvuv5cK0RPcI9cidLJxYj/mM8wCZ+Kk3Hq1pzH
-	W56Vry9FAmjdosXq3LFNgqxo8SPieuylqkiTBTD+rrvbtx0l5cGVyY2KPgWz9Z0UjrzjcAC1zXx
-	j51sUiKWm+Re82M5RWBeKaCvXn1LzBDsjNXo=
-X-Received: by 2002:a05:6830:4391:b0:862:cc8d:abc5 with SMTP id 46e09a7af769-86315979136mr38384872a34.12.1796100025192;
-        Mon, 30 Nov 2026 20:40:25 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:a::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8639242b7eesm9450699a34.24.2026.11.30.20.40.22
+        bh=OgcbLenOci0x1Hg20HbKs1BxPuyCc0qfAsjMwSqX+gs=;
+        b=N0wyyNI3us9jOb1BCRSmY/WYdXaBrR/L7Lj0aEplLLXbmj7KoxOsd4kwXzJWb7x9GU
+         cgqYXpO6s06Pdk34AP4EG63c+EiGt0KpE/UdVquuvq7OYzhg4nr+ck9iz9IJlMw+Xddt
+         JLmjNfk4BhnXIx/gNlRRVRV1tw6hr+QgGMYgiFaUvgXcAbZxB93A+JyaMDSbyBdYe5gZ
+         FrOvLzHq1n3X4FxWzCjoY0LB9QdOAihiTMVk08bsoAAVoNnKtSHjpEfVndyMua51peHY
+         YWDb+wmVJbsPB45f716thjy1AU2cf+vSkBGW+tF9sSzBBJP51JKJYfpd7GSnAE+YYwVj
+         UHyw==
+X-Gm-Message-State: APuU4Z/fuB/gtLza2rgtiHZe5OkZp/OqmmGsV+FbNVPw6fzAjiHl0hQc
+	y5TZR0VX7fIKvpWYGrmYr/MzwrUy0gJWh1w6/uPcKwLla1s/VhDdofqGpC5XzY0ZHck=
+X-Gm-Gg: AZFdTZewteO2dfqn7NYKDaPgf7ycDgcNWfshOaeLRRKqB94Dif3png8YSmaoX38ia3O
+	Y8exd3UwnBeJ+3I96Qg5PuMwyO5PNcuV6gvt4AgTA0grL3Jg5D3afDWTUYB5hGOfXNOHtyKJydC
+	BZ2dnp5DAZ4jSfMklyF1FHl/7EaKDu5IHcivKu8nWBUyEKxXy6509cask0mATo9ah8QV+Kjet9V
+	rwsgCkb0d9p6+ijUn8GOOC/5D7BPI3PWT5Vcy2EhYr3Dp7WGbD4Yb7+0MU6VQOgy64Bk3bVXjeC
+	VwnEFWLzM+FxK7k/zfAPzNRhmD/nrkGngnaAabpmJ3o2vY5/qo2ONa7jKdtAo/wudErjlaWznaJ
+	jvPVAL/ap607UZy12WxDbgUq1b1SC+8F8zorfyFnU/FJKn/DEdppbdX9/m1+PlyI5AYf6Vdny0l
+	Mk0nFuvSVY3whVjwNKDnH3brM33KUge1h6LHRK3sMrHmxDO1ABt8/xYANG4Sw/KONkXn/FKm6mx
+	L6weP6w76qKxbHSrdEwOQoad7+Qeg1311Imxn7bpP4PpIRFfpIRcwkUe201TIwiMik7b8wk6A0U
+	tQd1wxGezm8LSyAk716ZMZV3fY7UvEYBNTI9/nKqIipvfzTezZSuZ9mPjBV7m/sTP78wHqRurHf
+	FFXBjjIBml7PPEI1ppDq49TVM2ooo2YWH
+X-Received: by 2002:a05:6808:6412:b0:574:17be:1add with SMTP id 5614622812f47-57a09c0fbe9mr36111184b6e.14.1796100028256;
+        Mon, 30 Nov 2026 20:40:28 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff::])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a31929223sm26703392b6e.1.2026.11.30.20.40.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:40:23 -0800 (PST)
+        Mon, 30 Nov 2026 20:40:27 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 10/73] bpf: Let the comparator of bpf_rbtree_add unwind
-Date: Tue,  1 Dec 2026 05:38:37 +0100
-Message-ID: <aec7ac0ce4f324555b22aee0e3953a24d6fbbfc8.1796099737.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 11/73] bpf: Let a state leave its frame at may_goto without an exit insn
+Date: Tue,  1 Dec 2026 05:38:38 +0100
+Message-ID: <06b67b943e30f8edcee49a59217a91114cd882d9.1796099737.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1796099737.git.memxor@gmail.com>
 References: <cover.1796099737.git.memxor@gmail.com>
@@ -103,289 +103,389 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12373; h=from:subject:message-id; bh=EM8CoSqv504Yqd7mkMmbXQZ1TNEo2JhkcYo28P6bQ9E=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb06N+Hl9393X5WQvV2ZEVMlnvE3s5xZ5Mn29kdXj6JYp YYIdpSwMYlwMsmKKLCX/9zEZn6j8HWi7jBtmDisTyBAGLk4BmAjXYYa/YlxhvpOqL2tpTtN+8GBNuO 7WZ3sF1lSv/v2Qv2pJqSffI0aGJsE/8yMnvStaOc36m+3pL+unzwhJ3KNSMleWd+rl4unHWQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=16905; i=memxor@gmail.com; h=from:subject:message-id; bh=31a5JHen4JWtQaU3aqPihtGa1BOvyxbIuvyo32CZr9s=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZvPb47o8mKxKybFutIMHJtu5hrfTDB4t8P16u1rs+QWhrc2 xl3pKGVhEONikBVTZCn5v4/J+ETl70DbZdwwc1iZQIYwcHEKwERUGxj+qVS+1MrZN/uTh9L25X/Dt5 zYonPuF9v1q9/937i9jl4SJMrwz3BuRfgzUeuDlu7HA7Rvvpy/dvr7xV2votcdTHhUrhiSyAkA
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-Currently the verifier rejects a comparator of bpf_rbtree_add() that can
-unwind, because the kfunc has no unwind label. Give bpf_rbtree_add() and
-bpf_rbtree_add_impl() one, and add them to kfunc_has_cb_pad().
+From: Alexei Starovoitov <ast@kernel.org>
 
-When the comparator unwinds, the node is not in the tree, and the program
-has let go of it: the kfunc consumes the node whichever way it returns. So
-at the label the kfunc drops the node and leaves with the R0 of the
-comparator. The lock of the tree is the caller's and stays held.
+When the time of a program is up, a may_goto of the verifier ends its
+function where it can, with 'r0 = 0; exit' or 'r0 = 0; unwind_exit'. The
+verifier emits these insns after the main pass. Currently, in the main
+pass, an exit insn that the function happens to have (bail_insn) stands
+for them:
 
-In the kfuncs:
+  before                          after
+     may_goto --.                    may_goto --> unwind_frame()
+     ...        | R0 = 0             ...
+     exit     <-'                    exit
 
-- The node is unlinked before the drop, by clearing node->owner. If
-  somebody else holds a reference, the node survives the drop, and with
-  its owner still poisoned every later add would refuse it.
-- Both kfuncs get the body inlined, because the label has to be in the
-  function that the BPF code called. A call from bpf_rbtree_add_impl() to
-  bpf_rbtree_add() is a tail jump on x86-64 but a real call on arm64.
-- Both return long instead of int, which would cut the R0 of the
-  comparator to 32 bits. The change shows in BTF. libbpf takes integers
-  of any width as compatible, so a program that declares int still loads.
+The edge on the left is not in the control flow graph, so constant folding
+has a special case for it. And one exit insn cannot stand for code that
+first releases what the frame holds, which later patches emit there.
 
-In the verifier, the second visit of the call after the comparator
-unwound releases the reference to the node, where a return turns it into
-a non-owning reference. It also invalidates all non-owning references,
-as an unlock does, because the comparator was given the node as one and
-may have unwound with it in R0.
+Add unwind_frame(). It does to the state what an exit does, at the
+may_goto, and passes on what remains as an exit does: to the caller, to
+the calls that wait for a function that is verified separately, or
+nowhere if the kernel called the frame. The stack check of a recursive
+function exits its frame the same way.
 
-The drop at the label runs the destructors of the fields of the node,
-under the lock of the tree. So when the comparator can unwind
-(bpf_subprog_unwinds()), the verifier rejects two kinds of programs:
+Remove bail_insn. Its other users take exit_idx, an exit insn or else a
+call of bpf_throw(). A function with neither still cannot be exited this
+way. If a check of the exit fails, for example the range of the return
+value, the error is recorded at the may_goto. Tests that pin a state at an
+exit insn, or the number of processed insns, change with that.
 
-- A tracing program that can run in NMI context, on a type with NMI
-  unsafe fields. That is the rule of bpf_obj_drop().
-- Any program, on a type with a list head, an rb root or a referenced
-  kptr. Under a lock a program can call nothing that releases an object,
-  and the drop must not do what the program could not. The destructor of
-  a list head, for example, takes the lock in the node, and all
-  bpf_spin_locks of a cpu keep the irq flags in one per-cpu word:
-
-    bpf_spin_lock(&tree_lock)            word = flags of the program
-      bpf_rbtree_add(), the comparator unwinds
-        bpf_obj_free_fields(node)
-          bpf_spin_lock(&node->lock)     word = 'off'
-          bpf_spin_unlock(&node->lock)
-    bpf_spin_unlock(&tree_lock)          restores 'off', irqs stay off
-
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- kernel/bpf/helpers.c  | 55 ++++++++++++++++++++++++----------
- kernel/bpf/verifier.c | 69 ++++++++++++++++++++++++++++++++++++++-----
- 2 files changed, 100 insertions(+), 24 deletions(-)
+ include/linux/bpf_verifier.h                  |  7 +-
+ kernel/bpf/const_fold.c                       | 11 +--
+ kernel/bpf/failing_path.c                     |  5 +-
+ kernel/bpf/liveness.c                         |  6 +-
+ kernel/bpf/precision.c                        |  4 +-
+ kernel/bpf/verifier.c                         | 82 +++++++++++++++----
+ .../selftests/bpf/progs/verifier_equations.c  |  2 +-
+ .../selftests/bpf/progs/verifier_stack_ptr.c  |  2 +-
+ .../selftests/bpf/progs/verifier_trip_count.c | 10 +--
+ 9 files changed, 88 insertions(+), 41 deletions(-)
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index 7b3e10a4a97e..bc6f2a8da05e 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -2,6 +2,7 @@
- /* Copyright (c) 2011-2014 PLUMgrid, http://plumgrid.com
-  */
- #include <linux/bpf.h>
-+#include <linux/bpf_unwind.h>
- #include <linux/btf.h>
- #include <linux/bpf-cgroup.h>
- #include <linux/cgroup.h>
-@@ -2832,17 +2833,20 @@ __bpf_kfunc struct bpf_rb_node *bpf_rbtree_remove(struct bpf_rb_root *root,
- 	return (struct bpf_rb_node *)n;
- }
- 
--/* Need to copy rbtree_add_cached's logic here because our 'less' is a BPF
-- * program
-+/*
-+ * Need to copy rbtree_add_cached's logic here because our 'less' is a BPF
-+ * program. The unwind label has to be in the function that the BPF code
-+ * called, so the body is inlined into both kfuncs.
-  */
--static int __bpf_rbtree_add(struct bpf_rb_root *root,
--			    struct bpf_rb_node_kern *node,
--			    void *less, struct btf_record *rec, u64 off)
-+static __always_inline long __bpf_rbtree_add(struct bpf_rb_root *root,
-+					     struct bpf_rb_node_kern *node,
-+					     void *less, struct btf_record *rec, u64 off)
- {
- 	struct rb_node **link = &((struct rb_root_cached *)root)->rb_root.rb_node;
- 	struct rb_node *parent = NULL, *n = &node->rb_node;
- 	bpf_callback_t cb = (bpf_callback_t)less;
- 	bool leftmost = true;
-+	u64 r0;
- 
- 	/* node->owner != NULL implies !RB_EMPTY_NODE(n), no need to separately
- 	 * check the latter
-@@ -2855,7 +2859,8 @@ static int __bpf_rbtree_add(struct bpf_rb_root *root,
- 
- 	while (*link) {
- 		parent = *link;
--		if (cb((uintptr_t)node, (uintptr_t)parent, 0, 0, 0)) {
-+		bpf_call_cb(cb, node, parent, 0, 0, 0, r0, unwound);
-+		if (r0) {
- 			link = &parent->rb_left;
- 		} else {
- 			link = &parent->rb_right;
-@@ -2867,6 +2872,17 @@ static int __bpf_rbtree_add(struct bpf_rb_root *root,
- 	rb_insert_color_cached(n, (struct rb_root_cached *)root, leftmost);
- 	WRITE_ONCE(node->owner, root);
- 	return 0;
-+
-+unwound:
-+	/*
-+	 * The comparator left with unwind_exit. The node is not in the tree, and
-+	 * the caller has let go of it: unlink it for whoever else holds it, as
-+	 * bpf_rb_root_free() does, and drop it, as the error path above does.
-+	 */
-+	smp_store_release(&node->owner, NULL);
-+	__bpf_obj_drop_impl((void *)n - off, rec, false);
-+	bpf_unwind_leave();
-+	return r0;
- }
- 
- /**
-@@ -2880,25 +2896,32 @@ static int __bpf_rbtree_add(struct bpf_rb_root *root,
-  * Insert @node into @root using @less. The verifier rewrites @meta and @off;
-  * BPF programs do not set them.
+diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
+index 3f6de7caa0ad..2d214bc24db1 100644
+--- a/include/linux/bpf_verifier.h
++++ b/include/linux/bpf_verifier.h
+@@ -1229,7 +1229,6 @@ struct bpf_subprog_info {
+ 	/* some call of it is not followed by unwind_goto */
+ 	bool plain_call: 1;
+ 	u8 code_stack_args;
+-	int bail_insn; /* an exit of it, for the main pass. -1 if there is none */
+ 	u16 stack_arg_cnt; /* incoming + max outgoing */
+ 	u16 max_out_stack_arg_cnt;
+ };
+@@ -2209,10 +2208,10 @@ struct bpf_iarray *bpf_insn_successors(struct bpf_verifier_env *env, u32 idx);
+  * Where the program goes from may_goto and from the checks that the verifier adds:
+  * - May_goto before a jump goes where the jump goes, with the registers and the stack
+  *   as they are before the jump. bpf_insn_successors() has that edge.
+- * - A subprog that is out of budget goes to bail_insn, an exit. No such edge.
++ * - A subprog that is out of budget is left at once, see unwind_frame(). No insn of it follows.
+  * - May_goto before the header of a loop goes to where the loops around it are left: from
+- *   @idx to what is returned here, -1 if there is none. No such edge either. The registers
+- *   and the stack are what they are before @idx.
++ *   @idx to what is returned here, -1 if there is none. No such edge. The registers and the
++ *   stack are what they are before @idx.
   *
-- * Return: 0 on success, or %-EINVAL if @node is already linked in a tree.
-+ * Return: 0 on success, or %-EINVAL if @node is already linked in a tree. If
-+ * @less unwinds or is cancelled, the kfunc drops @node and leaves the same way,
-+ * with the R0 of @less.
-  */
--__bpf_kfunc int bpf_rbtree_add(struct bpf_rb_root *root,
--			       struct bpf_rb_node *node,
--			       bool (less)(struct bpf_rb_node *a, const struct bpf_rb_node *b),
--			       struct btf_struct_meta *meta,
--			       u64 off)
-+__bpf_kfunc notrace long bpf_rbtree_add(struct bpf_rb_root *root,
-+				struct bpf_rb_node *node,
-+				bool (less)(struct bpf_rb_node *a, const struct bpf_rb_node *b),
-+				struct btf_struct_meta *meta,
-+				u64 off)
- {
- 	struct bpf_rb_node_kern *n = (void *)node;
+  * The main pass looks at the states that go there. What is computed from the graph before
+  * the main pass has to take these edges into account where the main pass relies on it:
+diff --git a/kernel/bpf/const_fold.c b/kernel/bpf/const_fold.c
+index 1524166cf6db..1a7e521a4b92 100644
+--- a/kernel/bpf/const_fold.c
++++ b/kernel/bpf/const_fold.c
+@@ -267,14 +267,11 @@ int bpf_compute_const_regs(struct bpf_verifier_env *env)
  
- 	return __bpf_rbtree_add(root, n, (void *)less, meta ? meta->record : NULL, off);
- }
-+NOKPROBE_SYMBOL(bpf_rbtree_add);
+ 		for (r = 0; r < MAX_BPF_REG; r++)
+ 			ci_in[start][r] = unknown;
+-		/*
+-		 * The subprog gets there from where it is out of budget too, see
+-		 * push_unwind_exit(). That is not an edge of the graph.
+-		 */
+-		for (r = 0; r < MAX_BPF_REG && env->subprog_info[i].bail_insn >= 0; r++)
+-			ci_in[env->subprog_info[i].bail_insn][r] = unknown;
+ 	}
+-	/* The same from the head of a loop to where the loop is left, once the loops are known. */
++	/*
++	 * The program gets from the head of a loop to where the loop is left, once the loops are
++	 * known. That is not an edge of the graph.
++	 */
+ 	for (i = 0; i < insn_cnt; i++) {
+ 		t = bpf_head_guard_target(env, i);
+ 		for (r = 0; r < MAX_BPF_REG && t >= 0; r++)
+diff --git a/kernel/bpf/failing_path.c b/kernel/bpf/failing_path.c
+index 677ec4236226..26469e41f04a 100644
+--- a/kernel/bpf/failing_path.c
++++ b/kernel/bpf/failing_path.c
+@@ -70,9 +70,10 @@ static int compute_hops(struct bpf_verifier_env *env)
+ 				/* see check_loop_guard() and check_recursion_guard() */
+ 				if (aux->guard_place)
+ 					changed |= shorter_via(prec, n, aux->guard_to);
++				/* the function is left there, see unwind_frame() */
+ 				if ((aux->guard_place || (sub[s].cycle && n == sub[s].start)) &&
+-				    sub[s].bail_insn >= 0)
+-					changed |= shorter_via(prec, n, sub[s].bail_insn);
++				    sub[s].exit_idx != U32_MAX)
++					changed |= shorter(&prec->hops_to_exit[n], 0);
+ 				if (!bpf_calls_function(env, n))
+ 					continue;
+ 				t = bpf_insn_callee(env, n);
+diff --git a/kernel/bpf/liveness.c b/kernel/bpf/liveness.c
+index f6456e5be5fd..4d04d17603ae 100644
+--- a/kernel/bpf/liveness.c
++++ b/kernel/bpf/liveness.c
+@@ -2991,10 +2991,10 @@ int bpf_compute_live_registers(struct bpf_verifier_env *env)
+ 		 */
+ 		insn_aux[i].zext_dst = def32 >= 0 && (mask_hi(out) & BIT(def32));
+ 	}
+-	/* the exit that stands for 'r0 = 0; exit' may be dead code, see push_unwind_exit() */
++	/* unwind_frame() compares states at this exit of the subprog, which may be dead code */
+ 	for (i = 0; i < env->subprog_cnt; i++)
+-		if (env->subprog_info[i].bail_insn >= 0)
+-			insn_aux[env->subprog_info[i].bail_insn].live_regs_before |=
++		if (env->subprog_info[i].exit_idx != U32_MAX)
++			insn_aux[env->subprog_info[i].exit_idx].live_regs_before |=
+ 				BIT(BPF_REG_0) | (bpf_ret_reg_pair(env, i) ? BIT(BPF_REG_2) : 0);
  
--__bpf_kfunc int bpf_rbtree_add_impl(struct bpf_rb_root *root, struct bpf_rb_node *node,
--				    bool (less)(struct bpf_rb_node *a, const struct bpf_rb_node *b),
--				    void *meta__ign, u64 off)
-+__bpf_kfunc notrace long bpf_rbtree_add_impl(struct bpf_rb_root *root, struct bpf_rb_node *node,
-+				     bool (less)(struct bpf_rb_node *a, const struct bpf_rb_node *b),
-+				     void *meta__ign, u64 off)
- {
--	return bpf_rbtree_add(root, node, less, meta__ign, off);
-+	struct btf_struct_meta *meta = meta__ign;
-+	struct bpf_rb_node_kern *n = (void *)node;
-+
-+	return __bpf_rbtree_add(root, n, (void *)less, meta ? meta->record : NULL, off);
- }
-+NOKPROBE_SYMBOL(bpf_rbtree_add_impl);
- 
- __bpf_kfunc struct bpf_rb_node *bpf_rbtree_first(struct bpf_rb_root *root)
- {
+ 	/*
+diff --git a/kernel/bpf/precision.c b/kernel/bpf/precision.c
+index f2ef763684f4..225dabbd4e70 100644
+--- a/kernel/bpf/precision.c
++++ b/kernel/bpf/precision.c
+@@ -920,9 +920,9 @@ int bpf_compute_deps(struct bpf_verifier_env *env, unsigned long *masks,
+ 			s = env->subprog_topo_order[k];
+ 			bits = prec->func[s].words * BITS_PER_LONG;
+ 			for (i = sub[s].postorder_start; i <= sub[s + 1].postorder_start; i++) {
+-				/* it can be dead code, see push_unwind_exit() */
++				/* it can be dead code, see unwind_frame() */
+ 				idx = i < sub[s + 1].postorder_start ? env->cfg.insn_postorder[i] :
+-				      sub[s].bail_insn;
++				      sub[s].exit_idx;
+ 				if (idx < 0)
+ 					break;
+ 				bitmap_zero(in, bits);
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index ca8e6fad617d..35126b785f1f 100644
+index 35126b785f1f..36024c4df4af 100644
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
-@@ -11467,10 +11467,9 @@ static bool helper_has_cb_pad(enum bpf_func_id func_id)
+@@ -196,7 +196,7 @@ struct bpf_verifier_stack_elem {
+ 	 * and after processing instruction 'prev_insn_idx'
+ 	 */
+ 	struct bpf_verifier_state st;
+-	int insn_idx;
++	int insn_idx; /* -1: the state leaves its frame at 'prev_insn_idx', see unwind_frame() */
+ 	int prev_insn_idx;
+ 	bool again;	/* see bpf_flow_deliver() */
+ 	struct bpf_verifier_stack_elem *next;
+@@ -3373,17 +3373,12 @@ static int check_unwind_insns(struct bpf_verifier_env *env)
+ 	bool seen = false;
+ 	int i;
+ 
+-	for (i = 0; i < env->subprog_cnt; i++)
+-		env->subprog_info[i].bail_insn = -1;
+-
+ 	for (i = 0; i < env->prog->len; i++, insn++) {
+ 		if (bpf_is_ldimm64(insn)) {
+ 			i++;
+ 			insn++;
+ 			continue;
+ 		}
+-		if (insn->code == (BPF_JMP | BPF_EXIT))
+-			bpf_find_containing_subprog(env, i)->bail_insn = i;
+ 		if (bpf_is_unwind_exit(insn)) {
+ 			bpf_find_containing_subprog(env, i)->can_unwind = true;
+ 			seen = true;
+@@ -6078,7 +6073,7 @@ static int mark_recursive_subprogs(struct bpf_verifier_env *env)
+ 				si[s].has_tail_call ? "tail calls" : "LD_ABS");
+ 			break;
+ 		}
+-		if (si[s].bail_insn < 0) {
++		if (si[s].exit_idx == U32_MAX) {
+ 			verbose(env, "recursive %s() has no exit\n", bpf_subprog_name(env, s));
+ 			break;
+ 		}
+@@ -11780,8 +11775,11 @@ static void hide_returned_stack_ptrs(struct bpf_verifier_env *env, u32 nregs,
  	}
  }
  
--/* The kfunc calls its callback with a pad. None yet. */
- static bool kfunc_has_cb_pad(u32 btf_id)
- {
--	return false;
-+	return is_bpf_rbtree_add_kfunc(btf_id);
- }
- 
- static bool insn_has_cb_pad(struct bpf_insn *insn)
-@@ -15928,10 +15927,23 @@ static int check_special_kfunc(struct bpf_verifier_env *env, struct bpf_call_arg
- 
- static int check_return_code(struct bpf_verifier_env *env, int regno, const char *reg_name);
- 
+-/* The current state is at exit of a function that is verified on its own. */
+-static int exit_func_on_its_own(struct bpf_verifier_env *env)
 +/*
-+ * Does freeing an object of this type run code that a program may not call under a lock? The
-+ * destructors of a list head and of an rb root take the bpf_spin_lock in the object, and the
-+ * destructor of a kptr releases another object. No other field runs code when it is freed.
++ * The current state leaves a function that is verified separately.
++ * @exit_idx: the exit insn that the state is at, or else any exit of the function.
 + */
-+static bool obj_free_runs_dtor(const struct btf *btf, u32 btf_id)
-+{
-+	const struct btf_struct_meta *meta = btf_find_struct_meta(btf, btf_id);
-+
-+	return meta && btf_record_has_field(meta->record,
-+					    BPF_GRAPH_ROOT | BPF_KPTR_REF | BPF_KPTR_PERCPU);
-+}
-+
- static int check_kfunc_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
- 			    int *insn_idx_p)
++static int exit_func_on_its_own(struct bpf_verifier_env *env, int exit_idx)
  {
--	bool sleepable, rcu_lock, rcu_unlock, preempt_disable, preempt_enable;
-+	bool sleepable, rcu_lock, rcu_unlock, preempt_disable, preempt_enable, nmi_prog;
- 	enum bpf_prog_type prog_type = resolve_prog_type(env->prog);
- 	struct bpf_reg_state *regs = cur_regs(env), unwound_r0;
- 	const char *func_name, *ptr_type_name;
-@@ -16049,11 +16061,12 @@ static int check_kfunc_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
- 	if (err)
+ 	struct bpf_verifier_state *state = env->cur_state;
+ 	struct bpf_func_state *callee = state->frame[0];
+@@ -11801,7 +11799,7 @@ static int exit_func_on_its_own(struct bpf_verifier_env *env)
  		return err;
  
-+	nmi_prog = is_tracing_prog_type(prog_type) ||
-+		   /* is_tracing_prog_type() for now doesn't cover non-iterator tracing progs. */
-+		   (prog_type == BPF_PROG_TYPE_TRACING && env->prog->expected_attach_type != BPF_TRACE_ITER
-+		    && !env->prog->sleepable);
- 	if ((is_bpf_obj_drop_kfunc(meta.func_id) ||
--	     is_bpf_percpu_obj_drop_kfunc(meta.func_id)) && (is_tracing_prog_type(prog_type) ||
--	     /* is_tracing_prog_type() for now doesn't cover non-iterator tracing progs. */
--	     (prog_type == BPF_PROG_TYPE_TRACING && env->prog->expected_attach_type != BPF_TRACE_ITER
--	      && !env->prog->sleepable))) {
-+	     is_bpf_percpu_obj_drop_kfunc(meta.func_id)) && nmi_prog) {
- 		struct_meta = btf_find_struct_meta(meta.arg_btf, meta.arg_btf_id);
- 		if (struct_meta && btf_record_has_nmi_unsafe_fields(struct_meta->record)) {
- 			verbose(env, "%s cannot be used in tracing programs on types with NMI unsafe fields\n",
-@@ -16073,6 +16086,33 @@ static int check_kfunc_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
- 	}
+ 	account_current_path(env);
+-	err = bpf_flow_exit(env, state, env->insn_idx);
++	err = bpf_flow_exit(env, state, exit_idx);
+ 	return err ?: PROCESS_BPF_EXIT;
+ }
  
- 	if (is_bpf_rbtree_add_kfunc(meta.func_id)) {
-+		/*
-+		 * The pad of the kfunc drops the node when the comparator
-+		 * unwinds, the destructors of its fields included, which is a
-+		 * bpf_obj_drop() under the rule above. The comparator unwinds
-+		 * from the check of its recursion too, see check_cb_unwind().
-+		 */
-+		if (bpf_subprog_unwinds(&env->subprog_info[meta.subprogno]) && nmi_prog) {
-+			struct_meta = btf_find_struct_meta(meta.arg_btf, meta.arg_btf_id);
-+			if (struct_meta && btf_record_has_nmi_unsafe_fields(struct_meta->record)) {
-+				verbose(env,
-+					"%s with a comparator that unwinds cannot be used in tracing programs on types with NMI unsafe fields\n",
-+					func_name);
-+				return -EINVAL;
-+			}
-+		}
-+		/*
-+		 * The drop runs under the lock of the tree, where a program can call nothing that
-+		 * releases an object, so no destructor of a field may run. A list head's would take
-+		 * the lock in the node, and bpf_spin_locks of a cpu share one word for irq flags.
-+		 */
-+		if (bpf_subprog_unwinds(&env->subprog_info[meta.subprogno]) &&
-+		    obj_free_runs_dtor(meta.arg_btf, meta.arg_btf_id)) {
-+			verbose(env,
-+				"%s with a comparator that unwinds cannot be used on types that take a lock when freed\n",
-+				func_name);
-+			return -EINVAL;
-+		}
- 		err = push_callback_call(env, insn, insn_idx, meta.subprogno,
- 					 set_rbtree_add_callback_state);
- 		if (err) {
-@@ -16179,11 +16219,24 @@ static int check_kfunc_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
- 	}
+@@ -20669,7 +20667,7 @@ static int process_bpf_exit_full(struct bpf_verifier_env *env,
+ 	struct bpf_func_state *cur_frame = cur_func(env);
  
- 	if (is_bpf_list_push_kfunc(meta.func_id) || is_bpf_rbtree_add_kfunc(meta.func_id)) {
--		ref_convert_owning_non_owning(env, regs[BPF_REG_2].id);
-+		id = regs[BPF_REG_2].id;
- 		struct_meta = btf_find_struct_meta(meta.arg_btf, meta.arg_btf_id);
- 		err = record_call_fixup(env, regs[BPF_REG_2].var_off.value, struct_meta);
- 		if (err)
- 			return err;
-+		/*
-+		 * If the comparator unwound, the node is not in the tree and the kfunc has dropped
-+		 * it. The comparator got the node as a non-owning reference and may have unwound
-+		 * with it in R0, so all non-owning references are invalidated.
-+		 */
-+		if (env->cur_state->unwound) {
-+			invalidate_non_owning_refs(env);
-+			err = release_reference(env, id);
-+			if (err)
-+				return err;
-+		} else {
-+			ref_convert_owning_non_owning(env, id);
-+		}
- 	}
+ 	if (!exception_exit && !env->cur_state->curframe && env->cur_state->instance_id)
+-		return exit_func_on_its_own(env);
++		return exit_func_on_its_own(env, env->insn_idx);
  
- 	if ((is_kfunc_call(&meta, special_kfunc_list[KF_bpf_dynptr_slice]) ||
+ 	/* We must do check_reference_leak here before
+ 	 * prepare_func_exit to handle the case when
+@@ -21545,7 +21543,8 @@ static bool state_can_unwind(struct bpf_verifier_env *env, const struct bpf_veri
+ 	const struct bpf_subprog_info *sub = &env->subprog_info[frame->subprogno];
+ 	bool top;
+ 
+-	if (sub->bail_insn < 0)
++	/* unwind_frame() needs an insn at which the state leaves the function. */
++	if (sub->exit_idx == U32_MAX)
+ 		return false;
+ 	if (st->acquired_refs != frame->entry_refs ||
+ 	    st->active_rcu_locks != frame->entry_rcu_locks ||
+@@ -21576,8 +21575,7 @@ static bool guard_reads_unset_reg(struct bpf_verifier_env *env,
+ 
+ /*
+  * The current frame leaves with 0 in place of the result: with unwind_exit if the subprog
+- * can do that, with exit otherwise. The insns are added when the main pass is over. Until
+- * then an exit that the subprog has stands for them.
++ * can do that, with exit otherwise. The insns are added when the main pass is over.
+  */
+ static int push_unwind_exit(struct bpf_verifier_env *env)
+ {
+@@ -21587,7 +21585,7 @@ static int push_unwind_exit(struct bpf_verifier_env *env)
+ 
+ 	if (env->cur_state->speculative)
+ 		return 0;
+-	branch = push_stack(env, sub->bail_insn, env->insn_idx, false);
++	branch = push_stack(env, -1, env->insn_idx, false);
+ 	if (IS_ERR(branch))
+ 		return PTR_ERR(branch);
+ 	branch->unwound = sub->bail_unwinds;
+@@ -21680,6 +21678,54 @@ static int check_loop_guard(struct bpf_verifier_env *env)
+ 	return err;
+ }
+ 
++/*
++ * The current frame of @st is left at @insn_idx, where the program has no exit: the verifier
++ * emits one after the main pass. @st->unwound tells which one. No insn stands for it in the
++ * main pass. What an exit does to a state is done to @st here, and what is left of @st goes
++ * where the frame returns to, through the worklist like every other state. @st is taken.
++ */
++static int unwind_frame(struct bpf_verifier_env *env, struct bpf_verifier_state *st, int insn_idx)
++{
++	struct bpf_func_state *frame = st->frame[st->curframe];
++	struct bpf_verifier_state *cur = env->cur_state;
++	int cur_idx = env->insn_idx, err;
++	bool print_state;
++	u32 cnt;
++
++	if (env->log.level & BPF_LOG_LEVEL2)
++		verbose(env, "from %d to %s of func#%d\n", insn_idx,
++			st->unwound ? "unwind_exit" : "exit", frame->subprogno);
++	env->cur_state = st;
++	env->insn_idx = insn_idx;
++	if (!st->curframe && st->instance_id) {
++		/*
++		 * The states that leave the function are compared as if they were at one exit, so
++		 * leave the loops first. A recursion is not left, see loop_stack_pop().
++		 */
++		cnt = frame->loop_stack_cnt &&
++		      frame->loop_stack[0].loop->kind == BPF_LOOP_RECURSION;
++		if (frame->loop_stack_cnt != cnt) {
++			leave_loops(frame, cnt);
++			bpf_equations_clean(env, st);
++		}
++		err = exit_func_on_its_own(env, env->subprog_info[frame->subprogno].exit_idx);
++	} else {
++		err = process_bpf_exit_full(env, &print_state, false);
++	}
++	if (err == INSN_IDX_UPDATED)
++		err = bpf_flow_deliver(env, st, env->insn_idx, insn_idx, false);
++	else if (err == PROCESS_BPF_EXIT)
++		err = 0;
++	else if (err < 0 && st->frame[0])
++		/* the check of an exit failed for this state, see flow_apply_exit() */
++		err = min(bpf_flow_edge_unproven(env, st, insn_idx, err), 0);
++	env->cur_state = cur;
++	/* On an error env->insn_idx stays at the site, where the error is recorded. */
++	if (err >= 0)
++		env->insn_idx = cur_idx;
++	return err;
++}
++
+ /* Deliver the states that the insn pushed: to their next insn, or out of their frame at a site. */
+ static int flow_drain(struct bpf_verifier_env *env)
+ {
+@@ -21688,7 +21734,11 @@ static int flow_drain(struct bpf_verifier_env *env)
+ 
+ 	while ((elem = env->head)) {
+ 		env->head = elem->next;
+-		if (!err)
++		if (err)
++			;
++		else if (elem->insn_idx < 0)
++			err = unwind_frame(env, &elem->st, elem->prev_insn_idx);
++		else
+ 			err = bpf_flow_deliver(env, &elem->st, elem->insn_idx,
+ 					       elem->prev_insn_idx, elem->again);
+ 		bpf_free_verifier_state(env, &elem->st, false);
+diff --git a/tools/testing/selftests/bpf/progs/verifier_equations.c b/tools/testing/selftests/bpf/progs/verifier_equations.c
+index e88d6ff0ca8e..66786aae3664 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_equations.c
++++ b/tools/testing/selftests/bpf/progs/verifier_equations.c
+@@ -1433,7 +1433,7 @@ __naked void name(void)							\
+ 	:: __imm(bpf_get_prandom_u32) : __clobber_all);			\
+ }
+ 
+-STEPS(steps_one_walk, __success __log_level(4) __msg("processed 15 insns"), "")
++STEPS(steps_one_walk, __success __log_level(4) __msg("processed 14 insns"), "")
+ /* the last write gives r6 its value again, and one path goes around that write */
+ STEPS(steps_wrong_guess,
+       __failure __msg("invalid write to stack"),
+diff --git a/tools/testing/selftests/bpf/progs/verifier_stack_ptr.c b/tools/testing/selftests/bpf/progs/verifier_stack_ptr.c
+index d030a8c52da5..8ec967ce8258 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_stack_ptr.c
++++ b/tools/testing/selftests/bpf/progs/verifier_stack_ptr.c
+@@ -603,7 +603,7 @@ __msg("R7=fp(smin=smin32=-64,smax=smax32=-8")
+ __msg("R7=fp-16 R8=fp-16 loop_stack=5")
+ /* back-edge state goes no further because {-16} is within [-72, -16]. */
+ __msg("from 8 to 5: pruned")
+-__msg("processed 16 insns")
++__msg("processed 15 insns")
+ __naked void stack_ptr_subrange_in_loop(void)
+ {
+ 	asm volatile ("					\
+diff --git a/tools/testing/selftests/bpf/progs/verifier_trip_count.c b/tools/testing/selftests/bpf/progs/verifier_trip_count.c
+index d298db135aad..70a2a549f115 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_trip_count.c
++++ b/tools/testing/selftests/bpf/progs/verifier_trip_count.c
+@@ -2098,8 +2098,8 @@ __msg("1: (15) if r0 == 0x3 goto pc+2")
+ __msg("1: R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=2,{{.*}})")
+ __msg("2: (07) r0 += 1                       ; R0=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=3,{{.*}})")
+ __msg("3: (05) goto pc-3")
+-/* or 0: pass 0 takes the edge of may_goto */
+-__msg("from 1 to 4: R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,{{.*}}step=0+3)")
++/* the edge of may_goto that pass 0 takes does not go through the exit */
++__msg("from 1 to 4: R0=3")
+ __msg("4: (95) exit")
+ __msg("processed 5 insns")
+ __naked void pre_cond_je1(void)
+@@ -2238,7 +2238,7 @@ __log_level(2)
+ __flag(BPF_F_TEST_STATE_FREQ)
+ __msg(RANGE("1", "R0", 0, 3))
+ __msg("loop at 1 has trip count 4{{$}}")
+-__msg("4: R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,{{.*}}step=0+3)")
++__msg("4: R0=3")
+ __naked void pre_cond_je32(void)
+ {
+ 	asm volatile ("					\
+@@ -5664,14 +5664,14 @@ __naked void threshold_after_inner_loop(void)
+ 	:: __imm(bpf_ktime_get_ns), __imm_addr(a1m) : __clobber_all)
+ 
+ SEC("socket")
+-__success __log_level(4) __msg("processed 12 insns")
++__success __log_level(4) __msg("processed 11 insns")
+ __naked void unknown_sum_body_once(void)
+ {
+ 	SUM_FROM("r0");
+ }
+ 
+ SEC("socket")
+-__success __log_level(4) __msg("processed 24 insns")
++__success __log_level(4) __msg("processed 23 insns")
+ __naked void known_sum_three_trips(void)
+ {
+ 	SUM_FROM("0");
 -- 
 2.53.1-Meta
 
