@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796166172;
-	b=K4d0Ll6z+eprA73yr77bN6gvVqp1vhNC/9c48eVq9I4zhKkQsP7PLr5L+jTSglPTUBXj
-	 FPsiCZY/0GlL2wdGHVZnuhrM8ukiRbRODzOycr54evo1pAdPxku1vihv3YKYTar09HJQd
-	 Cs8xVzj3HkuSYZa/GKNJ7AVDVhHmZOAyrhUtLh9IGz2IL+y0qQPyDCu8PUHENuiW0I1II
-	 X1eryoYlMhUa3yWlLrnEt5lKtrmpPzde2X0/z/JIxUnbeqjqe6zK/JCnxG64g6o89Wv4g
-	 udwLf00eP9/TIxzqRFEhfTM9zndjrJWY3uaZrr6DZPijEkZsX+21JrgONrX8mrq669w==
+	t=1796166176;
+	b=Ncnek+SD1vLHwQDsoAlrT4lNNqgmR9wqgHDYfeTi4KMSE8V+wJ4KdI6NqQP1GgXrHUkQ
+	 wpRaRFQQuypm5yR2P0y4dUCH8T3m6Qf+Yu5gbORBeSlrC1uRM6wZB8jRk1d/UpId9vLuc
+	 GBXh65T3dnlolQRF5RQYf5u/EeoyfVR+h6uSmi/XgvDpY8aULKEWHDmsb8K3XITEZCyFq
+	 X9RWB6elIS5MdKnT9qA905DNdSUWpRjmBPu8zGVlV6zM1/9BOS8AmyBCmirOSli5aCgNo
+	 Py/avJXExTg9vJxGJMN8opG9qkGV42R6Wrw6zS0QNo5uYw2QvCMrbErnznFCeDYQe2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796166172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796166176;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HZZcqDbDwKflXm79fcCn40NKDlJKrXzk0y0pRuq2Uws=;
-	b=hbWGG2P2mZzaFjx2V08DWDgfo65cI1Lu9UqMBwal+MUBNWsZ/+PqXIdGNNQZd5MnU1XE
-	 OFJRgZ+xSmoC9AQG3xX5xDmKgA5ONEXJKrzQxMUw43SnYiPFxBa3qmsuk3ugfEgecd2cg
-	 kpKwMQd+uLhAThq94Sa5HSw5/q9wcubo7jpI2ZnH1QgtEMKsOP0NKBcBVCJmUAPRo7IqJ
-	 yonlCQAvfKqhNNcctmBkcuDGbR/1UuvgdqI6j2/D1AB0oiopaeJ2Ez2XvQ+flgyYzEJuI
-	 WIuLwbjsHGgd3+1syYMQ4DlYkiaUw8PRkZxJLAFsjAHrfJhcaH4MKL8B4ZZDVB/EcLg==
+	bh=vBa2LoiHOC2KUzAPtZVR+UUBl+9h4HXK3vbl3+RRPeU=;
+	b=FnzrkVjUKcctI86nYoFO/lpJWfMlcWrPBPPVc85fIDRdh3r1TuIw6GoNsMqQ//kvC9jT
+	 gN1gNZC/JTNVH4orL5Pw+A83T8qQ99nimG7pM6ViO/iyQoCIRgn9tfswKWhBBAL4f3cqF
+	 C5T7by5m109YU83R5omGo7Tk9An/MGTGNDp7e6yhqYfaF5/EBmcLXXQaVebeRS+e+8sN8
+	 LPbF94CJNWq4YxmWt4xgHuoFgw/jCymSsUANGNNA7/BGfmnth2SLAaG0hTt8uRwjsmPEN
+	 WLgWYvfapXNw+8PKefDFKep4denaXPc2GDrft+uZaCXKS1dHP74oHjibSkwiy9NnNlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJDd3+2N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNyg+zlT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5A52606A31A;
-	Tue,  1 Dec 2026 23:02:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246F4606A31A;
+	Tue,  1 Dec 2026 23:02:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJDd3+2N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60B5B1F0089A;
-	Tue,  1 Dec 2026 23:02:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNyg+zlT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 819DC1F00898;
+	Tue,  1 Dec 2026 23:02:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796166172;
-	bh=HZZcqDbDwKflXm79fcCn40NKDlJKrXzk0y0pRuq2Uws=;
+	s=k20260515; t=1796166175;
+	bh=vBa2LoiHOC2KUzAPtZVR+UUBl+9h4HXK3vbl3+RRPeU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cJDd3+2N605HNa4HznjEiPEz+p4FLr+hm+fer9V9uL56A1XUJA8/XHIw1wKSatnOg
-	 l08Yx4q5UjDg/7yw8vYIv16aOxwrjfzZigygOTL8nKVtcX3uxV4oKmkkr/B2wzOI59
-	 HYXKMdbJAOfNlOg4DvsOgcsDyFdUnpbmGx/nUr6tXwdxAO05bSWn+Bgr5k+k+wT/Ky
-	 C+HjbuRM7bISbUxDj2u+juOccdeaN1ur9BMeeg4ybVFMBdZ5U/1ZgRWdo5ukW+BXp1
-	 PJNDVqxNgjrytkgGHmNNmJZ6MjrxtzHciyH9MXlbrO0ERrHGk1EcGCbOF4jtTz8hbD
-	 Vx6q72nZzElsg==
+	b=mNyg+zlTmbFNU++TO1EZm3N6Axeu4MyKHJPgTrGYZWVADCv4VsmrYCqIBNRpI0tGk
+	 86ojkf3vLppzUvMU4a1Pn1mFwPnIUdhOtwn+P8b1sRiRnmPlUp5ec3oL768iSwK+oN
+	 0X9Po97imFBmbDqFBkXuuwVbKjgA8IG8bZNcyGQ1qQlrM7nYHriYwuZKZ7m4BmPldq
+	 XPYniESY1S4sUJyjirflw5V5zRACEM0XCazNbl5H1FldsJ8paOpV50zUfIcL65oKvM
+	 j7RWsEPYgFcrgtyI8/b3JDne1AXwqNoM5VjuCe3Tr8X4keWbgEjYtty5ma52DeQB5y
+	 qJm/7m+iCiXjw==
 From: Andrii Nakryiko <andrii@kernel.org>
 To: bpf@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
@@ -49,11 +49,10 @@ Cc: catalin.marinas@arm.com,
 	peterz@infradead.org,
 	jolsa@kernel.org,
 	rostedt@goodmis.org,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>
-Subject: [PATCH bpf-next v3 1/3] arm64: perf: Don't report the caller twice in caller-regs callchains
-Date: Tue,  1 Dec 2026 15:02:45 -0800
-Message-ID: <20261201230247.73877-2-andrii@kernel.org>
+	Andrii Nakryiko <andrii@kernel.org>
+Subject: [PATCH bpf-next v3 2/3] selftests/bpf: Add stacktrace_ips test for tracepoint
+Date: Tue,  1 Dec 2026 15:02:46 -0800
+Message-ID: <20261201230247.73877-3-andrii@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261201230247.73877-1-andrii@kernel.org>
 References: <20261201230247.73877-1-andrii@kernel.org>
@@ -68,84 +67,117 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-perf_arch_fetch_caller_regs() sets regs->pc to the return address of
-the function it is used in (CALLER_ADDR0) and points regs->regs[29] at
-that function's own frame record, whose saved LR is that same return
-address. The arm64 unwinder reports regs->pc and then unwinds from the
-frame record at x29, so the caller shows up twice at the top of every
-kernel callchain built from perf_fetch_caller_regs(): tracepoint
-events, software events emitted by __perf_sw_event_sched()
-(context-switches, cgroup-switches, cpu-migrations), and
-bpf_get_stack() and bpf_get_stackid() in tracepoint, raw tracepoint,
-tp_btf and fentry/fexit programs. E.g., for a tracepoint program
-attached to sched_process_fork:
+Add a tp subtest that checks the stack captured by bpf_get_stack()
+from a tracepoint program, recorded only for the test's own process.
+Depending on static calls and inlining, the stack may or may not have
+__traceiter_bpf_testmod_test_read in front of bpf_testmod_test_read,
+so accept both. Also check that the entry after it differs: x86
+kernels without commit 6d08340d1e35 ("Revert "perf/x86: Always store
+regs->ip in perf_callchain_kernel()"") report the tracepoint's caller
+twice.
 
-  __traceiter_sched_process_fork+0x44
-  __traceiter_sched_process_fork+0x44
-  kernel_clone+0x250
-  ...
-
-x86 tells such regs apart in perf_callchain_kernel() with
-perf_hw_regs(): perf_arch_fetch_caller_regs() sets regs->flags to 0,
-while hardware-saved RFLAGS always has X86_EFLAGS_FIXED set, and
-regs->ip is not reported for regs that fail the check.
-
-Mark these regs on arm64 by setting pstate to PSR_MODE_EL1t, which
-exceptions taken from the kernel never have (the kernel runs in EL1h,
-or EL2h with VHE). For regs with that mode, kunwind_stack_walk() steps
-to the frame record at x29 before reporting anything, so the unwind
-starts from the LR saved there and regs->pc is not reported.
-
-regs->pstate of software events emitted by __perf_sw_event_sched(),
-which BPF perf_event programs see in bpf_perf_event_data::regs, changes
-from PSR_MODE_EL1h to PSR_MODE_EL1t.
-
-x86 had the same duplicate entry, fixed by commit 6d08340d1e35
-("Revert "perf/x86: Always store regs->ip in perf_callchain_kernel()"").
-
-Fixes: 5b09a094f2fb ("arm64: perf: Fix callchain parse error with kernel tracepoint events")
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
 ---
- arch/arm64/include/asm/perf_event.h | 3 ++-
- arch/arm64/kernel/stacktrace.c      | 6 ++++++
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ .../selftests/bpf/prog_tests/stacktrace_ips.c | 54 +++++++++++++++++++
+ .../selftests/bpf/progs/stacktrace_ips.c      | 13 +++++
+ 2 files changed, 67 insertions(+)
 
-diff --git a/arch/arm64/include/asm/perf_event.h b/arch/arm64/include/asm/perf_event.h
-index ee45b4e77347..7c5ab65d0590 100644
---- a/arch/arm64/include/asm/perf_event.h
-+++ b/arch/arm64/include/asm/perf_event.h
-@@ -13,11 +13,12 @@
- #define perf_arch_bpf_user_pt_regs(regs) &regs->user_regs
- #endif
- 
-+/* PSR_MODE_EL1t marks these regs for kunwind_stack_walk() */
- #define perf_arch_fetch_caller_regs(regs, __ip) { \
- 	(regs)->pc = (__ip);    \
- 	(regs)->regs[29] = (unsigned long) __builtin_frame_address(0); \
- 	(regs)->sp = current_stack_pointer; \
--	(regs)->pstate = PSR_MODE_EL1h;	\
-+	(regs)->pstate = PSR_MODE_EL1t;	\
+diff --git a/tools/testing/selftests/bpf/prog_tests/stacktrace_ips.c b/tools/testing/selftests/bpf/prog_tests/stacktrace_ips.c
+index da42b00e3d1f..a03d4c10c469 100644
+--- a/tools/testing/selftests/bpf/prog_tests/stacktrace_ips.c
++++ b/tools/testing/selftests/bpf/prog_tests/stacktrace_ips.c
+@@ -137,6 +137,58 @@ static void test_stacktrace_ips_raw_tp(void)
+ 	stacktrace_ips__destroy(skel);
  }
  
- #endif
-diff --git a/arch/arm64/kernel/stacktrace.c b/arch/arm64/kernel/stacktrace.c
-index 3ebcf8c53fb0..8c79de126116 100644
---- a/arch/arm64/kernel/stacktrace.c
-+++ b/arch/arm64/kernel/stacktrace.c
-@@ -357,6 +357,12 @@ kunwind_stack_walk(kunwind_consume_fn consume_state,
- 		if (task != current)
- 			return -EINVAL;
- 		kunwind_init_from_regs(&state, regs);
-+		/*
-+		 * With perf_arch_fetch_caller_regs() the PC is a copy of the
-+		 * LR in the frame record at FP. Start from that record.
-+		 */
-+		if (processor_mode(regs) == PSR_MODE_EL1t && kunwind_next(&state))
-+			return -EINVAL;
- 	} else if (task == current) {
- 		kunwind_init_from_caller(&state);
- 	} else {
++static void test_stacktrace_ips_tp(void)
++{
++	__u64 traceiter_addr, read_addr, *ips;
++	struct stacktrace_ips *skel;
++	struct ksyms *ksyms = NULL;
++	struct ksym *ksym;
++	int i;
++
++	skel = stacktrace_ips__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "stacktrace_ips__open_and_load"))
++		return;
++
++	if (!skel->kconfig->CONFIG_UNWINDER_ORC) {
++		test__skip();
++		goto cleanup;
++	}
++
++	skel->bss->my_pid = getpid();
++
++	skel->links.tp_test = bpf_program__attach(skel->progs.tp_test);
++	if (!ASSERT_OK_PTR(skel->links.tp_test, "bpf_program__attach"))
++		goto cleanup;
++
++	trigger_module_test_read(1);
++
++	ksyms = load_kallsyms_local();
++	if (!ASSERT_OK_PTR(ksyms, "load_kallsyms_local"))
++		goto cleanup;
++	traceiter_addr = ksym_get_addr_local(ksyms, "__traceiter_bpf_testmod_test_read");
++	read_addr = ksym_get_addr_local(ksyms, "bpf_testmod_test_read");
++
++	/*
++	 * Depending on static calls and inlining, __traceiter_bpf_testmod_test_read
++	 * may or may not be in front of bpf_testmod_test_read.
++	 */
++	ips = skel->bss->tp_ips;
++	ksym = ksym_search_local(ksyms, ips[0]);
++	if (!ASSERT_OK_PTR(ksym, "ksym_search_local"))
++		goto cleanup;
++	i = ksym->addr == traceiter_addr ? 1 : 0;
++
++	ksym = ksym_search_local(ksyms, ips[i]);
++	if (!ASSERT_OK_PTR(ksym, "ksym_search_local"))
++		goto cleanup;
++	ASSERT_EQ(ksym->addr, read_addr, "stack_cmp");
++	ASSERT_NEQ(ips[i], ips[i + 1], "stack_dup");
++
++cleanup:
++	free_kallsyms_local(ksyms);
++	stacktrace_ips__destroy(skel);
++}
++
+ static void test_stacktrace_ips_kprobe(bool retprobe)
+ {
+ 	LIBBPF_OPTS(bpf_kprobe_opts, opts,
+@@ -238,6 +290,8 @@ static void __test_stacktrace_ips(void)
+ 		test_stacktrace_ips_kprobe_multi(true);
+ 	if (test__start_subtest("raw_tp"))
+ 		test_stacktrace_ips_raw_tp();
++	if (test__start_subtest("tp"))
++		test_stacktrace_ips_tp();
+ 	if (test__start_subtest("kprobe"))
+ 		test_stacktrace_ips_kprobe(false);
+ 	if (test__start_subtest("kretprobe"))
+diff --git a/tools/testing/selftests/bpf/progs/stacktrace_ips.c b/tools/testing/selftests/bpf/progs/stacktrace_ips.c
+index 6830f2978613..df10ef3cb14d 100644
+--- a/tools/testing/selftests/bpf/progs/stacktrace_ips.c
++++ b/tools/testing/selftests/bpf/progs/stacktrace_ips.c
+@@ -53,6 +53,19 @@ int rawtp_test(void *ctx)
+ 	return 0;
+ }
+ 
++__u64 tp_ips[128];
++int my_pid;
++
++SEC("tp/bpf_testmod/bpf_testmod_test_read")
++int tp_test(void *ctx)
++{
++	if (bpf_get_current_pid_tgid() >> 32 != my_pid)
++		return 0;
++
++	bpf_get_stack(ctx, tp_ips, sizeof(tp_ips), 0);
++	return 0;
++}
++
+ SEC("fentry/bpf_testmod_stacktrace_test")
+ int fentry_test(struct pt_regs *ctx)
+ {
 -- 
 2.53.1-Meta
 
