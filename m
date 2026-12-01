@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130624;
-	b=Wrxk+mDaO8dpRFac925OqQlS+XRF8lR3OKI4aHi82PNa9HxDdaRBexew84GTQdBVbcxN
-	 ZgXSvW6CeNGChfZAWXsOtdnEjlqPgPxP9Mouk4eqTvT97z2w/rbfAzArFVVKWuowe9tLp
-	 wzeiAEByoif2x4IiYVJqEDh1CYh6J+3kHlfYVGHfIyzKDP7M3pDb5QOeZr/EJtpeAfIab
-	 e9gCrb5viW8eAuFL3p7fNuCH2rBMyfgb2HPO7yjaQT26NYok9ZBJFDyh9kuK6LmuCgkB2
-	 RqRmaU09dr9ihDFTI47oYbp2YCDis/Q3nuoLJakBN16NKncbiCNUsD7e/D74TV06ByQ==
+	t=1796130626;
+	b=pswyrmvs3R0Nk0W8AMPxIGaQPI3dsFaZOLtyFdc6lZi3h7oyPT/6JzCWjZKXKZybP/MK
+	 OyH0XLcoXn7XTPSstYRqq9FVs1gof3HqLmbmTAOKjR8hE/2rD80yJ7DoldSgysJK7reBQ
+	 n1EM3eUDhqBbZ2aExXAkkheCCK33rtR0C8JokpEfyBWcASF7sE12/eVKAcsaXSt2NcPKt
+	 PZpSUW1EKR8RamSmCd25eg5+PqCa10q8ul0hCrERr4iNGHaf4urLIEhdy5TVPRuVKfv8X
+	 h0owpMHwGmEByuSNtza+HoNyQICjE8EwO8dOU8FcGIsu0V2jXZnp8nx040EP4ehTK5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130626;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=w9rgaJDCLp/HUQGJcLyoMMrzrbZE5P4/3gOGMcMgz3c=;
-	b=SC7i6QU89RrK1q17VplOo0SJjbaCtlpRduc4w/ZqVfCMwyZ8nH3yf3rCWuOmnwuN+RWq
-	 Nt8WjXDWcqMa/gtkzUGwXgipslrig+j+qqkUuYaYhuFIFGDclN7h9GFAKtTlilrK158VK
-	 5S6LSWmlJrI25wsM5UZkdZQuRajGeaVp+SzrUKAFf6DAKUFM8vaO0nrbfpMU2ebw4uyS5
-	 gbChHTHNACrJ72j1xAYEiBEvnowBSTAEQ0fYfamGQo98HeSDGxP2p/Jso7Oi128Uy+i4J
-	 75QzwhOryVhafL/ilJUpBXmspUrT3km0nkBUy8pDn7FdOhBRbJerriahd2lnwNp701w==
+	bh=PDdUJ2uVIsX6UDLWzF4k0PZ/m/iZyi0iHSSiqinJIg0=;
+	b=FrgnT3QBd16LmcRDZWQqVMEKAs51l6HwKdQbpfpslZ40UZgDFbqQw2xsqSeTcR1U0AnW
+	 7YFFvjCrvferi0y8NSpYo9pSzY8Zxor9t1JPQW/OaZpJi/mOkml+MwDsyf+0hZILLGEvN
+	 6PtslbpdC2XKdIni/mwmEW4e1NMKsq5DNKIlk9wfEuw7/hpT97QE/9Upo5yvYvekfPpxQ
+	 H93bo63rVU3wK8kTSFJa3JXrpikAoBCHlr4ZJ/DiJTssMaAjwNbF0uKSIEAIE2ZbO6M5X
+	 sdPH8lk6UWxXSsUHMM8qRGrIQTDC2FWx6arWshQwQYFpk13h9XJwx8+8R/2u5TggqHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnTLaHuy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ap3mjnfK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E87606A325;
-	Tue,  1 Dec 2026 13:10:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D844606A336;
+	Tue,  1 Dec 2026 13:10:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnTLaHuy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FBC51F000C1;
-	Tue,  1 Dec 2026 13:10:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ap3mjnfK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870DD1F000C1;
+	Tue,  1 Dec 2026 13:10:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130623;
-	bh=w9rgaJDCLp/HUQGJcLyoMMrzrbZE5P4/3gOGMcMgz3c=;
+	s=k20260515; t=1796130625;
+	bh=PDdUJ2uVIsX6UDLWzF4k0PZ/m/iZyi0iHSSiqinJIg0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YnTLaHuy4KoiRUqT4Los9rHCE8p0JHjLFnAQxCeJM9OSPtqjD8043Zncvh7+tdtVH
-	 AzTjil2PbwrS80FydLWBQk7JbnWh1+1aRHtyNMSuJ0FMQMGAxtHDQGOIGGq1bDQw6L
-	 2S83oJGqIUwuI42c7n1s2qrKryOp4hKDqoZfTbUD1mzgzPuZ7BYrN0DLeyvvwYmeTd
-	 srcAt3rmaFmn4YdM29MnqNHmXOei/jigx7GMrOd0OzsXlw1c/M5T3RLdEPzz79dEdt
-	 8SWKpmlcHdCZAvapYHgDOfzoV1p9hCTKA2xWxduqRAGPTbWnUsiXJBcS2UJDAm8HNt
-	 1WzXByNKe3gHQ==
-Subject: Re: [PATCH net-next v5 3/4] tcp: add TCP_ECN_SEND_ECT_1 flag for
+	b=Ap3mjnfKTyYBPbwwiaw/7qaingcROHZEqQks8xPd4SOM5K9W8Lm2tFLD4MZ0JITXf
+	 vVUp+7p3+x4kcGtrFm6JMCrXG7O74LxHuqCb+/i6suoSm4uxrFVlZrci3/51+hv9nI
+	 qw08QR+lvuVBfXMZmd1+E3lxKsCJUJGlrb1bT3DOwQTJEZaSR1HTaokYvD2LKbEg9b
+	 7q2fnl8zyC04BHCyFnKSOZil9BJqad79Iokvmk+c/+L2jFHx/n0nc4AteARuatq+C4
+	 Hxs3mPPAB9hCsveqXLrnr1kgE7ce8zKsrn2tgPEwEVal2aFrQscHTS8jQdKdRELiYt
+	 icOGa1AXUzNOA==
+Subject: Re: [PATCH net-next v5 4/4] tcp: add MSS ceiling callback for
  congestion control
 From: netdev-bot+sashiko@kernel.org
 To: chia-yu.chang@nokia-bell-labs.com
@@ -53,11 +53,11 @@ Cc: emil@etsalapatis.com, martin.lau@kernel.org, ast@kernel.org,
  mirja.kuehlewind@ericsson.com, cheshire@apple.com, rs.ietf@gmx.at,
  Jason_Livingood@comcast.com, vidhi_goel@apple.com, Mike_Rudolph@comcast.com,
  Jeff_Howe@comcast.com, srichard@netapp.com
-Date: Tue, 01 Dec 2026 13:10:21 +0000
-Message-ID: <179613062192.3146.13886612069580288506@kernel.org>
-In-Reply-To: <20261130125658.20292-4-chia-yu.chang@nokia-bell-labs.com>
-References: <20261130125658.20292-4-chia-yu.chang@nokia-bell-labs.com>
-X-sashiko-severity: Medium
+Date: Tue, 01 Dec 2026 13:10:24 +0000
+Message-ID: <179613062412.3146.15940448870863825733@kernel.org>
+In-Reply-To: <20261130125658.20292-5-chia-yu.chang@nokia-bell-labs.com>
+References: <20261130125658.20292-5-chia-yu.chang@nokia-bell-labs.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -73,7 +73,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 2
+Critical: 0 · High: 1 · Medium: 2 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -81,268 +81,252 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] Undisclosed behaviour change in tcp_init_congestion_control()
-  (net/ipv4/tcp_cong.c:248-253).
-- [Medium] TCP_ECN_SEND_ECT_1 is cleared only in
-  tcp_reinit_congestion_control() (net/ipv4/tcp_cong.c:269), which is…
-- [Medium] tcp: premature established ECT in
-  tcp_init_congestion_control() breaks TFO
-- [Low] The commit message says TCP_ECN_SEND_ECT_1 lets a CC choose
-  ECT(1) or ECT(0) 'when congestion control is initialized after ECN…
-- [Low] If a BPF sock_ops program switches the CC from
-  BPF_SOCK_OPS_TCP_CONNECT_CB, any TCP_ECN_SEND_ECT_1 the CC sets in its…
+- [High] Unbounded recursion that can overflow the kernel stack.
+- [Medium] The MSS ceiling only takes effect inside tcp_sync_mss(), and
+  nothing re-syncs mss_cache when the congestion control is initialised…
+- [Medium] tcp: mss_ceiling in tp->mss_cache corrupts MTU probing
+  search_low and snd_cwnd
+- [Low] The mss_ceiling() callback is documented in include/net/tcp.h as
+  returning 'the maximum value allowed for tp->mss_cache', but in…
+- [Low] The patch adds a new tcp_congestion_ops member (mss_ceiling), a
+  matching BPF struct_ops CFI stub slot, and a new EXPORT_SYMBOL_GPL…
 
 --
 
-tcp: add TCP_ECN_SEND_ECT_1 flag for congestion control
+tcp: add MSS ceiling callback for congestion control
 
-This commit adds a TCP_ECN_SEND_ECT_1 bit to tp->ecn_flags. A congestion
-control module can set it to choose ECT(1) instead of ECT(0) for the
-established flow. tcp_init_congestion_control() and the AccECN branch of
-tcp_ecn_send() now use a new INET_ECN_xmit_established_ect() helper that
-reads the bit, and tcp_reinit_congestion_control() clears the bit before
-switching CCs.
+This adds an optional mss_ceiling() callback to tcp_congestion_ops.
+tcp_sync_mss() uses it to cap tp->mss_cache. The patch also adds
+tcp_update_mss_ceiling(), which is exported and registered as a tcp_ca
+kfunc, so a congestion control can force mss_cache to be recomputed after
+it changes its ceiling.
 
-> diff --git a/net/ipv4/tcp_cong.c b/net/ipv4/tcp_cong.c
-> index 3331679c81d70..34617106f5e5e 100644
-> --- a/net/ipv4/tcp_cong.c
-> +++ b/net/ipv4/tcp_cong.c
-> @@ -240,7 +240,14 @@ void tcp_init_congestion_control(struct sock *sk)
->  	tcp_sk(sk)->prior_ssthresh = 0;
->  	if (icsk->icsk_ca_ops->init)
->  		icsk->icsk_ca_ops->init(sk);
-> -	if (tcp_ca_needs_ecn(sk))
-> +	/*
-> +	 * Select the initial ECN codepoint based on the congestion
-> +	 * control module flag, while each module is responsible for
-> +	 * handling fallback cases when negotiation did not succeed.
-> +	 */
-> +	if (tcp_ca_needs_accecn(sk))
-> +		INET_ECN_xmit_established_ect(sk);
-> +	else if (tcp_ca_needs_ecn(sk))
->  		INET_ECN_xmit(sk);
->  	else
->  		INET_ECN_dontxmit(sk);
+> diff --git a/net/ipv4/bpf_tcp_ca.c b/net/ipv4/bpf_tcp_ca.c
+> index 2a71dc81562f4..b03cc9e9c0641 100644
+> --- a/net/ipv4/bpf_tcp_ca.c
+> +++ b/net/ipv4/bpf_tcp_ca.c
+> @@ -195,6 +195,7 @@ BTF_ID_FLAGS(func, tcp_reno_undo_cwnd)
+>  BTF_ID_FLAGS(func, tcp_slow_start)
+>  BTF_ID_FLAGS(func, tcp_cong_avoid_ai)
+>  BTF_ID_FLAGS(func, tcp_tso_autosize)
+> +BTF_ID_FLAGS(func, tcp_update_mss_ceiling)
 
-[Severity: Medium]
-Does setting the established codepoint here break AccECN on passive
-TCP Fast Open connections?
+[Severity: High]
+Can a BPF mss_ceiling() implementation recurse without bound through this
+kfunc?
 
-For a TFO SYN, tcp_conn_request() creates the child socket before the
-SYN-ACK is sent:
+bpf_tcp_ca_kfunc_set has only .owner and .set and no .filter, and it is
+registered for BPF_PROG_TYPE_STRUCT_OPS. Every tcp_congestion_ops member
+program can therefore call tcp_update_mss_ceiling(), including the program
+that implements the new .mss_ceiling member.
 
-tcp_conn_request()
-  tcp_try_fastopen()
-    tcp_fastopen_create_child()
-      syn_recv_sock()
-        tcp_create_openreq_child()
-          tcp_ecn_openreq_child()   /* tp->syn_ect_snt = 0 */
-      tcp_init_transfer()
-        tcp_init_congestion_control()
-          INET_ECN_xmit_established_ect()  /* child tos = ECT */
-  af_ops->send_synack(fastopen_sk, ..., TCP_SYNACK_FASTOPEN, skb)
+On an established socket, icsk_ca_initialized, icsk_ca_ops->mss_ceiling and
+icsk_pmtu_cookie are all set. The gate in tcp_update_mss_ceiling() passes,
+so the calls go:
 
-tcp_v4_send_synack() and tcp_v6_send_synack() then build the SYN-ACK
-from the child's tos/tclass. With this patch, that now carries ECT(0)
-or ECT(1) for any CC with TCP_CONG_NEEDS_ACCECN, even one without
-TCP_CONG_NEEDS_ECN. The codepoint is recorded in
-tcp_rsk(req)->syn_ect_snt. However, the child's tp->syn_ect_snt was
-copied from treq->syn_ect_snt earlier, while it was still 0
-(Not-ECT).
+bpf mss_ceiling()
+  tcp_update_mss_ceiling()
+    tcp_sync_mss()
+      icsk->icsk_ca_ops->mss_ceiling()
+        tcp_update_mss_ceiling()
+          tcp_sync_mss()
+            ...
 
-When the client's third ACK reflects the SYN-ACK codepoint in ACE,
-tcp_rcv_state_process() in TCP_SYN_RECV calls tcp_accecn_third_ack()
-with tp->syn_ect_snt == 0. The transition check then fails and sets
-TCP_ACCECN_ACE_FAIL_RECV. From then on, tcp_ecn_send() takes the
-INET_ECN_dontxmit() branch.
+The trampoline does not seem to stop this either. For STRUCT_OPS,
+bpf_prog_check_recur() returns prog->aux->jits_use_priv_stack. That is
+false for tcp_ca programs, so __bpf_prog_enter() runs without the
+prog->active recursion check.
 
-If that is right, an AccECN CC would lose ECN for the rest of the
-connection on every passive TFO connection. With the default
-sysctl_tcp_ecn_fallback this is deterministic, not a corner case.
+Each level adds a trampoline frame, up to 512 bytes of BPF stack, and the
+tcp_update_mss_ceiling() and tcp_sync_mss() frames. Any tcp_sync_mss() on
+such a socket can start the loop, for example:
 
-Should the child's tp->syn_ect_snt follow what the SYN-ACK actually
-carried? Or should the established codepoint only be applied once the
-SYN-ACK has gone out? It may also be worth checking whether NEEDS_ECN
-CCs, which already reach INET_ECN_xmit() here, see the same mismatch.
+  - tcp_current_mss() on a PMTU change
+  - tcp_v4_mtu_reduced()
+  - tcp_ack_update_window() when the peer window grows
 
-[Severity: Medium]
-Does this change behaviour for a CC that has TCP_CONG_NEEDS_ACCECN but not
-TCP_CONG_NEEDS_ECN?
+net/core/filter.c uses bpf_chg_cc_inprogress to guard a similar struct_ops
+self-recursion in bpf_setsockopt(TCP_CONGESTION). Does this path need a
+re-entrancy guard, or a kfunc filter that keeps the mss_ceiling member from
+calling this kfunc?
 
-Before this patch, such a CC got INET_ECN_dontxmit() here. Now its socket
-TOS/tclass always gets ECT(0) or ECT(1), whatever ECN mode was actually
-negotiated.
-
-tcp_ecn_send_syn() sets use_ecn whenever use_accecn is true, so this CC
-does try to negotiate. With a non-ECN peer the mode ends up as
-TCP_ECN_DISABLED. tcp_init_transfer()->tcp_init_congestion_control() then
-takes this new branch, and tcp_ecn_send() never clears the result:
-
-net/ipv4/tcp_output.c:tcp_ecn_send() {
-	...
-	if (!tcp_ecn_mode_any(tp))
-		return;
-	...
-}
-
-Wouldn't every packet of this non-ECN connection then go out ECT-marked?
-An AQM would CE-mark those packets instead of dropping them, and no CE
-feedback would ever come back.
-
-The ECT write happens after ->init(), so the module can't undo it by
-calling INET_ECN_dontxmit() in init. Its only option seems to be swapping
-icsk_ca_ops to an ops without NEEDS_ACCECN, as DCTCP does with dctcp_reno.
-BPF struct_ops CCs can register with this flag, because
-TCP_CONG_NEEDS_ACCECN is part of TCP_CONG_MASK.
-
-The flag's definition says:
-
-	/* Require successfully negotiated AccECN capability */
-	#define TCP_CONG_NEEDS_ACCECN		BIT(2)
-
-The commit message doesn't mention this change, and only the new comment
-here hints at the "module handles fallback" contract.
-
-Should this branch check the negotiated mode? If not, could the commit
-message describe the new contract?
-
-> @@ -251,12 +258,15 @@ static void tcp_reinit_congestion_control(struct sock *sk,
->  					  const struct tcp_congestion_ops *ca)
->  {
->  	struct inet_connection_sock *icsk = inet_csk(sk);
-> +	struct tcp_sock *tp = tcp_sk(sk);
+>  BTF_KFUNCS_END(bpf_tcp_ca_check_kfunc_ids)
 >  
->  	tcp_cleanup_congestion_control(sk);
->  	WRITE_ONCE(icsk->icsk_ca_ops, ca);
->  	icsk->icsk_ca_setsockopt = 1;
->  	memset(icsk->icsk_ca_priv, 0, sizeof(icsk->icsk_ca_priv));
->  
-> +	/* Reset ECT(1) selection before initializing a new CC */
-> +	tp->ecn_flags &= ~TCP_ECN_SEND_ECT_1;
-
-[Severity: Medium]
-This is the only place TCP_ECN_SEND_ECT_1 is cleared, and it only covers
-the setsockopt(TCP_CONGESTION) path. Can a stale bit survive the other
-paths that tear down or replace the CC?
-
-tcp_disconnect() releases the CC and wipes icsk_ca_priv, but leaves
-tp->ecn_flags as it is:
-
-net/ipv4/tcp.c:tcp_disconnect() {
-	...
-	if (icsk->icsk_ca_initialized && icsk->icsk_ca_ops->release)
-		icsk->icsk_ca_ops->release(sk);
-	memset(icsk->icsk_ca_priv, 0, sizeof(icsk->icsk_ca_priv));
-	icsk->icsk_ca_initialized = 0;
-	...
-}
-
-For passive children, tcp_create_openreq_child() clones the listener's
-ecn_flags. tcp_ecn_openreq_child() then only calls tcp_ecn_mode_set(),
-which clears just the mode bits:
-
-	tp->ecn_flags &= ~TCP_ECN_MODE_ANY;
-	tp->ecn_flags |= mode;
-
-So bit 5 survives. tcp_ca_openreq_child() can then give the child a
-different CC, either through RTAX_CC_ALGO or
-tcp_assign_congestion_control(), without clearing it.
-
-For example:
-
-1. A socket connects with a BPF CC that sets TCP_ECN_SEND_ECT_1.
-2. It is disconnected with connect(AF_UNSPEC).
-3. It calls listen().
-
-Every accepted child inherits the bit, even if its CC is CUBIC. With
-AccECN negotiated, tcp_ecn_send()->INET_ECN_xmit_established_ect() would
-then send ECT(1) on every segment for a classic CC.
-
-Would clearing the bit in tcp_init_congestion_control() before ->init(),
-or in tcp_cleanup_congestion_control(), cover these paths?
-
->  	if (ca->flags & TCP_CONG_NEEDS_ECN)
->  		INET_ECN_xmit_negotiation_ect(sk);
->  	else
-
-[Severity: Low]
-Is the CC's ECT(1) request lost when a BPF sock_ops program switches the
-CC from BPF_SOCK_OPS_TCP_CONNECT_CB?
-
-tcp_connect()
-  tcp_call_bpf(sk, BPF_SOCK_OPS_TCP_CONNECT_CB)
-    bpf_setsockopt(TCP_CONGESTION)
-      tcp_reinit_congestion_control()
-        tcp_init_congestion_control()   /* sk is in SYN_SENT */
-          ca->init()                    /* sets TCP_ECN_SEND_ECT_1 */
-          icsk->icsk_ca_initialized = 1;
-  ...
-  tcp_ecn_send_syn()
-    tp->ecn_flags = 0;                  /* bit is wiped */
-
-After the handshake, tcp_init_transfer() skips the re-init:
-
-	if (!icsk->icsk_ca_initialized)
-		tcp_init_congestion_control(sk);
-
-So the bit is never set again. In AccECN mode, tcp_ecn_send() sends ECT(0)
-for a CC that asked for ECT(1).
-
-This hazard is new, because before this patch the CC's codepoint choice
-wasn't stored in ecn_flags. The fallback is the conservative ECT(0). A CC
-that checks tcp_ecn_mode_accecn() in init would fall back on this path
-anyway, as DCTCP does.
-
-Is losing the bit here intended?
-
-> diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-> index 08d0d4a639fec..7b694479095e0 100644
-> --- a/net/ipv4/tcp_output.c
-> +++ b/net/ipv4/tcp_output.c
-> @@ -350,7 +350,7 @@ static void tcp_ecn_send(struct sock *sk, struct sk_buff *skb,
->  	if (tcp_ecn_mode_accecn(tp)) {
->  		if (!tcp_accecn_ace_fail_recv(tp) &&
->  		    !tcp_accecn_ace_fail_send(tp))
-> -			INET_ECN_xmit(sk);
-> +			INET_ECN_xmit_established_ect(sk);
-
-[Severity: Low]
-The commit message says the new bit:
-
-  enables a congestion control module to control whether the connection
-  transmits using ECT(1) (if the bit is set) or ECT(0) (otherwise),
-  when congestion control is initialized after ECN negotiation.
-
-Does this match what the code does?
-
-At init, tcp_init_congestion_control() only uses the bit for CCs with
-TCP_CONG_NEEDS_ACCECN. Here in tcp_ecn_send(), it is used on every
-segment in AccECN mode, for every CC. The commit message doesn't mention
-this per-segment change.
-
-In RFC3168 fallback mode, new data always gets ECT(0). Pure ACKs and
-retransmits of a NEEDS_ECN CC keep the current TOS:
-
-	} else {
-		/* Not-retransmitted data segment: set ECT and inject CWR. */
-		if (skb->len != tcp_header_len &&
-		    !before(TCP_SKB_CB(skb)->seq, tp->snd_nxt)) {
-			INET_ECN_xmit(sk);
-			...
-		} else if (!tcp_ca_needs_ecn(sk)) {
-			/* ACK or retransmitted segment: clear ECT|CE */
-			INET_ECN_dontxmit(sk);
-		}
-
-Take a NEEDS_ECN|NEEDS_ACCECN CC that set the bit and then fell back to
-RFC3168. Its pure ACKs and retransmits would keep the ECT(1) set at init
-until the first new data segment switches the socket to ECT(0). The flow
-would then send a mix of codepoints, not the single one the commit message
-describes.
-
-Could the commit message describe the actual scope of the bit?
+>  static const struct btf_kfunc_id_set bpf_tcp_ca_kfunc_set = {
 
 [ ... ]
+
+> diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
+> index 7b694479095e0..96ed9ba7abe6d 100644
+> --- a/net/ipv4/tcp_output.c
+> +++ b/net/ipv4/tcp_output.c
+> @@ -2147,6 +2147,21 @@ unsigned int tcp_sync_mss(struct sock *sk, u32 pmtu)
+>  	mss_now = tcp_mtu_to_mss(sk, pmtu);
+>  	mss_now = tcp_bound_to_half_wnd(tp, mss_now);
+>  
+> +	/*
+> +	 * Apply an optional MSS ceiling requested by the congestion control
+> +	 * module. Values below the effective minimum send MSS are clamped.
+> +	 */
+> +	if (icsk->icsk_ca_initialized && icsk->icsk_ca_ops->mss_ceiling) {
+> +		u32 mss_ceiling = icsk->icsk_ca_ops->mss_ceiling(sk);
+> +
+> +		if (mss_ceiling && mss_ceiling < mss_now) {
+> +			u32 min_snd_mss = READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_min_snd_mss) -
+> +					  (tcp_sk(sk)->tcp_header_len - sizeof(struct tcphdr));
+> +
+> +			mss_now = max(mss_ceiling, min_snd_mss);
+
+[Severity: Medium]
+Does folding the CC ceiling into tp->mss_cache confuse MTU probing?
+
+When icsk_mtup.enabled is set (tcp_mtu_probing=2, or 1 after a
+blackhole is detected), the probing code treats tp->mss_cache as the
+MSS the path is currently known to carry. With this change it can be
+the much smaller CC ceiling instead. That value then leaks into the
+search state in two places.
+
+First, tcp_mtu_check_reprobe() rebuilds the search range from the
+cached value once tcp_probe_interval has elapsed:
+
+net/ipv4/tcp_output.c:tcp_mtu_check_reprobe() {
+    ...
+		int mss = tcp_current_mss(sk);
+    ...
+		icsk->icsk_mtup.search_low = tcp_mss_to_mtu(sk, mss);
+    ...
+}
+
+If the ceiling is in effect at that point, search_low drops to the MTU
+that matches the ceiling. Later the CC may raise or drop its ceiling
+and call tcp_update_mss_ceiling(). tcp_sync_mss() still applies
+min(mss_now, tcp_mtu_to_mss(sk, search_low)), so mss_cache stays at
+the old ceiling. It only recovers as new probes succeed and walk
+search_low back up.
+
+Second, tcp_mtu_probe() picks probe_size from search_low and
+search_high without looking at the ceiling. The probe segment is
+therefore larger than what the CC asked for. When it is ACKed,
+tcp_mtup_probe_success() rescales cwnd on the assumption that
+mss_cache is about to grow to the probe size:
+
+net/ipv4/tcp_input.c:tcp_mtup_probe_success() {
+    ...
+	val = (u64)tcp_snd_cwnd(tp) * tcp_mss_to_mtu(sk, tp->mss_cache);
+	do_div(val, icsk->icsk_mtup.probe_size);
+    ...
+	icsk->icsk_mtup.search_low = icsk->icsk_mtup.probe_size;
+	icsk->icsk_mtup.probe_size = 0;
+	tcp_sync_mss(sk, icsk->icsk_pmtu_cookie);
+    ...
+}
+
+The final tcp_sync_mss() re-applies the ceiling, so mss_cache does not
+grow. By then snd_cwnd has already been scaled by the ratio of the
+mss_cache MTU to probe_size. With a 500 byte ceiling and a 1500 byte
+probe, cwnd is cut to roughly a third, and no larger segments make up
+for it. Every further successful probe in the same search cuts it
+again.
+
+Should the ceiling be kept apart from the path MSS that MTU probing
+works with? For example, tcp_mtu_check_reprobe() and
+tcp_mtup_probe_success() could use the uncapped value, or the ceiling
+could be applied somewhere other than tp->mss_cache. Or is the intent
+that a CC using mss_ceiling() is never combined with icsk_mtup?
+
+[Severity: Low]
+Can this raise mss_cache instead of capping it?
+
+include/net/tcp.h documents the callback as returning "the maximum value
+allowed for tp->mss_cache". At this point, though, mss_now has already been
+through tcp_bound_to_half_wnd(). That function can lower it below
+sysctl_tcp_min_snd_mss, down to max(cutoff, 68 - tcp_header_len). The max()
+here can then push it back above that bound.
+
+For example, take tcp_min_snd_mss = 1000, timestamps enabled, and a peer
+max_window of 1200. Then cutoff is 600 and mss_now is 600. If mss_ceiling()
+returns 300, mss_now becomes max(300, 988) = 988, which is above the
+half-window bound computed just before.
+
+Would min(mss_now, max(mss_ceiling, min_snd_mss)) keep the documented
+semantics?
+
+Also, the comment in include/net/tcp.h does not say that a return value of
+0 means no ceiling. This code and the BPF CFI stub both rely on that.
+
+> +		}
+> +	}
+> +
+>  	/* And store cached results */
+>  	icsk->icsk_pmtu_cookie = pmtu;
+>  	if (icsk->icsk_mtup.enabled)
+> @@ -2190,6 +2205,18 @@ unsigned int tcp_current_mss(struct sock *sk)
+>  	return mss_now;
+>  }
+>  
+> +__bpf_kfunc unsigned int tcp_update_mss_ceiling(struct sock *sk)
+> +{
+> +	struct inet_connection_sock *icsk = inet_csk(sk);
+> +
+> +	if (icsk->icsk_ca_initialized &&
+> +	    icsk->icsk_ca_ops->mss_ceiling &&
+> +	    icsk->icsk_pmtu_cookie)
+
+[Severity: Medium]
+Does this gate turn the helper into a no-op in the two places a congestion
+control is most likely to need it?
+
+First, tcp_init_congestion_control() calls ->init() before it sets
+icsk_ca_initialized:
+
+net/ipv4/tcp_cong.c:tcp_init_congestion_control() {
+    ...
+	if (icsk->icsk_ca_ops->init)
+		icsk->icsk_ca_ops->init(sk);
+    ...
+	icsk->icsk_ca_initialized = 1;
+}
+
+So if a CC calls tcp_update_mss_ceiling() from init(), nothing happens. The
+connection-setup tcp_sync_mss() calls also all run before CA init:
+
+  - tcp_connect_init()
+  - tcp_rcv_synsent_state_process(), before tcp_finish_connect()
+  - tcp_v4_syn_recv_sock() and tcp_v6_syn_recv_sock()
+
+As a result the ceiling is not in effect when the connection becomes
+established. It stays off until some unrelated tcp_sync_mss() trigger.
+
+Second, tcp_reinit_congestion_control() swaps icsk_ca_ops and calls
+tcp_init_congestion_control(), but it never calls tcp_sync_mss(). Suppose a
+socket switches with setsockopt(TCP_CONGESTION) from a CC that set a
+ceiling to one without mss_ceiling, such as cubic. tp->mss_cache keeps the
+reduced value. This helper cannot fix that, because it returns early when
+the new ops have no mss_ceiling.
+
+After that, mss_cache is only recomputed on a PMTU change, a successful MTU
+probe, peer window growth in tcp_ack_update_window(), or a mss_clamp
+change. On a stable path with tcp_mtu_probing=0 and a steady peer window,
+would the old CC's ceiling stay in effect for the rest of the connection?
+
+> +		return tcp_sync_mss(sk, icsk->icsk_pmtu_cookie);
+> +	return tcp_sk(sk)->mss_cache;
+> +}
+> +EXPORT_SYMBOL_GPL(tcp_update_mss_ceiling);
+
+[Severity: Low]
+This isn't a bug, but nothing in the tree uses the new mss_ceiling member
+or the tcp_update_mss_ceiling() export and kfunc. There is also no BPF
+selftest under tools/testing/selftests/bpf for the new struct_ops member or
+the kfunc. The only stated user is the upcoming TCP Prague.
+
+Could an in-tree user or a selftest be added with this series? No existing
+test would catch the issues above.
+
+> +
+>  /* RFC2861, slow part. Adjust cwnd, after it was not full during one rto.
+>   * As additional protections, we do not touch cwnd in retransmission phases,
+>   * and if application hit its sndbuf limit recently.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130125658.20292-1-chia-yu.chang%40nokia-bell-labs.com
