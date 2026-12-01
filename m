@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796104322;
-	b=w+Iaj8Ts+5BPjmtRcDYn737D9RDwSCN4RGBH2HyF2FF5Vr9YdU/UthWtwuPIcfNi+E1D
-	 imatBn8NEwZ5VCEv6xcqQ1vglBlB+kiCap4l2+79mn/8fTx6lGnUfDaRP4zewiX4lawn2
-	 aEAf1Ht/Po6uxuQ9Evb8jK0okT+zX0bghtC50W/iZ0Ja2LBx603A6qCHIB4p38MR35eot
-	 glIiEEHBF+6OPRqCzVtHRNGW+B/wkkYQ8O9GDdYL6ZHzMAQVrYkRtcoEaGpUTqFk0R+ju
-	 pIfzlmC+9chiZcVbTeQF702SSCgJS45pDkKyPWJwD14BsbRlYZzr0MmSimmMWmoOEKw==
+	t=1796104773;
+	b=bA6W1IZnRvNHU+Ds3m06b86ia92WaIVGkngaiBOKEyuOn7D9lGBT4axTG3Tl1zTH9J0U
+	 gh2VpZy+ikQ2ivNO2ezhQDZ8TQ/cNzfs5OhdTAfXC9rnKEGMsMex92zhPF82orsLIg5AY
+	 pd8jwKe8p3rvMA8B39IFIGWT648DlAr/aeELx71dBLiI7fgWV1U+XqWKtaontP33Mg2g4
+	 cz7mwv27Y0jzFY1G2nK3EvY++PnwRgiWopoD8ZPYHhLc6DiJR+/4GSmj+/Jz7lgaoyQZt
+	 8f+rHhB+hU3W0RAxTMvwS3FwTlZnX0Goa5MSZXPF3uUHExS31ZZy7AVRAIc3mMxO5mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796104322;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796104773;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=kb/Ephes1HfVYWWhwGJ5zpyTNUIuxKSJRk5EA+8lf6s=;
-	b=RcQJeUhbx2PFjXU6rPuUsTntr23EGV3zidmM8aMrG++gAPth+8KC9vHe6a2/F/EAT5FN
-	 LCEjG1ySDmlNhl2gpPWywELm812kEy9D5V8WEjFokImYXKQZd2BwNEBMW02qQ5mF2cnMn
-	 JKhTNLSC0OVV8usS51VB8uG4dbkglut5Yy2VX66yGI7Z7R1ZV8wF9CVCgHyH1nu/InLDy
-	 nkXs0GGIbb//Nvh+0BYpE2mLwe/Jhyd5qT0XdX/m9txMbWNHG3lGd3jdADQ7fkeXUKxeJ
-	 QCM9tyFXHfGfC3kxMasatBgTqga0f1ElFgmtBSVKw6jD/szpYNYmHH6Zj/NAEg1X8dQ==
+	bh=RemogzSWU09QbkuaIxlcHvbbx1OnVSxutC+6fJaOXao=;
+	b=ZTM4JHtLgX4pgowwVbNK+wUbZp3CiLybhUNrPLnqvtNOCj0kkZObcKQ+Wj1TZjoOzZRt
+	 KXEkjFkwFurv4w2s31thZ8E7E8Rt1m7vUNW4lIU1930/jAIFYceqsSsFKr4LsF6JUc7R6
+	 14cOD/zOr4twJ/jyM6YYBZLwYmjXizdcfezMFVfKEUmafp4FTBZUWp0gN/QzJscH4aFY2
+	 i7qBxuWv0HuekwG/xaOfr3fBSazstBd+/6UL9LyazEkzlFTvS9B6FNgHPF6zIAAcUXJkm
+	 8Qpl2/oAucYKYiigFf1I7pD5r32jKMkOneyEP7XJ273H5ja98Ej67m7e96B1RbZrD4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRcHjeGO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laPSSNZN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E047606A31A
-	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:52:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 610EC606A320
+	for <bpf@vger.kernel.org>; Tue,  1 Dec 2026 05:59:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRcHjeGO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 116B61F00893;
-	Tue,  1 Dec 2026 05:52:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laPSSNZN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C90391F0089A;
+	Tue,  1 Dec 2026 05:59:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796104322;
-	bh=kb/Ephes1HfVYWWhwGJ5zpyTNUIuxKSJRk5EA+8lf6s=;
+	s=k20260515; t=1796104772;
+	bh=RemogzSWU09QbkuaIxlcHvbbx1OnVSxutC+6fJaOXao=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=QRcHjeGO0eCPs0mtkz1p6soLqGmIwuXip5PHNrGvI7SyvPOn0aMzC4c+PEn1u+THL
-	 bzWBCiL16wuK+fbNBB6CjLbTYPx1ogUxXyMPjOKU6rI/cRIwF3Txgabcw0igRox/+V
-	 jbGtzVJaVYI5IA5sLKWV3B/pNko1fjYkN6IFsXZYiYKhXp06FYs53oepY1bYqV2QVX
-	 uFX/6H3HWalPamqH3sB+xCMs/20VDlHML3YmbsF6XybKhJItgOQ9SeivAR+d0n8NXJ
-	 UvieqNzp9jSTF/YLiDHwJc/Q8nZoaCMZii2FksWbRKDExP35NyvTNH3ov0UsYHkESt
-	 nj7QRLytFG7jg==
-Message-ID: <sashiko-outbox-242641@kernel.org>
+	b=laPSSNZNPZMlThpZu72FDryRrjW8o8T1sGVZBwLXsyrPZhk3iqFc4up5Mh/btkR44
+	 opBaHUYoeKwZV8iMHLwe4Szu5vtTorqwY5hjzdy/maVNE+gK+eUcaCFSOzJvFn3rGl
+	 HiyAyzNxOGos74kTQQOeqmbU8YArPMRHsPQgxqQ82scH3Gdq1wjGkIVCLJzJTtLqd+
+	 8Y1wM4+VvfOt+RD16gBEhWD86j6ZjHOK3vdBwuFAIh5gcOUujl8hEOgxqCWeBAQaxB
+	 0W94e0AdR2ypODPHJ18p/eTHyS4AelXiEDx0+FNm9V2bpxFb0KmVex0BBckI5Kle/C
+	 G4lwtrR5qIhZw==
+Message-ID: <sashiko-outbox-242657@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v1 36/73] bpf: Cancel a program at a fault in
- arena
+Subject: Re: [PATCH bpf-next v1 69/73] bpf: Tell struct_ops when a program
+ was cancelled
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <85a0e0f6e6efc12be58fd3a7765d8ff07ef58731.1796099737.git.memxor@gmail.com>
+In-Reply-To: <180df8546fd4e33593235d9d7b327b34ed251768.1796099738.git.memxor@gmail.com>
 References: <cover.1796099737.git.memxor@gmail.com>
- <85a0e0f6e6efc12be58fd3a7765d8ff07ef58731.1796099737.git.memxor@gmail.com>
+ <180df8546fd4e33593235d9d7b327b34ed251768.1796099738.git.memxor@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 05:52:01 +0000
+Date: Tue, 01 Dec 2026 05:59:32 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,58 +62,56 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] bpf: stale must_unwind from loop guards in unwind_frame()
-  rejects valid progs
+- [Medium] bpf: kCFI type mismatch for bpf_prog_report_cancelled() in
+  ___bpf_prog_run()
 --
 
-commit af6a8f2fbfcbcd96ae67354d19f5ed09116636d1
+commit cf3d7ebee94b1cbdac15f9abb53c54a200da8774
 Author: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-bpf: Cancel a program at a fault in arena
+bpf: Tell struct_ops when a program was cancelled
 
-This commit treats arena accesses as cancellation sites so that a fault in
-arena unwinds and cancels the BPF program through a landing pad when one
-can be generated, or falls back to skipping the faulting access when a
-landing pad cannot be generated.
+This commit adds a ->cancelled() callback to struct bpf_struct_ops, emits a
+call to bpf_prog_report_cancelled() in top-level landing pads, and holds a
+reference on the struct_ops module for the lifetime of the program.
 
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> index 478fdc2d66424..07fdc4fc7ebcc 100644
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
-[ ... ]
-> @@ -22110,7 +22227,8 @@ static int unwind_frame(struct bpf_verifier_env *=
-env, struct bpf_verifier_state
->  		env->pads_late =3D true;
->  	}
->  	sub->did_unwind |=3D st->unwound;
-> -	sub->unwinds_for_sure |=3D st->unwound && certain;
-> +	sub->must_unwind |=3D st->unwound && plan && bpf_pad_must_unwind(env, p=
-lan);
-> +	sub->unwinds_for_sure |=3D st->unwound && plan && bpf_pad_must_unwind(e=
-nv, plan) && certain;
->  	if (env->log.level & BPF_LOG_LEVEL2)
->  		verbose(env, "from %d to %s of func#%d\n", insn_idx,
->  			st->unwound ? "unwind_exit" : "exit", frame->subprogno);
+> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+> index 288963919afd3..588800956bead 100644
+> --- a/kernel/bpf/core.c
+> +++ b/kernel/bpf/core.c
+> @@ -4138,6 +4138,18 @@ u64 bpf_prog_report_recursion(void)
+>  	return 0;
+>  }
+> =20
+> +/*
+> + * Called by the landing pad that ends an invocation, when the frames ha=
+ve released what they held.
+> + * What the value of an unwound op means is up to the struct_ops. This i=
+s the context of the
+> + * program, with the locks of the caller of the op: see what ->cancelled=
+() may do.
+> + * Only programs of a struct_ops that has the callback call it, see bpf_=
+pad_insns().
+> + */
+> +u64 bpf_prog_report_cancelled(struct bpf_prog_aux *aux)
+> +{
+> +	aux->st_ops->cancelled(aux->prog);
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Can a speculative loop guard leave sub->must_unwind set after the loop is
-proven bounded, causing the verifier to reject a valid program instead of
-skipping its arena faults?
+Should bpf_prog_report_cancelled() be defined with BPF_CALL_1() (or mark
+prog->jit_required =3D 1 when emitted)?
 
-During pass 0, every non-rt_bounded loop starts with loop->guarded set, so
-check_loop_guard() pushes a speculative BPF_SITE_GUARD unwind edge where
-site_is_certain() is false.  unwind_frame() sets sub->must_unwind without
-checking certain, and bpf_pads_must_unwind() only propagates must_unwind
-upward across calls without recomputing it after bpf_flow_drop_guards()
-clears loop_guard on bounded loops.
-
-If a subprogram contains both a bounded loop and an arena access,
-sub->must_unwind stays true even though the subprogram only unwinds at the
-arena fault.  When that subprogram is used as a non-unwinding callback or
-called from a site with a landing pad conflict (such as a caller in nine
-RCU sections), subprog_cannot_unwind() or bpf_pads_settle() rejects the
-program with -EINVAL instead of calling skip_faults().
+A struct_ops program with an unbounded loop guard (BPF_SITE_GUARD) in subpr=
+og
+0 can emit BPF_EMIT_KERNEL_CALL(bpf_prog_report_cancelled) without setting
+prog->jit_required =3D 1.  When net.core.bpf_jit_enable is 0, the program r=
+uns
+in ___bpf_prog_run(), where JMP_CALL invokes (__bpf_call_base + insn->imm)()
+through a 5-argument u64 function pointer and trips a kCFI trap on
+CONFIG_CFI=3Dy kernels against this 1-argument prototype.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796099737.gi=
-t.memxor@gmail.com?part=3D36
+t.memxor@gmail.com?part=3D69
