@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179179;
-	b=HFbYg2jAxa0L9HyiIkr+qtaPzrfVjGlDvZ8WnXCPG4O1K7CXvy1vGymNOrcmAyCIqww8
-	 b3wG4KIS9pWbnXge8E/RdrgJYozwO+uUkp6r3mq1+xr7UzFu2SnOT88229tjToCiueLML
-	 rw0gXqfM2tn7BigyoVjxwwOdPlEtUOKFRthH94xvBBmWTvJY4pWUW3Bf5MgpcUTI4TsXF
-	 uloqm/FLlt1Qp+/2D381JJQYAUzZJhQekjRQxx0dUcnvs55xaAzAJa8w9msaaRJaQ5dul
-	 Pom2iFrojG7erdt7/bRmfI+8D0zS3tZNh29CyAXIGfq2e4X/a6KjugOfFVHzANyoUug==
+	t=1796179180;
+	b=FE24dB1LrAS0gYtf7YARrbwoGtT/pH2ci8vkRdXrpSwrOcg+RivZ6Zsj/xi7xpqtnN7F
+	 4clwyL0Cz00xRmzuyHTGoynd+yk+FtQbVR/yKN/lGlVOg8nmqV9E66cV3TmbsPUxfOPMR
+	 G3R7Og5uzIxpvN/LW3NPtpYkF78h/IhcG8vH80m1QJuoo8vVP+Vu/VS1AO6lzoWijBLgk
+	 Qp3UA8NfWckkVc7KZY2/t9bNBnpjUhC5gdiD4O9AnHC59v7ghUo03//wCCrr/OZuiiXbZ
+	 t72kjkIfgXlzHZJczQ5oCFKPWgjNm5IbRyL8QmnYxFSlQFGdQX3eSgACdNe42AGD0Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179180;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=E442JYo85y3qiFHINqVIiTjIuoKvNijr60QcWJGv6Ro=;
-	b=k0wnTKmovEy9PtfMx6Nw5kIOicUCZwpq8/6ZPwx2ljLmlWn9F/XDAltWKT3ho+2uy8Sx
-	 lhKGOyjTwGXK7fG210rYUs63VUDUhbUICU5fZC61139n+lMFPbKmArTVdTfqBzQ4/FLBE
-	 uRnLj43G7yDTlNeXitV6xF55puv3rtYHm5/iAuoFnVUO2OcwY/pGsGcTXUiG7saRUVJm0
-	 SV+x+pRT97n9hVu/kwuyBbzSwAl4hMWQ+95VmZro3ZqKZKOpYSBAldEidlE1fAiK6vDQ/
-	 PWA4+1JvcE+Gt5QNIYQUqJt9hcu2zoihTRQOZQn6UeZ3e+JHUmnukqNmNhyE+exmRHw==
+	bh=noHP8aN68sunvxfqocXFOD0nEi7082hmsuoyid6KhcI=;
+	b=CO1I5Mhz5OGWubGzlf9pUix0xBuRV0IR316Czoo1vQ/BePZFPmBOhzICtP9JbY/VrZ4V
+	 O0x2BtuuEjJftXQIG+bECJ5D+EApHYLWlibvPeaiiQp1TAbve0hwT2XdvmtVMusFvlLaU
+	 fK81UBh4+nnV1EozPyB0lEmAFFnLaS4tl8x/JQAk6uwgJUsUwduj7TtqGRa0b0xXB52lv
+	 oMaZsAWRL3uFf2shOCe+zi+MHhETe1NjwLUFpQeD9yTIgJGvK0WjvyNaV2VjxStl1kXEw
+	 oinprakZI5prj95oVyeZc/L9pqsJqN9kK3tsp7hnKAlsZVDo3cWYF5fQIa2sWsbhgJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nCjwJi67;
-	arc=none smtp.remote-ip=209.85.210.198
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=agM3AiMd;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27224606B7D5
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 02:39:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27224606B7D5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8163860A2622
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 02:39:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8163860A2622
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nCjwJi67
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8a064f294cbso9841689b3a.2
-        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 18:39:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=agM3AiMd
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0381f07a0so128990765ad.1
+        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 18:39:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179177; x=1796783977; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796179179; x=1796783979; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=E442JYo85y3qiFHINqVIiTjIuoKvNijr60QcWJGv6Ro=;
-        b=nCjwJi67URp+9dF+ejR/Wcb1+pfx2DDmH5XmWwwFNUK4E+XIFJsMVsDz4cJ4NM73ke
-         eG/4ELaBAHeRfH4E6E6V4ioqCtgkJjZe3SowvcvuegTU0W4n+B1fkf8qv0iDEdI2H616
-         PRmBK6i7Dm6ZeR7JNjPhyC3qep2aWgwkEPjHFRzPrQUwf/BJ6T50yzl7hQ8xCWKC2aQY
-         he9Q7DEyLJvjgWR4eEZY91RwfDifIOuhaQFLNOG60kSukDFSE+wc0Lfn1104Pna1QjUz
-         AhGmd1cLKTpuXzTHIfeEQpxx5U+zbCuOdoSmdgySkH6eutpr8/W6Pr+4YwPt12jOq2Bq
-         x/Mw==
+        bh=noHP8aN68sunvxfqocXFOD0nEi7082hmsuoyid6KhcI=;
+        b=agM3AiMdY1xd9Gc4U4h+mk9bEkaCW42K6Y9/n7WmenYxTewin3TwFblRNIB6yRKNCI
+         6TGX/Ko6JGHqT5wt4F4pVpX1uGBzVjG5GFkc2NFK5HefTqoChNYo808iCddbnLKCu4FF
+         lATACToi+wy9B5Q13FKNjCn9/EJnQX5YiZa4qFpfXDY/YrD1l/qSHgl8e5Kk5dy0QIrZ
+         IGfv0R5l/cYJcrP4pKrZzt2DYTXVBOS7eG9HhsX2lef+T/n1u/DjCs3jSggdlr3KwLsU
+         HSrtPjKKjXjtvuwgX579e7o5SJ2J4UbV2hzrP4fh09FID9LSgNuBsLRFcLIV+wFjnt0c
+         0UVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179177; x=1796783977;
+        d=1e100.net; s=20260707; t=1796179179; x=1796783979;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=E442JYo85y3qiFHINqVIiTjIuoKvNijr60QcWJGv6Ro=;
-        b=jcPSjQ+5dV3bTSTVp+Xr5j7CLwOkuA1JfKCWmzzWpa29zrCJW2qv51YbT6C75rJh64
-         8K6BV2olkhDWHqDdWlaBRwxGCydzodIMjOkftyxFb/vs9DwoTmqswKbE8lZzgtxHmjw8
-         /8Uns/7n86OzsfSYzm4hr84ihxQc+tSkIAZYspFy+ArV9J6jsqYWlpjxOgr1Idqcx6+A
-         Pzu5SIZ9u/FvsYIr8zaPH3srPc/He3B1YzrQRc1lUz4wYmhEXhL+ed5A5M1OB6Os+ooc
-         jHT1hnl8mKTkupMEItgpY+H4F2bz7B9y6rEi9PKfk2Vz1u+Vv2fOifoxH8Ndvo8xoB5i
-         2h2w==
-X-Forwarded-Encrypted: i=1; AL+hErF0/V8lgmFbUdwpfCRI950JVbpS0J0J8QpLBZ9C9zwYyGKYcZNXwpNfda1yqgGhdWoZMiw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9AThnzEWDt6OU7NEbbSdsyyACkBq7k/fzck/WhtTrmRicEDZhj
-	4dyjUqzPaHRbTY68d2HRtZ9C+RXRNHCRmtHP2wG1DIyhU7LQ+jZqKRl/YKE6evXaHebNfffNc4m
-	Gxzn8edKF1uxwzpLCu3UCNQ==
-X-Received: from pfbld1.prod.google.com ([2002:a05:6a00:4f81:b0:88f:f68e:660b])
+        bh=noHP8aN68sunvxfqocXFOD0nEi7082hmsuoyid6KhcI=;
+        b=bARfIjSlOfT1FSpe+LeZ3//tw0QkwR9Og1xT5vd5zIaCqRx5eLvQWsNqPKDdzBJEt/
+         g4vLKEKKiQogU2iK2pilYM3P3QmJqG34sg2Ma7xB2v+ADARxuHTZq3f8wZ0styc41vM7
+         lFDg7fRAIm9NLjLYN+QyutqlIpP8XS4AmWBrewO2leIk32RVgC6AnEz5QHH32NMnbyG1
+         ip5ugVkCE1rwSH7mbJViS8PGbcIfFdN3Lj4LU/aewhpkmJKiYtMOeF9knuzZK7yTzh6z
+         FsrLkcZzYBOpehgYZ/jDDXF6mhXsCqvI0KRm1gOm75Hw1ceSGavJp+KUBs5iompBwVa3
+         JdWQ==
+X-Forwarded-Encrypted: i=1; AL+hErHT2atRJtxKYV6HJ/B4Jiisw3rEpm6nOJMr6jAikYOZcHcDfMAR2ZQtEDrqHLgOJspNUSE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8OBOu4k9mxLmYZ2X6VRDqlLB9oUCdnc7ZjsM07+RTRzqaWBot/
+	Ak3vDQeCMluJgihKlDkqjmCBcMOjTlv32e1KVMpbGHRjKgY5xqBMy8E8CEuZBG7pu2t6G62ex7g
+	UP26SCV45e1UMD0r4uvOc/g==
+X-Received: from plco2.prod.google.com ([2002:a17:902:e282:b0:2f1:6daa:948f])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:4407:b0:89e:cfbb:e8a2 with SMTP id d2e1a72fcca58-8c8793b7dd6mr36946682b3a.4.1796179177082;
- Tue, 01 Dec 2026 18:39:37 -0800 (PST)
-Date: Wed,  2 Dec 2026 02:39:15 +0000
+ 2002:a17:902:e5c5:b0:2e9:528c:b9ea with SMTP id d9443c01a7336-2f03f18ed69mr305109975ad.11.1796179178435;
+ Tue, 01 Dec 2026 18:39:38 -0800 (PST)
+Date: Wed,  2 Dec 2026 02:39:16 +0000
 In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202023920.595207-9-jthoughton@google.com>
-Subject: [PATCH v2 08/12] powerpc/perf: Don't read user memory without an mm
- in BHRB decoding
+Message-ID: <20261202023920.595207-10-jthoughton@google.com>
+Subject: [PATCH v2 09/12] uaccess: Document that the user nofault helpers need
+ an mm
 From: James Houghton <jthoughton@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
 	Arnd Bergmann <arnd@arndb.de>
@@ -111,54 +111,80 @@ Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
 	James Houghton <jthoughton@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-power_pmu_bhrb_to() reads the branch instruction at a user address to
-compute the branch target of a BHRB entry. It runs from the PMU
-interrupt.
+The callers of the user nofault helpers (copy_{from,to}_user_nofault(),
+strncpy_from_user_nofault() and strnlen_user_nofault()) that may run in
+any context now check for a NULL current->mm themselves (see the
+previous patches). Document that requirement, so that new callers do
+too.
 
-The BHRB is cleared when a task is scheduled in, but not when a task
-exits, so between exit_mm() and its final schedule, an exiting task can
-still have its own user branches in the BHRB. On ISA v3.1, which only
-records user branches, they stay there for the rest of the exit; on
-older processors, the kernel's own branches push them out after a
-while. If a CPU-wide event with a branch stack samples the task in that
-window, e.g. during exit_files() or exit_task_work(), power_pmu_bhrb_to()
-reads one of those user addresses with current->mm == NULL. (The task's
-own events are already gone, as perf_event_exit_task() runs before
-exit_mm().)
+The remaining callers don't need to, as a NULL mm would be a bug there.
+The next patch makes the uaccess helpers warn in that case.
 
-This doesn't read another task's memory: the mm that is still loaded is
-the exiting task's own, so the read either faults, if exit_mmap() has
-already torn it down, or returns the right instruction, if another
-thread still uses the mm. But a later patch in this series makes the
-uaccess helpers warn when current->mm is NULL, and this path can be
-reached by anyone allowed to open CPU-wide events (CAP_PERFMON, or a
-low enough perf_event_paranoid), so it must not get there.
-
-Check for a NULL current->mm first, and treat it like a failed read.
+ - btrfs's tree search ioctl, and vread_iter() through
+   copy_page_to_iter_nofault(), run in process context. They use the
+   nofault helpers only because they can't take page faults there.
+ - KVM's steal time update already returns early when current->mm is
+   not the VM's mm.
+ - riscv's and powerpc's dumping of user instructions on faults, and the
+   Freescale PCI machine check handler, only access user memory when
+   the faulting context is in user mode.
+ - The architectures' perf_callchain_user(), e.g. powerpc's, which is
+   only called by get_perf_callchain(), and only for a user task with
+   an mm.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- arch/powerpc/perf/core-book3s.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ mm/maccess.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/arch/powerpc/perf/core-book3s.c b/arch/powerpc/perf/core-book3s.c
-index 10ded865583c..88425e40854c 100644
---- a/arch/powerpc/perf/core-book3s.c
-+++ b/arch/powerpc/perf/core-book3s.c
-@@ -471,6 +471,13 @@ static __u64 power_pmu_bhrb_to(u64 addr)
- 		return branch_target(&instr);
- 	}
- 
-+	/*
-+	 * The PMU interrupt may hit a task without an mm, e.g. a kernel
-+	 * thread, which has no user memory to read.
-+	 */
-+	if (!current->mm)
-+		return 0;
-+
- 	/* Userspace: need copy instruction here then translate it */
- 	if (copy_from_user_nofault(&instr, (unsigned int __user *)addr,
- 			sizeof(instr)))
+diff --git a/mm/maccess.c b/mm/maccess.c
+index 486559d68858..b99a1e465b1c 100644
+--- a/mm/maccess.c
++++ b/mm/maccess.c
+@@ -116,6 +116,10 @@ long strncpy_from_kernel_nofault(char *dst, const void *unsafe_addr, long count)
+  *
+  * Safely read from user address @src to the buffer at @dst. If a kernel fault
+  * happens, handle that and return -EFAULT.
++ *
++ * The current task must have an mm. Callers that may run without one, e.g.
++ * tracing helpers that can run in kernel threads, must check current->mm
++ * themselves first.
+  */
+ long copy_from_user_nofault(void *dst, const void __user *src, size_t size)
+ {
+@@ -145,6 +149,10 @@ EXPORT_SYMBOL_GPL(copy_from_user_nofault);
+  *
+  * Safely write to address @dst from the buffer at @src.  If a kernel fault
+  * happens, handle that and return -EFAULT.
++ *
++ * The current task must have an mm. Callers that may run without one, e.g.
++ * tracing helpers that can run in kernel threads, must check current->mm
++ * themselves first.
+  */
+ long copy_to_user_nofault(void __user *dst, const void *src, size_t size)
+ {
+@@ -179,6 +187,10 @@ EXPORT_SYMBOL_GPL(copy_to_user_nofault);
+  *
+  * If @count is smaller than the length of the string, copies @count-1 bytes,
+  * sets the last byte of @dst buffer to NUL and returns @count.
++ *
++ * The current task must have an mm. Callers that may run without one, e.g.
++ * tracing helpers that can run in kernel threads, must check current->mm
++ * themselves first.
+  */
+ long strncpy_from_user_nofault(char *dst, const void __user *unsafe_addr,
+ 			      long count)
+@@ -217,6 +229,10 @@ long strncpy_from_user_nofault(char *dst, const void __user *unsafe_addr,
+  *
+  * Unlike strnlen_user, this can be used from IRQ handler etc. because
+  * it disables pagefaults.
++ *
++ * The current task must have an mm. Callers that may run without one, e.g.
++ * tracing helpers that can run in kernel threads, must check current->mm
++ * themselves first.
+  */
+ long strnlen_user_nofault(const void __user *unsafe_addr, long count)
+ {
 -- 
 2.56.1.911.g883d8bcb20-goog
 
