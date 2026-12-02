@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796246908;
-	b=d4uSB2BMesgoepUQBhmMEbNMK6j5lNbQ4d1t0InFKkeKvFYZOYQkDh1d7zINyoKF+e/D
-	 lr2zzr5tdL9T1ufsQjYEwUN4nu/mIxPDVIOVakFY9CnhTCMeSfXY2lejpG1ZTd0traOTK
-	 7BX+kn5y8FbKON8ZHNIADVN0l3/DTMmbk9yqaRkh9QwmC0OiBPHV8f/9JTYa8xwl/Sj0T
-	 HWjzsdoy5QI7cxza9oU0OAxufTNjUHvUDrwwYrDIm0vBhu2A76L33RQU1tv4SgEGgmbw+
-	 qziHKNxLQobXXq651TseVicMYQXpD4Wk1M88qIJfSYgYcsX8KM+MvxWkpQxwstxYkzw==
+	t=1796246902;
+	b=p0a20CdWxIqkbzTxij27QbP62dvQ2MKsrICAnUzp/Ytv8NVa2A1VaBt8NgQDZuZDCNJh
+	 GbF2IMsRtluiLQo8NYY2WgjibgAMfIxMIwQRyiDt9+8NqZIewxND2cfdP4WI13IWCxCNh
+	 zp6whpM1sgr4BKYwQDT3E14uUuRIry9C7TR/X6dTEhapAva2wXUnK7joyqPGrgxxZbyK2
+	 n4xqRs43V4BbkWoj2RMOxobFWa40/BT75oHWH6Xxcs+Wm4Bn1LVnCwzh+xJ40NvWXAdos
+	 hQJkmM/h2iD+YuZE9MAz1WjzecZhX2qfF5K/2Qz1haOM6BOGSsthWzfnm5Cv/3TGdPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796246902;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cKmxe4KzVCsEdZiaq8onULOthQHCSzFclX/HDc4Rtx4=;
-	b=aGrxHkOGml0gZMxmXUuEVjQqsdwBL1Sy/U5JRtTn79M/4Gdw0MC8Ys+WgkDXU1bsgLBb
-	 +8O60EFkrBDoEskhyqTCPj0pnNCrSULAQT4HDcQL3PRYz45BMZCkLTgYfwsW36F7ZFofx
-	 XjD4IIghHLuQkjfZAsOfG6qcMikICQydE7LKmEuKfvrfuy4WQKFqsDi6xub0I6KMqyU0x
-	 BPfpkKM3gXbJCeuCejR4vbEy2ws1x3A01w2NpTbtT3tPHkAwIhj7cFc9l6QgXyxf6Nb2N
-	 ubGadhE6MS79RhisFGkLMW37d9vNfq8yECzcPiUwLOk3htUdQqlGeMP+Ko+Lm5H7WtQ==
+	bh=Pywi5/ZY6xi2Yx826S2crFr7TPUuTWtjduEDNP6WFww=;
+	b=W0ueCDGpNJ7zoxfisVW5bk21QALqqsPQUDG5znv6efb6HKhenIw0rtmD2tSG6nJnp69v
+	 VT907H7Su660tFQ8T/q4jRkY9MOGrtiDl/8g56Vb8ZVHZ4Qzbkk7OzN21tJB37mv4p+7T
+	 eIRAVYvcA1XUfyOm9xeHWL/rRxR+esrvate9EfJMCu6ivhuiOEUDSmTMwuLhTr7P4Thq2
+	 Mgl6x1+vpC8xUBK3wDAkbysbqDBSlNh4l2cvOzzFPPQTiugiwngbIZW7MxSZoraJzyAci
+	 t22GsvddCnxr4SJCTw3ryRdGlW4MIxD4ewJ3+9DG2ZRejqSoEkW/TPX9z02OJTcpUNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umYYC1dA;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rdWt5hUb;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24268606A32C
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 21:28:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24268606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5295D606A32F
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 21:28:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5295D606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umYYC1dA
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f04fab527eso101968035ad.0
-        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 13:28:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rdWt5hUb
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f020d0169eso68006115ad.0
+        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 13:28:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796246907; x=1796851707; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796246901; x=1796851701; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cKmxe4KzVCsEdZiaq8onULOthQHCSzFclX/HDc4Rtx4=;
-        b=umYYC1dAqSO7x9R16sapO+FmAb8lF9Gxq2/sGwsDVSGDIudu9yC2ywycvylZslB3B7
-         2gDsccKP13SsnDhqmE76RSyAk+49I5xsPd4yzCFetzDGkQIQ5GYq/5DykvXIWON6+DWa
-         GWzRxEnDc8gH61JmI/E5vtMtjGECfneDiEUqfctkPDW/Qw74Wyb45UA8nhoDrvWNqKny
-         RgIyVD/SrWgAoVwS/ndqe9OD8K3zKIhikAdLn5W4/ZRHrlZmcH5iuwQcnxMCGWkXMr2I
-         ildBcQsi6qVwwX1uHYIM3bz04eSuGG/Y4idOEvP1dnjXkTFAceB1HhXExLKstAyyDly0
-         8KHA==
+        bh=Pywi5/ZY6xi2Yx826S2crFr7TPUuTWtjduEDNP6WFww=;
+        b=rdWt5hUbCOrP30SCSe7/JouVvCTOoU4fSjkubN0M2aT3sCmkcQLdqwQ4arI2X0Ocyu
+         MbQx14IkrV0L74gy40bKl+08eqCcJaGTvyubZjP1LsLW7p9Xw35thyyK8lfX3/Rv8dzW
+         1BCLyJqhjeP6x5dQP3oUWIpx56En5HL3334lhXucHbHmR+1Vl+rqTksb3MM22Tk6j77s
+         /F8u5m6hz3YmaJs0UzQuOnY7au9mSfi7Ot98cW9+h+J2+SKZMl+Z59hpzTks6yjpTuga
+         UrEdck47ipmlH7mKuWmdMl261Ux76NucUg2/TTpCnCV/oHA0Wy297hL46OCNLhrbnFIv
+         QVhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796246907; x=1796851707;
+        d=1e100.net; s=20260707; t=1796246901; x=1796851701;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cKmxe4KzVCsEdZiaq8onULOthQHCSzFclX/HDc4Rtx4=;
-        b=YB4APuPlJDkZAQUEGmUDYk93j0HQ3zV++tEQorIOkU0mNBmxY0pso/AvMRGEBbKZ08
-         96Tn9j4/l9fQs1bgR8cWBoi1EZi3WwG3T0sY5wuHtVsD9sfZkLqN7YytnGODlcUIiEao
-         PBmtzNJgvo5fA4bsZTgKzb/pWqkoRFOrL5tvmWvHnyhMHuZwocd480HneYTBa0a0jRkL
-         XG6bj709y90fSkuXvH55qHAlXZc1t1ku8+IePvpsarM9PFjGA+aiUy8HFarNBS1CSAo0
-         18/fYJUAM7+2rIlul6cbZpnurDecbIAY3wU8WDb6CZF8hXodtVQcyg7lgCfrmf5pVm3M
-         eo4A==
-X-Gm-Message-State: APuU4Z8p2o/VLX1hWuM1xhq8y5EsnrPYvMZo+mQUf8q7755hTz515oSl
-	GgUo/BFy035lBEdvmGSz4QxrmvrW5UdgOdCDWukDmE9ExYsF2ZDqjfWYVk3VAA==
-X-Gm-Gg: AZFdTZdmPciCBcaQThNtctcbOyx5eFQWNsF+55MXnMDJgPxcJ8qPd8OpeuOziIEAprw
-	+EU3W9GA+ASHHbkcGRMj/Ro7kxIK07zQHgmz+5XwpYJLgBf2TJ9lFim+SZe30cqbwgNBknq6BbA
-	H6ctxpBC5N/KGKGom5wXhX9P6SC8DSLO6l2NkKsjawPoemplzOZIpPCSiasabCwgAEZ8zzfSqAz
-	ezwW/OFPFSVYL019z8v/qeTG+pw2iyjkD2cRsquDQaVM804x/r5iSD5N+AUMoC7aA2kEYZO5GYT
-	wW+4aA/SB4tlk751lOzKnMtSKL1hcjW1ykxkxhv/6RFvdOLoBxuV/WyEUY4mAGAEdvJkKjckR79
-	urQV1te25MzYZP+iMLy9tPCIOeGgcqOcvgU3dcnSGSxiYWec4ArQCjbjwtVod8oRBhiX5mRWbHG
-	ffhDn3d/kBluNx+uAVLm4dRV4iJwqUY+EY8RhlVAHbfaxOxi+Ng0s4OQQBNmaTD39JEkX+q8U4V
-	9gXNcqBsFPVlt2+qMgU+kSR/qxMFx/8CSD75xHj3VMejzmvx2VoJjdOBmkADypn014F5mLVVyTD
-	FLnQlLNLMRWHd2Uyy9/9mtn7cXpTjHyvGULZ4KV2f/jF5hitc7bEMc/kznz3MWfHM/8YFz00Ux5
-	RItYpql68Ta07zKPNVEPHEHqxeKJFmQMP6ToowxqyTLbeHspHj2ymv5oyVx2ENh7ej3FWg/y90Q
+        bh=Pywi5/ZY6xi2Yx826S2crFr7TPUuTWtjduEDNP6WFww=;
+        b=1er4vGBEJej523Pht0BcnyosfVjON0oBsz9nr99t9d9qqfFhgtOcOZ2gfctdYWw++u
+         fef0OufsuyOb8hhSahCyB7QxMVJYYe2V9o5e5uhZPY4LiFzgtewiyMJWvYA41V6I2xG6
+         wk/YF1f0UHPjDlb/WqGLIUqRdLE1+eI2sbyfnawbOtf/etSUTrk+in7Kohy8+vsMB9mn
+         7q9TB+xm/1JKRoDgekpJdttp1aMDu/xhdpKXN/HCEIf7K9pnT5KP3HODjz4b9bI5YZ/a
+         4m7TD/ytfWVn1ByQkNHbmYEukZhiLM/4760rFBKMgG5lrt66t+7UjJ3MAva6tR8uNb6x
+         ZOeg==
+X-Gm-Message-State: APuU4Z+BKMrD62mHP2l64xdTDEApYbpM7F+GLSdQOFCSDHmUlowFhrRe
+	jRiEp7ohusL3B/RDehKNIvYRf1jgiqmUI0JkUCoJj9XY/s26N1aGUMDuKANzaw==
+X-Gm-Gg: AZFdTZdcRfmg4CXKX77AvAYabwPRyq8aQ0viw05YDmvfU6Oat7bso/SOJ4E2qhjRkun
+	MkgE2r0om6OOVArsBpmBKGMY+8uqSVsw+Lbe+e1JTJpfBybKjwEY1oJPahrG3DzN+Ea66O+BhoU
+	3kpU4Zza1b7Lp352KffLUp6C8y+J3Anm/m99z5HMX5J/N4BR1rgFeJoF+VLMs9N8sOVpGcQDUcN
+	FZ+JQY3HhNxaaqS5y1PFMkn7+XRBtbXqO1yPtqOtMaUx1m9+T+wbR9tNIJJID5VgYhXrEMR94Wp
+	IENoUA7Bj0AAD3UpNAcWZuvkoE8QVrnue1mPEB3nm2Yj3PARvitziFPvGFzg1Novsywr5lWzeNj
+	LfxKNR2IQxsRlxwFoYijXxgyjwnpDxVIe0Ct2iBa3dQB72I1nrZvupHx0MZyr73atvDA0CwwNXP
+	YRpWL4XxfoYvVUe0vW4YpPTMNDSxPM40a9K8WcTdAl84bx4nRHpkwnAXvfHj87hiTfXVuMM07gF
+	8ioWQzervhcIz3pE5hhTHeIHnp8fnLTrS7lXYdGgkqKDkp8tZlzyFp3ICIjdqXd2FgQEDL/gh8Q
+	LXFbYhZvDPjM2nb3AB22KC6PkXEFseioZeHgyuHlIccuOVL4Oe4yxRF2razK0D9S6OOby1NbtmU
+	n0IXue0ye3td6OpPs1SQYdGZsUdqrv6fPdMHHRs4B+HpvbUyVpEa2+sQTKGFAeUA5yxs7rXG6ig
 	==
-X-Received: by 2002:a17:903:2308:b0:2e9:cb4:b345 with SMTP id d9443c01a7336-2f03f264db3mr417757975ad.55.1796246907110;
-        Wed, 02 Dec 2026 13:28:27 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.244])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0457fd68dsm195369455ad.39.2026.12.02.13.28.26
+X-Received: by 2002:a17:903:41c2:b0:2ed:2b43:483c with SMTP id d9443c01a7336-2f03f1bff81mr472353415ad.38.1796246901258;
+        Wed, 02 Dec 2026 13:28:21 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.253])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0b7be3347sm149839145ad.15.2026.12.02.13.28.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:28:26 -0800 (PST)
+        Wed, 02 Dec 2026 13:28:20 -0800 (PST)
 From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 To: bpf@vger.kernel.org
 Cc: daniel@iogearbox.net,
 	andrii@kernel.org,
 	eddyz87@gmail.com,
 	memxor@gmail.com
-Subject: [PATCH v2 bpf-next 7/7] selftests/bpf: Test programs that share subprogs
-Date: Wed,  2 Dec 2026 21:27:43 +0000
-Message-ID: <20261202212743.647706-8-alexei.starovoitov@gmail.com>
+Subject: [PATCH v2 bpf-next 6/7] libbpf: Share subprogs in light skeletons
+Date: Wed,  2 Dec 2026 21:27:42 +0000
+Message-ID: <20261202212743.647706-7-alexei.starovoitov@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261202212743.647706-1-alexei.starovoitov@gmail.com>
 References: <20261202212743.647706-1-alexei.starovoitov@gmail.com>
@@ -104,623 +104,325 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-Run entries that call, print, throw and are cancelled. Check that
-a function is not shared when it's not valid for one of the entries.
-Load entries from a signed light skeleton.
+A light skeleton has a copy of each called function in each program, and
+so do signed programs, because their loader is a light skeleton.
+
+The kernel is not known when the loader is generated. So emit the load
+with entries first, and keep the loads of the copies. The loader skips
+them when the programs have their fds already.
+
+The records of the entries are in the blob, so the signature of the loader
+covers them. The blob has the merged image on top of the copies.
+For 172 objects of public projects:
+
+               x86-64 code       blob, bytes
+  copies           9131554          48438960
+  shared           5917044          56340432
 
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 ---
- tools/testing/selftests/bpf/Makefile.skel     |   2 +-
- .../selftests/bpf/prog_tests/share_subprogs.c | 190 ++++++++++++++
- .../selftests/bpf/progs/share_subprogs.c      | 245 ++++++++++++++++++
- .../bpf/progs/share_subprogs_arena.c          |  41 +++
- .../bpf/progs/share_subprogs_signed.c         |  87 +++++++
- 5 files changed, 564 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/share_subprogs.c
- create mode 100644 tools/testing/selftests/bpf/progs/share_subprogs.c
- create mode 100644 tools/testing/selftests/bpf/progs/share_subprogs_arena.c
- create mode 100644 tools/testing/selftests/bpf/progs/share_subprogs_signed.c
+ tools/lib/bpf/bpf_gen_internal.h |  3 +-
+ tools/lib/bpf/gen_loader.c       | 83 +++++++++++++++++++++++++++++---
+ tools/lib/bpf/libbpf.c           | 50 ++++++++++++-------
+ 3 files changed, 111 insertions(+), 25 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/Makefile.skel b/tools/testing/selftests/bpf/Makefile.skel
-index 334342928d01..582a52a34a6f 100644
---- a/tools/testing/selftests/bpf/Makefile.skel
-+++ b/tools/testing/selftests/bpf/Makefile.skel
-@@ -37,7 +37,7 @@ LSKELS := fexit_sleep.c trace_printk.c trace_vprintk.c map_ptr_kern.c 	\
- 	test_ringbuf_overwrite.c callx_rodata.c many_progs.c		\
- 	struct_ops_vmlinux.c struct_ops_mod.c
+diff --git a/tools/lib/bpf/bpf_gen_internal.h b/tools/lib/bpf/bpf_gen_internal.h
+index 6fc3eb02f173..50e260b17651 100644
+--- a/tools/lib/bpf/bpf_gen_internal.h
++++ b/tools/lib/bpf/bpf_gen_internal.h
+@@ -51,6 +51,7 @@ struct bpf_gen {
+ 	__u32 nr_ksyms;
+ 	int fd_array;
+ 	int prog_fds;
++	bool has_entries;
+ 	int nr_fd_array;
+ 	/*
+ 	 * Maps with pointers to functions, that programs get their own copies
+@@ -73,7 +74,7 @@ void bpf_gen__map_create(struct bpf_gen *gen,
+ void bpf_gen__prog_load(struct bpf_gen *gen,
+ 			enum bpf_prog_type prog_type, const char *prog_name,
+ 			const char *license, struct bpf_insn *insns, size_t insn_cnt,
+-			struct bpf_prog_load_opts *load_attr, int prog_idx);
++			struct bpf_prog_load_opts *load_attr);
+ void bpf_gen__map_update_elem(struct bpf_gen *gen, int map_idx, void *value, __u32 value_size,
+ 			      __u64 flags);
+ void bpf_gen__struct_ops_update_elem(struct bpf_gen *gen, int map_idx, void *value,
+diff --git a/tools/lib/bpf/gen_loader.c b/tools/lib/bpf/gen_loader.c
+index 749a86c43e7f..a0e399e0d1ab 100644
+--- a/tools/lib/bpf/gen_loader.c
++++ b/tools/lib/bpf/gen_loader.c
+@@ -995,10 +995,51 @@ static void info_blob_bswap(struct bpf_gen *gen, int func_info, int line_info,
+ 		bpf_core_relo_bswap(cr++);
+ }
  
--LSKELS_SIGNED := fentry_test.c fexit_test.c atomics.c
-+LSKELS_SIGNED := fentry_test.c fexit_test.c share_subprogs_signed.c atomics.c
++/* if (!(reg op 0)) goto label */
++static int emit_goto_unless(struct bpf_gen *gen, int op, int reg)
++{
++	emit(gen, BPF_JMP_IMM(op, reg, 0, 1));
++	emit(gen, BPF_JMP_A(0));
++	return gen->insn_cur - gen->insn_start;
++}
++
++static void emit_label(struct bpf_gen *gen, int from)
++{
++	struct bpf_insn *insn = gen->insn_start + from;
++	int off = (gen->insn_cur - gen->insn_start - from) / 8;
++
++	if (!gen->error)
++		insn[-1] = is_simm16(off) ? BPF_JMP_A(off) : BPF_JMP32_A(off);
++}
++
++/* The kernel wants them right after the attr */
++static int add_entries(struct bpf_gen *gen, struct bpf_prog_load_opts *load_attr)
++{
++	struct bpf_prog_entry *e, *src = load_attr->entries;
++	int i, off = add_data(gen, src, load_attr->entry_cnt * sizeof(*e));
++
++	for (i = 0, e = gen->data_start + off; i < load_attr->entry_cnt && !gen->error; i++, e++) {
++		e->insn_off = tgt_endian(e->insn_off);
++		e->prog_type = tgt_endian(e->prog_type);
++		e->prog_flags = tgt_endian(e->prog_flags);
++		e->expected_attach_type = tgt_endian(e->expected_attach_type);
++		e->attach_btf_id = tgt_endian(e->attach_btf_id);
++		e->prog_fd = 0;
++	}
++	return off;
++}
++
++#define entry_field(entries, i, field) \
++	(entries + i * sizeof(struct bpf_prog_entry) + offsetof(struct bpf_prog_entry, field))
++
++/*
++ * A load with entries is for the next program and for those with the indexes in
++ * prog_fd of the entries. It can fail. Their own loads are skipped when it does not.
++ */
+ void bpf_gen__prog_load(struct bpf_gen *gen,
+ 			enum bpf_prog_type prog_type, const char *prog_name,
+ 			const char *license, struct bpf_insn *insns, size_t insn_cnt,
+-			struct bpf_prog_load_opts *load_attr, int prog_idx)
++			struct bpf_prog_load_opts *load_attr)
+ {
+ 	int func_info_tot_sz = load_attr->func_info_cnt *
+ 			       load_attr->func_info_rec_size;
+@@ -1008,20 +1049,29 @@ void bpf_gen__prog_load(struct bpf_gen *gen,
+ 			       sizeof(struct bpf_core_relo);
+ 	int prog_load_attr, license_off, insns_off, func_info, line_info, core_relos;
+ 	int attr_size = offsetofend(union bpf_attr, core_relo_rec_size);
++	int i, entries = 0, entry_cnt = load_attr->entry_cnt, out = 0;
+ 	union bpf_attr attr;
  
- # Generate both light skeleton and libbpf skeleton for these
- LSKELS_EXTRA := test_ksyms_module.c test_ksyms_weak.c kfunc_call_test.c \
-diff --git a/tools/testing/selftests/bpf/prog_tests/share_subprogs.c b/tools/testing/selftests/bpf/prog_tests/share_subprogs.c
-new file mode 100644
-index 000000000000..d3382d40a118
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/share_subprogs.c
-@@ -0,0 +1,190 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <test_progs.h>
-+#include <network_helpers.h>
-+#include <linux/pkt_cls.h>
-+#include "share_subprogs.skel.h"
-+#include "share_subprogs_arena.skel.h"
-+#include "share_subprogs_signed.lskel.h"
-+
-+static int run(int fd)
-+{
-+	LIBBPF_OPTS(bpf_test_run_opts, opts, .data_in = &pkt_v4, .data_size_in = sizeof(pkt_v4));
-+
-+	return bpf_prog_test_run_opts(fd, &opts) ?: opts.retval;
-+}
-+
-+static __u32 owner_of(int fd)
-+{
-+	struct bpf_prog_info info = {};
-+	__u32 len = sizeof(info);
-+
-+	ASSERT_OK(bpf_prog_get_info_by_fd(fd, &info, &len), "info");
-+	return info.owner_prog_id;
-+}
-+
-+static const char *stdout_of(int fd)
-+{
-+	static char buf[16];
-+
-+	memset(buf, 0, sizeof(buf));
-+	bpf_prog_stream_read(fd, BPF_STREAM_STDOUT, buf, sizeof(buf) - 1, NULL);
-+	return buf;
-+}
-+
-+static void test_calls(struct share_subprogs *skel)
-+{
-+	int first = bpf_program__fd(skel->progs.first);
-+	int second = bpf_program__fd(skel->progs.second);
-+	struct share_subprogs *tracer;
-+	int owner;
-+
-+	ASSERT_EQ(owner_of(first), owner_of(second), "one owner");
-+	owner = bpf_prog_get_fd_by_id(owner_of(first));
-+	if (ASSERT_OK_FD(owner, "owner")) {
-+		ASSERT_EQ(run(owner), -EINVAL, "run of the owner");
-+		close(owner);
++	if (entry_cnt) {
++		attr_size = offsetofend(union bpf_attr, entry_rec_size);
++	} else if (gen->has_entries) {
++		emit2(gen, BPF_LD_IMM64_RAW_FULL(BPF_REG_0, BPF_PSEUDO_MAP_IDX_VALUE,
++						 0, 0, 0, blob_prog_fd_off(gen, gen->nr_progs)));
++		emit(gen, BPF_LDX_MEM(BPF_W, BPF_REG_0, BPF_REG_0, 0));
++		out = emit_goto_unless(gen, BPF_JEQ, BPF_REG_0);
 +	}
 +
-+	tracer = share_subprogs__open();
-+	if (!ASSERT_OK_PTR(tracer, "open"))
-+		return;
-+	bpf_program__set_autoload(tracer->progs.tracer, true);
-+	bpf_program__set_attach_target(tracer->progs.tracer, second, "add_up");
-+	if (!ASSERT_OK(share_subprogs__load(tracer), "load"))
-+		goto out;
-+	tracer->links.tracer = bpf_program__attach(tracer->progs.tracer);
-+	ASSERT_EQ(run(first), 4, "first");
-+	ASSERT_EQ(run(second), 32, "second");
-+	ASSERT_EQ(run(bpf_program__fd(skel->progs.third)), 5, "third");
-+	ASSERT_EQ(tracer->bss->traced, 2, "traced");
-+	ASSERT_STREQ(stdout_of(first), "1", "stream of first");
-+	ASSERT_STREQ(stdout_of(second), "10", "stream of second");
-+out:
-+	share_subprogs__destroy(tracer);
-+}
-+
-+static void test_cancel(struct share_subprogs *skel)
-+{
-+	int refs = run(bpf_program__fd(skel->progs.refs));
-+
-+	ASSERT_NEQ(owner_of(bpf_program__fd(skel->progs.keeps)), 0, "shared");
-+	ASSERT_EQ(run(bpf_program__fd(skel->progs.keeps)), TC_ACT_SHOT, "keeps");
-+	ASSERT_EQ(run(bpf_program__fd(skel->progs.gives)), TC_ACT_SHOT, "gives");
-+	ASSERT_EQ(run(bpf_program__fd(skel->progs.refs)), refs, "refs");
-+}
-+
-+static void test_arena(void)
-+{
-+	struct share_subprogs_arena *skel = share_subprogs_arena__open_and_load();
-+
-+	if (ASSERT_OK_PTR(skel, "load"))
-+		ASSERT_EQ(owner_of(bpf_program__fd(skel->progs.arena_1)), 0, "copies");
-+	share_subprogs_arena__destroy(skel);
-+}
-+
-+static void test_value(void)
-+{
-+	struct share_subprogs *skel = share_subprogs__open();
-+	struct bpf_insn *insns = NULL;
-+	__u32 cnt;
-+	int fd;
-+
-+	if (!ASSERT_OK_PTR(skel, "open"))
-+		return;
-+	bpf_map__set_autocreate(skel->maps.value, true);
-+	bpf_map__set_autocreate(skel->maps.thrown, true);
-+	if (!ASSERT_OK(share_subprogs__load(skel), "load"))
-+		goto out;
-+	ASSERT_EQ(owner_of(bpf_program__fd(skel->progs.thrown_1)), 0, "copies");
-+	fd = bpf_program__fd(skel->progs.value_2);
-+	ASSERT_NEQ(owner_of(fd), 0, "shared");
-+	/* the landing pad is 'r0 = 1; exit' */
-+	if (ASSERT_OK(get_xlated_program(fd, &insns, &cnt), "xlated"))
-+		ASSERT_EQ(insns[cnt - 2].imm, 1, "value");
-+	free(insns);
-+out:
-+	share_subprogs__destroy(skel);
-+}
-+
-+static int run_tp(int fd)
-+{
-+	LIBBPF_OPTS(bpf_test_run_opts, opts);
-+
-+	return bpf_prog_test_run_opts(fd, &opts) ?: opts.retval;
-+}
-+
-+static void test_signed(void)
-+{
-+	struct share_subprogs_signed_lskel *skel = share_subprogs_signed_lskel__open();
-+
-+	if (!ASSERT_OK_PTR(skel, "open"))
-+		return;
-+	skel->keyring_id = KEY_SPEC_SESSION_KEYRING;
-+	if (!ASSERT_OK(share_subprogs_signed_lskel__load(skel), "load"))
-+		goto out;
-+	ASSERT_NEQ(owner_of(skel->progs.test_2.prog_fd), 0, "struct_ops");
-+	ASSERT_GT(share_subprogs_signed_lskel__ops__attach(skel), 0, "attach");
-+	ASSERT_EQ(skel->bss->sum, 18, "sum");
-+	ASSERT_NEQ(owner_of(skel->progs.tp_2.prog_fd), 0, "raw_tp");
-+	ASSERT_EQ(run_tp(skel->progs.tp_2.prog_fd), run_tp(skel->progs.tp_alone.prog_fd), "count");
-+	ASSERT_EQ(owner_of(skel->progs.invalid_together.prog_fd), 0, "copies");
-+out:
-+	share_subprogs_signed_lskel__destroy(skel);
-+}
-+
-+static void test_pair(const char *name)
-+{
-+	struct share_subprogs *skel = share_subprogs__open();
-+
-+	if (!ASSERT_OK_PTR(skel, "open"))
-+		return;
-+	bpf_map__set_autocreate(bpf_object__find_map_by_name(skel->obj, name), true);
-+	ASSERT_ERR(share_subprogs__load(skel), "load");
-+	share_subprogs__destroy(skel);
-+}
-+
-+void serial_test_share_subprogs(void)
-+{
-+	static const char * const pairs[] = {
-+		"helper", "kfunc", "context", "cookie", "sleep", "rcu",
-+	};
-+	struct share_subprogs *skel;
-+	int i, fd;
-+
-+	skel = share_subprogs__open_and_load();
-+	if (skel ? skel->kconfig->CONFIG_UNWINDER_FRAME_POINTER : errno == ENOTSUPP) {
-+		share_subprogs__destroy(skel);
-+		test__skip();
-+		return;
+ 	memset(&attr, 0, attr_size);
+ 	/* add license string to blob of bytes */
+ 	license_off = add_data(gen, license, strlen(license) + 1);
+ 	/* add insns to blob of bytes */
+ 	insns_off = add_data(gen, insns, insn_cnt * sizeof(struct bpf_insn));
+-	pr_debug("gen: prog_load: prog_idx %d type %u insn off %d insns_cnt %zu license off %d\n",
+-		 prog_idx, prog_type, insns_off, insn_cnt, license_off);
++	pr_debug("gen: prog_load: prog_idx %u type %u insn off %d insns_cnt %zu license off %d\n",
++		 gen->nr_progs, prog_type, insns_off, insn_cnt, license_off);
+ 
+ 	/* convert blob insns to target endianness */
+ 	if (gen->swapped_endian && !gen->error) {
+ 		struct bpf_insn *insn = gen->data_start + insns_off;
+-		int i;
+ 
+ 		for (i = 0; i < insn_cnt; i++, insn++)
+ 			bpf_insn_bswap(insn);
+@@ -1061,7 +1111,14 @@ void bpf_gen__prog_load(struct bpf_gen *gen,
+ 		info_blob_bswap(gen, func_info, line_info, core_relos, load_attr);
+ 
+ 	libbpf_strlcpy(attr.prog_name, prog_name, sizeof(attr.prog_name));
++	attr.entry_cnt = tgt_endian(load_attr->entry_cnt);
++	attr.entry_rec_size = tgt_endian(load_attr->entry_rec_size);
+ 	prog_load_attr = add_data(gen, &attr, attr_size);
++	if (entry_cnt) {
++		entries = add_entries(gen, load_attr);
++		attr_size = gen->data_cur - gen->data_start - prog_load_attr;
++		emit_rel_store(gen, attr_field(prog_load_attr, entries), entries);
 +	}
-+	if (!ASSERT_OK_PTR(skel, "load"))
-+		return;
-+	if (test__start_subtest("calls"))
-+		test_calls(skel);
-+	if (test__start_subtest("cancel"))
-+		test_cancel(skel);
-+	if (test__start_subtest("may_goto"))
-+		ASSERT_EQ(owner_of(bpf_program__fd(skel->progs.may_goto_1)), 0, "copies");
-+	if (test__start_subtest("global"))
-+		ASSERT_EQ(owner_of(bpf_program__fd(skel->progs.global_1)), 0, "copies");
-+	if (test__start_subtest("stuck"))
-+		ASSERT_EQ(owner_of(bpf_program__fd(skel->progs.stuck_1)), 0, "copies");
-+	if (test__start_subtest("arena"))
-+		test_arena();
-+	if (test__start_subtest("value"))
-+		test_value();
-+
-+	fd = dup(bpf_program__fd(skel->progs.second));
-+	share_subprogs__destroy(skel);
-+	if (test__start_subtest("last_entry")) {
-+		kern_sync_rcu();
-+		ASSERT_EQ(run(fd), 32, "run");
-+	}
-+	close(fd);
-+
-+	if (test__start_subtest("signed"))
-+		test_signed();
-+	for (i = 0; i < ARRAY_SIZE(pairs); i++)
-+		if (test__start_subtest(pairs[i]))
-+			test_pair(pairs[i]);
-+}
-diff --git a/tools/testing/selftests/bpf/progs/share_subprogs.c b/tools/testing/selftests/bpf/progs/share_subprogs.c
-new file mode 100644
-index 000000000000..7382b9499370
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/share_subprogs.c
-@@ -0,0 +1,245 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include "bpf_tracing_net.h"
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+#include "bpf_experimental.h"
-+#include "../test_kmods/bpf_testmod.h"
-+
-+char _license[] SEC("license") = "GPL";
-+
-+extern bool CONFIG_UNWINDER_FRAME_POINTER __kconfig __weak;
-+int zero, traced;
-+
-+static __noinline int inc(int x)
+ 	pr_debug("gen: prog_load: attr: off %d size %d\n",
+ 		 prog_load_attr, attr_size);
+ 
+@@ -1097,6 +1154,9 @@ void bpf_gen__prog_load(struct bpf_gen *gen,
+ 		/* attach_btf_id is a struct in the BTF of the object */
+ 		move_stack2blob(gen, attr_field(prog_load_attr, attach_btf_obj_fd), 4,
+ 				stack_off(btf_fd));
++	for (i = 0; i < entry_cnt && prog_type == BPF_PROG_TYPE_STRUCT_OPS; i++)
++		move_stack2blob(gen, entry_field(entries, i, attach_btf_obj_fd), 4,
++				stack_off(btf_fd));
+ 	if (gen->attach_kind) {
+ 		emit_find_attach_target(gen);
+ 		/* populate union bpf_attr with btf_id and btf_obj_fd found by helper */
+@@ -1119,12 +1179,23 @@ void bpf_gen__prog_load(struct bpf_gen *gen,
+ 				    attr_field(prog_load_attr, attach_btf_obj_fd));
+ 		gen->attach_kind = 0;
+ 	}
+-	emit_check_err(gen);
++	if (entry_cnt)
++		out = emit_goto_unless(gen, BPF_JSGE, BPF_REG_7);
++	else
++		emit_check_err(gen);
+ 	/* remember prog_fd in the blob, if successful */
+ 	emit2(gen, BPF_LD_IMM64_RAW_FULL(BPF_REG_1, BPF_PSEUDO_MAP_IDX_VALUE,
+ 					 0, 0, 0, blob_prog_fd_off(gen, gen->nr_progs)));
+ 	emit(gen, BPF_STX_MEM(BPF_W, BPF_REG_1, BPF_REG_7, 0));
+-	gen->nr_progs++;
++	for (i = 0; i < entry_cnt; i++)
++		move_blob2blob(gen, blob_prog_fd_off(gen, load_attr->entries[i].prog_fd), 4,
++			       entry_field(entries, i, prog_fd));
++	if (out)
++		emit_label(gen, out);
++	if (entry_cnt)
++		gen->has_entries = true;
++	else
++		gen->nr_progs++;
+ }
+ 
+ /*
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index 54bebd9215c3..1ab2d2817049 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -8797,8 +8797,7 @@ static int bpf_object_load_prog(struct bpf_object *obj, struct bpf_program *prog
+ 
+ 	if (obj->gen_loader) {
+ 		bpf_gen__prog_load(obj->gen_loader, prog->type, prog->name,
+-				   license, insns, insns_cnt, &load_attr,
+-				   prog - obj->programs);
++				   license, insns, insns_cnt, &load_attr);
+ 		*prog_fd = -1;
+ 		return 0;
+ 	}
+@@ -9141,6 +9140,19 @@ static int bpf_program_record_relos(struct bpf_program *prog)
+ 	return 0;
+ }
+ 
++/* The loader keeps the fds of the programs in the order of bpf_object__load_progs() */
++static int bpf_program_gen_idx(const struct bpf_program *prog)
 +{
-+	return x + 1;
++	const struct bpf_program *p;
++	int idx = 0;
++
++	for (p = prog->obj->programs; p != prog; p++)
++		if (!prog_is_subprog(prog->obj, p) &&
++		    p->load_strategy == BPF_PROG_LOAD_STRATEGY_AUTO)
++			idx++;
++	return idx;
 +}
 +
-+__noinline int add_up(int x, int y)
-+{
-+	bpf_stream_printk(BPF_STDOUT, "%d", x);
-+	return inc(x) + y;
-+}
-+
-+__noinline int throws(int x)
-+{
-+	if (x)
-+		bpf_throw(5);
-+	return 0;
-+}
-+
-+SEC("tc")
-+int first(struct __sk_buff *skb)
-+{
-+	return add_up(1, 2);
-+}
-+
-+SEC("tc")
-+int second(struct __sk_buff *skb)
-+{
-+	return inc(zero) + add_up(10, 20);
-+}
-+
-+SEC("tc")
-+int third(struct __sk_buff *skb)
-+{
-+	return throws(inc(CONFIG_UNWINDER_FRAME_POINTER));
-+}
-+
-+#define TC(name, expr) SEC("tc") int name(struct __sk_buff *skb) { return expr; }
-+#define DOWN(name, to)						\
-+	static __noinline __u64 name(__u64 n)				\
-+	{								\
-+		while (n > to) {					\
-+			n--;						\
-+			barrier_var(n);					\
-+		}							\
-+		return n;						\
-+	}
-+
-+__u64 big = -1, buf[8];
-+
-+/* may_goto_1 is checked twice for spin(), the second time without may_goto in down1() */
-+DOWN(down1, 1)
-+
-+__noinline int spin(void)
-+{
-+	while (*(volatile __u64 *)&big == 1)
-+		;
-+	return 0;
-+}
-+
-+TC(may_goto_1, spin() + down1(skb->len & 0xffff))
-+TC(may_goto_2, down1(big))
-+
-+/* The call in global_1 has no landing pad */
-+DOWN(down2, 2)
-+
-+__noinline int bounded(int n)
-+{
-+	return down2(n & 0xffff);
-+}
-+
-+TC(global_1, bounded(skb->len))
-+TC(global_2, down2(big))
-+
-+/* may_goto jumps below a comparator that cannot be cancelled. It's out of bounds for stuck_1. */
-+struct tree_node {
-+	struct bpf_rb_node rb;
-+	struct task_struct __kptr *task;
-+};
-+
-+struct bpf_spin_lock lock SEC(".data.tree") __hidden;
-+struct bpf_rb_root root SEC(".data.tree") __hidden __contains(tree_node, rb);
-+
-+static __noinline __u64 idx(void)
-+{
-+	while (can_loop)
-+		if (*(volatile __u64 *)&big == 1)
-+			return 1;
-+	return 1 << 24;
-+}
-+
-+static bool less(struct bpf_rb_node *a, const struct bpf_rb_node *b)
-+{
-+	return idx() < zero;
-+}
-+
-+TC(stuck_1, buf[idx()])
-+
-+SEC("tc")
-+int stuck_2(struct __sk_buff *skb)
-+{
-+	struct tree_node *n = bpf_obj_new(typeof(*n));
-+
-+	if (!n)
-+		return 0;
-+	bpf_spin_lock(&lock);
-+	bpf_rbtree_add(&root, &n->rb, less);
-+	bpf_spin_unlock(&lock);
-+	return 0;
-+}
-+
-+/* One landing pad in put() is right for both */
-+static __noinline int put(struct task_struct *task, int release)
-+{
-+	struct task_struct *own = release ? NULL : bpf_task_acquire(task);
-+
-+	while (*(volatile __u64 *)&big)
-+		;
-+	if (own)
-+		bpf_task_release(own);
-+	if (release)
-+		bpf_task_release(task);
-+	return 0;
-+}
-+
-+SEC("tc")
-+int keeps(struct __sk_buff *skb)
-+{
-+	struct task_struct *task = bpf_task_from_pid(1);
-+
-+	if (!task)
-+		return 0;
-+	put(task, 0);
-+	bpf_task_release(task);
-+	return 0;
-+}
-+
-+SEC("tc")
-+int gives(struct __sk_buff *skb)
-+{
-+	struct task_struct *task = bpf_task_from_pid(1);
-+
-+	return task ? put(task, 1) : 0;
-+}
-+
-+SEC("tc")
-+int refs(struct __sk_buff *skb)
-+{
-+	struct task_struct *task = bpf_task_from_pid(1);
-+	int cnt;
-+
-+	if (!task)
-+		return 0;
-+	cnt = task->rcu_users.refs.counter;
-+	bpf_task_release(task);
-+	return cnt;
-+}
-+
-+SEC("?fentry")
-+int BPF_PROG(tracer)
-+{
-+	traced++;
-+	return 0;
-+}
-+
-+/* The shared function is valid for one member, and not for the other one */
-+#define PAIR(test, s, ops, member1, member2, func, arg)			\
-+	SEC("?struct_ops" s) long test##_1(__u64 *ctx)				\
-+	{									\
-+		func(arg);							\
-+		return 0;							\
-+	}									\
-+	SEC("?struct_ops") long test##_2(__u64 *ctx)				\
-+	{									\
-+		func(arg);							\
-+		return 0;							\
-+	}									\
-+	SEC("?.struct_ops") struct ops test = {					\
-+		.member1 = (void *)test##_1,					\
-+		.member2 = (void *)test##_2,					\
-+	}
-+
-+__noinline int set_opt(struct sock *sk __arg_trusted)
-+{
-+	int one = 1;
-+
-+	return bpf_setsockopt(sk, SOL_TCP, TCP_NODELAY, &one, sizeof(one));
-+}
-+
-+void bpf_qdisc_watchdog_schedule(struct Qdisc *sch, u64 expire, u64 delta_ns) __ksym;
-+
-+__noinline int watchdog(struct Qdisc *sch __arg_trusted)
-+{
-+	bpf_qdisc_watchdog_schedule(sch, 0, 0);
-+	return 0;
-+}
-+
-+__noinline int pid(__u64 *ctx __arg_ctx)
-+{
-+	struct task_struct *task = (void *)ctx[1];
-+
-+	return traced = task ? task->pid : 0;
-+}
-+
-+static __noinline int sleeps(int *p)
-+{
-+	return bpf_copy_from_user(p, sizeof(*p), NULL);
-+}
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_DEVMAP);
-+	__uint(max_entries, 1);
-+	__type(key, int);
-+	__type(value, int);
-+} devmap SEC(".maps");
-+
-+static __noinline int lookup(int *key)
-+{
-+	bpf_rcu_read_lock();
-+	traced = !bpf_map_lookup_elem(&devmap, key);
-+	bpf_rcu_read_unlock();
-+	return 0;
-+}
-+
-+PAIR(sleep, ".s", bpf_testmod_ops3, test_2, test_1, sleeps, &traced);
-+PAIR(rcu, ".s", bpf_testmod_ops3, test_2, test_1, lookup, &zero);
-+PAIR(helper, "", tcp_congestion_ops, init, release, set_opt, (void *)ctx[0]);
-+PAIR(kfunc, "", Qdisc_ops, dequeue, reset, watchdog, (void *)ctx[0]);
-+PAIR(context, "", bpf_testmod_ops, test_maybe_null, test_2, pid, ctx);
-+PAIR(cookie, "", Qdisc_ops, reset, dequeue, throws, zero);
-+
-+/* They return 2 and 1 when they are cancelled. What throws() leaves with is passed on. */
-+PAIR(value, "", tcp_congestion_ops, ssthresh, undo_cwnd, down1, big);
-+PAIR(thrown, "", tcp_congestion_ops, ssthresh, undo_cwnd, throws, zero);
-diff --git a/tools/testing/selftests/bpf/progs/share_subprogs_arena.c b/tools/testing/selftests/bpf/progs/share_subprogs_arena.c
-new file mode 100644
-index 000000000000..88917e438dde
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/share_subprogs_arena.c
-@@ -0,0 +1,41 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <vmlinux.h>
-+#include <bpf/bpf_helpers.h>
-+#include "bpf_experimental.h"
-+
-+char _license[] SEC("license") = "GPL";
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARENA);
-+	__uint(map_flags, BPF_F_MMAPABLE);
-+	__uint(max_entries, 1);
-+} arena SEC(".maps");
-+
-+/* Only arena_2 has something to release when the load faults */
-+static __noinline int peek(int locks)
-+{
-+	int *p = NULL, v;
-+
-+	asm volatile ("" :: "r"(&arena));
-+	bpf_addr_space_cast(p, 0, 1);
-+	if (locks)
-+		bpf_rcu_read_lock();
-+	barrier_var(locks);
-+	v = *(volatile int *)p;
-+	barrier_var(locks);
-+	if (locks)
-+		bpf_rcu_read_unlock();
-+	return v;
-+}
-+
-+SEC("tc")
-+int arena_1(struct __sk_buff *skb)
-+{
-+	return peek(0);
-+}
-+
-+SEC("tc")
-+int arena_2(struct __sk_buff *skb)
-+{
-+	return peek(1);
-+}
-diff --git a/tools/testing/selftests/bpf/progs/share_subprogs_signed.c b/tools/testing/selftests/bpf/progs/share_subprogs_signed.c
-new file mode 100644
-index 000000000000..caf630c57cff
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/share_subprogs_signed.c
-@@ -0,0 +1,87 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <vmlinux.h>
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+#include "bpf_experimental.h"
-+#include "../test_kmods/bpf_testmod.h"
-+
-+char _license[] SEC("license") = "GPL";
-+
-+int sum;
-+
-+static __noinline int add_up(int x)
-+{
-+	bpf_rcu_read_lock();
-+	sum += x;
-+	bpf_rcu_read_unlock();
-+	return 0;
-+}
-+
-+SEC("struct_ops")
-+int BPF_PROG(test_1)
-+{
-+	return add_up(1);
-+}
-+
-+SEC("struct_ops")
-+void BPF_PROG(test_2, int a, int b)
-+{
-+	add_up(a + b);
-+}
-+
-+/* The kernel has the members in another order */
-+struct bpf_testmod_ops___local {
-+	int data;
-+	void (*test_2)(int a, int b);
-+	int (*test_1)(void);
-+};
-+
-+SEC(".struct_ops.link")
-+struct bpf_testmod_ops___local ops = {
-+	.data = 13,
-+	.test_2 = (void *)test_2,
-+	.test_1 = (void *)test_1,
-+};
-+
-+/* A program that asks for the cpu runs with preemption disabled */
-+#define preempt_count() (bpf_get_smp_processor_id(), get_preempt_count() & 0xff)
-+
-+static __noinline int count(void)
-+{
-+	return preempt_count();
-+}
-+
-+SEC("raw_tp/sys_enter")
-+int tp_1(void *ctx)
-+{
-+	return count();
-+}
-+
-+SEC("raw_tp/sys_enter")
-+int tp_2(void *ctx)
-+{
-+	return count();
-+}
-+
-+SEC("raw_tp/sys_enter")
-+int tp_alone(void *ctx)
-+{
-+	return preempt_count();
-+}
-+
-+static __noinline __u32 tstamp_type(struct __sk_buff *skb)
-+{
-+	return skb->tstamp_type;
-+}
-+
-+SEC("tc")
-+int valid_alone(struct __sk_buff *skb)
-+{
-+	return tstamp_type(skb);
-+}
-+
-+SEC("tc")
-+int invalid_together(struct __sk_buff *skb)
-+{
-+	return tstamp_type(skb);
-+}
+ /* The struct_ops map that has the program. NULL if there is none, or more than one. */
+ static struct bpf_map *find_prog_st_ops_map(struct bpf_object *obj, struct bpf_program *prog)
+ {
+@@ -9275,9 +9287,12 @@ static int append_shared_func(struct bpf_program *img, struct bpf_program *prog,
+ 	err = save_subprog_offsets(img, func);
+ 	for (i = 0; i < prog->nr_reloc && !err; i++) {
+ 		relo = prog->reloc_desc[i];
+-		if (relo.type != RELO_INSN_ARRAY || relo.insn_idx < from || relo.insn_idx >= to)
++		if (relo.insn_idx < from || relo.insn_idx >= to)
+ 			continue;
+ 		relo.insn_idx += off - from;
++		img->reloc_desc[img->nr_reloc++] = relo;
++		if (relo.type != RELO_INSN_ARRAY)
++			continue;
+ 		err = create_jt_map(prog->obj, img, &relo);
+ 		img->insns[relo.insn_idx].imm = err;
+ 		err = min(err, 0);
+@@ -9295,6 +9310,7 @@ static int append_shared_prog(struct bpf_program *img, struct bpf_program *prog)
+ {
+ 	size_t old_cnt = img->insns_cnt, cnt = old_cnt + prog->subprogs[0].sub_insn_off, end;
+ 	struct bpf_program *subprog;
++	struct reloc_desc *relos;
+ 	struct bpf_insn *insns;
+ 	int i, err;
+ 
+@@ -9311,6 +9327,11 @@ static int append_shared_prog(struct bpf_program *img, struct bpf_program *prog)
+ 		return -ENOMEM;
+ 	img->insns = insns;
+ 	img->insns_cnt = cnt;
++	relos = libbpf_reallocarray(img->reloc_desc, img->nr_reloc + prog->nr_reloc,
++				    sizeof(*relos));
++	if (!relos)
++		return -ENOMEM;
++	img->reloc_desc = relos;
+ 
+ 	err = append_shared_func(img, prog, prog, 0, prog->subprogs[0].sub_insn_off);
+ 	for (i = 0; i < prog->subprog_cnt && !err; i++) {
+@@ -9339,6 +9360,8 @@ static void bpf_object_load_shared(struct bpf_object *obj, struct bpf_program *f
+ 	first->can_share = false;
+ 	img.insns = img.func_info = img.line_info = img.subprogs = NULL;
+ 	img.insns_cnt = img.func_info_cnt = img.line_info_cnt = img.subprog_cnt = 0;
++	img.reloc_desc = NULL;
++	img.nr_reloc = 0;
+ 	for (i = 0; i < obj->nr_programs; i++)
+ 		obj->programs[i].sub_insn_off = 0;
+ 
+@@ -9360,16 +9383,19 @@ static void bpf_object_load_shared(struct bpf_object *obj, struct bpf_program *f
+ 			entry->expected_attach_type = prog->expected_attach_type;
+ 			entry->attach_btf_id = prog->attach_btf_id;
+ 			entry->attach_btf_obj_fd = prog->attach_btf_obj_fd;
++			entry->prog_fd = obj->gen_loader ? bpf_program_gen_idx(prog) : 0;
+ 			libbpf_strlcpy(entry->prog_name, prog->name, sizeof(entry->prog_name));
+ 		}
+ 	} while (cnt != img.entry_cnt);
+ 
++	if (!err && cnt && obj->gen_loader)
++		bpf_program_record_relos(&img);
+ 	if (!err && cnt)
+ 		err = bpf_object_load_prog(obj, &img, img.insns, img.insns_cnt,
+ 					   obj->license, obj->kern_version, &first->fd);
+ 	if (cnt)
+ 		pr_debug("prog '%s': load with %u entries: %s\n", first->name, cnt, errstr(err));
+-	for (i = 0; i < cnt && !err; i++) {
++	for (i = 0; i < cnt && !err && !obj->gen_loader; i++) {
+ 		progs[i]->fd = img.entries[i].prog_fd;
+ 		bpf_object__bind_rodata(obj, progs[i], progs[i]->fd);
+ 	}
+@@ -9381,6 +9407,7 @@ static void bpf_object_load_shared(struct bpf_object *obj, struct bpf_program *f
+ 	free(img.func_info);
+ 	free(img.line_info);
+ 	free(img.subprogs);
++	free(img.reloc_desc);
+ }
+ 
+ static int
+@@ -9391,7 +9418,7 @@ bpf_object__load_progs(struct bpf_object *obj, int log_level)
+ 	int err;
+ 
+ 	bpf_object__for_each_program(prog, obj)
+-		prog->can_share = !obj->gen_loader && !log_level && prog_can_share(obj, prog);
++		prog->can_share = !log_level && prog_can_share(obj, prog);
+ 
+ 	for (i = 0; i < obj->nr_programs; i++) {
+ 		prog = &obj->programs[i];
+@@ -10099,19 +10126,6 @@ static int bpf_map_prepare_vdata(const struct bpf_map *map)
+ 	return 0;
+ }
+ 
+-/* The loader keeps the fds of the programs in the order of bpf_object__load_progs() */
+-static int bpf_program_gen_idx(const struct bpf_program *prog)
+-{
+-	const struct bpf_program *p;
+-	int idx = 0;
+-
+-	for (p = prog->obj->programs; p != prog; p++)
+-		if (!prog_is_subprog(prog->obj, p) &&
+-		    p->load_strategy == BPF_PROG_LOAD_STRATEGY_AUTO)
+-			idx++;
+-	return idx;
+-}
+-
+ static int bpf_map_gen_struct_ops_update(struct bpf_map *map)
+ {
+ 	struct bpf_struct_ops *st_ops = map->st_ops;
 -- 
 2.55.0
 
