@@ -1,69 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796246299;
-	b=ONu/werabQTcMfisVIv24m9o3AbByUdtS97Dzgci461ZoCIGINPpAEV780MWTVxiJd0E
-	 XExn4V0fH8NPTvOYL8u5DA8omKiMX+JDLkYuIG+2F0M1ZAdNYFya5oCDVUrGz724JHdHO
-	 5NpUImkuZ2rPcCIXp0NIZAyLCvXx+7vlmkEahfy7liza8nqqibP9GOjk6TD1z8HUdFLY8
-	 ixCVzil9oD1h4aFfmi7Jh7+QL3pWByT3XLi7QvxD+SkGElOLxqSrHpitzxZoltEZfSvHk
-	 iikxfXRK3XVLDifRAkXLhL7Lxw1TdonqSdjn2HANBXyjbwirjibniIGUTO+p60UiEJw==
+	t=1796246517;
+	b=12x7gZ4H4LbRTGDIrwRsu/uSB4rjCvnNkI0kW822UzfPJw4CQFYlCVQWQfMWn1unJ9cU
+	 IARuOsmrtgdG29dCdT/JrKdsRYHly592CWYm0rv349Oj6LT3drIlft+zItc7jaoyegORI
+	 N/+jA8sJO5UAdx3TNnHY58IJ/HJBAeZqJp6F+nEVKh3apyQ8tfbZySk3xDPDhOFpH6XvS
+	 AXnu/wQoNvVHdPN/yRoiIEBc85bQfTQu1Nx3SjRNjs9SPXcPH8PwnIwyUpHb8t47Cf/+F
+	 EytNRrPD751JP8JnokB7pMjwv1LGxsM6AT3M/Tb3fCcoEd+ppgQFUAkySVWPowNm1gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246299;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=oRxrs62QXzjv8LRjNHDZjIhth33nSPJE58/W2FMZoJo=;
-	b=EDApY8xH23VPANM+XAiP0HkzFaj2XY5XGNG6N5MmZV7CaeGliOxS9/frdP2emvvpa2ax
-	 JETBJatEXE3yUbBzXOBzIG1+8FNXv5XZzk3T3cVtVMaPn5qTttY1fs8RLDNbC9MmULSIn
-	 SUIoHtPYjesUN5DkTmoFl0jagP7BIkYVQuRrx/fszc5fLPU4SPiDjkEJjcFUPka5QFDfs
-	 2KDebDl7s43GmHYN+Q6qs+9QBwQQ6KXCKZniOJVvOujVyAxu+Ib+y08kuu1ahJpOQ39B8
-	 1yoAVXD7dHuxkjjdLcgArc/GoeKE5ZMOjQqH27a6g/6cUadOicpiKvIYTSOjwyGwUrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796246517;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Uey6Auz53GzAKDxGgMD7SbQX7jH5efUzgHS/FA/PLqw=;
+	b=ZRu6RV0cwj/BCHcgQXEW9o4UkXgdn5GJExAH/Kj25a9bPrPa5IKCQ+STljQAf23f+ysg
+	 CxVh1yMZ7zeNPTrKXJm4TgEpQD6i+x0fj2xW09mqAEeWEcOmrbKFrrNoRpe5aIEWofCOR
+	 y4L2COKayrptEEF7ypQuIn3MM4XuMGr2vc2zv1gmYLLntvKpk5TKelkeRDgndR5/94MjY
+	 Y61ne1XwARtgUdZyoAVhgb7Q9idewj+jTIAlamR8kWU0eXGN9hnAUlHBi4zDxDT9QjUVV
+	 oJShiAzMeCxathitBrym79vYAuzo8PzeqV5NIl8oy2N4SyTSqkRapQ2Gq1azTsEkarg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4GhPhgX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tweek.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fzjHixRZ;
+	arc=none smtp.remote-ip=209.85.210.200
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F62D606A322
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 21:18:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80736606A322
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 21:21:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80736606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tweek.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4GhPhgX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7888B1F00893;
-	Wed,  2 Dec 2026 21:18:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796246298;
-	bh=oRxrs62QXzjv8LRjNHDZjIhth33nSPJE58/W2FMZoJo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m4GhPhgX1+ug75gEhRVDRMDE5RvnQt6P4ZKrlU2emEgYHtxbAI3My0/GcfRD0Q4LG
-	 Pz8oT7v/zeToSSRqnYQkKEmUs6VYVww4MVds6ZT5orh0CmDlXPv9TXg5SIBRp26HbL
-	 /S1rwLJWDX5d5GE2raPapqW3XSFaPBD23omotSEEvMF/+flXkU8bLx8kcZbge1CH/i
-	 8btWpBTedxuwFotoEIZvQYyhE4W0xlnqztqYyS7RIN5tSj5Q/+fXDuOVy0YBP1USg+
-	 oegfsHRr8rX4zscnlXlkyjweALb+8ftnnkBSRo7fWpDH9sZzEVc9sT1DRS9Lp0D3lm
-	 0asG//hca+nRg==
-Message-ID: <sashiko-outbox-246636@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v4 04/17] mm, bpf: introduce
- bpf_out_of_memory() BPF kfunc
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
- Hocko" <mhocko@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Tejun Heo" <tj@kernel.org>
-Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song
- Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
- Olsa" <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "David Rientjes" <rientjes@google.com>, "Suren
- Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
- Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou" <zhouchuyi@bytedance.com>, "Yafang
- Shao" <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, "Michal
- Hocko" <mhocko@suse.com>, mkoutny@suse.com
-In-Reply-To: <20261202210415.517651-5-bgardon@google.com>
-References: <20261202210415.517651-1-bgardon@google.com>
- <20261202210415.517651-5-bgardon@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 21:18:17 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fzjHixRZ
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8aa185840bdso10132795b3a.3
+        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 13:21:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796246517; x=1796851317; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Uey6Auz53GzAKDxGgMD7SbQX7jH5efUzgHS/FA/PLqw=;
+        b=fzjHixRZTr6cYHoGfHalYQYzS6zcb5ERsT+AL0VXMdQhkYas5Sc+AsRqWo+YiehQT7
+         OVPJUFfzENF4zuAJqCebGs7TCA/JkPC9ZhJgPBy6QhiJ1EPguT8GomS4mWKScz8v08+B
+         bYtbPwycAqaZkEKRBdTRFbTprR1iOFMI7JWZ/kCIp1u2MuYYW1raCZFlepWDGgKA3lkC
+         ucLjBH/Ub3ARoVX57Vg+ftExzj2ZpSiixK6vbyNsYd9voI8PNZMi/zpdop4EDM9tzxuJ
+         X6dNS8O1zY+p5xOacsJJI15NxPMDVgbu5k5opGsPOEvqYuxJoKnRp+J7BaMUIAz0daIK
+         gzUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796246517; x=1796851317;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Uey6Auz53GzAKDxGgMD7SbQX7jH5efUzgHS/FA/PLqw=;
+        b=2XyAx35vsJL7CHrbyvpHtkzSw44orx3OpY4pUKSL/cHuZMRXhSwS505WzsSZi516pj
+         nSlF1Cu4Q46Wh6UF77XsDVC+pSP47LEgJxZsHfamiHU0UOeX6IkgKLBHfHVySxdiCFxJ
+         Obl9UGZ7h1WBkt5MOCSZ25SI0437McHWU5si9ew1C6L2EDWiaSaMGZ5UzO1SabiBHOjQ
+         5X0QCcUfPA8sNUtn3SX/2AaLx8vupEJEeNFkt+kLunBFwRX/0/aQwNhPsrgrI3WG+VEq
+         0IPzUz2R8ylPYiIInljmcGOMy59dh/8YCEZqTdF2/9V9G93pkqDPG6DYi7qb9IghnHWM
+         okcQ==
+X-Forwarded-Encrypted: i=1; AL+hErFiqILyRtaC6g5i4Cf2rHykUM951B2vfdPrp+LCIVrZUTWq0Vtq6BYmlgDqjOZKKYMXYXU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+aPAmmzkB7nxWDIgRaLwEJHCIboDDcip5NjgQlAXS9w1DIvnkm
+	cz4byC33PveEjI/5yDcSvXzZQxzTges36QaqP78cLATO3baqMYo0hvsUnXyGMfDhcWoZePCYZVy
+	CJw==
+X-Received: from pfar4.prod.google.com ([2002:a05:6a00:a904:b0:896:c545:14b])
+ (user=tweek job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:8c81:b0:87d:e8a0:2389
+ with SMTP id d2e1a72fcca58-8cd83960b2amr21450571b3a.21.1796246516377; Wed, 02
+ Dec 2026 13:21:56 -0800 (PST)
+Date: Thu,  3 Dec 2026 08:21:49 +1100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -72,185 +77,71 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261202212151.1288936-1-tweek@google.com>
+Subject: [PATCH bpf-next v2 0/2] libbpf: Skip host /proc/kallsyms for typeless
+ ksyms in gen_loader
+From: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>
+To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Shuah Khan <shuah@kernel.org>, 
+	Siddharth Nayyar <sidnayyar@google.com>
+Cc: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mm: unguarded task_will_free_mem() in out_of_memory() for
-  BPF-declared OOMs
-- [Medium] mm: oom_cpuset_eligible() filters global BPF OOM victims by
-  current cpuset
-- [Low] mm, bpf: inconsistent dump_header() handling for BPF-declared
-  OOMs
---
+When generating a light skeleton / loader program via
+bpf_object__gen_loader(), libbpf is supposed to defer kernel symbol
+resolution to the target kernel at load time rather than consulting the
+build host. Typed ksyms and kfuncs already short-circuit on
+obj->gen_loader in bpf_object__resolve_ksyms_btf_id(), but
+bpf_object__resolve_externs() still reads the build host's
+/proc/kallsyms for typeless ksyms.
 
-commit 9e727626010671020de30395390afd2758b2e296
-Author: Roman Gushchin <roman.gushchin@linux.dev>
+This breaks offline loader generation in sandboxed environments, rejects
+strong typeless ksyms that exist only on the target kernel, and leaks
+host symbol addresses into the generated loader data blob even though
+emit_relo_ksym_typeless() overwrites them at load time via
+bpf_kallsyms_lookup_name().
 
-mm, bpf: introduce bpf_out_of_memory() BPF kfunc
+Patch 1 short-circuits all EXT_KSYM entries in
+bpf_object__resolve_externs() when obj->gen_loader is set (dropping the
+now redundant obj->gen_loader check in
+bpf_object__resolve_ksyms_btf_id()), and makes emit_relo_ksym_typeless()
+ignore -ENOENT only for weak ksyms so missing strong typeless ksyms
+still fail at load time on the target kernel.
 
-This commit introduces the bpf_out_of_memory() kfunc to allow BPF programs
-to proactively declare an OOM condition and invoke OOM handling.
+Patch 2 adds a test_ksyms_strong_typeless light skeleton and
+ksyms_btf/strong_typeless_lskel selftest verifying that light skeleton
+generation succeeds for a missing strong typeless ksym and loading it
+fails with -ENOENT on the target kernel.
 
-> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-> index 85da2a39e18a1..9b5df00f98abd 100644
-> --- a/mm/oom_kill.c
-> +++ b/mm/oom_kill.c
-[ ... ]
-> @@ -1024,7 +1026,8 @@ static void oom_kill_process(struct oom_control *oc=
-, const char *message)
->  	task_unlock(victim);
-> =20
->  	if (__ratelimit(&oom_rs)) {
-> -		dump_header(oc);
-> +		if (!is_bpf_declared_oom(oc))
-> +			dump_header(oc);
->  		dump_oom_victim(oc, victim);
->  	}
-> =20
-[ ... ]
-> @@ -1138,7 +1141,8 @@ bool out_of_memory(struct oom_control *oc)
->  		oc->nodemask =3D NULL;
->  	check_panic_on_oom(oc);
-> =20
-> -	if (!is_memcg_oom(oc) && sysctl_oom_kill_allocating_task &&
-> +	if (!is_memcg_oom(oc) && !is_bpf_declared_oom(oc) &&
-> +	    sysctl_oom_kill_allocating_task &&
->  	    current->mm && !oom_unkillable_task(current) &&
->  	    oom_cpuset_eligible(current, oc) &&
->  	    current->signal->oom_score_adj !=3D OOM_SCORE_ADJ_MIN) {
+Changes in v2:
+ - Patch 1: Short-circuit all EXT_KSYM entries directly in
+   bpf_object__resolve_externs() (removing the redundant check in
+   bpf_object__resolve_ksyms_btf_id() and avoiding renaming
+   bpf_object__read_kallsyms_file()), per Alexei's suggestion.
+ - Patch 1: Drop the Fixes: tag.
 
-[Severity: Medium]
-Should the task_will_free_mem(current) shortcut earlier in out_of_memory()
-also check !is_bpf_declared_oom(oc)?
+Thi=C3=A9baud Weksteen (2):
+  libbpf: Skip reading /proc/kallsyms for typeless ksyms in gen_loader
+  selftests/bpf: Test missing strong typeless ksym in light skeleton
 
-mm/oom_kill.c:out_of_memory() {
-    ...
-	if (task_will_free_mem(current)) {
-		mark_oom_victim(current);
-		queue_oom_reaper(current);
-		return true;
-	}
-    ...
-}
+ tools/lib/bpf/gen_loader.c                    |  6 ++++--
+ tools/lib/bpf/libbpf.c                        | 11 ++++-------
+ tools/testing/selftests/bpf/Makefile.skel     |  3 ++-
+ .../selftests/bpf/prog_tests/ksyms_btf.c      | 19 +++++++++++++++++++
+ .../bpf/progs/test_ksyms_strong_typeless.c    | 16 ++++++++++++++++
+ 5 files changed, 45 insertions(+), 10 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/progs/test_ksyms_strong_typ=
+eless.c
 
-If the task calling bpf_out_of_memory() has a pending fatal signal or is in
-a concurrent group exit (when BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK is unset, when
-oom_lock is acquired on the uncontended fastpath, or when SIGKILL arrives
-after taking oom_lock), out_of_memory() treats current as an allocating
-task, marks and reaps it as the OOM victim, and returns true without
-running OOM handling on the target domain.
 
-> @@ -1165,7 +1169,8 @@ bool out_of_memory(struct oom_control *oc)
->  		 * system level, we cannot survive this and will enter
->  		 * an endless loop in the allocator. Bail out now.
->  		 */
-> -		if (!is_sysrq_oom(oc) && !is_memcg_oom(oc))
-> +		if (!is_sysrq_oom(oc) && !is_memcg_oom(oc) &&
-> +		    !is_bpf_declared_oom(oc))
->  			panic("System is deadlocked on memory\n");
->  	}
->  	if (oc->chosen && oc->chosen !=3D (void *)-1UL)
-
-[Severity: Low]
-Should dump_header(oc) in the !oc->chosen path right above this check also
-be skipped (or ratelimited) when is_bpf_declared_oom(oc) is true?  Repeated
-bpf_out_of_memory() calls on a domain with no killable tasks will otherwise
-emit unratelimited stack traces, meminfo, and task dumps for current.
-Conversely, because oom_handler_name(oc) is only logged inside
-dump_header(), skipping dump_header() in oom_kill_process() for
-BPF-declared OOMs suppresses logging the active bpf_oom_ops handler name
-when a victim is killed.
-
-> @@ -1319,6 +1324,66 @@ __bpf_kfunc int bpf_oom_kill_process(struct oom_co=
-ntrol *oc,
->  	return 0;
->  }
-> =20
-> +/**
-> + * bpf_out_of_memory() - Declare an OOM condition and invoke OOM handling
-> + * @memcg__nullable: target memory cgroup, or NULL for system-wide OOM
-> + * @order: allocation page order (0..MAX_PAGE_ORDER), passed through to
-> + *         bpf_oom_ops handlers as a memory-reclaim size hint
-> + * @flags: bitmask of &enum bpf_oom_flags
-> + *
-> + * Synchronizes on oom_lock: waits (interruptible by fatal signals) when
-> + * BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK is set, or returns -EBUSY immediately =
-if
-> + * oom_lock is contended. Root @memcg__nullable is normalized to NULL
-> + * (system-wide OOM); dying memory cgroups are rejected with -EINVAL.
-> + *
-> + * Return: 1 if forward progress was made, 0 if no process was terminate=
-d, or a
-> + * negative errno on failure.
-> + */
-> +__bpf_kfunc int bpf_out_of_memory(struct mem_cgroup *memcg__nullable,
-> +				  int order, u64 flags)
-> +{
-> +	struct oom_control oc =3D {
-> +		.gfp_mask =3D GFP_KERNEL,
-> +		.order =3D order,
-> +		.bpf_declared =3D true,
-> +	};
-> +	int ret;
-> +
-> +	if (flags & ~BPF_OOM_FLAGS_ALL)
-> +		return -EINVAL;
-> +
-> +	/*
-> +	 * Keep order so callers can signal a higher-order memory need to
-> +	 * reactive bpf_oom_ops handlers (or exercise high-order OOM policies).
-> +	 */
-> +	if (oc.order < 0 || oc.order > MAX_PAGE_ORDER)
-> +		return -EINVAL;
-> +
-> +	if (memcg__nullable && mem_cgroup_is_root(memcg__nullable))
-> +		memcg__nullable =3D NULL;
-> +
-> +	if (memcg__nullable && memcg_is_dying(memcg__nullable))
-> +		return -EINVAL;
-> +
-> +	oc.memcg =3D memcg__nullable;
-> +
-> +	if (flags & BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK) {
-> +		ret =3D mutex_lock_killable(&oom_lock);
-> +		if (ret)
-> +			return ret;
-> +	} else if (!mutex_trylock(&oom_lock)) {
-> +		return -EBUSY;
-> +	}
-> +
-> +	if (oc.memcg)
-> +		memcg_memory_event(oc.memcg, MEMCG_OOM);
-> +
-> +	ret =3D out_of_memory(&oc);
-> +
-> +	mutex_unlock(&oom_lock);
-> +	return ret;
-> +}
-
-[Severity: Medium]
-On a system-wide BPF-declared OOM (oc.memcg =3D=3D NULL and oc.nodemask =3D=
-=3D
-NULL), if execution falls back to select_bad_process(), does
-oom_evaluate_task() -> oom_cpuset_eligible() unintentionally filter
-candidate victims against current's cpuset?
-
-mm/oom_kill.c:oom_cpuset_eligible() {
-    ...
-		if (mask) {
-			ret =3D mempolicy_in_oom_domain(tsk, mask);
-		} else {
-			ret =3D cpuset_mems_allowed_intersects(current, tsk);
-		}
-    ...
-}
-
-Under CONFIG_NUMA, if the task calling bpf_out_of_memory() is confined to a
-cpuset covering a subset of NUMA nodes, tasks on disjoint NUMA nodes will
-be skipped as ineligible even though the declared OOM is unconstrained acro=
-ss
-the whole system.
-
+base-commit: ac69c149f965b55e85798e516cb66e2bceb63f00
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202210415.5176=
-51-1-bgardon@google.com?part=3D4
+2.56.1.987.g2ec0ab4260-goog
+
