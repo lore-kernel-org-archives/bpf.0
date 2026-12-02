@@ -1,64 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221319;
-	b=dLGKTUjou2Awz7u/ZjV1kJh7g0zFwd3gXGFTHyeQc/LUWl1cR4pwBxlI3zWQfZC8MMhh
-	 NR5S8opv/qmDch1u/DRNy3208sy2Ng1Nj6bf8Vls/3oUV5Cv5f46z06m5zhrVnJ9zT8ay
-	 DUnYESDr4Q4NEpGCaQpeV5vJbAeD5qH9BdGsP07haJ6q5/GQXISG6RBkp7VAxfO2DrGpo
-	 mOYz3b7sYEuvi05eBkF53qY5pfPBnISQPv11kJ4iMh2otCIJjeiXFJmdm7HlosOrng9qg
-	 BBwMAY8efeOLHJLjBPDEA1I01MWRs5o0kxsxam0KyyWvT3aKINj8yJzeNvn95DGoOxA==
+	t=1796221594;
+	b=2I4s8Rx0hY0cCZBSTr7Kc4JYQK5WcJh2SQUizNmaWVX3teX6pJgfL2s+bKNzbc3DdA5f
+	 /KEhpjIhwoHbCyj/xhunQQxV3L4BPwCFgKLZ3KsLle9To7BiFSbn/n+s45+kfH6nlM52O
+	 oTLfMNWhp4m4wXqjCzV+fbh5vAVZseKurJwg9TH/8i3ECYDAdFSMfKs6ijJEG2YzRxx8V
+	 t8pK1KOlumD27itftoPpNo/zPE+CRDwcNyfJMh0G/vWUxx5cR4x44w8nziraddj+FQ2qf
+	 3PieB0WNmzOwKr6CM5S+P26hGGYbhL4HMi/Lfh0BxT8ZxryR+vLDgfaw4IUadKx3J0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221319;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E7bfMJLwUfptwnwhSHEOREfRGkG/qNFj7O4w93dv5Vg=;
-	b=gZxy3dxEJe7hSsh6vXNARI98dcAb0D7DhAVQ4cH2Ovr5afI0W7+No+sqLU4yL3iIINAK
-	 CAYgRhI25oTLRETd2ZP7XxRU8Gp1sKdscRoPSUcu/fJQuGigLYMfoSPFSbQZHN/8t8ayJ
-	 Ie9c0ou48Gn98JoMw8kJCauMz5OFWD757XaUHkcJnM5v+12rNReUhKGCs0z+J53BiXRog
-	 vXNp1TdufVsyiXEOOpSCll7Enxg4nCb+xylnvUtqdwzHWNsovtKms5AEhFLRn4Wo9HD45
-	 5IMNMSlaHT0vHHEbBvj/k7ia23DuVtaqYF2jqEt+36r0ybDDi8soBHGojPc1daocChw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221594;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=zYSdnhTAMcfdBCnxUrI5+oUIIYPScm/MtS5R14kJ7/Q=;
+	b=DbvwKHC4yBFNPH0BmZRYM+bF3f6VP7NSCTdOZB8OOu7eFww2YTF7BHRe/odr+xV7CYy0
+	 v6n+P4y/L0fCAD2KBK0AtvsjmiSq9047DfixaY+l/780yWSR+CUQ1K5qpYe5/hXuzYrK4
+	 CsCha+21ylh00yEpEhhe8CEZZRzMb92fgfgl7RJxn6V8xiruqt2mVWGlupcyt4SRGXuG3
+	 Rhg2tWTB9ms+lVesWQrMGK/M8GnzojnXBSExrE613IGMd+2dn7vvnBE+KOdT4Ho8v+PcW
+	 hVwkolpMvOeEXnCis0JkX+dXIORZe4+N6sBTmiEUNooKSKL8gxzbj2OyR/Pq32JcxtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TTRc/5eL";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HvkkGeFn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80055606A325;
-	Wed,  2 Dec 2026 14:21:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E556606A31A
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 14:26:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTRc/5eL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F7EF1F00896;
-	Wed,  2 Dec 2026 14:21:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HvkkGeFn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76C271F000C1;
+	Wed,  2 Dec 2026 14:26:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221319;
-	bh=E7bfMJLwUfptwnwhSHEOREfRGkG/qNFj7O4w93dv5Vg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TTRc/5eLom2Y/7EGjDJvY+ypnoWSEa3pz83WJkIrnbnxE1DYV90+p77LfIYEbM5mo
-	 wMaIjiMxkfcLfqhswUJO4LRpMRev0Tl/sw4TmsJVY7sqcOjYlQKJZJuMHaelVagSSy
-	 gPpyYmmQ6Ka0RJKZmO6ObdhL3LCH0OSWIJJFRTWtU3jY3fiA/tK5TtP+N9h5w9TIAt
-	 kEIDfVDvN0t1LIIdElfj16TcyJTJNiSbu7L8vPEjcnebK6AstDELPOmPBDqHsSzNuB
-	 MKzQvSRwbHYwrT6GtNuf9yxMWnuWz7f/0jEwxIVgMcapfv0sG6yi333DoiX2mMI+uz
-	 oVLA9C68/PSSQ==
-Date: Wed, 2 Dec 2026 14:21:50 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Eric Curtin <ericcurtin17@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, 
-	Eric Curtin <eric.curtin@docker.com>, Ryan Roberts <ryan.roberts@arm.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Anshuman Khandual <anshuman.khandual@arm.com>, 
-	Ard Biesheuvel <ardb@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, Greg Marsden <greg.marsden@oracle.com>, 
-	Ivan Ivanov <ivan.ivanov@suse.com>, Kalesh Singh <kaleshsingh@google.com>, 
-	Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Matthias Brugger <mbrugger@suse.com>, Miroslav Benes <mbenes@suse.cz>, Will Deacon <will@kernel.org>, 
-	Vlastimil Babka <vbabka@suse.cz>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Guo Ren <guoren@kernel.org>, 
-	linux-riscv@lists.infradead.org, bpf@vger.kernel.org, linux-csky@vger.kernel.org
-Subject: Re: [RFC PATCH v2 00/43] Boot-time page size selection for arm64
- (core)
-Message-ID: <axApRCAN3QUHmEUA@gremlin>
-References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
- <aw6dC1gQL9qK9LDK@gremlin>
+	s=k20260515; t=1796221593;
+	bh=zYSdnhTAMcfdBCnxUrI5+oUIIYPScm/MtS5R14kJ7/Q=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=HvkkGeFncdBkY+HZV7HXDSViYCdI6AjE/R5YfTERyaJ7pppT00ClX24eJiahmgy2G
+	 OprtcujrdKShXYBwe15aDO7Z3HQjna52JoXOwyCbnvuAZqDpeElJMH4NBWyiC4HjlN
+	 U2ZhAkGPDwfqqSoUW6y41pw3EWriu2lV0mjxYZPdpacl+XKryZMWSTi9cCQbOlnXf9
+	 w3RrjUVZ0dj87ZEHy8NH4MiC7QRoLFn5tJP78P60dt6P83B+V/zTwCmJXCAbByGDRL
+	 RFsQbeT/dGmOmFXFc8BBpEdXNKa2BfysXwnZr0GHbe7VrVujcOB5FFVaCu6pEfsKUP
+	 zpo671Vd3B+jA==
+Message-ID: <sashiko-outbox-245957@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf] libbpf: Ignore integer type names in CO-RE type
+ matching
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Haowen Deng" <denghaowen59@gmail.com>, bpf@vger.kernel.org
+In-Reply-To: <20261202141620.366-1-denghaowen59@gmail.com>
+References: <20261202141620.366-1-denghaowen59@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 14:26:33 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -67,16 +58,47 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw6dC1gQL9qK9LDK@gremlin>
 
-FYI Andrew, David:
-
-For the whole series, or any resends of the same stuff from this person:
-
-Nacked-by: Lorenzo Stoakes <ljs@kernel.org>
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] libbpf: non-standard multi-line comment style in
+  __bpf_core_types_match()
 --
-Cheers, Lorenzo
+
+commit f67211ffe5606e27596cd47c946078ed431f5a75
+Author: Haowen Deng <denghaowen59@gmail.com>
+
+libbpf: Ignore integer type names in CO-RE type matching
+
+This commit skips the BTF type name comparison for BTF_KIND_INT in
+__bpf_core_types_match() so integer types match solely by size and
+signedness across compilers, and adds a corresponding selftest.
+
+> diff --git a/tools/lib/bpf/relo_core.c b/tools/lib/bpf/relo_core.c
+> index 2672623a41989..9d81688bb4cbc 100644
+> --- a/tools/lib/bpf/relo_core.c
+> +++ b/tools/lib/bpf/relo_core.c
+> @@ -1582,16 +1582,20 @@ int __bpf_core_types_match(const struct btf *loca=
+l_btf, __u32 local_id, const st
+>  	if (!local_t || !targ_t)
+>  		return -EINVAL;
+> =20
+> -	/* While the name check happens after typedefs are skipped, root-level
+> +	local_k =3D btf_kind(local_t);
+> +	targ_k =3D btf_kind(targ_t);
+> +
+> +	/* Integer type names can differ by compiler. Match them by size and
+> +	 * signedness below.
+> +	 *
+> +	 * While the name check happens after typedefs are skipped, root-level
+>  	 * typedefs would still be name-matched as that's the contract with
+>  	 * callers.
+>  	 */
+
+[Severity: Low]
+This isn't a bug, but BPF multi-line comment style puts the opening /* on
+its own line with the comment text starting on the next line.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202141620.366-=
+1-denghaowen59@gmail.com?part=3D1
