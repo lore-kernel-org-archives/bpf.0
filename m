@@ -1,100 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796211218;
-	b=KzqyGkVaOaDXUlL1cY+WDTRIyRSf0zOxRUM44Su+jQy3afVjvly/hhI9YpS80TP8qXmr
-	 3eVG4FdnY7pa1Ku6ambSzumpCiYwf9BYmrqa9X9dGUgqZivLciDDRmjNSrN1n18tQyHO9
-	 4MFuXC94/VP/JH8cg77KyL6GB8IDJ+4yGC5G8FEWlONCPhI6T9qf2NQ/2L4Fu4Xkn1N76
-	 rMmH4vcaETrdYXqoLMSZKsB6UQ8yGNTYkki7hHyO3tDVnYjo3Lof8S4uK6SJOQDOsC+0p
-	 6aT4K2GDCizOnwprRK7IkY/YebHNcNewb5gqhBQI5vFeqUuD6gAVw0B0fk14t7hRUVw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211218;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796212300;
+	b=B3OrUzC0FCty4Tu1rReYydVhtkjwuKjN9ds8CNG1UYKdymrsegE2G7OJAoGGPB1+KEZR
+	 rELNmrDQo2NEW1b6ck2CyWiieopfovy5TDRSi2u9s/rLSmTW3ILVZI7vIUXNz30XJcMSw
+	 OZgzOg/5z+90ix1mGS+ABMKfLpjPGm02RFRKTABtX2c9tEulFDZx+OKphJyzfGpgz0KCT
+	 TajNysRZgf5ooBpxOd88L+Ipd1pgxstewSUpF+0nwdn0Q9xcS97m7HyWSVLegMhRKA5i0
+	 GHFjBFWqdbG379rxowebKOkeNm0oTM2lPCQIRvdnd8HryLKq32CccUTlwHMQdgH7d8w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212300;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6KW7AaNYtGSkNccMpXE0BdzWwfYPWWuuPK5+P+d8sdE=;
-	b=nUU12Hg4+lqmzsJ3qP6ScN/0Lw2LVPzgHG5Qbqn1J+A7ujWzepPbSOeK/i7alTV2Kf+8
-	 ZOSNzuimXqYbvW+D8+x+zDKWnzl/pqeNd9iFgiUQEQC6n3ISXBWnGYFMRik6eAwxnO4jb
-	 MDz09KyNoLYNriGuZnjpRCGNiszuXV39Zhfa3rpGjKwhFCjOgpToR7wYIwB+5+TuV8ngS
-	 jeUCVS3bD+AtG+I1YHg7/hUnjr5BmR8cONzLVlZp4ed3SpLUK8yvHdr1PQ6uf+c6eH5xT
-	 Hz2qTS3HF6I/OE0/1rjcYZoYNwY/L9HI+PO0iRdyoFKR8mt/XqywlRue0EqnpjRAiIw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qy2nQHpq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.53
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Subjckqnk5Vh2Ohok+1+il6FfHG6yuNKhvco+kcRnBw=;
+	b=lYAKcaNGFxQ6Be1xFgrD0c6CF7ukBmis81GfQHQ8kitxbU84gL7KZ8eniq/pIjQEBCTb
+	 +z19Nq1s0iCGjJeKMNUHVre9XHXUKCTojjCq12W0l6OUv3mYCxKQOYGGVyRUVu1brI1d7
+	 FyUdP9qZrGJa5r5ocMDZr/E6N5Ob9FZg6X3SGQF8/XIBgS11TjINrcBwd4qEKJNPmYyMu
+	 ZE4ikYRTEtmYbxy1j3JVkG5r7hZ+hfedpiCDCwCbo+MO3xxF0wv8lUfW+cuLUu5/s65ZR
+	 kJ2lFhTzQxzYFRXpwoRstqTBaJaWGe3h6Ib9eZQuPWk4D4jtDSLblTS9Qh6QM1l5cUQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TMS8NwtP;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=A+r1Apbu;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9D0606A323
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 11:33:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F9D0606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20D5E606A6A2
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 11:51:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20D5E606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qy2nQHpq
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-921367ef6b3so93678106d6.0
-        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 03:33:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796211217; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bSfeH22CwNSFq3kR8D8TS8TkDn4I3m0fGYC9h7OOQdU4kpg7HUR5x1COTqLbPNvdnj
-         Ag6B/xuAxYdG0mWCnCmnB4QWFPJt4+OdlMPHi7NQmh38zkeKvYsyPCyRUmXVYXqBX3WC
-         L64Oeo8bS0JFQ4te2pBix/uFYMTy8bo3dV25gXvPKymOW2a+jJuBpOFaTEyOb05RIFZv
-         ZpZEM5HVjutEIGfSyMwGdJOu68jyyWUWDQExEosrwm7+rxidebYHIC6npbbyP94/tIbm
-         OXfNTjFzja0/Aeyx8MYVb9ZNMhXmb08OhSxWGT3Wt83bcL+hnGLNgOZDsLmx0Eu2rw5j
-         SzVA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=6KW7AaNYtGSkNccMpXE0BdzWwfYPWWuuPK5+P+d8sdE=;
-        fh=lOMApthnrvZ8MzEE4+EEZHz2tB2zktJWlhxeh5zneSs=;
-        b=gGRSMJwmJlUIRDTJXWVIb4R3GYIaS7QhhDHchwVaTIcWr5pf1TbB0qMd41gHUNLd1f
-         AkNudZo2swAQ9v/0EiwpJauPP7dagpOzvidGz05DdNNjK8/0dlwQGrrJ9j2nFAKEY8Pp
-         rpoK8ysXleZGZuqLg8g2XRl+4rriIhPt6XjV/LV7XiYARFigHDZS4LPyZEs6PMEe9hX6
-         r3LnYcU4RfVERD8hMEyOq2tbvMoXxtH/6A5y5mD9ikAiTNM9RDnKKyPaXqlZ0jBvOVOS
-         BfNihNUeJGftnb7YC9V0xR4QFyc7hMAiTfwAAx+B3GuxKSh9EWpQqiEACJkcapKvm8J6
-         dDhA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TMS8NwtP;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=A+r1Apbu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796212297;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Subjckqnk5Vh2Ohok+1+il6FfHG6yuNKhvco+kcRnBw=;
+	b=TMS8NwtPTno7nIckIV0GkOY/QrJbut2c8BMN4ad2bXYpKj9vlXGyDh01nnF+pThp+SP3dE
+	ZLQxRCfTs7JIA5oHY6K7R7fGzCjH8mn2B1SxH7oPrC3pWw9y05tY5y2SG8apswAfaozcri
+	xBLk9QQHsUZPxziWPEvT1dElgHF4JcU=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-342-4RqIrckAN0K9x_ovSGOALA-1; Wed, 2 Dec 2026 11:51:34 +0000
+X-MC-Unique: 4RqIrckAN0K9x_ovSGOALA-1
+X-Mimecast-MFC-AGG-ID: 4RqIrckAN0K9x_ovSGOALA_1796212293
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a359c7f47bso108865995e9.2
+        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 03:51:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796211217; x=1796816017; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6KW7AaNYtGSkNccMpXE0BdzWwfYPWWuuPK5+P+d8sdE=;
-        b=Qy2nQHpqbnHhzai3PpYZr8+Q3ljaD70++nZcSxNw2q83o4scEImqXSplmkOU2UZrw+
-         nXTWZEUOq8yBfO2Y9AUnzqYla1RGzbGF+POaJbuXjKqiWuITF/4gU0gbKL409kZ1YeQh
-         QaNG62ncmdEY9Jdi+HuiIsqGd4RgNMRCIKGz6s4W9RflIf4tM0hCoT5TeYVdwDafgIVV
-         mmmQc2qz7fHbEtGAdPs2T9e3VM83dLKgVGvjDjLaja82NIMHxd/pXfiMqyZKxcd3PbN7
-         18nwrOK3evSY1+TJ2amN0ZsEw7FOTuysV9QErvfnkshrLiQuAv5umw0lvxvPECF6V2U4
-         WRoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796211217; x=1796816017;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=redhat.com; s=google; t=1796212293; x=1796817093; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6KW7AaNYtGSkNccMpXE0BdzWwfYPWWuuPK5+P+d8sdE=;
-        b=OZDMIBeetNXjy6SM06fN1wkoKNOkGdzgjrUsDTe3bZmDoSvnDnZhZnulUWD2cd699y
-         qiuLaoN3rwR9g7KdaXEfdWjekBJN9hgMO87TypjiAd4Ob+gK/BrulPWKPseZ5V82WEDM
-         85ihqBJdnOZaMzdFSC5Xgxk/wxAP0hS0nl5cp2/Uzt2ngbMiW6CVMmK553PqrJpfDH1S
-         qi6QOFCRk/R2ZonNNEiqMff2VmNsg/KrQM45bwhuqkRvQCzrDdA3TQuAFpdkJK/Ppqmi
-         R3Phjo1c5sAmPCvcYe16RrVwM9U+5lWdVaGm9dppiK8v+kxM36bB3qgF1gSnNhTTm1cF
-         D05g==
-X-Forwarded-Encrypted: i=1; AL+hErFAumiGncG9NiEhzLlZi9728quoZ2Q6ufHSHuZa/STg2e34xppdyCKF0Atx9rCFz1i9pf0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9MkCogQkAn0YIZe5UIb/mnAl8OAd5sjbnrpQmyl5K3NaM3cQXo
-	QGSd9H5ReGbV8QywD9qbrf9eKVMe2/+FUWtRfIBJufgjUHTA6PlNUm/LNXpypzoDVKwftTn+v2P
-	QZwbmsYDdQPq8dvxUkXZEXgZ4cXP6Q4k=
-X-Gm-Gg: AZFdTZcGz9P9uW983erW2xMftr2lxz6kv0Ijxg8qxYApejvkSYWei2U6V7EqGlQo4KE
-	kjECKJrKrMCDFXLVHcIr91HKtpxZKUE6gvYYiWlxuJAc06GwTjO8TEQiq3T9owrLYFQEDZ0JcE+
-	y/8vmiplb7EgY3ZNQNUBeWeVwvmdUV9tTqF4a6TWEpXqSsL4A37frU3eiAO8bt4dxefWPeHuo/N
-	s/wp2wPl/Vs0Bk7e4pDdvJbQKEia6sZTC9W7/+cyoQb4NwQrUPjoxw+7SxTQEo92Kb8rVfzkqbx
-	qqIJB/8TutSuSGgXqyXgtZq+goi/rlCALPWxfwkU2cBWpm5vno9QptEQ7M7ihfvd09Oe3s+8Bp4
-	DzHwafPoIlMJZJ5BKYMurCWqu1UfJPiJFPmP/tg==
-X-Received: by 2002:a05:6214:5682:b0:921:743f:849 with SMTP id
- 6a1803df08f44-921743f0b9dmr552620236d6.20.1796211217071; Wed, 02 Dec 2026
- 03:33:37 -0800 (PST)
+        bh=Subjckqnk5Vh2Ohok+1+il6FfHG6yuNKhvco+kcRnBw=;
+        b=A+r1ApbuTue6GMMUrrBguxFM0KSdHOIvHOiORCB1BAZ94+LrVpfeGf53zblmIOpi1I
+         EicO7Xcw5rrAsJCrmQQWEdLq4XvhAttwo64QPslSZtNS7oFOpW4p//umkfb85FXUh7bn
+         E15x+6DSPldzTgXie0CscuuekTRYV5UXZDoYqmsUBN5BjxImb949wvluTdvRDIEI1YA6
+         qpP0YnhRA74Nw3Piwml4LmnvN9XMinli21WP69LQaNzNDol3bWaWl46KwOtnCVKsvGdo
+         bL+JnsxUgJ9t4541R1/5eMN/p6vYkEIx4JGTxnk9FE1nywavgsSXn0TGDslN4G3dYDqp
+         ykHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796212293; x=1796817093;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Subjckqnk5Vh2Ohok+1+il6FfHG6yuNKhvco+kcRnBw=;
+        b=DoMsbiUh+G5F4c9tuPxO3k9PX+eZzh0qH+dthk4nmFjuqBCwmEbfZWYsyzNzuW+WDW
+         7oXHSq2Y5Z5uvs8wn+OpzecU39+US/yaZnv8Dh3BBuLjAAwFb+2vyaklbfZYJOAIHbz1
+         ew+ApP8vjrjOHu4f5sqFLQ0CFujbdBv0oa1sxRNHlXcpdS58zZorIr9xKU2FLvCyV0Co
+         V9TXNkia+sr3j6TmLi0ulwuwa/PqRnfoZYhVURSB8B6FFp8Xl0Wgmcb1FmBnCJsCj7tW
+         heBnriRf8jokL2jcurY8wRUXTS8ubrzv3VKUcBqlizne4EpxQWu9eWYLGHO0EydtGjx9
+         PyIw==
+X-Forwarded-Encrypted: i=1; AL+hErEPORNZhPiu8oKGKVijmyq8cL8gwwEfCJ6W/K9hYEPrOTAvc4rdt0gf4uPOX8vI5AWIIvc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+tKe9eeujdkn7wXbIZ2iLvIbKdhBNpwyikbyAcF3A5gD4rTgkn
+	tNctxsww7yrvFTxmCEMNuy88C5gwV1Od+OEdxTzFpJthNw6vnMff4OIPeU4IDEOr4xzEgPWRvS+
+	wQ6sy30asU94mMRr8r5pF3AGHWfnfu/TIm9rblSbjHQX9hhubyym4Zg==
+X-Gm-Gg: AZFdTZcfyNwvZyIitlwpNSQFvopXM8lpqa9KARH3jwCB3y3SqoAGknv1HsNM/maaLZa
+	qOkNDplIwAcAsqYjGQLVujglKfPSuYzkOE4C+nMbTRcYi+IlMGQJ0GinGTkZm54w+A81PH1f1pm
+	xjjtyLW3ntQOsL9JH6xaz/dU780qIwGU5SERXW2/h8QU+wHhYevWs52zGlJwn9+ZjiwrCSA0SR4
+	b0/QzX/7gUcFiShntT2+uTa8CxHqL8LLGK6CigU9padxEt7w+zCrerjAzPcP6GFL9O7nfTzsyUw
+	6a2VvxjewmZnlkDUnDpwP9xkaRunmmyvvQfbJoifW7DFB6LJOoUSyPQ2kI7M1STrW6dJEELBZBy
+	mQVevA4hF0WbmDkknaL8jv5eK6ygclBh+GpC+xLJBL7m91Y+bBbGUZdifN6uVoVhPLi8aApxxRw
+	3nr5XNNHiwE5LmYNBNPvtrij8bTN84QkCMlVLtKhqz3xM=
+X-Received: by 2002:a05:600c:3b94:b0:4bb:6f41:39be with SMTP id 5b1f17b1804b1-4bb8880ca3cmr962667835e9.15.1796212293106;
+        Wed, 02 Dec 2026 03:51:33 -0800 (PST)
+X-Received: by 2002:a05:600c:3b94:b0:4bb:6f41:39be with SMTP id 5b1f17b1804b1-4bb8880ca3cmr962667295e9.15.1796212292638;
+        Wed, 02 Dec 2026 03:51:32 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a9846sm1262498745e9.11.2026.12.02.03.51.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 03:51:32 -0800 (PST)
+Message-ID: <1323c2e2-02ab-42b1-8bee-57a61d7a9e40@redhat.com>
+Date: Wed, 2 Dec 2026 12:51:30 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,136 +112,166 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201091256.3000677-1-zxyan0222@gmail.com> <37f2c70f-d37a-4022-a5d3-b2863db7c940@bootlin.com>
-In-Reply-To: <37f2c70f-d37a-4022-a5d3-b2863db7c940@bootlin.com>
-From: zhu xin <zxyan0222@gmail.com>
-Date: Wed, 2 Dec 2026 19:33:24 +0800
-X-Gm-Features: Aa3M54rvxKKVfRYURMp8AYfDRxmPoCZhsMdXls5LNmBvK-DhsnxTqqZWXWS5C88
-Message-ID: <CAP7veTLihDiX348nW-Jqp_q8MJCgbKqGpBe2aj8W_7vdN=jBtw@mail.gmail.com>
-Subject: Re: [PATCH net] net: stmmac: remove STMMAC_DOWN
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Jose Abreu <Jose.Abreu@synopsys.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, ClarkWilliams <clrkwllms@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev, 
-	bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3] net: xdp: fix generic XDP on skbs without an
+ Ethernet header
+To: Jiayuan Chen <jiayuan.chen@linux.dev>, netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, kennethbwlee@snu.ac.kr, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, horms@kernel.org, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, kuniyu@google.com, wang.zhan@smartx.com,
+ mkarsten@uwaterloo.ca, bpf@vger.kernel.org
+References: <20261124142545.221584-1-jiayuan.chen@linux.dev>
+ <179561685970.3135.9452194614168004635@kernel.org>
+ <675a13e9-ed23-4a73-8d09-28517c377353@linux.dev>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <675a13e9-ed23-4a73-8d09-28517c377353@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi Maxime,
+On 11/26/26 03:16, Jiayuan Chen wrote:
+> 
+> 
+> On 11/25/26 10:27 PM, netdev-bot+sashiko@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 3 potential
+>> issue(s) to consider.
+>>
+>> Critical: 0 · High: 0 · Medium: 2 · Low: 1
+>>
+>> If you believe none of the issues are legitimate, please reply to each
+>> issue of Medium severity or higher and explain why the AI is wrong.
+>> If any of them are legitimate and you plan to respin, please let patchwork
+>> know by including "pw-bot: cr" as a separate line at the end of your reply
+>> (one such reply per series is enough).
+>>
+>> - [Medium] dev_xdp_attach() (net/core/dev.c) now rejects every
+>>    XDP_MODE_SKB attach with -EOPNOTSUPP when dev->type is neither…
+>> - [Medium] The new early return in netif_receive_generic_xdp() (`if
+>>    (skb->data - skb_mac_header(skb) != ETH_HLEN) return XDP_PASS;`) skips…
+>> - [Low] Documentation/networking/af_xdp.rst (around line 86) says XDP_SKB
+>>    mode, which is used when the driver has no XDP support or XDP_SKB is…
+>>
+>> --
+>>
+>> net: xdp: fix generic XDP on skbs without an Ethernet header
+>>
+>> The patch refuses to attach a generic XDP program to a device that is
+>> neither ARPHRD_ETHER nor ARPHRD_LOOPBACK. It also skips the generic XDP
+>> program at runtime for any skb whose mac header is not exactly ETH_HLEN
+>> bytes. The goal is to fix a WARN in skb_vlan_push() that comes from the
+>> Ethernet header fixup in bpf_prog_run_generic_xdp() on L3 devices such as
+>> sit0.
+>>
+>> Closes: https://lore.kernel.org/bpf/20260812043643.808295-1-kennethbwlee@snu.ac.kr/
+>>
+>>> diff --git a/net/core/dev.c b/net/core/dev.c
+>>> index cd0796a1dbfdf..a9ef193967bab 100644
+>>> --- a/net/core/dev.c
+>>> +++ b/net/core/dev.c
+>>> @@ -5825,6 +5825,10 @@ static u32 netif_receive_generic_xdp(struct sk_buff **pskb,
+>>>   	if (skb_is_redirected(skb))
+>>>   		return XDP_PASS;
+>>>   
+>>> +	/* XDP is Ethernet only, skip skbs without an Ethernet header. */
+>>> +	if (skb->data - skb_mac_header(skb) != ETH_HLEN)
+>>> +		return XDP_PASS;
+>>
+>> [Severity: Medium]
+>> Can this silently skip a program that was attached successfully to an
+>> ARPHRD_ETHER device?
+>>
+>> Take a VLAN device with reorder_hdr off. Its type is ARPHRD_ETHER and it
+>> has no ndo_bpf, so dev_xdp_attach() defaults to XDP_MODE_SKB and accepts
+>> the program. On receive, vlan_do_receive() does this:
+>>
+>> net/8021q/vlan_core.c:vlan_do_receive() {
+>>      ...
+>> 	if (!(READ_ONCE(vlan_dev_priv(vlan_dev)->flags) & VLAN_FLAG_REORDER_HDR) &&
+>> 	    ...
+>> 		skb_push(skb, offset);
+>> 		skb = *skbp = vlan_insert_inner_tag(skb, skb->vlan_proto,
+>> 						    skb->vlan_tci, skb->mac_len);
+>> 		...
+>> 		skb_pull(skb, offset + VLAN_HLEN);
+>> 		skb_reset_mac_len(skb);
+>> 	}
+>>      ...
+>> }
+>>
+>> That leaves skb->data - skb_mac_header(skb) == 18. Then
+>> __netif_receive_skb_core() jumps to another_round and calls
+>> do_xdp_generic() with the VLAN device's program. The new check returns
+>> XDP_PASS for every packet.
+>>
+>> Before this patch the program ran on the full Ethernet+VLAN frame, so
+>> read-only filters and XDP_DROP filters worked. reorder_hdr can be toggled
+>> at runtime, so a filter that is already attached could stop being
+>> enforced. Nothing reports this: no warning, no extack and no tracepoint.
+>>
+>> The commit message justifies the runtime check only by dev->type changing
+>> after attach. The VLAN effect appears only in the v2->v3 note below the
+>> --- line, and that note won't be kept when the patch is applied.
+>>
+>> Would it make sense to warn once here, or to reject the attach, and to
+>> describe this in the commit message?
+>>
+> 
+> 
+> 
+> This is on purpose. The direction from the maintainers on v1 was that
+> XDP is Ethernet only, so generic XDP only handles skbs with an ETH_HLEN
+> mac header. v2 tried to let this VLAN case through, and the review on
+> v2 asked to skip it too, because the fixup after the program is wrong
+> for it.
+> 
+> v1: https://lore.kernel.org/netdev/20260813113229.381136-1-jiayuan.chen@linux.dev/
+> 
+>> A separate point: bpf_xdp_link_update() calls dev_xdp_install() directly:
+>>
+>> net/core/dev.c:bpf_xdp_link_update() {
+>>      ...
+>> 	mode = dev_xdp_mode(xdp_link->dev, xdp_link->flags);
+>> 	bpf_op = dev_xdp_bpf_op(xdp_link->dev, mode);
+>> 	err = dev_xdp_install(xdp_link->dev, mode, bpf_op, NULL,
+>> 			      xdp_link->flags, new_prog);
+>>      ...
+>> }
+>>
+>> This path never reaches the new dev->type check in dev_xdp_attach(). The
+>> device type can change after the link is created, for example through
+>> bond/team port enslavement or TUNSETLINK. In that case the link update
+>> still succeeds, and the new program never runs either.
+>>
+>> Is this inconsistency intended?
+> 
+> 
+> Yes. dev->type can change after attach anyway, the run time check is
+> what covers it.
+> 
+>>
+>> [ ... ]
+>>
+>>> @@ -10775,6 +10779,12 @@ static int dev_xdp_attach(struct net_device *dev, struct netlink_ext_ack *extack
+>>>   			NL_SET_ERR_MSG(extack, "XDP program already attached");
+>>>   			return -EBUSY;
+>>>   		}
+>>> +		/* lo is ARPHRD_LOOPBACK but uses Ethernet framing. */
+>>> +		if (mode == XDP_MODE_SKB && dev->type != ARPHRD_ETHER &&
+>>> +		    dev->type != ARPHRD_LOOPBACK) {
+>>> +			NL_SET_ERR_MSG(extack, "Generic XDP only supports Ethernet devices");
+>>> +			return -EOPNOTSUPP;
+>>> +		}
+>>
+>> [Severity: Medium]
+>> Does this break existing generic XDP users on L3 devices?
+> 
+> Yes, that is the direction from the maintainers on v1: XDP is Ethernet
+> only, and BPF on L3 devices should be attached at TC instead.
+Given the behavior change, I'm moving this patch to net-next. I know
+Jakub suggested the exact opposite in v1, but nowadays we are try
+to shrinking the amount of changes landing into 'net'.
 
-Thanks for the review.  I saw the sashiko review result.
+/P
 
-Regarding the use-after-free in stmmac_xdp_xmit() that sashiko flagged
-(racing with XSK pool teardown): the old STMMAC_DOWN check never covered
-that path either, so this patch doesn't change it.  Since it's orthogonal
-to the interrupt-storm fix here, I'd rather address it in a separate
-patch than fold it into this one.
 
-As for this patch, I'll keep it as v1 without resending.
-
-Thanks,
-Zxyan
-
-On Wed, Dec 2, 2026 at 5:04=E2=80=AFPM Maxime Chevallier
-<maxime.chevallier@bootlin.com> wrote:
->
-> Hi,
->
-> On 12/1/26 10:12, Zxyan Zhu wrote:
-> > STMMAC_DOWN was introduced by commit 34877a15f787 ("net: stmmac: Rework=
- and fix
-> > TX Timeout code") to mark the window where stmmac_reset_subtask() runs
-> > dev_close()/dev_open().  However, the flag is only ever set and cleared
-> > inside stmmac_reset_subtask(), yet most of its call sites treat it as i=
-f
-> > it meant "interface is down".  That mismatch is not just misleading, it
-> > is the source of an interrupt storm.
-> >
-> > On a PREEMPT_RT system, fault-injecting an uncorrectable dwxgmac2 safet=
-y
-> > error (src3 FSM RX parity) while traffic is running makes
-> > stmmac_global_err() schedule stmmac_reset_subtask(), which does
-> > dev_close()/dev_open().  While dev_close() blocks in synchronize_net()
-> > waiting for an RCU grace period, a pending level-triggered DMA interrup=
-t
-> > makes the handlers bail out early:
-> >
-> >         /* Check if adapter is up */
-> >         if (test_bit(STMMAC_DOWN, &priv->state))
-> >                 return IRQ_HANDLED;
-> >
-> > without clearing any interrupt status.  The level IRQ stays asserted, t=
-he
-> > interrupt counter storms from ~2.7k to ~14M in about 28 s (~500k irqs/s=
-),
-> > starving the rcuc kthread so the RCU grace period never completes:
-> >
-> >         rcu: INFO: rcu_preempt self-detected stall on CPU
-> >         rcu:     0-....: (7499 ticks this GP) ... rcuc=3D7499 jiffies(s=
-tarved)
-> >
-> >         __wait_rcu_gp
-> >         synchronize_rcu_normal
-> >         synchronize_rcu_expedited
-> >         synchronize_net
-> >         dev_deactivate_many
-> >         __dev_close_many
-> >         netif_close_many
-> >         netif_close
-> >         dev_close
-> >         stmmac_service_task
-> >
-> > The board then panics on panic_on_rcu_stall.
-> >
-> > The STMMAC_DOWN early-returns do not actually protect anything: the
-> > concurrent teardown is already serialized by free_irq(), which
-> > synchronizes with in-flight handlers before freeing the DMA descriptors=
-,
-> > so the interrupt handlers can run normally during the reset window.
-> > Remove the flag entirely and let the handlers clear the interrupt statu=
-s
-> > as they normally do.  This matches the direction suggested by the stmma=
-c
-> > maintainer: the flag only causes problems while the call sites already
-> > work without it.
-> >
-> > The remaining uses are covered by existing mechanisms instead of a
-> > dedicated flag: stmmac_service_event_schedule() is already guarded by
-> > STMMAC_SERVICE_SCHED; stmmac_xdp_xmit() and stmmac_xsk_wakeup() now tes=
-t
-> > STMMAC_RESETING, which stmmac_reset_subtask() sets before dev_close() a=
-nd
-> > clears after dev_open(), so the whole reset window (including the
-> > ndo_open() half, where netif_running() is already true before the DMA
-> > rings are rebuilt) is rejected; and stmmac_reset_subtask() is guarded b=
-y
-> > STMMAC_RESET_REQUESTED plus STMMAC_RESETING.
-> >
-> > With the fix, on a local board (dwxgmac2), injecting the same safety
-> > error while traffic is running completes the reset cleanly and the main
-> > IRQ counter no longer storms.
-> >
-> > Fixes: 34877a15f787 ("net: stmmac: Rework and fix TX Timeout code")
-> > Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> > Link: https://lore.kernel.org/netdev/20240327110142.159851-1-cathy.cai@=
-unisoc.com/
-> > Signed-off-by: Zxyan Zhu <zxyan0222@gmail.com>
->
-> Thanks for working on this. The commit log is quite verbose and the
-> "why" is drowned in details, if you need to resend when sashiko/clashiko
-> look at this, feel free to reduce a bit the commit message or even
-> better, write it by hand :)
->
-> Anyway,
->
-> Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
->
-> Maxime
->
