@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215440;
-	b=t6IFFwnFeZR1Eutgyrd4/6l+iwx9w7AvJRecctF3/LsJm2LTmkSLgzlAor+q7R4rneM/
-	 bcIoXcg51K4OASYGACpWxwLlcP+859J0itqye/vVy7jbR2pvWwu6xpEHmVBWVpgm/GYjZ
-	 RnfJAEDLAUu+R7KTlX8fvaOsNwYR4y4nsc4il1E0SYrepDgN4bqnPFsYi+4GKG2Yp3oHe
-	 wjOvgGqclZFd5LiQ32TyWb8wd+PnaCWS5EhgNpnXNs8fAuWCN1OVAWg10eKNzJGgIKHJ1
-	 SPILWVS0bVR7wSPHOvjZZuCxDD3RVxlDVBmY4RlS+h+7zA3d3egpRrVsUOjDMrIvcJw==
+	t=1796215831;
+	b=dGIUwRr69IIHCgkKquCJMIDfKiRRDnVGXNTp0oUKETOEjmFsqyOf0WfTTvd5m0z/voam
+	 o5gpoqty5U95kKKRl4oQlaHItKN2CMVTgVXfbVLnxBDfQn4rmV5FNA/hdrKx9u59sA3Dg
+	 v41UqCRf/x0ipR+oza0orsbl0L/2THgli85WeamSrpprhsebc9R1u34fzCUrbf+XTMqcs
+	 oYZGPoCvy/EwEDHfYEl8rr+wUKKZFp5ZgiRJrAa98Cv17d9qlv3SfYLnZQNgSGoJrjKbi
+	 Fk8ywostWQXlyPpjknjJ1MdYFfeg+GWB1iGQE4EaU6r7b1LL9Jah7IXEYzQnDw9abdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215440;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=PbgD/zN5Eia+EFC+Uw+tRcrNa0qV7IVtmjvjpr7cAjs=;
-	b=uP1G21uzUVH3ywB2ZrNfpgrl6gZ8MZc4c9nq/dzINPKMiX/ozlZBFPNZYiwZCjVOJULc
-	 T1th+lNwMt/qYTV3xJaZ2udznlqVI9vH6oiEWQ/fT14N8MUB5DvuDfAg5bKHQslef5QP2
-	 bnkUTmglrqSRq/lD4htgMty9f4yXEV5+Vxng2KZX8dSqN2EYumaN0ys3iQ5ggN5KT9CDz
-	 2XgDO+JutkH7Ln50G4uoqtsjbPYYlHxfiBWRKco+bpPO5bSXVqtoxXCWPrlWxVrugvs3D
-	 R0wulA6EBdxhSxisRMLiWepHpqR6VfzzpNjMsPTW18TwGrsh92wgxtNQ4OKcV0/nXbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215831;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=SOk5UfpFi8+D0W6asgTg4KIavx8ZAYMxSAszJlYpPmg=;
+	b=OXF2tpaQer3JvjoHbhDrcIAK4dXk88h60iZFje985QhVs7DbdjRgjexBtN0xGFWd3nL/
+	 aRfaa5Vfxat+7MWBBB/V+yO35L8tsktbcW3fslHRHpM9sAu6t0XnDJ1yS9iBPgwsnIjDy
+	 XgYgt/SWpv5/NiSiGJSFE7yXfCcDFid+Ghf81oZPL/PJKYTlx73C5j/6QpXP7vMoTjE7d
+	 g3OOo81fVzA3Mbklnf8E+F7EKjTN2h532Sybql9dH3r5lJ2vF15iHDcxBkN9p0xVg5GYC
+	 B+RySEwpdFssiUXMkXFDduYqlKRihQO+twM/IH+0QVr1mWlNYmjbULrtMVbKkwzSk+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=ej30GLpS;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPsr4XbC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8339606A31A;
-	Wed,  2 Dec 2026 12:43:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8339606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D283606A322;
+	Wed,  2 Dec 2026 12:50:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=ej30GLpS
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=PbgD/zN5Eia+EFC+Uw+tRcrNa0qV7IVtmjvjpr7cAjs=; b=ej30GLpSoUwMoOirS1lLvDzvOP
-	HzLRMVH8LMA9GvBHsKVno1T9Q09IBTsUn8t8LABY2gFT87eEo4WQlquUOQ8zklLbbV8XMBEU0H4mX
-	68HpmsUBEERjqFpPTSwsXAN1glTfRDNKhrGXopWPLPSsjuScI3nsBXhimyc+iUOb2cAPTCn0tp3tC
-	Bk/JZljeqVNJ8r+df8euN16pNAzGHrPSsRZQwJRftScbO9hFBiAzHLoADo4jQEWSU0ZrPwIQAhdJ5
-	cewXfnzLLVylMO6h9JH/RnVgiUg1PxwXgx0y+FYHWlEuV11YsCAu771S0rU56Fk+cELzt8b7KaAL6
-	iY7ugYCw==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYjgU-0000000E8EF-3T9e;
-	Wed, 02 Dec 2026 12:43:42 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 9ADE3300428; Wed, 02 Dec 2026 13:43:41 +0100 (CET)
-Date: Wed, 2 Dec 2026 13:43:41 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Namhyung Kim <namhyung@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Athira Rajeev <atrajeev@linux.ibm.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Leo Yan <leo.yan@linux.dev>, Dmitry Vyukov <dvyukov@google.com>,
-	"Steinar H . Gunderson" <sesse@google.com>,
-	Stephen Brennan <stephen.s.brennan@oracle.com>,
-	Thomas Falcon <thomas.falcon@intel.com>,
-	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 03/19] perf/uapi: Add BUILD_ID_OFFSET sample types to
- UAPI
-Message-ID: <20261202124341.GA677025@noisy.programming.kicks-ass.net>
-References: <20261125005108.1020003-1-irogers@google.com>
- <20261125005108.1020003-4-irogers@google.com>
- <20261125132512.GB2668804@noisy.programming.kicks-ass.net>
- <awdW_Al_OhIVCimV@google.com>
- <20261130193846.3582553-1-irogers@google.com>
- <20261201081435.GD2883950@noisy.programming.kicks-ass.net>
- <CAP-5=fUoXm-5=8-Oy4ri=v44+5LZF7Yrbj37QS_VE-By6-PApQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPsr4XbC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09FEF1F0089B;
+	Wed,  2 Dec 2026 12:50:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796215831;
+	bh=SOk5UfpFi8+D0W6asgTg4KIavx8ZAYMxSAszJlYpPmg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fPsr4XbCJGyAW94M/MW89t9KnQdR91FcgUY9gS5B67xPExc+iLpNqm6LqXxkEqta8
+	 4ZiAgABxa5UTi7fVVO7H8zYia9vLuy8h0df9BL7DVP6tYusSvpCjeJy06N9ePM1oHY
+	 C2gntcSr0V1rg1M2qLzQRYGyBIQuDcyqBQjS+xp5u55g/LheDhxIAA1apvD5m3mWoJ
+	 hkOZ+Lze+OaEED9TjWg1merEyEOz8nHT0nxX6kUpuWp/mgl8p7cZhVhBuuh+M3pSG7
+	 R49/6bm/vnC9fxN2CevDV5ocl5gl0XfUT2JJRSPY9l7V2mjRuvaLwexawnRX0E6vqc
+	 GxxKWA1LS4Rxg==
+Message-ID: <sashiko-outbox-245805@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC bpf-next 23/31] selftests/bpf: Add kprobe multi
+ inline attach test
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiri Olsa" <jolsa@kernel.org>
+Cc: bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261202123035.10335-24-jolsa@kernel.org>
+References: <20261202123035.10335-1-jolsa@kernel.org>
+ <20261202123035.10335-24-jolsa@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 12:50:30 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,47 +60,68 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAP-5=fUoXm-5=8-Oy4ri=v44+5LZF7Yrbj37QS_VE-By6-PApQ@mail.gmail.com>
 
-On Tue, Dec 01, 2026 at 09:10:49AM -0800, Ian Rogers wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] selftests/bpf: premature test__skip() in test_inline_subtests()
+--
 
-> Relying on MMAP2 sideband only gives new mappings; for system-wide
-> profiling, perf still has to crawl /proc/<pid>/maps for every existing
-> task at startup and record every subsequent mmap/fork across the
-> machine, even for processes that are never sampled. On large
-> consolidated servers that overhead is substantial:
-> 
-> - For infrequent system-wide events (e.g. bus lock), synthesizing and
->   recording all system-wide mmaps dwarfs the cost and size of the
->   actual samples.
+commit 3b66f425ce4402b3110a2ac73ffbb4d519bd10dd
+Author: Jiri Olsa <jolsa@kernel.org>
 
-Just make them fatal :-)
+selftests/bpf: Add kprobe multi inline attach test
 
-> - Even for high-frequency events like cycles, on a large server with
->   lots of consolidated work we see over half of perf.data consisting of
->   mmap events, and that share keeps growing as more work (including
->   guest VMs / containers) is consolidated onto larger machines.
+This commit adds the inline_attach subtest to kprobe_multi_test to verify
+attaching to inlined functions with BPF_F_KPROBE_MULTI_INLINE, checking
+hit counts and function cookies before and after detach.
 
-> - On a loaded machine, just allocating the procfs inodes to scan
->   /proc/<pid>/maps at perf startup can trigger memory reclaim and
->   latency spikes -- worst when you are profiling a machine because it
->   is already under stress.
+> diff --git a/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c b=
+/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
+> index 651123cd8602d..e54db60427c33 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
 
-It seems perf doesn't even use procmap_query. But that would also
-suggest maybe extending procmap_query to query multiple/other pids. This
-would then immediately avoid having to allocate all those inodes.
+[ ... ]
 
-It also helps with latencies, since procmap_query doesn't lean quite so
-hard an mmap_lock, instead relying more on vma_lock (iiuc).
+> @@ -703,6 +714,207 @@ static void test_attach_probe_dup_sym(void)
 
-I'm not sure there's something to be done about the volume of data
-though. Limiting scope and perhaps a better on-disk format might help --
-that is, do a string table for perf.data and have build_id[] and
-filename[] deduplicated or something. Also, sample_id contains redundant
-information, that could easily be 'fixed'.
+[ ... ]
 
-I hear this AI thing is good at finding patterns, perhaps you can use it
-to develop an efficient online compressor for this crud.
+> +/* Run all the tests for attaching to inlined functions. */
+> +static void test_inline_subtests(void)
+> +{
+> +	if (!inline_attach_supported()) {
+> +		test__skip();
+> +		return;
+> +	}
+> +
+> +	if (test__start_subtest("inline_attach"))
+> +		test_inline_attach();
+> +
+> +	free_inline_btf();
+> +}
+
+[ ... ]
+
+> @@ -748,5 +960,6 @@ void test_kprobe_multi_test(void)
+>  		test_attach_write_ctx();
+>  	if (test__start_subtest("dup_sym"))
+>  		test_attach_probe_dup_sym();
+> +	test_inline_subtests();
+>  	RUN_TESTS(kprobe_multi_verifier);
+>  }
+
+[Severity: Low]
+Does calling test__skip() before test__start_subtest("inline_attach") on
+non-x86_64 architectures mark the preceding dup_sym subtest as skipped?
+
+test__start_subtest() only finalizes the previous subtest when the next
+subtest starts, so env.subtest_state still points to dup_sym when
+test_inline_subtests() runs, causing test__skip() to set
+dup_sym's skipped flag while never registering inline_attach.  Checking
+inline_attach_supported() inside test_inline_attach() (after
+test__start_subtest("inline_attach")) would skip the intended subtest.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202123035.1033=
+5-1-jolsa@kernel.org?part=3D23
