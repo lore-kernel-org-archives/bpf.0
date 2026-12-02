@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796174030;
-	b=W0rJMsRV/DLm2OkOTYXAPfwuFmyec0F0edBRJec7snXUx/bTATwB9nInbr0kBdVSnOWs
-	 //tudX9w8a/Mn9N0FF7XAdizLsrV1d7KBAu/OiY9pfQ8swyMmAvmf6Iwz7pK8tnNRDep9
-	 x+SLsomXuUWJwJi+3/DQk7sdK3WZvsUw+zLOrqCh7RnA5AqQJShWMNNokd+ObkOw4dc8T
-	 w7OGxd4sh98mEgcdzJRqMtmj31pql/CiNkpzAnpm1qxCBezLUyth2bMJW/PAcC6smHv2T
-	 T2B6xwoMqSvXEs8SwSNdHG5zeXMtB9KgrFy9ZmvMwvpCcQbvkW8D/W0teJP8f79bibA==
+	t=1796174033;
+	b=evn1iGg7W+uRERjFMETSC5wTtmSv1UPikcN16oXK/PQWcou+UMu0YbUENfd0K6nQr/UJ
+	 7lnq1oyfk/v9At9tJCQ2A6aMFd7sVSR8TAiPDGGDOl2Bhjk/5AJOgNobOvhKWvy1XaxG6
+	 N7CloQ8TWGL2p0CxKUQuNi5PGhhP78Ak02B4JWSm1k/1AZCUxj4SsymACewSemRfo6Nl/
+	 ivvQLiF70IAtfdiUwSAIIq1BbgurVNt2aYWlj9ZFHBcSxVH6+OIpcKx6/Zzh2KTdXmBUV
+	 bJXr6DMze5XrOd9f+GK5W0/eGtWqoqXZTzLvltbR5bJNxgp+TILyyhIUeiefrII0/jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796174030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174033;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=5IzB7a1u9u/R/zVOsdM4WtkIAycwDasht5vWiOeMgUE=;
-	b=H9FGA30Rbt9Q4lmBv3ODdsmFwcVWrCgOroOfo0B/rLHK7FrpG+zGpV5zhrRldnEe3g4E
-	 H+ZjTh76HTd19b+n2ls+/bPIm0uvNHbU/Yqvav2pxxtRPcgW3Wa6PhaDsjmPkzivYSplf
-	 yA6l54DWlrIGnR8KJv2gOjm5tNhacYgjOiOVvmlVNOpqwbim25iv72FwEDvkQ0ugUVgUM
-	 KGsE+mJbFmDcVNbnNAQGY/RqZRr3712ELmhg5oQ/9kMsBLvFow0Ru8jZM96R+aJAgkI9w
-	 meXrj3l1DqlWUzK+u00hRn3jyQ9O4wdC3ZYz2J5tplaTIk+lz3d1COPfrCixf0Annyw==
+	bh=E847Mpy/7gsJfJLuhefHbwC/kk6QVpQPDnNGHklXqjM=;
+	b=CZI5ZhwnJg4MeURLwWPcxlE872BLAyWpW/fSqqvMW2dbUnqr69FfZpWt5nR5s6u2v7Fn
+	 9nYwd9veDVLR9bLAi0BuGKgbxYHNzOc2oal/Q8sFAmrjCAL9nXvX08umMO1p0f0cs1cN0
+	 UUetIwRJ4lqT6ZkdVkVeswkVVFqnqLaZs8BDeY9i8+WP2iewHogxWk6y4hn1WsV2VrHSH
+	 d23614I/lVIMGSc3x25iTLOX5sWZdtinwB3egnZrT3WR+2vDoiUzNcSY1ym1dILa2ZzDr
+	 B/J6AIhKGJiiN9QeStr3emfvWgmf7bI7WB//MuqIMzoNfGsJDD3VBjXnz0N95u0cERg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ac+Ke/Ne";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Avt4M6pF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 271FB606A31A
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 01:13:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06DC606A31A
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 01:13:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ac+Ke/Ne
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E0B1F000C1;
-	Wed,  2 Dec 2026 01:13:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Avt4M6pF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E98A01F000C1;
+	Wed,  2 Dec 2026 01:13:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796174030;
-	bh=5IzB7a1u9u/R/zVOsdM4WtkIAycwDasht5vWiOeMgUE=;
+	s=k20260515; t=1796174033;
+	bh=E847Mpy/7gsJfJLuhefHbwC/kk6QVpQPDnNGHklXqjM=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Ac+Ke/Ne8YL2BNnN+K5QorZyJFFjTKipPMqQ9NbB+RDrYl2EIH+ME8R+BX39mmpbW
-	 BwbjuMdcCy6T/9arKdYx/Tygw3U6TLPVDkr/7jedKd7XDIcb3i7d/R05kvGZgaUHf9
-	 BsZKNxZSi02rhtms4doJovbW6Nm5Y3Gv2r2YIgYavdeKWXm5BzTZpzipduuZq50IYv
-	 N44NvjDok01D84Z7oUCk0hjF/+UKHvQOIukmCD+jbFr9QBH4JrZh+8yiPHO4WNHti6
-	 QCf3osp0aNH3zkukoPpmu7Nwkp3lx/eHWiR6kw4i1P9hNQ6p3NbtGfZvg+jQjuWlN9
-	 MXafc7N6eBe3Q==
-Content-Type: multipart/mixed; boundary="===============3853480950921411951=="
+	b=Avt4M6pFXHcO1FJiyQBmxECFw1oM3+fcoHOckccNEGko4Flg7xTT3Gytb9sKBiEmy
+	 SOMIVlskUBcFCf3sm8StSYu0NZR3KU52tJemdqvYpOHiLrFzbXoKM0TFDpdSFpXXmK
+	 jHSWN0SrPeHk5Tj38xvDl9Jd2lxnKo2/P3O2nmCyjl9U78YuCu3bNwWzjQTZ9NVrGq
+	 8PlqlkdpFrUTqypAbUvIU53pQ93kna/+5otL2W2/qmViT/VjKPPU5daAyS52SPG5Vt
+	 KEKa+Yl06vosER/jgm1SatXH7YLtM5cmsDdhniF2M1ZXrDs69YfWm6VAtiUgdEGMqz
+	 3bdcSUgVRexXQ==
+Content-Type: multipart/mixed; boundary="===============0974472986574286145=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,68 +49,87 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <31a1ea9b19f7043aed9c609a8ceac7dec2eff81778bbe89c904a305b1455fb39@mail.kernel.org>
-In-Reply-To: <20261202001639.2301557-4-alexei.starovoitov@gmail.com>
-References: <20261202001639.2301557-4-alexei.starovoitov@gmail.com>
-Subject: Re: [PATCH bpf-next 3/6] bpf: Take entries at BPF_PROG_LOAD
+Message-Id: <a0639de449fd4f8ca45a82936271218bb746b417c8aeeefa92cdd3258174303f@mail.kernel.org>
+In-Reply-To: <20261202001639.2301557-3-alexei.starovoitov@gmail.com>
+References: <20261202001639.2301557-3-alexei.starovoitov@gmail.com>
+Subject: Re: [PATCH bpf-next 2/6] bpf: Check many main programs in one set of insns
 From: bot+bpf-ci@kernel.org
 To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
 Cc: daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed,  2 Dec 2026 01:13:48 +0000 (UTC)
+Date: Wed,  2 Dec 2026 01:13:51 +0000 (UTC)
 
---===============3853480950921411951==
+--===============0974472986574286145==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> bpf: Take entries at BPF_PROG_LOAD
+> bpf: Check many main programs in one set of insns
 
-TL;DR: Documentation nit in verifier.rst: the sentence on what an entry gets
-from the owner is incomplete. It may mislead readers into thinking entries
-inherit the owner's changes_pkt_data and might_sleep, which are per main
-program.
+TL;DR: bpf_precision_free() may not return all env->mem charges (the seen hash
+set, the hops_to_err part), so later main programs could spuriously fail with
+"too complex: memory".
 
-> diff --git a/Documentation/bpf/verifier.rst b/Documentation/bpf/verifier.rst
-> --- a/Documentation/bpf/verifier.rst
-> +++ b/Documentation/bpf/verifier.rst
+> diff --git a/kernel/bpf/precision.c b/kernel/bpf/precision.c
+> --- a/kernel/bpf/precision.c
+> +++ b/kernel/bpf/precision.c
 
 [ ... ]
 
-> +``enter_main()`` makes ``env->prog`` answer for the attach point of the main
-> +program. It swaps the attach type, ``sleepable`` and a range
-> +of fields of ``struct bpf_prog_aux``. An entry gets what the verifier has found
-> +from the owner, but for the part of the ctx that it reads. What a main program
-> +calls is checked like this:
+> @@ -1780,6 +1780,8 @@ void bpf_precision_free(struct bpf_verifier_env *env)
+>
+>  	if (!prec)
+>  		return;
+> +	if (prec->data_deps)
+> +		env->mem -= 18 * prec->words * sizeof(long) + 5 * env->prog->len * sizeof(u16);
+>  	kvfree(prec->func);
+>  	kvfree(prec->loops);
+>  	kvfree(prec->hops_to_err);
 
-This isn't a bug, but is this sentence complete enough about what an entry
-gets from the owner?
+Does this return all of the memory charged against env->mem for the
+precision data?  With do_check_mains() now running do_check_all() once per
+main program, any charge left behind stays in env->mem for every later main.
 
-finish_entry() copies the max_ctx_offset..cgroup_storage group from the
-owner, and then sets more than the ctx fields from the main program's own
-values:
+Two charges look like they are not returned.  First, the failing-path hash
+set is charged each time it grows in bpf_failing_path_was_here():
 
-	memcpy(aux_fields(aux, max_ctx_offset), aux_fields(from, max_ctx_offset),
-	       aux_fields_size(max_ctx_offset, cgroup_storage));
-	aux->max_ctx_offset = sub->max_ctx_offset;
-	aux->max_tp_access = sub->max_tp_access;
-	aux->changes_pkt_data = sub->changes_pkt_data;
-	aux->might_sleep = sub->might_sleep;
-	aux->stack_depth = sub->stack_depth;
-	aux->verified_insns = sub->insns_total;
+	set = kvcalloc(2 * size, sizeof(*set), BPF_VERIFIER_GFP);
+	...
+	env->mem += size * sizeof(*set);
+	kvfree(prec->seen);
+	prec->seen = set;
 
-changes_pkt_data and might_sleep are also per main program, and the attach
-checks read them.  For example, check_attach_btf_id() takes
-tgt_changes_pkt_data and tgt_might_sleep from aux->changes_pkt_data and
-aux->might_sleep when the target is an entry (aux->func is NULL).
-stack_depth is per entry too.
+bpf_precision_free() does kvfree(prec->seen) but does not subtract that
+charge.  The next main starts with seen == NULL and seen_bits == 0, so the
+table is reallocated and charged again.  This is reachable when a pass
+fails, find_failing_path() -> run_path_sensitive() -> do_check() ->
+flow_add() -> bpf_failing_path_was_here() runs at join points, and a later
+pass then succeeds.
 
-A reader who trusts the sentence could conclude that an entry carries the
-owner's changes_pkt_data and might_sleep, i.e. the values for the whole
-load.
+Second, when alloc_masks() fails after its charge:
 
-Could the sentence list those fields, or say that what depends on the main
-program (ctx reads, packet writes, sleeping, stack depth) belongs to the
-entry?
+	env->mem += 18 * prec->words * sizeof(long) + 5 * env->prog->len * sizeof(u16);
+	err = bpf_check_limits(env);
+	masks = err ? NULL : kvcalloc(...);
+	if (!masks) {
+		env->mem -= 18 * prec->words * sizeof(long);
+		return err ?: -ENOMEM;
+	}
+
+the 5 * env->prog->len * sizeof(u16) part stays charged while
+prec->data_deps is NULL.  A main can still be accepted in that case, since
+bpf_partition_for_pessimized() returns the error and do_check_all() takes
+the !offload accept path.  The "if (prec->data_deps)" test above then skips
+the subtraction even though hops_to_err is freed.
+
+do_check_mains() resets env->max_mem to the load-wide limit before each
+main, so the stale bytes count against it.  Could a later entry then fail
+in bpf_check_limits() with "BPF program is too complex: ... memory" for
+memory that was already freed?  The stale amount grows with the number of
+entries, and the commit message targets loads with 32 or more.
+
+Should bpf_precision_free() also subtract the size charged for prec->seen,
+and should the hops_to_err part be keyed on prec->hops_to_err rather than
+prec->data_deps?
 
 
 ---
@@ -118,4 +137,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46780056583
---===============3853480950921411951==--
+--===============0974472986574286145==--
