@@ -1,70 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796237683;
-	b=YjfZggHZ0HHcNC7T72UIeYMV4Egt8EHWUjlvXERdql6mpXVodXIFUrcTew3jRzKP+kGD
-	 Wi6TfVpXKw0y1j9C//DphSRU3Tge6CE20SYRBAlpEast9ap9GsZSFc4HiLKILvruMdEYE
-	 ZgKT/qSxmO+Wn6xMqbHti9LQvYhNrkRJupwpjprXQ7iJlO836/OMBSzCdZKEJkxzQjlJD
-	 usTdL4Fpo7sUms5qfLcVuZEsnSyolJz5xb3yr/ftUO+jgJZ3xCFmg14Ex47O1ElkPG2KB
-	 m9Njs2M4pDGimeZLdlPt7N2xf1sGcOJL/wHFwLPU5GT/3smSNPNMH/L3fSwLLxLloVQ==
+	t=1796237864;
+	b=1jKWsXPjsAnAq+5aisZmr2rbeOFPI/LbVmKMimwXL6lX0+TpIoo7y50+NqkGwLp0x6/N
+	 ZfvFsE7KtGPPvOHTKS0UMnytBqan22pYsxda1xa2UKRvtI4NQ/sNuic/BD3bWTUVqGgzP
+	 ZVpymepiXGOWZgxRM50PKavVM64F5Oexjb3yCJuxNoJILHilBRvelADtp2AJQT0C+G9lr
+	 85ZGI9GToCdHHSyVFp75CczF2XgtNIT8qaphcfVn8ixidm7qrU5EeuRbTWNUXl7bKiQ3Z
+	 P9XEwVJgQdIuzM++mbcPfHCGmZwJTJbhii4ZSZRrCPg+AeDEpJ2qi16hYJgsbFq5Nwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237683;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=iYkVNlUi3PA64/Y8a7T7V4vDWwuwWBKvFqoAMgQ1ZKs=;
-	b=mcMkiENNHqByR2YkansRsJfhzmBwkOmOq2hPQsBDriMSQDevZ/rh/1WXB+Fa1C/T6dbv
-	 1QyJ5BU2mrdt8CWY8CjWvF5Ih+n/a99g2X0uKyAfQApypSX9I/3mRc/eorcvqRFuMRujy
-	 IfhYdXc9UZoWiqtdnDlQpOHo6IG3KyFnON1rrmuADa3ZrDmtD0XkjH0ydZwCHfmB3vIPK
-	 2g/vkHw+FFq9fUw8tyanhRna8J1vzUvQpZYnZ3m/Wzf9JWu0jF2zakBrep3zUVKEDdbmA
-	 l/szw5jIpXhTvhqkQTbqCPnwGdrThijKpT7rzmKEkKKetJ/AsBOCsqyE3/xOWmfZnMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237864;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=G5aEq/uE3xUkrR0qeD2xHTyte/dOnK+nMpRLnASYTsE=;
+	b=itqnv7dB8OPImYFcTNqLzph5OUl6uH2SQy1nbuHQ94xKCWkjATizmh5HJjbTrbnriHwp
+	 5Z53FYOgWkyJp9wuWeRWYoGU/hey5ktO+PhQQcLLiP/m7Du1dW2t7mYygThMIYEvUiorO
+	 eergnKBpA37yOqCub1yG+jQ+GfGVk3qsYKrSH9gzm6Fd+SX7Socdzmp4vMvldXP2AEcmE
+	 Puo5F5R0GkFYh02RDLjJ8bENGhe1IXloEFceQRu7wFf5JIPCI2tWWD1R4Xjuofl4KZSHd
+	 UPx6RjmLV8uJV/+y3vmCTsR4evMQeQ5mdmqDgcY9DKBLdwDJ/gvcwStgT3vzK1If16Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxGM6uOK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h19TlntN;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A52E6606A322;
-	Wed,  2 Dec 2026 18:54:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7123F606A32D
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 18:57:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7123F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxGM6uOK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B914C1F000C1;
-	Wed,  2 Dec 2026 18:54:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796237683;
-	bh=iYkVNlUi3PA64/Y8a7T7V4vDWwuwWBKvFqoAMgQ1ZKs=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=jxGM6uOKa8F4CBKpUHalG0P917zMIzD0nuawbNIBDhaBz62kW9y1AM+avAIjaFZye
-	 oLcyryd24gPX9Rkeoqelekr3ybs/5RtsxJ+8pvJhh7wxvr2Fp2RcIGHLcrj6Ue9BDC
-	 qSN0MwAVlJUHVOaLOq5CC9gUMXgTGi7Dbrq871xx6V1Y7qeWzDf1XohE9OzxZQZxRS
-	 l69sDCMTrvdDbbXp98rtgTr41j76WIb/Fi8Xoa12FeII7/VVIly6LYwhH+UqiSlUY5
-	 nSVHNBsXi7mKrqvocNkKSt1U6j9/KgxOA823V+RzOUYJk5Pb3xcgupZDA6GlIrz+Bw
-	 Ymk6YtSRuke4A==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Cc: Magnus Karlsson <magnus.karlsson@intel.com>, Alexander Lobakin
- <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel
- Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko
- <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
- Dwivedi <memxor@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
- <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
- <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
- <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Tony
- Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>, intel-wired-lan@lists.osuosl.org,
- =?utf-8?Q?Cl=C3=A9ment?=
- Lecigne <clecigne@google.com>
-Subject: Re: [PATCH net v2 0/4] xsk: Keep the shared info of zero-copy
- buffers in kernel memory
-In-Reply-To: <axAoA02RawPI4rRb@boxer>
-References: <20261130123737.125432-1-bjorn@kernel.org> <axAoA02RawPI4rRb@boxer>
-Date: Wed, 02 Dec 2026 19:54:40 +0100
-Message-ID: <87jylro6mn.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h19TlntN
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386ab9ab619so20405492eec.1
+        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 10:57:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796237863; x=1796842663; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G5aEq/uE3xUkrR0qeD2xHTyte/dOnK+nMpRLnASYTsE=;
+        b=h19TlntNeURY/bWZxA6SLafiFD3mcVC30REleyGAfrSlcliGlfryKv2Ft5Z4aTaBfQ
+         qymky3k7R1LskqRj8LOmWKlnZwAc5gExT4/3SVJJok1eny1mnYeMCCq3EcE2H0p+uPoR
+         rEycJbjscqB0EwgtNiA8PEQOtIo+N0qAmeYm49+57zvG2jst14WP/Sn77DlsPz7d1ZGe
+         CP9jjppqD7vfk66z359M0ukcWszjTngP2DCUFcI5+eTR8UWKJ/qXiW3GMqAxQzWVKZhz
+         EcoiTSSgLt4vrspyg02erVc9dyyS7B+ha09fCryVDMrRK3aDrqDzeGyjQPgAjAakWcF+
+         2Eqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796237863; x=1796842663;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G5aEq/uE3xUkrR0qeD2xHTyte/dOnK+nMpRLnASYTsE=;
+        b=ttFgYEiDqSqXxFpVHWp6fK1T4b7CZeMp3bGTCsQcc+0Hb8Hxdj/TIhh/NSXroOuEpz
+         v+bRteWhAEkYTHkkfFdiM/tqiSQ2UOhI3iXUW4yqaWnxzOSVO+Z0A2Yrx3mtaeUZkPfc
+         omEzH85l1Y1KCJDZLUI88Ef4BCkvyEwQzGQsc8cb6wdRwlH0moGVoVc/k5cIGK3O2+FA
+         OAu8IKJVEYu8kbMTEvrMlLQo1MBgv/z2hv0RuxLXclu4NmkJJEmFcQL/LTD5iikCL18Y
+         vqKbyaNIg5b6SqvG2Jxi9n/FrN5lBrOllYrH1a6XvjwimD2KYngDjF+ZtXZPEHPwVKTh
+         UzJQ==
+X-Forwarded-Encrypted: i=1; AL+hErFZp7TVtCsP2+2z5sVBcEXZ20USr2cFU3wUW3l+EQFupDko2vTENc4Jz+gDslJzHQyHD/0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Dv6PNELFHYD4fo1qdSEoB2t1W+hdbOsgRjmSrqUi35h+f4ByU
+	4AGKshrh+TjUnJbVWMHbYzwP4u/nHDjl7n89SOV5xM547dLYUZB/jZzG
+X-Gm-Gg: AZFdTZe1K0fcjtzIcUJDWgsJD8Dnu3qgewsv3vEuDOLbPlE311AnEVlwhPelnpZkzrf
+	H+o+352RhCqjAhREbEfxuHNm+5/fdZA9gYtZz3/bm1/ke/1d+TGR4whv8np+K4p8IIegI32MKvp
+	jTcFbSLtOJUR4jKgWAJbtOp+CYmc7L3h3T+a8SpIKSQn0YTb5lpqkQbf2duB4LLpAYlkgiIHWUu
+	f0F8CO0d29DxfS1M65ZeFgRh5sfKRlHTM0aWzU2C2X0gTAE/8wxGe2P9zRx0dE1QQ3LvhjjLjNP
+	flxhjFotfbuXcoKxTzEKTP0GxIDyHmuFh8cMSRgGfijFb99V+1BFJhXxHXNMK8AARArNzyLM5J3
+	cJv8eLrw5Gu8nRthNCH1SICzOCDr1agu0B/+H+hm3tdZvKmmgllj2yW7BZK0bPGVk1/8dwoHfK3
+	YSfctv0OxIOcHXsM5Xc6d7WSDM5y73pk5n58rSmAPTUds83bDF7XsjMvHvc4PT9kbJ2zqmoSX0R
+	qAvpy25/banHkGun//yhBtZIv40UbEPfw2KpyYJhRcWKEkUSioNdKc+WJhTs/rF/4hvojSAKu5T
+	ynk4ImsPbftk3eFVD/lZ1qAD3j2IHHx8wrfmWpQOWKLty8PRRoaf3Ec37v1UNCkhEL1rK58mIU2
+	lnA==
+X-Received: by 2002:a05:7301:1a13:b0:387:4034:c9b6 with SMTP id 5a478bee46e88-3874034cdd2mr183315eec.28.1796237862480;
+        Wed, 02 Dec 2026 10:57:42 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672c6f31sm118252206eec.15.2026.12.02.10.57.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 10:57:41 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	co+c4bff1ab7d214997@bugs.sh
+Subject: [PATCH net] net: init sk_refcnt, sk_state, sk_bpf_storage on clone
+Date: Wed,  2 Dec 2026 10:56:42 -0800
+Message-ID: <20261202185641.4035600-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -74,93 +104,128 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Maciej Fijalkowski <maciej.fijalkowski@intel.com> writes:
+sk_clone() allocates newsk via sk_prot_alloc() without __GFP_ZERO. With
+init_on_alloc off, sk_refcnt, sk_state, and sk_bpf_storage are
+uninitialized in security_sk_alloc(). sock_copy() skips sk_refcnt and
+calls security_sk_clone() before newsk->sk_bpf_storage is cleared. Early
+BPF hooks can call bpf_sk_storage_get() on newsk. It shifts by sk_state
+in sk_fullsock(), dereferences sk_bpf_storage, and calls
+refcount_inc_not_zero(&newsk->sk_refcnt). Uninitialized sk_refcnt can
+cause early free after sk_clone() sets it to 2, or refcount saturation
+and underflow in sock_put():
 
-> On Mon, Nov 30, 2026 at 01:37:31PM +0100, Bj=C3=B6rn T=C3=B6pel wrote:
->> A packet that AF_XDP receives in zero-copy mode over several buffers
->> keeps its shared info, the fragment list and its count, in the UMEM,
->> which userspace can write while the kernel uses it. A rewritten list
->> or count makes the kernel read and write out of bounds.
->>=20
->> Patch 4 moves the shared info into the buffer pool and lets the device
->> write up to the end of each chunk. Patch 1 makes libeth count XSk
->> XDP_TX buffers one by one, as it read the shared info at a later bulk
->> flush. Patches 2 and 3 fix skb builders that relied on the old
->> tailroom: the generic one sized the skb head from the frame size, and
->> i40e, igb, igc and ixgbe read past the data.
->
-> The pool size doubles, 320 -> 640 bytes on x86_64 (1088 with
-> MAX_SKB_FRAGS=3D45), but fq is ____cacheline_aligned_in_smp, so the data
-> path members keep their layout. Nit: sinfo lands under "Members only
-> used in the control path first", though ZC multi-buffer Rx writes it
-> for every packet.
+  refcount_t: underflow; use-after-free.
+  kernel BUG at lib/refcount.c:37!
+  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:refcount_warn_saturate (lib/refcount.c:37)
+  Call Trace:
+   <IRQ>
+   bpf_sk_storage_get_tracing (net/core/bpf_sk_storage.c:261)
+   bpf_prog_f686ef25e9cfe862_skst_fe+0x83/0xd3
+   bpf_trampoline_6442635922+0x4c/0xb4
+   sk_filter_charge (net/core/filter.c:1255)
+   sk_clone (net/core/sock.c:2594)
+   inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
+   tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
+   tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
+   tcp_check_req (net/ipv4/tcp_minisocks.c:934)
+   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2173)
+  Kernel panic - not syncing: Fatal exception
 
-Ok, I'll spin a v3, that moves it to the data path part of the pool!
+Initialize sk_refcnt, sk_state, and sk_bpf_storage in sk_prot_alloc()
+when __GFP_ZERO is not set. Clear nsk->sk_bpf_storage in sock_copy()
+before security_sk_clone(). Remove the conditional refcount_set() in
+bpf_sk_storage_clone().
 
->>=20
->> Sashiko found the shared info issue in its review of the AF_XDP device
->> buffer layout series [1], and the issues fixed by patches 2 and 3 in
->> its review of v1. Cl=C3=A9ment reported the issue of patch 2 earlier [2].
->> Patch 3 was reproduced on igb in QEMU; the others were not triggered
->> at runtime.
->>=20
->> I tested this on mlx5 hardware, and on igb, virtio-net and veth in
->> QEMU. None of them receives multi-buffer packets in zero copy or uses
->> the generic skb builder, so i40e, ice, idpf and gve are only
->> build-tested. Intel folks, could you run your multi-buffer zero-copy
->> tests on them?
->>=20
->> Also for Intel, found while auditing the drivers and not touched here:
->> ice no longer sizes its zero-copy RX buffers from the XSK pool. Commit
->> 3a4f419f7509 ("ice: drop page splitting and recycling") programmed a
->> fixed 3072 bytes, and 93f53db9f9dc ("ice: switch to Page Pool")
->> changed ice_setup_rx_ctx() to use ring->rx_buf_len, which only the
->> page pool path sets. An XSK ring gets the length of its last page pool
->> setup, 3456 bytes on 4K pages, or 0 if it never had one. With 2K
->> chunks the device can write past the chunk into the next one. I found
->> this by reading the code and did not test it.
->
-> Thanks for the heads-up, I noticed it too when I ran v1. I'll send an
-> ice fix.
+Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM programs")
+Reported-by: <co+c4bff1ab7d214997@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Assisted-by: LLM
+---
+ include/net/bpf_sk_storage.h | 7 +++++++
+ net/core/bpf_sk_storage.c    | 7 -------
+ net/core/sock.c              | 9 ++++++---
+ 3 files changed, 13 insertions(+), 10 deletions(-)
 
-TY!
+diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storage.h
+index 2926f1f00d65..6435c319ef11 100644
+--- a/include/net/bpf_sk_storage.h
++++ b/include/net/bpf_sk_storage.h
+@@ -29,6 +29,10 @@ struct sk_buff;
+ struct nlattr;
+ 
+ #ifdef CONFIG_BPF_SYSCALL
++static inline void bpf_sk_storage_init(struct sock *sk)
++{
++	RCU_INIT_POINTER(sk->sk_bpf_storage, NULL);
++}
+ int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk);
+ struct bpf_sk_storage_diag *
+ bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs);
+@@ -38,6 +42,9 @@ int bpf_sk_storage_diag_put(struct bpf_sk_storage_diag *diag,
+ 			    int stg_array_type,
+ 			    unsigned int *res_diag_size);
+ #else
++static inline void bpf_sk_storage_init(struct sock *sk)
++{
++}
+ static inline int bpf_sk_storage_clone(const struct sock *sk,
+ 				       struct sock *newsk)
+ {
+diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
+index 1c59300af05c..02203b89e16e 100644
+--- a/net/core/bpf_sk_storage.c
++++ b/net/core/bpf_sk_storage.c
+@@ -164,13 +164,6 @@ int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk)
+ 	if (!sk_storage || hlist_empty(&sk_storage->list))
+ 		goto out;
+ 
+-	/*
+-	 * The maps lead to newsk as soon as an element is linked, but
+-	 * sk_clone() sets sk_refcnt only later.  Until then it holds whatever
+-	 * the slab object held before: no reference can be had yet.
+-	 */
+-	refcount_set(&newsk->sk_refcnt, 0);
+-
+ 	hlist_for_each_entry_rcu(selem, &sk_storage->list, snode) {
+ 		struct bpf_local_storage_elem *copy_selem;
+ 		struct bpf_local_storage_map *smap;
+diff --git a/net/core/sock.c b/net/core/sock.c
+index 5675053625e6..8ae7b6391cd1 100644
+--- a/net/core/sock.c
++++ b/net/core/sock.c
+@@ -2260,6 +2260,7 @@ static void sock_copy(struct sock *nsk, const struct sock *osk)
+ 		      prot->obj_size - offsetof(struct sock, sk_dontcopy_end),
+ 		      /* alloc is larger than struct, see sk_prot_alloc() */);
+ 
++	bpf_sk_storage_init(nsk);
+ #ifdef CONFIG_SECURITY_NETWORK
+ 	nsk->sk_security = sptr;
+ 	security_sk_clone(osk, nsk);
+@@ -2283,6 +2284,11 @@ static struct sock *sk_prot_alloc(struct proto *prot, gfp_t priority,
+ 		sk = kmalloc(prot->obj_size, priority);
+ 
+ 	if (sk != NULL) {
++		if (!(priority & __GFP_ZERO)) {
++			refcount_set(&sk->sk_refcnt, 0);
++			WRITE_ONCE(sk->sk_state, 0);
++			bpf_sk_storage_init(sk);
++		}
+ 		if (security_sk_alloc(sk, family, priority))
+ 			goto out_free;
+ 
+@@ -2523,9 +2529,6 @@ struct sock *sk_clone(const struct sock *sk, const gfp_t priority,
+ 	sock_copy(newsk, sk);
+ 
+ 	newsk->sk_prot_creator = prot;
+-#ifdef CONFIG_BPF_SYSCALL
+-	RCU_INIT_POINTER(newsk->sk_bpf_storage, NULL);
+-#endif
+ #if IS_ENABLED(CONFIG_INET_PSP)
+ 	DEBUG_NET_WARN_ON_ONCE(rcu_access_pointer(sk->psp_assoc));
+ #endif
+-- 
+2.56.1
 
->>=20
->> Changes in v2:
->> - Patch 1: fix the kernel-doc of struct libeth_sqe (Sashiko)
->> - New patch 2: size zero-copy skbs from the data, and copy the exact
->>   length (Sashiko, Cl=C3=A9ment)
->> - New patch 3: copy the exact length in i40e, igb, igc and ixgbe
->>   (Sashiko)
->> - Patch 4: set the flag on every buffer when the pool is created, and
->>   again in xp_alloc() and xsk_buff_set_size(), as virtio_net clears
->>   the flags of some buffers (Sashiko)
->
-> Hmm, a bit of a bummer. Now that I think about it, could we piggyback
-> on the rxq mem type being MEM_TYPE_XSK_BUFF_POOL instead? The core
-> already relies on it in xdp_convert_buff_to_frame(), xdp_return_buff(),
-> xsk_rcv() and bpf_xdp_adjust_tail(), so the flag juggling and
-> rxq->ext_sinfo would go away. ice_xmit_xdp_ring() would first have to
-> take the shared info from the frame, as the buffer it builds has no
-> rxq. Or would this not carry over to your provider work?
-
-It would not. The provider backs regular page pools with UMEM, so its
-rxqs are MEM_TYPE_PAGE_POOL like any other page pool queue, and it needs
-the flag and ext_sinfo anyway. With the mem type, net would get one
-scheme and net-next would add the other.
-
-It would also add a load through xdp->rxq to
-xdp_get_shared_info_from_buff() for every driver, and buffers without an
-rxq, like the one ice_xmit_xdp_ring() builds, would need driver changes
-in a net fix.
-
-The flag stays inside the pool code, which sets it again whenever it
-hands out a buffer, so drivers need no change. I'd like to keep it.
-
-pw-bot: cr
-
-
-Bj=C3=B6rn
