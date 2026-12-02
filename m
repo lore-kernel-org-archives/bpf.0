@@ -1,100 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170196;
-	b=Hmw5RTlzwkyINxOQRHD5zgMlzN0kqj4YEScynr2tT3acpF9P2VGPLcy3pUh7msk41f0H
-	 Tc311YEqV7Hn8Cd+tQ3wUdwRxEyCHbt42rE9tRZuv91QqzboPDI1IPyyWJ7uvSQlFVMzq
-	 vjHbhhddKq2kx1EgK+KRSe5RmjFkj9KhAH6pMH3sXyuLGmk5BAy2pBVzH++Z/J5fMM1xo
-	 oItIT+uX5sqUYrF7ELSSYc+4N+s2RzGyeGK9dRnmtU/seiQfPEC92fBn5vPsQ8oZljXCy
-	 veRc7lSr6J8v0ac83CQ4uTg5uuPYdP7kCv4K9wSxvm4riSENWNYDjYAfDkK5EbCXylg==
+	t=1796170480;
+	b=18YZAGlBbEHlCu3c2t0fzTdMwTKY2Qv0PctP5ugwPIidXphO1SCuHdS38PTNAFDYIiRz
+	 zffkSQzgcnwfK48XwJdF0RnTqgRGzhD3o8xje4SUBNpLYHxl7ZZdmXbGdiKmIfMLQQ9A9
+	 mEtHhDUGvDpVFnW4EBXvA+t8Jt3VNSVd8n+Jfv/hU1o7iPKodsedEIIl+HS+ntzDgAiQa
+	 x8j477dshQIIGB++HqhpASz1ZUHVAkX46bhkSQmTlgQdj6fXOY6s2biE4zkChXkiOMT8r
+	 4FsiQNJ4rbrKcYkN8CTjX8J2/qZcNKPwPtKfOydQZDBDAI4oaNE8xJFvGoQHazHEjaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170480;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=4TLMDLYeFSC/8b4DU40xDPuEu1RvPJniC1nl46AAD3Y=;
-	b=qvUYj9jG7IZxXHDLdhcvljyPVY6scYQ3XH9pcTeIBtGqwtUR08naVqJquBhI7fob4KhD
-	 dkpGAeIejCkaIijN90nsbZi9cNUUFKsrnc73fi7tOlhvKdyUQeUTbp4QER5U0PEaX4xIh
-	 iaW8YSH1FnCHIepYaIxlmdHs3Qkz91Fd2gaj55agRqZSimgsPqumWIUTyLlAW1gndkp4Q
-	 WlUAVLpGWCsz+kkQ9QW8jFVUJ4fO4vojV1tDEBMY+3h+d0Y3E+ZAYDf2lpG2i2yWIUs4H
-	 d/jNRAnv0OxoePVItU2K+TjyMte9hZQukwniwnkdrCuFKKV7EnU1PCh9PCv9/bhFNIg==
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=KC6EWtHW5rfQhhtG4jBZ0fTinMBaaZvz9472z9mO8sk=;
+	b=dj0E8FrYegnL2S5zqquSJvbQbO4hOHdjuowFx5NW931NUWIqsQgOoDLr0EnO2CEYQ3EX
+	 t0ObW8Gz+SJKWtV8F7rzHLByBWhaSpERItBdlSqIPU79EbNFWqDCc7b41ShEEYfnKOegT
+	 Ad52P0yvLVOWhxz31TyriQ+HyRkgSF6wrkxOWgHcjGiT5uxR4Zk1Ge0WZjbpe+m5+Y1AH
+	 bpLs7AFLUxaXAUlurGWgmOJtaGkoYsN7FBQu6hcce3utCuYm1j4GNzMNRhXb08BKCkf7P
+	 3hA+30Uwz2z47IcNDv4nyKG30dUzFowVlv9morczzBk+ruvc20/NxuX6Mgp4CXSLcqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L1z4hXQa;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eTNDzG7y;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77271606A323
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 00:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77271606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 165DF606A320
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 00:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 165DF606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L1z4hXQa
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8d2d4cdb478so2553634b3a.1
-        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 16:09:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eTNDzG7y
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f03920c4a0so75482955ad.3
+        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 16:14:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796170196; x=1796774996; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4TLMDLYeFSC/8b4DU40xDPuEu1RvPJniC1nl46AAD3Y=;
-        b=L1z4hXQa2ZZF7MkQ9MDOOE8BQAfakcZFLGHjMvD3+k8g9Dj7bBQjrbzuL1MMd/OnXE
-         j/XMC69+HvsX6yYzUaexyeh8f5Z8dOZEtXQMoTgDwNmFclpUrVopElZA+jyANmOs/JI6
-         coUGOt44MLrsFGq/C/C+twMDZUcsl+EEsey/Ls86bcIqMcawGKB00iznYHKcwmPAeQTy
-         OAzwOrwV/s3kHtdBJTc1yl1FEsYsEzyusqAm4fXdotVOiUo3pSJe2FQlZVnApIBG31F8
-         rE3a2Cw7E9n26iw1R0SaWPESEOmStsWjh+6eSfHTMcJ3dnRvF3Yb2up4EOkSPwwWIR45
-         tjKQ==
+        d=gmail.com; s=20260707; t=1796170478; x=1796775278; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=KC6EWtHW5rfQhhtG4jBZ0fTinMBaaZvz9472z9mO8sk=;
+        b=eTNDzG7yWXRWIKm1oMga8hpZAcrfE6VNJeGPd8ll0NCqk6RPxr+Vne78iphrZUVz2s
+         hF9Sfg88wTkUOkRstte2zBU+TVzTaoPFiRcu8jk+Fa9ptQPCzmHzlkIvx/dNwsdNQ1cT
+         FEAIKc935kaSlTeQDXiunGRzFjNe7n8He0tqUbzJ2bp2ceY9139e1OHnymWLslnHoQ1V
+         mijaoQ52ukdkEtB7fe4t0dZALQSZDPt1JHR/vie3ppMWUIlSj61heWuHY5Ga0jv5qmmL
+         W6haq35bYB4u+L6iv09LOEzVl1IeAfR5p6DHhGyV/wTLdhBoWmubmfwnhH/YsWtRrTEz
+         wl+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170196; x=1796774996;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1796170478; x=1796775278;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4TLMDLYeFSC/8b4DU40xDPuEu1RvPJniC1nl46AAD3Y=;
-        b=OCa+H5xa+VAP7fjMUTF/NMyfuk9kGShgicdrVJ9bC6rxFdWYUW0in7uHrbWtumtrNE
-         mzOwEXeMa5i7L73rcziOX708NG3RvEFzj91QaCD8Sia6XYi6FmrgN433jgZT3Syj/d+O
-         qRj0f2VGTlzgLTIGg+AHAfce1ZncSgqJUpTr18CHFiGoNAMJMlRuOH6WOm40kuzzYV6B
-         Y2cDEtplhN8o6IfE7x15/XJDI1jyaFKLBJegIFPphZ+ZJLVsSFfygjWvNxuAXcMAA7VE
-         uWxNpcNcZCE5vO6c7Ym780UeAaDTpCuqFGfqMRyLbUWEVNMCLgmTY9vCCmlALfiY13/j
-         wFHg==
-X-Forwarded-Encrypted: i=1; AL+hErFS5TvueT6xu9SVitoZ0ym4J6yQ26FRiD4hNf1NLvrKsz1ryW+pVQE2pH9We/X3O1LNsKE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/UIlTQw8k/9/isHvKUsIiULoLSagHrMqiLwoc8m0cwW3RcjYKg
-	VMn2fQF+kcuG9vIlp3a0gTgTtvqU3Ymddk7bBTd+/cMdlUqqk8Z7Zsnw
-X-Gm-Gg: AZFdTZer6EFplp6lTJZomCwEV+A0Y8DI2poQ1zP64ApulJ9irr8gbmrsnX6QD1A74wy
-	KSMGpyQc4zNfHR+y6JQjZDRMIZ0/Xrxwj1UFpxfsAguKyySRs/Qd/keoJYvC9ggrhOpiewXyyxR
-	oxXUWf/BHI38FmH7eJHo4YzCQW/WRi2SubpUcrG+DlkZn+Gthl8hEC1v1ax/AADObhuJoSy+EED
-	AURGNzv0hFcORNdfWqs+/SqixEyoo6Nh0jMKEnX99X92c5RO9K8JGp4PvKzSLHxNKhliQSScaWu
-	49BoJQUGF1AswTvhxW04rKt7jj025JhcRK89Ry80Ry8U+3Yp4mq1eTa9VbF+1GgvZhNaCUVQuyn
-	ZBqhe2GNm5kE+9zc1GHpxos9iXIdJCoeOlaqERiQiy9NGZWYzwaJcHh1gHUuSsGO6aKdNrI1aVD
-	CeXYHHCV1AP0d5R2ZA62BMZ7/9ZaSrjhCLs6eQs0BjZC7Ky1c5NP4tYR/xCzEbzkd1F5ODyxWP+
-	vRORxA98wXxNKqQtuYQjxhIPFxESJGH9ogdof4ZGa+My7lpY0QEoU6Lk6u785pmXIe1OrLFRXGC
-	O6n+uwB/aFyaP0tcvyywjvM2Kk8PV26izI30ButFmpsv1z7SFuVzx8Qb7AhcnjcJL1a5XekOFfg
-	h/1NHh/FbwMYSO+cNPKC438xH2OE3BEaW/UY=
-X-Received: by 2002:a05:6a00:6c9a:b0:881:1c64:6723 with SMTP id d2e1a72fcca58-8c87ce31d44mr34537352b3a.37.1796170195460;
-        Tue, 01 Dec 2026 16:09:55 -0800 (PST)
-Received: from localhost ([153.61.198.255])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8cc4eb26293sm17157066b3a.16.2026.12.01.16.09.54
+        bh=KC6EWtHW5rfQhhtG4jBZ0fTinMBaaZvz9472z9mO8sk=;
+        b=fSNknjhbjuc9uFbprVaFQkSbX7v/Z2hjEuaTxYUDxOQt6G+BlRLEB/QvYSEuh36WYm
+         OwJEP6fccPZjUbc8HkEOL5D5hW1qTUurs4ipnMYO8q2GXrYzqn6Hb9zYTdRNrOiMRYk2
+         5WQ4kbt5lebOK/Ostjx00Hx3HKstuh55e/lGc+ooy7Ta4rkvnMLAxfwD+/veEs7Lrshr
+         qzP5Y7ZXAx682kdJQmLHucN5nNvcUwt8ayPZkFidHHjcKpyCoWK8FFvChQO0A2StlYdI
+         42M4bAYcH9Zq5U8k09lcwXhrDg0POnO3o308uOfGMnzFI1wibmGQutTIkIP3VzJ/zgUQ
+         jxfg==
+X-Forwarded-Encrypted: i=1; AL+hErFd4pDw2+QmCD3vUjckLYUEH6SnT4U6VwIfoz97/Ssq9cARA+D9OXYQnLMauav790THxZQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9SLGxLhduC0vl2stREPwgSdNzQaHCc1x5dnBBp9VPulIzuQtY
+	OVM3qdiaqiSVtlH9TUbT+hFFOB0RowhwG/Lf2CfxPeURq8sBKK6HlSCM
+X-Gm-Gg: AZFdTZfvwSg+iZPKcZ9XdUDtuQ8FiRAmhZ2kl3TDnmxce+5kJ1TaT4P3C1GVognQAHH
+	I96biMbL93hUTnldqw/mdGu9O5I5+ntan/4EbZUdI7jU8OHxVFwcwTBeU6EUWzbcGenpZm2yKt6
+	ZKhkGar9+qJW/uUooLg4uT4yO0jyXnST7NsfECmzgfO2fZGByvH4cF+v3d5/oZZtsP8Qz20AdVD
+	jEcedHdWbvuSITu9BrqMagyb6BtAIw7bdhPysTpMLs7mzH+3hlU3G/MA0h/YDK+kuEgmR3a1tvj
+	msWu4Rk+njL4ANJeCJMFYv0cj+VXp4pYbgrN+OgVWQ5WFScCaNiupeq0nYDGEtgyYrgo7Vl3RjM
+	fo1MMMKB2iAb82CG/7pbMI/Xfy6nuJTUnpAWIqhqHYAUoUwCRhDwolRnCB4MYxcm/71HjUpRDIq
+	CYsQ2E+YZdwQ2ojk/g847rX/6/mgLr8RPoX49ax00f2fY+nfA4WNQTFlBXmtIllXck+w5u5Mx6C
+	T8rII/AfLKLEWlZTJFsgkScNpg0tHjAj349DQEu0A9tUEeIyVQK9tjDhMu/5tF5Xv4b6Y8MU/mk
+	5nohxz85oTkwVp6RHDLdt3qStmxyIgdFK6TmACpVzE9Nty3O8+afin3PnTKKf53E9KP/QRUecdF
+	INRvLuG8YOBVx+aWjnBDBtPKBLgYtKHM9Ewcl9cLONmgSSC7bw0kQx9Q=
+X-Received: by 2002:a17:902:e741:b0:2e9:d0fd:639c with SMTP id d9443c01a7336-2f03f1ea747mr422988445ad.55.1796170478099;
+        Tue, 01 Dec 2026 16:14:38 -0800 (PST)
+Received: from localhost ([153.61.198.253])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1542d2db2sm33647275ad.36.2026.12.01.16.14.37
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 16:09:55 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 00:09:54 +0000
-Message-Id: <DN9T701R1EG3.2P5CO3XIJLEQ5@gmail.com>
-Cc: "Andrii Nakryiko" <andrii@kernel.org>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "John Fastabend"
- <john.fastabend@gmail.com>, <bpf@vger.kernel.org>
-Subject: Re: [PATCH] bpf: ringbuf: add wakeup coalescing
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>, <linux-kernel@vger.kernel.org>
-In-Reply-To: <5663e1035f52f0b358710721c1c77e5c73552a2e.1796135892.git.mst@redhat.com>
-References: <5663e1035f52f0b358710721c1c77e5c73552a2e.1796135892.git.mst@redhat.com>
-Content-Transfer-Encoding: 8bit
+        Tue, 01 Dec 2026 16:14:37 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -103,21 +88,86 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 00:14:37 +0000
+Message-Id: <DN9TALTRFHMA.1SEQ9R930YVX@gmail.com>
+Cc: "Kuniyuki Iwashima" <kuniyu@google.com>, "Simon Horman"
+ <horms@kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>, "John
+ Fastabend" <john.fastabend@gmail.com>, "Stanislav Fomichev"
+ <sdf@fomichev.me>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "Lorenz Bauer" <lmb@cloudflare.com>, "Petar
+ Penkov" <ppenkov@google.com>, "Tariq Toukan" <tariqt@nvidia.com>, "Alice
+ Mikityanska" <alice.kernel@fastmail.im>
+Subject: Re: [PATCH bpf] bpf: Use the checked TCP header length in the
+ syncookie helpers
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>, "Alexei
+ Starovoitov" <ast@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Eric
+ Dumazet" <edumazet@kernel.org>, "Neal Cardwell" <ncardwell@google.com>,
+ "David S . Miller" <davem@davemloft.net>, "Jakub Kicinski"
+ <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Willem de Bruijn"
+ <willemb@google.com>, "Jesper Dangaard Brouer" <hawk@kernel.org>,
+ <bpf@vger.kernel.org>, <netdev@vger.kernel.org>
+X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
+References: <20261201091755.1130605-1-bjorn@kernel.org>
+In-Reply-To: <20261201091755.1130605-1-bjorn@kernel.org>
 
-On Tue, Dec 01, 2026 at 06:39 AM Michael S. Tsirkin <mst@redhat.com> wrote:
-> Add per-ringbuf pending count and wakeup threshold to coalesce wakeups:
-> first record after idle wakes immediately, next ones are batched. This
-> reduces context-switch churn substantially under bursty traffic while
-> keeping latency low.
+On Tue Dec 1, 2026 at 9:17 AM UTC, Bj=C3=B6rn T=C3=B6pel wrote:
+> Each call to bpf_tcp_gen_syncookie(), bpf_tcp_raw_gen_syncookie_ipv4()
+> or bpf_tcp_raw_gen_syncookie_ipv6() reads th->doff twice. The helper
+> first checks that th->doff matches th_len, the header length that the
+> verifier allowed. tcp_parse_mss_option(), called directly or through
+> tcp_get_syncookie_mss(), then reads th->doff again to find the end of
+> the options.
+>
+> The header can change between the two reads when userspace can write
+> the memory it lives in. That is the case for packets in the UMEM of an
+> AF_XDP zero-copy socket, and for values of a BPF_F_MMAPABLE array map.
+> If th->doff grows from 5 to 15 in between, the option walk reads 40
+> bytes past the header that the verifier allowed, and faults when the
+> header ends a mapping.
+>
+> Pass the checked length to tcp_parse_mss_option(), so that each call
+> reads th->doff once.
+>
+> A header that changes during the call can still give another MSS or
+> cookie, as any rewritten packet would, but the walk stays within
+> th_len. The helpers that check cookies read no length from the header
+> and stay as they are. The functions that take the new argument have no
+> other callers.
+>
+> Overhead; This costs nothing measurable. A BPF_PROG_TEST_RUN loop that
+> calls bpf_tcp_raw_gen_syncookie_ipv4() on a 40-byte header takes 136
+> ns per run with and without this patch.
+>
+> Found by an AI code review agent, and reproduced in QEMU without
+> kernel changes. An XDP program on an igb zero-copy queue calls the raw
+> IPv4 helper on a header in the last 20 bytes of the UMEM, while a
+> userspace thread flips th->doff between 5 and 15. The kernel oopses in
+> tcp_parse_mss_option() on the guard page after the UMEM within
+> seconds. A BPF_PROG_TEST_RUN program with the header at the end of an
+> mmap()ed array map value oopses the same way. With this patch, neither
+> oopses, and the test_progs tests xdp_synproxy, btf_skc_cls_ingress,
+> tcp_custom_syncookie and cls_redirect pass.
+>
+> Fixes: 70d66244317e ("bpf: add bpf_tcp_gen_syncookie helper")
+> Fixes: 33bf9885040c ("bpf: Add helpers to issue and check SYN cookies in =
+XDP")
+> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+> ---
+>  include/net/tcp.h    | 8 ++++----
+>  net/core/filter.c    | 8 ++++----
+>  net/ipv4/tcp_input.c | 8 ++++----
+>  net/ipv4/tcp_ipv4.c  | 4 ++--
+>  net/ipv6/tcp_ipv6.c  | 4 ++--
+>  5 files changed, 16 insertions(+), 16 deletions(-)
 
-Sounds like your tracing tool is simply inefficient.
-No need for kernel changes. The prog can do it today.
-BPF_RB_NO_WAKEUP, BPF_RB_FORCE_WAKEUP and bpf_ringbuf_query() exist for
-that.
+This is more net tree material. If so Ack.
+Or we can wait for netdev folks to ack it.
 
-  avail = bpf_ringbuf_query(&rb, BPF_RB_AVAIL_DATA);
-  bpf_ringbuf_submit(rec, avail >= wakeup_data_size ?
-                          BPF_RB_FORCE_WAKEUP : BPF_RB_NO_WAKEUP);
-
-pw-bot: cr
