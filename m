@@ -1,108 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242592;
-	b=KY6NqUh7eNN1o/JTNGtI+O+aat5lffd5pW8amAr2BjdhnGHiYmLZqIVk0Fyms/50sBAb
-	 0kW+S8kCq7dtrUCbF1gJE3huZtO6/XIn/HheFJO6yiqcLVOe4NlAb4Fx3zSynoJhWV6De
-	 yQ2pihMCMSgV80Wze2zQ9pvsM/fy6ZUb6aQcHXX5OAgsGDx/ItcVUZZm478MUp74gaA/g
-	 sYntjx0DKejR9EJPTg2uMdvC74ewPqRV8jjYx4M+540nk/9yFXK6snuhm/vsUfrSyokSM
-	 xwRnXjT4hZ7tZQHRkBFxokj6rta8nlJ83fO53WzXz1Ioj6aZI10/QM6ff7FQ/baRfwQ==
+	t=1796244455;
+	b=X/U60tGTqIN4PLm5Tmfzrk2qpnsnRqvD67Gzxt6Dc4EDP4Vo1Qv8QTJrdJGLwNIFsS/j
+	 9aqh3NnsnxiybQ03uYv0XoLn5kxRa1o8K3yyGAEPp29e9fWcrKPM/he1iuScse+fCSqQA
+	 QDIkWTomvQy9iaHGLxTY31EKgUF/A3KpD1vA8+RI2MfdlLW7OfEi8pDEDu3Y3qPCC1FoO
+	 hZ08WTYE4/FmiAsihd/sFlruIzJbBwXmz3plKkP9VHIqHXIv5ezq3yGxdZrbVhk4x4pwx
+	 upcYx2x/TokJW3f3tMImDClbyPbV5+klB5In6shCqNWUB0vvQd1503QkmTP23fzRGHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0dInoXB9sRw319l/BFACsS/7JgK/RAH7inWs3YFAHUY=;
-	b=Q90qLwBjPdXPYGfFI5KsStBUQ/+HwptfGY+DLEf2jXi5yYA2acPFSEN8xcUVLlM9Ky4T
-	 FhJvVtZSi/H0WmY2Ugl+QcEDRxgssEYHmYwBVQrVbIZ287jviXhmVGlFCiUY850OX1siq
-	 iIBrgPdyYb6O0BMpHt8YIKEePV1vZUNDz6XoR9d0xXsjELfFW2l6O/WrNtfuGtJlFNJkd
-	 kDtGk4KBkPJWFHTRF3i3S7l0WTgCYUFDNzqAJVb5d9VHflLW+4Y8OXY9r1+uZQrYyHxTl
-	 wOpG94nISTGeCRMydoFmgHpJEPUYYQ3/P6OUlin4DpfX7pydaCdOSr/UDMbkI0TWM7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244455;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4R39EuFPHQx0cTUlSGKP6YnfBPp7r31Mc96zLywZ4Ys=;
+	b=V32odkghde2eKi69dbEbyKUqxPl2m5z4UtndKL3D1oUQ0wMZYVV8oVgJsMoYpUII9tdG
+	 Erj8JMGer+vrz+Ytzdxh/AsycEiQvy8SXJPfUT8W37xwJZy0t71Zl0+m6BF+0S493jCqu
+	 rSgw/3Lt38vXElgQlceJ17VjNIONnQqajaddwFYG2zWFDQhoWYtEdu+7jEJXBJHO//n+w
+	 nd31jPsbUO0fgHuBl30/6HPwF+FuuBHX7EHde+MSqyIaGXPBFlkd8P+rGk/Pce66uuipt
+	 4+mDPUYO0OSTt39uN63JJxXEOFphPx80rYiUL17lTp33ckuYcY/TIdEoBRhKVRqJsjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ilthQ40q;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=tJvebl1T;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA86D60A261F
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 20:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA86D60A261F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC74606A322;
+	Wed,  2 Dec 2026 20:47:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BC74606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ilthQ40q
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f0213202fdso69631375ad.3
-        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 12:16:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796242590; x=1796847390; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0dInoXB9sRw319l/BFACsS/7JgK/RAH7inWs3YFAHUY=;
-        b=ilthQ40qctJLv289XKHtjSFwY71BZzAzPnbTHsWO/7TCDuxrADMKEUDd1K+G679Z2p
-         R3xHjqYPXZfJJ2undMH8U5E3AAKe6eNV4nKXn3U2QloPSf010ZRgJO48zCuWXnZCnF1R
-         vK7zhFl52Sl5t5xChMemwJTY7Z+SJ6CSu6Q1UAS5tNQ5EpZfhjpzcWPly4eS1P907adJ
-         yC/reldvosbfHXCclB9fba2eNxtTY8tEF1MTYZ7bGW4QFqcGmanG6pWSl5PUbXKR+4Tw
-         s313f5r2OPVdxI8GmCacoaSSqYLD3/bFnCBYbpCYRBZoCK+peQMxyi71MvH56kXHF0xm
-         noGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796242590; x=1796847390;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=0dInoXB9sRw319l/BFACsS/7JgK/RAH7inWs3YFAHUY=;
-        b=qMBewcrFuAokVkkENaOOBQnK/n306v/PmorRr7RGwDZp3lGAm2vOc3891Wmkon36lC
-         3Mh/2UyOabSU0dQCvgVjyDq+oxXUq1qHt4JZcAjDkwYawFJZMw6PSXa0yk+Bha6MEWxT
-         FmzlXySdL6QrO0ndb9YAbIKmdluf5QKeKp5+zKgi/wAGaVRU2T7t3u+FeNBE4KqfjhUd
-         W1q9ZbGJNy2bKHA2OM6UcfPlBgFI5TWV16FP90tGUdY3T1vath9NYQuO865XmfDuDnLU
-         YIu3uvSTmfYmAbVkukFaGh+GmaI6xbwDh6flq9OSwxf3kSFFCYxDSeML8xXqReHw7PVj
-         T0dA==
-X-Forwarded-Encrypted: i=1; AL+hErEKy7B37L8bsJ/HY3TFdYFmRqtFDkByONBZ+a/xAZ7Xsd6nswj3yzSrRIeL1pa5cxAsnM8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8v7aWBWSS2NGAF3PizPELxIbCpMSJjkOrpS4E0TImSLsXKwURB
-	9pu63ogOmeBh2PclImR3dySGFcROQ/f43b0y5y8oZpbyiCBJcs9bGl8DVzEwhFzcsFA=
-X-Gm-Gg: AZFdTZcrZOLtoAFN+UrgLn1YB3hySypOQ4si/LgVlb7Yd6flJ3UqLaatU1GRs9knIka
-	6BhFW4Hppm0KN2mwmhVtjaOLI/bXN0TnS3RQXjCGTmQVsuqjpms3EQMs2IRLfkdkpxvVtYkgLYJ
-	Sqs7B3d/keZ4KbzobFbajxdEsJwUWlTag47ljoJIJTgCSznCdgZsCHEGkhPdObT3KP8qcgaMXhR
-	/5khzl/EDpcnjzd9aH9eACaBh3fehiWbJRyrDq2b/k3wOKqbcx4t54JjlgaqUvmJ2ARaFOKq7pf
-	11XMpHApmxf8Nk9vpuwkijlMGorcRyVgMG4M/yEpsNkuRUf29Ka7kKMz2nvaJg+FaWr47B5uZoU
-	NdNdNcBibF0Ze8th4dRldA8YQKbMRPNcmEAbLZVI6mqThSMJ8DarGnnk1EPgEyMmKCl7RAwxWnz
-	/7ALak/GZVOvEq9fLbwCGHru/b9N9K2KVN8mCVg6a5V9GciM6ZVqzmHe/IT2GTRowfjorfgLngf
-	Xl2YXYIorIatoB3xduxSCKEulZoNp4YckALj+eOng2dyPXnAWtXVzrUIJkdkffH7n8KEMLpk/Oh
-	kst5i5t0fHMc9AXpeM6P7NdXBQxhv+nIA9bVCnRXSQ==
-X-Received: by 2002:a17:902:f550:b0:2f1:9311:2da6 with SMTP id d9443c01a7336-2f193112eafmr3072325ad.59.1796242590515;
-        Wed, 02 Dec 2026 12:16:30 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:74::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f15beedb08sm40884095ad.51.2026.12.02.12.16.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 12:16:29 -0800 (PST)
-Date: Wed, 2 Dec 2026 12:16:29 -0800
-From: Joe Damato <joe@dama.to>
-To: Antonio Quartulli <antonio@mandelbit.com>
-Cc: netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
-	mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com,
-	cratiu@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
-	john.fastabend@gmail.com, sdf@fomichev.me,
-	linux-rdma@vger.kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides
- ahead in the linear MPWQE path
-Message-ID: <axB8nZYhDtPe4Ixk@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>,
-	Antonio Quartulli <antonio@mandelbit.com>, netdev@vger.kernel.org,
-	saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com,
-	leon@kernel.org, dtatulea@nvidia.com, cratiu@nvidia.com,
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
-	daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
-	sdf@fomichev.me, linux-rdma@vger.kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-References: <20261104195241.1883539-1-antonio@mandelbit.com>
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=tJvebl1T
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1796244445; bh=REPUmJvX6xvxwQGon47wevCFzGkjqjkHdWGXTrPAME8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=tJvebl1T3JpKWjwACJFH4vZoQwTGWuXHSqj9MxFpqafUc4iW2DqQNZGjSIfuLedJ6
+	 uZJNHcferMUJuJbXNBM3htF6ZvDWjc13dT4Ib/eBDnwBRVkjImZP34nepuhl6Lx2+H
+	 /4yhlVvfrJDIG0h4oQMYFs+QU6Of7dmIMV2dp42ok1v+Q3XXPI55v/8CEZ1NdYCgXq
+	 tM0AAeKjThT3en6mPXascVQU3PKGFequNl/TCkl9zuYggvQns/49deUF7CodIERoGT
+	 33879WjWWU5iICbW3uSQOSySr+P0aDSLNFBNfGvHTXEEh9XsUaTCea61qF3NurVXm9
+	 wzd3yZvi7RJRA==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 8DDAC44C00EE;
+	Wed,  2 Dec 2026 21:47:23 +0100 (CET)
+Message-ID: <fa6f8511-ce1b-42f1-b057-a5d60a767290@corp.free.fr>
+Date: Wed, 2 Dec 2026 21:47:22 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -112,73 +56,60 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261104195241.1883539-1-antonio@mandelbit.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
+To: Todd Bert Freed <toddfreed@meta.com>, Matthieu Baerts <matttbe@kernel.org>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
+ <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
+ Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
+ Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
+ <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
+ Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
+ Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+ Wei Wang <weiwan@google.com>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Qingfang Deng <qingfang.deng@linux.dev>,
+ =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+ Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+ Hangbin Liu <hangbin.liu@linux.dev>
+References: <20261124221758.3230929-1-toddfreed@meta.com>
+ <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
+ <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
+Content-Language: en-US
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 04, 2026 at 08:52:41PM +0100, Antonio Quartulli wrote:
-> Without cache injection (DDIO/SDCI), the first accesses to a received
-> packet's headers and skb_shared_info are DRAM misses, and the
-> net_prefetch() in mlx5e_skb_from_cqe_mpwrq_linear() is too late to hide
-> them. This caps the packet rate of a queue.
-> 
-> In the linear striding RQ path a packet takes one stride and the device
-> fills the strides in order, so the packet MLX5E_RX_PREFETCH_DIST (4)
-> strides ahead is known without its CQE: prefetch its headers and page,
-> and the line its skb_shared_info will use if it has the length of the
-> current packet, as in bulk flows. That line matters when every packet
-> becomes its own skb: TCP inside an ovpn UDP tunnel gains 34% with it and
-> 4% without.
-> 
-> AMD Ryzen 9 9950X, ConnectX-5 Ex, one RX queue on a dedicated CPU,
-> MTU 1500, mean of 3 runs:
-> 
->                                    before       after
->   UDP 512B flood, pktgen         2.52 Mpps    3.44 Mpps   +36%
->   TCP, 1 stream                  44.6 Gb/s    48.0 Gb/s    +8%
->     NAPI CPU cycles/packet            1334          715   -46%
->   XDP_DROP reading the packet,
->     NAPI CPU cycles/packet             409          280   -32%
->   XDP_TX, NAPI CPU cycles/packet       829          554   -33%
-> 
-> With the change, the XDP packet rates were limited by the sender, so
-> cycles per packet are compared.
-> 
-> Suggested-by: Alexei Starovoitov <ast@kernel.org>
-> Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
-> ---
-> v2:
-> - prefetch the packet MLX5E_RX_PREFETCH_DIST strides ahead instead of
->   looking at the CQE ahead (Alexei); no CQE peek, RQ state bit or wq.h
->   helper any more, and it also works with CQE compression (with it on:
->   UDP floods +26%, TCP +6%, where v1 did nothing)
-> - also prefetch the skb_shared_info line, guessing the length from the
->   current packet: without it, TCP inside a VPN tunnel (one skb per
->   record) gained 4% instead of 34%
-> - XDP numbers added; XDP_DROP without touching the packet is unchanged,
->   and the XDP packet rates were capped by the sender (12-16 Mpps), so
->   cycles per packet are quoted
-> v1: https://lore.kernel.org/netdev/20261103235823.536706-1-antonio@openvpn.net/
-> 
-> Notes:
-> - Distance: with v1, 4, 6 and 8 were within 3% of each other.
-> - The prefetches are issued before the stride ahead is synced for the
->   CPU; if the device hasn't written it yet (low rate), they are wasted.
-> - No prefetch for the first 4 strides of a WQE.
-> - Measured on one system only (Zen 5 desktop, no cache injection,
->   CX-5 Ex); numbers from DDIO/SDCI systems and CX-6/CX-7 would be
->   welcome.
-> 
->  .../net/ethernet/mellanox/mlx5/core/en_rx.c   | 32 +++++++++++++++++++
->  1 file changed, 32 insertions(+)
 
-FWIW, I was looking at the same issue on a CX7 machine and started to cook up
-a patch very similar to yours, but ultimately got distracted and didn't think
-such a change would be palpable to the maintainers :P
 
-I probably won't be able to test this for a few days, but I am very happy to
-this code making its way into the driver! Thanks for doing this.
+On 12/2/26 8:34 PM, Todd Bert Freed wrote:
+> Thanks for the heads-up. I've applied both, and the two series are
+> compatible, and can be applied in either order. All of the conflicts
+> are additive.
+> 
+> Is there some kind of change I can make, that allows both to be
+> exercised in CI? I don't think so, but please let me know if so.
 
-If I get a chance to test before this is applied, I'll reply with CX-7 data.
 
-Reviewed-by: Joe Damato <joe@dama.to>
+thanks Todd for your action, let me know if I can make something on my side.
+
+
+>> Before sending a new version, please ping me to know what to put in
+>> place there.
+> 
+> Will do. There will be a v4 of this series in the next couple of days.
+ack. a v4 is planned my side too for the end of week.
+
+-- Alexandre
