@@ -1,123 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796184427;
-	b=ASgK0eF4hcordTi8k8d9AOSLZAk5VFioouIGjpUEtqVxnbLCuMfaM2riruTdTKvF5bw/
-	 //HwzBR1cwC5bc+eejyiJDGMaLoDOsuxTLfzMU0VATXmxKitB5TN3KTQl2U//JTTgEeXV
-	 2VP3Q7m70xT7mNhSojmk0svtF4t19bwLo3P+PazErUmfpQwgnYGNzE0oaJ+gS3lto68bQ
-	 ELhGxtX8ZIWGVX3II1xRLQaGya2HoxN4n0yvzGCTzsFy9oyeWrL/h3Ms/ocaCMOZY1sJN
-	 yKfjDakJYYRgpWnERfpP3F6FFHqpxzWEpF2KvzCA1XF19svlAaWgL0sEMoitlBP+H5A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796184427;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796184585;
+	b=bM+5kIrlvbhUctUSPBd2WUbJQFGBVIJU5zRX+gecdfaxa5YvVIV527iqBfJVNA4tGIpx
+	 hH2vnNncyXzB9E/Yp6CAsXn3KgIoB2HeNIMFNWv38crtnAsKiDRalzyuHdlxLPQ5ysRn4
+	 CpBHg6RPBn/RY2nusel1kS9dBifjK90b+wDkLG1dAsDwjsiY/IMl97bOlpMxslqwJ/tDV
+	 GaXsbltyH/LNM2UAe3ugm6bfTXHWWymLttUfoZFVYydkRcDm70fL1ZyJwM5+pQSUDv5BH
+	 jX/TRjWDOaTWRcOANpWGvo+ZmDSTVaW+QmGrP6ywattklPahmQlrDXZEwRr9Gku/Utg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796184585;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=ICAIu5rsNFAEp+o5alrfqdl+znI9wwcst/4cqHXUf6U=;
-	b=zCnIgOVlYCIDhKmq542IYeyYcxMEGB8l/DkzPd+HCYVzPeWv1S44dMc0TUM/orwJBtio
-	 4aVqwxbopnKOHggOyrJBILcbuUkXl2q1ea9i12caHzUWP7h4YjCNiZqXGkHGknL187ReV
-	 Qg2E5V7rVaqymMAXhQzcMKhC/HDQWUoo/1gV4sFT1M6WqelHoe9OQMP4l0V0IbfBF0PSF
-	 GpTDuY2rntQyS6Mrs0INk35uVAc3g5uj6Rl47IBB/V4WwyUQFsSdSitRc+3ZTAPcIMxTS
-	 gCACSgurBcuujRfw4Tfj3aSAcVUHkPS6lWFt7c+kKeJdBdi3TP9+0F89S5zDPkT8x7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ewdRtsNQvpdlVRreYM0A0yaCaSbwzE5w8REJtYGISnw=;
+	b=UZKKyqxsL3aRIijqOPxtMPUKkdo90uWJ6+k5ED0JRCVWOIf/sYRsNc27n4AqRXPZ5wke
+	 FP9/FL2Pn4QfBnNqFnafbw71zLjr2gFRWOeSbpa83wVdMDiKrrcz7o7+hsFFJw6spsF6i
+	 /c8GISs9QK0DsxGFAXTcozfzqyyyBoAI8nRBkJI8QqgxkRpp8VbRjYD5CQAq38EUPsQBy
+	 HuAsb1jPLv3O1vFsxmmvnt6LQkLZqdH6GizscfbliJ6XtXmM0+ye1K8gME+NZS8qo9kl6
+	 EscPB0+TuzERYPQ2vgq1vi5q7fkVttFh6r9loZjjP/V+dHW1DDy5PhvLEvdiQk/bZhA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XHjqw7LS;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osj5kjSi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.49
+Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C12606A32C
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 04:07:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10C12606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17240606A31A
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 04:09:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17240606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XHjqw7LS
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8a070781f63so6006106b3a.1
-        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 20:07:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osj5kjSi
+Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-71ad099391dso5940095eaf.3
+        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 20:09:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796184584; cv=none;
+        d=google.com; s=arc-20260327;
+        b=q+kezt0ON+vrlNf45BqBgmjiD7H0sZQD0M/3VYCiapMjoncNeTGur8k1SswFioyYg0
+         blBHUiDOqRk4lhdr7iV26iSiL0la+Rt1Hej6jv+05l9KoBRfBRjxNdd//pIuCedJpy4k
+         TtfsyrVB84lsFQubbmgIMN/TI8w2RQC3h2o03sOxcvAZhocwRJIj3PeCo15Q4DKgQtwl
+         k2K7xMY0e6N5ackDxmBpa7JKz2RaWMIAe3Ep1E9hB5tznnQSk8gaMK+Nx3AepepmqEbL
+         DqUpnjK75iFvn+Ekao5ReV/8UUe9P39x/l5xvpT1bF5wAIzCJxA7KSFMrgdZd3oN/0IP
+         i+0w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ewdRtsNQvpdlVRreYM0A0yaCaSbwzE5w8REJtYGISnw=;
+        fh=SxuE2rNiozO/wMzC+Ogb1/ljLlx8MjBX3nHpUWwDuws=;
+        b=J9eLy9xroI9ziUygPVbI76ybwKA5BPtvrMT76vVRzc0voHal9HjZ/PIvw8h1ziSgXV
+         yyMyDg3ezcbvdpMPMLMdqMb/ANQgeh9az1MbSrCcCrxhfn7kbWd/+cho/aKTvuW3Cj+o
+         y7y/yn+Ya2XAHyPQhSIwhOdnOcTXLzFBeonS4Lvc+cjM+UnaQwsTw9KRyDpyTS6iZw9x
+         J9u7ynZrXGA2QAs91eGNCA/atBBtSzcBWU80Ei1FXjFJOqRq1dbaQplaqEZvacikO2mB
+         SWAGo4FpLjSfTvPG9jKRJXJL64PP2Wx0MYI5wtTEolCTUlgjNPCay7LevhsYReYgX4d7
+         mWvw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796184426; x=1796789226; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ICAIu5rsNFAEp+o5alrfqdl+znI9wwcst/4cqHXUf6U=;
-        b=XHjqw7LS97Jf6ow0mBEQacQDjPFfNoOCJ1DEpKaIWdZbjptrkLaKjWCTLMQRA6Jiqs
-         GvhGHMRibNLz1l0tN7yeme5B8HFYdRuK+jl2EbPwbrz/9ighFcY6vD3UJJbsrBpFy5Xj
-         JYGb99XVJs5sWaN9K/4NLt7RPuZlvBRyo+6jrJ6NzWDnxCdqx1DG9hAeASSv1Aay/KRa
-         mIxOkOb/fOjTSDgn05YvOJoyN7aaNAyBTysiP66wOY1biU/D2c8lPSMygyxYmKQzWDEK
-         kFrwoTILFkjwzLVCdNaDLPKOyyQjBh7JC0HjxQHHb3qwz/eO/ZWm1rD5Li7BlrS4z6pE
-         ngtA==
+        d=gmail.com; s=20260707; t=1796184584; x=1796789384; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ewdRtsNQvpdlVRreYM0A0yaCaSbwzE5w8REJtYGISnw=;
+        b=osj5kjSi8VKh+csqcmfrqe+qqSgBtrXl8vrPzuEgxti310CStcLKQmkeLxfiBBsrRE
+         91A6eK5AkfErh2HNji/epUEgJVniaUMSy5Ltqt4uKqcHahuW1/2tyVFuX4c9VIfT4TVg
+         Y1GwtZauTeg9lL8qjHMq8Xm09JQ8k7tLk6eqNQ+TuZG033HNyW+Wi4uBtWlYStl2yBCv
+         rrwsQrBC0ddkiiCxUqgh15TuJ4avuciXPua94gfLar3sOo+Wu+5fcz5BMJzqqKfNtx//
+         lwoBhaZ/NyKpZz1qg4PoRIUD0tF7LuAnqUfkANLN53JbY0QhT6wW7ergppNjbhz51pB5
+         zWnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796184426; x=1796789226;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1796184584; x=1796789384;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ICAIu5rsNFAEp+o5alrfqdl+znI9wwcst/4cqHXUf6U=;
-        b=2BYf1gL0FlSTAgMDQxcMhJZ35qr1k4MUwP86FzfMVt/h6Vd0Hw181Nq8FoLK9XnVko
-         HaIlUqKdbCVa5QGx0AZcp6Y8jwQsFQzpgoZq501xa+q4TeRDXOPAiHLMk+JTw3fJxE5F
-         kYFA6niMbgw2VO5QrTXzkCFBEvNTDY3Q+EiP/CK5VQ2ybVRdnHGZTFjDWUoerWzfDNj+
-         Fhqdbo/Xt2BHBTBi6SzYMQcbnHyS/bGyz5nySCqQ/cI3bjwQZtQhGe04ppmdwPp6DKdb
-         mCX+2v4B2IhE++POVm2UMI1bnNCHohBYqTCzkXaPMWaW/uG21TRGYj+nlWsEqUswEowt
-         2v9Q==
-X-Forwarded-Encrypted: i=1; AL+hErGoSdqAFX7AIj0HjykwBKRbCG1ne4Ap8tNrVH5P1qS9x3L4eHmnNatPmafBKb/gvUrY95M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+gWmrAomrtX1oPeFPot4GVVwKTwy2lcUy4U79LU8ug+VcyW9or
-	LR8VwGtubzbSlNje85cx8eeThn99aX1RTCy6KgzD+nTMA6niElBd8f2O
-X-Gm-Gg: AZFdTZdcGfqT4N+apOsUEc8inSujguUcF3SUGpl4FJ5YEfcScVwDhUIdKRXGtRscOqB
-	b1IIXWRq0n/NwL86JSLpA45ZCXgFxYCpDd6vgBIEuPxQ3HuOR53tFveN5EDCN9HJCtlEWyo7X+C
-	QZ0R2hE5jJcBdh+5LnfGzl0IF9A5G4/RHCEXMEgWxclxFu+6sLFPDeju2zdx1gMw5akQmpVfmXQ
-	l/ev6Rxw4jO9LafILwS2jpdI7pQPq75DS50okYE/mbWHh3ftwN4wcEUyTRgFav4xbaZo5ro0YrD
-	eFSVqFti/VlHYaVi9YwOlJxpXB7WNskOHLMLpJhYqxbbdRieKQBeCNUZwWMlknyIGNDV5NywvcI
-	ZLSCPqIJsItfKmbhNxFrcR31HG40HBcODCr8SxqIlHgUgA5ga3VZ7OrzmjX2QVcDKqg8wltgIup
-	eER5uVz0pJz/p4Cwz9Os03Z3ybGD+pxLFZ7q1IEEoiDqeuKeSufrTBIj2T/fZmyi2S24R2VQyJX
-	MiGi0l0Al90I3Z8h2nxQiP2boXvyUz+9YyeA6T6bD+J5ShcDeJ0yWVT9zdwW7UcGbGNxJovYi+i
-	hpDOVwGjQK0PlWe1KFGCZZd+wvT9d0kQ2UM6ywIz+DcGo77GcoFo8Y9+ZWbBXGGZUcVaf18Dc1E
-	QgPsgOifvxe+SJ+jDJWA6wVVospCtPPILNTZmcSvj2ssCeIVcRgOvo7s=
-X-Received: by 2002:a05:6a00:10c4:b0:886:3bd6:fe65 with SMTP id d2e1a72fcca58-8c87b9d0526mr41994300b3a.19.1796184426014;
-        Tue, 01 Dec 2026 20:07:06 -0800 (PST)
-Received: from localhost ([153.61.198.254])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872951febsm20735054b3a.14.2026.12.01.20.07.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 20:07:05 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 04:07:04 +0000
-Message-Id: <DN9Y8L5AIGLD.W827PTR0U1KG@gmail.com>
-Subject: Re: [PATCH v2 06/12] bpf: Don't read user memory without an mm in
- tracing helpers
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "James Houghton" <jthoughton@google.com>, "Andrew Morton"
- <akpm@linux-foundation.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Arnd Bergmann" <arnd@arndb.de>
-Cc: "Sean Christopherson" <seanjc@google.com>, "Paolo Bonzini"
- <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>, "Jens Axboe"
- <axboe@kernel.dk>, "David Hildenbrand" <david@kernel.org>, "Thomas
- Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
- Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>,
- <x86@kernel.org>, "Catalin Marinas" <catalin.marinas@arm.com>, "Will
- Deacon" <will@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Madhavan Srinivasan" <maddy@linux.ibm.com>, "Chris Zankel"
- <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>, "Dinh Nguyen"
- <dinguyen@kernel.org>, "Simon Schuster"
- <schuster.simon@siemens-energy.com>, "David Sterba" <dsterba@suse.com>,
- "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
- <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "KP Singh" <kpsingh@kernel.org>,
- "Matt Bobrowski" <matt@bobrowski.net>, "Peter Zijlstra"
- <peterz@infradead.org>, "Arnaldo Carvalho de Melo" <acme@kernel.org>,
- "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt"
- <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>,
- <linux-mm@kvack.org>, <linux-arch@vger.kernel.org>,
- <linux-fsdevel@vger.kernel.org>, <linux-block@vger.kernel.org>,
- <linux-btrfs@vger.kernel.org>, <bpf@vger.kernel.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-perf-users@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>, <linux-riscv@lists.infradead.org>,
- <linuxppc-dev@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
- <kvm@vger.kernel.org>, <io-uring@vger.kernel.org>
-In-Reply-To: <20261202023920.595207-7-jthoughton@google.com>
-References: <20261202023920.595207-1-jthoughton@google.com> <20261202023920.595207-7-jthoughton@google.com>
-Content-Transfer-Encoding: 8bit
+        bh=ewdRtsNQvpdlVRreYM0A0yaCaSbwzE5w8REJtYGISnw=;
+        b=Na0mFCutNRoCNFQSR7cx+DRYtUe9tYl/DFEv77Bm+DiCidXzHMAKXZHHKoZbV/6DGU
+         Wrgfjbm6W8cWNO1LHs4DLHjef3SRWQaZ+ix6qdMLiNq6RzQSKj7rECr+XYv7g3D0nxiu
+         01iluZ3A9m5wa5iw3O4krhJC793vR+jbgBBRcNhQyzxFyD8E2GHYG+XnMShqAhkFaKRD
+         Ui82ElQTHk2yDl8lI8JzRdZs9GZeupbdEzNqxaclfyVdnHmjw0enPmRXfX3tihwkEPdR
+         n73kkAhkAyG3GvmTDzVFs4RPw6s5h/fxaL7x1d1A+ej4szltXXovRSC0cDW3gh/M9DvY
+         Tsbg==
+X-Forwarded-Encrypted: i=1; AL+hErEY2uXkx0gIPVpVF5lvHXyJ0/PqyLzLzo/7yGVIKd9DjmlnMeX1zeLeXfpz7Y6CpFU+pLI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rgemUmXcuuxsrIZgspyxQxyrSYJmd4prsEX4p3zCvoYjDIN3k
+	6rO7YrGWly8uRdaKuYVkeV+3IEGQk6UXcfEufvhLKCpYGnPSI6O061SXFGTTpQXYP8IKQhSz3CB
+	b38AQoHcaMEMouTlCbubF+3xFgnEh8Qw=
+X-Gm-Gg: AZFdTZf1YE56Pkr9q8uLzTnp8h3zKAjAqdGeyjxgzb1Vd1bUn8GdMljyTeWs7xBizzh
+	uNxdwewi+BqGg/Gd8WmJed9cRWBFpjSkJ1w3hcCkNriZW4ae8ynHZxtOr+cy7QupVDe/YrcgBQC
+	KKKnFPFmMB6613DVQW/AYVAWxaIcmtrtn5ashW5kZCm8ducACpDqctnJF9gXPQXm8dzikhhGE0q
+	VC14vUni4NkAoUXSxXQpbpyO2B27NoNsMvny2VntNbq/s9sNOfVOGP9ZbvOw5yDoqVsE7BNPgBH
+	TGiJRK+V2AXQQATWkoGkpk8MkXXG+RAPmWI/dfWz0GqmvwG2eT63R5w20Npb7wyz9v+XUS6O9ie
+	ALIfjfg7Lr7aISfzxotfKevp8FdZ2QOLKBzu66RA=
+X-Received: by 2002:a05:6820:a29c:10b0:71b:50a:711e with SMTP id
+ 006d021491bc7-71b394a5b73mr24520194eaf.44.1796184584011; Tue, 01 Dec 2026
+ 20:09:44 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -127,20 +104,105 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261130140332.80373-1-flyingpeng@tencent.com> <DN92K6ZOESRF.3F4B146XQP25R@gmail.com>
+In-Reply-To: <DN92K6ZOESRF.3F4B146XQP25R@gmail.com>
+From: Hao Peng <flyingpenghao@gmail.com>
+Date: Wed, 2 Dec 2026 12:09:32 +0800
+X-Gm-Features: Aa3M54r7Bw0_wfo7n5Tjxn9b9ybLk9ZFa-B9MejmGhn8_byI5gvRspEUKiHz68M
+Message-ID: <CAPm50aKE55mmQ6wmaJVcJxY-e+TK1N9p9CEwFu==aadr-NnKsw@mail.gmail.com>
+Subject: Re: [PATCH] bpf: Mix the seed into 8-byte resizable hashtab keys
+ before folding
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: ast@kernel.org, andrii@kernel.org, bpf@vger.kernel.org, yatsenko@meta.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 01, 2026 at 06:39 PM James Houghton <jthoughton@google.com> wrote:
-> +	/*
-> +	 * Tracing programs may run in any context, including kernel threads
-> +	 * and exiting tasks, which have no user memory to read. That's not a
-> +	 * kernel bug, so fail before the user copy helpers warn about it.
-> +	 */
-> +	if (unlikely(!current->mm))
-> +		ret = -EFAULT;
-> +	else
-> +		ret = copy_from_user_nofault(dst, unsafe_ptr, size);
+On Tue, Dec 1, 2026 at 11:17=E2=80=AFAM Alexei Starovoitov
+<alexei.starovoitov@gmail.com> wrote:
+>
+> On Mon Nov 30, 2026 at 2:03 PM UTC, Peng Hao wrote:
+> > rhtab_hashfn_long() folds the two halves of the key together and only
+> > then XORs in the seed:
+> >
+> >       return (u32)(k ^ (k >> 32)) ^ seed;
+> >
+> > Two keys that fold to the same value therefore collide under every seed=
+,
+> > so rhashtable's defence against long chains, a rehash with a new seed,
+> > can't separate them. Keys with equal halves all hash to the seed itself=
+;
+> > bpf_get_current_pid_tgid() of a single-threaded task is such a key.
+> >
+> > Inserting 20000 keys of the form (i << 32 | i) into a
+> > BPF_MAP_TYPE_RHASH map with max_entries 40000 on arm64:
+> >
+> >   random   n=3D20000 insert 0.285s lookup 0.154s (7.7 us/lookup) insert=
+ failures 0
+> >   collide  n=3D20000 insert 3.896s lookup 2.460s (123.0 us/lookup) inse=
+rt failures 18447 [Device or resource busy x18447]
+> >
+> > Almost all inserts fail with -EBUSY once the chain is too long and the
+> > rehash doesn't help, and lookups of the keys that did go in degrade to =
+a
+> > linear scan of one bucket.
+> >
+> > Use jhash_2words(), as htab_map_hash() does for 8-byte keys, so that th=
+e
+> > seed affects every bit of the result.
+> >
+> > Fixes: 9dcbb5045fe5 ("bpf: Optimize word-sized keys for resizable hasht=
+able")
+> > Signed-off-by: Peng Hao <flyingpeng@tencent.com>
+> > ---
+> >  kernel/bpf/hashtab.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/kernel/bpf/hashtab.c b/kernel/bpf/hashtab.c
+> > index a2d0bfd4c3ec..6cdd8e1dc2bd 100644
+> > --- a/kernel/bpf/hashtab.c
+> > +++ b/kernel/bpf/hashtab.c
+> > @@ -3029,7 +3029,7 @@ static __always_inline u32 rhtab_hashfn_long(cons=
+t void *data, u32 len, u32 seed
+> >  {
+> >       u64 k =3D *(const unsigned long *)data;
+> >
+> > -     return (u32)(k ^ (k >> 32)) ^ seed;
+> > +     return jhash_2words((u32)k, (u32)(k >> 32), seed);
+>
+> Looks like real issue, but please benchmark it first and cc Mykyta.
+>
+Benchmarked on a Kunpeng 920 (arm64) guest, non-debug kernels that only
+  differ in rhtab_hashfn_long(), bpf-rhashmap-lookup --key_size 8, single
+  producer, 3 alternating boots x 2 runs per kernel, M lookups/sec:
 
-The nofault helpers exist for callers that run in any context.
-v1 had the check inside the helpers. That was the right place.
-Nack to v2.
+    keys  | max | nr   |  fold (current)  |      jhash       | delta
+    ------+-----+------+------------------+------------------+-------
+    seq   |  1K |  750 | 104.12 +- 3.48   |  44.70 +- 0.55   | -57.1%
+    seq   |  1K |   1K |  94.17 +- 2.10   |  48.18 +- 1.67   | -48.8%
+    seq   |  1M | 750K |  81.15 +- 3.34   |  18.42 +- 0.33   | -77.3%
+    seq   |  1M |   1M |  78.18 +- 7.35   |  18.69 +- 0.70   | -76.1%
+    rand  |  1K |  750 |  54.00 +- 1.24   |  42.36 +- 1.13   | -21.6%
+    rand  |  1K |   1K |  60.79 +- 0.66   |  47.17 +- 0.90   | -22.4%
+    rand  |  1M | 750K |  20.12 +- 0.19   |  17.62 +- 0.15   | -12.4%
+    rand  |  1M |   1M |  19.39 +- 0.12   |  17.41 +- 0.10   | -10.2%
 
-pw-bot: cr
+    seq  =3D the benchmark's default keys (low word i + 1, high word consta=
+nt)
+    rand =3D random 8-byte keys (getrandom())
+
+  The "seq" rows mostly measure the key pattern rather than the hash: XOR
+  folding maps the sequential keys to consecutive buckets, so a 1M lookup
+  sweep walks the bucket array in order. With random keys the current fold
+  drops to the same ~19 M/s at 1M that jhash gets with sequential keys.
+  With random keys jhash_2words() costs about 5ns per lookup: 16.4 vs 21.2
+  ns at 1K entries, 51.6 vs 57.4 ns at 1M.
+
+  On the other side, inserting 20000 keys of the form (i << 32 | i), e.g.
+  bpf_get_current_pid_tgid() of single-threaded tasks, into a map with
+  max_entries 40000:
+
+    current fold: 19845 of 20000 inserts fail with -EBUSY, 0.83 us/lookup
+    jhash:        0 failures, 0.33 us/lookup
+
+
+> pw-bot: cr
