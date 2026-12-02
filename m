@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796217364;
-	b=Z4GxgZGmkoAVaMrq6e7J5XAPVIVpgKMn8OQC/JNUeuReh8EAfuFnyUdsa/fYe/GX6Vxm
-	 QPaHKZd6cN5WXjYy5ZeBCAaHia7Jg8q6mwprucYLlgrunT62tVvr4KohpAi8/6y2I9z+8
-	 8cN475LSSq9ogLjQxmeZCHXPSkfHeu1KIu+5h7aJiXln/3IHdl9IboXC8d/xq7Qg0hLxR
-	 tCWow0Hxy+x7PHkHlk/ysXW2WGaqVfP01CuLHHlV4ArOWknnTnhAVsN3xG5IVbo3BeuNI
-	 mu3hGMk2ZtXxJC7Md6gb1AYNyavHz17PeXjgjuBx6LUFRsmCoaBJnHKKv0VtbUuSYJQ==
+	t=1796217354;
+	b=u+/QgoCS02SG9d8x6WQgaHUv3p1bQPRog35wc+a7Qrq3UhbDef73DSoLGD/Xdp3JkV16
+	 kEx+YK4NUTf0nnheU2rV6c5JIxsW0WmjSshOCswTFccg+sg+Yo/iUWo90LYVDkWXadgIe
+	 m0ps/xY34BhWkm3oh+vo/S5D+iqWUGBfxlyCbwTox4xs8KxanNfva4xgBNLimlM95F0eg
+	 GPFz6ZonX1j00n0wgWgci4PYZR/sY4uQq/0GfMMgg2zgxMfijBEXUmsK9QnZcCWdrchVn
+	 bu0GsUDjIkExgKPrKZoH99uXk80zAzWUTcbV2UEI4wSiPYz/9QtyZOGFHnjmxHAVO8Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217364;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217354;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aU8p3AEAsjWUCvRGPNmx1FDVvzpA8qLo7557pUOFlWo=;
-	b=CSwzQ1vLAOVmDXVUhF6DDzNJ+au8yiA6+a4QRiTJrE5bDWW+OqIJZxyN2g+m9C5XBiUI
-	 6ZIJW27ut366RnfXh0dT1z8/RVTAn++/r3NErQOBKktXbt8g/cSAc+bw4Y5knVqZLOK8C
-	 viNXrH7U1WEn4Cr7eZI2Xhmzv/KuKnor0C9qmdwM5URGjXXeiim3tv8QZFMIYfaRxACue
-	 7bRbJS+Ntw+qb7wCeJJ14NQz8IL+kF13ojZtT/TnKnZlwj6Z1iotrejZcenf4LyaXOsdA
-	 8JSMMewnwArBepH7YTkPai4TvAkDi90W8A6E8a1e8P16O7Hsi7E6/kuF7qmaj3zsASg==
+	bh=KeMkgD7hhQiujU5rO1nIcr6A7VhKKVMD9CV8lVbNZSA=;
+	b=N5ZzFzJcXQlrHuZGe/2pYDeM+gWFOkdzVhMWAreQ7/2Je1D4MvlTRmYcgEcOKBTaTbAR
+	 Rhps3Pd8qRUOmSdM0GtqcyyCTtjDGGbANxgpSh/Eky4Vl2/C1ZnEBdc12FLqRuoEIzgKN
+	 RRveRtBH9iJMYeJv5ecZ9GUF+PGP9bDqT7o4tyadYI90d7vBV5NPinYpLuG1mP1x8Zo7H
+	 9dMpB0HG/5SqbC4l0taSCc1c4E7eZfDKsUhjmigdJq5iKCFI7/lEQmYmBiB52s+EjhYHH
+	 r8Wke2rOUrfGs7rK1GXkJClQUcHVScL9Y8qlifTCRMZQotMJE9WwSkA3KcI5lkvooFQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJZHiU4G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i9h/8A2e";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AEC5606A323;
-	Wed,  2 Dec 2026 13:16:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 385A1606A32F;
+	Wed,  2 Dec 2026 13:15:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJZHiU4G
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9h/8A2e
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796217363;
-	b=lgmZT7vgjLbny8RPg9l+PaoY61ugbhHu037M4KdcrgkuEtQksDlCE+ZELB+ttk+vF3nU
-	 DLIvc0IyrQ+6GqkJP5r65mMILQrG1yXNC3MTcNb7Pp0wrVIQ7o6dbOQU0kB/jLjPfYJmV
-	 IrbvyZJTCe2apATj62BOieCOfSWpQChsu1fE/9gaqC5jLPjghnHZdJqJK2OzDkosnt9Y6
-	 7i8/15pINDurT/5fqbgLXDAG/xnKCzVnrzALcBTg/IXIKKQDjScX7VqMbcD0Qz7n9xm5E
-	 Kc/7YjK74iEtUZiC034hnki9MXVpAJfkM4G8AObRiJr9Z6doS6APvjeGhpojRoie7Kw==
+	t=1796217353;
+	b=PzCRGaAJH1jAnBEJZAjcDQUFGzDZePmn2UX2QjaKDSG1UERsgk1GJkjV5LdAsqilz3SF
+	 oSbyYizpoQb4VqJmMcZR9kD86K4bbiD6iKMqavdlHveuaO3GuIbEAwCYInXCcaNilgxFS
+	 8w7dhYj5bVYFJQE3FKcbIUGA6iyvEPMt1vftNgS127PQYRJX3d6Zo7VK0SJUQB3t5fhej
+	 Snw4KUdMAx2LqNtzMJvlbsYHxrWoqRYGz8MmRSA9YANjLPKK4ymRZm0ErjCw0lJzZn4rK
+	 xwq4mJfR9Ew2fGElLTpj7SlWwn6pv/afXmXHK1veMb1PQo5D/r6L3knkn2w6ha2xD8g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796217363;
+	c=relaxed/relaxed; t=1796217353;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aU8p3AEAsjWUCvRGPNmx1FDVvzpA8qLo7557pUOFlWo=;
-	b=buyHPrHXh3XjhuxUjhx6CJvoDFy+L+Xc0oWWQ88sPQBcTbzTT2f0gJtYP3EKPGD7z4V9
-	 iEX0ddWePG46LiuC+KijrfBx0tgSyQhocSMcNmurzSHKrqgwKwHj3b0cwnfj3NCh/v8GP
-	 j+FYgiYLPyCh27172kMxSGz5dQmXF4yCngJD1pg9tasDBdX0nJiMwA0KiHwNCxFMChTud
-	 y9H1qw7Caq7ea8gH6AIfmSUQ0V5FGwU55+cyMsInHmmmbtoyUHYY/7Qxt1cbDv5VvnOAB
-	 36yh0/twwN6w4qDm1YaAuekSTIlp+CuPvkK3qE4C5XZB2lQ8Fg0mMXKoKtOWUXMKZoA==
+	bh=KeMkgD7hhQiujU5rO1nIcr6A7VhKKVMD9CV8lVbNZSA=;
+	b=leB9dftaBFzBKfyypAE3noUaBp6YS0tuZyQpVp+kC2Ba41WZjEEGavCVqo7Vg/dxkwfA
+	 w8vT73ozY/E7UnjWvToY35hYIZuBuLL4B3+AVPx2dgv581YMahbmRev3Gm4HsgiJYQzGz
+	 ePqho8yNLPhF8qZZ7P20yyGA4mMOos2ix+OWd+ZVoWbSElzj+TkEMTYggcWOPzcykovkU
+	 QY6lAs/S5+N9nJxQXvIle4EqqWUHhWhPbdFseOiYltsbn1SgDNq+EoBXeA7KC6PzyRC/n
+	 1wpH7lh/R7FZIraxmZwIY4NZxAa6vgd7RQA+IT3UiZ3I7s//znI+DdG0cMvu4SPP2ag==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B08191F0089A;
+	by smtp.kernel.org (Postfix) with ESMTPS id 88A6D1F00899;
 	Wed,  2 Dec 2026 13:15:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796217363;
-	bh=aU8p3AEAsjWUCvRGPNmx1FDVvzpA8qLo7557pUOFlWo=;
+	s=k20260515; t=1796217353;
+	bh=KeMkgD7hhQiujU5rO1nIcr6A7VhKKVMD9CV8lVbNZSA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kJZHiU4GTcfhNbMXNRyj0nRdSik5t0kdD6fMmZGfzRRlJcOxWy0Sz+3ehYifeqKrL
-	 7IoAaspvqopgPPkySVEKbleSAER0jAxHdab8v/7nfl1ZQLfMaELoCKX/j9f6G4kswi
-	 EcrAsiVuTCge1zZXUbdeycwYIeSX22t1onFtIH/VN9MKIwRAJZV7NGw3EkaQ7kp7G/
-	 hl2NG/DVxYzrrgLWMeEQvzCsOKUqIxCp35mkdY+e9dxwBOYl0hVXcuHJWrT3U18cVC
-	 ssTc6508it4rR55+qz4W+MG+oEYNzDQTewbRpcHEhEE1EcDGLp7vYz+5udTjNTxKQK
-	 Llf75fbPsg8AA==
+	b=i9h/8A2e3fDXMGKlYJQ5NZFFBXf/3JVS4mMqZjubAeNJtjHpnGNziB7oo8JMsQzux
+	 6YzTdc92mhXSUqJDQJu0Ypga3XoSCmBM4gr/j0qQB+lEogh6H4IO1wtIsSENA8PrGu
+	 qSQgu6I+lfW6AthOAJMmy0nBYPaAb8MoqLdXskgKfVItkZjMiWbJDEEDheRtPCR9/D
+	 +qklZB6hZdxZu0El/24dIn6iojyp4qW7d7NyDmCj5K/8KPd0DDzNoQ7FE8IzRRKURK
+	 mAHfKLMAlpk2M7NSaxzey0E3kdWGmMt7Lt5m2ro19vaYTRmu+jZqKZBsPayhKMAFU/
+	 M4an1pLE51yng==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3DB9C4F40C;
+	by lkml.kernel.org (Postfix) with ESMTP id 159F34F408;
 	Wed,  2 Dec 2026 13:15:46 +0000 (UTC)
 From: Mike Bazov via B4 Relay <devnull+mike.bazov.gmail.com@kernel.org>
-Date: Wed, 02 Dec 2026 15:15:16 +0200
-Subject: [PATCH bpf-next 4/4] selftests/bpf: Expect marked programs to drop
- B on PREEMPT_RT
+Date: Wed, 02 Dec 2026 15:15:15 +0200
+Subject: [PATCH bpf-next 3/4] selftests/bpf: Test private-stack struct_ops
+ progs in prog arrays
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-followup-rt-stops-v1-4-22562be9ddb0@gmail.com>
+Message-Id: <20261202-followup-rt-stops-v1-3-22562be9ddb0@gmail.com>
 References: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
 In-Reply-To: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
 To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
@@ -102,11 +102,11 @@ Cc: Martin KaFai Lau <martin.lau@linux.dev>,
  JP Kobryn <jp.kobryn@linux.dev>, linux-trace-kernel@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Mike Bazov <mike.bazov@gmail.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796217344; l=3736;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796217344; l=4242;
  i=mike.bazov@gmail.com; s=gmail-20261116; h=from:subject:message-id;
- bh=a2D9SgQ63Hx41NxkazNXVVNX5pT9XqK9V/kPWElo2b8=;
- b=QqVrcFl7BARtvyzXWDbckl1QrZIW8q0Jwy5aZ3nd0Ulr4/roRoNxJqAHlHvVLaaWWF2C+9ZMi
- w0nSWXYrIOSB6I/3nKexeJA8LFWZOLzO9hUkOKQ733dqS4CXFQ2k7Ca
+ bh=OV0DAx9zI4jng0yZeAoZGlSyYQdcWr5kChjmBeNtIZA=;
+ b=q7lYCgaC1yztpaPkS+zklMODkoft6BVx51hmyabvim1ehdapOOdHLGpW0K8fVxgDzwvBw5+Fk
+ 9G5JuuTSMGTCP31WINN9+q2RMX+xTrW1MiVzYOOKFlzJuZ6ROxnT+oZ
 X-Developer-Key: i=mike.bazov@gmail.com; a=ed25519;
  pk=Rr9fagn0pNA+bs8tgc6DXZpRAhl/maU6BeqkttIR7DA=
 X-Endpoint-Received: by B4 Relay for mike.bazov@gmail.com/gmail-20261116
@@ -117,101 +117,132 @@ Content-Transfer-Encoding: 7bit
 
 From: Mike Bazov <mike.bazov@gmail.com>
 
-On PREEMPT_RT a program with per-CPU state stays preemptible, and its
-per-CPU counter refuses B's run while A is preempted inside it. Expect B
-to be dropped in the subtests of such programs there. In
-two_dispatchers, B's own run of the first dispatcher is dropped too, and
-B reaches the handler through the second one, which has a counter of its
-own, and runs it inside A.
+Load two bpf_testmod test_1 programs, which request a private stack: one
+with 400 bytes of stack, which gets it, and one under
+BPF_PRIV_STACK_MIN_SIZE, which doesn't. The small one goes into a prog
+array first, so that the big one is compatible with the array; the big
+one is then refused with -EINVAL.
 
 Signed-off-by: Mike Bazov <mike.bazov@gmail.com>
 ---
- .../selftests/bpf/prog_tests/trampoline_preempt.c  | 35 ++++++++++++++++++----
- 1 file changed, 30 insertions(+), 5 deletions(-)
+ .../bpf/prog_tests/struct_ops_private_stack.c      | 34 +++++++++++++++
+ .../bpf/progs/struct_ops_private_stack_tail_call.c | 49 ++++++++++++++++++++++
+ 2 files changed, 83 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/trampoline_preempt.c b/tools/testing/selftests/bpf/prog_tests/trampoline_preempt.c
-index 8708239fed5..0234e5dec51 100644
---- a/tools/testing/selftests/bpf/prog_tests/trampoline_preempt.c
-+++ b/tools/testing/selftests/bpf/prog_tests/trampoline_preempt.c
+diff --git a/tools/testing/selftests/bpf/prog_tests/struct_ops_private_stack.c b/tools/testing/selftests/bpf/prog_tests/struct_ops_private_stack.c
+index 103179ff873..84ce5623467 100644
+--- a/tools/testing/selftests/bpf/prog_tests/struct_ops_private_stack.c
++++ b/tools/testing/selftests/bpf/prog_tests/struct_ops_private_stack.c
 @@ -5,6 +5,7 @@
- #include <signal.h>
- #include <sys/prctl.h>
- #include <sys/syscall.h>
-+#include <sys/utsname.h>
- #include <unistd.h>
- #include <test_progs.h>
- #include "trampoline_preempt.skel.h"
-@@ -31,8 +32,21 @@ enum { NO_PERCPU, PERCPU_MAP, PERCPU_VAR, THIS_CPU_PTR, CPU_ID };
- enum expect {
- 	B_RUNS,		/* B runs the program while A is preempted inside it */
- 	B_AFTER,	/* B runs the program after A has left it */
-+	B_DROPPED,	/* B can't run the program while A is inside it */
- };
+ #include "struct_ops_private_stack_fail.skel.h"
+ #include "struct_ops_private_stack_recur.skel.h"
+ #include "struct_ops_private_stack_large.skel.h"
++#include "struct_ops_private_stack_tail_call.skel.h"
+ 
+ #if defined(__x86_64__) || defined(__aarch64__) || defined(__powerpc64__) || \
+ 	(defined(__riscv) && __riscv_xlen == 64)
+@@ -108,6 +109,37 @@ static void test_private_stack_large(void)
+ 	struct_ops_private_stack_large__destroy(skel);
+ }
  
 +/*
-+ * On PREEMPT_RT a program with per-CPU state stays preemptible, and a per-CPU
-+ * counter refuses another run of it: B, which would run it after A, is dropped.
++ * A tail call enters its target past the trampoline, which keeps two runs of a
++ * prog off its private stack on a CPU, so a prog with a private stack can't be
++ * a tail call target. The small one has none and goes in first, so that the
++ * big one would be compatible with the prog array.
 + */
-+static bool preempt_rt(void)
++static void test_private_stack_tail_call(void)
 +{
-+	struct utsname u;
++	struct struct_ops_private_stack_tail_call *skel;
++	int map_fd, fd, err;
++	__u32 key;
 +
-+	/* The version of a PREEMPT_RT kernel says so, see init/Makefile */
-+	return !uname(&u) && strstr(u.version, "PREEMPT_RT");
++	skel = struct_ops_private_stack_tail_call__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "struct_ops_private_stack_tail_call__open_and_load"))
++		return;
++
++	map_fd = bpf_map__fd(skel->maps.prog_array);
++
++	key = 0;
++	fd = bpf_program__fd(skel->progs.test_1_small_stack);
++	err = bpf_map_update_elem(map_fd, &key, &fd, BPF_ANY);
++	ASSERT_OK(err, "update_small_stack");
++
++	key = 1;
++	fd = bpf_program__fd(skel->progs.test_1_big_stack);
++	err = bpf_map_update_elem(map_fd, &key, &fd, BPF_ANY);
++	ASSERT_EQ(err, -EINVAL, "update_big_stack");
++
++	struct_ops_private_stack_tail_call__destroy(skel);
 +}
 +
- /* What threads A and B share */
- struct ctx {
- 	struct trampoline_preempt *skel;
-@@ -162,10 +176,21 @@ static void run_subtest(const struct subtest *t)
+ static void __test_struct_ops_private_stack(void)
  {
- 	struct bpf_prog_info info = {};
- 	__u32 info_len = sizeof(info), zero = 0;
-+	enum expect expect = t->expect;
- 	struct ctx c = {};
- 	sigset_t oldset;
- 	pthread_t ta, tb;
--	int err, fd;
-+	int err, fd, misses = 0;
-+
-+	/*
-+	 * B's own run of A's program is dropped. In two_dispatchers B still reaches
-+	 * the handler through the other dispatcher, which has a counter of its own,
-+	 * and runs it inside A.
-+	 */
-+	if (expect == B_AFTER && preempt_rt()) {
-+		expect = t->handler ? B_RUNS : B_DROPPED;
-+		misses = NR_ROUNDS;
-+	}
- 
- 	c.skel = load_progs(t->prog, t->prog_b, t->handler, t->percpu);
- 	if (!c.skel)
-@@ -203,21 +228,21 @@ static void run_subtest(const struct subtest *t)
- 	ASSERT_OK(c.err_a, "worker_a");
- 	ASSERT_OK(c.err_b, "worker_b");
- 	ASSERT_EQ(c.skel->bss->sig_err, 0, "sig_err");
--	if (t->expect == B_RUNS && !c.overlaps) {
-+	if (expect == B_RUNS && !c.overlaps) {
- 		/* B never preempted A inside the program, so nothing was tested */
- 		test__skip();
- 		goto out;
- 	}
--	ASSERT_EQ(c.overlaps, t->expect == B_RUNS ? NR_ROUNDS : 0, "overlaps");
-+	ASSERT_EQ(c.overlaps, expect == B_AFTER ? 0 : NR_ROUNDS, "overlaps");
- 	ASSERT_EQ(c.skel->bss->runs_a, NR_ROUNDS, "runs_a");
--	ASSERT_EQ(c.skel->bss->runs_b, NR_ROUNDS, "runs_b");
-+	ASSERT_EQ(c.skel->bss->runs_b, expect == B_DROPPED ? 0 : NR_ROUNDS, "runs_b");
- 	if (t->handler)
- 		ASSERT_EQ(c.skel->bss->stack_corrupt, 0, "stack_corrupt");
- 	fd = bpf_program__fd(bpf_object__find_program_by_name(c.skel->obj, t->prog));
- 	err = bpf_prog_get_info_by_fd(fd, &info, &info_len);
- 	if (!ASSERT_OK(err, "prog_info"))
- 		goto out;
--	ASSERT_EQ(info.recursion_misses, 0, "recursion_misses");
-+	ASSERT_EQ(info.recursion_misses, misses, "recursion_misses");
- out:
- 	trampoline_preempt__destroy(c.skel);
+ 	if (test__start_subtest("private_stack"))
+@@ -118,6 +150,8 @@ static void __test_struct_ops_private_stack(void)
+ 		test_private_stack_recur();
+ 	if (test__start_subtest("private_stack_large"))
+ 		test_private_stack_large();
++	if (test__start_subtest("private_stack_tail_call"))
++		test_private_stack_tail_call();
  }
+ #else
+ static void __test_struct_ops_private_stack(void)
+diff --git a/tools/testing/selftests/bpf/progs/struct_ops_private_stack_tail_call.c b/tools/testing/selftests/bpf/progs/struct_ops_private_stack_tail_call.c
+new file mode 100644
+index 00000000000..69dc65090e3
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/struct_ops_private_stack_tail_call.c
+@@ -0,0 +1,49 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include <vmlinux.h>
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++#include "../test_kmods/bpf_testmod.h"
++
++char _license[] SEC("license") = "GPL";
++
++int val;
++
++/* 400 bytes of stack: test_1 requests a private stack, and this one gets it */
++SEC("struct_ops")
++int BPF_PROG(test_1_big_stack)
++{
++	volatile int a[100] = {};
++
++	a[10] = 1;
++	val = a[10];
++	return 0;
++}
++
++/* Under BPF_PRIV_STACK_MIN_SIZE: no private stack */
++SEC("struct_ops")
++int BPF_PROG(test_1_small_stack)
++{
++	volatile int a[4] = {};
++
++	a[1] = 2;
++	val = a[1];
++	return 0;
++}
++
++SEC(".struct_ops")
++struct bpf_testmod_ops3 testmod_big = {
++	.test_1 = (void *)test_1_big_stack,
++};
++
++SEC(".struct_ops")
++struct bpf_testmod_ops3 testmod_small = {
++	.test_1 = (void *)test_1_small_stack,
++};
++
++struct {
++	__uint(type, BPF_MAP_TYPE_PROG_ARRAY);
++	__uint(max_entries, 2);
++	__type(key, __u32);
++	__type(value, __u32);
++} prog_array SEC(".maps");
 
 -- 
 2.43.0
