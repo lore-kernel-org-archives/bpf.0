@@ -1,116 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206516;
-	b=SNGBhTtXqcZKo7Hc6aq0ntjFDFyK4BgPbTi3/AqXk+0hzZm1ctc4skbHNKdQu2H8TGi3
-	 kIQ+FZkgKGkS6eIQIQEjQvwd776kacGVp7SppqM3Bk1OK3epny+E+UvE6x2hbuPU+95eg
-	 TmQFOwlCImurPBIacFqR9Rg27fzexyblN3SQkDsdRCsA8K9PylNALgLDum/APmFfAu4d7
-	 UZkN5hT0q1M9/sgyWPAh+N3LXhjOMrPdG5DS2sdrdla8G+Tiup8DMVPSh4ukEVW4S5ROw
-	 f7c6CQOx/VGASzCUYHt1oxK8WYJZnSkDKi5ucKheQ2nOi9oU3XSq9x93uehUad+0Sfg==
+	t=1796207297;
+	b=WKuofN8knMrbmP6CdrO1ti0APAT/abrHYWOnR0Gw3BDERr2EiPSDyO45G/BZI/xgibwo
+	 tOFiLFdfcR/3UlPjMeEw9CK/eu1Z+LhRRn4JoDr7EKpGrMifrTMlPgdyZq0xlHowIRS7J
+	 7jeG21drXFMwCSAJILbEFRlVNzQPiRCfLBSIoLKuJPLyPGiXJHIzKTEj0OvXNjK4Z7bvJ
+	 kQdCQlwt/9wmiNdLXnxAUg5UC2zpS79wjgCSaAN24xxZW/BepZUCO4U+hLaicJx5cK/oq
+	 gysunwPuaKvzg2SOraV9qYPk4hchRhl/Oi1jhUUszkE9wVo5KYZVh5N4bNNtgyMCIwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206516;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=txFktaLGDL4/cLLCBJvcOWs1csANNzwnme5ZuEHX4oA=;
-	b=2aAtzRVhVATWFdRunbyy4+IpeSvCEs9GnUsU0MMGW1EdzrJgZziGTSIolTnd69K54J2P
-	 czhC8UdY4aJxPL+8eN4qv84/8DaNNnQNnqhv82f7BFqY4yBlJigh2Q5Xvx0dH3Rerj5/s
-	 T2cvh9foqTDJwaaO3YmuOBRKiWnHgec3t3jTS0x+9f+hK+/xVCzsMlMkqx8I5wvcUulrC
-	 MWtSYy3+CnvBVC42zkUepVMhuHneSt9G7kbn9dzUMJElDfblRqvghSEi32vBgseBpSxed
-	 aJtVFS1vwMAPRBqjeZOQZI9DtHYATQsPwsmvUegvtH+6LAQGlHOunBCHnnbzlRufoyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207297;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tAXBbEUBG+DGl5h6UgA/k0yEnFvEpuwCjVWpH/tSfQg=;
+	b=rrSjlwvBj/NT7uQqXxwQoFnEM0gSbFD9nLSpcCUfpkxoQ8infsceZbI/II8cNXiPUNBh
+	 ODI8V0b03kYEpW8Wfr9QgYrIWzzjhcxhC/q0pQ+Ra+H+pX8cUzac9VHn1xfAjtGT1bWu1
+	 x+lwUGxYuE7xcPmUcJeGFni9bOam9hHBYcsqnIU4l0jelhJjBceQY19ev2gP7D59KSlGT
+	 TdvulFGmVHl6SRHdf+oERLKzaZwzd0pDzsnIlgIQIkSmhzovC3LJ44jrkHFcWKOSGA4ev
+	 oUmcaTgYZBhEGRX7ZuzgBWU1Ktbb0w4ElTRV72+CngYyjbhw2Zy+CEFnhAizyB5xIbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZoQoS6C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 66A61606A327;
-	Wed,  2 Dec 2026 10:15:16 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=OmMqHldA;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 29D5E606A31A;
+	Wed,  2 Dec 2026 10:28:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29D5E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZoQoS6C
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C0B471F00897;
-	Wed,  2 Dec 2026 10:15:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796206515;
-	bh=txFktaLGDL4/cLLCBJvcOWs1csANNzwnme5ZuEHX4oA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CZoQoS6CYB95WtAs9ehes1txF5dQ6LU8TIslkreKaeJEH0cfVWiScV61RVgc9LI/O
-	 lFOUBf8jrfb8r5mV//gvsU7q09ZdNLaGPBWA1l1u5sbJCEJSzCWs0zdowO7X8nO5pz
-	 q6HsRGcRL3vrE03XFuTRVJmipW005GKIdwohHKjDQhWKF0tqYA74JsB3VEzen6E+HF
-	 gZ4XVvRHL74KH5ZtHZrRnw9A5ym3ED2JuthXHlf3+iRNhwucHzweN4ZXJToL+/yv0e
-	 w84FRyrELWVkR/AUBhhFHyLnpyHb4enJKsmDH97gAXM8HDffyANOtR8qz7lxdZKbBE
-	 4Gp+KXDJ8/vzA==
-Date: Wed, 2 Dec 2026 12:15:11 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=OmMqHldA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=OmMqHldAX5dIoDzpgnB2QJy4r8nEVWlTlfetA2IJAKm6m8tM6TUQifV54p7s08GMDard8+7RgZwDC
+	 MgdAImK/qi8cNmuYvqMGWaOk2K5ZzGZ/itkoVBe5JNKp4LcVkWLmWY0k4PTcK9/XOWW8gjbclMkh+p
+	 dd/WMx49j93ZQp2s=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b0ff2b8f97-30d93;
+	Wed, 02 Dec 2026 18:28:08 +0800 (CST)
+X-RM-TRANSID:2ee86b0ff2b8f97-30d93
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b0ff2a10f2-42dcd;
+	Wed, 02 Dec 2026 18:28:08 +0800 (CST)
+X-RM-TRANSID:2ee86b0ff2a10f2-42dcd
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
 	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
-Message-ID: <aw_vr8pSdPtBupK9@kernel.org>
-References: <20261201031002.593830-1-jarkko@kernel.org>
- <20261201031002.593830-30-jarkko@kernel.org>
- <aw86AMDZZdPft3m3@kernel.org>
- <aw89-6Z7cNQXs_zr@kernel.org>
- <aw_uHbrZwtRzu1s5@kernel.org>
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Quentin Monnet <qmo@kernel.org>,
+	Martin Karsten <mkarsten@uwaterloo.ca>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2] net: update RX queue kobjects during device unregistration
+Date: Wed,  2 Dec 2026 02:27:44 -0800
+Message-ID: <20261202102744.31020-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -120,52 +86,94 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw_uHbrZwtRzu1s5@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 12:08:45PM +0200, Jarkko Sakkinen wrote:
-> On Tue, Dec 01, 2026 at 11:37:04PM +0200, Jarkko Sakkinen wrote:
-> > And if the patch set won't fly, I'll discard it without second thought.
-> > 
-> > I can measure this and if the quantitative facts fight against what I've
-> > been doing, then I can at least fail with a peaceful mind :-) I also
-> > proactively want to prove myself wrong, and there are odds that of that
-> > being a legit outcome. That'd be totally fine by me.
-> > 
-> > The topic is complex enough that I rather trust in measurement than
-> > arguments (including my own ones).
-> 
-> I ended up doing a trivial and non-portable wrapper called nsexec-cells,
-> and instead of deleting kselftest, I ported it to use Cells uAPI via
-> in-kernel syscalls. The commit was renamed as
-> 
-> 	"selftests/cells: Add Cells test suite"
-> 
-> The code for kselftest shrunk to about quarter of its old size.
-> 
-> I can run it either with Cells-enabled kernel or, with nsexec-enabled
-> kernel by issuing:
-> 
-> 	nsexec-cells tools/testing/selftests/nsexec/test_smoke.sh
-> 
-> nsexcel-cells traps Cells syscalls and sysfs using SECCOMP, and
-> executes syscalls I introduced and pre-existing syscalls, such as BPF
-> LSM shenanigans, which is a sweet spot complement to what I've created.
-> 
-> I've now peaked the source code of Cells a bit but it is not comparable
-> to my code.
-> 
-> My code is not specially awesome kernel code but I mean... Cells is just
-> across the board quite bad stuff. There's no other way to put it.
-> 
-> It's now so that I finished the job; and Mythos finished the slop.
-> 
-> So we'll wait for it so that we can let it win this artificially mounted
-> context :-) Love this reality.
-  ~~~~~~~
-  contest
+When unregister_netdevice_many_notify() sets NETREG_UNREGISTERING and
+calls dev_xdp_uninstall(), a driver that shrinks real_num_rx_queues
+(such as virtio_net) hits netif_set_real_num_rx_queues(). Because it
+only checks NETREG_REGISTERED, it skips net_rx_queue_update_kobjects()
+while still lowering dev->real_num_rx_queues. remove_queue_kobjects()
+then leaks the extra RX queue kobjects and their netdev references,
+hanging unregister with "waiting for eth0 to become free. Usage count
+= 2".
 
-Freudian slip ;-)
+Update RX queue kobjects under NETREG_UNREGISTERING too, matching
+netif_set_real_num_tx_queues() from
+commit 5c56580b74e5 ("net: Adjust TX queue kobjects if number of queues
+changes during unregister").
 
-Br, Jarkko
+Like netdev_queue_update_kobjects(), warn in
+net_rx_queue_update_kobjects() if new_num > old_num during
+NETREG_UNREGISTERING. Also return -EINVAL there: once
+remove_queue_kobjects() has released dev->queues_kset and set
+real_num_rx_queues to 0, any later call would add kobjects to the
+released kset and take netdev references that are never dropped.
+No in-tree caller is known to grow RX queues during unregister.
+
+Found and verified by unbinding virtio_net with XDP attached in an
+x86_64 KVM guest (KASAN + NET_DEV_REFCNT_TRACKER).
+
+Fixes: bd0b2e7fe611 ("net: xdp: make the stack take care of the tear down")
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+---
+v2:
+  - warn and return -EINVAL in net_rx_queue_update_kobjects() if
+    new_num > old_num during NETREG_UNREGISTERING (Sashiko review)
+  - add missing BPF/XDP maintainers to Cc (cc_maintainers)
+v1: https://lore.kernel.org/netdev/20261129024754.9593-1-yanhaishuang@cmss.chinamobile.com/
+
+The root cause was analyzed with the help of an AI coding assistant.
+
+Testing on x86_64 KVM (net e1055cbfd6eb, KASAN + NET_DEV_REFCNT_TRACKER;
+net/core/dev.c and net-sysfs.c are unchanged up to ef3e21c61baa):
+- before: unbinding virtio_net with XDP hangs ("Usage count = 2");
+- v2: unbind with XDP, without XDP, and with an AF_XDP socket on the XDP
+  queue all succeed with no KASAN, WARN or ref_tracker reports;
+- W=1 net/core/{dev,net-sysfs}.o clean on x86_64 and arm64;
+- not tested: the new grow-during-unregister guard itself (no in-tree
+  caller reaches it), other drivers, CONFIG_SYSFS=n.
+
+ net/core/dev.c       | 3 ++-
+ net/core/net-sysfs.c | 8 ++++++++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/net/core/dev.c b/net/core/dev.c
+index cd0796a1dbfdf..09047ae78da76 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -3341,7 +3341,8 @@ int netif_set_real_num_rx_queues(struct net_device *dev, unsigned int rxq)
+ 	if (rxq < 1 || rxq > dev->num_rx_queues)
+ 		return -EINVAL;
+ 
+-	if (dev->reg_state == NETREG_REGISTERED) {
++	if (dev->reg_state == NETREG_REGISTERED ||
++	    dev->reg_state == NETREG_UNREGISTERING) {
+ 		netdev_assert_locked_ops_compat(dev);
+ 
+ 		rc = net_rx_queue_update_kobjects(dev, dev->real_num_rx_queues,
+diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
+index 5c0402389c6d1..69e9966069b1f 100644
+--- a/net/core/net-sysfs.c
++++ b/net/core/net-sysfs.c
+@@ -1328,6 +1328,14 @@ net_rx_queue_update_kobjects(struct net_device *dev, int old_num, int new_num)
+ 	int i;
+ 	int error = 0;
+ 
++	/* Rx queue kobjects are allowed to be updated when a device is being
++	 * unregistered, but solely to remove queues. Any path adding queues
++	 * should be fixed.
++	 */
++	if (WARN(dev->reg_state == NETREG_UNREGISTERING && new_num > old_num,
++		 "New queues can't be registered after device unregistration."))
++		return -EINVAL;
++
+ #ifndef CONFIG_RPS
+ 	if (!dev->sysfs_rx_queue_group)
+ 		return 0;
+
+base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
+-- 
+2.43.0
+
+
+
