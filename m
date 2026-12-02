@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226947;
-	b=MnCHcfFQIVqduqpH0M94+sXpfSuWNPY2w6VWemPVoJNkEYuDaXlqmJ+m3o3XZ+o/UDY4
-	 HxGmC3s1jlwu/cyR+LpjmaJTDnJX2gtCdqcrxNAVylv4PrpQk+ld6uOGalM8iqWOXGQs8
-	 mFwaXqUyDg5Yo48Yhsgp+NJgvxnMA/lFvLAxl2dgjGh6BxdA71Lra9JG5KtcAcwiJPs0P
-	 NoHDwdnfaAlMQLlomfw93UZip2RaQm9vghYAQ5KVmL7fqzUEGmN/zgxILYekjDarU3ukM
-	 rTFJi3LERW0tnFbRaeVIokla5lji4FEuU8qt4XKWH0eP05w20e/2e8CQYvtA7izaRRA==
+	t=1796226981;
+	b=uOaOPXuwB1Iu6j3eTjt+zVFWoe3nDhmO3WHfd9xM6JFircJtV1GUiOygjNHYBPHx+XmB
+	 1S9wYfECtOXLBq4RTT9xlOv+NVztn9MX/OWyAQdPh2HlWWa0CzF8VRLdcr5K06L72HOfz
+	 E3tj8Z9E7+6BOEwbC/yMGwZY5u2rwJGKAO6+0fN5klzl4s3gTMwHA1mfHM3HG9q3NazbG
+	 Sxoh8k7Zg4VDPZNuLJiZ9MMjfi4glEM1jiCu5YrkcZU7ubqYBFy3Hm8q/BvzyBMQ5ba2T
+	 S8dqGvZdnHKSr72gv9cvTLQOjDrSfmizNEzVRafUzpQptGGpt9FFgdzEQaVapwGyF0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226947;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=XmX3NRd+mJphFB4AT9NrS2qZetY0LiGvyQ0R2uS5f38=;
-	b=C1qguIPmqDQD3ZHZm6VnGJ/7xDVpohu5qOkH85ZkN5wuuf1pPVwMghNxfT0IS7LdeKO5
-	 hO0/EIbloHi/zuM/Whf1hXFT675OSm8l8hv3GmTU966J0oB+/07RVJhUugoZHTIiWqJlM
-	 F5VORDHGsG4Vi9UCUFeDdPoLR0WzenaKFxpaNXUjKN7s2UQbWPiOtIl8giB2nHpyCNzNU
-	 URpOFa7M579hJjOlNAauFhSh5LgTLc46DlgsgD6mnMueNBbDsRK+N4qXTOBRVH8jwPe7P
-	 4MrsFQrVIQvmj9cQoz+UrOk3dkUvm8JmWxI+BiOQ1N1Ss5c3vYuhEO2A3EpEoKiL78A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226981;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=HMyIl+WS/uAuZasKI+BuEqKrO7ow4KtcMF7LXuvIrBM=;
+	b=zJyIuED2krgGX9Oteqxtfj8jvTHdEBK+Irro6zUteiEEJ4/iKaZYTbVmzYyH6tBvtx2A
+	 bMEIVzZchi4h+EtzdOSQRy4jqw/cVWPfIx687020lcUpYW5wMUGa7bNfzhHcZYg4Zz3F/
+	 ExBwObszv7ZQgifpiYNIquo1bewnb7lGrz6euvZFFMJ7pDDWDQYa8AFxu4eb+K+W3xU0i
+	 33d/Xdqxh7i4mb28mIFiQiDFVn9OrXRcD2GCax8MmSBwto9g1KTjvPlVCZlniBZ4oTCg5
+	 NVopLrMxyJUuC34ruWE4MdWqvI4P2Mr4XRGVUEv1VoMIGsGyzSdBN6NPrMhfihAzoEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Stip1kUX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wh9FPrLP;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFA3606A32F
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 15:55:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A04606A31A
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 15:56:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4A04606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Stip1kUX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDFD71F0089B;
-	Wed,  2 Dec 2026 15:55:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796226947;
-	bh=XmX3NRd+mJphFB4AT9NrS2qZetY0LiGvyQ0R2uS5f38=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Stip1kUXTQkx9oY4snAw7uw0HZJmC4sjflSv0keePqLFOTXLxytmqYn1gX1jQ+kse
-	 HyFl34d81qGplWb74xDTMGX+lQAaduM4oUQxEhXh+BYMig5EFqB92I9dwehyvbb8xj
-	 xsPBIVVd1oRRJZ1/YRRc1VUhbQO4uUwPqjlbDNJcL1TakWWxuI5Z2go9A7TRRRs1HD
-	 qa4qdDbTwm6UekEwXzMCpfvbTweIy/pbIDMQJBd6z3gdzve6NTevaU+QHgb1+5/6rh
-	 4ihl8rAeTgQGEmKar8dn2qB66cUaI8g53+1o880w0yoPCppmRuSRt3tcJucafV31P0
-	 jRmDRk2r37ABw==
-Message-ID: <sashiko-outbox-246162@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 2/3] bpf: Change dirty tracking from packs to
- chunks
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xu Kuohai" <xukuohai@huaweicloud.com>, bpf@vger.kernel.org
-In-Reply-To: <f827fa79d579e2eec234a0ae031ba917f8539f69.1796223449.git.xukuohai@huawei.com>
-References: <cover.1796223449.git.xukuohai@huawei.com>
- <f827fa79d579e2eec234a0ae031ba917f8539f69.1796223449.git.xukuohai@huawei.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 15:55:46 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wh9FPrLP
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cddc250d815so5216567a12.2
+        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 07:56:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796226980; x=1796831780; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HMyIl+WS/uAuZasKI+BuEqKrO7ow4KtcMF7LXuvIrBM=;
+        b=Wh9FPrLPgfgx9GM5tCJ+fLRzoG3VrcDF0goeBIXrbXV06oG08Sabco44imhT+oa8ER
+         5GLqpSg644SRTMz28tJ+iVxcx0+D6UUp83nA6ZQjY1MeXzAUwZHpUiGjYNL1/aSWPrxt
+         qRXSoJuKlzQwss72YW3sdOnwCc2RoBVLMRIaZg0EuBJpgVyLtZ0HjymzrF/Uhgmo75uk
+         Fvxu9WZHtqcOeOfA5YqEeq39k2Prslbnft7E2YRE+zNJI8YmWW84CQGMcXckBZ9GQSqm
+         9mIRy/YBN65evHDgGJsWaRlfGtT05mXNrOfhVGF5unhnF/s2bn7l1ZwZOZOyhAXO2SSU
+         ZlOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796226980; x=1796831780;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HMyIl+WS/uAuZasKI+BuEqKrO7ow4KtcMF7LXuvIrBM=;
+        b=envjijORnGIXyxhLCwSlCZw3L1ZVH1EItZaXXiFUtXE7pI/L3VR2SSvWCku3MWzmgl
+         +luNz4Xo5rbWMFTBS8UJMMMbQWqaOPFeJIpphms5WJzteL9/tZ26tkGW9Azf7BxmPRLW
+         9N9H6ZFpknNZYvwlyhGiYXzV12aI9/t6KJVEuKIRPo2NPKSAMg+k/ZHlrc6W7qifiTxv
+         s1EiesZZnc1/EVBkYvGLwz899qtk97+Y0ol0qeFi9fAsdbVRx6e21HM/mQs2urAPzzQk
+         BIMeeX3uNB0507QwOEbMgz7K9FotPtfNYML7pdRxaHYMcvd+4SQeYvre1kbHjUq/TWMR
+         9UPw==
+X-Forwarded-Encrypted: i=1; AL+hErF8xa1aZdPmbMdxvSps27Dyw446HMX95rMpGJFVTWfP7sioPvEQNxub6p4Lecoo5rzh1Go=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/J/p1u4hye5OblpZZQVxwTxsbK2DZz1HYrROMAtmdOWtXjBVD7
+	CL6PF8qPpo+OcJxnm/CowzKvMLez+coS4nAzD9SHetkG2JkXpUfZTBJ+
+X-Gm-Gg: AZFdTZc4JAfmj44ZgCu/CO9oJfp0LkLce+HnYibvtYP6UAfY/OO6SKRebiWokn1QIl8
+	4Xti63ZbUh2Bs//9sOW1AD1hPweZvBV4W1UM//M58aN873F2VBjuFSgpphehNdkItM6ZF+gjqeQ
+	IgWrnt/V/AoGDSiw0PCQcsoQzbtorHFgetZe5jNBzpkUFquCsxINNQakxjSqhd/eNb7wUeTimul
+	rk8r7HS1XxdbZaTO43NGHXLjwBW5p+R2MMW8RdYUtyw7o2mTiQDogiGSaBcsn8c2Dlr4uFN7ZWw
+	llxhD8wq+vV6fwq19bvKQ+s9Vsjo91iyTrrWaXaXnOi0AlHn9trictmCx1h/RLywMD81PRzmlFh
+	+q1sAKF60l6w2Xx0lPbwZXRyPrdDRM/3jR8wUrRqdjmIUUbwGMhA41o55WglCBF7GjAHeXsQpwr
+	L7ODnn2Oi0khmUn5ktN1pC/Y3sKPqTqoIBjP9/+wlieZjTebyEZBkykPRfEn08ZJabBKUk1O6vO
+	2unSKAF9vA/TY8znY/332gcWZe85VcwrRzNlmdNV1BpCX7pQZyAh/n01IiiF8KUetU0FphiBf+d
+	6Ye3QwMQ/Briegcr1CIuvMj4HcbaxkcBcciHD/ptSUjE+4tT7y5SOTwBBHmS5FUGJ+lem/kJvah
+	4iI2EDxK2WlU02LcREXZTAwWY0WYKha8OEA==
+X-Received: by 2002:a17:90a:e70c:b0:3b1:ba59:56a1 with SMTP id 98e67ed59e1d1-3b41c939b8cmr37533664a91.39.1796226979542;
+        Wed, 02 Dec 2026 07:56:19 -0800 (PST)
+Received: from localhost ([153.61.198.253])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cff4c1asm22229531a12.15.2026.12.02.07.56.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 07:56:19 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 15:56:18 +0000
+Message-Id: <DNADBMAWPG2Q.3N6H6W7S2I27Z@gmail.com>
+Cc: "Andrii Nakryiko" <andrii@kernel.org>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, <kkd@meta.com>, <kernel-team@meta.com>, "Tejun
+ Heo" <tj@kernel.org>
+Subject: Re: [PATCH bpf-next v1 00/73] Cancellations
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, <bpf@vger.kernel.org>
+In-Reply-To: <cover.1796099737.git.memxor@gmail.com>
+References: <cover.1796099737.git.memxor@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,78 +102,61 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] bpf: stale dirty_map read when !arch_flush_needed in
-  bpf_prog_pack_alloc()
---
+On Mon, Nov 30, 2026 at 08:38 PM Kumar Kartikeya Dwivedi <memxor@gmail.com> wrote:
+> In this series, we take the approach of treating all of the instances
+> above as points where a program will halt execution or abort, and treat
+> them using a unified cancellations mechanism.
 
-commit 811051fe76077420fa826110b71c4df5c0c494fd
-Author: Xu Kuohai <xukuohai@huawei.com>
+Applied 1-58, 60 and 69-73. Thanks.
 
-bpf: Change dirty tracking from packs to chunks
+> A program with landing pads of its own still gets to clean up. A pad that
+> can only clean up and continue unwinding, such as a C++ destructor or
+> Rust drop glue, runs when its frame is cancelled, and generated code then
+> releases what the frame still holds. A pad that can catch is skipped, and
+> a generated pad runs in its place.
 
-This commit switches predictor dirty tracking in the BPF prog pack
-allocator from per-pack to per-chunk using a dirty_map bitmap on each
-pack.
+I suggested it, but decided to drop it.
+It takes 2300 lines to run Rust pads on a cancellation and
+the way it's implemented a cleanup pad is verified a second
+time, and Rust progs pay for it:
 
-> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-> index 63bc7e7b95409..920c8cdaf2679 100644
-> --- a/kernel/bpf/core.c
-> +++ b/kernel/bpf/core.c
+  rust-bpf                       w/o      with 59, 61-68
+  -----------------------------  -------  ---------------
+  cosmos_enqueue, _select_cpu    load     rejected, E2BIG
+  qmap_dispatch, insns           167K     775K
+  JITed size of tests vs base    +3%      +12%
+  tests where the stack grows    0        288 of 434
 
-[ ... ]
+We can reconsider implementation and do a follow up.
 
-> @@ -1304,16 +1345,23 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_=
-hole_t bpf_fill_ill_insns, bool
->  		if (!static_branch_unlikely(&bpf_pred_flush_enabled))
->  			goto found_free_area;
->  		/*
-> -		 * cBPF reuse of a dirty pack triggers a flush, so prefer a
-> -		 * clean pack for cBPF. eBPF never flushes, so steer it to a
-> -		 * dirty pack and keep clean packs free for cBPF.
-> +		 * cBPF reuse of a dirty chunk triggers a flush, so prefer
-> +		 * clean chunks for cBPF. eBPF never flushes, so steer it to
-> +		 * dirty chunks and keep clean chunks free for cBPF.
->  		 */
-> -		if (was_classic ^ pack->arch_flush_needed)
-> +		dirty_pos =3D find_next_bit(pack->dirty_map, pos + nbits, pos);
-> +		if (was_classic ^ (dirty_pos < pos + nbits))
->  			goto found_free_area;
-> +
->  		if (!fallback_pack) {
->  			fallback_pack =3D pack;
->  			fallback_pos =3D pos;
->  		}
-> +
-> +		/* Find clean chunks for cBPF or dirty chunks for eBPF */
-> +		pos =3D bpf_pack_find_area(pack, dirty_pos, nbits, was_classic);
-> +		if (pos < BPF_PROG_CHUNK_COUNT)
-> +			goto found_free_area;
->  	}
+Two pieces don't need cleanup pads and can be a follow up on their own:
+68 without its pads.c hunks, and bpf_hidden_slots_settle() from 62 and 66.
 
-[Severity: Medium]
-Does consulting pack->dirty_map here without checking
-pack->arch_flush_needed misclassify clean packs that still hold stale
-dirty bits?
+Fixes folded into the patches:
 
-When a flush runs, it sets p->arch_flush_needed =3D false across pack_list
-without clearing p->dirty_map, deferring bitmap_zero() until the next
-bpf_prog_pack_free() on each pack.  Until a free happens in that pack,
-pack->dirty_map retains stale 1 bits (including all bits set to 1 from
-alloc_new_pack()).
+  patch   fix
+  ------  ------------------------------------------------------------
+  11      check_held_in_leftover() at exit insns only, not at sites
+  11      rehash the states when a pass goes over live types budget
+  12      'time - p->timestamp' wraps after preemption, false time-out
+  15      oops on cg.marks after a failed allocation
+  22      don't repeat a pass for a late may_goto in the top frame
+  25      NULL from a subprog overwrites a hidden slot, ref leak
+  28      no memory for the note of a return, wrong release
+  30      try the hand-over before the partition
+  42      bpf_throw() moves to common_btf_ids, all prog types have it
+  22, 49  tests that cancel a subprog run on x86-64 and arm64 only
 
-If an earlier pack in pack_list has only dirty free chunks and becomes
-fallback_pack, while a later pack has arch_flush_needed =3D=3D false with
-stale bits in dirty_map, a cBPF allocation treats the clean pack as
-dirty, skips it, falls back to the dirty fallback_pack, and triggers an
-unnecessary bpf_arch_pred_flush().  For eBPF, the stale bits make the
-clean pack look dirty, steering eBPF allocations into clean packs instead
-of saving them for cBPF.  Checking pack->arch_flush_needed before
-inspecting pack->dirty_map (treating all chunks in the pack as clean when
-!pack->arch_flush_needed) would avoid acting on the stale bitmap.
+Processed insns:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796223449.gi=
-t.xukuohai@huawei.com?part=3D2
+  prog                    base  before fixes  applied
+  ----------------------  ----  ------------  -------
+  rust qmap_dispatch      160K  1387K         167K
+  rust qmap_init          638K  1298K         672K
+  strobemeta, gcc 15      361K  1447K         366K
+  coolbpf trace_recvfrom  575K  923K          515K
+
+A few comments are stale now: note_entered() in pads.c, the example of
+a hidden slot, and when try_more() hands a reference over.
