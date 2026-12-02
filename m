@@ -1,73 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796178478;
-	b=q+l/W5Z28k8FoXjpJNwD/bufDY6J+fqKVZJ0VFc3uukpLrA4txxe7MykkYECTqQZjFK8
-	 Wh1NxY24YZa5xLXZOIKSkG7/qUH8Iy3euCCIStjpTaP0ybXTeMgMUN7LiC8DTZxFZBxwA
-	 4Pqk8J72nLfeZcrWHs3AczFoY9H+7+5+sf06/L3sIUtn1lwBm3EQuuqzPQVi4Igdhceea
-	 umfOdBwn5SyWqXrpKpkd7Ci1QmRT0LI2aZirNsNE+zBJDDMkWTrlCngo+cKK3jyhR7MTn
-	 Sa99KM0eDINreoSHOqu05xUTesF3qh/X4k45hDBcaffpvdeynUbh2Oj5qXCCv4Ivo1Q==
+	t=1796178889;
+	b=vyNVj1V3m9ci0T6OkF2YG4L2s0MMJQc+0ayWHImb1ghKNBXvYfSZ+yzhyzPJFAVxV+HF
+	 jOiZjaWpiMtt11W8cQH+CRfZ5a/vy0SbNPnXVnoAFaXuniGRXVzJJ9I8hg0wQXipH/2Cz
+	 Eh8CLQ711QVsDovWwA2lcttmDgbJgkHtJzPbZvt30nBHA4b0DEju+ik7PrimCgxBwIJzA
+	 fkPW303K/SsjmZB3ZrPD05PPRM63AAGL49mS5SykeYGc59V8ztrAIVRAwo6Bq6d2d7KAt
+	 lvKeJjQAOc76uIJ80jmpxXvuVDHU0EkEyQg0EfyxX02amxcSkLAbo64kGW0b0e6IQTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796178478;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=tKKNIyDSiFau8VC98C+uKdhJq0oq7FXB9lBhOSizcn4=;
-	b=O40m8XVTnkaApMi9ig+mSdHr/slBc/7bNK04KU0T2+EKwvPcGWytjss+icgfSnB3oicu
-	 5kQTOz9lkSjnBT+GuOjn6BDzQPrD3NJifvXXvO1oA3G0QpNVvM6hWkXIfqeruwngXeI4s
-	 ZlR4NBbsXIGab659cQX4lv5ao6AN99NMZRjExL/em23zoqOoOPw3fV/MWtQv3ePyd5aPz
-	 SI8vnke3c7yyMWzDDhRCQ430mxs3MBFc/jQcTIcA6h0SsUCqNpYxK7iRFIDbNUMIC9PXb
-	 BITK7wYVmzMTjlzoSj//1CRFfRNIgPZdnqWeW4yG8TMN49+HwLNKtxsKiAa0Yduh2Mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178889;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=cwuCckV3ouTcKpbVjKOZhflqlYNq0Uo6eR9GM4y1t6Q=;
+	b=rvUz4y3dT3wz+ewpTEM0Unjtu9p3tj+ZWISm2qRMy8LU6IG+7WwtctXAQsqO00/f0IZA
+	 wK90ZSBp+iBNENsg7LbddSOCJDjOo6iTjXeUK8QGfBWwFO6Gx9lQxQUuOuGmTr6gIeUEu
+	 FHNse6RpdiNttQ27uOuDG1EYuCB1OWdJTy0ThwaUf0kaQrqXmEAPqD9JMvmv8IF7pm67S
+	 RM3Nt2+59R7g3lWFDVXI0fv6upjzZmPeeAYA80jP4PhTU/zISoMNB5C2mwx7ckd0GgvKk
+	 Ngu3jyTAMDJOPqseQ5t8eV/oCIsBv1ufNPQsD2+9Lz4BOxEjjVUvwas9yyv5yBqUFFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.99
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y/anbPEh";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3066C606A327;
-	Wed,  2 Dec 2026 02:27:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3066C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jfM9N5B73z1c1Jc;
-	Wed,  2 Dec 2026 10:27:36 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.252])
-	by mail.maildlp.com (Postfix) with ESMTP id A88A64056E;
-	Wed,  2 Dec 2026 10:27:53 +0800 (CST)
-Received: from ultra.huawei.com (unknown [10.90.53.71])
-	by APP3 (Coremail) with UTF8SMTPA id _Ch0CgCHjP8ngg9rQwEQGg--.2592S6;
-	Wed, 02 Dec 2026 10:27:53 +0800 (CST)
-From: Pu Lehui <pulehui@huaweicloud.com>
-To: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	bpf@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Pu Lehui <pulehui@huawei.com>,
-	Pu Lehui <pulehui@huaweicloud.com>
-Subject: [PATCH bpf-next v2 4/4] riscv, bpf: Remove arch_bpf_trampoline_skip
-Date: Wed,  2 Dec 2026 02:32:37 +0000
-Message-Id: <20261202023237.3775024-5-pulehui@huaweicloud.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202023237.3775024-1-pulehui@huaweicloud.com>
-References: <20261202023237.3775024-1-pulehui@huaweicloud.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB02A606A327
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 02:34:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y/anbPEh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCA4C1F000C1;
+	Wed,  2 Dec 2026 02:34:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796178888;
+	bh=cwuCckV3ouTcKpbVjKOZhflqlYNq0Uo6eR9GM4y1t6Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Y/anbPEh3jMNzvhmKMpDTpFc1dT3fwPJFi4fstJzFcyvKBByhUqeY3IbjNfjiyVFK
+	 U1bupKfs0/Xyv6nzWTRZ1lZ++vdlEwwsQfc25xbDyI9lW9v8Gq8zvK2XMg3jOx+QoJ
+	 9RpXc8KPn6RVgFnp3HfKWurZtlU4ku0D7w9MIq49CrVbKggGWq9vEtOuwqpKSZjBqW
+	 gWMVF/lkG+DzUk/wrUYfgm5u84FlT+/3QKtSk3fvUPqJekkt7CKE5Q0ICGYVpY0Puu
+	 vdoORdLlsC+ez/Ib5yoGfN6rTUPAzLFvY7hsPrDYUEa6b7ZXS8oBlLga1hpH4rsn47
+	 mQ6VAzEY3xKkQ==
+Message-ID: <sashiko-outbox-244669@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v2 09/43] bpf: Do not embed page-aligned members in
+ struct bpf_ringbuf
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Eric Curtin" <ericcurtin17@gmail.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261201015240.1017259-10-ericcurtin17@gmail.com>
+References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
+ <20261201015240.1017259-10-ericcurtin17@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 02:34:47 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -76,95 +60,121 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_Ch0CgCHjP8ngg9rQwEQGg--.2592S6
-X-Coremail-Antispam: 1UD129KBjvJXoW7Zw4Uur48GFy8Jr1fZrWkJFb_yoW8KrWkpF
-	sxCrsxArWDXr48XFn2qa18Xr15t3yvgF17JrWvkay0yay2vr98tFWvkwn0vr9YkFW8Cr1a
-	vFZ09asxZw1DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
-	kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
-	z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
-	4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE
-	3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2I
-	x0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8
-	JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2Y2
-	ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Y
-	z7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zV
-	AF1VAY17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4l
-	IxAIcVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r
-	1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIY
-	CTnIWIevJa73UjIFyTuYvjTRNdb1DUUUU
-X-CM-SenderInfo: psxovxtxl6x35dzhxuhorxvhhfrp/
 
-From: Pu Lehui <pulehui@huawei.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] bpf: unreferenced enum page_size_enum omitted from vmlinux
+  BTF
+- [Medium] bpf: pointer conversion in struct bpf_ringbuf breaks
+  check_ringbuf() selftest
+--
 
-Now that the preceding commit extends bpf_arch_text_poke() to cover the
-functionality of arch_bpf_trampoline_skip(), the RV64-specific
-implementation is redundant. Remove it in favor of the generic weak
-implementation which calls bpf_arch_text_poke().
+commit 459a31118167667b9c22651aaa45f157fe2327bb
+Author: Ryan Roberts <ryan.roberts@arm.com>
 
-Also align the skip nop in invoke_bpf_prog() to 4 bytes with c.nop when
-RVC is enabled, as bpf_arch_text_poke() requires 4-byte alignment for
-atomic single-instruction patching.
+bpf: Do not embed page-aligned members in struct bpf_ringbuf
 
-Signed-off-by: Pu Lehui <pulehui@huawei.com>
----
- arch/riscv/net/bpf_jit_comp64.c | 25 +++++--------------------
- 1 file changed, 5 insertions(+), 20 deletions(-)
+This commit replaces page-aligned embedded fields in struct bpf_ringbuf
+with pointers to the position and data pages, and updates enum
+page_size_enum in kernel/bpf/core.c for boot-time page size selection.
 
-diff --git a/arch/riscv/net/bpf_jit_comp64.c b/arch/riscv/net/bpf_jit_comp64.c
-index ac655db5239f..7d15617aee1b 100644
---- a/arch/riscv/net/bpf_jit_comp64.c
-+++ b/arch/riscv/net/bpf_jit_comp64.c
-@@ -10,7 +10,6 @@
- #include <linux/filter.h>
- #include <linux/memory.h>
- #include <linux/smp.h>
--#include <linux/stop_machine.h>
- #include <asm/text-patching.h>
- #include <asm/cfi.h>
- #include <asm/percpu.h>
-@@ -918,24 +917,6 @@ static int gen_poke_insn(void *target, void *ip, void *plt_slot, u32 *insn,
- 	return 0;
- }
- 
--int arch_bpf_trampoline_skip(void *nop, void *target)
--{
--	u32 old_insn = rv_nop();
--	u32 new_insn = rv_jal(RV_REG_ZERO, (target - nop) >> 1);
--	int ret;
--
--	if (memcmp(nop, &old_insn, sizeof(old_insn)))
--		return -EFAULT;
--
--	cpus_read_lock();
--	mutex_lock(&text_mutex);
--	ret = patch_text(nop, &new_insn, sizeof(new_insn));
--	mutex_unlock(&text_mutex);
--	cpus_read_unlock();
--
--	return ret;
--}
--
- int bpf_arch_text_poke(void *ip, enum bpf_text_poke_type old_t,
- 		       enum bpf_text_poke_type new_t, void *old_addr,
- 		       void *new_addr)
-@@ -1083,8 +1064,12 @@ static int invoke_bpf_prog(struct bpf_tramp_image *im, struct bpf_tramp_node *no
- 	int ret, branch_off;
- 	struct bpf_prog *p = node->link->prog;
- 	int cookie_off = offsetof(struct bpf_tramp_run_ctx, bpf_cookie);
--	void *skip = ctx->ro_insns + ctx->ninsns;
-+	void *skip;
- 
-+	/* make sure skip address is 4-byte aligned */
-+	if (rvc_enabled() && (ninsns_rvoff(ctx->ninsns) & 2))
-+		emitc(rvc_nop(), ctx);
-+	skip = ctx->ro_insns + ctx->ninsns;
- 	/* nop, patched to a jal over this prog when it is detached */
- 	emit(rv_nop(), ctx);
- 
--- 
-2.34.1
+> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+> index 6742f5be86586..dc3d62671a9dc 100644
+> --- a/kernel/bpf/core.c
+> +++ b/kernel/bpf/core.c
+> @@ -97,9 +97,16 @@ void *bpf_internal_load_pointer_neg_helper(const struc=
+t sk_buff *skb, int k, uns
+>  	return NULL;
+>  }
+> =20
+> -/* tell bpf programs that include vmlinux.h kernel's PAGE_SIZE */
+> +/*
+> + * tell bpf programs that include vmlinux.h kernel's PAGE_SIZE. __PAGE_S=
+IZE is
+> + * only known for compile-time PAGE_SIZE builds, the limits are always k=
+nown.
+> + */
+>  enum page_size_enum {
+> +	__PAGE_SIZE_MIN =3D PAGE_SIZE_MIN,
+> +	__PAGE_SIZE_MAX =3D PAGE_SIZE_MAX,
+> +#if PAGE_SIZE_MIN =3D=3D PAGE_SIZE_MAX
+>  	__PAGE_SIZE =3D PAGE_SIZE
+> +#endif
+>  };
+> =20
+>  struct bpf_prog *bpf_prog_alloc_no_stats(unsigned int size, gfp_t gfp_ex=
+tra_flags)
+> @@ -108,7 +115,7 @@ struct bpf_prog *bpf_prog_alloc_no_stats(unsigned int=
+ size, gfp_t gfp_extra_flag
+>  	struct bpf_prog_aux *aux;
+>  	struct bpf_prog *fp;
+> =20
+> -	size =3D round_up(size, __PAGE_SIZE);
+> +	size =3D round_up(size, PAGE_SIZE);
+>  	fp =3D __vmalloc(size, gfp_flags);
+>  	if (fp =3D=3D NULL)
+>  		return NULL;
 
+[Severity: Medium]
+Does replacing __PAGE_SIZE with PAGE_SIZE here cause enum page_size_enum
+to be omitted from vmlinux BTF?
+
+fe5064158c56 ("bpf: Tell bpf programs kernel's PAGE_SIZE") used
+__PAGE_SIZE in bpf_prog_alloc_no_stats() to keep the enum referenced so
+the compiler emits it into DWARF debug info.  With no remaining reference
+to enum page_size_enum or its enumerators in kernel/bpf/core.c, the
+compiler strips the unused enum and pahole does not emit __PAGE_SIZE_MIN,
+__PAGE_SIZE_MAX or __PAGE_SIZE into vmlinux BTF or vmlinux.h, breaking
+in-tree BPF programs and selftests that rely on __PAGE_SIZE.  Adding
+BTF_TYPE_EMIT(enum page_size_enum) in bpf_prog_alloc_no_stats() would
+preserve the BTF type emission.
+
+> diff --git a/kernel/bpf/ringbuf.c b/kernel/bpf/ringbuf.c
+> index 447863ece26a3..9f9fab60e0c90 100644
+> --- a/kernel/bpf/ringbuf.c
+> +++ b/kernel/bpf/ringbuf.c
+
+[ ... ]
+
+> @@ -72,11 +72,11 @@ struct bpf_ringbuf {
+>  	 * validate each sample to ensure that they're correctly formatted, and
+>  	 * fully contained within the ring buffer.
+>  	 */
+> -	unsigned long consumer_pos __aligned(PAGE_SIZE);
+> -	unsigned long producer_pos __aligned(PAGE_SIZE);
+> -	unsigned long pending_pos;
+> -	unsigned long overwrite_pos; /* position after the last overwritten rec=
+ord */
+> -	char data[] __aligned(PAGE_SIZE);
+> +	unsigned long *consumer_pos;
+> +	unsigned long *producer_pos;
+> +	unsigned long *pending_pos;
+> +	unsigned long *overwrite_pos; /* position after the last overwritten re=
+cord */
+> +	char *data;
+>  };
+
+[Severity: Medium]
+Does changing consumer_pos and producer_pos to pointers break the map_ptr
+BPF selftest?
+
+tools/testing/selftests/bpf/progs/map_ptr_kern.c still declares them as
+unsigned long scalars and compares them directly:
+
+tools/testing/selftests/bpf/progs/map_ptr_kern.c:check_ringbuf() {
+    ...
+	rb =3D ringbuf->rb;
+	VERIFY(rb);
+	VERIFY(rb->consumer_pos =3D=3D 0);
+	VERIFY(rb->producer_pos =3D=3D 128 + BPF_RINGBUF_HDR_SZ);
+    ...
+}
+
+Because the kernel BTF types of consumer_pos and producer_pos are now
+BTF_KIND_PTR rather than BTF_KIND_INT, CO-RE field relocation fails when
+loading map_ptr_kern.c, and check_ringbuf() needs to dereference the
+pointers via bpf_core_read() or bpf_probe_read_kernel().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201015240.1017=
+259-1-ericcurtin17@gmail.com?part=3D9
