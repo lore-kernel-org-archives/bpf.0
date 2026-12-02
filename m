@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796246141;
-	b=eWH8NbHp9Ogmwb6l0I5W7p36gopHbj1oPohNU3RykLUrHrBRdWtXSj+anKmhtLWmTHSv
-	 TVnrO9xbSDalRSl7HRoUNcphOD+3g6A41KEp3/6Dz9ByjmbSgkyCjf6CRQJzeAqdL44ol
-	 quxti3/8fScAWlvHfAL/CXmIqC5nr8oatFkQjWIH4pNfuepVzWKY2FPEjA+s+bW04ZK2x
-	 DMdwjirpXVuqweuXkzGLUqXSFM09KbJemafLAz62vCGPhKNmeOOKeAD0f1hasuE5fkkWA
-	 MhprjAMJ7pt9j6b84AOCzWftlmtAwxdNDbxpiBptJexjDoEV4SzCIGu4Oi3jGfvgHQw==
+	t=1796246299;
+	b=ONu/werabQTcMfisVIv24m9o3AbByUdtS97Dzgci461ZoCIGINPpAEV780MWTVxiJd0E
+	 XExn4V0fH8NPTvOYL8u5DA8omKiMX+JDLkYuIG+2F0M1ZAdNYFya5oCDVUrGz724JHdHO
+	 5NpUImkuZ2rPcCIXp0NIZAyLCvXx+7vlmkEahfy7liza8nqqibP9GOjk6TD1z8HUdFLY8
+	 ixCVzil9oD1h4aFfmi7Jh7+QL3pWByT3XLi7QvxD+SkGElOLxqSrHpitzxZoltEZfSvHk
+	 iikxfXRK3XVLDifRAkXLhL7Lxw1TdonqSdjn2HANBXyjbwirjibniIGUTO+p60UiEJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796246299;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=BRrQGUyHHM0uKri22c/kDCbOR+SeHtmK7Y+HDXPfK30=;
-	b=kVGaABeAiVrwyYeRb8GchRphGVjBuRuAgWUtLhwtLt7bC02L+BZPC/sL3ovE0XBL330p
-	 BqylT7185kOVxAr3mzJABgph9rp+dxJtIFY7qpYBf9+DNOo9LSRtM8TChroygpwD/2zl3
-	 mEX3WKBjoze443zMV66t5k9MEKwMIHHOpCL4lhv0Z5scuLcNIJQj6YYE9L/WMu6AuCZiW
-	 kE7rQ+PRiAxJQ5tAMzt9RAdXGjOB/RkEsdOWK1Q2RMp6yh/jZbIPwglV4QCJEx5v5Id25
-	 fK5R/lXQ6lV78eP0YnGqcMTXvee5pngSdv775/94tzfENwJCwMJTXbACLwzIl9DSh1A==
+	bh=oRxrs62QXzjv8LRjNHDZjIhth33nSPJE58/W2FMZoJo=;
+	b=EDApY8xH23VPANM+XAiP0HkzFaj2XY5XGNG6N5MmZV7CaeGliOxS9/frdP2emvvpa2ax
+	 JETBJatEXE3yUbBzXOBzIG1+8FNXv5XZzk3T3cVtVMaPn5qTttY1fs8RLDNbC9MmULSIn
+	 SUIoHtPYjesUN5DkTmoFl0jagP7BIkYVQuRrx/fszc5fLPU4SPiDjkEJjcFUPka5QFDfs
+	 2KDebDl7s43GmHYN+Q6qs+9QBwQQ6KXCKZniOJVvOujVyAxu+Ib+y08kuu1ahJpOQ39B8
+	 1yoAVXD7dHuxkjjdLcgArc/GoeKE5ZMOjQqH27a6g/6cUadOicpiKvIYTSOjwyGwUrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=api4TKwW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4GhPhgX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59704606A322;
-	Wed,  2 Dec 2026 21:15:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F62D606A322
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 21:18:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=api4TKwW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40AF61F00893;
-	Wed,  2 Dec 2026 21:15:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4GhPhgX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7888B1F00893;
+	Wed,  2 Dec 2026 21:18:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796246141;
-	bh=BRrQGUyHHM0uKri22c/kDCbOR+SeHtmK7Y+HDXPfK30=;
+	s=k20260515; t=1796246298;
+	bh=oRxrs62QXzjv8LRjNHDZjIhth33nSPJE58/W2FMZoJo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=api4TKwW6lIY+C8sEjXHyyZsK5sIDbksHLvuygmFnmP8V8NeWyxIkhii21ZWlVVhw
-	 Lpu2SVUn9fvgBLP289xLHiWoujmwyl9+Xwc6F+V0cktNZMkPKhr79iSJukN6u/HulW
-	 iR7UGTg4eRKf3obwaXWYvAx+2KaUI/iYVSh2jJA7ZG3Ly+e2nAeHivAUTVUVw4DD0R
-	 k/D4CZCUW9Ohp8XYpnwNTgLjiD2MwyL01Rnz+rGAT0udEAiDAmbVuSNTDALizk5xwF
-	 461g+4A2rTg5mHvAEzQ0lnjFuGCK0J8umc6PlTABWr0FX450S+voKg/d/VBBTP+Acm
-	 LH5QfOBXqBKQg==
-Message-ID: <sashiko-outbox-246634@kernel.org>
+	b=m4GhPhgX1+ug75gEhRVDRMDE5RvnQt6P4ZKrlU2emEgYHtxbAI3My0/GcfRD0Q4LG
+	 Pz8oT7v/zeToSSRqnYQkKEmUs6VYVww4MVds6ZT5orh0CmDlXPv9TXg5SIBRp26HbL
+	 /S1rwLJWDX5d5GE2raPapqW3XSFaPBD23omotSEEvMF/+flXkU8bLx8kcZbge1CH/i
+	 8btWpBTedxuwFotoEIZvQYyhE4W0xlnqztqYyS7RIN5tSj5Q/+fXDuOVy0YBP1USg+
+	 oegfsHRr8rX4zscnlXlkyjweALb+8ftnnkBSRo7fWpDH9sZzEVc9sT1DRS9Lp0D3lm
+	 0asG//hca+nRg==
+Message-ID: <sashiko-outbox-246636@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v4 06/17] sched/psi: add a tracepoint to
- psi_avgs_work()
+Subject: Re: [PATCH bpf-next v4 04/17] mm, bpf: introduce
+ bpf_out_of_memory() BPF kfunc
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -56,19 +56,14 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Solodrai" <ihor.solodrai@linux.dev>, "David Rientjes" <rientjes@google.com>, "Suren
  Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
  Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou" <zhouchuyi@bytedance.com>, "Yafang
- Shao" <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, "Peter
- Zijlstra" <peterz@infradead.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo
- Molnar" <mingo@redhat.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Vincent
- Guittot" <vincent.guittot@linaro.org>, "Dietmar Eggemann" <dietmar.eggemann@arm.com>, "Ben
- Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
- Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, linux-trace-kernel@vger.kernel.org, mkoutny@suse.com
-In-Reply-To: <20261202210415.517651-7-bgardon@google.com>
+ Shao" <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, "Michal
+ Hocko" <mhocko@suse.com>, mkoutny@suse.com
+In-Reply-To: <20261202210415.517651-5-bgardon@google.com>
 References: <20261202210415.517651-1-bgardon@google.com>
- <20261202210415.517651-7-bgardon@google.com>
+ <20261202210415.517651-5-bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 21:15:38 +0000
+Date: Wed, 02 Dec 2026 21:18:17 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -78,58 +73,184 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] sched/psi: unused str__psi__trace_system_name under W=3D1 in psi.h
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] mm: unguarded task_will_free_mem() in out_of_memory() for
+  BPF-declared OOMs
+- [Medium] mm: oom_cpuset_eligible() filters global BPF OOM victims by
+  current cpuset
+- [Low] mm, bpf: inconsistent dump_header() handling for BPF-declared
+  OOMs
 --
 
-commit ccf7af309445d6294253ead38a2646c48459fef4
+commit 9e727626010671020de30395390afd2758b2e296
 Author: Roman Gushchin <roman.gushchin@linux.dev>
 
-sched/psi: add a tracepoint to psi_avgs_work()
+mm, bpf: introduce bpf_out_of_memory() BPF kfunc
 
-This commit adds a bare tracepoint to psi_avgs_work() so BPF programs can
-monitor pressure stall information updates.
+This commit introduces the bpf_out_of_memory() kfunc to allow BPF programs
+to proactively declare an OOM condition and invoke OOM handling.
 
-> diff --git a/include/trace/events/psi.h b/include/trace/events/psi.h
-> new file mode 100644
-> index 0000000000000..838dc95c34012
-> --- /dev/null
-> +++ b/include/trace/events/psi.h
-> @@ -0,0 +1,19 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +#undef TRACE_SYSTEM
-> +#define TRACE_SYSTEM psi
-> +
-> +#if !defined(_TRACE_PSI_H) || defined(TRACE_HEADER_MULTI_READ)
-> +#define _TRACE_PSI_H
-> +
-> +#include <linux/tracepoint.h>
-> +
-> +struct psi_group;
-> +
-> +DECLARE_TRACE(psi_avgs_work,
-> +	TP_PROTO(struct psi_group *group),
-> +	TP_ARGS(group));
-> +
-> +#endif /* _TRACE_PSI_H */
-> +
-> +/* This part must be outside protection */
-> +#include <trace/define_trace.h>
+> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
+> index 85da2a39e18a1..9b5df00f98abd 100644
+> --- a/mm/oom_kill.c
+> +++ b/mm/oom_kill.c
+[ ... ]
+> @@ -1024,7 +1026,8 @@ static void oom_kill_process(struct oom_control *oc=
+, const char *message)
+>  	task_unlock(victim);
+> =20
+>  	if (__ratelimit(&oom_rs)) {
+> -		dump_header(oc);
+> +		if (!is_bpf_declared_oom(oc))
+> +			dump_header(oc);
+>  		dump_oom_victim(oc, victim);
+>  	}
+> =20
+[ ... ]
+> @@ -1138,7 +1141,8 @@ bool out_of_memory(struct oom_control *oc)
+>  		oc->nodemask =3D NULL;
+>  	check_panic_on_oom(oc);
+> =20
+> -	if (!is_memcg_oom(oc) && sysctl_oom_kill_allocating_task &&
+> +	if (!is_memcg_oom(oc) && !is_bpf_declared_oom(oc) &&
+> +	    sysctl_oom_kill_allocating_task &&
+>  	    current->mm && !oom_unkillable_task(current) &&
+>  	    oom_cpuset_eligible(current, oc) &&
+>  	    current->signal->oom_score_adj !=3D OOM_SCORE_ADJ_MIN) {
+
+[Severity: Medium]
+Should the task_will_free_mem(current) shortcut earlier in out_of_memory()
+also check !is_bpf_declared_oom(oc)?
+
+mm/oom_kill.c:out_of_memory() {
+    ...
+	if (task_will_free_mem(current)) {
+		mark_oom_victim(current);
+		queue_oom_reaper(current);
+		return true;
+	}
+    ...
+}
+
+If the task calling bpf_out_of_memory() has a pending fatal signal or is in
+a concurrent group exit (when BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK is unset, when
+oom_lock is acquired on the uncontended fastpath, or when SIGKILL arrives
+after taking oom_lock), out_of_memory() treats current as an allocating
+task, marks and reaps it as the OOM victim, and returns true without
+running OOM handling on the target domain.
+
+> @@ -1165,7 +1169,8 @@ bool out_of_memory(struct oom_control *oc)
+>  		 * system level, we cannot survive this and will enter
+>  		 * an endless loop in the allocator. Bail out now.
+>  		 */
+> -		if (!is_sysrq_oom(oc) && !is_memcg_oom(oc))
+> +		if (!is_sysrq_oom(oc) && !is_memcg_oom(oc) &&
+> +		    !is_bpf_declared_oom(oc))
+>  			panic("System is deadlocked on memory\n");
+>  	}
+>  	if (oc->chosen && oc->chosen !=3D (void *)-1UL)
 
 [Severity: Low]
-Does building with W=3D1 emit a -Wunused-const-variable warning (and fail u=
-nder
-CONFIG_WERROR=3Dy) for str__psi__trace_system_name[] when kernel/sched/psi.c
-defines CREATE_TRACE_POINTS?
+Should dump_header(oc) in the !oc->chosen path right above this check also
+be skipped (or ratelimited) when is_bpf_declared_oom(oc) is true?  Repeated
+bpf_out_of_memory() calls on a domain with no killable tasks will otherwise
+emit unratelimited stack traces, meminfo, and task dumps for current.
+Conversely, because oom_handler_name(oc) is only logged inside
+dump_header(), skipping dump_header() in oom_kill_process() for
+BPF-declared OOMs suppresses logging the active bpf_oom_ops handler name
+when a victim is killed.
 
-When CONFIG_TRACEPOINTS=3Dy, include/trace/define_trace.h pulls in
-include/trace/trace_events.h and include/trace/stages/init.h, which defines
-static const char str__psi__trace_system_name[] via TRACE_MAKE_SYSTEM_STR()
-without __maybe_unused.  That string is only referenced by
-DECLARE_EVENT_CLASS(), TRACE_DEFINE_ENUM() and TRACE_DEFINE_SIZEOF(), so a
-header with only DECLARE_TRACE() leaves it unused.
+> @@ -1319,6 +1324,66 @@ __bpf_kfunc int bpf_oom_kill_process(struct oom_co=
+ntrol *oc,
+>  	return 0;
+>  }
+> =20
+> +/**
+> + * bpf_out_of_memory() - Declare an OOM condition and invoke OOM handling
+> + * @memcg__nullable: target memory cgroup, or NULL for system-wide OOM
+> + * @order: allocation page order (0..MAX_PAGE_ORDER), passed through to
+> + *         bpf_oom_ops handlers as a memory-reclaim size hint
+> + * @flags: bitmask of &enum bpf_oom_flags
+> + *
+> + * Synchronizes on oom_lock: waits (interruptible by fatal signals) when
+> + * BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK is set, or returns -EBUSY immediately =
+if
+> + * oom_lock is contended. Root @memcg__nullable is normalized to NULL
+> + * (system-wide OOM); dying memory cgroups are rejected with -EINVAL.
+> + *
+> + * Return: 1 if forward progress was made, 0 if no process was terminate=
+d, or a
+> + * negative errno on failure.
+> + */
+> +__bpf_kfunc int bpf_out_of_memory(struct mem_cgroup *memcg__nullable,
+> +				  int order, u64 flags)
+> +{
+> +	struct oom_control oc =3D {
+> +		.gfp_mask =3D GFP_KERNEL,
+> +		.order =3D order,
+> +		.bpf_declared =3D true,
+> +	};
+> +	int ret;
+> +
+> +	if (flags & ~BPF_OOM_FLAGS_ALL)
+> +		return -EINVAL;
+> +
+> +	/*
+> +	 * Keep order so callers can signal a higher-order memory need to
+> +	 * reactive bpf_oom_ops handlers (or exercise high-order OOM policies).
+> +	 */
+> +	if (oc.order < 0 || oc.order > MAX_PAGE_ORDER)
+> +		return -EINVAL;
+> +
+> +	if (memcg__nullable && mem_cgroup_is_root(memcg__nullable))
+> +		memcg__nullable =3D NULL;
+> +
+> +	if (memcg__nullable && memcg_is_dying(memcg__nullable))
+> +		return -EINVAL;
+> +
+> +	oc.memcg =3D memcg__nullable;
+> +
+> +	if (flags & BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK) {
+> +		ret =3D mutex_lock_killable(&oom_lock);
+> +		if (ret)
+> +			return ret;
+> +	} else if (!mutex_trylock(&oom_lock)) {
+> +		return -EBUSY;
+> +	}
+> +
+> +	if (oc.memcg)
+> +		memcg_memory_event(oc.memcg, MEMCG_OOM);
+> +
+> +	ret =3D out_of_memory(&oc);
+> +
+> +	mutex_unlock(&oom_lock);
+> +	return ret;
+> +}
+
+[Severity: Medium]
+On a system-wide BPF-declared OOM (oc.memcg =3D=3D NULL and oc.nodemask =3D=
+=3D
+NULL), if execution falls back to select_bad_process(), does
+oom_evaluate_task() -> oom_cpuset_eligible() unintentionally filter
+candidate victims against current's cpuset?
+
+mm/oom_kill.c:oom_cpuset_eligible() {
+    ...
+		if (mask) {
+			ret =3D mempolicy_in_oom_domain(tsk, mask);
+		} else {
+			ret =3D cpuset_mems_allowed_intersects(current, tsk);
+		}
+    ...
+}
+
+Under CONFIG_NUMA, if the task calling bpf_out_of_memory() is confined to a
+cpuset covering a subset of NUMA nodes, tasks on disjoint NUMA nodes will
+be skipped as ineligible even though the declared OOM is unconstrained acro=
+ss
+the whole system.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202210415.5176=
-51-1-bgardon@google.com?part=3D6
+51-1-bgardon@google.com?part=3D4
