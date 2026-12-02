@@ -1,103 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796240934;
-	b=NTiTZG9CxYTHhL6if+vLKOVWRsfCntg6uX7un91bRCWGbAeyv7Lpuk8OdKhoPWXnSy6f
-	 lADTnAm28YoD3k75BMvBi7rY1juj+9UBewgG+jWdK5YVEEGb5ymIpAGdRwcx1TVew9SVw
-	 MX0sVZcrBCEOHdTchblDi0m+VW58zUCNwmja7UUSPop5m4yjDcfFZM6QXA9nkD30vFYNg
-	 FFUDCGR9RovF8rLT8GlkwMDEFQ9kunaMay+d1Pnk2W6ssXaBrPk3lF46EFpnZxq2IzHZ5
-	 +7x/5r1OndyLZ5uLv8f9wBUFsBuff2qfjsPcxQBpuBr5JALsiSYtaSteCwBZL8ADBfg==
+	t=1796241376;
+	b=E+5NnCovum1EAq+gJG9B+cUQgGAzQAWcxCwVUE/nBKMyIR5uFaAwCDMOzzoeky2bbJXI
+	 l4GIHeqV5eWbvl9euFN6iTzelr01uTIR1hm3O7kZ/aNUHd/8Zu2mgs6R3zVJnl2lxnoDo
+	 QfI7lBWd6GhuJ3/IMOGXrzJNFU4Hv5koNI+lGc6uAi2VLzfbPbKpMZp27/H8FE0Hb1zs5
+	 YXG51hWvghPdreVrdaA0eENe8SONBD6B7cFfjiFuqNRHbLEh9+8lY5UwbWxUElsL8vkHD
+	 an3VPkslqUp9ZpO+a06sc1Tb+XwQXOyjte83eRtytpN7shvrJ3kMXXY3FvndNWwGhgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240934;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=UQU0HDRwxXSmzLL0aUD2BKkkuahs59x3sRJ7BXxwPec=;
-	b=f1nlZQQRVIoznCOm0FWIbbeMW2iLerrtf3l3TbWojQYKuT1E6/vgbEbCV/s/OMNC/5ht
-	 zgd/xsx9l1r8B1ScPoemHf/xI4MYcCu66+4jHGlpzJHudR6DarHHthMr2nU/9u5Y4fxok
-	 nEn8zVT2pJfifJLmGtwLrEuX4OoNoI4m/eepRtHzWgyeM+C9vVOUklhISHpICWcvMUAMi
-	 zWPzWAUW1YxPcJ57tJWn+/g/da4zB62dKsfB40uzD54tZH3DbE6FJlKvuiLeiI2/Py8bz
-	 QQVNGP8xvwurp9d8IscW6YC9oiV+4bO0uiS0MIriPycwZIF/JkzASNTuaFtdDjPwFXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241376;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:
+	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=p5x0qAldmf9zFw+BPMn9awL0yntAPI2PsAYZv4rZz60=;
+	b=oeM8XL+X5CFm02kIRFxkHuA4cQyMxcgmJwNX4K2S2feQxnEFy8S8oh+WfP1I53CL9yvY
+	 7mL4LcLJIRPUL2j05/VsCCJ5NFGETMMKVpjYGzJ0gv4WwYnYekUkt+zUI06J2K5VG2tQ5
+	 wtKsi40mM0klKm+kvqGnufBcnATpmP3UShkyCQWihHcJwJuQR8iBFqmjaoMBR1mHA00v4
+	 jxdba7LzQmQ52WL+BhM8uXZGffkfORghBjdChK1h2ho3QWsX4yKlCd4zB4f5HTqRnYrH5
+	 7hVDMGdJD/XNROxypmzjH2s58PPvfG5FP2Z9scLBuygUQKV7aai2Slrver27I7brLWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aSnvE/kq";
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=cPQWRhWp;
+	arc=none smtp.remote-ip=195.10.208.42
+Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF41A606A322
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 19:48:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF41A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 740DC606A322;
+	Wed,  2 Dec 2026 19:56:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 740DC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aSnvE/kq
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f041f88577so73551615ad.1
-        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 11:48:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796240933; x=1796845733; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UQU0HDRwxXSmzLL0aUD2BKkkuahs59x3sRJ7BXxwPec=;
-        b=aSnvE/kqMSIgBqMOVRCKiplIdKbG3sMI6rM9IW3e7zuRikj3kaPwwfTU+uB4zh3Fre
-         UluQgoNOQy0/NKvWtXGC3VTvEnD85i8h1FCmog0S1uIhCei/NxCHq8C5220vYQUPgYYe
-         3Qh6/NAtVz61ygHmo2HXr06TW/aHbg9c4O50xq2FkY3yhc20vP54hSGtb5ujeTixjAhT
-         qi+X8/Fqy/fILRoTqTXOvzxo7b+kAzSStZo+LL1fn3v7AaeHRuSBeljrxlsvDUu1ugjK
-         P9hPLAlUd4V5eAgjQu7dkIE+Bnwgi8jD4TGOs9Wn3kCmSPcYdYBSK4mUR3ZLPQIaF9x/
-         koEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796240933; x=1796845733;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UQU0HDRwxXSmzLL0aUD2BKkkuahs59x3sRJ7BXxwPec=;
-        b=b+rgnfDIpYX/qWnbyL/RfA9oZJ4LxvFNvESLg37xjZ+RWY7EgfN/Mk6kepnbizZits
-         vSbPOgGlrRD3YXaCqAaODBk1VlM+zWZssw0e2SDxyBQrHhknGCWjnJeDTvME0LlC6YVz
-         323cKCFP9Z3sYpuqgYa22bWZXxRzC0MERl22LJPq0qCgerPCpoYKF+gGvrw4L0eGF+cC
-         k9zkOpeT19YedqX50S44oJcmc/dov/AFBI1t5iLPLLZ7hoOPuuByoSrVU9J1l4BweGWt
-         1M0nSmjE4rLv6IwrbIwZuG+NwBh37Rbr3AZNZwz/6q7SWAhkeRYhNyOyVdbtwHPZZoZv
-         sUcQ==
-X-Forwarded-Encrypted: i=1; AL+hErF24Zm7vgxoFD5OwBgWFIIdRB11hdRnwxzhgcn3WzkAKMl3YKKyIU8MQVLLt+FV7d3sZFU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9mgwzsm/OfnAWhPXcO1Yp3zYOvBytCdENUxVcO1X74m7q+ylNl
-	/HyYg0Bz1jeG6iZeKqI+ypFGyw+1AEOxkyLDwu7GSZyP3bsZfVlEmu3w
-X-Gm-Gg: AZFdTZfw+KuJiZ1W+ZHWifHqqfPQOYzG2YujIj5XZiV55Ixm10Vxo8I3aot6nS8NtHr
-	s/owRT8WiCAwCxgcqNrgMh5I/gbAASMl//4ajgvzgoxhmmLibNPjPaEQHvq3cmLzlzscpzjsxIK
-	Y7EdOiN/A+JzleJUs1dfGGYPVH9GDIe+s2zCrvSZzOFJByoazxi7fLxzT28WGtEL7VTnOthSvXZ
-	cfN24Z5jzVrj6zhkJdQFmY4HigC+LcRcgVOBvWYdtMbHWFBp1KOSOKb+WYtLforkTO7PLliTfbJ
-	hm9xTbBVORgudUri5NiBn2/ko4l53yFCkkOzY5NujCenMwx28BWhqWVTTdyddUaU6gQp1BAEoru
-	iqlScJPa2RFneRPxJKN3Vvtrffl7w8UajJpGVUybfY9AnBYaLp9hNQxCEADx7beMjr3g0TPo4u4
-	BAvlKa04626r7Xj+6ltCLfyMrQsuAq+J56hy1U+FqBAG2MylVUF0q2++NzdFVhPNh0cYeAYW2uM
-	60WjGXGj8/sAh4io97w2USK4HlpnVzRmLGNUBehzxWuabnfgXFDf0z5wwgPnRdRrjHCxNf4/nqJ
-	CIUGinY2LSkztBSCBar8YdUT/Cm2AyPXKF29FPg0ZWwX7gN5so9Q/q9RgmpmG2FmM1HQvvOe8Cf
-	REnERBi1I+1E5VBoRUi8ILSN+M3L0kjf1OA==
-X-Received: by 2002:a17:902:dacc:b0:2f0:25ea:8fc6 with SMTP id d9443c01a7336-2f03f1a47dbmr417558905ad.28.1796240932811;
-        Wed, 02 Dec 2026 11:48:52 -0800 (PST)
-Received: from localhost ([153.61.198.254])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c42b1sm206137875ad.17.2026.12.02.11.48.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 11:48:52 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 19:48:51 +0000
-Message-Id: <DNAI9O880A4Z.3AT1X3EJ6KHCM@gmail.com>
-To: "Andrew Morton" <akpm@linux-foundation.org>, "Vineet Gupta"
- <vineet.gupta@linux.dev>
-Cc: <dennis@kernel.org>, <tj@kernel.org>, <cl@gentwo.org>,
- <chris@chrisdown.name>, <linux-mm@kvack.org>,
- <linux-kernel@vger.kernel.org>, <bpf@vger.kernel.org>, <andrii@kernel.org>,
- <daniel@iogearbox.net>, <acme@kernel.org>, <yonghong.song@linux.dev>,
- <eddyz87@gmail.com>, <martin.lau@linux.dev>, <nathan@kernel.org>,
- <ndesaulniers@google.com>, <morbo@google.com>, <justinstitt@google.com>,
- <llvm@lists.linux.dev>
-Subject: Re: [PATCH v2] percpu: do not put btf_type_tag on per-cpu variable
- declarations
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-In-Reply-To: <20261202110336.89af512bf2a336c18e11556c@linux-foundation.org>
-References: <20261117220824.609017-1-vineet.gupta@linux.dev> <20261202110336.89af512bf2a336c18e11556c@linux-foundation.org>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=cPQWRhWp
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jfpRF6hDtz5vYs;
+	Wed, 02 Dec 2026 20:56:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796241370;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=p5x0qAldmf9zFw+BPMn9awL0yntAPI2PsAYZv4rZz60=;
+	b=cPQWRhWpchwZ2mlY8wYJMGB5bnIQkIBqiQkARy1Shi0bGDR5+KK9tiikIa4344GEbMYkJu
+	HV0Yg1YvCcCDmd3KcNmRn1PFhQxuw3zL/qwkyMtIknhYKB5BzbH2GU8JJSCVbLb4QM4jyH
+	Yh+vcZHELFF6acti8IuVMIjB5COl8BWImQRmdzlTe2U69/K2su56Q1ZDpA+zxJvggoSsiU
+	E7MJzUYe9voJrVogVcw/MmVhD6IRgwSS9peHu2p35xccO5L4h/AcuJGQs14aix+ObDDx9r
+	97lIcJ81vs5ZsiKCZptBGaNYSQDlt2EGzRpIrLW98u9ulGLzlSTC/+JXmY/rDA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+Message-ID: <d9b1fd6b-659c-4422-9d45-e1a39aa768ab@mandelbit.com>
+Date: Wed, 2 Dec 2026 20:56:05 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -107,31 +66,48 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides
+ ahead in the linear MPWQE path
+To: Dragos Tatulea <dtatulea@nvidia.com>
+Cc: netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
+ mbloch@nvidia.com, leon@kernel.org, cratiu@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
+ linux-rdma@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261104195241.1883539-1-antonio@mandelbit.com>
+ <a31e1e60-7e31-4a14-a087-428d1e3627f2@nvidia.com>
+ <674eb8ef-c93f-4926-a760-62df154ed3eb@mandelbit.com>
+ <20261125215233.3422038-1-dtatulea@nvidia.com>
+ <b201287c-002e-421b-880e-be1da8419e37@mandelbit.com>
+ <20261201112031.2657332-1-dtatulea@nvidia.com>
+ <20261201141133.1747734-1-antonio@mandelbit.com>
+ <42308b93-e0f3-4770-89e8-799e6d8f7901@nvidia.com>
+ <a5a8052d-e775-4051-bcd0-d143d1970489@nvidia.com>
+Content-Language: en-US
+From: Antonio Quartulli <antonio@mandelbit.com>
+Organization: Mandelbit SRL
+In-Reply-To: <a5a8052d-e775-4051-bcd0-d143d1970489@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 4jfpRF6hDtz5vYs
 
-On Wed, Dec 02, 2026 at 11:03 AM Andrew Morton <akpm@linux-foundation.org> wrote:
-> On Tue, 17 Nov 2026 14:08:24 -0800 Vineet Gupta <vineet.gupta@linux.dev> wrote:
->
->> and GCC warns:
->>
->> 	processor.h:232:36: warning: ignoring attributes applied to
->> 	'struct cpuinfo_x86' after definition [-Wattributes]
->>
->> which -Werror turns into a build failure.
+Hi Dragos,
 
-It's a prep for GCC support.
+On 02/12/2026 20:31, Dragos Tatulea wrote:
+> Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
+> 
+> Thanks for this great patch!
 
-> Sorry, I've been hiding from this patch because I don't understand the
-> BTF stuff at all :( Would it be more appropriate for a BPF person to
-> handle this?
+Thank you for taking the time to meticulously review it!
 
-The BPF side is fine.
-It's really GCC behavior. clang does fine as-is.
-It's arguable whether it's a gcc bug or correct behavior.
-I feel the latter.
+Cheers,
 
-> otoh, Chris had a good look at the previous version so that and a few
-> weeks of -next exposure is enough.
+-- 
+Antonio Quartulli
 
-I think it better fits in Nick's build tree, since it's about GCC
-and less about bpf/btf.
-But if folks are fine I can take it into bpf-next.
+CEO and Co-Founder
+Mandelbit Srl
+https://www.mandelbit.com
+
