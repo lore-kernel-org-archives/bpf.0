@@ -1,49 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179218;
-	b=gZO5+GpwNOvl9TybA87SDJE85lpXoATio50mw8YPKYHuBelOzEYEzUoiEex9LJVsRs6g
-	 zkvPYQNsGCHY09xOXO9fiteHkCzwNpIQYCyKSe4sU+bJe4kRdOCf9cgX2ZDQ1Zot5u9zn
-	 n5KGkL16oTjQ5lsuvj6rMmcFtly6kDbhLmR/TK75Y1wxH0RtG2zbuJPOWta8ii8RKEdp7
-	 h4fb5LkY60vmvGqajWFUwaJgbAuB6W7BIwZBzhE3PbIGXsvYOOcwAlyA1kHovW2NnaQ2u
-	 OJZ0sfH6CyRkgGpLpUcMJhQVT8121yGLSJTWmZTJAqzy6pJ35Bre1bFyT6HiiHK2ENQ==
+	t=1796179999;
+	b=S/tJ29v0nbaQDRgCFsR9wDkCTIo+KM/gMIi5CUrU3IEVbwqjS+ffRerjLVkQyufk44Dy
+	 7G/6sGY+992YODoG9WN0VyMbkYqKN/yxrfpKWeFathG8RmezatQNBeI41CWuh7hgZ3QB1
+	 zqAR0FEgvQe/wgWsCfpI+wzYH4o8vz00iv2DeRqXD1yh9RxrBKm5TaoOo4DXX5lCjCTPk
+	 CiOiAmSy0MT961a1BkFsIh8YkO6QiDJIxi+3dFEiHhmaNe9elRlo0mRbTXjJVrX0j0vmA
+	 oSin2Lf4thC4CwJo8Q7JAd4zOQEQp8jcNtc3MAOhPGzx8cRTlOsMKw7kBmkrHchyyJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179218;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=sW5jsextPfs6MlELDVNAHHOXP2k08L2DSmv8kxrdfNo=;
-	b=4WagpqidTo+Pc/jwh3hNfb3vExbSABJtzkm/HjJji4mEzbhjmj5ohdtR6zpxioK8R2NF
-	 G8hh0AfZw6LAB6Q4moPL5D68nZzr1NS1gs9uu0BWkewiMiL533YRzxF8DtF7sM0J5BkQW
-	 9OUOm9qkyYijCSz11r6uNLRC7aZueUxsDBssDftqln8JknvPslWicvUE79ht8foLewagO
-	 PrW9bjrfwwLQZN49FzERrj2g+DXF+ffZ4qSVIBy4xREHkTcs2KNziSS6J/TWP8YL6CaRS
-	 trKGAWGlxmxnvrPEfiykrUt7HFiMm0W7iks6qKIKa/1M1v1aR+c5N1xWoZXEpQ5MBmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179999;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=T3RdDELmj3dHIv1GotMlOf9EDV5GFRy5zD5wuWQAj3w=;
+	b=jTpGOOhksMjm1oXcoPIRdiyC7U2xP/IspNgZ9TDYGriDZ6pbQQ6SAlsj/BElTzvRgEPb
+	 CmkGwLS946+YYEBsI3b1olxgzGTElHvVuVS7FCsOAJR8mQFmjMQS9hcp4q/TJaPzVIlAW
+	 PwsMfMt1DrG/3DHGA1gYcwQPYKUSqidkaLgbgy8t3fGJBbzlX/wWXVP7UtOsK9hUiBQnh
+	 +mnNKPUHJI5vASaFJ6vgnuSDpFcAa6I3cl4w5+GhbWlLBfKB5tegqDRRIQOUlHKKHX1aB
+	 dMIyKyoSQ2OM9CUYblL/zpKZwlId+4MV4FAP6EwogixK0bX/mJYmXwa102fCPcVk6zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+Y5ZLhT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JA/2MOfn";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11089606C3D1;
-	Wed,  2 Dec 2026 02:40:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B939606A31A;
+	Wed,  2 Dec 2026 02:53:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+Y5ZLhT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B81291F00893;
-	Wed,  2 Dec 2026 02:40:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JA/2MOfn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56C081F000C1;
+	Wed,  2 Dec 2026 02:53:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796179217;
-	bh=sW5jsextPfs6MlELDVNAHHOXP2k08L2DSmv8kxrdfNo=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=b+Y5ZLhT/Ubs4Snr8H0rPmb3M65uuhPv/9KbNDgai1y2X/jpLriw2C8Ncy9UmyuJ4
-	 iusW6xziuxYx4s88Y35w+D0vxNyQXCXbG/2/uciwW2EOjKV8oDabcxETSM4W5BIO9/
-	 NU9uHbn9DIMl8ChzDW1WB7J6jVcFdwBFRj/lhSwEPfU2xpGWUWkNlLUagoWHOMTEvF
-	 bzY35nBpVKvTkokJHfl6Rvo/7mds1EN3qSRCFFmmBE1jB/8iOpzSLrghv9uhV8C5L8
-	 hLn4oYyCdVDcqeXiOuzwu2ipjizz/s2LMBVZ9Oo20OL6yIklwTfEdtD3oHbzsjqbLy
-	 CkykLHYZpxB6w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE7FF380821E;
-	Wed,  2 Dec 2026 02:40:17 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796179999;
+	bh=T3RdDELmj3dHIv1GotMlOf9EDV5GFRy5zD5wuWQAj3w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JA/2MOfnOqdRy+1Xh0P7WsjCR+Q/Z49Hg7Tlg7YyehSgItZ9WKEwmZo/Sw/fVcQOr
+	 KzqbjyzLqL5bUwxtT+Ft4r0tjqVA10njRFci801mIjh0sRCeya2MJKGqdJ3k4IqMfu
+	 O/bsG/STxmdLrM1vB2mVpycyayKB+NKWI8lf8yjOyNPrx7iB8EoaLe7yWaYDn5kaUK
+	 kLhAFVXAarzmRiq+j/sA+QSvNUa6zuoKZkBbesOeNQK2VspMf4GRkrjz3vtb0/8XcH
+	 F9YA6bt+qzLNSM5GK4onS66x01ahdx6eSwQRSwRwdiCh4tWO3kYIe+KaIn3Re9zMf2
+	 jOHWWuoju6HLQ==
+Message-ID: <sashiko-outbox-244732@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 10/12] uaccess: Refuse and warn in access_ok() when
+ current->mm is NULL
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Houghton" <jthoughton@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Arnd Bergmann" <arnd@arndb.de>
+Cc: "Sean Christopherson" <seanjc@google.com>, "Paolo Bonzini" <pbonzini@redhat.com>, "Jim
+ Mattson" <jmattson@google.com>, "Jens Axboe" <axboe@kernel.dk>, "David
+ Hildenbrand" <david@kernel.org>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "Catalin
+ Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>, "Paul
+ Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert
+ Ou" <aou@eecs.berkeley.edu>, "Madhavan Srinivasan" <maddy@linux.ibm.com>, "Chris
+ Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>, "Dinh
+ Nguyen" <dinguyen@kernel.org>, "Simon Schuster" <schuster.simon@siemens-energy.com>, "David
+ Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "KP
+ Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Arnaldo Carvalho de Melo" <acme@kernel.org>, "Namhyung
+ Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, dsterba@suse.cz
+In-Reply-To: <20261202023920.595207-11-jthoughton@google.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <20261202023920.595207-11-jthoughton@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 02:53:16 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -52,52 +76,76 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] ice: do not report CHECKSUM_COMPLETE when an XDP
- program is attached
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179617921624.1132066.4375377232160932208.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 02:40:16 +0000
-References: <20261125095201.98279-1-tianyi@cloudflare.com>
-In-Reply-To: <20261125095201.98279-1-tianyi@cloudflare.com>
-To: Tianyi Gao <tianyi@cloudflare.com>
-Cc: netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, paul.greenwalt@intel.com, alice.michael@intel.com,
- eric.joyner@intel.com, jbrandeb@kernel.org, lorenzo@kernel.org,
- alexander.duyck@gmail.com, maciej.fijalkowski@intel.com, bpf@vger.kernel.org,
- kernel-team@cloudflare.com, tianyi.gao@linux.dev
 
-Hello:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf: arm_brbe: false WARN and broken filtering in
+  filter_branch_privilege()
+--
 
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
+commit c51cfe7734b475135fde7076d5f8a8f55775551a
+Author: James Houghton <jthoughton@google.com>
 
-On Wed, 25 Nov 2026 09:52:01 +0000 you wrote:
-> On E830, ice reports CHECKSUM_COMPLETE with the generic checksum (GCS)
-> that the hardware computes over the received frame. If an XDP program
-> changes the packet and returns XDP_PASS, that checksum no longer
-> matches. The stack then checks the packet again in software and calls
-> netdev_rx_csum_fault().
-> 
-> On Cloudflare servers, an XDP load balancer removes the encapsulation
-> of the packets that it accepts locally. Our production traffic hits
-> netdev_rx_csum_fault() all the time.
-> 
-> [...]
+uaccess: Refuse and warn in access_ok() when current->mm is NULL
 
-Here is the summary with links:
-  - [net,v2] ice: do not report CHECKSUM_COMPLETE when an XDP program is attached
-    https://git.kernel.org/netdev/net/c/df0b4706d77f
+This commit adds uaccess_without_mm() and updates access_ok() (and x86's
+clear_user()) to warn and fail when current->mm is NULL.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/ua=
+ccess.h
+> index 9f5bd9c69c249..6ce7d0fe3bf9c 100644
+> --- a/arch/arm64/include/asm/uaccess.h
+> +++ b/arch/arm64/include/asm/uaccess.h
+> @@ -17,6 +17,7 @@
+>  #include <linux/bitops.h>
+>  #include <linux/kasan-checks.h>
+>  #include <linux/string.h>
+> +#include <linux/uaccess_mm.h>
+> =20
+>  #include <asm/asm-extable.h>
+>  #include <asm/cpufeature.h>
+> @@ -37,6 +38,9 @@ static inline int __access_ok(const void __user *ptr, u=
+nsigned long size);
+>   */
+>  static inline int access_ok(const void __user *addr, unsigned long size)
+>  {
+> +	if (uaccess_without_mm())
+> +		return 0;
 
+[Severity: Medium]
+Does this cause a false WARN_ON_ONCE(!current->mm) and break branch
+privilege filtering in arm_brbe's filter_branch_privilege() when a PMU
+interrupt fires while current->mm is NULL?
 
+From the PMU hardirq handler (armv8pmu_handle_irq() ->
+read_branch_records() -> brbe_read_filtered_entries() ->
+filter_branch_record()), filter_branch_privilege() uses access_ok() purely
+to classify branch record addresses without accessing user memory:
+
+drivers/perf/arm_brbe.c:filter_branch_privilege() {
+	bool from_user =3D access_ok((void __user *)(unsigned long)entry->from, 4);
+	bool to_user =3D access_ok((void __user *)(unsigned long)entry->to, 4);
+	...
+	if (from_user =3D=3D to_user)
+		return ((entry->priv =3D=3D PERF_BR_PRIV_KERNEL) && !exclude_kernel) ||
+			((entry->priv =3D=3D PERF_BR_PRIV_USER) &&
+			 (branch_sample_type & PERF_SAMPLE_BRANCH_USER));
+	...
+	if (exclude_kernel) {
+		if (!from_user)
+			entry->from =3D 0;
+		if (!to_user)
+			entry->to =3D 0;
+	}
+}
+
+When a PMU overflow interrupt hits the idle task or a kernel thread during
+CPU-wide branch-stack profiling, current->mm is NULL.  Both access_ok()
+calls warn and return 0, so from_user =3D=3D to_user evaluates to true even=
+ for
+cross-EL branch records, skipping the address zeroing of excluded user or
+kernel addresses.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202023920.5952=
+07-1-jthoughton@google.com?part=3D10
