@@ -1,75 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170580;
-	b=DAIpAQ4dq3A9lJ7T55npu3oew1nSnNLYEo6S2EQSbRfKcQ/D8wfZjN5zpiNQN3Hxq9gb
-	 aU4LLLyUjS4hEV1K6+ZMuyatmyVbtQv90RpEgu3ABJMjpxS3hosx0gBtGeIpmP6Yf+9qn
-	 xc9YoI9v/ynJ6vAGusdby4g9aOKvhArEf1XC0DSgDxiw6R+z3KfwqJ5DNMM3ptSrd/iad
-	 3BfJt4WKs92PVGG3OFutrwXCtl/O/mmuuWoAr8AF29EUlZuvwXqb62tAUC6+V/RKet6re
-	 PYjs0M0uJ1uK40FxSLU8GKE1CT0kAYAIlpqJYezPYIQw/cXflRyAWwewid93EUBcwww==
+	t=1796170603;
+	b=VWvm3vCrmoqKUM9ydkH80mab7XiZVdogYFOQ3tt9lj7EeqhN7xgZPgAYE8nRbB134IYl
+	 y3DIyJpQB+yHJcnhxWU9cJFZRxmvjgtRjsvo0w25T+Aj/87p/3cVYkqI2Fc9ee9ovK8KK
+	 ewA573QJj+sDiT4swXvUZSANN7K/ULYprZe4T9FbAy5knhYx0osIUv6v9nfoL3TpA/eDw
+	 JKwS9rzci8EnKbpNY5ULvXas4q2u8v3GxKcAEgVz2ot6B5BkqfyzP1uAS6qznJWP0mqBE
+	 vvM3jugb0naj6mXJd7uFFK5pkc4AjDk5B2zDm3+4SkZWkb6gOb/buplUTj4JDCgu6/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170603;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=FfeoRE2WgfMFZianO/2oCrm91wE8bE3mESPBwA19XOk=;
-	b=vgYDcPoaOByF37zcsRY3agDov2398l0u8sFhuO5HLOZy0DaiZjMwDbLu/qDKILa2fvmj
-	 hFs1hHd8Jnv23jgyo9CzTb9sXpfi+feT0MnPkcdW1mCA+c3J4nCrmWIWY/SSU1uF4EFMI
-	 d3QrH2m2fZ1IFsTOuM+GiAPiMDQPJ10qcagRoYtKtCLOCr7PYIsQR7NKOajqA3Q/s99Vg
-	 X4Ebjwv4jQBX7ZWC4F+QmblvjsLUhrW3roUrHBrpEoE8N3vfH2Ls1RoHM7hAevzCauCgl
-	 z5jc6DngDyaBSo28eHX/PyX2MvXW4JBjEB9l+SI0KVUoEKiOiSjRXrskHKl/zulSgdQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ETHMNCGnh7Yyl1PiNqz/oIiZUGIGXJs8VB6L9no+YhE=;
+	b=tv45AfxbVZj3svFzEN2WTbaEtofLa0m477S91y9nu2M9qAbF/kg59N2ospDn2PAfmYIQ
+	 SIy9t8g8AJuLuy4Ugxekb6guOIFgeQoyiN/gM2zP6ZDBl/xEW9CbBos3o1bWCDQoQ9ODK
+	 TwZJ3wSDYMg+KZ5zWdJzeWSybrzrB74KhfLQNsJ+bIbF8q47k7RLj+8bIHHbZ4oNKGzs6
+	 clZQjUrj2xdu+CxeMX9x7jnWWc+IZLPLApeF02iz01A3cbNlfmsY5FiPncwf6bXQfGUG6
+	 nvYxWLMdzuNf/Bmw+2XQ8pqZO//xfSmDHu+lla8VxwqHube/p+ZdSVoWizkkUAmeGUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mcNygOcM;
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=og6421Fy;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79076606A325
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 00:16:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79076606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F43606A320
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 00:16:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1F43606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mcNygOcM
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-6dd1142710fso18679531eaf.3
-        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 16:16:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=og6421Fy
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-89d6bd67045so5819697b3a.0
+        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 16:16:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796170578; x=1796775378; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FfeoRE2WgfMFZianO/2oCrm91wE8bE3mESPBwA19XOk=;
-        b=mcNygOcMy38emhcptPeBaOwhNiYP1cqiXeCArazidxl+NZeRQzy5IHRMZ74xf4ccfn
-         RSchR9ZlHUIz3Z04pJQGTMHCjS0k+NUBGunWX7GZSy1+VKUmWGG1OyxzuRbrxIP8Gt07
-         Ge889MG5GQLTUPgHsPdbIxeddTFv87YbEHpzKNFyc18jCngh0GbbTmTpDnuNmg1di15t
-         QuGodYzLp2q1cyL3XbH3qyxAln1mVYojZCzhiFznJ3VCJm08VlsAcZOgDFoPuAhWPsHd
-         o/5OqEufn+A8JrG1kL31JqKHVhIilZ1xjwWW45IlDviO+ECHyO0KUXg2HR9gttjvV3AB
-         mktA==
+        d=gmail.com; s=20260707; t=1796170602; x=1796775402; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ETHMNCGnh7Yyl1PiNqz/oIiZUGIGXJs8VB6L9no+YhE=;
+        b=og6421Fy4g1m0Xmq0Tg03HijBStRkSYMthvOH+EOh69YcdNYNWGb2NTfOFU/M4IODi
+         pspsZenOJt8ROpKnCcCNGc/xEVGLyB+bvSLxVEWJlPG+2H50LdLAIV/rpxaHahhB8cEf
+         e+Re4ebK7XxQ+D3MM+AFVHTmEa92ZXW7FPhSQ6Je/m6t0N5MWfxweOQxkbxjhL/V91G6
+         xlaCvnMpB2T+xzK0GUkC+uUv9htrR3t9ve+yS/LWbOtN+VtCsfS2KoXzAC8JNRBg0d2K
+         GxCN3Mo8aFAc03+I5vq+oQbH2xlnpaweK6Rz+7PJwIwS32SST2K0+buKGutqCFcvaghH
+         zeRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170578; x=1796775378;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796170602; x=1796775402;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FfeoRE2WgfMFZianO/2oCrm91wE8bE3mESPBwA19XOk=;
-        b=W+XPAcG6MBFCCu9PgYsanObyjh0ytLrlRFDhDVR2iLQxBSceVEQ5O701JPEe3W/7nT
-         3bxnslBvKHQgusl33O6VwStha/1XZ93gpiJZikaZ1Bl7qErI/V/SktGXtBRcngBEo7vM
-         Aeb5fNbUSbOLAKnk9Ju6gTggmJxzHopj7JnBVBY4WdeB43czmy07lGY67m5F1cWALND2
-         jjwSxHoKVibmFFcEJlxk9tVqdBbaHXfcFwOko0SlGTYiuv1zq9LZfYNb1yPMqiAzLhUq
-         z3e3f7A5KF+x8aCux+WwgbdoVDLOjEDiBsZ5yqRtpLpWD5BHhGBPCTBdl097XECrHBwh
-         OOfQ==
-X-Forwarded-Encrypted: i=1; AL+hErHXeLc++OJWceM5nLiOQ3vnSC4tFBh2miL3NmRIlDl/j/1zDvUhBHysjPBjHyOEe8fRzhc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9KA5OmsflgVhWr61W3fLj/mQc1RWzbhCupfSfKs6nm/WrYyW9O
-	nxEEKVEFraBsoKTuGnyVfLxasXFFkkJTpPIL8yCm+ZwM9ekRla7xP/lDSjH6eLS3cIsO1HTMzyt
-	OxIMhOxNCHia1uA==
-X-Received: from oakt7-n1.prod.google.com ([2002:a05:687c:41c7:10b0:494:50e2:71dd])
- (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:c319:b0:71a:fce5:c67b with SMTP id 006d021491bc7-71b394959b1mr25521883eaf.45.1796170578095;
- Tue, 01 Dec 2026 16:16:18 -0800 (PST)
-Date: Tue,  1 Dec 2026 16:13:51 -0800
-In-Reply-To: <20261202001344.2721429-12-wusamuel@google.com>
+        bh=ETHMNCGnh7Yyl1PiNqz/oIiZUGIGXJs8VB6L9no+YhE=;
+        b=F+oMVehlOrgOnTU8R63qHp5DSDyFHQEIHEBYQ6EdRMEJsYcg0IE1T7YyZKdeywf7Ju
+         5tZITJmd53sCcrL6WxXqFT12MfllUF4j97lLFAWn/PVB20LSD7QCdqnw4PZzwY6Fxswr
+         h7Xg0GChzyLsyocsV/TJNWDC06pXZUg3vle8DSq/xmCJr6iVeKkpLZMUwANCj5Mkwluv
+         gD+y2ranC3+duGGNiFtZczGnwgs3pcZKrHjR6mNkw35CAOI3+Ew7vWSe2KYztuvrsrKm
+         FKDsaxe6I0okqKS3a2XBIU9L+sOt0o6H4FhFyq14HaFr84/U+Wl3iyw1BR7XJnpk9ky6
+         h4mQ==
+X-Gm-Message-State: APuU4Z9NOIIopF1zfCUA7gwv/LZq6LThHTMyFj6j5uhlvgZUddsnb12y
+	W0R88ZHsKrZw6mOHJsoM9+tM1+SjbeceAhkwir9oYYpMVQYjusyxtjXaIfLU7w==
+X-Gm-Gg: AZFdTZfh97175pe9euBSJ/eZqW8eIespwJ+YOqxcBsmC9ZDzh7r+B0PP1oUPXtyKcbm
+	N67aoLUMAWL2o5hgN0jKqJOExFzxeK+QshyL6BB43zBIbE43frnSh/fSkKTRhVG0v4OXEo0e3Q4
+	q9oqrw7yjzMuMGfEfN5Su01DGWX/H43MiMTZCpDFttOsi47I/p/flagOtTPnluF4FEGqNRg/8ep
+	UCRC1jm70ejLLi+05SI5B0aWFA9XK0g/yOGbDtGaJyCqxZWtv3s3v2KcDCWa4U0SYMRuV9DHwAm
+	rHKal8V6pWw82UEzP37YoLD4ZkFKYDs6nXKJmv8LLFRe+Ag+5XWqKgfSxMF5SIhZVVHRNAaSz/H
+	5e+YbRSTm4AVov4OdkWSgIPE2zsEyB1lxJtZGVCYhH5JSTSrpIRa5Wgvp/7DMJGsdE1PtZnkPWt
+	nEy5zUlZveVurLJBiD5AJZQyWg3OHJszCCcWwwXQQuw96dvPLVxyT3TcabPbous2WLOvKgqcPIo
+	/SY8DME6lzHFInlTWpMdC/nVhcUFVnWRlIFg2Mse5LQZ0C6LgGWkGJzFtqGHJ4S8yYJ/9fKKIJq
+	E6SOaRRslFLC4W6bnQ8XEZeMes9vw3qdMlqaHnnDVuj+EMZbg+XF6n5JWOJ+rqwIinAvt/Kib+f
+	yZznUBWsaz0wnBSQ4kEXNARgpu+Ikv+SEevnQ5auToRbVu3s8y0Zosibv/EkZFVUFx1ocPfcV+w
+	==
+X-Received: by 2002:a05:6300:218b:b0:3e2:2a4b:1bfb with SMTP id adf61e73a8af0-400add57df0mr32138786637.29.1796170601685;
+        Tue, 01 Dec 2026 16:16:41 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.247])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cff4c1asm20749020a12.15.2026.12.01.16.16.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 16:16:41 -0800 (PST)
+From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+To: bpf@vger.kernel.org
+Cc: daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com
+Subject: [PATCH bpf-next 0/6] bpf: Share subprogs between programs
+Date: Wed,  2 Dec 2026 00:16:33 +0000
+Message-ID: <20261202001639.2301557-1-alexei.starovoitov@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -78,105 +95,116 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202001344.2721429-12-wusamuel@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202001344.2721429-22-wusamuel@google.com>
-Subject: [PATCH bpf-next v4 10/10] selftests/bpf: Test typeless module ksym resolution
-From: Samuel Wu <wusamuel@google.com>
-To: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Aaron Tomlin <atomlin@atomlin.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, Nathan Chancellor <nathan@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>
-Cc: david.laight.linux@gmail.com, akpm@linux-foundation.org, pmladek@suse.com, 
-	Samuel Wu <wusamuel@google.com>, kernel-team@android.com, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-modules@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	llvm@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-The module ksym tests use typed ksyms, which libbpf resolves through
-BTF. Add a weak typeless module ksym to the ksyms test, to cover the
-module path of KALLSYMS_QUERY_BY_NAME.
+From: Alexei Starovoitov <ast@kernel.org>
 
-Signed-off-by: Samuel Wu <wusamuel@google.com>
----
- tools/testing/selftests/bpf/prog_tests/ksyms.c | 9 +++++++++
- tools/testing/selftests/bpf/progs/test_ksyms.c | 4 ++++
- 2 files changed, 13 insertions(+)
+A scheduler or a datapath is many programs that call the same functions.
+Each program gets a copy of them, so they are verified and JITed N times.
+Load such programs together, with one copy.
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/ksyms.c b/tools/testing/selftests/bpf/prog_tests/ksyms.c
-index dc7aab532fb1..801d38560473 100644
---- a/tools/testing/selftests/bpf/prog_tests/ksyms.c
-+++ b/tools/testing/selftests/bpf/prog_tests/ksyms.c
-@@ -11,6 +11,7 @@ void test_ksyms(void)
- 	struct test_ksyms *skel;
- 	struct test_ksyms__data *data;
- 	__u64 link_fops_addr, per_cpu_start_addr;
-+	__u64 testmod_ksym_addr = 0;
- 	struct stat st;
- 	__u64 btf_size;
- 	int err;
-@@ -27,6 +28,12 @@ void test_ksyms(void)
- 	if (!ASSERT_NEQ(err, -ENOENT, "__per_cpu_start: ksym_find"))
- 		return;
- 
-+	if (env.has_testmod &&
-+	    !ASSERT_OK(kallsyms_find("bpf_testmod_ksym_percpu",
-+				     &testmod_ksym_addr),
-+		       "bpf_testmod_ksym_percpu: kallsyms_find"))
-+		return;
-+
- 	if (!ASSERT_OK(stat(btf_path, &st), "stat_btf"))
- 		return;
- 	btf_size = st.st_size;
-@@ -47,6 +54,8 @@ void test_ksyms(void)
- 	ASSERT_EQ(data->out__bpf_link_fops1, 0, "bpf_link_fops1");
- 	ASSERT_EQ(data->out__btf_size, btf_size, "btf_size");
- 	ASSERT_EQ(data->out__per_cpu_start, per_cpu_start_addr, "__per_cpu_start");
-+	ASSERT_EQ(data->out__bpf_testmod_ksym_percpu, testmod_ksym_addr,
-+		  "bpf_testmod_ksym_percpu");
- 
- cleanup:
- 	test_ksyms__destroy(skel);
-diff --git a/tools/testing/selftests/bpf/progs/test_ksyms.c b/tools/testing/selftests/bpf/progs/test_ksyms.c
-index 6c9cbb5a3bdf..0506bb574c4a 100644
---- a/tools/testing/selftests/bpf/progs/test_ksyms.c
-+++ b/tools/testing/selftests/bpf/progs/test_ksyms.c
-@@ -9,6 +9,7 @@ __u64 out__bpf_link_fops = -1;
- __u64 out__bpf_link_fops1 = -1;
- __u64 out__btf_size = -1;
- __u64 out__per_cpu_start = -1;
-+__u64 out__bpf_testmod_ksym_percpu = -1;
- 
- extern const void bpf_link_fops __ksym;
- extern const void __start_BTF __ksym;
-@@ -16,6 +17,8 @@ extern const void __stop_BTF __ksym;
- extern const void __per_cpu_start __ksym;
- /* non-existing symbol, weak, default to zero */
- extern const void bpf_link_fops1 __ksym __weak;
-+/* module symbol, weak, zero if bpf_testmod is not loaded */
-+extern const void bpf_testmod_ksym_percpu __ksym __weak;
- 
- SEC("raw_tp/sys_enter")
- int handler(const void *ctx)
-@@ -25,6 +28,7 @@ int handler(const void *ctx)
- 	out__per_cpu_start = (__u64)&__per_cpu_start;
- 
- 	out__bpf_link_fops1 = (__u64)&bpf_link_fops1;
-+	out__bpf_testmod_ksym_percpu = (__u64)&bpf_testmod_ksym_percpu;
- 
- 	return 0;
- }
+  before                           after
+
+  prog1: main1 | f | g             entry1: main1 --+
+  prog2: main2 | f | g             entry2: main2 --+--> owner: f | g
+  prog3: main3 | f | g             entry3: main3 --+
+
+  3 x BPF_PROG_LOAD, 3 fds         1 x BPF_PROG_LOAD, 3 fds
+
+An entry is a program with its own fd, id, name, stats and streams. It's
+attached, pinned and closed like any other program. The owner has the code
+and goes away with the last entry.
+
+libbpf does it by default for programs of one type and attach type, or of
+one struct_ops map, that call the same functions. It makes copies when the
+kernel has no entries or rejects the load. Light skeletons, signed or not,
+do the same.
+It works on JITs that support bpf_throw(). Tracing, LSM and extension
+programs, and programs with tail calls keep their copies. See patch 2 for
+the full list.
+
+32 tc programs that call the same 65 global functions:
+
+                insns   verified   x86-64 code     load
+  copies      1056831     991295   4547452 bytes   1.15 s
+  one copy      33118      31070    143034 bytes   0.08 s
+
+sched_ext schedulers:
+
+                        x86-64 code, bytes     verified insns
+              progs     copies    shared       copies   shared
+  scx_qmap       26     106139     48249        36855    36855
+  scx_lavd       36     115018     66090        51788    54599
+  scx_rusty      14      40451     24870        12707    12707
+  scx_chaos      24      74870     55777        16325    16368
+  scx_p2dq       23      55318     47068        12543    12543
+  scx_layered    24      58401     52662        26795    26626
+
+One copy takes less cache. 32 pairs of tasks ping-pong over pipes on
+8 cpus. To evict the scheduler from the caches each task jumps through
+1 MB or 2 MB of code per message, L2 is 1 MB. For hot cache it spins as
+long as 1 MB takes. run_time_ns of all struct_ops programs per round trip,
+copies -> shared:
+
+              hot cache            1 MB of code         2 MB of code
+  scx_lavd    2326 -> 2332  0 %    2940 -> 2812 -4 %    10075 -> 9133 -9 %
+  scx_rusty   1476 -> 1469  0 %    1741 -> 1731 -1 %     5936 -> 5530 -7 %
+  scx_p2dq    2014 -> 2006  0 %    2354 -> 2308 -2 %     7054 -> 6551 -7 %
+
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+
+Alexei Starovoitov (6):
+  bpf: Prepare for many main programs in one load
+  bpf: Check many main programs in one set of insns
+  bpf: Take entries at BPF_PROG_LOAD
+  libbpf, bpftool: Share subprogs between programs
+  libbpf: Share subprogs in light skeletons
+  selftests/bpf: Test programs that share subprogs
+
+ Documentation/bpf/verifier.rst                |  91 +++-
+ include/linux/bpf.h                           |  87 ++--
+ include/linux/bpf_verifier.h                  |  40 +-
+ include/uapi/linux/bpf.h                      |  32 +-
+ kernel/bpf/arena.c                            |   2 +-
+ kernel/bpf/bpf_struct_ops.c                   |  64 ++-
+ kernel/bpf/btf.c                              |  10 +-
+ kernel/bpf/cfg.c                              |   8 +-
+ kernel/bpf/core.c                             |  50 +-
+ kernel/bpf/failing_path.c                     |   6 +-
+ kernel/bpf/fixups.c                           | 113 +++--
+ kernel/bpf/flow.c                             |  54 ++-
+ kernel/bpf/precision.c                        |   2 +
+ kernel/bpf/stream.c                           |  33 +-
+ kernel/bpf/syscall.c                          | 302 ++++++++++--
+ kernel/bpf/verifier.c                         | 435 ++++++++++++++++--
+ kernel/events/core.c                          |   4 +
+ kernel/sched/ext/ext.c                        |   2 +-
+ net/ipv4/bpf_tcp_ops.c                        |   3 +-
+ tools/bpf/bpftool/cfg.c                       |   4 +
+ tools/bpf/bpftool/common.c                    |  26 +-
+ tools/bpf/bpftool/prog.c                      |  37 ++
+ tools/include/uapi/linux/bpf.h                |  32 +-
+ tools/lib/bpf/bpf.c                           |  40 +-
+ tools/lib/bpf/bpf.h                           |   9 +-
+ tools/lib/bpf/bpf_gen_internal.h              |   3 +-
+ tools/lib/bpf/gen_loader.c                    |  83 +++-
+ tools/lib/bpf/libbpf.c                        | 341 ++++++++++++--
+ tools/testing/selftests/bpf/Makefile.skel     |   2 +-
+ .../selftests/bpf/prog_tests/bpf_attr_size.c  |   2 +-
+ .../selftests/bpf/prog_tests/call_rcu.c       |   2 +-
+ .../selftests/bpf/prog_tests/share_subprogs.c | 134 ++++++
+ .../selftests/bpf/prog_tests/unwind_attach.c  |   4 +-
+ .../selftests/bpf/progs/pro_epilogue.c        |   4 +-
+ .../selftests/bpf/progs/share_subprogs.c      | 143 ++++++
+ .../bpf/progs/share_subprogs_signed.c         |  87 ++++
+ 36 files changed, 2023 insertions(+), 268 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/share_subprogs.c
+ create mode 100644 tools/testing/selftests/bpf/progs/share_subprogs.c
+ create mode 100644 tools/testing/selftests/bpf/progs/share_subprogs_signed.c
+
+
+base-commit: ac69c149f965b55e85798e516cb66e2bceb63f00
 -- 
-2.56.1.911.g883d8bcb20-goog
+2.55.0
 
