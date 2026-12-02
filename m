@@ -1,122 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233532;
-	b=JaHLIYgWH6ySFxUXyLBvCt4KrRhQOex2iGJ92026NWJmg58qZzS7zFVITyALnr7Q7VEs
-	 y9J1L/ocbevyobEStQbMxxUil/BfMQK64xH0vvZhoMF+mez22NVdicnfOPlFml5QSAwDg
-	 CVUH6B8qdxF9P3RnPw9LT2HLq+ILLCHdpnE1RG73meCCNjNq8m4Ugx8OXHi3LfqpylWww
-	 23lp0cJ6ei0Cbge1+Hfwq8kChCUEwdD5XdmRTcyW5LJuGZJiE6WVmxBeF1Uh8iAx2a0Bd
-	 yRpW5cQHnlzV/Awwga0qULBlC9qlUA+uoxnvDe0Htwd6JHMWLMb94Yw+aFlaBu3lw7A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233532;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/HCnfct9IyxqDpBPd74+CXnE4R6N3C8fwGo026I2bCI=;
-	b=WayCtFMVzPIYz8FzaXl7PoTG3EnPaLADfvGWDKjSpHL+dLBhEiDdOVJSKR0zGSkrrmPZ
-	 blP0pij2fffIRBhGY3qu4FqO5xXz2wxgJIqYbCcJ3WtvmGLLqujXxzt8NUhQJVFRz8PhT
-	 7TyF1encqQq9sKF22rmyvNfFGF7wbsRjdDJ9M32P+hYSPxIHm8FrsjOrM4KAyLymV4wCW
-	 xMGsPb5gavvfpWsq7WRlwyHDDRmV+n5WmlXPUJPlRMtOkfK9fRLGwUMf1kFuSUxZQPfmK
-	 blqL+F2Hz8nbRgM4UCYMMHFdbSWNyiKjsTYYAiESPeeAtlP1Njg4Q5uGKyokZOqQ0yA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o7BaYnKR;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796233811;
+	b=m/EzPLwFNli+lcJN/Q05GzEx6iEXz8SI8tYTKI4vS1dmPw5pwfkFAAu9tG/tNV54T+kx
+	 19bGwmGhUoLjcDXFNbSMtbTyXDEcBmz9o+wCoJyfrNQEZiqAAD1kL7sI+odVz3/IcRKLo
+	 32cRySw72WRTucvua2SQcJW9/mVPHXAWBgOU4fmqwXOGEqwItbwh4drRvCF9LzAl+scA7
+	 /Z9zN7SOgFNiyWqVpWmYJ/eDQ4RJDaGn5lqCRO7w4K+GZuxLjWqaj3/CP5ztSfVS0G8Ok
+	 7jKp9uKToBWH6dYb3UJmUBmMNM09Rfr9kX5sYTXYtKo7VOnd/jZUjP6KUoA0k3u2KLg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233811;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Wg0rd2VhPSVMHRjIxrxqsNMm5dSuJFOqYJ5FKo005Y4=;
+	b=rGVYm0/t0lnqkHuIEeRpwJUFo/yQrNOQe66YUcgy2AsAXvTSYnT2pRb5SGptK8M25ajl
+	 jR7cYnGsc2uDOv8GvPwiL13SMqFdM8qerNlwh34l3cM68XLgtHBEqA+3UywWLSvryPj4P
+	 XDM6qz6kBlfduQc6aPnuxADqHGLd5OScElanSUgbDjZm5SDTNim3+AWwOBJhQomFA9F24
+	 T/nS9SizMJpVTkpdK7LsGVY3FiGzX5hNydAf/JeR/lGZluYBVPB30cCJYgKS6+Aynj0nI
+	 E3dcVbd04kpCOhuHCMutGzkyeX6JZ40OVqz7wF09Ocibu8XUz/TWrqV5dw1Vt73r4Nw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gU9F8t4r;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86DD7606A32C;
+	Wed,  2 Dec 2026 17:50:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gU9F8t4r
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796233811;
+	b=dYT7jr/S6u8tp33k+ASUBcQ7b85aaXibk7Eg8/R812qZEPx99f8oUF9vrt8tb4/V/+Vy
+	 rYdbkdhmku/vy41KkvIJe2V444JbDJEF2kasl3BOOc2JHC/acSIdj3PP2cb5yioIrp6UJ
+	 mh83v5QoxYP5xwubYbW8xPtuk9rnJgtMuvgwre92TUVTGDrYRvb4galNRYO7n0rtpdcLT
+	 JHgJ+CUh194PN1qpQ6Iq8Qv0vke33Ef2fAQsQtnfqXIEJxKKq+B0tzWEmiaRlVGhI9Vjr
+	 hyrVA9YlgqbYb6L99zJ91AF3ZjvDA8sguUkHSeellMOp7UN3AMA39zR5UhD4SPX94aA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796233811;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Wg0rd2VhPSVMHRjIxrxqsNMm5dSuJFOqYJ5FKo005Y4=;
+	b=nduiimz6bawufkpoWOL4J6TTXSjmNG4XvDCMzyYiINL4FWki8JA1qIg8CmAPfvwCZFMm
+	 Jsd3lUmYZzJpQGVbTurRA134LR9kh3zvlBzaWB70aSBVy1ZiwkPHZuJHPLl6ntnEGdtSH
+	 5kfBYUrjXb6cWSWRrmJZlWDYVvseVr2fTvCKXAoGWctoCqnKNlEhpYUiJKnctxfG1pn+v
+	 xDPDReoKCArdaR1I1UCxcw9Bx8n/JMViSPazzb3KkJRBrv2l70yhkHXBNM3BVY/pKoQzI
+	 iGUnlymxaa5emQuYw2vzFFSVjD/LpLIqXg53X7ycAAqnbNEAJAWluNt8D2ZN+bhDfsA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6010606A32F
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 17:45:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6010606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o7BaYnKR
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso94921275e9.2
-        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 09:45:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796233530; x=1796838330; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/HCnfct9IyxqDpBPd74+CXnE4R6N3C8fwGo026I2bCI=;
-        b=o7BaYnKRZZ72fVSyIWGcPWaF4J6rloFtaDmVtUzJAyCBu+NZqdmb63FP5LnuTz+6cQ
-         BDmOoTxZaMdRdUgf1X5QiXfNOE88W6GHKfzAnKaX/LXGo1zXgOSR64PVmu0D2I9eBL+Z
-         ALnXm6GwWsUZ7DXy5hzPkG/I1X+EtpGXefLapSBQaRvKhSCY/z/Rba7zrWTKU1SbQ4Ix
-         mMFDtJI2ujb0lCPBYUIXNz2PwGo3zGj6+VpELiHz3D3ae7jHJDevxTgFe/6gBxAbFl6s
-         V2+4VVD3eC29uUKq0GRF3y+7v84dpO7PjYyprU3XyNpE7zoPu8K4ygDQxkZLC4vtM5u/
-         v0SA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796233530; x=1796838330;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/HCnfct9IyxqDpBPd74+CXnE4R6N3C8fwGo026I2bCI=;
-        b=KgzH6LDO3tImVt9QA4GDrco2HydOGE8GBVvr+RtS9SmreZiu0SEaqfcdY7ivO02Ap6
-         lADEeIIlQZ+W76Utl/cvQaXbqSm8Daz7ai3x2AisQ9p9tPHr3K0dyJlFEz6x5DehKgTY
-         Hnm23RVk9y4SN9wz23IRL5wHfP46qRuVrHrPS9C3xjJcN3dvhDJGFhHQYP0x5nUfOLwc
-         KVqWJbhNv8gODw85YYTyDkWA70oGEFy+/7U42NoarLo1LfAui7Bq/JveC2OB6hTfWK00
-         ifV0HmZo28WYSWunpzKz4o/2GSiodIh5BDTbk9M9D5ARMguTr6sF00NriTH21sqx5zEP
-         TtuQ==
-X-Forwarded-Encrypted: i=1; AL+hErFR4McNrbOe/51Gpb2mUtnSUntaNdychwcefwVpd7ut3YyBNfufHvNPHigpN2R9HnLNy9I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+BeZudQzwNEemXy5qgJXZjJpAqb2R0UVLFaW5mLP/SocMgAhyn
-	mzJntAbTf/bqLPoACHXlDoy+ht4/o5VtVblPbDNx+NKw442XZ7QNro0M
-X-Gm-Gg: AZFdTZfyDUqo+wivZ2NqpXqWo6fRJPy5olSoeWQ5QlFpT1AHNZQigferO9+k/+fmTKH
-	wmBNj1m+y8JQ8Sl7nO18SdKgMREFTfzkqAyqQ+BSB2dxg4Q2cnVLOM315C1hPQHDAWl56tlrrIB
-	X8VcnHf9YZVib/KvCGp85GkIXR6UgxjZc2gRjJd3FyB3zT1HJqHmPOWdLnphu1pXM3x51gF2H+8
-	ielX771drsndD1HwCiYkOWmJBjT5mT5jVn0kJejaBLskdP5fmX2bwCL/3zQQPhTFME3cqjWbXws
-	hONXZ2aOTNB0DKbwAKQxPV2isfLAccPDviRHjHq/KYfUOzd6HHemj+SF5UYF/J8pbBGRAvjgdvW
-	XXuXw0CSh79kPsTOeQmczDvtNHMbCHhZCyMRxiAKRYFBHe0m0Rplf50rvtpPXgQ3grzo4eRYTeE
-	EHkvNs/aD5NrUgYU6Z/VmlHmtuLcPQHhW3QbseNY0IES8TV4j5ndyVeKX7Fzd50tkQ6bAKbaQq6
-	iyfLk38+sPYTUB3ZlPwYWvJxugexq1w86WltlpLvRmgIWH6CrTKSmo9LupNwyVLuj3kPJf1Fnn7
-	/TJYc7fjctMFcfEJkr9usFELSPsXdpyJ2hi7mM2CB28R+quoJzSp/RGxC7cUHSZM
-X-Received: by 2002:a05:600c:4504:b0:4a1:9078:911 with SMTP id 5b1f17b1804b1-4bb888284d7mr841005575e9.31.1796233530119;
-        Wed, 02 Dec 2026 09:45:30 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0032c82sm4056485e9.1.2026.12.02.09.45.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:45:29 -0800 (PST)
-Date: Wed, 2 Dec 2026 17:45:28 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: James Houghton <jthoughton@google.com>, Andrew Morton
- <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Arnd
- Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo
- Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens
- Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>, Thomas
- Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
- <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert
- Ou <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>,
- Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh
- Nguyen <dinguyen@kernel.org>, Simon Schuster
- <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, Peter
- Zijlstra <peterz@infradead.org>, Arnaldo Carvalho de Melo
- <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Steven Rostedt
- <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>,
- linux-mm@kvack.org, linux-arch@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
- linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
- kvm@vger.kernel.org, io-uring@vger.kernel.org
-Subject: Re: [PATCH v2 12/12] uaccess: Refuse and warn on unchecked user
- accesses without an mm
-Message-ID: <20261202174528.6b8c9ee5@pumpkin>
-In-Reply-To: <aefad044-af59-4c91-8b38-89237392ef64@kernel.org>
-References: <20261202023920.595207-1-jthoughton@google.com>
-	<20261202023920.595207-13-jthoughton@google.com>
-	<aefad044-af59-4c91-8b38-89237392ef64@kernel.org>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1E40E1F000C1;
+	Wed,  2 Dec 2026 17:50:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796233811;
+	bh=Wg0rd2VhPSVMHRjIxrxqsNMm5dSuJFOqYJ5FKo005Y4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=gU9F8t4r5MhilpLV1enA8RlzLk0GeMbGU2MxxxM/eMLAp09ROimmqwOPWj3RCLTLH
+	 dOl2Ji8NWevubRWp0zWlTv6Y6KLhJXl/V/+WI4c7EzUFmabK1YTG2fyWzuY+937iWR
+	 9o4xSG+zgVIM+aX4Db4MSRWdbMVIoGY9gcPYuJmut/urG3IZ/v4czfG3xObl+SZLIG
+	 6GNWj+dflY2WqV93wojlBPwQk1RCq7sq6NpwEenpVJ60+4qPMvIb3P2z5njG+fO0Vp
+	 5/u09RH+16Y7q8Sui6DAhgzVGI+10ImyE+09cBS+NuLKsf84tWHE9fLO6eufq+0RdV
+	 PoNxcFpq55t5Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9D1404F599;
+	Wed,  2 Dec 2026 17:50:08 +0000 (UTC)
+From: Matt Thompson via B4 Relay <devnull+matt.boondocker.io@kernel.org>
+Date: Wed, 02 Dec 2026 10:49:52 -0700
+Subject: [PATCH net] i40e: stop XSK queue pairs in VSI shutdown order
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -126,45 +82,165 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-b4-i40e-xsk-queue-order-v1-1-737cfb5a0146@boondocker.io>
+X-B4-Tracking: v=1; b=H4sIAD9aEGsC/yWMSwrCQBAFrxJ6bUNPJyh4FXGRz0tshYn2ZCQQc
+ ndH3TyoB1UbJbgh0bnayPG2ZHMsEA4V9bc2TmAbCpOKHkMZ7hq2RsBrevArI4NnH+AsQWrRWuX
+ UKhX76Rht/ZUvFLHQ9X+m3N3RL98m7fsHpgVxOYAAAAA=
+X-Change-ID: 20261202-b4-i40e-xsk-queue-order-0103023207a2
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Stanislav Fomichev <sdf@fomichev.me>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
+ bpf@vger.kernel.org, stable@vger.kernel.org, 
+ Matt Thompson <matt@boondocker.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796233808; l=4269;
+ i=matt@boondocker.io; s=i40e-20261202; h=from:subject:message-id;
+ bh=x39om+vSQa5UTOxVbbjVixvynAsLEYuwxaKcp/OjX0E=;
+ b=2B/zyRtbPyVFl2fZD9/2LnESCbO9x/g5kgFY646S831fPnLA6X0vlSC3dU0WM4cbadbH01yQ7
+ cLROVxzn+7NCuFofpgQmXIedkZdGFlg8u7MFt+jxeLBfV7hLK73sNPo
+X-Developer-Key: i=matt@boondocker.io; a=ed25519;
+ pk=l4B2XzLnJy69e+DD6+nU7pT3mKYQM4G28KIhAt5IOyA=
+X-Endpoint-Received: by B4 Relay for matt@boondocker.io/i40e-20261202 with
+ auth_id=1723
+X-Original-From: Matt Thompson <matt@boondocker.io>
+Reply-To: matt@boondocker.io
+Content-Transfer-Encoding: 7bit
 
-On Wed, 2 Dec 2026 17:10:38 +0100
-"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
+From: Matt Thompson <matt@boondocker.io>
 
-> Le 02/12/2026 =C3=A0 03:39, James Houghton a =C3=A9crit=C2=A0:
-> > __copy_{from,to}_user() and __copy_{from,to}_user_inatomic() don't call
-> > access_ok(): they rely on the caller having called it earlier. That
-> > earlier check may have happened in a different context, e.g. KVM checks
-> > a guest's memory slots when they are set up, and then accesses them
-> > through __copy_{from,to}_user() from whichever task happens to run the
-> > vCPU, or to tear down the VM. So the check in access_ok() doesn't cover
-> > these accesses.
-> >=20
-> > Add uaccess_should_fail(), which combines the NULL current->mm check
-> > with the existing should_fail_usercopy() fault injection, and use it in
-> > place of should_fail_usercopy() in __copy_{from,to}_user() and
-> > __copy_to_user_inatomic(). __copy_from_user_inatomic() never called
-> > should_fail_usercopy(), so only add the NULL mm check there, rather than
-> > start injecting failures that some of its callers don't expect, e.g.
-> > __wp_page_copy_user() warns if the copy fails twice.
-> >  =20
->=20
-> Instead, shouldn't we try to get rid of this unchecked user accesses=20
-> completely ? Linus started already to try and get rid of __get_user()=20
-> and __put_user() completely. Shouldn't we continue in that direction ?
+An AF_XDP zero-copy pool transition on an active X710 can time out
+disabling the regular Tx ring. With 12 combined queues and simultaneous
+2048-frame bursts on queues 0 and 11, the original driver reported
+"VSI seid 390 Tx ring 11 disable timeout" on the first bind cycle and
+networking stopped responding.
 
-That and the abuse of those functions for accesses to 'dodgy' pointers
-to kernel memory.
-I think bpf does some, if the pointers are dodgy then what you read is
-garbage and IMHO you shouldn't be doing it.
-I think the problem is that it allows arbitrary code be added at random
-places in the kernel - where nothing has checked that the types match
-at all.
+The queue-pair path disables Tx before Rx. The whole-VSI shutdown path
+first announces the Tx disable to firmware, disables Rx, waits for the
+Rx disable erratum, and then disables both regular and XDP Tx queues.
+Use that sequence for a single queue pair as well. Bring Rx up before
+Tx on enable, matching the whole-VSI start path.
 
-David
+On the same X710, the order-only change completed 100 high-volume
+AF_XDP setup/teardown cycles at 12 queues without a queue timeout.
 
->=20
-> Christophe
->=20
+Fixes: 123cecd427b6 ("i40e: added queue pair disable/enable functions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Matt Thompson <matt@boondocker.io>
+---
+ drivers/net/ethernet/intel/i40e/i40e_main.c | 79 ++++++++++++++++-------------
+ 1 file changed, 45 insertions(+), 34 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
+index abbc71e81..d93023dde 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_main.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
+@@ -13408,46 +13408,57 @@ static int i40e_queue_pair_toggle_rings(struct i40e_vsi *vsi, int queue_pair,
+ 					bool enable)
+ {
+ 	struct i40e_pf *pf = vsi->back;
+-	int pf_q, ret = 0;
++	int pf_q = vsi->base_queue + queue_pair;
++	int xdp_q = pf_q + vsi->alloc_queue_pairs;
++	bool has_xdp = i40e_enabled_xdp_vsi(vsi);
++	int ret;
+ 
+-	pf_q = vsi->base_queue + queue_pair;
+-	ret = i40e_control_wait_tx_q(vsi->seid, pf, pf_q,
+-				     false /*is xdp*/, enable);
+-	if (ret) {
+-		dev_info(&pf->pdev->dev,
+-			 "VSI seid %d Tx ring %d %sable timeout\n",
+-			 vsi->seid, pf_q, (enable ? "en" : "dis"));
+-		return ret;
+-	}
++	if (!enable) {
++		/* Use the same firmware transition as i40e_vsi_stop_rings().
++		 * Both TX queues must be announced before RX is stopped.
++		 */
++		i40e_pre_tx_queue_cfg(&pf->hw, pf_q, false);
++		if (has_xdp)
++			i40e_pre_tx_queue_cfg(&pf->hw, xdp_q, false);
++		i40e_control_rx_q(pf, pf_q, false);
++		msleep(I40E_DISABLE_TX_GAP_MSEC);
++		wr32(&pf->hw, I40E_QTX_ENA(pf_q), 0);
++		if (has_xdp)
++			wr32(&pf->hw, I40E_QTX_ENA(xdp_q), 0);
+ 
+-	i40e_control_rx_q(pf, pf_q, enable);
+-	ret = i40e_pf_rxq_wait(pf, pf_q, enable);
+-	if (ret) {
+-		dev_info(&pf->pdev->dev,
+-			 "VSI seid %d Rx ring %d %sable timeout\n",
+-			 vsi->seid, pf_q, (enable ? "en" : "dis"));
++		ret = i40e_pf_txq_wait(pf, pf_q, false);
++		if (ret) {
++			dev_info(&pf->pdev->dev,
++				 "VSI seid %d Tx ring %d disable timeout\n",
++				 vsi->seid, pf_q);
++			return ret;
++		}
++		if (has_xdp) {
++			ret = i40e_pf_txq_wait(pf, xdp_q, false);
++			if (ret) {
++				dev_info(&pf->pdev->dev,
++					 "VSI seid %d XDP Tx ring %d disable timeout\n",
++					 vsi->seid, xdp_q);
++				return ret;
++			}
++		}
++		ret = i40e_pf_rxq_wait(pf, pf_q, false);
++		if (ret)
++			dev_info(&pf->pdev->dev,
++				 "VSI seid %d Rx ring %d disable timeout\n",
++				 vsi->seid, pf_q);
+ 		return ret;
+ 	}
+ 
+-	/* Due to HW errata, on Rx disable only, the register can
+-	 * indicate done before it really is. Needs 50ms to be sure
+-	 */
+-	if (!enable)
+-		mdelay(50);
+-
+-	if (!i40e_enabled_xdp_vsi(vsi))
++	/* The whole-VSI enable path brings RX up before TX. */
++	i40e_control_rx_q(pf, pf_q, true);
++	ret = i40e_pf_rxq_wait(pf, pf_q, true);
++	if (ret)
+ 		return ret;
+-
+-	ret = i40e_control_wait_tx_q(vsi->seid, pf,
+-				     pf_q + vsi->alloc_queue_pairs,
+-				     true /*is xdp*/, enable);
+-	if (ret) {
+-		dev_info(&pf->pdev->dev,
+-			 "VSI seid %d XDP Tx ring %d %sable timeout\n",
+-			 vsi->seid, pf_q, (enable ? "en" : "dis"));
+-	}
+-
+-	return ret;
++	ret = i40e_control_wait_tx_q(vsi->seid, pf, pf_q, false, true);
++	if (ret || !has_xdp)
++		return ret;
++	return i40e_control_wait_tx_q(vsi->seid, pf, xdp_q, true, true);
+ }
+ 
+ /**
+
+---
+base-commit: c1c39137dcc3134010566ff29a81c93124efa539
+change-id: 20261202-b4-i40e-xsk-queue-order-0103023207a2
+
+Best regards,
+--  
+Matt Thompson <matt@boondocker.io>
+
 
