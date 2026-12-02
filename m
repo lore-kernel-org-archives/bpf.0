@@ -1,62 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796241376;
-	b=E+5NnCovum1EAq+gJG9B+cUQgGAzQAWcxCwVUE/nBKMyIR5uFaAwCDMOzzoeky2bbJXI
-	 l4GIHeqV5eWbvl9euFN6iTzelr01uTIR1hm3O7kZ/aNUHd/8Zu2mgs6R3zVJnl2lxnoDo
-	 QfI7lBWd6GhuJ3/IMOGXrzJNFU4Hv5koNI+lGc6uAi2VLzfbPbKpMZp27/H8FE0Hb1zs5
-	 YXG51hWvghPdreVrdaA0eENe8SONBD6B7cFfjiFuqNRHbLEh9+8lY5UwbWxUElsL8vkHD
-	 an3VPkslqUp9ZpO+a06sc1Tb+XwQXOyjte83eRtytpN7shvrJ3kMXXY3FvndNWwGhgg==
+	t=1796241607;
+	b=cRAJew5Tbtk/CTJ+CZOhI0/gEsYIIffaKrBrTXz93vEf5YAnAALhtWMUh6m5OpVZTq7Q
+	 5p24Gug/Ump0xj3lJSNGdxCADG4MazcY3/TdpQYDd4CQfPMV9ctoqiXuD52qbPZoKcP91
+	 Ksranv336ExlK1QP1V1zpwkaWyhwdNqRPLg9RTmBr2RBsdbG46xf+88EA2Va/Un7NyQ+S
+	 39R85DfXh0roHcE6u7oB4AN+nTrWO2Mq5fVx8SBnFwTPUecuusK0HvCduloAah4GkQ+88
+	 smCkM9TTklEqhLO6xCcLJoQ1JVIwSeCgPhYQLRW/b27TSyclpk+NvTAWsEl3qaI1DLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796241376;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=p5x0qAldmf9zFw+BPMn9awL0yntAPI2PsAYZv4rZz60=;
-	b=oeM8XL+X5CFm02kIRFxkHuA4cQyMxcgmJwNX4K2S2feQxnEFy8S8oh+WfP1I53CL9yvY
-	 7mL4LcLJIRPUL2j05/VsCCJ5NFGETMMKVpjYGzJ0gv4WwYnYekUkt+zUI06J2K5VG2tQ5
-	 wtKsi40mM0klKm+kvqGnufBcnATpmP3UShkyCQWihHcJwJuQR8iBFqmjaoMBR1mHA00v4
-	 jxdba7LzQmQ52WL+BhM8uXZGffkfORghBjdChK1h2ho3QWsX4yKlCd4zB4f5HTqRnYrH5
-	 7hVDMGdJD/XNROxypmzjH2s58PPvfG5FP2Z9scLBuygUQKV7aai2Slrver27I7brLWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241607;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=HvNtBqDCnQ6kg7CVVaqgLmMZXgsaEhFDvywdzCNvBMI=;
+	b=fbFuQmv/OM7diybdq0huUedsmjhqDNsMi4dP/iWtvsIukKVKNH/x6iF+UQIAKAqFIE44
+	 O3Ft3V3ipSYsUaHh+JZsYtPaA3bqA8N6Gs7ssM69ri35u1aqR18K0x4QXCdOC3ahh/E6A
+	 S8D5wmdLKWBbcDaKq3ribqSonogX0MF5QmW6X0Zxv5FE3JOpSyWhgUpGnSe7EmeNUiVwO
+	 r3WJj7VLpqkw9j5SZBQ/yNVHPUI0MQkD2G6Eaxuj3+Db1QDzTssERHIzHKU0k7LxF7/3w
+	 an2X+SEq3v+9FgoQkw2ePAZovA75BTtRD8Lapjk3QbrrFci9yeOXq/203B/Eo2Pie0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=cPQWRhWp;
-	arc=none smtp.remote-ip=195.10.208.42
-Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gA9gNwUY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 740DC606A322;
-	Wed,  2 Dec 2026 19:56:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 740DC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04C4606A32D;
+	Wed,  2 Dec 2026 20:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=cPQWRhWp
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jfpRF6hDtz5vYs;
-	Wed, 02 Dec 2026 20:56:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796241370;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=p5x0qAldmf9zFw+BPMn9awL0yntAPI2PsAYZv4rZz60=;
-	b=cPQWRhWpchwZ2mlY8wYJMGB5bnIQkIBqiQkARy1Shi0bGDR5+KK9tiikIa4344GEbMYkJu
-	HV0Yg1YvCcCDmd3KcNmRn1PFhQxuw3zL/qwkyMtIknhYKB5BzbH2GU8JJSCVbLb4QM4jyH
-	Yh+vcZHELFF6acti8IuVMIjB5COl8BWImQRmdzlTe2U69/K2su56Q1ZDpA+zxJvggoSsiU
-	E7MJzUYe9voJrVogVcw/MmVhD6IRgwSS9peHu2p35xccO5L4h/AcuJGQs14aix+ObDDx9r
-	97lIcJ81vs5ZsiKCZptBGaNYSQDlt2EGzRpIrLW98u9ulGLzlSTC/+JXmY/rDA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-Message-ID: <d9b1fd6b-659c-4422-9d45-e1a39aa768ab@mandelbit.com>
-Date: Wed, 2 Dec 2026 20:56:05 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gA9gNwUY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 448BE1F000C1;
+	Wed,  2 Dec 2026 20:00:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796241607;
+	bh=HvNtBqDCnQ6kg7CVVaqgLmMZXgsaEhFDvywdzCNvBMI=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=gA9gNwUYiylJ7Gg62skDEmzwuotkUyQDyMDd2ANniSv8XwP6ipEscbKUCm1fs/zrZ
+	 kPmI7rbdiIf8dumCxfI2DD7gDRhEzX8v2XPjUp5+lTQ0b76Hv+kwSjtGMIBMKWbZBs
+	 ngqHa8bBK1h8E2qCCC9cQUbqSoRf4TT65eS3kBdwi+0DKmbXj5can4sVkjokXb3ID1
+	 GG4R6cfEG2xqY4ncdGorBJHzAHoE5KMWM1f94l+cu7PunYc6LpovpcEe/KnoThBqaP
+	 ts3K8v3C44LQT8PVVc8EKKyhdsU/bOLgBa6bPDeoManLrWqE6i/+798LC/XgXuVRzG
+	 UgbIcbwMoVfjQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 347243808236;
+	Wed,  2 Dec 2026 20:00:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -66,48 +53,55 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides
- ahead in the linear MPWQE path
-To: Dragos Tatulea <dtatulea@nvidia.com>
-Cc: netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
- mbloch@nvidia.com, leon@kernel.org, cratiu@nvidia.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
- linux-rdma@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261104195241.1883539-1-antonio@mandelbit.com>
- <a31e1e60-7e31-4a14-a087-428d1e3627f2@nvidia.com>
- <674eb8ef-c93f-4926-a760-62df154ed3eb@mandelbit.com>
- <20261125215233.3422038-1-dtatulea@nvidia.com>
- <b201287c-002e-421b-880e-be1da8419e37@mandelbit.com>
- <20261201112031.2657332-1-dtatulea@nvidia.com>
- <20261201141133.1747734-1-antonio@mandelbit.com>
- <42308b93-e0f3-4770-89e8-799e6d8f7901@nvidia.com>
- <a5a8052d-e775-4051-bcd0-d143d1970489@nvidia.com>
-Content-Language: en-US
-From: Antonio Quartulli <antonio@mandelbit.com>
-Organization: Mandelbit SRL
-In-Reply-To: <a5a8052d-e775-4051-bcd0-d143d1970489@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 4jfpRF6hDtz5vYs
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH bpf-next 0/4] bpf: Per-task recursion follow-ups for
+ struct_ops and PREEMPT_RT
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179624160599.2156459.12272954690216623834.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 20:00:05 +0000
+References: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
+In-Reply-To: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
+To: Mike Bazov <mike.bazov@gmail.com>
+Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, martin.lau@linux.dev, eddyz87@gmail.com, memxor@gmail.com,
+ song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
+ john.fastabend@gmail.com, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
+ jp.kobryn@linux.dev, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
-Hi Dragos,
+Hello:
 
-On 02/12/2026 20:31, Dragos Tatulea wrote:
-> Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
+This series was applied to bpf/bpf-next.git (master)
+by Alexei Starovoitov <ast@kernel.org>:
+
+On Wed, 02 Dec 2026 15:15:12 +0200 you wrote:
+> Two follow-ups to "bpf: Check recursion per task for preemptible
+> programs", per Alexei's review [1].
 > 
-> Thanks for this great patch!
+> Patch 1 fixes an existing hole: a struct_ops program with a private
+> stack can be the target of a tail call, which enters it past the
+> trampoline and its recursion check. The caller is a struct_ops program
+> of the same op without a private stack, so it has no recursion check,
+> and two tasks on one CPU can run the target on the same private stack.
+> Such a program is now refused as a prog array element.
+> 
+> [...]
 
-Thank you for taking the time to meticulously review it!
+Here is the summary with links:
+  - [bpf-next,1/4] bpf: Refuse struct_ops programs with a private stack in prog arrays
+    https://git.kernel.org/bpf/bpf-next/c/75f2b26fb752
+  - [bpf-next,2/4] bpf: Keep a per-CPU counter for marked programs on PREEMPT_RT
+    https://git.kernel.org/bpf/bpf-next/c/f496dc0c687c
+  - [bpf-next,3/4] selftests/bpf: Test private-stack struct_ops progs in prog arrays
+    https://git.kernel.org/bpf/bpf-next/c/17ab7b5f7cd1
+  - [bpf-next,4/4] selftests/bpf: Expect marked programs to drop B on PREEMPT_RT
+    https://git.kernel.org/bpf/bpf-next/c/d682d1b10033
 
-Cheers,
-
+You are awesome, thank you!
 -- 
-Antonio Quartulli
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-CEO and Co-Founder
-Mandelbit Srl
-https://www.mandelbit.com
 
