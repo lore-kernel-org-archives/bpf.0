@@ -1,45 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796250063;
-	b=DDwx7pSzP4NsdcSZ+di1rExv+mF0cbVCE7HnnhxrEU2uGe0ioI2V0jbrTl+PyGK+eTnN
-	 /nwgFzc5cVv87+mRCinVws0r9bxSZpFBWyziJ2GTFOyR1xmSpGAKWzo3zcWTtXUtQ9MiH
-	 9hEIAIcDGXDkfPjl+LGJ/UQ6j5MP0Tau0qS751nNHSYaVWpdqH3piTMzQ+3apo6r2DvBl
-	 8IYXwpMD8OtvtvHGkARRNz01KBbIO9KvKuJbbWTvTBlu5t/iZI7vhegu7q1+X0MdQ7pmI
-	 a2MwZBgWGl1HwE1KxHfZkZD5zmixMr9650FbtTt0iLIVgVudhkBIpxJ8L/5Ak/EHPaA==
+	t=1796250120;
+	b=EDbBqfUD2nutz9wGf9h9r4ufILwbCsfryGWPQQrDFr+rt+V0vHQLZRZix6zQ/Prukr1B
+	 4uRkQYe7L3KTStDhu6cSeUytpLOC74pKYtgnGoe5bp7YpIX+YMFb5zBn35mtxvybdlHbE
+	 etd2BfAsTJ6HzXRtb+Xwb6GIOAmKTRm/tuSYDFZBixzDBFdpwCSMzzp/Mo4qx1FRAOnR7
+	 fVGZ9dSkgD+t2+eEOrk/7VvU5C/dFZbWPgmjLvAuypC9XyVqDh24Up6qes4R7nT7M260O
+	 O2FaVb35R4Id4Q4uM1drZhbrxysIwbY6kolNuTFZEGjzxGAOkiiiQ+NViC9HQqq4bAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796250063;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=0DYssPcBI8+jZtmfnQ6fgoiq34E5VU7zbUkUFgv1Ct8=;
-	b=AIr7AiUZ6Njs3/Gs5vEpVK14LElM2dPvOcVPwzb7vNHfLh2UCDYfoH2uWVb49+NOEsLd
-	 R472c3axDyPDXeBPDWg7wVus96FHZCqiuqeNEbRm6f4OrHu2azHWWdy7IcsKOXk4LUQxs
-	 7/4sXbBdco7+oJ+plRcH0a1vM1Jr66EEyQUF3MJ9C+Y4NC985/GbWYk6ac9IMJM2FuUaf
-	 cLdhfHHlPR4BgKshwbUJAKyTLfWgsZ8YGtRZ6JsTm5ngaYEksBLapc/7ScnRqAPIf2zKA
-	 rBt2KVreUCO9JaSHhTIQzEwepflC7Oo7uipB/pfjL8HzIxC6jvT+yQV24lq67d+LxJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796250120;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Bjk7230f6wv9KlxuJ515Kzn6FCfBOC40V4bM/gJOwvg=;
+	b=PvXwopw3TrhTWBMnFOG79GTqmpK6wq812uqkZeCca0eI5UfkMqicYrIHGQRBakE9OEu9
+	 du1zLRHy65v2K/kw8s+e6Q93UxBTm11u9cFxdGx/bkR07c9gqN8l3ZlHZ/IBobp1RBu0Y
+	 3ZU0jWh32Tw3E2+WC+NgtXWbU0nTMvScCgSOCqQ+abjuw9IAksKIDGNuc3YO2h3CeNUqc
+	 pw5FD2szzsv2JMktwYyG4oe9LyqKngHVX+VAF9OBzlL2+p93nRToGjprAMjc/HApocSOy
+	 cu+ArLf+JGPXSYBfp5Hbo+Cmcr6E4ykbHT/264OX1bWN96UhoHJokse3Ytekrl6fwZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1sZsU6u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHU4fpnO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E93FB606A322
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 22:21:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F1CE606A322
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 22:21:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1sZsU6u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D7C01F00893;
-	Wed,  2 Dec 2026 22:21:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHU4fpnO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 935D91F000C1;
+	Wed,  2 Dec 2026 22:21:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796250062;
-	bh=0DYssPcBI8+jZtmfnQ6fgoiq34E5VU7zbUkUFgv1Ct8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=K1sZsU6uTix4Z+NTdTxpOUF8VSXLX0tR9Mu6uQv9puILKl6yJJEZtg3NFg9XxE327
-	 8B6TCvqLw0nUNIjvKdTMY2cu5SFmNqHV39zI0KNCKGLIDiFGQpARs5diVsEvx68p6f
-	 99ogfo5rjGcdMPFJv/GGtSLjfyv5Z8HrZpm8HHHhaxppanjVaoJC47AoWPfbqz7WNB
-	 exlVVB7uGMtDg8gcTUQL6lTifNGxLWBllecMRCkZmm2RTUvWVVF48Dg/IekFVoGUmj
-	 41zEt5+MohDQhVSEm1QZpGzsx82FROlul9fIpobCu5kaP10UTuntnRYEsGk9khenHd
-	 Yj64Kz3bD40dg==
-Content-Type: multipart/mixed; boundary="===============6797614475349340429=="
+	s=k20260515; t=1796250119;
+	bh=Bjk7230f6wv9KlxuJ515Kzn6FCfBOC40V4bM/gJOwvg=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=nHU4fpnOZVDcrw4Y8s0q2qbxmIClW/FdauCCdc3pZcY4E2wlvtlmrKUnaxieQMlXp
+	 bHWIDf9z4hmODQN4bdmH+qD4zxN3R2pRG7OU1c2kX4zfkKkwFq3E1uoJl3M4P1nHIm
+	 o6xFEkW0wpwZcDWPi8jJYmu0LIWvu6yq6CDtQO9DRPdDCk4LirEoz3WajILQsK1UY0
+	 duN+DYOHJ1fXOX428QBuL9hDxEHa5KSZCaH1aYW35bEZfS/WJ710uiZOFBBPBFN/ca
+	 1HSsxEC/wqgRlkXKMHoZzYk4y63C0HvtNuNkaEFe6w8Sn2fsbjw+ydLKly9e3v0sir
+	 HFdA0VZShFcUA==
+Message-ID: <sashiko-outbox-246688@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next 1/1] selftests/bpf: Check shift counts across
+ operand register pairs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ramin Moussavi" <ramin.moussavi@yacoub.de>, bpf@vger.kernel.org
+In-Reply-To: <20261202221801.3863568-2-ramin.moussavi@yacoub.de>
+References: <20261202221801.3863568-1-ramin.moussavi@yacoub.de>
+ <20261202221801.3863568-2-ramin.moussavi@yacoub.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 22:21:59 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -48,80 +59,52 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-Id: <a40934f95e84ffb049303cc4f6a78262c010a01065dd6c89bd55b4dff469422e@mail.kernel.org>
-In-Reply-To: <20261202212743.647706-4-alexei.starovoitov@gmail.com>
-References: <20261202212743.647706-4-alexei.starovoitov@gmail.com>
-Subject: Re: [PATCH v2 bpf-next 3/7] bpf: Generate landing pads for many main programs
-From: bot+bpf-ci@kernel.org
-To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
-Cc: daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed,  2 Dec 2026 22:21:01 +0000 (UTC)
 
---===============6797614475349340429==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] selftests/bpf: non-standard multi-line comment style above
+  batch_note()
+--
 
-> bpf: Generate landing pads for many main programs
+commit f23b98c932cf4075dd7ccf4be0a85595080b26b9
+Author: Ramin Moussavi <ramin.moussavi@yacoub.de>
 
-TL;DR: Comment only: the try_more() comment saying step 3 runs once per load
-looks out of date, since handed_back is now reset per main program; the commit
-message may also need to mention it.
+selftests/bpf: Check shift counts across operand register pairs
 
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
+This commit extends the shift_counts test in jit_insns to test out-of-range
+and negative shift counts across all operand register pairs and adds a
+per-case note field to distinguish register pairs in failure messages.
+
+> diff --git a/tools/testing/selftests/bpf/prog_tests/jit_insns.c b/tools/t=
+esting/selftests/bpf/prog_tests/jit_insns.c
+> index 0aaab23a2eef8..4d67e7db38a1b 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/jit_insns.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/jit_insns.c
 
 [ ... ]
 
-> @@ -25286,6 +25312,8 @@ static bool try_more(struct bpf_verifier_env *env, struct bpf_snapshot *initial)
->  		return false;
->  	env->handed_back = true;
->  	for (s = 1; s < env->subprog_cnt; s++) {
-> +		if (initial->subprogs[s].proven)
-> +			continue;
->  		owned |= initial->subprogs[s].owns_args;
->  		initial->subprogs[s].owns_args = 0;
->  	}
+> @@ -124,10 +127,23 @@ static int batch_case(struct batch *b, int rc, __u6=
+4 in0, __u64 in1)
+>  	b->ctx.in[k][0] =3D in0;
+>  	b->ctx.in[k][1] =3D in1;
+>  	b->nr_out[k] =3D 0;
+> +	b->note[k][0] =3D 0;
+>  	EMIT(b, BPF_LDX_MEM(BPF_DW, rc, BPF_REG_10, CTX_SPILL));
+>  	return k;
+>  }
+> =20
+> +/* Name the case in its failure message, where the operands alone do not=
+ say
+> + * which one it was
+> + */
+> +__printf(3, 4) static void batch_note(struct batch *b, int k, const char=
+ *fmt, ...)
 
-[ ... ]
+[Severity: Low]
+This isn't a bug, but BPF multi-line comment style puts the opening /* on
+its own line with the comment text starting on the next line, matching the
+comment above shift_count_pairs().
 
-> @@ -25513,6 +25562,7 @@ static int do_check_mains(struct bpf_verifier_env *env)
->  		env->max_cost = max_cost;
->  		env->max_mem = max_mem;
->  		bpf_flow_new_main(env);
-> +		env->handed_back = false;
->  		err = do_check_all(env);
->  		if (!err && env->main_cnt > 1)
->  			err = check_proven_mains(env);
-
-This isn't a bug, but the comment above try_more() now looks out of date:
-
- * Steps 2 and 3 happen once per load. They need a callee that released a
- * reference which its call had in a register ('could_take_refs'), ...
-
-With env->handed_back reset for every main program in do_check_mains(), the
-guard in try_more() no longer limits step 3 to one time per load:
-
-	if (!env->ref_conflict || env->handed_back)
-		return false;
-	env->handed_back = true;
-
-Step 3 can now run once per main program, and only for subprograms that
-are not already proven.  The do_check_all() shortcut that is gated on
-!env->handed_back is also re-enabled for each main program.
-
-Step 2 is still once per load, since env->takes_refs is never cleared.
-
-Should the comment say that step 3 happens once per main program and skips
-proven functions, and should the commit message mention the handed_back
-reset?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46979206999
---===============6797614475349340429==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202221801.3863=
+568-1-ramin.moussavi@yacoub.de?part=3D1
