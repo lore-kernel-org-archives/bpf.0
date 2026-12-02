@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170897;
-	b=wEpNhKM21v3AK8IVL6vaQk1NFQOQPCIt/vgqfin9gPnZKG2tOYOESxhwh1hEyJNeX89I
-	 rn6hwExjlEIOgtEEVmnInLDRuubtr0UL8Lvosakqb0F5Sr/e9qe3LRF6uMHQBO5rh52iI
-	 un0N8eHo6l97Zq/tZPL8MvIFCCQFyKxIiXSgU4F7dD3YPueaFJ2YOP2ZnvhABAIwsYXSZ
-	 r+suYugoPrzdJ12pL7pppZuj45meJZD2txHPeDO6zczJF96YgmR5QFjFB55do1gmoGfzU
-	 rPoEMgleyRZRg5OvrHp/6SNP7/wmf59Jw/wPFXJz6PXnof9+X28/cEmrzA71Ssk06mA==
+	t=1796170920;
+	b=vCQnV1BPL5qGY3/fRESkfhfLLfst+jv5eJiZ2f3YOjEkvk45YhSm8dvdEHSaq3gQUKmM
+	 4xn961qNin/tJdUgQ0nu+3dI3gb7H4CF1XM7E+8d4PftxZrht9+F52yCLJpoqoaXeL+Dc
+	 vEq+uLweMjVwJMegRdpVdS7pMuybSdPV9dALETEtGUeSfSqrNpFAbifYTcsL/w8AFLV8P
+	 TDZtAf52cG7PnEi+eFwnphgTrBfu5pa2yDXcgtR8YBO9upsnPNG3cG+Q8IkAAqOE0O1AX
+	 qpm6pAEFkGy1hAZqceRElCre7iYASxlMyIoEThYK3vW7AUfWongQty7O1l+5GBej7fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170920;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=g392fzJfjJjMRCGusDtSC/rN7bC/ONb0alpVjJwms7I=;
-	b=rgS3sQ5tEE/dnhwmnlcSjLy/nIaSXAGKzFrt3om45D3qo6mu4FaNkfQNW5ihW0GvbBDy
-	 vOC4pxXLMis18Thpi8ZrrzR4YSwLx81SI7a8Ld9EctdsNmmclBV55scxSQxgKluf9YG2E
-	 Sdpfip6Zx4o6DoCKl5RCwSJ8Yw18Gr0RXlXeZsdviCNij+8RFNlteLTmDLD2A1yB1B8sd
-	 WmzA9opmfDxAupP8pZ8nk9byIFT4Z9JHRDxFVQfwiEAmdLS0isqefP3eAX8XnCPh1y2nd
-	 uwEN+4ialLokmdePierLAVfbXFQyww9KtQpjkscDvRkKqe/jfh4ui1jWUHnNqP4H7iA==
+	bh=UPFn6FVuB4FqVOJohqEwI37Em/SIgS5z3j3dc/ksgCo=;
+	b=IDqXAjYukYoQZU+cF0ldRBMjUcdrqGNBq7Q0i+trcdwsV3lpFo9necEvCY2mDcY0WeZm
+	 YPeAZwtYSEYtS4LKTRsUgWOQ/Qq3iItNg+3m2p6fKStvQUzg1p8lcebQf+4ji6715V5yv
+	 icM/VDZRT8ynagQh4rTGdF+7vfxl+SxP+h0eTsuqdn1L05Gc2W9cj/F4CQLQj57KPvfYs
+	 68MsplI9bu6bX32i76vEYsb8G4JJJmZEFi0LDS981mzj1ZMxjfjzFL5TlXxg7hZvLKVoe
+	 /rY86uVeNBDFUGvQp7scVOUgIYdUu3sSu6p/SFovYM0Y9vh4ZjWCrVc4z8fyP6fvYcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lSC2ixnG;
-	arc=none smtp.remote-ip=195.10.208.40
-Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=X2X8pwfB;
+	arc=none smtp.remote-ip=195.10.208.52
+Received: from mout-b-203.mailbox.org (mout-b-203.mailbox.org [195.10.208.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8AFB606A32D;
-	Wed,  2 Dec 2026 00:21:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8AFB606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5828C606A31A;
+	Wed,  2 Dec 2026 00:22:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5828C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lSC2ixnG
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=X2X8pwfB
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA512)
 	(No client certificate requested)
-	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jfJMq6w7WzFpWh;
-	Wed, 02 Dec 2026 01:21:27 +0100 (CET)
+	by mout-b-203.mailbox.org (Postfix) with ESMTPS id 4jfJNG39rRzLm2s;
+	Wed, 02 Dec 2026 01:21:50 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796170888;
+	s=MBO0001; t=1796170910;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=g392fzJfjJjMRCGusDtSC/rN7bC/ONb0alpVjJwms7I=;
-	b=lSC2ixnGx8iEwsuO75MISVFQkpGOSD1hVxUMnZ/PhJeA0tm6vNcJYxcDi3tXufgZaCivq1
-	gtNajly0H02xiiK2AWX/ZATvr2Ll9D7Khq+NRLNrLY/3fj6eMCMkLpw9acPSsHRK/l0GEw
-	RC2oidcXV4XX9cyro2GfkgFGMjgWTZvs5k/hO5C9DJ7uTmRCADIk3f4az0Yt6Z/8pLNErz
-	i0peDpVVAzFCC1x17IDSg+RIjli6MGyZ5keO7NFQ99610Mjr1pKh+iDGSvyyBlus6BQF5O
-	17WSVfujdYi2c5EgtGgnZML9gXkbzGMAKP5ELVHPSfulxDJNnHYWc6bkuTBAtQ==
+	bh=UPFn6FVuB4FqVOJohqEwI37Em/SIgS5z3j3dc/ksgCo=;
+	b=X2X8pwfBVlST/1zFPk1DQ8sj11utSmNYe1C95SKAbUXoLMPvqgIzXdB/2Lr8ZGVGuuiXhK
+	ozwxiGVmGyI1ONIUeN1sf7z01ySLXcBvHcEX5ksgJyriw6wqXgujnhbNWg9n8HQAzRCAcJ
+	gf2IxQXftVA7nXNM1KQ+Jk1DXQZ3V1IQ8AM5cfwXBjU4ayMUfnfY61D4n7ioWQL4ZHP1lP
+	qXAh0SywlyqkiOrYqCorpoJUD/ZbjOJX4ZhL8EyzR0MHtgGdU0ut4Kck8wZcLYRdddXBax
+	WxFM6bU/Rf2XpdzspESbSnWuRNY/8zF0YijsmNI7+YRk3TkKKNHU+DXR7XQQCw==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
 From: Antonio Quartulli <antonio@mandelbit.com>
 To: intel-wired-lan@lists.osuosl.org
 Cc: Antonio Quartulli <antonio@mandelbit.com>,
@@ -82,12 +82,12 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH net v6 3/7] igb: fix RTNL assertion when resuming from runtime suspend
-Date: Wed,  2 Dec 2026 01:21:23 +0100
-Message-ID: <20261202002124.3136076-1-antonio@mandelbit.com>
+Subject: Re: [PATCH net v6 4/7] igb: keep the stack's Rx queues that still have an XSK pool
+Date: Wed,  2 Dec 2026 01:21:45 +0100
+Message-ID: <20261202002146.3136938-1-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179616363685.3146.13049074289378045040@kernel.org>
-References: <20261130213740.3323814-4-antonio@mandelbit.com> <179616363685.3146.13049074289378045040@kernel.org>
+In-Reply-To: <179616363905.3146.10706452251262063361@kernel.org>
+References: <20261130213740.3323814-5-antonio@mandelbit.com> <179616363905.3146.10706452251262063361@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -98,11 +98,11 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jfJMq6w7WzFpWh
+X-Rspamd-Queue-Id: 4jfJNG39rRzLm2s
 
-> Does runtime resume still hit an RTNL assertion a few lines below this?
+> Until the next open, can this leave the stack advertising Rx queues that
+> have no ring behind them?
 
-Yes, until patch 5. They are two bugs from different commits with
-different stable ranges (ac8c58f5b535 and b75a1dea500f, 6.16+), so they
-are fixed in separate patches; each one fixes the assertion its Fixes
-tag introduced.
+Yes, that's the trade-off: the alternative is a pool that can't be
+disabled anymore. A copy mode bind to such a queue in that window gets
+no traffic, as you say; I've left it like that.
