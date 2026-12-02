@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796241607;
-	b=cRAJew5Tbtk/CTJ+CZOhI0/gEsYIIffaKrBrTXz93vEf5YAnAALhtWMUh6m5OpVZTq7Q
-	 5p24Gug/Ump0xj3lJSNGdxCADG4MazcY3/TdpQYDd4CQfPMV9ctoqiXuD52qbPZoKcP91
-	 Ksranv336ExlK1QP1V1zpwkaWyhwdNqRPLg9RTmBr2RBsdbG46xf+88EA2Va/Un7NyQ+S
-	 39R85DfXh0roHcE6u7oB4AN+nTrWO2Mq5fVx8SBnFwTPUecuusK0HvCduloAah4GkQ+88
-	 smCkM9TTklEqhLO6xCcLJoQ1JVIwSeCgPhYQLRW/b27TSyclpk+NvTAWsEl3qaI1DLA==
+	t=1796241856;
+	b=BrZlSlCVARjdKaExPq4AtD72ntJKONYm4QZdo8bOCjdj1l9fYW0DP8NIag2vZhIfUJrc
+	 ituVRT/Rh5n22PcTIWTVSWhWeftZdAG7FB9tzmB9cBque1h3ohlfWe+45+50Yl4OypWQZ
+	 mqQECYxm+j2i06TCshGbt1BWTtNTMX+7V/R+f6oN2zkjZNuC64QJypiVSsIhW1Oeakyz7
+	 dLpionMTqKPf6zuCPWjJFXjS3Gwl+OWyWxVbnIFzKw9L2r+s1Ry6Olbxquzs8clpxLpE0
+	 a+Qtd3AGCYuxuBxk+Sy4Wf9qXeBY63uooBA2V230MS01rhB4bbhl+tgwdjiuHPlR/UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796241607;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=HvNtBqDCnQ6kg7CVVaqgLmMZXgsaEhFDvywdzCNvBMI=;
-	b=fbFuQmv/OM7diybdq0huUedsmjhqDNsMi4dP/iWtvsIukKVKNH/x6iF+UQIAKAqFIE44
-	 O3Ft3V3ipSYsUaHh+JZsYtPaA3bqA8N6Gs7ssM69ri35u1aqR18K0x4QXCdOC3ahh/E6A
-	 S8D5wmdLKWBbcDaKq3ribqSonogX0MF5QmW6X0Zxv5FE3JOpSyWhgUpGnSe7EmeNUiVwO
-	 r3WJj7VLpqkw9j5SZBQ/yNVHPUI0MQkD2G6Eaxuj3+Db1QDzTssERHIzHKU0k7LxF7/3w
-	 an2X+SEq3v+9FgoQkw2ePAZovA75BTtRD8Lapjk3QbrrFci9yeOXq/203B/Eo2Pie0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241856;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=x4dQZv4LjkDY43v0bHF7iZT7xdf+UeF9gQyp4hk2zH4=;
+	b=ULRe4mTY774eFdesfmxUx5qUcb2e0q0VYakFQqLGhmw6rgRDT3Kvzx9fHdDALIqSB7BE
+	 +nY06pnoA1kzwaoR9N75+e4QpZB5sDwCP98TcHJNIP9pXSnwILURG4uELWB7mNMzY5wr1
+	 fZ0gcjqr+grsUy2k+1NbLVqmTfTOPpelqiVEP9H8jzx1bX8FCrxk1RLfRPfidCT4OdxC7
+	 AqyLX9OKW5azV+BOPPctFALtePtI+1KCNWM2Qx0SrDfzkAWrcA00ioG2aoqQ43yDIecMB
+	 cLvp6DM3SDgtK7tHz1+4rzYisV4Bix1RVWeiN+bP4yg0xaCjQf4/xO8T65Rgk2DDoNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gA9gNwUY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AREfQEVW;
+	arc=none smtp.remote-ip=95.215.58.6
+Received: from mta1.migadu.com (out-6.mta1.migadu.com [95.215.58.6])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04C4606A32D;
-	Wed,  2 Dec 2026 20:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 549BA606A32C
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 20:04:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 549BA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gA9gNwUY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 448BE1F000C1;
-	Wed,  2 Dec 2026 20:00:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796241607;
-	bh=HvNtBqDCnQ6kg7CVVaqgLmMZXgsaEhFDvywdzCNvBMI=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=gA9gNwUYiylJ7Gg62skDEmzwuotkUyQDyMDd2ANniSv8XwP6ipEscbKUCm1fs/zrZ
-	 kPmI7rbdiIf8dumCxfI2DD7gDRhEzX8v2XPjUp5+lTQ0b76Hv+kwSjtGMIBMKWbZBs
-	 ngqHa8bBK1h8E2qCCC9cQUbqSoRf4TT65eS3kBdwi+0DKmbXj5can4sVkjokXb3ID1
-	 GG4R6cfEG2xqY4ncdGorBJHzAHoE5KMWM1f94l+cu7PunYc6LpovpcEe/KnoThBqaP
-	 ts3K8v3C44LQT8PVVc8EKKyhdsU/bOLgBa6bPDeoManLrWqE6i/+798LC/XgXuVRzG
-	 UgbIcbwMoVfjQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 347243808236;
-	Wed,  2 Dec 2026 20:00:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AREfQEVW
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=nM5+A1nXjSLbz5ntLmIzkTF8X+TAQ4v+s33UcKxNLbg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796241853; v=1; x=1796846653;
+ b=AREfQEVWJN0fzrEDOrFAXyOFZyv9+Git1Cx2T7ojjkDYcWk97uGG9l3Neyb+uGtLnSYBCtcx
+ wSyxidP8YHKgWgncOULd9vMgzOfqq4KK7Rk9cXeNqYgrwBTdIBfLqLrHbXfdZWJE2sWOeSqKqsl
+ cNjplMZzcqZ51U5uN0Sb6jsc=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4e23c070cac7c424;
+	Wed, 02 Dec 2026 20:04:13 +0000
+X-Mizu-Trace-ID: 4e23c070cac7c424
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <71419c88-4411-4962-946e-d01968e44cfe@linux.dev>
+Date: Wed, 2 Dec 2026 13:04:04 -0700
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -53,55 +58,77 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] percpu: do not put btf_type_tag on per-cpu variable
+ declarations
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: dennis@kernel.org, tj@kernel.org, cl@gentwo.org, chris@chrisdown.name,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org,
+ andrii@kernel.org, daniel@iogearbox.net, acme@kernel.org,
+ yonghong.song@linux.dev, eddyz87@gmail.com, martin.lau@linux.dev,
+ nathan@kernel.org, ndesaulniers@google.com, morbo@google.com,
+ justinstitt@google.com, llvm@lists.linux.dev
+References: <20261117220824.609017-1-vineet.gupta@linux.dev>
+ <20261202110336.89af512bf2a336c18e11556c@linux-foundation.org>
+ <DNAI9O880A4Z.3AT1X3EJ6KHCM@gmail.com>
+Content-Language: en-US
+From: Vineet Gupta <vineet.gupta@linux.dev>
+In-Reply-To: <DNAI9O880A4Z.3AT1X3EJ6KHCM@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next 0/4] bpf: Per-task recursion follow-ups for
- struct_ops and PREEMPT_RT
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179624160599.2156459.12272954690216623834.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 20:00:05 +0000
-References: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
-In-Reply-To: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
-To: Mike Bazov <mike.bazov@gmail.com>
-Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, martin.lau@linux.dev, eddyz87@gmail.com, memxor@gmail.com,
- song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
- john.fastabend@gmail.com, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
- jp.kobryn@linux.dev, linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org
 
-Hello:
+Hi,
 
-This series was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
+Some comments below, mostly for Alexei; Andrew you can ignore ;-)
 
-On Wed, 02 Dec 2026 15:15:12 +0200 you wrote:
-> Two follow-ups to "bpf: Check recursion per task for preemptible
-> programs", per Alexei's review [1].
-> 
-> Patch 1 fixes an existing hole: a struct_ops program with a private
-> stack can be the target of a tail call, which enters it past the
-> trampoline and its recursion check. The caller is a struct_ops program
-> of the same op without a private stack, so it has no recursion check,
-> and two tasks on one CPU can run the target on the same private stack.
-> Such a program is now refused as a prog array element.
-> 
-> [...]
+On 12/2/26 11:48 AM, Alexei Starovoitov wrote:
+> On Wed, Dec 02, 2026 at 11:03 AM Andrew Morton <akpm@linux-foundation.org> wrote:
+>> On Tue, 17 Nov 2026 14:08:24 -0800 Vineet Gupta <vineet.gupta@linux.dev> wrote:
+>>
+>>> and GCC warns:
+>>>
+>>> 	processor.h:232:36: warning: ignoring attributes applied to
+>>> 	'struct cpuinfo_x86' after definition [-Wattributes]
+>>>
+>>> which -Werror turns into a build failure.
+> It's a prep for GCC support.
+>
+>> Sorry, I've been hiding from this patch because I don't understand the
+>> BTF stuff at all :( Would it be more appropriate for a BPF person to
+>> handle this?
+> The BPF side is fine.
+> It's really GCC behavior. clang does fine as-is.
 
-Here is the summary with links:
-  - [bpf-next,1/4] bpf: Refuse struct_ops programs with a private stack in prog arrays
-    https://git.kernel.org/bpf/bpf-next/c/75f2b26fb752
-  - [bpf-next,2/4] bpf: Keep a per-CPU counter for marked programs on PREEMPT_RT
-    https://git.kernel.org/bpf/bpf-next/c/f496dc0c687c
-  - [bpf-next,3/4] selftests/bpf: Test private-stack struct_ops progs in prog arrays
-    https://git.kernel.org/bpf/bpf-next/c/17ab7b5f7cd1
-  - [bpf-next,4/4] selftests/bpf: Expect marked programs to drop B on PREEMPT_RT
-    https://git.kernel.org/bpf/bpf-next/c/d682d1b10033
+Because clang ignores the construct GCC warns about.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> It's arguable whether it's a gcc bug or correct behavior.
+> I feel the latter.
 
+A GCC bug was opened PR/128480 [1] to silent the warning but was 
+rejected won't fix, for the right reasons.
 
+The issue is btf_type_tag being applied to a variant of an aggregate.
+
+     struct mce { int status; };
+     extern __attribute__((btf_type_tag("percpu")))
+            __typeof__(struct mce) injectm;
+
+     $ gcc -c t.c
+     t.c:3:15: warning: ignoring attributes applied to 'struct mce' 
+after definition [-Wattributes]
+
+That warning is legit: In dwarf, every variant of an aggregate shares 
+one DIE, so a btf_type_tag on such a variant has nowhere to live and is 
+dropped. clang just does it silently, gcc complains.
+
+Thx,
+-Vineet
+
+[1] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128480
+
+>> otoh, Chris had a good look at the previous version so that and a few
+>> weeks of -next exposure is enough.
+> I think it better fits in Nick's build tree, since it's about GCC
+> and less about bpf/btf.
+> But if folks are fine I can take it into bpf-next.
