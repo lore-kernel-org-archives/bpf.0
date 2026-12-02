@@ -1,92 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225927;
-	b=pgl0KsRFYgqWcadZ0/bZqXLoU16KnklGgC5cXeMtAV+oNIHLGpUtMOfaVztetg2QnaTF
-	 +gz9Z/parY4tMbkfikb4oT2EEYuLymydiF+BjhIfzEqYgSFX3RHR7DHWoBebaxAh2iTBp
-	 1blnvU9yrpqbGavwAPkSflcqYlEswMx48ZNyRhFgrxkoByfulv9KYssUj/jBCHyVHJllf
-	 WHPq5QJ8SX8Mrn1BB6ZnTy0T3l9jZebN890gKpwRlOt+nxwhqpn4hoY9YWbOV7xz/8vkM
-	 AkWyVofxfLe350ccoBgjEjETm+d4EWhABxrXkxoLkrNfrvCxaiwL31AuKsEedBq9FfQ==
+	t=1796226021;
+	b=d5hRQTc3XeeqUO8rC+g78XCFAhf3KPXNz3/PXkPoBzYQ4mwW6AMV7pKuRizIFAhkPn8g
+	 +Sw35+FSqDRSPCPxYVS43t6m+JvdEXvMrmvsVDKRb4DodoFC05+sQfI0XuLzPMdL4vi+Y
+	 qEXNF6+RuDIOyHhDGvGPGTdcmsGjSg5FMUdyTegjZ5yOpyyGnFmU/Y9QfWy0UnNRDpw0A
+	 AyxJ31D6smeOOY1Ghuvo9Zmi+IwVlalUeIzCrf3dWa1E7jYtyIbWQIHiPcg+tHauJXuaD
+	 muvznqP32SPWejF8hAqh8wGF1My1Hkhd5aOhpAQqT60EXdtRzY1JGk57VECQyIMFztw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225927;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226021;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=fostsS8RWajumsOqEfAt9k6wsMmtU9XAcCGcD7z4Dt0=;
-	b=VvQSb2uQcIa+lWIxu1em/5NB7J1Px81kuboZdLfK550vUjnxELgf/HZnshBAGo9s2sjx
-	 Eyzyv7MDOZJcjRrHqOToVUYY9FQ/YLfVcG+Gyad6iKsPJ5HVrAogqEawx5LL/XlsQd5U/
-	 HG5i8OiiZEqZjXBT6vN4t6/khUZ/S8AIB4p3Y2RhH2V8Fv2SafolbKcxX6k8pzz3iVlCv
-	 1MxiV0sjGkOgGg0mub5+Kwj1FtAmvMFwESxq287JMixZlMD2er8actXFsTE5Z09ocAlOu
-	 NDMbrTY+AYIuaXE0Z1h3/6VLmFNKpGZGaePA80BWIId+UV0onbYxGjd9P4Bi6G1JEiQ==
+	bh=ShuRtq+MXcTTRQV0BWQFDZPOPfPo/kxf05f3puHZt28=;
+	b=vNH60scOc0g6NkEAdoyXKwTMzmA9rb+V4LOwjnNIuk/EtY511cKRbYsvrSrw8pFHg+Tj
+	 8iM/HJtgkLL7e6ycwy04j0HiiP1ZVY5eY4cvA1HgtRQFd8EF7ZeyQ8QydB0Ms5MF9CN0v
+	 mA9dU/kCdBPS5eUwIjyf//dyXrs/WY9Yzngeoe7OAusMUfWJ61/28UK2vQwRsyLL/pmzB
+	 qjfcDvPJJT0j398d8bJSVojayUzDQF/Njm1e501c3H4oyT5NrHABmzTbbNEI4/2n5SmQw
+	 r26aczTWDyqNvk22lrMB8/AhvmMLdyMgqKQeeQdFruAV5Xy5DfsziWEQ103HSSoEdag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="ri/hpsUN";
-	arc=none smtp.remote-ip=95.215.58.27
-Received: from mta1.migadu.com (out-27.mta1.migadu.com [95.215.58.27])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vhZ0upQS;
+	arc=none smtp.remote-ip=91.218.175.236
+Received: from mta0.migadu.com (out-236.mta0.migadu.com [91.218.175.236])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA9DC606A337
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 15:38:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA9DC606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ADA5606A31A
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 15:40:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ADA5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ri/hpsUN
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vhZ0upQS
 X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Rixp4i8VGXrqRuN6maU4Px5ONTi0DXwMur0osUJeAbE=;
+DKIM-Signature: a=rsa-sha256; bh=peFXaORro6/CU/Sjvy7RSEXyqBXJHylrGXFe2IBe0t4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796225924; v=1; x=1796830724;
- b=ri/hpsUN4ZbpY7a+fNIPh9G6VEiglG7v3E6f3pd/lqxsSX1iUKeRPplotB/O/Wq6YSH1Vow1
- 1TjRfdYRCV9mv9u/lI0CXazISZ6CiEJVs3SdThKDQXR9s9Ub81Ezxc/tvHFr9rGG7BcgR/mcXs5
- urKQS4k7ZttbTFq5fIknV2Ys=
+ t=1796226018; v=1; x=1796830818;
+ b=vhZ0upQSqFDTGtuvUJBtSNeMHvefjVUaLKhnSyWN6Bl/VQCzFoo4X7x89GdpLIQ6HUfxFA44
+ XReiwSY1cQcsPLhzEX1rLE9Q/rJ2z++jp9lRwSJGCYx9ZNw9s5FEjroSgMA+N741/39K9AIJaXY
+ rjtPHKxzM9J1YrfXFKlLvE2g=
 X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f4ad8306cf21f47e;
-	Wed, 02 Dec 2026 15:38:44 +0000
-X-Mizu-Trace-ID: f4ad8306cf21f47e
+Received: by smtp.migadu.com with ESMTPS id d8279b5142d67dea;
+	Wed, 02 Dec 2026 15:40:17 +0000
+X-Mizu-Trace-ID: d8279b5142d67dea
 X-Migadu-Flow: FLOW_OUT
-From: Leon Hwang <leon.hwang@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Shuah Khan <shuah@kernel.org>,
-	Leon Hwang <leon.hwang@linux.dev>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next 4/4] selftests/bpf: Test perf event and multi-probe link creation logs
-Date: Wed,  2 Dec 2026 23:37:39 +0800
-Message-ID: <20261202153739.57959-5-leon.hwang@linux.dev>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261202153739.57959-1-leon.hwang@linux.dev>
-References: <20261202153739.57959-1-leon.hwang@linux.dev>
+Message-ID: <a93e6c37-fa15-47fe-925e-995361884755@linux.dev>
+Date: Wed, 2 Dec 2026 23:40:14 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -96,103 +58,119 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf v3 1/9] bpf, sockmap: Fix copied_seq updates with
+ strparser
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+References: <20261202143337.400831-1-jiayuan.chen@linux.dev>
+ <20261202143337.400831-2-jiayuan.chen@linux.dev>
+ <sashiko-outbox-246031@kernel.org>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <sashiko-outbox-246031@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Check the link creation log for a perf event program with an invalid
-target fd and a tracepoint program targeting a software perf event.
 
-Exercise kprobe multi attachment without symbols or addresses and
-uprobe multi attachment without a path. Check the errno, diagnostic
-text and reported log size for each failure.
 
-Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
----
- .../selftests/bpf/prog_tests/link_log.c       | 46 ++++++++++++++++---
- 1 file changed, 39 insertions(+), 7 deletions(-)
+On 12/2/26 11:00 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] bpf, sockmap: double tp->copied_seq update in
+>   sk_psock_strp_read() on drop
+> --
+> 
+> commit be2f7daeee373229683cdb43d95e41c6b5f12935
+> Author: Jiayuan Chen <jiayuan.chen@linux.dev>
+> 
+> bpf, sockmap: Fix copied_seq updates with strparser
+> 
+> This commit updates tcp_bpf_recvmsg_parser() and tcp_bpf_strp_read_sock()
+> to advance tp->copied_seq by per-call deltas, restricts psock->ingress_bytes
+> accounting to sk_psock_skb_ingress_self(), and adjusts error and drop paths
+> in skmsg so strparser skbs are not double-counted.
+> 
+>> diff --git a/net/core/skmsg.c b/net/core/skmsg.c
+>> index 4089901a95812..5c730eb56bc06 100644
+>> --- a/net/core/skmsg.c
+>> +++ b/net/core/skmsg.c
+> 
+> [ ... ]
+> 
+>> @@ -1061,8 +1074,9 @@ static int sk_psock_verdict_apply(struct sk_psock *psock, struct sk_buff *skb,
+>>  	case __SK_DROP:
+>>  	default:
+>>  out_free:
+>> -		skb_bpf_redirect_clear(skb);
+>> +		/* tcp_eat_skb() checks the strparser bit, clear it after */
+>>  		tcp_eat_skb(psock->sk, skb);
+>> +		skb_bpf_redirect_clear(skb);
+>>  		sock_drop(psock->sk, skb);
+>>  	}
+> 
+> [Severity: Medium]
+> Can this double-count a dropped strparser skb in tp->copied_seq when
+> psock->progs.stream_verdict is NULL?
+> 
+> sk_psock_strp_read() only calls skb_bpf_set_strparser(skb) when prog is
+> non-NULL:
+> 
+> net/core/skmsg.c:sk_psock_strp_read() {
+> 	...
+> 	prog = READ_ONCE(psock->progs.stream_verdict);
+> 	if (likely(prog)) {
+> 		skb->sk = sk;
+> 		skb_dst_drop(skb);
+> 		skb_bpf_redirect_clear(skb);
+> 		ret = bpf_prog_run_pin_on_cpu(prog, skb);
+> 		skb_bpf_set_strparser(skb);
+> 		ret = sk_psock_map_verd(ret, skb_bpf_redirect_fetch(skb));
+> 		skb->sk = NULL;
+> 	}
+> 	sk_psock_verdict_apply(psock, skb, ret);
+> 	...
+> }
+> 
+> If the socket is removed from a sockmap while strparser work is running,
+> the two paths race because they synchronize on different locks:
+> 
+> CPU0                                  CPU1
+> do_strp_work()
+>   lock_sock(sk)
+>   ...
+>   tcp_bpf_strp_read_sock()
+>     tcp_read_sock_noack()
+>                                       sock_map_delete_elem()
+>                                         ...
+>                                         write_lock_bh(&sk->sk_callback_lock)
+>                                         sk_psock_stop_verdict()
+>                                           psock->progs.stream_verdict = NULL
+>       ...
+>       sk_psock_strp_read()
+>         prog == NULL
+>         sk_psock_verdict_apply(..., __SK_DROP)
+>           tcp_eat_skb()
+>             tp->copied_seq += skb->len
+>     tp->copied_seq += psock->copied_seq - seq  <-- counted twice
+> 
+> Because BPF_F_STRPARSER is not set on skb when prog is NULL, tcp_eat_skb()
+> does not return early and adds skb->len to tp->copied_seq.
+> tcp_bpf_strp_read_sock() now adds its delta to tp->copied_seq instead of
+> overwriting it, advancing tp->copied_seq twice and pushing it ahead of
+> queued receive data or past tp->rcv_nxt.
+> 
+> Setting skb_bpf_set_strparser(skb) in sk_psock_strp_read() even when prog
+> is NULL (or before sk_psock_verdict_apply()) would ensure tcp_eat_skb()
+> skips the skb.
+> 
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/link_log.c b/tools/testing/selftests/bpf/prog_tests/link_log.c
-index 8a05d6c48d9b..73a5e876ea2b 100644
---- a/tools/testing/selftests/bpf/prog_tests/link_log.c
-+++ b/tools/testing/selftests/bpf/prog_tests/link_log.c
-@@ -21,6 +21,15 @@ static const struct link_log_case {
- 	  { .iter.len = sizeof(union bpf_iter_link_info) }, -EINVAL, "iter_info_len" },
- 	{ "cgroup", BPF_PROG_TYPE_CGROUP_SKB, BPF_CGROUP_INET_EGRESS, NULL,
- 	  { .cgroup.expected_revision = 2 }, -ESTALE, "revision" },
-+	{ "perf_event", BPF_PROG_TYPE_PERF_EVENT, BPF_PERF_EVENT, NULL,
-+	  {}, -EBADF, "Invalid target_fd" },
-+	{ "tracepoint", BPF_PROG_TYPE_TRACEPOINT, BPF_PERF_EVENT, NULL,
-+	  {}, -EINVAL, "Prog type must be BPF_PROG_TYPE_PERF_EVENT" },
-+	{ "kprobe_multi", BPF_PROG_TYPE_KPROBE, BPF_TRACE_KPROBE_MULTI, NULL,
-+	  { .kprobe_multi.cnt = 1 }, -EINVAL, "Exactly one of kprobe_multi.addrs" },
-+	{ "uprobe_multi", BPF_PROG_TYPE_KPROBE, BPF_TRACE_UPROBE_MULTI, NULL,
-+	  { .uprobe_multi = { .cnt = 1, .offsets = (const unsigned long[]){ 0 } } },
-+	  -EINVAL, "uprobe_multi.path must be set" },
- };
- 
- static void run_test(const struct link_log_case *test)
-@@ -30,7 +39,8 @@ static void run_test(const struct link_log_case *test)
- 		BPF_EXIT_INSN(),
- 	};
- 	struct bpf_link_create_opts opts = test->opts;
--	int prog_fd, fd, btf_id, cg = -1;
-+	int prog_fd, fd, btf_id, target_fd;
-+	bool close_target_fd = false;
- 	LIBBPF_OPTS(bpf_prog_load_opts, load_opts,
- 		    .expected_attach_type = test->attach_type,
- 	);
-@@ -53,15 +63,37 @@ static void run_test(const struct link_log_case *test)
- 	if (!ASSERT_OK_FD(prog_fd, "bpf_prog_load"))
- 		return;
- 
--	if (test->type == BPF_PROG_TYPE_CGROUP_SKB) {
--		cg = test__join_cgroup("/link_log");
--		if (!ASSERT_OK_FD(cg, "join_cgroup"))
-+	switch (test->type) {
-+	case BPF_PROG_TYPE_CGROUP_SKB:
-+		target_fd = test__join_cgroup("/link_log");
-+		if (!ASSERT_OK_FD(target_fd, "join_cgroup"))
- 			goto out;
-+		close_target_fd = true;
-+		break;
-+	case BPF_PROG_TYPE_TRACEPOINT: {
-+		struct perf_event_attr attr = {
-+			.type = PERF_TYPE_SOFTWARE,
-+			.config = PERF_COUNT_SW_DUMMY,
-+			.size = sizeof(attr),
-+		};
-+
-+		target_fd = syscall(__NR_perf_event_open, &attr, 0, -1, -1, PERF_FLAG_FD_CLOEXEC);
-+		if (!ASSERT_OK_FD(target_fd, "perf_event_open"))
-+			goto out;
-+		close_target_fd = true;
-+		break;
-+	}
-+	case BPF_PROG_TYPE_PERF_EVENT:
-+		target_fd = -1;
-+		break;
-+	default:
-+		target_fd = 0;
-+		break;
- 	}
- 
- 	opts.sz = sizeof(opts);
- 	opts.log_opts = &log_opts;
--	fd = bpf_link_create(prog_fd, cg < 0 ? 0 : cg, test->attach_type, &opts);
-+	fd = bpf_link_create(prog_fd, target_fd, test->attach_type, &opts);
- 	if (fd >= 0)
- 		close(fd);
- 
-@@ -69,8 +101,8 @@ static void run_test(const struct link_log_case *test)
- 	ASSERT_HAS_SUBSTR(buf, test->msg, "log");
- 	ASSERT_EQ(log_opts.true_size, strlen(buf) + 1, "true_size");
- 
--	if (cg >= 0)
--		close(cg);
-+	if (close_target_fd)
-+		close(target_fd);
- out:
- 	close(prog_fd);
- }
--- 
-2.55.0
+
+Yes, but only when the socket is deleted from the map while the
+strparser work is in the middle of a read. That window is much smaller
+than what this patch fixes, where copied_seq goes wrong as soon as the
+parser runs twice before a read. I can fix it in a follow-up rather than
+respin the series for it.
+
+
+Alternatively, I'm planning retire strparser with sockmap in bpf-next.
+
 
