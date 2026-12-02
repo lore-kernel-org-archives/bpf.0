@@ -1,79 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218400;
-	b=kiJa1g8o5hDb/60QXyQzSBqMTUMGuWBs7mUuMUT+rDu8jgKQNm/lGv0gj1vYUh6GveDV
-	 hILOI4C1yHgeyVzXprrnHNgZycuV+hM4zqD8wcFCnvaNYTjtnrvMwWsJ+jKzjEzSeLSiw
-	 u6GFacwW++LAbnsV3Cij/dyvhde5eeG3lTt4yLzQTh3BV3LJe+SWD+nNl39HgGMSmzW48
-	 UxdMExuCEvKRQYZwyeGJ/CMRRmmfGpMK72oRSAnSvn0e2Odk/W7U3H4DIhmOtl/POTonh
-	 aVPxMqKkejrKvtpKdSGk80mTSfTrFUyuMy0PaJnXHB3Ncc7TIf8wmhB3q38pj2dzFbA==
+	t=1796218687;
+	b=WG7JyCkiO72C+SUyPHv2SI2XVDaYsEMRljDkVeUuW1jbqSI1auIQUTL8nqpbUP0E0zFs
+	 H9xxuvcYLeqcyJk5qdOPKonp/Tbr+wo58UaLritZxadzDMcBL91vM3Rr4hlHRf32TUuQw
+	 h8sEvoDxrSuN6mGYX7TTNM9lJsFbxrYXI96ydiWwj7mrYwQ8MW0aOc34u53lQCGy6MYrU
+	 jD2DK6OB6cgRROJxhLL5CJoUjiSNXKUw7Ruy8HlF38VEGltRZ4Wg8sfyE+N2N70l7EguL
+	 hcw5DArtxW4wpmFrAUYodwTSp4GWsKxZ+aYZCxMz8iQJPDI2UAt65/w2ODS9vobBZMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218400;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=WeM1VafyU081F26uQua432FKgi3xVR7OO1ip5I2sLf4=;
-	b=uFnBLWBLo1+Dq16vpa8hwneGTGaBcO15mHBqc2mod7RQva9Z43fK+ZpukihUNNjBFMh6
-	 1XS+QuaFtfF4Vcd5Mx/9mGe36k4omLIUdH6POzk8cGNOPAO4bpvu01lmdJmxL8junYhVO
-	 /GAKdz0aOUyJYWIHiYua2t1B4gIF1NNmaw63LLGBjDRQOCQafmer0exVTEYz0+ngxDS5V
-	 fnTysDmW2x643+ATGQyuL0Kp5W8BgUJphBSbMmuL1Oa5LdXwY3KzBKrEGnEZPMNEtyqxb
-	 BJCCoFIXbEVp/XNZXEK8fVsMJvH/gSZ0vPkWPjsFvV5GVFRZ7qwDECohnQqBsSeHF5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218687;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=bYDEqW4ghX8Z8Y02pDI2mG5AhTEZy1c9Z6PcyOJbQ7Q=;
+	b=rDoHyLUfPfIehN2V9STguquMJc3JfB8FJSHqm6ZMkWWPiDq2wwiA/T5t/D/RMoZMk9er
+	 RIj2z0TWUo6pStrJbU+3znUxx1HhqxiBdoaa81PU5bbRk3iAS1URG9AzFc+BRXTcmjoeo
+	 I41lX2ZMVOMU36rddVymuiFgdxdmFG5GbyXDAY8HpUMG+I2phAsP2YBOGxD1cJV4tFmG2
+	 VXk3gfDJjrNlbJ8qpp5OeTsxWHXYPGYBdBYDCubtrKbFH5yMfZodMVjXJdLxaZgGcSpUV
+	 d4TkHY7HzypoTpgtPaTqeU8OS2q/23hqc+lXyaACRu3MWSMBnqof5ASnPpHls692phg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=s9+loznD;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=okuPdYg5;
+	arc=none smtp.remote-ip=209.85.161.42
+Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D17E606A31A;
-	Wed,  2 Dec 2026 13:33:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D17E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E066A606A31A
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 13:38:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E066A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=s9+loznD
-Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 0CD5D12032B;
-	Wed,  2 Dec 2026 13:33:14 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id 744D620011;
-	Wed,  2 Dec 2026 13:33:00 +0000 (UTC)
-Date: Wed, 2 Dec 2026 08:32:59 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: James Houghton <jthoughton@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro
- <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Sean
- Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
- Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, David
- Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
- Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, x86@kernel.org, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Paul Walmsley
- <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
- <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>, Chris
- Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen
- <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>,
- David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko
- <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
- Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, Matt Bobrowski
- <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, Arnaldo
- Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
- linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Subject: Re: [PATCH v2 07/12] tracing: Don't read user memory without an mm
-Message-ID: <20261202083259.6a20484c@gandalf.local.home>
-In-Reply-To: <20261202023920.595207-8-jthoughton@google.com>
-References: <20261202023920.595207-1-jthoughton@google.com>
-	<20261202023920.595207-8-jthoughton@google.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=okuPdYg5
+Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71af0656bedso7975047eaf.0
+        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 05:38:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796218686; x=1796823486; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bYDEqW4ghX8Z8Y02pDI2mG5AhTEZy1c9Z6PcyOJbQ7Q=;
+        b=okuPdYg5qXDnH2RCzjYcZpiebLup0Y/pqNyjXMHHhZHv0OYCPF+oQX6AKFPLnpuBcR
+         Sbc68VaOiryGTlDZM9NsiYCwKWPFsIfh12kGF0QFY+DHMS+S9y8Bah6C9Vw0ES35YTc6
+         waYxS+rw0Lu3kBqWvwBFmyQ8bYNYPTnNkPpABY6tXqgBFQP8CO5AzB1GTHJglrHexEWH
+         tqPybxd2MSpp+6f/fx9WZH3nhr7bjsxqUVUrLI5gDFFKc8tcfr27C4VodUMfQAtvlSIH
+         7bMgtlcj1Jeub+Z1U9Ujz9avGxi/Uf749vb3B8yDmX9Jo8D8OLQQ2WEY0BzPytMq+SK7
+         mRdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796218686; x=1796823486;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bYDEqW4ghX8Z8Y02pDI2mG5AhTEZy1c9Z6PcyOJbQ7Q=;
+        b=sYjv/cSvtEVMIYAEvTgC8xpmoPw7nSDx++QFxhXpPPo5ycYwujwvj6kQRTwUrbYu39
+         +i2hRaK7gXj2ucgCAskwICullsz6JhIM0mA9WQ/ka+PKjCjtLVYTI0znVqBExhLCry4+
+         7YFRtCVij5KAv+o8OZbTUy5iES4O4pKzQvgsX1AkBkL13KftH2JhmTCiZbarZIITuE6f
+         GavAjcjHyjq+tqWpi/qVnSJd5gFi2RaTJcEPYv0sDqhSItKtOws2QrTwXfofh3SIjj+/
+         k3TTa7Uqudlqu9aDvRuE0kuHzfN+kOfuQLWnG9hci+3SES2AfU7kbAooBjMRwfpE+dSb
+         IJ+w==
+X-Forwarded-Encrypted: i=1; AL+hErF5MbHjtSMYlOvJTQGx/gtIX66enVPkN4RQb/fTkww7svd/7ekB2RNsiL/pq9WUof1V6VE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/oR1OUvTttpgUNk7LYjdMQ6AkAIoLHn8iIlqNRFxB8o5m7HJ0
+	/QEeuQ19MW1EYGHuQda1GqqIkvo0h16QwVqUpqJ/CKwEZYKJGqy9AE8eDtfQoA==
+X-Gm-Gg: AZFdTZfUEkuZHzVcw811Va2165nsI8baSAOjf4bqoPOXo7/5Zq7KmzSocw/NtSdMvXQ
+	Sqg/0RxsxsCA5Zw6gkoBAd2NCzZTslzFS6y/pAfq521yMT2AjHNXcIoBWrt+pQm7Rw24JmHYqsD
+	MZIVNOyvzNfaM1xPL8h5q+TuktJCUx1gO9YOHec2CNTxC6Bf9tFH5r4Gtl0zUyjFFt2kJbXFwYD
+	pjncjlF5dL8OWsWplE3MNqWDLlhw+/j8DbwiP2HFFWUP8CgNKrLWfmOzffawCQ3/wAiYXmfIWqf
+	JsFRWH05N5tYR5b7h9CyqA1R3j8AgunV1FBGRKtMJDM0rFoMa8u9mErD5RefRd7OH0XX9XrnzG9
+	z5cTlu8oex/czqTebymaiPzS+5HgD3tInEumQwIjdueQu7sDy4cRX0xwWl5PLLV3Dzfi33fsFIj
+	6297oluK8RSUci8z0pCQMWT1l0cgQwd8uRRritmYrpLHM/Y4Ll1bfIsQq5hVTJMaVXKHJeO3L+G
+	WkMY6YuXnsdVdzw9JCcEBOZvWv2rlnWkLVtby5Dr8pROyJkA72gkVaoS9H6n9rimTiPh73DR+Kh
+	N/YDHyConwzPsZNSF5JvxPTniAzKnsX1W5Lgl+ltYO9CfXMvx7WSTHnEE1Hhg6ZELCujqeHeca4
+	qob/my5WpNUdLRxtLbwzhLL3MeVPc2tA8zg==
+X-Received: by 2002:a05:6820:612:b0:71a:fec1:da41 with SMTP id 006d021491bc7-71b3945ba43mr36260046eaf.37.1796218215719;
+        Wed, 02 Dec 2026 05:30:15 -0800 (PST)
+Received: from localhost ([153.61.198.244])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b38015c51sm27981744eaf.3.2026.12.02.05.30.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 05:30:14 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 13:30:13 +0000
+Message-Id: <DNAA7RLT27AR.KPCWOLENYXM0@gmail.com>
+To: <anhnh.4work@gmail.com>, "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>
+Cc: "John Fastabend" <john.fastabend@gmail.com>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Martin
+ KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong
+ Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "Barret Rhoden" <brho@google.com>,
+ <bpf@vger.kernel.org>
+Subject: Re: [PATCH bpf] bpf: Drop the write-active count when a writable
+ arena mapping closes
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+In-Reply-To: <20261202-kbug-l1940-v1-1-1900cafbae10@gmail.com>
+References: <20261202-kbug-l1940-v1-1-1900cafbae10@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -83,47 +107,13 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 744D620011
-X-Stat-Signature: wzugs7xuad5kfzjkauh7wfc94fk64ioe
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19MRORN6/8+1a4i4bqG8fwkcD3Xf0wZPEw=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=WeM1VafyU081F26uQua432FKgi3xVR7OO1ip5I2sLf4=; b=s9+loznDyGSJ9jaNFlatjjsk4X99OuMMP6j4/NUNAqYSoYAvLTmTbjavJu/QbqaLTmiKz5dXbyVBM+WcK1qEpOy8SYcQmdCeRwYG2CnQRGs6CknrmIzpb6VgMp2qm9NKVMKQZGPdmrNW+2/pdTlEwMF5RaEAOsB5yA13TSXSuMs=
-X-HE-Tag: 1796218380-486511
-X-HE-Meta: U2FsdGVkX1+mbVAGsuSbuB06S6ngxVQulKjCKCWIPlVBs0cDG38L9kzvXJaw12Qa5x+nqtumE00qPr35US20Xi9Fm72HsobkBMSUudPBic2t5cMrDBDDNr1X2nJb26PFtEvREJtZD5f5lYZEnRmlZ9JtVsOHNHjt2HQ9f0U9wSmHjxNhuVEqLSXMrwS1ckMYno/8VIs8JIMDk4wdL/sLx9Y8N/wdXy54q8UpAkcrtcsqR19uSJ2wEgIuu+NeJJucGMkZT1b3TFIo99qsKKE+cThxwmNJ/m8h1YFqmHbltlywUlhafVRQZz7UkMkrF+nDOZA/JeA84DOIsWAtJTFkVP2ON4YuN42y
 
-On Wed,  2 Dec 2026 02:39:14 +0000
-James Houghton <jthoughton@google.com> wrote:
+On Tue, Dec 01, 2026 at 11:00 PM Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org> wrote:
+> As a result, once an arena was mmap()ed with PROT_WRITE, map->writecnt
+> stays elevated after munmap() and BPF_MAP_FREEZE on that arena fails
+> with -EBUSY for the rest of the map's lifetime.
 
->  #ifdef CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
-> -		if ((unsigned long)str_val < TASK_SIZE)
-> -			ret = strncpy_from_user_nofault(str_field, (const void __user *)str_val, STR_VAR_LEN_MAX);
-> -		else
-> +		if ((unsigned long)str_val < TASK_SIZE) {
-> +			/*
-> +			 * Synthetic events may fire in any context, including
-> +			 * kernel threads, which have no user memory to read.
-> +			 */
-> +			if (unlikely(!current->mm))
-> +				ret = -EFAULT;
-> +			else
-> +				ret = strncpy_from_user_nofault(str_field,
-> +						(const void __user *)str_val,
-> +						STR_VAR_LEN_MAX);
-> +		} else
->  #endif
+The count is off, but nothing is broken.
+The freeze has no meaning for an arena.
 
-Instead of adding all these crazy checks, and then we need to play
-whack-a-mole when we add a new one that triggers the warning, can't you add
-a helper function for this?
-
-	strncpy_from_user_trace_nofault()?
-
-Where it can be used by places that do not care if there's an current->mm or not.
-
-If you are reading user space for tracing purposes, it may be done from a
-kernel thread too, and that's not a bug. It should simply return -EFAULT.
-
--- Steve
+pw-bot: cr
