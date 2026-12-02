@@ -1,73 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179999;
-	b=S/tJ29v0nbaQDRgCFsR9wDkCTIo+KM/gMIi5CUrU3IEVbwqjS+ffRerjLVkQyufk44Dy
-	 7G/6sGY+992YODoG9WN0VyMbkYqKN/yxrfpKWeFathG8RmezatQNBeI41CWuh7hgZ3QB1
-	 zqAR0FEgvQe/wgWsCfpI+wzYH4o8vz00iv2DeRqXD1yh9RxrBKm5TaoOo4DXX5lCjCTPk
-	 CiOiAmSy0MT961a1BkFsIh8YkO6QiDJIxi+3dFEiHhmaNe9elRlo0mRbTXjJVrX0j0vmA
-	 oSin2Lf4thC4CwJo8Q7JAd4zOQEQp8jcNtc3MAOhPGzx8cRTlOsMKw7kBmkrHchyyJA==
+	t=1796181587;
+	b=fixfA1000KAMvqUB6Jz6aQfUpqLB40PEXH276vfMV52sHgtpEy7hapcugYt+7tYelyr8
+	 6nGibThYfsxjZt2NHdOxU1P6DLMWbkqqcHEs7HUNFcYY1cYO0CC9/Y4J5H+5TtvhdAW3N
+	 2U7ga8Z4IFd4XDS6a1qpyC9PryombW+Er0/e2Qv7zckA08CRZGmFlH9wWazoli2BCkzLE
+	 8zJwbj5/WUgHvcj8jyiyi7LbtSp53mZfld6pP5lB++hOTT5rJbZzkQRqvoJCDo397I+WG
+	 nBp3UzivORdhFaZVwYax52uVJUuMq/4/BRU8r/1WhoHFUgIEwTdwxvpyVALrOgnwtvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179999;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=T3RdDELmj3dHIv1GotMlOf9EDV5GFRy5zD5wuWQAj3w=;
-	b=jTpGOOhksMjm1oXcoPIRdiyC7U2xP/IspNgZ9TDYGriDZ6pbQQ6SAlsj/BElTzvRgEPb
-	 CmkGwLS946+YYEBsI3b1olxgzGTElHvVuVS7FCsOAJR8mQFmjMQS9hcp4q/TJaPzVIlAW
-	 PwsMfMt1DrG/3DHGA1gYcwQPYKUSqidkaLgbgy8t3fGJBbzlX/wWXVP7UtOsK9hUiBQnh
-	 +mnNKPUHJI5vASaFJ6vgnuSDpFcAa6I3cl4w5+GhbWlLBfKB5tegqDRRIQOUlHKKHX1aB
-	 dMIyKyoSQ2OM9CUYblL/zpKZwlId+4MV4FAP6EwogixK0bX/mJYmXwa102fCPcVk6zQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181587;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=zl+fBYSES9sXol/IEOk6s0xHNO2Vk6ZOFheLoRhXxVI=;
+	b=llf9S9jNmSYhb4jBzrfZc4jGELxsi9LmAjfLRpa/dM6NVq0hcTkBxqOr1KAbdXIXlP1x
+	 8/26BJsxwjr8kZrp3nzhVzVIimN1SOH4fatlOYs2ugZt5U/UwUJJJhTtqwpfDExBu/ePa
+	 4CBOBk8T2tVEkOb8Vz+dGDsfWTM6LAw/xRzNXfALORnFMzwELc6rXU06fzHX/F/KfdZ4g
+	 XyRlqbu69Gv5DVrJfK38Vy+v8Vg+0amN95n/Z9anw4fK4KFFHGUQxn4xMHBgT8zUKid9c
+	 pf9Xj0H/a6yeyJrl2iWaI55wO9PRNVvQp2goLZPd7iuApOhhd6CllCnW/6fD3hsjyWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JA/2MOfn";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GgIB/Vdm";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B939606A31A;
-	Wed,  2 Dec 2026 02:53:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89DA3606A32A;
+	Wed,  2 Dec 2026 03:19:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JA/2MOfn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56C081F000C1;
-	Wed,  2 Dec 2026 02:53:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgIB/Vdm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD12C1F00893;
+	Wed,  2 Dec 2026 03:19:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796179999;
-	bh=T3RdDELmj3dHIv1GotMlOf9EDV5GFRy5zD5wuWQAj3w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JA/2MOfnOqdRy+1Xh0P7WsjCR+Q/Z49Hg7Tlg7YyehSgItZ9WKEwmZo/Sw/fVcQOr
-	 KzqbjyzLqL5bUwxtT+Ft4r0tjqVA10njRFci801mIjh0sRCeya2MJKGqdJ3k4IqMfu
-	 O/bsG/STxmdLrM1vB2mVpycyayKB+NKWI8lf8yjOyNPrx7iB8EoaLe7yWaYDn5kaUK
-	 kLhAFVXAarzmRiq+j/sA+QSvNUa6zuoKZkBbesOeNQK2VspMf4GRkrjz3vtb0/8XcH
-	 F9YA6bt+qzLNSM5GK4onS66x01ahdx6eSwQRSwRwdiCh4tWO3kYIe+KaIn3Re9zMf2
-	 jOHWWuoju6HLQ==
-Message-ID: <sashiko-outbox-244732@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 10/12] uaccess: Refuse and warn in access_ok() when
- current->mm is NULL
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Houghton" <jthoughton@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Arnd Bergmann" <arnd@arndb.de>
-Cc: "Sean Christopherson" <seanjc@google.com>, "Paolo Bonzini" <pbonzini@redhat.com>, "Jim
- Mattson" <jmattson@google.com>, "Jens Axboe" <axboe@kernel.dk>, "David
- Hildenbrand" <david@kernel.org>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "Catalin
- Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>, "Paul
- Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert
- Ou" <aou@eecs.berkeley.edu>, "Madhavan Srinivasan" <maddy@linux.ibm.com>, "Chris
- Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>, "Dinh
- Nguyen" <dinguyen@kernel.org>, "Simon Schuster" <schuster.simon@siemens-energy.com>, "David
- Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "KP
- Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>, "Peter
- Zijlstra" <peterz@infradead.org>, "Arnaldo Carvalho de Melo" <acme@kernel.org>, "Namhyung
- Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, dsterba@suse.cz
-In-Reply-To: <20261202023920.595207-11-jthoughton@google.com>
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-11-jthoughton@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 02:53:16 +0000
+	s=k20260515; t=1796181587;
+	bh=zl+fBYSES9sXol/IEOk6s0xHNO2Vk6ZOFheLoRhXxVI=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=GgIB/VdmQ1Ruvasmjy3mGDZusCOIQV1ljhZbywSmp59LOtBGaJ6PdCRM4UrUuaygI
+	 OrpBiFOR15f+5I7og0K0VYzHaDhMoykqfY3GjTJO4EFSSS7hJxJzftmTUvZgUpDY79
+	 A6lTP85aoc85Cs7/Au5w2yJqTlfiIj8V4JkJeb/LkC6rsSK8CcgQUwuLBH4Jocrmu8
+	 5n/QLa4pMe8LRQ3fD1cRK/mu+Hl2P/aNTuBJSdD09XLRYd5fk18Uj0ZmVZg1NE5GPU
+	 5vt+G7KH77cx062r60OIXm7V7nmnCt6nOU5g8tx5F50pxEO1RBVPS6eB1RD0NgjlV4
+	 obMprbWsqF90A==
+Content-Type: multipart/mixed; boundary="===============2987370516826855286=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -76,76 +48,132 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Message-Id: <512e79b4496e5fce49ead171f27601bf869950e7ae54704276e47ff50a2963e2@mail.kernel.org>
+In-Reply-To: <20261202023506.35176-2-kmehltretter@gmail.com>
+References: <20261202023506.35176-2-kmehltretter@gmail.com>
+Subject: Re: [RFC PATCH v3 1/2] bpf: Move arena allocations and frees outside arena->spinlock
+From: bot+bpf-ci@kernel.org
+To: kmehltretter@gmail.com,bigeasy@linutronix.de,ast@kernel.org,vbabka@kernel.org
+Cc: kmehltretter@gmail.com,harry@kernel.org,akpm@linux-foundation.org,peterz@infradead.org,tglx@linutronix.de,daniel@iogearbox.net,andrii@kernel.org,martin.lau@linux.dev,eddyz87@gmail.com,memxor@gmail.com,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,ameryhung@gmail.com,david@kernel.org,ljs@kernel.org,liam@infradead.org,rppt@kernel.org,surenb@google.com,mhocko@suse.com,swarajgaikwad1925@gmail.com,clrkwllms@kernel.org,rostedt@goodmis.org,bpf@vger.kernel.org,linux-mm@kvack.org,linux-rt-devel@lists.linux.dev,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed,  2 Dec 2026 03:19:43 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] perf: arm_brbe: false WARN and broken filtering in
-  filter_branch_privilege()
---
+--===============2987370516826855286==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit c51cfe7734b475135fde7076d5f8a8f55775551a
-Author: James Houghton <jthoughton@google.com>
+> bpf: Move arena allocations and frees outside arena->spinlock
 
-uaccess: Refuse and warn in access_ok() when current->mm is NULL
+TL;DR:
+- arena_alloc_pages() and arena_reserve_pages() now preallocate a spare node,
+  so they may return -ENOMEM or 0 on allocation failure where they previously
+  succeeded, including on PREEMPT_RT.
+- Possible extra alloc/free per arena allocation.
 
-This commit adds uaccess_without_mm() and updates access_ok() (and x86's
-clear_user()) to warn and fail when current->mm is NULL.
+> diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
+> --- a/kernel/bpf/arena.c
+> +++ b/kernel/bpf/arena.c
 
-> diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/ua=
-ccess.h
-> index 9f5bd9c69c249..6ce7d0fe3bf9c 100644
-> --- a/arch/arm64/include/asm/uaccess.h
-> +++ b/arch/arm64/include/asm/uaccess.h
-> @@ -17,6 +17,7 @@
->  #include <linux/bitops.h>
->  #include <linux/kasan-checks.h>
->  #include <linux/string.h>
-> +#include <linux/uaccess_mm.h>
-> =20
->  #include <asm/asm-extable.h>
->  #include <asm/cpufeature.h>
-> @@ -37,6 +38,9 @@ static inline int __access_ok(const void __user *ptr, u=
-nsigned long size);
->   */
->  static inline int access_ok(const void __user *addr, unsigned long size)
->  {
-> +	if (uaccess_without_mm())
-> +		return 0;
+[ ... ]
 
-[Severity: Medium]
-Does this cause a false WARN_ON_ONCE(!current->mm) and break branch
-privilege filtering in arm_brbe's filter_branch_privilege() when a PMU
-interrupt fires while current->mm is NULL?
+> @@ -886,6 +895,8 @@ static long arena_alloc_pages(struct bpf_arena *arena, long uaddr, long page_cnt
+>  			return 0;
+>  	}
+>  	bpf_map_memcg_enter(&arena->map, &old_memcg, &new_memcg);
+> +	if (range_tree_nodes_prepare(&range_nodes))
+> +		goto out_memcg;
+>
+>  	ret = bpf_alloc_pages(node_id, page_cnt, &pages, sleepable);
+>  	if (ret)
 
-From the PMU hardirq handler (armv8pmu_handle_irq() ->
-read_branch_records() -> brbe_read_filtered_entries() ->
-filter_branch_record()), filter_branch_privilege() uses access_ok() purely
-to classify branch record addresses without accessing user memory:
+When uaddr == 0, arena_adjust_tree() takes the range_tree_find() path and
+range_tree_clear() starts at the found node's rn_start, so the node is
+only trimmed or removed and the spare is never used:
 
-drivers/perf/arm_brbe.c:filter_branch_privilege() {
-	bool from_user =3D access_ok((void __user *)(unsigned long)entry->from, 4);
-	bool to_user =3D access_ok((void __user *)(unsigned long)entry->to, 4);
-	...
-	if (from_user =3D=3D to_user)
-		return ((entry->priv =3D=3D PERF_BR_PRIV_KERNEL) && !exclude_kernel) ||
-			((entry->priv =3D=3D PERF_BR_PRIV_USER) &&
-			 (branch_sample_type & PERF_SAMPLE_BRANCH_USER));
-	...
-	if (exclude_kernel) {
-		if (!from_user)
-			entry->from =3D 0;
-		if (!to_user)
-			entry->to =3D 0;
-	}
-}
+    ret = range_tree_find(&arena->rt, page_cnt);
+    ...
+    *pgoff = ret;
+    return range_tree_clear(&arena->rt, *pgoff, page_cnt, range_nodes);
 
-When a PMU overflow interrupt hits the idle task or a kernel thread during
-CPU-wide branch-stack profiling, current->mm is NULL.  Both access_ok()
-calls warn and return 0, so from_user =3D=3D to_user evaluates to true even=
- for
-cross-EL branch records, skipping the address zeroing of excluded user or
-kernel addresses.
+Before this patch that path allocated no range_node.  Now
+arena_alloc_pages() fails and returns 0 if kmalloc_nolock() fails here.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202023920.5952=
-07-1-jthoughton@google.com?part=3D10
+Can this regress a sleepable bpf_arena_alloc_pages(&arena, NULL, 1,
+NUMA_NO_NODE, 0) call?  If the map's memcg is at memory.max and the
+per-CPU obj stock has no bytes for this objcg, the kmalloc_nolock() charge
+goes through __memcg_slab_post_alloc_hook() -> __obj_cgroup_charge() ->
+try_charge_memcg(), where !gfpflags_allow_blocking() goes to nomem and the
+allocation returns NULL.
+
+Previously the same call reclaimed through bpf_alloc_page() with
+GFP_KERNEL | __GFP_ACCOUNT | __GFP_RETRY_MAYFAIL and then cleared the
+range without any kmalloc.  kmalloc_nolock() can also return NULL on
+trylock contention.
+
+This also adds a kmalloc_nolock()/kfree_nolock() pair to every arena
+allocation, including the arena stack allocation done by
+bpf_arena_stack_get().  Would it work to prepare the node only when
+uaddr != 0, since only the fixed-address path can split an interval?
+
+[ ... ]
+
+> @@ -1262,8 +1285,16 @@ static int arena_reserve_pages(struct bpf_arena *arena, long uaddr, u32 page_cnt
+>  	if (pgoff + page_cnt > page_cnt_max)
+>  		return -EINVAL;
+>
+> -	if (raw_res_spin_lock_irqsave(&arena->spinlock, flags))
+> -		return -EBUSY;
+> +	bpf_map_memcg_enter(&arena->map, &old_memcg, &new_memcg);
+> +	if (range_tree_nodes_prepare(&range_nodes)) {
+> +		ret = -ENOMEM;
+> +		goto out_memcg;
+> +	}
+> +
+> +	if (raw_res_spin_lock_irqsave(&arena->spinlock, flags)) {
+> +		ret = -EBUSY;
+> +		goto out_free_node;
+> +	}
+>
+>  	/* Cannot guard already allocated pages. */
+>  	ret = is_range_tree_set(&arena->rt, pgoff, page_cnt);
+
+Does this make arena_reserve_pages() fail with -ENOMEM for reservations
+that need no spare node?
+
+range_tree_clear() only consumes the spare when it splits an interval
+(rn->rn_start < start && rn->rn_last > last).  A reservation at either
+edge of a free interval only trims it.  For example, reserving the first N
+pages of a fresh arena, whose tree holds [0, max-1], takes the right side
+branch.  Before this patch such a reservation allocated nothing and could
+not fail for lack of memory.
+
+kmalloc_nolock() returns NULL without trying when can_spin_trylock() is
+false.  With the next patch in the series, e1c6badba891 ("mm: restrict
+can_spin_trylock() to preemptible context on PREEMPT_RT"), that covers
+every non-preemptible context on PREEMPT_RT.  bpf_arena_reserve_pages() is
+registered KF_SPINLOCK_SAFE, so a program may call it under bpf_spin_lock
+(IRQs off), and it can also be called from kprobe or tracepoint programs.
+On PREEMPT_RT in those contexts every reservation would then return
+-ENOMEM, including the edge-aligned ones, where without this patch only
+splitting reservations would fail.  On other configurations the same check
+adds a failure when the nolock trylock or the non-reclaiming __GFP_ACCOUNT
+charge fails.
+
+arena_free_range() in the same patch handles this differently: it calls
+range_tree_nodes_prepare() and ignores the result, so range_tree_set()
+fails only when it really needs the node.  Would doing the same here,
+dropping the check and letting range_tree_clear() report -ENOMEM, keep the
+old behaviour for non-splitting reservations?
+
+The same pattern in arena_alloc_pages() (the issue above) also puts a
+non-reclaiming kmalloc_nolock() ahead of the reclaiming bpf_alloc_page()
+for sleepable callers.
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46798506165
+--===============2987370516826855286==--
