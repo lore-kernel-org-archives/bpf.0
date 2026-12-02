@@ -1,117 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171396;
-	b=kbB6wTMB7jZ1HcIQJyF/l0ttYiWRNxkvBlxsKO9OEx1lmeKrQF88HkJmlgRa5NVrw7Sw
-	 ykFx0Pruqxea6nPZh8TOfCRnrq8Adb/ie383/r0hn/qXNhsKsghgK5gZyrF1COjotrxzG
-	 Yxt+CQwDMx/xf5iHvVzJG/pOHFsLkQetayYPvzHtWFzxRI8yY7sPolgq2xoWgY3Gtt/aW
-	 AZ+Po1iZoxrFnjgM3kkYpgHz/+LF2ZDx46nIe2NfMzoIoLdTXdFH+cZVOfmDs1ibyVFqq
-	 ob6rt/lbNs0dFQa0uMZ+VWrytaW/1JrYkQehV1JkNr9obPaXiF62Bbop8dNHFmD+boQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171396;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bjrCFZxtgKaJ2DNtDu8vb3/QMlWdiPnR2opdw94TP8M=;
-	b=ERBhBPYAya9lQKTdRf66D+3Qop6LK8tKet7h2O3sRKZ+PP6lAhFyZCCvF+r9aFtTWy6e
-	 yy0dY3sar/Xht8Xc1kpcnykNj+bW+0z2spHafwI9LYZqRkk3wHlTOdNd0OhsWX9Kb9VB1
-	 S/Z2DClkYJs88zvZj12lMgo+1WMbZ2HqLa656Mtn1CQZNTWog1RSfR2GIMdv6l0BeGPOn
-	 65YUUL+MMOXfivrAa1i6H8sSAfxj538TdxSm0S+2PTdG5IIh2k1pjFO+zBzou1Zv4NYYa
-	 Q6qLQR8pZBOlWXXQEVpiLBhj5i1rOdeDQpyNlDzPT1YMNnavZ5iKOwasx/7m/XFyWPA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BHPuL89Q;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cpIrBNGr;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796171520;
+	b=auAkwuMQTufL1D+QmFzC9zpVYtl/nZltnxQQXbRxzmGZ1bOetStbpRXSXGKo+cWA419q
+	 0kvEb/SkxV+M690Q1/H0ln329UEW+xUk4E+48LsieJF6Bxe1JyRKugGzUuugi+PgEKk/g
+	 VoNYmPJeylTuEZZcJ4F9587tuyyMR0trd4Aq+Nte4fNUshAM2rzSiXmCF15pHsc88pCkE
+	 cNsn6sdf6OhFY3qSdn0gGtjEMO4mlkwHAoCkwYMWhz+Gj+1Vy1uOLwGYew6t8QCXZTGoz
+	 eCoNCeEA2n6Goipun63NlrSakUm+xtO2/lYoFMyeHXQaeYrr9LXpNMHTmBpbgZa9oiQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171520;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=04RTsxgjiD5XpWjMdMVzSKEo6opvp9lZoSVfWu6jnmQ=;
+	b=O58KmxPHxmw2t25vPPPhJcwmleuO7SyTajKhrO+qiY4GcJsl5hmnamd1MZTIexSehaow
+	 lifpGwyKCmnYO7SB8at7+RT2Z2gTK8BgGgAVUAaG9ECWAY/2THjv/kpxXApHKp+StN4tI
+	 OC0FfkvHcq3TIP0uQoSVeyzZZpRFtUOLwnHE2wGEO69gzlvQVv+FFJpneoCT+HLcDppnG
+	 6R97cVXf1u18PN8xkp7pKtP+x9b1B5AG4bVeJv42uAUAyqBsGrgcYSXWkxe9HIxtk5l6l
+	 2CFONnpmoFueBw+FtPBc5yB96Et9Im4wJ45428tcRjY2R8t5xpFZy1WJcQ4zMi11nOQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X0Xx7vno;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BF64606A31A
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 00:29:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BF64606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0527F606A320
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 00:31:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0527F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BHPuL89Q;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cpIrBNGr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796171394;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bjrCFZxtgKaJ2DNtDu8vb3/QMlWdiPnR2opdw94TP8M=;
-	b=BHPuL89QK973VMLDO4SC6W1jIhfFvs6brPf8EC6vxhDrXurwORcJOEdGrkNjVD8Q/hv2mj
-	OunkS/f61u/cgL5OtTh7oi3j8wiwANFeR/nfMTsxIrw5VH6sYXmGPMz3cbXwPJq63DJ1ou
-	y1zTOiiGTFbiupr60ynV5BGrXHRtWb4=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-412-57CYoj1uM0GydRlDzM1wQQ-1; Wed, 2 Dec 2026 00:29:52 +0000
-X-MC-Unique: 57CYoj1uM0GydRlDzM1wQQ-1
-X-Mimecast-MFC-AGG-ID: 57CYoj1uM0GydRlDzM1wQQ_1796171391
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-49953abe51fso88622135e9.1
-        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 16:29:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X0Xx7vno
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c51a14bd405so945726666b.2
+        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 16:31:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796171518; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rNoamsMYZOixzjzyH4h95UaslzbUrdHCz3PNDz9C71YajBRY7el26UPQluCY4zxvj2
+         YCzoifi8SVbWBxmsjom4DWfGZsUbWxcXtv1Fr0KuB4Ogd4xoq9l/aNDlQ4i1ZPIsRfNw
+         dbAXgU7dAPjsWU+NZ9uCs36TDxq2DdthyEFGK8Z0ACFnCGCwzk3iHR719WuNCsy4jErv
+         nDyT2imp4Rne0YRraVaHiWwZ11NqI8qo2havt1s0A/N6tNkrR1lGC+U+ng5iw+Mz4xCG
+         2Kw4/Jyz+qidg3xvOnGobEptahHlLxnVGy9kVzLozYjmg2C68xVrRzdd+SfFElHkzSX2
+         uWHg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=04RTsxgjiD5XpWjMdMVzSKEo6opvp9lZoSVfWu6jnmQ=;
+        fh=7oD5Q4OvqIf07RV1t/JfnEofwSn+e2zX0+y6pJ4VspM=;
+        b=rno/pv5FhRSQAA/E8O4ENuWVnzK362cQjelHSdJp8hQNToBcZoK+kmbb+Rk+XasLW9
+         tU8wUPzitNZ58GdmYfdVixW8juP0cH4SRX2xdtZxl1r23KPoHQWFd8efeCe3ij4cXsHl
+         OGBKKBOhx8lXYowN2UYqTzyCetSBV0NORO8jnsz3b3kNf7TL3h3HbP0JsLQqGkpK9w2W
+         LM0/hEKUaP9tIsFOsJ31K9lv4vhAomveCikYr0dADdMePFHdUl8V5gp5CT4bRK4S+U/1
+         rLBlhNR6bNZKLHJOCf/p7+xNFhbloVy7PQwUo0GOM62Dx5gTxeqiWhyBq+7WvLw9bxx/
+         uBdA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796171391; x=1796776191; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=google.com; s=20260707; t=1796171518; x=1796776318; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=bjrCFZxtgKaJ2DNtDu8vb3/QMlWdiPnR2opdw94TP8M=;
-        b=cpIrBNGrpwEuS6D94fjsQZicSF4muk2nMyxt54jpXy7KnSXg9Z7utD3f4wyLwQb9Tb
-         mf7S4sgChHVW6ZFOIfGazYK2xRMe5uXttyrPDspTk1lDUQZ1kxobAm8CTeAeZVdNgV9e
-         5v4FTMOWusf4KcHHTGXby/igpZBr2oNec4AUYuh17HcvJWJtd5dR2q74eNu8oifDOWgT
-         yAOoMxAAnNvoshMOg0gvoKYMut41shqV42B0hrrbz5B+PF7vlOuUMl721uTL6rK7HmdP
-         VNBdYFaL4nKPXikzfqrW5lm9tbLlMJLc5OWsKQj5xRxP7E8TQIcGKi4jy3q2fwNBkcgd
-         DRww==
+        bh=04RTsxgjiD5XpWjMdMVzSKEo6opvp9lZoSVfWu6jnmQ=;
+        b=X0Xx7vnoDJkcOHB/MEzs7rNRv74lyYYtzwmePs4xVIHV8zbjcXEkxviQCI2fKkhlkD
+         V3F9DNG75Zoe3m3DeL/cp/VfNMpuwoiuYXk6lngA7pfJCiFDYGFh16/aeB4RKEW2ZpD8
+         kITHZBQHqwfMOiAAflTbrdAKSLAWpQaTYeGFRyrn53kz9FFC/DsgZcOQAsM9pF3POhF+
+         6tcktALqeC/MsyyaF6IJhwIuZoRBgI9fcIFRy39Tepqa4V6kBD8Ja72dvYk3wKfz08o/
+         wV0vUvj5tAaTwCCXSTSfaSyfmvkbs8ACLGMCf+FDHQG2j1Y3WZCbnDZb/a4t0LrQgMjh
+         2Tag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796171391; x=1796776191;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796171518; x=1796776318;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bjrCFZxtgKaJ2DNtDu8vb3/QMlWdiPnR2opdw94TP8M=;
-        b=v5C4cc1cYkfZomZbf05kr+b9w38GQHvXosstLVOupjl/z0QlIizNofEHuucSXzwZfD
-         BThOzoHcZiSYwI+PmI9YSZh9ITSisminKQittx+hkclhBLF2SXNFhPf5rm/bLtSZU8vz
-         4PaWlyKuHm1RLa8bzdyzKYzc93msR2mvqudsgeTPSLeOfriXkRYMM2bOOuZvtMr+RDDy
-         UMzl0vz3WxoE+9tohJakkOfHY1qfM566dE2/k9+oEPstWEmSoUb0Zi9ZW42Yc/TzmmE3
-         GHPHp0KG3/JfSDj/uOF14fzEoymrmWtJiEwn/Kn77UzxCvoKrPWtDIN5I/xL9aJQcbzR
-         shjA==
-X-Forwarded-Encrypted: i=1; AL+hErHjnajEKTfS1VCopHHfn2PMwEhpkH55iZhZYwG05MuEaEjyhHN+6G8gDGd0lqc1yl+hF6U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9AnQx2aEAtjLV8vtmzMY91piVCnZv30LhvpPypEOl+A1kt33+R
-	9r/gsZiaQFClY2P3FFOGXRHVK126fOZuTca1s3KO1Jvb90Ght6uHsz1kxkzPRPTYqTTCrrvl3jq
-	p+SgMB5RozHViCMRaEP66ir8ifSHtjVcSCwMP2gozZOL3fxft5SbiYg==
-X-Gm-Gg: AZFdTZf34YD5XQajllWgUdez+QO6w0MN2YdmfEKwdZJJBOOy8uckfRVl7kY84KBAbx6
-	u9JGxnsz0ayK1TasBaOI1d1ypKWBewzKZgvTXR69Ve7HMMl8T39Xzb15YvO5Qm4QIdypYBZHJex
-	O/EvD6KwxvYsQvKlc7Z0UxxpNS7Bxo/HLusA6T8te9qfY6eDJYoIAzfLfKjbVDn6XLbNQ6FNQPo
-	ifGgqLlJdmlLVgqaNlSIGA9xflxZwXoGfQjn6VwC1P2K9T7j+bh0ioYFKx+ZFzcH9kHzMFutpXL
-	p99jbJubApvF2kcfFAsHJPHj52XZgZv0NBFeilKtjfSGyG4BKY+9u0lRc+o9vCo9sDEdmhpf+cF
-	NWkvgWtJwTlod5X5lhqeqf+5XsTk1hde33Mq8Vce5vA==
-X-Received: by 2002:a05:600c:a117:b0:4bb:a5e1:7497 with SMTP id 5b1f17b1804b1-4bba5e18d83mr350522375e9.32.1796171390631;
-        Tue, 01 Dec 2026 16:29:50 -0800 (PST)
-X-Received: by 2002:a05:600c:a117:b0:4bb:a5e1:7497 with SMTP id 5b1f17b1804b1-4bba5e18d83mr350522185e9.32.1796171390284;
-        Tue, 01 Dec 2026 16:29:50 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1529:2e00:86ec:bef7:c309:ba1f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989b3sm73694343f8f.51.2026.12.01.16.29.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 16:29:48 -0800 (PST)
-Date: Tue, 1 Dec 2026 19:29:46 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: linux-kernel@vger.kernel.org, Andrii Nakryiko <andrii@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>, bpf@vger.kernel.org
-Subject: Re: [PATCH] bpf: ringbuf: add wakeup coalescing
-Message-ID: <20261201192254-mutt-send-email-mst@kernel.org>
-References: <5663e1035f52f0b358710721c1c77e5c73552a2e.1796135892.git.mst@redhat.com>
- <DN9T701R1EG3.2P5CO3XIJLEQ5@gmail.com>
+        bh=04RTsxgjiD5XpWjMdMVzSKEo6opvp9lZoSVfWu6jnmQ=;
+        b=13JaAS55E7VvTfAJNeB8J1ZdjLIHGnT43kQUl+wvEerHj2viwK4czmasQDno2wARxZ
+         5eY/HXVKJV6/i9JTzmfqxNo65waGOrv6S9yF4IXFeVbtTEr7xdcuj0Do6+dvpgZP30jM
+         7Jp9MXDz3LVdlFh251PWuovcIe66Rf+29/U9hGG0nG0XCrkTnM6+j5LYiJCTu651r74E
+         jx6tRAtTtQsrnCe2Ve2Tuikvyb6uzNX9h37qipk3opfrj0+d+jlYtiOe0uvRpGl2kX3d
+         htVU6TQ/42qaZBk41FSIDBr9fBV9TjF9l6yGp+AO1TdkZ9JiORodRgxRMadeA4hFg00t
+         nflA==
+X-Gm-Message-State: APuU4Z+qNKsYgg8jrnG/OYWr2Nu7Oi9q5QZnluKYRzO5UwrRVPpHPbBa
+	Yvm3DQW+oXwFSroDPYOL/H6w4ub+znCbbK/H7/npvexCVfH2TGN82XmMiItHpm9nx/0XaJSKNs3
+	dkbOHT5NZW/9cYMHc8mTGXZvmi0GXh0m4rdUKkhfI
+X-Gm-Gg: AZFdTZdN4g/nRC5Sqz7rVL7jl6RGViwZyEZh9El8IoAHrp5Zif8TwvUUnVKBoAXrshF
+	0bS4DsResYZzzhszFhcORyaciylTWzsWhfRrHryrveAUwq2MWNLrrCh7a5+w1vGIj/SxRtXvuZ0
+	u4E8uxsJjQ1ok25+OHHVt7l7Y0soOTHcAixtPQ4ReicyY8DJX7nJfWszWZ87m1p2NxJtLt6ruPb
+	3mZ6gCeYrdT1Ad/V50pa/cB0Z8XIOSPq8f2bvB/6hFGiFMtDxn/9UY2jshbmzuAloCLw1BdugaI
+	J8niHyVMd9dZ5gije6Z2aiMgzzjkUM5lqxHEDb49Q6vT/n23R9DFrEID3meZAcJc3PWQAIUy91T
+	7HpXaBiZF+yWjmEHen8mZ9F1S4BFMUVhuPWitpu0JPw9YzKm0ASqbHkGaIygW/FNlHiKB5O4=
+X-Received: by 2002:a17:906:dc91:b0:c40:231:6ea1 with SMTP id
+ a640c23a62f3a-c513ac48cd7mr2968169966b.43.1796171517998; Tue, 01 Dec 2026
+ 16:31:57 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -121,36 +103,32 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DN9T701R1EG3.2P5CO3XIJLEQ5@gmail.com>
+References: <20261202001344.2721429-12-wusamuel@google.com>
+ <20261202001344.2721429-20-wusamuel@google.com> <sashiko-outbox-244500@kernel.org>
+In-Reply-To: <sashiko-outbox-244500@kernel.org>
+From: Samuel Wu <wusamuel@google.com>
+Date: Tue, 1 Dec 2026 16:31:45 -0800
+X-Gm-Features: Aa3M54q6o1KFyBGdor4DpMeglHk1Z9MMrpjSjx8aJxsAQfQnnje9Vrt0MZLCqO4
+Message-ID: <CAG2Kctro7fSAdtHwp23iEZ4EyVJMcmyj38g=iP2vgxgBwKobKg@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v4 08/10] selftests/proc: Add KALLSYMS_QUERY_*
+ ioctl tests
+To: sashiko-reviews@lists.linux.dev
+Cc: bpf@vger.kernel.org, linux-modules@vger.kernel.org, 
+	Petr Pavlu <petr.pavlu@suse.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 12:09:54AM +0000, Alexei Starovoitov wrote:
-> On Tue, Dec 01, 2026 at 06:39 AM Michael S. Tsirkin <mst@redhat.com> wrote:
-> > Add per-ringbuf pending count and wakeup threshold to coalesce wakeups:
-> > first record after idle wakes immediately, next ones are batched. This
-> > reduces context-switch churn substantially under bursty traffic while
-> > keeping latency low.
-> 
-> Sounds like your tracing tool is simply inefficient.
+On Tue, Dec 1, 2026 at 4:25=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> [Severity: Low]
+> Could this test use kselftest_harness.h (FIXTURE() / TEST_F() with
+> ASSERT_*() and EXPECT_*()) or report results through the kselftest.h
+> wrappers (ksft_print_header(), ksft_set_plan(), ksft_test_result_*(),
+> and ksft_finished()) instead of running sequential raw assert() checks
+> in main() and exiting with a bare return 0?  As written, passing runs
+> emit no KTAP header, test plan, or result lines, and failures abort with
+> SIGABRT instead of reporting a kselftest failure.
 
-Oh yes. Yet I don't have control over it.
-
-> No need for kernel changes. The prog can do it today.
-> BPF_RB_NO_WAKEUP, BPF_RB_FORCE_WAKEUP and bpf_ringbuf_query() exist for
-> that.
-> 
->   avail = bpf_ringbuf_query(&rb, BPF_RB_AVAIL_DATA);
->   bpf_ringbuf_submit(rec, avail >= wakeup_data_size ?
->                           BPF_RB_FORCE_WAKEUP : BPF_RB_NO_WAKEUP);
-
-
-This assumes that every bpf program is tuned for every hardware box it
-runs on. It's not gonnu happen.
-
-
-> 
-> pw-bot: cr
-
-
-
+Intentionally used assert() and return 0 to match the existing tests
+in tools/testing/selftests/proc/. But not a strong preference, I can
+update if others have different thoughts.
