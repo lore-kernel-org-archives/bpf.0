@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171012;
-	b=LTbkV86/YI5BAvTvd7/zMh8I0iqvaGZGMjTil9aPo8SsoQLb1BAW2Py99f5gLG05wJ6K
-	 gxvekIOw1N/FPysSFH+dSB1bg2+QZnwxk1+JQd4cfWhn1dF3bREQtoqCpmS5Uo7xlLG9o
-	 FYzc8LsIT77PgPQ0i8xCuAPBaepB6QrWZ2B7+9clWWG1G1qJDgDbPm+TSjlruoKV610Rr
-	 ES61k+tvUWXF5re0yvYS8uWe1KYGnLZrfAb6/qlQPo9OKcL9M30xHaPS2E7dFJeQah/2c
-	 eXqU6joNDPy3oBxok+Zm6ghAN/hBLMPpCzVcgynB4kx5UgiPiNGz91ZgipUsafJQ6Iw==
+	t=1796171010;
+	b=0mlYxM1bC4PVlZBIIEDC1NI65eVmYK7kZhCsPtjg2GKxmbdQ/REU15UxW1CdWQCEm+NK
+	 Z2WwDkvZLnl4dm3MBB/aMwjU52FCVed9A4Rf4OkvOLP64PPw0AyuUDs0K1NBkaI1Pn4Ex
+	 SHvLdy+/K0K2SYd177Riwi98Fv5qGM6+hCG/oeRbjy2mPDBXS8ugFGsHYlPq/7Rq5jNpK
+	 0F85sRnErP/HoFcWl52ZWFdsz7RX0gqiuBOUOdSi4EdsATthiV+r47IIPD7q2nFlzBxvL
+	 30ELhXeS4XCzvpkiisNTuqwIVGvajLhTpWFS4EYfClcyB8hB/LtQT+pIMVWj8kjU7+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171010;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=+5vW59LStbygz+hebHWemCzL5VcXHTR3DSIq2C3UVno=;
-	b=LEQ3N7GCAoAldrM31YshpFAuXr/ygYLcFwH5YQK80LfN4JHKjadfs5MLB+Tmm2iIMSzp
-	 GFmCeBz1+udnbyiJi5zMmXKKHbyhbW5FTuFjE7cIhtD0W6AHk52EX7/xRhnJCvnqQmMO1
-	 2Un+gPOVvTiUDZOjON/wxsIh39Y5T2OOmUlVgqU7lec7nDNyRtJhLCxF1WA1p7aCFnlAJ
-	 8LeuCoK89pdUS30L7ihnRalAY3A+8q8vvl9LWJk2q/NEQh2HBqLxgPtIu7DenTY17KEPt
-	 F1mErvHNpqcI9q3eF/jiZlpJfftLzVdtbbI+2N2tSaaWWNXQATJEFxpMFiPDoq8Ak4Q==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=fhvt+MNbDQS2xMAVgSC98idT8GU2HDuoS5gnlK9eIfY=;
+	b=ytei0B0QLjz+WDnXKsC/qQ4UWrko+xQDirMfRmdl98fbyhAqEdGfa2EwQxH2MosJZJ7K
+	 fwKZld4QJpxu6EcZjhxVZIByGKFgfwuSnJNKnmZR09kLAJCx4/qtpSSDm5L3Rqz+Nnyhk
+	 ojrDZn0rg9SNg2I8tRHkIKatp0H3mmYLBbqv82NY/+JosaTrZslIbkT+X/25r6bktG99N
+	 PBcCWOR5oiqnRkUqq8ct+qvPzYXTyzcekjwi8KPA3qB38a4pfUZCKN/BWmOseIk8Ic3/Z
+	 6hHOBmhL0yxPixXm57t+baD3QaFEh23fDocU0KxZIKwK/5pRHOpvIY7EP0k1PLyBYcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="Fv/TEhJq";
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ufhCEvmH;
+	arc=none smtp.remote-ip=195.10.208.50
+Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38989606A335;
-	Wed,  2 Dec 2026 00:23:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38989606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D01E606A320;
+	Wed,  2 Dec 2026 00:23:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D01E606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Fv/TEhJq
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ufhCEvmH
 Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jfJQ70DWwzcQ;
-	Wed, 02 Dec 2026 01:23:27 +0100 (CET)
+	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jfJQ01CWXz9tfW;
+	Wed, 02 Dec 2026 01:23:20 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796171007;
+	s=MBO0001; t=1796171000;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+5vW59LStbygz+hebHWemCzL5VcXHTR3DSIq2C3UVno=;
-	b=Fv/TEhJqdxnB+FgZC5OZIoe+xtW+oBmO0NoUMWtJsy1Zp5XxvkTTxGmLUKhzrzllf4P0z6
-	TyIH/KkHnuyqSNrTtz561MgUAsOi9+jle2pBZPgq/KyVnbJO82jFZLF7brzm3QjWtq2WAX
-	KylwNlIi1SgjDy3m1ZTBNFNCIaG4DNHLx4NuOFaQ3dN1YQzFeLb3mohgU+2eMGhQNCLeR8
-	+1tq1jkcQ7qPAsMpzyv4XfTz9uMSuwj7xaoYKaax7EepMC8av98XEeEj3PG/A8jU7/1epo
-	cwN/q7A+ZbRBDOHo5ffsHSHsAThrrFANVNIQ6nA1I0oR6R2adgIBFNegak2UIg==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=fhvt+MNbDQS2xMAVgSC98idT8GU2HDuoS5gnlK9eIfY=;
+	b=ufhCEvmHHDsTro0CERUwUDsv0k6i9tk6YgONro4qY3ar4QaF1z2Zpmr6/afgW3vkXBmwD6
+	016bSfI/nb5TB2ET06oWSv9v5GYboxYlRysSncK66ijEBSUhnQ4TQc4//Art6wkm7JDbnT
+	4AFR3FD36PGpJfxem6jacb0XTFlAaYGPqzyWwbZC/7bt2SPZZM5OGahLxlKv5y1tem6jBj
+	vg0fck1MQr5Da2R8Lm28HIbywkHLcPnsr9l05UjYRafTkybOgj/kjbI7Oz5004EnnQybei
+	tUVxOUFeTKWZYkWCyIu7iaMQ8U89j8tuWOOwhzHYne6fwa9uF94iD5P3JN8klA==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -80,14 +79,11 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	netdev@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v7 5/7] igb: link queues to NAPIs under RTNL after runtime resume
-Date: Wed,  2 Dec 2026 01:23:13 +0100
-Message-ID: <20261202002317.3140591-6-antonio@mandelbit.com>
+	bpf@vger.kernel.org
+Subject: [PATCH net v7 0/7] igb: fix runtime PM resume issues
+Date: Wed,  2 Dec 2026 01:23:08 +0100
+Message-ID: <20261202002317.3140591-1-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202002317.3140591-1-antonio@mandelbit.com>
-References: <20261202002317.3140591-1-antonio@mandelbit.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -98,86 +94,105 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jfJQ70DWwzcQ
+X-Rspamd-Queue-Id: 4jfJQ01CWXz9tfW
 
-__igb_open() links queues to NAPIs with netif_queue_set_napi(), which
-requires RTNL, but RTNL isn't held when resuming from runtime suspend:
-this triggers "RTNL: assertion failed".
+igb can be runtime suspended when the link goes down (with
+power/control set to auto). The suspend can deadlock with an RTNL holder
+resuming the device, e.g. ethtool (patch 1). Resuming calls functions
+that need RTNL without holding it (patches 3 and 5), XDP and XSK changes
+race with a resume or follow a failed one (patch 6), and devices that
+can't signal a wake-up are suspended anyway, so their port stays down
+when the link comes back (patch 7).
 
-Link them in __igb_open() only when RTNL is held, and from the work
-item that sets the real queue counts on runtime resume. The links can't
-be kept across a suspend, because __igb_shutdown() frees the q_vectors.
-The work item resumes the device and checks __IGB_DOWN under RTNL
-first, so the q_vectors exist when it links them.
+Patch 2 fixes the XSK pool disable path when the device has fewer rings
+than the stack has queues (a single Tx queue with VFs on 82576, or none
+while runtime suspended); patch 4 keeps such queues while they still
+have a zero-copy pool, so that it can still be disabled.
 
-Tested with the 82576 emulated by QEMU.
+Tested with the 82576 emulated by QEMU, with test-only hooks to delay a
+runtime suspend, to make the open fail on resume, and to force MSI with
+a single queue on resume. Before/after this version: ethtool during a
+runtime suspend hangs with RTNL held / completes, and the suspend is
+retried; closing a zero-copy AF_XDP socket after a failed resume hangs
+in napi_disable() with RTNL held / completes, then removing the XDP
+program works. The runtime suspend tests ran without patch 7, as QEMU's
+82576 can't signal PME. Not tested: real hardware and PME wake-up, a
+real system sleep, PCI error recovery. Not run under KASAN.
 
-Fixes: b75a1dea500f ("igb: Link queues to NAPI instances")
-Cc: stable@vger.kernel.org # 6.16+
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
----
-v7: no changes
-v6: don't cancel the work item in __igb_shutdown() anymore: it resumes
-the device first (patch 3), and a runtime suspend no longer waits for
-RTNL (patch 1), so cancelling it there could deadlock (Sashiko); dropped
-Janis's Reviewed-by
-v5: cancel the work item before a suspend (Sashiko)
-v4: no changes
-v3: link the NAPIs from the work item added by the previous patch, and
-in __igb_open() whenever RTNL is held (also on system sleep resume);
-dropped Joe's Reviewed-by, as the patch changed
-v2: no code changes; mention the tested hardware
+Pre-existing issues left for a follow-up: in the XSK queue disable and
+enable paths the Tx NAPI isn't stopped when Rx and Tx don't share a
+vector, a failed buffer reallocation leaves the queue half torn down, Rx
+wakeups fail on a queue without a Tx ring, and the XSK state isn't
+handled during PCI error recovery; a failed igb_open() at the end of
+igb_xdp_setup() leaves the NAPIs disabled; system resume rebuilds the
+rings without RTNL; and an XDP program is checked against the buffer
+size of rings that haven't been configured yet. igc has the same resume
+issues (see the notes) and also takes RTNL when runtime suspending; its
+fixes will be sent separately.
 
-Note: igc has the same issue: __igc_open() also links queues to NAPIs
-(igc_set_queue_napi()) on the RTNL-less runtime resume path. A fix will
-follow separately once it has been tested on igc hardware.
+Changes in v7:
+- patch 6: only update the software state on a detached device, and only
+  check the Rx buffer size when adding or replacing an XDP program, as
+  removing one failed after a resume with the interface down (Sashiko)
+- patch 7: comments (Sashiko)
 
- drivers/net/ethernet/intel/igb/igb_main.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+Changes in v6:
+- new patch 1: don't wait for RTNL when runtime suspending (Sashiko)
+- patch 2: the message and comment name the runtime suspended case
+  (Sashiko)
+- patch 3: the work item resumes the device first (Sashiko)
+- patch 4: only zero-copy pools keep a queue (Sashiko)
+- patch 5: don't cancel the work item in __igb_shutdown() anymore
+- patch 6: handle a failed resume (Sashiko)
+- added Janis's Reviewed-by to the unchanged patches 2 and 7
 
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 8b8e8c3..55352df 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -4152,9 +4152,18 @@ static int igb_set_real_num_queues(struct igb_adapter *adapter)
- 	return netif_set_real_num_queues(netdev, adapter->num_tx_queues, rxq);
- }
- 
-+static void igb_link_queue_napis(struct igb_adapter *adapter)
-+{
-+	int i;
-+
-+	for (i = 0; i < adapter->num_q_vectors; i++)
-+		igb_set_queue_napi(adapter, i, &adapter->q_vector[i]->napi);
-+}
-+
- /* Some settings need RTNL, which isn't held when resuming from runtime
-  * suspend: apply them from here instead, if the device is still up.
-- * Resuming the device first waits for a resume or suspend in progress.
-+ * Resuming the device first waits for a resume or suspend in progress, so
-+ * that the q_vectors aren't being freed or allocated meanwhile.
-  */
- static void igb_rtnl_resume_task(struct work_struct *work)
- {
-@@ -4168,6 +4177,7 @@ static void igb_rtnl_resume_task(struct work_struct *work)
- 		if (igb_set_real_num_queues(adapter))
- 			netdev_err(adapter->netdev,
- 				   "error setting real queue count\n");
-+		igb_link_queue_napis(adapter);
- 	}
- 	pm_runtime_put(&adapter->pdev->dev);
- 	rtnl_unlock();
-@@ -4246,7 +4256,8 @@ static int __igb_open(struct net_device *netdev, bool resuming,
- 	for (i = 0; i < adapter->num_q_vectors; i++) {
- 		napi = &adapter->q_vector[i]->napi;
- 		napi_enable(napi);
--		igb_set_queue_napi(adapter, i, napi);
-+		if (rtnl_held)
-+			igb_set_queue_napi(adapter, i, napi);
- 	}
- 
- 	/* Clear any pending interrupts. */
+Changes in v5:
+- new patch 3: keep the stack's Rx queues that still have an XSK pool
+  (Janis)
+- patch 4: cancel the work item before a suspend (Sashiko)
+- new patch 5: resume the device before changing XDP or XSK settings
+  (Sashiko)
+- patch 6: check pci_dev_run_wake() when scheduling the suspend
+  (Sashiko)
+
+Changes in v4:
+- patch 1: also handle queues with an Rx but no Tx ring, as with VFs:
+  tear down the Rx ring and skip only the Tx part (Sashiko); subject
+  changed from "don't disable rings ..." to "don't touch rings ..."
+
+Changes in v3:
+- new patch 1
+- patch 2: set the real queue counts on system sleep resume and from a
+  work item on runtime resume, and drop packets for queues the device
+  doesn't have until then (Janis, Sashiko)
+- patch 3 (now 4): link the NAPIs from the same work item
+
+Changes in v2:
+- patch 2 (v2 patch 1): keep setting the queue counts in __igb_open(),
+  only skipping them on resume (Sashiko)
+- mention the tested hardware in the commit messages
+
+v6: https://lore.kernel.org/netdev/20261130213740.3323814-1-antonio@mandelbit.com/
+v5: https://lore.kernel.org/netdev/20261124235723.1135808-1-antonio@mandelbit.com/
+v4: https://lore.kernel.org/netdev/20261120210134.133238-1-antonio@mandelbit.com/
+v3: https://lore.kernel.org/netdev/20261119140412.163202-1-antonio@mandelbit.com/
+v2: https://lore.kernel.org/netdev/20261116153041.3002666-1-antonio@mandelbit.com/
+v1: https://lore.kernel.org/netdev/20261113105835.3821433-1-antonio@mandelbit.com/
+
+Antonio Quartulli (7):
+  igb: don't wait for RTNL when runtime suspending
+  igb: don't touch rings that don't exist when disabling an XSK pool
+  igb: fix RTNL assertion when resuming from runtime suspend
+  igb: keep the stack's Rx queues that still have an XSK pool
+  igb: link queues to NAPIs under RTNL after runtime resume
+  igb: resume the device before changing XDP or XSK settings
+  igb: only allow runtime PM if the device can wake up
+
+ drivers/net/ethernet/intel/igb/igb.h      |   2 +
+ drivers/net/ethernet/intel/igb/igb_main.c | 185 ++++++++++++++++++----
+ drivers/net/ethernet/intel/igb/igb_xsk.c  |  42 +++--
+ 3 files changed, 187 insertions(+), 42 deletions(-)
+
 -- 
 2.56.1
 
