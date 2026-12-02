@@ -1,85 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170480;
-	b=18YZAGlBbEHlCu3c2t0fzTdMwTKY2Qv0PctP5ugwPIidXphO1SCuHdS38PTNAFDYIiRz
-	 zffkSQzgcnwfK48XwJdF0RnTqgRGzhD3o8xje4SUBNpLYHxl7ZZdmXbGdiKmIfMLQQ9A9
-	 mEtHhDUGvDpVFnW4EBXvA+t8Jt3VNSVd8n+Jfv/hU1o7iPKodsedEIIl+HS+ntzDgAiQa
-	 x8j477dshQIIGB++HqhpASz1ZUHVAkX46bhkSQmTlgQdj6fXOY6s2biE4zkChXkiOMT8r
-	 4FsiQNJ4rbrKcYkN8CTjX8J2/qZcNKPwPtKfOydQZDBDAI4oaNE8xJFvGoQHazHEjaw==
+	t=1796170515;
+	b=Jy8EuwAFWIbdIH1o3s67Q4lw2/nhNacJ7O7Q96M39r30iMvwcqXCxHpgDjLkJKOrMB2a
+	 I+ZOHiSBV7PXk9A6mw3gATVQJIGNT7b5BJDS2YePbYP+t1xWjj/R9yTsn7AUeNwjkqnOy
+	 KKjnd4T7WQAHXpKTKiutUsIifW3AC1/zztSXIbp8mmQTfrvkLLXKFmLwPqMSwvgsrMQSh
+	 ClCkSCxSI1KceF7HY5eAXHvDTUKAsOaJe0twuGxXbBBwzkpjp+ToJHU/jj0XpAkrKkKFC
+	 I8ZB7ZK72BHCR/HjsR8gLTAjFoWPO9H3sS2S1kCpROoRgOmvB62x+afjqnJm8ritE0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170515;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=KC6EWtHW5rfQhhtG4jBZ0fTinMBaaZvz9472z9mO8sk=;
-	b=dj0E8FrYegnL2S5zqquSJvbQbO4hOHdjuowFx5NW931NUWIqsQgOoDLr0EnO2CEYQ3EX
-	 t0ObW8Gz+SJKWtV8F7rzHLByBWhaSpERItBdlSqIPU79EbNFWqDCc7b41ShEEYfnKOegT
-	 Ad52P0yvLVOWhxz31TyriQ+HyRkgSF6wrkxOWgHcjGiT5uxR4Zk1Ge0WZjbpe+m5+Y1AH
-	 bpLs7AFLUxaXAUlurGWgmOJtaGkoYsN7FBQu6hcce3utCuYm1j4GNzMNRhXb08BKCkf7P
-	 3hA+30Uwz2z47IcNDv4nyKG30dUzFowVlv9morczzBk+ruvc20/NxuX6Mgp4CXSLcqg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Qm9VDfZMkDq6ROtGuFwnAC6vZffIKur/W9T4kXarLSI=;
+	b=FuOXvSj6zkBbU9Li+Gj522p46edEK4XPm8iFGb+sC+n89hVBLYsgd4G7FK6dnf+sOpoX
+	 A7x1i/X/CzE6wD4OQXjRoYK2Q7J0Bj3tmJJhWkYhuU50Vj2lt8IfaBMPRCXHvkiR9Oecp
+	 WBz0g9ltsZO/KjI4BU2CNY1/DECn0zZwBPGNV6bcyUrreCQXMSyIybhOAtogaMTNBzzh7
+	 P2ze4t/56pD7ih2/ZWUO66eEG0/iA121R77oYvoDi4Axa0hk03ONFrm+NpQcgfy6eGRvF
+	 1AYGcue4YPcEhjZkeYzLWqaHX99JWL7dUtKaPRO3+SEUULrnMFzebBvjikAhC/3F1zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eTNDzG7y;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pywPCH2d;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 165DF606A320
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 00:14:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 165DF606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B877606A329
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 00:15:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B877606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eTNDzG7y
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f03920c4a0so75482955ad.3
-        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 16:14:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pywPCH2d
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-375bac6bd21so11760296eec.0
+        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 16:15:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796170478; x=1796775278; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KC6EWtHW5rfQhhtG4jBZ0fTinMBaaZvz9472z9mO8sk=;
-        b=eTNDzG7yWXRWIKm1oMga8hpZAcrfE6VNJeGPd8ll0NCqk6RPxr+Vne78iphrZUVz2s
-         hF9Sfg88wTkUOkRstte2zBU+TVzTaoPFiRcu8jk+Fa9ptQPCzmHzlkIvx/dNwsdNQ1cT
-         FEAIKc935kaSlTeQDXiunGRzFjNe7n8He0tqUbzJ2bp2ceY9139e1OHnymWLslnHoQ1V
-         mijaoQ52ukdkEtB7fe4t0dZALQSZDPt1JHR/vie3ppMWUIlSj61heWuHY5Ga0jv5qmmL
-         W6haq35bYB4u+L6iv09LOEzVl1IeAfR5p6DHhGyV/wTLdhBoWmubmfwnhH/YsWtRrTEz
-         wl+A==
+        d=google.com; s=20260707; t=1796170513; x=1796775313; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Qm9VDfZMkDq6ROtGuFwnAC6vZffIKur/W9T4kXarLSI=;
+        b=pywPCH2dKd31cJVrfsZRjcU9vTap1rimC2901MqbYduddzUEukHQ6vykZJ8D/ztHsH
+         7G2aYvxIG3d+0IZiKu4w04Owu9jGevt/WwSUOOfLTkn2b0BTyWzFOwELdoBF13GHLmYN
+         jFBGyKebSbnPGpsL1gNNHtVI6Gyo/qDjCfOwhpqx6208Kc1+1Oe+5Y57Y7s2m9YJpdrP
+         YPA0NsJAAvgU1KmtfjVnUr1t9bBFaOUeLvsMKO/yxwoEhSAHQoYx/vLjfcg1nlSoyQUm
+         +Zu1DPZsKEi668vJyjA9pnKvmlXlWb4tmPWxFNhuQbJvRBqIsb7s2DtwC3KmUhOC5ROt
+         Fzmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170478; x=1796775278;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796170513; x=1796775313;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KC6EWtHW5rfQhhtG4jBZ0fTinMBaaZvz9472z9mO8sk=;
-        b=fSNknjhbjuc9uFbprVaFQkSbX7v/Z2hjEuaTxYUDxOQt6G+BlRLEB/QvYSEuh36WYm
-         OwJEP6fccPZjUbc8HkEOL5D5hW1qTUurs4ipnMYO8q2GXrYzqn6Hb9zYTdRNrOiMRYk2
-         5WQ4kbt5lebOK/Ostjx00Hx3HKstuh55e/lGc+ooy7Ta4rkvnMLAxfwD+/veEs7Lrshr
-         qzP5Y7ZXAx682kdJQmLHucN5nNvcUwt8ayPZkFidHHjcKpyCoWK8FFvChQO0A2StlYdI
-         42M4bAYcH9Zq5U8k09lcwXhrDg0POnO3o308uOfGMnzFI1wibmGQutTIkIP3VzJ/zgUQ
-         jxfg==
-X-Forwarded-Encrypted: i=1; AL+hErFd4pDw2+QmCD3vUjckLYUEH6SnT4U6VwIfoz97/Ssq9cARA+D9OXYQnLMauav790THxZQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/9SLGxLhduC0vl2stREPwgSdNzQaHCc1x5dnBBp9VPulIzuQtY
-	OVM3qdiaqiSVtlH9TUbT+hFFOB0RowhwG/Lf2CfxPeURq8sBKK6HlSCM
-X-Gm-Gg: AZFdTZfvwSg+iZPKcZ9XdUDtuQ8FiRAmhZ2kl3TDnmxce+5kJ1TaT4P3C1GVognQAHH
-	I96biMbL93hUTnldqw/mdGu9O5I5+ntan/4EbZUdI7jU8OHxVFwcwTBeU6EUWzbcGenpZm2yKt6
-	ZKhkGar9+qJW/uUooLg4uT4yO0jyXnST7NsfECmzgfO2fZGByvH4cF+v3d5/oZZtsP8Qz20AdVD
-	jEcedHdWbvuSITu9BrqMagyb6BtAIw7bdhPysTpMLs7mzH+3hlU3G/MA0h/YDK+kuEgmR3a1tvj
-	msWu4Rk+njL4ANJeCJMFYv0cj+VXp4pYbgrN+OgVWQ5WFScCaNiupeq0nYDGEtgyYrgo7Vl3RjM
-	fo1MMMKB2iAb82CG/7pbMI/Xfy6nuJTUnpAWIqhqHYAUoUwCRhDwolRnCB4MYxcm/71HjUpRDIq
-	CYsQ2E+YZdwQ2ojk/g847rX/6/mgLr8RPoX49ax00f2fY+nfA4WNQTFlBXmtIllXck+w5u5Mx6C
-	T8rII/AfLKLEWlZTJFsgkScNpg0tHjAj349DQEu0A9tUEeIyVQK9tjDhMu/5tF5Xv4b6Y8MU/mk
-	5nohxz85oTkwVp6RHDLdt3qStmxyIgdFK6TmACpVzE9Nty3O8+afin3PnTKKf53E9KP/QRUecdF
-	INRvLuG8YOBVx+aWjnBDBtPKBLgYtKHM9Ewcl9cLONmgSSC7bw0kQx9Q=
-X-Received: by 2002:a17:902:e741:b0:2e9:d0fd:639c with SMTP id d9443c01a7336-2f03f1ea747mr422988445ad.55.1796170478099;
-        Tue, 01 Dec 2026 16:14:38 -0800 (PST)
-Received: from localhost ([153.61.198.253])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1542d2db2sm33647275ad.36.2026.12.01.16.14.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 16:14:37 -0800 (PST)
+        bh=Qm9VDfZMkDq6ROtGuFwnAC6vZffIKur/W9T4kXarLSI=;
+        b=fWtH7jY5UvnDFumJNsS4hOSV8IHKPyty/FcwNm/ICUzbRX6BTO3o2pR3cDriC+n1b9
+         hpk2zK7Sp35sItg4qI/VQhCMETPEIEXiHj/7kAxXmuBHBlxaQ2Evh7HiWmdfNT6wiGtZ
+         sG3Lel7DfyoCI2Flr9BDFFldCdVZ7dz2NWExohPXxdGnqkDbVvdIYJOX/ZpheHYvZ9LX
+         ESdIwExgRogsGslPQ/btbhKTkIV0tAnNgDIFf2qaUOG3Dt9/fSPxZZ2lMjG1+gwerJhU
+         DJi8BE1eYhi8s6h0wU9z73AcY9ISBEYNGy6Xe4p8icI2ZSxF/c7lbaOdvW/a9fHNNag6
+         wl6g==
+X-Forwarded-Encrypted: i=1; AL+hErGRXQPxWanSWzLKIvU3wCWKaNoso7RQk+nKw8KMjNCloAeaGt3xJSmOQdNjNoC4wjqbfDM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8PIfOaKrOwcsKjJl3djX6I7N2MICVZa84xi1d4bsoWfKkkKeWu
+	5PPksLn4bigwS/WmouQ3Pz/VZVu/kK0KVqw2E9iHLppkVPieP2c4T9mkhnflkMTskPZFccE541T
+	EJduzfmqT8N7VXg==
+X-Received: from dycmv4.prod.google.com ([2002:a05:693c:2804:b0:387:16a9:be02])
+ (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7301:a0b:b0:386:a416:6c91 with SMTP id 5a478bee46e88-386a4166fdemr32045205eec.20.1796170512820;
+ Tue, 01 Dec 2026 16:15:12 -0800 (PST)
+Date: Tue,  1 Dec 2026 16:13:41 -0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -89,85 +76,152 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 00:14:37 +0000
-Message-Id: <DN9TALTRFHMA.1SEQ9R930YVX@gmail.com>
-Cc: "Kuniyuki Iwashima" <kuniyu@google.com>, "Simon Horman"
- <horms@kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>, "John
- Fastabend" <john.fastabend@gmail.com>, "Stanislav Fomichev"
- <sdf@fomichev.me>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "Lorenz Bauer" <lmb@cloudflare.com>, "Petar
- Penkov" <ppenkov@google.com>, "Tariq Toukan" <tariqt@nvidia.com>, "Alice
- Mikityanska" <alice.kernel@fastmail.im>
-Subject: Re: [PATCH bpf] bpf: Use the checked TCP header length in the
- syncookie helpers
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>, "Alexei
- Starovoitov" <ast@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Eric
- Dumazet" <edumazet@kernel.org>, "Neal Cardwell" <ncardwell@google.com>,
- "David S . Miller" <davem@davemloft.net>, "Jakub Kicinski"
- <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Willem de Bruijn"
- <willemb@google.com>, "Jesper Dangaard Brouer" <hawk@kernel.org>,
- <bpf@vger.kernel.org>, <netdev@vger.kernel.org>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <20261201091755.1130605-1-bjorn@kernel.org>
-In-Reply-To: <20261201091755.1130605-1-bjorn@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202001344.2721429-12-wusamuel@google.com>
+Subject: [PATCH bpf-next v4 00/10] kallsyms: Add KALLSYMS_QUERY_BY_NAME and
+ KALLSYMS_QUERY_BY_ADDR ioctls
+From: Samuel Wu <wusamuel@google.com>
+To: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+	Aaron Tomlin <atomlin@atomlin.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, Nathan Chancellor <nathan@kernel.org>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>
+Cc: david.laight.linux@gmail.com, akpm@linux-foundation.org, pmladek@suse.com, 
+	Samuel Wu <wusamuel@google.com>, kernel-team@android.com, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-modules@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	llvm@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue Dec 1, 2026 at 9:17 AM UTC, Bj=C3=B6rn T=C3=B6pel wrote:
-> Each call to bpf_tcp_gen_syncookie(), bpf_tcp_raw_gen_syncookie_ipv4()
-> or bpf_tcp_raw_gen_syncookie_ipv6() reads th->doff twice. The helper
-> first checks that th->doff matches th_len, the header length that the
-> verifier allowed. tcp_parse_mss_option(), called directly or through
-> tcp_get_syncookie_mss(), then reads th->doff again to find the end of
-> the options.
->
-> The header can change between the two reads when userspace can write
-> the memory it lives in. That is the case for packets in the UMEM of an
-> AF_XDP zero-copy socket, and for values of a BPF_F_MMAPABLE array map.
-> If th->doff grows from 5 to 15 in between, the option walk reads 40
-> bytes past the header that the verifier allowed, and faults when the
-> header ends a mapping.
->
-> Pass the checked length to tcp_parse_mss_option(), so that each call
-> reads th->doff once.
->
-> A header that changes during the call can still give another MSS or
-> cookie, as any rewritten packet would, but the walk stays within
-> th_len. The helpers that check cookies read no length from the header
-> and stay as they are. The functions that take the new argument have no
-> other callers.
->
-> Overhead; This costs nothing measurable. A BPF_PROG_TEST_RUN loop that
-> calls bpf_tcp_raw_gen_syncookie_ipv4() on a 40-byte header takes 136
-> ns per run with and without this patch.
->
-> Found by an AI code review agent, and reproduced in QEMU without
-> kernel changes. An XDP program on an igb zero-copy queue calls the raw
-> IPv4 helper on a header in the last 20 bytes of the UMEM, while a
-> userspace thread flips th->doff between 5 and 15. The kernel oopses in
-> tcp_parse_mss_option() on the guard page after the UMEM within
-> seconds. A BPF_PROG_TEST_RUN program with the header at the end of an
-> mmap()ed array map value oopses the same way. With this patch, neither
-> oopses, and the test_progs tests xdp_synproxy, btf_skc_cls_ingress,
-> tcp_custom_syncookie and cls_redirect pass.
->
-> Fixes: 70d66244317e ("bpf: add bpf_tcp_gen_syncookie helper")
-> Fixes: 33bf9885040c ("bpf: Add helpers to issue and check SYN cookies in =
-XDP")
-> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
-> ---
->  include/net/tcp.h    | 8 ++++----
->  net/core/filter.c    | 8 ++++----
->  net/ipv4/tcp_input.c | 8 ++++----
->  net/ipv4/tcp_ipv4.c  | 4 ++--
->  net/ipv6/tcp_ipv6.c  | 4 ++--
->  5 files changed, 16 insertions(+), 16 deletions(-)
+/proc/kallsyms is the primary interface for userspace to query the kernel
+symbol table. However, resolving even a handful of symbols or addresses
+requires reading and parsing the entire text file, which is often several
+megabytes and takes thousands of read() syscalls.
 
-This is more net tree material. If so Ack.
-Or we can wait for netdev folks to ack it.
+This patchseries adds two ioctl() commands to interface /proc/kallsyms:
+1. KALLSYMS_QUERY_BY_NAME: Finds a symbol by name, or by prefix with the
+   KALLSYMS_QUERY_NAME_PREFIX flag. The default is to search vmlinux
+   followed by modules, but userspace can specify a specific section with
+   the optional query_module. Each call returns one match along with the
+   match position, such that subsequent ioctl() calls can continue with a
+   (position + 1) call.
+2. KALLSYMS_QUERY_BY_ADDR: Finds the symbol that covers query_addr. A
+   caller that needs an exact match can compare input, query_addr, with
+   the output, sym_addr.
+
+Both commands fill a shared struct kallsyms_query_sym, with fields:
+address, size, and optional name and module buffers. Buffer lengths are
+in/out; on -ENAMETOOLONG the required sizes are still returned. As with
+the text file, return values adhere to the same permissions (such as at
+open() time), otherwise the ioctls fails with -EPERM.
+
+For version compatibility, each struct carries its own size, so the
+command values do not change when the structs grow.
+
+libbpf uses KALLSYMS_QUERY_BY_NAME to resolve typeless ksyms. It matches
+exact names plus "<name>.llvm." prefixes, as well as indicates if there
+is name ambiguity; this keeps the semantics identical, while still
+getting the performance benefit.
+
+1. libbpf typeless ksym (8CPU Cuttlefish VM, BPF):
+   Metric                      Text parse  KALLSYMS_QUERY   Change
+   --------------------------  ----------  ---------------  ------------
+   Resolve 11 typeless ksyms   152.6 ms    4.41 ms          ~35x
+
+2. Perfetto symbolization (8CPU x86-64 VM, 175k-line):
+   Metric                      Text parse  KALLSYMS_QUERY   Change
+   --------------------------  ----------  ---------------  -------
+   Init                        131.0 ms    0.04 ms          ~3000x
+   50k symbolizations          28.6 ms     3.5 ms           ~8x
+   traced_probes VmRSS         15.0 MB     4.5 MB           -70%
+   traced_probes VmHWM         23.7 MB     4.5 MB           -81%
+
+Note: Main reason v4 numbers are slower than v2 is that ambiguity
+resolution in libbpf requires extra ioctl() calls.
+
+Patch overview:
+- Patch 1: register existing PROCFS_IOCTL range in ioctl-number.rst
+- Patch 2-3: Add linear scan for modules and BPF JIT symbols
+- Patch 4-5: Add ioctls to QUERY_BY_NAME and QUERY_BY_ADDR
+- Patch 6: Document new ioctls
+- Patch 7: Sync new ioctl UAPI definitions into tools
+- Patch 8: Add proc selftest for both ioctls
+- Patch 9-10: Use QUERY_BY_NAME in libbpf and add BPF selftest
+
+Changes in v4:
+- Added linear scan in bpf_kallsyms_query_name() and cond_resched() in
+  kprobe loop (per bpf-ci)
+- Renaming few functions and variables for consistency with existing
+  convention (per Andrii and Petr)
+- Return first error in kallsyms_copy_sym_to_user() (per Andrii)
+- libbpf: dropped the local #ifndef (per Andrii)
+- Rebase patchseries on bpf-next
+- v3 link: https://lore.kernel.org/all/20261113221248.3535369-11-wusamuel@google.com/
+
+Changes in v3:
+- Add new and missing ioctls in ioctl-number.rst (Randy)
+- Split into two ioctls() BY_NAME and BY_ADDR (Andrii, David)
+- Add shared struct for both commands (Andrii)
+- Add optional name and module inputs (Andrii)
+- Encode size 0 in commands and keep the sizes in structs (Andrii)
+- Add an optional module_filter (Andrii)
+- BY_NAME searches vmlinux, modules, ftrace, BPF JIT and kprobes (Andrii)
+- Add one-by-one pagination for BY_NAME (Andrii, David)
+- Add prefix matching (David)
+- Do not return hidden BPF JIT symbols (bpf-ci)
+- libbpf: retain semantics (match ".llvm", fail on ambiguous matches) and
+  fall back to text parser on error (bpf-ci, Andrii)
+- Added module_kallsyms_find_name() as a separate patch
+- Selftests: report skips with a reason (sashiko)
+- v2 link: https://lore.kernel.org/all/20261023001603.560210-8-wusamuel@google.com/
+
+Changes in v2:
+- Replaced the BPF syscall approach in libbpf with the more generalizable
+  KALLSYMS_QUERY ioctl() on /proc/kallsyms, per Andrii
+- Added KALLSYMS_QUERY_BY_ADDR for address-to-symbol lookup
+- Added proc and bpf selftests and procfs documentation
+- v1 link: https://lore.kernel.org/all/20261009130708.1370675-1-wusamuel@google.com/
+
+Samuel Wu (10):
+  Documentation: ioctl-number: Add PROCFS_IOCTL_MAGIC range 0x10-0x11
+  module: Add module_kallsyms_query_name()
+  bpf: Add bpf_kallsyms_query_name()
+  kallsyms: Add KALLSYMS_QUERY_BY_NAME ioctl to /proc/kallsyms
+  kallsyms: Add KALLSYMS_QUERY_BY_ADDR ioctl to /proc/kallsyms
+  docs/procfs: Document KALLSYMS_QUERY_* ioctls on /proc/kallsyms
+  tools: Copy KALLSYMS_QUERY_* definitions to linux/fs.h
+  selftests/proc: Add KALLSYMS_QUERY_* ioctl tests
+  libbpf: Resolve typeless ksyms via KALLSYMS_QUERY_BY_NAME ioctl
+  selftests/bpf: Test typeless module ksym resolution
+
+ Documentation/filesystems/proc.rst            |   9 +
+ .../userspace-api/ioctl/ioctl-number.rst      |   2 +
+ include/linux/filter.h                        |  11 +
+ include/linux/kallsyms.h                      |  10 +
+ include/linux/module.h                        |  13 +
+ include/uapi/linux/fs.h                       |  58 +++
+ kernel/bpf/core.c                             |  25 ++
+ kernel/kallsyms.c                             | 357 ++++++++++++++++++
+ kernel/module/kallsyms.c                      |  57 +++
+ tools/include/uapi/linux/fs.h                 |  58 +++
+ tools/lib/bpf/libbpf.c                        |  69 +++-
+ .../testing/selftests/bpf/prog_tests/ksyms.c  |   9 +
+ .../testing/selftests/bpf/progs/test_ksyms.c  |   4 +
+ tools/testing/selftests/proc/.gitignore       |   1 +
+ tools/testing/selftests/proc/Makefile         |   1 +
+ .../selftests/proc/proc-kallsyms-query.c      | 248 ++++++++++++
+ 16 files changed, 930 insertions(+), 2 deletions(-)
+ create mode 100644 tools/testing/selftests/proc/proc-kallsyms-query.c
+
+base-commit: 595782f6799a3eeed50b3dd1fb954cc8ce3689ac
+-- 
+2.56.1.911.g883d8bcb20-goog
 
