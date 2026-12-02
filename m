@@ -1,69 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247923;
-	b=MxUgwkNCeKhIJAkJx7uE/bSqyRlLLUrC5CbT40m0vLlSbt4IDkyWzZs6ITULBTe/wHqM
-	 v8sdiKtnzKxZVrfekdYCsAVUT1hsL/shh9wOevNDkTCRxLqLrRypeWVUvMhn9RzXb5OfD
-	 Pz3Y/Vky0fxoxHLgmoTTKffFgD7tL7JRYdhvV0U/sA8y2W+v17KJHfHFlt3MgTw2rnKfP
-	 LRmC3078/V0kHiNE54WAe0ixODyZp1Q5gfmmhNxIggoTXgkAnW/szijnMafTcsOAgAxnC
-	 EG+xOLqZb5l/7H8aAxBxNfADZ/eug9RVa3sn+1oJrw28/biGKNW10BbYiUFt6+wUkTw==
+	t=1796248616;
+	b=YDAdg/WFt0A93ez/yTj+C/GAzvxmRmjkIS3PyEh+YZoaKFNCZOTH9OcKswRGOAXK9cpF
+	 AAyBLfiNiB4xCKMM4IPbuKuSqx3NIiooDMYpbFVt7pFAMsufdgdP4UckWxOMK7dZMMUhP
+	 zVRDbvZytnDjN4Fp/c94IpMea9ZOupiP4n7K2XI267BpWIrKqjmsUy2MO9YRXXPJLAhos
+	 06qWWRYkFoIupM1JbBo2TT6tuo6dwgYFyWSKEFDivQWRx0uxZX/6d7PvSmUnzLai2sVPZ
+	 ZCBUl6UwwJJouu9AQyKofIHv0btdidQJ+/9wsy6Y/m9eIXHoTKm2Nji0qxNwcuTKxTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247923;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sRDOSU13AtAvTMzo8Tprs9/kw0QdCm7/AYp9atSZTGE=;
-	b=tQJes03klY1ECAhfwqyzLcnS32YuD9N79arUUcfBL3jeB6mnA+KMyO4dv7vzmquJ9m7R
-	 gwKxM8dm1+5nFYQV8hHw0kD4oqz61PTJoVnNBJfsqNN0+1iitJ09TV9Bn/+mPguFnoVI5
-	 paHf+Pl+cjOgxNoGGlPrrXY0ICqZmjpLvAHTfBpoxWyBkt/riLLHu79QrpKGLBygxr8aI
-	 XO3nipg9oP/GiJw1CapctTeKmrOcJYXsB18ZPje5vwk8msNYmLbF91l/dNIi6OzeinqE0
-	 z1utTX/RxdzzRK2iZx8jF/yvhCXPRAkcmekDYGQJ3AmdkBtEOJIB/GZrmyqb8eUYlnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248616;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=Z7aOKnYHyV0BRH+2jpIin1t6JbNUsecuDsvd8QX7z6E=;
+	b=P6gKke5kvqNdPDYhaHyLqszdJrlq7N1ZqDsZqV0SaWQQA0Tbi4XpfMEoeGD4IcvZVvap
+	 nzZi2t1N3WTrofGTY+2ip6MJcZnsZ+n9eqkaqDZ0Rx05STkdM5e973OM4+IxqVqssdPE/
+	 UItHj9EMsCD6g/XDeXmRexFPmLtQgNdWWhQbJJQxKI+YloIyx8C7T3TcF5oVh6oFg5E6U
+	 vn0wHIq74JQo+UiPtv1mWpoHx1cfCZdQfm8xgi2CgBKxR5kIvf8u4I104A6FgchzUstQh
+	 HsIDIyULNc/RvtKfWyfLdZKbBY9sx9aUFj/9HjegC+oAlk3ObdfX/r57IoObBc6HyPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coxPQJCq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GeHxiUFj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F593606A32C
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 21:45:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6671F606A330;
+	Wed,  2 Dec 2026 21:56:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coxPQJCq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840D11F000C1;
-	Wed,  2 Dec 2026 21:45:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GeHxiUFj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE75C1F00893;
+	Wed,  2 Dec 2026 21:56:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796247922;
-	bh=sRDOSU13AtAvTMzo8Tprs9/kw0QdCm7/AYp9atSZTGE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=coxPQJCqRAB6dsWr12aXUv6UQMajqMoeyn65P3QAq5wamehyhgXICE60HKjzyuuKv
-	 mW764vXfSsSWhsuWRWhgSN3fNOfowMehrJv1he4s3bHxueT5KYoXKG+H+4tuBLkOSt
-	 aC15cTT9m3tEajTUkTsmPP545qmhBa5kulycQ0rLYYpT0yfrpSDQ3HFuFY69Z/XaPA
-	 s5HftrLARJJcnfLrej80cQg3P09W2Cocf8Nm/7QOvgbE7eo53/pfW7W/xPQvhLK0bg
-	 zpK+XfLzBNL74J99d4wtW/7Z4YtOhxvbbxF7NJG/Ay2nzreO6mJ3Rn4Fgq+PMe05XN
-	 Nkph6+riQYDQw==
-Message-ID: <sashiko-outbox-246659@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v4 15/17] mm, bpf: introduce
- bpf_mem_cgroup_raise_max() kfunc
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
- Hocko" <mhocko@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Tejun Heo" <tj@kernel.org>
-Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song
- Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
- Olsa" <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "David Rientjes" <rientjes@google.com>, "Suren
- Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
- Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou" <zhouchuyi@bytedance.com>, "Yafang
- Shao" <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, "Muchun
- Song" <muchun.song@linux.dev>, mkoutny@suse.com
-In-Reply-To: <20261202210415.517651-16-bgardon@google.com>
-References: <20261202210415.517651-1-bgardon@google.com>
- <20261202210415.517651-16-bgardon@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 21:45:21 +0000
+	s=k20260515; t=1796248616;
+	bh=Z7aOKnYHyV0BRH+2jpIin1t6JbNUsecuDsvd8QX7z6E=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=GeHxiUFjtSu4TelwBhd2uC0D3upULuCmKopx2uY4sKF5hkLSTy1yYcZ0Omw9C5GEd
+	 SQAW6es0nl12IV0D4xbsmSu65sFZJiojuGQ/MIOJc0eRYA7vOYFIv15c+rflfCaWOu
+	 d8qvnCKLsoZ0wMASgyrsOoM7IoV1SMx8AQHTpVC0U37fqjkARx2PG/HKnTqgU0iwpx
+	 ntC3Q3JznNCjS2NCPVyKSIYGA4TID+bLHQFF34NqBAq2ronODry3yUUR6kRiuEkF7c
+	 tKR2bYzGdSRLuwMUBHu/1iLpmMaOrJRiVIcybI27xvUvxoMN2meqdH0ALXNRZJ/7WR
+	 1sQaxelefOajQ==
+Content-Type: multipart/mixed; boundary="===============3952381988109924616=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -72,89 +48,79 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Message-Id: <20cb5b52d1079c09408fe480246b5047619f4ec871cfc7cc1b7f0ddc3545e8f6@mail.kernel.org>
+In-Reply-To: <20261202212151.1288936-2-tweek@google.com>
+References: <20261202212151.1288936-2-tweek@google.com>
+Subject: Re: [PATCH bpf-next v2 1/2] libbpf: Skip reading /proc/kallsyms for typeless ksyms in gen_loader
+From: bot+bpf-ci@kernel.org
+To: tweek@google.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,shuah@kernel.org,sidnayyar@google.com
+Cc: tweek@google.com,alexei.starovoitov@gmail.com,bpf@vger.kernel.org,linux-kselftest@vger.kernel.org,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed,  2 Dec 2026 21:56:53 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm: memcontrol-v1: lock ordering inversion in
-  memcg1_raise_max() under oom_lock
---
+--===============3952381988109924616==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit d797e91b36bda7b1b912733cac44ec80ba2bf974
-Author: Ben Gardon <bgardon@google.com>
+> libbpf: Skip reading /proc/kallsyms for typeless ksyms in gen_loader
 
-mm, bpf: introduce bpf_mem_cgroup_raise_max() kfunc
+TL;DR: Possible regression in gen_loader: a strong typeless ksym that exists
+at address 0 (e.g. __per_cpu_start on pre-6.15 x86-64) may now fail light
+skeleton load with -ENOENT, unlike regular libbpf.
 
-This commit introduces the bpf_mem_cgroup_raise_max() kfunc and
-mem_cgroup_raise_max() helper to allow BPF OOM handlers and proactive
-programs to increase a non-root memory cgroup's hard limit.
+> diff --git a/tools/lib/bpf/gen_loader.c b/tools/lib/bpf/gen_loader.c
+> --- a/tools/lib/bpf/gen_loader.c
+> +++ b/tools/lib/bpf/gen_loader.c
 
-> diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
-> index b7f2868885071..d50fe775f1f3e 100644
-> --- a/mm/memcontrol-v1.c
-> +++ b/mm/memcontrol-v1.c
-> @@ -1418,6 +1418,22 @@ void vmpressure_unregister_event(struct mem_cgroup=
- *memcg,
-> =20
->  static DEFINE_MUTEX(memcg_max_mutex);
-> =20
-> +int memcg1_raise_max(struct mem_cgroup *memcg, unsigned long max_pages)
-> +{
-> +	int ret =3D 0;
-> +
-> +	mutex_lock(&memcg_max_mutex);
-> +	if (max_pages <=3D memcg->memory.max || max_pages > memcg->memsw.max)
-> +		ret =3D -EINVAL;
-> +	else
-> +		WRITE_ONCE(memcg->memory.max, max_pages);
-> +	mutex_unlock(&memcg_max_mutex);
-> +
-> +	if (!ret)
-> +		memcg1_oom_recover(memcg);
-> +	return ret;
-> +}
+[ ... ]
 
-[Severity: Medium]
-Can locking memcg_max_mutex here cause a lock ordering inversion when
-bpf_mem_cgroup_raise_max() is called from a bpf_oom_ops
-handle_out_of_memory() callback under oom_lock?
+> @@ -817,8 +817,10 @@ static void emit_relo_ksym_typeless(struct bpf_gen *gen,
+>  	/* skip typeless ksym_desc in fd closing loop in cleanup_relos */
+>  	kdesc->typeless = true;
+>  	emit_bpf_kallsyms_lookup_name(gen, relo);
+> -	emit(gen, BPF_JMP_IMM(BPF_JNE, BPF_REG_7, -ENOENT, 1));
+> -	emit(gen, BPF_MOV64_IMM(BPF_REG_7, 0));
+> +	if (relo->is_weak) {
+> +		emit(gen, BPF_JMP_IMM(BPF_JNE, BPF_REG_7, -ENOENT, 1));
+> +		emit(gen, BPF_MOV64_IMM(BPF_REG_7, 0));
+> +	}
+>  	emit_check_err(gen);
 
-memcg_update_tcp_max() holds memcg_max_mutex across static_branch_inc(),
-which acquires cpu_hotplug_lock via cpus_read_lock():
+Can this reject a strong typeless ksym that exists but has address 0?
 
-mm/memcontrol-v1.c:memcg_update_tcp_max() {
-	mutex_lock(&memcg_max_mutex);
-	...
-	if (!memcg->tcpmem_active) {
-		static_branch_inc(&memcg_sockets_enabled_key);
-		memcg->tcpmem_active =3D true;
-	}
-out:
-	mutex_unlock(&memcg_max_mutex);
-}
+bpf_kallsyms_lookup_name() returns -ENOENT in that case too:
 
-Elsewhere, cpu_hotplug_lock nests outside cgroup_threadgroup_rwsem and
-oom_lock:
+    *res = kallsyms_lookup_name(name);
+    return *res ? 0 : -ENOENT;
 
-CPU0                              CPU1
-----                              ----
-lock(cpu_hotplug_lock)
-lock(cgroup_threadgroup_rwsem)
-                                  lock(memcg_max_mutex)
-                                  lock(cpu_hotplug_lock)
-lock(oom_lock)
-lock(memcg_max_mutex)
+On x86-64 SMP kernels before v6.15 the percpu section is linked at address
+0, so kallsyms_lookup_name("__per_cpu_start") returns 0.  The selftest
+progs/test_ksyms.c declares:
 
- *** DEADLOCK ***
+    extern const void __per_cpu_start __ksym;
 
-CPU0: copy_process() -> cgroup_can_fork() -> futex_hash_allocate_default()
-      -> try_charge_memcg() -> mem_cgroup_out_of_memory()
-      -> bpf_handle_oom() -> bpf_mem_cgroup_raise_max()
-      -> memcg1_raise_max()
-      (with cpu_hotplug_lock -> cgroup_threadgroup_rwsem established by
-      cgroup_attach_lock())
-CPU1: memcg_update_tcp_max() -> static_branch_inc()
-      -> static_key_slow_inc() -> cpus_read_lock()
+Before this patch, the BPF_JNE/BPF_MOV64_IMM pair mapped -ENOENT to
+R7 = 0 and the loader stored the correct address 0.  With this patch the
+pair is emitted only for weak relos, so a strong relo reaches
+emit_check_err() with R7 = -ENOENT and the whole light skeleton load fails.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202210415.5176=
-51-1-bgardon@google.com?part=3D15
+Regular libbpf still resolves the same extern from /proc/kallsyms to 0 and
+loads, so the two load paths now disagree for zero-address symbols.  Several
+LTS x86-64 kernels (6.1, 6.6, 6.12) are still zero-based.
+
+The commit message says:
+
+> Enforcing -ENOENT for non-weak symbols ensures missing strong typeless
+> ksyms fail at load time on the target kernel
+
+Is it accurate that -ENOENT always means a missing symbol?  Should the
+commit message at least mention this limitation?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46976797079
+--===============3952381988109924616==--
