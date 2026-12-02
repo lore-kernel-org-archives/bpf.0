@@ -1,55 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221594;
-	b=2I4s8Rx0hY0cCZBSTr7Kc4JYQK5WcJh2SQUizNmaWVX3teX6pJgfL2s+bKNzbc3DdA5f
-	 /KEhpjIhwoHbCyj/xhunQQxV3L4BPwCFgKLZ3KsLle9To7BiFSbn/n+s45+kfH6nlM52O
-	 oTLfMNWhp4m4wXqjCzV+fbh5vAVZseKurJwg9TH/8i3ECYDAdFSMfKs6ijJEG2YzRxx8V
-	 t8pK1KOlumD27itftoPpNo/zPE+CRDwcNyfJMh0G/vWUxx5cR4x44w8nziraddj+FQ2qf
-	 3PieB0WNmzOwKr6CM5S+P26hGGYbhL4HMi/Lfh0BxT8ZxryR+vLDgfaw4IUadKx3J0A==
+	t=1796222038;
+	b=ME2FbliuUSfsiDix+KJuYfa75d5kOlAMqZVJYfWz1xZ5tG1qLz/vGA3uEuFG31j8vJHd
+	 OIVWolZ3S2hjBdQSllm20k4VlqRCTsPThLLPxahMHQLo1B18JjZaYc5TCYm6GmZPBK4re
+	 /sXFJsxEyYhaSXdMVLh1Wz5bd+bo3gAA2W1fgNMfVMOxoqF5GxP/bepm0us5MSc0w5Ioq
+	 2RseAVXzJdYH7HTx9Ia+AuOWFKh33XghpYECOaRd0RdMWwdn2JywfLprzrA0nT6OxFXoS
+	 vDTfqUQzlBIQNHcLaK/U3xnu59NpH/J8JzZRJLYi8/XtP/Qz721M+JLXCfelw2ACpHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221594;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zYSdnhTAMcfdBCnxUrI5+oUIIYPScm/MtS5R14kJ7/Q=;
-	b=DbvwKHC4yBFNPH0BmZRYM+bF3f6VP7NSCTdOZB8OOu7eFww2YTF7BHRe/odr+xV7CYy0
-	 v6n+P4y/L0fCAD2KBK0AtvsjmiSq9047DfixaY+l/780yWSR+CUQ1K5qpYe5/hXuzYrK4
-	 CsCha+21ylh00yEpEhhe8CEZZRzMb92fgfgl7RJxn6V8xiruqt2mVWGlupcyt4SRGXuG3
-	 Rhg2tWTB9ms+lVesWQrMGK/M8GnzojnXBSExrE613IGMd+2dn7vvnBE+KOdT4Ho8v+PcW
-	 hVwkolpMvOeEXnCis0JkX+dXIORZe4+N6sBTmiEUNooKSKL8gxzbj2OyR/Pq32JcxtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222038;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=dPrCKeZv+t0Zq8HqS7zUfd5poDAMZW705IssUAe/1Eg=;
+	b=1K3A5hGyAYeDpfmQ7QplvBh2A/WeK1zD9XXdVG4s1y7eIoLk7Zgfcs7LKF/xsEgrp+GT
+	 M6giP0eyf2GIQkOKa3bZlIzGOdwEsfwlrRKqwrYg8sXNMj1H4mx/MUVvp7Z/I3APfovt7
+	 FHJdXvMf8LciUmFtUBOQ1i1GyfozEcM4wMIk5klX9A8GLJHUJ0g92B1MpfoXhyuURGh2x
+	 SU2GDADskKpLMUTq0oqb5a0VeZ8/28t9czZTwegmtZ2/2ALRrxY0IX6ADFRelMGj/vMGk
+	 Da58O/AF3fzXg0oIyFt4x8XKQoHKCAM7b6DXLoT7Y/CSPgdSSwwkxAQzfKqZbC7F2Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HvkkGeFn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V3MnZp54;
+	arc=none smtp.remote-ip=91.218.175.9
+Received: from mta0.migadu.com (out-9.mta0.migadu.com [91.218.175.9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E556606A31A
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 14:26:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8965F606A327
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 14:33:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8965F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HvkkGeFn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76C271F000C1;
-	Wed,  2 Dec 2026 14:26:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221593;
-	bh=zYSdnhTAMcfdBCnxUrI5+oUIIYPScm/MtS5R14kJ7/Q=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=HvkkGeFncdBkY+HZV7HXDSViYCdI6AjE/R5YfTERyaJ7pppT00ClX24eJiahmgy2G
-	 OprtcujrdKShXYBwe15aDO7Z3HQjna52JoXOwyCbnvuAZqDpeElJMH4NBWyiC4HjlN
-	 U2ZhAkGPDwfqqSoUW6y41pw3EWriu2lV0mjxYZPdpacl+XKryZMWSTi9cCQbOlnXf9
-	 w3RrjUVZ0dj87ZEHy8NH4MiC7QRoLFn5tJP78P60dt6P83B+V/zTwCmJXCAbByGDRL
-	 RFsQbeT/dGmOmFXFc8BBpEdXNKa2BfysXwnZr0GHbe7VrVujcOB5FFVaCu6pEfsKUP
-	 zpo671Vd3B+jA==
-Message-ID: <sashiko-outbox-245957@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf] libbpf: Ignore integer type names in CO-RE type
- matching
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haowen Deng" <denghaowen59@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261202141620.366-1-denghaowen59@gmail.com>
-References: <20261202141620.366-1-denghaowen59@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 14:26:33 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V3MnZp54
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=76NbjOFMsz8IpOZp+w2sJqovv6HbnfZPnQEkJE1sCiA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796222034; v=1; x=1796826834;
+ b=V3MnZp54JYPa4zmthrB7H0js72Qm5PhQypyeKOloa5FvLzZ7IYCTGWS7aALdx7Z3G2Ri3qFZ
+ uWVzUCqWs1J3lrErGdjH3iivLE+VZiKS/pLf2gUUwOF0qaFvXyEoLieLZ9I1lNJ0KUcxTbekj9L
+ SC4UFEuZzYLv8lTvSw/Bw318=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a7aad10249d3c19d;
+	Wed, 02 Dec 2026 14:33:54 +0000
+X-Mizu-Trace-ID: a7aad10249d3c19d
+X-Migadu-Flow: FLOW_OUT
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: bpf@vger.kernel.org
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Jakub Sitnicki <jakub@cloudflare.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Neal Cardwell <ncardwell@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Shuah Khan <shuah@kernel.org>,
+	Sechang Lim <rhkrqnwk98@gmail.com>,
+	Mattia Meleleo <mattia.meleleo@coralogix.com>,
+	Michal Luczaj <mhal@rbox.co>,
+	Zijian Zhang <zijianzhang@bytedance.com>,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf v3 0/9] fix misc sockmap issues
+Date: Wed,  2 Dec 2026 22:30:39 +0800
+Message-ID: <20261202143337.400831-1-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,47 +90,58 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] libbpf: non-standard multi-line comment style in
-  __bpf_core_types_match()
---
+This series fixes misc issues in sockmap. Most of them are old.
 
-commit f67211ffe5606e27596cd47c946078ed431f5a75
-Author: Haowen Deng <denghaowen59@gmail.com>
+Patches 1-2 fix copied_seq when a strparser is attached and SK_PASS data
+is left unread, with a selftest. It was reported by Vega and comes from
+my earlier fix, commit 36b62df5683c ("bpf: Fix wrong copied_seq
+calculation").
 
-libbpf: Ignore integer type names in CO-RE type matching
+Patch 3 is an old issue I ran into while reading the code:
 
-This commit skips the BTF type name comparison for BTF_KIND_INT in
-__bpf_core_types_match() so integer types match solely by size and
-signedness across compilers, and adds a corresponding selftest.
+  03  an ingress redirect queues an empty sk_msg
 
-> diff --git a/tools/lib/bpf/relo_core.c b/tools/lib/bpf/relo_core.c
-> index 2672623a41989..9d81688bb4cbc 100644
-> --- a/tools/lib/bpf/relo_core.c
-> +++ b/tools/lib/bpf/relo_core.c
-> @@ -1582,16 +1582,20 @@ int __bpf_core_types_match(const struct btf *loca=
-l_btf, __u32 local_id, const st
->  	if (!local_t || !targ_t)
->  		return -EINVAL;
-> =20
-> -	/* While the name check happens after typedefs are skipped, root-level
-> +	local_k =3D btf_kind(local_t);
-> +	targ_k =3D btf_kind(targ_t);
-> +
-> +	/* Integer type names can differ by compiler. Match them by size and
-> +	 * signedness below.
-> +	 *
-> +	 * While the name check happens after typedefs are skipped, root-level
->  	 * typedefs would still be name-matched as that's the contract with
->  	 * callers.
->  	 */
+The rest (patches 4-9) are the old issues that came up in the
+review of Alexei's sockmap series [1]. They are not from that series, so
+they were left for a follow-up.
 
-[Severity: Low]
-This isn't a bug, but BPF multi-line comment style puts the opening /* on
-its own line with the comment text starting on the next line.
+Patch 04 makes a second concurrent sender wait on a mutex like TLS
+does, and patch 05 rejects connect() after a disconnect with
+-EOPNOTSUPP. Both change what user space sees, see the commit messages
+for why.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202141620.366-=
-1-denghaowen59@gmail.com?part=3D1
+[1] https://lore.kernel.org/bpf/20261102072112.4160195-1-alexei.starovoitov@gmail.com/
+
+
+
+v2 -> v3: rebase bpf tree
+
+Jiayuan Chen (9):
+  bpf, sockmap: Fix copied_seq updates with strparser
+  selftests/bpf: Add test for unread SK_PASS data with strparser
+  bpf, sockmap: Fix empty sk_msg queued by ingress redirect
+  bpf, sockmap: Fix concurrent senders on one psock
+  bpf, sockmap: Fix reconnect with a psock by rejecting connect
+  bpf, sockmap: Fix socket lock taken on a child before accept()
+  bpf, sockmap: Fix apply_bytes when a redirect sends only a part
+  selftests/bpf: Fix errno expected by the wait send mem test of
+    test_sockmap
+  selftests/bpf: Add test for apply_bytes when a redirect sends a part
+
+ include/linux/skmsg.h                         |   1 +
+ net/core/skmsg.c                              |  28 +++-
+ net/core/sock_map.c                           |  27 +++-
+ net/ipv4/tcp_bpf.c                            |  92 ++++++++++---
+ .../selftests/bpf/prog_tests/sockmap_basic.c  | 126 ++++++++++++++++++
+ .../selftests/bpf/prog_tests/sockmap_strp.c   | 109 +++++++++++++++
+ .../bpf/progs/test_sockmap_msg_apply.c        |  46 +++++++
+ tools/testing/selftests/bpf/test_sockmap.c    |   3 +-
+ 8 files changed, 406 insertions(+), 26 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/progs/test_sockmap_msg_apply.c
+
+-- 
+2.43.0
+
