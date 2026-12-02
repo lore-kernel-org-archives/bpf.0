@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796192956;
-	b=D5fVFf0Sc2b/VXTkZhEFXVnMzVoRxRmPckcKAmyC1jKdr+uyTYNsLRf0vH/mQbwsfCrw
-	 Hqr7hZ87OaUqURK5G+6Sx2tE4b2lwzMpn1RQlF4kyPHKLsUzfZqiwWnJ+4HxTx/C09uwd
-	 iEupm9VAXbkNuUAfU94nPFphVNXAhy8NSv7Pe0MhUz4UhAZm/HqvVOLTDdxRopFotwDce
-	 R3DHODxER4/B38U8e5Rqyid6W/3ysXWP70Kqv8iJQOs1suBAaFIWC4y7+biIdGCMGxl0V
-	 ybMH2HjrRbmupBg8skwTbtWeHSKvb/QaaJywzO8l3pznSbwOEQcOlpkiE8txn9DYh9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796192956;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=k+vu/O2tFqzsL3Y6hnXPIICeg1JZ6U4dCjgUfLXHYmU=;
-	b=axLU1WZi5lCVHWH76X9ybXMbBnxY+0iz0zHIqFNhd5cANAvI72wGiXYJQG8toCNtPdAr
-	 In3ajAw3oIfjQFZO3yq7gF942WriQWvldtFMGAS7dy1zhO0trhwAA0JFfU2Q47HI7ObR0
-	 JGjl7XMz65ZGAJcLmLhFOnl50E5u4J66t4igyXOagaEkwh9Pf3aUzdxr66oaJi5g1HJMk
-	 G0D6Ej0Q4EEf6X3r8aY/gcp+FUXplgHrljuGNxltOFOYcgLVxf4QrSQH9DZQ3ovsyJOQ2
-	 3qXmUZlEZjyBcoUfLrxpziKSrU7alCtt/KTzSAKEMbt+46MkaWsXAthEXYEHY+OURng==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6nNiyXg;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796194859;
+	b=EkUyv9hlSPTOX7jWYVWPQBYeJHbtqf0ZTzXIm9irTejsre+zxK8RoacKxy0lLbxYy7tK
+	 hklyv4bXOwrwtOBlMsVP3Rzrxg726TYqdSgaTuGsjjWBCsjWRWnluK/H6SgbUWhVOLOGD
+	 +vN6A/aNkQXTl3tvhhJ6udAI3pzFb4jL/vsrpcBto+zadkA9KDn28yRVoPwww2gVZ0LOc
+	 PT9kc4Vuv7vNE8DDaI2FSpmbsgE25mIwRD7xDaQdEE+56693xUBOP8J0d6vqqQVMLk7qT
+	 AaPS8Od0GSvgJsC92yMhJ/3Tzzf7zln/eRhjZKgZErbVLrqtF58orYIhF3GFxGtWosg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796194859;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=j2xsgItY4A6ejgv9o4djkBn0a9mN/9nr8NvTQu5gWQ0=;
+	b=sHZ6hoHP9f1r6j9zgpekL9aMQAN6qA2sYdTgBw7E23LYEz34EiWlKGy/qqahW/sxbJ76
+	 vG5wbn5hErFWdzpIkj0GOqgOpbQcGwWo+YcPkkfWJ01F/rhhgtgyhU59eHAgfr7ezcr5I
+	 dx/f89YVG6eH8tcQpkW/tRqKVU0gLjef0U5HaS1tb+JwZ+9RrhFUihrwU/nsbseFKo6DG
+	 S6yTQJx7ZouPS+YyeLgFOIRF1TomtLAWddCB0Yxf59FsVxhOc2I/bkgTq15eLmJeBtQcH
+	 rQ2yiszegl5/FywrosMD4OaJG4dV5q/jPdeqWh2JImIY/EsOCG77ccJPmm8nbbam+dw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ys2ba6kf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E38606A323
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 07:00:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ys2ba6kf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796194858;
+	b=g/mcJaKlNWxQFg5P7ChEupbB1cuSwg186H3h+VU57B7a0C60xsoyum358uRLHISQycQy
+	 pdVgeiKoEZtIKOIvHTAcDIkP7Rk6yTQyqiJ5Fq6vHN7hF3uXTbWyCTx/TqEZ0dEsnAXa2
+	 4+lOSFI1ZV2xKcegTMIb1/OnxY0XG8Lj3hT6Fkfw1eARPVdYOG73MM/tYkLIMIXugSgiB
+	 k5Xy4pDTZplLMWeAO8Bd2o1IzVvjVXea06xVnPITD/RSj2PtEf3SJvDKlcYuxBlvqLR20
+	 pwMW0mO8rlnirTZh8R3Z8mJO2bmo5x3vaXNciQTGayalK9bPm1L/HmFqhbEDifizSPg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796194858;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=j2xsgItY4A6ejgv9o4djkBn0a9mN/9nr8NvTQu5gWQ0=;
+	b=p9XpYnPUQaTuXYsNWMITTgh+XwlnWKw01zoVa37oharuXMRwXr3E0N+aO4ZyarRQf3UH
+	 Kl2IKXckeH0bx+ehRp/sb/S4DKsuIloqKpNN4XS9twvvYHaOEuzKD6SbpzZaDredXFla5
+	 4Efz9I0iUI+bAXJ1S2NpNDbQf2yJCFhKgsGHpKxnHgc1EuKcuQ1i2AR3k408YRhZkRpXY
+	 5LTF3c3yLSIPvOn3WDAaaMoGfQYjLgt3FIN+t9e077W2Vf+Sl7OBONVHVlqqu8sE57P+K
+	 37WvWh56dZ/W8fDLIjNYfnJaPVcUqgpaIJAP7dk+QHwW8vkUdjWNkIZgGAG/in2bbAw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 339D3606A334
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 06:29:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 339D3606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6nNiyXg
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so101360205e9.3
-        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 22:29:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796192955; x=1796797755; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k+vu/O2tFqzsL3Y6hnXPIICeg1JZ6U4dCjgUfLXHYmU=;
-        b=K6nNiyXgtGmii+PuXBM7HbERUVdthUBoFO91i/ttDT/Zcv605GcwVT51HVwBbhRygV
-         02lN/oaZxduGVzj872MGVThoj6DcclTxnwQhL8utRYKmOPnwHmUpveEFh7za25IFyOtv
-         H/HwHFg4jO6gTZnPC9FYtio17Cxb8iT0evdR3ehy3Fe2sLF13kpSA52pyQD3dYIAuVQD
-         6rM+dzLNcAkxaBvx5ARAOSxnpGGmU40VxvIJ677raLOJrjAkHAFWGNkB7YMal2g0IU5O
-         cYsN9Uyhu3DZ+sugexh//SXkiHysdPtdIPJMo25fpA/u1DKs/URO+/UNQRowLWu+msvh
-         KOsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796192955; x=1796797755;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=k+vu/O2tFqzsL3Y6hnXPIICeg1JZ6U4dCjgUfLXHYmU=;
-        b=uAqhNgZSO1Th1u5Yo37cZyM/+3rebgBOX3l3iMEDgGuTxLj90putFLCUxdkiDCuZaS
-         EE9PTmbZN4uzZn4DugteG10P+nVrOm9f7Aoq6VjdbU2lp+77eQbizrPjGymLPhnUFLdl
-         aj8zhwU/AGdcOGGpBPxoPomQHfqfJHHH6isHGxg/LRlc5huYPFcKCS+HGBiCANQA128V
-         sblD8yoDWiWKb2wq1u1Cr3Seqp0uG4Uk5sj3W6dkdcC4UPiylD0TKdHzIz1EJcVMoFaC
-         TR0K14w2Vs6kYrUtgue16HWIlnmyhlUP0NAk8cmPitfMuMB8/guRYqqInBTFHqp2gRul
-         5KyA==
-X-Forwarded-Encrypted: i=1; AL+hErEfW0fLpJ86DyBHoHrBy90+K/ooLsusvDE2tKjBkAvgkL5Dk1YJf01atSxcm9pTGuzLn8E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9iCWXa9511zpZ1dL8Cyli5o72tl41On3QfGKjUz8vVyXYYFgeW
-	ToJhbkVyxqObf6tJFTz/cSzswNndi1B+geFuCtQdfZL/fcdVyXdxjA10
-X-Gm-Gg: AZFdTZerpjEORdDSowYuanufuo4CSaP3t+66/k14eii6iWg5gpusNKNwTZr5+medCnf
-	uihZ2XQPEZsmtPqX/jtP7H2bjBPVB/bGdc4altayIaxpEj/WeyncFfH6WGGz3QmoATkFbsu2mEe
-	YriZ7bmdbdpcQ/zvTCaUypU4HkIbxeB+urm2N9beUTNK85BiKshX5s0UXibDZ1jmdoCU5w46A01
-	hJcz/NA3BMv7m6ddQVpU18xxPnQtBaM+miSZUQctHPqAH0agmDcBoCCshFEzGorUp8HZiInHCwu
-	JJlExsiCylDOIj4ZNa3xso6psqHMcA3Q0mT/IM/ShzTQqZS2QUe0HqZcwT7IYEBhEjqFCkpC11v
-	eSjWSjm0EELzuib3N2nM9rrf7Ct/je5K6/2CzNKOzsowcAxVCK0UvL08uRtkBVOZYSzhfRvcSPN
-	OuQ5YqdtK5p7/ckdRkRgnE3Tzw23x0wpnSxCURcjfXAU5xOPOk/VrQdQPoWYR9EKhgwuf7GM66z
-	7PZ1BZu1CWkB13oE1XajpGaz6Zdt0EBUXj6ESS6+obitaiMCLTmjnfB8dCXeo9wwh3ArAQj9uMM
-	wL8ag296sNdjHH54NuLgiFInlUz9b5kqR+M8m9TWBDB8xDZPAYWcjBq3NI/wjJuuVzg=
-X-Received: by 2002:a05:600c:c84:b0:4a8:9a2f:d27 with SMTP id 5b1f17b1804b1-4bb8881f47emr802709295e9.25.1796192954367;
-        Tue, 01 Dec 2026 22:29:14 -0800 (PST)
-Received: from [172.20.10.4] (92.40.176.68.threembb.co.uk. [92.40.176.68])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906640a2sm659013795e9.0.2026.12.01.22.29.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 22:29:13 -0800 (PST)
-Message-ID: <cd92450a-b149-425e-b4f6-397c1d0479e4@gmail.com>
-Date: Wed, 2 Dec 2026 06:29:07 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id C627F1F000C1;
+	Wed,  2 Dec 2026 07:00:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796194858;
+	bh=j2xsgItY4A6ejgv9o4djkBn0a9mN/9nr8NvTQu5gWQ0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Ys2ba6kfPpy504kVRrEMmyyPJe7PUCiG2QMsHdeZdRnqHlW40hiLXE20G2XYnIt51
+	 ggZBJWO77yjEo4n4N+Fyd8YBFAsJ/iNEbRL2JGf+ZBOcuELAtiAUZ/GaH9Dupqew7q
+	 dZ+18R3mt5rw5C6AwDQaqsnCtMKt2BbzUBRpQm2T2JHjclmjwXYbFmxWAWoF8MWIMF
+	 i+MsAmCPZlD01gAWM+isAvfEHmwn75w7BiEVx4NUYKVGbPoydarxxtTLwIOp2/4K9h
+	 uOCF+qm7vmTBKm6VcsDfhr/aIGtw5EDaZbm0RiRTwDh8ZGj+qkbd1BmW5sh64W33zD
+	 x45O/kRaGxXqA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 57D914F2AA;
+	Wed,  2 Dec 2026 07:00:57 +0000 (UTC)
+From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
+Date: Wed, 02 Dec 2026 01:00:57 -0600
+Subject: [PATCH bpf] bpf: Drop the write-active count when a writable arena
+ mapping closes
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -92,118 +83,150 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] bpf: Mix the seed into 8-byte resizable hashtab keys
- before folding
-To: Hao Peng <flyingpenghao@gmail.com>,
- Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: ast@kernel.org, andrii@kernel.org, bpf@vger.kernel.org, yatsenko@meta.com
-References: <20261130140332.80373-1-flyingpeng@tencent.com>
- <DN92K6ZOESRF.3F4B146XQP25R@gmail.com>
- <CAPm50aKE55mmQ6wmaJVcJxY-e+TK1N9p9CEwFu==aadr-NnKsw@mail.gmail.com>
-Content-Language: en-US
-From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
-In-Reply-To: <CAPm50aKE55mmQ6wmaJVcJxY-e+TK1N9p9CEwFu==aadr-NnKsw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-kbug-l1940-v1-1-1900cafbae10@gmail.com>
+X-B4-Tracking: v=1; b=H4sIACjCD2sC/yWMQQqDMBQFryJvbSA/tDH1KuIisV/7tagkWgri3
+ Zu2yxmYOZA4CifUxYHIL0myzBmoLNA9/DywkntmGG0sGU1qCvugnnS7aOWcZ7KV9VdXIQdr5F7
+ ev1mDsPZo/zLtYeRu+25wnh+gKMV5cwAAAA==
+X-Change-ID: 20261201-kbug-l1940-88ae1676a587
+To: Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>
+Cc: John Fastabend <john.fastabend@gmail.com>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Barret Rhoden <brho@google.com>, 
+ bpf@vger.kernel.org, Anh Nguyen Hoang <anhnh.4work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796194857; l=4481;
+ i=anhnh.4work@gmail.com; s=20261127; h=from:subject:message-id;
+ bh=dXB6VzkZVppCTiXaigJc6Hi7QfYspydKvSjEDyIKCYc=;
+ b=IzL/er+xWotqXGP3WysUEyepcxdadr4wVGXAv1eIzpKc3mqZjle2yXg3ITLRMW7/NOsUao1eY
+ BeVI1YWOw+1D7thkrj4WXmcvr9vI/kqert6srLKsiSkyZwkExOYVt9d
+X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
+ pk=9NJ/0SKqaFZmt1/I5XY11TZSNY2ys6RWB3gvqzrLHmI=
+X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261127 with
+ auth_id=1662
+X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Reply-To: anhnh.4work@gmail.com
+Content-Transfer-Encoding: 7bit
 
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
+bpf_map_mmap() takes a write-active count on the map for a writable
+mapping and relies on the .open and .close callbacks of the vm_ops it
+installs to keep that count in step with the VMAs. arena_map_mmap() then
+replaces vma->vm_ops with arena_vm_ops, and arena_vm_open() and
+arena_vm_close() only maintain the arena's vma_list. The count taken in
+bpf_map_mmap() is never dropped.
 
-On 12/2/26 4:09 AM, Hao Peng wrote:
-> On Tue, Dec 1, 2026 at 11:17 AM Alexei Starovoitov
-> <alexei.starovoitov@gmail.com> wrote:
->>
->> On Mon Nov 30, 2026 at 2:03 PM UTC, Peng Hao wrote:
->>> rhtab_hashfn_long() folds the two halves of the key together and only
->>> then XORs in the seed:
->>>
->>>       return (u32)(k ^ (k >> 32)) ^ seed;
->>>
->>> Two keys that fold to the same value therefore collide under every seed,
->>> so rhashtable's defence against long chains, a rehash with a new seed,
->>> can't separate them. Keys with equal halves all hash to the seed itself;
->>> bpf_get_current_pid_tgid() of a single-threaded task is such a key.
->>>
->>> Inserting 20000 keys of the form (i << 32 | i) into a
->>> BPF_MAP_TYPE_RHASH map with max_entries 40000 on arm64:
->>>
->>>   random   n=20000 insert 0.285s lookup 0.154s (7.7 us/lookup) insert failures 0
->>>   collide  n=20000 insert 3.896s lookup 2.460s (123.0 us/lookup) insert failures 18447 [Device or resource busy x18447]
->>>
->>> Almost all inserts fail with -EBUSY once the chain is too long and the
->>> rehash doesn't help, and lookups of the keys that did go in degrade to a
->>> linear scan of one bucket.
->>>
->>> Use jhash_2words(), as htab_map_hash() does for 8-byte keys, so that the
->>> seed affects every bit of the result.
->>>
->>> Fixes: 9dcbb5045fe5 ("bpf: Optimize word-sized keys for resizable hashtable")
->>> Signed-off-by: Peng Hao <flyingpeng@tencent.com>
->>> ---
->>>  kernel/bpf/hashtab.c | 2 +-
->>>  1 file changed, 1 insertion(+), 1 deletion(-)
->>>
->>> diff --git a/kernel/bpf/hashtab.c b/kernel/bpf/hashtab.c
->>> index a2d0bfd4c3ec..6cdd8e1dc2bd 100644
->>> --- a/kernel/bpf/hashtab.c
->>> +++ b/kernel/bpf/hashtab.c
->>> @@ -3029,7 +3029,7 @@ static __always_inline u32 rhtab_hashfn_long(const void *data, u32 len, u32 seed
->>>  {
->>>       u64 k = *(const unsigned long *)data;
->>>
->>> -     return (u32)(k ^ (k >> 32)) ^ seed;
->>> +     return jhash_2words((u32)k, (u32)(k >> 32), seed);
->>
->> Looks like real issue, but please benchmark it first and cc Mykyta.
->>
-> Benchmarked on a Kunpeng 920 (arm64) guest, non-debug kernels that only
->   differ in rhtab_hashfn_long(), bpf-rhashmap-lookup --key_size 8, single
->   producer, 3 alternating boots x 2 runs per kernel, M lookups/sec:
-> 
->     keys  | max | nr   |  fold (current)  |      jhash       | delta
->     ------+-----+------+------------------+------------------+-------
->     seq   |  1K |  750 | 104.12 +- 3.48   |  44.70 +- 0.55   | -57.1%
->     seq   |  1K |   1K |  94.17 +- 2.10   |  48.18 +- 1.67   | -48.8%
->     seq   |  1M | 750K |  81.15 +- 3.34   |  18.42 +- 0.33   | -77.3%
->     seq   |  1M |   1M |  78.18 +- 7.35   |  18.69 +- 0.70   | -76.1%
->     rand  |  1K |  750 |  54.00 +- 1.24   |  42.36 +- 1.13   | -21.6%
->     rand  |  1K |   1K |  60.79 +- 0.66   |  47.17 +- 0.90   | -22.4%
->     rand  |  1M | 750K |  20.12 +- 0.19   |  17.62 +- 0.15   | -12.4%
->     rand  |  1M |   1M |  19.39 +- 0.12   |  17.41 +- 0.10   | -10.2%
-> 
+As a result, once an arena was mmap()ed with PROT_WRITE, map->writecnt
+stays elevated after munmap() and BPF_MAP_FREEZE on that arena fails
+with -EBUSY for the rest of the map's lifetime.
 
-My results: jhash_2words() makes lookups with 8-byte keys slower:
- -35% at 1K and -74% to -77% at 1M. 
-We can use another simple hash function to protect from equal halves
-hashing to same values, for example:
+Drop the count in arena_vm_close(). No path is known to call
+arena_vm_open() today: VM_DONTCOPY, arena_vm_may_split() and
+arena_get_unmapped_area() refuse fork, split and mremap() moves. It
+already takes a reference on the vma_list entry in case it is called,
+so take the write-active count there as well, as bpf_map_mmap_open()
+does. Make bpf_map_write_active_inc() and bpf_map_write_active_dec()
+available outside of syscall.c for that.
 
-static __always_inline u32 rhtab_hashfn_long(const void *data, u32 len, u32 seed)
-{
-	u64 x = *(const unsigned long *)data ^ seed;
+Found by an automated code-checking tool. Tested in QEMU (x86_64) with
+a program that maps an arena writable, unmaps it and calls
+BPF_MAP_FREEZE: the freeze fails with -EBUSY before this change and
+succeeds after it. It still fails with -EBUSY while a writable mapping
+exists.
 
-	return (x ^ (x >> 33)) * GOLDEN_RATIO_64 >> 32;
-}
+Fixes: 317460317a02 ("bpf: Introduce bpf_arena.")
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+---
+I could not find a way to reach arena_vm_open() today, but I kept it
+paired with arena_vm_close() so the count stays right if that changes.
+I can send a v2 without it if you prefer.
 
-Of course it does not protect from malicious uses.
+BPF selftests (test_progs, in QEMU without KVM) give the same results
+with and without the patch.
 
->     seq  = the benchmark's default keys (low word i + 1, high word constant)
->     rand = random 8-byte keys (getrandom())
-> 
->   The "seq" rows mostly measure the key pattern rather than the hash: XOR
->   folding maps the sequential keys to consecutive buckets, so a 1M lookup
->   sweep walks the bucket array in order. With random keys the current fold
->   drops to the same ~19 M/s at 1M that jhash gets with sequential keys.
->   With random keys jhash_2words() costs about 5ns per lookup: 16.4 vs 21.2
->   ns at 1K entries, 51.6 vs 57.4 ns at 1M.
-> 
->   On the other side, inserting 20000 keys of the form (i << 32 | i), e.g.
->   bpf_get_current_pid_tgid() of single-threaded tasks, into a map with
->   max_entries 40000:
-> 
->     current fold: 19845 of 20000 inserts fail with -EBUSY, 0.83 us/lookup
->     jhash:        0 failures, 0.33 us/lookup
-> 
-> 
->> pw-bot: cr
-> 
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1): kernel/bpf/arena.o
+  kernel/bpf/syscall.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+
+This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+---
+ include/linux/bpf.h  | 2 ++
+ kernel/bpf/arena.c   | 6 ++++++
+ kernel/bpf/syscall.c | 4 ++--
+ 3 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index a6976776e90b..71f3efd1f46c 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -2984,6 +2984,8 @@ void bpf_map_put(struct bpf_map *map);
+ void *bpf_map_area_alloc(u64 size, int numa_node);
+ void *bpf_map_area_mmapable_alloc(u64 size, int numa_node);
+ void bpf_map_area_free(void *base);
++void bpf_map_write_active_inc(struct bpf_map *map);
++void bpf_map_write_active_dec(struct bpf_map *map);
+ bool bpf_map_write_active(const struct bpf_map *map);
+ void bpf_map_init_from_attr(struct bpf_map *map, union bpf_attr *attr);
+ int  generic_map_lookup_batch(struct bpf_map *map,
+diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
+index 70a49b1200a9..ec545c89e36d 100644
+--- a/kernel/bpf/arena.c
++++ b/kernel/bpf/arena.c
+@@ -460,8 +460,11 @@ static int remember_vma(struct bpf_arena *arena, struct vm_area_struct *vma)
+ 
+ static void arena_vm_open(struct vm_area_struct *vma)
+ {
++	struct bpf_map *map = vma->vm_file->private_data;
+ 	struct vma_list *vml = vma->vm_private_data;
+ 
++	if (vma->vm_flags & VM_MAYWRITE)
++		bpf_map_write_active_inc(map);
+ 	refcount_inc(&vml->mmap_count);
+ }
+ 
+@@ -481,6 +484,9 @@ static void arena_vm_close(struct vm_area_struct *vma)
+ 	struct bpf_arena *arena = container_of(map, struct bpf_arena, map);
+ 	struct vma_list *vml = vma->vm_private_data;
+ 
++	/* Pairs with bpf_map_mmap() and arena_vm_open() */
++	if (vma->vm_flags & VM_MAYWRITE)
++		bpf_map_write_active_dec(map);
+ 	if (!refcount_dec_and_test(&vml->mmap_count))
+ 		return;
+ 	guard(mutex)(&arena->lock);
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 91d078bb13d2..cec1469e10c7 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -119,12 +119,12 @@ const struct bpf_map_ops bpf_map_offload_ops = {
+ 	.map_mem_usage = bpf_map_offload_map_mem_usage,
+ };
+ 
+-static void bpf_map_write_active_inc(struct bpf_map *map)
++void bpf_map_write_active_inc(struct bpf_map *map)
+ {
+ 	atomic64_inc(&map->writecnt);
+ }
+ 
+-static void bpf_map_write_active_dec(struct bpf_map *map)
++void bpf_map_write_active_dec(struct bpf_map *map)
+ {
+ 	atomic64_dec(&map->writecnt);
+ }
+
+---
+base-commit: 12e84ae1e0bd1f221eb804ecfa2a1e2105270015
+change-id: 20261201-kbug-l1940-88ae1676a587
+
+Best regards,
+--  
+Anh Nguyen Hoang <anhnh.4work@gmail.com>
+
 
