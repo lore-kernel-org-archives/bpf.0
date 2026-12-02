@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.12
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796236062;
-	b=GGyvnCvPfvjdeTH/Xz9oQ5blEZKhzp0GRhQuOuQX4VmFttCQ242hhC/bJ/p07KytPsGC
-	 Qc1Ct4W7eYCBmuYhmKlo+69uRm9XEaMwerG3DsKqlU6cHZR7NE3a7uK7SdaMdMcB1xaxZ
-	 2uar46GEsyMNLPR93TkDGwO7Ui8PGx4uEIkYPFHQ4Z+phOhzPfrXo73kN2gotI1tmKnJC
-	 tB6oia2eBhutZxvK14DD4n9Vp/EL/gM/VU5kEN4Ay+havVSyN9GFxdfh3mEwxVStyYPEP
-	 U9p6vCDEUul78EMjYTKrOlOXt1o7qV/YUv2aYInLYuakYNR0Rt2hJgYF+QxHbWDTPWA==
+	t=1796236088;
+	b=yJ7Cr/NShtJuVBtM5tFBvdnHbJhyxWr1e2V3D70ShS/gsWShrsi1OjoAua6CKvcuYFmq
+	 lAAvMkGNRy5Rjqcfh1YcwLQGDp/m9SgdHDsT5M1mBoYmOP/J7d79ZP2XIl+4orZ7fgiBt
+	 4rnMMiOAFblWQQtzxZRX28aydZhPursPGJlJ7Xd1Rzu1aj5aY3pPZ1zBg8cBJ7hQuYSvs
+	 CEGTE/qS0aaLGUSkrXu6bIaU8WOyOv99EuzMK653YEOJWsJNX7iXLcwnpmvI5RirEpsml
+	 1ulPt4Gl6RZvFR+CdJjiU7TWYd55XDQM0UO8RP69M1+Mff8Xfgk9P1RFlF3Y8F9Nw+g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236088;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=XD1dYdR4e81EU9LbYqKDLywK7vdfL4JzjDfrD5+44Ec=;
-	b=KRm/2vOZY7p4+Q8M6NDc19Dv3y0JHdZswGDF9h+kbBdwdKWj7KBDeuIssgW9sCpFbAHG
-	 F82HBEWyiX3o/gntymwUKF8xW83Z2Kj1llAAtCvVbMnOF/vWauBV1XRBlmuhxPhxpo3tf
-	 Q2k5sM5uXPSpTM7Y/8nfCPAD+1lFeE0yjsF1Hxc75clbIoUdAti/NUXg/jx24MPaZhJo8
-	 zP/Y3I1LI7+dLyjI3vv5u7ssJ7W7uz3h1gdVfMD1+6DrQSNQ8jfMshetZOTR2Ng9/ReBu
-	 1OQgJ8eBCrQ+oPpacei/7TBkCtHKLkd1cSTIaEgba38hzzHXVBqfaKAlXicHMsL4rrw==
+	bh=7rX+8dOWBCCHSvSR2YRPt4UC5SKtq3tMxxpLcrdw3/E=;
+	b=2E7tgqCKrDQfIfLtgUQ31chKWW106NyjvQVKtYrzP06mwF7qAyaAGzPtGPWlSzhcC8sq
+	 SR7SidR2esPUmG9f58+DKijpx2sXxLqKUxWL/LNDRO+dMEZUALlvgyyB7o0BtL0KLoz8b
+	 Tc7MvvBVcbilu/8HmaU+aQ70hyixLkV69WuQVDYyfK6s9zebVNbmpq9gctKzDi5KTs0kb
+	 anByiD9oEbWjpZnnZ8XvpaccLMarKSv+HDc5vywdwRvf8zU10BAWldF7mcI3YUNgaOfPU
+	 qu1o+3AKX5X5Llfy1zLojYIHqZjUOaqw/bMqporJM4PQdBiSmhDe40V922wuPzDxP2Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Z25sTziz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.45
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010045.outbound.protection.outlook.com [52.101.85.45])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tmUQk5oT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.12
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010012.outbound.protection.outlook.com [52.101.193.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72867606A685;
-	Wed,  2 Dec 2026 18:27:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72867606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270E8606A69F;
+	Wed,  2 Dec 2026 18:28:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 270E8606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Z25sTziz
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tmUQk5oT
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GjlZpzMyvVCBJzmMWpfOfG49gJ0eTBBwjfbXAjMVdoJcDq43GOJ5hLH/wwZh6aPSI/ebZ3STJzDkEPIiINEwHzptsALmMbdqyvcD/zPyuoxX8Muy5V8XoFxR9psolH7qjO553hecSzitPQKGOVbaG/8ftHtr/otkLSkDlBJQn2rp2zc/3r4/R1rFic1AlcZn6Bk7Kj9DSiIDylgP0XCWTAXU6Sw8ZT9MbuDLIgyRws1c+SVCPzXrPCvcxXqsyX3jCcqGeuKtujmA9o2WsN8VIDrr/cikXRlRqr85LNdleyHvDmnTYbliU4j1Iz6/kzPXqs9gLCeoGNlr2GME5j7GbQ==
+ b=xa5mD01MxRuCqoWJKEk0bTqtoWo9T6u5T+KFN1AW5BlHd3iODw27LYf4FgOH6sG5LvFi/yUim2K2h4fqCir1IYxWi8OgmW4ugWqrcnyS5c9H8ipu/kkZt5XaCDvr1Y59iSDW4jz9a4OMH+3rXfCRa7F4lH3jkyiksuJWXJ39wUDbsJc4YOuIQyUSOcdjjMEp6EYpwzQbEUL5lIZpfy8/DR4RuQFVGqtLBXZ9W4WTAUvHlH2A34gZpz1zdcA+HslnYiT+hXxeIBueSO58WAm6J9wjxZTOxMF1bH3ryBi/eCKiTbvKRd0vFfrFy/tiSMShrXHSoPpph0BPYPH1mUtBIQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XD1dYdR4e81EU9LbYqKDLywK7vdfL4JzjDfrD5+44Ec=;
- b=ZoohWwpE39lM4sXhx4L4PQUsUNhS6n4LY3s4m3QFqk3BptHiNiGbdSMFDMDx/40pc8+697RiAyVXgASSA74hMPHMdxO5qloWmVaeAuVhZ4UansaQrZJvUP0rocb64zdjM6uisRZbXE8dhbqul5kK7lNrW/zeWfVqEKT5MBli5vsXJlKKbWA/jy5gmh/HNNZsNe1iuC1hNvCtXO0g8+BN57FC8b+XRApFIjm8FJB0Dp4+kLL38/y0PiDzJOhNNL5zBnPBF2HSlM+8nuqMRVNPyl0bOKojjys/VbQvnFxN87Z9h/+OzzQXDktATql93NRMfYlGer4y0Pyg6BpNknmsMA==
+ bh=7rX+8dOWBCCHSvSR2YRPt4UC5SKtq3tMxxpLcrdw3/E=;
+ b=qbwwrJtMZ9s2UkSTxGq+ppSWybkSaDfua6O/XntPqlZpFaukwfALh8i2NMXF8FKQ5Y4RvX2Q1Z2+dCnAEFv/UZui9n52p2iCKMCBXg59yUWEwi9XS/A+OL1/9DwfnkJee4Ou9jnL7yHUBDt/sWtbUtrB35R7jFJdpVa6fsKxx5GRAKgOOnwKdDKyMEi0dAhRhK58w1TNj7gyXdnizky4FgZHqnbyOabLzmT5+BRTMA+I+980oeTWzMKY5M5uWRoFgi/gYwRd7PbcVBDhRBxKw5rhTeGRFI8+v9/KSRzh6Hpc/WKgKWJLndm3BBu5h8YPfWxa+6kETbRg3NprO3VXrg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XD1dYdR4e81EU9LbYqKDLywK7vdfL4JzjDfrD5+44Ec=;
- b=Z25sTzizQGxnXZ/5xOPc6aV+uELruIRb1vv0179ucCBxMtcvlf6yY0gsHPnSexONMgfk3NcA4WhI6qiC91M/wxrnZkzsrBeE6PMern7XhNb7eCsGWoT1z3r37cY9Xnt4NdH8DfmFj4huGZFvE4OaNnOEH4Io7RAdszXJDJDtpl/Y4ETQ7IFDJOrNZ0pB1xVfHW2hX7ofX6XA6ACf3VNgPzvNTss3cSDNxpYoSxvX6SSC/lXEAso7MmZZFSj+e8Gs3pVM38dDMtUd6MXCztyWw6cSYot0Xkym9GP8SLFd+RfQvceurPnyxCzo5xmIG3cChgbAqCozihwPiv1CvpzwZQ==
+ bh=7rX+8dOWBCCHSvSR2YRPt4UC5SKtq3tMxxpLcrdw3/E=;
+ b=tmUQk5oTB4534H+zi+e8VXEnzNe2g6edJLQxKsYQwnGE9CHsW5QBR0eRtdZrQyk7gggfhTQUjvRF0gOGlYiq+jqKLa+jUXfxul9AT8t02hZ54V1lrIDltN+JQfP7t3qkxHgdlXnnXBj61Q3dYQi5pUqWrRGvV9iA80XS6zPVV021k7CliKdUueMEulg1Mwzg1935p7ThDQinBQGFGNjKY0Wyq35dRKFr7SItxesu3Wqn4aAfvXM4q4kcYwi1KMZQx/w2THjITUb9C67VuG5MnCtpzaecEPE8VkSYQfsqyHt+M3uzKz/kRLxkncoMpOmwwT1WqKxF9xfLZb3lz1OVYg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
  by DM4PR12MB6086.namprd12.prod.outlook.com (2603:10b6:8:b2::16) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 18:27:21 +0000
+ 2026 18:27:50 +0000
 Received: from BL1PR12MB5174.namprd12.prod.outlook.com
  ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
  ([fe80::58de:822b:868:96e9%6]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
- 18:27:20 +0000
+ 18:27:50 +0000
 From: Andrea Righi <arighi@nvidia.com>
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -108,16 +108,16 @@ Cc: Martin KaFai Lau <martin.lau@linux.dev>,
 	linux-cxl@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/5] bpf: Allow importing memfd pages into an arena
-Date: Wed,  2 Dec 2026 19:23:14 +0100
-Message-ID: <20261202182648.2239421-3-arighi@nvidia.com>
+Subject: [PATCH 5/5] selftests/bpf: Test importing pages into an arena
+Date: Wed,  2 Dec 2026 19:23:17 +0100
+Message-ID: <20261202182648.2239421-6-arighi@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202182648.2239421-1-arighi@nvidia.com>
 References: <20261202182648.2239421-1-arighi@nvidia.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: MI1PEPF00000D63.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::495) To BL1PR12MB5174.namprd12.prod.outlook.com
+X-ClientProxiedBy: ZR2P278CA0042.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:910:47::13) To BL1PR12MB5174.namprd12.prod.outlook.com
  (2603:10b6:208:31c::19)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -130,648 +130,951 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|DM4PR12MB6086:EE_
-X-MS-Office365-Filtering-Correlation-Id: 22c74236-f4f1-4222-eba7-08df50a1e6ec
+X-MS-Office365-Filtering-Correlation-Id: a589d518-53f8-4674-076f-08df50a1f7ae
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|5023799004|11063799006|6133799003|261009223027099003|3023799007|22082099003|18002099003|56012099006|10067099003|261022113327099003|261022075727099003|261102123227099003|261021121427099003|261021123027099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003;
+	BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|5023799004|11063799006|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261022113327099003|261022075727099003|261102123227099003|261021121427099003|261028144727099003|261022105027099003|261026121527099003|261022115727099003|261026140227099003;
 X-Microsoft-Antispam-Message-Info:
-	fZ7BKGkL1cujc9LguyFGcTXR7wXSvadxm3sbHgF7VaD2QaJeyTtsWrSy/YU1iq0Z74xN2f/87091Y8wsEiPcI6EeZtIhTplUyumScxPnVo0mfafPqldZTpKe4yEpMe+SB5Oh34aXfOOzwUeSG7ZqNilKWsl/oSQWaquKU6u7+oBpXBwPXBZ9aAllv79GYCvCGpmSONDk7Cat9YdGZw5wfbXgWE5EeDaaZsmui9o6ty3rM3KQ45muNU9L+cJ9wz8sTqRQ5RYByfodKTUpWvVdg8mIsNtrRF7PFEgqkfSPxpqwaWZq2aQ9GQ1kCGPvBg7cIsGxFZSl3lCymsg0owep5XEtfEKk2ZjQ29uD0musALEVqNuLYEC4b2FAIj8l0MbAE5XRxpnS/O56v2ItgCBlWNYBgZFtzD0Q4ZclZDH/laRPnSnhU5MllTjd/t6/4T3P9u8gOb4qjvttnZnEZ7qe4FF3H6E04C4wQNTegNYN1AXp69D1Xd069dlme5x4JLfH3mgMauELywnjaVzRQZ2Lmlb77EzeFh5h+GLRuRA07ihpUKzjbq3p+TX2uK/SGGCWBzcRej9JyDyA/XqZB1gbYVGK4DrDyLyJwsp2ven+tmdMLAUuPvT98Pbp6Q7ICi57UXK01NSi4Iwg1CaOMZ79nPFwi09o2rgM79Hvj03G+R8=
+	E5IWIa41GyttsecrnKxPDiAe3lxABxU0BBGZAOiZQ/N7EgFWGNXj5XpyYbl0wn8P7i4V4vilhsiJVFCOj2wn6LT8C9w0dG3dQI21HXFD20gHsX8Zgi/eyzes2/LET85M2pUFCov95EgMyhajURdBnQnlkZq49HTVT5ULScf7qskN4a42gh2jPseKHBo+YGAOAft5u6eu7sJQdW7YSYslL9oKeSH7sMeFG5GrWpOrfvrJMJ2A10i/ky9pXdGwdlQN80Ja0e9L37FUTc/wTLZRmp+/2bHjgv55Wvr4VP8wN97NYuNRCV57PDD77XLpv+EVFssvF3ZD+iWU1WhjZN4RJDYq3KIGOYQq/bVcWZAStWcShlTce9ha/y6BBpCu9pJOKwO8dcNIIr/DMXCjcv5f/9FOVlBaAnGH/VUBD4jq4pdwTWxutKFcNRUT0vGPjxnmp3uUgUYrd+cETMlrU8kwwk0IED7rm9IP0aVPqw6tg7+uxLXYSJwGz/rUXvwNSpgo4nI1CNTGzX0uRNkPT0FeQR3TLbC5/HFp7OISr1Cuva2yIdBEEE/Oj1xijX4mMZWmj1RwbvcJ32tDDzze3ZjF+odVS5u5PDDi45laz9SWDURoVqqViJDl67LZg8zEgqVoBnbvjXf12sNf2EIGwD4Xw8Cd4O+dSOGxXudIWqeVoCk=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(5023799004)(11063799006)(6133799003)(261009223027099003)(3023799007)(22082099003)(18002099003)(56012099006)(10067099003)(261022113327099003)(261022075727099003)(261102123227099003)(261021121427099003)(261021123027099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(5023799004)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261022113327099003)(261022075727099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022105027099003)(261026121527099003)(261022115727099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?/1EdH2QU1Y7ssZgcQokBpQUxYf96J4wANIPyMpjk8npuQikb8QomX/6FXLzA?=
- =?us-ascii?Q?1WyCQDQ+gYa4mntNtDs0ygvi/Z81zR/UqP3aBkn2QXzmjhfvFKuAFBR98x4t?=
- =?us-ascii?Q?yf30yqShHVyzZVB9Sg3dlsPDOK+Ka4oj46TrZ8S0DkITnE4F93UmQmK3ZTI/?=
- =?us-ascii?Q?2h++Ti3hnK9PfHQKhFStCh57VDrW/erGodwJj01Rw06jiiNY3QlqgbwYCYRI?=
- =?us-ascii?Q?Wqtn/MOXtywRgMvuUBW/55NdMk6E3wQik8Y/We/ej978js3TMX0LK8LiO92L?=
- =?us-ascii?Q?nYdJ7tw3TScdVSW0j12KHHSYkTaDpqHv+YTv3gDsaJSPCwY9qwbbFHCxrpp7?=
- =?us-ascii?Q?ygw0/jqHv/hmU3rhwxMNDt0QGFibgVfq/iY2UajTUvtjKOyd/u5fYgqyk3mE?=
- =?us-ascii?Q?cnUtLlKpFkq7KxIJwavglxF6qUCi0fSdlRexPTb2gFhLoiI2gSjXPUHgfCQT?=
- =?us-ascii?Q?M011urCh5FeQn60fXGScBs/I34mDvvOhb/8+38C3AAyXhtKIyNEPRsGySf7h?=
- =?us-ascii?Q?6ECftyE5h+9Ie2udYMeiWXBs4foLVhhad4nmKGCiElSNv6CrpSnZHEyP/ini?=
- =?us-ascii?Q?ENAymb0rwo/wzV0utEwpBvZclCnXtlXY69Q6khPGzVfpD5iD6NxjDLMMkZ6N?=
- =?us-ascii?Q?et+qq1fMczXlVf3to3QkdRr3Dh6PQidWZypejEPBdjo+fcb3V/LIO9JDRdiV?=
- =?us-ascii?Q?bHTeV1db9dDd+jTtYNIuUaABHJJvch+Fs8zrluR/gzopeV/s9tyj46e1wn7v?=
- =?us-ascii?Q?35vfG1gfKcVUaewkB/NZ3OYA5mKoM/hTu2UrdYbHqfpLdx203BMa9Z2Y0mVp?=
- =?us-ascii?Q?ubbbTNjm9FMisQgandgnDT/Aopf7q3LyWPVekxyN5Z/H2znMbOnQTskMhHZ7?=
- =?us-ascii?Q?UQlEpoDkELpuTxIoQg/ac/EfG49IOdYkMJp5fBv5QKwN51CD0D8ov6tYguY4?=
- =?us-ascii?Q?8KpScga5o7okxKDg6WRP/405yokxmYezX3aTUaDXwQr7dDGK4rS79m2jQnFC?=
- =?us-ascii?Q?C3TeBZUFid6DjEyRlH0eTjNZ13D5xMj84MFT9QrerNC4SpyY2SMUxk4iTAht?=
- =?us-ascii?Q?r8dr6YFs3MjYKbV0AfuhLklSRe2o/fPKcMDrOIV+BAZKCGHEW3W0m7PxycZp?=
- =?us-ascii?Q?uDoh2hcf0jXtHTv268iPL6J60EGJe2zNWxwQxHUi8IOsMbs7qMnfLjFBh+oh?=
- =?us-ascii?Q?9yYbbHGtEb2eWkibKq427wE2RXCMld2MqPkqsGAGjHVOVtiHnSnHNgthAnI/?=
- =?us-ascii?Q?RVYN7Rkef7AVoKKlU2ZYUGUUeobI/ZJNLvdnYTir22wuoQlb6bZ7lgAbFg9x?=
- =?us-ascii?Q?GUYw4qvzKJyr5Fb5FajCr7Rc1bs9azUyVwz8gVboq96Ag05h4bwyyKJmMXfz?=
- =?us-ascii?Q?mda8LAJVFdfkwHDRRBboF60uhXnitvCdaX0iv9JCogKj+212bbawzZhK2zWz?=
- =?us-ascii?Q?S//nxb8Rhs9DN7g4fNNM4Jlj2deAzj5K6so66SQyWwouawO9uvOYJNso+MTO?=
- =?us-ascii?Q?oSiH9j582XN7c2sqV8gm5jYEXo1z+dz6MzOYip181YLcXxWn0wm/kCifvq3d?=
- =?us-ascii?Q?dk4G7C2Fj2Sv3e9Ebv8K5TRaaXH8WJFePxyLI0dXjvJ/ywe7fmpn/EXwrMS8?=
- =?us-ascii?Q?bmd4hw4VtTYNiFt2aT/nGiVZfVWkJvAFu7NDn+NOqQyf7fqi1eG4HFI9UIpQ?=
- =?us-ascii?Q?uLbz8zLyRf+fFsmUzpdZcmVgm0JTaZbjxsVoh58XYcNsyIvo?=
+	=?us-ascii?Q?DUSCTkyNVstBc1VVfTkiPSkRseh/WLWtH7Cj4+kFu580TdKJhe9ZCtNvk621?=
+ =?us-ascii?Q?2Bsi6mbRcNEoatjH1guzPy912qjGS7vhZJUMz5Wyy0XS3kh9/ongffkrlRD8?=
+ =?us-ascii?Q?HIUoo59xPr9cMbUkmE8QdFQ6J4f1/cb3dohaAo6l1q+r1RrtF/36hBYEEiUi?=
+ =?us-ascii?Q?khoA2b0KbgIrsQy1G24VsmV8ByqVayJ8ag6sDFlon048VuYxcqxBBWhjdEF6?=
+ =?us-ascii?Q?c4LVPJhjrAxSCI/d53g9u0Xz3lum2YHSGUmAo5/ms4KbsQ5HJrDwC/L0Fas7?=
+ =?us-ascii?Q?IoZLiDIfRhNnPCBpnRFQteqLK12tRh4QIVrKg327LZ8kO3/icVDh7v9HqoWD?=
+ =?us-ascii?Q?i60Sg9OOX4VTRZCmVSSfFISXNBWV8lAzWhHhjAsqb5NOsW3+LnczY6Mbgbvt?=
+ =?us-ascii?Q?X0iFN9QnfM8BBPIKyW9qiIgmPSM6HaZFL0wrwVr8M/JfK9bTCw0G2/bwQZA7?=
+ =?us-ascii?Q?kUaiaRq4Dqay9Fc7OBLvnwAkOUjZ1xThVlUHOZcyBqYpOWQAm/V4x/jf3AMT?=
+ =?us-ascii?Q?fJf9pLWnRkAcndFvRK2klRrlDliMUOBu5xarNR4taXlSvdRC6KFbmqq5pN/G?=
+ =?us-ascii?Q?gYCoF1q4sVB2IqLSqAjGXt4pZLxhHwOlNpVh4hZeyPdQWCXkn0QYrYQdURaL?=
+ =?us-ascii?Q?gMwyBPFW/xEAYm33mYc5fnAbQpAgb8aFXArkJvtCIjv9LDVG5TS1TlplQyyw?=
+ =?us-ascii?Q?Yj5BrkdheSuX3My3bke3vzV37IXCeKVfJlfJ7p8hg5RQ1oiJIA+KGMS0B200?=
+ =?us-ascii?Q?iPDfuce9PduN0EmMQyacSzNpk9FYH00zSJch3+T7aorwKGup+8P8bVgp6aPu?=
+ =?us-ascii?Q?o+7y8Y6yLiTLxSTyM9VfJtt1ZPBRRmTsZCNbjqYK7D3K5H6sO5KioeUSW1Bo?=
+ =?us-ascii?Q?SKvIoc3Zp4HEAwkNkLYFi8xrBsDrZoXZV0NM6OobNhNzp1pv/Jv02MWCAuYn?=
+ =?us-ascii?Q?3ZRL7bF4FR/uss69T0ZyNEhFE5gwuo0H+PbOINm9XLtuFkbouz1zdNq9kuOs?=
+ =?us-ascii?Q?MZXBxsN4WtE+1vzIihorV0RSd2MvGzyTX5ONGt1BIo/pQhyCyRPwAMcUXzqL?=
+ =?us-ascii?Q?w5eFXq0El21ZYAzuhVebE6zXFWkxNun4nzCKyu24FisIkJJSglt5apjfICG2?=
+ =?us-ascii?Q?4pKBhQ3LMyXoRWt+mv5NAkJcpOdK/hBx06kqVbshTBTUQqwW9krLVzCgIF3S?=
+ =?us-ascii?Q?GGNuiiC/g3NA/rQReLOwtoVYopEFQ2KVwmCCyJ6AalBnfMNQxnyIhigBWokh?=
+ =?us-ascii?Q?TRR9oeajCtmwbjQkrJp4yYV8xOYhpY75HGHov73xskvDKbi5nRqYGTdINure?=
+ =?us-ascii?Q?rrrAs2cZfpUedk8esYvbM69CAGb498QIemHxu04huWVDyYbfGnquCZoh4IiP?=
+ =?us-ascii?Q?u13Hy+2eFTfdjOYiGLhNeOnk/oQWjWkNQeRTQ/poDcEwsLix84ujc3mVRodY?=
+ =?us-ascii?Q?HG6hdhmQwofQtm3Ia9h6xvJ+dnxyURsBCUUkItBFqLl6+Sa6kO/ePtb/5QMz?=
+ =?us-ascii?Q?Emc47YQRemA4hTnIRASD4Afaw7SZRB6Goj7WKjWsGTBiX288048D6I3FiNFy?=
+ =?us-ascii?Q?H/3jIvJl3sJMNUqYXUYmk7eLFqGBN1Jkve3yEjoUrt7p7Hb44X6mOD3reUmn?=
+ =?us-ascii?Q?uIzWIMhObnDG6rtgVE/ysRBCCAlJR35h7as8gjHG7phcBtIqWm75geyqLLut?=
+ =?us-ascii?Q?30uSu/BwboaSPKY7RoWdIDXq4FD3Qc6BNVIBW4QuiyD46HWA?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 22c74236-f4f1-4222-eba7-08df50a1e6ec
+X-MS-Exchange-CrossTenant-Network-Message-Id: a589d518-53f8-4674-076f-08df50a1f7ae
 X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 18:27:20.6475
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 18:27:50.1473
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: wsBq12YtsYwKFusQh8LKrCXaV2Wyq5KSyBPzuQPXRl6lYWN9yZzq3GJWqKzTv9alZpGcXLwZ83KqUA59nW/nwg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: vEVFYBxZ6rFV1gbfWnL+EJiB/k/Yo104iQqRUvbepPv2PKz+oVExeMDCIWCGWjpPQTImVdU/mAOVe8UnUbL7HQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6086
 
-An arena can only map pages it allocated itself, so its memory can be
-shared only with the BPF programs and the user space that map the arena.
+Check that pages imported with bpf_arena_import_memfd() are shared
+between BPF programs and user space mapping the memfd, that they outlive
+the arena, that freeing any of them releases the whole import while
+their data stays in the memfd, that invalid or overlapping imports are
+rejected, and that user space faults on them through the arena mapping.
 
-Teach the arena to map pages that it didn't allocate and add a sleepable
-kfunc for syscall programs that imports the pages of a memfd, or of any
-file on tmpfs or hugetlbfs:
+Also check that bpf_arena_import_dax() rejects anything but a device-dax
+mapping. Importing device-dax pages needs a device-dax device.
 
-  int bpf_arena_import_memfd(void *map, void __arena *addr,
-                             u32 page_cnt, int fd, u64 off);
+Add kfuncs to bpf_testmod that import pages of the module with
+bpf_arena_map_ext_pages(), like a paravirt transport would, and revoke
+them with bpf_arena_unmap_ext_pages(). Check that BPF programs see the
+pages, that only the start of the import revokes it, that the pages are
+released by the time the revoke returns and BPF reads zero there, and
+that a BPF free releases them first.
 
-The folios are pinned with memfd_pin_folios(), like udmabuf does, and
-mapped at addr. Whatever maps the file then sees the same pages as the
-BPF programs, for example a VMM that maps it into a guest.
+Check that the import kfuncs fail when a bpf_task_work callback calls
+them.
 
-Each import is kept in an interval tree with its pages, which belong to
-the file, not to the arena:
- - bpf_arena_free_pages() over any of them releases the whole import:
-   the pages are unmapped and unpinned, the data stays in the file,
- - they are released when the arena is destroyed,
- - they are not counted in the arena memory usage,
- - the arena mapping raises SIGBUS on them (SIGSEGV with
-   BPF_F_SEGV_ON_FAULT): user space accesses them by mapping the file.
-
-The arena gives the pages back through a release callback of the
-import, which unpins them and drops the file here, so that other
-suppliers can import pages the same way.
-
-The file must be open for reading and writing and the LSMs must allow a
-shared mapping of it. It must not be append-only or sealed against
-writes.
-
-F_SEAL_SHRINK is not required, unlike udmabuf: a file on tmpfs, such as
-a VMM memory backend, can't be sealed. If the supplier shrinks the file
-or punches a hole in the imported range, the arena keeps the pages it
-pinned, which are no longer the file's.
-
-While its pages are imported, the file can't be executed, as when it's
-open for writing.
-
-The pins aren't charged to locked_vm: like the rest of BPF memory, the
-pages are accounted to a memory cgroup, the one of the supplier that
-allocated them (hugetlbfs pages come from the hugetlb pool). Pinning
-keeps them from being swapped out until the arena releases them. The
-pages of any holes in the range are allocated by the import, as a write
-to the file would, charged to the memory cgroup of the current task,
-and stay in the file after the release.
-
-Like the other arena kfuncs, it's marked KF_PERFMON: only a program
-with CAP_BPF and CAP_PERFMON, or a BPF token that grants them, can
-import pages.
-
-The kfunc looks up the fd in the current task, so it fails in async
-callbacks: a bpf_task_work one would look it up in another task.
-
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Andrea Righi <arighi@nvidia.com>
 ---
- kernel/bpf/arena.c | 372 +++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 361 insertions(+), 11 deletions(-)
+ .../selftests/bpf/prog_tests/arena_import.c   | 553 ++++++++++++++++++
+ .../selftests/bpf/progs/arena_import.c        | 170 ++++++
+ .../selftests/bpf/test_kmods/bpf_testmod.c    |  90 +++
+ .../bpf/test_kmods/bpf_testmod_kfunc.h        |   3 +
+ 4 files changed, 816 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/arena_import.c
+ create mode 100644 tools/testing/selftests/bpf/progs/arena_import.c
 
-diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
-index 1c118f3da5a4b..019261fb190d4 100644
---- a/kernel/bpf/arena.c
-+++ b/kernel/bpf/arena.c
-@@ -4,7 +4,10 @@
- #include <linux/btf.h>
- #include <linux/cacheflush.h>
- #include <linux/err.h>
-+#include <linux/file.h>
-+#include <linux/interval_tree_generic.h>
- #include <linux/irq_work.h>
-+#include <linux/memfd.h>
- #include "linux/filter.h"
- #include <linux/llist.h>
- #include <linux/mman.h>
-@@ -14,6 +17,7 @@
- #include <linux/printk.h>
- #include <linux/ratelimit.h>
- #include <linux/rbtree_latch.h>
-+#include <linux/security.h>
- #include <asm/tlbflush.h>
- #include "range_tree.h"
- 
-@@ -64,7 +68,9 @@ struct bpf_arena {
- 	struct vm_struct *kern_vm;
- 	struct page *scratch_page;
- 	struct range_tree rt;
--	/* protects rt and nr_pages */
-+	/* pages the arena didn't allocate, see struct arena_import */
-+	struct rb_root_cached imports;
-+	/* protects rt, imports and nr_pages */
- 	rqspinlock_t spinlock;
- 	/* number of pages currently populated in the arena */
- 	u64 nr_pages;
-@@ -114,6 +120,29 @@ struct arena_free_span {
- 	u32 page_cnt;
- };
- 
+diff --git a/tools/testing/selftests/bpf/prog_tests/arena_import.c b/tools/testing/selftests/bpf/prog_tests/arena_import.c
+new file mode 100644
+index 0000000000000..95d7371fd8532
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/arena_import.c
+@@ -0,0 +1,553 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Copyright (c) 2026 NVIDIA Corporation */
++
++#include <test_progs.h>
++#include <fcntl.h>
++#include <signal.h>
++#include <stdatomic.h>
++#include <sys/mman.h>
++#include <sys/wait.h>
++#include <unistd.h>
++
++#include "arena_import.skel.h"
++
++#define MEMFD_PAGES	4
++
++#ifndef F_SEAL_FUTURE_WRITE
++#define F_SEAL_FUTURE_WRITE	0x0010
++#endif
++
++static long ps;
++
++static int run(struct bpf_program *prog)
++{
++	LIBBPF_OPTS(bpf_test_run_opts, opts);
++	int err;
++
++	err = bpf_prog_test_run_opts(bpf_program__fd(prog), &opts);
++	if (!ASSERT_OK(err, bpf_program__name(prog)))
++		return -1;
++	return opts.retval;
++}
++
++static int do_import(struct arena_import *skel, int fd, long fd_off, __u32 pg, __u32 cnt)
++{
++	skel->bss->fd = fd;
++	skel->bss->fd_off = fd_off;
++	skel->bss->pg = pg;
++	skel->bss->page_cnt = cnt;
++	skel->bss->ret = 1;
++	if (run(skel->progs.op_import))
++		return 1;
++	return skel->bss->ret;
++}
++
++static int do_import_dax(struct arena_import *skel, void *src, __u32 pg, __u32 cnt)
++{
++	skel->bss->src = (unsigned long)src;
++	skel->bss->pg = pg;
++	skel->bss->page_cnt = cnt;
++	skel->bss->ret = 1;
++	if (run(skel->progs.op_import_dax))
++		return 1;
++	return skel->bss->ret;
++}
++
++static int do_ext(struct arena_import *skel, struct bpf_program *prog, __u32 pg, __u32 cnt)
++{
++	skel->bss->pg = pg;
++	skel->bss->page_cnt = cnt;
++	skel->bss->ret = 1;
++	if (run(prog))
++		return 1;
++	return skel->bss->ret;
++}
++
++static int do_alloc(struct arena_import *skel, __u32 pg, __u32 cnt)
++{
++	skel->bss->pg = pg;
++	skel->bss->page_cnt = cnt;
++	skel->bss->ret = 1;
++	if (run(skel->progs.op_alloc))
++		return 1;
++	return skel->bss->ret;
++}
++
++static void do_free(struct arena_import *skel, __u32 pg, __u32 cnt)
++{
++	skel->bss->pg = pg;
++	skel->bss->page_cnt = cnt;
++	run(skel->progs.op_free);
++}
++
++static void do_write(struct arena_import *skel, __u32 pg, __u64 val)
++{
++	skel->bss->pg = pg;
++	skel->bss->val = val;
++	run(skel->progs.op_write);
++}
++
++static __u64 do_read(struct arena_import *skel, __u32 pg)
++{
++	skel->bss->pg = pg;
++	skel->bss->val = 0;
++	run(skel->progs.op_read);
++	return skel->bss->val;
++}
++
++static int make_memfd(unsigned int seals)
++{
++	int fd;
++
++	fd = memfd_create("arena_import", MFD_ALLOW_SEALING);
++	if (fd < 0 && errno == ENOSYS) {
++		printf("%s:SKIP:no memfd_create()\n", __func__);
++		test__skip();
++		return -1;
++	}
++	if (!ASSERT_OK_FD(fd, "memfd_create"))
++		return -1;
++	if (!ASSERT_OK(ftruncate(fd, MEMFD_PAGES * ps), "ftruncate"))
++		goto err;
++	if (seals && !ASSERT_OK(fcntl(fd, F_ADD_SEALS, seals), "add_seals"))
++		goto err;
++	return fd;
++err:
++	close(fd);
++	return -1;
++}
++
++static struct arena_import *open_skel(void)
++{
++	struct arena_import *skel;
++	size_t sz;
++
++	skel = arena_import__open_and_load();
++	if (!skel && errno == EOPNOTSUPP) {
++		printf("%s:SKIP:no arena support\n", __func__);
++		test__skip();
++		return NULL;
++	}
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
++		return NULL;
++	if (skel->rodata->skip) {
++		printf("%s:SKIP:the compiler lacks arena address space casts\n", __func__);
++		test__skip();
++		arena_import__destroy(skel);
++		return NULL;
++	}
++	skel->bss->base = bpf_map__initial_value(skel->maps.arena, &sz);
++	if (!ASSERT_OK_PTR(skel->bss->base, "arena_base")) {
++		arena_import__destroy(skel);
++		return NULL;
++	}
++	skel->bss->page_size = ps;
++	return skel;
++}
++
++/* Imported pages are not allocated by the arena and must not be counted */
++static long map_memlock(int map_fd)
++{
++	char path[64], line[128];
++	long memlock = -1;
++	FILE *f;
++
++	snprintf(path, sizeof(path), "/proc/self/fdinfo/%d", map_fd);
++	f = fopen(path, "r");
++	if (!ASSERT_OK_PTR(f, "open_fdinfo"))
++		return -1;
++	while (fgets(line, sizeof(line), f)) {
++		if (sscanf(line, "memlock:\t%ld", &memlock) == 1)
++			break;
++	}
++	fclose(f);
++	return memlock;
++}
++
++/* Data written on either side is visible on the other one */
++static void test_share(void)
++{
++	struct arena_import *skel;
++	__u64 *shm = MAP_FAILED;
++	__u64 val;
++	int fd, i;
++
++	fd = make_memfd(F_SEAL_SHRINK);
++	if (fd < 0)
++		return;
++	skel = open_skel();
++	if (!skel)
++		goto out;
++
++	/* Import memfd pages 1-2 at test pages 2-3, see page_addr() */
++	if (!ASSERT_OK(do_import(skel, fd, ps, 2, 2), "import"))
++		goto out;
++	ASSERT_EQ(map_memlock(bpf_map__fd(skel->maps.arena)), 0, "memlock");
++
++	shm = mmap(NULL, MEMFD_PAGES * ps, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
++	if (!ASSERT_NEQ(shm, MAP_FAILED, "mmap_memfd"))
++		goto out;
++
++	do_write(skel, 2, 0xcafe);
++	do_write(skel, 3, 0xbeef);
++	ASSERT_EQ(shm[ps / sizeof(*shm)], 0xcafe, "bpf_to_user_pg2");
++	ASSERT_EQ(shm[2 * ps / sizeof(*shm)], 0xbeef, "bpf_to_user_pg3");
++
++	shm[ps / sizeof(*shm)] = 0xf00d;
++	ASSERT_EQ(do_read(skel, 2), 0xf00d, "user_to_bpf");
++
++	/* Pages outside of the imported range are not shared */
++	if (!ASSERT_OK(do_alloc(skel, 0, 1), "alloc"))
++		goto out;
++	do_write(skel, 0, 0xdead);
++	ASSERT_EQ(do_read(skel, 0), 0xdead, "allocated");
++	ASSERT_EQ(shm[0], 0, "not_shared");
++
++	/*
++	 * The data outlives the arena. The arena releases the pages after an
++	 * RCU grace period: sealing the memfd against writes fails while they
++	 * are pinned, so wait until it works (no writable mapping either).
++	 */
++	arena_import__destroy(skel);
++	skel = NULL;
++	munmap(shm, MEMFD_PAGES * ps);
++	shm = MAP_FAILED;
++	for (i = 0; i < 500 && fcntl(fd, F_ADD_SEALS, F_SEAL_WRITE); i++)
++		usleep(10000);
++	if (ASSERT_LT(i, 500, "released") &&
++	    ASSERT_EQ(pread(fd, &val, sizeof(val), 2 * ps), sizeof(val), "pread"))
++		ASSERT_EQ(val, 0xbeef, "after_destroy");
++out:
++	if (shm != MAP_FAILED)
++		munmap(shm, MEMFD_PAGES * ps);
++	arena_import__destroy(skel);
++	close(fd);
++}
++
++/* Freeing any imported page releases the whole import, the data stays in the memfd */
++static void test_free(void)
++{
++	struct arena_import *skel;
++	__u64 *shm = MAP_FAILED;
++	int fd;
++
++	fd = make_memfd(F_SEAL_SHRINK);
++	if (fd < 0)
++		return;
++	skel = open_skel();
++	if (!skel)
++		goto out;
++
++	shm = mmap(NULL, MEMFD_PAGES * ps, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
++	if (!ASSERT_NEQ(shm, MAP_FAILED, "mmap_memfd"))
++		goto out;
++
++	/* Allocated page 0, memfd pages 0-1 imported at 1-2, allocated page 3 */
++	if (!ASSERT_OK(do_alloc(skel, 0, 1), "alloc_pg0") ||
++	    !ASSERT_OK(do_import(skel, fd, 0, 1, 2), "import") ||
++	    !ASSERT_OK(do_alloc(skel, 3, 1), "alloc_pg3"))
++		goto out;
++	do_write(skel, 0, 0x1);
++	do_write(skel, 1, 0x1234);
++	do_write(skel, 2, 0x5678);
++	do_write(skel, 3, 0x3);
++
++	/* Page 2 only: pages 1-2 go away, 0 and 3 stay */
++	do_free(skel, 2, 1);
++	ASSERT_EQ(do_read(skel, 1), 0, "pg1_unmapped");
++	ASSERT_EQ(do_read(skel, 2), 0, "pg2_unmapped");
++	ASSERT_EQ(do_read(skel, 0), 0x1, "pg0_kept");
++	ASSERT_EQ(do_read(skel, 3), 0x3, "pg3_kept");
++	ASSERT_EQ(shm[0], 0x1234, "memfd_kept");
++
++	/* The range can be imported again */
++	if (!ASSERT_OK(do_import(skel, fd, 0, 1, 2), "reimport"))
++		goto out;
++	ASSERT_EQ(do_read(skel, 2), 0x5678, "reimported");
++
++	/* Across allocated and imported pages, then the whole arena is free */
++	do_free(skel, 0, 4);
++	ASSERT_EQ(map_memlock(bpf_map__fd(skel->maps.arena)), 0, "memlock");
++	ASSERT_OK(do_alloc(skel, 0, 8), "alloc_all");
++out:
++	if (shm != MAP_FAILED)
++		munmap(shm, MEMFD_PAGES * ps);
++	arena_import__destroy(skel);
++	close(fd);
++}
++
++static void test_invalid(void)
++{
++	int fd, ro_fd = -1, wo_fd = -1, null_fd = -1;
++	struct arena_import *skel;
++	char path[64];
++
++	skel = open_skel();
++	if (!skel)
++		return;
++
++	/* Write seals are not allowed */
++	fd = make_memfd(F_SEAL_SHRINK | F_SEAL_FUTURE_WRITE);
++	if (fd >= 0) {
++		ASSERT_EQ(do_import(skel, fd, 0, 0, 1), -EPERM, "write_seal");
++		close(fd);
++	}
++
++	fd = make_memfd(F_SEAL_SHRINK);
++	if (fd < 0)
++		goto out;
++
++	/* The memfd must be open for reading and writing, like for a shared mapping */
++	snprintf(path, sizeof(path), "/proc/self/fd/%d", fd);
++	ro_fd = open(path, O_RDONLY);
++	if (ASSERT_OK_FD(ro_fd, "open_ro"))
++		ASSERT_EQ(do_import(skel, ro_fd, 0, 0, 1), -EPERM, "read_only");
++	wo_fd = open(path, O_WRONLY);
++	if (ASSERT_OK_FD(wo_fd, "open_wo"))
++		ASSERT_EQ(do_import(skel, wo_fd, 0, 0, 1), -EPERM, "write_only");
++
++	/* Not a memfd */
++	null_fd = open("/dev/null", O_RDWR);
++	if (ASSERT_OK_FD(null_fd, "open_null"))
++		ASSERT_EQ(do_import(skel, null_fd, 0, 0, 1), -EINVAL, "not_memfd");
++
++	ASSERT_EQ(do_import(skel, -1, 0, 0, 1), -EBADF, "bad_fd");
++	ASSERT_EQ(do_import(skel, fd, 1, 0, 1), -EINVAL, "unaligned_off");
++	ASSERT_EQ(do_import(skel, fd, 0, 0, MEMFD_PAGES + 1), -EINVAL, "beyond_memfd");
++	ASSERT_EQ(do_import(skel, fd, 0, 7, 2), -EINVAL, "beyond_arena");
++	ASSERT_EQ(do_import(skel, fd, 0, 0, 0), -EINVAL, "zero_pages");
++
++	/* The range must be free */
++	if (ASSERT_OK(do_alloc(skel, 0, 1), "alloc"))
++		ASSERT_EQ(do_import(skel, fd, 0, 0, 2), -EBUSY, "over_allocated");
++	if (ASSERT_OK(do_import(skel, fd, 0, 2, 2), "import"))
++		ASSERT_EQ(do_import(skel, fd, 0, 3, 1), -EBUSY, "over_imported");
++	do_free(skel, 0, 4);
++
++	/* Nothing above may leave a range behind */
++	ASSERT_OK(do_alloc(skel, 0, 8), "alloc_all");
++out:
++	if (null_fd >= 0)
++		close(null_fd);
++	if (ro_fd >= 0)
++		close(ro_fd);
++	if (wo_fd >= 0)
++		close(wo_fd);
++	if (fd >= 0)
++		close(fd);
++	arena_import__destroy(skel);
++}
++
++static char *fault_expected;
++
++static void fault_handler(int sig, siginfo_t *si, void *uc)
++{
++	_exit(si->si_addr == fault_expected ? 3 : 4);
++}
++
++/* User space accesses imported pages through the memfd, not through the arena */
++static void test_user_fault(void)
++{
++	struct arena_import *skel;
++	int fd, status, ret;
++	pid_t pid;
++
++	fd = make_memfd(F_SEAL_SHRINK);
++	if (fd < 0)
++		return;
++	skel = open_skel();
++	if (!skel)
++		goto out;
++
++	if (!ASSERT_OK(do_import(skel, fd, 0, 1, 1), "import"))
++		goto out;
++
++	pid = fork();
++	if (!ASSERT_GE(pid, 0, "fork"))
++		goto out;
++	if (!pid) {
++		/* The arena mapping is not inherited, map it again */
++		struct sigaction sa = { .sa_sigaction = fault_handler, .sa_flags = SA_SIGINFO };
++		size_t sz = bpf_map__max_entries(skel->maps.arena) * ps;
++		char *p;
++
++		p = mmap(skel->bss->base, sz, PROT_READ | PROT_WRITE,
++			 MAP_SHARED | MAP_FIXED, bpf_map__fd(skel->maps.arena), 0);
++		if (p == MAP_FAILED || sigaction(SIGBUS, &sa, NULL))
++			_exit(1);
++		/* Test pages 0 and 1, see page_addr() */
++		p[ps] = 1;	/* allocated on demand */
++		fault_expected = p + 2 * ps;
++		/* Set before the store that faults */
++		atomic_signal_fence(memory_order_seq_cst);
++		p[2 * ps] = 1;	/* imported */
++		_exit(2);
++	}
++	/* The watchdog of the runner interrupts system calls */
++	do {
++		ret = waitpid(pid, &status, 0);
++	} while (ret < 0 && errno == EINTR);
++	if (ASSERT_EQ(ret, pid, "waitpid")) {
++		ASSERT_TRUE(WIFEXITED(status), "exited");
++		/* 3: SIGBUS on the imported page, 4: elsewhere, 2: no fault */
++		ASSERT_EQ(WEXITSTATUS(status), 3, "sigbus_on_imported");
++	}
++out:
++	arena_import__destroy(skel);
++	close(fd);
++}
++
 +/*
-+ * Pages mapped by one import, which belong to its supplier. They are released
-+ * together, when the arena frees any of them or is destroyed.
++ * Only a device-dax mapping can be imported by address. This needs no
++ * device-dax device: it only checks that everything else is refused.
 + */
-+struct arena_import {
-+	struct rb_node rb;
-+	long subtree_last;
-+	/* on a list while being released */
-+	struct list_head head;
-+	struct page **pages;
-+	/* gives the pages back to the supplier once they are unmapped */
-+	void (*release)(struct page **pages, u32 page_cnt, void *priv);
-+	void *priv;
-+	long pgoff;
-+	long page_cnt;
-+	u32 uaddr;	/* lower 32 bits of the user address */
++static void test_dax_invalid(void)
++{
++	char *anon = MAP_FAILED, *shm = MAP_FAILED;
++	struct arena_import *skel;
++	int fd = -1;
++
++	skel = open_skel();
++	if (!skel)
++		return;
++
++	anon = mmap(NULL, 2 * ps, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	if (!ASSERT_NEQ(anon, MAP_FAILED, "mmap_anon"))
++		goto out;
++	anon[0] = 1;
++	ASSERT_EQ(do_import_dax(skel, anon, 0, 1), -EINVAL, "anon");
++	ASSERT_EQ(do_import_dax(skel, anon + 1, 0, 1), -EINVAL, "unaligned_src");
++	ASSERT_EQ(do_import_dax(skel, anon, 0, 0), -EINVAL, "zero_pages");
++	ASSERT_EQ(do_import_dax(skel, anon, 0, bpf_map__max_entries(skel->maps.arena) + 1),
++		  -EINVAL, "too_many_pages");
++	if (ASSERT_OK(munmap(anon + ps, ps), "munmap"))
++		ASSERT_EQ(do_import_dax(skel, anon + ps, 0, 1), -EINVAL, "unmapped");
++
++	/* Memory with a file behind it is imported by file */
++	fd = make_memfd(F_SEAL_SHRINK);
++	if (fd < 0)
++		goto out;
++	shm = mmap(NULL, ps, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
++	if (ASSERT_NEQ(shm, MAP_FAILED, "mmap_memfd"))
++		ASSERT_EQ(do_import_dax(skel, shm, 0, 1), -EINVAL, "memfd");
++
++	/* Nothing above may leave a range behind */
++	ASSERT_OK(do_alloc(skel, 0, 8), "alloc_all");
++out:
++	if (shm != MAP_FAILED)
++		munmap(shm, ps);
++	/* Both pages, the second one may still be mapped */
++	if (anon != MAP_FAILED)
++		munmap(anon, 2 * ps);
++	if (fd >= 0)
++		close(fd);
++	arena_import__destroy(skel);
++}
++
++/*
++ * An async callback may run in another task, where the import kfuncs must not
++ * use its files or its memory. This one runs in the same task, with a memfd
++ * that can be imported: only the check for async callbacks refuses it.
++ */
++static void test_async(void)
++{
++	struct arena_import *skel;
++	int fd, i;
++
++	fd = make_memfd(F_SEAL_SHRINK);
++	if (fd < 0)
++		return;
++	skel = open_skel();
++	if (!skel)
++		goto out;
++
++	skel->bss->fd = fd;
++	skel->bss->fd_off = 0;
++	skel->bss->src = 0;
++	skel->bss->pg = 0;
++	skel->bss->page_cnt = 1;
++	skel->bss->ret = 1;
++	if (run(skel->progs.op_import_async) || !ASSERT_OK(skel->bss->ret, "schedule"))
++		goto out;
++	for (i = 0; i < 1000 && !READ_ONCE(skel->bss->async_done); i++)
++		usleep(1000);
++	if (!ASSERT_EQ(READ_ONCE(skel->bss->async_done), 1, "async_done"))
++		goto out;
++	ASSERT_EQ(skel->bss->async_memfd_ret, -EPERM, "memfd");
++	ASSERT_EQ(skel->bss->async_dax_ret, -EPERM, "dax");
++
++	/* The same import works from the program itself */
++	ASSERT_OK(do_import(skel, fd, 0, 0, 1), "import");
++out:
++	arena_import__destroy(skel);
++	close(fd);
++}
++
++#define ARENA_EXT_MAGIC	0xa5e0a5e0ULL
++
++/* A kernel supplier, bpf_testmod, imports pages of its own and revokes them */
++static void test_kernel(void)
++{
++	struct arena_import *skel;
++	int released, ret;
++
++	skel = open_skel();
++	if (!skel)
++		return;
++
++	released = do_ext(skel, skel->progs.op_ext_released, 0, 0);
++	ret = do_ext(skel, skel->progs.op_ext_map, 0, 2);
++	if (ret == -EOPNOTSUPP) {
++		printf("%s:SKIP:no bpf_testmod\n", __func__);
++		test__skip();
++		goto out;
++	}
++	if (!ASSERT_OK(ret, "map"))
++		goto out;
++	ASSERT_EQ(do_read(skel, 0), ARENA_EXT_MAGIC, "pg0_shared");
++	ASSERT_EQ(do_read(skel, 1), ARENA_EXT_MAGIC + 1, "pg1_shared");
++	do_write(skel, 1, 0x1234);
++	ASSERT_EQ(do_read(skel, 1), 0x1234, "pg1_written");
++	ASSERT_ERR(do_alloc(skel, 1, 1), "alloc_over_import");
++
++	/* Only the start of the import revokes it */
++	ASSERT_EQ(do_ext(skel, skel->progs.op_ext_unmap, 1, 0), -ENOENT, "unmap_middle");
++	ASSERT_EQ(do_ext(skel, skel->progs.op_ext_released, 0, 0), released, "not_released");
++
++	/* Released by the time the revoke returns, the range is free */
++	ASSERT_OK(do_ext(skel, skel->progs.op_ext_unmap, 0, 0), "unmap");
++	ASSERT_EQ(do_ext(skel, skel->progs.op_ext_released, 0, 0), released + 1, "released");
++	ASSERT_EQ(do_read(skel, 0), 0, "pg0_revoked");
++	ASSERT_EQ(do_ext(skel, skel->progs.op_ext_unmap, 0, 0), -ENOENT, "unmap_again");
++	if (ASSERT_OK(do_alloc(skel, 0, 2), "alloc_after_revoke"))
++		do_free(skel, 0, 2);
++
++	/* A BPF free releases the pages first, the revoke finds them gone */
++	if (!ASSERT_OK(do_ext(skel, skel->progs.op_ext_map, 2, 1), "map_again"))
++		goto out;
++	do_free(skel, 2, 1);
++	ASSERT_EQ(do_ext(skel, skel->progs.op_ext_released, 0, 0), released + 2, "freed");
++	ASSERT_EQ(do_ext(skel, skel->progs.op_ext_unmap, 2, 0), -ENOENT, "unmap_freed");
++out:
++	arena_import__destroy(skel);
++}
++
++void serial_test_arena_import(void)
++{
++	ps = sysconf(_SC_PAGESIZE);
++
++	if (test__start_subtest("share"))
++		test_share();
++	if (test__start_subtest("free"))
++		test_free();
++	if (test__start_subtest("invalid"))
++		test_invalid();
++	if (test__start_subtest("user_fault"))
++		test_user_fault();
++	if (test__start_subtest("dax_invalid"))
++		test_dax_invalid();
++	if (test__start_subtest("async"))
++		test_async();
++	if (test__start_subtest("kernel"))
++		test_kernel();
++}
+diff --git a/tools/testing/selftests/bpf/progs/arena_import.c b/tools/testing/selftests/bpf/progs/arena_import.c
+new file mode 100644
+index 0000000000000..9f7f6f63432f5
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/arena_import.c
+@@ -0,0 +1,170 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Copyright (c) 2026 NVIDIA Corporation */
++
++#define BPF_NO_KFUNC_PROTOTYPES
++#include <vmlinux.h>
++#include <bpf/bpf_helpers.h>
++#include <bpf_arena_common.h>
++
++#ifndef EOPNOTSUPP
++#define EOPNOTSUPP 95
++#endif
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARENA);
++	__uint(map_flags, BPF_F_MMAPABLE);
++	__uint(max_entries, 9); /* number of pages, page 0 is left unused */
++} arena SEC(".maps");
++
++struct elem {
++	struct bpf_task_work tw;
 +};
 +
-+#define IMPORT_START(imp)	((imp)->pgoff)
-+#define IMPORT_LAST(imp)	((imp)->pgoff + (imp)->page_cnt - 1)
-+INTERVAL_TREE_DEFINE(struct arena_import, rb, long, subtree_last, IMPORT_START, IMPORT_LAST,
-+		     static inline __maybe_unused, arena_import_it)
++struct {
++	__uint(type, BPF_MAP_TYPE_ARRAY);
++	__uint(max_entries, 1);
++	__type(key, int);
++	__type(value, struct elem);
++} works SEC(".maps");
 +
- u64 bpf_arena_get_kern_vm_start(struct bpf_arena *arena)
- {
- 	return arena ? (u64) (long) arena->kern_vm->addr + GUARD_SZ / 2 : 0;
-@@ -210,6 +239,8 @@ static long compute_pgoff(struct bpf_arena *arena, long uaddr)
- struct apply_range_data {
- 	struct bpf_arena *arena;
- 	struct llist_head *pages;
-+	/* imported pages, they can't be linked through pcp_llist */
-+	struct page **ext_pages;
- 	int i;
- 	bool can_flush;	/* the caller can flush TLB of all cpus after it drops the lock */
- 	bool flush;
-@@ -223,17 +254,21 @@ struct clear_range_data {
- static int apply_range_set_cb(pte_t *pte, unsigned long addr, void *data)
- {
- 	struct apply_range_data *d = data;
--	struct llist_node *node;
-+	struct llist_node *node = NULL;
- 	struct page *page;
- 	pte_t pteval;
- 
- 	if (!data)
- 		return 0;
- 
--	node = READ_ONCE(d->pages->first);
--	if (WARN_ON_ONCE(!node))
--		return -EINVAL;
--	page = llist_entry(node, struct page, pcp_llist);
-+	if (d->ext_pages) {
-+		page = d->ext_pages[d->i];
-+	} else {
-+		node = READ_ONCE(d->pages->first);
-+		if (WARN_ON_ONCE(!node))
-+			return -EINVAL;
-+		page = llist_entry(node, struct page, pcp_llist);
-+	}
- 	/* paranoia, similar to vmap_pages_pte_range() */
- 	if (WARN_ON_ONCE(!pfn_valid(page_to_pfn(page))))
- 		return -EINVAL;
-@@ -272,8 +307,11 @@ static int apply_range_set_cb(pte_t *pte, unsigned long addr, void *data)
- 		return -EBUSY;
- 	set_pte_at(&init_mm, addr, pte, pteval);
- #endif
--	WARN_ON_ONCE(llist_del_first(d->pages) != node);
- 	d->i++;
-+	/* Imported pages are accounted to their supplier */
-+	if (!node)
-+		return 0;
-+	WARN_ON_ONCE(llist_del_first(d->pages) != node);
- 	WRITE_ONCE(d->arena->nr_pages, d->arena->nr_pages + 1);
- 	return 0;
- }
-@@ -332,6 +370,43 @@ static int apply_range_set_scratch_cb(pte_t *pte, unsigned long addr, void *data
- 	return 0;
- }
- 
-+static int apply_range_clear_ext_cb(pte_t *pte, unsigned long addr, void *data)
++int bpf_arena_import_memfd(void *map, void __arena *addr, __u32 page_cnt,
++			   int fd, __u64 off) __ksym;
++int bpf_arena_import_dax(void *map, void __arena *addr, __u32 page_cnt,
++			 __u64 src) __ksym;
++int bpf_task_work_schedule_signal(struct task_struct *task, struct bpf_task_work *tw,
++				  void *map__const_map, bpf_task_work_callback_t callback) __ksym;
++/* bpf_testmod, which imports pages of its own */
++int bpf_kfunc_arena_ext_map(void *map, void __arena *addr, __u32 page_cnt) __ksym __weak;
++int bpf_kfunc_arena_ext_unmap(void *map, void __arena *addr) __ksym __weak;
++int bpf_kfunc_arena_ext_released(void) __ksym __weak;
++
++char __arena *base;	/* in:  user address of the arena */
++__u64 page_size;	/* in:  page size */
++__u32 pg;		/* in:  arena page index */
++__u32 page_cnt;		/* in:  number of pages */
++int fd;			/* in:  memfd to import */
++__u64 fd_off;		/* in:  byte offset in the memfd */
++__u64 src;		/* in:  user address of the pages to import by address */
++__u64 val;		/* in/out: value written/read at the start of page pg */
++int ret;		/* out: result of the last operation */
++int async_memfd_ret;	/* out: result of the memfd import in an async callback */
++int async_dax_ret;	/* out: result of the device-dax import in an async callback */
++int async_done;		/* out: the async callback has run */
++
++#ifdef __BPF_FEATURE_ADDR_SPACE_CAST
++const volatile bool skip = false;
++#define ARENA_OP(stmt)	stmt
++
++/*
++ * Page pg of the tests is arena page pg + 1. Arena page 0 is left unused: its
++ * address is NULL to the kfuncs when the arena starts on a 4GB boundary.
++ */
++static __always_inline char __arena *page_addr(void)
 +{
-+	ptep_get_and_clear(&init_mm, addr, pte);
++	/* Programs that only dereference arena pointers must still use the map */
++	asm volatile("" :: "r"(&arena));
++	return base + (pg + 1) * page_size;
++}
++#else
++/* Arena pointers need the compiler's address space casts, the tests skip */
++const volatile bool skip = true;
++#define ARENA_OP(stmt)
++#endif
++
++SEC("syscall")
++int op_import(void *ctx)
++{
++	ARENA_OP(ret = bpf_arena_import_memfd(&arena, page_addr(), page_cnt, fd, fd_off));
 +	return 0;
 +}
 +
-+/* Under arena->spinlock, or when nothing else can use the arena anymore */
-+static struct arena_import *arena_find_import(struct bpf_arena *arena, long pgoff)
++SEC("syscall")
++int op_import_dax(void *ctx)
 +{
-+	return arena_import_it_iter_first(&arena->imports, pgoff, pgoff);
++	ARENA_OP(ret = bpf_arena_import_dax(&arena, page_addr(), page_cnt, src));
++	return 0;
 +}
 +
-+static u64 arena_import_kaddr(struct bpf_arena *arena, struct arena_import *imp)
++static int import_cb(struct bpf_map *map, void *key, void *value)
 +{
-+	return bpf_arena_get_kern_vm_start(arena) + imp->uaddr;
++	ARENA_OP(async_memfd_ret = bpf_arena_import_memfd(&arena, page_addr(), page_cnt, fd,
++							  fd_off));
++	ARENA_OP(async_dax_ret = bpf_arena_import_dax(&arena, page_addr(), page_cnt, src));
++	__sync_fetch_and_add(&async_done, 1);
++	return 0;
 +}
 +
-+/* Like arena_find_import(), the caller flushes the TLB after */
-+static void arena_unmap_import(struct bpf_arena *arena, struct arena_import *imp)
++SEC("syscall")
++int op_import_async(void *ctx)
 +{
-+	apply_to_existing_page_range(&init_mm, arena_import_kaddr(arena, imp),
-+				     imp->page_cnt << PAGE_SHIFT, apply_range_clear_ext_cb, NULL);
++	struct elem *work;
++	int key = 0;
++
++	work = bpf_map_lookup_elem(&works, &key);
++	if (!work)
++		return 0;
++	ret = bpf_task_work_schedule_signal(bpf_get_current_task_btf(), &work->tw, &works,
++					    import_cb);
++	return 0;
 +}
 +
-+static void arena_flush_import(struct bpf_arena *arena, struct arena_import *imp)
++SEC("syscall")
++int op_ext_map(void *ctx)
 +{
-+	u64 kaddr = arena_import_kaddr(arena, imp);
-+
-+	flush_tlb_kernel_range(kaddr, kaddr + (imp->page_cnt << PAGE_SHIFT));
-+}
-+
-+static void arena_release_import(struct arena_import *imp)
-+{
-+	imp->release(imp->pages, imp->page_cnt, imp->priv);
-+	kfree(imp);
-+}
-+
- static int populate_pgtable_except_pte(struct bpf_arena *arena)
- {
- 	/* Populate intermediates for the recovery range (4 GiB + upper half-guard). */
-@@ -383,6 +458,7 @@ static struct bpf_map *arena_map_alloc(union bpf_attr *attr)
- 		arena->user_vm_end = arena->user_vm_start + vm_range;
- 
- 	INIT_LIST_HEAD(&arena->vma_list);
-+	arena->imports = RB_ROOT_CACHED;
- 	init_llist_head(&arena->free_spans);
- 	init_irq_work(&arena->free_irq, arena_free_irq);
- 	INIT_WORK(&arena->free_work, arena_free_worker);
-@@ -451,6 +527,15 @@ static void arena_map_destroy(struct work_struct *work)
- {
- 	struct bpf_arena *arena = container_of(to_rcu_work(work), struct bpf_arena,
- 					     destroy_work);
-+	struct arena_import *imp;
-+
-+	/* Imported pages go back to their supplier */
-+	while ((imp = arena_import_it_iter_first(&arena->imports, 0, LONG_MAX))) {
-+		arena_import_it_remove(imp, &arena->imports);
-+		arena_unmap_import(arena, imp);
-+		arena_flush_import(arena, imp);
-+		arena_release_import(imp);
++	if (!bpf_ksym_exists(bpf_kfunc_arena_ext_map)) {
++		ret = -EOPNOTSUPP;
++		return 0;
 +	}
- 
- 	/*
- 	 * free_vm_area() calls remove_vm_area() that calls free_unmap_vmap_area().
-@@ -577,7 +662,7 @@ static vm_fault_t arena_vm_fault(struct vm_fault *vmf)
- 	struct mem_cgroup *new_memcg, *old_memcg;
- 	LLIST_HEAD(pages);
- 	struct page *page, *new_page = NULL;
--	struct apply_range_data data;
-+	struct apply_range_data data = {};
- 	vm_fault_t fault_ret;
- 	long kbase, kaddr;
- 	unsigned long flags;
-@@ -613,6 +698,15 @@ static vm_fault_t arena_vm_fault(struct vm_fault *vmf)
- 
- 	page = vmalloc_to_page((void *)kaddr);
- 	if (page) {
-+		/*
-+		 * Not the arena's: user space maps the file or the device the
-+		 * pages come from
-+		 */
-+		if (arena_find_import(arena, vmf->pgoff)) {
-+			fault_ret = (arena->map.map_flags & BPF_F_SEGV_ON_FAULT)
-+				    ? VM_FAULT_SIGSEGV : VM_FAULT_SIGBUS;
-+			goto out_err_locked;
-+		}
- 		if (page == arena->scratch_page) {
- 			/* BPF triggered scratch here; don't lazy-alloc over it */
- 			fault_ret = (arena->map.map_flags & BPF_F_SEGV_ON_FAULT)
-@@ -861,7 +955,7 @@ static long arena_alloc_pages(struct bpf_arena *arena, long uaddr, long page_cnt
- 	long page_cnt_max = (arena->user_vm_end - arena->user_vm_start) >> PAGE_SHIFT;
- 	u64 kern_vm_start = bpf_arena_get_kern_vm_start(arena);
- 	struct mem_cgroup *new_memcg, *old_memcg;
--	struct apply_range_data data;
-+	struct apply_range_data data = {};
- 	LLIST_HEAD(pages);
- 	long mapped = 0;
- 	unsigned long flags;
-@@ -1019,9 +1113,12 @@ static int arena_free_range(struct bpf_arena *arena, long uaddr, long page_cnt)
- 	u64 full_uaddr = clear_lo32(arena->user_vm_start) + uaddr;
- 	long kaddr = bpf_arena_get_kern_vm_start(arena) + uaddr;
- 	long pgoff = compute_pgoff(arena, uaddr);
-+	long first = pgoff, last = pgoff + page_cnt - 1;
-+	struct arena_import *imp, *tmp;
- 	struct clear_range_data cdata;
- 	struct llist_node *pos, *t;
- 	LLIST_HEAD(free_pages);
-+	LIST_HEAD(imports);
- 	unsigned long flags;
- 	struct page *page;
- 	int ret;
-@@ -1042,6 +1139,15 @@ static int arena_free_range(struct bpf_arena *arena, long uaddr, long page_cnt)
- 		return 0;
- 	}
- 
-+	/* Imports are released whole, also the ones that are only partly in the range */
-+	while ((imp = arena_import_it_iter_first(&arena->imports, pgoff, pgoff + page_cnt - 1))) {
-+		first = min(first, IMPORT_START(imp));
-+		last = max(last, IMPORT_LAST(imp));
-+		arena_import_it_remove(imp, &arena->imports);
-+		arena_unmap_import(arena, imp);
-+		list_add(&imp->head, &imports);
++	ARENA_OP(ret = bpf_kfunc_arena_ext_map(&arena, page_addr(), page_cnt));
++	return 0;
++}
++
++SEC("syscall")
++int op_ext_unmap(void *ctx)
++{
++	if (!bpf_ksym_exists(bpf_kfunc_arena_ext_unmap)) {
++		ret = -EOPNOTSUPP;
++		return 0;
 +	}
++	ARENA_OP(ret = bpf_kfunc_arena_ext_unmap(&arena, page_addr()));
++	return 0;
++}
 +
- 	cdata.arena = arena;
- 	cdata.free_pages = &free_pages;
- 	/* clear ptes and collect struct pages */
-@@ -1059,6 +1165,8 @@ static int arena_free_range(struct bpf_arena *arena, long uaddr, long page_cnt)
- 
- 	/* ensure no stale TLB entries */
- 	flush_tlb_kernel_range(kaddr, kaddr + (page_cnt * PAGE_SIZE));
-+	list_for_each_entry(imp, &imports, head)
-+		arena_flush_import(arena, imp);
- 
- 	if (page_cnt > 1)
- 		/* bulk zap if multiple pages being freed */
-@@ -1079,8 +1187,15 @@ static int arena_free_range(struct bpf_arena *arena, long uaddr, long page_cnt)
- 	/* The callers hold no other rqspinlock, so this one can only time out */
- 	while (raw_res_spin_lock_irqsave(&arena->spinlock, flags))
- 		cond_resched();
--	range_tree_set(&arena->rt, pgoff, page_cnt);
-+	/*
-+	 * The range and the imports it overlaps are contiguous: set them at once,
-+	 * so that the imports need no more range tree nodes than the range alone
-+	 */
-+	range_tree_set(&arena->rt, first, last - first + 1);
- 	raw_res_spin_unlock_irqrestore(&arena->spinlock, flags);
++SEC("syscall")
++int op_ext_released(void *ctx)
++{
++	ret = bpf_ksym_exists(bpf_kfunc_arena_ext_released) ?
++	      bpf_kfunc_arena_ext_released() : -EOPNOTSUPP;
++	return 0;
++}
 +
-+	list_for_each_entry_safe(imp, tmp, &imports, head)
-+		arena_release_import(imp);
- 	return 0;
++SEC("syscall")
++int op_alloc(void *ctx)
++{
++	ARENA_OP(ret = bpf_arena_alloc_pages(&arena, page_addr(), page_cnt, NUMA_NO_NODE, 0) ?
++		       0 : -1);
++	return 0;
++}
++
++SEC("syscall")
++int op_free(void *ctx)
++{
++	ARENA_OP(bpf_arena_free_pages(&arena, page_addr(), page_cnt));
++	return 0;
++}
++
++SEC("syscall")
++int op_write(void *ctx)
++{
++	ARENA_OP(*(__u64 __arena *)page_addr() = val);
++	return 0;
++}
++
++SEC("syscall")
++int op_read(void *ctx)
++{
++	ARENA_OP(val = *(__u64 __arena *)page_addr());
++	return 0;
++}
++
++char _license[] SEC("license") = "GPL";
+diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
+index 86d25638a7278..57f56bd01bbf2 100644
+--- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
++++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
+@@ -1607,6 +1607,91 @@ __bpf_kfunc void bpf_kfunc_call_test_sleepable(void)
+ {
  }
  
-@@ -1281,6 +1396,187 @@ static int arena_reserve_pages(struct bpf_arena *arena, long uaddr, u32 page_cnt
- 	return ret;
- }
- 
-+/*
-+ * Map @page_cnt pages that the arena didn't allocate at @uaddr, which must be
-+ * free. On success the arena keeps @pages until it calls @release, from
-+ * process context, see struct arena_import.
-+ */
-+static int arena_map_ext_pages(struct bpf_arena *arena, long uaddr, struct page **pages,
-+			       long page_cnt,
-+			       void (*release)(struct page **pages, u32 page_cnt, void *priv),
-+			       void *priv)
++#define ARENA_EXT_MAGIC	0xa5e0a5e0ULL
++
++/* Pages that the module imports into an arena, one import at a time */
++static struct {
++	struct bpf_map *map;
++	u64 addr;
++	atomic_t released;
++} arena_ext;
++
++static void bpf_testmod_arena_ext_release(struct page **pages, u32 page_cnt, void *priv)
 +{
-+	/* The first mmap() may be setting the user range: a non-zero start is final */
-+	u64 user_vm_start = READ_ONCE(arena->user_vm_start);
-+	struct apply_range_data data = {
-+		.arena = arena,
-+		.ext_pages = pages,
-+		.can_flush = true,
-+	};
-+	struct mem_cgroup *new_memcg, *old_memcg;
-+	long page_cnt_max, pgoff, kaddr;
-+	struct arena_import *imp;
-+	unsigned long flags;
-+	int ret;
++	u32 i;
 +
-+	if (!user_vm_start)
-+		return -EINVAL;
-+	page_cnt_max = ((long)READ_ONCE(arena->user_vm_end) - (long)user_vm_start) >> PAGE_SHIFT;
-+	if (!uaddr || (uaddr & ~PAGE_MASK) || page_cnt > page_cnt_max)
-+		return -EINVAL;
-+	pgoff = (u32)(uaddr - (u32)user_vm_start) >> PAGE_SHIFT;
-+	if (pgoff > page_cnt_max - page_cnt)
-+		return -EINVAL;
-+	kaddr = bpf_arena_get_kern_vm_start(arena) + (u32)uaddr;
-+
-+	imp = kmalloc_obj(*imp, GFP_KERNEL_ACCOUNT);
-+	if (!imp)
-+		return -ENOMEM;
-+	imp->pages = pages;
-+	imp->release = release;
-+	imp->priv = priv;
-+	imp->pgoff = pgoff;
-+	imp->page_cnt = page_cnt;
-+	imp->uaddr = (u32)uaddr;
-+
-+	bpf_map_memcg_enter(&arena->map, &old_memcg, &new_memcg);
-+	if (raw_res_spin_lock_irqsave(&arena->spinlock, flags)) {
-+		ret = -EBUSY;
-+		goto out;
-+	}
-+	ret = is_range_tree_set(&arena->rt, pgoff, page_cnt) ? -EBUSY :
-+	      range_tree_clear(&arena->rt, pgoff, page_cnt);
-+	if (!ret) {
-+		/* The page tables are there, and a free range has at most the scratch page */
-+		WARN_ON_ONCE(apply_to_page_range(&init_mm, kaddr, page_cnt << PAGE_SHIFT,
-+						 apply_range_set_cb, &data));
-+		flush_vmap_cache(kaddr, page_cnt << PAGE_SHIFT);
-+		arena_import_it_insert(imp, &arena->imports);
-+	}
-+	raw_res_spin_unlock_irqrestore(&arena->spinlock, flags);
-+	if (data.flush)
-+		flush_tlb_kernel_range(kaddr, kaddr + (page_cnt << PAGE_SHIFT));
-+out:
-+	bpf_map_memcg_exit(old_memcg, new_memcg);
-+	if (ret)
-+		kfree(imp);
-+	return ret;
-+}
-+
-+static void arena_release_file_pages(struct page **pages, u32 page_cnt, void *priv)
-+{
-+	struct file *file = priv;
-+
-+	/* BPF programs write through the kernel mapping, which doesn't track dirty */
-+	unpin_user_pages_dirty_lock(pages, page_cnt, true);
++	for (i = 0; i < page_cnt; i++)
++		__free_page(pages[i]);
 +	kvfree(pages);
-+	put_write_access(file_inode(file));
-+	fput(file);
++	atomic_inc(&arena_ext.released);
 +}
 +
-+/*
-+ * Import the pages of a memfd or of a file on tmpfs or hugetlbfs. Every file
-+ * there has seals: one that isn't a memfd reports F_SEAL_SEAL alone. Other
-+ * files have none and can't be imported.
-+ */
-+static int arena_import_file(struct bpf_arena *arena, long uaddr, u32 page_cnt,
-+			     struct file *file, u64 off)
-+{
-+	long i, nr_folios, first, cnt = 0;
-+	struct folio **folios;
-+	struct page **pages;
-+	pgoff_t folio_off;
-+	int seals, ret;
-+
-+	/*
-+	 * Like a writable open: exec of the file fails with -ETXTBSY until the
-+	 * pages are released, and a file being executed can't be imported.
-+	 * Keeping the file open isn't enough, a memfd holds no write access.
-+	 */
-+	ret = get_write_access(file_inode(file));
-+	if (ret)
-+		return ret;
-+
-+	folios = kvmalloc_array(page_cnt, sizeof(*folios), GFP_KERNEL_ACCOUNT);
-+	pages = kvmalloc_array(page_cnt, sizeof(*pages), GFP_KERNEL_ACCOUNT);
-+	if (!folios || !pages) {
-+		ret = -ENOMEM;
-+		goto out;
-+	}
-+
-+	/*
-+	 * Adding F_SEAL_WRITE takes the inode lock and fails while pages are
-+	 * pinned: hold it until they are, like udmabuf
-+	 */
-+	inode_lock_shared(file_inode(file));
-+	seals = memfd_get_seals(file);
-+	if (seals < 0)
-+		nr_folios = -EINVAL;
-+	else if ((seals & (F_SEAL_WRITE | F_SEAL_FUTURE_WRITE)) || IS_APPEND(file_inode(file)))
-+		nr_folios = -EPERM;
-+	else
-+		nr_folios = memfd_pin_folios(file, off,
-+					     off + ((u64)page_cnt << PAGE_SHIFT) - 1,
-+					     folios, page_cnt, &folio_off);
-+	inode_unlock_shared(file_inode(file));
-+	if (nr_folios <= 0) {
-+		ret = nr_folios ?: -EINVAL;
-+		goto out;
-+	}
-+
-+	/* One pin per page, like pin_user_pages() */
-+	for (i = 0; i < nr_folios; i++, folio_off = 0) {
-+		first = cnt;
-+		for (; folio_off < folio_size(folios[i]) && cnt < page_cnt;
-+		     folio_off += PAGE_SIZE)
-+			pages[cnt++] = folio_page(folios[i], folio_off >> PAGE_SHIFT);
-+		if (cnt - first > 1 && folio_add_pins(folios[i], cnt - first - 1)) {
-+			unpin_folios(folios + i, nr_folios - i);
-+			cnt = first;
-+			ret = -ENOMEM;
-+			goto out;
-+		}
-+	}
-+
-+	if (cnt != page_cnt) {
-+		ret = -EINVAL;
-+		goto out;
-+	}
-+	/* The arena can release the pages as soon as they are mapped */
-+	get_file(file);
-+	ret = arena_map_ext_pages(arena, uaddr, pages, page_cnt, arena_release_file_pages, file);
-+	if (ret)
-+		fput(file);
-+out:
-+	if (ret) {
-+		unpin_user_pages(pages, cnt);
-+		kvfree(pages);
-+		put_write_access(file_inode(file));
-+	}
-+	kvfree(folios);
-+	return ret;
-+}
-+
-+static int arena_import_memfd(struct bpf_arena *arena, long uaddr, u32 page_cnt, int fd,
-+			      u64 off)
-+{
-+	int ret;
-+
-+	if (off & ~PAGE_MASK)
-+		return -EINVAL;
-+
-+	CLASS(fd, f)(fd);
-+	if (fd_empty(f))
-+		return -EBADF;
-+	/* BPF programs read and write it like a shared mapping, which needs the same */
-+	if ((fd_file(f)->f_mode & (FMODE_READ | FMODE_WRITE)) != (FMODE_READ | FMODE_WRITE))
-+		return -EPERM;
-+	ret = security_mmap_file(fd_file(f), PROT_READ | PROT_WRITE, MAP_SHARED);
-+	if (ret)
-+		return ret;
-+	return arena_import_file(arena, uaddr, page_cnt, fd_file(f), off);
-+}
-+
- static void arena_free_worker(struct work_struct *work)
- {
- 	struct bpf_arena *arena = container_of(work, struct bpf_arena, free_work);
-@@ -1378,6 +1674,50 @@ __bpf_kfunc int bpf_arena_reserve_pages(void *p__map, void *ptr__ign, u32 page_c
- 
- 	return arena_reserve_pages(arena, (long)ptr__ign, page_cnt);
- }
-+
-+/**
-+ * bpf_arena_import_memfd - map the pages of a memfd into an arena
-+ * @p__map: the arena
-+ * @addr__ign: page-aligned arena address where the pages are mapped
-+ * @page_cnt: number of pages to import
-+ * @fd: memfd, or file on tmpfs or hugetlbfs, open for reading and writing
-+ * @off: page-aligned offset in the file
-+ *
-+ * Pin the pages of @fd at @off and map them at @addr__ign, which must be free.
-+ * They stay until bpf_arena_free_pages() frees any of them, which releases the
-+ * whole import, or until the arena is destroyed. Their content stays in the
-+ * file. User space accesses them by mapping @fd: the arena mapping raises
-+ * SIGBUS (SIGSEGV with BPF_F_SEGV_ON_FAULT) at their addresses. The first page
-+ * of an arena that starts on a 4GB boundary can't be imported: its address
-+ * reaches the kfunc as NULL.
-+ *
-+ * @fd is looked up in the current task, so the kfunc fails in async callbacks,
-+ * which may run in another one. The pages of any holes in the range are
-+ * allocated, as a write to the file would, and stay in the file.
-+ *
-+ * F_SEAL_SHRINK is not required, a file on tmpfs can't be sealed. The supplier
-+ * must not shrink the file below the imported range or punch holes in it: the
-+ * arena would keep the pages it pinned, which are no longer the file's.
-+ *
-+ * While its pages are imported, the file can't be executed, as when it's open
-+ * for writing, and a file being executed can't be imported.
-+ *
-+ * Return: 0 on success, -EPERM in an async callback, negative error code
-+ * otherwise.
-+ */
-+__bpf_kfunc int bpf_arena_import_memfd(void *p__map, void *addr__ign, u32 page_cnt,
-+				       int fd, u64 off)
++/* Like a paravirt transport: map pages that the module keeps into an arena */
++__bpf_kfunc int bpf_kfunc_arena_ext_map(void *p__map, void *addr__ign, u32 page_cnt)
 +{
 +	struct bpf_map *map = p__map;
-+	struct bpf_arena *arena = container_of(map, struct bpf_arena, map);
++	struct page **pages;
++	u32 i;
++	int ret;
 +
-+	/* Only the task that runs the program can import pages */
-+	if (bpf_in_async_cb())
-+		return -EPERM;
-+	if (map->map_type != BPF_MAP_TYPE_ARENA || !page_cnt || page_cnt > map->max_entries)
++	if (!page_cnt || page_cnt > 16)
 +		return -EINVAL;
-+	return arena_import_memfd(arena, (long)addr__ign, page_cnt, fd, off);
++	if (arena_ext.map)
++		return -EBUSY;
++
++	pages = kvcalloc(page_cnt, sizeof(*pages), GFP_KERNEL);
++	if (!pages)
++		return -ENOMEM;
++	for (i = 0; i < page_cnt; i++) {
++		pages[i] = alloc_page(GFP_KERNEL | __GFP_ZERO);
++		if (!pages[i]) {
++			ret = -ENOMEM;
++			goto err;
++		}
++		*(u64 *)page_address(pages[i]) = ARENA_EXT_MAGIC + i;
++	}
++
++	ret = bpf_arena_map_ext_pages(map, (u64)addr__ign, pages, page_cnt,
++				      bpf_testmod_arena_ext_release, &arena_ext);
++	if (ret)
++		goto err;
++	/* Until the pages are revoked, also when BPF frees them first */
++	bpf_map_inc(map);
++	arena_ext.map = map;
++	arena_ext.addr = (u64)addr__ign;
++	return 0;
++err:
++	while (i--)
++		__free_page(pages[i]);
++	kvfree(pages);
++	return ret;
 +}
- __bpf_kfunc_end_defs();
- 
- BTF_KFUNCS_START(arena_kfuncs)
-@@ -1392,9 +1732,19 @@ static const struct btf_kfunc_id_set common_kfunc_set = {
- 	.set   = &arena_kfuncs,
- };
- 
-+BTF_KFUNCS_START(arena_syscall_kfuncs)
-+BTF_ID_FLAGS(func, bpf_arena_import_memfd, KF_ARENA_ARG2 | KF_SLEEPABLE | KF_PERFMON)
-+BTF_KFUNCS_END(arena_syscall_kfuncs)
 +
-+static const struct btf_kfunc_id_set syscall_kfunc_set = {
-+	.owner = THIS_MODULE,
-+	.set   = &arena_syscall_kfuncs,
-+};
++__bpf_kfunc int bpf_kfunc_arena_ext_unmap(void *p__map, void *addr__ign)
++{
++	int ret;
 +
- static int __init kfunc_init(void)
- {
--	return register_btf_kfunc_id_set(BPF_PROG_TYPE_UNSPEC, &common_kfunc_set);
-+	return register_btf_kfunc_id_set(BPF_PROG_TYPE_UNSPEC, &common_kfunc_set) ?:
-+	       register_btf_kfunc_id_set(BPF_PROG_TYPE_SYSCALL, &syscall_kfunc_set);
- }
- late_initcall(kfunc_init);
++	ret = bpf_arena_unmap_ext_pages(p__map, (u64)addr__ign, &arena_ext);
++	if (p__map == arena_ext.map && (u64)addr__ign == arena_ext.addr) {
++		bpf_map_put(arena_ext.map);
++		arena_ext.map = NULL;
++	}
++	return ret;
++}
++
++__bpf_kfunc int bpf_kfunc_arena_ext_released(void)
++{
++	return atomic_read(&arena_ext.released);
++}
++
++static void bpf_testmod_arena_ext_exit(void)
++{
++	if (!arena_ext.map)
++		return;
++	bpf_arena_unmap_ext_pages(arena_ext.map, arena_ext.addr, &arena_ext);
++	bpf_map_put(arena_ext.map);
++}
++
+ struct bpf_kfunc_rcu_tasks_trace_data {
+ 	struct rcu_head rcu;
+ 	int *done;
+@@ -2014,6 +2099,9 @@ BTF_ID_FLAGS(func, bpf_kfunc_call_test_destructive, KF_DESTRUCTIVE)
+ BTF_ID_FLAGS(func, bpf_kfunc_call_test_static_unused_arg)
+ BTF_ID_FLAGS(func, bpf_kfunc_call_test_offset)
+ BTF_ID_FLAGS(func, bpf_kfunc_call_test_sleepable, KF_SLEEPABLE)
++BTF_ID_FLAGS(func, bpf_kfunc_arena_ext_map, KF_ARENA_ARG2 | KF_SLEEPABLE)
++BTF_ID_FLAGS(func, bpf_kfunc_arena_ext_unmap, KF_ARENA_ARG2 | KF_SLEEPABLE)
++BTF_ID_FLAGS(func, bpf_kfunc_arena_ext_released)
+ BTF_ID_FLAGS(func, bpf_kfunc_call_test_call_rcu_tasks_trace)
+ BTF_ID_FLAGS(func, bpf_kfunc_init_sock, KF_SLEEPABLE)
+ BTF_ID_FLAGS(func, bpf_kfunc_close_sock, KF_SLEEPABLE)
+@@ -2685,6 +2773,8 @@ static void bpf_testmod_exit(void)
+ 	while (refcount_read(&prog_test_struct.cnt) > 1)
+ 		msleep(20);
  
++	bpf_testmod_arena_ext_exit();
++
+ 	/* Clean up irqwork and tasklet */
+ 	irq_work_sync(&ctx_check_irq);
+ 	tasklet_kill(&ctx_check_tasklet);
+diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h b/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
+index 0a7df17986033..2ab4adcccdedf 100644
+--- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
++++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
+@@ -323,6 +323,9 @@ void bpf_kfunc_call_test_mem_len_fail2(__u64 *mem, int len) __ksym;
+ 
+ void bpf_kfunc_call_test_destructive(void) __ksym;
+ void bpf_kfunc_call_test_sleepable(void) __ksym;
++int bpf_kfunc_arena_ext_map(void *p__map, void *addr__ign, u32 page_cnt) __ksym;
++int bpf_kfunc_arena_ext_unmap(void *p__map, void *addr__ign) __ksym;
++int bpf_kfunc_arena_ext_released(void) __ksym;
+ int bpf_kfunc_call_test_call_rcu_tasks_trace(int *done) __ksym;
+ 
+ void bpf_kfunc_call_test_offset(struct prog_test_ref_kfunc *p);
 -- 
 2.56.1
 
