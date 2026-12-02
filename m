@@ -1,55 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202811;
-	b=vGP+/EX6l+zaJYtCYjap63jwyMPVkBmBqpwBM+d30vx8Ww4QnMCuBI0SJJSKqi/w7wHb
-	 PInXTF1xuu6QPMJbqUa7yH5/WBic4mY/acjHv0Ak2Ea8l1fgrtGnta2mZp7SIGkiazaQO
-	 m1pUG8rTRAkJESg01Wdwv0vGbTIy4eYxR6eaLa5jMtaeN4GGng6fdJtQevQozMOAN5XyG
-	 xE1ePiEy0P5BTuvumHCm5h1IfZZG7EYlf/aqeHDT+UTCaxxiu30hLKeXk37o3+ksL5AFF
-	 tbKhXjtwxP4BHFjJM0r2D1ANQUdSSAdycergcgktcAC1Q/jmzbdSW0Q/UHNj0KWozJQ==
+	t=1796202945;
+	b=SjH0WRH7e73OLSrOQZPebm7tkWPbzPBcK/UGSrrhOEtmMZ6nP8f6rEfNHDNUrEyId1sA
+	 iKg+BDFgMWQmaYjZvBBgj3QWgkyZkzTcRiazViVIkgUJxrb2JVzLXaunzoXNOufkYBsBr
+	 RQTCqrqK9y0iPWZ27BjZM/pK2E8GqUdD7KccjhQri6V0FcC0JLn8NGcjc3rcpSCifMkX+
+	 FfHN3/VBbMgzQjaBaJClSLbFoI4b421mrHaaJ+5yIMHf4ybeSNlUlF8+7ym8HXzn8SI/y
+	 2/EVHkg2aj6cHDRz8BNa36BjtAK4iWmXLjlzwe6PBzNlvX3ZrZRv2tu+wqVCdbnSpyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202811;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xecblcuC48nN3M+Lx+PTZ0eWAWYcO9PhzVt9/3dDn2Q=;
-	b=GskZWfNtIzQMxQGdLHNLDx1PdPcp3U4ordVPgKRp3ay9LJd2DbxZkm9iS3XbcIaXcRGX
-	 f3eXlL+n2YKIznJNQiLsO0WjpH5T1+PYykrzM5SwTTAJBCElmbt4osPViYfZPnhe0gn1w
-	 Vs2XL7nXcRxEFgg81OjI0yI3e+LWPaBbUFSJSERYklvknbV26Qz34mijnhY8hh/A7gGEo
-	 1ymaiuCeonuVJ/oNBJDSvBrUEkAqXOYDEZlaH2fFHPpjABgSiYJoOj9AZ4tCG/QlMn4w9
-	 aymamkaggVWnB6Fh1R8jOEhJXQ2bZyedq+DCSLPsD5HEiItgGM5Bz3I2k4qc6vpl5ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202945;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bR1yhJyhOZu2tBvNUe50jeMUNiyBDytO6T/D0+Jeq0g=;
+	b=QUEp9G045+TBjSMxd4d65rby8ERFpvrHGMX4qDFxBiAkuEY4inRmhkhWMb/r1VR/vygj
+	 m4kDITntossqB9EIX5vA4Q2bfNNu4F84NzuQNsgalX7hFsZNrT7j3bF5dm0L5reNzXrcs
+	 QC0LGs05+lYzTSFEnqJtgdkbbYf6f5Cp0L/c0cnt696DV0EOCmXfdWIU/UUgx1HedZmfD
+	 3aaNoN/XG1eGRzrkKadtoTT9N0eQ1peXkKyxbr9mtPs2wrzhU26vbEeEomcAXaQkCSZO2
+	 lP9i32CKUQq5959VGPF1gTBFLOwhIYUU2TMEj+howhzmtgxK4p1ql0T6U/pYOtMk+0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kh+ZEWdT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Q3DAtvMD;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cDhl8Lds;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A45606A323;
-	Wed,  2 Dec 2026 09:13:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E19606A687
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 09:15:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71E19606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kh+ZEWdT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DD241F00930;
-	Wed,  2 Dec 2026 09:13:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796202810;
-	bh=xecblcuC48nN3M+Lx+PTZ0eWAWYcO9PhzVt9/3dDn2Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kh+ZEWdTmxlj2/EkqZehK65h0RC4xV5zV10UkA5BMWI6sHIXElK8YDsJN2goLzBPn
-	 R/AxcJPHdc8q2+ntFXR9Xpj0W+DvFvd67bNLcshvyoAdjbVjzi5ZFx41NkWkY7blXt
-	 /+97OaB6q+Lam7iCHqmf4VTAyrPgZ0IFmMlwa3mTTR6mS6Xczdr6ure5r+o8Ze9dsy
-	 5tFizwFqMkBz9HDkIz35sffwNvcjPPI4auNd3Too55pIcISJlZMw1LkUMziPIsLTjE
-	 pRTalK3M1T1WsKJls7BCQwclyOmd+oMdh6elCKem3QT+JXNTSELPBtgtmearCBP+gX
-	 x8L6bi6wao9pQ==
-Message-ID: <sashiko-outbox-245253@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] net: stmmac: remove STMMAC_DOWN
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zxyan Zhu" <zxyan0222@gmail.com>
-Cc: linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261201091256.3000677-1-zxyan0222@gmail.com>
-References: <20261201091256.3000677-1-zxyan0222@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 09:13:30 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Q3DAtvMD;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cDhl8Lds
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796202943;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bR1yhJyhOZu2tBvNUe50jeMUNiyBDytO6T/D0+Jeq0g=;
+	b=Q3DAtvMDTANVvRtKFqg2cemZjD5qciyNen/WQ3JrKbdRF7OxV5Gw7iMkPI3ubTsNOP78ZJ
+	a0XRPJs7JKOs5BhcyeYnvc3pTzf4L5h1IRUJsRK3/CZYQulW5Y9gveID7qn3ftCMeRYjr4
+	hnDT82/0MnP5x2wGSBsfV7RN0Pcebeg=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-65-PE_VP4UXPUOLrRcQ5LX1AA-1; Wed, 2 Dec 2026 09:15:42 +0000
+X-MC-Unique: PE_VP4UXPUOLrRcQ5LX1AA-1
+X-Mimecast-MFC-AGG-ID: PE_VP4UXPUOLrRcQ5LX1AA_1796202941
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bbc325f62cso17012865e9.2
+        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 01:15:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796202941; x=1796807741; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bR1yhJyhOZu2tBvNUe50jeMUNiyBDytO6T/D0+Jeq0g=;
+        b=cDhl8Ldsc/RKszAbH8h0lNpGZ2a7Ac1omgINFK5s1KbMWnor5xL7XsnEz7yKldTukX
+         byVP8D4QcKs8UC2tt5DlJE7mINR3ffd5xaI0IfAljYKrZZIdjhGaLNFc+TzsgUbZayqI
+         vfTScbdmoY6HtTWK4MD2kPj1LbafKpthqqZR58sWB9g0o/3gM4nKfm7lH40RHZVqeVIQ
+         XtylINtqCN20HezYXRWbxslGuT9zeHFG8Kl5ezAus73SY+sWnyvSQ2dkfiVnUSYOsMBz
+         ynQHyiHzSNlp5W5NY/jlHAs5folnB1sx8wolRIbpqK5dXGIKc6/+kE2aWvL/cGeTrs+q
+         KC2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796202941; x=1796807741;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bR1yhJyhOZu2tBvNUe50jeMUNiyBDytO6T/D0+Jeq0g=;
+        b=FiBPiJOSz+FQ4Unn2nVaBwTTIHKdPrkcvXc73cp5Pgda8eKw8pB/VvUkwQPZTw17UV
+         7u2BXxmpk58E+itQIOEKcZE1TqkfBJ59Dogl3V1hL79szw6iYOEEWeZz1dyVPFROKuyg
+         WNxMG6mHYh2IcnRIpgYUSiwCT1daCelFFnDXZYwQ2qOW1UzdcGudBxJ/wAVyK9xz/u6D
+         6HhMUtaMaS442lJ97vYBSMNodTo7lDF/23BF3TrvAtLPfrOd6GCQCezouADfmTJN9fB1
+         KbNa36ZNqxg58pe7wiJtwi7D9rCDt4AsWNDZR5l3fh59t0MwQ4xg1S2g6len6LIo/YL/
+         TG9g==
+X-Forwarded-Encrypted: i=1; AL+hErEiYKlBuGJfcKxGNp9GuOaCfX5XY6YlSPwDyOpyG+aIoGeSO9yDfkxV8qWm8fas8cZyc6o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/xtV2d0irIxbXawlTxzXZEb0VZ+kaXkbwiNokJx3782qH+QBLb
+	TcitB9sxE/Lv2YsJCUU7LIJ1M/SzfCsUeXYJzJN9p3aVptaSUBfj7nnkVVBA2pZNLCLI7cACtfl
+	RH9/fZs57QX/m4XgRC0VbxrRzlpagNH0PkjaO4quurAYw46O6/WgzMw==
+X-Gm-Gg: AZFdTZfYaD6XTAlZoY/SLpvHLL5R3G9wn/rHlS27HpAM2AycGuO0G0rEKyD5OxlnXpq
+	xMC5yPln2hFkBAdZ9zXlZ4tcsMXO99nuc5jKlskzaDqRTDSUU+IMEI2LRgWfnSe5oC9f9HClw0l
+	xVipNW1EMEP1Y/D+GRil0S7cBDrWV0XrjCXrG626ctBoFh1HAQodHXxKZbD1AzkzOdrpfTHtNYS
+	O8F6X/MZWbnes/PklJp8OCTW0xOAP+WMDd3fUV20dwACYiMfku/iU+GNibcDGGMLeDN9j4QvDdK
+	/G1362vePZMsRZVgCE7wfzx/hnViPqY3qU+C/9bFw1qA16S7VARdinSe6yhhqsnEL256Qa+/4Pz
+	9VjSpZaMvTxhnJnnl3AmTG3bPZqzGK9tuJ0bn5adFHO4W4LbtWFKzAkR3+r/2QeFdJ84Y7Aarxc
+	TdEsYY7aumTDjPEg==
+X-Received: by 2002:a05:600c:674f:b0:4bb:7e4e:de69 with SMTP id 5b1f17b1804b1-4bb88814c37mr750116075e9.20.1796202940695;
+        Wed, 02 Dec 2026 01:15:40 -0800 (PST)
+X-Received: by 2002:a05:600c:674f:b0:4bb:7e4e:de69 with SMTP id 5b1f17b1804b1-4bb88814c37mr750115355e9.20.1796202940105;
+        Wed, 02 Dec 2026 01:15:40 -0800 (PST)
+Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a3a3dsm1072833965e9.10.2026.12.02.01.15.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:15:39 -0800 (PST)
+Date: Wed, 2 Dec 2026 10:15:32 +0100
+From: Stefano Garzarella <sgarzare@redhat.com>
+To: jrmmhm.kernel@eldare.de
+Cc: Bobby Eshleman <bobbyeshleman@meta.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Michal Luczaj <mhal@rbox.co>, linux-kernel@vger.kernel.org, virtualization@lists.linux.dev, 
+	netdev@vger.kernel.org, bpf@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data
+ to read
+Message-ID: <aw_g9_8PNUl6BI8o@sgarzare-redhat>
+References: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,70 +121,91 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [Critical] net: stmmac: use-after-free in stmmac_xdp_xmit() [1]
---
+On Tue, Dec 01, 2026 at 09:32:33AM +0100, Jerome Mohm via B4 Relay wrote:
+>From: Jerome Mohm <jrmmhm.kernel@eldare.de>
+>
+>A blocking recv() on a vsock socket in a sockmap can keep sleeping
+>after its data has become readable, until its timeout or a signal.
+>
+>vsock_sk_has_data() counts skbs in psock->ingress_skb, which recvmsg
+>cannot read. With skbs only there, vsock_bpf_recvmsg() falls back to
+>__vsock_recvmsg(), which waits for transport data and never looks at
+>ingress_msg, where a verdict program puts the data. This happens when
+>the socket is the target of an egress redirect and its peer does not
+>read: the socket's own data queues behind the redirected skbs.
+>
+>Do not count ingress_skb (tcp_bpf does not either), so the reader
+>stays in vsock_msg_wait_data() until the backlog has moved the data to
+>ingress_msg. Before the prerequisite named in the stable tag that wait
+>held the socket lock, so this must not be backported without it.
+>
+>One behaviour change, read in the code and not run: a stream read of
+>at least the buffer size with MSG_WAITALL (or with SO_RCVLOWAT that
+>high) got -ENOMEM at once while skbs sat only in ingress_skb. It now
+>waits for data, as it already does when ingress_skb is empty.
+>
+>Found by the netdev Sashiko review of an earlier patch to this file.
+>A way to trigger it, an egress redirect to a socket whose peer does
 
-commit b3472c0c67723fdc6361e7e9ee949e73296b5d41
-Author: Zxyan Zhu <zxyan0222@gmail.com>
+IMO this can go after ---
 
-net: stmmac: remove STMMAC_DOWN
+Anyway, if you are happy with that and net maintainers like it, I'm fine.
 
-This commit removes the STMMAC_DOWN state flag so interrupt handlers can
-continue clearing interrupt status during a reset, and replaces the
-remaining checks in stmmac_xdp_xmit() and stmmac_xsk_wakeup() with
-STMMAC_RESETING.
+The patch LGTM:
 
-Link: https://lore.kernel.org/netdev/20240327110142.159851-1-cathy.cai@unis=
-oc.com/
+Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
-net/ethernet/stmicro/stmmac/stmmac_main.c
-> index a685ce4638f61..7f7be965604e0 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-[ ... ]
-> @@ -7150,7 +7129,7 @@ static int stmmac_xdp_xmit(struct net_device *dev, =
-int num_frames,
->  	int i, nxmit =3D 0;
->  	int queue;
-> =20
-> -	if (unlikely(test_bit(STMMAC_DOWN, &priv->state)))
-> +	if (unlikely(test_bit(STMMAC_RESETING, &priv->state)))
->  		return -ENETDOWN;
-> =20
->  	if (unlikely(flags & ~XDP_XMIT_FLAGS_MASK))
-
-[Severity: Critical]
-This problem wasn't introduced by this patch, but can stmmac_xdp_xmit() and
-stmmac_xdp_xmit_back() hit a use-after-free and NULL pointer dereference
-[1] when racing with XSK pool setup?
-
-CPU0                                  CPU1
-stmmac_xdp_enable_pool()
-  stmmac_disable_tx_queue()
-    netif_tx_stop_queue(txq)
-    __free_dma_tx_desc_resources()
-      kfree(tx_q->tx_skbuff_dma)
-      tx_q->dma_tx =3D NULL
-                                      stmmac_xdp_xmit()
-                                        __netif_tx_lock(nq, cpu)
-                                        stmmac_xdp_xmit_xdpf()
-                                          tx_q->tx_skbuff_dma[...]  <-- UAF
-                                          stmmac_get_tx_desc()      <-- NULL
-
-stmmac_disable_tx_queue() stops the netdev TX queue and frees the queue's
-DMA descriptor ring and tx_skbuff_dma array without setting
-STMMAC_RESETING.  Because stmmac_xdp_xmit() and stmmac_xdp_xmit_back() lock
-the TX queue without checking netif_tx_queue_stopped(nq), a concurrent XDP
-transmit proceeds into stmmac_xdp_xmit_xdpf() after the queue's descriptor
-resources have been torn down.
-
-[1] https://sashiko.dev/#/bug/linux-036a9552-9d2b-427c-9ba1-a4c73d79872e
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201091256.3000=
-677-1-zxyan0222@gmail.com?part=3D1
+>not read, was found with the help of Anthropic's Claude. Reproduced on
+>an unmodified kernel in a VM over vsock loopback, with stream and
+>seqpacket sockets: the reader got -EAGAIN when its SO_RCVTIMEO ran out
+>with its data queued. With the fix it gets the data. The vsock
+>vmtest.sh single-VM tests and the BPF sockmap_basic, sockmap_listen
+>and sockmap_redir tests pass but do not reach this case. I did not run
+>this case over the virtio transport and did not test a tree without
+>that prerequisite.
+>
+>Fixes: 634f1a7110b4 ("vsock: support sockmap")
+>Reported-by: Sashiko <sashiko-bot@kernel.org>
+>Closes: https://lore.kernel.org/netdev/179123556339.434549.8635789838298158117@kernel.org/
+>Cc: stable@vger.kernel.org # cfd56c8720f8: vsock/bpf: release sock lock while waiting for data in recvmsg
+>Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
+>---
+>The review named an ingress redirect as the way into ingress_skb. For
+>vsock that returns SK_DROP since commit 9c5bd93edf7b ("bpf, sockmap:
+>SK_DROP on attempted redirects of unsupported af_vsock"); hence the
+>egress redirect above.
+>
+>Also run: with skbs in ingress_skb the read still ends on timeout,
+>signal, shutdown and socket error. The test programs are available
+>on request.
+>---
+> net/vmw_vsock/vsock_bpf.c | 1 -
+> 1 file changed, 1 deletion(-)
+>
+>diff --git a/net/vmw_vsock/vsock_bpf.c b/net/vmw_vsock/vsock_bpf.c
+>index 41307759da99..c1bc4ed04680 100644
+>--- a/net/vmw_vsock/vsock_bpf.c
+>+++ b/net/vmw_vsock/vsock_bpf.c
+>@@ -14,7 +14,6 @@
+>
+> #define vsock_sk_has_data(__sk, __psock)				\
+> 		({	!skb_queue_empty(&(__sk)->sk_receive_queue) ||	\
+>-			!skb_queue_empty(&(__psock)->ingress_skb) ||	\
+> 			!list_empty(&(__psock)->ingress_msg);		\
+> 		})
+>
+>
+>---
+>base-commit: 656683f2e292a8ab28b1863a9a8aa0f9417b58a5
+>change-id: 20261201-kup7-ingress-skb-send-2a76d115d76b
+>
+>Best regards,
+>--
+>Jerome Mohm <jrmmhm.kernel@eldare.de>
+>
+>
