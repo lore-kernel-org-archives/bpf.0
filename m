@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238217;
-	b=g4EOORpjhXwwYJyOYJe8N3ZdVzZ0QX3pe7OBhIaJjtNBFBf4Nh3zr7S92roT4TwCP5Ow
-	 e53m8kVFhZlpl6kEsDbDxkvSbYDhS3MWdETFaTjGM+tNtCftg6JroyuV2LMgVFDsk64oO
-	 FrgYNrjif9/jP7cuvfOTGoyr+eyG2t4VIhRmYj3MQBUajs1ah1MP2Q1o/Qh1eECvzLnnc
-	 pL8WG8MzDkqqOJMMoaLoxssImD/TDSynEW0gzDTHQK4pKS37TJn7mgFUpq9XVbolN2xFp
-	 AWc6Z4TiA3SEfTZ7SF+mtFpvenyzbSUCWtzNTAy6KDQ5URi5gmt+GMpji1V2DkTxwKA==
+	t=1796238742;
+	b=Kmp6D8Bn6a6tF5FWkl+2v4mBGfVRnolv4wGxEJmFrTprBaIGv7K7BZquZgrVHTD3oC1q
+	 7SU9/eAyj0o7UmIjKy79/uYPLkPRS2vb0fzh9ShyMkIOmqQR9QC10rQkXg36+cvsqon9y
+	 Unt1KdR8LUtDg2chnq4xxIgIJJR5pZo03Xt3ZAZ3wmDTvntcWOTG7I79QE/b25T4I9kuK
+	 httMKlsYVBDuyTz/+8XJ2Oc9U2Kku0HqCYFYfWpzAvcTs8gRngv2/becLl1Lg4G9hHkux
+	 qqvLFUrLLNHwS0klZEJsI3duDA65HA2kfkKpq2Exmr6Crl3jTVer9K3VHs7zQ8Bofzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238217;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZFTXBHPx6QaLXx+0N3+DB7ZLV0gU2x3zeXbqaOfHhQs=;
-	b=llUA5IUk8wb3z7Eyoq+h/dHFAxye0qVdF9aeQv6nEr+zC/s088zEOs9D59tmTdKpKUzQ
-	 ePqmp2cc5TTFdXYYL5iScDOH/0x6ySluxVcbzWfrqXh/UALS7St750fQJ8El2HrSnecFe
-	 n1IPle78vhstSm3lPaRjkAKqYd9Rqiau4v4rWvT/aqcOP1uSVKYCfH/PNtQq1kI5S0ma1
-	 x+HAeMvfQ10fKOfFONe36Ccl3EsXngdQmyDfrR6bk7cfcI6FWOS4hu1+y5r845xb0WYM2
-	 mhd4MAyhVVMpet42uOWo1oKshHGSPKHxR1KxIvKjm9szY5v92mbhPRHgnMkWti9CZtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238742;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MD82S1+FRuyfe5k6uZcW7ZIvveJ+CbPOBcICnpssa9I=;
+	b=RxW7s9kW74cCryLxZHtsbkV7jr9Lp69pMcnvR4jWHVQukD+KLz8FZ8CO9lHieeChhUIQ
+	 BZSIgGOLvduZ8MPkNcy6bmQaVxcGq37/XtSXCsMAi68SqtefcmEdeZ5oQOZAE/k/GK4xJ
+	 nYl01G1FNpmf6HjenKn4wyPUz/U/0HQGzgka/3RpqgfANX+OG1leFVPbjsfExumCmVf4m
+	 2+rbCyHRESTrRjt368rNU8r0xlqyAMPPFqMEn9qZKebxWwO2xe2ClPXFG+t3P0rvTGE6U
+	 b4huzP+JA85mrfc2PAU/uuPCVBMZzaKyX6HCaluHo6V35O/ub5kYPNYokKNnGxVnSOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YFYoeWuK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGOzByQ2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BC6606A336;
-	Wed,  2 Dec 2026 19:03:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56C05606A32F
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 19:12:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YFYoeWuK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C66F91F00897;
-	Wed,  2 Dec 2026 19:03:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796238217;
-	bh=ZFTXBHPx6QaLXx+0N3+DB7ZLV0gU2x3zeXbqaOfHhQs=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YFYoeWuKG8SrAw/Z0iJhG5ZROjodT9J1Yhi8Hs2nWH38jmKP+BVRhYD5TWUl08lnT
-	 RnCSypoOeHVpdTU6Js4RyIGKt4rwAAXmezUeSbbSrn0p2UwwG/7/TMDQGmpyvBQDwO
-	 kUaRoDDKSFKQjxT8tySLPteRJrbsrZ4d/ZxXIDcw=
-Date: Wed, 2 Dec 2026 11:03:36 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Vineet Gupta <vineet.gupta@linux.dev>
-Cc: dennis@kernel.org, tj@kernel.org, cl@gentwo.org, chris@chrisdown.name,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org,
- ast@kernel.org, andrii@kernel.org, daniel@iogearbox.net, acme@kernel.org,
- yonghong.song@linux.dev, eddyz87@gmail.com, martin.lau@linux.dev,
- nathan@kernel.org, ndesaulniers@google.com, morbo@google.com,
- justinstitt@google.com, llvm@lists.linux.dev
-Subject: Re: [PATCH v2] percpu: do not put btf_type_tag on per-cpu variable
- declarations
-Message-Id: <20261202110336.89af512bf2a336c18e11556c@linux-foundation.org>
-In-Reply-To: <20261117220824.609017-1-vineet.gupta@linux.dev>
-References: <20261117220824.609017-1-vineet.gupta@linux.dev>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGOzByQ2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AFFE1F000C1
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 19:12:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796238742;
+	bh=MD82S1+FRuyfe5k6uZcW7ZIvveJ+CbPOBcICnpssa9I=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=XGOzByQ2WiH8pS5JfN2LimaYtTLNer23eDcSH+4sFpC/hAR8k8BbklbieJLirbXYe
+	 diHw+8J3ExxbPmsyp3qFFab/sE1+eeHOHWeJJt/BGAbOgNPgmfVmq22CR51TJGq7Zw
+	 97iR1nANQxhBO3bh3eRpRx7dKjM0tjtULrCQQUKSRkk1V65SGoZQ3McsCEF1JpNDNm
+	 JQEZNlx8zU7TdLU4XvROSdFXRrhz6HviLt/gzdqlWVw06pdpDdJD3G+iFJiG8ekoD/
+	 6+QkyX6NzpgN2Nir3DW+aKAzbPF2PqTsnGqxbpSBs9x/oiv/trQLvT/uetPv3D5vp9
+	 olKSyDYrfR+PA==
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-93f2049ea7aso927667885a.2
+        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 11:12:22 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGKnQEXBGXcKXGlT2wqBRLj/qTiUP+WIVKTCwXzvfwZxSZZSthm5u8AP9uiQlJNpS3rwlc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ATPYRUVcShHKA+gdlXr9Houm94p0jFd1oaJjTE9O7z6+6m1eD
+	p7/rfL3AFhQFFEIePUFa6X3KrWEOqey7+cN8N/c3wKCKH4d9PCuGSaW9TZ9/00SsdKfPEYw1YjW
+	djaHWJrksYM/4f+QlMrhHg92TyxcTkDo=
+X-Received: by 2002:a05:620a:29c5:b0:947:7857:bb7c with SMTP id
+ af79cd13be357-949ba9e257emr7316034085a.33.1796238740973; Wed, 02 Dec 2026
+ 11:12:20 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,63 +58,83 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
+In-Reply-To: <undine-1796219381766788557-2cd50063816d16a4@undined.local>
+From: Song Liu <song@kernel.org>
+Date: Wed, 2 Dec 2026 11:12:09 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW6t--5o3e46-Jmmmhzo_nWQZBozXmiLjQOmvmO8ZYWFQQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pI0o_OcGvkUgmuiuAITeRz_AxzB-OfeF7wAhHhaWl_Mkp97eXkiWBh-v0
+Message-ID: <CAPhsuW6t--5o3e46-Jmmmhzo_nWQZBozXmiLjQOmvmO8ZYWFQQ@mail.gmail.com>
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	live-patching@vger.kernel.org, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, 
+	linux-riscv@lists.infradead.org, bpf@vger.kernel.org, rostedt@goodmis.org, 
+	mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org, 
+	frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, 
+	will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
+	chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, 
+	alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
+	ojeda@kernel.org, kernel-team@meta.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 17 Nov 2026 14:08:24 -0800 Vineet Gupta <vineet.gupta@linux.dev> wrote:
+Hi Masami,
 
-> __percpu carries BTF_TYPE_TAG(percpu), which records that a pointer
-> points to per-cpu memory. __PCPU_ATTRS() applies __percpu to the per-cpu
-> variable itself, so DECLARE_PER_CPU() and DEFINE_PER_CPU() put the tag in
-> declaration specifier position on the variable's own type.
-> 
-> arch/x86/include/asm/processor.h has
-> 
-> 	DECLARE_PER_CPU_READ_MOSTLY(struct cpuinfo_x86, cpu_info);
-> 
-> which an x86 defconfig preprocesses to
-> 
-> 	extern __seg_gs __attribute__((btf_type_tag("percpu")))
-> 	__attribute__((section(".data..percpu" "..read_mostly")))
-> 	__typeof__(struct cpuinfo_x86) cpu_info;
-> 
-> and GCC warns:
-> 
-> 	processor.h:232:36: warning: ignoring attributes applied to
-> 	'struct cpuinfo_x86' after definition [-Wattributes]
-> 
-> which -Werror turns into a build failure.
-> 
-> The compiler is right to object to a type tag on the aggregate, and the
-> issue is fundamental: every variant of an aggregate shares one DIE, so
-> there is nowhere to put it. clang drops it silently and GCC warns.
-> 
-> The tag is meant to record that a pointer points to per-cpu memory, and
-> cpu_info is not a pointer.
-> 
-> And this gets worse: for a pointer-typed per-cpu variable GCC attaches
-> the tag to the pointee, so
-> 
-> 	static DEFINE_PER_CPU(struct bpf_hrtimer *, hrtimer_running);
-> 
-> comes out as PTR -> TYPE_TAG 'percpu' -> struct bpf_hrtimer. The truth
-> is the other way round: hrtimer_running lives in per-cpu memory and
-> points at ordinary memory, while that record says it is an ordinary
-> pointer to per-cpu memory. clang emits no tag there at all.
-> 
-> Add __percpu_var, which skips the btf tag (__percpu under sparse) and
-> use it in __PCPU_ATTRS().
+Thanks for your review!
+
+On Wed, Dec 2, 2026 at 6:49=E2=80=AFAM Masami Hiramatsu (Google)
+<mhiramat@kernel.org> wrote:
+[...]
 >
-> ...
+> In my view, ftrace operates on the following assumption: it is always
+> safe to call a standard `static inline` helper function from within a
+> function marked `notrace` (or from within the ftrace recursion-
+> protection path in code compiled for instrumentation).
+
+Hmm.. Do we really have the protection today? For example, on x86,
+__switch_to is marked with __notrace_funcgraph. But __switch_to
+calls switch_to_extra, which calls __switch_to_xtra, and __switch_to_xtra
+is actually traceable.  Is this a problem?
+
+> If the `notrace` designation were removed from an inline function, that
+> function - should it be generated as standalone code rather than being
+> inlined - would become subject to tracing. This could trigger recursion
+> within ftrace or fgraph. If this occurs before the recursion-protection
+> flag is set, it could even lead to infinite recursion.
 >
+> In v3, there are still some problems here:
+>
+> - Patch 12 marks tracing_gen_ctx() and tracing_gen_ctx_flags() notrace,
+>   but arch_local_save_flags() and arch_irqs_disabled_flags() that they
+>   call remain plain static inline on arm, csky, loongarch, mips, and
+>   parisc.
+> - trace_test_and_set_recursion() reads current_thread_info() before
+>   setting current->trace_recursion, yet current_thread_info() in
+>   arch/microblaze/include/asm/thread_info.h is still plain static inline.
+> - Patch 14 marks is_kernel_text() notrace for core_kernel_text() (called
+>   by the MIPS function graph tracer), but in_gate_area_no_mm() that it
+>   calls remains plain static inline.
+>
+> More importantly, there is a structural maintainability problem.
+> It is impossible to know in advance whether a `static inline` helper
+> function will actually be inlined or generated as standalone code.
+> Unlike `noinstr` on x86, there is no compile-time check tool
+> (such as objtool) detecting - across different architectures -
+> calls from a function marked `notrace` to a function that is
+> traceable.
 
-Sorry, I've been hiding from this patch because I don't understand the
-BTF stuff at all :( Would it be more appropriate for a BPF person to
-handle this?
+To clarify, the motivation is not to trace functions marked with
+"inline". We observed the issue when we want to livepatch a
+function marked with "inline". If the function is actually inlined
+by the compiler, we will livepatch the callers of it, which works
+as-is. However, if the compiler decides not to inline this function,
+we need extra work for the livepatch (basically apply a bunch of
+s/inline/__always_inline/). This is not too difficult or too much
+work. However, I still don't think "inline" means "if not inlined,
+still not traceable/livepatchable".
 
-The patch does address some real problems so I can queue this for some
--next exposure, would prefer not to be the one to upstream it!
-
-otoh, Chris had a good look at the previous version so that and a few
-weeks of -next exposure is enough.
+Thanks,
+Song
