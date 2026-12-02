@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796174298;
-	b=DKmAyXv03vdoCDYdOvWXxw8pqZ++1E+88yF2TffsQjfCQRBuNhGHefEUns+Dda1rUmft
-	 kyAvEcGq6BC1cOksJb2J2baMMErVF1QLEVdqlCKl7dzto0lSzoVC1N0SdnQZfbeB3ekTS
-	 Rk9y4Q1Vy+u2TIpukBkVXJeTKhn5FRIFupWGrc7uZ88r3gqxZonALs30kfBkRv/XRguGz
-	 ZKX3coS/KCpDwa5mGHd5p0wTmUSiZPJDdNmgRh6lBFPM5TMSBBfCAETqdJk7IBf48jM4V
-	 d72xQb2A+Jwz1PylOx4aQAWkXqxZxQiw4/w++AsSQqn1WZE+lSiF6pRlJciHs7yDuxw==
+	t=1796174401;
+	b=uAF/jZnoXW9toKCfS73WB84qqt7Ipuz6JgG1227fdDfWgrc3fhbTCHakd+beqbnH3SDZ
+	 MB68ZD54PGkcPDY6PMxx3tVE/IqjM3hEoc7zsS33PMWd2Q7b24ynxkXkbLSa5HEU/mkv2
+	 M5KUr2KylREl1PCFAU3CNNOH7QKw9Tqhr9z3yHpzEb89mf/uXVXzpE3vfu5u31GeHGfHq
+	 BDDjIaDngb2ENWO9WXUS9OfNIASfIuY8nRUlkMn7UnkYimHWem8bA5Op+rvsWm1jKkSf1
+	 CM/1JUAHAaSzvykdeEGASyIqve8Chjsu8n/6M26Fx0ZhNZcO9y+cSoYs7U9Lpa5MZvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796174298;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=bQm3LnnlkYPTDOEC/VY3LNFt12E7KT5MxyJB7bHsw/s=;
-	b=1rkrV9C2FXyBgzEhiBEQKtYs+j+7sHVCW4iOeEIgd5U/Z4NImAmWY7091PKAycr+yrf9
-	 tFdvohV6Mrq3FcmZQ9N1X9CTuYYxc2EK1cDbrKS6DnUZ121DlqNA+u2AMT2Z8wIy9OzK2
-	 fccU+12LiNXeM1OPtMwjMCE6thZHpAUg0QswqAr1na/E7uG3YH2UQIElAWH3+LCrJ9VrJ
-	 LtRXSQV85xAt6WE7h9j0dqL0EM5BNWAvhBd0LXxjxkxBNuea48C4fKHVQr1g4qSSq6D0C
-	 XhzlQSWt9mW7+ZF/5gBoV7KVzaFjnC5fHc5hVmGT8x09ajXTEFVshR3trlCqdK9lzQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174401;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=JCjkArb4cAUfeXPE4y33wV1dIAuQV8HPdSLVe9lGx+w=;
+	b=4NbNIx+7onGVfqaW043eCCZO6gkwrVWGFJVrGeI2ZCPQuUttHWXeB6RyvKTo5ZrfmpcG
+	 7l5FeKXZdGRPKca4aEbWkjZi9eQ0kLIu3rd5CAwZbN5Ez1hR3XYZNC9HHZM62UVEoNCnp
+	 I+chLJs6sZA00jlgapI0jGSdIVTxHSfkCVVnoG6cvMKm9nlmABXCdW/5xzelQ6e/wIGlr
+	 H8nf3weMyktMKUuFPj/4HEn5vy+i/uzeaPyJwlI8jAGe+jl8g6Nvmqbq87w4L6w8nLXv6
+	 +BfKaTS3mFs+pDJkfYJ+CYR3GWmcdx9c44oqhn8SudeCeiV8Vb6eLWKNATmrJqfHnhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCQVlvs5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PJs9kZG+;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A21606A32E
-	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 01:18:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C835606A322
+	for <bpf@vger.kernel.org>; Wed,  2 Dec 2026 01:20:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C835606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCQVlvs5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 105EA1F008A0;
-	Wed,  2 Dec 2026 01:18:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796174298;
-	bh=bQm3LnnlkYPTDOEC/VY3LNFt12E7KT5MxyJB7bHsw/s=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=PCQVlvs5flwKjhvJjcVQBcBbAeNwrx1HfTyPWZG9E/28kcc976iX13Pb9lSJgahqm
-	 ObuSKm1V369BxnIEBbjqVB7LSTk5opu18N9g4Ube1MjGQ1jakRfSqcCaAcJJb+yz2a
-	 HGWm5WPr5I1+oMCMggo6wFP4xwpvrzkTIJ7oWoz5S+egbz5HDVaas46jfBGcMPOLX9
-	 HgYqGtxPmQD0ouH9JJFAnlEQMSUgZLio89YtHWv+4h0oGNOw9WrqzICd28XPhK6ptt
-	 g8g9AHPmQS3IY0OCciqM16R5iJJycuZpT5YyBsc72auLwaOMIeNzduHe8aR1xWFoz/
-	 ch1rGuAIDrMMQ==
-Message-ID: <sashiko-outbox-244597@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 2/6] bpf: Check many main programs in one set
- of insns
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261202001639.2301557-3-alexei.starovoitov@gmail.com>
-References: <20261202001639.2301557-1-alexei.starovoitov@gmail.com>
- <20261202001639.2301557-3-alexei.starovoitov@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 01:18:17 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PJs9kZG+
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8a07078200fso6587605b3a.2
+        for <bpf@vger.kernel.org>; Tue, 01 Dec 2026 17:20:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796174400; x=1796779200; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JCjkArb4cAUfeXPE4y33wV1dIAuQV8HPdSLVe9lGx+w=;
+        b=PJs9kZG+iiAqBqvC03+qc4WpYNi8JJ2PVrxzqnEXI4jp03QeAG5dIhWdUkYHQjOy3B
+         i0PTaLzCzgprGljx1tQjuk3sKgNn4e3N0ufy947f1v6Gnl0oG1eztJwE/59qUCkg2s7b
+         lWgGvv/H0hhuckrOP5ZIqajRBIkER6IUyUyCcj+5/k3OhZbjASCQpsp7mHEKU5mqiUnw
+         nKUozNDPwI2fcdDeNS58TWUsVUv5Ei8VE4x3VlMg6RGI2oevKkhcqHeS2ANG2nUY67Kd
+         RYWmCj41QUuh9ZoN39MDfV5xvy2SRLoB3YhIMq6TCKd/b3BPhcaIXvzdt6X5uRpM4Uh1
+         MEvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796174400; x=1796779200;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JCjkArb4cAUfeXPE4y33wV1dIAuQV8HPdSLVe9lGx+w=;
+        b=UmgLLM8bRALmNiWgTYueJy2r9Bm15hPjlwNC48Xhfl+OAM5WwMrMoDX6tyXCA3Iv9v
+         iXQZFkjSzQtJtAyROW/tyFBd8zUyeO/jaA9/6logXlUSiRpyyNphWCumws7bZLphc9VM
+         iCPNUTMkNSZ8T1rZ/l6R4n2pjLC9hI1BZghSBFTYT0Qo15o71NpABo+E+5F/QbsiiprU
+         u/mcAR8sSLBv6+XoeKhR0wSgRpxjpmcV+kmu3L23iHsh6yDtoywZdBSJS+DGaLnuujwP
+         SRG171fSMiVJpn0zxV5H/CN0ZUd8h5zTugxViaWwTkMBroq4j2ojGB5J3UavXyX2U3uq
+         l2SA==
+X-Forwarded-Encrypted: i=1; AL+hErH1DlvyVgCI9HF42zOkzC9gj3VSoWkwxWi2MRPelkJmoC1tQdy+vh4HiL8M5H0h9TQNMc0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8GVy98+38xS+QFozPwsXnhIcYB9Wb/u7XNdeGM0bX1bGhoIe33
+	lDDOoz+iaCM/pgvw/vPGm0JKMLysv7a+yhx51L67hi7V7vwZ7L0ZG62X
+X-Gm-Gg: AZFdTZfelqZ+dnOc5h4wZ8isyZCbFkh9BlYoEw1834evl3ffA9uxXTHpCTtzmEVGM73
+	rD+Ii0pibbWppgdCcT2FUI9EHYSfMLY0U4+eSBgReTlxgoYINQz08PffrhfiIancr8YXctSmkxq
+	gwYYS5tGlOx9p9cCFe4WhxlrLhi2lO2ccjwk+YEdAPg/6M+edBvQChrSNoLBUm2KDHo/Cfm953C
+	nwAKDA61YiFm21E9MHzn9pm3bteAv+iNvYsROs10YAzeI8YEtAPJkspwiG4IDk/O2fda68ZTged
+	qzPZb7omML0Nt0YEvRWcbWhJ8XODzRGmJPDlFXR3rZ1sHfcg5IqhiT8v2VVCKA0OFHclPiaqPs1
+	2bVur3kMGyhvZRzg0l/GXGC/Prw7ZxiQqQh0IeQ8q4xac1FhTWCGi5MkbjA++UykTCZGmntd8VQ
+	mh2VeKEinjO8skriEI9/QnHH2AfhIkZI2MRRe8NqRafCpjkiBnq7M5U/E6D3WQ/XiXwSWQScVgR
+	4eNNM4SknIT6AXhyCBf0JugR2VnVKKx9Tia3a+UF6BLTa7oEdkXNgDXdLNF8HHXhlQaK8UzykMB
+	hOJj0neJH8SMb/55awNxdY1712M7hk2GRzSwxQhM80mGbJArtqIrGju1i3N7VWLG7P+XeiOHFeh
+	uq7kHpc/q6g5RsbeFeV+iqcqQDpWcvCIU3g==
+X-Received: by 2002:a05:6a00:b704:b0:89e:a2cc:8263 with SMTP id d2e1a72fcca58-8c8792c35c4mr39022388b3a.5.1796174400420;
+        Tue, 01 Dec 2026 17:20:00 -0800 (PST)
+Received: from localhost ([153.61.198.245])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8d329855224sm8962791b3a.38.2026.12.01.17.19.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 17:20:00 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 01:19:59 +0000
+Message-Id: <DN9UONU9XA39.1482A0DDDYWDR@gmail.com>
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: <linux-kernel@vger.kernel.org>, "Andrii Nakryiko" <andrii@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>, "Martin KaFai Lau"
+ <martin.lau@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "John Fastabend" <john.fastabend@gmail.com>, <bpf@vger.kernel.org>
+Subject: Re: [PATCH] bpf: ringbuf: add wakeup coalescing
+In-Reply-To: <20261201195613-mutt-send-email-mst@kernel.org>
+References: <5663e1035f52f0b358710721c1c77e5c73552a2e.1796135892.git.mst@redhat.com> <DN9T701R1EG3.2P5CO3XIJLEQ5@gmail.com> <20261201192254-mutt-send-email-mst@kernel.org> <DN9U4ZGYM9RU.1E1JG2E31R76O@gmail.com> <20261201195613-mutt-send-email-mst@kernel.org>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,126 +103,18 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] bpf: missing sleepable_async_cb propagation in
-  mark_sleepable_async_cb()
---
+On Tue, Dec 01, 2026 at 05:00 PM Michael S. Tsirkin <mst@redhat.com> wrote:
+>> The sysctl assumes the same. Its default is 1, which is what we have today.
+>
+> If you feel changing that to 8 is okay, lemme know.
 
-commit e81391289aecdf18a4497171d32e314bcc48b1a9
-Author: Alexei Starovoitov <ast@kernel.org>
+No. Not every ringbuf is a stream of samples.
 
-bpf: Check many main programs in one set of insns
+> I mean, I can do it on my box. That's the point. Currently
+> bpf can only have the universal threshold, I want to add a
+> per-box one, if some box is different than others.
 
-This commit extends the BPF verifier to verify multiple main program entry
-points within a single instruction buffer so that they can share common
-subprograms.
-
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> index 15a73e3991f9f..58b30c1c2b0b1 100644
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
-[ ... ]
-> @@ -23902,11 +24052,27 @@ static int do_check_all(struct bpf_verifier_env=
- *env)
-[ ... ]
-> +/* Each main prog has passes of its own. They start from what the progs =
-before it wrote. */
-> +static int do_check_mains(struct bpf_verifier_env *env)
-> +{
-> +	u64 max_cost =3D env->max_cost, max_mem =3D env->max_mem;
-> +	int err =3D 0;
-> +
-> +	for (; env->pass_main < env->main_cnt && !err; env->pass_main++) {
-> +		env->max_cost =3D max_cost;
-> +		env->max_mem =3D max_mem;
-> +		bpf_flow_new_main(env);
-> +		err =3D do_check_all(env);
-> +	}
-> +	err =3D err ?: bpf_flow_drop_guards(env);
->  	if (!err && env->sleepable_async_cb)
->  		mark_sleepable_async_cb(env);
-> -	bpf_precision_free(env);
-> -	kvfree(initial);
-> -	kvfree(good_pass);
->  	return err;
->  }
-[ ... ]
-> @@ -25057,6 +25232,138 @@ static int check_attach_btf_id(struct bpf_verif=
-ier_env *env)
->  	return 0;
->  }
-> =20
-> +static bool can_share_subprogs(struct bpf_verifier_env *env, const struc=
-t bpf_main_prog *main)
-> +{
-> +	const struct bpf_prog *prog =3D env->prog, *entry =3D main->prog;
-> +
-> +	if (entry->type !=3D prog->type)
-> +		return false;
-> +	if (entry->type =3D=3D BPF_PROG_TYPE_STRUCT_OPS)
-> +		return entry->aux->st_ops =3D=3D prog->aux->st_ops;
-> +	return entry->expected_attach_type =3D=3D prog->expected_attach_type &&
-> +	       entry->sleepable =3D=3D prog->sleepable;
-> +}
-[ ... ]
-> +/* An entry is a prog of one function. The code belongs to @prog. */
-> +static int finish_entry(struct bpf_verifier_env *env, int s)
-> +{
-> +	struct bpf_subprog_info *sub =3D &env->subprog_info[s];
-> +	struct bpf_prog *prog =3D env->prog, *entry, *func =3D prog->aux->func[=
-s];
-> +	struct bpf_prog_aux *aux, *from =3D prog->aux;
-> +	u32 i, start =3D func->aux->subprog_start;
-[ ... ]
-> +	memcpy(aux_fields(aux, max_ctx_offset), aux_fields(from, max_ctx_offset=
-),
-> +	       aux_fields_size(max_ctx_offset, cgroup_storage));
-[ ... ]
-> +	for (; aux->used_map_cnt < from->used_map_cnt; aux->used_map_cnt++) {
-> +		if (bpf_prog_runs_sleepable(entry))
-> +			atomic64_inc(&aux->used_maps[aux->used_map_cnt]->sleepable_refcnt);
-> +		bpf_map_inc(aux->used_maps[aux->used_map_cnt]);
-> +	}
-> +
-> +	/* Maps of progs were compared with the owner. Nothing here does tail c=
-alls. */
-> +	return bpf_prog_lock_ro(entry);
-> +}
-
-[Severity: Medium]
-Can a non-sleepable struct_ops entry miss sleepable_async_cb and map
-sleepable_refcnt accounting when the first entry in the load is sleepable?
-
-can_share_subprogs() allows struct_ops entries in the same load to mix
-sleepable and non-sleepable programs.  When any entry registers a sleepable
-async callback, do_check_mains() calls mark_sleepable_async_cb(env) with
-env->prog->sleepable restored to the first entry's value:
-
-kernel/bpf/verifier.c:mark_sleepable_async_cb() {
-	int i;
-
-	if (bpf_prog_runs_sleepable(env->prog))
-		return;
-
-	env->prog->aux->sleepable_async_cb =3D true;
-	for (i =3D 0; i < env->used_map_cnt; i++)
-		atomic64_inc(&env->used_maps[i]->sleepable_refcnt);
-}
-
-If the first entry is sleepable, mark_sleepable_async_cb() returns early
-without setting env->prog->aux->sleepable_async_cb =3D true.  finish_entry()
-then copies sleepable_async_cb =3D=3D false into every entry, so for a
-non-sleepable entry in the same load bpf_prog_runs_sleepable(entry) is
-false: finish_entry() skips incrementing sleepable_refcnt on its used_maps,
-and freeing that entry uses call_rcu() instead of call_rcu_tasks_trace().
-
-Setting env->prog->aux->sleepable_async_cb =3D true before the early return=
- in
-mark_sleepable_async_cb() would allow finish_entry() to propagate it to all
-entries without double-incrementing sleepable_refcnt on env->prog's maps.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202001639.2301=
-557-1-alexei.starovoitov@gmail.com?part=3D2
+No. It's not universal. It was always up to bpf program
+and explicitly documented Documentation/bpf/ringbuf.rst
