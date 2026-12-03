@@ -1,114 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.168
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796278390;
-	b=l389onpHe6zHFtirV0NsGsB8vA6c+BnzgOSt/PIDD6xWpt/aqZcEFrn8OvyJvwOtEsL9
-	 2GZOm9/fAKDX7nfkqk3X48iIpIeldKrLEZScE/hyiLZ+9PeMmFNXS1xK8+kP2JejRP/JB
-	 72q7ooj/WurnCImfmOLnZ6sdIZL8vZT6dSQT2Q4YOoIefjg0OAHelPHBYday1FUtHfAfx
-	 fae6joscBBFwp6395EXzsFJt4Z/j5jgNKXXmfw2xjUdx7iqZhvs7fCK6TE8tAwWAzZcJE
-	 qe+y00Xu0RWbhVTzkAIiZ/I1zj9lnXaPilRgJBh5j6G+ZrafAkB86a8zfXb2gHL22hg==
+	t=1796278840;
+	b=xw+kUULLdIlLmJYqSUTOcOywINgPUgEuQZo9Poreokt65eKp4QoPXFFgPlkPMfXggD99
+	 pD6QBNT5jMUWGAjfkCqv/VO/FBvZcoo59ePxkPJGUXiTGRKv62oog8Z2XDdjNifNS+XF1
+	 QXv5IoBUNm7JTRSk4g42zWbx3RH0lHMUX31KMhH+9uiJ9mCODKpnoe/P6sbKWuJuCklxT
+	 FaIxZHe4/SLLN1Tg/K2Pc6Y0AyXGKfNokkoYaR4DXjPQ94sKG33BB/f9E7jvDyhkxwQBF
+	 CIhhdT4Ea8pS9Q21DxjFWeM8t3uay74flFacKDHycelMzfEz3gmazzBGzCslEzmq0/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796278390;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gDJf1oW8egxByI9Fu3P2b64OpG52ymIdMqH8X5R850o=;
-	b=fxCM87ehQYJR1twE+72AvYtFAsF5esAJC/WV/iiWQ2xCcbnA3irhffYwsh1kk5L+VEin
-	 I9mpfMvxx5dkFisLw5v5LpcWPo3bQUbVNUA0SAExQUwdGYeG55P5+JPCOInLWpHCq2/Un
-	 TCSo7o7GfFufuIBDLkpW7IqOtFOjJ3Vhpyilxn3wgyDPMa0auEkcZ/grXWr4nLw3g4EJI
-	 4MjUXdhD4UxIn1GiXYmrHitN0WrMOcTORSdAcnIJR+bdlV4jOSgddX9/0xcbZi2jq7zT8
-	 qKxYKQtf4dTDx1zIRUqSrdZ9C9Er0E7Vo23Dn8h9aVd5HDazl0z31WJZ0ckxfD6iMcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796278840;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4wM4SClIHtRioKm8aRF/rpvJgqupcVShASdGT30ym5I=;
+	b=DXGNe/z9wZhzwpNSnzBFLlqtZt3Jj8aVJ7u12yCNpGrbBLELSNPOjlOgwSFekRjyOwwI
+	 nYe6GVY0IpwneP35b/4FsX2U7uI1DnLGFxtoLcpwv11kJwEBLdMLlDfQuAPNbXvSbN0/D
+	 KD6uqz3Nule3FrB8TLnTo8SFIYR8+l++YQiesoBM6V3ev8t6sTTY48DOAlWBoOi1fUCSg
+	 Zxi1L3n8Z//FTJg8CZufFn/BtS+39aTPMpZ2DtCuKuSnWY3gO7DNaUBKS5gZ0Mx7dLoGI
+	 AsStmFVvAuiqzPfLnZHBgH4TQnvHVlfYZqJRzlpKV8cbqmssLoUvh66LXONZzulyetA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wCse+s/e";
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Xwh1CeJ1;
+	arc=none smtp.remote-ip=91.218.175.168
+Received: from mta0.migadu.com (out-168.mta0.migadu.com [91.218.175.168])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30629606A332
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 06:13:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30629606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84DD1606A322
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 06:20:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84DD1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wCse+s/e
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38190551625so25732028eec.1
-        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 22:13:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796278388; x=1796883188; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gDJf1oW8egxByI9Fu3P2b64OpG52ymIdMqH8X5R850o=;
-        b=wCse+s/emPDO0Ad90hXSw0gA0zujaxWf7W9M3aiS14lmSBHT/4TSiALnWgCEYLeoyD
-         9t4SIMOblDZJC11qIDMYeWYFcDhg5hCw/nBCEJLkxxv5eFZGR9Sz4t0tdjPKf49XbHYx
-         tNVzhsidwKsa8J7t8hGULY7ZdBgOMDuQvANKgmNvhJwAIuhh1ofHn2FpFj0+Deg1asA0
-         sr2yTIGKRqdodhDLOPl1MrgGxnkcsWNL5JoTjwV2o+jlf5OBDXF2jFitLdfaX7qF+fUc
-         jyIob1nRhrd6QC8mfnMXKMULJpAyGj7GIKeiP8+aiT18r/fDgSm/zD/8i1yG87D2d0y+
-         d7iA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796278388; x=1796883188;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gDJf1oW8egxByI9Fu3P2b64OpG52ymIdMqH8X5R850o=;
-        b=q40P2fEpTzGM/js/y/2vU4F9Gc+v+J6TeUaZ/sngXyZzACYSN4XwXWHfyReSvXipgU
-         Xl8OcZ5Rzd2M6fbdpVgSIaUhejo5JMW1O4ZXAwF+DifD0Y6LRX2QJT/C/S9qTha/yzWk
-         lYnQkjTgMygHXfFMCbPSL7aM1pe/uThITk695eE9S0CuD1qVeMqnSRKkOliIvj+0DGU1
-         tVvaUhfS31o63lrWjmIEAEc/bQ+xwU2iAJEd2DooG9jq5Zc8eqLfHvFM9NUa12S+sfU0
-         8JwO/DyxN5qaaydebo1uR65ht4bxYAn3A8dfsjGp9EnXvPM0p5EggfmKvCqd9e0gKe+N
-         12vw==
-X-Forwarded-Encrypted: i=1; AL+hErHURMlINvuqsKv3OvLHS8fEjU4oen6ydXDVyu1fd9BKBw7X5RBiRS5IOrFYSqXLbu9IDOw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+A/7XrjZi2of6VAnUuASTa3aD6UXhsy94DrVCHjaXIMGFYPLJC
-	0yQwPP12Gquh/mKNwyHBYVkw/Jz6pIv+aTnMDO6RhXgKJvu7EuWwxmAo
-X-Gm-Gg: AZFdTZewg2FiUNIR8L+nsod8UDXmxJjGxf/aZRUrOy1PR2BJrKCO2SGQZTha6w+s1e5
-	pRfdFGqF84bYi0gxzdRB1pMoLQISMXtm030oTFnRTB4OU0fa41pAFLsSDJGGBb+P5XhnEDEZDFe
-	zqXRjtzb0RDgWFZ0qNQhKrR0sTeivlI/yxW4xlPKXvK2RZ6QcOCeDn7bCrZWU42ZZuJF4myAL9t
-	+CVszE7so7HLHxrt5RZ503TtoObOD/dDbmI5FPAh1bMajYWyy3+5VKn3dIcuFo/K/UnozOfggD5
-	pmTThAUdRmjijAH/INJJuUa47ihYN9LZGQrR7aDeVGzDaS5Nj2ulyDugDBQhEFyvrvb1GvwgIy0
-	oDqA6Tq/muWP/zCSa1Hi1nrZCIaVaW5N68aK5fv37xPogS3xUmGqSkNz4UBgBzqGN2MltHVPfJu
-	heSoym7Dgpw0Nn+5+n5XZrMhRfzhYaQeBrneoWy93OQBXCYQRcAT9YshUxSJebRdMG7cuXlxnlN
-	hsFv42J5HN9uSvThqmUpB2B3KHLxSy2NMGpF/nOCKXqaNhCAinydGRRgRG5FacT8UCdTrn0QRXv
-	FmgLcjIRtFdc7Or/CDf+r1DWTM/TZ9Jy0ZXaHG6hKMHe
-X-Received: by 2002:a05:7300:d508:b0:387:3f07:4869 with SMTP id 5a478bee46e88-3873f075a3dmr2803768eec.37.1796278388119;
-        Wed, 02 Dec 2026 22:13:08 -0800 (PST)
-Received: from localhost.localdomain ([2406:7400:51:44ac:c2b6:f9ff:fe77:10a0])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38730405b61sm12074437eec.24.2026.12.02.22.13.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:13:07 -0800 (PST)
-From: Amaan Cheval <amaan.cheval@gmail.com>
-To: netdev@vger.kernel.org
-Cc: joshwash@google.com,
-	hramamurthy@google.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	bpf@vger.kernel.org,
-	willemb@google.com,
-	jeroendb@google.com,
-	pkaligineedi@google.com,
-	nktgrg@google.com,
-	jordanrhee@google.com,
-	przemyslaw.kitszel@intel.com,
-	debarghyak@google.com,
-	treapking@google.com,
-	Amaan Cheval <amaan.cheval@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net 2/2] gve: do not pass extack to the XDP check on XSK pool setup
-Date: Thu,  3 Dec 2026 11:42:15 +0530
-Message-ID: <20261203061215.487858-3-amaan.cheval@gmail.com>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261203061215.487858-1-amaan.cheval@gmail.com>
-References: <20261203061215.487858-1-amaan.cheval@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Xwh1CeJ1
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Rld9UQfaFJS2TJYnzqybubmeKX+fAVWxWk56tCokxCY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796278837; v=1; x=1796883637;
+ b=Xwh1CeJ1O2CVIYkFHLRzaBV0AewBzjH6zsxOozrZMqjhZ3QtbORroLzx6krrVRZ30RnPTTva
+ QhGIs//6BnqcKtjB07KiW/YMlMR0n9eOTqSmrRyUldP4gB1YhqOGJTHbIveuHbZY3X6wnd+yVOQ
+ VjrKEs7o13zqboN2FeQLJVLQ=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a837095c53da95cd;
+	Thu, 03 Dec 2026 06:20:33 +0000
+X-Mizu-Trace-ID: a837095c53da95cd
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <ff1ab41f-f6ec-49bb-90a1-5cfb9277f52b@linux.dev>
+Date: Thu, 3 Dec 2026 14:20:22 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -118,77 +58,64 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 1/4] bpf: Add log support for perf link_create
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
+ James Clark <james.clark@linaro.org>, KP Singh <kpsingh@kernel.org>,
+ Matt Bobrowski <matt@bobrowski.net>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261202153739.57959-1-leon.hwang@linux.dev>
+ <20261202153739.57959-2-leon.hwang@linux.dev>
+ <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
+Content-Language: en-US
+From: Leon Hwang <leon.hwang@linux.dev>
+In-Reply-To: <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-struct netdev_bpf only carries an extack for XDP_SETUP_PROG. For
-XDP_SETUP_XSK_POOL, xp_assign_dev() fills in command, xsk.pool and
-xsk.queue_id of an on-stack struct and nothing else, so xdp->extack is
-whatever was on the stack.
+On 3/12/26 09:40, Alexei Starovoitov wrote:
+> On Wed Dec 2, 2026 at 3:37 PM UTC, Leon Hwang wrote:
+[...]
+>> diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
+>> index dff8a209875c..0fe900813581 100644
+>> --- a/include/linux/trace_events.h
+>> +++ b/include/linux/trace_events.h
+>> @@ -781,7 +781,8 @@ trace_trigger_soft_disabled(struct trace_event_file *file)
+>>  #ifdef CONFIG_BPF_EVENTS
+>>  unsigned int trace_call_bpf(struct trace_event_call *call, void *ctx);
+>>  unsigned int trace_call_bpf_faultable(struct trace_event_call *call, void *ctx);
+>> -int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog *prog, u64 bpf_cookie);
+>> +int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog *prog, u64 bpf_cookie,
+>> +			       struct bpf_verifier_log *log);
+> 
+> This is not landable.
+> Don't you remember how netdev folks objected to such thing?
+> Same story here.
+> 
+Got it.
 
-Since commit 091a3b6ff2b9 ("gve: Use extack to log xdp config
-verification errors") gve passes that pointer to
-gve_verify_xdp_configuration(), which stores an error message through
-it whenever the configuration is refused, for example when a zero-copy
-socket is bound while the RX and TX queue counts do not allow XDP. With
-CONFIG_INIT_STACK_ALL_ZERO the pointer is NULL and the message is
-skipped; otherwise the driver writes to wherever the uninitialized
-pointer points.
+Perf has no equivalent of netlink extack. I'd like to pass a 'const char
+**errmsg' to the perf attach helper, so it can return a static error
+msg. On failure, BPF_LINK_CREATE can write the msg to the log buffer if
+errmsg was set.
 
-xp_disable_drv_zc() passes the same kind of struct when a pool is
-disabled. gve ran the check on that path too until the commit "gve: do
-not verify the XDP configuration on program or pool removal" removed
-it, so a refused disable could also write through the pointer.
-
-Pass NULL. The queue count refusal is still logged through
-netdev_warn(); the other refusals are silent on this path.
-
-Zeroing the struct in xp_assign_dev() and xp_disable_drv_zc() would
-also fix this, and would cover idpf_xsk_pool_setup(), which reads
-extack from it too. This patch fixes gve on its own so that the fix
-does not depend on a change to the XSK core.
-
-This was discovered by an AI code review agent reading gve_xdp() while
-preparing "gve: do not verify the XDP configuration on program or pool
-removal". It was reproduced, with that fix applied, on gVNIC in GQI-QPL
-mode (GCE n2-standard-4) on net at commit ef3e21c61baa ("net/tcp-ao: fix
-reset key lookup for IPv4 segments on IPv6 listeners"), built with
-CONFIG_INIT_STACK_ALL_PATTERN, by binding a zero-copy AF_XDP socket at
-the default queue counts and MTU 1460 with repro/xsk/xsk_trigger.c from
-the Link below:
-
-  # ./xsk_trigger eth0 0
-
-  Oops: general protection fault, probably for non-canonical address 0xfefefefefefefefe: 0000 [#1] SMP NOPTI
-  RIP: 0010:gve_verify_xdp_configuration.cold+0x1d/0x2e [gve]
-  Call Trace:
-   gve_xdp+0x47/0x4d0 [gve]
-   xp_assign_dev+0x2c8/0x350
-   xsk_bind+0x1ba/0x4e0
-
-With this patch the same bind is refused with -EINVAL and no fault.
-
-Link: https://github.com/AmaanC/sticky-xdp
-Fixes: 091a3b6ff2b9 ("gve: Use extack to log xdp config verification errors")
-Cc: stable@vger.kernel.org
-Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
----
- drivers/net/ethernet/google/gve/gve_main.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
-index 5156259232b2..26b66a2c64b3 100644
---- a/drivers/net/ethernet/google/gve/gve_main.c
-+++ b/drivers/net/ethernet/google/gve/gve_main.c
-@@ -1868,7 +1868,8 @@ static int gve_xdp(struct net_device *dev, struct netdev_bpf *xdp)
- 		if (!xdp->xsk.pool)
- 			return gve_xsk_pool_disable(dev, xdp->xsk.queue_id);
- 
--		err = gve_verify_xdp_configuration(dev, xdp->extack);
-+		/* xdp->extack is only valid for XDP_SETUP_PROG */
-+		err = gve_verify_xdp_configuration(dev, NULL);
- 		if (err)
- 			return err;
- 		return gve_xsk_pool_enable(dev, xdp->xsk.pool,
--- 
-2.47.3
+Thanks,
+Leon
 
