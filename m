@@ -1,64 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328812;
-	b=cVFFttmM+W5xURXecO7j5M/Yyc3ITy3r7D4apC3eICK6Cba/uTIOraeoCqkS54lVvskU
-	 dWYwNMJ+p1gEyNGIEFISHd5edXIucPcH/lwJyVdi+UgGO8HSSaaQId9S2lNJfdLYN+mO5
-	 oJfBO/bWrOXlEWWvO/Mh0EMdntxyvkkzXE7teUvOSuDCVMcVRCw+bDaLjLo0qb2nlBamT
-	 S/OH5VUiKiNH5c4o5skl9f6CFJG2YKo1OXnS282Forj6iXyi11PCoKHy9VqMgkR/TefMH
-	 f4IxOUG+B0AoZ0gUwmMd+LieevDJBIzv9+XNsJbcpfLMoKFP5hlgNz1w3OQaxWXd5DA==
+	t=1796329093;
+	b=Ehg3JTJDNTwGngWOA2eOeD7ATUNqhntdwOxj/NsWCBPfd+Dva7p6BjXkj+8TSQMydao9
+	 bU183OLmJOP6dS8KielbgGfNgHL5UCrrC8rLFm/jyB+SFwuDES/Ji7ilWkyJptJd85QjV
+	 4IaeXZ9QJC9L2anzh6FyK381N1gu+F1Hhq7zm7X2fPjnrGYxtBQzh70O4CDvEhqbrTE8c
+	 noinL1sUz3Sjmk7OatK7Fy1DFytrpx7PhzUxCO6tROdYjo+UzqQ2xSobAVSLwEb8Mg1/s
+	 1wRZ/MPwNxVDOY6cWa3VWapm7Mvz9CFdQDGBkHDteXufdpllj52L+0S7gHKa8mWAZUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328812;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Toxc//Ev2hbK/wQMXHLe/i7Q63md2S0x7PFXe7yaq84=;
-	b=KZ8GAAlQYH1GUkGU6yPttntZcuZv8gpzGpm+OPd3RYphWEqsQuVEdG4+gmbZ5AP+UKpV
-	 3r+1wysv6MyXsS/FbWAy/JN80hNQMoc1MTid7iSE+Vpy8YLdR/Dwg0evvDR25b097d/Gf
-	 sxOMW5JmFTfrE0Tlc3IQgn/pqjkDlefNR/lmDxJuwDNb2K/NczroXlYyYilmuyNfZpH3P
-	 SnguR9QdQaUBT00BNQ19Mi8WGyO7dNLs+Hp/keF46zdnQj4P51AXMd0fc/zIg8OIAXitN
-	 0OhPxZW0krq1y9TiaJx+84I00jpYDlCRCePTpMW8K9bIqbIjb2OVxWIUvZSkMFHhOoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796329093;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kHdOQZVz+Sb2H9f0nXCzcJKBpEy3BFShG64+qEjGuAU=;
+	b=lrfW+rNtHfF67VAzPWJ6gJCNlgZiznSHznQy1A2NnIkmzR+acB/PbUL8AA7Kd30U8HsI
+	 wniWptJwD8Pnui03MsBGU6/G7eElVopWaCesRCZAPzO6Hh2J1BzptBkm0lfvi7NDQMPw9
+	 zSUeWjDFdTuuJx1oJYv3PxfLapUbe6uawK+zkeKPjv3wRZiPpnRvYqY1VgCN+IJd0NwTU
+	 7c9KH/eaRVAnGvGv4JTBr41GPV1Q5A7vD2zTGKXQDdA1WDIRgM6c19b2CLMtaFIXGy1cQ
+	 peUq2dvISdsbeHTxDDOeJAPGLjK51px1HPev8BkPk4gzpPbB3TSt/uz+VM8PiFJpDjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ddxTCi7Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rn5Lsjsv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7917606A322
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 20:13:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1040606A322;
+	Thu,  3 Dec 2026 20:18:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ddxTCi7Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D814F1F000CE;
-	Thu,  3 Dec 2026 20:13:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rn5Lsjsv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 507631F000C2;
+	Thu,  3 Dec 2026 20:18:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328811;
-	bh=Toxc//Ev2hbK/wQMXHLe/i7Q63md2S0x7PFXe7yaq84=;
-	h=From:To:Cc:Subject:Date;
-	b=ddxTCi7ZPcAQtjFh5Zz5HvDoJ+//TtAjSRXqptx1meJeT+hRbCh7eFVpm55olgyf1
-	 YX8QY0V3KJIQSqFOZHQjuPryZlLNZYCdOwD3WNZPhKwGCnn9usm+ZkfRRVl7GpRC6G
-	 11y11Qy1g+Y804qs/2QJ9Xr9mtbtiQfs8yRo+d0j7hpI5rbMXftbIvBID6MUnqdaj2
-	 rLmyT51llnWGoBYGivTXj/UsR9puG9Wzth45ab1y9AM3LrEgpsSTXnS5ehJCPQbus1
-	 OxyxQXqUsx8irgavVpoVBWZlt87hap/80MEG7wbW1+J9ofDi3mU2EJKlZ2WJsLwcGJ
-	 x5IOgsoQkazpg==
-From: Chris Mason <mason@kernel.org>
-To: bpf@vger.kernel.org,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org
-Cc: eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	juntong.deng@outlook.com,
-	rhkrqnwk98@gmail.com,
-	mason@kernel.org
-Subject: [PATCH bpf] bpf: Read the pid ns once in bpf_task_from_vpid()
-Date: Thu,  3 Dec 2026 15:13:28 -0500
-Message-ID: <20261203201328.28379-1-mason@kernel.org>
-X-Mailer: git-send-email 2.55.0
+	s=k20260515; t=1796329093;
+	bh=kHdOQZVz+Sb2H9f0nXCzcJKBpEy3BFShG64+qEjGuAU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Rn5LsjsvuzNVZ8RR+wJW/fdHxM/+V+eSknHQC2kS4lOJ/Q4QK3Lr+mLzbMoE7IZ7v
+	 IrYHIYBFMMYVJkNL8eFjIQdW0YMU5o3pZWbdx+g6yFLty84wbsF+aIQJBZHZ5KOkyk
+	 tKxEl8hrpt6xaJ2z12/Qoew0labz2ypON88VbmvbMngkYmzjLjuOMkcs9WGTz9TqH4
+	 WHzAFl+JYKI4ulyai5JO08rF1oYJGgBbWRak1oTLb5QEHd0mG0fXTFw1xlASsr6Tgn
+	 XJUDtZP7zDH2kbVN8+me0urolnpq/oy6IcU3rEHRw5cOcJ7HV2fixYySEqDmijZWZY
+	 Z/BPK6y62x8+A==
+Date: Thu, 3 Dec 2026 14:18:09 -0600
+From: "Serge Hallyn (AMD)" <sergeh@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Jann Horn <jannh@google.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	linux-fsdevel@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org,
+	selinux@vger.kernel.org, Kees Cook <kees@kernel.org>,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	apparmor@lists.ubuntu.com, David Hildenbrand <david@kernel.org>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH RFC 01/19] proc: copy namespace link after dropping
+ exec_update_lock
+Message-ID: <axHOgQJTg7DwhmjU@shallyn-amd>
+References: <20261124-work-exec-update_lock-v1-0-e489035395b8@kernel.org>
+ <20261124-work-exec-update_lock-v1-1-e489035395b8@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -68,69 +65,92 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124-work-exec-update_lock-v1-1-e489035395b8@kernel.org>
 
-bpf_task_from_vpid() dereferences a NULL pid namespace if another CPU
-reaps current during the call.
+On Tue, Nov 24, 2026 at 11:58:24PM +0100, Christian Brauner wrote:
+> proc_ns_readlink() copies the name of the namespace to userspace under
+> exec_update_lock. If that faults the lock is held for as long as the
+> fault takes. With a buffer in a mapping of a file on a FUSE filesystem
+> or in a range registered with userfaultfd it's the caller who decides
+> how long that is:
+> 
+>   locks held by ns-reader/230:
+>    #0: (&sig->exec_update_lock){++++}-{4:4}, at: proc_ns_readlink+0x180/0x340
+> 
+> In the meantime an exec of the task waits for exec_update_lock past the
+> point of no return. And everyone else who needs the exec_update_lock of
+> the task queues up behind the exec. So a read of /proc/<pid>/stat hangs
+> as well:
+> 
+>   task:exec-task       state:D pid:229
+>   Call Trace:
+>    __schedule+0x1691/0x4b00
+>    schedule+0xe0/0x2e0
+>    schedule_preempt_disabled+0x11/0x20
+>    rwsem_down_write_slowpath+0x472/0x1820
+>    down_write_killable+0x1ba/0x240
+>    begin_new_exec+0xa4b/0x2df0
+>    load_elf_binary+0x340/0x4af0
+>    bprm_execve+0x772/0x1400
+>    do_execveat_common.isra.0+0x3d9/0x540
+>    __x64_sys_execve+0x8c/0xc0
+>    do_syscall_64+0x110/0x600
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+>   task:stat-reader     state:D pid:231
+>   Call Trace:
+>    __schedule+0x1691/0x4b00
+>    schedule+0xe0/0x2e0
+>    schedule_preempt_disabled+0x11/0x20
+>    rwsem_down_read_slowpath+0x5cc/0x10c0
+>    down_read_killable+0xf1/0x5f0
+>    do_task_stat+0x13b/0x2870
+>    proc_single_show+0x110/0x1d0
+>    seq_read_iter+0x2e4/0x1280
+>    seq_read+0x29b/0x550
+>    vfs_read+0x171/0xb20
+>    ksys_read+0x111/0x250
+>    do_syscall_64+0x110/0x600
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+> All it takes is being allowed to read the namespace links of the task.
+> 
+> The name is formatted into a buffer on the stack anyway. So drop the
+> lock before it's copied out.
+> 
+> Fixes: 6650527444da ("proc: protect ptrace_may_access() with exec_update_lock (part 1)")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
-Commit 50dff0061552 ("bpf: Fix NULL pointer dereference in
-bpf_task_from_vpid()") made the kfunc return early if current has no pid
-namespace. But find_task_by_vpid() reads current's namespace again. A
-program can run on a task that is between exit_notify() and its last
-context switch, and release_task() does not wait for that switch:
+Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
 
-    bpf_task_from_vpid()               wait_task_zombie()
-    ====================               ==================
-    task_active_pid_ns(current)
-      is not NULL
-                                       release_task()
-                                         __exit_signal()
-                                           __unhash_process()
-                                             detach_pid()
-                                               thread_pid = NULL
-    find_task_by_vpid()
-      task_active_pid_ns(current)
-        is NULL
-      find_task_by_pid_ns()
-        find_pid_ns()
-          idr_find(&ns->idr)
-
-The fix used here is to read current's namespace once, and to use that
-value for both the test and the lookup.
-
-Fixes: 675c3596ff32 ("bpf: Add bpf_task_from_vpid() kfunc")
-Signed-off-by: Chris Mason <mason@kernel.org>
----
-This is an AI generated fix, on top of v7.4-rc5.
-
- kernel/bpf/helpers.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index cebf9d8dfe36d..0f4a709682406 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -3076,13 +3076,16 @@ __bpf_kfunc struct task_struct *bpf_task_from_pid(s32 pid)
-  */
- __bpf_kfunc struct task_struct *bpf_task_from_vpid(s32 vpid)
- {
-+	struct pid_namespace *ns;
- 	struct task_struct *p;
- 
- 	guard(rcu)();
--	if (!task_active_pid_ns(current))
-+	/* A zombie current can be reaped at any time, so read its ns once. */
-+	ns = task_active_pid_ns(current);
-+	if (!ns)
- 		return NULL;
- 
--	p = find_task_by_vpid(vpid);
-+	p = find_task_by_pid_ns(vpid, ns);
- 	if (p)
- 		p = bpf_task_acquire(p);
- 
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.55.0
-
+> ---
+>  fs/proc/namespaces.c | 7 +++----
+>  1 file changed, 3 insertions(+), 4 deletions(-)
+> 
+> diff --git a/fs/proc/namespaces.c b/fs/proc/namespaces.c
+> index ea6ec61a0430b..4c91ccbed21ef 100644
+> --- a/fs/proc/namespaces.c
+> +++ b/fs/proc/namespaces.c
+> @@ -92,12 +92,11 @@ static int proc_ns_readlink(struct dentry *dentry, char __user *buffer, int bufl
+>  		goto out_put_task;
+>  
+>  	res = -EACCES;
+> -	if (ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS)) {
+> +	if (ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS))
+>  		res = ns_get_name(name, sizeof(name), task, ns_ops);
+> -		if (res >= 0)
+> -			res = readlink_copy(buffer, buflen, name, strlen(name));
+> -	}
+>  	up_read(&task->signal->exec_update_lock);
+> +	if (res >= 0)
+> +		res = readlink_copy(buffer, buflen, name, strlen(name));
+>  out_put_task:
+>  	put_task_struct(task);
+>  	return res;
+> 
+> -- 
+> 2.53.0
+> 
