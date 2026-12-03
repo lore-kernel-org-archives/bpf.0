@@ -1,145 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306292;
-	b=nIDDXAIOGw4lFL8t3km3Xbgw6VuchqGGoZVFSZlXn8MANi43D18JuQzEBI3V248LBxW6
-	 ZOz4HTT/EOufKyxdT3wP2a5Ly/RRPRedUzIPAJpv7QjdzPV/eNuZ9cMnUxcbGFTAS8FyN
-	 QKv5UF3rlZvW3v/4EBGjZcA8Q7mAViYQN7GgJ0mX3suwyfWBiDYc3A+ONl3pDRUpOaQm3
-	 g/zKY2JufUUcCBRgknlQLBCOpO7HTnxAelI809Rudu2PBC3GIa6hIkiVO3qhpEfxxfN3b
-	 8BAprcWP0humOFBH1uc6GnH2eVydD9uA/DGBV6OCiOJW38kgCojt3a0Ex96HBHQsM9w==
+	t=1796306347;
+	b=MWsAss9dxuTRpM38WxpHbwszVUmeJqrpNBiX0yi68tfNxT7hf1NHDLCIDjZwodkljFOC
+	 9S4e+N4WsPrwXmMpMBkbFhva8aDeKt7qzGrI8JYSMs3UlQcxNaoeebDEu/AdtWu//+CSm
+	 1WnAV/J7WuYDpyMFh8G1rAHSJLpLr0cjeDvBBiaezNimYOrlSPLTI6/U3hUL2o5xfutLS
+	 VFLHSB5/Z6teVvCDdZGWQao5NevZshRKB1M+OjWw63mjjG7MOj8ELzw6ehuCzxVXhiQsi
+	 SBCk/bpvS9sMEvR2ZwG1mAoxt6J5HbaMIIz7PSxG2WqID8sWcgrXTnjGeh+CkPnf6tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306292;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oeujaHEKvOeYIQov/qGxCZC5PNWL384FOeXk8usl6zU=;
-	b=2+8AEUdpQRvDghqJlIvcq2uH6Mm5PwmWpYZFNMP1BWXW/+VD9ePbM1zVBaspYRYe73GS
-	 dl2C3Jm99As3FUuU5gjtJuj81r1Sq+FvlOrf0qnPOj+cJ0Sz9fmVe6CKQMnk/YN0bgll+
-	 aesVaYyalzlPnlJMyHLX7W9whfafNPMapv9EyX9Rl78iO/lOm9jgfQW98fhvGcQfDOqQI
-	 RgANvpI5io1m5zk5uLAH24CH9GOhN+8yUOZIWtx7KWOyew38sGIbsuQNArfshIeieP/Ah
-	 cTQRCc/0Uw+UwktIxUq/bbvVWbGG4ANIBkQMMadoaXrUtzVaeIxjmpDnKoVewgPYGzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306347;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=iTL0vO7EYdo9tosw/Thg7EKMpx6I6Vb5FgG9sWuxWq4=;
+	b=WkJDgt39V7rVL/X+0bX47aqP20Y12muD4i9jU7LE4qu8gHMUHhp+31ejSEUkgU4HsUSj
+	 J7SPjBg7YemRIW0fLCO7uw7/rxbusbRnrRKOeRpskXUte/7v3esgGCelUE++Ubu70VnkH
+	 Y8ye8I+cGzvodg5Q9sZbcuZpwyv4yVILrc5rPfpbWslzQlV5t5shGXVBgvj9CLnsOYrjV
+	 FE5erNKA9i6B9hAhCZC0biNXAc0OpE5TULFXFCDkedCJaCPcz+GTNhX8sBXsi+cuIXj0N
+	 QM55Q21vFA2KowDoYuP+SKViByD1Ws9aTXiCCfVpAwU31wced6Kyfprk5lVNkIZStCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=bsTKOtX6;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcvGyWtR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D89AF606A332
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 13:58:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D89AF606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB644606A32C;
+	Thu,  3 Dec 2026 13:59:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=bsTKOtX6
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b2382bf051so7524960b3a.3
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 05:58:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796306291; x=1796911091; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=oeujaHEKvOeYIQov/qGxCZC5PNWL384FOeXk8usl6zU=;
-        b=bsTKOtX6L70YyBL1VDx7M0GBfgGX3b2ebuZ+JJ4/Dn3zHqksJjXmV1N6DHxnjkopY/
-         h0DXNDiXzCzqy5u4adKB21MXn/QcWvudYVZDmBTXEseel1SmV8REFprPlyoJbJApK7Xv
-         irDLoZkqtIbmoGDgd3BQrZQGgi8NWo0o6Ou+I34J3Gyb+WknBhW/g205Xgyij/x6+Qax
-         Rp342uNWFoae5KSZljTwPuL9zizb5JkhbLbPycQpWcSXpBXMS/+dPcKhUOE8YFYJB+7y
-         BeyjMVVffFLQ4hM0qIZNf+II7zwPp+tpRtOmJ/kEb+NaDVofL4mlWk4KFjc6MkB4v3ro
-         vilA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796306291; x=1796911091;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=oeujaHEKvOeYIQov/qGxCZC5PNWL384FOeXk8usl6zU=;
-        b=hgR35/iEkJ8/i7v0J9yxd04zBjsWRZTL9YCtyMX8NoxhNolTKyeMhQI92KBTM2F4Ie
-         PxpI543aYPVrGCpxesB/Wpg71mkThL5tpaOJCT+XoYK9d8nDLdK1ineq5h6V66PqhdjB
-         qrUHhtom86UhRkSm7/+YogS+i6QfeNlLiEqKTwetosW1cLX3GouGFPKO8V6fRFfgdM24
-         CvVJe7wqKBYb2qV6apBYdmPt0gWnzGz7l9ZBSZZT4Z3M1fuot8RfliVm2CljK/5z8H3x
-         T7+JZy0tVY9q+Sj8aFwx/A84dgu1pCfHmzdGPfEmD3R5fDZFyA3wGjPreDtB9kb3tUL4
-         iz9Q==
-X-Forwarded-Encrypted: i=1; AL+hErGYClWCgAwDMrHB0UJvW5FUvQiCc4nio7DwbLWwEqnpjdfYCKiwWf9M/uc7dSLxZ7oRWoM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9q5eEEysaAFyuKrHlWsqoZSeBpIOGEHAvDcE43wlm/EmjVeXIZ
-	1njTtxfEg7ekcsxBncDJ7RqrLiH6HGBNVmzusH6yp2VBnPdrVTpUSRM9ihFEDyMdC+M=
-X-Gm-Gg: AZFdTZd9jYBQFUZQuQJHZy5zseP2MEvYWPkuTNHta4cAYBOvAsUq1+9eLZy5xiGc/Bl
-	es5PO4Vmu216r2BhLiQW7Z3tzLKbG6yPjJ2g64I9VTZ/RkNFH5K0rOr4AwhYyIf9b3qtV8pVinN
-	OPfGivcWdqRF6qyfRfwRqwqcd3hAobXvHpPS23aly9A0Q/W0Bm5DGOcrw6uAqINGGMyUZlIFcKS
-	CypWJ0GLqCTv/3vJOUTlIq/vX6o3J/E8ymz8rFrrHnt2v0rOa3K2u4axn6E7M8QydmfGyJGFdJA
-	7HR5YC+yo/m4Mv0JEZT5VnjUieJCkc4+XntAfVyof6IBovinrDhmd7tGAMAk+PjURTM5+1Uyyw8
-	u4ErD4d0PU5LsKB4zbQ9uGrtoJy7QO9f7oj8uCp2xoUMPhGfQ7Bd49Y7XGOFRWbgvM4NAUVA7pE
-	UHD5i5rHIQJgOe1Nqp7XDqzJ0i+2TaiHO0ecntaza0cS62PyvL7/MM9EwqhIdLW+fa269RM6LSd
-	kxoNLNU6OCbtcolbPkaQuKO9TInvlfZaZAEbN0UYe4nj/A+HpEp4HCANa2XfQi3a4o9M6jbLZ7x
-	iy8VY8Wx2nxW5d3ZGEpEQEjrK1Wpd7gtFw6K26PRT31+7Dovickmxg5t3Za2jzpHOqSU
-X-Received: by 2002:a05:6a21:798c:b0:3f9:9114:8048 with SMTP id adf61e73a8af0-4014c253962mr41619162637.43.1796306291061;
-        Thu, 03 Dec 2026 05:58:11 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.244])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4aca2sm23807023b3a.32.2026.12.03.05.57.54
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 05:58:10 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	dennis@kernel.org,
-	tj@kernel.org,
-	cl@gentwo.org,
-	oleg@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bjorn@kernel.org,
-	pulehui@huawei.com,
-	puranjay@kernel.org,
-	broonie@kernel.org,
-	cuiyunhui@bytedance.com,
-	dave@stgolabs.net,
-	david.laight.linux@gmail.com,
-	jszhang@kernel.org,
-	tglx@kernel.org,
-	conor.dooley@microchip.com,
-	thuth@redhat.com,
-	ajones@ventanamicro.com,
-	ben.dooks@codethink.co.uk,
-	rkrcmar@ventanamicro.com,
-	samuel.holland@sifive.com,
-	zong.li@sifive.com,
-	debug@rivosinc.com,
-	seanwascoding@gmail.com,
-	andybnac@gmail.com,
-	menglong8.dong@gmail.com,
-	cyrilbur@tenstorrent.com,
-	wangruikang@iscas.ac.cn,
-	atishp@rivosinc.com,
-	apatel@ventanamicro.com,
-	arnd@arndb.de,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	qingfang.deng@siflower.com.cn,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH v11 10/10] riscv: select HAVE_CMPXCHG_LOCAL
-Date: Thu,  3 Dec 2026 21:53:28 +0800
-Message-Id: <20261203135328.32990-11-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261203135328.32990-1-cuiyunhui@bytedance.com>
-References: <20261203135328.32990-1-cuiyunhui@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcvGyWtR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 963B21F00893;
+	Thu,  3 Dec 2026 13:58:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796306347;
+	bh=iTL0vO7EYdo9tosw/Thg7EKMpx6I6Vb5FgG9sWuxWq4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=WcvGyWtRlWlvfkKmOgwrGsMneMseY/TQsYXYeAyXSFS3kUfU3yu5kYhAY/TYjmOj9
+	 psbx6BM7OHYgh+WTtR/M3bwTktBTU0c/CmRbkzZMVA64iuHXFCDdOmiMgKLl6SDs3E
+	 mRUj9IevN73fAFfoP2t066n+tXTeq/+o7voSFQXdBZcK6SvJ4MIB7YYrt16Z38COVB
+	 PYQLOOALF0sbVxD+CxcK6VefutENHILtcFP7T28ffcsnAsfqtizo++RI9Sxd+EljxH
+	 L0afSAeucsxnquS1BHehHQHFTh4a1HJ0sJx5iudwc0O46B28ertinsGBtBmpuCHm9k
+	 YpABqcaQuXC+A==
+Message-ID: <c3fb44fb-e2f6-44f8-a8a5-706bcf0796c6@kernel.org>
+Date: Thu, 3 Dec 2026 14:58:56 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -149,42 +51,104 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 00/15] xdp: add SKB core extensions to keep RX
+ metadata until skb creation
+To: Jakub Kicinski <kuba@kernel.org>, Tianyi Gao <tianyi@cloudflare.com>
+Cc: Stanislav Fomichev <sdf.kernel@gmail.com>, bpf@vger.kernel.org,
+ netdev@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Martin KaFai Lau <martin.lau@linux.dev>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Vladimir Vdovin <deliran@verdict.gg>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Donald Hunter
+ <donald.hunter@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Magnus Karlsson <magnus.karlsson@intel.com>,
+ Tushar Vyavahare <tushar.vyavahare@intel.com>,
+ Jason Xing <kerneljasonxing@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Madalin Bucur <madalin.bucur@nxp.com>, Ioana Ciornei
+ <ioana.ciornei@nxp.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Chris J Arges <carges@cloudflare.com>, Jakub Sitnicki
+ <jakub@cloudflare.com>, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ llvm@lists.linux.dev, kernel-team@cloudflare.com,
+ Tianyi Gao <tianyi.gao@linux.dev>
+References: <cover.1794281983.git.tianyi@cloudflare.com>
+ <avOvI8xrHI0dwyHj@devvm16445.scu0.facebook.com>
+ <CAG4wq-egD55NZDw+OKVKTKN2tQJ9oKEC504wFv=xoMXyJ-0z4g@mail.gmail.com>
+ <20261115113902.4834dda6@kernel.org>
+ <CAG4wq-dhd5a5zxQcSShaKifYd2z+pMpHaCYtZJRX1QCxEH4dfg@mail.gmail.com>
+ <20261116142710.347e8571@kernel.org>
+ <CAG4wq-cDYa2GkpWSYeOLwEPv45BtucZk+r=N2b1Srd=gUUO4MQ@mail.gmail.com>
+ <20261117161856.6f6c2ce9@kernel.org>
+Content-Language: en-US
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+In-Reply-To: <20261117161856.6f6c2ce9@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Select HAVE_CMPXCHG_LOCAL so mm/vmstat.c and lib/percpu_counter.c can use
-this_cpu_try_cmpxchg() for local counter updates instead of masking
-local interrupts.
 
-Suggested-by: Davidlohr Bueso <dave@stgolabs.net>
-Link: https://lore.kernel.org/r/20260826010748.zphu3wh2hlm4t4o2@offworld
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- Documentation/features/locking/cmpxchg-local/arch-support.txt | 2 +-
- arch/riscv/Kconfig                                            | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/features/locking/cmpxchg-local/arch-support.txt b/Documentation/features/locking/cmpxchg-local/arch-support.txt
-index 127e8159adaa6..c9811fb5ddfd4 100644
---- a/Documentation/features/locking/cmpxchg-local/arch-support.txt
-+++ b/Documentation/features/locking/cmpxchg-local/arch-support.txt
-@@ -20,7 +20,7 @@
-     |    openrisc: | TODO |
-     |      parisc: | TODO |
-     |     powerpc: | TODO |
--    |       riscv: | TODO |
-+    |       riscv: |  ok  |
-     |        s390: |  ok  |
-     |          sh: | TODO |
-     |       sparc: | TODO |
-diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
-index 5d1bab5ff3316..11cbc682bd628 100644
---- a/arch/riscv/Kconfig
-+++ b/arch/riscv/Kconfig
-@@ -163,6 +163,7 @@ config RISCV
- 	select HAVE_ARCH_VMAP_STACK if MMU && 64BIT
- 	select HAVE_ASM_MODVERSIONS
- 	select HAVE_BUILDTIME_MCOUNT_SORT
-+	select HAVE_CMPXCHG_LOCAL
- 	select HAVE_CONTEXT_TRACKING_USER
- 	select HAVE_DEBUG_KMEMLEAK
- 	select HAVE_DMA_CONTIGUOUS if MMU
+On 11/18/26 01:18, Jakub Kicinski wrote:
+> On Mon, 16 Nov 2026 23:55:42 +0000 Tianyi Gao wrote:
+[...]
+>> On the setup we want to build: an XDP program on the NIC does the
+>> decap for all traffic. The services run in namespaces, so the packets
+>> must be delivered into them. Some services attach their own XDP
+>> program to the veth, and some do not. The host does not control the
+>> service's program.
+> 
+> The host doesn't have to control the program, just know whether the
+> program will be attached, and therefore whether to use TC or XDP.
+True, the host can know. But TC does not fit our setup, because it
+builds the skb on the isolated RX CPU. The reason why we avoid that is
+in [1]. With bpf_redirect_peer() it is even more work: the RX CPU also
+runs the whole receive path into the netns, up to the socket.
+
+bpf_redirect_peer() is great in a micro-benchmark, where one CPU does
+all the work. In production we handle much more concurrent traffic.
+There we split the netstack processing into pipeline stages: XDP on
+the RX CPUs, the skb and the netns stack on other CPUs. This scales to
+more CPUs.
+
+[...]
+>> In a minimal benchmark, pktgen sends UDP, and perf stat counts the
+>> cycles on the RX CPU. bpf_redirect_peer() from tc costs 3% more
+>> cycles per packet than XDP_REDIRECT with the checksum status kept
+>> (mlx5, one extra __netif_receive_skb_core()). So one XDP_REDIRECT path
+>> for all namespaces is both simpler and cheaper.
+> 
+> That's noise.
+Agreed, but the test measured the wrong thing. veth runs its NAPI on
+the sending CPU unless NAPI is threaded. So both paths did all the
+work on the RX CPU, and the test compared two ways to do the same work
+on one CPU.
+
+The number that matters is the cost on the RX CPU, with veth NAPI
+threaded on a CPU outside the RX set. I will work with Tianyi on a
+better test that shows this.
+
+I answered the rest of your mail in [2].
+
+--Jesper
+
+[1] 
+https://lore.kernel.org/all/f4bc8388-e4b9-4451-bbd1-9f5d0a86256f@kernel.org/
+[2] 
+https://lore.kernel.org/all/b3e67ffc-5610-4598-9291-ee0264983a4a@kernel.org/
