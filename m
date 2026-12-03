@@ -1,88 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323222;
-	b=ljDOlqA+PRmD3srn6wzFMffC1sGfz8Cv/6Oj2Qeq3YHndxPIqX0O/up5rPimfbCJoH1Z
-	 1negbmv8yFYmmA01vGPLfEfgYPZVA9s4tN75jVzNH88SF7EVnCJEUeM0Aj8WLo+nlf/wB
-	 VH3dWUVfpXdDXqPDVCrO9O9N4oLlWK9CfYR1StFhNxocexuvJIWM2XbpJVaDC6afssoSm
-	 RS2DNMh6Fvxs0kxWxBySok/mfT4Mi6YGJaIM7DjSOmF2pyaM+KotnB2eheg4zbgXO/j9n
-	 ZCxq4baTnKQql3JSJxFLczveFysBbuEgd2wVtUPbY3GzPum8yPXsLEtFEtEn9Y1nRfg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323222;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796323596;
+	b=J61NHMgAUd8TYEvVvTDIFJRl9AcNr4hwUSGCdKC2SzC+seI/Pwej11ceuSZGbWdgralA
+	 AkUPvlFDHLS8r8BWXIb0DPXVoJksszEp9GJLrdZ7O9ChyVoO9URpbftqD31fuQDpN3851
+	 4Uq1ot/9gX0hGsCYtJP7c/Rb120fDR72osmoGNdnQNp6SgqNvKS6DZsUqonVLnKFDGhwu
+	 ZHBmcPTMSUvkySX77Qe1qWTc9StMQShkJOJcTFsUScZwTo91UVWBmJrC5OwctgAgSb1f9
+	 fk+BsGUzOyL3LG7MALU6ZydUBL1IzrcQAXpLgChSBPecz9krVpTjMEImGs7ATFT6U/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323596;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uMGp13qtOHGtU+gehhHi0apwQWt5SvPAdIX1b3OhMEk=;
-	b=xVDF2i2IeZqx7YTZpxi0g3sip799Jx2HABqXP4VDDFAGjNn2yL1YSVxbI9yLUgcak+Dp
-	 COtc8WDZ9jOwwyJpU2lImkrIHvlzPT8r3clYLX/Yw4GTL8V4uZbJvJzk3PAUiP2sJBwn0
-	 ckwwX0crqoS7XdfhjJfGg2cdBZtszNAisFEF8xgLf//yTGajmkWoCMl3EYGEHABBBIrkG
-	 8v/0FPg+UKVKmRFMtmBGVBDU+w+9UBVwYbUsduFzxnsmd7R6tbGiI/xceE3T/V7HQClJa
-	 bWf933ub7YMmw6dFehxYZWBFcQPFGdz4z7YyLfaRphJWI1dueCSenaf+E5e578jjIbw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=2/pBZCsMydxMeNiQnaz4aRWpE1Lqer5teYIAcAoKI+g=;
+	b=nDWbuLM3GygNjrTv9PZQ6owC74Svtioxsj+UCh0on/XGiJh9Kw8bxRAXFRPSw2ZJrb9v
+	 zMKva5DhDKYkNG+z6MGiZtWA4t3UPBEgGHEO+XmQ/t+zCAINZg7sOCCFYGM8OULJiyu/O
+	 LXlvjYBAIGIHLP+xM8hEfhGK9oQJXcQh1ycAKG6PwqH7UUyiLWQDGc5tbzs14+Y2mXmLh
+	 mb7kHvCfB81GjfrktnKi/BqoD5G3BRPbpHuN7LZvUwsXMS+EeqV7IBu+nEL3wFyj5Oq2R
+	 8ctUpguzgMUkphVVh3XsCt4/zTnWL5yHi/NMXwACeOm9MzqYMedxQmGqjbRBw7OfVMQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FL6WIEaQ;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AR7fJmUA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E13D606A32C
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 18:40:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E13D606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7C2606A322
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 18:46:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E7C2606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FL6WIEaQ
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b589050416so121163c88.0
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 10:40:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AR7fJmUA
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b5f67966adso777357b3.3
+        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 10:46:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796323595; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DfMl/iclWKw6JyXa39/P86ZKXLaOpNeLKK/oI29cqVFOa09w0K06L9eR39Ui8S9T39
+         uK2znNBZ8X/3AAyOj694502Y0Jc2sgJFnVy8cTu5/4meMkT4On8ARCx0u7Of9yWJhNkd
+         oOeHg+9rkmojOFx1oVP8I2/V522kYYPa3kDytiRJj32JstI29nEwIAGMIwb0tKAT+y1f
+         4xCbFFH9aXdM0CM29OtiAyvhAUFP7+1ipfPIiXilS1dMzGYZCyltwmfqR8Sujytu/Cvx
+         UvItfhEzBH6ucvOHeN6YnyvG+09jUHxZZ3vY7R73vwdUjxwUkaceipzHiFbWUuniBPJo
+         Y74g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=2/pBZCsMydxMeNiQnaz4aRWpE1Lqer5teYIAcAoKI+g=;
+        fh=uA360uvxR9S0K/Y4Lovo7aIaGlBwzVBnnb2BKWupr/4=;
+        b=STUgcij196qjBd6ZkXnyN3f6QSXnudIc4oC5I6OBeNfdL/2F+wJwNWUx1H/e2zZO1k
+         86GICOctSrpsNUKe4IXadG7LJeOQp0E8xcuzCd03Cwp82jxfuqKWCKVQ+zFbM1aC/laE
+         hFRYzHVFKCR+EGh0TbR6S92c2pI1J1wVAYudpIBLKoG7IsIKHhxpxb9nQsY/RKwhv/uH
+         oYj97nUHPiLjOPBSGyeJbTWBZtDUu2javNJZB+K3KQAGWUwTvAoOlWqZVUafHHmgrLWD
+         n46i51IdWGM33Qs2de3I/w1RllkV2b/6WOAPh3BvC0IDccJWRq45geKlKLnifstfbOP9
+         vrQQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796323220; x=1796928020; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uMGp13qtOHGtU+gehhHi0apwQWt5SvPAdIX1b3OhMEk=;
-        b=FL6WIEaQ9QZ34m3iyxkvekMImyOfZJaQc6l7LTWFMfdVk9KvKCI4ztdJO8mdnaBo3f
-         +8y2M0hYA7klEvNZ6lCKRCK1MeypyxpbKjERf2NtfDdRuxbLn29RfdIt/mSzq1mL9Qp4
-         tW4q2irrGayWQS9BPr1Dr6LnDwFQ4Cex20+g93jeY115kJ9dyYbx49EhBfFFeN5GuQEi
-         m38J7eyWetKIEQqdNzM7Fx06b1FKoZrwCmaJo/1Pc6/apLReEp5Sa24eqHWLiAJUyAqh
-         qPM5jXDdkY3Ri6kTgVhlWu2/f/aA1ZAuUYIZgjSKwDOo/ybgHRqq/V9zB/XCt39+mKJP
-         ak0Q==
+        d=gmail.com; s=20260707; t=1796323595; x=1796928395; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2/pBZCsMydxMeNiQnaz4aRWpE1Lqer5teYIAcAoKI+g=;
+        b=AR7fJmUA2k5p7t0M5CdbDXY460EximOblqcHeOu7ks0yQur14vfkWvmz+8J6RHJWtP
+         /baH1cUohkb7ewWdQMvmW4/Jj2tNLjK9jDf/z9lRhNdWt91wfvHn/OwMb4VR2qcRcplQ
+         Xz2fAAJnz4iDax9SE0ZXgqyN9FmEpYmUgIU9CyFU4+Os8hqy3bmlwxf5Q1sg+Edt8Aiw
+         BMmSC74+x6VCAGBu3Ctv9vQx+hGjTC3t7r+8Ix6OBIlTdqbRpMFFm29ti8EcHpCAsFWP
+         7KYKQiJhl4KYq0PGx+bemhj9d8rlBFOfAwu4ZnkYPyyc5f8m+tmqipCW3WpKBjl1CIiP
+         XwVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796323220; x=1796928020;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uMGp13qtOHGtU+gehhHi0apwQWt5SvPAdIX1b3OhMEk=;
-        b=vNOZVJeb0+n0RQ2AALMjJRyuu3kNXDQeSpP/kEppP5AFk88qS/ujyP13qTC+E7tNtQ
-         SsRyTjY43yfOVrkTz/GXHAgArw5Wa1QpHrS0qXeRdwHu3ARuW8AE8aBF2cB7HVh11FXY
-         WiW4hOM+PJYBbPFMe4vivEpJrem5+rjM/CFT9KTEZWdWuhkjr9vKEWSbGL/2cLh5zpl/
-         xWWOP0wk0IibNGrMHigsHWAVr5RabWnBfz1q3zsETdksUfKUcC65zRK6jqnSX1SI2r3v
-         vraE5K/CazWGfOND0DBS1fJvF9txGELbywvjxTSYvrFyMPmDvw+hm/+gD7cAaR4ot1+D
-         Ynxg==
-X-Forwarded-Encrypted: i=1; AL+hErHH5RFl/uK/TdfGDSErcbBAYhX4rNZhlKWwWCwDL5A+QrUMc9tFv+n1xYmfJE252grLuPc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91E50Vh6fRynZdGiazuTS6tqPAAM3QfGWzMpiHyWb5CIiCa5p1
-	YEP32K2jSnmFDlNclmw9eB5s0cN5F9eh8nqFj1B/OEhJbtsEofQC7OYA
-X-Gm-Gg: AZFdTZdvjMePL/6zkax7XHGz0IvlBmKTcnMdnK5o6vPJffb+321x143jyCdjOB4Oq3b
-	oMfAjtR8aV3n+P/qbS8s/cCvgvoeNkevznP6J/oOi22jRdldIq5nDnV2EzXhPYynWX5brn5iqR8
-	Ng3t/BNFm1qKXESzhOHd7eHvyudEUkGzx0rdJiP/e+gOoAug8krkCJgkASoMIKPcgsmWBmrZw6l
-	B1adZ3p6sRXSvB8KMeo7gbNe2aC7r0m9Jj994xPXvoqDxRfRdgVbhUF6PLjUtEaEbMCBklJIVEy
-	+hay5Hvmn6MgtwadIwlbuv+JOOn6KOgzTwQQ9pXG73ra9zUs1fYLrC7wwM5nGG48tUBLZuJfepe
-	IpnU1hGhTI8syADHCcmF5UrJAiYF666jIlZzT33F1/CWuFmoqw865U0+omtZ4qVBMMZ558zugkK
-	f7eEzCehHUmpAMrzG1z1fV90+S8Lu3rRERZNpyRtgSH2ddTQmKmmQC+fywnaKbncdlKsX8IfO+g
-	nvaQ/vDoSwGD2cOsYq40dK6qBzQkqApAIWoXVs87Tw1piTqaMN1lwSPBay08suWYKNXrM8UryUM
-	g4s/adTRw5Xmt6dDAPvD2sZEz3NRXvYnnxR46TN7967ad5JI77g47GpZpy5Frp13
-X-Received: by 2002:a05:701b:4591:10b0:143:297c:276c with SMTP id a92af1059eb24-1b55691aac2mr37277548c88.33.1796323220378;
-        Thu, 03 Dec 2026 10:40:20 -0800 (PST)
-Received: from ?IPV6:2a03:83e0:115c:1:bbe1:dcf2:889b:346e? ([2620:10d:c090:500::5:878])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55682d301sm107489958c88.10.2026.12.03.10.40.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 10:40:20 -0800 (PST)
-Message-ID: <61abb49f-4694-4846-bf04-0f9e62d73c24@gmail.com>
-Date: Thu, 3 Dec 2026 18:40:17 +0000
+        d=1e100.net; s=20260707; t=1796323595; x=1796928395;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2/pBZCsMydxMeNiQnaz4aRWpE1Lqer5teYIAcAoKI+g=;
+        b=cFq7oajMgscVW8K4XaZAJy4RGNx6xlLoZHITF07czHzsALxepiFIi7qT59O2mwfrAM
+         a/KXjdX0P3UeGeSHgsl/2QuLQrJLPHuzn9N9fdpyRFDcdYu94ZEuoh5FhnaHxTqVx+9U
+         SUmX+/p+r5c1ojrQGp4WvGSyJfYBnSxm1IcqNnDzHZ9zuGsJaE8t8NKF4/OXQi/FiQzV
+         nqXFvvty7notstzum2NY/5f2YAAI1CWLZX5SG9ym+rotbTf5uyNcfQNZUPXMf/sSLtwK
+         4MegMjF36zldkG3/4TMKRp+mKXzkPg+pW2wBjkTpFQ2iaZs6SuZtUXGZ8NSWrnrxBaR4
+         dZRQ==
+X-Gm-Message-State: APuU4Z+T15pxDc9G2nHwcZTvOAMrP7sNC7uf1PVan8JlnfB0OAVXPUME
+	bj1DEZX4MhZ3Kw1n+5ZptOFaVGaHXLfSMa5YWiVh7zwFHBjxgE0sugLpQcAGg8SSgpuazpFxftl
+	e6ve39ePojTpdXCewgWDc2ENY4Kd5c69wtsY8UvlcYg==
+X-Gm-Gg: AZFdTZdfi4BFL03z004K8/8QO/JO6UGvkk2KIIWjjyZGEq5+hzQwfMc5UO+lowc3R5j
+	DuKHsAAm4DttBxqL5Q24xWHekgF9cSairw2BqxeL2Ets6g8YqNR+q75GqNKLyGtRAFTEkqwXHVz
+	TYs046lfM/l4wcaLChyENA3EFik40vSxpZF8AADBV1Nkc3Q41yQ+sGneE/UxeuTkbcBLGY5j2/V
+	9JDIyNsbkTvMpQsmhHIKAURcneYMZp/B2bo+Ckx9K1gmeaeQS/jCVYBxaZKGyS34iWEQS0MD10M
+	XY3gjv2VfptEsEk2kXoj1nughvxRJol64KPUk66H3rCq52X0sRtTifz640Upu28pDNdjkBubgzn
+	49FOdduoWlP77qSRp2XZN/mh2VnOrXFwrFrYf2g==
+X-Received: by 2002:a05:690c:e194:20b0:8b5:7ebc:f814 with SMTP id
+ 00721157ae682-8b57ebcf8cemr89500087b3.9.1796323594409; Thu, 03 Dec 2026
+ 10:46:34 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -92,220 +103,149 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf] bpf: Destroy inode storage after an RCU grace period
-To: Chris Mason <mason@kernel.org>, bpf@vger.kernel.org, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, kpsingh@kernel.org,
- matt@bobrowski.net
-Cc: eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
- song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, john.fastabend@gmail.com,
- paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com, yatsenko@meta.com,
- linux-security-module@vger.kernel.org
-References: <20261203163706.50213-1-mason@kernel.org>
-Content-Language: en-US
-From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
-In-Reply-To: <20261203163706.50213-1-mason@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261203134411.1092433-1-a.s.protopopov@gmail.com>
+ <20261203134411.1092433-2-a.s.protopopov@gmail.com> <sashiko-outbox-247902@kernel.org>
+ <axGL-mKOujj7q7_t@mail.gmail.com>
+In-Reply-To: <axGL-mKOujj7q7_t@mail.gmail.com>
+From: Anton Protopopov <a.s.protopopov@gmail.com>
+Date: Thu, 3 Dec 2026 19:46:23 +0100
+X-Gm-Features: Aa3M54rFtBXpTr6DDvEjl1_DP9yzLL7LAOBCgXC_HqOsQXwDxk6mY0rh0MrH7RA
+Message-ID: <CAGn_ity7K6XwwSbiFk-80pKKKmBsiwGUWBKn-uqa76kSthj9XQ@mail.gmail.com>
+Subject: Re: [PATCH v1 bpf-next 1/3] bpf: Let sleepable LSM programs attach to
+ six more inode hooks
+To: sashiko-reviews@lists.linux.dev
+Cc: bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-On 12/3/26 4:37 PM, Chris Mason wrote:
-> BPF inode storage hits a use-after-free on the inode if an RCU path walk
-> creates an element after security_inode_free().
-> 
-> bpf_local_storage_destroy() expects that BPF programs and syscalls can no
-> longer add or delete elements. But bpf_inode_storage_free() calls it from
-> security_inode_free(), and an RCU path walk can still run a BPF LSM
-> program on that inode until a grace period has passed:
-> 
->     RCU path walk                       evict()
->     =============                       =======
->     security_inode_permission()
->                                         security_inode_free()
->                                           bpf_inode_storage_free()
->       bpf_inode_storage_get(F_CREATE)
->         storage->owner = inode
->                                         call_rcu(i_callback)
-> 
-> bpf_local_storage_map_free() later dereferences the stale storage->owner.
-> 
-> The fix used here is to destroy the storage from the
-> inode_free_security_rcu() hook, and to make the LSM blob its owner.
-> 
-> Fixes: 8ea636848aca ("bpf: Implement bpf_local_storage for inodes")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> ---
-> This is an AI generated fix, on top of v7.4-rc5.
-> 
-> Mykyta, this conflicts with patch 3 of your inline value series:
-
-I'm reworking my series significantly and that code in patch3
-is no longer needed. Thanks!
-
-> 
->   [PATCH bpf-next v2 03/13] bpf: Add bpf_local_storage_delete()
->   https://lore.kernel.org/all/20261123-sls_f1-v2-3-76474de9b052@meta.com/
-> 
-> This patch makes the LSM blob the owner of the storage, but your
-> inode_storage_delete() passes the inode as the owner.  I think the two
-> will still compile together, but the delete will use the wrong pointer.
-> It should check for a NULL blob, and then pass bpf_inode(inode).
-> 
-> That's just from reading the code, I haven't tried them together.
-> 
->  include/linux/bpf_lsm.h        |  4 ++--
->  kernel/bpf/bpf_inode_storage.c | 40 +++++++++++++++++++---------------
->  security/bpf/hooks.c           |  2 +-
->  3 files changed, 25 insertions(+), 21 deletions(-)
-> 
-> diff --git a/include/linux/bpf_lsm.h b/include/linux/bpf_lsm.h
-> index eb4a38eef87ec..d4148197b2b08 100644
-> --- a/include/linux/bpf_lsm.h
-> +++ b/include/linux/bpf_lsm.h
-> @@ -51,7 +51,7 @@ static inline struct bpf_storage_blob *bpf_inode(
->  
->  extern const struct bpf_func_proto bpf_inode_storage_get_proto;
->  extern const struct bpf_func_proto bpf_inode_storage_delete_proto;
-> -void bpf_inode_storage_free(struct inode *inode);
-> +void bpf_inode_storage_free(void *inode_security);
->  
->  void bpf_lsm_find_cgroup_shim(const struct bpf_prog *prog, bpf_func_t *bpf_func);
->  
-> @@ -89,7 +89,7 @@ static inline struct bpf_storage_blob *bpf_inode(
->  	return NULL;
->  }
->  
-> -static inline void bpf_inode_storage_free(struct inode *inode)
-> +static inline void bpf_inode_storage_free(void *inode_security)
+On Thu, Dec 3, 2026 at 4:22=E2=80=AFPM Anton Protopopov
+<a.s.protopopov@gmail.com> wrote:
+>
+> On 26/12/03 01:54PM, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [High] bpf: deadlocks on iint->mutex via bpf_ima_inode_hash() on new
+> >   sleepable hooks
+> > --
+> >
+> > commit c74a8d22d2a0ea129adadaaf835239097c8412ae
+> > Author: Anton Protopopov <a.s.protopopov@gmail.com>
+> >
+> > bpf: Let sleepable LSM programs attach to six more inode hooks
+> >
+> > This commit adds six inode LSM hooks to sleepable_lsm_hooks, adds three=
+ of
+> > them to d_inode_locked_hooks for xattr setters, and blocks xattr setter=
+s on
+> > inode_copy_up.
+> >
+> > > diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+> > > index 1e2acb7581e70..62303210dde91 100644
+> > > --- a/kernel/bpf/bpf_lsm.c
+> > > +++ b/kernel/bpf/bpf_lsm.c
+> > > @@ -340,18 +340,24 @@ BTF_ID(func, bpf_lsm_file_open)
+> > >  BTF_ID(func, bpf_lsm_file_post_open)
+> > >  BTF_ID(func, bpf_lsm_file_receive)
+> > >
+> > > +BTF_ID(func, bpf_lsm_inode_copy_up)
+> > >  BTF_ID(func, bpf_lsm_inode_create)
+> > > +BTF_ID(func, bpf_lsm_inode_file_setattr)
+> > >  BTF_ID(func, bpf_lsm_inode_free_security)
+> > >  BTF_ID(func, bpf_lsm_inode_getattr)
+> > >  BTF_ID(func, bpf_lsm_inode_getxattr)
+> > > +BTF_ID(func, bpf_lsm_inode_link)
+> > > +BTF_ID(func, bpf_lsm_inode_mkdir)
+> > >  BTF_ID(func, bpf_lsm_inode_mknod)
+> > >  BTF_ID(func, bpf_lsm_inode_need_killpriv)
+> > >  BTF_ID(func, bpf_lsm_inode_post_setxattr)
+> > >  BTF_ID(func, bpf_lsm_inode_post_removexattr)
+> > >  BTF_ID(func, bpf_lsm_inode_readlink)
+> > > +BTF_ID(func, bpf_lsm_inode_remove_acl)
+> > >  BTF_ID(func, bpf_lsm_inode_removexattr)
+> > >  BTF_ID(func, bpf_lsm_inode_rename)
+> > >  BTF_ID(func, bpf_lsm_inode_rmdir)
+> > > +BTF_ID(func, bpf_lsm_inode_set_acl)
+> > >  BTF_ID(func, bpf_lsm_inode_setattr)
+> > >  BTF_ID(func, bpf_lsm_inode_setxattr)
+> > >  BTF_ID(func, bpf_lsm_inode_symlink)
+> >
+> > [Severity: High]
+> > Can adding these hooks to sleepable_lsm_hooks deadlock on iint->mutex v=
+ia
+> > bpf_ima_inode_hash()?
+> >
+> > bpf_ima_inode_hash_allowed() only checks bpf_lsm_is_sleepable_hook(), s=
+o
+> > sleepable LSM programs on inode_set_acl, inode_remove_acl,
+> > inode_file_setattr, and inode_copy_up can now call bpf_ima_inode_hash()=
+ on
+> > dentry->d_inode, which locks iint->mutex in __ima_inode_hash().
+> >
+> > vfs_set_acl(), vfs_remove_acl(), and vfs_fileattr_set() hold inode->i_r=
+wsem
+> > across their hooks, inverting IMA's iint->mutex -> inode->i_rwsem lock =
+order
+> > and causing an ABBA deadlock:
+> >
+> > CPU0                              CPU1
+> > ----                              ----
+> > lock(&iint->mutex)
+> >                                   lock(&inode->i_rwsem)
+> > lock(&inode->i_rwsem)
+> >                                   lock(&iint->mutex)
+> >
+> >  *** DEADLOCK ***
+> >
+> > CPU0: process_measurement() -> inode_lock() -> ima_appraise_measurement=
+()
+> > CPU1: vfs_set_acl() -> security_inode_set_acl() -> bpf_ima_inode_hash()
+> >
+> > On overlayfs under IMA or EVM fix mode, security_inode_copy_up() can al=
+so run
+> > while iint->mutex is already held, causing a single-thread AA deadlock =
+(and
+> > normal copy-up inverts OVL_I(inode)->lock against iint->mutex across CP=
+Us):
+> >
+> > process_measurement()
+> >   mutex_lock(&iint->mutex)
+> >   inode_lock(inode)
+> >   ima_appraise_measurement()
+> >     ima_fix_xattr()
+> >       __vfs_setxattr_noperm()
+> >         ovl_xattr_set()
+> >           ovl_copy_up()
+> >             ovl_copy_up_start()  /* locks OVL_I(inode)->lock */
+> >             ...
+> >               security_inode_copy_up()
+> >                 bpf_ima_inode_hash()
+> >                   mutex_lock(&iint->mutex)  <-- deadlocks
+> >
+> > Should bpf_ima_inode_hash_allowed() exclude hooks called with inode->i_=
+rwsem
+> > or OVL_I(inode)->lock held, or reachable under iint->mutex?
+>
+> Yeah. I think I will add another patch with
+>
+>  static bool bpf_ima_inode_hash_allowed(const struct bpf_prog *prog)
 >  {
+> -       return bpf_lsm_is_sleepable_hook(prog->aux->attach_btf_id);
+> +       return bpf_lsm_is_sleepable_hook(prog->aux->attach_btf_id) &&
+> +              !bpf_lsm_has_d_inode_locked(prog);
 >  }
->  
-> diff --git a/kernel/bpf/bpf_inode_storage.c b/kernel/bpf/bpf_inode_storage.c
-> index f9e81060c1f45..fdae59b25cd34 100644
-> --- a/kernel/bpf/bpf_inode_storage.c
-> +++ b/kernel/bpf/bpf_inode_storage.c
-> @@ -20,15 +20,12 @@
->  
->  DEFINE_BPF_STORAGE_CACHE(inode_cache);
->  
-> +/* The owner is the blob: the inode can be freed ahead of it. */
->  static struct bpf_local_storage __rcu **
->  inode_storage_ptr(void *owner)
->  {
-> -	struct inode *inode = owner;
-> -	struct bpf_storage_blob *bsb;
-> +	struct bpf_storage_blob *bsb = owner;
->  
-> -	bsb = bpf_inode(inode);
-> -	if (!bsb)
-> -		return NULL;
->  	return &bsb->storage;
->  }
->  
-> @@ -53,14 +50,12 @@ static struct bpf_local_storage_data *inode_storage_lookup(struct inode *inode,
->  	return bpf_local_storage_lookup(inode_storage, smap, cacheit_lockit);
->  }
->  
-> -void bpf_inode_storage_free(struct inode *inode)
-> +void bpf_inode_storage_free(void *inode_security)
->  {
->  	struct bpf_local_storage *local_storage;
->  	struct bpf_storage_blob *bsb;
->  
-> -	bsb = bpf_inode(inode);
-> -	if (!bsb)
-> -		return;
-> +	bsb = inode_security + bpf_lsm_blob_sizes.lbs_inode;
->  
->  	rcu_read_lock_dont_migrate();
->  
-> @@ -89,14 +84,16 @@ static long bpf_fd_inode_storage_update_elem(struct bpf_map *map, void *key,
->  					     void *value, u64 map_flags)
->  {
->  	struct bpf_local_storage_data *sdata;
-> +	struct bpf_storage_blob *bsb;
->  	CLASS(fd_raw, f)(*(int *)key);
->  
->  	if (fd_empty(f))
->  		return -EBADF;
-> -	if (!inode_storage_ptr(file_inode(fd_file(f))))
-> +	bsb = bpf_inode(file_inode(fd_file(f)));
-> +	if (!bsb)
->  		return -EBADF;
->  
-> -	sdata = bpf_local_storage_update(file_inode(fd_file(f)),
-> +	sdata = bpf_local_storage_update(bsb,
->  					 (struct bpf_local_storage_map *)map,
->  					 value, map_flags, false);
->  	return PTR_ERR_OR_ZERO(sdata);
-> @@ -126,29 +123,35 @@ BPF_CALL_4(bpf_inode_storage_get, struct bpf_map *, map, struct inode *, inode,
->  	   void *, value, u64, flags)
->  {
->  	struct bpf_local_storage_data *sdata;
-> +	struct bpf_storage_blob *bsb;
->  
->  	WARN_ON_ONCE(!bpf_rcu_lock_held());
->  	if (flags & ~(BPF_LOCAL_STORAGE_GET_F_CREATE))
->  		return (unsigned long)NULL;
->  
-> -	/* explicitly check that the inode_storage_ptr is not
-> +	if (!inode)
-> +		return (unsigned long)NULL;
-> +
-> +	/* explicitly check that the blob is not
->  	 * NULL as inode_storage_lookup returns NULL in this case and
->  	 * bpf_local_storage_update expects the owner to have a
->  	 * valid storage pointer.
->  	 */
-> -	if (!inode || !inode_storage_ptr(inode))
-> +	bsb = bpf_inode(inode);
-> +	if (!bsb)
->  		return (unsigned long)NULL;
->  
->  	sdata = inode_storage_lookup(inode, map, true);
->  	if (sdata)
->  		return (unsigned long)sdata->data;
->  
-> -	/* This helper must only called from where the inode is guaranteed
-> -	 * to have a refcount and cannot be freed.
-> +	/* This helper must only be called from places where the lifetime of the
-> +	 * inode is guaranteed. Either by being refcounted or by being protected
-> +	 * by an RCU read-side critical section.
->  	 */
->  	if (flags & BPF_LOCAL_STORAGE_GET_F_CREATE) {
->  		sdata = bpf_local_storage_update(
-> -			inode, (struct bpf_local_storage_map *)map, value,
-> +			bsb, (struct bpf_local_storage_map *)map, value,
->  			BPF_NOEXIST, false);
->  		return IS_ERR(sdata) ? (unsigned long)NULL :
->  					     (unsigned long)sdata->data;
-> @@ -164,8 +167,9 @@ BPF_CALL_2(bpf_inode_storage_delete,
->  	if (!inode)
->  		return -EINVAL;
->  
-> -	/* This helper must only called from where the inode is guaranteed
-> -	 * to have a refcount and cannot be freed.
-> +	/* This helper must only be called from places where the lifetime of the
-> +	 * inode is guaranteed. Either by being refcounted or by being protected
-> +	 * by an RCU read-side critical section.
->  	 */
->  	return inode_storage_delete(inode, map);
->  }
-> diff --git a/security/bpf/hooks.c b/security/bpf/hooks.c
-> index 8f8c3de3035f0..e4b5c9599130d 100644
-> --- a/security/bpf/hooks.c
-> +++ b/security/bpf/hooks.c
-> @@ -14,7 +14,7 @@ static struct security_hook_list bpf_lsm_hooks[] __ro_after_init = {
->  	LSM_HOOK_INIT(NAME, bpf_lsm_##NAME),
->  	#include <linux/lsm_hook_defs.h>
->  	#undef LSM_HOOK
-> -	LSM_HOOK_INIT(inode_free_security, bpf_inode_storage_free),
-> +	LSM_HOOK_INIT(inode_free_security_rcu, bpf_inode_storage_free),
->  };
->  
->  static const struct lsm_id bpf_lsmid = {
-> 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+>
+> as it might affect older hooks as well, not only those added by
+> the series.
 
+(A small update: looks like path_chmod and path_chown should be put
+into the locked list, and maybe more hooks. I will also add this
+change to v2.)
+
+>
+> And then add the security_inode_copy_up as an exception (because it
+> doesn't look to fit into the d_inode_locked list).
+>
+> > --
+> > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203134411.=
+1092433-1-a.s.protopopov@gmail.com?part=3D1
+>
