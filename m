@@ -1,45 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796320461;
-	b=yXHKXOIBdgkDRscPUOkCP3kUINLVg0DQgSgoFiLorZcvOHNIReCLmhXcJC8+3gzrvQaR
-	 Naj1Y68HSOyed0eYLos50GvqzoRku4Bs5dt7Jv8emixEpRngDiqR0u2gjntxpDbZl8yFL
-	 FoVtjfUUsXXPMX+44En0ab0E/SvrLKHb7EJcGxvJZP4Z4k1mEBohcQcvFIsnJvoQgjJtu
-	 YcPXW25Y1Oy+7K1AfXY8mBS/KNSYXkONs6vv+ygdrd+MM0rXugv6hOEyP4CTnG9QOU1Ia
-	 Cv1jEhJLCOo513FUFA8z92xsremN/Hr0LGzcE7sg8O2ndM4wF0Z70KD7uZtGRI+97SA==
+	t=1796320773;
+	b=x0NUKG/AETH7WRixYpf7oKPh4JwsAVX21eDCFCYDP1lx4TM93GwZcDkrmK2HvK2OK96e
+	 +b4+rVmgjv7YlD7ARPsoY3M4L0poNK6DYkBSfwO28Rm+4cZSNMHA+D+EQcCVODrSGv4sD
+	 csgnOkHcVSldOQZJvlRh1gSDDHkkIQYLXs32U/bw4e26tQmkwjournFR8magwz8vtvuko
+	 Gv3VwR+8WX7SUdv4ND5b1ZEPTgRcqfqz2ELzpmfGgvjYimEwMT0564UlR2OHnLTEY9wJx
+	 gGrDMapXpjP9kSgbxb239+vFqRl+J7rssL+pRGuw6DucGbr8if1rkK4mEhzRGQpce9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796320461;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=V3dj2vGYlxQrnyAxGC0aIn1NLRjDII8l2s923t1Oevk=;
-	b=xPUKECknw7sQkDflOSA4rAN+dyQv8KYGqqJZUNo8W2X2WXv8IOySpOHWfbysIJ3lACpA
-	 Uqzk4tG6UP3fDIowHZ90y7BPh+jMEPgHSRY9C7yQXwCkhon4SiHkIqqEOfo2wqbqxjniS
-	 NAEXyzhFW6iPl8YFVSfH6swBPcH9DTS9+DCLauQ7x0sC3SojQ8G1gG1AT4IjhCsbAduUU
-	 7hjAbyCWN5fgROn5uzYM8/GgARitacu+RfBsJ0iHTpgwtbf9U50THEmX0HqQcv9yGkGzP
-	 7BRZDZ9XpqgyTUEFqMiuT+nIFBB1jNmbMTx+yxrMnA1HKJ4tZ9iFt+/j4298svC+2eQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796320773;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=pcSFS0NwUrC3Cgu2lMUtykWDU0bY8uONQXiO9W4KA08=;
+	b=fmChMcngiUYzBh3Z5eLcF2R4dmylDViPVr0Z/zQo4ioxMYxlBoVJvqCVxgMNLthLAs+U
+	 UGofn5asIzf/LpuyL2EVBeLeTv9VDIwVMWt1Wcc7CbkgHO2WnLieLsrDfp0DA95zq2iYm
+	 IyRoLwOG1xai8A7BFLWZW4dEIe8+zsBNZSNT+2L0U/h5etpBTZvFFxiTlZ8FxH4+buaLi
+	 1gaNHH6KvOhEjdoY/jlExq2ZGJcUcivfdoVYPYSKWqrnAr+u56/3t546ky/myl+hF9057
+	 LxXrPPbXqUFwjGbhS9+PgKVcUAuW46tINpnpXckl4BW9GqpUREKzgZMVM3YHlVgPzSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nh00XVVo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJy9Xvqh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D06CB606A322
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 17:54:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C27606A681;
+	Thu,  3 Dec 2026 17:59:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nh00XVVo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C4571F00893;
-	Thu,  3 Dec 2026 17:54:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJy9Xvqh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 017EC1F00898;
+	Thu,  3 Dec 2026 17:59:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796320461;
-	bh=V3dj2vGYlxQrnyAxGC0aIn1NLRjDII8l2s923t1Oevk=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Nh00XVVoBzlCK7EJ5DNKiayo5PXhwLwutBwKlfp4FXMZVOv5SO/dG+McFowRijyKy
-	 BmlU3kwLaBgp0g3iWWGoZFeoERP4sMsauV83e63YsDOXqozto9wdbSL6qbIyIP0lis
-	 e4Tk9QuI7yxPVUPP24/5JNeSDe4XBxY6wF4efL9GOexLJeI39MJHBl9hFk6UT4sVuT
-	 378hOuRAPXjviFBIdd3De+mHmbras6Q2bg/s+CQ5m40HPPFtQRjkFgciXtBK7ONryJ
-	 tmMqp5/1o3C0XkZiCCfISoHnbuQfdRGSAAiqrhc6aylbY996cSGvtiGyCj1jOmRH3a
-	 nDQ649bM9ZBCw==
-Content-Type: multipart/mixed; boundary="===============4048342031415141890=="
+	s=k20260515; t=1796320772;
+	bh=pcSFS0NwUrC3Cgu2lMUtykWDU0bY8uONQXiO9W4KA08=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=dJy9XvqhS3MIrw6+Pv00eTBEaS7KH8qC0uMVESX2/KmBAM98WZ0rG2Bkj6tDDiIJ9
+	 ZOvYFoigZdAmnnAP1w9CS4khAdEpfRqQkBASb0QhA2tRG/8Un0q9yhAsshbQ2DqKb2
+	 JtoLs89tpqoYSiiUQihi/BGoWywIyNyzHm+flkSujapXi2WMh+Q8l3QxwlorF/xUnq
+	 K4Z4q89V8pD3wsSQwXb7ri+ELTmVPvNw7RHlUtEfw6yTU76AD3NiNO+3sDSDURKpXt
+	 3WO7gF2x4AkTvcZi//MWacKy3/niaXah6StQc3pYfyjSXIlJwEXeuSyyjO1+X0A0Jv
+	 xU82n4gIx4oLQ==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Alexander Duyck <alexanderduyck@meta.com>
+Cc: Alexander Duyck <alexanderduyck@fb.com>, Jakub Kicinski
+ <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, John
+ Fastabend <john.fastabend@gmail.com>, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, kernel-team@meta.com, Stanislav Fomichev
+ <sdf@fomichev.me>, Simon Horman <horms@kernel.org>, Dimitri Daskalakis
+ <dimitri.daskalakis1@gmail.com>, Bobby Eshleman <bobbyeshleman@meta.com>,
+ Daniel Zahka <daniel.zahka@gmail.com>, "Mike Marciniszyn (Meta)"
+ <mike.marciniszyn@gmail.com>, Mohsin Bashir <hmohsin@meta.com>, Breno
+ Leitao <leitao@debian.org>
+Subject: Re: [PATCH net-next] eth: fbnic: Support XDP redirect
+In-Reply-To: <CAOqJK25whvfAP-UGjcJwsMkcaVmq_e0sdo=8YLuRU=T7+WWzDg@mail.gmail.com>
+References: <20261127055334.3156389-1-bjorn@kernel.org>
+ <CAOqJK25whvfAP-UGjcJwsMkcaVmq_e0sdo=8YLuRU=T7+WWzDg@mail.gmail.com>
+Date: Thu, 03 Dec 2026 18:59:28 +0100
+Message-ID: <87qzfy1bzz.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,135 +68,45 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <2a79164067bf675419b3a609aad97acfb2726d4ad423de8c22e3932fed576090@mail.kernel.org>
-In-Reply-To: <20261203172617.1137735-2-a.s.protopopov@gmail.com>
-References: <20261203172617.1137735-2-a.s.protopopov@gmail.com>
-Subject: Re: [PATCH v1 bpf-next 1/4] bpf: Refuse the vmlinux prototype for a module function
-From: bot+bpf-ci@kernel.org
-To: a.s.protopopov@gmail.com,bpf@vger.kernel.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,vmalik@redhat.com
-Cc: a.s.protopopov@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Thu,  3 Dec 2026 17:54:19 +0000 (UTC)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
---===============4048342031415141890==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Alexander Duyck <alexanderduyck@meta.com> writes:
 
-> bpf: Refuse the vmlinux prototype for a module function
-
-TL;DR:
-- Fixes: tag may point at the wrong commit; backports to stable kernels
-  without the mismatch could break loads that worked
-- New -EINVAL refusal in bpf_prog_alloc_attr() gives no verifier log, so users
-  of older libbpf can't tell why loads now fail
-
-> bpf: Refuse the vmlinux prototype for a module function
+> On Thu, Nov 26, 2026 at 9:53=E2=80=AFPM Bj=C3=B6rn T=C3=B6pel <bjorn@kern=
+el.org> wrote:
 >
-> A program can be loaded with the BTF of a module and the ID of a
-> vmlinux function. It then attaches to the function of the same name
-> in the module, but with the prototype of the vmlinux one. When the
-> two prototypes differ, the program reads the arguments as wrong
-> types. And if the module function takes more arguments, the
-> trampoline doesn't save them, so the BPF programs can clobber them.
-> Refuse the ID of a vmlinux function with the BTF of a module when
-> the module has its own function of that name, which might have
-> another prototype. A module function of the same prototype usually
-> has no ID of its own, as the dedup of BTF merges it into the vmlinux
-> one, and is still attached to with the vmlinux ID.
-> Fixes: 290248a5b7d8 ("bpf: Allow to specify kernel module BTFs when attaching BPF programs")
-> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+> ...
+>
+>> diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h b/drivers/net/=
+ethernet/meta/fbnic/fbnic_txrx.h
+>> index 6ee3cce3d942..7bc0c25ac50b 100644
+>> --- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h
+>> +++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h
+>> @@ -173,6 +173,7 @@ struct fbnic_napi_vector {
+>>         u16 v_idx;
+>>         u8 txt_count;
+>>         u8 rxt_count;
+>> +       bool xdp_flush;         /* An XDP redirect awaits xdp_do_flush()=
+ */
+>
+> Please make this a u8 rather than a bool. The other members of this
+> struct are fixed width, and coding-style.rst asks that structures laid
+> out for size avoid bool.
+>
+> The rest looks good to me. The xdp_buff already holds the page_pool
+> references for the header and each frag, so a successful redirect
+> hands them to the target, and a failed one is dropped through the
+> fbnic_put_pkt_buff function as XDP_DROP is. The flush at the end of
+> the fbnic_clean_rcq function runs on every pass, so nothing stays
+> queued past the poll.
+>
+> With the u8 change:
+> Reviewed-by: Alexander Duyck <alexanderduyck@fb.com>
 
-Is the Fixes: tag pointing at the right commit?
+Thank you, Alex! And thanks for taking a look.
 
-At 290248a5b7d8, bpf_check_attach_target() resolved the address with the
-global lookup:
-
-    addr = kallsyms_lookup_name(tname);
-
-kallsyms_lookup_name() searches vmlinux first and only then calls
-module_kallsyms_lookup_name().  A module BTF fd paired with the vmlinux
-FUNC id of a shadowed name therefore resolved to the vmlinux function, and
-the vmlinux prototype matched it.
-
-The prototype mismatch, where the module function gets the vmlinux
-prototype, came with 31bf1dbccfb0 ("bpf: Fix attaching
-fentry/fexit/fmod_ret/lsm to modules").  That commit replaced the global
-lookup with the per-module one that is still in the tree:
-
-    if (btf_is_module(btf)) {
-        mod = btf_try_get_module(btf);
-        if (mod)
-            addr = find_kallsyms_symbol_value(mod, tname);
-
-Stable kernels that have 290248a5b7d8 (v5.11+) but not 31bf1dbccfb0
-(v6.4+) would get this backport even though the mismatch does not happen
-there, and loads that worked on those kernels would start failing with
--EINVAL.
-
-Should the tag be:
-
-  Fixes: 31bf1dbccfb0 ("bpf: Fix attaching fentry/fexit/fmod_ret/lsm to modules")
-
-No later commit in the series (0a1bd37aaae5, 06ce2ee959a3, 017fed259061)
-changes this tag.
-
-> diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-> index b9cd3d50dee5..e0a04f64f2b1 100644
-> --- a/kernel/bpf/syscall.c
-> +++ b/kernel/bpf/syscall.c
-
-[ ... ]
-
-> @@ -3069,6 +3069,20 @@ static struct bpf_prog *bpf_prog_alloc_attr(union bpf_attr *attr, bpfptr_t uattr
->  					goto put_token;
->  				}
->  			}
-> +			/*
-> +			 * The target is looked up by name in the module, so a vmlinux
-> +			 * function might have the wrong prototype for it. Take it only
-> +			 * if the module has no function of its own of that name: the
-> +			 * dedup of BTF merges a module function into the vmlinux one
-> +			 * of the same prototype.
-> +			 */
-> +			if (btf_is_module(attach_btf) &&
-> +			    btf_is_base_func(attach_btf, attach_btf_id) &&
-> +			    btf_has_own_func(attach_btf, attach_btf_id)) {
-> +				btf_put(attach_btf);
-> +				err = -EINVAL;
-> +				goto put_token;
-> +			}
-
-Can this refusal leave users of existing libbpf with no way to tell what
-went wrong?
-
-For SEC("fentry/mod:func"), libbpf's find_kernel_btf_id() calls
-find_attach_btf_id(mod->btf, ...), which goes through
-find_btf_by_prefix_kind() to btf__find_by_name_kind().  That searches the
-vmlinux base first, so libbpf releases before 06ce2ee959a3 ("libbpf: Look
-up the functions of a module first") pass the vmlinux FUNC id together with
-mod->fd.  Such programs loaded before this patch.  Now they get -EINVAL
-from bpf_prog_alloc_attr(), which takes no log and runs before
-bpf_check(&prog, attr, uattr, attr_log) sets up the verifier log, so the
-log is empty.
-
-The refusal is also not limited to prototypes that really differ.  libbpf's
-dedup compares FUNC_PROTO parameter names (btf_equal_fnproto()), so a
-module function whose prototype differs from the vmlinux one only in
-parameter names also keeps its own FUNC and is refused.  The multi-link
-patch later in the series (0a1bd37aaae5) logs the same condition with:
-
-    bpf_log(log, "Cannot attach to vmlinux target %u:%s with the BTF of a module.\n", ...)
-
-bpf_check_attach_target() already resolves the module address by name
-(find_kallsyms_symbol_value(mod, tname)) and has a verifier log.  Could the
-check go in its btf_is_module(btf) branch, or otherwise report a message,
-so users of existing libbpf can tell why a program that loaded before is
-now rejected?
+pw-bot: cr
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47163865052
---===============4048342031415141890==--
+Bj=C3=B6rn
