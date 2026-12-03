@@ -1,56 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326135;
-	b=yybdaElu5qHD+2AGbz9OIBalz3mKCPK6BfG0VFOzJnIaUqzTb4EfEzYRtGgkDWMaecEG
-	 Xkmyw8bvTQm/9dJFlJqkDngGp1Bz/sWL+ULNZxNGeMcnbAVImss516YFwKPsszRv4uAP7
-	 7HO2L7L06HQveN9bnLIKweMUSggvAXpx74iDfujxdFOyW+ZDw2RR4+yQm8SFAscX0sldi
-	 VSb4R27uaJFVQiTw9SVPvnR23ULEmVbC6VmAdoOKEjImURprArQxPoi8K/UR8NYrr3NDh
-	 rvXpOmReTFNiNJD7+cJbKbi2zXRGynkb6lnk/uX6Gb57dusHLTcvjhSGC1bwUnu7yzA==
+	t=1796327181;
+	b=FPGtLeo7mX7L+O5t/TVe/7CodCcqZQpE2u9Rars5PpLY0S4g0z7ztLhtZ8gjKWrvYJeQ
+	 CEzlTFx09NC+wdCU5kJ4S4VMQiKY6Ow+xjIRQPEvvGVeQCRy4IDxWwVCH1RSh0cfRLsNS
+	 3lVMOoJtEZO1oAIgqogN+NC0rqZg+0tH0J3pmMAKg9tqagYY9RHMpVpt4AVjiMaF4GZFa
+	 GA5EUC5Sz31sfAqrMO7VvYBToRcYDIiL0UnO62nzG3iRXETNnN3UzRMmwmjWlCwJJzUwU
+	 gUAGwus+xpKwHxxqnDMnMbALsnsfdp7Z4jEwNYrdlxjaikZD3JpabKx1NQtTiD8qc8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326135;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=DMyfa641t/NjnuNO4fyiNLRl/u93IMZ8O5hTAD+78A8=;
-	b=Y82Gwi36eX6ruLx1FVw0BNaDhRD8o2PyT8NNyZxkqMwarYOmwAj9BFjCVrYd0fv+5VXV
-	 xY2iNqpmFFGh7Echq0l9hRB6JvZ5Vl18Su6Vgwwfy/JnFukUClPjDqtGPmBn4Vo+KED0l
-	 sitgF0+izF3WTr2e8CsxR688Q8rW8eA6WEU5nuF2cMI6hujvRGDGtphN8g8tMQOn+kVbD
-	 TXp9nV8CtbxDLaW/U+qDVLEHhrM1uA5URgy/nlwqH5YsEjOHUuF3a57SE9MVbrUevr5Qv
-	 X0Uaz/Tw2VieN25o4D5BRuOFZXAhgjhSS1CqDt8iyQN/ILXvY2pGKsv5qgdHwL6wRaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327181;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=QxV5URmqLYkdiORwJrSgDDI6UDBRYIStA2Jcxylr17A=;
+	b=v19EzM4dkTRJ8HNt1CjFGHJyv1xKllfoWcyKO6SQNubPUvKeHpeIZ0GRkjmRm4v0fFPq
+	 g2Cds0Wz/67uYcZHVb7DJv4w9A9lQxYLmUNwfMijSQt/1g2Or7BcKvrAC8kU7j8eth3vs
+	 YgeVwgkLNTbue88l0XQYPfAo3oy8Wcq4GMfov3flEeJLLOpTpSlMYN2JXVZ5l1pbtPN4a
+	 Kf0t2+StxYANEGGI4plRX/9i8zow8qf3UUueYIMlW2dHP4Neoc9+zq81uywbcQ75is1EL
+	 F37HV+xdoXJTHtJjN/MK1Z9RAPbzLw4jqC60oJrr8JBbQ4RDtMCFbFY846suKXCVdBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6gNXsia;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=KJZDi5H4;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10B13606A682;
-	Thu,  3 Dec 2026 19:28:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32215606A32D;
+	Thu,  3 Dec 2026 19:46:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32215606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6gNXsia
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB7AD1F000CE;
-	Thu,  3 Dec 2026 19:28:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796326134;
-	bh=DMyfa641t/NjnuNO4fyiNLRl/u93IMZ8O5hTAD+78A8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z6gNXsialYol0aBFrn9OUambj5AI+qME431E46yiMvdOdtXOalReTVeI6BzLwzve6
-	 xeNZuZqUFdCkB8zZV9W+Ja4mzQr6iV7exX88fZVmHSCmVY+0jQdITv1r2ppGFiS3gz
-	 R9bBHBA7eMbd/+Z/fM8aGYo7nqtOMbZBQyiqlLF4LRyaU5A7s98DXMN0iNyfRSGt3Y
-	 KPgshNU+2qAwfDRTNUlu/jvpHV5VWmIYBpvujwQAntV2IIWmjfBbG8cLWFPlJCtZL6
-	 kE7SEsooK+/9810rhits9klaNhkxBJU1UQWBj0M2dP+9cp6qiXhbzDm6CCaS72MEfJ
-	 k/oBRknRt944w==
-Message-ID: <sashiko-outbox-248507@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix
- filtered event enabled time
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>
-Cc: linux-perf-users@vger.kernel.org, bpf@vger.kernel.org
-In-Reply-To: <6e0c4ab555fda856605bd818854a6ef8ced4fcbd.1796323635.git.irogers@google.com>
-References: <6e0c4ab555fda856605bd818854a6ef8ced4fcbd.1796323635.git.irogers@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:28:54 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=KJZDi5H4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1796327177; bh=fwAK4CwOXjvXFy8rE6P9AMm4YuLoSTSrVBeTek/nJs0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=KJZDi5H4tsc+STDHmW9l6e/BREOAaSm8H12sFE5bBJDdaqak0X7wtTGvgQKhrlC8F
+	 xevIXI6lhnkj04qKEnwmZn62HIieanFJJTwkeEXyCj4d2eCeRgZSgGdancdeensmLN
+	 c6Y5JF8O93Hdk/Y6G6uL6sWumMYNvFSoMAQBMGggEXM9Ex/zTe7T2emuiox/NxdvCI
+	 asOSxRV6Urp67JWE7URG37JOoD+twJM9vSehjZDFNKu2RfRkxMY0aT36AwIUrtZJCZ
+	 7rBmOiUr/W+DkR7Krxm/VkYUUFiiKjtqHhsVB5JrMSkcFBQfhMQeGooJejugTlnaCe
+	 GdJg+BGZqhfnw==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 6C1DA44C0102;
+	Thu,  3 Dec 2026 20:46:15 +0100 (CET)
+Message-ID: <5a9668b2-2405-4215-a6b3-057b4cd7f9e2@corp.free.fr>
+Date: Thu, 3 Dec 2026 20:46:14 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,174 +55,110 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
+To: Matthieu Baerts <matttbe@kernel.org>, Todd Bert Freed <toddfreed@meta.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
+ <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
+ Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
+ Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
+ <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
+ Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
+ Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+ Wei Wang <weiwan@google.com>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Qingfang Deng <qingfang.deng@linux.dev>,
+ =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+ Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+ Hangbin Liu <hangbin.liu@linux.dev>
+References: <20261124221758.3230929-1-toddfreed@meta.com>
+ <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
+ <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
+ <ec7fb901-625d-41b2-a80c-94e733d4e739@kernel.org>
+Content-Language: en-US
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <ec7fb901-625d-41b2-a80c-94e733d4e739@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] perf/core: O(N) INACTIVE scan in
-  perf_adjust_freq_unthr_events()
-- [Medium] perf/core: unguarded perf_event_update_userpage() in
-  event_sched_out()
-- [Medium] perf/core: NMI-unsafe perf_event_update_userpage() in
-  __perf_event_enable()
---
+Matthieu, Todd,
 
-commit dd98e51c34a35ea87d43dcd67b2004fe170ac7ce
-Author: Ian Rogers <irogers@google.com>
+I propose to prioritize Todd series over mine, so I will wait.
 
-perf/core: Add PERF_EVENT_STATE_ON to fix filtered event enabled time
+Todd: push yours and ping me when I can send a new version of mine.
 
-This commit introduces PERF_EVENT_STATE_ON for enabled events that are
-filtered out during sched_in, reserving PERF_EVENT_STATE_INACTIVE for
-unscheduled flexible groups that could not fit on the PMU so enabled time
-only accrues in INACTIVE and ACTIVE states.
+Matthieu: Does the history on my patchset will be preserved ? (I am 
+terribly scared about Sashiko boy :)). Will I be able to just sent a v4 
+and the rest will reference it ?
 
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 614f9f0e65005..ba04f8d878267 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
+-- Alex
 
-[ ... ]
 
-> @@ -2505,16 +2509,23 @@ event_sched_out(struct perf_event *event, struct =
-perf_event_context *ctx)
-> =20
->  	perf_event_set_state(event, state);
-> =20
-> -	if (!is_software_event(event))
-> -		cpc->active_oncpu--;
-> -	if (is_event_in_freq_mode(event)) {
-> -		ctx->nr_freq--;
-> -		epc->nr_freq--;
-> -	}
-> -	if (event->attr.exclusive || !cpc->active_oncpu)
-> -		cpc->exclusive =3D 0;
-> +	if (active) {
-> +		if (!is_software_event(event))
-> +			cpc->active_oncpu--;
-> +		if (is_event_in_freq_mode(event)) {
-> +			ctx->nr_freq--;
-> +			epc->nr_freq--;
-> +		}
-> +		if (event->attr.exclusive || !cpc->active_oncpu)
-> +			cpc->exclusive =3D 0;
-> =20
-> -	perf_pmu_enable(event->pmu);
-> +		perf_pmu_enable(event->pmu);
-> +	} else {
-> +		/*
-> +		 * active events get this through ->del().
-> +		 */
-> +		perf_event_update_userpage(event);
-> +	}
->  }
 
-[Severity: Medium]
-Should this perf_event_update_userpage() call be guarded by
-refcount_read(&event->mmap_count) like event_set_inactive()?
 
-perf_event_update_userpage() only checks event->rb, not mmap_count.  For
-multiplexed events redirected via PERF_EVENT_IOC_SET_OUTPUT (such as in
-perf record), mmap_count is 0 while event->rb is non-NULL, so every
-INACTIVE leader and enabled sibling runs perf_clock(),
-arch_perf_update_userpage(), and seqlock writes under ctx->lock on every
-rotation or context switch, overwriting the ring buffer owner's
-rb->user_page.
+On 12/3/26 11:42, Matthieu Baerts wrote:
+> Hi Todd, Alexandre,
+> 
+> On 02/12/2026 20:34, Todd Bert Freed wrote:
+>>> FYI, this series is conflicting with the one from Alexandre:
+>>>
+>>> https://lore.kernel.org/netdev/20261122213200.3207385-1-acassen@corp.free.fr/
+>>>
+>>> Especially in include/uapi/linux/pkt_cls.h.
+>>>
+>>> It would be good if you could sync to avoid such conflicts: for the
+>>> moment, the CI cannot validate both series at the same time. The same
+>>> conflict is visible in the IPRoute2 patches.
+>>
+>> Thanks for the heads-up. I've applied both, and the two series are
+>> compatible, and can be applied in either order. All of the conflicts
+>> are additive.
+>>
+>> Is there some kind of change I can make, that allows both to be
+>> exercised in CI? I don't think so, but please let me know if so.
+> 
+> Thank you for having checked. The conflict I had was with Alexandre's
+> patch 6/11 and your patch 7/12:
+> 
+>   https://lore.kernel.org/20261122213200.3207385-7-acassen@corp.free.fr
+>   https://lore.kernel.org/20261124221758.3230929-8-toddfreed@meta.com
+> 
+> You both adds entries in tcmsg in tc.yaml (which also caused conflicts
+> in pkt_cls.h, visible on IPRoute2 side).
+> 
+> I understand it is not conflicting in a way that series are not
+> compatible, but we still need to respect a certain order for the enum :)
+> 
+> How do you want to solve that? I guess you both don't want to wait and
+> are closed to the end? :)
+> 
+> Would it be OK if one sends a new version, and max a week later (or
+> earlier if a new version is required -> use pw-bot), the other one sends
+> his? That means I will have to update IPRoute2 each time, but that's OK
+> if you ping me on time.
+> 
+>>> Before sending a new version, please ping me to know what to put in
+>>> place there.
+>>
+>> Will do. There will be a v4 of this series in the next couple of days.
+> 
+> Thanks! But in this case, let's already drop this series from PW to
+> reduce the netdev maintainers queue:
+> 
+> pw-bot: cr
+> 
+> Cheers,
+> Matt
 
-Unmmapped events also pay an out-of-line RCU call and event->rb load per
-inactive event, and directly mmapped events update the userpage twice in
-perf_rotate_context() (here on INACTIVE -> ON, then again in
-group_set_inactive()).
-
-[ ... ]
-
-> @@ -3280,10 +3290,17 @@ static void __perf_event_enable(struct perf_event=
- *event,
-> =20
->  	/*
->  	 * If the event is in a group and isn't the group leader,
-> -	 * then don't put it on unless the group is on.
-> -	 */
-> -	if (leader !=3D event && leader->state !=3D PERF_EVENT_STATE_ACTIVE)
-> +	 * then don't put it on unless the group is on. If the leader
-> +	 * is INACTIVE (waiting for counters), match its state so the
-> +	 * sibling accrues enabled time with the group.
-> +	 */
-> +	if (leader !=3D event && leader->state !=3D PERF_EVENT_STATE_ACTIVE) {
-> +		if (leader->state =3D=3D PERF_EVENT_STATE_INACTIVE) {
-> +			perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);
-> +			perf_event_update_userpage(event);
-> +		}
->  		return;
-> +	}
-
-[Severity: Medium]
-Can perf_event_update_userpage() here nest with an NMI on a shared
-rb->user_page?
-
-event_function() holds ctx->lock with local IRQs disabled, but leaves the
-PMU enabled.  If an active sampling event on the same CPU shares event->rb
-via PERF_EVENT_IOC_SET_OUTPUT and overflows during this call, the nested
-perf_event_update_userpage() breaks the non-nestable userpg->lock seqlock:
-
-__perf_event_enable(sibling)
-  perf_event_update_userpage(sibling)
-    ++userpg->lock                       (odd)
-    <NMI>
-      x86_pmu_handle_irq()
-        x86_perf_event_set_period(active_ev)
-          perf_event_update_userpage(active_ev)
-            ++userpg->lock               <-- even while writing
-            ...
-            ++userpg->lock               (odd)
-    write time_enabled/time_running      <-- mixes sibling & active_ev
-    ++userpg->lock                       (even, torn fields published)
-
-Also, without the mmap_count check from event_set_inactive(), a redirected
-sibling unconditionally overwrites the active event's user_page.  Wrapping
-this in perf_pmu_disable()/perf_pmu_enable() and calling
-event_set_inactive(event) avoids both.
-
-[ ... ]
-
-> @@ -4156,29 +4174,38 @@ static int merge_sched_in(struct perf_event *even=
-t, void *data)
-
-[ ... ]
-
-> +	} else {
-> +		struct perf_cpu_pmu_context *cpc =3D this_cpc(event->pmu_ctx->pmu);
-> +
-> +		event->pmu_ctx->rotate_necessary =3D 1;
-> +		perf_mux_hrtimer_restart(cpc);
-> +
-> +		group_set_inactive(event);
-> +		list_add_tail(&event->active_list,
-> +			      &event->pmu_ctx->flexible_active);
->  	}
-
-[Severity: Medium]
-Does appending INACTIVE groups to flexible_active turn
-perf_adjust_freq_unthr_events() into an O(N) scan over all multiplexed
-groups on every timer tick?
-
-perf_event_task_tick() -> perf_adjust_freq_unthr_context() calls
-perf_adjust_freq_unthr_events(&pmu_ctx->flexible_active) in hardirq
-context under ctx->lock with the PMU disabled, and its loop continues past
-non-ACTIVE entries instead of stopping at the INACTIVE tail:
-
-kernel/events/core.c:perf_adjust_freq_unthr_events() {
-    ...
-	list_for_each_entry(event, event_list, active_list) {
-		if (event->state !=3D PERF_EVENT_STATE_ACTIVE)
-			continue;
-    ...
-}
-
-In addition, perf_pmu_ctx_is_active() checks
-!list_empty(&epc->flexible_active), so a pmu_ctx with only INACTIVE groups
-and no ACTIVE events now invokes perf_pmu_disable()/perf_pmu_enable() and
-scans the INACTIVE list on unthrottle ticks.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/6e0c4ab555fda856605=
-bd818854a6ef8ced4fcbd.1796323635.git.irogers@google.com?part=3D1
