@@ -1,100 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796291154;
-	b=0z43bYz4OGsogeCKRacS6sslnx/ZcDntTJ/YTBrRbsb8AlG8c3ZyXTpvjC3r/lYqFAaL
-	 Sd4s5z0SNnS47m75OOHlwgbwy4qCDyCW0+N0JyAHiy+NU1S0+4RLpQlPy0+IZJfvSFXtE
-	 EHm8X4aQxtZmPLA4NgVRSIG6uCbCAicqOaDt/p8qi9wiQ52FHTqQh/lzPrnkAuunhPpiH
-	 2aojfEMHwlFq0v3x/ks+pjU0VF47g0CEIMqIrwlQOpOUF89RGebR8IQMBShtasIlLFogY
-	 46I9Gw/lW6nkTE7EsGdpLkXNk30k1fJ3vCuxHsmQv0i1sXFOhnLNSSHoH/ydOOsFsSw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291154;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=2g1zq2pj/4D4nzouBhwIMU/qQIvpxzjGx5KfTtjCAtA=;
-	b=DoCZp8iHkbfDK/dMH8QS2jtDwYLkRvmvX1U1NGhaH6rSmeh7/On8ThLaem7IExj0J9XI
-	 Bfwaa3KRgGztZgZ22MF0oCTi2AjhDKdr3Pn3VS1yx3GNV0yeUTQ8kLMnHtN/ySQ/NP2uv
-	 BoT8z/GCA+HpO1kItXhIsU24+ir92B3IRPTeLseYhyjMc179N24qwfXwBTnVk6zo/ffTd
-	 R2uPNtiN+5mJoffcfraH028nPBMkzIdGhaRCa/NCJR3oYhFw31/DacmIixrUbGPdpOQim
-	 yP8Wh1k3roa4dcedJjEsTXI+bNqzrovklJfhGiKJNNVeL/OLfDj9xj3t/BM/h8jPEgQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LBBMrGQT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796291823;
+	b=WMlEsC6xxpQu5Hd6xrF9Ssq+F/Cia/Ia0xV8dsVkYax+nDmoHMNwziPYWn4A6hQItLGL
+	 Svqnnj5YX8Q8mKI3823JrsHiqG8gnGkVdY51DXBWbGhMgjzymqhQbbu2KdZRXZBIVVTmI
+	 IufPUsOkwxjkplUosnzpKB/oTB9itrkqas0kb6a0WjEm47/0gXVRBrOK2jW2HKgqDDgcd
+	 X+iXqd7DB8NNM/66Pd7cUbbbm3og+nOAwUSklvOiDKQThjtA/WHdcfdjR0TBlZy2AouTc
+	 9I+k9Pt46wJX6/CtBrPQN9NfpwQhuPsro8JwdyVpODYKkY80L+8l5oSH++Z39Xx37/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291823;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=l9NxrBgmHS6rm7EbVEbRdzjxIk56TUV1181jEpA+93g=;
+	b=NBNRlpOWS+CQyQ6JUEcywOIc5FpYtS53dO6hjPnAepdbkWS7cfn39V40FluM3xmhEKdc
+	 evuOPFXF7cref5pOeGZ/Y01rJ2a6xBakLE/1A5/j6yctv/9cyXFvWEADkTMUAjMl0/+iF
+	 Ul4tr5F/Olj+l4Rlg1W6FizDFBv88Qa1zyiK0bsMG4I8uT+CbzCmw6Q6hWo4nCCDmdF4b
+	 TpLUxfDTjJBLJyJGxzJvExBDb5vQOuXaI/Ufw45AzHK2XkHIdC7fxcR+W88rcz1ZqgkTT
+	 bUKM52UmAXc1tEc70xIxf8nUoXfcBjTOAc/l5sM+C3AR+s2uV3bPO3TNmMowRcVGbhg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlVcfZGa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D156C606A322
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 09:45:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D156C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCD4606A322;
+	Thu,  3 Dec 2026 09:57:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LBBMrGQT
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55b8cd4e2abso142505781cf.1
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 01:45:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796291153; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VO/Ul4A/lWLk6PJ9pabOKG2Au8/LsoMhUajUsHmg2CNmgIQ/tAEzcN4sG57CE/qnAl
-         ZezeqqfTzJABAWOALD0+CslnnRfHhAgg8/+UwmeI+ME7FZqbe/LdnG9bJffnkspffyaa
-         NhE3jTCvZUMzJXdmprefvDOgBmQdXH8yAPUyiT6AT0Q6/tt4BBLQT8xVE172wFTN5tOu
-         E5l+YkA6RG/OH7ZASEa8LFxRJEDN0F5f1jxa8TIYpryjvxhM1ILLIZiqvGaDv87LibJi
-         4vths5I653XVxWSm3+tmAWrzNibrHREoz2wtK+PmYidwhxIPXGWcvAXCwt0jbdSGj52r
-         lc/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=2g1zq2pj/4D4nzouBhwIMU/qQIvpxzjGx5KfTtjCAtA=;
-        fh=8dpo2eUdQdbh/ErsgAxCH8XlDgSWXufVgm0Ro5cZUdM=;
-        b=D2VLdaySpNXF2H7gAKd0M/FI9jWnyO1zxM1CQ9Mths7yTYb8ChHngXqPd9gBxC8Bxg
-         6Rz7OGWtzl6Ge9F2vTXXBzMFYzfHkwz+W8b8epkfVoumlzdRzTrtU54Bp13Wseog+slG
-         3K4j2TqrscSYTRXPrAT9nupDvRRcqGxMdSGE73+6wU0zqpmsVgvviLHR3y5wWa4NZSbo
-         IZWxjBI/rJ2EL/cOEP81JY0rXtlhysUbGqsuf4oup23b5h8QjXfbrISZdgVochvV+7tx
-         ZHYCgHikfoa2Wg97lA1LV/XBUqOptP2k16ixy94AXSRKE3XfGe4VbQy2ZqtdDF0wGl3O
-         CU/w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796291153; x=1796895953; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2g1zq2pj/4D4nzouBhwIMU/qQIvpxzjGx5KfTtjCAtA=;
-        b=LBBMrGQTlo+H7NO1/tZ7trVIXwax9iVaDoh1dMDZmHV3x5AvVS185o1cXsThndnid0
-         e//7qxrN6iL29odbz/U5ypkUuT2Zhm6RtYB0YqNq9Iebgi+R53J/Lh6AQG2rDQL8Ea9u
-         hf17HuqToN6/pz0p+fU9Hez9bL3XB/V50wTvZ9t0kXCuSUKRv/6zYYRjxfT5zde0QB8y
-         ok5z2APcIkcYj2ztjC0FMLWOSDs2jBrFkh1evrJAgNsqA2/AgLs7DcIBPmuo/qduLpu7
-         O/Fz0wieYeTm5Ig9kHwJKCxeuhXUAb935+lmtYSFxwigmmHP3ZXeHjuGgwbb8PjZDmWc
-         iCIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796291153; x=1796895953;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2g1zq2pj/4D4nzouBhwIMU/qQIvpxzjGx5KfTtjCAtA=;
-        b=L1tRjqNfnDGZDJEoMADQr5hgRjTVI78hLG+bdheuDjc5EwGgQT057Omwj1OCqpvrc3
-         TsIMevPxmmOhp7x1dEYyhi3hTDejtjan0OybdcfQN/W9LjpMuyS0cOWrQqVhHRtg2Y6/
-         YxMfA4yYfOUb3kpfI7azKPoWKnKK2N8B7dGEZwhfSX9JtIx8imj3DNEFOr/bXEaR4gun
-         tYHR+/RjQwIqia6WKty0wFiQoyfYpjqUjmdJ0MRuivnfakrNhKJpfvU7+VeCXECYGtcF
-         7XGTWBsrcez3oSnn+U0o7DOhvosqExd/XJK6A0DubpmTPxxRDKxhPJiU43KXM7GxBgwh
-         n0uQ==
-X-Forwarded-Encrypted: i=1; AL+hErHSp9j5JB+jf3MACJ0OlYdNoRAZZJhG+k1dfpgUYFeR49aRenOkjYKNgKFoG2qVQx6gZqg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/aZf6WEW00ztl4HIwZgkfMRbKWHenyKWmSMP7thK+5Eq5aj5VF
-	idWVAAhMNdrJFgSMSq1dvYBZeccwsGze7NRZr83htW72TNTinZblLT3qlhCJsqy3C1WMUvUMusN
-	0jxqLu5VhVWQx5FTigTz2z+3hnDgpsqU=
-X-Gm-Gg: AZFdTZeB6Zpj7BjtsiQDOaLDagkuUxSMYkLWvAZ260R9N5yt4Jtp8J3rSFnehHU4MOa
-	TlZ5A7/hZo3Kw3/C+GM3VQebclMMQm5779Zk1EB5ynaMtJLB2sUYWrU7f5/FEoxu/sIPLFFl1Yd
-	4sSetKllGvHl3kzL/BsBFr6UCIQnUQhdPw8/YQgFtKUzfHURUXjZeYhYJAw52jEyb4eLXzjs3Lr
-	S+UBzXAt1SYOCVruLQuubvuVIiMRHBN1DaY3OuMesvNCEI/Ioh4lHHaeyqegKOmnxxz2dbzAm7b
-	Tf2z9QImRXKow958/V5ZDl7tRsdMqd6FALASPetHfUpjvMeibBg6ISvrEOa8/GgBZcAjXKx0tBm
-	/TS/Figq+ILv7jcONuhJ84gcRmk+uQJasFq6lzyUo6Rpn7lVuh3zCQs49eQ==
-X-Received: by 2002:a05:622a:410b:b0:535:157b:ea22 with SMTP id
- d75a77b69052e-55d76ac5e33mr745111681cf.40.1796291152805; Thu, 03 Dec 2026
- 01:45:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlVcfZGa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B4001F00893;
+	Thu,  3 Dec 2026 09:56:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796291823;
+	bh=l9NxrBgmHS6rm7EbVEbRdzjxIk56TUV1181jEpA+93g=;
+	h=From:To:Cc:Subject:Date;
+	b=nlVcfZGa8bOQheDo3yqIgEr4URkEQzeotU+B7GJc44DU0cbJjNrT60Vhki/SbKjtx
+	 2LZGRA3zORge36FD4EfTH17MJjYpqxkEBWIuKDUxe0FP1uVtzsGqpSxd/cKxkoEfCL
+	 pCpjmo1XxAntnTer+yu5vJFXiHBqPFPnEtSgqMbRANLY9jiFAdjPZVKkG9J5WuiTFG
+	 Ef1k7wSMa3MGqrZ7IuCDJNSPLzd4o06hRwHUmPnoAtHdnaR+nc7VjhZySywI99K76A
+	 Y6a2u7qGT04RzlmYrGE6Oc/UG5s2yZfp7LlfnAh3IBejSEaiuHhlJ4TW+Tn5Re6RXp
+	 Sb3NHIVvukZdQ==
+From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
+To: Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	intel-wired-lan@lists.osuosl.org,
+	=?UTF-8?q?Cl=C3=A9ment=20Lecigne?= <clecigne@google.com>,
+	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>
+Subject: [PATCH net v3 0/4] xsk: Keep the shared info of zero-copy buffers in kernel memory
+Date: Thu,  3 Dec 2026 10:56:41 +0100
+Message-ID: <20261203095647.3448925-1-bjorn@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,228 +87,74 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201091256.3000677-1-zxyan0222@gmail.com> <179628935561.3146.10251855086500360375@kernel.org>
-In-Reply-To: <179628935561.3146.10251855086500360375@kernel.org>
-From: zhu xin <zxyan0222@gmail.com>
-Date: Thu, 3 Dec 2026 17:45:41 +0800
-X-Gm-Features: Aa3M54r8u6G-kQmkJtVfDzoOQpZ9jA1LCTsE387cNtID0tL8LCiHG8UbWAWeN5A
-Message-ID: <CAP7veT+axfduatj=4VHHNeeGbB=iJ+CL1i4fnJ0UTpkgWPt4KA@mail.gmail.com>
-Subject: Re: [PATCH net] net: stmmac: remove STMMAC_DOWN
-To: netdev-bot+sashiko@kernel.org
-Cc: maxime.chevallier@bootlin.com, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org, 
-	andrew+netdev@lunn.ch, Jose.Abreu@synopsys.com, mcoquelin.stm32@gmail.com, 
-	alexandre.torgue@foss.st.com, bigeasy@linutronix.de, clrkwllms@kernel.org, 
-	rostedt@goodmis.org, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org, 
-	john.fastabend@gmail.com, sdf@fomichev.me, 
-	linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev, 
-	bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi,
+A packet that AF_XDP receives in zero-copy mode over several buffers
+keeps its shared info, the fragment list and its count, in the UMEM,
+which userspace can write while the kernel uses it. A rewritten list
+or count makes the kernel read and write out of bounds.
 
-On Thu, Dec 3, 2026 at 5:15=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
-e:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 (1) =C2=B7 Medium: 1 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] A fatal error raised during the reset window can now be
->   consumed and its reset request silently dropped.
+Patch 4 moves the shared info into the buffer pool and lets the device
+write up to the end of each chunk. Patch 1 makes libeth count XSk
+XDP_TX buffers one by one, as it read the shared info at a later bulk
+flush. Patches 2 and 3 fix skb builders that relied on the old
+tailroom. The generic one sized the skb head from the frame size, and
+i40e, igb, igc and ixgbe read past the data.
 
-This is a known trade-off of removing STMMAC_DOWN.  For a persistent
-fault, the next error re-asserts the status and re-queues the service
-task, so the device recovers; only a single fault landing exactly in the
-narrow request_irq()..clear_bit(STMMAC_SERVICE_SCHED) window would strand
-the request, leaving the device down (not a panic) until a link event or
-an down/up.
+Sashiko found the issues [1], Clément the one of patch 2 earlier [2].
+Patch 3 was reproduced on igb in QEMU.
 
-The alternative fixes make it worse: re-checking STMMAC_RESET_REQUESTED
-and re-queuing the work (or clearing STMMAC_SERVICE_SCHED before the
-reset) turns a persistent fault into back-to-back dev_close()/dev_open()
-cycles that hold rtnl_lock across synchronize_net() almost continuously.
-The dropped-request window above is a much smaller cost than that.
+v3 was tested on igb and veth in QEMU, v2 also on virtio-net and on
+mlx5 hardware. None covers multi-buffer zero copy or the generic skb
+builder, so i40e, ice, idpf and gve are only build-tested. Intel
+folks, could you run your multi-buffer zero-copy tests on them?
 
->
-> Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but it can cause a
->   hang or use-after-free on driver removal.
+Maciej will send the ice fix that v2 mentioned. Thanks, Maciej!
 
-Since it's orthogonal to the interrupt-storm fix here, I'd rather address
-it in a separate patch than fold it into this one.
+Changes in v3:
+- Patch 2: describe the 2K chunk case and its impact (Sashiko)
+- Patch 4: give the shared info of the pool its own cache lines after
+  the data path members (Maciej)
+- Patch 4: say that backports need patches 1 to 3 (Sashiko)
+- Add Olek's acks, rebase on net
 
-Thanks,
-Zxyan
+Changes in v2:
+- New patches 2 and 3 (Sashiko, Clément)
+- Patches 1 and 4: kernel-doc, buffer flag and ordering fixes
+  (Sashiko)
+- Drop the selftest patch, it goes to net-next (Maciej)
 
->
-> --
->
-> net: stmmac: remove STMMAC_DOWN
->
-> This patch removes the STMMAC_DOWN state bit. That bit was only ever set
-> inside stmmac_reset_subtask(), around dev_close()/dev_open(). The interru=
-pt
-> handlers no longer return early during the reset window, and
-> stmmac_xdp_xmit() and stmmac_xsk_wakeup() test STMMAC_RESETING instead.
->
-> Link: https://lore.kernel.org/netdev/20240327110142.159851-1-cathy.cai@un=
-isoc.com/
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
-s/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > index a685ce4638f61..7f7be965604e0 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > @@ -337,8 +337,7 @@ static void stmmac_enable_all_queues(struct stmmac_=
-priv *priv)
-> >
-> >  static void stmmac_service_event_schedule(struct stmmac_priv *priv)
-> >  {
-> > -     if (!test_bit(STMMAC_DOWN, &priv->state) &&
-> > -         !test_and_set_bit(STMMAC_SERVICE_SCHED, &priv->state))
-> > +     if (!test_and_set_bit(STMMAC_SERVICE_SCHED, &priv->state))
-> >               queue_work(priv->wq, &priv->service_task);
-> >  }
->
-> [Severity: Medium]
-> Can a reset request raised during the reset window get lost here?
->
-> The commit message says stmmac_service_event_schedule() is "already
-> guarded by STMMAC_SERVICE_SCHED". However, that bit stays set for the who=
-le
-> reset, because stmmac_service_task() clears it only after
-> stmmac_reset_subtask() returns:
->
-> stmmac_service_task() {
->         stmmac_reset_subtask(priv);
->         clear_bit(STMMAC_SERVICE_SCHED, &priv->state);
-> }
->
-> With the STMMAC_DOWN early returns gone, stmmac_interrupt(),
-> stmmac_safety_interrupt() and (on GMAC4) stmmac_mac_interrupt() ->
-> stmmac_dma_err_interrupt() now run normally during that window.
->
-> In the dev_open() half, __stmmac_open() re-arms the safety features in
-> stmmac_hw_setup(). It then calls phylink_start() and stmmac_request_irq()
-> before dev_open() returns.
->
-> If an uncorrectable safety error or fatal DMA error fires after the IRQs
-> are requested, the handler consumes it. On XGMAC, dwxgmac3_handle_mac_err=
-()
-> writes the status back to clear it, and then:
->
-> stmmac_safety_feat_interrupt()
->   stmmac_global_err()
->     netif_carrier_off(priv->dev);
->     set_bit(STMMAC_RESET_REQUESTED, &priv->state);
->     stmmac_service_event_schedule()
->       test_and_set_bit(STMMAC_SERVICE_SCHED) returns 1, no queue_work()
->
-> stmmac_reset_subtask() already consumed STMMAC_RESET_REQUESTED with
-> test_and_clear_bit() before dev_close(), and nothing checks it again
-> afterwards. The hardware status has been cleared, so the IRQ doesn't fire
-> again.
->
-> Wouldn't this leave the MAC running after an uncorrectable fault with no
-> reset pending? If phylink had already resolved link-up, carrier also stay=
-s
-> off. dev_watchdog() doesn't call ndo_tx_timeout while carrier is off.
-> That means nothing seems to re-queue the service task until a link event
-> or an admin down/up.
->
-> A narrower form of this race existed before, between
-> clear_bit(STMMAC_DOWN) and clear_bit(STMMAC_SERVICE_SCHED). Before this
-> patch, though, the handlers did not touch latched errors during the rest
-> of the reset window.
->
-> Would it help to clear STMMAC_SERVICE_SCHED before calling
-> stmmac_reset_subtask()? Alternatively, the service task could check
-> STMMAC_RESET_REQUESTED again after clearing STMMAC_SERVICE_SCHED, and
-> requeue the work if it is set.
->
-> [ ... ]
->
-> > @@ -7527,9 +7506,6 @@ static void stmmac_reset_subtask(struct stmmac_pr=
-iv *priv)
-> >  {
-> >       if (!test_and_clear_bit(STMMAC_RESET_REQUESTED, &priv->state))
-> >               return;
-> > -     if (test_bit(STMMAC_DOWN, &priv->state))
-> > -             return;
-> > -
-> >       netdev_err(priv->dev, "Reset adapter.\n");
-> >
-> >       rtnl_lock();
-> > @@ -7537,10 +7513,8 @@ static void stmmac_reset_subtask(struct stmmac_p=
-riv *priv)
-> >       while (test_and_set_bit(STMMAC_RESETING, &priv->state))
-> >               usleep_range(1000, 2000);
-> >
-> > -     set_bit(STMMAC_DOWN, &priv->state);
-> >       dev_close(priv->dev);
-> >       dev_open(priv->dev, NULL);
-> > -     clear_bit(STMMAC_DOWN, &priv->state);
-> >       clear_bit(STMMAC_RESETING, &priv->state);
-> >       rtnl_unlock();
-> >  }
->
-> [Severity: High]
-> This isn't a bug introduced by this patch, but can this dev_open() run
-> on a netdev that is being unregistered?
->
-> stmmac_dvr_remove() doesn't cancel priv->service_task before teardown:
->
-> stmmac_dvr_remove() {
->         ...
->         unregister_netdev(ndev);
->         ...
->         phylink_destroy(priv->phylink);
->         ...
->         stmmac_mdio_unregister(ndev);
->
->         destroy_workqueue(priv->wq);
->         ...
-> }
->
-> stmmac_global_err() can queue the work in two ways:
->
->   - from an IRQ handler, before free_irq() runs in the unregister close
->     path
->   - from ndo_tx_timeout, just before unregister_netdev()
->
-> The worker then blocks in rtnl_lock() here.
->
-> Once unregister_netdev() drops RTNL in netdev_run_todo(), the worker
-> continues. Its dev_close() does nothing because IFF_UP is clear, and
-> dev_open() reaches __dev_open().
->
-> __dev_open() only checks netif_device_present(), and unregister doesn't
-> clear __LINK_STATE_PRESENT. So stmmac_open() runs: it connects the PHY,
-> requests IRQs and allocates DMA rings, and dev_activate() attaches qdiscs
-> that hold netdev references.
->
-> Depending on timing, couldn't this make netdev_wait_allrefs_any() wait
-> forever? Or could stmmac_dvr_remove() go on to phylink_destroy() and
-> stmmac_mdio_unregister() while the worker is still using priv->phylink?
-> destroy_workqueue() only drains the work after those calls.
->
-> The STMMAC_DOWN check removed above never covered this, since the bit was
-> only set inside this same function. Is a cancel_work_sync() on
-> priv->service_task needed before unregister_netdev()? Some other check
-> that stops the reset once the device is going away would also work.
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261201091256.3000677-1-zxyan0222%40gmail.com
+v2: https://lore.kernel.org/netdev/20261130123737.125432-1-bjorn@kernel.org/
+v1: https://lore.kernel.org/netdev/20261127142131.3527737-1-bjorn@kernel.org/
+
+[1] https://lore.kernel.org/netdev/179561567996.3135.9952128421877275714@kernel.org/
+[2] https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.com/
+
+Björn Töpel (4):
+  libeth: xsk: Count each XDP_TX buffer on its own
+  xdp: Size zero-copy skbs from the data, not the frame size
+  intel: Copy the exact length of XSk packets to skbs
+  xsk: Keep the shared info of zero-copy buffers in kernel memory
+
+ drivers/net/ethernet/intel/i40e/i40e_xsk.c   |  3 +-
+ drivers/net/ethernet/intel/igb/igb_xsk.c     |  3 +-
+ drivers/net/ethernet/intel/igc/igc_main.c    |  3 +-
+ drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c |  3 +-
+ include/net/libeth/tx.h                      |  8 ++--
+ include/net/libeth/xdp.h                     |  9 ++++-
+ include/net/libeth/xsk.h                     |  6 ++-
+ include/net/xdp.h                            | 32 +++++++++++++---
+ include/net/xdp_sock_drv.h                   | 26 +++----------
+ include/net/xsk_buff_pool.h                  |  2 +
+ net/core/filter.c                            |  2 +-
+ net/core/xdp.c                               | 40 ++++++++++++++------
+ net/xdp/xdp_umem.c                           |  3 +-
+ net/xdp/xsk_buff_pool.c                      | 20 ++++++----
+ 14 files changed, 97 insertions(+), 63 deletions(-)
+
+
+base-commit: 7c13d5d5afb4ba2e8634fe5aa0a9f2bca235cb4b
+-- 
+2.53.1-Meta
+
