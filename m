@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.168
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796278840;
-	b=xw+kUULLdIlLmJYqSUTOcOywINgPUgEuQZo9Poreokt65eKp4QoPXFFgPlkPMfXggD99
-	 pD6QBNT5jMUWGAjfkCqv/VO/FBvZcoo59ePxkPJGUXiTGRKv62oog8Z2XDdjNifNS+XF1
-	 QXv5IoBUNm7JTRSk4g42zWbx3RH0lHMUX31KMhH+9uiJ9mCODKpnoe/P6sbKWuJuCklxT
-	 FaIxZHe4/SLLN1Tg/K2Pc6Y0AyXGKfNokkoYaR4DXjPQ94sKG33BB/f9E7jvDyhkxwQBF
-	 CIhhdT4Ea8pS9Q21DxjFWeM8t3uay74flFacKDHycelMzfEz3gmazzBGzCslEzmq0/w==
+	t=1796280119;
+	b=r2LA7p0vL7oi+Q/zkUMdNm/yj1KOVBBGCttwEsJoHa0VjXhCRpuXeoZMpLr2SfrUFAI1
+	 gO6Arp/iOQ0yDjvYDITa/tEIlRt/fBWXlgPzRb3Xc0McJHqxpMevdDBtjuftSMs+XZsvN
+	 b/JymjXzH5pBhVXGIU0k7Jpg2UpWxvDxDTeNg/y0eowM16hRske6AUipKbivEcn4X7HHR
+	 OGNF2pQ00vqi0YlQjRaCs7ezAMuFlHDsdkBQevD2VVK3MFqkxIZZ6plh+IsDRseQSHEOD
+	 8JttxaDYM76EmEI4ANX3wmkmOpfJXAfr0Mj4SAX4QU3+dsPbinemoUpWr+XT923+VEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796278840;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4wM4SClIHtRioKm8aRF/rpvJgqupcVShASdGT30ym5I=;
-	b=DXGNe/z9wZhzwpNSnzBFLlqtZt3Jj8aVJ7u12yCNpGrbBLELSNPOjlOgwSFekRjyOwwI
-	 nYe6GVY0IpwneP35b/4FsX2U7uI1DnLGFxtoLcpwv11kJwEBLdMLlDfQuAPNbXvSbN0/D
-	 KD6uqz3Nule3FrB8TLnTo8SFIYR8+l++YQiesoBM6V3ev8t6sTTY48DOAlWBoOi1fUCSg
-	 Zxi1L3n8Z//FTJg8CZufFn/BtS+39aTPMpZ2DtCuKuSnWY3gO7DNaUBKS5gZ0Mx7dLoGI
-	 AsStmFVvAuiqzPfLnZHBgH4TQnvHVlfYZqJRzlpKV8cbqmssLoUvh66LXONZzulyetA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280119;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Gc9K21NLGpNHpQvg8ghxEr0IMIK29YcPJ2MyIRcSlj4=;
+	b=yziaz+q6SCuAcFR/ABepk/m7vl683/L8j2KFZP6jRRDaF6P03LP8KLBtu/9oW4jDo/fa
+	 SqM8usrtBsWfwxhfnsrbWwhjU4rYHCSGSo1OSZJQOGawAHHoNVnwxPXv+q+1umqD2JJwv
+	 kjZXKgGe2IrjJDtHtGiibxUgd3vjUEHv9WTyqNsrfUpiETgkQRM+MeFSnF0XBZkJ3qpdt
+	 qaYpRGI6ptyyptwlNT5QH2JJFvBj68u89tsfVINZJjr+IRkqaaCQsRiQcU9v73fU9jnvI
+	 BHlBUv8nXvUTaxRb5x2xDVE4fQZc7m2FcPJMjcOvcKki1I+3ngQ9V37z408ikEGQJcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Xwh1CeJ1;
-	arc=none smtp.remote-ip=91.218.175.168
-Received: from mta0.migadu.com (out-168.mta0.migadu.com [91.218.175.168])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzGo0tey;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84DD1606A322
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 06:20:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84DD1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D910C606A330
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 06:41:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Xwh1CeJ1
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Rld9UQfaFJS2TJYnzqybubmeKX+fAVWxWk56tCokxCY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796278837; v=1; x=1796883637;
- b=Xwh1CeJ1O2CVIYkFHLRzaBV0AewBzjH6zsxOozrZMqjhZ3QtbORroLzx6krrVRZ30RnPTTva
- QhGIs//6BnqcKtjB07KiW/YMlMR0n9eOTqSmrRyUldP4gB1YhqOGJTHbIveuHbZY3X6wnd+yVOQ
- VjrKEs7o13zqboN2FeQLJVLQ=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a837095c53da95cd;
-	Thu, 03 Dec 2026 06:20:33 +0000
-X-Mizu-Trace-ID: a837095c53da95cd
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <ff1ab41f-f6ec-49bb-90a1-5cfb9277f52b@linux.dev>
-Date: Thu, 3 Dec 2026 14:20:22 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzGo0tey
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CD981F00924
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 06:41:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796280119;
+	bh=Gc9K21NLGpNHpQvg8ghxEr0IMIK29YcPJ2MyIRcSlj4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=AzGo0teykz4qz+AkljG7mg091pTO72xOwCqYZGW2cQohUkp5MU86DHr4jLLZnJm6f
+	 tnSJsYp4s1pSQbFLysABHqqPq6wNXeT26L4uPTBoqB6ObaPyncRW1LwVf2S4NYXFYK
+	 BSv/uOsF3nihZ8+j/WNpRhRiPgbXNnb7Q73zlB7jWPQ+3TPwVki8rTP79FtlLmhhUU
+	 YXYJymVcT4wCHYmi2xuGyuGjIrSCT8sn7KZsZ7c2+alKkMoC34f3jujjU1wN3g9P/5
+	 xw/9wt9DBVfk18c4t0BfueD13mj0CBETYvHRGNYTtsH1JSusaEWWsyBgfmJtiai1mt
+	 nZI4iFkan0Bkw==
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-93f3c616c84so1057251985a.1
+        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 22:41:59 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEdDRe+N8gdH/2RHurHI4iEXGEwTt6Lt30MhWP+KtvtsMGxLRx+0pRvJ0Qv7y+c+EX78nY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Ume13LUia+ZxXArW/AM0aEUK+t8ZYi/CveL6zTNe8WaXaPAUv
+	6Vcxi0BBwYt86cuVPatq+ed9g70/1f7xrvYKFRQ9LgkX9sgk0/sspfvdRqJ2hta5JrM2pWOKQmP
+	8MR8NPcsrBECENOmDnR6EyyPoouZPS3I=
+X-Received: by 2002:a05:620a:72c6:20b0:949:bbc8:4965 with SMTP id
+ af79cd13be357-949bbc851b7mr5448041485a.60.1796280118513; Wed, 02 Dec 2026
+ 22:41:58 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,64 +59,87 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 1/4] bpf: Add log support for perf link_create
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- John Fastabend <john.fastabend@gmail.com>,
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
- James Clark <james.clark@linaro.org>, KP Singh <kpsingh@kernel.org>,
- Matt Bobrowski <matt@bobrowski.net>, Shuah Khan <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261202153739.57959-1-leon.hwang@linux.dev>
- <20261202153739.57959-2-leon.hwang@linux.dev>
- <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
-Content-Language: en-US
-From: Leon Hwang <leon.hwang@linux.dev>
-In-Reply-To: <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
+ <CAPhsuW6t--5o3e46-Jmmmhzo_nWQZBozXmiLjQOmvmO8ZYWFQQ@mail.gmail.com> <20261202225643.0004cfb1@pumpkin>
+In-Reply-To: <20261202225643.0004cfb1@pumpkin>
+From: Song Liu <song@kernel.org>
+Date: Wed, 2 Dec 2026 22:41:45 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW4xRuQBwV6vJB3NJ9j16nkzzAQUhCc_YPVWF9GGgmD=VQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qw8-Bp7v8ylApu1SOGFbXPrqcjRkX3pylXqS_2-pWG_dmnqxr70LRv-Jo
+Message-ID: <CAPhsuW4xRuQBwV6vJB3NJ9j16nkzzAQUhCc_YPVWF9GGgmD=VQ@mail.gmail.com>
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+To: David Laight <david.laight.linux@gmail.com>
+Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
+	bpf@vger.kernel.org, rostedt@goodmis.org, mark.rutland@arm.com, 
+	peterz@infradead.org, tglx@kernel.org, frederic@kernel.org, 
+	paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org, 
+	maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
+	chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, 
+	alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
+	ojeda@kernel.org, kernel-team@meta.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 3/12/26 09:40, Alexei Starovoitov wrote:
-> On Wed Dec 2, 2026 at 3:37 PM UTC, Leon Hwang wrote:
+Hi David,
+
+On Wed, Dec 2, 2026 at 3:56=E2=80=AFPM David Laight
+<david.laight.linux@gmail.com> wrote:
+>
+> On Wed, 2 Dec 2026 11:12:09 -0800
+> Song Liu <song@kernel.org> wrote:
 [...]
->> diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
->> index dff8a209875c..0fe900813581 100644
->> --- a/include/linux/trace_events.h
->> +++ b/include/linux/trace_events.h
->> @@ -781,7 +781,8 @@ trace_trigger_soft_disabled(struct trace_event_file *file)
->>  #ifdef CONFIG_BPF_EVENTS
->>  unsigned int trace_call_bpf(struct trace_event_call *call, void *ctx);
->>  unsigned int trace_call_bpf_faultable(struct trace_event_call *call, void *ctx);
->> -int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog *prog, u64 bpf_cookie);
->> +int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog *prog, u64 bpf_cookie,
->> +			       struct bpf_verifier_log *log);
-> 
-> This is not landable.
-> Don't you remember how netdev folks objected to such thing?
-> Same story here.
-> 
-Got it.
+> > To clarify, the motivation is not to trace functions marked with
+> > "inline". We observed the issue when we want to livepatch a
+> > function marked with "inline". If the function is actually inlined
+> > by the compiler, we will livepatch the callers of it, which works
+> > as-is. However, if the compiler decides not to inline this function,
+> > we need extra work for the livepatch (basically apply a bunch of
+> > s/inline/__always_inline/). This is not too difficult or too much
+> > work. However, I still don't think "inline" means "if not inlined,
+> > still not traceable/livepatchable".
+>
+> Well, the compiler can inline some (but not all) calls to a static
+> function and also inline calls to a non-static function.
+> So unless you force everything either noinline or always_inline
+> you'll always get multiple copies.
+> Not to mention the 'constprop' alternatives it can generate when one
+> argument is constant.
 
-Perf has no equivalent of netlink extack. I'd like to pass a 'const char
-**errmsg' to the perf attach helper, so it can return a static error
-msg. On failure, BPF_LINK_CREATE can write the msg to the log buffer if
-errmsg was set.
+Yes, it is possible that a function can be inlined at some call sites,
+but not at other callsites. This is very confusing for tracing. But
+this is not an issue for livepatch at all. The binary diff algorithm,
+used by kpatch-build and klp-build, can easily figure out which
+functions need patching. For example, we have func_a called by
+func_b and func_c, and it is inlined in func_b, but not in func_c.
+When we livepatch func_a, the algorithm knows we need to
+patch both func_a and func_b.
+
+With current code, if func_a is NOT marked as "inline", this
+livepatch works fine.  However, if func_a is marked as "inline",
+the not inlined version func_a is not ftraceable, and thus not
+livepatch-able. This is the issue we want to address in this set.
+
+IOW, with current code, the following livepatch works:
+
+static int func_a() { ... } /* we livepatch func_a */
+int func_b() { func_a(); } /* inlined by compiler */
+int func_c() { func_a(); } /* NOT inlined by compiler */
+
+But the following livepatch does NOT work:
+
+static int inline func_a() { ... } /* we livepatch func_a */
+int func_b() { func_a(); } /* inlined by compiler */
+int func_c() { func_a(); } /* NOT inlined by compiler */
+
+The compiler makes the same inlining decisions for both
+cases, but the "inline" annotation makes out of line func_a
+not livepatch-able, because "inline" includes "notrace" at
+the moment.
+
+Does this make sense?
 
 Thanks,
-Leon
-
+Song
