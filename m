@@ -1,45 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312693;
-	b=vc8SjCIm+ghqeHXB+7H8QLVdk2mE8cPYeT0PykBvoe4mIBZx8jfdzybRgyjZrq2F3FLL
-	 sLXa5H7BRRZA0TEzawPJD0AInKxEKhYG7i9h8Fsuvd66mRk/zo2NpBHsPVJyf4VTgD782
-	 ai8YLZRmy/mpDiJOTqiokwtI82dQfEdHcIepfI0BDPdiaXwJi4OWf2DY/rnDppG44qh8r
-	 JsVvVzxmZS9ioGC3B5xfw0Otl9KtEK+HjNaLTH46a7ZeHVBhCd84BTg9TaIzrJu0/z2uc
-	 JZKp3OtV4Jz5Y1iMJd375MF502JlNIT+bCE4DwLxYag1InhUp2Sf7THtWPVw1vvjdUg==
+	t=1796312786;
+	b=liJhCnpiAlkNMz3RAiyx0KzMdP+Yd3cut/Zsxqq6Ee1WkrWFT1NU4Ie69YSQsN7UamJV
+	 TAqh2aCLyKlCp+VljEgsN4d8QQSzyrsb1x05HbbQdFBL9gGe76hBMZZtRrcvAyvX8gz5O
+	 WBgPLEG6DXZWc/aEg4wvV51SZP60K79VJBGAsrbAUFfAqw48GJ/IpeupHOgSG9Pq99vVy
+	 egfqBrUpiM7237Ut5+Juem6ut6lF9CkYm7YFKJcElNsyQGhkDqS3Pb6FarIocrxpQXe36
+	 MuLqc4AcF3rNtUzbtjg3LFp3U9p2Uj21pPo38qoOeOe41KHi1AYM9Ut81jm9GEmYB9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312693;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=heoNqwTZa2zg1PrKSsOpQS/vs5/mLitgexatxR3Fx18=;
-	b=WVntMEBa85RAS9A255kqK2dXxrA5qW+WpTm4Sj12Aia1hIXxB/ZeJo/mHMWZhopbncQU
-	 AfyxCp4ft7iPyLAoWdPUfEAxHmNGSgP/+HScgOlUKrc58IDKqOEvMMpX0JV1iVVRWS1Ne
-	 V0NbnJXdAQHzF6C8kM/mKFW+8auBEJC5R5KZlaxbV6AF22p6evsQG6W1mlqj5FFkF9+Kk
-	 poMzjrWROmJbfCzRl/la+x7rny0e/tHXhZSmwNozN7ha3kwJqInjWLOkZIiUEdRgCbeiz
-	 nYJdxxWaeoT/viWoIAf5iFd1doNkSdhGkvOMQwImjIFi0kxFb5wa7yjm1BUEq/E2D5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312786;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=gpy3MIQhpw00PjQPkWLTH2sP0o1KNUpjxaQvEA65LFk=;
+	b=I0Rdo7/FZWwI7lqxN96CP6zy6HBkjgYKf7tGZhT/FarZaqJAHkQvhoyXHKi1N8Vpg7y3
+	 EhgGkUqEEoOxPgY7sWfn9EN5Uoza92ec2gnwlfetuKZ5FCVeEFlrJjNsp03zyczWTU0n3
+	 ynluu4Pp9syTfUbspC2xsdr7rv7r27PWlm8HImWzq7a6d6oftwrH3TsnFwFSNUdAWADt6
+	 7+Qnymc8GNV7OrOxZ4Al40bTI8jdGE0lsaUhfljSLAG9s3yHU4uppg2geIGq9ud66k9YD
+	 k4nA2saQRcFMa97VBYHK3PAIpYQmdnKOCHmtEo+amYmJUwz+hqNWpispDeJEFxrrvMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nha4X9s0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQMunK8j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60FCF606A322;
-	Thu,  3 Dec 2026 15:44:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C654B606A322
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 15:46:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nha4X9s0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CC281F00893;
-	Thu,  3 Dec 2026 15:44:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQMunK8j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CFD71F000C1;
+	Thu,  3 Dec 2026 15:46:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796312693;
-	bh=heoNqwTZa2zg1PrKSsOpQS/vs5/mLitgexatxR3Fx18=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Nha4X9s0ON2WdMJdlmEuqDizOOAdTxJfUZyJOta1v8eRSjpGL672swR1BRpqINkAY
-	 5rxYsTHBteQCY79BvcBvn9yP5Wms/f9trpv/6NlBex2R9yGoL+aw+6clPL0Vc/SbJ5
-	 u4jhLqrb0SYyXVS00uq0wMK4sitKpuCJIqmI44jN8zwc4RkZ9TiBsj36K/FGh9ltRV
-	 8J3QkaTXtciNFKWFdzIAMekULJRipHWdhYO9gp0uzfMryZ33s78i9KnQbHfhCQMmW4
-	 wGwyZF6Z9tsWyEculZ5T3DCG/1n87sdnAIDNYnr3qLxBOZDT1GKerudax9F3qbLhgA
-	 9oQ8YMjVuguLw==
-Content-Type: multipart/mixed; boundary="===============3647615335938575297=="
+	s=k20260515; t=1796312786;
+	bh=gpy3MIQhpw00PjQPkWLTH2sP0o1KNUpjxaQvEA65LFk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eQMunK8jhAcVlixUnR9pHs2wiixVLwIAnD9DFWbRmruAX1PftkWIN8D3NdC1Uydpe
+	 RL+1ar9S59WYrOGXlk1lsVOAOijTVWh8H1dMI1tS9rLkF0HCVINrvPtQWomqUaGGCQ
+	 Q4JdxYOgq/BDYYjOAsoEA1u3vGPkJOyz3gu/KGq8W5KorZ1WDbgHmuB26NPOQC7233
+	 yjVrsXvJGbFxFVKldjcg4DkRv0k9L5b7NDFHGHz1FdrlPzolRUjlBiql/fz3r86k84
+	 oEB1tHKa8icQEyinJoCUOeEKJeXIR3KDkzWmbgd+Oncdfw7Arc/h7invq8XIWcyUVd
+	 tZTEHckk2s7Fw==
+Message-ID: <sashiko-outbox-248144@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 1/4] blk-iocost: add BPF struct_ops cost model
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tao Cui" <cui.tao@linux.dev>
+Cc: bpf@vger.kernel.org, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com
+In-Reply-To: <20261203150338.2625598-2-cui.tao@linux.dev>
+References: <20261203150338.2625598-1-cui.tao@linux.dev>
+ <20261203150338.2625598-2-cui.tao@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 15:46:25 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -48,124 +60,97 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-Id: <76ee7f0cd787e3afcce95e7529d42ba30d4cd71071eb02dce7c43ea7018d955b@mail.kernel.org>
-In-Reply-To: <20261203150338.2625598-2-cui.tao@linux.dev>
-References: <20261203150338.2625598-2-cui.tao@linux.dev>
-Subject: Re: [PATCH v15 1/4] blk-iocost: add BPF struct_ops cost model support
-From: bot+bpf-ci@kernel.org
-To: cui.tao@linux.dev,tj@kernel.org,josef@toxicopanda.com,axboe@kernel.dk,ast@kernel.org,alexei.starovoitov@gmail.com
-Cc: cgroups@vger.kernel.org,linux-block@vger.kernel.org,linux-kernel@vger.kernel.org,bpf@vger.kernel.org,andrii@kernel.org,eddyz87@gmail.com,daniel@iogearbox.net,linux-kselftest@vger.kernel.org,cui.tao@linux.dev,cuitao@kylinos.cn,ameryhung@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Thu,  3 Dec 2026 15:44:51 +0000 (UTC)
 
---===============3647615335938575297==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 12 potential
+issues to consider:
+- [High] blk-iocost: ioc_bpf_reg() drops bdev before unlocking mutex and
+  unfreezing q
+- [High] blk-iocost: missing single-attach guard on ops->bdev causes
+  leak and UAF
+- [High] blk-iocost: ioc_rqos_done_bio() clamp breaks wraparound and
+  races with resets
+- [Medium] blk-iocost: iocg_model_switch_reset() collapses non-debtor
+  inuse via last_inuse
+- [Medium] blk-iocost: ioc_cost_model_write() resets before freeze and
+  model update
+- [Medium] blk-iocost: unvalidated ops->name and ignored uops->bdev in
+  ioc_bpf_init_member()
+- [Medium] blk-iocost: kzalloc() failure in ioc_rqos_exit() skips BPF
+  link detach
+- [Medium] blk-iocost: ioc_cost_model_prfill() still prints ctrl=3D for
+  BPF models
+- [Medium] blk-iocost: ioc_bpf_reg() freezes queue before waiter reset
+  and checks
+- [Low] blk-iocost: commit message inaccurately claims -EOPNOTSUPP on
+  model removal
+- [Low] blk-iocost: sparse __rcu mismatches and redundant ifdef in
+  prfill/detach
+- [Low] blk-iocost: commit message claims bogus -EOPNOTSUPP rejection on
+  removal
+It also noticed 1 related pre-existing issue this patch does not
+introduce:
+- [High] blk-iocost: torn 64-bit reads of ioc->params in
+  calc_vtime_cost_builtin() [4]
+--
 
-> blk-iocost: add BPF struct_ops cost model support
+commit 8a71f60b071c249d3ca5b8b9aaa88e3dcad5402e
+Author: Tao Cui <cuitao@kylinos.cn>
 
-TL;DR:
-- ioc_bpf_reg() may overwrite shared ops->bdev on re-attach after device
-  removal, possibly causing use-after-free of freed map/link
-- done_bio clamp can under-credit done_vtime, stalling iocg, and affects
-  non-BPF users
-- Commit message -EOPNOTSUPP claim, a misleading comment and an __rcu
-  annotation are nits
+blk-iocost: add BPF struct_ops cost model support
 
-> blk-iocost: add BPF struct_ops cost model support
->
-> iocost prices IO with a linear model derived from a handful of
-> device parameters. The real cost of an IO depends on device
-> internals the formula cannot capture and the right formula is
-> device specific. This lets a BPF program take over pricing for
-> a device so that the model can be adapted to it without
-> rebuilding the kernel.
->
-> Attaching an iocost_model_ops struct_ops binds the model to one
-> device: each device has at most one attached model, and
-> attaching switches the device's pricing to it while io.cost.qos
-> keeps controlling whether the device is throttled at all. The
-> attached model also resets the per-iocg accounting, dropping
-> what was priced under the builtin model. "model=linear" and
-> "model=bpf" select between the attached model and the builtin
-> one across io.cost.model writes, and the model steps down when
+This commit adds BPF struct_ops support (iocost_model_ops) so a BPF
+program can price IOs for a block device under blk-iocost and switch
+between the attached BPF model and the builtin linear model via
+io.cost.model.
+
+> and the model steps down when
 > the struct_ops link is deleted or the device is removed, at
 > which point the device reverts to the builtin model; a device
 > with no attached model rejects removal with -EOPNOTSUPP.
-> Attaching does not enable the controller.
->
-> Switching between the builtin and a BPF model changes the
-> pricing, and debts, delays and waiters priced by the previous
-> model would keep the cgroup near-stalled while they pay back.
-> The accounting therefore starts fresh on a switch: debts and
-> delays are dropped, waiters are released without being charged,
-> and vtime snaps to the activation target. Leaving a BPF model
-> waits for an RCU grace period first so every bio it priced has
-> finished accounting; the reset runs only when the model is
-> still selected, and in-flight payoffs are clamped to vtime so
-> stale costs cannot push done_vtime past it.
->
-> The model cannot go away while it is pricing: the bdev
-> reference from .reg() pins the queue until .unreg() drops it, so
-> the queue stays reachable even after del_gendisk() has unhashed
-> the bdev, and the link holds the model until .unreg() has run,
-> so iocost keeps no reference of its own. ioc_rqos_exit() ejects
-> through a work item because it runs under rq_qos_mutex; the
-> eject holds the link against a concurrent close. Models
-> without calc_cost or with zero or out-of-range transfer
-> coefficients are rejected when attached.
->
-> The kernel keeps no per-cgroup state for the model; models
-> which need per-cgroup data keep it in their own maps, created
-> and freed with the cgroups. Without CONFIG_BLK_CGROUP_IOCOST_BPF
-> the struct_ops is not built and the builtin model is the only
-> choice.
->
-> Suggested-by: Tejun Heo <tj@kernel.org>
-> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
-> Acked-by: Alexei Starovoitov <ast@kernel.org>
->
 
-The commit message says "a device with no attached model rejects removal
-with -EOPNOTSUPP".  Which code does this?
-
-I couldn't find a removal or detach request in the patch.  io.cost.model
-accepts only ctrl=, model=linear, model=bpf and the coefficient tokens, and
-ioc_bpf_unreg() returns void.  The only -EOPNOTSUPP returns added are attach
-failures in ioc_bpf_reg():
-
-    if (!link)
-        return -EOPNOTSUPP;
-    ...
-    if (bdev_is_partition(bdev) || !queue_is_mq(q)) {
-        blkdev_put_no_open(bdev);
-        return -EOPNOTSUPP;
-    }
-
-The nearest real case, writing "model=bpf" to a device with no attached
-model, fails with -EINVAL in ioc_cost_model_write():
-
-    else if (!strcmp(buf, "bpf") && ioc_bpf_attached(ioc))
-        model = ioc_bpf_attached(ioc);
-    else
-        goto out_parse;
-
-Should this sentence be dropped, or changed to say that model=bpf is
-rejected with -EINVAL while no model is attached?
-
-The commit message also says "in-flight payoffs are clamped to vtime so
-stale costs cannot push done_vtime past it".  See the ioc_rqos_done_bio()
-comment below for why that premise looks incorrect.
+[Severity: Low]
+Is the last clause accurate?  Both ioc_rqos_exit() and ioc_bpf_unreg()
+return void, and writing "model=3Dbpf" to io.cost.model without an
+attached model returns -EINVAL rather than -EOPNOTSUPP.  -EOPNOTSUPP is
+only returned by ioc_bpf_reg() for non-link registration, partitions,
+or non-mq queues, and by ioc_cost_model_write() for non-mq queues.
 
 > diff --git a/block/blk-iocost.c b/block/blk-iocost.c
+> index 0ffe34bd95b73..49622bf69fe35 100644
+> --- a/block/blk-iocost.c
+> +++ b/block/blk-iocost.c
 
 [ ... ]
 
-> @@ -2923,8 +3139,24 @@ static void ioc_rqos_done_bio(struct rq_qos *rqos, struct bio *bio)
+> @@ -2599,7 +2725,7 @@ static u64 adjust_inuse_and_calc_cost(struct ioc_gq=
+ *iocg, u64 vtime,
+>  }
+> =20
+>  static void calc_vtime_cost_builtin(struct bio *bio, struct ioc_gq *iocg,
+> -				    bool is_merge, u64 *costp)
+> +				    u64 calc_flags, u64 *costp)
 >  {
->  	struct ioc_gq *iocg = blkg_to_iocg(bio->bi_blkg);
->  
+>  	struct ioc *ioc =3D iocg->ioc;
+>  	u64 coef_seqio, coef_randio, coef_page;
+
+[Severity: High]
+This problem wasn't introduced by this patch, but on 32-bit
+architectures can calc_vtime_cost_builtin() and
+calc_size_vtime_cost_builtin() suffer torn 64-bit reads of
+ioc->params.lcoefs[] [4]?
+
+Both functions read the u64 coefficients locklessly while a concurrent
+io.cost.model write updates them.  On 32-bit systems that split u64
+loads into two 32-bit reads, combining halves from old and new values
+can produce a huge corrupted cost and stall cgroup I/O.
+
+[ ... ]
+
+> @@ -2923,8 +3139,24 @@ static void ioc_rqos_done_bio(struct rq_qos *rqos,=
+ struct bio *bio)
+>  {
+>  	struct ioc_gq *iocg =3D blkg_to_iocg(bio->bi_blkg);
+> =20
 > -	if (iocg && bio->bi_iocost_cost)
 > -		atomic64_add(bio->bi_iocost_cost, &iocg->done_vtime);
 > +	if (iocg && bio->bi_iocost_cost) {
@@ -179,8 +164,8 @@ comment below for why that premise looks incorrect.
 > +		 * excess is priced by a model that no longer exists and is
 > +		 * what the reset drops.
 > +		 */
-> +		u64 vtime = atomic64_read(&iocg->vtime);
-> +		u64 vdone = atomic64_read(&iocg->done_vtime);
+> +		u64 vtime =3D atomic64_read(&iocg->vtime);
+> +		u64 vdone =3D atomic64_read(&iocg->done_vtime);
 > +
 > +		atomic64_add(min(bio->bi_iocost_cost,
 > +				 vtime - min(vtime, vdone)),
@@ -188,166 +173,315 @@ comment below for why that premise looks incorrect.
 > +	}
 >  }
 
-Can the premise of this clamp actually occur?  iocg_model_switch_reset()
-moves both counters by the same delta:
+[Severity: High]
+Does this clamp break wraparound and race with
+iocg_model_switch_reset()?
 
-    atomic64_add(vtarget - vtime, &iocg->vtime);
-    atomic64_add(vtarget - vtime, &iocg->done_vtime);
+Every vtime shift in blk-iocost (including iocg_model_switch_reset())
+adds the same delta to both iocg->vtime and iocg->done_vtime, so an
+unconditional atomic64_add() already preserves (vtime - done_vtime) mod
+2^64 and cannot push done_vtime past vtime.
 
-iocg_activate(), hweight_after_donation() and the debt payoff in
-iocg_kick_waitq() also move both counters together, so (vtime - done_vtime)
-should still equal the cost of the bios in flight and each completion can
-add its full bi_iocost_cost.  Bios released by iocg_release_waiters() or
-charged as debt are never committed, so their bi_iocost_cost stays 0.
+With unsigned min(vtime, vdone), when vtarget =3D now.vnow -
+ioc->margins.target wraps below 0 near boot (or on 64-bit wraparound),
+done_vtime sits near U64_MAX while committed bios advance vtime past 0.
+min(vtime, vdone) then returns vtime, making the clamp 0 and dropping
+every completion payoff so iocg_is_idle() never returns true and the
+cgroup can never deactivate.
 
-The clamp also reads vtime and done_vtime as two separate lockless loads.
-Can it under-credit a bio when a writer lands between them?  For example,
-with one bio in flight with cost 10, vtime=1000 and done_vtime=990, the
-completion reads vtime=1000.  Then hweight_after_donation() discards an
-excess of 500, so vtime=1500 and done_vtime=1490.  The completion reads
-done_vtime=1490 and computes min(10, 1000 - min(1000, 1490)) = 0, leaving
-done_vtime 10 behind vtime permanently.
+It also races with iocg_model_switch_reset() while the queue is
+unfrozen:
 
-A similar loss can happen while iocg_model_switch_reset() runs, since it
-lowers vtime before it lowers done_vtime when vtime > vtarget, and a
-completion between the two adds sees vtime < vdone and adds 0.
+CPU0                              CPU1
+iocg_model_switch_reset()
+  atomic64_add(vtarget - vtime,
+               &iocg->vtime)
+                                  ioc_rqos_done_bio()
+                                    reads vtime < vdone
+                                    adds 0  <-- payoff dropped
+  atomic64_add(vtarget - vtime,
+               &iocg->done_vtime)
 
-Plain min() on wrapping u64 vtime values is also not wrap-safe, unlike the
-time_after64()/time_before64() comparisons used elsewhere in the file.  A
-bio in flight when vtime wraps gets 0 credit.
-
-Nothing closes the gap afterwards, because later adjustments shift both
-counters equally.  iocg_is_idle() checks done_vtime != vtime, so the iocg is
-never deactivated and the period timer never stops.  ioc_timer_fn() also
-counts a phantom inflight_us for it and, when rpct/wpct QoS is configured,
-counts it in nr_lagging each period, which prevents vrate from rising.
-
-The clamp is not under CONFIG_BLK_CGROUP_IOCOST_BPF, so it affects iocost
-users who never attach a BPF model.  Should the clamp be dropped and the
-unconditional atomic64_add(bio->bi_iocost_cost, &iocg->done_vtime) kept?
-The comment and the commit message sentence would need correcting as well.
+Two concurrent completions can also observe the same headroom and push
+done_vtime past vtime (underflowing vtime - vdone in ioc_timer_fn()),
+and the two extra atomic64_read() calls add cacheline traffic to every
+bio completion even without BPF.  Dropping the clamp fixes all of
+these.
 
 [ ... ]
 
-> @@ -2980,10 +3212,105 @@ static void ioc_rqos_queue_depth_changed(struct rq_qos *rqos)
->  	spin_unlock_irq(&ioc->lock);
->  }
->  
-> +#ifdef CONFIG_BLK_CGROUP_IOCOST_BPF
-> +/* Called by .unreg and by device removal, whichever is first. */
-> +struct ioc_bpf_detach {
-> +	struct work_struct	work;
-> +	struct bpf_link		*link;
-> +};
-
-This comment doesn't seem to match the code.  struct ioc_bpf_detach and
-ioc_bpf_detach_workfn() are used only on device removal: ioc_rqos_exit()
-allocates and queues them, and .unreg never does.
-
-If the comment refers to ioc_detach_model(), that function has a single
-caller, ioc_bpf_unreg().  On removal, ioc_rqos_exit() queues the work, which
-calls .unreg, and ioc_bpf_unreg() then finds q_to_ioc() == NULL and skips
-ioc_detach_model().  Could the comment be updated to describe the actual
-teardown ordering?
+> @@ -2980,10 +3212,105 @@ static void ioc_rqos_queue_depth_changed(struct =
+rq_qos *rqos)
 
 [ ... ]
 
-> @@ -3535,14 +3862,37 @@ static u64 ioc_cost_model_prfill(struct seq_file *sf,
+> +	if (ioc->attached_link) {
+> +		struct bpf_link *link =3D bpf_link_inc_not_zero(ioc->attached_link);
+> +		struct ioc_bpf_detach *d;
+> +
+> +		/* the closing link detaches through its own path */
+> +		if (!IS_ERR_OR_NULL(link)) {
+> +			d =3D kzalloc(sizeof(*d), GFP_NOIO);
+> +			if (d) {
+> +				d->link =3D link;
+> +				INIT_WORK(&d->work, ioc_bpf_detach_workfn);
+> +				queue_work(system_wq, &d->work);
+> +			} else {
+> +				/*
+> +				 * allocation failed: the eject is deferred
+> +				 * to the link's close path, which drops
+> +				 * the references through .unreg
+> +				 */
+> +				bpf_link_put(link);
+> +			}
+> +		}
+> +	}
+
+[Severity: Medium]
+If kzalloc() fails here, does skipping link->ops->detach() leave a
+pinned or polled link stuck indefinitely?
+
+Userspace waiting on poll() for EPOLLHUP or keeping the link pinned in
+bpffs will never observe device removal, and ops->bdev will keep the
+deleted gendisk and request_queue pinned until the link is manually
+destroyed.  Pre-allocating struct ioc_bpf_detach in ioc_bpf_reg() would
+make teardown infallible.
+
 [ ... ]
+
+> @@ -3535,14 +3862,37 @@ static u64 ioc_cost_model_prfill(struct seq_file =
+*sf,
+>  		return 0;
+> =20
+>  	spin_lock_irq(&ioc->lock);
+> -	seq_printf(sf, "%s ctrl=3D%s model=3Dlinear "
+> +	seq_printf(sf, "%s ctrl=3D%s ", dname,
+> +		   ioc->user_cost_model ? "user" : "auto");
+
+[Severity: Medium]
+As reported by Tejun Heo on RFC v14 [1], should ctrl=3D be omitted when a
+BPF model is selected?  Printing it unconditionally emits "<dev>
+ctrl=3Dauto model=3Dbpf name=3D<name>", which contradicts the documented
+format showing only model=3Dbpf and name=3D.
+
 > +#ifdef CONFIG_BLK_CGROUP_IOCOST_BPF
 > +	{
 > +		const struct iocost_model_ops __rcu *ops;
 > +
 > +		rcu_read_lock();
-> +		ops = rcu_dereference(ioc->bpf_model);
+> +		ops =3D rcu_dereference(ioc->bpf_model);
 > +		if (ops)
-> +			seq_printf(sf, "model=bpf name=%.*s\n",
+> +			seq_printf(sf, "model=3Dbpf name=3D%.*s\n",
 > +				   (int)sizeof(ops->name), ops->name);
+> +		else
+> +			seq_printf(sf, "model=3Dlinear "
 
-Is the __rcu annotation on this local correct?  rcu_dereference() returns a
-plain kernel pointer, so with CONFIG_BLK_CGROUP_IOCOST_BPF=y sparse should
-report an address-space mismatch on the assignment and a noderef dereference
-at ops->name.  The local should probably be
-"const struct iocost_model_ops *ops".
-
-Since ioc->lock is already held here, would
-"const struct iocost_model_ops *ops = ioc_bpf_model(ioc);" work instead?
-ioc_bpf_model() already does rcu_dereference_check(..., lockdep_is_held(&ioc->lock))
-and has a NULL-returning stub when CONFIG_BLK_CGROUP_IOCOST_BPF is off.
-That would drop the extra RCU section and the duplicated seven-coefficient
-seq_printf() in the #ifdef/#else.
+[Severity: Low]
+As reported by Tejun Heo on RFC v7 [2], can this use ioc_bpf_model(ioc)
+directly instead of the #ifdef block and duplicated linear
+seq_printf()?  Declaring local ops as __rcu and dereferencing ops->name
+also triggers sparse address-space and noderef warnings; similarly,
+ioc_detach_model() compares ioc->bpf_model =3D=3D ops directly without
+rcu_access_pointer() or ioc_bpf_model().
 
 [ ... ]
 
-> @@ -3703,6 +4142,205 @@ static struct blkcg_policy blkcg_policy_iocost = {
-> +static int ioc_bpf_reg(void *kdata, struct bpf_link *link)
-> +{
-> +	struct iocost_model_ops *ops = kdata;
+> @@ -3573,15 +3923,68 @@ static const match_table_t i_lcoef_tokens =3D {
 
 [ ... ]
 
+> +		/*
+> +		 * The payoff paths normally restore inuse when the debt
+> +		 * drains; restore it here since the state is dropped
+> +		 * wholesale.
+> +		 */
+> +		propagate_weights(iocg, iocg->active,
+> +				  iocg->last_inuse ?: iocg->weight, true, &now);
+
+[Severity: Medium]
+Does this collapse inuse to 1 for healthy, debt-free cgroups that
+previously paid off debt?
+
+When iocg_pay_debt() restores normal weight after debt drains,
+__propagate_weights() saves the pre-update inuse (1) into
+iocg->last_inuse.  Unconditionally passing iocg->last_inuse here drops
+a non-debtor's inuse back to 1 and starves its I/O share; restoring
+from last_inuse should only run when abs_vdebt was non-zero.
+
+[ ... ]
+
+> @@ -3632,35 +4034,72 @@ static ssize_t ioc_cost_model_write(struct kernfs=
+_open_file *of, char *input,
+
+[ ... ]
+
+> +	/*
+> +	 * Reset before freezing: the waiters queued with the old prices
+> +	 * are released here, so freezing the queue below no longer waits
+> +	 * on them.
+> +	 */
+> +	if (switch_model) {
+> +		spin_lock_irq(&ioc->lock);
+> +		iocg_model_switch_reset(ioc);
+> +		spin_unlock_irq(&ioc->lock);
+> +	}
+> +
+> +	memflags =3D blk_mq_freeze_queue(q);
+> +	blk_mq_quiesce_queue(q);
+> +
+> +	spin_lock_irq(&ioc->lock);
+>  	if (user) {
+>  		memcpy(ioc->params.i_lcoefs, u, sizeof(u));
+>  		ioc->user_cost_model =3D true;
+>  	} else {
+>  		ioc->user_cost_model =3D false;
+>  	}
+> +	if (!(switch_model && old_model))
+> +		ioc_bpf_model_set(ioc, model);
+>  	ioc_refresh_params(ioc, true);
+>  	spin_unlock_irq(&ioc->lock);
+
+[Severity: Medium]
+Can old-model debt, delays, and waiters re-accumulate between
+iocg_model_switch_reset() and blk_mq_freeze_queue(q)?
+
+On a linear-to-bpf switch, ioc->bpf_model is still NULL during that
+gap, so concurrent bio submissions and merges keep pricing under the
+linear model, can re-queue waiters (stalling the queue freeze), and
+leave linear-priced abs_vdebt and delay intact after the BPF model is
+installed.  The same window applies when switching from bpf to linear
+with new coefficients before ioc->params.i_lcoefs is updated.  Running
+iocg_model_switch_reset() again under ioc->lock after freezing and
+updating the model would close this gap.
+
+[ ... ]
+
+> @@ -3703,6 +4142,205 @@ static struct blkcg_policy blkcg_policy_iocost =
+=3D {
+
+[ ... ]
+
+> +	/* the order of ioc_qos_write() */
+> +	memflags =3D blk_mq_freeze_queue(q);
+> +	mutex_lock(&q->rq_qos_mutex);
+> +
+> +	ret =3D -ENODEV;
+> +	if (!disk_live(bdev->bd_disk))
+> +		goto out;
+> +
+> +	ioc =3D q_to_ioc(q);
+> +	if (!ioc) {
+> +		ret =3D blk_iocost_init(bdev->bd_disk);
+> +		if (ret)
+> +			goto out;
+> +		ioc =3D q_to_ioc(q);
+> +	}
+> +
 > +	if (ioc->attached) {
-> +		ret = -EBUSY;
+> +		ret =3D -EBUSY;
 > +		goto out;
 > +	}
 
+[Severity: Medium]
+Does freezing the queue here stall both the disk and global BPF
+struct_ops operations on old-model waiters?
+
+bpf_struct_ops_link_create() holds the kernel-wide update_mutex across
+st_ops->reg(), and bio submitters sleeping on iocg->waitq in
+ioc_rqos_throttle() hold q->q_usage_counter.  Calling
+blk_mq_freeze_queue(q) before checking disk_live() or ioc->attached and
+before releasing waiters via iocg_model_switch_reset() forces the
+freeze (and all unrelated struct_ops operations) to wait until
+throttled cgroups drain their old-model debt.  Taking q->rq_qos_mutex
+first and only freezing when !ioc needs one-time blk_iocost_init()
+would avoid this.
+
 [ ... ]
 
-> +	ops->bdev = bdev;
-> +	ret = 0;
+> +	ops->bdev =3D bdev;
+> +	ret =3D 0;
 > +	goto done;
 
-ops->bdev is per-attachment state stored in the struct_ops map value, but
-every link created from that map shares the same kdata pointer.  Can
-ioc_bpf_reg() overwrite an already-set ops->bdev?
+[Severity: High]
+As reported by bot+bpf-ci@kernel.org on RFC v7 [3], does overwriting
+ops->bdev without guarding against multiple links on the same
+struct_ops map leak bdev references and cause a use-after-free?
 
-bpf_struct_ops_valid_to_reg() checks only the map type, BPF_F_LINK and READY
-state, so several links on one BPF_F_LINK map are allowed.  The
-ioc->attached -EBUSY check rejects a second link only while the first is
-still attached to the same live ioc.
+BPF_F_LINK struct_ops maps remain in BPF_STRUCT_OPS_STATE_READY after
+link creation, so userspace can create multiple links sharing the same
+kvalue.data (ops).  When a removed disk's dev_t is reused before
+ioc_bpf_detach_workfn() runs .unreg():
 
-On device removal there is a window.  ioc_rqos_exit() only queues the eject
-work, and skips the eject entirely if kzalloc(GFP_NOIO) fails.  Until the
-work runs, link1 is still registered and ops->bdev still holds B1.  If the
-same dev_t comes back (for example LOOP_CTL_REMOVE followed by LOOP_CTL_ADD
-of the same index) and the same map is attached again:
+CPU0 (link1 / disk1)              CPU1 (link2 / disk2, same dev_t)
+del_gendisk(disk1)
+  ioc_rqos_exit()
+    queue_work(detach_workfn)
+                                  ioc_bpf_reg(ops, link2)
+                                    ioc2->attached =3D ops
+                                    ops->bdev =3D bdev2  <-- leaks bdev1
+ioc_bpf_unreg(ops, link1)
+  bdev =3D ops->bdev (bdev2)
+  ioc2->attached_link !=3D link1
+  ops->bdev =3D NULL
+  blkdev_put_no_open(bdev2)
+                                  ioc_bpf_unreg(ops, link2)
+                                    if (!bdev) return  <-- skips detach
+                                  frees ops & link2
+                                  I/O on disk2 -> ops->calc_cost()
+                                    <-- use-after-free
 
-link2 reg:
-    blkdev_get_no_open(X) -> B2
-    q_to_ioc(q2) == NULL -> blk_iocost_init()
-    ioc2->attached = ops, ioc2->attached_link = link2
-    ops->bdev = B2          /* B1 reference leaked */
+Because bpf_struct_ops_map_link_dealloc() also calls .unreg() without
+update_mutex, concurrent link1 close and link2 registration on
+different queues race directly on ops->bdev.
 
-eject work:
-    ioc_bpf_detach_workfn() -> bpf_struct_ops_map_link_detach(link1)
-      -> ioc_bpf_unreg(ops, link1)
-        bdev = ops->bdev (B2); ioc2->attached_link != link1, no detach
-        ops->bdev = NULL; blkdev_put_no_open(B2)  /* drops link2's ref */
+> +out:
+> +	blkdev_put_no_open(bdev);
+> +done:
+> +	mutex_unlock(&q->rq_qos_mutex);
+> +	blk_mq_unfreeze_queue(q, memflags);
+> +	return ret;
+> +}
 
-link2 close:
-    bpf_struct_ops_map_link_dealloc() -> ioc_bpf_unreg(ops, link2)
-      bdev == NULL -> return, ioc_detach_model() never runs
-      bpf_map_put() -> map freed, kfree(st_link)
+[Severity: High]
+Can jumping to out: cause a use-after-free on q by dropping bdev before
+unlocking q->rq_qos_mutex and unfreezing the queue?
 
-After that, ioc2->attached and ioc2->bpf_model still point into the freed
-map, so calc_vtime_cost() calls model->calc_cost() through freed memory.
-ioc2->attached_link points at the freed link, so a later removal of the
-disk does bpf_link_inc_not_zero() on freed memory in ioc_rqos_exit().
+When a concurrent del_gendisk() and put_disk() trigger the !disk_live()
+check, ioc_bpf_reg() can hold the final reference to bdev.
+blkdev_put_no_open(bdev) then synchronously runs put_device() ->
+disk_release() -> blk_put_queue() -> blk_free_queue(q), which calls
+blk_mq_release(q), unregisters the still-held freeze lockdep keys, and
+schedules RCU freeing of q while ioc_bpf_reg() is in sleepable context
+before mutex_unlock() and blk_mq_unfreeze_queue() touch q.  Unlocking
+and unfreezing should happen before blkdev_put_no_open(bdev).
 
-hid_bpf_reg() guards against this case:
+[ ... ]
 
-    /* prevent multiple attach of the same struct_ops */
-    if (ops->hdev)
-        return -EINVAL;
+> +	case offsetof(struct iocost_model_ops, name):
+> +		memcpy(ops->name, uops->name, sizeof(ops->name));
+> +		return 1;
+> +	case offsetof(struct iocost_model_ops, bdev):
+> +		/* kernel-owned; the BPF program cannot set it */
+> +		ops->bdev =3D NULL;
+> +		return 1;
 
-Should ioc_bpf_reg() similarly reject a reg while ops->bdev is still set,
-for example with -EBUSY, or keep the bdev reference in per-link state
-instead of the shared map value?
+[Severity: Medium]
+Should ops->name be validated before copying it into the key=3Dvalue
+io.cost.model output?
 
+Raw memcpy() allows spaces, newlines, '=3D', control characters, or an
+empty string to be printed verbatim by ioc_cost_model_prfill(),
+breaking userspace parsers; other struct_ops users use
+bpf_obj_name_cpy() and reject empty names.  Also, returning 1 for bdev
+bypasses bpf_struct_ops's non-zero check and silently ignores non-NULL
+userspace pointers instead of returning 0 to reject them with -EINVAL.
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+[1] https://lore.kernel.org/r/e7400e9857d370843a5e9f099ca470fb@kernel.org
+[2] https://lore.kernel.org/r/4412563645504aa9a87d3cafd544c97c@kernel.org
+[3] https://lore.kernel.org/r/708eecd95cb24c85757f7f217915bfbb2bbd855b8f963=
+a4cc32aa61ad6031034@mail.kernel.org
+[4] https://sashiko.dev/#/bug/linux-4c7e36ef-fced-4307-b8b1-5e5dd7a97a5f
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47135984243
---===============3647615335938575297==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203150338.2625=
+598-1-cui.tao@linux.dev?part=3D1
