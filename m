@@ -1,106 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328190;
-	b=sdy45ewFTErRO0z8XFEugzn4AX9hUC2uAh4xp1B9Vu51lfc4Cl22VRqZfGGrTWFUAnwv
-	 FDbmaixvP13I0O6AXLtJ10TimyoDKxv2cCLDR13wlA7Kh8yn3Ldo2L/7Dfw0GMadWANd8
-	 rXHSmX955iyepCiEEJZYviOa4mqnBXmm5EACiXW/8wyY0tn/YF/UJAZ2G8kH9ZPLWe0+u
-	 dP0WYhYO0+uddSFJsOzkeeSRDWfgcuvZXIFt0PrQb+nYifcucZSK4xismeVrUMNLtyu2f
-	 ZlwR2RVlLp06IDzpoDJZ8M20LIAiEvJxxWHsbygXBtouir/oTBLxXOb2qR+Y28eJS3g==
+	t=1796328379;
+	b=RY10mK9yocX3fOe8Hc8tn6qLw0Nbd+heMLpZej9AGdWDY/Fs7eWlhSGs695MKflwLE/4
+	 Ees3xWquhYMEXPDN2+4vwJY4pLUr021cZTQvYf1L34P9IfusKb+dHzRUAnhZ2G0q1l+ua
+	 A0AZJ/OdlXAjCzqn6WJE5i/4dGQnDay0Sh0CNGFifOzkxFU6bv0BbEyBIQX3ObeEH1RK+
+	 lMUlWKdAD4UBT4Qt4aQejOrS4JYseuSVbaUldzZuGoA9sFWRkT2wmPPadhliZ9DhITFpQ
+	 sUGmhwhpRCybbkx52RewvrQ5GxOZiTRdorsY7npEuFZdG/qFF8Lpb+smtldwRPakN8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328190;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=ZhhyIHeDNGhcm0WcBWovNvtSO0EObI/C9y1gadRE4pI=;
-	b=sajGvyoVgpaDqX5d5bcnH62odAh2KPoGDbnvtAtgV+n7xDWTdoYputePvLgT5d/DgIeK
-	 b5b9yLhH+2v8rdxTsidOdOIQIuFqazAcDvkUYnqQKowY+EUtCZMA3yjQBhDAcA9U313Xg
-	 MorQcEpFuZ5hkdwmk7sdQO4pi/n/iSBr0UjV+xpz9l3L35T14pgRmd+esIaiaHHovcSEb
-	 Te2nJA5o4C/LVrhYvjRl7RljzRJLJxwEy3piVMwpkVLBnk/wWOMz0QBBeBvw6MJl4k3u/
-	 nlo9sqwhpgJNlJGHmco2vvwOYESMbo4x5WpwV2wXa2kAvYf6z9raN6ZQpDIRnNmA3VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328379;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=E6DWNjWs1nB5QNK99IsA7CJBw89zW2MKrFDLnqulj84=;
+	b=zK0G2O3dELrL/RogdwsAfoDVZs0Vh73zdz3h2BKe5J+uu1hXDPxXfjorAW8OrDi8MGvY
+	 QZ+rwlBdXVZeL5/PfcalvFaePoZfsNpOnqOOwXIEkKs4CAPLCS1E3ainithNNAb+DNH9W
+	 6I2Jer50K7NsBjIzOmtqS3CykuQVni7n6+hmpP5fIzxE3SoH9+riSV2g/6L8TctMSyNw3
+	 SokK/o0A5sNBFDO4C+tQYWgORDwVvMKG/lwMhfvZIzburRcjPdMBwYCxQxyNiJRGy+jU/
+	 PwYyP2Q+fd8ImE8K+SK/0hQ+8TcDBZLkp7byrdDjonXD0a7BaCgZ3lkH47Sl2tlCEDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rA08SshQ;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwN03p1A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB6C606A322
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 20:03:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDB6C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE13606A322;
+	Thu,  3 Dec 2026 20:06:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rA08SshQ
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce104b9bc90so162989a12.2
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 12:03:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796328189; x=1796932989; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZhhyIHeDNGhcm0WcBWovNvtSO0EObI/C9y1gadRE4pI=;
-        b=rA08SshQJTVuHIDu8dPbD4gsyuKNtCSd7Zh4aq30N7nBByviJ6wvZQltdWE+T6wGWb
-         eCIE7mHPOewTIXEwUTIAYBODxRdQi6kl5Y2X7cdKwGxo4Y+WrqlldJRMXiIw82HQWLZ0
-         W53RCSmVHWkzI7J5qjkdtZpbuZRUID7VukOw598HpYDVgMPvUCOtQod+43BIFTJPvkHK
-         DDJPu5BhH8w7bLj3YUeKxAx264WBmH9uXHzgFCN9u6d8OHRe/j0jStxgAK81pl+FZBfw
-         vC53qFtbC03HQ0DxFR9WMj3fVGVRgqt1MLHsLfOLb2okgAEJXCdFYKCugSCvdo82TdkI
-         HeYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796328189; x=1796932989;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZhhyIHeDNGhcm0WcBWovNvtSO0EObI/C9y1gadRE4pI=;
-        b=ljGF9GqLgk21QguE7Ah3m9QTw0gHnlVyGIv1D8OmmpW7TDp6hb0bzCD9GkehKADWH4
-         fT4yqnrxbcSIWlODLlgiCy8vYtsLty+r/NfyuexsRTl9kS20JHUkBe5C1Ldp3FK0/0up
-         SwHEZzqn3vAsERhuP0iojtxXUIaIpLEWN/M731MJIZNdd/cTgE4RWIp2NEuGFWbL8B2T
-         lvhGmHdxAfzi3BpDXQj4L5FlQ9oVgjscFeqr0scgaxlJWfVij9LnslwvnBPkN8h8Drry
-         bykClaHxfVxmGNDlY4F8J9SlUIS7s8kwC3BV2iEpsboNIi8Ray+9pRw/+h1qpxKjKHgt
-         nmOA==
-X-Forwarded-Encrypted: i=1; AL+hErHrcq2N4UGKXuyWJnp8HOA0UkO8KN34GKCiohGkjxRqOpvmXc/FKDz1iMV/CEar+asZ+j4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/J9ujPZpJeDNxuqPdwGDgPaAVENygW8o1I+WeZy2dZFLLHay56
-	xknvrBKjnlgt0nLP94LuHsmTTdaN7YY8GmKDRohvqiHOQQQyXGc4UOpR0c9MbQ==
-X-Gm-Gg: AZFdTZcbtPRIfcqL+iP/qPmhH+kmw754xEiTvAM8JRN1F22JiXssvB8MY+DZgBVA3kb
-	askucKN2f+M+CYk6l25jVC8A+ofYXAJXGy7E4d2w+TarMPM+17e/kDRfi4YAuHm0ChrT3tyrHfj
-	EnuFUDZTlGtxEk5wUuW2Vmwiu9kkdZWJRNmu+lvdIBr53FyYdYvGgdn5SXdB0QmyAoD7g45vUrt
-	asS4e25BBFCCHRb/sKkFHWfmByJCO8tBYiWzWqIjoV6MLc+nFLc9xEb6Y2ZUADMkR5Xfhbm+YVG
-	GNUl5lN0DTtwdL4fon8WYoQqNbgSGiQbd1eHMsm0RI3RVIEo/mOpagDEcsdQrAXsgEZk+dZLCZV
-	ZIQopsQEI6arwRalL7z3BQEwZzXQA55BK2iwa+7IAKFJm+Vzl5D07HeLeOaoibvg4x623exgQGG
-	FEWCgP5EhT4miLLhud7WxxQ/k87RXK67auPS0ZnOD6dVBXAb7DHdQHmzh85xOnf7lbqGykwj4Z1
-	1Mkqr3ZcJ6DSJTJjRBJbfmApqCMPYcD6iKakV5E8fPvo7HlYgDjgARRviVV5yiC1HgHT7MaxiE8
-	jUznG6RQHQjNGCQZ90ogwGUOSXJVWPwZdkswb8ahODnCjq4fGlFYCUihnGhrqPNGlkkaVWW24TV
-	Xwdolhfh+w6cL74mc8fx59QLVrwwuXsvwrB8=
-X-Received: by 2002:a17:90a:d2cf:b0:3b3:ffb2:6ae3 with SMTP id 98e67ed59e1d1-3b41c902f49mr46556822a91.32.1796328188705;
-        Thu, 03 Dec 2026 12:03:08 -0800 (PST)
-Received: from localhost ([153.61.198.243])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5de143116sm37000a91.0.2026.12.03.12.03.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 12:03:08 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 20:03:07 +0000
-Message-Id: <DNBD7525M49F.10V12YJ4V4JOU@gmail.com>
-To: "Andrii Nakryiko" <andrii.nakryiko@gmail.com>
-Cc: <mikeba@sentinelone.com>, <bpf@vger.kernel.org>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Martin
- KaFai Lau" <martin.lau@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Song Liu" <song@kernel.org>,
- "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
- "John Fastabend" <john.fastabend@gmail.com>, "Emil Tsalapatis"
- <emil@etsalapatis.com>, "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Steven
- Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>,
- "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, "JP Kobryn"
- <jp.kobryn@linux.dev>, <linux-trace-kernel@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v3 0/4] bpf: Check recursion per task for
- preemptible programs
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-In-Reply-To: <DNAPUBI5JFNS.I5B7K2RNSXA7@gmail.com>
-References: <20261117-bpf-preempt-v2-r2-v3-0-586376ec3672@sentinelone.com> <DN38312WXPDJ.2KLUTCWSDFL3P@gmail.com> <CAEf4BzavErcSOZhGobqEo68d+2bCnJ8vFxxT_vqb+oQw1j1d7g@mail.gmail.com> <DN3X5OIRXSWR.2Y70DWFMPDXQF@gmail.com> <CAEf4Bza2on4t-L8KnbK0hr5HjRgTJOZxnBY-roD+DMWJHzxOyw@mail.gmail.com> <DNAPUBI5JFNS.I5B7K2RNSXA7@gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwN03p1A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2EB1F000CE;
+	Thu,  3 Dec 2026 20:06:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796328378;
+	bh=E6DWNjWs1nB5QNK99IsA7CJBw89zW2MKrFDLnqulj84=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=CwN03p1ALHZHXYBM0wdXhsZ0G4XLczF4QdfIjAPl4ErC7eEBTb90jWx4HkcQqGzKQ
+	 X3Kx9E7iDuP/pwFxQEQqwW+IZw7rQM5ZqalDVlip06wPtId+aFr967rW1DvnUHMHGJ
+	 tGLwAD3Uz3hr+At3xJua2OmyovBq/0vq9Y7c2h4sDn5f/yMo5PhbmjsC09NaI9sUX5
+	 cr3Anogf6J5prmInjtNeCC6Vtay7h0FzdmUllU5j0yHxE3pzgozkRB/Nd3RtOX4OBA
+	 pnC6DXT7H8QGam/bx8c50/2dScybPMJxcx9SB4DQmXf8d4a2PFX8neaDvqrq//fBFb
+	 05AjTlta+8HKg==
+From: Chris Mason <mason@kernel.org>
+To: brauner@kernel.org,
+	oleg@redhat.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: akpm@linux-foundation.org,
+	peterz@infradead.org,
+	mingo@redhat.com,
+	kees@kernel.org,
+	tj@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	yonghong.song@linux.dev,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev,
+	mason@kernel.org
+Subject: [PATCH 1/3] fork: make the creator the parent of an unlinked task
+Date: Thu,  3 Dec 2026 15:06:10 -0500
+Message-ID: <20261203200612.26376-2-mason@kernel.org>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261203200612.26376-1-mason@kernel.org>
+References: <20261203200612.26376-1-mason@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -110,70 +77,117 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Thu Dec 3, 2026 at 1:44 AM UTC, Alexei Starovoitov wrote:
-> On Wed Dec 2, 2026 at 5:29 PM UTC, Andrii Nakryiko wrote:
-> >
-> >   slot = (old & 1) ? scratch_slot_get_slow(mask, old, depth) : zero;
-> >
-> > If I change "zero" above to actual "0", it causes 3x more verification
-> > instructions (which for the task switch handler gets me over 1mln),
-> > because verifier starts tracking zero const value as special branch
-> > everywhere, with eliding NULL check after map lookup, etc. zero global
-> > var mitigates that.
->
-> Will check.
+copy_process() lets BPF hit a use-after-free through the new task's
+->real_parent if the forking task's parent is reaped during the fork.
 
-I see the growth since 7.1. That line alone doesn't give me 3x and 1M
-together. Processed insns of wprof_task_switch in pull 170, -mcpu=v4,
-default rodata:
+The verifier lets BPF programs follow ->real_parent and ->parent under
+RCU, but forget_original_parent() only updates linked tasks. The new task
+isn't linked until the end of copy_process(), and the task_alloc LSM hook
+and sched_ext's ops.init_task() and ops.exit_task() see it before that.
+dup_task_struct() just copies both pointers, without taking a reference:
 
-                      clang 20       clang 24
-  kernel            zero     0     zero     0
-  ----------------  ----  ----     ----  ----
-  6.18              164K  166K     157K  159K
-  7.1               218K  259K     206K  248K
-  7.3               234K  320K     212K  294K
-  7.4-rc            159K  245K     137K  219K
-  bpf-next          174K  242K     314K  511K
-  bpf-next + [1]     93K   94K     112K  112K
+    B, child of A                    A and its parent
+    =============                    ================
+    copy_process()
+      dup_task_struct()
+        p->real_parent = A
+                                     exit_notify()
+                                       forget_original_parent()
+                                         B->real_parent = reaper
+                                     release_task(A)
+                                       put_task_struct_rcu_user()
+                                     delayed_put_task_struct()
+      security_task_alloc(p)
+        bpf: p->real_parent->pid
 
-Which kernel, clang and options did you use?
-Did you change only this line?
+The idle tasks have the same problem. Init forks the ones for the
+secondary CPUs, so their ->real_parent is init's thread group leader.
+They are never linked, so nothing updates the pointer. If another thread
+of init calls execve(), de_thread() releases the old leader, but
+sched_show_task() and BPF programs at sched_switch can still follow
+->real_parent to it.
 
-The elision is there since 6.14 and costs nothing up to 7.1.
-The growth has two causes. clang 20, each cause removed:
+The fix used here is to point both pointers at the forking task until the
+fork can no longer fail, and at init_task for the idle tasks.
 
-  kernel    zero     0   no spill   same ids   both
-  --------  ----  ----   --------   --------   ----
-  7.1       218K  259K       218K       259K   218K
-  7.3       234K  320K       255K       292K   234K
-  7.4-rc    159K  245K       180K       217K   159K
-  bpf-next  174K  242K       180K       243K   181K
+Fixes: 9bb00b2895cb ("bpf: Add kfunc bpf_rcu_read_lock/unlock()")
+Fixes: 6fcd486b3a0a ("bpf: Refactor RCU enforcement in the verifier.")
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+ kernel/fork.c | 37 +++++++++++++++++++++++--------------
+ 1 file changed, 23 insertions(+), 14 deletions(-)
 
-- Spill, since 7.1. With 0 clang keeps 'prev' in r3 instead of r6.
-  One arm of task_id() spills it around bpf_get_smp_processor_id().
-  task_infos_emit() walks items[] with a pointer. Stack liveness takes
-  that as a read of the whole frame. So the dead slot keeps the two arms
-  apart. The value 0 plays no role here.
-- Ids, since 7.2. The NULL check keeps the id, see 06d518a5583f.
-  An elided lookup has no id, so check_ids() fails.
+diff --git a/kernel/fork.c b/kernel/fork.c
+index d55a7d21a8fb2..3734aaa717130 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -977,6 +977,12 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
+ 	refcount_set(&tsk->rcu_users, 0);
+ 	/* One for the rcu users */
+ 	refcount_set(&tsk->usage, 1);
++	/*
++	 * Nobody updates the parents of a task that is on no list, and orig
++	 * stays until copy_process() is done.
++	 */
++	RCU_INIT_POINTER(tsk->real_parent, orig);
++	RCU_INIT_POINTER(tsk->parent, orig);
+ #ifdef CONFIG_BLK_DEV_IO_TRACE
+ 	tsk->btrace_seq = 0;
+ #endif
+@@ -2478,20 +2484,6 @@ __latent_entropy struct task_struct *copy_process(
+ 	 */
+ 	write_lock_irq(&tasklist_lock);
+ 
+-	/* CLONE_PARENT re-uses the old parent */
+-	if (clone_flags & (CLONE_PARENT|CLONE_THREAD)) {
+-		p->real_parent = current->real_parent;
+-		p->parent_exec_id = current->parent_exec_id;
+-		if (clone_flags & CLONE_THREAD)
+-			p->exit_signal = -1;
+-		else
+-			p->exit_signal = current->group_leader->exit_signal;
+-	} else {
+-		p->real_parent = current;
+-		p->parent_exec_id = current->self_exec_id;
+-		p->exit_signal = args->exit_signal;
+-	}
+-
+ 	klp_copy_process(p);
+ 
+ 	sched_core_fork(p);
+@@ -2526,6 +2518,20 @@ __latent_entropy struct task_struct *copy_process(
+ 	 */
+ 	refcount_set(&p->rcu_users, 2);
+ 
++	/* CLONE_PARENT re-uses the old parent */
++	if (clone_flags & (CLONE_PARENT|CLONE_THREAD)) {
++		p->real_parent = current->real_parent;
++		p->parent_exec_id = current->parent_exec_id;
++		if (clone_flags & CLONE_THREAD)
++			p->exit_signal = -1;
++		else
++			p->exit_signal = current->group_leader->exit_signal;
++	} else {
++		p->real_parent = current;
++		p->parent_exec_id = current->self_exec_id;
++		p->exit_signal = args->exit_signal;
++	}
++
+ 	/*
+ 	 * Copy seccomp details explicitly here, in case they were changed
+ 	 * before holding sighand lock.
+@@ -2718,6 +2724,9 @@ struct task_struct * __init fork_idle(int cpu)
+ 
+ 	task = copy_process(&init_struct_pid, 0, cpu_to_node(cpu), &args);
+ 	if (!IS_ERR(task)) {
++		/* An idle task is never linked, and current can go away. */
++		RCU_INIT_POINTER(task->real_parent, &init_task);
++		RCU_INIT_POINTER(task->parent, &init_task);
+ 		init_idle_pids(task);
+ 		init_idle(task, cpu);
+ 	}
+-- 
+2.55.0
 
-So the gain depends on register allocation. With SCRATCH_DEPTH 4
-7.3 takes 290K with 'zero' and 243K with 0.
-
-Pls keep 'zero' for released kernels. Without the other 'zero' lines
-11 wprof_ut_* progs hit 1M on 6.18 to 7.4-rc.
-bpf-next loads all 46 progs without 'zero'.
-
-wprof_task_switch is slow on bpf-next for two more reasons:
-
-- task_state() returns a value of one of two maps. Such states stay
-  apart.
-- task_infos_emit() loads tis->items[i].task with a variable offset.
-  Pass 0 gets a number and fails, so more passes follow.
-
-[1] fixes the liveness and the two maps.
-With it 0 and 'zero' cost the same, 135-185 ms instead of 250-750 ms.
-
-[1] https://lore.kernel.org/bpf/20261203195823.4058490-1-alexei.starovoitov@gmail.com/
