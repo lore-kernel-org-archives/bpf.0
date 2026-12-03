@@ -1,61 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286163;
-	b=TENZcaKTVzGTex2MPCQI1yM+uu4nSwBvybbVVwHuxZRxTPhq/s2/u82qBiOKyj0TqwBL
-	 J2vlN/k6Iz9Mjj1pz0Fa1c0RhJuRGYFjoZ3jEZevZo3wXPCFxyrm0W/rEnf7esWEH/KS5
-	 lDYgemKi82TPv1aMwNPdOL2V/JoRMnRTSGoKDsarjg9mE9GORy2bR3u8TTSnN4Rl72vvu
-	 rGbIQQFw5f33Rjz6aUKNAS0HC5mZ34RKtJs5tPAimhDenZ+x8ds2KjLoe0LhXid8WvKd6
-	 miI33rH8gMnmBhT+JGhvGfYvuYMJo/2HUw/nSt86SGWcrA/yZ7FAtlgx/0ACbObMuUA==
+	t=1796289357;
+	b=ILx7pgPqqN/nT/ysE/FSJvKKMLCW11SEhFpGzjQHbwW8IpFnECOSc/8A7g4UVbDhgw3U
+	 h14zmXowZF1sDrFqws6iAyAemj+tVZB4UX0I/yjtbEJOUXQJB5nYKSLAFnoDzigKiYot1
+	 ks7CMX8E9HRfNJFSdp1PfEyRsFFy4xFyUDc0VlEHnKzFP4tLNU5VUL9B3tgWQRW4H1JBX
+	 D6ndCVnCDTzVupsyiGXwJofhXXyKIXs8vF+o9NDip3zqYAWb4u57bV23mgEsCTnULgRUc
+	 K7zexHCTD8XTfwn3JriecVEBJsfqQJp6hNVvgMwiDtiV9dmjB+kLQUHYYJGCKV84oyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286163;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=4RPp54P+ZP31kK6N1AUsOgT5zD4zKvbay+4vT5T032k=;
-	b=nwELlqj4XkNQEBYYx3M4s8FmhuIsqiZjsXv5jyXx6vLmeXAuAz9QdTTdG88bbwUEc8Ar
-	 Tg7dA9+Lhf32Bs7ErRTWVuCh7HUUP5dutRIyevVgCSyps+K7RjfZvzqV1XuEt95I7BOio
-	 efE6dR1aqL2ziom5HR4/dUZ5ismRI/LznxEfvj3bRjeKuMeFy7VODuccaqI9Jwg7sPbf4
-	 J6qL5lQYNTQqMuaBHVGSVuFzdW0nv81K+bT6GkUkjaz3h9zvm4zvuCNKFW2WY4Bd/dLxF
-	 5ixBL0E34gLiGOPd9wePd1b+kmbLFiHfJB8T7yKidPeDdFlRfXRWxXfxXyEPiAWf5bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289357;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=P5Ep9htVu4cJXTRDVnqRDWWE0NfdQwPiihvyOHvQ55A=;
+	b=HNFq3CzRIAa+s153uUV1BZxBaEKB4usOpv0t0O/T1L/+WdM1pc8OerjGOmTz15x5cQpX
+	 WrE38XIEau7YJ8MPMEEY2ZY/kZfacXxAmyw/9eTC9SDhfpndlx7m1jL0fiyLJr1Hj5jqe
+	 h0sO9ZBDxNtaDSNopb/BzUvFIPtPZ7F+TNEGNaQwb4fhPXqbAlIK3hLgcu3jCRidVbIqm
+	 smtKn+XyE5bpgWQM01+3PddGaKrJIKaAEYt2Z4/+G7cLExzOGmHK731qdEOA7V3v/aI4m
+	 gSpHEDnXrEMiRavfs2YmfEVR1YygStpXrOhDjv3T0KTP03Iy2IRuYR1mEpdA+h83a4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=WvNfA1y+;
-	arc=none smtp.remote-ip=195.10.208.47
-Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWroeZut;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22052606A322;
-	Thu,  3 Dec 2026 08:22:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22052606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B609D606A698;
+	Thu,  3 Dec 2026 09:15:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=WvNfA1y+
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jg70P50KCz3xdX;
-	Thu, 03 Dec 2026 09:22:29 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796286149;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4RPp54P+ZP31kK6N1AUsOgT5zD4zKvbay+4vT5T032k=;
-	b=WvNfA1y+kjpbPjN4dopgE3WJbRAPnbm/QrooYPW76h0UdOrYtXsmdorIVY5oOspiLoEbcG
-	fGPAD300+mnrOrJ6yYDr9eBBtHMxkSZhWjZcV9pyxRehDH22Oy2L9nx8L7AfoTPtD1uXV4
-	hEqgKqITBVCkWS9ioXW+GE53bQpDOLXVQ/px3wp9ayVhnpJEEdOYqj9qlyxoRcNNvSueRA
-	vAafp/4+ofXmgMNbbp34elkOVNnyFgZSsa5WVn1u4NVi3EeZFelea3A7ZwEWkZdnKzPxtL
-	nboKlara9Egq8RTkJGeBCxJY87PepdGBVLMwZw5JwL+SsExV5fv31Imt3eEvjg==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-Message-ID: <40595d6f-7c3b-4dde-a395-be1128040331@mandelbit.com>
-Date: Thu, 3 Dec 2026 09:22:27 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWroeZut
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DE891F0089C;
+	Thu,  3 Dec 2026 09:15:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796289357;
+	bh=P5Ep9htVu4cJXTRDVnqRDWWE0NfdQwPiihvyOHvQ55A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IWroeZutzS/fV3knKbvsdgKzOcvbxKskvMEYWH4KoP/DDYm8mKIMCB6pn63F84j1G
+	 cHRtIbtDiyBNDXT6rZZBLcdTVznI/MryZ+E953YeZbblIzV1ruaVYhY0dMYFHOGcbn
+	 jm5uzYtmsn2nMzvelr0gfB+QsGnSGsp+Xu3cdvxn8GFLTJVjr3NuDqfye8Qv/KU/oU
+	 TdnVffjEfUzZR8jw50d8C60ZBh3F2Yk7uSUtl0fH9j+1FoTIXr/cP8mzFUWFy/Go4B
+	 u7R/226tQgJGPNr3bO4kjFb9xAMXbWqNaYrNOvuT5tIYr8hU/87l/rMhPb/Zt++2I6
+	 al6N9s7Kdqpmg==
+Subject: Re: [PATCH net] net: stmmac: remove STMMAC_DOWN
+From: netdev-bot+sashiko@kernel.org
+To: zxyan0222@gmail.com
+Cc: maxime.chevallier@bootlin.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, Jose.Abreu@synopsys.com, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ rostedt@goodmis.org, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+ bpf@vger.kernel.org
+Date: Thu, 03 Dec 2026 09:15:55 +0000
+Message-ID: <179628935561.3146.10251855086500360375@kernel.org>
+In-Reply-To: <20261201091256.3000677-1-zxyan0222@gmail.com>
+References: <20261201091256.3000677-1-zxyan0222@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -65,52 +68,171 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides
- ahead in the linear MPWQE path
-To: Joe Damato <joe@dama.to>, netdev@vger.kernel.org, saeedm@nvidia.com,
- tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com,
- cratiu@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, linux-rdma@vger.kernel.org, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261104195241.1883539-1-antonio@mandelbit.com>
- <axB8nZYhDtPe4Ixk@devvm20253.cco0.facebook.com>
-Content-Language: en-US
-From: Antonio Quartulli <antonio@mandelbit.com>
-Organization: Mandelbit SRL
-In-Reply-To: <axB8nZYhDtPe4Ixk@devvm20253.cco0.facebook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 4jg70P50KCz3xdX
 
-On 02/12/2026 21:16, Joe Damato wrote:
-> FWIW, I was looking at the same issue on a CX7 machine and started to cook up
-> a patch very similar to yours, but ultimately got distracted and didn't think
-> such a change would be palpable to the maintainers :P
-> 
-> I probably won't be able to test this for a few days, but I am very happy to
-> this code making its way into the driver! Thanks for doing this.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Happy to help! I feel the impact of this patch is greater than what I 
-imagined at first :-)
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
-> 
-> If I get a chance to test before this is applied, I'll reply with CX-7 data.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The more, the merrier. Thanks!
+- [Medium] A fatal error raised during the reset window can now be
+  consumed and its reset request silently dropped.
 
-> 
-> Reviewed-by: Joe Damato <joe@dama.to>
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it can cause a
+  hang or use-after-free on driver removal.
 
+--
 
-Regards,
+net: stmmac: remove STMMAC_DOWN
+
+This patch removes the STMMAC_DOWN state bit. That bit was only ever set
+inside stmmac_reset_subtask(), around dev_close()/dev_open(). The interrupt
+handlers no longer return early during the reset window, and
+stmmac_xdp_xmit() and stmmac_xsk_wakeup() test STMMAC_RESETING instead.
+
+Link: https://lore.kernel.org/netdev/20240327110142.159851-1-cathy.cai@unisoc.com/
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index a685ce4638f61..7f7be965604e0 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -337,8 +337,7 @@ static void stmmac_enable_all_queues(struct stmmac_priv *priv)
+>  
+>  static void stmmac_service_event_schedule(struct stmmac_priv *priv)
+>  {
+> -	if (!test_bit(STMMAC_DOWN, &priv->state) &&
+> -	    !test_and_set_bit(STMMAC_SERVICE_SCHED, &priv->state))
+> +	if (!test_and_set_bit(STMMAC_SERVICE_SCHED, &priv->state))
+>  		queue_work(priv->wq, &priv->service_task);
+>  }
+
+[Severity: Medium]
+Can a reset request raised during the reset window get lost here?
+
+The commit message says stmmac_service_event_schedule() is "already
+guarded by STMMAC_SERVICE_SCHED". However, that bit stays set for the whole
+reset, because stmmac_service_task() clears it only after
+stmmac_reset_subtask() returns:
+
+stmmac_service_task() {
+	stmmac_reset_subtask(priv);
+	clear_bit(STMMAC_SERVICE_SCHED, &priv->state);
+}
+
+With the STMMAC_DOWN early returns gone, stmmac_interrupt(),
+stmmac_safety_interrupt() and (on GMAC4) stmmac_mac_interrupt() ->
+stmmac_dma_err_interrupt() now run normally during that window.
+
+In the dev_open() half, __stmmac_open() re-arms the safety features in
+stmmac_hw_setup(). It then calls phylink_start() and stmmac_request_irq()
+before dev_open() returns.
+
+If an uncorrectable safety error or fatal DMA error fires after the IRQs
+are requested, the handler consumes it. On XGMAC, dwxgmac3_handle_mac_err()
+writes the status back to clear it, and then:
+
+stmmac_safety_feat_interrupt()
+  stmmac_global_err()
+    netif_carrier_off(priv->dev);
+    set_bit(STMMAC_RESET_REQUESTED, &priv->state);
+    stmmac_service_event_schedule()
+      test_and_set_bit(STMMAC_SERVICE_SCHED) returns 1, no queue_work()
+
+stmmac_reset_subtask() already consumed STMMAC_RESET_REQUESTED with
+test_and_clear_bit() before dev_close(), and nothing checks it again
+afterwards. The hardware status has been cleared, so the IRQ doesn't fire
+again.
+
+Wouldn't this leave the MAC running after an uncorrectable fault with no
+reset pending? If phylink had already resolved link-up, carrier also stays
+off. dev_watchdog() doesn't call ndo_tx_timeout while carrier is off.
+That means nothing seems to re-queue the service task until a link event
+or an admin down/up.
+
+A narrower form of this race existed before, between
+clear_bit(STMMAC_DOWN) and clear_bit(STMMAC_SERVICE_SCHED). Before this
+patch, though, the handlers did not touch latched errors during the rest
+of the reset window.
+
+Would it help to clear STMMAC_SERVICE_SCHED before calling
+stmmac_reset_subtask()? Alternatively, the service task could check
+STMMAC_RESET_REQUESTED again after clearing STMMAC_SERVICE_SCHED, and
+requeue the work if it is set.
+
+[ ... ]
+
+> @@ -7527,9 +7506,6 @@ static void stmmac_reset_subtask(struct stmmac_priv *priv)
+>  {
+>  	if (!test_and_clear_bit(STMMAC_RESET_REQUESTED, &priv->state))
+>  		return;
+> -	if (test_bit(STMMAC_DOWN, &priv->state))
+> -		return;
+> -
+>  	netdev_err(priv->dev, "Reset adapter.\n");
+>  
+>  	rtnl_lock();
+> @@ -7537,10 +7513,8 @@ static void stmmac_reset_subtask(struct stmmac_priv *priv)
+>  	while (test_and_set_bit(STMMAC_RESETING, &priv->state))
+>  		usleep_range(1000, 2000);
+>  
+> -	set_bit(STMMAC_DOWN, &priv->state);
+>  	dev_close(priv->dev);
+>  	dev_open(priv->dev, NULL);
+> -	clear_bit(STMMAC_DOWN, &priv->state);
+>  	clear_bit(STMMAC_RESETING, &priv->state);
+>  	rtnl_unlock();
+>  }
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can this dev_open() run
+on a netdev that is being unregistered?
+
+stmmac_dvr_remove() doesn't cancel priv->service_task before teardown:
+
+stmmac_dvr_remove() {
+	...
+	unregister_netdev(ndev);
+	...
+	phylink_destroy(priv->phylink);
+	...
+	stmmac_mdio_unregister(ndev);
+
+	destroy_workqueue(priv->wq);
+	...
+}
+
+stmmac_global_err() can queue the work in two ways:
+
+  - from an IRQ handler, before free_irq() runs in the unregister close
+    path
+  - from ndo_tx_timeout, just before unregister_netdev()
+
+The worker then blocks in rtnl_lock() here.
+
+Once unregister_netdev() drops RTNL in netdev_run_todo(), the worker
+continues. Its dev_close() does nothing because IFF_UP is clear, and
+dev_open() reaches __dev_open().
+
+__dev_open() only checks netif_device_present(), and unregister doesn't
+clear __LINK_STATE_PRESENT. So stmmac_open() runs: it connects the PHY,
+requests IRQs and allocates DMA rings, and dev_activate() attaches qdiscs
+that hold netdev references.
+
+Depending on timing, couldn't this make netdev_wait_allrefs_any() wait
+forever? Or could stmmac_dvr_remove() go on to phylink_destroy() and
+stmmac_mdio_unregister() while the worker is still using priv->phylink?
+destroy_workqueue() only drains the work after those calls.
+
+The STMMAC_DOWN check removed above never covered this, since the bit was
+only set inside this same function. Is a cancel_work_sync() on
+priv->service_task needed before unregister_netdev()? Some other check
+that stops the reset once the device is going away would also work.
 
 -- 
-Antonio Quartulli
-
-CEO and Co-Founder
-Mandelbit Srl
-https://www.mandelbit.com
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201091256.3000677-1-zxyan0222%40gmail.com
