@@ -1,79 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796330550;
-	b=OB+7WNCYSFLyRfkdlrsQb9AzsRYNTQnCIZpWGIJcU/p/fGCg6gYB9jgZPUMbWPBi4N78
-	 2km7RikdBBdJmqD2xODc76fDVjQOuEIV6ykzo6+iRqCFehpM6yV7E42TaCqeBjAH0ILOm
-	 TsfVII++nEEujz+Xj3j6yavuzIQiY+e4KJu1UtFXnMOKcwrwjycGIzZqfHdi9JoBfkHzl
-	 SJGcNVFpwhSIv2dJzHKeXY2C34xS7jNRWQ6UE7vMDCcVQz7sBgVllNkkgOCg1YvYfBF9W
-	 IlqC6cN5R+TP4GBH8QHyqVZRhIe8snJyBctVJ73hzFqtWlVgpkW2AnwhJ6kQIS3EB/w==
+	t=1796331322;
+	b=Nd5lYzKzgDiy1ZyPDYzuxL+s5h2KrqHvvtof5MhHtNC/BwM8TzI2RWScJUf4AxQ6caCr
+	 M/TRuWUxN5qCuFqvlw9aDdv+Q+A3brGzrxEc/JVp/wv/IAd/3wVBZKofbcYi5PlydWQjF
+	 ZazT/bym4424EoyNlYEl+jfwA2UMREl43mVt1yOjLKMZ29uWjYQY7m14BrW21NhS5Vz32
+	 4TPWYSra/1QWCbE3tHhpazwAsTkkBWLxZSquaNZKlDpTy8lw3MAR9oDJuQmtcU/hbrD5C
+	 CQtzBrU4gylAvfaV/hKJqPJ/p5aYH9pagSZluG2VxPfq/2ZbwT/THo6+SRGbIYg1RJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796330550;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nW+oPv79LyuSUNsVUpGa9A9XEmaa4m+b47jHT1EKBmI=;
-	b=ewXLEKmZ4KW8SjwKDmzINiqTVlCCe4NGD6Q5p940fa/Yf9DCQCe3wpGkFXWBYOWNPjNF
-	 4jbFGsVJjMgpaLdj2nySWQ49nXVCOljVMCA8rjtBMKSENi2uEaqNX3srRQMNak79R9wE2
-	 Q9EaCzSEamhxug2Y06O5KO2/fhoFaYwgt0vtwSUOdiWBnPLvXKB4NSQCFnH0i3fQEcKtU
-	 E01YfTtA6RfaRhQ58GEU753YhlaWcbcEocWu3cKmLvOxZ21ldAo9UiRZLWHByZuarrzD4
-	 Hy5sl1BYqRoBYVg0/qQAtzAOGB5G42lpwif2YyISU92cmgSRWYAY/6G/OSJf56dP6ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331322;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=AMXfQlGT6b8+g4XrAlaBGklj/XIObIj+wj078JqJgt8=;
+	b=V9i9m0QHVKe8YN7Dzq17ANut05knyy/oMBhPbmS51B5oUxbXJSegTiEwAcIBiYs+TrvN
+	 RJDihSNQDLpx7i+NbM+R3Iq2K+UsfTdfxrvO5ZKzRm+79xW+B85EXdfoOu2sgCTN3p95M
+	 NfrNJKaztXRjeijNDEh8Dw2Tfwv73uWCAT9JYptj94emCKNa3AxZcjxrLLeUmxFB3lrvH
+	 fn6pmlvMuQaEaggEBQ1+VYyLT50T5X6M6zI5OxxBfjhhBxeJHlDaT44Ti1N3Zd56Sy5KT
+	 dDv+3k4U9Jm1aUDI7C/H4h5yO5rbarRwry2pj1xnED/jC71KKScdVv2r3DG6yba9+dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F2vGT5G4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dh3XIdqt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246C7606A338;
-	Thu,  3 Dec 2026 20:42:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B34BE606A683;
+	Thu,  3 Dec 2026 20:55:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F2vGT5G4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1631F00935;
-	Thu,  3 Dec 2026 20:42:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dh3XIdqt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7F4D1F00931;
+	Thu,  3 Dec 2026 20:55:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796330549;
-	bh=nW+oPv79LyuSUNsVUpGa9A9XEmaa4m+b47jHT1EKBmI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F2vGT5G42YM9GkD+0XAqYCrGriJLlAWq3GTF5Q16zMwT8pEEGMwGv1zMPNTYm5XKv
-	 Rx1tRnvHB7dWFdZzsftJ/VJqVdPz6HnU1cy9nOxsSbYpD4+XNdXWP2JnAcUnSiGiH8
-	 JhFKz1f8ZZAGiWuvCWZ3sbMyFdVE3dA+YWegMOWd/TSess0EKe2y7RKDtq7bXGQMCl
-	 wlgsN7bqn4xKAVcrkfJ20IUfJKO5HTnSxiJvqfr8AAWhWT/tDQk6Pf1/Rcg3SAS+s5
-	 lFv+befY3acj9IygMOFHDua8AKbomw5u2UHvNQZC/xX4n6WcUSMXUmybLRYf0nI9LT
-	 PHboci6d5Z/rA==
-Date: Thu, 3 Dec 2026 12:42:27 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Ian Rogers <irogers@google.com>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Athira Rajeev <atrajeev@linux.ibm.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Leo Yan <leo.yan@linux.dev>, Dmitry Vyukov <dvyukov@google.com>,
-	"Steinar H . Gunderson" <sesse@google.com>,
-	Stephen Brennan <stephen.s.brennan@oracle.com>,
-	Thomas Falcon <thomas.falcon@intel.com>,
-	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 03/19] perf/uapi: Add BUILD_ID_OFFSET sample types to
- UAPI
-Message-ID: <axHUM7_ucxohw1Q2@google.com>
-References: <20261125005108.1020003-1-irogers@google.com>
- <20261125005108.1020003-4-irogers@google.com>
- <20261125132512.GB2668804@noisy.programming.kicks-ass.net>
- <awdW_Al_OhIVCimV@google.com>
- <20261130193846.3582553-1-irogers@google.com>
- <20261201081435.GD2883950@noisy.programming.kicks-ass.net>
- <CAP-5=fUoXm-5=8-Oy4ri=v44+5LZF7Yrbj37QS_VE-By6-PApQ@mail.gmail.com>
- <20261202103327.GG2883950@noisy.programming.kicks-ass.net>
+	s=k20260515; t=1796331322;
+	bh=AMXfQlGT6b8+g4XrAlaBGklj/XIObIj+wj078JqJgt8=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=Dh3XIdqthBo5cjUkRyo95efZKoGt83HjLy+tuKEFs9D6XAYPM3qANsSYOkK1oVBRV
+	 c983Go3OC6R01cJPxdAofvFJ7aI5jlGjORwE1wflmTCB5u+k2t1T3nl5klCHKc4H6A
+	 uS6KrBH42uu6yaRnPfkKVWand+/vHINkllUNxCKStVGS07yoNtgdQY07x0C0TvKDPS
+	 qGSW2JpgsYPl9nJd0LvY+bAg0x3YHDE5jziDzusfF1HaiMaeyZnbXceXhhZYZMep9g
+	 +4QCKbPSN3nkM0tyrtxGgWAk1rW70L1qLGAUembkZH147IlHEKv2KxLe3K7q7JFj8D
+	 21iH94msrsPVA==
+Content-Type: multipart/mixed; boundary="===============8696996266065567612=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -83,84 +49,93 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261202103327.GG2883950@noisy.programming.kicks-ass.net>
+Message-Id: <55fd59dbd3965f7d12b18d7fcc2011a5a87046a7310b1c08bd3ca1cbcd9b1895@mail.kernel.org>
+In-Reply-To: <20261203200612.26376-3-mason@kernel.org>
+References: <20261203200612.26376-3-mason@kernel.org>
+Subject: Re: [PATCH 2/3] exit: don't leave stale parent and leader pointers
+From: bot+bpf-ci@kernel.org
+To: mason@kernel.org,brauner@kernel.org,oleg@redhat.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org
+Cc: akpm@linux-foundation.org,peterz@infradead.org,mingo@redhat.com,kees@kernel.org,tj@kernel.org,eddyz87@gmail.com,memxor@gmail.com,yonghong.song@linux.dev,martin.lau@linux.dev,song@kernel.org,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,sched-ext@lists.linux.dev,mason@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Thu,  3 Dec 2026 20:55:19 +0000 (UTC)
 
-On Wed, Dec 02, 2026 at 11:33:27AM +0100, Peter Zijlstra wrote:
-> On Tue, Dec 01, 2026 at 09:10:49AM -0800, Ian Rogers wrote:
-> 
-> > > > Which aspect is the main objection here -- the 8-bit/56-bit packing,
-> > > > the per-sample deduplication in the kernel, or repeating build IDs per
-> > > > sample instead of a sideband mapping?
-> > >
-> > > Like I just replied; I don't see why we need it at all; we already have
-> > > buildid in the mmap sideband data. That is sufficient to reconstruct at
-> > > post processing.
-> > 
-> > The point of having build ID + offset in samples is to avoid needing
-> > MMAP2 sideband and /proc synthesis altogether -- with a symbol server /
-> > debuginfod, samples carry everything needed to symbolize without
-> > tracking every process's address space.
-> > 
-> > Relying on MMAP2 sideband only gives new mappings; for system-wide
-> > profiling, perf still has to crawl /proc/<pid>/maps for every existing
-> > task at startup and record every subsequent mmap/fork across the
-> > machine, even for processes that are never sampled. On large
-> > consolidated servers that overhead is substantial:
-> > 
-> > - For infrequent system-wide events (e.g. bus lock), synthesizing and
-> >   recording all system-wide mmaps dwarfs the cost and size of the
-> >   actual samples.
-> > - Even for high-frequency events like cycles, on a large server with
-> >   lots of consolidated work we see over half of perf.data consisting of
-> >   mmap events, and that share keeps growing as more work (including
-> >   guest VMs / containers) is consolidated onto larger machines.
-> > - On a loaded machine, just allocating the procfs inodes to scan
-> >   /proc/<pid>/maps at perf startup can trigger memory reclaim and
-> >   latency spikes -- worst when you are profiling a machine because it
-> >   is already under stress.
-> > 
-> > So build ID + offset samples make sense today for infrequent
-> > system-wide events (like bus lock) and for profiling machines under
-> > stress without an upfront synthesis storm (reusing the kernel's
-> > existing stack_map_get_build_id_offset() helper via defer_callchain).
-> > 
-> > Longer term, for general profiling this also lets us optimize sideband
-> > overhead by running two events -- one with build ID + offset and one
-> > with raw virtual addresses -- starting with build-ID samples while
-> > lazily synthesizing mappings in the background, then switching over to
-> > compact virtual-address samples once mappings are ready.
-> > 
-> > Given those use cases, is your objection specifically to the packed
-> > table encoding in v4 (where a simpler UAPI layout could work), or to
-> > having build-ID + offset samples in perf at all?
-> 
-> Bah. So realistically buildid *never* changes vs the frequency of
-> samples. Adding buildid into samples is utterly insane from that
-> perspective.
-> 
-> Additionally, the whole buildid thing is an utter shitshow when trying
-> to do it from sample context.
-> 
-> So I really don't want buildid from sample context. It doesn't make
-> sense on so many levels.
+--===============8696996266065567612==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Right, that's why this patchset tries to do it in the deferred context.
+> exit: don't leave stale parent and leader pointers
 
-Having build-id in sample may be inefficient, agreed.  But it could open
-new opportunities too.  I'm thinking of paravirt KVM profiling where
-guest samples come with build-ID.  Of course there will be many other
-issues but I think this could help much.
+TL;DR: Released threads now pin their group leader, which may create a
+reference cycle with BPF task-storage kptrs, leaking both task_structs until
+the map is destroyed. The commit message omits this lifetime change.
 
-> 
-> I would much rather invest in better means of doing that initial setup.
-> Eg. would it help to have UNMAP events for executable mappings (that
-> contain the buildid of what was)?
+> diff --git a/kernel/exit.c b/kernel/exit.c
+> --- a/kernel/exit.c
+> +++ b/kernel/exit.c
 
-I'm not sure..  but it won't be useful for long running processes not
-calling munmap.
+[ ... ]
 
-Thanks,
-Namhyung
+> @@ -262,6 +263,17 @@ void release_task(struct task_struct *p)
+>  	 */
+>  	thread_pid = get_pid(task_pid(p));
+>
+> +	/*
+> +	 * A released thread pins its leader, which lockless next_thread()
+> +	 * needs. Until @p is released its leader can neither change nor go
+> +	 * away. notify_count < 0 means mt-exec: @p is the old leader, and
+> +	 * must not pin the new one, or repeated execs could build a chain.
+> +	 */
+> +	leader = p->group_leader;
+> +	pin_leader = leader != p && READ_ONCE(p->signal->notify_count) >= 0;
+> +	if (pin_leader)
+> +		get_task_struct(leader);
+> +
 
+Can this pin create a reference cycle between a thread and its leader?
+
+Previously the reference to the leader L held on behalf of a released
+thread T was not counted, so L's task_struct was freed once L itself was
+reaped.  Now T holds a usage reference on L until T's own
+__put_task_struct():
+
+kernel/fork.c:__put_task_struct()
+	/* release_task() has pinned the leader of a thread */
+	if (tsk->group_leader != tsk)
+		put_task_struct(tsk->group_leader);
+
+Anything whose release of T is tied to L's final free now forms a cycle.
+BPF task-local storage looks like one such case, since
+bpf_task_storage_free() is only called from free_task(), and
+map_check_btf() allows BPF_KPTR_REF fields in BPF_MAP_TYPE_TASK_STORAGE
+values.  A program that stores a referenced kptr to thread T in L's task
+storage:
+
+	v = bpf_task_storage_get(&map, L, NULL, BPF_LOCAL_STORAGE_GET_F_CREATE);
+	old = bpf_kptr_xchg(&v->t, bpf_task_from_pid(tid_of_T));
+
+used to be fine, because L's free released the storage and dropped T.  With
+this patch:
+
+T exits -> exit_notify() -> release_task(T) -> get_task_struct(L)
+L exits and is reaped -> put_task_struct_rcu_user(L) -> delayed_put_task_struct(L)
+  -> put_task_struct(L): usage stays >= 1 (T's pin), L is not freed
+free_task(L) never runs, so L's storage and its kptr to T are never released
+T's usage stays >= 1, so __put_task_struct(T) never drops the pin on L
+
+Both task_structs then stay allocated until the map itself is destroyed,
+along with what __put_task_struct() would have released: creds,
+signal_struct, css_set and LSM blobs.  A cleanup hook on lsm/task_free for L
+also never runs.  A long-running BPF LSM or sched_ext program could leak
+this way once per process.
+
+The commit message also does not mention this new lifetime dependency:
+holding any thread's task_struct now keeps its leader's task_struct alive.
+Is that intended?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47195022171
+--===============8696996266065567612==--
