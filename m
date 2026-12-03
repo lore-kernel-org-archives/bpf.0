@@ -1,66 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308601;
-	b=FfIvxdaeshXGrmP/2PJG8o7OSO1wMtu7X9IezgXAm534jYG9mdAmDCMT9r9XRp19yWgb
-	 GmIzb7Jt9Mzm/srY4CFQuHXlJcSHow9nE1YM5crvbsbiBJ9hraYW26JriUuScCncjtXLJ
-	 Wa2+zHWe4Lh1GSE0iIEgvBM2bBQUp31cAm2sV7WIuk3f3gQt7DaKCjVYEX3C7ajh4rFpo
-	 Darftq6lT3WnvoNs7kjTG9cYWNkEQQiAVmYp81O9sjK3exXS8OUTd0dwkkdG/py70x7hP
-	 r0M1rh9GXeqN68Jfu1FHlzgXAP2tqVDiFdieM3MFMnS24+jWOnB7REfQN885D1PAJLg==
+	t=1796308788;
+	b=G32y5QUnHh0p0xqALvqkCO3of769Pt/q7DuDa/2C4YQk920p8Zh3JPGFQWl8wn5QKZxN
+	 /USdk7xxfnzv0rT5Q9AC82BsjjB421f3fDOrK4L5CfLNR6jDmAXWUvxk996kxaDPUrnEI
+	 HRxlj76SSw/8/i2QSwoNGEw+qzw8m45wcSlhwkBtwKyH6DNsw1UEY1J3aNUOsY5+qRaY0
+	 8/qYZiXnHqp+snY4iILQc3fHk2lAX6zGLbguNLLluj3X9hgKFz0ePAYLZze6wq2NAHTMD
+	 UZdjuch1pJcRCyE24Nb2LaI8yk5A41EnTQUZlolGX5Cf+uBk/zJTabHGP7wWe6NxEBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308601;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=vJtalYx/87Oa0qQZNELkHC3nBwoMgBXobuHC+gnsp58=;
-	b=MumQfrxKrHSZCp8VFCWI8/ryYNyqw4MrZXz/f6OPdwzL0QHA9yjeAB7pIR6WheIq5Brq
-	 ECJpS9FsP7NqDB649V8GBYTB3Fej4W3qS44g20udA93fJPnedbBPmvbhSLG0B01JOWbh/
-	 9Kra/Je3u5qxBESMT9KkojeJUvF7C5cdZ7S3hdpHaRp2TcI6UcxwxacYaChtN6XCQi3+A
-	 5uSYB/ueZlkLBWiU78aAkxJgMw3SJ5cq5Thkjf8MWZdLS1l9IY0+2I7GCCsTO/EiqyjyF
-	 +pmU138nSIt448vaeLtKQbo0qYvfjJWCY3wku0L/Br1NxU0l7LkMS0WlsEujDT3Qjog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308788;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=08+eGcFNk13JfURg87YlLOO7rC5byqBuO5OCdEV9KvI=;
+	b=qpBwjb6xt7S/uzuGXw0MztA4DHfB+xHHb/51Q48fNhPLHkUNFBoMrStiuWDH9o5lXgj+
+	 +L07DYJJ19d+5Q0vsaGz6seC03HrZoHZ7Z6/2KCsGjhFAvvlPw6R84+kU4/F1Va0/lqvD
+	 p52nOVLWHaBug+lwB7y6pDdDwcbbXeyRnKxwF6Wj27m4jkoC4eHZ5qHBVRvUfkKZM+d5j
+	 Q886poksdZgp8nK2wgdlYoLqowNjTJC0u1G3pt00s2bg9j21XLwFajUzCLUDC0Gkt8uda
+	 +o0JVvEVIyfvOg3kQHIzuyC+vLEPUWk0vzD8PdOoEValitl1wYmhnpRgVUSLUA8EUNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.99
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5tdZUyi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE941606A322;
-	Thu,  3 Dec 2026 14:36:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE941606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jgHHg3jNbz1c1TL;
-	Thu,  3 Dec 2026 22:36:15 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.128])
-	by mail.maildlp.com (Postfix) with ESMTP id 2A17C4056B;
-	Thu,  3 Dec 2026 22:36:35 +0800 (CST)
-Received: from localhost.huawei.com (unknown [10.67.174.243])
-	by APP4 (Coremail) with UTF8SMTPA id gCh0CgCX0O9xfhFrfBc2Gw--.61960S3;
-	Thu, 03 Dec 2026 22:36:35 +0800 (CST)
-From: Xu Kuohai <xukuohai@huaweicloud.com>
-To: bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Pawan Gupta <pawan.kumar.gupta@linux.intel.com>
-Subject: [PATCH bpf-next v2 1/2] bpf: Invalidate freed prog pack memory without holding pack_mutex
-Date: Thu,  3 Dec 2026 14:09:21 +0000
-Message-ID: <0158db8e272216a3a65a7562bc73114d0ee806ca.1796304466.git.xukuohai@huawei.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796304466.git.xukuohai@huawei.com>
-References: <cover.1796304466.git.xukuohai@huawei.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9680A606A322
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 14:39:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5tdZUyi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 506951F00893;
+	Thu,  3 Dec 2026 14:39:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796308788;
+	bh=08+eGcFNk13JfURg87YlLOO7rC5byqBuO5OCdEV9KvI=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=N5tdZUyiMtMexoEUv+P9AHIh827qWjlVP+DYgpi8FrqssAuIBgktvyrivTwEdxKc/
+	 Rn+mHaFkUou/qCdEg9Bz4R7XM1N4l93gCY+XpHFBM8JEn4VV2y7Ys5Dh0WtWIJo2Wc
+	 DmgwAIRHPPEWX5B3Paf0PS32SFj17eGiURxNKAmefjHSERUEoTzZLdy6BIo8nVsT+8
+	 TZvUjg49wQpOjghN1eBTelpj3n2k81sGTRYAjDLAvWidRMcCTpj0G4V8AHdN9JIxcF
+	 SoqLhS+iRI8q2rS0mLDzqKIs+liO3tpMtlXPJXxBJ7JomfjD8NJn2eK50VDtx4Uqw0
+	 cf0hXgEOIogog==
+Message-ID: <sashiko-outbox-247988@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 09/10] riscv: implement preemptible this_cpu
+ cmpxchg128
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yunhui Cui" <cuiyunhui@bytedance.com>, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, nick.desaulniers+lkml@gmail.com, 
+ morbo@google.com, justinstitt@google.com, qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
+In-Reply-To: <20261203135328.32990-10-cuiyunhui@bytedance.com>
+References: <20261203135328.32990-1-cuiyunhui@bytedance.com>
+ <20261203135328.32990-10-cuiyunhui@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 14:39:45 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -69,116 +60,66 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:gCh0CgCX0O9xfhFrfBc2Gw--.61960S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxAF17AF1xtrWDCry7Jr13Arb_yoW5Cr15pF
-	yDK3Wjk3yUZFnxZrs8G3yI9ry8Jws7W347G3y7GF18uwn8ZrZ2g34I9a9IqryYkryfu3W5
-	Zr1FgFnI9ayDXaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPYb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUGw
-	A2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	WxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
-	GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx
-	0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWU
-	JVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxV
-	WUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
-	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIx
-	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
-	wI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
-	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jnpnQU
-	UUUU=
-X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
 
-From: Puranjay Mohan <puranjay@kernel.org>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] riscv: __percpu_generic_cmpxchg128() omits RELOC_HIDE(),
+  duplicates generic
+--
 
-bpf_prog_pack_free() calls bpf_arch_text_invalidate() with pack_mutex
-held. On arm64 it interrupts all other CPUs and waits for them:
+commit b38800d13faff5874a8e355c1c5f3c4b3deddc6f
+Author: Yunhui Cui <cuiyunhui@bytedance.com>
 
-  bpf_prog_free_deferred
-    bpf_prog_free_images
-      bpf_jit_free
-        bpf_jit_binary_pack_free
-          bpf_prog_pack_free
-            bpf_arch_text_invalidate
-              aarch64_insn_set
-                __text_poke
-                  flush_icache_range
-                    kick_all_cpus_sync
+riscv: implement preemptible this_cpu cmpxchg128
 
-When many progs are freed at once, every prog load waits in
-bpf_prog_pack_alloc() for all of these broadcasts. On arm64 hosts with
-many CPUs this showed up as hung task reports with sk_attach_filter()
-blocked on pack_mutex for minutes.
+This commit adds preemptible 128-bit this_cpu_cmpxchg128() support on
+RISC-V using amocas.q when Zacas is available, with a local-IRQ-disabled
+fallback otherwise.
 
-pack_mutex protects pack_list, the bitmaps and arch_flush_needed, not
-the text. Until bitmap_clear(), the bits of the range are set, so it
-cannot be allocated again and the pack cannot be freed. Invalidate it
-before taking pack_mutex. A ptr that is in no pack, which only a caller
-bug can pass, is now written to before the lookup warns about it.
+> diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/per=
+cpu.h
+> index 5e7365044eae5..a9d8620417e1b 100644
+> --- a/arch/riscv/include/asm/percpu.h
+> +++ b/arch/riscv/include/asm/percpu.h
 
-Tested in arm64 KVM guests with 16 and 64 cpus on a 72 cpu host. cpus/2
-processes attach a cBPF filter to 256 sockets and close them in a loop
-for 20 sec. One more process attaches a filter every msec. Median of 5
-runs.
+[ ... ]
 
-Sockets attached and closed in 20 sec, in millions (higher is better):
+> +static __always_inline u128
+> +__percpu_generic_cmpxchg128(void __percpu *pcp, u128 old, u128 new)
+> +{
+> +	unsigned long flags;
+> +	u128 *ptr;
+> +	u128 ret;
+> +
+> +	flags =3D arch_local_irq_save();
+> +	ptr =3D (u128 *)((__force unsigned long)pcp +
+> +			 __my_cpu_offset);
+> +	ret =3D *ptr;
+> +	if (ret =3D=3D old)
+> +		*ptr =3D new;
+> +	arch_local_irq_restore(flags);
+> +
+> +	return ret;
+> +}
 
-             before  after
-  16 cpus      1.22   3.79
-  64 cpus      0.42   3.38
+[Severity: Medium]
+Can computing ptr directly from pcp + __my_cpu_offset without RELOC_HIDE()
+be miscompiled on CPUs without Zacas?
 
-setsockopt(SO_ATTACH_FILTER) of the process that attaches every msec,
-in msec (lower is better):
+When this_cpu_cmpxchg128() is called on a static per-CPU variable in
+.data..percpu, GCC assumes arithmetic derived from that symbol stays
+within the object's bounds and does not wrap, risking miscompilation and
+per-CPU data corruption.  SHIFT_PERCPU_PTR() uses RELOC_HIDE() for this.
 
-                16 cpus          64 cpus
-             before  after    before  after
-  avg          1.32   0.27      7.21   0.56
-  p99          5.39   5.52      79.7   9.89
-  max           447    159      1598    253
+This helper also duplicates this_cpu_generic_cmpxchg() from
+include/asm-generic/percpu.h, skips CONFIG_DEBUG_IRQFLAGS checks by using
+arch_local_irq_save()/restore() instead of raw_local_irq_save()/restore(),
+and loads __my_cpu_offset unconditionally even when !CONFIG_SMP.
 
-Fixes: 1dad391daef1 ("bpf, arm64: use bpf_prog_pack for memory management")
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
-Signed-off-by: Xu Kuohai <xukuohai@huawei.com>
----
- kernel/bpf/core.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Branching on system_has_cmpxchg128() in this_cpu_cmpxchg128() and falling
+back to this_cpu_generic_cmpxchg() would avoid the pointer provenance
+issue and drop the duplicate helper.
 
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 8230dcdf14f4..4c908133011d 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -1354,12 +1354,16 @@ void bpf_prog_pack_free(void *ptr, u32 size)
- 	unsigned int nbits;
- 	unsigned long pos;
- 
--	mutex_lock(&pack_mutex);
- 	if (size > BPF_PROG_PACK_SIZE) {
- 		bpf_jit_free_exec(ptr);
--		goto out;
-+		return;
- 	}
- 
-+	/* The caller owns the chunks until bitmap_clear() */
-+	WARN_ONCE(bpf_arch_text_invalidate(ptr, size),
-+		  "bpf_prog_pack bug: missing bpf_arch_text_invalidate?\n");
-+
-+	mutex_lock(&pack_mutex);
- 	list_for_each_entry(tmp, &pack_list, list) {
- 		if (ptr >= tmp->ptr && (tmp->ptr + BPF_PROG_PACK_SIZE) > ptr) {
- 			pack = tmp;
-@@ -1373,9 +1377,6 @@ void bpf_prog_pack_free(void *ptr, u32 size)
- 	nbits = BPF_PROG_SIZE_TO_NBITS(size);
- 	pos = ((unsigned long)ptr - (unsigned long)pack->ptr) >> BPF_PROG_CHUNK_SHIFT;
- 
--	WARN_ONCE(bpf_arch_text_invalidate(ptr, size),
--		  "bpf_prog_pack bug: missing bpf_arch_text_invalidate?\n");
--
- 	bitmap_clear(pack->bitmap, pos, nbits);
- 
- 	if (static_branch_unlikely(&bpf_pred_flush_enabled))
--- 
-2.47.3
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203135328.3299=
+0-1-cuiyunhui@bytedance.com?part=3D9
