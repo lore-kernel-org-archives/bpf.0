@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315490;
-	b=pjmKKb7xSLN8hpEx+pWn+8v++gC+hlmypWfqvGsHK97dWpzSTArIqIDJPrf4nzary5CJ
-	 QWNe23kwKjX/IsH6bBEJN7J9SoobpBXOH0tCpRdJ++6IxRPV1BvLe6ZuOESG5HAQQzVyE
-	 4eE09tDJ14xAUWbv6lTTpO+DPg/a9TcQ0z2k2RADo5ZocOxYSpKu8hXtYu4dQLst68Xok
-	 hrSzjoKgicbuzgpv1R4WkBbTDf8U4AYir7x2JhCys5Q8q8wti2D88W6hiF56sYQ1pS5OX
-	 9/sb5aOH0hxpll7Jd7m+HxEZ/CnRUlSZJIDQ88wqXuZAM4Ll50L1rPccoWEp2Lg4hiw==
+	t=1796315492;
+	b=RpqXVPUIJCsMyc+2cU8yGlEFyMBUJOFLVGfiOXYy88TV4eMTp47seCD++EMDs1b3LSAy
+	 2MdFERQgWmGKIYUG3AB32QZfbszYuS/Cnfbku/sUq0TtJx6gX63b6T0PPcQZyyWM5Af9s
+	 AmLuSyJev+/wosKYAVe3XKt7k2v78X4MoBzOafiA8wgaJOt1Jl5YY3dChxW2rh7UJ4KtY
+	 u5Qb7wurZrEICT0afwlYbKO33B9G7YM9ue19x2osNSEwCdxgKeGiT+N32W10l/Ey5G4lg
+	 /QKS1CNTPTsWFp0dfY3vh6c+T65oTUH+Vuz54ti0vST784ak974i/2qMVGrLJNt+DkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315492;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q21eKboysDF5F9JcVo53AxVio/6DFmJMtB19+fFtyng=;
-	b=0TVy8Tsbi0GuXr9XZdgl+u5Z5YMlGjSlabeCukX2mCkv2now7dwNM5SaCiE3KYVS0ubB
-	 LvZdFnozL3VIVQUYrf+fTiVEmrDmsF11cT3ffcBkUqsTKg7cCiEv+zjYH4F70f+/ZXSJg
-	 a5eUyrQnBFQV9AiWFDYKPgO48RBpweqDrhlVgcPQe7XC57gL4IDHVgSbpXI8frdaOUpKi
-	 qTCJuo7t63d+U0N9ZyUy3qZT7CvZrQo9j7iO2TI96HFUyrMM1MDTGg/Iid55jtWMg2azj
-	 9dD1USSvvPRz6wKqw0R4fNGCe/q3cG1e9n8TwaAcZ8rPD3IcJpwPnEzpZrsMmxQwatw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=yMRdL9tm7gpb6gK99CXAhXfNXjDXMPxEl92To6bQ7m8=;
+	b=c9HIYvMAdWBCWARvdj+O3pixDzGIfYp0uGGtFU/4kajx5mmJbpkaESd2hHTkTFkTIdO9
+	 TzvYofw2fZuz8xB82xYKRvf76SdbDH10/t9x/Q6R8SN1CrF5Iipq4kKV4AAXziOW3i5JA
+	 lTVp884kwMLSCSriks8L3TtFgX/c/1zI3lsUu96FfMBoDlgYGVWVPjmFtfk7ekfkuacBX
+	 SlCwTW2BDMK64vtHIA4LtUyRu9oCz5ZAaoXBsdroEtPqO9X/6tchAVWAc+XlcjWm8dTia
+	 tJfHOld+ZBrPiYuk2nWIJA01jOXtVkyecplhTyIPcFABy+YJs7oZRjOB3GnIQSsF9bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HO8LwGM1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaNTSqRu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FC6B606A32F;
-	Thu,  3 Dec 2026 16:31:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F950606A68A;
+	Thu,  3 Dec 2026 16:31:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HO8LwGM1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A4261F000C1;
-	Thu,  3 Dec 2026 16:31:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaNTSqRu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76A411F0089C;
+	Thu,  3 Dec 2026 16:31:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796315490;
-	bh=Q21eKboysDF5F9JcVo53AxVio/6DFmJMtB19+fFtyng=;
-	h=From:To:Cc:Subject:Date;
-	b=HO8LwGM1zYODStRvl+BdN7L+yoUc98MZLmAppYj5la7rVTl/MqaNxGEe70CUVsdyA
-	 FjTos1Bn9oOILindnP+ZR066mGk1N5IL9vORwgJAdrGCLvDzUu1LYpOaaqCdB01iEA
-	 NMkEVIZtv6r7rHJjRVc3uxd2Z4JgG4+kXkdwf95Ntb92bkpqkBe26+nja8GAJg6jTF
-	 k6mk3zLE65TeNOhiKVjCPnLrG+c76rrAkqsdHrRjjA4l2qip3jdUP5zhBYIV70+7Jt
-	 3xu0bN5sy5imR0P4lRI0OqWHh2ds0mRPOL6rTx0YBMYuHiu1xQ/TJ0PA2NyTZvX08v
-	 NJVEtBy9phdhw==
+	s=k20260515; t=1796315492;
+	bh=yMRdL9tm7gpb6gK99CXAhXfNXjDXMPxEl92To6bQ7m8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=aaNTSqRuUy8+CsSZXrs/Ksxn4Fmf7ZVFciT4YN83eQOb6UJC+tbchoZVtQHUcSIO3
+	 9D0t/IBNlb4ICwbKcGvuZPQMjuhONOE8oNHTcRvgqGnvCrk1qEujNTVFgRf7IfK6EP
+	 F5f0wqFD0O0HLhV+bCV3axxlaH0Vy/XrLXbK6DVdJDes0XBbf8m22uI2FlIARMqcws
+	 /pMNo2/xI8T7Bm+FscEitMDd7Hfa6BYykivvT2mihxnS9lHZAVstDQNoxfOpgZWLKN
+	 inJnnP1E8Awy3AL3foGaxJmdK1QAQo0Qst7NLqAquFxAgOE3EsDxJYAdKoKLArDJ0d
+	 tgYIkeHpBd6BQ==
 From: Chris Mason <mason@kernel.org>
 To: bpf@vger.kernel.org,
 	ast@kernel.org,
@@ -55,10 +55,12 @@ Cc: akpm@linux-foundation.org,
 	ihor.solodrai@linux.dev,
 	linux-kernel@vger.kernel.org,
 	mason@kernel.org
-Subject: [PATCH bpf 0/4] lib/buildid: fix a few bugs
-Date: Thu,  3 Dec 2026 11:31:22 -0500
-Message-ID: <20261203163126.48697-1-mason@kernel.org>
+Subject: [PATCH bpf 1/4] lib/buildid: check FMODE_READ before __kernel_read()
+Date: Thu,  3 Dec 2026 11:31:23 -0500
+Message-ID: <20261203163126.48697-2-mason@kernel.org>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261203163126.48697-1-mason@kernel.org>
+References: <20261203163126.48697-1-mason@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -70,30 +72,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi everyone,
+freader_fetch() hits the WARN_ON_ONCE() in __kernel_read() if a sleepable
+program reads a file dynptr whose file is not open for reading.
 
-These are AI generated fixes for a few buildid bugs.
+__kernel_read() expects its caller to check FMODE_READ: without the flag
+it warns and returns -EINVAL. The sleepable branch of freader_fetch()
+passes r->file to it and doesn't check f_mode. Neither does
+bpf_dynptr_from_file(), which sets up a freader for any file the program
+passes in.
 
-Patches 1-3 add the checks that freader_fetch() needs before it calls
-__kernel_read().  Without them, we can trigger a warning, overflow the
-kernfs read buffer, or read from a socket.
+The fix used here is to check FMODE_READ in freader_fetch() and fail the
+fetch.
 
-Patch 4 limits the number of ELF notes we'll walk, so a bad file can't
-lock up the CPU.
+Fixes: 777a8560fd29 ("lib/buildid: use __kernel_read() for sleepable context")
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+ lib/buildid.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-This is on top of v7.4-rc5.
-
-Chris Mason (4):
-  lib/buildid: check FMODE_READ before __kernel_read()
-  lib/buildid: check the offset before __kernel_read()
-  lib/buildid: check the file type before __kernel_read()
-  lib/buildid: limit the number of ELF notes per parse
-
- lib/buildid.c | 37 +++++++++++++++++++++++++++++++------
- 1 file changed, 31 insertions(+), 6 deletions(-)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/lib/buildid.c b/lib/buildid.c
+index 995a327f46ae7..1331d29b15d16 100644
+--- a/lib/buildid.c
++++ b/lib/buildid.c
+@@ -101,6 +101,12 @@ const void *freader_fetch(struct freader *r, loff_t file_off, size_t sz)
+ 	if (r->may_fault) {
+ 		ssize_t ret;
+ 
++		/* __kernel_read() warns if the file is not open for reading */
++		if (!(r->file->f_mode & FMODE_READ)) {
++			r->err = -EINVAL;
++			return NULL;
++		}
++
+ 		ret = __kernel_read(r->file, r->buf, sz, &file_off);
+ 		if (ret != sz) {
+ 			r->err = (ret < 0) ? ret : -EIO;
 -- 
 2.55.0
 
