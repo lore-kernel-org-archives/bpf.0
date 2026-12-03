@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796257201;
-	b=gpx3aPxEguBuLFkn6XkmBKafdRuviEkJZFaZ/RKYpEWxwEA+a5zXfMAzlJf5H2hSMMVH
-	 XnfL48jSiya7xhDmW197OAIHn6i0surUIeVk/TN9mrNAl/42CXZFAPR3j9ZFr7LCSdLJE
-	 yoQs0FX5PNTdU67l2zeBjCPAa6c2LoEUmeVCX1WHpIPt3vyaKRrk4FAMeHXBbdH5jM/KF
-	 2vD1Cs9qwlmIyxX0pBa5b5uuSeu6Xg9CYcGHgfsjkGYO8ah6t4eqshAuRlWy2UbDNToi9
-	 VuYLUzi/VRDljKY8xwLjbZD+DAHER5FWEthbIVUgwrx+/AKHRkWd4NumPf6ETlR4+mQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796257201;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=X7WX2X1CKAXU2KN4ggpt8Kq6MdsnFQoNX6cwiectt4U=;
-	b=PpbdgFTYnG+i7qEHaW1c5/GFtAuCOgE9VqM4QQ/JHO+APkKL+EpVdRi6jhGyxHibk52y
-	 4FKI7J/RNqugYrkYTStSwDeyFJ1US83pk40m6UG5hgPO3smnZdwy0Y7kSFU2Z5ei5CuAt
-	 /9qg4mmAOlo/SKwSxy9OYyvAN/VN3mplCLeouIiLfP96JqJv/QdLsv3d9TbVFbUXXt+1B
-	 zr4w3LE1fppGZQXW5qtJF0wC+mAGjoJJ9cJP/3ft1DtoDIhMSMYDSCOtww26mpiDO/4+3
-	 zai6BfTBWfUQyOJTEnBywyNbaVm9BjtJkSLNuGwmHfS/mxN+NW6tipAGD4WnQRfDEPw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zEsaZvlu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796257417;
+	b=3TAe/FEnEXloU3tw3g4seGKLxQmg/klxPJTk7wfpcaVsr5eAeAxt4173lo8oo1xJz+r7
+	 beJHGEwpGvLUK/Ahznib7aOferxMMVR0HcMaV5tRn3Rylk/U3Oq9MFKTRl8iIXntUoPb5
+	 unqOvzQGjwYkQItCAYF8UNNJQkJx/+CgTGIBiUd07HDSwzVI9rIImq9CA4mKsOdV8IPjL
+	 xh+a0HREoJFY9VQnsLsv2VUlFHUuHusDj6SWpa1p6LzCllHHhycMr4HWtJfHFmq5D03Ho
+	 xGVeWrxl2RUXNMiaIqNo4Pp3anKDcj/d9vJo9uulLdVUaaQjLgYOe/otzdOAeooOkKw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796257417;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=M8WzQ29auOy+z9A00Rh1bQp+z5fkDbS/KRk4jXnxLwY=;
+	b=26vJFmeAQT3c1okoQiSSJhdX1eSqwT4FHXKlC5H9PBq8jwQQe42FUQm3vvf1fl8k1T6T
+	 BmMo1PRBq+Lmn+wuQPuzilaRLaeK6jnc5uNKbewNgmLJrnu1KTmh1BUe0WL+GJ/TmKlD4
+	 dUHfcrTBs8tLkayCZVC/b9V2WEU54sWWa455OLigLYp2H7cKkRbbd74VWYzVLa9eRPAuy
+	 nxLLPjbTvXO6B15PI7Ptje4dLWXslIbKPWgkGVXkzefOTys7J+5jkLfT9FGDZ25la/5K6
+	 5dJqlH+XscbXPrKxRLek7IaD5U0yBfUs0+Pcs9yEw/LGmMY6gWNi6XndrbPDv9at38A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNzUprTp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C93D606A322
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 00:20:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C93D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542C3606A32F
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 00:23:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zEsaZvlu
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f05bc71e01so59462635ad.0
-        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 16:20:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796257201; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gOL5KC3zK9QqXuFTjtP+sbynfYQ4DvAHPthTSar0UrBlw/q5kpcevuymnZEfxu23Ei
-         aM4juLgW+FETUcmCIR8VZE3d0hf4SqFO0FX+Qb9H3T0A83V/i2s0q172vSCtawsh4CZV
-         vipbZ7vMYpr1JzKZuPyeudH/12F+otATbNdtLlT8PMQH6ckTwoTCpFbgfvSxiGKkMYCa
-         5owV8S2Jyn11OTYbBGp0VKFrzEBwXPtRndVKwjA9cCJyt7QchTjrSz+LvfYPnv5yMGaS
-         92EuP8KnEqjc4RJ82CM7K0T5oNiXpbWBNefFv/KjLIQAbMKD7oKYed7aQXP3Z22x9XqZ
-         he/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=X7WX2X1CKAXU2KN4ggpt8Kq6MdsnFQoNX6cwiectt4U=;
-        fh=NPVFJnkplS0XBaxDJfGZcLOa8RPQHO8kfhXKRMGAFb4=;
-        b=FWfZIaJwpPaNDGmy/P4f7UhEOTAwjtI0d0ZgokTh7+Lqi5+hSvDbsvQj0m57kPBjod
-         ImEEFtelwANiRmif6UpiEFLEEN2hjWdKO8LpF3wIUP2BhZz5LCV33poAhRsha3UqCcHx
-         9lpQgFJz78C7y/a5EbLziBRaDVeH4X7zuq+Hm1ojY6todkyxUYN/SmxiQoBw12aeKsvt
-         IF/CaIj0q9bSJwCSo9RjaW/Bxm6hnLsl9Ls4ruc2KovF/elNpXzImtXI+TRWVPLlXjDO
-         J9ZGmV7SS3dYbQL43ZfwTehtIir+qtt5qqCo3wA/esbwqx9aE+djEuQYw1nhlw31U08V
-         hqgQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796257201; x=1796862001; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=X7WX2X1CKAXU2KN4ggpt8Kq6MdsnFQoNX6cwiectt4U=;
-        b=zEsaZvlu/P8+8kgoTTIa37k3/qlJEBaATpab6R6cLPZsSF6xg2x1MD3G24rU1l6G1H
-         qHw3cTbBP+rstsAw5zdkPs0n4FZiZY0BMX5OvCLC+POfcqduE5qevm1SuviQMItyZsxw
-         w/8967KipkXNQozedr7XInBvUTEWxD1sZfeyxzvmiMsqWCd/tcADe5LB7Pw0qqEk7Doi
-         0F2v5rYiVY92+L81WD4+ZiOUyzzwXO/GyFe6WAu/exlsvChN5aWS98yLFyz8DubRrx0f
-         hLhxZDxvRO0x9qTDSaRZrkHPtTagEGABpNhZyUskASDQkGARH2CAMlceth3ucoA40GUE
-         Nsmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796257201; x=1796862001;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=X7WX2X1CKAXU2KN4ggpt8Kq6MdsnFQoNX6cwiectt4U=;
-        b=hDAqMgeYgdqnDup2dApvb0uBvu1lw3d3RsJ4EpfEGFHT8YEcHYrfX5TANMOFn/3Ctc
-         u0U7AEOf3pVTjcnex2STUJav5CzF2UHSVDWt3eCGx8GS2AjFseLAL6lMRtSwy/iR/NMw
-         ZLe4XiYn76+RQta6vwcIGcJgiwxNkYq+t6d0jPvYvabBSBJjQDAWcVcnFwYNQIApg5lt
-         RVVCJVT/Qms60v6/92gGot2xLpF83cXyfJwJC1Qn3QS4rm5OgFcv81ZiJeL4lEsRCtQW
-         TbrQNkfZuqyUxT6vV5Ag+Pm8dgl/O879cbcPRaNHE2LUmeHrwTdVlpWxN35wfMgOUWfn
-         c/Lg==
-X-Gm-Message-State: APuU4Z+iCKEjuUCKfSoxXg1cA492BirH3J8HQpYcCDlE7ByjeLBbXHgu
-	fNax70obo/ymoWF+HCkSU6Ky49JBKAUBUVryu5sPiqRj3pF3b/kcgSJGxZkHfDG8vq0Aa0R5RIb
-	UkUiZDhk27HZPd7bCl7v0bDUU1OORVw9z+cr3gY4=
-X-Gm-Gg: AZFdTZfJAejHI8s6Nn+6s7ZaAALRF7FgeqcIVb+n5gYg0KpyA/cqWwyD2JLRQuMZYDv
-	dkPth4r/Pa59GouoLSGkG/DdYWgb9lwl1wvZkKhJOpJl6ZNfyqK83/z7pwv5nXcN+Ywq8fw9suD
-	P+GZtLHZcWeT2u/jDQln5INFqIxb2q5F8XJQ2lsCRhINaLmcz3Q0j/4WNS89+RHYIkAqcKArMjV
-	IlXRCEMuxofd/6q1hG4FqmfwI2A1NPdtynx5MKAd4xbrubmANirYxSX+/gYyoGayw8SA2KEvrGM
-	quX4tew6b9vHKmsVAl1jpZeB8pQSp9hXlPLa1o30SoDeS877WEUmtgWUBI1VxN9EnxQyiWwgGeC
-	/YwmXWowy48BQxktNQJk3kkanbDlLtM6htzEf
-X-Received: by 2002:a17:903:4b07:b0:2ee:2557:4069 with SMTP id
- d9443c01a7336-2f03f18f3b2mr406369945ad.23.1796257200551; Wed, 02 Dec 2026
- 16:20:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNzUprTp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5541F00893;
+	Thu,  3 Dec 2026 00:23:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796257416;
+	bh=M8WzQ29auOy+z9A00Rh1bQp+z5fkDbS/KRk4jXnxLwY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZNzUprTpSw2WE1kcdEKE88t9lJwIFnIOEy+DJkk3F9R9SW+8710GltbVsk0wd/PBX
+	 jaZDfN8LBFWqkVedlCqoH571sccoMf3av/peW0FlYHhN2EeuWJaDGE0Qe6nxQ4qj0o
+	 ZRhtJGHSBq/5yIRdzerxUGEest1Q54rMXJXmEx4JD65sh7S9s1NWwduHakOB1xKjqv
+	 aGiSpRvskUnKf2Dzn9z7Jyad5xp2SKsYzU6ipc/q5KRjFg6tOm1neExAlmAKuf3Psn
+	 48G6nGZkOl/T/9Alah3bEGDFrtm7jb5/dG+KEFg1KyxDvmP1BrXEg21F/dDsp+zGFn
+	 x2XuGpM7isI+A==
+Message-ID: <sashiko-outbox-246832@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v7 6/7] igb: resume the device before changing XDP
+ or XSK settings
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Antonio Quartulli" <antonio@mandelbit.com>, intel-wired-lan@lists.osuosl.org
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261202002317.3140591-7-antonio@mandelbit.com>
+References: <20261202002317.3140591-1-antonio@mandelbit.com>
+ <20261202002317.3140591-7-antonio@mandelbit.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 00:23:36 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -98,49 +60,78 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-From: Josh Marshall <joshua.r.marshall.1991@gmail.com>
-Date: Wed, 2 Dec 2026 19:19:49 -0500
-X-Gm-Features: Aa3M54r6z-rjffCh0cUGNZRXu_PfmAGLbk3G6PRWQx_VX_9DC3_Pce8LMLd0uFM
-Message-ID: <CAFkJGRfh_xV+_uk-Ch-EcxPW83-qaSOKTCOu1tEXQbfWa13mQQ@mail.gmail.com>
-Subject: Help with eBPF's use of ELF for developing an alternative to `bpftool`
-To: bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-Hello all,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] igb: vmalloc out-of-bounds write on igb_io_resume() after XDP
+  removal
+--
 
-I've been trying to make an alternative to `bpftool` because I
-disagree with how it does a few things.  This has involved digging
-through documentation and source files largely between the eBPF man
-pages, Linux eBPF subsystem, libbpf, and bpftool.  I need help.  I
-need help understanding what the actual ELF usage is.  I need help in
-figuring out which syscalls get called on which binary blobs from ELF
-files, and with what ordering of dependencies between those syscalls.
-I need help in finding out the parts that I don't know that I don't
-know.
+commit 786a2141ab9cb4e4d47bb77a0f263b3f51ba368a
+Author: Antonio Quartulli <antonio@mandelbit.com>
 
-My current code is at https://gitlab.com/anadon/abpf .  It does some
-things which I think are good.  It uses C++ in ways which I think
-simplify wrangling data.  It uses a compile-time regex with a
-stand-alone template file (use: src/cli.cpp:123, template:
-src/userspace_template.hpp) which is easier to work with than a series
-of partial strings with distributed modification and assembly.  I
-think that the data structuring for eBPF ELF object parsing in
-include/types.hpp:356 has a more intuitive structure and meaning.  I
-think that the ELF parsing structure in include/bpf_elf.hpp:67 is
-easier to grok.  But this work is still broken and incorrect.
+igb: resume the device before changing XDP or XSK settings
 
-I'd like some help in understanding and filling out this code and
-documentation.  I believe what would help me the most is for someone
-knowledgeable to look at the ELF parsing at include/bpf_elf.hpp:67,
-figuring out what should be used in include/userspace_template.hpp,
-and completing the documentation in README.rst.
+This commit runtime-resumes the device around igb_xdp() and updates
+igb_xdp_setup(), igb_xsk_pool_enable() and igb_xsk_pool_disable() to
+handle detached devices or rings without allocated resources after a
+failed resume.
 
-I've been spending a lot of time on my own with this project.  I could
-really use some guidance at this juncture.  I'm happy to fix things up
-to make the project more standard and easier for others to help me
-with.  I just need to be directed at what to do.
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethe=
+rnet/intel/igb/igb_main.c
+> index 11c136d7bea75..a6fa33cb4521a 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+> @@ -2896,8 +2896,17 @@ static int igb_xdp_setup(struct net_device *dev, s=
+truct netdev_bpf *bpf)
+>  	bool running =3D netif_running(dev);
+>  	bool need_reset;
+> =20
+> -	/* verify igb ring attributes are sufficient for XDP */
+> -	for (i =3D 0; i < adapter->num_rx_queues; i++) {
+> +	/* igb_close() doesn't close a detached device (after a failed resume,
+> +	 * or during PCI error recovery): only update the software state
+> +	 */
+> +	if (!netif_device_present(dev))
+> +		running =3D false;
 
+[Severity: Medium]
+Can removing an XDP program while the device is detached during PCI error
+recovery cause a vmalloc out-of-bounds write when igb_io_resume() runs?
 
-Happy holidays,
-Josh Marshall
+When an AF_XDP zero-copy pool is enabled on an active XDP queue,
+igb_xsk_pool_enable() -> igb_realloc_rx_buffer_info(rx_ring, true) shrinks
+the shared union buffer from sizeof(*ring->rx_buffer_info) * ring->count
+to sizeof(*ring->rx_buffer_info_zc) * ring->count.  On PCI error,
+igb_io_error_detected() detaches the device and calls igb_down(), which
+cleans the rings without freeing rx_buffer_info_zc.
+
+If the XDP program is then removed while detached, setting running =3D false
+skips closing/reopening and only clears adapter->xdp_prog and
+rx_ring->xdp_prog, leaving the smaller rx_buffer_info_zc allocation in
+place (and a later igb_xsk_pool_disable() also skips reallocating because
+igb_xdp_is_enabled() is now false).  When igb_io_resume() calls igb_up() ->
+igb_configure() -> igb_configure_rx() -> igb_configure_rx_ring(),
+igb_xsk_pool() returns NULL because adapter->xdp_prog is NULL:
+
+drivers/net/ethernet/intel/igb/igb_main.c:igb_configure_rx_ring() {
+	...
+	WRITE_ONCE(ring->xsk_pool, igb_xsk_pool(adapter, ring));
+	...
+	/* Clear descriptor ring */
+	if (ring->xsk_pool)
+		memset(ring->rx_buffer_info_zc, 0,
+		       sizeof(*ring->rx_buffer_info_zc) * ring->count);
+	else
+		memset(ring->rx_buffer_info, 0,
+		       sizeof(*ring->rx_buffer_info) * ring->count);
+	...
+}
+
+memset() and igb_alloc_rx_buffers() then write
+sizeof(struct igb_rx_buffer) * ring->count bytes into the smaller
+sizeof(struct xdp_buff *) * ring->count buffer.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202002317.3140=
+591-1-antonio@mandelbit.com?part=3D6
