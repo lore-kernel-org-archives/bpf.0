@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327926;
-	b=gDFrcf7JACawRqLVcJzpRe4pZ+7WjajzUwjpo35GJwPBr+pK7aCIbeqTddI9YFk7Nq4b
-	 4PErfrx5LPlzf+0AE6rvLFgdjBhQgmLnofe74j/TjUvI5AxgNU7ihaJjXWrbsAQRA/0fH
-	 tOYtWCfpTqzvy4sfeo1k8tBjfmjwmOAjBIWyiNAARxdktxqX3XY8h15nXlb/KkxNGMiVJ
-	 ceuI3i0paW5EJFKA8nE555T67TamADsa9TiIBwzIZGX9Q2PCzVv6aHMdf000D9KTrxmC4
-	 M133+x8bsE5cZbnFhX3zzHBTbKoE6/oghAOa3Y6R0n6rClQf8rSYfR2Hn+g8x2mvg4A==
+	t=1796327932;
+	b=vD/tEdvAKcd6kZg+KU30gu/qBm/FmitZJnBYXLWzt+4Lw7BV+qE14qpijHVMzpJToPOi
+	 HC2NTIIr3Nm4QyzGSySEeu3TDoIY4O11xsSQfDOap5g/CjjWxD7ayaXJvkmaHbV/bSEp4
+	 Jpcq1/QkICR+B7wNBbIG2lOvgOuo5XNhspal4I49el6xEhy00mEVm1S0DH/5stenYQlk2
+	 Fcx+4kf10NFqDlcyvYvV2CI7fUE9YTVL6Wc59Jb1hZFB2EVf4HsW3KapiyMTKa7MD078W
+	 +8YSxALie/qWRwG+febuag2uVp9Y5adzXAVXMSDL/13vRVHIvJ6QoUsGFFiuvZjIkcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327932;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FXK7lCrpDDtxeG7oKvDpOAwHku5NR8OAUVVr6XL1WzE=;
-	b=IEZf5i70OGToohyF/R7jMEtQyLxN7o/lrvgXRYtccU7QxI/zAsdijdKl6gOncK/IsO5B
-	 mGvGoRtFnSf9whuzHIxBNNccCwhbfEtg0E92xj6ioCjWas+omfv+4VS80ZfKGGSdJG8ox
-	 41HSwsIgQojwBHAEoLquydQBjqFwPB8zy5YmjT+SalYkRxINMkYn+JG647nUG1h3C/orE
-	 7c5yyJDW5VPvUPUxJC4uEhKq/src7k6yVB0WQNZGtVK76bPocUXq6zzcpObAltgTNlM4g
-	 RqUhOTyDnTdcoJvwCsPbZjitoFJTNSOkF3PrXdUp9+kmR2DkuAQJGNUxTicbu5JqXZQ==
+	bh=yP4K3b/kUZLhql95SQmvZnODmFc309HA2Zp3G0QT99U=;
+	b=h0lbdx+3V+Bu/4qZWM9sToRPkRF4qGBpyuSffTOlxqXqDzcBOty9uW62s7f6mazOyk2e
+	 1W+JS396qs4y0FhuP7+0Tw3jEWOsK1n4b+xCNg0VZol4alatxIS416qztjuP5eEiwXbGR
+	 mlsUjZwqSm33245uWaPXBoY2Xu2QhPBlPpEjG4EoZCjwujvigqRM8YukPEYuLRzVvV6yy
+	 zQkanKmtcxAcKb9+RFrTP4z6W4v4qm3hCGgXlh4edLwdR5CnEL7Qb+5tdeSq+HbUE+Y4e
+	 kz7DgUebALjvGGuzj1b/0HfVIqr5KqQ4sP3r8a2EDMpJkSDTN5clD9htiedRQi2QrIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AFP2hxvq;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WbSRqz+v;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C82B606A322
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 19:58:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C82B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0339A606A686
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 19:58:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0339A606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AFP2hxvq
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8a05b210703so139289b3a.0
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 11:58:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WbSRqz+v
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cded3aee68bso113321a12.0
+        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 11:58:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796327925; x=1796932725; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796327931; x=1796932731; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FXK7lCrpDDtxeG7oKvDpOAwHku5NR8OAUVVr6XL1WzE=;
-        b=AFP2hxvqaYSZI/P0XSwGuDkM2py4/ME+vHFVzT+aGNb27YlKWS6+xEq6lP7+p/dt/M
-         6c9nx1YPkX0WJClwz7y3N8dU6qI8agM1G2M6TTKc4lSZpZskqYSHnFY9aZCa4iE1mXNL
-         fy0+AoDdAg7nmX0JZdVbRJHHC5kmuzZtT7XH9CGUSQ3h9po7Bcq28JLIryrjcarlAZ9P
-         hZkBvzz8gozE5OmwqODG8Qo1gSAzRjG88OrDOtmISCb1zzvPCeVdExqcTYrVOaZY03G7
-         kSLgX5BDJ0F7pBZJUO3ajSNZwd9Scr2C3HOZFK4JHrYo0cByiTRTv4SicN0tTVeaaLfF
-         IA4Q==
+        bh=yP4K3b/kUZLhql95SQmvZnODmFc309HA2Zp3G0QT99U=;
+        b=WbSRqz+vlYa3bbaYEPqoDUHy6xbCo2uhMlk8eGGi8LkcerIFNXmrmWiT5BBI3JT8ok
+         +7g430apvvN6iD138IFAiz3wB3B1cRDAlxctM4xAekkuDXTnqIvJzL1/8bS0FcAJWXwY
+         ik+7SlGJhj/vnOg7Fj5KXvD0L6q39K8f0BnDI4nnOcHBfBiVyGQ8xNiZJFH7Kah2YJ36
+         mkuqRER3FDXxp5escjzJeqy6+GZ6l9Tq5yWa0TQudxP2100YEaw9mGa0dWLtC5CNO6rL
+         uieM4WEw6r+Ulc29AeehMzxXvcN5NJSUZU55JqbYNi1dNUsrZqP+VtFZQnDMfKlsMCmL
+         k8MQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796327925; x=1796932725;
+        d=1e100.net; s=20260707; t=1796327931; x=1796932731;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FXK7lCrpDDtxeG7oKvDpOAwHku5NR8OAUVVr6XL1WzE=;
-        b=uvGYTWiR5I0Dw2xKxxvQe317dGjOZpWkeW94v133C2Ak3BctHzbdcMcvvIz08Gi1gZ
-         tEhJHDcSkirx2P+BMjPoWeH4hNz1S0Ef/QaABvL/Wq4Fv23FYVatSH+TRFyp8lA9uhg/
-         M3vHWQ9d0qWnbiP47+/UNQgQCNnxIKJq+gzZ/RH7idYE4f+o32NWc8syNGl4IKi9YoVP
-         xQI+24781x2bfIJo056ZxPH9/I8IYs+cd5eX8xSH9kZ7TRagFwleZ+QccG/h5VweqJ01
-         3hqw2LjeHyvb1BzjF3K1ef255sb8SgbD5nmu8aSD4GaOVyr68X1ErejSZH6sFwbahp0l
-         uO0A==
-X-Gm-Message-State: APuU4Z82n0nU0esDaDh3WHVoR2iTwlmRNxlbXkx857lv3a4R/EM0H6nW
-	CxHglnNlsbf1speUDAHVN7YDlwwpla5zs8bs9UatOsMHJyYW0es7kdj757UQHQ==
-X-Gm-Gg: AZFdTZe1ojbVumYttH3NadbNPsfsxmYPWxdYA1dLVlTM7Y7zL+aTo3trD3gHcP3VnNx
-	u+IOPJt8kn6M/9YZMAYOfLjwzh2STrNdGhZ94Ym7QJVRQKcnidJfQJuJDD2KWnJF2bkWb+d6lwo
-	ceOG8+CC2pNGD75jSFiOmVqGETtUUHeZULz6gWFCK4SlAEhwSN9zMl87Ej1gwx1X73zF2dPtY7F
-	RBOngv3OW5M59zKKYBn9bp6vUn3RBRZfOT9GRyL1nPytQMe9tFfAZQcVJbhsznTFWGVrPkZq7LZ
-	0IesAxh+KJKCuOjpXSqMFFV3W6mQSzBXt0Yk+qDeHWkG93lRUefi1Sx9KxV2Sxviq8jnasWctZ9
-	fEov1mPAk2zrAx1Fd/ke076r0mqo6IJgrSu95LnjmheJmzEKJXtFW+h3kuFXnIqSUV3W22Aaq1z
-	gaXk5alKZgXqhxxylyT80RvxBNIMzoEa7I4sG44FUa1/08EOlbdZR3wPF5wc2wflMLZDVgUzQZX
-	spE3eV4veIKNGjH6tLutM2WPhgKIN85IL8g1nsePdbzrCI6t19IqL/lenTPTyqkNay6uhClPDoc
-	pCVe4QXeLcFa7VxKyIwMa7+69ZzdZA4N9cSH3OCl083ZgiBRvfFT7NlqLNUhINIwXiPt2UVznFY
-	xS+NuZXSk033tXCOWW7tTMxcAJe7js2/VK3ZLhswXFdcVBciIGwQkkuFZK54pzVLM4nhnlfDOTw
+        bh=yP4K3b/kUZLhql95SQmvZnODmFc309HA2Zp3G0QT99U=;
+        b=LE4cfJBQjrDQJCcIgTjE0gYMOLngxBGHe0v3AYRrcFZ9H+83pfJNhePn5xDNlBH/0r
+         +/OJfai+0sF4k36ZrviWlmFQuNoqk7aevG3bVMxE6K3yDG2aTP43dwx5Jnjg/lA0FPy3
+         epdLMZ6g90y/NI6u6/SH0mM5sI3ai6E/pVmBPEY3Vc/DYxeR4/UP/9zPP2BJnnkkc5iu
+         VfgTRTtfA1pZBiUr9yXCqjigksYkRBqyMSLrAiWKDbUUT9uSteud9YCYpYQTpHkDMbq2
+         uRryBn1Yml2RzA2TAhUYPxVjFJVzPPxnC4MLoqy2QWsPxpjqMGmL6DGRe94ySTujfKGF
+         /dVA==
+X-Gm-Message-State: APuU4Z+UZWVzUFKvY5SUB6twImV3F+qKwCURDKxAeKt//rSjvqz+15Xr
+	cMqgTrsG6drLM+8UpotR0WHS+lSWQi0dHDVO5Pal13m+aD1psK27bos7+yovAQ==
+X-Gm-Gg: AZFdTZdRqfdVQfWCR8bsPN4F2rvZH72NrCEBib9mTVQ0Hidwq0E74t89T3TrdMPUQFJ
+	PgWU0KAr0om70b3g2gTL2GgaJ6IUCgd8Pzs32dxfre6PiX6P/ZWHZX2NyhJSY0GsDWy58SuAM/d
+	jbnadIPKAr6vbWSOg6H+haolIENDRGt7pbCRwgAoSqMpVWZaM8CL2WPPPaa/cUUVPHBrxi3L+Pl
+	Fq0iQeGizyD2Z1pb8DjN3fHU0lh/xH4Toh7Tzr+ij3Q6pEJkZWS0r5r64EbJa45wFl5QOC+1tNA
+	pKA/miufEPNqOL6LcK6jJKsZvmI5dTUPpzpxCX2TBbV6ZGEfCU6AFr7EkKfUV+Uni46mniGdvN6
+	ariCXrQCvdZo4BP4kdbGcLTM6KsO+BruQ6hUpFl0c8vMCLRZLeWKNum6dKD6sT8pMz60Rq/XhLU
+	0NP/GJ4zM7VOVDB3KbCZMnUdet7C159CCKsFvWwJpsU/9ZS0xYTx9pDCoe+qPr7e1Ys7Vk6Wvk4
+	y6mD9yXrKZ9dsmVozU/M3ZDsXNZE1gfoGDf5xfF/BGdoYV9wgEbSXWV0+Ei7+UnwiLh2cap6tln
+	xz08OQfgPmafnmrIrrR5iDNr2bqr6DrCE7coHERV9aEl55PPELR9bDlsELCxDzRohR2NtUUUtLs
+	omf38j34cZqzoGY5THWt58nqzGDnAtqk61ALFncxPZmZzwXROKAHFz6cbFVSfM5bNSQGpXZuanA
 	==
-X-Received: by 2002:a05:6a00:e05:b0:8dd:38ac:1907 with SMTP id d2e1a72fcca58-8dd38ac1df3mr2130473b3a.4.1796327925132;
-        Thu, 03 Dec 2026 11:58:45 -0800 (PST)
+X-Received: by 2002:a05:6a20:6a21:b0:3eb:50c9:b3c6 with SMTP id adf61e73a8af0-413f9dbdf52mr2452015637.22.1796327931007;
+        Thu, 03 Dec 2026 11:58:51 -0800 (PST)
 Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.247])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de1388210asm103721b3a.53.2026.12.03.11.58.44
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce123461bcbsm47650a12.3.2026.12.03.11.58.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 11:58:44 -0800 (PST)
+        Thu, 03 Dec 2026 11:58:50 -0800 (PST)
 From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 To: bpf@vger.kernel.org
 Cc: daniel@iogearbox.net,
 	andrii@kernel.org,
 	eddyz87@gmail.com,
 	memxor@gmail.com
-Subject: [PATCH bpf-next 3/4] bpf: Join pointers to values of two maps
-Date: Thu,  3 Dec 2026 19:58:22 +0000
-Message-ID: <20261203195823.4058490-4-alexei.starovoitov@gmail.com>
+Subject: [PATCH bpf-next 4/4] selftests/bpf: Test walks over the stack and joins of map values
+Date: Thu,  3 Dec 2026 19:58:23 +0000
+Message-ID: <20261203195823.4058490-5-alexei.starovoitov@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261203195823.4058490-1-alexei.starovoitov@gmail.com>
 References: <20261203195823.4058490-1-alexei.starovoitov@gmail.com>
@@ -104,283 +104,320 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-  s = idle ? bpf_map_lookup_elem(&hash, &key) :
-             bpf_task_storage_get(&storage, task, ..);
-
-The join of two objects is unreadable, so such states stay apart, and N
-pointers give 2^N states.
-
-A value with no special fields that the program can read and write is
-only a number of bytes. So is mem that nothing invalidates. Join two
-pointers to such memory to mem of the smaller size, and let this mem
-subsume them. They need the same id: it tells which pointers have one
-object. The value of an array with one element is known by its map, so
-it is not joined. Objects of two sizes stay apart until the budget of
-live types is used up. The masks against speculation need the map, so
-the join needs bypass_spec_v1.
-
-If an insn that reads such mem is unproven, the next pass keeps the maps
-apart, as for an unreadable register.
-Numbers that go with the map are joined now, as they are for one map.
-
-wprof_task_switch: 128858 -> 94077 insns, Cilium: -4 %.
+Check that a pointer that moves up does not fill from the slots below it,
+that a widened range can still read and write there, and that values of
+two maps are joined only if both are plain and have one id.
+Make a dynptr of the argument of a global function.
 
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 ---
- Documentation/bpf/verifier.rst |  7 +++---
- include/linux/bpf_verifier.h   | 13 ++++++++++++
- kernel/bpf/join.c              | 20 ++++++++++++++++-
- kernel/bpf/precision.c         | 23 +++++++++++++++++---
- kernel/bpf/states.c            | 39 +++++++++++++++++++++++++++++++++-
- kernel/bpf/verifier.c          |  8 +------
- 6 files changed, 95 insertions(+), 15 deletions(-)
+ .../testing/selftests/bpf/progs/dynptr_fail.c |  19 ++
+ .../selftests/bpf/progs/verifier_partition.c  | 248 +++++++++++++++++-
+ 2 files changed, 266 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/bpf/verifier.rst b/Documentation/bpf/verifier.rst
-index 4351fe4b7010..dbe61497acc1 100644
---- a/Documentation/bpf/verifier.rst
-+++ b/Documentation/bpf/verifier.rst
-@@ -347,6 +347,7 @@ The *join* of two states has all values of both, see ``bpf_states_join()``::
-   buf + 0      |  buf + 8       ->  buf + 0..8
-   map_value    |  scalar        ->  unreadable
-   buf          |  other_buf     ->  unreadable
-+  map_value    |  other map's   ->  mem, see bpf_plain_mem_size()
-   ctx + 0      |  ctx + 8       ->  unreadable, ctx has no range of offsets
- 
- If an insn reads the unreadable xreg, the insn is unproven, and the next pass
-@@ -399,7 +400,7 @@ This code is common::
- If the two states are joined, an error is almost sure, and it costs a pass. So
- states with two types or two objects in a live xreg stay apart already in pass
- 0, see ``bpf_hash_live_types()``. The same holds for a packet pointer with and
--without checked bytes.
-+without checked bytes. Values of two maps that have a join to mem are joined.
- 
- N such xregs can make 2^N states. So this rule has a budget. If a pass is over
- it, the pass joins from there on, and so do the next passes. The states that the
-@@ -1192,8 +1193,8 @@ calls this trace partitioning. More precision costs more. So
- this list that adds something.
- 
- ADD_DEPS
--  Add the deps of the unproven insns. If the insn reads an unreadable xreg,
--  keep only the types apart first.
-+  Add the deps of the unproven insns. If the insn reads an unreadable xreg
-+  or joined mem, keep only the types apart first.
- 
- PEEL
-   Peel the suspects. If the last trip is known: all trips. Else one trip, then
-diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index acef0bd410b1..39a0868c66be 100644
---- a/include/linux/bpf_verifier.h
-+++ b/include/linux/bpf_verifier.h
-@@ -1964,6 +1964,7 @@ struct bpf_verifier_env {
- 	bool faults_late;		/* a site is not what it seemed: see check_arena_site() */
- 	bool pad_releases;		/* see release_frame_resources() */
- 	bool calls_joined;		/* see flow_may_add_instance() */
-+	bool joined_mem;		/* see join_plain_mem() */
- 	bool extra_values;		/* a state can have constants that no run has */
- 	bool new_linear_xreg;		/* see bpf_same_insns_unproven() */
- 	/* from here on: of all main progs */
-@@ -2323,6 +2324,18 @@ bool bpf_add_pkt_pair(struct bpf_verifier_env *env, const struct bpf_pkt_pair *p
- bool bpf_state_subsumes(struct bpf_verifier_env *env, const struct bpf_verifier_state *old,
- 			const struct bpf_verifier_state *cur);
- bool bpf_scalar_subsumes(const struct bpf_reg_state *old, const struct bpf_reg_state *cur);
-+
-+/*
-+ * A plain single-element array has one stable value address,
-+ * but not when BPF_F_INNER_MAP is set, see arraymap.c:array_map_meta_equal().
-+ */
-+static inline bool bpf_map_has_one_value(const struct bpf_map *map)
-+{
-+	return map->map_type == BPF_MAP_TYPE_ARRAY && map->max_entries == 1 &&
-+	       !(map->map_flags & BPF_F_INNER_MAP);
-+}
-+
-+u32 bpf_plain_mem_size(struct bpf_verifier_env *env, const struct bpf_reg_state *reg);
- bool bpf_same_type_and_object(struct bpf_verifier_env *env, const struct bpf_reg_state *a,
- 			      const struct bpf_reg_state *b);
- bool bpf_same_join_key(const struct bpf_verifier_state *a, const struct bpf_verifier_state *b);
-diff --git a/kernel/bpf/join.c b/kernel/bpf/join.c
-index 466693fa0b80..1383eb531567 100644
---- a/kernel/bpf/join.c
-+++ b/kernel/bpf/join.c
-@@ -9,6 +9,7 @@
-  *  p+1, p+2, ... at header -> p+unknown  -+
-  *
-  * Values of one type and object differ only in a number, see bpf_same_type_and_object().
-+ * Two objects that are plain memory give mem, see join_plain_mem().
-  * Numbers are joined. At a loop header they are widened, so the sequence of states ends.
-  *
-  * bpf_clean_verifier_state() cleans the inputs: dead xregs are the same in both.
-@@ -130,11 +131,28 @@ static void join_pkt(struct join *j, struct bpf_reg_state *dst, const struct bpf
- 		dst->id = bpf_new_id(j->env);
+diff --git a/tools/testing/selftests/bpf/progs/dynptr_fail.c b/tools/testing/selftests/bpf/progs/dynptr_fail.c
+index 232886dcfc57..186be986d412 100644
+--- a/tools/testing/selftests/bpf/progs/dynptr_fail.c
++++ b/tools/testing/selftests/bpf/progs/dynptr_fail.c
+@@ -708,6 +708,25 @@ int dynptr_from_mem_invalid_api(void *ctx)
+ 	return 0;
  }
  
-+/* Two pointers to plain memory point to mem of the smaller size */
-+static bool join_plain_mem(struct bpf_verifier_env *env, struct bpf_reg_state *dst,
-+			   const struct bpf_reg_state *src)
++__weak int write_through_dynptr(long *p __arg_nonnull)
 +{
-+	u32 size = min(bpf_plain_mem_size(env, dst), bpf_plain_mem_size(env, src));
++	struct bpf_dynptr ptr;
++	long v = 42;
 +
-+	if (!size || type_flag(dst->type) != type_flag(src->type) || dst->id != src->id)
-+		return false;
-+	dst->type = PTR_TO_MEM | type_flag(dst->type);
-+	memset(&dst->raw, 0, sizeof(dst->raw));
-+	dst->mem_size = size;
-+	dst->map_uid = 0;
-+	env->joined_mem = true;
-+	return true;
++	bpf_dynptr_from_mem(p, sizeof(*p), 0, &ptr);
++	return bpf_dynptr_write(&ptr, 0, &v, sizeof(v), 0);
 +}
 +
- static void join_reg(struct join *j, struct bpf_reg_state *dst, const struct bpf_reg_state *src)
++SEC("?syscall")
++__success __retval(42)
++int dynptr_from_global_func_arg(void *ctx)
++{
++	long x = 0;
++
++	write_through_dynptr(&x);
++	return x;
++}
++
+ /* Cannot create dynptr from dynptr data */
+ SEC("?raw_tp")
+ __failure __msg("Unsupported reg type mem for bpf_dynptr_from_mem data")
+diff --git a/tools/testing/selftests/bpf/progs/verifier_partition.c b/tools/testing/selftests/bpf/progs/verifier_partition.c
+index dec2cd3dd95a..456684bdb0d9 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_partition.c
++++ b/tools/testing/selftests/bpf/progs/verifier_partition.c
+@@ -28,7 +28,8 @@ char small[14] SEC(".data.small");
+ 	__imm_addr(map2k), __imm(bpf_get_prandom_u32),			\
+ 	__imm(bpf_map_lookup_elem), __imm(bpf_loop), __imm_addr(ringbuf),	\
+ 	__imm(bpf_ringbuf_reserve), __imm(bpf_ringbuf_discard),		\
+-	__imm(bpf_get_current_comm), __imm_addr(small) : __clobber_all)
++	__imm(bpf_get_current_comm), __imm_addr(small),			\
++	__imm(bpf_ringbuf_output) : __clobber_all)
+ 
+ /* r9 = value of map2k */
+ #define VALUE_IN_R9							\
+@@ -1307,6 +1308,92 @@ __naked void atomic_through_ptr(void)
+ 	ASM(ONE_OF_TWO_PTRS("r9", "r9") "r2 = 1; lock *(u64 *)(r1 + 8) += r2;" EXIT_AT_9);
+ }
+ 
++/* r6 goes around in fp-264..fp-8. The widened range has fp-272, which nothing reads. */
++SEC("kprobe")
++__description("widen: the cursor of a ring has a dead slot in its range")
++__success INSNS(4)
++__naked void ring_above_dead_slot(void)
++{
++	ASM(VALUE_IN_R9
++	"*(u64 *)(r10 - 272) = 1;"
++	"r1 = r10; r1 += -264; r2 = 256; call %[bpf_get_current_comm];"
++	"r7 = 0; r8 = 0; r6 = r10; r6 += -136;"
++"1:	r1 = *(u32 *)(r6 + 0); r8 += r1; r6 += 4;"
++	"r1 = r10; r1 += -8;"
++	"if r6 < r1 goto +2; r6 = r10; r6 += -264;"
++	"r0 = *(u8 *)(r9 + 18);"
++	"if r0 != 1 goto +2; r6 = r10; r6 += -256;"
++	"if r7 != 1000 goto +2; r6 = r10; r6 += -264;"
++	"r7 += 1;"
++	"r0 = *(u8 *)(r9 + 19);"
++	"if r0 != 0 goto 1b;"
++	"*(u64 *)(r9 + 48) = r8;"
++	EXIT_AT_9);
++}
++
++SEC("tc")
++__description("widen: the cursor of a ring stores above a spilled pointer")
++__success
++__naked void ring_above_spill(void)
++{
++	ASM(VALUE_IN_R9
++	"*(u64 *)(r10 - 72) = r9;"
++	"r7 = r10; r7 += -64;"
++	"r1 = *(u64 *)(r9 + 8);"
++	"if r1 == 0 goto 2f;"
++	"r8 = r10; r6 = r10; r6 += -16;"
++	"goto 3f;"
++"1:	r1 = *(u64 *)(r9 + 8);"
++	"if r1 != 0 goto 3f;"
++"2:	r1 = %[ringbuf] ll; r2 = r7; r3 = 64; r4 = 0; call %[bpf_ringbuf_output];"
++	"r1 = *(u64 *)(r10 - 72);"
++	"r0 = *(u8 *)(r1 + 0);"
++	"exit;"
++"3:	*(u64 *)(r6 + 0) = r1; r6 += 8;"
++	"if r6 < r8 goto 1b;"
++	"r6 = r7;"
++	"goto 1b;"
++	EXIT_AT_9);
++}
++
++/* r6 goes over the words from @first in steps of @step. fp-40 is set on one path only. */
++#define WALK_STACK(first, step)						\
++	VALUE_IN_R9							\
++	"*(u64 *)(r10 - 16) = r9; *(u64 *)(r10 - 24) = r9; *(u64 *)(r10 - 32) = r9;" \
++	RANDOM_BIT							\
++	"if r0 == 0 goto +1;"						\
++	"*(u64 *)(r10 - 40) = r9;"					\
++	"r6 = r10; r6 += " #first "; r7 = 0;"				\
++"1:	r1 = *(u64 *)(r6 + 0);"						\
++	"r0 = *(u8 *)(r1 + 0);"						\
++	"r6 += " #step "; r7 += 1;"					\
++	"if r7 < 3 goto 1b;"						\
++	EXIT_AT_9
++
++SEC("tc")
++__description("fork: a pointer that moves up does not fill from the slots below")
++__success __log_level(2) __msg("from 15 to 16: pruned")
++__naked void walk_stack_up(void)
++{
++	ASM(WALK_STACK(-32, 8));
++}
++
++SEC("tc")
++__description("fork: a pointer that moves down")
++__success
++__naked void walk_stack_down(void)
++{
++	ASM(WALK_STACK(-16, -8));
++}
++
++SEC("tc")
++__description("fork: a pointer that moves down to a slot that is not set")
++__failure __msg("R1 invalid mem access 'scalar'")
++__naked void walk_stack_down_bad(void)
++{
++	ASM(WALK_STACK(-24, -8));
++}
++
+ char large[64] SEC(".data.large");
+ 
+ #define SUM_BY_BPF_FOR(off)						\
+@@ -1335,6 +1422,165 @@ int index_from_bpf_for_bad(void *ctx)
+ 	SUM_BY_BPF_FOR(14);
+ }
+ 
++#define HASH(name, flags, value_type)					\
++struct {								\
++	__uint(type, BPF_MAP_TYPE_HASH);				\
++	__uint(map_flags, flags);					\
++	__uint(max_entries, 2);						\
++	__type(key, int);						\
++	__type(value, value_type);					\
++} name SEC(".maps")
++
++struct locked2k {
++	struct bpf_spin_lock lock;
++	char b[2044];
++};
++
++HASH(first2k, 0, struct bytes2k);
++HASH(hash2k, 0, struct bytes2k);
++HASH(rdonly2k, BPF_F_RDONLY_PROG, struct bytes2k);
++HASH(locked2k, 0, struct locked2k);
++HASH(hash8, 0, long);
++
++#define LOOKUP(map)	"r1 = %[" #map "] ll; r2 = r10; r2 += -8; call %[bpf_map_lookup_elem];"
++#define RANDOM_KEY	"call %[bpf_get_prandom_u32]; *(u64 *)(r10 - 8) = r0;"
++
++#define MEM_ASM(map, ...)						\
++	asm volatile (__VA_ARGS__ EXIT_AT_9				\
++	:: __imm_addr(first2k), __imm_addr(hash2k), [other]"i"(&map),	\
++	__imm_addr(map2k),						\
++	__imm(bpf_get_prandom_u32), __imm(bpf_map_lookup_elem),		\
++	__imm(bpf_dynptr_from_mem) : __clobber_all)
++
++/* r0 = value of first2k or of @map */
++#define FIRST_OR(map, ...)						\
++	MEM_ASM(map, RANDOM_KEY						\
++	"if r0 > 9 goto 1f;" LOOKUP(first2k) "goto 2f;"			\
++"1:"	LOOKUP(other)							\
++"2:	if r0 == 0 goto 9f;" __VA_ARGS__)
++
++SEC("tc")
++__description("mem: values of two maps are joined")
++__success __log_level(2) __msg("R0=mem(id={{[0-9]+}},sz=2048)") __not_msg("pass 1")
++__naked void two_maps(void)
++{
++	FIRST_OR(hash2k, "*(u8 *)(r0 + 2047) = 0;");
++}
++
++SEC("tc")
++__description("mem: each trip has a new value")
++__success __log_level(2) __msg("R0=mem(id={{[0-9]+}},sz=2048)") __not_msg("pass 1")
++__naked void two_maps_loop(void)
++{
++	MEM_ASM(hash2k, RANDOM_KEY LOOKUP(first2k)
++"1:	if r0 == 0 goto 9f; *(u8 *)(r0 + 2047) = 0;" LOOKUP(other) MAY_GOTO(1) "goto 1b;");
++}
++
++SEC("tc")
++__description("mem: out of both values")
++__failure __msg("value_size=2048 off=2048 size=1")
++__naked void two_maps_bad(void)
++{
++	FIRST_OR(hash2k, "*(u8 *)(r0 + 2048) = 0;");
++}
++
++SEC("tc")
++__description("mem: dynptr to a value of one of two maps")
++__success __log_level(2) __msg("R0=mem(id={{[0-9]+}},sz=2048)") __not_msg("pass 1")
++__naked void two_maps_dynptr(void)
++{
++	FIRST_OR(hash2k, "r1 = r0; r2 = 2048; r3 = 0; r4 = r10; r4 += -24;"
++		 "call %[bpf_dynptr_from_mem];");
++}
++
++/* Only the maps are kept apart, not the 512 pairs of numbers */
++SEC("tc")
++__description("mem: the offset goes with the map")
++__success INSNS(3)
++__naked void offset_goes_with_map(void)
++{
++	MEM_ASM(hash2k, RANDOM_KEY
++	"if r0 > 9 goto 1f;" LOOKUP(first2k) "r6 = 0; r7 = 1000; goto 2f;"
++"1:"	LOOKUP(other) "r6 = 1000; r7 = 0;"
++"2:	if r0 == 0 goto 9f;"
++	".irp n, 1, 2, 4, 8, 16, 32, 64, 128, 256;"
++	"r3 = *(u8 *)(r0 + \\n);"
++	"if r3 == 0 goto +2; r6 += \\n; goto +1; r7 += \\n;"
++	".endr;"
++	"r0 += r6; r0 += r7; *(u8 *)(r0 + 0) = 0;");
++}
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARRAY);
++	__uint(max_entries, 1);
++	__type(key, int);
++	__type(value, struct bytes2k);
++} array2k SEC(".maps");
++
++SEC("tc")
++__description("mem: the map tells that two pointers have one object")
++__success __log_level(2) __not_msg("pass 1")
++__naked void two_maps_one_value(void)
++{
++	MEM_ASM(array2k, RANDOM_KEY
++	"if r0 > 9 goto 1f;" LOOKUP(map2k) "r6 = r0;" LOOKUP(map2k) "goto 2f;"
++"1:"	LOOKUP(other) "r6 = r0;" LOOKUP(other)
++"2:	if r0 == 0 goto 9f; if r6 == 0 goto 9f;"
++	"r6 += 2048;"
++"3:	*(u8 *)(r0 + 0) = 0; r0 += 1;"
++	"if r0 < r6 goto 3b;");
++}
++
++SEC("tc")
++__description("mem: one value is read-only")
++__failure __msg("write into map forbidden")
++__naked void two_maps_rdonly(void)
++{
++	FIRST_OR(rdonly2k, "*(u8 *)(r0 + 0) = 0;");
++}
++
++SEC("tc")
++__description("mem: one value has a lock")
++__failure __msg("bpf_spin_lock cannot be accessed directly by load/store")
++__naked void two_maps_lock(void)
++{
++	FIRST_OR(locked2k, "*(u8 *)(r0 + 0) = 0;");
++}
++
++/* 1 << 40 states are over the budget of live types. From there on all states meet. */
++#define OVER_BUDGET							\
++	"r6 = r1; r8 = r10;"						\
++	".rept 40;"							\
++	"call %[bpf_get_prandom_u32];"					\
++	"r8 += -8; *(u64 *)(r8 - 8) = 0;"				\
++	"if r0 == 0 goto +1; *(u64 *)(r8 - 8) = r6;"			\
++	".endr;"							\
++	".rept 40; r1 = *(u64 *)(r8 - 8); r8 += 8; .endr;"
++
++SEC("tc")
++__description("mem: the small value comes after the join of two large ones")
++__failure __msg("value_size=8 off=8 size=1")
++__naked void two_sizes_bad(void)
++{
++	MEM_ASM(hash8, OVER_BUDGET RANDOM_KEY
++	"if r0 > 9 goto 1f;" LOOKUP(other) "goto 3f;"
++"1:	if r0 > 99 goto 2f;" LOOKUP(first2k) "goto 3f;"
++"2:"	LOOKUP(hash2k)
++"3:	if r0 == 0 goto 9f; *(u8 *)(r0 + 8) = 0;");
++}
++
++SEC("tc")
++__description("mem: two objects come after the join of two pointers to one object")
++__failure __msg("R0 invalid mem access 'map_value_or_null'")
++__naked void one_object_or_two(void)
++{
++	MEM_ASM(hash2k, OVER_BUDGET RANDOM_KEY
++	"if r0 > 9 goto 1f;" LOOKUP(first2k) "r6 = r0;" LOOKUP(first2k) "goto 3f;"
++"1:	if r0 > 99 goto 2f;" LOOKUP(first2k) "r6 = r0; goto 3f;"
++"2:"	LOOKUP(hash2k) "r6 = r0;"
++"3:	if r6 == 0 goto 9f; *(u8 *)(r0 + 0) = 0;");
++}
++
+ static __naked __noinline __used void below_2k(void)
  {
- 	bool from_unproven = dst->from_unproven || (src && src->from_unproven);
- 
--	if (!src || dst->type == NOT_INIT || !bpf_same_type_and_object(j->env, dst, src))
-+	if (!src || dst->type == NOT_INIT ||
-+	    !(bpf_same_type_and_object(j->env, dst, src) || join_plain_mem(j->env, dst, src)))
- 		bpf_mark_reg_not_init(j->env, dst);
- 	else if (type_is_pkt_pointer(dst->type))
- 		join_pkt(j, dst, src);
-diff --git a/kernel/bpf/precision.c b/kernel/bpf/precision.c
-index a5cc813817c4..afd04c774141 100644
---- a/kernel/bpf/precision.c
-+++ b/kernel/bpf/precision.c
-@@ -155,6 +155,8 @@ static u64 hash_type(const struct bpf_reg_state *reg, u64 hash)
-  *		\			/
-  *		 if (r6 == 0) goto out;		two states
-  *
-+ * Plain memory of one size has a join, see join_plain_mem().
-+ *
-  * N such xregs can give 1 << N states. If a pass is over the budget, it joins from there on,
-  * and so do the next passes. Then an error selects the xregs, see add_deps().
-  */
-@@ -167,6 +169,7 @@ u64 bpf_hash_live_types(struct bpf_verifier_env *env, const struct bpf_verifier_
- 	unsigned long live[XREG_WORDS];
- 	struct bpf_reg_state tmp;
- 	u32 fr, xregno, bits;
-+	u64 size;
- 
- 	if (env->path_sensitive)
- 		return hash;
-@@ -182,7 +185,15 @@ u64 bpf_hash_live_types(struct bpf_verifier_env *env, const struct bpf_verifier_
- 			/* a slot with no spill hashes like a slot that is not allocated */
- 			if (!reg || reg == &tmp || reg->type == SCALAR_VALUE)
- 				continue;
--			hash = hash_type(reg, hash + fr * MAX_BPF_XREG + xregno);
-+			hash += fr * MAX_BPF_XREG + xregno;
-+			size = bpf_plain_mem_size(env, reg);
-+			if (size) {
-+				size |= (u64)reg->id << 32;
-+				hash = bpf_hash64(&size, sizeof(size),
-+						  hash + type_flag(reg->type));
-+				continue;
-+			}
-+			hash = hash_type(reg, hash);
- 			if (type_is_pkt_pointer(reg->type) && pkt_has_bytes_left(reg) &&
- 			    pkt_bytes_left(reg) > 0)
- 				hash = ~hash;
-@@ -611,6 +622,7 @@ void bpf_note_unproven_insn(struct bpf_verifier_env *env,
- 	struct bpf_subprog_info *sub = bpf_find_containing_subprog(env, idx);
- 	struct bpf_precision *prec = env->precision;
- 	const struct loop_stack_entry *e;
-+	const struct bpf_reg_state *reg;
- 	u32 i, fr;
- 
- 	if (!sub)
-@@ -638,11 +650,16 @@ void bpf_note_unproven_insn(struct bpf_verifier_env *env,
- 		__set_bit(idx, prec->bad_value_insns);
- 	if (!st->holds_too_much)
- 		__set_bit(idx, prec->err_insns);
--	for (i = BPF_REG_0; st->frame[0] && i < BPF_REG_FP; i++)
-+	for (i = BPF_REG_0; st->frame[0] && i < BPF_REG_FP; i++) {
-+		reg = &st->frame[st->curframe]->regs[i];
-+		/* the insn can need what the join of two maps forgot */
- 		if ((env->insn_aux_data[idx].use_regs & BIT(i)) &&
- 		    !test_bit(idx, prec->bad_read_insns_done) &&
--		    st->frame[st->curframe]->regs[i].type == NOT_INIT)
-+		    (reg->type == NOT_INIT ||
-+		     (env->joined_mem && base_type(reg->type) == PTR_TO_MEM &&
-+		      bpf_plain_mem_size(env, reg))))
- 			__set_bit(idx, prec->this_pass.bad_read_insns);
-+	}
- }
- 
- /* The state that set the fixup is gone. The leftover of a loop possibly made it up. */
-diff --git a/kernel/bpf/states.c b/kernel/bpf/states.c
-index 9201e3cbc448..4a2dbe48b26d 100644
---- a/kernel/bpf/states.c
-+++ b/kernel/bpf/states.c
-@@ -299,6 +299,42 @@ bool bpf_same_type_and_object(struct bpf_verifier_env *env, const struct bpf_reg
- 	return scalar_equal(scalar_of(a), scalar_of(b));
- }
- 
-+/*
-+ * The size of the object, if @reg points to plain memory: bytes that the program can read and
-+ * write, with no special field, and that no insn invalidates. A join can forget the map of such
-+ * a pointer. The id stays: it tells which pointers have one object. Else 0.
-+ * The masks against speculation need the map.
-+ */
-+u32 bpf_plain_mem_size(struct bpf_verifier_env *env, const struct bpf_reg_state *reg)
-+{
-+	struct bpf_map *map = reg->map_ptr;
-+
-+	if (!env->bypass_spec_v1 || reg->parent_id || !bpf_id_is_xreg(reg->id))
-+		return 0;
-+	switch (reg->type & ~PTR_MAYBE_NULL) {
-+	case PTR_TO_MEM:
-+		return reg->mem_size;
-+	case PTR_TO_MAP_VALUE:
-+		if (!IS_ERR_OR_NULL(map->record) || map->map_type == BPF_MAP_TYPE_INSN_ARRAY ||
-+		    bpf_map_has_one_value(map) ||
-+		    (map->map_flags & (BPF_F_RDONLY_PROG | BPF_F_WRONLY_PROG)))
-+			return 0;
-+		return map->value_size;
-+	default:
-+		return 0;
-+	}
-+}
-+
-+/* See join_plain_mem() */
-+static bool plain_mem_subsumes(struct bpf_verifier_env *env, const struct bpf_reg_state *old,
-+			       const struct bpf_reg_state *cur)
-+{
-+	u32 size = bpf_plain_mem_size(env, old);
-+
-+	return size && size <= bpf_plain_mem_size(env, cur) && old->id == cur->id &&
-+	       old->type == (PTR_TO_MEM | type_flag(cur->type));
-+}
-+
- /* Returns true if (rold safe implies rcur safe) */
- static bool regsafe(struct bpf_verifier_env *env, const struct bpf_reg_state *rold,
- 		    const struct bpf_reg_state *rcur)
-@@ -307,7 +343,8 @@ static bool regsafe(struct bpf_verifier_env *env, const struct bpf_reg_state *ro
- 	if (rold->type == NOT_INIT)
- 		/* nothing can be done with it */
- 		return true;
--	if (!rcur || !bpf_same_type_and_object(env, rold, rcur))
-+	if (!rcur || !(bpf_same_type_and_object(env, rold, rcur) ||
-+		       plain_mem_subsumes(env, rold, rcur)))
- 		return false;
- 	/* The offset is not tracked. */
- 	if (base_type(rold->type) == PTR_TO_ARENA)
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 7cdd1ba36805..832f2efcbce4 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -18916,13 +18916,7 @@ bool bpf_same_memory_origin(const struct bpf_reg_state *reg_a,
- 			return false;
- 		if (reg_a->id && reg_a->id == reg_b->id)
- 			return true;
--		/*
--		 * A plain single-element array has one stable value address,
--		 * but not when BPF_F_INNER_MAP is set, see arraymap.c:array_map_meta_equal().
--		 */
--		if (reg_a->map_ptr->map_type == BPF_MAP_TYPE_ARRAY &&
--		    reg_a->map_ptr->max_entries == 1 &&
--		    !(reg_a->map_ptr->map_flags & BPF_F_INNER_MAP))
-+		if (bpf_map_has_one_value(reg_a->map_ptr))
- 			return true;
- 		/*
- 		 * The rules above can be simplified / relaxed if:
+ 	asm volatile ("r0 = 0; if r1 >= 2048 goto +1; r0 = 1; exit;");
 -- 
 2.55.0
 
