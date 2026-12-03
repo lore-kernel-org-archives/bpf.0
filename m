@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315498;
-	b=TleKZXJ0kt6U22XKyByTLIv8ydx1bU+YhF1Ay6bGos1Gea+sbNyxjJ9HvzFMn+t1X60P
-	 0M6BQ6GvGVOJGdbWRfMC40BlrZZAqAPl+c/z+FH22FxLDeC1vngRqjvONSO3vEGx0sNBH
-	 5C+zelAMjAFzMcUERTwB22vNWKaJtOCuv3n9bNKnHXHPHiO04ifULuBP3kA+mDnk9Rgkn
-	 EB7kRcVJF4yeZG8FiKyd+x6aNXDDiE/Mwqo2zNXqUnxDaAEI9+dXGDUsRP25oEeKbNvpD
-	 6oHNVyDnNDCuPPD7euwXbWCZM6uQmANGv56m3RNN+w9FUcp7sCNze0TEYzVvsmq4zwA==
+	t=1796315494;
+	b=fcinyNv3B9aBWrLjr7byRoOtrtiGjFfqJgVbI3MijFY3t8p5vbettz/p2ktGqM2KgqCF
+	 maKwe72aKLwPlAqi+rta4oELoHlTnLBTORECei6ybLTSnJhPuEzYb9ESbWtbSPAFFzXrw
+	 IJKqhRtKaVPpHSt0dVLllJ23UfjCnT91Y+Nzp/7AfjeuuY9o1mkrcr0WnT/a/VpykH0YK
+	 I2r5YQ1E+j3/c2K0NcspFYKjP5pEq4b6VxrNKpjb5Xba/JIOd3RHDFpAn2y927S4ZcFUI
+	 gQwDOM0kFi9SfpvHEmZwOHoQNrhLxsCkxcJHUxqzuEXhD1xlMYqPOlhwCvp5Ufd8TDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315494;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gntHj6R5BZ+LdI0Bs9aU5m3f7+KxR78j7B6BLWfQYN0=;
-	b=jwatfiFm2x6lLQ33TGsKQ6TFtciIc94umQwF25+7T4pxkQSta1PqpxYSgq25r0d0xvPD
-	 g87gH4D0Mnuf72P6JwL0pya5SQe59+WGJqnzI1RjDmww69aHNnH7PPgq8xff9fGIykPzw
-	 wfUKCkgDzkUR+/xnAu7H147FiC60aMTkaajYgjb0ttLwulk4+yBwAE7iGVqEbtcIOjoGt
-	 ncKPb+qkB7VZOzjeYeidSkkPqVWVDFtyfHXEYuQRGxMc6g0VITLoajSiiHnwuiT/XD8LT
-	 jesWfFWHwinp0wxmGidH7kiPzP4ybKMVhPMdSSlIc3ISoXuRPK/C9fBg7CsOnOywtqQ==
+	bh=3izD6IyQWYzo3sHB3zXOmmhC0NcSQ1bIruron54K4mw=;
+	b=tO9KP5s0bPL+TAtCJ2N6U022MOHx0e9cCRVLpJspMX72FQ4ZfgWQC0+7HteW3/LpsUj9
+	 Q8DXrLJ4zWS7dFoeJhvQSHB9J0NN7ZQK8hBE0uNpP1v89XIOpZ2U9VnTpAtkE7aHmaPzA
+	 OgQ3nKOn4a8v9wMk5nUiJqAy6CQlX+ltgvU1eaGC/nm1gD6h0jKQd7q3kgEyhslgARMJG
+	 NFhyavHNz/wsoVkKZ847o1yjPHbcJbAmLzNUfJ877/RxFogcKKrzJMtShk3QaJYGB99Az
+	 SRnbaOfQ9EZd2PeR2obYE+rbVCVHR5+qmUii2d0OEGmt1rA2tcYX0hGg+pf2hLVYdVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DfK6EZC/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U89c3mAI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD01D606A338;
-	Thu,  3 Dec 2026 16:31:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55184606A32C;
+	Thu,  3 Dec 2026 16:31:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DfK6EZC/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C8401F00898;
-	Thu,  3 Dec 2026 16:31:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U89c3mAI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 725EA1F00896;
+	Thu,  3 Dec 2026 16:31:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796315498;
-	bh=gntHj6R5BZ+LdI0Bs9aU5m3f7+KxR78j7B6BLWfQYN0=;
+	s=k20260515; t=1796315494;
+	bh=3izD6IyQWYzo3sHB3zXOmmhC0NcSQ1bIruron54K4mw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DfK6EZC/8+u0sVJ4hkJywUGd7qw7uL1BAz/RiD+sABHQF46/cCs16QMm7NZVTkKwl
-	 fMhodB359GWgAouDiqvP6rhij2UTb2krkJDfv7XEenm6yeWaB2J51x3ofUx9xXdHvi
-	 6w9g6uAAstyuzW1alEykbpaxFqGZiphPd4GAUy66fs3z/AgWVeATcKWVqf3YIvmC/N
-	 lEVLftF85nZeT2ZtdAeBsWQZq0qPHNwWgxxXtXyNrmcSV0lEwNKofp7Kz2FpPih0cg
-	 pcR8ItpIZmCMJfIk28pF2ovmLoLgFzKHKckH3oo9juvFjVT+u/7FHGqKGggp7IbQJf
-	 Jng1Zf/b39vOw==
+	b=U89c3mAImL6B7EsNs4RLxphTznbESRurO2/pPEq8+G7lGsuBLFRooq1QF1M+eP90a
+	 5D2I42xJslJH1Dx6zEm/UJP1Qad1vu3oaQ+KJoxQCHLQDoMFxxhjZhtJuaVaDCGrFF
+	 B/v1VOWPf6+mHuH7jOQMH8p8ijzW56B/m0k6BFJmgHB48Hgvu17wCP7b/R7yq+t3m/
+	 xWwk6qML8IJUKV9fYu0njSR6lkJRHcKrgwNvJAvdETh406z6tfD4mi0gkYxTg/5yW9
+	 mgyvJZwcHyyzW8AJuC/YHbPZceC/Cn90kizfh3vI4mFKeY42Q8wQXwBpihK94n+6Yz
+	 y634FH8yMYcTw==
 From: Chris Mason <mason@kernel.org>
 To: bpf@vger.kernel.org,
 	ast@kernel.org,
@@ -55,9 +55,9 @@ Cc: akpm@linux-foundation.org,
 	ihor.solodrai@linux.dev,
 	linux-kernel@vger.kernel.org,
 	mason@kernel.org
-Subject: [PATCH bpf 4/4] lib/buildid: limit the number of ELF notes per parse
-Date: Thu,  3 Dec 2026 11:31:26 -0500
-Message-ID: <20261203163126.48697-5-mason@kernel.org>
+Subject: [PATCH bpf 2/4] lib/buildid: check the offset before __kernel_read()
+Date: Thu,  3 Dec 2026 11:31:24 -0500
+Message-ID: <20261203163126.48697-3-mason@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261203163126.48697-1-mason@kernel.org>
 References: <20261203163126.48697-1-mason@kernel.org>
@@ -72,109 +72,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-parse_build_id() causes a hard lockup if an ELF file's PT_NOTE segments
-are full of empty notes.
+sysfs overflows the kernfs read buffer when a file dynptr reads a binary
+attribute at a negative offset.
 
-The note loop can walk all of p_filesz if those pages are in the page
-cache, and bpf_get_stackid() on a BPF_F_STACK_BUILD_ID map can run it
-in NMI context or with IRQs off. A note with zero n_namesz and n_descsz
-advances the loop by just sizeof(Elf32_Nhdr), and all MAX_PHDR_CNT
-program headers can be PT_NOTE and cover the same range of the file:
+__kernel_read() skips rw_verify_area(), so its caller has to reject a
+negative offset, and the sleepable branch of freader_fetch() doesn't. A
+file dynptr has a size of U64_MAX, so an offset of 2^63 or more can pass
+its bounds check. sysfs then grows count past the buffer that kernfs
+allocated:
 
-    U32_MAX / sizeof(Elf32_Nhdr) = U32_MAX / 12 ~ 358M notes per segment
-    MAX_PHDR_CNT * 358M          = 256 * 358M   ~  92G notes per parse
+    kernfs_file_read_iter()
+      buf = kmalloc(8)
+      sysfs_kf_bin_read()          pos = -16, count = 8, size = 84
+        pos >= size                signed, false
+        pos + count > size         unsigned, true
+        count = size - pos         100
+        sysfs_bin_attr_simple_read()
+          memcpy(buf, attr->private + off, count)
 
-The fix used here is to cap the number of notes walked per parse, as
-MAX_PHDR_CNT does for program headers.
+The fix used here is to check the offset in the sleepable branch, as
+rw_verify_area() does.
 
-Fixes: cdbb44f9a74f ("lib/buildid: don't limit .note.gnu.build-id to the first page in ELF")
+Fixes: 777a8560fd29 ("lib/buildid: use __kernel_read() for sleepable context")
 Signed-off-by: Chris Mason <mason@kernel.org>
 ---
- lib/buildid.c | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ lib/buildid.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/lib/buildid.c b/lib/buildid.c
-index 6ce7745507342..b6a6bde544099 100644
+index 1331d29b15d16..22bbac1ee02f4 100644
 --- a/lib/buildid.c
 +++ b/lib/buildid.c
-@@ -11,6 +11,7 @@
- #define BUILD_ID 3
+@@ -107,6 +107,12 @@ const void *freader_fetch(struct freader *r, loff_t file_off, size_t sz)
+ 			return NULL;
+ 		}
  
- #define MAX_PHDR_CNT 256
-+#define MAX_NOTE_CNT 1024
- 
- void freader_init_from_file(struct freader *r, void *buf, u32 buf_sz,
- 			    struct file *file, bool may_fault)
-@@ -176,7 +177,7 @@ void freader_cleanup(struct freader *r)
-  * identical.
-  */
- static int parse_build_id(struct freader *r, unsigned char *build_id, __u32 *size,
--			  loff_t note_off, Elf32_Word note_size)
-+			  loff_t note_off, Elf32_Word note_size, u32 *note_cnt)
- {
- 	const char note_name[] = "GNU";
- 	const size_t note_name_sz = sizeof(note_name);
-@@ -188,6 +189,10 @@ static int parse_build_id(struct freader *r, unsigned char *build_id, __u32 *siz
- 		return -EINVAL;
- 
- 	while (note_end - note_off > sizeof(Elf32_Nhdr) + note_name_sz) {
-+		/* set upper bound on amount of notes we iterate, over all segments */
-+		if (++*note_cnt > MAX_NOTE_CNT)
-+			break;
++		/* __kernel_read() skips the offset checks of rw_verify_area() */
++		if (file_off < 0 || (loff_t)(file_off + sz) < 0) {
++			r->err = -EINVAL;
++			return NULL;
++		}
 +
- 		nhdr = freader_fetch(r, note_off, sizeof(Elf32_Nhdr) + note_name_sz);
- 		if (!nhdr)
- 			return r->err;
-@@ -230,7 +235,7 @@ static int get_build_id_32(struct freader *r, unsigned char *build_id, __u32 *si
- {
- 	const Elf32_Ehdr *ehdr;
- 	const Elf32_Phdr *phdr;
--	__u32 phnum, phoff, i;
-+	__u32 phnum, phoff, i, note_cnt = 0;
- 
- 	ehdr = freader_fetch(r, 0, sizeof(Elf32_Ehdr));
- 	if (!ehdr)
-@@ -255,7 +260,7 @@ static int get_build_id_32(struct freader *r, unsigned char *build_id, __u32 *si
- 
- 		if (phdr->p_type == PT_NOTE &&
- 		    !parse_build_id(r, build_id, size, READ_ONCE(phdr->p_offset),
--				    READ_ONCE(phdr->p_filesz)))
-+				    READ_ONCE(phdr->p_filesz), &note_cnt))
- 			return 0;
- 	}
- 	return -EINVAL;
-@@ -266,7 +271,7 @@ static int get_build_id_64(struct freader *r, unsigned char *build_id, __u32 *si
- {
- 	const Elf64_Ehdr *ehdr;
- 	const Elf64_Phdr *phdr;
--	__u32 phnum, i;
-+	__u32 phnum, i, note_cnt = 0;
- 	__u64 phoff;
- 
- 	ehdr = freader_fetch(r, 0, sizeof(Elf64_Ehdr));
-@@ -292,7 +297,7 @@ static int get_build_id_64(struct freader *r, unsigned char *build_id, __u32 *si
- 
- 		if (phdr->p_type == PT_NOTE &&
- 		    !parse_build_id(r, build_id, size, READ_ONCE(phdr->p_offset),
--				    READ_ONCE(phdr->p_filesz)))
-+				    READ_ONCE(phdr->p_filesz), &note_cnt))
- 			return 0;
- 	}
- 
-@@ -403,11 +408,12 @@ int build_id_parse_file(struct file *file, unsigned char *build_id, __u32 *size)
- int build_id_parse_buf(const void *buf, unsigned char *build_id, u32 buf_size)
- {
- 	struct freader r;
-+	u32 note_cnt = 0;
- 	int err;
- 
- 	freader_init_from_mem(&r, buf, buf_size);
- 
--	err = parse_build_id(&r, build_id, NULL, 0, buf_size);
-+	err = parse_build_id(&r, build_id, NULL, 0, buf_size, &note_cnt);
- 
- 	freader_cleanup(&r);
- 	return err;
+ 		ret = __kernel_read(r->file, r->buf, sz, &file_off);
+ 		if (ret != sz) {
+ 			r->err = (ret < 0) ? ret : -EIO;
 -- 
 2.55.0
 
