@@ -1,102 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796276458;
-	b=2/WcTk+T7aR203hFd/q5yWeUgo8XfM6VdnxjoFN1lh+ukGNtHq6n+BleUDZvfbv3m5Fu
-	 nTAVCPoEun33ecYi9wIGuWkiZSQUJPtceeEougdknTNZDu3HseQJPBSq6nmemAhT9ABv8
-	 3bFuh05+DaoMc56blx7hQiosv9XXGH7GU/LuphxLGSPcri/9Dml34U1ozmi+HsdKLU1KP
-	 0dSykmF+jAsW3/mLLOo/w0d2NLCxFDOQXX9ewHEJvukWYXa+kSuCiU7s2jK4zDtevDo3i
-	 f6FSgEmqBmd57WHqH9h2BPc+g9nIbdvtgbsDhC8RBPTBz+X61kJ4Fh8oZjCfg1nIOrQ==
+	t=1796277692;
+	b=KdEgxK/vuMbCNBZi8clbbw/pry8zTN4vF3sVnKAZptwHIf1jStqXebUDCE4uyHX6zK1K
+	 lOQeBF/yziEGsaStRrxyqOGkf+ztk1TJ8x3xHVq/H/uZGCW48MLXUpkhetD25Yrs3t0iN
+	 fscf1N3vHGky6v7P8NTdvLjUEZVHdnZ36vmebsOY/pbwG8EyP2eXrwN+M4KSeIa9FP2MJ
+	 XWPY4THXu5Ly2+5QKViExcTHMKa06O0boZHIp34K1TfdBgfsZN8udxW4e5bf4ZrvtkSfP
+	 wxX6p1kL4YKlIsnZ3RH5tTq75+KvE9f2HfyWZ6lupl1YbN1QgxiJwM8VbV+jcXx8DwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796276458;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Aj5G5138CdwjK58F2gVL8b6k96nSXIUPBRUOw+JBedI=;
-	b=nt6gxDBqmUZBgzBHM9zVqnxhBo+xx0dL+qy1mom+DnKr2N1lOrvaKvJmA97I7Tr7MKSi
-	 dvXHJvh5aXumTtkUOgwVPnhio9HLqn53zkCTJfdWcCVhG2tYzMhfKJfKVwhc9aoeP50V/
-	 kzfktwUkRy5/YkYr3i3iH6HksDUaeSmt8knrivimY4Uqwv7Hw1s5XnRKEjGJP1Z6RGD8V
-	 p3QbFDI+uEoGENZmx82+fol9iRiwvkh1P1qI0ocnR9LHgBJbvLZ9Rf2SaAJm30ZFQYhqQ
-	 JrjHq69MBGkOQigGkh3vprpisB0wZE9y8BIrD72lzAaMGUNf1shDZ8u0ltQpRZOvtcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796277692;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=p2anrbYOgdeMsN4bRsNrxWmsy/HrVS4CS48Ok5lwSNc=;
+	b=4nEVxipPZpWeQCDmHQ7Lgs3HVlcHAlTCWcBALcbuhD9bDgk6i4Ovgls/KDtQJsEW+pfu
+	 WcaIlu6rzcRjslklCd7GufjVUl1/SOTusRl8Ses/ehJHM0DMwMKeOotdseQp88lJrtQ4j
+	 n9+ZOhDH+7fXBW5xLZH0jZPgHPAF1edwnjarQ3HtOE4FK8R8nucTXCqS81ZM1bb2iZ1iX
+	 DPeopx+rM4AOeANTnUw4DqFMh/CKWpR9gB/1O56kZN/a3gObMS5hPgMXAncRW9JKgN4Wf
+	 qXux588wtahcnho+wywJvq116VV4K0hz+fRIfAS3OfBcRZ5KntMkesrE0euYOl6GgFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VEwFcKEt;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=1g4.org;
+	spf=pass smtp.mailfrom=1g4.org;
+	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=byUaY+fF;
+	arc=none smtp.remote-ip=79.135.106.26
+Received: from mail-10626.protonmail.ch (mail-10626.protonmail.ch [79.135.106.26])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15250606A322;
-	Thu,  3 Dec 2026 05:40:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15250606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21890606A32C
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 06:01:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21890606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VEwFcKEt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796276457; x=1827812457;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Aj5G5138CdwjK58F2gVL8b6k96nSXIUPBRUOw+JBedI=;
-  b=VEwFcKEt6dsgLM6NgBFMkBrnWWmcoA5rwuwYPGWbpe1NAPJnB2kNDHzy
-   Cj1dhkzQW9PYQ3uolbRavVBsdro/1aeSntr5uOfv9ckY+fePfSMsmaJ56
-   78raFrILfofrl3IGo0bX0ZJCkJ/2KnRhSYjV/COqvScZbzOXH3e+06s5x
-   z8mWIpQe8tW6jaX/SA2bER/0yuhq/K3ye61kLzcCXTvdV8TJyp8x59EpQ
-   SITZM44i+ROG6ViVn0fIDHeftPuvmHdYZ68BE0bnFn2uCIXfoE/gXNDPT
-   tBiZlJYZ9Y+WgkSxnd/pkddr3h2t/Cyt4uoLj0w9/L9RAYeG8a1tU2x4i
-   Q==;
-X-CSE-ConnectionGUID: e6SDdTzwSSaxpB9YUhVAKg==
-X-CSE-MsgGUID: utyz7AsTRdKNegOqPVnOlQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5125373"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5125373"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 21:40:56 -0800
-X-CSE-ConnectionGUID: 0aeAeJyNRKunZmI8Uk1G/w==
-X-CSE-MsgGUID: Yx7TLNlZRv2w3/t4PbEgXQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="15469558"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 02 Dec 2026 21:40:49 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYzYk-00000001gzd-1QAx;
-	Thu, 03 Dec 2026 05:40:46 +0000
-Date: Thu, 3 Dec 2026 13:40:28 +0800
-From: kernel test robot <lkp@intel.com>
-To: Ben Gardon <bgardon@google.com>, Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Tejun Heo <tj@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	JP Kobryn <jp.kobryn@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	David Rientjes <rientjes@google.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Josh Don <joshdon@google.com>,
-	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>,
-	Chuyi Zhou <zhouchuyi@bytedance.com>,
-	Yafang Shao <laoar.shao@gmail.com>, benbwgardon@gmail.com,
-	bpf@vger.kernel.org, cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
-Subject: Re: [PATCH bpf-next v4 02/17] mm, bpf: introduce BPF OOM struct ops
-Message-ID: <20261203132803.GZKi3lWU-lkp@intel.com>
-References: <20261202210415.517651-3-bgardon@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=byUaY+fF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
+	s=protonmail; t=1796277688; x=1796536888;
+	bh=p2anrbYOgdeMsN4bRsNrxWmsy/HrVS4CS48Ok5lwSNc=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=byUaY+fFRYB/v55ZHLucURKqRr/dMRWGiCbbBSqdXLfdKCB12eYb/pd5tke2FEE5B
+	 P9a1Y8ntqlcTuSQWl4bhXoutKrID8xETCJox9AYN3gjyjOq0/YdThaQvqhYtQDiII3
+	 cqrrfks6pPqsxMti4Q1illdwnd+m7m7ajBHV1q72SaGfWqOltRP8NOOqkCExUnufsj
+	 G8Hjli75PaYg/QwpACFpxju2NFKTsv2QZcLbBe+6UEchbbbxzzozJGlKQBU7FQ0IO2
+	 cHCO8jGHbkmfjX+9MyYAekS93LCnY9Fv0VzioczTXnrFybZsbnpnE+2e6lDNjERKHE
+	 QnlShPQuAt6vA==
+Date: Thu, 03 Dec 2026 06:01:24 +0000
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, "jiayuan.chen@linux.dev" <jiayuan.chen@linux.dev>
+From: Paul Moses <p@1g4.org>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, daniel@iogearbox.net, martin.lau@linux.dev, john.fastabend@gmail.com, sdf@fomichev.me
+Subject: Re: [PATCH bpf] bpf: Check and set TCP congestion control from the same name
+Message-ID: <qVyjBs4fA87qgSvGbo9KspoEi9kwKcz8aWAk0pGKhtcga_57xW_R4fOeieK1HnoWP5TmgZbXBUXzXzk9jFtMvkvoBjLLsuJpnrfIQII52KU=@1g4.org>
+In-Reply-To: <DNASOXUN4KAE.1IJL3LGF4E1DO@gmail.com>
+References: <20261130065659.621451-1-p@1g4.org> <DNASOXUN4KAE.1IJL3LGF4E1DO@gmail.com>
+Feedback-ID: 8253658:user:proton
+X-Pm-Message-ID: b61a4bc7b520b53467bc7c022f6ae8325a6bbbd3
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -106,80 +64,48 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202210415.517651-3-bgardon@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Ben,
+On Wednesday, December 2nd, 2026 at 9:59 PM, Alexei Starovoitov <alexei.sta=
+rovoitov@gmail.com> wrote:
 
-kernel test robot noticed the following build warnings:
+> On Sun, Nov 29, 2026 at 10:57 PM Paul Moses <p@1g4.org> wrote:
+> > BUG: KASAN: invalid-free in tcp_cdg_release+0x38/0xac
+>=20
+> A route with "congctl cdg" gives the same splat without a race.
+> tcp_ca_dst_init() replaces icsk_ca_ops and keeps the state of the old cc:
+>=20
+> =09=09bpf_module_put(icsk->icsk_ca_ops, icsk->icsk_ca_ops->owner);
+> =09=09icsk->icsk_ca_dst_locked =3D tcp_ca_dst_locked(dst);
+> =09=09WRITE_ONCE(icsk->icsk_ca_ops, ca);
+>=20
+> icsk_ca_priv[2] is ca->gradients in cdg.
+> With TCP_FASTOPEN_CONNECT and TCP_FASTOPEN_NO_COOKIE:
+>=20
+>   connect()              TCP_SYN_SENT, tcp_connect() is deferred
+>   setsockopt("bpf_cc")   ->init() sets icsk_ca_priv[2] =3D X
+>                          icsk_ca_initialized =3D 1
+>   write()                tcp_ca_dst_init() sets icsk_ca_ops =3D cdg
+>   SYN-ACK                tcp_init_transfer() skips tcp_cdg_init()
+>   close()                tcp_cdg_release() does kfree(X)
+>=20
+> tcp_ca_openreq_child() doesn't clear icsk_ca_priv either.
+> bpf_cc->set_state() can write it in tcp_disconnect() before listen().
+> The child gets a copy and tcp_cdg_init() doesn't reset ca->tail.
+> With tail =3D=3D 255 tcp_cdg_grad() writes past the end of ca->gradients.
+>=20
+> Both should reset icsk_ca_priv and icsk_ca_initialized like
+> tcp_reinit_congestion_control() does.
+>=20
+> pw-bot: cr
+>=20
 
-[auto build test WARNING on bpf-next/master]
-[also build test WARNING on bpf/master linus/master v7.4-rc5 next-20261202]
-[cannot apply to akpm-mm/mm-everything bpf-next/net]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Oh wow, thanks.=20
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Ben-Gardon/bpf-mark-struct-oom_control-s-memcg-field-as-TRUSTED_OR_NULL/20261202-130351
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git master
-patch link:    https://lore.kernel.org/r/20261202210415.517651-3-bgardon%40google.com
-patch subject: [PATCH bpf-next v4 02/17] mm, bpf: introduce BPF OOM struct ops
-config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261203/20261203132803.GZKi3lWU-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203132803.GZKi3lWU-lkp@intel.com/reproduce)
+tcp_ca_openreq_child fix looks dependent on this, should it be one series o=
+r count on
+it being merged by the time I finish and describe dependency in cover?
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203132803.GZKi3lWU-lkp@intel.com/
+https://lore.kernel.org/bpf/20261130041156.295524-1-jiayuan.chen@linux.dev/
 
-All warnings (new ones prefixed by >>):
-
-   In file included from include/linux/bpf-cgroup.h:5,
-                    from mm/bpf_oom.c:8:
-   mm/bpf_oom.c: In function 'bpf_oom_struct_ops_init':
->> include/linux/bpf.h:2505:50: warning: statement with no effect [-Wunused-value]
-    2505 | #define register_bpf_struct_ops(st_ops, type) ({ (void *)(st_ops); 0; })
-         |                                                  ^~~~~~~~~~~~~~~~
-   mm/bpf_oom.c:185:16: note: in expansion of macro 'register_bpf_struct_ops'
-     185 |         return register_bpf_struct_ops(&bpf_oom_bpf_ops, bpf_oom_ops);
-         |                ^~~~~~~~~~~~~~~~~~~~~~~
-
-
-vim +2505 include/linux/bpf.h
-
-c196906d50e360d Hou Tao          2021-10-25  2495  
-c196906d50e360d Hou Tao          2021-10-25  2496  int bpf_struct_ops_test_run(struct bpf_prog *prog, const union bpf_attr *kattr,
-c196906d50e360d Hou Tao          2021-10-25  2497  			    union bpf_attr __user *uattr);
-c196906d50e360d Hou Tao          2021-10-25  2498  #endif
-f6be98d19985411 Kui-Feng Lee     2024-01-19  2499  int bpf_struct_ops_desc_init(struct bpf_struct_ops_desc *st_ops_desc,
-f6be98d19985411 Kui-Feng Lee     2024-01-19  2500  			     struct btf *btf,
-f6be98d19985411 Kui-Feng Lee     2024-01-19  2501  			     struct bpf_verifier_log *log);
-1338b93346587a2 Kui-Feng Lee     2024-01-19  2502  void bpf_map_struct_ops_info_fill(struct bpf_map_info *info, struct bpf_map *map);
-1611603537a4b88 Kui-Feng Lee     2024-02-08  2503  void bpf_struct_ops_desc_release(struct bpf_struct_ops_desc *st_ops_desc);
-27ae7997a66174c Martin KaFai Lau 2020-01-08  2504  #else
-f6be98d19985411 Kui-Feng Lee     2024-01-19 @2505  #define register_bpf_struct_ops(st_ops, type) ({ (void *)(st_ops); 0; })
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2506  static inline bool bpf_try_module_get(const void *data, struct module *owner)
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2507  {
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2508  	return try_module_get(owner);
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2509  }
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2510  static inline void bpf_module_put(const void *data, struct module *owner)
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2511  {
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2512  	module_put(owner);
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2513  }
-e42ac14180554fa Martin KaFai Lau 2024-07-22  2514  static inline int bpf_struct_ops_supported(const struct bpf_struct_ops *st_ops, u32 moff)
-e42ac14180554fa Martin KaFai Lau 2024-07-22  2515  {
-e42ac14180554fa Martin KaFai Lau 2024-07-22  2516  	return -ENOTSUPP;
-e42ac14180554fa Martin KaFai Lau 2024-07-22  2517  }
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2518  static inline int bpf_struct_ops_map_sys_lookup_elem(struct bpf_map *map,
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2519  						     void *key,
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2520  						     void *value)
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2521  {
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2522  	return -EINVAL;
-85d33df357b6346 Martin KaFai Lau 2020-01-08  2523  }
-466ae6570ce8140 Siddharth Nayyar 2026-12-01  2524  
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
