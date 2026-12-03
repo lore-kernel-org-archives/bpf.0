@@ -1,61 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796329152;
-	b=vb+4qRNM0DRobAMwti4jSzFLQmcZOH2vUqu7kRu0yUxPjNBsKdWxYxmcSQ00Q0lZ1IFb
-	 uEh7q+2rT0q7TiW+dEQ8YYRo8l8EnpLYyM3YBj5GkFERVU5TkxM6jeFAb5cghj1YEoWMx
-	 fFONMjckqUId4yU1whjDpJCLayaPxztQX5hsp7ZiB+8b2jtwJ8H348IxR9helLysLL57E
-	 3aZcTFfAmwWZd2e8907TFUIIBwdQgJBwRB6H6MHRcZDv41AVpAVJWslPUxTzffLCn4yro
-	 Hbo/ju8iID/zznxqHwcjm97FQTSUNVN/QmYRPTufpOlQKELZLN9xhxhXcK1esioeEig==
+	t=1796329581;
+	b=yDJAwlkyQkXuPLID9vBEwbDH/+KxUYwvhnbFvB//QFlL7y+yetRc7RLrooOnca2rwcJi
+	 zZPNZbmIhGLkpIsKLRSjXT1jNI3Wrwf07UEvIP6m/W2IaySJgMI+rc9yjSqM3hvuU6hIX
+	 hqyNWoI6WRn0HiP8x+wtDBux2Xv3WRdYm8zGIhBsaePdC0xNNlRMyGwovEXutbZ+JL4ic
+	 j6d7DpidbT9Swpqsp3Fx/o+TMg9H8yUeWu7Jek7L+EG9yrwL2dyU19qgKGERhtQqVeBNX
+	 J7N/SqTV39Xy4WnIFBon+j7d2kIy5A1/NFKDk8zW9pEhmcAo53FhoXjs0/+rmNUf0Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796329152;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pcMmjHhvXqBmmeV9che86vieUv1h+RDU2bp/KSd3Uzs=;
-	b=1atJDE9TR9QYRz5UdXS6OKimLNh9bD6pmNL+SZZQsUkXxMmL4GLNAcsVUkn78MhCjheq
-	 NAVg6NOBu9N7GETw9lCVEAme6KAFu8vxQMnOmqdJbj9jw+52ewbOReWHdlx9qHWxjGkFx
-	 4AsT0/ac35t/H9iqCo4SR98uHOLOs04VIhek78+bXJgPNeM2wcGDEaAmNTPVBksUNVrWe
-	 zH1qC5NfRDiWtkwGhAR9SW9wNCz1HSdseResSSi3mfImOBQ9+uh6ccAEqmbO0z9WCZu8u
-	 LhQy3hCpsh01ufKDhdFa7uMmU7RTDYCDhvrafUUBOaRNzS7IpaUxWG3bGVE22Z7uuTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796329581;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fzlEidajrwUQWPWQS7bssyDQTp6bkyecLf/9nJFW35Q=;
+	b=Wbd5k0SAksdmps65Kkj9ECWY1hnrVuMBwyEhC5R2CE0maWAFKdE48CizuWOsVvkpHrHN
+	 TAGAjbnph4n9T0YtNNbK4hcYkqmmZaItJ3lHP4BWSTF5sbMEGO1qsHJXNrWJchFYY9pv7
+	 6lsNEC8i1cL3E6Gonm8ed/tlMZTRgTD+mdwRTVQELj4zo/+i8emzTIo83VJEwxG9YfE2O
+	 Bk0qUtzouraqWGbPl19rgrAEpKafcUVuCsyCNW5K25D12KaglB+e4/qM/tum9RG8b/zbs
+	 VSylfFX6Nw9lLXwiMeNQbpD+8ArHtvKpIMmKyIozGKSSrreK2XN5ZlRwLOLcw4xZj/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dEviRqKM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KzNWYZWJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E70606A32F;
-	Thu,  3 Dec 2026 20:19:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC1C606A322;
+	Thu,  3 Dec 2026 20:26:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dEviRqKM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95EF01F0092B;
-	Thu,  3 Dec 2026 20:19:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KzNWYZWJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C34A1F000CE;
+	Thu,  3 Dec 2026 20:26:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796329152;
-	bh=pcMmjHhvXqBmmeV9che86vieUv1h+RDU2bp/KSd3Uzs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dEviRqKM/7flSGjOEXNM3+V1UpVAg6ljeWC0hPkAsQIVzwuN1chqHnX1VY7+tr7eb
-	 FdMpxRDqpcn2685ZhGvl8c7/yBKefDvuNgoAp+W0+KvuucKWOqgjRmE2rI0LPvGeCK
-	 y7X+3R4RgoFruNDL9kwLEFyyx9N9sRNzj7ci+pVY2mRgD+M2x6K+yIFpIMkFoVcNla
-	 Vc55T1527Hj5EbB8kgi40NyXzWyQ+dfRfCr55BCYXhTcuEXxDiKmYH59GB5Y/0gyjg
-	 BcBwAkJfIEvveiWHRyt8JSMt35Ki4Hw8h0fY1bVyzPz38mWF6T5kOyVOIxQKi1ngdt
-	 MeI5FGvqYvoRw==
-Date: Thu, 3 Dec 2026 14:19:08 -0600
-From: "Serge Hallyn (AMD)" <sergeh@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Jann Horn <jannh@google.com>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	linux-fsdevel@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org,
-	selinux@vger.kernel.org, Kees Cook <kees@kernel.org>,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	apparmor@lists.ubuntu.com, David Hildenbrand <david@kernel.org>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH RFC 05/19] selinux: close inherited files that can't be
- replaced
-Message-ID: <axHOvIfE7wtTmC0f@shallyn-amd>
-References: <20261124-work-exec-update_lock-v1-0-e489035395b8@kernel.org>
- <20261124-work-exec-update_lock-v1-5-e489035395b8@kernel.org>
+	s=k20260515; t=1796329580;
+	bh=fzlEidajrwUQWPWQS7bssyDQTp6bkyecLf/9nJFW35Q=;
+	h=From:To:Cc:Subject:Date;
+	b=KzNWYZWJltsnXWgxLBLdKUSHAGayVII2rkcN2rdMTWhSl/Vzq/N5hUyNr5LRAG0b6
+	 cZLdkG0bdMLNWs+d9Oxq3DZk6NWi0WdYcRUiDKOJAZlucbCLtLwA3/CbUAWwSj3+V2
+	 1SiWnY5T9C5/XXDIdjeHmzTG8VFlBEhImXu/Yui80pfWBzLINsiXOXxP2leezyNH5k
+	 +NUymbgxjt0R5DVfGP0fQ1Fds+4+Tfkb+AuoI5A+W03gplxwf+uXQhDQ/J+T243fUS
+	 eo8EHGv7Z0njqvgFChLIAn4Z3uRGNLLVoorpg79kvCl44Zi9YfWKd+eJ3xezPPE2qY
+	 Q7dp54i64os9A==
+From: Chris Mason <mason@kernel.org>
+To: bpf@vger.kernel.org,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	jolsa@kernel.org,
+	song@kernel.org
+Cc: eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	yonghong.song@linux.dev,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com,
+	mjambigi@linux.ibm.com,
+	petr.pavlu@suse.com,
+	linux-trace-kernel@vger.kernel.org,
+	linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mason@kernel.org
+Subject: [PATCH bpf 0/2] bpf: don't attach links to modules that are still loading
+Date: Thu,  3 Dec 2026 15:26:15 -0500
+Message-ID: <20261203202617.31741-1-mason@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -65,61 +74,37 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124-work-exec-update_lock-v1-5-e489035395b8@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 24, 2026 at 11:58:28PM +0100, Christian Brauner wrote:
-> When an exec transitions to a new SID flush_unauthorized_files()
-> replaces the inherited files the new SID isn't allowed to use with the
-> null device. It uses replace_fd() for that and ignores the return value.
-> 
-> replace_fd() refuses a file descriptor at or above RLIMIT_NOFILE. And a
-> task can lower its own soft limit as it likes. So a task that sets
-> RLIMIT_NOFILE to the number of a file descriptor right before the exec
-> keeps that file open in the new image:
-> 
-> 	fd = open(path, O_RDONLY);	/* 3 */
-> 	getrlimit(RLIMIT_NOFILE, &rl);
-> 	rl.rlim_cur = fd;
-> 	setrlimit(RLIMIT_NOFILE, &rl);
-> 	execve(...);
-> 
-> The new SID still can't read from the file as that is checked again on
-> every use. But it holds on to the file and what isn't checked on use
-> like lseek() works.
-> 
-> Before commit ee97cd872d08 ("switch flush_unauthorized_files() to
-> replace_fd()") the file was closed first and stayed closed if its file
-> descriptor couldn't be allocated again. So close the file if it can't be
-> replaced.
-> 
-> Fixes: ee97cd872d08 ("switch flush_unauthorized_files() to replace_fd()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Hi everyone,
 
-Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
+These are AI generated fixes for two use-after-frees in BPF links.
 
-> ---
->  security/selinux/hooks.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-> index 9950f89dfaa23..4ec9ec723cacc 100644
-> --- a/security/selinux/hooks.c
-> +++ b/security/selinux/hooks.c
-> @@ -2521,7 +2521,9 @@ static inline void flush_unauthorized_files(const struct cred *cred,
->  		devnull = NULL;
->  	/* replace all the matching ones with this */
->  	do {
-> -		replace_fd(n - 1, devnull, 0);
-> +		/* replace_fd() fails for an fd at or above RLIMIT_NOFILE. */
-> +		if (replace_fd(n - 1, devnull, 0) < 0)
-> +			close_fd(n - 1);
->  	} while ((n = iterate_fd(files, n, match_file, cred)) != 0);
->  	if (devnull)
->  		fput(devnull);
-> 
-> -- 
-> 2.53.0
-> 
+When a module fails to load, we free it without checking for references.
+If somebody creates a link while it's still loading, the link is left
+pointing at freed memory.  With these applied, the link fails until the
+module is live.
+
+Mahanta Jambigi has a patch that makes the module loader wait for those
+references instead:
+
+  [PATCH v2] module: drain external refs before freeing a failed-init module
+  https://lore.kernel.org/all/20261201103922.1480284-1-mjambigi@linux.ibm.com/
+
+It doesn't cover all of the ways a load can fail, and an open link could
+make it wait forever, so I think we need both.
+
+This is on top of v7.4-rc5.
+
+Chris Mason (2):
+  bpf: Reject raw tracepoint links on coming modules
+  bpf: Reject kprobe_multi links on coming modules
+
+ kernel/trace/bpf_trace.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.55.0
+
