@@ -1,75 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332171;
-	b=4rDlaR83rKRZRJGUg3qREFdcLgO0u9ObCHVpo9frbXWHh1q2hRrDJXJOpwddrZhOh33W
-	 1boI9PZJvgdpXpNnxy/dV4fMLhECWCx7N2LU7dFlHyRQ7Wb2IOzKw0vnEwt3JKsXHCD6L
-	 7PtaR/zZAPLOOG3xxuuPwtEhGt3LVHRDkLlacXcNqmu+PP4+kdZ9PtDLxyFD/qxxMiCLH
-	 ep74F/r34fo3MbShHGDtHvR5EX+ocePchq+bJylMlAsRKmncnBTb5vNtFRu6NB15WfLzh
-	 xbS9o6JLMhihCGIznWvBhNfSwtKYwHouNm4yj3y3W9E/4GBJHhvAby6QJkWYZpH1cMA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332171;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=ag7bAE9fI9jsa0gBu45UjvLOyYJ7rGsc88ETuA9SPHU=;
-	b=NFPQhUc5tqriHmjPhiYasLcURf0k4NqWC5FYeo17fMOMJl/RGVmuWl5IFYTMC8L8SWtD
-	 Cuaeb6JTq8A4Vt05eFI3fEpy7od62NmgruK09Qo+AeYAkhh9hk74iyHz8rpTBiWdSHXI6
-	 maGw4t+vuqo4/noF3Gimx1t3bZ6YHuFAjshU55gOZl3BjxnTtLIFHmd47RUQDlLWaTOGd
-	 Ub11nYnnG2o6sRKOnN9lAL6jIHHrc2YDCuzk3VcZMgnzDZ/GWJmyB51dHy3m1F/0aspFT
-	 9PQV484FPiYIGj14XGyGLC/oP2wUqB6SNjxz5Iwe0Q5D/mS4uybQryPgm+c0JJlhFkA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tavip.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gQ54BUQY;
-	arc=none smtp.remote-ip=209.85.215.197
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796334274;
+	b=SLmi5L/8p66OnPl/XPs/ZDH0Tk9XV4X3sXlxTGX+n5N6nbRTK6N352486XRvb4q34q4l
+	 wZi2hJ4G7xmNeZtPi6iR4oeFEhiDjlixPJ0+ePqv8o9vG1RsmVJLJsiJrqltMmvRs+5bo
+	 1/M09d8fmFxcg3Tgv6/PcFiV9endeKiIzhjU37TQav10PII/DhmQcwc+uiYkLQJ1vPum7
+	 6FHi99GF1aq4rPIwCmgaqynJC+QpllQzho5HnGDUyvB+/OLLYac3ooXKrp00ZgpcAynFP
+	 RU4J9jhGGdXHOKIUpIu4pSGnI4cnOudvaVbY1AV9WqJtcgfAhV+A0re8j4L6zD5FcYg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334274;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version;
+	bh=ziWskGks2TyHbwHz9ox/lf3PIaCoKkO63qHBnlDcwt4=;
+	b=WLEi6Xa8p0/pWHopS5A3WnTG1kAcu3xLcX1XYRtTxDffL9jbSrleNys+3DD+RRTVytyG
+	 0eLMFrrZnF/X49r4bxCp3BnbPm26YPxzteF+Fc3gOZ2bn2sAXldvtIsreicv1ivUbj67b
+	 bnq8gWWNlSGajPBtr4eOKUG1dqOIc4CzRFJdEbn5VU4ZqokeIhGsYZDvmNTgi0qjvdBFP
+	 I8aVU+iRXJQi9pN006IZydM5CLV1ngNjYy8orbagmpTqUMn+nk+4/B0UPZv1OR3Gb3WjA
+	 1+h7gloXiEFXj9DEaaA7cat6FQpvC7Fr+IGx51hwsF8ebCNg3gPUDh0ZIKT7bsmObSQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=i9lB9qIq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F3B260A2615
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 21:09:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F3B260A2615
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tavip.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DF47606A322
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 21:44:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DF47606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gQ54BUQY
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd5ca3840c5so10833a12.2
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 13:09:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796332169; x=1796936969; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ag7bAE9fI9jsa0gBu45UjvLOyYJ7rGsc88ETuA9SPHU=;
-        b=gQ54BUQYZETuW6psBJCo8uWOytSUVf80hbso8jcJMWNXXB/vPWb0JdtikjWVFLWrbp
-         2a4/2IbgUuDFA6/b+y6PiJWDm2bSXAT7qO7NwW+b1NdEWFZ6HakKWQIvzCKVHECVa3/P
-         fBjNX+b3j0Fbxjk0jvs9X19IPyhyicgYNPKalE+LbyKUYnyyF5H2ERj5ApDu+ge3a7k6
-         1Bhro9Uw5GR9gwRGGbwxzP882+VhzB6CD482T8acnJQlSv0fVWIuGi+Mk5Y4thg7F8Yd
-         rXqqzpmnwdbC9MZpVtCk9G4gsWMeDje2UfUpq73T/3nxwi/6Lvj5mgDxm3U3MSKmcER+
-         ALjw==
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=i9lB9qIq
+Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3LB15K3769385
+	for <bpf@vger.kernel.org>; Thu, 3 Dec 2026 13:44:33 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=ziWskGks2Ty
+	HbwHz9ox/lf3PIaCoKkO63qHBnlDcwt4=; b=i9lB9qIqNS0DE3MQwT4P8FjhnMf
+	ampBynH9tM/lbvt8Z5pvCmihCAHZZGvW8BiYROHd5MjyUFJxUpM8mkSTRVUt+3T1
+	KTe7eaz4e73pMS4fJiKf6rwy2e6KcXk7MfRyqcAVQug0GvEfRv2QXhZdy4mV9Hzn
+	ALQWJGOYCmBcGEZpyMOs0VvUGgT7y2w9UbwtgK8+63fkeu5x3En/uLmdQoSOHlb+
+	e1qI0hLmW9vFLXy3AGh8IDQynhyBgwlKZVMMR5l8OcPNHmu94GFa6wkqi8+BLs7G
+	0Ct/3pL6AxzLK6/zHM2cF7mFZEJpWLHy5E8ENudJjbHOrv2ZX+XUQN9NPfQ==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jbg47g8kn-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 13:44:33 -0800 (PST)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b5c5797c3eso232863a91.1
+        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 13:44:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796334272; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PSYL0gDLWcFmkrSfCL2vUIPfLnVSyObenrq0ag1iIRzHNkSd0Z/xvxdhq7j6y9G/e8
+         sZKrPhOF9qTvnEfDb8TlupkhfMFV7B3aP2CuF+BAIurIpXrkb77ms5lwVoAtBEz1AilU
+         bQUHbJGLIUY6wFbK6456N+hwr1PtUQOVgzMbyVPaMKXkVmSbNYEgnx3j18Bw7bN1snr9
+         DAbvDbZBwAKy543X6Th5+5gc8/tFf8tYhel8Ok00o+4eroq7U+d32G4YfPxwgNAdlAjV
+         ZT8lcjZGwrhNGc5DzW+NeGdR5Sd80BGLkq21Sul9T3SBwbsKi/fe8jyP33Uppo1i4QV9
+         870Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version;
+        bh=ziWskGks2TyHbwHz9ox/lf3PIaCoKkO63qHBnlDcwt4=;
+        fh=9+FkaJrYyO9NdGPi9WZjHyPSMBsABXrcjyCOx5KjOPU=;
+        b=liFVObfUWp+PE7iAfXko9W4hzjBcuRhNWSj8LP/agl7BvjOs8KdcRp1c2gCnOk6IMV
+         Y6kTP9N2c4MCslS4O4ifNFPoP/wWuzJTxCL1KAu4ykdkFvJhK+CSBNzdKsa/dFKS1Def
+         L2vr/wKdikJS/OtBkNSuj2KThaqFi7YHrWE1xn5Ri49jmyva3EeALSRda/NSsbnhWIy7
+         C2eiVIHKRsG5AbcMeYO5If/1SnKZnzzoDmVwNAzK2ga57HTZfR29EHMaT9iIllrFlgC8
+         eQlBvvyfIq+ycj18ddIatOwztEZcWNdmxgS26CxG0id+nNV36ApJyB3+odMO/1UdgdKm
+         tQ4Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796332169; x=1796936969;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ag7bAE9fI9jsa0gBu45UjvLOyYJ7rGsc88ETuA9SPHU=;
-        b=JOSxJa+GYr0beusp/VuawreyaSNhXpnQnImwAGR7CRmgZnbFBlFUtVE9EMZ9FiSy96
-         aBKsEQ+BU4rS9zUmfAvEsSbxvC09bNA+IBDQ9LMK3NZGijFwEgp66L+V+shOY9qWqq4+
-         NymoJb0rsiZtARZ6wKedWWdtWjKDoKrojVThB/E9wR+y9SVgXeslRit4y+1Q8VfOTWkC
-         otBwQ012IAFOWs4Nw1DZjoWPqm3orJ1cwHftpUewurtF/3bjxzvA3Ayy503qFxBco6Y1
-         rP5qgTNYDM0b3jT5fFMASFzfFP/1/AYGazyyrCP4rkNcwGd+HUk1AWnO3uNT7PPfE+Uq
-         QLqA==
-X-Forwarded-Encrypted: i=1; AL+hErGMRc7zwdYu9T4ukZGiA5TJN0P/SbdXRIYRGY0ToQ3YW8XaywhRa8oT3eKf78Lw0/w3KSs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ZPsdka/Lss3rQv8C1CJYifobOgAydiAkKZ7YnK/eE8n0WVxbM
-	pPOh0uk2Z/Q3FArCMP0qjuIpmpkeYwKH76Pa1BbvB6MX4E1tjElXZ86fuw/+gsfgbEZjez+qIkZ
-	seA==
-X-Received: from pgbq38.prod.google.com ([2002:a63:5c26:0:b0:cd6:23e7:ad7a])
- (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6300:220c:b0:3f9:6c37:4b47
- with SMTP id adf61e73a8af0-41562c0ecffmr16249637.60.1796332169135; Thu, 03
- Dec 2026 13:09:29 -0800 (PST)
-Date: Thu,  3 Dec 2026 21:09:20 +0000
-In-Reply-To: <cover.1796329894.git.tavip@google.com>
+        d=1e100.net; s=20260707; t=1796334272; x=1796939072;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ziWskGks2TyHbwHz9ox/lf3PIaCoKkO63qHBnlDcwt4=;
+        b=fdmyHi9N/KVsbbgwcveE/HdN3hI98jRgPv8xVIMvAvQ6jFhPWJhGTPrG1mT+e/k1G1
+         d5yllAlW1POfIy0ca/AqXnVKFvc0n/5F2GKE7gZEWl0RAKMF+QZ+uIBQXwP4X52Sp1Zz
+         J7aHb50SVd0DsNqGLC7wfSfyuVE6LLRAS+9tYRknB96qZ+bfGXcfScNiToeiscP3+Bsv
+         FcKKK6fIrJflf4jocfJAZW5OqdUgnhw6AKrGbOjUt4fNe9Cb/nF9YWQcEO7kBj4jJ9TU
+         UD0GpreS0PW35LrNMEOrKVXyCkXAewYIoxMwXPfyzMvfsxl851pi5ONmCeecq5gHOxYr
+         JyOw==
+X-Forwarded-Encrypted: i=1; AL+hErGgSWpVQlzpcZIeM2YxjhwKkki5r3uCD7DYOMaE+LSSH2tAgKa8TP+8hUWsKHcVqkKto90=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8W5YOGfazjy2TOf734vzao2ljlJ/CoE/RUPfcO3uLTSKXW49lB
+	7FwIBOm53FUaSvzhN/7xpkGiJFrF0DgGGf/n4duL6ujuEY+9nl7LNnI0S5ya2We2JY9TZdH30IA
+	jgtezUniYHNyW8e+Hd6Sy74W3m9u2z/LBgKoNScxa3kbRQUWniVJ9Rwl9MASOfL7/9MK2fXz/V2
+	0Tpmk7mnG6QluNakJHInxTLXBnxy0=
+X-Gm-Gg: AZFdTZcr4vxCSHUPoZQrag/euVRMNceugvxFlpiupqNCZ0hGEIVnZEJnycqCb8CILAx
+	hBuSwjA5x89zonXB+X0yf3OlWpc+TY0hr8OtGVi1i4uQ2f1bDwEsCBjxIw5eiEf0jXww6IEmzrh
+	jjozqrAfgIw8Hrr/gw9Fx1Q3PYrvkm5hYQs9sEIld85IjH+84H8w6RJA51qDMhnSIxle0sBmUaN
+	922pH2YJ/VmXHjDLMiMEdmUlWxeoABR
+X-Received: by 2002:a17:90b:3d4d:b0:3b3:b704:119c with SMTP id 98e67ed59e1d1-3b41c938935mr42426167a91.37.1796334272455;
+        Thu, 03 Dec 2026 13:44:32 -0800 (PST)
+X-Received: by 2002:a17:90b:3d4d:b0:3b3:b704:119c with SMTP id
+ 98e67ed59e1d1-3b41c938935mr42426127a91.37.1796334271948; Thu, 03 Dec 2026
+ 13:44:31 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -78,382 +110,93 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1796329894.git.tavip@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <52f84807018ab3f05cc1b55e58aef6feeba01d50.1796329894.git.tavip@google.com>
-Subject: [PATCH net 10/10] selftests: drv-net: devmem: test unreadable skbs on
- TCP-MD5 and TCP-AO
-From: Octavian Purdila <tavip@google.com>
-To: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Neal Cardwell <ncardwell@google.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
-	John Fastabend <john.fastabend@gmail.com>, Jakub Sitnicki <jakub@cloudflare.com>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, Sabrina Dubroca <sd@queasysnail.net>, 
-	Shuah Khan <shuah@kernel.org>, Mina Almasry <almasrymina@google.com>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Kaiyuan Zhang <kaiyuanz@google.com>, 
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	Matteo Croce <mcroce@microsoft.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
+MIME-Version: 1.0
+References: <20261124221758.3230929-1-toddfreed@meta.com> <20261124221758.3230929-6-toddfreed@meta.com>
+ <875wxjipfb.fsf@all.your.base.are.belong.to.us>
+In-Reply-To: <875wxjipfb.fsf@all.your.base.are.belong.to.us>
+From: Todd Bert Freed <toddfreed@meta.com>
+Date: Thu, 3 Dec 2026 13:44:21 -0800
+X-Gm-Features: Aa3M54q_7NYNZjhoK3Q3i5z86TUPqpjUSp6HJZPLIxvRxfXl-GrrdddLQt_JfUU
+Message-ID: <CADh2yMw+9qsgjmhsZNdpHTgtGW6VVhVc6rWo-APtjrCoQXL2LA@mail.gmail.com>
+Subject: Re: [PATCH net-next v3 05/12] net: add METADATA_PSP dst to carry a
+ psp association on an skb
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>,
+        Daniel Zahka <daniel.zahka@gmail.com>,
+        Donald Hunter <donald.hunter@gmail.com>,
+        Dragos Tatulea <dtatulea@nvidia.com>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+        Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Pedro Tammela <pctammela@mojatatu.com>,
+        Saeed Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
+        Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
+        Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+        Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
+        =?UTF-8?B?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?= <ast@fiberby.net>,
+        Qingfang Deng <qingfang.deng@linux.dev>,
+        =?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@redhat.com>,
+        Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>,
+        =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+        Hangbin Liu <hangbin.liu@linux.dev>
 Content-Type: text/plain; charset="UTF-8"
+X-Authority-Analysis: v=2.4 cv=JMCuIMKb c=1 sm=1 tr=0 ts=6b11e2c1 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=crHB47gyY4rKiduisYu9:22
+ a=90P11HVAEgPWT-inH5gA:9 a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-GUID: OEhh3-bWhyRbOZM0P1F_snh3_6yxgVTT
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA4NiBTYWx0ZWRfXxeurlgAN7Hwo
+ DcgjNpvL/E30s14QAenfVbfWgItzdO3fp++UBQolRdwuacowLN6Kxqg332kTyxtJi3fj/lFrzMV
+ V2mNsiJ8uIMsZ9G/yTv/xk/YoTD+1uo=
+X-Proofpoint-ORIG-GUID: OEhh3-bWhyRbOZM0P1F_snh3_6yxgVTT
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA4NiBTYWx0ZWRfX703/2m/rEbnv
+ s9sOn7tSiQLRRyskguCKjNxe+1321FyMauk1RtcV1A4jA6kbzDxtqhdsGxUwp58Q3b6jRx1cH/Z
+ VOpfBlQ6C8S9kBwJSCxCMT6N4AZGJuk2gZvBkVIH6Os/V9ZEzPkIFkmzraEXpoMEuygrUnMahZm
+ Z/5/hGO94fH/B5jjZ9glJsvga8CCiufj8DWY1e1prrycHPxFn23kbgoev/GFqCbe1D+3v/OXS2/
+ Hq+AuC07EVHbyfXftTG9txxsdg8ji0o/ZZiyOebUjaiuz3y4ewBx+7GUwQ/d2/pYUB1vpLDfoHt
+ 50eFv3taCu5M1XKmAQuDdCXt6YzBj60DARzoRK7GVPw104B/MXOvi8CKncWvgskdlASZIna9fsW
+ 8TU7MgnDM8jBxWbulcCfLJFpgW6IZMGbdZ+xdsJOz4nQMe/9v8+elC45eq5N58XM2mj8TQkke6l
+ GmFBJUG9F2FuySCFT5g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
 
-Add an end-to-end devmem.py regression test covering TCP-MD5 and TCP-AO
-sockets, verifying that devmem TX sends on authenticated sockets and
-adding TCP-MD5 or TCP-AO keys with unreadable TX skbs queued are both
-rejected with EOPNOTSUPP, and incoming authenticated payload segments
-landing in unreadable net_iov fragments are dropped while incrementing
-TCPMD5Failure and TCPAOBad.
+> Performance thoughts. These two functions (__dev_queue_xmit and
+> sk_validate_xmit_skb) are in the hotpath. The static key is globally for
+> all netdevs. My worry is that packets that doesn't care about PSP has to
+> touch more cachelines during ptr chasing. Cheaper, less instrusive
+> (flag?) per-skb check possible? (Or proof that it doesn't matter! ;-))
 
-Assisted-by: LLM
-Signed-off-by: Octavian Purdila <tavip@google.com>
----
- tools/testing/selftests/drivers/net/hw/config |   2 +
- .../selftests/drivers/net/hw/devmem.py        |  12 +-
- .../selftests/drivers/net/hw/devmem_lib.py    | 245 +++++++++++++++++-
- 3 files changed, 252 insertions(+), 7 deletions(-)
+Good idea. There is already a per-skb flag for this. Whenever a
+METADATA_PSP dst is attached, skb->decrypted is also set. In v4
+I will have the lookup test skb->decrypted before looking at the dst.
+And skb->decrypted is in the same cacheline as mac_header, which
+__dev_queue_xmit() always writes, so that check is cheap.
 
-diff --git a/tools/testing/selftests/drivers/net/hw/config b/tools/testing/selftests/drivers/net/hw/config
-index 081155bf7847f..e63d2bf5a2953 100644
---- a/tools/testing/selftests/drivers/net/hw/config
-+++ b/tools/testing/selftests/drivers/net/hw/config
-@@ -22,6 +22,8 @@ CONFIG_NET_IPIP=y
- CONFIG_NETKIT=y
- CONFIG_NET_SCH_INGRESS=y
- CONFIG_SYNC_FILE=y
-+CONFIG_TCP_AO=y
-+CONFIG_TCP_MD5SIG=y
- CONFIG_TLS=y
- CONFIG_TLS_DEVICE=y
- CONFIG_UDMABUF=y
-diff --git a/tools/testing/selftests/drivers/net/hw/devmem.py b/tools/testing/selftests/drivers/net/hw/devmem.py
-index d15118060d261..d7e3915e4ee36 100755
---- a/tools/testing/selftests/drivers/net/hw/devmem.py
-+++ b/tools/testing/selftests/drivers/net/hw/devmem.py
-@@ -3,8 +3,8 @@
- 
- from os import path
- from devmem_lib import (setup_test, run_rx, run_tx, run_tx_chunks, run_rx_hds,
--                        run_rx_large_niov, run_rx_tls)
--from lib.py import ksft_run, ksft_exit, ksft_disruptive
-+                        run_rx_large_niov, run_rx_tls, run_tcp_auth)
-+from lib.py import ksft_run, ksft_exit, ksft_disruptive, ksft_variants
- from lib.py import NetDrvEpEnv
- 
- 
-@@ -41,12 +41,18 @@ def check_rx_tls(cfg) -> None:
-     run_rx_tls(cfg)
- 
- 
-+@ksft_variants(["md5", "ao"])
-+def check_tcp_auth(cfg, mode) -> None:
-+    """Run the TCP-MD5 or TCP-AO unreadable RX/TX test."""
-+    run_tcp_auth(cfg, mode)
-+
-+
- def main() -> None:
-     """Run the devmem test cases."""
-     with NetDrvEpEnv(__file__) as cfg:
-         setup_test(cfg, path.abspath(path.dirname(__file__) + "/ncdevmem"))
-         ksft_run([check_rx, check_tx, check_tx_chunks, check_rx_hds,
--                  check_rx_large_niov, check_rx_tls],
-+                  check_rx_large_niov, check_rx_tls, check_tcp_auth],
-                  args=(cfg,))
-     ksft_exit()
- 
-diff --git a/tools/testing/selftests/drivers/net/hw/devmem_lib.py b/tools/testing/selftests/drivers/net/hw/devmem_lib.py
-index 75199a01ca3fc..13dd2c9482683 100644
---- a/tools/testing/selftests/drivers/net/hw/devmem_lib.py
-+++ b/tools/testing/selftests/drivers/net/hw/devmem_lib.py
-@@ -3,6 +3,7 @@
- """Shared helpers for devmem TCP selftests."""
- 
- import base64
-+import ctypes
- import errno
- import fcntl
- import os
-@@ -12,8 +13,9 @@ import struct
- import termios
- 
- from lib.py import (bkg, cmd, defer, ethtool, rand_port, wait_port_listen,
--                    ksft_busy_wait, ksft_eq, ksft_raises, KsftSkipEx,
--                    CmdExitFailure, NetNSEnter, EthtoolFamily, NetdevFamily)
-+                    ksft_busy_wait, ksft_eq, ksft_ge, ksft_raises, KsftSkipEx,
-+                    CmdExitFailure, NetNSEnter, EthtoolFamily,
-+                    NetdevFamily)
- 
- 
- RX_PAGE_SIZE_DEFAULT = 0
-@@ -322,11 +324,19 @@ def run_rx_hds(cfg):
-         ksft_eq(ncdevmem.ret, 0, f"HDS failed for payload size {size}")
- 
- 
-+MSG_ZEROCOPY = 0x4000000
-+SO_ZEROCOPY = 60
-+SCM_DEVMEM_DMABUF = 79
- SOL_TLS = 282
- TLS_RX = 2
- TLS_1_2_VERSION = 0x0303
- TLS_CIPHER_AES_GCM_128 = 51
-+TCP_REPAIR = 19
-+TCP_REPAIR_ON = 1
-+TCP_REPAIR_OFF_NO_WP = -1
- TCP_ULP = 31
-+TCP_MD5SIG_EXT = 32
-+TCP_AO_ADD_KEY = 38
- UDMABUF_FLAGS_CLOEXEC = 0x01
- UDMABUF_CREATE = 0x40187542
- NUM_DEVMEM_PAGES = 16000
-@@ -431,13 +441,13 @@ def _steer_tcp_flow(cfg, port, rxq, src_port):
-     return rule_id
- 
- 
--def _remote_py(cfg, script, bg=False):
-+def _remote_py(cfg, script, bg=False, fail=True):
-     cfg.require_cmd("python3", local=False, remote=True)
-     b64 = base64.b64encode(script.encode("utf-8")).decode("ascii")
-     py_cmd = f"python3 -c 'import base64; exec(base64.b64decode(\"{b64}\"))'"
-     if bg:
-         return bkg(py_cmd, host=cfg.remote, exit_wait=True)
--    return cmd(py_cmd, host=cfg.remote)
-+    return cmd(py_cmd, host=cfg.remote, fail=fail)
- 
- 
- def _listen_tcp(cfg, port):
-@@ -520,3 +530,230 @@ s.close()
-         ksft_eq(cm.exception.errno, errno.EFAULT)
-         ksft_eq(conn.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR), 0)
-         conn.close()
-+
-+
-+def _read_netstat_tcpext(field):
-+    with open("/proc/net/netstat", encoding="utf-8") as f:
-+        lines = f.read().splitlines()
-+    for i in range(0, len(lines) - 1, 2):
-+        if (lines[i].startswith("TcpExt:") and
-+                lines[i + 1].startswith("TcpExt:")):
-+            keys = lines[i].split()[1:]
-+            vals = [int(x) for x in lines[i + 1].split()[1:]]
-+            return dict(zip(keys, vals)).get(field, 0)
-+    return 0
-+
-+
-+def _pack_sockaddr_storage(af, ip_str):
-+    if af == socket.AF_INET6:
-+        raw = struct.pack("=HHI16sI", socket.AF_INET6, 0, 0,
-+                          socket.inet_pton(socket.AF_INET6, ip_str), 0)
-+    else:
-+        raw = struct.pack("=HH4s", socket.AF_INET, 0,
-+                          socket.inet_pton(socket.AF_INET, ip_str))
-+    return raw.ljust(128, b"\x00")
-+
-+
-+def _pack_md5sig(af, peer_ip, key):
-+    ss = _pack_sockaddr_storage(af, peer_ip)
-+    return struct.pack("=128sBBHi80s", ss, 0, 0, len(key), 0,
-+                       key.ljust(80, b"\x00"))
-+
-+
-+class _TcpAoAdd(ctypes.Structure):
-+    _fields_ = [
-+        ("addr", ctypes.c_ubyte * 128),
-+        ("alg_name", ctypes.c_char * 64),
-+        ("ifindex", ctypes.c_int32),
-+        ("set_current", ctypes.c_uint32, 1),
-+        ("set_rnext", ctypes.c_uint32, 1),
-+        ("reserved", ctypes.c_uint32, 30),
-+        ("reserved2", ctypes.c_uint16),
-+        ("prefix", ctypes.c_uint8),
-+        ("sndid", ctypes.c_uint8),
-+        ("rcvid", ctypes.c_uint8),
-+        ("maclen", ctypes.c_uint8),
-+        ("keyflags", ctypes.c_uint8),
-+        ("keylen", ctypes.c_uint8),
-+        ("key", ctypes.c_ubyte * 80),
-+    ]
-+
-+
-+def _pack_tcp_ao_add(af, peer_ip, key, sndid=100, rcvid=100):
-+    ss = _pack_sockaddr_storage(af, peer_ip)
-+    ao = _TcpAoAdd()
-+    ctypes.memmove(ao.addr, ss, 128)
-+    ao.alg_name = b"hmac(sha1)"
-+    ao.set_current = 1
-+    ao.set_rnext = 1
-+    ao.prefix = 128 if af == socket.AF_INET6 else 32
-+    ao.sndid = sndid
-+    ao.rcvid = rcvid
-+    ao.maclen = 12
-+    ao.keylen = len(key)
-+    ctypes.memmove(ao.key, key, len(key))
-+    return bytes(ao)
-+
-+
-+class _Iovec(ctypes.Structure):
-+    _fields_ = [("iov_base", ctypes.c_void_p), ("iov_len", ctypes.c_size_t)]
-+
-+
-+class _Msghdr(ctypes.Structure):
-+    _fields_ = [
-+        ("msg_name", ctypes.c_void_p),
-+        ("msg_namelen", ctypes.c_uint32),
-+        ("msg_iov", ctypes.POINTER(_Iovec)),
-+        ("msg_iovlen", ctypes.c_size_t),
-+        ("msg_control", ctypes.c_void_p),
-+        ("msg_controllen", ctypes.c_size_t),
-+        ("msg_flags", ctypes.c_int),
-+    ]
-+
-+
-+def _sendmsg_devmem_tx(sock, tx_dmabuf_id, length):
-+    libc = ctypes.CDLL(None, use_errno=True)
-+    libc.sendmsg.argtypes = [ctypes.c_int, ctypes.POINTER(_Msghdr),
-+                             ctypes.c_int]
-+    libc.sendmsg.restype = ctypes.c_ssize_t
-+
-+    iov = _Iovec(0, length)
-+    cmsg_len = ctypes.sizeof(ctypes.c_size_t) + 8 + 4
-+    cmsg_space = (cmsg_len + 7) & ~7
-+    ctrl = (ctypes.c_char * cmsg_space)()
-+    struct.pack_into("NiiI", ctrl, 0, cmsg_len, socket.SOL_SOCKET,
-+                     SCM_DEVMEM_DMABUF, tx_dmabuf_id)
-+
-+    msg = _Msghdr()
-+    msg.msg_iov = ctypes.pointer(iov)
-+    msg.msg_iovlen = 1
-+    msg.msg_control = ctypes.cast(ctrl, ctypes.c_void_p)
-+    msg.msg_controllen = cmsg_space
-+
-+    ret = libc.sendmsg(sock.fileno(), ctypes.byref(msg), MSG_ZEROCOPY)
-+    if ret < 0:
-+        err = ctypes.get_errno()
-+        raise OSError(err, os.strerror(err))
-+    return ret
-+
-+
-+def run_tcp_auth(cfg, mode):
-+    """Verify TCP-MD5 or TCP-AO rejects unreadable devmem RX and TX skbs."""
-+    require_devmem(cfg)
-+    af = socket.AF_INET6 if cfg.addr_ipver == "6" else socket.AF_INET
-+    key = b"devmem-auth-secret"
-+
-+    srv = socket.socket(af, socket.SOCK_STREAM)
-+    defer(srv.close)
-+    srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-+    try:
-+        if mode == "md5":
-+            opt = _pack_md5sig(af, cfg.remote_addr, key)
-+            remote_opt = _pack_md5sig(af, cfg.addr, key)
-+            opt_num = TCP_MD5SIG_EXT
-+        else:
-+            opt = _pack_tcp_ao_add(af, cfg.remote_addr, key)
-+            remote_opt = _pack_tcp_ao_add(af, cfg.addr, key)
-+            opt_num = TCP_AO_ADD_KEY
-+        srv.setsockopt(socket.IPPROTO_TCP, opt_num, opt)
-+    except OSError as e:
-+        if e.errno in (errno.ENOPROTOOPT, errno.EOPNOTSUPP, errno.ENOENT):
-+            raise KsftSkipEx(f"{mode} unsupported on local kernel") from e
-+        raise
-+
-+    opt_hex = remote_opt.hex()
-+    probe_script = (
-+        f"import socket\n"
-+        f"with socket.socket({int(af)}, socket.SOCK_STREAM) as s:\n"
-+        f"    s.setsockopt(socket.IPPROTO_TCP, {opt_num}, "
-+        f"bytes.fromhex('{opt_hex}'))\n"
-+    )
-+    if _remote_py(cfg, probe_script, fail=False).ret != 0:
-+        raise KsftSkipEx(f"{mode} unsupported on remote kernel")
-+
-+    rxq = _setup_devmem_rx_queue(cfg)
-+    tx_ubuf = _Udmabuf(64 * 1024)
-+    defer(tx_ubuf.close)
-+    tx_nl = NetdevFamily()
-+    defer(tx_nl.close)
-+    tx_rsp = tx_nl.bind_tx({"ifindex": cfg.ifindex, "fd": tx_ubuf.dmabuf_fd})
-+    tx_dmabuf_id = tx_rsp["id"]
-+
-+    port = rand_port()
-+    srv.settimeout(5.0)
-+    srv.bind((cfg.addr, port))
-+    srv.listen(1)
-+
-+    stat_name = "TCPMD5Failure" if mode == "md5" else "TCPAOBad"
-+    bad_before = _read_netstat_tcpext(stat_name)
-+    ao_good_before = _read_netstat_tcpext("TCPAOGood")
-+    sender_script = f"""
-+import socket, struct, time
-+s = socket.socket({int(af)}, socket.SOCK_STREAM)
-+s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-+s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-+s.setsockopt(socket.IPPROTO_TCP, {opt_num}, bytes.fromhex("{opt_hex}"))
-+s.bind(("{cfg.remote_addr}", 0))
-+s.connect(("{cfg.addr}", {port}))
-+s.recv(1)
-+s.sendall(b"authenticated-payload")
-+time.sleep(0.15)
-+s.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
-+s.close()
-+"""
-+    with _remote_py(cfg, sender_script, bg=True):
-+        conn, peer = srv.accept()
-+        defer(conn.close)
-+        _steer_tcp_flow(cfg, port, rxq, peer[1])
-+        conn.setsockopt(socket.SOL_SOCKET, SO_ZEROCOPY, 1)
-+
-+        with ksft_raises(OSError) as cm:
-+            _sendmsg_devmem_tx(conn, tx_dmabuf_id, 64)
-+        ksft_eq(cm.exception.errno, errno.EOPNOTSUPP)
-+
-+        conn.sendall(b"G")
-+        ksft_busy_wait(
-+            lambda: _read_netstat_tcpext(stat_name) > bad_before,
-+            deadline=5,
-+            comment=f"Timed out waiting for {stat_name}")
-+        if mode == "ao":
-+            ksft_ge(_read_netstat_tcpext("TCPAOGood") - ao_good_before, 1)
-+
-+        conn.setblocking(False)
-+        with ksft_raises(BlockingIOError):
-+            conn.recv(64)
-+
-+        conn.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER,
-+                        struct.pack("ii", 1, 0))
-+        conn.close()
-+
-+    cork_port = rand_port()
-+    with bkg(socat_listen(cfg, cork_port), host=cfg.remote):
-+        wait_port_listen(cork_port, host=cfg.remote)
-+        conn = socket.socket(af, socket.SOCK_STREAM)
-+        defer(conn.close)
-+        conn.settimeout(5.0)
-+        conn.bind((cfg.addr, 0))
-+        conn.connect((cfg.remote_addr, cork_port))
-+        conn.setsockopt(socket.SOL_SOCKET, SO_ZEROCOPY, 1)
-+        conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_CORK, 1)
-+        ksft_eq(_sendmsg_devmem_tx(conn, tx_dmabuf_id, 64), 64)
-+        if opt_num == TCP_AO_ADD_KEY:
-+            with ksft_raises(OSError) as cm:
-+                conn.setsockopt(socket.IPPROTO_TCP, opt_num, opt)
-+            ksft_eq(cm.exception.errno, errno.EISCONN)
-+            conn.setsockopt(socket.IPPROTO_TCP, TCP_REPAIR, TCP_REPAIR_ON)
-+            try:
-+                with ksft_raises(OSError) as cm:
-+                    conn.setsockopt(socket.IPPROTO_TCP, opt_num, opt)
-+                ksft_eq(cm.exception.errno, errno.EOPNOTSUPP)
-+            finally:
-+                conn.setsockopt(socket.IPPROTO_TCP, TCP_REPAIR,
-+                                TCP_REPAIR_OFF_NO_WP)
-+        else:
-+            with ksft_raises(OSError) as cm:
-+                conn.setsockopt(socket.IPPROTO_TCP, opt_num, opt)
-+            ksft_eq(cm.exception.errno, errno.EOPNOTSUPP)
-+        conn.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER,
-+                        struct.pack("ii", 1, 0))
-+        conn.close()
--- 
-2.56.1.915.g69d5ec7298-goog
+In sk_validate_xmit_skb(), only packets of a socket with its own device
+offload (kTLS, PSP), or packets marked decrypted, look at their dst.
 
+I measured this on x86_64 (AMD EPYC 9D64) with CX7. One thread
+sending 64 byte non-PSP UDP packets, using perf stat on the
+sending CPU. To turn the static key on, I created a psp encap action
+which no filter uses, so it never runs. For the key off, I created a gact
+action instead. Alternating between the two, avg instructions per
+packet,
+
+  without the series                  6768
+  with v4  series, static key off     6765
+  with v4  series, static key on      6771
+
+I suppose we could add another bit, psp_decrypted, so that kTLS
+does not need to look at the dst on these paths. What do you
+think?
+
+-Todd
