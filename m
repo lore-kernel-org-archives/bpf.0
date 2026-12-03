@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307667;
-	b=40pLL4V5/zZywGh7CC8f5PeN4xwu5GslYYzEYORSbpZissggKzMRTUbas9FYXE3fpW/1
-	 wH5BfsDVqgtOpVCudYHO0vfzHdy7qZm1zaoxZ2zQENbhcZ8aocSj3uz/tFzGxzm4/yoXi
-	 5Pa5m9WEUU3n8V7JLiRoe1A2IF/n1dL5H8YW1LTlM3ESa51qno0BOLggP7KW52rCFQ6mj
-	 q8fh4wSvO4mwIdmq275hMuy/RFgmAMq4kSflxStuucdh/Mx2l5Ly0Me/HphLCOEES3mQv
-	 yQtRutjN3uTsGGx2bPaZ5FYbpGmRc0BrJhnF6mtwo38/2zdj7pVn5Cln0hno4x65IlA==
+	t=1796307822;
+	b=XiMMbuToc8/5beyjlgFK/oFP1mdvEBR9tWwX/rNT2BF3l5VMBT4+A583C4sDpdKtDG/Q
+	 YvGyOBxnHZ4OV3PrtMhBqA8IZZn0xnO5gOitVu0GqISkuu+Hz7Dmj4d1pAfkUp5lP/CeR
+	 X8RoPolWjq2UsPm+Da1POEJCla7MVQ2ofDqd6a2yLGomFKx5nK60EkWd3TeuP3+UZ4fQx
+	 b8uWZO36Cf+5bd8IpI6wgth4Yg8ogapUJfaSkgWzrFyyvZ34lPs1Dqovg84K8wN0nRFGS
+	 0s9jseCsgkQuQmFq5CzMJNvLk2unnxmVTHQYmgf7QPAn+NhW3/Z/DsuYxj7BCc55ShQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307667;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ec92T1MWsIHA8L7kMcpj1ga9YQjSfsa7bmifS9nToy8=;
-	b=Npr3UPl8dT613gunwJdoP4Qo8oD4JeXBDQHRP/gh7zCr6z2l5+2ldRR6vTvL+3TW/quK
-	 SJAga2y0wrpDLrnfe2Z9mFgnXZ7/pThn8sw/IcHI/RI8XdCvLyP3xSiMAzxz1uF0hwl/s
-	 NywryC43IdR7FsUSm/+IJeGk2a+hEnYSRQNfjH9aP4CQ0h31vz7xJAOIXyeTRmJIiW6XO
-	 Y8RPJeVkrv8iaEiSQksswwY9dnBMcpzGGuvimjPYR6Aa6lRKbdMPIWy7AkT7bvZvcWSwa
-	 1jFcFseuHH+4SmfdXPYajxLXgn9Hcbzw5rjAvU7jUSbMsLvSVFN56rwVz60jnmOkRkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307822;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=I2q1255cZMmCC4sXzdG7ag/c1qyYGJNQz/0coal8svQ=;
+	b=5BKYQuHZUeClYPr9ZECGrShX+H1l5br4krvPblOpAsFITqnjAtfffcLl5NXUNx6X9G4Z
+	 JhnCpAiizuPqaKU3peEx6gb7aU4jc9av4HYXx6IIJMiwESg0sAJMxKZIyS8dquDZdQaE/
+	 5GCD+h9WBWAVDwQi3rs1TL2cRYgtVCAUF4HDgfLTOvpuX0e1nFQtbIw7zVafyrG2/Qx8p
+	 uKWrkx6/BlRVig7a5VheX5EzTR4LMKT4y/EomKqvLA3j/FH6nXgHHWsQ6L8eH5vNesjPj
+	 lKKs3PtXNp12tPnMa13tyXpxuyh1ZBgua+WfoOsx+H6J7esDItnkNVblzamaLB+zVqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhHx+NIq;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bn3BLjGX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF457606A32D
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 14:21:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF457606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F465606A32C
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 14:23:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhHx+NIq
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so114859505e9.3
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 06:21:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796307665; x=1796912465; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Ec92T1MWsIHA8L7kMcpj1ga9YQjSfsa7bmifS9nToy8=;
-        b=NhHx+NIqJpgWKjSapIAaqNyQe+dkfTF8XF2Pfk0gKW8vgTcJyOTWTjZ73Pww2Iy74W
-         1fb0f9Hr7L8j0Bh1SoZ7j8CrJl1O3xRktdRYS8zdqIHAtzhzCx3wwWexYnKbywJfx3RX
-         ApPPZLbiRA4v0KSVo2C0+JcGfimtLfI0Da6EnG8hJ0YxIPf+cAq9iMH/UftUUJgHxGGH
-         FvVM57Fj1qrLxsgF7piBRe90lsILKbNwam2sLt5b8iZBxKdnh/FWVbWxwf71ib08G3Kz
-         expbG1lHc/9yX0oKiuhlwbgebgBO30HUfDsTkriyJx9lvBFDIaZG8ycz3Z72LslUa5oJ
-         s4OA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796307665; x=1796912465;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ec92T1MWsIHA8L7kMcpj1ga9YQjSfsa7bmifS9nToy8=;
-        b=FWd1v/9nxDKhUvbsfoSSEJ+frRMPGGyN/lSt4XlGtr2xraLk3i+C35slWRcJubnp9m
-         SnS58vy+hAbbrakxtP4Z8nat1dXwTICxXLJmNbphNUfORpTc7FgDbxurBJjDiOitWr4d
-         IGjucuKUmnKXWSB/QV/Mhnp/+hVzzKwiB5Tvidw2C9kHmLSKDlewmeHCmhC5yFrmX4IO
-         Ce4c/ILPBNJtZow++aTkEwm9Q794Yms60Lbbn9MSlY5UOU3+Cf5Dq8ytw/hLjTfYZkuV
-         F0ChFJbhh+3e85X+4Jxb2JDzFl28gyeO9RbyAkWS07uFypp0N8PWoKpio0erOlxTwAC+
-         FiJQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnBWZvA7T2ZDllrkp00bSq1PSa3N7XCv85cygoFT5cJ6jy3N82mzjpdqlcogyXgtbpVaQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9DTqnXBEty0eXtS7dySExyXgrd30QGvVuyGOpf2EV48uq+UNkU
-	4uu916Yxi6xWrxe/yM2boOsXvE34/bzxnGxaTOUbD8I0AIg1tdgPQ5WwIWspcQ==
-X-Gm-Gg: AZFdTZca2L9HQDuPnyy6nRxx+pWTZvaYbuHIip+e7gC0LlBOmJQpPJYIQgs4FEi7aRC
-	KEsOeV9Y81PZRg/hWub4Boz8K0MiOdUSPM4RH7hLyXgKnCuHkNX6qRP85/sfnVmos0pZIPcD9Uf
-	t6YP1YCiFtf8oGFYh+RbXudKBWk3DAJRbV6PGdO1fpXisUzwC9TChXPFXUXpmXze6EbJmVaf1o1
-	Q+QRRqQrEq2/PUfcrbQL2EHQGRYE2aidQCLi5+j6egI0TDd3YEc6QB0JS/A6kPBceTe7sLNT8+S
-	O88sEZWj1yIiCCj0SwsNGvXz2Itk6N04cv3fP6A+p25HqpbWD8rC6bstLCjPVXmQ4QbkXLuIKvd
-	HimlG4edCMyyh+PImoZ3o2jBreNeWSna4QSL6XuTiHClaMu900d4EmnzxBtrYHIJldQ5HhF05Uv
-	08syGK3X4mxzHtVItFuu+btNmn+24vIJ1Uq2hWklmL1YJn3RsS03m2wfk7o2MixFgImn82Ln3G5
-	jmpbhUkujIDFT5lOgSV2fjfXQsz397dU3ItZcYI6pEpnmT2prGLaY0aQ6tBFAl7Py9M2IZKSK3y
-X-Received: by 2002:a05:600c:4f4e:b0:4bb:6c71:b268 with SMTP id 5b1f17b1804b1-4bb8882672fmr894291285e9.6.1796307665267;
-        Thu, 03 Dec 2026 06:21:05 -0800 (PST)
-Received: from krava ([2a02:8308:a00c:e200::25dc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cea296f852sm6487136f8f.59.2026.12.03.06.21.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 06:21:04 -0800 (PST)
-From: Jiri Olsa <olsajiri@gmail.com>
-X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
-Date: Thu, 3 Dec 2026 15:21:02 +0100
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>, bpf@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	x86@kernel.org, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Quentin Monnet <qmo@kernel.org>, Alan Maguire <almagui@kernel.org>
-Subject: Re: [PATCH RFC bpf-next 07/31] bpf: Add support to attach inlined
- functions with kprobe multi link
-Message-ID: <axF6ziLLbpL3zG8d@krava>
-References: <20261202123035.10335-1-jolsa@kernel.org>
- <20261202123035.10335-8-jolsa@kernel.org>
- <DNAPZFULRRWT.3G4DOY5KK9616@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bn3BLjGX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 931FF1F00896;
+	Thu,  3 Dec 2026 14:23:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796307821;
+	bh=I2q1255cZMmCC4sXzdG7ag/c1qyYGJNQz/0coal8svQ=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=bn3BLjGXVbRayPyssbESNBiwuCeihdsx41zEnPrBX3W7lW3BhcCE9pjOnpusF2UVb
+	 /fh5XUpBH//H1oAhnQxacqkXgUOJiqSf3Ps74gNZNFtmJMVD4vGRgDpLvdmg0POBly
+	 PBOHq+QPTixcdmPchIqKZi2BI+dQUk6/7FKxOkv1lvJ9z4ygTGNLCCg917u5Q7lTih
+	 PaB7ARZJ58GJhQXPd6+GCvcTNB667giY914oCrvC8bhBcf/d8yMtfIHKpwkIdEEQUz
+	 cnwhMm/dAdq1FtEfkCPnU4Y/+hDLs5lGCZXP6DO9x/ddaR/LCSYmk6KuC/hfryOKXM
+	 5OLNX+iZlPOeA==
+Message-ID: <sashiko-outbox-247952@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 04/10] riscv: implement preemptible this_cpu read
+ and write operations
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yunhui Cui" <cuiyunhui@bytedance.com>, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, nick.desaulniers+lkml@gmail.com, 
+ morbo@google.com, justinstitt@google.com, qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
+In-Reply-To: <20261203135328.32990-5-cuiyunhui@bytedance.com>
+References: <20261203135328.32990-1-cuiyunhui@bytedance.com>
+ <20261203135328.32990-5-cuiyunhui@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 14:23:39 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -103,28 +60,65 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNAPZFULRRWT.3G4DOY5KK9616@gmail.com>
 
-On Thu, Dec 03, 2026 at 01:51:38AM +0000, Alexei Starovoitov wrote:
-> On Wed, Dec 02, 2026 at 04:30 AM Jiri Olsa <jolsa@kernel.org> wrote:
-> > +	if (!kallsyms_lookup_size_offset(addr, &size, &offset))
-> > +		return false;
-> > +	addr -= offset;
-> > +	return ftrace_location_range(addr, addr + size - 1);
-> 
-> gcc moves unlikely paths of foo() into foo.cold, which has no fentry call.
-> An instance in foo.cold is skipped, though foo() is traceable.
-> With the strict flag from patch 14 it fails the attach.
-> within_notrace_func() handles this case since
-> commit c7411a1a126f ("tracing/kprobe: Check whether the non-suffixed
-> symbol is notrace").
-> can we reuse it ?
-> 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] riscv: missing __force casts in percpu read/write cause sparse
+  warnings
+--
 
-yes, I think so, it's better
+commit 2b76c184196d497191f80e585d202ed8e0dcab37
+Author: Yunhui Cui <cuiyunhui@bytedance.com>
 
-thanks,
-jirak
+riscv: implement preemptible this_cpu read and write operations
+
+This commit implements preemptible RISC-V this_cpu_read_{1,2,4,8} and
+this_cpu_write_{1,2,4,8} operations using the recoverable per-CPU
+address handling instead of the generic fallbacks.
+
+> diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/per=
+cpu.h
+> index a5ceedc934b54..cd88618889494 100644
+> --- a/arch/riscv/include/asm/percpu.h
+> +++ b/arch/riscv/include/asm/percpu.h
+> @@ -176,7 +176,73 @@ __percpu_##name##_amo_case_##sz(void __percpu *pcp, =
+unsigned long val)	\
+>  	(TYPEOF_UNQUAL(*__pcp_ptr))op(__pcp_ptr, ##args);		\
+>  })
+> =20
+[ ... ]
+> +#define this_cpu_read_1(pcp)	_pcp_wrap_return(__percpu_read_8, pcp)
+> +#define this_cpu_read_2(pcp)	_pcp_wrap_return(__percpu_read_16, pcp)
+> +#define this_cpu_read_4(pcp)	_pcp_wrap_return(__percpu_read_32, pcp)
+> +
+> +#ifdef CONFIG_64BIT
+> +#define this_cpu_read_8(pcp)	_pcp_wrap_return(__percpu_read_64, pcp)
+> +#endif
+> +
+> +#define this_cpu_write_1(pcp, val)					\
+> +	_pcp_wrap(__percpu_write_8, pcp, (unsigned long)(val))
+> +#define this_cpu_write_2(pcp, val)					\
+> +	_pcp_wrap(__percpu_write_16, pcp, (unsigned long)(val))
+> +#define this_cpu_write_4(pcp, val)					\
+> +	_pcp_wrap(__percpu_write_32, pcp, (unsigned long)(val))
+> +
+> +#ifdef CONFIG_64BIT
+> +#define this_cpu_write_8(pcp, val)					\
+> +	_pcp_wrap(__percpu_write_64, pcp, (unsigned long)(val))
+> +#endif
+
+[Severity: Low]
+Do the casts in _pcp_wrap_return() and this_cpu_write_{1,2,4,8}() need
+__force to avoid sparse warnings?
+
+_pcp_wrap_return() casts the unsigned long from __percpu_read_*() to
+TYPEOF_UNQUAL(*__pcp_ptr) without __force.  Under sparse, this warns on
+address-space or __bitwise per-CPU variables, such as this_cpu_read()
+on void __iomem * sswi_cpu_regs in aclint_sswi_ipi_clear().
+
+Similarly, this_cpu_write_{1,2,4,8}() cast val to unsigned long without
+__force, stripping address-space or __bitwise qualifiers under sparse.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203135328.3299=
+0-1-cuiyunhui@bytedance.com?part=3D4
