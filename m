@@ -1,80 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318079;
-	b=nrQWmXM/CmtbfnyvPYgcJe2/w2hmeZwOyoQIdlgl5pMr5HSWePLmYou1KPPR4yD3o+bO
-	 XIvUhbVWKOFzbW7197wvNqGKLpZuzEftDDo+Mnf+0jiGNVBCXCGKfjUhugkRgnBrPS+Dy
-	 mVooFEc2W7F6Q9ePpU1K05L3JHPKgZRu+D489XQNKRDVuBUAll36NXjdTZl7K9hfnEEhq
-	 oRdbuy0qQxXaHmFNRhpKBInIPNOgthqEu0VMRmTa/OA8BHXGHR+I7mqB4nGAOWSEPP/3L
-	 Duz4GNeFSuHrLtWMgbu4jrhf/r4X3lUsJaltYpRJGWNIGazp+kYBvSqpmURvcGUtILQ==
+	t=1796318080;
+	b=vnPZflzj9aNOsf1UmEwHrT+7MhAsbi4nFXA8Ecasdv3iE4Stmqpr1z32mfNfjSyHSioD
+	 OH5OBzx0F/yfHtoR2WAX3rLGuKJ24Kf/bksQ7l9LImNS/WSqcBBu0EIwSibqUBorVvnjg
+	 W7yMCPuZZ2EVN9hMjDmbyHMBLck47TlG5UvwJdAHrbXX4maorjrUooe3NElgUR1yd/cOJ
+	 ABDzmBk9R5JxcW2/kWI7vClR/feELpzj5EZN8RE9FeNUR5WwQNdwuvDIDV5KgCqQ0ywzu
+	 WU3cuQ6vw0qGxRnrsF9WsG6O2a5y3DHoIl27BaE8QJ8fCJwk1yg3QtlIaUMZr5to2sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318080;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=jMZnkbEwXJbTBz3z5UQugDW/zlmSxMZGGFnTsvcMRXU=;
-	b=IMhNHAb/XpGv2laubZzQknkuldEWeJ9MsAk8EqnNdiVhfv+DhSEmh1bXcagBxdm2CiCo
-	 V6ytOhHM1mJaMneZ9dE4f+0Id/BANuQ4GAtv5XFaruhbiA3udPaIlRJ5v1pLPwUTkw5/a
-	 WGB+1QHx+sRULFag1sJLtnCCe6uB1+2Gp7d/hy3ikaVfOSZ8Sl3kzbHvm4KE0gUDQzzLL
-	 k2upXxxv9Ztcfic/5E59YpcTx08gBW3Utd52MbAVwhQZu/7dzFX18LVhKQiYYjvoDm5xF
-	 5CJdZvBsMf7+YwU5YpbCM4hIKDVlW3PNHWrrYvuBnVWzYwAUC39/1J9l0bfKfU8LiJA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ptALbWnfZUhoY+RBN6wBloUMXZj5aB4i8ZInlbdyIQ0=;
+	b=zDeqPNuTBQfdFPTPFZ5piwGhDDKSJMVdswArdZrPL+/8jBshEvcIxKg0J1xR8r3tsE5r
+	 LX0atM8ob5nIu+yvJdTVvFotzaFO/BTBd5mcuisGh/+sllI/emS+Rs9XSO+75+BBYzil8
+	 gJnY2Vl+r4GH9bY4huyDV+9wObkI/aXGhuCMXGPDPphFGr/REsQhCJuWPzayXiB4+WT5j
+	 unjWmRqGPnhzc0yPu6yk7+ETifNP6ZrwqCoOVER2ya/RfZ1UOCiBPh0pTa2mUCiALj0oK
+	 RNLSNs3stI6MR1+ya/KayXCXckv2Eje6YKgkLK+pzb4CtCcp6iVox5ozPEDCheN2pcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jra35D91;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qtp6TNQ7;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B27B606A322
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 17:14:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B27B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA76606A332
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 17:14:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CA76606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jra35D91
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-498f5fa5103so59129f8f.2
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 09:14:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qtp6TNQ7
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-491971ac844so75882f8f.2
+        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 09:14:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796318077; x=1796922877; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jMZnkbEwXJbTBz3z5UQugDW/zlmSxMZGGFnTsvcMRXU=;
-        b=Jra35D91FDPAqr8A7d16EpNAWuH2oFaAkenSZFvBStjnbAAfmtQXM6K0x5wXLzIQuZ
-         UVEU+7zBBWUBZwHUClg7MYkM+XN8Woqrxt4FJTaT08A6nf9wNFHzq9lH7rU2CCVGWRP9
-         tIbViMk9jXTT8xwaCgvtfDBLkiKWdc+EESL/ggiI1/1cHtGq70+VUH392V3L2CJtexW5
-         sfwiRlUCwl+Fh80g9MS/Bp2lUsv4j+sVw6yVr2QFry6QTrfKNT+VW5FycZy9J2QNyAKv
-         /s4gVwz+GfFVslxfq7PbeH1Scat2dO0LRJTMvlnCHz29jDioZkezinaqTGXWCXks22bX
-         7nGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796318077; x=1796922877;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796318079; x=1796922879; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jMZnkbEwXJbTBz3z5UQugDW/zlmSxMZGGFnTsvcMRXU=;
-        b=gqFNpLIfCiJMDoADW52OVZqyfEGByGRbHpsagiHtA7TPhWOseF5NNOJwkq24VTylnl
-         IX9DzapmzRI+3+RsS32jsm1LqoGXKGXEdGXhCFuA1gdFdLKqsxDJbfuWucuiK0JvroPR
-         D2imOkhaAMyreADsutFhw59BmCw6wfCd73QQ1o4jhukCEI47glqrImKWw7KsdjRHDLv5
-         BtxahA43IeQEn5h2LsLG3Rk22aWm8wqyEjIQgXAXKTYc3VYk2/Wotwh1WNRLskVZFd3g
-         2cGcPA8v3iXH8to3JVzLgIOPRHUBTD/EEkjUn8zakxCrkAtfQLTzlcNC0QNaNi54X7nP
-         WXqw==
-X-Gm-Message-State: APuU4Z9uIjBFgZOt8VAXHb3S0FOvAg8JTYOeVBb46xi6akGkTR0N2PTN
-	w3VS5ZaNfa/UP7CvnztC4zMUMkmL5yJj6oKWcpmvkQAc2olMr7aSo1/ykW3T9Bed
-X-Gm-Gg: AZFdTZff0FdU6bHaFTel1Phr7KhlFJsS4ugPUHblWS6BTbSAoKhteN1zyvEZ8X+ytNO
-	0pRrnwXcxzm/5nAaa5fMJRrhrPXadF7es6xl6UZ5A1QilfzWjIcuKsCX9P4ZN101nSfYsolt8qS
-	7c8w/PycGOJ99TT0GiqOmpYoLRSy85TpAe+WTKm1U8+jNu/FTUv9azB2TIHF9wyP++Otnv+sMul
-	IihnmVKwBeT0b8J48737uW4AvDeBTlc7jZPvn+pQwFBqU5sHFJPpCLVxISHrLNBoXAueG1FM+4h
-	ez+ZGM4HS31G56u06zpOHWFLewm5VNWNu/iQoQjpWtKnXqx9tSacLn6De3eZNVx4x1yfZyMVolT
-	w/FxMZ1o7U78YCMfV0plIaqT004sZZHsm7x6Mk2/8pEh/yHick7Qh4gDPkj5GCocJkpEN1PZN3p
-	s3gLn1csMUQKuCYdWGFJ8dEUSrPkpPXXRKpstMSC5AzDk8d9wwkZwEDZQaBkBdIQiEhPWxXdpeb
-	AFewfH7RCPUVsb+xM1ii9eVEKriPmUuwhaJGXgt5zgGdmPpqFlT83tvDPi0SuezUKG9eOlhSkn7
-	NENWJaAE+iVNoYaacJMWNvmD15apbqWm97HULukGMskmsVw=
-X-Received: by 2002:a05:600c:a117:b0:4bb:a5e1:7497 with SMTP id 5b1f17b1804b1-4bba5e18d83mr431893165e9.32.1796318077340;
-        Thu, 03 Dec 2026 09:14:37 -0800 (PST)
+        bh=ptALbWnfZUhoY+RBN6wBloUMXZj5aB4i8ZInlbdyIQ0=;
+        b=Qtp6TNQ7NKlM7Cpc9wbkqQnuoQHismhS+hPzwDMPcHLhukNjxoDul80d+XUjIwxHIc
+         MDrM2TJ338iX59YwZlVR2Hm/HYwY7IuAAP/40p3HtAkkZsUFTIWS32VM2EdSF0qxTCYs
+         /y5pSlgomwKUevM8kErYdPZIdu800DsVeiCF6gyvfzkA/lk7PI5+6gOdeHuNHw6XkBmi
+         C3t+5/TJPfNtPpv5wRPfJzPvMiM3MtsTJDYyZ/77fMaBPn+4FdqJz9WFuaJ5KWZEiuMP
+         zHiB2dA7rv0X98Swy9rgjJa7RWnM37WwcimpFtxIWB37U1NN0+geYCs/VM8cYH+pZw8h
+         /ZXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796318079; x=1796922879;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ptALbWnfZUhoY+RBN6wBloUMXZj5aB4i8ZInlbdyIQ0=;
+        b=eXA5PHw7MWRON/5LAcx67FHYcLwuc11yK8PafKfMRkcTkc/Z33lKi6NnkyXvpBhLvk
+         AH50RZHtFrHgYZIMK0sgUg+YB19RP06ADRuozzOUrxHldrToyZHKPhiKTMNAigPDYplU
+         ePrx5zl0wzb3l0+ipvk3Pj1/z0b5MPCDBDycUu/pvUmB0gFntuA+B7fuXYiW0XonG4jy
+         eCflTL48YpSsN1Y2fbvxIQERDs6fwzOdbc/xKzymUPubbQAVfv+VWrIl0bAa8WLt3vdU
+         FE1fcztwihHrlZAQIAlYTDdT5r+b5pPX2W7zCshr9xZWQbNzP+c7UBiLKREy0KmBmEch
+         8Cqw==
+X-Gm-Message-State: APuU4Z9g/rQWccs/BwzWvJDHTrwbGzwO6i5aNZxNQcwwt3KqyvhhWgkP
+	gZTwbqOr4izIEF7+GDKzEJQi2nPcWZnFEGw/nD0tjMD0YJ4evsLSB5JP+IZD5vo6
+X-Gm-Gg: AZFdTZf0dxol9zyjEucZFPO3qzmcYMVLlTejEucwjvrfcfLU6DGkrM8P0OVAKuFQfqk
+	MdfqwMAcjKupuaJooACCmpKM/4aiJzSeaCb6nrJG8XVLzbeUKomDJ5D3Jl4QrVD+8BkPKHfpaB+
+	vq0L6O8sIOyuk1gwqYgQ30HvAbyoXMI71Yjvge0rPlbmVwSo8RyeGcvfRX3CvvVqlip31161DMN
+	jjGt9PS0PrW2T25wIN2p1bkR8+Yc5GblUWnDXpiB9+LWJVri1QLjYnT8nwfsni0t2hcoFLWo43j
+	94QoJRLHZs8NPApZVdi5n0ypGA57wOifpGxq6ZoCpdTzXj7HZ9VuFaACT2dmdvV58lbG6gCt6ie
+	nkSWrXos/FLfBWlIHQdUsubnAjxeNObz2sgE+9Ansp+cv8G93ajR+z2zRqrM059SaSx4CgPKsJ4
+	7VokA4I/Q6iGs+lFD6fJtZ1+Rqvd2TSpLHH5q3fEhGlM4Gw6JKCIPt9W5ogASrXeXR5TRtqu+bp
+	bJRYcI7QdVB3z3L+QgUG69BeWW8MnNdBc04ACVCJp9vSCykDS05J+MSAPApJERfn/K+OjZKfHVS
+	6YGsijdqtnX9Lpv2eDIBFV1DA4W3NFO/LFTqK/hYjl0h1/5QNkelkk2qzrIU9oy8Mr3F
+X-Received: by 2002:a05:600c:4e16:b0:4bb:69b2:d3df with SMTP id 5b1f17b1804b1-4bb88813024mr869941465e9.25.1796318078518;
+        Thu, 03 Dec 2026 09:14:38 -0800 (PST)
 Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9067846esm906409615e9.4.2026.12.03.09.14.36
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9067846esm906409615e9.4.2026.12.03.09.14.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:14:36 -0800 (PST)
+        Thu, 03 Dec 2026 09:14:38 -0800 (PST)
 From: Anton Protopopov <a.s.protopopov@gmail.com>
 To: bpf@vger.kernel.org,
 	Alexei Starovoitov <ast@kernel.org>,
@@ -91,10 +93,12 @@ To: bpf@vger.kernel.org,
 	John Fastabend <john.fastabend@gmail.com>,
 	Viktor Malik <vmalik@redhat.com>
 Cc: Anton Protopopov <a.s.protopopov@gmail.com>
-Subject: [PATCH v1 bpf-next 0/4] bpf: Refuse the vmlinux prototype for a module function
-Date: Thu,  3 Dec 2026 17:26:11 +0000
-Message-ID: <20261203172617.1137735-1-a.s.protopopov@gmail.com>
+Subject: [PATCH v1 bpf-next 1/4] bpf: Refuse the vmlinux prototype for a module function
+Date: Thu,  3 Dec 2026 17:26:12 +0000
+Message-ID: <20261203172617.1137735-2-a.s.protopopov@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261203172617.1137735-1-a.s.protopopov@gmail.com>
+References: <20261203172617.1137735-1-a.s.protopopov@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -106,74 +110,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A tracing program can be loaded with the BTF of a module and the ID
-of a vmlinux function. The kernel then attaches it to the module
-function but with the vmlinux prototype. If the two prototypes differ
-the program reads the arguments as wrong types. Even worse, if the
-module function takes more arguments the trampoline doesn't save
-them. A tracing multi link has the same problem with its IDs.
-And libbpf makes such pairs itself for "fentry/mod:func" and for
-module globs, since it searches the types of vmlinux first.
+A program can be loaded with the BTF of a module and the ID of a
+vmlinux function. It then attaches to the function of the same name
+in the module, but with the prototype of the vmlinux one. When the
+two prototypes differ, the program reads the arguments as wrong
+types. And if the module function takes more arguments, the
+trampoline doesn't save them, so the BPF programs can clobber them.
 
-Patches 1 and 2 refuse the ID of a vmlinux function with the BTF of a
-module if the module has its own function of that name. This is
-checked at load and at the creation of a tracing multi link. Patch 3
-makes libbpf look up the functions of a module first. Patch 4 tests
-the kernel and libbpf.
+Refuse the ID of a vmlinux function with the BTF of a module when
+the module has its own function of that name, which might have
+another prototype. A module function of the same prototype usually
+has no ID of its own, as the dedup of BTF merges it into the vmlinux
+one, and is still attached to with the vmlinux ID.
 
-A simpler check "with the BTF of a module the ID must be a module
-type" doesn't work, because pahole and resolve_btfids dedup the BTF
-of a module against vmlinux and a module function with the name and
-the prototype of a vmlinux function is merged into the vmlinux FUNC.
-The vmlinux ID is then the only way to attach to it. Some selftests
-rely on this.
+Fixes: 290248a5b7d8 ("bpf: Allow to specify kernel module BTFs when attaching BPF programs")
+Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+---
+ include/linux/btf.h  |  2 ++
+ kernel/bpf/btf.c     | 40 ++++++++++++++++++++++++++++++++--------
+ kernel/bpf/syscall.c | 14 ++++++++++++++
+ 3 files changed, 48 insertions(+), 8 deletions(-)
 
-One case stays open: a module function which pahole leaves out of
-BTF and which has the name of a vmlinux function of another
-prototype. pahole drops a function whose prototype doesn't match how
-it is compiled or whose name has several prototypes in the module.
-Its symbol is still in kallsyms and the module has no FUNC to tell it
-by, so the kernel takes the vmlinux ID and uses the wrong prototype.
-
-And one case which worked before is now refused: a caller which
-passes the vmlinux ID while the module has its own FUNC of a
-compatible prototype, e.g. one with other parameter names, which
-dedup doesn't merge. libbpf with patch 3 picks the module's own ID.
-Other loaders have to do the same. Such functions are rare. In a
-stock Ubuntu 7.0 arm64 kernel six module functions have their own
-FUNC with the name of a vmlinux function. Four of them have another
-prototype and are the bug which patches 1 and 2 fix. Only two,
-ghash_setkey() and ghash_update() of ghash_ce, differ just in
-parameter names.
-
-Both cases go away if btf__dedup() stops merging the FUNCs of a
-module into the FUNCs of vmlinux. A FUNC stands for a symbol of one
-object, so the two aren't the same type even when they look equal.
-Then the kernel can refuse any vmlinux function ID with the BTF of a
-module. This needs a change in btf__dedup() for split BTF and a
-pahole which picks it up. I'm looking for comments on whether this
-follow-up is ok.
-
-Patches 1-3 have Fixes tags, however the bug is old and needs CAP_BPF
-and CAP_PERFMON, so I am sending this to bpf-next.
-
-Anton Protopopov (4):
-  bpf: Refuse the vmlinux prototype for a module function
-  bpf: Refuse the vmlinux prototype for a module function in multi links
-  libbpf: Look up the functions of a module first
-  selftests/bpf: Test a vmlinux function ID with the BTF of a module
-
- include/linux/btf.h                           |  2 +
- kernel/bpf/btf.c                              | 40 ++++++--
- kernel/bpf/syscall.c                          | 14 +++
- kernel/bpf/verifier.c                         |  6 ++
- tools/lib/bpf/libbpf.c                        | 73 +++++++++-----
- .../selftests/bpf/prog_tests/module_attach.c  | 11 +++
- .../bpf/prog_tests/module_fentry_shadow.c     | 96 +++++++++++++++++--
- .../selftests/bpf/progs/test_module_attach.c  | 16 ++++
- .../selftests/bpf/test_kmods/bpf_testmod.c    | 10 ++
- 9 files changed, 230 insertions(+), 38 deletions(-)
-
+diff --git a/include/linux/btf.h b/include/linux/btf.h
+index 6014282feacb..d82efac8a4d0 100644
+--- a/include/linux/btf.h
++++ b/include/linux/btf.h
+@@ -254,6 +254,8 @@ int btf_check_and_fixup_fields(const struct btf *btf, struct btf_record *rec);
+ bool btf_type_is_void(const struct btf_type *t);
+ bool btf_type_is_arena_ptr(const struct btf *btf, const struct btf_type *t);
+ s32 btf_find_by_name_kind(const struct btf *btf, const char *name, u8 kind);
++bool btf_is_base_func(const struct btf *btf, u32 id);
++bool btf_has_own_func(const struct btf *btf, u32 id);
+ s32 bpf_find_btf_id(const char *name, u32 kind, struct btf **btf_p);
+ struct btf *btf_get_module_btf(const struct module *module);
+ __u32 btf_relocate_id(const struct btf *btf, __u32 id);
+diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+index 3597ba1b5594..12cf8b9c7d3c 100644
+--- a/kernel/bpf/btf.c
++++ b/kernel/bpf/btf.c
+@@ -664,19 +664,13 @@ static s32 btf_find_by_name_kind_bsearch(const struct btf *btf, const char *name
+ 	return btf_nr_types(btf);
+ }
+ 
+-s32 btf_find_by_name_kind(const struct btf *btf, const char *name, u8 kind)
++/* Look up only the types of btf, not of its base */
++static s32 btf_find_by_name_kind_own(const struct btf *btf, const char *name, u8 kind)
+ {
+-	const struct btf *base_btf = btf_base_btf(btf);
+ 	const struct btf_type *t;
+ 	const char *tname;
+ 	s32 id, total;
+ 
+-	if (base_btf) {
+-		id = btf_find_by_name_kind(base_btf, name, kind);
+-		if (id > 0)
+-			return id;
+-	}
+-
+ 	total = btf_nr_types(btf);
+ 	if (btf->named_start_id > 0 && name[0]) {
+ 		id = btf_find_by_name_kind_bsearch(btf, name);
+@@ -707,6 +701,36 @@ s32 btf_find_by_name_kind(const struct btf *btf, const char *name, u8 kind)
+ 	return -ENOENT;
+ }
+ 
++s32 btf_find_by_name_kind(const struct btf *btf, const char *name, u8 kind)
++{
++	const struct btf *base_btf = btf_base_btf(btf);
++	s32 id;
++
++	if (base_btf) {
++		id = btf_find_by_name_kind(base_btf, name, kind);
++		if (id > 0)
++			return id;
++	}
++
++	return btf_find_by_name_kind_own(btf, name, kind);
++}
++
++/* Whether id is a function of the base of the split btf */
++bool btf_is_base_func(const struct btf *btf, u32 id)
++{
++	return btf->base_btf && id < btf->start_id &&
++	       btf_type_is_func(btf_type_by_id(btf, id));
++}
++
++/* Whether btf has a function of its own with the name of the type id */
++bool btf_has_own_func(const struct btf *btf, u32 id)
++{
++	const struct btf_type *t = btf_type_by_id(btf, id);
++
++	return t && btf_find_by_name_kind_own(btf, btf_name_by_offset(btf, t->name_off),
++					      BTF_KIND_FUNC) > 0;
++}
++
+ s32 bpf_find_btf_id(const char *name, u32 kind, struct btf **btf_p)
+ {
+ 	struct btf *btf;
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index b9cd3d50dee5..e0a04f64f2b1 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -3069,6 +3069,20 @@ static struct bpf_prog *bpf_prog_alloc_attr(union bpf_attr *attr, bpfptr_t uattr
+ 					goto put_token;
+ 				}
+ 			}
++			/*
++			 * The target is looked up by name in the module, so a vmlinux
++			 * function might have the wrong prototype for it. Take it only
++			 * if the module has no function of its own of that name: the
++			 * dedup of BTF merges a module function into the vmlinux one
++			 * of the same prototype.
++			 */
++			if (btf_is_module(attach_btf) &&
++			    btf_is_base_func(attach_btf, attach_btf_id) &&
++			    btf_has_own_func(attach_btf, attach_btf_id)) {
++				btf_put(attach_btf);
++				err = -EINVAL;
++				goto put_token;
++			}
+ 		} else if (dst_prog->aux->is_entry &&
+ 			   dst_prog->aux->func_info[0].type_id != attr->attach_btf_id) {
+ 			/* what an entry calls is a function of its owner */
 -- 
 2.43.0
 
