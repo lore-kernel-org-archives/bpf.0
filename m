@@ -1,101 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269243;
-	b=AF62iZziPOUnWroo82XYcLvO26vVUlQ40e5UqqKPb/1epg+WQUuNzL7OxCIl42JDjj2F
-	 rWAuh4b2Q76ZNREZ+W8ZZwI1/xwi99WId3BGVfTibJ0xcuNAbNH4iLyoBvDH2uR5NRxr5
-	 A9VAENH/rCu7MBx7Lnz+X0YGJOTGa81mPPT5N/gNTBIoWN77hW9xUORszSNSTNSD5PN5O
-	 GMd9nQ/QoQ5yGDOVz8AnIa3KQeez2rP1rUlwILn563Wosznq5m4/eCKDMBWCAzqfanKlR
-	 5tzDxCSCsnVJKz+v1qganulB+de+utwLKcyWU3XXPbi8bLowpv4IRj9I4BWt4gdXHGw==
+	t=1796269389;
+	b=S9RB4rggAl8PmoTunH94ofKfHdQI2wUteRfNLnSo5HXW/eYuiYzx0tRjjXj37VJnVcYm
+	 iR27beEA3DqgWA3rQXqFfXbpIWEyaseXXtssPJV5Jr5H4+B2WBtHzV+ZG1R2FF7Zgo1by
+	 WXReQ5orzPgV6qRJOoAak4KExQz3cTnJ2gnTbcWmUkvpSw5R9EIKRE2HHp8y/BvZ2mhgh
+	 8kJqzSrtIVckufTNbx5DH1NyWarfUsjIxzru3OMRVhMvLLANIaI5OvNugrnWyFwJl87yZ
+	 b5KZ63V1l4We1Lv1lhJx31PYuRlqIBV1zArIHjqRHbVuWS6ypxwN12IX/TdLo5NS+LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269389;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=jquPJ/w8RfUDB0myR6zUJoSTqPAosGY2BIKv0JnDbe0=;
-	b=A6Iue3Jia8Fjd5lMFNbLt6xgTwm2SK3Pj8+jWxMDBkPo+jCIO8PDX5wqs/yYTpf+w/VQ
-	 cz0Wfhc2m3x9wEMX2L1OaY2lhT7jWEyG1IBpCO35z/Ao384kMYkWRw3jTLKp17+gjRJ7e
-	 0zQJytGI5Km8yik4OvfrK4dLaUENRpEbYIrU6eGXYhK2dn7iKIm7EnYQssaAKRR2k2ZHq
-	 pTVqdwhmwM6f4r/tuIDhffnJbNB3USrI6cbMqeABrsFmd/OG5JoUf72C2btgclzMsXQFq
-	 rVyfqwZk5zpRT6KDOB/QglnSJ2D69oIMmqPTu5Bnb/HMUpahsoCe4D3oect0zmhz2rg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
+	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=SHpqLzNfw6i6HICnZ+Yem4GiuKVjDLZ4Ov6v30+rm3A=;
+	b=rQrGoiB0AepmfyUdIVn8ze7y1KyLFgv1LOhW7Q/54SKyUMz5uuF+fgBdPTbGvY/yiOER
+	 g+QsuQ58MO5Mh2A/gTK4ZMgka88Kfw9c4v4R4os5z3gwjed8lhoPnoWn0qtSFeYLkh03q
+	 wnlVi44hJYetOcNlK8iClTLxIp6CWG3BNmnOVJ74it71iNII5oJRjTgUBfEXWYsulXFnU
+	 DW+V/8vgQdvIomJkInKoUwlCI6Ky+Nig9qC6/fA46Nn3M0FFCHbuYTgIhkyHNxxGdIVv2
+	 ryFrODVRF3fV0kRcyZWUC7sYMO2R0+Mr/8/X8eCmHqlzlbORnLHSucT3yCVA1j4Vq5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YOzUe6pj;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZ0MYUMb;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2431606A32C
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 03:40:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2431606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20850606A322
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 03:43:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20850606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YOzUe6pj
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso8269058a12.0
-        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 19:40:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZ0MYUMb
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f046b0adc0so81588695ad.1
+        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 19:43:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796269242; x=1796874042; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796269388; x=1796874188; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:references:in-reply-to:to
          :from:subject:cc:message-id:date:content-type:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=jquPJ/w8RfUDB0myR6zUJoSTqPAosGY2BIKv0JnDbe0=;
-        b=YOzUe6pjdHYWGb4hRvpqcKrW9BGSHFRhctpj38iEFhsbpHjNixXjE4vhzi0wOHVy9c
-         qgVry78v5LqWL2GXkOVlKTmM1j6+9HXeRLlK6xui+37cNzk+8xCFEbzHz99Uale+2AgF
-         ds3BWlQVyRquwCKerNf2+3s5l5BCKA2eBXfopD6A3hLm6L2bgOMiwiKi7r9YGkZa6e47
-         mvvna/kDoLBRkTcK3/JQI44lTxPFSOjbK6SM7AzKZ570oIuJtfQUAvPdCU24FoH/sH04
-         RsN2hAls5QrN8vUheGcYq0QidoZMbIVVyFig2F5100rQEefYzAKoujLMxXN5/GhX4c9S
-         XQpA==
+        bh=SHpqLzNfw6i6HICnZ+Yem4GiuKVjDLZ4Ov6v30+rm3A=;
+        b=KZ0MYUMb60Xln/Kq8pOo/5hoE9QM2u0a/ftOhXUZ36Aj07F5Ar17eezV97cKjBpa/3
+         W+VlXTQZ8LbUtiqs0K6aC2V6+vdBH0Rjp5SV19tPQtsydsKRmx9niXzekK3rsiHgaVg0
+         M0v2Pi7oNREApqMl7cHfrYpxIi5tZfS2vV38nkBQC960j2wl8vZeldrw7PiaDllngOQ/
+         48bVMqkPoCAX9/UPjcxosR+tPDdYPxNj0LWxCJnDoqBKx7wVVw6OPENBs1QogfsCGs93
+         fcUKqV+RMTEKBnQYBmSLGIug3OGBNOVz53uBFSVCCOt5YA/SztVUWDJgD1b6gPE8lhLS
+         ubKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796269242; x=1796874042;
+        d=1e100.net; s=20260707; t=1796269388; x=1796874188;
         h=mime-version:content-transfer-encoding:references:in-reply-to:to
          :from:subject:cc:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jquPJ/w8RfUDB0myR6zUJoSTqPAosGY2BIKv0JnDbe0=;
-        b=0CZVYLVpGN+/Sb9ctncK2I9a0GP+LjXZV6nm+MZ+D6bkQMnFhEkkp1iygquP/8r5pc
-         WskDwWd7KR2YSUA6WAKhIaE9GHQYe36g+vwLEn3sFht2HrD3dK/O6xgjOex5lpgFeN4R
-         31IJrRUL8qLVsleApN4IdftPUM5VEAVG0hcety/WhVMRwMuew5gvCw6ytspQeKHCp46e
-         BDssOb9YS0ApNVntQVFshf8L8QWgAud0Upj5p54WOC8hq5NyeQ4yBdMfqun01z0StGzk
-         oUMje+UfTDJ7GsQbgtE0r0bOyRdNyaQsqj4C8f1iwWMeDQcWoSP9/MgBGa/aN7TFp+4a
-         +Vuw==
-X-Forwarded-Encrypted: i=1; AL+hErEVelyJUN/krN4ci+aCK68GYYZ12RawDSey9UeZGFjzuWtrRZX/6v5un85idjm48X2O2rQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/QjfuewfAw1p2Bx0gCAwWDFDuQZRzUhyxh+hMuvL3RX1/ijp1n
-	l7YHRypJbGztRrJj9gH4KEfoJvL3FnwH15EocUKc9LjO2NkXZVRPwLgY
-X-Gm-Gg: AZFdTZceVNhhL+HQoDS9PUFDnjnFo/VRaFW3tAbAGhPyOW3BB7M5w35ehJj9rPgxSeI
-	cNQ5diA3JTrj9xW+SgQYqoA/zMtXEKocPcbq3GuzL00d7Qe5cHZz9dymEkhrPIKypwf9lz0Jn/V
-	PIH8kSW5tgmNgO+T6x1JGkHRdO+nGEch+cs3F2ECcUwBGQV69Hh1t+ii5nY1v4O9TYdY+4Sb5bX
-	SgMXDhoWml/o1j35GkRQlInXMMZek4Aibh79o11mUZgUrpgmqundQRiYLpy5dqYDHRVFotrvjnT
-	BnxozbsrXQqVlBS3Hfh9hqN4tD8mcpogGBbWBr0UBu9JniMvpqZUfOgHBbyoEvYQsjSkkH9QU6+
-	riciH3dM/04ENKq9GqRrebwDoImuPJGS5nPPxvHT8A3bg1hEFu0ywHcMthQ54SYLK/DAy8ftRjV
-	xyiegWUCrVtYga79zKg4AjwDshvq86S8rEPbKWn9o5A30qGtjsfGaXcTrjia0btd4tn0u5H7C1R
-	oBzkV49RU4BByOapkfSZLZvFouVJfkbKTrjjnF0pOx+bz1/ydbENjAEDFQJtlwlRC3QgyVzP6z7
-	j2OyMF+2j0mGTFAFCcQTIXVso5vvST4Ld1V/ZoOEkkOnQbbClx2Sc5JS4qnDUI9+Z5rcx6sbMz4
-	wHQPlV/Pm5jIH9/IYXEyFbSx88UJOwO8CtA==
-X-Received: by 2002:a17:90b:17cb:b0:3b1:3598:f881 with SMTP id 98e67ed59e1d1-3b41cb20b9amr44375467a91.53.1796269241565;
-        Wed, 02 Dec 2026 19:40:41 -0800 (PST)
-Received: from localhost ([153.61.198.246])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d02ba46sm22199456a12.21.2026.12.02.19.40.40
+        bh=SHpqLzNfw6i6HICnZ+Yem4GiuKVjDLZ4Ov6v30+rm3A=;
+        b=N5bqDQ3RnNFkVega+s3yoEb1Fx/OPH2LeB9zsZUVWUgQlE9wbD2jDWx1k27fyBg345
+         Advz8cQH3GEgXxTznBAPOSYBBbt6aQReAEJgev47kXi1C+VgQULj6AqKmEzOV7hzobxX
+         Xskiw9LBVKFt9FFOwG6EUFt9CuCUBoRpXNCyLFk+dd7JK1gp55uE6pxwpyV2F/9a0KVj
+         M/bhhy/vorF0hke+4m06861Qxn+90qlXahWtyATfTGOvpJfi2TAfSqVHKRj1kyR/ogai
+         dUurI/50aI0FiT0OEbogbpMRCxN5KxTO49dY6my9a4PnW4pEZXZRPBFVG1Y30efgD5cn
+         U/Pw==
+X-Gm-Message-State: APuU4Z/apg0E07fln6jUjeY5HjQgXFomh+TzjDVca5Nns9/G79xl1xJb
+	jIqatkqUzOAepT17CcJaOyuPtitWgHFYHCzTByKrSb0Ai3WXf+jpyj/QVfkqYg==
+X-Gm-Gg: AZFdTZdhY+5m40/EVONUu+C3rQukV9wepEjOVAKirK/Ba3dsdJ74uni0jX0TT8pn0nS
+	xsYEAUBx/pzIdMl+lz2RriOx3T8ouSNuvrlW9QCqTy66PUli5k8HdPSG1LWkO7qlquUZrsCsRaL
+	wxoRvCSn1162RLgjQ/HK/TfJNPq7pPDM+7tfE58BMgelnk+cFAaxH/qsUWsToeknWkNpCYzlmIX
+	4Iij+LF2oBhFhqq+ZufxgAoeA8/kLVM2ajGwVvZs+/oUqvHbnog8wIbLzvMwoOmsrBVPEx9VwnU
+	RemqcU7CLEA5aL4Z5RAYHg8se6ggcaDuR+taHNtsaIK4PHSOZaMr79ha+gpIDGDflgcBKNt6ybX
+	aBWBb0Qz+nsN5ZkKrQbZS1AEyFUYCtUdOYuHsWmyMhrrOIMLigIRB//louE+4J8dbahgoA0FVcz
+	Fj37JvQ/sFACnKg8jNB1ZcyiAbLJWEKQV0W/fPzw1H47FXioDq/R9eomCbz04cPS1g9od8I8IhI
+	OGtaiSAg1oAMRWxd4PWQWih3pd2eKa0a0Fmy6wCoT/fh+1VRHRfc0nK+dTeAxmJqCEywcbyYBQh
+	O2m4/xVtJLORw5gwEcQvXqagNB7QoPfKPrfGEIcLXqUWgfZRnm498U7RSoap3eFA/tDHAGncsLu
+	fS9OpECl9K+KKsBAy8JRxj+3NmmWvjO5hRw==
+X-Received: by 2002:a17:902:e847:b0:2e6:5ef:abe9 with SMTP id d9443c01a7336-2f03f151cf5mr358555755ad.37.1796269388018;
+        Wed, 02 Dec 2026 19:43:08 -0800 (PST)
+Received: from localhost ([153.61.198.248])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm174258895ad.69.2026.12.02.19.43.07
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 19:40:41 -0800 (PST)
+        Wed, 02 Dec 2026 19:43:07 -0800 (PST)
 Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 03:40:40 +0000
-Message-Id: <DNASAX68PUUX.3L29FR0XD30E4@gmail.com>
-Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "John Fastabend"
- <john.fastabend@gmail.com>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>
-Subject: Re: [PATCH bpf-next 3/3] bpf: Move branch predictor flush out of
- pack_mutex
+Date: Thu, 03 Dec 2026 03:43:07 +0000
+Message-Id: <DNASCSMUQWRU.2WUWIJPC7XBLX@gmail.com>
+Cc: <bpf@vger.kernel.org>
+Subject: Re: [PATCH] bpf: Bound the resizable hashtab batch buffers by
+ max_entries
 From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Xu Kuohai" <xukuohai@huaweicloud.com>, <bpf@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-In-Reply-To: <26a5c907d23cecb956f46f4bb07d229e85e6b907.1796223449.git.xukuohai@huawei.com>
-References: <cover.1796223449.git.xukuohai@huawei.com> <26a5c907d23cecb956f46f4bb07d229e85e6b907.1796223449.git.xukuohai@huawei.com>
+To: "Peng Hao" <flyingpenghao@gmail.com>, <andrii@kernel.org>
+In-Reply-To: <20261202053720.92474-1-flyingpeng@tencent.com>
+References: <20261202053720.92474-1-flyingpeng@tencent.com>
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -107,200 +100,56 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Wed, Dec 02, 2026 at 07:13 AM Xu Kuohai <xukuohai@huaweicloud.com> wrote:
-> With the flush moved out, packs can become dirty while it runs unlocked.
-> A flush therefore cannot blindly clear dirty flags. Instead, track a
-> global dirty and flush generation pair:
+On Tue, Dec 01, 2026 at 09:37 PM Peng Hao <flyingpenghao@gmail.com> wrote:
+> A batch never returns more than max_entries elements, so clamp the
+> buffer size to that. The regular hash map sizes its buffers by bucket
+> size instead, so it doesn't have this problem.
 
-> -		if (!pack->arch_flush_needed) {
-> +		if (!bpf_prog_pack_is_dirty(pack)) {
->  			/* Clean the stale dirty_map if the pack is clean */
->  			bitmap_zero(pack->dirty_map, BPF_PROG_CHUNK_COUNT);
+max_entries is not a useful bound for rhash.
+rhtab_map_alloc() accepts up to 1 << 31 and allocates nothing based on it.
+A large max_entries with few elements is what this map is for.
+One element in the map, 4K value, this patch applied:
 
-This is quite heavy and it takes back what patch 2 gains.
-One free during the flush keeps the whole dirty_map of the pack.
-Say pack_flush_seq is 4:
+  max_entries  count    max_count  result
+  -----------  -------  ---------  ------------------
+  1            65536    1          fixed
+  1048576      65536    65536      257 MB, as before
+  1048576      1048576  1048576    -ENOMEM, as before
 
-  cBPF alloc                     free in the same pack
-  count = pack->dirty_seq = 5
-  seq = pack_dirty_seq = 5
-  IBPB on all CPUs               is_dirty: 5 > 4, no bitmap_zero()
-                                 pack->dirty_seq = 6
-  pack_flush_seq = 5
-                                 is_dirty: 6 > 5, no bitmap_zero()
-                                 pack->dirty_seq = 7
-  next alloc, no clean area
-  count = 7, IBPB again
+It's not "never" either. rht_grow_above_max() runs under the bucket lock.
+Two CPUs insert into two buckets and both see nelems == 0.
+Then a map with max_entries == 1 has 2 elements.
 
-The wait for IPIs is preemptible, so the window can be long.
+> Fixes: 16b4d3e2fb24 ("bpf: Implement resizable hashmap basic functions")
 
-can we set dirty bits in alloc and clear them before IBPB ?
-cBPF allocs hold pack_flush_mutex, so they see clean bits only after IBPB.
-Frees and eBPF allocs don't wait for it.
-No need for generations, barriers, bpf_pack_find_area(), fallback_pack.
-A small cBPF alloc has to wait for a flush in flight though.
-eBPF is back to first fit, as before commit b72e29e0f7ee.
+Wrong tag. There are no batch ops in that commit. It's
+commit 818e00848227 ("bpf: Implement iteration ops for resizable hashtab")
+Pls cc Mykyta on respin.
 
-Against bpf-next, in place of patches 2 and 3. core.c builds, not booted:
+> +	/* A batch can't return more elements than the map can hold. */
+> +	max_count = min(max_count, map->max_entries);
 
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 3653a2e..27cf96c 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -1186,7 +1186,8 @@ int bpf_jit_add_poke_descriptor(struct bpf_prog *prog,
- struct bpf_prog_pack {
- 	struct list_head list;
- 	void *ptr;
--	bool arch_flush_needed;
-+	/* chunks that were in use since the last predictor flush */
-+	unsigned long *dirty_map;
- 	unsigned long bitmap[];
- };
+Use ht.nelems, like rhtab_map_mem_usage() does.
+Then the buffers follow what the map holds.
+A short batch is not new. The loop stops early on need_resched() today.
+More than 2 GB of real values in one batch is still -ENOMEM.
+
+On top of the patch. I built hashtab.c, not rhash.c, and ran nothing:
+
+diff --git a/kernel/bpf/hashtab.c b/kernel/bpf/hashtab.c
+index ce46faf..0ff2673 100644
+--- a/kernel/bpf/hashtab.c
++++ b/kernel/bpf/hashtab.c
+@@ -3503,8 +3503,8 @@ static int __rhtab_map_lookup_and_delete_batch(struct bpf_map *map,
+ 	if (put_user(0, &uattr->batch.count))
+ 		return -EFAULT;
  
-@@ -1209,6 +1210,12 @@ DEFINE_STATIC_KEY_FALSE(bpf_pred_flush_enabled);
- static DEFINE_MUTEX(pack_mutex);
- static LIST_HEAD(pack_list);
+-	/* A batch can't return more elements than the map can hold. */
+-	max_count = min(max_count, map->max_entries);
++	/* If the map grows after this point the next batch returns the rest. */
++	max_count = clamp_t(u32, atomic_read(&rhtab->ht.nelems), 1, max_count);
  
-+/*
-+ * Held by the readers of dirty_map. The map is cleaned before the flush,
-+ * so they have to wait until the flush is done. Nests outside of pack_mutex.
-+ */
-+static DEFINE_MUTEX(pack_flush_mutex);
-+
- /* PMD_SIZE is not available in some special config, e.g. ARCH=arm with
-  * CONFIG_MMU=n. Use PAGE_SIZE in these cases.
-  */
-@@ -1235,16 +1242,16 @@ static struct bpf_prog_pack *alloc_new_pack(bpf_jit_fill_hole_t bpf_fill_ill_ins
- 	struct bpf_prog_pack *pack;
- 	int err;
- 
--	pack = kzalloc_flex(*pack, bitmap, BITS_TO_LONGS(BPF_PROG_CHUNK_COUNT));
-+	pack = kzalloc_flex(*pack, bitmap, 2 * BITS_TO_LONGS(BPF_PROG_CHUNK_COUNT));
- 	if (!pack)
- 		return NULL;
-+	pack->dirty_map = pack->bitmap + BITS_TO_LONGS(BPF_PROG_CHUNK_COUNT);
- 	pack->ptr = bpf_jit_alloc_exec(BPF_PROG_PACK_SIZE);
- 	if (!pack->ptr)
- 		goto out;
- 	bitmap_zero(pack->bitmap, BPF_PROG_PACK_SIZE / BPF_PROG_CHUNK_SIZE);
-+	bitmap_fill(pack->dirty_map, BPF_PROG_CHUNK_COUNT);
- 
--	if (static_branch_unlikely(&bpf_pred_flush_enabled))
--		pack->arch_flush_needed = true;
- 	if (!bpf_jit_mem_is_rox()) {
- 		bpf_fill_ill_insns(pack->ptr, BPF_PROG_PACK_SIZE);
- 		set_vm_flush_reset_perms(pack->ptr);
-@@ -1264,11 +1271,16 @@ out:
- 
- void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool was_classic)
- {
-+	/* Flush only for cBPF as it may contain a crafted gadget */
-+	bool need_clean = was_classic && static_branch_unlikely(&bpf_pred_flush_enabled);
- 	unsigned int nbits = BPF_PROG_SIZE_TO_NBITS(size);
--	struct bpf_prog_pack *pack, *fallback_pack = NULL;
--	unsigned long pos, fallback_pos = 0;
-+	struct bpf_prog_pack *pack, *p;
-+	bool flush = false;
-+	unsigned long pos;
- 	void *ptr = NULL;
- 
-+	if (need_clean)
-+		mutex_lock(&pack_flush_mutex);
- 	mutex_lock(&pack_mutex);
- 	if (size > BPF_PROG_PACK_SIZE) {
- 		/*
-@@ -1277,7 +1289,7 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
- 		 * safe because cBPF programs (the unprivileged attack surface)
- 		 * are bounded well below a pack size.
- 		 */
--		if (was_classic && static_branch_unlikely(&bpf_pred_flush_enabled))
-+		if (need_clean)
- 			pr_warn_once("BPF: Predictors not flushed for allocations greater than BPF_PROG_PACK_SIZE\n");
- 		size = round_up(size, PAGE_SIZE);
- 		ptr = bpf_jit_alloc_exec(size);
-@@ -1295,32 +1307,20 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
- 		}
- 		goto out;
- 	}
-+	if (need_clean) {
-+		list_for_each_entry(pack, &pack_list, list) {
-+			pos = bitmap_find_next_zero_area(pack->dirty_map, BPF_PROG_CHUNK_COUNT,
-+							 0, nbits, 0);
-+			if (pos < BPF_PROG_CHUNK_COUNT)
-+				goto found_clean_area;
-+		}
-+	}
-+
- 	list_for_each_entry(pack, &pack_list, list) {
- 		pos = bitmap_find_next_zero_area(pack->bitmap, BPF_PROG_CHUNK_COUNT, 0,
- 						 nbits, 0);
--		if (pos >= BPF_PROG_CHUNK_COUNT)
--			continue;
--		/* Flush not enabled, use any pack */
--		if (!static_branch_unlikely(&bpf_pred_flush_enabled))
-+		if (pos < BPF_PROG_CHUNK_COUNT)
- 			goto found_free_area;
--		/*
--		 * cBPF reuse of a dirty pack triggers a flush, so prefer a
--		 * clean pack for cBPF. eBPF never flushes, so steer it to a
--		 * dirty pack and keep clean packs free for cBPF.
--		 */
--		if (was_classic ^ pack->arch_flush_needed)
--			goto found_free_area;
--		if (!fallback_pack) {
--			fallback_pack = pack;
--			fallback_pos = pos;
--		}
--	}
--
--	/* No preferred pack found */
--	if (fallback_pack) {
--		pack = fallback_pack;
--		pos = fallback_pos;
--		goto found_free_area;
- 	}
- 
- 	pack = alloc_new_pack(bpf_fill_ill_insns);
-@@ -1330,21 +1330,23 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
- 	pos = 0;
- 
- found_free_area:
--	/* Flush only for cBPF as it may contain a crafted gadget */
--	if (static_branch_unlikely(&bpf_pred_flush_enabled) &&
--	    pack->arch_flush_needed &&
--	    was_classic) {
--		struct bpf_prog_pack *p;
--
--		static_call_cond(bpf_arch_pred_flush)();
-+	if (need_clean) {
-+		/* The flush below covers all chunks that are free now */
- 		list_for_each_entry(p, &pack_list, list)
--			p->arch_flush_needed = false;
-+			bitmap_copy(p->dirty_map, p->bitmap, BPF_PROG_CHUNK_COUNT);
-+		flush = true;
- 	}
-+found_clean_area:
-+	bitmap_set(pack->dirty_map, pos, nbits);
- 	bitmap_set(pack->bitmap, pos, nbits);
- 	ptr = (void *)(pack->ptr) + (pos << BPF_PROG_CHUNK_SHIFT);
- 
- out:
- 	mutex_unlock(&pack_mutex);
-+	if (flush)
-+		static_call_cond(bpf_arch_pred_flush)();
-+	if (need_clean)
-+		mutex_unlock(&pack_flush_mutex);
- 	return ptr;
- }
- 
-@@ -1378,8 +1380,6 @@ void bpf_prog_pack_free(void *ptr, u32 size)
- 
- 	bitmap_clear(pack->bitmap, pos, nbits);
- 
--	if (static_branch_unlikely(&bpf_pred_flush_enabled))
--		pack->arch_flush_needed = true;
- 	if (bitmap_find_next_zero_area(pack->bitmap, BPF_PROG_CHUNK_COUNT, 0,
- 				       BPF_PROG_CHUNK_COUNT, 0) == 0) {
- 		list_del(&pack->list);
+ 	key_size = map->key_size;
+ 	value_size = map->value_size;
 
 pw-bot: cr
