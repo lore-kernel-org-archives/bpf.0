@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291843;
-	b=JCzpU+rAITmV+EFOlTT7IBWAtqizslDhxKn3Cjm6UYihTaJe1IGWu77jwYiAqb62fexk
-	 nAADJpe6l35RPUSu38BA07p5Kxx+O7rBYmUNcXVNPXlVdGZNq7jlFASoJSOF4J8yhn6Fn
-	 pEOMUke+ybZUMXEGyPrXr7ZrUjVfeUnkpa9XY6F+TuzeTxdEoasRkfB2HBx+aFhb+ZpJj
-	 SplbRAOKg/OUpRSafOKr4jD1jCAprLX4DCdPe89QwC50v1SdM+Z09Yob19Q069iA1/TEN
-	 xgmXWYndmBum50TI5f+BDEEY6DOoaFRzOWBB1TvFaz6lbIH/d73nlgntuPmooDzNu1A==
+	t=1796291836;
+	b=IVabBsPMihiA4rUD02uSIxv7Y21PnBFmjr8p/K+7r/HLjqSLKenRaiJXHn8BsE8yURfw
+	 IPzt4JWCKC39w5FinYT4FwK+/PsPZGzKSN+P37fjgWrzF70BV/IieD5spOEXhzPfTdlV9
+	 Ii8e3kLqhV8XaiiJvH4LqhbWrbtNooKoGgmGc3gFEG8wybTDGDGBSQQL7wzIgQupMwyLv
+	 bHD1kDXecSuIqd0EOXUY6xHbuRX/cMc1Vr0Qir9sKfv+/I5gKCKrUfRCu2WJ1x3HfXAdz
+	 phUQbb6dw/42wqBCRnc0xrt+EedZdB4hZibUvLS9KPO50nmhXGxEuxm7rkjYV0l5WPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291836;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=afqjaRYxkw8xtrF+SlE14S9cquJPrHkuMpepDIoV3Wk=;
-	b=0J6icYpp1VHxW4Z2PZjTPqUtaSRxuUpzE4e3EbiFv2VC1t+VHTtsfF3StMvcvVEkYVr0
-	 1u9vCWZKYPIQ26Oh7CH4oDMzUbfJaRfI8j86SU38lHV1kAM/Z6grvzYTDKWZ5SxHqqxTZ
-	 2AZYr4V/IKPC3AhaKKdzQlpSyHcUb+49Z4UBfd+W2m5n9oNlu4B9KW+65t33B0SwRfFs5
-	 MDWoG9/ZpgQRVPnEw3BcHQZ3rNKUehF4rVOEmU7GQg6fN5Yumli36bl2wIOSNcGZgFP52
-	 MCuyyrTF5erac+UA2C0l0D9tAODV7eIFjPjkn1Qx/7tjOED9G7G0DZMzIBgOcXsjevg==
+	bh=+u0eQGc8GCuxQbKeZrVqIHnCdu4OnmEEY7xNA9QC94E=;
+	b=Q2CrITPIJ2dhXg+ifpKzeoiBupcuRl6iF0TPiUqjAcYFjONHky+AblgkDl1PGK9fEFS5
+	 qEyFVvFeBNkMP+YVHeB3xt7XCGXxvnAM+6lyD7pQqVCihFuOifL457Kk52cz/ovAt44AC
+	 relFeSaaRutcAmVDpru7oaeOV3ol/uiMAeIJA8Rk6UzMJV+lnc4mmpDF7DLh43xiDxdCS
+	 Y2Q1dMmUG4AIYHmijbogrbRSYZqxed8dBxHNXpwR8lfzUw8E5+M8VUWhdyQuX6N62vo1N
+	 JIbu7rCeLe2dTezAJH89Vxj+37nAVHp5uWlLtUmaVTiQSTiFGBENv1yGinskhGYPeag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiD+EXsY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grQLOsA5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA880606A339;
-	Thu,  3 Dec 2026 09:57:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiD+EXsY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 880641F00898;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA24606A333;
 	Thu,  3 Dec 2026 09:57:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grQLOsA5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 190D41F00896;
+	Thu,  3 Dec 2026 09:57:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291842;
-	bh=afqjaRYxkw8xtrF+SlE14S9cquJPrHkuMpepDIoV3Wk=;
+	s=k20260515; t=1796291836;
+	bh=+u0eQGc8GCuxQbKeZrVqIHnCdu4OnmEEY7xNA9QC94E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eiD+EXsYqwMuGtrhX5TiV2X6hClrNyryPqGRHJq2rGXOGc7SnwYpirJKsj2uhpKSJ
-	 sZsKFbFiTuzcGIVlRmhMUR7Xb7UtFOO77YOwVthALjKTjUhHkgWVNGz53d1nWtVhpE
-	 TYoXccI9UR00iIdty84/tM0gOM46c2ckTAQUmwgSjMD3NFV8TGtnpKryHOxtydAi7G
-	 8oaFOsa+9h20K0RF57AB8Kwk8o0UnPXz3crZANhtKFnSAkfUGkyB4ryY6VCkoK0G3k
-	 RvrwGpLa0E99N1T2bc/a1xSHUvPmDX/G3tr+nca/B/ERyLhIh2irGvQD5ZPwHpwd+7
-	 3sgNZR0YfRYbg==
+	b=grQLOsA5cfPJPyd26w/7c1LV74MvPkR9BHi2j8rOvxqAmK38/5O2p9X05gkADrPa/
+	 yNCkPjNK24wF+KjdPbaj2Pc4QixQTqFYkPELoAgT0cOItlKJ85kkzjCGkOISZqz0iT
+	 /luKC9UlWgEUYr0AGD93GV3mr2Ia7xBzIjPUoKqP0WI5CUt6xbktE/K0NaVJMiLFIC
+	 uOCnXPE6ESGipBtmkSGoE3oKhZtem9gu/81t5HAwAGkOuTT03yPlJ16DDb5cVxtis8
+	 KpiWXStUyucxMR+iFoCeBAGX3Cz281lpon76xNQfu+UeX3hCuLrw8hObLmijG4RQ4k
+	 XuaFkM3pfu/ow==
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
 To: Magnus Karlsson <magnus.karlsson@intel.com>,
 	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
@@ -75,9 +75,9 @@ Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
 	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
 	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
 	Kurt Kanzenbach <kurt@linutronix.de>
-Subject: [PATCH net v3 3/4] intel: Copy the exact length of XSk packets to skbs
-Date: Thu,  3 Dec 2026 10:56:44 +0100
-Message-ID: <20261203095647.3448925-4-bjorn@kernel.org>
+Subject: [PATCH net v3 2/4] xdp: Size zero-copy skbs from the data, not the frame size
+Date: Thu,  3 Dec 2026 10:56:43 +0100
+Message-ID: <20261203095647.3448925-3-bjorn@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203095647.3448925-1-bjorn@kernel.org>
 References: <20261203095647.3448925-1-bjorn@kernel.org>
@@ -93,100 +93,124 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i40e, igb, igc and ixgbe copy an XSk zero-copy packet that the XDP
-program passes into a new skb, and round the length of the copy up to
-a multiple of 8 bytes. The copy then reads up to 7 bytes past the end
-of the data. When the data ends at the end of the last chunk of the
-UMEM, the read hits the guard page after the UMEM mapping and faults.
+xdp_build_skb_from_zc() gives the skb head the frame size of the XSk
+buffer, and the skb shared info takes the end of it. A device may fill
+a single-buffer XSk frame to its end, so a long packet overwrites the
+shared info of the new skb with packet data. With 2K chunks, no UMEM
+headroom and the default MTU, a 1514 byte frame that XDP passes on
+ice, idpf or gve needs 256 + 1514 + 320 = 2090 bytes and gets 2048.
+The sender controls up to 48 bytes of the shared info, its frag list
+among them. The last patch of this series lets multi-buffer pools and
+bpf_xdp_adjust_tail() reach the end of the frame as well.
 
-On i40e the device can already fill a single-buffer chunk to its end.
-The last patch of this series lets multi-buffer pools and
-bpf_xdp_adjust_tail() reach the end of a chunk on all four.
+The copies of the head and of the fragments also round the length up
+to 16 bytes, and read and write past the end of the data.
 
-Copy the exact length.
+Size the head from the data, and copy the exact length. Heads larger
+than a page come from kmalloc, not the page pool.
 
-Found by an AI code review agent in review of this series. Reproduced
-on igb in QEMU. An AF_XDP socket in zero copy with 4K chunks and only
-the last chunk of the UMEM in the FILL ring, and an XDP program that
-adds 4 bytes of metadata, grows the tail to the end of the chunk and
-passes the packet:
+Found again by an AI code review agent, and the 2K case by reading the
+code. Reproduced out of tree, with a test module and the AF_XDP
+page-pool RFC on fbnic in QEMU.
 
-  BUG: unable to handle page fault for address: ffa0000001048000
-  RIP: 0010:memcpy+0xc/0x30
-   igb_clean_rx_irq_zc+0x8a7/0x1520
-   igb_poll+0x1039/0x4f50
-
-With this patch the same test passes.
-
-Fixes: 6dba29537c0f ("i40e: respect metadata on XSK Rx to skb")
-Fixes: f322a620be69 ("ixgbe: respect metadata on XSK Rx to skb")
-Fixes: f9e61d365baf ("igc: don't reserve excessive XDP_PACKET_HEADROOM on XSK Rx to skb")
-Fixes: 2c6196013f84 ("igb: Add AF_XDP zero-copy Rx support")
+Reported-by: Clément Lecigne <clecigne@google.com>
+Link: https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.com/
+Fixes: 560d958c6c68 ("xsk: add generic XSk &xdp_buff -> skb conversion")
 Acked-by: Alexander Lobakin <aleksander.lobakin@intel.com>
 Signed-off-by: Björn Töpel <bjorn@kernel.org>
 ---
- drivers/net/ethernet/intel/i40e/i40e_xsk.c   | 3 +--
- drivers/net/ethernet/intel/igb/igb_xsk.c     | 3 +--
- drivers/net/ethernet/intel/igc/igc_main.c    | 3 +--
- drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c | 3 +--
- 4 files changed, 4 insertions(+), 8 deletions(-)
+ net/core/xdp.c | 40 ++++++++++++++++++++++++++++------------
+ 1 file changed, 28 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_xsk.c b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
-index 5f5f33b2a097..03dd949a16b5 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_xsk.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
-@@ -308,8 +308,7 @@ static struct sk_buff *i40e_construct_skb_zc(struct i40e_ring *rx_ring,
- 	if (unlikely(!skb))
+diff --git a/net/core/xdp.c b/net/core/xdp.c
+index 1d679e8fd649..33a6740b411f 100644
+--- a/net/core/xdp.c
++++ b/net/core/xdp.c
+@@ -709,7 +709,7 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
+ 		}
+ 
+ 		memcpy(page_address(page) + offset, skb_frag_address(frag),
+-		       LARGEST_ALIGN(len));
++		       len);
+ 		__skb_fill_page_desc_noacc(sinfo, i, page, offset, len);
+ 
+ 		tsize += truesize;
+@@ -723,6 +723,27 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
+ 	return true;
+ }
+ 
++static struct sk_buff *xdp_zc_alloc_head(struct page_pool *pp,
++					 struct net_device *dev, u32 size)
++{
++	u32 truesize = SKB_HEAD_ALIGN(size);
++	struct sk_buff *skb;
++	void *data;
++
++	if (truesize > PAGE_SIZE)
++		return __netdev_alloc_skb(dev, size, GFP_ATOMIC | __GFP_NOWARN);
++
++	data = page_pool_dev_alloc_va(pp, &truesize);
++	if (unlikely(!data))
++		return NULL;
++
++	skb = napi_build_skb(data, truesize);
++	if (unlikely(!skb))
++		page_pool_free_va(pp, data, true);
++
++	return skb;
++}
++
+ /**
+  * xdp_build_skb_from_zc - create an skb from XSk &xdp_buff
+  * @xdp: source XSk buff
+@@ -730,7 +751,8 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
+  * Similar to xdp_build_skb_from_buff(), but for XSk frames. Allocate an skb
+  * head, new buffer for the head, copy the data and initialize the skb fields.
+  * If there are frags, allocate new buffers for them and copy.
+- * Buffers are allocated from the system percpu pools to try recycling them.
++ * Buffers are allocated from the system percpu pools to try recycling them,
++ * except a head that does not fit into a page.
+  * If new skb was built successfully, @xdp is returned to XSk pool's freelist.
+  * On error, it remains untouched and the caller must take care of this.
+  *
+@@ -738,33 +760,27 @@ static noinline bool xdp_copy_frags_from_zc(struct sk_buff *skb,
+  */
+ struct sk_buff *xdp_build_skb_from_zc(struct xdp_buff *xdp)
+ {
++	u32 size = xdp->data_end - xdp->data_hard_start;
+ 	const struct xdp_rxq_info *rxq = xdp->rxq;
+ 	u32 len = xdp->data_end - xdp->data_meta;
+-	u32 truesize = xdp->frame_sz;
+ 	struct sk_buff *skb = NULL;
+ 	struct page_pool *pp;
+ 	int metalen;
+-	void *data;
+ 
+ 	if (!IS_ENABLED(CONFIG_PAGE_POOL))
+ 		return NULL;
+ 
+ 	local_lock_nested_bh(&system_page_pool.bh_lock);
+ 	pp = this_cpu_read(system_page_pool.pool);
+-	data = page_pool_dev_alloc_va(pp, &truesize);
+-	if (unlikely(!data))
+-		goto out;
+ 
+-	skb = napi_build_skb(data, truesize);
+-	if (unlikely(!skb)) {
+-		page_pool_free_va(pp, data, true);
++	skb = xdp_zc_alloc_head(pp, rxq->dev, size);
++	if (unlikely(!skb))
  		goto out;
+-	}
  
--	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
--	       ALIGN(totalsize, sizeof(long)));
-+	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
+ 	skb_mark_for_recycle(skb);
+ 	skb_reserve(skb, xdp->data_meta - xdp->data_hard_start);
  
- 	if (metasize) {
- 		skb_metadata_set(skb, metasize);
-diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
-index ce4a7b58cad2..aa00c36fe63f 100644
---- a/drivers/net/ethernet/intel/igb/igb_xsk.c
-+++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
-@@ -280,8 +280,7 @@ static struct sk_buff *igb_construct_skb_zc(struct igb_ring *rx_ring,
- 	if (timestamp)
- 		skb_hwtstamps(skb)->hwtstamp = timestamp;
+-	memcpy(__skb_put(skb, len), xdp->data_meta, LARGEST_ALIGN(len));
++	memcpy(__skb_put(skb, len), xdp->data_meta, len);
  
--	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
--	       ALIGN(totalsize, sizeof(long)));
-+	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
- 
- 	if (metasize) {
- 		skb_metadata_set(skb, metasize);
-diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
-index 1fb5f3cbe93c..a3b153bbb081 100644
---- a/drivers/net/ethernet/intel/igc/igc_main.c
-+++ b/drivers/net/ethernet/intel/igc/igc_main.c
-@@ -2749,8 +2749,7 @@ static struct sk_buff *igc_construct_skb_zc(struct igc_ring *ring,
- 	if (unlikely(!skb))
- 		return NULL;
- 
--	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
--	       ALIGN(totalsize, sizeof(long)));
-+	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
- 
- 	if (metasize) {
- 		skb_metadata_set(skb, metasize);
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-index 89f96c463f02..0d56466956c1 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-@@ -224,8 +224,7 @@ static struct sk_buff *ixgbe_construct_skb_zc(struct ixgbe_ring *rx_ring,
- 	if (unlikely(!skb))
- 		return NULL;
- 
--	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
--	       ALIGN(totalsize, sizeof(long)));
-+	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
- 
- 	if (metasize) {
- 		skb_metadata_set(skb, metasize);
+ 	metalen = xdp->data - xdp->data_meta;
+ 	if (metalen > 0) {
 -- 
 2.53.1-Meta
 
