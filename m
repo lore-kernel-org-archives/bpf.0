@@ -1,97 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270634;
-	b=XoBMGgod/Dfdujy1VpYFLaEIWc1YERX3CQYOwRfkmx89X5aWtl7zGlf+uKb2LMTiYqgX
-	 /6xIR5d0KpAkeYinMRZctFO2NuxH7jzzehC9Xw4DcTCCZnc3aDCCWL+s+EJgXigXDT1n+
-	 oHkE0XuTCd131b7zyOnI44+ypGEjG0oKNcuqFSwnKPqGd4LEKF4U9A0Jli54FhjHbRCpS
-	 6Sgbn+KWifPRF2UDR3VS50t3+CwxifURPWSvbIVMtCfaIythhHBr7L87wACQeXpezWpbO
-	 QaZuI53af3NVdRiTwKN8YqvZuKc0ETUarwxzxZrFwMnTgnVBCjsRZ6oagItHoB9xkgw==
+	t=1796271006;
+	b=QbS0SOdawMjCs2c+mujf1HO63HmC2s/qfh0S/s48DIsYimF6MlybBXZ8I32Nw3+4R19n
+	 hWzFg55KlShd82qA8M5+Szpl+RJlJovEftqVmFFRDQZ4pd7sLLVVFN6sz8lNWP0PybX7C
+	 bO8hWElXkuQdq2e6PjOA3sY+eq5t5DqHyAw/XJkiz1zXlhF5Ep4HSzoY28q0BEcFta2El
+	 t2aV7dNXCCwdinCbUZqhgV22YsO5RqixcX2CIS7aD6MBLOK6KYB+6P9gVojUTwtq3szCO
+	 V4BHuGXxozNhjMJfegOzTFOGjpkGfRkuizmWUk4jdeIQ+5J9Rf/DQsSX/XvnRCyno4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270634;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=KzcM2U7f6Xw8pA2df1FSAUSgsd04+Z9NNsH15U8GTYw=;
-	b=WyYr2TR9DdwwAx3cwLUrMkD5OTKSqnomVE0vy3fiZbOa4DCRHZBSio+lF4N6s4yREi9h
-	 VFWtspagS6TKMpx0IJwSSoB6RgOlLVKRTzuWv5PCxm58XjV1/kHfjNUTcR4gsFaeK9B08
-	 mgXz1md9OWU5BmUIS4HwIYdBLGsTkxCerEIMZjBswF53uxVddzLtod6suPJUGjsTgfVyO
-	 HgIAIpWxQt2v0R2Y9ZtdzlJIo814eSCCuJ/4NGfjPXNTWadLPoI3Bl1LtkNCD6Dk1YXo9
-	 F/nrpYbIltE7ZxWsVnwfyJ1OxYSWPLGOX4heee2w1cI/CvwfwBpjjKK4HaSp3GuClgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796271006;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=hz3HRYiM2PCOUC6WwL5BrCXyNaiGN6vH58t/8+mJWYI=;
+	b=AIIQ+Cp3Yrp/IdAIBPMGbhrN+epTJk5PQpTIrHYwtyZhGfEHUbN3AjfJ1B7s1NIr+4aG
+	 e0BNpwzgRsdp+R3gk5xx1/WFT9mK1qA8kd2WssLngc4yH+9MGhsjuj1uo/TjP8HIAeCo7
+	 c14G7XvMIwwLGBdLpAf2LxAVxJA0FuYoCAnAr20+w+0xtSXP+Upbb2a3bWLCeejf68db3
+	 ep6G4HEYqJCFOznOsmdZwbl8Lg0QZxdIgkMeFeiGw8XupP9bEuyUjjJjg8Ku0qQP9IET/
+	 ScaiG9yv3jmaKkshnX0TLa6pK425ywG7XzwkSS2PzsWaPN//iOGPJTNJWP1bMYg8JKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="u/r5Xetd";
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8zcGjaL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0BD2606A32D
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 04:03:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0BD2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A98606A322;
+	Thu,  3 Dec 2026 04:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u/r5Xetd
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f11330e550so35138505ad.0
-        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 20:03:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796270633; x=1796875433; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KzcM2U7f6Xw8pA2df1FSAUSgsd04+Z9NNsH15U8GTYw=;
-        b=u/r5XetdSY+HWT6jxUGz/CWtonP8yyXNZFdmL5ERH9GLNrfclvnzyzDqUg5BqlEHaS
-         osh1fvKFeNbHrFzp/tuaQiKMXtmmCYTOUpl/3bUV77zz5xgXVJUyDINs9qxIRQXhkMQ8
-         lAktpIoNjhr86nUoKxlIDp28RS1O5NB4SYzjgLCUxGyRdr9Yf1T2mzONaY6iar5xRhRv
-         ttxQXk/XxhAigW+hvdbWNvMbzs7GyKTYovK8T9dA9IEyG/8IdIab2fQRL+gcP+EYEb66
-         WwWrMr/23qIzcLg/L0COgSpt6jQmLmxY8mQrtkvPGeJemRr1YTdGKxrRVUBa7m1wN20m
-         mbcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796270633; x=1796875433;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KzcM2U7f6Xw8pA2df1FSAUSgsd04+Z9NNsH15U8GTYw=;
-        b=VDi7UMSVjfKZI5U8Q/O/plADaaF3wwIBX8GcR7nJB2Kzn7a++PZ83sBJXsbrBCS3V2
-         qrIFBgBy6rvoQQEuGCJSoWS2AlBO62oC58PcOpvzbZCB19HrU1y9nk9YVsSt30uYpOjd
-         C/NoYdC4Paxinpo2OGNYeIBdisTsSAHo4VlPzWdIB3xydQCwlknzul5TVuGJqAbEwXjM
-         IgWrJDz1RiTMoUpxrnHndvKX87oJ21bmmnCWklxNXy9fMYJcqOyAd9u1HhDGci6Qc5YS
-         Y9tr92suw3lrEO7HGQ/Zt4aSRt0+z8IXmRn/aWrA14FeOod7/mL6B6lp74yhn7mw52tX
-         2VjA==
-X-Forwarded-Encrypted: i=1; AL+hErFGKeMJbkp91Hpq4SHJponb1cmIXG561qmNxP4Zb3TyeQvfv9Uomi71TwtikFOtKtzNrTQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+7Ce1zgS+3CZyVqlZhfrw4J/3mX5OU9hd15jInSIG3FiraiKLU
-	AtUyZ/bCgas71Bex/nhY5WKqtuzW/wEc9Z/cuL+DLNVedcef+OhqzIgr
-X-Gm-Gg: AZFdTZdjC1JGGS3iSVdwx4Go4LCMUpPQ3hzeuqiL+HAgA4Sm5fy84Kfjd3Cd/huZ1w6
-	97XDX/RFXcKgBpUcJE0RxBUJMBJLkcd/8mMJLy4bSl3sT7PH9JEbBr/f+NfPYNnk675gwlypeOg
-	XouondJJKwx/EhVe8j/emYRa3mOoioxoz98WhFIckUFcyDlZ7dF2p1u6YPVUevXUaVy+OvUWIqZ
-	ZP9YYeEdSC9Yn2ME6oTKcvAYJyxCoCfU4hh0rPXd8/Oqn1KkVQfxXct7EpMhlR/nnpsZuy9Q3ct
-	DR2XNrfCLCVV/xukgrWPc/nJwoK/2EY4sP0EUG2cCjf7m4ZBX3oF7RKA79nz/x0yvuETuPS/kxr
-	Gz6u5gZ5NPoXeNKgaJ7M4JvbZUpZOIzhExeKKgz0hNE7QNqTer6F/OZopIyJ5EtifNmnaiRSQo5
-	EKr5xPpLU+lv9/MQyyoCR7ON9LwT9l1floClGWHe5qqGFBO9VdcGum3VoyZW0eEnNxootwPfSGK
-	C4Z8P/h78CfWivRoaqX8I8nrAv7UDx6VlWsfMnNut4t5XQG3MduyAMJBeA1epnaby22aHUKb48u
-	viEWwZghO0xy+pkq0rTI1YGRsKQ3tXPeeETFY5+DeD/U/ipjwd3glrpO7wknsVAqxYPmWcdwpWv
-	lbC2DyMnp1fr3p7X+xaM4FyqPoIrgUMs4Iw==
-X-Received: by 2002:a17:903:18c:b0:2f0:6e32:1170 with SMTP id d9443c01a7336-2f06e321305mr372476175ad.46.1796270632729;
-        Wed, 02 Dec 2026 20:03:52 -0800 (PST)
-Received: from localhost ([153.61.198.255])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f04a49cfffsm203533485ad.46.2026.12.02.20.03.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 20:03:52 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 04:03:52 +0000
-Message-Id: <DNASSOF0GVMD.AAPF3FCZ8AHQ@gmail.com>
-Cc: <andrii@kernel.org>, <bpf@vger.kernel.org>, <yatsenko@meta.com>
-Subject: Re: [PATCH] bpf: Mix the seed into 8-byte resizable hashtab keys
- before folding
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Mykyta Yatsenko" <mykyta.yatsenko5@gmail.com>, "Hao Peng"
- <flyingpenghao@gmail.com>
-In-Reply-To: <cd92450a-b149-425e-b4f6-397c1d0479e4@gmail.com>
-References: <20261130140332.80373-1-flyingpeng@tencent.com> <DN92K6ZOESRF.3F4B146XQP25R@gmail.com> <CAPm50aKE55mmQ6wmaJVcJxY-e+TK1N9p9CEwFu==aadr-NnKsw@mail.gmail.com> <cd92450a-b149-425e-b4f6-397c1d0479e4@gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8zcGjaL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01BF31F00893;
+	Thu,  3 Dec 2026 04:10:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796271006;
+	bh=hz3HRYiM2PCOUC6WwL5BrCXyNaiGN6vH58t/8+mJWYI=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Z8zcGjaLQVkN0IHol00+gqfT6MOIdwQu88jYFbfSQ+416iZS8UnRwbiGkPx5mr1WH
+	 M2yb7Xm7NvhSC8nAEkRgCf6h/3+A4fGlscP2DPRoLbeqPzPfQiXjurym90/CFRLWlA
+	 gbeUfBM2ke2whUX6abx5hJzSGDk1LF86DhFUsfhqASuvc+2nTo3mIpHDEzsJQyhSwe
+	 1cVPSTDkS6z2KBZdFH/aStXFVFVAryfUbMIPJ2A6fjU0AdqGtyf6/lbSezaNsbIYaK
+	 aw8H6C2SVoWDLDQ26AVSj3OBxb/Mpu47ev+WoDOzCToYciMBWDq3HsNa2KTN/8AkWR
+	 nTY8y9eAC7QhQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB9C93808236;
+	Thu,  3 Dec 2026 04:10:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -101,33 +53,49 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH bpf] bpf: Use the checked TCP header length in the
+ syncookie
+ helpers
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179627100476.2352782.17415880894527521536.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 04:10:04 +0000
+References: <20261201091755.1130605-1-bjorn@kernel.org>
+In-Reply-To: <20261201091755.1130605-1-bjorn@kernel.org>
+To: =?utf-8?b?QmrDtnJuIFTDtnBlbCA8Ympvcm5Aa2VybmVsLm9yZz4=?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, edumazet@kernel.org,
+ ncardwell@google.com, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, hawk@kernel.org, bpf@vger.kernel.org,
+ netdev@vger.kernel.org, kuniyu@google.com, horms@kernel.org,
+ martin.lau@linux.dev, john.fastabend@gmail.com, sdf@fomichev.me,
+ song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, lmb@cloudflare.com,
+ ppenkov@google.com, tariqt@nvidia.com, alice.kernel@fastmail.im
 
-On Tue, Dec 01, 2026 at 10:29 PM Mykyta Yatsenko <mykyta.yatsenko5@gmail.com> wrote:
-> My results: jhash_2words() makes lookups with 8-byte keys slower:
->  -35% at 1K and -74% to -77% at 1M.
+Hello:
 
-That looks like the default keys of the bench, key[0] = i + 1.
-On random keys Hao sees -10% to -22%. It's still a lot for this path.
+This patch was applied to bpf/bpf.git (master)
+by Alexei Starovoitov <ast@kernel.org>:
 
-> We can use another simple hash function to protect from equal halves
-> hashing to same values, for example:
->
-> static __always_inline u32 rhtab_hashfn_long(const void *data, u32 len, u32 seed)
-> {
-> 	u64 x = *(const unsigned long *)data ^ seed;
->
-> 	return (x ^ (x >> 33)) * GOLDEN_RATIO_64 >> 32;
-> }
+On Tue,  1 Dec 2026 10:17:53 +0100 you wrote:
+> Each call to bpf_tcp_gen_syncookie(), bpf_tcp_raw_gen_syncookie_ipv4()
+> or bpf_tcp_raw_gen_syncookie_ipv6() reads th->doff twice. The helper
+> first checks that th->doff matches th_len, the header length that the
+> verifier allowed. tcp_parse_mss_option(), called directly or through
+> tcp_get_syncookie_mss(), then reads th->doff again to find the end of
+> the options.
+> 
+> [...]
 
-Makes sense to me.
-It fixes pointer keys too. Today 64 byte aligned pointers from one 4G
-range use one bucket out of 64. They hit the same -EBUSY.
+Here is the summary with links:
+  - [bpf] bpf: Use the checked TCP header length in the syncookie helpers
+    https://git.kernel.org/bpf/bpf/c/a4a304f126da
 
-> Of course it does not protect from malicious uses.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-That's ok.
 
-Hao,
-pls respin with this function and add its seq and rand numbers.
-
-pw-bot: cr
