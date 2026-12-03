@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796264937;
-	b=xiu+oADjlGVV0iS8QPKKUbIVj0juw005hvJN+aTbID5E+TlIwnUEqXSs7MMYPqsPF2qv
-	 QlRxzl7I1JpqwoScxmBkhBlPpG3mwDscR5Cgx18DPrPiBSba1gFqmGVB2LZZwLVPjcz6z
-	 7XL4DY35l9KgaWi7F1gdT8Rj6p750IANdeOlR0emNfxa8E6RDhpw367H4dJolFhxy+Qh0
-	 DCJdXS6bMR/OIZttkocwZXgB1nQC1HANQnueOdInrvybPO6ehkn3800eeKX0w2AOhiKAu
-	 EfbxlERQ4a+vvHqzOX/ZDq2Rqim+bga+ff7UD6pJdNUdNF/cvduS3svf6mwHa7tO9pA==
+	t=1796265608;
+	b=MrQ9W7rmQNVuXaUUvznB9AwGbY58NBjtQN3EDvBGXBRkoiMJa/ec5t/m7PYF7EoGzBE3
+	 fEcMMODOlv8Bv8f581fQ4HZCZD2KUBe1dR9awD8TQUmAo6ZXH+zagSZRwgz8Hv4OU20Jl
+	 5HfhPxIZdo7VJXOLGeRCIA344yy2Fgu+FpFPlPC/5GvL/C8/V4PwAUfk4eqITlNViuDdO
+	 zABLMbr6wZV/86EQFDZ/94hGZuiBdT8AMHKwkTfpdzS1u6E81kp6I2wHnVi41aIvWIoVv
+	 vupTEnIEBsv4X0D5Ereai8adwFP55NlQ+8lwjtQiuOBVuAmDOogX2UAWWhUJxKu39JA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796264937;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265608;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=JS897tHbmdAjPpl99rc6ZGT+NM23HyEUaIfhBb6P8I4=;
-	b=3NNj/z/Mc13P883JI/0VE8OWfdMn5QtUg3m1k4uahi1Fu37wpRrwdRxBSGVpuk9LQmc1
-	 dxUrk2G0uomXzApM9bmThbAjANwr9ekTcsrC+H8TQobnCG1TP679KOMImfBZ0xn/qBd+W
-	 zvttAXxvZQg+8I5MXONOBFQ/Mrzmrpd65Nk2Kvwq1fDoPqfQVhv9+QH2B9qaCLndVt8AZ
-	 n3HEKzHy4tpZBWuLWIiamzc8q/+rfNvPi3KXBZJ8IZ2zzSJSezVoUNEyYhJ5oV3na30gT
-	 3yUOcz6aI8KDl3L3Q/pFUv1iuGT+NGSoEaQAlcMxZrblp0LhdXMWWIg9R+T0TULr+Uw==
+	bh=5CgpWv5/9B+w7GMl7z5KpJkAIVRnGQqCqdIZAVkRxVg=;
+	b=g091/zMO9lCaH6I759EQ6T5r5pa7lXhhtBZ3aUHC21r3aJEtxcuo9EDf7xXNd33mL6Lj
+	 h4Zm6pL4sQh5iQOidEeIWlnpr0wgmF9ID0gICdvJM1tn1GxA9J/SlAqgxGLr6SLcvJxWT
+	 /NHhsDo114ezXlv8QYLYokTH8vf84xTRR62sz44QMY9QuVbqoMKEOpA2CUDiUx4GYPIk2
+	 JNEO/X3O1yba7OkwspcU7lScCQ3tUhyDCq8Lj+/upq0DXtGGyK8fppfKza22Dn62/K3an
+	 /ehry0LthopqMyLu3K6g2A3WH9K+vNWn2qaxDmDP/9mqRc50QnQMXYxyH2C+pAYLkoQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MhFOB79j;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Rg9i2nwj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD08606A32F
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 02:28:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AD08606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF182606A688
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 02:40:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF182606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MhFOB79j
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3acd239776cso121319721fa.0
-        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 18:28:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796264934; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Rg9i2nwj
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5be3d5927ceso3389813e87.3
+        for <bpf@vger.kernel.org>; Wed, 02 Dec 2026 18:40:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796265606; cv=none;
         d=google.com; s=arc-20260327;
-        b=XuOIw/xGk/YuYTzgR+slk3AYlJQuZWvv82jGy1k7RHRG8U3LKlM3XnsFg5FYMG+EIk
-         Q0DMKonaoZdiwrsi1K++iHZa6YgcMj9BYUaHVtvXFnvtFc2SBAuLZCsDfHqrcCtes4Bn
-         dSa7milfSNv16Oo//US74tnkrUIrw6sZAuF/rkqt/rkf0HJVpm9hwj+bwdHHMcJgJDh3
-         idHG98XkJ+vDZ97nAgFTHGBeP1mwqVdw4l6YkTEdAnhqwIZo5Q39dQwJsZ7AZoA2i77X
-         vpgXLYLHRcnoG1Nqq3GkOx3zw6xfaoA0bcZ/5tuNAKY2nendo0XqqyWG6uHQQNBKl8kP
-         PUSQ==
+        b=UuacvjZhnM9Nq/MUDBHx2gCGVA8IISBFmnOFXn1sgHf23C0nsZxPhFyoFZoaaQ/hr6
+         GP7C50uMrc4YVyxB9+5006Zcvs2keR8Ggd8lSXx+O8bmA60L1e00ma5ardQgWT7ipOCW
+         1xGGGaGEXbzKGKIy+OrTvUneaD1xc4eZeYfmpq2mAtxxh7kNFxoYIxYgBsCqVOUIGc74
+         QScvt4/h0Uchfqq3W7bZ3FcGXaaaUC1WMCTguS79jFijTuIkDWTlBcmE8SzUvKpKgGfa
+         pKyKYWLd6KRtZDN5BzCsfh5NjwpUgLScaplQH0ynXheNveKlhDVK1GCm7jb+KaZ5iVkq
+         rIeg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=JS897tHbmdAjPpl99rc6ZGT+NM23HyEUaIfhBb6P8I4=;
-        fh=TdLYR74s6/cSmHsRTrWG3hfFaydXj7/0tCJqbOj4+0w=;
-        b=L6rHnw1SfdMGC9rXGydZRK77O0oR0BioA02NkH5OOpQ9FLDPygw/4FI4T/z0qYjCBp
-         VC1ysYpK1Tmd6NlAl0wou5LSTZiJ5L8JOSyR7+9qhvcVh6qktk9muCYdityaOD6OCpg8
-         n4hLPmCn5fQSZw2txhuUzT8ec6sv8GOAwQeeFsLHBtCKRb1sGKGxAMc6zBw1TKHq4yKs
-         NPNnQVNEpHaPl5ecTUv2bhVIxFU136w69tysvRvmdYUlhEWE6+n5tpCUzQ/EG7kDvnuw
-         Iromxdto3bbh1dkj6aItEX0mwOUNWJnd8AvjqcrLJay+zxkWkyBo8gjDh+2JcTqSmXNz
-         WxSg==;
+        bh=5CgpWv5/9B+w7GMl7z5KpJkAIVRnGQqCqdIZAVkRxVg=;
+        fh=/0P023cxXqXDVqAqN8yCSqa+9g8Km8D1rdoUp0mALh8=;
+        b=qzNzFaOQhrHqLh5XZUrOfRrBjCeERPaWFlOkNPzICIMsz6o501sMhTJ4mlATv/kmvC
+         Md7lA5R+XiVzC73FNDGVF53kOLzvFS8M8IChO2AN0NeuL3WKR3yMVjbVuQ33QaR16+Y4
+         qA3cvX3n0EVLU6ia4iYanJzidKRibE7ZU8l6I1zGufwY6W42oNEgvWPP2hGtnO5uaW6G
+         DF+qFI3TkbgFdJYP7SMD8J1FDTwGn/LMohjnG7lzfXiswP7fwpt5uJKu8hQyrJPkxuCS
+         A3lyQZVvJvuSQV4SwCvAAwf5Zb/rD7hQJXjLJAKj9V4X4cn2Y6aF6YTPC+lv9YFMKEnN
+         2Sgw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796264934; x=1796869734; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796265606; x=1796870406; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=JS897tHbmdAjPpl99rc6ZGT+NM23HyEUaIfhBb6P8I4=;
-        b=MhFOB79jr7+ghzmIG/rAgjo3y44MoPMNJQVnlSEkgLD6u3h1zCxF++ktPMcHR0U+9m
-         O7qhhSMLFJ4e9Nuz3Ebn15RdeDj+S8fVtVQEcNGr5xLx+btXuxXJ6W/mIYuHv2nt2gm8
-         HYeTJw3JaZYm/0oQ0+gYMj+vbi4iW8NGtTQX/A9ZxXz46E3yY3t0542/8oYxGTPNHlIu
-         DFeXSxSM1l6WUB/wXHNHZZRd22tg4xagrre+7N7xtEKHpak2Gua6haE3tDTQ5Q8e7i71
-         P0Pk3xot8ieqTvNsIpjANCUALYUoKeyIs7SAJufupDbSNyHeQlwWWImV3OjUCP9f8+pn
-         tQNA==
+        bh=5CgpWv5/9B+w7GMl7z5KpJkAIVRnGQqCqdIZAVkRxVg=;
+        b=Rg9i2nwjfrndOG//G6QcF1TB/zW3oDX3UCVIuadxovQQiHX0imnfVrxSrqSctsICqI
+         7V/t8UOwkSX38KzigpNntih+O/dX9XQOs8BIinUHXpxKgGqdDeVXjbL3U7fBP7aYkJga
+         s6/krzLV8BXBY9WksOltV9iug55fZWnaPN2frj2B2yWQw/OW1Rn6DfU9U0Z6uHeHSmqw
+         FG8Q4AvPylawF3WTMgAStaJYw40Gg/z50ZSGLgU+MICgxEw3zqVgDCdfxlwIbqnOF1iZ
+         rhM7/ojde73n+nGGkWJuH2mpMK49S8Ss2F2HyvTBOKyH2wneu4cj4iMVZQhTQb3bLS6s
+         6sVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796264934; x=1796869734;
+        d=1e100.net; s=20260707; t=1796265606; x=1796870406;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JS897tHbmdAjPpl99rc6ZGT+NM23HyEUaIfhBb6P8I4=;
-        b=db17nJIYP3JphEjbAAS5KY4TAcNhIln65u0Q5eF2Yt9ymxZnjrhjTcYcoH0OhoVUYr
-         xui1uuK/zk5WNqArUVn204gBwDjx8Oq/iU2jj8LeMW/unpE/3Tst3futB+KM7KCDabF+
-         Q53ORPBBLQYjID79JrRqDsY0zvVPesPOt5VN3+5Yi/ztViQXcJrHEoC6OPAwP+oZnRJj
-         EnaFOtwZ5+DAL69vu/lrc+e1xAAl0KG7FQ5iPtL/26fiZ9OJeVftklLKfvxXryCimQSj
-         d4qC34yQyx62TaVbmF6EvX376OHV5rtGvbOfknae/CPG7CimMoNd24iXpQ+SUPwyNBTw
-         qdTA==
-X-Forwarded-Encrypted: i=1; AL+hErFsc5uCh+P0qEAK5S7UbRKBj2/Tm/WRol+nzbPMxlJe2eFMBmXQf2+1pVV2TJIMpqIwrH0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ecGtZSUAlBpjbH6u+Zpo7DcCYgmGtfP7FBQaSRIY0MDXNPlnT
-	H66spbT3XYO1MEZeQtZl9PdEU8J29/ZT4ndiMUcM9ZuF2K0bKXnJ1qBel8vSgHnLESH+7B6M706
-	YrM8LDkVIi9g19e2YHtCY9a16uxt43WGcsdwF1JXp
-X-Gm-Gg: AZFdTZcadaqKvje7lOm2BzyeN4CDydEQzFvVm+dEYD7PuQO8aVI7yoF+agUf4jjq2vi
-	ABh0zLP8c8qt2ejdZs31G/F1F0iPsuzhyqV8bh99IXUtupNF7IsUsqpZfFLvJ86oMnqm/U28aJk
-	Hr5Bd7/9i04FuQP1VhoIihQU3oBHT1hjQFeLP7T3HaURJruHnhMe7Z392xeDJZhyoYAE2JcfzqR
-	4An7BIvPnRyMWNaDlXdc4rDPtsTv9r3ELk1waPHaz3pm8s+cw54OcUg2JGvKgcIRklGd+EaSFsu
-	psbyeBoOFJF0/4kodnDFQ/mx8aIdmBK2fOZjHH9XapsUTUgFRCVH9B0wzRzSNynDDbaYFRHKkg1
-	QZr4DbUxIxdWcyDpt8LJFt1UwXu7+hAutBrxYeFCzPTW7SVTLvReb+j/VBwKF096ck8Ip1G4PuP
-	948y9YbmZ3q5KfBzI1BNvOZjJz9uZZHObiU+yOPz9i9fu5XJZ/evFC7NWk6J3+H79bLdmYwN0DW
-	WVd25hEgjpItMlt21W74gxJtgm3r2hMGyc=
-X-Received: by 2002:a05:6512:1320:b0:5c1:a8c0:620f with SMTP id
- 2adb3069b0e04-5c1bc817e34mr11762152e87.50.1796264933730; Wed, 02 Dec 2026
- 18:28:53 -0800 (PST)
+        bh=5CgpWv5/9B+w7GMl7z5KpJkAIVRnGQqCqdIZAVkRxVg=;
+        b=lOrJ+iI1k2oHOhrqBIWyXnzkfZEl8gXiUwyzz44JMpoJO3sforiX1ja9C7JmgXEPtL
+         dIaVX6t+Jd9h0efHbC+X72W9cvRdFSjupxixVxHwo4+hF6rKSFiyldk4bZuT8iZaIFTN
+         fM6JlCBPtrLy6BSBp9U2vY0ecazoTjbq2Zf3Vg5NKCIO707QRStfSucI4GPBrykRyoca
+         QMLwNPDIEN5I9+1mIqZuAQMG7vbC3jwIVvapRXCyM68SLFAaAp5Ij1LyxYm3r9N6VNWK
+         ci+A5GRiwLX5K98W+xnyuTW/DLG2Kr00AtsHnuohTy26iPYeHZU13wAMIBgmoSzM9tYN
+         MDhg==
+X-Forwarded-Encrypted: i=1; AL+hErGI6hpedK1/J//o2C9NxnNpHVbJhRYOaPMJ5HfevHZt4TQEXm0DXa1uMkp3JVu+YlzXh10=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9WsE9Y3IMxvTiEsJZTfKla1KS4rl/zEYdJG4OtVKbIHbApO4Td
+	LkVwGM/f02L6+Jtq5wu0C0itUcJcDKpGYVrKSMUSim6e0gXd6bqeshvrzq9pLixnHIeUzAUo8oO
+	SQs8/TB2POeRxaUjIR9Zboi91OAYx8mOJLoVQWxZY
+X-Gm-Gg: AZFdTZf/hXjGnmLwh64/i4y3zy+RMuVvcccJLXHMZ/9/wNoq4KJjaxssVtUzKEALVMz
+	EVvQpI1cF7/i1o04o14ZwejuJK+0+3Z/GVq9vWaYVQMX1OXqNFjvBRAWqD9xYRLZ6sdEzyNP7/b
+	eqnXMbUU9uYamNCQ//PiMcP5Ty/q+WP4hGLnuMjiPL2Wv72LKMtqJqdr0Ukl6+oRd/79KPDpw68
+	HmYZtCxv75xPuGpVqQHjLTdz3J7cqw7ZxPTqof664rayd9zYKXlSd1BF250qR2JT3teDOxOks+A
+	GFSZ9kBFEhYyr3WYLujzmndn99gybqGPUliDSJUSHYC9Bjs45ZXWKyPAEIbiu9+r4/D6SmDbLU0
+	g77/Ja56FPz9jgaY2v1CkA1FYN+YPw+HvCGDBxgBZ+fYUSzCQov6ySMcYmlXKqfUXfnejxsbpI/
+	qnRDlByIjpKVCypLoVFDWQdZIe0Hgzv/Fq4+j6myszgn/QgCVc7FfqYK+y7IJHP6v9lkcrTm4Rp
+	Ap8Nqgz4VMrw467QcLHi5+NvpukT0M74I8=
+X-Received: by 2002:a05:6512:1111:b0:5bf:a172:db47 with SMTP id
+ 2adb3069b0e04-5c1bc7fbf6emr12441297e87.16.1796265605852; Wed, 02 Dec 2026
+ 18:40:05 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -106,14 +106,14 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124175824.60470-1-tianyi@cloudflare.com> <20261124175824.60470-5-tianyi@cloudflare.com>
-In-Reply-To: <20261124175824.60470-5-tianyi@cloudflare.com>
+References: <20261124175824.60470-1-tianyi@cloudflare.com> <20261124175824.60470-7-tianyi@cloudflare.com>
+In-Reply-To: <20261124175824.60470-7-tianyi@cloudflare.com>
 From: Willem de Bruijn <willemb@google.com>
-Date: Wed, 2 Dec 2026 21:28:16 -0500
-X-Gm-Features: Aa3M54pTGcjoDRnBxK5pzVEpxhqNj0CcV8hF-8iXQBkq8S2hD8eWoMN7iLO1NC0
-Message-ID: <CA+FuTSefrAdk7RRv+GAYaW6n3ZEohJhRDBY35pUK3S+3p0Dgjw@mail.gmail.com>
-Subject: Re: [PATCH net-next v3 04/11] selftests: net: add flag to send a
- frame in xdp_helper
+Date: Wed, 2 Dec 2026 21:39:28 -0500
+X-Gm-Features: Aa3M54pUL0-_11ekcuK48zGg6OaMwC5q2CpQbcdMNCK3nvuwc624w4MnzMOnqHk
+Message-ID: <CA+FuTSfgrjqro7OqikziNVXZBKzuTtYPV3C9fGC4DT6iJ5XK1g@mail.gmail.com>
+Subject: Re: [PATCH net-next v3 06/11] bpf, tcx: Set tx_extra_headroom from a
+ decl tag on egress programs
 To: Tianyi Gao <tianyi@cloudflare.com>
 Cc: netdev@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
 	Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>, 
@@ -155,179 +155,44 @@ Content-Transfer-Encoding: quoted-printable
 On Tue, Nov 24, 2026 at 12:59=E2=80=AFPM Tianyi Gao <tianyi@cloudflare.com>=
  wrote:
 >
-> xdp_helper only binds an XDP socket and waits. Tests in selftests/net
-> have no way to send a frame through the AF_XDP TX path.
+> A program at TC egress can push headers, for example to encapsulate a
+> packet. A locally generated UDP, raw or AF_PACKET packet gets only
+> LL_RESERVED_SPACE() of headroom, so bpf_skb_adjust_room() reallocates
+> every such packet.
 >
-> Add a -t option that takes one Ethernet frame in hex. With -t, the
-> helper also creates a TX ring, sends the frame and exits. It returns 1
-> if sendto() fails. Without -t, nothing changes.
+> The kernel cannot know how many bytes a program pushes. Let the program
+> declare it with a BTF decl tag on its main function:
 >
-> The test passes the whole frame in hex, so xdp_helper does not need to
-> know about IP or UDP.
+>         SEC("tcx/egress")
+>         __attribute__((btf_decl_tag("tx_extra_headroom:64")))
+>         int prog(struct __sk_buff *skb)
 >
-> -t binds the socket in copy mode. Copy mode sends the frame within
-> sendto(), so the helper can exit right after it. In zerocopy mode,
-> sendto() only wakes up the driver, which may send the frame after the
-> helper has exited and closed the socket. Also, the extra headroom is
-> added when copy mode allocates an skb for the frame in xsk_build_skb().
+> The verifier parses the tag when the program is loaded, as it does for
+> "exception_callback:", and stores the value in struct bpf_prog_aux. The
+> new field fills a hole after freplace_link_cnt, so struct bpf_prog_aux
+> does not grow. The verifier rejects the program if the tag does not
+> parse or exceeds NETDEV_TX_EXTRA_HEADROOM_MAX (512 bytes).
+> tx_extra_headroom is then recalculated with
+> netdev_update_tx_extra_headroom() under RTNL whenever an egress program
+> is attached, detached or replaced.
 >
-> send_frame() follows tools/testing/selftests/net/lib/xsk/xsk.c and
-> tools/testing/selftests/bpf/prog_tests/xdp_metadata.c. XDP_PGOFF_TX_RING
-> (0x80000000) does not fit in a 32-bit off_t. xsk.c also passes it to
-> mmap() without _FILE_OFFSET_BITS, so xdp_helper does not define it
-> either.
+> The egress programs of a device run one after another, so the headers
+> that they push can add up. Their tags are summed and added to the
+> headroom for XDP on the veth peer. The total is capped at
+> NETDEV_TX_EXTRA_HEADROOM_MAX.
 >
+> Tags on programs at tcx ingress, on tail call targets and on freplace
+> programs are ignored, like "exception_callback:" on subprogs. An ingress
+> program does not see transmitted packets. A tail call target or a
+> freplace program is never attached at tcx, so its tag is never added.
+> The tag on the attached program covers the whole chain.
+>
+> Only tcx is supported. A cls_bpf filter is attached to a tc block,
+> which can be shared by several devices.
+>
+> Suggested-by: Dragos Tatulea <dtatulea@nvidia.com>
 > Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
-> ---
-> v3:
-> - Bind in copy mode with -t (Sashiko).
->
-> v2:
-> - Exit after sendto() and do not wait for the TX completion, as
->   xdp_metadata.c does.
-> - Drop the _FILE_OFFSET_BITS define, as xsk.c does.
-> ---
->  tools/testing/selftests/net/lib/xdp_helper.c | 83 ++++++++++++++++++--
->  1 file changed, 75 insertions(+), 8 deletions(-)
->
-> diff --git a/tools/testing/selftests/net/lib/xdp_helper.c b/tools/testing=
-/selftests/net/lib/xdp_helper.c
-> index eb025a9f35b1..e17768816032 100644
-> --- a/tools/testing/selftests/net/lib/xdp_helper.c
-> +++ b/tools/testing/selftests/net/lib/xdp_helper.c
-> @@ -19,15 +19,65 @@
->
->  static void print_usage(const char *bin)
->  {
-> -       fprintf(stderr, "Usage: %s ifindex queue_id [-z]\n\n"
-> -               "where:\n\t-z: force zerocopy mode", bin);
-> +       fprintf(stderr, "Usage: %s ifindex queue_id [-z] [-t frame_hex]\n=
-\n"
-> +               "where:\n\t-z: force zerocopy mode\n"
-> +               "\t-t: send one frame, given in hex, and exit\n", bin);
-> +}
-> +
-> +static int parse_frame(unsigned char *buf, const char *hex)
-> +{
-> +       size_t len =3D strlen(hex) / 2;
-> +       size_t i;
-> +
-> +       if (!len || len > 2048 || strlen(hex) % 2)
-> +               return -1;
-> +       for (i =3D 0; i < len; i++)
-> +               if (sscanf(hex + 2 * i, "%2hhx", &buf[i]) !=3D 1)
-> +                       return -1;
-> +       return len;
-> +}
-> +
-> +static int send_frame(int sock_fd, __u32 len)
-> +{
-> +       struct xdp_mmap_offsets off;
-> +       socklen_t optlen =3D sizeof(off);
-> +       struct xdp_desc *desc;
-> +       size_t tx_sz;
-> +       int ret =3D 0;
-> +       char *tx;
-> +
-> +       if (getsockopt(sock_fd, SOL_XDP, XDP_MMAP_OFFSETS, &off, &optlen)=
-) {
-> +               perror("getsockopt failed");
-> +               return 1;
-> +       }
-> +
-> +       tx_sz =3D off.tx.desc + NUM_DESC * sizeof(*desc);
-> +       tx =3D mmap(NULL, tx_sz, PROT_READ | PROT_WRITE, MAP_SHARED, sock=
-_fd,
-> +                 XDP_PGOFF_TX_RING);
-> +       if (tx =3D=3D MAP_FAILED) {
-> +               perror("TX ring mmap failed");
-> +               return 1;
-> +       }
-> +
-> +       desc =3D (struct xdp_desc *)(tx + off.tx.desc);
-> +       desc->addr =3D 0;
-> +       desc->len =3D len;
-> +       __atomic_store_n((__u32 *)(tx + off.tx.producer), 1, __ATOMIC_REL=
-EASE);
-> +
-> +       if (sendto(sock_fd, NULL, 0, MSG_DONTWAIT, NULL, 0) < 0) {
-> +               perror("sendto failed");
-> +               ret =3D 1;
-> +       }
-> +
-> +       munmap(tx, tx_sz);
-> +       return ret;
->  }
->
->  /* this is a simple helper program that creates an XDP socket and does t=
-he
->   * minimum necessary to get bind() to succeed.
->   *
-> - * this test program is not intended to actually process packets, but co=
-uld be
-> - * extended in the future if that is actually needed.
-> + * without -t it does not process packets. with -t it sends one frame
-> + * through the TX ring and exits.
->   *
->   * it is used by queues.py to ensure the xsk netlinux attribute is set
->   * correctly.
-> @@ -37,13 +87,15 @@ int main(int argc, char **argv)
->         struct xdp_umem_reg umem_reg =3D { 0 };
->         struct sockaddr_xdp sxdp =3D { 0 };
->         int num_desc =3D NUM_DESC;
-> +       int frame_len =3D 0;
->         void *umem_area;
->         int retry =3D 0;
->         int ifindex;
->         int sock_fd;
->         int queue;
-> +       int i;
->
-> -       if (argc !=3D 3 && argc !=3D 4) {
-> +       if (argc < 3) {
->                 print_usage(argv[0]);
->                 return 1;
->         }
-> @@ -94,9 +146,21 @@ int main(int argc, char **argv)
->         sxdp.sxdp_queue_id =3D queue;
->         sxdp.sxdp_flags =3D 0;
->
-> -       if (argc > 3) {
-> -               if (!strcmp(argv[3], "-z")) {
-> -                       sxdp.sxdp_flags =3D XDP_ZEROCOPY;
-> +       for (i =3D 3; i < argc; i++) {
-> +               if (!strcmp(argv[i], "-z")) {
-> +                       sxdp.sxdp_flags |=3D XDP_ZEROCOPY;
-> +               } else if (!strcmp(argv[i], "-t") && i + 1 < argc) {
 
-minor: if respinning, probably time to convert to getopt.
+This probably needs an Ack from the BPF maintainers.
 
-> +                       sxdp.sxdp_flags |=3D XDP_COPY;
-> +                       frame_len =3D parse_frame(umem_area, argv[++i]);
-> +                       if (frame_len < 0) {
-> +                               print_usage(argv[0]);
-> +                               return 1;
-> +                       }
-> +                       if (setsockopt(sock_fd, SOL_XDP, XDP_TX_RING, &nu=
-m_desc,
-> +                                      sizeof(num_desc))) {
-> +                               perror("setsockopt XDP_TX_RING failed");
-> +                               return 1;
-> +                       }
->                 } else {
->                         print_usage(argv[0]);
->                         return 1;
-> @@ -119,6 +183,9 @@ int main(int argc, char **argv)
->                 }
->         }
->
-> +       if (frame_len)
-> +               return send_frame(sock_fd, frame_len);
-> +
->         ksft_ready();
->         ksft_wait();
->
-> --
-> 2.56.0
->
->
+Same for patch 8 which is all tools/testing/selftests/bpf
