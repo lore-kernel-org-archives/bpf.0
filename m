@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305501;
-	b=fbUPCCP25OWo8cbYOAV2dXzAkA7fJvfx7vYIXyWAL+sL2j2EEDJMFMFPhzAdwVwJLbKO
-	 uXba2RDjuW+Xp8BWvBrsdkFg3onFlROsRxZy8SmqkW69pz7DaktSGAoS7URYTVK8pH5f1
-	 omB5hN0epAiBoKWb+qYaozpeNBn+Hp8Gde4rCeIetK9k0NDsLCgqsImj+sI35FphrVJj8
-	 p8yiiTBkMd6dPsHczHyifQSsQFX40TA4o4UA18jh4T4FRG8YO8JgdkpD2DGnXIeY98opC
-	 pKZLju38x53uTgjeTSDvmK/x6LrDDynzL0NfiHyB9gq0NwVyS125uzBuXCEKQeOPBXw==
+	t=1796306090;
+	b=AX0P1vMXg0vJFm59pwCEBJWhIzsdL5JsMWbz1JwkoGNeVvWtxGhgr/IPCXO2JyGh1yKu
+	 uwAQucmOqlHGHW44r3sOdKk17Pss8NDoSwZBgL7lwpmRwB8ZXiHiz23gsmt/kSjfdG6pt
+	 dQilVkaDrBT8/p5UOsxX5sg/b7PlZ7WvSuYbuia5A4X2lnPZxJO+s1MYBFs2+BoKjhbVQ
+	 +w9HdZSSF0Fd4q3cepZfTeUbJxzeAljgiKzaRTvEDkEqR5RREmTPtnwxJYNlCyhRdka7b
+	 ypGP6CwV9lediqy5GsoVVYFP91ixG+AVe+IorYma6BMEIag3jyJAMVDjARKklDegTdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306090;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=rFOKMelAsj8ciqs3fGJWcoRGAAs7/vsOSZU526q9jf4=;
-	b=W0lFmft7Vpy6xnBySkbNCOV2LJhdMNj6zNXZPhxQnoyI2r/1+9v3jfx3fJXKdCOWD2pR
-	 hKI1tRKKiaBFZtDjq5fDymv39BUh2FUuvCzNrm7KRE0rCI3dBfnk0pZwEFls3CvWd1V1+
-	 rn/tmPPk3WYygz9ygkjBOsEd52ie0M1BEC/KHYTu9d98U3HW6YyiMWDwzXs0zS/0daaTW
-	 VFexamYbCWP41kkdjQm35vsIALZB2H8hiQK3RDL4eqExc4AR3NMQb1V89qPO1MnjlBYby
-	 r0w8h8lZxYTe6aWG2o5ek9T85G+GhwPr/ZPbjktUg31cpxxZiGWkXhWgGhmNOdpXu/g==
+	bh=4DyylSSjKM5wEkPpPbuNJYJiWnNsmv08XMV8Z7C64bs=;
+	b=0tG4W/r3xakJyeEfwy9wqbqXyL6UkP19gxHbohNCCns5Wl7nvCUGC1SlLaVKqMokth/v
+	 XXK4spFyjgNzTJRFQThFImVNbQ86taWQvfI7+DFwn8I3BMsEy0U2N/AZWbT9DVuhUM1EL
+	 2NfSpT3/+9q00SDrXlmfm5tdjaeY1zlMqEa6UFViqEvjrKnrMIjGXjYRw70qDb43pDi/z
+	 4cV8iMv4fH4Op0MapMpb6G7YCF1mfHls6Wt9zuJ0omsBBGyt/n44PNJIn3bCWs7Uy+JdX
+	 GBqOyBFJZkzLQBiEUkbJ3ITgpk11ujQ6ewsHWPGHXpfk4rtXGuIYlXHj+T4OsnQrjGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWeqmV01;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tc5xNLir;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36337606A322
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 13:45:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0FBB606A32D
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 13:54:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWeqmV01
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2E041F000C1;
-	Thu,  3 Dec 2026 13:45:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tc5xNLir
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EA4D1F00898;
+	Thu,  3 Dec 2026 13:54:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305501;
-	bh=rFOKMelAsj8ciqs3fGJWcoRGAAs7/vsOSZU526q9jf4=;
+	s=k20260515; t=1796306090;
+	bh=4DyylSSjKM5wEkPpPbuNJYJiWnNsmv08XMV8Z7C64bs=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=KWeqmV01GrIRvZ/Tq0B7N4wAyivuAPUOR4t3gJGBmfTf+PqWGGxTrezRy5KbZXE92
-	 vVU/hHoopUJWmzo6NEwAHIcOrle/LROmZzvh4mvwlBZM+lroRfXCJiiSgyhReJQHxO
-	 Lm3yxdAJGYLDhPOhqbPObzuEIWrHu9kSKMxMnRhKbT4xdl3mgKUJ9lmsPIYTk31N1s
-	 XL8RCFcAt0HuH7FUtkh32i43KdJ6q4z1/3jyF8eCxtvSTwDw19Tj5x04ZKoCvZwBWs
-	 hjwzxNcLkwimqSXv+azGLMVamC4XuY+yj5/aouWrhpLrfkewwWNBQSQ9QPWmFI7iuQ
-	 wi5OGnvByLNdQ==
-Message-ID: <sashiko-outbox-247879@kernel.org>
+	b=Tc5xNLirW/9pFTVYV/OfWshX98ZyekbRB/MMwWq6ZGIOe2wu2p5btweyOym/UaXtA
+	 u3tgzF8GIlIAYowGrzleTkpXNGNvdVq+JGl+5MKLBfR/oW83CEFGw9PItjPkI0MDlM
+	 LaaB6bk1a0Rx7VwG+I2jq18ir5FumnSRHbKAjp2/gplDHA6VrwawfqUMB7i/Yjlk2H
+	 8RC35EpFAIcZ060qpL+6cdock/xojbPuCz7PHem8DK/1LvRJppatirD1hnVzAq/Ube
+	 YbbOEzooFfJJiYGq7oHC1qlM+wd1TQbEV2aFJ2w6pSlKC50JxkVL3RP7ejhLX1sgmZ
+	 UvqFjBtdinRZw==
+Message-ID: <sashiko-outbox-247902@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 bpf-next 3/3] selftests/bpf: Test xattr kfuncs on the
- new sleepable inode hooks
+Subject: Re: [PATCH v1 bpf-next 1/3] bpf: Let sleepable LSM programs attach
+ to six more inode hooks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Anton Protopopov" <a.s.protopopov@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261203134411.1092433-4-a.s.protopopov@gmail.com>
+In-Reply-To: <20261203134411.1092433-2-a.s.protopopov@gmail.com>
 References: <20261203134411.1092433-1-a.s.protopopov@gmail.com>
- <20261203134411.1092433-4-a.s.protopopov@gmail.com>
+ <20261203134411.1092433-2-a.s.protopopov@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 13:45:00 +0000
+Date: Thu, 03 Dec 2026 13:54:50 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,70 +62,96 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] selftests/bpf: test_inode_xattr() fails on missing ACL or
-  fileattr support
+- [High] bpf: deadlocks on iint->mutex via bpf_ima_inode_hash() on new
+  sleepable hooks
 --
 
-commit 4210eebb6e4c6f13c9f673ce6c5fcebebb0b66cb
+commit c74a8d22d2a0ea129adadaaf835239097c8412ae
 Author: Anton Protopopov <a.s.protopopov@gmail.com>
 
-selftests/bpf: Test xattr kfuncs on the new sleepable inode hooks
+bpf: Let sleepable LSM programs attach to six more inode hooks
 
-This commit adds the inode_xattr subtest to fs_kfuncs to exercise
-bpf_get_inode_xattr(), bpf_set_dentry_xattr(), and
-bpf_remove_dentry_xattr() on the new sleepable inode LSM hooks, along
-with verifier accept and reject tests for inode_copy_up.
+This commit adds six inode LSM hooks to sleepable_lsm_hooks, adds three of
+them to d_inode_locked_hooks for xattr setters, and blocks xattr setters on
+inode_copy_up.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/fs_kfuncs.c b/tools/t=
-esting/selftests/bpf/prog_tests/fs_kfuncs.c
-> index 43a26ec69a8e3..ad467c7663808 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/fs_kfuncs.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/fs_kfuncs.c
-> @@ -194,6 +202,102 @@ static void test_set_remove_xattr(void)
->  	remove(testfile);
->  }
+> diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+> index 1e2acb7581e70..62303210dde91 100644
+> --- a/kernel/bpf/bpf_lsm.c
+> +++ b/kernel/bpf/bpf_lsm.c
+> @@ -340,18 +340,24 @@ BTF_ID(func, bpf_lsm_file_open)
+>  BTF_ID(func, bpf_lsm_file_post_open)
+>  BTF_ID(func, bpf_lsm_file_receive)
+> =20
+> +BTF_ID(func, bpf_lsm_inode_copy_up)
+>  BTF_ID(func, bpf_lsm_inode_create)
+> +BTF_ID(func, bpf_lsm_inode_file_setattr)
+>  BTF_ID(func, bpf_lsm_inode_free_security)
+>  BTF_ID(func, bpf_lsm_inode_getattr)
+>  BTF_ID(func, bpf_lsm_inode_getxattr)
+> +BTF_ID(func, bpf_lsm_inode_link)
+> +BTF_ID(func, bpf_lsm_inode_mkdir)
+>  BTF_ID(func, bpf_lsm_inode_mknod)
+>  BTF_ID(func, bpf_lsm_inode_need_killpriv)
+>  BTF_ID(func, bpf_lsm_inode_post_setxattr)
+>  BTF_ID(func, bpf_lsm_inode_post_removexattr)
+>  BTF_ID(func, bpf_lsm_inode_readlink)
+> +BTF_ID(func, bpf_lsm_inode_remove_acl)
+>  BTF_ID(func, bpf_lsm_inode_removexattr)
+>  BTF_ID(func, bpf_lsm_inode_rename)
+>  BTF_ID(func, bpf_lsm_inode_rmdir)
+> +BTF_ID(func, bpf_lsm_inode_set_acl)
+>  BTF_ID(func, bpf_lsm_inode_setattr)
+>  BTF_ID(func, bpf_lsm_inode_setxattr)
+>  BTF_ID(func, bpf_lsm_inode_symlink)
 
-[ ... ]
+[Severity: High]
+Can adding these hooks to sleepable_lsm_hooks deadlock on iint->mutex via
+bpf_ima_inode_hash()?
 
-> +	/* inode_set_acl, inode_remove_acl and inode_file_setattr change xattrs=
- */
-> +	err =3D setxattr(file, "system.posix_acl_access", &acl, sizeof(acl), 0);
-> +	if (ASSERT_OK(err, "set acl")) {
-> +		ASSERT_EQ(skel->data->set_acl_ret, 0, "set_acl_ret");
-> +		ASSERT_TRUE(has_bar(skel, file), "bar after set acl");
-> +
-> +		ASSERT_OK(removexattr(file, "system.posix_acl_access"), "remove acl");
-> +		ASSERT_EQ(skel->data->remove_acl_ret, 0, "remove_acl_ret");
-> +		err =3D getxattr(file, skel->rodata->xattr_bar, NULL, 0);
-> +		ASSERT_TRUE(err =3D=3D -1 && errno =3D=3D ENODATA, "bar after remove a=
-cl");
-> +	}
-> +
-> +	if (ASSERT_OK(ioctl(fd, FS_IOC_GETFLAGS, &flags), "FS_IOC_GETFLAGS") &&
-> +	    ASSERT_OK(ioctl(fd, FS_IOC_SETFLAGS, &flags), "FS_IOC_SETFLAGS")) {
-> +		ASSERT_EQ(skel->data->file_setattr_ret, 0, "file_setattr_ret");
-> +		ASSERT_TRUE(has_bar(skel, file), "bar after file setattr");
-> +	}
+bpf_ima_inode_hash_allowed() only checks bpf_lsm_is_sleepable_hook(), so
+sleepable LSM programs on inode_set_acl, inode_remove_acl,
+inode_file_setattr, and inode_copy_up can now call bpf_ima_inode_hash() on
+dentry->d_inode, which locks iint->mutex in __ima_inode_hash().
 
-[Severity: Medium]
-Should test_inode_xattr() skip when POSIX ACLs or
-FS_IOC_GETFLAGS/FS_IOC_SETFLAGS are not supported on /tmp, instead of
-failing?
+vfs_set_acl(), vfs_remove_acl(), and vfs_fileattr_set() hold inode->i_rwsem
+across their hooks, inverting IMA's iint->mutex -> inode->i_rwsem lock order
+and causing an ABBA deadlock:
 
-tools/testing/selftests/bpf/config enables CONFIG_TMPFS and
-CONFIG_TMPFS_XATTR without CONFIG_TMPFS_POSIX_ACL, so on a tmpfs /tmp
-the initial xattr probe passes and setting system.posix_acl_access
-fails with EOPNOTSUPP.
+CPU0                              CPU1
+----                              ----
+lock(&iint->mutex)
+                                  lock(&inode->i_rwsem)
+lock(&inode->i_rwsem)
+                                  lock(&iint->mutex)
 
-With CONFIG_FS_POSIX_ACL=3Dy on a filesystem without POSIX ACL support,
-vfs_set_acl() calls security_inode_set_acl() before set_posix_acl()
-returns -EOPNOTSUPP. That leaves security.bpf.bar set on file when the
-if block is skipped, leaking into the FS_IOC_SETFLAGS has_bar() check.
+ *** DEADLOCK ***
 
-Similarly, xattr-capable filesystems without fileattr_get/fileattr_set
-(such as 9p) return ENOTTY or EOPNOTSUPP from FS_IOC_GETFLAGS, failing
-ASSERT_OK() instead of calling test__skip().
+CPU0: process_measurement() -> inode_lock() -> ima_appraise_measurement()
+CPU1: vfs_set_acl() -> security_inode_set_acl() -> bpf_ima_inode_hash()
+
+On overlayfs under IMA or EVM fix mode, security_inode_copy_up() can also r=
+un
+while iint->mutex is already held, causing a single-thread AA deadlock (and
+normal copy-up inverts OVL_I(inode)->lock against iint->mutex across CPUs):
+
+process_measurement()
+  mutex_lock(&iint->mutex)
+  inode_lock(inode)
+  ima_appraise_measurement()
+    ima_fix_xattr()
+      __vfs_setxattr_noperm()
+        ovl_xattr_set()
+          ovl_copy_up()
+            ovl_copy_up_start()  /* locks OVL_I(inode)->lock */
+            ...
+              security_inode_copy_up()
+                bpf_ima_inode_hash()
+                  mutex_lock(&iint->mutex)  <-- deadlocks
+
+Should bpf_ima_inode_hash_allowed() exclude hooks called with inode->i_rwsem
+or OVL_I(inode)->lock held, or reachable under iint->mutex?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203134411.1092=
-433-1-a.s.protopopov@gmail.com?part=3D3
+433-1-a.s.protopopov@gmail.com?part=3D1
