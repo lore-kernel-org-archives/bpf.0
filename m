@@ -1,86 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315199;
-	b=2U+7g7UknFH7+RfMjDHWPXX47XG6zSyOUHdaHJ85JqwSZTR1bv0/8w64HUBfzawBwCyn
-	 /xAcF/oZ0QV3yqVzl/tyUf9kaEoVBP2D/eYQzeeujgyLvvAMVvoA9NmbpF5SsYZjWfp11
-	 8LYuge6cCCeAQj5fjPp0d/PNpTng5PJWgp3NWw9cN7hc5wOGmpdZ4ZfijRiK9v/ZcT+Vc
-	 bRu/M2fr0JMkFfYzT6KRWAEmlrqKLpZFuxgjETBX84QU416sE4YBxJCVDlZO77mzGT38d
-	 CqfzdZGKVyr7GZ+YXaZpw6NVJQHHgzCj43iCPFet/yxQrNdP1Bmhht3uQ0wVY4hH49A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315199;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=+V49upMGjRWy7WXINhjdDpgdKxz6nxwYKpu3XH0f03o=;
-	b=UBiNE6I+k8kP/v3AdSrHveBZ8hmXi0B30xSUoJlVTkFTjHbNByKkajxU/g0WLFsYJJIP
-	 3n5JbH4sqm2uOO1XWmQaegHXoTONBqNU6jfea1Bttq0CA1rNMrO03fSYVboSjffz35E/u
-	 YSxmCGf0/WVj3O7AGW7RYqcRzGBGrQMZT1Q+38YRZnj7yST2KcgHdV+eKnz/m/ysxjJnS
-	 RYdrLDv73sRWf0udcRBimpMkAXiKDZC3WMo9p6fNEbTrjoEzUKHfIUWAut/+zgXKnl/SS
-	 S2FUKhmvOC9l4Sc579iGfMzhDVg6GLZ+6TONqQD8+1d17z42W+WfSpK6dYNrRdNw8Ig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=nAmQx8ig;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796315266;
+	b=HhoV08CtORmTcJyB0GkeihQQAIDUP2emQ4HKjZc3GsQ1tMElxJs9/DwPYxEz3VsFkgNw
+	 baCuOaUKgQO8aJBtzLTzQIAb0T0BKWoCrnjdBw4A+A3XIsS8iXQBAX+owpba2eVsQpjR/
+	 UroHwmxIQ/ovlFp70IZfAzSVUYGlRwd4sKyMoPEcrTMdFpVcEcbf+RykZEYTiZdDhB5qi
+	 07U2cig0w7Z0gCk5Aplru7J329akF6y7awOtjDS4CD3fdfHeHJcfdj3QFKoOth7KXVAnD
+	 3C7kOjK2rdhZzw08M4SLqgWeAlip2VHtdUaBUQaKOQYkuqM+hQ0UAd/jbliHF0dUcnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315266;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=nyDpMW08dY8QgMmQ0R3quDb0MxYYIWaf4yGACtEC4C8=;
+	b=0Q7kirFjuijX6be99eDCzBoZsNIyVbpQhEBRqexbLuR0SdAPb7AeDvmCmvWOd2F9lDlq
+	 Ralk54Jij14IyCKQYunOVI2ieRMZ6Z1HZYBpwc2aXfiEHeD95thOMGmzHJvmV8Hysgqxx
+	 TrYJ6njSgLBoCndn7aeMKFm++745ZiGHLeWWQaJr56UDDiW3exJLPngHKHTiL3GeRdBMd
+	 zgEejJY3AAKiJ+CB3gkVVDEeJnLLGUZ93hvjQwyN3dENgMvdCg3wR2jASsLZINyaEW5Fp
+	 hjhX9Hmar1AZeEYXjrnAih7lHmFT+36xsyX72VP/fBuVPKPshBQ6BPPtw9xUH7mkrJg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ALFooOBV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00021606A32C;
-	Thu,  3 Dec 2026 16:26:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00021606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66AD6606A334
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 16:27:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66AD6606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=nAmQx8ig
-Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
-	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B3FoXxo2954897;
-	Thu, 3 Dec 2026 08:26:10 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=+V49upMGjRW
-	y7WXINhjdDpgdKxz6nxwYKpu3XH0f03o=; b=nAmQx8iga6K3Hv9Obmf/K9+ibGq
-	qf/mrJ31YSrS56jG1L9CqfkMvzXtDcpn/L8GRtF/Rb+o+SRpRGQBz9qKLd1uYjqh
-	mAnPVmWRm/WKsKIX/jj4RfC6Vez49HtYnWGu0PcfNekqsfuttpEUBAYWlVnbzc9C
-	dB+4VDzHmV91MB1KLP0HfwdqJ64qKBwzdLKSPfiXXIc4zRuqZvx0e/iAR81QHant
-	dgtmXOCQMHvOw2Wxrte4G7EsCP8oHbhhMPOWWTRwsRTuKmI7cRuMrkIcquKXUBqG
-	YAcvjm2PImW61akkM/1JhGCHsqxFGgtWUxNmJTk2jpkpmNnls71RSXWg8lQ==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by m0001303.ppops.net (PPS) with ESMTPS id 4jawr7vqfb-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Thu, 03 Dec 2026 08:26:10 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
- (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 3 Dec
- 2026 16:25:56 +0000
-Date: Thu, 3 Dec 2026 08:25:56 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: <jrmmhm.kernel@eldare.de>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn
-	<willemb@google.com>,
-        Simon Horman <horms@kernel.org>,
-        "Michael S. Tsirkin"
-	<mst@redhat.com>,
-        Alexei Starovoitov <ast@kernel.org>, Michal Luczaj
-	<mhal@rbox.co>,
-        <linux-kernel@vger.kernel.org>, <virtualization@lists.linux.dev>,
-        <netdev@vger.kernel.org>, <bpf@vger.kernel.org>,
-        Sashiko <sashiko-bot@kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data
- to read
-Message-ID: <axGYFHiXNu7+T7gR@devvm29614.prn0.facebook.com>
-References: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
- <aw92GP5n9ydBzM8x@devvm29614.prn0.facebook.com>
- <179628461880.7.9850109758188110811.1829254461@eldare.de>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ALFooOBV
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c525912ac21so10369766b.0
+        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 08:27:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796315265; cv=none;
+        d=google.com; s=arc-20260327;
+        b=c6PpMoal1j8QEXfE56QQnhqQddU3IOxs9kWZ2fyqGPRo4G4PHj9ALs+6Pkfg6BBprR
+         ejAnT2zBxSJhJiHhfriZ1zI3xiE0rCjqRsLH0hrRN8Z1kC5AxYE4ZpgGPFqNZObdCGHY
+         aIbc6FWkP7L2NSLyleoxlofnWVGCzEQy95gZCzB7mxpER5zjkynFv8QjE6LuYH5lxJcR
+         ZsqvP9EKvGN/25hw20RrFHweCEOpmZHN3yIjtW80JNxjNnWCyc24HWpBKY91pr3IZdmF
+         CnAStKOQRe1SAE9KJ/2xfolkS57lKlOQG7vAGRVFckI/sWW6/Wu2g0bizfR3b8v2qTCd
+         DBJQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=nyDpMW08dY8QgMmQ0R3quDb0MxYYIWaf4yGACtEC4C8=;
+        fh=Zuo6YvhWJBaYrf7z+x88jPesGFZiJhDa1Q7RAh3PxL0=;
+        b=R8hSrQdseQP43bRzA4lBEQKis5A2RoAnijV7SB28YOIglgiecQiKfKoxSQlAIALa8k
+         pu0CcI1D07VHlZFPJRqVDvznGbwtIXGyy3qCzW6E7xbFSNygQY7VDnTsXee1HdsBHRFV
+         kiYPj9fhHdXkcUpEZleLOxSzxBnsYOnkl84EfWDTbEjVIvt882IUqj+Cen6lPdzwd72j
+         LffQ+zO9Auk+AHuvcNltBudvUMMtTnYqiB2C3y9zNQ3A1msdS8lOszXcnzNjsRstwVHi
+         zByIj+jTkR9jGenZSCYaOW4k6MrvV/mSwBEq+wjq56kcaNcfna+B5pEurb4nA7bsA6Dd
+         94Aw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796315265; x=1796920065; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nyDpMW08dY8QgMmQ0R3quDb0MxYYIWaf4yGACtEC4C8=;
+        b=ALFooOBVP/Ot6LK9cIoK2rW/c29DtFbd6tZuzJyKCJKXKBGBo1PSrhzh/y/+ypONKf
+         mFOZW22t5dOAHVQhk4ietTqVUQXWWEluNmkspRIdbt4AD2R1aSyNz6mLb3HXno34xJxe
+         UfpPAiWfZ3sciLgJP//Bj+N2JJ8QsfHALwVEraYenNIS0ZGubsbXE4JI2uXePPufGOCf
+         OFP8flq0ruIJp5PPq9r/i0QHxg7YycfGHKoAUj9gWE172RndIrGcUhnIgpx369ltIAlF
+         tNsdgFMoZ1Hd03H7tx6iBEU4XvLT3Z/VMc2CYPR74+3pQi5EsW8/TVUF2p59lIrs+AA1
+         K2YQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796315265; x=1796920065;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nyDpMW08dY8QgMmQ0R3quDb0MxYYIWaf4yGACtEC4C8=;
+        b=hs7PMV2sv+ckHLOmfRwhBQpVarn4wBaH01XdAmXuNILAw/MvzUVQsuGynYxN/Exv9l
+         zxaiVBPcg1JPpaAEvWUW0g9Pj8cw1BWARDuP3O9xgqRafxr3eYDQ2NxmaZrv5k0YotRP
+         mqCvmFfAoNab5+9s5jV5OeCTp77sFaOpDBg8Xx5GzrOE5PypbPzpdNKrs70JrrdFqBKN
+         9b8aG9DYnAnAVJbDwxIHwVB/5uro/gBIMyrK7O5eH0VOjhMhbdAb8XS3hlsNBcVtSkch
+         Xo+49dEVHwXalMwCCdk/+Zh+51Jb4U9van4MlftPtrvf/mTrCrXStL0PAXAJrmpQ4dwH
+         sWEA==
+X-Forwarded-Encrypted: i=1; AL+hErE3UnsDHPiO8037S5caxiO2vebdkdNUKz3yIIDo7QYfkFc+Mc2A83ll++MV0QoqWbecjEQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ty2PtkG/v//VtMlZvHU4qU0Wjaj/yvXK1EHlAYzSC2x/uH9Lp
+	s9/GMWCgrAlSQmhTMynNlxRLQNkP8za5hxHNo4Jcu4biMGDZr53uyP2riQ/4LUKnFcfPNHURduV
+	MBMxTjMWp7l8hlQ7/OuynuuFCM2z1bBxDY9GijdDW
+X-Gm-Gg: AZFdTZdqHD3CLk1/5i6Xw3dpWQ5c2yXauWz+J6muqvmySHgZnErna+MUNgXNVKRHxRG
+	pEpFyDG2h5Gi/oalV1Vqmn7fnLnW26UDKJaxcZvZJQbee+yz2Tti/3/CICwRb10VqFOKMG+MjRV
+	12v+dl1MzBlcNZiqI3wJ3KF2JsQk0StsLit9RaON2EF3/j6ghiRxWoGOVsAvpiSRTepDJcsgqWG
+	MLFvfmO71WhL/kso8p3usgVp7kFcbli5GQOjCEDbl1vGEztd25Fn34AqsalTaQZjCt/J+y1RzrI
+	6sc6LW++ADpisbwQGn5zgdRiQKGC6NPwzE3fMjmsYjhJLiPwHmfjYOCHE1LoWe2IRxMWWKWRN/H
+	QJY3gUKl9BgW2GGZlYbcftqplRhzUs/19J2N7s3Wf0/+q1q88nujVc1YJu3lh3s0Axje5I5ZRmp
+	eH2WNxt+IJqFuEcwyN02WjNdOgzFEWfYTpCY2KOZ2cw+H7U4m7mZWLvgEmLMESy1h15jRet3TbC
+	IjX4/HpGhI=
+X-Received: by 2002:a17:907:1c9c:b0:c49:df95:fd0 with SMTP id
+ a640c23a62f3a-c519ac70721mr2620749566b.48.1796315264219; Thu, 03 Dec 2026
+ 08:27:44 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -90,53 +106,79 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <179628461880.7.9850109758188110811.1829254461@eldare.de>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2NSBTYWx0ZWRfX2OT6KLEgDeIE
- /pPRT4muN7466kfs1KRCGkRfO7NzSEWP+iLXtwxkEo6DwnJnaL3nCjyD0D4ZBsOF34fkIESE0SU
- Cx94Q5trKU/kVhIf16wUdIa12sPQktM=
-X-Proofpoint-GUID: u-fdmybjq3sM6oHjygmt0UjdhxbUNiTJ
-X-Authority-Analysis: v=2.4 cv=Woy+otfv c=1 sm=1 tr=0 ts=6b119822 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22 a=PuHwaXIBNscIcK2IwSsA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2NSBTYWx0ZWRfX0sdKU5CqYcih
- vC5BUtIrld3ZNHGPZguSvghp2C+i5vjitZbnMJtoF5ZYf3cOaia9MgK3HSU0DtT8q9OaZorBIz0
- 0ruLneK5IEsHarh+8SEyJTVfMoTSnzRDajHrhJFMksNlixMA6NqC448W+jo1KKsxnm3qw1pV3wC
- gv5/r2+o0skKzZCXzoqt8E90uUWxHZ40Sw9CyaH24gbkfuAvrl7pd8vD8ZoMnVorSaPTojJFvOG
- /g/xhkRZzoSeToDgrJF57VzFKZHKreNr/2Yv61+lXxBX4YGM83xCX4qyaLfANJgq0WIWOnD6jfp
- 6cbaa8iqnNgarwA5jqJbmPmZh2hoYlUacmWz9SQ4ipPGm+5K3Z0SgB/bYZEzlaGXIQiPfS1eulf
- Jjlv1/6eW9XKLOZstA5pqKrA4cfN/kd1rEM4FIBLZfd8wcSzrejFUA89ivwHaO3JxjcuFt+ULMT
- B43geGNR5ueWkOElLhg==
-X-Proofpoint-ORIG-GUID: u-fdmybjq3sM6oHjygmt0UjdhxbUNiTJ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <20261202023920.595207-11-jthoughton@google.com> <sashiko-outbox-244732@kernel.org>
+In-Reply-To: <sashiko-outbox-244732@kernel.org>
+From: James Houghton <jthoughton@google.com>
+Date: Thu, 3 Dec 2026 11:27:07 -0500
+X-Gm-Features: Aa3M54q5v25iyqE6HGG_Z5FXsu61Sks3hdjSG-mR1ZsGJbbu9E94uOG1_ZtVkVg
+Message-ID: <CADrL8HVa6Xiae3+qgJ2qQ-m-JrEwY36RPzqiVMngtSpQjZxsDg@mail.gmail.com>
+Subject: Re: [PATCH v2 10/12] uaccess: Refuse and warn in access_ok() when
+ current->mm is NULL
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
+	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
+	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, dsterba@suse.cz
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 03, 2026 at 07:56:53AM +0000, jrmmhm.kernel@eldare.de wrote:
-> On Tue, Dec 01, 2026 at 05:36:24PM -0800, Bobby Eshleman wrote:
-> > I remember modeling this after unix (and I think udp?) which seems to
-> > still use ingress_skb too. I wonder if the issue exists there too?
-> 
-> Thanks for asking, I tried unix and udp with test programs in a VM on
-> the base this patch was sent on (net 656683f2e292). unix is affected:
-> with data only in ingress_skb, a blocking recv() on a stream or datagram
-> socket (seqpacket cannot be in a sockmap) returns -EAGAIN at once, and a
-> reader that slept first sleeps until its timeout although its data
-> becomes readable once the backlog has run. udp does not hang but spins
-> at full CPU and ignores its timeout, which Yuan Chen already reported on
-> bpf-next on 2026-09-29, where Alexei sent his fix back for changes. I
-> tested no fix for either, and all of this is from one build on one
-> machine. I can prepare a unix patch if that is welcome.
-> 
-> Jerome
-> 
+On Tue, Dec 1, 2026 at 9:53=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] perf: arm_brbe: false WARN and broken filtering in
+>   filter_branch_privilege()
+> --
+>
+> commit c51cfe7734b475135fde7076d5f8a8f55775551a
+> Author: James Houghton <jthoughton@google.com>
+>
+> uaccess: Refuse and warn in access_ok() when current->mm is NULL
+>
+> This commit adds uaccess_without_mm() and updates access_ok() (and x86's
+> clear_user()) to warn and fail when current->mm is NULL.
+>
+> > diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/=
+uaccess.h
+> > index 9f5bd9c69c249..6ce7d0fe3bf9c 100644
+> > --- a/arch/arm64/include/asm/uaccess.h
+> > +++ b/arch/arm64/include/asm/uaccess.h
+> > @@ -17,6 +17,7 @@
+> >  #include <linux/bitops.h>
+> >  #include <linux/kasan-checks.h>
+> >  #include <linux/string.h>
+> > +#include <linux/uaccess_mm.h>
+> >
+> >  #include <asm/asm-extable.h>
+> >  #include <asm/cpufeature.h>
+> > @@ -37,6 +38,9 @@ static inline int __access_ok(const void __user *ptr,=
+ unsigned long size);
+> >   */
+> >  static inline int access_ok(const void __user *addr, unsigned long siz=
+e)
+> >  {
+> > +     if (uaccess_without_mm())
+> > +             return 0;
+>
+> [Severity: Medium]
+> Does this cause a false WARN_ON_ONCE(!current->mm) and break branch
+> privilege filtering in arm_brbe's filter_branch_privilege() when a PMU
+> interrupt fires while current->mm is NULL?
 
-Thanks for checking, I'd probably submit a follow up to unix too. Maybe
-some tests to the sockmap selftests too if it is simple enough to add
-there?
-
-Best,
-Bobby
+This is right. I'll most likely go back to the v1 approach for this
+series, so this won't be an issue. :)
