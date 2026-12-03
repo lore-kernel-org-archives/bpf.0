@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309721;
-	b=dvzctYf7jxpo0JOIK/+nBDJ4JVNWcUvtox51hTabCzA1LEkSUxRjIDoW6v+lr9Q4Dimt
-	 01q/rCmrmmwXxoxBc48jsJBZOca9x9rnvPf339q/5wZt7blmduPHy9Qz2/zwA0LglZi1R
-	 kN53lqtAxpFDKjeKDqi//xaCMcyDXJhAHcjLfGEybhjAfhFO3/z86IJbHn5VXvtTNhuDI
-	 9jEx2FRPYdlqDg0jjeiesA88FXYVoMkvKCDFwAxVDfHiXj5W9v+3ExU93W33m5ucNa5/W
-	 KRCNSe9jaUZTaarx943WNcT/nz1wPJR4NtP3Xqfvm21tAQkNPzA39ihpDikeVnXgsug==
+	t=1796310234;
+	b=tsguSOpDCfw81Q/AhsTegkSK7mZLMu38IjrT2drmiNdePBm/gawflnh9hlEmkL4BOQCj
+	 I7TgqOfDrMUMyjlVBsFjZutSdiIHAj+kl0VOC8IpV8QYV86stGFmHeDDpTHPA6BvnmgdJ
+	 LfQKTOlS7Tyq/6pEfy2ldRQAkpbwxm/oTqX0RYEX5xg7RPQZ64OLdOwft1GRTn2KkP2/L
+	 WifWObQy49w9rSdubF1euIQrDhrZjBzb0Qr+UEt39A7HYTqsTDV9HovKnqNJKsTZmV3zI
+	 xhNTVgfh0HR9p3kBlsVlNIrdzHcIH8KV0wx2FGCUwVeTiPbNsZ8UZ5im/l07ghhxMOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309721;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=TI1kss2saYbj7DGJ7xutt6JmLOECzioH3fUdPkOIR3E=;
-	b=F5nL+bJhuqGC+AWh6Ap8Ipw9cI8q2wlx8tHL+BxyNp4naLlxU0oLHYQtnE5y3ue/8LF4
-	 pE6xMkhU22wvDMVNFh1JhJLAg+N2k94sgwYpADkitrTHJBufHJyc0H43X3r+WAIhfT2rm
-	 ftfN7HwS9hPobI9ZUNaRf+CygIIAAVtyQs6xBB0sk5rrN6h2KubwsMVZWIE+X5KAEgLes
-	 72rqwmjPSPirgBBElbI+h5Dr1DTL6gQ99RTEFsoHYO9ZRHdPBigEkCs2kU8mC3tFpQDMl
-	 N4U+Gf9Ud7a0JgIF+4M9J3sgkAOI9AgrDfPpRkoUhXPhEV9czkDuocLQFcurxwE6QFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310234;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Zk2Sp7BGrxxzWlS3dkvQnaBWlW36q6T0kfRseV4Y5wc=;
+	b=gXpt8gJMZ0fAtGm89w+Waon6m6VD+0+H5XQ9q3f3jzMAJguiLvss3m9pd0Ox0nOSPLce
+	 C6vpSXT54QADesT9LfLQT3vbkTgQbeFoMs0t4blByJfd5xRlMoGA1o1cu4m7B15sY6q48
+	 XT2NgFZrteGLPa3LNTPYVk3cF8UY6ktsmt04Qd37YBZ089jad2jgPo3DW6isLOenI335n
+	 3Nq+nNDMDlbbqEWkYWk+fRkzRiYKy9fdWJVhRajrXK8nK2fc0khSVAy7h8o8AT0Ucdd7E
+	 EiTGaQ8hH6Bo71VsRhKklPakRkvgEBKSZvRM+a7Qn9SBBPjkpgGx/1JxWSHHTL2lK3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=II9f15Yk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RxxFyu32;
+	arc=none smtp.remote-ip=95.215.58.78
+Received: from mta1.migadu.com (out-78.mta1.migadu.com [95.215.58.78])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C77606A322
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 14:55:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D00D606A330
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 15:03:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D00D606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=II9f15Yk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4628A1F00899;
-	Thu,  3 Dec 2026 14:55:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796309721;
-	bh=TI1kss2saYbj7DGJ7xutt6JmLOECzioH3fUdPkOIR3E=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=II9f15YkomR1Tg7Az/x8V3evCYSW/FZ2L4WyDDT2trAMHzuV0aHQWFaJgfR9cgxjT
-	 K4U6hnx1MXWkis7n5zt7XWg6o3oxQuI4Yo9Q1tvANVsm7OTSOvWJFCdfRi2h0tiZOn
-	 hAEpQ4BcEz6r0oAobjfd+moIjYeyWNt54H+uEyxP5qsw5lLN+cmaCxJBNKaHuLuzAa
-	 H+kH5drzysXfj5Gc/tkZllxW9koMSIAmyjJQdPJGg7mkvWY19hYveY2mbME2yZqNSY
-	 U+bML760QCBC2nayUTWUZvvBHXC7ru/bxSE4gDJBn/PlX2ahft/iAqkCGcjg6oGlHa
-	 09fQ63u+zSiWg==
-Message-ID: <sashiko-outbox-248028@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2 2/2] bpf: Reduce branch predictor flush and
- move it out of pack_mutex
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xu Kuohai" <xukuohai@huaweicloud.com>, bpf@vger.kernel.org
-In-Reply-To: <b9e8f1d2f3f419bd739f8b54ba22ccbd677e0a9e.1796304466.git.xukuohai@huawei.com>
-References: <cover.1796304466.git.xukuohai@huawei.com>
- <b9e8f1d2f3f419bd739f8b54ba22ccbd677e0a9e.1796304466.git.xukuohai@huawei.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 14:55:20 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RxxFyu32
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ryo0wRf1Yo4K9VFON99j/cgTJxb/s7myVFAjFTxty3M=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796310232; v=1; x=1796915032;
+ b=RxxFyu32rODwgeLubkr8nFW7TZEi9FcooH5qyb5NU673AdJ55QbhCeYzItHn5fAz+HmSirQM
+ j91SIuwjkdFoBZfUx+N8Acov7DBlrhtnVA6bHZHUv1w7yCx9A//q2QaGkxt0R8A3P6/+hTN6unZ
+ QtWf5790BNgBNMQAJfKF3Zog=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0d6b2b13f40601e3;
+	Thu, 03 Dec 2026 15:03:52 +0000
+X-Mizu-Trace-ID: 0d6b2b13f40601e3
+X-Migadu-Flow: FLOW_OUT
+From: Tao Cui <cui.tao@linux.dev>
+To: tj@kernel.org,
+	josef@toxicopanda.com,
+	axboe@kernel.dk,
+	ast@kernel.org,
+	alexei.starovoitov@gmail.com
+Cc: cgroups@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	daniel@iogearbox.net,
+	linux-kselftest@vger.kernel.org,
+	cui.tao@linux.dev,
+	cuitao@kylinos.cn,
+	ameryhung@gmail.com
+Subject: [PATCH v15 0/4] blk-iocost: BPF struct_ops cost model
+Date: Thu,  3 Dec 2026 23:03:34 +0800
+Message-ID: <20261203150338.2625598-1-cui.tao@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,65 +75,100 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] bpf: high-order kzalloc_flex() in alloc_new_pack() exceeds
-  costly order
+From: Tao Cui <cuitao@kylinos.cn>
+
+This series lets a BPF program take over the cost model of one
+device. The BPF model provides calc_cost() for charged IOs plus two
+transfer coefficients for the completion-time sizing, io.cost.model
+selects between the attached model and the builtin one, and enabling
+and disabling the controller stays with io.cost.qos.
+
+The builtin model is a linear formula derived from a handful of device
+parameters, and the right formula is device specific. A BPF model can
+be adapted to the device and updated without rebuilding the kernel.
+
+The series is based on next-20261201.
+
+Changes since v14:
+ - p1: put the three BPF fields under CONFIG_BLK_CGROUP_IOCOST_BPF
+   with stub helpers, and pass IOCOST_CALC_* flags into
+   calc_vtime_cost() instead of a bool (review from tj)
+ - p1: iocost_model_ops gains a name[] member; io.cost.model prints
+   "model=bpf name=<name>" and the docs cover the new key (review
+   from tj)
+ - p1: rework the attach/detach lifecycle: .reg() keeps the bdev
+   reference and stores the ops pointer in a private member,
+   .unreg() reaches the queue through it and drops the reference,
+   and ioc_rqos_exit() queues a work item running the usual
+   .unreg(); a NULL-link attach is rejected with -EOPNOTSUPP
+   (review from tj)
+ - p1: switching the cost model resets the per-iocg vtime state
+   accumulated under the old pricing: debts, delays and waiters are
+   dropped and vtime snaps to the activation target. An RCU grace
+   period before the reset ensures every bio priced by the outgoing
+   model is accounted for; the accounting also resets on attach and
+   on device removal, and the model write resets before freezing
+   the queue so it cannot stall behind the waiters it releases
+   (review from tj)
+ - p1: clamp a bio's completion-time payoff to vtime so that stale
+   costs from bios still in flight across a switch cannot push
+   done_vtime past vtime
+ - p2: drop the field documentation block that v14 added to the
+   iocost_ioc_tick tracepoint and return it to its v13 form (report
+   from bpf-ci)
+ - p3: mount cgroup2 in a private mount namespace, return negative
+   error codes from open_nullb_dev(), and preserve the working
+   directory across the setns() unwind (reports from sashiko and
+   bpf-ci)
+ - p3: add the upper-bound validate case, snapshot the stream
+   counters per phase so the assertions cover that phase alone, and
+   probe the tracepoint via kallsyms instead of tracefs
+ - p4: the coefficient readback under a BPF model shows only
+   "model=bpf" plus the model name, and the io.cost.model key table
+   lists name=
+
+The p1 lifecycle rework and the model-switch reset change the
+reference semantics Alexei's ack covered (the bdev handoff, the
+workfn eject, the new iocost_model_ops members and the NULL-link
+rejection); a re-review would be appreciated.
+
+Tested on next-20261201 (two qemu x86_64 VMs, rotational device):
+the builtin model collapses two sequential 4K readers to ~2 MB/s,
+switching to the attached BPF model completes the io.cost.model
+write in 0.02s and recovers immediately, and switching back
+collapses again; an overnight tidal run of 37 load cycles over 9.6h
+completed 13M+ transactions with all 37 model switches in
+0.01-0.03s and nothing in dmesg. The selftests pass (3 tests,
+0 skipped). The final tree also rebuilds cleanly from the four
+patches applied to a fresh next-20261201 tree, kernel and selftests
+alike.
+
+Link: https://lore.kernel.org/r/20261118131029.797007-1-cui.tao@linux.dev # v14
+
+Tao Cui (4):
+  blk-iocost: add BPF struct_ops cost model support
+  blk-iocost: add iocost_ioc_tick tracepoint for per-period device
+    summary
+  selftests/bpf: add iocost cost model test
+  docs: cgroup-v2: document the iocost BPF cost model attachment
+
+ Documentation/admin-guide/cgroup-v2.rst       |  56 +-
+ MAINTAINERS                                   |   1 +
+ block/Kconfig                                 |   4 +
+ block/blk-iocost.c                            | 705 ++++++++++++++-
+ include/trace/events/iocost.h                 |  43 +
+ tools/testing/selftests/bpf/config            |   2 +
+ .../selftests/bpf/prog_tests/iocost_model.c   | 1021 +++++++++++++++
+ .../selftests/bpf/progs/iocost_model.c        | 189 +++
+ tools/testing/selftests/bpf/progs/iocost_ms.c | 206 +++
+ 9 files changed, 2192 insertions(+), 35 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/iocost_model.c
+ create mode 100644 tools/testing/selftests/bpf/progs/iocost_model.c
+ create mode 100644 tools/testing/selftests/bpf/progs/iocost_ms.c
+
 --
+2.53.0
 
-commit ffc40b7484a2a688a0e417b3e1c0e5493a3fce98
-Author: Xu Kuohai <xukuohai@huawei.com>
-
-bpf: Reduce branch predictor flush and move it out of pack_mutex
-
-This commit switches branch predictor dirty tracking in the BPF prog pack
-allocator from per-pack to per-chunk via a dirty_map bitmap, and moves the
-predictor flush out from under pack_mutex into a separate pack_flush_mutex.
-
-> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-> index 4c908133011df..143fa134fea55 100644
-> --- a/kernel/bpf/core.c
-> +++ b/kernel/bpf/core.c
-
-[ ... ]
-
-> @@ -1235,16 +1242,16 @@ static struct bpf_prog_pack *alloc_new_pack(bpf_j=
-it_fill_hole_t bpf_fill_ill_ins
->  	struct bpf_prog_pack *pack;
->  	int err;
-> =20
-> -	pack =3D kzalloc_flex(*pack, bitmap, BITS_TO_LONGS(BPF_PROG_CHUNK_COUNT=
-));
-> +	pack =3D kzalloc_flex(*pack, bitmap, 2 * BITS_TO_LONGS(BPF_PROG_CHUNK_C=
-OUNT));
->  	if (!pack)
->  		return NULL;
-> +	pack->dirty_map =3D pack->bitmap + BITS_TO_LONGS(BPF_PROG_CHUNK_COUNT);
->  	pack->ptr =3D bpf_jit_alloc_exec(BPF_PROG_PACK_SIZE);
->  	if (!pack->ptr)
->  		goto out;
->  	bitmap_zero(pack->bitmap, BPF_PROG_PACK_SIZE / BPF_PROG_CHUNK_SIZE);
-> +	bitmap_fill(pack->dirty_map, BPF_PROG_CHUNK_COUNT);
-
-[Severity: Medium]
-Can doubling the bitmap array in kzalloc_flex() cause compaction stalls
-under pack_mutex or spurious -ENOMEM failures?
-
-On 4 KiB-page systems, each bitmap is 4 KiB * num_possible_nodes().
-Doubling it pushes this contiguous GFP_KERNEL allocation past
-KMALLOC_MAX_CACHE_SIZE to order-2 pages (16 KiB) on 1-node hosts, and from
-order 3 to order 4 (64 KiB, above PAGE_ALLOC_COSTLY_ORDER) on 4-node hosts.
-
-Under physical fragmentation, an order-4 GFP_KERNEL allocation triggers
-direct compaction under pack_mutex and fails with -ENOMEM without reclaim
-retries, even when bpf_jit_alloc_exec() would succeed via vmalloc order-0
-fallback.  This is also paid when bpf_pred_flush_enabled is false.
-
-Both alloc_new_pack() and bpf_prog_pack_free() run in sleepable context
-under pack_mutex alongside bpf_jit_free_exec().  Would kvzalloc_flex() and
-kvfree() avoid these high-order allocation failures?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796304466.gi=
-t.xukuohai@huawei.com?part=3D2
