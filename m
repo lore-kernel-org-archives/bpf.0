@@ -1,107 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.153.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796319752;
-	b=5ft2Tasmbo4vNg+mA47Zqz+8pjXk/fBEp2N7uQtkBsivYYD55bHQF1/vgrvYU6fkdNMM
-	 MkibWAvRhET4rB82yxMhUWco+R+wIvmzqEUFDnw6dTwohoWllTX5D63HgEXI/KneBolGa
-	 B2PPeYmeVTrN5DH7FWPbXYfScy0ix8dEegfF2jRRG2lEvxBxiQkK8qQUeFqKO9uJ1zZM5
-	 zPEwmq3DTsDOXWG4wRkdeUdRfXw0iLaEqoFrof1i1pd0HJqnTvbvRV3E/JdiHZCfM11Ew
-	 eRnp3QtYdzgySwRwtnr1mQ8ITr913Uxz/edtFxGtpp2df1WsreZJnA8EykWLW8DjBdw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319752;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=/JYjsgtB8L8sTmM+nxuhNhEUFTZhdx6oQtDqNulpcz0=;
-	b=pnk6zBjIgNYtez8Rsse03m6ecotcf1+Un3p2V/jRPMQZzU0Ip+bZ1oIl6aqKAcsGBFGr
-	 wZU9pFc8Rk1+fCpnbrBBhOPi4zdAMYjE2bySMWfq6Y6TGYQj/cqxVVTqNT7uh5Hu6dyhT
-	 6EcMF+0y61FjyG7VcgViWeGR2jVYJCAYE0i0+c2lI96l3Sa2nKgpuGZl2yYC/+nU7jr7p
-	 zTvBzreyMLrg+diigburA8N7AB3ReRpLL4nCiOt9ZwqkSWxTRy2dvLcYHgEIsLI3MU5Vv
-	 xGs3hLEh0+nagCAeU0QmEBFLg3pQcIcqdbDtl45fXXksoeCgJ+Vij6mrmFDSLzAK0Tw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=OSYttEht;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796320461;
+	b=yXHKXOIBdgkDRscPUOkCP3kUINLVg0DQgSgoFiLorZcvOHNIReCLmhXcJC8+3gzrvQaR
+	 Naj1Y68HSOyed0eYLos50GvqzoRku4Bs5dt7Jv8emixEpRngDiqR0u2gjntxpDbZl8yFL
+	 FoVtjfUUsXXPMX+44En0ab0E/SvrLKHb7EJcGxvJZP4Z4k1mEBohcQcvFIsnJvoQgjJtu
+	 YcPXW25Y1Oy+7K1AfXY8mBS/KNSYXkONs6vv+ygdrd+MM0rXugv6hOEyP4CTnG9QOU1Ia
+	 Cv1jEhJLCOo513FUFA8z92xsremN/Hr0LGzcE7sg8O2ndM4wF0Z70KD7uZtGRI+97SA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796320461;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=V3dj2vGYlxQrnyAxGC0aIn1NLRjDII8l2s923t1Oevk=;
+	b=xPUKECknw7sQkDflOSA4rAN+dyQv8KYGqqJZUNo8W2X2WXv8IOySpOHWfbysIJ3lACpA
+	 Uqzk4tG6UP3fDIowHZ90y7BPh+jMEPgHSRY9C7yQXwCkhon4SiHkIqqEOfo2wqbqxjniS
+	 NAEXyzhFW6iPl8YFVSfH6swBPcH9DTS9+DCLauQ7x0sC3SojQ8G1gG1AT4IjhCsbAduUU
+	 7hjAbyCWN5fgROn5uzYM8/GgARitacu+RfBsJ0iHTpgwtbf9U50THEmX0HqQcv9yGkGzP
+	 7BRZDZ9XpqgyTUEFqMiuT+nIFBB1jNmbMTx+yxrMnA1HKJ4tZ9iFt+/j4298svC+2eQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nh00XVVo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE61606A681
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 17:42:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BE61606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D06CB606A322
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 17:54:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=OSYttEht
-Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3FosSe431698
-	for <bpf@vger.kernel.org>; Thu, 3 Dec 2026 09:42:30 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=/JYjsgtB8L8
-	sTmM+nxuhNhEUFTZhdx6oQtDqNulpcz0=; b=OSYttEhtPBu+0mORXboLe/VwYbN
-	DXE6yw7xO8D9/ddb70i1grk7tH6mzYfiQ3jWN/kehVOJgY4QsXwsrwi+KFLmZAoJ
-	TPINRS/uwO6ilgmp8AzTkMXCZv2rGzWzhTtvbVhoDCOJB7HWEY74ZcmVZXYNYZak
-	FW30EKI8fEEWtqu85JCF2TJNv/7r1/ynC3+KFD6fc8DkFjBxEQ9eh/xBzQrbvpZN
-	Og/Qph0xSmXkK48lkI+9U4cIQimyijOz681rDG5FzRUpKF+eGeFYfg8lpg30aT19
-	aRunnNga3Lb75+4EmYVziv0vxsIhIchAzOsf2l5EHqZfoh1zxvCiQomN65g==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jb4crkfh7-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 09:42:30 -0800 (PST)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f0578f1d51so1436305ad.3
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 09:42:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796319749; cv=none;
-        d=google.com; s=arc-20260327;
-        b=g+tGw0htTT/dytvplo4Fhh+hPBP26L13z5cZhkuyMNfpKXF9PcdpDWkPLHA3WbdNX4
-         ARZCDjuoazfOgNTs3y0T0z/y+bths9vPTb8h9YxwtqdPmDj+TsvXp8vhyfpVDi9n2yau
-         K406RCeWeDO+00CUDo7mmI2nzBS+QoLtqN/wo7v7C/rVoMSCuSYhO78AFtDT9QtQG0h9
-         bYS/QLMgcOV/tI2gr9itV/zgcWaecv7flwPVaIasfUicF6z+RPRMJkI5H2h33K53oS4c
-         GLAI27Z3bX7Q9mknlJFW0xrztax3LO9Odlo9K8MxCHSE7Fo5RakO8ZJOQbmHgI506nH+
-         74Fg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version;
-        bh=/JYjsgtB8L8sTmM+nxuhNhEUFTZhdx6oQtDqNulpcz0=;
-        fh=jWDBAUidSHkUtYGmsxsWKvyBLh7uNgfCQOlaLRvSoKc=;
-        b=p8XYNZhmroBVI7U9zHvbMeb6pFderxzGnfgv0+Wb1wEn3g/FmGx3gsu/wGEU3gkR+G
-         zWqZB5FfiGDf5+FMI1uh239Zig/TKyV9VLwnI5nLFpXoIWdyd6R5odTKOCnpwQm3Ep/I
-         rXN2+Q1huyoJz7UFehHTjvdm982h9PsQOo/wSjvUNa73iEN3HFNdbv39mZoP+sEkDwQO
-         5y4msnBHSsqy6w2rITxxJuTwXWi33E1jRRv6bvUNDyaJTO8lKV8zpdvQhcaDgfNxC/RP
-         YAHVdzlb1owlX/nOpGK8+eLV+OHw8pTt0bR+FzmlZ04+WxSPrtXZ/11d+wBXHOnbBvfn
-         F0vQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796319749; x=1796924549;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/JYjsgtB8L8sTmM+nxuhNhEUFTZhdx6oQtDqNulpcz0=;
-        b=Bxt/Sppj6jubUsC5GuDWFOSK6Ace1KCQlMVchLRDAv9DXMaiRxO3Itycxwp5yx1yj7
-         yK6Jw4vPOA0OOGxKpo/lE13He23gtNoBAZCEqmHmFS1sl6xXjIm0rF2gldmrYr9t9gQU
-         z8tzuNwOuXnFGvYJuJlSzy9oM9ekQVfZpMCy42RgaGj2r6o4mU+n69JZ32vaRJwWd8lv
-         Ynew5AAGg2zrVGz2JGETfTtW80hgBQd0H33SvQ05Q2Y3JFBUUlof1wkE6nzyGTaQ6MDS
-         S5wnHe3ZH7Ox2pu+PBPfqHW4vO7DlimKKzY4v9M1YamKP/5pgCCmIgrXnGWsY5PQYrre
-         oqsw==
-X-Forwarded-Encrypted: i=1; AL+hErEvdvKgU/M2cL98yfJTMX2Yv31ia++ActrUdkaDBzAbm6DB+XPVR5CF3lUJvx2HUoIi/gc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z++8JzrFSNrXtB6UFHs9M1rTArAJQFs/urNuZmkeAEIRJ68Ba44
-	jhkN6yCRVYME7RoE2WYU+H2lp5bPNOhX5TxgKktZNcftIUX1JmTx6wXzIiC+QVqcvRBa9bvYkjs
-	hhwZ1t+cre6rCtsKE013g+5s5sboH+GRh05QbxIknvs1sA9DVroF388NS2/Ciba3qUbbKLA4xE1
-	ffrFL0Oc+QzG+I5/rgn7vKTlUQq1M=
-X-Gm-Gg: AZFdTZcAPxh1KlH6ImRR4wyjRaJZvZFWq440ox0+dhWXN048XFmGsqn2y6NP5oYxcxq
-	66yxUXjHCZSPTUMb2f2bohh9u5qLEBgNg/kXiUIZHJXHWFqJN103cTHfE2cb0lqn+rhvp4b7WRH
-	tPW6UCGusPrV6tngf3oG7HIox84bE1C43oefYkKuL6y8PepLTUxLMHM8gGdqoSwCuMIGXhNly/m
-	hfFstNZLO3KE8mR0GZOHPZfdxznAJop
-X-Received: by 2002:a17:902:dacb:b0:2f0:25ea:8fca with SMTP id d9443c01a7336-2f03f11e6f1mr512741805ad.26.1796319749227;
-        Thu, 03 Dec 2026 09:42:29 -0800 (PST)
-X-Received: by 2002:a17:902:dacb:b0:2f0:25ea:8fca with SMTP id
- d9443c01a7336-2f03f11e6f1mr512741315ad.26.1796319748735; Thu, 03 Dec 2026
- 09:42:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nh00XVVo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C4571F00893;
+	Thu,  3 Dec 2026 17:54:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796320461;
+	bh=V3dj2vGYlxQrnyAxGC0aIn1NLRjDII8l2s923t1Oevk=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=Nh00XVVoBzlCK7EJ5DNKiayo5PXhwLwutBwKlfp4FXMZVOv5SO/dG+McFowRijyKy
+	 BmlU3kwLaBgp0g3iWWGoZFeoERP4sMsauV83e63YsDOXqozto9wdbSL6qbIyIP0lis
+	 e4Tk9QuI7yxPVUPP24/5JNeSDe4XBxY6wF4efL9GOexLJeI39MJHBl9hFk6UT4sVuT
+	 378hOuRAPXjviFBIdd3De+mHmbras6Q2bg/s+CQ5m40HPPFtQRjkFgciXtBK7ONryJ
+	 tmMqp5/1o3C0XkZiCCfISoHnbuQfdRGSAAiqrhc6aylbY996cSGvtiGyCj1jOmRH3a
+	 nDQ649bM9ZBCw==
+Content-Type: multipart/mixed; boundary="===============4048342031415141890=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -111,89 +49,135 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124221758.3230929-1-toddfreed@meta.com> <20261124221758.3230929-3-toddfreed@meta.com>
- <87h5h3irxp.fsf@all.your.base.are.belong.to.us>
-In-Reply-To: <87h5h3irxp.fsf@all.your.base.are.belong.to.us>
-From: Todd Bert Freed <toddfreed@meta.com>
-Date: Thu, 3 Dec 2026 09:42:17 -0800
-X-Gm-Features: Aa3M54q_g--J6H480WA3seYmeKulgHGLCW-V3VFuVVljCdWpjJ3roA5df2MOPsk
-Message-ID: <CADh2yMxyiawg8M_2UhB7fgvEvtDZVkeRth8BfvTVO3EybyKbZQ@mail.gmail.com>
-Subject: Re: [PATCH net-next v3 02/12] psp: take the psp nexthdr from the
- packet on encap
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>,
-        Daniel Zahka <daniel.zahka@gmail.com>,
-        Donald Hunter <donald.hunter@gmail.com>,
-        Dragos Tatulea <dtatulea@nvidia.com>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
-        Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-        linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Pedro Tammela <pctammela@mojatatu.com>,
-        Saeed Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
-        Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
-        Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-        Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
-        =?UTF-8?B?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?= <ast@fiberby.net>,
-        Qingfang Deng <qingfang.deng@linux.dev>,
-        =?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@redhat.com>,
-        Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>,
-        =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
-        Hangbin Liu <hangbin.liu@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA3MCBTYWx0ZWRfX6FEFL37lSAJO
- ZCyL4IFyJtEc6TGhgZUfTZD6lC6D05u9vjm+xuSkpCIClFZnr8SKY9a43RvPxaOwhPVhcuyY+rY
- cY4tgTr4cgi2JL4rQTyjkpuV83qgtR0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA3MCBTYWx0ZWRfX4Y2MjrfOBAdJ
- gw6l7WM2dmrtUbTW8fCfyG59ICoyPit0hNrmiYfaRbOnKNORGVLBybPyhYVkFAau2j/2DhF9TGb
- xl/BG8bkIOGUkK9h485cHNJRplVDFDeR8+c7UVs4uwkPLC0xt/j/GdAobZ0uQFIx/kMEg+d1zkC
- MH8xvUm9rRFfu1/cADNSCOSuU54bKoBFC7Z0Hm9j0HVaaenXDf4JhnXG5hH9gysClHWZ+grTNOc
- TVDlRSricniNgteeK28z84Oy1VYFW1kSvtQYKZMwxwLg86QqdYCgXUboNbw4J19DNcx+8VYtTuU
- +4yzoV4bZzmabRnBNxXKRiDrKpUOb0AKTrRvA3M1AbdsqpudGKZdtT3BKZQofmhGb8jXIkvtBrK
- IfRnHYO0R4pSxx0vlDaPKYI6vM77hIaV62Zbo7pjKl7KYb7zkX1hTkmujQ7XV7ukUgJSZK56BtV
- dTNf9GdOuUzQK5NxqNw==
-X-Authority-Analysis: v=2.4 cv=I7Dw19gg c=1 sm=1 tr=0 ts=6b11aa06 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22
- a=auHeJtuZcnMSZ5U2OT8A:9 a=QEXdDO2ut3YA:10 a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-GUID: k7hB5vbGEG4-9iCPsE29m8o6lRMfQtpe
-X-Proofpoint-ORIG-GUID: k7hB5vbGEG4-9iCPsE29m8o6lRMfQtpe
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
+Message-Id: <2a79164067bf675419b3a609aad97acfb2726d4ad423de8c22e3932fed576090@mail.kernel.org>
+In-Reply-To: <20261203172617.1137735-2-a.s.protopopov@gmail.com>
+References: <20261203172617.1137735-2-a.s.protopopov@gmail.com>
+Subject: Re: [PATCH v1 bpf-next 1/4] bpf: Refuse the vmlinux prototype for a module function
+From: bot+bpf-ci@kernel.org
+To: a.s.protopopov@gmail.com,bpf@vger.kernel.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,vmalik@redhat.com
+Cc: a.s.protopopov@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Thu,  3 Dec 2026 17:54:19 +0000 (UTC)
 
-> > +     if ((skb_is_gso(skb) || skb->ip_summed == CHECKSUM_PARTIAL) &&
-> > +         mlx5e_psp_is_offload(skb, netdev)) {
-> > +             if (skb_is_gso(skb) &&
-> > +                 !(skb_shinfo(skb)->gso_type &
-> > +                   (SKB_GSO_TCPV4 | SKB_GSO_TCPV6)))
-> > +                     features &= ~NETIF_F_GSO_MASK;
-> > +             if (skb->ip_summed == CHECKSUM_PARTIAL &&
-> > +                 !mlx5e_psp_l4_csum_ok(skb))
-> > +                     features &= ~NETIF_F_CSUM_MASK;
-> > +     }
+--===============4048342031415141890==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+> bpf: Refuse the vmlinux prototype for a module function
+
+TL;DR:
+- Fixes: tag may point at the wrong commit; backports to stable kernels
+  without the mismatch could break loads that worked
+- New -EINVAL refusal in bpf_prog_alloc_attr() gives no verifier log, so users
+  of older libbpf can't tell why loads now fail
+
+> bpf: Refuse the vmlinux prototype for a module function
 >
-> Hmm, that's a large check in the hotpath -- maybe it's cheap? So the
-> cost for small UDP packets with Tx checksumming enabled and no PSP don't
-> blow up.
+> A program can be loaded with the BTF of a module and the ID of a
+> vmlinux function. It then attaches to the function of the same name
+> in the module, but with the prototype of the vmlinux one. When the
+> two prototypes differ, the program reads the arguments as wrong
+> types. And if the module function takes more arguments, the
+> trampoline doesn't save them, so the BPF programs can clobber them.
+> Refuse the ID of a vmlinux function with the BTF of a module when
+> the module has its own function of that name, which might have
+> another prototype. A module function of the same prototype usually
+> has no ID of its own, as the dedup of BTF merges it into the vmlinux
+> one, and is still attached to with the vmlinux ID.
+> Fixes: 290248a5b7d8 ("bpf: Allow to specify kernel module BTFs when attaching BPF programs")
+> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
 
-It's cheap. For a packet without PSP, the block reads skb->ip_summed and
-skb->decrypted without looking at the dst or the socket. Both are in
-the same cacheline as skb->mac_header, and __dev_queue_xmit() calls
-skb_reset_mac_header() at its start, which writes mac_header.
+Is the Fixes: tag pointing at the right commit?
 
-skb_is_gso() reads gso_size which was just used in
-__netif_skb_features().
+At 290248a5b7d8, bpf_check_attach_target() resolved the address with the
+global lookup:
 
-I measured this on CX7 with 64-byte UDP with Tx checksumming
-(CHECKSUM_PARTIAL) and no PSP, with and without this series. No
-measurable difference in PPS.
+    addr = kallsyms_lookup_name(tname);
 
--Todd
+kallsyms_lookup_name() searches vmlinux first and only then calls
+module_kallsyms_lookup_name().  A module BTF fd paired with the vmlinux
+FUNC id of a shadowed name therefore resolved to the vmlinux function, and
+the vmlinux prototype matched it.
+
+The prototype mismatch, where the module function gets the vmlinux
+prototype, came with 31bf1dbccfb0 ("bpf: Fix attaching
+fentry/fexit/fmod_ret/lsm to modules").  That commit replaced the global
+lookup with the per-module one that is still in the tree:
+
+    if (btf_is_module(btf)) {
+        mod = btf_try_get_module(btf);
+        if (mod)
+            addr = find_kallsyms_symbol_value(mod, tname);
+
+Stable kernels that have 290248a5b7d8 (v5.11+) but not 31bf1dbccfb0
+(v6.4+) would get this backport even though the mismatch does not happen
+there, and loads that worked on those kernels would start failing with
+-EINVAL.
+
+Should the tag be:
+
+  Fixes: 31bf1dbccfb0 ("bpf: Fix attaching fentry/fexit/fmod_ret/lsm to modules")
+
+No later commit in the series (0a1bd37aaae5, 06ce2ee959a3, 017fed259061)
+changes this tag.
+
+> diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+> index b9cd3d50dee5..e0a04f64f2b1 100644
+> --- a/kernel/bpf/syscall.c
+> +++ b/kernel/bpf/syscall.c
+
+[ ... ]
+
+> @@ -3069,6 +3069,20 @@ static struct bpf_prog *bpf_prog_alloc_attr(union bpf_attr *attr, bpfptr_t uattr
+>  					goto put_token;
+>  				}
+>  			}
+> +			/*
+> +			 * The target is looked up by name in the module, so a vmlinux
+> +			 * function might have the wrong prototype for it. Take it only
+> +			 * if the module has no function of its own of that name: the
+> +			 * dedup of BTF merges a module function into the vmlinux one
+> +			 * of the same prototype.
+> +			 */
+> +			if (btf_is_module(attach_btf) &&
+> +			    btf_is_base_func(attach_btf, attach_btf_id) &&
+> +			    btf_has_own_func(attach_btf, attach_btf_id)) {
+> +				btf_put(attach_btf);
+> +				err = -EINVAL;
+> +				goto put_token;
+> +			}
+
+Can this refusal leave users of existing libbpf with no way to tell what
+went wrong?
+
+For SEC("fentry/mod:func"), libbpf's find_kernel_btf_id() calls
+find_attach_btf_id(mod->btf, ...), which goes through
+find_btf_by_prefix_kind() to btf__find_by_name_kind().  That searches the
+vmlinux base first, so libbpf releases before 06ce2ee959a3 ("libbpf: Look
+up the functions of a module first") pass the vmlinux FUNC id together with
+mod->fd.  Such programs loaded before this patch.  Now they get -EINVAL
+from bpf_prog_alloc_attr(), which takes no log and runs before
+bpf_check(&prog, attr, uattr, attr_log) sets up the verifier log, so the
+log is empty.
+
+The refusal is also not limited to prototypes that really differ.  libbpf's
+dedup compares FUNC_PROTO parameter names (btf_equal_fnproto()), so a
+module function whose prototype differs from the vmlinux one only in
+parameter names also keeps its own FUNC and is refused.  The multi-link
+patch later in the series (0a1bd37aaae5) logs the same condition with:
+
+    bpf_log(log, "Cannot attach to vmlinux target %u:%s with the BTF of a module.\n", ...)
+
+bpf_check_attach_target() already resolves the module address by name
+(find_kallsyms_symbol_value(mod, tname)) and has a verifier log.  Could the
+check go in its btf_is_module(btf) branch, or otherwise report a message,
+so users of existing libbpf can tell why a program that loaded before is
+now rejected?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47163865052
+--===============4048342031415141890==--
