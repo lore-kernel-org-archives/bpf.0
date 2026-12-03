@@ -1,93 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311361;
-	b=WFInaz2crpOVqsIGqjrhkDVazi6+HHF8LFW+tWSRkwuxyhGgafG3dKSyUqsgkxD9DAfv
-	 zM3DRW1U8rBjz0KdaK2CUF7caZrIuVGQTM5nTzP+uqD3fnJ9cKMBhoF0EI1u1vgtHKKtO
-	 A5ToE5CcnsQUhQ7isqEUjY9HVAHUBgCPmSIBsCjsZZ4uc//0kKRH7zYX0UIbzEP8/H2mI
-	 Vfsvu2pztCO83WSRTjqwxz5IRUaiXm+h5BM4TfwGpCLMaW7w4ImCneXYGR9lgG+Wyd3NT
-	 rFsiVaLgNKVE4w3TKSyLJbyXYLj1L6073jKVje+N1BcFKPU9uX6p4b6CCus8NBzJRoA==
+	t=1796311958;
+	b=hKDCi3Glh7IfOUG8fuLi3sif1fVuYefJY3UcXIqAOA9YHvb1lUeNWrO9f9IjiT5dwz35
+	 VcZzYhDzsYpAN1dkTKoDRWRsUmKC93B430ujtApt77qBI0lSyH+bemNd1zlt3bWLqahRM
+	 HMU+c5xHrBCvqZ+bZo9uIe0JZTc5PoREupPfAGkkNv+h3HA1360+EkcoZ4dNniOPAU9km
+	 4Uk1Z+EEby69ucUqvomNlYNlSub19KWRXiezzm5sYSleRHrp/ckya79jroruxkObFApAO
+	 M5Q8ot91TRKz2z/xvcMWIhioArzJ4/4N81PRCR5FSFjC/l8y6+38eSOikiKzU8+r4yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311361;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=k0j8poGhhO+cB3HCDhUkwZdf4PqyUjGMvwyk5XBinG0=;
-	b=w8gmn5M/Ctd/v5h/D2uj/htj43e3Ud1kV4x0UzG4jhQhm31MP4+QFCY7ZTsCLnf70RHh
-	 DbrEDM5uFcTrBZXsglBSwVoLvBjjORS8JCI0TDaZdBLkGssIp4DRJ7AxLXQWl640NCcQO
-	 LmfQ2q061lsG+O9R6aNws/ORfsBPu9c8ry/IiWdQuY1qItTpPB/6kYekq2T05xofZb5yD
-	 UoCtUwsDgI4vupv6wntZqChBA2lxXwWcifpkQG0Zq3wP8wlAwmbEpc6Z9T4N+vIUQZ0Bv
-	 LcrU4bqfG4Z62/nx1feZuDqU46RyqCTke+3KmYVjZkXeOoTLEdcLr21eMNo9YBvnYfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311958;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=2g4qJSHTU8EiaD6khfj8aMgLHrz/N7VxSOunhmhhKOY=;
+	b=IAOBvdu+UrFyL9Z1yzlZNEpYRq8/VAIzZvSJQOAmWooSTPxeBn1nz+E/AJs5aCmhRjC1
+	 Qk5NHqFmz0dPTMUkErGCPyJHlVEClhCRiPMCH9F9D2/T1NAm1EDqyk9XQ2uqTwHLK8Kkd
+	 YRoUN6wn/0TldL5hZCAqkz/SiRmzHLsV/qsrWl1iR0OCqjEGJj2ouvVJ75GhMgDTqKay6
+	 0ZS1xa3SJlPHnHJn8/6lpmrrGWbAH8WxYISXWRxNd9TdVQVxl8QFJ/g1LVtd2S19eN5dt
+	 nak0gt527iw7+VlcVe8GJkYakaxkJBlgli+v0Xkqr3H8FkGNJhN0X+vDYemcKhfk/6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcaUZ7Ip;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZCCl/XNu";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8735606A33F
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 15:22:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8735606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6068606A322
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 15:32:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcaUZ7Ip
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so94840975e9.0
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 07:22:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796311357; x=1796916157; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k0j8poGhhO+cB3HCDhUkwZdf4PqyUjGMvwyk5XBinG0=;
-        b=YcaUZ7Ip+EV299qK1bGFM/XMbjbLZssOzMSObxocs1dA1EnukmOsVSDa0PARdZQoOZ
-         bdIK3B5Ldud10jwGdKTL7lvxy+2x/z4iKScHl68ngYvYiN6Jdeu7Am7uP/QNYHnIeUnZ
-         Wc08LukEiF76EACFrDqEOn0A9ZOzCzLZLv9WPer+Zo8xvqNrY/kvFlgvEc0yfps93qvB
-         Lo7d6CHc/VfKegr8kx+ZwqszN1L7G+a22ue3I5p9NPuPxJyu7W2huycdxnlEtc4Ag1eD
-         2d5Wr3Y60USuBT7LQDI+y9UB4narB3odtjxg3xvKVXYRxyHiq/RUEuIadYAC70GclYm0
-         d0xQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796311357; x=1796916157;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=k0j8poGhhO+cB3HCDhUkwZdf4PqyUjGMvwyk5XBinG0=;
-        b=kktj/xJ7wQEsZ7HDFagp9l23eYjrKuWU/JYSpIQ3kMOzNAoXNn82khH1B1vCLoimBj
-         bHGSaiIjvPRdnvx6qT6TUyD0/Lqk57jM32OMkrlwoWugNAs0dvvLGo/dzvFRQw2dcrzA
-         zjypbm4kXRFNTKTsUD0f9TQNPUYNuoVz6zNN0TjjHJ9RqJ74k+SAP5euKvOsRjM6sA7Z
-         SmYAacgur8+goCudLYMv/kyOJy4FUFxUssfawGNt/Mq3Gz62Fd36bFlGB/Nmnf/cZvxx
-         kErO4g7FjxTetYSI+4ZCCic2+xSKdsrgaz2e8AsdcYIZSnYitE3SoVHDnGliATbmUrXu
-         fbtQ==
-X-Gm-Message-State: APuU4Z+JFgzjgbF9ZE7R4/Hq7VGlbSyhTSyQX0lxNIQVhFQrxKDhQw5o
-	6h9p7GignAdYIjzFilLh6/XeqG4wxgFoqY8x9uyW3PseHt0mH1vgT83tGeG+Rh+L
-X-Gm-Gg: AZFdTZdTq+4UwXqXDtqCQxWLkzb3GxX9nFkEQhBIEDWhPxoO/elbc46EdFq7yg0WKBD
-	KTo+vzWSsN/CAO9341YVeniOvnJa/VQuhE3fv5je07IlPQBm2dzG797DmoatHB98hCktI0POeqL
-	WCvP0n2M6p5fZ6lBfksY2kQoUp71UQmz348VipYbNq3+xbYCXBBF1cewdWaqkRIwdyIyJ81uM2V
-	ZHEMrCbTxavNq2mPtACAcw0yYp7ZvLHai/KkpLMmqEhks/yR5MnHKjADUYVYTe+suJJBXbtKvez
-	u45anqrs7W1hsRbhUR3q7czCGU2cQCr6ZBSJ3zfJo1cAWOVp/yL6pEKfmZANdOKTB0poSSApR0K
-	qTBC49VGZFjV/JE+15sqQhVLyvzHrdDE6dHvU6ernu4DwOxu7plPZAeiGT6B2t1oBMnL7B7AXQg
-	WEbMGpQnHLBZvhShziIN9Wu+5vwmCW6J57TEXnaeFMrM9VUX4jhC8wVHHZTXPKY3pbdOBu9frYj
-	3CeWk5u7uXV9uJZzbHuJVBA8lMnr2r1SzhsIg1GThdisnLtCRhM8L2kjK1fXncVmMSkO6/z/vn+
-	oe/8guY/48hwzf126OkzZ0o4O1iRhNDRgY7h
-X-Received: by 2002:a05:600c:848d:b0:4bb:694e:496c with SMTP id 5b1f17b1804b1-4bb88810b39mr910171365e9.22.1796311357281;
-        Thu, 03 Dec 2026 07:22:37 -0800 (PST)
-Received: from mail.gmail.com ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a680355sm70820909f8f.27.2026.12.03.07.22.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:22:36 -0800 (PST)
-Date: Thu, 3 Dec 2026 15:34:18 +0000
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org
-Subject: Re: [PATCH v1 bpf-next 1/3] bpf: Let sleepable LSM programs attach
- to six more inode hooks
-Message-ID: <axGL-mKOujj7q7_t@mail.gmail.com>
-References: <20261203134411.1092433-1-a.s.protopopov@gmail.com>
- <20261203134411.1092433-2-a.s.protopopov@gmail.com>
- <sashiko-outbox-247902@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZCCl/XNu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AE621F000C1;
+	Thu,  3 Dec 2026 15:32:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796311958;
+	bh=2g4qJSHTU8EiaD6khfj8aMgLHrz/N7VxSOunhmhhKOY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZCCl/XNuGDXv3qoQkXAdFzTuAG9x7TbLnuOCjyCIzikzNaKoMFUwM44GM6f6VO0Xl
+	 ZFweux89VaNT/eJn2GJsoDO2CYJO4gC16Brr1WB1p/EELIP1uY2lhm/H5nPnwksnpK
+	 bCKLlGehFhtZx+tMPdCn/iU9OT7FMHTQtVonlEpLq5zwPODgIVPqNYQfuQXXJl33sw
+	 vy77hK5fGdWqTugyEnjx1AbpcpJs78iaEPiyV//IExM9oflloeMY8lfdQNBfS1aSmE
+	 fjn9MlbCe3lk21MdhqXOuSbQrR+QKAykJNA0koCkHkNyhHI/uWt5kKq5SUr6VV+tgA
+	 mRQbmOha/Pdxw==
+Message-ID: <sashiko-outbox-248116@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 3/4] selftests/bpf: add iocost cost model test
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tao Cui" <cui.tao@linux.dev>
+Cc: bpf@vger.kernel.org, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com
+In-Reply-To: <20261203150338.2625598-4-cui.tao@linux.dev>
+References: <20261203150338.2625598-1-cui.tao@linux.dev>
+ <20261203150338.2625598-4-cui.tao@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 15:32:37 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -96,118 +59,265 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-247902@kernel.org>
 
-On 26/12/03 01:54PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] bpf: deadlocks on iint->mutex via bpf_ima_inode_hash() on new
->   sleepable hooks
-> --
-> 
-> commit c74a8d22d2a0ea129adadaaf835239097c8412ae
-> Author: Anton Protopopov <a.s.protopopov@gmail.com>
-> 
-> bpf: Let sleepable LSM programs attach to six more inode hooks
-> 
-> This commit adds six inode LSM hooks to sleepable_lsm_hooks, adds three of
-> them to d_inode_locked_hooks for xattr setters, and blocks xattr setters on
-> inode_copy_up.
-> 
-> > diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-> > index 1e2acb7581e70..62303210dde91 100644
-> > --- a/kernel/bpf/bpf_lsm.c
-> > +++ b/kernel/bpf/bpf_lsm.c
-> > @@ -340,18 +340,24 @@ BTF_ID(func, bpf_lsm_file_open)
-> >  BTF_ID(func, bpf_lsm_file_post_open)
-> >  BTF_ID(func, bpf_lsm_file_receive)
-> >  
-> > +BTF_ID(func, bpf_lsm_inode_copy_up)
-> >  BTF_ID(func, bpf_lsm_inode_create)
-> > +BTF_ID(func, bpf_lsm_inode_file_setattr)
-> >  BTF_ID(func, bpf_lsm_inode_free_security)
-> >  BTF_ID(func, bpf_lsm_inode_getattr)
-> >  BTF_ID(func, bpf_lsm_inode_getxattr)
-> > +BTF_ID(func, bpf_lsm_inode_link)
-> > +BTF_ID(func, bpf_lsm_inode_mkdir)
-> >  BTF_ID(func, bpf_lsm_inode_mknod)
-> >  BTF_ID(func, bpf_lsm_inode_need_killpriv)
-> >  BTF_ID(func, bpf_lsm_inode_post_setxattr)
-> >  BTF_ID(func, bpf_lsm_inode_post_removexattr)
-> >  BTF_ID(func, bpf_lsm_inode_readlink)
-> > +BTF_ID(func, bpf_lsm_inode_remove_acl)
-> >  BTF_ID(func, bpf_lsm_inode_removexattr)
-> >  BTF_ID(func, bpf_lsm_inode_rename)
-> >  BTF_ID(func, bpf_lsm_inode_rmdir)
-> > +BTF_ID(func, bpf_lsm_inode_set_acl)
-> >  BTF_ID(func, bpf_lsm_inode_setattr)
-> >  BTF_ID(func, bpf_lsm_inode_setxattr)
-> >  BTF_ID(func, bpf_lsm_inode_symlink)
-> 
-> [Severity: High]
-> Can adding these hooks to sleepable_lsm_hooks deadlock on iint->mutex via
-> bpf_ima_inode_hash()?
-> 
-> bpf_ima_inode_hash_allowed() only checks bpf_lsm_is_sleepable_hook(), so
-> sleepable LSM programs on inode_set_acl, inode_remove_acl,
-> inode_file_setattr, and inode_copy_up can now call bpf_ima_inode_hash() on
-> dentry->d_inode, which locks iint->mutex in __ima_inode_hash().
-> 
-> vfs_set_acl(), vfs_remove_acl(), and vfs_fileattr_set() hold inode->i_rwsem
-> across their hooks, inverting IMA's iint->mutex -> inode->i_rwsem lock order
-> and causing an ABBA deadlock:
-> 
-> CPU0                              CPU1
-> ----                              ----
-> lock(&iint->mutex)
->                                   lock(&inode->i_rwsem)
-> lock(&inode->i_rwsem)
->                                   lock(&iint->mutex)
-> 
->  *** DEADLOCK ***
-> 
-> CPU0: process_measurement() -> inode_lock() -> ima_appraise_measurement()
-> CPU1: vfs_set_acl() -> security_inode_set_acl() -> bpf_ima_inode_hash()
-> 
-> On overlayfs under IMA or EVM fix mode, security_inode_copy_up() can also run
-> while iint->mutex is already held, causing a single-thread AA deadlock (and
-> normal copy-up inverts OVL_I(inode)->lock against iint->mutex across CPUs):
-> 
-> process_measurement()
->   mutex_lock(&iint->mutex)
->   inode_lock(inode)
->   ima_appraise_measurement()
->     ima_fix_xattr()
->       __vfs_setxattr_noperm()
->         ovl_xattr_set()
->           ovl_copy_up()
->             ovl_copy_up_start()  /* locks OVL_I(inode)->lock */
->             ...
->               security_inode_copy_up()
->                 bpf_ima_inode_hash()
->                   mutex_lock(&iint->mutex)  <-- deadlocks
-> 
-> Should bpf_ima_inode_hash_allowed() exclude hooks called with inode->i_rwsem
-> or OVL_I(inode)->lock held, or reachable under iint->mutex?
+Thank you for your contribution! Sashiko AI review found 10 potential
+issues to consider:
+- [Medium] selftests/bpf: iocost_test_env() skips all tests when
+  CONFIG_KALLSYMS_ALL=3Dn
+- [Low] selftests/bpf: contradictory ASSERT_OK() and test__skip() in
+  iocost_model.c
+- [Low] selftests/bpf: mount ns pollution and close(-1) in
+  iocost_test_env()
+- [Low] selftests/bpf: file_contains() duplicates libbpf BTF and
+  kallsyms helpers
+- [Low] selftests/bpf: duplicate write and rollback code in
+  iocost_model.c
+- [Low] selftests/bpf: unconditional close(orig_cwd) in
+  iocost_test_env()
+- [Low] selftests/bpf: fixed sleep(3) calls stall serial iocost tests
+  for 6s
+- [Low] selftests/bpf: open_nullb_dev() leaks manually created /dev
+  nodes
+- [Low] selftests/bpf: udev TOCTOU race on mknod() in open_nullb_dev()
+- [Low] selftests/bpf: unpaired cleanup_cgroup_environment() on setup
+  failure
+--
 
-Yeah. I think I will add another patch with
+commit 1da50772d61bfc9d55dc63e068869c415d99ec21
+Author: Tao Cui <cuitao@kylinos.cn>
 
- static bool bpf_ima_inode_hash_allowed(const struct bpf_prog *prog)
- {
--       return bpf_lsm_is_sleepable_hook(prog->aux->attach_btf_id);
-+       return bpf_lsm_is_sleepable_hook(prog->aux->attach_btf_id) &&
-+              !bpf_lsm_has_d_inode_locked(prog);
- }
+selftests/bpf: add iocost cost model test
 
-as it might affect older hooks as well, not only those added by
-the series.
+This commit adds two BPF struct_ops iocost cost model examples and serial
+selftests that attach them to configfs-created null_blk devices to test
+model switching, IO pricing, tracepoint observation, and device removal.
 
-And then add the security_inode_copy_up as an exception (because it
-doesn't look to fit into the d_inode_locked list).
+> diff --git a/tools/testing/selftests/bpf/prog_tests/iocost_model.c b/tool=
+s/testing/selftests/bpf/prog_tests/iocost_model.c
+> new file mode 100644
+> index 0000000000000..11bcb33a1eb5e
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/prog_tests/iocost_model.c
+> @@ -0,0 +1,1021 @@
 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261203134411.1092433-1-a.s.protopopov@gmail.com?part=1
+[ ... ]
+
+> +static int file_contains(const char *path, const char *needle)
+> +{
+
+[ ... ]
+
+> +static int iocost_bpf_supported(void)
+> +{
+> +	static int cached =3D -1;
+> +
+> +	if (cached >=3D 0)
+> +		return cached;
+> +
+> +	cached =3D file_contains("/sys/kernel/btf/vmlinux",
+> +			       "bpf_struct_ops_iocost_model_ops");
+> +	return cached;
+> +}
+
+[Severity: Low]
+Can file_contains() be dropped in favor of the existing BTF and kallsyms
+helpers?
+
+Probing /sys/kernel/btf/vmlinux by slurping raw bytes with memmem()
+duplicates btf__load_vmlinux_btf() and btf__find_by_name_kind(...,
+BTF_KIND_STRUCT).  Similarly, the /proc/kallsyms lookup in iocost_test_env()
+reads the entire file into heap memory on every test invocation instead of
+reusing kallsyms_find() from trace_helpers.h.
+
+[ ... ]
+
+> +	if (unlink(path) && errno !=3D ENOENT)
+> +		return -errno;
+> +	if (mknod(path, S_IFBLK | 0600, dev))
+> +		return -errno;
+
+[Severity: Low]
+Can udev racing between unlink() and mknod() cause open_nullb_dev() to fail
+with -EEXIST?
+
+If udev processes the KOBJ_ADD uevent and creates /dev/<name> after the
+initial open() or unlink() and before mknod(), mknod() fails with EEXIST and
+the test fails its ASSERT_GE() instead of retrying open() and validating
+fstat().
+
+> +	fd =3D open(path, flags);
+> +	if (fd < 0)
+> +		unlink(path);
+> +	return fd;
+> +}
+
+[Severity: Low]
+Does open_nullb_dev() leak manually created /dev/<name> nodes on systems
+without devtmpfs or udev?
+
+iocost_test_env() does not mount a private /dev, and when mknod() succeeds
+neither the callers nor nullb_remove() unlink the node on teardown, leaving
+a stale block device node in /dev.
+
+[ ... ]
+
+> +	if (!ready) {
+> +		orig_cwd =3D open(".", O_RDONLY | O_DIRECTORY);
+> +		orig_ns =3D open("/proc/self/ns/mnt", O_RDONLY);
+> +		if (unshare(CLONE_NEWNS) ||
+> +		    mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL)) {
+
+[Severity: Low]
+Does iocost_test_env() leave the main test_progs process in a modified mount
+namespace for all later serial tests?
+
+All serial_test_* functions run sequentially in the main test_progs process,
+and on success orig_ns is closed without restoring it, leaving /sys/fs/cgro=
+up
+and /sys/kernel/config altered for subsequent tests.  Both
+serial_test_iocost_model() and serial_test_iocost_model_streams() already
+call cgroup_setup_and_join(), which calls unshare(CLONE_NEWNS) per test
+anyway.
+
+[ ... ]
+
+> +	/*
+> +	 * the tp_btf attach goes through the raw-tracepoint syscall and
+> +	 * needs no tracefs mount; probe the tracepoint by its kallsyms
+> +	 * entry instead. A probe error skips like an absent tracepoint:
+> +	 * transient failures are retried on the next run.
+> +	 */
+> +	if (file_contains("/proc/kallsyms",
+> +			  "__tracepoint_iocost_ioc_tick") <=3D 0) {
+> +		printf("%s:SKIP:needs the iocost_ioc_tick tracepoint\n",
+> +		       __func__);
+> +		test__skip();
+> +		goto out;
+> +	}
+
+[Severity: Medium]
+Does this skip all three iocost tests on kernels built with
+CONFIG_KALLSYMS_ALL=3Dn?
+
+__DEFINE_TRACE_EXT() places __tracepoint_iocost_ioc_tick in the
+__tracepoints data section, which scripts/kallsyms.c omits unless
+--all-symbols (CONFIG_KALLSYMS_ALL) is enabled, and
+tools/testing/selftests/bpf/config does not enable CONFIG_KALLSYMS_ALL.
+Probing vmlinux BTF for btf_trace_iocost_ioc_tick (or /proc/kallsyms for the
+text symbol __traceiter_iocost_ioc_tick) works regardless of
+CONFIG_KALLSYMS_ALL.
+
+[ ... ]
+
+> +out:
+> +	if (!ok)
+> +		ready =3D false;
+> +	if (orig_ns >=3D 0) {
+> +		if (!ok)
+> +			setns(orig_ns, CLONE_NEWNS);
+> +		close(orig_ns);
+> +	}
+> +	if (orig_cwd >=3D 0)
+> +		fchdir(orig_cwd);
+> +	close(orig_cwd);
+> +	return ok;
+> +}
+
+[Severity: Low]
+Are braces missing around the orig_cwd >=3D 0 block?
+
+As written, close(orig_cwd) runs unconditionally, calling close(-1) on every
+invocation after initialization or when open(".") fails, and fchdir(orig_cw=
+d)
+runs even on the success path where setns() was not called.
+
+[ ... ]
+
+> +static int write_cost_model(const char *dev, const char *what)
+> +{
+> +	char buf[128];
+> +	FILE *fp;
+> +	int err =3D 0;
+> +
+> +	snprintf(buf, sizeof(buf), "%s %s", dev, what);
+> +	fp =3D fopen("/sys/fs/cgroup/io.cost.model", "w");
+> +	if (!fp)
+> +		return errno ? -errno : -EACCES;
+> +	if (fwrite(buf, 1, strlen(buf), fp) !=3D strlen(buf))
+> +		err =3D ferror(fp) ? (errno ? -errno : -EIO) : -EIO;
+> +	if (fclose(fp) && !err)
+> +		err =3D -errno;
+> +	return err;
+> +}
+
+[Severity: Low]
+Can write_cost_model() delegate to write_file("/sys/fs/cgroup/io.cost.model=
+",
+buf) instead of duplicating the fopen/fwrite/fclose error handling?
+
+Similarly, in nullb_create(), the error path after read_file_token()
+duplicates the power-off and rmdir sequence at the err_rmdir label directly
+below it instead of using goto err_rmdir.
+
+[ ... ]
+
+> +		/*
+> +		 * the usage stat is flushed by the iocost timer, give
+> +		 * the current period a chance to end before reading
+> +		 */
+> +		sleep(3);
+> +		ASSERT_OK(read_cost_usage("/iocost_pairing",
+> +					  dev, &u2), "cost_usage_post");
+> +		ASSERT_GT(u2, u1, "cost_charged");
+> +		ASSERT_GT(skel->bss->ioc_ticks, 0, "tick_seen");
+
+[Severity: Low]
+Can this and the matching sleep(3) in serial_test_iocost_model_streams()
+poll with a bounded deadline instead of sleeping for 6 seconds total?
+
+All serial_test_* functions run sequentially on the main test_progs thread
+after parallel workers finish, so unconditional sleeps extend the overall
+critical-path runtime.  On non-rotational null_blk (AUTOP_SSD_DFL),
+ioc_refresh_period_us() uses a 50 ms period (and MAX_PERIOD is 1 s), so
+polling read_cost_usage() and skel->bss->ioc_ticks up to a 3-second deadline
+would typically finish in ~50-100 ms.
+
+[ ... ]
+
+> +		cg =3D cgroup_setup_and_join("/iocost_ms");
+> +		if (!ASSERT_GE(cg, 0, "setup_cg_ms")) {
+> +			iocost_ms__destroy(skel);
+> +			nullb_remove(IOCOST_NULLB);
+> +			cleanup_cgroup_environment();
+> +			return;
+> +		}
+
+[Severity: Low]
+Should cleanup_cgroup_environment() be omitted when cgroup_setup_and_join()
+fails?
+
+cgroup_setup_and_join() either fails before mounting /mnt or calls
+cleanup_cgroup_environment() itself before returning an error, so calling it
+again runs join_cgroup_from_top("/mnt") on an unmounted /mnt and logs
+spurious errors (serial_test_iocost_model() omits it on the same path).
+
+[ ... ]
+
+> +			if (!ASSERT_OK(posix_memalign(&iobuf, 4096, 4096),
+> +				       "memalign_iobuf")) {
+> +				printf("%s:SKIP:cannot allocate the aligned IO buffer\n",
+> +				       __func__);
+> +				test__skip();
+> +			} else {
+
+[Severity: Low]
+Should this branch either fail via ASSERT_OK() or skip via test__skip(),
+rather than doing both?
+
+When posix_memalign() fails, ASSERT_OK() increments test_state->error_cnt
+and test__skip() increments test_state->skip_cnt; test_progs.c then reports
+the test as failed while also adding it to the summary skip count.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203150338.2625=
+598-1-cui.tao@linux.dev?part=3D3
