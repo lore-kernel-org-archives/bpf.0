@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307636;
-	b=nM5DvozNk6XglOfG18DDD/cxnOe23OsXwSg4edxj7R5nAvefAf4yuErpDS5n+MWaJj3Y
-	 qkkfs4GPCzsYZHkAdyJhjDUKOlvSe8hn5zqjnV+ufJn3Syh7RfoTgh9459CkiDb07TYYa
-	 UqhBIrl7dA8cz3+r5FENJuQMNUPRs0N18KCQucGIVQYU4r9kHBEwjsoYuDARCSCjFZQQK
-	 iV/Y4BcNY0DOabQ3XaoTcPtirQafqV65478N9QSHr5xZ+apdzCA5OriaAl8DU6JZsbaZf
-	 hZ3Fc24zdrDEJvqbbF2MKw/t55Xlt2Zpyz6/5rG/fQjaXwMBVEEhlV1jHrzWXhuEZzQ==
+	t=1796307656;
+	b=Yli3woatIb9jTLgsA3FTHpjOqMXRWJwJ0PzDIoFUjKA28UvgD3jiBYC/736JNYg2ElKz
+	 Qa/0pXfsafEf4yW1jjGcreiadiLlDd1Ha8Lyo+1Fac85xNDqoYy5HkktPe/vyD+uhsu/x
+	 ItJ/hb/j6btfgdpEDlbs5o9U4mPTAfh3S/dsV8l3xsC1l/HjhxEWCVKydLovqej/Cv8+i
+	 O5SlYzSR34DM55YIPrjVEU3+otLK7CMhjWaracYXKLOLKfRy/BA9JRwHe/IbgYGKZbLYs
+	 H8Ljo7RrOSgoH+sofsBU1m7imM2uEOXezl1bRAC0B9EzBUBRapLaETypxWDdRXX3/jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307636;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=UbmS+kwPdu6FlDInJU0fFF4FHYbGn2StjhjbuPQgWrU=;
-	b=YxKTAEKciCP93VjUpZdbaPxbMTLvC6C+BpKT2K2OZWhPIWHA2GoaW8ruK6iuxUU/IUtA
-	 sj2uXKMQkIGL3iol+weA2hXD+ZhMPkakqLHqR1UgGixJxO78C8CYqeP6babk8pPk7iYS/
-	 eUJK/PLxXi4A90lyPIEwtAbyraqJ87LEnInUd88RfUrHMlA4TbslVlCGBZYIiI5yuivI5
-	 uZr2YMtFadLSVtwmdm+tujh+X7Qr121yBJ4PwUmyZuCS6y2pw3a2nPSzr/ThvXcNrek84
-	 4xL+nr12L8vE5IvnG91bXdsAekXqU5QzjuGxlCTChp3AP+8q55xNTtXRE3wVMUebasw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307656;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iVUmzG6J2/rficyQtYSwxVGwhUZz3/UKxzR+2T2WCTA=;
+	b=Dd82qs2BPR2goHv53hdi0hEgN1zj0Y3heAuox+Cvhuv52wiFu3pvCvUzJI0NeJPsA3pN
+	 z1V8rq9D7RwMpoCVrDrzygd8qFzsCK2eMSPkoUt6eZfxo5tcFAdpDpXCfff91lLMyuOQB
+	 +VlBBwYbyQZC/owMxoc5BT9Sm05S3JRCwp/QOz3Ysf5BYHd5EQ9141bsajDY5fkZzu/+z
+	 tsSEoXFMtJUoWGsH03Eh6TW+3zkrVPV9jVC4ISkFNRzokg6xPxn/c297RW8ZrD34I+m89
+	 y6jpo9CuLMHNo7hFzSjlznFbPBSq5T00eawJkltetRFHl9CE0eEE3iWMhfV+Wl4LHSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cjkNWbNA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hN/YWP/2";
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C64606A322
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 14:20:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 852AF606A335
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 14:20:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 852AF606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cjkNWbNA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3982F1F00893;
-	Thu,  3 Dec 2026 14:20:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307635;
-	bh=UbmS+kwPdu6FlDInJU0fFF4FHYbGn2StjhjbuPQgWrU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=cjkNWbNA3009Tdj/EKngK1C9JrzXHK3OtBAwIAoFrhsK/46jI1RDdKBi4n7SL0+zI
-	 FlJmhoIkv2yBjKIfVHuaYojRmIrpJ4YCZeMlmvSThXJRcSsvt/ydvkxEXoMH4ZIvo6
-	 v+IMxQbBiTdABE7B9PRWYTAnUECAlGRCgvUxpSa7A8tfdXLI8s0juYMqOs2wqktNnq
-	 k1IKbbCnSNICdS0mv2uxMmWr7/kxWYBk1f+7+DfrvjU9VtIDcgZAyp8jSoNGCyzGBq
-	 4KxQLMOUV29ePyp8CjeHakH6IotvrZtW5emoNtf55WD8yOXJlVvj4iOB2IZFW9X/Vq
-	 a56PNGipuM/mQ==
-Message-ID: <sashiko-outbox-247949@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 01/10] riscv: store percpu offset into thread_info
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yunhui Cui" <cuiyunhui@bytedance.com>, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, nick.desaulniers+lkml@gmail.com, 
- morbo@google.com, justinstitt@google.com, qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
-In-Reply-To: <20261203135328.32990-2-cuiyunhui@bytedance.com>
-References: <20261203135328.32990-1-cuiyunhui@bytedance.com>
- <20261203135328.32990-2-cuiyunhui@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 14:20:32 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hN/YWP/2
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a9be758734so9266146f8f.1
+        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 06:20:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796307655; x=1796912455; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iVUmzG6J2/rficyQtYSwxVGwhUZz3/UKxzR+2T2WCTA=;
+        b=hN/YWP/2aP6TD4trG2ezi0HJiAY83OleXBAoq6oYipetlEiLzMbTN+t5BGBfIIFzr4
+         D07i/lwvBStMdREdTtHHlq2x5yzlIS5DfXFz6F+FKUJC+EH6TTWjh3IpBxDjndgIbTF2
+         3KTPBg8WhJFr2ZXTbFC3vvleslaqEHV9JSdOwOrmG2ocNNx44WwygJFZpBcNMyHAJ+J1
+         ZqdREjT+bhDgbMeKv8FvbDty8YCUZcgkYzFTjYdvrS4xYUomrIM3Ubyi9PxcUZ7jM2bW
+         9x/i9cnVckoWziQcDkkD21gP2ZAVOJXPiTw8eB5CmS0DJjvMXMNd8KJFwffRD2QVhcN3
+         l/gA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796307655; x=1796912455;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iVUmzG6J2/rficyQtYSwxVGwhUZz3/UKxzR+2T2WCTA=;
+        b=oNlvg+VJcwxQ00csg2dyorTVigo+9rU/CoODdPVQ+MkDy0uaOa+DqDNkv5UbmCwT5C
+         h9jei86m3ZbusFeX7dk1K5dBN3musidRSA9Rz8CEA2pE5FrvHjpKfC1STKku0XnaHORw
+         Y+4Gjeloeiopa6cNoeqbDxDndlBrUnYd52oV1OVRBL12AsNDMBc8p7mEsCkrnBJejWCZ
+         /ceMTYVh8w7AZTqZtbUkdNHciaDatsxaPBw23eH7IqMy0tt9Tv0QT4g27r7k00uxpe1W
+         5RTR5xbjFBwzXpXLRjY737ln3ImcEnHXumdFxnvQNHMBfEffXOiKPEp2ISOoIahUzYa0
+         iI5g==
+X-Forwarded-Encrypted: i=1; AL+hErGJT4FumxvwavJFt4wJMsY2lHxLaSvThonCCrmV+mqV4vh2RsQxneP6Lv/x9/39574NDzI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8dl5uoKYXSVpgSTp9xvRQF0kut99MGbg2WX2enut65ek2WsESH
+	3M+TrLMgaHPz6ySqfVMwd519/zB75IDwWXt1SK8+NV+v7xQPSUS/9U3I
+X-Gm-Gg: AZFdTZdKykZmI9EOiT3dkWMe01hkTMML+mW/j9prBEgV6mQgmd8RzTAKqjKYzIbL5Hy
+	nyk6e7F45LYcmyglUVBc2e0Av8ZLPwvxtYCUXnF57lpzL1OxHu8hjC6RV6xqcWp3YFpdtXawHW3
+	CoDapmZHXzkH1hOAMGDgGIhf5W2KHEQofPG6TtkPYmvQXWPn73VhAWpxR4YVM1O6QheDXFsHWDz
+	zvAB+vvNrsgg6+bA2XKjdC0OQGJ0Pvr0KoWh6/BSKLrnY2uBlE4E3mdXQi7aTy3B6Zu4aBEL3Ec
+	qLp7eb9hP+9nYjfj30ZMJaERh9PdKrdmWq4q3YQAKt44yPKA2xLmqugow2923m7vzHURF3N3BXn
+	go2s1eh5AmsDPPkBTh+P5cS2/wCUi34MckEa815SCJgH2cSHCmuZIasCnKXGFS0y9g7ikRLp2L2
+	T9dFUgZGPHxnxT+C7VaW81tXyfm+0mce9t5O2BEYQB2b98+RAIfP2hKUl0555yTrBFMYGNT6JsL
+	uXNW1IT8/lYtORcAoh8wezlTF5/l3PXeb9/0MdPK5oZEWzfs6gJbEsefWZ4+N5jA4J0CRMBmiLf
+X-Received: by 2002:a05:6000:4028:b0:4a6:bc53:246c with SMTP id ffacd0b85a97d-4abb3956374mr85794583f8f.42.1796307654747;
+        Thu, 03 Dec 2026 06:20:54 -0800 (PST)
+Received: from krava ([2a02:8308:a00c:e200::25dc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989b3sm84106115f8f.51.2026.12.03.06.20.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 06:20:54 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Thu, 3 Dec 2026 15:20:51 +0100
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>, bpf@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	x86@kernel.org, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Quentin Monnet <qmo@kernel.org>, Alan Maguire <almagui@kernel.org>
+Subject: Re: [PATCH RFC bpf-next 00/31] bpf: Attach kprobe multi link to
+ inlined functions
+Message-ID: <axF6w9jOkUL2IJD8@krava>
+References: <20261202123035.10335-1-jolsa@kernel.org>
+ <DNAQ3Q8ARTHT.OWF2VDJ3X7T8@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,70 +102,105 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNAQ3Q8ARTHT.OWF2VDJ3X7T8@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] riscv, bpf: emit_priv_stack_frame() still uses
-  __per_cpu_offset[]
---
+On Thu, Dec 03, 2026 at 01:57:14AM +0000, Alexei Starovoitov wrote:
+> On Wed, Dec 02, 2026 at 04:30 AM Jiri Olsa <jolsa@kernel.org> wrote:
+> > This patchset adds BPF_F_KPROBE_MULTI_INLINE flag that attaches also
+> > the inlined instances of the functions in the syms array. The
+> > instances are resolved from inline BTF (CONFIG_DEBUG_INFO_BTF_INLINE)
+> > of vmlinux and modules and each gets its own kprobe.
+> 
+> I like the idea. kprobes behind the kprobe multi link is the piece
+> that was missing.
+> But the lookup by name in the kernel is kinda heavy.
+> 
+> In Alan's RFC thread I leaned towards the kernel doing the whole thing.
+> The reason: kprobe multi could not attach to arbitrary IPs.
+> Patch 7 shows that it can. That changes the trade off.
+> 
+> Lets start with the mechanism only.
+> addrs[] takes any address that kprobes accept.
+> fprobe gets the ftrace locations. Every other address gets a kprobe.
+> Such addrs fail with -ENOENT in fprobe_init() today, so no need for
+> a flag.
+> User space reads vmlinux.inline from sysfs and passes the sites.
 
-commit 1b5c188eca72654acc3662013da85bb0d5d13b4f
-Author: Yunhui Cui <cuiyunhui@bytedance.com>
+ok, makes sense, more comments below
 
-riscv: store percpu offset into thread_info
+> 
+> libbpf works this way already. It resolves "tcp_*" in user space and
+> passes addrs. In this series wildcards can't use inline (patch 19).
+> To match fully inlined functions libbpf has to read vmlinux.inline
+> anyway.
+> 
+>                      this series              addrs[]
+>   -----------------  -----------------------  -------------------------
+>   name -> sites      kernel, exact names      user space, wildcards too
+>   subset of sites    no                       yes
+>   vmlinux.inline     2nd copy, ~10 Mbytes,    mmap in user space
+>                      never freed
+>   cookie             per function             per site
+>   args               bpf_get_func_arg()       cookie -> arg spec, like
+>                                               usdt.bpf.h
+>   arch               x86-64                   any with kprobes
+>   link info          5 new fields             as is
+>   fdinfo             2 new lines              as is, %pS
+>   bpftool            new table, BTF lookup    print sym+off
+>   new flags          2                        0
+> 
+> Your use case from Alan's v2 thread works too: trace foo() only where
+> it is inlined in bar(). User space picks the sites.
+> 
+> Then there is no need for BTF parsing in the kernel, module_sect_addr(),
+> regs_get_dwarf_register(), inline_* in bpf_link_info, STRICT, etc.
+> Patches 2 and 3 stay.
+> 
+> If tracers show that the lookup has to be in the kernel we add it
+> on top of addrs[]. uapi doesn't go the other way.
 
-This commit caches the current CPU's per-CPU offset in thread_info,
-initializes it on boot and secondary CPUs, and propagates it across
-context switches so per-CPU accesses and the RV64 BPF JIT can load it
-directly.
+initially I thought that doing the lookup in user space might be a
+security concern for shirudo, but it's probably just more work for
+the loader, not a security risk
 
-Link: https://lists.riscv.org/g/tech-privileged/topic/risc_v_tech_arch_revi=
-ew/113437553?page=3D2
-Link: https://lore.kernel.org/r/20260826012457.ig3rfmji7vywf6kc@offworld
+> 
+> What the diff doesn't do:
+> It is all or none. imo that's the right default.
+> It doesn't say which address kprobes refuse. The link_create log can
+> name it. A flag to skip such addresses can come later. link info shows
+> what is attached.
 
-> diff --git a/arch/riscv/net/bpf_jit_comp64.c b/arch/riscv/net/bpf_jit_com=
-p64.c
-> index a7a7d2f9da85a..23380d12f6163 100644
-> --- a/arch/riscv/net/bpf_jit_comp64.c
-> +++ b/arch/riscv/net/bpf_jit_comp64.c
-> @@ -1466,15 +1466,8 @@ int bpf_jit_emit_insn(const struct bpf_insn *insn,=
- struct rv_jit_context *ctx,
->  			if (rd !=3D rs)
->  				emit_mv(rd, rs, ctx);
->  #ifdef CONFIG_SMP
-> -			/* Load current CPU number in T1 */
-> -			emit_lw(RV_REG_T1, offsetof(struct thread_info, cpu),
-> +			emit_ld(RV_REG_T1, offsetof(struct thread_info, pcpu_offset),
->  				RV_REG_TP, ctx);
-> -			/* Load address of __per_cpu_offset array in T2 */
-> -			emit_addr(RV_REG_T2, (u64)&__per_cpu_offset, extra_pass, ctx);
-> -			/* Get address of __per_cpu_offset[cpu] in T1 */
-> -			emit_sh3add(RV_REG_T1, RV_REG_T1, RV_REG_T2, ctx);
-> -			/* Load __per_cpu_offset[cpu] in T1 */
-> -			emit_ld(RV_REG_T1, 0, RV_REG_T1, ctx);
->  			/* Add the offset to Rd */
->  			emit_add(rd, rd, RV_REG_T1, ctx);
->  #endif
+I think we need the skip flag. kprobes refuse some of the inlined
+sites (jump label, static call, bug table, NOKPROBE_SYMBOL, noinstr)
+and finding those in user space would need vmlinux and a copy of
+the kprobe checks, which seems too much
 
-[Severity: Low]
-Should emit_priv_stack_frame() in the same file also be updated to load
-thread_info.pcpu_offset directly?
+I changed the bench test to print out the stats:
+ 
+  inlined instances             20695
+  attached                      19947
+  skipped, notrace function       563
+  skipped, refused by kprobes     185
 
-arch/riscv/net/bpf_jit_comp64.c:emit_priv_stack_frame() {
-    ...
-#ifdef CONFIG_SMP
-	emit_lw(RV_REG_T1, offsetof(struct thread_info, cpu), RV_REG_TP, ctx);
-	emit_imm(RV_REG_T2, (u64)__per_cpu_offset, ctx);
-	emit_sh3add(RV_REG_T1, RV_REG_T1, RV_REG_T2, ctx);
-	emit_ld(RV_REG_T1, 0, RV_REG_T1, ctx);
-	emit_add(RV_REG_S5, RV_REG_S5, RV_REG_T1, ctx);
-#endif
-}
+it's the worst case, normal attach with just a few functions would
+hit much less, but it's still inconvenient, because user space has
+to retry the attach for each address the log names
 
-As written, every RV64 BPF program or subprogram using a private stack
-still emits the multi-instruction __per_cpu_offset[] lookup in its
-prologue instead of a single load from thread_info.pcpu_offset.
+> It calls register_kprobes(). enable_kprobes() goes on top.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203135328.3299=
-0-1-cuiyunhui@bytedance.com?part=3D1
+ok
+
+> Two functions inlined at one address share one cookie.
+
+I think we can still allow same addresses having their own cookie,
+if we keep the cookie in the kprobe struct and pass it through the
+run context instead of looking it up by the address
+
+it's probably needed for the arg specs too, two inline functions
+on the same address would otherwise end up with the same spec
+
+thanks,
+jirka
