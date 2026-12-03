@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796321813;
-	b=YS0hLdS1NM4PE9pAEfaIvMxyV47AuMy/Gqrxr03r3V3ZR/fUMLExvv4TCqjeXPCHR5oO
-	 FvG+uCilgJmgUrtB+dutDQ0Ju61ueFv8yt+6gdK/rXWIDk57aMLRwrjMYVY0D5g0d1B+1
-	 JU8DDg57O+ZortHUXmZJUCwuLCHwSFi7EEQQFG5UvEbfEnFIIa3eIcVODMUt1BPTcxKp6
-	 QYs7O+qjqut9S0pK9h0CXCrgENx3jn7dg63+aJLlRxUwCZZaxat2twIBIrMpyvOAIxul7
-	 yLYqiDdIOF2RHKpBLZVJeORTiRL6EdOTF3XMESQ8uI3u8bqmuPepZBQBcPqmw1Qssow==
+	t=1796322942;
+	b=ucgFfZFMTQr/76y6mW1l+gfyjgQczlqCkALWN/Tm6tkEjd0Fc7Pz8OvXIw/U2ks1i3PH
+	 1RpYeRaR/WbXVJM6puOZG9+MTJEfNwmxOaFYqfMjnW6DJmDPbkYFoxkDrr6X8WNxNNyRc
+	 Thnii09PtUoDRA6rpqYjwypYoGGMKHc1BxuoKDJGNHssHoE2FseqWjLBdJaDby1d8JL0J
+	 cg0alrHDj+Gylh6Ltf/68fKyaZt+07/Cg346CuW74ftbywEcIpCFt61GTyN6Y/9OHDTAH
+	 i2DghbIqXRJEKLT+4hR/Szxe5FW1aCcj87P2CpWTsV8N3FXuQjQQwF8Dbn5sGozp4GA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322942;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=yrrHt8Bg6AJIT93S0Y0wjkSfGkPNTg9erL0BnTRwoQA=;
-	b=F3txQVZtIuyD5h7zCNrCvYO8LyJd5C5tPyMiGVm0ZBNzEMwJK7QDOxAtL5Sas3fNPOvT
-	 PaZv9Ot9Vi9fk3CX8Zlv/5U8XNChVcS79/F7CK8RyNbZCBjJ4VPBUkSu46B2U6KOXtqKG
-	 VR3cojX+bU4s1o/JbOMLOum736bIpUSKCxyDK8Al4ja7AMIi1L0RQjdG1yaAACvrK7jVL
-	 UbXk2tczwFCY7t1dzrbJif/43dFKRBptRyRJjvo2X0LqMVRIIxhVq5bsklltp5gEUQkLf
-	 C/k23Xoc6eTTIlH8C/MQuR/XYN2cBkXGkYGGPqi2cNAhAlNlX3TxWn4n4Ej8xjFjcGw==
+	bh=GazE/r10Lr9gC7u7VAmMXF4QJiqVyn8nML+Q30N3VqY=;
+	b=CO+blYzA7rugiqU57Toa+s8+7TgCJmnsUAbIzd5QNCInvO8T1hi7tiFykQE3uXeRANYu
+	 uqTnQ5c8DSYQbJJaH7U2JA2nFotjciS7mlVyzcCJW85hKsO4mzRq5FuhtcGXlJ/9/Pu35
+	 y6Ppd4/AW0md8Dd6zvfCiZKgTcgUuVodEgZlBI7SgJuW2tGQKhQ4B+sIPS1SCeX7mlb7a
+	 aen2qDVnNUeaDvfoFaZbBVuEpa32JEABk19dPKsGMkx6qNuORdO15lCaiXj8BEK2FBsXO
+	 RNN/gW+kMHOyWzl954xRBdqEK/4e2wA7HnU6jb8D0psHG+Ycfzblugzp9b6yep9WyeA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Mu5edYx4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JhYq47ze;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1845B606A683
-	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 18:16:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1845B606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDEE6606A32C
+	for <bpf@vger.kernel.org>; Thu,  3 Dec 2026 18:35:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDEE6606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Mu5edYx4
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so718545e9.0
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 10:16:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796321811; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JhYq47ze
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so633945e9.0
+        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 10:35:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796322940; cv=none;
         d=google.com; s=arc-20260327;
-        b=nAtfm73tRiI7/snljDuNoUidUKCJUsZsp4dmCJJdcgNIdkaIsL3CGZ1p5I3J5WPqL6
-         dWZNM2dpSaeHcWuHERJ2t+AhP9MUkdsPLbK714wkxOJzR5n0qsSsNmPc1rGfUax4N/HV
-         2Jf3VlXHJPAI1Or5gd1/ulZEn/J/J+V4x8XkCzFnCrRmq7WEq9DTOBoPorjX6V+AXPpL
-         97un/Q7KTxnNGX97hn6X5pytnWGWMTSNkkND3QpIpZOYWFOvXhumw8oKU5rjH3Cmg8OJ
-         BhtOoTS+h7l6serSCIsW8gbKndCt1CXKy+WnwOKINVabgLyE2mv3tzbG/8N2/p5Q7JSF
-         egRQ==
+        b=lJE9UXdXv6i7Nzs6sUNESRcmhuZtHWh/LsQt7/NlREvaQ6SIbMJ5rkjwKhmXuSJryz
+         cI5e7GLB8fBhr3nhqsme94G3ihSRiYdLPZNZbE7I0GYM8saxGm6OuYJlzPbZgz88e015
+         Ajm+hDk/FbFGp0MIt68tKKJxgELLO2OwpyQsKlhWqOuGowD76iiBZX4C7BdnseXwzlOI
+         U2d/BV262sXvflMpgV48Z9Sk0qhn+JwEVE3Tp8ScapNBTTlLxc8VznEhlgr7JFKKJK5v
+         BE1vxNhKPboEcUuEhd9eeb8TIpCJRDbG3eG2ks5FtgsWBajWdrtCd62ymdbhulLBDoYO
+         T43Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=yrrHt8Bg6AJIT93S0Y0wjkSfGkPNTg9erL0BnTRwoQA=;
-        fh=3pKg4C/0WtcL2agQrC0RMfuwEtmUFKkEzGeRZlq96KU=;
-        b=V5DTWUkSaUFUWm3gijYotqORrEt41Zf6RMPtCXr/O0DD1TvJOuECNbYQkutuI3H4bP
-         7siwfAV4A/JohMSxEkRe4+URNAT0eOp55iW5uXR4OrPqFjlU2itGFMgPMkw3RHjnICW3
-         e4T9ChiIm3AoMomyQyNK+gXF4R48yZeeI53GeMSaQU7DBTAT3FUtpgViUn3EJkSUasGY
-         dIuAMcA3DNXSMLuek1QHTDqvBD73Yth9fx6ru/GoW3OddXoNopQYZIGwbntdL+heE3OL
-         xTENjip+WktR0xPaqdJt1dIdCZzG5/2vJaf3I6HtDQLeh7sOf0AGtOg7yhZH9yYEsyeP
-         viFg==;
+        bh=GazE/r10Lr9gC7u7VAmMXF4QJiqVyn8nML+Q30N3VqY=;
+        fh=oSZ8jKB3kXb6smDOFIE1Jcp/Eh4OUZXxTEAo0lvn1AU=;
+        b=f8K2/LpEGsxG/7nzh2n2NZXjp2F4/o/foLdj4npVP25auJpQT8LAYw0Iv8J/mfgN/j
+         GRIPB6piW710DCA2SiyIEdJmK6qjDTRXRRADLV/qBkHPu/5/xbSa+aLe1hnq5QbadhRi
+         6ONqNinr+19PEpsdw0addWqLBh4LyKgjyvL0X+TjzojcQf3+aur75s+zHcrFbmYNZnnN
+         hgp+H1MxM0fzNklr08PALYAJNyYvmUsPgAe9YY1GguZVKtu0SHDjrguDIyK+Hjf7aF28
+         cpawg4qcKz2ly9VmVbMj9mjWy7UqB8On0aZNlHoJimRBXy4XYpXUbDyi/lE27FNLT2pj
+         7Q9Q==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796321811; x=1796926611; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796322940; x=1796927740; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=yrrHt8Bg6AJIT93S0Y0wjkSfGkPNTg9erL0BnTRwoQA=;
-        b=Mu5edYx4qTdXxMo1wg7b9xqG1rMd+8DGb3Yg7rZod5T6cUH//pMtCM2Z0zP0I5r44h
-         Txo2CZk5Q6/gSVbQ7F/n2N/JmPuigYcaotnXmh18nR5nLz3+UIHipGeuEi6/h9a1kKHF
-         vcEaMgvdwMwGG7bo0BO2vK0LqQnNwM+gohwesvLs0ZlDZJIXDx+xlsEnFt+rb+YZY5RI
-         zn1q8x2hCQohm+cgTNgETuuMNvnyZY+iLMYfALqz+mFBeN3/mJQcTbh3h9dwwcYeQxKr
-         UylzEN6Z9qyQMhHOwjikXbOA8OQBnA3vqaQHX2Cwtio45wnB5y1OR7iyGlLLkdw6OBRC
-         vA8Q==
+        bh=GazE/r10Lr9gC7u7VAmMXF4QJiqVyn8nML+Q30N3VqY=;
+        b=JhYq47zeLzFG5qSJvh22TUeuTr40105pP2avaJPZpN6QKrn4qp5YWd7EpT+3HyaKGi
+         hnhdEjWWcqS0Ko6b97QOjNtFJSQcZ6ENZnfABr4CgyvKmqcsjrBVwU+sOsbGY5XqnkHi
+         48T9Um61yc5c05LLwRRDJ97X8h+F9NwimbKJfSGb6D6YHBNR3+KnBBZcw6v3YhL2h452
+         Anzm7fx5tgFvmEsm1txxISBe53aT7g2d131NkymE/oFP9B1QwKujKOaOe34H27g9Rd/6
+         MF2ZwfDTDBM9+Ov0VusFAgxZFfw0BpWGPpcI1Y5vMqpqGO3ItuXzgm00orlR8/7vRLpm
+         tgcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796321811; x=1796926611;
+        d=1e100.net; s=20260707; t=1796322940; x=1796927740;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yrrHt8Bg6AJIT93S0Y0wjkSfGkPNTg9erL0BnTRwoQA=;
-        b=B1jeOOBBUx0F3ykR8mOBpHq9rrKOqXq4PCNH8K5EX4c6XPuOPqMyjX3zEcZ/NFsJu+
-         PZaZQM9+pXAD9kM+G173jCftAtfJBR38rqPRjE7DSRF5dEh3IaWC4xLTAaNMbiIEgFGv
-         cQoV7vXoOSYqj2gsOYPvmfA9u8bnhMnXyhwLfZ3ApDfTycEv/q0sGy7QaPOndiL5KZnT
-         7FPK79H0TtdXByPCvoepc32oYOshkFHn+MQVcW5YR+aUg9NsPazCiRosXEetdWo4ctNG
-         qu/JgOZK9OZYmWKBorV8o1OgIWiG0H+E0DvjAruOqp0EoqlZVxqecELcQwrvO8Qnghfc
-         K/HQ==
-X-Forwarded-Encrypted: i=1; AL+hErFCcda+0+5ujcNRy+41SVvJpU8NhXR/vc67UJFXEhLRaO2B2bBdoGy7IaYSEgf4OHN70GU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/s1JzNwixxZTn65CD2zrn2iwczVTTrc0mWtn9UKj8L5rI8Elof
-	DuMOVVYoqPCkgexZCt8GOjlt31kNqorLP04+vzVc6yQzecmm6y+4UpMIP3nbcahErfNewFrMVzR
-	9Ogu+EZ8JJmxc/fpLeB31n4iXZUKzqzrKUDwTwfyi
-X-Gm-Gg: AZFdTZeUjE2HHltIFPnzxopKjJmmMedDYw2Nh/5r/mVAKOyRB/NuV6USZjt3976u3OQ
-	9ltodzkM363uL5IX75L3W129IZDeGywPwaSmW0hsnlH+0whSw4V3y1gaSlFRx5fSLg5gNlUWxzv
-	4O/t8lNc9quP/wCvNkezULG+TZ78pppw1j7i1+3Awuk+bzF9TwIgxWK5SPs2g8IdG1mZ8dDBwDe
-	YPAFeG/CUTDh4YIYvfm0Mx2pgAp1T2C7HrHX4xiyomKqqyScAY+qtxIJogeX2SFzkwQnDG7zLUC
-	BPAQCPsAwFmt+vB80+o6uE8uCH+K9Tudq3CsXBWTCnR/fqu/JbJOgV1kDdeH6hBia7SeHDoMOQ4
-	5Bvuo+YjW0yiHA2zlLc5EyWIoW+tJoA5DKw9mFP21JXHGwQWDi2ni7XCWWw==
-X-Received: by 2002:a05:600c:4e0d:b0:4bb:5f07:10d7 with SMTP id
- 5b1f17b1804b1-4bb8882445cmr815258585e9.26.1796321810875; Thu, 03 Dec 2026
- 10:16:50 -0800 (PST)
+        bh=GazE/r10Lr9gC7u7VAmMXF4QJiqVyn8nML+Q30N3VqY=;
+        b=TMuC6jAvf5AbPS2l/pyP02l5lm4kuH2cA/hOvJRe8eihOUxvzlaRyJu5jNxNtlLAvt
+         i+tRggYXXMVCnIOlBPFj/RG6UVix6CSi1UToby6Jr9pnrdXA9CwrKPS144mi11+zOv+N
+         RL8pxNfwd78hadOiiMssW9/4Gm6DCRtmSB68GTght216WY5Yi4qI/dMRVc8qSaIdFG/q
+         sFApWnU2KcZjnoP5sQydn+CgsIbW/bB9MtU52QsnPuOU+thQraVjuFdNX7eujAAbD87G
+         TXkfqB0SLC3h9SINo132Q2Bq54t5PZVysqG6MDa1pJHXZ1m3zn5FbYcZ0bzWgW3kf06S
+         REYQ==
+X-Forwarded-Encrypted: i=1; AL+hErFlVWNU8vbXgb280zxqi2OB9Ydxcj4qaqj8Y1A2CK7Il1XBJ7RveXcZdrFstBjzp5AYN60=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+TPiGmdTKSl5kzFikdftF329/aH4YuQHucmUMs5lACp1X11WEu
+	AedQCCGaN9mD0WEuuW/reBSDinmwV3Qt+PCe9l+kHFfjqvlB60X9k0noENbUaldbceY6NKqaE7S
+	MPMagIa33VkKMDuyhvyMNuO3IORUPdEKqZnfs+ka4
+X-Gm-Gg: AZFdTZeZXF2+9R7eXUXjNMioUFMpKRDov+1qP9bZmf6CYy/7Esus2lEa5PVABlvdKSa
+	EjX5tP+PEvWVv4fuY0ZSbK2MzHe58wZ67uRB17FAFahz3EBimvmS4rlfVhvcfDRe1yW42q+bM6c
+	DUiFWElBhRCVQs4bzoDChxbMibp8xm4YARJZ0p9eE2yebXm0WiqUsQ47+0HV1Fte8gf+TOV7b9p
+	s9IDAeSNySvvTT5EW6akZpZUS7xGkplhseOZrU+A9n2b1BmGtOBElgwf8micfFL/HWexZa4lDMd
+	9cPW1KLEnYoGRPQ1npWM3fpJlDkmZzTn7fm26QhTF1t833+F6fKcJPUXplYjBwOavqCPNrh1wR4
+	4TnuXLQpc5mslgnmGsaorcu8LQ8LnA3rwOjNr
+X-Received: by 2002:a05:600c:3b88:b0:4a1:e672:5721 with SMTP id
+ 5b1f17b1804b1-4bb8880789dmr1003372725e9.13.1796322939830; Thu, 03 Dec 2026
+ 10:35:39 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,13 +104,15 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202210415.517651-1-bgardon@google.com> <DNAPERZSY84G.2RL1GJAU48RG9@gmail.com>
-In-Reply-To: <DNAPERZSY84G.2RL1GJAU48RG9@gmail.com>
+References: <20261202210415.517651-1-bgardon@google.com> <20261202210415.517651-13-bgardon@google.com>
+ <DNAPAX5LYJWA.5SAT1FYRW4NI@gmail.com>
+In-Reply-To: <DNAPAX5LYJWA.5SAT1FYRW4NI@gmail.com>
 From: Ben Gardon <bgardon@google.com>
-Date: Thu, 3 Dec 2026 10:16:39 -0800
-X-Gm-Features: Aa3M54o1wFFzoMXia1Cp20jzW-G29nvSCaxuMgXFrqee97T8DlgFtI5IdpJJfDo
-Message-ID: <CANgfPd9sWf=mGENbBR=UQ8QhDYrR4Th2msezS3g0sL04O0mRng@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v4 00/17] mm: BPF OOM
+Date: Thu, 3 Dec 2026 10:35:28 -0800
+X-Gm-Features: Aa3M54prl7gy-5AUuWa8vZm52pDabTViuJpRd65mQsI_1RLV6_mTlUvk1bJ3aOQ
+Message-ID: <CANgfPd_NkJDvbFj-3cjcj1xSoeO8wQuVkcs6GEtxXN9yt171SQ@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v4 12/17] mm, bpf: introduce bpf_oom_proactive_kill()
+ for proactive OOM prevention
 To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 Cc: Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
 	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
@@ -123,40 +125,42 @@ Cc: Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
 	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
 	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
 	Yafang Shao <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, 
-	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
+	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Michal Hocko <mhocko@suse.com>, Christian Brauner <brauner@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 2, 2026 at 5:24=E2=80=AFPM Alexei Starovoitov
+On Wed, Dec 2, 2026 at 5:19=E2=80=AFPM Alexei Starovoitov
 <alexei.starovoitov@gmail.com> wrote:
 >
-> On Wed, Dec 02, 2026 at 01:03 PM Ben Gardon <bgardon@google.com> wrote:
-> > - Patch 11: A systemd-oomd style BPF OOM policy example and selftest.
+> On Wed, Dec 02, 2026 at 01:04 PM Ben Gardon <bgardon@google.com> wrote:
+> > It cannot directly terminate a specific task chosen by a proactive
+> > userspace/BPF policy.
 >
-> In v3 we agreed on a production ready policy that users can enable
-> without clang and kernel sources. Roman agreed in for v4:
-> https://lore.kernel.org/bpf/87zf5x1tqx.fsf@linux.dev/
-> but this v4 still doesn't have it.
-
-Ah, my apologies, I missed the commitment to the policy being ready to
-load without clang or src. If the systemd-oomd example is acceptable
-for that purpose, I will figure out how to make it easily loadable.
-
-Otherwise, the first application of the policy we have at Google is
-proactively terminating processes at a global free memory watermark,
-above the OOM threshold. We use this to prevent low priority batch
-jobs from affecting other jobs. If that would be preferable, I can
-include that instead of the systemd-oomd implementation and make it
-auto-loadable.
-
-Please let me know which you prefer and, if you prefer systemd oomd,
-any feedback on it.
-
+> It can with patches 2-4:
 >
-> On bpf infra side we added support for struct-ops in lskel.
-> So there are no blockers to have builtin bpf_oom policy in vmlinux binary
-> that just works out of the box.
-> The user should be able to load a different one, of course. Ideally signe=
-d bpf.
->
-> pw-bot: cr
+>   proactive prog            bpf_oom_ops handler
+>   store pid in a map
+>   bpf_out_of_memory(memcg)
+>                             oc->bpf_declared is set
+>                             bpf_task_from_pid(pid)
+>                             bpf_oom_kill_process(oc, task, msg)
+>                             return 1
+> Drop this patch ?
+
+Ah, your suggestion is to have a second bpf_oom_ops program, or second
+hook point in the same program, which handles OOM selection by pulling
+the first PID from a map.
+Then the proactive logic populates the map and declares an OOM on the memcg=
+.
+Certainly that would work. It's a little less direct, but probably
+more composable / BPF-y.
+Good suggestion! I will drop this patch and include such an OOM
+handler that is auto-loadable in the next version.
+
+My main worry with that approach is that other BPF OOM handlers loaded
+on the system might be invoked instead and terminate a different
+process.
+I'm not sure we have an easy mechanism to prevent that / ensure the
+intended process is selected.
+That would be up to the system administrator to prevent.
