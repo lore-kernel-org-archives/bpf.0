@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378249;
-	b=g3c+EfemD3GSqXGAqVRpU9rIrpwLg69XLRCPEUShc/XX5+YSae2TJUvzL9lwcFP5et9B
-	 MaNi8kiDdWbcb4RQ4mjtSUwyi4tc9el18eUvHL55gSoNxzx77ti93OK2qLcYVicqStU2Q
-	 ohTAzpUhDl7h6iUV1rjXXahW25Z+D+AaUpaP3vyyQI3n74sz6gACHlraUq/qwInbWCjJM
-	 kad3vf3L1tHb4E/bGXC3fZfqh9AMUlNWd4/+4nUVW1sFx/57sGNaKF5f/kmvrFX4T/S4z
-	 GOnFCWk5oZCFD2iVxL1aQB+SVJpJFix6/p5aDD9cTvinVIiEtV/c2TVSKSqjl5vvpbQ==
+	t=1796378752;
+	b=Zdccu8DwjdpoM530MEUbb8huKCZG2k2HHk+32sjmFO938IA0WuA3Ih3cskL6PCKeLKnR
+	 BFp8uHFWdvW0GUKwz/eicoX4pMO0KdUF72kWLd+lK0yIthyys8Yly/5FesYPdXbY7ILrB
+	 PJMsfD/W3f7tS/QlaBM0+48+F0g84vTtMc0emPesVmxZgGCuDWadUgLY5czDj+8gJLzuo
+	 RrJ+nBAvoSWhGnzflh+xTwj2XEZlxNXqzckL6v6j/xpK4H5hUwbFsqus1FNxDmvth5vBc
+	 loe2pcnn9PHHMG8jW8tIlWdMYUHrOsony5uY9T8a764yviP7m5+coGGjls9Q9rvr4bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378249;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=S9hLInr8ru6wdzXLGat1gTnERRHFz0wObVC2XdtlTgs=;
-	b=a8te9zC0jNJB/6IlI/I2y6+oOGlskdUjGcaIRU+s0wxZdPf2/6eTC6XfGlWSiTcfEYMP
-	 APVmHcNer4k/uX4inD0ddZs+mm3twSetAhjXcOtryvupflfdSnYSs41xRy5lHwsePWMa/
-	 6hx+tN8T6Wz6y1xZ1gVVTBmMCqwbtbvU7+FkGX5HKzWwIT1xncbY5bvBW9XUus+RGWiuz
-	 gFYGCDvr/lax/4BpZ3+cZ1Ii0s5hKddy0eIimR02Emfom+sByOXbn9edt5TR4heDHl4l/
-	 NONGFb+3UhKaBhinz0u+NQGzt3iaCCpSA3JKwml0HDzzcGEv1JIlGVo92Qpq0hLsvCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378752;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DttYcUFcUCsZqGv2VoKbpyo3b+B1BSHztbfBFhGy5Vo=;
+	b=AcRyBg5gNN8CcwRYLw7cAA1rAb2jlLR7kYbls/2jikFBp2MK5NH0FR22vLPWQnchCrKe
+	 RvU83zoxv6DSGy92qXWV/9Br/buwf9CevqJKW3GKRkOoyPyh7Ma3mxxSRlcEdMMcMdRxK
+	 VYkfGGgQrZOdWK4gEEUN1TrFXq1R7xWXPaX58raSOOb/eVNlb1wD3ZuxKUtdfKUwTQHZA
+	 WxARsU63sfIyuBvBKOv//fCbzEEtNYsUjgGnrHpTdLwCdYDYIobrznsyApqRUbUw5rd7x
+	 IStY28Sop5Ig6B0str9BGbqQeF4sWVqOraE6XQFR18buTedCUpusMHZFemlzdsGkz6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WfdLd2SC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rINB9CRN;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB5E4606A32C
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 09:57:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C47606A333
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 10:05:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1C47606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WfdLd2SC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4901F00931;
-	Fri,  4 Dec 2026 09:57:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796378249;
-	bh=S9hLInr8ru6wdzXLGat1gTnERRHFz0wObVC2XdtlTgs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WfdLd2SCK5+iiL3iANM7mAGQjd10ZEQ0o6NedhDmHofBobT2fulfUhMRqqV7jdeMU
-	 rJDs5c1a7e7lXNN3MPJNCh5XowjNiJnQ3g02jeiUBo9D+7Lkbw4NXkROUqVPJ7Y6vQ
-	 gHEzfwS0pmweUE0Y8oUmR4PPgMT39daXI0rM6pVN5sCMtqLmWAMJE/T2wpclD/5RvH
-	 t+LOb3Qv6lvsFxmT6Vwfd17JWXWFTSq7VMyX2+gg6FzmlhYMgbqn/rCgCfvKdFUEiK
-	 YMxxxfclGEbxly3ncCWnFjGv2i6T4ZwKR/NOLoLGN6RsW3QeOR0YYcERM38V06qNhP
-	 7RzZnuvDxteIQ==
-Message-ID: <sashiko-outbox-249555@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3 4/4] xsk: Keep the shared info of zero-copy
- buffers in kernel memory
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, bpf@vger.kernel.org
-Cc: intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261203095647.3448925-5-bjorn@kernel.org>
-References: <20261203095647.3448925-1-bjorn@kernel.org>
- <20261203095647.3448925-5-bjorn@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 09:57:28 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rINB9CRN
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso6994205e9.3
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 02:05:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796378750; x=1796983550; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DttYcUFcUCsZqGv2VoKbpyo3b+B1BSHztbfBFhGy5Vo=;
+        b=rINB9CRNXpLkNVfW9Xbo/e3Kcsop1bkHUibGi6wQdkoDP3HCPR6df+jv+CkrIv1x1K
+         JhxRh5CT7uxLkq8rDn3tz8dROYZC89IQVuKJlXzBW5XaZ/f6gsT3wk0/lYWI3+OgD/JC
+         ussONPNzY5nsaAfJ5b1jFmFECdYmaqALFtlEDO0u37eaAS0MXrx9oUk63JdiZ2ILw0rx
+         2IDU6CHkGcgKGyIFhgemWqp2dcw6629cMkcEQx0+VsPXbSeBxxCYzpOCiOW+76iu0ScW
+         GE0NtSZnsqLE+5Ytst6AinSs+9vgejMH/E89wcb0XL2WGg89P85xtevtDB8AJlzDfCpK
+         iRaw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796378750; x=1796983550;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DttYcUFcUCsZqGv2VoKbpyo3b+B1BSHztbfBFhGy5Vo=;
+        b=Iz9otGEYh9sGywSdsFWRiiF/xmMFM1G+K7EgrNeVo0j5GGZFOMgJi5VBJQLH+gDZ+o
+         UaTUr8OCw3xARV06x3AznQ5NI9dKGFZMLW1/g7C2N1aG0xqTcKCLZy7nYhc8kunJWo14
+         kLiGCCX4VGoj0+qr6Ta3XEQLJAjDtpg9406ocO9QsNo7Wg1vd7Q370DCHgexTCN5nFOG
+         8kFCjfITiiMx1A97Cvo5xrqgFFTBVtBiRucReM9HJrBq60BQBNAD3Ohw9hmhzDmMLygN
+         i0RNv+TYK87F4Eo6XfjeXL/DGx6dx3Qrm03d0pIUnRwg3WgsCiLW9kOqA8wNYBLZpDdk
+         SVWQ==
+X-Gm-Message-State: APuU4Z+SOfCeUBuxJA7vnbW/KxOgJrdv+t5r8Wqb4f9HTd+BniYvcoMP
+	uLp9K7EkFppddbJ5kbh2Du3ck3jwZOlU/oalPcF3ocd/ZqB0iAWX6gNP
+X-Gm-Gg: AZFdTZf0Lhc9AhdFmgc78C5jPt/KKtBoC6qNY80x9+tPItH9wvRsL5f+w/AC4T9K05a
+	luktLOP1tQnB7UyoFNTuLXIa7pX9MUm8NPi4ao/u/1Ij+oMV/qqtp41BS2y1sm5G45xolR1/GXT
+	GzUUEL4uol4ZPQkvZ5I1y5ZA96BggP1Lo4fG1uC8XY/M1EGmq1vEhgP2EC8vJyMcU3WWvx/oTV8
+	D0npdxYoIpxRA+U73waSdoOfmjr209vXZ+1xrV+J1y2kLeL0OoAOcsxN8Wt1TFy9UNEDevX9Q8V
+	C0kxiHf8fvBnaOAsbi8xXVcmsr5A5QJMbZBpMQ7YMMCEWH22hnyEBGJ/mlyMNihqzFRYYrlOHRr
+	/n943fx/CssHTm6yQso5xG5q2mvm1VS7pe3TsQeWYzTHmQU2H+NXrWWo82fzFedDuDIqbELCzCM
+	6xJMD9QGzwl3u3Vcar8DDQFvMYjnPqyDyMgJoT9gKt+JmdoLwUoib/3bPlkHK/nOyaL0bHDpkyv
+	sp/Avz7hr45eMHYYiMEPv/SU7u3Oyl5asfkSBPIBWXwFro//fXZRuo/YLMmxw==
+X-Received: by 2002:a05:600c:8b64:b0:4a3:5991:718 with SMTP id 5b1f17b1804b1-4bbeb89563bmr25599105e9.16.1796378750321;
+        Fri, 04 Dec 2026 02:05:50 -0800 (PST)
+Received: from krava ([2a02:8308:a00c:e200::25dc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f3635csm4325016f8f.26.2026.12.04.02.05.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:05:49 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Fri, 4 Dec 2026 11:05:47 +0100
+To: Chris Mason <mason@kernel.org>
+Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, song@kernel.org, eddyz87@gmail.com,
+	memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev, rostedt@goodmis.org,
+	mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
+	mjambigi@linux.ibm.com, petr.pavlu@suse.com,
+	linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bpf 2/2] bpf: Reject kprobe_multi links on coming modules
+Message-ID: <axKQe6swZjR5d65A@krava>
+References: <20261203202617.31741-1-mason@kernel.org>
+ <20261203202617.31741-3-mason@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,74 +101,66 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203202617.31741-3-mason@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] xsk: order-1 kmalloc demotion on 4K multi-buffer XDP_PASS skb
-  heads
---
+On Thu, Dec 03, 2026 at 03:26:17PM -0500, Chris Mason wrote:
+> bpf_kprobe_multi_link_release() hits a use-after-free on struct module
+> if a probed module fails to load.
+> 
+> get_modules_for_addrs() pins each probed module with try_module_get(),
+> which also succeeds in MODULE_STATE_COMING. But the error paths of
+> load_module() and do_init_module() free the module without checking
+> refcnt:
+> 
+>     module load                         kprobe_multi link
+>     ===========                         =================
+>     complete_formation()
+>       mod->state = MODULE_STATE_COMING
+>                                         bpf_kprobe_multi_link_attach()
+>                                           get_modules_for_addrs()
+>                                             try_module_get()
+>     do_init_module()
+>       mod->init() fails
+>       free_module()
+>                                         bpf_kprobe_multi_link_release()
+>                                           module_put()
+>                                             /* use after free */
+> 
+> The fix used here is to pin a module only once it is live, as
+> btf_try_get_module() does.
 
-commit 398e24a8ed1c684ab049fa90f5ec27a7ab098093
-Author: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+I wonder this is a problem in other places as well, like in
+trace_event_try_get_ref and possibly other places
 
-xsk: Keep the shared info of zero-copy buffers in kernel memory
+jirka
 
-This commit moves skb_shared_info for zero-copy XSK buffers out of UMEM
-tailroom into struct xsk_buff_pool, marks those buffers with
-XDP_FLAGS_SINFO_EXT, and stops reserving tailroom in
-xsk_pool_get_rx_frame_size() and xdp_umem_reg().
 
-> diff --git a/include/net/xdp_sock_drv.h b/include/net/xdp_sock_drv.h
-> index a40ad3f90f13c..ec74bf3ffa510 100644
-> --- a/include/net/xdp_sock_drv.h
-> +++ b/include/net/xdp_sock_drv.h
-
-[ ... ]
-
-> @@ -58,18 +53,7 @@ static inline u32 __xsk_pool_get_rx_frame_size(struct =
-xsk_buff_pool *pool)
-> =20
->  static inline u32 xsk_pool_get_rx_frame_size(struct xsk_buff_pool *pool)
->  {
-> -	u32 frame_size =3D  __xsk_pool_get_rx_frame_size(pool);
-> -	struct xdp_umem *umem =3D pool->umem;
-> -	bool mbuf;
-> -
-> -	/* Reserve tailroom only for zero-copy pools that opted into
-> -	 * multi-buffer. The reserved area is used for skb_shared_info,
-> -	 * matching the XDP core's xdp_data_hard_end() layout.
-> -	 */
-> -	mbuf =3D pool->dev && (umem->flags & XDP_UMEM_SG_FLAG);
-> -	frame_size -=3D xsk_pool_get_tailroom(mbuf);
-> -
-> -	return ALIGN_DOWN(frame_size, 128);
-> +	return ALIGN_DOWN(__xsk_pool_get_rx_frame_size(pool), 128);
->  }
-
-[Severity: Medium]
-Does removing the tailroom subtraction here demote 4K-chunk multi-buffer
-XDP_PASS skb head allocations to order-1 kmalloc-8k?
-
-With 4096-byte UMEM chunks and zero headroom, xsk_pool_get_rx_frame_size()
-grows from 3456 to 3840 bytes.  On idpf (via libeth_xskfq_create()), a
-multi-buffer jumbo packet returning XDP_PASS passes a 4096-byte head
-(XDP_PACKET_HEADROOM + 3840) to xdp_zc_alloc_head():
-
-net/core/xdp.c:xdp_zc_alloc_head() {
-	u32 truesize =3D SKB_HEAD_ALIGN(size);
-    ...
-	if (truesize > PAGE_SIZE)
-		return __netdev_alloc_skb(dev, size, GFP_ATOMIC | __GFP_NOWARN);
-}
-
-Because SKB_HEAD_ALIGN(4096) is 4416 bytes (versus 4032 bytes before),
-every such packet now bypasses system_page_pool and falls back to
-__netdev_alloc_skb(), which exceeds SKB_WITH_OVERHEAD(PAGE_SIZE) and
-allocates from kmalloc-8k instead of recycled order-0 pages.
-
-This doubles the skb head memory footprint, loses page-pool recycling, and
-risks GFP_ATOMIC order-1 allocation failures under memory fragmentation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203095647.3448=
-925-1-bjorn@kernel.org?part=3D4
+> 
+> Fixes: e22061b2d309 ("bpf: Take module reference on kprobe_multi link")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> ---
+>  kernel/trace/bpf_trace.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+> index 7ad178c3d04db..dbe68a0805db9 100644
+> --- a/kernel/trace/bpf_trace.c
+> +++ b/kernel/trace/bpf_trace.c
+> @@ -2780,7 +2780,10 @@ static int get_modules_for_addrs(struct module ***mods, unsigned long *addrs, u3
+>  				skip_add = true;
+>  				break; /* scoped_guard */
+>  			}
+> -			if (!try_module_get(mod))
+> +			/* A failed load frees the module despite references */
+> +			if (module_is_coming(mod))
+> +				err = -EBUSY;
+> +			else if (mod->state != MODULE_STATE_LIVE || !try_module_get(mod))
+>  				err = -EINVAL;
+>  		}
+>  		if (skip_add)
+> -- 
+> 2.55.0
+> 
