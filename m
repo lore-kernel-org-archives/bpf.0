@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413203;
-	b=cAVzqaZJTMRBOyocYhHqhdO1gB76k2mIfFPIEcmE3Vt0WCaBm0hjVlsXksmmFJym3Liy
-	 zDq93AVzSyS90Y3sye4Q4o9FEsT2z8xyG9Tk8orn0PMD3HWB3+GmgYT8TDhhlLoW8Etyz
-	 zqjOa1R2jooScBzdmvmW6v9HmK1khFisYYkp0kLByt64RKaqP/pqvPvsrJO+SG+ZjfaVQ
-	 t1XPjSggCtwlFcnyQd2T0uJXtwvjnJzAHhs8vve8+6yepK2BHCOGyiK07/9PLp+QVAuKV
-	 4E1pj9vIMtuB9YM0Q8hHT7g69Xwg1kBfkiUgiyXOEQ4yp1Nd8tA3VMpJOEzCgasJd5Q==
+	t=1796413210;
+	b=XZWol7eImXWDXqtiq2RYOmfRCHJOVieGuLMJHPCZdT7twLHwHnJ1IJAPkRm2T9GCFBWl
+	 UrL/EBGdx8x533zvNsj48EVcHxKjQA5uhGizXf2UPu0/RkB2bsZ8uf1GbMDOnNFtyhWFX
+	 MiFJ9yQ++ScKwEplua1fOpRCYGh0lrtw8Y22fCjmckXMkXAMtXyoQhmsDpBwfNJthpHoz
+	 Z9VfCLC0SHwC62P/+i+hf3wNLU90QtQgSs3v6cOtYenj5E8DhuNzAf7XvLGh3T4K4d7ct
+	 ZAxnQmP/qU/z5Oso5o1OnzufS0yea4N0FCr1978+ZEoHv8U5HtYAXhZv5CWpLrXrIBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413210;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RUQY13NsF5n/+QkjgCbxyY2J+p1RW7F9Nf0m2wyPc4Q=;
-	b=Tumrstk0Nc5c/UuN+l9p68qWl/9udAjj9ErU6EKcVeY/QfF+7Z/wT+O9MIwd8iiLTuV3
-	 BKnMyDwp5dKMWW63cN4cfLvGvXJFTAfeRMefZlrO1AauPvB3+Y/zzGHwmX6ynC9Wmhg+I
-	 qIkxWntKRyU+UXAzLjMM6NnPrLQ4cUp5hTE/5xOG5c86pNu/xi9PuQuWELDJdAcfs/FyJ
-	 k0LxBiSBsthcIEGXeGJa6fL59Xx9kndgnjvWnCbxbw5CFlSSB+9O6aqICGg7asG4EB4ho
-	 5T4OX9EOam5IJx1AG8ORZTlwnCCB6G5GI51dwD4l8oMNRkiysYgakTmrdE2fxt6CS3A==
+	 Content-Transfer-Encoding;
+	bh=7GDv8Ffzrp9BFyAZl9/WX/FvYYv8yQ/6y0KkBxcigF0=;
+	b=C40HondKMJfoL1erij8Sdauicx6G2TBKeJ0EEWn5wM8N5tAwH57Kc/FFLM12DfZxelOY
+	 afUHnmEmDCFwH8taAf+jQMQwKqZf0c5ppG06WPWJcfwwc6qc0u87WAF8a+Y8g0IKMeYVf
+	 lXuNkgWKvwseW2mJi5cgo8hgEkj/g2CYurbp/3JU1r2KrS1SQsYkyb95VgxdQi0tRnSlU
+	 nV+woTbGtgUP5hZ/LW2XWxjThPF5511dWKn1CMJdAnzL+MmJZIJotj035dGyxOSDDwCdQ
+	 JCTymq4sIDZmOzSYvCe8blUPZz8RprN0vF1z9l1qmdMAQJVk37eHrMkmDreaBspyNlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mKNsZyNJ;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MERdX2LW;
 	arc=none smtp.remote-ip=192.198.163.8
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CF62606A6A1;
-	Fri,  4 Dec 2026 19:40:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CF62606A6A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F090C606A68C;
+	Fri,  4 Dec 2026 19:40:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F090C606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mKNsZyNJ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MERdX2LW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796413202; x=1827949202;
+  t=1796413208; x=1827949208;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=RUQY13NsF5n/+QkjgCbxyY2J+p1RW7F9Nf0m2wyPc4Q=;
-  b=mKNsZyNJ//dv7ZLEGpG07dFgSqGaHhx29To0AnpzkcssH0Ia3LmW+PJU
-   bhuCxFuF97DusMPx80Z9JSAfouy00bMFYHjEJUeNEDiUa0Nnw3YqSc1oJ
-   3PzyUf4KoUfElttTYDiAD/NNBg9WlS9VJHAUWkl4eNJ81kkW5G9WYGeC/
-   PhtM6mi0O2zIzHf0VlOgwsPJPqnPsyVzYyOc9AuUdF9jIRt8VZbAEUHf2
-   dlgmJAvMl/x3k1HqxjxXdgnQOasyua4z142WLIt8midSqAnIs5TWuSEpS
-   Kp6UYaBEOWXCpBHw3ff9LhNMt+kezX5Mu4Ml5Z3DC+yXzb+bPglQqSBON
-   Q==;
-X-CSE-ConnectionGUID: Y3MmHOReTaKPyjt3ihN6jQ==
-X-CSE-MsgGUID: R9j1TCxiQmShEBceP+8YCw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5290974"
+  bh=7GDv8Ffzrp9BFyAZl9/WX/FvYYv8yQ/6y0KkBxcigF0=;
+  b=MERdX2LWGThYWRMLsZ1MW/uDf/yLk8+bS4FgvwhLeU6C/Vv+ZxhpKzPB
+   erAc8u/63mZ1/BeIrMfowmRcU09bqmVrxQsBtcGl+EPdZ8aPJCpZBaiwH
+   UBaTaXwgHw4Q+IUCrb8Hy18GBQTZGBNlADnwZGWfDR+3HZezm0AIRwAHj
+   21D6GqZHmAGlfXv7j1O1sV1LKowMWgtco1g04MLoUJ4TRrbPLtLyK5VN0
+   5rI/IkRQr4HhJIwJa3k6kBFW4aV9WK2d7eBFI4D03pD/GqNiLUWQLYBjr
+   P7v+heseizNrvqu/0ANAKbWjDbydCx4Y9JYi12KT3I7UPTXj20PhD+jtX
+   g==;
+X-CSE-ConnectionGUID: 6xIEOXvsSkiT/n7n5hZikw==
+X-CSE-MsgGUID: fxyh8mNCT+q7AbatgRzCQw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5290986"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5290974"
+   d="scan'208";a="5290986"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:40:01 -0800
-X-CSE-ConnectionGUID: 8SXGvoP/Q+iFxSF1rqePIA==
-X-CSE-MsgGUID: W92BOJ5OTOqoZFiQS811mw==
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:40:07 -0800
+X-CSE-ConnectionGUID: /kudvzbERJujB6+2yxFOKQ==
+X-CSE-MsgGUID: 3dzyMALHQr+XxJd07jZLig==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14021402"
+   d="scan'208";a="14021424"
 Received: from boxer.igk.intel.com ([10.102.20.173])
-  by orviesa003.jf.intel.com with ESMTP; 04 Dec 2026 11:39:56 -0800
+  by orviesa003.jf.intel.com with ESMTP; 04 Dec 2026 11:40:02 -0800
 From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
 To: netdev@vger.kernel.org,
 	kuba@kernel.org,
@@ -91,9 +91,9 @@ Cc: bpf@vger.kernel.org,
 	ihor.solodrai@linux.dev,
 	toke@redhat.com,
 	hangbin.liu@linux.dev
-Subject: [PATCH net v6 1/2] xsk: Do not free ZC Rx buffer when the Rx ring is full
-Date: Fri,  4 Dec 2026 20:39:28 +0100
-Message-Id: <20261204193929.1168874-2-maciej.fijalkowski@intel.com>
+Subject: [PATCH net v6 2/2] xdp: Do not free ZC buffer when a frame redirect fails
+Date: Fri,  4 Dec 2026 20:39:29 +0100
+Message-Id: <20261204193929.1168874-3-maciej.fijalkowski@intel.com>
 X-Mailer: git-send-email 2.38.1
 In-Reply-To: <20261204193929.1168874-1-maciej.fijalkowski@intel.com>
 References: <20261204193929.1168874-1-maciej.fijalkowski@intel.com>
@@ -106,164 +106,143 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Marcin Knap <marcin.knap@vecima.com>
+When an XDP program redirects a zero-copy buffer to a devmap, a cpumap
+or map-less target, xdp_do_redirect() copies it into a new frame with
+xdp_convert_zc_to_xdp_frame(), which also frees the zero-copy buffer.
+The redirect of the copy can still fail after that, e.g. with
+-EOPNOTSUPP, -ENETDOWN or -EMSGSIZE from __xdp_enqueue(), -EINVAL for
+an unknown ifindex or -ENOMEM when dev_map_enqueue_multi() fails to
+clone the frame. Then:
 
-When an XDP program redirects a zero-copy buffer to an XSK and the
-socket's Rx ring is full, xsk_rcv_zc() frees the buffer and returns
--ENOBUFS to xdp_do_redirect().
+- Nothing frees the copied frame, so its page leaks. This happens with
+  every zero-copy driver.
+- The driver sees the error and frees the zero-copy buffer once more.
+  That is harmless when the driver frees it right away, as i40e, ice
+  and most others do: xp_free() ignores a buffer that is already on
+  the pool free list. It breaks when the driver does not give the
+  buffer back to the pool right away, the same way as on the XSKMAP
+  path: mlx5e releases it when the Rx WQE is refilled, by which time
+  it can be in use again, and dpaa2 recycles it into its hardware pool
+  while it is also on the pool free list.
 
-A failed xdp_do_redirect() leaves the buffer owned by the caller, so
-the driver releases it as well. That is harmless when the driver frees
-it right away, as i40e, ice, igc, stmmac, idpf and most others do:
-xp_free() ignores a buffer that is already on the pool free list. It
-breaks when the driver releases or uses the buffer later, after it may
-have been reallocated:
+Add __xdp_convert_zc_to_xdp_frame(), which frees the zero-copy buffer
+after copying it only when asked to, and use it in xdp_do_redirect()
+to copy the buffer without freeing it. Free the buffer only once the
+copy has been redirected. If the redirect fails, free the copy and
+leave the zero-copy buffer to the caller, as for a failed redirect to
+an XSKMAP. Zero-copy drivers already free the buffer when
+xdp_do_redirect() fails, as they have to when the copy itself fails,
+so they need no changes.
 
-- mlx5e treats the failure as XDP_DROP and releases the buffer when
-  the Rx WQE is refilled. By then the buffer can be in use for another
-  Rx descriptor, so an in-use buffer goes back on the free list and the
-  same UMEM frame is later handed to user space twice. With striding
-  RQ this also ended in a NULL pointer dereference in
-  mlx5e_post_rx_wqes().
-- ixgbe keeps the buffer in the ring on its need_wakeup -ENOBUFS
-  (XDP_EXIT) path and runs XDP on it again on the next poll.
-- dpaa2 hands the buffer back to its hardware pool while it is also on
-  the pool free list.
-- octeontx2 returns false on a failed redirect, so the caller goes on
-  to build an skb from the freed buffer.
+Other memory types are not copied: their frame is built in place in
+the buffer, which the caller already releases when xdp_do_redirect()
+fails, so that path is unchanged.
 
-Leave the buffer with the caller on both the single-buffer and the
-multi-buffer -ENOBUFS paths, as xsk_rcv() and xsk_rcv_check() already
-do. Make the drivers that relied on the core freeing the buffer free
-it themselves:
+xdp_convert_zc_to_xdp_frame() still frees the buffer on success, for
+the zero-copy XDP_TX paths that rely on it, such as those of i40e,
+mlx5e and stmmac.
 
-- i40e and ice consume the descriptor on XDP_EXIT without freeing it.
-- gve DQO counts the redirect error without freeing the buffer.
-- octeontx2 now frees the buffer and reports it as consumed.
-
-This covers redirects to an XSKMAP. A zero-copy buffer redirected to a
-devmap, a cpumap or an ifindex is copied by
-xdp_convert_zc_to_xdp_frame(), which frees it before
-__xdp_do_redirect_frame() can still fail. The driver then releases it
-a second time, and the copied page leaks. That path is not changed
-here and is fixed separately in xdp_do_redirect().
-
-Seen on Mellanox ConnectX-6 DX MT2892 (FW 22.47.1026) with AF_XDP
-zero-copy on 7.3.0-rc6 when the user-space consumer could not keep up
-with the Rx ring. With this change no duplicate frames were seen with
-striding RQ on or off.
-
-Fixes: 269009893146 ("xsk: recycle buffer in case Rx queue was full")
-Signed-off-by: Marcin Knap <marcin.knap@vecima.com>
-Reviewed-by: Björn Töpel <bjorn@kernel.org>
-Reviewed-by: Jason Xing <kerneljasonxing@gmail.com>
-Reviewed-by: Nitin Shetty J <nshettyj@marvell.com>
-Tested-by: Jerome Tollet <jtollet@cisco.com>
+Fixes: e624d4ed4aa8 ("xdp: Extend xdp_redirect_map with broadcast support")
+Fixes: d53ad5d8b218 ("xdp: Move conversion to xdp_frame out of map functions")
 Signed-off-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
 ---
- drivers/net/ethernet/google/gve/gve_rx_dqo.c      |  4 +++-
- drivers/net/ethernet/intel/i40e/i40e_xsk.c        |  1 +
- drivers/net/ethernet/intel/ice/ice_xsk.c          |  1 +
- .../ethernet/marvell/octeontx2/nic/otx2_txrx.c    |  3 ++-
- net/xdp/xsk.c                                     | 15 +++------------
- 5 files changed, 10 insertions(+), 14 deletions(-)
+ include/net/xdp.h |  2 ++
+ net/core/filter.c | 23 +++++++++++++++++++++--
+ net/core/xdp.c    | 19 +++++++++++++++++--
+ 3 files changed, 40 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-index b4dbfb1ba39b..349b42d60fc2 100644
---- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-+++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-@@ -687,8 +687,10 @@ static void gve_xsk_done_dqo(struct gve_priv *priv, struct gve_rx_ring *rx,
- 			goto err;
- 		break;
- 	case XDP_REDIRECT:
--		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog)))
-+		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog))) {
+diff --git a/include/net/xdp.h b/include/net/xdp.h
+index 07231adfb5f8..918867d6644f 100644
+--- a/include/net/xdp.h
++++ b/include/net/xdp.h
+@@ -381,6 +381,8 @@ void xdp_warn(const char *msg, const char *func, const int line);
+ 
+ struct sk_buff *xdp_build_skb_from_buff(const struct xdp_buff *xdp);
+ struct sk_buff *xdp_build_skb_from_zc(struct xdp_buff *xdp);
++struct xdp_frame *__xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp,
++						bool release);
+ struct xdp_frame *xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp);
+ struct sk_buff *__xdp_build_skb_from_frame(struct xdp_frame *xdpf,
+ 					   struct sk_buff *skb,
+diff --git a/net/core/filter.c b/net/core/filter.c
+index b7d38b075ef3..98484ee96ad8 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -4775,12 +4775,31 @@ int xdp_do_redirect(struct net_device *dev, struct xdp_buff *xdp,
+ {
+ 	struct bpf_redirect_info *ri = bpf_net_ctx_get_ri();
+ 	enum bpf_map_type map_type = ri->map_type;
++	struct xdp_frame *xdpf;
++	bool zc;
++	int err;
+ 
+ 	if (map_type == BPF_MAP_TYPE_XSKMAP)
+ 		return __xdp_do_redirect_xsk(ri, dev, xdp, xdp_prog);
+ 
+-	return __xdp_do_redirect_frame(ri, dev, xdp_convert_buff_to_frame(xdp),
+-				       xdp_prog);
++	zc = xdp->rxq->mem.type == MEM_TYPE_XSK_BUFF_POOL;
++	if (unlikely(zc))
++		xdpf = __xdp_convert_zc_to_xdp_frame(xdp, false);
++	else
++		xdpf = xdp_convert_buff_to_frame(xdp);
++	err = __xdp_do_redirect_frame(ri, dev, xdpf, xdp_prog);
++	if (unlikely(zc)) {
++		/*
++		 * On error, the XSk buffer is still owned and freed by the
++		 * driver, only its copy has to be released here.
++		 */
++		if (!err)
 +			xsk_buff_free(xdp);
- 			goto err;
-+		}
- 		break;
- 	}
- 
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_xsk.c b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
-index 5f5f33b2a097..8760a493767c 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_xsk.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
-@@ -356,6 +356,7 @@ static void i40e_handle_xdp_result_zc(struct i40e_ring *rx_ring,
- 		return;
- 
- 	if (xdp_res == I40E_XDP_EXIT) {
-+		xsk_buff_free(xdp_buff);
- 		*failure = true;
- 		return;
- 	}
-diff --git a/drivers/net/ethernet/intel/ice/ice_xsk.c b/drivers/net/ethernet/intel/ice/ice_xsk.c
-index 0c1ce3e86a45..6e53387818a7 100644
---- a/drivers/net/ethernet/intel/ice/ice_xsk.c
-+++ b/drivers/net/ethernet/intel/ice/ice_xsk.c
-@@ -646,6 +646,7 @@ int ice_clean_rx_irq_zc(struct ice_rx_ring *rx_ring,
- 		if (likely(xdp_res & (ICE_XDP_TX | ICE_XDP_REDIR))) {
- 			xdp_xmit |= xdp_res;
- 		} else if (xdp_res == ICE_XDP_EXIT) {
-+			xsk_buff_free(first);
- 			failure = true;
- 			first = NULL;
- 			break;
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-index 90af9b9044aa..6d10c132f61c 100644
---- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-@@ -1555,7 +1555,8 @@ static bool otx2_xdp_rcv_pkt_handler(struct otx2_nic *pfvf,
- 				*need_xdp_flush = true;
- 				return true;
- 			}
--			return false;
-+			xsk_buff_free(xsk_buff);
-+			return true;
- 		}
- 
- 		err = xdp_do_redirect(pfvf->netdev, &xdp, prog);
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index 48a835e53518..933a13a19a78 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -224,21 +224,15 @@ static int xsk_rcv_zc(struct xdp_sock *xs, struct xdp_buff *xdp, u32 len)
- 	struct list_head *xskb_list;
- 	u32 contd = 0;
- 	u32 num_desc;
--	int err;
- 
--	if (likely(!frags)) {
--		err = __xsk_rcv_zc(xs, xskb, len, contd);
--		if (err)
--			goto err;
--		return 0;
--	}
-+	if (likely(!frags))
-+		return __xsk_rcv_zc(xs, xskb, len, contd);
- 
- 	contd = XDP_PKT_CONTD;
- 	num_desc = xdp_get_shared_info_from_buff(xdp)->nr_frags + 1;
- 	if (xskq_prod_nb_free(xs->rx, num_desc) < num_desc) {
- 		xs->rx_queue_full++;
--		err = -ENOBUFS;
--		goto err;
-+		return -ENOBUFS;
- 	}
- 
- 	xdp_buff_clear_frags_flag(xdp);
-@@ -253,9 +247,6 @@ static int xsk_rcv_zc(struct xdp_sock *xs, struct xdp_buff *xdp, u32 len)
- 	}
- 
- 	return 0;
--err:
--	xsk_buff_free(xdp);
--	return err;
++		else if (xdpf)
++			xdp_return_frame(xdpf);
++	}
++
++	return err;
  }
+ EXPORT_SYMBOL_GPL(xdp_do_redirect);
  
- static void *xsk_copy_xdp_start(struct xdp_buff *from)
+diff --git a/net/core/xdp.c b/net/core/xdp.c
+index 1d679e8fd649..0466b1d62231 100644
+--- a/net/core/xdp.c
++++ b/net/core/xdp.c
+@@ -573,7 +573,8 @@ void xdp_attachment_setup(struct xdp_attachment_info *info,
+ }
+ EXPORT_SYMBOL_GPL(xdp_attachment_setup);
+ 
+-struct xdp_frame *xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp)
++struct xdp_frame *
++__xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp, bool release)
+ {
+ 	unsigned int metasize, totsize;
+ 	void *addr, *data_to_copy;
+@@ -607,9 +608,23 @@ struct xdp_frame *xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp)
+ 	xdpf->frame_sz = PAGE_SIZE;
+ 	xdpf->mem_type = MEM_TYPE_PAGE_ORDER0;
+ 
+-	xsk_buff_free(xdp);
++	if (release)
++		xsk_buff_free(xdp);
++
+ 	return xdpf;
+ }
++
++/**
++ * xdp_convert_zc_to_xdp_frame - copy an XSk buffer into a new &xdp_frame
++ * @xdp: XSk buffer to copy, freed if the copy succeeds
++ *
++ * Return: new %MEM_TYPE_PAGE_ORDER0 frame, or %NULL if the data does not
++ * fit into a page or the allocation fails.
++ */
++struct xdp_frame *xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp)
++{
++	return __xdp_convert_zc_to_xdp_frame(xdp, true);
++}
+ EXPORT_SYMBOL_GPL(xdp_convert_zc_to_xdp_frame);
+ 
+ /* Used by XDP_WARN macro, to avoid inlining WARN() in fast-path */
 -- 
 2.43.0
 
