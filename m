@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418578;
-	b=iF3bKq1nWyojJYR0f5OAHFjNHsWr5C5dLLYGcgAQiyyklU87UJ8kIhOl+Hl16hqfdygr
-	 RS9KaEb3rQLP/S1OGdf1UmVaJq4yQYx8LmOHKKixmGiSNUI+HsPkNoq+N6qlyVi9B/aE0
-	 DmLOgrvZ1jtzltfIYGFZtJSqWvNex04Pm/tTrywp/p3kLNC9D0MUra2kS5U76hP88bqVK
-	 MIBvBnlTDfK6KCBkBvI9f9AddZdwDkL4SzwORXqWo8J2YuCrKIs0JGjSpd2dKnTXNgn/g
-	 WG3pRk7bqKnBeL3d4rrdGGmKln/rVYhoWqc+quAQP+L0gYwoVpKCEPOZec5640C7VfQ==
+	t=1796418579;
+	b=cC/93Y1kppmmFCaIo98FkTF2bqBH+1j+sVOO18LbUS0P9w32Ce4BQei/FaHXo4w0StYl
+	 jC+MSbPxKyKYNwxpDbOyd3Gu1QMS4kYo84l4ZOS5/UjvYZbuMut8E+bk3k33eYWMWUvYZ
+	 I9y9n6qp7oe6WT678cxePI9Jg58c+DPtnMTR8oDhP7Bqcu6PzBRBal7S1SAGbN+udOdu5
+	 dTRzxXwTA/L58PC73IWXv3eQKGmTstnM7AF2CXhIVxE/142F7MnTQS4C4Vzi08vMsWw8z
+	 r7+IK4aJItpgKqsLTgAmNauspQUBuePMZzCUB97S2OOva8NTVmDUkgynXmHVNT2wHVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418579;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Kuum09i6MZBbt8RKTClTZClS4CHtHYPbHlfwqbe0KIA=;
-	b=FCfVVH3oeuMrcRBj2gKDiSVdRwgYqkhv1KYqsgKCMH/Mqq2en0qHKblcR6tBGoY9+U8D
-	 gQyX4xApCs85nNNBD0G/qW4bzfcYvQhNogV/93a5D0c+KgAV8gFfxRxCQG7vixonP+DpM
-	 ZtG6j8thoE4DCepwdCXjGkjpt16G2JRZQNlG6QSCzzPBUkYZWy5IYiKAtRsE13E0UFscA
-	 OYwDLFH19cI7RKWr2ybQwviChnBiqgwv9FCwXIPzm0c7ThG2UtS5qs29+FjidhNYoypwE
-	 yu+UaCbbkC4rMjENvD/gQjHpccMoKFrSqpK0ba5yylYjl3HogczAXjcfxZs1QZSLjAg==
+	bh=+xKnu8sphr1FBw1Yn3o+aaCbros4QA9aasypMjqlt1w=;
+	b=r2+UW9EzJibLT7GjJ8FN1wWxPDrXulFfwtaD5SMolNzklU0dfI48FvuvhINRzkGKYPvQ
+	 eni3NG/9m2uv1oLKhdYAL3UNYqSggJfM6gsGCxHnR4xFGIa0oxWtfB4lMqYuiRXQoqQ1X
+	 93qz+aTMsN+q27QZkqqqeddG35u0hHd9LMs2lAMOslShf9zgLY5fICWTOdxxwJw3I/ri6
+	 DNkSqpenvbqAfbRJ7udEqBvmsa6o2SPv33pAsPQNN/3dA1nwi4zZqwfU0f0upzHhQ9qQU
+	 ii1elOZkESxwdyAo4VjcbdfGfLJ1WbL4ROVnt9UdFztCUvZB62ws8IybiR5WeRgU0Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjAWOrE6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOwD2ogn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66364606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389A4606A334
 	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 21:09:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjAWOrE6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E31A1F0093B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOwD2ogn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B79911F0093B;
 	Fri,  4 Dec 2026 21:09:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796418578;
-	bh=Kuum09i6MZBbt8RKTClTZClS4CHtHYPbHlfwqbe0KIA=;
+	bh=+xKnu8sphr1FBw1Yn3o+aaCbros4QA9aasypMjqlt1w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XjAWOrE6Fbom09EblMFjSMdFRvXbQQZMVYL+Ky7dVrpGb8SdILCNslPBPx6d1MVuc
-	 mpdw4RTpEWlEAq/UgRhkZEbdIZ272dLHmE+HkS2ycwqElImkWzwxaoyGuaJN+Ib4aF
-	 +b58Cu4TQ7a9cOT2FdeFz8/SzanKxxhLOhxxzwZQqkvy7LuzcyBGgEXPN8GPGx47FU
-	 jE2PGy+/oohukiUnHrOC0V1ooJ/8xXTH033Scs045LfWBF7/nqHv/3GFyFgSfwmjug
-	 NbL9zWOnhSjg1jsOPK+xK+/tQd6y36bXiQZxi6fnL9U29XcWUVmaqgIYPZpmJgnbWr
-	 7HadWOuW8ZuRg==
-Message-ID: <sashiko-outbox-250674@kernel.org>
+	b=oOwD2ogneRGPzeNVm3d737IjZg0LMbbVQ44Q6TXy/TPfOArL+cjw9/OTuq8Q4sjEL
+	 j5VtSn7XFFZ+sMnCr9vsAyEg/SYOJ+nmKAs4RIfY8d4OSi90O8X90TjLily6eu7Hxo
+	 PbUczlTrLV05FthK5k9cVAM3xa13FNR3NlsojTRcsiPkX8UUqznMYipLG+mj/Vw2Iw
+	 5fHMx/kHsXlLLZ17SaMEaKjTtUE5894102LGPNyk2PbB6HYIKZd+1NFzL+FGc/DXvm
+	 hLQGmRH4N4HINtVE6v3bK0j54rAf9apXmMo6qjIh/aVFY0YfVoWrG8jEeIo5RDs7WR
+	 QlKR6rPFhBTSg==
+Message-ID: <sashiko-outbox-250675@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net 08/10] net: kunit: test unreadable net_iov defrag
- and skb helpers
+Subject: Re: [PATCH net 09/10] selftests: drv-net: devmem: test unreadable
+ kTLS RX
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Octavian Purdila" <tavip@google.com>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <7cd1ee7c97bba0d276b9a09aa7cdfa38b08c96cc.1796329894.git.tavip@google.com>
+In-Reply-To: <62d1a0251d6eef295df7215f274cce53dec2d6e9.1796329894.git.tavip@google.com>
 References: <cover.1796329894.git.tavip@google.com>
- <7cd1ee7c97bba0d276b9a09aa7cdfa38b08c96cc.1796329894.git.tavip@google.com>
+ <62d1a0251d6eef295df7215f274cce53dec2d6e9.1796329894.git.tavip@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 21:09:37 +0000
+Date: Fri, 04 Dec 2026 21:09:38 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,93 +61,135 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] net: kunit: queued init_net frags can outlive
-  netmem_unreadable_env
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] selftests: drv-net: hardcoded UDMABUF_CREATE breaks
+  non-generic arches
+- [Low] selftests: drv-net: devmem: check_rx_tls() missing
+  ksft_disruptive decorator
+- [Low] selftests: drv-net: unchecked cm.exception.errno in run_rx_tls()
+- [Low] selftests: drv-net: missing/late netlink close in
+  _setup_devmem_rx_queue()
 --
 
-commit 21831f6cfd8142662428e0c9b0635f40e76c1bbb
+commit 410173c7bfe04f4674fa99cc975e15cce6f0d840
 Author: Octavian Purdila <tavip@google.com>
 
-net: kunit: test unreadable net_iov defrag and skb helpers
+selftests: drv-net: devmem: test unreadable kTLS RX
 
-This commit adds KUnit tests for unreadable net_iov handling in IPv4 and
-Netfilter IPv6 fragment reassembly, skb_to_sgvec(),
-skb_send_sock_locked(), and strparser.
+This commit adds an end-to-end devmem.py regression test that binds a
+devmem RX queue from Python and verifies that configuring kTLS TLS_RX on
+a socket with queued unreadable devmem fragments rejects the record with
+EFAULT.
 
-> diff --git a/net/core/net_test.c b/net/core/net_test.c
-> index b939cc93e9050..8da6c5ab4430c 100644
-> --- a/net/core/net_test.c
-> +++ b/net/core/net_test.c
-
-[ ... ]
-
-> +static void netmem_unreadable_test_ip_defrag(struct kunit *test)
-> +{
-> +	struct netmem_unreadable_env *env =3D netmem_unreadable_env_init(test);
-> +	struct sk_buff *frag1, *frag2, *child;
-> +	int err;
+> diff --git a/tools/testing/selftests/drivers/net/hw/devmem.py b/tools/tes=
+ting/selftests/drivers/net/hw/devmem.py
+> index 82c11ffc4add7..d15118060d261 100755
+> --- a/tools/testing/selftests/drivers/net/hw/devmem.py
+> +++ b/tools/testing/selftests/drivers/net/hw/devmem.py
 
 [ ... ]
 
-> +	/* IPv4: unreadable first fragment + readable second fragment must fail
-> +	 * and release the queued unreadable fragment cleanly.
-> +	 */
-> +	frag1 =3D alloc_ipv4_frag_skb(0x4243, IP_MF);
-> +	frag2 =3D alloc_ipv4_frag_skb(0x4243, 16 >> 3);
-> +	if (!frag1 || !frag2) {
-> +		consume_skb(frag1);
-> +		consume_skb(frag2);
-> +		KUNIT_FAIL_AND_ABORT(test, "failed to allocate IPv4 frags");
-> +	}
-> +	netmem_unreadable_add_frag(frag1, env, 0, 16);
-> +	skb_put_zero(frag2, 16);
-> +
-> +	local_bh_disable();
-> +	err =3D ip_defrag(&init_net, frag1, IP_DEFRAG_LOCAL_DELIVER);
-> +	local_bh_enable();
-> +	if (err !=3D -EINPROGRESS) {
-> +		if (!err)
-> +			consume_skb(frag1);
-> +		consume_skb(frag2);
-> +		KUNIT_FAIL_AND_ABORT(test, "frag1 ip_defrag failed: %d", err);
-> +	}
-> +
-> +	local_bh_disable();
-> +	err =3D ip_defrag(&init_net, frag2, IP_DEFRAG_LOCAL_DELIVER);
-> +	local_bh_enable();
-> +	KUNIT_EXPECT_EQ(test, err, -EINVAL);
-> +	if (!err)
-> +		consume_skb(frag2);
+> @@ -36,12 +36,17 @@ def check_rx_large_niov(cfg) -> None:
+>      run_rx_large_niov(cfg)
+> =20
+> =20
+> +def check_rx_tls(cfg) -> None:
+> +    """Run the unreadable kTLS RX test."""
+> +    run_rx_tls(cfg)
+
+[Severity: Low]
+Should check_rx_tls() be annotated with @ksft_disruptive?
+
+run_rx_tls() -> _setup_devmem_rx_queue() reconfigures ring HDS parameters
+via ethnl.rings_set(), which bounces the interface on drivers like bnxt
+(bnxt_set_ringparam() -> bnxt_close_nic()).  Without @ksft_disruptive,
+running devmem.py with DISRUPTIVE=3DFalse on a single-interface host still
+executes this test and can disconnect NETIF.
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/drivers/net/hw/devmem_lib.py b/tools=
+/testing/selftests/drivers/net/hw/devmem_lib.py
+> index 71b916c161969..75199a01ca3fc 100644
+> --- a/tools/testing/selftests/drivers/net/hw/devmem_lib.py
+> +++ b/tools/testing/selftests/drivers/net/hw/devmem_lib.py
+
+[ ... ]
+
+> @@ -314,3 +320,203 @@ def run_rx_hds(cfg):
+
+[ ... ]
+
+> +UDMABUF_FLAGS_CLOEXEC =3D 0x01
+> +UDMABUF_CREATE =3D 0x40187542
 
 [Severity: Medium]
-Can a queued fragment referencing env->niov outlive env and trigger a
-use-after-free when the fragment timer expires?
+Will hardcoding UDMABUF_CREATE =3D 0x40187542 break on architectures that do
+not use asm-generic/ioctl.h?
 
-When ip_defrag() queues frag1 into init_net, frag1 holds env->niov_nm
-pointing to &env->niov under an asynchronous ip_expire() timer.  If
-init_net fragment memory exceeds high_thresh before frag2 arrives,
-inet_frag_find() returns NULL before looking up frag1's queue:
+include/uapi/linux/udmabuf.h defines UDMABUF_CREATE with _IOW(), which
+evaluates to 0x80187542 on PowerPC, MIPS, SPARC, Alpha, and PA-RISC.  On
+those architectures, udmabuf_ioctl() rejects 0x40187542 with ENOTTY in
+_Udmabuf.__init__().
 
-net/ipv4/inet_fragment.c:inet_frag_find() {
-    ...
-	if (!high_thresh || frag_mem_limit(fqdir) > high_thresh)
-		return NULL;
-    ...
-}
+[ ... ]
 
-frag2 then returns -ENOMEM without killing frag1's queue, and the test
-exits while frag1 is still queued in init_net.  On exit,
-netmem_unreadable_env_cleanup() clears pp_magic, destroys env->pool, and
-exits env->binding.ref before KUnit frees env.
+> +def _setup_devmem_rx_queue(cfg):
+> +    """Isolate and bind one devmem RX queue; return its queue ID."""
+> +    require_devmem(cfg)
+> +    ethnl =3D EthtoolFamily()
+> +    channels =3D ethnl.channels_get({'header': {'dev-index': cfg.ifindex=
+}})
+> +    qcnt =3D channels.get('rx-count', 0) + channels.get('combined-count'=
+, 0)
+> +    if qcnt < 2:
+> +        raise KsftSkipEx("Test requires at least 2 RX queues")
 
-When ip_expire() later purges frag1, skb_release_data() ->
-skb_netmem_unref() reads freed env->niov and falls through to
-percpu_ref_put(&env->binding.ref) on freed memory in softirq context.
-The same lifetime issue affects the other IPv4 subtests and the
-nf_ct_frag6_gather(&init_net, ...) subtests.
+[ ... ]
+
+> +    netdevnl =3D NetdevFamily()
+> +    netdevnl.bind_rx({
+> +        "ifindex": cfg.ifindex,
+> +        "fd": ubuf.dmabuf_fd,
+> +        "queues": [{"type": "rx", "id": rxq}],
+> +    })
+> +    defer(netdevnl.close)
+> +    return rxq
+
+[Severity: Low]
+Can _setup_devmem_rx_queue() leak the netlink sockets or fail to restore
+HDS on error?
+
+ethnl never registers defer(ethnl.close), and YnlFamily.__init__() creates
+a reference cycle via functools.partial(), so the socket stays open past
+scope exit until cyclic GC runs.
+
+Similarly, defer(netdevnl.close) runs too late if netdevnl.bind_rx() fails
+after the kernel binds the queue: the socket stays open during teardown,
+causing _restore_hds() to fail with EINVAL in ethnl_set_rings().
+
+Registering defer(ethnl.close) and defer(netdevnl.close) right after each
+constructor ensures deterministic close and unbinding before teardown.
+
+[ ... ]
+
+> +        with ksft_raises(OSError) as cm:
+> +            conn.recv(64)
+> +        ksft_eq(cm.exception.errno, errno.EFAULT)
+> +        ksft_eq(conn.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR), 0)
+> +        conn.close()
+
+[Severity: Low]
+Will cm.exception.errno raise AttributeError if conn.recv(64) does not
+fail?
+
+When no exception is raised, ksft_raises.__exit__() records a failure and
+leaves cm.exception as None.  Dereferencing cm.exception.errno then aborts
+the test with AttributeError, skipping the SO_ERROR check and conn.close()
+before exiting the _remote_py() context; guarding with
+if cm.exception is not None avoids this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796329894.gi=
-t.tavip@google.com?part=3D8
+t.tavip@google.com?part=3D9
