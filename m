@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796418579;
-	b=cC/93Y1kppmmFCaIo98FkTF2bqBH+1j+sVOO18LbUS0P9w32Ce4BQei/FaHXo4w0StYl
-	 jC+MSbPxKyKYNwxpDbOyd3Gu1QMS4kYo84l4ZOS5/UjvYZbuMut8E+bk3k33eYWMWUvYZ
-	 I9y9n6qp7oe6WT678cxePI9Jg58c+DPtnMTR8oDhP7Bqcu6PzBRBal7S1SAGbN+udOdu5
-	 dTRzxXwTA/L58PC73IWXv3eQKGmTstnM7AF2CXhIVxE/142F7MnTQS4C4Vzi08vMsWw8z
-	 r7+IK4aJItpgKqsLTgAmNauspQUBuePMZzCUB97S2OOva8NTVmDUkgynXmHVNT2wHVQ==
+	b=F7FNjPNozCP0gQ7kceSNzy9ZgcyG2WJwrUp4pLWmYjKiPnFrksSnOx1sriFygCaQyj0g
+	 EmnjuGw7QCY2+AcepSeDuao9Lp/afI2z7P/TSQEljMY5gDVv9rjt5csIJFCkc2tPSEN/o
+	 wBvOEKRhCaNfJCwxUP+7c85lRGh6mefERxa1Jaj8fN39O9OX+IUbz21XpUAhASIuVJ3u5
+	 i42NoVektEwJqHThZES5RcWvAFQ3ZL4KspVqbxnistk8xgDlsTiBZCMbZYbR1sXqjMjMQ
+	 qx0xSx7xAOIl1+XMjAY09Az1IznW0tFGTQRlau+Upq6sE6RQkP8dEDzIIwfXWM1dXSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796418579;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=+xKnu8sphr1FBw1Yn3o+aaCbros4QA9aasypMjqlt1w=;
-	b=r2+UW9EzJibLT7GjJ8FN1wWxPDrXulFfwtaD5SMolNzklU0dfI48FvuvhINRzkGKYPvQ
-	 eni3NG/9m2uv1oLKhdYAL3UNYqSggJfM6gsGCxHnR4xFGIa0oxWtfB4lMqYuiRXQoqQ1X
-	 93qz+aTMsN+q27QZkqqqeddG35u0hHd9LMs2lAMOslShf9zgLY5fICWTOdxxwJw3I/ri6
-	 DNkSqpenvbqAfbRJ7udEqBvmsa6o2SPv33pAsPQNN/3dA1nwi4zZqwfU0f0upzHhQ9qQU
-	 ii1elOZkESxwdyAo4VjcbdfGfLJ1WbL4ROVnt9UdFztCUvZB62ws8IybiR5WeRgU0Mg==
+	bh=iaPFFrJyO6V1EEQd2jYGq3DhBstY507wgaiSKXHgTIA=;
+	b=R3Yo6/HxezyS571Th4coTL8MzR2ps28blL6krp3bsJstaCuwnoR9DiYBzN1e5ROUpbeo
+	 gxBHrx5FMsY9ZO470riyQQDNqnBMSQUtb/bXg/fzcZRC/RCrS76OE1b2rgk0+FoteHKCz
+	 DAuNFWGRMXpP/j5iqpitJ6k7gSxeIgTv4Nb0f2eaqUj0/r4YZqyxOz5mTJEf6fcvd/UBq
+	 ru1UrKmGl8DDWsj32kGrCtxH7Df2/Qq8gMbqnayPo3tAzFoKjmOeRRl+x6sCdjroPucIi
+	 gRSqrEQp0J6c0CVqlALHix8VPsS3SWR5cglr5TH9+06tc4/g8l2r2AEBzjah2FOgP/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOwD2ogn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQfTP1Xm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389A4606A334
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 21:09:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB40606A336
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 21:09:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOwD2ogn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B79911F0093B;
-	Fri,  4 Dec 2026 21:09:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQfTP1Xm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A6BD1F00A06;
+	Fri,  4 Dec 2026 21:09:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796418578;
-	bh=+xKnu8sphr1FBw1Yn3o+aaCbros4QA9aasypMjqlt1w=;
+	s=k20260515; t=1796418579;
+	bh=iaPFFrJyO6V1EEQd2jYGq3DhBstY507wgaiSKXHgTIA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oOwD2ogneRGPzeNVm3d737IjZg0LMbbVQ44Q6TXy/TPfOArL+cjw9/OTuq8Q4sjEL
-	 j5VtSn7XFFZ+sMnCr9vsAyEg/SYOJ+nmKAs4RIfY8d4OSi90O8X90TjLily6eu7Hxo
-	 PbUczlTrLV05FthK5k9cVAM3xa13FNR3NlsojTRcsiPkX8UUqznMYipLG+mj/Vw2Iw
-	 5fHMx/kHsXlLLZ17SaMEaKjTtUE5894102LGPNyk2PbB6HYIKZd+1NFzL+FGc/DXvm
-	 hLQGmRH4N4HINtVE6v3bK0j54rAf9apXmMo6qjIh/aVFY0YfVoWrG8jEeIo5RDs7WR
-	 QlKR6rPFhBTSg==
-Message-ID: <sashiko-outbox-250675@kernel.org>
+	b=iQfTP1XmKQ3cWPYOAPW1v2pOovy83AqeVZk/LFRk7nH5Q0OvgfVxZE1MTOi6R2WcT
+	 Y2a3lXPYShQC+fd4T6tbPUrQfMlSObQd2oZOa4l93TilhjfevwEYus8PyFTYsUK5wC
+	 p9qqZx5CzD/QkoJJTOGJjo/RNILQz1j28GA4uf40D6YpJWixL5i7VO8CgV4ZRpzyX1
+	 NdOvdEX0dXmzqpPk9Df0aQNlZLRg66nYZrVGAQ+A8LiXVM/l4L+MDdgiu9y3XSsZgE
+	 fUwATPankLuv0svoVvtJthlfEMmPM2Trk8PAOrr4/TT10LTtYREzJvOuScvArZYUqO
+	 8EsnCctZFX6vQ==
+Message-ID: <sashiko-outbox-250676@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net 09/10] selftests: drv-net: devmem: test unreadable
- kTLS RX
+Subject: Re: [PATCH net 10/10] selftests: drv-net: devmem: test unreadable
+ skbs on TCP-MD5 and TCP-AO
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Octavian Purdila" <tavip@google.com>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <62d1a0251d6eef295df7215f274cce53dec2d6e9.1796329894.git.tavip@google.com>
+In-Reply-To: <52f84807018ab3f05cc1b55e58aef6feeba01d50.1796329894.git.tavip@google.com>
 References: <cover.1796329894.git.tavip@google.com>
- <62d1a0251d6eef295df7215f274cce53dec2d6e9.1796329894.git.tavip@google.com>
+ <52f84807018ab3f05cc1b55e58aef6feeba01d50.1796329894.git.tavip@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 Date: Fri, 04 Dec 2026 21:09:38 +0000
@@ -61,135 +61,192 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] selftests: drv-net: hardcoded UDMABUF_CREATE breaks
-  non-generic arches
-- [Low] selftests: drv-net: devmem: check_rx_tls() missing
-  ksft_disruptive decorator
-- [Low] selftests: drv-net: unchecked cm.exception.errno in run_rx_tls()
-- [Low] selftests: drv-net: missing/late netlink close in
-  _setup_devmem_rx_queue()
+- [Low] selftests/drv-net: missing ksft_disruptive on check_tcp_auth()
+- [Low] selftests: drv-net: run_tcp_auth() uses remote socat without
+  require_cmd()
+- [Low] selftests: drv-net: hardcoded asm-generic SO_ZEROCOPY and
+  SCM_DEVMEM_DMABUF
+- [Low] selftests: devmem: run_tcp_auth() aborts sender below
+  TCP_RTO_MIN (150ms)
+- [Low] selftests: devmem: run_tcp_auth() sends local-endian structs to
+  remote
+- [Low] selftests: drv-net: devmem: TCP_CORK 200ms probe timer races
+  run_tcp_auth()
 --
 
-commit 410173c7bfe04f4674fa99cc975e15cce6f0d840
+commit 7c6c1d51d9efdb69a8ea4cff34ab61665639eca4
 Author: Octavian Purdila <tavip@google.com>
 
-selftests: drv-net: devmem: test unreadable kTLS RX
+selftests: drv-net: devmem: test unreadable skbs on TCP-MD5 and TCP-AO
 
-This commit adds an end-to-end devmem.py regression test that binds a
-devmem RX queue from Python and verifies that configuring kTLS TLS_RX on
-a socket with queued unreadable devmem fragments rejects the record with
-EFAULT.
+This commit adds a devmem.py test case for TCP-MD5 and TCP-AO sockets,
+verifying that devmem TX sends and key additions with queued unreadable
+skbs fail with EOPNOTSUPP while unreadable incoming authenticated
+segments are dropped.
 
 > diff --git a/tools/testing/selftests/drivers/net/hw/devmem.py b/tools/tes=
 ting/selftests/drivers/net/hw/devmem.py
-> index 82c11ffc4add7..d15118060d261 100755
+> index d15118060d261..d7e3915e4ee36 100755
 > --- a/tools/testing/selftests/drivers/net/hw/devmem.py
 > +++ b/tools/testing/selftests/drivers/net/hw/devmem.py
 
 [ ... ]
 
-> @@ -36,12 +36,17 @@ def check_rx_large_niov(cfg) -> None:
->      run_rx_large_niov(cfg)
+> @@ -41,12 +41,18 @@ def check_rx_tls(cfg) -> None:
+>      run_rx_tls(cfg)
 > =20
 > =20
-> +def check_rx_tls(cfg) -> None:
-> +    """Run the unreadable kTLS RX test."""
-> +    run_rx_tls(cfg)
+> +@ksft_variants(["md5", "ao"])
+> +def check_tcp_auth(cfg, mode) -> None:
+> +    """Run the TCP-MD5 or TCP-AO unreadable RX/TX test."""
+> +    run_tcp_auth(cfg, mode)
 
 [Severity: Low]
-Should check_rx_tls() be annotated with @ksft_disruptive?
+Should check_tcp_auth() carry @ksft_disruptive below @ksft_variants()?
 
-run_rx_tls() -> _setup_devmem_rx_queue() reconfigures ring HDS parameters
-via ethnl.rings_set(), which bounces the interface on drivers like bnxt
-(bnxt_set_ringparam() -> bnxt_close_nic()).  Without @ksft_disruptive,
-running devmem.py with DISRUPTIVE=3DFalse on a single-interface host still
-executes this test and can disconnect NETIF.
-
-[ ... ]
+run_tcp_auth() calls _setup_devmem_rx_queue(), which reconfigures HDS
+rings via ethnl.rings_set(), changes the RSS indirection table, and binds
+a devmem RX queue.  Without @ksft_disruptive, running devmem.py with
+DISRUPTIVE=3DFalse on a single-interface system will still execute this
+test and can disconnect NETIF.
 
 > diff --git a/tools/testing/selftests/drivers/net/hw/devmem_lib.py b/tools=
 /testing/selftests/drivers/net/hw/devmem_lib.py
-> index 71b916c161969..75199a01ca3fc 100644
+> index 75199a01ca3fc..13dd2c9482683 100644
 > --- a/tools/testing/selftests/drivers/net/hw/devmem_lib.py
 > +++ b/tools/testing/selftests/drivers/net/hw/devmem_lib.py
 
 [ ... ]
 
-> @@ -314,3 +320,203 @@ def run_rx_hds(cfg):
-
-[ ... ]
-
-> +UDMABUF_FLAGS_CLOEXEC =3D 0x01
-> +UDMABUF_CREATE =3D 0x40187542
-
-[Severity: Medium]
-Will hardcoding UDMABUF_CREATE =3D 0x40187542 break on architectures that do
-not use asm-generic/ioctl.h?
-
-include/uapi/linux/udmabuf.h defines UDMABUF_CREATE with _IOW(), which
-evaluates to 0x80187542 on PowerPC, MIPS, SPARC, Alpha, and PA-RISC.  On
-those architectures, udmabuf_ioctl() rejects 0x40187542 with ENOTTY in
-_Udmabuf.__init__().
-
-[ ... ]
-
-> +def _setup_devmem_rx_queue(cfg):
-> +    """Isolate and bind one devmem RX queue; return its queue ID."""
-> +    require_devmem(cfg)
-> +    ethnl =3D EthtoolFamily()
-> +    channels =3D ethnl.channels_get({'header': {'dev-index': cfg.ifindex=
-}})
-> +    qcnt =3D channels.get('rx-count', 0) + channels.get('combined-count'=
-, 0)
-> +    if qcnt < 2:
-> +        raise KsftSkipEx("Test requires at least 2 RX queues")
-
-[ ... ]
-
-> +    netdevnl =3D NetdevFamily()
-> +    netdevnl.bind_rx({
-> +        "ifindex": cfg.ifindex,
-> +        "fd": ubuf.dmabuf_fd,
-> +        "queues": [{"type": "rx", "id": rxq}],
-> +    })
-> +    defer(netdevnl.close)
-> +    return rxq
+> @@ -322,11 +324,19 @@ def run_rx_hds(cfg):
+>          ksft_eq(ncdevmem.ret, 0, f"HDS failed for payload size {size}")
+> =20
+> =20
+> +MSG_ZEROCOPY =3D 0x4000000
+> +SO_ZEROCOPY =3D 60
+> +SCM_DEVMEM_DMABUF =3D 79
 
 [Severity: Low]
-Can _setup_devmem_rx_queue() leak the netlink sockets or fail to restore
-HDS on error?
+Will these hardcoded asm-generic values break on SPARC and PA-RISC?
 
-ethnl never registers defer(ethnl.close), and YnlFamily.__init__() creates
-a reference cycle via functools.partial(), so the socket stays open past
-scope exit until cyclic GC runs.
-
-Similarly, defer(netdevnl.close) runs too late if netdevnl.bind_rx() fails
-after the kernel binds the queue: the socket stays open during teardown,
-causing _restore_hds() to fail with EINVAL in ethnl_set_rings().
-
-Registering defer(ethnl.close) and defer(netdevnl.close) right after each
-constructor ensures deterministic close and unbinding before teardown.
+On SPARC, SO_ZEROCOPY is 0x003e (62) and SCM_DEVMEM_DMABUF is 0x0058 (88),
+while 60 is SCM_TIMESTAMPING_PKTINFO; PA-RISC uses 0x4035 and 0x404f.
+Passing the wrong constants makes setsockopt() and _sendmsg_devmem_tx()
+target unrelated options or fail instead of exercising devmem TX.
 
 [ ... ]
 
-> +        with ksft_raises(OSError) as cm:
-> +            conn.recv(64)
-> +        ksft_eq(cm.exception.errno, errno.EFAULT)
-> +        ksft_eq(conn.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR), 0)
-> +        conn.close()
+> +    try:
+> +        if mode =3D=3D "md5":
+> +            opt =3D _pack_md5sig(af, cfg.remote_addr, key)
+> +            remote_opt =3D _pack_md5sig(af, cfg.addr, key)
+> +            opt_num =3D TCP_MD5SIG_EXT
+> +        else:
+> +            opt =3D _pack_tcp_ao_add(af, cfg.remote_addr, key)
+> +            remote_opt =3D _pack_tcp_ao_add(af, cfg.addr, key)
+> +            opt_num =3D TCP_AO_ADD_KEY
+> +        srv.setsockopt(socket.IPPROTO_TCP, opt_num, opt)
+> +    except OSError as e:
+> +        if e.errno in (errno.ENOPROTOOPT, errno.EOPNOTSUPP, errno.ENOENT=
+):
+> +            raise KsftSkipEx(f"{mode} unsupported on local kernel") from=
+ e
+> +        raise
+> +
+> +    opt_hex =3D remote_opt.hex()
+> +    probe_script =3D (
+> +        f"import socket\n"
+> +        f"with socket.socket({int(af)}, socket.SOCK_STREAM) as s:\n"
+> +        f"    s.setsockopt(socket.IPPROTO_TCP, {opt_num}, "
+> +        f"bytes.fromhex('{opt_hex}'))\n"
+> +    )
+> +    if _remote_py(cfg, probe_script, fail=3DFalse).ret !=3D 0:
+> +        raise KsftSkipEx(f"{mode} unsupported on remote kernel")
 
 [Severity: Low]
-Will cm.exception.errno raise AttributeError if conn.recv(64) does not
-fail?
+Can remote_opt fail with EINVAL when the local and remote hosts have
+different endianness?
 
-When no exception is raised, ksft_raises.__exit__() records a failure and
-leaves cm.exception as None.  Dereferencing cm.exception.errno then aborts
-the test with AttributeError, skipping the SO_ERROR check and conn.close()
-before exiting the _remote_py() context; guarding with
-if cm.exception is not None avoids this.
+_pack_md5sig() and _pack_tcp_ao_add() serialize sa_family, tcpm_keylen,
+and the _TcpAoAdd bitfields in local host byte and bit order.  On a
+mixed-endian SSH setup (for example, a big-endian DUT with a
+little-endian remote endpoint), the remote kernel rejects the swapped
+option with EINVAL and probe_script silently turns that into a skip.
+Packing the struct inside the remote Python script avoids the mismatch.
+
+[ ... ]
+
+> +s.recv(1)
+> +s.sendall(b"authenticated-payload")
+> +time.sleep(0.15)
+> +s.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0=
+))
+> +s.close()
+
+[Severity: Low]
+Could this 0.15s sleep cause ksft_busy_wait() to time out if the payload
+segment is dropped?
+
+Linux TCP_RTO_MIN is 200ms, so neither the normal RTO nor a single-packet
+tail loss probe can fire before sender_script aborts the socket with
+SO_LINGER (1, 0) and purges the retransmit queue.  Blocking on s.recv(1)
+with a safety timeout until the local side closes conn, as run_rx_tls()
+does, allows retransmissions and avoids the fixed 150ms idle delay.
+
+[ ... ]
+
+> +    cork_port =3D rand_port()
+> +    with bkg(socat_listen(cfg, cork_port), host=3Dcfg.remote):
+> +        wait_port_listen(cork_port, host=3Dcfg.remote)
+
+[Severity: Low]
+Is cfg.require_cmd("socat", local=3DFalse, remote=3DTrue) missing here?
+
+Neither run_tcp_auth() nor socat_listen() checks for socat on the remote
+host, so if socat is not installed on cfg.remote the test fails with a
+5-second wait_port_listen() timeout instead of skipping cleanly.
+
+[ ... ]
+
+> +        conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_CORK, 1)
+> +        ksft_eq(_sendmsg_devmem_tx(conn, tx_dmabuf_id, 64), 64)
+> +        if opt_num =3D=3D TCP_AO_ADD_KEY:
+> +            with ksft_raises(OSError) as cm:
+> +                conn.setsockopt(socket.IPPROTO_TCP, opt_num, opt)
+> +            ksft_eq(cm.exception.errno, errno.EISCONN)
+> +            conn.setsockopt(socket.IPPROTO_TCP, TCP_REPAIR, TCP_REPAIR_O=
+N)
+> +            try:
+> +                with ksft_raises(OSError) as cm:
+> +                    conn.setsockopt(socket.IPPROTO_TCP, opt_num, opt)
+> +                ksft_eq(cm.exception.errno, errno.EOPNOTSUPP)
+
+[Severity: Low]
+Can the TCP_CORK probe timer flush the 64-byte skb before the final
+setsockopt() runs?
+
+Holding back the partial skb under TCP_CORK arms ICSK_TIME_PROBE0 for
+200ms via __tcp_push_pending_frames() -> tcp_check_probe_timer(), and
+TCP_REPAIR_ON does not cancel that timer:
+
+test thread                        <softirq>
+_sendmsg_devmem_tx(..., 64)
+  tcp_check_probe_timer()
+  [>=3D 200ms delay]
+                                   tcp_probe_timer()
+                                     tcp_write_wakeup()
+                                       tcp_transmit_skb()  <-- flushes skb
+                                   [peer ACKs, tcp_clean_rtx_queue() frees]
+setsockopt(..., opt_num, opt)
+  tcp_tx_has_unreadable_skb() =3D=3D false  <-- succeeds instead of EOPNOTS=
+UPP
+
+Under a loaded CI VM or debug kernel, setsockopt() then succeeds, leaving
+cm.exception as None and failing on cm.exception.errno with
+AttributeError.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796329894.gi=
-t.tavip@google.com?part=3D9
+t.tavip@google.com?part=3D10
