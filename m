@@ -1,75 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359693;
-	b=T4LkiKf7KRO0cEjbLveTPhIGIDfFI/ppHYUxPuKWSe0TTUUJX8M8UXCJrQSI1mSkAfFN
-	 P5r9nagEAWDCfVTYJkOiYlyBLBXlLlFdPqQnCwuZxMnPgxPSgUnf38g60dNUkXxm+XZPa
-	 oac5GIKvQxnNlvekXcfhmt4fCWCq0hOTtrX2Y7gu3PKQvLTDAQIJ74j3GQGX4qJCcx5n8
-	 BK1vxgIlzI7hyUKuVzXIMavy2cSNWXFa8ETFRoxiCcoZW1jVZCMtu0w7qC6oXEfkQh7us
-	 C8NTG0EvFgUzUGPjhzTgkJYrxC2NWOd96CrzRACGf+iz4hwT1HpgE6Tv3KBmt7WNRWg==
+	t=1796359923;
+	b=SqYrxOUNBV7qvtjjHWkm5OCCuuW0EmOJZm0MS2q6G65pfmg8dDrlMP6ehAuhMgKVpAwi
+	 mf6Ty45lqeIacMEnfahrM8n7u4EPiWkCw8VuXyrwqQsnbpOPNLCTlyKDz+QyyWULaSqD5
+	 +Na7Hzo9aArkz/d6zHMFvad9NsBYog0biIMSBhU+UB+X+Iqhq14IlXhOQ/vE+UCq1cxKH
+	 OujMsoE6h7yhETxrgX0nPgIK5uOCQyTTuxsjiJ8kXb/humgbqhE1ksXr3hOLSZMq4PSvY
+	 2labjUBQLl6RB/HLZX7AFDzg4gJ7mfgwKUfQ0cwRsfoBdQRGtIoRy6kjkiuk3DEWpeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359693;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=2RDT15M0ABBla7wj302clmYC3t0qmPlGQsrqIIMv9PA=;
-	b=OHor4ZzN96S69s84rKmHhub5fTiBaFqRHe6YlgF5gg3KZDne2m9S9DO004Carq4gE+h7
-	 syxF6dnpxStM0mhH+vieJfjccvVamV2qe3qmcB3BtrdTtWFRixnYlPtITLB4qzws9woOK
-	 EN4TE4TT3/c8sKhJSk5kO+WoD71QtqmQ/qcTlD75TBdguhHsJOeOZO/CzJqvrsyWTFzBZ
-	 0YHq5HWwkV8yx/7Zl6wA2ovGtNAEhUSQlKhiMiaL14bxgYXmTC7ZuExPgvstLZIppYLtB
-	 ezIlo904PYdJPeuz9IgnsjQdAMadowk3PFO6N5aE1YBbehzgD8gRCIovjnjGMWTUPWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359923;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PbGjdIHTglgJdreZymjagOMnH+Mha5JLXEYGzA2x3EI=;
+	b=QXBFddfn5ztyf/P1Drir+ORbBg85HQQZ6iwI+lnOzHC5SDR1h4TlsK/V4NSkfzq8OEbs
+	 wdS6NGpD7eqLdpTw/svjRatZzADjm6q4GO/Ikg4P7iKmUa4+uoQKuxnIJwVMdACNCmNmL
+	 sEOiYeljo+554ddoZD+KD4QC2/omZSYlgtKHtJCbfUam2znz9OTmiYmjXMQ4FioxYbt6U
+	 FPMqDUGFr9EExo83kdNtmvnobj4sKPFO6UWylkQDdz/Ypyl8qMszAGics416uoGYX41JH
+	 gRP//c9kVMONVEMeRO2sqOnBNimNsPVaRUn3V6VvPM6hh4w5ohx58p5S+r+DpcS9w6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=rzo98lPm;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hDGUl2RJ;
+	arc=none smtp.remote-ip=91.218.175.65
+Received: from mta0.migadu.com (out-65.mta0.migadu.com [91.218.175.65])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF58606A322;
-	Fri,  4 Dec 2026 04:48:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BF58606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 364DB606A33D
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 04:52:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 364DB606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=rzo98lPm
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=2RDT15M0ABBla7wj302clmYC3t0qmPlGQsrqIIMv9PA=; 
-	b=rzo98lPmKYA9C85O6vZPLMzKwUyslTOrOD6peuJzge6xYq8eKdhsWEQDExwowyWb3bqbFZ2dfav
-	5yzQRh3EUZTF3LXxiC2MiHwJhNRTjHF7lNIZqrtoWxaoZStTbUQfvMrmXM6T9f3aU0ecEK2s0CDp/
-	C5FvAcHL1bDsgqaaS4J4At2f2lBnNYES1OTTvuyPA+3TMBzjVSXvoaf/lzZlIGj7QOPof05w8wM0K
-	iQCw3Vf/XhNzLd4sEcMbZsXwYdHPVVYJhEgbECBR/8lFZ9Oq4EK9vpPAXLvhPCRlnAK7YvalVspLY
-	iZqbkRKYXMy2AHcacAgGGy+XUWrxT9IGMsYA==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
-	id 1xZLD7-00000005E2u-3e6q;
-	Fri, 04 Dec 2026 12:47:54 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 12:47:53 +0800
-Date: Fri, 4 Dec 2026 12:47:53 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: mt4022@columbia.edu
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Mykyta Yatsenko <yatsenko@meta.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, tz2294@columbia.edu
-Subject: Re: [PATCH bpf v2 1/4] rhashtable: Add trylock_irqsoff for callers
- that can't spin
-Message-ID: <axJF-QDb1VlRdOLl@gondor.apana.org.au>
-References: <20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu>
- <20261122-bpf-rhtab-irqs-disabled-v2-1-207aedcc2215@columbia.edu>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hDGUl2RJ
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=OWnwNQkIocyCOgx6gayV+KiDJeNfywPBRyzBdLC3BKY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796359920; v=1; x=1796964720;
+ b=hDGUl2RJH/t6vBgzZgHHuuB/698PU9xjph0uC5KMy4SXgY11aSyCE2Yw0guWVXDc02vj/tic
+ +F6ro8sZp4nSlbaZSXYPl3Xj8kGYg3esdETcWXqm2htlktvI4G3qL3CHPylW8VmTLEB4qldnZsM
+ erdM/s1aPTgmHMOcN1YHYHzI=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 419ca27c1b0f7b74;
+	Fri, 04 Dec 2026 04:52:00 +0000
+X-Mizu-Trace-ID: 419ca27c1b0f7b74
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fe08250b-fd33-4bca-91de-f5307da63e01@linux.dev>
+Date: Thu, 3 Dec 2026 21:51:55 -0700
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -79,65 +58,249 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261122-bpf-rhtab-irqs-disabled-v2-1-207aedcc2215@columbia.edu>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v3 3/6] libbpf: Resolve kfunc variants by
+ prototype
+To: Eduard Zingerman <eddyz87@gmail.com>, Alexei Starovoitov
+ <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Alan Maguire <alan.maguire@oracle.com>,
+ Emil Tsalapatis <emil@etsalapatis.com>, Jiri Olsa <jolsa@kernel.org>,
+ Song Liu <song@kernel.org>, Tejun Heo <tj@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev
+References: <20261124224811.16134-1-ihor.solodrai@linux.dev>
+ <20261124224811.16134-4-ihor.solodrai@linux.dev>
+ <a5ece3a1e01d2557b4b39fc89670df677e4f3b0f.camel@gmail.com>
+Content-Language: en-US
+From: Ihor Solodrai <ihor.solodrai@linux.dev>
+In-Reply-To: <a5ece3a1e01d2557b4b39fc89670df677e4f3b0f.camel@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, Nov 22, 2026 at 07:25:12PM -0500, Mani Tofigh via B4 Relay wrote:
-> From: Mani Tofigh <mt4022@columbia.edu>
+On 2026-11-25 1:28 p.m., Eduard Zingerman wrote:
+> On Tue, 2026-11-24 at 15:48 -0700, Ihor Solodrai wrote:
+>> libbpf resolves a kfunc declaration by exact name, after dropping its
+>> last ___ suffix, and only then checks the prototype. The name alone
+>> picks the kernel function, so the kernel can't serve both prototypes of
+>> a changed kfunc. For example, vmlinux.h declares:
+>>
+>>    bool scx_bpf_dsq_move_to_local(u64 dsq_id);
+>>    bool scx_bpf_dsq_move_to_local___v2(u64 dsq_id, u64 enq_flags);
+>>
+>> libbpf resolves the second to scx_bpf_dsq_move_to_local() and rejects
+>> its prototype. Keeping the old prototype as ___v1 and giving the new
+>> one the unsuffixed name would break old declarations the same way.
+>>
+>> Select a kfunc in two steps instead:
+>>
+>>    1. Collect the functions in vmlinux and module BTFs with the same
+>>       essential name as the declaration, as CO-RE does for types. The
+>>       "bpf_kfunc" decl tag is ignored.
+>>
+>>    2. Resolve the candidate with a compatible prototype. If there is
+>>       none, a __weak kfunc stays unresolved. More than one is an error,
+>>       even for a __weak kfunc.
+>>
+>> The prototype check is stricter than bpf_core_types_are_compat(). It
+>> also compares the names of structs, unions and forward declarations,
+>> ignoring ___ suffixes. Members aren't compared. Typedefs and qualifiers
+>> are skipped. For example:
+>>
+>>    typedef struct foo foo_t;
+>>
+>>    void kfunc(struct foo *arg);
+>>    void kfunc(struct foo___local *arg);
+>>    void kfunc(foo_t *arg);
+>>
+>> are compatible, but not with:
+>>
+>>    void kfunc(struct bar *arg);
+>>
+>> So a declaration with an outdated struct name no longer resolves. For
+>> example, commit 8740156ad33b ("bpf: Require a BPF cpumask for
+>> bpf_cpumask_populate()") changed:
+>>
+>>    before: int bpf_cpumask_populate(struct cpumask *, void *, size_t);
+>>    after:  int bpf_cpumask_populate(struct bpf_cpumask *, void *, size_t);
+>>
+>> Each declaration now resolves only on a kernel with the same prototype.
+>> A stacked suffix, as in foo___v2___compat, no longer resolves foo___v2,
+>> because its essential name is foo___v2. compat.bpf.h now tries foo___v2
+>> first.
+>>
+>> Module BTFs are now loaded for every object with kfuncs: 0.5 and 1.4 ms
+>> for 8 and 32 small modules in a VM. Lookup cost per kfunc:
+>>
+>>                          before (hit / miss)   after
+>>    sorted, 23 modules    0.14 / 0.65 us        0.8 us
+>>    unsorted (v6.18)      0.1 / 0.5 ms          0.7 ms
+>>
+>> Signed-off-by: Ihor Solodrai <ihor.solodrai@linux.dev>
+>> ---
 > 
-> A caller with IRQs disabled can run inside a bucket lock's critical
-> section on its own CPU, e.g., in NMI or in a kprobe on the hash function
-> that the resize worker calls with the lock held.  If it then inserts or
-> removes a key of that bucket it spins on the bit lock forever.
+> I have no nits besides what Andrii points out.
+
+Hi Eduard. Thank you for the review.
+
+> I'm curious if you tried this one the BPF programs corpus shared by Alexei,
+> to check how many real world programs are broken by this change.
+
+Did that after I saw your comment (and had a chance).
+
+IMO TL;DR given our prior discussions is that we can accept the
+breakages. An updated (or additional, depending on what kernels BPF
+program tries to cover) kfunc declaration on BPF side fixes them.
+
+Sloppy prose with the details follows. I think this is useful to have
+on record for the bots and future reference.
+
+I answered your other questions as well, scroll please :)
+
+   <ai-prose-trimmed-and-edited-lightly>
+
+A bot replayed libbpf's kfunc resolution for every corpus [1] object
+against the BTF of kernels v6.1, v6.6, v6.8, v6.10, v6.12, v6.18, v7.2
+and bpf-next. The corpus builds multiple variants of some progs
+(different compilers etc), giving 672 total BPF objects that declare
+kfuncs.
+
+With this series (v3), 92 of them (14%) have a declaration that no
+longer resolves on at least one of the tested kernels, for 19 distinct
+kfuncs. Outside the kernel tree, that's 22 objects in 4 projects: 18
+scx schedulers, bpfjailer (2), libbpf-rs (1) and bpf-tutorial (1).
+
+Of these objects, only bpfjailer's verity_enforce declares kfuncs
+without __weak (bpf_verify_pkcs7_signature() and
+bpf_get_fsverity_digest()), so it fails to load on v6.1 to v6.10.  The
+other declarations are __weak and stay unresolved. If the call is
+guarded by bpf_ksym_exists(), the program takes its fallback path;
+otherwise it fails to load.
+
+                                          kfuncs  objects  kernels
+   kernel types before v6.11                  15       43  v6.1-v6.10
+     BPF selftests                            15       39
+     bpfjailer, libbpf-rs, bpf-tutorial        5        4
+   stacked ___v2___compat names                3       46  v7.2, bpf-next
+     tools/ and selftests/sched_ext            2       28
+     scx repo                                  3       18
+   bpf_cpumask_populate()                      1        3  v6.18, v7.2
+     BPF selftests                             1        3
+
+This is what the CI bot reported [2]. Commit cce4c40b9606 ("bpf:
+treewide: Align kfunc signatures to prog point-of-view") changed these
+kfuncs in v6.11 from kernel types to the UAPI types that programs
+pass. A sample, with the v6.10 prototype and the number of objects:
+
+   bpf_dynptr_from_skb(struct sk_buff *, ...)                 25
+   bpf_dynptr_slice(const struct bpf_dynptr_kern *, ...)      23
+   bpf_dynptr_from_xdp(struct xdp_buff *, ...)                 9
+   bpf_get_file_xattr(..., struct bpf_dynptr_kern *)           4
+   bpf_verify_pkcs7_signature(struct bpf_dynptr_kern *, ...)   4
+   bpf_sk_assign_tcp_reqsk(struct sk_buff *, ...)              1
+
+The other 9 are dynptr and crypto kfuncs taking struct bpf_dynptr_kern.
+
+With this series, such a declaration doesn't resolve on v6.1 to
+v6.10. No single declaration resolves on both sides of v6.11. A
+program that has to run on both sides can declare both prototypes and
+choose in the prog:
+
+   extern int bpf_dynptr_from_skb(struct __sk_buff *, __u64,
+           struct bpf_dynptr *) __weak __ksym;
+   extern int bpf_dynptr_from_skb___old(struct sk_buff *, __u64,
+           struct bpf_dynptr_kern *) __weak __ksym;
+
+   if (bpf_ksym_exists(bpf_dynptr_from_skb))
+           bpf_dynptr_from_skb(skb, 0, &ptr);
+   else
+           bpf_dynptr_from_skb___old((void *)skb, 0, (void *)&ptr);
+
+Re: scx_bpf_dsq_insert___v2___compat.
+
+With this series its essential name is scx_bpf_dsq_insert___v2, while
+the kernel's scx_bpf_dsq_insert___v2 is a variant of
+scx_bpf_dsq_insert. So it stays unresolved, and compat.bpf.h falls
+back to scx_bpf_dsq_insert(). Patch 2 makes compat.bpf.h try
+scx_bpf_dsq_insert___v2 first; the scx repo needs the same change.
+
+[1] https://github.com/4ast/bpf-corpus
+[2] 
+https://lore.kernel.org/bpf/bdaa5b918a0e59230fcce839fea102b598efeb3a65de54f668c15f29573370df@mail.kernel.org/
+
+   </ai-prose-trimmed-and-edited-lightly>
+
+
 > 
-> Add rhashtable_params.trylock_irqsoff.  With it, inserts and removes
-> called with IRQs disabled only try the bucket lock and return -EBUSY if
-> it's held.  A caller with IRQs enabled can't run inside a locked section
-> of its own CPU, so it still spins, and so does the resize worker.  The
-> flag is a compile time constant in the fast paths like
-> insecure_elasticity, so other users don't pay for it.
+> ...
 > 
-> On UP without DEBUG_SPINLOCK the lock bit isn't kept, so these callers
-> always get -EBUSY there.
+>> +static __u16 kfunc_type_kind(const struct btf_type *t)
+>> +{
+>> +	if (btf_is_fwd(t))
+>> +		return btf_kflag(t) ? BTF_KIND_UNION : BTF_KIND_STRUCT;
+>> +	if (btf_is_enum64(t))
+>> +		return BTF_KIND_ENUM;
+>> +	return btf_kind(t);
+>> +}
+>> +
+>> +/*
+>> + * Return 1 if the types match, 0 if they don't, or -EINVAL if a type
+>> + * can't be looked up or the types nest deeper than depth.
+>> + */
+>> +static int kfunc_type_match(const struct btf *a, __u32 a_id,
+>> +			    const struct btf *b, __u32 b_id, int depth)
+>> +{
+>> +	const struct btf_type *at = skip_mods_and_typedefs(a, a_id, NULL);
+>> +	const struct btf_type *bt = skip_mods_and_typedefs(b, b_id, NULL);
+>> +	__u16 kind;
+>> +	int i, ret;
+>> +
+>> +	if (!at || !bt || !depth)
+>> +		return -EINVAL;
+>> +
+>> +	kind = kfunc_type_kind(at);
+>> +	if (kind != kfunc_type_kind(bt))
+>> +		return 0;
 > 
-> Suggested-by: Alexei Starovoitov <ast@kernel.org>
-> Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
-> ---
->  include/linux/rhashtable-types.h |  3 +++
->  include/linux/rhashtable.h       | 34 ++++++++++++++++++++++++++++++++--
->  lib/rhashtable.c                 |  3 ++-
->  3 files changed, 37 insertions(+), 3 deletions(-)
+> This makes enums incompatible with int types, do we want an exception
+> for such a case?
 
-I have to say that this looks horrible.
+bpf_core_types_are_compat() rejects int vs enum too, I'd leave it
+consistent. No declaration in the corpus is affected by this.
 
-> diff --git a/include/linux/rhashtable-types.h b/include/linux/rhashtable-types.h
-> index 3576b8f08aff..a5c4e696c193 100644
-> --- a/include/linux/rhashtable-types.h
-> +++ b/include/linux/rhashtable-types.h
-> @@ -52,6 +52,8 @@ typedef int (*rht_obj_cmpfn_t)(struct rhashtable_compare_arg *arg,
->   * @min_size: Minimum size while shrinking
->   * @insecure_elasticity: Set to true to disable chain length checks
->   * @automatic_shrinking: Enable automatic shrinking of tables
-> + * @trylock_irqsoff: With irqs disabled insert and remove don't spin on
-> + *		     the bucket lock and return -EBUSY
->   * @hashfn: Hash function (default: jhash2 if !(key_len % 4), or jhash)
->   * @obj_hashfn: Function to hash object
->   * @obj_cmpfn: Function to compare key with object
-> @@ -65,6 +67,7 @@ struct rhashtable_params {
->  	u16			min_size;
->  	bool			insecure_elasticity;
->  	bool			automatic_shrinking;
-> +	bool			trylock_irqsoff;
+> 
+>> +
+>> +	switch (kind) {
+>> +	case BTF_KIND_STRUCT:
+>> +	case BTF_KIND_UNION: {
+>> +		const char *an = btf__name_by_offset(a, at->name_off);
+>> +		const char *bn = btf__name_by_offset(b, bt->name_off);
+>> +		size_t name_len = bpf_core_essential_name_len(an);
+>> +
+>> +		return name_len == bpf_core_essential_name_len(bn) &&
+>> +		       strncmp(an, bn, name_len) == 0;
+>> +	}
+>> +	case BTF_KIND_UNKN:
+>> +	case BTF_KIND_ENUM:
+>> +		return 1;
+>> +	case BTF_KIND_INT:
+>> +		return btf_int_offset(at) == 0 && btf_int_offset(bt) == 0;
+>> +	case BTF_KIND_PTR:
+>> +		return kfunc_type_match(a, at->type, b, bt->type, depth - 1);
+> 
+> This makes `int *` compatible with e.g. `char *`, do we care?
 
-Please call it something more obvious like used_in_nmi.
+I don't think we care.
 
-But I have to say that I'd rather draw a line and say that rhashtable
-should not be used in NMI handlers and if you guys need that please
-design your own data structure.
+bpf_core_types_are_compat() does the same: integers of any size and
+signedness are compatible, also behind a pointer.
 
-Thanks,
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+The verifier looks at the size based on the kernel prototype, so a
+byte buffer passed to int * will fail to load.  And resolve_btfids
+check between variants will catch this as well.
+
+See get_kfunc_arg_type() (or check_kfunc_args() on <=7.2).
+
+> 
+>> [...]
