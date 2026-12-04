@@ -1,62 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407889;
-	b=g8uqhaMxYEI+eoQPquelKWpDLe8HXidptK0tfQ9D8YGczs98MeCCComz6rvi/bU5zxDj
-	 cCenVltAQ9CsCpQZBhdwZGLzVZhKQpo/BlAmN7ANTa2T7/FeOcj+G1BPfkA6KMpXKn4TX
-	 ikdSTzYd1AiZEH47QpZLqibqkWsVjH3BI+kzCOf3nsbEwE15sBrdzydDSE/4ssoBrCzFf
-	 VcK1mjZLr61+K4Tj/ZhtxlXPD5vtNv8Hw4tRWrbSZH4Q/643PDbscOiHonm0/NE1GaEWc
-	 5Pe1WR4NlAdG0adKb+QmT2+jpkKCcrQfw3w0R1wFe577gxi0RU4DNUZEg4vMgDT5DcA==
+	t=1796408266;
+	b=5BMThOq8hNAINIzY4+NNvPe6/WCdpElT6CzTOfdYajVHXdJGfaYAYpqRKzQ8n1wDViwI
+	 zwin1oggeBFfH7HBBD3V+cYi4puP/uxjse5KRxUGLPxcnzbFnX/AwPVoX6ZZ7/c2134nj
+	 I9k2M564HR0AZvpfQ+e8Pvl/EfWgs24UiS6lwhDk2Xv0C0ZHwW1MuBLWQt5CMZOgq45EA
+	 Wb1FvxgHtuvDa5NiwOD+QJd9xJzOTuEQ/GmR0ImArJpTcagbUrXoT/XytSLf1QTIIq7Yy
+	 GwwZjcFJ8xoh+iZFopMSm7eb071e8VbwaSoqBV/be0e3fvvevTRA2sNh9FUnppTTtew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407889;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=KGulyHxoGGJDCDtfvobtYVUtyC+5DmaRRvBFSAcpbqs=;
-	b=H5TmQFUoiapcTZEJeWJm8sI/S+7JAYgMGk90LT0Cj7cyhAoIwGPlvCk819JssR/ZDfM5
-	 vgAP84hmOlI/pxO1ojEQKLSSYobHoesMxtKGBpEvT0Acmtlh4figMuBg0dMrdXr/l0pSj
-	 nS96hp4A01V2MZoF20fjA2n9Fauu36Kww3g64p9N+VD/2GNMcbsnKFxO6n+uqWA4T7iTO
-	 Yupl/Bp0CxKV7kJ26kIBhjMEUgNFC6Cqlh3CD/faPnAYoMNqNhlfT4SooudItB7tNKEAj
-	 N+6gxSm4OFDv6xtlulkBNaWi6VwA1fXY7jbGqhXwnMIqkpuLd/rdYG0zqOy9dYdvT8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408266;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=HPhdr+M/Px3JCpCYdjnjgXTn0CegVFlPrVxoRrrmWss=;
+	b=5TDQCvOycsUs5lqZPKCn+UOxClsV0SKZiAKTHjtmTnE1XDOIOPSI1nKuR8RJnUKlKhtm
+	 5ox1FAlEG2ah8psbhsGas3U3hTuYA4bZ00cT1V0qvyS29/Eugtrj7lu9HEiVGhrnKsM4r
+	 xTTBBeKMOHs8AMt88DVBTX9w2rYsXkfSF/YeqwtTLL5zNy4ksmTcIjo3nj9sflmvaNh0F
+	 t4b0DlyLl4piePGzwH4bca9sGyxcvpSXkgMttfMOexedPDS4JF8TlHHDmbNs9fxkfGDtR
+	 H9+3FQ/1f53ZKjsZJBzmGEXzBF7aSzTQ6dVzHggrRfWv58Q0vCCWI+wjenRmT4tRJPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVZAVUVR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y87l8VaH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CBD606A322;
-	Fri,  4 Dec 2026 18:11:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 257DF606A322;
+	Fri,  4 Dec 2026 18:17:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVZAVUVR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6D0A1F00A13;
-	Fri,  4 Dec 2026 18:11:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y87l8VaH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639971F00A10;
+	Fri,  4 Dec 2026 18:17:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796407889;
-	bh=KGulyHxoGGJDCDtfvobtYVUtyC+5DmaRRvBFSAcpbqs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UVZAVUVRndo7fOmhpEkTnfn7wBzgwddnDER1yFKRBIVEM7349Ymdhueb7KuG+si9M
-	 H69v2BKqDwfcq+wjy0z45b5EYow/ZnBsmUkxh3Fb0mk1oFscJaUeEsYwZpNxuFk/6l
-	 lDB/26Er9L/fPQI5wV1jBnFCwHvLJ0AiD6EYtCnFjArO+TH41YZzkAuSkSc9XvTicb
-	 UuGpcu01XVOdJEhUPm4JdF/rNUI1GaqZZaDkoRL2OwhL43F/g1PCYqyQQOKtckM+uD
-	 ZAfI99d7wT0nnbByL9FoNHELns8OI7UlapJyBNUnsfsCcMlTjIvSLYYkL+KfED16hJ
-	 Kpu9wWjyZxW9Q==
-Subject: Re: [PATCH net-next v2] eth: fbnic: Support XDP redirect
-From: netdev-bot+sashiko@kernel.org
-To: bjorn@kernel.org
-Cc: alexanderduyck@fb.com, kuba@kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- willemb@google.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
- kernel-team@meta.com, sdf@fomichev.me, horms@kernel.org,
- dimitri.daskalakis1@gmail.com, bobbyeshleman@meta.com, daniel.zahka@gmail.com,
- mike.marciniszyn@gmail.com, hmohsin@meta.com, leitao@debian.org
-Date: Fri, 04 Dec 2026 18:11:27 +0000
-Message-ID: <179640788740.3146.6062961675841789495@kernel.org>
-In-Reply-To: <20261203180924.3862144-1-bjorn@kernel.org>
-References: <20261203180924.3862144-1-bjorn@kernel.org>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796408265;
+	bh=HPhdr+M/Px3JCpCYdjnjgXTn0CegVFlPrVxoRrrmWss=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Y87l8VaH+65x0/0KfldlrQigHeh00x+u3Nncx4lWHfyLSImcVE8ZepZrW1W7XgT2/
+	 iW9onScYTeKUvm8XX0ndsvqHsT4HSuZIeSBHEJ2sTyC5IdCQMVoa6tzjcDlQ2gSsjU
+	 0HYpNTsEqVI6Gg4MXBP0EJ3LjCjU/7QdeaLK17K3LjXZ2zF7o6B0VOXJ75vSvtOwib
+	 bQ9Lc13XPpxw+HVPTYr3vfnxgf8scyNmiBbR67foksu4EUBZLhrV5d6gRP17v0YZHV
+	 QpWVFCyAlVp1CldZbGFXHw+tmlaYfj7iDGwB7MkTJjppA5qWEPMsKX0Rf9Z0TBlVHA
+	 POCE9aLe5NcIg==
+Message-ID: <3f3aa6ef-60da-4320-ac05-305311fd6dd4@kernel.org>
+Date: Fri, 4 Dec 2026 19:17:31 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -66,116 +51,114 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
+Content-Language: fr
+To: Alexandre Cassen <acassen@corp.free.fr>
+Cc: Todd Bert Freed <toddfreed@meta.com>, netdev@vger.kernel.org,
+ "David S. Miller" <davem@davemloft.net>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
+ <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
+ Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
+ Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
+ <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
+ Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
+ Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+ Wei Wang <weiwan@google.com>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Qingfang Deng <qingfang.deng@linux.dev>,
+ =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+ Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+ Hangbin Liu <hangbin.liu@linux.dev>
+References: <20261124221758.3230929-1-toddfreed@meta.com>
+ <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
+ <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
+ <ec7fb901-625d-41b2-a80c-94e733d4e739@kernel.org>
+ <5a9668b2-2405-4215-a6b3-057b4cd7f9e2@corp.free.fr>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <5a9668b2-2405-4215-a6b3-057b4cd7f9e2@corp.free.fr>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Alexandre,
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+On 03/12/2026 20:46, Alexandre Cassen wrote:
+> I propose to prioritize Todd series over mine, so I will wait.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Thank you!
 
-- [High] This patch lets fbnic hand multi-buffer XDP frames to redirect
-  targets.
+I just re-applied Todd's iproute2 patches.
 
---
+> Todd: push yours and ping me when I can send a new version of mine.
 
-eth: fbnic: Support XDP redirect
+And me as well, so I can update iproute2 in time.
 
-This commit adds the XDP_REDIRECT verdict to fbnic_run_xdp() and
-advertises NETDEV_XDP_ACT_REDIRECT. Each RX queue flushes its pending
-redirects once per poll, and a flag in the NAPI vector records when a
-flush is needed.
+> Matthieu: Does the history on my patchset will be preserved ? (I am
+> terribly scared about Sashiko boy :)). Will I be able to just sent a v4
+> and the rest will reference it ?
 
-> diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-> index 381831b7e1080..9525ad2f7e14d 100644
-> --- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-> +++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
+Sorry, I'm not sure to understand the question. The mailing list will
+still contain your patches, and the links will be preserved if that's
+what you are worried about.
 
-[ ... ]
+For Sashiko, I see that you are replying "same as on vX": don't hesitate
+to add something in the body of the commit message (e.g. it's OK to do X
+because Y) if that can be helpful to other devs/reviewers, or in the
+note section (under '---') and addressed to Sashiko.
 
-> @@ -1211,10 +1212,15 @@ static struct sk_buff *fbnic_run_xdp(struct fbnic_napi_vector *nv,
->  		return fbnic_build_skb(nv, pkt);
->  	case XDP_TX:
->  		return ERR_PTR(fbnic_pkt_tx(nv, pkt));
-> +	case XDP_REDIRECT:
-> +		if (xdp_do_redirect(nv->napi.dev, &pkt->buff, xdp_prog))
-> +			goto xdp_exception;
-> +		return ERR_PTR(-FBNIC_XDP_REDIRECT);
-
-[Severity: High]
-Can multi-buffer frames redirected from fbnic end up as skbs whose
-truesize is much smaller than the memory they hold?
-
-REDIRECT is now advertised together with NETDEV_XDP_ACT_RX_SG. That means
-a header-split frame with payload frags can reach a cpumap (or veth).
-There, cpu_map_kthread_run() builds the skb with
-__xdp_build_skb_from_frame(), which ignores sinfo->xdp_frags_truesize:
-
-net/core/xdp.c:__xdp_build_skb_from_frame() {
-    ...
-	if (unlikely(xdp_frame_has_frags(xdpf)))
-		xdp_update_skb_frags_info(skb, nr_frags, sinfo->xdp_frags_size,
-					  nr_frags * xdpf->frame_sz,
-					  xdp_frame_get_skb_flags(xdpf));
-    ...
-}
-
-In fbnic, frame_sz only covers the header chunk:
-
-drivers/net/ethernet/meta/fbnic/fbnic_txrx.c:fbnic_pkt_prepare() {
-    ...
-	frame_sz = hdr_pg_end - hdr_pg_start;
-	xdp_init_buff(&pkt->buff, frame_sz, &qt->xdp_rxq);
-    ...
-}
-
-With FBNIC_RX_HROOM and FBNIC_RX_TROOM, that comes to roughly 704 bytes
-for a split TCP header.
-
-The payload frags are added in fbnic_add_rx_frag() with their real
-truesize, which can be up to FBNIC_BD_PAGE_SIZE - pg_off:
-
-	added = xdp_buff_add_frag(&pkt->buff, netmem, pg_off, len, truesize);
-
-xdp_buff_add_frag() can also coalesce adjacent device pages into one
-frag. So a 9000-byte jumbo payload could end up as nr_frags == 1 with
-about 9 KiB of real truesize, yet it would be charged only frame_sz.
-
-The XDP_PASS path avoids this, because xdp_build_skb_from_buff() prefers
-sinfo->xdp_frags_truesize. The redirect-to-cpumap path does not.
-
-If skb->truesize ends up below skb->len, socket rcvbuf and tcp_mem
-accounting would be under-charged by a large factor. A remote sender
-could exploit that to pin far more memory than the limits allow.
-
-It would also trigger this warning when TCP coalesces into the
-receive-queue tail via tcp_queue_rcv()->tcp_try_coalesce()->
-skb_try_coalesce():
-
-	if (WARN_ON_ONCE(delta < 0 || delta < len))
-		return false;
-
-Would it make sense to have __xdp_build_skb_from_frame() use
-sinfo->xdp_frags_truesize? That field should still be valid, since
-xdp_convert_buff_to_frame() does not touch it.
-
-Alternatively, could frames with frags be kept off the redirect path
-until the core accounts for them correctly?
-
->  	default:
->  		bpf_warn_invalid_xdp_action(nv->napi.dev, xdp_prog, act);
->  		fallthrough;
->  	case XDP_ABORTED:
-> +xdp_exception:
->  		trace_xdp_exception(nv->napi.dev, xdp_prog, act);
->  		fallthrough;
->  	case XDP_DROP:
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203180924.3862144-1-bjorn%40kernel.org
+Cheers,
+Matt
