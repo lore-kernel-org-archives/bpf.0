@@ -1,79 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796416668;
-	b=CAdF0cEf52ELLP1YXi/nRJC+ZoU3i5RH14V+/kw5wLmY48PQezIzFvYqPsQpitqq3wBs
-	 xWucuhnrMa3Wiw2r1nSdUhk+eIueqJBNkRDwqT/fYf+rt9jCtWUPT3qOIDNO/xQcblyqN
-	 OHu2RB5FAWB/PlRdZbhQN1rh6deGfpZwZ61cSgHYveWe38wZTxEjGdxLDwLzEU5XIbz4w
-	 JZhYsx1OZIqBJ5PtkhOEG21SnHhf3UoeA1+pit3efRQ1+wlt5lqxb/7Q7YGmQKnyqJ6TU
-	 vEfx8XXggulg1SWFOpYEKKPCLrJ+DiMzBO7W0NY/kVqVEEz6oI+qqyEmClwMseuDuqA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416668;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Kp7At6l59KM2feWv+5ldp5xIWVII9weg6T9sjqX2SA8=;
-	b=Er5dq/9szcsLAzGU9DnqW0B+inNndnyE5QfqjLHYicfa6sfT1uiryUf0jof55fIAiRnB
-	 +2LwudGYgfwkcgKUR/Mb+Jl2Lu/4Y8+1cxBQlhvDjtgrzwmOsC2fgPdnXn8/5BcgYql5B
-	 X39cT72DavkEaLITfvdNnOqwShkQ5fJINZU0z394bvGRlnDAZFXa3Po+5NIuvYLW/Z2hG
-	 /8M5igQPaQ0cAldm1AnPRnuqN2sPgBoyU2SfAAaT9Yfe9P9U4bZx1z4W5a6s73W9gB2hj
-	 zrBIAZiU9gL7cmy90XADgF1YBLsMXS9Iwm0xx1emiVSC+zFp7ForBf5X2j7IuRc60Sg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXu1S72N;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 811E6606A687;
-	Fri,  4 Dec 2026 20:37:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXu1S72N
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796416668;
-	b=2RLlZPLAqayK+NJqpsSK+ev5upTakz6jgf1bTWG5pdhrK1RScEPjqBbV7r4YXi/ywDom
-	 kHn2bQF/yTWfIED9aWisWb8eLMAE4wID7mqpA3an7nGb16MExS/e8OmXazLE4Ywsavolz
-	 6UufNJ4U43TjUVZSK3zp1WfKHSK7llU1ObqYXnIbqYDNybXApmxoCwiYJHsAuyDYRlIkX
-	 OhWz0oSRU1ucZZbLyfFQgHMzF7kx+axJEP/k0sjrUQeM2lt1PgUyzmRb3zh7iAF87+SHR
-	 bzu1QLbU4cRjC7Dr4Bc6CFIcPkHJTAePkzIovc9v8t+yPQc75gl8U5fV6kHppmgoiYw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796416668;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Kp7At6l59KM2feWv+5ldp5xIWVII9weg6T9sjqX2SA8=;
-	b=bkJtvTJ8XvbVv3GeRfOYk02skYYR31qvSb3uyU5/HIgt7Bbjhpy7L+6sGEhsjtdU2UBz
-	 77iBE3eWmzCkki0NgSbFiJFPTNlBWTDH7gDfop8jqadnlLU5gF0U26zcuaQ5z581V4hOJ
-	 nURxECARGfWra4qcHNBYSgfmIu2xwDOWSuKayng8TysrQYwVJiO7Z+cdIpMEwzhtHD8HX
-	 hr5P26TrCtyvmfube/ocVSum0zmq34bILxxN7sYaEfhRuKpZvAAUPU2AtuGryGTo5SxMR
-	 QcB19oYD9J6w9K9gG3oVOgSKC6OB9P03/Kc8rAvgnH9MKIJyOfQ9rlVajxDD2vRyfWQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796417051;
+	b=UWo+b2+oBFe6SpNkmwFkEtdPmzwF5ZOgx1PRi2Qjnif+BG6kwj92UG+5iWOUxpdayeOF
+	 iIq5oJncmzQMEDU5k7bavtzTw8NSSR/gy3PAWsPxW1Gs+iJtDDTuB2ufeE7PY9ZSLEtvR
+	 P95U5F6Mk262MMvDVg7rhqyGu6KjkNXA3qiC/86tEAEWrMBWezJA3DMDlwJwLrAznaOB5
+	 gESEFW7Es9x73X/WghCJNB9aMKuFvYuTajPqvpqLlLW4Y4jD527mu2sLf8tm9qxdy4gDN
+	 JJmJGiMuGUnwJK0b+pKh7L8oZJ+2Bi89vTdVDfSeVh+CztEfJApgXfm2fdXlSpz7nMQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417051;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Eic7SGmr77uWNzINDCyhcriWZF+7RaE41R6NaL8QlK0=;
+	b=JiHc1hmh61TjasYaqL2KFB1UCLeEtv4OQAjgw4U1lJaik4JLgGmmVGVyJbFIOdDWTdS/
+	 PcgY/HIL6KHedZMV6nAg9xfIJj8jH61Ig+lTmoB8MI2dg+PsU3A/npzUqS6BHvk0VOwHM
+	 guF3meQMSGXTiH+xpTkBeaLR9NyuQb/r5Zc98HR1j7skbo6B7UaslT2pqT/rAlcJXY1Mm
+	 3lSkRRzvRTMwQa3tn69MAObwmeu6GItNYkMW29t5RcjEhn2ycp9LeQbn06QX3L7Z932LV
+	 o0yujTgIJ4jtPC5J47KQkeZd7CVlul4nSAeLNnsjxcTxn4Zftq0+/r+SaI/8HHouLZQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AzD3m5Z7;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 90A651F00A14;
-	Fri,  4 Dec 2026 20:37:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416668;
-	bh=Kp7At6l59KM2feWv+5ldp5xIWVII9weg6T9sjqX2SA8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NXu1S72NdKqosw6A4HP0niVXQxE9bY+xJtda2F1jGz+Hjh+LftCEbCBzVu6+hMmkV
-	 292SvG7l6Klhp8s4AchYcRxxILxAti3OHo21+QO7lvyCeBMIlX2yxs1baJounweSfs
-	 OpES+UIV5ZgPwSj/KCxPfWqe+yIderNnWnR+7Q4X86n3tFXIh1iLPjMmYx1+lKZ9uY
-	 3T2pNo2WJBidiEcLAFZZ+ol+9oRbjcxSbXpfhbGteYbq/rIRPxZ+8/CPgzNz+HNU7w
-	 5bd/ledW+K+ji6rG2zz3vbWc6JLHqFBlxRvlD0HJngLCoxuf+wN4tn6X77D9L2sZf3
-	 eOwgF2DdnUmTw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2337450042;
-	Fri,  4 Dec 2026 20:37:47 +0000 (UTC)
-From: Yassine Ouamer via B4 Relay <devnull+yassine.ouamer.proton.me@kernel.org>
-Date: Fri, 04 Dec 2026 21:36:58 +0100
-Subject: [PATCH v2 4/4] selftests/hid: test a report longer than its
- descriptor declares
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA8F0606A32C
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 20:44:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA8F0606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AzD3m5Z7
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so836569f8f.1
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 12:44:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796417049; x=1797021849; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Eic7SGmr77uWNzINDCyhcriWZF+7RaE41R6NaL8QlK0=;
+        b=AzD3m5Z71uoXGqEpsModX4GiN5xR0VMtVA6JsFnCibhuMAEWrkGaere9Z/TJMQaBxy
+         6J0uB9EdGOBRE2Mh2saBSy74prum2MfmnWe0Vpx4Gu4nSiQKC5jQib7MHV795M+nfNUB
+         iK09PqQcsY65E37K3xeuHGhmiI/6kV69nGMgxpcHDc2hdNqrR6Ka9fFqbqgzOgD0HQrk
+         gs/aZkRpWqWyHjc3f1yY7Q6M7DTtCLNB4nx1qHUU5nHSocMh58lnUFGtnP+27xtGT1bq
+         IHFhP4KpSvV7RzweDJb5YRdMQn0xpqC1oEfEbWWY+dsCXcoPCQYMSq288zHWyMq0NagF
+         hSdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796417049; x=1797021849;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Eic7SGmr77uWNzINDCyhcriWZF+7RaE41R6NaL8QlK0=;
+        b=BsCxyUIPbHOwe4M11Ymv+ujx5cxOw0jOl8aqsgWEwWiqbSBmtNI0Ej5cgfyNeG8bc6
+         Z6GHZn5nswFziTL0EaIvmZPHCenTaq/Qhy4uNTDNhJtUnfQoMLGQuxcks0RPP7mdiSYj
+         59v67paQW6PHQAmVuDjPOM9+h1WDLMlDWqxuGDFlyA2IGtiBF5+Mqst5GYIa0PzTy9lI
+         vzO5DEhIr2X/9DlM46THnmWOZ3h84WfyEZq3jDgfhmuU3mYO7FWWr5TVOCQZ29+t/dCw
+         mf/U9qw+4rX76T97V/kqDJRMDCtg2061Q17KMVOhiIH8AlhybAgCOBEaOsXw6t4O6OIB
+         +WBQ==
+X-Forwarded-Encrypted: i=1; AL+hErEZs7L+V6JDeTvn/yYGHBG12FAwdb3mwKqTlnZHNGc8s+u+5wwyoAhP+grpu9g5Z0JCjRo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqREp/lWxbIrmMqx/1AsxO1f62bGGUssYxYfTjsvOarwj7jUJR
+	hqWes5vj+VPMB1G4VXYt1gRvx2IZVT2JswZgZrV24FD/LVsXJd1OPCQp
+X-Gm-Gg: AZFdTZdIPx9YoUAxyHkhzD/jCSLfa3q6S3GvKbczazYQtk9WNAUB3M5hpRHiIwgBZFH
+	LAhRUjva1HJzTLKf7H9Pj8EzFt8Jst4kC6GL7BCwtg5tc7dHvjTdFC1RnYr/KuJjvTpXXL6TE8B
+	ZNn0NHm8qkYG7T7el3kgv0Ym6VcXUFJTTOFYYqqPRxE+rgNRS8/BWpC4//tzyLi3m2pkQr7DKMe
+	KCxqWXHMVYaVFN2ODKA8yNWiSW7nOSIX+oKhVCitGlsHfWSU/wSyi4noK1Woq7CTXFmh8NPQ2fG
+	7k33QVNrFw8bHS4KZAiMt8WbRq445L5uLJ0m0icxjSV/BHWVJre6bWOKftlmbaXt/jGcaEj38Gl
+	fZXGzFXUvsCdmxaCQ5tYLrxMnCfJq3mXE4F8qwzdOpoxx7zb/UT8PIvyoLFs+0cYDJ96wYzrrkw
+	kKsjjKbPzdJ5Sur7BD24ht+jHfHtfglRmlsXN19n8VxpfBjpaiWuxwqbSp9A+/O0px70/w9c9a9
+	Yj5rqegjOw2YmWJVANenBVEgEZM/viklBM9WW579bFyK1a81SZhTRqOWjNoy66ijBWZl+LkCkjY
+	KlmQwMuGsZf7Yj6LDjk48kGyp0Rxv/OjX2wT0nJfVfXG
+X-Received: by 2002:a05:6000:2f87:b0:490:71a7:6f51 with SMTP id ffacd0b85a97d-4d1ea5a8a51mr5947676f8f.45.1796417048946;
+        Fri, 04 Dec 2026 12:44:08 -0800 (PST)
+Received: from turbo.teknoraver.net ([195.182.211.216])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm7851524f8f.41.2026.12.04.12.44.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:44:08 -0800 (PST)
+From: Matteo Croce <technoboy85@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Mohsin Bashir <mohsin.bashr@gmail.com>,
+	"Nemo D'ACREMONT" <nemo.dacremont@dacremont.xyz>
+Cc: netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v5 0/6] e1000e: add XDP support
+Date: Fri,  4 Dec 2026 21:43:54 +0100
+Message-ID: <20261204204400.87468-1-technoboy85@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -83,171 +108,134 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-hid-bpf-event-buffer-v2-4-188e8e960231@proton.me>
-References: <20261204-hid-bpf-event-buffer-v2-0-188e8e960231@proton.me>
-In-Reply-To: <20261204-hid-bpf-event-buffer-v2-0-188e8e960231@proton.me>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Shuah Khan <shuah@kernel.org>
-Cc: linux-input@vger.kernel.org, bpf@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Yassine Ouamer <yassine.ouamer@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796416619; l=4995;
- i=yassine.ouamer@proton.me; s=20261202; h=from:subject:message-id;
- bh=FoA7iBnMcffVb33s5MQC5nT3HM+iKAlYLByM5CoGLG0=;
- b=xO0/BkKv9ajD1JwYWbFojwbGUaFqM4+66QHoJHrU9kFCSyhS5mhXRi/Cf30Qxtf1yk8fbCYP6
- ExQtOUt6AESDaZD9Gsngmc1OkX/FVZ5AH+cTaOTu7A8jDNrRaDnn6+/
-X-Developer-Key: i=yassine.ouamer@proton.me; a=ed25519;
- pk=gkJ91ZESe2vybH06g6rhwkRKLj/Uh2p1mvCXczI4azU=
-X-Endpoint-Received: by B4 Relay for yassine.ouamer@proton.me/20261202 with
- auth_id=1727
-X-Original-From: Yassine Ouamer <yassine.ouamer@proton.me>
-Reply-To: yassine.ouamer@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Yassine Ouamer <yassine.ouamer@proton.me>
+This series adds XDP support to the e1000e driver, with multi-buffer
+frames, XDP_TX, XDP_REDIRECT and .ndo_xdp_xmit.
 
-Inject a 128-byte report into a device whose longest declared report
-is far shorter, with a hid_device_event program attached: the program
-must still run, and hidraw must get the report cut to the HID-BPF
-buffer. Do the same with a program that sets ctx->size to 0, which
-keeps the size the report came with: hidraw must still get the report
-cut.
+As suggested in the v4 review, the Rx path is reworked first: the three
+Rx routines, and the clean_rx and alloc_rx_buf function pointers, are
+replaced by a single routine using the libeth helpers, and XDP is built
+on top of it:
 
-Without "HID: bpf: don't copy a report longer than the device event
-buffer", KASAN reports a slab-out-of-bounds write in
-dispatch_hid_bpf_device_event() and both tests fail. If only the size
-given to the programs is cut, the second one fails: the HID core gets
-the buffer with the device's size and drops the report, so hidraw gets
-nothing.
+- patch 1 processes Tx completions from NAPI also in MSI-X mode (82574),
+  as page_pool buffers can't be returned from hard interrupt context;
+- patch 2 disables NAPI in e1000e_down(), as a page_pool tied to a NAPI
+  instance can only be destroyed while the NAPI is disabled;
+- patch 3 removes the packet split Rx routine;
+- patch 4 replaces the two remaining Rx routines with a single one:
+  buffers are allocated from a libeth page_pool and assembled into an
+  xdp_buff, which can span multiple descriptors, then converted into an
+  skb;
+- patch 5 adds XDP support, including XDP_TX and XDP_REDIRECT, for both
+  single and multi-buffer frames;
+- patch 6 adds .ndo_xdp_xmit, so that the device can be a redirect
+  target, with or without a program attached.
 
-The bug was found while writing a HID-BPF program for that device; the
-analysis, this change and its commit message were written with an AI
-coding assistant (Claude, by Anthropic).
+The hardware only supports power of two Rx buffer sizes, so it is always
+programmed for 2 KB buffers, and frames bigger than that span multiple
+descriptors. With the standard MTU, long packet reception is disabled
+and frames never exceed a VLAN tagged frame, so the buffers are
+allocated just big enough for it, two per 4 KB page.
 
-Signed-off-by: Yassine Ouamer <yassine.ouamer@proton.me>
----
- tools/testing/selftests/hid/hid_bpf.c   | 70 +++++++++++++++++++++++++++++++++
- tools/testing/selftests/hid/progs/hid.c | 22 +++++++++++
- 2 files changed, 92 insertions(+)
+The device has a single Tx queue, shared with the regular transmit path,
+so XDP_TX and .ndo_xdp_xmit place the frames on it with the Tx queue lock
+held. The libeth_xdp Tx helpers assume dedicated XDP queues, e.g. a frame
+can be split across bulk flushes, so like ice the Tx side is handled by
+the driver.
 
-diff --git a/tools/testing/selftests/hid/hid_bpf.c b/tools/testing/selftests/hid/hid_bpf.c
-index 568d84e0eeaa..29be6019e5e1 100644
---- a/tools/testing/selftests/hid/hid_bpf.c
-+++ b/tools/testing/selftests/hid/hid_bpf.c
-@@ -1083,6 +1083,76 @@ TEST_F(hid_bpf, test_rdesc_fixup_refused_device_event)
- 	ASSERT_EQ(buf[2], 47);
- }
- 
-+/*
-+ * A device may send a report longer than its report descriptor declares,
-+ * and so longer than the buffer HID-BPF gives its programs: the programs
-+ * get what fits, and so does hidraw.
-+ */
-+TEST_F(hid_bpf, test_device_event_oversized_report)
-+{
-+	const struct test_program progs[] = {
-+		{ .name = "hid_first_event" },
-+	};
-+	__u8 buf[MAX_BUF_SIZE] = {0};
-+	int err;
-+
-+	LOAD_PROGRAMS(progs);
-+
-+	/* inject one event, longer than any report the descriptor declares */
-+	buf[0] = 1;
-+	buf[1] = 42;
-+	memset(&buf[3], 0xaa, sizeof(buf) - 3);
-+	uhid_send_event(_metadata, &self->hid, buf, sizeof(buf));
-+
-+	/* check that hid_first_event() was executed */
-+	ASSERT_EQ(self->skel->data->callback_check, 42) TH_LOG("callback_check1");
-+
-+	/* read the data from hidraw: cut to the buffer */
-+	memset(buf, 0, sizeof(buf));
-+	err = read(self->hidraw_fd, buf, sizeof(buf));
-+	ASSERT_GT(err, 0) TH_LOG("read_hidraw");
-+	ASSERT_LT(err, sizeof(buf)) TH_LOG("read_hidraw");
-+	ASSERT_EQ(buf[0], 1);
-+	ASSERT_EQ(buf[2], 47);
-+	ASSERT_EQ(buf[err - 1], 0xaa);
-+}
-+
-+/*
-+ * Same, with a program that sets ctx->size to 0, which keeps the size the
-+ * report came with: that size must be the one cut to the buffer, not the
-+ * device's. Otherwise the HID core gets the buffer with the device's size:
-+ * hid_report_raw_event() drops the report, so hidraw gets nothing, but
-+ * hid_dump_report() and a driver's raw_event() read past the buffer.
-+ */
-+TEST_F(hid_bpf, test_device_event_oversized_report_zero_size)
-+{
-+	const struct test_program progs[] = {
-+		{ .name = "hid_zero_size_event" },
-+	};
-+	__u8 buf[MAX_BUF_SIZE] = {0};
-+	int err;
-+
-+	LOAD_PROGRAMS(progs);
-+
-+	/* inject one event, longer than any report the descriptor declares */
-+	buf[0] = 1;
-+	buf[1] = 42;
-+	memset(&buf[3], 0xaa, sizeof(buf) - 3);
-+	uhid_send_event(_metadata, &self->hid, buf, sizeof(buf));
-+
-+	/* check that hid_zero_size_event() was executed */
-+	ASSERT_EQ(self->skel->data->callback_check, 42) TH_LOG("callback_check1");
-+
-+	/* read the data from hidraw: cut to the buffer */
-+	memset(buf, 0, sizeof(buf));
-+	err = read(self->hidraw_fd, buf, sizeof(buf));
-+	ASSERT_GT(err, 0) TH_LOG("read_hidraw");
-+	ASSERT_LT(err, sizeof(buf)) TH_LOG("read_hidraw");
-+	ASSERT_EQ(buf[0], 1);
-+	ASSERT_EQ(buf[2], 47);
-+	ASSERT_EQ(buf[err - 1], 0xaa);
-+}
-+
- static int libbpf_print_fn(enum libbpf_print_level level,
- 			   const char *format, va_list args)
- {
-diff --git a/tools/testing/selftests/hid/progs/hid.c b/tools/testing/selftests/hid/progs/hid.c
-index 88aa122f4d94..10567ffc01ce 100644
---- a/tools/testing/selftests/hid/progs/hid.c
-+++ b/tools/testing/selftests/hid/progs/hid.c
-@@ -96,6 +96,28 @@ struct hid_bpf_ops change_report_id = {
- 	.hid_device_event = (void *)hid_change_report_id,
- };
- 
-+SEC("?struct_ops/hid_device_event")
-+int BPF_PROG(hid_zero_size_event, struct hid_bpf_ctx *hid_ctx, enum hid_report_type type)
-+{
-+	__u8 *rw_data = hid_bpf_get_data(hid_ctx, 0 /* offset */, 3 /* size */);
-+
-+	if (!rw_data)
-+		return 0; /* EPERM check */
-+
-+	callback_check = rw_data[1];
-+
-+	rw_data[2] = rw_data[1] + 5;
-+
-+	/* 0 keeps the size the report came with */
-+	hid_ctx->size = 0;
-+	return 0;
-+}
-+
-+SEC(".struct_ops.link")
-+struct hid_bpf_ops zero_size_event = {
-+	.hid_device_event = (void *)hid_zero_size_event,
-+};
-+
- struct hid_hw_request_syscall_args {
- 	/* data needs to come at offset 0 so we can use it in calls */
- 	__u8 data[128];
+Attaching or removing a program resets the device, as the Rx buffers
+are reallocated with the XDP headroom. Programs without frags support
+are rejected when the MTU allows jumbo frames, and the MTU can't be
+raised above 1500 while one is attached.
 
+User visible changes: the copybreak module parameter and the
+rx_header_split ethtool statistic are removed, as the copy and the
+header split Rx paths they refer to are gone.
+
+Tested in QEMU, with three emulated 82574L devices connected to the same
+hub, one of them moved into a network namespace as the remote end:
+- drivers/net/xdp.py selftest: 21 of 27 tests pass, the other 6 are the
+  qstats ones, as e1000e doesn't report queue stats; same result with
+  MSI-X and with legacy interrupts;
+- UDP frames reflected with XDP_TX, with a redirect to the same device
+  and with a redirect to another e1000e without a program attached:
+  250 single buffer frames of 18 to 1472 bytes and 450 multi-buffer
+  frames of up to 8972 bytes in each mode, none lost or corrupted;
+- 60 seconds of bidirectional TCP traffic (8.95 GB) while about 180k
+  frames were reflected onto the same Tx rings with XDP_TX and redirect,
+  with 17 reconfigurations in the meantime (ring sizes, MTU, program,
+  link down and up): no corrupted frame, and the device works normally
+  afterwards;
+- no page_pool left with in-flight pages after the interfaces go down;
+- the same on a kernel with KASAN, lockdep, DMA API debugging, kmemleak
+  and a strict IOMMU, without any warning or leak report.
+The other driver selftests give the same results with and without this
+series. ping.py's native XDP tests fail, as they ping right after
+attaching the program, while the link is still down after the device
+reset; without this series one of them is skipped, the other fails.
+
+Tested on an Intel 82574L (PCIe x1), connected at 1 Gbps through a
+switch to a Realtek RTL8111, which generates the traffic with pktgen.
+The RTL8111 can't send more than about 0.53 Mpps of 64 byte frames,
+below the 82574L line rate, and the 82574L handles all of them in every
+mode, so this is the load of the CPU handling its interrupts at that
+rate, with generic XDP before the series and native XDP after it:
+
+                     before    after
+  no program           53%      51%
+  XDP_DROP             19%     4.5%
+  XDP_PASS             58%      54%
+  XDP_TX               28%     8.5%
+  XDP_REDIRECT         28%      11%
+
+XDP_REDIRECT sends the frames back on the same device, as there is no
+other e1000e. TCP throughput is 941 Mbit/s in both directions, with and
+without the series, and with and without a program attached. The
+XDP_TX and redirect tests done in QEMU pass also on hardware, with
+MSI-X, MSI and legacy interrupts, and with the link at 100 Mbps. The
+device keeps working after 12 reconfigurations under 0.15 Mpps of
+XDP_TX and redirect traffic, without leaving page_pool pages in flight.
+
+v4: https://lore.kernel.org/all/20260323182823.5813-1-teknoraver@meta.com/
+
+v5:
+- rework the Rx path to use libeth with a single Rx routine, and add
+  multi-buffer support (Maciej)
+- take the Tx queue lock for XDP_TX, as the ring is shared with the
+  regular transmit path (Aleksandr)
+- don't put the program reference on ndo_bpf failure, it's done by the
+  core (Aleksandr), the interface is now reset with down/up which can't
+  fail
+- .ndo_xdp_xmit still stops at the first frame which doesn't fit: the
+  caller frees the remaining ones and reports them as dropped with the
+  xdp_devmap_xmit tracepoint, so they are not lost silently (Aleksandr)
+- clean the Tx ring from NAPI also in MSI-X mode, freeing XDP buffers
+  from the hard interrupt handler was not allowed
+- fix the cover letter, this series is not about AF_XDP (Maciej)
+v4: bugfixes
+v3: removed a leftover file.
+v2: added a missing 'select PAGE_POOL' which triggered a build failure
+with some configurations.
+
+Matteo Croce (6):
+  e1000e: clean the Tx ring from NAPI in MSI-X mode
+  e1000e: disable NAPI when bringing the interface down
+  e1000e: remove packet split Rx
+  e1000e: use libeth for Rx buffer management
+  e1000e: add XDP support
+  e1000e: add .ndo_xdp_xmit support
+
+ .../device_drivers/ethernet/intel/e1000e.rst  |   15 -
+ drivers/net/ethernet/intel/Kconfig            |    1 +
+ drivers/net/ethernet/intel/e1000e/e1000.h     |   66 +-
+ drivers/net/ethernet/intel/e1000e/ethtool.c   |    1 -
+ drivers/net/ethernet/intel/e1000e/netdev.c    | 1853 +++++++----------
+ drivers/net/ethernet/intel/e1000e/param.c     |    6 -
+ 6 files changed, 792 insertions(+), 1150 deletions(-)
+
+
+base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
 -- 
-2.53.0
-
+2.56.1
 
