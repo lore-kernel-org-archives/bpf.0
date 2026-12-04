@@ -1,145 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.235
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374952;
-	b=bM1wlx8vQu8lHLJZh3BawKKdMmQLP5xCbjYVTQ1GpIrnK6ztS0iF1wwdqQ+YEG2e8YUE
-	 Rm6c82iFhT/yREQndGhYo5sEGhRY/321LlVvJHgE5/JdWAp6WJ4hmEl8UXs+YcRg/KeFp
-	 hDLZ72eZh5WeXvJhQYjcTtfiPMlsxkY+bG36Ssi08T2gtcwz7/NfBCK4wsjGZf1SAFYk7
-	 Wfw/wXzntEcukXASg9+zNACE8EZitwgewxAJMeErMANnNQIDUTfzc9+4orFa4ZqVCf1Yf
-	 AT+5n3JjOhT/COPUOdr6jvqY5DBd5FmCMox3NOqW8JWizuX6M9Q1Al8acGeI1WMH2Pw==
+	t=1796375202;
+	b=V8B6Aq17lNBMNOCRu1KE+PHc3fsIM4xMOc9EedVBQqs6EUb1oQ7B7ePdEz7ipfqaR4SD
+	 EFuTCh8TFl0dya0DF21N554csD8o8abBWWyXwKOll4Fvx9/ls7Isvm8EB8/NUo0Wp+RdC
+	 pkt81zJGnEmb0zb2iMfsCSp4z+I9Jubp82KNAVVmOkY+bgHh37h8tikq+S9rdpZ2y/nHi
+	 eWYRmpAlCsBCNYN1G16H/8d7Nrpma5tl79CynFhSUrS8bs7w2d3zDNHWun9Lbk2zU+Shq
+	 ENOLPFSJVhnyGx/1eWciacio+fltJ049V6OGYjIAxYDqJaGJ4lVCvYtUZbBUJuH/oWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374952;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7pDwzjr17WQ9aUnkTHfItLY1s/LURmngYIa7Mvqu3cw=;
-	b=p4dJE1OyNaSi+P4Wnbeom+6AS9kMQNLhMT46y0cSqfi8OYhOL4t9+++l53xB1kj16Qjb
-	 p+U3oPwxDgQKed5LNYK6+B72AMPaXyGA9FCjogSms40eWyRAGigVL/3wTdCx9WH/m3T5N
-	 iWoUom3BS8m+of3/wF30akl/l7posdAjTXhepxQdCDz83/dGY7VbjXxG6rvuN9XdI+HBQ
-	 9fs+G55oij28RfYxw3G/JIXUo5wj/Y4OBum8bVB/lNCeJInI5DJnU70skS3YAlgkvJd/U
-	 zE+/VhpYM3zESr4SotpF4ZM635W9xMVgCwwS0g3G4tD2vgBXjd9OwbJ6frvOomrmQ7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375202;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=W/iV7RUyjYYkt4mdEHzsnVymUSa9C+nnGiV1XtUNs6s=;
+	b=I6umbXMOxOacPeXtcc42PrBwCch7Oo7aH5TObsLpO97S3N130v6WtSLXhUALmtW50fLc
+	 MYK0xuA+to2YU1TosqRlSK4gE8BgI1AA+scKg7y27sUIIhxZAd9HSfHW8yNBgQeTEdarZ
+	 BpAf0Sr2zRus2WNVlmxx2poM9kFuM18RMbL9CdUihQ/qL++PRUavm6Zb5s4rfrBVKxEr+
+	 CRfGjaqtoDmArBsv867Lqpypqo175B/uJv16xLgInpvK1YlC/7Q5nUn8lSn4jkfOKj1WI
+	 vu2PhpMLPwcbKr0/mlZh8Asxwxas2BMrvJFTurVWrOsgC+rE1jVVWE2X06KaumkrzBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=gN9nkOCn;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ACyVgGag;
+	arc=none smtp.remote-ip=95.215.58.235
+Received: from mta1.migadu.com (out-235.mta1.migadu.com [95.215.58.235])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE8E9606A322
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 09:02:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE8E9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD85D606A32C
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 09:06:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD85D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=gN9nkOCn
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so520392a91.1
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 01:02:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796374951; x=1796979751; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7pDwzjr17WQ9aUnkTHfItLY1s/LURmngYIa7Mvqu3cw=;
-        b=gN9nkOCnTghuHm+J10PMOb9k57qknPW4IFskJPwbc7aQST6/j15mf6ZhP4b0FBt+xY
-         KLX1Sq+pa3QyAAnm8m9rHL7J4NiW8Upw4XSfMordLNlMpy7GcsTKB+ixWMf0h6iOsWVl
-         ZnLuyqviMLrkbCXneMdnVv1UTdfPSESBoMMddlFV2oyylFZlUf1ZUMPUx60ssV77jcuA
-         4nhjASGUfPmn4zXZ4t9HGejhht4zoSy9V2UcOW+s6Ia5mxD2uQIG0QF/nof8soNmcDUI
-         8o55sK4pvm75VriADwGcGjGKx+i+T8SjWbNm7SxFhG7fTpAtdIgXFt1Hbul21LaKVXxH
-         IkdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796374951; x=1796979751;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=7pDwzjr17WQ9aUnkTHfItLY1s/LURmngYIa7Mvqu3cw=;
-        b=02yLlUoVBdL21RKOFbfCu8HKxvU0QcKMkthXYHG98YIXg9EE3t2IJLl7Ztnq2V1mhh
-         CNhwoIG3KrIWl4Is+Z4D8tkDUsjJ7h3OCLa5f9PezmACyisq1k/OWcHdrq/uP6sOuPg1
-         AERSoxecMyXUfNp5vXj1YaJfDXHCB8PmBJ0vw8zrm+F35PVqlvmIifgC0Ztq2ydEoJ/U
-         m50wpbIdyYlezbZuN8PM59D6ADn6EguxIzQHUiASRhP2BT4Sf+vYAdV3z6WUiJ/80DDn
-         FwlaH0PJWNktdEka8xtGO2ahIE8nUoxQhGNrIEZ5FU1vjXmSqhFTMsbYyVi/KBxEdM2F
-         0rlg==
-X-Forwarded-Encrypted: i=1; AL+hErFK0DG+nwe4mWn84u+Qjrjdc8GpiSEcAauhhn5LoYavhO/u7XboGtoc9n9+SUXN9a6nT2U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+iDKcGIKoxgH3DBsmSAO2TKnQT1lxL+gnn0LnivxS/G71F9d0t
-	cvqv1AIHQDhPMA7wBip9kJ+V3ScbOi8x5KoomFsvDTbQ6MAESkUnFVw+NAZ2prRkkSE=
-X-Gm-Gg: AZFdTZdI0P7xltrAlKrDhizB7v3vyzfy6k0Uj49Jd8ly81pkfJnnv/sb8WxEfcN2tqx
-	Mu0PEHfuVCdKmuccr7gJA9lpJFejkxr7YqFtFWhR0IYNdtV4/V9cnZxfQILLkT/GsZCqRWTUKyG
-	9Ib/rbxt/UBVUxeMx+ZKT3OyIzNg3Ssy6wU6IL7R5Z05e3bTDEiPsCeVLvzveO9eNkRUL/so8Ru
-	txGDvKJyabTif2SKBEimH+CxoYaz6EB7QZOGuXX2irA26gdeurLfNuELhXiUF5VhpiMHDHE5PiI
-	SvaPoHmicxzMf6/6ehu8SwymuPWrzWhxLUkb9ziJpk/EP3HGTXT+hmJdhaZDeg7IG1O3GghflTI
-	zoFfkzt0GqweOW7oX6apHxJ6q9EgsFnnG/GFFnwrsdE6RnuPjgzdHmQr3rrlSQ5yDvlL/biXzkh
-	gAebj4Qp2/9iBrer5xNVB5V2fiNMOlGDYnHzJZ1IBpxHFd+IFpE0n9IJLCzCzZa1Y0TKEM66ESO
-	z4IOXKfs2VYa8C0XDIz0ngxyMOTqPAvOwp+g+o/4bfIoMBsxTDwMkBlj/YQc+ED6cmrIDRU3gkT
-	DFRzbSU+7KeH34Xabph9kvE6sZqewlHVX3fCgJmKCkiGFa1U+CLM9qKx8fQN+fD3fzc=
-X-Received: by 2002:a17:90b:4c02:b0:3b5:32db:130 with SMTP id 98e67ed59e1d1-3b5e0619bd3mr740139a91.13.1796374950639;
-        Fri, 04 Dec 2026 01:02:30 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.244])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7843862sm8255173a91.2.2026.12.04.01.02.14
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 01:02:30 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	dennis@kernel.org,
-	tj@kernel.org,
-	cl@gentwo.org,
-	oleg@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bjorn@kernel.org,
-	pulehui@huawei.com,
-	puranjay@kernel.org,
-	broonie@kernel.org,
-	cuiyunhui@bytedance.com,
-	dave@stgolabs.net,
-	david.laight.linux@gmail.com,
-	jszhang@kernel.org,
-	tglx@kernel.org,
-	conor.dooley@microchip.com,
-	thuth@redhat.com,
-	ajones@ventanamicro.com,
-	ben.dooks@codethink.co.uk,
-	rkrcmar@ventanamicro.com,
-	samuel.holland@sifive.com,
-	zong.li@sifive.com,
-	debug@rivosinc.com,
-	seanwascoding@gmail.com,
-	andybnac@gmail.com,
-	menglong8.dong@gmail.com,
-	cyrilbur@tenstorrent.com,
-	wangruikang@iscas.ac.cn,
-	atishp@rivosinc.com,
-	apatel@ventanamicro.com,
-	arnd@arndb.de,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	qingfang.deng@siflower.com.cn,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH v12 10/10] riscv: select HAVE_CMPXCHG_LOCAL
-Date: Fri,  4 Dec 2026 16:58:58 +0800
-Message-Id: <20261204085859.42277-11-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261204085859.42277-1-cuiyunhui@bytedance.com>
-References: <20261204085859.42277-1-cuiyunhui@bytedance.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ACyVgGag
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=8nIVvTmIuPwn/13gB60j01zS9oA6G2FB/pVEJCO6Yes=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796375198; v=1; x=1796979998;
+ b=ACyVgGagXmuXXpdmVupKULbbpiUNgDSHuO+fXg0Ezm8gA8eonEftGaRVStdjOsdzPeV0gFhr
+ NlWN0IoUQX+BjxRak9CunZlrA2U36W0ylA8Lw8+Cuye2zUcAeM9arOj/MSI8gnukdcAAO7jVyq7
+ s5kFmvaYd1CSv9eskGfZ/1ik=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c3612290d3ef0d98;
+	Fri, 04 Dec 2026 09:06:38 +0000
+X-Mizu-Trace-ID: c3612290d3ef0d98
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <f9e1fa44-f925-4040-85c4-1b69ba832714@linux.dev>
+Date: Fri, 4 Dec 2026 17:06:34 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -149,45 +58,122 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: cui.tao@linux.dev, cgroups@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-kernel@vger.kernel.org, bpf@vger.kernel.org, andrii@kernel.org,
+ eddyz87@gmail.com, daniel@iogearbox.net, linux-kselftest@vger.kernel.org,
+ cuitao@kylinos.cn, ameryhung@gmail.com
+Subject: Re: [PATCH v15 0/4] blk-iocost: BPF struct_ops cost model
+To: tj@kernel.org, josef@toxicopanda.com, axboe@kernel.dk, ast@kernel.org,
+ alexei.starovoitov@gmail.com
+References: <20261203150338.2625598-1-cui.tao@linux.dev>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <20261203150338.2625598-1-cui.tao@linux.dev>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Select HAVE_CMPXCHG_LOCAL so mm/vmstat.c and lib/percpu_counter.c can use
-this_cpu_try_cmpxchg() for local counter updates instead of masking
-local interrupts.
 
-Suggested-by: Davidlohr Bueso <dave@stgolabs.net>
-Link: https://lore.kernel.org/r/20260826010748.zphu3wh2hlm4t4o2@offworld
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- Documentation/features/locking/cmpxchg-local/arch-support.txt | 2 +-
- arch/riscv/Kconfig                                            | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/features/locking/cmpxchg-local/arch-support.txt b/Documentation/features/locking/cmpxchg-local/arch-support.txt
-index 127e8159adaa6..c9811fb5ddfd4 100644
---- a/Documentation/features/locking/cmpxchg-local/arch-support.txt
-+++ b/Documentation/features/locking/cmpxchg-local/arch-support.txt
-@@ -20,7 +20,7 @@
-     |    openrisc: | TODO |
-     |      parisc: | TODO |
-     |     powerpc: | TODO |
--    |       riscv: | TODO |
-+    |       riscv: |  ok  |
-     |        s390: |  ok  |
-     |          sh: | TODO |
-     |       sparc: | TODO |
-diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
-index 5d1bab5ff3316..11cbc682bd628 100644
---- a/arch/riscv/Kconfig
-+++ b/arch/riscv/Kconfig
-@@ -163,6 +163,7 @@ config RISCV
- 	select HAVE_ARCH_VMAP_STACK if MMU && 64BIT
- 	select HAVE_ASM_MODVERSIONS
- 	select HAVE_BUILDTIME_MCOUNT_SORT
-+	select HAVE_CMPXCHG_LOCAL
- 	select HAVE_CONTEXT_TRACKING_USER
- 	select HAVE_DEBUG_KMEMLEAK
- 	select HAVE_DMA_CONTIGUOUS if MMU
--- 
-2.39.5
+在 2026/12/3 23:03, Tao Cui 写道:
+> From: Tao Cui <cuitao@kylinos.cn>
+> 
+> This series lets a BPF program take over the cost model of one
+> device. The BPF model provides calc_cost() for charged IOs plus two
+> transfer coefficients for the completion-time sizing, io.cost.model
+> selects between the attached model and the builtin one, and enabling
+> and disabling the controller stays with io.cost.qos.
+> 
+> The builtin model is a linear formula derived from a handful of device
+> parameters, and the right formula is device specific. A BPF model can
+> be adapted to the device and updated without rebuilding the kernel.
+> 
+> The series is based on next-20261201.
+> 
+> Changes since v14:
+>  - p1: put the three BPF fields under CONFIG_BLK_CGROUP_IOCOST_BPF
+>    with stub helpers, and pass IOCOST_CALC_* flags into
+>    calc_vtime_cost() instead of a bool (review from tj)
+>  - p1: iocost_model_ops gains a name[] member; io.cost.model prints
+>    "model=bpf name=<name>" and the docs cover the new key (review
+>    from tj)
+>  - p1: rework the attach/detach lifecycle: .reg() keeps the bdev
+>    reference and stores the ops pointer in a private member,
+>    .unreg() reaches the queue through it and drops the reference,
+>    and ioc_rqos_exit() queues a work item running the usual
+>    .unreg(); a NULL-link attach is rejected with -EOPNOTSUPP
+>    (review from tj)
+>  - p1: switching the cost model resets the per-iocg vtime state
+>    accumulated under the old pricing: debts, delays and waiters are
+>    dropped and vtime snaps to the activation target. An RCU grace
+>    period before the reset ensures every bio priced by the outgoing
+>    model is accounted for; the accounting also resets on attach and
+>    on device removal, and the model write resets before freezing
+>    the queue so it cannot stall behind the waiters it releases
+>    (review from tj)
+>  - p1: clamp a bio's completion-time payoff to vtime so that stale
+>    costs from bios still in flight across a switch cannot push
+>    done_vtime past vtime
+>  - p2: drop the field documentation block that v14 added to the
+>    iocost_ioc_tick tracepoint and return it to its v13 form (report
+>    from bpf-ci)
+>  - p3: mount cgroup2 in a private mount namespace, return negative
+>    error codes from open_nullb_dev(), and preserve the working
+>    directory across the setns() unwind (reports from sashiko and
+>    bpf-ci)
+>  - p3: add the upper-bound validate case, snapshot the stream
+>    counters per phase so the assertions cover that phase alone, and
+>    probe the tracepoint via kallsyms instead of tracefs
+>  - p4: the coefficient readback under a BPF model shows only
+>    "model=bpf" plus the model name, and the io.cost.model key table
+>    lists name=
+> 
+> The p1 lifecycle rework and the model-switch reset change the
+> reference semantics Alexei's ack covered (the bdev handoff, the
+> workfn eject, the new iocost_model_ops members and the NULL-link
+> rejection); a re-review would be appreciated.
+> 
+Hmm，v15 turned out to be the worst posting of this series，three
+high-severity bugs in the lifecycle I had just reworked, one of them a
+recurrence of a defect already reported on RFC v7, and none of it
+caught before posting.  Sorry for the noise, and v16 will address all of the reported problems.
+
+Thanks，
+Tao
+
+> Tested on next-20261201 (two qemu x86_64 VMs, rotational device):
+> the builtin model collapses two sequential 4K readers to ~2 MB/s,
+> switching to the attached BPF model completes the io.cost.model
+> write in 0.02s and recovers immediately, and switching back
+> collapses again; an overnight tidal run of 37 load cycles over 9.6h
+> completed 13M+ transactions with all 37 model switches in
+> 0.01-0.03s and nothing in dmesg. The selftests pass (3 tests,
+> 0 skipped). The final tree also rebuilds cleanly from the four
+> patches applied to a fresh next-20261201 tree, kernel and selftests
+> alike.
+> 
+> Link: https://lore.kernel.org/r/20261118131029.797007-1-cui.tao@linux.dev # v14
+> 
+> Tao Cui (4):
+>   blk-iocost: add BPF struct_ops cost model support
+>   blk-iocost: add iocost_ioc_tick tracepoint for per-period device
+>     summary
+>   selftests/bpf: add iocost cost model test
+>   docs: cgroup-v2: document the iocost BPF cost model attachment
+> 
+>  Documentation/admin-guide/cgroup-v2.rst       |  56 +-
+>  MAINTAINERS                                   |   1 +
+>  block/Kconfig                                 |   4 +
+>  block/blk-iocost.c                            | 705 ++++++++++++++-
+>  include/trace/events/iocost.h                 |  43 +
+>  tools/testing/selftests/bpf/config            |   2 +
+>  .../selftests/bpf/prog_tests/iocost_model.c   | 1021 +++++++++++++++
+>  .../selftests/bpf/progs/iocost_model.c        | 189 +++
+>  tools/testing/selftests/bpf/progs/iocost_ms.c | 206 +++
+>  9 files changed, 2192 insertions(+), 35 deletions(-)
+>  create mode 100644 tools/testing/selftests/bpf/prog_tests/iocost_model.c
+>  create mode 100644 tools/testing/selftests/bpf/progs/iocost_model.c
+>  create mode 100644 tools/testing/selftests/bpf/progs/iocost_ms.c
+> 
+> --
+> 2.53.0
 
