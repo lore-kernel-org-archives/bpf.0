@@ -1,79 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796370749;
-	b=ZDQTl6a1mTbmXbTHghMe0zMEL4/RxD7gFb8mmDR0jRR9paPEcZYsuOZrFUta/ujPVi8n
-	 GJ2GCfLf3FiW+2uFAQW9zuimY/jqveU9hhe7Jo2WgevFzG6u7a+biMq/CrhmSUzSW6yd+
-	 SnuhMoIEUybjCV3fkgR8d9/Up6YcUHX2fLZANlQEbkd6DMWgH0VKMmOiGssjr8aNYDPEw
-	 PQcbCBd7wUA/IJ0lazNoAOE5hIpQEhjj0iNTaDF6MVA3PbBRLShob2HMLXuJeKnZtuWup
-	 dDP2D9wsgjQuH6qvZV5Jwce05hofcWMG+3C+sQQFpytk0JEl7RcNDQiBLOkZQvGCDyQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370749;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lFb85jbBu8wDonhlsosHS7ZUgKAgeAbYlqCCqJPU+Dk=;
-	b=DPV+TLsVBOFncZppGfYNGSdcMqv5niYT0UfRMOiMBXJz76YjGXx0p+Ti8wt2Yz7gg5MI
-	 zi6Oh3/MeWRU6qVJoHlQ2CrYrnJMVnE4RyKlLJbOxmLAR5LNafF0wveocF0mLsSuOs4ZR
-	 A74QoW5WAKeXJC/a7GLNPmHmFs0RpctU7yDKfuJXhBkOm3fhvVGgInmXgSJL7Q+ZDjQdP
-	 VJln4iiDG2fGdB0QXk9P8RpRoLJ90WRsiDB8GwWxRheqH/+ZntOFRpK/H9il1nB1oDF9/
-	 ZzawOSvQZHvQ+MAK5jrgOohDOC70eIfF0D9VXbnoRtbF70VR4a/EWWf+JZUCYSJGF6Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQQBcNCS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7B8606A32D;
-	Fri,  4 Dec 2026 07:52:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQQBcNCS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796370749;
-	b=08s3eM7B6THN6NrsS8u1RFcLRvMAT/HY5jmBEV8fwyOu4DYgqzR3+smXiyBogWIBKByn
-	 uoNjF14YJW8wKt4sNJHadYD+X8QlPZkmeKGya6GEL1A94mNZIJVZ5JM6j/iK23ju9+c9c
-	 lV3awPUMkLJBpaRUitCy9JEPydCly6Erb+d9Flbtg0r0gOcrFj9UrdYnXNz6U1u4SY6iz
-	 swBvUln98LqNUj/YbhWxJiWfIJMBj4kZ1WYWl2OAF+RdieNurhJnrn3/0mwVlmn+iMFL8
-	 yD5pYwFpPc4fxkqB6GhvhVTfxGArAkTi5MygI70nS17tjoQ37ugl+CuUdg88Xj1ZTYQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796370749;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lFb85jbBu8wDonhlsosHS7ZUgKAgeAbYlqCCqJPU+Dk=;
-	b=udFqcCBVRsnZMZdQLD0i+sJp2CEnggKvuy9I54u74img9IFNc+wgHIbAR1e/VZom+s0s
-	 vdhP81fLA0vCSTqb5NCKOLqTI2t5OQNo0bmdgwaBVQegygaR6tHz6KJ6FPRIyy+CawvMS
-	 MUGGfls9v9N/Qkrwex/XkRAVWXOIlb0H5IuBn6MTnourryGJb/zBofJyaRBSJ8rscDC1E
-	 jpuScfgcFN5aQcFw0v9DGcEig5h0w6bwbl4fU41InXsdyOesDwh0vbSLOUuS8GCcDdSw5
-	 C0mXj67NQ80p4bGWBIH4Cif4j5POx4vZHc1N09oeGT1JqY5XTeaZrJ9EJZsvTvJD3qw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796370910;
+	b=BRUfbm177P5O1wYZs5ofr0ltcvT8/nypyvKLM5gpU82w69t/NXDhmEVudMNWOu9mXys1
+	 VB630YZgTVCelEqwDGqTN5QGpoNAX5EJZcjTF+K7496vzn4TcyWMljM9aOBV7EQiYB7LK
+	 1QHbJSTekaBOpko0DKs5tIUDa0DQckfubmpsLyqC2MdI/p2TWhVQsTuEYzDuH5sDxjyGB
+	 QdYXujQxvqBU4NpMLlkwF0Em6RFN9nr1cmkL3qZaeazNCUMvY3nPXC1d1z1IF+TLD7PVU
+	 d1NNyhcXPGuYecZJZfjFiIr+Q/fIDjmLh7aZRB/gCob7NzpZO4guf0XZmffZCloZciA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370910;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dGo/nTkGtUJaYkcY1LF0Z1gQa5CjzASj4sUzS5Qw0n0=;
+	b=egRINu0irc00ugD2XaJQ4KxyEQWY+o+LEp6Egp4/F7E154q9LSSrhkN2OJKm/sXWB7iL
+	 /ZWGtLjpc5BQtts7IVnWrvG2LruvHgSmQkAtXXzvkDPBwbVPEhJwuIgrv+uppWgxltoVs
+	 JXWlhm2NBtq24tlQdKxBe/KzWw8lYqKOgLpZrevWq4iYqask1SSJmwQuH0Lp2yGIzIyOv
+	 TnnC1/FT133DNIh3Ln7BtGSSItd4FaYzwDLwect65qusNWT6WJNIRoTEGFhjWs/TRHfV2
+	 AAlYJiy/V3tA6/sPxU2SQidAkKnonyBZ0LuR9IjT84Pq7l+PwBYMogRIwDYKOLQgnyg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="UU/blVNE";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="RcN/7NYk";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 90E491F000CE;
-	Fri,  4 Dec 2026 07:52:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796370749;
-	bh=lFb85jbBu8wDonhlsosHS7ZUgKAgeAbYlqCCqJPU+Dk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=fQQBcNCSGaspL1OkIUasRLVanxMlDOcBlOeNZKdpJm1WRYEMUmcQwly00gA5BdWxO
-	 g9c2xFonitUSEdTKO2BV9M8JZXMaPFdfw4eWE98BZN+HDSfqWWX7soEzCrOjqCsOz7
-	 eLDCje9WLiSlc12ZMJVp7WYQyN14gwU2hhNcGELcnZOYFJIUReVZZdEq2gD0A0rA08
-	 zp3fdeyBwWFV+erv+lzJkosuI3Qn4KNNQhp61BMIjFCcAkrZRhyfQ2HR0TZdlJ3Z9B
-	 /ec6n7RRd5lK0VMZJ/3C3p7Gz4VHD9eWr6Re1ng1OevaXdmUqKlCvb9jRz91openRT
-	 cxrOeQMsKSzeQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1E16F4D9B0;
-	Fri,  4 Dec 2026 07:52:28 +0000 (UTC)
-From: Florent Carli via B4 Relay <devnull+fcarli.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 08:51:52 +0100
-Subject: [PATCH net] veth: disable preemption between the NAPI mark and its
- wake-up
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D40AA606A322
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 07:55:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D40AA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UU/blVNE;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RcN/7NYk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796370903;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dGo/nTkGtUJaYkcY1LF0Z1gQa5CjzASj4sUzS5Qw0n0=;
+	b=UU/blVNEZ8ALkAXn0ZriSwCrHEZwoYdq15t0Wka3I2axNeWI/RtQsc78/vg9NA125Wcxeh
+	1cXF8L1rZFuBNs98Wmy0ZLcdyT94ZVPWayiy/4YIZRi3jeIMaceoZyIq31bphBC8v1vyE0
+	tv0VH/EufaLDeMUPxjjj1oPh5BI46bg=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-660-HvFeEqYkMsaz8reM6c9J6w-1; Fri, 4 Dec 2026 07:55:02 +0000
+X-MC-Unique: HvFeEqYkMsaz8reM6c9J6w-1
+X-Mimecast-MFC-AGG-ID: HvFeEqYkMsaz8reM6c9J6w_1796370901
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a4654add56so3939525e9.2
+        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 23:55:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796370901; x=1796975701; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dGo/nTkGtUJaYkcY1LF0Z1gQa5CjzASj4sUzS5Qw0n0=;
+        b=RcN/7NYk8K/QbY/QsdBL/8JwMTVULZXghV00PY387T76nqRweiOTOjW0TipGiejfBa
+         efyf7B0DnYsQn5Dqq4gvmiHVXje4bdDLMejO99v0s3GTnaBoeCO9jZZhWu+skXgpHFev
+         HLlCWkuxuG+0lzkykW2WajiHUk+SAYm3iCMRw1/L5BSAEY53UvZgMP8fiDvJWO9N6DVd
+         ERdimxislo8QweInVQktjBZZ79X08uCnt/LWmT7x5gyhwsnwRQsdtvo8uKGCLHHlbcy4
+         KqdBocWXUd6o6U5aKi2/pdsA349ibxEUMgy4xjvzIPOZ4ow/kuSM3Ae0lZ3NG5af1F79
+         ZsGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796370901; x=1796975701;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dGo/nTkGtUJaYkcY1LF0Z1gQa5CjzASj4sUzS5Qw0n0=;
+        b=mpOP2XXzUsoiW94/SndNCnuXyoiU5eXi4BKFui3GIwG67JPeIJh1eRTb2KveOZdt2a
+         IIq/LbucvFcjknHlIynksq73XHH3c1gneIlpdr+2GmBA3cA511SSs6Yhw+KMEwXpDiTj
+         DgMJ6roErlwyUcOO0/B/EvymrnDym9IT9wUQNgEJxI1cps5FJG8GCwXcf1pF1Mn7D7ta
+         70+mwE1pYPwQiGySA74/3YaEFS+TYDULwZ7wT/DIlUwvGXaWQzmfrHdi+DOqh60PwzOf
+         fOosXTeph6O/Meg0wB+d5mrR8hgekJ3aupEnp8pR9o6bfWz5V6/LmNaAcMtvIDJ7TdzJ
+         gpCw==
+X-Forwarded-Encrypted: i=1; AL+hErF16h8GMMlUpI4eV6/oCBqc4IsQcnDMHHvthOYrk5VZxPvC2n/V6jHU4wcqGxZkO93ta4M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9l1gL3QbcvP8neMkJe9rf2Gmn5M9yIjLQ4BP2GDzFTv7FXZWH/
+	ZAlZzuKsewirF90AtdbMDmThS3PmoBwTlW9eLZNFXjKNwn5jQrV6IiHfoMhmdn3pqh/gyH7UXqV
+	8fVfmdwcTZK6c4TbZZT+VQLa2qtYhqwzVviyj2cgACcaqavlDrmr7kQ==
+X-Gm-Gg: AZFdTZeLiZtNXgdSZQ/wIB5OYnR2usaB98dbXY4yr2oIkfEZTzACM3cP0vihdIhE/rs
+	0ofgm7VRmNpvBGVy1yT7qAldErYgkAt8ueteD3gUrF0Yg9VY5CdvyEFJXTyV+7K5ovYjS8pHOs4
+	ljJyd83LnWJyAltXgFDqRXXSAiwJnHX1NG6XOdmWlawNGakfWi1M59UoVhE8PqfMgIju1kYV+Y9
+	7cjmbeWZzGu+yMQYoR1LqHLT83BFALkd014UPM/P/HDkl1hJH3ATvj1zA0EmCZkfsDDRRbuF4AJ
+	IoJ+Sbt6UE0LaXx1gG8rzrA4+pxh4Jf62RQb5R3u1P6l65rkV4d2AsFcP9GCObQSHovFfT5sURz
+	AsXhkEAOpwCgZeilwHsnFqzlNsynQK4ILsIFrzFNvHQ==
+X-Received: by 2002:a05:600c:4f84:b0:49f:ce78:356d with SMTP id 5b1f17b1804b1-4bbeb8f719amr19636635e9.30.1796370900678;
+        Thu, 03 Dec 2026 23:55:00 -0800 (PST)
+X-Received: by 2002:a05:600c:4f84:b0:49f:ce78:356d with SMTP id 5b1f17b1804b1-4bbeb8f719amr19636265e9.30.1796370900151;
+        Thu, 03 Dec 2026 23:55:00 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea297f3fsm32465155e9.1.2026.12.03.23.54.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 23:54:59 -0800 (PST)
+Date: Fri, 4 Dec 2026 02:54:56 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Andrii Nakryiko <andrii@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>, bpf@vger.kernel.org
+Subject: Re: [PATCH] bpf: ringbuf: add wakeup coalescing
+Message-ID: <20261204024719-mutt-send-email-mst@kernel.org>
+References: <5663e1035f52f0b358710721c1c77e5c73552a2e.1796135892.git.mst@redhat.com>
+ <DN9T701R1EG3.2P5CO3XIJLEQ5@gmail.com>
+ <20261201192254-mutt-send-email-mst@kernel.org>
+ <DN9U4ZGYM9RU.1E1JG2E31R76O@gmail.com>
+ <20261201195613-mutt-send-email-mst@kernel.org>
+ <DN9UONU9XA39.1482A0DDDYWDR@gmail.com>
+ <20261202020853-mutt-send-email-mst@kernel.org>
+ <DNASS50ALPB1.1MW0MMZFIKO4L@gmail.com>
+ <20261203014921-mutt-send-email-mst@kernel.org>
+ <DNBN9K27PMWZ.9QKBB7PQ9HXY@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -83,173 +129,27 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
-X-B4-Tracking: v=1; b=H4sIABdxEmsC/x3MTQqAIBBA4avIrBtQC/u5SrSQHHM2JioRRHdPW
- n6L9x4olJkKLOKBTBcXPmOD6gTswcaDkF0zaKmN0rLHi2rAaBNjrqj8bMbJO1J2gJakTJ7vf7d
- CpArb+37UVWB+YwAAAA==
-X-Change-ID: 20261203-veth-napi-rt-1f9678fde1a4
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>
-Cc: netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
- bpf@vger.kernel.org, Toshiaki Makita <toshiaki.makita1@gmail.com>, 
- stable@vger.kernel.org, Florent Carli <fcarli@gmail.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796370747; l=5935;
- i=fcarli@gmail.com; s=20261204; h=from:subject:message-id;
- bh=62HU5rw5vt2qm+A9AZ7Z6beck0FqlsYlSKLpL+jZdZs=;
- b=yRALK0HfblqIlFMRqiPBRjG5mY24KpHa55OAbFfxUFL6tjXN7H8WQBcruj/wHQA5yfxn5sxCl
- D9C5fTR9zMBBs24pYBvRSgJZv45nz6HLkcuRhi1Ui3PbheNAYtvDftO
-X-Developer-Key: i=fcarli@gmail.com; a=ed25519;
- pk=LtXAbmnVRRI6IWayDMMvVruZ5HRJ3iDEu1u1zxGXq1Q=
-X-Endpoint-Received: by B4 Relay for fcarli@gmail.com/20261204 with
- auth_id=1740
-X-Original-From: Florent Carli <fcarli@gmail.com>
-Reply-To: fcarli@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNBN9K27PMWZ.9QKBB7PQ9HXY@gmail.com>
 
-From: Florent Carli <fcarli@gmail.com>
+On Fri, Dec 04, 2026 at 03:56:28AM +0000, Alexei Starovoitov wrote:
+> On Thu Dec 3, 2026 at 7:00 AM UTC, Michael S. Tsirkin wrote:
+> >
+> > I think I will just have to carry an out of tree patch for now.  It's a
+> > bit of a hassle but hey.
+> 
+> With that attitude don't bother sending any more bpf patches.
+> 
 
-On PREEMPT_RT the callers of __veth_xdp_flush() are preemptible: the
-BH-disabled sections of the transmit path do not disable preemption
-there. A producer can be preempted after napi_schedule_prep() has
-marked the peer's NAPI as scheduled, before __napi_schedule() wakes it
-up. Every later producer then sees rx_notify_masked or
-NAPI_STATE_SCHED set, queues its packet in the ptr_ring and returns,
-and the NAPI sleeps until the preempted producer runs again. No lock is
-held across that window, so priority inheritance cannot shorten it.
+Apologies if I caused offence, and thank you for the suggestions
+at optimizing the monitoring program. I intend to forward them
+to the vendor.
 
-A low priority sender can thus hold the packets of every higher
-priority sender of the same veth for as long as it stays preempted. We
-hit this with IEC 61850 sampled values delivered through a veth whose
-peer runs threaded NAPI, to a real-time reader on an isolated CPU: a
-nice 19 sender was preempted for 4.33 ms between the two calls, the
-peer's NAPI thread was not woken during that time, then was woken 4 us
-after the sender ran again and polled 23 packets at once.
+I merely meant that until that program is optimized, and given a kernel
+change does not appear to be of a general interest, installing an out of
+tree patch or living with bad battery life on this laptop seem to be the
+only two options left.
 
-Mark and wake with preemption disabled, in a helper used by both
-places that schedule the NAPI: __veth_xdp_flush() and the re-schedule
-at the end of veth_poll(), which without threaded NAPI runs in whatever
-task processes the softirq and has the same window on PREEMPT_RT.
-__napi_schedule() takes raw locks only and masks interrupts itself, so
-this is fine on PREEMPT_RT. Without PREEMPT_RT the callers already run
-with BH, hence preemption, disabled and nothing changes.
-
-Reproducer, in a PREEMPT_RT guest of this tree (4 vCPUs, each on its
-own host CPU): a veth pair, the peer with GRO on and threaded NAPI,
-its thread SCHED_FIFO 50 on CPU 2; a SCHED_FIFO 50 task sends a
-timestamped packet every 250 us from CPU 1; a nice 19 task sends
-100k packets/s on the same veth from CPU 3, where a SCHED_FIFO 10 task
-runs 1 ms out of every 1.2 ms; a SCHED_FIFO 60 packet socket reader on
-the peer measures the delay of each periodic packet, 480000 per run.
-To make the race frequent, the test kernels also delay 50 us between
-napi_schedule_prep() and __napi_schedule() (not part of this patch):
-
-                                     > 1 ms   0.5-1 ms   max
-  window widened, before             20744     182358   4.5 ms
-  window widened, after                  0          0   0.34 ms
-  window widened, no preemption, before  0          0   0.14 ms
-  actual window, before                  2          7   1.2 ms
-  actual window, after                   0          3   0.97 ms
-
-The guest alone, without the other senders, showed 0 to 8 packets
-over 1 ms in the same time.
-
-Tested on this tree with PREEMPT_RT: the reproducer above, and
-tools/testing/selftests/net/veth.sh in a 4-vCPU guest (all 60 checks
-pass).
-
-Fixes: 948d4f214fde ("veth: Add driver XDP")
-Cc: stable@vger.kernel.org
-Signed-off-by: Florent Carli <fcarli@gmail.com>
----
-Notes (not part of the commit message):
-
-- napi_schedule() chains the same two steps and has the same window
-  when called from a preemptible context on PREEMPT_RT. Fixing it there
-  would cover other drivers too; this patch keeps to veth, whose
-  producers run in task context. I can look at the generic helper
-  instead if that is preferred.
-- Also tested on the system where we hit it: the Debian 7.3.4
-  PREEMPT_RT kernel with only veth.ko rebuilt with this patch, and a
-  nice 19 task sending 2000 packets/s through the same veth as the
-  sampled values. Without the patch: 6 late (3 over 3 ms) and 2 lost
-  sampled values in 30 min, the first after 14 min. With it: none in
-  60 min.
-- The reproducer (a small C program and the scripts that build and boot
-  the guest) can be posted if useful.
-- The analysis, the reproducer and this patch were prepared with an AI
-  coding assistant (Claude); I reviewed and tested them and stand by
-  them.
----
- drivers/net/veth.c | 29 ++++++++++++++++++-----------
- 1 file changed, 18 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index faa837acea7b7ec14445ce54708bb4dd2b9d7fd7..a67a608e9ed1afe999be6d2cc7107a8bad40593b 100644
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@ -299,15 +299,26 @@ static void veth_ptr_free(void *ptr)
- 		kfree_skb(ptr);
- }
- 
--static void __veth_xdp_flush(struct veth_rq *rq)
-+/* Mark the NAPI scheduled and wake it up. Once it is marked, the other
-+ * producers leave the wake-up to this caller. On PREEMPT_RT the callers
-+ * are preemptible: do not let a preemption hold the wake-up back.
-+ */
-+static void veth_napi_schedule(struct veth_rq *rq)
- {
--	/* Write ptr_ring before reading rx_notify_masked */
--	smp_mb();
--	if (!READ_ONCE(rq->rx_notify_masked) &&
--	    napi_schedule_prep(&rq->xdp_napi)) {
-+	preempt_disable();
-+	if (napi_schedule_prep(&rq->xdp_napi)) {
- 		WRITE_ONCE(rq->rx_notify_masked, true);
- 		__napi_schedule(&rq->xdp_napi);
- 	}
-+	preempt_enable();
-+}
-+
-+static void __veth_xdp_flush(struct veth_rq *rq)
-+{
-+	/* Write ptr_ring before reading rx_notify_masked */
-+	smp_mb();
-+	if (!READ_ONCE(rq->rx_notify_masked))
-+		veth_napi_schedule(rq);
- }
- 
- static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
-@@ -999,12 +1010,8 @@ static int veth_poll(struct napi_struct *napi, int budget)
- 	if (done < budget && napi_complete_done(napi, done)) {
- 		/* Write rx_notify_masked before reading ptr_ring */
- 		smp_store_mb(rq->rx_notify_masked, false);
--		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring))) {
--			if (napi_schedule_prep(&rq->xdp_napi)) {
--				WRITE_ONCE(rq->rx_notify_masked, true);
--				__napi_schedule(&rq->xdp_napi);
--			}
--		}
-+		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring)))
-+			veth_napi_schedule(rq);
- 	}
- 
- 	/* Release backpressure per NAPI poll */
-
----
-base-commit: 90ae4042bd9f35a9098d14b1a12a43df9b326e2b
-change-id: 20261203-veth-napi-rt-1f9678fde1a4
-
-Best regards,
 -- 
-Florent Carli <fcarli@gmail.com>
-
-
+MST
