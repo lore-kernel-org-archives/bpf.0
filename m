@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380779;
-	b=uzPXmVaw7CP9/wOoCHh1ewg97/Dfp0dp1Za3PJAf+EVfrH21EsSNSBkfiII75IE6gk1H
-	 Nfu0GtvcnRI+du+Lk1bEHKwcy2/qZm7S0E3D6F4bW8RgzHrr/SCfOfBjV8Z5JOF4DtGQa
-	 TqE6WDGhTeJ6HZ3CXRWq42Ig3GbfYRcBTFnsvI72qtn12tR/zyKhAzEIGUVK5p37+lxVk
-	 TUIlYukFJCeae0p6dsks9mFzAb4m5QR06B78aj/o4wgnIGFVh7KIGbJaMN69kAlOCdJLH
-	 qmAqYqpaBdpJbOOUOGMCzbiqtaK4YAHa1LNr75o3mPm3mss5x3J3CUHo6IgHSoxcy3A==
+	t=1796380781;
+	b=SMdh2MmKaR6Zre3zo0dAJtFoHulT3DKmw8XWNLM3smg+DeD9MjN2LuV/JeukupjSKUHj
+	 +KVwIAJf9uBFXx8LZKGPKGRTiY/zvm498NcnUKK0MS6nUuDtDrxdJDbOwwwkRKRXTdjkl
+	 aMX+jbU07yNSrl1yPR7+uDrAIf3H56frqSWH0Tlypcnn+WzadoQtxTsLE5fq1oC/+vhQo
+	 9TVsRevJct5BtAqQTxrnMYN9WkTCMkSnNFpUpie3FXRjWbFo6SlLslghuaqSzWJKvVHiA
+	 isoZPoF9hObasQRvRacN51pANfIjU0Fl7fxD109FPjNQh29Frllyswnyi63Boku+pWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380781;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=PKFmj5ZNDapJCKJ82oIiLh5xRZr/fsNW3Ip8Xm/kAnc=;
-	b=O+Z2iqYEEWNVrKjCal0xouXE9m93V9HzW8g/35vQ8XOXH6chiJNaKIVom7x4NhgdTUo9
-	 oOIDkRIb6zG99q2zv4qqrQDuf+iq2ENqxNrpFp6NKuF8VYDO4huBEXCMXiX/0iKZMQbOk
-	 4DJzjLUnquPKY1G7R9XM4U8dfruIEEHxxW3LaNCmWhLqMSvtlw/bCD10rZzyf+96xyiIT
-	 /4qxDSTDEsj2YwhTQtCt5QE73wYTxDafFGw/AVaPJtOMkc4PKj+Zdq9ZNz9WrKwh/RArk
-	 aIw4UhipqHdEYWB3+3wW2blVvcImfn0H6NGotWnsyM1n3UBUgeGFuTBQMkpOpfhhgVQ==
+	bh=NvMqtwTJ0gPIXlQ2cGXtbbpJEcWjV1pfZphOh2t3qU8=;
+	b=Mb6SXwJ2VOu4v4xU//fYFFBHP59OlgwX4c7ZynvsAhFTUoIuQU5XW8nIL4IdeL9+1rgo
+	 1TlkJlTUOzkmsEe7qHUYHf9ExXEzqjlBO6ua9Xp1szrwvbpMTRxaKRGDqwrbTDnK18AMv
+	 +5VDIIKyfg1zIu6CruLfWrUdI0QrVdt8WNhjbf9/5i1Y6IlvANMjanLnPan8hgn0KUZUK
+	 SaQWtC7jBY2oFdkxzz32IAxxPOZWWLwXGvoZR8kcsEpM0dVxo11iKcQS+0N23qKoHlu3I
+	 7VgnK3q4i9SbUBwNd0cMBkKVEO1oQU9Q+W+HFl2NuzqkQKGye5h5Wx3DVUmPTiSIo8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sfmob8KV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9uB26Y6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C0F1606A32C;
-	Fri,  4 Dec 2026 10:39:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80C88606A332;
+	Fri,  4 Dec 2026 10:39:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sfmob8KV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DE671F00897;
-	Fri,  4 Dec 2026 10:39:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9uB26Y6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FE9E1F000CE;
+	Fri,  4 Dec 2026 10:39:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796380778;
-	bh=PKFmj5ZNDapJCKJ82oIiLh5xRZr/fsNW3Ip8Xm/kAnc=;
+	s=k20260515; t=1796380781;
+	bh=NvMqtwTJ0gPIXlQ2cGXtbbpJEcWjV1pfZphOh2t3qU8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Sfmob8KVwyNdB6QmeYDV7dLkBJV3E3pxh2YnUpPnbQv6RQkcHKXgqte4bnmJLFGAW
-	 iCw0mdA+qPPmg9m2YIz4YLuZnd533yUj2dIE1KZw/YNO3UkVKFs0Hg2C7iP3Up1l/X
-	 laltjos+p6Fl64SBQZNDb9SpzC4ULagBEGrY2v4fSZLRBiAihGWrJlx6H+8KWhWxm4
-	 dalnqUiVLvmFiWeaa1DxKHOIS0QAhmS7HLPEdZ94NhjdHtI2OCs39aaHRmZEU6Q9OV
-	 Tq71fBnM23ITlu/tnORx2HmCssVmB+MqP1rA0Z9mY+3UVnWB0dL4U/tbO8Y0MM/CMU
-	 5l5Ux4NxIdv6A==
-Subject: Re: [PATCH net v3 2/4] xdp: Size zero-copy skbs from the data, not
- the frame size
+	b=F9uB26Y6d9D2IB8pyuZ8ZPDzAzaNyvjZULAmbKtb8yO2d9YaSQGqawNn0K4CYKyjC
+	 hDCF9mrSVRP3YGPpygG9WLffJiy3xxEWdfXUM54jWp5W8rCCjs9Ha+aIToPEDhuSTf
+	 WL3/rGA4+p3SQZ0ckvFM87D7yC7ygpcyO6ZmZXl6y2daBw/D3T4SYIeWWjQB+prtfO
+	 2HkuQYWCRTv/YA2xujQ8UbZCVrGkL+WJnFTl4FPCiMhE78UJWo2LiIkU9/lDwSp/Zv
+	 8UQGbSe3sIqyzkqVp9i8PZuKvVJYyzhFdqDydSP/E99+RxRn97CZLA4VmpFUoh/nd/
+	 ez+3weobvMYZA==
+Subject: Re: [PATCH net v3 4/4] xsk: Keep the shared info of zero-copy buffers
+ in kernel memory
 From: netdev-bot+sashiko@kernel.org
 To: bjorn@kernel.org
 Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
@@ -56,10 +56,10 @@ Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
  ihor.solodrai@linux.dev, intel-wired-lan@lists.osuosl.org,
  clecigne@google.com, michal.swiatkowski@linux.intel.com,
  sriram.yagnaraman@ericsson.com, kurt@linutronix.de
-Date: Fri, 04 Dec 2026 10:39:36 +0000
-Message-ID: <179638077683.3146.7227826095174306078@kernel.org>
-In-Reply-To: <20261203095647.3448925-3-bjorn@kernel.org>
-References: <20261203095647.3448925-3-bjorn@kernel.org>
+Date: Fri, 04 Dec 2026 10:39:39 +0000
+Message-ID: <179638077906.3146.4204032299868924468@kernel.org>
+In-Reply-To: <20261203095647.3448925-5-bjorn@kernel.org>
+References: <20261203095647.3448925-5-bjorn@kernel.org>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -79,66 +79,120 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message understates how much of the shared info the
-  old xdp_build_skb_from_zc() let a sender overwrite.
+- [Low] The commit message understates the bug it fixes.
+- [Low] The AF_XDP selftests still model the old UMEM layout, in which ZC
+  multi-buffer pools reserved skb_shared_info tailroom at the end of…
 
 --
 
-xdp: Size zero-copy skbs from the data, not the frame size
+xsk: Keep the shared info of zero-copy buffers in kernel memory
 
-This patch changes how xdp_build_skb_from_zc() sizes the skb head. It now
-uses data_end - data_hard_start instead of the XSk frame size, so packet
-data can no longer overwrite the skb_shared_info. It also copies the exact
-head and fragment lengths instead of rounding them up with LARGEST_ALIGN().
-Heads larger than a page now come from __netdev_alloc_skb().
+This moves the skb_shared_info of zero-copy multi-buffer packets out of the
+user-writable UMEM chunk tailroom and into the xsk_buff_pool. A new
+XDP_FLAGS_SINFO_EXT flag tells xdp_get_shared_info_from_buff() to use
+rxq->ext_sinfo, and xdp_data_hard_end() then reserves no tailroom. The
+UMEM headroom limit in xdp_umem_reg() is relaxed to match.
 
-Link: https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.com/
-
-> With 2K chunks, no UMEM
-> headroom and the default MTU, a 1514 byte frame that XDP passes on
-> ice, idpf or gve needs 256 + 1514 + 320 = 2090 bytes and gets 2048.
-> The sender controls up to 48 bytes of the shared info, its frag list
-> among them.
+> A packet that a driver receives in zero-copy mode over several buffers
+> keeps its shared info, the fragment list and its count, in the
+> tailroom of the UMEM chunk of its head. Userspace may write the UMEM
+> at any time, also while the kernel walks the fragments, and a
+> rewritten list or count makes the kernel read and write out of bounds.
 
 [Severity: Low]
-Is "up to 48 bytes" the real upper bound, or only the overflow for this
-example? The 48 bytes come from 1514 rounded up to 1520 by LARGEST_ALIGN():
-256 + 1520 + 320 - 2048 = 48.
+Does "read and write out of bounds" fully describe the impact?
 
-For single-buffer pools, xsk_pool_get_rx_frame_size() subtracts the shared
-info tailroom only for multi-buffer pools:
+Before this patch, xdp_get_shared_info_from_buff() returned a pointer into
+the UMEM chunk tailroom for a zero-copy head. Each skb_frag_t stored there
+holds a netmem_ref plus len and offset. That means userspace could forge
+the page pointer, the length and the offset, not just nr_frags.
 
-include/net/xdp_sock_drv.h:xsk_pool_get_rx_frame_size() {
-    ...
-	mbuf = pool->dev && (umem->flags & XDP_UMEM_SG_FLAG);
-	frame_size -= xsk_pool_get_tailroom(mbuf);
+The consumers use those values directly. xdp_copy_frags_from_zc() does:
 
-	return ALIGN_DOWN(frame_size, 128);
-}
+	memcpy(page_address(page) + offset, skb_frag_address(frag),
+	       len);
 
-xp_create_and_assign_umem() sets frame_sz to the whole chunk:
+This copies from a kernel address that userspace chooses into an skb that
+is passed up the stack. bpf_xdp_frags_increase_tail() does:
 
-	xskb->xdp.frame_sz = umem->chunk_size - umem->headroom;
+	memset(skb_frag_address(frag) + skb_frag_size(frag), 0, offset);
 
-The commit message says a device may fill a single-buffer frame to its
-end. In that case data_end - data_hard_start can equal frame_sz. One
-example is a 2K chunk whose 1792 byte rx buffer is filled after a raised
-MTU. Another is 4K chunks with 3840 byte frames.
+This writes at an address that userspace chooses.
 
-The old code built the head with napi_build_skb(data, xdp->frame_sz). That
-left only frame_sz - 320 bytes of linear room. So the copy would overwrite
-all of SKB_DATA_ALIGN(sizeof(struct skb_shared_info)), which is 320 bytes
-on x86_64, including frags[]. With 4K chunks, the LARGEST_ALIGN() rounding
-could also write past the page handed out by the system page pool.
+__xdp_buff_add_frag() also reads nr_frags back from the UMEM. It only
+rejects nr_frags == MAX_SKB_FRAGS, so a forged count of up to 255 sends
+the frags[] write far past the chunk.
 
-The sender also controls more than the frag list in the first 48 bytes.
-The flags, nr_frags, frag_list, dataref and destructor_arg fields all sit
-there. A chosen SKBFL_ZEROCOPY_* flag combined with a chosen
-destructor_arg gives a callback pointer.
+This gives userspace a kernel read and write at addresses it picks, not an
+access limited to the area next to the chunk. To reach it you need
+ns_capable(CAP_NET_RAW) in xsk_create(), a netdev that supports zero-copy,
+and an AF_XDP socket bound with XDP_USE_SG in zero-copy mode.
 
-Could the commit message give the worst case as the whole shared info
-rather than 48 bytes? The code change closes the whole overflow. Only the
-stated impact looks understated.
+Could the commit message state the real impact and the privilege needed?
+Stable reviewers and backporters use that to triage. The patch also relaxes
+the headroom check in xdp_umem_reg(), so they need it to weigh that change.
+
+> diff --git a/include/net/xdp.h b/include/net/xdp.h
+> index 07231adfb5f82..0524027669882 100644
+> --- a/include/net/xdp.h
+> +++ b/include/net/xdp.h
+
+[ ... ]
+
+> @@ -178,17 +189,26 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
+
+[ ... ]
+
+> -#define xdp_data_hard_end(xdp)				\
+> -	((xdp)->data_hard_start + (xdp)->frame_sz -	\
+> -	 SKB_DATA_ALIGN(sizeof(struct skb_shared_info)))
+> +static __always_inline void *xdp_data_hard_end(const struct xdp_buff *xdp)
+> +{
+> +	u32 tailroom = SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
+> +
+> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
+> +		tailroom = 0;
+> +	return xdp->data_hard_start + xdp->frame_sz - tailroom;
+> +}
+
+[Severity: Low]
+Should the AF_XDP selftests be updated along with this layout change?
+
+They still assume that zero-copy multi-buffer chunks reserve
+skb_shared_info tailroom at the end. test_xsk() in prog_tests/xsk.c and
+main() in xskxceiver.c both compute:
+
+	/* 48 bytes is a part of skb_shared_info w/o frags array;
+	 * 16 bytes is sizeof(skb_frag_t)
+	 */
+	umem_tailroom = ALIGN(48 + (max_frags * 16), cache_line_size);
+
+In prog_tests/test_xsk.c, testapp_adjust_tail_grow_mb() still has the
+comment "4k is truesize, 3k payload, 256 HR, 320 TR". It also subtracts
+umem_tailroom from grow_size.
+
+testapp_stats_rx_dropped() subtracts umem_tr when it sets frame_headroom.
+That lands exactly on the old xdp_umem_reg() limit
+(4096 - 256 - 128 - 320 = 3392).
+
+These sizes are conservative, so the tests still pass. However, no test
+covers a zero-copy bpf_xdp_adjust_tail() grow up to the end of the chunk.
+No test uses a UMEM headroom above the old limit either.
+
+Wouldn't these tests pass just the same if the kernel still reserved the
+tailroom?
+
+>  
+>  static inline struct skb_shared_info *
+>  xdp_get_shared_info_from_buff(const struct xdp_buff *xdp)
+>  {
+> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
+> +		return READ_ONCE(xdp->rxq)->ext_sinfo;
+> +
+>  	return (struct skb_shared_info *)xdp_data_hard_end(xdp);
+>  }
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203095647.3448925-1-bjorn%40kernel.org
