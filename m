@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399420;
-	b=BJDX/jC8XGfIyY6cnUORw2Ptk0bHnAHQ7JNEwfxK5w9Dqe3nE2WTVG+DreqVEqAmLJPQ
-	 uYhbWCCf0qndBEAnAMyji5WbMpBzsTLet0lnRyPZzcv5EcrrCizD1EWq/lrsqLLsd4NYf
-	 0bhGgrSrqV78tas2h9iqZjX74PPNWhHSGJQ0i9ILDzKz+ADyf6Sk+1tJZ2Oz1Mp4A0TbF
-	 0rkgWFx1Uwo0d5/HJ7QoegOgS8vHikl5Lsz0/3ftu7J6pplMqDEhzkjt1oSIIjkTePU7g
-	 W/LjX1neD5+D01GNqEqSmilviAB/2UeOZ3Wdl/CKVasIbTgwi2x/VgriD+raKmKJFZA==
+	t=1796399507;
+	b=Spuk2RkFxpsmVXgB6dpa7IpyOm+0z3Cm6aRcSW1Q4l0KU062yogQU5KlHxbhfl48An+y
+	 YNv1C0uN+QTaVJtJfxk1iixOVBVLs6mlhFtIO5V0HIQhp9PjldwXLGQZVNNNZmX8Pnwf0
+	 Ed3wLeXP+qZADFaXmTHHOnWdMORAfwJJ26J/hlHxnxqF6A7d4tUKNbefzIMWH8JnEswGv
+	 UbFZrsVG0f0bop/eT+Jp4UW/Mnl5dmEbLYnXEdSCqUwGqEQMXMp4wls5Mg3PHAidOCYZa
+	 4PzNSpGZec3Nl0bBI4FWTq8Xi6b0Jgl5dcxxK/xACJ4ENaNtvo6m9ZizT55peYP4GOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399420;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=7WitMghBlIHsdZPHhrTg1xUV1rUEBPtd9JGe9uFhYMw=;
-	b=5ZBuziHqwCsSuVgmIvVIDhXUOUmkbfiJbo7uz7bW/9RcrbbUVnzQPdJognxmTmYp5nPE
-	 oGkQ1LBRWk0rUBmDyXr+74KO0NkuQ7U/AjfYhxyOLQzXcSTPEvjDZT0rpee3To1W9vMKr
-	 JLV/cSylWKkE7+yH5U1N9tpQsBaOHOCa5VPmgmEhOrE1PGeCdwsOMJtDJNusqB6Qkd4cs
-	 cF0QfC5Z4yf6d5fK46WuWizIxO3BPFlhf+VbjymQcbP9a6lv48yVb5/VtxqTleAvUtKzf
-	 Hj9Jp+aXxbDsYlPM/UuWVvTUy8GEO9jIvJtMJBwokAnuAB+CDxWb9YEGdIrZ6xNgHvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399507;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sXUOA0qyB1Zo7PYKrgfh77cbqCaXZz2488xGtyAxRbw=;
+	b=LHnIEMEyauc1WFE5JhKnIkHS8uLNLYoVu/uXpRnMEMHRaHJfv17mhWyhxP+W+YCPJ7AW
+	 SNPQSxh6OfFMuLNATqcb8EhRqeZpEpBpO4Al/QEXUPekuzf5clNCrJKbRwZ/wukuCwcKb
+	 7ftnCPYqt8fDMhtuNw7S0eGIECkyOwuJPbi9jUtN7DFQrTD+GPwN7o01InBGaWif+PghU
+	 Jt0mTjRgNxQylLUds8ApIf2Sh+izN1GnD70TyJ18az11m9NmLWeTchNiyq0cUNqIhBTh/
+	 0NGn800Y874gzM7p0CiukcBZhjjKKmHPlhIyL9Al2M+dKcJXW7rdsoo06s7uueFGtmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/LZN7R3";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="x/mB8Is0";
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09422606A322
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 15:50:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C81606A322
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 15:51:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71C81606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/LZN7R3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 879E41F000CE;
-	Fri,  4 Dec 2026 15:50:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796399419;
-	bh=7WitMghBlIHsdZPHhrTg1xUV1rUEBPtd9JGe9uFhYMw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=a/LZN7R3nlvaivCkwJ4HPiomIY5Tz86K6nIfXIZsL+321C51iyaznt1mkTaPLrylw
-	 bp8aJ7J5WdE98YGceVGdwiq2QXEmviH+H9H+jN/GxjhwlnA3ssxXub/EZXJNNA6m6S
-	 ruu6d/hJaXuOGqX650x59ZWxN9qjar2mlLA6A1ZpIULeIb+RWx+y4312azyudQ3YQp
-	 p9OxdLo1iafCCdhzpZ4GsWZ48T8XKKpTbXSGziNqGY8MJZ28u/uiBdsSxMpNo85i11
-	 8QH65wFjKYxEwkMSj/1r33Mh8f7Np4ZtSirK33Gg9wGFyon2hnporJ5P1kkfy1M+h0
-	 /wH+zRVA9ZeGw==
-Message-ID: <sashiko-outbox-250133@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2] selftests/bpf: Fix flaky refcount asserts
- in map_kptr_race
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Maxim Khmelevskii" <max@linux.ibm.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261204153138.31801-2-max@linux.ibm.com>
-References: <20261204153138.31801-2-max@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:50:19 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x/mB8Is0
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-49d05d51553so7905545e9.2
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 07:51:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796399506; x=1797004306; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sXUOA0qyB1Zo7PYKrgfh77cbqCaXZz2488xGtyAxRbw=;
+        b=x/mB8Is0Qhtu4sbsIrM3hOw0Dva2EjAmraTcuEdrsmsrzI9T92l8ynTfFm3dApxJDK
+         WBOhhrwtY3+IvA9xdPjRHWzNSMVLEN+qG5E343d4eGXTW3qHcl8gzkbjTo64bfZDPfuh
+         RD4+/3zwIxf1C4SEEZk7hoIgGGYGhU4LJ2YDIl9EeLArjcYhXw/9VUJGtDph2OZFpJng
+         loENhblFOpHTd6Uf+6S9OGAL4KmJgNQ6AZh9DlhzvZ/xSq97TrrBXs0NFy6KdbnMxuV0
+         ak+tX8qfo6fP923CLQdBxA9zjxEfZz9ZdtoIqNwegiXOHxffQHg3JwlufEgdSxdpbrF8
+         v9qw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796399506; x=1797004306;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sXUOA0qyB1Zo7PYKrgfh77cbqCaXZz2488xGtyAxRbw=;
+        b=A8UtMpAq40GsidFfkwoM1cM1rhN2JP2zGKH0yRq5vK33gAuJnu6JiZuAYRRcc4r0bB
+         KKWUK8UtXz/S8p9lLwPKOLMlpLs9tRPlthPVrSU6rXC8Ai/o3typbTCvull1oYbL4q7E
+         lyDjKXszo177HM+vDBbGvRFCrNTWf8hmxPUwQWV54OW3ytUudausYyIFYQAisyAypqCA
+         nOOYP8apbenFpjUfB6p1YZb4OzOMeitBRZm9b/GiQKgOeAacRO+9sZ/90z2Oq4gW39UK
+         548fstYVmAujg5LYoNVjU42blIcZC8NepqWpjtZGF4fJHclA3yGoZ0RE+G592KL1kQnj
+         cEhA==
+X-Forwarded-Encrypted: i=1; AL+hErElZ8J5UJCWVfxvmVFPHhoyp/O2c61u5QYOKsP7jVywpEGrZLWJkwsY9yLZ6dlrRWcGDO8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Vsg9E7n77yRdunhbIoTRJPHfEHUSBt6BBpXFL86nWK7UigfY/
+	6Q1+DVwSZxXNJKoReMrjHYHugJ5948DUB6n8WzrL9JeL7ejY8yImVfjMZ3/8CQ==
+X-Gm-Gg: AZFdTZf6AqJnbk7lpXS89LFP+zQnCHRxpqw2HowC/srbnkmFsX7lA2gTfIGey2KysTO
+	SSeQI5irHVM2kRFFflNGRW5hf8OQJxpJXKkhbbjyTIwqU1Ac21VINTNhUFCryLytumCUL9oREQB
+	OwQ6yhDKevR2jRaVCRU95GLVSZqJIvUUR8P34FuZhRF9yExmpYI/Z5nbWcksFWcjGm91IT6Rjcg
+	4n5tGm6PYiYmve2RAqnNb/6PqHo4WH2l9nNBdCpEwJsUOLs4ff5kIPF1Dh4L/KYvHUoT/pFWmYw
+	h3i4MWD/bLfVlnJigEO5+Db5Z0xd3lCJUeoMZJgRPnylHx/aRWIxiVsVMoLVBtqkPiic5IUtKfi
+	bZebGujbhYJgD8GHrxjhQ/6E2uZZ5vVzu5LZXprDqzmJJdJkOrEqO4BmpuU/1FqBa43lTp+wUN1
+	SkGlgy+ZKNEdIYFAdjAEOsSFUCKdfMd/BGJH/NilA6543RBGDh5926OCpLkJQc85k59RwmahqcZ
+	3vVOdJsNDCIFNPth1QoiEibs0VbSKhrm/tekW06ocLGDDXPTJHSrh7BElXNWPHCPPMzDIf2m9xE
+	jCyx85jMID7whijRzyVLvYLGYK/8oAzP4214MFHlr/dqCeSajaauES6fUAZKJCqC66YjqxJtfrM
+	E
+X-Received: by 2002:a05:600c:1d0d:b0:4bb:5c97:f4b1 with SMTP id 5b1f17b1804b1-4bbeb8e0cb7mr52511615e9.24.1796399505833;
+        Fri, 04 Dec 2026 07:51:45 -0800 (PST)
+Received: from andreayoga.wind3.hub ([31.189.39.21])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6fb7casm39406875e9.4.2026.12.04.07.51.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 07:51:45 -0800 (PST)
+From: Andrea Parri <parri.andrea@gmail.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH 0/2] tracepoint: Fix stale probe data in system call tracepoints
+Date: Fri,  4 Dec 2026 16:51:29 +0100
+Message-ID: <20261204155131.24670-1-parri.andrea@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <e9de6675-b1b6-438d-81ca-d4310380f80a@efficios.com>
+References: <20261204153452.17096-1-parri.andrea@gmail.com> <e9de6675-b1b6-438d-81ca-d4310380f80a@efficios.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,140 +100,42 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Low] bpf: non-conforming multi-line comment style in wait_for_refs()
-- [Low] bpf: missing Fixes trailer referencing commit 2939d7b3b0e5
-- [Low] bpf: unnecessary fexit program in wait_for_refs() vs polling
-  read_refs()
-- [Low] bpf: ignored read_refs() error return stalls wait_for_refs() for
-  5 seconds
-- [Low] bpf: lost wakeup in wait_for_refs() from fexit recursion
-  suppression
---
+On Fri, Dec 04, 2026 at 10:41:13AM -0500, Mathieu Desnoyers wrote:
+> Why not just fix tp_rcu_cond_sync() to handle the rcu tasks trace
+> sychronization which seems to be missing ?
 
-commit 671d94475461ae9179f227fbd592ac3b5f77db64
-Author: Maxim Khmelevskii <max@linux.ibm.com>
+That was my first version: tp_rcu_get_state() also took a polled
+snapshot of rcu_tasks_trace_srcu_struct for faultable tracepoints, and
+tp_rcu_cond_sync() waited for it if it had not elapsed yet.  It closes
+the race, but the wait runs under tracepoints_mutex, and the read-side
+sections of the system call tracepoints are not bounded: their probes
+can fault in user memory, and sleepable BPF programs can attach there
+too.  How long a fault takes is up to whoever backs the memory, a
+userfaultfd handler for example.
 
-> selftests/bpf: Fix flaky refcount asserts in map_kptr_race
->
-> bpf_testmod shares objects across tests; prog_test_struct that holds
-> cnt.refs.counter is one of them. Refcounter release is deferred behind
-> an RCU grace period, so it may still be pending when this test asserts.
-> Add a new test prog which attaches to bpf_kfunc_call_test_release and
-> checks the reference counter. If the ref counter is 1, it indicates
-> that all references were released. Use the new prog to wait until the
-> references are released.
->
-> Fixed tests:
->  - test_htab_leak
->  - test_percpu_htab_leak
->  - test_sk_ls_leak
->
-> Reported-by: Ilya Leoshkevich <iii@linux.ibm.com>
-> Reviewed-by: Ilya Leoshkevich <iii@linux.ibm.com>
-> Signed-off-by: Maxim Khmelevskii <max@linux.ibm.com>
+With a sys_enter_write probe parked in a userfaultfd fault, I disabled
+that event and then attached a BPF raw tracepoint to sched_switch.  The
+attach blocked until the fault was resolved (it was still blocked after
+3 s, on v7.4-rc4):
 
-[Severity: Low]
-This fixes flaky refcount assertions in map_kptr_race.  Should it include:
+  __synchronize_srcu+0x92/0xd0
+  tracepoint_add_func+0x2b5/0x480
+  tracepoint_probe_register_prio_may_exist+0x6d/0xa0
+  bpf_raw_tp_link_attach+0x1c2/0x2a0
 
-  Fixes: 2939d7b3b0e5 ("selftests/bpf: Add tests for special fields races")
+The snapshots are shared by all tracepoints, so the wait also hits
+registrations on unrelated tracepoints such as sched_switch.  Keeping
+the Tasks Trace snapshot per tracepoint would avoid that, but a
+sys_enter or sys_exit registration could still sleep on the fault with
+tracepoints_mutex held, and every other probe registration and
+unregistration would queue behind it.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/map_kptr_race.c b/too=
-ls/testing/selftests/bpf/prog_tests/map_kptr_race.c
-> index 506ed55e85289..e6dd71c80a739 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/map_kptr_race.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/map_kptr_race.c
-> @@ -28,6 +28,22 @@ static int read_refs(struct map_kptr_race *skel)
->  	return skel->bss->num_of_refs;
->  }
-> =20
-> +static void wait_for_refs(struct map_kptr_race *skel)
-> +{
-> +	__u64 timeout =3D 5ULL * 1000 * 1000 * 1000;
-> +	__u64 start =3D get_time_ns();
-> +
-> +	/* At least one bpf_kfunc_call_test_release call is needed after
-> +	 * kfunc_test_release is attached, otherwise refs_settled
-> +	 * might never be set.
-> +	 */
+Keeping the iterator for faultable tracepoints removes the need for
+that wait, at the cost of an indirect call while the tracepoint has a
+single probe.
 
-[Severity: Low]
-This isn't a bug, but BPF code uses the modern kernel multi-line comment
-style with the opening /* on its own line.
-
-> +	read_refs(skel);
-> +	while (!READ_ONCE(skel->bss->refs_settled) &&
-> +	       get_time_ns() - start < timeout) {
-> +		usleep(1000);
-> +	}
-> +}
-
-[Severity: Low]
-Should wait_for_refs() return early if read_refs(skel) fails?
-
-read_refs() returns -1 when bpf_prog_test_run_opts() fails or count_ref()
-returns non-zero, without running bpf_kfunc_call_test_release().  Ignoring
-that return value lets the loop sleep for the full 5-second timeout before
-returning to the caller.
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/bpf/progs/map_kptr_race.c b/tools/te=
-sting/selftests/bpf/progs/map_kptr_race.c
-> index f6f136cd8f609..fafe4dc88b395 100644
-> --- a/tools/testing/selftests/bpf/progs/map_kptr_race.c
-> +++ b/tools/testing/selftests/bpf/progs/map_kptr_race.c
-
-[ ... ]
-
-> @@ -178,6 +179,14 @@ int BPF_PROG(sk_map_free, struct bpf_map *map)
->  	return 0;
->  }
-> =20
-> +SEC("fexit/bpf_kfunc_call_test_release")
-> +int BPF_PROG(kfunc_test_release, struct prog_test_ref_kfunc *p)
-> +{
-> +	if (p->cnt.refs.counter =3D=3D 1)
-> +		refs_settled =3D 1;
-> +	return 0;
-> +}
-
-[Severity: Low]
-Can wait_for_refs() miss the final 2 -> 1 transition and stall for the
-full 5-second timeout if an RCU softirq nests inside kfunc_test_release()?
-
-read_refs() invokes count_ref() via bpf_prog_run_pin_on_cpu(), which
-leaves softirqs enabled.  If one deferred release is still pending when
-kfunc_test_release() runs, a nested RCU softirq on the same CPU can drop
-the last reference while kfunc_test_release() is still on current->bpf_ctx:
-
-read_refs() -> count_ref()
-  bpf_kfunc_call_test_release()      (refs: 3 -> 2)
-  __bpf_prog_enter_recur()           (sets current->bpf_ctx)
-  kfunc_test_release()               (reads refs =3D=3D 2)
-  <softirq>
-    ... -> bpf_obj_free_fields()
-      bpf_kfunc_call_test_release()  (refs: 2 -> 1)
-      __bpf_prog_enter_recur()       <-- skipped, prog already in bpf_ctx
-  bpf_prog_exit_run_ctx()            (refs_settled remains 0)
-
-Because wait_for_refs() calls read_refs() only once before the loop,
-refs_settled stays 0 until the 5-second timeout expires.
-
-[Severity: Low]
-Is the kfunc_test_release fexit program needed here instead of polling
-read_refs(skel) directly in wait_for_refs()?
-
-Because test_sk_ls_leak() calls map_kptr_race__attach(skel), adding an
-auto-attachable fexit program also attaches it to skel in addition to the
-three manual attaches on watcher.  Polling read_refs(skel) in the existing
-timeout loop until it returns 2 or < 0 (similar to wait_for_map_release()
-in tools/testing/selftests/bpf/prog_tests/map_kptr.c) would avoid the
-extra fexit program, refs_settled flag, and attachment boilerplate, and
-also avoids the lost-notification race above.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204153138.3180=
-1-2-max@linux.ibm.com?part=3D1
+Thanks,
+Andrea
