@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796419548;
-	b=jvB7+iA28NTRMzerU8R0J4QirVfxC58MrFMUkSMiEO0J2R0DKnQ5Zy/jOftb9W+iyUYV
-	 znpJsD3uTuZz7yCJb6VYGsb+rGWSqLfDc0eYw+5yRi0FkXjLr9cVEb+1w0hcKXjUMxNSC
-	 cZNxzQ/MToFbY0wseaNs8zrMwPk27j2JW66jTsxs6Jls/WIk3d1OhgxpbJDGoP+63cEW5
-	 zCs9m7igr20X2VqhDLfoJwMm8jahECBMIunkeMr3kWqAdKFFMW0w3pTwv1Vhv/KSEwESL
-	 3Cw5UJgJGbbTLYRzcjDdubPlDcnifpRvMAPRL/WtRnq+4ln23e8ahWGEaYHfEJw10PA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796419548;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ZJV2n2CSVExb1IVC6iLI12yitOyXSHVbugedT+5yDFA=;
-	b=ngImHAg9wHFmCUAOr2hTn4mcahYtmh0MAKioWLHipOHA8LhHBx90fRRHWA58w7hlsJwE
-	 0eGKu/SqO69bcjD90rf4DJlt7+XGGZ9AHFmbPaXQ5U+ed+O+dSP8L12i1CE4dZqSrnUqZ
-	 FHguUemoZN9ZGi3OXHWLJ0tqCs9N8jDaX6eVD4fSeiAl68fPgtOXjnxKnq++0ozl1DxbJ
-	 xajBNF/wnOQ1AzsWX7JK4ADytDJ0ULYbv6VUih9AeUXNX3/SLvPk/KTziZqvl/MO26xfj
-	 w3BmtE5zLNq/Ca3YRYdreNGkgIRbGhdtcbx/UX7F4xHmoGUhNDA82QgOzLIUzM2drrQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AnuNTocF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.27
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796419618;
+	b=rrYd+NDrLeGndX/zFPCvTdKXQEt2rEy2vEAVV6dUHly9qm0YL3NzYeqrqvMZD72opvTL
+	 Iq2FZvgmvl4s+VXgPgSetvUsdrWw7ocI6M09UgrUvbj9mNLw9ijY31cFvDtBmHp8OB4HT
+	 8ZKLSU6h5oXafO5ChPdFKjGmi500x+VsrbTXkVFglc71+WcDNYnQf0FMdGtWkNmaDw3Mt
+	 WSSE/1kZYCdnZeauLco1E3zCk076hmByEudsQBJJXkVaMpGsK5Cl45r1j3AKJM0K+dZqM
+	 Gd0FKH6N2bXdqs7KYi/trf7BTZeq288HTyzHvIObM3qHhKvWLN25oU46zeDzsiB0o5A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796419618;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=/XaL/mFmdHtQ/j5DF931Q+Lceqd89i9cTvB5wQOCVKU=;
+	b=WUePsKUyZEUZlbvo6Ab8SrWi4qp1toByhEM378vSBenGe0ijtx7wuYVha/bePKNJxms+
+	 +kYntMYOlLmbw50v7PBpwDn86Z3pbaXVLE3nicdBquLkg0jEihcc0DxDGJFVUjtp2889I
+	 buRCykfoQUKGyIzkd0t76YA8dtNQWEdMKZR07wKw8I6bogbjGgFkGWmo4k2yByqMdDv4v
+	 dz8LOVWLQHeYAydOw65B21KTU1zUs8UKPkZVsb60QkZDbxkNgynbtKkW0Uf6nYvommXOA
+	 jG+OOjCGuAj4u2MerMTkSR6+zOhjAfyUSoIjMoRDyTQcrfGJFPAqsb4ua0qqB+dctFQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=1g4.org;
+	spf=pass smtp.mailfrom=1g4.org;
+	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=MlpmJ8P6;
+	arc=none smtp.remote-ip=79.135.106.27
+Received: from mail-10627.protonmail.ch (mail-10627.protonmail.ch [79.135.106.27])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E35606A32C
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 21:25:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4E35606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB2AC606A32D;
+	Fri,  4 Dec 2026 21:26:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB2AC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AnuNTocF
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b869ea8224so3230a12.0
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 13:25:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796419546; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pS5uR1kc/dqkLtAm6WYJC9jyjXvObEITZQgconC2+Fh/+hpJWxJzpsR4421W8rLsUV
-         Kymfs80RLorS+9TLLFQ75IRTo4HVfGTlL4mW36CH3CMHAWTSgudvsgLEsiD56cnXrLxw
-         6McueCW4s8POYZbVvRgd5qofUIoQBW/z2Cz8rRK4aDJUsMT0VxDuJ4yl9k1e4jLtxGGG
-         mnm1YRizV5QF4QOt4CQNp6r2F1N9QO3lrRJjpcjWgVnQLy+dudkFQGlO0z/fBKVqhsOk
-         34u2x/ZDSaINaLSvVLHCzj9aYnhEvqZmS+KmatCg+yho9X/uh4F6o3cvc/MBUlJHelBB
-         CXRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ZJV2n2CSVExb1IVC6iLI12yitOyXSHVbugedT+5yDFA=;
-        fh=5d7KkOJenJWcFh1l0i/4H50gRBeyL5hxLC+IB2mRpRE=;
-        b=k+8VtGqdVITH7jqv2PK5K/TBotFoPJToC6btL3IlCuVYSnPR/EcxKe9CX0IfAUkHvb
-         87NcPXx5q85WbHmy9axNdqXZiKX2oGw85EoSYNsZTJQc8OAyT+DBWB7JvY2cQyfwyDMe
-         LMOtaqTzCfjkEJueejylgRHMu/rdtxctd3y9UkK5mNCD7WpT7k8RIMikIcdP6PS3Pht/
-         UFePLLegdZtnEvEXI75tZxELRMdLCwfDWJQxTNts3iUplFqv681DRObS1OHZ1euwENiB
-         7ifpwQzUOZXASfrzggNfLkZTmsZDQ6xEUXEcVXbPZFt5lvv5HBlh9CiFHZv285gy1afy
-         Pe1A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796419546; x=1797024346; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZJV2n2CSVExb1IVC6iLI12yitOyXSHVbugedT+5yDFA=;
-        b=AnuNTocFtIit4eL45+wOcbn4LUFgu6i2gFthlZcTs73etJrvlotw/OX02Rc9LBwGIT
-         XoeeDEX72m8PL32rgThuhYsvLfiyJnpTYSOcyIgmbATXsgbSDn8gGA1Y00e1hGp3sgen
-         tW0PtNV8wv9u/shKU9rnrnr/PWqIhLJGZv+ZBSPHBTK02KL3vw9z4G3wVx1tWexMqPbZ
-         Ddki5K8RvOdVW03MXNcCM1hIjCEg7xu5CZNGewCXgKWMACkPLtUicZG3V90D8h1v9eYL
-         Bzv4WWKHYkHlAMwGqbevbKIuoPzSkB++Nt15n0Uam05SLYC24+EndRQzVmQ+STsAwV0m
-         qeiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796419546; x=1797024346;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZJV2n2CSVExb1IVC6iLI12yitOyXSHVbugedT+5yDFA=;
-        b=Iu4z2rBcfW6V7R5UPmOBqZUZ0wGcC8xiwshZOWNQBW/OdDeB+/hdGwluYlYXIx5Oay
-         H+Jk1Z0BGNcgETRQEr92nCB0PXCjTwBrnb8zJzoKjPToHpC6jdrTBmpzw7v35LKxKGyP
-         TR6ypZsMOMaybuhh0F+zY7OIEBzKl/9Gl+3fCvMpYojRrZl6L50XR0bxTf5v+WQyUFnI
-         tPfA9Ngv0ACY/ggSdo/SEiFD+FIqs+SYr0mmhPVGTZvFOdDttLqQzl2B+M1fWTkg7VgM
-         e9RhVbIWcwz064wr0CrPwvUS34iUKUHisdzzcaa4Me2RFyEKgPRftQKwZKYvwNcmR8/u
-         Uiqg==
-X-Forwarded-Encrypted: i=1; AL+hErHbRDP8DgEVDMObMaa/QReVSVsLR/3xH5SZAhNXZoSrGE8Fb17aB68E7o2T7xNp4loOkmY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGW5R9/BvnyyRZxxWT6bo3NQdetBogEroh73QHD48whHGD7AU+3
-	tyc1XN2IT2XY7ILAED5sW4/ynNluxUrAffUWOVvNvHAvoqFCdMgFgwrO4ZuK3YIZYDIUC2SDvPb
-	EOyvjVJblT3/FoiggKa9cIhxsQC7Suc/EhuYfzVwC
-X-Gm-Gg: AZFdTZeGjfiqwNg5f45Z29DvfV0O0+W1B2a8hf10kCsqmprioIj9qOnZ8w9SPEr/IQS
-	ZpWyykbNcI4pfZmmQtUbghX7R4/37aGJ7JZUu6DD2zAY4a5CK26S9BZ5oxpydXAcwIYWl8gDLUc
-	CFuPQz2o5pmjo+bvPFLErXc9Yd/e17dXlgMrUGP8v7f1IOIa+ibTHu55xFI5oTHOXrrkTapwRRH
-	1XjJDDaKUV7bwQhkbmtroh5efplFon9nHswMnqs93GxEcyN5FwQIJh3MUoe+jSG8WQs8ZBMFAfD
-	p8h7gnWLCgxMwJct2swPiVFClifkjwYCcZKRvcxwiMpv3sJH9BxXppviB4l7vXgB05+ErMb6Dz+
-	T/uZtxROOgw7WF/+RXUvd4JXODIQivPSfMPyx81MHOrH05n07MzNzyiUzSuI=
-X-Received: by 2002:a05:6402:c745:b0:6b1:b3bd:1576 with SMTP id
- 4fb4d7f45d1cf-6bcd92d392bmr10155a12.8.1796419545765; Fri, 04 Dec 2026
- 13:25:45 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=MlpmJ8P6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
+	s=protonmail; t=1796419614; x=1796678814;
+	bh=/XaL/mFmdHtQ/j5DF931Q+Lceqd89i9cTvB5wQOCVKU=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=MlpmJ8P6LiN0uTVVnOy+Ha5t0swUgwykl++WIU0UGYyr6ttoJC+UmnxEW0XHOSItz
+	 YbNiT+Q3/++pjJjhs4lgFYzwcZDH4Wvg36hEJmYwGXTTtiZKlv8WJ5nupG0DHz8Juq
+	 HYFRP13yHOBx2DOuB8/buJuOwYlcK6ULp68crHccsn0WYZzq/EArJVWoK9y1tmteLF
+	 Oth1hRCwnroGCBXxv04xaqvPOgPjMUSn/AUt9CxUpMX5OniTfSbp7LkMU9zJC4HPrk
+	 kfRK9Vc+sX0KgIEs/ytSl4dEbRDreKAjL9EKzyaWiRUu41mHLtAt1rFp8El8JX/pg2
+	 DPSWlUKFHgRvA==
+Date: Fri, 04 Dec 2026 21:26:50 +0000
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+From: Paul Moses <p@1g4.org>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, daniel@iogearbox.net, martin.lau@linux.dev, edumazet@kernel.org, ncardwell@google.com, kuniyu@google.com, jiayuan.chen@linux.dev
+Subject: Re: [PATCH bpf v2 0/3] tcp, bpf: fix CA state on open and the TCP_CONGESTION name check
+Message-ID: <0qI4bliEJoe1Gzuxoccq94xz28S015yDsjw2nfkjEAyABbd6OQ3d8MEGJ5WX6zuDQhbfOH2IxT36YERbqvYrlYwHeaRGXNsWeurXQahMGH0=@1g4.org>
+In-Reply-To: <DNC9500T7CFW.33DZ9BCBYWA12@gmail.com>
+References: <cover.1796374535.git.p@1g4.org> <DNC9500T7CFW.33DZ9BCBYWA12@gmail.com>
+Feedback-ID: 8253658:user:proton
+X-Pm-Message-ID: aa3cc7090c56aae00a069975502765f8962fae1b
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,55 +64,441 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796329894.git.tavip@google.com> <45de3e0b30489d345270cdc5c582218dc119cc31.1796329894.git.tavip@google.com>
- <CAHS8izP78r9EC8B0UQ3Q9gx=bZ3TEpget9Y8oyNdBeUQHvXYEg@mail.gmail.com>
-In-Reply-To: <CAHS8izP78r9EC8B0UQ3Q9gx=bZ3TEpget9Y8oyNdBeUQHvXYEg@mail.gmail.com>
-From: Octavian Purdila <tavip@google.com>
-Date: Fri, 4 Dec 2026 13:25:34 -0800
-X-Gm-Features: Aa3M54qfMZ8eIAQC6dFF93e3RZT0UBSy6CpudlVkCwQiQPsnhz8sNoOtSvTDstg
-Message-ID: <CAGWr4cSdm-=eJxmsZ4wRtJooXWb8RneutEGro3YAu_1Aa_0TpQ@mail.gmail.com>
-Subject: Re: [PATCH net 04/10] net: skbuff, skmsg, strparser: reject
- unreadable frags
-To: Mina Almasry <almasrymina@google.com>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Neal Cardwell <ncardwell@google.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
-	John Fastabend <john.fastabend@gmail.com>, Jakub Sitnicki <jakub@cloudflare.com>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, Sabrina Dubroca <sd@queasysnail.net>, 
-	Shuah Khan <shuah@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Kaiyuan Zhang <kaiyuanz@google.com>, 
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	Matteo Croce <mcroce@microsoft.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 10:59=E2=80=AFAM Mina Almasry <almasrymina@google.co=
-m> wrote:
->
-> On Thu, Dec 3, 2026 at 1:09=E2=80=AFPM Octavian Purdila <tavip@google.com=
-> wrote:
-> >
-> > Scatterlist and sockmap/strparser consumers assume skb fragments are
->
-> Is there a realistic path to get unreadable skbs in these code paths?
->
->
+> > Patch 2 needs Jiayuan's fix [2] so the clone hook runs after the
+> > child's CA state is cleared.
+>=20
+> It doesn't.
+> Without [2] the lsm prog can init a cc on the child before
+> tcp_ca_openreq_child() runs.
+> The reset drops that state without ->release().
+> cdg is the only in-tree cc with ->release(), and bpf_setsockopt()
+> refuses cdg. So there is nothing to free.
+> A bpf cc gets ->init() twice. That's all.
+> Patches 1 and 2 don't depend on [2]. The backports don't either.
+>=20
 
-Not sure how realistic it is, but with standard queue-based devmem RX
-(NETDEV_CMD_BIND_RX + flow steering) and a BPF sockmap program
-attached to the receiving socket:
- - BPF_SK_SKB_VERDICT redirect panics in skb_splice_from_iter() via
-__skb_send_sock()
- - BPF_SK_SKB_STREAM_PARSER (> MAX_MSG_FRAGS) livelocks
-sk_psock_backlog() retrying skb_linearize().
+Sorry, I should have been more clear why it's needed.
 
-Patch 8 covers the underlying helpers via KUnit, and I verified the
-sockmap crash/livelock on netdevsim.
+1. Listener selects ca_noswitch =E2=86=92 listener owns the only struct_ops=
+ map reference.
+2. Link and map fd are closed.
+3. Child inherits icsk_ca_ops =3D ca_noswitch but takes no reference.
+4. LSM hook switches child to cubic =E2=86=92 tcp_cleanup_congestion_contro=
+l() drops the
+   listener=E2=80=99s map reference.
+5. Map is freed.
+6. Listener close touches the dangling icsk_ca_ops
 
+Run /init as init process
+BPF_LSM_CGROUP attach ret=3D0 errno=3D22
+listener ca_noswitch ret=3D0 errno=3D22
+CA LINK/OBJ CLOSED
+connect ret=3D0 errno=3D22
+accept ret=3D5 errno=3D22
+CHILD_CC=3Dcubic
+sleep before listener close
+listener closed=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+BUG: KASAN: slab-use-after-free in tcp_cleanup_congestion_control+0xcc/0x17=
+0
 
-> --
-> Thanks,
-> Mina
+Read of size 8 at addr ffff000005bcdbb0 by task lsm_mapreg/55
+
+CPU: 0 UID: 0 PID: 55 Comm: lsm_mapreg Not tainted 7.4.0-rc5+ #13 PREEMPT=
+=20
+DONEHardware name: linux,dummy-virt (DT)
+Call trace:
+
+ show_stack+0x1c/0x30 (C)
+ __dump_stack+0x24/0x30
+ dump_stack_lvl+0x60/0x80
+ print_report+0xd4/0x248
+ kasan_report+0x88/0xc0
+ __asan_report_load8_noabort+0x1c/0x28
+ tcp_cleanup_congestion_control+0xcc/0x170
+ tcp_v4_destroy_sock+0x14c/0x410
+ inet_csk_destroy_sock+0x104/0x210
+ __tcp_close+0x77c/0x9e0
+ tcp_close+0x30/0xf8
+ inet_release+0x114/0x180
+ __sock_release+0x9c/0x1b8
+ sock_close+0x1c/0x30
+ __fput+0x140/0x3c0
+ fput_close_sync+0x94/0x1c0
+ __arm64_sys_close+0x7c/0xc8
+ do_el0_svc+0x134/0x1e0
+ el0_svc+0x40/0x100
+ el0t_64_sync_handler+0x40/0x100
+ el0t_64_sync+0x154/0x158
+
+Allocated by task 55:
+ kasan_save_track+0x3c/0x80
+ kasan_save_alloc_info+0x3c/0x48
+ __kasan_kmalloc+0x98/0xb0
+ __kmalloc_node_noprof+0x2e8/0x5f0
+ __bpf_map_area_alloc+0x80/0x188
+ bpf_map_area_alloc+0x18/0x28
+ bpf_struct_ops_map_alloc+0x1b8/0x580
+ map_create+0x610/0xfe8
+ __sys_bpf+0x190/0x538
+ __arm64_sys_bpf+0xd0/0xf0
+ do_el0_svc+0x134/0x1e0
+ el0_svc+0x40/0x100
+ el0t_64_sync_handler+0x40/0x100
+ el0t_64_sync+0x154/0x158
+
+Freed by task 41:
+ kasan_save_track+0x3c/0x80
+ kasan_save_free_info+0x50/0x68
+ __kasan_slab_free+0x90/0xc0
+ kfree+0x160/0x558
+ kvfree+0x34/0x48
+ bpf_map_area_free+0x14/0x28
+ __bpf_struct_ops_map_free+0x158/0x1b0
+ bpf_struct_ops_map_free+0x100/0x130
+ bpf_map_free+0x170/0x3f8
+ bpf_map_free_deferred+0x98/0xe0
+ process_scheduled_works+0x794/0xf80
+ worker_thread+0x660/0xa10
+ kthread+0x2ac/0x3b0
+ ret_from_fork+0x10/0x20
+
+Last potentially related work creation:
+ kasan_save_stack+0x3c/0x68
+ __kasan_record_aux_stack+0xbc/0xd0
+ kasan_record_aux_stack+0x10/0x18
+ insert_work+0x40/0x150
+ __queue_work+0x950/0xea0
+ queue_work_on+0x90/0xc8
+ bpf_map_free_in_work+0x100/0x120
+ bpf_map_free_rcu_gp+0x18/0x28
+ srcu_invoke_callbacks+0x22c/0x4d0
+ process_scheduled_works+0x794/0xf80
+ worker_thread+0x660/0xa10
+ kthread+0x2ac/0x3b0
+ ret_from_fork+0x10/0x20
+
+The buggy address belongs to the object at ffff000005bcd800
+ which belongs to the cache kmalloc-1k of size 1024
+The buggy address is located 944 bytes inside of
+ freed 1024-byte region [ffff000005bcd800, ffff000005bcdc00)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x45bc8
+head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+flags: 0x40(head|zone=3D0)
+page_type: f5(slab)
+raw: 0000000000000040 ffff0000048030c0 fffffdffc0315e10 fffffdffc0345010
+raw: 0000000000000000 00000000000a000a 00000000f5000000 0000000000000000
+head: 0000000000000040 ffff0000048030c0 fffffdffc0315e10 fffffdffc0345010
+head: 0000000000000000 00000000000a000a 00000000f5000000 0000000000000000
+head: 0000000000000003 fffffdffc016f201 00000000ffffffff 00000000ffffffff
+head: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000008
+page dumped because: kasan: bad access detected
+
+Memory state around the buggy address:
+ ffff000005bcda80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ ffff000005bcdb00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+>ffff000005bcdb80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                                     ^
+ ffff000005bcdc00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff000005bcdc80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+Disabling lock debugging due to kernel taint
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+BUG: KASAN: slab-use-after-free in bpf_map_put+0x2c/0x1a0
+Write of size 8 at addr ffff000005bcd918 by task lsm_mapreg/55
+
+CPU: 0 UID: 0 PID: 55 Comm: lsm_mapreg Tainted: G    B               7.4.0-=
+rc5+ #13 PREEMPT=20
+Tainted: [B]=3DBAD_PAGE
+Hardware name: linux,dummy-virt (DT)
+Call trace:
+ show_stack+0x1c/0x30 (C)
+ __dump_stack+0x24/0x30
+ dump_stack_lvl+0x60/0x80
+ print_report+0xd4/0x248
+ kasan_report+0x88/0xc0
+ kasan_check_range+0x174/0x1a8
+ __kasan_check_write+0x1c/0x28
+ bpf_map_put+0x2c/0x1a0
+ bpf_struct_ops_put+0x18/0x28
+ tcp_cleanup_congestion_control+0x108/0x170
+ tcp_v4_destroy_sock+0x14c/0x410
+ inet_csk_destroy_sock+0x104/0x210
+ __tcp_close+0x77c/0x9e0
+ tcp_close+0x30/0xf8
+ inet_release+0x114/0x180
+ __sock_release+0x9c/0x1b8
+ sock_close+0x1c/0x30
+ __fput+0x140/0x3c0
+ fput_close_sync+0x94/0x1c0
+ __arm64_sys_close+0x7c/0xc8
+ do_el0_svc+0x134/0x1e0
+ el0_svc+0x40/0x100
+ el0t_64_sync_handler+0x40/0x100
+ el0t_64_sync+0x154/0x158
+
+Allocated by task 55:
+ kasan_save_track+0x3c/0x80
+ kasan_save_alloc_info+0x3c/0x48
+ __kasan_kmalloc+0x98/0xb0
+ __kmalloc_node_noprof+0x2e8/0x5f0
+ __bpf_map_area_alloc+0x80/0x188
+ bpf_map_area_alloc+0x18/0x28
+ bpf_struct_ops_map_alloc+0x1b8/0x580
+ map_create+0x610/0xfe8
+ __sys_bpf+0x190/0x538
+ __arm64_sys_bpf+0xd0/0xf0
+ do_el0_svc+0x134/0x1e0
+ el0_svc+0x40/0x100
+ el0t_64_sync_handler+0x40/0x100
+ el0t_64_sync+0x154/0x158
+
+Freed by task 41:
+ kasan_save_track+0x3c/0x80
+ kasan_save_free_info+0x50/0x68
+ __kasan_slab_free+0x90/0xc0
+ kfree+0x160/0x558
+ kvfree+0x34/0x48
+ bpf_map_area_free+0x14/0x28
+ __bpf_struct_ops_map_free+0x158/0x1b0
+ bpf_struct_ops_map_free+0x100/0x130
+ bpf_map_free+0x170/0x3f8
+ bpf_map_free_deferred+0x98/0xe0
+ process_scheduled_works+0x794/0xf80
+ worker_thread+0x660/0xa10
+ kthread+0x2ac/0x3b0
+ ret_from_fork+0x10/0x20
+
+Last potentially related work creation:
+ kasan_save_stack+0x3c/0x68
+ __kasan_record_aux_stack+0xbc/0xd0
+ kasan_record_aux_stack+0x10/0x18
+ insert_work+0x40/0x150
+ __queue_work+0x950/0xea0
+ queue_work_on+0x90/0xc8
+ bpf_map_free_in_work+0x100/0x120
+ bpf_map_free_rcu_gp+0x18/0x28
+ srcu_invoke_callbacks+0x22c/0x4d0
+ process_scheduled_works+0x794/0xf80
+ worker_thread+0x660/0xa10
+ kthread+0x2ac/0x3b0
+ ret_from_fork+0x10/0x20
+
+The buggy address belongs to the object at ffff000005bcd800
+ which belongs to the cache kmalloc-1k of size 1024
+The buggy address is located 280 bytes inside of
+ freed 1024-byte region [ffff000005bcd800, ffff000005bcdc00)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x45bc8
+head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+flags: 0x40(head|zone=3D0)
+page_type: f5(slab)
+raw: 0000000000000040 ffff0000048030c0 fffffdffc0315e10 fffffdffc0345010
+raw: 0000000000000000 00000000000a000a 00000000f5000000 0000000000000000
+head: 0000000000000040 ffff0000048030c0 fffffdffc0315e10 fffffdffc0345010
+head: 0000000000000000 00000000000a000a 00000000f5000000 0000000000000000
+head: 0000000000000003 fffffdffc016f201 00000000ffffffff 00000000ffffffff
+head: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000008
+page dumped because: kasan: bad access detected
+
+Memory state around the buggy address:
+ ffff000005bcd800: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ ffff000005bcd880: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+>ffff000005bcd900: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                            ^
+ ffff000005bcd980: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ ffff000005bcda00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+LSM_MAPREG_EXIT=3D0
+ dump_stack_lvl+0x60/0x80
+ print_report+0xd4/0x248
+ kasan_report+0x88/0xc0
+ __asan_report_load8_noabort+0x1c/0x28
+ tcp_cleanup_congestion_control+0xcc/0x170
+ tcp_v4_destroy_sock+0x14c/0x410
+ inet_csk_destroy_sock+0x104/0x210
+ __tcp_close+0x77c/0x9e0
+ tcp_close+0x30/0xf8
+ inet_release+0x114/0x180
+ __sock_release+0x9c/0x1b8
+ sock_close+0x1c/0x30
+ __fput+0x140/0x3c0
+ fput_close_sync+0x94/0x1c0
+ __arm64_sys_close+0x7c/0xc8
+ do_el0_svc+0x134/0x1e0
+ el0_svc+0x40/0x100
+ el0t_64_sync_handler+0x40/0x100
+ el0t_64_sync+0x154/0x158
+
+Allocated by task 55:
+ kasan_save_track+0x3c/0x80
+ kasan_save_alloc_info+0x3c/0x48
+ __kasan_kmalloc+0x98/0xb0
+ __kmalloc_node_noprof+0x2e8/0x5f0
+ __bpf_map_area_alloc+0x80/0x188
+ bpf_map_area_alloc+0x18/0x28
+ bpf_struct_ops_map_alloc+0x1b8/0x580
+ map_create+0x610/0xfe8
+ __sys_bpf+0x190/0x538
+ __arm64_sys_bpf+0xd0/0xf0
+ do_el0_svc+0x134/0x1e0
+ el0_svc+0x40/0x100
+ el0t_64_sync_handler+0x40/0x100
+ el0t_64_sync+0x154/0x158
+
+Freed by task 41:
+ kasan_save_track+0x3c/0x80
+ kasan_save_free_info+0x50/0x68
+ __kasan_slab_free+0x90/0xc0
+ kfree+0x160/0x558
+ kvfree+0x34/0x48
+ bpf_map_area_free+0x14/0x28
+ __bpf_struct_ops_map_free+0x158/0x1b0
+ bpf_struct_ops_map_free+0x100/0x130
+ bpf_map_free+0x170/0x3f8
+ bpf_map_free_deferred+0x98/0xe0
+ process_scheduled_works+0x794/0xf80
+ worker_thread+0x660/0xa10
+ kthread+0x2ac/0x3b0
+ ret_from_fork+0x10/0x20
+
+Last potentially related work creation:
+ kasan_save_stack+0x3c/0x68
+ __kasan_record_aux_stack+0xbc/0xd0
+ kasan_record_aux_stack+0x10/0x18
+ insert_work+0x40/0x150
+ __queue_work+0x950/0xea0
+ queue_work_on+0x90/0xc8
+ bpf_map_free_in_work+0x100/0x120
+ bpf_map_free_rcu_gp+0x18/0x28
+ srcu_invoke_callbacks+0x22c/0x4d0
+ process_scheduled_works+0x794/0xf80
+ worker_thread+0x660/0xa10
+ kthread+0x2ac/0x3b0
+ ret_from_fork+0x10/0x20
+
+The buggy address belongs to the object at ffff000005bcd800
+ which belongs to the cache kmalloc-1k of size 1024
+The buggy address is located 944 bytes inside of
+ freed 1024-byte region [ffff000005bcd800, ffff000005bcdc00)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x45bc8
+head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+flags: 0x40(head|zone=3D0)
+page_type: f5(slab)
+raw: 0000000000000040 ffff0000048030c0 fffffdffc0315e10 fffffdffc0345010
+raw: 0000000000000000 00000000000a000a 00000000f5000000 0000000000000000
+head: 0000000000000040 ffff0000048030c0 fffffdffc0315e10 fffffdffc0345010
+head: 0000000000000000 00000000000a000a 00000000f5000000 0000000000000000
+head: 0000000000000003 fffffdffc016f201 00000000ffffffff 00000000ffffffff
+head: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000008
+page dumped because: kasan: bad access detected
+
+Memory state around the buggy address:
+ ffff000005bcda80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ ffff000005bcdb00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+>ffff000005bcdb80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                                     ^
+ ffff000005bcdc00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff000005bcdc80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+Disabling lock debugging due to kernel taint
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+BUG: KASAN: slab-use-after-free in bpf_map_put+0x2c/0x1a0
+Write of size 8 at addr ffff000005bcd918 by task lsm_mapreg/55
+
+CPU: 0 UID: 0 PID: 55 Comm: lsm_mapreg Tainted: G    B               7.4.0-=
+rc5+ #13 PREEMPT=20
+Tainted: [B]=3DBAD_PAGE
+Hardware name: linux,dummy-virt (DT)
+Call trace:
+ show_stack+0x1c/0x30 (C)
+ __dump_stack+0x24/0x30
+ dump_stack_lvl+0x60/0x80
+ print_report+0xd4/0x248
+ kasan_report+0x88/0xc0
+ kasan_check_range+0x174/0x1a8
+ __kasan_check_write+0x1c/0x28
+ bpf_map_put+0x2c/0x1a0
+ bpf_struct_ops_put+0x18/0x28
+ tcp_cleanup_congestion_control+0x108/0x170
+ tcp_v4_destroy_sock+0x14c/0x410
+ inet_csk_destroy_sock+0x104/0x210
+ __tcp_close+0x77c/0x9e0
+ tcp_close+0x30/0xf8
+ inet_release+0x114/0x180
+ __sock_release+0x9c/0x1b8
+ sock_close+0x1c/0x30
+ __fput+0x140/0x3c0
+ fput_close_sync+0x94/0x1c0
+ __arm64_sys_close+0x7c/0xc8
+ do_el0_svc+0x134/0x1e0
+ el0_svc+0x40/0x100
+ el0t_64_sync_handler+0x40/0x100
+ el0t_64_sync+0x154/0x158
+
+Allocated by task 55:
+ kasan_save_track+0x3c/0x80
+ kasan_save_alloc_info+0x3c/0x48
+ __kasan_kmalloc+0x98/0xb0
+ __kmalloc_node_noprof+0x2e8/0x5f0
+ __bpf_map_area_alloc+0x80/0x188
+ bpf_map_area_alloc+0x18/0x28
+ bpf_struct_ops_map_alloc+0x1b8/0x580
+ map_create+0x610/0xfe8
+ __sys_bpf+0x190/0x538
+ __arm64_sys_bpf+0xd0/0xf0
+ do_el0_svc+0x134/0x1e0
+ el0_svc+0x40/0x100
+ el0t_64_sync_handler+0x40/0x100
+ el0t_64_sync+0x154/0x158
+
+Freed by task 41:
+ kasan_save_track+0x3c/0x80
+ kasan_save_free_info+0x50/0x68
+ __kasan_slab_free+0x90/0xc0
+ kfree+0x160/0x558
+ kvfree+0x34/0x48
+ bpf_map_area_free+0x14/0x28
+ __bpf_struct_ops_map_free+0x158/0x1b0
+ bpf_struct_ops_map_free+0x100/0x130
+ bpf_map_free+0x170/0x3f8
+ bpf_map_free_deferred+0x98/0xe0
+ process_scheduled_works+0x794/0xf80
+ worker_thread+0x660/0xa10
+ kthread+0x2ac/0x3b0
+ ret_from_fork+0x10/0x20
+
+Last potentially related work creation:
+ kasan_save_stack+0x3c/0x68
+ __kasan_record_aux_stack+0xbc/0xd0
+ kasan_record_aux_stack+0x10/0x18
+ insert_work+0x40/0x150
+ __queue_work+0x950/0xea0
+ queue_work_on+0x90/0xc8
+ bpf_map_free_in_work+0x100/0x120
+ bpf_map_free_rcu_gp+0x18/0x28
+ srcu_invoke_callbacks+0x22c/0x4d0
+ process_scheduled_works+0x794/0xf80
+ worker_thread+0x660/0xa10
+ kthread+0x2ac/0x3b0
+ ret_from_fork+0x10/0x20
+
