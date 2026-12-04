@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417527;
-	b=XGnER+uoKEgMBBuwWLciUUnhA13NtWwCnoqP5tvOOqKmXEks7e/Vp/l20CP8jAdbmk6o
-	 U0B427F6qkLVWP9IbhNF1br1vBY/ukfR1QNZmBV68Gew7Qmr6bIlYtW/TA+oA9yXDU8Br
-	 327dqaFnfAMiHc8BDxTVU7AzKrIzzlEr9pYHP0NS7Wm4uOvdYXRdjp2tahE73G4K4xXpT
-	 Gqwn4H2BblD2sZqQylaZLTWxj7N9usTY2Q0ZnoKmQduQCEb8vr7P7E7hi/2qbbtJCL+i+
-	 2pMSBcx/GVg6RRgx1oPm5XjUoNjrj++rhwk3rzVgGP5sTBa16G24HiFKPFXNg3sqkeQ==
+	t=1796418297;
+	b=X8ZX09ux4hLBe1hHUGkft9z9q5rajG67bwZ5fe+25JLduOopGXqstYeS7roGWj3szosk
+	 bAwAZXYETzyMXKsErtAIaY7ZqCU+TpUbyz+2REvlyatKSFXlEHqu8zUj5rLV/ROmuE3IA
+	 7+QZzWxzDW6sNtcuZ4DsnJ6Jao6qF0sbd33a7Ec3x0VCqjzx/Um844/PA0+ASVyom75zE
+	 aoa2st7ma31V1Y2aQJiW8haO3lNh1kpOLZ1TgYeT7FCEdPIIuP/qRRFk4ATw+/6Pz/pT4
+	 KZ93CEnxONWDO5P47oCb2DhtqA5r/9dO5tQ59rR5onOlCV5q5mVW46gt82E3WW2R1cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417527;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ni00pmwZ1pvuIwOgpjMq5n0tt7eewAmwdo4STKlX/U0=;
-	b=PDUwOxjFC4j46QgJ6ht6VPvnAYInrpTgu8WaeUX7JO0y3NdsZBY9qmyQlFQU4M41Rqbt
-	 vqCB9Ix51+B6niQu5GPjBf7zvcOYSRgb1hZZwjcM5qtFM7z8sE9/P7ppDaTNsmjY1vfe8
-	 EdCwFP687p5y54KZtNJTEw16DXzaTBXoqoYDiaf3nOQ4Q4216FXJAut3pXB8lBlMVfyZs
-	 HWgkftvjQLtjLKx9+DRBeCMud2qJXeKP3IFbvXxspy8x7MFjOW7FVlHhYUX8hOgWoI0Eg
-	 9x9hMAwyi8PNUBucqHRsQtMjWMzVspFen8EcEMKbaGZnd07ytz8sr0qwHqDQiQCqLYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418297;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=WX2T7InjrSW7Ibwrtae9AEohU+dA4LMlZ8VwDM5eEKg=;
+	b=km9NfTSz1fihrc+kIEXcKWRc2zS18V0OuYElrjx7B2TgxZI+3B2esedR7Xblf+0zcNYd
+	 +ymtNtSB5d4ZUiWbtpxx2zXLbu6D85Jwf/GX1RdGwXv6/XPhvve/ANmuCWppg+1A3P2JM
+	 06XOsUOYYcTsmd+o/HmSxt4JqIrxuPfSF7D46nlBIjQJQvnlen1A5IlAVRiw+EnvL/LWI
+	 JqGk92KfXCsEqzxf9HSlIylPany3xv9fxXEAT3FlytRdn27rP0niOFYlKUA6GS1W10KJG
+	 8+G50MWCvmPwI4eI0MNspG0SEWl3jYXTao5njOXzjRQ5y7bc4mGwBrUNOco+2fdS1aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdKdG5ql;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oCnMx6ni;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD23606A32F;
-	Fri,  4 Dec 2026 20:52:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C10606A322
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 21:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38C10606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdKdG5ql
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77AC81F00A10;
-	Fri,  4 Dec 2026 20:52:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796417527;
-	bh=ni00pmwZ1pvuIwOgpjMq5n0tt7eewAmwdo4STKlX/U0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SdKdG5qld9hWqFLDK1Yvet1JiJDcUMpFlOjNMehEZEbYTKMpBXG1XiV03OE0E6mAu
-	 eqeqzW0dEi8Fp4/eg4o3yBaTjmD4mVXUNviqrD+HYxbXFpBpDOaeKbthNFwbGDLbT1
-	 PbcdU8zla7iasWOU6PyjHHF11ntX6ms+HbfZUnQh2KnMdCFvffInYXKxd1Grcln52D
-	 B58jgidwN7/O0i+U1dKyAqyJcNByw1fbWv5+DxEzW+Q+/zZwEm+5rA82MRwlRPAekM
-	 Q/M4WIJm/QVmUHUcLekTlEhKqesancQ2+wTwAeJWU/MYRI22m0em7f4VGoGCyOgCX7
-	 k6g4O3ZmKk7SA==
-Message-ID: <sashiko-outbox-250642@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/4] selftests/hid: test a device event on a refused
- report descriptor
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yassine Ouamer" <yassine.ouamer@proton.me>
-Cc: linux-input@vger.kernel.org, bpf@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261204-hid-bpf-event-buffer-v2-2-188e8e960231@proton.me>
-References: <20261204-hid-bpf-event-buffer-v2-0-188e8e960231@proton.me>
- <20261204-hid-bpf-event-buffer-v2-2-188e8e960231@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 20:52:07 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oCnMx6ni
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce12ecc2af9so242859a12.1
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 13:04:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796418296; x=1797023096; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WX2T7InjrSW7Ibwrtae9AEohU+dA4LMlZ8VwDM5eEKg=;
+        b=oCnMx6nivH9paVLU23TCV0MS0N2eohfAw48jVg9GDZkxlZKK9dzyICuW3zAUziEkqe
+         8FTaB0pW9tCNfVwsMFYNcMGsyB5xXIqUvpChouSi2XIhmNrghrZNhJq+WFEv+wfFQBxv
+         VTQkDRmIfywMaEm4M7QacUSg0BsSUgWvB/ttNx/sYh9Acb4rlCh2ZPfQbKEqBhXBJhK4
+         TrH6P2lfwm3ZTILNZA3kZ/mDTpHxYyw8HIdFaVXEu33MXkKY8q4KelRFi6ZwdhQQLsN8
+         rGbT+LivybMD+J1dXGTjj1g11GIkghmMZY3e4UbeCcMWptwjcf/5Jl1mqC/iX8ygQUmS
+         3jiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796418296; x=1797023096;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WX2T7InjrSW7Ibwrtae9AEohU+dA4LMlZ8VwDM5eEKg=;
+        b=Mmwcj4inyVOloUFxwlA91Ha/xTht9DlOTihmzMdVcJV1mCxewEUBvM2G6YqfkaEDv/
+         f5aKpO4yh4u+3OS27yUFsrLf9tJS137JFW/7r8HNgP1lcK7P1pKnG+sqIeN869f52m/g
+         IR/Z0lzn/N0QV3Qb6Mb4u7XEq2ppEvYTTtoTmSY/0bGzDUfRWCnbsd8oC5OCXcqcdlTP
+         2iCHhZCVbCoT8rlxaR/jhiCF+Ts+a1ZB6V3CPVpTQyFku4Sf3QGnTe/L/aqpmPXdSHWt
+         yCVPZGvLcl3paq+4mFxcVnufYl7yagN4jwfFeGe8nC2mKZXWD1tolijLWtQav4PBkCHV
+         BFmw==
+X-Forwarded-Encrypted: i=1; AL+hErFgpyhVcNbgIGDoK5Ay1wo4pnKShDFQAspEXmsxNLR1uiscXfhE6nWWAc20b3gxEharhGo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtp/NmVcHVZk9FXMKZzQ0dVnt9Ot/CqVDPI+wrhdVVEqLgWH8f
+	F8zxz52LiCPcd1SkFIwg8K+UFJDL0wXlPTCLbHKpc8dc104azG0LxkqB
+X-Gm-Gg: AZFdTZcxQKCQnYoY7hnAVeqvt6p5BFb2oJ1aoW4ABfYF1YhxyeGv584ruNvaAgDRFF+
+	dQVtLikusU4ctfCKrACLgJY3FXWei15qeaF63TVtX6Jhdpov6HyzdGMln1iosY5oJhzgDHPymCV
+	7ZUvUL1CaPK/NETEHGP4B/8jtpPskDCkKh0wahbAeQBiNN2/sYoftD0/dGLkKBeC/BffgbByJij
+	Ip22whTNozyeaHNh9yx7yOLHtR3useM21IrA/20rV5Pd/gjjIa79EuktlHLb1po5h75p9bSHdpp
+	qFuSB3g/Kwnr43RDnZrRfkTBrxmEVjlyyD4C0gM73ZR1TyTpEqCanlEyHYJhXJgVbhEs5uNd2E7
+	Y1lLMVr/+YMIhMfBuHyiT6i3oOzIG5yfADqJCzSvkCxfbW0voeYzqe/kXev+/1FKWfHCsg07ndn
+	FCQI9CgfdxLsCm4b0ZkpbSVEF28+2133btGNBw0n6YCIjVNAqlyTElGJ2NYsF/lfFK3i7mMF8Ia
+	yyMLDy0aoxzm5nZQOthHIyMIOYRyrhcttXP9w81oZdAVaI/pZ+7PxU79ejcKHgJxjiSTJYuahbY
+	Fug3Ff8o2WLIlYN8kvX2P7/ozNZLDuwxCSTwxgVvmll4pRUQqwVP5MIsnH+thpuNP8EqMdZSv8s
+	dQoL/D5q5tVYqQkCriCMsO8d1AN10zUXsiQ==
+X-Received: by 2002:a17:90b:4c02:b0:3b5:32db:130 with SMTP id 98e67ed59e1d1-3b5e0619bd3mr1763928a91.13.1796418296281;
+        Fri, 04 Dec 2026 13:04:56 -0800 (PST)
+Received: from localhost ([153.61.198.241])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65000sm11003014a91.11.2026.12.04.13.04.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 13:04:55 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 21:04:55 +0000
+Message-Id: <DNC9500T7CFW.33DZ9BCBYWA12@gmail.com>
+Cc: <netdev@vger.kernel.org>, <daniel@iogearbox.net>,
+ <martin.lau@linux.dev>, <edumazet@kernel.org>, <ncardwell@google.com>,
+ <kuniyu@google.com>, <jiayuan.chen@linux.dev>
+Subject: Re: [PATCH bpf v2 0/3] tcp, bpf: fix CA state on open and the
+ TCP_CONGESTION name check
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Paul Moses" <p@1g4.org>, <bpf@vger.kernel.org>
+In-Reply-To: <cover.1796374535.git.p@1g4.org>
+References: <cover.1796374535.git.p@1g4.org>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,170 +101,42 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Low] selftests/hid: double pthread_join() in FIXTURE_TEARDOWN() on
-  test failure
-- [Low] selftests/hid: race between uhid device_add() and
-  LOAD_PROGRAMS()
-- [Low] selftests/hid: fixture misuse and early-fail double
-  pthread_join()
-- [Low] selftests/hid: hid_refused_event() duplicates hid_first_event()
---
+On Fri, Dec 04, 2026 at 01:01 AM Paul Moses <p@1g4.org> wrote:
+> Patches 1 and 2 fix the cases Alexei reported [1]: stale CA state
+> when a route changes the algorithm or a child inherits the listener's
+> private state. Patch 3 uses the same name for the CDG check and lookup.
 
-commit 24965259c6874c1e527e7846a0a8da3ce17f15d1
-Author: Yassine Ouamer <yassine.ouamer@proton.me>
+tcp fixes go via net tree.
+Patch 1 fixes a tcp bug. bpf is not needed to hit it.
+Use setsockopt("vegas") instead of bpf_cc in the sequence from [1].
+tcp_vegas_init() sets minRTT and baseRTT to 0x7fffffff.
+They are at offsets 16 and 20 of icsk_ca_priv.
+cdg keeps ca->gradients there.
+tcp_init_transfer() skips tcp_cdg_init(), so tcp_cdg_grad() and
+tcp_cdg_release() see ca->gradients == 0x7fffffff7fffffff.
 
-selftests/hid: test a device event on a refused report descriptor
+> Patch 2 needs Jiayuan's fix [2] so the clone hook runs after the
+> child's CA state is cleared.
 
-This commit adds a HID-BPF selftest that creates a uhid device with a
-report descriptor refused by the HID core, attaches a struct_ops program
-with both a report descriptor fixup and a hid_device_event hook, and
-verifies that an injected event is seen and modified by the program.
+It doesn't.
+Without [2] the lsm prog can init a cc on the child before
+tcp_ca_openreq_child() runs.
+The reset drops that state without ->release().
+cdg is the only in-tree cc with ->release(), and bpf_setsockopt()
+refuses cdg. So there is nothing to free.
+A bpf cc gets ->init() twice. That's all.
+Patches 1 and 2 don't depend on [2]. The backports don't either.
 
-> diff --git a/tools/testing/selftests/hid/hid_bpf.c b/tools/testing/selfte=
-sts/hid/hid_bpf.c
-> index 8c41ebfb85e42..568d84e0eeaa5 100644
-> --- a/tools/testing/selftests/hid/hid_bpf.c
-> +++ b/tools/testing/selftests/hid/hid_bpf.c
-> @@ -1010,6 +1010,79 @@ TEST_F(hid_bpf, test_rdesc_fixup_change_uniq_name_=
-phys)
+> I left the callback issue [3] out after reading more historical context.
 
-[ ... ]
+In [3] you asked whether bpf_setsockopt(TCP_CONGESTION) can be limited
+to .init.
+No. It doesn't help.
+.init of a bpf cc can write icsk_ca_priv after bpf_setsockopt() returns.
 
-> +TEST_F(hid_bpf, test_rdesc_fixup_refused_device_event)
-> +{
-> +	const struct test_program progs[] =3D {
-> +		{ .name =3D "hid_rdesc_fixup_refused" },
-> +	};
-> +	__u8 buf[MAX_BUF_SIZE] =3D {0};
-> +	void *uhid_err;
-> +	int err;
-> +
-> +	if (variant->rdesc !=3D rdesc)
-> +		SKIP(return, "not compatible report descriptor");
-> +
-> +	/*
-> +	 * The fixture's device replaced with one the kernel refuses. It starts
-> +	 * only once the program fixed its descriptor, so the uhid events are
-> +	 * listened to after that.
-> +	 */
-> +	uhid_destroy(_metadata, &self->hid);
-> +	pthread_join(self->hid.tid, &uhid_err);
-> +	close(self->hid.uhid_fd);
-> +	self->hid.pid =3D 0x0a37;
+Pls resend patches 1 and 2 as [PATCH net].
+Pls resend patch 3 alone as [PATCH bpf v3]. It doesn't depend on them.
 
-[Severity: Low]
-Should this test use its own fixture instead of reusing hid_bpf?
-
-Neither hid_bpf variant uses variant->rdesc here: unnumbered emits a
-spurious skip, and numbered creates a throwaway uhid device only to tear
-it down and open-code device creation.  Hardcoding 0x0a37 also collides
-with the product ID already used in tools/testing/selftests/hid/hidraw.c.
-A dedicated fixture or helper for creating a uhid device without starting
-the listener would avoid the throwaway setup, skip, and ID collision.
-
-> +	self->hid.uhid_fd =3D open("/dev/uhid", O_RDWR | O_CLOEXEC);
-> +	ASSERT_GE(self->hid.uhid_fd, 0) TH_LOG("open uhid-cdev failed");
-
-[Severity: Low]
-Can an assertion failure before uhid_start_listener() trigger a double
-pthread_join() in FIXTURE_TEARDOWN(hid_bpf)?
-
-pthread_join(self->hid.tid, &uhid_err) has already joined the fixture's
-listener thread, but self->hid.tid still holds that thread ID until
-uhid_start_listener() overwrites it.  If any assertion fails in between
-(such as open() or LOAD_PROGRAMS()), kselftest_harness __bail() invokes
-FIXTURE_TEARDOWN(hid_bpf), which unconditionally calls uhid_destroy() and
-pthread_join(self->hid.tid, &uhid_err) a second time, risking a crash or
-hang in teardown (and writing to fd -1 if open() failed) that masks the
-original failure.
-
-> +	err =3D uhid_create(_metadata, self->hid.uhid_fd, self->hid.dev_id, sel=
-f->hid.bus,
-> +			  self->hid.vid, self->hid.pid, refused_rdesc, sizeof(refused_rdesc));
-> +	ASSERT_OK(err) TH_LOG("create uhid device failed");
-> +	self->hid.hid_id =3D get_hid_id(&self->hid);
-> +	ASSERT_GT(self->hid.hid_id, 0) TH_LOG("Could not locate uhid device id"=
-);
-> +
-> +	LOAD_PROGRAMS(progs);
-> +
-> +	err =3D uhid_start_listener(_metadata, &self->hid.tid, self->hid.uhid_f=
-d);
-
-[Severity: Low]
-Can LOAD_PROGRAMS(progs) race with asynchronous uhid device registration?
-
-uhid_create() schedules uhid_device_add_worker() on system_wq and returns
-immediately.  Unlike setup_uhid(), which waits for UHID_START first, this
-test proceeds straight from get_hid_id() into LOAD_PROGRAMS(progs) as soon
-as the sysfs uevent file appears, before device_add() finishes:
-
-test thread                       kworker (uhid_device_add_worker)
-uhid_create() -> UHID_CREATE2
-                                  hid_add_device() -> device_add()
-                                    kobject_add()
-                                    device_create_file(...uevent)
-get_hid_id() (reads uevent)
-LOAD_PROGRAMS(progs)
-  bpf_map__attach_struct_ops()
-    hid_bpf_reg()
-      hid_get_device()
-        bus_find_device()         <-- -EINVAL, not on bus yet
-                                    bus_add_device()
-                                    dev_set_ready_to_probe()
-                                    bus_probe_device()
-
-If hid_bpf_reg() runs between bus_add_device() and
-dev_set_ready_to_probe(), hid_bpf_reconnect() hits -EPROBE_DEFER and
-open_hidraw() can time out before the hidraw node appears.  If it sets
-rdesc_ops before bus_probe_device(), the initial probe plus reprobe can
-queue UHID_START, UHID_STOP, UHID_START, causing uhid_event() to set
-uhid_stopped and exit the listener thread prematurely once
-uhid_start_listener() starts.
-
-> diff --git a/tools/testing/selftests/hid/progs/hid.c b/tools/testing/self=
-tests/hid/progs/hid.c
-> index 48aa8088cc53e..88aa122f4d94f 100644
-> --- a/tools/testing/selftests/hid/progs/hid.c
-> +++ b/tools/testing/selftests/hid/progs/hid.c
-> @@ -639,3 +639,56 @@ SEC(".struct_ops.link")
-
-[ ... ]
-
-> +SEC("?struct_ops/hid_device_event")
-> +int BPF_PROG(hid_refused_event, struct hid_bpf_ctx *hid_ctx, enum hid_re=
-port_type type)
-> +{
-> +	__u8 *rw_data =3D hid_bpf_get_data(hid_ctx, 0 /* offset */, 3 /* size *=
-/);
-> +
-> +	if (!rw_data)
-> +		return 0; /* EPERM check */
-> +
-> +	callback_check =3D rw_data[1];
-> +
-> +	rw_data[2] =3D rw_data[1] + 5;
-> +
-> +	return hid_ctx->size;
-> +}
-> +
-> +SEC(".struct_ops.link")
-> +struct hid_bpf_ops rdesc_fixup_refused =3D {
-> +	.hid_rdesc_fixup =3D (void *)hid_rdesc_fixup_refused,
-> +	.hid_device_event =3D (void *)hid_refused_event,
-> +};
-
-[Severity: Low]
-Can rdesc_fixup_refused reuse hid_first_event instead of adding
-hid_refused_event?
-
-hid_refused_event() is identical to the existing hid_first_event() in this
-file, and libbpf supports referencing the same struct_ops program from
-multiple .struct_ops.link maps.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-hid-bpf-ev=
-ent-buffer-v2-0-188e8e960231@proton.me?part=3D2
+pw-bot: cr
