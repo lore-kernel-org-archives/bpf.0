@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417054;
-	b=SGCKQHj+VvrsH9FpU9EoFCmX4q4GMNDqLb1zvH86L9IvANsvYEgdFAA7bdAdG2RgJd8m
-	 GeLlcze/jTFrls79s2WHMry+CUwIP88qVF1KZUNzGJMZcCBxHcV3ypNu9+eIxgw1/wq/P
-	 WuPCaRbVJpwdnpd/AmIR8V2BhMthX9zi2r056ru2t5/2GYAl6kfu25bLRNdiQUvA6B4uF
-	 N8dt5Mkbx4nzCinY6e7qb6X6hIhRo4QE+1KRCgpKw3uAYXmgYAhERLSUWz2hffDCok5HW
-	 rGo/VxwpAesu+3SeW8HCIwTQbAvt5uVRQtq+h/xqk7XHApm52E/QRhbMyHXDGC7J4Yw==
+	t=1796417055;
+	b=2+IsJyZaZDvOMa1pC/n16m+aH9GFUThuOiNA2HGBYWvdz9EITmZEsdpgl3celDju6tX5
+	 qF/LN2D3qbeTXe5DowtOJ8qut5RBZKjtCK31LXqiA8QETd6iL8HdbnloarVzH/bMXywPU
+	 RA84irvMyMil9Lv3ekskKUFVsdrdmOtY3E8XVcdBjbQh86RgCFLgmtiOnSG7YglpyzxXY
+	 33TgY0WX+Pez3luxDFFu3aonBNFWjmXsg/9ZJ6dWDTHtw4vvoZYeYIc9JQw6Tg8uMLK7x
+	 BtzL52Trwigsqtv2vYOL2LDSfvimO5/40EStVNgK4l0YL4qlU4tM9X0HZJc9tbT8Nlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417055;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LmQ1hX3XofCVfP2zyF8j/eqJ8BoCGKetGjQDfdJazNA=;
-	b=VZ5Yov4aiaRIaOCD7/UCUrPa6rqO2idIKA4LzMxox7L8vyrfeZ99PTA8a0hiDBMdYkaa
-	 BUVeXNBOT+PX3rQ1IaUPS0cRNDilUtuWt5px8pxpskRcqoOZ1oAnfd+oVzFxcAdrbaBQz
-	 XPCJuimcF7VDYAXS6hd8XXyaWcUEtgxYPxKL1UronDzKg8qW4NknOQ0tuFpdoraR7TFbm
-	 LBz8pVz1T6nmOIZBGIhdvtYxrFj3nRIATneU0HndeZHR2f3t/Piq1SNwZrrW65+0C/6W/
-	 KSwujZ4/tB+IHGcZdpBRM7b0beVlKxCKndzwfmusYZXh2b+VfFBhny2ZPYm6kytuP5g==
+	bh=33W79eZLBesPdTSzxJIrjwMmy72Q8Hv+SWIymRVNmhM=;
+	b=bxF2niFLF5pf/jRTxDBGdTT99kFnIV3KlQQa8DUcsW7FQQCFLdD0B1ZbHHIstopOD0QU
+	 WfQeaEzJlX7X09mfNj6GCiLy8qOAgfXk/i2Lsu9bNZr/32S2V7f5tEGNi9nlLThrj2HSD
+	 PfoD/APlooJgUOZj1Ir1mwA7xPKvVT5BUMCRsV8AReacAK0XekrKL5AYGpsecykltgC0k
+	 KVmiFj6ybJs+rjhaCflo91MvKCIUy5CUCWr2fhkmL/NhqsV96/F9uNxJRY820nyF8qSVC
+	 bRehMEwhYB31BULaeyFfR4ot2AHTCaRRxRaFhps6azaIkSDpFr9a3q2pOs0vkbTkwTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sNV9Nb+m;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TaXsJiG9;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2EC4606A6B2
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 20:44:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2EC4606A6B2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7DB660A2602
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 20:44:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7DB660A2602
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sNV9Nb+m
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so1203906f8f.0
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 12:44:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TaXsJiG9
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a9be758734so1166477f8f.1
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 12:44:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796417052; x=1797021852; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796417053; x=1797021853; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LmQ1hX3XofCVfP2zyF8j/eqJ8BoCGKetGjQDfdJazNA=;
-        b=sNV9Nb+mArw5CXXu9ESVKeagfp9ZDV6e5W0rUW38DNSu+EE/PNSVWuUKcMsNXeeiWa
-         ksm4jIrtgoSnIV4E/uLhvlEPybf4QhEtsbK5WQq+jsF7UVi8O0Zxnk34Dk1X7Q9s+IlD
-         NWfEa0fQhWppBGnwZoSN0zTYmSWcyXjeX1ktlN5PjtSAa3hB3vTkYwNl8B71563ZvAx+
-         4fYDtezPUYlgBd1HMxYrWbKixN8BNWQ+EFXnVYW6bhb9dqQxA9LE4rCylz3N4L3kzNFH
-         smY5HToDMkCQleE3qD3EwRKrFgqcME/X60+GaOQxy2zkRty1DOcVbhO2TjScDTDaZPZi
-         n+mw==
+        bh=33W79eZLBesPdTSzxJIrjwMmy72Q8Hv+SWIymRVNmhM=;
+        b=TaXsJiG9HeKV18o/rLFwoFg0jlfr/yDWcmWAOTnUy4jQPLhAEU7/oVmPmPyLm5PvBA
+         uAmgio/eYzqlS3W9EM1dEGAyQ7EIdBc9VkC7DGRUPyR0QCvRVPF1z4AvXuknskUmOSou
+         mIiIp8cYxSimunl/2L32mSoiXLjGfBzAcmYltJkRcsLEbKsJW60oQLksgLPj03Vc+scc
+         nx2Z0eTV8XDMu8c5kTvoZqVylczo1ako+B4wt2HHDf62tuDDvK7vYw6ak/Cs3L3ejWX3
+         56OHvnf20d+Zsys37VG4Wll2FRYBqMiQYgpoQfznybC0L+9MTPfDb8vMHxuqKv+iTVRJ
+         DaIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417052; x=1797021852;
+        d=1e100.net; s=20260707; t=1796417053; x=1797021853;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LmQ1hX3XofCVfP2zyF8j/eqJ8BoCGKetGjQDfdJazNA=;
-        b=T8dF+zkmKJWZU2si4emWYYWMJb62H4BiQn5XcqCSHPN1Ho/icq6aD4t7d6vaBFquon
-         hWgfF9Dyq3xURtiiNLj/GxzzDKsgx6o7MUl4+LkLK9R4INxF/p4j6aJzr/ekuiJFc9+D
-         hCc+H1cTFTCYfw5Ji21VZZz2xlzaocQtSFlU6YJtSn4n7k5iJSl8hK9bnhHdMmbpHUmc
-         uHZw2e8cmQs+CwEUv0j5NP2QsUzZ3LTI0MtkNa8NPeQ2lEa+HZxQWD5DaWcTYl6k7lEt
-         GyMI71xaddM64iRZxgOiNEvA5kCrOSEPEdKwRZ1eMZ498N3OOzSEvo5s37NQOPY0iHz9
-         QdJA==
-X-Forwarded-Encrypted: i=1; AL+hErGiyOC7m1FC6Kdpce5DKCR9GorTxS897jpSegW389BUc4f2RdbmMAYH5jsjoWcEFxYnQrI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGYsKLNdaHmfDQ+YXtAoQKtRA/jzG/ZXUchZb90T4ELzlVloDk
-	MWCLp5w5Q4dgA9d0BrbQPCqPtM96UunH15QkgOohcGUDDHZd73fqE9Yv
-X-Gm-Gg: AZFdTZcki95P6d55R3y+f8+y9TeVic/KMEjTXS+rtOpkGkfaH3Ws1TbjqvwbtwAC5nu
-	XJhkzW28DSjSMjf8b6SG+JY3SAkDS7FTSQOISuHN8tP5BpxRcFxmFdUI9c7WV0OEkV6k/wT1dWz
-	nz4pRr2Fg13//mYrIayw9Sok9jqPy3ao6/3JCHpFC/hl9whejGRexIEaVbucQEU2r5i+2rk5SL6
-	FerbxiMEokbB5+AGla5Y2FgCIHERdjUMa+W2s2RpXUlVeKTjUAzLJSDVHWW9kmiTgnQJ9wLH9GK
-	HECjkJPL1IreJNAqa6lPonpkN53k5V04UtNRFinymF4uNjpDf39SxOz+Jb5NI55eJHf5HlhQOAs
-	71GCmew36iHsE6l6Bo1UchCZ9Fm3ScHvW9zBpc56rNAXrkmyH2z270hCMA4Cu4nI7XI+Wtwq2fB
-	q5/tKiHNcfAf37n/a7/tEqxygjugCyQM6E/0WgEwCt4TmkzFO187lWcmBLLZwCK/XqwTMahsN8Q
-	6iA3LbzetqFiNbAYfYfBOaouQN4LCo/OOhYgcNu2IkYE65dIHF8v285dOIqnVaod480ouCicUer
-	s/QIabA54/o1jD1wzvjuNL7cFb40GpVJNnWTX8Qm/Fgu
-X-Received: by 2002:a05:6000:4208:b0:48d:df08:307c with SMTP id ffacd0b85a97d-4d1eb7d712cmr5508751f8f.44.1796417051905;
-        Fri, 04 Dec 2026 12:44:11 -0800 (PST)
+        bh=33W79eZLBesPdTSzxJIrjwMmy72Q8Hv+SWIymRVNmhM=;
+        b=0aBJkGabAtPFy12OIcJfAFoTMKpUIr3745+mM5ntJjZd35DY+1msLx9Qb3yrlCe/Yc
+         wka+xI26MgL4tB/sXpLS/Jirrp3DWFq+UsltSZ9Fz2+w2hD/3g8VgSn1hzwwToGI2qX7
+         KmJn0zr/KVFCACpQoJWO6WUw9HTficp00pmPAEfv2VlnH71NP9AJPU4KDa2ugNpTAwi7
+         YPkOhN70dkikMCxRWliIeJ2MdqhNbJoDgicU6gjB5qNZbw0P2gwLVTCAJlZH/v6e4LCi
+         k5wq7qN1kSknGvejdwksEUR1teejPgsfzVai0SmGdhq1KlxHQbR3Js1tc1iZBwAqbdnV
+         vOxQ==
+X-Forwarded-Encrypted: i=1; AL+hErHXfYrUjltRFHC5HNTzoW+ykv3IhtXjc+4gSmQNZpVe6cpdSoQuUgG+4NMnVnX4wJdtp4E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOH9X1YOAX7kGaoQ/rr/zSkr1OmqFPt7MypfRA9HE19+tL5kF3
+	FSL2u4BV14TCdAXcaVIu4YSuwM+f/KDMxbqKT/Js5Xfp/WqtXdfJeUO1
+X-Gm-Gg: AZFdTZcm8F6Ev4IlGv144fWkbbbCCuAaHv2mVjW9OgAWKtRF6pc3pWecIlVYKnlfZo4
+	DvXtYidJaYxcBjndi3BGude7BYH4AhF4DWFbU5mrTw+v/4k23jWNmG1Qro+lBf3BzCO6ak78iyl
+	5Q2+JKOHnvqqvb4Qc7MppsOJ+fs8FqaPC383LLHtd35tyCTENNp1xQc6dpp4jQiNn3RHmPtIumy
+	3oI3uUuUH12PDE02toAQD/TcjLKSE8s8i7blnMnrgDybcwiTHPlEjP+znwMVpgAH4fNR26SeJdL
+	48adPlDeZrXQHGB75OpQQm57WRYJRm/wrPmZ027srmOrvIpLUJ1rYZZ0GhZUBLDbHYI36+Z6n0D
+	a47rfcpXmMqaDrI60jkyR5lZGpJWFj5B6r39lqs+hEPfx9ddOtxb2pH12B7peB0PDMA0A8M2ZbE
+	pWPOueUzchkVuHet96F6ekq4nGAhv3JP+OwYL4LRMjduOWTwzE+losIIdcixDr0Ry1OZ4uDnSal
+	0P3bvOkdMwIdjdAlrMVCtMcHQWqHFYlktasd38rQ+k+npUMSly+312sprFmKEK9O1Hf/XZAdujd
+	S3JQUS6+HAqKXdVx78YHN2adt4kP8yDxbyDI03HcvMKd
+X-Received: by 2002:a05:6000:4311:b0:4aa:5396:a7ad with SMTP id ffacd0b85a97d-4d1ea1d3e04mr5536105f8f.31.1796417052969;
+        Fri, 04 Dec 2026 12:44:12 -0800 (PST)
 Received: from turbo.teknoraver.net ([195.182.211.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm7851524f8f.41.2026.12.04.12.44.10
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm7851524f8f.41.2026.12.04.12.44.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:44:11 -0800 (PST)
+        Fri, 04 Dec 2026 12:44:12 -0800 (PST)
 From: Matteo Croce <technoboy85@gmail.com>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
@@ -96,9 +96,9 @@ Cc: netdev@vger.kernel.org,
 	bpf@vger.kernel.org,
 	intel-wired-lan@lists.osuosl.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v5 3/6] e1000e: remove packet split Rx
-Date: Fri,  4 Dec 2026 21:43:57 +0100
-Message-ID: <20261204204400.87468-4-technoboy85@gmail.com>
+Subject: [PATCH net-next v5 4/6] e1000e: use libeth for Rx buffer management
+Date: Fri,  4 Dec 2026 21:43:58 +0100
+Message-ID: <20261204204400.87468-5-technoboy85@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204204400.87468-1-technoboy85@gmail.com>
 References: <20261204204400.87468-1-technoboy85@gmail.com>
@@ -113,420 +113,341 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driver has three Rx routines: one which receives into linear skbs
-for the standard MTU, one which receives jumbo frames into pages, and
-one using packet split descriptors, which places the protocol headers
-into an skb and the payload into pages, used for jumbo frames when the
-MTU fits in up to three pages and PAGE_SIZE is at most 16 KB.
+The driver has two Rx routines, selected at configuration time via
+function pointers: one for the standard MTU, which receives into linear
+skbs and drops frames spanning more than one descriptor, and one for
+jumbo frames, which receives into pages and chains them into skb frags.
 
-Remove the packet split routine, jumbo frames are always received with
-the page based routine, which is already used on systems with bigger
-pages or with an MTU not fitting into three pages.
+Replace both with a single Rx routine, using the libeth helpers to
+manage the buffers:
+- the Rx buffers are allocated from a page_pool created by libeth when
+  the interface is brought up, and destroyed when it goes down;
+- the received buffers are assembled into an xdp_buff, which can span
+  multiple descriptors and NAPI polls, and then converted into an skb;
+- the hardware is always programmed for 2 KB buffers, as it only
+  supports buffer sizes which are powers of two, and frames which don't
+  fit in a single buffer span multiple descriptors. When long packet
+  reception is disabled, frames are never bigger than a VLAN tagged
+  frame, so the buffers are allocated just big enough to fit them,
+  allowing two buffers per 4 KB page.
 
-This is a preparation to unify the Rx paths into a single page_pool
-based routine. As packet split is gone, also remove the rx_header_split
-ethtool statistic.
+The adapter->clean_rx and adapter->alloc_rx_buf function pointers are
+removed, together with rx_buffer_len, as the buffer size no longer
+depends on the MTU.
+
+As the buffers are recycled by the page_pool, copying small frames into
+a new skb is no longer useful, so remove the copybreak module parameter.
 
 Signed-off-by: Matteo Croce <technoboy85@gmail.com>
 ---
- drivers/net/ethernet/intel/e1000e/e1000.h   |  16 +-
- drivers/net/ethernet/intel/e1000e/ethtool.c |   1 -
- drivers/net/ethernet/intel/e1000e/netdev.c  | 603 +++-----------------
- 3 files changed, 67 insertions(+), 553 deletions(-)
+ .../device_drivers/ethernet/intel/e1000e.rst  |  15 -
+ drivers/net/ethernet/intel/Kconfig            |   1 +
+ drivers/net/ethernet/intel/e1000e/e1000.h     |  46 +-
+ drivers/net/ethernet/intel/e1000e/netdev.c    | 789 ++++++------------
+ drivers/net/ethernet/intel/e1000e/param.c     |   6 -
+ 5 files changed, 261 insertions(+), 596 deletions(-)
 
+diff --git a/Documentation/networking/device_drivers/ethernet/intel/e1000e.rst b/Documentation/networking/device_drivers/ethernet/intel/e1000e.rst
+index d8f810afdd49..fab6ebc0cf95 100644
+--- a/Documentation/networking/device_drivers/ethernet/intel/e1000e.rst
++++ b/Documentation/networking/device_drivers/ethernet/intel/e1000e.rst
+@@ -163,21 +163,6 @@ It ensures that an interrupt is generated after the initial Packet is sent on
+ the wire within the set amount of time. Proper tuning, along with TxIntDelay,
+ may improve traffic throughput in specific network conditions.
+ 
+-copybreak
+----------
+-:Valid Range: 0-xxxxxxx (0=off)
+-:Default Value: 256
+-
+-The driver copies all packets below or equaling this size to a fresh receive
+-buffer before handing it up the stack.
+-This parameter differs from other parameters because it is a single (not 1,1,1
+-etc.) parameter applied to all driver instances and it is also available
+-during runtime at /sys/module/e1000e/parameters/copybreak.
+-
+-To use copybreak, type::
+-
+-    modprobe e1000e.ko copybreak=128
+-
+ SmartPowerDownEnable
+ --------------------
+ :Valid Range: 0,1
+diff --git a/drivers/net/ethernet/intel/Kconfig b/drivers/net/ethernet/intel/Kconfig
+index 780f113986ea..786237a093c7 100644
+--- a/drivers/net/ethernet/intel/Kconfig
++++ b/drivers/net/ethernet/intel/Kconfig
+@@ -63,6 +63,7 @@ config E1000E
+ 	depends on PCI && (!SPARC32 || BROKEN)
+ 	depends on PTP_1588_CLOCK_OPTIONAL
+ 	select CRC32
++	select LIBETH_XDP
+ 	help
+ 	  This driver supports the PCI-Express Intel(R) PRO/1000 gigabit
+ 	  ethernet family of adapters. For PCI or PCI-X e1000 adapters,
 diff --git a/drivers/net/ethernet/intel/e1000e/e1000.h b/drivers/net/ethernet/intel/e1000e/e1000.h
-index 63ebe00376f5..533d1981eb5e 100644
+index 533d1981eb5e..41c96edf1a9c 100644
 --- a/drivers/net/ethernet/intel/e1000e/e1000.h
 +++ b/drivers/net/ethernet/intel/e1000e/e1000.h
-@@ -121,11 +121,6 @@ enum e1000_boards {
- 	board_pch_ptp
- };
+@@ -23,6 +23,8 @@
+ #include <linux/mdio.h>
+ #include <linux/mutex.h>
+ #include <linux/pm_qos.h>
++#include <net/libeth/types.h>
++#include <net/xdp.h>
+ #include "hw.h"
  
--struct e1000_ps_page {
--	struct page *page;
--	u64 dma; /* must be u64 - written to hw */
--};
--
- /* wrappers around a pointer to a socket buffer,
-  * so a DMA handle can be stored along with the buffer
-  */
-@@ -143,11 +138,7 @@ struct e1000_buffer {
- 			u16 mapped_as_page;
- 		};
- 		/* Rx */
+ struct e1000_info;
+@@ -61,6 +63,9 @@ struct e1000_info;
+ /* How many Rx Buffers do we bundle into one write to the hardware ? */
+ #define E1000_RX_BUFFER_WRITE		16 /* Must be power of 2 */
+ 
++/* Rx buffer size programmed into the hardware */
++#define E1000_RX_BUFFER_LEN		2048
++
+ #define AUTO_ALL_MODES			0
+ #define E1000_EEPROM_APME		0x0400
+ 
+@@ -127,19 +132,12 @@ enum e1000_boards {
+ struct e1000_buffer {
+ 	dma_addr_t dma;
+ 	struct sk_buff *skb;
+-	union {
+-		/* Tx */
 -		struct {
--			/* arrays of page information for packet split */
--			struct e1000_ps_page *ps_pages;
--			struct page *page;
+-			unsigned long time_stamp;
+-			u16 length;
+-			u16 next_to_watch;
+-			unsigned int segs;
+-			unsigned int bytecount;
+-			u16 mapped_as_page;
 -		};
-+		struct page *page;
- 	};
+-		/* Rx */
+-		struct page *page;
+-	};
++	unsigned long time_stamp;
++	u16 length;
++	u16 next_to_watch;
++	unsigned int segs;
++	unsigned int bytecount;
++	u16 mapped_as_page;
  };
  
-@@ -265,15 +256,12 @@ struct e1000_adapter {
- 	/* Rx stats */
- 	u64 hw_csum_err;
- 	u64 hw_csum_good;
--	u64 rx_hdr_split;
- 	u32 gorc;
- 	u64 gorc_old;
- 	u32 alloc_rx_buff_failed;
- 	u32 rx_dma_failed;
- 	u32 rx_hwtstamp_cleared;
+ struct e1000_ring {
+@@ -155,16 +153,22 @@ struct e1000_ring {
+ 	void __iomem *head;
+ 	void __iomem *tail;
  
--	unsigned int rx_ps_pages;
--	u16 rx_ps_bsize0;
- 	u32 max_frame_size;
- 	u32 min_frame_size;
+-	/* array of buffer information structs */
++	/* array of buffer information structs, Tx only */
+ 	struct e1000_buffer *buffer_info;
  
-@@ -464,8 +452,6 @@ s32 e1000e_get_base_timinca(struct e1000_adapter *adapter, u32 *timinca);
- #define FLAG2_ENABLE_S0IX_FLOWS           BIT(15)
- #define FLAG2_DISABLE_K1		   BIT(16)
++	/* Rx buffers and the page_pool they are allocated from */
++	struct libeth_fqe *rx_fqes;
++	struct page_pool *pp;
++	u32 truesize;
++	/* frame spanning multiple NAPI polls */
++	struct libeth_xdp_buff_stash xdp;
++	struct xdp_rxq_info xdp_rxq;
++
+ 	char name[IFNAMSIZ + 5];
+ 	u32 ims_val;
+ 	u32 itr_val;
+ 	void __iomem *itr_register;
+ 	int set_itr;
+-
+-	struct sk_buff *rx_skb_top;
+ };
  
--#define E1000_RX_DESC_PS(R, i)	    \
--	(&(((union e1000_rx_desc_packet_split *)((R).desc))[i]))
- #define E1000_RX_DESC_EXT(R, i)	    \
- 	(&(((union e1000_rx_desc_extended *)((R).desc))[i]))
- #define E1000_GET_DESC(R, i, type)	(&(((struct type *)((R).desc))[i]))
-diff --git a/drivers/net/ethernet/intel/e1000e/ethtool.c b/drivers/net/ethernet/intel/e1000e/ethtool.c
-index 6f45a37b17d4..fe0b394ce276 100644
---- a/drivers/net/ethernet/intel/e1000e/ethtool.c
-+++ b/drivers/net/ethernet/intel/e1000e/ethtool.c
-@@ -85,7 +85,6 @@ static const struct e1000_stats e1000_gstrings_stats[] = {
- 	E1000_STAT("tx_flow_control_xoff", stats.xofftxc),
- 	E1000_STAT("rx_csum_offload_good", hw_csum_good),
- 	E1000_STAT("rx_csum_offload_errors", hw_csum_err),
--	E1000_STAT("rx_header_split", rx_hdr_split),
- 	E1000_STAT("alloc_rx_buff_failed", alloc_rx_buff_failed),
- 	E1000_STAT("tx_smbus", stats.mgptc),
- 	E1000_STAT("rx_smbus", stats.mgprc),
+ /* PHY register snapshot values */
+@@ -192,7 +196,6 @@ struct e1000_adapter {
+ 
+ 	unsigned long active_vlans[BITS_TO_LONGS(VLAN_N_VID)];
+ 	u32 bd_number;
+-	u32 rx_buffer_len;
+ 	u16 mng_vlan_id;
+ 	u16 link_speed;
+ 	u16 link_duplex;
+@@ -244,11 +247,7 @@ struct e1000_adapter {
+ 	u32 tx_hwtstamp_skipped;
+ 
+ 	/* Rx */
+-	bool (*clean_rx)(struct e1000_ring *ring, int *work_done,
+-			 int work_to_do) ____cacheline_aligned_in_smp;
+-	void (*alloc_rx_buf)(struct e1000_ring *ring, int cleaned_count,
+-			     gfp_t gfp);
+-	struct e1000_ring *rx_ring;
++	struct e1000_ring *rx_ring ____cacheline_aligned_in_smp;
+ 
+ 	u32 rx_int_delay;
+ 	u32 rx_abs_int_delay;
+@@ -436,7 +435,6 @@ s32 e1000e_get_base_timinca(struct e1000_adapter *adapter, u32 *timinca);
+ 
+ #define FLAG2_CRC_STRIPPING               BIT(0)
+ #define FLAG2_HAS_PHY_WAKEUP              BIT(1)
+-#define FLAG2_IS_DISCARDING               BIT(2)
+ #define FLAG2_DISABLE_ASPM_L1             BIT(3)
+ #define FLAG2_HAS_PHY_STATS               BIT(4)
+ #define FLAG2_HAS_EEE                     BIT(5)
+@@ -496,8 +494,6 @@ void e1000e_get_hw_control(struct e1000_adapter *adapter);
+ void e1000e_release_hw_control(struct e1000_adapter *adapter);
+ void e1000e_write_itr(struct e1000_adapter *adapter, u32 itr);
+ 
+-extern unsigned int copybreak;
+-
+ extern const struct e1000_info e1000_82571_info;
+ extern const struct e1000_info e1000_82572_info;
+ extern const struct e1000_info e1000_82573_info;
 diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index 4badd502f3ce..391ff8f91ab5 100644
+index 391ff8f91ab5..155dc8d32348 100644
 --- a/drivers/net/ethernet/intel/e1000e/netdev.c
 +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -190,24 +190,6 @@ static void e1000_regdump(struct e1000_hw *hw, struct e1000_reg_info *reginfo)
- 	pr_info("%-15s %08x %08x\n", rname, regs[0], regs[1]);
- }
+@@ -26,6 +26,7 @@
+ #include <linux/prefetch.h>
+ #include <linux/suspend.h>
+ #include <linux/dmi.h>
++#include <net/libeth/xdp.h>
  
--static void e1000e_dump_ps_pages(struct e1000_adapter *adapter,
--				 struct e1000_buffer *bi)
--{
--	int i;
--	struct e1000_ps_page *ps_page;
--
--	for (i = 0; i < adapter->rx_ps_pages; i++) {
--		ps_page = &bi->ps_pages[i];
--
--		if (ps_page->page) {
--			pr_info("packet dump for ps_page %d:\n", i);
--			print_hex_dump(KERN_INFO, "", DUMP_PREFIX_ADDRESS,
--				       16, 1, page_address(ps_page->page),
--				       PAGE_SIZE, true);
--		}
--	}
--}
--
- /**
-  * e1000e_dump - Print registers, Tx-ring and Rx-ring
-  * @adapter: board private structure
-@@ -225,13 +207,10 @@ static void e1000e_dump(struct e1000_adapter *adapter)
- 	} *u0;
- 	struct e1000_buffer *buffer_info;
- 	struct e1000_ring *rx_ring = adapter->rx_ring;
--	union e1000_rx_desc_packet_split *rx_desc_ps;
- 	union e1000_rx_desc_extended *rx_desc;
- 	struct my_u1 {
- 		__le64 a;
- 		__le64 b;
--		__le64 c;
--		__le64 d;
- 	} *u1;
- 	u32 staterr;
- 	int i = 0;
-@@ -347,140 +326,68 @@ static void e1000e_dump(struct e1000_adapter *adapter)
- 		return;
+ #include "e1000.h"
+ #define CREATE_TRACE_POINTS
+@@ -334,7 +335,7 @@ static void e1000e_dump(struct e1000_adapter *adapter)
+ 	 * 8 |                      Reserved                       |
+ 	 *   +-----------------------------------------------------+
+ 	 */
+-	pr_info("R  [desc]      [buf addr 63:0 ] [reserved 63:0 ] [bi->dma       ] [bi->skb] <-- Ext (Read) format\n");
++	pr_info("R  [desc]      [buf addr 63:0 ] [reserved 63:0 ] [netmem        ] <-- Ext (Read) format\n");
+ 	/* Extended Receive Descriptor (Write-Back) Format
+ 	 *
+ 	 *   63       48 47    32 31    24 23            4 3        0
+@@ -348,12 +349,14 @@ static void e1000e_dump(struct e1000_adapter *adapter)
+ 	 *   +------------------------------------------------------+
+ 	 *   63       48 47    32 31            20 19               0
+ 	 */
+-	pr_info("RWB[desc]      [cs ipid    mrq] [vt   ln xe  xs] [bi->skb] <-- Ext (Write-Back) format\n");
++	pr_info("RWB[desc]      [cs ipid    mrq] [vt   ln xe  xs] <-- Ext (Write-Back) format\n");
  
- 	dev_info(&adapter->pdev->dev, "Rx Ring Dump\n");
--	switch (adapter->rx_ps_pages) {
--	case 1:
--	case 2:
--	case 3:
--		/* [Extended] Packet Split Receive Descriptor Format
--		 *
--		 *    +-----------------------------------------------------+
--		 *  0 |                Buffer Address 0 [63:0]              |
--		 *    +-----------------------------------------------------+
--		 *  8 |                Buffer Address 1 [63:0]              |
--		 *    +-----------------------------------------------------+
--		 * 16 |                Buffer Address 2 [63:0]              |
--		 *    +-----------------------------------------------------+
--		 * 24 |                Buffer Address 3 [63:0]              |
--		 *    +-----------------------------------------------------+
--		 */
--		pr_info("R  [desc]      [buffer 0 63:0 ] [buffer 1 63:0 ] [buffer 2 63:0 ] [buffer 3 63:0 ] [bi->dma       ] [bi->skb] <-- Ext Pkt Split format\n");
--		/* [Extended] Receive Descriptor (Write-Back) Format
--		 *
--		 *   63       48 47    32 31     13 12    8 7    4 3        0
--		 *   +------------------------------------------------------+
--		 * 0 | Packet   | IP     |  Rsvd   | MRQ   | Rsvd | MRQ RSS |
--		 *   | Checksum | Ident  |         | Queue |      |  Type   |
--		 *   +------------------------------------------------------+
--		 * 8 | VLAN Tag | Length | Extended Error | Extended Status |
--		 *   +------------------------------------------------------+
--		 *   63       48 47    32 31            20 19               0
--		 */
--		pr_info("RWB[desc]      [ck ipid mrqhsh] [vl   l0 ee  es] [ l3  l2  l1 hs] [reserved      ] ---------------- [bi->skb] <-- Ext Rx Write-Back format\n");
--		for (i = 0; i < rx_ring->count; i++) {
--			const char *next_desc;
--			buffer_info = &rx_ring->buffer_info[i];
--			rx_desc_ps = E1000_RX_DESC_PS(*rx_ring, i);
--			u1 = (struct my_u1 *)rx_desc_ps;
--			staterr =
--			    le32_to_cpu(rx_desc_ps->wb.middle.status_error);
--
--			if (i == rx_ring->next_to_use)
--				next_desc = " NTU";
--			else if (i == rx_ring->next_to_clean)
--				next_desc = " NTC";
--			else
--				next_desc = "";
--
--			if (staterr & E1000_RXD_STAT_DD) {
--				/* Descriptor Done */
--				pr_info("%s[0x%03X]     %016llX %016llX %016llX %016llX ---------------- %p%s\n",
--					"RWB", i,
--					(unsigned long long)le64_to_cpu(u1->a),
--					(unsigned long long)le64_to_cpu(u1->b),
--					(unsigned long long)le64_to_cpu(u1->c),
--					(unsigned long long)le64_to_cpu(u1->d),
--					buffer_info->skb, next_desc);
--			} else {
--				pr_info("%s[0x%03X]     %016llX %016llX %016llX %016llX %016llX %p%s\n",
--					"R  ", i,
--					(unsigned long long)le64_to_cpu(u1->a),
--					(unsigned long long)le64_to_cpu(u1->b),
--					(unsigned long long)le64_to_cpu(u1->c),
--					(unsigned long long)le64_to_cpu(u1->d),
--					(unsigned long long)buffer_info->dma,
--					buffer_info->skb, next_desc);
--
--				if (netif_msg_pktdata(adapter))
--					e1000e_dump_ps_pages(adapter,
--							     buffer_info);
--			}
--		}
--		break;
--	default:
--	case 0:
--		/* Extended Receive Descriptor (Read) Format
--		 *
--		 *   +-----------------------------------------------------+
--		 * 0 |                Buffer Address [63:0]                |
--		 *   +-----------------------------------------------------+
--		 * 8 |                      Reserved                       |
--		 *   +-----------------------------------------------------+
--		 */
--		pr_info("R  [desc]      [buf addr 63:0 ] [reserved 63:0 ] [bi->dma       ] [bi->skb] <-- Ext (Read) format\n");
--		/* Extended Receive Descriptor (Write-Back) Format
--		 *
--		 *   63       48 47    32 31    24 23            4 3        0
--		 *   +------------------------------------------------------+
--		 *   |     RSS Hash      |        |               |         |
--		 * 0 +-------------------+  Rsvd  |   Reserved    | MRQ RSS |
--		 *   | Packet   | IP     |        |               |  Type   |
--		 *   | Checksum | Ident  |        |               |         |
--		 *   +------------------------------------------------------+
--		 * 8 | VLAN Tag | Length | Extended Error | Extended Status |
--		 *   +------------------------------------------------------+
--		 *   63       48 47    32 31            20 19               0
--		 */
--		pr_info("RWB[desc]      [cs ipid    mrq] [vt   ln xe  xs] [bi->skb] <-- Ext (Write-Back) format\n");
-+	/* Extended Receive Descriptor (Read) Format
-+	 *
-+	 *   +-----------------------------------------------------+
-+	 * 0 |                Buffer Address [63:0]                |
-+	 *   +-----------------------------------------------------+
-+	 * 8 |                      Reserved                       |
-+	 *   +-----------------------------------------------------+
-+	 */
-+	pr_info("R  [desc]      [buf addr 63:0 ] [reserved 63:0 ] [bi->dma       ] [bi->skb] <-- Ext (Read) format\n");
-+	/* Extended Receive Descriptor (Write-Back) Format
-+	 *
-+	 *   63       48 47    32 31    24 23            4 3        0
-+	 *   +------------------------------------------------------+
-+	 *   |     RSS Hash      |        |               |         |
-+	 * 0 +-------------------+  Rsvd  |   Reserved    | MRQ RSS |
-+	 *   | Packet   | IP     |        |               |  Type   |
-+	 *   | Checksum | Ident  |        |               |         |
-+	 *   +------------------------------------------------------+
-+	 * 8 | VLAN Tag | Length | Extended Error | Extended Status |
-+	 *   +------------------------------------------------------+
-+	 *   63       48 47    32 31            20 19               0
-+	 */
-+	pr_info("RWB[desc]      [cs ipid    mrq] [vt   ln xe  xs] [bi->skb] <-- Ext (Write-Back) format\n");
+ 	for (i = 0; i < rx_ring->count; i++) {
++		unsigned long netmem = 0;
+ 		const char *next_desc;
  
--		for (i = 0; i < rx_ring->count; i++) {
--			const char *next_desc;
-+	for (i = 0; i < rx_ring->count; i++) {
-+		const char *next_desc;
+-		buffer_info = &rx_ring->buffer_info[i];
++		if (rx_ring->rx_fqes)
++			netmem = (__force unsigned long)rx_ring->rx_fqes[i].netmem;
+ 		rx_desc = E1000_RX_DESC_EXT(*rx_ring, i);
+ 		u1 = (struct my_u1 *)rx_desc;
+ 		staterr = le32_to_cpu(rx_desc->wb.upper.status_error);
+@@ -367,27 +370,17 @@ static void e1000e_dump(struct e1000_adapter *adapter)
  
--			buffer_info = &rx_ring->buffer_info[i];
--			rx_desc = E1000_RX_DESC_EXT(*rx_ring, i);
--			u1 = (struct my_u1 *)rx_desc;
--			staterr = le32_to_cpu(rx_desc->wb.upper.status_error);
-+		buffer_info = &rx_ring->buffer_info[i];
-+		rx_desc = E1000_RX_DESC_EXT(*rx_ring, i);
-+		u1 = (struct my_u1 *)rx_desc;
-+		staterr = le32_to_cpu(rx_desc->wb.upper.status_error);
- 
--			if (i == rx_ring->next_to_use)
--				next_desc = " NTU";
--			else if (i == rx_ring->next_to_clean)
--				next_desc = " NTC";
--			else
--				next_desc = "";
+ 		if (staterr & E1000_RXD_STAT_DD) {
+ 			/* Descriptor Done */
+-			pr_info("%s[0x%03X]     %016llX %016llX ---------------- %p%s\n",
++			pr_info("%s[0x%03X]     %016llX %016llX%s\n",
+ 				"RWB", i,
+ 				(unsigned long long)le64_to_cpu(u1->a),
+ 				(unsigned long long)le64_to_cpu(u1->b),
+-				buffer_info->skb, next_desc);
++				next_desc);
+ 		} else {
+-			pr_info("%s[0x%03X]     %016llX %016llX %016llX %p%s\n",
++			pr_info("%s[0x%03X]     %016llX %016llX %016lX%s\n",
+ 				"R  ", i,
+ 				(unsigned long long)le64_to_cpu(u1->a),
+ 				(unsigned long long)le64_to_cpu(u1->b),
+-				(unsigned long long)buffer_info->dma,
+-				buffer_info->skb, next_desc);
 -
--			if (staterr & E1000_RXD_STAT_DD) {
--				/* Descriptor Done */
--				pr_info("%s[0x%03X]     %016llX %016llX ---------------- %p%s\n",
--					"RWB", i,
--					(unsigned long long)le64_to_cpu(u1->a),
--					(unsigned long long)le64_to_cpu(u1->b),
--					buffer_info->skb, next_desc);
--			} else {
--				pr_info("%s[0x%03X]     %016llX %016llX %016llX %p%s\n",
--					"R  ", i,
--					(unsigned long long)le64_to_cpu(u1->a),
--					(unsigned long long)le64_to_cpu(u1->b),
--					(unsigned long long)buffer_info->dma,
--					buffer_info->skb, next_desc);
--
--				if (netif_msg_pktdata(adapter) &&
--				    buffer_info->skb)
--					print_hex_dump(KERN_INFO, "",
--						       DUMP_PREFIX_ADDRESS, 16,
--						       1,
--						       buffer_info->skb->data,
--						       adapter->rx_buffer_len,
--						       true);
--			}
-+		if (i == rx_ring->next_to_use)
-+			next_desc = " NTU";
-+		else if (i == rx_ring->next_to_clean)
-+			next_desc = " NTC";
-+		else
-+			next_desc = "";
-+
-+		if (staterr & E1000_RXD_STAT_DD) {
-+			/* Descriptor Done */
-+			pr_info("%s[0x%03X]     %016llX %016llX ---------------- %p%s\n",
-+				"RWB", i,
-+				(unsigned long long)le64_to_cpu(u1->a),
-+				(unsigned long long)le64_to_cpu(u1->b),
-+				buffer_info->skb, next_desc);
-+		} else {
-+			pr_info("%s[0x%03X]     %016llX %016llX %016llX %p%s\n",
-+				"R  ", i,
-+				(unsigned long long)le64_to_cpu(u1->a),
-+				(unsigned long long)le64_to_cpu(u1->b),
-+				(unsigned long long)buffer_info->dma,
-+				buffer_info->skb, next_desc);
-+
-+			if (netif_msg_pktdata(adapter) &&
-+			    buffer_info->skb)
-+				print_hex_dump(KERN_INFO, "",
-+					       DUMP_PREFIX_ADDRESS, 16,
-+					       1,
-+					       buffer_info->skb->data,
-+					       adapter->rx_buffer_len,
-+					       true);
+-			if (netif_msg_pktdata(adapter) &&
+-			    buffer_info->skb)
+-				print_hex_dump(KERN_INFO, "",
+-					       DUMP_PREFIX_ADDRESS, 16,
+-					       1,
+-					       buffer_info->skb->data,
+-					       adapter->rx_buffer_len,
+-					       true);
++				netmem, next_desc);
  		}
  	}
  }
-@@ -727,110 +634,6 @@ static void e1000_alloc_rx_buffers(struct e1000_ring *rx_ring,
- 	rx_ring->next_to_use = i;
+@@ -468,30 +461,6 @@ static void e1000e_rx_hwtstamp(struct e1000_adapter *adapter, u32 status,
+ 	adapter->flags2 &= ~FLAG2_CHECK_RX_HWTSTAMP;
  }
  
 -/**
-- * e1000_alloc_rx_buffers_ps - Replace used receive buffers; packet split
-- * @rx_ring: Rx descriptor ring
+- * e1000_receive_skb - helper function to handle Rx indications
+- * @adapter: board private structure
+- * @netdev: pointer to netdev struct
+- * @staterr: descriptor extended error and status field as written by hardware
+- * @vlan: descriptor vlan field as written by hardware (no le/be conversion)
+- * @skb: pointer to sk_buff to be indicated to stack
+- **/
+-static void e1000_receive_skb(struct e1000_adapter *adapter,
+-			      struct net_device *netdev, struct sk_buff *skb,
+-			      u32 staterr, __le16 vlan)
+-{
+-	u16 tag = le16_to_cpu(vlan);
+-
+-	e1000e_rx_hwtstamp(adapter, staterr, skb);
+-
+-	skb->protocol = eth_type_trans(skb, netdev);
+-
+-	if (staterr & E1000_RXD_STAT_VP)
+-		__vlan_hwaccel_put_tag(skb, htons(ETH_P_8021Q), tag);
+-
+-	napi_gro_receive(&adapter->napi, skb);
+-}
+-
+ /**
+  * e1000_rx_checksum - Receive Checksum Offload
+  * @adapter: board private structure
+@@ -567,143 +536,45 @@ static void e1000e_update_tdt_wa(struct e1000_ring *tx_ring, unsigned int i)
+ /**
+  * e1000_alloc_rx_buffers - Replace used receive buffers
+  * @rx_ring: Rx descriptor ring
 - * @cleaned_count: number to reallocate
 - * @gfp: flags for allocation
 - **/
--static void e1000_alloc_rx_buffers_ps(struct e1000_ring *rx_ring,
--				      int cleaned_count, gfp_t gfp)
+-static void e1000_alloc_rx_buffers(struct e1000_ring *rx_ring,
+-				   int cleaned_count, gfp_t gfp)
 -{
 -	struct e1000_adapter *adapter = rx_ring->adapter;
 -	struct net_device *netdev = adapter->netdev;
 -	struct pci_dev *pdev = adapter->pdev;
--	union e1000_rx_desc_packet_split *rx_desc;
+-	union e1000_rx_desc_extended *rx_desc;
 -	struct e1000_buffer *buffer_info;
--	struct e1000_ps_page *ps_page;
 -	struct sk_buff *skb;
--	unsigned int i, j;
+-	unsigned int i;
+-	unsigned int bufsz = adapter->rx_buffer_len;
 -
 -	i = rx_ring->next_to_use;
 -	buffer_info = &rx_ring->buffer_info[i];
 -
 -	while (cleaned_count--) {
--		rx_desc = E1000_RX_DESC_PS(*rx_ring, i);
--
--		for (j = 0; j < PS_PAGE_BUFFERS; j++) {
--			ps_page = &buffer_info->ps_pages[j];
--			if (j >= adapter->rx_ps_pages) {
--				/* all unused desc entries get hw null ptr */
--				rx_desc->read.buffer_addr[j + 1] =
--				    ~cpu_to_le64(0);
--				continue;
--			}
--			if (!ps_page->page) {
--				ps_page->page = alloc_page(gfp);
--				if (!ps_page->page) {
--					adapter->alloc_rx_buff_failed++;
--					goto no_buffers;
--				}
--				ps_page->dma = dma_map_page(&pdev->dev,
--							    ps_page->page,
--							    0, PAGE_SIZE,
--							    DMA_FROM_DEVICE);
--				if (dma_mapping_error(&pdev->dev,
--						      ps_page->dma)) {
--					dev_err(&adapter->pdev->dev,
--						"Rx DMA page map failed\n");
--					adapter->rx_dma_failed++;
--					goto no_buffers;
--				}
--			}
--			/* Refresh the desc even if buffer_addrs
--			 * didn't change because each write-back
--			 * erases this info.
--			 */
--			rx_desc->read.buffer_addr[j + 1] =
--			    cpu_to_le64(ps_page->dma);
+-		skb = buffer_info->skb;
+-		if (skb) {
+-			skb_trim(skb, 0);
+-			goto map_skb;
 -		}
 -
--		skb = __netdev_alloc_skb_ip_align(netdev, adapter->rx_ps_bsize0,
--						  gfp);
--
+-		skb = __netdev_alloc_skb_ip_align(netdev, bufsz, gfp);
 -		if (!skb) {
+-			/* Better luck next round */
 -			adapter->alloc_rx_buff_failed++;
 -			break;
 -		}
 -
 -		buffer_info->skb = skb;
+-map_skb:
 -		buffer_info->dma = dma_map_single(&pdev->dev, skb->data,
--						  adapter->rx_ps_bsize0,
+-						  adapter->rx_buffer_len,
 -						  DMA_FROM_DEVICE);
 -		if (dma_mapping_error(&pdev->dev, buffer_info->dma)) {
 -			dev_err(&pdev->dev, "Rx DMA map failed\n");
 -			adapter->rx_dma_failed++;
--			/* cleanup skb */
--			dev_kfree_skb_any(skb);
--			buffer_info->skb = NULL;
 -			break;
 -		}
 -
--		rx_desc->read.buffer_addr[0] = cpu_to_le64(buffer_info->dma);
+-		rx_desc = E1000_RX_DESC_EXT(*rx_ring, i);
+-		rx_desc->read.buffer_addr = cpu_to_le64(buffer_info->dma);
 -
 -		if (unlikely(!(i & (E1000_RX_BUFFER_WRITE - 1)))) {
 -			/* Force memory writes to complete before letting h/w
@@ -536,411 +457,914 @@ index 4badd502f3ce..391ff8f91ab5 100644
 -			 */
 -			wmb();
 -			if (adapter->flags2 & FLAG2_PCIM2PCI_ARBITER_WA)
--				e1000e_update_rdt_wa(rx_ring, i << 1);
+-				e1000e_update_rdt_wa(rx_ring, i);
 -			else
--				writel(i << 1, rx_ring->tail);
+-				writel(i, rx_ring->tail);
 -		}
--
 -		i++;
 -		if (i == rx_ring->count)
 -			i = 0;
 -		buffer_info = &rx_ring->buffer_info[i];
 -	}
 -
--no_buffers:
 -	rx_ring->next_to_use = i;
 -}
 -
- /**
-  * e1000_alloc_jumbo_rx_buffers - Replace used jumbo receive buffers
-  * @rx_ring: Rx descriptor ring
-@@ -1318,193 +1121,6 @@ static bool e1000_clean_tx_irq(struct e1000_ring *tx_ring)
- 	return count < tx_ring->count;
+-/**
+- * e1000_alloc_jumbo_rx_buffers - Replace used jumbo receive buffers
+- * @rx_ring: Rx descriptor ring
+- * @cleaned_count: number of buffers to allocate this pass
+- * @gfp: flags for allocation
++ * @count: number of buffers to allocate
+  **/
+-
+-static void e1000_alloc_jumbo_rx_buffers(struct e1000_ring *rx_ring,
+-					 int cleaned_count, gfp_t gfp)
+-{
++static void e1000_alloc_rx_buffers(struct e1000_ring *rx_ring, u32 count)
++{
++	const struct libeth_fq_fp fq = {
++		.pp		= rx_ring->pp,
++		.fqes		= rx_ring->rx_fqes,
++		.truesize	= rx_ring->truesize,
++		.count		= rx_ring->count,
++	};
+ 	struct e1000_adapter *adapter = rx_ring->adapter;
+-	struct net_device *netdev = adapter->netdev;
+-	struct pci_dev *pdev = adapter->pdev;
+-	union e1000_rx_desc_extended *rx_desc;
+-	struct e1000_buffer *buffer_info;
+-	struct sk_buff *skb;
+-	unsigned int i;
+-	unsigned int bufsz = 256 - 16;	/* for skb_reserve */
++	u32 ntu = rx_ring->next_to_use;
+ 
+-	i = rx_ring->next_to_use;
+-	buffer_info = &rx_ring->buffer_info[i];
++	/* the buffer queue may be missing if the interface failed to go up */
++	if (unlikely(!count || !fq.fqes))
++		return;
+ 
+-	while (cleaned_count--) {
+-		skb = buffer_info->skb;
+-		if (skb) {
+-			skb_trim(skb, 0);
+-			goto check_page;
+-		}
++	do {
++		union e1000_rx_desc_extended *rx_desc;
++		dma_addr_t addr;
+ 
+-		skb = __netdev_alloc_skb_ip_align(netdev, bufsz, gfp);
+-		if (unlikely(!skb)) {
++		addr = libeth_rx_alloc(&fq, ntu);
++		if (addr == DMA_MAPPING_ERROR) {
+ 			/* Better luck next round */
+ 			adapter->alloc_rx_buff_failed++;
+ 			break;
+ 		}
+ 
+-		buffer_info->skb = skb;
+-check_page:
+-		/* allocate a new page if necessary */
+-		if (!buffer_info->page) {
+-			buffer_info->page = alloc_page(gfp);
+-			if (unlikely(!buffer_info->page)) {
+-				adapter->alloc_rx_buff_failed++;
+-				break;
+-			}
+-		}
+-
+-		if (!buffer_info->dma) {
+-			buffer_info->dma = dma_map_page(&pdev->dev,
+-							buffer_info->page, 0,
+-							PAGE_SIZE,
+-							DMA_FROM_DEVICE);
+-			if (dma_mapping_error(&pdev->dev, buffer_info->dma)) {
+-				adapter->alloc_rx_buff_failed++;
+-				break;
+-			}
+-		}
++		rx_desc = E1000_RX_DESC_EXT(*rx_ring, ntu);
++		rx_desc->read.buffer_addr = cpu_to_le64(addr);
+ 
+-		rx_desc = E1000_RX_DESC_EXT(*rx_ring, i);
+-		rx_desc->read.buffer_addr = cpu_to_le64(buffer_info->dma);
+-
+-		if (unlikely(++i == rx_ring->count))
+-			i = 0;
+-		buffer_info = &rx_ring->buffer_info[i];
+-	}
++		if (unlikely(++ntu == rx_ring->count))
++			ntu = 0;
++	} while (--count);
+ 
+-	if (likely(rx_ring->next_to_use != i)) {
+-		rx_ring->next_to_use = i;
+-		if (unlikely(i-- == 0))
+-			i = (rx_ring->count - 1);
++	if (likely(rx_ring->next_to_use != ntu)) {
++		rx_ring->next_to_use = ntu;
++		if (unlikely(ntu-- == 0))
++			ntu = rx_ring->count - 1;
+ 
+ 		/* Force memory writes to complete before letting h/w
+ 		 * know there are new descriptors to fetch.  (Only
+@@ -712,9 +583,9 @@ static void e1000_alloc_jumbo_rx_buffers(struct e1000_ring *rx_ring,
+ 		 */
+ 		wmb();
+ 		if (adapter->flags2 & FLAG2_PCIM2PCI_ARBITER_WA)
+-			e1000e_update_rdt_wa(rx_ring, i);
++			e1000e_update_rdt_wa(rx_ring, ntu);
+ 		else
+-			writel(i, rx_ring->tail);
++			writel(ntu, rx_ring->tail);
+ 	}
  }
  
--/**
-- * e1000_clean_rx_irq_ps - Send received data up the network stack; packet split
+@@ -726,160 +597,148 @@ static inline void e1000_rx_hash(struct net_device *netdev, __le32 rss,
+ }
+ 
+ /**
+- * e1000_clean_rx_irq - Send received data up the network stack
 - * @rx_ring: Rx descriptor ring
 - * @work_done: output parameter for indicating completed work
 - * @work_to_do: how many packets we can clean
-- *
++ * e1000_rx_strip_fcs - remove the Ethernet FCS from a received frame
++ * @xdp: buffer holding the frame received so far
++ * @len: length of the last buffer of the frame, as written by the hardware
+  *
 - * the return value indicates whether actual cleaning was done, there
 - * is no guarantee that everything was cleaned
-- **/
--static bool e1000_clean_rx_irq_ps(struct e1000_ring *rx_ring, int *work_done,
--				  int work_to_do)
--{
++ * Used when the hardware is not stripping the FCS. As the frame can span
++ * multiple buffers, the FCS can be split between the last two of them.
++ *
++ * Return: the length of the last buffer without the FCS.
+  **/
+-static bool e1000_clean_rx_irq(struct e1000_ring *rx_ring, int *work_done,
+-			       int work_to_do)
++static u32 e1000_rx_strip_fcs(struct libeth_xdp_buff *xdp, u32 len)
+ {
 -	struct e1000_adapter *adapter = rx_ring->adapter;
--	struct e1000_hw *hw = &adapter->hw;
--	union e1000_rx_desc_packet_split *rx_desc, *next_rxd;
 -	struct net_device *netdev = adapter->netdev;
 -	struct pci_dev *pdev = adapter->pdev;
+-	struct e1000_hw *hw = &adapter->hw;
+-	union e1000_rx_desc_extended *rx_desc, *next_rxd;
 -	struct e1000_buffer *buffer_info, *next_buffer;
--	struct e1000_ps_page *ps_page;
--	struct sk_buff *skb;
--	unsigned int i, j;
 -	u32 length, staterr;
+-	unsigned int i;
 -	int cleaned_count = 0;
 -	bool cleaned = false;
 -	unsigned int total_rx_bytes = 0, total_rx_packets = 0;
--
++	struct skb_shared_info *sinfo;
++	u32 trim;
+ 
 -	i = rx_ring->next_to_clean;
--	rx_desc = E1000_RX_DESC_PS(*rx_ring, i);
--	staterr = le32_to_cpu(rx_desc->wb.middle.status_error);
+-	rx_desc = E1000_RX_DESC_EXT(*rx_ring, i);
+-	staterr = le32_to_cpu(rx_desc->wb.upper.status_error);
 -	buffer_info = &rx_ring->buffer_info[i];
--
++	if (likely(len >= ETH_FCS_LEN))
++		return len - ETH_FCS_LEN;
+ 
 -	while (staterr & E1000_RXD_STAT_DD) {
+-		struct sk_buff *skb;
++	/* part of the FCS is at the end of the previous buffer */
++	trim = ETH_FCS_LEN - len;
+ 
 -		if (*work_done >= work_to_do)
 -			break;
 -		(*work_done)++;
--		skb = buffer_info->skb;
 -		dma_rmb();	/* read descriptor and rx_buffer_info after status DD */
--
--		/* in the packet split case this is header only */
++	if (!xdp->data)
++		return 0;
+ 
+-		skb = buffer_info->skb;
+-		buffer_info->skb = NULL;
++	if (!xdp_buff_has_frags(&xdp->base)) {
++		xdp->base.data_end -= trim;
++		return 0;
++	}
+ 
 -		prefetch(skb->data - NET_IP_ALIGN);
--
++	sinfo = xdp_get_shared_info_from_buff(&xdp->base);
++	skb_frag_size_sub(&sinfo->frags[sinfo->nr_frags - 1], trim);
++	sinfo->xdp_frags_size -= trim;
+ 
 -		i++;
 -		if (i == rx_ring->count)
 -			i = 0;
--		next_rxd = E1000_RX_DESC_PS(*rx_ring, i);
+-		next_rxd = E1000_RX_DESC_EXT(*rx_ring, i);
+-		prefetch(next_rxd);
++	return 0;
++}
+ 
+-		next_buffer = &rx_ring->buffer_info[i];
++/**
++ * e1000_rx_populate_skb - fill an skb with the Rx descriptor information
++ * @skb: skb built from the received frame
++ * @xdp: buffer holding the received frame
++ * @rs: Rx NAPI statistics
++ *
++ * Return: always true, the skb is passed up the stack.
++ **/
++static bool e1000_rx_populate_skb(struct sk_buff *skb,
++				  const struct libeth_xdp_buff *xdp,
++				  struct libeth_rq_napi_stats *rs)
++{
++	const union e1000_rx_desc_extended *rx_desc = xdp->desc;
++	const struct e1000_ring *rx_ring;
++	struct e1000_adapter *adapter;
++	u32 staterr;
+ 
+-		cleaned = true;
+-		cleaned_count++;
+-		dma_unmap_single(&pdev->dev, buffer_info->dma,
+-				 adapter->rx_buffer_len, DMA_FROM_DEVICE);
+-		buffer_info->dma = 0;
++	rx_ring = libeth_xdp_buff_to_rq(xdp, typeof(*rx_ring), xdp_rxq);
++	adapter = rx_ring->adapter;
++	staterr = le32_to_cpu(rx_desc->wb.upper.status_error);
+ 
+-		length = le16_to_cpu(rx_desc->wb.upper.length);
++	e1000_rx_checksum(adapter, staterr, skb);
++	e1000_rx_hash(adapter->netdev, rx_desc->wb.lower.hi_dword.rss, skb);
++	e1000e_rx_hwtstamp(adapter, staterr, skb);
+ 
+-		/* !EOP means multiple descriptors were used to store a single
+-		 * packet, if that's the case we need to toss it.  In fact, we
+-		 * need to toss every packet with the EOP bit clear and the
+-		 * next frame that _does_ have the EOP bit set, as it is by
+-		 * definition only a frame fragment
+-		 */
+-		if (unlikely(!(staterr & E1000_RXD_STAT_EOP)))
+-			adapter->flags2 |= FLAG2_IS_DISCARDING;
+-
+-		if (adapter->flags2 & FLAG2_IS_DISCARDING) {
+-			/* All receives must fit into a single buffer */
+-			e_dbg("Receive packet consumed multiple buffers\n");
+-			/* recycle */
+-			buffer_info->skb = skb;
+-			if (staterr & E1000_RXD_STAT_EOP)
+-				adapter->flags2 &= ~FLAG2_IS_DISCARDING;
+-			goto next_desc;
+-		}
++	if (staterr & E1000_RXD_STAT_VP)
++		__vlan_hwaccel_put_tag(skb, htons(ETH_P_8021Q),
++				       le16_to_cpu(rx_desc->wb.upper.vlan));
+ 
+-		if (unlikely((staterr & E1000_RXDEXT_ERR_FRAME_ERR_MASK) &&
+-			     !(netdev->features & NETIF_F_RXALL))) {
+-			/* recycle */
+-			buffer_info->skb = skb;
+-			goto next_desc;
+-		}
++	return true;
++}
+ 
+-		/* adjust length to remove Ethernet CRC */
+-		if (!(adapter->flags2 & FLAG2_CRC_STRIPPING)) {
+-			/* If configured to store CRC, don't subtract FCS,
+-			 * but keep the FCS bytes out of the total_rx_bytes
+-			 * counter
+-			 */
+-			if (netdev->features & NETIF_F_RXFCS)
+-				total_rx_bytes -= 4;
+-			else
+-				length -= 4;
+-		}
++/**
++ * e1000_clean_rx_irq - Send received data up the network stack
++ * @rx_ring: Rx descriptor ring
++ * @budget: maximum number of frames to process
++ *
++ * Return: the number of frames processed.
++ **/
++static int e1000_clean_rx_irq(struct e1000_ring *rx_ring, int budget)
++{
++	LIBETH_XDP_ONSTACK_BUFF(xdp);
++	struct e1000_adapter *adapter = rx_ring->adapter;
++	struct net_device *netdev = adapter->netdev;
++	struct libeth_rq_napi_stats rs = { };
++	u32 ntc = rx_ring->next_to_clean;
++	u32 cleaned_count = 0;
++	bool strip_fcs;
+ 
+-		total_rx_bytes += length;
+-		total_rx_packets++;
++	strip_fcs = !(adapter->flags2 & FLAG2_CRC_STRIPPING) &&
++		    !(netdev->features & NETIF_F_RXFCS);
+ 
+-		/* code added for copybreak, this should improve
+-		 * performance for small packets with large amounts
+-		 * of reassembly being done in the stack
+-		 */
+-		if (length < copybreak) {
+-			struct sk_buff *new_skb =
+-				napi_alloc_skb(&adapter->napi, length);
+-			if (new_skb) {
+-				skb_copy_to_linear_data_offset(new_skb,
+-							       -NET_IP_ALIGN,
+-							       (skb->data -
+-								NET_IP_ALIGN),
+-							       (length +
+-								NET_IP_ALIGN));
+-				/* save the skb in buffer_info as good */
+-				buffer_info->skb = skb;
+-				skb = new_skb;
+-			}
+-			/* else just continue with the old one */
+-		}
+-		/* end copybreak code */
+-		skb_put(skb, length);
++	libeth_xdp_init_buff(xdp, &rx_ring->xdp, &rx_ring->xdp_rxq);
++
++	while (likely(rs.packets < budget)) {
++		union e1000_rx_desc_extended *rx_desc;
++		u32 staterr, len;
++
++		rx_desc = E1000_RX_DESC_EXT(*rx_ring, ntc);
++		staterr = le32_to_cpu(rx_desc->wb.upper.status_error);
++		if (!(staterr & E1000_RXD_STAT_DD))
++			break;
+ 
+-		/* Receive Checksum Offload */
+-		e1000_rx_checksum(adapter, staterr, skb);
++		/* read descriptor and rx buffer after status DD */
++		dma_rmb();
+ 
+-		e1000_rx_hash(netdev, rx_desc->wb.lower.hi_dword.rss, skb);
++		len = le16_to_cpu(rx_desc->wb.upper.length);
++		if (unlikely(strip_fcs) && (staterr & E1000_RXD_STAT_EOP))
++			len = e1000_rx_strip_fcs(xdp, len);
+ 
+-		e1000_receive_skb(adapter, netdev, skb, staterr,
+-				  rx_desc->wb.upper.vlan);
++		libeth_xdp_process_buff(xdp, &rx_ring->rx_fqes[ntc], len);
++
++		if (unlikely(++ntc == rx_ring->count))
++			ntc = 0;
++		cleaned_count++;
++
++		/* errors are only valid for DD + EOP descriptors */
++		if ((staterr & E1000_RXD_STAT_EOP) && likely(xdp->data)) {
++			if (unlikely((staterr & E1000_RXDEXT_ERR_FRAME_ERR_MASK) &&
++				     !(netdev->features & NETIF_F_RXALL)))
++				libeth_xdp_return_buff_slow(xdp);
++			else
++				libeth_xdp_run_pass(xdp, NULL, &adapter->napi,
++						    &rs, rx_desc, NULL,
++						    e1000_rx_populate_skb);
++		}
+ 
+-next_desc:
+ 		rx_desc->wb.upper.status_error &= cpu_to_le32(~0xFF);
+ 
+ 		/* return some buffers to hardware, one at a time is too slow */
+ 		if (cleaned_count >= E1000_RX_BUFFER_WRITE) {
+-			adapter->alloc_rx_buf(rx_ring, cleaned_count,
+-					      GFP_ATOMIC);
++			e1000_alloc_rx_buffers(rx_ring, cleaned_count);
+ 			cleaned_count = 0;
+ 		}
+-
+-		/* use prefetched values */
+-		rx_desc = next_rxd;
+-		buffer_info = next_buffer;
+-
+-		staterr = le32_to_cpu(rx_desc->wb.upper.status_error);
+ 	}
+-	rx_ring->next_to_clean = i;
++
++	rx_ring->next_to_clean = ntc;
++	libeth_xdp_save_buff(&rx_ring->xdp, xdp);
+ 
+ 	cleaned_count = e1000_desc_unused(rx_ring);
+ 	if (cleaned_count)
+-		adapter->alloc_rx_buf(rx_ring, cleaned_count, GFP_ATOMIC);
++		e1000_alloc_rx_buffers(rx_ring, cleaned_count);
+ 
+-	adapter->total_rx_bytes += total_rx_bytes;
+-	adapter->total_rx_packets += total_rx_packets;
+-	return cleaned;
++	adapter->total_rx_bytes += rs.bytes;
++	adapter->total_rx_packets += rs.packets;
++
++	return rs.packets;
+ }
+ 
+ static void e1000_put_txbuf(struct e1000_ring *tx_ring,
+@@ -1121,183 +980,65 @@ static bool e1000_clean_tx_irq(struct e1000_ring *tx_ring)
+ 	return count < tx_ring->count;
+ }
+ 
+-static void e1000_consume_page(struct e1000_buffer *bi, struct sk_buff *skb,
+-			       u16 length)
+-{
+-	bi->page = NULL;
+-	skb->len += length;
+-	skb->data_len += length;
+-	skb->truesize += PAGE_SIZE;
+-}
+-
+ /**
+- * e1000_clean_jumbo_rx_irq - Send received data up the network stack; legacy
++ * e1000_rx_fq_create - create the Rx buffer queue
+  * @rx_ring: Rx descriptor ring
+- * @work_done: output parameter for indicating completed work
+- * @work_to_do: how many packets we can clean
+  *
+- * the return value indicates whether actual cleaning was done, there
+- * is no guarantee that everything was cleaned
++ * The hardware can only use Rx buffers with a size which is a power of two
++ * (see e1000_setup_rctl()), so use 2 KB buffers and let it chain multiple
++ * descriptors for bigger frames. When long packet reception is disabled,
++ * received frames are never bigger than a VLAN tagged frame, so smaller
++ * buffers are enough even if the hardware is set to 2 KB.
++ *
++ * Return: 0 on success, negative on failure
+  **/
+-static bool e1000_clean_jumbo_rx_irq(struct e1000_ring *rx_ring, int *work_done,
+-				     int work_to_do)
++static int e1000_rx_fq_create(struct e1000_ring *rx_ring)
+ {
+ 	struct e1000_adapter *adapter = rx_ring->adapter;
+ 	struct net_device *netdev = adapter->netdev;
+-	struct pci_dev *pdev = adapter->pdev;
+-	union e1000_rx_desc_extended *rx_desc, *next_rxd;
+-	struct e1000_buffer *buffer_info, *next_buffer;
+-	u32 length, staterr;
+-	unsigned int i;
+-	int cleaned_count = 0;
+-	bool cleaned = false;
+-	unsigned int total_rx_bytes = 0, total_rx_packets = 0;
+-	struct skb_shared_info *shinfo;
+-
+-	i = rx_ring->next_to_clean;
+-	rx_desc = E1000_RX_DESC_EXT(*rx_ring, i);
+-	staterr = le32_to_cpu(rx_desc->wb.upper.status_error);
+-	buffer_info = &rx_ring->buffer_info[i];
+-
+-	while (staterr & E1000_RXD_STAT_DD) {
+-		struct sk_buff *skb;
+-
+-		if (*work_done >= work_to_do)
+-			break;
+-		(*work_done)++;
+-		dma_rmb();	/* read descriptor and rx_buffer_info after status DD */
+-
+-		skb = buffer_info->skb;
+-		buffer_info->skb = NULL;
+-
+-		++i;
+-		if (i == rx_ring->count)
+-			i = 0;
+-		next_rxd = E1000_RX_DESC_EXT(*rx_ring, i);
 -		prefetch(next_rxd);
 -
 -		next_buffer = &rx_ring->buffer_info[i];
 -
 -		cleaned = true;
 -		cleaned_count++;
--		dma_unmap_single(&pdev->dev, buffer_info->dma,
--				 adapter->rx_ps_bsize0, DMA_FROM_DEVICE);
+-		dma_unmap_page(&pdev->dev, buffer_info->dma, PAGE_SIZE,
+-			       DMA_FROM_DEVICE);
 -		buffer_info->dma = 0;
 -
--		/* see !EOP comment in other Rx routine */
--		if (!(staterr & E1000_RXD_STAT_EOP))
--			adapter->flags2 |= FLAG2_IS_DISCARDING;
+-		length = le16_to_cpu(rx_desc->wb.upper.length);
 -
--		if (adapter->flags2 & FLAG2_IS_DISCARDING) {
--			e_dbg("Packet Split buffers didn't pick up the full packet\n");
--			dev_kfree_skb_irq(skb);
--			if (staterr & E1000_RXD_STAT_EOP)
--				adapter->flags2 &= ~FLAG2_IS_DISCARDING;
+-		/* errors is only valid for DD + EOP descriptors */
+-		if (unlikely((staterr & E1000_RXD_STAT_EOP) &&
+-			     ((staterr & E1000_RXDEXT_ERR_FRAME_ERR_MASK) &&
+-			      !(netdev->features & NETIF_F_RXALL)))) {
+-			/* recycle both page and skb */
+-			buffer_info->skb = skb;
+-			/* an error means any chain goes out the window too */
+-			if (rx_ring->rx_skb_top)
+-				dev_kfree_skb_irq(rx_ring->rx_skb_top);
+-			rx_ring->rx_skb_top = NULL;
 -			goto next_desc;
 -		}
--
--		if (unlikely((staterr & E1000_RXDEXT_ERR_FRAME_ERR_MASK) &&
--			     !(netdev->features & NETIF_F_RXALL))) {
--			dev_kfree_skb_irq(skb);
+-#define rxtop (rx_ring->rx_skb_top)
+-		if (!(staterr & E1000_RXD_STAT_EOP)) {
+-			/* this descriptor is only the beginning (or middle) */
+-			if (!rxtop) {
+-				/* this is the beginning of a chain */
+-				rxtop = skb;
+-				skb_fill_page_desc(rxtop, 0, buffer_info->page,
+-						   0, length);
+-			} else {
+-				/* this is the middle of a chain */
+-				shinfo = skb_shinfo(rxtop);
+-				skb_fill_page_desc(rxtop, shinfo->nr_frags,
+-						   buffer_info->page, 0,
+-						   length);
+-				/* re-use the skb, only consumed the page */
+-				buffer_info->skb = skb;
+-			}
+-			e1000_consume_page(buffer_info, rxtop, length);
 -			goto next_desc;
--		}
--
--		length = le16_to_cpu(rx_desc->wb.middle.length0);
--
--		if (!length) {
--			e_dbg("Last part of the packet spanning multiple descriptors\n");
--			dev_kfree_skb_irq(skb);
--			goto next_desc;
--		}
--
--		/* Good Receive */
--		skb_put(skb, length);
--
--		{
--			/* this looks ugly, but it seems compiler issues make
--			 * it more efficient than reusing j
--			 */
--			int l1 = le16_to_cpu(rx_desc->wb.upper.length[0]);
--
--			/* page alloc/put takes too long and effects small
--			 * packet throughput, so unsplit small packets and
--			 * save the alloc/put
--			 */
--			if (l1 && (l1 <= copybreak) &&
--			    ((length + l1) <= adapter->rx_ps_bsize0)) {
--				ps_page = &buffer_info->ps_pages[0];
--
--				dma_sync_single_for_cpu(&pdev->dev,
--							ps_page->dma,
--							PAGE_SIZE,
--							DMA_FROM_DEVICE);
--				memcpy(skb_tail_pointer(skb),
--				       page_address(ps_page->page), l1);
--				dma_sync_single_for_device(&pdev->dev,
--							   ps_page->dma,
--							   PAGE_SIZE,
--							   DMA_FROM_DEVICE);
--
--				/* remove the CRC */
--				if (!(adapter->flags2 & FLAG2_CRC_STRIPPING)) {
--					if (!(netdev->features & NETIF_F_RXFCS))
--						l1 -= 4;
+-		} else {
+-			if (rxtop) {
+-				/* end of the chain */
+-				shinfo = skb_shinfo(rxtop);
+-				skb_fill_page_desc(rxtop, shinfo->nr_frags,
+-						   buffer_info->page, 0,
+-						   length);
+-				/* re-use the current skb, we only consumed the
+-				 * page
+-				 */
+-				buffer_info->skb = skb;
+-				skb = rxtop;
+-				rxtop = NULL;
+-				e1000_consume_page(buffer_info, skb, length);
+-			} else {
+-				/* no chain, got EOP, this buf is the packet
+-				 * copybreak to save the put_page/alloc_page
+-				 */
+-				if (length <= copybreak &&
+-				    skb_tailroom(skb) >= length) {
+-					memcpy(skb_tail_pointer(skb),
+-					       page_address(buffer_info->page),
+-					       length);
+-					/* re-use the page, so don't erase
+-					 * buffer_info->page
+-					 */
+-					skb_put(skb, length);
+-				} else {
+-					skb_fill_page_desc(skb, 0,
+-							   buffer_info->page, 0,
+-							   length);
+-					e1000_consume_page(buffer_info, skb,
+-							   length);
 -				}
--
--				skb_put(skb, l1);
--				goto copydone;
--			}	/* if */
+-			}
 -		}
 -
--		for (j = 0; j < PS_PAGE_BUFFERS; j++) {
--			length = le16_to_cpu(rx_desc->wb.upper.length[j]);
--			if (!length)
--				break;
--
--			ps_page = &buffer_info->ps_pages[j];
--			dma_unmap_page(&pdev->dev, ps_page->dma, PAGE_SIZE,
--				       DMA_FROM_DEVICE);
--			ps_page->dma = 0;
--			skb_fill_page_desc(skb, j, ps_page->page, 0, length);
--			ps_page->page = NULL;
--			skb->len += length;
--			skb->data_len += length;
--			skb->truesize += PAGE_SIZE;
--		}
--
--		/* strip the ethernet crc, problem is we're using pages now so
--		 * this whole operation can get a little cpu intensive
--		 */
--		if (!(adapter->flags2 & FLAG2_CRC_STRIPPING)) {
--			if (!(netdev->features & NETIF_F_RXFCS))
--				pskb_trim(skb, skb->len - 4);
--		}
--
--copydone:
+-		/* Receive Checksum Offload */
+-		e1000_rx_checksum(adapter, staterr, skb);
++	struct libeth_fq fq = {
++		.count		= rx_ring->count,
++		.type		= LIBETH_FQE_SHORT,
++		.truesize	= PAGE_SIZE,
++		.nid		= NUMA_NO_NODE,
++	};
++	u32 len;
++	int err;
+ 
+-		e1000_rx_hash(netdev, rx_desc->wb.lower.hi_dword.rss, skb);
++	if (netdev->mtu > ETH_DATA_LEN)
++		len = E1000_RX_BUFFER_LEN;
++	else
++		len = VLAN_ETH_FRAME_LEN + ETH_FCS_LEN;
+ 
+-		/* probably a little skewed due to removing CRC */
 -		total_rx_bytes += skb->len;
 -		total_rx_packets++;
--
--		e1000_rx_checksum(adapter, staterr, skb);
--
--		e1000_rx_hash(netdev, rx_desc->wb.lower.hi_dword.rss, skb);
--
--		if (rx_desc->wb.upper.header_status &
--		    cpu_to_le16(E1000_RXDPS_HDRSTAT_HDRSP))
--			adapter->rx_hdr_split++;
--
++	/* the smallest buffer able to hold len bytes, up to a page */
++	fq.buf_len = ALIGN(len, LIBETH_RX_BUF_STRIDE);
+ 
+-		/* eth type trans needs skb->data to point to something */
+-		if (!pskb_may_pull(skb, ETH_HLEN)) {
+-			e_err("pskb_may_pull failed.\n");
+-			dev_kfree_skb_irq(skb);
+-			goto next_desc;
+-		}
++	err = libeth_rx_fq_create(&fq, &adapter->napi);
++	if (err)
++		return err;
+ 
 -		e1000_receive_skb(adapter, netdev, skb, staterr,
--				  rx_desc->wb.middle.vlan);
--
+-				  rx_desc->wb.upper.vlan);
++	if (WARN_ON_ONCE(fq.buf_len < len)) {
++		err = -EINVAL;
++		goto err_destroy;
++	}
+ 
 -next_desc:
--		rx_desc->wb.middle.status_error &= cpu_to_le32(~0xFF);
--		buffer_info->skb = NULL;
--
+-		rx_desc->wb.upper.status_error &= cpu_to_le32(~0xFF);
++	err = __xdp_rxq_info_reg(&rx_ring->xdp_rxq, netdev, 0,
++				 adapter->napi.napi_id, fq.truesize);
++	if (err)
++		goto err_destroy;
+ 
 -		/* return some buffers to hardware, one at a time is too slow */
--		if (cleaned_count >= E1000_RX_BUFFER_WRITE) {
+-		if (unlikely(cleaned_count >= E1000_RX_BUFFER_WRITE)) {
 -			adapter->alloc_rx_buf(rx_ring, cleaned_count,
 -					      GFP_ATOMIC);
 -			cleaned_count = 0;
 -		}
--
++	xdp_rxq_info_attach_page_pool(&rx_ring->xdp_rxq, fq.pp);
+ 
 -		/* use prefetched values */
 -		rx_desc = next_rxd;
 -		buffer_info = next_buffer;
--
--		staterr = le32_to_cpu(rx_desc->wb.middle.status_error);
++	rx_ring->pp = fq.pp;
++	rx_ring->rx_fqes = fq.fqes;
++	rx_ring->truesize = fq.truesize;
+ 
+-		staterr = le32_to_cpu(rx_desc->wb.upper.status_error);
 -	}
 -	rx_ring->next_to_clean = i;
--
++	return 0;
+ 
 -	cleaned_count = e1000_desc_unused(rx_ring);
 -	if (cleaned_count)
 -		adapter->alloc_rx_buf(rx_ring, cleaned_count, GFP_ATOMIC);
--
++err_destroy:
++	libeth_rx_fq_destroy(&fq);
+ 
 -	adapter->total_rx_bytes += total_rx_bytes;
 -	adapter->total_rx_packets += total_rx_packets;
 -	return cleaned;
--}
--
- static void e1000_consume_page(struct e1000_buffer *bi, struct sk_buff *skb,
- 			       u16 length)
- {
-@@ -1692,9 +1308,8 @@ static void e1000_clean_rx_ring(struct e1000_ring *rx_ring)
- {
- 	struct e1000_adapter *adapter = rx_ring->adapter;
- 	struct e1000_buffer *buffer_info;
--	struct e1000_ps_page *ps_page;
- 	struct pci_dev *pdev = adapter->pdev;
--	unsigned int i, j;
-+	unsigned int i;
++	return err;
+ }
  
- 	/* Free all the Rx ring sk_buffs */
- 	for (i = 0; i < rx_ring->count; i++) {
-@@ -1707,10 +1322,6 @@ static void e1000_clean_rx_ring(struct e1000_ring *rx_ring)
- 			else if (adapter->clean_rx == e1000_clean_jumbo_rx_irq)
- 				dma_unmap_page(&pdev->dev, buffer_info->dma,
- 					       PAGE_SIZE, DMA_FROM_DEVICE);
--			else if (adapter->clean_rx == e1000_clean_rx_irq_ps)
--				dma_unmap_single(&pdev->dev, buffer_info->dma,
--						 adapter->rx_ps_bsize0,
--						 DMA_FROM_DEVICE);
- 			buffer_info->dma = 0;
- 		}
- 
-@@ -1723,17 +1334,6 @@ static void e1000_clean_rx_ring(struct e1000_ring *rx_ring)
- 			dev_kfree_skb(buffer_info->skb);
- 			buffer_info->skb = NULL;
- 		}
--
--		for (j = 0; j < PS_PAGE_BUFFERS; j++) {
--			ps_page = &buffer_info->ps_pages[j];
--			if (!ps_page->page)
--				break;
--			dma_unmap_page(&pdev->dev, ps_page->dma, PAGE_SIZE,
--				       DMA_FROM_DEVICE);
--			ps_page->dma = 0;
--			put_page(ps_page->page);
--			ps_page->page = NULL;
--		}
- 	}
- 
- 	/* there also may be some cached data from a chained receive */
-@@ -2384,31 +1984,20 @@ int e1000e_setup_tx_resources(struct e1000_ring *tx_ring)
- int e1000e_setup_rx_resources(struct e1000_ring *rx_ring)
+ /**
+@@ -1306,40 +1047,30 @@ static bool e1000_clean_jumbo_rx_irq(struct e1000_ring *rx_ring, int *work_done,
+  **/
+ static void e1000_clean_rx_ring(struct e1000_ring *rx_ring)
  {
- 	struct e1000_adapter *adapter = rx_ring->adapter;
+-	struct e1000_adapter *adapter = rx_ring->adapter;
 -	struct e1000_buffer *buffer_info;
--	int i, size, desc_len, err = -ENOMEM;
-+	int size, err = -ENOMEM;
+-	struct pci_dev *pdev = adapter->pdev;
+-	unsigned int i;
++	struct libeth_fq fq = {
++		.fqes	= rx_ring->rx_fqes,
++		.pp	= rx_ring->pp,
++	};
  
- 	size = sizeof(struct e1000_buffer) * rx_ring->count;
- 	rx_ring->buffer_info = vzalloc(size);
- 	if (!rx_ring->buffer_info)
- 		goto err;
- 
+-	/* Free all the Rx ring sk_buffs */
 -	for (i = 0; i < rx_ring->count; i++) {
 -		buffer_info = &rx_ring->buffer_info[i];
--		buffer_info->ps_pages = kzalloc_objs(struct e1000_ps_page,
--						     PS_PAGE_BUFFERS);
--		if (!buffer_info->ps_pages)
--			goto err_pages;
--	}
--
--	desc_len = sizeof(union e1000_rx_desc_packet_split);
--
- 	/* Round up to nearest 4K */
--	rx_ring->size = rx_ring->count * desc_len;
-+	rx_ring->size = rx_ring->count * sizeof(union e1000_rx_desc_extended);
- 	rx_ring->size = ALIGN(rx_ring->size, 4096);
+-		if (buffer_info->dma) {
+-			if (adapter->clean_rx == e1000_clean_rx_irq)
+-				dma_unmap_single(&pdev->dev, buffer_info->dma,
+-						 adapter->rx_buffer_len,
+-						 DMA_FROM_DEVICE);
+-			else if (adapter->clean_rx == e1000_clean_jumbo_rx_irq)
+-				dma_unmap_page(&pdev->dev, buffer_info->dma,
+-					       PAGE_SIZE, DMA_FROM_DEVICE);
+-			buffer_info->dma = 0;
+-		}
++	if (rx_ring->rx_fqes) {
++		u32 i = rx_ring->next_to_clean;
  
- 	err = e1000_alloc_ring_dma(adapter, rx_ring);
- 	if (err)
--		goto err_pages;
-+		goto err;
+-		if (buffer_info->page) {
+-			put_page(buffer_info->page);
+-			buffer_info->page = NULL;
+-		}
++		libeth_xdp_return_stash(&rx_ring->xdp);
+ 
+-		if (buffer_info->skb) {
+-			dev_kfree_skb(buffer_info->skb);
+-			buffer_info->skb = NULL;
++		/* Free all the buffers owned by the hardware */
++		while (i != rx_ring->next_to_use) {
++			libeth_rx_recycle_slow(rx_ring->rx_fqes[i].netmem);
++
++			if (unlikely(++i == rx_ring->count))
++				i = 0;
+ 		}
+-	}
+ 
+-	/* there also may be some cached data from a chained receive */
+-	if (rx_ring->rx_skb_top) {
+-		dev_kfree_skb(rx_ring->rx_skb_top);
+-		rx_ring->rx_skb_top = NULL;
++		xdp_rxq_info_detach_mem_model(&rx_ring->xdp_rxq);
++		xdp_rxq_info_unreg(&rx_ring->xdp_rxq);
++
++		libeth_rx_fq_destroy(&fq);
++		rx_ring->rx_fqes = NULL;
++		rx_ring->pp = NULL;
+ 	}
+ 
+ 	/* Zero out the descriptor ring */
+@@ -1347,7 +1078,6 @@ static void e1000_clean_rx_ring(struct e1000_ring *rx_ring)
  
  	rx_ring->next_to_clean = 0;
  	rx_ring->next_to_use = 0;
-@@ -2416,11 +2005,6 @@ int e1000e_setup_rx_resources(struct e1000_ring *rx_ring)
+-	adapter->flags2 &= ~FLAG2_IS_DISCARDING;
+ }
  
- 	return 0;
- 
--err_pages:
--	for (i = 0; i < rx_ring->count; i++) {
--		buffer_info = &rx_ring->buffer_info[i];
--		kfree(buffer_info->ps_pages);
--	}
- err:
- 	vfree(rx_ring->buffer_info);
- 	e_err("Unable to allocate memory for the receive descriptor ring\n");
-@@ -2484,13 +2068,9 @@ void e1000e_free_rx_resources(struct e1000_ring *rx_ring)
+ static void e1000e_downshift_workaround(struct work_struct *work)
+@@ -1984,31 +1714,22 @@ int e1000e_setup_tx_resources(struct e1000_ring *tx_ring)
+ int e1000e_setup_rx_resources(struct e1000_ring *rx_ring)
  {
  	struct e1000_adapter *adapter = rx_ring->adapter;
- 	struct pci_dev *pdev = adapter->pdev;
--	int i;
+-	int size, err = -ENOMEM;
+-
+-	size = sizeof(struct e1000_buffer) * rx_ring->count;
+-	rx_ring->buffer_info = vzalloc(size);
+-	if (!rx_ring->buffer_info)
+-		goto err;
++	int err;
+ 
+ 	/* Round up to nearest 4K */
+ 	rx_ring->size = rx_ring->count * sizeof(union e1000_rx_desc_extended);
+ 	rx_ring->size = ALIGN(rx_ring->size, 4096);
+ 
+ 	err = e1000_alloc_ring_dma(adapter, rx_ring);
+-	if (err)
+-		goto err;
++	if (err) {
++		e_err("Unable to allocate memory for the receive descriptor ring\n");
++		return err;
++	}
+ 
+ 	rx_ring->next_to_clean = 0;
+ 	rx_ring->next_to_use = 0;
+-	rx_ring->rx_skb_top = NULL;
+ 
+ 	return 0;
+-
+-err:
+-	vfree(rx_ring->buffer_info);
+-	e_err("Unable to allocate memory for the receive descriptor ring\n");
+-	return err;
+ }
+ 
+ /**
+@@ -2071,9 +1792,6 @@ void e1000e_free_rx_resources(struct e1000_ring *rx_ring)
  
  	e1000_clean_rx_ring(rx_ring);
  
--	for (i = 0; i < rx_ring->count; i++)
--		kfree(rx_ring->buffer_info[i].ps_pages);
+-	vfree(rx_ring->buffer_info);
+-	rx_ring->buffer_info = NULL;
 -
- 	vfree(rx_ring->buffer_info);
- 	rx_ring->buffer_info = NULL;
- 
-@@ -3037,9 +2617,6 @@ static void e1000_configure_tx(struct e1000_adapter *adapter)
- 	}
- }
- 
--#define PAGE_USE_COUNT(S) (((S) >> PAGE_SHIFT) + \
--			   (((S) & (PAGE_SIZE - 1)) ? 1 : 0))
--
- /**
-  * e1000_setup_rctl - configure the receive control registers
-  * @adapter: Board private structure
-@@ -3048,7 +2625,6 @@ static void e1000_setup_rctl(struct e1000_adapter *adapter)
- {
+ 	dma_free_coherent(&pdev->dev, rx_ring->size, rx_ring->desc,
+ 			  rx_ring->dma);
+ 	rx_ring->desc = NULL;
+@@ -2264,13 +1982,13 @@ static int e1000e_poll(struct napi_struct *napi, int budget)
+ 						     napi);
  	struct e1000_hw *hw = &adapter->hw;
- 	u32 rctl, rfctl;
--	u32 pages = 0;
+ 	struct net_device *poll_dev = adapter->netdev;
+-	int tx_cleaned, work_done = 0;
++	int tx_cleaned, work_done;
  
- 	/* Workaround Si errata on PCHx - configure jumbo frame flow.
- 	 * If jumbo frames not set, program related MAC/PHY registers
-@@ -3131,48 +2707,8 @@ static void e1000_setup_rctl(struct e1000_adapter *adapter)
- 	rfctl |= E1000_RFCTL_EXTEN;
- 	ew32(RFCTL, rfctl);
+ 	adapter = netdev_priv(poll_dev);
  
--	/* 82571 and greater support packet-split where the protocol
--	 * header is placed in skb->data and the packet data is
--	 * placed in pages hanging off of skb_shinfo(skb)->nr_frags.
--	 * In the case of a non-split, skb->data is linearly filled,
--	 * followed by the page buffers.  Therefore, skb->data is
--	 * sized to hold the largest protocol header.
--	 *
--	 * allocations using alloc_page take too long for regular MTU
--	 * so only enable packet split for jumbo frames
--	 *
--	 * Using pages when the page size is greater than 16k wastes
--	 * a lot of memory, since we allocate 3 pages at all times
--	 * per packet.
--	 */
--	pages = PAGE_USE_COUNT(adapter->netdev->mtu);
--	if ((pages <= 3) && (PAGE_SIZE <= 16384) && (rctl & E1000_RCTL_LPE))
--		adapter->rx_ps_pages = pages;
--	else
--		adapter->rx_ps_pages = 0;
--
--	if (adapter->rx_ps_pages) {
--		u32 psrctl = 0;
--
--		/* Enable Packet split descriptors */
--		rctl |= E1000_RCTL_DTYP_PS;
--
--		psrctl |= adapter->rx_ps_bsize0 >> E1000_PSRCTL_BSIZE0_SHIFT;
--
--		switch (adapter->rx_ps_pages) {
--		case 3:
--			psrctl |= PAGE_SIZE << E1000_PSRCTL_BSIZE3_SHIFT;
--			fallthrough;
--		case 2:
--			psrctl |= PAGE_SIZE << E1000_PSRCTL_BSIZE2_SHIFT;
--			fallthrough;
--		case 1:
--			psrctl |= PAGE_SIZE >> E1000_PSRCTL_BSIZE1_SHIFT;
--			break;
--		}
--
--		ew32(PSRCTL, psrctl);
+ 	tx_cleaned = e1000_clean_tx_irq(adapter->tx_ring);
+ 
+-	adapter->clean_rx(adapter->rx_ring, &work_done, budget);
++	work_done = e1000_clean_rx_irq(adapter->rx_ring, budget);
+ 
+ 	if (!tx_cleaned || work_done == budget)
+ 		return budget;
+@@ -2682,25 +2400,9 @@ static void e1000_setup_rctl(struct e1000_adapter *adapter)
+ 		e1e_wphy(hw, 22, phy_data);
+ 	}
+ 
+-	/* Setup buffer sizes */
+-	rctl &= ~E1000_RCTL_SZ_4096;
+-	rctl |= E1000_RCTL_BSEX;
+-	switch (adapter->rx_buffer_len) {
+-	case 2048:
+-	default:
+-		rctl |= E1000_RCTL_SZ_2048;
+-		rctl &= ~E1000_RCTL_BSEX;
+-		break;
+-	case 4096:
+-		rctl |= E1000_RCTL_SZ_4096;
+-		break;
+-	case 8192:
+-		rctl |= E1000_RCTL_SZ_8192;
+-		break;
+-	case 16384:
+-		rctl |= E1000_RCTL_SZ_16384;
+-		break;
 -	}
-+	/* Use the extended descriptor format, not packet split */
-+	rctl &= ~E1000_RCTL_DTYP_PS;
++	/* Setup buffer sizes, bigger frames span multiple descriptors */
++	rctl &= ~(E1000_RCTL_SZ_4096 | E1000_RCTL_BSEX);
++	rctl |= E1000_RCTL_SZ_2048;
  
- 	/* This is useful for sniffing bad packets. */
- 	if (adapter->netdev->features & NETIF_F_RXALL) {
-@@ -3209,13 +2745,7 @@ static void e1000_configure_rx(struct e1000_adapter *adapter)
+ 	/* Enable Extended Status in all Receive Descriptors */
+ 	rfctl = er32(RFCTL);
+@@ -2745,15 +2447,7 @@ static void e1000_configure_rx(struct e1000_adapter *adapter)
  	u64 rdba;
  	u32 rdlen, rctl, rxcsum, ctrl_ext;
  
--	if (adapter->rx_ps_pages) {
--		/* this is a 32 byte descriptor */
--		rdlen = rx_ring->count *
--		    sizeof(union e1000_rx_desc_packet_split);
--		adapter->clean_rx = e1000_clean_rx_irq_ps;
--		adapter->alloc_rx_buf = e1000_alloc_rx_buffers_ps;
--	} else if (adapter->netdev->mtu > ETH_FRAME_LEN + ETH_FCS_LEN) {
-+	if (adapter->netdev->mtu > ETH_FRAME_LEN + ETH_FCS_LEN) {
- 		rdlen = rx_ring->count * sizeof(union e1000_rx_desc_extended);
- 		adapter->clean_rx = e1000_clean_jumbo_rx_irq;
- 		adapter->alloc_rx_buf = e1000_alloc_jumbo_rx_buffers;
-@@ -4481,7 +4011,6 @@ static int e1000_sw_init(struct e1000_adapter *adapter)
+-	if (adapter->netdev->mtu > ETH_FRAME_LEN + ETH_FCS_LEN) {
+-		rdlen = rx_ring->count * sizeof(union e1000_rx_desc_extended);
+-		adapter->clean_rx = e1000_clean_jumbo_rx_irq;
+-		adapter->alloc_rx_buf = e1000_alloc_jumbo_rx_buffers;
+-	} else {
+-		rdlen = rx_ring->count * sizeof(union e1000_rx_desc_extended);
+-		adapter->clean_rx = e1000_clean_rx_irq;
+-		adapter->alloc_rx_buf = e1000_alloc_rx_buffers;
+-	}
++	rdlen = rx_ring->count * sizeof(union e1000_rx_desc_extended);
+ 
+ 	/* disable receives while setting up the descriptors */
+ 	rctl = er32(RCTL);
+@@ -3305,9 +2999,10 @@ static int e1000e_config_hwtstamp(struct e1000_adapter *adapter,
+  * e1000_configure - configure the hardware for Rx and Tx
+  * @adapter: private board structure
+  **/
+-static void e1000_configure(struct e1000_adapter *adapter)
++static int e1000_configure(struct e1000_adapter *adapter)
+ {
+ 	struct e1000_ring *rx_ring = adapter->rx_ring;
++	int err;
+ 
+ 	e1000e_set_rx_mode(adapter->netdev);
+ 
+@@ -3320,7 +3015,14 @@ static void e1000_configure(struct e1000_adapter *adapter)
+ 		e1000e_setup_rss_hash(adapter);
+ 	e1000_setup_rctl(adapter);
+ 	e1000_configure_rx(adapter);
+-	adapter->alloc_rx_buf(rx_ring, e1000_desc_unused(rx_ring), GFP_KERNEL);
++
++	err = e1000_rx_fq_create(rx_ring);
++	if (err)
++		return err;
++
++	e1000_alloc_rx_buffers(rx_ring, e1000_desc_unused(rx_ring));
++
++	return 0;
+ }
+ 
+ /**
+@@ -3783,7 +3485,8 @@ static void e1000e_trigger_lsc(struct e1000_adapter *adapter)
+ void e1000e_up(struct e1000_adapter *adapter)
+ {
+ 	/* hardware has been reset, we need to reload some things */
+-	e1000_configure(adapter);
++	if (e1000_configure(adapter))
++		e_err("Unable to allocate the Rx buffers\n");
+ 
+ 	clear_bit(__E1000_DOWN, &adapter->state);
+ 
+@@ -4010,7 +3713,6 @@ static int e1000_sw_init(struct e1000_adapter *adapter)
+ {
  	struct net_device *netdev = adapter->netdev;
  
- 	adapter->rx_buffer_len = VLAN_ETH_FRAME_LEN + ETH_FCS_LEN;
--	adapter->rx_ps_bsize0 = 128;
+-	adapter->rx_buffer_len = VLAN_ETH_FRAME_LEN + ETH_FCS_LEN;
  	adapter->max_frame_size = netdev->mtu + VLAN_ETH_HLEN + ETH_FCS_LEN;
  	adapter->min_frame_size = ETH_ZLEN + ETH_FCS_LEN;
  	adapter->tx_ring_count = E1000_DEFAULT_TXD;
+@@ -4223,9 +3925,11 @@ int e1000e_open(struct net_device *netdev)
+ 	/* before we allocate an interrupt, we must be ready to handle it.
+ 	 * Setting DEBUG_SHIRQ in the kernel makes it fire an interrupt
+ 	 * as soon as we call pci_request_irq, so we have to setup our
+-	 * clean_rx handler before we do so.
++	 * Rx buffers before we do so.
+ 	 */
+-	e1000_configure(adapter);
++	err = e1000_configure(adapter);
++	if (err)
++		goto err_req_irq;
+ 
+ 	err = e1000_request_irq(adapter);
+ 	if (err)
+@@ -5627,23 +5331,6 @@ static int e1000_change_mtu(struct net_device *netdev, int new_mtu)
+ 	if (netif_running(netdev))
+ 		e1000e_down(adapter, true);
+ 
+-	/* NOTE: netdev_alloc_skb reserves 16 bytes, and typically NET_IP_ALIGN
+-	 * means we reserve 2 more, this pushes us to allocate from the next
+-	 * larger slab size.
+-	 * i.e. RXBUFFER_2048 --> size-4096 slab
+-	 * However with the new *_jumbo_rx* routines, jumbo receives will use
+-	 * fragmented skbs
+-	 */
+-
+-	if (max_frame <= 2048)
+-		adapter->rx_buffer_len = 2048;
+-	else
+-		adapter->rx_buffer_len = 4096;
+-
+-	/* adjust allocation if LPE protects us, and we aren't using SBP */
+-	if (max_frame <= (VLAN_ETH_FRAME_LEN + ETH_FCS_LEN))
+-		adapter->rx_buffer_len = VLAN_ETH_FRAME_LEN + ETH_FCS_LEN;
+-
+ 	if (netif_running(netdev))
+ 		e1000e_up(adapter);
+ 	else
+@@ -7782,5 +7469,7 @@ module_exit(e1000_exit_module);
+ 
+ MODULE_DESCRIPTION("Intel(R) PRO/1000 Network Driver");
+ MODULE_LICENSE("GPL v2");
++MODULE_IMPORT_NS("LIBETH");
++MODULE_IMPORT_NS("LIBETH_XDP");
+ 
+ /* netdev.c */
+diff --git a/drivers/net/ethernet/intel/e1000e/param.c b/drivers/net/ethernet/intel/e1000e/param.c
+index c6f400e6cdea..548e34b9ecfd 100644
+--- a/drivers/net/ethernet/intel/e1000e/param.c
++++ b/drivers/net/ethernet/intel/e1000e/param.c
+@@ -17,12 +17,6 @@
+ #define OPTION_DISABLED 0
+ #define OPTION_ENABLED  1
+ 
+-#define COPYBREAK_DEFAULT 256
+-unsigned int copybreak = COPYBREAK_DEFAULT;
+-module_param(copybreak, uint, 0644);
+-MODULE_PARM_DESC(copybreak,
+-		 "Maximum size of packet that is copied to a new buffer on receive");
+-
+ /* All parameters are treated the same, as an integer array of values.
+  * This macro just reduces the need to repeat the same declaration code
+  * over and over (plus this helps to avoid typo bugs).
 -- 
 2.56.1
 
