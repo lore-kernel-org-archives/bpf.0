@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365946;
-	b=uYuxh2Uzbj/QxohxzVXd3wN6RaV+9T1NwSfTuKLhGlEa4hbq08m+/SXi9+tSBgozVkcE
-	 UMeUrJQ1dK7pmHWxItwRIZgTY6qMKQFDCT5oKv9eHNND4fGJGhXNfdNdcCjKSckP8nuTp
-	 Xn+FC7p4/jgqmsmXPGVL4AxsWP2tTS5Gnvyii9xJyJHRemBsAqI7nZa5ap6jE9HGnOeix
-	 hBORx+f2r10/DyDZLDGpGrPAeGmlpV/kwZOxvXtaPp1wVBiBIvY1LL6OJBCp4A2dTyAbP
-	 aSelq422nx+110x/IVdQCbUTlRzFbTF4a++YtVfDfANU55IZu3jvL4T8R+oTdfHOl7Q==
+	t=1796366275;
+	b=IHTmEtnA8zRYfuv3OQ48Pgyl3TgISf4PNW9Q/NIf6lvd8xAltfFM/7vL217LJEcL6qOi
+	 LGx8GZ/jEUrJtOzTT3QJCPBKZIQU7rVBEevBjWTp3h4/+6AGT+RCkmO3hj/y4AwuKUm5O
+	 F882thbkvoL7TzRtqSCpjddn3gNPPC9RW0eq7wn2t4O62jZ0atDmx2cWiqIu9CJsW+qd3
+	 +Gly0pphBR/P+PUGZL6qniGwu3kmXJHcZjEBUXs0Xkgre1aUCmcY1FQE0ROrcUwxr47Jg
+	 aXX8ZfxHmh3eQau2ziD6N5W8FbNRaJqIb72NvZqb5GiroMAMJSd+gTOJO8uXQDkJbkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365946;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YVfRIDX3MRyBxTZx9jQhhx3xExa/++BxXzWkud68ISI=;
-	b=4HfipnwWxbBhot+YzzPg6xnUACjZmZLH1H8LBWw/gouKFp3KI1s6ZLGMgKvBQZcsY6Au
-	 UQ/W5bqLvNrXgqIbfue+rCOfU/GNz75HoK3B86m6UOvGjHfoX+LLFqyQWcy3WLSl4NDtu
-	 S6lNfxwHTFjsWDosNk8hQFQPBA8PfNj4uf9x/nE3lXI/Ins/d1Xi3dwvjKK0EjXXrTHoP
-	 /Z6S4Wgl9r8dGv6jshRMl5AaGKuGnzYHXCPsTnhE6b2QOyBzxVadheTOHbY3hX3sqTg0X
-	 fS4siKWx52kY1oVxF8nqGbxuDVidGicnzk54EwN9Cel6YQJzY1HHRgCvkVXUvFBIpxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366275;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=O8oeaXqixI3W8QVM4QRALIXJus9pIvAoywAcNItvTAs=;
+	b=JjKGhSv6rJly+QZ1ARKFEUUG8YO2A/+OGmkdnmgJ3Bg145wC92ZpSGX7MrLA/pMItZJt
+	 mCLr0s5W26Jyer4LBIQPdsHUVOcX4JL+aGfoKhBdDRLp7menkdam09YwtnfjhxEYbzP1F
+	 Fj2RVH9GOvGDbRoKsl0Az+nI2WA7aBnSdIhM5JXjJP7B7ZxLjbkbF8IgQfXzRISL47Qml
+	 RalzREQb46DYwz5V0UCNtNvZo2ldj4WwVtGxC+tYs+6u4v6891X7Mj7jTTkClBAAQ6GoC
+	 ZTm5TBtG68NaKYGexOWFSLLwbgRWNFy0qGSzAFWLt0z82sf5fa5fBqR8UqBj149TWCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mG18NdwO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E20mWrDH;
+	arc=none smtp.remote-ip=74.125.227.132
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E6E4606A32C
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 06:32:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F34606A33E
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 06:37:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67F34606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mG18NdwO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4C5C1F000C2;
-	Fri,  4 Dec 2026 06:32:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796365945;
-	bh=YVfRIDX3MRyBxTZx9jQhhx3xExa/++BxXzWkud68ISI=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=mG18NdwOnr75dQ7hjd5XcZuwbCy/D9Wh24EEHmmwAyjqY+4vcCJLqkJ6pZrXL5q6W
-	 XzZC9PBYTdQhHAHKOzljg14WNqq10FA5zTneCxb4+reWGF4SGvCvqwI8i/tQNilugp
-	 BjdWHLIa8FrIaWrgQ1j3TrqK9GIKnP5lnxlpUYQTCkShiIgtX2azr5Y9K+BPB0cMOh
-	 3f1gnEdb5tz5Sde6UnhIf9NESaCJ/oXsqOYTsBop+TMa+QZeUA//zf1iJen0l/8z4A
-	 EkiMg46Sxe+2SPljesvsrH66Oe9ZxnbylyqhEzb+gOxwN64o/jjFNOroQs/MF2EB+w
-	 1dacBx9Dqnu5Q==
-Message-ID: <sashiko-outbox-249231@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf v2 1/2] bpf, sockmap: Reject a ULP on a socket with
- a psock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sechang Lim" <rhkrqnwk98@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261204061110.1929596-2-rhkrqnwk98@gmail.com>
-References: <20261204061110.1929596-1-rhkrqnwk98@gmail.com>
- <20261204061110.1929596-2-rhkrqnwk98@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:32:25 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E20mWrDH
+Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f066a193bbso3819795ad.0
+        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 22:37:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796366275; x=1796971075; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O8oeaXqixI3W8QVM4QRALIXJus9pIvAoywAcNItvTAs=;
+        b=E20mWrDH4dIUSOwLnjHA2no31qLrhFXiwP+/k/EKv2vAmHVbdszTTMx4BeM/D5PW+4
+         /2jTwEMk0hRjxS9/WP5izpCbOqVPV3YwdRIwuazIgufTbCDcBJ562KPZwiEsGYxlmvq0
+         FNDTOx6DdOY72f1bDyo+gnW8NledFsMg+0Kv9wx/2PTudvqtr109/rbkIqntqFifumMS
+         Fg/zleq69T+jITY69Ofyt5GfN/Ac7qmXKZqzFMylbj5a2/5ESziRc3Ade7EAtXJ+oCYc
+         rBi5G3mn+OhbHgxxxmKUCQqUIbcSrPfhy9IM4X2K9haUsW+1Euss1oKyzeycFxaUu3Mm
+         D+Dg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796366275; x=1796971075;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=O8oeaXqixI3W8QVM4QRALIXJus9pIvAoywAcNItvTAs=;
+        b=FO9qtZZ8O8MvU7tn1RwxQZ5nr5syeb5Pv9NhAwJUONaGd/Cqr3n0J/D1zxKBD2kS9A
+         JUaFXhu2TLjVzVEYe/wkXbjFmOvq2gN7UDX6Ms4Vg2zU0IcnHV2e6pJuHasgzoXReeKp
+         I5buIm/rLHx1YN78j9dWgCABK/yeMK6pgDluoyQeMR70WHw5JAEp2vkptjvhKF+fAtIX
+         chgFMF+KQ8SoeKvXtNPCGGyMqHJnVv4Rgd5as+hGre0TIZXOotlW/2EqqQph1ifT5nMM
+         A8pCR5IdewUzxbj2pV8Es7DJHlDYwhkaVVdoomOT2D0ltsrykTslqzudjEleBg1iSkQn
+         3OnQ==
+X-Forwarded-Encrypted: i=1; AL+hErF+gudpA/vJlancaFoCHw3jUUqKkJ5Geythj82rM3o/dUlt9D7ThXmkX17A+VpUCM/HnA4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z91uzs9wCoyUdtxee6aVSymA3LbNv8EjlwnORiApGhahYzHmFhE
+	KCc5TD2lf2lLbcJxaMbgD3OJW8q/mtG2TwrsQoyHq/rrcqf2B/3NVTnZ
+X-Gm-Gg: AZFdTZd2/sOetPlI8TNtqOzmozoywoBQcF4fnLbn++l5DwelbTmCXbKhaMSFGuPyVpc
+	FVoDgDKWm27O2GO6FjM8CVWjZUW1jhBUvrHJU5FwEp3GilNukTi4Yi88TjyvnbHvTQgioMWh9kP
+	INEVo0E6a66ZqzQom6DsyxjoK7Gb6g7UFJ1PQM6XD4O+jJjlJJFEzyBqUbmlfe6fAF47n2ZZDfX
+	kTV4w4UVl4rOL0w4MFkXGcChiqdvvFrRGnDpOoZ18SBhdcMXF2yJwNevbvEcdnSZcKcyrSwDb0I
+	XHqLgEBEd+++h2rrmwbSFfAHP5/ZDp/oNmwsJMOfe+0acQPbdWMZ/kbqRA5qE8pc56Db3Qx5cfd
+	6LUbHTwScE4MRkNIgbJSvdGC2JWiz19TpVyC4b2HZ/saYHbRRAGPyOpmG8hNSsVdM1FQnzbJdAs
+	uDmxkbDHd//yS7wgT05nh5b8kXLqXjD4hxdv6OH0wDju8ltbh8mH3UCzm7vI/IRIqP2wJW5TsoS
+	ktssASIRBwFXkpV0EkhojkZr4FK6tY+zPwyqlnBEB3VZLQfxTTeiw3NtZRSGCH7SoW5g5aYJQMP
+	K4BCwU/V7A0j9b+0F1aLPdfBZFNyE9P20zwAufgglxPV6jF3zl07avUYuk3dQm/idz3tkj61I55
+	nhw==
+X-Received: by 2002:a17:902:d4d0:b0:2e9:8ef0:cf6c with SMTP id d9443c01a7336-2f1ba16a7b4mr11282615ad.26.1796366274817;
+        Thu, 03 Dec 2026 22:37:54 -0800 (PST)
+Received: from localhost.localdomain ([124.126.229.82])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791d29dsm5673735ad.37.2026.12.03.22.37.52
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 22:37:54 -0800 (PST)
+From: Fred Li <dracodingfly@gmail.com>
+To: netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Cc: Fred Li <dracodingfly@gmail.com>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>
+Subject: bpf: tcp_cubic/bbr/dctcp: congestion control not registered when BTF kfunc registration fails
+Date: Fri,  4 Dec 2026 14:36:55 +0800
+Message-ID: <20261204063707.52702-1-dracodingfly@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,189 +99,34 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Critical] tcp: premature icsk_ulp_ops publish crashes
-  subflow_ulp_clone() on listeners
-- [Critical] tcp: icsk_ulp_ops rollback causes NULL deref and UAF in
-  do_tcp_getsockopt()
-- [Medium] tcp: early icsk_ulp_ops publish causes module UAF and stale
-  state in tcp_diag
-- [Medium] tcp: unlocked icsk_ulp_ops reset in __tcp_set_ulp() races
-  with sk_psock_init()
-- [Low] bpf, sockmap: Fixes tag cites e34a07c0ae39 instead of
-  460e6486617c
---
+On a 6.6 kernel (x86_64), the built-in CUBIC, BBR and DCTCP congestion
+control algorithms are silently not registered when
+register_btf_kfunc_id_set() fails, leaving only reno available, even with
+CONFIG_TCP_CONG_CUBIC=y and CONFIG_DEFAULT_TCP_CONG="cubic".
 
-commit 465bb4ab46ca075f14fde9c7bc7c50ceeb8bf320
-Author: Sechang Lim <rhkrqnwk98@gmail.com>
+The registration path in cubictcp_register() is:
 
-> bpf, sockmap: Reject a ULP on a socket with a psock
->
-> A socket in a sockmap can't get TLS keys since commit 460e6486617c
-> ("tls: reject the combination of TLS and sockmap"), but it can still
-> get the TLS ULP. When the socket then leaves the map, sk_write_space
-> is not restored. If the map has an sk_skb program, sk_prot isn't
-> either, and close() spins in sock_map_close() forever.
->
-> Reject the ULP with -EBUSY on a socket with a psock. A BPF program can
-> add the socket to a sockmap without lock_sock(), so set icsk_ulp_ops
-> before ->init(), under sk_callback_lock and only if there is no psock.
-> sk_psock_init() checks for a ULP under the same lock.
->
-> Remove tls_update(), tcp_update_ulp() and the psock check in TLS,
-> which are now dead.
->
-> Fixes: e34a07c0ae39 ("sock: redo the psock vs ULP protection check")
-> Suggested-by: Alexei Starovoitov <ast@kernel.org>
-> Signed-off-by: Sechang Lim <rhkrqnwk98@gmail.com>
 
-[Severity: Low]
-Should the Fixes tag reference 460e6486617c ("tls: reject the combination of
-TLS and sockmap") instead of e34a07c0ae39 ("sock: redo the psock vs ULP
-protection check")?
+ret = register_btf_kfunc_id_set(BPF_PROG_TYPE_STRUCT_OPS,
+				&tcp_cubic_kfunc_set);
+if (ret < 0)
+	return ret;
+return tcp_register_congestion_control(&cubictcp);
 
-That 2022 commit only moved the inet_csk_has_ulp() check back into
-sk_psock_init().  This patch replaces the sk_psock() check added by
-460e6486617c ("tls: reject the combination of TLS and sockmap") and removes
-tls_update() and tcp_update_ulp(), so citing the older commit queues it for
-stable branches where TLS and sockmap are still allowed together.
+In practice, the failure was register_btf_kfunc_id_set() returning
+-EINVAL because the static __bpf_kfunc functions were missing from the
+vmlinux BTF generated by pahole v1.17.
 
-[ ... ]
+Before b202d8442222 ("bpf: Remove check_kfunc_call callback and old kfunc
+BTF ID API", v5.17), the congestion control was registered first and the
+kfunc set afterwards; that commit reversed the order and made a kfunc
+registration failure fatal to the congestion control registration.
 
-> diff --git a/net/ipv4/tcp_ulp.c b/net/ipv4/tcp_ulp.c
-> index b58045df101e5..b50ca05763525 100644
-> --- a/net/ipv4/tcp_ulp.c
-> +++ b/net/ipv4/tcp_ulp.c
+Should register_btf_kfunc_id_set() failure really be fatal here? 
+Would it make sense to just warn and continue, so the congestion
+control still registers? Any guidance would be appreciated.
 
-[ ... ]
-
-> @@ -147,11 +139,26 @@ static int __tcp_set_ulp(struct sock *sk, const str=
-uct tcp_ulp_ops *ulp_ops)
->  	if (!ulp_ops->clone && sk->sk_state =3D=3D TCP_LISTEN)
->  		goto out_err;
-> =20
-> -	err =3D ulp_ops->init(sk);
-> +	/* A ULP and a psock exclude each other. sk_psock_init() checks
-> +	 * icsk_ulp_ops and sets the psock under the same lock.
-> +	 */
-> +	err =3D -EBUSY;
-> +	write_lock_bh(&sk->sk_callback_lock);
-> +	rcu_read_lock();
-> +	if (!sk_psock(sk)) {
-> +		icsk->icsk_ulp_ops =3D ulp_ops;
-> +		err =3D 0;
-> +	}
-> +	rcu_read_unlock();
-> +	write_unlock_bh(&sk->sk_callback_lock);
->  	if (err)
->  		goto out_err;
-
-[Severity: Critical]
-Can publishing icsk->icsk_ulp_ops before ulp_ops->init() crash
-subflow_ulp_clone() with a NULL pointer dereference on a listening socket?
-
-subflow_ulp_ops ("mptcp") sets .clone =3D subflow_ulp_clone, so
-setsockopt(TCP_ULP, "mptcp") on an ordinary userspace TCP_LISTEN socket
-passes the TCP_LISTEN check and publishes icsk->icsk_ulp_ops with
-icsk->icsk_ulp_data still NULL before subflow_ulp_init() rejects
-!sk->sk_kern_sock.  Handshake completion runs locklessly in softirq:
-
-CPU0                                   CPU1 (<softirq>)
-__tcp_set_ulp()
-  icsk->icsk_ulp_ops =3D &subflow_ulp_ops
-                                       tcp_v4_rcv() -> ...
-                                         inet_csk_clone_lock()
-                                           sk_clone_lock()
-                                           inet_clone_ulp()
-                                             subflow_ulp_clone()
-                                               mptcp_subflow_tcp_fallback()
-                                                 ctx->tcp_state_change
-                                                 <-- NULL pointer dereferen=
-ce
-  subflow_ulp_init() -> -EOPNOTSUPP
-
-Because CONFIG_MPTCP is built in by default, an unprivileged local user can
-trigger this Oops in softirq context.
-
-> -	icsk->icsk_ulp_ops =3D ulp_ops;
-> +	err =3D ulp_ops->init(sk);
-> +	if (err) {
-> +		icsk->icsk_ulp_ops =3D NULL;
-> +		goto out_err;
-> +	}
-
-[Severity: Medium]
-Should resetting icsk->icsk_ulp_ops to NULL also hold sk->sk_callback_lock?
-
-sk_psock_init() runs without lock_sock(sk) and reads icsk->icsk_ulp_ops via
-inet_csk_has_ulp(sk) under write_lock_bh(&sk->sk_callback_lock).  This
-unlocked plain store races with that read, breaking the sk_callback_lock
-synchronization added above.
-
->  	return 0;
->  out_err:
->  	module_put(ulp_ops->owner);
-
-[Severity: Critical]
-Can rolling back icsk->icsk_ulp_ops on init() failure cause a NULL pointer
-dereference or use-after-free in do_tcp_getsockopt(TCP_ULP)?
-
-tcp_getsockopt() calls do_tcp_getsockopt() without lock_sock(sk),
-sk_callback_lock, or rcu_read_lock().  Previously, icsk->icsk_ulp_ops never
-transitioned from non-NULL back to NULL on a live socket, nor dropped its
-module reference before socket destruction.
-
-CPU0                                CPU1
-__tcp_set_ulp()
-  icsk->icsk_ulp_ops =3D ulp_ops
-                                    do_tcp_getsockopt(TCP_ULP)
-                                      if (!icsk->icsk_ulp_ops) // false
-                                      copy_to_sockptr(optlen, ...) // blocks
-  ulp_ops->init(sk) -> -ENOTCONN
-  icsk->icsk_ulp_ops =3D NULL
-  module_put(ulp_ops->owner)
-                                      copy_to_sockptr(...,
-                                        icsk->icsk_ulp_ops->name, len)
-                                        <-- NULL pointer dereference
-
-An unprivileged local user can hit this on an unconnected TCP socket; on
-architectures without exception fixups on kernel-source loads in
-copy_to_user() (such as arm64), or under KASAN/HARDENED_USERCOPY, passing
-NULL->name causes an unhandled kernel Oops.  Even if icsk_ulp_ops were
-loaded once, module_put(ulp_ops->owner) allows a modular ULP such as tls.ko
-to be unloaded while CPU1 is blocked, causing a use-after-free.
-
-[Severity: Medium]
-Does early publication of icsk->icsk_ulp_ops followed by module_put() on
-init() failure also cause a module use-after-free in tcp_diag?
-
-tcp_diag_dump_one() and tcp_diag_dump() call tcp_diag_get_aux() and
-tcp_diag_get_aux_size() without lock_sock(sk), sk_callback_lock, or
-rcu_read_lock().  Because tcp_unregister_ulp()'s synchronize_rcu() does not
-wait for these readers, a concurrent rmmod tls after a failing
-setsockopt(TCP_ULP, "tls") on a hashed socket can free tcp_tls_ulp_ops and
-module text while tcp_diag is still using them:
-
-CPU0                                CPU1
-__tcp_set_ulp()
-  icsk->icsk_ulp_ops =3D ulp_ops
-                                    tcp_diag_dump_one() -> ...
-                                      tcp_diag_get_aux()
-                                        ulp_ops =3D icsk->icsk_ulp_ops
-  tls_init(sk) -> -ENOTCONN
-  icsk->icsk_ulp_ops =3D NULL
-  module_put(ulp_ops->owner)
-  rmmod tls (frees tls.ko)
-                                        ulp_ops->get_info(sk, ...)
-                                        <-- use-after-free
-
-Even without module unload, tls_ctx_create() sets icsk_ulp_data before
-tls_init() initializes ctx->tx_conf, ctx->rx_conf, and
-ctx->tx_max_payload_len, so concurrent tls_get_info() can export those
-fields as 0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204061110.1929=
-596-1-rhkrqnwk98@gmail.com?part=3D1
+Fred Li
