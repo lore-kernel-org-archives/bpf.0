@@ -1,125 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370910;
-	b=BRUfbm177P5O1wYZs5ofr0ltcvT8/nypyvKLM5gpU82w69t/NXDhmEVudMNWOu9mXys1
-	 VB630YZgTVCelEqwDGqTN5QGpoNAX5EJZcjTF+K7496vzn4TcyWMljM9aOBV7EQiYB7LK
-	 1QHbJSTekaBOpko0DKs5tIUDa0DQckfubmpsLyqC2MdI/p2TWhVQsTuEYzDuH5sDxjyGB
-	 QdYXujQxvqBU4NpMLlkwF0Em6RFN9nr1cmkL3qZaeazNCUMvY3nPXC1d1z1IF+TLD7PVU
-	 d1NNyhcXPGuYecZJZfjFiIr+Q/fIDjmLh7aZRB/gCob7NzpZO4guf0XZmffZCloZciA==
+	t=1796371708;
+	b=gDucVedTGsqsUujOf59kQoeau6gKSm1qHVDngEgnddDXqVhGJi11TK8a6A3Kgcy0gxPw
+	 B/yyPGHgO39sSzQNFmxBW9IE/wN7nkMWxz9vheEahTpzVPvmMQPAcKj0pbBAoe1/R0ZAb
+	 dj007utjTzMLI0K30tV2NQYBQjaNekQpY4Ed9t06daWvzRVVaW60cEPYi2Gw22ZNhZMOC
+	 iPZel38i6BQHoIDMFwRQA9PzE3lWtNYoa8L1ypMCHUu9e7mqB55L+lI5ko9YvoWDyvIPY
+	 MWMBvuerIK+anTSeBuRrg9zqSjtEtdq0GtCxQIVrAWZ/7LH8qWaoh6ZXzppoSWVKQYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370910;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dGo/nTkGtUJaYkcY1LF0Z1gQa5CjzASj4sUzS5Qw0n0=;
-	b=egRINu0irc00ugD2XaJQ4KxyEQWY+o+LEp6Egp4/F7E154q9LSSrhkN2OJKm/sXWB7iL
-	 /ZWGtLjpc5BQtts7IVnWrvG2LruvHgSmQkAtXXzvkDPBwbVPEhJwuIgrv+uppWgxltoVs
-	 JXWlhm2NBtq24tlQdKxBe/KzWw8lYqKOgLpZrevWq4iYqask1SSJmwQuH0Lp2yGIzIyOv
-	 TnnC1/FT133DNIh3Ln7BtGSSItd4FaYzwDLwect65qusNWT6WJNIRoTEGFhjWs/TRHfV2
-	 AAlYJiy/V3tA6/sPxU2SQidAkKnonyBZ0LuR9IjT84Pq7l+PwBYMogRIwDYKOLQgnyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796371708;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=njGWlGrMHlFGONXmJjsQCt6olqPtTz0cWHSscLTN75g=;
+	b=wHda4VA5QjNkaG9+ZAEsirZWDZNzqtzdMLBT2KaMit2OBjAOl+C2LcU/d/2Wf/GJs8GN
+	 kTmnfKjxSADLxif/TVjmAKvtjFoJLOC4fLcIdyivmgJEwd0OczJ8t9K4fO/MPq5FrDnVM
+	 UEuYrdGXLtWbx27zGuyG/JiBjzoAmdxarjLNAZK74f/VQR8EVehm4TYqNu0tIp0HG0yRC
+	 QIduvF2TRSfyPV7KlY2OHqFaDbnyqzBNVBAMhEQfLLquiPURJji0NNO5B9yc3SObkQJ4A
+	 9dBeLDK92YRCB1OZDCLuRG+26PWJPVMtYMGhOlS33DHUsWRWQGJvGBrreJSyzC1G+NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="UU/blVNE";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="RcN/7NYk";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=tu-dortmund.de;
+	spf=pass smtp.mailfrom=tu-dortmund.de;
+	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=sDiNX5ar;
+	arc=none smtp.remote-ip=129.217.128.51
+Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D40AA606A322
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 07:55:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D40AA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20358606A32D;
+	Fri,  4 Dec 2026 08:08:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20358606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UU/blVNE;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RcN/7NYk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796370903;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dGo/nTkGtUJaYkcY1LF0Z1gQa5CjzASj4sUzS5Qw0n0=;
-	b=UU/blVNEZ8ALkAXn0ZriSwCrHEZwoYdq15t0Wka3I2axNeWI/RtQsc78/vg9NA125Wcxeh
-	1cXF8L1rZFuBNs98Wmy0ZLcdyT94ZVPWayiy/4YIZRi3jeIMaceoZyIq31bphBC8v1vyE0
-	tv0VH/EufaLDeMUPxjjj1oPh5BI46bg=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-660-HvFeEqYkMsaz8reM6c9J6w-1; Fri, 4 Dec 2026 07:55:02 +0000
-X-MC-Unique: HvFeEqYkMsaz8reM6c9J6w-1
-X-Mimecast-MFC-AGG-ID: HvFeEqYkMsaz8reM6c9J6w_1796370901
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a4654add56so3939525e9.2
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 23:55:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796370901; x=1796975701; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dGo/nTkGtUJaYkcY1LF0Z1gQa5CjzASj4sUzS5Qw0n0=;
-        b=RcN/7NYk8K/QbY/QsdBL/8JwMTVULZXghV00PY387T76nqRweiOTOjW0TipGiejfBa
-         efyf7B0DnYsQn5Dqq4gvmiHVXje4bdDLMejO99v0s3GTnaBoeCO9jZZhWu+skXgpHFev
-         HLlCWkuxuG+0lzkykW2WajiHUk+SAYm3iCMRw1/L5BSAEY53UvZgMP8fiDvJWO9N6DVd
-         ERdimxislo8QweInVQktjBZZ79X08uCnt/LWmT7x5gyhwsnwRQsdtvo8uKGCLHHlbcy4
-         KqdBocWXUd6o6U5aKi2/pdsA349ibxEUMgy4xjvzIPOZ4ow/kuSM3Ae0lZ3NG5af1F79
-         ZsGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796370901; x=1796975701;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dGo/nTkGtUJaYkcY1LF0Z1gQa5CjzASj4sUzS5Qw0n0=;
-        b=mpOP2XXzUsoiW94/SndNCnuXyoiU5eXi4BKFui3GIwG67JPeIJh1eRTb2KveOZdt2a
-         IIq/LbucvFcjknHlIynksq73XHH3c1gneIlpdr+2GmBA3cA511SSs6Yhw+KMEwXpDiTj
-         DgMJ6roErlwyUcOO0/B/EvymrnDym9IT9wUQNgEJxI1cps5FJG8GCwXcf1pF1Mn7D7ta
-         70+mwE1pYPwQiGySA74/3YaEFS+TYDULwZ7wT/DIlUwvGXaWQzmfrHdi+DOqh60PwzOf
-         fOosXTeph6O/Meg0wB+d5mrR8hgekJ3aupEnp8pR9o6bfWz5V6/LmNaAcMtvIDJ7TdzJ
-         gpCw==
-X-Forwarded-Encrypted: i=1; AL+hErF16h8GMMlUpI4eV6/oCBqc4IsQcnDMHHvthOYrk5VZxPvC2n/V6jHU4wcqGxZkO93ta4M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9l1gL3QbcvP8neMkJe9rf2Gmn5M9yIjLQ4BP2GDzFTv7FXZWH/
-	ZAlZzuKsewirF90AtdbMDmThS3PmoBwTlW9eLZNFXjKNwn5jQrV6IiHfoMhmdn3pqh/gyH7UXqV
-	8fVfmdwcTZK6c4TbZZT+VQLa2qtYhqwzVviyj2cgACcaqavlDrmr7kQ==
-X-Gm-Gg: AZFdTZeLiZtNXgdSZQ/wIB5OYnR2usaB98dbXY4yr2oIkfEZTzACM3cP0vihdIhE/rs
-	0ofgm7VRmNpvBGVy1yT7qAldErYgkAt8ueteD3gUrF0Yg9VY5CdvyEFJXTyV+7K5ovYjS8pHOs4
-	ljJyd83LnWJyAltXgFDqRXXSAiwJnHX1NG6XOdmWlawNGakfWi1M59UoVhE8PqfMgIju1kYV+Y9
-	7cjmbeWZzGu+yMQYoR1LqHLT83BFALkd014UPM/P/HDkl1hJH3ATvj1zA0EmCZkfsDDRRbuF4AJ
-	IoJ+Sbt6UE0LaXx1gG8rzrA4+pxh4Jf62RQb5R3u1P6l65rkV4d2AsFcP9GCObQSHovFfT5sURz
-	AsXhkEAOpwCgZeilwHsnFqzlNsynQK4ILsIFrzFNvHQ==
-X-Received: by 2002:a05:600c:4f84:b0:49f:ce78:356d with SMTP id 5b1f17b1804b1-4bbeb8f719amr19636635e9.30.1796370900678;
-        Thu, 03 Dec 2026 23:55:00 -0800 (PST)
-X-Received: by 2002:a05:600c:4f84:b0:49f:ce78:356d with SMTP id 5b1f17b1804b1-4bbeb8f719amr19636265e9.30.1796370900151;
-        Thu, 03 Dec 2026 23:55:00 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea297f3fsm32465155e9.1.2026.12.03.23.54.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 23:54:59 -0800 (PST)
-Date: Fri, 4 Dec 2026 02:54:56 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: linux-kernel@vger.kernel.org, Andrii Nakryiko <andrii@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>, bpf@vger.kernel.org
-Subject: Re: [PATCH] bpf: ringbuf: add wakeup coalescing
-Message-ID: <20261204024719-mutt-send-email-mst@kernel.org>
-References: <5663e1035f52f0b358710721c1c77e5c73552a2e.1796135892.git.mst@redhat.com>
- <DN9T701R1EG3.2P5CO3XIJLEQ5@gmail.com>
- <20261201192254-mutt-send-email-mst@kernel.org>
- <DN9U4ZGYM9RU.1E1JG2E31R76O@gmail.com>
- <20261201195613-mutt-send-email-mst@kernel.org>
- <DN9UONU9XA39.1482A0DDDYWDR@gmail.com>
- <20261202020853-mutt-send-email-mst@kernel.org>
- <DNASS50ALPB1.1MW0MMZFIKO4L@gmail.com>
- <20261203014921-mutt-send-email-mst@kernel.org>
- <DNBN9K27PMWZ.9QKBB7PQ9HXY@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=sDiNX5ar
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
+	s=unimail; t=1796371676;
+	bh=njGWlGrMHlFGONXmJjsQCt6olqPtTz0cWHSscLTN75g=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=sDiNX5arBELNbo9KfWyYuOw+TD43/KCcoxW5thDrzkYIcM4TqUCCigZd6xao79tVl
+	 oaJUbEDLNoZW+V/ha/DfULCI8hB/TkPdFEcpRnMRPvq/NRjc8cT0V0DDKaOHQosjeG
+	 q6hxaUnzWH3HRY/rRCQ6d2czXLQJym20IldLM4RQ=
+Received: from [129.217.186.248] ([129.217.186.248])
+	(authenticated bits=0)
+	by unimail.uni-dortmund.de (8.19.0.2/8.19.0.2) with ESMTPSA id 6B487ku6010571
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 4 Dec 2026 09:07:54 +0100 (CET)
+Message-ID: <1a478eba-51d3-4228-8e71-f62298ef57b4@tu-dortmund.de>
+Date: Fri, 4 Dec 2026 09:07:46 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -129,27 +56,60 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNBN9K27PMWZ.9QKBB7PQ9HXY@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 0/3] veth: earlier txq wake and stop under
+ backpressure
+To: netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller"
+ <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Jesper Dangaard Brouer <hawk@kernel.org>,
+        Tim Gebauer <tim.gebauer@tu-dortmund.de>,
+        =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang <jasowangio@gmail.com>, Alexei Starovoitov <ast@kernel.org>,
+        Daniel Borkmann <daniel@iogearbox.net>,
+        John Fastabend <john.fastabend@gmail.com>,
+        Stanislav Fomichev <sdf@fomichev.me>, bpf@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261125152311.805325-1-simon.schippers@tu-dortmund.de>
+Content-Language: en-US
+From: Simon Schippers <simon.schippers@tu-dortmund.de>
+In-Reply-To: <20261125152311.805325-1-simon.schippers@tu-dortmund.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 03:56:28AM +0000, Alexei Starovoitov wrote:
-> On Thu Dec 3, 2026 at 7:00 AM UTC, Michael S. Tsirkin wrote:
-> >
-> > I think I will just have to carry an out of tree patch for now.  It's a
-> > bit of a hassle but hey.
-> 
-> With that attitude don't bother sending any more bpf patches.
-> 
+On 11/25/26 16:23, Simon Schippers wrote:
+> While working on the veth BQL series [1], I noticed that veth was
+> sometimes faster with BQL enabled than without it. Debugging this showed
+> two reasons, both in how veth handles a full ptr_ring since commit
+> dc82a33297fc ("veth: apply qdisc backpressure on full ptr_ring to reduce
+> TX drops"):
 
-Apologies if I caused offence, and thank you for the suggestions
-at optimizing the monitoring program. I intend to forward them
-to the vendor.
+Hi, a small update:
 
-I merely meant that until that program is optimized, and given a kernel
-change does not appear to be of a general interest, installing an out of
-tree patch or living with bad battery life on this laptop seem to be the
-only two options left.
+I noticed that my previously used Ubuntu Realtime Kernel
+(6.8.1-1015-realtime) on the Host reduced performance in a weird way.
+I therefore reran the benchmarks (on 7.0.0-44-generic) and the patchset
+still improves the performance consistently, sometimes even more. Here
+are the new numbers, benchmarked with AI assistance, compared to the old
+ones on the Realtime Kernel:
 
--- 
-MST
+                        realtime host        generic host
+                           net-next  series     net-next       series
+  one sender, threaded NAPI
+  pktgen, 64 byte UDP     1.08 Mpps  +24.8%    3.02 Mpps +36.4 +-0.4%
+  iperf3 TCP            32.7 Gbit/s   +1.4%  31.7 Gbit/s +71.5 +-7.8%
+  iperf3 UDP, 64 byte    362 Mbit/s   +1.4%   847 Mbit/s  +1.5 +-0.4%
+
+  one sender, softirq NAPI
+  pktgen, 64 byte UDP     0.53 Mpps   -1.8%    3.32 Mpps +21.0 +-0.7%
+  iperf3 TCP            21.4 Gbit/s   -0.4%  26.9 Gbit/s  -4.4 +-2.0%
+
+  two iperf3 senders, one queue
+  TCP, softirq NAPI     25.8 Gbit/s  +51.9%  34.4 Gbit/s +12.4 +-4.9%
+  TCP, threaded NAPI    22.5 Gbit/s  +15.0%  27.8 Gbit/s +36.7 +-2.7%
+  UDP, threaded NAPI     701 Mbit/s  +15.2%  1069 Mbit/s  +3.1 +-0.3%
+
