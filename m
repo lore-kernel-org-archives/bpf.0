@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359470;
-	b=V6LPUjYVWzW3m5VOob7YHTqrAsey6/47eCH8T5gvIzCjXAWNwd8Ewbd2R5vxH6DVhOsY
-	 MIimxT8nhTH4RScVNgXIGqAEXQq7EK1a/kac66c3ZtYDPRS3OVYoeDKVfFvQV4cCqOZR6
-	 j5+vKRYmDZ1HyqFjVazr84DVkKYw+C++RNwKd4qPVGCazIdGO+ZN1vYBoD475CjMYfwiN
-	 EJk/SOiRT4pqL7YRT7c5n+uJe/Afzuqr3cK1DTy+cP7TtdLujmY9a9scYxEjeVBj+YVTc
-	 F7Fby7PKzhHwvprM48JKfxrXjdEFSPf09+Xogu6cREMRum0CbfgiXPai5kjC+uOREcg==
+	t=1796359693;
+	b=T4LkiKf7KRO0cEjbLveTPhIGIDfFI/ppHYUxPuKWSe0TTUUJX8M8UXCJrQSI1mSkAfFN
+	 P5r9nagEAWDCfVTYJkOiYlyBLBXlLlFdPqQnCwuZxMnPgxPSgUnf38g60dNUkXxm+XZPa
+	 oac5GIKvQxnNlvekXcfhmt4fCWCq0hOTtrX2Y7gu3PKQvLTDAQIJ74j3GQGX4qJCcx5n8
+	 BK1vxgIlzI7hyUKuVzXIMavy2cSNWXFa8ETFRoxiCcoZW1jVZCMtu0w7qC6oXEfkQh7us
+	 C8NTG0EvFgUzUGPjhzTgkJYrxC2NWOd96CrzRACGf+iz4hwT1HpgE6Tv3KBmt7WNRWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359470;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5PRs/i2tuPWnrnMo0DYTg62LfLn1rKNH28GRhrP+5Ck=;
-	b=uJk36qo0QdtYktQLbBhAiBHJn3Sfvsj8tLbI0ZerCiVWxmyiFxQct4HJpjXziW2VsLct
-	 xbn+a2hMwcJKLmB1V4B8hNAgzUmdFkDDQw6lpYWLmLzz98Sk1fJ4RnxQCh67xBKH0y6Dm
-	 yRA9RP5GMUDZx/aoa6D3zCtGYQgpYas8U4Qsr9Goj5SAyHfPcBK1Jcf+l75BJTSgsb3qK
-	 Hzuhc9/7ZuFNVeYftTef4CQ2iWPoUqcOd0oa6RQSJgiBvpSvQbr1TfC6GC9qt7V/xlfCQ
-	 TJwKnfVr1ljfPL81nN3YT99O58kqxXaw/WThArdUzv/wLFHzXt+hdntFTvbhsSh4jaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359693;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=2RDT15M0ABBla7wj302clmYC3t0qmPlGQsrqIIMv9PA=;
+	b=OHor4ZzN96S69s84rKmHhub5fTiBaFqRHe6YlgF5gg3KZDne2m9S9DO004Carq4gE+h7
+	 syxF6dnpxStM0mhH+vieJfjccvVamV2qe3qmcB3BtrdTtWFRixnYlPtITLB4qzws9woOK
+	 EN4TE4TT3/c8sKhJSk5kO+WoD71QtqmQ/qcTlD75TBdguhHsJOeOZO/CzJqvrsyWTFzBZ
+	 0YHq5HWwkV8yx/7Zl6wA2ovGtNAEhUSQlKhiMiaL14bxgYXmTC7ZuExPgvstLZIppYLtB
+	 ezIlo904PYdJPeuz9IgnsjQdAMadowk3PFO6N5aE1YBbehzgD8gRCIovjnjGMWTUPWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsa5a2aT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=rzo98lPm;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CEBE606A681
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 04:44:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF58606A322;
+	Fri,  4 Dec 2026 04:48:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BF58606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsa5a2aT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E59481F00931
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 04:44:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796359469;
-	bh=5PRs/i2tuPWnrnMo0DYTg62LfLn1rKNH28GRhrP+5Ck=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=bsa5a2aTCgrcF1vwXN9hh8XhPcbYEpfwYBDeiOdn34L9+LLR38ZfAIOUgmIhK9sD4
-	 FsGUliBkL9qqGh6lMZB4CePU+rr++d5n8YMWG8IhRmxFGhgNMYqQUbPrjuVCl/YgNz
-	 epcm+mU7bdr8n+iNr31sy+TJLJjkihX/OYL4a3FdYBdSpmhmpxzVxBNrwQXSI7kYHG
-	 4qVi/eXX1cVhcjrLNzo6VUIj/UTm9K5Jv/gCyHfwal4lWdmwcDuuqutiVlxLIvz8P4
-	 TQKwKUdsY2PxfJgeViGWllmb73vgFt3nGdPvgj0pxNkR2ZBGq1I71MitA9FndylOjS
-	 qLVxGrS6yHF4g==
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-949664ee41cso55843485a.3
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 20:44:29 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGNlCW8qQH6zYE1GLr5qBrjRgNVrl5NV+wIEh1RCKN7SA018/8kNkCQJmPQiKrXJrYCl0k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z93aMmsr7C8/MaqCldf3E90ussgfo4fD0yRcsJp2qWyw5phi6Z4
-	0YtPV3U2aZ6MyGQUvYuO65i8lAq7oW9u+U9gvyfl6WM/XhFrsJhvfPMVKkZmYO5f1QEbxnzHUQB
-	xT3obHP14Coi+XqxUZEIrJgYU9rhiZ2U=
-X-Received: by 2002:a05:620a:468f:b0:949:6d95:f63a with SMTP id
- af79cd13be357-94a82f179e3mr137129485a.78.1796359469233; Thu, 03 Dec 2026
- 20:44:29 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=rzo98lPm
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=2RDT15M0ABBla7wj302clmYC3t0qmPlGQsrqIIMv9PA=; 
+	b=rzo98lPmKYA9C85O6vZPLMzKwUyslTOrOD6peuJzge6xYq8eKdhsWEQDExwowyWb3bqbFZ2dfav
+	5yzQRh3EUZTF3LXxiC2MiHwJhNRTjHF7lNIZqrtoWxaoZStTbUQfvMrmXM6T9f3aU0ecEK2s0CDp/
+	C5FvAcHL1bDsgqaaS4J4At2f2lBnNYES1OTTvuyPA+3TMBzjVSXvoaf/lzZlIGj7QOPof05w8wM0K
+	iQCw3Vf/XhNzLd4sEcMbZsXwYdHPVVYJhEgbECBR/8lFZ9Oq4EK9vpPAXLvhPCRlnAK7YvalVspLY
+	iZqbkRKYXMy2AHcacAgGGy+XUWrxT9IGMsYA==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
+	id 1xZLD7-00000005E2u-3e6q;
+	Fri, 04 Dec 2026 12:47:54 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 12:47:53 +0800
+Date: Fri, 4 Dec 2026 12:47:53 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: mt4022@columbia.edu
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Mykyta Yatsenko <yatsenko@meta.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, tz2294@columbia.edu
+Subject: Re: [PATCH bpf v2 1/4] rhashtable: Add trylock_irqsoff for callers
+ that can't spin
+Message-ID: <axJF-QDb1VlRdOLl@gondor.apana.org.au>
+References: <20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu>
+ <20261122-bpf-rhtab-irqs-disabled-v2-1-207aedcc2215@columbia.edu>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,102 +79,65 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
- <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local>
- <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com> <undine-1796351292985256604-4bff1b4983af2813@undined.local>
-In-Reply-To: <undine-1796351292985256604-4bff1b4983af2813@undined.local>
-From: Song Liu <song@kernel.org>
-Date: Thu, 3 Dec 2026 20:44:17 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
-X-Gm-Features: Aa3M54qzHdML2ey9EJpKWSmcRDb7YjeeKZ4J0JhPJ36NEj4bYZhLLWKkE5YU6NM
-Message-ID: <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
-	bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
-	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
-	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
-	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
-	kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261122-bpf-rhtab-irqs-disabled-v2-1-207aedcc2215@columbia.edu>
 
-Hi Masami,
+On Sun, Nov 22, 2026 at 07:25:12PM -0500, Mani Tofigh via B4 Relay wrote:
+> From: Mani Tofigh <mt4022@columbia.edu>
+> 
+> A caller with IRQs disabled can run inside a bucket lock's critical
+> section on its own CPU, e.g., in NMI or in a kprobe on the hash function
+> that the resize worker calls with the lock held.  If it then inserts or
+> removes a key of that bucket it spins on the bit lock forever.
+> 
+> Add rhashtable_params.trylock_irqsoff.  With it, inserts and removes
+> called with IRQs disabled only try the bucket lock and return -EBUSY if
+> it's held.  A caller with IRQs enabled can't run inside a locked section
+> of its own CPU, so it still spins, and so does the resize worker.  The
+> flag is a compile time constant in the fast paths like
+> insecure_elasticity, so other users don't pay for it.
+> 
+> On UP without DEBUG_SPINLOCK the lock bit isn't kept, so these callers
+> always get -EBUSY there.
+> 
+> Suggested-by: Alexei Starovoitov <ast@kernel.org>
+> Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
+> ---
+>  include/linux/rhashtable-types.h |  3 +++
+>  include/linux/rhashtable.h       | 34 ++++++++++++++++++++++++++++++++--
+>  lib/rhashtable.c                 |  3 ++-
+>  3 files changed, 37 insertions(+), 3 deletions(-)
 
-On Thu, Dec 3, 2026 at 6:28=E2=80=AFPM Masami Hiramatsu (Google)
-<mhiramat@kernel.org> wrote:
-[...]
-> >
-> > Does this make sense?
->
-> Yes, I understand the livepatch issue you are describing: when a function
-> is marked `inline` without `__always_inline` and the compiler generates
-> an instance, the implicit `notrace` on `inline` prevents ftrace (and
-> thus ftrace-based livepatching) from patching that copy, so you have to
-> convert it to `__always_inline` or drop `inline` for such cases.
->
-> My concern is that modifying inline macros globally could lead to the
-> exclusion of inline function calls, including those within the internal
-> execution paths of ftrace and call-graph tracing, from tracing (via
-> `notrace`), thus there is a risk of the loss of protection against
-> recursive calls.
->
-> -----
-> For example, `tracing_gen_ctx()` / `tracing_gen_ctx_flags()` (called in
-> `function_test_events_call()` before `preempt_disable_notrace()` and the
-> recursion counter check) call `arch_local_save_flags()` and
-> `arch_irqs_disabled_flags()`, `trace_test_and_set_recursion()` reads
-> `current` via `current_thread_info()` before setting
-> `current->trace_recursion`, and `is_kernel_text()` (called by
-> `core_kernel_text()` in MIPS `prepare_ftrace_return()` before
-> `function_graph_enter()`) calls `in_gate_area_no_mm()`. Across
-> architectures without an objtool-like static check for `notrace`, any
-> remaining or future plain `static inline` helper on those paths can
-> break silently.
-> -----
->
-> Also, regarding your earlier question about `__switch_to()`:
->
-> > Hmm.. Do we really have the protection today? For example, on x86,
-> > __switch_to is marked with __notrace_funcgraph. But __switch_to
-> > calls switch_to_extra, which calls __switch_to_xtra, and __switch_to_xt=
-ra
-> > is actually traceable.  Is this a problem?
->
-> That is actually fine, because __notrace_funcgraph on __switch_to()
-> is specifically for function_graph's current->ret_stack tracking across
-> the current task switch, not general ftrace recursion.
->
-> In __switch_to(), raw_cpu_write(current_task, next_p) updates `current`:
-> if __switch_to() itself were graph-traced, entry would push the return
-> address onto prev_p->ret_stack while return would pop from
-> next_p->ret_stack. On the other hand, switch_to_extra() is called after
-> current_task has already switched to next_p, so `current` remains
-> next_p across both entry and exit of __switch_to_xtra().
-> This consistency is important for function graph tracer.
+I have to say that this looks horrible.
 
-Thanks for the explanation! I can understand the concern here.
+> diff --git a/include/linux/rhashtable-types.h b/include/linux/rhashtable-types.h
+> index 3576b8f08aff..a5c4e696c193 100644
+> --- a/include/linux/rhashtable-types.h
+> +++ b/include/linux/rhashtable-types.h
+> @@ -52,6 +52,8 @@ typedef int (*rht_obj_cmpfn_t)(struct rhashtable_compare_arg *arg,
+>   * @min_size: Minimum size while shrinking
+>   * @insecure_elasticity: Set to true to disable chain length checks
+>   * @automatic_shrinking: Enable automatic shrinking of tables
+> + * @trylock_irqsoff: With irqs disabled insert and remove don't spin on
+> + *		     the bucket lock and return -EBUSY
+>   * @hashfn: Hash function (default: jhash2 if !(key_len % 4), or jhash)
+>   * @obj_hashfn: Function to hash object
+>   * @obj_cmpfn: Function to compare key with object
+> @@ -65,6 +67,7 @@ struct rhashtable_params {
+>  	u16			min_size;
+>  	bool			insecure_elasticity;
+>  	bool			automatic_shrinking;
+> +	bool			trylock_irqsoff;
 
-> On the other hand, if notrace is removed from inline macro without static
-> verification, an un-inlined "inline" helper called from notrace or
-> ftrace pre-recursion paths has no such safeguard. That is why I believe
-> we need compile-time validation (similar to noinstr checks) before
-> changing inline globally.
+Please call it something more obvious like used_in_nmi.
 
-However, it appears that we are using "inline" as "notrace", which
-seems wrong. IIUC, recursion avoidance is the requirement for the
-tracing subsystem, but "inline means notrace" applies to the whole
-kernel.
-
-Shall we review all the "inline" uses in the tracing subsystem, and
-add "notrace" to functions that cannot be traced. Then, we can
-remove notrace from "inline". Would this work? AFAICT, we may
-or may not need a static analysis tool for this.
+But I have to say that I'd rather draw a line and say that rhashtable
+should not be used in NMI handlers and if you guys need that please
+design your own data structure.
 
 Thanks,
-Song
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
