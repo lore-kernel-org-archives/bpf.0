@@ -1,97 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398510;
-	b=jEz8pZg7YLYwNJsE/60oTSH7eNRgstYz0TCR9eWwdEAuhKaKov2JEGDbYLTHtX0wSHh3
-	 HJICz7tjUsjPmKWcOqQ5NxuxwZ0jXLxGzZdm5tSvhVVBz2Hz3/kSFI9vwUN2UmitXvO51
-	 C+clyQCdrUT/SibPswrsgEyy77xypQemNQXG/jA0sU/6KH2oS62+v1/KDhKvcyrn9n78j
-	 n/5yPL0stcfoSYL82fH5QaUggBK6nfdNXj3+YS0B5t3LmlklUSSUCPdXlTjiBTU+6Lkkw
-	 wN7x3PUMEt7QZb5nsKL9Jp0MLdv3M9IBnLTddMDuHyYGu2tJz6pt9AhORXAJRlyuRXQ==
+	t=1796398531;
+	b=JqucTSiCPHfpW2D8nHBF6USglI3+G5/nl472TsG0vu9HRP5MLQ7VU7e5cK3Urycza7nQ
+	 0DFBPCsDg0z9Ovl344EhSAe+j4H0AJyqJ7kbQFo/WGoMIXUBXW6M9vBeZKYAM981XBwnj
+	 D1E/vRBlflf1Z2mXaGV/CAhOrSFMhEKWWS8Bi8QvEPPtsV6+s45eicF6YcmRNISSlsh3a
+	 82Ct8mP5rbZXKgRm7v64Ll3hv0pLqhmeyJYsiHYWjHqwKvv6x6w1GwxpV7t/Lctd6u7Dy
+	 k/R3IwfzbR5/mnFtD89nIPerWP166bXjEWZbhouiglOQxJDalWKlmfo1o7HAWJjxF2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398531;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HZFXI8a304vaceQaP3vGMjldknBRpzuJt3TtcBV3YwM=;
-	b=PPAJgO1OCJmz1C6yNM71KBGWApshUGQdFvzBIl60o25RXZqc6D6YfPZQ44+u/110US2B
-	 EfxIDtqHwIPCbTrvE/C3SNG1N2jnTd3YtD3XYCxWpdRkAcyIonABYYHWPlqNc8gzAoO29
-	 2TujaVOoLdwLVIXDHhh72WF+C9e1o91Zs8fIpm71oxh1h2GGB/kCeDh0oXKU9P5Yj26iI
-	 +blcGr96LzzwF8DpeMT4jOGsfObllF1Ztrtjs/fvRR8tkLhp5vX11InyQO/NIME/YWK90
-	 OWoWwCEECrdOKTpkr4s8s6sRKeBWIiuIvVfF0QycJVZrYltrG2iCisz18R+u1sYPnCg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=XHxHDCQ5w9JD1IgF+usfxdm90qHymHvJRBSZ7pRH7Ug=;
+	b=GdBM6pwAc6cqXjGexAAvx2hYS8lkrNBGwT0ZX4eS+pG/sEzUoE/+azpL6l0MarkbtO/C
+	 ASkDmqaZkiQDWLNacN76vCtSUST29QWQAOeLbDdxT2pZpjfVcoIXjRVOiFq2BggpOlcfd
+	 pPCGkdAGysJMmoSFca19v4qJmq8XTWTY6dA5huhMvlaomW6J9MrXxw4eOzbxVMT5QU+uR
+	 oG5d/M5TqoAPSlDKQfVkmYkAD+UNemQNyBsD9k4a+3twtYbsnfx2CBXeA1Tv2O/yKsQ8j
+	 4TNWJDhpAIoI2upPyUJ/txsodyntwHU0pS5XNodL3/bE2rKgvilKuJnyrtO2LzIPSMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bxzbjP2Y;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j3vZlYwx;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B05606A683
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 15:35:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69B05606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D426B606A322
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 15:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D426B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bxzbjP2Y
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso624281f8f.2
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 07:35:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j3vZlYwx
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48e3b22e971so582226f8f.0
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 07:35:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796398509; x=1797003309; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HZFXI8a304vaceQaP3vGMjldknBRpzuJt3TtcBV3YwM=;
-        b=bxzbjP2Y+WL+Gn5OJKAfrQoCNRIdNnz/zDV+dW3obdXHJPIauqWianULobY1vWXowl
-         Rb06MQQPfl2KOUv78WzHNZ6VQj/azpmk0l2FpnVxGQvFEs5tdQ3l4C5wSwzSwBszRw/n
-         CBQ/v8FyyDesq49dZ0FDRlYRBrT59L+hUnOyOXN5VBIf+L8ncndAzfEtQxVwPA8F2w9Z
-         bqV4xHbBM0eMf2DFZbBO+pqYxnsxaPT2iJL7DD031NcqkT78lU8D9EtFywaIr8jA4S2w
-         9wMdu52mR3TtSObsyBOW18dK1TOOYp9g51JhgFB2onaPTxTbl0y1UKExFc9m7Qyp2LWz
-         hvag==
+        d=gmail.com; s=20260707; t=1796398529; x=1797003329; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XHxHDCQ5w9JD1IgF+usfxdm90qHymHvJRBSZ7pRH7Ug=;
+        b=j3vZlYwx0g9ypfNaYkORPxjI7n8aKAUJKsAl7KmH6lj7zTReXihih72G1iO6b7KAL6
+         H4mvqmPdaIlhZvrR3vYPYGG+AE/kqEb/QZmriXP3xvgQIpoZ4UejWOE+J5/0O2fEMj4Q
+         fBSSBfehFvEDUrtSIC7hQLxsQCIABCyUvJ57M4R6c+eaCR4ZmFQsNHxz1keYQdNjxnTq
+         AZreoHfqZLzRPnZG8aWB+Ab8DbjzYyhljeBDQM/qnpYl90EcRdP5aWq5N3CnedOEbsRm
+         UsD7wxBOfsZ0KJBv247OrtdxK2zEAcVuUE+ZWmdnEYdY2SgXKA+ZEby2/ZbmCXoMR1lp
+         c+VA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796398509; x=1797003309;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HZFXI8a304vaceQaP3vGMjldknBRpzuJt3TtcBV3YwM=;
-        b=Avy6Kbc2gRaiH/6r45T6CRTnVjzkWL3bzlyQ3V7Eg3yxkxfg2jY646GzhPw1cfs/jK
-         4QV9nw/MbVDTO6tlm+y6cKebBfGm1B1nKO1XfzZ+8Nc1eIAKCVwbT1AgCtCFi+Xv8wR0
-         76O+U7dg0jq83N5ol5L94zNURfMU1o8aPLYWCrlpl/ebNdN8JMmXDUCZc2maF2zjDa1q
-         tV1ka0aj3OS73Jd8YZ47q/4nSghu07NyiSWNnCzQxEtkgwu6IScAiqIBg6Q01pAToKt0
-         W+YUsT1Q4be/LJ1bC2Lk1oi3oZKjliUNJXipQVb56pybpEB5icJyjYxVeIfEsK3a0tdL
-         q/NQ==
-X-Forwarded-Encrypted: i=1; AL+hErGPUkpcvY+MrZhL4vFvdlmdqD/v9hzMqLGFASwW/G6wjvjWKm2TzAtdY+MUbcaFaweckGM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLMwNWpOmencHHCwS+EZkmqlQy3HnUf3q0GqEfLNswQg6W2Se5
-	kletZW78W5ET28WVp8AXmTRt8k9qoQCU9T7Rs4mD0XkR4jUFMEOi6Upq
-X-Gm-Gg: AZFdTZc0QWOCufcCjgVFBdejqXhwp5BZ5/5LHcmgOVAs1suWFKYGrP+eKvyTs7jq0gE
-	DGQFaeKDtpN3fYi1yDVTHmNdW8QvynqhXJMoWiaGoNWCEt/FLd31eJVQ26prFKC6Gih0CuoHPwf
-	uiOv/FDi667IspCUZR/bwC1oYYFTVqtjCtb17imkhKdS79/9tmcahqTeLm8n8kExPWfAR+JxeOP
-	vN9zMcguLb0PYtBmyceRjwVOM9kxU7NnlOY5r/HBbAd4OR9Y9ioIRJoa1nZ6W8LyogmqZ0KDlT5
-	Ni0dDxjj8WtP4lPgBPhp1HGimezdghsLHYnt9wXFN1C47jDPjHrVqUNMLXuUoox2F5jtGS9GG3I
-	Rh71CL9dbnV5inCXzBli2UElTnqVOMXIQsA6o/uYg46eAcYVZ2gYFz+9VdoGRHV7Z1Wcgw/AvmC
-	yetrx5CFAW3zI9ZM70wiE+BeT64rGTb/51wZ8xO3fNFtOYR9+Y8VRFBqMqkB6vOIrBlaC9nnrAg
-	92pc/driomdesJ36yl2ouLqQpHsrxkyUliT2yYHLmVu7hw5wJQqbR29YO9id//zc/NrOSNFscbb
-	vah/NoqOrQs8zqdTFDPBjbfEogSwg/YAuSoxcla25Tq2mW8Ue6YnUREA66N6sDiwNmC/9AnVlj9
-	u
-X-Received: by 2002:adf:e014:0:20b0:4a7:790c:4a34 with SMTP id ffacd0b85a97d-4d1e8dbcf78mr3675369f8f.20.1796398508661;
-        Fri, 04 Dec 2026 07:35:08 -0800 (PST)
-Received: from andreayoga.wind3.hub ([31.189.39.21])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d22sm5874897f8f.39.2026.12.04.07.35.07
+        d=1e100.net; s=20260707; t=1796398529; x=1797003329;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XHxHDCQ5w9JD1IgF+usfxdm90qHymHvJRBSZ7pRH7Ug=;
+        b=R0rmxSfT/OHcnnJ7Lv8TLKiqsb2Ebl0IxUTgnVcKgDtna7NH9zeK+JNHS3eE1+oURb
+         RMvQueDHVWRnlngv2chjdGT6qj6fdVHW/yk9NySK/1iyBKzwTb0ZiYhv4FuTR5na5Rp0
+         gdiwOp8NSF6efwMXGTY2v4eaOLRBbDPVm6mvOK4ulWDKJSvATzWWNPEG8B8xjcvLqaSd
+         dbZijon8dy2m7T3g6eJE6464vYEsCTcKUhWlPXD94B9lesaDAOsYYFBjsmrimkRztSHL
+         qFUkPi1p072HBHjZwiBBDaPBcPDt5qv8m3aWzk9WURtTPpfR0xWejtkbRCtrcohx87lQ
+         aDtw==
+X-Gm-Message-State: AB4q+uHNA9pErzQ3xHQqCIElmIV1fbNPaWDaiHVdoRlMN6QwKtIQeZr7
+	N/vDeP2AftAmDgHEFAEE7/SQZgZKbderGO/0FvYivwluu5yIyK0HhKfYCPx80ocs
+X-Gm-Gg: AZFdTZeJuUcW+FprHEa6WO5NYkFXPaq4TSgfHYPUr9u6vVyvuR0CN4Mro0k2rt4qbT7
+	ru4S7c1obU6vYxDimWlk31yEXaMbEUb/lvY4BJ+CXo2cZS1f/fWcVqKE+vssk2ZwMxzZx5w+c29
+	jwtTIkOIhHGkMNLifj+7K0ilyAQrbJLRpfw2HAh7OF/G2pv+/O05sxh71S0fmB0Q6odYjJyS3oP
+	FQGQch1kyE6iMC/UqpHchbEpCUPOnZgJfY8IQ/VHqok6FmU9WPDUA2g1+OmhEC1SRkgFdcDbQ2B
+	qJXQBtbea31K3GQBHpuQgdIC6uGkf3oqT5Ju3Cpz9GfBMn1DlRZd2VFSlLaNI3nMtCEIZWhKBel
+	APU/IyczRC8dGdtqjOmbzDgaMKnlv0ZmuXXgnSjqsChD1BEdWPp5ylJx7RsSji+Y0HRqUPv+Pju
+	InrDoLcIcgUskdvZZ6DQzdf6Wfe6KfbbHktaBdC5RMBthDSc588stFJ95qmo2DpMgoFxf4dfIAO
+	5bg865JQHwaEuurR9946XwruuvmXFDEHu5XIDJegaCI/7t8gvjPDFnqBr1oZ6WuQXiW9jxD+c8d
+	uvxARpUWtZ0xwwQkEd1WgBJLpRYHQ5hMIiJBkw6QYvfMnas=
+X-Received: by 2002:a05:6000:60e:b0:4bc:d311:c64a with SMTP id ffacd0b85a97d-4d1eb7d718bmr4405857f8f.53.1796398529115;
+        Fri, 04 Dec 2026 07:35:29 -0800 (PST)
+Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174fe6fbcsm5922841f8f.58.2026.12.04.07.35.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:35:08 -0800 (PST)
-From: Andrea Parri <parri.andrea@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	bpf@vger.kernel.org
-Subject: [PATCH 2/2] tracepoint: Drop static call switching for faultable tracepoints
-Date: Fri,  4 Dec 2026 16:34:51 +0100
-Message-ID: <20261204153452.17096-3-parri.andrea@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204153452.17096-1-parri.andrea@gmail.com>
-References: <20261204153452.17096-1-parri.andrea@gmail.com>
+        Fri, 04 Dec 2026 07:35:28 -0800 (PST)
+From: Anton Protopopov <a.s.protopopov@gmail.com>
+To: bpf@vger.kernel.org,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Viktor Malik <vmalik@redhat.com>
+Cc: Anton Protopopov <a.s.protopopov@gmail.com>
+Subject: [PATCH v2 bpf-next 0/4] bpf: Refuse the vmlinux prototype for a module function
+Date: Fri,  4 Dec 2026 15:46:59 +0000
+Message-ID: <20261204154705.1411391-1-a.s.protopopov@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -103,135 +106,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The static call of a faultable tracepoint now always targets
-__traceiter_*().  When its number of probes changes between zero, one
-and two, tracepoint_update_call() still sets it to the iterator again,
-which rewrites the trampoline on architectures with out-of-line static
-calls, such as arm64 with CONFIG_CFI.
+A tracing program can be loaded with the BTF of a module and the ID
+of a vmlinux function. The kernel then attaches it to the module
+function but with the vmlinux prototype. If the two prototypes differ
+the program reads the arguments as wrong types. Even worse, if the
+module function takes more arguments the trampoline doesn't save
+them. A tracing multi link has the same problem with its IDs.
+And libbpf makes such pairs itself for "fentry/mod:func" and for
+module globs, since it searches the types of vmlinux first.
 
-Before switching a static call to a single probe, tp_rcu_cond_sync()
-waits for the RCU and tracepoint_srcu grace periods snapshotted by
-tp_rcu_get_state(), under tracepoints_mutex.  Faultable tracepoints no
-longer make that switch, so they need neither the snapshots nor the
-waits.
+Patches 1 and 2 refuse the ID of a vmlinux function with the BTF of a
+module if the module has its own function of that name. This is
+checked at load and at the creation of a tracing multi link. Patch 3
+makes libbpf look up the functions of a module first. Patch 4 tests
+the kernel and libbpf.
 
-Return early from tracepoint_update_call(), tp_rcu_get_state() and
-tp_rcu_cond_sync() for faultable tracepoints.  The snapshots are
-shared by all tracepoints, but each tracepoint that switches its static
-call waits for them itself, so the other tracepoints are still
-covered.  They also no longer wait for snapshots taken for sys_enter
-or sys_exit.
+A simpler check "with the BTF of a module the ID must be a module
+type" doesn't work, because pahole and resolve_btfids dedup the BTF
+of a module against vmlinux and a module function with the name and
+the prototype of a vmlinux function is merged into the vmlinux FUNC.
+The vmlinux ID is then the only way to attach to it. Some selftests
+rely on this.
 
-Readers are unaffected: faultable tracepoints keep calling
-__traceiter_*(), and the other tracepoints keep their static call
-updates and grace periods.
+One case stays open: a module function which pahole leaves out of
+BTF and which has the name of a vmlinux function of another
+prototype. pahole drops a function whose prototype doesn't match how
+it is compiled or whose name has several prototypes in the module.
+Its symbol is still in kallsyms and the module has no FUNC to tell it
+by, so the kernel takes the vmlinux ID and uses the wrong prototype.
 
-The patch and the changelog were written with the help of an LLM.
+And one case which worked before is now refused: a caller which
+passes the vmlinux ID while the module has its own FUNC of a
+compatible prototype, e.g. one with other parameter names, which
+dedup doesn't merge. libbpf with patch 3 picks the module's own ID.
+Other loaders have to do the same. Such functions are rare. In a
+stock Ubuntu 7.0 arm64 kernel six module functions have their own
+FUNC with the name of a vmlinux function. Four of them have another
+prototype and are the bug which patches 1 and 2 fix. Only two,
+ghash_setkey() and ghash_update() of ghash_ce, differ just in
+parameter names.
 
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
----
- kernel/tracepoint.c | 33 ++++++++++++++++++++-------------
- 1 file changed, 20 insertions(+), 13 deletions(-)
+A proper longer-term (to deploy) fix: both cases go away if
+btf__dedup() stops merging the FUNCs of a module into the FUNCs of
+vmlinux. A FUNC stands for a symbol of one object, so the two aren't
+the same type even when they look equal.  Then the kernel can refuse
+any vmlinux function ID with the BTF of a module. This needs a change
+in btf__dedup() for split BTF and a pahole which picks it up. I'm
+looking for comments on whether this follow-up is ok.
 
-diff --git a/kernel/tracepoint.c b/kernel/tracepoint.c
-index 11401df67e7b2..ce2d0403b92cf 100644
---- a/kernel/tracepoint.c
-+++ b/kernel/tracepoint.c
-@@ -44,20 +44,26 @@ EXPORT_SYMBOL_GPL(tracepoint_srcu);
- /* Protected by tracepoints_mutex */
- static struct tp_transition_snapshot tp_transition_snapshot[_NR_TP_TRANSITION_SYNC];
- 
--static void tp_rcu_get_state(enum tp_transition_sync sync)
-+static void tp_rcu_get_state(struct tracepoint *tp, enum tp_transition_sync sync)
- {
- 	struct tp_transition_snapshot *snapshot = &tp_transition_snapshot[sync];
- 
-+	/* Faultable tracepoints never switch their static call. */
-+	if (tracepoint_is_faultable(tp))
-+		return;
- 	/* Keep the latest get_state snapshot. */
- 	snapshot->rcu = get_state_synchronize_rcu();
- 	snapshot->srcu_gp = start_poll_synchronize_srcu(&tracepoint_srcu);
- 	snapshot->ongoing = true;
- }
- 
--static void tp_rcu_cond_sync(enum tp_transition_sync sync)
-+static void tp_rcu_cond_sync(struct tracepoint *tp, enum tp_transition_sync sync)
- {
- 	struct tp_transition_snapshot *snapshot = &tp_transition_snapshot[sync];
- 
-+	/* Faultable tracepoints never switch their static call. */
-+	if (tracepoint_is_faultable(tp))
-+		return;
- 	if (!snapshot->ongoing)
- 		return;
- 	cond_synchronize_rcu(snapshot->rcu);
-@@ -277,12 +283,13 @@ static void tracepoint_update_call(struct tracepoint *tp, struct tracepoint_func
- 		return;
- 	/*
- 	 * Faultable tracepoint readers can be preempted between loading
--	 * funcs[0].data and the static call, and tp_rcu_cond_sync() does not
--	 * wait for them. Keep the iterator, which loads each probe together
--	 * with its data.
-+	 * funcs[0].data and the static call, and the grace periods waited for
-+	 * by tp_rcu_cond_sync() do not cover them. Their static call stays on
-+	 * the iterator, which loads each probe together with its data.
- 	 */
--	if (nr_func_state(tp_funcs) == TP_FUNC_1 &&
--	    !tracepoint_is_faultable(tp))
-+	if (tracepoint_is_faultable(tp))
-+		return;
-+	if (nr_func_state(tp_funcs) == TP_FUNC_1)
- 		func = tp_funcs[0].func;
- 	__static_call_update(tp->static_call_key, tp->static_call_tramp, func);
- }
-@@ -325,7 +332,7 @@ static int tracepoint_add_func(struct tracepoint *tp,
- 		 * Make sure new static func never uses old data after a
- 		 * 1->0->1 transition sequence.
- 		 */
--		tp_rcu_cond_sync(TP_TRANSITION_SYNC_1_0_1);
-+		tp_rcu_cond_sync(tp, TP_TRANSITION_SYNC_1_0_1);
- 		/* Set static call to first function, unless faultable */
- 		tracepoint_update_call(tp, tp_funcs);
- 		/* Both iterator and static call handle NULL tp->funcs */
-@@ -348,7 +355,7 @@ static int tracepoint_add_func(struct tracepoint *tp,
- 		 * N->...->2->1 (N>1) transition sequence.
- 		 */
- 		if (tp_funcs[0].data != old[0].data)
--			tp_rcu_get_state(TP_TRANSITION_SYNC_N_2_1);
-+			tp_rcu_get_state(tp, TP_TRANSITION_SYNC_N_2_1);
- 		break;
- 	default:
- 		WARN_ON_ONCE(1);
-@@ -394,7 +401,7 @@ static int tracepoint_remove_func(struct tracepoint *tp,
- 		 * Make sure new static func never uses old data after a
- 		 * 1->0->1 transition sequence.
- 		 */
--		tp_rcu_get_state(TP_TRANSITION_SYNC_1_0_1);
-+		tp_rcu_get_state(tp, TP_TRANSITION_SYNC_1_0_1);
- 		break;
- 	case TP_FUNC_1:		/* 2->1 */
- 		rcu_assign_pointer(tp->funcs, tp_funcs);
-@@ -406,8 +413,8 @@ static int tracepoint_remove_func(struct tracepoint *tp,
- 		 * from calling the new function.
- 		 */
- 		if (tp_funcs[0].data != old[0].data)
--			tp_rcu_get_state(TP_TRANSITION_SYNC_N_2_1);
--		tp_rcu_cond_sync(TP_TRANSITION_SYNC_N_2_1);
-+			tp_rcu_get_state(tp, TP_TRANSITION_SYNC_N_2_1);
-+		tp_rcu_cond_sync(tp, TP_TRANSITION_SYNC_N_2_1);
- 		/* Set static call to first function, unless faultable */
- 		tracepoint_update_call(tp, tp_funcs);
- 		break;
-@@ -420,7 +427,7 @@ static int tracepoint_remove_func(struct tracepoint *tp,
- 		 * N->...->2->1 (N>2) transition sequence.
- 		 */
- 		if (tp_funcs[0].data != old[0].data)
--			tp_rcu_get_state(TP_TRANSITION_SYNC_N_2_1);
-+			tp_rcu_get_state(tp, TP_TRANSITION_SYNC_N_2_1);
- 		break;
- 	default:
- 		WARN_ON_ONCE(1);
+Patches 1-3 have Fixes tags, however the bug is old and needs CAP_BPF
+and CAP_PERFMON, so I am sending this to bpf-next.
+
+v1 -> v2:
+  * Refuse the ID in bpf_check_attach_target(), which logs why, and
+    fix the Fixes tag (patch 1)
+  * Don't search the module twice when it has no function of that
+    name (patch 3)
+
+v1: https://lore.kernel.org/bpf/20261203172617.1137735-1-a.s.protopopov@gmail.com
+
+Anton Protopopov (4):
+  bpf: Refuse the vmlinux prototype for a module function
+  bpf: Refuse the vmlinux prototype for a module function in multi links
+  libbpf: Look up the functions of a module first
+  selftests/bpf: Test a vmlinux function ID with the BTF of a module
+
+ include/linux/btf.h                           |  2 +
+ kernel/bpf/btf.c                              | 40 ++++++--
+ kernel/bpf/verifier.c                         | 17 ++++
+ tools/lib/bpf/libbpf.c                        | 75 ++++++++++-----
+ .../selftests/bpf/prog_tests/module_attach.c  | 11 +++
+ .../bpf/prog_tests/module_fentry_shadow.c     | 96 +++++++++++++++++--
+ .../selftests/bpf/progs/test_module_attach.c  | 16 ++++
+ .../selftests/bpf/test_kmods/bpf_testmod.c    | 10 ++
+ 8 files changed, 228 insertions(+), 39 deletions(-)
+
 -- 
-2.53.0
+2.43.0
 
