@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394052;
-	b=JSbSmbitlC94St0M9kYgRJeIc85ncSvEz/bCO+2wqYreogMQGFVd8Err6Mpk+Ti7k/ZD
-	 LSsrfxPz7MAUlyvZMFnfv5rUA588GCqNID1RGBxGpXRhNMVC5ZX4r9GkQ9OZ9Quq8vkGX
-	 AlspIN1jWJUGUFYizgDQIeG7QVP6DR5+nhEGWZ0oNbUCbKSolZzij/N+FEffwqVJDKvbq
-	 piDtVOZkzP6fxz8HhVGwT2ioSKRNKaVMJSrMEsYjatCuiMcmifM/ed2+GUAOU2V8w7b0y
-	 aX7zEfzHRnSnkXXnZ7kTfu0FgHuxhiXhXh+KJvBtdW1dRYom4HvQm9GYOjeEw77+YxA==
+	t=1796394058;
+	b=FLDm0Gs5KXDZztklS+in9mhzDe7WuJSPqJtJ5YRf+6CuDW1Qi6Cf54NQ9JrCvQu+Lpjf
+	 63uEOq17PwhPAcmrx/VZAlPkSEE4YOjPZn1Az2VfmhPgMjTgs+LLTV4VYMrlhKABp0XEu
+	 MAMQT/kbOuv/kJ9D+tnTd8n4rAWSVEm2oLQV6gAMk2qbixqM+NmwDC8zFVjRXIJDENqhe
+	 /nt8B5xW/9aC29k0SW8JkDvbCpg4yV8BxwkZ6fi7hFULBliB+mB7Ejw6rO+3rOWcJ4Pfw
+	 Z/eKANLRV59HMh/g2WCJ+V5Bssx2NtyvF1B63Hx21Ztx/TF+nsMHLdd+ZCETkw0EmMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394058;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=6/rPUekGYcfBVj7HlIOptGKIRjakD9k3PsGVTSoPS+w=;
-	b=WO92N+IjWR5O1ce59jrqHpvO4QuVieRYbxTDlzv8b8shA74A9EXEo/LMrVH3exedc1yx
-	 mJB/34bR28VTDw0WL25lxgxTFQp25zBcvRO+XgdiWviixtrSuTXx8zLcOhctOWFU4n/mh
-	 jA+RC0BufDPPbWnI7Mi0RGssBWdd4zNYC5nx3+1QjLOxXg8CWSqmb+s1ITTG2lRw+AFxm
-	 TRzeKPO9AStQHqvzAYfYd1iMvhHYJJ+1Z4ngHsV0cQBofJDSQrQ/TS64DZImh90pRZnPl
-	 CpDShcs5CCjWwL0KH1Dl3CduyiBpjCb7catz+85fL1psBj9JulRtoMtJUei//ReeYKg==
+	bh=xDHEh8w4J3/ULuK3BatF43bmWU5B4/DVxAqmRcJCAVw=;
+	b=RVZUm+r0CQw7VwssQo753QqH/bcwN74ivaqWsd8dynrUkzB09jR6g28++HJNTOylL53Y
+	 JZYnckQFzhDaefSChcX3Q8sZeiDoVJwJAqn7MipHi0ZZgi/6dKFZUuYV2204eARl6jzxh
+	 VXtA80aMPd3QJrZnnUd+Ru6mxWBHHEoDzctWycrQBop6lWPpG7OhKLqA7DGPb09GRbS+G
+	 zYUtxhKIXM8LyQBEDw3VFKXdXLjbqNd5Rap/rfH5WSrRLNwUiG1xxU6QTGcB4n9J57Orf
+	 wOgUQ00SCvywP048iSELTtIBAhLr4n/yc6gJQSybt1XyQ6JCkTEjttgwt6L0DoStwzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDo0JhYR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jHf/p5Oj";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE0F606A32D;
-	Fri,  4 Dec 2026 14:20:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B79F7606A322;
+	Fri,  4 Dec 2026 14:20:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDo0JhYR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12F941F000CE;
-	Fri,  4 Dec 2026 14:20:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jHf/p5Oj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E958B1F00897;
+	Fri,  4 Dec 2026 14:20:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394051;
-	bh=6/rPUekGYcfBVj7HlIOptGKIRjakD9k3PsGVTSoPS+w=;
+	s=k20260515; t=1796394058;
+	bh=xDHEh8w4J3/ULuK3BatF43bmWU5B4/DVxAqmRcJCAVw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fDo0JhYRJcIq7O7kXDITuf6+1yV2SjsbZ6y8RYXJGmOTTwk279rLeZLxOD3vnr7V2
-	 zCcTjCcBETvVkpsH/uZYdLfCMObcC5VLCFWOc0pLO7Nz9Z79VbLY2f90Oko0rUp5az
-	 fFPHvhN6aOmfuMSe/Ljdla/inIL4YCt+Y23oHjaAdtcY6pEt2MqYZ43cN3sm+gluX1
-	 wcyEPnuhA/8034JMa/QEcGBPzXMHoMroYRkLlcVn36M6ySI/yzUMAkXUimSIT+qtUp
-	 tvZtkNZLwGyC/9aBKF3lZktp2EV2mUVbGPDn6TV5HukpWV+P8GUNPV1sP2On3iplL4
-	 BCUhDVQW6QvCA==
+	b=jHf/p5Oj4+wLMWz1sr3iupSQtpdgsW/JU7mjeqMvUsFf+WpL3YMjuxzCnbwyLkV1r
+	 /zWnISXwVJXbYjmT+XgpbVvN3o67scEfotLLeXlksx7ITir1u70f8uUUOZRHdRBa8C
+	 4yp2x0GIVUDFWUiKuOS3WAtO7AeSBG/98lbdmIA6ZmwNm4VXLh1TQMjmLVvWPCJ0aW
+	 86R+yKc7o5kRbJQJZqq9QcZPtXt3e0CCvN7o89JQ2eJiPkwfoLrGY1Eke3g7ScyYr7
+	 iMHw+DiAGssFMJ74ILpkuZg3eq94Cj2/ncL4bQTjHLXE9aCLnDRL4q+x4AcLWPSjhf
+	 FAR/7CNs8/acg==
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
 To: Magnus Karlsson <magnus.karlsson@intel.com>,
 	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
@@ -76,9 +76,9 @@ Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
 	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
 	Kurt Kanzenbach <kurt@linutronix.de>,
 	Michal Kubiak <michal.kubiak@intel.com>
-Subject: [PATCH net v4 1/5] libeth: xdp: Count completed XDP_TX buffers up
-Date: Fri,  4 Dec 2026 15:20:21 +0100
-Message-ID: <20261204142030.626820-2-bjorn@kernel.org>
+Subject: [PATCH net v4 2/5] libeth: xsk: Count each XDP_TX buffer on its own
+Date: Fri,  4 Dec 2026 15:20:22 +0100
+Message-ID: <20261204142030.626820-3-bjorn@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204142030.626820-1-bjorn@kernel.org>
 References: <20261204142030.626820-1-bjorn@kernel.org>
@@ -94,59 +94,112 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libeth adds the buffers it sends on an XDPSQ to the driver's in-flight
-XDP_TX count. On completion, libeth counts them in struct
-libeth_cq_pp, whose kernel-doc calls it the number processed, and idpf
-subtracts that number. Currently libeth counts down from 0, so the
-subtraction adds, and the count grows by two per buffer.
+libeth counts the completed buffers of an XSk XDP_TX frame from its
+shared info, which it reads at the bulk flush, not when it queues the
+frame. A zero-copy buffer keeps its shared info in the UMEM, which
+userspace may write at any time. Once the last patch of this series
+moves it into the buffer pool, the next multi-buffer frame of the poll
+can overwrite it first.
 
-idpf reads the count only on its XSk queues. At 0 it completes all
-done descriptors as XSk xmit frames at once. After the first XDP_TX
-buffer the count never gets back to 0, and every completion takes the
-slow path. After about 2^31 buffers the count wraps. If it lands on 0
-while XDP_TX buffers are in flight, idpf completes them as XSk xmit
-frames. Their buffers are never freed, and userspace gets completions
-for xmit descriptors that are still in flight.
+It also goes wrong without userspace. When the XDPSQ fills up inside a
+multi-buffer frame, libeth sends the first buffers, drops the rest,
+and still reports the whole frame.
 
-Count the completed buffers up, as the kernel-doc says, and say
-buffers there, not frames.
+That breaks the in-flight XDP_TX count that idpf keeps on its XSk
+queues, and idpf may then complete XDP_TX buffers as XSk xmit frames.
 
-Found by an AI code review agent in review of this series. Not
-triggered at runtime.
+Make libeth count each buffer on its own SQE, and the packet on the
+head. A partly sent frame now counts the bytes of the buffers sent.
+Stats stay the same for frames sent in full.
 
-Fixes: 8ff6d62261a3 ("idpf: implement XSk xmit")
+Found by an AI agent while reviewing this code. Not triggered at
+runtime.
+
+Fixes: b3ad8450b4dc ("libeth: xsk: add XSk XDP_TX sending helpers")
+Acked-by: Alexander Lobakin <aleksander.lobakin@intel.com>
 Signed-off-by: Björn Töpel <bjorn@kernel.org>
 ---
- include/net/libeth/tx.h  | 2 +-
- include/net/libeth/xdp.h | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ include/net/libeth/tx.h  | 8 +++++---
+ include/net/libeth/xdp.h | 9 ++++++++-
+ include/net/libeth/xsk.h | 6 ++++--
+ 3 files changed, 17 insertions(+), 6 deletions(-)
 
 diff --git a/include/net/libeth/tx.h b/include/net/libeth/tx.h
-index c3db5c6f1641..622c26059cb9 100644
+index 622c26059cb9..21c7fd7803df 100644
 --- a/include/net/libeth/tx.h
 +++ b/include/net/libeth/tx.h
-@@ -93,7 +93,7 @@ struct libeth_sqe {
-  * @bq: XDP frame bulk to combine return operations
-  * @ss: onstack NAPI stats to fill
-  * @xss: onstack XDPSQ NAPI stats to fill
-- * @xdp_tx: number of XDP-not-XSk frames processed
-+ * @xdp_tx: number of non-XSk-xmit XDP buffers processed
-  * @napi: whether it's called from the NAPI context
-  *
-  * libeth uses this structure to access objects needed for performing full
+@@ -22,7 +22,8 @@
+  * @LIBETH_SQE_XDP_XMIT: &xdp_frame, unmap and xdp_return_frame_bulk(), stats
+  * @LIBETH_SQE_XDP_XMIT_FRAG: &xdp_frame frag, only unmap DMA
+  * @LIBETH_SQE_XSK_TX: &libeth_xdp_buff on XSk queue, xsk_buff_free(), stats
+- * @LIBETH_SQE_XSK_TX_FRAG: &libeth_xdp_buff frag on XSk queue, xsk_buff_free()
++ * @LIBETH_SQE_XSK_TX_FRAG: &libeth_xdp_buff frag on XSk queue, xsk_buff_free(),
++ *			    stats
+  */
+ enum libeth_sqe_type {
+ 	LIBETH_SQE_EMPTY		= 0U,
+@@ -50,9 +51,10 @@ enum libeth_sqe_type {
+  * @xsk: XSk Rx frame from XDP_TX action
+  * @dma: DMA address to unmap
+  * @len: length of the mapped region to unmap
+- * @nr_frags: number of frags in the frame this buffer belongs to
++ * @nr_frags: number of frags in the frame this buffer belongs to, not for XSk
+  * @packets: number of physical packets sent for this frame
+- * @bytes: number of physical bytes sent for this frame
++ * @bytes: number of physical bytes sent for this frame, or for this buffer
++ *	   on XSk
+  * @priv: driver-private scratchpad
+  */
+ struct libeth_sqe {
 diff --git a/include/net/libeth/xdp.h b/include/net/libeth/xdp.h
-index 898723ab62e8..38fcd3fdff70 100644
+index 38fcd3fdff70..12284ed9fb48 100644
 --- a/include/net/libeth/xdp.h
 +++ b/include/net/libeth/xdp.h
-@@ -1795,7 +1795,7 @@ __libeth_xdp_complete_tx(struct libeth_sqe *sqe, struct libeth_cq_pp *cp,
+@@ -1794,12 +1794,19 @@ __libeth_xdp_complete_tx(struct libeth_sqe *sqe, struct libeth_cq_pp *cp,
+ 	switch (type) {
  	case LIBETH_SQE_XDP_TX:
  	case LIBETH_SQE_XDP_XMIT:
- 	case LIBETH_SQE_XSK_TX:
--		cp->xdp_tx -= sqe->nr_frags;
-+		cp->xdp_tx += sqe->nr_frags;
+-	case LIBETH_SQE_XSK_TX:
+ 		cp->xdp_tx += sqe->nr_frags;
  
  		cp->xss->packets++;
  		cp->xss->bytes += sqe->bytes;
+ 		break;
++	case LIBETH_SQE_XSK_TX:
++		cp->xss->packets++;
++		fallthrough;
++	case LIBETH_SQE_XSK_TX_FRAG:
++		/* One buffer per SQE, see libeth_xsk_tx_fill_buf() */
++		cp->xdp_tx++;
++		cp->xss->bytes += sqe->bytes;
++		break;
+ 	default:
+ 		break;
+ 	}
+diff --git a/include/net/libeth/xsk.h b/include/net/libeth/xsk.h
+index 249b1c740788..2cd4252a3445 100644
+--- a/include/net/libeth/xsk.h
++++ b/include/net/libeth/xsk.h
+@@ -129,6 +129,10 @@ libeth_xsk_tx_fill_buf(struct libeth_xdp_tx_frame frm, u32 i,
+ 
+ 	sqe = &sq->sqes[i];
+ 	sqe->xsk = xdp;
++	/* Count each buffer on its own SQE. The shared info of the frame
++	 * may change before the bulk is flushed.
++	 */
++	sqe->bytes = desc.len;
+ 
+ 	if (!(desc.flags & LIBETH_XDP_TX_FIRST)) {
+ 		sqe->type = LIBETH_SQE_XSK_TX_FRAG;
+@@ -136,8 +140,6 @@ libeth_xsk_tx_fill_buf(struct libeth_xdp_tx_frame frm, u32 i,
+ 	}
+ 
+ 	sqe->type = LIBETH_SQE_XSK_TX;
+-	libeth_xdp_tx_fill_stats(sqe, &desc,
+-				 xdp_get_shared_info_from_buff(&xdp->base));
+ 
+ 	return desc;
+ }
 -- 
 2.53.1
 
