@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796417051;
-	b=UWo+b2+oBFe6SpNkmwFkEtdPmzwF5ZOgx1PRi2Qjnif+BG6kwj92UG+5iWOUxpdayeOF
-	 iIq5oJncmzQMEDU5k7bavtzTw8NSSR/gy3PAWsPxW1Gs+iJtDDTuB2ufeE7PY9ZSLEtvR
-	 P95U5F6Mk262MMvDVg7rhqyGu6KjkNXA3qiC/86tEAEWrMBWezJA3DMDlwJwLrAznaOB5
-	 gESEFW7Es9x73X/WghCJNB9aMKuFvYuTajPqvpqLlLW4Y4jD527mu2sLf8tm9qxdy4gDN
-	 JJmJGiMuGUnwJK0b+pKh7L8oZJ+2Bi89vTdVDfSeVh+CztEfJApgXfm2fdXlSpz7nMQ==
+	b=2PErsP1nJiaxxo4GAiN3ntgOXUMZ3RHDd/mLic2xExEFASgsXl+WwvSTZ0q0UI7y36zW
+	 JZfKKxxlKkGBmsYi0Xoml8oCuMkznZX0kXwBV7cLa0As9EH8Jno++5YKuSAIFhIht49js
+	 Lb3wupGna/de28AKawbUqQsHsO55BoMR7sXnXoToKHTRB15IdNZjF3KklU/A88bsur16+
+	 F6kS7i9pu0KhuQ2i6UvD3E36XOX4JHqXp7Q40mKHUtto1osniPTktyyXzjshzyawZKm+Y
+	 +RdRdoQmAvN1gVDvyb8iAFQDRKGT0qVTEi4uHTemUwbcAX7hyX7B2zxnyldFkTgOTMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796417051;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Eic7SGmr77uWNzINDCyhcriWZF+7RaE41R6NaL8QlK0=;
-	b=JiHc1hmh61TjasYaqL2KFB1UCLeEtv4OQAjgw4U1lJaik4JLgGmmVGVyJbFIOdDWTdS/
-	 PcgY/HIL6KHedZMV6nAg9xfIJj8jH61Ig+lTmoB8MI2dg+PsU3A/npzUqS6BHvk0VOwHM
-	 guF3meQMSGXTiH+xpTkBeaLR9NyuQb/r5Zc98HR1j7skbo6B7UaslT2pqT/rAlcJXY1Mm
-	 3lSkRRzvRTMwQa3tn69MAObwmeu6GItNYkMW29t5RcjEhn2ycp9LeQbn06QX3L7Z932LV
-	 o0yujTgIJ4jtPC5J47KQkeZd7CVlul4nSAeLNnsjxcTxn4Zftq0+/r+SaI/8HHouLZQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=WhnXq8aeB0U0C6OnQQDMbtvyJ7nsiEuH2v7qbA9Mctc=;
+	b=b4OlUzjT9bNQ6uOneYyq8XCaLBhvBUzMKTdHfs8pPhf/sSs16Im8XkU0z49qd1PfH3Ni
+	 jN0KU2JCLGOeE+ujzYn/GGnZx0VOW00HA5i26AFmiC3RAPjO6I8yF+h7H2IYdJBAI3Or0
+	 yHed96crpZk2XDKp0GfmfuHD/4naJZe0ruJNmJD3rc8XgRky2vwnX29qeDRRQowHBBBlL
+	 aHqeIzm0kCWWrIguh0u1WFoZlhZFl4u9wd8zs04n+KLyqGaaQbghxmSnKD7OEG1M0Z/U2
+	 vpUL1boBYyBOvKsYHIYoKc3vc8QxDKx+OMAvKzzupyqBKBNNImkDirxt7y2PP09zAPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AzD3m5Z7;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pF6NHaF9;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA8F0606A32C
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 20:44:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA8F0606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EBEF606A335
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 20:44:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EBEF606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AzD3m5Z7
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so836569f8f.1
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 12:44:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pF6NHaF9
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso912334f8f.0
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 12:44:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796417049; x=1797021849; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Eic7SGmr77uWNzINDCyhcriWZF+7RaE41R6NaL8QlK0=;
-        b=AzD3m5Z71uoXGqEpsModX4GiN5xR0VMtVA6JsFnCibhuMAEWrkGaere9Z/TJMQaBxy
-         6J0uB9EdGOBRE2Mh2saBSy74prum2MfmnWe0Vpx4Gu4nSiQKC5jQib7MHV795M+nfNUB
-         iK09PqQcsY65E37K3xeuHGhmiI/6kV69nGMgxpcHDc2hdNqrR6Ka9fFqbqgzOgD0HQrk
-         gs/aZkRpWqWyHjc3f1yY7Q6M7DTtCLNB4nx1qHUU5nHSocMh58lnUFGtnP+27xtGT1bq
-         IHFhP4KpSvV7RzweDJb5YRdMQn0xpqC1oEfEbWWY+dsCXcoPCQYMSq288zHWyMq0NagF
-         hSdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417049; x=1797021849;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796417050; x=1797021850; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Eic7SGmr77uWNzINDCyhcriWZF+7RaE41R6NaL8QlK0=;
-        b=BsCxyUIPbHOwe4M11Ymv+ujx5cxOw0jOl8aqsgWEwWiqbSBmtNI0Ej5cgfyNeG8bc6
-         Z6GHZn5nswFziTL0EaIvmZPHCenTaq/Qhy4uNTDNhJtUnfQoMLGQuxcks0RPP7mdiSYj
-         59v67paQW6PHQAmVuDjPOM9+h1WDLMlDWqxuGDFlyA2IGtiBF5+Mqst5GYIa0PzTy9lI
-         vzO5DEhIr2X/9DlM46THnmWOZ3h84WfyEZq3jDgfhmuU3mYO7FWWr5TVOCQZ29+t/dCw
-         mf/U9qw+4rX76T97V/kqDJRMDCtg2061Q17KMVOhiIH8AlhybAgCOBEaOsXw6t4O6OIB
-         +WBQ==
-X-Forwarded-Encrypted: i=1; AL+hErEZs7L+V6JDeTvn/yYGHBG12FAwdb3mwKqTlnZHNGc8s+u+5wwyoAhP+grpu9g5Z0JCjRo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqREp/lWxbIrmMqx/1AsxO1f62bGGUssYxYfTjsvOarwj7jUJR
-	hqWes5vj+VPMB1G4VXYt1gRvx2IZVT2JswZgZrV24FD/LVsXJd1OPCQp
-X-Gm-Gg: AZFdTZdIPx9YoUAxyHkhzD/jCSLfa3q6S3GvKbczazYQtk9WNAUB3M5hpRHiIwgBZFH
-	LAhRUjva1HJzTLKf7H9Pj8EzFt8Jst4kC6GL7BCwtg5tc7dHvjTdFC1RnYr/KuJjvTpXXL6TE8B
-	ZNn0NHm8qkYG7T7el3kgv0Ym6VcXUFJTTOFYYqqPRxE+rgNRS8/BWpC4//tzyLi3m2pkQr7DKMe
-	KCxqWXHMVYaVFN2ODKA8yNWiSW7nOSIX+oKhVCitGlsHfWSU/wSyi4noK1Woq7CTXFmh8NPQ2fG
-	7k33QVNrFw8bHS4KZAiMt8WbRq445L5uLJ0m0icxjSV/BHWVJre6bWOKftlmbaXt/jGcaEj38Gl
-	fZXGzFXUvsCdmxaCQ5tYLrxMnCfJq3mXE4F8qwzdOpoxx7zb/UT8PIvyoLFs+0cYDJ96wYzrrkw
-	kKsjjKbPzdJ5Sur7BD24ht+jHfHtfglRmlsXN19n8VxpfBjpaiWuxwqbSp9A+/O0px70/w9c9a9
-	Yj5rqegjOw2YmWJVANenBVEgEZM/viklBM9WW579bFyK1a81SZhTRqOWjNoy66ijBWZl+LkCkjY
-	KlmQwMuGsZf7Yj6LDjk48kGyp0Rxv/OjX2wT0nJfVfXG
-X-Received: by 2002:a05:6000:2f87:b0:490:71a7:6f51 with SMTP id ffacd0b85a97d-4d1ea5a8a51mr5947676f8f.45.1796417048946;
-        Fri, 04 Dec 2026 12:44:08 -0800 (PST)
+        bh=WhnXq8aeB0U0C6OnQQDMbtvyJ7nsiEuH2v7qbA9Mctc=;
+        b=pF6NHaF9RmUIt+ZaCYOTHgs/gTCEcItidrspSyMtCfdruUpuVgP1igx6MYPPmjKm8+
+         61Ut8/jeljLr41BCT5YMLjWOQppvCmz4KzFJizSsQ/HXJFbu0jgv61uJ9eRaX7OZw1Hd
+         Omc8KvdajdL0PjK9Zw+Y1yYR0sgY7EH184mkSTgmwbTnaPN3Ie2DY+Vnx0/4u/v1VRqr
+         zNsoeIX1hn3wrm3ciTQVoRB7Ew8tIthYD6o7drl3K1NrVfnIGwabBUllPHOqds5ZdFXJ
+         DCfNmZPzuTWOnPPBIeGtvcifjLcCp3zn8qy5o+1EsR4EpW4liEdlHpAXEitTMv8zjnCR
+         D6aA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796417050; x=1797021850;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WhnXq8aeB0U0C6OnQQDMbtvyJ7nsiEuH2v7qbA9Mctc=;
+        b=Ki5ubq8aH4n1THlukVDp4EA4m5d6rTlO8d3WPmX1key2dfg8uDd0Jl0V2ouBkFDBLm
+         M/tc1hxqAbr+4WLRFt8Xd9zju4X4Ov9YpUGcnqw7ElZ9tGUjwweBLV9SPDPYRITeTU2c
+         n1mm5ci9AWIGvq86KGdeCDvV+aMgEWyw9m53mlzItWiT+lEbFHOYnPlfiAwO6BCLe3xS
+         JwrrW1aQmIVyKBZJ4RXBNjnfbboFKe8SswJhNESf4xvIUAy3yJr60q4X9h3pGroaO9oM
+         EdyIRiogdwb65wziaXrNAj+gptbxAwe8sHfMYgcAGJEMWg1OAzuZ7nt+dX2y0G1KWfc+
+         zBPw==
+X-Forwarded-Encrypted: i=1; AL+hErH5LM5aEAUhtPAa1tMDpD7l3ZULYy7YtnR/P4ZIKDdwavPrYhw0/zTQ0s8PAASPNN7B4Vw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+ct4V2ZVFqS+GAZVxYdJIQYyx22SPMY35DUJBCtms6WO/8Zva
+	XpmX0rJ4gn2QCedqUFNt6iz1/tIqJxhNTlZabZnr03kP15RLhJC8+PCT
+X-Gm-Gg: AZFdTZc9mli/itffYJkM4tr6xtF0BHHsqGx6aUVMgW9DKR+uQgBRDPfz6ynWM/rlg80
+	sIDY+1zFFQTvMwFNZvS2rUeuQX96iIVtQFml65yZdZyKv3hHzQzfAmjkEMFNzTba3uDzk/zzEuw
+	CKr31KOOMrFtzazrUw9y4/a0yRU9WhRAQFNEbAIOjSPmB+Xn5szCYYeb8K0X6VPpq4gfwLE3ILF
+	MGwggOzOI9EdVr6u5cEDnDkvdTAQOzrbnKA6xBxWFR/t0/ckbfEFI9Iz9w9I5A35ZrtelS79pyV
+	KD+UqsuPg2LOmW31KMeDTsaOr5Gnu41jlQaLhP2SWaQ7GWbLGloMEe7nQpIGmX9oP/o1s1SYsn1
+	SNglkc2CRfdfTSyf4JC9Qm9A5+nOoHOEqMIuSZWmhYxXVAKYTisOyn01XOQW32vkvFglC6DkTbA
+	iWQ2OYRIqZjs+kHbRseY9bbVLYTQgxprgtgl/06Sld260TFL6bNg1Agqm2xEAh2l0LjKd4xB3hH
+	9dFqQ5yXoo99uJTZkIJkPVaMgB2tItDfQ4FEnEwI61NvKY/QTvqluMDilhKY26YolvVQELCsUW/
+	b46SzS1tvmjyzppLF1V3kHyrEJNXLSncdU0xRb7KzWYf
+X-Received: by 2002:a05:6000:4310:b0:4a7:790c:4a56 with SMTP id ffacd0b85a97d-4d1e909af5cmr6429232f8f.33.1796417049882;
+        Fri, 04 Dec 2026 12:44:09 -0800 (PST)
 Received: from turbo.teknoraver.net ([195.182.211.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm7851524f8f.41.2026.12.04.12.44.07
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm7851524f8f.41.2026.12.04.12.44.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:44:08 -0800 (PST)
+        Fri, 04 Dec 2026 12:44:09 -0800 (PST)
 From: Matteo Croce <technoboy85@gmail.com>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
@@ -95,10 +96,12 @@ Cc: netdev@vger.kernel.org,
 	bpf@vger.kernel.org,
 	intel-wired-lan@lists.osuosl.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v5 0/6] e1000e: add XDP support
-Date: Fri,  4 Dec 2026 21:43:54 +0100
-Message-ID: <20261204204400.87468-1-technoboy85@gmail.com>
+Subject: [PATCH net-next v5 1/6] e1000e: clean the Tx ring from NAPI in MSI-X mode
+Date: Fri,  4 Dec 2026 21:43:55 +0100
+Message-ID: <20261204204400.87468-2-technoboy85@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204204400.87468-1-technoboy85@gmail.com>
+References: <20261204204400.87468-1-technoboy85@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -110,132 +113,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds XDP support to the e1000e driver, with multi-buffer
-frames, XDP_TX, XDP_REDIRECT and .ndo_xdp_xmit.
+In MSI-X mode, which is only used by 82574, Tx completions are processed
+directly in the Tx hard interrupt handler, while in MSI and legacy
+interrupt modes they are processed by the NAPI poll routine.
 
-As suggested in the v4 review, the Rx path is reworked first: the three
-Rx routines, and the clean_rx and alloc_rx_buf function pointers, are
-replaced by a single routine using the libeth helpers, and XDP is built
-on top of it:
+Freeing buffers coming from a page_pool, as it will happen with XDP_TX,
+is not allowed from hard interrupt context.
 
-- patch 1 processes Tx completions from NAPI also in MSI-X mode (82574),
-  as page_pool buffers can't be returned from hard interrupt context;
-- patch 2 disables NAPI in e1000e_down(), as a page_pool tied to a NAPI
-  instance can only be destroyed while the NAPI is disabled;
-- patch 3 removes the packet split Rx routine;
-- patch 4 replaces the two remaining Rx routines with a single one:
-  buffers are allocated from a libeth page_pool and assembled into an
-  xdp_buff, which can span multiple descriptors, then converted into an
-  skb;
-- patch 5 adds XDP support, including XDP_TX and XDP_REDIRECT, for both
-  single and multi-buffer frames;
-- patch 6 adds .ndo_xdp_xmit, so that the device can be a redirect
-  target, with or without a program attached.
+Make the MSI-X Tx interrupt schedule NAPI as the Rx one does, always
+clean the Tx ring from the poll routine, and re-enable both the Rx and
+Tx interrupt causes when polling is complete.
 
-The hardware only supports power of two Rx buffer sizes, so it is always
-programmed for 2 KB buffers, and frames bigger than that span multiple
-descriptors. With the standard MTU, long packet reception is disabled
-and frames never exceed a VLAN tagged frame, so the buffers are
-allocated just big enough for it, two per 4 KB page.
+Signed-off-by: Matteo Croce <technoboy85@gmail.com>
+---
+ drivers/net/ethernet/intel/e1000e/netdev.c | 32 +++++++++++-----------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-The device has a single Tx queue, shared with the regular transmit path,
-so XDP_TX and .ndo_xdp_xmit place the frames on it with the Tx queue lock
-held. The libeth_xdp Tx helpers assume dedicated XDP queues, e.g. a frame
-can be split across bulk flushes, so like ice the Tx side is handled by
-the driver.
-
-Attaching or removing a program resets the device, as the Rx buffers
-are reallocated with the XDP headroom. Programs without frags support
-are rejected when the MTU allows jumbo frames, and the MTU can't be
-raised above 1500 while one is attached.
-
-User visible changes: the copybreak module parameter and the
-rx_header_split ethtool statistic are removed, as the copy and the
-header split Rx paths they refer to are gone.
-
-Tested in QEMU, with three emulated 82574L devices connected to the same
-hub, one of them moved into a network namespace as the remote end:
-- drivers/net/xdp.py selftest: 21 of 27 tests pass, the other 6 are the
-  qstats ones, as e1000e doesn't report queue stats; same result with
-  MSI-X and with legacy interrupts;
-- UDP frames reflected with XDP_TX, with a redirect to the same device
-  and with a redirect to another e1000e without a program attached:
-  250 single buffer frames of 18 to 1472 bytes and 450 multi-buffer
-  frames of up to 8972 bytes in each mode, none lost or corrupted;
-- 60 seconds of bidirectional TCP traffic (8.95 GB) while about 180k
-  frames were reflected onto the same Tx rings with XDP_TX and redirect,
-  with 17 reconfigurations in the meantime (ring sizes, MTU, program,
-  link down and up): no corrupted frame, and the device works normally
-  afterwards;
-- no page_pool left with in-flight pages after the interfaces go down;
-- the same on a kernel with KASAN, lockdep, DMA API debugging, kmemleak
-  and a strict IOMMU, without any warning or leak report.
-The other driver selftests give the same results with and without this
-series. ping.py's native XDP tests fail, as they ping right after
-attaching the program, while the link is still down after the device
-reset; without this series one of them is skipped, the other fails.
-
-Tested on an Intel 82574L (PCIe x1), connected at 1 Gbps through a
-switch to a Realtek RTL8111, which generates the traffic with pktgen.
-The RTL8111 can't send more than about 0.53 Mpps of 64 byte frames,
-below the 82574L line rate, and the 82574L handles all of them in every
-mode, so this is the load of the CPU handling its interrupts at that
-rate, with generic XDP before the series and native XDP after it:
-
-                     before    after
-  no program           53%      51%
-  XDP_DROP             19%     4.5%
-  XDP_PASS             58%      54%
-  XDP_TX               28%     8.5%
-  XDP_REDIRECT         28%      11%
-
-XDP_REDIRECT sends the frames back on the same device, as there is no
-other e1000e. TCP throughput is 941 Mbit/s in both directions, with and
-without the series, and with and without a program attached. The
-XDP_TX and redirect tests done in QEMU pass also on hardware, with
-MSI-X, MSI and legacy interrupts, and with the link at 100 Mbps. The
-device keeps working after 12 reconfigurations under 0.15 Mpps of
-XDP_TX and redirect traffic, without leaving page_pool pages in flight.
-
-v4: https://lore.kernel.org/all/20260323182823.5813-1-teknoraver@meta.com/
-
-v5:
-- rework the Rx path to use libeth with a single Rx routine, and add
-  multi-buffer support (Maciej)
-- take the Tx queue lock for XDP_TX, as the ring is shared with the
-  regular transmit path (Aleksandr)
-- don't put the program reference on ndo_bpf failure, it's done by the
-  core (Aleksandr), the interface is now reset with down/up which can't
-  fail
-- .ndo_xdp_xmit still stops at the first frame which doesn't fit: the
-  caller frees the remaining ones and reports them as dropped with the
-  xdp_devmap_xmit tracepoint, so they are not lost silently (Aleksandr)
-- clean the Tx ring from NAPI also in MSI-X mode, freeing XDP buffers
-  from the hard interrupt handler was not allowed
-- fix the cover letter, this series is not about AF_XDP (Maciej)
-v4: bugfixes
-v3: removed a leftover file.
-v2: added a missing 'select PAGE_POOL' which triggered a build failure
-with some configurations.
-
-Matteo Croce (6):
-  e1000e: clean the Tx ring from NAPI in MSI-X mode
-  e1000e: disable NAPI when bringing the interface down
-  e1000e: remove packet split Rx
-  e1000e: use libeth for Rx buffer management
-  e1000e: add XDP support
-  e1000e: add .ndo_xdp_xmit support
-
- .../device_drivers/ethernet/intel/e1000e.rst  |   15 -
- drivers/net/ethernet/intel/Kconfig            |    1 +
- drivers/net/ethernet/intel/e1000e/e1000.h     |   66 +-
- drivers/net/ethernet/intel/e1000e/ethtool.c   |    1 -
- drivers/net/ethernet/intel/e1000e/netdev.c    | 1853 +++++++----------
- drivers/net/ethernet/intel/e1000e/param.c     |    6 -
- 6 files changed, 792 insertions(+), 1150 deletions(-)
-
-
-base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
+diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+index 6f85dab5c55c..996bd6f5fa83 100644
+--- a/drivers/net/ethernet/intel/e1000e/netdev.c
++++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+@@ -1934,18 +1934,17 @@ static irqreturn_t e1000_intr_msix_tx(int __always_unused irq, void *data)
+ {
+ 	struct net_device *netdev = data;
+ 	struct e1000_adapter *adapter = netdev_priv(netdev);
+-	struct e1000_hw *hw = &adapter->hw;
+-	struct e1000_ring *tx_ring = adapter->tx_ring;
+-
+-	adapter->total_tx_bytes = 0;
+-	adapter->total_tx_packets = 0;
+-
+-	if (!e1000_clean_tx_irq(tx_ring))
+-		/* Ring was not completely cleaned, so fire another interrupt */
+-		ew32(ICS, tx_ring->ims_val);
+ 
+-	if (!test_bit(__E1000_DOWN, &adapter->state))
+-		ew32(IMS, adapter->tx_ring->ims_val);
++	/* Tx completions are processed in NAPI context, the Tx interrupt is
++	 * re-enabled when polling is done.
++	 */
++	if (napi_schedule_prep(&adapter->napi)) {
++		adapter->total_tx_bytes = 0;
++		adapter->total_tx_packets = 0;
++		adapter->total_rx_bytes = 0;
++		adapter->total_rx_packets = 0;
++		__napi_schedule_irqoff(&adapter->napi);
++	}
+ 
+ 	return IRQ_HANDLED;
+ }
+@@ -1968,6 +1967,8 @@ static irqreturn_t e1000_intr_msix_rx(int __always_unused irq, void *data)
+ 	}
+ 
+ 	if (napi_schedule_prep(&adapter->napi)) {
++		adapter->total_tx_bytes = 0;
++		adapter->total_tx_packets = 0;
+ 		adapter->total_rx_bytes = 0;
+ 		adapter->total_rx_packets = 0;
+ 		__napi_schedule_irqoff(&adapter->napi);
+@@ -2683,13 +2684,11 @@ static int e1000e_poll(struct napi_struct *napi, int budget)
+ 						     napi);
+ 	struct e1000_hw *hw = &adapter->hw;
+ 	struct net_device *poll_dev = adapter->netdev;
+-	int tx_cleaned = 1, work_done = 0;
++	int tx_cleaned, work_done = 0;
+ 
+ 	adapter = netdev_priv(poll_dev);
+ 
+-	if (!adapter->msix_entries ||
+-	    (adapter->rx_ring->ims_val & adapter->tx_ring->ims_val))
+-		tx_cleaned = e1000_clean_tx_irq(adapter->tx_ring);
++	tx_cleaned = e1000_clean_tx_irq(adapter->tx_ring);
+ 
+ 	adapter->clean_rx(adapter->rx_ring, &work_done, budget);
+ 
+@@ -2704,7 +2703,8 @@ static int e1000e_poll(struct napi_struct *napi, int budget)
+ 			e1000_set_itr(adapter);
+ 		if (!test_bit(__E1000_DOWN, &adapter->state)) {
+ 			if (adapter->msix_entries)
+-				ew32(IMS, adapter->rx_ring->ims_val);
++				ew32(IMS, adapter->rx_ring->ims_val |
++					  adapter->tx_ring->ims_val);
+ 			else
+ 				e1000_irq_enable(adapter);
+ 		}
 -- 
 2.56.1
 
