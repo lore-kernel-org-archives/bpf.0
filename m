@@ -1,145 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374869;
-	b=MZDS7rkaUoN3gIRFLEeCBqQHJWvLzUiPJT9bDQxllAfA36TG4LCn/DXPxiJQ4F2GJXz4
-	 dFRplfHCVq1cJ0nVABRIZpU5CgQZVuWU2Px7FZ37PammbTk4vyY+JjvTAkhoxd3nVYabI
-	 aP+6fI5Y2PjCAwKtkoRpeNHaunUbB9VQkI4UuKOqnTKlpeE8ufRlbJ8hBlxwMcoshCKwv
-	 JzVgILpyFFa6n/sGhgYBTnzmK3GrjNatZ1RFl/XOb2mszKmy0uq16bsDqOoqEsurx8BqO
-	 RicUzAT7i5yolGgHbuVB71hVqI2EdTRGcHvkzAJfDFk/qlnsTAXZLuEUwKqwbfqT5PQ==
+	t=1796374877;
+	b=mJe8HR2mTEvS6vkcJuGjMJ5vNC5SQzSC3bpXiPqJzzPovYMpqs5SwfE8AsgNvEERIXzL
+	 fMnGUOJQ8IJNKp2uZ9gWUB5zU99EjW2NnVF3j0D7EMwbAHxZfahGihvU7NWNamdZJKh3l
+	 Wn05l/guvmzXUVE4zC773EDrBkao54F/BbkeKeQMeyhBxe1eP3JYRUaqm5q0Xomn+2wa1
+	 Yonk7HD3r6mKjaVr3/0yqbJ1mgWjFecbwU4IEFkPseePK+y48H2FrNKalib6KkzgEsGWo
+	 QFf5G8ssidU8pTFAaWYSlEZUSgt+g3WWrJQzCAXOa9SH+Rkn7j6dmq5qqIAvt2YHwqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374869;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0XMBmNzg0XDAmPdJFcpHeq9cQ5EHgr83ndekxo3dV+Q=;
-	b=H3t3fvW/Xd9WKR0Ph8c/Sw0Y2VnSS7xzi/edKz4jl6qi8nqVrpfDu4/PlIuNJUyQb138
-	 umnpVA3NPMXHSToKOffl7FmAMZpB6k9Uv6cSLA66tYmxLSP8zYZVWfNWJjMXLCa/nBXJo
-	 nW/k+DuDGss9xtpY124GzEzOeicIgg4zxcycmzE0zIf5QBgkCgTbgMJo7Dq0GbpZVhIKo
-	 FbBR166P/KvMSHPHWR4pNVImcxWqzJfsBOUA6rVNZJH7xsRO6gNByhNgdzFFwI+PwiAbT
-	 1JZne0J0M4GX3sb+8duKkG2vIpeYbHbWzAm2ueemtHc9f739UCOOQuscNDAyHl+UBXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374877;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=yGMV4c8w9ne4cFdL5VS/vXqE/9TDTMeO/SIrKNCKd58=;
+	b=n+jCj7zp4WXbcFe3uD1K0IbtOdDp8VPaZVBqBlJoNwPn4nUJNUnTXnNa/wW4pUDxyRCq
+	 0qxMwP1r9nZmtU697AELK+l/nWUQwaw149tRX+DhEj0PH9gSw+bOOOFnmkRuCWCtJKoDe
+	 gv3zjFlCVvmEria5/mbqSdmwposGQxMUMUxPTmHdg6lwM2J8VR82/RMyaBuWzVa/uEWhX
+	 r4HjR/57zDbofcU+8WU2AzGfSKkmwYHv26uesKsy53R72nSKJNss6hdaYFYBRwELIuY+O
+	 jf9WUW+Z/mUAGjjSNW91JtBsM+/J3Tr7c8c9XDhJlaR0Vo81s7VBnyy/HJsv3qVNNZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=flJC48y6;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=1g4.org;
+	spf=pass smtp.mailfrom=1g4.org;
+	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=JrjmfxV2;
+	arc=none smtp.remote-ip=109.224.244.22
+Received: from mail-24422.protonmail.ch (mail-24422.protonmail.ch [109.224.244.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A882B606A32C
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 09:01:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A882B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F1CA606A68C
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 09:01:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F1CA606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=flJC48y6
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso389560a91.2
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 01:01:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796374868; x=1796979668; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=0XMBmNzg0XDAmPdJFcpHeq9cQ5EHgr83ndekxo3dV+Q=;
-        b=flJC48y67gVKr7FY1SH4D9Ov6YQktkynUro+d31M6Pp22M4V+8GJq86nO28ssI5gOH
-         fJebsNPrQO/hk8CXucUbzGfhQrljaUqRNaAXkRFVZdOcb+oXhC1OOPpS8bCy76B25gQg
-         /+W4NpZozgndn8epM5pg5y8hKr5clYby2kMvNiLuk5+oiRGboErgEcT5H/vyxlUXw7pV
-         kEtasRXiMJ5kjG8BD83fSzgMfA35m49zJp+MXSP99UoJ7EWBL2IZyinvTMPC01RV/hYx
-         b1ffmEG0uJgBUZQUCksQJmNEQG/sWPEbnZGrncy+Oh7DoKpQtzYpcdAYjcN2vI5zDO1K
-         faEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796374868; x=1796979668;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=0XMBmNzg0XDAmPdJFcpHeq9cQ5EHgr83ndekxo3dV+Q=;
-        b=CINYYVYVan5AbohPPccnDz2Y4cigQEqmuTsge+HgZLzM5pMe7ATMZiYV1RbMNPWBfm
-         0onEoWXtb0/sQqEdeVO/o6EHEtuxZHCfQDucPQZ1/eZRZ3PEE4aIHgY83YytsneDG7+z
-         ouujfzwW88KKQfWraOi+/q+wKNsxYr3knW7zA9edw2x3sqFWC2ghGK3VKWk9UB45/63Q
-         GWdjwukP+V6XAXcbON7GzbYNKFiPToIk6szXwoc7dfDuXD17Ntvj1i381uVXy7Mkg6Py
-         CkFPVWi3Rh+hmX23qL87qc89t7JFfI7X/eor1kFJKIdLqkCDOsWGIo7vRRBQZxhTlQC5
-         u2qg==
-X-Forwarded-Encrypted: i=1; AL+hErHg2+eTLUXNhyOn66AwgE9P7AP1/OdU8WGcLL5G7EzUlnEwXsnONSw396f3oYBQudo1ezE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9RAQh9nXwlNOcku4C40Xr3M4KEszZuhSQrxEu9a4CoolX2Z6yj
-	yZdy7pdfalshGb4yqvhrXmhyVEXYI7KRtOd5r0f7pcpGbxlIHuv3x8A07iKFN9sYdqc=
-X-Gm-Gg: AZFdTZco0sO/a4WcaD5xiT6VrDFRMOZUh0sfNfBTFmljBVW+FH38GF2wNE8mGEdArBA
-	dpXQHvfxYZa4IU/5wUs5ItuoY7AXP74Tr9L7FSTeLJIfEnknuRwwquX2PVZU7ok/7Xpefbh+SFQ
-	VzXFUDllD1FHLSs9r8vYtnYkMY6CLyq4i7RG/fQ3G/2EH/wWOJolr7wkLcKk0kWyRvicArhf7NI
-	WWdhALyQ9kVKbPc6c6kNTN1DmkP+JbXWa/CbSkv1btSqVpG348H8tyosfiGr7OUbqP4nfEzyAqb
-	o5oO3p7D7SRUY5Y8jyra/uHxewSzW8HBwZfP5Pcfr1CnCLolwo7FsLI1pXKGzf1PiPZ2qwHWThr
-	77RLESzfEBqJKIBJzAlaYlabrX8qOBv6KVb7VqSLSJcQnCXoWVU/3e6A3NZhe9qVaTr1xZm159T
-	F1PFXzMHtRs3cY5zacOAE8V6pCrPRCB/x4AoyIeQEYgX8gqWls4B9UUTf9d0xsP6RxSRznRc9A3
-	MOxYA3q+FN/QhLGaq54OyqosYn8rIfWxnztpmCuCe22t2bHKuXkauXwxaC6nHWTFbtuB2Mh3wZ/
-	shxoU/qT/n9Sf4gO3PfqdwDj9Ep1wDMMNK4CC6crsCek8l5k7jIFylsP+whvP1jOlcI=
-X-Received: by 2002:a17:90b:3852:b0:3ac:7e3a:1033 with SMTP id 98e67ed59e1d1-3b5e06ef384mr1179884a91.59.1796374867285;
-        Fri, 04 Dec 2026 01:01:07 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.244])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7843862sm8255173a91.2.2026.12.04.01.00.51
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 01:01:06 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	dennis@kernel.org,
-	tj@kernel.org,
-	cl@gentwo.org,
-	oleg@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bjorn@kernel.org,
-	pulehui@huawei.com,
-	puranjay@kernel.org,
-	broonie@kernel.org,
-	cuiyunhui@bytedance.com,
-	dave@stgolabs.net,
-	david.laight.linux@gmail.com,
-	jszhang@kernel.org,
-	tglx@kernel.org,
-	conor.dooley@microchip.com,
-	thuth@redhat.com,
-	ajones@ventanamicro.com,
-	ben.dooks@codethink.co.uk,
-	rkrcmar@ventanamicro.com,
-	samuel.holland@sifive.com,
-	zong.li@sifive.com,
-	debug@rivosinc.com,
-	seanwascoding@gmail.com,
-	andybnac@gmail.com,
-	menglong8.dong@gmail.com,
-	cyrilbur@tenstorrent.com,
-	wangruikang@iscas.ac.cn,
-	atishp@rivosinc.com,
-	apatel@ventanamicro.com,
-	arnd@arndb.de,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	qingfang.deng@siflower.com.cn,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH v12 05/10] riscv: implement preemptible this_cpu void RMW operations
-Date: Fri,  4 Dec 2026 16:58:53 +0800
-Message-Id: <20261204085859.42277-6-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261204085859.42277-1-cuiyunhui@bytedance.com>
-References: <20261204085859.42277-1-cuiyunhui@bytedance.com>
+	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=JrjmfxV2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
+	s=protonmail; t=1796374874; x=1796634074;
+	bh=yGMV4c8w9ne4cFdL5VS/vXqE/9TDTMeO/SIrKNCKd58=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=JrjmfxV2OFpLWexDDQltXmphNa9yi9yb6Z3+VQ6EGqwftoONsiqI3/24xxCoNrY6z
+	 ztMpwLSi4r+VAjUuem7BMwmT4yx84zyMv3TCIHE987j7vKxiOXgqzZ1Tv270L26rIj
+	 Fn0lVTed1I3NUe9g9YO96FoQY3yuK5hX/+4OvnsnU3bmIC0yRzHDEOFioXgfy9x3x+
+	 Pyv5BTgtWVLIkBcJ0JTdYeAMoo/ReZ0iZxM8eE8XlYVfKqj/W+BnDS9ApEz053xtK6
+	 anNxocVzFbnhdYnarRGmJGSCzeJU+fQ+ULmhDpi37ct7oK3l+c/L2Dki5+su0v39iO
+	 PVCyJRwQnaNJw==
+Date: Fri, 04 Dec 2026 09:01:08 +0000
+To: bpf@vger.kernel.org
+From: Paul Moses <p@1g4.org>
+Cc: netdev@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net, martin.lau@linux.dev, edumazet@kernel.org, ncardwell@google.com, kuniyu@google.com, jiayuan.chen@linux.dev, Paul Moses <p@1g4.org>
+Subject: [PATCH bpf v2 0/3] tcp, bpf: fix CA state on open and the TCP_CONGESTION name check
+Message-ID: <cover.1796374535.git.p@1g4.org>
+Feedback-ID: 8253658:user:proton
+X-Pm-Message-ID: ae8f2d0c68302831e0e33c4bebf7cf1929f932d7
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -149,75 +61,48 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Apply the recoverable per-CPU address handling to addition and bitwise
-AND/OR operations. Use the common RMW helpers through the void wrapper
-to make the updates atomic against interrupt handlers without masking
-local interrupts or disabling preemption.
+Patches 1 and 2 fix the cases Alexei reported [1]: stale CA state
+when a route changes the algorithm or a child inherits the listener's
+private state. Patch 3 uses the same name for the CDG check and lookup.
 
-Link: https://lore.kernel.org/r/20260826010748.zphu3wh2hlm4t4o2@offworld
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- arch/riscv/include/asm/percpu.h | 38 +++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+Patch 2 needs Jiayuan's fix [2] so the clone hook runs after the
+child's CA state is cleared.
 
-diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
-index d46a32c78c5dc..6d0a11b49563f 100644
---- a/arch/riscv/include/asm/percpu.h
-+++ b/arch/riscv/include/asm/percpu.h
-@@ -223,6 +223,23 @@ PERCPU_RW_OPS("ld", "sd", 64)
- PERCPU_RW_OPS("lw", "sw", 32)
- #endif
- 
-+__PERCPU_AMO_OP_CASE(add, 32, .w, +)
-+__PERCPU_AMO_OP_CASE(and, 32, .w, &)
-+__PERCPU_AMO_OP_CASE(or, 32, .w, |)
-+
-+#ifdef CONFIG_64BIT
-+__PERCPU_AMO_OP_CASE(add, 64, .d, +)
-+__PERCPU_AMO_OP_CASE(and, 64, .d, &)
-+__PERCPU_AMO_OP_CASE(or, 64, .d, |)
-+#endif
-+
-+__PERCPU_8_16_OP_CASE(add, 8, .b, +)
-+__PERCPU_8_16_OP_CASE(add, 16, .h, +)
-+__PERCPU_8_16_OP_CASE(and, 8, .b, &)
-+__PERCPU_8_16_OP_CASE(and, 16, .h, &)
-+__PERCPU_8_16_OP_CASE(or, 8, .b, |)
-+__PERCPU_8_16_OP_CASE(or, 16, .h, |)
-+
- #define this_cpu_read_1(pcp)	_pcp_wrap_return(__percpu_read_8, pcp)
- #define this_cpu_read_2(pcp)	_pcp_wrap_return(__percpu_read_16, pcp)
- #define this_cpu_read_4(pcp)	_pcp_wrap_return(__percpu_read_32, pcp)
-@@ -243,6 +260,27 @@ PERCPU_RW_OPS("lw", "sw", 32)
- 	_pcp_wrap(__percpu_write_64, pcp, (__force unsigned long)(val))
- #endif
- 
-+#define this_cpu_add_1(pcp, val)	_pcp_wrap(__percpu_add_amo_case_8, pcp, val)
-+#define this_cpu_add_2(pcp, val)	_pcp_wrap(__percpu_add_amo_case_16, pcp, val)
-+#define this_cpu_add_4(pcp, val)	_pcp_wrap(__percpu_add_amo_case_32, pcp, val)
-+#ifdef CONFIG_64BIT
-+#define this_cpu_add_8(pcp, val)	_pcp_wrap(__percpu_add_amo_case_64, pcp, val)
-+#endif
-+
-+#define this_cpu_and_1(pcp, val)	_pcp_wrap(__percpu_and_amo_case_8, pcp, val)
-+#define this_cpu_and_2(pcp, val)	_pcp_wrap(__percpu_and_amo_case_16, pcp, val)
-+#define this_cpu_and_4(pcp, val)	_pcp_wrap(__percpu_and_amo_case_32, pcp, val)
-+#ifdef CONFIG_64BIT
-+#define this_cpu_and_8(pcp, val)	_pcp_wrap(__percpu_and_amo_case_64, pcp, val)
-+#endif
-+
-+#define this_cpu_or_1(pcp, val)		_pcp_wrap(__percpu_or_amo_case_8, pcp, val)
-+#define this_cpu_or_2(pcp, val)		_pcp_wrap(__percpu_or_amo_case_16, pcp, val)
-+#define this_cpu_or_4(pcp, val)		_pcp_wrap(__percpu_or_amo_case_32, pcp, val)
-+#ifdef CONFIG_64BIT
-+#define this_cpu_or_8(pcp, val)		_pcp_wrap(__percpu_or_amo_case_64, pcp, val)
-+#endif
-+
- #undef __PERCPU_AMO
- #undef PERCPU_RW_OPS
- #undef __PERCPU_AMO_OP_CASE
--- 
-2.39.5
+I left the callback issue [3] out after reading more historical context.
+
+v1..v2: Add the two TCP fixes. The original BPF fix is patch 3.
+v1: https://lore.kernel.org/bpf/20261130065659.621451-1-p@1g4.org/
+
+splats:
+p1:  BUG: KASAN: invalid-free in tcp_cdg_release+0x38/0xac
+p2:  BUG: KASAN: slab-out-of-bounds in tcp_cdg_cong_avoid+0xe14/0x11c4
+p3:  BUG: KASAN: double-free in tcp_cdg_release+0x38/0xac
+
+refs:
+[1] https://lore.kernel.org/netdev/DNASOXUN4KAE.1IJL3LGF4E1DO@gmail.com/
+[2] https://lore.kernel.org/bpf/20261130041156.295524-1-jiayuan.chen@linux.=
+dev/
+[3] https://lore.kernel.org/bpf/2R3IejGOudqccITwe2YD7Iz6tMgFlLhGy12eQ3HWVSx=
+-QgFb0uWBGA_WKHCHq0967iKpsbRJL4sEpxGciBlGFKs6kwBBauQLCWEiza-qes8=3D@1g4.org=
+/
+
+Paul Moses (3):
+  tcp: reset congestion-control state when the route selects a new CA
+  tcp: clear inherited congestion-control state for a cloned child
+  bpf: check and set TCP congestion control from the same name
+
+ net/core/filter.c        | 11 ++++++++---
+ net/ipv4/tcp_minisocks.c |  3 +++
+ net/ipv4/tcp_output.c    | 10 ++++++++--
+ 3 files changed, 19 insertions(+), 5 deletions(-)
+
+
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+prerequisite-patch-id: ccd3c308caecec9d14cd15ceef9b817171f77b1f
+--=20
+2.56.0.lol.gf7de81456940
+
 
