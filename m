@@ -1,69 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.39.18.109
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381662;
-	b=HMahZHaoPUfR4Vi/vYTCvlJbxO3tQ8jlOJnzfwLw1Gvmp1iy/rgS/RZK4KME37Sxnfae
-	 2RbfR99Qwa8uC6qm3iCw4z3H3NAEpSTjSOl7RD5+ScrneX9oFoxRjXxNHEbVOTy7ucqgK
-	 szI4B/gwwL/SndmJV1xNZGBnRhU0QGUaZhtT1ThiUrO1eQvmtlKJCwsN+MSbh6448i6UY
-	 Ce6WXlzw8fPSCNLJggCNhSJ4LklMNxHJwjl3KtOAMI15S1uVHBbirfAMXWzUxtmfwaknV
-	 cfwU01Iq2bnbdVyncesVMacpNcPg5ZeKfq7Fuo8osWLapUgpcpVDayAqL4gM+aNBstQ==
+	t=1796381870;
+	b=RbSwVlzaEPcWfHIt26Ce2O92J7IQ4pRoWRW94E+IdWUMqXoaOeAnhWQ3gUuMF1Fja2DC
+	 neh1yGzB6/VNSRE/7iIJupuxWuaeKfvf14NAMk5yyRE29C1TjzgD3cqj1a7CHWiAKuZNj
+	 FtDn1aRQn7nMZPBXDgL8IJnmz5/LFRcGnR9cSyaqq/NigcXFWIVuEBCHo6u06uYvpkBH4
+	 yMeQseURQBRoDUEPYL/f5gVVWiIeC4rrKYCTEtiUdIF80oChh1W5frjYFR1SGciumPrTx
+	 CRxlzfiR3K3hiHdvivNrYps/MPfVUk8DO2hjmfGzNFN6f40aPKnLriBsa6dmyqixCMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381662;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:Date;
-	bh=Kp9NaYzHLYseRxhZWlGyYN+tlBGR8FGFbuiyaKo+i/Q=;
-	b=KUtxlYw2X2b9O0CXVVAPXnuF1sn0bMD/Wda6VS2SBMk9YvHcPfL33ULKYMqL28eB7RML
-	 uFj5O3SnZm73vKKVBPHLFKdoQTENSOQRuKoJWFIp++hvXKJeIklgfyuFSTCckdz3q4B5w
-	 U/X6okJdDOFaMEAk6FQw+1p0xtxoCyzbve8IHNZ2YVU0lWihtENS6D39NdK5WKnCY+WV+
-	 6f39xCUi83qDW6ZL/eg24FoX0mT71TM20mUSK2+BhFg1whq1F5q6CmVcSPFIcAXAjHg4u
-	 2meolueAHaSrlj8GZKI3142tJ+Tymi2NjycxbIbYPE05SllaFg9KP4VxR74Ka5X4wZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381870;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=LFCaUqRn+PZax7MsjN0m/hyWUoXwCycy7bIcmoxCkUI=;
+	b=Pwq2cjz9ZuweGnysfPBnaZOi11vMCh6lcF34XrfJaD2Jv+qr2pS1JUVsZCCDHZg331s2
+	 hC0c3MjIlyGfYXmxkiX/LMg8g5XTfaAZiP17rVym68U9EN266IsMtKZsgTG0UkmQhlCLJ
+	 Q5vtF4AHAzin2SocK89E9skdCPrzXNjMV42AStinVfl/DgO9hywrGVg9Gc0usDdK/jF6z
+	 rv4W+PB+hzJZ4F2xmbXeIt0wjH6WJodFlcBDf59np6o586d8exLUeuFRikkFebnfj8O6D
+	 HD97W4DvhUr+dAqKHZ5JQ2sclA81dOpsgvRhK06Ln2WNJ8p0Bi1jkehorTAqS/YGDhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inode64.com;
-	spf=pass smtp.mailfrom=inode64.com;
-	dkim=pass header.d=inode64.com header.i=@inode64.com header.a=rsa-sha256 header.s=kvm9 header.b=G5evzuAa;
-	arc=none smtp.remote-ip=5.39.18.109
-Received: from kvm9.srvdr.com (kvm9.srvdr.com [5.39.18.109])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Gy5KVgzd;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=mBVLW7L7;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0FF3606A32C;
-	Fri,  4 Dec 2026 10:54:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0FF3606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=inode64.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inode64.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA909606A32D
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 10:57:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA909606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inode64.com header.i=@inode64.com header.a=rsa-sha256 header.s=kvm9 header.b=G5evzuAa
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=inode64.com
-	; s=kvm9; h=Date:Message-Id:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:References:In-Reply-To:Subject:Cc:To:From:Sender:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=Kp9NaYzHLYseRxhZWlGyYN+tlBGR8FGFbuiyaKo+i/Q=; b=G5evzuAanVs2BdiCOb5hYGy4sL
-	UwzfB0yp9zA33rhTJwA7mxyKsLvJztPvGLXrAUe0a14o4Vydu+WGN/XYIlvg1svDVwYZyxOj1nTex
-	AOZ99i6mGxumR3k+VE5xfgac5xQzbo0ilmkmB8Li69QPnL8MSEbRWzJtmv+r4S4xBm50=;
-Received:  by kvm9.srvdr.com with local   (envelope-from <ffelix@inode64.com>)
-	 id 1xZQvY-00000000Jt6-3aZY ;
-	Fri, 04 Dec 2026 11:54:08 +0100
-From: Francisco Javier Felix Belmonte <ffelix@inode64.com>
-To: Frederick Lawler <fred@cloudflare.com>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Michal Kubiak <michal.kubiak@intel.com>,
- Jacob Keller <jacob.e.keller@intel.com>,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- bpf@vger.kernel.org, kernel-team@cloudflare.com, stable@vger.kernel.org
-Subject: Re: [PATCH net] ice: Fix page fault on XDP_PASS skb allocation failure
-In-Reply-To: <20261202-ice-xdp-fix-upstream-v1-1-31a1d5d26e87@cloudflare.com>
-References: <20261202-ice-xdp-fix-upstream-v1-1-31a1d5d26e87@cloudflare.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Gy5KVgzd;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=mBVLW7L7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796381868;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=LFCaUqRn+PZax7MsjN0m/hyWUoXwCycy7bIcmoxCkUI=;
+	b=Gy5KVgzdL2Zz8toJvxJ4AtXvn4roOs1gMTVjCOvyELfRSJEEmN+poCn48X00uf88b70gYM
+	sjpl9qKAedtPem2v2j0+Uwgx8RkqSjc5oJew8k9FhVSpHfNcCudopGi7H7M0+H08JUYqVj
+	mc/gSw8wVLTAzX+1AtYLr70vy4NOr7A=
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com
+ [74.125.82.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-588-UCBNSWQBPxaH9qQLiYcaLQ-1; Fri, 4 Dec 2026 10:57:46 +0000
+X-MC-Unique: UCBNSWQBPxaH9qQLiYcaLQ-1
+X-Mimecast-MFC-AGG-ID: UCBNSWQBPxaH9qQLiYcaLQ_1796381866
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5b37993ecso3700752c88.0
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 02:57:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796381866; x=1796986666; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LFCaUqRn+PZax7MsjN0m/hyWUoXwCycy7bIcmoxCkUI=;
+        b=mBVLW7L7/ng6mCYLY/XLAK+HwEFv+RRitsM+CtVBiW1SWRqDM5kAro3dgWPdPYsoQ+
+         VHtk+Wmlz2e5faeFp6O09cSw2gNZHrzNSZvFOfDn9YOrWxzU50LvzZW9EeYeujmANuhV
+         ZQ8tP/3pbokDW5xG61IWaNx0NT1jhFaGL6VZRxpSGiuPRLKC0mOH73jDTwv9mmCA8bLA
+         lMhh5WwCRItXjsxnqfEzP0nbnMvGAaNuearzjRO+GG+0NDvYcNgfRDFkMVMTTi6Uerqh
+         iOL8tJwbOmJ2Np+GDAd76/yhgzCStujDocOLniQdNZk5l8s2Fa5TxIPzMkatIkTt1rzE
+         c79w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796381866; x=1796986666;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LFCaUqRn+PZax7MsjN0m/hyWUoXwCycy7bIcmoxCkUI=;
+        b=q2TBzbzSivf6byLDX4m+6NT0ECn40cpXdDaXd6hnzkFDYElMxULuzp0dj6On9ZGnq5
+         D4PDRPx4tefh/daNmqyarVGb9JRcTv/PPNy46YyFe0nMH82pnPlXV1sGlFG1LVi3D/1M
+         +lNGq4MPlGCF/RarPilEcdwTHPB2yLJ3LfrOefOLlnMF7/jFrh25JiEd+nADhr2UvT8a
+         z93wLEO2INf8A/9MSyl3pwBQ9iL2Gu6PLuJZdNU2kwmNbjKNB8Q8ThH5ZKouU4RQrHDS
+         x//iPgR4Y1quRioBfcorFwNhh484G6CP4DbGTN5At9n0wzbe2Xb+/Nsxz7sNyCVlXiHk
+         IRJg==
+X-Forwarded-Encrypted: i=1; AL+hErF1rSCj6MPgPJGM0JNhDWY4JnYyCTF7w+RWfrMs49q4lb/QZlv/5LA5iZCA2h7TcJBZ6+w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+PJSIcnaucTxpRCSPqZE2tRHV6OU6bkTCaF7EPknvVLvWsurlP
+	382zYM812HUsUtfCdnn9IH0QhpbN0JpTZw2KA2aFH/OFSONI2maA7oycUPJ3yffBATYiGpdv4Zo
+	um0/9Xk52nQM4hCtci+n155ctDjnAp1Xo5ldZ9WsaHk84ModUKBF/Ag==
+X-Gm-Gg: AZFdTZcVZpolwent2+PwKXMmVlOYMfouh5bL+mzN+yIFmdfiEpRblk+MCwBBfLNGZkD
+	E09KcmJyuwYvT6RcPT/MqGO7kg/Zmr8GuTRA6T9/gfMnN3g1J+Aqsc1LvCAzbzpT6OOeniVJK9f
+	cdlAppT8Cc0IZ6gAgCivHrV+mCVjMJ4R/3Lyipwcwz7/Aj4+HDPLWKce3Ke4i725k8kYKcCFjMM
+	ryR8qoJHA/e4vMVF8Ph7CycR//c3/Sb5PSrjlSxr+vnjwCwP1K7cGxcZ12IX7Y9mcwhcf/IlPNN
+	hKjS2c5cDjcohxwrDVLRoQP95Ftx0ynSiY1/4syOJQvwpt6dNwHYaOcJPZDscC0nkmZgfp20af8
+	79nRAVoqdIBelvM3V3Xy1sYdNprgGRJZI0yszG3yzjvfJdJXJmWST/W5NqStx0TgsUw+xgzZPkQ
+	E9jfg=
+X-Received: by 2002:a05:7022:b160:20b0:1ab:aaf3:389d with SMTP id a92af1059eb24-1b5d705507fmr1607430c88.1.1796381865515;
+        Fri, 04 Dec 2026 02:57:45 -0800 (PST)
+X-Received: by 2002:a05:7022:b160:20b0:1ab:aaf3:389d with SMTP id a92af1059eb24-1b5d705507fmr1607410c88.1.1796381865016;
+        Fri, 04 Dec 2026 02:57:45 -0800 (PST)
+Received: from smtpclient.apple ([2401:4900:1f29:b56e:4079:c15a:a28d:6bbe])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm7883578eec.0.2026.12.04.02.57.34
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 04 Dec 2026 02:57:44 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -72,123 +110,179 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8; format=fixed
-Content-Transfer-Encoding: 8bit
-Message-Id: <E1xZQvY-00000000Jt6-3aZY@kvm9.srvdr.com>
-Date: Fri, 04 Dec 2026 11:54:08 +0100
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.4\))
+Subject: Re: [PATCHv7 00/13] kexec: Use BPF lskel to enable kexec to load PE
+ format boot image
+From: MUKESH KUMAR PILANIYA <mpilaniy@redhat.com>
+In-Reply-To: <20261020183609.GI3008132@nvidia.com>
+Date: Fri, 4 Dec 2026 16:27:22 +0530
+Cc: Philipp Rudo <prudo@redhat.com>,
+ Ard Biesheuvel <ardb@kernel.org>,
+ Pingfan Liu <atlarge80@qq.com>,
+ Mark Rutland <mark.rutland@arm.com>,
+ Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Andrii Nakryiko <andrii@kernel.org>,
+ Martin KaFai Lau <martin.lau@linux.dev>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>,
+ Jeremy Linton <jeremy.linton@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>,
+ Simon Horman <horms@kernel.org>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Viktor Malik <vmalik@redhat.com>,
+ Jan Hendrik Farr <kernel@jfarr.cc>,
+ Baoquan He <baoquan.he@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ kexec@lists.infradead.org,
+ bpf@vger.kernel.org,
+ systemd-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org,
+ Dave Young <ruirui.yang@linux.dev>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <C1A88CB3-C096-4E01-8EE4-1403C26EAC04@redhat.com>
+References: <20260322014402.8815-1-piliu@redhat.com>
+ <20261011201325.GA918242@nvidia.com>
+ <722bd9d8-5620-498a-a6c2-d9a1f498e0b7@app.fastmail.com>
+ <20261020194719.4fbd4e4a@rotkaeppchen> <20261020183609.GI3008132@nvidia.com>
+To: Jason Gunthorpe <jgg@nvidia.com>
+X-Mailer: Apple Mail (2.3864.700.51.1.4)
 
-On Wed, 02 Dec 2026 17:01:46 -0600, Frederick Lawler wrote:
-> In the XDP_PASS receive path, xdp_build_skb_from_buff() can return
-> NULL when it cannot allocate an skb head. ICE currently clears
-> xdp->data before checking for that failure, then passes the buffer to
-> libeth_xdp_return_buff_slow(). The return helper needs xdp->data to
-> find and recycle the page-pool buffer, so the NULL pointer can cause
-> a page fault instead.
+Hi Ard,
+Hi Jason,
 
-We hit the same crash independently on 4 Dec 2026, on a production
-KVM + Ceph host, so here is a second data point for the patch and the
-stable backport:
+I've been testing and extending your efiloader-kexec branch
+=
+(https://git.kernel.org/pub/scm/linux/kernel/git/ardb/linux.git/log/?h=3De=
+filoader-kexec)
+and I'm preparing crash/kdump support on top of it. Here's where things =
+stand
+in case it=E2=80=99s useful.
 
-- Kernel 7.3.6 (Gentoo gentoo-sources), not tainted before the oops.
-  NIC: E810-XXV for SFP [8086:159b] rev 02, firmware
-  4.20 0x8001b91f 1.3346.0.
+Your branch's base had drifted behind mainline, so I rebased my local
+copy of your commits onto current origin/master (3f963696da44). The =
+three
+efi:/efi-libstub prep commits that have since merged dropped out on =
+their
+own; the remaining six applied with zero conflicts.
 
-- No XDP program is attached to either port. Without a program
-  ice_run_xdp() returns ICE_XDP_PASS, so every received frame goes
-  through construct_skb and any ice user can hit this, not only XDP
-  users. It may be worth saying so in the commit message, since the
-  subject reads as XDP-specific.
+With that in place, I built the branch unmodified (rustc 1.99) and
+confirmed all four PE formats load via kexec_file_load(): bare Image,
+zboot, UKI, and UKI-with-zboot-inside. Each one ran its real EFI stub =
+and
+suspended at ExitBootServices(), as expected.
 
-- The trigger was memory pressure: swap was full and the task that the
-  interrupt landed on was in direct reclaim (zswap writeback to swap).
-  That fits napi_build_skb() failing its GFP_ATOMIC allocation, which
-  leaves no trace in the log because napi_skb_cache_get() uses
-  __GFP_NOWARN.
+Along the way I hit a couple of build issues worth flagging. =
+PTE_ADDR_HIGH
+was undeclared on 4K + 48-bit PA in kexec_efi.c; I define it (and its
+shift) as 0 for <=3D48-bit PA in pgtable-hwdef.h, and the branch now =
+builds
+under both PA_BITS_52 and 4K + PA_BITS_48. RESUME_SCTLR_EL2 also still
+referenced ENDIAN_SET_EL2, which mainline removed in eab76a8e1880, so I
+dropped it to get things compiling on current mainline.
 
-- Because it runs in softirq on hardirq exit, the result is "Kernel
-  panic - not syncing: Fatal exception in interrupt", and the host
-  rebooted (kernel.panic is set). A second CPU oopsed at the same
-  address before the panic, so once memory is tight it is not a
-  one-off.
+The kdump work is five commits on top of your series:
+https://github.com/mukeshpilaniya/linux/commits/kexec-efi-kdump/
 
-- CR2/RAX match yours: RAX is a 16M-aligned struct page address, which
-  is what virt_to_page(NULL) gives, i.e. xdp->data was NULL.
+  arm64: kexec_efi: Drop ENDIAN_SET_EL2 from RESUME_SCTLR_EL2
+  arm64/mm: Define PTE_ADDR_HIGH for <=3D48-bit PA configurations
+  arm64: kexec_efi: Implement crash (kdump) kernel loading
+  arm64: kexec_efi: Support crashkernel=3D,high and CMA for crash =
+kernels
+  arm64: kexec: Enable the EFI loader for crash kernels
 
-- The code is unchanged in v7.4-rc5, 7.3.7 and 6.18.66.
+The idea is to carve the loader's working region out of crashk_res
+instead of alloc_contig_pages, and let a crash-specific EFI memory map
+confine the capture kernel to crashk_res =E2=80=94 the memmap is the =
+confinement.
+elfcorehdr is placed in-region and handed over via the cmdline and DT, =
+and
+resume just reuses the existing cpu_soft_restart path at panic. On the
+probe side, crash kernels keep preferring the raw Image loader (cheaper,
+and it doesn't need EFI), and only fall back to the EFI loader for the
+PE-only images (UKI, zboot) that the raw loader turns down.
 
-Trimmed oops, recovered from efi-pstore ("?" frames removed):
+I've taken this through a full kdump cycle end to end and get a valid
+/proc/vmcore for both a bare Image crash kernel (via the raw loader) and =
+a
+zboot crash kernel (via the EFI loader).
 
-BUG: unable to handle page fault for address: ffffefbe3e000010
-#PF: supervisor read access in kernel mode
-#PF: error_code(0x0000) - not-present page
-PGD 0 P4D 0
-Oops: Oops: 0000 [#1] SMP
-CPU: 24 UID: 267 PID: 54622 Comm: msgr-worker-1 Not tainted 7.3.6-gentoo-r1 #5 PREEMPTLAZY
-Hardware name: MSI MSIS366/S3661, BIOS ES366AOC.10K 01/15/2025
-RIP: 0010:libeth_xdp_return_buff_slow+0x2a/0x40 [libeth_xdp]
-Code: 53 48 89 fb f6 47 34 01 74 16 8b 47 30 48 8b 57 18 31 f6 48 8d bc 02 c0 fe ff ff e8 b0 fe ff ff 48 8b 3b 31 d2 e8 76 f1 ff ff <48> 8b 78 10 48 89 c6 e8 5a fe ff ff 31 c0 48 89 03 5b c3 0f 1f 00
-RAX: ffffefbe3e000000 RBX: ffffb04300718e10 RCX: ffff9d318028e8d0
-CR2: ffffefbe3e000010 CR3: 00000001eb2cd000 CR4: 0000000000750ef0
-Call Trace:
- <IRQ>
- ice_napi_poll+0xeb4/0x1080 [ice]
- __napi_poll+0x103/0x1f0
- net_rx_action+0x145/0x290
- handle_softirqs+0xbc/0x250
- __irq_exit_rcu+0x9d/0xd0
- common_interrupt+0x79/0xa0
- </IRQ>
- <TASK>
- asm_common_interrupt+0x22/0x40
-RIP: 0010:_raw_spin_unlock_irq+0xc/0x20
- raid5_get_active_stripe+0x183/0x430
- raid5_make_request+0x20f/0x14b0
- md_handle_request+0x1a1/0x370
- __submit_bio+0x76/0x1b0
- submit_bio_noacct_nocheck+0xfd/0x350
- swap_write_submit+0x2e/0x50
- shrink_memcg_cb+0x1ea/0x2a0
- __list_lru_walk_one+0xe4/0x200
- list_lru_walk_one+0x7/0x10
- zswap_shrinker_scan+0x4c/0x80
- do_shrink_slab+0x126/0x360
- shrink_slab+0x2d4/0x490
- shrink_one+0xd8/0x1c0
- shrink_node+0xb9b/0xe90
- do_try_to_free_pages+0xbb/0x470
- try_to_free_pages+0xb5/0x1c0
- __alloc_pages_slowpath.constprop.0+0x769/0x1420
- __alloc_frozen_pages_noprof+0x33d/0x3a0
- alloc_pages_node_noprof+0x37/0x60
- skb_page_frag_refill+0xb6/0xe0
- sk_page_frag_refill+0x18/0xa0
- tcp_sendmsg_locked+0x2e1/0x1230
- tcp_sendmsg+0x26/0x40
- ____sys_sendmsg+0xac/0x250
- ___sys_sendmsg+0x63/0x90
- __sys_sendmsg+0x5c/0xc0
- do_syscall_64+0x82/0x1260
- entry_SYSCALL_64_after_hwframe+0x4b/0x53
- </TASK>
----[ end trace 0000000000000000 ]---
-BUG: unable to handle page fault for address: ffffefbe3e000010
-Oops: Oops: 0000 [#2] SMP
-CPU: 15 UID: 267 PID: 61928 Comm: tp_osd_tp Tainted: G      D             7.3.6-gentoo-r1 #5 PREEMPTLAZY
-RIP: 0010:libeth_xdp_return_buff_slow+0x2a/0x40 [libeth_xdp]
-Kernel panic - not syncing: Fatal exception in interrupt
+A few things I haven't verified myself: the DRTM boot-CPU affinity =
+(which
+Abhishek has already covered on real hardware), deprivileged execution,
+and the taint flag =E2=80=94 those are still on my list.
 
-We had arrived at the same change, so the fix matches our analysis.
+One limitation to note: dm-crypt keys aren't delivered to crash kernels
+loaded through the EFI loader, so that path doesn't support encrypted
+dumps yet.
 
-Since then we have applied the patch as posted on top of 7.3.7 and
-rebooted another of our hosts into it, with the same NIC and firmware
-(both ports up at 25G as Open vSwitch ports, no XDP program). It
-boots and passes traffic normally, with no new warnings in dmesg.
-That host is not short of memory, so the failure path itself has not
-been hit there; the host that crashed gets the same kernel next. With
-the fix, that path bumps rx_alloc_fail in ethtool -S instead of
-oopsing, so we can report back if it ever goes up there.
+Right now this discussion is still hanging off the old eBPF-approach =
+thread;
+I think it'd be cleaner to start a fresh thread for the efiloader work =
+so
+it's easier to follow. And I'd like to understand how you're planning to
+get this series merged, so I can line up the kdump patches to fit in =
+with that.
 
-Tested-by: Francisco Javier Felix Belmonte <ffelix@inode64.com>
+Thanks for the work on this =E2=80=94 it's solving a real gap for =
+UKI/zboot kexec.
 
-Thanks for sending it.
+Thanks
+Mukesh Pilaniya
+
+> On 21 Oct 2026, at 12:06=E2=80=AFAM, Jason Gunthorpe <jgg@nvidia.com> =
+wrote:
+>=20
+> On Tue, Oct 20, 2026 at 07:47:19PM +0200, Philipp Rudo wrote:
+>=20
+>> The reason why I and Pingfan abandoned this approach and went for =
+eBPF
+>> instead was due to security concerns. Our premise is/was that the EFI
+>> stub must not be able to harm the running kernel. Be it intentional =
+or
+>> not. That's a guarantee eBPF with its verifier can give but a simple
+>> file signature can't.
+>=20
+> This seems too much to me, I think the approach of signature
+> verification is sufficient. If you can load a module then you don't
+> need to fiddle with some covoluted EFI attack. Distros should include
+> their EFI signing key in the kernel keyring so a standard UKI passes
+> the test.
+>=20
+> The eBPF approach fails from my perspective because it never actually
+> runs the stub code or using the EFI entry point. My interest is to
+> actually use the EFI entry point, not just treat it as some convoluted
+> zip file.
+>=20
+>> But that still leaves the "unintentional malicious" case. Meaning,
+>> that someone tries to be "smart" and does weird stuff in the EFI stub
+>=20
+> Buggy modules exist too, it is up the signer to take a position on
+> that, IMHO. How can you have an "out of tree stub" if the only things
+> loaded are signed by the kernel builder?
+>=20
+> Regardles, Ard's suggestion to move the execution from a kthread to a
+> user thread could provide enough isolation to mititgate even this..
+>=20
+>> Two more comments with my distro head on.
+>>=20
+>> First, kdump is extremely important to us. So the final solution =
+needs
+>> to be able to load a crash kernel as well.
+>=20
+> And you want this to be a UKI too?
+>=20
+> I'm not sure it is so good for crash robustness to have so much more
+> complexity in the boot path..
+>=20
+> Though I wonder if you can run the EFI flow when initially loading and
+> staging the crash kernel? Then stop at the exit boot services and wait
+> for a crash before jumping back into the flow.
+>=20
+> Jason
+>=20
+
