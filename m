@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390714;
-	b=aX0TPTeUI4ChJLN3/d3RmTLI8oDBFtcRisXkD8pOIHWnA8C/HeNiFnXh7Vgw7jm7EYuP
-	 +bGa9Y2aDvPzb2oZCci92qrI6v1KoBcpxGPaWdOReOW1BhsQ6rZsVj/TeSZVMQjQ80I95
-	 52ZbozFAeJTa2MkAJGRZzqM5b5fp1v4jQEptZlNpWoIOGqka8w3mB4lQ9snk6Xx3MMoRZ
-	 P+9nzo7PZ9QrmYgL9wlU9dZ4cK/1sAGE9qIgSeJ8GDlIsHIdoZpCYqhxNS4XfKYleKZpi
-	 Hjj5y8dgHpPDu2+BaMuMFFV/pr/CvQT9sQZzWWP2KCNv6PybarBotHAHbGAZKto8CuA==
+	t=1796390717;
+	b=F1BBA98a5YnXeRPGUi0ordAyO/KbCSbu0XVdEUCJ4VcyCg24SfF/ed8kckuy3fw6n5Nm
+	 4xkt/rgXWYhSfvLrrmyoBfqhdFLW6leaYGOvcpTRgFV1oRcx++N6nLriDO+Ya9bb+dhen
+	 QiVqJJiMV31Veiiuk5UNowlM3wuzxeA+25A0FtFDx1wsNh+VNrj1NyeIBzWwrD7G33QWd
+	 LOveNHVn3EA/skw2Z95OIwiE/0kvsKOYfYcoq9b/dxk7yJke4tFFGBQ9FsEG0vapNTOCb
+	 dTZDVt1Dh9NddYgpgvG4i9tfcDZ5whqXvi/Bd5DnpMG2efQNSC4EcMHCPVImxX9cm3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390717;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=8hCOT1uC5a/AUeJv0O8S7+FniM8jZCaQ/PAC19hUfEM=;
-	b=sIAleVx5gDIhqyEZMaBGF4uDMKR+GRTZPKKAO5x8Ju74354x4idfuMk7yzZTz2o8RQN+
-	 ohmP72BHkiVLcmFdqQIkNOfaTKDoj0Ibxy5B2vM87IW9nIEmDSrj7hNO+slGaXc6w/TFR
-	 Q61F6c6j5r5kneEZovVZW9FXAsp/j7Jf+QiWKGMGGDk7EAkB6r4Ut0lFlYcmcNYvibLyh
-	 jugALP7Ypvx1ITOLFiEdclYzZRc3e3X0xlJtA20m9+FITOgXArjNyTRZPEUREesTCaiLE
-	 KHzTFzCXUuOlssNwyo/Qf/3GqFem38QDS81VzKGh23lgWy60Rr4ZA/jDOm0rea6elFg==
+	bh=409Dx/4OA8UwRh5ZjDfRKKuNFzLlmxy8Vgfamfr3tBA=;
+	b=5R7bt8n80pa+3H6Z2E8sboviHWIUUUcTlWdOo4ZoXBksnuR+ZnvIEg17gVLkg677gzs4
+	 ahZGaOhYOlduKgxuuujoPHUukNI3R01TOJ/Yya/zrYofxRSs6cPrttwSAbcmHAkH+UCqh
+	 XW4JenG0YvYrgpw6hT/a4ikkTnuczXcPDZB2T1TgUaZ1b0qhqYAEGjwfvg3g0CBCx/vWQ
+	 yqQ78il9xM1KakGacOzADK32vc6xPgmWiJoqPeWqyySzEBUrzi6K7uMLz/U06NFajj3nG
+	 Oz/nui3vr9IpV1JxUiX51/qtDmNb8SdhUuPxoOJb8G6rUooSuUmObgxTXW0Nusq82dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTIUV5F8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLyZf850;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84FCF606A32D;
-	Fri,  4 Dec 2026 13:25:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17DD8606A332;
+	Fri,  4 Dec 2026 13:25:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTIUV5F8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3EB21F00A16;
-	Fri,  4 Dec 2026 13:25:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLyZf850
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58EDB1F00A16;
+	Fri,  4 Dec 2026 13:25:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796390714;
-	bh=8hCOT1uC5a/AUeJv0O8S7+FniM8jZCaQ/PAC19hUfEM=;
+	s=k20260515; t=1796390716;
+	bh=409Dx/4OA8UwRh5ZjDfRKKuNFzLlmxy8Vgfamfr3tBA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gTIUV5F8J4fupI9i3KrT9zTVmr3TrFIy/e4/UszB0b7j3N0enicOe7ipbQxoMfVV5
-	 gZJOG+hgRtaBxlO/tzw+T/v6nEuZS6KgaI9qC4boHMCQw7dEff8opYgc9VNL/BK2xX
-	 35eVu+p31WtkLJwqY+mWzMyWR9shMnvcTkp79rvTRGyGxKdQRaJw2HGbEo7jUZuHyu
-	 xG5tEiXPN1ZwhAgcf/B4WGGGOknC6ZpG7FdrjVI2AHoM6UU4l1RMiHDBZ3mymKTPmF
-	 ouXEl6/AZLB/3rSPLQ4W2e7E3t9Qf+ZcUXbvIUMOhXf0Qh+9uXXo+PqXLsvtv9oUKe
-	 k+0cE7dwecHfw==
-Subject: Re: [PATCH net-next v2 1/2] net: ti: icssg-prueth: Add multi-flow RX
- support with per-flow NAPI
+	b=iLyZf850dlTqp84KWEKJrkObX+X/HH47WT6o8JVo53BLiS8H69ZZURzVwDQhq2aiJ
+	 Ujgj9aNJY2pSIdrXDACN44YfEBpH4HJuqpHaIbT+/HDNi04XUtt3QarOLnjv/c2a5g
+	 MzZ98WbU+iOFGpcLuf3bTtwC/CUwQNbVdN/3pkDeNfW3eYAOtqv/DTfoV2x0Ndle53
+	 EMVza9zaL5/wf8hn7i609kE4bR2XCEJ//2CQyrw6UyGRQArDsEcWknlbWNSrJkJe2O
+	 Bj4b60R0kgmp86wC4gAFjrJc8i3ZT2BbuOqD7/HEb9lMGlt93pgTM2lT6/LqbzDqsM
+	 UmwgKlWIMNm4Q==
+Subject: Re: [PATCH net-next v2 2/2] net: ti: icssg-prueth: Add ethtool RX
+ flow classification support
 From: netdev-bot+sashiko@kernel.org
 To: m-malladi@ti.com
 Cc: marco.crivellari@suse.com, kees+treewide@kernel.org,
@@ -52,10 +52,10 @@ Cc: marco.crivellari@suse.com, kees+treewide@kernel.org,
  davem@davemloft.net, andrew+netdev@lunn.ch, bpf@vger.kernel.org,
  netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, srk@ti.com,
  vigneshr@ti.com, rogerq@kernel.org, danishanwar@ti.com
-Date: Fri, 04 Dec 2026 13:25:12 +0000
-Message-ID: <179639071239.3146.7243377057709644659@kernel.org>
-In-Reply-To: <20261203121447.2605779-2-m-malladi@ti.com>
-References: <20261203121447.2605779-2-m-malladi@ti.com>
+Date: Fri, 04 Dec 2026 13:25:14 +0000
+Message-ID: <179639071494.3146.718771287839030360@kernel.org>
+In-Reply-To: <20261203121447.2605779-3-m-malladi@ti.com>
+References: <20261203121447.2605779-3-m-malladi@ti.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,10 +69,10 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 23 potential
+Thank you for your contribution! Sashiko AI review found 16 potential
 issue(s) to consider.
 
-Critical: 0 · High: 8 · Medium: 10 · Low: 5
+Critical: 0 · High: 4 · Medium: 9 · Low: 3
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -80,896 +80,1009 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] NULL pointer dereference on every SR1 interface open.
-- [High] emac_ndo_stop() now runs bitmap_zero(emac->xsk_queues, ...) at
-  icssg_prueth.c:1170, and emac_ndo_open() does the same at :1075.
-- [High] Unbalanced NAPI disable leads to an ifdown hang.
-- [High] The rewritten SR1 management channel gives each mgm flow its own
-  FDQ (rx_flow_cfg.ring_rxfdq0_id = K3_RINGACC_RING_ID_ANY per flow, so…
-- [High] In SR1 emac_ndo_open(), a failure of
-  prueth_prepare_rx_flow(emac, PRUETH_RX_FLOW_DATA_SR1) does 'goto stop'.
-- [High] In SR1 emac_ndo_open(), a failure of the newly added second
-  prueth_sr1_prepare_rx_mgm_flow(TIMESTAMP) call, or of…
-- [High] prueth_xsk_pool_enable() and prueth_xsk_pool_disable() now tear
-  down one flow with prueth_destroy_rxq(emac, qid) while the shared UDMA…
-- [High] net: ti: icssg: undefined icssg_rxnfc_rule_* calls break build
-  and linking
-- [Medium] On AM654 SR2 (UDMAP, am654_icssg_pdata), emac_get_channels()
-  advertises max_rx = ICSSG_MAX_RFLOWS (8) and emac_set_channels()…
-- [Medium] SR1 data flows 0..2 are no longer serviced.
-- [Medium] The patch silently fixes two real SR1 bugs in
-  prueth_process_rx_mgm().
-- [Medium] In the SR1 emac_ndo_open() error path, the 'free_rx_irq:'
-  label calls prueth_ndev_del_rx_napi(emac, 1).
-- [Medium] The per-flow 'bool irq_disabled' is an ad-hoc flag used to
-  keep disable_irq/enable_irq balanced.
-- [Medium] In the SR1 emac_ndo_stop(),
-  page_pool_destroy(flows[PRUETH_RX_FLOW_DATA_SR1].pg_pool) runs at…
-- [Medium] With up to 8 RX flows, each with its own NAPI and IRQ that can
-  run on different CPUs, emac_rx_packet() and emac_dispatch_skb_zc()…
-- [Medium] net: ti: icssg: SR1 emac_ndo_open() skips mgm reset on partial
-  setup error
-- [Medium] net: ti: icssg: per-flow page_pool sized to total
-  rx_chn->descs_num
-- [Medium] net: ti: icssg: emac_rx_packet_zc() refill uses shared
-  desc_pool avail
-- [Low] The commit message does not match the diff.
-- [Low] On SR1, emac_get_channels() reports ch->max_rx = 1 but
-  ch->rx_count = emac->rx_flow_num, which is PRUETH_MAX_RX_FLOWS_SR1 (4)…
-- [Low] On SR1, emac_rx_packet() calls skb_record_rx_queue(skb, flow_id)
-  with flow_id = PRUETH_RX_FLOW_DATA_SR1 (3), which sets queue_mapping…
-- [Low] prueth_sr1_prepare_rx_mgm_flow() compares the mgm descriptor
-  pool's availability (PRUETH_MAX_RX_MGM_DESC_SR1 * 2 = 16) against…
-- [Low] The patch adds per-flow RX coalescing state
-  (prueth_rx_flow.rx_pace_timeout_ns for 8 flows) and multiple RX…
+- [High] The rule installed in icssg_rxnfc_classifier_update() widens the
+  classifier match instead of narrowing it.
+- [High] net: ti: icssg-prueth: uncapped multi-flow breaks AM654 shared
+  RX FDQ
+- [High] net: ti: icssg-prueth: live-channel XSK teardown in
+  prueth_xsk_pool_enable()
+- [High] net: ti: icssg-prueth: NULL deref of emac->xsk_queues in SR1.0
+  emac_ndo_open()
+- [Medium] The commit message says FT3 slot 9 is reserved in HSR offload
+  mode, because classifier 10's OR_EN (RX_CLASS_OR_DUP_PTP = 0x4200)…
+- [Medium] The series is split so that the previous patch, commit "net:
+  ti: icssg-prueth: Add multi-flow RX support with per-flow NAPI", does…
+- [Medium] This patch is the first to steer RX traffic to flows 1..N, via
+  the classifier programming in icssg_rxnfc_classifier_update().
+- [Medium] icssg_ft3_program_filter() always sets FT3_START to
+  PRP_PTP_ETHERTYPE_OFFSET (12), whatever the HSR/PRP mode.
+- [Medium] icssg_ft3_program_filter() writes `(__force u32)ether_type`
+  (the raw __be16 h_proto) into FT3_T (icssg_classifier.c:609-610).
+- [Medium] net: ti: icssg-prueth: unbalanced enable_irq() from stale
+  flow->irq_disabled
+- [Medium] net: ti: icssg-prueth: leak of RX NAPIs and IRQs in SR1.0
+  emac_ndo_open()
+- [Medium] net: ti: icssg-prueth: icssg_rxnfc_rule_get_all() misses
+  EMSGSIZE on empty buf
+- [Medium] net: ti: icssg-prueth: ETHTOOL_GRXCLSRLALL sets
+  RX_CLS_LOC_SPECIAL in data
+- [Low] include/uapi/linux/ethtool.h says that for ETHTOOL_SRXCLSRLINS
+  '@fs specifies the rule to add or update'.
+- [Low] net: ti: icssg-prueth: emac_get_rx_ring_count() reports 4 rings
+  on SR1
+- [Low] net: ti: icssg: guard(mutex) used in >20-line functions in
+  icssg_classifier.c
 
 --
 
-net: ti: icssg-prueth: Add multi-flow RX support with per-flow NAPI
+net: ti: icssg-prueth: Add ethtool RX flow classification support
 
-This commit raises the ICSSG driver from one RX flow per EMAC to up to
-eight. Each flow gets its own NAPI, hrtimer, IRQ, page pool, XDP rxq and
-AF_XDP pool, and all flows share one UDMA channel and descriptor pool. It
-also replaces xsk_qid with an xsk_queues bitmap and open-codes the SR1
-management channel setup in icssg_prueth_sr1.c.
+This adds ethtool get_rxnfc/set_rxnfc support to the ICSSG driver, so
+EtherType rules can steer received frames to specific RX flows using the FT3
+hardware filters. Rules are kept in a per-EMAC list and programmed into FT3
+slots and the RX classifier OR_EN registers. They are restored after a
+firmware restart.
 
-> Extend ICSSG driver to support up to 8 independent RX flows per EMAC
-> (PRUETH_MAX_RX_FLOWS 1 --> 8), enabling ethtool queue steering via set_rxnfc.
+> - Add RXNFC rule tracking structures and lifecycle management
 
-[Severity: Low]
-Does this describe this patch accurately? It adds no .set_rxnfc or
-.get_rxnfc callback. Those seem to arrive in the follow-up commit "net:
-ti: icssg-prueth: Add ethtool RX flow classification support".
+[Severity: Medium]
+Is this accurate for this patch?
 
-This patch does already add the rxnfc structures and prototypes in
-icssg_prueth.h. It also calls icssg_rxnfc_rule_init(),
-icssg_rxnfc_rule_restore() and icssg_rxnfc_rule_cleanup() from
-prueth_netdev_init(), emac_ndo_open() and prueth_netdev_exit().
+The previous patch, "net: ti: icssg-prueth: Add multi-flow RX support with
+per-flow NAPI", already adds these:
 
-Would that plumbing fit better in the classification commit?
+- struct prueth_rxnfc
+- the icssg_rxnfc_rule_* prototypes
+- the call sites:
 
-The patch also removes PRUETH_MODULE_DESCRIPTION and
-ICSSG_CTRL_RGMII_ID_MODE, and moves PRUETH_MAX_TX_QUEUES into
-icssg_config.h. The commit message mentions none of these.
+prueth_netdev_init()
+    icssg_rxnfc_rule_init(emac);
 
-> - ndev->stats.rx_errors/rx_dropped use plain RMW from concurrent NAPIs;
+emac_ndo_open()
+    icssg_rxnfc_rule_restore(emac);
+
+prueth_netdev_exit()
+    icssg_rxnfc_rule_cleanup(emac);
+
+The definitions only appear in this patch, in icssg_classifier.c. Doesn't
+that leave the previous commit failing to link, which breaks bisection?
+
+> Known limitation:
+> - ndev->stats.rx_errors/rx_dropped racy with concurrent NAPIs;
 >   per-cpu stats refactor deferred.
 
-The per-packet rx_bytes and rx_packets updates in emac_rx_packet() and
-emac_dispatch_skb_zc() race the same way. Should this limitation list
-them too?
+[Severity: Medium]
+Can this be deferred when this patch is the one that makes the race
+reachable?
 
-> diff --git a/drivers/net/ethernet/ti/icssg/icssg_common.c b/drivers/net/ethernet/ti/icssg/icssg_common.c
-> index 4a7d1a6f470b1..fc7e7847580f8 100644
-> --- a/drivers/net/ethernet/ti/icssg/icssg_common.c
-> +++ b/drivers/net/ethernet/ti/icssg/icssg_common.c
+Before this patch, non-SR1 hardware only enabled classifier 0
+(icssg_class_default() uses num_classifiers = 1), so only one RX NAPI got
+traffic. Once a rule steers an EtherType to queue N >= 1, the flow 0 and
+flow N NAPIs can run at the same time on different CPUs.
+
+Both then do plain read-modify-write updates on the shared ndev->stats
+fields. The rx_dropped and rx_errors error paths do this, and so does the
+fast path in emac_rx_packet():
+
+	ndev->stats.rx_bytes += pkt_len;
+	ndev->stats.rx_packets++;
+
+Won't concurrent increments be lost? icssg_ndo_get_stats64() would also
+report the racy rx_errors and rx_dropped values directly. The limitation as
+written also leaves out rx_bytes and rx_packets.
+
+> diff --git a/drivers/net/ethernet/ti/icssg/icssg_classifier.c b/drivers/net/ethernet/ti/icssg/icssg_classifier.c
+> index 87a8577093dbb..cf664e93d5c3d 100644
+> --- a/drivers/net/ethernet/ti/icssg/icssg_classifier.c
+> +++ b/drivers/net/ethernet/ti/icssg/icssg_classifier.c
 
 [ ... ]
 
-> @@ -1132,15 +1198,16 @@ static int emac_rx_packet(struct prueth_emac *emac, u32 flow_id, u32 *xdp_state)
->  	skb->protocol = eth_type_trans(skb, ndev);
->  
->  	skb_mark_for_recycle(skb);
-> -	napi_gro_receive(&emac->napi_rx, skb);
-> +	skb_record_rx_queue(skb, flow_id);
+> @@ -532,3 +543,430 @@ void icssg_ft3_hsr_configurations(struct regmap *miig_rt, int slice,
+
+[ ... ]
+
+> +/* Program FT3 filter slot with ethertype pattern */
+> +static void icssg_ft3_program_filter(struct regmap *miig_rt, int slice,
+> +				     int slot, struct icssg_rxnfc_rule *rule)
+> +{
+> +	const struct ethtool_rx_flow_spec *fs = &rule->flow_spec;
+> +	__be16 ether_type;
+> +
+> +	/* Extract EtherType from flow spec (network byte order) */
+> +	ether_type = fs->h_u.ether_spec.h_proto;
+> +
+> +	/* Deactivate filter before programming */
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_CFG), 0);
+> +
+> +	/* EtherType is at byte 12 in standard Ethernet frames */
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_START),
+> +		     PRP_PTP_ETHERTYPE_OFFSET);
+
+[Severity: Medium]
+How do these rules behave in HSR offload mode?
+
+icssg_ft3_hsr_configurations() chooses the offset by HSR/PRP version,
+because HSR-tagged frames carry a 6-byte tag before the payload EtherType:
+
+	u8 offset = (prueth->hsr_prp_version == PRP_V1) ?
+		    PRP_PTP_ETHERTYPE_OFFSET : HSR_PTP_ETHERTYPE_OFFSET;
+
+With FT3_START fixed at 12, offset 12 of an HSR-tagged frame holds the HSR
+EtherType 0x892F.
+
+Wouldn't a rule such as proto 0x0800 then never match HSR-tagged IPv4
+frames? The driver would still accept it and report it as installed.
+
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_START_AUTO), 0);
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_START_OFFSET), 0);
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_JUMP_OFFSET), 0);
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_LEN), 0);
+> +
+
+[ ... ]
+
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_T),
+> +		     (__force u32)ether_type);
+
+[Severity: Medium]
+Does this still match on big-endian kernels?
+
+The comment above says no conversion is needed because, on LE, the raw
+h_proto value equals the lower 16 bits of the LE word at the EtherType
+offset. The HSR filter instead uses the endian-independent constant
+FT3_PTP_PATTERN (0xF788).
+
+TI_ICSSG_PRUETH depends on ARCH_K3 with no !CPU_BIG_ENDIAN restriction. On a
+big-endian build the raw value of htons(0x0800) is 0x0800, while the
+hardware expects 0x0008. It looks like no rule would ever match there.
+
+Would something like swab16(ntohs(ether_type)) give the same encoding as
+FT3_PTP_PATTERN on both endiannesses?
+
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_T_MASK), FT3_ETHERTYPE_MASK);
+
+[ ... ]
+
+> +	for (n = 0; n < emac->rx_flow_num; n++) {
+> +		u32 val;
+> +
+> +		if (n == 0) {
+> +			/* Classifier 0: RMW to preserve default BC|DA_P bits
+> +			 * set by icssg_class_default().
+> +			 */
+> +			regmap_read(miig_rt,
+> +				    RX_CLASS_N_REG(slice, n, RX_CLASS_OR_EN), &val);
+> +			val &= ~RX_CLASS_FT_FT3_MATCH_MASK;
+> +			val |= or_table[n];
+> +		} else if (or_table[n]) {
+> +			/* Classifiers 1..N with active rules: add BC|DA_P so
+> +			 * only host-addressed frames are steered.
+> +			 */
+> +			val = RX_CLASS_FT_BC | RX_CLASS_FT_DA_P | or_table[n];
+
+[Severity: High]
+Can this widen the match for classifier N instead of narrowing it?
+
+icssg_class_disable() leaves classifiers 1..15 with AND_EN = 0 and the
+select type set to OR:
+
+	/* AND_EN = 0 */
+	rx_class_set_and(miig_rt, slice, n, 0);
+	...
+	/* set CFG1 to OR */
+	rx_class_sel_set_type(miig_rt, slice, n, RX_CLASS_SEL_TYPE_OR);
+
+Nothing in this patch changes AND_EN or the select type for those
+classifiers. The existing code treats OR_EN as a disjunction:
+
+icssg_class_default() {
+	...
+	/* match on Broadcast or MAC_PRU address */
+	data = RX_CLASS_FT_BC | RX_CLASS_FT_DA_P;
+	...
+}
+
+With OR_EN = BC | DA_P | FT3_MATCH(slot), wouldn't classifier N fire on
+broadcast, or own MAC, or the EtherType? That covers all host traffic plus
+foreign-DA frames of that EtherType.
+
+It looks like the case the else branch below warns about ("it would steal
+all host traffic away from classifier 0"), and it would happen as soon as
+one rule targets queue N >= 1.
+
+For a rule targeting queue 0, the RMW path ORs the FT3 bit into classifier
+0's OR_EN. Would frames of that EtherType then reach the host whatever
+their destination MAC?
+
+Either way, the hardware steering would not match what get_rxnfc reports.
+
+> +		} else {
+
+[ ... ]
+
+> +void icssg_rxnfc_rule_restore(struct prueth_emac *emac)
+> +{
+> +	struct prueth *prueth = emac->prueth;
+> +	struct regmap *miig_rt = prueth->miig_rt;
+> +	int slice = prueth_emac_slice(emac);
+> +	struct icssg_rxnfc_rule *rule;
+> +
+> +	if (slice < 0)
+> +		return;
+> +
+> +	guard(mutex)(&emac->rxnfc.rxnfc_lock);
+> +
+> +	list_for_each_entry(rule, &emac->rxnfc.rules, list)
+> +		icssg_ft3_program_filter(miig_rt, slice, rule->ft3_slot, rule);
 
 [Severity: Low]
-On SR1, flow_id here is PRUETH_RX_FLOW_DATA_SR1 (3), so queue_mapping
-becomes 4. The SR1 prueth_netdev_init() still allocates the netdev with
-alloc_etherdev_mq(sizeof(*emac), num_tx_chn), which gives a single RX
-queue. The SR1 emac_ndo_open() never calls netif_set_real_num_rx_queues().
+Documentation/process/maintainer-netdev.rst discourages guard() in any
+function longer than 20 lines, considers scoped_guard() more readable,
+and still weakly prefers plain lock/unlock.
 
-Is recording an RX queue index outside the registered range intended?
-get_rps_cpu() and netif_get_rxqueue() quietly fall back to queue 0, so
-per-queue RPS/RFS see the wrong queue.
+These functions all take rxnfc_lock with guard(mutex) and are well past
+that length:
 
-> +	napi_gro_receive(&emac->rx_chns.flows[flow_id].napi_rx, skb);
->  	ndev->stats.rx_bytes += pkt_len;
->  	ndev->stats.rx_packets++;
+- icssg_rxnfc_rule_add()
+- icssg_rxnfc_rule_cleanup()
+- icssg_rxnfc_rule_del()
+- icssg_rxnfc_rule_get_all()
+
+This also came up in the v1 review, where the reply was that the
+locking would go back to explicit mutex_lock()/mutex_unlock(). Was that
+dropped from v2 by accident?
 
 [Severity: Medium]
-There can now be up to eight flows, each with its own NAPI and IRQ, and
-they can run on different CPUs. Can these plain read-modify-write updates
-of the shared ndev->stats lose increments?
+This isn't introduced here. It comes from the previous patch in the
+series, but it sits on the open path that now calls
+icssg_rxnfc_rule_restore().
 
-The same applies to rx_dropped and rx_errors here and in
-emac_dispatch_skb_zc(). Before this patch a single RX NAPI serialized
-these updates.
+Can flow->irq_disabled survive an ifdown/ifup cycle?
 
-The netdev already uses NETDEV_PCPU_STAT_TSTATS. Could
-dev_sw_netstats_rx_add() be used for the per-packet counters?
+With RX coalescing enabled (rx_pace_timeout_ns != 0), prueth_rx_irq()
+sets flow->irq_disabled = true and disables the IRQ.
+icssg_napi_rx_poll() leaves it set while flow->rx_hrtimer is armed. If
+emac_ndo_stop() runs in that window:
+
+prueth_destroy_rxq()
+    hrtimer_cancel(&flow->rx_hrtimer);
+prueth_ndev_del_rx_napi()
+    free_irq()
+
+Neither of these clears flow->irq_disabled, and prueth_init_rx_chns()
+doesn't reset it on the next emac_ndo_open() either. request_irq() in
+prueth_ndev_add_rx_napi() then installs the handler with the line
+enabled, and prueth_create_rxq() does:
+
+	if (flow->irq_disabled) {
+		flow->irq_disabled = false;
+		enable_irq(flow->irq);
+	}
+
+Wouldn't that hit the "Unbalanced enable for IRQ" WARN in
+__enable_irq()? Should irq_disabled be reset when the flows are
+initialized in prueth_init_rx_chns(), or cleared on the stop path once
+the hrtimer has been cancelled?
+
+[Severity: Medium]
+Can this re-arm a user rule in FT3 slot 9 after HSR offload is enabled?
+
+The slot 9 reservation is only checked at insert time, in
+allocate_ft3_slot() and in the explicit location check in
+icssg_rxnfc_rule_add(). A rule placed in slot 9 before HSR offload is
+enabled stays in the list. That can be loc 9, or an auto-allocated slot
+once slots 0-8 are in use.
+
+When both ports then join an HSR device:
+
+prueth_hsr_port_link()
+    prueth->is_hsr_offload_mode = true;
+    icssg_change_mode()
+        prueth_emac_restart()
+            prueth_emac_common_start()
+                icssg_ft3_hsr_configurations()
+            icssg_rxnfc_rule_restore(emac0)
+            icssg_rxnfc_rule_restore(emac1)
+
+icssg_ft3_hsr_configurations() enables classifier 10 with OR_EN bits 9 and
+14. icssg_rxnfc_rule_restore() then reprograms slot 9 without checking
+is_hsr_offload_mode. emac_ndo_open() does the same in HSR mode.
+
+Wouldn't classifier 10 then fire on the user's EtherType? The commit
+message says reserving slot 9 is meant to prevent exactly that.
+
+> +
+> +	icssg_rxnfc_classifier_update(emac);
+> +}
 
 [ ... ]
 
-> @@ -1436,50 +1507,38 @@ EXPORT_SYMBOL_GPL(prueth_cleanup_tx_ts);
->  
->  int icssg_napi_rx_poll(struct napi_struct *napi_rx, int budget)
->  {
-> -	struct prueth_emac *emac = prueth_napi_to_emac(napi_rx);
-> -	int rx_flow = emac->is_sr1 ?
-> -		PRUETH_RX_FLOW_DATA_SR1 : PRUETH_RX_FLOW_DATA;
-> -	int flow = emac->is_sr1 ?
-> -		PRUETH_MAX_RX_FLOWS_SR1 : PRUETH_MAX_RX_FLOWS;
-> -	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
-> +	struct prueth_rx_flow *rx_flow = prueth_napi_to_rx_chn(napi_rx);
-> +	struct prueth_emac *emac = rx_flow->emac;
->  	int xdp_state_or = 0;
->  	int num_rx = 0;
-> -	int cur_budget;
->  	u32 xdp_state;
->  	int ret;
->  
-> -	while (flow--) {
-> -		if (rx_chn->xsk_pool) {
-> -			num_rx = emac_rx_packet_zc(emac, flow, budget);
-> -		} else {
-> -			cur_budget = budget - num_rx;
-> -
-> -			while (cur_budget--) {
-> -				ret = emac_rx_packet(emac, flow, &xdp_state);
-> -				xdp_state_or |= xdp_state;
-> -				if (ret)
-> -					break;
-> -				num_rx++;
-> -			}
-> +	if (rx_flow->xsk_pool) {
-> +		num_rx = emac_rx_packet_zc(emac, rx_flow->id, budget);
-> +	} else {
-> +		while (budget - num_rx > 0) {
-> +			ret = emac_rx_packet(emac, rx_flow->id, &xdp_state);
-> +			xdp_state_or |= xdp_state;
-> +			if (ret)
-> +				break;
-> +			num_rx++;
->  		}
-> -
-> -		if (num_rx >= budget)
-> -			break;
->  	}
+> +	/* Check for duplicate flow spec */
+> +	if (rule_exists(emac, fs))
+> +		return -EEXIST;
+> +
 
-[Severity: Medium]
-Are SR1 data flows 0..2 still serviced after this change? Previously the
-SR1 poll looped over all PRUETH_MAX_RX_FLOWS_SR1 flows. Now each NAPI polls
-only its own flow.
+[ ... ]
 
-prueth_ndev_add_rx_napi() requests IRQs for all four flows. The SR1
-emac_ndo_open(), however, only creates a page pool for
-flows[PRUETH_RX_FLOW_DATA_SR1] and only enables that flow's NAPI.
+> +	if (fs->location != RX_CLS_LOC_ANY) {
+> +		ft3_slot = fs->location;
+> +		if (emac->rxnfc.ft3_slots_used & BIT(ft3_slot))
+> +			return -EBUSY;
 
-Suppose the firmware completes a frame on flow 0..2. prueth_rx_irq()
-disables the IRQ, and napi_schedule() does nothing on the never-enabled
-NAPI, so nothing ever pops the RXCQ entry.
+[Severity: Low]
+Should ETHTOOL_SRXCLSRLINS be able to update an existing rule here?
+include/uapi/linux/ethtool.h documents it as:
 
-Could this keep consuming shared FDQ descriptors until flow 3 starves? At
-ifdown, could it also leave descriptors outstanding when
-k3_cppi_desc_pool_destroy() runs, and so reach the BUG_ON in
-gen_pool_destroy()?
+  For %ETHTOOL_SRXCLSRLINS, @fs specifies the rule to add or update.
+
+rule_exists() returns -EEXIST for any rule with the same EtherType, and an
+occupied explicit location returns -EBUSY. So re-running a command such as:
+
+  ethtool -N ethX flow-type ether proto 0x88b5 action 2 loc 3
+
+to move an existing rule to another queue always fails. The rule has to be
+deleted and re-inserted, and matching traffic falls back to the default
+queue in between.
+
+> +		emac->rxnfc.ft3_slots_used |= BIT(ft3_slot);
 
 [ ... ]
 
 > diff --git a/drivers/net/ethernet/ti/icssg/icssg_ethtool.c b/drivers/net/ethernet/ti/icssg/icssg_ethtool.c
-> index b715af21d23ac..8af4bba62efa7 100644
 > --- a/drivers/net/ethernet/ti/icssg/icssg_ethtool.c
 > +++ b/drivers/net/ethernet/ti/icssg/icssg_ethtool.c
-
-[ ... ]
-
-> @@ -159,15 +160,17 @@ static void emac_get_channels(struct net_device *ndev,
->  {
->  	struct prueth_emac *emac = netdev_priv(ndev);
->  
-> -	ch->max_rx = 1;
-> +	ch->max_rx = ICSSG_MAX_RFLOWS;
-
-[Severity: Medium]
-Can more than one RX flow actually come up on AM654 SR2 (UDMAP)? The UDMAP
-RX channel is single_fdq. prueth_init_rx_chns() binds flows 1..N to flow
-0's FDQ with K3_RINGACC_RING_SHARED. k3_ringacc_ring_cfg() returns early
-when use_count != 1, so the shared ring keeps flow 0's size of
-PRUETH_MAX_RX_DESC.
-
-prueth_prepare_rx_flow() for flow 0 fills that ring with 512 descriptors.
-For flow 1 the desc_avail check passes, because the pool holds 512 * N.
-The first push then fails with -ENOMEM because the ring is full, so
-prueth_create_rxqs() unwinds and ndo_open fails.
-
-On AM654 SR2, "ethtool -L ethX rx 2" followed by ifup would leave the
-interface unable to come up. The commit message says multi-flow on AM654
-is deferred. Should max_rx stay at 1 on UDMAP until then?
-
->  	ch->max_tx = PRUETH_MAX_TX_QUEUES;
->  
->  	/* Disable multiple TX channels due to timeouts
->  	 * when using more than one queue */
-> -	if (emac->is_sr1)
-> +	if (emac->is_sr1) {
-> +		ch->max_rx = 1;
->  		ch->max_tx = 1;
-> +	}
->  
-> -	ch->rx_count = 1;
-> +	ch->rx_count = emac->rx_flow_num;
-
-[Severity: Low]
-On SR1, rx_flow_num is PRUETH_MAX_RX_FLOWS_SR1 (4), set in both
-prueth_netdev_init() and emac_ndo_open(), while max_rx is 1. "ethtool -l"
-would then show a current value above the maximum.
-
-The ethtool core starts from the get_channels() values and rejects
-rx_count > max_rx. Doesn't that mean "ethtool -L ethX tx N" without an rx
-argument now fails with -EINVAL on SR1?
-
-[ ... ]
-
-> @@ -264,7 +271,8 @@ static int emac_set_coalesce(struct net_device *ndev,
->  		coal->tx_coalesce_usecs = ICSSG_MIN_COALESCE_USECS;
->  	}
->  
-> -	emac->rx_pace_timeout_ns = coal->rx_coalesce_usecs * 1000;
-> +	for (i = 0; i < PRUETH_MAX_RX_FLOWS; i++)
-> +		rx_chn->flows[i].rx_pace_timeout_ns = coal->rx_coalesce_usecs * 1000;
->  	tx_chn->tx_pace_timeout_ns = coal->tx_coalesce_usecs * 1000;
-
-[Severity: Low]
-Now that RX coalescing is per flow, should emac_get_per_queue_coalesce()
-and emac_set_per_queue_coalesce() handle it as well? Both still bound the
-queue by PRUETH_MAX_TX_QUEUES and only touch tx_coalesce_usecs.
-
-As a result, a per-queue rx-usecs request on queues 1..3 returns success
-but has no effect, and RX queues 4..7 are rejected with -EINVAL.
-
-> diff --git a/drivers/net/ethernet/ti/icssg/icssg_prueth.c b/drivers/net/ethernet/ti/icssg/icssg_prueth.c
-> index 9bb67e185a3ea..bda6d92a8158d 100644
-> --- a/drivers/net/ethernet/ti/icssg/icssg_prueth.c
-> +++ b/drivers/net/ethernet/ti/icssg/icssg_prueth.c
-
-[ ... ]
-
-> @@ -921,7 +866,39 @@ static void prueth_destroy_txq(struct prueth_emac *emac)
->  	}
->  }
->  
-> -static void prueth_destroy_rxq(struct prueth_emac *emac)
-> +static void prueth_destroy_rxq(struct prueth_emac *emac, int qid)
-> +{
-> +	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
-> +	struct prueth_rx_flow *flow = &rx_chn->flows[qid];
-> +	dma_addr_t desc_dma;
-> +
-> +	napi_disable(&flow->napi_rx);
-> +	hrtimer_cancel(&flow->rx_hrtimer);
-> +
-> +	/* k3_udma_glue_reset_rx_chn() only drains the FDQ; it resets the
-> +	 * completion ring (RXCQ) without freeing descriptors still in it.
-> +	 * Teardown posts TDCM only to flow 0's RXCQ; flows 1..N have no
-> +	 * NAPI trigger to drain their RXCQs. Drain each flow's RXCQ here
-> +	 * so page_pool_destroy() finds no inflight pages.
-> +	 */
-> +	while (!k3_udma_glue_pop_rx_chn(rx_chn->rx_chn, qid, &desc_dma)) {
-> +		if (!cppi5_desc_is_tdcm(desc_dma))
-> +			prueth_rx_cleanup(rx_chn, desc_dma);
-> +	}
-> +
-> +	k3_udma_glue_reset_rx_chn(rx_chn->rx_chn, flow->id, rx_chn,
-> +				  prueth_rx_cleanup);
-
-[Severity: High]
-When prueth_xsk_pool_enable() or prueth_xsk_pool_disable() calls this,
-the shared UDMA RX channel is still enabled. Nothing calls
-k3_udma_glue_tdown_rx_chn() or disables the channel, and
-prueth_create_rxq() does not re-enable it. Is it safe to drain and reset
-the rings of a live channel here?
-
-A descriptor can complete after the drain loop but before the RXCQ reset
-inside k3_udma_glue_reset_rx_chn(). That reset is k3_ringacc_ring_reset(),
-which runs no cleanup, so the descriptor is dropped without being freed.
-
-It then stays allocated in desc_pool, and the next ndo_stop reaches
-k3_cppi_desc_pool_destroy() with outstanding descriptors, which hits the
-BUG_ON in gen_pool_destroy(). Its page also keeps the old page_pool in
-flight.
-
-The FDQ popped here is still being consumed by the DMA engine. The commit
-message also notes that UDMA may have prefetched FDQ descriptors, which
-could complete later with stale swdata.
-
-The baseline did a full channel teardown, waited for the TDCM, and then
-disabled and re-enabled the channel. So this also affects the default
-rx_flow_num == 1 XSK case.
-
-[ ... ]
-
-> @@ -978,27 +947,81 @@ static int prueth_create_txq(struct prueth_emac *emac)
->  	return ret;
->  }
->  
-> -static int prueth_create_rxq(struct prueth_emac *emac)
-> +static int prueth_create_rxq(struct prueth_emac *emac, int id)
->  {
-
-[ ... ]
-
-> +	napi_enable(&flow->napi_rx);
-> +	/* Re-enable IRQ now that NAPI is live. IRQ may have been left
-> +	 * disabled by hrtimer coalescing or a previous destroy_rxq.
-> +	 */
-> +	if (flow->irq_disabled) {
-> +		flow->irq_disabled = false;
-> +		enable_irq(flow->irq);
-> +	}
-> +	return 0;
-
-[Severity: Medium]
-Can this lead to unbalanced enable_irq() calls? irq_disabled is written
-from prueth_rx_irq() (hardirq), emac_rx_timer_callback(), the NAPI poll,
-and now here from process context. There is no lock and no atomic
-test-and-clear.
-
-The flag is never reset across close/open. It stays true if the IRQ fired
-after napi_disable(), or if prueth_destroy_rxq() cancelled a pending
-pacing hrtimer. free_irq() followed by request_irq() resets the IRQ depth
-to 0, so this enable_irq() on the next open would trigger the "Unbalanced
-enable for IRQ" warning.
-
-In the XSK enable/disable path, the flow's NAPI may also complete on
-another CPU right after napi_enable(). Both sides can then see
-irq_disabled == true and both call enable_irq().
-
-prueth_sr1_reset_rx_mgm_chn() uses the same flag. After the disable path
-it leaves the mgm flows with irq_disabled = true, and open does not reset
-it. From the second SR1 stop on, disable_irq() is skipped while the mgm
-rings are reset.
-
-[ ... ]
-
-> @@ -1136,6 +1167,8 @@ static int emac_ndo_stop(struct net_device *ndev)
->  	struct prueth_emac *emac = netdev_priv(ndev);
->  	struct prueth *prueth = emac->prueth;
->  
-> +	bitmap_zero(emac->xsk_queues, PRUETH_MAX_RX_FLOWS);
-> +
-
-[Severity: High]
-Does clearing xsk_queues here, and again in emac_ndo_open(), leave XSK
-pools DMA-mapped with no way to unmap them? The XSK core keeps the pool
-bound across ifdown, because xsk_notifier only acts on NETDEV_UNREGISTER.
-
-When the AF_XDP socket is closed later:
-
-xp_disable_drv_zc()
-  emac_ndo_bpf(XDP_SETUP_XSK_POOL, pool = NULL)
-    prueth_xsk_pool_disable()
-        if (!test_bit(queue_id, emac->xsk_queues)) {
-            ...
-            return -EINVAL;
-
-xsk_pool_dma_unmap() is skipped, and xp_disable_drv_zc() hits
-WARN(1, "Failed to disable zero-copy!"). The mapping made by
-xsk_pool_dma_map() is never released, even after the umem pages are
-freed.
-
-After ifdown/ifup, rx_flow->xsk_pool and tx_chn->xsk_pool are also NULL,
-so the driver silently stops servicing the still-bound socket.
-
-Before this patch ndo_stop did not touch xsk_qid, so bind, ifdown and
-close unmapped correctly.
-
-[ ... ]
-
-> @@ -1544,27 +1598,29 @@ static int prueth_xsk_pool_disable(struct prueth_emac *emac, u16 queue_id)
->  		ret = icssg_set_port_state(emac, ICSSG_EMAC_PORT_DISABLE);
->  		if (ret)
->  			return ret;
-> -		prueth_destroy_rxq(emac);
-> +		prueth_destroy_rxq(emac, queue_id);
->  	}
->  
->  	xsk_pool_dma_unmap(pool, PRUETH_RX_DMA_ATTR);
-> -	emac->xsk_qid = -EINVAL;
-> +	clear_bit(queue_id, emac->xsk_queues);
->  	prueth_set_xsk_pool(emac, queue_id);
->  
->  	if (netif_running(emac->ndev)) {
-> -		ret = prueth_create_rxq(emac);
-> -		if (ret) {
-> -			netdev_err(emac->ndev, "Failed to create RX queue: %d\n", ret);
-> -			return ret;
-> -		}
-> -		ret = icssg_set_port_state(emac, ICSSG_EMAC_PORT_FORWARD);
-> -		if (ret) {
-> -			prueth_destroy_rxq(emac);
-> -			return ret;
-> -		}
-> +		ret = prueth_create_rxq(emac, queue_id);
-> +		if (ret)
-> +			netdev_err(emac->ndev,
-> +				   "failed to recreate RX queue %d after XSK disable; bring interface down to recover: %d\n",
-> +				   queue_id, ret);
-
-[Severity: High]
-What happens on the ifdown that this message recommends? prueth_destroy_rxq()
-has already run napi_disable() on this flow, and the err: path in
-prueth_create_rxq() skips napi_enable(). Later:
-
-emac_ndo_stop()
-  prueth_destroy_rxqs()
-    prueth_destroy_rxq()
-      napi_disable(&flow->napi_rx);
-
-This calls napi_disable() a second time on the same NAPI.
-NAPI_STATE_SCHED stays set on a disabled NAPI, so napi_disable_locked()
-spins forever while holding the netdev lock and RTNL.
-
-The best-effort prueth_create_rxq() in the err_napi path of
-prueth_xsk_pool_enable() has the same problem when it fails. If the
-failed queue is flow 0, the RX TDCM would never be popped either.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/ti/icssg/icssg_prueth_sr1.c b/drivers/net/ethernet/ti/icssg/icssg_prueth_sr1.c
-> index 21a14b3bc889b..c166977b424ef 100644
-> --- a/drivers/net/ethernet/ti/icssg/icssg_prueth_sr1.c
-> +++ b/drivers/net/ethernet/ti/icssg/icssg_prueth_sr1.c
-> @@ -303,10 +303,10 @@ static struct page *prueth_process_rx_mgm(struct prueth_emac *emac,
->  	page = swdata->data.page;
->  	cppi5_hdesc_get_obuf(desc_rx, &buf_dma, &buf_dma_len);
->  
-> -	dma_unmap_single(rx_chn->dma_dev, buf_dma, buf_dma_len, DMA_FROM_DEVICE);
-> +	page_pool_dma_sync_for_cpu(rx_chn->flows[flow_id].pg_pool, page, 0, PAGE_SIZE);
->  	k3_cppi_desc_pool_free(rx_chn->desc_pool, desc_rx);
->  
-> -	new_page = page_pool_dev_alloc_pages(rx_chn->pg_pool);
-> +	new_page = page_pool_dev_alloc_pages(rx_chn->flows[flow_id].pg_pool);
->  	/* if allocation fails we drop the packet but push the
->  	 * descriptor back to the ring with old skb to prevent a stall
->  	 */
-> @@ -319,14 +319,123 @@ static struct page *prueth_process_rx_mgm(struct prueth_emac *emac,
->  	}
->  
->  	/* queue another DMA */
-> -	ret = prueth_dma_rx_push_mapped(emac, &emac->rx_chns, new_page,
-> -					PRUETH_MAX_PKT_SIZE);
-> +	ret = prueth_dma_rx_push_mapped(emac, rx_chn, new_page,
-> +					PRUETH_MAX_PKT_SIZE, flow_id);
-
-[Severity: Medium]
-With several flows sharing rx_chn->desc_pool, the free count of the
-whole pool no longer tells how many buffers this flow can post.
-Whenever another flow holds fewer than PRUETH_MAX_RX_DESC descriptors,
-avail_desc is non-zero even when this flow's 512-entry FDQ is already
-full. A second XSK flow whose fill ring is not full is one example.
-
-prueth_rx_alloc_zc() then allocates an xdp_buff and a descriptor, and
-k3_udma_glue_push_rx_chn() fails with -ENOMEM because the ring is
-full. As a result:
-
-- a netdev_err() is logged on every poll
-- the buffer is handed back with xsk_buff_free()
-- need_wakeup is set because ret < alloc_budget
-
-So userspace keeps kicking NAPI into the same failure. This happens on
-AM64x PKTDMA, where each flow has its own FDQ, even with only one NAPI
-running.
-
-The concurrent case also hits page-pool flows. emac_rx_packet() frees
-its descriptor with k3_cppi_desc_pool_free() before
-prueth_dma_rx_push_mapped() allocates the replacement. An XSK flow
-refilling on another CPU can take that descriptor in between.
-
-The page-pool flow then hits WARN_ON(ret < 0) and recycles new_page.
-It permanently loses one posted buffer, since it only refills
-one-for-one on completions.
-
-The commit message defers this together with the AM654 FDQ work, but
-this patch already enables multiple flows on AM64x. Could the refill
-budget be bounded per flow, for example by tracking how many buffers
-each flow has posted? Or should each flow get its own share of the
-descriptor pool?
-
-[Severity: Medium]
-These hunks fix two existing SR1 bugs in prueth_process_rx_mgm(). The old
-dma_unmap_single() unmapped a page owned by a PP_FLAG_DMA_MAP page_pool.
-The old refill pushed into the data channel (&emac->rx_chns) instead of
-the management channel.
-
-The commit message mentions neither fix, and there is no Fixes: tag.
-Could they be split into a separate patch so stable kernels pick them up?
-
-[ ... ]
-
-> +	desc_avail = k3_cppi_desc_pool_avail(rx_chn->desc_pool);
-> +	if (desc_avail < PRUETH_MAX_RX_DESC)
-> +		netdev_warn(emac->ndev,
-> +			    "not enough RX descriptors available %d < %d\n",
-> +			    desc_avail, PRUETH_MAX_RX_DESC);
-> +
-> +	for (i = 0; i < desc_avail; i++) {
-
-[Severity: Low]
-Should this compare against the mgm sizes instead? The mgm descriptor
-pool holds PRUETH_MAX_RX_MGM_DESC_SR1 * 2 = 16 entries. Comparing against
-PRUETH_MAX_RX_DESC (512) makes this warning fire on every SR1 open.
-
-The loop then pushes 16 buffers into an FDQ sized
-PRUETH_MAX_RX_MGM_DESC_SR1 (8). The 9th push fails, so "failed to push rx
-mgm buf" is also logged on every open.
-
-[ ... ]
-
-> @@ -514,37 +629,123 @@ static int emac_ndo_open(struct net_device *ndev)
->  		return ret;
->  	}
->  
-> -	max_rx_flows = PRUETH_MAX_RX_FLOWS_SR1;
-> -	ret = prueth_init_rx_chns(emac, &emac->rx_chns, "rx",
-> -				  max_rx_flows, PRUETH_MAX_RX_DESC);
-> +	emac->rx_flow_num = PRUETH_MAX_RX_FLOWS_SR1;
-> +
-> +	/* Clear XSK state on open: any pool bound while interface was down
-> +	 * is no longer valid. User must re-enable AF_XDP after bringing
-> +	 * the interface up.
-> +	 */
-> +	bitmap_zero(emac->xsk_queues, PRUETH_MAX_RX_FLOWS);
-
-[Severity: High]
-Where is emac->xsk_queues allocated for SR1? devm_bitmap_zalloc() is only
-called from the SR2 prueth_netdev_init() in icssg_prueth.c. The SR1
-prueth_netdev_init() in this file never allocates it, so the pointer is
-NULL in the zeroed netdev_priv.
-
-With nbits = 8, bitmap_zero() compiles to *dst = 0. Wouldn't every SR1
-ifup oops here?
-
-[ ... ]
-
-> +		flow = &emac->rx_mgm_chn.flows[i];
-> +		flow->emac = emac;
-> +		flow->id = i;
-> +		flow->irq = -EINVAL;
-> +
-> +		rx_flow_cfg.ring_rxfdq0_id = K3_RINGACC_RING_ID_ANY;
-
-[Severity: High]
-This gives each mgm flow its own FDQ. k3-udma-glue still marks UDMAP
-channels single_fdq, so k3_udma_glue_reset_rx_chn() skips the FDQ drain
-for every flow except flow 0:
-
-	if (rx_chn->single_fdq && flow_num)
-		goto do_reset;
-
-prueth_sr1_prepare_rx_mgm_flow() fills the TIMESTAMP flow's FDQ, and
-prueth_sr1_reset_rx_mgm_chn() then never drains it.
-
-Could prueth_sr1_cleanup_rx_mgm_chn() then call page_pool_destroy() with
-pages in flight and k3_cppi_desc_pool_destroy() with 8 descriptors
-outstanding? That would hit the BUG_ON in gen_pool_destroy() on every SR1
-ifdown.
-
-The baseline shared flow 0's FDQ across the mgm flows, which matched
-single_fdq.
-
-[ ... ]
-
-> @@ -570,11 +771,15 @@ static int emac_ndo_open(struct net_device *ndev)
->  	icssg_mii_update_mtu(prueth->mii_rt, slice, ndev->max_mtu);
->  
->  	/* Prepare RX */
-> -	ret = prueth_prepare_rx_chan(emac, &emac->rx_chns, PRUETH_MAX_PKT_SIZE);
-> +	ret = prueth_prepare_rx_flow(emac, PRUETH_RX_FLOW_DATA_SR1);
->  	if (ret)
->  		goto stop;
-
-[Severity: High]
-Does this goto leak flows[PRUETH_RX_FLOW_DATA_SR1].pg_pool? The new
-page_pool_destroy() sits under reset_rx_chn:, and prueth_cleanup_rx_chns()
-no longer destroys page pools.
-
-The failure can also happen partway through the push loop. In that case
-prueth_prepare_rx_flow() calls k3_udma_glue_reset_rx_chn() for flow 3
-under err_free_pushed. On UDMAP that call skips the FDQ drain
-(single_fdq && flow_num), and the stop path never resets rx_chns.
-
-Wouldn't cleanup_rx then call k3_cppi_desc_pool_destroy() with
-descriptors still allocated and hit the BUG_ON in gen_pool_destroy()?
-
->  
-> -	ret = prueth_prepare_rx_chan(emac, &emac->rx_mgm_chn, 64);
-> +	ret = prueth_sr1_prepare_rx_mgm_flow(emac, PRUETH_RX_MGM_FLOW_RESPONSE_SR1, 64);
-> +	if (ret)
-> +		goto reset_rx_chn;
-> +
-> +	ret = prueth_sr1_prepare_rx_mgm_flow(emac, PRUETH_RX_MGM_FLOW_TIMESTAMP_SR1, 64);
->  	if (ret)
->  		goto reset_rx_chn;
-
-[Severity: Medium]
-If prueth_sr1_prepare_rx_mgm_flow() fails here for the TIMESTAMP flow,
-or k3_udma_glue_enable_rx_chn() on rx_mgm_chn fails just below, the
-RESPONSE flow has already pushed pages and descriptors into its FDQ.
-Both branches jump to reset_rx_chn:, which skips
-prueth_sr1_reset_rx_mgm_chn().
-
-Nothing drains rx_mgm_chn before prueth_sr1_cleanup_rx_mgm_chn() runs.
-It then destroys flows[0].pg_pool with pages still in flight and calls
-k3_cppi_desc_pool_destroy() with descriptors still allocated. That
-trips the WARN there and the BUG_ON in gen_pool_destroy().
-
-Should both branches go to reset_rx_mgm_chn: instead? That label calls
-prueth_sr1_reset_rx_mgm_chn(emac, true), which also disables a channel
-that was never enabled. Is that harmless here, or does this unwind
-need a reset-only step?
-
-[Severity: High]
-The TIMESTAMP flow setup can fail here, for example if page_pool_create()
-fails. By then the RESPONSE flow's FDQ is already filled. Jumping to
-reset_rx_chn: skips prueth_sr1_reset_rx_mgm_chn().
-
-Does anything drain those descriptors and pages before
-prueth_sr1_cleanup_rx_mgm_chn() destroys the page pool and the mgm
-descriptor pool? Without that, this also looks like it reaches the
-BUG_ON in gen_pool_destroy().
-
-The k3_udma_glue_enable_rx_chn(emac->rx_mgm_chn.rx_chn) failure already
-used this label before the patch. The new call adds another failure
-point, reached after the RESPONSE flow has been filled.
-
-[ ... ]
-
-> @@ -612,27 +817,29 @@ static int emac_ndo_open(struct net_device *ndev)
->  	 */
->  	prueth_reset_tx_chan(emac, i, false);
->  reset_rx_mgm_chn:
-
-[ ... ]
-
->  free_rx_irq:
-> -	free_irq(emac->rx_chns.irq[rx_flow], emac);
-> +	prueth_ndev_del_rx_napi(emac, 1);
-
-[Severity: Medium]
-prueth_ndev_add_rx_napi() registered a NAPI, hrtimer and IRQ for every
-flow up to emac->rx_flow_num (PRUETH_MAX_RX_FLOWS_SR1), but only flow 0
-is torn down here. Doesn't this leave the IRQs and NAPIs for flows 1..3,
-including data flow 3, registered?
-
-The next open's request_irq() would then fail with -EBUSY. After
-free_netdev(), those handlers would also keep a dev_id pointing into the
-freed netdev_priv. emac_ndo_stop() passes PRUETH_MAX_RX_FLOWS_SR1 here.
-
-[ ... ]
-
-> @@ -683,16 +888,20 @@ static int emac_ndo_stop(struct net_device *ndev)
->  	for (i = 0; i < emac->tx_ch_num; i++)
->  		napi_disable(&emac->tx_chns[i].napi_tx);
->  
-> -	max_rx_flows = PRUETH_MAX_RX_FLOWS_SR1;
->  	k3_udma_glue_tdown_rx_chn(emac->rx_chns.rx_chn, true);
->  
-> -	prueth_reset_rx_chan(&emac->rx_chns, max_rx_flows, true);
-> +	prueth_reset_rx_chan(emac, true);
-> +
-> +	if (emac->rx_chns.flows[PRUETH_RX_FLOW_DATA_SR1].pg_pool) {
-> +		page_pool_destroy(emac->rx_chns.flows[PRUETH_RX_FLOW_DATA_SR1].pg_pool);
-> +		emac->rx_chns.flows[PRUETH_RX_FLOW_DATA_SR1].pg_pool = NULL;
-> +	}
-> +
->  	/* Teardown RX MGM channel */
->  	k3_udma_glue_tdown_rx_chn(emac->rx_mgm_chn.rx_chn, true);
-> -	prueth_reset_rx_chan(&emac->rx_mgm_chn,
-> -			     PRUETH_MAX_RX_MGM_FLOWS_SR1, true);
-> +	prueth_sr1_reset_rx_mgm_chn(emac, true);
->  
-> -	napi_disable(&emac->napi_rx);
-> +	napi_disable(&emac->rx_chns.flows[PRUETH_RX_FLOW_DATA_SR1].napi_rx);
-
-[Severity: Medium]
-The data flow's page pool was created with
-pp_params.napi = &rx_flow->napi_rx, but it is destroyed here before that
-NAPI is disabled. Doesn't page_pool_destroy() ->
-page_pool_disable_direct_recycling() -> napi_assert_will_not_race() warn
-when the NAPI is still enabled and idle?
-
-A NAPI run during this window could also reach emac_rx_packet() after
-the pool has been destroyed and pg_pool set to NULL.
-
-Before the patch, prueth_cleanup_rx_chns() destroyed the pool after
-napi_disable(). Should page_pool_destroy() move after this napi_disable()?
-
-[ ... ]
-
-> @@ -1752,7 +1837,9 @@ void prueth_netdev_exit(struct prueth *prueth,
->  	if (of_phy_is_fixed_link(emac->phy_node))
->  		of_phy_deregister_fixed_link(emac->phy_node);
->  
-> -	netif_napi_del(&emac->napi_rx);
-> +	/* Free any rules added while the interface was down */
-> +	if (!emac->is_sr1)
-> +		icssg_rxnfc_rule_cleanup(emac);
->  
->  	pruss_release_mem_region(prueth->pruss, &emac->dram);
->  	free_netdev(emac->ndev);
-
-[Severity: High]
-This patch calls three rxnfc functions:
-
-- icssg_rxnfc_rule_init() from prueth_netdev_init()
-- icssg_rxnfc_rule_restore() from emac_ndo_open()
-- icssg_rxnfc_rule_cleanup() from prueth_netdev_exit()
-
-It also declares them in icssg_prueth.h. None of them is defined until
-patch 2/2.
-
-icssg_common.o is linked into icssg.o for both CONFIG_TI_ICSSG_PRUETH
-and CONFIG_TI_ICSSG_PRUETH_SR1. Doesn't this patch on its own then fail
-to link with undefined symbols for both drivers? That breaks bisection
-through the series.
-
-Could the following move into the classification patch, so this one
-builds on its own?
-
-- the rxnfc declarations
-- struct prueth_rxnfc and the rxnfc member of struct prueth_emac
-- these three calls
-
-[ ... ]
-
-> @@ -1488,59 +1547,81 @@ int icssg_napi_rx_poll(struct napi_struct *napi_rx, int budget)
->  }
->  EXPORT_SYMBOL_GPL(icssg_napi_rx_poll);
->  
-> -int prueth_prepare_rx_chan(struct prueth_emac *emac,
-> -			   struct prueth_rx_chn *chn,
-> -			   int buf_size)
-> +int prueth_prepare_rx_flow(struct prueth_emac *emac,
-> +			   int flow)
->  {
-> +	int buf_size = PRUETH_MAX_PKT_SIZE;
-> +	struct prueth_rx_flow *rx_flow;
-> +	struct prueth_rx_chn *rx_chn;
-> +	struct page_pool *pool;
->  	struct page *page;
->  	int desc_avail;
->  	int i, ret;
->  
-> -	desc_avail = k3_cppi_desc_pool_avail(chn->desc_pool);
-> -	if (desc_avail < chn->descs_num)
-> -		netdev_warn(emac->ndev,
-> -			    "not enough RX descriptors available %d < %d\n",
-> -			    desc_avail, chn->descs_num);
-> +	rx_chn = &emac->rx_chns;
-> +	rx_flow = &emac->rx_chns.flows[flow];
->  
-> -	if (chn->xsk_pool) {
-> -		/* get pages from xsk_pool and push to RX ring
-> -		 * queue as much as possible
-> +	if (rx_flow->xsk_pool) {
-> +		/* XSK zero-copy: buffers come from the XSK fill ring, no page
-> +		 * pool needed.  Push up to PRUETH_MAX_RX_DESC XSK buffers.
->  		 */
-> -		ret = prueth_rx_alloc_zc(emac, desc_avail);
-> -		if (!ret)
-> -			goto recycle_alloc_pg;
-> -	} else {
-> -		for (i = 0; i < desc_avail; i++) {
-> -			/* NOTE: we're not using memory efficiently here.
-> -			 * 1 full page (4KB?) used here instead of
-> -			 * PRUETH_MAX_PKT_SIZE (~1.5KB?)
-> -			 */
-> -			page = page_pool_dev_alloc_pages(chn->pg_pool);
-> -			if (!page) {
-> -				netdev_err(emac->ndev, "couldn't allocate rx page\n");
-> -				ret = -ENOMEM;
-> -				goto recycle_alloc_pg;
-> -			}
-> +		desc_avail = k3_cppi_desc_pool_avail(rx_chn->desc_pool);
-> +		if (desc_avail < PRUETH_MAX_RX_DESC) {
-> +			netdev_err(emac->ndev,
-> +				   "not enough RX descriptors available %d < %d\n",
-> +				   desc_avail, PRUETH_MAX_RX_DESC);
-> +			return -ENOSPC;
-> +		}
->  
-> -			ret = prueth_dma_rx_push_mapped(emac, chn, page, buf_size);
-> -			if (ret < 0) {
-> -				netdev_err(emac->ndev,
-> -					   "cannot submit page for rx chan %s ret %d\n",
-> -					   chn->name, ret);
-> -				page_pool_recycle_direct(chn->pg_pool, page);
-> -				goto recycle_alloc_pg;
-> -			}
-> +		prueth_rx_alloc_zc(emac, flow, PRUETH_MAX_RX_DESC);
-> +		return 0;
-> +	}
-> +
-> +	pool = prueth_create_page_pool(emac, rx_chn->dma_dev, rx_chn->descs_num, rx_flow);
-> +	if (IS_ERR(pool))
-> +		return PTR_ERR(pool);
-> +
-> +	rx_flow->pg_pool = pool;
-> +
-> +	desc_avail = k3_cppi_desc_pool_avail(rx_chn->desc_pool);
-> +	if (desc_avail < PRUETH_MAX_RX_DESC) {
-> +		netdev_err(emac->ndev,
-> +			   "not enough RX descriptors available %d < %d\n",
-> +			   desc_avail, PRUETH_MAX_RX_DESC);
-> +		ret = -ENOSPC;
-> +		goto err_free_pushed;
-> +	}
-> +
-> +	for (i = 0; i < PRUETH_MAX_RX_DESC; ++i) {
-> +		page = page_pool_dev_alloc_pages(pool);
-> +		if (!page) {
-> +			netdev_err(emac->ndev, "couldn't allocate rx page\n");
-> +			ret = -ENOMEM;
-> +			goto err_free_pushed;
-> +		}
-> +
-> +		ret = prueth_dma_rx_push_mapped(emac, rx_chn, page, buf_size, flow);
-> +		if (ret < 0) {
-> +			netdev_err(emac->ndev,
-> +				   "cannot submit skb for rx chan %s ret %d\n",
-> +				   rx_flow->name, ret);
-> +			page_pool_recycle_direct(pool, page);
-> +			goto err_free_pushed;
->  		}
->  	}
->  
+> @@ -302,6 +302,63 @@ static int emac_set_per_queue_coalesce(struct net_device *ndev, u32 queue,
 >  	return 0;
->  
-> -recycle_alloc_pg:
-> -	prueth_reset_rx_chan(&emac->rx_chns, PRUETH_MAX_RX_FLOWS, false);
-> -
-> +err_free_pushed:
-> +	/* i pages were successfully pushed to the ring.  Reset the channel
-> +	 * to drain them back and recycle via prueth_rx_cleanup before the
-> +	 * caller destroys the page pool.
-> +	 */
-> +	k3_udma_glue_reset_rx_chn(rx_chn->rx_chn, flow, rx_chn,
-> +				   prueth_rx_cleanup);
->  	return ret;
 >  }
-> -EXPORT_SYMBOL_GPL(prueth_prepare_rx_chan);
-> +EXPORT_SYMBOL_GPL(prueth_prepare_rx_flow);
 >  
->  void prueth_reset_tx_chan(struct prueth_emac *emac, int ch_num,
->  			  bool free_skb)
+> +static u32 emac_get_rx_ring_count(struct net_device *ndev)
+> +{
+> +	struct prueth_emac *emac = netdev_priv(ndev);
+> +
+> +	return emac->rx_flow_num;
+> +}
+> +
+> +static int emac_get_rxnfc(struct net_device *ndev, struct ethtool_rxnfc *info,
+> +			  u32 *rule_locs)
+> +{
+> +	struct prueth_emac *emac = netdev_priv(ndev);
+> +	int ret = 0;
+> +
+> +	if (emac->is_sr1)
+
+[Severity: High]
+Not part of this patch, but it breaks SR1, which this patch otherwise
+keeps away from rxnfc.
+
+The previous patch adds this to the SR1 emac_ndo_open() in
+icssg_prueth_sr1.c:
+
+	bitmap_zero(emac->xsk_queues, PRUETH_MAX_RX_FLOWS);
+
+icssg_prueth.c allocates emac->xsk_queues in prueth_netdev_init() with
+devm_bitmap_zalloc(). The SR1 prueth_netdev_init() never does, so the
+pointer is still NULL from alloc_etherdev_mq().
+
+Doesn't that oops on every SR1 interface bring-up? Should SR1 allocate
+the bitmap too, or skip the XSK bookkeeping if it isn't used there?
 
 [Severity: Medium]
-prueth_init_rx_chns() now sets rx_chn->descs_num to
-PRUETH_MAX_RX_DESC * rx_flow_num for the shared descriptor pool. This
-call passes that total as the pool_size of every per-flow page pool,
-but each flow only ever posts PRUETH_MAX_RX_DESC pages.
+This is outside this patch, in the SR1 emac_ndo_open() added by the
+previous patch. It follows from the same SR1 rx_flow_num handling.
 
-page_pool_init() sizes the ptr_ring from pool_size. With 8 flows, each
-flow gets a 4096-entry ring, and its pool can keep up to 4096 recycled
-pages DMA-mapped.
+emac_ndo_open() in icssg_prueth_sr1.c sets emac->rx_flow_num to
+PRUETH_MAX_RX_FLOWS_SR1 and then calls prueth_ndev_add_rx_napi(). That
+function does netif_napi_add(), hrtimer_setup() and request_irq() for
+each of the rx_flow_num flows. The error unwind only undoes one of
+them:
 
-With 4 KiB pages that is up to 128 MiB per port rather than 16 MiB,
-and it grows with the square of the flow count. On SR1, rx_flow_num is
-PRUETH_MAX_RX_FLOWS_SR1, so the one data flow's pool is sized 2048
-instead of 512.
+free_rx_irq:
+	prueth_ndev_del_rx_napi(emac, 1);
 
-Should this pass PRUETH_MAX_RX_DESC instead?
+emac_ndo_stop(), by contrast, passes PRUETH_MAX_RX_FLOWS_SR1.
+
+Suppose request_threaded_irq(), prueth_emac_start() or a later step
+fails. Don't flows 1..3 then keep their IRQ handlers registered and
+their NAPI instances on ndev->napi_list?
+
+The next open would add the same napi_rx structures again. Device
+removal could also run with handlers still pointing into
+emac->rx_chns.flows[]. Should the unwind use emac->rx_flow_num to match
+the add?
+
+> +		return -EOPNOTSUPP;
+> +
+> +	switch (info->cmd) {
+> +	case ETHTOOL_GRXCLSRLCNT:
+> +		info->rule_cnt = emac->rxnfc.rxnfc_rule_count;
+> +		info->data = ICSSG_NUM_FT3_SLOTS | RX_CLS_LOC_SPECIAL;
+> +		break;
+> +	case ETHTOOL_GRXCLSRULE:
+> +		ret = icssg_rxnfc_rule_get(emac, info->fs.location, &info->fs);
+> +		break;
+> +	case ETHTOOL_GRXCLSRLALL: {
+> +		u32 rule_cnt = 0;
+> +
+> +		info->data = ICSSG_NUM_FT3_SLOTS | RX_CLS_LOC_SPECIAL;
+> +		ret = icssg_rxnfc_rule_get_all(emac, rule_locs,
+> +					       info->rule_cnt, &rule_cnt);
+> +		info->rule_cnt = rule_cnt;
+> +		break;
+> +	}
+> +	default:
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+> +	return ret;
+> +}
+> +
+> +static int emac_set_rxnfc(struct net_device *ndev, struct ethtool_rxnfc *info)
+> +{
+> +	struct prueth_emac *emac = netdev_priv(ndev);
+> +
+> +	if (emac->is_sr1)
+> +		return -EOPNOTSUPP;
+> +
+> +	switch (info->cmd) {
+> +	case ETHTOOL_SRXCLSRLINS:
+> +		return icssg_rxnfc_rule_add(emac, info);
+> +	case ETHTOOL_SRXCLSRLDEL:
+> +		return icssg_rxnfc_rule_del(emac, info->fs.location);
+> +	default:
+> +		return -EOPNOTSUPP;
+> +	}
+> +}
+> +
+>  const struct ethtool_ops icssg_ethtool_ops = {
+>  	.get_drvinfo = emac_get_drvinfo,
+>  	.get_msglevel = emac_get_msglevel,
+
+[Severity: Medium]
+include/uapi/linux/ethtool.h only defines RX_CLS_LOC_SPECIAL as a flag
+in @data for ETHTOOL_GRXCLSRLCNT. For ETHTOOL_GRXCLSRLALL, @data on
+return is just the size of the rule table.
+
+With the flag ORed in here, ETHTOOL_GRXCLSRLALL reports a table size of
+0x80000010 instead of 16. Userspace that takes @data from this command
+as the table size gets a bogus value, for example when it sizes a
+bitmap of rule locations from it. Other drivers that support special
+locations, such as fbnic, set the flag only for ETHTOOL_GRXCLSRLCNT.
+
+The v2 changelog says this was added to both cases deliberately. Was
+there a reason for doing it in ETHTOOL_GRXCLSRLALL, or can this be
+plain ICSSG_NUM_FT3_SLOTS?
+
+[Severity: Low]
+Should this check emac->is_sr1, like emac_get_rxnfc() and
+emac_set_rxnfc() do?
+
+On SR1, icssg_prueth_sr1.c sets emac->rx_flow_num to
+PRUETH_MAX_RX_FLOWS_SR1 (4) because its UDMA RX channel has four flows.
+However, the SR1 netdev has a single RX queue, allocated by
+alloc_etherdev_mq(sizeof(*emac), 1). Only PRUETH_RX_FLOW_DATA_SR1 is
+prepared and enabled for data, and emac_get_channels() reports
+max_rx = 1.
+
+ETHTOOL_GRXRINGS would then report 4 RX rings on SR1, which disagrees
+with the rest of the ethtool interface. Since rxnfc isn't supported on
+SR1 anyway, would returning 1 there be more accurate?
+
+[ ... ]
+
+> @@ -532,3 +543,430 @@ void icssg_ft3_hsr_configurations(struct regmap *miig_rt, int slice,
+>  	}
+>  }
+>  EXPORT_SYMBOL_GPL(icssg_ft3_hsr_configurations);
+> +
+> +/* RX Flow Classification (ethtool) rule management */
+> +
+> +/* Allocate free FT3 slot, avoiding reserved slots */
+> +static int allocate_ft3_slot(struct prueth_emac *emac)
+> +{
+> +	u16 used = emac->rxnfc.ft3_slots_used | ICSSG_FT3_RESERVED_SLOTS;
+> +	int slot;
+> +
+> +	/* Slot 9 is implicitly used by the HSR PTP duplicate classifier's OR_EN.
+> +	 * Prevent user rules from triggering it accidentally.
+> +	 */
+> +	if (emac->prueth->is_hsr_offload_mode)
+> +		used |= BIT(FT3_HSR_OR_SLOT);
+> +
+> +	for (slot = 0; slot < ICSSG_NUM_FT3_SLOTS; slot++) {
+> +		if (!(used & BIT(slot))) {
+> +			emac->rxnfc.ft3_slots_used |= BIT(slot);
+> +			return slot;
+> +		}
+> +	}
+> +	return -ENOSPC;
+> +}
+> +
+> +/* Free allocated FT3 slot */
+> +static void free_ft3_slot(struct prueth_emac *emac, int slot)
+> +{
+> +	emac->rxnfc.ft3_slots_used &= ~BIT(slot);
+> +}
+> +
+> +/* Program FT3 filter slot with ethertype pattern */
+> +static void icssg_ft3_program_filter(struct regmap *miig_rt, int slice,
+> +				     int slot, struct icssg_rxnfc_rule *rule)
+> +{
+> +	const struct ethtool_rx_flow_spec *fs = &rule->flow_spec;
+> +	__be16 ether_type;
+> +
+> +	/* Extract EtherType from flow spec (network byte order) */
+> +	ether_type = fs->h_u.ether_spec.h_proto;
+> +
+> +	/* Deactivate filter before programming */
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_CFG), 0);
+> +
+> +	/* EtherType is at byte 12 in standard Ethernet frames */
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_START),
+> +		     PRP_PTP_ETHERTYPE_OFFSET);
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_START_AUTO), 0);
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_START_OFFSET), 0);
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_JUMP_OFFSET), 0);
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_LEN), 0);
+> +
+> +	/* FT3 compares a 32-bit LE word at FT3_START. EtherType occupies the
+> +	 * lower 16 bits of that word. FT3_T_MASK=0xFFFF0000 masks the upper
+> +	 * 16 bits (payload bytes), so only the lower 16 bits are compared.
+> +	 *
+> +	 * h_proto is __be16 (network byte order). On LE the raw integer value
+> +	 * equals the lower 16 bits of the LE 32-bit word at the EtherType
+> +	 * offset in the frame — e.g. IPv4 0x0800 BE → h_proto = 0x0008 on LE,
+> +	 * which is exactly what FT3 sees in the lower 16 bits of the word at
+> +	 * byte 12. No conversion needed; using be16_to_cpu() here would invert
+> +	 * the byte order and break the match.
+> +	 * Reference: FT3_PTP_PATTERN = 0xF788 = htons(0x88F7) = raw h_proto value.
+> +	 */
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_T),
+> +		     (__force u32)ether_type);
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_T_MASK), FT3_ETHERTYPE_MASK);
+> +
+> +	/* Enable filter: register-equal mode (same value as FT3_VLAN_MODE_BOTH) */
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_CFG),
+> +		     FT3_VLAN_MODE_BOTH);
+> +}
+> +
+> +/* Disable FT3 filter slot */
+> +static void icssg_ft3_disable_filter(struct regmap *miig_rt, int slice, int slot)
+> +{
+> +	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_CFG), 0);
+> +}
+> +
+> +/* Update RX classifiers for all active FT3 rules.
+> + * Classifier N maps to RX flow N (firmware routes classifier-N hits to
+
+[Severity: High]
+This is in the previous patch. This patch is what makes RX flows 1..N
+carry traffic, so it seems worth raising here.
+
+What keeps rx_flow_num at 1 on AM654 SR2.0? The multi-flow patch says
+AM654 multi-flow support is deferred, but emac_get_channels() still
+sets ch->max_rx = ICSSG_MAX_RFLOWS for every non-SR1 device, including
+ti,am654-icssg-prueth.
+
+AM654 uses UDMAP, where k3_udma_glue sets rx_chn->single_fdq and all
+flows share flow 0's free descriptor ring. After ethtool -L with rx > 1
+there, a few things look wrong:
+
+- prueth_init_rx_chns() sizes the shared FDQ to PRUETH_MAX_RX_DESC, and
+  each flow then pushes PRUETH_MAX_RX_DESC buffers into it, so the ring
+  overflows while flow 1 is being prepared on open.
+
+- k3_udma_glue_reset_rx_chn() skips the FDQ drain for flow_num != 0
+  on a single_fdq channel. The prueth_create_rxqs() error unwind runs
+  from the highest flow down, so flows[i].pg_pool for i > 0 is
+  destroyed before flow 0 drains their buffers from the shared FDQ.
+  prueth_rx_cleanup() then sees a NULL pg_pool for those buffers and
+  the pages leak.
+
+- prueth_destroy_rxqs() goes from flow 0 up. The shared FDQ is reset
+  and flows[0].pg_pool destroyed while flows 1..N still have NAPI
+  enabled and undrained completion rings.
+
+- emac_rx_packet() syncs and recycles against rx_flow->pg_pool, but
+  with a shared FDQ the buffer can come from another flow's pool, i.e.
+  rx_chn->flows[swdata->flow_id].pg_pool.
+
+- NAPIs for different flows refill the same FDQ ring concurrently with
+  no serialization.
+
+Should max_rx be capped to 1 on AM654 until the shared FDQ case is
+handled?
+
+> + * UDMA flow rx_flow_id_base + N). Build a per-classifier OR table so
+> + * that each target queue gets its own classifier entry.
+> + */
+> +static void icssg_rxnfc_classifier_update(struct prueth_emac *emac)
+> +{
+> +	struct prueth *prueth = emac->prueth;
+> +	struct regmap *miig_rt = prueth->miig_rt;
+> +	int slice = prueth_emac_slice(emac);
+> +	u32 or_table[ICSSG_NUM_CLASSIFIERS] = { };
+> +	struct icssg_rxnfc_rule *rule;
+> +	int n;
+> +
+> +	if (slice < 0)
+> +		return;
+> +
+> +	/* Build per-classifier OR table: classifier index = target queue index */
+> +	list_for_each_entry(rule, &emac->rxnfc.rules, list) {
+> +		int cls = rule->queue_index;
+> +
+> +		if (cls < emac->rx_flow_num)
+> +			or_table[cls] |= RX_CLASS_FT_FT3_MATCH(rule->ft3_slot);
+> +	}
+> +
+> +	/* Update OR tables for classifiers 0..rx_flow_num-1 using RMW so that
+> +	 * non-FT3 bits (e.g. RX_CLASS_FT_BC | RX_CLASS_FT_DA_P set by
+> +	 * icssg_class_default()) are preserved. Only the FT3-match field
+> +	 * (RX_CLASS_FT_FT3_MATCH_MASK) is replaced.
+> +	 *
+> +	 * Classifiers 1..N start with OR_EN=0 after icssg_class_default()
+> +	 * (non-SR1 sets num_classifiers=1, leaving them zeroed). Add BC|DA_P
+> +	 * when they carry FT3 rules so that only host-addressed frames are
+> +	 * steered — without it the classifier is a promiscuous EtherType match.
+> +	 *
+> +	 * Use RX_CLASS_N_REG (rx_class_base), NOT RX_CLASS_OR_REG
+> +	 * (rx_class_or_base = rx_class_base + 4): the latter lands on AND_EN
+> +	 * of classifier n+1 instead of OR_EN of classifier n.
+> +	 */
+> +	for (n = 0; n < emac->rx_flow_num; n++) {
+> +		u32 val;
+> +
+> +		if (n == 0) {
+> +			/* Classifier 0: RMW to preserve default BC|DA_P bits
+> +			 * set by icssg_class_default().
+> +			 */
+> +			regmap_read(miig_rt,
+> +				    RX_CLASS_N_REG(slice, n, RX_CLASS_OR_EN), &val);
+> +			val &= ~RX_CLASS_FT_FT3_MATCH_MASK;
+> +			val |= or_table[n];
+> +		} else if (or_table[n]) {
+> +			/* Classifiers 1..N with active rules: add BC|DA_P so
+> +			 * only host-addressed frames are steered.
+> +			 */
+> +			val = RX_CLASS_FT_BC | RX_CLASS_FT_DA_P | or_table[n];
+> +		} else {
+> +			/* Classifiers 1..N with no rules: clear entirely.
+> +			 * Must not leave BC|DA_P here — it would steal all
+> +			 * host traffic away from classifier 0.
+> +			 */
+> +			val = 0;
+> +		}
+> +		regmap_write(miig_rt, RX_CLASS_N_REG(slice, n, RX_CLASS_OR_EN), val);
+> +	}
+> +}
+> +
+> +/* Validate rule parameters */
+> +static int validate_rule(struct prueth_emac *emac,
+> +			 struct ethtool_rx_flow_spec *fs)
+> +{
+> +	/* Only ETHER_FLOW supported; reject extension flags */
+> +	if (fs->flow_type != ETHER_FLOW)
+> +		return -EOPNOTSUPP;
+> +
+> +	/* Only exact EtherType match supported — reject partial proto mask,
+> +	 * non-zero MAC address masks, and flow extension flags.
+> +	 */
+> +	if (fs->m_u.ether_spec.h_proto != htons(0xFFFF))
+> +		return -EOPNOTSUPP;
+> +	if (!is_zero_ether_addr(fs->m_u.ether_spec.h_dest) ||
+> +	    !is_zero_ether_addr(fs->m_u.ether_spec.h_source))
+> +		return -EOPNOTSUPP;
+> +
+> +	/* Check RX queue is valid */
+> +	if (fs->ring_cookie >= emac->rx_flow_num)
+
+[Severity: High]
+This is in prueth_xsk_pool_enable() and prueth_xsk_pool_disable() from
+the previous patch. A rule steering traffic to a queue is the natural
+way to feed an AF_XDP socket bound to it, so this patch makes that
+path more likely to be used.
+
+When the interface is running, both functions call
+icssg_set_port_state(emac, ICSSG_EMAC_PORT_DISABLE) and then
+prueth_destroy_rxq(emac, queue_id). That pops the flow's completion
+ring, calls k3_udma_glue_reset_rx_chn() for the flow and destroys
+flow->pg_pool. The shared UDMA RX channel is never disabled with
+k3_udma_glue_disable_rx_chn() and keeps running for the other flows.
+
+Can the DMA engine still hold descriptors it prefetched from this
+flow's FDQ at that point? If so, wouldn't the page_pool pages or XSK
+buffers be released or unmapped while the hardware can still write to
+them?
+
+On single_fdq UDMAP platforms, resetting flow 0 also resets the FDQ
+shared by all flows. Resetting queue_id > 0 doesn't drain the FDQ at
+all.
+
+Is there a supported way to quiesce a single flow on this hardware, or
+does this need the full RX channel teardown done on the stop path?
+
+> +		return -EINVAL;
+> +
+> +	return 0;
+> +}
+> +
+> +/* Check if identical rule already exists */
+> +static bool rule_exists(struct prueth_emac *emac,
+> +			struct ethtool_rx_flow_spec *fs)
+> +{
+> +	struct icssg_rxnfc_rule *rule;
+> +
+> +	list_for_each_entry(rule, &emac->rxnfc.rules, list) {
+> +		if (rule->flow_spec.flow_type == fs->flow_type &&
+> +		    rule->flow_spec.h_u.ether_spec.h_proto ==
+> +		    fs->h_u.ether_spec.h_proto) {
+> +			return true;
+> +		}
+> +	}
+> +	return false;
+> +}
+> +
+> +/* Initialize RX flow classification */
+> +void icssg_rxnfc_rule_init(struct prueth_emac *emac)
+> +{
+> +	INIT_LIST_HEAD(&emac->rxnfc.rules);
+> +	mutex_init(&emac->rxnfc.rxnfc_lock);
+> +	emac->rxnfc.rxnfc_rule_count = 0;
+> +	emac->rxnfc.ft3_slots_used = ICSSG_FT3_RESERVED_SLOTS; /* Mark slot 14 reserved */
+> +}
+> +EXPORT_SYMBOL_GPL(icssg_rxnfc_rule_init);
+> +
+> +/* Restore RX flow classification hardware state from the in-memory rule list.
+> + * Call after icssg_class_default() resets the classifier registers on open or
+> + * after firmware restart so that existing rules take effect again.
+> + */
+> +void icssg_rxnfc_rule_restore(struct prueth_emac *emac)
+> +{
+> +	struct prueth *prueth = emac->prueth;
+> +	struct regmap *miig_rt = prueth->miig_rt;
+> +	int slice = prueth_emac_slice(emac);
+> +	struct icssg_rxnfc_rule *rule;
+> +
+> +	if (slice < 0)
+> +		return;
+> +
+> +	guard(mutex)(&emac->rxnfc.rxnfc_lock);
+> +
+> +	list_for_each_entry(rule, &emac->rxnfc.rules, list)
+> +		icssg_ft3_program_filter(miig_rt, slice, rule->ft3_slot, rule);
+> +
+> +	icssg_rxnfc_classifier_update(emac);
+> +}
+> +EXPORT_SYMBOL_GPL(icssg_rxnfc_rule_restore);
+> +
+> +/* Cleanup RX flow classification */
+> +void icssg_rxnfc_rule_cleanup(struct prueth_emac *emac)
+> +{
+> +	struct prueth *prueth = emac->prueth;
+> +	struct regmap *miig_rt = prueth->miig_rt;
+> +	int slice = prueth_emac_slice(emac);
+> +	struct icssg_rxnfc_rule *rule, *tmp;
+> +	int n;
+> +
+> +	if (slice < 0)
+> +		return;
+> +
+> +	guard(mutex)(&emac->rxnfc.rxnfc_lock);
+> +
+> +	/* Disable all active FT3 filters */
+> +	list_for_each_entry_safe(rule, tmp, &emac->rxnfc.rules, list) {
+> +		icssg_ft3_disable_filter(miig_rt, slice, rule->ft3_slot);
+> +		free_ft3_slot(emac, rule->ft3_slot);
+> +		list_del(&rule->list);
+> +		kfree(rule);
+> +	}
+> +
+> +	emac->rxnfc.rxnfc_rule_count = 0;
+> +	emac->rxnfc.ft3_slots_used = ICSSG_FT3_RESERVED_SLOTS;
+> +
+> +	/* Clear FT3 bits from classifiers 0..rx_flow_num-1. Use RMW for
+> +	 * classifier 0 to preserve its BC|DA_P default-accept bits; for
+> +	 * classifiers 1..N (which had BC|DA_P added by classifier_update)
+> +	 * clear everything since no rules remain to steer traffic there.
+> +	 */
+> +	for (n = 0; n < emac->rx_flow_num; n++) {
+> +		u32 val;
+> +
+> +		if (n == 0) {
+> +			regmap_read(miig_rt,
+> +				    RX_CLASS_N_REG(slice, n, RX_CLASS_OR_EN), &val);
+> +			val &= ~RX_CLASS_FT_FT3_MATCH_MASK;
+> +		} else {
+> +			val = 0;
+> +		}
+> +		regmap_write(miig_rt, RX_CLASS_N_REG(slice, n, RX_CLASS_OR_EN), val);
+> +	}
+> +}
+> +EXPORT_SYMBOL_GPL(icssg_rxnfc_rule_cleanup);
+> +
+> +/* Add a new RX flow classification rule */
+> +int icssg_rxnfc_rule_add(struct prueth_emac *emac, struct ethtool_rxnfc *info)
+> +{
+> +	struct ethtool_rx_flow_spec *fs = &info->fs;
+> +	struct prueth *prueth = emac->prueth;
+> +	struct regmap *miig_rt = prueth->miig_rt;
+> +	int slice = prueth_emac_slice(emac);
+> +	struct icssg_rxnfc_rule *rule;
+> +	int ft3_slot;
+> +	int ret;
+> +
+> +	if (slice < 0)
+> +		return -EINVAL;
+> +
+> +	/* Validate rule parameters */
+> +	ret = validate_rule(emac, fs);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Validate explicit location: reject special specifiers, out-of-range
+> +	 * values, and the reserved slot 14 used by HSR/PRP.
+> +	 * Bound against ICSSG_NUM_FT3_SLOTS (16), not ICSSG_RXNFC_MAX_RULES
+> +	 * (15), so that slot 15 is reachable as an explicit location.
+> +	 */
+> +	if (fs->location != RX_CLS_LOC_ANY) {
+> +		if (fs->location >= ICSSG_NUM_FT3_SLOTS ||
+> +		    BIT(fs->location) & ICSSG_FT3_RESERVED_SLOTS ||
+> +		    (emac->prueth->is_hsr_offload_mode &&
+> +		     fs->location == FT3_HSR_OR_SLOT))
+> +			return -EINVAL;
+> +	}
+> +
+> +	guard(mutex)(&emac->rxnfc.rxnfc_lock);
+> +
+> +	/* Check max rules */
+> +	if (emac->rxnfc.rxnfc_rule_count >= ICSSG_RXNFC_MAX_RULES)
+> +		return -ENOSPC;
+> +
+> +	/* Check for duplicate flow spec */
+> +	if (rule_exists(emac, fs))
+> +		return -EEXIST;
+> +
+> +	/* Allocate FT3 slot. For explicit locations, the location IS the FT3
+> +	 * slot — this keeps location and slot aligned so rule_del operates on
+> +	 * the correct hardware slot. For RX_CLS_LOC_ANY, auto-allocate the
+> +	 * lowest free slot and assign it as the location.
+> +	 */
+> +	if (fs->location != RX_CLS_LOC_ANY) {
+> +		ft3_slot = fs->location;
+> +		if (emac->rxnfc.ft3_slots_used & BIT(ft3_slot))
+> +			return -EBUSY;
+> +		emac->rxnfc.ft3_slots_used |= BIT(ft3_slot);
+> +	} else {
+> +		ft3_slot = allocate_ft3_slot(emac);
+> +		if (ft3_slot < 0)
+> +			return -ENOSPC;
+> +		fs->location = ft3_slot;
+> +	}
+> +
+> +	/* Allocate rule structure */
+> +	rule = kzalloc(sizeof(*rule), GFP_KERNEL);
+> +	if (!rule) {
+> +		free_ft3_slot(emac, ft3_slot);
+> +		return -ENOMEM;
+> +	}
+> +
+> +	/* Program FT3 hardware */
+> +	rule->flow_spec = *fs;
+> +	rule->ft3_slot = ft3_slot;
+> +	rule->queue_index = fs->ring_cookie;
+> +	rule->location = fs->location;
+> +
+> +	icssg_ft3_program_filter(miig_rt, slice, ft3_slot, rule);
+> +
+> +	/* Add to rule list */
+> +	list_add(&rule->list, &emac->rxnfc.rules);
+> +	emac->rxnfc.rxnfc_rule_count++;
+> +
+> +	/* Update classifier */
+> +	icssg_rxnfc_classifier_update(emac);
+> +
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(icssg_rxnfc_rule_add);
+> +
+> +/* Delete a RX flow classification rule */
+> +int icssg_rxnfc_rule_del(struct prueth_emac *emac, u32 location)
+> +{
+> +	struct prueth *prueth = emac->prueth;
+> +	struct regmap *miig_rt = prueth->miig_rt;
+> +	int slice = prueth_emac_slice(emac);
+> +	struct icssg_rxnfc_rule *rule, *tmp;
+> +	int ret = -ENOENT;
+> +
+> +	if (slice < 0)
+> +		return -EINVAL;
+> +
+> +	guard(mutex)(&emac->rxnfc.rxnfc_lock);
+> +
+> +	list_for_each_entry_safe(rule, tmp, &emac->rxnfc.rules, list) {
+> +		if (rule->location == location) {
+> +			icssg_ft3_disable_filter(miig_rt, slice, rule->ft3_slot);
+> +			free_ft3_slot(emac, rule->ft3_slot);
+> +			list_del(&rule->list);
+> +			kfree(rule);
+> +			emac->rxnfc.rxnfc_rule_count--;
+> +			icssg_rxnfc_classifier_update(emac);
+> +			ret = 0;
+> +			break;
+> +		}
+> +	}
+> +
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(icssg_rxnfc_rule_del);
+> +
+> +/* Get single RX flow classification rule */
+> +int icssg_rxnfc_rule_get(struct prueth_emac *emac, u32 location,
+> +			 struct ethtool_rx_flow_spec *fs)
+> +{
+> +	struct icssg_rxnfc_rule *rule;
+> +	int ret = -ENOENT;
+> +
+> +	guard(mutex)(&emac->rxnfc.rxnfc_lock);
+> +
+> +	list_for_each_entry(rule, &emac->rxnfc.rules, list) {
+> +		if (rule->location == location) {
+> +			*fs = rule->flow_spec;
+> +			ret = 0;
+> +			break;
+> +		}
+> +	}
+> +
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(icssg_rxnfc_rule_get);
+> +
+> +/* Get all RX flow classification rules */
+> +int icssg_rxnfc_rule_get_all(struct prueth_emac *emac, u32 *rule_locs,
+> +			     u32 rule_locs_capacity, u32 *rule_cnt)
+> +{
+> +	struct icssg_rxnfc_rule *rule;
+> +	u32 count = 0;
+> +	int ret = 0;
+> +
+> +	guard(mutex)(&emac->rxnfc.rxnfc_lock);
+> +
+> +	list_for_each_entry(rule, &emac->rxnfc.rules, list) {
+> +		if (!rule_locs) {
+> +			/* Caller passed rule_cnt=0: just count active rules */
+> +			count++;
+> +			continue;
+> +		}
+> +		if (count >= rule_locs_capacity) {
+> +			ret = -EMSGSIZE;
+> +			break;
+> +		}
+> +		rule_locs[count++] = rule->location;
+> +	}
+> +
+> +	*rule_cnt = count;
+> +
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(icssg_rxnfc_rule_get_all);
+
+[Severity: Medium]
+When userspace issues ETHTOOL_GRXCLSRLALL with rule_cnt == 0,
+ethtool_get_rxnfc() doesn't allocate rule_buf. It calls get_rxnfc()
+with rule_locs == NULL.
+
+With one or more rules installed, this branch counts them and skips the
+capacity check. icssg_rxnfc_rule_get_all() then returns 0, and
+emac_get_rxnfc() sets info->rule_cnt to the number of rules. The caller
+is told the request succeeded with N rule locations, but none were
+written. Other drivers return -EMSGSIZE once the rule count exceeds the
+supplied rule_cnt, including when it is zero.
+
+The comment describes ETHTOOL_GRXCLSRLCNT behaviour, but this helper is
+only called for ETHTOOL_GRXCLSRLALL, and emac_get_rxnfc() answers the
+count query itself. Can the NULL special case be dropped, so that the
+capacity check also covers rule_cnt == 0?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203121447.2605779-1-m-malladi%40ti.com
