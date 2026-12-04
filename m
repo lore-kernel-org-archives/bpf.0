@@ -1,65 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422084;
-	b=UcOhDVG9dihKOqFMFQiAqTNrk37IqbNyv2icunLcwtDJ3W+JDSkpdoBoP615F8VqK8Ki
-	 d4UR9ScW+4g5sYHshUh8k9L8xZFVg4RiR4N+OcSURYpR6WGr6M8+8U6H4pEu4Vp8MrEfB
-	 Z+q8TwFY2STtlMRtaw2dS4zKesncRr/PwpnOlxuLBfFjjlF9NCKg/vcoavePLltR+feyz
-	 +dcuU1p+AIK/ruNzU+SuT/+PLu19dvrFHmXgEU2u/tOQnY2hkud7Mnfc03OhoU6w3lS1h
-	 hP2i1/Klj808IodcitduNIGeWEHzWOhDrxWUmupwpO6D6IxJkS6vT70x//3xDRrZvrA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422084;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=uOY6wlE9W9x+InwcsII0RtXCermU9dnOoMoYH4VGYZU=;
-	b=RJF4E7pvwCd1loMjZKLuKj4j9H4TjEdfSLzk34rUpkT4E059L2FL/gKEoIsgWXMXEO8B
-	 cwcHPmRMXdJr46ryP22Ik3EWEzqxR6URCX2th59GsJTKFiP8WgkvkQ3fFf0zRYCkEG+9D
-	 vbDgJo7t0OCjMQFyXj0iYquWaAe80wAnYa6KdRJQkN3Ay3qqC8kc+TihHfBoAOk95YgeN
-	 m6Ks0u5a/DvgLxk5ruj8zzaceVIj4NOjObGRbEffIDjxrN06E/05svXgI7K79ai7iqT0o
-	 xVvBjLVmTryXC/5sHRQv1yCwAVcOAzXq74cc3JjLdkt0JtguctRFoP6I1zkk6Sy+jRQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3Pyorfq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796423084;
+	b=bc866zDx4gKL1QK6olzH9bYzpqKIik551xDBoxL8bx+/2q4SQLdGqQImWG8xGPJYYxMl
+	 Se91jli99nHkEg9zHiya8qbhpF4ptBd/sKaXmrw2MjbNWDwxhVj2e/ttuBv1dimuGMeuc
+	 +7JNiJ6rFD55SqYY1UNZe02UndjL6qTo6UIW46SsFPbZPpsj5RhboYBIgiR8JnhFPNfsB
+	 NEVPWxLjQOXbNgqVeN99Nez20LQDZQQ+oc/cmWOIYxfTanHBysxiRYltTlA5hmJFx0l15
+	 fG0O0o5sZEWhakjmbPY+344/cZG2K2DePAulcf6RXedoPWQPBJRs6Of1db0AUL6pwWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423084;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=DgamLci8ztMAvVAFwRgUTszIJxguOBErlwmrgaLFR6Y=;
+	b=fTJtaWojfHfRHszsqhYJFmnQ64OR/vcM+VVtwVEGt7RECGDO7rxaKicDnLzyeqLELk+w
+	 hLXcAd4UOFbkFWWPdsqWDDqSZC62z1XwkIiNel0rqeb5FwCDXGkpT8YE7pa7tyeJHKqSi
+	 07WS/grIOQf7S7pvGCnHwy0pGPCzSsRFzCdlb44wVKFomG4mshqSdeh7mh4tE4Re4vChz
+	 KTPS8qVAgUnHwwdAJQEcWaiGHQYNc3YRzSig2npJbkuZQlLWuZ8NyuqEKs/J1zxNVdL9K
+	 aW7Me/D/lxYheY+VXhr97QuXb8vVPxQPnvdYrEsMXu7eEfo9AjsrzsE2JqKPhHv+t9Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LeZpcpQt;
+	arc=fail smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E80CE606A322;
-	Fri,  4 Dec 2026 22:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7273D606A322
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 22:24:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7273D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3Pyorfq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53901F00A1C;
-	Fri,  4 Dec 2026 22:08:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422083;
-	bh=uOY6wlE9W9x+InwcsII0RtXCermU9dnOoMoYH4VGYZU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=F3Pyorfqu+2j5i+t2ltBIWrYa3IfPMJfrFaMxHP4QKcJkOie/J136WZujm/BjnzTo
-	 iJ0Tp0DK+JePtQOdbvUBYi51jmH49EEeIc5oUVRbomFvM6l24C4XBdYHyXksjBtgHA
-	 JgWzJW11z2fzJ0aVnFizBMGlour63CCFUd0XIY9PWhdZZ/1+jJCQr5M+mWiqkYDdqa
-	 4+/05WtLraxgjKpMgjHZ6mwct9xnQ0YoJrn0OiZLlUsRfmVeqv8y9q2+O8238zE/yp
-	 uOe/4N3yKyep2Zn53xh22sS0ODBY0/DJ6v0jKZLgJTJWReBvZcDNauID5D4JYsNrO7
-	 PwuMBw10g32Cw==
-Subject:
- Re: [PATCH net 09/10] selftests: drv-net: devmem: test unreadable kTLS RX
-From: netdev-bot+sashiko@kernel.org
-To: tavip@google.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- andrew+netdev@lunn.ch, ncardwell@google.com, kuniyu@google.com,
- dsahern@kernel.org, idosch@nvidia.com, john.fastabend@gmail.com,
- jakub@cloudflare.com, jiayuan.chen@linux.dev, sd@queasysnail.net,
- shuah@kernel.org, almasrymina@google.com, sdf@fomichev.me,
- kaiyuanz@google.com, ilias.apalodimas@linaro.org, hawk@kernel.org,
- mcroce@microsoft.com, herbert@gondor.apana.org.au, ecree.xilinx@gmail.com,
- bpf@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Fri, 04 Dec 2026 22:08:01 +0000
-Message-ID: <179642208138.3146.6982302182502396226@kernel.org>
-In-Reply-To: <62d1a0251d6eef295df7215f274cce53dec2d6e9.1796329894.git.tavip@google.com>
-References: <62d1a0251d6eef295df7215f274cce53dec2d6e9.1796329894.git.tavip@google.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LeZpcpQt
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6ba2a448540so3908a12.0
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 14:24:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796423083; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MDMnvLyXDb1lyI+4Z45ZZTa8qLd6KJdmY5/6LGa4fdSP0nrUzOuMrslA6TR6RBJgv3
+         sRoHM+nWK5eOeztp7ujsuIZ0neQG+B9BAN7Tzm+F9q/QaCm/WVs5WS3lBNj5wPbX2/Ky
+         XnBZVwP88IEa6+pUugM+S2dt2wpoKJbBbmEMZ5Ghu2eD+2+C4Bh9jNZpX01B7ClrdcJB
+         zmM9YuM6jqBcJYkP6Cp/Mn5WC5KCfJrIa2MKeh89vjAafLyJnYoHQfElGUEsR3MD3RAn
+         7Cc8y8rcwF1EsPyvREegnvKY1lol1X9L+hCdTEBaTLUBnC4XQN9Iz6NmGQK1yJFRS7bI
+         u+wQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=DgamLci8ztMAvVAFwRgUTszIJxguOBErlwmrgaLFR6Y=;
+        fh=uo/qImsnQzfetb4RIvhNd/21MKkVvg5J3jvrfvGVUnU=;
+        b=eXohZFxpRgyZratvQT/HSwBr0hBxBAOKwzozhDFyuRRhzIGgnQg3Q1Uqt5ikHgtBWJ
+         B4kGijXXsF8WY5a5q6jywPvDeruICEo2X9osMkawEfUiQr7zgFyLLNGw7qfsI8XBYbA9
+         vGlx9SqDEqLek1HkP/46TycIGLMYHTyLhp68IjGZcARotM945HWE5I0Sh9eqMIz7jpHj
+         Oza7RVHX+SnMrDTzZE+msi14bcef89z4F2gjzuBD6cP19ahjKZq1jZTHyFqbEhfiPzF0
+         S6slqnp3UtbsRwEZHsjvhzJDSgPpUNv3ahdJUWQGnMlfxZanYYyPc/cntJP41unFfCT7
+         nu7w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796423083; x=1797027883; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DgamLci8ztMAvVAFwRgUTszIJxguOBErlwmrgaLFR6Y=;
+        b=LeZpcpQtCv3J/okIz+IMzdZjGNy/UpIxJqLEgGYqVwGGuwpR+J9PbwQjhIYKJJIRoz
+         TsbSizX8K9OGnTqr1PvCkmCq3VIRLwX+uoRrMn54Zo8NDDztsIiayZla/LGu8BCt190m
+         T4qE4ILBRDZOHdouuSr5DDR9Bq1E1YMQuix52djpS+zrMq+j6Swfujag2RGs66vAbK5k
+         KsamioeGodu2GmIaLobX2BWopb6KOcKVjHHBe0a0Ro+EqHcyjL+G2Mo/18iOI5pSVscR
+         G9/7U9kWr6f6I+A5o3vF843lMRswk4a5IkMAfVPc4aObSunu2KUuCPVEBwmRCjwfcg/O
+         zMrw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796423083; x=1797027883;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=DgamLci8ztMAvVAFwRgUTszIJxguOBErlwmrgaLFR6Y=;
+        b=wdyn6F1zKL0VHaSHok2+txk39u3n9+k8GxN6HQqBLEyNwU9stXkgW4Qcx428Za5KDs
+         byw87MRTSTKqjNoD8o7Ym5s6eeRWj5FVwS3Uv/bCMOjgs3CubNvsqmN2eEPBDwDCP0kR
+         TFR6q0lNICQ1v6nGZuUfsYiGseJ3dTqAdEDR0uk4kw5gwsAp/Fbr1H76XOaqBGluZOf3
+         c3aPh1ere6Y7X3hvb8p6xF5CwG/74Gwe2EbcHWutVg8qqtiQyLPahXL/bSMhl6G+vP8k
+         JzozeOqbZ3AEJJLN+rqOhQHL3WVxJc+cAq7hrRD412ZEEDFIz2utfDFveQ1LH8tzjsZw
+         E2fw==
+X-Forwarded-Encrypted: i=1; AL+hErHdX4Jvqa/IpNoTnLNJAVh9nvMIkSm5i65Um67mh9uM+ol0y1I4JoygYSLnmvRrO3XwDjE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEnVgYzqsToEZOAPBtGkPvQXyj0yg5RwjITVJDF0cnLidna7v2s
+	pOOfG1jPyvoxCq2Tya2l/99coQYU7kL3xByc8Il39A4Ag4QIUhSXiRIhqZk7ESMawZLLQJgFcIH
+	iaLocG3B+HsG0zH+hVfGYKFy2m9s5pZz1UavCK5LF
+X-Gm-Gg: AZFdTZfzXuNw7uiZ97x9s9e3+xDPtG9RO1M+v/GtsOy9i5GA1NvLS6k1l6QU3dOT81k
+	U1aeWZy6GJHwc6+zksEHMA6aql5g8taKXEESJpgjUm3E115pNPKaqhgMJ7KR4an8uO8f4Rj5YLs
+	3d6nJ6lVrcHuyhlpKKdfZydGwHE111jK2xSOxSYzbTws7Xa/KkXYn/1TfQ9NATfiujwgZoVsyV6
+	14rhiof+woMIeSJEH/hBnpp7/5oUcw+cqGvMBSN97ICB7kjPhuy2NU7MemMvLmegerlpcaGzhnt
+	pRn8m6taadnbw5zZzLX63FPWH3a0Ufah2nHJpO9Gqxi8TpzgHX1hKAVl9MVwctsp+kYsQKbOYCS
+	kDOtypRRYJTDizQ07MB3FVxFxsDZEfWNaCYr/SA==
+X-Received: by 2002:a05:6402:4441:b0:6bc:c229:a101 with SMTP id
+ 4fb4d7f45d1cf-6bce097ec34mr3723a12.19.1796423082266; Fri, 04 Dec 2026
+ 14:24:42 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -69,369 +103,47 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <cover.1796329894.git.tavip@google.com> <ca7838ea6e679590625fe463804e046b9bbe0244.1796329894.git.tavip@google.com>
+ <CAHS8izMXVVtucxWrAn5RWsV8Rw2=SNep8JWtp3b16yjqUEh=yw@mail.gmail.com>
+In-Reply-To: <CAHS8izMXVVtucxWrAn5RWsV8Rw2=SNep8JWtp3b16yjqUEh=yw@mail.gmail.com>
+From: Octavian Purdila <tavip@google.com>
+Date: Fri, 4 Dec 2026 14:24:29 -0800
+X-Gm-Features: Aa3M54poLyCu3srdHSvZxikSkFZsytIOcw1LVWTKuNRoKQQv2HwTZuhNM693osY
+Message-ID: <CAGWr4cTqg2PKuiFr_x33P=D_7qKj-H07fSuuhksD16=VqcNxUw@mail.gmail.com>
+Subject: Re: [PATCH net 05/10] tls: reject unreadable skbs in tls_strp
+To: Mina Almasry <almasrymina@google.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Neal Cardwell <ncardwell@google.com>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
+	John Fastabend <john.fastabend@gmail.com>, Jakub Sitnicki <jakub@cloudflare.com>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, Sabrina Dubroca <sd@queasysnail.net>, 
+	Shuah Khan <shuah@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Kaiyuan Zhang <kaiyuanz@google.com>, 
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	Herbert Xu <herbert@gondor.apana.org.au>, Edward Cree <ecree.xilinx@gmail.com>, 
+	bpf@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On Fri, Dec 4, 2026 at 10:44 AM Mina Almasry <almasrymina@google.com> wrote:
+>
+> Honestly I think these explicity checks in relatively high-level
+> functions, I don't like.
+>
+> I think in this case for example the real problem is that
+> skb_copy_bits is failing. Lets make this call site handle a generic
+> failure instead of explicitily checking readability.
+>
+> Probably something similar should happen in all the other callers. I
+> think the call site should detect some skb helper failing, not
+> checking explicitly for readability.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Agreed. The other TLS paths already check skb helper errors
+(tls_rx_msg_size() checks skb_copy_bits() and decrypt_skb_update()
+checks skb_to_sgvec()), and the real gap in tls_strp.c is the
+unchecked WARN_ON_ONCE(skb_copy_bits(...)) calls.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] selftests: drv-net: hardcoded UDMABUF_CREATE breaks non-
-  generic arches
-- [Low] In run_rx_tls()
-  (tools/testing/selftests/drivers/net/hw/devmem_lib.py), the assertion…
-- [Low] selftests: drv-net: devmem: check_rx_tls() missing
-  ksft_disruptive decorator
-
---
-
-selftests: drv-net: devmem: test unreadable kTLS RX
-
-This adds a devmem.py test that queues unreadable devmem fragments on a
-TCP socket, then installs TLS_RX on that socket. It checks that the first
-recv() fails with EFAULT. The devmem RX queue is bound directly from
-Python so that the test owns the TCP socket.
-
-> diff --git a/tools/testing/selftests/drivers/net/hw/devmem_lib.py b/tools/testing/selftests/drivers/net/hw/devmem_lib.py
-> index 71b916c161969..75199a01ca3fc 100644
-> --- a/tools/testing/selftests/drivers/net/hw/devmem_lib.py
-> +++ b/tools/testing/selftests/drivers/net/hw/devmem_lib.py
-
-[ ... ]
-
-> @@ -314,3 +320,203 @@ def run_rx_hds(cfg):
-
-[ ... ]
-
-> +def run_rx_tls(cfg):
-> +    """Verify kTLS RX rejects queued unreadable devmem skbs with EFAULT."""
-
-[ ... ]
-
-> +        try:
-> +            conn.setsockopt(SOL_TLS, TLS_RX, crypto_info)
-> +        except OSError as e:
-> +            if e.errno in (errno.ENOENT, errno.EOPNOTSUPP):
-> +                raise KsftSkipEx("TLS_CIPHER_AES_GCM_128 unavailable") from e
-> +            raise
-> +
-> +        with ksft_raises(OSError) as cm:
-> +            conn.recv(64)
-> +        ksft_eq(cm.exception.errno, errno.EFAULT)
-> +        ksft_eq(conn.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR), 0)
-
-[Severity: Low]
-Can this SO_ERROR check in run_rx_tls() ever fail?
-
-When TLS_RX is armed while the unreadable devmem skb is queued, the
-parser is aborted in tls_strp_copyin():
-
-net/tls/tls_strp.c:tls_strp_copyin() {
-    ...
-	if (unlikely(!skb_frags_readable(in_skb))) {
-		tls_strp_abort_strp(strp, -EFAULT);
-		desc->error = -EFAULT;
-		return 0;
-	}
-    ...
-}
-
-tls_strp_abort_strp() sets strp->stopped and reports the error to user
-space only through sk->sk_err.
-
-The recv(64) then goes through tls_sw_recvmsg()->tls_rx_rec_wait() with
-has_copied false, so it returns sock_error(sk):
-
-net/tls/tls_sw.c:tls_rx_rec_wait() {
-    ...
-		if (sk->sk_err) {
-			if (has_copied)
-				return -READ_ONCE(sk->sk_err);
-			return sock_error(sk);
-		}
-    ...
-}
-
-sock_error() does xchg(&sk->sk_err, 0). By the time
-getsockopt(SO_ERROR) runs, sk_err has already been cleared. SO_ERROR
-then falls back to sk_err_soft, which is also 0 for this flow. The check
-reads 0 no matter what the kernel did.
-
-The assertion looks like it backs up the "rejects the record cleanly"
-wording in the commit message. It doesn't say anything about the state
-of the socket after the error, though. For example, the strparser stays
-stopped for good.
-
-Would it make more sense to check that SO_ERROR == EFAULT before the
-recv(), to show that the error was latched during setsockopt(TLS_RX)?
-Another option is to check how a second recv() behaves. If neither is
-wanted, could this line be dropped? The main EFAULT check above is still
-meaningful.
-
-> +        conn.close()
-
-[ ... ]
-
-> @@ -314,3 +320,203 @@ def run_rx_hds(cfg):
->              cmd(f"dd if=/dev/zero bs={size} count=1 2>/dev/null | "
->                  f"{socat}", host=cfg.remote, shell=True)
->          ksft_eq(ncdevmem.ret, 0, f"HDS failed for payload size {size}")
-> +
-> +
-> +SOL_TLS = 282
-> +TLS_RX = 2
-> +TLS_1_2_VERSION = 0x0303
-> +TLS_CIPHER_AES_GCM_128 = 51
-> +TCP_ULP = 31
-> +UDMABUF_FLAGS_CLOEXEC = 0x01
-> +UDMABUF_CREATE = 0x40187542
-> +NUM_DEVMEM_PAGES = 16000
-> +
-> +
-> +class _Udmabuf:
-> +    """Small udmabuf wrapper for Python socket protocol tests."""
-> +
-> +    def __init__(self, size=None):
-> +        if size is None:
-> +            size = os.sysconf("SC_PAGE_SIZE") * NUM_DEVMEM_PAGES
-> +        self.size = size
-> +        self.dmabuf_fd = -1
-> +        self.devfd = -1
-> +        self.memfd = -1
-> +        try:
-> +            self.memfd = os.memfd_create("devmem-test", os.MFD_ALLOW_SEALING)
-> +            os.ftruncate(self.memfd, size)
-> +            fcntl.fcntl(self.memfd, fcntl.F_ADD_SEALS, fcntl.F_SEAL_SHRINK)
-> +            try:
-> +                self.devfd = os.open("/dev/udmabuf", os.O_RDONLY)
-> +            except OSError as e:
-> +                if e.errno in (errno.ENOENT, errno.ENODEV, errno.EACCES):
-> +                    raise KsftSkipEx(f"/dev/udmabuf unavailable: {e}") from e
-> +                raise
-> +            req = bytearray(struct.pack("IIQQ", self.memfd,
-> +                                        UDMABUF_FLAGS_CLOEXEC, 0, size))
-> +            self.dmabuf_fd = fcntl.ioctl(self.devfd, UDMABUF_CREATE, req)
-> +        except BaseException:
-> +            self.close()
-> +            raise
-> +
-> +    def close(self):
-> +        """Close file descriptors."""
-> +        for attr in ("dmabuf_fd", "devfd", "memfd"):
-> +            fd = getattr(self, attr, -1)
-> +            if fd >= 0:
-> +                os.close(fd)
-> +                setattr(self, attr, -1)
-> +
-> +
-> +def _restore_hds(ethnl, ifindex, orig_split, has_thresh, orig_thresh):
-> +    req = {'header': {'dev-index': ifindex}, 'tcp-data-split': 'unknown'}
-> +    if has_thresh:
-> +        req['hds-thresh'] = orig_thresh
-> +    ethnl.rings_set(req)
-> +    cur = ethnl.rings_get({'header': {'dev-index': ifindex}})
-> +    if cur.get('tcp-data-split') != orig_split:
-> +        ethnl.rings_set({'header': {'dev-index': ifindex},
-> +                         'tcp-data-split': orig_split})
-> +
-> +
-> +def _setup_devmem_rx_queue(cfg):
-> +    """Isolate and bind one devmem RX queue; return its queue ID."""
-> +    require_devmem(cfg)
-> +    ethnl = EthtoolFamily()
-> +    channels = ethnl.channels_get({'header': {'dev-index': cfg.ifindex}})
-> +    qcnt = channels.get('rx-count', 0) + channels.get('combined-count', 0)
-> +    if qcnt < 2:
-> +        raise KsftSkipEx("Test requires at least 2 RX queues")
-> +
-> +    rxq = qcnt - 1
-> +    ubuf = _Udmabuf()
-> +    defer(ubuf.close)
-> +
-> +    rings = ethnl.rings_get({'header': {'dev-index': cfg.ifindex}})
-> +    orig_split = rings.get('tcp-data-split', 'unknown')
-> +    has_thresh = 'hds-thresh' in rings
-> +    orig_thresh = rings.get('hds-thresh', 0)
-> +    req = {'header': {'dev-index': cfg.ifindex}, 'tcp-data-split': 'enabled'}
-
-[Severity: Low]
-Should check_rx_tls() be marked @ksft_disruptive, like check_rx(),
-check_tx() and check_tx_chunks() in this file?
-
-run_rx_tls() calls _setup_devmem_rx_queue(), which changes the NIC
-configuration in several ways:
-
-- it flips tcp-data-split and hds-thresh through ethnl.rings_set(),
-  and restores them again in _restore_hds()
-- it rewrites the RSS indirection table with ethtool -X
-- it binds a devmem RX queue
-
-Some devmem capable drivers bounce the interface on a ring change.
-bnxt_set_ringparam() calls bnxt_close_nic() and bnxt_open_nic() when
-the device is running. gve does something similar through
-gve_adjust_config(). Either way NETIF can go down briefly.
-
-drivers/net/README.rst says tests that may disconnect NETIF must be
-annotated with @ksft_disruptive, so that runs with DISRUPTIVE=False on
-single-interface hosts skip them. As written, this test still runs in
-that mode. It can drop the connection the harness relies on to reach
-the remote.
-
-> +    if has_thresh:
-> +        req['hds-thresh'] = 0
-> +    ethnl.rings_set(req)
-> +    defer(_restore_hds, ethnl, cfg.ifindex, orig_split, has_thresh,
-> +          orig_thresh)
-> +
-> +    ethtool(f"-X {cfg.ifname} equal {rxq}")
-> +    defer(ethtool, f"-X {cfg.ifname} default")
-> +
-> +    netdevnl = NetdevFamily()
-> +    netdevnl.bind_rx({
-> +        "ifindex": cfg.ifindex,
-> +        "fd": ubuf.dmabuf_fd,
-> +        "queues": [{"type": "rx", "id": rxq}],
-> +    })
-> +    defer(netdevnl.close)
-> +    return rxq
-> +
-> +
-> +def _steer_tcp_flow(cfg, port, rxq, src_port):
-> +    proto = f"tcp{cfg.addr_ipver}"
-> +    spec5 = (f"flow-type {proto} src-ip {cfg.remote_addr} dst-ip {cfg.addr} "
-> +             f"src-port {src_port} dst-port {port} queue {rxq}")
-> +    spec3 = (f"flow-type {proto} dst-ip {cfg.addr} dst-port {port} "
-> +             f"queue {rxq}")
-> +    try:
-> +        out = ethtool(f"-N {cfg.ifname} {spec5}").stdout
-> +    except CmdExitFailure:
-> +        out = ethtool(f"-N {cfg.ifname} {spec3}").stdout
-> +    rule_id = int(re.search(r"ID (\d+)", out).group(1))
-> +    defer(ethtool, f"-N {cfg.ifname} delete {rule_id}")
-> +    return rule_id
-> +
-> +
-> +def _remote_py(cfg, script, bg=False):
-> +    cfg.require_cmd("python3", local=False, remote=True)
-> +    b64 = base64.b64encode(script.encode("utf-8")).decode("ascii")
-> +    py_cmd = f"python3 -c 'import base64; exec(base64.b64decode(\"{b64}\"))'"
-> +    if bg:
-> +        return bkg(py_cmd, host=cfg.remote, exit_wait=True)
-> +    return cmd(py_cmd, host=cfg.remote)
-> +
-> +
-> +def _listen_tcp(cfg, port):
-> +    af = socket.AF_INET6 if cfg.addr_ipver == "6" else socket.AF_INET
-> +    srv = socket.socket(af, socket.SOCK_STREAM)
-> +    defer(srv.close)
-> +    srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-> +    srv.settimeout(5.0)
-> +    srv.bind((cfg.addr, port))
-> +    srv.listen(1)
-> +    return srv, af
-> +
-> +
-> +def _tcp_inq(sock):
-> +    buf = fcntl.ioctl(sock.fileno(), termios.FIONREAD, b"\x00\x00\x00\x00")
-> +    return struct.unpack("i", buf)[0]
-> +
-> +
-> +def run_rx_tls(cfg):
-> +    """Verify kTLS RX rejects queued unreadable devmem skbs with EFAULT."""
-> +    rxq = _setup_devmem_rx_queue(cfg)
-> +    port = rand_port()
-> +    srv, af = _listen_tcp(cfg, port)
-> +
-> +    sender_script = f"""
-> +import socket
-> +s = socket.socket({int(af)}, socket.SOCK_STREAM)
-> +s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-> +s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-> +s.bind(("{cfg.remote_addr}", 0))
-> +s.connect(("{cfg.addr}", {port}))
-> +s.sendall(b"\\x17\\x03\\x03\\x00\\x20" + (b"\\x05" * 8))
-> +s.recv(1)
-> +s.sendall(b"\\x11" * 24)
-> +try:
-> +    s.recv(1)
-> +except OSError:
-> +    pass
-> +s.close()
-> +"""
-> +    with _remote_py(cfg, sender_script, bg=True):
-> +        conn, peer = srv.accept()
-> +        defer(conn.close)
-> +        conn.settimeout(5.0)
-> +
-> +        ksft_busy_wait(lambda: _tcp_inq(conn) >= 13, deadline=5,
-> +                       comment="Timed out waiting for TLS header")
-> +        ksft_eq(len(conn.recv(13, socket.MSG_PEEK)), 13)
-> +
-> +        _steer_tcp_flow(cfg, port, rxq, peer[1])
-> +        conn.sendall(b"G")
-> +
-> +        ksft_busy_wait(lambda: _tcp_inq(conn) >= 37, deadline=5,
-> +                       comment="Timed out waiting for devmem TLS payload")
-> +        ksft_eq(_tcp_inq(conn), 37)
-> +
-> +        try:
-> +            conn.setsockopt(socket.IPPROTO_TCP, TCP_ULP, b"tls\x00")
-> +        except OSError as e:
-> +            if e.errno in (errno.ENOENT, errno.EOPNOTSUPP):
-> +                raise KsftSkipEx("TLS ULP is not available") from e
-> +            raise
-> +
-> +        crypto_info = struct.pack("=HH8s16s4s8s",
-> +                                  TLS_1_2_VERSION,
-> +                                  TLS_CIPHER_AES_GCM_128,
-> +                                  b"\x01" * 8,
-> +                                  b"\x02" * 16,
-> +                                  b"\x03" * 4,
-> +                                  b"\x04" * 8)
-> +        try:
-> +            conn.setsockopt(SOL_TLS, TLS_RX, crypto_info)
-> +        except OSError as e:
-> +            if e.errno in (errno.ENOENT, errno.EOPNOTSUPP):
-> +                raise KsftSkipEx("TLS_CIPHER_AES_GCM_128 unavailable") from e
-> +            raise
-> +
-> +        with ksft_raises(OSError) as cm:
-> +            conn.recv(64)
-> +        ksft_eq(cm.exception.errno, errno.EFAULT)
-> +        ksft_eq(conn.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR), 0)
-> +        conn.close()
-
-[Severity: Medium]
-Will this ioctl number work on all architectures?
-
-UDMABUF_CREATE is hardcoded here with the asm-generic _IOW() encoding.
-The uapi header defines it as _IOW('u', 0x42, struct udmabuf_create).
-The direction bits of that macro depend on the architecture.
-
-On powerpc, mips, sparc and alpha, _IOC_WRITE is 4U and _IOC_DIRSHIFT
-is 29. On parisc, _IOC_WRITE is 2U. On all of these the kernel's value
-is 0x80187542, not 0x40187542.
-
-udmabuf_ioctl() switches on the kernel-compiled UDMABUF_CREATE and
-returns -ENOTTY for anything else. So _Udmabuf.__init__() fails with
-OSError(ENOTTY) on every run on those architectures.
-
-The skip handling does not cover this case. Only the os.open() of
-/dev/udmabuf is turned into KsftSkipEx. ncdevmem is built against the
-real linux/udmabuf.h, so require_devmem() succeeds before we get here.
-The result is a hard failure on otherwise working setups, for example
-ppc64le with a devmem capable NIC. The next patch in the series also
-uses _Udmabuf(), so it has the same problem.
-
-Could the request number be derived from the per-arch _IOC layout,
-for example keyed on platform.machine(), instead of using a fixed
-constant? Or is there a better way to get the value from the real
-header?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796329894.git.tavip%40google.com
+In v2 I'll drop the explicit !skb_frags_readable() checks and instead
+check skb_copy_bits() in tls_strp_skb_copy() and
+tls_strp_copyin_frag(), aborting the strparser and propagating the
+error (rather than turning it into -ENOMEM).
