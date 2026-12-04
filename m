@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366978;
-	b=y+EXrjoPt/gZzAVR9+Z5m9z+JkiAuelX6VbYkwGSVvPKXg4yu8QG6u74dc85EXWo51vx
-	 ofYu032ZeGHNqaruNM+/uIS9paQinnbz7VO6UnW31dVvk0Z5frm91SGEGjgXeWSRAVS4G
-	 zIUof83t840Ahc3izHNN3GLY9Nc2aJBxQp2Ecj2KOVdNhFtBZAYbUmgjoyhRDwqqlN4Ce
-	 K7mXK61OPG8Ck/gtk2d4FthBGezwJlQeSdRm/bIDnFG1qUkW149h8FBnsV2fSIWEbNHm/
-	 RtIxy1kzsTt7zhHy9rCRD7AWmhdp0Z4+VF8bT6UEy7GR0XEPowvZ2C/j7iDjmSKB21Q==
+	t=1796367427;
+	b=HOer7IO6DDILRfxvk3n/yp4hF4kxwx8LiUp6xhOTbv/FKb6jB7TS7cV3GW1/YAkMxeNj
+	 Yadql6NvaWiFYFXhz9pqOP/l6LlRRTqI1Nyq988GV2qPXT3ZWGV5tyGatcJyGFzxJ9c5q
+	 PJ4t1/j6E9LWmzEdaLYbqvYk/cMgpNNYW5AIRGg8rvbKCbnFPnhZz9ZJRX7U7ZWyVxRux
+	 V5Uv2Su/O5DjWAdd6CQQwkbN8EfyyPjwtabM41+BLOAUeYYziDyNtY/KzF+A75KxC2T79
+	 zI5V1PBV2mecG5F84Z6UAvme8zcaDA1/YGJqvkNVzBzs17+OD1aBOtNqwggVxEazB0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366978;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mWgOF1RmDuD9QWCicwYjd2zI0ye5UP/uyWRGMmTNmJE=;
-	b=APswKaohmCY2F0BbQkFVrk/ckQ3JBb7qdC6TzAEyrIbKK1cCiaQHgY4xMiZn3QQH+wVk
-	 rasMwCdnG5L0yK3IFHus37Ytb8kRDBiLZS38UvwmdqquOb3W5q35i0iFrwXa8nFVmLgqM
-	 sjsJFvZo37Qwg4nBuHBHi3i8swaSz/4+2XwffJkHZhG6em9C8srloGEw2mGNXEl2RNC1b
-	 Wvq0FGS5HzbQ8lOHJP/jBz2RHyY7t5F2eDFRewCBd/rEsoGlLIri4LkeLGPRC/mrs5Zgn
-	 rXhdhGp/6DOIyGa0sRMozDT1J9M2dOyz3vUjz4i/D+dKXuSS2kJpjajMElXEz7Deqsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796367427;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YCw2zcrSdpkQFQUEYPPilJy14G6RYDQLIadoRaEZUe4=;
+	b=NJxygwJ5aWCDQ14eUtO9vAKOPDvB/qoM1LOcJBt6UbLF4XPNwfX1z9WtXjTmnEV68Y0g
+	 R7YvTp4SyOcRDCtcsokoDusXj3XtbXqibVT0qTmvtg99j93P9Pp/cA5hoo3VlTd/FRHhF
+	 O5XJotQTT1ID6jdr0XIxUPz2cP/HbbCzrfkLR6i3WeCW7ruCgEQc6g3inD3TdkkMM4les
+	 bXaitMgF4zp/VUZOHoXMy/Tf6LYXNyc5HI6TgJAKcO/55fbTf1e817mEFor8tQCCDggOl
+	 eQn6m9a6LhioxQcm/jF2X4DHX4e0jqcIQcvX4lfTwvK0ttjkdlPm41CXC5lg0jzwiKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=1g4.org;
-	spf=pass smtp.mailfrom=1g4.org;
-	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=G7aThqcx;
-	arc=none smtp.remote-ip=185.70.43.17
-Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rmJ0iBy3;
+	arc=none smtp.remote-ip=95.215.58.193
+Received: from mta1.migadu.com (out-193.mta1.migadu.com [95.215.58.193])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4342606A322
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 06:49:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4342606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 309CA606A32C
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 06:57:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 309CA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=G7aThqcx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
-	s=protonmail; t=1796366975; x=1796626175;
-	bh=mWgOF1RmDuD9QWCicwYjd2zI0ye5UP/uyWRGMmTNmJE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=G7aThqcxZevBPkKgaBB/hhMqHejpdp6U6knWaooI+E5Whf06L7cBIYy/EZZJ83Cq8
-	 nsawHosXUum1UQTGkXcrOWpeQyW4YtwKKTUqYwp+9TpKENhd8jXhl6det56y/P6zXt
-	 O0gHWo3WfckrYAaQecb+HNOd+42Te7xjxUGa++D6ITbjA0AG517wUw4R8Ni38pm/NM
-	 Jglwz7NGjOHuLcPyddXkAswewP6mKXGkc0oBScA1jOErFWbyfoOVAG7hiLKi8vjESK
-	 aAYxnEwa/lUo/fPPxELWI5RKc0AKdv5C5r2fffiHmniMC9UKocotPAQOkf+vWxzhom
-	 Gls2GSeewPD1g==
-Date: Fri, 04 Dec 2026 06:49:32 +0000
-To: netdev-bot+sinfo@kernel.org
-From: Paul Moses <p@1g4.org>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com, kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, martin.lau@kernel.org, kuifeng@meta.com, Alexei Starovoitov <ast@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH net v2] tcp: Skip congestion control updates for the same instance
-Message-ID: <bLP1Wf39iCbr7qojSmxLVPMZ3f_gVM18NMbCCC4o1pEpcAxhGptWg3hOaDZE0TuItDdsysv1cjFPS1vMQnht5rDfADViIf6AAabgwykKavM=@1g4.org>
-In-Reply-To: <179636681177.3305.6291918735910856287@kernel.org>
-References: <20261204064347.1236840-1-p@1g4.org> <179636681177.3305.6291918735910856287@kernel.org>
-Feedback-ID: 8253658:user:proton
-X-Pm-Message-ID: 2bf161da7abb53b86a7e260bc1384ce88026c7dc
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rmJ0iBy3
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=H4g61ryDlFM2nx3QEmxhZwa5lyGH9U1RJUJ/svrwgEs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796367424; v=1; x=1796972224;
+ b=rmJ0iBy3WMzkTAaNtU06+NHzYiDPCf1e4NBOYMbOIhdH9SAqIs2CDM0xBZIvDY4ek9RIaa/p
+ dZpELHdUdlU+HZfddSUDSH/kBYUeAAhRa/uXO0jNvLFndUOCuSB6j6+XFzN5ObXP2PgGooZTuUb
+ 69abGphlDgtfWbvV5iYlWqRQ=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id dafa76d8770a6c11;
+	Fri, 04 Dec 2026 06:57:04 +0000
+X-Mizu-Trace-ID: dafa76d8770a6c11
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: yangtiezhu@loongson.cn
+Cc: chenhuacai@kernel.org,
+	hengqi.chen@gmail.com,
+	loongarch@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	George Guo <guodongtai@kylinos.cn>
+Subject: Re: [PATCH v1 0/4] LoongArch: BPF: Support instructions array, indirect jumps and calls
+Date: Thu,  3 Dec 2026 22:56:54 -0800
+Message-ID: <20261204065654.13835-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261123043907.20225-1-yangtiezhu@loongson.cn>
+References: <20261123043907.20225-1-yangtiezhu@loongson.cn>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,30 +70,58 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Friday, December 4th, 2026 at 12:46 AM, netdev-bot+sinfo@kernel.org <net=
-dev-bot+sinfo@kernel.org> wrote:
+On 2026/11/23 12:39, Tiezhu Yang wrote:
+> Tested with the series of BPF selftests, here are the test results:
+>
+> $ sudo ./test_progs -t bpf_insn_array | tail -1
+> Summary: 1/20 PASSED, 0 SKIPPED, 0/0 FAILED
+>
+> $ sudo ./test_progs-cpuv4 -t gotox | tail -1
+> Summary: 2/14 PASSED, 0 SKIPPED, 0/0 FAILED
+>
+> $ sudo ./test_progs -t callx | tail -1
+> Summary: 6/89 PASSED, 6 SKIPPED, 0/0 FAILED
 
-> Hi!
->=20
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->=20
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->=20
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->=20
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
->=20
+Tested the whole series on Loongson-3C6000. These tests are skipped on
+LoongArch upstream, so I added LoongArch to the arch checks in
+bpf_insn_array.c, callx_func_ptr_map.c, callx_rodata_lskel.c,
+verifier_callx.c, verifier_callx_rodata.c and verifier_gotox.c locally:
 
-Found while auditing/modifying tcp cong.
+  $ sudo ./test_progs -t bpf_insn_array | tail -1
+  Summary: 1/20 PASSED, 0 SKIPPED, 0/0 FAILED
+
+  $ sudo ./test_progs-cpuv4 -t gotox | tail -1
+  Summary: 2/47 PASSED, 0 SKIPPED, 0/0 FAILED
+
+  $ sudo ./test_progs -t jit_insns,jit_insns_blinded | tail -1
+  Summary: 2/47 PASSED, 0 SKIPPED, 0/0 FAILED
+
+With CONFIG_ARCH_STRICT_ALIGN=n:
+
+  $ sudo ./test_progs -t callx | tail -1
+  Summary: 4/77 PASSED, 0 SKIPPED, 0/0 FAILED
+
+With CONFIG_ARCH_STRICT_ALIGN=y:
+
+  $ sudo ./test_progs -t callx | tail -1
+  Summary: 3/76 PASSED, 0 SKIPPED, 1/1 FAILED
+
+The only failure with CONFIG_ARCH_STRICT_ALIGN=y is
+verifier_callx_rodata/callx_rodata_misaligned_read, and it is not
+related to this series. HAVE_EFFICIENT_UNALIGNED_ACCESS is not set
+then, so the verifier checks alignment strictly. The program is still
+rejected as expected, but by the alignment check first:
+
+  misaligned value access off 352+4 size 8
+
+instead of the message the test looks for:
+
+  read of 8 bytes at offset
+
+Reviewed-by: George Guo <guodongtai@kylinos.cn>
+Tested-by: George Guo <guodongtai@kylinos.cn>
+
+Thanks,
+George
