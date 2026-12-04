@@ -1,61 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366813;
-	b=op0C95ZdrGgJdlSYwjHEMMf1VC8+bRPshLa+Advl9Cfw43tyRivQuBvD8pvtgIR4QT5/
-	 Sduo4Aqzzddyc1dVcd84tFsJQHoFWr9AyDTud6gyS2ms6vvggEhG1zSWE/qY5s3Ywm2CP
-	 d3VKIs09eejnbvXVdjL1pRZ5VEtBBVpmilcWXry82MOXpbotXHs+amowt4Jg8gzwy5Qgl
-	 Th8IkW+67FDMdhuQ9Rt4z3I424DBUUZvxcjU6CEs0FlxoDhPic0C4SYCmyGrOuusUmxpE
-	 8iRM+bo/GcB050IqgLqALJ/mZ3lFgPzFqZZYX0xVMSAj/49c57EcKATSZ1TQMa7D5Ag==
+	t=1796366978;
+	b=y+EXrjoPt/gZzAVR9+Z5m9z+JkiAuelX6VbYkwGSVvPKXg4yu8QG6u74dc85EXWo51vx
+	 ofYu032ZeGHNqaruNM+/uIS9paQinnbz7VO6UnW31dVvk0Z5frm91SGEGjgXeWSRAVS4G
+	 zIUof83t840Ahc3izHNN3GLY9Nc2aJBxQp2Ecj2KOVdNhFtBZAYbUmgjoyhRDwqqlN4Ce
+	 K7mXK61OPG8Ck/gtk2d4FthBGezwJlQeSdRm/bIDnFG1qUkW149h8FBnsV2fSIWEbNHm/
+	 RtIxy1kzsTt7zhHy9rCRD7AWmhdp0Z4+VF8bT6UEy7GR0XEPowvZ2C/j7iDjmSKB21Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366813;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=NxuMnG/uoFAX5WFUJw/2E2gtslS7GYInPqsN1prCk0edl+tBEuSg2FlXfVEajsT3Pu6i
-	 N47rbpoC/uz4yP0wnKmr8M7Yz6dnMudEcx7H+NcDFn/ubRqmbaZWr/p39VcIQAk637AQ+
-	 991008YAEtuVGOtC4wM2UT2N2d/tQHWDAmykNe/e5Gvryul/i/4z/kx7j9Nk4JvJvb0ty
-	 XRgQTG0aioDsOmqvfYajKX0b79KU6mCzLy07FggVRxicHHIR1Au2DTHbsEH+bHKggl3gB
-	 4e4IiBZFXBmlxJ6UzyRSNnGNbuL+0ypiQPFFyE4UQdmQ4JpKYPNpasfGWCbkgIZVPXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366978;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mWgOF1RmDuD9QWCicwYjd2zI0ye5UP/uyWRGMmTNmJE=;
+	b=APswKaohmCY2F0BbQkFVrk/ckQ3JBb7qdC6TzAEyrIbKK1cCiaQHgY4xMiZn3QQH+wVk
+	 rasMwCdnG5L0yK3IFHus37Ytb8kRDBiLZS38UvwmdqquOb3W5q35i0iFrwXa8nFVmLgqM
+	 sjsJFvZo37Qwg4nBuHBHi3i8swaSz/4+2XwffJkHZhG6em9C8srloGEw2mGNXEl2RNC1b
+	 Wvq0FGS5HzbQ8lOHJP/jBz2RHyY7t5F2eDFRewCBd/rEsoGlLIri4LkeLGPRC/mrs5Zgn
+	 rXhdhGp/6DOIyGa0sRMozDT1J9M2dOyz3vUjz4i/D+dKXuSS2kJpjajMElXEz7Deqsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ePfeK/c1";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=1g4.org;
+	spf=pass smtp.mailfrom=1g4.org;
+	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=G7aThqcx;
+	arc=none smtp.remote-ip=185.70.43.17
+Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8956B606A322;
-	Fri,  4 Dec 2026 06:46:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4342606A322
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 06:49:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4342606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePfeK/c1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4241F1F000CE;
-	Fri,  4 Dec 2026 06:46:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796366813;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ePfeK/c1EmtVqBDTQp3WAU3ykOhjgx4SE4PvfbaTHeezNLLP+aPjF44nNHXThQ7QK
-	 a0fvMIsakve/HhMAvrYoYxvV9NpiZE6Okm/Mqtz8iXyjHPwpO1NM0HIDpu12rn9Zd0
-	 s/zKTSvNfTwbHpvblxBMWZO2jwEN3gV2NfrT1H4Luc2pqIpffOlA3Sj+niHb7U/XYy
-	 jjuLyIyCqG2lHtzyw5Uw7fc9cfxX3dE1fKsZiPTRFsdHLRNrrdx3aCK5hfwFPaJZiA
-	 5cZ+2sB/aGQ2d9N6Y0/eUgL3C4z1I05krksvUpe1p2ETLQPdcBl1aoZFZHeRWNu4ZX
-	 kZZNp/GEODQ1g==
-From: netdev-bot+sinfo@kernel.org
-To: Paul Moses <p@1g4.org>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, edumazet@kernel.org,
- ncardwell@google.com, kuniyu@google.com, davem@davemloft.net, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- martin.lau@kernel.org, kuifeng@meta.com, Alexei Starovoitov <ast@kernel.org>,
- stable@vger.kernel.org
-Subject: 
- Re: [PATCH net v2] tcp: Skip congestion control updates for the same instance
-Date: Fri, 04 Dec 2026 06:46:51 +0000
-Message-ID: <179636681177.3305.6291918735910856287@kernel.org>
-In-Reply-To: <20261204064347.1236840-1-p@1g4.org>
-References: <20261204064347.1236840-1-p@1g4.org>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=G7aThqcx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
+	s=protonmail; t=1796366975; x=1796626175;
+	bh=mWgOF1RmDuD9QWCicwYjd2zI0ye5UP/uyWRGMmTNmJE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=G7aThqcxZevBPkKgaBB/hhMqHejpdp6U6knWaooI+E5Whf06L7cBIYy/EZZJ83Cq8
+	 nsawHosXUum1UQTGkXcrOWpeQyW4YtwKKTUqYwp+9TpKENhd8jXhl6det56y/P6zXt
+	 O0gHWo3WfckrYAaQecb+HNOd+42Te7xjxUGa++D6ITbjA0AG517wUw4R8Ni38pm/NM
+	 Jglwz7NGjOHuLcPyddXkAswewP6mKXGkc0oBScA1jOErFWbyfoOVAG7hiLKi8vjESK
+	 aAYxnEwa/lUo/fPPxELWI5RKc0AKdv5C5r2fffiHmniMC9UKocotPAQOkf+vWxzhom
+	 Gls2GSeewPD1g==
+Date: Fri, 04 Dec 2026 06:49:32 +0000
+To: netdev-bot+sinfo@kernel.org
+From: Paul Moses <p@1g4.org>
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com, kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, martin.lau@kernel.org, kuifeng@meta.com, Alexei Starovoitov <ast@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH net v2] tcp: Skip congestion control updates for the same instance
+Message-ID: <bLP1Wf39iCbr7qojSmxLVPMZ3f_gVM18NMbCCC4o1pEpcAxhGptWg3hOaDZE0TuItDdsysv1cjFPS1vMQnht5rDfADViIf6AAabgwykKavM=@1g4.org>
+In-Reply-To: <179636681177.3305.6291918735910856287@kernel.org>
+References: <20261204064347.1236840-1-p@1g4.org> <179636681177.3305.6291918735910856287@kernel.org>
+Feedback-ID: 8253658:user:proton
+X-Pm-Message-ID: 2bf161da7abb53b86a7e260bc1384ce88026c7dc
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -65,22 +64,30 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi!
+On Friday, December 4th, 2026 at 12:46 AM, netdev-bot+sinfo@kernel.org <net=
+dev-bot+sinfo@kernel.org> wrote:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+> Hi!
+>=20
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>=20
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>=20
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>=20
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
+>=20
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Found while auditing/modifying tcp cong.
