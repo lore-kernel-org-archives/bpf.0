@@ -1,107 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393947;
-	b=S0gjHFrn0o7yWr5BKDr60jfeSGrMRGjCDfbmazMQT2NLpy7i7jJyxxhfVs8KEXvm/qTB
-	 RH/iGe/brr49enyA3x6+k9bhgvvAxBGni40pSzZL9CQ7q6zMtQ/cYb/ISsvhY8ZL8hn6p
-	 6BXDGsAlotIXLIJewENWM0WoH4wI60owbwXOFpHpCLO16dKMAAlg4qW5Q6GfORRWuzFgM
-	 2vJNZiUHtDZnKaJ0YkYXVDah+F+M3bTRdjB61mgvzy6uMjTKCEuMksSsdh+mgN8gwyPil
-	 EZkpJDuy2BkJytFwmYk82hMpWRQTuhXR3nWE/HWIyPaHVgwUOK1A1d5UM211ZX43DJw==
+	t=1796394045;
+	b=gHrh0TEs9n24yidu2Fnw/kQGzu9eu2xr9l5nkqxrlh87yWhbaha3HNoiXZLgZPJ3LSHr
+	 TIkwfGxAw4JEEdIjaM0iTOeEwzzfOyNj5eCFSOmiup2pDYm0xx8KZocLPr2hYWd9ZI4eg
+	 RiT2u09FSIVrwdWnRzhn1f3wJzoPoJO4uu3gW/edUdd3/M8mfAPgfNxfLNWmtLRIX3pcL
+	 K2XaGCUrH5xIOTL4s/Ei6T3UzPm3Nly9ptMS2sQ0TIKBaGflMQ6hBpQFTpUvL78sW2yDv
+	 RIqlHP7Ra62umJXHe0HxjHYMAAZAkZXZIXAKJahQ+m+JpF5ZP69G+u50CE7RBwD3dMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393947;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sEvQKqYs7/4uCVbMQ9qEmjEtrxQ91k/h7PNK+Isj0HY=;
-	b=WOfPoX4x4Q3at0QIq+JBhcTm33j0c8cuCPW6LhGZUbhBX4qL+dICwXdbGlD3bWXJER1v
-	 HPwwwEpA1e5Ov3yeMdIHVRb5ZhUr7IxjhrYkh0t6TTEbnZLylZl+LXUP+OqodumDKuMID
-	 2/fem+3Ujx58fBnyn3VNGFpwh1DcBzuR33jS78TtZuZoH9cIAtVkK6y05ge0MqI0+xXn9
-	 o/ye5Cqh6XuZP+Q55gPVcYabFSY4kCbZ1jeB47sggjz2vBJQbOns3d/LwF0LOQp8XQ9S9
-	 Z6LNYvaM6uxlu0dy2zdvasTdGfalzeTPxZmcw1zM3MwImtjyzburH4uinTXJo5bgRDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394045;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=TkWbHiQGmULa41vijPyVnPZkiPR1odfzT0jFKEEkTz4=;
+	b=VH/EGkHTkypChtEES23HATFvF0jQ9cdr8f86XQr/fqxrbz7mI+XL5iBvUheu1vnnd5cu
+	 VysV786rwv+kUu+C1gGnC1jDdHoMpzKdfyShOyhCy6gVZg4PSY4jREveoBbDU/T9U48KG
+	 AtNoV9IVKTndZm9erxAx7W/ri0T6Few2HeJZcZVPI+SzFjPzYVXxA4yNL1+kxwAHe1D3b
+	 G8aT5D668WtbtHLmYKU5hZ5HQoG1bZrmyp+lVI3S0I/RjdHuXubPh30WEKB4x6ISmxgAe
+	 HfpdOehfdrP0MFEsmS/sL8bx/bd8TG5NLNIHRycf9nhlqZ/SXhVrmJa2whvOuKnOnOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vaHQtzGE;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AyWMg9uX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 467A0606A32F
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 14:19:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 467A0606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3253A606A322;
+	Fri,  4 Dec 2026 14:20:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vaHQtzGE
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb606491faso4558925e9.3
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 06:19:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796393946; x=1796998746; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sEvQKqYs7/4uCVbMQ9qEmjEtrxQ91k/h7PNK+Isj0HY=;
-        b=vaHQtzGEoB14HFqp35yNNBi54ODSRn/sucqHvRFMDjb8mtpurO8cUt/03Y2MCKHQjw
-         k5ctiKOjH2ReWbrwc8A8UZKu2aCP/cP5LcwMFULXgi/Ltp4ZpArXaFCRYthWEHfzsi2I
-         FAjEZjnapKiBq9VjDAyEMEiXGaqRDpvR2rIUQVxgKzMXyJp04OXRH32QLV/uoMKR2jOn
-         hVPLuJWnj1aJX9Wkz/ZM0XZ1nOd2P8TiJ2/h+em+mynAOwk0uUOD4BbDqUrBQC+ZPtwb
-         W9rDP3jsmJdAVzYM95j7mQWbXC5RU3wKOBzSkw21tqyUdxQJ3hBHuQO9FLEgmQ/qgRYG
-         4WdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796393946; x=1796998746;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sEvQKqYs7/4uCVbMQ9qEmjEtrxQ91k/h7PNK+Isj0HY=;
-        b=bPIM00AIWc2G2cdWkJlsh0IDwbPYOxva4sysHgSJYBIspzJ8EfbxH2owUx/wpruf9g
-         ANUU4QUn9/eozncyFlklo5fduw9Y8zO1WsfVyDt1hTJFIU7A8gJ274I+QZZG52DwDI8W
-         uSQWi2Mj6sPxn9G0egjYr4rOmw8vkfZAAD6t97CGoM6cvQBB21zhKnisDWZ4+fvPOmDp
-         z4x6wUpdLEEiVXXX1it0jOVo1ZR/5bSGpNc1SqZ0S/7peFNV4+M9rTU9LwlbSQQMk3/g
-         3udqxIQT5I2xVHEJXpvFsn1y41tlw7ISoOsN9lguAKeaEZpy5WPQFSeOb2ilRKtYMJCE
-         CVoQ==
-X-Forwarded-Encrypted: i=1; AL+hErEyLRFIJ2yX0W2VMeTDKWhl1Arh62jPA0utuk20qMq7WHYXECpW7uwVhSuzSgXR+VdS8iQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z990vWvJ2ad4YZZcSvd4t6vfHlgt+MGKNq9cSrCLxPkm9p7vCuT
-	VL487/sjdtZ5GrMEmQvKcIiVREn/iI8js/GhIdl323hWywpAryNRyHkB
-X-Gm-Gg: AZFdTZfieau85N5rYhHd/9FlP72EcXXd9qnOU8uyG/RbEUFye1Nxtdaw3HMnwYLQdrE
-	HCoBSAOti/NlExAToismxLlX0r8v1GDSTovOrXArz3lGg9GRCRKMYX4K9UownHpjmyZPrApDuYG
-	tnlf29jmN+V2Taq5m+G+cudRxyFi52LMg2cD70MqzZowTKx0CGQoh2z8EfiQ53wimzGCAD8liBr
-	bUfD4DP/pL8Wt1bA+l+ev7FGC62YLPFNL1BCB9fdpLxHYHFgsk80rZN25nVXi6kd0FRDyS2707w
-	SL4QXlkwY/PHF5m7b2lbF90SWrG84MbLYnYUTyzHAzfv1OVLis46gVztopA5M6VU5jU15yo/KPr
-	3fJy/gyWnpAe358l4z10LXSvJqHFez85TK66Uzvz/DUJWool1k8ImOM+c2XegVRZDqhTfBAlZv9
-	8AmNF5Vs8mZPF3L/UmpgIcu3cegglvFLxkhCH2XZg8TU+BzmFgvhdF8BOlS5amYK6S2G5YC6u7D
-	08R/foT189hj2DRWMdfLzMDkEdBQ8uJesk/5pNn1XiC2PbQ6r+B8yYjxNN26QeyDrWxtgFpdVOI
-	jwHTBfeZVJLPzSnRckCMSnzhFcG5F86vnpWt5rJL
-X-Received: by 2002:a05:600c:8888:b0:4a2:1612:6367 with SMTP id 5b1f17b1804b1-4bbeb8cdd71mr32404555e9.15.1796393945489;
-        Fri, 04 Dec 2026 06:19:05 -0800 (PST)
-Received: from runham-think.mpi-sp.org ([141.5.46.6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea29f9fesm54627025e9.10.2026.12.04.06.19.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:19:04 -0800 (PST)
-From: MahnurA <s.mahnur.a@gmail.com>
-To: alexei.starovoitov@gmail.com,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	bpf@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AyWMg9uX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 305241F000C2;
+	Fri,  4 Dec 2026 14:20:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796394044;
+	bh=TkWbHiQGmULa41vijPyVnPZkiPR1odfzT0jFKEEkTz4=;
+	h=From:To:Cc:Subject:Date;
+	b=AyWMg9uXAMyZFa7t27rFsrTtjALUvSOx2CXhamAJi6uIHRuDzLG5psgBCQ9qDAQKZ
+	 7W8dN0KSlyr3EDF05RJ+HSUJw/m2e0ouOjj/NNoeN89S3ZEB9y9sq+CzvH8Bk912IF
+	 JwWQyCr1YM+CBLDynvs7unqfM0zI/y0qQhDQD6Bk9SEfzKsvox9CXhz3aj1LCOanto
+	 t534aaeS2I6x6bIeba9TYW5TaO4Rh4UJYyK6IEq48oGIi7Edi3xuHk7XG3U2T0x9QY
+	 cD+6V9Ff8tKCdY+J984FvIn7Es/J4qVCTxaKc3aoIWw55lZGRKV/mNnZkC8ecSb9F0
+	 /JIGmkO9hMeyA==
+From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
+To: Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
 	netdev@vger.kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	john.fastabend@gmail.com,
-	jolsa@kernel.org,
-	martin.lau@linux.dev,
-	s.mahnur.a@gmail.com,
-	sdf@fomichev.me,
-	song@kernel.org,
-	yonghong.song@linux.dev
-Subject: Re: [BUG] KASAN: slab-use-after-free in bpf_skc_to_* via fexit on sk_common_release
-Date: Fri,  4 Dec 2026 15:19:02 +0100
-Message-ID: <20261204141902.605584-1-s.mahnur.a@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <DN92M6I4LTVS.G22ON77JZ6KQ@gmail.com>
-References: <DN92M6I4LTVS.G22ON77JZ6KQ@gmail.com>
+	bpf@vger.kernel.org
+Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	intel-wired-lan@lists.osuosl.org,
+	=?UTF-8?q?Cl=C3=A9ment=20Lecigne?= <clecigne@google.com>,
+	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Michal Kubiak <michal.kubiak@intel.com>
+Subject: [PATCH net v4 0/5] xsk: Keep the shared info of zero-copy buffers in kernel memory
+Date: Fri,  4 Dec 2026 15:20:20 +0100
+Message-ID: <20261204142030.626820-1-bjorn@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -111,106 +88,87 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri Aug 21, 2026 at 7:30 PM CEST, Andrii Nakryiko wrote:
-> +/* Functions that can free the socket that they take as an argument */
-> +static const char * const sk_free_funcs[] = {
-> +	"__sk_free",
-> +	"__vsock_release",
-> +	"dgram_close",
-> +	"l2tp_ip6_close",
-> +	"l2tp_ip_close",
-> +	"mctp_sk_close",
-> +	"pep_sock_close",
-> +	"ping_close",
-> +	"pn_sock_close",
-> +	"raw_close",
-> +	"rawv6_close",
-> +	"sctp_close",
-> +	"sk_common_release",
-> +	"sk_destruct",
-> +	"sk_free",
-> +	"sk_prot_free",
-> +	"sock_gen_put",
-> +	"udp_lib_close",
-> +	"unix_release_sock",
-> +};
-> +
-> +bool bpf_prog_args_freed(const struct bpf_prog *prog)
-> +{
-> +	enum bpf_attach_type atype = prog->expected_attach_type;
-> +
-> +	if (prog->type != BPF_PROG_TYPE_TRACING || prog->aux->saved_dst_prog_type ||
-> +	    (atype != BPF_TRACE_FEXIT && atype != BPF_TRACE_FSESSION))
-> +		return false;
-> +	return match_string(sk_free_funcs, ARRAY_SIZE(sk_free_funcs),
-> +			    prog->aux->attach_func_name) >= 0;
-> +}
-> +
->  int btf_ctx_arg_offset(const struct btf *btf, const struct btf_type *func_proto,
->  		       u32 arg_no)
->  {
-> @@ -7680,6 +7714,8 @@ bool btf_ctx_access(int off, int size, enum bpf_access_type type,
->  	info->reg_type = PTR_TO_BTF_ID;
->  	if (prog_args_trusted(prog))
->  		info->reg_type |= PTR_TRUSTED;
-> +	else if (bpf_prog_args_freed(prog))
-> +		info->reg_type |= PTR_UNTRUSTED;
->  
->  	if (btf_param_match_suffix(btf, &args[arg], "__nullable"))
->  		info->reg_type |= PTR_MAYBE_NULL;
+A packet that AF_XDP receives in zero-copy mode over several buffers
+keeps its shared info, the fragment list and its count, in the UMEM,
+which userspace can write while the kernel uses it. A rewritten list
+or count makes the kernel read and write out of bounds.
 
-This plugs the hole temporarily. Not sure if this is the right way or what could be a better way. The list of functions is probably not exhaustive(?), and will need to be updated in line with the kernel. I also think that a bunch of such untrusted pointers probably occur in some way with other helpers and normal kernel functioning so it is a bit of a whack-a-mole situation. The verifier is correctly rejecting the program, but now the error message is not clear enough I think to highlight that this is an attachment point issue specifically. An example below:
+Patch 5 moves the shared info into the buffer pool and lets the device
+write up to the end of each chunk. Patch 2 makes libeth count XSk
+XDP_TX buffers one by one, as it read the shared info at a later bulk
+flush. Patch 1 makes libeth count completed XDP_TX buffers up, as idpf
+subtracts them. Without it the count of patch 2 still goes the wrong
+way. Patches 3 and 4 fix skb builders that relied on the old tailroom.
+The generic one sized the skb head from the frame size, and i40e, igb,
+igc and ixgbe read past the data.
 
-libbpf: prog 'bpf_prog0': -- BEGIN PROG LOAD LOG --
-0: R1=ctx() R10=fp0
-; int BPF_PROG(bpf_prog0, struct sock *sk) { @ bpf_prog0.c:7
-0: (79) r1 = *(u64 *)(r1 +0)
-func 'sk_common_release' arg0 has btf_id 145052 type STRUCT 'sock'
-1: R1=untrusted_ptr_sock()
-; bpf_skc_to_tcp_sock(sk); @ bpf_prog0.c:11
-1: (85) call bpf_skc_to_tcp_sock#137
-R1 type=untrusted_ptr_ expected=sock_common, sock, tcp_sock, xdp_sock, ptr_, trusted_ptr_
+Sashiko found the issues [1], Clément the one of patch 3 earlier [2].
+Patch 4 was reproduced on igb in QEMU.
 
-Verification failed: Call Type Safety: Invalid call argument
+v4 was tested on igb and veth in QEMU, v2 also on virtio-net and on
+mlx5 hardware. None covers multi-buffer zero copy, XDP_TX on idpf or
+the generic skb builder, so i40e, ice, idpf and gve are only
+build-tested, patch 1 included. Intel folks, could you run your
+multi-buffer zero-copy and XDP_TX tests on them?
 
-Reason:
-  The first argument (R1) to bpf_skc_to_tcp_sock does not satisfy the verifier contract: it has type
-  untrusted_ptr_, but this argument accepts sock_common, sock, tcp_sock, xdp_sock, ptr_,
-  trusted_ptr_.
+Changes in v4:
+- New patch 1: count completed XDP_TX buffers up in libeth. v2 left
+  it for a separate fix, but patch 2 depends on it (Sashiko)
+- Patch 2: count up after patch 1, and describe a frame cut short by
+  a full XDPSQ (Sashiko)
+- Patch 3: give the worst case, the whole shared info (Sashiko)
+- Patch 5: state what a forged shared info allows, and the privilege
+  it needs (Sashiko)
+- Add Maciej's reviews, rebase on net
 
-At:
-  bpf_prog0 @ bpf_prog0.c:11:5
-  Source context:
-       9 | ...
-      10 | ...
-  >>> 11 |     bpf_skc_to_tcp_sock(sk);
-         |     ^-- error: invalid first argument (R1) for bpf_skc_to_tcp_sock
-      12 | ...
-      13 | ...
-  Instruction context:
-      0 | (79) r1 = *(u64 *)(r1 +0)
-  >>> 1 | (85) call bpf_skc_to_tcp_sock#137
-      2 | (b7) r0 = 0
-      3 | (95) exit
+Changes in v3:
+- Patch 2: describe the 2K chunk case and its impact (Sashiko)
+- Patch 4: give the shared info of the pool its own cache lines after
+  the data path members (Maciej)
+- Patch 4: say that backports need patches 1 to 3 (Sashiko)
+- Add Olek's acks, rebase on net
 
-Causal path:
-  bpf_prog0 @ bpf_prog0.c:7:5
-  Source context:
-      5 | ...
-      6 | ...
-  >>> 7 | int BPF_PROG(bpf_prog0, struct sock *sk) {
-        | ^-- update: R1 changed from context pointer at offset 0 to untrusted_ptr_ type=(struct
-        |     sock) at offset 0
-      8 | ...
-      9 | ...
-  Instruction context:
-  >>> 0 | (79) r1 = *(u64 *)(r1 +0)
-      1 | (85) call bpf_skc_to_tcp_sock#137
-      2 | (b7) r0 = 0
+Changes in v2:
+- New patches 2 and 3 (Sashiko, Clément)
+- Patches 1 and 4: kernel-doc, buffer flag and ordering fixes
+  (Sashiko)
+- Drop the selftest patch, it goes to net-next (Maciej)
 
-Suggestion:
-  Pass a value with one of the accepted pointer or scalar types for this call.
+v3: https://lore.kernel.org/netdev/20261203095647.3448925-1-bjorn@kernel.org/
+v2: https://lore.kernel.org/netdev/20261130123737.125432-1-bjorn@kernel.org/
+v1: https://lore.kernel.org/netdev/20261127142131.3527737-1-bjorn@kernel.org/
 
+[1] https://lore.kernel.org/netdev/179561567996.3135.9952128421877275714@kernel.org/
+[2] https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.com/
+
+Björn Töpel (5):
+  libeth: xdp: Count completed XDP_TX buffers up
+  libeth: xsk: Count each XDP_TX buffer on its own
+  xdp: Size zero-copy skbs from the data, not the frame size
+  intel: Copy the exact length of XSk packets to skbs
+  xsk: Keep the shared info of zero-copy buffers in kernel memory
+
+ drivers/net/ethernet/intel/i40e/i40e_xsk.c   |  3 +-
+ drivers/net/ethernet/intel/igb/igb_xsk.c     |  3 +-
+ drivers/net/ethernet/intel/igc/igc_main.c    |  3 +-
+ drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c |  3 +-
+ include/net/libeth/tx.h                      | 10 +++--
+ include/net/libeth/xdp.h                     | 11 +++++-
+ include/net/libeth/xsk.h                     |  6 ++-
+ include/net/xdp.h                            | 32 +++++++++++++---
+ include/net/xdp_sock_drv.h                   | 26 +++----------
+ include/net/xsk_buff_pool.h                  |  2 +
+ net/core/filter.c                            |  2 +-
+ net/core/xdp.c                               | 40 ++++++++++++++------
+ net/xdp/xdp_umem.c                           |  3 +-
+ net/xdp/xsk_buff_pool.c                      | 20 ++++++----
+ 14 files changed, 99 insertions(+), 65 deletions(-)
+
+
+base-commit: 19727ac1afdaa3dac66e0f75daca7c3d156e1ca9
+-- 
+2.53.1
 
