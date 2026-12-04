@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365795;
-	b=AO7EfuelrJLK7v0AjZy3CTyxXkoH1xcReV4Pvmzi/J8fw9xgfcFtuU0kwN7FWFuM2J6L
-	 UjegY5ez8kfWUI5R8A5LG9cMhpqNH96bQg9erP6nN/8zykfd6klBxYVhN/EFy0ySw4hlp
-	 sviq1lsal1OHwoBMhQNjW+wZ2Kd7homNDqH+7XjV/tXDEW8E7dvYTYmmOZjV/zuhuvmcr
-	 maYBFqJKc9pBO2JFS52uePg5nwlSEXZP3MTA0ulLXncxT8PctOrJEA1DHkwaXWgYiCbrU
-	 KhC6twROCWEVumTUdmleE1kKHYNsD6FhTyZzK01s/4h3BFbcgTMwLa/iVkYExTl6oMg==
+	t=1796365808;
+	b=1BFPU7QuITDjrVhvZd0hhbtXgoYDeYzsTPJ2EjG0NRju6bHIMb1OTNPXOG6MlNzoG0XJ
+	 Dy7wkntZUbXYoTbCHSrzjoI2LxR+iow0sIhhQjRfhVy+kseKh5QJx/PfX1Osy0wfmpyUR
+	 2gPqxf4fCZlgNeKRkLknkInGtolv+ew6v53b9NeyfgzZgNwYn3BXf/LpaQfMfRFXcXJ/O
+	 uhKIImiyF5JztmunC504XdmJENrwIuV9Uya4e+ukc4wsYygqDF7EWU5w16ypt1I9+nc7j
+	 18UMREjFv6x9ji0jn6U9sJCc93f1BDD8MpmZv3L8anejTG3O+E7b35lmxzgDUQ6MHVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365808;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5FuxEdJSPY65rdG7/svQSZpnOKb90xXYqVtgxlok9I8=;
-	b=MwxTcPJBWKHTA2uXbkPBVUUeMccL94aXiXftYcv3QVVFQB3yfd+ULbB3miQsz31qIW+z
-	 KzwopFrFG8MZiHBJErCowkgNKjVF8Nbys+GNM89SLTVtdqqwjU6ax/L7xrxX6rN4vxVEK
-	 rRil5pS6b6jvdSANNGwwn3AYxwCoDoKeltoHMM5A6He6bJTdLo3dFewiNHzF3Dx2TQZGZ
-	 Z5VwALLZE5SwIaoOym9Z+Bo6rBQpigYv2raQPtp5xzOSy01dYD2sAW/S+xc+7NHs9XmFk
-	 UVbn3AOKnb2brL23SBp0083pBdlO57XD/jRLULSY/Qs/sQDbEiBdxoE1Fzvf49zqnRQ==
+	bh=O4NNjt0/wuUmlt5JeNmfGCoeZB7KkmMCIXSrrv0DPK8=;
+	b=Z07RSqwTWkUkljntmg89THbZVH/VBDehL80ldGfdEqDyFFX8Woi//L7KKeWSRwa97HvL
+	 1d+eOijQiukRpBrQxRS83FBdzSM1ROA8FncMukqWrRjz7WdmvyeY4KmeQfigEX72Yxr4G
+	 8eawX7dO9jZoQyvqLhEZUBp/0vsy8/kOaJtNK/FU3neJ1cfGNU3i64Y7gPBK0zZ3XouH8
+	 jNbz27EU+r2IGoJbQMnBRSHx4Oeq/ZJM33x/IqkPslbsqEK6FK2OTML8OJ09JLrAyfaVM
+	 lkjWM3Ck5/ZLdwwAIw8mxfstZ3U3MQNZTW4K/0n+9/+Yl/0HHXwFtpnHnTve5vqvKiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U8tPFUAN;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eVK1TGlo;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C4B606A32F
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 06:29:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2C4B606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18EB5606A330
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 06:30:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18EB5606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U8tPFUAN
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-18818daa3e7so1013518c88.0
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 22:29:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eVK1TGlo
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b59dfe466bso1122539c88.1
+        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 22:30:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796365794; x=1796970594; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796365807; x=1796970607; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5FuxEdJSPY65rdG7/svQSZpnOKb90xXYqVtgxlok9I8=;
-        b=U8tPFUANM3GfM3GhBWfHTy7hgOA++cYC9FLsjM/ivxNN9RgH2vEh+On/U4VBsK52jG
-         ilYwR8hkRc0S4xR1v7FJCVXF58HT+4oXMw5ooSgoIZdHVFprwG+lpQ8HcnelzPo9s1Sc
-         Z8WGCWJFXHezRReNp9f1cqrdxLZZEl5BDbH7r5UFhhemdLsbar23xi2AfGeAiQFrwR2T
-         EIxOve0/yzqLUK1GdZ5ISsbE6nCaH7KpSUhCAUWKRJJcqcpNMrmV6GhocDmAZq7qyHiN
-         cYe3ep2FUrVdGciBkK0mRIv7NJYbDXCu7eczxtyxlXxie0p6YwYtEhVXigHYGLKeNeok
-         MQHA==
+        bh=O4NNjt0/wuUmlt5JeNmfGCoeZB7KkmMCIXSrrv0DPK8=;
+        b=eVK1TGloNAEcZfVw9HO+ryfCHLJq+FYcCqenoTCLi57UGduSloawb+vf/gRHuXRTlj
+         pkC37BEYdFGNPPcW6kBBgmhfQ5wFOFpQUCov//sn1OFU23NAimHYnJ9a1r9oG5x/5sX1
+         FqoY+JSuXF/5frSJuUnC7O87FXIcA8cxC4Q/bZZqegqI9782tp82CLuBzPn2I5znXMUG
+         NvoOfXjAgx366lu6SxS05+c7l/aiboXXLt/KoD/XYaT1X8uwCwwVWCzG3QGLoDUh3YcO
+         8fSzHjgRakfam0KjWEFTqUSllOSIXSLYil6/hjrkzvOJ8089xXLr8fOo+r+BkZPZRJE3
+         Gc9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796365794; x=1796970594;
+        d=1e100.net; s=20260707; t=1796365807; x=1796970607;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5FuxEdJSPY65rdG7/svQSZpnOKb90xXYqVtgxlok9I8=;
-        b=d8aEg7iaale98q5tTad8V0ekqO/QtPE258lfIBZ/qO+70H9JdPXfJ/6z0/nzupZLeJ
-         pyyOWFfOic6FNvvuSac3HIyWSmduUd00fxD34mqtwJxWQvK42oFP8WRsQ2teoMgP8Krg
-         Cm8qkuIi7D22PWHRpWJaXvuWuRPFB+FAWfp2JeFDXaCIEWJVEYeWACq0Yany89aylTMN
-         KXilJmP9IpGdCYZsk/8l9xr3dH0OUMKvT6eqWWcWVbAqnRAoRPymAe/bpLFOs3ZC934i
-         IfsHwu9VHL84pZOSdI7/7CcR+iMvPDCZevDtZOAwtQd1dqdK+nnS8Rs0tyahUXvCEZAB
-         lQqQ==
-X-Forwarded-Encrypted: i=1; AL+hErHGx/dHG33UlfEvA4THdiVa00+9RKbDhts3WEKp0mNy9i9ctHJdXAInYrtbBs3YvSym7jk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ceCIxKNv+gnN4Jlds0kAS3qKfK5+XVDq1HPWN84dDJ1xTDNsh
-	TjdImpxrHC7nvfy9XRDKpK3vip6mhvrRqtlxeieLmbk+qUTIRKsbdUO9
-X-Gm-Gg: AZFdTZdJPeqE1K4egI0KFSmgQOmgVYr8lvVq0Y65fSbHe27TWR7ztzGu6Dmg0kziluL
-	zcrImzdWVTirt7Ul+/J7T31ewZ9CyvSIC9upKfgYlQQchYwG2q/b4/btGbzaqqyJwFFNt8Z0FR9
-	GCmSJESD6RJGcVrr4bvLPLOajkZbZ+nBrKtjwi5F+mihWH2NjH2+VaKu+KCxWT+IIShL81Vugvm
-	jIA439HEhT6zn8VtjtCF+3LQVSqfEk4GtW+M8pT/i0s+g61lGnVp9z76+dmYf/V+Vfc8EmBZgCY
-	cTptzzV3QdESODC6YSSFP+gSluDeLGPGta8Jpgozsest3JSoB2vgCat1oBdI5xf2sygdIKgKeVC
-	76XV3wY98liLJwPoh+B2cxGY5EjOlfaTNgM73/xmEysvklmyieRHF2Xyt6ZydPzMRQzLC2jIspy
-	ib9GonlpUI2ups8xFBjwQ1XfZdSejyAEZGGyVsSrDdz93/OXxz1LmOihCzYW7MrV5DnYRyXzJjW
-	1Cf5YopMYUZQgb6QcG69MqN9FwEUBqTDDIYzByQcQaWOxGCqlTemLXJfnWiPQ1AykZX3gGgnSEX
-	dEAKC0XOk260vSEyqg1Iok3IfIFKXFndLvNu6bOrQWFq
-X-Received: by 2002:a05:7022:b150:10b0:1b5:c305:2f72 with SMTP id a92af1059eb24-1b5d6fd2b96mr1080875c88.0.1796365793933;
-        Thu, 03 Dec 2026 22:29:53 -0800 (PST)
+        bh=O4NNjt0/wuUmlt5JeNmfGCoeZB7KkmMCIXSrrv0DPK8=;
+        b=m70LiA/AU6rajgh7+EyCLTJzNh1g90RFoaiUcy7QN9LumKE5AkxXMYE59PlpiQpvJI
+         iWMCoaa38sWyAXTq4/s6TN8w5ogy4YvhKneQ/Fxly9HzNynBt5D5hNBxAepgmxwM0QOD
+         YWI071G9yzHhn5ujyFP2K2apPmlzkIOso8DB1iomY7C8IZLcEy7X2Y8i6Y8UI7TaH/B5
+         tzIB92rv8bmL8iRtZtlKdHx8/ayMuJ72QGY/yzs4F+nX0lSHHLCjfvJ/pZZgUBcmGcT2
+         nGQ1zyAwVUkUKaMXXYMETq5WYBMta79IV1I+FUKKjDrZYA3DilkU7FggjJ1jljcYH9sj
+         E61w==
+X-Forwarded-Encrypted: i=1; AL+hErHqRHYAthEcXS9XbncjOuPGzyRWrEwytPMmxbCMbDhbXMFXkwvyfMAHeXFNO8nBHelBNj0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+UCTdzGRODjxjD+6FX4h0qv2NQaS4NMpll8zpZe0ka7WD5XD3S
+	ZmNggSFvBXXgWBEXMLfXeBG31bl5AEqdMkS4ROKgdo2vpav4mYfey978
+X-Gm-Gg: AZFdTZdESzFeJAIrD5rbsAVJUBSFQr3oM7jlAWPBQo8dlUDDacDZUQyfc3T6Jjg4bXg
+	AG+2PR4t+8N0Edm8kiWy/pJZU2QKAWUA/WdEf4D2kaluNJ1neMwOOXBjrbC0PiaOgDeVqPGUaWe
+	eT3rZb2RxwDrhEY5Pr1j8lBgW4j59qa5w6uSSlUDnXEEBy/mTBJ+apcTgRSENTegHO5SSMGlldP
+	1LUJdZutXRTEpPQ3SQlLznuarchQT/rve4KVTzRxUL6QRHF4wf71VLHK01aSj1rDsDEHCdsszcF
+	03rpyNp4+WTnvCPmLiFb8N605pFyD0HWvnymUHcTyRpflxiVo7doua9WUPDZ0OayDLejhv06KYC
+	X1mXoaMUBpm3ybgfraRUcrL2fZ4lx4InmMZd6sUO2GNmJbup6uUDIVn8o+sPhPXErktkh3+z81S
+	Z0xXH5nB6RBAmX9eiQw8L1htWhn/1j0n2QHIToWXYJkkWhGDx3d3Muu1JROkbOeggsOdQIyM8+z
+	2fbFmqCgGyFxJcOM1SGCWPJsjue03G0SqL3jRzGTKc4Vg/lGs8qQ0Ajib1zcPRiMgU+/4o0Dqnc
+	4kCVYnAbcxAWLXtXlbkW/81W95vtorOIM+eLKLTOWHBV
+X-Received: by 2002:a05:7022:e80d:b0:1b2:41af:c21c with SMTP id a92af1059eb24-1b5d711b4d7mr1486810c88.39.1796365807085;
+        Thu, 03 Dec 2026 22:30:07 -0800 (PST)
 Received: from localhost.localdomain ([2406:7400:51:44ac:c2b6:f9ff:fe77:10a0])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d04e7sm4447866c88.1.2026.12.03.22.29.45
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d04e7sm4447866c88.1.2026.12.03.22.29.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:29:53 -0800 (PST)
+        Thu, 03 Dec 2026 22:30:06 -0800 (PST)
 From: Amaan Cheval <amaan.cheval@gmail.com>
 To: netdev@vger.kernel.org
 Cc: joshwash@google.com,
@@ -109,9 +109,9 @@ Cc: joshwash@google.com,
 	aleksander.lobakin@intel.com,
 	Amaan Cheval <amaan.cheval@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH net v2 1/2] gve: do not verify the XDP configuration on program or pool removal
-Date: Fri,  4 Dec 2026 11:58:56 +0530
-Message-ID: <20261204062857.730993-2-amaan.cheval@gmail.com>
+Subject: [PATCH net v2 2/2] xsk: initialize the struct netdev_bpf passed to ndo_bpf
+Date: Fri,  4 Dec 2026 11:58:57 +0530
+Message-ID: <20261204062857.730993-3-amaan.cheval@gmail.com>
 X-Mailer: git-send-email 2.49.0
 In-Reply-To: <20261204062857.730993-1-amaan.cheval@gmail.com>
 References: <20261204062857.730993-1-amaan.cheval@gmail.com>
@@ -126,122 +126,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-gve_xdp() runs gve_verify_xdp_configuration() before it looks at the
-command, so the check also applies when a program is removed or an
-AF_XDP zero-copy pool is disabled. gve has no ndo_change_mtu, so the
-MTU can be raised past the XDP limit while a program is attached. From
-then on every removal fails with -EOPNOTSUPP.
+xp_assign_dev() and xp_disable_drv_zc() declare a struct netdev_bpf on
+the stack, set command, xsk.pool and xsk.queue_id, and pass it to the
+driver's ndo_bpf. Nothing else in the struct is initialized. That
+includes extack, which belongs to the XDP_SETUP_PROG member of the
+union and lies past the end of the xsk member, so a driver that reads
+xdp->extack on this path gets whatever was on the stack.
 
-The core does not expect a removal to fail. With a netlink attach the
-program cannot be removed until the MTU is lowered again:
+gve and idpf read it. Since commit 091a3b6ff2b9 ("gve: Use extack to
+log xdp config verification errors") gve_xdp() passes xdp->extack to
+gve_verify_xdp_configuration() on the pool path, and that function
+stores an error message through it whenever the configuration is
+refused, for example when a zero-copy socket is bound while the RX and
+TX queue counts do not allow XDP. Since commit 3d57b2c00f09 ("idpf: add
+XSk pool initialization") idpf_xsk_pool_setup() passes it to
+NL_SET_ERR_MSG_FMT_MOD() on its error paths. With
+CONFIG_INIT_STACK_ALL_ZERO the pointer is NULL and the message is
+skipped; otherwise the driver writes to wherever the uninitialized
+pointer points.
 
-  # ethtool -L eth0 rx 1 tx 1
-  # ip link set dev eth0 mtu 1460
-  # ip link set dev eth0 xdp obj xdp_pass.o sec xdp
-  # ip link set dev eth0 mtu 4000
-  # ip link set dev eth0 xdp off
-  Error: gve: XDP is not supported for mtu 4000.
+Initialize the struct in both functions, so that extack is NULL on this
+path for every driver. dev_xdp_install() already clears the struct it
+passes to ndo_bpf with memset(), and the BPF offload code uses an empty
+initializer.
 
-With a bpf_link the release path ignores the error. The core warns and
-drops its reference while the driver keeps running the program:
-
-  WARNING: net/core/dev.c:10824 at bpf_xdp_link_release+0x194/0x1a0, CPU#0: xdp-hold/1293
-
-After that no program is listed on the device, but the driver still
-runs it on received packets and it stays loaded.
-
-Only run the check when a program is installed or a pool is enabled.
-Installing at an unsupported MTU is still refused.
-
-Reproduced on gVNIC in GQI-QPL mode (GCE n2-standard-4) on net at
+This was discovered by an AI code review agent reading gve_xdp() while
+preparing "gve: do not verify the XDP configuration on program or pool
+removal". It was reproduced on gve, with that fix applied, on gVNIC in
+GQI-QPL mode (GCE n2-standard-4) on net at
 commit ef3e21c61baa ("net/tcp-ao: fix reset key lookup for IPv4
-segments on IPv6 listeners") with reproduce.sh at the Link below, on an
-unmodified kernel and without error injection; the output above is from
-that kernel. The script runs the equivalent of the commands above with
-its own XDP program, and the bpf_link case with a small loader. On the
-patched kernel both removals succeed, there is no warning, the program
-stops processing packets, and a new attach at MTU 4000 is still refused.
-gve_xdp() and the check are shared by the two queue formats that support
-XDP. On DQO-RDA (c3-standard-4, HW-GRO off, 2K RX buffers) the
-unmodified kernel fails in the same way and the patched kernel does not.
-Unloading gve there with the program attached at MTU 4000 hits the
-WARN_ON() in dev_xdp_uninstall() on the unmodified kernel and gives no
-warning on the patched kernel.
+segments on IPv6 listeners"), built with
+CONFIG_INIT_STACK_ALL_PATTERN, by binding a zero-copy AF_XDP socket at
+the default queue counts and MTU 1460 with repro/xsk/xsk_trigger.c from
+the Link below:
 
-drivers/net/queues.py passes on the patched kernel; drivers/net/xdp.py
-was not run, it needs a second host.
+  # ./xsk_trigger eth0 0
 
-The AF_XDP pool disable path was tested on a second n2-standard-4 VM
-(GQI-QPL, network MTU 3000), because gve only enables a zero-copy
-pool when one UMEM frame holds the device's maximum MTU. A zero-copy
-socket was bound at MTU 1460 with no program attached, the MTU raised
-to 3000 and the socket closed. The unmodified kernel logs:
+  Oops: general protection fault, probably for non-canonical address 0xfefefefefefefefe: 0000 [#1] SMP NOPTI
+  RIP: 0010:gve_verify_xdp_configuration.cold+0x1d/0x2e [gve]
+  Call Trace:
+   gve_xdp+0x47/0x4d0 [gve]
+   xp_assign_dev+0x2c8/0x350
+   xsk_bind+0x1ba/0x4e0
 
-  Failed to disable zero-copy!
-  WARNING: net/xdp/xsk_buff_pool.c:160 at xp_disable_drv_zc+0xa7/0xd0, CPU#3: kworker/3:1/64
-
-After the warning the core frees the pool anyway, while gve still has
-it DMA-mapped and, if a program is attached, its queues still point at
-it. That last case was found by reading the code and not reproduced.
-
-On the patched kernel the pool is disabled and there is no warning.
-The same warning appears at an unchanged MTU when the queue counts are
-raised while the pool is bound, which gve allows when no program is
-attached; on the patched kernel it does not.
-
-This bug was found and fixed with the help of an AI coding assistant
-over an interactive session; it read the driver and the XDP core, and
-ran the tests above.
+With this patch the same bind is refused with -EINVAL and no fault.
+The idpf case was found by reading the code and was not run.
 
 Link: https://github.com/AmaanC/sticky-xdp
-Fixes: 75eaae158b1b ("gve: Add XDP DROP and TX support for GQI-QPL format")
-Fixes: fd8e40321a12 ("gve: Add AF_XDP zero-copy support for GQI-QPL format")
+Fixes: 3d57b2c00f09 ("idpf: add XSk pool initialization")
+Fixes: 091a3b6ff2b9 ("gve: Use extack to log xdp config verification errors")
 Cc: stable@vger.kernel.org
 Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
 ---
-v2: no changes.
+v2: new; replaces "gve: do not pass extack to the XDP check on XSK pool
+    setup" from v1, as Maciej asked.
 
- drivers/net/ethernet/google/gve/gve_main.c | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ net/xdp/xsk_buff_pool.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
-index 35cf0f06a0f2..5156259232b2 100644
---- a/drivers/net/ethernet/google/gve/gve_main.c
-+++ b/drivers/net/ethernet/google/gve/gve_main.c
-@@ -1852,17 +1852,27 @@ static int gve_xdp(struct net_device *dev, struct netdev_bpf *xdp)
- 	struct gve_priv *priv = netdev_priv(dev);
+diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
+index 5ec092f7cb6f..ac2a188b2839 100644
+--- a/net/xdp/xsk_buff_pool.c
++++ b/net/xdp/xsk_buff_pool.c
+@@ -144,7 +144,7 @@ EXPORT_SYMBOL(xp_fill_cb);
+ 
+ static void xp_disable_drv_zc(struct xsk_buff_pool *pool)
+ {
+-	struct netdev_bpf bpf;
++	struct netdev_bpf bpf = {};
  	int err;
  
--	err = gve_verify_xdp_configuration(dev, xdp->extack);
--	if (err)
--		return err;
- 	switch (xdp->command) {
- 	case XDP_SETUP_PROG:
-+		/* Removing a program must not depend on the configuration
-+		 * still being valid for XDP: the core does not expect an
-+		 * uninstall to fail.
-+		 */
-+		if (xdp->prog) {
-+			err = gve_verify_xdp_configuration(dev, xdp->extack);
-+			if (err)
-+				return err;
-+		}
- 		return gve_set_xdp(priv, xdp->prog, xdp->extack);
- 	case XDP_SETUP_XSK_POOL:
--		if (xdp->xsk.pool)
--			return gve_xsk_pool_enable(dev, xdp->xsk.pool, xdp->xsk.queue_id);
--		else
-+		if (!xdp->xsk.pool)
- 			return gve_xsk_pool_disable(dev, xdp->xsk.queue_id);
-+
-+		err = gve_verify_xdp_configuration(dev, xdp->extack);
-+		if (err)
-+			return err;
-+		return gve_xsk_pool_enable(dev, xdp->xsk.pool,
-+					   xdp->xsk.queue_id);
- 	default:
- 		return -EINVAL;
- 	}
+ 	ASSERT_RTNL();
+@@ -169,7 +169,7 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
+ 	u8 umem_flags = pool->umem->flags;
+ 	bool mbuf = flags & XDP_USE_SG;
+ 	bool force_zc, force_copy;
+-	struct netdev_bpf bpf;
++	struct netdev_bpf bpf = {};
+ 	u32 frame_size;
+ 	int err = 0;
+ 
 -- 
 2.47.3
 
