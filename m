@@ -1,49 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351415;
-	b=qo1azXE8lnVy/AQc7XtAHAu/zrQKr200wrtra7dDDm9O4loS0IR1Y3I1M+G3y3x67lKg
-	 po7sd1E1M7mCklcGeK6CRJVfKMhWRK6n6v9AuFDNrJQDd8ep4v7yLcvcfGFE3hRxa7B4G
-	 KR5oNAUhAXJmpsfCABIVLVUEZ/viflKIxJ0QfSNhgKryfvs/+dH3IVHpXo4mPTL+BSC3q
-	 D89wqM+V9mpCw1UbFvmOzjcOYZT9ulH+ugKgLYcxrGYW9vRtutXlvxcfj9Gi30+3a6jbh
-	 +hHxG5kTh22yuVN9Fh9n6X7kgUevnTSfX8AhHnmpenuWThxObX2V4l7kzCoYxA1ZWLw==
+	t=1796351787;
+	b=F2G+MVSgY+AxGxcCmB0KMWZE6DGGsELWRWQd+ItaAUTsmkIa22XeFqE/BjOlqXx3Nu3B
+	 OaFPAL8aA5+8RCsqdPaehUvTQOC9GuuwyhGLYDOneF8CZpS+VkZBi6n7Z/znlwiiYJ5jE
+	 dHLYoVRTTbButby9Nwl2Pydpk+TGXArx0N8BtDMRKYxwSKcjUSSIU2Y8zX3szFrMm4cTk
+	 HoOoIbFlsa0aUjeR6UZ42oSsMBIKfA/l7CMC+IBJABC2bPM6X3xASFzNgDxlmsIpTiqPA
+	 C3HCTrlimGbLDYKKY3/YviywmM3sUPeLNUFOaJHWJqqY344w+9VcGODA4ReWjJ0UBBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351415;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=dbUeW32T0UFkQxdYUJWsNU5KfSpXZvYbc34/V4grDPY=;
-	b=TaWuXMUo1yfBi90/GX1I0hCe1EfuoaOQ6zfhnZG39QTEgKwM1UQYu5dV6s+z1UnDTQ9F
-	 3Yyd+7gjv04gZ+nbI2JOm482NXcrAee/+0QkM1v4xuGkazSi003SpTLM0+4PnVj8U6CRT
-	 8AFonj+mTPhcQDxJ8FAgYZYzVFC0ETtDRi5vn+kKZrueZLO7RtLMc4uFxukZWYfsKAqLq
-	 q9jBJ67BFPx0T2BccaKgYk68uC1u9gD4rK/6X9CcgPA97jo1bgv4ncChgT7lpODmoWJ2N
-	 2EsUexy1+YpOZhXbhgbu6DoF/5wL4lIwRtjQSGJObaIG67+7X3LV4gYYmC/XPgPrOiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351787;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=40JfYI7oj1oLsucgHB39Hz+sAbvqg2qF93AJdgMcmoI=;
+	b=qNFa/xFjeLwC+OeqktxLJJVY0eMZROaPle3Q+iSjonY9aeCl15s4EY5QhrmdzOfJr5oD
+	 6+hBzkQ7tk9y9nlvrFT8VfNXybijpyVniEx/hcXJy2hIxSR3rdC79HTMucAIrhARCyUiJ
+	 72kW4WKYLNyzNwACJa14QYSO7KORO1gylL5jDyfEW0qmgBZ96mepfSYWLpr51SMTM6ZY+
+	 X/gXGcOrUv1L1rcxO8LEpag8gefo6WwJh0ko6WEXTYXhavYYJ5Tc5H/nqsChlZQygvHmD
+	 wjdIKgHgkVL+xD9p7rJCnbpm5MF+UehiltuHCZfWhdRdl85/ORNzCzJMWVofZXyjZMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDzBmsAW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wpgDO/s1";
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14014606A335
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 02:30:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B3AA606A32D
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 02:36:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B3AA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDzBmsAW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06C61F000CE;
-	Fri,  4 Dec 2026 02:30:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796351414;
-	bh=dbUeW32T0UFkQxdYUJWsNU5KfSpXZvYbc34/V4grDPY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=XDzBmsAWBBUsjvehY5P5RSiWIbZgibEURONS0JAeYQuVFOvlVOSqKZyv/pUk/4JRn
-	 hwPyMvX9TuxmI/V1xgYUtxkc10Af3HeBHfLOBOXMghCYw3QOzV+Kmj9u/OShkjku78
-	 3kCOqv5NxSzPtF+Jh3sfdM0CuMdtby6PAwKFj+eb0s/4W3mySmryC7ZoINsJbal7XJ
-	 Mku9kJUzS3IU9k/Y7r8iPmQGJpdHFAD/NRD9Xn3zT9j3nkgv6Uo7nDnzLE6Wl6B4gr
-	 MGKIipIJzm6TrOXHIQWI5c8LenNiY587cIRejuIivPiHel0wj5AvIFgRmydrilcacu
-	 Sia9RxD6FkW2Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BBF3924A6F;
-	Fri,  4 Dec 2026 02:30:14 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wpgDO/s1
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so314673a91.3
+        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 18:36:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796351786; x=1796956586; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=40JfYI7oj1oLsucgHB39Hz+sAbvqg2qF93AJdgMcmoI=;
+        b=wpgDO/s1Zy+zocJf0MdXWiSA3gtmQSpCCvOr2kuxHCRSRFWz7UvcJLbXMzj714DuI+
+         K+7+//vAjAg8NLqS5bru0WyrgHokKYfVI98YZhaYD6cmJM6qo7Q3uH/9T4umG6KTxi/h
+         fL1M8HNjhHt0III+VJEfpRTHDcQ+XqA+L6j2IXKLKeEOopI0Ee84H9/wNDo8UQBImO6X
+         9/n5rLcA8/fXDYanvaCFxV5aJuuFn1FoIj1i05P1Z3bumfNHXj32pw0dOmEaiFAHQqjW
+         qVqgDkq4n+E2zo9ScOnWftjDnjnQqIjR92k1gdttx2NaDOchY9MKr+WE3flEzya4yZSF
+         549w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796351786; x=1796956586;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=40JfYI7oj1oLsucgHB39Hz+sAbvqg2qF93AJdgMcmoI=;
+        b=E/YlTny/bXPH++vRiiw0+DNKtH2Sib6bJAvnHrFcIcSRRmCCzhda2RAomrnJwgSWSg
+         LogC8hGLyrdjXxZ+UxCSpz5nklErLEgrrhN/8TOMRku/8b/3jN16qFUZ++qe1u5j2uKn
+         WgRQ/kAEfOABvxUzKdO9gFNtqWW7iCOxlZpE+ua6K+Ctff+m08NBXf5Iav1SywJg3AaO
+         LGmbisf6hkg4wgsZgDaUf97UcvDS1vwvIFEunOYCniQzJcX+Y1QvAW6DYxiqHBY2UzxD
+         wlhdeeq/Lpxlm9xEOwC9KCJaqLPwTbRo0E70qWGN9o3rjeWBg2dJ4MjHrV8ItPKpxRdf
+         7U6Q==
+X-Forwarded-Encrypted: i=1; AL+hErHAu8Z+jo/JbUpo+qgJPJvECAAtq9G190iLskOHmiHEcWwsHEyKwhW/esrG84old4ivbfU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8EOrxCwHUENbjzpcoaXeAiy+6XcbiaOJyxxpmTf0f0iEzdBvkJ
+	0/VvE4gMz6VOXOZQWnWMunkRC0Py4KTDb4pD4IVYdNeSosZ0JPYpG9om
+X-Gm-Gg: AZFdTZc9nQkm4r4Fxggj/ADhxq0Xmysxps5gsqAU5TNRIbr0F6OlkKAJ+3D1JunBSOe
+	Q47BQIlWc5s3GIDOupwrUQhAG6PYxNUNCkkOY22KSTCcTwY/n7h6hYPOzl9rtt5FAT0unYnFJih
+	Gj7YQT7HaO2sptoidCGGWbd1ibVzOERI5zFZhT32PeFKZkk2HvW3dc9y+5DtCuH6IYL5lwIWk95
+	HsSYKeQhuqFurU9+GAxEIhvcxXUeMKQJ4GA0GzGsq51Y+A0cCz8Hn4lglaRhtQUShrTPW5IbQNa
+	m+tFmKskrVHu5no/uYldEY2WH+8kBKio1oCYy6cVOxCagWJtvtwa8ywWD/InOpCIcS+Z0doshDs
+	kzIv6Jx9Q7HOVRsd2ti2LXGxDnx4OHrvbYSfOPRBcZ0Xn3IGVL9WAeMFUl6eVXDSp9GR6CwiXUm
+	sO8sOVyE0E+I0QcIlyNAZrOSCBHSnkCFUaIhSMseml0hlhwqqG+fEzRq0DX0RdhgUOd+BY1ag8y
+	UMAR4m4RaKY4a0d3xj0cOxMNX+/l3fIeK52ESWdA3FBwQ4Zay6lQZdJYKWiuWjkY3COk02iYxQk
+	ekCE8/hpDaiH953ZueIoFOIACQvjQXv6oH06j8ls2YSuSrIDOFNL/8CvRL+gmbgdatQzRJmYXaB
+	ioRQnXeVVheKKtIVBVCk8DWpGSvKkrc9X+l7ePSnRcU0ExwNTX/MHii8=
+X-Received: by 2002:a17:90b:3c84:b0:3b0:cc6f:1046 with SMTP id 98e67ed59e1d1-3b5e06c42f9mr415060a91.67.1796351786496;
+        Thu, 03 Dec 2026 18:36:26 -0800 (PST)
+Received: from localhost ([153.61.198.254])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc56313sm1367425a91.14.2026.12.03.18.36.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 18:36:26 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 02:36:25 +0000
+Message-Id: <DNBLK9RDUGDB.9IRD3EGPT1GZ@gmail.com>
+Cc: <akpm@linux-foundation.org>, <peterz@infradead.org>, <mingo@redhat.com>,
+ <kees@kernel.org>, <tj@kernel.org>, <eddyz87@gmail.com>,
+ <memxor@gmail.com>, <yonghong.song@linux.dev>, <martin.lau@linux.dev>,
+ <song@kernel.org>, <jolsa@kernel.org>, <emil@etsalapatis.com>,
+ <ihor.solodrai@linux.dev>, <sched-ext@lists.linux.dev>
+Subject: Re: [PATCH 0/3] fork, exit: fix BPF use-after-frees on task
+ pointers
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Chris Mason" <mason@kernel.org>, <brauner@kernel.org>,
+ <oleg@redhat.com>, <daniel@iogearbox.net>, <andrii@kernel.org>,
+ <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+In-Reply-To: <20261203200612.26376-1-mason@kernel.org>
+References: <20261203200612.26376-1-mason@kernel.org>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -53,50 +106,28 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next 0/4] bpf: Keep fewer states apart because of
- pointers
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179635141339.775403.2723080048278090172.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 02:30:13 +0000
-References: <20261203195823.4058490-1-alexei.starovoitov@gmail.com>
-In-Reply-To: <20261203195823.4058490-1-alexei.starovoitov@gmail.com>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, daniel@iogearbox.net, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com
 
-Hello:
+On Thu, Dec 03, 2026 at 12:06 PM Chris Mason <mason@kernel.org> wrote:
+> These are AI generated fixes for a few ways that BPF programs can follow
+> task_struct pointers into freed memory.
 
-This series was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
+The bugs look real. fork and exit are the right place to fix them imo.
+The verifier can't tell a released task from a live one.
 
-On Thu,  3 Dec 2026 19:58:19 +0000 you wrote:
-> From: Alexei Starovoitov <ast@kernel.org>
-> 
-> Andrii reported [1] that wprof needs a global variable 'zero' in place of
-> the constant 0. The verifier accepts both, but 0 makes the handler of
-> sched_switch slower to verify. With 0 clang spills one more pointer. The
-> slot is dead, but the liveness of the stack keeps it, and it keeps states
-> apart. Patch 1 fixes that. Pointers to values of two maps multiply the
-> states again. Patch 3 joins them. Patch 2 lets bpf_dynptr_from_mem() take
-> the result.
-> 
-> [...]
+BUT the title is misleading.
+The kernel has the same bug without bpf. fill_stats_for_pid() holds
+a reference on tsk and nothing else. Then bacct_add_tsk() reads
+tsk->group_leader->start_time.
 
-Here is the summary with links:
-  - [bpf-next,1/4] bpf: Keep the lowest offset of a stack pointer that moves up
-    https://git.kernel.org/bpf/bpf-next/c/bd1af1983e87
-  - [bpf-next,2/4] bpf: Let bpf_dynptr_from_mem() take memory that nothing invalidates
-    https://git.kernel.org/bpf/bpf-next/c/9bbc138dfbb2
-  - [bpf-next,3/4] bpf: Join pointers to values of two maps
-    https://git.kernel.org/bpf/bpf-next/c/af37fb768b6b
-  - [bpf-next,4/4] selftests/bpf: Test walks over the stack and joins of map values
-    https://git.kernel.org/bpf/bpf-next/c/58229f84a526
+> Patch 2 makes a released thread hold a reference on its group leader,
+> which I don't love.  If there are better ideas, I'm happy to get
+> the bots cranking on them.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+I don't see a different option.
 
+Oleg,
+pls review.
 
+Christian,
+if it looks good to folks, could you take patches 1-2 via your tree?
+I'll take patch 3.
