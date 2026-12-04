@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422071;
-	b=0QVsLOTaDAT1Xih5xqQyGjy/a2RitYf0GnqNhXwWlugar4DyrpUhxyX243vUAHH0xgsI
-	 8b2E4xmPT+v1312y+vbkzEVBytIf+HezW6cfKqp8vMyL/B0qRwAZA36ZYAfjnLbc+NioE
-	 wUyewgeNx8jWpSbmqvTu6dYehSHresBA0AMwXVM+aptikkOWk3YU0+meM7vLlv6bhVlFM
-	 q2t/AUGdw8WM7BonqFBFl5SWpRP2AhNwyZNo1DTOisHrj5PlsP7evWokqQNk77/flZhv4
-	 DVugJF7MNp3ZbzM5FX/b5a1BKGOaiJv8+/fYlsygfsKgpiQtXVNpEWgf9Siff8f2HmQ==
+	t=1796422073;
+	b=mPJWTwDV8U7I0I9/xgH6ZvkkusDWpnYN225C5vrmFThVDeR6qcICfZeFhO9bMvktxR9c
+	 eA2lZbaw2ziKxJN57XH3ScMHWaZuUPJ2YgZwZckpYVtNZM+s7vBOh0Tx87SjfKejgRo9S
+	 0pyxnnVyWtucGvfDSFFNdCmkHJWVd2wJdLrpCKBfWLk+fxXYVerzSfXNDxgV/GxS9g0eF
+	 YvKj47QNUhY5sjfMVskxxMTWJkKsAffJV79yxX6tAT9naOD8iIA+zyKSS+FBMtVP1iK63
+	 781Wjq12q3eNFGCOTAAxrynsmBt6KML7T91kxeiJYTfvStQ7w2YsWiZ9qUAd5QwTq4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422073;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=m6acV20pWAd5PoEMOuNwvFBzxqUeosrEK0QUel5t13w=;
-	b=0IOTg1OHYoee2DFYJUSZDdz2LbB8ne5qm1QemK/5N7IiGaZW3z1I+5AnVv+nNDMoSWYG
-	 ZbOa2DmPgZwk35RvgyhGxiiTrn28I5IdPBwrGFYDbuqs22sLIobzsMBhgMLAdcreKp0wj
-	 XEIFRkvSNqj3ft5ds2WgZ8Jh7vAV9HvySjoGytrbyI6MGGX3a27M7POsFUdCzh+/4xI/0
-	 9S96VJWrvYZJzEulh0hAwCFR1OJYu3L18QJlU1xNMcxY51mmPp+OaNt3yBBQ08nDVTTEv
-	 nfTqSTttuoLyrijbTVW+S1y1nLuHkiOJwjounoujrkpOki9J8/rISHWoREnIAZoXoIw==
+	bh=14LM5dfJndv8W5khK+h8ZAuQVui9nA6EfTGz3dQMuow=;
+	b=xjWhUZezxvHN/jdX0GhuMRrCFTjvHFYxrJLQeim5lqJ88lR6QkulQDN3F9CcqSjWcmmM
+	 hXvyEv76+tFErVEevpqkeAPwGWDQpVWxJAMcREJU8tmA5ifEdTvw0Z2eVkLX4r/lGbWr5
+	 X3Ia/GNk6T754hKchzGZLOVvQ1Uf001MDCMPrJ0Y0NjIX0qxcVtccc0USaVNWtpfsY2o3
+	 GzuD7elL6acFSjU5unw2lhhei6hOtVc5A06X/LwPDZBHFOmTxvREUZvgeTVRNgwGW9dP6
+	 S/ZL9rOzK1D9MA9NMQdU47SQtFEUg9iFM7DL5ZC+1itZWNi2ezR5SXLO+SCpv31Ne6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wx14qzUU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ1oKYq5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7788606A322;
-	Fri,  4 Dec 2026 22:07:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5625606A32F;
+	Fri,  4 Dec 2026 22:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wx14qzUU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA0FE1F0093B;
-	Fri,  4 Dec 2026 22:07:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ1oKYq5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B66861F00A10;
+	Fri,  4 Dec 2026 22:07:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422071;
-	bh=m6acV20pWAd5PoEMOuNwvFBzxqUeosrEK0QUel5t13w=;
+	s=k20260515; t=1796422073;
+	bh=14LM5dfJndv8W5khK+h8ZAuQVui9nA6EfTGz3dQMuow=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Wx14qzUUkfG2UuV5gGkqTKYymga++kwrE7SbxYWP/R8xXp6W6Qlnz1OYviFUMJRQg
-	 1ckaEacovLw7rgI8vc4QSwDRJhrgGAE6K+0bUyC/aBHMaf6LoH8Xf+fB+BbjEiZwrs
-	 I4Bf0/3+dZT0xN8TBYH/QmAcXKcCP7nBIleYZQvCkIt0DB8ncXG2+8cH9XAQHubIAO
-	 8jmrQ/Dv6qb4U6uIqyuYEM2wuS1tJ9lhQIsbSZUXP5p6ZEbEqZuJFBZQ3PFlPx774c
-	 SFjAmvY7SefM8+lFK47eEOvonC2dT/uvZ08iPKXNp/Sm8M5UOUw15+BgMREYheFdKP
-	 ehqA7/XXRPtwg==
-Subject: Re: [PATCH net 03/10] inet: frag: reject fragments with mixed
- readability in reassembly
+	b=WJ1oKYq5yHAAzwnzeGXMJF1mVVpQ4/l5pWdKveJPyNWrpNe4LfPmEPDPDgP3/Yqeq
+	 ZvQY7tFNpZ0pKKe69m4VQ/nfPEuqAb8IhRshkanScZ+9Q6yKHLxLlCmfGnpWSULURD
+	 OOihkF27vozTkMRMELy/UYiQN1QBavUE+VsILufMxC7AQKi+HgG8fBaxb6JvZOLlI8
+	 586EyKL/WCbvrkdDX7AysQ+WMqbChD73tbQHZ8C3cm7agyJp0R0e4qXl5UEQ+SNHpZ
+	 icSwaWKdw6Rzm3yziOI1dRDh4BW6lC/MSqYQzWxDPUavz3EcBZvZXR+2kxrsTBsDSQ
+	 KlgGDuXSQysPg==
+Subject:
+ Re: [PATCH net 04/10] net: skbuff, skmsg, strparser: reject unreadable frags
 From: netdev-bot+sashiko@kernel.org
 To: tavip@google.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -53,11 +53,11 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  kaiyuanz@google.com, ilias.apalodimas@linaro.org, hawk@kernel.org,
  mcroce@microsoft.com, herbert@gondor.apana.org.au, ecree.xilinx@gmail.com,
  bpf@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Fri, 04 Dec 2026 22:07:49 +0000
-Message-ID: <179642206934.3146.322907419982921858@kernel.org>
-In-Reply-To: <26a527b0c0dc802b38a8a25081a101b4e3263841.1796329894.git.tavip@google.com>
-References: <26a527b0c0dc802b38a8a25081a101b4e3263841.1796329894.git.tavip@google.com>
-X-sashiko-severity: Medium
+Date: Fri, 04 Dec 2026 22:07:51 +0000
+Message-ID: <179642207129.3146.8928415353994266777@kernel.org>
+In-Reply-To: <45de3e0b30489d345270cdc5c582218dc119cc31.1796329894.git.tavip@google.com>
+References: <45de3e0b30489d345270cdc5c582218dc119cc31.1796329894.git.tavip@google.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -70,186 +70,120 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch propagates head->unreadable to the wrapper skb that
-  inet_frag_reasm_prepare() (net/ipv4/inet_fragment.c) allocates when…
-- [Low] The commit message says the patch will "reject a fragment" when
-  its readability differs from the queue's.
-- [Low] The commit message gives two triggers for mixed readability.
+- [Low] Concern: the commit message says the issue was "reproduced and
+  verified with the accompanying net_test KUnit tests", but this commit…
+- [Low] The commit uses the trailer "Assisted-by: LLM".
+- [Low] The patch adds a new error class to skb_to_sgvec() but leaves its
+  documentation and the related comments unchanged.
 
 --
 
-inet: frag: reject fragments with mixed readability in reassembly
+net: skbuff, skmsg, strparser: reject unreadable frags
 
-This patch makes inet_frag_queue_insert() reject a fragment when its
-readability differs from the fragments already queued, in the same way
-as the existing secpath check. It also copies head->unreadable to the
-wrapper skb that inet_frag_reasm_prepare() allocates when the first
-fragment already carries a frag_list.
+This patch makes scatterlist conversion, __skb_send_sock(), sockmap verdict
+processing and strparser return -EFAULT when they see skbs with unreadable
+net_iov frags, rather than dereferencing NULL page pointers.
+sk_psock_skb_ingress_enqueue() now passes errors other than -EMSGSIZE back to
+the caller instead of retrying skb_linearize(). The verdict path also clears
+SK_PSOCK_TX_ENABLED on the faulted psock.
 
-> Mixing readable and unreadable fragments in the same
-> reassembly queue (for example, when fragments split across a devmem queue
-> and a normal queue, or when a size-threshold spill places only larger
-> fragments in unreadable netmem) produces a mixed-readability reassembled
-> skb that fails on delivery with -EFAULT or -ENODEV.
-
-[Severity: Low]
-
-Can the size-threshold example happen in this tree?
-
-Both devmem and io_uring zcrx bind through
-netif_mp_open_rxq()->__netif_mp_open_rxq(), and that function refuses a
-non-zero header-data-split threshold:
-
-net/core/netdev_rx_queue.c:__netif_mp_open_rxq() {
-    ...
-	if (dev->cfg->hds_thresh) {
-		NL_SET_ERR_MSG(extack, "hds-thresh is not zero");
-		return -EINVAL;
-	}
-    ...
-}
-
-With hds_thresh == 0, the payload of every packet on a memory provider
-queue goes to net_iov frags. Drivers also cannot copybreak net_iov
-memory. So a threshold-based mix within one queue does not look possible
-upstream, and only the cross-queue case seems to apply to current
-kernels.
-
-That example may come from the per-socket devmem RX work mentioned
-later in the message. Could it be dropped or qualified, so stable
-backporters get an accurate picture of the exposure?
-
-> diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-> index f330d0a398233..caf07cf1a411c 100644
-> --- a/net/ipv4/inet_fragment.c
-> +++ b/net/ipv4/inet_fragment.c
-> @@ -444,9 +444,15 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
->  {
->  	struct sk_buff *last = q->fragments_tail;
->  
-> -	/* The reassembled skb keeps the first fragment's secpath. */
-> -	if (last && !secpath_equal(last, skb))
-> -		return IPFRAG_MIXED_SECPATH;
-> +	/* The reassembled skb keeps the first fragment's secpath and
-> +	 * readability state.
-> +	 */
-> +	if (last) {
-> +		if (!secpath_equal(last, skb))
-> +			return IPFRAG_MIXED_SECPATH;
-> +		if (skb_frags_readable(last) != skb_frags_readable(skb))
-> +			return IPFRAG_MIXED_READABILITY;
+> This issue was found by code inspection while developing per-socket
+> devmem RX and reproduced and verified with the accompanying net_test
+> KUnit tests.
 
 [Severity: Low]
+This is probably fine, but the KUnit tests mentioned here are not in this
+commit. They seem to come later in the series, in "net: kunit: test
+unreadable net_iov defrag and skb helpers". There,
+netmem_unreadable_test_sg_and_strp() checks that skb_to_sgvec() returns
+-EFAULT, and also exercises skb_send_sock_locked() and strp_data_ready().
 
-The commit message says this will "reject a fragment". Don't the
-callers end up discarding the whole datagram instead?
+Would it be worth naming that patch here?
 
-In ip_frag_queue(), every error except IPFRAG_DUP falls through to
-discard_qp:
+> Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
+> Assisted-by: LLM
+> Signed-off-by: Octavian Purdila <tavip@google.com>
 
-net/ipv4/ip_fragment.c:ip_frag_queue() {
-    ...
-insert_error:
-	if (err == IPFRAG_DUP) {
-		SKB_DR_SET(reason, DUP_FRAG);
-		err = -EINVAL;
-		goto err;
-	}
-	if (err == IPFRAG_OVERLAP)
-		__IP_INC_STATS(net, IPSTATS_MIB_REASM_OVERLAPS);
-	err = -EINVAL;
-discard_qp:
-	inet_frag_kill(&qp->q, refs);
-	__IP_INC_STATS(net, IPSTATS_MIB_REASMFAILS);
-    ...
-}
+[Severity: Low]
+This isn't a bug, but Assisted-by is not one of the tags in $signature_tags
+in scripts/checkpatch.pl. Checkpatch will give a non-standard signature
+(BAD_SIGN_OFF) warning for this line.
 
-ip6_frag_queue() and nf_ct_frag6_queue() also treat any non-DUP error
-as a failure.
+"LLM" also doesn't name the tool. Documentation/process/generated-content.rst
+asks "What tools were used?".
 
-So a single fragment that lands on a queue with different readability
-kills the queue and drops every fragment already queued. One example
-is a non-first fragment that RSS hashes away from the devmem queue.
+Documentation/process/maintainer-netdev.rst asks that bug fixes describe how
+the issue was found and validated "in plain English, not with special tags
+or annotations".
 
-Dropping the datagram matches IPFRAG_MIXED_SECPATH. However, the skb is
-freed with the default NOT_SPECIFIED drop reason, and there is no
-dedicated counter like IPSTATS_MIB_REASM_OVERLAPS. Only REASMFAILS goes
-up.
+Could the tool use go in the commit message body instead? The same trailer is
+on the other patches in the series.
 
-Would a specific drop reason or counter be worth adding? Could the
-commit message also say that the whole datagram is discarded?
+> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+> index 8ac7ad1378a12..d20d08682a132 100644
+> --- a/net/core/skbuff.c
+> +++ b/net/core/skbuff.c
 
-> +	}
+[ ... ]
+
+> @@ -5391,6 +5396,9 @@ __skb_to_sgvec(struct sk_buff *skb, struct scatterlist *sg, int offset, int len,
+>  		offset += copy;
+>  	}
 >  
->  	if (skb->truesize > INET_FRAG_MAX_TRUESIZE - q->truesize)
->  		return IPFRAG_TOOBIG;
-> @@ -639,6 +645,7 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
->  		head->truesize += clone->truesize;
->  		clone->csum = 0;
->  		clone->ip_summed = head->ip_summed;
-> +		clone->unreadable = head->unreadable;
->  		add_frag_mem_limit(q->fqdir, clone->truesize);
->  		skb_shinfo(head)->frag_list = clone;
->  		nextp = &clone->next;
+> +	if (unlikely(!skb_frags_readable(skb)) && skb_shinfo(skb)->nr_frags)
+> +		return -EFAULT;
+> +
+>  	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
+>  		int end;
+>  
+> diff --git a/net/core/skmsg.c b/net/core/skmsg.c
+> index 8a3b8536c0c21..f56393b43a462 100644
+> --- a/net/core/skmsg.c
+> +++ b/net/core/skmsg.c
+> @@ -560,6 +560,9 @@ static int sk_psock_skb_ingress_enqueue(struct sk_buff *skb,
+>  	 */
+>  	num_sge = skb_to_sgvec(skb, msg->sg.data, off, len);
+>  	if (num_sge < 0) {
+> +		if (num_sge != -EMSGSIZE)
+> +			return num_sge;
+> +
+>  		/* skb linearize may fail with ENOMEM, but lets simply try again
+>  		 * later if this happens. Under memory pressure we don't want to
+>  		 * drop the skb. We need to linearize the skb so that the mapping
 
-[Severity: Medium]
+[Severity: Low]
+Should the documentation and comments be updated now that skb_to_sgvec()
+can return -EFAULT?
 
-With this propagation, can the devmem receive path actually deliver
-the nested layout built here? After this branch the chain is:
+The skb_to_sgvec() kernel-doc in net/core/skbuff.c still lists only one
+error:
 
-  head->frag_list  = clone
-  clone->frag_list = original frag_list of the first fragment
-  clone->next      = later fragments (nextp = &clone->next is used by
-                     inet_frag_reasm_finish())
+ *	region of the buffer space attached to a socket buffer. Returns either
+ *	the number of scatterlist items used, or -EMSGSIZE if the contents
+ *	could not fit.
 
-tcp_recvmsg_dmabuf() moves to the next skb with:
+This caller now handles -EMSGSIZE differently from other errors. The comments
+around it still say skb_to_sgvec() fails only when MAX_MSG_FRAGS is exceeded,
+and that after linearizing "the mapping in skb_to_sgvec can not error".
 
-net/ipv4/tcp.c:tcp_recvmsg_dmabuf() {
-    ...
-		skb = skb_shinfo(skb)->frag_list ?: skb->next;
-    ...
-}
+The comment in sk_psock_verdict_apply() also looks out of date:
 
->From the clone, it goes down into clone->frag_list and follows that
-chain to NULL. It never comes back to clone->next.
+		 * queue work otherwise we may get OOO data. Otherwise,
+		 * if sk_psock_skb_ingress errors will be handled by
+		 * retrying later from workqueue.
 
-The bytes of the later fragments are never reached, and remaining_len
-stays non-zero. The result is -EFAULT, or a short read followed by
--EFAULT on the next call.
+When the error is not -EAGAIN, sk_psock_backlog() does not retry. It treats
+the error as a hard error:
 
-Before this patch, the readable clone failed earlier with -ENODEV:
-
-	if (skb_frags_readable(skb)) {
-		err = -ENODEV;
-		goto out;
-	}
-
-So this input is not a regression. But it also doesn't seem to deliver
-the "uniformly unreadable fragments to reassemble" case described in
-the commit message.
-
-The readable path, __skb_datagram_iter() via skb_walk_frags(), handles
-nested frag_lists, so only the devmem consumer disagrees with this
-layout. The accompanying KUnit test only checks the readability flag on
-the wrapper, not delivery.
-
-Hitting this needs an unreadable first fragment that already has a
-frag_list. One example is the inner first fragment of a tunnelled
-datagram that was reassembled itself, so it may be uncommon.
-
-Should tcp_recvmsg_dmabuf() walk nested frag_lists? Or should
-reassembly avoid building this layout when the head is unreadable?
+				/* Hard errors break pipe and stop xmit. */
+				sk_psock_report_error(psock, ret ? -ret : EPIPE);
+				sk_psock_clear_state(psock, SK_PSOCK_TX_ENABLED);
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796329894.git.tavip%40google.com
