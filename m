@@ -1,107 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796427959;
-	b=K+7dJxXfknxT417GI9a71NzViefTkOJcRTKKiyX4R3YdLOqQBkEDYKT64cAwGCAKqcnG
-	 7YhMGH6i59lWRRNmviaeDG32naayO/l2FapYkvjJ6M/Aj/UaSQ/adQEeV0BrfBSPjgYc3
-	 AY4OTHtCG47kAaT2ta1oDcETE/oimaOA+ovmHvb6TNYMFSgV6yY9B4xEzf5oqAj9n4+BW
-	 hHEGWk3bbs3996Dm8TK6dMBrwraUYN2skwLBQMNrpNW6kmCpBEXXo8sy/iVVE3mfi7P/g
-	 KJFhyaUkdcqZH1eeEsQqGU69jN/q4XROneuFERMDc7Ph237f4hYS6aB0zd2T9vQh8EQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427959;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version;
-	bh=AUXe1Kkief63E/7rbRRgZwjRRRy6HX841xDkEmL5XZE=;
-	b=DOzOUEzh7Bf7TVA0mxKKYYQ0iDawaO5Sh2rATyHuw3UualWNiSKRdQNwfm5nDadVQFl+
-	 shznT7j8zJYItYdwtwUDYcRd85RrDYTtCReCd8SOLWoWJRU8oEDzrwqTWYn25adgddLeQ
-	 gl8GuQAhEwvIsT6EcjAxmzjT5kjwgCcPqJrXgj39fpsW0MPqon5wuGcCQhL+h9h4YNO02
-	 SgMyLlt82XPez8blL0NAyspIO74r81gbOoHOUVyWjtlCS16qXxqbYR3cmFWxhGscizXLu
-	 aiNUiNOChZ/nZomkCdYc2ExGByT6fAtVHGh3jnKmgWKIIcDacUvyyF2FOl/67kT34RA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=HAKYsxLm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796428036;
+	b=4NOlmmzySO4NgJDuvQvke+5L63HRIQ21VycW/G/TR+Masx8Mvoh5TEREB3uAFjYdeMkT
+	 JMfiNpGUPYqHHwr7HuoRwGvfCSN7Az+Cyna4sLoWX8CuvqV9b1RfY0z/v8r1TTuwEmSm4
+	 oBcTDdGgljbzJtLmWJzGequwIUGZx6HmznFeFmHXfLdnzF21id2aMlu6R4Y9w1ETAS4qq
+	 gBKLB7xkaLI5pQkbQRFLL0VeDE1IP4rwjxHHE4T05BxVHdJyG0OvghKoE3tCBUm0M4Nbh
+	 qYmm49K0rruiPRbq5PWUCiiIvQ4J7e5+QvuYM3/qJdy06ad/K5GM8BMgDHJbagY5CEA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796428036;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=pKHrwfJcvE78yZYGYSRgkVuTzSox/roeIpZeTNUkP7Y=;
+	b=2Urf0XeUKfaALu6g82NC1/CMf1bahhGSY9CcBOeAh4FKbACI7XH871AGmhLh3fkkj8F3
+	 VII1v2vMkIYas3keMr/L7CPYMih8DUr48dPLvffxlsYaH3ch19qINeNzObaYA6wiFa4cH
+	 /0EBQsokNv6qS3zVAAZRraX5K4sQnPy9gFFZAgszBg68i+sRpP/f6W0saPVkYw4bshEmB
+	 bm+rQ1oIhkKBtz4sBSCB6VeaWJznw6qE9HZkI4YjjpVmpBiIxTXJDJUPkdwxvkB8ygdS2
+	 epIrzfdDfekN3oOZDo1OahnHWw4b0eOvV1vW8fyMeighWJt13CEq0sGrk8SqxQhT4cg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y/eClI/x";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F9B8606A322
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 23:45:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F9B8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E19606A32C;
+	Fri,  4 Dec 2026 23:47:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=HAKYsxLm
-Received: from pps.filterd (m0528008.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4NApG7465254
-	for <bpf@vger.kernel.org>; Fri, 4 Dec 2026 15:45:58 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=AUXe1Kkief6
-	3E/7rbRRgZwjRRRy6HX841xDkEmL5XZE=; b=HAKYsxLmOJM79jNzRy4Wwb1Wwyf
-	XVCVFh+ntKq9dqbNKtrZEEZqv3YWo2uA1dhPt5UchFWXxYnmmxnAvRHnlE8ugitC
-	9FQY1llVjSLqN1n9Yd7ezWQhkTc+f+z8bgVfeSKxa68NlaTHBqQ/qi5eF/6d9zvw
-	Swd+IkuktCSQBoNlKA5rDYDChFvj/PYjTW4g4G0JSGviDrBYd4FeG4bXtjmScAjQ
-	NDC9mRb99DmAuzJoAe88whiCNHTUfFUEVlNJTFur2nPAwaeKWQyIglXafRWC9UQd
-	Z7lVo59Drl/8S8F2uYz5jYUkg9m6EmUzScICCMb0PI2VQJuHgvvnRpkNTaw==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jc3tq9n5d-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 15:45:58 -0800 (PST)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b421417c3cso1257875a91.0
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 15:45:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796427958; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dPA1qmqgdWroLs5aUWoDyNZnSkXIUT+qBt83faFGTwgbWUkFICzFc2vtu1LSsd550z
-         81PJUSe2qVb6kBCJ2JteMNOjNa+5cBqZQv6kG7cyatKtVvEbEm3DYLO7qJUrVXY6nRtd
-         0XCcf+vGOx6aJfY1DSYgpVeXZA7crLYSGklK0wW4rd3wIiV9t4c8e2KqnTASljBvDK9n
-         GcwH58ZiFZ0T5hGMgtlBopXPIBFb+A5tmRAlJlKcgIHmFHzju/wGG38BGPNimLuJA5eF
-         3Jv17qGYUdbzyrXFdkclqDWWJfNq4cRlu8jKfSDcQcqP6ygZNSr9cVPMQjd7RigA+cVc
-         gbRA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version;
-        bh=AUXe1Kkief63E/7rbRRgZwjRRRy6HX841xDkEmL5XZE=;
-        fh=aRZf2vbDF/69JVIIMxUP35QeFExOzag1CiVgEoZovxQ=;
-        b=JD48ne6juBWU16b6DdHjrGh6urzLVIQ8AkPnduRPZmlW/2ydEcuqbhb08KTI8XsVlB
-         BnF98yW9tCLSGdhpn8FOuFDaHN0TvvNF0Jq0Mg1uCmYkL7gnJsdZRHq4E23jkwU7x0Yc
-         0UODtKj7PJ9YCqzxjnU1VJGS7UPBaFmuOHEt9u4xuCcBYyk5A5aa5q0U5pxW7nGkDbI4
-         o9cRuSd5nDawHz8j762a4uxRJ0kjui9hTIWXt/m1SMYFDa8wbJJCEewdIQWuHtlJPVL0
-         b40801XyiwMp0Ew/yetsvdmR7xDZl63nBx5aH7ZpLdhtyxo+Ujgj9J5kYsDnnKGDnVvp
-         zXBg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796427958; x=1797032758;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=AUXe1Kkief63E/7rbRRgZwjRRRy6HX841xDkEmL5XZE=;
-        b=M9brt6V5LiEdFR3Oag/bQ+fRqJga/Q+uy2Bf7g2GIVJjooNOcFB1xvkALEC7QEDHsn
-         70mqxbuueuTya6dNpsfBuf300QW6tILK1DQoGGR1S1wDjPoevsZRh7XSJ0oPI9CyzDX3
-         4WCIXvaDw6BUoSQgK7r59pB1FVvdUf2mOdB7298NFuh8horol0+IIoFHcrHeAO+AiH/W
-         pIThroMhZMJEuZqzNHDAIU2872YE4hLFZVpVreDS3vRF2stuQCYmiQMt3bvwKNLZN3QH
-         54jpD6C7T9ZmNi7Ba9kSjgB14s2J2RlCnv1WUohGmBrRLqNcN/0xOjBzb4yd4ut+tjL3
-         LYqQ==
-X-Forwarded-Encrypted: i=1; AL+hErH0Za/W2N/NJlLIjeC3kEzDNTU1YGP/UMVI3i1KqbnEyu9YYoCPeHD86BEMSduvOKhOKqA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVx9VBFjQ04Q+IlXb4TEqc+ULOo6jlCu/61mevjjRjcAi1icfk
-	BVwhBK+GfwEymSxQOhDyvaXWAxVomZaw0MTRi9DX7ncjAdhgscHaC7pCV8gc9JwAZq3bzErmHZg
-	zT6BQgabMvcQ1SXAZb3PZSlHHS4o6FBwLtVe8ehCg99CHPnOC22eG36356BLDVBsKvCRHlUo1xK
-	+pzILSBTy4YM1OZBAY17NzeoF6hA0=
-X-Gm-Gg: AZFdTZcsq4+yZ1MqdgIiC/U3S2j7bkiLWqbdcB4t0s2nmjLNxivi6Zg43XIRqtKSea4
-	BXeMRAmqFVYA+2SsOXmyDZlzpXhZJpcyFNefPIbIvuEXnvpvt1jfe1+XXTOYmGKlQSShSD3ikt5
-	ZikPjSN6851HsRTKzM3tOwrvkp2db4/NcsKd2AVEEv1GUT2IknJ9b9rmQ20H5b/MuMW9AXN99UX
-	6Wkay+7YISc4wXCdDXpCGX+XXXu8Hu4Gd8PtYtDYefwqyJ1WHQ=
-X-Received: by 2002:a17:90b:1dc1:b0:3b3:ff70:4d0d with SMTP id 98e67ed59e1d1-3b5e061c180mr2692714a91.14.1796427957695;
-        Fri, 04 Dec 2026 15:45:57 -0800 (PST)
-X-Received: by 2002:a17:90b:1dc1:b0:3b3:ff70:4d0d with SMTP id
- 98e67ed59e1d1-3b5e061c180mr2692689a91.14.1796427957224; Fri, 04 Dec 2026
- 15:45:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y/eClI/x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A33621F00936;
+	Fri,  4 Dec 2026 23:47:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796428035;
+	bh=pKHrwfJcvE78yZYGYSRgkVuTzSox/roeIpZeTNUkP7Y=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Y/eClI/xRMn3lDgCZtcqvqFhpKFcKy7bL8gPrz1XFRWNV4bHDAVG+2WG2hoidVyww
+	 QvPCBJFdR8rm7xRWD6WSD58NaBZFunOKcw58WJx1aNFutGwndUUtRzovZ4wKuj7nHr
+	 BXpyz9llBujb5uvsxkSQq4gA6iQWNBx+2FlkbhpH6WvEWRlue130ZXjAK7A322kgjs
+	 f43UkE8hQS7mNCwiKOmlSYr/WVWHg6v6GRtF00vO1u1FnlOodfGC+rMmwUywtcBTib
+	 LnUvzfurdLaA84dP3UnllmwPlMUDhBvQXNlcvdYStKPFrfIRrLyUDqyydjIHF4cO5A
+	 SONv0vnf8Nacg==
+Subject: Re: [PATCH net v2] i40e: stop XSK queue pairs in VSI shutdown order
+From: netdev-bot+sashiko@kernel.org
+To: matt@boondocker.io
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, bpf@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Fri, 04 Dec 2026 23:47:14 +0000
+Message-ID: <179642803419.3146.8192971095663256302@kernel.org>
+In-Reply-To: <20261203-b4-i40e-xsk-queue-order-v2-1-e14b712d5fc2@boondocker.io>
+References: <20261203-b4-i40e-xsk-queue-order-v2-1-e14b712d5fc2@boondocker.io>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -111,96 +65,295 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124221758.3230929-1-toddfreed@meta.com> <20261124221758.3230929-7-toddfreed@meta.com>
- <871p87iojw.fsf@all.your.base.are.belong.to.us>
-In-Reply-To: <871p87iojw.fsf@all.your.base.are.belong.to.us>
-From: Todd Bert Freed <toddfreed@meta.com>
-Date: Fri, 4 Dec 2026 15:45:46 -0800
-X-Gm-Features: Aa3M54oRyg23rPAwpKjCMwP9dE8sc_ZTdz2-0zZzfTWYJ05s5tkdWn6pqkqc9zE
-Message-ID: <CADh2yMzq1KdtsTUx5HczsnigZnu2ag9mLPRFp2fW80EaH5wKyw@mail.gmail.com>
-Subject: Re: [PATCH net-next v3 06/12] net/sched: add act_psp for psp
- transport mode
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>,
-        Daniel Zahka <daniel.zahka@gmail.com>,
-        Donald Hunter <donald.hunter@gmail.com>,
-        Dragos Tatulea <dtatulea@nvidia.com>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
-        Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-        linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Pedro Tammela <pctammela@mojatatu.com>,
-        Saeed Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
-        Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
-        Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-        Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
-        =?UTF-8?B?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?= <ast@fiberby.net>,
-        Qingfang Deng <qingfang.deng@linux.dev>,
-        =?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@redhat.com>,
-        Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>,
-        =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
-        Hangbin Liu <hangbin.liu@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-X-Proofpoint-ORIG-GUID: p1c5ZRzG3dwZUOHUIGoFIr98uMwBK20g
-X-Authority-Analysis: v=2.4 cv=HovjiETS c=1 sm=1 tr=0 ts=6b1350b6 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=_1IyUuN4QrATX339ibzo:22
- a=o9-aMwXUQpbz1PAJKCMA:9 a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA5NCBTYWx0ZWRfXx3IoEElX2nXd
- F3d72jVI+OjnKLI7/2HRuruDzAc2WL2dPGtB7sAfebs40uOxpqmkpAhdD/W3+SLPF7VV7OebPBo
- 63Q0FVpqpTBOjtSYJ/5PfAnxGXEniKU=
-X-Proofpoint-GUID: p1c5ZRzG3dwZUOHUIGoFIr98uMwBK20g
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA5NCBTYWx0ZWRfXwJSCTouocV7J
- ZlpsY5bgEC3Nbk/mx79ho4EjF89dOx+Dk2qFWr+Q1tTNn73ZDnt3X9zkcwOhiMJKN/lJl2ixWry
- nujrMz2Ij7BUiujLIcdQjGS0JYIXHLkgTliJtrG9yau7udGiAuoc4an5voKvbReEpLrwHqS+a01
- jnnP68xDIrJZfv3JedkaDHXTwe7x6p1+HVFRyIu7AYxnfO+ZhCCu9rq+YHoUdQqDB4nl1ENJ3To
- 3rPJdG9AhyC+6KLwGS080RIcVyt4LkVTtLxpqFCgv1MhReb5zMASS9sYTtDCktGv+0PLGvZyRpp
- FAHNphW5NenmxRhnhant0qhodr1NVMDrRjcpNyh2I7h/ewbIYOLWZFqdaMntwuO+tPAtXzETYTi
- fz4GUxwNF7yUKju3E/hYSWsWurmE/lvUGPuswDe4KuBbMqRC2HoSV1bIJwgIEHX8vRJuobq555g
- 11xVlqJVse0KywMq1Tw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_05,2026-12-03_04,2025-10-01_01
 
-> > +             if (unlikely(skb_is_decrypted(skb) || tcf_psp_sk_offload(skb)))
-> > +                     return tcf_psp_drop(p, skb, SKB_DROP_REASON_PSP_OUTPUT);
-> > +             if (unlikely(!tcf_psp_set_transport_header(skb)))
-> > +                     return tcf_psp_drop(p, skb, SKB_DROP_REASON_PSP_OUTPUT);
-> > +             skb_dst_drop(skb);
-> > +             skb_dst_set(skb, dst_clone(&params->md->dst));
->
-> I'll continue my perf questions! dst_clone() -- potential contention
-> point/cacheline ping-pong for multiple cores sharing the assoc?
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-Yeah, definitely.
+Critical: 0 · High: 1 (1) · Medium: 1 · Low: 3
 
-I implemented a percpu METADATA_PSP dst, and it shows a substantial perf boost.
-Measured this on x86_64 with CX7, with 32 threads sending 64 byte UDP, each
-thread matched by its own flower filter:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-                                       v3 (shared dst)   percpu dst
-  all filters use one encap action        10.6 Mpps       14.0 Mpps
-  each filter has its own encap action    14.0 Mpps
+- [High] If a queue-pair disable times out, the error path still frees
+  buffers the device may own and leaves the PF stuck in…
+- [Medium] i40e: i40e_pf_txq_wait() 20 ms timeout multiplies sequentially
+  across VFs
+- [Low] The patch changes timing for every caller of the shared helper
+  i40e_pf_txq_wait(), but the commit message only describes the AF_XDP…
+- [Low] In the rewritten enable branch of i40e_queue_pair_toggle_rings(),
+  an Rx enable timeout is now silent.
+- [Low] The concern is that the kernel-doc of i40e_pf_txq_wait()
+  ("Returns -ETIMEDOUT in case of failing to reach the requested state…
 
-perf shows the time in the dst refcount: dst_release() at Tx completion,
-and around the action call in tcf_classify().
+Pre-existing issues:
+- [High] The per-queue-pair disable path never stops the netdev Tx
+  subqueue before tearing down the regular Tx ring.
 
-In v4 I'll have the action keep one METADATA_PSP dst per possible CPU.
+--
 
-Each dst is 256 bytes, and with a lot of cores and a lot of rules, that
-can eat up quite a bit of memory.
+i40e: stop XSK queue pairs in VSI shutdown order
 
-I'll note that, as is noted in the docs, PSP is primarily intended for
-use with hardware offload. With hardware offload (coming in the next
-series), and skip_sw, these dsts won't be allocated at all.
+This commit makes the i40e per-queue-pair disable path follow the
+whole-VSI shutdown sequence, and on enable it brings Rx up before Tx. It
+also converts i40e_pf_txq_wait() to read_poll_timeout() with a 1ms enable
+deadline and a 20ms disable deadline. The per-queue disabled wait moves
+into a new helper, i40e_queue_pair_wait_queues_disabled().
 
-But for the sw use case the percpu dst's are the right trade-off.
+> diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
+> index abbc71e815ae3..555eac07e28b8 100644
+> --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
+> +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
 
--Todd
+[ ... ]
+
+> @@ -4660,6 +4661,8 @@ static void i40e_netpoll(struct net_device *netdev)
+>  #endif
+>  
+>  #define I40E_QTX_ENA_WAIT_COUNT 50
+> +#define I40E_TXQ_ENABLE_TIMEOUT_US 1000
+> +#define I40E_TXQ_DISABLE_TIMEOUT_US 20000
+>  
+>  /**
+>   * i40e_pf_txq_wait - Wait for a PF's Tx queue to be enabled or disabled
+> @@ -4674,20 +4677,16 @@ static void i40e_netpoll(struct net_device *netdev)
+>   **/
+>  static int i40e_pf_txq_wait(struct i40e_pf *pf, int pf_q, bool enable)
+>  {
+> -	int i;
+>  	u32 tx_reg;
+>  
+
+[Severity: Medium]
+Could the longer disable deadline turn into a multi-second stall on
+SR-IOV setups?
+
+i40e_reset_all_vfs() walks every VF up to pf->num_alloc_vfs and calls
+i40e_vsi_wait_queues_disabled() for each VF VSI. It ignores the return
+value. i40e_free_vfs() does the same for VFs without
+I40E_VF_STATE_INIT set.
+
+Neither loop stops on the first -ETIMEDOUT, and neither shares one
+deadline across VFs. The earlier VPGEN_VFRSTAT wait in
+i40e_reset_all_vfs() does share one. i40e_pf_wait_queues_disabled()
+stops on the first error.
+
+Before this patch, a Tx queue that never cleared QENA_STAT cost about
+100-200us per VSI. With I40E_TXQ_DISABLE_TIMEOUT_US it costs 20ms per
+VSI. With I40E_MAX_VF_COUNT (128) VFs, that adds up to about 2.56
+seconds.
+
+A surprise removal or PCIe link loss is enough to hit this. rd32() then
+returns 0xffffffff, so QENA_STAT reads as set forever and every call
+runs for the full 20ms. i40e_control_tx_q(), i40e_control_rx_q() and
+the VFRSTAT loop all finish quickly on such reads. That leaves
+i40e_pf_txq_wait() as the bottleneck.
+
+When lock_acquired is true, i40e_rebuild() keeps rtnl held across
+i40e_reset_all_vfs(). That covers callers such as
+i40e_do_reset_safe() and the i40e_io_resume() path, so the whole stall
+happens under rtnl.
+
+Should i40e_pf_txq_wait() give up early on an all-ones read? Or should
+the VF loops share a single deadline, or stop after the first timeout?
+Is the 20ms disable deadline needed for VF queues at all, or only for
+the XSK queue-pair path this patch is fixing?
+
+[ ... ]
+
+> +	/* QENA_STAT stays set until the disable marker leaves the Tx pipe.
+> +	 * The pipe can take milliseconds to drain even when the ring is empty.
+> +	 */
+> +	return read_poll_timeout(rd32, tx_reg,
+> +				 enable == !!(tx_reg & I40E_QTX_ENA_QENA_STAT_MASK),
+> +				 200, enable ? I40E_TXQ_ENABLE_TIMEOUT_US :
+> +				 I40E_TXQ_DISABLE_TIMEOUT_US, false, &pf->hw,
+> +				 I40E_QTX_ENA(pf_q));
+>  }
+
+[Severity: Low]
+
+i40e_pf_txq_wait() is shared by every Tx queue enable and disable in the
+driver, not only the AF_XDP queue-pair path. Before this patch both
+directions waited roughly 100-200us (10 x usleep_range(10, 20)). Now
+disable waits up to 20ms and enable waits up to 1ms.
+
+Callers include i40e_vsi_enable_tx() via i40e_control_wait_tx_q(),
+i40e_vsi_wait_queues_disabled() from i40e_vsi_stop_rings(),
+i40e_pf_wait_queues_disabled(), the VF reset paths, and
+i40e_ctrl_vf_tx_rings() in i40e_virtchnl_pf.c.
+
+Could the commit message say that queue control timing changes across the
+whole driver? Could it also say where the new 1ms enable deadline
+(I40E_TXQ_ENABLE_TIMEOUT_US) comes from?
+
+[ ... ]
+
+> @@ -13408,46 +13412,38 @@ static int i40e_queue_pair_toggle_rings(struct i40e_vsi *vsi, int queue_pair,
+>  					bool enable)
+>  {
+>  	struct i40e_pf *pf = vsi->back;
+> -	int pf_q, ret = 0;
+> +	int xdp_q, pf_q, ret;
+> +	bool has_xdp;
+>  
+> +	has_xdp = i40e_enabled_xdp_vsi(vsi);
+>  	pf_q = vsi->base_queue + queue_pair;
+
+[ ... ]
+
+> +	if (!enable) {
+> +		/* Use the same firmware transition as i40e_vsi_stop_rings().
+> +		 * Both TX queues must be announced before RX is stopped.
+> +		 */
+> +		i40e_pre_tx_queue_cfg(&pf->hw, pf_q, false);
+> +		if (has_xdp)
+> +			i40e_pre_tx_queue_cfg(&pf->hw, xdp_q, false);
+> +		i40e_control_rx_q(pf, pf_q, false);
+> +		msleep(I40E_DISABLE_TX_GAP_MSEC);
+> +		wr32(&pf->hw, I40E_QTX_ENA(pf_q), 0);
+> +		if (has_xdp)
+> +			wr32(&pf->hw, I40E_QTX_ENA(xdp_q), 0);
+
+[Severity: High]
+
+This is a pre-existing issue and was not introduced by this patch. Since
+the patch rewrites this disable sequence, though: what stops
+ndo_start_xmit on this queue while the regular Tx ring is torn down?
+
+i40e_queue_pair_disable() only disables the IRQ and NAPI. None of
+i40e_queue_pair_disable(), i40e_queue_pair_toggle_rings(),
+i40e_xsk_pool_enable() or i40e_xsk_pool_disable() calls
+netif_tx_stop_queue() or synchronize_net(). In this driver,
+netif_tx_disable() is only called from i40e_down().
+
+For the regular ring, the cleanup then runs with no synchronization
+against xmit:
+
+drivers/net/ethernet/intel/i40e/i40e_main.c:i40e_queue_pair_clean_rings() {
+	i40e_clean_tx_ring(vsi->tx_rings[queue_pair]);
+	if (i40e_enabled_xdp_vsi(vsi)) {
+		...
+		synchronize_rcu();
+		i40e_clean_tx_ring(vsi->xdp_rings[queue_pair]);
+	}
+	...
+}
+
+i40e_clean_tx_ring() frees every tx_bi skb, clears tx_bi and the
+descriptor ring with memset(), and resets next_to_use. Meanwhile,
+i40e_lan_xmit_frame()->i40e_xmit_frame_ring() checks no driver state
+before doing this:
+
+	first = &tx_ring->tx_bi[tx_ring->next_to_use];
+	first->skb = skb;
+
+If the cleaner frees that slot, can i40e_tso() or i40e_tx_map() go on to
+use a freed skb, or can the skb be freed twice?
+
+The XDP ring is covered by the __I40E_CONFIG_BUSY check in
+i40e_xdp_xmit() plus the synchronize_rcu() above. The window is not new
+either: the old code already had mdelay(50) before cleanup.
+
+>  
+[ ... ]
+> +		return i40e_queue_pair_wait_queues_disabled(vsi, pf_q);
+
+[Severity: High]
+
+What happens when this still returns -ETIMEDOUT? The Tx and XDP Tx
+deadline is a fixed 20ms (I40E_TXQ_DISABLE_TIMEOUT_US), and
+i40e_pf_rxq_wait() still polls 10 x usleep_range(10, 20). If the regular
+Tx queue times out, i40e_queue_pair_wait_queues_disabled() also returns
+before it polls the XDP Tx and Rx queues.
+
+The caller does not make cleanup depend on the result:
+
+drivers/net/ethernet/intel/i40e/i40e_main.c:i40e_queue_pair_disable() {
+	err = i40e_enter_busy_conf(vsi);
+	...
+	err = i40e_queue_pair_toggle_rings(vsi, queue_pair, false /* off */);
+	i40e_clean_rx_ring(vsi->rx_rings[queue_pair]);
+	i40e_queue_pair_clean_rings(vsi, queue_pair);
+	i40e_queue_pair_reset_stats(vsi, queue_pair);
+
+	return err;
+}
+
+So the ring and XSK buffers are released while QENA_STAT may still be
+set. __I40E_CONFIG_BUSY is not cleared, and NAPI and the IRQ for the pair
+stay disabled.
+
+i40e_xsk_pool_disable() then returns early:
+
+drivers/net/ethernet/intel/i40e/i40e_xsk.c:i40e_xsk_pool_disable() {
+	if (if_running) {
+		err = i40e_queue_pair_disable(vsi, qid);
+		if (err)
+			return err;
+	}
+
+	clear_bit(qid, vsi->af_xdp_zc_qps);
+	xsk_pool_dma_unmap(pool, I40E_RX_DMA_ATTR);
+	...
+}
+
+This skips clear_bit(), xsk_pool_dma_unmap() and i40e_queue_pair_enable().
+i40e_queue_pair_enable() is the only queue-pair path that clears
+__I40E_CONFIG_BUSY. i40e_xsk_pool_enable() has the same early return, and
+it leaves the earlier xsk_pool_dma_map() and set_bit(af_xdp_zc_qps) in
+place.
+
+xp_disable_drv_zc() only WARNs on this error. xp_release_deferred() then
+frees the UMEM, which the device may still reference.
+
+With __I40E_CONFIG_BUSY left set, i40e_watchdog_subtask() and
+i40e_reset_subtask() bail out. A later MTU change goes through
+i40e_change_mtu()->i40e_vsi_reinit_locked(), which spins forever while
+holding rtnl:
+
+	while (test_and_set_bit(__I40E_CONFIG_BUSY, pf->state))
+		usleep_range(1000, 2000);
+
+The commit message says the status is polled "before cleaning the rings
+and releasing the AF_XDP pool". Nothing makes the cleanup or the pool
+release depend on the poll succeeding, though.
+
+Could a link partner sending PAUSE or PFC XOFF frames stall the Tx pipe
+for more than 20ms and reach this path? That would give the same
+"networking stopped responding" result the commit is trying to fix.
+
+>  	}
+>  
+> -	return ret;
+> +	/* The whole-VSI enable path brings RX up before TX. */
+> +	i40e_control_rx_q(pf, pf_q, true);
+> +	ret = i40e_pf_rxq_wait(pf, pf_q, true);
+> +	if (ret)
+> +		return ret;
+
+[Severity: Low]
+
+Is it intended that an Rx enable timeout is now silent here?
+i40e_pf_rxq_wait() does not log anything. The old code printed "VSI seid
+%d Rx ring %d %sable timeout" in this case. The whole-VSI path in
+i40e_vsi_enable_rx() also logs it:
+
+	dev_info(&pf->pdev->dev,
+		 "VSI seid %d Rx ring %d enable timeout\n",
+		 vsi->seid, pf_q);
+
+Tx enable failures and all disable failures still log. That makes an XSK
+setsockopt failing here with -ETIMEDOUT the only case that leaves nothing
+in the kernel log.
+
+> +	ret = i40e_control_wait_tx_q(vsi->seid, pf, pf_q, false, true);
+> +	if (ret || !has_xdp)
+> +		return ret;
+> +	return i40e_control_wait_tx_q(vsi->seid, pf, xdp_q, true, true);
+>  }
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-b4-i40e-xsk-queue-order-v2-1-e14b712d5fc2%40boondocker.io
