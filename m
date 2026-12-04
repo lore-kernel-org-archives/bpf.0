@@ -1,72 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796346984;
-	b=T7a21mQHiRj8RWCZLFutHBperuQ081abs0QBnVZPHttnlwXOMRgzP/HpdfJLzVEOZb49
-	 mIJF/sjQc6n3cm7SMiofttYpAvhLvnDP42tYFNi4jlXiHI8Nlypq5V5CWFjcx6dhh/WHv
-	 PhiuNS7WaHrGMDoK1XRuh64FXzydHW4Q7m/fycr6EJ92L0DPRCAw56gm/uxtlzpQbDZlH
-	 6MtT5gSvBru1yOEyzOLDcvDqx8o56bw6BPqVAcEXHlB6iuDfl9S50oVp4C3ZeIrd6TJsp
-	 EI29cVoNipplAROVKQzYwjm4NZFRlt0lPwVOovZSxZItTLnnhXJ49xoz6GiFooeoVkg==
+	t=1796348120;
+	b=Tti42hCovRqOchT+0WrcSfuuw3hZ0nvKRthAVls3rbjzbIqitMaIka9fWe/e+csk9jYd
+	 pH/DFMHQxdFjqzSqpW1tj9z9TWmW6RzRahcubIePvZwSbpF7c7h/59rFCyGmN9N8Sf8mB
+	 y8YxF0pyzSjj+Yy6FknG9+RzUV/AvM4lFn2dWzJQ5Ta0cOtNGNx0ZkXPgv1enCCt7DI3p
+	 6lKdb0pEUPRgG8LALLKQ3QEfH4DsweFocWCohvEnWZASQIeYpJmh3hBp57Eu9Ecnx7o9W
+	 UCqpsvC9SDEb3iSLh4hjcW7PuKZthMhCj6D3RUoOvslqgJi3XOcS+n/2+XWCi6eOprw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796346984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796348120;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=yh2/JiWW00CrPe9jdJAwDroG7D70d8D17h2lNhGjbbc=;
-	b=zeW6Wb60DIGMtdndSrT+onaAuyhNU2FlrcyH521d1ZRP8je9JRPASm1Zh0RwRL1sTB7d
-	 yKI9MZJaeFZ8X9kkQ4N2+sGUPNQegiwDwI8zEC3+ZlkOSfpFyuYHox2kJeIDXKBPHWQyY
-	 k3BjkfLP/FjpS9HnHgtk42n7Yu30uh+vSVV/iR7Z4cyxIkoKGth66hOv0pPDRQqsEXQJM
-	 lw0bhjca30OVmax0ylRLhtGrQ2My7jz9FjKUyfM7eRWA+sLJWMsonQ4LXkBFvyiHY/6zI
-	 jR1ypK+pP31VziaqXKQvYHth8+mjNZU67grreqyFifUONbPDtsqiDtuZ1AfQEHYaiIw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=I9Xt8kNogv83oPZ9n8rUbhY5STGzzYVcNbRTQlskmX4=;
+	b=NZx+DlTh1xnaB0EayePtsCtss1mh8lWFBfHvjv7HomnFONgrOToteUrZrm75BArCcqP6
+	 S0ibkyfPtIo57ee23mdeag200IWi0B8ib6GE4JYpRP/eO5mwDxaGZIA+E9qIQvG3e+IBW
+	 fxxl3AbaKuYDLC/2Xnrp/fHyXNVxEr+FfFYBF6aIKcyl6zXg1unTLOXajeltXzJpc3UnO
+	 5ltdrinERrpYLLtAkImQqILTpSpKGJT+39FiROq3q/diIBt641pPV2IrgJHP1BFO6h9K7
+	 Qem3A4eyT5/5FowY3FqpStdyyBXFj9XWHt0tQY69GYXE6qYIkf/eHHHpzEfvK8x5vRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SckKdxMP;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cd3xQHFH;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2137606A32D
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 01:16:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2137606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7BFD606A322
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 01:35:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7BFD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SckKdxMP
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-862b952fb06so389377a34.0
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 17:16:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cd3xQHFH
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so228351a91.1
+        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 17:35:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796346983; x=1796951783; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yh2/JiWW00CrPe9jdJAwDroG7D70d8D17h2lNhGjbbc=;
-        b=SckKdxMPyHKI8b/qj89FNAFtolnw3Ftf3c+8fkrmIkGLpvBGXMmNrLp+aFHrQCFTKU
-         dVXOwOvuEtff1FHB3yLjaBKcHm8F44WKC+l5RPW+o22KLiv0Q2Atfyb7BqlmirBZs5cf
-         arjYH9Tc2Q9cyI3c6/XAxCBYZ5z9IKvV44aRzWtmMuWxg9dVa+hgiX277IrwPsXuceti
-         A0agFSx8m3wbdDgnjEHCZ1uside5arpwQkH3VyBgcRwHJzsnnXuzNX79ww0B5bILlsuo
-         DliJV1BkwD5w6Av3k256s+f/AbaW9KxsRFS1DHfDKM7Nr1L4W2nRt3v55m3F00i76ZPJ
-         PBWw==
+        d=gmail.com; s=20260707; t=1796348119; x=1796952919; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=I9Xt8kNogv83oPZ9n8rUbhY5STGzzYVcNbRTQlskmX4=;
+        b=Cd3xQHFHMIteqYOPrF+FFsluD10ub1nLkB+I9uvsP+FuKQqd7zdl/uDCHeFiA7j6fS
+         5Mx7tT5LvxYnbaEGmFjibxvirdD7GxMKNPwXa8aqY2pC/DJFlyrb3/hWjIyXjCv5odM5
+         T8jl5CsACBJVor17wzMIUj059NuKj/5g8wV+by+cTYaH5bTyuKRJb49VKj82M9gxqK4n
+         /eioFQ6zkK7Zjjltf8fiZJJ9MqPC//Y3Jry9+DUL3ssNq1by8adFvcCDApiIPqsJj4cQ
+         kz2RNCDQcUwiDIOUSxjdfY5jj30xiWn3d1yq+USfMoFgmihBOYgP1sAYRIJFa2s7kwKP
+         K9EA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796346983; x=1796951783;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
+        d=1e100.net; s=20260707; t=1796348119; x=1796952919;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yh2/JiWW00CrPe9jdJAwDroG7D70d8D17h2lNhGjbbc=;
-        b=HtD9HwWAgy3Y68gsQ6l9hHfXOFaDPIUiLbih5rTv0P/CJjwEhjXL5NzeezCjHudlOH
-         hyWLIhvOEmK2CPq2mpRnwBHJ0Ir1xa78y5Tm1aFcRLL+9D7thsTaoeQd9fcRMJ1KttKv
-         Fm/RDWUNp5ypt+cBjGn0DiWs420aGdwy7JHkJAdnQDWUyD5z5Kw6Md/Bi5UX3rfBlEm2
-         PK06wNWl8+b7b1wduFJrS4ScQIg/WZiU6B6l5dFp2w6nfF8i3JU7wEc3u54UjdHXzDSr
-         73FCG/Th0nskOegLIIa4YuKpj5PsYeV0cgomfMTOi2fsiC8wnaeWWX2l23OQhjs3HlUD
-         vvqw==
-X-Forwarded-Encrypted: i=1; AL+hErHGah+tGpKEyyXL4benjkyLmBIDnEeptgwsyQFYi8DI7HL0Hizpo9Z4D8V3CfSQ6iOO4zY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/g5xrEnG4ivkGQdhIZRUtTqqBtqzAVd9l6MTucOCOemYzjMFrf
-	EeJ6lD6qsb7yin7sku6PBN391/Umq9IlqtBZXK46MYVZoOadIM20aCBBsUYWKSikNbUKt9HEos+
-	oOc1laD55VQ==
-X-Received: from otif2.prod.google.com ([2002:a9d:5f02:0:b0:822:27c6:efa8])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:25c2:b0:814:8259:781e
- with SMTP id 46e09a7af769-863f8911438mr579408a34.1.1796346982441; Thu, 03 Dec
- 2026 17:16:22 -0800 (PST)
-Date: Thu,  3 Dec 2026 17:16:19 -0800
+        bh=I9Xt8kNogv83oPZ9n8rUbhY5STGzzYVcNbRTQlskmX4=;
+        b=zGitJ6eEhrFH+nO5vzwVzxYyURDLbi2dKlXyVzqflMDIINmfOFLLeYJ1DJxHouBkan
+         nTw+slLlyRy0zWVTKSIuDDpZizMYseqJlGAvppaXxhAcvmhENmyCyI0hylBqmlijCGvO
+         7n9Ki8ISsRxY0nk3H+8O35PRGzSZIdycCfkHrFKhD85LhGOS5VXdMJJj8CPLdezXu7x8
+         6pSofj9pvO1J1n/ZNaMJWtYXWmMkPCcxERqXYpAZggHX9FMjt5cPMcGhgZ7ELs1QEuCc
+         yBY8vEWeL8hg/ABWPArJ2F80n2ACoquirVcYUZdueptT/HkRc3Es+1p7V2Wc2P5RTkNO
+         lAxw==
+X-Forwarded-Encrypted: i=1; AL+hErF6CuAumYjo49FEj5o7zuk66IJmgUa5SKea3HSBmzyeX02Bd11CRJh0FK1V44X0fFpYcTA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Jzi9m+jfw0Y7yUvg8qEgWw5PXqDO0yAVqusRO4BXtJgVTOpDy
+	0S3AOkHYQpvPjZ0G6W3pdKrZUmRDZRMa0CkQbpp3s+VPQm5+NXIXlyTA
+X-Gm-Gg: AZFdTZdpdTIcP5ZJ7Np+sG8C49/KIKo+nVx9D8C3Q5mte0Y1U4gQiDRmgocvMVGMS1u
+	5+QCv7OZM00k4JBI41DssqnJ9OUnEJnaxkZ5qXdHq0iqxabh4xcgrGXpsw5MBfC04bgpGn/wgU0
+	NUACB3X81oRNP5rkJGpXIRgjJFZWRfbpULO7xU+VxWIUolqBYgGDLxI1EufalPqqWagbM5iqSck
+	wjB3Qj/3mh7SEizE33Ci6g3heG7+9rHrYCfYsPM0VMeD6T4fDFh9NCn6RqYzAyMarltQCc/rQrx
+	P/SuoEX91UVfK8i2769RN7QlFbaL+VXi75xBPBSOq2cEFe4cm52OFWoaOcZTu38PpMI4cEXgJRj
+	fsRKCFmyqDhz6SYYRoppezYGqop1i5zqLaF+Vr49cnvO5ffHnWVfG3Wu21pCLYH5OhDMwyLSsmy
+	TmIFrcog+mqfSfekxtzIsdXShK5t3TTi1TFErxt8HT12je5R4bgAHEkhRZw0H0QD/ca5nsk/0Gq
+	4r9oXUiv7oe7XuIWDKGMcG4Fa8nFmSezdzkac0ZYHnbZg2ZwX7PQYcjzT7j0lhK+xP8MvsVXrOD
+	/EgxoosTYK8lVnB1vgI8dh1lzQUosHrCYfFgzzUhB7rAYHpoW5Whu7t04n+TerU0Vy0kFg2s0LA
+	lHPbO5nlyeJC9gIUr6U0FwJtXSqjjA/iz8f4=
+X-Received: by 2002:a17:90a:e7c6:b0:3ac:7556:8eda with SMTP id 98e67ed59e1d1-3b5e0622a1dmr295341a91.26.1796348118809;
+        Thu, 03 Dec 2026 17:35:18 -0800 (PST)
+Received: from localhost ([153.61.198.248])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5de13b15csm535984a91.0.2026.12.03.17.35.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 17:35:18 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 01:35:17 +0000
+Message-Id: <DNBK9GX56BRZ.16TYM14YSNPSF@gmail.com>
+Cc: "Mykyta Yatsenko" <mykyta.yatsenko5@gmail.com>, <andrii@kernel.org>,
+ <bpf@vger.kernel.org>, <yatsenko@meta.com>
+Subject: Re: [PATCH] bpf: Mix the seed into 8-byte resizable hashtab keys
+ before folding
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Hao Peng" <flyingpenghao@gmail.com>
+In-Reply-To: <CAPm50aK9vG0dzsn4J-LeC5BFt2d5R_Yy=wnwgnwZqpTUaa2ckA@mail.gmail.com>
+References: <20261130140332.80373-1-flyingpeng@tencent.com> <DN92K6ZOESRF.3F4B146XQP25R@gmail.com> <CAPm50aKE55mmQ6wmaJVcJxY-e+TK1N9p9CEwFu==aadr-NnKsw@mail.gmail.com> <cd92450a-b149-425e-b4f6-397c1d0479e4@gmail.com> <DNASSOF0GVMD.AAPF3FCZ8AHQ@gmail.com> <CAPm50aK9vG0dzsn4J-LeC5BFt2d5R_Yy=wnwgnwZqpTUaa2ckA@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -75,246 +100,58 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204011619.1955782-1-irogers@google.com>
-Subject: [PATCH v2] perf build: Fix bpf-gcc skeleton codegen and CO-RE relocations
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	bpf@vger.kernel.org, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-When building perf with CC=gcc and bpf-gcc installed, commit
-63bdd143c589 ("perf build: Support building BPF skeletons with bpf-gcc")
-selects bpf-gcc -O2 by default for tools/perf BPF skeletons. Several
-BPF skeletons compile with bpf-gcc -O2 yet fail at runtime during
-libbpf relocation or kernel BPF verification:
+On Thu, Dec 03, 2026 at 05:11 PM Hao Peng <flyingpenghao@gmail.com> wrote:
+>   │ keys max nr   │ fold.     │ gr (new)   │ gr vs fold     │
 
-1. -fivopts strength-reduces bounded array loops over BPF map values
-   (such as bperf_cgroup.bpf.c) into PTR_TO_MAP_VALUE != PTR_TO_MAP_VALUE
-   end-pointer comparisons. In kernel/bpf/verifier.c, is_branch_taken()
-   returns unknown for non-packet pointer comparisons, causing the
-   verifier to explore one iteration past the map value end and reject
-   the program with -EACCES. Pass -fno-ivopts so bpf-gcc preserves
-   scalar loop induction variables.
+>   │ seq 1M 750K│ 82.4    │ 20.1         │ −75.7%        │
+>   ├──────── ┼─────┼──────┼─────────┤
+>   │ seq 1M 1M    │ 79.1   │ 18.2         │ −77.0%        │
 
-2. -fipa-sra and -fpartial-inlining outline cold tails of static BPF
-   functions into .isra/.part subprogram clones (such as
-   task_traced.part.0 in augmented_raw_syscalls.bpf.c and do_exit.part.0
-   in syscall_summary.bpf.c) without .BTF.ext func_info entries, causing
-   libbpf call relocation to fail with -ENOENT. Pass -fno-ipa-sra and
-   -fno-partial-inlining.
+Same as jhash. gr scatters sequential keys over buckets[] too.
 
-3. -ftree-loop-im and -fmove-loop-invariants treat CO-RE LDIMM64
-   relocation builtins as pure loop-invariant constants and hoist them
-   out of bpf_core_field_exists() conditional blocks into enclosing loop
-   preheaders (such as cgrp_old->ancestor_ids in bperf_cgroup.bpf.c).
-   When the guarded field is absent on the running kernel, libbpf
-   poisons the hoisted LDIMM64 with call 195896080 on an unconditionally
-   reachable path. Pass -fno-tree-loop-im and -fno-move-loop-invariants.
+>   │ rand 1K 750  │ 53.6   │ 47.8         │ −10.8%        │
+>   ├────────┼─────┼──────┼─────────┤
+>   │ rand 1K 1K   │ 61.6    │ 53.5         │ −13.2%        │
+>   ├─────────┼────┼──────┼─────────┤
+>   │ rand 1M 750K │ 20.2  │ 18.7         │ −7.8%         │
+>   ├─────────┼────┼──────┼─────────┤
+>   │ rand 1M 1M   │ 19.4   │ 18.3         │ −5.3%         │
 
-4. In sample_filter.bpf.c, accessing members inside the anonymous inner
-   structs of union perf_sample_weight and union perf_mem_data_src
-   through preserve_access_index kctx->data causes bpf-gcc to emit CO-RE
-   relocations rooted at anonymous struct types, which libbpf rejects
-   with -EINVAL. Read the named union words (.full and .val) into local
-   union variables before extracting the subfields, and drop the
-   redundant __builtin_preserve_field_info(data->mem_hops,
-   BPF_FIELD_EXISTS) check (mem_hops landed in v5.16, whereas
-   perf_sample_filter() already requires data->sample_flags from v6.1
-   and bpf_cast_to_kern_ctx() from v6.2).
+That's about half of the jhash cost.
 
-5. In lock_contention.bpf.c, collect_zone_lock() and collect_lock_syms()
-   use C offsetof() on preserve_access_index structs (pglist_data, zone,
-   rq___new, and rq___old), which bpf-gcc evaluates to compile-time
-   offsets without emitting CO-RE field offset relocations (computing
-   offset 0 for struct rq___new.__lock). Use the 1-argument
-   bpf_core_field_offset(ptr->field) and bpf_core_field_exists(ptr->field)
-   forms via typed NULL pointers so bpf-gcc emits BTF CO-RE relocations.
+Pls rerun the table with the diff below.
 
-6. -fif-conversion, -fif-conversion2, -fssa-phiopt, -fschedule-insns,
-   and -fschedule-insns2 convert pointer NULL checks into branchless
-   (-ptr | ptr) >> 63 pointer ALU (rejected with "pointer |= pointer
-   prohibited") or schedule non-trapping pointer offsets (such as
-   rq + lock_off in collect_lock_syms) ahead of their NULL or bounds
-   checks (rejected with "pointer arithmetic on ptr_or_null_
-   prohibited"). Disable those passes for bpf-gcc builds.
-
-Fixes: 63bdd143c589 ("perf build: Support building BPF skeletons with bpf-gcc")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
-Changes in v2:
-- Drop the redundant __builtin_preserve_field_info(data->mem_hops,
-  BPF_FIELD_EXISTS) check for both compilers instead of guarding it with
-  #ifdef __clang__, and document why in the commit message (Sashiko).
-- Drop the redundant barrier_var(rq) in collect_lock_syms(), already
-  handled by -fno-schedule-insns{,2} (Sashiko).
-- v1: https://lore.kernel.org/linux-perf-users/20261203221459.1567050-1-irogers@google.com/
-
- tools/perf/bpf_skel.mak                       | 19 ++++++-
- .../perf/util/bpf_skel/lock_contention.bpf.c  | 14 ++++--
- tools/perf/util/bpf_skel/sample_filter.bpf.c  | 49 +++++++++++--------
- 3 files changed, 56 insertions(+), 26 deletions(-)
-
-diff --git a/tools/perf/bpf_skel.mak b/tools/perf/bpf_skel.mak
-index 7b7edf506509..400e84c4fd34 100644
---- a/tools/perf/bpf_skel.mak
-+++ b/tools/perf/bpf_skel.mak
-@@ -32,7 +32,24 @@ ifeq ($(CONFIG_PERF_BPF_SKEL_BPF_GCC),y)
-   QUIET_BPF_CC = $(QUIET_BPF_GCC)
-   IS_LITTLE_ENDIAN := $(shell $(CC) -dM -E - </dev/null | \
- 			grep 'define __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN__')
--  BPF_OPTIONS = -Wall -mcpu=v3 -fno-ident -DBPF_NO_PRESERVE_ACCESS_INDEX -Wno-attributes \
-+  # Disable GCC passes that emit BPF code rejected by libbpf or the verifier:
-+  # - -fno-ivopts: keep scalar loop counters instead of PTR_TO_MAP_VALUE
-+  #   pointer-equality latches that is_branch_taken() cannot bound.
-+  # - -fno-ipa-sra -fno-partial-inlining: avoid .isra/.part subprogram clones
-+  #   that omit .BTF.ext func_info records.
-+  # - -fno-tree-loop-im -fno-move-loop-invariants: keep CO-RE relocations
-+  #   inside bpf_core_field_exists() guards instead of hoisting them into loop
-+  #   preheaders where libbpf poisons missing-field relocations.
-+  # - -fno-if-conversion -fno-if-conversion2 -fno-ssa-phiopt
-+  #   -fno-schedule-insns -fno-schedule-insns2: prevent converting pointer
-+  #   NULL checks into branchless (-ptr | ptr) >> 63 pointer ALU or hoisting
-+  #   pointer arithmetic above NULL / bounds checks.
-+  BPF_OPTIONS = -Wall -mcpu=v3 -fno-ident \
-+		-fno-ivopts -fno-ipa-sra -fno-partial-inlining \
-+		-fno-tree-loop-im -fno-move-loop-invariants \
-+		-fno-if-conversion -fno-if-conversion2 -fno-ssa-phiopt \
-+		-fno-schedule-insns -fno-schedule-insns2 \
-+		-DBPF_NO_PRESERVE_ACCESS_INDEX -Wno-attributes \
- 		-D__TARGET_ARCH_$(SRCARCH) $(if $(IS_LITTLE_ENDIAN),-mlittle-endian,-mbig-endian)
-   BPF_SYS_INCLUDES = $(call get_sys_includes,$(CC),)
- else
-diff --git a/tools/perf/util/bpf_skel/lock_contention.bpf.c b/tools/perf/util/bpf_skel/lock_contention.bpf.c
-index 0d9c6f55050e..03456e292f31 100644
---- a/tools/perf/util/bpf_skel/lock_contention.bpf.c
-+++ b/tools/perf/util/bpf_skel/lock_contention.bpf.c
-@@ -925,12 +925,14 @@ struct rq___new {
+diff --git a/kernel/bpf/hashtab.c b/kernel/bpf/hashtab.c
+index b849110..d882de5 100644
+--- a/kernel/bpf/hashtab.c
++++ b/kernel/bpf/hashtab.c
+@@ -4,6 +4,7 @@
+  */
+ #include <linux/bpf.h>
+ #include <linux/btf.h>
++#include <linux/hash.h>
+ #include <linux/jhash.h>
+ #include <linux/filter.h>
+ #include <linux/rculist_nulls.h>
+@@ -3025,11 +3026,18 @@ static __always_inline int rhtab_key_cmp_long(struct rhashtable_compare_arg *arg
+ 	return key1 != *(const unsigned long *)key2->data;
+ }
  
- static void collect_zone_lock(void)
++/*
++ * rht_bucket_index() takes the low bits of the hash, so fold the top bits of
++ * the product into them. The low 3 bits of the key keep 8 sequential keys in
++ * one cache line of buckets.
++ */
+ static __always_inline u32 rhtab_hashfn_long(const void *data, u32 len, u32 seed)
  {
-+	struct pglist_data *pgd_null = NULL;
-+	struct zone *zone_null = NULL;
- 	__u64 nr_zones, zone_off;
- 	__u64 lock_addr, lock_off;
- 	__u32 lock_flag = LOCK_CLASS_ZONE_LOCK;
+ 	u64 k = *(const unsigned long *)data;
++	u64 x = (k >> 3) ^ seed;
  
--	zone_off = offsetof(struct pglist_data, node_zones);
--	lock_off = offsetof(struct zone, lock);
-+	zone_off = bpf_core_field_offset(pgd_null->node_zones);
-+	lock_off = bpf_core_field_offset(zone_null->lock);
+-	return (u32)(k ^ (k >> 32)) ^ seed;
++	x = (x ^ (x >> 33)) * GOLDEN_RATIO_64;
++	return (x >> 32) ^ (x >> 48) ^ (k & 7);
+ }
  
- 	if (contig_page_data_addr) {
- 		struct pglist_data *contig_page_data;
-@@ -979,13 +981,15 @@ static void collect_zone_lock(void)
- SEC("raw_tp/bpf_test_finish")
- int BPF_PROG(collect_lock_syms)
- {
-+	struct rq___new *rq_new = NULL;
-+	struct rq___old *rq_old = NULL;
- 	__u64 lock_addr, lock_off;
- 	__u32 lock_flag;
- 
--	if (bpf_core_field_exists(struct rq___new, __lock))
--		lock_off = offsetof(struct rq___new, __lock);
-+	if (bpf_core_field_exists(rq_new->__lock))
-+		lock_off = bpf_core_field_offset(rq_new->__lock);
- 	else
--		lock_off = offsetof(struct rq___old, lock);
-+		lock_off = bpf_core_field_offset(rq_old->lock);
- 
- 	for (int i = 0; i < MAX_CPUS; i++) {
- 		struct rq *rq = bpf_per_cpu_ptr(&runqueues, i);
-diff --git a/tools/perf/util/bpf_skel/sample_filter.bpf.c b/tools/perf/util/bpf_skel/sample_filter.bpf.c
-index e5666d4c1722..cc77eb20503e 100644
---- a/tools/perf/util/bpf_skel/sample_filter.bpf.c
-+++ b/tools/perf/util/bpf_skel/sample_filter.bpf.c
-@@ -124,14 +124,19 @@ static inline __u64 perf_get_sample(struct bpf_perf_event_data_kern *kctx,
- 		return kctx->data->period;
- 	case PBF_TERM_TRANSACTION:
- 		return kctx->data->txn;
--	case PBF_TERM_WEIGHT_STRUCT:
-+	case PBF_TERM_WEIGHT_STRUCT: {
-+		union perf_sample_weight weight = {
-+			.full = kctx->data->weight.full,
-+		};
-+
- 		if (entry->part == 1)
--			return kctx->data->weight.var1_dw;
-+			return weight.var1_dw;
- 		if (entry->part == 2)
--			return kctx->data->weight.var2_w;
-+			return weight.var2_w;
- 		if (entry->part == 3)
--			return kctx->data->weight.var3_w;
--		/* fall through */
-+			return weight.var3_w;
-+		return weight.full;
-+	}
- 	case PBF_TERM_WEIGHT:
- 		return kctx->data->weight.full;
- 	case PBF_TERM_PHYS_ADDR:
-@@ -142,35 +147,39 @@ static inline __u64 perf_get_sample(struct bpf_perf_event_data_kern *kctx,
- 		return kctx->data->code_page_size;
- 	case PBF_TERM_DATA_PAGE_SIZE:
- 		return kctx->data->data_page_size;
--	case PBF_TERM_DATA_SRC:
-+	case PBF_TERM_DATA_SRC: {
-+		union perf_mem_data_src src = {
-+			.val = kctx->data->data_src.val,
-+		};
-+
- 		if (entry->part == 1)
--			return kctx->data->data_src.mem_op;
-+			return src.mem_op;
- 		if (entry->part == 2)
--			return kctx->data->data_src.mem_lvl_num;
-+			return src.mem_lvl_num;
- 		if (entry->part == 3) {
--			__u32 snoop = kctx->data->data_src.mem_snoop;
--			__u32 snoopx = kctx->data->data_src.mem_snoopx;
-+			__u32 snoop = src.mem_snoop;
-+			__u32 snoopx = src.mem_snoopx;
- 
- 			return (snoopx << 5) | snoop;
- 		}
- 		if (entry->part == 4)
--			return kctx->data->data_src.mem_remote;
-+			return src.mem_remote;
- 		if (entry->part == 5)
--			return kctx->data->data_src.mem_lock;
-+			return src.mem_lock;
- 		if (entry->part == 6)
--			return kctx->data->data_src.mem_dtlb;
-+			return src.mem_dtlb;
- 		if (entry->part == 7)
--			return kctx->data->data_src.mem_blk;
-+			return src.mem_blk;
- 		if (entry->part == 8) {
--			union perf_mem_data_src___new *data = (void *)&kctx->data->data_src;
--
--			if (__builtin_preserve_field_info(data->mem_hops, BPF_FIELD_EXISTS))
--				return data->mem_hops;
-+			union perf_mem_data_src___new src_new = {
-+				.val = src.val,
-+			};
- 
--			return 0;
-+			return src_new.mem_hops;
- 		}
- 		/* return the whole word */
--		return kctx->data->data_src.val;
-+		return src.val;
-+	}
- 	case PBF_TERM_UID:
- 		return bpf_get_current_uid_gid() & 0xFFFFFFFF;
- 	case PBF_TERM_GID:
--- 
-2.56.1.915.g69d5ec7298-goog
-
+ static const struct rhashtable_params rhtab_params_long = {
