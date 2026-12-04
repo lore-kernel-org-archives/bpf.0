@@ -1,55 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383937;
-	b=aFwKxpzKT8Tt/FBpu7qGk/YXHvCZr5tLasRC2pd0BlNhRtyksHPrvwGeWdud5iCJtBcr
-	 878u51Tdb4JGPJsDh4dINGprq7vTKD+h1xUEluaOJPbYgbEubpsWihQCiENFNSRVro0hB
-	 Z/QbAAGJlXtsE8+7cuPFNlqdSI/UeSgP9Khm2PEiM1AagKIRew2KabA9ObLYy4o+OyjLa
-	 j8y4BbbTkhcyJS5vWctNA8QXwWj3WSjZgp2fwpNf5cK5J/t5fCc+TFYqtWm6nXwvG4xAe
-	 10W8Gwc5PXmEq1Zaf8d3dwgIaY8Pf8zNykl5zTMHYYZwOdBODYeNMaHbzU+YuFJplCQ==
+	t=1796384406;
+	b=Um97Phn3rTs0nVLSLtogqYv7wLeoe9cAEYtetY82q/M+45YUTVdH+Et264RhIxoSeib3
+	 8G6G+J9N/cAGuvsUiX0CrNcgOr7M/j1QbNg5dBVtC50A9qptDSI3GKa2pAHWSbcSaUF1E
+	 SlrqrKNgqPZzaJ1UMEHTxuBK37KRz6FVOvVF96LQfNrEVs5h5JSkw810+UDzSS7clLGst
+	 JgO8avO/mqWGVq4hE6NRa3OS8by+S1IBnFtnljpWseT0ASDJYBmFXQkC7oO4a3Nff+7lc
+	 fT3h7Ctqv99B52AFN0Re/bipsM5VILn3SO0fJ9Lx9BLzQ42Fi/s0onzZAtxt9gyL0AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383937;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=FuPFBTf9gIAntO9Ngq+hUb5o4tCauXer+t374WbndL4=;
-	b=JNBSmsG1Fr6pl0GHGp2wKmLP5XAqhhHFDyIP/UtO5BHXtq9rfdgJI/WWzxKO9+p3Sk9x
-	 G+9fLDk0b6JNpXw19ahSZw5hPhj8P7HAomLW5Y9M7kYT4JuRqs2KDsT+phfwXsysyY5E0
-	 86RfoQCmc9AlE1liFeBdkI6tDTHbh0ZLEr1KMSfWC8/l+C7x0hRsdhwUHMzuuF2A5wqOF
-	 eV9hdqM5iEEwVJuY8dKyzma31Cy8Loz4BQaentNCOX7gqwDSfl5W22yThVpKsKaptEABC
-	 3j/mlz1RvG011UuWEkTbuyxWOSKx2FpqEqZCtG9jOroc1V0FwZihv5NoSq4jmdkQgZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384406;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=7eX8ZyPU+qN89rPoN4NoqqQm80Wdvrm4F9bGhN3tdj4=;
+	b=5rXJk12OpmTDIW+59943llZ9I5ijjVGiuApcKZyK68cGbdfoNhVJUur9M7u1Rrmxk4Fh
+	 euV3ysEdYU/sfTSbp9RiFqMu8Ii7ZCspIMeKjauGsbpI6P55ca0VYybkSLFlPocgjU5vI
+	 RUngYYHM+FDRaEEcZ6tmD19BF4rNUhlPYvVKPBEBzO7WwVxpUQaPQfeXTzTpaEWQhOo0d
+	 6R679WXd2Uk3aT+QKTXxfrxskz8zA3XcoUCd/x87uS1hSayUmqRdvSo92yv8lah+AkYVS
+	 0sLq3x1DEPf+0xoLvrk/YsaiXZx906wR0xNur5ShVPXSiCRNt87ZccwuCDK7jTfSpHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkCx4nwN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IN0HxyLB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B0D0606A330;
-	Fri,  4 Dec 2026 11:32:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C69606A322;
+	Fri,  4 Dec 2026 11:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkCx4nwN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00F6B1F00931;
-	Fri,  4 Dec 2026 11:32:16 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IN0HxyLB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0FC51F000C2;
+	Fri,  4 Dec 2026 11:40:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796383937;
-	bh=FuPFBTf9gIAntO9Ngq+hUb5o4tCauXer+t374WbndL4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JkCx4nwNk1IRjLmIg0v/PXLyob5FLrNQ3dHngI0vhxeCOVYLu7w0Fu13Y1BMJohmT
-	 K41cMXkcyOf5ykFLJA1r1DpaFUSFAuRzcl8kqFanhWdbNKQ2GkWzwFJ6yVit3SZdSt
-	 YV9AP02GEcBEEHrHu1v7RRUMA9hUleS7Twa1EkXs2/xe3aU8bmV01Ip/WDlW2j159X
-	 wEqOjAZ0ikFAlXkuauEuapOpZ4lWjfh/36CaOJY+XFR+Wj+PdhI7F2vRwrQ+P0GBoN
-	 Y5qpdcvkMYXjUNHKp4thvnnQckankTGj4KkLkzWknAI0i8HPE2nDGu6kAWJZ3lsVi1
-	 iVmB48xaSWbiA==
-Message-ID: <sashiko-outbox-249687@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next] net: mana: add XDP RX hash metadata
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shradha Gupta" <shradhagupta@linux.microsoft.com>
-Cc: linux-hyperv@vger.kernel.org, bpf@vger.kernel.org
-In-Reply-To: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
-References: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 11:32:16 +0000
+	s=k20260515; t=1796384405;
+	bh=7eX8ZyPU+qN89rPoN4NoqqQm80Wdvrm4F9bGhN3tdj4=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=IN0HxyLB3z9F5HHucXbx03gKwHyPsJY3KXPEFzAOAN9r3EbAISYmIwRQiST6mu+tF
+	 COWMjnqNnA5WNl+vEKk2We7O+CLj6baLCSd9lxKcZ5NKI3FZL4qp/pZX6CcdaZcDZf
+	 ZEvOXPvXoX3gWpUoJ9z+k6uiKM6SO6E72bVf5jmk+A/gc/3hnQr/sNG5A74ZpajEXH
+	 7P1dVgBnDCcMYIony9KZhqs8fcdjl6KrlJ1/5uQWeLAP84lv9+qowtFeXYzyUnD05E
+	 v+Ur7Cx8K9VuntWRaKUHWBpl/IJ0qXnWYXuBIKb7ZxbKVnUQMaPI/Z5aSYt+CeyKWU
+	 nF3+WoYH8Zuyw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BA63808236;
+	Fri,  4 Dec 2026 11:40:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,59 +52,46 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] bonding: check slave xdp_features in bond_xdp_xmit
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179638440440.1041218.14282130265526782404.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 11:40:04 +0000
+References: <20261127-bond_xdp_xmit-v1-1-c2a7b622b95d@kylinos.cn>
+In-Reply-To: <20261127-bond_xdp_xmit-v1-1-c2a7b622b95d@kylinos.cn>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, joamaki@gmail.com, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, stable@vger.kernel.org
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] net: mana: NDIS_HASH_IPV6 shadows NDIS_HASH_IPV6_EX in
-  mana_xdp_rss_type()
---
+Hello:
 
-commit a23000e64af6f7600430222158d1aa0f1d0fc454
-Author: Shradha Gupta <shradhagupta@linux.microsoft.com>
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-net: mana: add XDP RX hash metadata
+On Fri, 27 Nov 2026 11:08:54 +0800 you wrote:
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
+> 
+> bond_xdp_xmit() may select a slave that bond_enslave() made visible
+> before bond_xdp_set_features() republished the bond's xdp_features.
+> Frames enqueued in that window pass __xdp_enqueue()'s bond-level
+> checks, and the bulk-queue flush later calls bond_xdp_xmit() without
+> rechecking anything. The selected slave may be unable to transmit
+> XDP frames:
+> 
+> [...]
 
-This commit exposes the hardware RSS hash and hash type to XDP programs on
-MANA devices via xdp_metadata_ops.
+Here is the summary with links:
+  - [net] bonding: check slave xdp_features in bond_xdp_xmit
+    https://git.kernel.org/netdev/net-next/c/79bdbf36c64d
 
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net=
-/ethernet/microsoft/mana/mana_bpf.c
-> index 494267b3069a3..5aec18b1940b3 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> @@ -10,6 +10,54 @@
-> =20
->  #include <net/mana/mana.h>
-> =20
-> +static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
-> +{
-> +	if (hash_type & NDIS_HASH_TCP_IPV4)
-> +		return XDP_RSS_TYPE_L4_IPV4_TCP;
-> +	if (hash_type & NDIS_HASH_UDP_IPV4)
-> +		return XDP_RSS_TYPE_L4_IPV4_UDP;
-> +	if (hash_type & NDIS_HASH_TCP_IPV6_EX)
-> +		return XDP_RSS_TYPE_L4_IPV6_TCP_EX;
-> +	if (hash_type & NDIS_HASH_UDP_IPV6_EX)
-> +		return XDP_RSS_TYPE_L4_IPV6_UDP_EX;
-> +	if (hash_type & NDIS_HASH_TCP_IPV6)
-> +		return XDP_RSS_TYPE_L4_IPV6_TCP;
-> +	if (hash_type & NDIS_HASH_UDP_IPV6)
-> +		return XDP_RSS_TYPE_L4_IPV6_UDP;
-> +	if (hash_type & NDIS_HASH_IPV4)
-> +		return XDP_RSS_TYPE_L3_IPV4;
-> +	if (hash_type & NDIS_HASH_IPV6)
-> +		return XDP_RSS_TYPE_L3_IPV6;
-> +	if (hash_type & NDIS_HASH_IPV6_EX)
-> +		return XDP_RSS_TYPE_L3_IPV6_EX;
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-[Severity: Low]
-Should NDIS_HASH_IPV6_EX be checked before NDIS_HASH_IPV6 here?
 
-For L4 IPv6 above, the _EX bits are tested before the base bits.  Checking
-NDIS_HASH_IPV6 first shadows NDIS_HASH_IPV6_EX whenever both bits are set
-in cqe->rx_hashtype, returning XDP_RSS_TYPE_L3_IPV6 and dropping
-XDP_RSS_L3_DYNHDR from the hash type reported to XDP programs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203113055.4315=
-19-1-shradhagupta@linux.microsoft.com?part=3D1
