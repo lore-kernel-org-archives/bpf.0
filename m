@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422075;
-	b=jP1y4SSozJKhpF+25zMdB3eooOFARINCfssp1QqtcRGyuu6zVpxlXf66wdBb+H0DGFcL
-	 NXPFaVLbeM1/PJPuFESoj6J0a0V+qAmpxe6q/4IoE2IPLivn80HnkvlaqVs+Oogq9GhX+
-	 AaBwjjPMknNgvZYhN9uHe5Wx0NhgQ6mfgQcL4p5rl22t62WK8MAiVebW/yc5ZmxH7DUq3
-	 swnKz5v5ELV8cG2BJg2um6tcGROZFGdH7sq4pZAjIx6rR3pBBgZ1259pQhnGMUJRr3BuW
-	 9zcWKOj6XKiauTfPj/cRUuYsJtSprqCrNa+t4nKvq99RLLdswcYxpNH+aRKfppTLA8Q==
+	t=1796422077;
+	b=EIHR11aHCDk/uS/h0c+8IJmNEhXzz4QdJESML811SpZhr418hIQPSEsu+UvgADFTYUDd
+	 OslIlUSbPvJU56AXEI1+VWn4x8goK7i6NPuzmUtok/53le+E3V2X1CxC6RovNAp+kjg64
+	 rFhtuQITGWaqeCEnrCcDHcdGXE/uXWt9zwvQ0qJ0tPQSjgNUTCgVIFAValWsNW9uTCP7+
+	 3cRxBtzaH5Y4bF5e21P44wRl6rg5jYAePKQfsWoE2v6ZqtyrY1WN/h8z+kpWEop9lg6rI
+	 PT9nOwiYXaGGqw7clWjYpWNPbm9z2XS6wngeT9YnRaQnPDYeXKJ1FClpmQiH5cEijwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422077;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=yLfuRrZbpLA9mg/NT/CGUV6g0q7+MYZINIUbcGfSVDU=;
-	b=Q2ar9cQ/BKl3IRFMdwAW7vmwl9Y25j5h5aIxJN5R6PAjWTbaz1vtosSEXzBGLD/o970z
-	 KpOXC1CoF5cDb9oGnlMfBlaC+Pa2oUg5gmntW3ClrCAT33wBzd0nfZ6tFlUDjJuymDFzu
-	 ObM7sVUmdpffgpIvOScD6LYjiXuygyXY81Nd/rifRWt78XUGa49Bd8zKKjLa7r5tESFqK
-	 Oj2ssrTsQKdfEaRehhRoyfYZBjgvoDp8oNvgoxGAEF/Rf5rx41ka+4xtGbsYxoqOn/Jwd
-	 dbrg5yiDMYS5jchl5R/Kz7cMgiH5dKF5eEeT/4hcyF3pYx/Q3mcL2p3ImbmvBNhy6QQ==
+	bh=ooC3X5RfdOz0AsiBAKw0xbdYqfyi2uPt/htLBCnT9WQ=;
+	b=Ccv9ZIXOFRSPeZRIxRD/C/6EPkFs/LiGkJLji0fPDzThKLfWC0lc7rBOBBHFh+Xp2Qr8
+	 S+lHLlk4ttvkfiklIuO+r8HmVdGY9zc62bBaIrzRT5eS4mumNL7FD7owHMDlSS2KAFuDY
+	 NkNcOgug4/JgtlygY1BM8Jo6smIsqk4PRQJvC0a11TOGrxCQgKk799HFHBha5RsL9hqAJ
+	 GOah3bu2daBk/A6VDI5gX3icvL4oRl5Mq6oRkN1gclXzAJd7UfhhJnhyq0lYzqFdScNF8
+	 gIDxK3cw5J2GJALEddZPWguBvgJUjzlJrlmAlNUj1UWd47ndTT1Ryk21eSra0T+KpwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E62ZoV8O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cj5vyZNz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65523606A339;
-	Fri,  4 Dec 2026 22:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2439606A33B;
+	Fri,  4 Dec 2026 22:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E62ZoV8O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8A771F0093B;
-	Fri,  4 Dec 2026 22:07:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cj5vyZNz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1BD41F00A1B;
+	Fri,  4 Dec 2026 22:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422075;
-	bh=yLfuRrZbpLA9mg/NT/CGUV6g0q7+MYZINIUbcGfSVDU=;
+	s=k20260515; t=1796422077;
+	bh=ooC3X5RfdOz0AsiBAKw0xbdYqfyi2uPt/htLBCnT9WQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=E62ZoV8OaZRC4yoznKlPrzfW26LKynZuFtsiOqUHyyNIXhFjR4S0NJHVWx8IyZ8OE
-	 vVnJEmQ740I8pXW/x5IzLavUTVKmm3kUMh5tfStFpKLUKdm0NaEWvC71+/Gn0eN/tr
-	 NzkuGO26PvigejgQl++avtZYLotXAmwq+T+KCovNpF8a7KR/GHSVjSsb2Wgi5oDKYe
-	 lxZIbX64RZJXxEhaPi6jzwF8VAH1zaZYoSWte0PgdDbGlcEufpVQWyDFyNDscNppJ6
-	 Xbycal3b8VvT4usVRQ682x7qvDft4UwE1ee28HuCkmE5/8N8bOgPTeGadhkE43ivLl
-	 B0ACJYiL68GWQ==
-Subject: Re: [PATCH net 05/10] tls: reject unreadable skbs in tls_strp
+	b=cj5vyZNzkaFJipGRuPg/RwmNENI3AFXwzwvrKwKLnigOWJeZ7LsbuPUoSIbZIpfN8
+	 b9drFcASkvnw3jIzID36uWYeQg04I1BKReUy7hsXaRq6BO2etD/0mLyK1B0yosCkui
+	 /CauE5uQwUyOYPexOVooS3lTfxM4eI+QhYWc34yRh68XqeTcCTHptD23FXnGlZEZHa
+	 BjAaMhad3S6UyQ9ZQ3NBvC9G70S5b/uBLA/oiF45ppqux7Ifyk2aKWfUi/FMjz+P2h
+	 BJ1idHr+ldOP+Dhw5sqBlHCC0jH6Fh9OAyvQnykus3V8eXqXShMqVLHRPZq7rlsz8r
+	 xMhOdUHNVPnHg==
+Subject:
+ Re: [PATCH net 06/10] tcp: reject unreadable skbs on TCP-MD5 and TCP-AO
 From: netdev-bot+sashiko@kernel.org
 To: tavip@google.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -52,10 +53,10 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  kaiyuanz@google.com, ilias.apalodimas@linaro.org, hawk@kernel.org,
  mcroce@microsoft.com, herbert@gondor.apana.org.au, ecree.xilinx@gmail.com,
  bpf@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Fri, 04 Dec 2026 22:07:53 +0000
-Message-ID: <179642207345.3146.9826928279954710925@kernel.org>
-In-Reply-To: <ca7838ea6e679590625fe463804e046b9bbe0244.1796329894.git.tavip@google.com>
-References: <ca7838ea6e679590625fe463804e046b9bbe0244.1796329894.git.tavip@google.com>
+Date: Fri, 04 Dec 2026 22:07:55 +0000
+Message-ID: <179642207543.3146.7112624887714955928@kernel.org>
+In-Reply-To: <961d3d81ff49e8dd5829a298c8d3a1a11a1e9bfc.1796329894.git.tavip@google.com>
+References: <961d3d81ff49e8dd5829a298c8d3a1a11a1e9bfc.1796329894.git.tavip@google.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -80,223 +81,173 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch only closes part of the bug class it describes.
-- [Low] After this patch, a NULL return from tls_strp_skb_copy() can mean
-  two things.
-- [Low] tls_strp_check_queue_ok() now also rejects unreadable skbs, but
-  its comment still says only "Make sure there's no duplicate data in…
+- [Medium] The patch tries to stop unreadable (devmem) skbs on the TX
+  queues from coexisting with an active TCP-MD5 key.
+- [Low] The patch adds a new early exit in tcp_ao_hash_skb()
+  (net/ipv4/tcp_ao.c): `if (tcp_ao_hash_skb_data(&mac_ctx, skb, th->doff…
+- [Low] Documentation/networking/devmem.rst, 'Implementation & Caveats'
+  -> 'Unreadable skbs', lists what breaks with devmem payloads:…
 
 --
 
-tls: reject unreadable skbs in tls_strp
+tcp: reject unreadable skbs on TCP-MD5 and TCP-AO
 
-This patch makes tls_strp reject skbs with unreadable (net_iov) frags. It
-adds readability checks to tls_strp_check_queue_ok(), tls_strp_copyin()
-and tls_strp_skb_copy(), and aborts the parser with -EFAULT when it finds
-unreadable data. It also changes the WARN_ON_ONCE() around skb_copy_bits()
-in tls_strp_skb_copy() into a checked failure path.
+This patch makes the TCP-MD5 and TCP-AO payload hashing helpers fail
+with -EFAULT on unreadable (devmem) skbs, and checks those errors on
+the receive and reset paths. On transmit, it rejects devmem sends when
+an MD5 or AO key is active and rejects adding keys while unreadable
+skbs are queued. It also adds a guard in __tcp_transmit_skb().
 
-> diff --git a/net/tls/tls_strp.c b/net/tls/tls_strp.c
-> index 53d3256d0114a..a9e49384a1692 100644
-> --- a/net/tls/tls_strp.c
-> +++ b/net/tls/tls_strp.c
-> @@ -45,6 +45,11 @@ tls_strp_skb_copy(struct tls_strparser *strp, struct sk_buff *in_skb,
->  	struct sk_buff *skb;
->  	int i, err;
->  
-> +	if (unlikely(!skb_frags_readable(in_skb))) {
-> +		tls_strp_abort_strp(strp, -EFAULT);
-> +		return NULL;
-> +	}
-> +
->  	skb = alloc_skb_with_frags(0, len, TLS_PAGE_ORDER,
->  				   &err, strp->sk->sk_allocation);
->  	if (!skb)
-> @@ -53,9 +58,13 @@ tls_strp_skb_copy(struct tls_strparser *strp, struct sk_buff *in_skb,
->  	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
->  		skb_frag_t *frag = &skb_shinfo(skb)->frags[i];
->  
-> -		WARN_ON_ONCE(skb_copy_bits(in_skb, offset,
-> +		if (unlikely(skb_copy_bits(in_skb, offset,
->  					   skb_frag_address(frag),
-> -					   skb_frag_size(frag)));
-> +					   skb_frag_size(frag)))) {
-> +			kfree_skb(skb);
-> +			tls_strp_abort_strp(strp, -EFAULT);
-> +			return NULL;
-> +		}
-
-[Severity: Low]
-With this change, a NULL return from tls_strp_skb_copy() can mean either
-of two things. It can be a transient alloc_skb_with_frags() failure. It
-can also be a permanent fault, where tls_strp_abort_strp(strp, -EFAULT)
-has already set strp->stopped and sk_err.
-
-The callers still turn every NULL into -ENOMEM:
-
-tls_strp_copyin_skb():
-	nskb = tls_strp_skb_copy(strp, in_skb, offset, chunk);
-	if (!nskb)
-		return -ENOMEM;
-
-tls_strp_msg_cow():
-	skb = tls_strp_msg_make_copy(strp);
-	if (!skb)
-		return -ENOMEM;
-
-tls_device_reencrypt() passes the tls_strp_msg_cow() error up. Also,
-tls_rx_one_record() in tls_sw.c returns -ENOMEM when
-tls_strp_msg_detach() returns NULL. Could recvmsg then report ENOMEM while
-sk_err on the lower socket holds EFAULT?
-
-In copy mode, tls_strp_check_rcv() also treats this as memory pressure:
-
-	if (tls_strp_read_sock(strp) == -ENOMEM)
-		queue_work(tls_strp_wq, &strp->work);
-
-The queued work only exits because strp->stopped happens to be set.
-
-In practice, the new !skb_frags_readable(in_skb) check here doesn't seem
-reachable:
-
-- From tls_strp_copyin_skb(), tls_strp_copyin() checks first.
-- From tls_strp_msg_make_copy(), the anchor's unreadable bit is copied
-  from first, which tls_strp_check_queue_ok() has already validated.
-
-That leaves only the skb_copy_bits() failure branch, i.e. the nested
-frag_list case described below.
-
-Would returning ERR_PTR(-EFAULT), or passing the error back through an int
-pointer, better match the commit message's "abort stream parsing cleanly
-with -EFAULT"?
-
->  		offset += skb_frag_size(frag);
+> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+> index 80de376a9d2ef..f0ab18b589872 100644
+> --- a/net/ipv4/tcp.c
+> +++ b/net/ipv4/tcp.c
+> @@ -1226,6 +1226,16 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+>  		/* 'common' sending to sendq */
 >  	}
 >  
-
-[ ... ]
-
-> @@ -349,6 +358,12 @@ static int tls_strp_copyin(read_descriptor_t *desc, struct sk_buff *in_skb,
->  	if (strp->msg_ready)
->  		return 0;
->  
-> +	if (unlikely(!skb_frags_readable(in_skb))) {
-> +		tls_strp_abort_strp(strp, -EFAULT);
-> +		desc->error = -EFAULT;
-> +		return 0;
+> +	if (unlikely(binding)) {
+> +		struct tcp_key key;
+> +
+> +		tcp_get_current_key(sk, &key);
+> +		if (tcp_key_is_md5(&key) || tcp_key_is_ao(&key)) {
+> +			err = -EOPNOTSUPP;
+> +			goto out_err;
+> +		}
 > +	}
 > +
 
 [Severity: Medium]
-This only checks the unreadable bit on the head in_skb. Can a readable
-head skb still carry unreadable skbs on its own frag_list?
+This check runs only once, before the restart: label. Can a TCP-MD5 key
+become current after it has passed?
 
-skb_copy_bits() recurses into frag_list members and returns -EFAULT for
-any member where !skb_frags_readable() is true. tls_strp_copyin_frag()
-still ignores that return value, both in the header copy and in the "Load
-up more data" loop:
+Inside the copy loop, new_segment can jump to wait_for_space. That
+happens, for example, when readable skbs from earlier sends fill
+sk_sndbuf:
 
-tls_strp_copyin_frag() {
-    ...
-		WARN_ON_ONCE(skb_copy_bits(in_skb, offset,
-					   skb_frag_address(frag) +
-					   skb_frag_size(frag),
-					   chunk));
+wait_for_space:
+		sk_set_nospace(sk);
+		...
+		err = sk_stream_wait_memory(sk, &timeo);
 
-		skb->len += chunk;
-		skb->data_len += chunk;
-		skb_frag_size_add(frag, chunk);
-    ...
-}
+sk_stream_wait_memory() drops the socket lock in sk_wait_event(). While
+the lock is dropped, a concurrent setsockopt(TCP_MD5SIG) can run:
 
-If that happens, isn't this still the case the commit message describes:
-"triggers warnings and advances skb lengths over uninitialized memory when
-skb_copy_bits() fails"?
+do_tcp_setsockopt()
+  tcp_v4_parse_md5_keys()
+    tcp_md5_do_add()
+      tcp_tx_has_unreadable_skb()   <- only readable skbs queued so far
 
-The pages come from alloc_page() in tls_strp_read_copy() and are not
-zeroed. tls_rx_msg_size() would parse those bytes, and they would then be
-passed to decryption. For a record with decrypted set and mixed_decrypted
-== 0, which goes through tls_strp_copyin_frag(), the bytes would be
-treated as plaintext.
+tcp_md5_do_add() has no socket state restriction, so the key gets
+installed. When the sender gets the lock back, it keeps queueing devmem
+skbs without checking the key again. The
+skb_frags_readable(skb) != !binding test forces new segments.
 
-The path would be:
+The TCP-AO version of this doesn't seem possible, because the first
+TCP_AO_ADD_KEY requires LISTEN or CLOSE state.
 
-tls_strp_read_copy()
-  tls_strp_read_copyin()
-    tcp_read_sock()
-      tls_strp_copyin()            <- head check passes
-        tls_strp_copyin_frag()
-          skb_copy_bits()          <- -EFAULT on a frag_list child, ignored
+There also seems to be a way to get here with no key add at all.
+tcp_v4_md5_lookup() and tcp_v6_md5_lookup() take l3index from
+addr_sk->sk_bound_dev_if:
 
-tls_strp_check_queue_ok() has the same gap. It checks each top-level queue
-skb, but not the skbs on their frag_list.
+	l3index = l3mdev_master_ifindex_by_index(sock_net(sk),
+						 addr_sk->sk_bound_dev_if);
 
-As far as I can tell, the merge path in skb_gro_receive() and
-tcp_gro_receive() doesn't compare unreadable between p and skb before
-chaining onto frag_list. It checks pp_recycle, zcopy and decrypted, but not
-readability. The series adds a mixed-readability rejection for IP defrag,
-but I couldn't find an equivalent for GRO.
+Suppose a VRF-scoped (TCP_MD5SIG_FLAG_IFINDEX) key does not match the
+unbound socket. Devmem sends are then allowed and devmem skbs get
+queued.
 
-I also couldn't find a concrete in-tree producer of a readable head with an
-unreadable child, since devmem RX needs tcp-data-split with hds-thresh=0.
-So this may be theoretical.
+A later first SO_BINDTODEVICE, or enslaving the device to the VRF, can
+make md5_lookup() return that key. tcp_md5_do_add() is never called in
+this case.
 
-This patch already converts the same pattern in tls_strp_skb_copy().
-Should the two skb_copy_bits() calls in tls_strp_copyin_frag() also abort
-with -EFAULT and return an error, without advancing skb->len,
-skb->data_len and the frag size?
+In both cases the guard added to __tcp_transmit_skb() fires on every
+transmit, retransmit and window probe. tcp_write_xmit() then leaves the
+skb at the head of the write queue:
+
+		if (unlikely(tcp_transmit_skb(sk, skb, 1, gfp)))
+			break;
+
+sendmsg() has already reported this data as sent. Does the connection
+then stall until the probe or RTO limits abort it?
+
+The guard does prevent the bad page mapping. However, the commit
+message calls it only "a defensive guard in __tcp_transmit_skb()",
+while this path is reachable and ends in a stall.
 
 [ ... ]
 
-> @@ -438,6 +453,8 @@ static bool tls_strp_check_queue_ok(struct tls_strparser *strp,
->  	u32 seq;
+> diff --git a/net/ipv4/tcp_ao.c b/net/ipv4/tcp_ao.c
+> index 857b8684e01d9..34c69dfcedd04 100644
+> --- a/net/ipv4/tcp_ao.c
+> +++ b/net/ipv4/tcp_ao.c
+
+[ ... ]
+
+> @@ -726,7 +733,8 @@ int tcp_ao_hash_skb(unsigned short int family,
+>  	tcp_ao_hash_header(&mac_ctx, th,
+>  			   !!(key->keyflags & TCP_AO_KEYF_EXCLUDE_OPT),
+>  			   ao_hash, hash_offset, tcp_ao_maclen(key));
+> -	tcp_ao_hash_skb_data(&mac_ctx, skb, th->doff << 2);
+> +	if (tcp_ao_hash_skb_data(&mac_ctx, skb, th->doff << 2))
+> +		goto clear_hash;
+>  	tcp_ao_mac_final(&mac_ctx, hash_buf);
 >  
->  	first = skb_shinfo(strp->anchor)->frag_list;
-> +	if (unlikely(!skb_frags_readable(first)))
-> +		return false;
->  	skb = first;
->  	seq = TCP_SKB_CB(first)->seq;
+>  	memcpy(ao_hash, hash_buf, tcp_ao_maclen(key));
+
+[Severity: Low]
+This new exit is taken after tcp_ao_mac_init() has expanded the traffic
+key into the on-stack mac_ctx, and it skips tcp_ao_mac_final().
+
+For HMAC-SHA1 and HMAC-SHA256, isn't the final step the only place the
+keyed context gets wiped? The library final routines end with
+memzero_explicit(ctx, sizeof(*ctx)). The clear_hash label only clears
+the output buffer:
+
+clear_hash:
+	memset(ao_hash, 0, tcp_ao_maclen(key));
+	return 1;
+
+On this path, the HMAC inner and outer state derived from the traffic
+key stays in the dead stack frame of tcp_ao_hash_skb(). A remote peer
+can reach this through tcp_ao_verify_hash()->tcp_ao_hash_skb() when
+AO-signed segments land on a devmem RX queue.
+
+Could skb_frags_readable() be checked before tcp_ao_mac_init()?
+Alternatively, mac_ctx could be wiped with memzero_explicit() on the
+error path.
+
+For AES-128-CMAC, aes_cmac_final() does not wipe mac_ctx->aes_cmac.key.
+The expanded AES key is therefore already left on the stack on the
+existing success path. Only the HMAC case is new here.
+
+[ ... ]
+
+> @@ -1665,6 +1673,9 @@ static int tcp_ao_add_cmd(struct sock *sk, unsigned short int family,
+>  	if (IS_ERR(ao_info))
+>  		return PTR_ERR(ao_info);
 >  
-> @@ -449,6 +466,9 @@ static bool tls_strp_check_queue_ok(struct tls_strparser *strp,
->  		remaining -= skb->len;
->  		skb = skb->next;
->  
-> +		if (unlikely(!skb_frags_readable(skb)))
-> +			return false;
+> +	if (tcp_tx_has_unreadable_skb(sk))
+> +		return -EOPNOTSUPP;
 > +
 
 [Severity: Low]
-This isn't a bug, but the comment in tls_strp_check_queue_ok() still only
-mentions the old checks:
+This isn't a bug, but Documentation/networking/devmem.rst has an
+"Unreadable skbs" caveat list. It covers loopback, software checksum,
+and tcpdump/bpf, but not the restrictions this patch adds:
 
-	/* Make sure there's no duplicate data in the queue,
-	 * and the decrypted status matches.
-	 */
+- tcp_sendmsg_locked() returns -EOPNOTSUPP for devmem TX when TCP-MD5
+  or TCP-AO is active.
 
-Should it also mention the readability check?
+- setsockopt(TCP_MD5SIG/TCP_MD5SIG_EXT) via tcp_md5_do_add(), and
+  setsockopt(TCP_AO_ADD_KEY) via tcp_ao_add_cmd(), return -EOPNOTSUPP
+  while unreadable skbs are queued.
 
-A false return now has two meanings. It can mean the zero-copy anchor isn't
-usable but copy mode will work, as before. It can also mean the data is
-unreadable and copy mode can't help. Both callers in tls_strp_read_sock()
-still handle it the same way:
+- Devmem RX segments on an MD5 or AO connection are dropped as
+  authentication failures.
 
-	if (!tls_strp_check_queue_ok(strp, strp->stm.full_len))
-		return tls_strp_read_copy(strp, false);
-
-With qshort == false, tls_strp_read_copy() allocates up to
-TLS_MAX_PAYLOAD_SIZE + PAGE_SIZE worth of pages and switches to copy mode.
-It then calls tls_strp_read_copyin() and ignores the return value.
-
-Only after that does tls_strp_copyin() abort on the unreadable skb, and the
--EFAULT is only visible through strp->stopped and sk_err. The pages are
-freed later on tls_strp_done(), so nothing leaks.
-
-Would it be cleaner to abort directly from tls_strp_read_sock() in the
-unreadable case, rather than setting up copy mode first?
-
->  		if (TCP_SKB_CB(skb)->seq != seq)
->  			return false;
->  		if (skb_cmp_decrypted(first, skb))
+Could the caveat list be updated to say that devmem and TCP-MD5/TCP-AO
+cannot be combined?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796329894.git.tavip%40google.com
