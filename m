@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391872;
-	b=itcpyT7thLnfPaIpfBmjBiIwjPN/R2PbYU4QAlW6BF6+xGdvoZ3A0EQyIEaiQ+8hBRt7
-	 7aD8ge1MukK5l7eboQjezcCapv28M9rskw4WIG/XvwqDrl1EIKzLkk9QYJFohJqO975xx
-	 9AEgff64idsgwxG2/OiVPS2jyrI0C9vmLuYQqn7N46cUgMlKmH0SAotLzlQC9MUDeSuBD
-	 isQO1Fp3OFFSy1K8eaz2zA2rMUz97/QqcfIzO3/lvkv6jaznBH6vhgwC/4YXNnWsbmTVl
-	 ZyQG6U9UpHds4NKsbKDGHfELooafEVWD20QmZo+e7MIHGBGFLzJ9bXs493NCd3AoJDw==
+	t=1796393026;
+	b=z7e88HvtTl9X+44vkocDz8ZADywXsl5on9lgxSAHRC9m1vB1hF6zFdFvS0z46yME/Khg
+	 LVn+3AWK9cF3AFFqGE6+uL1tGuD2Rp2P6SOQV9hSBbG2lOUrbLbwZIYwyFiwh3Ps8Qibz
+	 eHOG3h8rrypWy+XqEQxe1yE38LJe/E1lBmusF4sREgC3QYLY5qLQAhY8+nHu8olCcAbvd
+	 7nB+vWik5hYYDtU4LB4Ugkj+4rj0kprxOh0fzXdj/shPD+8PPy6gp2R12Xc8hzVk88/qF
+	 klKj5cEo5rSJQ1GPtHxY5S+TjB2388bFV+b8UuBjtvvqRevvXm9+Rhrs96fkoHAeSfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391872;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=5LhrQymV59rm1hpUms32ygz+KwOxYb22YVhS12apCns=;
-	b=o9ge06+oqtst0eQ+YsmuQb9oHMViOBb5WupFnUkqLtnKZPrMteEoz+rmP4sJp7H57Sje
-	 ga7MYEr5g/J546FDCJTtLKteEd9fgUS8HuRlStd0QUV30p8u1ZKCKXrVGez2fW9OensEM
-	 RCzZvPad5Ah/wrlMjA54dX+lZGA8RL6hc+YPbW8znyTjGTPdDbGSRG/ZsXnNHHC9auN7P
-	 pIbbYX807gF3tfdKgTYkKlLkL7M/M0znkeHHA2YIT65u9t5WYqxRpGJUZvpHTUpQT02Vq
-	 6n9oofeM4fiEEMFcutOYvBexiJGj+Pd5SuiRKw4KqR5QgvSvYStQrnRxvmlpjmwdYNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393026;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=1EiMrAHEmNVjY62wUCD5gnPab6WMyP525UXL9hLaGAg=;
+	b=TTrubLLEPg4MC4aJb9KvWvsTveRY13cEYmGkhW4ntTjU8e/dRskvTcgMTmAtP4pxC2Yc
+	 7gKD3XZuW5UKsIVbbnsAR1T3UO6xty+va7+NQkuVQ/+WmWLLDrAt//ZvpXN+5sf1Uqzju
+	 5Y+csHqzItbia45ArHLgj1sCmoAmrfZGU3oeZlhcDv60LxMpgGip4XXSAWV19A7MLnAPY
+	 2S9id0uhBRqEMkZqTRF9I3lentNFZsYGc0WF3HGddJXBBnaYqD0dGwiBAhDr1mbCn9Y6R
+	 zfGViquhWYKcBWbQIGXB+qok9fOU0TtgqrQEp5FOB3vA0WPB1CLxlwzHqlh/ugEiQlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BRdx8oAl;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQobG66f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB7D1606A6A1
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 13:44:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB7D1606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12356606A32C
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 14:03:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BRdx8oAl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796391871;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5LhrQymV59rm1hpUms32ygz+KwOxYb22YVhS12apCns=;
-	b=BRdx8oAluo21Zun/TpuMuRBTtEAi6l9F36uz0scjCEmNBF0RxAdTx1VCH/TVtNze+q63E5
-	Yiu5MGVAHI1YQ4+uqfYI22luC5iI165bU2GgBgt/dY5Mz8YtJlwaLYLx+ZuSa7Eg+K1U83
-	jb+FupNQq7S5YD84yMK0EDFRFX2RLC0=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-182-YhxsytgJMIC08pFLQUYEfg-1; Fri,
- 4 Dec 2026 13:44:28 +0000
-X-MC-Unique: YhxsytgJMIC08pFLQUYEfg-1
-X-Mimecast-MFC-AGG-ID: YhxsytgJMIC08pFLQUYEfg_1796391865
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8189D188FE9A;
-	Fri,  4 Dec 2026 13:44:25 +0000 (UTC)
-Received: from vmalik-thinkpadx1carbongen11.redhat.corp (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8E4251955F27;
-	Fri,  4 Dec 2026 13:44:19 +0000 (UTC)
-From: Viktor Malik <vmalik@redhat.com>
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Tomas Glozar <tglozar@redhat.com>,
-	Viktor Malik <vmalik@redhat.com>
-Subject: [PATCH bpf-next 2/2] x86/bugs: Restrict BPF JIT IBPB flush to CPUs that ran BPF
-Date: Fri,  4 Dec 2026 14:44:02 +0100
-Message-ID: <7ac95882a7218a0494304189d4f500fa589a651d.1796391323.git.vmalik@redhat.com>
-In-Reply-To: <cover.1796391323.git.vmalik@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQobG66f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 504191F000CE;
+	Fri,  4 Dec 2026 14:03:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796393025;
+	bh=1EiMrAHEmNVjY62wUCD5gnPab6WMyP525UXL9hLaGAg=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=gQobG66ffmjgw/W2JAZ2l01+S6l/NwYZpTQ06HFHuYfL1rg24I9JGLWbbOqc+9dNh
+	 AqnDWkzJxRSJ8BNFbf+BXhhFy573/75wlz6hNSgykQDO8x9R4GY80BlOGcHZLtkQ2c
+	 wMNW+OSt9G7s5ufBxVQJ14Nu8E60+6nh7QkthlocbkR/NjTRaz2Kf4IVGp7v82DFoz
+	 5cl73ViAgYNojTfGexEwoPxnNfGIsJOvE1WHWhA2jXnIuQOx/zwYN2tBjKYv2JhleW
+	 4+2vRh/yYc+FVT6xeAZvxwp2PnNpGnHo8Pr2Dd9laE5sEQwkq3CnfRItKPbtsxhHHb
+	 Pd24h91n8RK9g==
+Message-ID: <sashiko-outbox-249924@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next 1/2] bpf: Track CPUs that have executed a BPF
+ program
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Viktor Malik" <vmalik@redhat.com>, bpf@vger.kernel.org
+In-Reply-To: <5cf89312e3fea4409dc1fc9da6aa37b1e7a7f3b5.1796391323.git.vmalik@redhat.com>
 References: <cover.1796391323.git.vmalik@redhat.com>
+ <5cf89312e3fea4409dc1fc9da6aa37b1e7a7f3b5.1796391323.git.vmalik@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 14:03:44 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -99,53 +59,136 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-bpf_arch_ibpb() issues the BPF JIT-spraying predictor flush on every
-online CPU via on_each_cpu(). On systems with isolated/nohz_full CPUs,
-an (unprivileged) cBPF load/free therefore delivers IPIs and IBPBs to
-CPUs that never run BPF, causing latency spikes on cores dedicated to
-latency-sensitive workloads (the IPI steal plus a branch-predictor wipe
-that slows the victim afterwards).
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] bpf: link failure under CONFIG_BPF_JIT=3Dn in bpf_prog_mark_ran()
+- [Medium] bpf: missing bpf_prog_mark_ran() in bpf_run_async_cb()
+- [Low] bpf: untracked bpf_prog_pack trampoline execution bypassing
+  __bpf_prog_exit*()
+--
 
-Use the per-CPU bpf_prog_ran flag introduced in the previous patch to
-flush only the CPUs that have executed a BPF program since the last
-flush. This is sound since a stale prediction for a reused JIT chunk can
-only exist on a CPU that executed the code previously placed in that
-chunk.
+commit a794f32a47f5dda2a5c528bf869f1bd4c8182a6e
+Author: Viktor Malik <vmalik@redhat.com>
 
-Fixes: a3af84b0fa00 ("x86/bugs: Enable IBPB flush on BPF JIT allocation")
-Signed-off-by: Viktor Malik <vmalik@redhat.com>
----
- arch/x86/kernel/cpu/bugs.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+bpf: Track CPUs that have executed a BPF program
 
-diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 4ced10c6ba0d..08eac5cf2c32 100644
---- a/arch/x86/kernel/cpu/bugs.c
-+++ b/arch/x86/kernel/cpu/bugs.c
-@@ -2253,12 +2253,18 @@ static void __init spectre_v2_update_mitigation(void)
- #ifdef CONFIG_BPF_JIT
- static void __bpf_arch_ibpb(void *unused)
- {
-+	WRITE_ONCE(*raw_cpu_ptr(&bpf_prog_ran), false);
- 	write_ibpb();
- }
- 
-+static bool bpf_ibpb_needed(int cpu, void *unused)
-+{
-+	return READ_ONCE(per_cpu(bpf_prog_ran, cpu));
-+}
-+
- void bpf_arch_ibpb(void)
- {
--	on_each_cpu(__bpf_arch_ibpb, NULL, 1);
-+	on_each_cpu_cond(bpf_ibpb_needed, __bpf_arch_ibpb, NULL, 1);
- }
- 
- static bool __init cpu_wants_ibpb_bpf(void)
--- 
-2.56.1
+This commit introduces a per-CPU bpf_prog_ran flag, gated behind the
+bpf_pred_flush_enabled static key, and sets it in __bpf_prog_run() and
+the trampoline exit helpers so arch code can restrict indirect branch
+predictor flushes to CPUs that have executed BPF code.
 
+> diff --git a/include/linux/filter.h b/include/linux/filter.h
+> index 275c89ed7574a..cb408ddbca2f0 100644
+> --- a/include/linux/filter.h
+> +++ b/include/linux/filter.h
+> @@ -873,6 +873,31 @@ typedef unsigned int (*bpf_dispatcher_fn)(const void=
+ *ctx,
+>  					  unsigned int (*bpf_func)(const void *,
+>  								   const struct bpf_insn *));
+> =20
+> +DECLARE_STATIC_KEY_FALSE(bpf_pred_flush_enabled);
+> +DECLARE_PER_CPU(bool, bpf_prog_ran);
+> +
+> +/*
+> + * When BPF JIT-spraying mitigation is in place, record, on the current =
+CPU,
+> + * that a JITed BPF program has just executed.
+> + *
+> + * The mitigation flushes the indirect branch predictors (IBPB on x86) w=
+hen cBPF
+> + * JIT memory is reused, to drop stale predictions from the code that pr=
+eviously
+> + * occupied that memory. That flush is only ever needed on CPUs that have
+> + * actually executed BPF since the last flush, so arch code consults thi=
+s flag
+> + * to target those CPUs.
+> + */
+> +static __always_inline void bpf_prog_mark_ran(void)
+> +{
+> +	bool *ran;
+> +
+> +	if (!static_branch_unlikely(&bpf_pred_flush_enabled))
+> +		return;
+> +
+> +	ran =3D raw_cpu_ptr(&bpf_prog_ran);
+> +	if (!READ_ONCE(*ran))
+> +		WRITE_ONCE(*ran, true);
+> +}
+
+[Severity: High]
+Does this break linking when CONFIG_BPF=3Dy and CONFIG_BPF_JIT=3Dn?
+
+bpf_pred_flush_enabled and bpf_prog_ran are declared and referenced
+unconditionally here, but both definitions and exports in kernel/bpf/core.c
+sit inside #ifdef CONFIG_BPF_JIT.  Any interpreter-only build with callers
+of __bpf_prog_run(), such as seccomp_run_filters(), will fail vmlinux link
+and module modpost with undefined references to both symbols.
+
+Guarding the declarations and bpf_prog_mark_ran() with #ifdef CONFIG_BPF_JIT
+and providing an empty stub otherwise fixes the build and avoids emitting a
+dead static branch when JIT is disabled.
+
+[ ... ]
+
+> @@ -898,6 +923,7 @@ static __always_inline u32 __bpf_prog_run(const struc=
+t bpf_prog *prog,
+>  	} else {
+>  		ret =3D dfunc(ctx, prog->insnsi, prog->bpf_func);
+>  	}
+> +	bpf_prog_mark_ran();
+>  	return ret;
+>  }
+
+[Severity: Medium]
+Should bpf_run_async_cb() in kernel/bpf/helpers.c also call
+bpf_prog_mark_ran()?
+
+Async BPF callbacks (such as bpf_timer_cb() and bpf_wq_work()) invoke JITed
+subprograms allocated from bpf_prog_pack directly via callback_fn(),
+bypassing __bpf_prog_run() and the trampoline exit helpers.
+
+A CPU that runs one while bpf_prog_ran is false is skipped by a later
+targeted flush when those bpf_prog_pack chunks are reused by cBPF, leaving
+stale indirect branch predictions live.
+
+All callers of bpf_run_async_cb() already run with migration disabled, so
+calling bpf_prog_mark_ran() after callback_fn() there closes this gap.
+
+[ ... ]
+
+> diff --git a/kernel/bpf/trampoline.c b/kernel/bpf/trampoline.c
+> index 619297eae8c15..43c1b2fb88399 100644
+> --- a/kernel/bpf/trampoline.c
+> +++ b/kernel/bpf/trampoline.c
+> @@ -1382,6 +1382,7 @@ static void notrace __bpf_prog_exit_recur(struct bp=
+f_prog *prog, u64 start,
+>  					  struct bpf_tramp_run_ctx *run_ctx)
+>  	__releases(RCU)
+>  {
+> +	bpf_prog_mark_ran();
+>  	/* Before the exit, which can enable preemption: time off the CPU is no=
+t run time */
+>  	update_prog_stats(prog, start);
+>  	bpf_prog_exit_run_ctx(prog, &run_ctx->run_ctx);
+
+[Severity: Low]
+Can a CPU execute JITed trampoline code from bpf_prog_pack without setting
+bpf_prog_ran?
+
+On x86-64, arch_alloc_bpf_trampoline() allocates trampolines from
+bpf_prog_pack, and under BPF_TRAMP_F_ORIG_STACK the trampoline runs an
+indirect call *rbx there with migration enabled.
+
+In an fexit-only trampoline, a task can run call *rbx on CPU0, sleep in the
+original function, and migrate to CPU1 where __bpf_prog_exit*() runs,
+leaving bpf_prog_ran false on CPU0.  The same happens through
+__bpf_tramp_exit() or during skip patching in __bpf_trampoline_unlink_prog(=
+).
+
+If the trampoline image is later freed and reused by a cBPF allocation, a
+targeted predictor flush would skip that CPU.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796391323.gi=
+t.vmalik@redhat.com?part=3D1
