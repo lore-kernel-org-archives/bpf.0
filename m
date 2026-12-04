@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415428;
-	b=Nk421kCatUl3P43H4OzLzoB77e5nGjQI8Xorh7jdl/4U8vihxYb7yN0g9GXVCSNGAbUy
-	 c7npXSkO74LUtE1FG50LS7s0ANOOya5azdY0I2wSidKxO5dPK3wDSD4erflNg38CsK1C4
-	 fSA5zBFol5GwIWNBDiFFnr8WR31M5DOrFUWE3l0MD1KMDgkRMJ8mvxS0He+U4i9YHZ8ec
-	 I8CEP6AbTUkP9kk33IpMYmz15+cPnrW9rYiyhYOnAoGGTve+hgQ4s1dGm9GjYAWY/1QSf
-	 R21jWnbkEDxwCF4bWb9rBcu93n2XKpGYV468dxEtenrHMZ0liN2W7Jb6B3aKS5adudA==
+	t=1796415532;
+	b=UTnTIsDq+t+lBr5I87E/4K2CJFy9dLwwF4nHkYscGQcraFvSOb5j25uD3f8wNHZ8lCzI
+	 YUpy/9Ud5QwObDKE+05a4gTceIcUqN0SPbpK8yOj4drY7rmLwxTP//lWfmCOEGQMXZ95h
+	 s42gPyeECrWZbmobh+6pjtP7jhaqlU+SAcb1ZGikBoXt/Schl7i0AuQnvmQZMefdSLE/6
+	 R/EkFNNwhmvOjue4NcE3BvOCw2vcT0kRlMEw/Z3+Knb4Fcl/pIFOgq2fbwraT79U4L3xB
+	 uii5upTfbDandbfZyPAabp6TWyFKbCv3q9IVGRXvfbwORRZNmjCqK1d0wCtEI23hbAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415532;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Wkkjd+GlVU84rTRrchis/8njZaXC6bcx0kAfTuNuXTw=;
-	b=ZmrmrQyzkQcxWfqX3nE0IZcNM5kxwawtz5S/uHhxPMaHaQtmkXsmHJxKDFJOauxKQQ+p
-	 FpBu7224puEBZrNrZ3XPULjlbFr0MbyK/3Kn/PcyhJqKq5P+vf0rSHCGXKQ7zEgcs4/Z/
-	 BIj26Lio9zj0B41zT5QWl0budAJH8mAFboLNjE+ZFrvcbRXsCldd4glnWJRF/LRWKhViG
-	 IhriP6VL9bAMX95Q0S7oJ49lupn5TLTLM/pGUeEKyUieAnf8EwAdE37bPFexzxa5KZ0tF
-	 ogMm8D5btfRNRu6iK9G4t/zW2QKOgLYXXmjRBufS2A9v80OaybrdycRWzftRHxF0xmw==
+	bh=q6oeAvcEqk4XdlDa2dWLfGjRfY4RhJg8Rp5QS+5/TyI=;
+	b=BaXXxktXqE3Wn1AhV3EsJEx9jlPjMNtO0KwZF9hNU6bbPjjI1IXuD7MG36qTcwovXjoU
+	 oT6KoYhDWZjRVauOipKgqHb+yWoRCpQm2pIviDh7F7VnxWnOw3Q7wnZcur+ocUuwCec9K
+	 JiNwA+oFJy7/yMCa6s6a19lKRcwqtFbfWsCjRsOwywC/cRSYxxuEAbG8peVjoyGLJdTpa
+	 tK5wwmndOfojYTjIhr9IvHadrVNj7xopDD1ua2yg3lWB8/rmynhZeiIHExEry8DkTYW56
+	 soyrUkC+RKWZDjrrc317/qA+cpmKlUlbilvcEv84edX1cyH5YhnstJJrQlnFq/F8psA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QC1wv29B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgdN8YMq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 671F0606A322
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 20:17:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05062606A322
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 20:18:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QC1wv29B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F35E71F00936;
-	Fri,  4 Dec 2026 20:17:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgdN8YMq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1BCB1F0093B;
+	Fri,  4 Dec 2026 20:18:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796415428;
-	bh=Wkkjd+GlVU84rTRrchis/8njZaXC6bcx0kAfTuNuXTw=;
+	s=k20260515; t=1796415531;
+	bh=q6oeAvcEqk4XdlDa2dWLfGjRfY4RhJg8Rp5QS+5/TyI=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=QC1wv29BuvwEimf6OAzw8G8GcEN1sGYd8loHePWp6hVZefp7imLTqxnz6Xm5YneBT
-	 +/xQo2klNTAHNvXRfnlBgHGrU52jkY+OGPR5/SAiGu2QN+gC2LoCtzc38TYvmv05ui
-	 oDjeBs0U+Pez1nQY+fHWBEMby3xoWbOqIHmiIuWwy3H/RMDcBFJzmG0ur4OBKwdUAo
-	 cf0XaMA8quS3f/mJAoNuSR26gadw99yEu9AJ2Shnvy4s4UUcbd68ZhCNDwTHoKxjCk
-	 FW49dbASzwubXcn5TcNDcPMRegNxExExe1tRCXG6yb28X5hMdXcGYdHoSZjgSC6N6z
-	 UZF/V/O9S9yfA==
-Message-ID: <sashiko-outbox-250612@kernel.org>
+	b=FgdN8YMqRiQ3vLtfSgm6ncwX7my8AOBApl36GrjMAS9eyty1YBY4HwoO0ziE/LlZG
+	 2/yEUwMpPxpm/I/7GCjiy9H8CraLp2hOzFXMjUYUF2PB/a5cc0UHXgoy+f+T1aLaeY
+	 E9V/8zUB7JZDZA4+pS7QX9uz0v8vDRm2jbKlI7wjYbj0N/YV9td63ZLrLqU1haEO/l
+	 JnB67DvLcIb/IOrxH8+3ms6C3ArBGFhpLARMCtOr6y6wQptRt9rKa8wpzSBMdX+eVm
+	 yP+k7mjnUT9VwOfgongUBn5/hwb9PuwxafrVVKHc6l+kjyGqQn85e4zDh+lIhWxiT0
+	 +ulQQEk/Xd8HA==
+Message-ID: <sashiko-outbox-250614@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 5/5] selftests/bpf: Test sk storage lookups
- during TCP transmit
+Subject: Re: [PATCH bpf-next 4/5] bpf: tcp: Prefetch values of hot sk
+ storage maps before transmit
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mykyta Yatsenko" <mykyta.yatsenko5@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261204-sk_storage_prefetch-v1-5-ea52fb48b52b@meta.com>
+In-Reply-To: <20261204-sk_storage_prefetch-v1-4-ea52fb48b52b@meta.com>
 References: <20261204-sk_storage_prefetch-v1-0-ea52fb48b52b@meta.com>
- <20261204-sk_storage_prefetch-v1-5-ea52fb48b52b@meta.com>
+ <20261204-sk_storage_prefetch-v1-4-ea52fb48b52b@meta.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 20:17:07 +0000
+Date: Fri, 04 Dec 2026 20:18:51 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,71 +60,141 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/bpf: scheduling race in churn() can fail deleted
-  assertion
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] bpf: unconditional per-CPU RMW in
+  bpf_sk_storage_prefetch_values()
+- [Medium] bpf: unconditional this_cpu_or() in
+  bpf_sk_storage_xmit_mark()
+- [Medium] bpf: RFO prefetchw() in bpf_sk_storage_prefetch_hot() bounces
+  shared lines
 --
 
-commit c50686a666890adca4b04b7b43ac8b9ddda340a7
+commit f0130b9d642d8428468cd298e6da4b722527388b
 Author: Mykyta Yatsenko <yatsenko@meta.com>
 
-selftests/bpf: Test sk storage lookups during TCP transmit
+bpf: tcp: Prefetch values of hot sk storage maps before transmit
 
-This commit adds the sk_storage_xmit BPF selftest to exercise concurrent
-sk_storage map lookups on TCP egress while user space deletes elements and
-destroys and reloads the maps.
+This commit records which bpf_local_storage cache[] slots are looked up
+per CPU in bpf_sk_storage_get() and prefetches the elements in those
+slots from __tcp_transmit_skb() before calling ->queue_xmit(), clearing
+the per-CPU mask every 256 transmits.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/sk_storage_xmit.c b/t=
-ools/testing/selftests/bpf/prog_tests/sk_storage_xmit.c
-> new file mode 100644
-> index 0000000000000..9e80011e6630c
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/sk_storage_xmit.c
+Link: https://lore.kernel.org/bpf/DN8A36W906WG.1BTUYRC2FIIR@gmail.com/
+
+> diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storage.h
+> index c97cbc299bbb2..ec12c3aaa9775 100644
+> --- a/include/net/bpf_sk_storage.h
+> +++ b/include/net/bpf_sk_storage.h
 
 [ ... ]
 
-> +/* Delete the elements of cli for NR_TRIPS round trips */
-> +static void churn(struct sk_storage_xmit *skel, struct pair *p)
+> @@ -54,6 +66,20 @@ static inline void bpf_sk_storage_prefetch_cache(const=
+ struct sock *sk)
+>  		prefetchw(storage + SMP_CACHE_BYTES);
+>  }
+> =20
+> +/* Prefetch the values of sk in the slots seen in this round of 256 tran=
+smits */
+> +static inline void bpf_sk_storage_prefetch_values(const struct sock *sk)
 > +{
-> +	struct bpf_map *a =3D skel->maps.sk_a, *b =3D skel->maps.sk_b;
-> +	__u64 end =3D get_time_ns() + TIMEOUT_NS;
-> +	int done =3D READ_ONCE(trips) + NR_TRIPS;
-> +	int deleted =3D 0;
+> +	u16 seen;
 > +
-> +	while (!READ_ONCE(stop) && READ_ONCE(trips) < done &&
-> +	       get_time_ns() < end) {
-> +		deleted +=3D !bpf_map__delete_elem(a, &p->cli, sizeof(p->cli), 0);
-> +		deleted +=3D !bpf_map__delete_elem(b, &p->cli, sizeof(p->cli), 0);
-> +	}
-> +	ASSERT_GT(deleted, 0, "deleted");
+> +	if (!static_branch_unlikely(&bpf_sk_storage_xmit_key))
+> +		return;
+> +	if (unlikely(!this_cpu_inc_return(bpf_sk_storage_xmit.round)))
+> +		this_cpu_write(bpf_sk_storage_xmit.seen, 0);
+> +	seen =3D this_cpu_read(bpf_sk_storage_xmit.seen);
+> +	if (seen && rcu_access_pointer(sk->sk_bpf_storage))
+> +		bpf_sk_storage_prefetch_hot(sk, seen);
 > +}
 
-[Severity: Low]
-Can a scheduling delay between the main thread and ping_pong() make
-ASSERT_GT(deleted, 0, "deleted") fail spuriously?
+[Severity: Medium]
+Should bpf_sk_storage_prefetch_values() check bpf_sk_storage_xmit.seen
+before incrementing bpf_sk_storage_xmit.round?
 
-ping_pong() runs continuously in a tight loopback round-trip loop without
-coordination with churn().  During the second churn() call, ping_pong() is
-already running at full speed:
+Whenever any BPF_MAP_TYPE_SK_STORAGE map exists, __tcp_transmit_skb()
+runs this_cpu_inc_return(bpf_sk_storage_xmit.round) on every TCP segment,
+even on CPUs where seen is zero.
 
-main thread                       ping_pong thread
-churn()
-  done =3D READ_ONCE(trips) + 1000
-  (preempted)
-                                  round_trip() x 1000
-                                    WRITE_ONCE(trips, trips + 1)
-  while (READ_ONCE(trips) < done)
-    /* exits with deleted =3D=3D 0 */
-  ASSERT_GT(deleted, 0, ...)  <-- spurious failure
+Outside x86, arm64, and s390, this_cpu_add_return_1 falls back to
+raw_local_irq_save()/raw_local_irq_restore() per packet.  On arm64 and
+x86-64 it still executes an atomic RMW (ldaddb or xaddb) with a memory
+clobber, dirtying the per-CPU cacheline on every transmit.
 
-On an oversubscribed or single-CPU VM, preemption of the main thread lets
-trips reach done before bpf_map__delete_elem() succeeds once, failing the
-test even though the kernel behaved correctly.
+Reading seen first and returning when it is zero would skip the RMW when
+no slots are marked, matching bpf_sk_storage_prefetch_cache().
 
-Looping while (READ_ONCE(trips) < done || !deleted), still bounded by
-!READ_ONCE(stop) and get_time_ns() < end, would avoid this race.
+[ ... ]
+
+> diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
+> index 875fff681869e..5feea65d25ea3 100644
+> --- a/net/core/bpf_sk_storage.c
+> +++ b/net/core/bpf_sk_storage.c
+> @@ -39,6 +39,43 @@ static void bpf_sk_storage_key_fn(struct work_struct *=
+work)
+
+[ ... ]
+
+> +/* As in a lookup, the RCU read lock keeps the storage and the elements =
+*/
+> +void bpf_sk_storage_prefetch_hot(const struct sock *sk, unsigned long ho=
+t)
+> +{
+> +	struct bpf_local_storage_data *sdata;
+> +	struct bpf_local_storage *storage;
+> +	int i;
+> +
+> +	guard(rcu)();
+> +	storage =3D rcu_dereference(sk->sk_bpf_storage);
+> +	if (!storage)
+> +		return;
+> +	for_each_set_bit(i, &hot, BPF_LOCAL_STORAGE_CACHE_SIZE) {
+> +		sdata =3D rcu_dereference(storage->cache[i]);
+> +		if (sdata)
+> +			prefetchw(sdata);
+> +	}
+> +}
+
+[Severity: Medium]
+Can prefetchw(sdata) here cause cross-CPU cacheline bouncing in
+full-duplex TCP workloads?
+
+On x86-64 (with X86_FEATURE_3DNOWPREFETCH) and arm64 (prfm pstl1keep),
+prefetchw() issues a store-intent read-for-ownership prefetch that
+invalidates shared copies on other CPUs.  The same applies to the
+prefetchw() calls on storage->cache[] in bpf_sk_storage_prefetch_cache().
+
+Because bpf_sk_storage_xmit_mark() runs for all bpf_sk_storage_get()
+callers, a map read only on the RX CPU is still pulled into exclusive
+state by the TX CPU on every transmit.  On arm64, prefetch() already
+emits prfm pldl1keep and does not need the x86-64 clang workaround.
+
+> +
+> +static void bpf_sk_storage_xmit_mark(struct bpf_map *map)
+> +{
+> +	u16 idx =3D ((struct bpf_local_storage_map *)map)->cache_idx;
+> +
+> +	this_cpu_or(bpf_sk_storage_xmit.seen, BIT(idx));
+> +}
+
+[Severity: Medium]
+Can bpf_sk_storage_xmit_mark() skip this_cpu_or() when BIT(idx) is
+already set in bpf_sk_storage_xmit.seen?
+
+Because seen is only cleared every 256 TCP transmits (and never on CPUs
+not transmitting TCP), BIT(idx) is already set on almost every
+bpf_sk_storage_get() and bpf_sk_storage_get_tracing() lookup.
+
+Outside x86, arm64, and s390, this_cpu_or_2 falls back to
+this_cpu_generic_to_op(), adding raw_local_irq_save() and
+raw_local_irq_restore() to every lookup; on arm64 it executes an LSE
+ldseth (or LL/SC loop) instead of a plain load.
+
+Guarding the update with an unlikely check on
+this_cpu_read(bpf_sk_storage_xmit.seen) & BIT(idx) avoids the atomic RMW
+and IRQ disable on the steady-state lookup path.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-sk_storage=
-_prefetch-v1-0-ea52fb48b52b@meta.com?part=3D5
+_prefetch-v1-0-ea52fb48b52b@meta.com?part=3D4
