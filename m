@@ -1,47 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409046;
-	b=UVvKdPW1v+gGOG20YiAuFt5xwPSwIeoOIlzApfQccGNr1+Y6al4nkNkWKDPjli0FYB1z
-	 ir6BOhoG+hySjkz77uciXCo1YK7feUNQ3Wrdx2lFR9Cj8+wosv24LlF5FWVtBOzfFuBgk
-	 KCB6otipGAG5w2gNLHsqTNz6kYm6ni/MmOjOGbkmm4xxWnJd0j++xVPkNdyg/ohxiO/wj
-	 706LzQXLe9Pz5qMahLehpfW9gIJCabxEKHpxN8vKs0JONS+DXsxSR2j3gkYWmKCgVGkAn
-	 HLEOoBEUcJ2Io5gwRu4mqbuPc3mN2JMWpCbZfOSQFRUMwJt8GS0EklYi51/7RwSg9dQ==
+	t=1796409065;
+	b=RGeUk2k+iH23HmuzooPM/ovtLbVlaZnoXqrqo8WIGpo9HDX8dNBquz99zstA3IEVK8vi
+	 fv3eAR31aW6rMNG3JtBxhtErX1rkopQiCyGmfedGD99bStfjkvEs5t/cp2g9fOG3l096r
+	 vD8ZwJSUcU4YBGLkL1bdvKDF5egG5wveJCG+FFvjtrx3buNSE221T/wkrI66rzzbH/C6W
+	 A5XL3OemrACcEIzCJjr2jos1Sc0RIQe/n0Hczv02lHu253zqFenfZVm+FtB1jbhD1waow
+	 eDO4NKBvOnR8Ylm38XkNA3fgFiE1Yupv0xMkqvs287awmBeA6zN9zehimmwmGMxS97Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409046;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=AaSKlVyTpw5BweHXTsUyGky8OAem/mMvWX+/TMJIXlI=;
-	b=0uiW/8OvOt7Edc+bctEgr7mXhtvYzIpFlHgnfQEQ6lGRjcUa628Bwpdudx+jzGldl6wj
-	 6u/r+7r2NEU/DuA/FNS4OgkbODL4K+DIcZ0V0fZxF6/62kLJgAUqCyXvMyBg7lDTpmIXB
-	 ARM1xmn+2bj2KWo61Ui5hCrigBfGF2mgpgA2cILSdK1GTtPYhBEkqiY37n7zzwPHlg8Xi
-	 W8dlrSNb/WQGMxTcQOw/hycnDueBTpgfBgJwwS+tztE/VxbjFIH0M+rbC51Z+MX95zs2x
-	 i3zlH7x4qugo7bTlPEu113qcFOLhDELz5XpIE3/7eAFa0iTg+8Xe0u+Tg0DXYUpX4+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409065;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
+	 Message-Id:From:To:Cc:Subject:In-Reply-To:References:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=P+20PDVfsL8+ScxfktBKX2T1pApa3eARycwbfnmLt3o=;
+	b=QRYFz9lIhciV0KSytpkmiXEF+/j02V00x8DYOku6Y5N10QkdLgRgvy0QPUTe5yHbOYZ+
+	 4AUHDWmFsWcMInDum+fjbLLfxhuwphI7VuafTJysZpnRv+robTpJgEQE4t7TYC1xm8/ml
+	 v+X3fJqs7zpV1w3MT/pxPS/URVIJzhCkPzyXorKfVmePGIqMacU4D4Rtc77GPJAuAaawm
+	 02ikYdBSWoa3/EpOQNuXnUETYR5UCusJAHPmTgaEu9mzE0AvKsDreoeMTqoP5yEYkjn04
+	 2C33nQBYA+YuXGtkeUCeDO2L9Yo66+UN9Sf7en5ZwQe/rXK8vCPhDFArDBA7qTABh5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bEZ81cCC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P2ouiql6;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1DC606A322;
-	Fri,  4 Dec 2026 18:30:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C56606A32F
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 18:31:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C56606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bEZ81cCC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52A471F00936;
-	Fri,  4 Dec 2026 18:30:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796409045;
-	bh=AaSKlVyTpw5BweHXTsUyGky8OAem/mMvWX+/TMJIXlI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=bEZ81cCCdWCgRpp8g8e2SNxhvTFGZkIFkdlhGOJ4dnOoWqz7LWvX0I5trI6zQj76P
-	 byXEl+OZzOkFa2nfOY9abXUH1s+f1VAf7UMunf+sb1iyYiPbUHIO2oGfYyFswkP6NF
-	 XfMj7bzPcNYfsMpYORYGjmaOl7wciV6HjxZP+dC2rzjDDu0uQD+4A9YSbidLG+D674
-	 2zt8LWYScruM56naCxbrdhh2cEiPqbp3b0XDTLhSlH+fGAh6kJJ4YoBzqqxCYJbDoi
-	 nNoYHiKjRCVpit2sFLZT9TeiBKFoILbEOajqhdeoY/tsD3Jtq24W9P6XUHy3PNqnmZ
-	 jxkp2fsTWURww==
-Message-ID: <12ca03bb-8109-4e89-be65-765f3e1fec4b@kernel.org>
-Date: Fri, 4 Dec 2026 18:30:42 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P2ouiql6
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so595092b3a.0
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 10:31:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796409064; x=1797013864; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=P+20PDVfsL8+ScxfktBKX2T1pApa3eARycwbfnmLt3o=;
+        b=P2ouiql6WzRoUe/faiItocyqhj4Yz/hkO6OWq3f2msybzjiO1zbrD1AeIYU9khEfrA
+         QHrxhPYQNx0bQgs3fphlCsFKg/qCmlANU77n5z/dupvRsAn3xYfNPPxszJ7062Cm1sFX
+         6QFoULfcmTAxIiuiSFt6A5p9lHhAWje2kY4RSJ1G03agi6aIg3Jl4mvvbtp0fc9Gey4X
+         g+Q9Z94pge6NC0qYMQXO95b7EqMHagjr9Pesx0Sm+ZsL1rgChX9o5WUgvya/VBV1LM82
+         9xyYs1eGvYcpCF/cw00UDgzC9QxOmrP3qmu5Jf5t3XTdguXcbhTxRk8zOFQFES+chBQp
+         pE4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796409064; x=1797013864;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P+20PDVfsL8+ScxfktBKX2T1pApa3eARycwbfnmLt3o=;
+        b=0Tg1/G47uexactYBNwsjQJ0DfHUhK3htd295GrCnferkMG8RqIM04x1XR/ndRN0HFE
+         k8qe5SDHpe5fIoYiSs6OpRlMR/xRq+GUm8pQ04M6ZpKk+dh12aI9Y1GsUxJ8m+idpULl
+         zlF3bTlu6wtwiypRDk/ijSAq/mjgyVb6N1cu6vqBdT9zZfkyFxP+tPMkyuYk0coqpYx4
+         iCZfVUmpWzYxQZztBVS+jeOcCvzBp6rn5bOt/YJLbkRQ4PKdqNTq5HC679lAzuScZUhN
+         Q8EYptZQPX6dEBm3chyVrEjWeBS+27mKod0DfhjVqrUGQS2v5yGZMVvu8oxMb3rkKjbu
+         KxyQ==
+X-Gm-Message-State: AB4q+uGEa4UpM8Ys7Way4k/71slOkFiNYDqIIoTFHa45MKEZkAHGJhiB
+	H+QLShKdtj46BP0BS/Svp5F/9EOtHEb+7WvXP1R/TcK0xkOgucFFBlJ3
+X-Gm-Gg: AZFdTZc+B1s0HTj07KZu9vF3P6yWD76/vtX9XLEekyeXEWFBDlRoIK08JHhpUkH22a5
+	g0Ve9DRoo8MI/LX/WvahHlT+dPEn2qtq5ve6gBvErxdwYlMvYYLa2hVYoY8QNbwAJ+yGdoCiR5/
+	/O7iWg0vbI7J3jrwMQliUVLVHdG+mA3jwhYbU+Aon2snHyFyNnDwBNalL0Qw+htsDIAvtK4YgAo
+	ghDjulgCQFP0crpTWASNVO3d/h4nYKWbukTgBZMwVliFZd+CG60YnshBJDlg8bPTmiPCbLE5Aqq
+	n5DNZgXyid2is4+MLesRwXa+J8PGJvLPrOnu4uRYDvEQTmvOOjYsYTgZntFdvZ51Tf68l+Rt1aG
+	6u1icr2SAfrnGk67jgeHgHGKZPim44BdB3Fr46lfagrpfjuwwrC8wPkccKyOsPBk2tCeDUYBavZ
+	FYHWy83NCzcwr/2bcr+pREf/W0Rzw5nP4ffs9/6+F7Ngp/tmyGAFZtcZh7G9DDrbdYTnjsUY/kM
+	RxnlH6o6VtIgK/VxGaiez+ZC28wJRYS0yLDETLQ6ayRLwqgNipVFzs4RnlopZm1NRHri29dMV/M
+	LGAbG5katYzzu4qsw1gEbF7yKGXCepUCMMKkXCC+ityH/rgBy9JA/TZbdOkof1JA/x3NmEkV++y
+	YlVITg9kosbg0rTydm18VF/axRYFldX/agdGld/hu4Pe8x6Jo6ofr9OU=
+X-Received: by 2002:a17:90b:3c04:b0:3b0:9fbf:894c with SMTP id 98e67ed59e1d1-3b5e05d62d1mr2542078a91.17.1796409063870;
+        Fri, 04 Dec 2026 10:31:03 -0800 (PST)
+Received: from localhost ([153.61.198.240])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6168d3e2fsm75585a91.2.2026.12.04.10.31.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 10:31:03 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 18:31:02 +0000
+Message-Id: <DNC5V6OSW0WI.2U3ZMM1CQDZEN@gmail.com>
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Maxim Khmelevskii" <max@linux.ibm.com>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>
+Cc: <bpf@vger.kernel.org>, "Ilya Leoshkevich" <iii@linux.ibm.com>, "Heiko
+ Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>,
+ "Alexander Gordeev" <agordeev@linux.ibm.com>
+Subject: Re: [PATCH bpf-next v2] selftests/bpf: Fix flaky refcount asserts
+ in map_kptr_race
+In-Reply-To: <20261204153138.31801-2-max@linux.ibm.com>
+References: <20261204153138.31801-2-max@linux.ibm.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -51,147 +102,14 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 1/1] tests: Only use a vmlinux that has DWARF
-To: Arnaldo Carvalho de Melo <acme@kernel.org>,
- Alan Maguire <alan.maguire@oracle.com>
-Cc: Jiri Olsa <jolsa@kernel.org>, Clark Williams <williams@redhat.com>,
- dwarves@vger.kernel.org, bpf@vger.kernel.org,
- Arnaldo Carvalho de Melo <acme@redhat.com>
-References: <20261201185334.419392-1-acme@kernel.org>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <20261201185334.419392-1-acme@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 12/1/26 6:53 PM, Arnaldo Carvalho de Melo wrote:
-> get_vmlinux() takes $VMLINUX as given and only checks that the file
-> exists, and find_vmlinux() picks the newest of the standard paths
-> without looking inside them.  A kernel image installed without its
-> debuginfo package - /lib/modules/<version>/build/vmlinux on Debian
-> arm64 boards - has .BTF and .BTF_ids but no .debug_* sections, so
-> pahole encodes an empty BTF and the vmlinux tests fail:
-> 
->   FAIL: basic BTF file is empty
-> 
-> even though nothing in pahole is wrong.  Check for .debug_info before
-> accepting a vmlinux, both in the caller-provided one and while
-> searching, and skip when no vmlinux with DWARF is available, as the
-> tests that need one already say they do.
-> 
-> Fixes: ae0e65e71943658a ("tests: Skip and find vmlinux tests when the running kernel vmlinux is not available")
-> Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+On Fri, Dec 04, 2026 at 07:31 AM Maxim Khmelevskii <max@linux.ibm.com> wrote:
+> bpf_testmod shares objects across tests; prog_test_struct that holds
+> cnt.refs.counter is one of them. Refcounter release is deferred behind
+> an RCU grace period, so it may still be pending when this test asserts.
 
-think we might need to tweak where we error out, see below..
+It should be fixed already. See
+commit 2ad395a38471 ("selftests/bpf: Wait for the last maps of map_kptr
+to be freed")
 
-> ---
->  tests/test_lib.sh | 50 ++++++++++++++++++++++++++++++++++++++++++++---
->  1 file changed, 47 insertions(+), 3 deletions(-)
-> 
-> diff --git a/tests/test_lib.sh b/tests/test_lib.sh
-> index bd3784ebaa0f0fb0..69ef1591a81f1122 100755
-> --- a/tests/test_lib.sh
-> +++ b/tests/test_lib.sh
-> @@ -94,6 +94,28 @@ color_print()
->  	fi
->  }
->  
-> +# Does this vmlinux carry the DWARF the tests encode from?  A kernel image
-> +# installed without its debuginfo package has .BTF and .BTF_ids but no
-> +# .debug_* sections: pahole then writes an empty BTF and every check on the
-> +# encoded output fails, which is an environment gap, not a pahole bug.
-> +vmlinux_has_dwarf()
-> +{
-> +	local vmlinux=$1
-> +
-> +	[ -f "$vmlinux" ] || return 1
-> +
-> +	if command -v readelf > /dev/null 2>&1; then
-> +		readelf -SW "$vmlinux" 2>/dev/null | grep -q '^\s*\[ *[0-9]*\] \.debug_info'
-> +		return $?
-> +	fi
-> +	if command -v objdump > /dev/null 2>&1; then
-> +		objdump -h "$vmlinux" 2>/dev/null | grep -q '\.debug_info'
-> +		return $?
-> +	fi
-> +	# Neither tool: cannot tell, keep the previous behaviour.
-> +	return 0
-> +}
-> +
->  # Look for a vmlinux to use in the tests, given that most tests don't
->  # need the vmlinux to match the running kernel, just need a vmlinux
->  # with the kernel data structures, so search the standard places where
-> @@ -107,9 +129,15 @@ find_vmlinux()
->  	# /lib/modules/<version>/build/vmlinux is how the kernel build
->  	# directory installs it, and /boot/vmlinux-<version> on some other
->  	# distributions.
-> -	ls -1 /usr/lib/debug/lib/modules/*/vmlinux \
-> +	for vmlinux in $(ls -1 /usr/lib/debug/lib/modules/*/vmlinux \
->  		/lib/modules/*/build/vmlinux \
-> -		/boot/vmlinux-* 2>/dev/null | sort -V | tail -1
-> +		/boot/vmlinux-* 2>/dev/null | sort -Vr) ; do
-> +		if vmlinux_has_dwarf "$vmlinux" ; then
-> +			printf '%s\n' "$vmlinux"
-> +			return 0
-> +		fi
-> +	done
-> +	return 1
->  }
->  
->  get_vmlinux()
-> @@ -125,8 +153,21 @@ get_vmlinux()
->  		vmlinux=""
->  	fi
->  
-> +	# A vmlinux without DWARF cannot be encoded from, so treat it as not
-> +	# specified and look for one that can be, instead of letting every
-> +	# check on the encoded output fail.
-> +	local vmlinux_nodwarf=""
-> +	if [ -n "$vmlinux" ] && ! vmlinux_has_dwarf "$vmlinux" ; then
-> +		vmlinux_nodwarf=$vmlinux
-> +		vmlinux=""
-> +	fi
-> +
->  	if [ -z "$vmlinux" ] ; then
-
-I _think_ we need to deal with the case of vmlinux having no dwarf
-and then our fallback find_vmlinux turns up empty up here, i.e
-
-                        vmlinux=$(find_vmlinux)
-                        if [ -z "$vmlinux" ] ; then
-                                check_color_support
--                               color_print ${RED} "Please specify a vmlinux file to operate on" >&2
-+                               if [ -n "$vmlinux_nodwarf" ] ; then
-+                                       color_print ${RED} "No vmlinux with DWARF available: $vmlinux_nodwarf has none" >&2
-+                                       echo "   skip: no vmlinux with DWARF available" >&2
-+                               else
-+                                       color_print ${RED} "Please specify a vmlinux file to operate on" >&2
-+                               fi
-                                exit 2
-                        fi
-                fi
-
-
-
->  		vmlinux=$(pahole --running_kernel_vmlinux 2>/dev/null)
-> +		if [ -n "$vmlinux" ] && ! vmlinux_has_dwarf "$vmlinux" ; then
-> +			[ -n "$vmlinux_nodwarf" ] || vmlinux_nodwarf=$vmlinux
-> +			vmlinux=""
-> +		fi
->  		if [ -z "$vmlinux" ] ; then
->  			# No vmlinux matching the running kernel, so try to find
->  			# any vmlinux to run the tests, most tests don't need it
-> @@ -142,7 +183,10 @@ get_vmlinux()
->  
->  	if [ ! -f "$vmlinux" ] ; then
->  		check_color_support
-> -		if [ -n "$VMLINUX" ] ; then
-> +		if [ -n "$vmlinux_nodwarf" ] ; then
-> +			color_print ${RED} "No vmlinux with DWARF available: $vmlinux_nodwarf has none" >&2
-> +			echo "   skip: no vmlinux with DWARF available" >&2
-> +		elif [ -n "$VMLINUX" ] ; then
->  			color_print ${RED} "VMLINUX env var points to non-existent file: $vmlinux" >&2
->  			color_print ${RED} "Either unset VMLINUX or set it to a valid path" >&2
->  			echo "   skip: no vmlinux available (VMLINUX points to non-existent file)" >&2
-
+pw-bot: cr
