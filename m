@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401740;
-	b=PRCqsZBSt2v4yH4HzhvCnmAT5yDhU7y1/Lqm+m4Axt2xd+dwodkdvuiw6II0cR+eMyvi
-	 0r4fYk07osHNRIXUl9Fdyvrw/0EBhYmW6L3EajktC/QpfgCtEvUxBGxv8wqQid0MZE9Gs
-	 msOtFy+J/oT1xBOSWCrRBgLdm/SH2mYBRBUdaOnJg0nmypHCN/TJ3WQD8IRZ6Y9Bv+0Ng
-	 Lk6dYptqQ8ig3OZ81oJ8XsqdE82HaVAzJPW2isgziXAsyOzqxzVP/DspyrDF4G/mhfBbw
-	 iwzJbKGgnZQ9Vl7AVEYoYS51UYQu6andV9Aca2yoy9sDZo4Qhk5mu4/KIfVr1j94OEQ==
+	t=1796401758;
+	b=nucffXls7zAFsc5wLJKT/4yLM7gx5U/NSQiV75hRlppQZbFMj90r4rAgyzAzDk1qiTBo
+	 NKonCb73FqTrXPtNWnUHKPMVOIPyiQZq34njkt389ks5vOmesFdnWW+U8Fw7hR2LRL56w
+	 fgiJ9EsXXZEKZNm4AsoHPuD5X5/a1zo8gcTeDQMU0cD7/sNdvUpciImNinD1nxRR5xGzK
+	 Kq5QCSzXEba8p8yopt6fBS+z3KzqWNTMHjlUKou3owcVwrlBUtUHbgjHmvrU2Ucc+lESh
+	 XbmlZCx0pyQzqp8LNWGOPSxCZgh5SwAQz6yWFOdudnuovut9RCgv8JRI6CeKGUPXh1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401758;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=1Ud4dvn9u/cjpiRk7P1/kyP2WDjiBqPwyne6ojP2FxI=;
-	b=pjAePbK9j1XXnz6DuRWkT92ZqMoPKg31ERCMPXeLpirDL1IhDpFLaT80pa4f/ECviMQ9
-	 s3gbHa8FVWz4PIY8unTEMFFhqLKyHDUCrE2I5jf83RiU2l50Of3ejd4hI5HWDWi4m/7tY
-	 h5yuxcQnu5DMxvyxHoZ+psEPwxXWRj12/4DJ+tJJ69DcZ7nIn4sMZCLYt0l03aT4VGzVI
-	 YXnrOFwsSHtpiZAzPp2Qae+RQYCnipe5bA6F4/vcgsDGxgMPtREjtwovd978+XBCrBVmM
-	 lvH9PovsUOmLXAS6yF8ires7RILEsZbUXAlz8DUpGDBJlhY1HcdC7oNncYhB63AVJfg==
+	bh=N7ZlgbNc9W13tlpx+3GZW1X3juSAKEZ0DU3GNPvm/g0=;
+	b=jWW0wn6W27CZKRRx0yNyaQvUzoNAtv6gRw4Dh07otUGfAYTYzSZhmn1irTr+pxvbxSNn
+	 Ia3LE4JXdMwgCSIPLhElUI6XyLK/AV9WjMgmeHx11hKGBQHmj7r/Z3w9UpvV9jk28pk/C
+	 1qrfqHtRkyFN36GhDCG43m42jWTOgfkqXpNptaRiIxt1zqU2q9dlKHgMP4eBD4uypJc61
+	 9x5goWqZZgu2duzDxx4TPTX4CkvL2q/dHG3HuXorw3xxBRdc/pmF9iwmGPDciVAm0jZgd
+	 kCzAehkYYqDlzZwd5OuAPvL349TijHnjA0yYN29eP5tAKLSRjE738IfVwPVsyLvF9iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hy/cWZ0Y";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RY9/J6ag";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 802C4606A32C;
-	Fri,  4 Dec 2026 16:29:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E92C606A330;
+	Fri,  4 Dec 2026 16:29:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hy/cWZ0Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0A841F00934;
-	Fri,  4 Dec 2026 16:28:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RY9/J6ag
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B19F71F0092C;
+	Fri,  4 Dec 2026 16:29:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796401740;
-	bh=1Ud4dvn9u/cjpiRk7P1/kyP2WDjiBqPwyne6ojP2FxI=;
+	s=k20260515; t=1796401758;
+	bh=N7ZlgbNc9W13tlpx+3GZW1X3juSAKEZ0DU3GNPvm/g0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hy/cWZ0YkGsNMMLTzLXKkellxsUOu9M0R9RS11kUEQPh8phqFK95rj/NMKBEJM+zk
-	 wa2IJnUnBrFHrNApyC1mYTMgPVubYeBdRqbh0rzFAJiaxd/kAY7hGyB4RAH8yvlMXo
-	 oZ6nkovLefv3a44oxmC5Yjxhz9wkotXLsIRjGCf18q52g2i4klGVbYBnQthcnqvudp
-	 ULU/n+6ls70TBLuGspMiBbBJfCA5YPZ3JTyttnG/X+eFbHMURDn8PqoHpROJKSexBY
-	 xuvvoLUZbyIlup8Vn8mAnpK7yj92maOmYilPrawE28A8HSqmDxVs6ytwVB+Ez52TU+
-	 0BYiyYqkIb7YQ==
+	b=RY9/J6agiZWY839x9n9+A3RiO6G4JMBRkRAcY27J9MbYpDnqG3jD0qWfdar2WHSpe
+	 veLnQdWvu4SgUdrEfislDUSlqeuf2YKD3tG1IPB1cGdRCtRzuxkMWwPcUA0Jojssn3
+	 ZjQWwi8qnuSBrt6PZVhA5yXuzIusb62gwAFUp50+vkNOiHawZ3zsu6VPikkW6zA16p
+	 qfLADGZrZa31RZ9Y7oBItmzLqdt6fKrAnXHjv0C2Ja2iaBaksmVpYZxZX2/ECwaiyl
+	 oevPg/pC2Cj0Pu1Tey6k6ByAXL2RB9O2x9jHWGKnduXHsLn7Jzowfr8Df75/q0JKn4
+	 IzWi0N33cwZxA==
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
 To: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -87,9 +87,9 @@ Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	linux-doc@vger.kernel.org
-Subject: [PATCH net-next v2 09/15] eth: fbnic: Receive into XDP-only memory providers
-Date: Fri,  4 Dec 2026 17:27:14 +0100
-Message-ID: <20261204162723.755897-10-bjorn@kernel.org>
+Subject: [PATCH net-next v2 11/15] net/mlx5e: Receive into XDP-only memory providers
+Date: Fri,  4 Dec 2026 17:27:16 +0100
+Message-ID: <20261204162723.755897-12-bjorn@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204162723.755897-1-bjorn@kernel.org>
 References: <20261204162723.755897-1-bjorn@kernel.org>
@@ -105,223 +105,197 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fbnic still handles RX heads by page address, so an XDP-only provider
-cannot back its RX pool.
+mlx5 still refuses queue restarts with an XDP program, and its page
+pools take no provider next to XDP.
 
-Let the header page pool take an XDP-only provider, and handle heads
-as netmem. The payload ring shares that pool, so both rings fill from
-the provider, and header-split packets reach the program as
-multi-buffer packets. Skip the prefetch of XDP-only heads, which may
-cost a page walk.
+Let striding RQs with a program take XDP-only providers, and accept
+queue restarts with one, as other providers refuse XDP. Binds on the
+cyclic RQ fail, as it would spin on a short FILL ring.
 
-Size the page pool of such a queue in the pages that the rings may
-post, as the provider checks that size against its chunks. A device
-that is down creates no page pool on ring changes, so refuse to grow
-its BDQs with -EBUSY while a queue has such a provider, rather than
-fail the next open. On a running device, the provider checks the new
-pool first.
+While a queue has such a provider, refuse with -EBUSY:
+- a switch to the cyclic RQ;
+- PTP RX, TX port timestamps and HTB offload, as queue restarts clone
+  no channel under them, so unbind would fail and binds fail with
+  -EOPNOTSUPP;
+- growing the RQs of a device that is down, which would fail the next
+  open.
+
+A devlink eswitch mode change bypasses these checks, leaving the queue
+on system pages that the socket drops.
+
+At MTU 1500, the linear RQ puts one packet per 4 KiB chunk. The
+nonlinear RQ puts every byte in fragments, so its head reaches the
+socket only with metadata. A bind or unbind pauses all channels
+briefly.
 
 Signed-off-by: Björn Töpel <bjorn@kernel.org>
 ---
 
 Notes (v2changes):
     Changes in v2:
-    - v1 patch 9, "eth: fbnic: Support XDP redirect", was posted to
-      net-next on its own and is a dependency.
-    - Refuse to grow the BDQs while the device is down and a queue has
-      such a provider, as nothing checks them before the next open, and
-      size the page pool for the provider in the pages that the BDQs
-      post (Sashiko).
-    - The message now says that the payload ring shares the header page
-      pool, so both rings fill from the provider.
+    - Move the skip of the wait for posted WQEs to patch 10, and use the
+      net/mlx5e prefix.
+    - Let only striding RQs take XDP-only providers. The cyclic RQ posts
+      whole bulks only, and would spin on a short FILL ring (Sashiko).
+    - Refuse a switch from the striding RQ to the cyclic one, PTP RX, TX
+      port timestamps and HTB offload while a queue has such a provider,
+      and growing the RQs while the device is down (Sashiko).
+    - The message covers the nonlinear RQ and its empty heads (Sashiko),
+      and says what users see.
 
- .../net/ethernet/meta/fbnic/fbnic_ethtool.c   | 22 ++++++++++
- drivers/net/ethernet/meta/fbnic/fbnic_txrx.c  | 41 +++++++++++--------
- drivers/net/ethernet/meta/fbnic/fbnic_txrx.h  |  8 ++++
- 3 files changed, 54 insertions(+), 17 deletions(-)
+ .../net/ethernet/mellanox/mlx5/core/en_main.c | 62 ++++++++++++++++++-
+ .../net/ethernet/mellanox/mlx5/core/en_rx.c   | 10 +--
+ 2 files changed, 64 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c b/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
-index 9714a89977fa..3355aadeb8ff 100644
---- a/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
-+++ b/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
-@@ -6,6 +6,7 @@
- #include <linux/netdevice.h>
- #include <linux/pci.h>
- #include <net/ipv6.h>
-+#include <net/netdev_queues.h>
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+index a76ba297c9a9..74a2ae37a587 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+@@ -1012,6 +1012,13 @@ static int mlx5e_alloc_rq(struct mlx5e_params *params,
  
- #include "fbnic.h"
- #include "fbnic_netdev.h"
-@@ -341,6 +342,16 @@ static void fbnic_set_rings(struct fbnic_net *fbn,
- 	fbn->hds_thresh = kernel_ring->hds_thresh;
- }
- 
-+static bool fbnic_has_xdp_only_mp(struct net_device *netdev)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < netdev->real_num_rx_queues; i++)
-+		if (netif_rxq_has_xdp_only_mp(netdev, i))
-+			return true;
-+	return false;
-+}
-+
- static int
- fbnic_set_ringparam(struct net_device *netdev, struct ethtool_ringparam *ring,
- 		    struct kernel_ethtool_ringparam *kernel_ring,
-@@ -386,6 +397,17 @@ fbnic_set_ringparam(struct net_device *netdev, struct ethtool_ringparam *ring,
- 	}
- 
- 	if (!netif_running(netdev)) {
-+		/* No page pool lets the provider check larger rings before
-+		 * the device opens, which would then fail
+ 		pp_params.order     = pool_order;
+ 		pp_params.flags     = PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV;
++		/* Trap and PTP RQs use queue 0 too, without a program. A
++		 * cyclic RQ posts whole bulks only, and would spin in NAPI
++		 * on a short FILL ring.
 +		 */
-+		if (fbnic_bdq_pages(ring->rx_mini_pending,
-+				    ring->rx_jumbo_pending) >
-+		    fbnic_bdq_pages(fbn->hpq_size, fbn->ppq_size) &&
-+		    fbnic_has_xdp_only_mp(netdev)) {
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "Cannot grow the BDQs while the device is down and a queue has an XDP-only memory provider");
++		if (params->xdp_prog &&
++		    rq->wq_type == MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ)
++			pp_params.flags |= PP_FLAG_ALLOW_XDP_ONLY_NETMEM;
+ 		pp_params.pool_size = pool_size;
+ 		pp_params.nid       = node;
+ 		pp_params.dev       = rq->pdev;
+@@ -3609,6 +3616,46 @@ int mlx5e_safe_switch_params(struct mlx5e_priv *priv,
+ 	bool old_first;
+ 	int err;
+ 
++	/* An XDP-only memory provider takes a striding RQ, and the socket
++	 * that installed it would lose its queue without a word, also when
++	 * the device opens later
++	 */
++	if (priv->channels.params.rq_wq_type ==
++	    MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ &&
++	    params->rq_wq_type != MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ &&
++	    mlx5e_has_xdp_only_mp(priv, priv->netdev->real_num_rx_queues)) {
++		netdev_warn(priv->netdev,
++			    "Cannot leave the striding RQ while a queue has an XDP-only memory provider\n");
++		return -EBUSY;
++	}
++
++	/* mlx5e_queue_mem_alloc() clones no channel while PTP is on, so the
++	 * provider of any queue could not go: its unbind restarts the queue
++	 */
++	if (((params->ptp_rx && !priv->channels.params.ptp_rx) ||
++	     (MLX5E_GET_PFLAG(params, MLX5E_PFLAG_TX_PORT_TS) &&
++	      !MLX5E_GET_PFLAG(&priv->channels.params,
++			       MLX5E_PFLAG_TX_PORT_TS))) &&
++	    mlx5e_has_xdp_only_mp(priv, priv->netdev->real_num_rx_queues)) {
++		netdev_warn(priv->netdev,
++			    "Cannot turn on PTP while a queue has an XDP-only memory provider\n");
++		return -EBUSY;
++	}
++
++	/* Closed channels open no RQ that would let the provider check a
++	 * larger page pool, so the device would fail to open later
++	 */
++	if (!test_bit(MLX5E_STATE_OPENED, &priv->state) &&
++	    params->rq_wq_type == MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ &&
++	    mlx5e_mpwqe_get_log_rq_size(priv->mdev, params, NULL) >
++	    mlx5e_mpwqe_get_log_rq_size(priv->mdev, &priv->channels.params,
++					NULL) &&
++	    mlx5e_has_xdp_only_mp(priv, priv->netdev->real_num_rx_queues)) {
++		netdev_warn(priv->netdev,
++			    "Cannot grow the RQs while the device is down and a queue has an XDP-only memory provider\n");
++		return -EBUSY;
++	}
++
+ 	reset &= test_bit(MLX5E_STATE_OPENED, &priv->state);
+ 	if (!reset)
+ 		return mlx5e_switch_priv_params(priv, params, preactivate, context);
+@@ -4166,11 +4213,21 @@ static int mlx5e_setup_tc(struct net_device *dev, enum tc_setup_type type,
+ 		err = mlx5e_setup_tc_mqprio(priv, type_data);
+ 		mutex_unlock(&priv->state_lock);
+ 		return err;
+-	case TC_SETUP_QDISC_HTB:
++	case TC_SETUP_QDISC_HTB: {
++		struct tc_htb_qopt_offload *htb_qopt = type_data;
++
++		/* As for PTP, see mlx5e_safe_switch_params() */
++		if (htb_qopt->command == TC_HTB_CREATE &&
++		    mlx5e_has_xdp_only_mp(priv, dev->real_num_rx_queues)) {
++			NL_SET_ERR_MSG_MOD(htb_qopt->extack,
++					   "Cannot offload HTB while a queue has an XDP-only memory provider");
 +			return -EBUSY;
 +		}
- 		fbnic_set_rings(fbn, ring, kernel_ring);
- 		return 0;
+ 		mutex_lock(&priv->state_lock);
+ 		err = mlx5e_htb_setup_tc(priv, type_data);
+ 		mutex_unlock(&priv->state_lock);
+ 		return err;
++	}
+ 	default:
+ 		return -EOPNOTSUPP;
  	}
-diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-index 9525ad2f7e14..22e9fa5f8f15 100644
---- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-+++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-@@ -765,15 +765,14 @@ static void fbnic_page_pool_init(struct fbnic_ring *ring, unsigned int idx,
- 	rx_buf->netmem = netmem;
+@@ -5872,10 +5929,9 @@ static int mlx5e_queue_mem_alloc(struct net_device *dev,
+ 
+ 	if (MLX5E_GET_PFLAG(&chs->params, MLX5E_PFLAG_TX_PORT_TS) ||
+ 	    chs->params.ptp_rx   ||
+-	    chs->params.xdp_prog ||
+ 	    priv->htb) {
+ 		netdev_err(priv->netdev,
+-			   "Cloning channels with Port/rx PTP, XDP or HTB is not supported\n");
++			   "Cloning channels with Port/rx PTP or HTB is not supported\n");
+ 		err = -EOPNOTSUPP;
+ 		goto unlock;
+ 	}
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+index 1586cb2404c0..43a382fcd3ad 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+@@ -327,7 +327,7 @@ static void *mlx5e_mpwqe_get_linear_page_frag(struct mlx5e_rq *rq)
+ 	frag_offset = li->frag_page.frags << MLX5E_XDP_LOG_MAX_LINEAR_SZ;
+ 	WARN_ON(frag_offset >= BIT(rq->mpwqe.page_shift));
+ 
+-	return netmem_address(li->frag_page.netmem) + frag_offset;
++	return xdp_netmem_address(li->frag_page.netmem) + frag_offset;
  }
  
--static struct page *
-+static netmem_ref
- fbnic_page_pool_get_head(struct fbnic_q_triad *qt, unsigned int idx)
- {
- 	struct fbnic_rx_buf *rx_buf = &qt->sub0.rx_buf[idx];
+ static inline int mlx5e_get_rx_frag(struct mlx5e_rq *rq,
+@@ -1585,7 +1585,7 @@ mlx5e_skb_from_cqe_linear(struct mlx5e_rq *rq, struct mlx5e_wqe_frag_info *wi,
+ 	dma_addr_t addr;
+ 	u32 frag_size;
  
- 	rx_buf->pagecnt_bias--;
+-	va             = netmem_address(frag_page->netmem) + wi->offset;
++	va             = xdp_netmem_address(frag_page->netmem) + wi->offset;
+ 	data           = va + rx_headroom;
+ 	frag_size      = MLX5_SKB_FRAG_SZ(rx_headroom + cqe_bcnt);
  
--	/* sub0 is always fed system pages, from the NAPI-level page_pool */
--	return netmem_to_page(rx_buf->netmem);
-+	return rx_buf->netmem;
- }
+@@ -1640,7 +1640,7 @@ mlx5e_skb_from_cqe_nonlinear(struct mlx5e_rq *rq, struct mlx5e_wqe_frag_info *wi
  
- static netmem_ref
-@@ -1001,13 +1000,12 @@ static void fbnic_pkt_prepare(struct fbnic_napi_vector *nv, u64 rcd,
- 	unsigned int len = FIELD_GET(FBNIC_RCD_AL_BUFF_LEN_MASK, rcd);
- 	unsigned int hdr_pg_idx = fbnic_rcd_bd_idx(&qt->sub0, rcd);
- 	unsigned int frame_sz, hdr_pg_start, hdr_pg_end, headroom;
--	unsigned char *hdr_start;
--	struct page *page;
-+	netmem_ref netmem;
+ 	frag_page = wi->frag_page;
  
- 	/* data_hard_start should always be NULL when this is called */
- 	WARN_ON_ONCE(pkt->buff.data_hard_start);
+-	va = netmem_address(frag_page->netmem) + wi->offset;
++	va = xdp_netmem_address(frag_page->netmem) + wi->offset;
+ 	frag_consumed_bytes = min_t(u32, frag_info->frag_size, cqe_bcnt);
  
--	page = fbnic_page_pool_get_head(qt, hdr_pg_idx);
-+	netmem = fbnic_page_pool_get_head(qt, hdr_pg_idx);
+ 	addr = page_pool_get_dma_addr_netmem(frag_page->netmem);
+@@ -1940,7 +1940,7 @@ mlx5e_skb_from_cqe_mpwrq_nonlinear(struct mlx5e_rq *rq, struct mlx5e_mpw_info *w
  
- 	/* Short-cut the end calculation if we know page is fully consumed */
- 	hdr_pg_end = FIELD_GET(FBNIC_RCD_AL_PAGE_FIN, rcd) ?
-@@ -1020,15 +1018,20 @@ static void fbnic_pkt_prepare(struct fbnic_napi_vector *nv, u64 rcd,
- 	hdr_pg_start += fbnic_rcd_bd_page_offset(&qt->sub0, rcd);
+ 	prog = rcu_dereference(rq->xdp_prog);
  
- 	/* Sync DMA buffer */
--	dma_sync_single_range_for_cpu(nv->dev, page_pool_get_dma_addr(page),
-+	dma_sync_single_range_for_cpu(nv->dev,
-+				      page_pool_get_dma_addr_netmem(netmem),
- 				      hdr_pg_start, frame_sz,
- 				      DMA_BIDIRECTIONAL);
+-	head_addr = netmem_address(head_page->netmem) + head_offset;
++	head_addr = xdp_netmem_address(head_page->netmem) + head_offset;
  
- 	/* Build frame around buffer */
--	hdr_start = page_address(page) + hdr_pg_start;
--	net_prefetch(hdr_start + headroom);
--	xdp_prepare_buff(&pkt->buff, hdr_start, headroom,
--			 len - FBNIC_RX_PAD, true);
-+	xdp_prepare_buff(&pkt->buff, xdp_netmem_address(netmem) + hdr_pg_start,
-+			 headroom, len - FBNIC_RX_PAD, true);
-+	pkt->head = netmem;
-+	/* The kernel reads an XDP-only head only if the program does, and a
-+	 * prefetch may cost a page walk
-+	 */
-+	if (!netmem_is_net_iov(netmem))
-+		net_prefetch(pkt->buff.data);
- 
- 	pkt->hwtstamp = 0;
- 	pkt->add_frag_failed = false;
-@@ -1072,8 +1075,6 @@ static void fbnic_add_rx_frag(struct fbnic_napi_vector *nv, u64 rcd,
- static void fbnic_put_pkt_buff(struct fbnic_q_triad *qt,
- 			       struct fbnic_pkt_buff *pkt, int budget)
- {
--	struct page *page;
--
- 	if (!pkt->buff.data_hard_start)
- 		return;
- 
-@@ -1092,8 +1093,7 @@ static void fbnic_put_pkt_buff(struct fbnic_q_triad *qt,
- 		}
+ 	if (prog) {
+ 		/* area for bpf_xdp_[store|load]_bytes */
+@@ -2114,7 +2114,7 @@ mlx5e_skb_from_cqe_mpwrq_linear(struct mlx5e_rq *rq, struct mlx5e_mpw_info *wi,
+ 		return NULL;
  	}
  
--	page = virt_to_page(pkt->buff.data_hard_start);
--	page_pool_put_full_page(qt->sub0.page_pool, page, !!budget);
-+	page_pool_put_full_netmem(qt->sub0.page_pool, pkt->head, !!budget);
- }
+-	va             = netmem_address(frag_page->netmem) + head_offset;
++	va             = xdp_netmem_address(frag_page->netmem) + head_offset;
+ 	data           = va + rx_headroom;
+ 	frag_size      = MLX5_SKB_FRAG_SZ(rx_headroom + cqe_bcnt);
  
- static struct sk_buff *fbnic_build_skb(struct fbnic_napi_vector *nv,
-@@ -1612,7 +1612,8 @@ fbnic_alloc_qt_page_pools(struct fbnic_net *fbn, struct fbnic_q_triad *qt,
- 	struct page_pool_params pp_params = {
- 		.order = 0,
- 		.flags = PP_FLAG_DMA_MAP |
--			 PP_FLAG_DMA_SYNC_DEV,
-+			 PP_FLAG_DMA_SYNC_DEV |
-+			 PP_FLAG_ALLOW_XDP_ONLY_NETMEM,
- 		.pool_size = fbn->hpq_size + fbn->ppq_size,
- 		.nid = NUMA_NO_NODE,
- 		.dev = fbn->netdev->dev.parent,
-@@ -1632,8 +1633,14 @@ fbnic_alloc_qt_page_pools(struct fbnic_net *fbn, struct fbnic_q_triad *qt,
- 	 * NAPI_POLL_WEIGHT possibly make more sense? The question is how
- 	 * may pages do we need to hold in reserve to get the best return
- 	 * without hogging too much system memory.
-+	 *
-+	 * An XDP-only provider checks the size against its chunks, so it
-+	 * must see every page that the rings may post.
- 	 */
--	if (pp_params.pool_size > 32768)
-+	if (netif_rxq_has_xdp_only_mp(fbn->netdev, rxq_idx))
-+		pp_params.pool_size = fbnic_bdq_pages(fbn->hpq_size,
-+						      fbn->ppq_size);
-+	else if (pp_params.pool_size > 32768)
- 		pp_params.pool_size = 32768;
- 
- 	pp = page_pool_create(&pp_params);
-diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h
-index a61ac2df7c03..03b668ff8a42 100644
---- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h
-+++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h
-@@ -81,6 +81,7 @@ struct fbnic_net;
- 
- struct fbnic_pkt_buff {
- 	struct xdp_buff buff;
-+	netmem_ref head;
- 	ktime_t hwtstamp;
- 	bool add_frag_failed;
- };
-@@ -185,6 +186,13 @@ static inline u16 fbnic_bd_page_count(const struct fbnic_ring *bdq)
- 	return 1U << bdq->bd_page_shift;
- }
- 
-+static inline u32 fbnic_bdq_pages(u32 hpq_size, u32 ppq_size)
-+{
-+	u32 shift = ilog2(PAGE_SIZE / FBNIC_BD_PAGE_SIZE);
-+
-+	return (hpq_size >> shift) + (ppq_size >> shift);
-+}
-+
- netdev_tx_t fbnic_xmit_frame(struct sk_buff *skb, struct net_device *dev);
- netdev_features_t
- fbnic_features_check(struct sk_buff *skb, struct net_device *dev,
 -- 
 2.56.1
 
