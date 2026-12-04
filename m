@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796398510;
-	b=sVZQruKC9iNhmwkNxqQLQeDFVxBiqVDL7SvYI+YDZKU91YiHwUgiJxAxf2EXMJejand8
-	 IzqxEkdcebXnhxc7AHPz94BqAAMZii1fuT5BlTt6VJv4fOGZfMgLLzXrNibTy79maIa8K
-	 T0OgN3qeNjfRDXhTjCjKuthdSa9KGRHvWZwanzH0wEbuIoKVHAnry/i/oJ4X+Ppl9Z4pU
-	 TfzYkLJenNmf0Vhz4Jnden+qkwF9oUYLG2VJG47Olj71a2gg+3HpbL+fR3ywjSjLOiiaK
-	 XSgP74PbcnRCZgIJR560nTSORhYwS6O4orRhdMwFKPvVlX/M429zY32dmYdig1kh+sw==
+	b=jEz8pZg7YLYwNJsE/60oTSH7eNRgstYz0TCR9eWwdEAuhKaKov2JEGDbYLTHtX0wSHh3
+	 HJICz7tjUsjPmKWcOqQ5NxuxwZ0jXLxGzZdm5tSvhVVBz2Hz3/kSFI9vwUN2UmitXvO51
+	 C+clyQCdrUT/SibPswrsgEyy77xypQemNQXG/jA0sU/6KH2oS62+v1/KDhKvcyrn9n78j
+	 n/5yPL0stcfoSYL82fH5QaUggBK6nfdNXj3+YS0B5t3LmlklUSSUCPdXlTjiBTU+6Lkkw
+	 wN7x3PUMEt7QZb5nsKL9Jp0MLdv3M9IBnLTddMDuHyYGu2tJz6pt9AhORXAJRlyuRXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796398510;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nLRCNDyvggvpMMP49+aeXNdknSl8pVXVbb+3hjrLpw8=;
-	b=soilgexWydMn8wXYqii/51tChGIagY9ME61kkVewcd9Ng6Bosx+BIS4vLAJb+hlEzZVJ
-	 yWg+DOd+fqhBwXYeypjUUDh5DZARWh4IOqpBGolRq6anO5L9w7JQFtrseR7BFIIKiIhvy
-	 0PXYaB9kXy3NhQSnuYpYshh4sFavGQS+7yzpnbJIbMs7VIh0nVq0jbpAlueXWEn/b8fo0
-	 I+fYZszpuAFUEVoydhXrEndOvI39eD4iole2AWaTNMkgJpOuDswx/M8Hw/1RUzMSnZmj3
-	 SnNb/ts80+n4L0zfVCcIVVWtKZsZzESnFdpGcNA+lKeKPhssjiH5XWM1REbVSSImPBg==
+	bh=HZFXI8a304vaceQaP3vGMjldknBRpzuJt3TtcBV3YwM=;
+	b=PPAJgO1OCJmz1C6yNM71KBGWApshUGQdFvzBIl60o25RXZqc6D6YfPZQ44+u/110US2B
+	 EfxIDtqHwIPCbTrvE/C3SNG1N2jnTd3YtD3XYCxWpdRkAcyIonABYYHWPlqNc8gzAoO29
+	 2TujaVOoLdwLVIXDHhh72WF+C9e1o91Zs8fIpm71oxh1h2GGB/kCeDh0oXKU9P5Yj26iI
+	 +blcGr96LzzwF8DpeMT4jOGsfObllF1Ztrtjs/fvRR8tkLhp5vX11InyQO/NIME/YWK90
+	 OWoWwCEECrdOKTpkr4s8s6sRKeBWIiuIvVfF0QycJVZrYltrG2iCisz18R+u1sYPnCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hTcPpEjY;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bxzbjP2Y;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C00606A337
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 15:35:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92C00606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B05606A683
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 15:35:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69B05606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hTcPpEjY
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so11845055e9.1
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 07:35:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bxzbjP2Y
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso624281f8f.2
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 07:35:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796398508; x=1797003308; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796398509; x=1797003309; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nLRCNDyvggvpMMP49+aeXNdknSl8pVXVbb+3hjrLpw8=;
-        b=hTcPpEjYuOoYaSBtgROMszGrKQmsFOtt/ArnEExEdWSN9IgsJF4po3/Sp26g2/csXi
-         RbUkuGq9ofbMZpxApHODu4Bp+Zd2oeZ8t/2IwJDFFkU/ldd4K5GM9S6eFLPXuEYMviQS
-         Zs9POrpiQ2zTCat4rhE25di5U/Mq/2rWqRGxtba60EPAbCvXFD5mz2C8W8i7nClLyAlJ
-         MV1P6Ezxdc8V7M/8QXbcPJvydMVqEC0cqm1ljTBnm3G3xcig6OMh444YRoVsMQQXbIQO
-         ve6/I1FMSrVb4AOWVgW4V2WPu8brKvhD3tZCwTtIDWM4h2BZZnA9yVy2DhWT8RNZxQb9
-         8tBg==
+        bh=HZFXI8a304vaceQaP3vGMjldknBRpzuJt3TtcBV3YwM=;
+        b=bxzbjP2Y+WL+Gn5OJKAfrQoCNRIdNnz/zDV+dW3obdXHJPIauqWianULobY1vWXowl
+         Rb06MQQPfl2KOUv78WzHNZ6VQj/azpmk0l2FpnVxGQvFEs5tdQ3l4C5wSwzSwBszRw/n
+         CBQ/v8FyyDesq49dZ0FDRlYRBrT59L+hUnOyOXN5VBIf+L8ncndAzfEtQxVwPA8F2w9Z
+         bqV4xHbBM0eMf2DFZbBO+pqYxnsxaPT2iJL7DD031NcqkT78lU8D9EtFywaIr8jA4S2w
+         9wMdu52mR3TtSObsyBOW18dK1TOOYp9g51JhgFB2onaPTxTbl0y1UKExFc9m7Qyp2LWz
+         hvag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796398508; x=1797003308;
+        d=1e100.net; s=20260707; t=1796398509; x=1797003309;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nLRCNDyvggvpMMP49+aeXNdknSl8pVXVbb+3hjrLpw8=;
-        b=soqf1kjMfgOi3NOD2/TQVhdWqD2YHt8s8whAQVSXPSPZHjvtSISC8CudlQoqC7C00e
-         E5pC6e6/ckKiTojHPVL8VrexNkhEe4Fjo/IYHE5QaMQIXA9W5aV6CAydZZPdV1kZZSvC
-         1GtyDN7WzUPAybxHxQoTfF3qT/EkJJRAxDELWvKIQbhw1ROpObY1gt+lnc6FE+3UsyWR
-         /LTjSDfFl1HiJStfm3yLPlvqVvLH4tzsh11m0bE0t8s90l1SIpNSC98WiRNuoK+xsKRl
-         unLJEMdcsKVN9MgwUHQZdjilO/gy6MGdfKuCRsiHYpn37ALuuywOhvQsSuqcZNGGQhCn
-         ElmA==
-X-Forwarded-Encrypted: i=1; AL+hErHwbnZVwSnP2JazIJ8r/IQlzbm5MccOzZ2RnQs8Dk2aeRFrR18sOYf9zxtLPz8ZKbf4Lkk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9sV6+2+r81UcR4RFl/KcqL5/EICSLfHaakL79iI6ObFfTpoPkJ
-	xluAPkW0v5lSrf1NRCRt/k7JjLz0KQd+TuMmqyKJoaNHi1q/ACyaptE3
-X-Gm-Gg: AZFdTZfVuWleGln2qxWdVm8ZVV2oqwhPf/zZ318Y7XhhsXgRD/raHa5xMDW6E/I3PSe
-	ynqMCwa9FwGjiSVTICbJeHa1KFERA6Y2ohstwbtktCXsO2XCbYeNb7ucuIcdnTK0RicguR/LSB6
-	yJlo1mKAz9a/9nrZ+mk4xkw7l7i3qgOWUBk9l5wt20oq2wM4XnH/K/cq1IxV32mOafAktIDrUVJ
-	lp6nxRiA0FnE/oFCBJWaNghmxu7kVyD95MySjO0f8UleJt6eCHn1Fmuh29szZoUuRr+yIHSuNVy
-	XiSc47Nm3kJXta/cBbPBzz/8tQAB6p660XRvzvzWaux0IsV/OWI9DpDsxhss7ZL8R0oSYgv1Pv1
-	l/8FPArU+QndAnjKJrZ+QWylqqT4LAonj7WJ+b+bkl83/U5rFASw09j9Laj2OgGxjfQJhvpAadz
-	/sX5+TRTMR80Cw2HwRwJSN+LtA2tvsWo2rMGuFRIXFiei6kcBR22GVC6A7nMDP0oGh/A2ZJMCu8
-	SHSgwOcPySexInkAQIvqBNydSJLqwI/Yhsc9X2YhVkI+PwgnVr4aXnlSyfQBdRDv95QK0qq3Bqo
-	qHlJT/yp+lQdu18OJQGKCMGWj7xisGOzyxrbZhLY6rxbPuWUcO4OX6VMYAFIzOdAUjznpr/lgQL
-	N
-X-Received: by 2002:a05:600d:864d:10b0:4bb:aa6b:b7fc with SMTP id 5b1f17b1804b1-4bbe1a06a00mr92637725e9.15.1796398507623;
-        Fri, 04 Dec 2026 07:35:07 -0800 (PST)
+        bh=HZFXI8a304vaceQaP3vGMjldknBRpzuJt3TtcBV3YwM=;
+        b=Avy6Kbc2gRaiH/6r45T6CRTnVjzkWL3bzlyQ3V7Eg3yxkxfg2jY646GzhPw1cfs/jK
+         4QV9nw/MbVDTO6tlm+y6cKebBfGm1B1nKO1XfzZ+8Nc1eIAKCVwbT1AgCtCFi+Xv8wR0
+         76O+U7dg0jq83N5ol5L94zNURfMU1o8aPLYWCrlpl/ebNdN8JMmXDUCZc2maF2zjDa1q
+         tV1ka0aj3OS73Jd8YZ47q/4nSghu07NyiSWNnCzQxEtkgwu6IScAiqIBg6Q01pAToKt0
+         W+YUsT1Q4be/LJ1bC2Lk1oi3oZKjliUNJXipQVb56pybpEB5icJyjYxVeIfEsK3a0tdL
+         q/NQ==
+X-Forwarded-Encrypted: i=1; AL+hErGPUkpcvY+MrZhL4vFvdlmdqD/v9hzMqLGFASwW/G6wjvjWKm2TzAtdY+MUbcaFaweckGM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLMwNWpOmencHHCwS+EZkmqlQy3HnUf3q0GqEfLNswQg6W2Se5
+	kletZW78W5ET28WVp8AXmTRt8k9qoQCU9T7Rs4mD0XkR4jUFMEOi6Upq
+X-Gm-Gg: AZFdTZc0QWOCufcCjgVFBdejqXhwp5BZ5/5LHcmgOVAs1suWFKYGrP+eKvyTs7jq0gE
+	DGQFaeKDtpN3fYi1yDVTHmNdW8QvynqhXJMoWiaGoNWCEt/FLd31eJVQ26prFKC6Gih0CuoHPwf
+	uiOv/FDi667IspCUZR/bwC1oYYFTVqtjCtb17imkhKdS79/9tmcahqTeLm8n8kExPWfAR+JxeOP
+	vN9zMcguLb0PYtBmyceRjwVOM9kxU7NnlOY5r/HBbAd4OR9Y9ioIRJoa1nZ6W8LyogmqZ0KDlT5
+	Ni0dDxjj8WtP4lPgBPhp1HGimezdghsLHYnt9wXFN1C47jDPjHrVqUNMLXuUoox2F5jtGS9GG3I
+	Rh71CL9dbnV5inCXzBli2UElTnqVOMXIQsA6o/uYg46eAcYVZ2gYFz+9VdoGRHV7Z1Wcgw/AvmC
+	yetrx5CFAW3zI9ZM70wiE+BeT64rGTb/51wZ8xO3fNFtOYR9+Y8VRFBqMqkB6vOIrBlaC9nnrAg
+	92pc/driomdesJ36yl2ouLqQpHsrxkyUliT2yYHLmVu7hw5wJQqbR29YO9id//zc/NrOSNFscbb
+	vah/NoqOrQs8zqdTFDPBjbfEogSwg/YAuSoxcla25Tq2mW8Ue6YnUREA66N6sDiwNmC/9AnVlj9
+	u
+X-Received: by 2002:adf:e014:0:20b0:4a7:790c:4a34 with SMTP id ffacd0b85a97d-4d1e8dbcf78mr3675369f8f.20.1796398508661;
+        Fri, 04 Dec 2026 07:35:08 -0800 (PST)
 Received: from andreayoga.wind3.hub ([31.189.39.21])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d22sm5874897f8f.39.2026.12.04.07.35.06
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d22sm5874897f8f.39.2026.12.04.07.35.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:35:07 -0800 (PST)
+        Fri, 04 Dec 2026 07:35:08 -0800 (PST)
 From: Andrea Parri <parri.andrea@gmail.com>
 To: Steven Rostedt <rostedt@goodmis.org>,
 	Masami Hiramatsu <mhiramat@kernel.org>
@@ -86,9 +86,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
 	bpf@vger.kernel.org
-Subject: [PATCH 1/2] tracepoint: Always use the iterator for faultable tracepoints
-Date: Fri,  4 Dec 2026 16:34:50 +0100
-Message-ID: <20261204153452.17096-2-parri.andrea@gmail.com>
+Subject: [PATCH 2/2] tracepoint: Drop static call switching for faultable tracepoints
+Date: Fri,  4 Dec 2026 16:34:51 +0100
+Message-ID: <20261204153452.17096-3-parri.andrea@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204153452.17096-1-parri.andrea@gmail.com>
 References: <20261204153452.17096-1-parri.andrea@gmail.com>
@@ -103,273 +103,135 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Closing a perf event on a system call tracepoint can crash a task that
-is entering a system call at the same time.  With perf and ftrace both
-tracing system call entry, the task calls ftrace_syscall_enter() with
-the perf probe's NULL data instead of its trace_array:
+The static call of a faultable tracepoint now always targets
+__traceiter_*().  When its number of probes changes between zero, one
+and two, tracepoint_update_call() still sets it to the iterator again,
+which rewrites the trampoline on architectures with out-of-line static
+calls, such as arm64 with CONFIG_CFI.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000188
-  #PF: supervisor read access in kernel mode
-  #PF: error_code(0x0000) - not-present page
-  Oops: Oops: 0000 [#1] SMP NOPTI
-  CPU: 1 UID: 0 PID: 106 Comm: tpvictim Not tainted 7.4.0-rc5-dirty #4 PREEMPT(full)
-  RIP: 0010:ftrace_syscall_enter+0x88/0x310
-  Call Trace:
-   <TASK>
-   ? vprintk_emit+0x20c/0x2f0
-   trace_syscall_enter+0x73/0xc0
-   do_syscall_64+0x446/0x4f0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
+Before switching a static call to a single probe, tp_rcu_cond_sync()
+waits for the RCU and tracepoint_srcu grace periods snapshotted by
+tp_rcu_get_state(), under tracepoints_mutex.  Faultable tracepoints no
+longer make that switch, so they need neither the snapshots nor the
+waits.
 
-When a tracepoint ends up with a single probe (2 -> 1, or 1 -> 0 -> 1),
-its static call is switched from __traceiter_*() to that probe.  Readers
-load tp->funcs[0].data before the static call, so tp_rcu_cond_sync()
-first makes sure that an RCU and a tracepoint_srcu grace period have
-elapsed since the old data was replaced.
+Return early from tracepoint_update_call(), tp_rcu_get_state() and
+tp_rcu_cond_sync() for faultable tracepoints.  The snapshots are
+shared by all tracepoints, but each tracepoint that switches its static
+call waits for them itself, so the other tracepoints are still
+covered.  They also no longer wait for snapshots taken for sys_enter
+or sys_exit.
 
-Since commit a363d27cdbc2 ("tracing: Allow system call tracepoints to
-handle page faults"), system call tracepoints protect their probes with
-RCU Tasks Trace only, and neither grace period waits for those readers.
-A task preempted between the data load and the static call then resumes
-into the new probe with the old data:
+Readers are unaffected: faultable tracepoints keep calling
+__traceiter_*(), and the other tracepoints keep their static call
+updates and grace periods.
 
-  CPU 0                                 CPU 1
-  __do_trace_sys_enter()
-    guard(rcu_tasks_trace)();
-    __data = funcs[0].data;  // NULL
-    <preempted>
-                                        perf_trace_event_unreg()
-                                          tracepoint_remove_func()
-                                            tp_rcu_cond_sync();
-                                            tracepoint_update_call();
-    static_call(tp_func_sys_enter)(__data, ...);
-      ftrace_syscall_enter(NULL, ...);
+The patch and the changelog were written with the help of an LLM.
 
-Commit 2e8a12b82c40 ("tracing: Fix syscall tracepoint use-after-free")
-made release_probes() defer freeing old probe arrays until after an RCU
-Tasks Trace grace period, but left the waits before a static call switch
-unchanged.
-
-Keep the static call of faultable tracepoints on __traceiter_*(), which
-ignores the data it is passed and loads each probe together with its
-data from the same tp->funcs entry.
-
-Waiting for an RCU Tasks Trace grace period in tp_rcu_cond_sync() would
-also close the race, but under tracepoints_mutex.  System call probes
-can sleep in their read-side sections while faulting in user memory,
-and every tracepoint registration would then wait for the fault.
-
-The cost is an indirect call per system call while the tracepoint has
-a single probe, as on kernels without CONFIG_HAVE_STATIC_CALL, which
-always use __traceiter_*().
-
-The splat above is from x86-64 with CONFIG_PREEMPT=y and a test-only
-mdelay(), with preemption enabled, between the data load and the static
-call.  A 1 -> 0 -> 1 sequence (perf, then a BPF raw tracepoint) crashes
-the same way in bpf_trace_run2().  With this patch, neither crashes.
-
-The bug was found with the help of an LLM, which was also used to write
-the fix, the changelog and the tests.
-
-Fixes: a363d27cdbc2 ("tracing: Allow system call tracepoints to handle page faults")
 Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
 ---
-Reproduced on v7.4-rc5 in x86-64 KVM guests (CONFIG_PREEMPT=y) with
-the test-only hook below, which busy-waits once for 2 s, with
-preemption enabled, between the data load and the static call of one
-task.  Without such a delay the window is a few instructions, and I did
-not try to hit it by stress alone.
-
-Each sequence oopsed in 3 of 3 runs without this patch and in 0 of 3
-runs with it.  With this patch, the BPF attach in the 1 -> 0 -> 1 case
-returns while the delayed task still holds the old data, and that task
-resumes without crashing.
-
-An earlier version of this patch waited for an RCU Tasks Trace grace
-period in tp_rcu_cond_sync() instead.  With a sys_enter_write probe
-parked in a userfaultfd fault, attaching a BPF raw tracepoint to
-sched_switch then blocked in tracepoint_add_func() until the fault was
-resolved (tested on v7.4-rc4).  With this patch the attach returns
-after 54 ms, and after 59 ms without it.
-
-Calling __traceiter_*() directly from __DECLARE_TRACE_SYSCALL() would
-also fix the bug.  I kept the static call, now always targeting the
-iterator, so that tracepoint_update_call() remains the one place that
-picks the target and the fix stays in kernel/tracepoint.c.  I can
-switch to the direct call if that is preferred.
-
-With perf_syscall_enter() as the only sys_enter probe, returning early,
-getppid() takes 155.9 ns with this patch and 153.7 ns without it
-(median of 5 runs, each the best of 5 batches of 2M calls, in a nested
-KVM guest).  With no probe attached, it takes 124.9 and 124.4 ns.
-
-ftracetest, with tools/testing/selftests/ftrace/config plus
-CONFIG_PREEMPT=y: 164 passed, 1 unresolved (checkbashisms is not
-installed), 12 unsupported and 2 xfailed, with and without this patch.
-
-Test-only hook, applying to v7.4-rc5 with or without this patch:
-
-  diff --git a/include/linux/tracepoint.h b/include/linux/tracepoint.h
-  index e0d838c9ce938..863231ad0cfe0 100644
-  --- a/include/linux/tracepoint.h
-  +++ b/include/linux/tracepoint.h
-  @@ -227,8 +227,23 @@ static inline struct tracepoint *tracepoint_ptr_deref(tracepoint_ptr_t *p)
-   			static_call(tp_func_##name)(__data, args);	\
-   		}							\
-   	} while (0)
-  +/* TEST ONLY: widen the window between loading __data and the static call. */
-  +extern void tp_syscall_race_delay(void);
-  +#define __DO_TRACE_CALL_SYSCALL(name, args)				\
-  +	do {								\
-  +		struct tracepoint_func *it_func_ptr;			\
-  +		void *__data;						\
-  +		it_func_ptr =						\
-  +			rcu_dereference_raw((&__tracepoint_##name)->funcs); \
-  +		if (it_func_ptr) {					\
-  +			__data = (it_func_ptr)->data;			\
-  +			tp_syscall_race_delay();			\
-  +			static_call(tp_func_##name)(__data, args);	\
-  +		}							\
-  +	} while (0)
-   #else
-   #define __DO_TRACE_CALL(name, args)	__traceiter_##name(NULL, args)
-  +#define __DO_TRACE_CALL_SYSCALL(name, args)	__DO_TRACE_CALL(name, args)
-   #endif /* CONFIG_HAVE_STATIC_CALL */
-   
-   /*
-  @@ -336,7 +351,7 @@ static inline struct tracepoint *tracepoint_ptr_deref(tracepoint_ptr_t *p)
-   	{								\
-   		TRACEPOINT_CHECK(name)					\
-   		guard(rcu_tasks_trace)();				\
-  -		__DO_TRACE_CALL(name, TP_ARGS(args));			\
-  +		__DO_TRACE_CALL_SYSCALL(name, TP_ARGS(args));		\
-   	}								\
-   	static inline void trace_##name(proto)				\
-   	{								\
-  diff --git a/kernel/tracepoint.c b/kernel/tracepoint.c
-  index dffef52a807bc..87d4356078017 100644
-  --- a/kernel/tracepoint.c
-  +++ b/kernel/tracepoint.c
-  @@ -3,6 +3,8 @@
-    * Copyright (C) 2008-2014 Mathieu Desnoyers
-    */
-   #include <linux/module.h>
-  +#include <linux/delay.h>
-  +#include <linux/moduleparam.h>
-   #include <linux/mutex.h>
-   #include <linux/types.h>
-   #include <linux/jhash.h>
-  @@ -66,6 +68,45 @@ static void tp_rcu_cond_sync(enum tp_transition_sync sync)
-   	snapshot->ongoing = false;
-   }
-   
-  +/*
-  + * TEST ONLY: one-shot busy-wait inside faultable syscall tracepoints, after
-  + * __data has been loaded and before the static call, for the task whose comm
-  + * matches race_comm.  Busy-wait with preemption enabled, so that regular RCU
-  + * (and tracepoint_srcu) grace periods can complete meanwhile, exactly as they
-  + * would if the task were preempted at that point.
-  + *
-  + *   /sys/module/tracepoint/parameters/race_comm      (write with echo -n)
-  + *   /sys/module/tracepoint/parameters/race_delay_ms  (cleared once consumed)
-  + *   /sys/module/tracepoint/parameters/race_state     (0 idle, 1 spinning, 2 done)
-  + */
-  +static char race_comm[TASK_COMM_LEN];
-  +module_param_string(race_comm, race_comm, sizeof(race_comm), 0644);
-  +static unsigned int race_delay_ms;
-  +module_param(race_delay_ms, uint, 0644);
-  +static int race_state;
-  +module_param(race_state, int, 0444);
-  +
-  +notrace void tp_syscall_race_delay(void)
-  +{
-  +	unsigned int ms;
-  +
-  +	if (likely(!READ_ONCE(race_delay_ms)))
-  +		return;
-  +	if (strncmp(current->comm, race_comm, TASK_COMM_LEN))
-  +		return;
-  +	ms = xchg(&race_delay_ms, 0);
-  +	if (!ms)
-  +		return;
-  +	pr_info("tp-race: %s/%d loaded __data, spinning %u ms (preemptible=%d)\n",
-  +		current->comm, current->pid, ms, preemptible());
-  +	WRITE_ONCE(race_state, 1);
-  +	mdelay(ms);
-  +	WRITE_ONCE(race_state, 2);
-  +	pr_info("tp-race: %s/%d resuming into static call\n",
-  +		current->comm, current->pid);
-  +}
-  +EXPORT_SYMBOL_GPL(tp_syscall_race_delay);
-  +
-   /* Set to 1 to enable tracepoint debug output */
-   static const int tracepoint_debug;
-   
-
-With the hook, as root, the following crashes v7.4-rc5 in 3 of 3 runs,
-and does not crash it with this patch.  This was run under virtme-ng,
-with "vng --kconfig" plus CONFIG_PREEMPT=y, CONFIG_FTRACE_SYSCALLS=y,
-CONFIG_PERF_EVENTS=y and CONFIG_KALLSYMS_ALL=y, booted with
-preempt=full:
-
-  P=/sys/module/tracepoint/parameters
-  E=/sys/kernel/tracing/events/syscalls/sys_enter_openat
-  echo -n dd > $P/race_comm
-  # sys_enter probe 1: perf_syscall_enter(), data NULL
-  perf stat -a -e syscalls:sys_enter_openat &
-  PERF=$!; sleep 1
-  echo 1 > $E/enable     # probe 2: ftrace_syscall_enter(), data tr
-  echo 2000 > $P/race_delay_ms
-  dd if=/dev/zero of=/dev/null count=1 &   # loads NULL, spins 2 s
-  sleep 0.5; kill -INT $PERF               # perf exits: 2 -> 1
-  sleep 3; dmesg | grep -A12 'BUG:'
-
-The trigger script used for the counts above, including the
-1 -> 0 -> 1 variant, the userfaultfd test and the benchmark are
-available on request.
-
- kernel/tracepoint.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ kernel/tracepoint.c | 33 ++++++++++++++++++++-------------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
 
 diff --git a/kernel/tracepoint.c b/kernel/tracepoint.c
-index dffef52a807bc..11401df67e7b2 100644
+index 11401df67e7b2..ce2d0403b92cf 100644
 --- a/kernel/tracepoint.c
 +++ b/kernel/tracepoint.c
-@@ -275,7 +275,14 @@ static void tracepoint_update_call(struct tracepoint *tp, struct tracepoint_func
- 	/* Synthetic events do not have static call sites */
- 	if (!tp->static_call_key)
+@@ -44,20 +44,26 @@ EXPORT_SYMBOL_GPL(tracepoint_srcu);
+ /* Protected by tracepoints_mutex */
+ static struct tp_transition_snapshot tp_transition_snapshot[_NR_TP_TRANSITION_SYNC];
+ 
+-static void tp_rcu_get_state(enum tp_transition_sync sync)
++static void tp_rcu_get_state(struct tracepoint *tp, enum tp_transition_sync sync)
+ {
+ 	struct tp_transition_snapshot *snapshot = &tp_transition_snapshot[sync];
+ 
++	/* Faultable tracepoints never switch their static call. */
++	if (tracepoint_is_faultable(tp))
++		return;
+ 	/* Keep the latest get_state snapshot. */
+ 	snapshot->rcu = get_state_synchronize_rcu();
+ 	snapshot->srcu_gp = start_poll_synchronize_srcu(&tracepoint_srcu);
+ 	snapshot->ongoing = true;
+ }
+ 
+-static void tp_rcu_cond_sync(enum tp_transition_sync sync)
++static void tp_rcu_cond_sync(struct tracepoint *tp, enum tp_transition_sync sync)
+ {
+ 	struct tp_transition_snapshot *snapshot = &tp_transition_snapshot[sync];
+ 
++	/* Faultable tracepoints never switch their static call. */
++	if (tracepoint_is_faultable(tp))
++		return;
+ 	if (!snapshot->ongoing)
  		return;
--	if (nr_func_state(tp_funcs) == TP_FUNC_1)
-+	/*
-+	 * Faultable tracepoint readers can be preempted between loading
-+	 * funcs[0].data and the static call, and tp_rcu_cond_sync() does not
-+	 * wait for them. Keep the iterator, which loads each probe together
-+	 * with its data.
-+	 */
-+	if (nr_func_state(tp_funcs) == TP_FUNC_1 &&
-+	    !tracepoint_is_faultable(tp))
+ 	cond_synchronize_rcu(snapshot->rcu);
+@@ -277,12 +283,13 @@ static void tracepoint_update_call(struct tracepoint *tp, struct tracepoint_func
+ 		return;
+ 	/*
+ 	 * Faultable tracepoint readers can be preempted between loading
+-	 * funcs[0].data and the static call, and tp_rcu_cond_sync() does not
+-	 * wait for them. Keep the iterator, which loads each probe together
+-	 * with its data.
++	 * funcs[0].data and the static call, and the grace periods waited for
++	 * by tp_rcu_cond_sync() do not cover them. Their static call stays on
++	 * the iterator, which loads each probe together with its data.
+ 	 */
+-	if (nr_func_state(tp_funcs) == TP_FUNC_1 &&
+-	    !tracepoint_is_faultable(tp))
++	if (tracepoint_is_faultable(tp))
++		return;
++	if (nr_func_state(tp_funcs) == TP_FUNC_1)
  		func = tp_funcs[0].func;
  	__static_call_update(tp->static_call_key, tp->static_call_tramp, func);
  }
-@@ -319,7 +326,7 @@ static int tracepoint_add_func(struct tracepoint *tp,
+@@ -325,7 +332,7 @@ static int tracepoint_add_func(struct tracepoint *tp,
+ 		 * Make sure new static func never uses old data after a
  		 * 1->0->1 transition sequence.
  		 */
- 		tp_rcu_cond_sync(TP_TRANSITION_SYNC_1_0_1);
--		/* Set static call to first function */
-+		/* Set static call to first function, unless faultable */
+-		tp_rcu_cond_sync(TP_TRANSITION_SYNC_1_0_1);
++		tp_rcu_cond_sync(tp, TP_TRANSITION_SYNC_1_0_1);
+ 		/* Set static call to first function, unless faultable */
  		tracepoint_update_call(tp, tp_funcs);
  		/* Both iterator and static call handle NULL tp->funcs */
- 		rcu_assign_pointer(tp->funcs, tp_funcs);
-@@ -401,7 +408,7 @@ static int tracepoint_remove_func(struct tracepoint *tp,
+@@ -348,7 +355,7 @@ static int tracepoint_add_func(struct tracepoint *tp,
+ 		 * N->...->2->1 (N>1) transition sequence.
+ 		 */
  		if (tp_funcs[0].data != old[0].data)
- 			tp_rcu_get_state(TP_TRANSITION_SYNC_N_2_1);
- 		tp_rcu_cond_sync(TP_TRANSITION_SYNC_N_2_1);
--		/* Set static call to first function */
-+		/* Set static call to first function, unless faultable */
+-			tp_rcu_get_state(TP_TRANSITION_SYNC_N_2_1);
++			tp_rcu_get_state(tp, TP_TRANSITION_SYNC_N_2_1);
+ 		break;
+ 	default:
+ 		WARN_ON_ONCE(1);
+@@ -394,7 +401,7 @@ static int tracepoint_remove_func(struct tracepoint *tp,
+ 		 * Make sure new static func never uses old data after a
+ 		 * 1->0->1 transition sequence.
+ 		 */
+-		tp_rcu_get_state(TP_TRANSITION_SYNC_1_0_1);
++		tp_rcu_get_state(tp, TP_TRANSITION_SYNC_1_0_1);
+ 		break;
+ 	case TP_FUNC_1:		/* 2->1 */
+ 		rcu_assign_pointer(tp->funcs, tp_funcs);
+@@ -406,8 +413,8 @@ static int tracepoint_remove_func(struct tracepoint *tp,
+ 		 * from calling the new function.
+ 		 */
+ 		if (tp_funcs[0].data != old[0].data)
+-			tp_rcu_get_state(TP_TRANSITION_SYNC_N_2_1);
+-		tp_rcu_cond_sync(TP_TRANSITION_SYNC_N_2_1);
++			tp_rcu_get_state(tp, TP_TRANSITION_SYNC_N_2_1);
++		tp_rcu_cond_sync(tp, TP_TRANSITION_SYNC_N_2_1);
+ 		/* Set static call to first function, unless faultable */
  		tracepoint_update_call(tp, tp_funcs);
  		break;
- 	case TP_FUNC_2:		/* N->N-1 (N>2) */
+@@ -420,7 +427,7 @@ static int tracepoint_remove_func(struct tracepoint *tp,
+ 		 * N->...->2->1 (N>2) transition sequence.
+ 		 */
+ 		if (tp_funcs[0].data != old[0].data)
+-			tp_rcu_get_state(TP_TRANSITION_SYNC_N_2_1);
++			tp_rcu_get_state(tp, TP_TRANSITION_SYNC_N_2_1);
+ 		break;
+ 	default:
+ 		WARN_ON_ONCE(1);
 -- 
 2.53.0
 
