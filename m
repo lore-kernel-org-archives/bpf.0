@@ -1,100 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796414381;
-	b=v9kTsLONeHYDREUJAHHu4LUe9jXr+6KqZcEGbtHQ3b9I2unGhJpPkjSPe3BX5ka9Itfl
-	 wksKd7XTCTf5T62WGmFSF3Hfwy2mKsxlDJLSVEZMo+UfmnpcikP63tjgFXyoQZ8VnTaCw
-	 lp4MsSDvRlnh0bnS44+TZiWsC5k44fGdTmmD8GYel8336Nv6x+s0vitbjcNVvAx+ou9I7
-	 3s0DiXRgEU7+cZqkeDFv5Az2rNJEwQ27y2/CYDXEi21z7fdVINyr46l/QnNwQ6VFmVtYt
-	 Kc5tnnJ9J3r20YjC5InZ1Ep/BGMHN4i4XWMp3Yku6DBeCx3WXlYoD8u9gzrhf0RFSng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414381;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796414684;
+	b=qwUDuHAXtuLvZGASGke/Mb4ms2w90igHTBlUhA/P7973JmQkwKMFkJq/cbjLTORtfs+U
+	 METJ0sa5HwwW5/MQO2MVmV960Hyoi28yBK/kk/Z3xYDm9QcLsJ0XDJyMv0vAXJDWtQzrd
+	 NswOaD+IyU9CVn7L7MBhHTta81sGUTYMO0clZXGPxOLn6l8UY8RJ+vynqSWpz1uulrzIx
+	 QCM/Mnla6h8W2T6nKMelaRMM+GI1jTWNb1KOQNwixylFlUK2/7xtt8Cx9CpUq0rC/C5gO
+	 WDiG4RSwMovJl7fGvUSg+NRJQr2P5mjrVl5q23FWf0bX1w4JRMVYtiZOALIQuw5O2aQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414684;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Lgjeiz3vsAQ6s+8Jok5Brqhojqs5Kl415tpsX2aXRYY=;
-	b=KCFXpEWhndG87zJGFVRvDhlb5XKP9uhJ23wSu8P3rgzkDtNBU2l2m4N4zXXpFsPNTbjj
-	 IGsz+e5E6xQ8FdlSUOSxrhGNrvQ5pGXSxcTOsozxIEQbdfsm1u2HbHfo6Nfno/HrHp+Ef
-	 bPGemsc9EC4E38J7fhPuX4pyu3SQnFkf8nLiT4TeVnoAYJ7UU8nQXLev8EMhfJO2HCRgR
-	 OwUDd6K9EgRWL0iEukcmxtUZih3yhrhP0t6TDpF00QSLE+n71ZCoFdlXtT8rocu8Yrupc
-	 RR9o865sfPq09kDfdyv5wePRrA2poHmbkM+VmiAe+MtjDTjQk0qZh4h33oKN82MOz6A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=tWDxbEDZ/upNSdTDzvKHhR82VIVHAOhFG+Ix4tjKClw=;
+	b=anCr7MdiDIS8HRqjNaolva1M9n1tYVuhYQN3oMF1bQzgNMkH/2ONdS64m6XfV1AZI1gy
+	 Z9jxnDWUgRZQuu3XtCk7WG1AiIYoZNNvz3+EFYV8u756sLUCj9+8km1ld4xv6LMHc/C61
+	 c01+L+1RD8Z3SUzY5Iv1cbpWm4/pnWAxVYmMtJOSObmRvuSDGDAeLQynMEJUAF+hsUtei
+	 DIua+haderJhlyL1QGSKoB0BUxk5VuNWnaj6th1F7VOowOaN3i8K0Mju7n65naPh2u0G4
+	 OSIWR6Wh7BctdCJvAPRMzUTVkh4dna1427eZNRPNK44ZAVZnOo2TRtoWn/qobuemEmQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LhHacypC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I0oPb235;
+	arc=none smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF9B3606A322
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 19:59:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF9B3606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BDBB606A322
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 20:04:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BDBB606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LhHacypC
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b595601695so14211757b3.3
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 11:59:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796414380; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fpFr5CpXWJMSuXEJpL78KhWqaa91yJ14QwnxilsuPNzhvAOrk+HSpHRypUO9Lwiru3
-         Bjak6IuQbEhD/CpExQVd11e9YcS3edoWgddISQ2++upGH6VHL+zKEdrXfRoASiuyWr1X
-         O780TyKzjmm5sO52h6YFZ3yE+adYKs/X0fZNOewDmUwQld02OyjHV7Mad+7CI/0bpw3e
-         TCZ5tQblC/uoYk2b6NzPhX+YwV8g4l0xunltaef1g5edLqM0KPYHa9lLoiDneeYnifhZ
-         OZygoOkz83kbdUuVf7W9u7Kaw8OE4B4dquc/ud2jikQeXokDSbiGlJW9RGTBtmmltJRx
-         Rn9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Lgjeiz3vsAQ6s+8Jok5Brqhojqs5Kl415tpsX2aXRYY=;
-        fh=uB8gaQAJT65XCAS7v6MoENpIsEKyWg0zPXAwk009NE8=;
-        b=c0N5+qCSLY9u07V4/DsinxOBw8a5EDUsGgMAc/6cRpWpF/S5OB3OLbr8P2iAdTVH86
-         UlCkM2400Jlj9H9T1OyfRV/IaDBDwuL3ZegsYcftAeN/jetR0NJOvvvXVGznGFg4qez4
-         cYPq/rbWAew+DFfkgKeJkTUZRXefNJPvp8zSE/cJqCM1mnk9FKCb4OvLYwF1IeweX6pm
-         AvspVk5ZRVK4mkYnVXo/9QhWB3l4YRV0xqAEQjh+lfSop6vEwlso+Ugr+8xAGmBe3UuD
-         StOldbc7APvBHnTAjOTdxLygkrBG3/3Ach9W5pmVPOz4dxUtrJdsQE+XAGR4STxi/fLR
-         YlgQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I0oPb235
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67dc7eb1442so1246617d50.0
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 12:04:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796414380; x=1797019180; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Lgjeiz3vsAQ6s+8Jok5Brqhojqs5Kl415tpsX2aXRYY=;
-        b=LhHacypCVZPWDPRjWbpMnENGHj/EFkZ15qjmZF+vrc7SbW+l0yHrKLNpAeyNiYTOjs
-         u7I1EEh6DX0pp/Ul1Ogbhj9Z+rnYGZ/NdcLrcfJutzYaEYGRQ/aNK3W5R2pbwwXmQoxT
-         eGsh8NWek6EQooGLAYu4rJfGd6Fyh56J860FWktfGy+VjEXVY2UC3OoTUAxFgI0cF1DQ
-         Kp01dwj2TEvX6vHnS+W5uHQRaXkbQNkPii3vI6dIQrLT8r/KBBC7Dk46ftrwQSbhMxTv
-         F0Vbfp9HtG2Ui7hyNPEutDeCCtUmfDdf8RUcFPKoDSZ/VDkVuSxGL3oVoUCyAEQJuMTB
-         ps1A==
+        d=gmail.com; s=20260707; t=1796414683; x=1797019483; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tWDxbEDZ/upNSdTDzvKHhR82VIVHAOhFG+Ix4tjKClw=;
+        b=I0oPb235eQeIWTOvtAbijTKENMhDOaYXJmm8SsCHs1+yo7ADXAfroT538+J8TkrYcq
+         Upkkth1InePo2Fx+9fF4BGCrnMCAeeM8AX7yZs1RpvT3e4ci1/v8hqz1KSAtOF3J4QJD
+         tdeiiGO+vv3ElsSRziwOWrLYbxY7bsCzVL1E8jaW0ao8SuxKldr7jHh2G8C5V8dkSl1n
+         avtaZe1CCExCzdwGKYpPckPou1RAA8GqtfRSDA0/3evaMhvhcnsuJMVaalm6SnybYkLz
+         zq/v3ObTY4GsPueC3FqvTsuSiXc5fD0mJvV4s29ycOa/HYFag8+Iwq21xyV4IgO68L38
+         LfNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796414380; x=1797019180;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Lgjeiz3vsAQ6s+8Jok5Brqhojqs5Kl415tpsX2aXRYY=;
-        b=2ZzT8UrVwmyzJJEWGfl9uHVhZGiNNsSUttqkUAm8oZRrGmmLtiCyXvGIC3UoboQqy9
-         FNnb1svX0QIt0rnn2Y7X0svqlfjp3b3CIZ4d9qH5DfFJ5bEID60duyGLaygFIP0we4rC
-         SwP1u8HvH8E+QwJmId5b+8GnDaVJ50Na6ZXz0y7injgEOwvLPilvAJyXdDH90N4TslVQ
-         krqUtGMUXqWkx6H2VKb+VrqBbEruAfZCbmn2frOixxZ6km48pyYUwQG6/KFKA3bTjZxm
-         zOj2TV9dOPEvxailFOaLs2CEhnzzoJGJoriB5Db73eYHW1WMvTbG8QEGeBmflWa3duBX
-         lGkw==
-X-Forwarded-Encrypted: i=1; AL+hErHx9SfYJx2SWMJUtLoCq1k8SuO+7b7G6pEXSUx89+GoI9xDL4f54gj578z909eJtgYGEEs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEi5Vt79uCG74LnzxvCWletMP4/3MKaTWNTQNhEBG/lTVxI5U2y
-	eZ01KBfCELNOCkNu1qSeCv5G5g6JC1kWeHPANvI4CKFclG8uNvUeoW8WRjrB+83ismendOd33G5
-	6ZgRaVyuqXGd6guMyTZwWylwnNJXTaHk=
-X-Gm-Gg: AZFdTZd8lw9ZxMXY5zCxS8jK/6nJgJ6nY5CwSiG5kV4NI10YbHsDS2Ika6dmQKRYgwD
-	JUUfXYoBEB/pZy79YeQXl0sPPlq6N/uMpPe44QqFUoVhueGYlB2cH1SvIwzHmYZnGds+svkX6tz
-	kuQu/JufBxheZQGCWPxoBa3Ns590Xpf3ZNkmbSt1jml/7UA2CVL5CEphxhoCMmtLwBk90WaVmyn
-	BF70YtruE0FE0U+E3m12qXt0n+/T/utlR45ReYslQxxLOSsavx7MmUqbD/xFlnVtnRT08RQo64L
-	R2FHo7pdmaYst8+5AFZsKjNDo/J44I6SrcSLe+Q6LWPyxCO5TS+/SMkOobJcxLs/mcX1/HQDg3d
-	KFHa+0GNlvo12FXaMqfZo4nHJKg1Gqq2bb5KPQQ==
-X-Received: by 2002:a05:690c:60c1:b0:8b4:e2be:7a6c with SMTP id
- 00721157ae682-8b660d39e42mr13684887b3.32.1796414379735; Fri, 04 Dec 2026
- 11:59:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796414683; x=1797019483;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tWDxbEDZ/upNSdTDzvKHhR82VIVHAOhFG+Ix4tjKClw=;
+        b=E/i7S9OssPnSptwswg2LtoJ+I7IYzIETVGLIdLV5u6ruQSrBJBnaqxqB8hNeDb+/Pa
+         XBY6dKiopcMLxjZJ6TNJkBXZIvigd6VEEPU8oQNIoGJhbGgqXdnrBZH/dJFx1L6VO407
+         Opxc/ykVqS2PsJLeF4AVcF1bQoK4szPPVz4WNRZPF9keZdqeiZaVCiEF8/HaOeFi7KZ8
+         tZ2cu/M/xRUqW8mHFOrCrNXTCduJ2Rm0weYnIPjvb8w2GuSZkfwwDZe7HnJYV8y+xeV4
+         Fi6J6M/4IC6qUe/NJ6+XJLIAn4iV7369XJEJdZ96a5aX000ky4zvb+okSHfvbdQvPN/U
+         oX0A==
+X-Gm-Message-State: AB4q+uHUfDTTX/LpqlhmGbU0Moyx3qwLPwf2+bSHviogh/iDKbnSt7PW
+	/ifFJ5WCn2RViXgl/k4+1x4VNXpwUYuIcuIUJ1WpKvpmL/sIlGlBaZNi
+X-Gm-Gg: AZFdTZcNdX6GM+3NFacMe4zNkqU9EWfnI8XZH//Qs0YpW8HpW/vCECgd5AXjGdXGrOc
+	n48sJa8Gpz0Com/lD1Vgx8Zp2QK3VOT5KT5+/H2i/F0NXgqmH8AQlatl6ZL6U3YM6LaNg96Ujoz
+	+I2fCnGPjT3UUxH9NLmiQ6NglADRo48P6dX6o+4AwzD28CpL24G87FqAJYBUvfcOBvDCeA6XyjA
+	zJr0QylKp7K/HPBz3MwMQNncrJTU+42XnVM8d8kIrUk6DCVbuUlLROStOTlg77UqmSo2UvDi3cH
+	pkTxIiuhyuUsNMgDKBDMhycpw4jZoZvmxEepLlZMWr4aKAfF+8jry+nQfWbBhQq4hkE1z4Ezg2T
+	KoYNSBktl1L33hmuQ6cPfQQ16rg9uEpj1amjiIXo3Av4zSz0pN8JYo8ZLmi05NpDDLQRHQnDdPy
+	654OwqcVHJXQFdZ2KAgBC+ERB8V5qXpLJnCScx4YaPijdFm7P8FuDOLRRn3c6IBpom0bPDZCEZu
+	1BdLa7DyXcWLPUY5bLBIMZXYnh2rEO74FR7HShOU+DTZLKVUprLlTeLEstWjrZRsgPIuKG+aNxK
+	8ZLR1BlbJxOLv8r1n2DdBzFp3YUnjRx5DEDqEVttwQ==
+X-Received: by 2002:a53:ea8e:0:b0:676:7f47:5e19 with SMTP id 956f58d0204a3-67f724721a4mr1252237d50.93.1796414681686;
+        Fri, 04 Dec 2026 12:04:41 -0800 (PST)
+Received: from localhost ([2a03:2880:30ff:42::])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd0378dsm1545575d50.9.2026.12.04.12.04.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:04:41 -0800 (PST)
+From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
+Subject: [PATCH bpf-next 0/5] bpf: tcp: Prefetch sk storage before TCP
+ transmit
+Date: Fri, 04 Dec 2026 12:03:51 -0800
+Message-Id: <20261204-sk_storage_prefetch-v1-0-ea52fb48b52b@meta.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,37 +92,122 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204155438.1413411-1-a.s.protopopov@gmail.com> <DNC7I5Q38GDO.3OL0XC66PVI5U@gmail.com>
-In-Reply-To: <DNC7I5Q38GDO.3OL0XC66PVI5U@gmail.com>
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-Date: Fri, 4 Dec 2026 20:59:28 +0100
-X-Gm-Features: Aa3M54qMXqN5uKKXqAqg0zv7x9U-qB_gOckYrJw2J_BfBdoYIXyvzgBYL-0867M
-Message-ID: <CAGn_ityzrRzgYShoaHiUUn_2X3sryVaZ9w8NqukfcWKBD41MfQ@mail.gmail.com>
-Subject: Re: [PATCH v2 bpf-next 0/6] bpf: Use the xattr kfuncs on six more
- inode hooks
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>, bpf@vger.kernel.org, 
-	linux-integrity@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKccE2sC/x3MQQqDMBAF0KsMf23ARGxoriIiVic6FKJkggji3
+ aVdP3gXlLOwItCFzIeobAmBbEWY1jEtbGRGILjavaxtaqPfQcuWx4WHPXPkMq2m9S37OTpn/Rs
+ V4Qdy/tcOnz2axGdBf98PSLUbW28AAAA=
+X-Change-ID: 20261130-sk_storage_prefetch-575e7df22179
+To: bpf@vger.kernel.org, ast@kernel.org, andrii@kernel.org, 
+ daniel@iogearbox.net, kernel-team@meta.com, eddyz87@gmail.com, 
+ memxor@gmail.com
+Cc: Mykyta Yatsenko <yatsenko@meta.com>
+X-Mailer: b4 0.16-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796414679; l=5098;
+ i=yatsenko@meta.com; s=20260324; h=from:subject:message-id;
+ bh=As7590Jvksy+7oU5jim1pX/W1wJTyzBLD9G+DMu9b8k=;
+ b=3lujM8VnziHejPiw38EGeML5p5Xe3+YwKayi18ytYMROVd85f/E8dnp9MPvRBJBT5eDOmT2Jl
+ u/qRFfhR1gZDdfSKWQQp0iZ7F489BlDt5eqjEt+vNL4UGP61PrPlTUI
+X-Developer-Key: i=yatsenko@meta.com; a=ed25519;
+ pk=1zCUBXUa66KmzfjNsG8YNlMj2ckPdqBPvFq2ww3/YaA=
 
-On Fri, Dec 4, 2026 at 8:48=E2=80=AFPM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
->
-> On Fri Dec 4, 2026 at 3:54 PM UTC, Anton Protopopov wrote:
-> >  fs/bpf_fs_kfuncs.c                            |  55 ++++++++-
->
-> Pls do not respin due to bot findings until you get an ok from Christian.
+An egress program that looks up the sk storage of a cold socket waits
+for two cache misses in a row. The first miss is on cache[] of the
+storage, and the second miss is on the element. A lookup of a value
+that the socket does not have is worse: it walks the whole list of the
+storage, with one miss for each element. With many connections, these
+misses are a large part of the program cost.
 
-Ok, got it, thanks.
+This series replaces the BPF_F_INLINE_VALUE series [1] with the design
+that Alexei proposed [2], [3]:
+- Patch 1 makes a NULL cache[] slot mean that the storage has no value
+  for the slot, so that a lookup of an absent value stops at the first
+  load [3]. This patch is generic: task, inode and cgroup storage get
+  it too. Patch 2 tests maps that share slots.
+- Patch 3 prefetches cache[] when sendmsg starts and when a transmit
+  starts, because TCP knows the socket before the egress programs run.
+- Patch 4 learns on each CPU which cache[] slots the programs look up,
+  and prefetches the elements of these slots just before
+  ->queue_xmit(). Patch 5 tests the hooks under traffic.
+Patches 1-2 do not need patches 3-5. There is no UAPI change and no new
+limit.
 
->
-> pw-bot: cr
+Changes from the prototype in [2]:
+- A work item changes the static key from a count of the maps. Map
+  create can run, and map free always runs, with migration disabled,
+  and a change of a static key takes cpus_read_lock(). This can
+  deadlock with a CPU offline: the key code of the prototype hung in a
+  CPU hotplug and light skeleton stress test.
+- Only bpf_sk_storage_get() marks a slot, for any socket. The prototype
+  marked the lookups of the last socket that sent on the CPU.
+- One mask of marked slots, cleared every 256 transmits. The prototype
+  kept a second mask with the slots of the last round.
+- The cache[] prefetch runs only on a CPU that has a marked slot.
+- The sendmsg prefetch is in tcp_sendmsg_locked(), so that kTLS,
+  sockmap and espintcp get it too.
+- this_cpu operations, because the hooks can run in preemptible process
+  context.
+
+Limits:
+- Patches 3-4 cover only TCP transmit and sk storage. The lookups of
+  all programs mark slots, so a map that only ingress or sock_ops
+  programs use also gets a prefetch on each transmit.
+- The static key is on while any sk storage map exists. While a CPU has
+  a hot slot, each transmit on that CPU loads sk->sk_bpf_storage. A
+  gate for each socket can come later, if a workload needs it.
+- With more than 16 maps, maps share cache[] slots, and a lookup of an
+  absent value in a shared slot can still walk the list.
+
+On x86-64, clang emits no instruction for prefetch(), because the
+kernel builds with -mno-sse [4], [5]. Thus the hooks use prefetchw().
+
+Results: AMD Zen 5 KVM guest, 4 server vCPUs, IPv6 over veth, 131072
+connections, 9 sk storage maps for each socket, bpf-next 2bf3351c5f89.
+2 tc egress programs do 2 sk storage lookups on each packet. The change
+of the time in each lookup against base, from perf profiles, mean of 3
+runs:
+
+                                  lookup 1    lookup 2
+  both values present              -95.7%      -93.7%
+  lookup 2 finds no value          -96.4%      -99.5%
+
+With patch 1 alone, the lookup that finds no value takes 98.7% less
+time, and the other lookups change by less than 4%. The local storage
+benchmarks in selftests show no change larger than the noise between
+runs.
+
+Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
+
+[1] https://lore.kernel.org/bpf/20261123-sls_f1-v2-0-76474de9b052@meta.com/
+[2] https://lore.kernel.org/bpf/DN8A36W906WG.1BTUYRC2FIIR@gmail.com/
+[3] https://lore.kernel.org/bpf/DN92BUAQMX7H.3NKLFY0FRORT7@gmail.com/
+[4] https://lore.kernel.org/all/20261103060658.696994-1-martin.ankerl@gmail.com/
+[5] https://github.com/llvm/llvm-project/pull/248194
+[6] https://lore.kernel.org/bpf/DNAPOYTT6B0G.2RZJJ80T3HFKU@gmail.com/
+
+---
+Mykyta Yatsenko (5):
+      bpf: Make a NULL cache slot mean that local storage has no value
+      selftests/bpf: Test sk storage maps that share cache slots
+      bpf: tcp: Prefetch sk storage cache[] before TCP transmit
+      bpf: tcp: Prefetch values of hot sk storage maps before transmit
+      selftests/bpf: Test sk storage lookups during TCP transmit
+
+ include/linux/bpf_local_storage.h                  |  14 +-
+ include/net/bpf_sk_storage.h                       |  53 +++++++
+ kernel/bpf/bpf_local_storage.c                     |  23 +++-
+ net/core/bpf_sk_storage.c                          |  69 +++++++++-
+ net/ipv4/tcp.c                                     |   2 +
+ net/ipv4/tcp_output.c                              |   3 +
+ .../bpf/prog_tests/sk_storage_shared_slots.c       |  57 ++++++++
+ .../selftests/bpf/prog_tests/sk_storage_xmit.c     | 153 +++++++++++++++++++++
+ .../testing/selftests/bpf/progs/sk_storage_xmit.c  |  46 +++++++
+ 9 files changed, 415 insertions(+), 5 deletions(-)
+---
+base-commit: 94299e4ad749bd5b361498b97b59f326bedac6fe
+change-id: 20261130-sk_storage_prefetch-575e7df22179
+
+Best regards,
+--  
+Mykyta Yatsenko <yatsenko@meta.com>
+
