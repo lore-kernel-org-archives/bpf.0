@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422077;
-	b=EIHR11aHCDk/uS/h0c+8IJmNEhXzz4QdJESML811SpZhr418hIQPSEsu+UvgADFTYUDd
-	 OslIlUSbPvJU56AXEI1+VWn4x8goK7i6NPuzmUtok/53le+E3V2X1CxC6RovNAp+kjg64
-	 rFhtuQITGWaqeCEnrCcDHcdGXE/uXWt9zwvQ0qJ0tPQSjgNUTCgVIFAValWsNW9uTCP7+
-	 3cRxBtzaH5Y4bF5e21P44wRl6rg5jYAePKQfsWoE2v6ZqtyrY1WN/h8z+kpWEop9lg6rI
-	 PT9nOwiYXaGGqw7clWjYpWNPbm9z2XS6wngeT9YnRaQnPDYeXKJ1FClpmQiH5cEijwQ==
+	t=1796422086;
+	b=QsnHNKPfM6IE6qIVCTxtg0eELJLyxSqjGzxWv7Tm3Zrbi4OBzaqiGSCKpXYdtG8Sa0jq
+	 nkaks+0DbvQfNnLVqI06xOWuuUKC529qTABJ9R6nUY218LzajrBYNfsmttc85LeYptILV
+	 9wGED5yZv8booPQF1qvrqySacjzJn/ieixBXMIJvw42H6gySDE9VuS2ar90ebcm6V8dgO
+	 UIMKAQDh1Lw5cAKVN84wrcuLNN45lStG3eE1E7Rqsv03hU5fltvqDc9BVP5vkDvEQ1cwE
+	 IaXFaAYI+vFmf5WYrPRwfb49pM9JK+qbinUUrG4G8pCjoQbjnujE69A3k2T8gygp3HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422086;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ooC3X5RfdOz0AsiBAKw0xbdYqfyi2uPt/htLBCnT9WQ=;
-	b=Ccv9ZIXOFRSPeZRIxRD/C/6EPkFs/LiGkJLji0fPDzThKLfWC0lc7rBOBBHFh+Xp2Qr8
-	 S+lHLlk4ttvkfiklIuO+r8HmVdGY9zc62bBaIrzRT5eS4mumNL7FD7owHMDlSS2KAFuDY
-	 NkNcOgug4/JgtlygY1BM8Jo6smIsqk4PRQJvC0a11TOGrxCQgKk799HFHBha5RsL9hqAJ
-	 GOah3bu2daBk/A6VDI5gX3icvL4oRl5Mq6oRkN1gclXzAJd7UfhhJnhyq0lYzqFdScNF8
-	 gIDxK3cw5J2GJALEddZPWguBvgJUjzlJrlmAlNUj1UWd47ndTT1Ryk21eSra0T+KpwA==
+	bh=2kGqxMpXfF+Y75RsudhaGs95g5m2hGvERy2GxvTqwJE=;
+	b=gjdX4006sUkqfQn9IFPxxVwwMymLl+yfDtRHPcK/e2zT1vxtDOBoN/fdpirE/BCCYEAV
+	 bNefgXKNQfUdLB9rXtohBPlCo1aW+fS094ZidYG26a/1X1x74y7lTrohftcnfqOWsszzw
+	 f3DZ6oLxq2AaQhnnv8SOuquYA3Vr99btoIChiHcaU4Y60m7EQQ9YAGMo7rIBipReCNNXw
+	 Fm3gd6wI0lwuqMgchTAqzSXAvuPACZ4/ZdkoOIwFeIn39TXfjFC9Ei1ha0V5Q9zdeGTzB
+	 9lXUz0JhPnPx1tIkBhm6m+ryw7+wTCnAcHm+djc6NwnWJFTvEfwZZRgLAmPbaXlHjyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cj5vyZNz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQAD7XXz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2439606A33B;
-	Fri,  4 Dec 2026 22:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42FB606A332;
+	Fri,  4 Dec 2026 22:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cj5vyZNz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1BD41F00A1B;
-	Fri,  4 Dec 2026 22:07:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQAD7XXz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1832A1F00A07;
+	Fri,  4 Dec 2026 22:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422077;
-	bh=ooC3X5RfdOz0AsiBAKw0xbdYqfyi2uPt/htLBCnT9WQ=;
+	s=k20260515; t=1796422085;
+	bh=2kGqxMpXfF+Y75RsudhaGs95g5m2hGvERy2GxvTqwJE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cj5vyZNzkaFJipGRuPg/RwmNENI3AFXwzwvrKwKLnigOWJeZ7LsbuPUoSIbZIpfN8
-	 b9drFcASkvnw3jIzID36uWYeQg04I1BKReUy7hsXaRq6BO2etD/0mLyK1B0yosCkui
-	 /CauE5uQwUyOYPexOVooS3lTfxM4eI+QhYWc34yRh68XqeTcCTHptD23FXnGlZEZHa
-	 BjAaMhad3S6UyQ9ZQ3NBvC9G70S5b/uBLA/oiF45ppqux7Ifyk2aKWfUi/FMjz+P2h
-	 BJ1idHr+ldOP+Dhw5sqBlHCC0jH6Fh9OAyvQnykus3V8eXqXShMqVLHRPZq7rlsz8r
-	 xMhOdUHNVPnHg==
-Subject:
- Re: [PATCH net 06/10] tcp: reject unreadable skbs on TCP-MD5 and TCP-AO
+	b=UQAD7XXzzQc/tiBcwFcytdsljNFRENu8tzS8O9YmQKn5prJw0ufX+As6vcKWz8ubc
+	 36aZYAYD3Ve7mDKsq/Fy/9NAJHYEEYdoKeYd24gzCuTxuMDM6wytpbcY884gza8qjI
+	 4oxQYJnny6/6UDJNPJaPvbwBQHXKqvOMGqIBSuoB0MHUwf8JJsV3Pp98r+zgVgBW9q
+	 3347QpYgf9hVQfyU+uM943Iz2egtDIwzXe8nZXwtTwKyx6jcQctj5604jGfdbkshRH
+	 pBngJQ0pmh5z0lO1U0wZNP2lvJvXONEJ0i4NTRKpdSzfVwyXkjnPErPcUcI/A00KkC
+	 MERwTpO3sjmqQ==
+Subject: Re: [PATCH net 10/10] selftests: drv-net: devmem: test unreadable
+ skbs on TCP-MD5 and TCP-AO
 From: netdev-bot+sashiko@kernel.org
 To: tavip@google.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -53,10 +53,10 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  kaiyuanz@google.com, ilias.apalodimas@linaro.org, hawk@kernel.org,
  mcroce@microsoft.com, herbert@gondor.apana.org.au, ecree.xilinx@gmail.com,
  bpf@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Fri, 04 Dec 2026 22:07:55 +0000
-Message-ID: <179642207543.3146.7112624887714955928@kernel.org>
-In-Reply-To: <961d3d81ff49e8dd5829a298c8d3a1a11a1e9bfc.1796329894.git.tavip@google.com>
-References: <961d3d81ff49e8dd5829a298c8d3a1a11a1e9bfc.1796329894.git.tavip@google.com>
+Date: Fri, 04 Dec 2026 22:08:03 +0000
+Message-ID: <179642208364.3146.15155256690085962316@kernel.org>
+In-Reply-To: <52f84807018ab3f05cc1b55e58aef6feeba01d50.1796329894.git.tavip@google.com>
+References: <52f84807018ab3f05cc1b55e58aef6feeba01d50.1796329894.git.tavip@google.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,10 +70,10 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -81,173 +81,174 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch tries to stop unreadable (devmem) skbs on the TX
-  queues from coexisting with an active TCP-MD5 key.
-- [Low] The patch adds a new early exit in tcp_ao_hash_skb()
-  (net/ipv4/tcp_ao.c): `if (tcp_ao_hash_skb_data(&mac_ctx, skb, th->doff…
-- [Low] Documentation/networking/devmem.rst, 'Implementation & Caveats'
-  -> 'Unreadable skbs', lists what breaks with devmem payloads:…
+- [Medium] The corked TX part of run_tcp_auth()
+  (tools/testing/selftests/drivers/net/hw/devmem_lib.py) can fail…
+- [Low] selftests: drv-net: hardcoded asm-generic SO_ZEROCOPY and
+  SCM_DEVMEM_DMABUF
 
 --
 
-tcp: reject unreadable skbs on TCP-MD5 and TCP-AO
+selftests: drv-net: devmem: test unreadable skbs on TCP-MD5 and TCP-AO
 
-This patch makes the TCP-MD5 and TCP-AO payload hashing helpers fail
-with -EFAULT on unreadable (devmem) skbs, and checks those errors on
-the receive and reset paths. On transmit, it rejects devmem sends when
-an MD5 or AO key is active and rejects adding keys while unreadable
-skbs are queued. It also adds a guard in __tcp_transmit_skb().
+This adds a devmem.py test for TCP-MD5 and TCP-AO sockets. It checks that
+devmem TX sends on authenticated sockets fail with EOPNOTSUPP. It also
+checks that adding an MD5 or AO key fails with EOPNOTSUPP while unreadable
+TX skbs are queued. Finally, it checks that authenticated segments landing
+in unreadable net_iov frags are dropped and counted in TCPMD5Failure or
+TCPAOBad.
 
-> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-> index 80de376a9d2ef..f0ab18b589872 100644
-> --- a/net/ipv4/tcp.c
-> +++ b/net/ipv4/tcp.c
-> @@ -1226,6 +1226,16 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
->  		/* 'common' sending to sendq */
->  	}
->  
-> +	if (unlikely(binding)) {
-> +		struct tcp_key key;
-> +
-> +		tcp_get_current_key(sk, &key);
-> +		if (tcp_key_is_md5(&key) || tcp_key_is_ao(&key)) {
-> +			err = -EOPNOTSUPP;
-> +			goto out_err;
-> +		}
-> +	}
-> +
+> diff --git a/tools/testing/selftests/drivers/net/hw/devmem_lib.py b/tools/testing/selftests/drivers/net/hw/devmem_lib.py
+> index 75199a01ca3fc..13dd2c9482683 100644
+> --- a/tools/testing/selftests/drivers/net/hw/devmem_lib.py
+> +++ b/tools/testing/selftests/drivers/net/hw/devmem_lib.py
+
+[ ... ]
+
+> @@ -520,3 +530,230 @@ s.close()
+
+[ ... ]
+
+> +def run_tcp_auth(cfg, mode):
+> +    """Verify TCP-MD5 or TCP-AO rejects unreadable devmem RX and TX skbs."""
+
+[ ... ]
+
+> +    cork_port = rand_port()
+> +    with bkg(socat_listen(cfg, cork_port), host=cfg.remote):
+> +        wait_port_listen(cork_port, host=cfg.remote)
+> +        conn = socket.socket(af, socket.SOCK_STREAM)
+> +        defer(conn.close)
+> +        conn.settimeout(5.0)
+> +        conn.bind((cfg.addr, 0))
+> +        conn.connect((cfg.remote_addr, cork_port))
+> +        conn.setsockopt(socket.SOL_SOCKET, SO_ZEROCOPY, 1)
+> +        conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_CORK, 1)
+> +        ksft_eq(_sendmsg_devmem_tx(conn, tx_dmabuf_id, 64), 64)
+> +        if opt_num == TCP_AO_ADD_KEY:
+> +            with ksft_raises(OSError) as cm:
+> +                conn.setsockopt(socket.IPPROTO_TCP, opt_num, opt)
+> +            ksft_eq(cm.exception.errno, errno.EISCONN)
+> +            conn.setsockopt(socket.IPPROTO_TCP, TCP_REPAIR, TCP_REPAIR_ON)
+> +            try:
+> +                with ksft_raises(OSError) as cm:
+> +                    conn.setsockopt(socket.IPPROTO_TCP, opt_num, opt)
+> +                ksft_eq(cm.exception.errno, errno.EOPNOTSUPP)
+> +            finally:
+> +                conn.setsockopt(socket.IPPROTO_TCP, TCP_REPAIR,
+> +                                TCP_REPAIR_OFF_NO_WP)
+> +        else:
+> +            with ksft_raises(OSError) as cm:
+> +                conn.setsockopt(socket.IPPROTO_TCP, opt_num, opt)
+> +            ksft_eq(cm.exception.errno, errno.EOPNOTSUPP)
 
 [Severity: Medium]
-This check runs only once, before the restart: label. Can a TCP-MD5 key
-become current after it has passed?
+Can this corked TX check in run_tcp_auth() fail intermittently? TCP_CORK
+alone doesn't seem to keep the 64 byte devmem skb queued for good.
 
-Inside the copy loop, new_segment can jump to wait_for_space. That
-happens, for example, when readable skbs from earlier sends fill
-sk_sndbuf:
+By the time _sendmsg_devmem_tx() returns, tcp_push() has already called
+__tcp_push_pending_frames(). Nothing is in flight and the write queue is
+not empty, so tcp_write_xmit() returns true and the probe timer is armed:
 
-wait_for_space:
-		sk_set_nospace(sk);
-		...
-		err = sk_stream_wait_memory(sk, &timeo);
+net/ipv4/tcp_output.c:__tcp_push_pending_frames() {
+    ...
+	if (tcp_write_xmit(sk, cur_mss, nonagle, 0,
+			   sk_gfp_mask(sk, GFP_ATOMIC)))
+		tcp_check_probe_timer(sk);
+}
 
-sk_stream_wait_memory() drops the socket lock in sk_wait_event(). While
-the lock is dropped, a concurrent setsockopt(TCP_MD5SIG) can run:
+ICSK_TIME_PROBE0 is armed at tcp_probe0_base(), which is
+max(RTO, TCP_RTO_MIN), so about 200ms. When it fires, the call chain
+tcp_probe_timer()->tcp_send_probe0()->tcp_write_wakeup() sends the send
+head without checking TCP_CORK:
 
-do_tcp_setsockopt()
-  tcp_v4_parse_md5_keys()
-    tcp_md5_do_add()
-      tcp_tx_has_unreadable_skb()   <- only readable skbs queued so far
+net/ipv4/tcp_output.c:tcp_write_wakeup() {
+    ...
+	skb = tcp_send_head(sk);
+	if (skb && before(TCP_SKB_CB(skb)->seq, tcp_wnd_end(tp))) {
+	...
+		err = tcp_transmit_skb(sk, skb, 1, GFP_ATOMIC);
+    ...
+}
 
-tcp_md5_do_add() has no socket state restriction, so the key gets
-installed. When the sender gets the lock back, it keeps queueing devmem
-skbs without checking the key again. The
-skb_frags_readable(skb) != !binding test forces new segments.
+The remote socat then ACKs the segment, which frees it from tcp_rtx_queue.
+After that, tcp_tx_has_unreadable_skb() no longer finds an unreadable skb:
 
-The TCP-AO version of this doesn't seem possible, because the first
-TCP_AO_ADD_KEY requires LISTEN or CLOSE state.
+include/net/tcp.h:tcp_tx_has_unreadable_skb() {
+    ...
+	skb_queue_walk(&sk->sk_write_queue, skb) {
+		if (!skb_frags_readable(skb))
+			return true;
+	}
+	skb_rbtree_walk(skb, &sk->tcp_rtx_queue) {
+    ...
+}
 
-There also seems to be a way to get here with no key add at all.
-tcp_v4_md5_lookup() and tcp_v6_md5_lookup() take l3index from
-addr_sk->sk_bound_dev_if:
+At that point tcp_md5_do_add() or tcp_ao_add_cmd() would accept the key.
+The ksft_raises(OSError) check would then fail because no exception is
+raised.
 
-	l3index = l3mdev_master_ifindex_by_index(sock_net(sk),
-						 addr_sk->sk_bound_dev_if);
+Nothing in the test keeps the skb queued. The peer reads normally, there
+is no zero window, and TCP_REPAIR is not entered before the send. So the
+result depends on the following setsockopt() calls running within about
+one RTO, which may not happen on a loaded CI host.
 
-Suppose a VRF-scoped (TCP_MD5SIG_FLAG_IFINDEX) key does not match the
-unbound socket. Devmem sends are then allowed and devmem skbs get
-queued.
+The AO branch makes the window longer. It does the EISCONN setsockopt()
+and turns TCP_REPAIR on before the setsockopt() that is expected to fail
+with EOPNOTSUPP.
 
-A later first SO_BINDTODEVICE, or enslaving the device to the VRF, can
-make md5_lookup() return that key. tcp_md5_do_add() is never called in
-this case.
+Could the test hold the unreadable skb in the queue in a deterministic way,
+so the result doesn't depend on timing?
 
-In both cases the guard added to __tcp_transmit_skb() fires on every
-transmit, retransmit and window probe. tcp_write_xmit() then leaves the
-skb at the head of the write queue:
-
-		if (unlikely(tcp_transmit_skb(sk, skb, 1, gfp)))
-			break;
-
-sendmsg() has already reported this data as sent. Does the connection
-then stall until the probe or RTO limits abort it?
-
-The guard does prevent the bad page mapping. However, the commit
-message calls it only "a defensive guard in __tcp_transmit_skb()",
-while this path is reachable and ends in a stall.
-
-[ ... ]
-
-> diff --git a/net/ipv4/tcp_ao.c b/net/ipv4/tcp_ao.c
-> index 857b8684e01d9..34c69dfcedd04 100644
-> --- a/net/ipv4/tcp_ao.c
-> +++ b/net/ipv4/tcp_ao.c
+> +        conn.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER,
+> +                        struct.pack("ii", 1, 0))
+> +        conn.close()
 
 [ ... ]
 
-> @@ -726,7 +733,8 @@ int tcp_ao_hash_skb(unsigned short int family,
->  	tcp_ao_hash_header(&mac_ctx, th,
->  			   !!(key->keyflags & TCP_AO_KEYF_EXCLUDE_OPT),
->  			   ao_hash, hash_offset, tcp_ao_maclen(key));
-> -	tcp_ao_hash_skb_data(&mac_ctx, skb, th->doff << 2);
-> +	if (tcp_ao_hash_skb_data(&mac_ctx, skb, th->doff << 2))
-> +		goto clear_hash;
->  	tcp_ao_mac_final(&mac_ctx, hash_buf);
+> @@ -322,11 +324,19 @@ def run_rx_hds(cfg):
+>          ksft_eq(ncdevmem.ret, 0, f"HDS failed for payload size {size}")
 >  
->  	memcpy(ao_hash, hash_buf, tcp_ao_maclen(key));
+>  
+> +MSG_ZEROCOPY = 0x4000000
+> +SO_ZEROCOPY = 60
+> +SCM_DEVMEM_DMABUF = 79
+>  SOL_TLS = 282
+>  TLS_RX = 2
+>  TLS_1_2_VERSION = 0x0303
+>  TLS_CIPHER_AES_GCM_128 = 51
+> +TCP_REPAIR = 19
+> +TCP_REPAIR_ON = 1
+> +TCP_REPAIR_OFF_NO_WP = -1
+>  TCP_ULP = 31
+> +TCP_MD5SIG_EXT = 32
+> +TCP_AO_ADD_KEY = 38
+>  UDMABUF_FLAGS_CLOEXEC = 0x01
+>  UDMABUF_CREATE = 0x40187542
+>  NUM_DEVMEM_PAGES = 16000
 
 [Severity: Low]
-This new exit is taken after tcp_ao_mac_init() has expanded the traffic
-key into the on-stack mac_ctx, and it skips tcp_ao_mac_final().
+Are these values correct on every architecture? They come from
+include/uapi/asm-generic/socket.h, but the SOL_SOCKET option and cmsg
+numbers are arch specific.
 
-For HMAC-SHA1 and HMAC-SHA256, isn't the final step the only place the
-keyed context gets wiped? The library final routines end with
-memzero_explicit(ctx, sizeof(*ctx)). The clear_hash label only clears
-the output buffer:
+On sparc, arch/sparc/include/uapi/asm/socket.h defines SO_ZEROCOPY as
+0x003e and SCM_DEVMEM_DMABUF as 0x0058. There, 0x003c (60) is
+SCM_TIMESTAMPING_PKTINFO. On parisc,
+arch/parisc/include/uapi/asm/socket.h uses 0x4035 and 0x404f.
 
-clear_hash:
-	memset(ao_hash, 0, tcp_ao_maclen(key));
-	return 1;
+On those hosts, conn.setsockopt(socket.SOL_SOCKET, SO_ZEROCOPY, 1) in
+run_tcp_auth() would pass a different option number. The cmsg built by
+_sendmsg_devmem_tx() would also carry a type the kernel does not treat
+as a devmem dmabuf binding. So the TX checks would fail with an
+unrelated errno, or at least would not exercise devmem TX on an
+authenticated socket at all.
 
-On this path, the HMAC inner and outer state derived from the traffic
-key stays in the dead stack frame of tcp_ao_hash_skb(). A remote peer
-can reach this through tcp_ao_verify_hash()->tcp_ao_hash_skb() when
-AO-signed segments land on a devmem RX queue.
-
-Could skb_frags_readable() be checked before tcp_ao_mac_init()?
-Alternatively, mac_ctx could be wiped with memzero_explicit() on the
-error path.
-
-For AES-128-CMAC, aes_cmac_final() does not wipe mac_ctx->aes_cmac.key.
-The expanded AES key is therefore already left on the stack on the
-existing success path. Only the HMAC case is new here.
-
-[ ... ]
-
-> @@ -1665,6 +1673,9 @@ static int tcp_ao_add_cmd(struct sock *sk, unsigned short int family,
->  	if (IS_ERR(ao_info))
->  		return PTR_ERR(ao_info);
->  
-> +	if (tcp_tx_has_unreadable_skb(sk))
-> +		return -EOPNOTSUPP;
-> +
-
-[Severity: Low]
-This isn't a bug, but Documentation/networking/devmem.rst has an
-"Unreadable skbs" caveat list. It covers loopback, software checksum,
-and tcpdump/bpf, but not the restrictions this patch adds:
-
-- tcp_sendmsg_locked() returns -EOPNOTSUPP for devmem TX when TCP-MD5
-  or TCP-AO is active.
-
-- setsockopt(TCP_MD5SIG/TCP_MD5SIG_EXT) via tcp_md5_do_add(), and
-  setsockopt(TCP_AO_ADD_KEY) via tcp_ao_add_cmd(), return -EOPNOTSUPP
-  while unreadable skbs are queued.
-
-- Devmem RX segments on an MD5 or AO connection are dropped as
-  authentication failures.
-
-Could the caveat list be updated to say that devmem and TCP-MD5/TCP-AO
-cannot be combined?
+This is unlikely to matter much, since devmem capable NICs are rarely
+tested on sparc or parisc. Still, could these be taken from the socket
+module where it exports them, with the asm-generic numbers as a
+fallback? Alternatively, the test could skip on architectures where
+the asm-generic values don't apply, so it doesn't report a misleading
+failure there.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796329894.git.tavip%40google.com
