@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796357758;
-	b=N4Ce8+zoNq+/JY2JpQTFLtXQud9YwRVgN82W6H/Ki3zf9D4AFT0ipd1KTccpzlvVkvT1
-	 kvfbseKyM9w4z1Sw8QuXEx1ZySy4SSjUoiyOU0QNssQmzL83Y+CWwube0n47FCHqzGrEb
-	 mILElOZmMP7XFDxG1umNkv1PWdyxLUr/LrHL2CEVM5rfHrM98lMKZATVxAIWoyzyzt4P6
-	 4Y17pujMY4b2JHshfFtNafOQPqQUgnmMlVNMhMvcwUJLpM6QMJQbXETbvsUiBqkxnNtay
-	 lH3OoqNUBNC97Rr2/jM6UjE/jp8z/HR5WkDQd72AYyHu7mvLwhN+gatKRZckxbQXE4g==
+	t=1796358077;
+	b=e5avBAqMPd9lmeAlTGWr0XzsZo/cXs2GbXIaVpDeuplW0JbcwJse5OSarb1Ek+TvVBMH
+	 NTZl2K7A1uokFpIQ8T39RuIzxlI/HVL9b0eQmqvow4GGA6FUU+fsCSIjOacn/OBUDbuKH
+	 TXev7xDS+UK6YOuUo6BtU6MBI4aspxCsMbOLxesJubQ0CI9trpu0AOZL+u9l0J/Z96Jzb
+	 OracVqZTQeDP6k2wxY0kbdTtHsiHNITbaa/TaSMXPUtUs7TJPUyGzJ+PeK+M9UMCOybIh
+	 WKWVeYIjDFdQsCGlhe/kKY8dLAJ2Dp1lF1SjQDZH/NUzBusdLL4SE4MoHlsJCU27wvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358077;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=nH1fYq9KOpv+/NRLdV1/jzct92LNZx3GKk3gLWnTb6Y=;
-	b=BwNw2jzF8AfLFmLGz5iE4xLZ/Lz3J+3UNlYv+ClBv8IAtPs/1bWY8KEEToUxht4il0d4
-	 qVGXZIZxvRiccTecdmkNhwlfmL3Gs9pO3DGZb1/vLARmclGqRVYnteCh5ehPuBJmUh2J5
-	 Wqb8lq+dWyTdxTMKQOXpKFnZImudMbi/I4mo3C+K/yxsTmfbc70jPcuGasGfMebJce4My
-	 ECMjkXDhZaC6Lri370nBSfEu2BRq4epVCrp+eD86my48QNROLhB7vRDU/r4SYHq2PGCp/
-	 Iqw/VMlsh6A6wYW1pid/bF3jlPP44d2o+1fs7RXKkBaF6taCesnrXijD0RQcdDVUtYA==
+	bh=qYpCEPzi72AfomYVVHc10my4R/1yrjPTZ7L66kCac84=;
+	b=KixuHfWnNwBsctxPME61KdfnyUG6kwDPymH4vjuEKI2suTIhwfaENwtunPNybRy+LUdk
+	 1ufO/WtrV2573BrB476snygzwecLtO4VPbTBuIpVT9AyOanR5KG7/BT2Bs7I4iWI1aAiA
+	 4DWRZTyEtaxpJSvetea99JX59osWksZbYrR7qb3bytJ+W2Qa9gacgaU+Ptp2Zdq78zQBW
+	 AI0HYrszr1jIXwGysqqc2xvmii+gm1+Y0iAmEXMePj7wbR9m9BDG8ER7/CEp7euxiK5Ma
+	 eO+i8znYQO0ZsZAlaKD38j9MQ1TMZuuvy9Z0di52epLV4eEa/T3oGIEJBQ4rYkWGViA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lm2QWp1k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3Rgx9Gf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EA6606A32C;
-	Fri,  4 Dec 2026 04:15:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4013606A32F;
+	Fri,  4 Dec 2026 04:21:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lm2QWp1k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1808D1F000C2;
-	Fri,  4 Dec 2026 04:15:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3Rgx9Gf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B68361F00897;
+	Fri,  4 Dec 2026 04:21:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796357757;
-	bh=nH1fYq9KOpv+/NRLdV1/jzct92LNZx3GKk3gLWnTb6Y=;
+	s=k20260515; t=1796358077;
+	bh=qYpCEPzi72AfomYVVHc10my4R/1yrjPTZ7L66kCac84=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lm2QWp1ke/qxV9ct1umQ0YVbA2krv84l3FKwziixLiuFz4kZUVEz7Uq2VzJkResz2
-	 wIMXODthi6C1+854xHJ0bkeK0AsHWPQIEwA50R59wRKBI/K7MJRK2h1OjcI55UZR07
-	 sRRgBSmMhtRE3EqHYjp77f/fFyBGvfhjBttRsK1S8sfairyRJvW6Y1AuiGmw+eXgjb
-	 RO8zJL1eOzMXOUP6v4HwhJUv3qCf9JYTEEfAe54CiqY3OLOlZRzrnaCExRkgOe2tly
-	 +5feA+Jbf4vIAfb/03+Q8brC8y9PFZ2fSuNBTWCveZjc5dPozuoNcjduwOnmbiQ1VN
-	 rZQi9fieASUrQ==
+	b=l3Rgx9Gfl47gypaO4ptsHHIFK+E1z/mVk1tjhatct2017jy7O2y44fHyLW+rJGkwN
+	 iTFwd6nFQ9ZRdFzI2iNOobL/cqpPEsGEDlccdDvB1XPXoKjZtmesueonvZgCgOV7JI
+	 v3q6BoNGCO/M6HgqJaqTUnPYZqs0HhG3gsHJ6KVtyO3QP9aUAnDQG1DfoPs4zJAPOB
+	 rpPMCjCdv6ab1lTUZUHhUem487jirUALDLIR48SNcCGx7/M98or6ObUC8a8d3pY3+r
+	 8XLBUSWJsVpdwGrSjrSxMKBkbV81r6fd/lCmKFBRpAaIljGadOyROoPE0REqkw/zFz
+	 5n6WTzAO8AohQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Ian Rogers <irogers@google.com>,
@@ -84,12 +84,12 @@ Cc: Ian Rogers <irogers@google.com>,
 	linux-arm-kernel@lists.infradead.org,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 1/2] libperf cpumap: Add for_each_cpu() that skips the "any CPU" case
-Date: Thu,  3 Dec 2026 23:15:50 -0500
-Message-ID: <20261204041543.2574571-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y 1/2] libperf cpumap: Add for_each_cpu() that skips the "any CPU" case
+Date: Thu,  3 Dec 2026 23:21:10 -0500
+Message-ID: <20261204042102.2586131-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120242-finite-impure-8f05@gregkh>
-References: <2026120242-finite-impure-8f05@gregkh>
+In-Reply-To: <2026120243-tricking-diabetes-c833@gregkh>
+References: <2026120243-tricking-diabetes-c833@gregkh>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -159,10 +159,10 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
  2 files changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/tools/lib/perf/include/perf/cpumap.h b/tools/lib/perf/include/perf/cpumap.h
-index e38d859a384d2..4e0e4c3533973 100644
+index 03aceb72a783c..60c4e05470102 100644
 --- a/tools/lib/perf/include/perf/cpumap.h
 +++ b/tools/lib/perf/include/perf/cpumap.h
-@@ -51,6 +51,12 @@ LIBPERF_API bool perf_cpu_map__has_any_cpu(const struct perf_cpu_map *map);
+@@ -31,6 +31,12 @@ LIBPERF_API bool perf_cpu_map__has(const struct perf_cpu_map *map, struct perf_c
  	     (idx) < perf_cpu_map__nr(cpus);			\
  	     (idx)++, (cpu) = perf_cpu_map__cpu(cpus, idx))
  
@@ -176,10 +176,10 @@ index e38d859a384d2..4e0e4c3533973 100644
  	for ((idx) = 0; (idx) < perf_cpu_map__nr(cpus); (idx)++)
  
 diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
-index ddaf38f92898f..30e57aae7f252 100644
+index fa2a066005ad0..eac672d02e94b 100644
 --- a/tools/perf/builtin-record.c
 +++ b/tools/perf/builtin-record.c
-@@ -3531,9 +3531,7 @@ static int record__mmap_cpu_mask_init(struct mmap_cpu_mask *mask, struct perf_cp
+@@ -3545,9 +3545,7 @@ static int record__mmap_cpu_mask_init(struct mmap_cpu_mask *mask, struct perf_cp
  	if (cpu_map__is_dummy(cpus))
  		return 0;
  
