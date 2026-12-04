@@ -1,95 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358077;
-	b=e5avBAqMPd9lmeAlTGWr0XzsZo/cXs2GbXIaVpDeuplW0JbcwJse5OSarb1Ek+TvVBMH
-	 NTZl2K7A1uokFpIQ8T39RuIzxlI/HVL9b0eQmqvow4GGA6FUU+fsCSIjOacn/OBUDbuKH
-	 TXev7xDS+UK6YOuUo6BtU6MBI4aspxCsMbOLxesJubQ0CI9trpu0AOZL+u9l0J/Z96Jzb
-	 OracVqZTQeDP6k2wxY0kbdTtHsiHNITbaa/TaSMXPUtUs7TJPUyGzJ+PeK+M9UMCOybIh
-	 WKWVeYIjDFdQsCGlhe/kKY8dLAJ2Dp1lF1SjQDZH/NUzBusdLL4SE4MoHlsJCU27wvg==
+	t=1796359470;
+	b=V6LPUjYVWzW3m5VOob7YHTqrAsey6/47eCH8T5gvIzCjXAWNwd8Ewbd2R5vxH6DVhOsY
+	 MIimxT8nhTH4RScVNgXIGqAEXQq7EK1a/kac66c3ZtYDPRS3OVYoeDKVfFvQV4cCqOZR6
+	 j5+vKRYmDZ1HyqFjVazr84DVkKYw+C++RNwKd4qPVGCazIdGO+ZN1vYBoD475CjMYfwiN
+	 EJk/SOiRT4pqL7YRT7c5n+uJe/Afzuqr3cK1DTy+cP7TtdLujmY9a9scYxEjeVBj+YVTc
+	 F7Fby7PKzhHwvprM48JKfxrXjdEFSPf09+Xogu6cREMRum0CbfgiXPai5kjC+uOREcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358077;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qYpCEPzi72AfomYVVHc10my4R/1yrjPTZ7L66kCac84=;
-	b=KixuHfWnNwBsctxPME61KdfnyUG6kwDPymH4vjuEKI2suTIhwfaENwtunPNybRy+LUdk
-	 1ufO/WtrV2573BrB476snygzwecLtO4VPbTBuIpVT9AyOanR5KG7/BT2Bs7I4iWI1aAiA
-	 4DWRZTyEtaxpJSvetea99JX59osWksZbYrR7qb3bytJ+W2Qa9gacgaU+Ptp2Zdq78zQBW
-	 AI0HYrszr1jIXwGysqqc2xvmii+gm1+Y0iAmEXMePj7wbR9m9BDG8ER7/CEp7euxiK5Ma
-	 eO+i8znYQO0ZsZAlaKD38j9MQ1TMZuuvy9Z0di52epLV4eEa/T3oGIEJBQ4rYkWGViA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359470;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5PRs/i2tuPWnrnMo0DYTg62LfLn1rKNH28GRhrP+5Ck=;
+	b=uJk36qo0QdtYktQLbBhAiBHJn3Sfvsj8tLbI0ZerCiVWxmyiFxQct4HJpjXziW2VsLct
+	 xbn+a2hMwcJKLmB1V4B8hNAgzUmdFkDDQw6lpYWLmLzz98Sk1fJ4RnxQCh67xBKH0y6Dm
+	 yRA9RP5GMUDZx/aoa6D3zCtGYQgpYas8U4Qsr9Goj5SAyHfPcBK1Jcf+l75BJTSgsb3qK
+	 Hzuhc9/7ZuFNVeYftTef4CQ2iWPoUqcOd0oa6RQSJgiBvpSvQbr1TfC6GC9qt7V/xlfCQ
+	 TJwKnfVr1ljfPL81nN3YT99O58kqxXaw/WThArdUzv/wLFHzXt+hdntFTvbhsSh4jaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3Rgx9Gf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsa5a2aT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4013606A32F;
-	Fri,  4 Dec 2026 04:21:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CEBE606A681
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 04:44:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3Rgx9Gf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B68361F00897;
-	Fri,  4 Dec 2026 04:21:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsa5a2aT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E59481F00931
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 04:44:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796358077;
-	bh=qYpCEPzi72AfomYVVHc10my4R/1yrjPTZ7L66kCac84=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l3Rgx9Gfl47gypaO4ptsHHIFK+E1z/mVk1tjhatct2017jy7O2y44fHyLW+rJGkwN
-	 iTFwd6nFQ9ZRdFzI2iNOobL/cqpPEsGEDlccdDvB1XPXoKjZtmesueonvZgCgOV7JI
-	 v3q6BoNGCO/M6HgqJaqTUnPYZqs0HhG3gsHJ6KVtyO3QP9aUAnDQG1DfoPs4zJAPOB
-	 rpPMCjCdv6ab1lTUZUHhUem487jirUALDLIR48SNcCGx7/M98or6ObUC8a8d3pY3+r
-	 8XLBUSWJsVpdwGrSjrSxMKBkbV81r6fd/lCmKFBRpAaIljGadOyROoPE0REqkw/zFz
-	 5n6WTzAO8AohQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Ian Rogers <irogers@google.com>,
-	James Clark <james.clark@arm.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Alexandre Ghiti <alexghiti@rivosinc.com>,
-	Andrew Jones <ajones@ventanamicro.com>,
-	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
-	Athira Jajeev <atrajeev@linux.vnet.ibm.com>,
-	Atish Patra <atishp@rivosinc.com>,
-	Changbin Du <changbin.du@huawei.com>,
-	Darren Hart <dvhart@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	John Garry <john.g.garry@oracle.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Kajol Jain <kjain@linux.ibm.com>,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Leo Yan <leo.yan@linaro.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mike Leach <mike.leach@linaro.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Paran Lee <p4ranlee@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ravi Bangoria <ravi.bangoria@amd.com>,
-	Sandipan Das <sandipan.das@amd.com>,
-	Sean Christopherson <seanjc@google.com>,
-	"Steinar H. Gunderson" <sesse@google.com>,
-	Suzuki Poulouse <suzuki.poulose@arm.com>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Will Deacon <will@kernel.org>,
-	Yang Jihong <yangjihong1@huawei.com>,
-	Yang Li <yang.lee@linux.alibaba.com>,
-	Yanteng Si <siyanteng@loongson.cn>,
-	bpf@vger.kernel.org,
-	coresight@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 1/2] libperf cpumap: Add for_each_cpu() that skips the "any CPU" case
-Date: Thu,  3 Dec 2026 23:21:10 -0500
-Message-ID: <20261204042102.2586131-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120243-tricking-diabetes-c833@gregkh>
-References: <2026120243-tricking-diabetes-c833@gregkh>
+	s=k20260515; t=1796359469;
+	bh=5PRs/i2tuPWnrnMo0DYTg62LfLn1rKNH28GRhrP+5Ck=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=bsa5a2aTCgrcF1vwXN9hh8XhPcbYEpfwYBDeiOdn34L9+LLR38ZfAIOUgmIhK9sD4
+	 FsGUliBkL9qqGh6lMZB4CePU+rr++d5n8YMWG8IhRmxFGhgNMYqQUbPrjuVCl/YgNz
+	 epcm+mU7bdr8n+iNr31sy+TJLJjkihX/OYL4a3FdYBdSpmhmpxzVxBNrwQXSI7kYHG
+	 4qVi/eXX1cVhcjrLNzo6VUIj/UTm9K5Jv/gCyHfwal4lWdmwcDuuqutiVlxLIvz8P4
+	 TQKwKUdsY2PxfJgeViGWllmb73vgFt3nGdPvgj0pxNkR2ZBGq1I71MitA9FndylOjS
+	 qLVxGrS6yHF4g==
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-949664ee41cso55843485a.3
+        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 20:44:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGNlCW8qQH6zYE1GLr5qBrjRgNVrl5NV+wIEh1RCKN7SA018/8kNkCQJmPQiKrXJrYCl0k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z93aMmsr7C8/MaqCldf3E90ussgfo4fD0yRcsJp2qWyw5phi6Z4
+	0YtPV3U2aZ6MyGQUvYuO65i8lAq7oW9u+U9gvyfl6WM/XhFrsJhvfPMVKkZmYO5f1QEbxnzHUQB
+	xT3obHP14Coi+XqxUZEIrJgYU9rhiZ2U=
+X-Received: by 2002:a05:620a:468f:b0:949:6d95:f63a with SMTP id
+ af79cd13be357-94a82f179e3mr137129485a.78.1796359469233; Thu, 03 Dec 2026
+ 20:44:29 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -99,97 +59,102 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
+ <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local>
+ <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com> <undine-1796351292985256604-4bff1b4983af2813@undined.local>
+In-Reply-To: <undine-1796351292985256604-4bff1b4983af2813@undined.local>
+From: Song Liu <song@kernel.org>
+Date: Thu, 3 Dec 2026 20:44:17 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
+X-Gm-Features: Aa3M54qzHdML2ey9EJpKWSmcRDb7YjeeKZ4J0JhPJ36NEj4bYZhLLWKkE5YU6NM
+Message-ID: <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
+	bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
+	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
+	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
+	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
+	kernel-team@meta.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Ian Rogers <irogers@google.com>
+Hi Masami,
 
-[ Upstream commit 5805c82513c444333efb086017be8d666336858a ]
+On Thu, Dec 3, 2026 at 6:28=E2=80=AFPM Masami Hiramatsu (Google)
+<mhiramat@kernel.org> wrote:
+[...]
+> >
+> > Does this make sense?
+>
+> Yes, I understand the livepatch issue you are describing: when a function
+> is marked `inline` without `__always_inline` and the compiler generates
+> an instance, the implicit `notrace` on `inline` prevents ftrace (and
+> thus ftrace-based livepatching) from patching that copy, so you have to
+> convert it to `__always_inline` or drop `inline` for such cases.
+>
+> My concern is that modifying inline macros globally could lead to the
+> exclusion of inline function calls, including those within the internal
+> execution paths of ftrace and call-graph tracing, from tracing (via
+> `notrace`), thus there is a risk of the loss of protection against
+> recursive calls.
+>
+> -----
+> For example, `tracing_gen_ctx()` / `tracing_gen_ctx_flags()` (called in
+> `function_test_events_call()` before `preempt_disable_notrace()` and the
+> recursion counter check) call `arch_local_save_flags()` and
+> `arch_irqs_disabled_flags()`, `trace_test_and_set_recursion()` reads
+> `current` via `current_thread_info()` before setting
+> `current->trace_recursion`, and `is_kernel_text()` (called by
+> `core_kernel_text()` in MIPS `prepare_ftrace_return()` before
+> `function_graph_enter()`) calls `in_gate_area_no_mm()`. Across
+> architectures without an objtool-like static check for `notrace`, any
+> remaining or future plain `static inline` helper on those paths can
+> break silently.
+> -----
+>
+> Also, regarding your earlier question about `__switch_to()`:
+>
+> > Hmm.. Do we really have the protection today? For example, on x86,
+> > __switch_to is marked with __notrace_funcgraph. But __switch_to
+> > calls switch_to_extra, which calls __switch_to_xtra, and __switch_to_xt=
+ra
+> > is actually traceable.  Is this a problem?
+>
+> That is actually fine, because __notrace_funcgraph on __switch_to()
+> is specifically for function_graph's current->ret_stack tracking across
+> the current task switch, not general ftrace recursion.
+>
+> In __switch_to(), raw_cpu_write(current_task, next_p) updates `current`:
+> if __switch_to() itself were graph-traced, entry would push the return
+> address onto prev_p->ret_stack while return would pop from
+> next_p->ret_stack. On the other hand, switch_to_extra() is called after
+> current_task has already switched to next_p, so `current` remains
+> next_p across both entry and exit of __switch_to_xtra().
+> This consistency is important for function graph tracer.
 
-When iterating CPUs in a CPU map it is often desirable to skip the "any
-CPU" (aka dummy) case. Add a helper for this and use in builtin-record.
+Thanks for the explanation! I can understand the concern here.
 
-Reviewed-by: James Clark <james.clark@arm.com>
-Signed-off-by: Ian Rogers <irogers@google.com>
-Cc: Adrian Hunter <adrian.hunter@intel.com>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Alexandre Ghiti <alexghiti@rivosinc.com>
-Cc: Andrew Jones <ajones@ventanamicro.com>
-Cc: André Almeida <andrealmeid@igalia.com>
-Cc: Athira Jajeev <atrajeev@linux.vnet.ibm.com>
-Cc: Atish Patra <atishp@rivosinc.com>
-Cc: Changbin Du <changbin.du@huawei.com>
-Cc: Darren Hart <dvhart@infradead.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: Huacai Chen <chenhuacai@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: John Garry <john.g.garry@oracle.com>
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Kajol Jain <kjain@linux.ibm.com>
-Cc: Kan Liang <kan.liang@linux.intel.com>
-Cc: Leo Yan <leo.yan@linaro.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Mike Leach <mike.leach@linaro.org>
-Cc: Namhyung Kim <namhyung@kernel.org>
-Cc: Nick Desaulniers <ndesaulniers@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>
-Cc: Paran Lee <p4ranlee@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Ravi Bangoria <ravi.bangoria@amd.com>
-Cc: Sandipan Das <sandipan.das@amd.com>
-Cc: Sean Christopherson <seanjc@google.com>
-Cc: Steinar H. Gunderson <sesse@google.com>
-Cc: Suzuki Poulouse <suzuki.poulose@arm.com>
-Cc: Thomas Gleixner <tglx@linutronix.de>
-Cc: Will Deacon <will@kernel.org>
-Cc: Yang Jihong <yangjihong1@huawei.com>
-Cc: Yang Li <yang.lee@linux.alibaba.com>
-Cc: Yanteng Si <siyanteng@loongson.cn>
-Cc: bpf@vger.kernel.org
-Cc: coresight@lists.linaro.org
-Cc: linux-arm-kernel@lists.infradead.org
-Link: https://lore.kernel.org/r/20231129060211.1890454-6-irogers@google.com
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-Stable-dep-of: 82b4a28e7588 ("perf record: Reject CPU indices equal to the mask size")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- tools/lib/perf/include/perf/cpumap.h | 6 ++++++
- tools/perf/builtin-record.c          | 4 +---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+> On the other hand, if notrace is removed from inline macro without static
+> verification, an un-inlined "inline" helper called from notrace or
+> ftrace pre-recursion paths has no such safeguard. That is why I believe
+> we need compile-time validation (similar to noinstr checks) before
+> changing inline globally.
 
-diff --git a/tools/lib/perf/include/perf/cpumap.h b/tools/lib/perf/include/perf/cpumap.h
-index 03aceb72a783c..60c4e05470102 100644
---- a/tools/lib/perf/include/perf/cpumap.h
-+++ b/tools/lib/perf/include/perf/cpumap.h
-@@ -31,6 +31,12 @@ LIBPERF_API bool perf_cpu_map__has(const struct perf_cpu_map *map, struct perf_c
- 	     (idx) < perf_cpu_map__nr(cpus);			\
- 	     (idx)++, (cpu) = perf_cpu_map__cpu(cpus, idx))
- 
-+#define perf_cpu_map__for_each_cpu_skip_any(_cpu, idx, cpus)	\
-+	for ((idx) = 0, (_cpu) = perf_cpu_map__cpu(cpus, idx);	\
-+	     (idx) < perf_cpu_map__nr(cpus);			\
-+	     (idx)++, (_cpu) = perf_cpu_map__cpu(cpus, idx))	\
-+		if ((_cpu).cpu != -1)
-+
- #define perf_cpu_map__for_each_idx(idx, cpus)				\
- 	for ((idx) = 0; (idx) < perf_cpu_map__nr(cpus); (idx)++)
- 
-diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
-index fa2a066005ad0..eac672d02e94b 100644
---- a/tools/perf/builtin-record.c
-+++ b/tools/perf/builtin-record.c
-@@ -3545,9 +3545,7 @@ static int record__mmap_cpu_mask_init(struct mmap_cpu_mask *mask, struct perf_cp
- 	if (cpu_map__is_dummy(cpus))
- 		return 0;
- 
--	perf_cpu_map__for_each_cpu(cpu, idx, cpus) {
--		if (cpu.cpu == -1)
--			continue;
-+	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
- 		/* Return ENODEV is input cpu is greater than max cpu */
- 		if ((unsigned long)cpu.cpu > mask->nbits)
- 			return -ENODEV;
--- 
-2.53.0
+However, it appears that we are using "inline" as "notrace", which
+seems wrong. IIUC, recursion avoidance is the requirement for the
+tracing subsystem, but "inline means notrace" applies to the whole
+kernel.
 
+Shall we review all the "inline" uses in the tracing subsystem, and
+add "notrace" to functions that cannot be traced. Then, we can
+remove notrace from "inline". Would this work? AFAICT, we may
+or may not need a static analysis tool for this.
+
+Thanks,
+Song
