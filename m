@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796416668;
-	b=FN85emjotAw1wq5wuamNflCKJGuUYl34VlK7cjUrrulMYx4XsYPN77OwQce/NqTAUowR
-	 ETM6R2BUylg8oJGBW4McgFOZsyGoWxdWgMHz4zceEJABq+QhG2l4JVvfbYzJSqsloS/xr
-	 Bu+GhcZENZk3E1ssFGAIQ7K/OIc5C5spw94LdkCjOTRrNPYZxS9AnhHBDwEP7hnHXtt/j
-	 kK3CCOytEZDs+u3VSgp4Wi31X9G4mV1vUxGyqiVRtxa+UsNlXEHz+T4PCgITq7daWZgfF
-	 SQFs9wWio0mcFwwnYEJpeBPVU9Pmv2Lnzw7e6e6YbEs7srjq7Ew35Ls1A8M+YE1T8Rw==
+	b=CAdF0cEf52ELLP1YXi/nRJC+ZoU3i5RH14V+/kw5wLmY48PQezIzFvYqPsQpitqq3wBs
+	 xWucuhnrMa3Wiw2r1nSdUhk+eIueqJBNkRDwqT/fYf+rt9jCtWUPT3qOIDNO/xQcblyqN
+	 OHu2RB5FAWB/PlRdZbhQN1rh6deGfpZwZ61cSgHYveWe38wZTxEjGdxLDwLzEU5XIbz4w
+	 JZhYsx1OZIqBJ5PtkhOEG21SnHhf3UoeA1+pit3efRQ1+wlt5lqxb/7Q7YGmQKnyqJ6TU
+	 vEfx8XXggulg1SWFOpYEKKPCLrJ+DiMzBO7W0NY/kVqVEEz6oI+qqyEmClwMseuDuqA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796416668;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0MlZcObDNryL861QIB8N0BX5bag5GYSdjXFh5nNY9J0=;
-	b=oKVM7x1rjE9w5mkSxc73cxsVXMQWxLo3Xz4hhDfCt6UHa1HwzSZtND8HqSbgwLRZihJ7
-	 ANEZ0XF/7faDDTUIh7wh0hu5xNIBmkX0nZNdHaLWWOxTTpqp8+vKaa+cXMQgytz80WiW+
-	 wi6npggxQCkaiYUV+nim2bPTjjB+BNfjGlvqBPqL6U1JgjXAye/ft3Q6lr5pg1PQGAiwj
-	 d4sNj7IxwxdIUYQARy8dwmbcvcuINWI66XF/isTHpoYPgbg9wtbiuvDMnIPGrz9dI6trN
-	 O2ApPuwQ2P1eZ1Kx2phRE3V00gbOVHQz7EZBXQES5+u05XdcepDHI53pUe3YmaWrXuQ==
+	bh=Kp7At6l59KM2feWv+5ldp5xIWVII9weg6T9sjqX2SA8=;
+	b=Er5dq/9szcsLAzGU9DnqW0B+inNndnyE5QfqjLHYicfa6sfT1uiryUf0jof55fIAiRnB
+	 +2LwudGYgfwkcgKUR/Mb+Jl2Lu/4Y8+1cxBQlhvDjtgrzwmOsC2fgPdnXn8/5BcgYql5B
+	 X39cT72DavkEaLITfvdNnOqwShkQ5fJINZU0z394bvGRlnDAZFXa3Po+5NIuvYLW/Z2hG
+	 /8M5igQPaQ0cAldm1AnPRnuqN2sPgBoyU2SfAAaT9Yfe9P9U4bZx1z4W5a6s73W9gB2hj
+	 zrBIAZiU9gL7cmy90XADgF1YBLsMXS9Iwm0xx1emiVSC+zFp7ForBf5X2j7IuRc60Sg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XyfxUdF7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXu1S72N;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69420606A683;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 811E6606A687;
 	Fri,  4 Dec 2026 20:37:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XyfxUdF7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXu1S72N
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796416668;
-	b=T3vMI8AkgHxZK52tdtABwvf1ixh/uIlqbUqIwhfOsAbkZYSmnYfGwmY8dsmMF8jQRiw3
-	 BZMNTqAdmG95+Nhy1QlLdzTh8830ZN7mZiWhQz4IuMtIQfIyjI09ty/AhWm1CI2tp462E
-	 0DdO5yJMvTam2w3Azt+p3LLZwfsphdAqbpbEYQ5dzeqQ3zN+f3FthiY8r2ekXE4kEaApr
-	 NsEMV8ffsRIQj57o3/YAhqD/CFqY2V1L9RAkKCC6RyMUS9PV6wCdetBjEJMaNFQwIpmAS
-	 /QxNGwg115ToMTqR/6yyFDrAl3PhArO6rBHfkSHGdp624Ss4YDPJb0hpuOYy21VD6lg==
+	b=2RLlZPLAqayK+NJqpsSK+ev5upTakz6jgf1bTWG5pdhrK1RScEPjqBbV7r4YXi/ywDom
+	 kHn2bQF/yTWfIED9aWisWb8eLMAE4wID7mqpA3an7nGb16MExS/e8OmXazLE4Ywsavolz
+	 6UufNJ4U43TjUVZSK3zp1WfKHSK7llU1ObqYXnIbqYDNybXApmxoCwiYJHsAuyDYRlIkX
+	 OhWz0oSRU1ucZZbLyfFQgHMzF7kx+axJEP/k0sjrUQeM2lt1PgUyzmRb3zh7iAF87+SHR
+	 bzu1QLbU4cRjC7Dr4Bc6CFIcPkHJTAePkzIovc9v8t+yPQc75gl8U5fV6kHppmgoiYw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796416668;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0MlZcObDNryL861QIB8N0BX5bag5GYSdjXFh5nNY9J0=;
-	b=1uqAdDK+0wijbl7dJgoZ3N3MPf2M9Y83r5lu/qU22jrzjfSzDtqLC/Dr0SGLcjVVtDhr
-	 rvnwwx/OO6B7KFIzkUCfLMvbhFlgikDEwZy6YuPQ3e+iW7goOyY9VEC9mOmqe0vWnWcA+
-	 e+6eVbDZjktZ0h9utFozpu+uEBLNReuc7iArei89cocQlNpljouvAC7Qdl1ZanG85b79P
-	 ItHMhfUmUyQp3BbGwDGFVWUB/NXs+MEte3yLVpWn+6OhU86eZAa4Sl4ydQ94ZuzsIGr8W
-	 y1TPx/shHQ0GURw4QbR2B0Voj96wHSF+fFxPkTJnCmQg5W4xb3opTKtOFXFadcScESQ==
+	bh=Kp7At6l59KM2feWv+5ldp5xIWVII9weg6T9sjqX2SA8=;
+	b=bkJtvTJ8XvbVv3GeRfOYk02skYYR31qvSb3uyU5/HIgt7Bbjhpy7L+6sGEhsjtdU2UBz
+	 77iBE3eWmzCkki0NgSbFiJFPTNlBWTDH7gDfop8jqadnlLU5gF0U26zcuaQ5z581V4hOJ
+	 nURxECARGfWra4qcHNBYSgfmIu2xwDOWSuKayng8TysrQYwVJiO7Z+cdIpMEwzhtHD8HX
+	 hr5P26TrCtyvmfube/ocVSum0zmq34bILxxN7sYaEfhRuKpZvAAUPU2AtuGryGTo5SxMR
+	 QcB19oYD9J6w9K9gG3oVOgSKC6OB9P03/Kc8rAvgnH9MKIJyOfQ9rlVajxDD2vRyfWQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 683981F00A07;
+	by smtp.kernel.org (Postfix) with ESMTPS id 90A651F00A14;
 	Fri,  4 Dec 2026 20:37:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796416668;
-	bh=0MlZcObDNryL861QIB8N0BX5bag5GYSdjXFh5nNY9J0=;
+	bh=Kp7At6l59KM2feWv+5ldp5xIWVII9weg6T9sjqX2SA8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XyfxUdF7SUI1q6b2KDTLg64zhl/6NajSYI+QYV86H9YRg1xJXynATj7jXW+Ant9HR
-	 nkakIxSwoO0qzU6gTBM/PmsiCn31D+rzblHUvGPRCPdyWbyLEVtkmSddXlcHsqrv6V
-	 rKMsvEAab9kr1r6+H9gdGN+swteOR7wsodLZEpEkUG+asPN7kkJcDm2D9T0aYCqBhK
-	 r5K/Mw3Q4dyDbKZWCXidel6QbGwi9c0fNLTOYZ5WRv8lMpPZrb9+Q2dB4tz4VSiAco
-	 s4YmvTgWi8UetFUc0xtycKy/cU17+u2qZ6wE+qAirRhmv5Gcq+6WfqpqwxnCDJGOI6
-	 oiLkt9qg8Hfcw==
+	b=NXu1S72NdKqosw6A4HP0niVXQxE9bY+xJtda2F1jGz+Hjh+LftCEbCBzVu6+hMmkV
+	 292SvG7l6Klhp8s4AchYcRxxILxAti3OHo21+QO7lvyCeBMIlX2yxs1baJounweSfs
+	 OpES+UIV5ZgPwSj/KCxPfWqe+yIderNnWnR+7Q4X86n3tFXIh1iLPjMmYx1+lKZ9uY
+	 3T2pNo2WJBidiEcLAFZZ+ol+9oRbjcxSbXpfhbGteYbq/rIRPxZ+8/CPgzNz+HNU7w
+	 5bd/ledW+K+ji6rG2zz3vbWc6JLHqFBlxRvlD0HJngLCoxuf+wN4tn6X77D9L2sZf3
+	 eOwgF2DdnUmTw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EF08C5003E;
-	Fri,  4 Dec 2026 20:37:46 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2337450042;
+	Fri,  4 Dec 2026 20:37:47 +0000 (UTC)
 From: Yassine Ouamer via B4 Relay <devnull+yassine.ouamer.proton.me@kernel.org>
-Date: Fri, 04 Dec 2026 21:36:57 +0100
-Subject: [PATCH v2 3/4] HID: bpf: don't copy a report longer than the
- device event buffer
+Date: Fri, 04 Dec 2026 21:36:58 +0100
+Subject: [PATCH v2 4/4] selftests/hid: test a report longer than its
+ descriptor declares
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -84,21 +84,20 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-hid-bpf-event-buffer-v2-3-188e8e960231@proton.me>
+Message-Id: <20261204-hid-bpf-event-buffer-v2-4-188e8e960231@proton.me>
 References: <20261204-hid-bpf-event-buffer-v2-0-188e8e960231@proton.me>
 In-Reply-To: <20261204-hid-bpf-event-buffer-v2-0-188e8e960231@proton.me>
 To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Shuah Khan <shuah@kernel.org>
 Cc: linux-input@vger.kernel.org, bpf@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Yassine Ouamer <yassine.ouamer@proton.me>, 
- stable@vger.kernel.org
+ linux-kselftest@vger.kernel.org, Yassine Ouamer <yassine.ouamer@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796416619; l=2974;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796416619; l=4995;
  i=yassine.ouamer@proton.me; s=20261202; h=from:subject:message-id;
- bh=DN62dmQ3kDEHO7aAqNqslCMCtFs/MmlDZMK9qme5ZVg=;
- b=YnSRDyIcPdDQ+R+VQrtRDTP6L9g+nGkDec1KXKVGlbrESZkMryL4tXqaNXW+KSaZtgUraPBNt
- Xh+AFEQnrHAB/oQiaf3iX0I7ko/eNFshHD4I+7Dy4bc0FngSKLT0amB
+ bh=FoA7iBnMcffVb33s5MQC5nT3HM+iKAlYLByM5CoGLG0=;
+ b=xO0/BkKv9ajD1JwYWbFojwbGUaFqM4+66QHoJHrU9kFCSyhS5mhXRi/Cf30Qxtf1yk8fbCYP6
+ ExQtOUt6AESDaZD9Gsngmc1OkX/FVZ5AH+cTaOTu7A8jDNrRaDnn6+/
 X-Developer-Key: i=yassine.ouamer@proton.me; a=ed25519;
  pk=gkJ91ZESe2vybH06g6rhwkRKLj/Uh2p1mvCXczI4azU=
 X-Endpoint-Received: by B4 Relay for yassine.ouamer@proton.me/20261202 with
@@ -109,69 +108,144 @@ Content-Transfer-Encoding: 7bit
 
 From: Yassine Ouamer <yassine.ouamer@proton.me>
 
-dispatch_hid_bpf_device_event() copies each input report whole into
-device_data, which is sized from the longest report the device's report
-descriptor declares, rounded up to 64 bytes. Nothing makes a device
-keep to its descriptor: through uhid (as bluetoothd does for Bluetooth
-LE HID) or HIDP, a report is as long as the device sent it, and the HID
-core accepts a longer report, ignoring the extra bytes. So once a
-HID-BPF program with a hid_device_event hook is attached, a device can
-write past device_data, with data of its choosing:
+Inject a 128-byte report into a device whose longest declared report
+is far shorter, with a hid_device_event program attached: the program
+must still run, and hidraw must get the report cut to the HID-BPF
+buffer. Do the same with a program that sets ctx->size to 0, which
+keeps the size the report came with: hidraw must still get the report
+cut.
 
-  BUG: KASAN: slab-out-of-bounds in dispatch_hid_bpf_device_event+0x1a9/0x3a0
-  Write of size 128 at addr ffff888002baa500 by task hid_bpf/248
-  Call Trace:
-   __asan_memcpy
-   dispatch_hid_bpf_device_event
-   __hid_input_report
-   hid_safe_input_report
-   uhid_char_write
-
-Copy only what fits and give the programs that size; the HID core and
-hidraw then get the report cut the same way. Cut the size given back to
-the HID core too, not only the programs' one: a program may set
-ctx->size to 0, which keeps the size the report came with, and the HID
-core would then read device_data up to the device's size, in
-hid_dump_report() and the driver's raw_event(). The buffer still holds
-the longest report the descriptor declares, so only bytes the descriptor
-doesn't define are lost. Dropping such a report instead, as is done
-when a program returns a size larger than the buffer, would lose every
-report of a device that pads them as soon as a program is attached.
+Without "HID: bpf: don't copy a report longer than the device event
+buffer", KASAN reports a slab-out-of-bounds write in
+dispatch_hid_bpf_device_event() and both tests fail. If only the size
+given to the programs is cut, the second one fails: the HID core gets
+the buffer with the device's size and drops the report, so hidraw gets
+nothing.
 
 The bug was found while writing a HID-BPF program for that device; the
 analysis, this change and its commit message were written with an AI
 coding assistant (Claude, by Anthropic).
 
-Fixes: 658ee5a64fcf ("HID: bpf: allocate data memory for device_event BPF programs")
-Cc: stable@vger.kernel.org
 Signed-off-by: Yassine Ouamer <yassine.ouamer@proton.me>
 ---
- drivers/hid/bpf/hid_bpf_dispatch.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ tools/testing/selftests/hid/hid_bpf.c   | 70 +++++++++++++++++++++++++++++++++
+ tools/testing/selftests/hid/progs/hid.c | 22 +++++++++++
+ 2 files changed, 92 insertions(+)
 
-diff --git a/drivers/hid/bpf/hid_bpf_dispatch.c b/drivers/hid/bpf/hid_bpf_dispatch.c
-index 714014560fb8..656fabeff874 100644
---- a/drivers/hid/bpf/hid_bpf_dispatch.c
-+++ b/drivers/hid/bpf/hid_bpf_dispatch.c
-@@ -50,8 +50,17 @@ dispatch_hid_bpf_device_event(struct hid_device *hdev, enum hid_report_type type
- 	if (!hdev->bpf.device_data)
- 		return data;
+diff --git a/tools/testing/selftests/hid/hid_bpf.c b/tools/testing/selftests/hid/hid_bpf.c
+index 568d84e0eeaa..29be6019e5e1 100644
+--- a/tools/testing/selftests/hid/hid_bpf.c
++++ b/tools/testing/selftests/hid/hid_bpf.c
+@@ -1083,6 +1083,76 @@ TEST_F(hid_bpf, test_rdesc_fixup_refused_device_event)
+ 	ASSERT_EQ(buf[2], 47);
+ }
  
-+	/*
-+	 * A device may send a report longer than its report descriptor
-+	 * declares, and so longer than the buffer: the programs get what
-+	 * fits, which holds the longest report the descriptor declares.
-+	 * Cut *size itself: a program leaving ctx->size at 0 keeps it.
-+	 */
-+	*size = min(*size, hdev->bpf.allocated_data);
-+	ctx_kern.ctx.size = *size;
++/*
++ * A device may send a report longer than its report descriptor declares,
++ * and so longer than the buffer HID-BPF gives its programs: the programs
++ * get what fits, and so does hidraw.
++ */
++TEST_F(hid_bpf, test_device_event_oversized_report)
++{
++	const struct test_program progs[] = {
++		{ .name = "hid_first_event" },
++	};
++	__u8 buf[MAX_BUF_SIZE] = {0};
++	int err;
 +
- 	memset(ctx_kern.data, 0, hdev->bpf.allocated_data);
--	memcpy(ctx_kern.data, data, *size);
-+	memcpy(ctx_kern.data, data, ctx_kern.ctx.size);
++	LOAD_PROGRAMS(progs);
++
++	/* inject one event, longer than any report the descriptor declares */
++	buf[0] = 1;
++	buf[1] = 42;
++	memset(&buf[3], 0xaa, sizeof(buf) - 3);
++	uhid_send_event(_metadata, &self->hid, buf, sizeof(buf));
++
++	/* check that hid_first_event() was executed */
++	ASSERT_EQ(self->skel->data->callback_check, 42) TH_LOG("callback_check1");
++
++	/* read the data from hidraw: cut to the buffer */
++	memset(buf, 0, sizeof(buf));
++	err = read(self->hidraw_fd, buf, sizeof(buf));
++	ASSERT_GT(err, 0) TH_LOG("read_hidraw");
++	ASSERT_LT(err, sizeof(buf)) TH_LOG("read_hidraw");
++	ASSERT_EQ(buf[0], 1);
++	ASSERT_EQ(buf[2], 47);
++	ASSERT_EQ(buf[err - 1], 0xaa);
++}
++
++/*
++ * Same, with a program that sets ctx->size to 0, which keeps the size the
++ * report came with: that size must be the one cut to the buffer, not the
++ * device's. Otherwise the HID core gets the buffer with the device's size:
++ * hid_report_raw_event() drops the report, so hidraw gets nothing, but
++ * hid_dump_report() and a driver's raw_event() read past the buffer.
++ */
++TEST_F(hid_bpf, test_device_event_oversized_report_zero_size)
++{
++	const struct test_program progs[] = {
++		{ .name = "hid_zero_size_event" },
++	};
++	__u8 buf[MAX_BUF_SIZE] = {0};
++	int err;
++
++	LOAD_PROGRAMS(progs);
++
++	/* inject one event, longer than any report the descriptor declares */
++	buf[0] = 1;
++	buf[1] = 42;
++	memset(&buf[3], 0xaa, sizeof(buf) - 3);
++	uhid_send_event(_metadata, &self->hid, buf, sizeof(buf));
++
++	/* check that hid_zero_size_event() was executed */
++	ASSERT_EQ(self->skel->data->callback_check, 42) TH_LOG("callback_check1");
++
++	/* read the data from hidraw: cut to the buffer */
++	memset(buf, 0, sizeof(buf));
++	err = read(self->hidraw_fd, buf, sizeof(buf));
++	ASSERT_GT(err, 0) TH_LOG("read_hidraw");
++	ASSERT_LT(err, sizeof(buf)) TH_LOG("read_hidraw");
++	ASSERT_EQ(buf[0], 1);
++	ASSERT_EQ(buf[2], 47);
++	ASSERT_EQ(buf[err - 1], 0xaa);
++}
++
+ static int libbpf_print_fn(enum libbpf_print_level level,
+ 			   const char *format, va_list args)
+ {
+diff --git a/tools/testing/selftests/hid/progs/hid.c b/tools/testing/selftests/hid/progs/hid.c
+index 88aa122f4d94..10567ffc01ce 100644
+--- a/tools/testing/selftests/hid/progs/hid.c
++++ b/tools/testing/selftests/hid/progs/hid.c
+@@ -96,6 +96,28 @@ struct hid_bpf_ops change_report_id = {
+ 	.hid_device_event = (void *)hid_change_report_id,
+ };
  
- 	rcu_read_lock();
- 	list_for_each_entry_rcu(e, &hdev->bpf.prog_list, list) {
++SEC("?struct_ops/hid_device_event")
++int BPF_PROG(hid_zero_size_event, struct hid_bpf_ctx *hid_ctx, enum hid_report_type type)
++{
++	__u8 *rw_data = hid_bpf_get_data(hid_ctx, 0 /* offset */, 3 /* size */);
++
++	if (!rw_data)
++		return 0; /* EPERM check */
++
++	callback_check = rw_data[1];
++
++	rw_data[2] = rw_data[1] + 5;
++
++	/* 0 keeps the size the report came with */
++	hid_ctx->size = 0;
++	return 0;
++}
++
++SEC(".struct_ops.link")
++struct hid_bpf_ops zero_size_event = {
++	.hid_device_event = (void *)hid_zero_size_event,
++};
++
+ struct hid_hw_request_syscall_args {
+ 	/* data needs to come at offset 0 so we can use it in calls */
+ 	__u8 data[128];
 
 -- 
 2.53.0
