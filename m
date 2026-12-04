@@ -1,56 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796367650;
-	b=YPZ02CosknuehrN/z4TVnUl5aAv8CN51aqM3CSBmM0/wu05NYis1CPQ0APuCMlmgLFLk
-	 xU2PGjwPZNKZQy/bi1ebJRBM9v89a7jf09EFwN3z/8k2RS9Ql/ZKrrgkjP0S3p7EgzDw2
-	 bPWsFrPw/j8tZaC68HYt/Y1R+Hitu+3s6MmZVg2oxcfGDmaV+k9yqy63BKSy+FQvxmxq7
-	 D9YZMgENLxSrD5kFeQrPbTDbwHXbucxbpT+Oxy1Zk2Sq4kZR54eeiZtzeW59NcTjtcxF2
-	 3C8CTTs29P8xq1yM10aEmJCE3+aejiPLq66CDBanp+BUs+Fh0nlGraIObx8wRBSIJgg==
+	t=1796368274;
+	b=la0DfbYjU6l1LpkLvOi1DY77Pf/+CK4arF7LuvwWvoGpzFF3Qt5icRqYpYvb8wPMxPp3
+	 SCHfKg7HkndS4O4z+MYOXWljHLcPJJCJyL93Peqxlp4xdTI2RnUsQLQUqc+gezJ+7zjYs
+	 NmzzEpzkc76aq9EQwm9ya0hqsqd0ymzMZDzBIU3G5XG3866MGFDH/lvnHzgLlmQRBWiSv
+	 hdXa4cYRylL+DaVVKRXTA4oFNoDJ4/8u/CpAaQ5dxSkZ9MxZsqnWNShUFIf3FToLRITWK
+	 0zkVv9aOL/KjwcMHbm6uq8sPjeAzPWHUFzPxGhJcI9SPp6/7QxkPSv6rQgbtU0zbojg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796367650;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MZn9BojA7KwDNQGiVIe7HHuA7pJEEI6Ya5SS77TDL3c=;
-	b=0jHcdVqcjPIiPjlv7mU2HANtIKxTZoLuLWYOa18DJS7yniGLohfXyaKvhCT1hJeudud5
-	 qsO6gm99IqQehv2k89bdoqWV30WG3PBUED1PgMHqx9FfQueJnPaJ8OGXASlhS61UzD/Zc
-	 CZ4HwgXFNIhc4yNkgcXSJFzdeocvX3Nq7bZrwd4rA1JX+oMpbng5M9mmcKrAsuQ9V2ooz
-	 Rl+3VDaNnf8/HzhTgA26vQ4HxLLrz2CE4Sdgi6HNTyQoSKFHPX2oQ05JbreBG0iQQpxrt
-	 puw3YQt5i76JDQNT/I3fKFddL3ZcAATsYSgYYbmYnu0s5egAwBzhEf23/AXXN7gEX9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368274;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zqzhUxRGHuEp03gNwrY1BefCublxOXIEQOgN5tAqs/8=;
+	b=o0Shopzh6xbTYU7lkG/23wWzwJDWi7EFbK+u6URnAguEgEuaqXn8vY445Hc0VSorkSjj
+	 306ia0r70vsgjFCijz2C1GP4tLEkO0pxmJtNtO5HT5ebczRSEHg6j2m/WYyRCWKRxav6X
+	 7hmSsy2OIXtX6G1AH3YpFiiFMsz2fRy1LpcY8H9NPjBpsQ93fB3TFSUTg2/lSiF0s5LSN
+	 PxOI0NsX/L1Cs6rmzjrPThB3oCKoJNhDLqBdVsHuqfiJ/kIm5ME/HS6ALv1NmX0roZI/1
+	 d4M7kWeu+VjOFPGlAkaFIWhv9NENlx+eAvPobwpBObOycm49h6D7+GD/PW5XipDYTvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8zqv5yH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vueo5kva;
+	arc=none smtp.remote-ip=95.215.58.156
+Received: from mta1.migadu.com (out-156.mta1.migadu.com [95.215.58.156])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F25B3606A683;
-	Fri,  4 Dec 2026 07:00:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00385606A330
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 07:11:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00385606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8zqv5yH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 697FD1F00897;
-	Fri,  4 Dec 2026 07:00:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796367649;
-	bh=MZn9BojA7KwDNQGiVIe7HHuA7pJEEI6Ya5SS77TDL3c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=G8zqv5yHTFKEll9k/QFv6f1SY6id3ZOTnOUTJcb13vOrFijCPWsopazpbzC84D9Kg
-	 OAx0lRbEaN+vfqCWjHwB2uvEDxeMVA6mtAvu7VTPSkZQ5fHSj1V2LhsrHbvcAf/1cI
-	 6CKuQkoW9CoeafuEKucuqtE0hArIlHL1pyimjuiQMa176IiV1Jk0GHEbA98JhRPALH
-	 QrMKRrl75w5bqJtp56+ERsiPQvXga851Ro4NKZjlwHBQtGNSYpE9mMJoIYB3ODHMGu
-	 YuGemd8vzb5wX/yIxNA2Z2mHHT8t5hcEAysKd1zU1KKxrS3Mo81VbtHZBn4quBeTMH
-	 IuK9S5s0/Lm6Q==
-Message-ID: <sashiko-outbox-249279@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix
- filtered event enabled time
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>
-Cc: linux-perf-users@vger.kernel.org, bpf@vger.kernel.org
-In-Reply-To: <ed76be2c2d97d398770d742df8028634925da3e4.1796365469.git.irogers@google.com>
-References: <ed76be2c2d97d398770d742df8028634925da3e4.1796365469.git.irogers@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 07:00:49 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vueo5kva
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=iatDGvAd8tDYH8TN2FhrbgbSiA86D2svs2PAMBPh1fw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796368270; v=1; x=1796973070;
+ b=vueo5kvadK+YTr3YPV4FD4vHe0Tls9YdKf3jBK7YEMzRg2sWDr9otDm4qNzBU736TJwwIW0r
+ RVNFzNEi0TYwoNVTd//ltfR4A/HLbkH0+xnHwf5YxsO8gGds7QYTJ7Wzj58xVZcfzH5LLPnbahG
+ hUhM0praRcr5Re9Jfnoyxqpk=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id dc3c47cebb55e10d;
+	Fri, 04 Dec 2026 07:11:10 +0000
+X-Mizu-Trace-ID: dc3c47cebb55e10d
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: yangtiezhu@loongson.cn
+Cc: chenhuacai@kernel.org,
+	hengqi.chen@gmail.com,
+	loongarch@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	George Guo <guodongtai@kylinos.cn>
+Subject: Re: [PATCH] LoongArch: BPF: Optimize doubleword loads with ld.d and ldptr.d
+Date: Thu,  3 Dec 2026 23:11:02 -0800
+Message-ID: <20261204071102.14309-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261118081201.10498-1-yangtiezhu@loongson.cn>
+References: <20261118081201.10498-1-yangtiezhu@loongson.cn>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,122 +69,31 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] perf/core: O(N) INACTIVE scan per tick in
-  perf_adjust_freq_unthr_context()
-- [Medium] perf/core: O(N*S) sched mutations and double userpage updates
-  on rotation
---
+On 2026/11/18 16:12, Tiezhu Yang wrote:
+> Optimize these loads by emitting ld.d for signed 12-bit offsets and
+> ldptr.d for 4-byte aligned signed 16-bit offsets, or falling back to
+> move_imm() + ldx.d when necessary.
 
-commit 7f7c05c1a50554767d36de028fe90262549caf18
-Author: Ian Rogers <irogers@google.com>
+Tested on Loongson-3C6000, together with "LoongArch: BPF: Fix the offset
+of stptr.w and stptr.d stores". The jit_insns tests passed, including
+the ldst_offsets subtests:
 
-perf/core: Add PERF_EVENT_STATE_ON to fix filtered event enabled time
+  $ sudo ./test_progs -t jit_insns,jit_insns_blinded
+  ...
+  #196/26  jit_insns/ldst_offsets:OK
+  ...
+  #196     jit_insns:OK
+  ...
+  #197/11  jit_insns_blinded/ldst_offsets:OK
+  ...
+  #197     jit_insns_blinded:OK
+  Summary: 2/47 PASSED, 0 SKIPPED, 0/0 FAILED
 
-This commit introduces PERF_EVENT_STATE_ON for enabled events that are
-filtered out during sched_in and reserves PERF_EVENT_STATE_INACTIVE for
-flexible groups that cannot be scheduled due to counter or exclusivity
-constraints, linking them onto epc->flexible_active after the active groups.
+Reviewed-by: George Guo <guodongtai@kylinos.cn>
+Tested-by: George Guo <guodongtai@kylinos.cn>
 
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 614f9f0e65005..fc312d3e309fd 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-
-[ ... ]
-
-> @@ -2505,16 +2509,23 @@ event_sched_out(struct perf_event *event, struct =
-perf_event_context *ctx)
-> =20
->  	perf_event_set_state(event, state);
-> =20
-> -	if (!is_software_event(event))
-> -		cpc->active_oncpu--;
-> -	if (is_event_in_freq_mode(event)) {
-> -		ctx->nr_freq--;
-> -		epc->nr_freq--;
-> -	}
-> -	if (event->attr.exclusive || !cpc->active_oncpu)
-> -		cpc->exclusive =3D 0;
-> +	if (active) {
-> +		if (!is_software_event(event))
-> +			cpc->active_oncpu--;
-> +		if (is_event_in_freq_mode(event)) {
-> +			ctx->nr_freq--;
-> +			epc->nr_freq--;
-> +		}
-> +		if (event->attr.exclusive || !cpc->active_oncpu)
-> +			cpc->exclusive =3D 0;
-> =20
-> -	perf_pmu_enable(event->pmu);
-> +		perf_pmu_enable(event->pmu);
-> +	} else if (refcount_read(&event->mmap_count)) {
-> +		/*
-> +		 * active events get this through ->del().
-> +		 */
-> +		perf_event_update_userpage(event);
-> +	}
->  }
-
-[Severity: Medium]
-Does transitioning every inactive flexible group and its siblings through
-event_sched_out() and group_set_inactive() regress multiplexing rotation
-latency and double userpage updates?
-
-In perf_rotate_context() (every 4ms in hardirq context), __pmu_ctx_sched_ou=
-t()
-now walks all groups on flexible_active, including unscheduled inactive gro=
-ups
-and all enabled siblings, moving them to PERF_EVENT_STATE_ON and updating
-mmapped userpages here.
-
-__pmu_ctx_sched_in() -> merge_sched_in() then calls group_set_inactive() on
-those same unscheduled groups and siblings, mutating them back to
-PERF_EVENT_STATE_INACTIVE and updating mmapped userpages a second time under
-ctx->lock with IRQs and the PMU disabled, even though neither the CPU, task,
-cgroup, nor EVENT_TIME changed between the two calls.
-
-[ ... ]
-
-> @@ -4156,29 +4178,38 @@ static int merge_sched_in(struct perf_event *even=
-t, void *data)
-
-[ ... ]
-
-> +	} else {
-> +		struct perf_cpu_pmu_context *cpc =3D this_cpc(event->pmu_ctx->pmu);
-> +
-> +		event->pmu_ctx->rotate_necessary =3D 1;
-> +		perf_mux_hrtimer_restart(cpc);
-> +
-> +		group_set_inactive(event);
-> +		list_add_tail(&event->active_list,
-> +			      &event->pmu_ctx->flexible_active);
->  	}
-
-[Severity: Medium]
-Does appending unscheduled inactive groups to pmu_ctx->flexible_active
-degrade perf_adjust_freq_unthr_context() from scanning only active counters
-to scanning all multiplexed flexible groups on every scheduler tick?
-
-On every tick with a frequency-mode event or unthrottle pending,
-perf_adjust_freq_unthr_context() holds ctx->lock with IRQs and the PMU
-disabled and walks flexible_active in perf_adjust_freq_unthr_events(), which
-continues past non-active entries rather than stopping at the first inactive
-group.
-
-In addition, perf_pmu_ctx_is_active() checks !list_empty() on
-flexible_active, so a pmu_ctx with only inactive groups triggers unnecessary
-perf_pmu_disable()/perf_pmu_enable() cycles and a full list scan on
-unthrottle ticks.
-
-Since active groups precede inactive ones on flexible_active, breaking on t=
-he
-first non-active entry in perf_adjust_freq_unthr_events() and checking the
-head entry state in perf_pmu_ctx_is_active() would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/ed76be2c2d97d398770=
-d742df8028634925da3e4.1796365469.git.irogers@google.com?part=3D1
+Thanks,
+George
