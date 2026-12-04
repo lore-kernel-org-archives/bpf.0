@@ -1,102 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796357600;
-	b=Tf2EbF8bmYqPgA/8ODRl3oNbP1CmvmnuACDqtDIAGc9zpYi+F2z9xzqmi+X6Cyy2PHBg
-	 mwBIB2iu1pEEBw+RtD0GKNo5c4ceOouiDbxmpClmCtoF9ECHcf8+XcitAZ9By0Dr7aJm7
-	 +jFdXjIhDinqpWz2Y1Kf2SypG0Fsa3w38CgE3a4DD59x+ZhMe09toKnH9Omeaq9kW39yv
-	 oI2x0IW+SgRvzJw35r3/fxerj1M3sxLHUE7QXxIaDWmvxnDJj0MvcXodblRX7UgS/lf4b
-	 XFd2zkuLwiP1EpbJqaYTaM728GAborczYqClffXQ7NnXaPRKdd4aePFXmWlHA/pu/Nw==
+	t=1796357758;
+	b=N4Ce8+zoNq+/JY2JpQTFLtXQud9YwRVgN82W6H/Ki3zf9D4AFT0ipd1KTccpzlvVkvT1
+	 kvfbseKyM9w4z1Sw8QuXEx1ZySy4SSjUoiyOU0QNssQmzL83Y+CWwube0n47FCHqzGrEb
+	 mILElOZmMP7XFDxG1umNkv1PWdyxLUr/LrHL2CEVM5rfHrM98lMKZATVxAIWoyzyzt4P6
+	 4Y17pujMY4b2JHshfFtNafOQPqQUgnmMlVNMhMvcwUJLpM6QMJQbXETbvsUiBqkxnNtay
+	 lH3OoqNUBNC97Rr2/jM6UjE/jp8z/HR5WkDQd72AYyHu7mvLwhN+gatKRZckxbQXE4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357600;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=2T9SOQdtMgEZ0nsypx82zdApNcsamhHsM7+owQtjyqQ=;
-	b=MwChzdeIEmYvsBxhVpI8UZYPRrcC+R9CeXbxlEwKjqSo2YT6cZ7LjXqblgghkVDxP2Ln
-	 AlKbYTPwKZVTE5lfY/P0A7150hQ6X3Y0votEXrrS0Fla3IX9X7sKyz/8f/fmuPK7yktxc
-	 Rrpa5HHWpXudRmYapqo2z2VLBtHc9DC8bXTz5TR8AXudV0vtnjQnhW7yHgNjm6oXNFxy1
-	 +mXYZyohgLFEMC1MQ3FGjJiYmz5JvZZ0G7DAw4O8yE4SHJWWx9JBIb8gmf4lA/2llFGGS
-	 lvnSFxB6jp5OiL6vH9Rcev+xJ01kbZEYPt1G3amM6mIOCy1jopDa7Lwe1PqTL7n7geg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796357758;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=nH1fYq9KOpv+/NRLdV1/jzct92LNZx3GKk3gLWnTb6Y=;
+	b=BwNw2jzF8AfLFmLGz5iE4xLZ/Lz3J+3UNlYv+ClBv8IAtPs/1bWY8KEEToUxht4il0d4
+	 qVGXZIZxvRiccTecdmkNhwlfmL3Gs9pO3DGZb1/vLARmclGqRVYnteCh5ehPuBJmUh2J5
+	 Wqb8lq+dWyTdxTMKQOXpKFnZImudMbi/I4mo3C+K/yxsTmfbc70jPcuGasGfMebJce4My
+	 ECMjkXDhZaC6Lri370nBSfEu2BRq4epVCrp+eD86my48QNROLhB7vRDU/r4SYHq2PGCp/
+	 Iqw/VMlsh6A6wYW1pid/bF3jlPP44d2o+1fs7RXKkBaF6taCesnrXijD0RQcdDVUtYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NLlrBV6b;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lm2QWp1k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D96C2606A32F
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 04:13:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D96C2606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EA6606A32C;
+	Fri,  4 Dec 2026 04:15:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NLlrBV6b
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f05b465cd1so3934795ad.3
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 20:13:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796357599; x=1796962399; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2T9SOQdtMgEZ0nsypx82zdApNcsamhHsM7+owQtjyqQ=;
-        b=NLlrBV6bMjMuuwfqYwX2+aa7wpE1C8Kl9Qe6joNosDnIVdDsAAGzxKblMhOq0alFVg
-         98AvHxu3vKrxJhBSmbmZS7h2cWrw65krvmY69OmbKsYUJYW1N47wwTjfEy/D5oa56bLv
-         pb6100LI8N6ZZG66g3txUtmcBKh5Z848Ca5+YxIi3WGzFg+LS03A/5r8NlEtby6QSjoC
-         02yTg0qgKL3F2Btdr1bLps3NkvEdwiqLJsI+Qo7XdthbaqRP17MCOuTeYNgoz+upWJ6k
-         QokM3LNe0S18sIwXwYG3iWcsIgkjHxFAqNY38mRcw3YEy9USl5PoWL1SFhChn5pKAWQc
-         UEkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796357599; x=1796962399;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2T9SOQdtMgEZ0nsypx82zdApNcsamhHsM7+owQtjyqQ=;
-        b=XjUG/UJrFnWg0q1MjZMNcDuj7SJb4EHC7BJtDZ1S4eO1qWzUTetN4r+x23V5qorjcI
-         gRpQ9b+nhttLSaRNpvOY8XsVwRBD7dKMNrgRvMox2jIGEOPE1knRc94HzwC+Y7rl4cOI
-         W6zpHIJPqsg5j/QeOwafvGeTHX+Vcdruu63FzyUWQubdo9IRN9HwUQ0cyJ84icUgGPNQ
-         FV0aAEAf+h1M7DhlwU9rLHBbHYhXvg+FBmcbE04x89jmxKTl4xrvI21MGM6BDRdYMdg+
-         PogR2ZiIvPWxgaUZVc9sJVbGbzHOq2BasCM7pVUbGKmLrBzN0Aaau7/pOW2lbNXYQINz
-         0lsQ==
-X-Forwarded-Encrypted: i=1; AL+hErHssy5Lyj5KjWNPLcaTluhrSVW1rD+ZF5+IxUbwkZQ5h5XlqsmBuD6yLRUE1OerE23Lqmw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+leHpLD+Tpkk6admPQia4NMlVWMQKAGwR3ivDrO8YIapsGxeI9
-	JuKqrerYBk5DyoNcNbtzUDmEf3RNCGRZoRtHRP1ohDQfZyLUrr9O5hga
-X-Gm-Gg: AZFdTZfiRXFRZ5UpFbDuCUMil/MUsRpdEXvp6MGL5/AjSfmBx+u7XNDNpq9IWsbjTxC
-	aMBM3WhZv2H6FEt2OUhWrWPcF2MI1AsZgtttJjXCpgmyLD3Z0zgLq8WUC5SPuwPAmNc13J3QDb2
-	vl4Zd8oANJEEbCr4P/Vc/NgyczID7hHEkRBA6McyiRCXV+ilHhQt16B+hDOWfgzzDWNNtzdY3hg
-	WniTWawK494pmKt52cpEIipP4yPe6rmkiZ33pZRHhmdb4zEd9qaKURrqcWLKT8h90TqnsUUd9qU
-	ieS+Y8WXtgaqZWdZBioO2kLAXAt96RmKmafjf554HqNpUZrCkbCVU3LX9ltRLMsmxBjwCIT86ew
-	N+VPoi2EJs9JgLKCidP1j+tjeWcMEflG1mQTleHHpg1u8tZISUH//AoCn9g7VwDn5wXCJ3SQ72r
-	PgZEJDlrO5xMdlwRlYcmP3mqEb2/yLE7QxGXBt2j0rUz0gLR/Hkt5EFPPgb8yY7PUrUpEwJreMZ
-	gM32S+TUUX4u4Lc+z6ipSRf9hhrVM1C2KT7sQi0HBUIp1W6Qjm+LhmktiJNDSwGENGFvP3vW4Z7
-	IO7+44d6XbezI5JHHYrmLLLqcq1l9Y3spSFmZl+qh/HoJSlNygFVEF0jzfoEqlTOhHHQUwl9Nnu
-	ZqHYudG6wrCXdCfn6HGAVVlxfBvWHzgmYte4=
-X-Received: by 2002:a17:903:b86:b0:2ef:e32d:b4a0 with SMTP id d9443c01a7336-2f1ba1a2115mr6466795ad.31.1796357598724;
-        Thu, 03 Dec 2026 20:13:18 -0800 (PST)
-Received: from localhost ([153.61.198.253])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fed01sm642969b3a.19.2026.12.03.20.13.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 20:13:18 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 04:13:17 +0000
-Message-Id: <DNBNMFYXZ875.S209ZT3GLW1J@gmail.com>
-Subject: Re: [PATCH v2 15/16] selftests/membarrier: Check the memory
- barriers of each thread
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, "Peter Zijlstra"
- <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>
-Cc: "Shuah Khan" <shuah@kernel.org>, "Aniket Gattani"
- <aniketgattani@google.com>, <linux-kernel@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>, "Paul E. McKenney" <paulmck@kernel.org>,
- <bpf@vger.kernel.org>, "Naveen N Rao" <naveen@kernel.org>, "David S.
- Miller" <davem@davemloft.net>, "Masami Hiramatsu" <mhiramat@kernel.org>,
- <linux-trace-kernel@vger.kernel.org>
-In-Reply-To: <c2c22a4d-c254-4247-9822-0773d03270dd@efficios.com>
-References: <20261127185822.158216-1-mathieu.desnoyers@efficios.com> <20261127185822.158216-16-mathieu.desnoyers@efficios.com> <DN6E6AI3KW0Y.GIGIAPTDZFS@gmail.com> <c2c22a4d-c254-4247-9822-0773d03270dd@efficios.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lm2QWp1k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1808D1F000C2;
+	Fri,  4 Dec 2026 04:15:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796357757;
+	bh=nH1fYq9KOpv+/NRLdV1/jzct92LNZx3GKk3gLWnTb6Y=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Lm2QWp1ke/qxV9ct1umQ0YVbA2krv84l3FKwziixLiuFz4kZUVEz7Uq2VzJkResz2
+	 wIMXODthi6C1+854xHJ0bkeK0AsHWPQIEwA50R59wRKBI/K7MJRK2h1OjcI55UZR07
+	 sRRgBSmMhtRE3EqHYjp77f/fFyBGvfhjBttRsK1S8sfairyRJvW6Y1AuiGmw+eXgjb
+	 RO8zJL1eOzMXOUP6v4HwhJUv3qCf9JYTEEfAe54CiqY3OLOlZRzrnaCExRkgOe2tly
+	 +5feA+Jbf4vIAfb/03+Q8brC8y9PFZ2fSuNBTWCveZjc5dPozuoNcjduwOnmbiQ1VN
+	 rZQi9fieASUrQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Ian Rogers <irogers@google.com>,
+	James Clark <james.clark@arm.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Alexandre Ghiti <alexghiti@rivosinc.com>,
+	Andrew Jones <ajones@ventanamicro.com>,
+	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
+	Athira Jajeev <atrajeev@linux.vnet.ibm.com>,
+	Atish Patra <atishp@rivosinc.com>,
+	Changbin Du <changbin.du@huawei.com>,
+	Darren Hart <dvhart@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Garry <john.g.garry@oracle.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Kajol Jain <kjain@linux.ibm.com>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Leo Yan <leo.yan@linaro.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mike Leach <mike.leach@linaro.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Paran Lee <p4ranlee@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ravi Bangoria <ravi.bangoria@amd.com>,
+	Sandipan Das <sandipan.das@amd.com>,
+	Sean Christopherson <seanjc@google.com>,
+	"Steinar H. Gunderson" <sesse@google.com>,
+	Suzuki Poulouse <suzuki.poulose@arm.com>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Will Deacon <will@kernel.org>,
+	Yang Jihong <yangjihong1@huawei.com>,
+	Yang Li <yang.lee@linux.alibaba.com>,
+	Yanteng Si <siyanteng@loongson.cn>,
+	bpf@vger.kernel.org,
+	coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y 1/2] libperf cpumap: Add for_each_cpu() that skips the "any CPU" case
+Date: Thu,  3 Dec 2026 23:15:50 -0500
+Message-ID: <20261204041543.2574571-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120242-finite-impure-8f05@gregkh>
+References: <2026120242-finite-impure-8f05@gregkh>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -106,42 +99,97 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 08:44 AM Mathieu Desnoyers <mathieu.desnoyers@efficios.com> wrote:
-> Is this split acceptable to you? Or do you see a way to observe the
-> scheduler barrier without kprobes on instructions?
+From: Ian Rogers <irogers@google.com>
 
-Split is fine. I don't insist, but try get rid of kprobes...
-sched_switch sets OWES_BARRIER in two cases. On x86-64:
+[ Upstream commit 5805c82513c444333efb086017be8d666336858a ]
 
-  prev->mm    barrier after the store to rq->curr    hook
-  ----------  -------------------------------------  ----------------
-  another mm  write_cr3() in switch_mm_irqs_off()    tp_btf/tlb_flush
-  NULL        mmdrop_lazy_tlb_sched() in             none
-              finish_task_switch()
+When iterating CPUs in a CPU map it is often desirable to skip the "any
+CPU" (aka dummy) case. Add a helper for this and use in builtin-record.
 
-Another mm: loaded_mm != next.
+Reviewed-by: James Clark <james.clark@arm.com>
+Signed-off-by: Ian Rogers <irogers@google.com>
+Cc: Adrian Hunter <adrian.hunter@intel.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Alexandre Ghiti <alexghiti@rivosinc.com>
+Cc: Andrew Jones <ajones@ventanamicro.com>
+Cc: André Almeida <andrealmeid@igalia.com>
+Cc: Athira Jajeev <atrajeev@linux.vnet.ibm.com>
+Cc: Atish Patra <atishp@rivosinc.com>
+Cc: Changbin Du <changbin.du@huawei.com>
+Cc: Darren Hart <dvhart@infradead.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Huacai Chen <chenhuacai@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: John Garry <john.g.garry@oracle.com>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: Kajol Jain <kjain@linux.ibm.com>
+Cc: Kan Liang <kan.liang@linux.intel.com>
+Cc: Leo Yan <leo.yan@linaro.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Mike Leach <mike.leach@linaro.org>
+Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Paran Lee <p4ranlee@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Ravi Bangoria <ravi.bangoria@amd.com>
+Cc: Sandipan Das <sandipan.das@amd.com>
+Cc: Sean Christopherson <seanjc@google.com>
+Cc: Steinar H. Gunderson <sesse@google.com>
+Cc: Suzuki Poulouse <suzuki.poulose@arm.com>
+Cc: Thomas Gleixner <tglx@linutronix.de>
+Cc: Will Deacon <will@kernel.org>
+Cc: Yang Jihong <yangjihong1@huawei.com>
+Cc: Yang Li <yang.lee@linux.alibaba.com>
+Cc: Yanteng Si <siyanteng@loongson.cn>
+Cc: bpf@vger.kernel.org
+Cc: coresight@lists.linaro.org
+Cc: linux-arm-kernel@lists.infradead.org
+Link: https://lore.kernel.org/r/20231129060211.1890454-6-irogers@google.com
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Stable-dep-of: 82b4a28e7588 ("perf record: Reject CPU indices equal to the mask size")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ tools/lib/perf/include/perf/cpumap.h | 6 ++++++
+ tools/perf/builtin-record.c          | 4 +---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-NULL: I don't see a hook, but it's one branch.
+diff --git a/tools/lib/perf/include/perf/cpumap.h b/tools/lib/perf/include/perf/cpumap.h
+index e38d859a384d2..4e0e4c3533973 100644
+--- a/tools/lib/perf/include/perf/cpumap.h
++++ b/tools/lib/perf/include/perf/cpumap.h
+@@ -51,6 +51,12 @@ LIBPERF_API bool perf_cpu_map__has_any_cpu(const struct perf_cpu_map *map);
+ 	     (idx) < perf_cpu_map__nr(cpus);			\
+ 	     (idx)++, (cpu) = perf_cpu_map__cpu(cpus, idx))
+ 
++#define perf_cpu_map__for_each_cpu_skip_any(_cpu, idx, cpus)	\
++	for ((idx) = 0, (_cpu) = perf_cpu_map__cpu(cpus, idx);	\
++	     (idx) < perf_cpu_map__nr(cpus);			\
++	     (idx)++, (_cpu) = perf_cpu_map__cpu(cpus, idx))	\
++		if ((_cpu).cpu != -1)
++
+ #define perf_cpu_map__for_each_idx(idx, cpus)				\
+ 	for ((idx) = 0; (idx) < perf_cpu_map__nr(cpus); (idx)++)
+ 
+diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
+index ddaf38f92898f..30e57aae7f252 100644
+--- a/tools/perf/builtin-record.c
++++ b/tools/perf/builtin-record.c
+@@ -3531,9 +3531,7 @@ static int record__mmap_cpu_mask_init(struct mmap_cpu_mask *mask, struct perf_cp
+ 	if (cpu_map__is_dummy(cpus))
+ 		return 0;
+ 
+-	perf_cpu_map__for_each_cpu(cpu, idx, cpus) {
+-		if (cpu.cpu == -1)
+-			continue;
++	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
+ 		/* Return ENODEV is input cpu is greater than max cpu */
+ 		if ((unsigned long)cpu.cpu > mask->nbits)
+ 			return -ENODEV;
+-- 
+2.53.0
 
-Then read_kernel(), scan_function(), probe_sites(), sites[], the
-cookies and the "probe hits were lost" warning can go away.
-What is lost is the sync_core() check of patch 16 after a kernel thread.
-
-tlb_flush is defined on x86 only. Hence the "?" in SEC(). Turn autoload
-on for x86.
-
-/* switch_mm_irqs_off() wrote CR3. */
-SEC("?tp_btf/tlb_flush")
-int BPF_PROG(tlb_flush, int reason)
-{
-	struct cpu_state *state;
-	__u32 zero = 0;
-
-	if (reason != TLB_FLUSH_ON_TASK_SWITCH)
-		return 0;
-	state = bpf_map_lookup_elem(&cpu_state, &zero);
-	if (state)
-		state->owed = 0;
-	return 0;
-}
