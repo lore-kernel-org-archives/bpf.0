@@ -1,57 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366660;
-	b=k0kWvLGsRg13vGy9Nu2QQ8EiH1BQ9XasKJq2Gjz5T8SQxYJ1BJ3YRD1ONXliiuPfpkZB
-	 ON88hfTA5mQeS7OW9hmgE5YGyFUnRpoSOfjhrINqA73vHH3WjKrAim5XfvQqOzwQXFy6m
-	 W4TbJdNJjrfH+AjFnyPbJhBbG79U6tZpAWM6WzQ1xn5dnMvqvCzcRnt4Y02NVjdNRIGai
-	 8Jvq5m84MIQJ3c83751weCmLW9aUrlPYb6ErmSiG/3MpoUKqoPaJR+AZf1r/il1BuPIUU
-	 pcHGL0sWLndg7zEe8ks1k4s+e+qJfiabR+hXtWdodhwy7IxN5Iq5RAk7yqpw9b3k+Nw==
+	t=1796366711;
+	b=BnCTOm1IIFD2hY0FkCkmxefjNaJY8NT/biuIXZGmdop3T32YU1MqVqkQydPXWM/gv90a
+	 fEKYl1eP1Dk5MYjLgoYVjHrFq6MkSluL9Wghfx2wKeW5LMO8L7bk1AGSkNRmBMUrK/Bxt
+	 vz4VY13FiaK0PlYD/Mju/m6ILShXJ2jGU+UekyD9KUlFOte4W7S+XDYMepnoXcPD8uHnM
+	 l0a2f8GFdRMbtIVRGDso0mRGtLLocfvSNXjjnL307GNcuE79z9JZuX5E4b8MKBbCWp91+
+	 eZcAZKD1wRZBvJTWPcg91A7qdStLz8j8BM+HheuqLkQmAi+T1TXS0SD16OImLjLQEFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366660;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WoJfU0BH6oN4r4KEMH+Mb51M/OvhtmXe7v6HNfNe6PM=;
-	b=3/ONjU9aE2+5clYyWHq8zjS6ZWJ/vzgTqwUVHGvxbmxQhNTslEJUwIw32QBT65au/1Xc
-	 2RToLw6D4yfBQYoQDq49s1JVWVfrha21xBPGw6hPrZbADgCeVrD2NwxOgPH7K+VVLvVjj
-	 Q+C+UKapNUc3SGQAOTvcoHvgq+es51JPYLfIDHrO6um3/ynCEYeAehJhV4sE/jTfyA9sS
-	 KqvhtRjejL052zuDdlWP78fF4P+bcRvqRvgod7ZRDDMaJYCRqZhUVfXhxp5XJe1N9BRW1
-	 kP/l41++5jSd4un8qfteQMagmnVXMakEcn98Zqxl29+3T/vefZILHy1y0LAmNrJckZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366711;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=nCiJKUwftFMZmCkJHDo/7Vhd/AhVQfvMYdGYJR+djjs=;
+	b=U82qDsj56DPwu0rxzOnYDxJcnTVFeMhGkRbvpCd9lmoAaS59ffSPvQhRt/IK8TC2dVYZ
+	 lp5/Nd9j6wJPgLONW0Txo9PEH20nxeLURFqFSvqhA2dxnswNyWNnakzF0R8AcHx3nyCTw
+	 gOTQHGq0JSuWAp8ZEO5ljdTVhWGi2WZmU5lnBCadDw32NvKdBRCMXJcrWjBXVBCfKEkoD
+	 sQLbPeGpsBD2ASGIiQnxZk5QmsaaZWeGd4r1ZMNRrpyRYKVzxMTTwdTuurhGOsoGICR5G
+	 UCtSX75EAABdIE5Q8ilwoL0FUMCnF/De3apq1GYduCujnVH4ANNI6ByYcbD+C9HdIpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=1g4.org;
-	spf=pass smtp.mailfrom=1g4.org;
-	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=W4hJWDnj;
-	arc=none smtp.remote-ip=185.70.43.99
-Received: from mail-4399.protonmail.ch (mail-4399.protonmail.ch [185.70.43.99])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pvv2eQBu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7000B606A322;
-	Fri,  4 Dec 2026 06:44:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7000B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D659D606A322;
+	Fri,  4 Dec 2026 06:45:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=W4hJWDnj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
-	s=protonmail; t=1796366656; x=1796625856;
-	bh=WoJfU0BH6oN4r4KEMH+Mb51M/OvhtmXe7v6HNfNe6PM=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=W4hJWDnj67AoV8/EAgL1Z1DQmviMKrlVmWlfr0CqR/bqWe90k+LatQwhq8bR26oEf
-	 7ynlixz6MgZqXym4xwpNU7nqhI3DnvRjneWkSMHkiJW3jeRmFntV/F/rzsm8TULKpC
-	 lVtQ7Q1xnC/yNY4zUYcAWOIH1YvMGRl4jHzsAlJgMjpRFp02ZaWIxzwVkjPKmcKwnF
-	 gX8Vs+mwyl7qERYVBmj9k5MdjbI1PKLpK238s8RDnSayVZxhz9WJLKnj/vVLZbV46a
-	 y0x0dOxT0EyzglYBMskwCLQ8SMyklhgqdNwpM+rVxVIUtMaNEmQhysJHhHojFDxlGz
-	 +P+AgKrvG4xWQ==
-Date: Fri, 04 Dec 2026 06:44:11 +0000
-To: netdev@vger.kernel.org
-From: Paul Moses <p@1g4.org>
-Cc: bpf@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com, kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, martin.lau@kernel.org, kuifeng@meta.com, Paul Moses <p@1g4.org>, Alexei Starovoitov <ast@kernel.org>, stable@vger.kernel.org
-Subject: [PATCH net v2] tcp: Skip congestion control updates for the same instance
-Message-ID: <20261204064347.1236840-1-p@1g4.org>
-Feedback-ID: 8253658:user:proton
-X-Pm-Message-ID: fb6becf36b745345bee81921a57317d925947642
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pvv2eQBu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E41CF1F00897;
+	Fri,  4 Dec 2026 06:45:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796366711;
+	bh=nCiJKUwftFMZmCkJHDo/7Vhd/AhVQfvMYdGYJR+djjs=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=Pvv2eQBuRykktwvgB/Ye9X4/1D0Bh0iYD40P7VAY5bvGRSwL1wveiJkInbfS4mftM
+	 Ovx408q5TDqSM/9H5IkvfIMVn4S6D5Ga9IMOr1/eG4N/02MgNTm3dUyN+lcOIBQW9z
+	 /3Tw1KpjoUkhauPFP9YxUOJWkpjmrzbGj6r6RxBg70mTJ87pICxsrDPJb+RZwgXPU7
+	 rLmCCO4Keftwo7Z5dSd+shZx1j+Xakz9L3ATwdFFSNbL2p5oBZAbsX8tTxZiCFda4G
+	 VelP9RhhYcd7Dd8KCwk/O/zzdnbj1qCAM4gwtgwGzJxZ0a3lk9W4+evEDLC8KBozC8
+	 3ZsPFxhJFlvyg==
+Content-Type: multipart/mixed; boundary="===============1441812569693825970=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,139 +49,154 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Message-Id: <825d2b9ca8c1b6d1d38c0f2e67577bbdc0800209b03e67abe36f765252200399@mail.kernel.org>
+In-Reply-To: <20261204061110.1929596-2-rhkrqnwk98@gmail.com>
+References: <20261204061110.1929596-2-rhkrqnwk98@gmail.com>
+Subject: Re: [PATCH bpf v2 1/2] bpf, sockmap: Reject a ULP on a socket with a psock
+From: bot+bpf-ci@kernel.org
+To: rhkrqnwk98@gmail.com,bpf@vger.kernel.org,netdev@vger.kernel.org
+Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,martin.lau@linux.dev,john.fastabend@gmail.com,jakub@cloudflare.com,jiayuan.chen@linux.dev,sd@queasysnail.net,kuba@kernel.org,edumazet@kernel.org,ncardwell@google.com,kuniyu@google.com,pabeni@redhat.com,davem@davemloft.net,horms@kernel.org,willemb@google.com,eddyz87@gmail.com,memxor@gmail.com,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Fri,  4 Dec 2026 06:45:08 +0000 (UTC)
 
-bpf_struct_ops_map_link_update() invokes the subsystem update callback
-even when the link already uses the new map. For TCP congestion control,
-tcp_update_congestion_control() then adds and removes the same list
-entry, which can corrupt tcp_cong_list.
+--===============1441812569693825970==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Return success without changing the list when the old and new
-congestion control ops are identical.
+> bpf, sockmap: Reject a ULP on a socket with a psock
 
-Fixes: 8fb1a76a0f35 ("net: Update an existing TCP congestion control algori=
-thm.")
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Cc: stable@vger.kernel.org
-Signed-off-by: Paul Moses <p@1g4.org>
+TL;DR:
+- Publishing icsk_ulp_ops before init may let a listener clone of the mptcp
+  ULP hit a NULL pointer dereference in softirq
+- Fixes: tag looks wrong
+
+> diff --git a/net/ipv4/tcp_ulp.c b/net/ipv4/tcp_ulp.c
+> --- a/net/ipv4/tcp_ulp.c
+> +++ b/net/ipv4/tcp_ulp.c
+
+[ ... ]
+
+> @@ -147,11 +139,26 @@ static int __tcp_set_ulp(struct sock *sk, const struct tcp_ulp_ops *ulp_ops)
+>  	if (!ulp_ops->clone && sk->sk_state == TCP_LISTEN)
+>  		goto out_err;
+>  
+> -	err = ulp_ops->init(sk);
+> +	/* A ULP and a psock exclude each other. sk_psock_init() checks
+> +	 * icsk_ulp_ops and sets the psock under the same lock.
+> +	 */
+> +	err = -EBUSY;
+> +	write_lock_bh(&sk->sk_callback_lock);
+> +	rcu_read_lock();
+> +	if (!sk_psock(sk)) {
+> +		icsk->icsk_ulp_ops = ulp_ops;
+> +		err = 0;
+> +	}
+> +	rcu_read_unlock();
+> +	write_unlock_bh(&sk->sk_callback_lock);
+>  	if (err)
+>  		goto out_err;
+>  
+> -	icsk->icsk_ulp_ops = ulp_ops;
+> +	err = ulp_ops->init(sk);
+> +	if (err) {
+> +		icsk->icsk_ulp_ops = NULL;
+> +		goto out_err;
+> +	}
+>  	return 0;
+>  out_err:
+>  	module_put(ulp_ops->owner);
+
+Can a listener clone observe icsk_ulp_ops while icsk_ulp_data is still
+NULL here?  icsk_ulp_ops is now published before ulp_ops->init() runs, and
+it is cleared again if init fails.  Previously it was only stored after a
+successful init.
+
+The listener clone path runs in softirq without taking any lock on the
+listener:
+
+tcp_v4_rcv() (TCP_NEW_SYN_RECV)
+  tcp_check_req()
+    tcp_v4_syn_recv_sock()
+      tcp_create_openreq_child()
+        inet_csk_clone_lock()
+          sk_clone()   /* copies icsk_ulp_ops and icsk_ulp_data */
+            inet_clone_ulp():
+
+	if (!icsk->icsk_ulp_ops)
+		return;
+
+	icsk->icsk_ulp_ops->clone(req, newsk, priority);
+
+This looks reachable with the built-in "mptcp" ULP.  subflow_ulp_ops has
+.clone, so the "!ulp_ops->clone && sk->sk_state == TCP_LISTEN" check lets
+it through on a listening socket.  subflow_ulp_init() then fails with
+-EOPNOTSUPP because the socket is not a kernel socket:
+
+	if (!sk->sk_kern_sock)
+
+In the window before that failure, icsk_ulp_ops == &subflow_ulp_ops while
+icsk_ulp_data is NULL.  A connection that completes on that listener in
+the window gets a child with those values, and subflow_ulp_clone() runs:
+
+	struct mptcp_subflow_context *old_ctx = mptcp_subflow_ctx(newsk);   /* NULL */
+	if (!tcp_rsk(req)->is_mptcp || ...) {   /* is_mptcp = 0 from tcp_conn_request() */
+		subflow_ulp_fallback(newsk, old_ctx);
+
+mptcp_subflow_tcp_fallback() then dereferences ctx->tcp_state_change, which
+looks like a NULL pointer dereference in softirq context.
+
+A possible trigger is, on a CONFIG_MPTCP=y kernel, looping
+setsockopt(lfd, IPPROTO_TCP, TCP_ULP, "mptcp") on a userspace TCP listener
+while connecting to it.  The same clone happens for syncookie and TFO
+children, and write_unlock_bh() can run pending NET_RX softirqs on the same
+CPU inside the window.  Before this patch, a failed init never made the
+mptcp ops visible.
+
+The commit message explains why the ops must be set before ->init(), but
+other lockless readers of icsk_ulp_ops rely on a non-NULL ops implying an
+initialized ULP.  Would it work to refuse clone-capable ULPs on a listener
+before publishing, to publish under sk_callback_lock only after init and
+recheck for a psock there, or to make the clone path tolerate a NULL ctx?
+The later commit 343621ae291f in this series only updates selftests and
+does not address this.
+
+> bpf, sockmap: Reject a ULP on a socket with a psock
+>
+> A socket in a sockmap can't get TLS keys since commit 460e6486617c
+> ("tls: reject the combination of TLS and sockmap"), but it can still
+> get the TLS ULP. When the socket then leaves the map, sk_write_space
+> is not restored. If the map has an sk_skb program, sk_prot isn't
+> either, and close() spins in sock_map_close() forever.
+> Reject the ULP with -EBUSY on a socket with a psock. A BPF program can
+> add the socket to a sockmap without lock_sock(), so set icsk_ulp_ops
+> before ->init(), under sk_callback_lock and only if there is no psock.
+> sk_psock_init() checks for a ULP under the same lock.
+> Remove tls_update(), tcp_update_ulp() and the psock check in TLS,
+> which are now dead.
+> Fixes: e34a07c0ae39 ("sock: redo the psock vs ULP protection check")
+> Suggested-by: Alexei Starovoitov <ast@kernel.org>
+> Signed-off-by: Sechang Lim <rhkrqnwk98@gmail.com>
+
+The Fixes: tag points at e34a07c0ae39 ("sock: redo the psock vs ULP
+protection check"), but that commit added the inet_csk_has_ulp() check in
+sk_psock_init() for the ULP-then-psock order, plus a WARN_ON_ONCE in
+tls_update().
+
+The bug fixed here is the opposite order, where a socket already has a
+psock and then gets the TLS ULP via setsockopt(TCP_ULP).  Was that path
+introduced or changed by e34a07c0ae39?
+
+The commit message ties the problem to 460e6486617c ("tls: reject the
+combination of TLS and sockmap"), which also does not look like an obvious
+Fixes: target.  The tls_update() ctx branch appears to date to 95fa145479fb
+("bpf: sockmap/tls, close can race with map free").  Could the Fixes: tag
+be re-checked against the commit that introduced the psock-then-ULP
+restore problem?
+
+
 ---
-v2: Handle identical ops in tcp_update_congestion_control() instead of
-    skipping the update callback in generic BPF struct_ops code. (Alexei)
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-v1: https://lore.kernel.org/r/20261202053703.938201-1-p@1g4.org
----
-CAP_BPF/CAP_PERFMON required.
----
-list_del corruption, ffff000001e82a78->prev is LIST_POISON2 (dead0000000001=
-22)
-WARNING: lib/list_debug.c:61 at __list_del_entry_valid_or_report+0x100/0x15=
-4, CPU#1: fun2/47
-CPU: 1 UID: 1000 PID: 47 Comm: fun2 Not tainted 7.4.0-rc4 #1 PREEMPT=20
-Hardware name: linux,dummy-virt (DT)
-pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=3D--)
-pc : __list_del_entry_valid_or_report+0x100/0x154
-lr : __list_del_entry_valid_or_report+0xfc/0x154
-sp : ffff800080ef3cf0
-x29: ffff800080ef3cf0 x28: ffff0000011e6200 x27: 0000000000000000
-x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
-x23: 00000000020a0001 x22: dead000000000122 x21: dead000000000122
-x20: ffff800080c158c0 x19: ffff000001e82a78 x18: 0000000000000000
-x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
-x14: 000000000000009c x13: 0000000000000003 x12: ffff80003ee6e000
-x11: ffff0000bf9cc508 x10: 0000000000000001 x9 : ffff800080b86cd0
-x8 : 0000000100000001 x7 : 505f5453494c2073 x6 : 0000000000000029
-x5 : ffff800080c3bd8f x4 : 0000000000000000 x3 : ffff800080ef3988
-x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000000
-Call trace:
- __list_del_entry_valid_or_report+0x100/0x154 (P)
- tcp_unregister_congestion_control+0x24/0x5c
- bpf_tcp_ca_unreg+0xc/0x14
- bpf_struct_ops_map_link_dealloc+0x30/0x4c
- bpf_link_dealloc+0x34/0x40
- bpf_link_free+0xb0/0xbc
- bpf_link_put_direct+0x20/0x4c
- bpf_link_release+0x10/0x1c
- __fput+0x50/0x1cc
- fput_close_sync+0x38/0xec
- __arm64_sys_close+0x34/0x70
- do_el0_svc+0x88/0xcc
- el0_svc+0x20/0x54
- el0t_64_sync_handler+0x40/0xfc
- el0t_64_sync+0x154/0x158
-=20
- ...
-=20
-Unable to handle kernel NULL pointer dereference at virtual address 0000000=
-000000000
-Mem abort info:
-  ESR =3D 0x0000000086000006
-  EC =3D 0x21: IABT (current EL), IL =3D 32 bits
-  SET =3D 0, FnV =3D 0
-  EA =3D 0, S1PTW =3D 0
-  FSC =3D 0x06: level 2 translation fault
-user pgtable: 4k pages, 48-bit VAs, pgdp=3D00000000412cf000
-[0000000000000000] pgd=3D0800000041ec8403, p4d=3D0800000041ec8403, pud=3D08=
-00000041ec9403, pmd=3D0000000000000000
-Internal error: Oops: 0000000086000006 [#1]  SMP
-CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Tainted: G        W           7.4.0-rc=
-4 #1 PREEMPT=20
-Tainted: [W]=3DWARN
-Hardware name: linux,dummy-virt (DT)
-pstate: 20400005 (nzCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=3D--)
-pc : 0x0
-lr : tcp_enter_loss+0x16c/0x2dc
-sp : ffff800080cc3dc0
-x29: ffff800080cc3dc0 x28: ffff800080cc3eb8 x27: 0000000000000000
-x26: dead000000000122 x25: 000000000000001b x24: 0000000000000000
-x23: ffff0000012981c0 x22: ffff800080c95b00 x21: 0000000000000060
-x20: 0000000000000000 x19: ffff000001efd340 x18: 000000008cf6d33d
-x17: 000000009de3d1c8 x16: 0000000037b1d58d x15: 000000001f98cc76
-x14: 00000000fd3a0fac x13: 00000000b211991d x12: 00000000c73d125d
-x11: 000000009518c73b x10: 0000000000000007 x9 : ffff000001e82a00
-x8 : 0000000000000000 x7 : 00000000e1575f02 x6 : 00000000bde17e00
-x5 : 000000000d8e05e2 x4 : 0000000077937876 x3 : 0000000037f0c725
-x2 : 00000000863de794 x1 : ffff0000012981f0 x0 : ffff000001efd340
-Call trace:
- 0x0 (P)
- tcp_retransmit_timer+0x600/0x860
- tcp_write_timer_handler+0xf4/0x1e0
- tcp_write_timer+0x78/0x130
- call_timer_fn+0x20/0x80
- run_timer_softirq+0x290/0x2f4
- handle_softirqs+0x10c/0x250
- __do_softirq+0x10/0x18
- ____do_softirq+0xc/0x14
- call_on_irq_stack+0x30/0x4c
- do_softirq_own_stack+0x18/0x20
- irq_exit_rcu+0x40/0xc0
- el1_interrupt+0x3c/0x58
- el1h_64_irq_handler+0x14/0x1c
- el1h_64_irq+0x78/0x7c
- default_idle_call+0x20/0x28 (P)
- do_idle+0x5c/0xb4
- cpu_startup_entry+0x30/0x34
- secondary_start_kernel+0x128/0x148
- __secondary_switched+0x74/0x78
----
- net/ipv4/tcp_cong.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/net/ipv4/tcp_cong.c b/net/ipv4/tcp_cong.c
-index 0f99405a78b1..8249cf49c1f8 100644
---- a/net/ipv4/tcp_cong.c
-+++ b/net/ipv4/tcp_cong.c
-@@ -148,6 +148,9 @@ int tcp_update_congestion_control(struct tcp_congestion=
-_ops *ca, struct tcp_cong
- =09struct tcp_congestion_ops *existing;
- =09int ret =3D 0;
-=20
-+=09if (ca =3D=3D old_ca)
-+=09=09return 0;
-+
- =09ca->key =3D jhash(ca->name, sizeof(ca->name), strlen(ca->name));
-=20
- =09spin_lock(&tcp_cong_list_lock);
---=20
-2.56.0.lol.gf7de81456940
-
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47281082845
+--===============1441812569693825970==--
