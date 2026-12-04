@@ -1,97 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796348120;
-	b=Tti42hCovRqOchT+0WrcSfuuw3hZ0nvKRthAVls3rbjzbIqitMaIka9fWe/e+csk9jYd
-	 pH/DFMHQxdFjqzSqpW1tj9z9TWmW6RzRahcubIePvZwSbpF7c7h/59rFCyGmN9N8Sf8mB
-	 y8YxF0pyzSjj+Yy6FknG9+RzUV/AvM4lFn2dWzJQ5Ta0cOtNGNx0ZkXPgv1enCCt7DI3p
-	 6lKdb0pEUPRgG8LALLKQ3QEfH4DsweFocWCohvEnWZASQIeYpJmh3hBp57Eu9Ecnx7o9W
-	 UCqpsvC9SDEb3iSLh4hjcW7PuKZthMhCj6D3RUoOvslqgJi3XOcS+n/2+XWCi6eOprw==
+	t=1796351301;
+	b=Lk6UTbzTZKkZ3yDYNP0B9N/X5EU6HKvcI6vy+RVD9Iv0RlOch8CZGyiXI2My7WzAKrH0
+	 DVFpgf0t2SeimBaw2RVj7ymi3KHdBH+/vSGEqyKE4PUZBfzX5Wr1+NSg4g3AxeuQ1a9y1
+	 XuM7jcsOwROGIdGqDhRheXpDw4jSZP+TyQWntRU51F5F0zvCsOsoTqp3osfoIBWK+i1TW
+	 FpMxg8LUi6jdeSxy8+W9BwOHJfm9esg9YievBfQpnZCQhgSVzhEy/zTLBI4iiqP8Mo6Yf
+	 5aJlLiEgOkdt/xs7z5ZwkU27hJzjsXnTBV6FAdaUvzREk0cXhbztJ/fp5gE1zK5keTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796348120;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=I9Xt8kNogv83oPZ9n8rUbhY5STGzzYVcNbRTQlskmX4=;
-	b=NZx+DlTh1xnaB0EayePtsCtss1mh8lWFBfHvjv7HomnFONgrOToteUrZrm75BArCcqP6
-	 S0ibkyfPtIo57ee23mdeag200IWi0B8ib6GE4JYpRP/eO5mwDxaGZIA+E9qIQvG3e+IBW
-	 fxxl3AbaKuYDLC/2Xnrp/fHyXNVxEr+FfFYBF6aIKcyl6zXg1unTLOXajeltXzJpc3UnO
-	 5ltdrinERrpYLLtAkImQqILTpSpKGJT+39FiROq3q/diIBt641pPV2IrgJHP1BFO6h9K7
-	 Qem3A4eyT5/5FowY3FqpStdyyBXFj9XWHt0tQY69GYXE6qYIkf/eHHHpzEfvK8x5vRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351301;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=B2iw6l0hs9vi1yTgrvseq0o7b5tN3BDNrI9eraLPyww=;
+	b=QE6OZkWeojLzS+j84lIEs0fqiLhgUOxGcU30YKgLeoL8P1yuPgAtzj3LA2XUGLFFDkgJ
+	 h5ZioHbG78QcLepDYte8YuSn2acmDGNiLjTuuOVeVoPrctoBPQV9IecOiAjG6BQ1CkATx
+	 4dC5tKnqmm4BaOv5C8SFQ3WASHMVCeE8HwZSbfxuZx92fiuZPJY966gJbVh5EXNUmAhhP
+	 I6P3iCyC+6bH8E+MypsMAbDG8JMTD65Hg50xYWuoD2/B7wZUFLwv5KPaL85nZ9NPkaTnb
+	 VPtyedAkKtO9C3uliiPpTXrnUizqU7ZijfptJb4BkKTxyLNitnkYBdBoLJHGwAdKJkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cd3xQHFH;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nPod/d05";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7BFD606A322
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 01:35:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7BFD606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F438606A322;
+	Fri,  4 Dec 2026 02:28:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cd3xQHFH
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so228351a91.1
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 17:35:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796348119; x=1796952919; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=I9Xt8kNogv83oPZ9n8rUbhY5STGzzYVcNbRTQlskmX4=;
-        b=Cd3xQHFHMIteqYOPrF+FFsluD10ub1nLkB+I9uvsP+FuKQqd7zdl/uDCHeFiA7j6fS
-         5Mx7tT5LvxYnbaEGmFjibxvirdD7GxMKNPwXa8aqY2pC/DJFlyrb3/hWjIyXjCv5odM5
-         T8jl5CsACBJVor17wzMIUj059NuKj/5g8wV+by+cTYaH5bTyuKRJb49VKj82M9gxqK4n
-         /eioFQ6zkK7Zjjltf8fiZJJ9MqPC//Y3Jry9+DUL3ssNq1by8adFvcCDApiIPqsJj4cQ
-         kz2RNCDQcUwiDIOUSxjdfY5jj30xiWn3d1yq+USfMoFgmihBOYgP1sAYRIJFa2s7kwKP
-         K9EA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796348119; x=1796952919;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I9Xt8kNogv83oPZ9n8rUbhY5STGzzYVcNbRTQlskmX4=;
-        b=zGitJ6eEhrFH+nO5vzwVzxYyURDLbi2dKlXyVzqflMDIINmfOFLLeYJ1DJxHouBkan
-         nTw+slLlyRy0zWVTKSIuDDpZizMYseqJlGAvppaXxhAcvmhENmyCyI0hylBqmlijCGvO
-         7n9Ki8ISsRxY0nk3H+8O35PRGzSZIdycCfkHrFKhD85LhGOS5VXdMJJj8CPLdezXu7x8
-         6pSofj9pvO1J1n/ZNaMJWtYXWmMkPCcxERqXYpAZggHX9FMjt5cPMcGhgZ7ELs1QEuCc
-         yBY8vEWeL8hg/ABWPArJ2F80n2ACoquirVcYUZdueptT/HkRc3Es+1p7V2Wc2P5RTkNO
-         lAxw==
-X-Forwarded-Encrypted: i=1; AL+hErF6CuAumYjo49FEj5o7zuk66IJmgUa5SKea3HSBmzyeX02Bd11CRJh0FK1V44X0fFpYcTA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Jzi9m+jfw0Y7yUvg8qEgWw5PXqDO0yAVqusRO4BXtJgVTOpDy
-	0S3AOkHYQpvPjZ0G6W3pdKrZUmRDZRMa0CkQbpp3s+VPQm5+NXIXlyTA
-X-Gm-Gg: AZFdTZdpdTIcP5ZJ7Np+sG8C49/KIKo+nVx9D8C3Q5mte0Y1U4gQiDRmgocvMVGMS1u
-	5+QCv7OZM00k4JBI41DssqnJ9OUnEJnaxkZ5qXdHq0iqxabh4xcgrGXpsw5MBfC04bgpGn/wgU0
-	NUACB3X81oRNP5rkJGpXIRgjJFZWRfbpULO7xU+VxWIUolqBYgGDLxI1EufalPqqWagbM5iqSck
-	wjB3Qj/3mh7SEizE33Ci6g3heG7+9rHrYCfYsPM0VMeD6T4fDFh9NCn6RqYzAyMarltQCc/rQrx
-	P/SuoEX91UVfK8i2769RN7QlFbaL+VXi75xBPBSOq2cEFe4cm52OFWoaOcZTu38PpMI4cEXgJRj
-	fsRKCFmyqDhz6SYYRoppezYGqop1i5zqLaF+Vr49cnvO5ffHnWVfG3Wu21pCLYH5OhDMwyLSsmy
-	TmIFrcog+mqfSfekxtzIsdXShK5t3TTi1TFErxt8HT12je5R4bgAHEkhRZw0H0QD/ca5nsk/0Gq
-	4r9oXUiv7oe7XuIWDKGMcG4Fa8nFmSezdzkac0ZYHnbZg2ZwX7PQYcjzT7j0lhK+xP8MvsVXrOD
-	/EgxoosTYK8lVnB1vgI8dh1lzQUosHrCYfFgzzUhB7rAYHpoW5Whu7t04n+TerU0Vy0kFg2s0LA
-	lHPbO5nlyeJC9gIUr6U0FwJtXSqjjA/iz8f4=
-X-Received: by 2002:a17:90a:e7c6:b0:3ac:7556:8eda with SMTP id 98e67ed59e1d1-3b5e0622a1dmr295341a91.26.1796348118809;
-        Thu, 03 Dec 2026 17:35:18 -0800 (PST)
-Received: from localhost ([153.61.198.248])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5de13b15csm535984a91.0.2026.12.03.17.35.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 17:35:18 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 01:35:17 +0000
-Message-Id: <DNBK9GX56BRZ.16TYM14YSNPSF@gmail.com>
-Cc: "Mykyta Yatsenko" <mykyta.yatsenko5@gmail.com>, <andrii@kernel.org>,
- <bpf@vger.kernel.org>, <yatsenko@meta.com>
-Subject: Re: [PATCH] bpf: Mix the seed into 8-byte resizable hashtab keys
- before folding
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Hao Peng" <flyingpenghao@gmail.com>
-In-Reply-To: <CAPm50aK9vG0dzsn4J-LeC5BFt2d5R_Yy=wnwgnwZqpTUaa2ckA@mail.gmail.com>
-References: <20261130140332.80373-1-flyingpeng@tencent.com> <DN92K6ZOESRF.3F4B146XQP25R@gmail.com> <CAPm50aKE55mmQ6wmaJVcJxY-e+TK1N9p9CEwFu==aadr-NnKsw@mail.gmail.com> <cd92450a-b149-425e-b4f6-397c1d0479e4@gmail.com> <DNASSOF0GVMD.AAPF3FCZ8AHQ@gmail.com> <CAPm50aK9vG0dzsn4J-LeC5BFt2d5R_Yy=wnwgnwZqpTUaa2ckA@mail.gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPod/d05
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D160F1F000C2;
+	Fri,  4 Dec 2026 02:28:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796351301;
+	bh=B2iw6l0hs9vi1yTgrvseq0o7b5tN3BDNrI9eraLPyww=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=nPod/d05FCZrT7yrLhtgkINU8oMPlAOD0k4/XRLIf/6SWH6FkBD7RwNSgjdBvxkTi
+	 biVOKPZKNycax4WbpdH4Lnc1Jsbiry2t2jSIIewsEhuLOjGvFfldud3l4IEdwh2Nl5
+	 N6t2INrDdKCpGOXcu+LukD/tkktRc9svLlTUUtl5dReIM8UB7KA705e1j0D7GvynkJ
+	 JsQGEMf2nw/7+NoWyNawdM2f4+gpRK3hmR/wRcoGQQqqtlHoyuEEQxwhMy6Vq3yyPp
+	 zo/5MwNUm4C09E6Hv31Y2EyIsv3We3Mx7MbbR5QBUReGnmgJLAu9Y7FZ3DJ3eybZdg
+	 Znij/7YpUEAlg==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: song@kernel.org
+Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+Date: Fri, 04 Dec 2026 11:28:12 +0900
+Message-ID: <undine-1796351292985256604-4bff1b4983af2813@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
+References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local> <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local> <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -101,57 +58,82 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 05:11 PM Hao Peng <flyingpenghao@gmail.com> wrote:
->   │ keys max nr   │ fold.     │ gr (new)   │ gr vs fold     │
+Hi Song,
 
->   │ seq 1M 750K│ 82.4    │ 20.1         │ −75.7%        │
->   ├──────── ┼─────┼──────┼─────────┤
->   │ seq 1M 1M    │ 79.1   │ 18.2         │ −77.0%        │
+On Wed, 2 Dec 2026 22:49:34 -0800, Song Liu <song@kernel.org> wrote:
+> On Wed, Dec 2, 2026 at 6:33 PM Masami Hiramatsu (Google)
+> <mhiramat@kernel.org> wrote:
+[...]
+> > As David mentioned, depends on the optimization level, normal
+> > "static" functions can be inlined silently. Maybe what Song need is
+> > a config option to set "-fno-inline". :(
+>
+> Static functions being inlined silently is not an issue for livepatch.
+> The binary diff algorithm will figure out which function(s) really need
+> livepatching.
+>
+> The issue is "inline annotation" plus "not inlined" (compiler decision)
+> means not livepatch-able. The proposed fix is to make inline
+> annotation does NOT automatically include "notrace".
+>
+> Does this make sense?
 
-Same as jhash. gr scatters sequential keys over buckets[] too.
+Yes, I understand the livepatch issue you are describing: when a function
+is marked `inline` without `__always_inline` and the compiler generates
+an instance, the implicit `notrace` on `inline` prevents ftrace (and
+thus ftrace-based livepatching) from patching that copy, so you have to
+convert it to `__always_inline` or drop `inline` for such cases.
 
->   │ rand 1K 750  │ 53.6   │ 47.8         │ −10.8%        │
->   ├────────┼─────┼──────┼─────────┤
->   │ rand 1K 1K   │ 61.6    │ 53.5         │ −13.2%        │
->   ├─────────┼────┼──────┼─────────┤
->   │ rand 1M 750K │ 20.2  │ 18.7         │ −7.8%         │
->   ├─────────┼────┼──────┼─────────┤
->   │ rand 1M 1M   │ 19.4   │ 18.3         │ −5.3%         │
+My concern is that modifying inline macros globally could lead to the
+exclusion of inline function calls, including those within the internal
+execution paths of ftrace and call-graph tracing, from tracing (via
+`notrace`), thus there is a risk of the loss of protection against
+recursive calls.
 
-That's about half of the jhash cost.
+-----
+For example, `tracing_gen_ctx()` / `tracing_gen_ctx_flags()` (called in
+`function_test_events_call()` before `preempt_disable_notrace()` and the
+recursion counter check) call `arch_local_save_flags()` and
+`arch_irqs_disabled_flags()`, `trace_test_and_set_recursion()` reads
+`current` via `current_thread_info()` before setting
+`current->trace_recursion`, and `is_kernel_text()` (called by
+`core_kernel_text()` in MIPS `prepare_ftrace_return()` before
+`function_graph_enter()`) calls `in_gate_area_no_mm()`. Across
+architectures without an objtool-like static check for `notrace`, any
+remaining or future plain `static inline` helper on those paths can
+break silently.
+-----
 
-Pls rerun the table with the diff below.
+Also, regarding your earlier question about `__switch_to()`:
 
-diff --git a/kernel/bpf/hashtab.c b/kernel/bpf/hashtab.c
-index b849110..d882de5 100644
---- a/kernel/bpf/hashtab.c
-+++ b/kernel/bpf/hashtab.c
-@@ -4,6 +4,7 @@
-  */
- #include <linux/bpf.h>
- #include <linux/btf.h>
-+#include <linux/hash.h>
- #include <linux/jhash.h>
- #include <linux/filter.h>
- #include <linux/rculist_nulls.h>
-@@ -3025,11 +3026,18 @@ static __always_inline int rhtab_key_cmp_long(struct rhashtable_compare_arg *arg
- 	return key1 != *(const unsigned long *)key2->data;
- }
- 
-+/*
-+ * rht_bucket_index() takes the low bits of the hash, so fold the top bits of
-+ * the product into them. The low 3 bits of the key keep 8 sequential keys in
-+ * one cache line of buckets.
-+ */
- static __always_inline u32 rhtab_hashfn_long(const void *data, u32 len, u32 seed)
- {
- 	u64 k = *(const unsigned long *)data;
-+	u64 x = (k >> 3) ^ seed;
- 
--	return (u32)(k ^ (k >> 32)) ^ seed;
-+	x = (x ^ (x >> 33)) * GOLDEN_RATIO_64;
-+	return (x >> 32) ^ (x >> 48) ^ (k & 7);
- }
- 
- static const struct rhashtable_params rhtab_params_long = {
+> Hmm.. Do we really have the protection today? For example, on x86,
+> __switch_to is marked with __notrace_funcgraph. But __switch_to
+> calls switch_to_extra, which calls __switch_to_xtra, and __switch_to_xtra
+> is actually traceable.  Is this a problem?
+
+That is actually fine, because __notrace_funcgraph on __switch_to()
+is specifically for function_graph's current->ret_stack tracking across
+the current task switch, not general ftrace recursion.
+
+In __switch_to(), raw_cpu_write(current_task, next_p) updates `current`:
+if __switch_to() itself were graph-traced, entry would push the return
+address onto prev_p->ret_stack while return would pop from
+next_p->ret_stack. On the other hand, switch_to_extra() is called after
+current_task has already switched to next_p, so `current` remains
+next_p across both entry and exit of __switch_to_xtra().
+This consistency is important for function graph tracer.
+
+On the other hand, if notrace is removed from inline macro without static
+verification, an un-inlined "inline" helper called from notrace or
+ftrace pre-recursion paths has no such safeguard. That is why I believe
+we need compile-time validation (similar to noinstr checks) before
+changing inline globally.
+
+Thanks,
+
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
