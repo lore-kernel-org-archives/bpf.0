@@ -1,57 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376615;
-	b=qBsDfmCe/ZYqS4ERHdotATxIavc7IAnb6o+JVdvqOUAlUpG3nDuiGI4n8NWebZLOOzXH
-	 5TgreLzMxWkdH4JXVrMod/wrx+iCdoHetMO2SRmTeySm1wf10MP11tVv0KUtPdMVJ4FNL
-	 VfbejWPUTr8W9f/X02NFJPPivbyAm6y0oPj2phxCdKRNIkHflAtW15/V9LvsnChidgrFj
-	 lzkA4X6LDQdG9L6PJ2lHjaGDC8hBUjymSYyEvkmPaVHNbA4TOGkcStHqgju1ffNDJDQti
-	 PiGqkePsYFoNI7/WlyqcCeqM9wClOxhYEI2Waad9IkIlAlXGLSDaOtXpVAqCKpHTnLg==
+	t=1796376628;
+	b=h6c0QWDNvzVqaOS+X/76Seu33evOOgPG5Jwy9cW0m87KA7WBK9vsGXfV6Fx6XTwr0Uez
+	 6j35VAcsORJ3yy1sGDir1wUS5SNgWjEAe6nCR1XpmcITkDLiqGP71JPriw59CpqYfrPIo
+	 OCUY5mepjp7JG+otcLhlUgN5Lvl4JTCtmXS23Efn8hrWmSp65ubvKGKewrsWbxCRpWJzW
+	 zh95Ee4ivbePUDvvDXlFL1yuZhZvl1D89KoypyYxAiwzsAhJRZnthfXzjXUyxOjznKPyF
+	 ENIq3afiVwqiB2+naoSo5lMR4yDAAY2MsVdwaMu9Ewtpt/XbvjL7S0a0WmBDX9d7yUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376615;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=fvOVkZVauSE1IRY0o3YC7SITZtrRy4R5EZ9OuI7mu3E=;
-	b=ufvnqlK7ov/DCDsZK+jeHa0hGp2ZjqCSVGhsv+SIAs/OjqKWO9TlS3k9BmuGTSTbHraG
-	 Eox4vAVcR4mmALTzEXv5wzwfBvfwEPB0cfzuLCVUAj9NNuCCYbVsa1Xf8eg+6tsYPeMrR
-	 hS6rprqFm15eeQpur/IER8HyRRWPydey0MmuS/T3uvkODZ/TFqQhHma8L0/TEZZBQ4vP6
-	 /z21S2GOWS686/UcaeRLmDzGfnlGY4avr/m/el64C1sqSzzWArR2wkE12YcvioRhkZxvD
-	 M9owV8zk32IXvQin3YaZUBuOksqz++7GYef+Axqw+7KIvTFVxS9xVXG3oq736Beyehg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376628;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=A3EPZWnjZl5eZ/rSxc0dtZRtl9iLfpoGhOSXj+YDK/Q=;
+	b=nEtYMyCgYCtVqoyaP9kzB+2LoL5CzUdbTefLvilKpjarKyXsWEz/k9ET2Suq1si2NtBf
+	 zUAUGkhRbP7YrA40dBO9j+ZULDR0ujWefMzb6n2jnDVqz17l8Aft+T68sT0WoiV5uB187
+	 WydOTMUJ5Ef9x2oQu6hhWuwGncnR+PDNQ2hhOXrQckrXGaBw2QwARN3C0TdTvx+tl+2Ln
+	 7dL1uDlr3CgtWKhCnarAVkCcaP0XSiD+Vr6eY65i64DSdfgQYYvSklArRVmEIoPZg1IgL
+	 dDE3AB9pLM6OVIOA9G0tzrlzIu1k+eE+piMhe4xvj34N55MHquATukVXEFoHcIUFLAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j03QcKIo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bJbGSsNl;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JAM+dN10;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F625606A32C
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 09:30:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF119606A322
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 09:30:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF119606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j03QcKIo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A420F1F000CE;
-	Fri,  4 Dec 2026 09:30:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796376614;
-	bh=fvOVkZVauSE1IRY0o3YC7SITZtrRy4R5EZ9OuI7mu3E=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=j03QcKIoKm6mHnPCQULFViUxisr04hXXEKEbfngQ9BAK0ZNYiRZR5lSuhYO+n+9Td
-	 PcNPKew2sy7RO/BOFjkvqCj259qI8x2ijFWn6dt0dfrmWvGLpW3fyNPwJxnkfPL8HD
-	 4nlj1Nzwd+3zcLDeyzwDdMHwsDKRBQCQSBRq/bVIT3S0ZSjpuHpq+NzHiClS2OK81p
-	 RyIU5tNUpAs877SKwwbSHrIsGqU5Z2Az6Sz8Xvhf6sVhGgrj522WxQ2o/A9/L9JZvd
-	 c329kWm6ClkQiVXao1m7S4cJsY1DWXcMtfWf8CoZOat8EacvyIoDPoEzvhegjGafPh
-	 s52SqK7K81VVw==
-Message-ID: <sashiko-outbox-249506@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 04/10] riscv: implement preemptible this_cpu read
- and write operations
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yunhui Cui" <cuiyunhui@bytedance.com>, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, nick.desaulniers+lkml@gmail.com, 
- morbo@google.com, justinstitt@google.com, qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
-In-Reply-To: <20261204085859.42277-5-cuiyunhui@bytedance.com>
-References: <20261204085859.42277-1-cuiyunhui@bytedance.com>
- <20261204085859.42277-5-cuiyunhui@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 09:30:12 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bJbGSsNl;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JAM+dN10
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796376626;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=A3EPZWnjZl5eZ/rSxc0dtZRtl9iLfpoGhOSXj+YDK/Q=;
+	b=bJbGSsNlR9Dck+cHkk6BPiAkPrjrjypmiA1CafBfNxc7fr/a0sGOwejvM6j6GwRh4CIsx2
+	evJDNGCNtv4Yr1EUX4BfzyIdFRHnj2U1FoghoOXBqFow1C2eyr54tzMKWTpaSOs4vPSbon
+	rjHIN/bZ8w/DV3EY9l7+8OF1nLOE2uU=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-297-ok3jk7vOMgWkXTp7FLSQaA-1; Fri, 4 Dec 2026 09:30:25 +0000
+X-MC-Unique: ok3jk7vOMgWkXTp7FLSQaA-1
+X-Mimecast-MFC-AGG-ID: ok3jk7vOMgWkXTp7FLSQaA_1796376624
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4cdb04d7ecaso548960f8f.1
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 01:30:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796376624; x=1796981424; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=A3EPZWnjZl5eZ/rSxc0dtZRtl9iLfpoGhOSXj+YDK/Q=;
+        b=JAM+dN10Lp+lhBA+P0G5Asw9pbkBO32QC3F1GLtOz71URYSwu+vj0ej263FK4AlWCV
+         7SpqM59RonWELAjaNYAvTFsnWpV+LJJAjcfkA01fw//W8VnGGjH6YA2hEAaHnyUdcq56
+         w6NyR9Yba+1K7z4AwF1I/nzPI/Zkx5xq9RbKzRKoHj3nWAK1WM2uDPZEe2VN5MAW3R9Y
+         LUk9anPtGt4JQ9i1Fgw2rVkNM6k/mW72fLwHFQe6zrrrgZoAFFs2nqIJiRvOalG8/BLb
+         9fcX+/7n34/U5Dvh6MaqHVRWqwskzykuxmqKDfMH0UN9QfNMamp2mCsShY8hLmhnK65W
+         V+eQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796376624; x=1796981424;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=A3EPZWnjZl5eZ/rSxc0dtZRtl9iLfpoGhOSXj+YDK/Q=;
+        b=IrlVGDls0AJZYPd+/CuSvzv3AVLT6NIoN8+ikgxTRIQyo8XA9xIzBXNwweNQ0PQLtf
+         rd2uZsKme7HfVClgMI1bKI7mXv0V2SBpdSw4YesQGiRsh1Yc9E7lQ0OERBZk/PBUPDoA
+         Cp68ZC0/l7yOt8a+jAJuWZ/lzAwWUcOXGm7bJ73z5TWvA39Ab0EkyFg/xWvuaBdm++FI
+         309QtrYNXIM4FEWWnCOiqovwN1S3o2b/HNSFP695w7xLFaQ9Cn8fJbVGNW9NWe0if0xb
+         nhcCGun8csML7tXDg7Twu9QqoxlbenC84d53jlVXeGCWcOnXOCCaopDDH3Ouxv0IpPYL
+         kIPg==
+X-Forwarded-Encrypted: i=1; AL+hErHjPonYezaBgoD/trdQ0TZEHQXXonKqwfxeG0EINC85kcFyOd7QJmTYdvr/bFrLhijvTKM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8TP6CZEomP+nGSkPQ1PofPEAA8GQU3K9UWbUokzUAnCcQ10L4w
+	nA5FE6C0Ls65P1/NqeE9vpzlYP3v07ZKlwLXr6bGj4NosZXXVMFC9+8awRVgEzRAZR+Zv+rzN8h
+	I/pb3kxYCopZkbKDOzD0NEl97up4BOr+AprF/6nQlP6DFMYsq566txw==
+X-Gm-Gg: AZFdTZdT3FSkU8D+DO6O/aNg3lVmIo0yU8kZ6d+QDG57sFRsdoxECS9ZDk8Pmo70rZF
+	YGUG8jfjyEfaDOw1y/yopwYmOeY0A8pgHrsnq1o7nmpMj5uI9GbiNFvEFzQVt7pm8WtknffHoXS
+	GIuRZr5lvsYUb3OlPnJassMlz+amJmRM0trcwBo5fgR7q0P3Z/PfrF7rwjwl2WCX6ptsZ3owDZa
+	pCcGmJPg2w7kl3UU84AShSziswcap29tDFcWTC9OYv4CrRcCZmkFlxV2UvwT4azMiQixCXxQe7o
+	/F7wHVpxbkUB4HcsTRYFN9cGuNNx/lgBrG/LbBx8dg2fuaPIkQ4fwrRPow61lsvrycnZfcpxKhW
+	yKhqVuA3o1BaEpvwE2jhbnEfNJwRrk9uk8G9wDX+1eg==
+X-Received: by 2002:adf:e403:0:b0:48d:f464:6989 with SMTP id ffacd0b85a97d-4d1ea1d5a47mr1921084f8f.27.1796376623657;
+        Fri, 04 Dec 2026 01:30:23 -0800 (PST)
+X-Received: by 2002:adf:e403:0:b0:48d:f464:6989 with SMTP id ffacd0b85a97d-4d1ea1d5a47mr1921035f8f.27.1796376623091;
+        Fri, 04 Dec 2026 01:30:23 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8ac3sm3978987f8f.13.2026.12.04.01.30.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 01:30:22 -0800 (PST)
+Date: Fri, 4 Dec 2026 04:30:19 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Andrii Nakryiko <andrii@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>, bpf@vger.kernel.org
+Subject: Re: [PATCH] bpf: ringbuf: add wakeup coalescing
+Message-ID: <20261204042919-mutt-send-email-mst@kernel.org>
+References: <DN9T701R1EG3.2P5CO3XIJLEQ5@gmail.com>
+ <20261201192254-mutt-send-email-mst@kernel.org>
+ <DN9U4ZGYM9RU.1E1JG2E31R76O@gmail.com>
+ <20261201195613-mutt-send-email-mst@kernel.org>
+ <DN9UONU9XA39.1482A0DDDYWDR@gmail.com>
+ <20261202020853-mutt-send-email-mst@kernel.org>
+ <DNASS50ALPB1.1MW0MMZFIKO4L@gmail.com>
+ <20261203014921-mutt-send-email-mst@kernel.org>
+ <DNBN9K27PMWZ.9QKBB7PQ9HXY@gmail.com>
+ <20261204024719-mutt-send-email-mst@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,107 +128,34 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204024719-mutt-send-email-mst@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] riscv: thread_info.pcpu_gprs splits cachelines and
-  false-shares task_struct
---
+On Fri, Dec 04, 2026 at 02:55:00AM -0500, Michael S. Tsirkin wrote:
+> On Fri, Dec 04, 2026 at 03:56:28AM +0000, Alexei Starovoitov wrote:
+> > On Thu Dec 3, 2026 at 7:00 AM UTC, Michael S. Tsirkin wrote:
+> > >
+> > > I think I will just have to carry an out of tree patch for now.  It's a
+> > > bit of a hassle but hey.
+> > 
+> > With that attitude don't bother sending any more bpf patches.
+> > 
+> 
+> Apologies if I caused offence, and thank you for the suggestions
+> at optimizing the monitoring program. I intend to forward them
+> to the vendor.
+> 
+> I merely meant that until that program is optimized, and given a kernel
+> change does not appear to be of a general interest, installing an out of
+> tree patch or living with bad battery life on this laptop seem to be the
+> only two options left.
 
-commit 5e93938dbc3ac09b6f67a5c4d569de78c4baf9e3
-Author: Yunhui Cui <cuiyunhui@bytedance.com>
+... unless I'm fine with records being lost periodically.
 
-riscv: implement preemptible this_cpu read and write operations
+And needless to say, should you have other suggestions, I'm all ears.
 
-This commit implements preemptible this_cpu_read() and this_cpu_write()
-operations for RISC-V using the recoverable per-CPU address sequence.
-
-> diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/per=
-cpu.h
-> index 6fc4cfd6b679e..d46a32c78c5dc 100644
-> --- a/arch/riscv/include/asm/percpu.h
-> +++ b/arch/riscv/include/asm/percpu.h
-> @@ -178,7 +178,73 @@ __percpu_##name##_amo_case_##sz(void __percpu *pcp, =
-unsigned long val)	\
->  	(__force TYPEOF_UNQUAL(*__pcp_ptr))op(__pcp_ptr, ##args);	\
->  })
-> =20
-> +#define PERCPU_RW_OPS(load, store, sz)					\
-> +static __always_inline unsigned long					\
-> +__percpu_read_##sz(const void __percpu *pcp)				\
-> +{									\
-> +	__PCPU_OP_CONTEXT();						\
-> +	unsigned long val;						\
-> +									\
-> +	asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)	\
-> +		load " %[val], 0(%[addr])\n"				\
-> +		__PCPU_GPRS_END(gprs)					\
-> +		: [gprs] "=3Dm" (__ti->pcpu_gprs),			\
-> +		  [off] "=3D&r" (__off), [addr] "=3D&r" (__addr),		\
-> +		  [val] "=3D&r" (val)					\
-> +		: [pcpu_offset] "m" (__ti->pcpu_offset),		\
-> +		  [pcp] "r" (pcp)					\
-> +		: "memory");						\
-> +									\
-> +	return (u##sz)val;						\
-> +}									\
-> +									\
-> +static __always_inline void __percpu_write_##sz(void __percpu *pcp,	\
-> +				       unsigned long val)		\
-> +{									\
-> +	__PCPU_OP_CONTEXT();						\
-> +									\
-> +	asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)	\
-> +		store " %[val], 0(%[addr])\n"				\
-> +		__PCPU_GPRS_END(gprs)					\
-> +		: [gprs] "=3Dm" (__ti->pcpu_gprs),			\
-> +		  [off] "=3D&r" (__off), [addr] "=3D&r" (__addr)		\
-> +		: [pcpu_offset] "m" (__ti->pcpu_offset),		\
-> +		  [pcp] "r" (pcp), [val] "r" ((u##sz)val)		\
-> +		: "memory");						\
-> +}
-
-[Severity: Medium]
-Does accessing __ti->pcpu_offset and __ti->pcpu_gprs on every this_cpu_read=
-()
-and this_cpu_write() split the per-CPU hot path across two cachelines and
-false-share with task_struct?
-
-On 64-bit RISC-V SMP (64-byte L1 cachelines), struct thread_info sits at
-offset 0 of struct task_struct, with pcpu_offset at offset 40 (cacheline 0)
-and pcpu_gprs at the end of struct thread_info (offset 72 or higher, in
-cacheline 1):
-
-arch/riscv/include/asm/thread_info.h:struct thread_info {
-    ...
-#ifdef CONFIG_SMP
-	unsigned long		pcpu_offset;
-#endif
-#ifdef CONFIG_SHADOW_CALL_STACK
-	void			*scs_base;
-	void			*scs_sp;
-#endif
-#ifdef CONFIG_64BIT
-	unsigned long		a0, a1, a2;
-#endif
-#ifdef CONFIG_RISCV_USER_CFI
-	struct cfi_state	user_cfi_state;
-#endif
-#ifdef CONFIG_SMP
-	unsigned short		pcpu_gprs;
-#endif
-};
-
-Cacheline 1 of task_struct also holds remote-accessed scheduler fields such
-as __state, saved_state, stack, usage, flags, on_cpu, on_rq, and wake_entry.
-Hot callers like mod_zone_state() invoke this_cpu_read() on every page
-allocation or free, dirtying cacheline 1 twice per access and causing
-cacheline bounces when remote CPUs wake or reference-count the running task.
-
-Moving pcpu_gprs next to pcpu_offset in struct thread_info (before a0/a1/a2
-and the optional shadow call stack and CFI fields) would keep both per-CPU
-fields in cacheline 0 and separate from remote-accessed task_struct fields.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204085859.4227=
-7-1-cuiyunhui@bytedance.com?part=3D4
+Thanks,
+-- 
+MST
