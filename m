@@ -1,116 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365759;
-	b=ivMP8MkJ2YcsTd5HbEB2DWW7MiqktmHbKSCzfEYWasFpRYL6OJLGD7ShtvP916w2L6jt
-	 pI8KeamxhaKOxX4F3PJ0DGUCaQUA4lSE8OnhsNsDRRCdlboNmq4U/CTgoiPhuscPeVajt
-	 MiepiGgodDvkl0AvI/VHAagQ4dNpYARzGt3QlV9fBRw0sFpE0dlokyfoxxAbgj6kgLyWT
-	 ikLsAVvqXVhR+lkJt4uO8mqjPYDi7qFlWf5eEDNW5jrHX9fSQDbzYX/Cryak2pQXI5Js8
-	 mwYB2zR66T53Uo/R4WJ+dmz3TMIuc1pppfUt0OyvwVgYTrT+NZeH62Wmllak8ezPf/A==
+	t=1796365788;
+	b=21vvWw+L9oVN1S7LzWuLseT53azlZq6mPJ9za4oa85/HNQjvhEbGvnYwzmNNTTjbFPD2
+	 hoW+12KMw44HENrGKDTB1IYL8uf+wUvtx9nNqGAHk8d3lg8Y7AS+9xBRLkszDiwy5bs4m
+	 wfjwCcPSHNTBS3odf3CObBUmk5ozl6jE6yDiqlB2FtGnstwrzTh+mmtvtA7WG6vPt8j3Q
+	 ZZAx3LMhGTJvcUpAUq2UW8SN1zBB70zRYs/0JZuArDNHAc4aQ4uJR2k43dYJOT1w+RkYy
+	 UAXsUe+Hpz5JiZVUBwkes7beAwGCWeF2eZkqbue0cCTDhDMiWSvbPQisOOw9Ot6CaUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365759;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vyvooAG8bEPptQqwokU9ZoWaTZr2IOMX9Psd0cbAPWo=;
-	b=jC6btA7oayyu1rbWNXFCVxJ4HLypsM/N0ntEdCPDqg1DPK9VcN0/jbUZrnI1+f6hKSXs
-	 aL3m9NeOdC0oyC31o3Nr94mT9fCYHPiV3Sw/xBAAmXu+5OLIKyY2YMs9j4CKMV5ywErwr
-	 M8XJyLLbPIPB6RRftwsHtk6cZ2w/p7L+uPxbQ8Bh18R4Ihh2kP8GyCMGerz71m734m7OP
-	 g7lyZmrS3Rvj0/bZkJrdzfv9mk2+ftHfjoO+OxE/p3IE12DB1Fw6+J6dOkVkihH+eLZcl
-	 dWYU74jXHL1GPgm1Bb383qstmvHEwJatDLhY1QzveWyDbetmXafa4GBsngvgT12HIGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365788;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=I0rZFnYjazkkLxEzIdFFIQ+InYe1NqODolhUlpGcdLM=;
+	b=4aqNgimazzykVq0xbxnjgWrtcMXdV4esZax8LZj40N5Nt032bGWiRWtHq9YAJ8XfI9fZ
+	 Q6wQqPg9H+vR9cHd5hFLkBHome78ZFk/ecQaSg7Hm5lPy9LauhD0bmDyIa0YwYLP6aW21
+	 7UmNNHYtej/7cCfhGHpAFBsRmXpnaY/W1cl4MvtunFYC1aiAQ1CJCPHJHcpTsgmYeLwOK
+	 2QfYUtScfm8f6krkSIwQheqTbBG5iZgd9ZNcKoANdfjP9rlBcS2AfFXuXDHjw5X0vBpDP
+	 Vw5ihk0dzHHvYALurzA78h9IxQSpkKiDrnLKDhGiOtqlb6unw5pZ1f9by8JnCXf5OVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x5NSPuzf;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hv4G+DWQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76383606A32C
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 06:29:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76383606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07FDA606A322
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 06:29:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x5NSPuzf
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5df1f13so337856c88.0
-        for <bpf@vger.kernel.org>; Thu, 03 Dec 2026 22:29:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796365758; x=1796970558; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vyvooAG8bEPptQqwokU9ZoWaTZr2IOMX9Psd0cbAPWo=;
-        b=x5NSPuzfBGDeguZwDGmI1AHLIjHSQOU3lPrh2VAR3iuuq+cFEM7lbyx27zjzv3cqef
-         IXWRJDI2y1ZyTz/iDn79SqFhFySHNZICIdcjXkNmmEuhNfIcda7qoyQjRQ0rKUqqaNt0
-         aDHnmghDNivyw3w9tGNNDOnF6omMka2z21XTFMpOBhvl1KVCWsZ1T9Xg6kA2ndZOqbpP
-         VmwbHBZTljSHiH2F8OlD8+n+tsv2e1ZMDF90dki5d/tVg0QeoIZ4rM2X2/DxL41vmsTi
-         Ienh7XhQi2tfTSR8TNUn92Wa8uFF3F4V1TquAK4pKKn8sZGyQjlkpGeg3RNRo0JPLqT4
-         qc3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796365758; x=1796970558;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vyvooAG8bEPptQqwokU9ZoWaTZr2IOMX9Psd0cbAPWo=;
-        b=xLXSN/dWRk2p35D2LOFeRFCLCeSyvxCd4wEAke6dkW2Vrm3PvWhpgZqyv5dcQvljbt
-         R6u9wgjMI6ocf67KvMyE2+6F2fsAdtWEYd4495Mv8F6GRZgeHIcwTc9GP6xqYC7CKnN2
-         1fl9o7SNQS+5NzR+gktWOOX3JjvxrFUQ0HpSvVsgmQ5YpRqSRhiV36aA16kT51Cbwry3
-         wQWTdjTa5fyCEbbUxpoZmEdaWudjshqAislZ+kOxka3/pBJsPV6gUibfhRbzvjVKVpyw
-         scqJWxYh9vp1g4MlHgOu/EZbzokkfbfCRuOKXWq9DYopnO0lR2toRUoWswEuMfjHaqOM
-         +haw==
-X-Forwarded-Encrypted: i=1; AL+hErGLVSd0A9y0TZVcOwK4crd/pbJKEoTU4vt0GD0chLDzJJziFBfmGJZ52RjkWYmw8KXwXPU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/cAh5aM0SHbaX8rplGEcbDMnrmgaDIbdOWafxBQWoGBiGqEUxd
-	3jeFf7LwlEVxh2dbhy+EnRl2d4EQ3ruoSx9+ZTtNM/M4y1WR/QzJqT2/
-X-Gm-Gg: AZFdTZfRD3OpfDFdY2reYeWpNhDV2DVT9gsm+N80rlJh7TZ7zsbeZG/nf+G0jy7usZC
-	Ak+8h7nNTJqpQrJjeTS44M8Ng9yNR1mP8ull79tYANAIRuxQ1fwbSEdU1iBCeSaFuVVzbxltfQM
-	qZargV2b48QEnssDO+q242gr+BeB/fviPukN/KMCnLdALiacTR7tOlS4wdE4a/RXIiQuEIRKtbL
-	t0PqcgvGxkL8SglJeH4Wlg4kmQJowwa+v5tJIAutjXuR7YxoYm4VYGMnPSgjFZFBK7Na7cMCc9z
-	ciUvg30PBGzljgpQpCkvJyZo8AVLnKvuACQeaROZ7UpWLK4zy5a+rPMXK65AP8C6Yy8TFCo4oir
-	xSzfjTixmutv3uz40P5m7WQSt46Gu/H6nWsjFk7WTb1RKFBxvEtyvVqssz1jzkM4jKWsl2HD7BS
-	i+RCR2xF42++wQCQfn2Adu8HXH3CRQ6vn4YmO8YNiHdJItD/TIsFZB1uIsBZ/XDsEWgjVg8l7Ok
-	tt31vPw8JIsODr8ChUOuTpZARrGSb7PO4/HKHKF7mOxO69s2C2u9H+dwbhOLp3YvFg9MZC3mo/s
-	nOAIx/h9GAoExVlUH5a6SZskZeCKhTX7ySGe9vOEU4wiq2a+OqZAlManxuS5VvLWng==
-X-Received: by 2002:a05:7022:ea8d:b0:1b5:8265:33a7 with SMTP id a92af1059eb24-1b5d7115820mr1188548c88.17.1796365758471;
-        Thu, 03 Dec 2026 22:29:18 -0800 (PST)
-Received: from localhost.localdomain ([2406:7400:51:44ac:c2b6:f9ff:fe77:10a0])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d04e7sm4447866c88.1.2026.12.03.22.29.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:29:18 -0800 (PST)
-From: Amaan Cheval <amaan.cheval@gmail.com>
-To: netdev@vger.kernel.org
-Cc: joshwash@google.com,
-	hramamurthy@google.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	bpf@vger.kernel.org,
-	willemb@google.com,
-	jeroendb@google.com,
-	pkaligineedi@google.com,
-	nktgrg@google.com,
-	jordanrhee@google.com,
-	przemyslaw.kitszel@intel.com,
-	debarghyak@google.com,
-	treapking@google.com,
-	magnus.karlsson@intel.com,
-	maciej.fijalkowski@intel.com,
-	horms@kernel.org,
-	michal.kubiak@intel.com,
-	anthony.l.nguyen@intel.com,
-	aleksander.lobakin@intel.com,
-	Amaan Cheval <amaan.cheval@gmail.com>
-Subject: [PATCH net v2 0/2] gve, xsk: fix XDP removal after a config change and an uninitialized extack
-Date: Fri,  4 Dec 2026 11:58:55 +0530
-Message-ID: <20261204062857.730993-1-amaan.cheval@gmail.com>
-X-Mailer: git-send-email 2.49.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hv4G+DWQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 839691F000C2;
+	Fri,  4 Dec 2026 06:29:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796365787;
+	bh=I0rZFnYjazkkLxEzIdFFIQ+InYe1NqODolhUlpGcdLM=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Hv4G+DWQFSXuRsZFTYMNXknT+HPkA2NLDLTpCZcCuDiGtt6+ebDivVA6Pur7aJZoy
+	 gB4y7oMkzFIRHpG3Tkn4gE4GFP2fI192R/DqveLVEqwyiz4Chg7IOKRKHSfn/Hd4O3
+	 Sn5ysYerojbKSarHf/sMVNv/cMSjhGc2HipiTiHyFs2bqfLOM9Gn1AC1ewSoPHDQpb
+	 3iOzEZi66IHDM2+kulMpB/T4VGDAvqReEIMFc8fKM5TqqWEsQLBpWbk/giHpvcrW4E
+	 En+X7NDK5PF68N/D6NHgbuJ/UtpeHKWDIgfSm+E84e2Sk/zpzLq3YmlRAkoEAV7LVA
+	 hshhY0WkCV4MQ==
+Message-ID: <sashiko-outbox-249226@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf v2 2/2] selftests/bpf: Expect TCP_ULP to fail on a
+ socket in a sockmap
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sechang Lim" <rhkrqnwk98@gmail.com>, bpf@vger.kernel.org
+In-Reply-To: <20261204061110.1929596-3-rhkrqnwk98@gmail.com>
+References: <20261204061110.1929596-1-rhkrqnwk98@gmail.com>
+ <20261204061110.1929596-3-rhkrqnwk98@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 06:29:47 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -119,82 +59,194 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-gve checks that the device configuration supports XDP on every ndo_bpf
-call, including the ones that remove a program or disable an AF_XDP
-zero-copy pool. Once the MTU has been raised past the XDP limit, removal
-is refused, which the core does not expect: netlink removal fails, and a
-bpf_link release leaves the program running in the driver.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Critical] net: NULL dereference in mptcp_subflow_tcp_fallback() on
+  TCP_LISTEN ULP race
+- [Critical] net: NULL dereference in do_tcp_getsockopt() on
+  __tcp_set_ulp() init failure
+- [Medium] net: module UAF in tcp_diag and getsockopt after
+  __tcp_set_ulp() init failure
+- [Low] selftests/bpf: missing EBUSY errno check on setsockopt(TCP_ULP)
+  failure
+--
 
-Patch 1 runs the check only when a program is installed or a pool is
-enabled. The bug was reproduced and the fix tested on gVNIC in GQI-QPL
-mode (GCE n2-standard-4) on net and, as a backport, on Debian 13's
-6.12.117, and in DQO-RDA mode (c3-standard-4) on net; reproduce.sh is at
-https://github.com/AmaanC/sticky-xdp
-The GQI-QPL reproduce.sh run on net was repeated with the two patches of
-this version applied. The DQO-RDA and pool disable results are from v1's
-kernel, which had patch 1 and v1's gve change to the pool path; that
-change did not touch the removal paths. The 6.12.117 backport had patch
-1 alone. In all of the above, net is at
-commit ef3e21c61baa ("net/tcp-ao: fix reset key lookup for IPv4
-segments on IPv6 listeners"), the base of this series.
+commit 465bb4ab46ca075f14fde9c7bc7c50ceeb8bf320
+Author: Sechang Lim <rhkrqnwk98@gmail.com>
 
-Patch 2 fixes a separate problem that gve hits on the line patch 1
-moves: the XSK core passes drivers a struct netdev_bpf whose extack is
-not initialized, and gve and idpf read it. It is latent with
-CONFIG_INIT_STACK_ALL_ZERO and was reproduced on gve on a kernel built
-with CONFIG_INIT_STACK_ALL_PATTERN.
+bpf, sockmap: Reject a ULP on a socket with a psock
 
-Other drivers avoid the first problem by running their checks only when
-a program is installed (mlx5, ice, veth), and by refusing an MTU change
-that an attached program cannot handle (those three, and i40e, ixgbe,
-igc). gve already refuses HW-GRO, header split and RX buffer size
-changes, and queue count changes that XDP cannot use, while a program is
-attached, but not an MTU change, and those guards do not cover a
-zero-copy pool that was enabled without a program: raising the queue
-counts then makes the pool disable fail in the same way. This series
-makes gve run its check only on install and pool enable, so that
-removal no longer depends on the configuration passing the XDP check.
+This commit rejects setting a TCP ULP with -EBUSY when a psock is attached =
+by
+assigning icsk->icsk_ulp_ops under sk_callback_lock before calling
+ulp_ops->init(). It also removes the now-unused tcp_update_ulp(), tls_updat=
+e(),
+and the psock check in TLS.
 
-Not changed by this series: gve still lets the MTU be raised past the
-XDP limit while a program is attached, and the GQI receive path runs
-the program only on frames that fit one buffer, so larger frames would
-reach the stack without it. That is a separate problem.
+> diff --git a/net/ipv4/tcp_ulp.c b/net/ipv4/tcp_ulp.c
+> index b58045df101e5..b50ca05763525 100644
+> --- a/net/ipv4/tcp_ulp.c
+> +++ b/net/ipv4/tcp_ulp.c
 
-A removal can also still fail if gve cannot rebuild its queues in
-gve_adjust_config(), reached from gve_set_xdp(); that takes an
-allocation or device failure, not a configuration change, and is not
-addressed here.
+[ ... ]
 
-Also not changed, found by reading the code during review of this
-series and not reproduced: gve_xsk_pool_disable() unmaps the pool
-before it stops the queue, so a receive poll that is still running can
-use a pool whose device pointer has been cleared. That needs a separate
-fix.
+> @@ -147,11 +139,26 @@ static int __tcp_set_ulp(struct sock *sk, const str=
+uct tcp_ulp_ops *ulp_ops)
+>  	if (!ulp_ops->clone && sk->sk_state =3D=3D TCP_LISTEN)
+>  		goto out_err;
+> =20
+> -	err =3D ulp_ops->init(sk);
+> +	/* A ULP and a psock exclude each other. sk_psock_init() checks
+> +	 * icsk_ulp_ops and sets the psock under the same lock.
+> +	 */
+> +	err =3D -EBUSY;
+> +	write_lock_bh(&sk->sk_callback_lock);
+> +	rcu_read_lock();
+> +	if (!sk_psock(sk)) {
+> +		icsk->icsk_ulp_ops =3D ulp_ops;
+> +		err =3D 0;
+> +	}
+> +	rcu_read_unlock();
+> +	write_unlock_bh(&sk->sk_callback_lock);
+>  	if (err)
+>  		goto out_err;
 
-That problem and the one patch 2 fixes were found with the help of an
-AI coding assistant, used interactively to read the driver and the XDP
-core, write the reproducers and run the tests; details are in each
-patch.
+[Severity: Critical]
+Can publishing icsk->icsk_ulp_ops before ulp_ops->init() cause a NULL point=
+er
+dereference in mptcp_subflow_tcp_fallback() on a listening socket?
 
-v2:
-- Patch 2 now initializes the struct in the XSK core, in xp_assign_dev()
-  and xp_disable_drv_zc(), and replaces v1's gve-only change (Maciej).
-- Patch 1 is unchanged.
-v1: https://lore.kernel.org/netdev/20261203061215.487858-1-amaan.cheval@gmail.com/
+Because subflow_ulp_ops defines .clone, an unprivileged
+setsockopt(IPPROTO_TCP, TCP_ULP, "mptcp") on a TCP_LISTEN socket passes the
+check above, publishes icsk->icsk_ulp_ops while icsk->icsk_ulp_data is still
+NULL, and then fails in subflow_ulp_init() with -EOPNOTSUPP.
 
-Amaan Cheval (2):
-  gve: do not verify the XDP configuration on program or pool removal
-  xsk: initialize the struct netdev_bpf passed to ndo_bpf
+CPU0                            CPU1 (<softirq>)
+__tcp_set_ulp()
+  icsk->icsk_ulp_ops =3D ulp_ops
+                                tcp_v4_rcv() -> ...
+                                  inet_csk_clone_lock()
+                                    sk_clone_lock()
+                                    inet_clone_ulp()
+                                      subflow_ulp_clone()
+                                        mptcp_subflow_tcp_fallback(NULL)
+                                          <-- NULL pointer dereference
+  subflow_ulp_init() -> err
+  icsk->icsk_ulp_ops =3D NULL
 
- drivers/net/ethernet/google/gve/gve_main.c | 22 ++++++++++++++++------
- net/xdp/xsk_buff_pool.c                    |  4 ++--
- 2 files changed, 18 insertions(+), 8 deletions(-)
+An incoming ACK completing a handshake clones the listener without taking
+lock_sock() or sk_callback_lock, copies the transient subflow_ulp_ops with
+NULL icsk_ulp_data, and panics the kernel in softirq when
+mptcp_subflow_tcp_fallback() dereferences ctx->tcp_state_change.
 
+> -	icsk->icsk_ulp_ops =3D ulp_ops;
+> +	err =3D ulp_ops->init(sk);
+> +	if (err) {
+> +		icsk->icsk_ulp_ops =3D NULL;
+> +		goto out_err;
+> +	}
 
-base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
--- 
-2.47.3
+[Severity: Critical]
+Can clearing icsk->icsk_ulp_ops to NULL on init failure cause a NULL pointer
+dereference in do_tcp_getsockopt()?
 
+do_tcp_getsockopt() for TCP_ULP runs without lock_sock() or sk_callback_loc=
+k,
+checks icsk->icsk_ulp_ops, writes optlen to userspace (which can fault and
+sleep), and then reloads icsk->icsk_ulp_ops->name.
+
+CPU0                            CPU1
+__tcp_set_ulp()                 do_tcp_getsockopt(TCP_ULP)
+  icsk->icsk_ulp_ops =3D ulp_ops
+                                  if (!icsk->icsk_ulp_ops) /* false */
+                                  copy_to_sockptr(optlen, ...)
+  tls_init() -> -ENOTCONN
+  icsk->icsk_ulp_ops =3D NULL
+                                  copy_to_sockptr(optval,
+                                    icsk->icsk_ulp_ops->name, ...)
+                                    <-- NULL pointer dereference
+
+An unprivileged user can trigger this by racing setsockopt(TCP_ULP, "tls") =
+on
+an unconnected socket against getsockopt(TCP_ULP), crashing the kernel.
+
+Additionally, this plain store runs outside sk_callback_lock and without
+WRITE_ONCE(), creating a data race with sk_psock_init() checking
+inet_csk_has_ulp() under sk_callback_lock as well as lockless readers.
+
+>  	return 0;
+>  out_err:
+>  	module_put(ulp_ops->owner);
+
+[Severity: Medium]
+Can dropping the module reference immediately on init failure cause a
+use-after-free in tcp_diag or do_tcp_getsockopt()?
+
+tcp_diag_get_aux(), tcp_diag_get_aux_size(), and do_tcp_getsockopt(TCP_ULP)
+read icsk->icsk_ulp_ops without lock_sock(), sk_callback_lock, a module
+reference, or rcu_read_lock().
+
+CPU0                            CPU1
+__tcp_set_ulp()                 tcp_diag_get_aux_size()
+  icsk->icsk_ulp_ops =3D ulp_ops
+                                  ulp_ops =3D icsk->icsk_ulp_ops
+  tls_init() -> -ENOTCONN
+  icsk->icsk_ulp_ops =3D NULL
+  module_put(ulp_ops->owner)
+rmmod tls
+  tcp_unregister_ulp()
+    synchronize_rcu()
+  /* module text freed */
+                                  ulp_ops->get_info_size(...)
+                                    <-- use-after-free
+
+Because these readers are not inside rcu_read_lock(), tcp_unregister_ulp()'s
+synchronize_rcu() during rmmod does not wait for them, allowing the unloaded
+module's rodata and callbacks to be freed while still in use.
+
+commit 87d52e3d519ca688662dddf41b1acf31f697108b
+Author: Sechang Lim <rhkrqnwk98@gmail.com>
+
+selftests/bpf: Expect TCP_ULP to fail on a socket in a sockmap
+
+This commit updates test_sockmap_ktls_enable_fails_when_in_sockmap() to exp=
+ect
+setsockopt(TCP_ULP) to fail directly instead of setsockopt(TLS_TX).
+
+> diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_ktls.c b/tool=
+s/testing/selftests/bpf/prog_tests/sockmap_ktls.c
+> index 34737e8df6ea1..749b41b743df7 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/sockmap_ktls.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/sockmap_ktls.c
+
+[ ... ]
+
+> @@ -165,14 +159,8 @@ static void test_sockmap_ktls_enable_fails_when_in_s=
+ockmap(int family, int map)
+>  	if (!ASSERT_OK(err, "sockmap update elem"))
+>  		goto close;
+> =20
+> -	/* Installing the TLS ULP is allowed, it does not touch the datapath. */
+>  	err =3D setsockopt(s, IPPROTO_TCP, TCP_ULP, "tls", strlen("tls"));
+> -	if (!ASSERT_OK(err, "setsockopt(TCP_ULP)"))
+> -		goto close;
+> -
+> -	/* Enabling the TLS crypto datapath must be rejected. */
+> -	err =3D setsockopt(s, SOL_TLS, TLS_TX, &crypto, sizeof(crypto));
+> -	ASSERT_ERR(err, "setsockopt(TLS_TX)");
+> +	ASSERT_ERR(err, "setsockopt(TCP_ULP)");
+
+[Severity: Low]
+Should this also assert errno =3D=3D EBUSY after setsockopt(TCP_ULP) fails?
+
+When CONFIG_TLS is not enabled or the tls module cannot be loaded,
+tcp_set_ulp() returns -ENOENT before reaching __tcp_set_ulp(), so a bare
+ASSERT_ERR() silently passes without testing the psock rejection path.
+Checking ASSERT_EQ(errno, EBUSY, ...) ensures the failure came from the pso=
+ck
+check.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204061110.1929=
+596-1-rhkrqnwk98@gmail.com?part=3D2
