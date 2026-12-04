@@ -1,75 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424053;
-	b=ePlZTnOjYZ1zJa0tZy/5eJw0ACMwOj8MkzeqdUSwmt5pY4kgqynBM9t4gbTtca6GCSfr
-	 FQYAMDvczNf9j2zR2dGo44ur07+9eUn2n6p1FNULjAkKwnX6cCrHeupVLJEOK1hWVXFUU
-	 bStv/zSJ2s7ly2NUph8MjJrwTYEzpJqYZpUjO3wpQFS46ZjZL0xCkVZLyurhZTtOH9Q2c
-	 O4WMWdQTNthFyAxMXmuxmLqi9cTuYT/dXMn/4/AU/EKpxuWGljkZlk1PKaQ/fuKf+lt7S
-	 Tx2vV/5y98nc8iY+vt4ncD3/10frn92ASopo4NdwGXuL4YAmCkaiy66tJXchpXuCr8Q==
+	t=1796424321;
+	b=D/Dn4coab+xARB7brXko/JV13n9fqhCC6Ex5YRndtW1cpNUDaes9/8wyrPSH6eq2sLHv
+	 TfgO9g+6xRkNlGg7u+AafNJdjrObatJlqL2cftmgB4CaIKjdq88bUXnaYaa4sTYNWksYC
+	 pbuj8+d++8ePpOaoGYULIApwaiAiW03+bHdFzhNd86uUAczAGFhNt/GyNtGGds7bpHvQB
+	 21XLX++VCf+KgRqlb7HjtQAsoQ/6ff9aJnmCitZAr5ixG1JsWhyeHc4CVgzq4lNmey/DS
+	 6wMkZeILM123bnfZQyZ48m1xTpmroxNB3o/XcYoNTn+vnVrZ7vn/9Lk7AxfzrIb9HsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424053;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424321;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8UGfdkysyyU3mbA2RdXtwN1hR633cIPXs0CtkBL38hk=;
-	b=SHVJ55Xg2z/TFS2d35LmO8/WDWOVoQjMA0JCD+zODyaEoZlneqACMoDEbnmZZoUAUSCj
-	 twmxP95u6EV2mCfvaIcSeAViHCDQwxBdXbQCLCFWUwJhIdK+Ugw8ftuRomcyT6UgYPUdg
-	 ASPO8N4ypwtTYCURDPpH2rSISatDOgnPUvgFp0Fs99Qr7eyhDp4vHc3x9gnK0fvK4m21Y
-	 eur7DL3K371vMB9bWmypG7lW+L1N/AgGQ5ETEYriGvvwrcsfg1a/BTYFRiQXr9CnG0bcS
-	 7iNAn5qamfnpIubHuUjXh0wmVLeUsBOBZQ2oDlntawp4CnUjGaqyAdaYIPfQ3NDlsJw==
+	bh=V4rYtJVAyq7QiVNpqWI541lIBkw3BL2PbP7SNMD9LvM=;
+	b=Qmar9A0+MaDKFQhs+a3SGIrHD2k2Rq7imBTRGkBxZfmtpol3vC2Nkq3JuDxxzyLsbmiR
+	 a4wgndyx8IfIdCky6KZL3BpjUEJxG/+ScGZRFRlVx+d3lwlSnsj/PU6kX8rYpmi+NhS/g
+	 emNLhm5lG9h6UlNq5fu4nAYpjK6onq0MZXhcHZpAoX/3OTwizZXIIU/HdvFVwDc1fEqOT
+	 fPsJoOVJ7VBdp09wouRVb3ERMUpWUMmAHbam1iwdZGPjmu+yRdYLv8FluERkwjjSQnrZ4
+	 BghtL14DezgTkaLFeXP12ozND8BbIx4K5W2BmzWk6G8S72r5bxZzzoVkxTKkzk5ZB8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="he/5dFZg";
-	arc=none smtp.remote-ip=91.218.175.124
-Received: from mta0.migadu.com (out-124.mta0.migadu.com [91.218.175.124])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ZzbfHV4y;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3292606A32C
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 22:40:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3292606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7C46606A322
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 22:45:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7C46606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=he/5dFZg
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=yS/8X5nq7YoVBwEneL2zbVnVE0WXMlyPzeGhxVJc4Tw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796424050; v=1; x=1797028850;
- b=he/5dFZgfWoJ6YLT72dQrlGeuPTP3aBWInCZ2E3xSzajAdBjr6QhLTHwEEUInxkFEqvntPX1
- jfUfB/D5eBL/PNm66tz/GvUoy29uKP+nsbecy3dFXA0Tejm3u8yk3/MBguf6+6hkUNKZ5SSlaVP
- pGhIhBpg3rKHlAIyZ74d2WOM=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 237bbfc479ac3414;
-	Fri, 04 Dec 2026 22:40:33 +0000
-X-Mizu-Trace-ID: 237bbfc479ac3414
-X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Dennis Zhou <dennis@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	Christoph Lameter <cl@gentwo.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ZzbfHV4y
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so2093351a12.2
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 14:45:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1796424319; x=1797029119; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=V4rYtJVAyq7QiVNpqWI541lIBkw3BL2PbP7SNMD9LvM=;
+        b=ZzbfHV4yM+fuNJvi6vmHSkHbhvYujJkmOGLO4eLYKAndNQ2FHcwMXyma6hG1Da/IqY
+         +r4fFsmfnqAH79T0BKnXcBe8wnqtvslgQg2uEZ625/VloQ55rW+HKXBqS/ScEd/fQglW
+         ymN9qPmyZF6nP5RujkJPYgTE+afdxoHC6ovICGWIX8YKEVJix4F3pE4eH8aiVMEtyfNO
+         n7pEiq6QgvkSgf3+1o6UdJpL9EIf4GVEgMcG01TT3IUIjtyCuhqrdLhCnkIRk27uTT6c
+         i+CM5wo243Zf8dCK3fBKvgdLgz6dbXhT2BDzwJFHQ3lT8FIMpgeFBrPKzUhUO7RhOVgM
+         qcCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796424319; x=1797029119;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V4rYtJVAyq7QiVNpqWI541lIBkw3BL2PbP7SNMD9LvM=;
+        b=FCF6r+gD0WV/1OAmKus2rXLI+fn4IR3K7rWTai1VL4aqr7P6AXl3Ccb1ihKXPb6Vfj
+         4Shp7ZtSTSPEAOg0ncPK9BSVgqNZB6/bJUXKAFc/xjlHTevNPGPVCOrG7RFd9FIgR/SY
+         i84sPTqUPym6AzoZU7bRLU5JV1OMSOvShXZB/IICi9+sqH5e3g4pD81bu64dR3R4L4z3
+         VanRI/cqrWwJQYLZkgkM5XybFzZFDTbG6fIczu/X5X3p2szz9m3nyjfVmki1VoOcQ1px
+         D8b8jzDp3xO4uvTLmeDbSsSOxPGpqG3KCB3kbG5b10/qDKJXDWATItIxvGjZKuwOSzGi
+         8C0A==
+X-Forwarded-Encrypted: i=1; AL+hErGASSPLdxiA1BE/aNp/Fng+QkBM+HUhFl5jPTdAbus1pS0BHaovH+I6Wz9GQj/yox6Lgj4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWq/o4LhEvtf2y4h5fWn/6pyvS1ieoMZhTGTeG8nRKJDAryq4F
+	Ex2W+nszuesTe95ryZfZg9O6mJ+fpTp/uQiUoT6XOIakaUf7LrCv3utbwzPrL3LtcQ==
+X-Gm-Gg: AZFdTZdDo+K5t8kF9ckXA9jIZFkBJ6rDxazGt9Djd0EMOjjzXQwo5FejA+NVvFGr/zW
+	8IkFjheWOXUnlnZqs24EQJxdUY6qZRdAfP9P2utUEJGHQ3LsevAqoOIG6dIA9t1GFWBHpUaFZmd
+	9fDXzZJmSysGp3zVb96Kg3kFjldBS8hfr+OYNybOLlNcKfc7hTLIYC2uAPo0tRKx12Sj/h8aUcp
+	ONWdr1a8sG9uMcawaBqgdSe0NH6GCYNzhQS+BShbuoawE0UoD2WrrByQU9Qd6N6VEww2FiGUR28
+	pPpWvWQyPgeEMxzj0/C3VufwyEzrL4Kay5BraMB/CPfQTkIizHPvuacTvaxxHCKDnpx99OWX5eP
+	Qvc7SMzgJV9wPJwagY7CccIIzSuxcCCeWxx8cXlXmdnwsTOzEB4RCFaOVrpGQd8D0/u30LJhYaf
+	pJD7sJr1YDN9SBaKBtNpXe1T+y/zaspBnJqDw8DD0GpJ6qX+TM10kPevGQm2vISVT7BxrlW4lnf
+	0OsfYJcoV5nicXKZboqipOcDssf7sNGloD75LsNa5iDq29vNuLjwoDIDxgYzx+YMzyki43fvimH
+	MEfKSp4ktZvEJg0TaRgVoNd6Xfpdm4pTtLg90ajQMqo8mMUXSs4BNiuR1RxQBaD+EHE1kCYO2bS
+	KIY0/51iMN3njjJXZ5tpsZZzYMPJHAOh6XCEPU6uSd9+TdgMM7i3y3jbBqBVZ0Xi4L5gyKMQ0M1
+	HZGZOdIGbZ6BEKBumJO0HqBKEVfOWVX+6/q4tdeT/9OD4Mago6JiJPkhjNNNLm9boze+qXgELp/
+	i9nWQHLD5b+jmagdC69YbcjX1Sw/7Z+gnzi4VM7Xe3Y+dF4p692cCF7z4xSGDNi/uPoiaQV/fCh
+	lg5kUtRtbSjgjYHEbqLhG3B2Pf8nz5sF7BDbb3zBj/gA9eQ31UlAoYYjkC8zUZ0=
+X-Received: by 2002:a05:6402:5111:b0:6bc:4863:570f with SMTP id 4fb4d7f45d1cf-6bcc1641c61mr2652838a12.11.1796424319089;
+        Fri, 04 Dec 2026 14:45:19 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (pd9513dea.dip0.t-ipconnect.de. [217.81.61.234])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfa4343sm1366837a12.6.2026.12.04.14.45.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 14:45:17 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	andrew+netdev@lunn.ch,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	ecree.xilinx@gmail.com,
+	andy.moreton@amd.com,
+	alex.austin@amd.com,
+	linux-net-drivers@amd.com,
+	saeedm@nvidia.com,
+	tariqt@nvidia.com,
+	mbloch@nvidia.com,
+	leon@kernel.org,
+	linux-rdma@vger.kernel.org,
+	alexei.starovoitov@gmail.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	izaiahsun@gmail.com,
+	zirajs7@gmail.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	shuah@kernel.org,
 	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Meta kernel team <kernel-team@meta.com>
-Subject: [PATCH 2/2] percpu_ref: defer the release function when the last put is in NMI
-Date: Fri,  4 Dec 2026 14:40:16 -0800
-Message-ID: <20261204224016.325944-3-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261204224016.325944-1-shakeel.butt@linux.dev>
-References: <20261204224016.325944-1-shakeel.butt@linux.dev>
+	ipsec@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v5 0/2] net: keep the TCP fixed-ID flags on the header they describe
+Date: Fri,  4 Dec 2026 23:45:16 +0100
+Message-ID: <cover.1796423662.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -81,238 +145,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The last put can happen in NMI, but release functions are not NMI safe.
-css_release() calls queue_work(). obj_cgroup_release() takes a spinlock
-and frees memory. If the NMI interrupted a holder of one of those locks
-on the same CPU, it deadlocks.
+GRO sets SKB_GSO_TCP_FIXEDID for a TCP packet whose IPv4 IDs do not
+change. Since commit 3271f19bf7b9 ("net: gso: restore ids of outer ip
+headers correctly") the flag describes the outermost header and
+SKB_GSO_TCP_FIXEDID_INNER the inner one, so every path that adds or
+removes a header would have to move the flags. None does, and a TCP
+stream that GRO merged and that crosses a tunnel boundary is segmented
+with the fixed-ID state of the wrong header.
 
-This can happen on any architecture, for example:
+Patch 1 lets SKB_GSO_TCP_FIXEDID describe the innermost header again and
+replaces the inner flag with SKB_GSO_TCP_FIXEDID_OUTER, as Alexei
+suggested in review of v1. iptunnel_handle_offloads() and the BPF LWT
+encapsulation clear the outer flag when they add a header,
+iptunnel_pull_offloads() and bpf_skb_net_shrink() when they remove one,
+and ESP transport and BEET mode with crypto offload, which keep the IPv4
+header, copy the inner flag to the outer one. GRO of an IPv6 stream in
+an IPv4 tunnel sets the outer flag as it does for an IPv4 stream, and
+xfrm_output() no longer treats a decapsulated packet as an encapsulated
+one. Two flags cannot describe the middle header of a packet with three
+IPv4 headers: software segmentation uses SKB_GSO_TCP_FIXEDID for it, as
+it used SKB_GSO_TCP_FIXEDID_INNER before. Patch 2 adds a selftest.
 
-- A BPF tracing program in NMI drops the last reference to a removed
-  cgroup with bpf_cgroup_release().
-- free_pages_nolock() or kfree_nolock() in NMI drops the last reference
-  to the objcg of an offline memcg.
-- refill_stock() in NMI evicts a memcg stock slot that holds the last
-  reference to an offline memcg. drain_all_stock() can leave such slots
-  behind. This one doesn't happen on PREEMPT_RT, where the stocks are
-  not used in NMI.
+A host with GRO on its ingress device that forwards a TCP stream into or
+out of an IPIP, GRE, VXLAN or crypto-offloaded ESP tunnel sends IPv4 IDs
+that repeat across the segments of a tunnel's outer header, or that
+change on a header whose IDs the sender kept fixed.
 
-When the count drops to zero in NMI, add the ref to a per-CPU list and
-call its release function from irq_work. The count is zero, so nobody
-can take a new reference in the meantime. Puts outside NMI don't
-change, and the new check only runs when the count reaches zero.
+The hosted Sashiko AI review of v2 2/3 of my "ipmr: forward GSO multicast
+packets" series reported the issue [1], its reviews of the later
+versions the IPv6, xfrm_output() and selftest points, and the selftest
+in patch 2 reproduces each.
 
-The list node shares memory with ->rcu, so struct percpu_ref_data does
-not grow. This is safe because ->rcu is only used while switching to
-atomic mode, and the switch holds a reference while it uses ->rcu.
+Tested in QEMU (KVM) with the selftest, 25 cases, 400 segments each:
+- net-next (d5cf954cebe4), the 6in4 and ESP cases, 1 run: 6in4 with
+  fixed outer IDs fails (390 outer IDs the sender did not write), the
+  ESP tunnel mode cases fail (390 of 400 inner IDs renumbered, or after
+  fraglist GRO no outer ID increments), ESP transport mode after VXLAN
+  decapsulation fails (390), and after fraglist GRO all 400 segments
+  are dropped as SKB_BAD_GSO.
+- v4, the same cases, 2 runs: both ESP cases after VXLAN decapsulation
+  with fraglist GRO lose all 400 segments (SKB_BAD_GSO), the rest pass.
+- this series, the same cases, 1 run, and the whole selftest, 3 runs:
+  every case passes.
 
-A user that can drop its last reference in NMI must wait for the
-release function before it frees, reinitializes or resurrects the ref.
-The kernel-doc now says so. css and objcg refs already work this way.
+Changes in v5:
+- Patch 1: in xfrm_output(), clear skb->inner_protocol in the crypto
+  offload path for a packet that is not encapsulated, so that the tunnel
+  and transport mode outputs record its inner headers; after fraglist
+  GRO and a decapsulation v4 dropped the ESP packet as SKB_BAD_GSO
+  (Sashiko, Willem).
+- Patch 2: check the 6in4 outer IDs against the values the sender wrote
+  (Sashiko); add ESP cases after VXLAN decapsulation with fraglist GRO
+  and in transport mode.
+- Rebased onto net-next d5cf954cebe4.
+- The flowtable's IPIP and IP6IP6 decapsulation keeps the encapsulation
+  state of the removed header, with and without this series (Sashiko);
+  that is a separate netfilter fix.
+- v4: https://lore.kernel.org/netdev/cover.1795869698.git.julius@bairaktaris.de/
+- v3: https://lore.kernel.org/netdev/cover.1795284858.git.julius@bairaktaris.de/
+- v2: https://lore.kernel.org/netdev/cover.1794139176.git.julius@bairaktaris.de/
+- v1: https://lore.kernel.org/netdev/cover.1792857378.git.julius@bairaktaris.de/
 
-Backport note: this adds a call to irq_work_queue(). SLUB selects
-IRQ_WORK since commit af92793e52c3 ("slab: Introduce kmalloc_nolock()
-and kfree_nolock()."). Older kernels can be built without IRQ_WORK, so
-backports may need to enable it.
+[1] https://lore.kernel.org/netdev/179182559332.434549.18294510093742639467@kernel.org/
 
-Fixes: fda01efc6160 ("bpf: Enable cgroups to be used as kptrs")
-Fixes: e8d78dbd0199 ("mm, bpf: Use memcg in try_alloc_pages().")
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
----
- include/linux/percpu-refcount.h | 36 +++++++++++++++++---
- lib/percpu-refcount.c           | 59 ++++++++++++++++++++++++++++++---
- 2 files changed, 87 insertions(+), 8 deletions(-)
+I used Claude (Anthropic) to help write these patches.
 
-diff --git a/include/linux/percpu-refcount.h b/include/linux/percpu-refcount.h
-index c331f4b5b5c5..cf2938fa8216 100644
---- a/include/linux/percpu-refcount.h
-+++ b/include/linux/percpu-refcount.h
-@@ -51,6 +51,7 @@
- #define _LINUX_PERCPU_REFCOUNT_H
- 
- #include <linux/atomic.h>
-+#include <linux/llist.h>
- #include <linux/percpu.h>
- #include <linux/preempt.h>
- #include <linux/rcupdate.h>
-@@ -112,7 +113,16 @@ struct percpu_ref_data {
- 	percpu_ref_func_t	*confirm_switch;
- 	bool			force_atomic:1;
- 	bool			allow_reinit:1;
--	struct rcu_head		rcu;
-+	union {
-+		/* used while switching to atomic mode */
-+		struct rcu_head		rcu;
-+		/*
-+		 * Queues the release when the last put is in NMI.  The count
-+		 * can't reach zero while ->rcu is in use, because a switch
-+		 * holds a reference until its RCU callback is done with it.
-+		 */
-+		struct llist_node	nmi_release_node;
-+	};
- 	struct percpu_ref	*ref;
- };
- 
-@@ -145,6 +155,7 @@ void percpu_ref_kill_and_confirm(struct percpu_ref *ref,
- void percpu_ref_resurrect(struct percpu_ref *ref);
- void percpu_ref_reinit(struct percpu_ref *ref);
- bool percpu_ref_is_zero(struct percpu_ref *ref);
-+void __percpu_ref_release_nmi(struct percpu_ref *ref);
- 
- /**
-  * percpu_ref_kill - drop the initial ref
-@@ -368,13 +379,29 @@ static inline bool percpu_ref_tryget_live(struct percpu_ref *ref)
- 	return ret;
- }
- 
-+/*
-+ * Internal helper.  Call the release function of @ref, whose count just
-+ * dropped to zero.  Release functions are not written to run in NMI, so in
-+ * NMI the call is deferred to irq_work.
-+ */
-+static inline void __percpu_ref_release(struct percpu_ref *ref)
-+{
-+	if (unlikely(in_nmi()))
-+		__percpu_ref_release_nmi(ref);
-+	else
-+		ref->data->release(ref);
-+}
-+
- /**
-  * percpu_ref_put_many - decrement a percpu refcount
-  * @ref: percpu_ref to put
-  * @nr: number of references to put
-  *
-  * Decrement the refcount, and if 0, call the release function (which was passed
-- * to percpu_ref_init())
-+ * to percpu_ref_init()).  If the count drops to 0 in NMI, the release function
-+ * runs later from irq_work.  A user that can drop the last reference in NMI
-+ * must wait for its release function before it frees, reinitializes or
-+ * resurrects @ref.
-  *
-  * This function is safe to call as long as @ref is between init and exit.
-  */
-@@ -387,7 +414,7 @@ static inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
- 	if (__ref_is_percpu(ref, &percpu_count))
- 		__percpu_ref_sub(ref, percpu_count, nr);
- 	else if (unlikely(atomic_long_sub_and_test(nr, &ref->data->count)))
--		ref->data->release(ref);
-+		__percpu_ref_release(ref);
- 
- 	rcu_read_unlock();
- }
-@@ -397,7 +424,8 @@ static inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
-  * @ref: percpu_ref to put
-  *
-  * Decrement the refcount, and if 0, call the release function (which was passed
-- * to percpu_ref_init())
-+ * to percpu_ref_init()).  If the count drops to 0 in NMI, the release function
-+ * runs later from irq_work, see percpu_ref_put_many().
-  *
-  * This function is safe to call as long as @ref is between init and exit.
-  */
-diff --git a/lib/percpu-refcount.c b/lib/percpu-refcount.c
-index 5def04e3a2c3..b12cc1568d29 100644
---- a/lib/percpu-refcount.c
-+++ b/lib/percpu-refcount.c
-@@ -3,6 +3,7 @@
- 
- #include <linux/cache.h>
- #include <linux/hash.h>
-+#include <linux/irq_work.h>
- #include <linux/kernel.h>
- #include <linux/sched.h>
- #include <linux/wait.h>
-@@ -91,7 +92,8 @@ static unsigned long __percpu *percpu_count_ptr(struct percpu_ref *ref)
-  * to 0.  See the definitions of PERCPU_REF_INIT_* flags for flag behaviors.
-  *
-  * Note that @release must not sleep - it may potentially be called from RCU
-- * callback context by percpu_ref_kill().
-+ * callback context by percpu_ref_kill(), or from irq_work if the last
-+ * reference is dropped in NMI.
-  */
- int percpu_ref_init(struct percpu_ref *ref, percpu_ref_func_t *release,
- 		    unsigned int flags, gfp_t gfp)
-@@ -445,7 +447,9 @@ EXPORT_SYMBOL_GPL(percpu_ref_kill_and_confirm);
-  * percpu_ref_is_zero - test whether a percpu refcount reached zero
-  * @ref: percpu_ref to test
-  *
-- * Returns %true if @ref reached zero.
-+ * Returns %true if @ref reached zero.  If the last reference was dropped in NMI,
-+ * this can return %true before the release function has run, see
-+ * percpu_ref_put_many().
-  *
-  * This function is safe to call as long as @ref is between init and exit.
-  */
-@@ -476,7 +480,9 @@ EXPORT_SYMBOL_GPL(percpu_ref_is_zero);
-  *
-  * Re-initialize @ref so that it's in the same state as when it finished
-  * percpu_ref_init() ignoring %PERCPU_REF_INIT_DEAD.  @ref must have been
-- * initialized successfully and reached 0 but not exited.
-+ * initialized successfully and reached 0 but not exited.  If the last
-+ * reference can be dropped in NMI, the release function must also have run,
-+ * see percpu_ref_put_many().
-  *
-  * Note that percpu_ref_tryget[_live]() are safe to perform on @ref while
-  * this function is in progress.
-@@ -498,7 +504,8 @@ EXPORT_SYMBOL_GPL(percpu_ref_reinit);
-  *
-  * If @ref->release() frees @ref then the caller is responsible for
-  * guaranteeing that @ref->release() does not get called while this
-- * function is in progress.
-+ * function is in progress.  That includes a release that
-+ * percpu_ref_put_many() deferred from NMI.
-  *
-  * Note that percpu_ref_tryget[_live]() are safe to perform on @ref while
-  * this function is in progress.
-@@ -521,3 +528,47 @@ void percpu_ref_resurrect(struct percpu_ref *ref)
- 	spin_unlock_irqrestore(lock, flags);
- }
- EXPORT_SYMBOL_GPL(percpu_ref_resurrect);
-+
-+/*
-+ * Release functions take locks, free memory and queue work, none of which is
-+ * safe in NMI.  When the last reference is dropped in NMI, the ref is queued
-+ * here and its release function is called from irq_work on the same CPU.
-+ */
-+struct percpu_ref_nmi_release {
-+	struct llist_head	refs;
-+	struct irq_work		work;
-+};
-+
-+static void percpu_ref_nmi_release_fn(struct irq_work *work);
-+
-+static DEFINE_PER_CPU(struct percpu_ref_nmi_release, percpu_ref_nmi_release) = {
-+	.refs	= LLIST_HEAD_INIT(refs),
-+	.work	= IRQ_WORK_INIT(percpu_ref_nmi_release_fn),
-+};
-+
-+static void percpu_ref_nmi_release_fn(struct irq_work *work)
-+{
-+	struct percpu_ref_nmi_release *nmi_release =
-+		container_of(work, struct percpu_ref_nmi_release, work);
-+	struct percpu_ref_data *data, *next;
-+	struct llist_node *pos;
-+
-+	pos = llist_del_all(&nmi_release->refs);
-+	/* _safe because the release function may free @data */
-+	llist_for_each_entry_safe(data, next, pos, nmi_release_node)
-+		data->release(data->ref);
-+}
-+
-+/*
-+ * Called by percpu_ref_put_many() when the count of @ref drops to zero in
-+ * NMI.  Don't use outside percpu-refcount proper.
-+ */
-+void __percpu_ref_release_nmi(struct percpu_ref *ref)
-+{
-+	struct percpu_ref_nmi_release *nmi_release =
-+		this_cpu_ptr(&percpu_ref_nmi_release);
-+
-+	llist_add(&ref->data->nmi_release_node, &nmi_release->refs);
-+	irq_work_queue(&nmi_release->work);
-+}
-+EXPORT_SYMBOL_GPL(__percpu_ref_release_nmi);
+Julius Bairaktaris (2):
+  net: keep the TCP fixed-ID flags on the header they describe
+  selftests: net: check TCP IP IDs across tunnels after GRO and GSO
+
+ .../networking/segmentation-offloads.rst      |   8 +-
+ .../net/ethernet/mellanox/mlx5/core/en_rx.c   |   8 +-
+ drivers/net/ethernet/sfc/ef100_tx.c           |  12 +-
+ include/linux/netdevice.h                     |   2 +-
+ include/linux/skbuff.h                        |  12 +-
+ include/net/ip_tunnels.h                      |   1 +
+ include/uapi/linux/bpf.h                      |  16 +-
+ net/core/filter.c                             |   1 +
+ net/core/lwt_bpf.c                            |   2 +
+ net/ipv4/af_inet.c                            |   9 +-
+ net/ipv4/ip_tunnel_core.c                     |   2 +
+ net/ipv4/tcp_offload.c                        |   7 +-
+ net/ipv6/tcpv6_offload.c                      |   5 +-
+ net/xfrm/xfrm_output.c                        |  20 +
+ tools/include/uapi/linux/bpf.h                |  16 +-
+ tools/testing/selftests/net/.gitignore        |   1 +
+ tools/testing/selftests/net/Makefile          |   2 +
+ tools/testing/selftests/net/tcp_fixedid.c     | 554 ++++++++++++++++++
+ tools/testing/selftests/net/tcp_fixedid.sh    | 494 ++++++++++++++++
+ 19 files changed, 1132 insertions(+), 40 deletions(-)
+ create mode 100644 tools/testing/selftests/net/tcp_fixedid.c
+ create mode 100755 tools/testing/selftests/net/tcp_fixedid.sh
+
+
+base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
 -- 
-2.53.1-Meta
+2.53.0
 
