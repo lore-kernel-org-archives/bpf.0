@@ -1,78 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403901;
-	b=vsqM/PEBS2Ck94Y2MBk5aGhVniAIVecAskBuXfWMPjpsok5C0YrVM/++aFbiXxIX+038
-	 u8yZZollAiMsnFIblIb/6lcxPHrAtT/K3H2Q3aD6LnLTtupHXkEox7niKJosZwvLgpjlv
-	 kpIruyY26eSnIm6FFx854DZ5jTjBAhd4kBnaAMCQlkFnSSOMRnS2gAhssKLF0D/AFyKSC
-	 NTCCIe+/IklP1Q5qTfJrlqFP2zPLGZvro1rNg38WEGMNH3F0ivLDKZjX7af25VOUBotkG
-	 t8S2vW6h1rfkYpTVg3eUp28jbEo5PUgjXGqulBtfjXA9xkUgBcNsVYE0PTkaYphsRww==
+	t=1796404480;
+	b=E92xZ0LT9VQLLYBp92gue4oIn4CY3RipPKbylesfW05UyItA4hS0qAUMtiRvk99z41uW
+	 shDm66c1ukNtAPkqGHLHIbjr4TYsvOWgiDd/Z6akJ1ew9bGIpToghvodukqF5h3cOc+8V
+	 zD0AcwKJn+MI5exp+0N0GKtxgdTF6Gmt8WaZ66LmGnB2sS+lZFoySa1xByHD51bmmNotQ
+	 esiiWL1A0WrymSR2Xmd0Lodrv7dShvTE+VxAwKTYvqrWKcN8OllbjFLGQb1+WX+a3tbUi
+	 VGzZ13uMz0nRJKFsAJp+KAJnGU+NCNZ9rcj8+O0Yp4Twzwrev/CmUMZ2d+GVvkQrW6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403901;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LcNSLKC3UOX1O6Br45RbyOM/+VsFCgGZHqQjlbnbcjw=;
-	b=BeNVozvD5xKZmaembC7iTXEQ8KHhcWEBkQt/Gx1vbWwCMXVu8MYK3mwgkJ2kTl0bb7hC
-	 1tLHygnTppLDl7nQkndoLLzub925DGc3kk/oXt5nYJUoE7wZ0wMrX3AK/8X7jcnRjSL7l
-	 q/rhPIVXvkvfRqSiONoeGPIsk2cdh0WR1Uf1ECkxV5xv1SLGDcBfySQDh8p8P185bKxU7
-	 6nYsGc1g4oNy+TdnX+7nEC0bSvVrfx+r1663V+6x8w/IVfal3w893TIlHgqHBqTOumgHv
-	 B7fsB/mZ35eZiM0OPZ3eisl23wxU+n7kUPhtKG0oz3nlI2rdrEkR6bJH+yT75t94zUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404480;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=QvRYsWibacLLFQiE4Xz/XFEFMHDXKVPaJ4cxZ+qhCKI=;
+	b=cYYWru2InzDWBGUExqhSKFgXwRTAsmAuLVEd+YFHNc3vS9vakDo1pAioOORkBLF+NiJJ
+	 4F402oJytIeVl5XCUX3MtuKCXqfOEw1vj6QrA/nPPF739eM2rgt+/Y6D71hZPOc5h+Jn1
+	 VEs7nCrCQqsN5DW6hDmd8LnIoTasDOMm58Lpllls4D7ayh58PJa7E/ynPl88IKeXNUdAi
+	 6YQU3YxZfLpf1JiacTf1fQaUu0kRRBZm7TZJmpKdG3GaEdIeHXukK+NFbhRn4OQEBN1wN
+	 ubkwFS1DgCKILdzEVnH7ou0+BYhEWgxOdOf4ia3ZyVjMcFUHgQ2SEYxsmUYZBLnL45w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WeCt6nDa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=GKw7Bn4X;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E28C6606A335;
-	Fri,  4 Dec 2026 17:05:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D74606A32D;
+	Fri,  4 Dec 2026 17:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4D74606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WeCt6nDa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E9271F0093A;
-	Fri,  4 Dec 2026 17:04:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796403900;
-	bh=LcNSLKC3UOX1O6Br45RbyOM/+VsFCgGZHqQjlbnbcjw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WeCt6nDanirjzGeB8XTT07BZ9KP+v3xehLEZRncBf/rpLSnN91VP/StKGcQRgjrTa
-	 kuqVmR+Sia/KrLxzCfNu8Zqr0Zmoyh7H7KPVyFY0k3d8Z15niRgQtyW8OF8dBzcvVQ
-	 kwmXS3/bXFQfGvZTXP5J3OPJFUh9GEGmGDtTFNZW4mYhPjrDFXZ5oKZJk4HtxPn4xf
-	 CheuMjwiGCpXo9OFLMDp2liCi/EcjLlOEhh9QDtnkvjqRhBAZ/ma4/QlnnhFeDrEcT
-	 N8BiGu1jZ1ulmZ49J3qAaa+NHROsfjfQ3aR2BPzQ2a8dVzFfL2/hUQLSsAkX9Gl5Vf
-	 R7CLP+3TGiIPw==
-Date: Fri, 4 Dec 2026 17:04:52 +0000
-From: Simon Horman <horms@kernel.org>
-To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Matthieu Baerts <matttbe@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>, David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
-	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
-	mptcp@lists.linux.dev, netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org, Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Subject: Re: [PATCH net-next v1 3/6] ipv4: raw: do not use
- skb_header_pointer() in icmp_filter()
-Message-ID: <20261204170452.GB192805@horms.kernel.org>
-References: <20261124130631.1886963-1-xuanqiang.luo@linux.dev>
- <20261124130631.1886963-4-xuanqiang.luo@linux.dev>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=GKw7Bn4X
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=QvRYsWibacLLFQiE4Xz/XFEFMHDXKVPaJ4cxZ+qhCKI=; b=GKw7Bn4XJcqmDOvnycxgRyuMl8
+	hu4CrOxNRGS1bNTWSQgAkgU/1NFO07S1rIGzEhEHNWXpXBhc8IC+qXLYXfUAQXVMv+4/+qNgZZUOV
+	xHUaOCpGTHmepwXtiLaKRhD1tLh507udkGveA1vx+ksftBdvg0HV03dDCvMZS4psjRSL1ivKnkMwx
+	mlypwpx3yhphN6TXrRUvrP1UuS056TtLMhrfyLtQ9rmq2BA41XQQYTQ6QgGjv7Cs4N6D3kP7R+J22
+	ht7BVW1Xsd9USIMKdXpRq7o7LYoHXKGafBgOYh20agF6h524hsKHyWlYo/h+LlQGI5Xik69FRcJLa
+	7r/hbwgw==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZWrk-0000000CMmf-1Ive;
+	Fri, 04 Dec 2026 17:14:36 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 6FE8A300673; Fri, 04 Dec 2026 18:14:35 +0100 (CET)
+Date: Fri, 4 Dec 2026 18:14:35 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Ian Rogers <irogers@google.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-perf-users@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH v6 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix
+ filtered event enabled time
+Message-ID: <20261204171435.GX2668804@noisy.programming.kicks-ass.net>
+References: <ed76be2c2d97d398770d742df8028634925da3e4.1796365469.git.irogers@google.com>
+ <sashiko-outbox-249279@kernel.org>
+ <CAP-5=fWpeLP4Cm3NKi_NKjhvE+6bmhd2XChTd=cj_6iud+n9fw@mail.gmail.com>
+ <CAP-5=fWU=Mhm6ntqGCW=qKa0N2gCpv4Qa1qmY94EvmSguFDJ_A@mail.gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -82,67 +70,89 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261124130631.1886963-4-xuanqiang.luo@linux.dev>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAP-5=fWU=Mhm6ntqGCW=qKa0N2gCpv4Qa1qmY94EvmSguFDJ_A@mail.gmail.com>
 
-On Tue, Nov 24, 2026 at 10:06:28PM +0900, Xuanqiang Luo wrote:
-
-...
-
-> @@ -166,10 +164,10 @@ static int icmp_filter(const struct sock *sk, const struct sk_buff *skb)
->   * RFC 1122: SHOULD pass TOS value up to the transport layer.
->   * -> It does. And not only TOS, but all IP header.
->   */
-> -static int raw_v4_input(struct net *net, struct sk_buff *skb,
-> -			const struct iphdr *iph, int hash)
-> +static int raw_v4_input(struct net *net, struct sk_buff *skb, int hash)
->  {
->  	int sdif = inet_sdif(skb);
-> +	const struct iphdr *iph;
->  	struct hlist_head *hlist;
->  	int dif = inet_iif(skb);
->  	int delivered = 0;
-
-nit: If you have to respin this patchset for some other reason then
-     please preserve reverse xmas tree - longest line to shortest - order
-     for local variable declarations.
-
-> @@ -178,13 +176,19 @@ static int raw_v4_input(struct net *net, struct sk_buff *skb,
->  	hlist = &raw_v4_hashinfo.ht[hash];
->  	rcu_read_lock();
->  	sk_for_each_rcu(sk, hlist) {
-> +		iph = ip_hdr(skb);
-
-FWIIW, I would lean towards declaring iph in this scope.
-
->  		if (!raw_v4_match(net, sk, iph->protocol,
->  				  iph->saddr, iph->daddr, dif, sdif))
->  			continue;
->  
->  		delivered = 1;
-> -		if ((iph->protocol != IPPROTO_ICMP || !icmp_filter(sk, skb)) &&
-> -		    ip_mc_sf_allow(sk, iph->daddr, iph->saddr,
-> +		if (iph->protocol == IPPROTO_ICMP) {
-> +			if (icmp_filter(sk, skb))
-> +				continue;
-> +			/* icmp_filter() might have changed skb->head. */
-> +			iph = ip_hdr(skb);
-> +		}
-> +		if (ip_mc_sf_allow(sk, iph->daddr, iph->saddr,
->  				   skb->dev->ifindex, sdif)) {
->  			struct sk_buff *clone;
->  
-> @@ -208,8 +212,7 @@ int raw_local_deliver(struct sk_buff *skb, int protocol)
->  {
->  	struct net *net = dev_net(skb->dev);
->  
-> -	return raw_v4_input(net, skb, ip_hdr(skb),
-> -			    raw_hashfunc(net, protocol));
-> +	return raw_v4_input(net, skb, raw_hashfunc(net, protocol));
->  }
->  
->  static void raw_err(struct sock *sk, struct sk_buff *skb, u32 info)
-> -- 
-> 2.43.0
+On Fri, Dec 04, 2026 at 08:39:14AM -0800, Ian Rogers wrote:
+> On Fri, Dec 4, 2026 at 8:38 AM Ian Rogers <irogers@google.com> wrote:
+> >
+> > On Thu, Dec 3, 2026 at 11:00 PM <sashiko-bot@kernel.org> wrote:
+> > >
+> > > Thank you for your contribution! Sashiko AI review found 2 potential
+> > > issues to consider:
+> > > - [Medium] perf/core: O(N) INACTIVE scan per tick in
+> > >   perf_adjust_freq_unthr_context()
+> > > - [Medium] perf/core: O(N*S) sched mutations and double userpage updates
+> > >   on rotation
+> > > --
+> > >
+> > > commit 7f7c05c1a50554767d36de028fe90262549caf18
+> > > Author: Ian Rogers <irogers@google.com>
+> > >
+> > > perf/core: Add PERF_EVENT_STATE_ON to fix filtered event enabled time
+> > >
+> > > This commit introduces PERF_EVENT_STATE_ON for enabled events that are
+> > > filtered out during sched_in and reserves PERF_EVENT_STATE_INACTIVE for
+> > > flexible groups that cannot be scheduled due to counter or exclusivity
+> > > constraints, linking them onto epc->flexible_active after the active groups.
+> > >
+> > > > diff --git a/kernel/events/core.c b/kernel/events/core.c
+> > > > index 614f9f0e65005..fc312d3e309fd 100644
+> > > > --- a/kernel/events/core.c
+> > > > +++ b/kernel/events/core.c
+> > >
+> > > [ ... ]
+> > >
+> > > > @@ -2505,16 +2509,23 @@ event_sched_out(struct perf_event *event, struct perf_event_context *ctx)
+> > > >
+> > > >       perf_event_set_state(event, state);
+> > > >
+> > > > -     if (!is_software_event(event))
+> > > > -             cpc->active_oncpu--;
+> > > > -     if (is_event_in_freq_mode(event)) {
+> > > > -             ctx->nr_freq--;
+> > > > -             epc->nr_freq--;
+> > > > -     }
+> > > > -     if (event->attr.exclusive || !cpc->active_oncpu)
+> > > > -             cpc->exclusive = 0;
+> > > > +     if (active) {
+> > > > +             if (!is_software_event(event))
+> > > > +                     cpc->active_oncpu--;
+> > > > +             if (is_event_in_freq_mode(event)) {
+> > > > +                     ctx->nr_freq--;
+> > > > +                     epc->nr_freq--;
+> > > > +             }
+> > > > +             if (event->attr.exclusive || !cpc->active_oncpu)
+> > > > +                     cpc->exclusive = 0;
+> > > >
+> > > > -     perf_pmu_enable(event->pmu);
+> > > > +             perf_pmu_enable(event->pmu);
+> > > > +     } else if (refcount_read(&event->mmap_count)) {
+> > > > +             /*
+> > > > +              * active events get this through ->del().
+> > > > +              */
+> > > > +             perf_event_update_userpage(event);
+> > > > +     }
+> > > >  }
+> > >
+> > > [Severity: Medium]
+> > > Does transitioning every inactive flexible group and its siblings through
+> > > event_sched_out() and group_set_inactive() regress multiplexing rotation
+> > > latency and double userpage updates?
+> > >
+> > > In perf_rotate_context() (every 4ms in hardirq context), __pmu_ctx_sched_out()
+> > > now walks all groups on flexible_active, including unscheduled inactive groups
+> > > and all enabled siblings, moving them to PERF_EVENT_STATE_ON and updating
+> > > mmapped userpages here.
+> > >
+> > > __pmu_ctx_sched_in() -> merge_sched_in() then calls group_set_inactive() on
+> > > those same unscheduled groups and siblings, mutating them back to
+> > > PERF_EVENT_STATE_INACTIVE and updating mmapped userpages a second time under
+> > > ctx->lock with IRQs and the PMU disabled, even though neither the CPU, task,
+> > > cgroup, nor EVENT_TIME changed between the two calls.
 > 
+> +Peter Zijlstra
+
+Just ignore the thing if its wrong?
