@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360417;
-	b=KX7zdpUL/3iZVqwlI0v8EOTeaoBYCw3qAUhuhIpesD8Z/SIx6qomViAtBhnvy8JmvATN
-	 elqYcQYsijj296hNtmPYMXmneKuNopyOP4RfeANfHOt+VmpzZq/+Lsh1c0PLCoAsvoCI0
-	 g+QvzBe5RAUaxZpPk1bbCKo+GQtx/USCj3BdAv2cWOAkkVxcDb55+EvvDGFcpFbF+vlRI
-	 z8JF84xwgcrdS8tGN1R/saQoktj26F84JV/1yt3xMSfmEU+gSqGbBbyP1SY6l56jW/ZGB
-	 iF1C7/y8oaYbxN1WYln22BjD78LoEI1h0Y8QhS0ql2gNRae72nc+BOjdgDUKiJFoBFw==
+	t=1796360423;
+	b=qimdVs59Ry8nn5hHeRe8MPl10jW/ztB4jXDzgooxBT9WDrYiyhaC7eXu1n4aVEp32DGG
+	 8xxItv8YaKgJG8m8YVuV2NcRhPe5NMp/Mp9uLI+Q4cf4IWRWFCkaPymdAV57auP6pnSgV
+	 QvBS4SN1N2oQhGy4oZwYng7S19aIU1uCskUHC0m67U/TH1WnKLdjSj27L8bVuEzEbldFQ
+	 Vxh1kdaIrt+jNd1VmZBK0tP5PnuMv7uuuoUdgxwRgfEoFQCIQ03ki/ITvyWjfwhVn4HVa
+	 GsG/VtfFfDeuYYWkKOY1lt/M2wlMDjqmhYpkPN6xa9cj7acBOSzzbdp1HdMZCXc2ttQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360423;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=wmT9FCWVIvhiqOE1K6SGArmFgOPipbRwkdFx3JIPQ+U=;
-	b=a29FVB0vWpaaG/1rTJHMauxQiPg9Lwvg2cwE6LP3x7Dq3lhjTAkU+qIF1LZyz1D5+Xqv
-	 wgMhwUmCOmq4WMChe8K4KpTXpWNqcnyUyFM0Ein8CJ2nzBxVenCzSH8vC+KkaKNkyeWw/
-	 W6KXFoKnI2dg25+oURF5b0Y5rpet382gmouX5MwuYS1X5+PsK5jAa8w4R9gXF/g8eEFU9
-	 Esej+wplmQZoA1HSAzZzNZk9B4X7Sa18FHsDedguKm/ir0WUdl4x7MhzabAFaeMzsYnaR
-	 QfAMrgo+fTnanv4JRsnJLsH7+b2tdDMKi8dC+bApWeDsE154vnBxPN5J8Z3ip26cznA==
+	bh=KTRlNyVVRaIVde9eQ/ZinDmOluFe+7PF/cQslrJNc2g=;
+	b=eeW1KEyxwqHE+mIdrcxsGAaYk0kpqmKG+rtFyqAXTBc7cYaT24lC+CxF+SNclJ15OB2y
+	 kjmxiM+dM1USQCXNAFn42xlWJvn9VyZXw1p5yf+FvwXJeRLhjGCZKcnmOyKD4fyQuB0He
+	 UtPfEYCb535n1Z418obDIDVDBXKn0/uIvDmQsW2YK+WX9U4ec+OQwGSUJTGOw89Ldb+Ha
+	 zoB0o70RoLXZNMpEV4a70Vzs7sZfpLPfy0ePbTDjwae1C3tgOT1wbUfKmLyNZ6v2Dkq6F
+	 /XclkefmWKYFk0g2lRWkL6sy6K3KmaCXo6CiZ2rOBWfLjTDJDWy9L7Ag9vRHP2S53tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fQeEY/+v";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrR31PUN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8CAA606A6A9;
-	Fri,  4 Dec 2026 05:00:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5A2760A262C;
+	Fri,  4 Dec 2026 05:00:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQeEY/+v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3045C1F000C2;
-	Fri,  4 Dec 2026 05:00:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrR31PUN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EA0C1F0093B;
+	Fri,  4 Dec 2026 05:00:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796360417;
-	bh=wmT9FCWVIvhiqOE1K6SGArmFgOPipbRwkdFx3JIPQ+U=;
+	s=k20260515; t=1796360423;
+	bh=KTRlNyVVRaIVde9eQ/ZinDmOluFe+7PF/cQslrJNc2g=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=fQeEY/+vfSMBsyf/3QG+HVv1HSn66Z6rzh67Zyc97mI/ew9Y6rb3N0h1VhRPe46pl
-	 OIzw/pbqnDutVzKbJZ314FOJt8avsdqUfFlQhq0he6qilZskqQUGCBBrhccDlpWE/j
-	 seB4eAXr46C3XYZQWtCkjAGEQRfTog7fLZBhcUkFKQvTQDtt6UpgUQ7sN+zoxiCX3D
-	 y1hYosXaTHEms4Zug6m4rsLs9dkdZ6e00iyCc0YjMR7ETlbgjLjOwrXOaKad7esDKC
-	 AcCgkUXyMcraGiyFnujjlUTUOJSUQeDCxLhiOPJ1CTVCvybxmMsxoyj9R8HleqVzW+
-	 Fe1VAhxdCkgUQ==
+	b=ZrR31PUNRi0vOCflFqBTh62Hyh081Xa1963/JFAs0wZMHMDGAT4gphCzlXxB+F6oU
+	 TvUjGPSxs0qdRsSGT6ODd4iXTrP4UgEleHKw7BA8sSX5BETUYX14RWGeTkIESPpmia
+	 NPfyG/imuvcB+9BmyUpoxVF3Bsa3yurHkvqfLlNONXARdGpYdixBZoxvg4jBTfCQPp
+	 ZwvCvYRIBW7XPfeywVU/TdNvsREldRP2duOY+KaEw6diO//rhFvAMBzTTvAxG2Cf9b
+	 yML2kyxtBR7ahswtgHkMAV9oavLFTFK/67+I5A+/y8EYK1Q7NGFWp9lUC91PqJAP0e
+	 jL+ocvBZD2wsA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9D83924A7A;
-	Fri,  4 Dec 2026 05:00:17 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9613924A7A;
+	Fri,  4 Dec 2026 05:00:23 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -54,48 +54,44 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v8 0/2] selftests: net: veth: propagate check
- failures to exit status
+Subject: Re: [PATCH net-next v3 0/3] tun: trim per-packet work on the write
+ path
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179636041564.834438.4365092761908559921.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 05:00:15 +0000
-References: <20261201071206.7311-1-emmaonana18@gmail.com>
-In-Reply-To: <20261201071206.7311-1-emmaonana18@gmail.com>
-To: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-Cc: tianyi@cloudflare.com, hangbin.liu@linux.dev, willemb@google.com,
- kuba@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, shuah@kernel.org,
- ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, skhan@linuxfoundation.org,
- kernel-team@cloudflare.com, tianyi.gao@linux.dev
+ <179636042164.834438.4473263690195580302.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 05:00:21 +0000
+References: <20261127141406.651406-1-antonio@mandelbit.com>
+In-Reply-To: <20261127141406.651406-1-antonio@mandelbit.com>
+To: Antonio Quartulli <antonio@mandelbit.com>
+Cc: willemdebruijn.kernel@gmail.com, jasowangio@gmail.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
+ netdev@vger.kernel.org, bpf@vger.kernel.org
 
 Hello:
 
 This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue,  1 Dec 2026 08:12:04 +0100 you wrote:
-> Four checks in tools/testing/selftests/net/veth.sh report failures
-> without setting ret, allowing the script to exit 0 even when a check
-> fails. Set ret=1 in chk_channels() and the three "bad setting"
-> negative tests identified by Tianyi during review of v2.
+On Fri, 27 Nov 2026 15:14:02 +0100 you wrote:
+> Profiling a link-bonding daemon that writes every packet to a tun device
+> showed tun doing per-packet work its packets do not need:
 > 
-> Patch 1 fixes the invalid TX channel test, which used nproc + 1
-> to determine an out-of-range value. However, nproc can be lower
-> than num_possible_cpus() when CPU affinity or cpusets restrict
-> a process, meaning the kernel may accept the requested queue count.
-> This could cause false failures on a correctly functioning
-> kernel once the propagation patch makes failures honest.
+> - patch 1: a BH-disabled RCU section, only to check for tun's XDP
+>   program, which only TAP devices can have
+> - patch 3: the parsing of an all-zero virtio-net header without
+>   IFF_VNET_HDR
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v8,1/2] selftests: net: veth: derive invalid-tx test value from kernel max
-    https://git.kernel.org/netdev/net-next/c/8c7c33b40c10
-  - [net-next,v8,2/2] selftests: net: veth: propagate check failures to exit status
-    https://git.kernel.org/netdev/net-next/c/912e6e578d91
+  - [net-next,v3,1/3] tun: don't disable BHs for the XDP program check of every packet
+    https://git.kernel.org/netdev/net-next/c/5bb057f3955d
+  - [net-next,v3,2/3] tun: read tun->flags once in tun_get_user()
+    https://git.kernel.org/netdev/net-next/c/08be71f2f858
+  - [net-next,v3,3/3] tun: skip the virtio-net header parsing without IFF_VNET_HDR
+    https://git.kernel.org/netdev/net-next/c/a3b420585716
 
 You are awesome, thank you!
 -- 
