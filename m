@@ -1,87 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398327;
-	b=N4M6IrmDvReLShcrxSh3+WqK8xTGB9uQ/EyjwCi9+M0hTjyJy3jxLzQ8bjR4CHtqCBiN
-	 P2VCKoib0yC0PDw00ZkG4vLVKLTtr2tlJ7mFHWP1gy9BhzUIvtT8j6792HDnW6XWTm417
-	 E5vNDlnMVfIQ1WybRhTL5bmvc1FeZ1Gy4RAdeKluIF3/dZq6oPMQ7QqAlDn+s42zk6OPD
-	 KONW68tlTg9wdMWEIQUjaSb9VdiaEWrgvXr9m2WiM6p+AE/Q0ShfhjpI5p0izBpHulK80
-	 UyHLBkaZqmEeUdJHB3BvidDkG4AZtR1HVrn8PJJ7VG94N0ZeAmfBqyiOw5Er/rkokDg==
+	t=1796398412;
+	b=HnhiDbVC0XoXiZWSB2vv7aK7qTKq5GYzKG8nouxiU1uKZs1xJdinX7LDEUyrC+tBngK0
+	 qHD76kVNoBFdksziQkwT9HQ+bQg+PghpPGeicri2NlkydzJoCyiIPxTZLjAutdJHC5+Oh
+	 XdqqvwCW05rJr/bjERA5b7wnLteb6vOuA3TcOPuw0xVA5MNxCDSqJCMXjt6H9W2PsQN1y
+	 RrzHU5Blpkx1fuvBUHY9cLgP4/oZvXFOWWTxXfILzaIzrh9IGQLtelIykdOckrEycDyg4
+	 bpE7gPIRMu9cLFp0gi6w7b/nzvoQRfyqJOLSy13RgEE2aPZrTVifpFjDOzHDnDgMFLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398327;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=gB190Ws59HbTXWNFeHU8So7sTozYW3zRGtL5q69pV6c=;
-	b=wfWDpUsrD4j2DB6vc5xkzjqbdEjn3Hzn16izcxXnoF/H5GJL0U7tynBIiu8HrhPO/cfN
-	 1SeRZm7d2W9hmETi0tMSVKbUf2smUpl5nP1dEZ5QrpZfnsPuL5gS8u8Wnuj6baDLL+WPM
-	 hU3ZMg3OLUSsPpL1MPSrXnCGwmY59INAvfvxvr+Hf8n/dpAaybHKWUTlXe0fUzgiTM5Xx
-	 NjqHNRnmzz7qPTNYroEsVnQhBXq/qnPhj7IkDgf1g1TicYKrUDJEjn3YyYD3zJ7QY67zB
-	 6wFp8oTtdmDzQXwXWpm/HBB42V0s/YlOGFRaTOJZe9+5R9LX39y7iCnoLRU3RPmpYrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398412;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=n0dpDNH78KTirVlJsCK9o0agu5FEIyOSiZ4VG8w1wII=;
+	b=P4TraAE3FUuQn4YtD1c/ygJClJiZNDAuIQq5wo5VB5sktYMezskQcL/a97Gg1TEUTunD
+	 kM/ebWgLQ8YpfKlpKETaJp9dNbIL8Es4cQOkoI65fKKowuBvKUPJZq4OXx/U71WTXDXXH
+	 9fcZBds76K0t9KOhkN+n1j2Vu79wKRvaF25iW1HkOfgWmqkFOgUUX3QR1AOsD3xsf4GK+
+	 l5ysQ7sgSHOkTdJxmFLCj//QzCO5wcmaulQTYE/+LmK6gSQ3orEEWs+kHWIG7qYTGVELY
+	 VHSzAG4Hf0H7CKDaJf0ExCb7ngSchsos2+AsxHYKyudgc8GYok3gNVmmOFHWX39RRWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BKf+JP1Y;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YJpXUwbY;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=CN+VfrR5;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04CC6606A322
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 15:32:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04CC6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71E9606A322
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 15:33:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D71E9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BKf+JP1Y
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EYZOl742768;
-	Fri, 4 Dec 2026 15:31:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=gB190Ws59HbTXWNFeHU8So7sTozYW3zRGtL5q69pV
-	6c=; b=BKf+JP1YuW+r4F2RzOn4sSL8MdgIGKp1+a0egILWT27FZONREMm8L45Ua
-	IEu7XBC2tktGii/Sol3fjPHA7cUyvHnyn8J9dppRrm+xT3Fef8KOJHPMDQEUaCt0
-	G+RN5WA6+8DOnnxjxln8rmRxKQQvy6ghu+gsBwqYG+xTHFWlvMobMUPmrIozGKU9
-	fYef1OXfdwzFKoSrohPU4EbCHIodMcYtmA6a3WJXckviaHU2ZJZHHe/aryXwEmwJ
-	t6gsjd8wcHdoGx+614qnuhSpGbKRD7OAOe0wo6t09uqrTDpLDXz9he3ilW4kQkbS
-	qe7Wn9sO1q1e1xP0forTonApOi8OA==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgctj05-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 15:31:49 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EYVxW1530417;
-	Fri, 4 Dec 2026 15:31:48 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajskjjm-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 15:31:48 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4FVlDh20382362
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 15:31:47 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1DABF58056;
-	Fri,  4 Dec 2026 15:31:47 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E1F785803F;
-	Fri,  4 Dec 2026 15:31:44 +0000 (GMT)
-Received: from thinkpad-p1.damusercontent.com (unknown [9.111.60.145])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 15:31:44 +0000 (GMT)
-From: Maxim Khmelevskii <max@linux.ibm.com>
-To: Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
-        Daniel Borkmann <daniel@iogearbox.net>
-Cc: bpf@vger.kernel.org, Ilya Leoshkevich <iii@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>
-Subject: [PATCH bpf-next v2] selftests/bpf: Fix flaky refcount asserts in map_kptr_race
-Date: Fri,  4 Dec 2026 16:31:30 +0100
-Message-ID: <20261204153138.31801-2-max@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YJpXUwbY;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=CN+VfrR5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796398410;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=n0dpDNH78KTirVlJsCK9o0agu5FEIyOSiZ4VG8w1wII=;
+	b=YJpXUwbYCxHC2sITo9eDkXSgjw8oKmYHzwJGsJPScKOfD0nYEmGAwyk/6GhwPOTpgpePsb
+	gXGZtE05zvtuOrzwm2Bqom95dfmXE7QEEVS9PvFtl9CP/mh3iUYUhjNmjbNw+sc7aplT6e
+	ma/nACUroHgfLnl7TxbY32aZOL9VVE0=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-433-ZQGS-XFtPJesdG9n-XHTgg-1; Fri, 4 Dec 2026 15:33:29 +0000
+X-MC-Unique: ZQGS-XFtPJesdG9n-XHTgg-1
+X-Mimecast-MFC-AGG-ID: ZQGS-XFtPJesdG9n-XHTgg_1796398407
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-48e0ef019a4so828941f8f.3
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 07:33:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796398407; x=1797003207; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:to:subject:user-agent:mime-version:date:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=n0dpDNH78KTirVlJsCK9o0agu5FEIyOSiZ4VG8w1wII=;
+        b=CN+VfrR5PonOsJ8TCZeEnxzR7MBEHumqe+tH1+J4jBvAU1EUHgQacw4N/R9v+BaMpk
+         /ok8ykeBkBFB1Vg/Kd4il8EKq5gKrt/kkp9vlXCdWveab5Z30BbDnestUcIFUl34ju3T
+         d0029kz3B7atzXUnxAV9vaw9qmWFopnh69SgkzZHDE2UDxQBoyqsRclgqqn8gZJtMX4n
+         9nynzI+j08ZwEf9lI8seZDLY9huhFCjvT0NrdMfyQeV2Biwan8MJ+dRh9LWPGqSX4kRc
+         hNzrvVbEYFTaWuTClx7Y/V2mTI295Wr2xnb5Jvgf9Iw2X+DSRbiMns59I+BuD/ewNte3
+         sVrg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796398407; x=1797003207;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:to:subject:user-agent:mime-version:date:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=n0dpDNH78KTirVlJsCK9o0agu5FEIyOSiZ4VG8w1wII=;
+        b=BN5THJJ6ailxjbd/bNJJODFC4FZIjfp0COjdrV1/IxUPDhb16yd+CDy9N0H/j0z6lS
+         J8WHvh/s0aDE7V70vp1QtOtSpU2haL//2PH7f3KvXDHP481jL32V8L0ZxA06gMVOYhvh
+         8I8S0xcpFREIX08nmowNl9OjZXp+FEEh7OzVu1seacktCZqmoZgmE8xICTVaJ2JnnAc2
+         8q2nRXxKdgPhshMy55zoejaKpzEEqAJaNWUhFkI/QzFcJn2j4bMOIuXRSxWGxfUEfmky
+         k5IOVb+mRlhKgVIZWFF1stkjkmcym/0zq4RhCp7EoefdDtagk7o7uxBDAbmX5nI/IGAF
+         LjWA==
+X-Forwarded-Encrypted: i=1; AL+hErFst/rCLndmmwPVZQY4GgXlc98Fo1KkdqB2E4zCnG1880BM+E/6G3VzUO1OtDYU7tDCrm8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFnY5wUeBysrdNHEgNwvK1c3j9BkB4Wz6Mf6Bpw2onQVhaDRsJQ
+	SdoYhIjQZH9cCFQW0UmvqecGQYqZZ8Tpf7TCUsmmOeGAbole63GHUKgaIdnjJgIDAPrt/Nvn6I1
+	4kWdN6Efhpsssk9M5krWRTSGw96f3JHcDgpDMK5A5rNbBVoHlUnPJ2WQX41Bf
+X-Gm-Gg: AZFdTZei2VvMAayn97NgG8xMyNbyuSDf8tYv5W9JDm9D2QB8+lISEYNFArdOQ3sI+wE
+	5VCBoj88m6G8B+G93UgR5wyp0XYHNWbXOjEnYlM1SzYfiUzOXYL0AJZYv2B+SnKlXS0z6XuzkeE
+	w1grHeCM1sk8oFxUWk0d30Yx+jtX7HQkW+VA42jMD5mBVYCFiNkWmXFh0Wcit2ZdzJ0Na9M9Pd9
+	KIg1NSNFU9YNC2pO+oEvSdcgl+AWysv2JAQwWscdc/P1Se5sz1f1vSFBJEFhJ9iO+Sg1LJp97Cx
+	ctIA3QyKeP9hPhgyQA12BO8qgyL0X/v/nbEvFKznyLs/40yPqu8Yp6CscK7ygh3DoEU21uQKThQ
+	G5I3FP9Z03yEaTz1lw9PnCfIFmBOEZF/hMKBaN54tnEsNZZaGx/kqwGeg6CBSn+uKPGL2omjEqA
+	fg35D34Q==
+X-Received: by 2002:a05:6000:2997:10b0:4ad:5e91:8fcb with SMTP id ffacd0b85a97d-4d1e974df54mr3822460f8f.25.1796398407279;
+        Fri, 04 Dec 2026 07:33:27 -0800 (PST)
+X-Received: by 2002:a05:6000:2997:10b0:4ad:5e91:8fcb with SMTP id ffacd0b85a97d-4d1e974df54mr3822425f8f.25.1796398406885;
+        Fri, 04 Dec 2026 07:33:26 -0800 (PST)
+Received: from [192.168.0.101] (185-219-167-205-static.vivo.cz. [185.219.167.205])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174452809sm6133838f8f.53.2026.12.04.07.33.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 07:33:26 -0800 (PST)
+Message-ID: <05f3cb4e-de0b-45c0-a844-b1f9f78c6f01@redhat.com>
+Date: Fri, 4 Dec 2026 16:33:25 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,164 +111,131 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: 7q7ulOJUTwqZw_-tKkxql08JxrvNskTZ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2MCBTYWx0ZWRfX5W5ANkq7lTaZ
- OU0oGKoPW+85o0uEps5VcGPzLStrvENhhiCnv+2B7wUg/l1e9NkpmtClqJUv9YdGB/T4+azoMmR
- MtB2ziQ/Z9CBRD37K4WOM8qSPbd9tAS00aKfaq3qCZValLwLf4cW0t/tdvTR7gIjhiImejYu9ZC
- BHte7qMsTgCTHajwsQ1Z1fkF+EG5ZKsAiPOujIrMcR/pZc1fhDooIWYmlhz7Z0yoJEDQKM5L5MY
- mKZdMkVzStBsYDMiyVcq9znxclmYmv2+RgXUonLsFPC2zH3DKfV7A4pGDhea6IWxMdfvRIdzAjE
- cMbE9px2yUbSZGI/Ihi6JRK5Ci98CRyzwD2hXBdR3KWULqoCek90IorFhtC3AIJFN94yJGi4W8V
- OVhq/dhgQ5Msjbmh+5u4UW5qISJop95mfX4LTACbzXGnk/E9kpR9XiFjoUxJZlKCg/tIJGwhbBw
- dkixTb4N+ZXQPeFE6bA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2MCBTYWx0ZWRfX3L8Yj6hz2QGK
- SWNiTp+/UfoKlphBy1VdfOOvIo0/81B+3IAZ1JlUl/fRdsCH6HIim+3Oony5LGLkIp33RZLZSnA
- UxAOhvU9ivr5/9icNUDTlDlPxj+tBE0=
-X-Authority-Analysis: v=2.4 cv=AdkkjHXG c=1 sm=1 tr=0 ts=6b12dce5 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=R-auyYIeKg7cDhcxKrEA:9
-X-Proofpoint-GUID: 7q7ulOJUTwqZw_-tKkxql08JxrvNskTZ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 priorityscore=1501 malwarescore=0
- suspectscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040060
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 2/2] x86/bugs: Restrict BPF JIT IBPB flush to
+ CPUs that ran BPF
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+References: <cover.1796391323.git.vmalik@redhat.com>
+ <7ac95882a7218a0494304189d4f500fa589a651d.1796391323.git.vmalik@redhat.com>
+ <sashiko-outbox-249954@kernel.org>
+From: Viktor Malik <vmalik@redhat.com>
+Content-Language: en-US
+In-Reply-To: <sashiko-outbox-249954@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-bpf_testmod shares objects across tests; prog_test_struct that holds
-cnt.refs.counter is one of them. Refcounter release is deferred behind
-an RCU grace period, so it may still be pending when this test asserts.
-Add a new test prog which attaches to bpf_kfunc_call_test_release and
-checks the reference counter. If the ref counter is 1, it indicates
-that all references were released. Use the new prog to wait until the
-references are released.
+On 12/4/26 15:17, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] bpf: link failure on CONFIG_BPF_JIT=n from bpf_prog_mark_ran()
+> - [Medium] x86/bugs: bpf_arch_ibpb() skips CPUs that ran
+>   bpf_run_async_cb()
+> - [Medium] x86/bugs: bpf_arch_ibpb() skips CPUs that ran BPF trampolines
 
-Fixed tests:
- - test_htab_leak
- - test_percpu_htab_leak
- - test_sk_ls_leak
+These 3 were already flagged in the review of the first patch, I'll
+update my patches accordingly.
 
-Reported-by: Ilya Leoshkevich <iii@linux.ibm.com>
-Reviewed-by: Ilya Leoshkevich <iii@linux.ibm.com>
-Signed-off-by: Maxim Khmelevskii <max@linux.ibm.com>
----
- .../selftests/bpf/prog_tests/map_kptr_race.c  | 28 +++++++++++++++++++
- .../selftests/bpf/progs/map_kptr_race.c       |  9 ++++++
- 2 files changed, 37 insertions(+)
+> - [Medium] x86/bugs: bpf_arch_ibpb() skips CPUs for reused non-BPF
+>   execmem VAs
+> --
+> 
+> commit 781f81166f8975129aeee336798a4632f98a3a71
+> Author: Viktor Malik <vmalik@redhat.com>
+> 
+> x86/bugs: Restrict BPF JIT IBPB flush to CPUs that ran BPF
+> 
+> This commit changes bpf_arch_ibpb() to use on_each_cpu_cond() with the
+> per-CPU bpf_prog_ran flag so that only CPUs that have executed a BPF
+> program since the last flush receive an IPI and IBPB, clearing the flag
+> before issuing write_ibpb().
+> 
+>> diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
+>> index 4ced10c6ba0db..08eac5cf2c32d 100644
+>> --- a/arch/x86/kernel/cpu/bugs.c
+>> +++ b/arch/x86/kernel/cpu/bugs.c
+>> @@ -2253,12 +2253,18 @@ static void __init spectre_v2_update_mitigation(void)
+>>  #ifdef CONFIG_BPF_JIT
+>>  static void __bpf_arch_ibpb(void *unused)
+>>  {
+>> +	WRITE_ONCE(*raw_cpu_ptr(&bpf_prog_ran), false);
+>>  	write_ibpb();
+>>  }
+> 
+> [Severity: High]
+> Does commit "bpf: Track CPUs that have executed a BPF program" break
+> linking when CONFIG_BPF_JIT=n?
+> 
+> kernel/bpf/core.c defines bpf_pred_flush_enabled and bpf_prog_ran inside
+> #ifdef CONFIG_BPF_JIT, while include/linux/filter.h defines
+> bpf_prog_mark_ran() outside that guard and calls it unconditionally from
+> __bpf_prog_run().
+> 
+> Any build with CONFIG_BPF_JIT=n that compiles a caller such as
+> __seccomp_filter() in kernel/seccomp.c fails to link with undefined
+> references to both symbols.  Guarding bpf_prog_mark_ran() with #ifdef
+> CONFIG_BPF_JIT and providing an empty stub otherwise would avoid this.
+> 
+>>  
+>> +static bool bpf_ibpb_needed(int cpu, void *unused)
+>> +{
+>> +	return READ_ONCE(per_cpu(bpf_prog_ran, cpu));
+>> +}
+>> +
+>>  void bpf_arch_ibpb(void)
+>>  {
+>> -	on_each_cpu(__bpf_arch_ibpb, NULL, 1);
+>> +	on_each_cpu_cond(bpf_ibpb_needed, __bpf_arch_ibpb, NULL, 1);
+>>  }
+> 
+> [Severity: Medium]
+> Can bpf_arch_ibpb() skip a CPU that executed a JITed async BPF callback?
+> 
+> Async callbacks (such as bpf_timer_cb() and bpf_wq_work()) are JITed as
+> subprograms into bpf_prog_pack chunks and invoked directly through
+> bpf_run_async_cb() in kernel/bpf/helpers.c, bypassing __bpf_prog_run()
+> and the trampoline exit helpers.
+> 
+> Because bpf_run_async_cb() does not call bpf_prog_mark_ran(),
+> bpf_prog_ran remains false on that CPU.  When a freed chunk is later
+> reused for an unprivileged cBPF program, bpf_arch_ibpb() skips flushing
+> that CPU and leaves stale branch predictions intact.
+> 
+> Calling bpf_prog_mark_ran() after callback_fn() returns in
+> bpf_run_async_cb() would close this gap.
+> 
+> [Severity: Medium]
+> Will bpf_arch_ibpb() also skip CPUs that executed a JITed BPF trampoline
+> image?
+> 
+> On x86_64, arch_alloc_bpf_trampoline() allocates trampoline images from
+> bpf_prog_pack, while bpf_prog_mark_ran() is only called in the
+> per-program __bpf_prog_exit*() helpers and not in __bpf_tramp_exit().
+> 
+> During __bpf_trampoline_unlink_prog(), bpf_trampoline_skip_prog() patches
+> the skip target past bpf_trampoline_exit(), so a CPU running the
+> trampoline before detach executes JITed trampoline branches (including
+> call *rbx under BPF_TRAMP_F_ORIG_STACK) with bpf_prog_ran left false.
+> 
+> A task running a BPF_TRAMP_F_CALL_ORIG trampoline without fexit can also
+> migrate or take a clearing IPI during orig_call before executing the
+> trampoline epilogue.  When the trampoline chunk is later reused for cBPF,
+> bpf_arch_ibpb() skips flushing that CPU and leaves stale predictions.
+> 
+> [Severity: Medium]
+> Does restricting bpf_arch_ibpb() to CPUs with bpf_prog_ran set miss stale
+> predictions from non-BPF code when a new pack reuses virtual addresses?
+> 
+> On x86, execmem_arch_setup() places EXECMEM_BPF in the same virtual
+> address range and shared EXECMEM_ROX_CACHE pool as EXECMEM_MODULE_TEXT,
+> EXECMEM_KPROBES, and EXECMEM_FTRACE, and execmem_free() does not issue an
+> IBPB.
+> 
+> When alloc_new_pack() reuses addresses freed by an unloaded module or
+> module .init.text, the first cBPF allocation calls bpf_arch_ibpb() and
+> clears pack->dirty_map.  CPUs that executed that unloaded code without
+> running BPF have bpf_prog_ran false and are skipped without being flushed.
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/map_kptr_race.c b/tools/testing/selftests/bpf/prog_tests/map_kptr_race.c
-index 506ed55e8528..e6dd71c80a73 100644
---- a/tools/testing/selftests/bpf/prog_tests/map_kptr_race.c
-+++ b/tools/testing/selftests/bpf/prog_tests/map_kptr_race.c
-@@ -28,6 +28,22 @@ static int read_refs(struct map_kptr_race *skel)
- 	return skel->bss->num_of_refs;
- }
- 
-+static void wait_for_refs(struct map_kptr_race *skel)
-+{
-+	__u64 timeout = 5ULL * 1000 * 1000 * 1000;
-+	__u64 start = get_time_ns();
-+
-+	/* At least one bpf_kfunc_call_test_release call is needed after
-+	 * kfunc_test_release is attached, otherwise refs_settled
-+	 * might never be set.
-+	 */
-+	read_refs(skel);
-+	while (!READ_ONCE(skel->bss->refs_settled) &&
-+	       get_time_ns() - start < timeout) {
-+		usleep(1000);
-+	}
-+}
-+
- static void test_htab_leak(void)
- {
- 	LIBBPF_OPTS(bpf_test_run_opts, opts,
-@@ -63,6 +79,9 @@ static void test_htab_leak(void)
- 	watcher->links.htab_map_free = bpf_program__attach(watcher->progs.htab_map_free);
- 	if (!ASSERT_OK_PTR(watcher->links.htab_map_free, "attach fexit"))
- 		goto out_watcher;
-+	watcher->links.kfunc_test_release = bpf_program__attach(watcher->progs.kfunc_test_release);
-+	if (!ASSERT_OK_PTR(watcher->links.kfunc_test_release, "attach kfunc_test_release"))
-+		goto out_watcher;
- 
- 	map_kptr_race__destroy(skel);
- 	skel = NULL;
-@@ -73,6 +92,7 @@ static void test_htab_leak(void)
- 		sched_yield();
- 
- 	ASSERT_EQ(watcher->bss->map_freed, 1, "map_freed");
-+	wait_for_refs(watcher);
- 	ASSERT_EQ(read_refs(watcher), 2, "htab refcount");
- 
- out_watcher:
-@@ -124,6 +144,9 @@ static void test_percpu_htab_leak(void)
- 	watcher->links.htab_map_free = bpf_program__attach(watcher->progs.htab_map_free);
- 	if (!ASSERT_OK_PTR(watcher->links.htab_map_free, "attach fexit"))
- 		goto out_watcher;
-+	watcher->links.kfunc_test_release = bpf_program__attach(watcher->progs.kfunc_test_release);
-+	if (!ASSERT_OK_PTR(watcher->links.kfunc_test_release, "attach kfunc_test_release"))
-+		goto out_watcher;
- 
- 	map_kptr_race__destroy(skel);
- 	skel = NULL;
-@@ -134,6 +157,7 @@ static void test_percpu_htab_leak(void)
- 		sched_yield();
- 
- 	ASSERT_EQ(watcher->bss->map_freed, 1, "map_freed");
-+	wait_for_refs(watcher);
- 	ASSERT_EQ(read_refs(watcher), 2, "percpu_htab refcount");
- 
- out_watcher:
-@@ -185,6 +209,9 @@ static void test_sk_ls_leak(void)
- 	watcher->links.sk_map_free = bpf_program__attach(watcher->progs.sk_map_free);
- 	if (!ASSERT_OK_PTR(watcher->links.sk_map_free, "attach fexit"))
- 		goto out_watcher;
-+	watcher->links.kfunc_test_release = bpf_program__attach(watcher->progs.kfunc_test_release);
-+	if (!ASSERT_OK_PTR(watcher->links.kfunc_test_release, "attach kfunc_test_release"))
-+		goto out_watcher;
- 
- 	map_kptr_race__destroy(skel);
- 	skel = NULL;
-@@ -195,6 +222,7 @@ static void test_sk_ls_leak(void)
- 		sched_yield();
- 
- 	ASSERT_EQ(watcher->bss->map_freed, 1, "map_freed");
-+	wait_for_refs(watcher);
- 	ASSERT_EQ(read_refs(watcher), 2, "sk_ls refcount");
- 
- out_watcher:
-diff --git a/tools/testing/selftests/bpf/progs/map_kptr_race.c b/tools/testing/selftests/bpf/progs/map_kptr_race.c
-index f6f136cd8f60..fafe4dc88b39 100644
---- a/tools/testing/selftests/bpf/progs/map_kptr_race.c
-+++ b/tools/testing/selftests/bpf/progs/map_kptr_race.c
-@@ -37,6 +37,7 @@ int sk_ls_leak_done;
- int target_map_id;
- int map_freed;
- const volatile int nr_cpus;
-+int refs_settled;
- 
- SEC("tc")
- int test_htab_leak(struct __sk_buff *skb)
-@@ -178,6 +179,14 @@ int BPF_PROG(sk_map_free, struct bpf_map *map)
- 	return 0;
- }
- 
-+SEC("fexit/bpf_kfunc_call_test_release")
-+int BPF_PROG(kfunc_test_release, struct prog_test_ref_kfunc *p)
-+{
-+	if (p->cnt.refs.counter == 1)
-+		refs_settled = 1;
-+	return 0;
-+}
-+
- SEC("syscall")
- int count_ref(void *ctx)
- {
--- 
-2.56.1
-
+This one is a bit unfortunate. I'm not aware of any way to detect that a
+module or .init.text code was allocated at a given VA range at the time
+alloc_new_pack() runs and just conservatively flushing IBPB on all CPUs
+is not a viable option for NOHZ_FULL / isolcpus.
