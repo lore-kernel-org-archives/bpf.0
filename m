@@ -1,100 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403742;
-	b=v5xMZMnbmnc7qvUN3RYEJB5kMmQpDcxxhCchS5gBROuWK/OOs6tqsyKKGmU0/IYS5Nsq
-	 ssrf2vRwkvNUDHlyQbKAI9Glf4EvavKE7S0DV5jcZt7g8bwEWskllAlrjj8WLBrbBJR0L
-	 zH4pAST/enuoyP0cFttMi9/gT1kVS58WNr9LOzWiFwOxyOz2eoWV6nwxnvWwj6Ae6gDvQ
-	 PhVRODiGQTTlET4NfZwtw85ueVi6QyTgHjfVTfpT2Uydh2qa4sXM42os6xxWwHvMh4f9D
-	 NgGw+tpvbTZSGvSFvJMX+nLPYlySwPo739BGKLnTyIfrbOMMoas4aiUCf8kmoz92cSA==
+	t=1796403775;
+	b=MawIS6AxQmHJeCE/L153/NXIrahMTDv1yw3nX3Z8d61rV5W2rkoPGbiiDREH9eLIhBDH
+	 JwKTcvlva+WZby0aLN9wpAaHv1Lm6suvZRkBrkWXS2Xmu62mX63Lsm7Vw5nfknDsIY6zS
+	 R12y4t67tYPVNgp05fqbjqwc517TaZi3qDCJ7Xt1ZteqNzHujXsaHtQiowNErVRzl0rdh
+	 mrq5TsZDxS36gJqIZ5l3Ud9tDGD8DnN4cMb0LHkqcD1tw3/SULPJFQin+/DQijfcY+sME
+	 /0nQ8+GjYO4PxdG125cQWKmRc1zZkf2BF8H71LodKEUCm/x0cCQr9RD8e744PsfIl8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403742;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=PVWrLVGMFrbmcjVUyxxxCTur0s0M63ThSaEVgKGsdsM=;
-	b=G7/tQWic4l7qpePuLStc7mDt54AiSE3+Fu1Ise5Q3EGgSxpVMRuLL9hFsa9urVW0P2tQ
-	 QWvoJlK9DUIy5/wbPzv3hkOxAnFPkBIU5utImp0JmTq4xZPag1sNssS1H2Vk4vmUJERcv
-	 eEtvQc3dBfU2Lf0y6bHzoPo+7Y2fORO6Bs9cp+eM8RRM29DgloR9WfV4cVi+g4PeY+7rR
-	 8yHzGEkiDtPILpRbK34lL4EFqcoGXupDB74wHkSD2KTXntgBWNyag5F94aDfBEUY6grMq
-	 K8EX82JXQfiuOgIweOYlK+fQAMCYEqMcK9wZXzgItz/X14KnvyzYrO5CwsgitYiYW4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403775;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DtjY2dd+NFR+xqiURxIUX9aBDHFLn2UWlq2hfF/zN0c=;
+	b=35BVgEycNu36MYIJlr8kI2YgRBde7KExyzoQAiMGZvYlfXF2m4b34tTg/Fmn7e8Yesh2
+	 w4P+yp3vK4+gzMechhqyOhVYg8C60R3zSYmduS4FyMyyPYtMHLKLOIZbTOHxa5rg37SOT
+	 KT9tIjpTVj94ZYG8klTrGqMUNvkFqHTgx5hzlPRtcK6IwJ7jJ8avKaJ23bNqSbyO+TWxY
+	 q+8g6ajvxX1kQfI1StyCU5GTOG2HV3VQ6QiLuiImawtGX5uEm8j8Y3jehRUOeTv3I5mw9
+	 rqJYEWF7EL2d7VD9qWD+t4GbhXFR4EoPDiZpbsNiQXcstdFWo0YlqWGmRNvMt3ZTicg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c15q3A+r;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kV4i0v9k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F55D606A322
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 17:02:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F55D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDE9C606A322;
+	Fri,  4 Dec 2026 17:02:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c15q3A+r
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c84abcb549so974049f8f.1
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 09:02:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796403740; x=1797008540; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PVWrLVGMFrbmcjVUyxxxCTur0s0M63ThSaEVgKGsdsM=;
-        b=c15q3A+ruTY1qrogONP6OQhXkYgHHZXSxPwB++vz3Y5lggrGfYeMzycZ9g3M5ryZaH
-         icCIAHTv/2krgyRazCSYla3L16eGiSb0KJH4G0mjtKQ1t56/5Hbq6CpSQeUG3V3TyR9K
-         EOPr1EwADv2AuFa8OAVZB3uu8m0c6V+Pt1/K+D7gHUTVtvlaLZ1TP9MajNWitWkuIIA2
-         24wVORGgnfQPz6STV5ix6nVInHif8PkbwELZ2FziGIVnxvNIB1Uvy0aK56gvRd+dIoLd
-         5+pAB8Pqcb0wbmuxEfgFbYIGuxIrJUdooAiQfj/+iXjJT+kLuBw72cPEfccWB+M4ke1A
-         Cmog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796403740; x=1797008540;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PVWrLVGMFrbmcjVUyxxxCTur0s0M63ThSaEVgKGsdsM=;
-        b=eNkbKEWEYhaJFLS7aic6kz60wk6FVmFuL7AV+c82qpVP6yB1nmy9REOBxhByzgJqXw
-         wb2DAsV2n2rO68OFe54INj1GWnaZ9nBNBtB2Bdg/kCpKxjN0CiAes8/7mphrtTK+KBiD
-         kEEwYOYxRJUdveepymXzEvNXqagmslM8nvA1VX5J9evM/SjIJQfOkX6ZX11miJve+DI2
-         0JxpGub2x/pbwyzh77+qmr9/PU7mHhc6Ij+7W63Z6mw086SEqi76M/S85tvpJWgnLnGL
-         CfSs+7WehQl/QsVF8jJ1/h0ltlB3ulrDu8310VVvS8h+Dj/VbnouzgKxzdJ7Qfx7bwcI
-         qOkg==
-X-Gm-Message-State: AB4q+uEhJjKTJ2Bg/U/DL7a01FdIkMU6VeaLQonXJQIv/ghL/P+Ep2BP
-	NIy3qaFqo4D87g9vWUQcMNImKe9TiQaS+Ef4o/xUj4yGGtzNCfja+dc09xdGgADQziB4Ng==
-X-Gm-Gg: AZFdTZeNM1uoCSrpI2Huz3zN9Y6VmHn0DZQOYJq0MQXj2LtAQClVxHIkP9ee2XBlzx2
-	XcUsgqC7SMd+J3gLndlTsDqyy3NyV+FUiVHBXJrt/D+a4QTjNmGk4dclwo1KiwQTKQbRnG87F1N
-	zenPpm6dndbAkNtdACUppaSZBxTJIvl2ymUwi/g9bVMZOCG5peOrO+GGMnqhR7gP92cw5QRQ+sq
-	34gUbnE6yiHy9i2AtH19oL3elFXXLQcjJg7bYhGiLM9DY8JsAKniGkkwlElbhFgC5QXqgGnvsTa
-	54zox7Gob53jMYrpK1PLyteOuNmVnptn1+5ABaaW8THZUATCDAUtHpGbLG7Wvs4z6bhTRVtiUQ9
-	qT/IDZA3WmcOGW5r9KVbHIFU26NOc93IbC34UUkWvLMVUmqx+/61OWBxBaje4Fsgu841qf7Pkqg
-	ZrQowMFu4ax9vPy6Yen1hSMnxV6a9axXZ1WljuxCwjIqv7bP1kcgtmJ4zELFq97QBEDqjIJFe/Z
-	mJfrAjDKH8accMLphyiDd9whyHxo02dcGVmTVSkF5+KaB5eJ3+hmI/F4Ge1+01kr9ivvzgfmtN1
-	HqMNTbjEdaOF1QBe12CGdRarGj0ZDbSCTAITOVK0Eu3II1QmBfW+xL7n+Wl5eBftM9QBvNfnl/b
-	vkH6hWYcPjqQLZvSCFLQE+qzHYs7d/aBkiciTi7XzvXA4hJeNZTtzMg==
-X-Received: by 2002:a05:6000:601:b0:498:be72:6371 with SMTP id ffacd0b85a97d-4d1e9285a14mr5665009f8f.21.1796403740136;
-        Fri, 04 Dec 2026 09:02:20 -0800 (PST)
-Received: from localhost.localdomain (static.160.129.13.49.clients.your-server.de. [49.13.129.160])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8aadsm6375493f8f.18.2026.12.04.09.02.14
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 09:02:19 -0800 (PST)
-From: Arsalan Yavari <arya48.yavari79@gmail.com>
-To: bpf@vger.kernel.org,
-	Quentin Monnet <qmo@kernel.org>
-Cc: Alexei Starovoitov <ast@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kV4i0v9k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12DC01F00A0F;
+	Fri,  4 Dec 2026 17:02:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796403775;
+	bh=DtjY2dd+NFR+xqiURxIUX9aBDHFLn2UWlq2hfF/zN0c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kV4i0v9kyn4GF7CxpO6KbPAIGLln/abdkGfOHvE+dlYyrCN3nWofvwPrybYC95j7D
+	 CFg1Z0ag/7MT+MvwLUC2R069/blVd3rHNJl97ZQnQ0y43ZXgIMmd95UnsWyuSYkQb4
+	 u/P/wF6pjH+ZIWEyZusNgjTL+RpRT2MLgI7w8HCeZg6OC/O8ziYIVkzpNzrUUMQDCk
+	 HkJhdUuRcFPc60UEaLF+l0ZOtF/2rhUqVQXLxTgeLcrsOOes2FTESFbG9V5p/ECmba
+	 NTgTEG1ktMc4NTap2wonrwVv2JIRH37+veF51tK3GnTjE7OMjgk61ywxEjB+RkL6Yv
+	 hrPPgbD/lI1yQ==
+Date: Fri, 4 Dec 2026 17:02:46 +0000
+From: Simon Horman <horms@kernel.org>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Xuanqiang Luo <xuanqiang.luo@linux.dev>, netdev@vger.kernel.org,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
 	Andrii Nakryiko <andrii@kernel.org>,
 	Eduard Zingerman <eddyz87@gmail.com>,
 	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Jiri Olsa <jolsa@kernel.org>,
 	Emil Tsalapatis <emil@etsalapatis.com>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Arsalan Yavari <arya48.yavari79@gmail.com>
-Subject: [PATCH bpf] bpftool: Fix address comparison in kernel_syms_cmp()
-Date: Fri,  4 Dec 2026 20:32:06 +0330
-Message-ID: <20261204170206.73462-1-arya48.yavari79@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	Matthieu Baerts <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>, David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+	mptcp@lists.linux.dev, netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org, Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Subject: Re: [PATCH net-next v1 0/6] net: avoid stack canaries in TCP/IPv4
+ fast paths
+Message-ID: <20261204170246.GA192805@horms.kernel.org>
+References: <20261124130631.1886963-1-xuanqiang.luo@linux.dev>
+ <20261126102058.1fecf50f@pumpkin>
+ <bffee809-2992-40eb-97c7-72d919de0aed@linux.dev>
+ <20261127104100.3c915088@pumpkin>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,47 +85,82 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127104100.3c915088@pumpkin>
 
-kernel_syms_cmp() subtracts two unsigned long symbol addresses and
-returns the result as an int. On 64-bit systems this truncates the
-difference to 32 bits, and on 32-bit systems unsigned differences
-above INT_MAX become negative.
+On Fri, Nov 27, 2026 at 10:41:00AM +0000, David Laight wrote:
+> On Fri, 27 Nov 2026 15:33:15 +0900
+> Xuanqiang Luo <xuanqiang.luo@linux.dev> wrote:
+> 
+> > On 2026/11/26 at 19:20 David Laight wrote:
+> > > On Tue, 24 Nov 2026 22:06:25 +0900
+> > > Xuanqiang Luo <xuanqiang.luo@linux.dev> wrote:
+> > >   
+> > >> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+> > >>
+> > >> With CONFIG_STACKPROTECTOR_STRONG=y, a function that has a local array or
+> > >> passes the address of one of its locals to another function needs a stack
+> > >> canary. The canary is set up and checked on every call, also when the
+> > >> local is only used on a path that almost never runs.
+> > >>
+> > >> This series removes the canary from functions of the TCP/IPv4 fast paths,
+> > >> by returning results by value, by using storage that is not on the stack,
+> > >> or by not calling a function that has nothing to do.
+> > >>
+> > >> Patch 1 returns the two mptcp_space() values in a structure, so that
+> > >> __tcp_select_window() no longer needs a canary.  
+> > > 
+> > > While all (I think) architectures can return a big integer in two
+> > > registers (dx:ax on x86), not all ABI do the same for small structures.
+> > > For those architectures returning a struct by value is implemented by
+> > > passing the address of a hidden on stack structure.
+> > > So code generation may be worse than passing the values by reference.
+> > > I can't remember the list of architectures, mostly old ones - but not
+> > > 32bit x86 because the compiler option was set when regparm=3 was added
+> > > for 2.6.
+> > > (Note that this is different from passing small structures by value.)
+> > > 
+> > > David  
+> > 
+> > Hi David,
+> > 
+> > Good point! thanks for bringing that up.
+> > 
+> > The small-struct-by-value pattern in patches 1 and 4 follows the same
+> > approach Eric used in commit 7a4cd71fa451 ("net: add
+> > vlan_get_protocol_offset_inline() helper"), which returns a 2-field
+> > struct vlan_type_depth to avoid stack canaries in callers.
+> > 
+> > I did note the 8-byte struct ABI distinction you mentioned:
+> > - On the main 64-bit targets (x86_64, arm64, riscv64, ppc64le, loongarch64)
+> >    as well as 32-bit x86 (with -mregparm=3 / reg-struct-return), both
+> >    8-byte structs (struct mptcp_space_info and struct skb_coalesce_res) are
+> >    returned in registers and the stack canaries are dropped cleanly.
+> > - On ABIs that return structs (> 4 bytes on 32-bit ARM EABI, or any struct
+> >    on s390x) via a hidden stack buffer, it indeed falls back to a hidden
+> >    pointer. Even there, the callers previously passed *two* pointers to
+> >    locals (&space/&full_space in patch 1, &fragstolen/&delta_truesize in
+> >    patch 4), so passing one hidden 8-byte return slot should not be worse
+> >    than before, while keeping the code cleaner and type-safe.
+> 
+> There might be a subtle difference in the function itself.
+> I think the result structure gets allocated on stack and then a memcpy()
+> used to copy that to the caller's buffer during the function return.
+> That may, or may not, be faster.
+> 
+> > 
+> > That said, if maintainers prefer packing the two fields into a u64 so that
+> > even 32-bit ARM / s390x return them in registers, I'd be happy to change
+> > patches 1 and 4 to do that in v2.
+> 
+> That is horrid ... and you'd need to use a u128 on 64bit.
+> It really is a shame that C doesn't have a syntax for returning 2 integers
+> even though pretty much all ABI have always supported it.
 
-When /proc/kallsyms contains addresses at least 2 GiB apart, such as
-low per-CPU symbol offsets alongside kernel text and module addresses,
-the comparator can return the wrong sign or 0 for distinct addresses.
-This breaks the qsort() ordering of dd->sym_mapping and causes
-bsearch() in kernel_syms_search() to miss symbols or match the wrong
-entry.
+I think this patch-set takes the right approach.
 
-Compare the addresses directly instead of subtracting them, matching
-cmp_addr_cookie() in link.c.
+For the series:
 
-Fixes: 7105e828c087 ("bpf: allow for correlation of maps and helpers in dump")
-Signed-off-by: Arsalan Yavari <arya48.yavari79@gmail.com>
----
- tools/bpf/bpftool/xlated_dumper.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/tools/bpf/bpftool/xlated_dumper.c b/tools/bpf/bpftool/xlated_dumper.c
-index 5579173a6..d527fdfdf 100644
---- a/tools/bpf/bpftool/xlated_dumper.c
-+++ b/tools/bpf/bpftool/xlated_dumper.c
-@@ -19,8 +19,11 @@
- 
- static int kernel_syms_cmp(const void *sym_a, const void *sym_b)
- {
--	return ((struct kernel_sym *)sym_a)->address -
--	       ((struct kernel_sym *)sym_b)->address;
-+	const struct kernel_sym *a = sym_a, *b = sym_b;
-+
-+	if (a->address == b->address)
-+		return 0;
-+	return a->address < b->address ? -1 : 1;
- }
- 
- void kernel_syms_load(struct dump_data *dd)
--- 
-2.54.0 (Apple Git-157)
+Reviewed-by: Simon Horman <horms@kernel.org>
 
