@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796409120;
-	b=YFJP55Nsd2BalVSjNr4HX4SqwbQeLU4sZ4y6oR0qDmM8NMQ7nWKAbPK0VTPjmXjeVZvF
-	 rcM7yuAzXdZ3l1ZCvRO1gJHqt37E3SiG7KJVTaGdlIVMyx7QAA4PSgplvxRe0qNBNLrTz
-	 OMlGv/x8hsILlvK0YWfLGggBuXG9XAgDfa++kSlOW4Zjlzz1kfCtxbOtRYl82HVfAmB9v
-	 r996xLUuML71BXP7eWP83MfcoUYZN2zR56usBfPcNGt5ZHxebd/6kmLKti6O+hkpeMtw3
-	 2yPTdplDCC1Po55UWzLSKDHJpbcSuTPexSOyqA5tgGLy+MDA3WbjPs92JLQrkstZu7A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409120;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9Tizak8JSe2VCE/NJaN3RIzod17IIZYXX9oDX4GIhEo=;
-	b=RekiHuyrzB1XwdDApMgFxbjV5ytBgz1le4dIXoL0GPGyEhScpD3VVWsoz9o3gS2JgLp7
-	 5flPQhwMjaHBNYsmCO4WTYSJLQK+VOaIE/Jyj9QmefGWGH1Yqi8vXz5jmk02crvsZftSB
-	 UlCjFbAT04qm97/6RzMzScumYKAO5ViUFtY2iUIQhvbjY+BNgDTeu6s+eN874WhS+He8W
-	 FG9cEN9HUoi4nuXxz13jDSST3H5KGGtha4GAMHduXdj6bY+gR0TOvRWJ2Ruh3aREYH2SG
-	 OSeL5Zj22YEsQazFHRaEvEHpckGZNTNV44ks7oJGK4Ud0TMhPaFT8lfY0zkj7qWhEfQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B9z3gmz4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796409139;
+	b=nXN6c1tzujAYE6htjkzz+nYkhgR/llpyy+8mC5mvY5Kdtmi4xoA3dHhMMJ3IHDQkhoa3
+	 m76BjJVTULkarART8Ni1QjBuF+I7x/Se+3e7QfDfLRbCsCVZhIuq10GEgmbZKCdPZR806
+	 4JfAvgGx4kn2dhbmAJPZBZlZFOHi2ujiSCZCR88vkzn7yva4MgWCH8XN8CQRFPdfdAHi6
+	 NVLAE086JwsYtdIUNcz77h1fBlHYCt4xPC9+9N7tauRPY+oQRieJMOuAyDxdfLDvZnCKA
+	 rYkiH7LhNDFmhdjzKGNuS8Hc4bZBvgOAdSw6OpSQvvPtxSezsf3QnCABHTrt/1fEt2Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409139;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=sP7G0qTi/xI1dhnBNLYglLMvCvTgtIimWASonV1rCvA=;
+	b=KDFR46/X7+U5ursVzfZeLxG783w8JGZAmZojG1jjOZH+WYBosTDDT4pbpfCk5ygL2tH5
+	 oljOqyzgnkC+5tk7loDqkYqyzanIkwg8dYShj1pB1r0nbCzNhv51pGV0JDGyH+J3Nfard
+	 gbrsESKYsqKa1HkskJKttVSa1TkoFs3CBLt6knszfXW43+ZgmFNaVEwiQVPCxb+4ODsYi
+	 pa/3/j2Q9UJmxLDrlpu237Ta1sRiqRzTNYhmCn2GJzW36j9noCwn6wsj29OMC4pjdvgXn
+	 6Uaycwv2UebIAbebEhwYCKTnNJxKSDHnpUXkXUGrMlBPL6wcqm8hEgIa2yWj4SMKnvQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obJiHv9R;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A2D0606A32C
-	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 18:31:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A2D0606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB9C7606A32C;
+	Fri,  4 Dec 2026 18:32:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B9z3gmz4
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6ba2bd43dd8so601a12.1
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 10:31:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796409118; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AkTTjkplJmUIE0OtSBg7Qfn4fEw9+TqS7e9ErYkTq0RjDD9cXKUJvoEGkwN3RwD6sy
-         gypcDN/mdwCNPLXkAycEYE/gbR6uKywp+DOISoTUkAMKGWJmy1SPSOr/2Et+SNg4NYGN
-         HikNrE8L0xgR9OnDR05we2y15YoWHd+od9oqRDwrZ3IBfN9eG09UjE8i1zjwwAUrSuUH
-         dK5VdswvGWqiqqhO7Wd5uA3nKOppodde3KYnCJQnwCpDgVSmkOTll5jzyzwleK+UP3Xl
-         RGgRKrWw6lDVXpHp1YG+pG5g8P2DFNQ5jy4SqE3FPakvwW9zPbmA4D6dZeIw/rARsy5y
-         5E2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9Tizak8JSe2VCE/NJaN3RIzod17IIZYXX9oDX4GIhEo=;
-        fh=s069/FcVjbXULB6h4JSdokgD5p5U5WLAmkGUO/RTpxA=;
-        b=Z0YfmEpCzZU9LUmdM8idlT2G6T6LfBTYULQKB6ar/0+h64B73in5O/kXpYDY9YuK+S
-         IS5CaRbhfScHlwVTvy1q2lhreljy1EJh46KIZUh8C67HB4HBQRMlOFNFwT2m86C75VRb
-         M3gHf6a4pj26uJTbg9BPnQKqGS2u0zUZub7WluNw3ALZ5GehSg9Gl2gftKuKXi5+DFSv
-         O/SEURibEIeINmIZeKzkeq62l06mwphNQRQe6j1+5WZW3RAI3CbWXEs4NHkZtgR3y0mK
-         QY1VNUGgoAna8lyQ94np3p0e6HaF991YQED2jbrplZlomSFmwHSYDGGR1ch/CTv/ZLb+
-         xPFw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796409118; x=1797013918; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9Tizak8JSe2VCE/NJaN3RIzod17IIZYXX9oDX4GIhEo=;
-        b=B9z3gmz4vQMr48J+bPc/g5j3f6IVcVAXTreiCgPliXHMfsTpf0bgBW23hSTmd6AIbN
-         U2Xxb8aOSx6KmJGeXBVkncUd7V/NqCbXxWvShV1BwNH3WqK2G9cTu82CgensybVfK4U0
-         /n0IPYOkwZcefVo7UqqCMi/8ocq6v1J0HnFoCnialoLIUPE31EQPuQQ6lLj9xOS2Tbho
-         a9BmujBYn2Rj4ILTDGFAO4laeo+n/8L5hNSa0DYpcCt+eB8xmI5EK0CuBckCMznNKmBV
-         tuPVAjZ8M3KZNisrRGGsfhYRXZe2V7MwndMsrgS8igojGWeSVbgEmK/VnTwYyj6WKwu5
-         3RhQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796409118; x=1797013918;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9Tizak8JSe2VCE/NJaN3RIzod17IIZYXX9oDX4GIhEo=;
-        b=nU+Du064nSR2f0oYZ6iWXca7F2AS6G+kKIdiI+ZgE89U5IRytzQK5ggTr1YRqATVrV
-         xybslS1aQ5/hDcy9SVJw6GqV4fk+kM7W5JmzVre4Bhyrwt/x9Fd9bKqq8EDXZamrziyt
-         eXvGJ/OrcXYtB3rdVzG5A1fIFv2Sf6NxiF3qpGzmexB5hFblK2eSGOIidrPHPYdRneyX
-         nzlc4lvUOmFAdSTBxVfPobmqEMiVc5CfwOwDoev2OnD69NeZoAJjsFF0LZ967pfTANFi
-         DD/F914329w+yBfggWQ/Dw3yS3BkfkldJHqPvGFQwxD1vIu+XIZxgHNFi1zN7XITvedi
-         cSsA==
-X-Forwarded-Encrypted: i=1; AL+hErFqW1LfHnA9DmFifecmX+z7n5icmEZ1dWYWVt41BMbDQ8FU3MzD1ADkjbAMLlrxDLt2Vqc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z88sb1vFRwCfqxA4jZt/4ZsIpc74A9100FcWHffeq7LA+JU1Hpo
-	L0JcE7P9Qkc/NJxmZ6gu9Gkd1CbytQN7Iw2iXkd3Oj8fJ3WVNY2qB8Bj+l+Oyh+IXAe88SvsA0p
-	BAF+z/oQuPV5vgyhcgeiQr8OBte/P7nlYTgubZvwY
-X-Gm-Gg: AZFdTZcWwkCgpxdXRKwycQyfMVQR9BzC7VXyV8+omBLs7eYshylZGhQ/9m2Yr8vBPWA
-	mdeuba2/xSuIWSq0tK/EJE0mQ/gW3LvV+cKmKmWNANHvs/f1pijSzWKdWkl4gLB5Pkl2RR78o6Y
-	gBNnxK/QqjisVR5u5Jv56nDOY2yeO1bTCavp+kztXNhiMop7j+0M4nx+GqC6GoTmHDjSkLFZ6kd
-	ycarDwC66xLIqmUlH2Ir4Y0z7yJM6dv66AeIVX8igSuDkyeZZ7cPeE9c9ckNNNrCPdBjR/w2b6j
-	J0+5MEG0ezct5UrGVasOj0EJwOuI+ySUbfWzFkJ/ZS9gTLOR7JGBysOoBVi32+BlKdClE/GMduf
-	mEbvVHR58x85rlMnsRXF465okDSQ18gBsDT2/VdJnhC4H1xNJRbTczKzu3T6ZOtshn2pY6g4LD/
-	9hn0M5pPzYnkBhAxD9pbhFpoWIQMxZEwCfunRh5/vEkAyHrrY=
-X-Received: by 2002:a05:6402:42c6:b0:6bb:1279:5758 with SMTP id
- 4fb4d7f45d1cf-6bcd91bc719mr2241a12.2.1796409117533; Fri, 04 Dec 2026 10:31:57
- -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obJiHv9R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A88CB1F00936;
+	Fri,  4 Dec 2026 18:32:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796409138;
+	bh=sP7G0qTi/xI1dhnBNLYglLMvCvTgtIimWASonV1rCvA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=obJiHv9RsPCYRSRIzfw2Hr0QOUylghV54EgA2Holl8f2VCe19rj1c9UT2VpLeXo4s
+	 4aPD4f4m44VHjEkRImSb2Ez92h86qFbnLqRuK2293AccOkxEhgfkCi605F8j2wrXze
+	 rhKJLvHCDop0DeIExZimTNwrwBfnNM8C41pVVaGSUA8rfgTPY51adh8jBeF0BJLLII
+	 /0D7G+2cvGrDBmPMdIkrtYmn7DPDH/EvdN791nr/qepFJDLTpPd9UJ9ZYaNXWTDVol
+	 NpXhX+l24iIH81OWp5zlujMEp6wHEDHXvczyd+gz8bGRHFZ3j9/QkPzBAK6P2qto2S
+	 uJNfFtP0VmQNQ==
+Message-ID: <6308c238-7b03-46ad-bf8a-71b32f28eb61@kernel.org>
+Date: Fri, 4 Dec 2026 18:32:15 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,60 +51,48 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796329894.git.tavip@google.com> <41de63c5230452217a068a60a554a4d50b6ce616.1796329894.git.tavip@google.com>
-In-Reply-To: <41de63c5230452217a068a60a554a4d50b6ce616.1796329894.git.tavip@google.com>
-From: Mina Almasry <almasrymina@google.com>
-Date: Fri, 4 Dec 2026 10:31:45 -0800
-X-Gm-Features: Aa3M54pOmonjaVeAiLCHMYRdWm2PT0TwfU7LWj2oJFBSqsRmwbigNYVS0FNVges
-Message-ID: <CAHS8izPfPD1y5Ngiaj2aroZM=POcVe2RY9UyJS9xaXteTojkww@mail.gmail.com>
-Subject: Re: [PATCH net 01/10] net: gro: free skb on napi_frags_skb() header
- pull failure
-To: Octavian Purdila <tavip@google.com>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Neal Cardwell <ncardwell@google.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
-	John Fastabend <john.fastabend@gmail.com>, Jakub Sitnicki <jakub@cloudflare.com>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, Sabrina Dubroca <sd@queasysnail.net>, 
-	Shuah Khan <shuah@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Kaiyuan Zhang <kaiyuanz@google.com>, 
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	Matteo Croce <mcroce@microsoft.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 1/1] btf_encoder: Print the u32 overflow check offset
+ as a u64
+To: Stephen Brennan <stephen.s.brennan@oracle.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Alan Maguire <alan.maguire@oracle.com>
+Cc: Jiri Olsa <jolsa@kernel.org>, Clark Williams <williams@redhat.com>,
+ dwarves@vger.kernel.org, bpf@vger.kernel.org,
+ Arnaldo Carvalho de Melo <acme@redhat.com>
+References: <20261201183006.401544-1-acme@kernel.org>
+ <f821edba-a2fa-426d-8b5f-8cda288bf4ec@oracle.com>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <f821edba-a2fa-426d-8b5f-8cda288bf4ec@oracle.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 3, 2026 at 1:09=E2=80=AFPM Octavian Purdila <tavip@google.com> =
-wrote:
->
-> When skb_gro_header_slow() fails to pull the Ethernet header in
-> napi_frags_skb() (for instance on an unreadable net_iov fragment without
-> a linear header, or a short/malformed packet), the skb still has its
-> attached fragments (nr_frags > 0, data_len > 0). Calling napi_reuse_skb()
-> on this error path caches the dirty skb back onto napi->skb without
-> releasing or clearing its fragments, leaking attached fragments and
-> corrupting length metadata for the next napi_get_frags() call. In
-> addition, napi_gro_frags() passes the resulting NULL skb straight into
-> trace_napi_gro_frags_entry() and dev_gro_receive(), dereferencing a NULL
-> pointer.
->
-> Free the skb with kfree_skb() in napi_frags_skb() on header-pull failure
-> so attached fragments are released cleanly with their original recycling
-> state intact, and return GRO_CONSUMED in napi_gro_frags() when
-> napi_frags_skb() returns NULL.
->
-> This issue was found by code inspection while developing per-socket
-> devmem RX and reproduced and verified with the accompanying net_test
-> KUnit tests.
->
-> Fixes: f55720680080 ("gro: Fix page ref count for skbs freed normally")
-> Fixes: 1d11fa696733 ("net-gro: remove GRO_DROP")
-> Assisted-by: LLM
-> Signed-off-by: Octavian Purdila <tavip@google.com>
+On 12/1/26 7:08 PM, Stephen Brennan wrote:
+> On 12/1/26 10:30 AM, Arnaldo Carvalho de Melo wrote:
+>> From: Arnaldo Carvalho de Melo <acme@redhat.com>
+>>
+>> The offset ignored in btf_encoder__encode_cu_variables() is a uint64_t,
+>> printed with %zu.  That matches on 64-bit, where size_t is also 64-bit,
+>> but on 32-bit x86 uint64_t is unsigned long long and gcc rejects it:
+>>
+>>   btf_encoder.c:2893:88: error: format '%zu' expects argument of type
+>>   'size_t', but argument 4 has type 'uint64_t' [-Werror=format=]
+>>
+>> which breaks a Debug (-Werror) build on i386 since that check was added.
+>> Use PRIu64, inttypes.h is already included.
+>>
+>> Fixes: 5b5238c0aaff1dfd ("btf_encoder: Explicitly check addr/size for u32 overflow")
+>> Cc: Alan Maguire <alan.maguire@oracle.com>
+>> Cc: Stephen Brennan <stephen.s.brennan@oracle.com>
+>> Cc: Jiri Olsa <jolsa@kernel.org>
+>> Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+> 
+> There's some irony that this print happens in the 32-bit overflow case,
+> so I should have thought about what happens when size_t is 32-bit.
+> Thanks for fixing this.
+> 
+> Reviewed-by: Stephen Brennan <stephen.s.brennan@oracle.com>
+> 
 
-Reviewed-by: Mina Almasry <almasrymina@google.com>
-
---=20
-Thanks,
-Mina
+applied, thanks!
