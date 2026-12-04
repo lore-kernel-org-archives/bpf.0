@@ -1,68 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409245;
-	b=mO1hQL1vakS/nuNLU2gDQZAUPHMVR/i1digschBj8sRxuC7CrRBYvN+1UEFb4O/FoG6e
-	 cZ8U2GVeJ5VlOK3MVEyvV216cI4qrXBBiIx1LTiW03GFTZOA30lsqF3U3cUOyqs7y9zvi
-	 NYgiV9I6trQ8GuZT9oLCv/oy/yoQpb5pyu2Ue5ZQevDGwCCTyhjDl2aT2c2OwEhMnzaEQ
-	 IG8++x8e1zYYPDDKItOQCnPUhZRYBXk8FACDUDSsiqx/X4EoNlLE/WbF12D2dG3SVzc0K
-	 fgxVz4Pk2Nh0P2n+IL4UPkHEafncWflNDPBYH2pYgECEAspAj2ZqV1cHmphrVvwcelQ==
+	t=1796409257;
+	b=JX3TvXsFKBZ1ECKj8EvZmND0YwQU8Nlv3ghoeu8+grNU8TocSmGQFhfwAdpaDKFam8BJ
+	 T91i0TrtTx3YKlVrcOWW95uFoXs0LtEgSNawGXRzETCPGLFinlO4Wn0OFP6rXQd/LThTp
+	 BX56ctgk/9RG47NnDi1ZtHvR0hShw4b53I7wzbGzbJzzjaxogavtPNAOJ8+tPbf+Uzsek
+	 KvGbIDTNA9CTrHjVwekqe8TkxOhYJP4DlvYnM4+qn8/2VVrfU/fi48vZ5nqR5vM7LvKeU
+	 m/NnQ1pMpim0igt5l/YAj+Gt+nEqqr5NFlr9ElCV5JDcvkIhSgen8B3mzyI2vOYGzog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409245;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization:x-ms-reactions:X-purgate-ID:X-purgate-type:
-	 X-purgate-size:X-Notice:X-purgate:X-purgate:X-pfmilter;
-	bh=/DbGN4ZE6dYmogKdehOND38L5jWNSYPZdC3lUMbqEJs=;
-	b=YdkmOCXV2x3fbnyHkdMAIrR0jh+nQuSzdIgNyJvjZ4yWLlC/sGad3rmPmwheFflcwBqz
-	 C797MPbWXS0vNU39uJfYWy8Vu4APwye316v7Ocmn9J/BuZ/PPgZo16VB2MA2R4g+uss9b
-	 iloE5+dwZF+LbvDixFDBgOEeCW976yaArHAIqqeNkKGRBhqqFNusJzLAACrQc2ADJVa2f
-	 cm37sFqi8QmQUs29hgMiK9J+Nw6WKyWgrZcEyB+s9daplf4oGWUKinZG57FY2R50Oxvi+
-	 F655iMZW/ObYZoed5JpZmCkScl7V2f8w3oH3Lzb8JGQzkoNeNr7m6du8NMauir5uVSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409257;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
+	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=DQsYoqjx5lXi4aY8Z4tMEK888jpypY4KyZ6CgDMGFH8=;
+	b=GNCMyCSHlAGxJq7gcQW3h5ADDL0YJ3P/+/YlAlouhoxhO/thT+bTbvPrsLF9EaaGAPO/
+	 d96JB6z80meI47gsraX7/x/gx+BrqiWOpGPIHM7ME7JFm7Z72s18P6QymuHf5mlPXOvy5
+	 wI3iDaLe75cM9KAcSoapuFlLbYF7FH5iA1G+oOzjJzqmd0h/ZQo+5JIbcjVfPR4Sr3krO
+	 NlxcQLu6GC9839gyfP0XAR3rYxSTr/pCrRA7igPovfoIjFdlH3Z1aTy2BTPU85IVOOlhJ
+	 R7z4ob4PsMaoefyX3iygF8nZ+UwzE5UUKChzveduVuajZGiiyLVQj1MMA4nPQ8EwlPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fritz.com;
-	spf=pass smtp.mailfrom=fritz.com;
-	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=H4kq5HmE;
-	arc=none smtp.remote-ip=212.42.244.119
-Received: from mail.avm.de (mail.avm.de [212.42.244.119])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KteFHUsD;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 756AB606A322;
-	Fri,  4 Dec 2026 18:34:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 756AB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22574606A322
+	for <bpf@vger.kernel.org>; Fri,  4 Dec 2026 18:34:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22574606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=H4kq5HmE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
-	t=1796409233; bh=CfyRPqWj38kQ/EssyJAL+yzXtQ3jvvjKbLwh9R+6wBU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=H4kq5HmEFH0ufKuZQjGtMryUE0emla/O7/0dv1as+0QrACeALxtfznksLlhGBeGlM
-	 KNlles0rJ92OturSWvjd/jNXEzYujn2voyw4lQO9IWPSRsRMgrGcIkPzZ28aSkPJn1
-	 X/uqOeGf2buEcLRInb/hsxUP58c7r47fI8sdHbOoW5/Q98PPliAx1cn/ddSQAjjOfQ
-	 ugSDeANSMl6VDtpSuaZYLX9Sl75uWclS1hwcDRKWqiH3mJj7DcpF1MmCR0FBwRm9tX
-	 qbe47p2hM4wXwoTKGqLVDVLnb7NPQbOCUPw2XV1vdWCl6ZloWADXcMO0IhKjGVgUJi
-	 V9LM6uf8CQluA==
-Received: from [212.42.244.78] (helo=mail.avm.de)
-	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
-	(envelope-from <n.schier@fritz.com>)
-	id 6b130791-9684-7f0000032729-7f000001d242-1
-	for <multiple-recipients>; Fri, 04 Dec 2026 19:33:53 +0100
-Received: from mail-auth.fritz.com (unknown [212.42.244.78])
-	by mail.avm.de (Postfix) with ESMTPS;
-	Fri,  4 Dec 2026 19:33:53 +0100 (CET)
-Date: Fri, 4 Dec 2026 19:33:52 +0100
-From: Nicolas Schier <n.schier@fritz.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Dan Rue <dan.rue@linaro.org>,
-	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
-	linux-kbuild@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kbuild: sort the config fragments in kselftest-merge
-Message-ID: <20261204-steadfast-flawless-grouse-a14e6a@l-nschier-aarch64>
-References: <20261203184837.390792-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KteFHUsD
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f041f88577so8738405ad.1
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 10:34:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796409256; x=1797014056; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DQsYoqjx5lXi4aY8Z4tMEK888jpypY4KyZ6CgDMGFH8=;
+        b=KteFHUsD92IerfgJlDToFoUTnYqgOrVBjLqO0HiZJhpRFPVLIny8PdAyJB3PV0ZTK+
+         lRCqdP0zY2bK+bbuhuTxOHIZDkCDQgEsAv1uamEl+8T2hygbg33F8hEFk90uhGOiILki
+         db26vWUlMeXw+sQKOi1lYJNG4mLTztsXvxQUTj0RJfJkaNoNdyme7zhrkIHA9I33+Arr
+         caSueVk2MW9ngix06AQWs6lsSFZg3TFkNainQkBavsLcgmbW4hLlXpp5YvwFRd/gbF/y
+         qRTbg4KuOhQkgeMG+wcFKnKtxYccT0vAkN96mNx71gv2aWwdA5TLYNtdGXhQ4XCDpAGe
+         awCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796409256; x=1797014056;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DQsYoqjx5lXi4aY8Z4tMEK888jpypY4KyZ6CgDMGFH8=;
+        b=N6JK/EaDbsGaI6M7Ti5BbTz9SBCcJIT//o3mol1QGcvHNdZONmMF63is7rgg/1pE6k
+         tLvAj+E6jddfu9UH5M8RxOOvCyq633ocq8TIkCfwG7zlJKkWq2fxYn/lv4NH4EiVh88U
+         1zicrRzLLtMYoix6eiL2kxKGHdWJ2uP4VjLdChfb9vDWpL3lJu0FyyKLmCvaFrMDDCo4
+         FJGRtDMOL73I9dutCQhPeKL0YON77wKsPcxwg3WoMhUQ3vpD8XVynp5y31hxdms1EGae
+         uiTQfkp6l5aNoJrVK4yJFVG6n21NdkuUMo8vHuO7GRNkzLqM4lOcEaDG0FxrJdkFoKQC
+         yCBw==
+X-Gm-Message-State: AB4q+uGeDtGVPAXPIZLvdwaJRkKthtdw/O4KwH9S5fqeFJjGFkv3p2R/
+	wgnvYlPuZKREVlsIlf6nn34GnhKtvWDQc6K8V72/Jk/MiJXaEO69ybR/
+X-Gm-Gg: AZFdTZc5WM5I7UNYcER4ZUOV6wU3C5bOCSIMaKpn8lWVD4Asg8OtDvaULvI3xk7Ebks
+	6DBSdRvkts98S97WO7eAmpyZvpFZb8DGGWWkbp/hm9UDMWCe5k82MPSaTT7Xc2imf6uI4td8NSA
+	xAxytATskwzqVMfbRE5l2iKuJroE7xOGizxjJucBM88OScjQ7QVysY7WSNMp1nEx+ZMmMdyvqaI
+	VYDiBjCY6PVFIoCdWmYjw8GcJfKLwV2JxFRlKX16kLom4M3ZiZeBLbfMmpJGoX+DD9ji1DyCsFt
+	yK9jEhlM+Qc/bvd/pQFqIqElp//uuMHGe6ogcLGfvCMoS7N76/1W3GU2MTx5G9qhASKm65Gq+Jz
+	tTIicamuw8BZD+0iOB83DJ38ERHuDOMdG9A6iNxXM21y8zmCaJCqmPO+w1ELt7J81HxXhfOw9Vo
+	LRR114FbnzI3OCE7NR+m26pQpf8tdGHHk2Ye27a06n9G6IosLAZvO+txiHpkEP1PM4diMpF18tI
+	xrNIajlus2u2ILM9QEwNG4Thaehof+9M9Np9B3848kiYbzn6u6GqMl6UWBdFDpA9y/eGCJ5u5A0
+	S47JU0jbJbgpGNgRyZdeKVuRRofTym+HKHGbpWvFAMzPJPR/MIW/QHIsduOz3RprGeHqygSr2av
+	cEHeJ8TPKBt43yQKpRhAwcGlPAzX4xgtMMFr+Tv8YAsTZ13LcXs8imks=
+X-Received: by 2002:a17:902:da91:b0:2ed:cb6b:8b96 with SMTP id d9443c01a7336-2f1ba15a35cmr29946085ad.23.1796409255945;
+        Fri, 04 Dec 2026 10:34:15 -0800 (PST)
+Received: from localhost ([153.61.198.253])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e830sm17070685ad.3.2026.12.04.10.34.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 10:34:15 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 18:34:15 +0000
+Message-Id: <DNC5XMYPEPS1.19MK9QZPQWKF5@gmail.com>
+Cc: <bpf@vger.kernel.org>, <edumazet@kernel.org>, <ncardwell@google.com>,
+ <kuniyu@google.com>, <davem@davemloft.net>, <kuba@kernel.org>,
+ <pabeni@redhat.com>, <willemb@google.com>, <horms@kernel.org>,
+ <martin.lau@kernel.org>, <kuifeng@meta.com>, <stable@vger.kernel.org>
+Subject: Re: [PATCH net v2] tcp: Skip congestion control updates for the
+ same instance
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Paul Moses" <p@1g4.org>, <netdev@vger.kernel.org>
+In-Reply-To: <20261204064347.1236840-1-p@1g4.org>
+References: <20261204064347.1236840-1-p@1g4.org>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -72,50 +102,11 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261203184837.390792-1-sashal@kernel.org>
-Organization: FRITZ! Technology GmbH
-x-ms-reactions: disallow
-X-purgate-ID: 149429::1796409233-CE5ABB72-4C7D01BD/0/0
-X-purgate-type: clean
-X-purgate-size: 1406
-X-Notice: Whitelisted
-X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
-X-purgate: clean
-X-pfmilter: host: postfix-mx-02  mail-id: B070BA0526  external: no
 
-On Thu, Dec 03, 2026 at 01:48:37PM -0500, Sasha Levin wrote:
-> kselftest-merge passes the selftest config fragments to merge_config.sh
-> in the order find(1) returns them, which is the directory order of the
-> filesystem. Where two fragments select different members of a choice,
-> the result depends on which of them is merged last, so the same tree can
-> give different configurations on different machines.
->=20
-> Two choices are affected today:
->=20
->  - bpf/config.aarch64 and bpf/config.s390x select HZ_100, while
->    net/packetdrill/config selects HZ_1000;
->  - bpf/config, exec/config and ftrace/config select DEBUG_INFO_DWARF4,
->    while vsock/config selects DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT.
->=20
-> KernelCI builds its selftest kernels with this target. Its arm64 builds
-> of v7.4-rc5-100-g0810bd27d7bb and v7.4-rc5-103-gd06ce6f1eb5e merged the
-> fragments in different orders, and the two configurations differ only in
-> the timer frequency: HZ is 100 in the first and 1000 in the second.
->=20
-> Sort the list. The Makefile sets LC_COLLATE=3DC, so the order is the same
-> everywhere. The shell glob that find replaced was sorted as well.
->=20
-> Fixes: 6d3db46c8e33 ("kbuild: teach kselftest-merge to find nested config=
- files")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> ---
+On Thu, Dec 03, 2026 at 10:44 PM Paul Moses <p@1g4.org> wrote:
+> +	if (ca == old_ca)
+> +		return 0;
 
-Thanks!
+thanks. lgtm.
 
-Reviewed-by: Nicolas Schier <n.schier@fritz.com>
-
---=20
-Nicolas
+Acked-by: Alexei Starovoitov <ast@kernel.org>
