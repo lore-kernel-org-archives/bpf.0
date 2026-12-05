@@ -1,45 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478847;
-	b=Tik7yYxWEYwoGjKg0B5k83MCHmxRKUuaiM4kqRWBF4CdCXgDQtN0o/MqiFBuQbxYziCp
-	 ghd5oGU9ZaGt8RRs7jf7aCmRUWDHCOuLM3NubiRoUF+uUbxO8nXcvWEmQ/ZcULqorO1V1
-	 sLRDlFzOhz98upNCsuib2ZTFnMiHcuGk6l1n+eD/kZA6zK/H5k3+E/IL5oCCDYrefnnNs
-	 /5HlWDwRQpFBD58ihu/8W8iPevhC8PP5VXdehRU6pPsHpDX4z6Kp/C7BMQaIRFQixxVTD
-	 BMiur0Pda1Sx2b4b7FuxB0vdj+z2Yr3/OcQBTxDE0R5xPXTc2arN8UPvanY7Ksz7Pzg==
+	t=1796480018;
+	b=rJjYGKsT1ly+OH8HF8SxtkZI0ft08zz7nUnko4sv/xMyxJ7sOJVMBnXckqHjOm8NQksL
+	 UsdPX/8PylL2+9euVihoyM3vafBh+ZUTshJhV5+HQr8jYwkmxXwjmXvd1uvxk/34jwf4r
+	 WDTabNsnxoMoPEfZDBMh0n4M/UPycybR1anKK65HNTd52/p7jvuE55PjbUulalbMH5zBR
+	 YM6UvS8leCv7lEJqESWG9efwjaErmMcFunzxyy2ykSZgBH3CZxa86/KKrZMQlv8yP7Jam
+	 UDuShVg98BkqmTH6te0duMTej/bDwWadNEV3qEDM87ojghjeko6A7XSUa6tVN4GwSWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478847;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=3nO/dTluVIQfSBrR/nGXeWjmC+iRK/IoARcd2lKkCj0=;
-	b=nnot2myZgC5wkql3/WhLyYPWvoJynzsTJhLEk6/K4zhsqK69csGXx2xzZsI+Zwrc/QsP
-	 F96cnWy4Zg1N25hv3vbCAyqfPCh3hwTHoQoG7WSIyFVRqEfjgX7ydTYImQxiC8spp+BMj
-	 QJPKt0TcRiVLW3KNOe81AyQG84OKzKXd/EF4Np2gn+6GHpGy1tFzfZLM1oYsOT2G3zZdW
-	 9AkhlCio/jAAK7Ms6woDi0jW+HFNydwa2V9oW+/GT8GB2pi0pu9BX6haIhOA/bnIRYpDr
-	 ZcnbuExVjOlpTb4GSjhf+Ah/zwVQBRXLZZBbCoiQi/ZWup8BdS2qI7N8wZNqeNXH04w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796480018;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=toRAWOkOitopWTISWo3ZcSCRN87YgcJHV6OVaDxZ7P8=;
+	b=3cIHQebIPhPUSP68+/kTNa/smvatE2tHF8PcErSAoLyFQL80CWDQI1pTfmVUT1y9eWJK
+	 0/NtV3h1iXMksWIDQJbqhbJv+tc2nws7Byd+1r+wMC0i+dHhaL7FPQw7OaH5nvvFIcBIx
+	 bVw0cEuNPW7pH2tB6TloZwPt9qwKyqlSB7lswcOjmy5tpGuWSkT9HxCmXkLyalVxT7moa
+	 GgQNdfcopnag9UouZLoMgyEbrqrHodgzN2vLO88BEpyJR1+WuuyGk8m8H1O1N82SYkFBS
+	 3Cd/MaEKXuimFvJktzhN4Uw9s0r7mNV6fEZJ6O3JIoVY2P9mB1v/AvbcpWmtv6lheag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWePX7co;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UVB/wGJ1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5CC4606A330;
-	Sat,  5 Dec 2026 13:54:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 95767606A322;
+	Sat,  5 Dec 2026 14:13:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWePX7co
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898781F00936;
-	Sat,  5 Dec 2026 13:54:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVB/wGJ1
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A185E1F00936;
+	Sat,  5 Dec 2026 14:13:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478846;
-	bh=3nO/dTluVIQfSBrR/nGXeWjmC+iRK/IoARcd2lKkCj0=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=RWePX7colpvXmZ9saDlFVta77mW+6qRj0bg0fQYcajq6U3+arqCfSUE5T1E4MBYRH
-	 KOlewgjWsQRLvxmq22vUOhqgqwQ25PtIHUHDufcdfdqU9ejzgYS64YQzI9cWqh4huW
-	 wQkt/ld1wb7F0X2+FsQ185+nrRsNDpMif0IOeYT1Ng8/LQKHqxCFRzlOrByJ9PW6YX
-	 thWt8ihq3Ss+Y48IcEVcfGcJ8X/Srk6XEn6c03Q3IZsui6p7y3kuAkutAvfCasVWTX
-	 naXXHctNBV3q1oqU0/Rf916SroQukJdC+P/+gTqIqECCGxlnwVdy5z7wpfD30Mdmch
-	 rqKC5vbkuP85w==
-Content-Type: multipart/mixed; boundary="===============3395755289360396789=="
+	s=k20260515; t=1796480018;
+	bh=toRAWOkOitopWTISWo3ZcSCRN87YgcJHV6OVaDxZ7P8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UVB/wGJ1IvxJfQqHMFjq831d0XlJfoOlOMqwJwcbW54OncIkRtuXwyJfh3GGAYodK
+	 uWp+f0vnRbzjEussgqAVVtYIuX1D+sYytw+7TBcBPZa/BE2vJxsyn94y56O8E6sCqc
+	 UaT00+j56q0NWWmfVzOemGTWv5qD5TX65hW/U4XDbyDgZ+YtDRGIfGfatNvNSn3gYI
+	 mfwOQx+nvHSu/jozGDbnxOXeDn8sThKL7ZHiXO+5haGHpore/ieQlY+3+hCYjZRDlu
+	 ohhTPAnqBD+jpiGQvjBkZEdyw5veFgsbNUXSrkBwEt/66qoNmJRjdGo+EKXlla5byT
+	 ju0Lomn/ce6Ig==
+Date: Sat, 5 Dec 2026 16:13:34 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: bot+bpf-ci@kernel.org
+Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	aleksa@amutable.com, alex@amutable.com, viro@zeniv.linux.org.uk,
+	ast@kernel.org, akpm@linux-foundation.org, andrii@kernel.org,
+	luto@amacapital.net, arnd@arndb.de, baolin.wang@linux.alibaba.com,
+	bsegall@google.com, brauner@kernel.org, daniel@iogearbox.net,
+	david@kernel.org, dhowells@redhat.com, dwmw2@infradead.org,
+	dave@stgolabs.net, dietmar.eggemann@arm.com, eddyz87@gmail.com,
+	emil@etsalapatis.com, ebiggers@kernel.org,
+	georgia.garcia@canonical.com, giuseppe@scrivano.org,
+	gnoack@google.com, hughd@google.com, ihor.solodrai@linux.dev,
+	mingo@redhat.com, jmorris@namei.org, jack@suse.cz, jgg@nvidia.com,
+	jlayton@kernel.org, jolsa@kernel.org, john.johansen@canonical.com,
+	corbet@lwn.net, josef@toxicpand, a.com@smtp.subspace.kernel.org,
+	juri.lelli@redhat.com, kees@kernel.org, kprateek.nayak@amd.com,
+	kpsingh@kernel.org, memxor@gmail.com, lennart@poettering.net,
+	liam@infradead.org, manfred@colorfullife.com, martin.lau@linux.dev,
+	matt@bobrowski.net, mgorman@suse.de, mhocko@suse.com,
+	mic@digikod.net, rppt@kernel.org, neal@gompa.dev, oleg@redhat.com,
+	paul@paul-moore.com, ptikhomirov@virtuozzo.com,
+	peterz@infradead.org, rdunlap@infradead.org, serge@hallyn.com,
+	sergeh@kernel.org, skhan@linuxfoundation.org, song@kernel.org,
+	stephen.smalley.work@gmail.com, rostedt@goodmis.org,
+	vschneid@redhat.com, vincent.guittot@linaro.org,
+	yonghong.song@linux.dev, zygmunt.krynicki@canonical.com,
+	martin.lau@kernel.org, mason@kernel.org
+Subject: Re: [RFC PATCH v10 01/28] userns: Factor out idmap validation and
+ commit helpers
+Message-ID: <axQcDjIibe6iP9Uu@kernel.org>
+References: <20261205032633.1702772-2-jarkko@kernel.org>
+ <365dd57788b38361b492e0624f72521096a60f3bdd5c55e7d375649d6bac7160@mail.kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,78 +87,47 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <bfaed1c60f1173ec82e75cfe638b2cf0d25731ad5359d4d974c15dd0d2b0024a@mail.kernel.org>
-In-Reply-To: <20261204233428.14861-9-mason@kernel.org>
-References: <20261204233428.14861-9-mason@kernel.org>
-Subject: Re: [RFC PATCH v2 8/8] signal: move group_leader into signal_struct
-From: bot+bpf-ci@kernel.org
-To: mason@kernel.org,brauner@kernel.org,oleg@redhat.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org
-Cc: akpm@linux-foundation.org,peterz@infradead.org,mingo@redhat.com,kees@kernel.org,viro@zeniv.linux.org.uk,jack@suse.cz,tj@kernel.org,hannes@cmpxchg.org,mkoutny@suse.com,bsingharora@gmail.com,eddyz87@gmail.com,memxor@gmail.com,yonghong.song@linux.dev,martin.lau@linux.dev,song@kernel.org,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,sched-ext@lists.linux.dev,cgroups@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-mm@kvack.org,mason@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sat,  5 Dec 2026 13:54:03 +0000 (UTC)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <365dd57788b38361b492e0624f72521096a60f3bdd5c55e7d375649d6bac7160@mail.kernel.org>
 
---===============3395755289360396789==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Sat, Dec 05, 2026 at 04:01:58AM +0000, bot+bpf-ci@kernel.org wrote:
+> > userns: Factor out idmap validation and commit helpers
+> 
+> TL;DR: Commit message only: it claims "no functional change", but the
+> extent-limit check and the map_write() error-path cleanup were rewritten. It
+> asks the author to say so and explain why they are equivalent.
 
-> signal: move group_leader into signal_struct
+This, and other commit message issues reported by Sashiko have been
+addressed at
 
-TL;DR: Removing task_struct::group_leader may break the verifier_arena_cast
-selftest, which still reads it via CO-RE. The load may fail and the "arena
-cast" subtest may then fail. Unverified; it likely needs converting like the
-other selftests.
+	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=runfd
 
-> diff --git a/include/linux/sched.h b/include/linux/sched.h
-> index 691a1e322985..123877b74262 100644
-> --- a/include/linux/sched.h
-> +++ b/include/linux/sched.h
-> @@ -1104,7 +1104,6 @@ struct task_struct {
->  	 */
->  	struct list_head		children;
->  	struct list_head		sibling;
-> -	struct task_struct		*group_leader;
->
->  	/*
+Other Sashiko and BPF bot issues have been addressed too, and fixup
+diffs have been sent as responses to the corresponding patches.
 
-This removes task_struct::group_leader, but
-tools/testing/selftests/bpf/progs/verifier_arena_cast.c still reads it
-through its own preserve_access_index definition of struct task_struct:
+Ucells is a Cells v3 ABI written in C:
 
-    struct task_struct {
-        struct task_struct *group_leader;
-        void *stack;
-    } __attribute__((preserve_access_index));
-    ...
-    int untrusted_btf_id(void *ctx)
-    {
-        CAST_R6(bpf_get_current_task_btf()->group_leader);
-        return 0;
-    }
+	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/ucells.git/about/?h=main
 
-Because the local struct is used, the file still compiles.  At load time,
-though, can libbpf resolve the CO-RE relocation for task_struct.group_leader
-against a vmlinux BTF that no longer has the field?
+The gist:
 
-If it can't, the load instruction is poisoned and the verifier rejects
-untrusted_btf_id(), which is annotated __success with
-__msg("R6=untrusted_ptr_task_struct()").  Won't "test_progs -t
-verifier_arena_cast" then fail for the "arena cast: an untrusted pointer to
-task_struct, it's a move" subtest?
+- Ucells uses seccomp user notification to intercept Cells v3 syscalls
+  and handle them in a userspace supervisor.
+- The supervisor uses runfd to stage each cell’s namespaces,
+  launch its init process, and track its exit.
+- BPF programs enforce per-cell isolation rules at runfd and
+  other kernel security hooks.
 
-This was the only remaining group_leader reference under
-tools/testing/selftests/, and none of the later patches in the series
-converts it.
+It's much more realistic than the Python daemon I had.
 
-Should it get the same conversion as the other selftests, for example
-bpf_get_current_task_btf()->signal->group_leader with a matching local
-struct signal_struct?  Alternatively, another task_struct pointer field
-that the verifier treats as untrusted, such as real_parent read outside an
-RCU section, would also satisfy the test.
+BPF LSM is still relatively fresh kernel feature that already exist in
+the mainline, and  would really need more use cases so that we can make
+it better.
 
+I was wondering a while ago how I would practically use BPF LSM. Now it
+found its use case :-) I'm glad it exists; otherwise this would not be
+as conclusive as it is now.
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47525108594
---===============3395755289360396789==--
+Br, Jarkko
