@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796466308;
-	b=R+Iu7ZkHVS6tDARghF7I36t1SCzEEPLWuJa12Gum2Da8ggHCicFyef4svl2QI7t+35VS
-	 JxS0riY7e1z6sbC1bAcySKCUhSda1cBFEErKxyqfXRXUJt0s89tdDe37oUcdsWPgJnqGX
-	 Q9/wxQPM2BChMm85pxI9pHOx2Rmv1o8nb9vYcoOTeDdj3TMXB3Pc3BOIIu6UXsTa0PlrZ
-	 VRZ04DkdjA8T44NubVnZ3u7THGYlZb0/dv7UtwJCemYWi77l+N0VGIUOBxFqxeTyypwvs
-	 Z+1g3Csk4s9k70POscQHi95T/QcDGTSdXwdEOfDmBEAlOVYXe+5QjWqqe3faRTVgWbw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796466308;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=qS1hmwayiK/PFw6JrF4CoxBGxs+KO7SxWEP/CdISixE=;
-	b=r2N6TxiwT2KoS0GE5wXj+EkJGBx3Fqe0IBjPx2stR+tbF1KtFj11CaGkrhQEflNj17oJ
-	 wGcrbQx9BmlkTJdn/vS1RkghTFw089XkaA3g5TxZ5j4tXtAnyGxVE7tlVfcux4ghUZG2h
-	 WGaRGzYld+cJ6eqKYZdfuaE7R9dSh2LpC/cyvqrFopCvzrWizK2edveWr+e3Qkn+3irCA
-	 pDqq7FbbzNb1hFpLbwElfBEuLy2W54Woiag2hZt5Xf/IDANkhC69orEfB4IubdfNtD+1A
-	 zH7uOtGk8Mfeg+5DiFLjLXuLuv5nfKJzf92/uSvZN3IN4HmTHH1Qz5zr6ZwtXo3KxvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C2tjiQWO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796466479;
+	b=SO54HlELua1EBHyFD+xwIRnnKj3i+MPQBVL0rrH4CRj7F35Niwj/jOJYQQe52H/hV9g3
+	 lh5qMxIzKzYtdlw6mQdtugmNyzX6P1btn8oa2aMnO6D6QBXgx+X1t5npbXJMr9tNSu1YH
+	 fJwBZmmwIXzkn3L0MgkYmzr3NCBuJzBlHlfHzvkj1UzHh5ffmLx1ebcoAppsW1Vdmq0SR
+	 g0LXx6gwBXjFIU6NoWQlDJrhrCo3gq0RiAFsDQY2dYG0jpAEabg5pP6pPpEiWZgQTjiMV
+	 fEb5aiBCS/DRVvxj/K0pMYzgeG0t3dRUUtqqVUjPanleCvJYM1IPSIAKgJDRR3rf5aQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796466479;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=f/p7c+ia0S0rql9K6IbJZ51y/UZRHm2Lh74tjo/VXUg=;
+	b=MivrGjObr1pZ/lUnPFCEsvEhzceVYOEdgCUL3C7qigupPTBfT8hw38wNGyu6aksgVhPe
+	 I8z8N9mnxPmII/inLTKL/ZeXAKLqpqJHnDEaeNpSplcqRna/Kz02CrNFp35FfPo/Gu9K5
+	 2BlArnDt4l1YuKDK7ir2RJ1ik1mG6vZo0vtS2DNK6gqMnyLDROIAIm7CEKTKIBq8Swcx3
+	 btmX8MU5iJvnuKM2z6Ahnt7iJtFsSQY2P4prB6keingZ2x/INfsSxCLnZ0xySyD7/5Afi
+	 +oJRkJQXQSEQtpD5tjs1pKWldwyq+flORXXbHM8XdJeilFxKkNfDxeH4ZZNQ9YRK3mg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIq5aN3l;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06094606A332
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 10:25:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06094606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC40606A322
+	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 10:27:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C2tjiQWO
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b503e2a87bso17229077b3.3
-        for <bpf@vger.kernel.org>; Sat, 05 Dec 2026 02:25:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796466307; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fKyeQne4nnzcu+Q6xFU1sND6EhAqYfxEo4RTO/hPPrWdvK94JEK2U1RkdgNHMDmqCM
-         dMmZtI5AlbTJDt15u5xAGyFix7wejvSEslJ7vZEgcr53OPtZALSGHKLdjYm40x8X+H5F
-         PHnLmMSAXeRXp7YOZehJEkULxwZ9TQm04AY3cgK43DNyrnUQMj1Ri5ipOKmlJsTMb+Yb
-         tZ5VZpndPoFKuXZLh4x0a/ezrYiMNTR4IlfdSE8edFYLB28jcXuEwcp6dGU9MVkuv9MH
-         E+aMOM+gitdqeQI7OPfKUySMgFTAjSaxIhh/36GD6F5BHB1L8lRq8PCuEK/guWRek2qy
-         XhMw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=qS1hmwayiK/PFw6JrF4CoxBGxs+KO7SxWEP/CdISixE=;
-        fh=mFBI9xXOf6oaJvWkUVSxqJjRCGEE8Uu32JYq2MsNW8I=;
-        b=MxuEWzMglW49NVuQ2svdxw8P55v9PPzkotOwW9T6CcdCspc3B2C+r2Q6cjCtcFH10u
-         l6SLncNEVx8PYIfgMwqOlCuRp3mIypKhorYWKlPg2UO0KTGa0DC6clbP+3av1Zpf34TS
-         aFDP0S0J99lhS0xrgoMr+kNEh12v/o2be/gRU52DgDaxyi32YIdzg+gftujbOpEyuirS
-         1NsyDAIYkyUjb7GF51ewgm7mK46Wd6OxaCDWCMFbAbVp141k9LDXfQx6rtuEApjRIprn
-         gT0oKl7cex8PWlpsGvde0MMY8XYEc6uDW4z7T1hXEcjHGgrGf3YS5no3qWXRgprbQzX9
-         MjnQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796466307; x=1797071107; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qS1hmwayiK/PFw6JrF4CoxBGxs+KO7SxWEP/CdISixE=;
-        b=C2tjiQWO2DokFd2lAUv/W/tcWuqZf3SdPF28aVOVlLKCRgwqXW1QHH/6nkImkR8VwJ
-         QZajAxLmn9ubCOHXgOwqyOrbB/tEFhVQuE9rOZULWGP4ZZYBC4y1GyAEJyTIzJP73J1D
-         jsYMkr073GVQsSdBelLzqLK8dHujuK9kfvpqHcHArU3Jve2YE41X1YVZlPZybSblOTTn
-         oFOeEhSIbsn4A2fFKCSPuNU8Lt7FT47dftQd3QhpFvkmM75fz52G123ch4cRJZQyAWXb
-         v+229ycgSfztQ0atxd6ipxjXNAjUyVpfLzjEoKnn0IEO2DKYzFXZa17YPP5avH1phn21
-         k8TA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796466307; x=1797071107;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qS1hmwayiK/PFw6JrF4CoxBGxs+KO7SxWEP/CdISixE=;
-        b=wp5iariF4N2ZQo1XMJBFxUK+reKhy/Y5EqMQEFfdu0M8/5gzdyAO7dvGZQjnJKTs8O
-         qZMmVq1BW96T58XuCr74QeQ/RKX1O7z64gwYZl9eRCLtOEU7yARnr442iLB6akyjrhe1
-         pQUs5AjW5ZY5Txj64g6+91SRxNfEOT/pcLKddX/gJltW7y8GEemewkED0k+27ai13L7T
-         NqrhNyc7vkMy9qletN6jMkAEQSRe155vEsuulgUYrXEvvKv57utEGS6eBbYt3UCrC6vx
-         7zIMivpGOLX4Sro9VXWYP5sCgrdtQHyCz0jHd+3ulLPSQvQCQt7yhjjlEwh81wjyOqhL
-         YunQ==
-X-Forwarded-Encrypted: i=1; AL+hErGwN12zEMrOl42dSA9q5HoZROkz9jZGTp7dwQobEn8zeqV3WbPoiVD2/6BXIdrRWqgNRHY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/RlXFSpgLXzEzBqyocF2g+nj9F2kfQLYGmg5X/KmUsKGy2CPy
-	wu8Kh4q+rvy/fdlNT9Z2lnIm2lcZQP8iVGooo7lkTUgFsZ55oO5Ooo5w2WmZIWpxsEdWhCL/G5I
-	OenQjHG9O3mqkGvo6f9bqfXG4ZjMc5gA=
-X-Gm-Gg: AZFdTZfSGUr9Cr2MIkr8bpDzDbw3/3qU9gQ6BJUJt/0k4eCv7uWVDtcn5HnXlpU+kJi
-	jq6rVMSKEeqU563Gt7REmDZWOx9BjdmNhT5r/2+vofngnWMr6Onra85cSLyJdZMtbmiRM8OdpZy
-	lTEXfEXPhq3Uu7xOmTcM7OqY2H+UiiPoY3IqrKyYfjx3aib41KGd0l1rsMFWTpYUYT8SRBj4Lg7
-	9HcXa0zzVgX82zgX1BuKmpYFp5M1jXtxYy76ysxvet81TR8SydSLu8c8m6RxOdCoPGl1ffR9Lv4
-	KIW84wijfNQlKuYNh0aIXsUJyHWnMtYJVQAAldbaZpqX5RQstKwzjpUZO1zLFR2uUae4BWRiS8y
-	A7+qiYSewYFjcnbEgQP/BbRKZz68rBDJHqpMth9s5me7EbcuXZGr6lMfT5VQSl7VyGaOpp78=
-X-Received: by 2002:a05:690c:6284:b0:8b4:cd96:e2e1 with SMTP id
- 00721157ae682-8b659dc869fmr27087597b3.3.1796466306864; Sat, 05 Dec 2026
- 02:25:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIq5aN3l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC7D61F0092B;
+	Sat,  5 Dec 2026 10:27:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796466478;
+	bh=f/p7c+ia0S0rql9K6IbJZ51y/UZRHm2Lh74tjo/VXUg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HIq5aN3ltuLF8wXQiHBVPn2Bdjk5Edxk3U15Z95whcQfbLzGjDaPkLt4BbK4JLI2b
+	 HY9LoO3+zUKwO47BOACU9HGBJ1abAlkDnjO2h5LBNOsXYIhvAPdPCnjeaZSrvBI/EA
+	 2gPe7j0pDPBB9q2Oc0tN3wwKaGQGetp5in1wDLobsUGgfz64gO7ZQ9xtbnktO2joyq
+	 6ObPtf2aQmxRM3RcshhHtDLIQn/2W2GhaBOEZY5ceHuleMieZa/a4vMXeSCQAtth21
+	 EcYECo3eyGfZBfTouT5QucMqeGxqbuDaFJ0KtixgF8ytxAsbkABr7lx+32iJJuOZzR
+	 Cn/UW7DNpXX3g==
+Message-ID: <sashiko-outbox-251386@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC] LoongArch: Enable HAVE_EFFICIENT_UNALIGNED_ACCESS
+ by default
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tiezhu Yang" <yangtiezhu@loongson.cn>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261205100121.3605-1-yangtiezhu@loongson.cn>
+References: <20261205100121.3605-1-yangtiezhu@loongson.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 10:27:58 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -102,87 +59,142 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
- <20261204163412.988198-1-luca.boccassi@gmail.com> <axNi4aU78yaigWx-@google.com>
- <CAMw=ZnSRLFGrvOQ+sgfebvq9cAg0qAc88P3_RyUJase6Ktqjhw@mail.gmail.com>
- <axNoQfXHYj0K1nOl@google.com> <CAMw=ZnTZp_MZKfi4mfwA-A0PXWu5rgRtYuzVYRe8p-RfaMKjaA@mail.gmail.com>
- <20261205-hetzen-zeugnis-obsolet-2b351f2b3ecf@brauner>
-In-Reply-To: <20261205-hetzen-zeugnis-obsolet-2b351f2b3ecf@brauner>
-From: Luca Boccassi <luca.boccassi@gmail.com>
-Date: Sat, 5 Dec 2026 10:24:55 +0000
-X-Gm-Features: Aa3M54qiCyb7UR69X4gC7FX5PYVx3eFJ3TUxOdwsw-N_KoyJkhVcH37JYwtHB0Q
-Message-ID: <CAMw=ZnQ055NOk0iiSqO+x8=h47so=dkimfZseU7eLW=4DsHG8Q@mail.gmail.com>
-Subject: Re: [PATCH v2 bpf-next 0/4] af_unix: Allow BPF LSM to filter
- SCM_RIGHTS at sendmsg()
-To: Christian Brauner <brauner@kernel.org>
-Cc: Kuniyuki Iwashima <kuniyu@google.com>, paul@paul-moore.com, andrii@kernel.org, 
-	ast@kernel.org, bpf@vger.kernel.org, casey@schaufler-ca.com, 
-	daniel@iogearbox.net, eddyz87@gmail.com, gnoack@google.com, haoluo@google.com, 
-	jmorris@namei.org, john.fastabend@gmail.com, jolsa@kernel.org, 
-	kpsingh@kernel.org, kuni1840@gmail.com, linux-security-module@vger.kernel.org, 
-	martin.lau@linux.dev, memxor@gmail.com, mic@digikod.net, 
-	netdev@vger.kernel.org, omosnace@redhat.com, sdf@fomichev.me, 
-	selinux@vger.kernel.org, serge@hallyn.com, song@kernel.org, 
-	stephen.smalley.work@gmail.com, yonghong.song@linux.dev, 
-	Lennart Poettering <lennart@poettering.net>
-Content-Type: text/plain; charset="UTF-8"
 
-On Sat, 5 Dec 2026 at 10:14, Christian Brauner <brauner@kernel.org> wrote:
->
-> On Sat, Dec 05, 2026 at 01:42:24AM +0000, Luca Boccassi wrote:
-> > On Sat, 5 Dec 2026 at 01:29, Kuniyuki Iwashima <kuniyu@google.com> wrote:
-> > >
-> > > On Sat, 05 Dec 2026 01:15:00 +0000, Luca Boccassi wrote:
-> > > > On Sat, 5 Dec 2026 at 01:07, Kuniyuki Iwashima <kuniyu@google.com> wrote:
-> > > > >
-> > > > > On Fri, 04 Dec 2026 16:34:05 +0000, luca.boccassi@gmail.com wrote:
-> > > > > > Hi Kuniyuki,
-> > > > > >
-> > > > > > Is there any update on this series? It turns out it's something we really, really need in systemd as well...
-> > > > >
-> > > > > Hmmm ... ??
-> > > > >
-> > > > > I remember Christian and Lennart didn't want the filtering
-> > > > > capability with BPF and rather preferred just a socket option
-> > > > > for all or nothing.
-> > > > >
-> > > > > What has been changed then ?  Any context ?
-> > > >
-> > > > I wasn't part of those talks, but what happened is that AI tools
-> > > > figured out FUSE exists, and our security issue tracker is keeling
-> > > > over :-)
-> > > > So we really need to be able to install sender-side filters to stop
-> > > > certain types of FDs, like FUSE ones, from being sent in the first
-> > > > place...
-> > >
-> > > What's the preferred API ?
-> > >
-> > > e.g. the app wants to preserve fd order, etc.
-> >
-> > Given the typical way these protocols are constructed is that an index
-> > of each FD to identify it is passed in some custom format in the
-> > message buffer, which means it's unrealistic the filter could do
-> > something about it, I think the sensible way would be to preserve the
-> > order, and if the Nth FD is dropped, every (eventual) FD past it is
-> > dropped as well, and the FD counter is updated to reflect this? The
-> > in-band index is typically checked against the received FD count, so
-> > this should work out of the box.
-> >
-> > E.g. if 4 FDs are sent, and the filter drops the 2nd, the 3rd and 4th
-> > are dropped too, while the 1st one still goes through, and the message
-> > has a FD count of 1.
->
-> That makes the API less useful. I would also like to use it to do
-> request filtering. Say someone sends me a file with a socket xattr set
-> or a pidfd xattr set - both of which can be read locklessly - then I
-> want to reject the file descriptors for requests I don't intend to
-> handle based on that xattr (and not for security reasons per se). They
-> can be in the middle of the array. So we should simply set a -EBADF
-> sentinel for the fds for the files that we dropped. Then the order is
-> preserved naturally. We should probably also raise a flag so that the
-> receiver can see that fds were dropped and said flag shouldn't indicate
-> failure.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] loongarch: disabling ARCH_STRICT_ALIGN breaks early boot on
+  non-UAL CPUs
+- [High] loongarch: 32-bit ARCH_STRICT_ALIGN=3Dn exposes corrupt
+  unaligned_read()
+- [Medium] loongarch: unscoped sysctl checks and recursion hazard in
+  do_ale()
+- [Medium] loongarch: do_ale() drops BUS_ADRALN and si_addr via
+  force_sig(SIGBUS)
+- [Low] loongarch: ARCH_STRICT_ALIGN gated behind EXPERT despite help
+  text advice
+--
 
-I didn't know swapping the fd for EBADF was possible, that sounds
-indeed better yes
+commit 761f7e330651266d46a18c88be50f6915ae68994
+Author: Tiezhu Yang <yangtiezhu@loongson.cn>
+
+LoongArch: Enable HAVE_EFFICIENT_UNALIGNED_ACCESS by default
+
+This commit disables CONFIG_ARCH_STRICT_ALIGN by default to enable
+HAVE_EFFICIENT_UNALIGNED_ACCESS on LoongArch, while building unaligned.o
+unconditionally so software unaligned access emulation remains available
+as a fallback.
+
+> diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
+> index 2331ecab5f401..09907212ba36f 100644
+> --- a/arch/loongarch/Kconfig
+> +++ b/arch/loongarch/Kconfig
+> @@ -595,7 +595,7 @@ config ARCH_IOREMAP
+> =20
+>  config ARCH_STRICT_ALIGN
+>  	bool "Enable -mstrict-align to prevent unaligned accesses" if EXPERT
+> -	default y
+> +	default n
+
+[Severity: High]
+Can disabling CONFIG_ARCH_STRICT_ALIGN by default break early boot on
+processors without hardware UAL support?
+
+handle_ale is not installed until trap_init() runs late in start_kernel().
+Before that, per_cpu_trap_init() wires EXCCODE_ALE to handle_reserved,
+which panics via do_reserved() -> die_if_kernel().  With -mno-strict-align
+and CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS enabled, early boot code such
+as cpu_probe_loongson() (which performs a 64-bit store to cpu_full_name[9])
+and sized_strscpy() in init_environ() executes unaligned accesses before
+trap_init() and crashes non-UAL systems like Loongson-2K0300/2K0500/2K1000.
+
+The EFI stub and ZBOOT decompressor also inherit -mno-strict-align from
+KBUILD_CFLAGS in drivers/firmware/efi/libstub/Makefile and execute before
+kernel_entry when no kernel ALE handler exists.
+
+[Severity: High]
+Will defaulting CONFIG_ARCH_STRICT_ALIGN to n on CONFIG_32BIT expose
+silent data corruption in unaligned_read() on 32-bit non-UAL hardware?
+
+arch/loongarch/lib/unaligned.S:unaligned_read() {
+    ...
+	LONG_ADDI	t0, a2, -1
+	PTR_SLLI	t1, t0, LONGLOG
+    ...
+	LONG_ADDI	t1, t1, -8
+    ...
+}
+
+On CONFIG_32BIT, LONGLOG is 2 rather than 3, so t1 starts at (n - 1) * 4
+instead of (n - 1) * 8 while the loop still decrements it by 8 each
+iteration.  Every emulated unaligned load on 32-bit non-UAL CPUs shifts
+bytes to the wrong bit positions and returns corrupted data.  Keeping
+ARCH_STRICT_ALIGN enabled by default on CONFIG_32BIT (or fixing
+unaligned_read() to shift by 3) would avoid this regression.
+
+[ ... ]
+
+> +	  You can enable it manually if you want to optimise for performance
+> +	  on systems without h/w unaligned access support to avoid the extra
+> +	  overhead of unaligned exception emulation.
+
+[Severity: Low]
+Since ARCH_STRICT_ALIGN is still gated by "if EXPERT", can non-EXPERT
+users follow this advice?  Without CONFIG_EXPERT enabled, the option is
+hidden in Kconfig and users targeting non-UAL systems cannot enable it.
+
+[ ... ]
+
+> diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.c
+> index 790db6c1926e6..30bef19d28fa7 100644
+> --- a/arch/loongarch/kernel/traps.c
+> +++ b/arch/loongarch/kernel/traps.c
+> @@ -564,13 +564,6 @@ int no_unaligned_warning __read_mostly =3D 1;	/* Onl=
+y 1 warning by default */
+>  asmlinkage void noinstr do_ale(struct pt_regs *regs)
+>  {
+>  	irqentry_state_t state =3D irqentry_enter(regs);
+> -
+> -#ifndef CONFIG_ARCH_STRICT_ALIGN
+> -	if (!fixup_exception(regs)) {
+> -		die_if_kernel("Kernel ale access", regs);
+> -		force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badvaddr);
+> -	}
+> -#else
+>  	bool pie =3D regs_irqs_disabled(regs);
+>  	unsigned int *pc;
+
+[Severity: Medium]
+Does removing the !CONFIG_ARCH_STRICT_ALIGN branch regress siginfo_t
+reporting for unhandled userspace alignment faults?
+
+Previously, CONFIG_ARCH_STRICT_ALIGN=3Dn kernels delivered SIGBUS with
+BUS_ADRALN and regs->csr_badvaddr via force_sig_fault().  Now userspace
+traps on unemulated instructions (such as unaligned AM*/ll/sc atomics,
+which still raise EXCCODE_ALE on UAL-capable CPUs) reach the sigbus label
+in emulate_load_store_insn(), which calls force_sig(SIGBUS) and reports
+si_code =3D SI_KERNEL and si_addr =3D NULL.
+
+emulate_load_store_insn() also ignores the return value of __get_inst(),
+so an instruction-fetch fault on an execute-only page likewise falls
+through to force_sig(SIGBUS).
+
+[Severity: Medium]
+Are the unaligned_enabled and no_unaligned_warning checks in do_ale() safe
+for kernel-mode traps now that non-UAL CPUs rely on emulation for normal
+kernel code?
+
+Neither check is restricted to user_mode(regs).  Setting
+kernel.unaligned-trap to 0 sends the next routine kernel unaligned access
+to sigbus and panics in die_if_kernel().  Setting
+kernel.ignore-unaligned-usertrap to 0 calls show_registers() without a
+recursion guard, which can recurse indefinitely through printk() and
+string helpers into do_ale() until the kernel stack overflows.
+
+In addition, arch/loongarch/kernel/Makefile builds unaligned.o with
+-mno-strict-align and leaves ftrace and KASAN enabled on it, which can
+trigger recursive EXCCODE_ALE faults inside emulate_load_store_insn() on
+non-UAL CPUs.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205100121.3605=
+-1-yangtiezhu@loongson.cn?part=3D1
