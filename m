@@ -1,103 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442450;
-	b=u3nfp3s2/J1nUHoss3Gy6YTd2aiw9g+ViVafd+ERYOcN97+fBd4DrurA8i+Jine1loTd
-	 OqJdj4cwg/7rvra3Oc2RDTEK2hV+zzs5NRNCRRTlFi5lz81yel+72wCiqej6S02FEEXKC
-	 5HRzhdSW/LHxJ0eld6A41Bn4Fy4MUv18xr0rotqnQxSmUhzognG/j5JcDV5kXemR8v9Hk
-	 oCkE1k+NJ94auyfB+pbp9JdsZHHUmEI4a6to4QpduK12e08GF97dApQt0JJMKEXHd2JVg
-	 7p8YxFdtJArxFl5XULYldX5WZbQExfMZBPrKH314QpqBkbLrDUzLsVUrbnQx1nNaySA==
+	t=1796442592;
+	b=LrPvB/F4LCyUMzMj9QcgKq3oELONhYFcxZHA3jgH1u0WnLVXG/plrPdEBRtTbMjdrUb8
+	 bnh/gpE44OytnBsI/06UpzNV0jDgwtj02TrOY+F1YthuR1lZrh7eDRI8FyYGcvmjT6RMy
+	 b3owFm/T+SGuxdIYGUVdE46G3LiNryF8g9w02HeO4yXrUKgzsvdi1Y9K6R60fZrKvzwn0
+	 hExUkdXEa7X0UHmiauqKzPhf6m+DU+sFXKg4qMJoXy5W13LqJoMybruzLMHQRoZmpAdUe
+	 n+KPK13BFpmNb8J//uRZSsrxpV99ETC3IML6cP/epbb1rPDklaXvM7UlEIDhRFnqOdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442450;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:From:To:Subject:In-Reply-To:References:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=8+uUSpVkfrbImy7s9lOdHaNd+xNIjMwHNcvtlVVrXjA=;
-	b=fxE1TgeayxziKZjgIYepNZ0Z+AaUAKKaNumBYzDdpUWpphau4a2wMJHT8SCbCdZk5ONH
-	 aLr2vrfyDe3fGW7aSHMFwObUZFmAShMDXevR5Yi+SgRM6BvIY5tTpcWzx3Bpx/4Y0Swlc
-	 BR1YS7zVI+5euF/SBgjFXCSWYgzKrVB9omBJh5TDWpzCqhQIQylW7SjwwJQCTBqQnZH6H
-	 CaXBIF7Q72A1ZSFPJT+QszAXCWXhr2Nh90oBPKhbnCxqDAjB8buxC6vOk49xZC2Z4twhV
-	 hJOKeQCSoywJNfAH/ndhoyOy+Sd+/GnC330T/LiGSdJjSP/Ebyjtz8syAHKWIA5kX5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442592;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=vqtZMdmCW34Yr4ETwgRie8U25niroxDo598eKLuPSo8=;
+	b=XcgEm8q6QxBr/dfxpVvH62qnWP5xXYFhdsQfLMHQdmxOgvTW3srgw1KyjXAbRNaxAZoK
+	 PMArIVc9CsOsrElqJj3PT/rcPcNAmbH64gz58KoiV03UuCwpUJJCb1a7C8XcjywQZP61V
+	 /q4/VNy4BOk4m9I0Wv7Lh5HD9nSRZxMZh9vryJ0XLaptCZ0xGCjrdm7O0/TbVDo5nWe4H
+	 XHDzoK8rzie10wj514ZjqWdVfLq6HVk+zMS/iUKzRuJhkRSf5v+Ls4c3gPKQBYXo56Woz
+	 rbjcxbfwKoQEX7q93FQRNYoJXDwN61ayMA7S35D0vOV7ukA/RtzI6OMautRItKo7fkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Levp7vzT;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hu5vJWJf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7791A606A322
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 03:47:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7791A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FCB4606A322;
+	Sat,  5 Dec 2026 03:49:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Levp7vzT
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f06ff94acfso11320415ad.0
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 19:47:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796442450; x=1797047250; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:to:from:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8+uUSpVkfrbImy7s9lOdHaNd+xNIjMwHNcvtlVVrXjA=;
-        b=Levp7vzT/R6JjAXAa7SRwOOFxmhwXBDxqVRfCY4kdxW0lv0t3qoUEnyfD8tTIJ6h5I
-         UYKvN+XZsEmhAlmvEjfGpMO00V8fau4d7LYqCMLCFevBEf78Kfjge0THDIXILJLk6wRQ
-         miDISBh9w3IgmKxNkNKBxNvsUai0HPvOlkUrRcfhMhyjYs0FlKMzZasXctMVsaVwWEYi
-         jdjxcJSQ0fdfjzetRORKABrWN7zwXxC7HTO3K3YQs9MPAm1v98EGu5VfW9ne79SXcIiE
-         C5eHn2nnDtn2vUofEvA6xKQaVEcTuBj6KeLh7wwWMu78ClhzsXkV1zOx4njN0BsrltBM
-         ANdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796442450; x=1797047250;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:to:from:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8+uUSpVkfrbImy7s9lOdHaNd+xNIjMwHNcvtlVVrXjA=;
-        b=C+om5PcCo+facfa1FE5O6Alj6iszakXS+mPCfjNqPh1JbuiTaITHj27fAx2wLstpM0
-         nxOcvXbCoH4zPPVFRbagDK91Nxpbw0NbAWYCNZltQHgZMjO7k0TBdn7CsNpnrlHi9FG3
-         INKhw/EwYjFkUwJ1cEDfVJQDKdCYzifU8Sg+CrZQGM1yKVT+s0oa0y2BtPYEvtEa66Ld
-         WaqrbCNQZH7rgIzWaG7rV9xlocODK0sRMVebDYr0ySnpU1fEACcfylBepc/WLxNGHRuF
-         hTJUDigCfZk9nyaSsmYzAaDqud/OeU75OaewSOFmKzWTJ97qrhiCWGq7I0ysqP3RUPk1
-         OVwQ==
-X-Forwarded-Encrypted: i=1; AL+hErHqCDhj4891boqye+egEXEDBXxoDmhoBSeQKKpGcrV49TBqMA+JfaFPsLIHQ6J/oI93z+w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9+Iyu0+Yr6WPxg/hgc3je9ZDAXnmGp5esCDHktYfL87zxB24ii
-	9fILxScJQvWL8jAbc1SPNdFPbX2OodyMqrG8PmWV2VO5Q0fL7WepcTB4
-X-Gm-Gg: AZFdTZdEQp6NUSDgXQ56QOs7avU8OaYk7WuqJplP3mWpXvS9QYFipAXB18Q2AVZFGAw
-	5WibRU6dMoqfPEOTlthejh1Gai21dqIpv95i/WDQnGOTvKduxcsgdw/kCkFv1NMRyTFmUvO5i4Y
-	TEoc8sFNgXjJIp+EDthTLJE7DsoBRTymEYArFvYQZLHSAOeXxB+tnLs18NKH8MjCyGZC9m16ScH
-	5yKDAYpypjAw7ugi719fsnDATLlgSYdV2d97SMFME/6Romgt8Us6kpUP94gaJvJDMRHTKPyILW1
-	eJdStK2u/tDuHAqFIqtALmI/ccuEU3/WGXVBQh/2oW5TASIAkcPLb2W61K2155F0aY7bebuiKGW
-	5Ww3eLcArSjMBnFiUgL6l2Ry/yIeZBGzgLmnJ7jNLHCNJQe8CuDNv+Fn4BOgUQRq2H+UdYj/X3X
-	jdBVSpJ5VIVZP6S/cX8kVr+1hlxxqxVeyVLJ/IEXf0cxDWI2Ii7dxFARfb9jNq9mBaVNKOa0yCb
-	uJrDOgIaX216Stkrsl30FzQM7udLMjRTDoJ8OpyKcv6IGKFrhvXCgM8/eq/EuUWT0gZWBlYFy9r
-	ml4KVUENz8Qmejeb61PVK4lOPfQM5wvEMb2wTCFM6jTLSzfa1AtS8fMrEzDRxlfRFfqkh7rAAt3
-	o32R4xamhDj15rMDsR7s7Qi/lOO0DB9q5Ow==
-X-Received: by 2002:a17:902:d582:b0:2df:90d4:7758 with SMTP id d9443c01a7336-2f1ba16a6f8mr33277215ad.23.1796442449479;
-        Fri, 04 Dec 2026 19:47:29 -0800 (PST)
-Received: from localhost ([153.61.198.248])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7961aa5sm20924705ad.61.2026.12.04.19.47.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 19:47:29 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 03:47:28 +0000
-Message-Id: <DNCHP7VXXVZU.31FXPPNYLFNJ1@gmail.com>
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Anton Protopopov" <a.s.protopopov@gmail.com>, <bpf@vger.kernel.org>,
- "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
- <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
- <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "John Fastabend" <john.fastabend@gmail.com>,
- "Viktor Malik" <vmalik@redhat.com>
-Subject: Re: [PATCH v2 bpf-next 0/4] bpf: Refuse the vmlinux prototype for a
- module function
-In-Reply-To: <20261204154705.1411391-1-a.s.protopopov@gmail.com>
-References: <20261204154705.1411391-1-a.s.protopopov@gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hu5vJWJf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDC5B1F0092B;
+	Sat,  5 Dec 2026 03:49:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796442591;
+	bh=vqtZMdmCW34Yr4ETwgRie8U25niroxDo598eKLuPSo8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Hu5vJWJfA0f4NEHhu25pwfvWJeUotYh6R5kehYet8qy5BEJgkztI6D8Bxc3lbNyci
+	 AW/C1OVi8hJWX7exv2IP/WfxnveRmC6OLH/uW/X5g5p1VI2aYO73Ye3fTyf/H0mmDI
+	 me1gEJikUa/g71vrblLQ/wWrq93v4S6+d0dHe5wfRDYOnnZinC9gqy2Xg0OTf6OllE
+	 ECeFayGcpZzMeSkwKzaF+0L/VyMmJsuZN4OXyIMNKYmz9LdfI3l6ZcCXzahcrEYGlO
+	 8NncBMWgQe2+AG5/WP7V9DrFd8Pl68+YQ4//AbYcFWty0n7xxHFKKE/b5hNvk65Tps
+	 zXHxc8Fl6/D0A==
+Message-ID: <sashiko-outbox-251005@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v10 16/28] exit: Support P_RUNFD in waitid()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jarkko Sakkinen" <jarkko@kernel.org>
+Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
+ Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
+ Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
+ Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
+ Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
+ Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
+ Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
+ =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
+ Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
+ Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
+ Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
+ Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
+ Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
+ Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
+ Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
+ Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
+ Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
+ Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
+ Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
+ Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
+ E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
+ Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
+ Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
+ Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
+In-Reply-To: <20261205032633.1702772-17-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <20261205032633.1702772-17-jarkko@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 03:49:48 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -106,165 +90,126 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-On Fri, Dec 04, 2026 at 07:46 AM Anton Protopopov <a.s.protopopov@gmail.com> wrote:
-> And one case which worked before is now refused: a caller which
-> passes the vmlinux ID while the module has its own FUNC of a
-> compatible prototype, e.g. one with other parameter names, which
-> dedup doesn't merge. libbpf with patch 3 picks the module's own ID.
-> Other loaders have to do the same. Such functions are rare. In a
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] runfd: holding fd across sleep in runfd_waitid() deadlocks
+  RUNFD_AUTOKILL
+- [Medium] runfd: runfd_waitid() reports init exit before exit_notify()
+  marks EXIT_ZOMBIE
+- [Medium] exit: P_RUNFD overloads waitid() with incompatible
+  non-reaping semantics
+--
 
-It's more than one case, I think.
-vmlinux has foo(a, b), the module has foo(a), the prog doesn't read 'b'.
-x86 trampoline does:
+commit 15632c2dfe3c410c65fda9accd679b46cb9430e0
+Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-	nr_regs = bpf_jit_place_args(&x86_arg_abi, m, pos_of_slot);
+exit: Support P_RUNFD in waitid()
 
-It saves 2 regs, the module needs 1. Such prog works today.
-libbpf passes the vmlinux ID for "mod:foo" since commit 8f8a024272f3.
-These progs get -EINVAL until their libbpf is updated.
-What a prog gets with module BTF and the vmlinux ID:
+This commit adds a P_RUNFD idtype to waitid() and routes it from
+kernel_waitid() to runfd_waitid(), which waits until a run reaches
+RUNFD_DEAD and reports init's PID, UID, and exit status without consuming
+it.
 
-  FUNC of the module            today        series   diff below
-  ----------------------------  -----------  -------  ----------
-  other names of params         works        -EINVAL  works
-  fewer args, 'b' is not read   works        -EINVAL  works
-  other type of an arg          wrong type   -EINVAL  right type
-  more args                     not saved    -EINVAL  saved
+> diff --git a/include/uapi/linux/wait.h b/include/uapi/linux/wait.h
+> index 85b809fc9f118..fc36f4e12d6e9 100644
+> --- a/include/uapi/linux/wait.h
+> +++ b/include/uapi/linux/wait.h
+> @@ -18,6 +18,7 @@
+>  #define P_PID		1
+>  #define P_PGID		2
+>  #define P_PIDFD		3
+> +#define P_RUNFD	4
 
-> A proper longer-term (to deploy) fix: both cases go away if
-> btf__dedup() stops merging the FUNCs of a module into the FUNCs of
-> vmlinux. A FUNC stands for a symbol of one object, so the two aren't
-> the same type even when they look equal.  Then the kernel can refuse
-> any vmlinux function ID with the BTF of a module. This needs a change
-> in btf__dedup() for split BTF and a pahole which picks it up. I'm
-> looking for comments on whether this follow-up is ok.
+[Severity: Medium]
+Does exposing P_RUNFD as a waitid() idtype lock in semantics that conflict
+with the rest of waitid()?
 
-The 2nd case doesn't go away. It grows to every name that is in both.
-test_shadow() has:
+Every other P_* idtype reaps the zombie and consumes its exit status when
+WEXITED is passed without WNOWAIT.  runfd_waitid() accepts WNOWAIT in the
+option mask but never checks it, so WEXITED silently behaves as WNOWAIT
+and leaves init unreaped for its parent.
 
-	btf_id[1] = btf__find_by_name_kind(mod_btf, symbol_name, BTF_KIND_FUNC);
+Because kernel_waitid() short-circuits P_RUNFD before
+kernel_waitid_prepare(), IORING_OP_WAITID in io_uring/waitid.c fails with
+-EINVAL for P_RUNFD.  runfd_waitid() also rejects non-NULL rusage and
+standard options (WSTOPPED, WCONTINUED, __WALL, __WCLONE, __WNOTHREAD).
 
-That's the vmlinux ID. With such pahole bpf_testmod has its own FUNC
-for bpf_fentry_shadow_test() and patch 1 refuses the load.
+An extensible RUNFD_GET_INFO ioctl paired with the existing runfd_poll()
+EPOLLHUP notification (matching PIDFD_GET_INFO with PIDFD_INFO_EXIT) would
+provide repeatable, non-reaping exit status without adding a
+non-conforming idtype to waitid().
 
-The series finds the FUNC of the module already.
-Lets use it instead of failing.
-Old loaders get the right prototype, before and after the follow up.
-A FUNC that pahole dropped is still not covered.
-A glob that passes both IDs still gets -EINVAL. That needs patch 3.
+> diff --git a/kernel/runfd.c b/kernel/runfd.c
+> index 45e5709dbc0e3..52a07a1087051 100644
+> --- a/kernel/runfd.c
+> +++ b/kernel/runfd.c
 
-btf_own_func_id() replaces patches 1 and 2.
+[ ... ]
 
-diff --git a/include/linux/btf.h b/include/linux/btf.h
-index 6014282..510f587 100644
---- a/include/linux/btf.h
-+++ b/include/linux/btf.h
-@@ -254,6 +254,7 @@ int btf_check_and_fixup_fields(const struct btf *btf, struct btf_record *rec);
- bool btf_type_is_void(const struct btf_type *t);
- bool btf_type_is_arena_ptr(const struct btf *btf, const struct btf_type *t);
- s32 btf_find_by_name_kind(const struct btf *btf, const char *name, u8 kind);
-+u32 btf_own_func_id(const struct btf *btf, u32 id);
- s32 bpf_find_btf_id(const char *name, u32 kind, struct btf **btf_p);
- struct btf *btf_get_module_btf(const struct module *module);
- __u32 btf_relocate_id(const struct btf *btf, __u32 id);
-diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-index 3597ba1..6312b7c 100644
---- a/kernel/bpf/btf.c
-+++ b/kernel/bpf/btf.c
-@@ -664,19 +664,13 @@ static s32 btf_find_by_name_kind_bsearch(const struct btf *btf, const char *name
- 	return btf_nr_types(btf);
- }
- 
--s32 btf_find_by_name_kind(const struct btf *btf, const char *name, u8 kind)
-+/* Look up only the types of btf, not of its base */
-+static s32 btf_find_by_name_kind_own(const struct btf *btf, const char *name, u8 kind)
- {
--	const struct btf *base_btf = btf_base_btf(btf);
- 	const struct btf_type *t;
- 	const char *tname;
- 	s32 id, total;
- 
--	if (base_btf) {
--		id = btf_find_by_name_kind(base_btf, name, kind);
--		if (id > 0)
--			return id;
--	}
--
- 	total = btf_nr_types(btf);
- 	if (btf->named_start_id > 0 && name[0]) {
- 		id = btf_find_by_name_kind_bsearch(btf, name);
-@@ -707,6 +701,42 @@ s32 btf_find_by_name_kind(const struct btf *btf, const char *name, u8 kind)
- 	return -ENOENT;
- }
- 
-+s32 btf_find_by_name_kind(const struct btf *btf, const char *name, u8 kind)
-+{
-+	const struct btf *base_btf = btf_base_btf(btf);
-+	s32 id;
-+
-+	if (base_btf) {
-+		id = btf_find_by_name_kind(base_btf, name, kind);
-+		if (id > 0)
-+			return id;
-+	}
-+
-+	return btf_find_by_name_kind_own(btf, name, kind);
-+}
-+
-+/*
-+ * The address of an attach target is looked up by name in the module. Take
-+ * the FUNC of the module when it has one of that name. Otherwise the dedup
-+ * merged it into the FUNC of vmlinux.
-+ */
-+u32 btf_own_func_id(const struct btf *btf, u32 id)
-+{
-+	const struct btf_type *t;
-+	s32 own_id;
-+
-+	if (id >= btf->start_id)
-+		return id;
-+
-+	t = btf_type_by_id(btf, id);
-+	if (!btf_type_is_func(t))
-+		return id;
-+
-+	own_id = btf_find_by_name_kind_own(btf, btf_name_by_offset(btf, t->name_off),
-+					   BTF_KIND_FUNC);
-+	return own_id > 0 ? own_id : id;
-+}
-+
- s32 bpf_find_btf_id(const char *name, u32 kind, struct btf **btf_p)
- {
- 	struct btf *btf;
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index b9cd3d5..2258861 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -3069,6 +3069,7 @@ static struct bpf_prog *bpf_prog_alloc_attr(union bpf_attr *attr, bpfptr_t uattr
- 					goto put_token;
- 				}
- 			}
-+			attach_btf_id = btf_own_func_id(attach_btf, attach_btf_id);
- 		} else if (dst_prog->aux->is_entry &&
- 			   dst_prog->aux->func_info[0].type_id != attr->attach_btf_id) {
- 			/* what an entry calls is a function of its owner */
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 2031c37..42963a1 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -3918,6 +3918,11 @@ int bpf_tracing_multi_attach(struct bpf_prog *prog, const union bpf_attr *attr,
- 		}
- 	}
- 
-+	for (int i = 0; i < cnt; i++) {
-+		ids[i] = btf_own_func_id(prog->aux->attach_btf, ids[i]);
-+		cond_resched();
-+	}
-+
- 	err = check_dup_ids(ids, cookies, cnt, log);
- 	if (err)
- 		goto error;
+> +	CLASS(fd, f)(upid);
+> +	if (fd_empty(f) || !runfd_is_file(fd_file(f)))
+> +		return -EBADF;
+> +
+> +	f_flags =3D READ_ONCE(fd_file(f)->f_flags);
+> +	nonblock =3D (options & WNOHANG) || (f_flags & O_NONBLOCK);
+> +	run =3D fd_file(f)->private_data;
 
-pw-bot: cr
+[Severity: Medium]
+Can holding CLASS(fd, f) across wait_event_freezable() deadlock
+RUNFD_AUTOKILL in a multi-threaded process?
+
+When files->count > 1, fdget() increments file->f_ref and CLASS(fd, f)
+keeps that reference pinned until runfd_waitid() returns, even though f is
+unused after reading f_flags and private_data.  If another thread closes
+the last userspace run_fd while this thread is blocked in
+wait_event_freezable(), file->f_ref stays non-zero, runfd_release() never
+runs, RUNFD_AUTOKILL never sends SIGKILL to init, and runfd_waitid()
+blocks indefinitely.
+
+Taking a reference on struct run (refcount_inc(&run->usage) paired with
+runfd_put(run)) and dropping CLASS(fd, f) before the wait loop, as
+pidfd_get_pid() does for P_PIDFD, avoids pinning the file across sleep.
+
+[ ... ]
+
+> +			if (state =3D=3D RUNFD_DEAD) {
+> +				ret =3D pid_nr_ns(run->init_pid, pid_ns);
+> +				if (ret <=3D 0)
+> +					return -ECHILD;
+> +				status =3D run->exit_code;
+> +				uid =3D run->init_uid;
+> +			}
+
+[Severity: Medium]
+Can runfd_waitid() report init as exited before exit_notify() marks it
+EXIT_ZOMBIE?
+
+zap_pid_ns_processes() calls runfd_exit() while find_child_reaper() has
+dropped tasklist_lock and before exit_notify() sets tsk->exit_state =3D
+EXIT_ZOMBIE:
+
+CPU0                                  CPU1
+exit_notify()
+  forget_original_parent()
+    find_child_reaper()
+      write_unlock_irq(&tasklist_lock)
+      zap_pid_ns_processes()
+        runfd_exit()
+          run->state =3D RUNFD_DEAD
+          __wake_up(&c->waitq, ...)
+                                      runfd_waitid()
+                                        return init pid & status
+                                      waitpid(si_pid, ..., WNOHANG)
+                                        exit_state =3D=3D 0  <-- returns 0
+      write_lock_irq(&tasklist_lock)
+  tsk->exit_state =3D EXIT_ZOMBIE
+
+Because waitid(P_RUNFD) does not reap init, a parent that immediately
+calls waitpid(si_pid, ..., WNOHANG) after waitid(P_RUNFD) returns can race
+with this window, observe exit_state =3D=3D 0, and get 0 instead of reaping
+the child.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032633.1702=
+772-1-jarkko@kernel.org?part=3D16
