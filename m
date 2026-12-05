@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441288;
-	b=UIvf3Dd2Wn8aU/yJY6NPNmjeHmaXQfdqzX6jFQW4622QOWK0XqiDEn36ANcHwmisyUxh
-	 t/e3J+L6EkVjwKIcbT582MS8hS4Ic1nkAlA6LAdhfvxhXqUDh7fogsCfRvu3V5NGfKmDI
-	 zeDZEDugSqE3NaWCvMWDVC8bmQRMM0hoVKVplOcwqmWYTTLnkfsAu4wGD8g/brlMGUdwp
-	 ziEH7ofs2pDf+ijmgkIDnTg18P+W61SX0QKFnFzv2S0uQ2xORAxxrhaL+7uIOv0H99m4m
-	 XFaf49ahlIJOCoPelItDAc27AfxqxmBjiIF/QN5E6N3fz4Fi6lhFjXDjqAxKjKDTS+g==
+	t=1796441299;
+	b=TnE49atlFHjclXoJnwN/eIdB9fANFDC34wEb0RheW5TX3ewc8r1NXJkiZ3kUbXZiZ5fm
+	 PTTpNH0DjXVQPUdxJVNPAy285gqQH9gPDD1+noDx5uCcST4V+hks1fv2w7quFxl41adhb
+	 cpCAm8M0zeaDx5YQo3TQ5D37LdYekgYk2A5oUQMJEKuPEzv17p8z+rIp4u+aiMifE6kF3
+	 99P0X8eulvwOG8vmMI7s4uc1M5JtSXerWtrY08ylBLE9xtKDip7N4fgV7oqhojLySYARQ
+	 n2sqyYXWBVXqGTp+hTanVlJQeD0HKBOZBRyQbpJBx3AJrDkMLhBq/+nsdfUUYdglDGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441299;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7jiMvZAA58AqIxDwzO1QdJZpkwXsP7IdTfZOd7CLBoE=;
-	b=dSYTc+uWkxtD0fmyr78Y0JlthTyFHvz/AYru9cEHOpDOy8Pgr0Bh8dVMC8xwwIhJVFeN
-	 /k7VBUOi2hkwBHUqz1zDDxfJ6Pup3egf/Err4BUGMiVs1owxLl7oQKnNQEtZC6s3387uF
-	 LYsXVMB0ezRokaadE0Ocg6Qbtvm0SqSa2IiYrN2+Xr5KgY21TfiljkfEBoYMb2C6gR+qJ
-	 QqAmG5Y0eW07LNKV7aSp4+PX90lF8fHi0QjQrVhhObW73A58arshcMiEUPXvcFKOqPqoW
-	 lKN06u+wzifyjo6O/fFyc43NwqNzA0wOEFVXs4HXeTNLXwn9KzI9+E6B6R2IQ0ad4Gw==
+	bh=kWqp3VTb0MLF3FJyKNP713srnxvpacsV/m/BoRWwxMg=;
+	b=cSUVX/5gMgUjLgPngpIiQdANBI8AmOUtwwBM1ylui7JO+IVDlMUhIzR/pWni3GJOEzjL
+	 ZqeCqk3tHe/LwFHz4v0m1EtexnBZnF7oP1IjJvl6F8orzz6ZWqWPu4wzAFLJky0wttEnV
+	 K/gjFOQDRdJRFU2Lw37aEG82tIjUS5Lp80tqb5N9bSy/Mra05heAr2RY1r0TpweczVrLr
+	 A1Zpq03fnmk8IaJ4Agn48UxasVGfEypU088aaW9Wu4JJG0Su3IN7NLKzPcRmCOyeIYqcn
+	 teWSKfxtWzZbv4exIwSVk8asmC236Ksu1H+oB6MqtwLqDuvWeN0ssdXSoOPxvPh3vTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSQfOutN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdYP13bA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 37080606A33C;
-	Sat,  5 Dec 2026 03:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CFBE0606A68A;
+	Sat,  5 Dec 2026 03:28:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSQfOutN
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 146A51F00A07;
-	Sat,  5 Dec 2026 03:28:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdYP13bA
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id ABCEE1F00936;
+	Sat,  5 Dec 2026 03:28:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441287;
-	bh=7jiMvZAA58AqIxDwzO1QdJZpkwXsP7IdTfZOd7CLBoE=;
+	s=k20260515; t=1796441299;
+	bh=kWqp3VTb0MLF3FJyKNP713srnxvpacsV/m/BoRWwxMg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PSQfOutNpaqJCHWHVCC1U2STGZdXL9gOLcfC2SifbAdtBGSC5JsbKNsRv9AE+1Hn0
-	 EHb0djYp0uaRQHonwqbK4PdND9LaPjseqTblygHM2q7OLPVauG0Kye6xbLfoi2s0Mu
-	 ge3UVyfkrmx0yRPjwK5EEz706kErE1V7269v8fJBCadb4qdtLG2co5WPhpdHfsJKMR
-	 QME+UkENkY8qLmjYVE6JYzWtMhNK/TutJn5uYNAAuBbZhAznhwdvFjc8ARitv7ZGiy
-	 h7TRVgEV+Yext+shSk226Dv5oP8Esy9BTBTHr6nnQBiEE/A0h5rPpdmZXeRzR0ttPP
-	 +gFCgOLzAsIbw==
+	b=UdYP13bA5cJku2JzN9lZ2cMS1vXljONVYUTs+HPj4PMqIqIh/dS8YkKn7m6eGw9Tn
+	 0gHbDTHTMR7HLxRIaa1eR4U6AQiL2HM4YCimKTwSB15rSlFJMaJmqH37tFQ0AcbSQp
+	 jl6lPM4LYeUdPqvAe4ntKUoDiau051ZuTcPeCpXDzI9qdvA0JhMc1IeeWlvYf2LJqY
+	 e5HPpFEjprnRbypL6jvoX5AklcSHGSGFu4h7OIIPqIIOpnhxcEppAwmihWTdc9KaSA
+	 3ltcRYQ4mlIsXir0QcwIowGIC6O/IbBM2rIF74sNSWYsBzC5AmQWN4OWF+o+0HQfEW
+	 Z4JXapY7s/49w==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 20/28] proc: Implement ->set_run() fs_context operation
-Date: Sat,  5 Dec 2026 05:26:25 +0200
-Message-ID: <20261205032633.1702772-21-jarkko@kernel.org>
+Subject: [RFC PATCH v10 23/28] landlock: Enforce namespace use restrictions on run
+Date: Sat,  5 Dec 2026 05:26:28 +0200
+Message-ID: <20261205032633.1702772-24-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
@@ -134,186 +134,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-proc_init_fs_context() binds ctx->pid_ns to task_active_pid_ns(current)
-and resets fc->user_ns to ctx->pid_ns->user_ns, overriding the user
-namespace delegated by FSCONFIG_SET_RUN and leaving the context
-attached to the caller's PID namespace.
+When a Landlock-sandboxed task holds a pre-opened run file
+descriptor, sharing namespaces via RUNFD_SHARE_NSFD or spawning a
+child via clone3(CLONE_INTO_RUN) switches into existing namespaces
+without passing through security_namespace_install().
 
-Wire up proc_set_run() to verify that the target run's PID
-namespace is a descendant of the caller's active PID namespace and
-rebind ctx->pid_ns and fc->user_ns accordingly, and mark proc with
-FS_RUN_MOUNT.
+Wire runfd_share and runfd_clone in Landlock's namespace hooks so
+LANDLOCK_PERMISSION_NAMESPACE_USE mediates sharing a namespace into a
+run and entering any run namespace that differs from the
+caller's current namespaces.
 
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/proc/root.c | 61 +++++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 46 insertions(+), 15 deletions(-)
+ security/landlock/ns.c | 63 +++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 59 insertions(+), 4 deletions(-)
 
-diff --git a/fs/proc/root.c b/fs/proc/root.c
-index 7fbbe92bf73a..de14a7933ee5 100644
---- a/fs/proc/root.c
-+++ b/fs/proc/root.c
-@@ -15,6 +15,8 @@
- #include <linux/sched/stat.h>
- #include <linux/module.h>
- #include <linux/bitops.h>
+diff --git a/security/landlock/ns.c b/security/landlock/ns.c
+index 3d443599b16f..5851195e31f0 100644
+--- a/security/landlock/ns.c
++++ b/security/landlock/ns.c
+@@ -13,6 +13,17 @@
+ #include <linux/ns_common.h>
+ #include <linux/nsproxy.h>
+ #include <uapi/linux/landlock.h>
++#ifdef CONFIG_RUNFD
++#include <linux/cgroup_namespace.h>
++#include <linux/ipc_namespace.h>
++#include <linux/mnt_namespace.h>
 +#include <linux/runfd.h>
-+#include <linux/nsproxy.h>
- #include <linux/user_namespace.h>
- #include <linux/fs_context.h>
- #include <linux/mount.h>
-@@ -30,7 +32,7 @@ struct proc_fs_context {
- 	struct pid_namespace	*pid_ns;
- 	unsigned int		mask;
- 	enum proc_hidepid	hidepid;
--	int			gid;
-+	kgid_t			gid;
- 	enum proc_pidonly	pidonly;
- };
++#include <linux/pid_namespace.h>
++#include <linux/time_namespace.h>
++#include <linux/user_namespace.h>
++#include <linux/uts_namespace.h>
++#include <net/net_namespace.h>
++#endif
  
-@@ -42,7 +44,7 @@ enum proc_param {
- };
- 
- static const struct fs_parameter_spec proc_fs_parameters[] = {
--	fsparam_u32("gid",		Opt_gid),
-+	fsparam_gid("gid",		Opt_gid),
- 	fsparam_string("hidepid",	Opt_hidepid),
- 	fsparam_string("subset",	Opt_subset),
- 	fsparam_file_or_string("pidns",	Opt_pidns),
-@@ -178,7 +180,9 @@ static int proc_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 
- 	switch (opt) {
- 	case Opt_gid:
--		ctx->gid = result.uint_32;
-+		if (!kgid_has_mapping(fc->user_ns, result.gid))
-+			return invalfc(fc, "Invalid gid");
-+		ctx->gid = result.gid;
- 		break;
- 
- 	case Opt_hidepid:
-@@ -206,6 +210,10 @@ static int proc_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 			errorfc(fc, "cannot reconfigure pidns for existing procfs");
- 			return -EBUSY;
- 		}
-+		if (fc->run_bound) {
-+			errorfc(fc, "cannot override pidns on run-bound procfs");
-+			return -EBUSY;
-+		}
- 		err = proc_parse_pidns_param(fc, param, &result);
- 		if (err)
- 			return err;
-@@ -224,8 +232,7 @@ static int proc_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ #include "cred.h"
+ #include "domain.h"
+@@ -93,10 +104,10 @@ static const struct access_masks ns_permission = {
+  * @request_type: Namespace operation reported on denial.
+  *
+  * Shared check for namespace_init (creation via clone(2), unshare(2),
+- * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2)): denies
+- * when the namespace type is not in the domain's allowed set.  At allocation
+- * time @ns->ns_id is already set even though the namespace is not reachable
+- * from user space yet.
++ * open_tree(2), fsmount(2), or run(2)), namespace_install (use via
++ * setns(2)), and runfd_share / runfd_clone: denies when the namespace
++ * type is not in the domain's allowed set.  At allocation time @ns->ns_id is
++ * already set even though the namespace is not reachable from user space yet.
+  *
+  * Return: 0 if allowed, -EPERM if denied.
+  */
+@@ -141,9 +152,53 @@ static int hook_namespace_install(const struct nsset *const nsset,
+ 	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
  }
  
- static int proc_apply_options(struct proc_fs_info *fs_info,
--			       struct fs_context *fc,
--			       struct user_namespace *user_ns)
-+			      struct fs_context *fc)
- {
- 	struct proc_fs_context *ctx = fc->fs_private;
- 
-@@ -234,8 +241,11 @@ static int proc_apply_options(struct proc_fs_info *fs_info,
- 	    ctx->pidonly != fs_info->pidonly)
- 		return invalf(fc, "proc: subset=pid cannot be changed\n");
- 
--	if (ctx->mask & (1 << Opt_gid))
--		fs_info->pid_gid = make_kgid(user_ns, ctx->gid);
-+	if (ctx->mask & (1 << Opt_gid)) {
-+		if (!kgid_has_mapping(fc->user_ns, ctx->gid))
-+			return invalfc(fc, "Invalid gid");
-+		fs_info->pid_gid = ctx->gid;
-+	}
- 	if (ctx->mask & (1 << Opt_hidepid))
- 		fs_info->hide_pid = ctx->hidepid;
- 	if (ctx->mask & (1 << Opt_subset))
-@@ -261,7 +271,8 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
- 
- 	fs_info->pid_ns = get_pid_ns(ctx->pid_ns);
- 	fs_info->mounter_cred = get_cred(fc->cred);
--	ret = proc_apply_options(fs_info, fc, current_user_ns());
-+	s->s_fs_info = fs_info;
-+	ret = proc_apply_options(fs_info, fc);
- 	if (ret)
- 		return ret;
- 
-@@ -273,8 +284,6 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
- 	s->s_magic = PROC_SUPER_MAGIC;
- 	s->s_op = &proc_sops;
- 	s->s_time_gran = 1;
--	s->s_fs_info = fs_info;
--
- 	if (fs_info->pidonly == PROC_PIDONLY_ON)
- 		s->s_iflags |= SB_I_RESTRICTED_VARIANT;
- 
-@@ -315,7 +324,7 @@ static int proc_reconfigure(struct fs_context *fc)
- 
- 	sync_filesystem(sb);
- 
--	return proc_apply_options(fs_info, fc, current_user_ns());
-+	return proc_apply_options(fs_info, fc);
- }
- 
- static int proc_get_tree(struct fs_context *fc)
-@@ -323,6 +332,21 @@ static int proc_get_tree(struct fs_context *fc)
- 	return get_tree_nodev(fc, proc_fill_super);
- }
- 
-+static int proc_set_run(struct fs_context *fc, struct run *run)
++#ifdef CONFIG_RUNFD
++static int check_runfd_ns(struct ns_common *const ns)
 +{
-+	struct proc_fs_context *ctx = fc->fs_private;
-+	struct pid_namespace *target = run->ns->pid_ns_for_children;
-+
-+	if (!pidns_is_ancestor(target, task_active_pid_ns(current)))
-+		return invalfc(fc, "cannot set pidns to non-descendant pidns");
-+
-+	put_pid_ns(ctx->pid_ns);
-+	ctx->pid_ns = get_pid_ns(target);
-+	put_user_ns(fc->user_ns);
-+	fc->user_ns = get_user_ns(ctx->pid_ns->user_ns);
-+	return 0;
++	if (is_current_namespace(ns))
++		return 0;
++	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
 +}
 +
- static void proc_fs_context_free(struct fs_context *fc)
- {
- 	struct proc_fs_context *ctx = fc->fs_private;
-@@ -334,6 +358,7 @@ static void proc_fs_context_free(struct fs_context *fc)
- static const struct fs_context_operations proc_fs_context_ops = {
- 	.free		= proc_fs_context_free,
- 	.parse_param	= proc_parse_param,
-+	.set_run	= proc_set_run,
- 	.get_tree	= proc_get_tree,
- 	.reconfigure	= proc_reconfigure,
- };
-@@ -346,9 +371,13 @@ static int proc_init_fs_context(struct fs_context *fc)
- 	if (!ctx)
- 		return -ENOMEM;
- 
--	ctx->pid_ns = get_pid_ns(task_active_pid_ns(current));
--	put_user_ns(fc->user_ns);
--	fc->user_ns = get_user_ns(ctx->pid_ns->user_ns);
-+	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE) {
-+		ctx->pid_ns = get_pid_ns(proc_sb_info(fc->root->d_sb)->pid_ns);
-+	} else {
-+		ctx->pid_ns = get_pid_ns(task_active_pid_ns(current));
-+		put_user_ns(fc->user_ns);
-+		fc->user_ns = get_user_ns(ctx->pid_ns->user_ns);
++static int hook_runfd_share(struct run *const run,
++			    struct ns_common *const ns)
++{
++	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
++}
++
++static int hook_runfd_clone(struct run *const run)
++{
++	struct ns_common *const namespaces[] = {
++		to_ns_common(run->user_ns),
++		from_mnt_ns(run->ns->mnt_ns),
++		to_ns_common(run->ns->pid_ns_for_children),
++		to_ns_common(run->ns->cgroup_ns),
++		to_ns_common(run->ns->ipc_ns),
++		to_ns_common(run->ns->uts_ns),
++		to_ns_common(run->ns->net_ns),
++#ifdef CONFIG_TIME_NS
++		to_ns_common(run->ns->time_ns),
++#endif
++	};
++	size_t i;
++
++	for (i = 0; i < ARRAY_SIZE(namespaces); i++) {
++		int err = check_runfd_ns(namespaces[i]);
++
++		if (err)
++			return err;
 +	}
- 	fc->fs_private = ctx;
- 	fc->ops = &proc_fs_context_ops;
- 	return 0;
-@@ -371,7 +400,9 @@ static struct file_system_type proc_fs_type = {
- 	.init_fs_context	= proc_init_fs_context,
- 	.parameters		= proc_fs_parameters,
- 	.kill_sb		= proc_kill_sb,
--	.fs_flags		= FS_USERNS_MOUNT | FS_USERNS_MOUNT_RESTRICTED | FS_DISALLOW_NOTIFY_PERM,
-+	.fs_flags		= FS_USERNS_MOUNT | FS_RUN_MOUNT |
-+				  FS_USERNS_MOUNT_RESTRICTED |
-+				  FS_DISALLOW_NOTIFY_PERM,
++	return 0;
++}
++#endif /* CONFIG_RUNFD */
++
+ static struct security_hook_list landlock_hooks[] __ro_after_init = {
+ 	LSM_HOOK_INIT(namespace_init, hook_namespace_init),
+ 	LSM_HOOK_INIT(namespace_install, hook_namespace_install),
++#ifdef CONFIG_RUNFD
++	LSM_HOOK_INIT(runfd_share, hook_runfd_share),
++	LSM_HOOK_INIT(runfd_clone, hook_runfd_clone),
++#endif
  };
  
- void __init proc_root_init(void)
+ __init void landlock_add_ns_hooks(void)
 -- 
 2.47.3
 
