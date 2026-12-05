@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796499765;
-	b=gMxWXEz4uVYICBnercTcxTEg4rUYcXX0/bxsALAOkgwCtOXr1ywvoc81rllZLX/54n3A
-	 U5z2M4PqgUY1EQ52jkkxxa/scHtktCjng2eUFPPluhnAuScr+w/vq8ajqKTaEsPGIioJ5
-	 cS7RH7y+ivTvJSMEDGOd8WMsCOpZkulDZWqoWxsaSB4n1XJz3ZnRoc2ofnnGONs1/Y/wO
-	 m3pb+dKcvfudHw8NPes/ECi6YSBW1242CcTCV2t7aWc0KBWkxA+yIMHmYc9Z6YslBNuvL
-	 /d6kIx6Gfk7bNea24CJFFMKsYGzGF8UQXSSJpOVyMy64CpeoHspsjPiuC7FEh2k79Uw==
+	t=1796499767;
+	b=d/77OsUl+4YuFC8sObOeCYx5/62QHciphj3PmrioI72iRrn7P8zbUb0wQLRHBsfrg/Y9
+	 Imnt0ov6i6EbxyXcTbUS2fA5dLeznMY5ErmPHwrEqJ0NNIgxfbZYtKqq8OHjWrfHtlHJe
+	 UGcyUxAeqbawg4tiCNm4LhbySV5GhvwzKcDDy1RI1gVXLgDdKJ+HyRpj9q/f7TaHbzSwS
+	 jJrAUDu+ancsKnGt+jO12aEbv/PvB1dYecPpghoTSb0M5KOZPml1+Vq+sWhV9IAPeUgb/
+	 719LJLsSjO4slga7teTPpWyBTfAlNdigEiR39DcsWrn1J3FPYzWAKLKE861yPSaGxNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796499765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796499767;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=RvBMYokT53hJt1IyOs1/zaFqFhmt/4sE8O/9qvytI3A=;
-	b=hb39mF9YO+DWdz75WekO/GqUyaRt3mHWQjULn4XCDtioOxxIhp4jY4RIyITybNBfVJM7
-	 nZGcAFh1zqkehS6mtMtjEm2Zo2pF4Z3pRHieAaYdXd9GplM70J8OQM74CWsPCiJbMB76M
-	 XSy+e6kZmcN90t1ZE4hbS5aMf4tTjjzTf6BOKV3KSouQp95KKR0iwLKyTX6Qkdxo3teSx
-	 dZXyRjThSGLPiApety8kA/jYwzWWELCpYvy16/ZwZP7RN/uDjOqEl/cZUDWr4b4yjc5op
-	 AckMc8tsfWmeprzFq4Ubc0BB9NTvE5P542FhetCgr3MIB8elFpaOjGqi+0ALJK9Ecbg==
+	bh=LgZ+H34lopVEhT/vo4SXudVCuCaJSMjgFSUmPAgLb/8=;
+	b=geytFKiSG+P6rOylvhrDiJ+kBhiCguOcCYG4aOjk60EleQOJOZUmb/6/UVoojgYz65iZ
+	 G7PQnvz9pXxr3pQvPKDBZc/fKV+Uen5iXOOpfpLamdr1oZfyVl2kGoMTVITSPOXteunLZ
+	 3gmpI6gWcwRPpn2pH4gd1ONJSMtTWjI0SfNBtqj+F+lNJdEtf6iaTsSpLutGI7RrRiuLP
+	 9/kSN0b28QJNUpHy35B03HMygExqQfDpzlHyZjnjr7DPpQ4+cLONZqsat1DWanc1JPov0
+	 /7rOzGo+EKupGJnfIC+sU4fyYQ1Y/aokvszZhhOlvirM4uYBcrU/S7YRNop8vS9Obyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXMIn+eC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8aEJjpg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 303DC606A31F;
-	Sat,  5 Dec 2026 19:42:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D2A2606A330;
+	Sat,  5 Dec 2026 19:42:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXMIn+eC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CB891F0092B;
-	Sat,  5 Dec 2026 19:42:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8aEJjpg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F3D51F0092B;
+	Sat,  5 Dec 2026 19:42:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796499764;
-	bh=RvBMYokT53hJt1IyOs1/zaFqFhmt/4sE8O/9qvytI3A=;
+	s=k20260515; t=1796499767;
+	bh=LgZ+H34lopVEhT/vo4SXudVCuCaJSMjgFSUmPAgLb/8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NXMIn+eCHW2HoWemPRRwypIhQ3aFHxiXl7oItFLm77JbaK//bxqWei0Q0DYrMOsYy
-	 WCQOIHNqIKyOLm1pH5XHkgnb2OmgXT/CfbmUoVUMB56E23o19Hs10/HBkhflRURq05
-	 euWIQ4sze1LzjGtAmX54fAKGq9F9CJlxksVBdwjjKzpFPfUtBs00aeRh8W82d6VpWN
-	 079faepAu69WcuSajGbN5g7NfUvKllbtwRFKOndX/EyMGV/phI8zNqF5LY00FAAohM
-	 rQB3gxHZzeSkCpLCfmWyb//Vsn9HnLssX90OpxzQt+aayXaq2Hbm2Uo+8M6b1UrX2n
-	 KV4EeGURYlvUA==
+	b=W8aEJjpgLpqyPI7qhe36b4RXHJpI8IBhtD54ZEdR32dQYArFYMnGpmUVmb/47Ktmy
+	 YBXq/1OeFADtJe1/0/0qCzcaA676pkqAOrwG3a7wKxmwz1+Dqz/FUD6m8N70mi42EK
+	 L2De7YL/AgYU/ryXyHHbW47SpztnPJedHe0Tam+AQnUzY86SOP1D2lZm8Ll53Hd6nT
+	 PHwgcD2xIQnX1uKd7drO42fWU5FcH5t9SGs0anxa2xE1+i/flisCyZUbAsrYYE2t1B
+	 FyZN56lWk5Rm1BZChadrYSTJIYq06c57Y3BZNwjVPSqwVln9XlEOJ1sFZmhclR3ZYU
+	 lt047jo0SMCdw==
 Subject:
- Re: [PATCH net v6 1/2] xsk: Do not free ZC Rx buffer when the Rx ring is full
+ Re: [PATCH net v6 2/2] xdp: Do not free ZC buffer when a frame redirect fails
 From: netdev-bot+sashiko@kernel.org
 To: maciej.fijalkowski@intel.com
 Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
@@ -54,10 +54,10 @@ Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
  song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
  emil@etsalapatis.com, ihor.solodrai@linux.dev, toke@redhat.com,
  hangbin.liu@linux.dev
-Date: Sat, 05 Dec 2026 19:42:42 +0000
-Message-ID: <179649976273.3148.10281043057398500708@kernel.org>
-In-Reply-To: <20261204193929.1168874-2-maciej.fijalkowski@intel.com>
-References: <20261204193929.1168874-2-maciej.fijalkowski@intel.com>
+Date: Sat, 05 Dec 2026 19:42:44 +0000
+Message-ID: <179649976493.3148.10047606663691842433@kernel.org>
+In-Reply-To: <20261204193929.1168874-3-maciej.fijalkowski@intel.com>
+References: <20261204193929.1168874-3-maciej.fijalkowski@intel.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,10 +71,10 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 (1) · High: 1 (1) · Medium: 0 · Low: 1
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -82,228 +82,122 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The patch relies on ixgbe's XDP_EXIT retry path to handle the
-  retained buffer correctly, but that retry reuses stale xdp_buff state.
-- [Low] The commit message lists the drivers that break because
-  xsk_rcv_zc() freed the buffer on -ENOBUFS, and names ixgbe as the one…
-
-Pre-existing issues:
-- [Critical] In otx2_xdp_rcv_pkt_handler(), the non-XSK (page pool)
-  XDP_REDIRECT failure path releases the receive page and then returns…
-- [High] In otx2_xdp_rcv_pkt_handler(), when pool->xsk_pool is set, the
-  code runs the program on xsk_buff and does `goto handle_xdp_verdict`…
+- [High] On the zero-copy XDP_TX paths of i40e, ixgbe and icssg, the bug
+  this patch fixes for xdp_do_redirect() is still there: a copied frame…
 
 --
 
-xsk: Do not free ZC Rx buffer when the Rx ring is full
+xdp: Do not free ZC buffer when a frame redirect fails
 
-This patch stops xsk_rcv_zc() from freeing the zero-copy buffer when
-the XSK Rx ring is full. The buffer now stays with the driver that
-called xdp_do_redirect(). It also updates i40e, ice, gve DQO and
-octeontx2, which relied on the core freeing the buffer, so that they
-free it themselves.
+This patch adds __xdp_convert_zc_to_xdp_frame(), which takes a release
+flag. xdp_do_redirect() now uses it so that the zero-copy buffer is freed
+only after the copied frame has been redirected. If the redirect fails,
+the copy is returned with xdp_return_frame() and the XSk buffer is left to
+the driver. xdp_convert_zc_to_xdp_frame() still frees on success, for the
+zero-copy XDP_TX users.
 
-> A failed xdp_do_redirect() leaves the buffer owned by the caller, so
-> the driver releases it as well. That is harmless when the driver frees
-> it right away, as i40e, ice, igc, stmmac, idpf and most others do:
-> xp_free() ignores a buffer that is already on the pool free list. It
-> breaks when the driver releases or uses the buffer later, after it may
-> have been reallocated:
-
-[ ... ]
-
-> - ixgbe keeps the buffer in the ring on its need_wakeup -ENOBUFS
->   (XDP_EXIT) path and runs XDP on it again on the next poll.
-
-[Severity: Low]
-Should igb be listed next to ixgbe here? igb_run_xdp_zc() returns
-IGB_XDP_EXIT on -ENOBUFS when need_wakeup is enabled.
-igb_clean_rx_irq_zc() then handles it the same way ixgbe does:
-
-drivers/net/ethernet/intel/igb/igb_xsk.c:igb_clean_rx_irq_zc() {
-    ...
-			} else if (xdp_res == IGB_XDP_EXIT) {
-				failure = true;
-				break;
-    ...
-}
-
-ntc is not advanced and rx_buffer_info_zc[ntc] is not cleared, so the
-same xdp_buff goes through XDP again on the next poll. Before this
-patch, that buffer was already on the pool free list.
-
-The core change in xsk_rcv_zc() fixes igb without any driver change.
-The changelog doesn't say so, though, and it suggests igb is one of
-"most others" that free the buffer right away. Could igb be added to
-the list of affected drivers?
+> diff --git a/net/core/xdp.c b/net/core/xdp.c
+> index 1d679e8fd6493..0466b1d62231e 100644
+> --- a/net/core/xdp.c
+> +++ b/net/core/xdp.c
 
 [ ... ]
 
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-> index 90af9b9044aa0..6d10c132f61cb 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-> @@ -1555,7 +1555,8 @@ static bool otx2_xdp_rcv_pkt_handler(struct otx2_nic *pfvf,
->  				*need_xdp_flush = true;
->  				return true;
->  			}
-> -			return false;
-> +			xsk_buff_free(xsk_buff);
-> +			return true;
->  		}
+> @@ -607,9 +608,23 @@ struct xdp_frame *xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp)
+>  	xdpf->frame_sz = PAGE_SIZE;
+>  	xdpf->mem_type = MEM_TYPE_PAGE_ORDER0;
+>  
+> -	xsk_buff_free(xdp);
+> +	if (release)
+> +		xsk_buff_free(xdp);
+> +
+>  	return xdpf;
+>  }
+> +
+> +/**
+> + * xdp_convert_zc_to_xdp_frame - copy an XSk buffer into a new &xdp_frame
+> + * @xdp: XSk buffer to copy, freed if the copy succeeds
+> + *
+> + * Return: new %MEM_TYPE_PAGE_ORDER0 frame, or %NULL if the data does not
+> + * fit into a page or the allocation fails.
+> + */
+> +struct xdp_frame *xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp)
+> +{
+> +	return __xdp_convert_zc_to_xdp_frame(xdp, true);
+> +}
 
 [Severity: High]
-This is a pre-existing issue, but this patch is fixing the XSK verdict
-handling in otx2_xdp_rcv_pkt_handler(). What happens with XDP_TX and
-XDP_PASS on the XSK path?
 
-The XSK branch jumps to the verdict without initializing the local
-struct xdp_buff xdp:
+The commit message says free-on-success is kept "for the zero-copy XDP_TX
+paths that rely on it, such as those of i40e, mlx5e and stmmac". The
+zero-copy XDP_TX paths in i40e, ixgbe and icssg seem to have the same leak
+of the copied page, and the same second xsk_buff_free(), that this patch
+fixes for xdp_do_redirect(). Is that right?
 
-	if (pool->xsk_pool) {
-		xsk_buff = pool->xdp[--cq->rbpool->xdp_top];
-		...
-		xsk_buff->data_end = xsk_buff->data + cqe->sg.seg_size;
-		act = bpf_prog_run_xdp(prog, xsk_buff);
-		goto handle_xdp_verdict;
+In i40e the conversion frees the XSk buffer right away:
+
+drivers/net/ethernet/intel/i40e/i40e_txrx.c:i40e_xmit_xdp_tx_ring() {
+	struct xdp_frame *xdpf = xdp_convert_buff_to_frame(xdp);
+
+	if (unlikely(!xdpf))
+		return I40E_XDP_CONSUMED;
+
+	return i40e_xmit_xdp_ring(xdpf, xdp_ring);
+}
+
+i40e_xmit_xdp_ring() can then fail without freeing or storing xdpf. One
+case is a full ring, and the DMA mapping error path is another:
+
+	if (unlikely(I40E_DESC_UNUSED(xdp_ring) < 1 + nr_frags)) {
+		xdp_ring->tx_stats.tx_busy++;
+		return I40E_XDP_CONSUMED;
 	}
 
-The verdict cases still use xdp, though:
+i40e_run_xdp_zc() passes the CONSUMED result to out_failure. Then
+i40e_handle_xdp_result_zc() frees the XSk buffer a second time:
 
-	case XDP_PASS:
-		*metasize = xdp.data - xdp.data_meta;
-		break;
-	case XDP_TX:
-		...
-		xdpf = xdp_convert_buff_to_frame(&xdp);
+	if (xdp_res == I40E_XDP_CONSUMED) {
+		xsk_buff_free(xdp_buff);
+		return;
+	}
 
-xdp_convert_buff_to_frame() dereferences xdp->rxq->mem.type
-immediately. xdp.rxq is uninitialized stack memory, or NULL with
-INIT_STACK_ALL_ZERO.
+Would this leak the dev_alloc_page() page from
+__xdp_convert_zc_to_xdp_frame() for every XDP_TX packet that is dropped
+this way? A full XDP Tx ring is a normal runtime condition, and remote
+senders can cause it.
 
-Can an XDP_TX verdict on an AF_XDP zero-copy queue oops in NAPI
-context here? xsk_buff is also never converted or released on that
-path.
+ixgbe looks the same. In ixgbe_run_xdp_zc()->ixgbe_xmit_xdp_ring(), a full
+ring or a DMA map error returns IXGBE_XDP_CONSUMED without freeing xdpf.
+ixgbe_clean_rx_irq_zc() then calls xsk_buff_free(bi->xdp) again.
 
-For XDP_PASS, metasize comes from uninitialized stack memory, and the
-caller passes it to skb_metadata_set().
+icssg looks the same too. In emac_run_xdp()->emac_xmit_xdp_frame(), a
+failure to allocate a descriptor, map the buffer or push it returns
+ICSSG_XDP_CONSUMED. prueth_xmit_free() does not free xdpf, and
+emac_rx_packet_zc() then calls xsk_buff_free(xdp) again.
 
+The second free is harmless only because xp_free() ignores a buffer that
+is already on the free list. The commit message makes the same argument
+for the redirect case.
+
+mlx5e_xmit_xdp_buff() and stmmac_xdp_xmit_back() call
+xdp_return_frame(xdpf) on failure and skip the second XSk free. So this
+looks specific to these three drivers.
+
+There seem to be two ways to fix these XDP_TX paths:
+
+  - convert with __xdp_convert_zc_to_xdp_frame(xdp, false) and free the
+    XSk buffer only after a successful transmit, as xdp_do_redirect() now
+    does
+  - call xdp_return_frame(xdpf) when the transmit fails and skip the
+    caller's xsk_buff_free()
+
+Should one of these be applied? Also, should the commit message and the
+new kernel-doc stop presenting i40e as a correct user of the
+free-on-success contract?
+
+>  EXPORT_SYMBOL_GPL(xdp_convert_zc_to_xdp_frame);
 >  
->  		err = xdp_do_redirect(pfvf->netdev, &xdp, prog);
-
-[Severity: Critical]
-This isn't a bug introduced by this patch, but the non-XSK branch just
-below seems to have the same problem the commit message describes for
-octeontx2 ("returns false on a failed redirect, so the caller goes on
-to build an skb from the freed buffer"):
-
-		err = xdp_do_redirect(pfvf->netdev, &xdp, prog);
-		if (!err) {
-			*need_xdp_flush = true;
-			return true;
-		}
-
-		otx2_dma_unmap_page(pfvf, iova, pfvf->rbsize,
-				    DMA_FROM_DEVICE);
-		xdpf = xdp_convert_buff_to_frame(&xdp);
-		xdp_return_frame(xdpf);
-		break;
-	...
-	return false;
-
-The page is unmapped and returned through xdp_return_frame(), and then
-the function returns false. otx2_rcv_pkt_handler() treats false as
-XDP_PASS:
-
-	if (pfvf->xdp_prog)
-		if (otx2_xdp_rcv_pkt_handler(pfvf, pfvf->xdp_prog, cqe, cq,
-					     &metasize, need_xdp_flush))
-			return;
-
-	skb = napi_get_frags(napi);
-	...
-			if (otx2_skb_add_frag(pfvf, skb, *seg_addr,
-					      seg_size[seg], parse, cq->cq_idx))
-				cq->pool_ptrs++;
-
-Does this attach the already freed page to an skb and pass it to GRO?
-cq->pool_ptrs also gets incremented a second time.
-
-This looks reachable whenever __xdp_do_redirect_frame() fails, for
-example when a devmap or ifindex target is down or has no
-ndo_xdp_xmit.
-
-Should this branch also return true after releasing the page? The
-later patch in this series doesn't touch this driver either.
-
-> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> index 48a835e535188..933a13a19a781 100644
-> --- a/net/xdp/xsk.c
-> +++ b/net/xdp/xsk.c
-> @@ -224,21 +224,15 @@ static int xsk_rcv_zc(struct xdp_sock *xs, struct xdp_buff *xdp, u32 len)
->  	struct list_head *xskb_list;
->  	u32 contd = 0;
->  	u32 num_desc;
-> -	int err;
->  
-> -	if (likely(!frags)) {
-> -		err = __xsk_rcv_zc(xs, xskb, len, contd);
-> -		if (err)
-> -			goto err;
-> -		return 0;
-> -	}
-> +	if (likely(!frags))
-> +		return __xsk_rcv_zc(xs, xskb, len, contd);
-
-[Severity: High]
-Now that the buffer stays with the driver, ixgbe's XDP_EXIT retry
-becomes the normal path whenever the XSK Rx ring is full. Does that
-retry start from a clean xdp_buff?
-
-drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c:ixgbe_clean_rx_irq_zc() {
-    ...
-		bi->xdp->data_end = bi->xdp->data + size;
-		xsk_buff_dma_sync_for_cpu(bi->xdp);
-		xdp_res = ixgbe_run_xdp_zc(adapter, rx_ring, bi->xdp);
-
-		if (likely(xdp_res & (IXGBE_XDP_TX | IXGBE_XDP_REDIR))) {
-			xdp_xmit |= xdp_res;
-		} else if (xdp_res == IXGBE_XDP_EXIT) {
-			failure = true;
-			break;
-    ...
-}
-
-On the next poll only data_end is recomputed. data and data_meta keep
-whatever the previous program run left in them. igb resets them with
-xsk_buff_set_size().
-
-Suppose the program calls bpf_xdp_adjust_head() with a positive offset
-N before redirecting. data then moves forward by N on every retry, and
-data_end moves with it, so this check in bpf_xdp_adjust_head() keeps
-passing:
-
-	if (unlikely(data < data_start ||
-		     data > xdp->data_end - ETH_HLEN))
-		return -EINVAL;
-
-After a single retry, user space would get the packet shifted by N
-bytes, with N trailing bytes the hardware never wrote.
-
-If the Rx ring stays full for enough polls, can [data, data_end) move
-past the end of the UMEM chunk? The program could then read and write
-the neighbouring chunk.
-
-When the redirect finally succeeds, in aligned mode xp_get_handle()
-takes the descriptor address from xskb->xdp.data - pool->addrs. That
-address could then point into another chunk, so the same frame would
-be handed to user space twice.
-
-Would ixgbe need an xsk_buff_set_size() style reset before it runs XDP
-again, as igb does? The later patch in this series ("xdp: Do not free
-ZC buffer when a frame redirect fails") doesn't seem to touch ixgbe.
-
-[ ... ]
+>  /* Used by XDP_WARN macro, to avoid inlining WARN() in fast-path */
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204193929.1168874-1-maciej.fijalkowski%40intel.com
