@@ -1,67 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796467886;
-	b=nqZ9GTkJcQCJna5eCPTmq3pFDEMXWziZAx7Iq49bBKoHb0aNebCLuf411WHpKl4JcV8T
-	 3ebs2CZ8eOUnxb7aUdRyadblIDU8Bv5/nmYSDUTkjOJuyDub+Dtsbz/QJaPv20wAQNQsf
-	 k5PWixwEoYj9y4ZgiO6hhLpfFSnQ9nw+fl/WeUgmI5oC9kvMF5BaUslCJ3khvDJNQYoct
-	 kvntdMkAqtE4WSotKDKJnOmFGagTi0d/9qZJ4UuEfZrq5kHubYILfANuz1Tr5+IyS6H8p
-	 2zPsMjhWORAxIEp79/4/GdkNuCZ7ZwtFiEPR/hodxEyoIbAJOMN0jsTXknYGyt+WFjQ==
+	t=1796471149;
+	b=U2hDouJ2OT/92kI9xPzUza2afbrLCraJtNVKKGgyld9s6FcGMvr/lZbOzJlz+2t7sv2T
+	 Jm1pmZccam0uGOJAIKUjfeJWRq39Xp9uREBfLt1Bk37OsXBXRMB+JG4wRJ7aA5NKmngaA
+	 3G/yOzp2L2RyLmQ3gMEn79aZIlB+TkATc8jWuYG6TQ8VHG6BFVmcbB2vOgYLrbAEDoj4g
+	 HM5W6nVFL2p8mPC1I8KinMGaskC66ahP/6HUQQD2k3ob23Z0yvHsKXJ/AymFbsJVjkGot
+	 v/F3eI+fus8kgHbu9tcrvT+8z6MOegDwQsf/+tk/TlXVKAgletB9DOKChe4fdPJtJEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796467886;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=e5o2SC1IH5aQSqc3UelwIIueTXO8MR1oz+C4oX5w0BU=;
-	b=Ua80ATUiIpg3R7liYNRU+itBIk5La/BImbu1BnZW10Yn8CLuYgwAECLEog7sApz8jHGn
-	 QWaRdkMtBVDGCdFOAZ6je5+9ZfhbHsCvtgfHr5P7LZjl56mYdB9JPyjp2UI2Y4xHt7X5O
-	 qupx6O8aaUZQfe3vrYc+uWesBCHTQ7KiqvNBpCz4zNl/JShL/f5/OjGJTpbFNAYUWX4te
-	 w7ww+YmUN+fPzWNffxqBVgKorlUExVCcWTXhxr0pOO+wFAtqc0kUztIuo5ZjV56NQlY85
-	 b4KB/2ngRb6+MCykp+TcHvY2d3SGfu652TVVOlSIDi7wTDBofiqs77f2ta3r5cVWNXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796471149;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XOKEjuAOUw9rqcEzFQpQcZuLQMOM8k0pD+Zw9zxhWis=;
+	b=vIHUa3iAcx+eKFPX8Qa62CG1NDSc/yzDS/tOENPOB3r63/1rDoBCYuVzjmyls23PBypZ
+	 mSM3tp6nHLfnVkIyREWW2F1tgmp/4p2gnsZA7v2g7OV70hBZ8hyeR81sGDJ00hliscmNI
+	 JHTduuNix+wRkCZOmZU3KHpHXukO//RLNI61xtes5i4zijchYTbJNJTS72wQEK94cr9MV
+	 mqCM7yTx7JVWLwJiyjVyFroh88s/hjAl2wvkrdk2ygr34ky+rYuAXxB0Gg9u0E2n1oFKG
+	 p3DwrrfYPV2jorVGQHkI01f1McZiqRYJIH1+NdzHCIYZUkM1ee2WznRt8CIGDI3GG+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcnromjL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e3GSLo35;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8228D606A322;
-	Sat,  5 Dec 2026 10:51:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A5D606A322
+	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 11:45:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7A5D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcnromjL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37EB61F00936;
-	Sat,  5 Dec 2026 10:51:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796467886;
-	bh=e5o2SC1IH5aQSqc3UelwIIueTXO8MR1oz+C4oX5w0BU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JcnromjLXScb3v9kDMF9GBXmXy2mBlizupFJrvfNO5oziZrbUUgt2/G4oNSC0iVLj
-	 tqu5DfnZjxnfmwoeKA+shmcr1F78odQpkvNw3f69cYDBV0KEJBwCCmQxFKug4Ku6hS
-	 MdjLovhG9p0plOvT+QoJgaN1XjafNwTqHeCK02zpPHDPxfZAykLdtPsxTJ7V20NNWT
-	 LNu1mDorJYFpG8IzaajLCFOUejKgSVE8ajd91DJk+Oj/ebbcSjZKSyTgta+2alD65W
-	 Df4n/4OIbWjM2S/gCdXkbw2eZHdChE9e/um17nbRMyXjAlDz5L53hsWl8SvlEdksbS
-	 oiD6Iuqux0mDg==
-Subject: Re: [PATCH net-next v14 5/5] net: stmmac: rework stmmac_rx to support
- XDP rx multi-buff
-From: netdev-bot+sashiko@kernel.org
-To: lorenzo.bianconi@oss.qualcomm.com
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, Jose.Abreu@synopsys.com, boon.leong.ong@intel.com,
- horms@kernel.org, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
- martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- matthew.gerlach@altera.com, boon.khai.ng@altera.com, linux@armlinux.org.uk,
- willemb@google.com, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org, nb@tipi-net.de
-Date: Sat, 05 Dec 2026 10:51:23 +0000
-Message-ID: <179646788378.3146.10539328034123068463@kernel.org>
-In-Reply-To: <20261204-stmmac-rx-mb-v14-5-5506796fd39e@oss.qualcomm.com>
-References: <20261204-stmmac-rx-mb-v14-5-5506796fd39e@oss.qualcomm.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e3GSLo35
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a357b1c649so1018428f8f.3
+        for <bpf@vger.kernel.org>; Sat, 05 Dec 2026 03:45:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796471147; x=1797075947; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XOKEjuAOUw9rqcEzFQpQcZuLQMOM8k0pD+Zw9zxhWis=;
+        b=e3GSLo35LL/MyrG6Vp1G/mKHg0VYYS8htwZMxzsoGL9GyPy4qRru9g20ZztnE4hLEa
+         ksz8DXSI53H2LsBN2xcGiXTdgS+OUUSFuPhddygiEPFBo3B0YHJK0tNTyAc/YwZ5Nk3L
+         V/jKAZ1atnImh6r2CvC+JsIx7kmURWZqwIdpLTn9RL3XcD5HFSKcGU8jQHfvTvtwnaiX
+         YiCpHYVINjDPyxElc5+z9cNYo3XI6WnUzjy2nOY3DmEAyGnFhalA5QKoBvLLZt7AK8RT
+         Liz0mxbzfOwHZFTQI/GLd15pk0NYn+WgLMnSIt5YctSwjLv3o/mZFRaXLfAkZyjfiktj
+         2HJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796471147; x=1797075947;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XOKEjuAOUw9rqcEzFQpQcZuLQMOM8k0pD+Zw9zxhWis=;
+        b=rNZUU905pr0AgwGelPTu4Cr30wCu/Eqj7YLKnN8EZ7lwmh3LzMkJs/mDfMGf5Zsba/
+         o75jZwQHguDMXyl1KxN92jY1tIVxcmU2KukD75FtbW+oHZM/gGGdiYmghoRQtn4A0tT5
+         UZhYG45zzlmeKROqZgavAZkrNuzO/686y/fxyOJhP8ejfNadh8nePKOC/msplURYyaIY
+         mBoEPIp17k0WeEUsW8AHjur/uBMutLRM2NX9wC2FVl78Ri6w1wU539dg7GqVcOYETmVk
+         h8N2q+5p1Pb7mE7Jz4EFlCti96GZNPT8heGsW4HR5HbFqOjP8Bu4YR6srl/AwoPORYkY
+         VGTA==
+X-Forwarded-Encrypted: i=1; AL+hErFyGtdhoFcAJotwW8SLVc5flsUOMQlS5esBYBtpZ0THshtmqGgRR5R/zvNGFlZpK3lLmSc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGC7MaTerZHpMjcTIFIYBnGw/3nGPQzqQvnQ2o9OclmtxOz4N8P
+	tuk5OQvioV9wswJ7htL7LYzOKMXnphO16bg4Hz5cYqQZeQdPd99URs/b
+X-Gm-Gg: AZFdTZfDXEcmvCXbwaJ6sLhqoPMx98mHMUcRsGG3A9UEcyWruliXT6sVM5aIQJ7wao6
+	hezS5eLWaox9Z20j9BoHSuFNt1olnuEQhCt6kyGMJgfSpRK6FngNRVTFKxG254/EIG+489PEWp+
+	SoodZ+PrQQObr2HOWLVkNQwiKt0DDgpVvomsrciYl4droehRX92fZjX4a5MnyhoLxG5gOE+cNVu
+	f/43nNZMRKQ5iDdK+923ks+nWzZnQfXFz/6KxLsdUHrV5CJUHWlYQrATy8fRcHmSMj94KyLCBvH
+	U3MkDdISaVnwGE2B1Ow9iFuALA+OSD/20B+rzqxfmyfv9/uPhlees+GnilstbWVxGCVI6s36ODS
+	gwlyEhFdRouG811prRvc2j/WOpuOCM1R5BM3Em+uftvncqdAtqnraWp164pnDxeqZ5mQZnGj8G+
+	VxPqvXKmwQcIIkte1NLE13NSFbwaFyJObZVHRYLZNC5bysG/dmDUXXcjzcetyccQNm5U9Ah+wja
+	GVu06WLKfpsxVG7yyCBdOC4xXq/VSrqTgIHkrzYlQT9jfp6yJd/WXEyvIXC0ePGGrpbO+2XmVno
+X-Received: by 2002:a05:6000:60e:b0:4bc:d311:c64a with SMTP id ffacd0b85a97d-4d1eb7d718bmr8813910f8f.53.1796471146881;
+        Sat, 05 Dec 2026 03:45:46 -0800 (PST)
+Received: from krava ([2a02:8308:a00c:e200::25dc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8ab8sm10748369f8f.20.2026.12.05.03.45.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 03:45:46 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Sat, 5 Dec 2026 12:45:44 +0100
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Anton Protopopov <a.s.protopopov@gmail.com>, bpf@vger.kernel.org,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Viktor Malik <vmalik@redhat.com>
+Subject: Re: [PATCH v2 bpf-next 0/4] bpf: Refuse the vmlinux prototype for a
+ module function
+Message-ID: <axP5aOcFUGIWjwzA@krava>
+References: <20261204154705.1411391-1-a.s.protopopov@gmail.com>
+ <DNCHP7VXXVZU.31FXPPNYLFNJ1@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -71,390 +107,170 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNCHP7VXXVZU.31FXPPNYLFNJ1@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] TX descriptor buffer-length field overflow on XDP_TX of a
-  tail-grown fragment.
-- [Low] net: stmmac: stale xdp_frags_truesize after
-  xdp_buff_shrink_tail()
-
-Pre-existing issues:
-- [High] Concurrent lockless page_pool direct recycling from a different
-  NAPI context.
-
---
-
-net: stmmac: rework stmmac_rx to support XDP rx multi-buff
-
-This commit reworks stmmac_rx() to collect every descriptor of a frame
-in an xdp_buff kept in rx_q->state, so the XDP program sees the whole
-frame, including any fragments. Fragmented frames only go to programs
-loaded with BPF_F_XDP_HAS_FRAGS, and the skb is built with
-xdp_build_skb_from_buff(). The xdp_rxq is now registered with the
-page_pool page size as frag_size, so bpf_xdp_adjust_tail() can grow
-fragments.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index c429cb9e1ccbe..0edc92d5fb306 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-
-[ ... ]
-
-> @@ -2351,6 +2349,10 @@ static int __alloc_dma_rx_desc_resources(struct stmmac_priv *priv,
->  		goto err_free_buf_pool;
+On Sat, Dec 05, 2026 at 03:47:28AM +0000, Alexei Starovoitov wrote:
+> On Fri, Dec 04, 2026 at 07:46 AM Anton Protopopov <a.s.protopopov@gmail.com> wrote:
+> > And one case which worked before is now refused: a caller which
+> > passes the vmlinux ID while the module has its own FUNC of a
+> > compatible prototype, e.g. one with other parameter names, which
+> > dedup doesn't merge. libbpf with patch 3 picks the module's own ID.
+> > Other loaders have to do the same. Such functions are rare. In a
+> 
+> It's more than one case, I think.
+> vmlinux has foo(a, b), the module has foo(a), the prog doesn't read 'b'.
+> x86 trampoline does:
+> 
+> 	nr_regs = bpf_jit_place_args(&x86_arg_abi, m, pos_of_slot);
+> 
+> It saves 2 regs, the module needs 1. Such prog works today.
+> libbpf passes the vmlinux ID for "mod:foo" since commit 8f8a024272f3.
+> These progs get -EINVAL until their libbpf is updated.
+> What a prog gets with module BTF and the vmlinux ID:
+> 
+>   FUNC of the module            today        series   diff below
+>   ----------------------------  -----------  -------  ----------
+>   other names of params         works        -EINVAL  works
+>   fewer args, 'b' is not read   works        -EINVAL  works
+>   other type of an arg          wrong type   -EINVAL  right type
+>   more args                     not saved    -EINVAL  saved
+> 
+> > A proper longer-term (to deploy) fix: both cases go away if
+> > btf__dedup() stops merging the FUNCs of a module into the FUNCs of
+> > vmlinux. A FUNC stands for a symbol of one object, so the two aren't
+> > the same type even when they look equal.  Then the kernel can refuse
+> > any vmlinux function ID with the BTF of a module. This needs a change
+> > in btf__dedup() for split BTF and a pahole which picks it up. I'm
+> > looking for comments on whether this follow-up is ok.
+> 
+> The 2nd case doesn't go away. It grows to every name that is in both.
+> test_shadow() has:
+> 
+> 	btf_id[1] = btf__find_by_name_kind(mod_btf, symbol_name, BTF_KIND_FUNC);
+> 
+> That's the vmlinux ID. With such pahole bpf_testmod has its own FUNC
+> for bpf_fentry_shadow_test() and patch 1 refuses the load.
+> 
+> The series finds the FUNC of the module already.
+> Lets use it instead of failing.
+> Old loaders get the right prototype, before and after the follow up.
+> A FUNC that pahole dropped is still not covered.
+> A glob that passes both IDs still gets -EINVAL. That needs patch 3.
+> 
+> btf_own_func_id() replaces patches 1 and 2.
+> 
+> diff --git a/include/linux/btf.h b/include/linux/btf.h
+> index 6014282..510f587 100644
+> --- a/include/linux/btf.h
+> +++ b/include/linux/btf.h
+> @@ -254,6 +254,7 @@ int btf_check_and_fixup_fields(const struct btf *btf, struct btf_record *rec);
+>  bool btf_type_is_void(const struct btf_type *t);
+>  bool btf_type_is_arena_ptr(const struct btf *btf, const struct btf_type *t);
+>  s32 btf_find_by_name_kind(const struct btf *btf, const char *name, u8 kind);
+> +u32 btf_own_func_id(const struct btf *btf, u32 id);
+>  s32 bpf_find_btf_id(const char *name, u32 kind, struct btf **btf_p);
+>  struct btf *btf_get_module_btf(const struct module *module);
+>  __u32 btf_relocate_id(const struct btf *btf, __u32 id);
+> diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+> index 3597ba1..6312b7c 100644
+> --- a/kernel/bpf/btf.c
+> +++ b/kernel/bpf/btf.c
+> @@ -664,19 +664,13 @@ static s32 btf_find_by_name_kind_bsearch(const struct btf *btf, const char *name
+>  	return btf_nr_types(btf);
+>  }
+>  
+> -s32 btf_find_by_name_kind(const struct btf *btf, const char *name, u8 kind)
+> +/* Look up only the types of btf, not of its base */
+> +static s32 btf_find_by_name_kind_own(const struct btf *btf, const char *name, u8 kind)
+>  {
+> -	const struct btf *base_btf = btf_base_btf(btf);
+>  	const struct btf_type *t;
+>  	const char *tname;
+>  	s32 id, total;
+>  
+> -	if (base_btf) {
+> -		id = btf_find_by_name_kind(base_btf, name, kind);
+> -		if (id > 0)
+> -			return id;
+> -	}
+> -
+>  	total = btf_nr_types(btf);
+>  	if (btf->named_start_id > 0 && name[0]) {
+>  		id = btf_find_by_name_kind_bsearch(btf, name);
+> @@ -707,6 +701,42 @@ s32 btf_find_by_name_kind(const struct btf *btf, const char *name, u8 kind)
+>  	return -ENOENT;
+>  }
+>  
+> +s32 btf_find_by_name_kind(const struct btf *btf, const char *name, u8 kind)
+> +{
+> +	const struct btf *base_btf = btf_base_btf(btf);
+> +	s32 id;
+> +
+> +	if (base_btf) {
+> +		id = btf_find_by_name_kind(base_btf, name, kind);
+> +		if (id > 0)
+> +			return id;
+> +	}
+> +
+> +	return btf_find_by_name_kind_own(btf, name, kind);
+> +}
+> +
+> +/*
+> + * The address of an attach target is looked up by name in the module. Take
+> + * the FUNC of the module when it has one of that name. Otherwise the dedup
+> + * merged it into the FUNC of vmlinux.
+> + */
+> +u32 btf_own_func_id(const struct btf *btf, u32 id)
+> +{
+> +	const struct btf_type *t;
+> +	s32 own_id;
+> +
+> +	if (id >= btf->start_id)
+> +		return id;
+> +
+> +	t = btf_type_by_id(btf, id);
+> +	if (!btf_type_is_func(t))
+> +		return id;
+> +
+> +	own_id = btf_find_by_name_kind_own(btf, btf_name_by_offset(btf, t->name_off),
+> +					   BTF_KIND_FUNC);
+> +	return own_id > 0 ? own_id : id;
+> +}
+> +
+>  s32 bpf_find_btf_id(const char *name, u32 kind, struct btf **btf_p)
+>  {
+>  	struct btf *btf;
+> diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+> index b9cd3d5..2258861 100644
+> --- a/kernel/bpf/syscall.c
+> +++ b/kernel/bpf/syscall.c
+> @@ -3069,6 +3069,7 @@ static struct bpf_prog *bpf_prog_alloc_attr(union bpf_attr *attr, bpfptr_t uattr
+>  					goto put_token;
+>  				}
+>  			}
+> +			attach_btf_id = btf_own_func_id(attach_btf, attach_btf_id);
+>  		} else if (dst_prog->aux->is_entry &&
+>  			   dst_prog->aux->func_info[0].type_id != attr->attach_btf_id) {
+>  			/* what an entry calls is a function of its owner */
+> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+> index 2031c37..42963a1 100644
+> --- a/kernel/trace/bpf_trace.c
+> +++ b/kernel/trace/bpf_trace.c
+> @@ -3918,6 +3918,11 @@ int bpf_tracing_multi_attach(struct bpf_prog *prog, const union bpf_attr *attr,
+>  		}
 >  	}
 >  
-> +	rx_q->queue_index = queue;
-> +	rx_q->priv_data = priv;
-> +	rx_q->napi_skb_frag_size = PAGE_SIZE << pp_params.order;
-> +
->  	if (priv->extend_desc)
->  		rx_q->dma_erx = addr;
->  	else
-> @@ -2362,7 +2364,8 @@ static int __alloc_dma_rx_desc_resources(struct stmmac_priv *priv,
->  	else
->  		napi_id = ch->rx_napi.napi_id;
->  
-> -	ret = xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id);
-> +	ret = __xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id,
-> +				 rx_q->napi_skb_frag_size);
+> +	for (int i = 0; i < cnt; i++) {
+> +		ids[i] = btf_own_func_id(prog->aux->attach_btf, ids[i]);
 
-[Severity: Medium]
-Registering a frag_size here turns on bpf_xdp_frags_increase_tail() for
-this rxq. Can a frags-capable program now grow a fragment beyond what a
-single TX descriptor can describe?
+I like the fix
 
-stmmac_rx() attaches the buf2 payload as a fragment at offset 0:
+one nit: the btf_own_func_id name seems a bit misleading to me
+when the module does not have that function we keep the vmlinux id,
+so the result is not always module's own id. Would something like
+btf_remap_func_id fit better?
 
-    if (!stmmac_build_xdp_frags(priv, rx_q, buf2_len,
-                                buf->sec_page, 0,
-                                dma_dir, &ctx.xdp)) {
-
-This happens on any core with buf2 capability (GMAC4/XGMAC), not only
-with SPH. GMAC4 also sets GMAC_CONFIG_JE, so frames longer than
-dma_buf_sz can use buf2 or several descriptors even at MTU 1500.
-
-With frag_size equal to PAGE_SIZE << order, bpf_xdp_adjust_tail() can
-grow the last fragment to the full page_pool page. That is 16384 bytes
-on 16K-page kernels and up to about 64K on 64K-page kernels.
-
-If the program then returns XDP_TX, stmmac_xdp_xmit_xdpf() puts each
-fragment into one descriptor and never checks the length:
-
-    int len = frag ? skb_frag_size(frag) : xdpf->len;
-    ...
-    stmmac_prepare_tx_desc(priv, desc, !i, len, false, ...
-
-The descriptor helpers then mask the length to 14 bits:
-
-dwmac4_rd_prepare_tx_desc():
-    p->des2 |= cpu_to_le32(len & TDES2_BUFFER1_SIZE_MASK);
-
-dwxgmac2_prepare_tx_desc():
-    p->des2 |= cpu_to_le32(len & XGMAC_TDES2_B1L);
-
-Wouldn't a 16384-byte fragment be programmed as a 0-byte buffer, and
-larger ones wrap modulo 16K? The descriptor would then disagree with the
-mapped length and with the total frame length in TDES3. That could put
-truncated or malformed frames on the wire, or cause TX DMA errors.
-
-On 64K-page kernels the linear head could already hit this before this
-patch. The fragment case is new.
-
-Should frag_size be capped, or should stmmac_xdp_xmit_xdpf() reject
-buffers over the hardware per-buffer limit?
-
-[ ... ]
-
-> @@ -6005,120 +6020,79 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
-
-[ ... ]
-
-> +		ctx.desc = p;
-> +		ctx.ndesc = np;
-> +
-> +		skb = stmmac_xdp_run_prog(priv, &ctx.xdp);
-> +		/* For Not XDP_PASS verdict */
-> +		if (IS_ERR(skb)) {
-> +			unsigned int xdp_res = -PTR_ERR(skb);
-> +
-> +			if (xdp_res & STMMAC_XDP_CONSUMED) {
-> +				__xdp_return_buff(&ctx.xdp, true);
-> +				rx_dropped++;
-> +			} else if (xdp_res & (STMMAC_XDP_TX |
-> +					      STMMAC_XDP_REDIRECT)) {
-> +				xdp_status |= xdp_res;
-> +			}
->  			goto next;
->  		}
-
-[Severity: High]
-This isn't a bug introduced by this patch. However, now that multi-buffer
-frames can reach XDP_TX, the patch seems to make an existing page_pool
-race worse.
-
-When an XDP_TX frame completes, stmmac_tx_clean() frees it with direct
-recycling:
-
-    if (xdpf &&
-        tx_q->tx_skbuff_dma[entry].buf_type == STMMAC_TXBUF_T_XDP_TX) {
-        xdp_return_frame_rx_napi(xdpf);
-        tx_q->xdpf[entry] = NULL;
-    }
-
-This reaches the lockless alloc cache with allow_direct=true:
-
-xdp_return_frame_rx_napi()
-  __xdp_return(..., napi_direct=true)
-    page_pool_put_full_netmem(pool, netmem, true)
-      page_pool_put_unrefed_netmem()
-        __page_pool_put_page()
-          page_pool_recycle_in_cache()
-
-stmmac_tx_clean() runs from the TX NAPI (tx_napi or rxtx_napi) of the
-queue that stmmac_xdp_xmit_back() picks:
-
-    queue = stmmac_xdp_get_tx_queue(priv, cpu);
-
-That queue is cpu % tx_queues, so it need not be the RX queue that owns
-the page_pool. Even when the queue matches, tx_napi and rx_napi are
-separate napi_structs and do not exclude each other.
-
-At the same time, the owning RX NAPI can run on another CPU. It pops
-from the same alloc cache in stmmac_rx_refill(). It also pushes to it
-through __xdp_return_buff(&ctx.xdp, true) and
-page_pool_put_full_page(..., true). Those RX paths do not take the
-netdev TX queue lock that stmmac_tx_clean() holds.
-
-Can interleaved updates of pool->alloc.count and pool->alloc.cache[]
-give the same page to two RX descriptors, or lose a page? This looks
-reachable with per-channel MSI RX/TX IRQs on different CPUs, with the TX
-coalesce hrtimer, or with threaded NAPI.
-
-With this patch, each XDP_TX completion now returns 1 + nr_frags pages
-through that path instead of a single page.
-
-[ ... ]
-
-> @@ -6005,120 +6020,79 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
->  		buf2_len = stmmac_rx_buf2_len(priv, p, status, len);
->  		len += buf2_len;
->  
-> -		/* Drop the packet if it is split over buf1 and buf2 on a
-> -		 * single descriptor if the interface is running in XDP mode.
-> -		 */
-> -		if (unlikely(stmmac_xdp_is_enabled(priv) && buf2_len)) {
-> -			rx_dropped++;
-> -			goto next;
-> -		}
-> -
-> -		/* ACS is disabled; strip manually. */
-> -		if (likely(!(status & rx_not_ls)))
-> -			len -= ETH_FCS_LEN;
-> -
-> -		if (!skb) {
-> -			/* Each frame starts here: reset the FCS handling */
-> -			fcs_stripped = false;
-> -
-> +		if (!n_descs) {
->  			dma_sync_single_for_cpu(priv->device, buf->addr,
->  						buf1_len, dma_dir);
->  			net_prefetch(page_address(buf->page) +
->  				     buf->page_offset);
->  
-> -			if (stmmac_xdp_is_enabled(priv) && !buf2_len) {
-> -				buf1_len -= ETH_FCS_LEN;
-> -				fcs_stripped = true;
-> -			}
-> -
->  			xdp_init_buff(&ctx.xdp, bufsz, &rx_q->xdp_rxq);
->  			xdp_prepare_buff(&ctx.xdp, page_address(buf->page),
->  					 buf->page_offset, buf1_len, true);
-> -
-> -			ctx.priv = priv;
-> -			ctx.desc = p;
-> -			ctx.ndesc = np;
-> -
-> -			skb = stmmac_xdp_run_prog(priv, &ctx.xdp);
-> -			/* For Not XDP_PASS verdict */
-> -			if (IS_ERR(skb)) {
-> -				unsigned int xdp_res = -PTR_ERR(skb);
-> -
-> -				if (xdp_res & STMMAC_XDP_CONSUMED) {
-> -					page_pool_recycle_direct(rx_q->page_pool,
-> -								 virt_to_head_page(ctx.xdp.data));
-> -					buf->page = NULL;
-> +			buf->page = NULL;
-> +		} else if (buf1_len) {
-> +			if (!stmmac_build_xdp_frags(priv, rx_q, buf1_len,
-> +						    buf->page,
-> +						    buf->page_offset,
-> +						    dma_dir, &ctx.xdp)) {
-> +				if (!error)
->  					rx_dropped++;
-> -					goto next;
-> -				} else if (xdp_res & (STMMAC_XDP_TX |
-> -						      STMMAC_XDP_REDIRECT)) {
-> -					xdp_status |= xdp_res;
-> -					buf->page = NULL;
-> -					goto next;
-> -				}
-> -			}
-> -		}
-> -
-> -		if (!skb) {
-> -			unsigned int metasize;
-> -
-> -			/* XDP program may expand or reduce tail */
-> -			buf1_len = ctx.xdp.data_end - ctx.xdp.data;
-> -
-> -			skb = napi_build_skb(page_address(buf->page),
-> -					     rx_q->napi_skb_frag_size);
-> -			if (!skb) {
-> -				page_pool_recycle_direct(rx_q->page_pool,
-> -							 buf->page);
-> -				buf->page = NULL;
-> -				rx_dropped++;
->  				error = 1;
-> -				goto drain_data;
->  			}
-> -
-> -			/* XDP program may adjust header */
-> -			skb_reserve(skb,
-> -				    ctx.xdp.data - ctx.xdp.data_hard_start);
-> -			skb_put(skb, buf1_len);
-> -			skb_mark_for_recycle(skb);
-> -
-> -			metasize = ctx.xdp.data - ctx.xdp.data_meta;
-> -			if (metasize)
-> -				skb_metadata_set(skb, metasize);
-> -			buf->page = NULL;
-> -		} else if (buf1_len) {
-> -			dma_sync_single_for_cpu(priv->device, buf->addr,
-> -						buf1_len, dma_dir);
-> -			skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags,
-> -					buf->page, buf->page_offset, buf1_len,
-> -					priv->dma_conf.dma_buf_sz);
->  			buf->page = NULL;
->  		}
->  
->  		if (buf2_len) {
-> -			dma_sync_single_for_cpu(priv->device, buf->sec_addr,
-> -						buf2_len, dma_dir);
-> -			skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags,
-> -					buf->sec_page, 0, buf2_len,
-> -					priv->dma_conf.dma_buf_sz);
-> +			if (!stmmac_build_xdp_frags(priv, rx_q, buf2_len,
-> +						    buf->sec_page, 0,
-> +						    dma_dir, &ctx.xdp)) {
-> +				if (!error)
-> +					rx_dropped++;
-> +				error = 1;
-> +			}
->  			buf->sec_page = NULL;
->  		}
-> +		n_descs++;
->  
-> -drain_data:
->  		if (likely(status & rx_not_ls))
->  			goto read_again;
-> -		if (!skb)
-> -			goto next;
->  
-> -		/* Got entire packet into SKB. Finish it. */
-> +		/* ACS is disabled; strip manually. */
-> +		len -= ETH_FCS_LEN;
-> +		if (xdp_buff_shrink_tail(&ctx.xdp, ETH_FCS_LEN)) {
-> +			if (!error)
-> +				rx_dropped++;
-> +			error = 1;
-> +		}
->  
-> -		/* Remove FCS if needed */
-> -		if (!fcs_stripped && pskb_trim(skb, len)) {
-> -			dev_kfree_skb_any(skb);
-> -			rx_dropped++;
-> +		if (unlikely(error))
-> +			goto error_free_frag;
-> +
-> +		ctx.desc = p;
-> +		ctx.ndesc = np;
-> +
-> +		skb = stmmac_xdp_run_prog(priv, &ctx.xdp);
-> +		/* For Not XDP_PASS verdict */
-> +		if (IS_ERR(skb)) {
-> +			unsigned int xdp_res = -PTR_ERR(skb);
-> +
-> +			if (xdp_res & STMMAC_XDP_CONSUMED) {
-> +				__xdp_return_buff(&ctx.xdp, true);
-> +				rx_dropped++;
-> +			} else if (xdp_res & (STMMAC_XDP_TX |
-> +					      STMMAC_XDP_REDIRECT)) {
-> +				xdp_status |= xdp_res;
-> +			}
->  			goto next;
->  		}
->  
-> +		skb = xdp_build_skb_from_buff(&ctx.xdp);
-> +		if (!skb) {
-> +			rx_dropped++;
-> +			goto error_free_frag;
-> +		}
-> +
-> +		/* Got entire packet into SKB. Finish it. */
->  		stmmac_get_rx_hwtstamp(priv, p, np, skb);
->  
->  		if (priv->hw->hw_vlan_en) {
-
-[Severity: Low]
-Does the FCS strip here leave sinfo->xdp_frags_truesize stale when it
-frees a trailing fragment?
-
-stmmac_build_xdp_frags() attaches every fragment with
-xdp_buff_add_frag(..., xdp->frame_sz). That makes __xdp_buff_add_frag()
-add one full page_pool allocation to sinfo->xdp_frags_truesize for each
-fragment.
-
-Sometimes the last buffer of a multi-buffer frame holds only 1 to 4 of
-the FCS bytes. In that case xdp_buff_shrink_tail() goes through
-xdp_frags_shrink_tail(), which returns that page to the pool and updates
-sinfo->nr_frags and sinfo->xdp_frags_size. It never decrements
-sinfo->xdp_frags_truesize, though.
-
-If at least one fragment is left, xdp_build_skb_from_buff() then does:
-
-    tsize = sinfo->xdp_frags_truesize ? : nr_frags * xdp->frame_sz;
-
-So skb->truesize is overcharged by xdp->frame_sz for a page the skb no
-longer owns. That is 4K up to 64K, depending on page size and pool
-order.
-
-This path runs for every non-XSK RX frame, whether or not an XDP program
-is loaded. Before this patch, the FCS was removed with pskb_trim(). That
-goes through skb_condense(), which recomputed truesize whenever the
-remaining frag data fit in the head tailroom. So regular stmmac RX
-traffic did not see this before.
-
-The impact is limited to socket receive buffer accounting. Nothing is
-leaked or corrupted.
-
-Every stmmac fragment has the same truesize. Would it be enough to pass
-0 as truesize to xdp_buff_add_frag(), and let xdp_build_skb_from_buff()
-fall back to nr_frags * xdp->frame_sz from the post-shrink nr_frags?
-Or should xdp_frags_shrink_tail() subtract the truesize of the
-fragments it frees? bpf_xdp_adjust_tail() shares that helper and seems
-to have the same omission.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-stmmac-rx-mb-v14-0-5506796fd39e%40oss.qualcomm.com
+thanks,
+jirka
