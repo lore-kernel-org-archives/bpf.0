@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442015;
-	b=ak99U85wEJexsAlyLyFs52QcL/IgzRNIxzq7/YHJtbgiqE/Ma3/DZ5TwpXcJqJMU/rsk
-	 qr9Ubg530R5LeBmV2b7jxogXcm+QX7yuLp8D/pGrZ3NMPiaVdrDOlQemfTn7xYDANrV4J
-	 VojlXy/Wo2VQnEFKYCCdkZ5A1yDdeEg3QHu3pIlSQpk1vHs2drES+hqaWXNIpxAzn9fCs
-	 gd13iBe2Ay1w7gyVSQLBY368hSg4gU6b9cF+Q0QteN4TQfXEa//Rj2zvjgrCp/OHpaOLt
-	 egbXe/38mWsleDgHEymO3T/gorDFfBHwYi5CVcB51xpwMoE6ba0pbe6Bw8zWN1siqvw==
+	t=1796442023;
+	b=fHnmkXiOkIhNM8vHMRnK0dCxB7oTwCq547jZQnweMWx3ej9DVXcVIKaoxC7IIhVbObcX
+	 pk7ztQyIHg4pN0GENiLkIt7ijNRb1yZB5Fzew7xd8GJionGkfzxBTvn4PPIHGHrVXCzoD
+	 mA4idPJ6ILySOdPbHfrHJB+75j6heHKOduVrQScZedvPJBrdKNEh2llsfCaVFcEKK4hWw
+	 Q9tugKed6xiGysgY34Ktkvg11OeaNGUOcsNhOAgrCizjkJyfLpGQmqXuU1HGjX+JbJ+ak
+	 9aFeJIQ1YEhZJNXFbculUCxfKVJ7373Y1h8sX2jIttpKcPIhu2AM4unyk0KP33Ek5rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442023;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BXyvyckh2nchJ4WSyBGE5o8OBCGB0fMMZnOwtKGUBkc=;
-	b=e7Ri31swrsfu2EQiyVKB7qwK08kX6r3iM8MXjm+kKuSF+7A0ZZN9aofqgKOufF8ENte5
-	 sx+8bqythqoDDI0PT98Iv2W9BEXrAFKmjtyr6QfCJ7UaKCqY5lQTq2VqOE2gOPO3rjKVM
-	 Iny4tmwLEd+A/Iv8WcYDEbZMSUAlOKm8h9k5Y8wQqD0f1lCXtfJ+BC8umHGrudV2Ek9iz
-	 7AMq/LJd+Sin2PoRMGdiLbg6+UUV/8RHrDVAKb8JmPbMFceFDnryBs8KHspXzSkyXYsoB
-	 Yv5nRNd7PT4wybscVhVIOwMX2zNgbpMbVmGTsn8dhrr4NdO2Erfi17A+L4nrj+bXAJQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=G3VYR6cFcRsMyes3FEA59VLOVG3zsyjGATLKISLcEIY=;
+	b=CIV8FWFFXFCg/aQSyS6QLf1F8UWrtUX2g0yMDSXACmm6LEKtbC5pCE8UaKyQE7cR8IEs
+	 wPiMcjRW8CwQZpssqWBdz/iQyfjG0w/Lbo0QksIG1bQOe8PZ9X1qZkQ6oZirLq17AvgkX
+	 V1dybWAlBjPiIbcZlj9no5ITuWVUhjtOLionHXCcoBJlmIKgVJPZWDoC+kIEiRRdrN3su
+	 zyR6IbqxN2m1XO+4c1lyKfqtQbd7hbHURpEiwOGVQxtaiwgktReIsULALWQCW2KrSIwaN
+	 NxGSQEMyRsP/tUDAna3Okh/2dKwEquo/UzA1pv3fiXjGpzNH5f2pFSG+PRqCjf6renA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G+6zfAqH;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QyORIX5V;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A95606A322
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 03:40:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7A95606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D3EA606A32D
+	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 03:40:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D3EA606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G+6zfAqH
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b403511a3eso266137a91.1
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 19:40:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QyORIX5V
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b626b43b0cso14200a91.0
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 19:40:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796442014; x=1797046814; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BXyvyckh2nchJ4WSyBGE5o8OBCGB0fMMZnOwtKGUBkc=;
-        b=G+6zfAqHqfhn5bpD3/hTjO7Bjs6UgdPp/SoZigqBndUwX3UkE72Hf7a/NssVxpmT4+
-         sXzmhlzqIAdjhSioaduwlrMJTKqacQjI04GILwee6VlL1ARARHJnU9qwhA6EHc/4+Beo
-         JV70o3Z3t91mITFB9RcFVo9YL1G/idBIs37wWuadfMSPcqScJSYeT8tqtsd6V8Se0iE7
-         MemDebI2VR8MupV54VSwLSqdCUsXW+QNQyWyHqE+EbfDEjUqi4rAA9yCzO6uXugMsvJ/
-         WCRdm5RyS3HnHVirVIsz8Pf4IkJJAe1C1V0xksAuThKXzQBaK0jmjqVyyyBJvynLBRE5
-         vVKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796442014; x=1797046814;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796442022; x=1797046822; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BXyvyckh2nchJ4WSyBGE5o8OBCGB0fMMZnOwtKGUBkc=;
-        b=H2iROVl4od0IoUfj9FsQ+qKJo3MOyHs2tiX1GPgCeCic1o8WpHMx8Z56oACcXy/UnZ
-         kri4hEvqnoAsaPoSADmsrxziEJjiCFaQr+vAmoz73/aLBlodtMRaCAcB/eACJU1vN2e1
-         Py27XXMmZCOtH73CoJ0fSLzqPMGDTFZU0RjkrQ4ohsnJb7F9EZNskZbdKPIicN7WzNht
-         bPOm/pGwQPS6NgNaAKe4MdR3fp12Sv90ixHOWoAHNIB3taCdfepNaS5VgnhEkJ1zrgZz
-         6jw5Ex/OmhrUb+ONnhlWnpRI9uC+fNkdrby7UrxiFsBPC2uoZ+M7no8AvfUKBZ77iUSf
-         rVtg==
-X-Forwarded-Encrypted: i=1; AL+hErHKYPuazpc7l9d8SiLKawPHGG7qZE6VuqSHK9o5H+CNv8HkCopoD3QkNWyWAvrdQ1QHdOw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8sKRL7TIc7AzH8khcDHY73HvPLHoCNRkFZG4qdOaRLErWNy3F
-	HOc+zgt93p8cHcjan4xMsz0BoO7qVXzeSadC/vtN1EQ9/3uBkYPBtMkH
-X-Gm-Gg: AZFdTZdH/Rbv7bLDSAKBz1nvGESiaxFJ7dQkA/tjaJzzwt79GQ1Se9pJefXWXeijk8j
-	U+1XAW6H7UJqihWX+PcS74R/SVhY/cTcQRsegJazDe8bE9GaNLegTAJxTq0Q+2Ni/iNcp7LUkpJ
-	Q2J/1BmhUSoxkT1B0qpEEWo/b9oaIutlXbcF8S3l1LW7eG5Uv2XP4TfGcZp9QU7zy9Tisv8zYjP
-	fn1uHkioBYzXovHwBSjK7xelDXN0OdKYTrcJQW8P1GTzHPxL1G17s2mQHyQ86B9MAAJR0tNH6Jr
-	7TeEZAWtPl3Z7xjU2Z5aN5UDQohmGoF71LJdkeHWPSYr4mZygeVIP3cOOF6FTs7a5liNiyVlzC2
-	grK0JKJL53HRbH6CcsoLyUev5umv984IzkOw0ciKIQyhJGLI32qkA4Mpr04WdvO9Kb5sOpLXdpy
-	Zfu5JKChjL+csQBZ9q7PuaZRE/FpO5vA+NB5Pbv/q1TKX5d+ZI9pVIcOFfZlvQgP6GnUaUety9r
-	W7m5KU8A8N5kzVEwnqFoiKVyB8hTLef0aLPUkiCfPgYID0FX18Vi2CyB5d8d1OOh3j6NJPpyHG8
-	32xbqQjMkmQV/OX1S9V8Vs9L6IU4wGdMdr60xVEU3kFxDtVkONBY2Gk37rA2S9zD1A0+wIsWl+P
-	emCWf6MAl
-X-Received: by 2002:a17:902:e5ca:b0:2e9:6468:2005 with SMTP id d9443c01a7336-2f1e83c5bdemr26041075ad.2.1796442013955;
-        Fri, 04 Dec 2026 19:40:13 -0800 (PST)
+        bh=G3VYR6cFcRsMyes3FEA59VLOVG3zsyjGATLKISLcEIY=;
+        b=QyORIX5V4UUtj2/5SjcL//wMKnQtwJ//ll/SG6dRJUlpT123JLUaCq5Sz+wTgssUEk
+         AhhJwzqFyfQnmMA7ZBVEl+h2RYBjnAER5OiQhZKZW6+Z8WnXvc6nWChzJ/LH3ikzaVTQ
+         nNoFiHv07Oit8dkKX3B2c3H8tbNv8rPHXE4MfCmjt0IPBiSvt/d/s8SWx5xllNjA9VpE
+         QpGyPAxIioWPLUlm+K1sLf/Xl34euIOCohAURFvOcyEmTKo2fyU7GelG7m4o5hQlwys4
+         jbjHmnVfdAMQUObZFjbTj91+ULwfzTkuxgZUjAjhfBZzGX/A4fTF2sUPQLXFjUk1dp9S
+         rXiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796442022; x=1797046822;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G3VYR6cFcRsMyes3FEA59VLOVG3zsyjGATLKISLcEIY=;
+        b=bxWq/JwlP+7E+4lVVC+h1po/PQ0xSR/5nB1uImZuRNEH1FvAMfpBy1ps6PMbLVgZlT
+         rCavNnmL43mXdsnbH11MvdBatvOUMOo2rYIYSjsE1H9Dxo4dnCrA5XohjsJq9L/iHfCW
+         q1u3PuNiS6LlNNDxvgsJASOwq+xcjqTN7KPNNEcL0BRoRGvRdDXLz8QBN09IN0BHO2BV
+         5jNkjeK++pQjgoqvBTjsQ8WPfgi4WxMF8XD1ui8tJvWQ8v2SRFWXOM59kN97UboKWrpn
+         Hnq9mFDAOG27Z+MNs+vutLmyyUiugTqtMiQ/JIOz7hY4cSV5MBrZuUogxyVWTzwh2m7f
+         5FrA==
+X-Forwarded-Encrypted: i=1; AL+hErFpWfLd5JN73+MJJ7UPsS/yw20AmKShGlA+ZOBU0q5vN6XeceLe96XjvMflMpFOb0BO3EQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtp8RT78ixaPP1XXai1DgApq/iF0lS6aktWm3D5B4jvjs5Yxuf
+	JdpE7Ctx+hNC/NqE/beOTynn+98dQu+fxp7n8qqeAl2h9OZL5Gc/4lcs
+X-Gm-Gg: AZFdTZdZI2JfoATQ/Dk8fuFZgeli+qkYP0upZdGhDZFJvZFR1fj6c6tgxLfEKRLi53h
+	hPpu/TSBVBjCJi1WqLS16SxCVu+wHgot/uBu2ghXogO6PWKSj9wcbXlQraJR0dS+yo5juvzr2Jg
+	Ao9fsKDz1bRRPkpcWk02RneY062jj52c9/GKlUse7OYz1oeOvLEc0FWsHkBpqCKXUgH68xWrOMd
+	w+3uM85PXQk2+GAWKS6q7bo+JKFMRn1fNMYEPrrWV9CeEy6ebn1TwRr4+5Y6Du+D1BU9/EhOdl2
+	ngp+Dymix3dDkcI3LajZas8pLd+JEbpNjKt8XMJG6X+G3f04/CU3ZBaQtnlxEkvFjYt6bvgj4Wk
+	sLdkV2ZsJ3F0vGsJY+st+GiWB86UX+a+99bs/XDVqSYntLkdfiOPmaV4ZeyUGCgOksLzitnQ23j
+	8gDdM7ZXpVKzTkVJtT0ZD69WkvVintG8LBgXPvqHE28avUISxlVChRKlHWl+HSbmgrncpyV/xGt
+	r4C8a7V5jSo0HM6MT6YZbpmn6puc/WvERfpP57XciE6JRt2zHLKzaN/21Czs01RuJIsydhcW1vH
+	yqqUPWGvVNjGi1OvOLqYxL8LTpZp63sWjrm06fItZ6YQa1QhLtgUNU0sztEbLNk=
+X-Received: by 2002:a17:903:2ce:b0:2f0:33d8:f88d with SMTP id d9443c01a7336-2f1e7fc1735mr23099045ad.0.1796442021717;
+        Fri, 04 Dec 2026 19:40:21 -0800 (PST)
 Received: from mi-ThinkCentre-M760t.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7941896sm21423225ad.52.2026.12.04.19.40.05
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7941896sm21423225ad.52.2026.12.04.19.40.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:40:12 -0800 (PST)
+        Fri, 04 Dec 2026 19:40:21 -0800 (PST)
 From: Chuanhua Han <hanchuanhua802@gmail.com>
 To: Suren Baghdasaryan <surenb@google.com>,
 	Lorenzo Stoakes <ljs@kernel.org>,
@@ -104,10 +104,12 @@ Cc: Chuanhua Han <hanchuanhua@xiaomi.com>,
 	linux-mm@kvack.org,
 	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 0/2] mm: add try_lock_next_vma() and use it in the BPF task_vma iterator
-Date: Sat,  5 Dec 2026 11:39:49 +0800
-Message-Id: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
+Subject: [RFC PATCH 1/2] mm/mmap_lock: add try_lock_next_vma()
+Date: Sat,  5 Dec 2026 11:39:50 +0800
+Message-Id: <20261205033951.1811578-2-hanchuanhua802@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
+References: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -121,81 +123,139 @@ Content-Transfer-Encoding: 8bit
 
 From: Chuanhua Han <hanchuanhua@xiaomi.com>
 
-This series adds try_lock_next_vma(), a variant of lock_next_vma()
-that never falls back to mmap_lock and skips a VMA it cannot lock, and
-converts the BPF task_vma iterator to it.
+lock_next_vma() iterates VMAs under RCU and read-locks each, falling
+back to mmap_lock when a VMA cannot be locked or the tree may have
+changed under the iterator, so that no VMA is missed. Some callers
+cannot take mmap_lock, or would rather skip a VMA than wait for it:
+the BPF task_vma iterator can run in contexts that cannot sleep, and
+open-codes such a loop on top of lock_vma_under_rcu().
 
-In the discussion of the RFC "mm/mglru: walk page tables under per-VMA
-locks" [1], Suren suggested a lock_next_vma() variant that does not fall
-back to mmap_lock [2], and Lorenzo suggested modelling it on the BPF
-task_vma iterator and naming it try_lock_next_vma() [3]. This replaces
-the vma_start_read_rcu() helper from that RFC. Suren asked for these two
-patches on their own [4], to see whether they fit his planned cleanup of
-the VMA locking APIs. I'm happy to rework or drop them in favour of that
-work.
+Add try_lock_next_vma(), a variant of lock_next_vma() that never takes
+mmap_lock. It continues a VMA iterator up to an end address, and
+skips a VMA whose lock cannot be taken. A VMA being modified
+concurrently may therefore be missed.
 
-try_lock_next_vma() takes the caller's vma_iterator and an end address,
-is called under rcu_read_lock() and never drops it, so the iterator
-stays valid across calls. It locks the VMA the iterator found with
-vma_start_read() instead of looking it up again from the root. Since
-vma_start_read() leaves RCU on failure, it takes a nested
-rcu_read_lock() around it. This relies on commit 44926897b6c2
-("mm/vma: drop mm asynchronously in vma_start_read()"), which is in
-mm-hotfixes-unstable, so this series is based on mm-unstable with that
-commit applied.
+It read-locks the VMA found by the iterator directly with
+vma_start_read(), instead of looking it up again from the root of the
+tree, as lock_vma_under_rcu() does. vma_start_read() leaves the RCU
+read side critical section on failure, so take a nested one around it,
+and the caller's stays held. If the VMA has been reused by another mm,
+vma_start_read() drops that mm with mmdrop_async() since
+commit 44926897b6c2 ("mm/vma: drop mm asynchronously in
+vma_start_read()"), so its failure path no longer runs __mmdrop() and
+takes no lock such as pgd_lock. try_lock_next_vma() can therefore be
+called in the caller's RCU read side critical section, in which the
+iterator stays valid across calls.
 
-Once locked, the VMA is checked again. If it was detached, or no longer
-covers the lowest address of interest, that range is looked up again.
-If only its end moved, the iterator is moved to the new end. So only a
-VMA that cannot be locked, or one mapped into a range already searched,
-is missed. The BPF iterator already skips a VMA it cannot lock, so it
-keeps that behaviour.
+The VMA locked may have changed between the lookup and the lock. Once
+locked, it is still in the tree, so if it still covers the lowest
+address of interest in the range it was found in, nothing can be
+mapped between that address and its start, and it is returned, with
+the iterator moved to its end if that has moved. Otherwise, for
+example if it was split and another VMA now maps its start, that
+range is looked up again, as when the VMA was detached. Only a VMA
+whose lock cannot be taken, or mapped into a range already searched,
+is missed.
 
-Patch 2 has the numbers. In short, a debugfs microbenchmark of only the
-lookup and locking, over one-page VMAs (the worst case) on an
-i7-14700, goes from 68 to 39 ns per VMA at 5023 VMAs (-43%), and
--38% to -45% across all sizes, with turbo on or off. Under KVM, a BPF
-program that walks all VMAs of a task with bpf_for_each(task_vma) gets
-about 37% faster at 5037 VMAs (504 -> 316 us per pass).
+The next patch converts the BPF task_vma iterator, which makes its
+lookup and locking about 40% faster.
 
-Testing:
- - Performance: the microbenchmark in patch 2 was run on bare metal
-   (i7-14700), and the end-to-end BPF benchmark under KVM on x86_64.
-   Both only cover the uncontended case.
- - Functional, on x86_64 under KVM: the BPF selftests iters/task_vma,
-   bpf_iter/task_vma, task_vma_dead_task and find_vma pass with
-   PROVE_LOCKING and PROVE_RCU, with no splats.
- - Stress, on x86_64 under KVM: a BPF program walks all VMAs of a task
-   in a loop while 2 or 4 threads split and merge random VMAs with
-   mprotect(). No splats, also with PROVE_LOCKING and PROVE_RCU. The
-   iterator resumes at the end of the VMA it returned last, so if that
-   VMA is merged with a neighbour in between, the next VMA returned
-   overlaps it or even starts before it. This happens without the series
-   too, at a similar rate: with 2000 VMAs and 2 writers, without
-   lockdep, about 1 in 10000 passes with the series and 2 in 10000
-   without it.
-
-I used an LLM (Claude Opus 5.5) as an assistant throughout this
-series. I have reviewed all of it, double checked the results, and take
-full responsibility for it.
-
-[1] https://lore.kernel.org/linux-mm/20261201131135.2914944-1-hanchuanhua@xiaomi.com/
-[2] https://lore.kernel.org/linux-mm/CAJuCfpFP_Zno2pN9GkUGJFKpjbe1=YRF8Qk5tWLck3uadgKFWA@mail.gmail.com/
-[3] https://lore.kernel.org/linux-mm/aw_fpcuaRgHvMhpW@gremlin/
-[4] https://lore.kernel.org/linux-mm/CAJuCfpEWYUfVOYKGzvRJoEsb9ny1SczEg7zkgFRMwHw=cEc26w@mail.gmail.com/
-
-Chuanhua Han (2):
-  mm/mmap_lock: add try_lock_next_vma()
-  bpf: use try_lock_next_vma() in the task_vma iterator
-
+Suggested-by: Suren Baghdasaryan <surenb@google.com>
+Suggested-by: Lorenzo Stoakes <ljs@kernel.org>
+Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+---
  include/linux/mmap_lock.h |  4 +++
- kernel/bpf/task_iter.c    | 44 +++------------------------
  mm/mmap_lock.c            | 62 +++++++++++++++++++++++++++++++++++++++
- 3 files changed, 70 insertions(+), 40 deletions(-)
+ 2 files changed, 66 insertions(+)
 
-
-base-commit: 7d1a16abe4cc5dccd21e3d6262e44433a5885d27
-prerequisite-patch-id: 5dff458c923da4b2ce990cf4e1f009e7043d88bf
+diff --git a/include/linux/mmap_lock.h b/include/linux/mmap_lock.h
+index bada7a03ddf4..792139aa4294 100644
+--- a/include/linux/mmap_lock.h
++++ b/include/linux/mmap_lock.h
+@@ -556,6 +556,10 @@ static inline void vma_rcu_iter_init(struct vma_rcu_iter *rvmi,
+  */
+ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+ 				     unsigned long from_addr);
++struct vm_area_struct *try_lock_next_vma(struct mm_struct *mm,
++					 struct vma_iterator *vmi,
++					 unsigned long from_addr,
++					 unsigned long end);
+ 
+ static inline void vma_assert_can_modify(struct vm_area_struct *vma)
+ {
+diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+index c7261f980cef..7d542f5d6d3f 100644
+--- a/mm/mmap_lock.c
++++ b/mm/mmap_lock.c
+@@ -522,6 +522,68 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+ 	return vma;
+ }
+ 
++/**
++ * try_lock_next_vma() - Try to read-lock the next VMA, without mmap_lock.
++ * @mm: the mm_struct of the address space to search
++ * @vmi: VMA iterator on @mm, at or before @from_addr, used under RCU
++ * @from_addr: the lowest address of interest
++ * @end: the end of the range searched (exclusive)
++ *
++ * Unlike lock_next_vma(), never take mmap_lock: a VMA whose lock cannot be
++ * taken is skipped, and the search continues after it. So a VMA being
++ * modified, or mapped into a gap already searched, concurrently may be
++ * missed.
++ *
++ * Context: RCU read side critical section, which stays held. Does not sleep.
++ * Return: a read-locked VMA overlapping [@from_addr, @end), with @vmi at its
++ * end, or NULL.
++ */
++struct vm_area_struct *try_lock_next_vma(struct mm_struct *mm,
++					 struct vma_iterator *vmi,
++					 unsigned long from_addr,
++					 unsigned long end)
++{
++	struct vm_area_struct *vma, *locked;
++	unsigned long found_from;
++
++	RCU_LOCKDEP_WARN(!rcu_read_lock_held(), "no rcu read lock held");
++
++	while ((vma = vma_find(vmi, end))) {
++		/* the lowest address of interest where it was found */
++		found_from = max(from_addr, vma_iter_addr(vmi));
++
++		/* vma_start_read() leaves RCU on failure: keep the caller's */
++		rcu_read_lock();
++		locked = vma_start_read(mm, vma);
++		if (IS_ERR_OR_NULL(locked)) {
++			/* detached: look up what replaced it */
++			if (PTR_ERR(locked) == -EAGAIN)
++				vma_iter_set(vmi, found_from);
++			continue;
++		}
++		rcu_read_unlock();
++
++		/*
++		 * Stable now, and still in the tree, but it may have changed since
++		 * it was found. If it no longer covers @found_from, another VMA
++		 * may be there now: look it up again.
++		 */
++		if (unlikely(locked->vm_start > found_from ||
++			     locked->vm_end <= found_from)) {
++			vma_end_read(locked);
++			vma_iter_set(vmi, found_from);
++			continue;
++		}
++
++		/* it may have shrunk or grown at its end: resync @vmi */
++		if (unlikely(vma_iter_end(vmi) != locked->vm_end))
++			vma_iter_set(vmi, locked->vm_end);
++		return locked;
++	}
++
++	return NULL;
++}
++
+ /*
+  * Called with mmap write lock held after mm->mm_lock_seq just overflowed (and
+  * therefore zero), with all VMA write locks now released.
 -- 
 2.34.1
 
