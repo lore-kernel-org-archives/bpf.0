@@ -1,126 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478546;
-	b=beh1fJowiYfNxgE3ccVxAFkVBYQEiENfijGkam8cr4V4nm5cnyRo/JFZmJANVbFlvuwt
-	 3N56cljPuFR+8F8O6RtZNioszBq9id84R9IhWRd+sZxHLTm5WzVy5+KiZnn1MyWl73kKB
-	 KhGFKB9OWFhe8PvByhiPwSDS77IT7XxGNPxUW3Ya0hocExCtEmEN2kwvwD0HOYDKZtHus
-	 OYoTPUzQJp5nxwC5hbYNXdAM4Mdg5HMGN1gqx0BQQoXorqW/nDOwna2hjhySBYM7nNU6D
-	 OlyJPMQisnEU8sn4p+IY+oXyHtssmQ9npTYlysKTpZbMz4DNLvt0vnm+CKV2XbtZLug==
+	t=1796478851;
+	b=EnsPgjrEzj4Rl9xz+FTXQqBWoisVbCnKz/us+XTa35njvTHkl/2lT58ajWCZcsJm7+JW
+	 C827Mwt8Mow7TiISoIay2B2WP3+vkyfDU0CdScknTPbC9tHjoF6XleEqd64x6NNJNpxOY
+	 hiRaQ5B9VhMhw8fALbYFwOrVpLFcdMaf9mVzK2zwIsGtY7ez+QtktJYGMn5HKSRqKqGph
+	 9FcsFmECgpeqLprVYrcti6sbaMLbjCBsSZ2u+xvmejxUzkMRLGIRc8gUcIr/M0SsTzHZj
+	 a7hqV7ETAp61PJrX8X5HyvuRj84AFrAXyklLXksIAYsaHcp4lHzljQIMV5oAfMfrCIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478546;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Fwt68Fyn9zIGgHZ2Ksd4VKdKhvXQk+SqpZtVljtjJ7o=;
-	b=ynUXlMWdUwegjQeoyWddqceERzW2oiNBjKrHmmgJ6N220zEnWhuFtEikNC/SVorUFWR7
-	 0yYHyrAOBeSTwLP6g5d9iy1aPnemAPncl1uyVW6ttIe7+H8o9JfnKJAmCbjDa3/SxlzYN
-	 XSEY9kmyG58WABHmO85z4NUI0MVjIqAI7sjiceRmTlx8RpzyebEKvoZgPVJGACUYi/OaJ
-	 ZtRjZSg4GI/EkEsY2MuMhM6urVIzJpnLek657oTfmD3ORzaIraZFi8ZztAry3u29clkdb
-	 EAkxmvkbp3F6u6jTD8XHScR3vcGwuc6UZ0mN8IWAt2XD+5nLrlJI7dfpIjOYHEXqO/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796478851;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=X6cLzCHN5d39eqammWKprWSROa8C6MWq2lnNRisvKKA=;
+	b=2OB6Sf9BjfRNzkEwLG/tjFJz3iL3/u84ulbZOukB7pPnlq0ucJe1c5E7b9xATgG82IBq
+	 T5xdN3Ou2Ob01ADJ7Ocgy6xwM7M58semj/vi6zQyadgbShx55aZzob3FRcbW+QXcGLAwT
+	 pMUxhz4bdsKlhQxeAy27Q6AuGWY9byG8wScNERPoqNxa1xhkNFu3olgDYPfrY2a3WwKWI
+	 wg1fk1JC9TtZqafyLWmE5xXgdgI1YBeQEvMPH6TRpyR5T8+vhRPa+dlS3HHtQRVj9/REa
+	 MEBKMyEsXkDAyfgShkKTTaAHDHkEH6NYW4bSJW4FvEqnwu5b/WxQd7Ar3101VMCnuTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6M7AJgY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PL0UQdDg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7C44A606A330;
-	Sat,  5 Dec 2026 13:49:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E5A606A322;
+	Sat,  5 Dec 2026 13:54:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6M7AJgY
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A256D1F00A10;
-	Sat,  5 Dec 2026 13:49:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PL0UQdDg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C0F61F0092B;
+	Sat,  5 Dec 2026 13:54:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478546;
-	bh=Fwt68Fyn9zIGgHZ2Ksd4VKdKhvXQk+SqpZtVljtjJ7o=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n6M7AJgY7s5CBDRJUxbUuX/8MeK48LdZBruqqwfNn9bAycG7fKatWThLxt872IDjO
-	 GiY2ntownyxUPde3UlQdxGhmKBEI2+pCPILslrJ43bNxUx0PlnoVAARRFPkamtBdE2
-	 RJ/BeTBkeUGcNwlasegfEVrttI21wwo+0/soNar6k8KECY8zhCQXFz3HRkNAVOCBKD
-	 d61erKbvaqBLid7KLiLEo2ZlPPUMeXQ/BIuKsZO4rBt88YfDjy14oKhYMUHMRQfRIp
-	 vRt5ZtwNqKlVOQcp2JOJ0j/Ltp1qfN3hJ/NZlizulDapNeALrJ2p0Ovf6q4kI/tfSe
-	 FDGnnlQal7QaQ==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org,
-	containers@lists.linux.dev,
-	linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	aleksa@amutable.com,
-	alex@amutable.com,
-	viro@zeniv.linux.org.uk,
-	ast@kernel.org,
-	akpm@linux-foundation.org,
-	andrii@kernel.org,
-	luto@amacapital.net,
-	arnd@arndb.de,
-	baolin.wang@linux.alibaba.com,
-	bsegall@google.com,
-	brauner@kernel.org,
-	daniel@iogearbox.net,
-	david@kernel.org,
-	dhowells@redhat.com,
-	dwmw2@infradead.org,
-	dave@stgolabs.net,
-	dietmar.eggemann@arm.com,
-	eddyz87@gmail.com,
-	emil@etsalapatis.com,
-	ebiggers@kernel.org,
-	georgia.garcia@canonical.com,
-	giuseppe@scrivano.org,
-	gnoack@google.com,
-	hughd@google.com,
-	ihor.solodrai@linux.dev,
-	mingo@redhat.com,
-	jmorris@namei.org,
-	jack@suse.cz,
-	jgg@nvidia.com,
-	jlayton@kernel.org,
-	jolsa@kernel.org,
-	john.johansen@canonical.com,
-	corbet@lwn.net,
-	josef@toxicpanda.com,
-	juri.lelli@redhat.com,
-	kees@kernel.org,
-	kprateek.nayak@amd.com,
-	kpsingh@kernel.org,
-	memxor@gmail.com,
-	lennart@poettering.net,
-	liam@infradead.org,
-	manfred@colorfullife.com,
-	martin.lau@linux.dev,
-	matt@bobrowski.net,
-	mgorman@suse.de,
-	mhocko@suse.com,
-	mic@digikod.net,
-	rppt@kernel.org,
-	neal@gompa.dev,
-	oleg@redhat.com,
-	paul@paul-moore.com,
-	ptikhomirov@virtuozzo.com,
-	peterz@infradead.org,
-	rdunlap@infradead.org,
-	serge@hallyn.com,
-	sergeh@kernel.org,
-	skhan@linuxfoundation.org,
-	song@kernel.org,
-	stephen.smalley.work@gmail.com,
-	rostedt@goodmis.org,
-	vschneid@redhat.com,
-	vincent.guittot@linaro.org,
-	yonghong.song@linux.dev,
-	zygmunt.krynicki@canonical.com
-Subject: Re: [RFC PATCH v10 26/28] ioctl: Register the runfd ioctl range
-Date: Sat,  5 Dec 2026 15:49:02 +0200
-Message-ID: <20261205134902.1870224-1-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205032633.1702772-27-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-27-jarkko@kernel.org>
+	s=k20260515; t=1796478851;
+	bh=X6cLzCHN5d39eqammWKprWSROa8C6MWq2lnNRisvKKA=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=PL0UQdDgAQw+IzrltiGt9Od6V/LqVmNvh38xlQ/eqrg8eIYFD+9XihB/KIs5zJDRn
+	 v66iOyH3waJZvYZtt+6Jy/dDe5PMed8oXsIllj7LsZrHKtWArZf6LMkzNsysWnOudi
+	 Wn21PRdqJFfvJOVhmPB9CJYtmvYq0eFI0nrp4hirf+C+a5d3Wi+LGbq1fLK7G00y1G
+	 99KSiqmtI9zLLJ4qyiuzZ31pXZA3iYj+z0HnG6+GHwbOQ7UJcqQu7yVWq0pdu+jCWj
+	 CIbBPW4NMD0InxdYzPwv9zF4wpvEke4xzJiHbw5Rn8pIjX7jDltpMb9wx/uNd96Q8P
+	 OA3IO6ZGlOz5w==
+Content-Type: multipart/mixed; boundary="===============1278083357336716250=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -130,27 +49,90 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Message-Id: <bc27151c37a65661fc6c3c11299a4db9aaf3ae9f33362f02483549cf1b62b332@mail.kernel.org>
+In-Reply-To: <20261204233428.14861-4-mason@kernel.org>
+References: <20261204233428.14861-4-mason@kernel.org>
+Subject: Re: [PATCH v2 3/8] exit: reset a released task's parent and leader
+From: bot+bpf-ci@kernel.org
+To: mason@kernel.org,brauner@kernel.org,oleg@redhat.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org
+Cc: akpm@linux-foundation.org,peterz@infradead.org,mingo@redhat.com,kees@kernel.org,viro@zeniv.linux.org.uk,jack@suse.cz,tj@kernel.org,hannes@cmpxchg.org,mkoutny@suse.com,bsingharora@gmail.com,eddyz87@gmail.com,memxor@gmail.com,yonghong.song@linux.dev,martin.lau@linux.dev,song@kernel.org,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,sched-ext@lists.linux.dev,cgroups@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-mm@kvack.org,mason@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Sat,  5 Dec 2026 13:54:08 +0000 (UTC)
 
-diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documenta=
-tion/userspace-api/ioctl/ioctl-number.rst
-index ee1f8cd048c2..c82674453d79 100644
---- a/Documentation/userspace-api/ioctl/ioctl-number.rst
-+++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
-@@ -385,7 +385,7 @@ Code  Seq#    Include File                             =
-                Comments
- 0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Mar=
-vell CN10K DPI driver
- 0xB8  all    uapi/linux/mshv.h                                         Mic=
-rosoft Hyper-V /dev/mshv driver
-                                                                        <ma=
-ilto:linux-hyperv@vger.kernel.org>
--0xB9  00-0F  uapi/linux/runfd.h                                       runf=
-d uAPI
-+0xB9  00-0F  uapi/linux/runfd.h                                        run=
-fd uAPI
- 0xBA  00-0F  uapi/linux/liveupdate.h                                   Pas=
-ha Tatashin
-                                                                        <ma=
-ilto:pasha.tatashin@soleen.com>
- 0xC0  00-0F  linux/usb/iowarrior.h
+--===============1278083357336716250==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+> exit: reset a released task's parent and leader
+
+TL;DR: Resetting group_leader to the released thread may let a BPF thread walk
+reach a freed task (use-after-free) until a later patch in the series fixes
+it; the commit message also omits this.
+
+> diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
+> --- a/include/linux/sched/task.h
+> +++ b/include/linux/sched/task.h
+> @@ -80,6 +80,17 @@ extern void fork_init(void);
+
+[ ... ]
+
+> +static inline void reset_parent_and_leader(struct task_struct *p)
+> +{
+> +	RCU_INIT_POINTER(p->real_parent, &init_task);
+> +	RCU_INIT_POINTER(p->parent, &init_task);
+> +	WRITE_ONCE(p->group_leader, p);
+> +}
+
+Can resetting group_leader to the released thread itself turn a safe BPF
+idiom into a use-after-free?
+
+The verifier treats task->group_leader as RCU-trusted, so a BPF program
+can start a thread walk at the leader:
+
+    leader = bpf_task_acquire(task->group_leader);
+    bpf_iter_task_new(&it, leader, BPF_TASK_ITER_PROC_THREADS);
+    while ((t = bpf_iter_task_next(&it)))
+        ...
+
+Before this patch, a released task T whose process was still alive had
+T->group_leader pointing at a leader still linked on signal->thread_head,
+so the walk only visited list members.
+
+After this patch T->group_leader == T, so the walk starts at T.
+__unhash_process() has already done list_del_rcu(&T->thread_node), which
+leaves T->thread_node.next pointing at T's old successor S:
+
+    release_task(T)
+      list_del_rcu(&T->thread_node)    /* T still points to S */
+      reset_parent_and_leader(T)       /* T->group_leader = T */
+    release_task(S)                    /* S freed after a grace period */
+
+    BPF prog holding T (e.g. tp_btf/sched_switch with prev == T in the
+    do_exit() tail after exit_notify() autoreaped it, or a stashed kptr)
+      leader = bpf_task_acquire(T->group_leader)   /* returns T */
+      bpf_iter_task_next()  -> returns T
+      bpf_iter_task_next()  -> __next_thread(T) returns freed S
+
+This looks reachable for any untraced sub-thread, because exit_notify()
+autoreaps those with release_task(current) while the thread is still
+running the preemptible tail of do_exit().
+
+The commit message only covers lockless parent walks ending early.  Does
+it need to mention thread walks started at group_leader, and that
+group_leader->pid, ->comm and ->start_time, as well as the test
+task->group_leader == task, now describe the thread rather than the
+process?
+
+This is addressed later in the series: 438ba8469d28 ("bpf: Don't start a
+thread walk at a released task") makes bpf_iter_task_new() refuse a task
+that fails pid_alive(), and d4b728aefcfd ("signal: move group_leader into
+signal_struct") removes the WRITE_ONCE(p->group_leader, p) reset.  Until
+438ba8469d28 is applied, this commit widens the BPF use-after-free window.
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47525108594
+--===============1278083357336716250==--
