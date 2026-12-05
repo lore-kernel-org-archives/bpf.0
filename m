@@ -1,97 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796434571;
-	b=OYFeeIi0V2VyuHlNorjM44cE/94LWy/Jx7q1UPis1xL3JSgk93q1AA9pQKdjPiS7EWbN
-	 aGbryLBgmBr0YiSjtyJK8zMFX+TurD82+IWyIfUJLtl0LLV6iiLf1i/tLSJOphynQ3gmF
-	 ohoc4klCn5Ow2lEoTNS+3TLpiuwr52x0MKiRkjKcF3NnRWdlFlx49z96HDCQ698cclpXB
-	 LiLPbRIWhhk63e3a9sgSBJMdlruRvH7HHFMhQH7Y4APo1fpan3ZbCR62HH71bbvLbJ43F
-	 TPepyTA9ISWxIGe2nWhF7cjWjlmFEw9LhQp6ThNUqFUOrVQ2uyveSnMS1+hWmTRG74w==
+	t=1796434669;
+	b=0DdvJdqwXNqg8NbkItRC9W5vn27yYk9w8X+3KfvAW07B0e+E/T8p+4f1C4zqTf0umGkb
+	 nXqyIaGggVbWknL4yz4Iwzjs+inr6WL4srrs2Vz2rreMwIpWXebyxdMHr/1zVJuQzhGUe
+	 b1nH8XuUhilcFoPqjGJOAEtEuh2gS1D4PViZQUdTqb7fVP7us/kmjumRKdlFKaDC0+M9w
+	 RffYRj2mlG8uTinxf0Q5J2ApvZjtR8iD6QpPGd4yP9c8WnN56YjQUv0oDGCNQFkPcqW4T
+	 lnDAaz/TlSwzuyUEVAkk3+X4nHYN4j3Kk22RZX6wI+0PXzXhT6uFxYo5sGOjC8sylhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796434571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796434669;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
-	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=w0RohEltw9HbNKzo9BiV6X0RN8dUzCi1tV5PCqnZfUk=;
-	b=ytadamcm2XcWva2N5Sqawet05AqN5RZ2Jv0zg7EucklmO6Ir+3DU2TOt+LMSABygKo7t
-	 E0z1IEpp9Yjt2yPddekEXMwEZtv2/x4JqmhC8pR+5tsUh9l7cUNhlcI+xSbI8Bn0npZij
-	 nO1/Uh5mRqP/wOKsIveUxoVUGzqAOMhRNaSB9PDmoq0+Zt+pAg69W7/32TwnMS+4ZN+1v
-	 zgFx0A2hjHLnYpJJVJp4l3JAC+fQuDnDfxA0fRjwg/WDTz5FGnAtDVGkcAQxirrm0pTPn
-	 QmpsaM6lKzXAepyelNj+VyXhqgiiVwjLjJMnUPqHr/M7xlOHjw1mhFF1dR2Mddw3SAg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=v/qlunbltrMbXDVByIfzQDy7bZf6TMulGuJMaLTogMc=;
+	b=wE3eYwXupN69XFel1PaxQWjya8sDrQNz4kS7LQUOJuMO5XHEVZx8khK2cTnv87OQtTvT
+	 239SnR6QHMfontF3riV3JOYFmIvFnU5BT6vn8qWthed/FYBEF39l+rtrkdP7XSTD7/J2b
+	 JQdLhwvuRmmOAUF+zTMZ/WtSNBSBZ4OIe4KW36HJE0Q7lCRgkimypJ2KOsNdpZRRVum2n
+	 k5kxuyoqxUnVxs7WIP8X0v1xT+n68So4nEEihoSWM6IntLhT2uArV9WqdgkhXox+fpK88
+	 PxzXSzwjlQxxopYQ79HSgFgEaeg9QiOeV4B/DQGzIxZ/Uon2CBMvXFt4E5Pn8alPRHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gsdx4iHt;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nmsoNkwz;
+	arc=none smtp.remote-ip=209.85.210.197
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B944606A32C
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 01:36:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B944606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E48FF606A322
+	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 01:37:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E48FF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gsdx4iHt
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cded697ba49so715632a12.1
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 17:36:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nmsoNkwz
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b7cc3f8a4aso1021866b3a.3
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 17:37:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796434571; x=1797039371; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=w0RohEltw9HbNKzo9BiV6X0RN8dUzCi1tV5PCqnZfUk=;
-        b=gsdx4iHt1wm1UnkpgbJLV+YVtzLDc04Ba1ZgWxVEaiwrGBdGg85Fdf0DgV7fUB5rkL
-         EDVOs/RL85tLRaPRBsJLtcivCu9QyEJPopd4MS+azcgwGl8uQfmlgljwm5PsLXpcfQWO
-         4HkME7ggsSciSbTAD6/4Xql+gFycacFGpkJcL3RiGxDQMlnkY+BQj9BuBZq4BGDKEWgv
-         gWnmv1ksjR/RtmUa9oGCxc62jdvhHaeRxZ7RESb7YHxFXq5bQcGxTbDT82b3RJI47Vd7
-         oS7VKMvLSXHh/mSVn9TEgl+lLC/5hvg2wpNxaq/hdCzOvcacZ8qK7Qn600nfRQRf85iD
-         7lAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796434571; x=1797039371;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796434668; x=1797039468; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=w0RohEltw9HbNKzo9BiV6X0RN8dUzCi1tV5PCqnZfUk=;
-        b=kJS4deAoGxyn6KzEyAy9aNdM3LMQd58kc3LFt2O9NyLc3O4kTilJSgJogurkUlesVX
-         A7scnCAYAETo8ClMvB7gOdcW6Xx0bVzq1HcOT7ka/lDozRAQ71A6/eBbijNlgVwRbTE5
-         T+6gqARcJoD01I+1aZEtiDEYrOPy54aM9c0MkpMknVxHRfGVT7n35QgIy8KzPComHyUt
-         BVUO0cEi631J1R6ZUnd5wUEAgeht5fXu/p6VjQ43InlKojtJ65O5w3t7Jzr0PsWqKKNU
-         2u+JtWfjZVrWS4wzBokjO4X2WMw/bWJ53bFxbYC7Mtkp2Jsf3W7+bC3ye9UpA3rMOD63
-         4n8Q==
-X-Gm-Message-State: APuU4Z/sI7p+KNiv6dy9h3F1H1jNgq+SUKyz8ERxum3XqbDBVEzAfWcu
-	yvSRBiwGipwcs3sB5/pqX5j2NWBgLnrMsXMJwIBMQb302oiI1mbt90xS
-X-Gm-Gg: AZFdTZfacX70c28uuQHNG8GRAMyKQ99lc3zIMzJvuJ3TKo76T/mfFUfoprE7OK5vBvx
-	dwxZhQdCXXJzCIYkdgPTZpUi8NxIIi/txZwM9gogPLg0lxjA1o6j1jewB7HPWApwZyQu1QoN6/W
-	7MDSR3q5E/H6IxCdDEt7mXY64ncthSiSy5C3jIPIfKfWB8xeDo0YsuZE/VB7jtkhtXTD75hNEGv
-	SkJ9ewnDayOioLUN9W+Mfxanm3qt12CUrBoiphIaYHPrar+AnuPhSNVqfdHahrMQpHY5RrJBcL1
-	KrGEjC6nDpWuhxvYelgG08Stiys1s9hq1FVu5lqt6pbt81IBjnQPDQKyhLDl11UXs45Q/3ZGudF
-	8Q4SvBo7JYBQE43TpkkcZfeu5T/BEjDY3rOp9d/hjo6R2RKtC3BDA5XFDjaOsZrRbgwBJlfDqI4
-	3cbh/cSwkU9qRsVpZpEhPgOxXWVn9otddRLPuDN3dDIAX2gCrzmYeCMB7JlNikB2r0qfieDxV3G
-	kpjnMR7MxFSxtSNOZAna2Wnh8mE/+Bf4pmjlcvATpEmSGmDvQZZJanK752dwWqQ9SNVAHNxzpmz
-	S+FmBfEqMPqEI/OegfcDsHqqCdp/jNkI8ZIK8hbuIn4TLFcwcwTli+S7UPWwJHo75fx3UtlzUYG
-	C92ZWxmbr7kFy9BkCAt/aDGC4swvUwIU14SA=
-X-Received: by 2002:a05:6a21:a87:b0:3fb:6e73:ce4e with SMTP id adf61e73a8af0-41561431985mr3648818637.23.1796434570548;
-        Fri, 04 Dec 2026 17:36:10 -0800 (PST)
-Received: from localhost ([153.61.198.253])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237b8355sm2209283a12.18.2026.12.04.17.36.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 17:36:10 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 01:36:09 +0000
-Message-Id: <DNCEWOBJTPJF.3VGK5DRAMAV1N@gmail.com>
-Cc: <bpf@vger.kernel.org>, <netdev@vger.kernel.org>, <daniel@iogearbox.net>,
- <martin.lau@linux.dev>, <edumazet@kernel.org>, <ncardwell@google.com>,
- <kuniyu@google.com>, <jiayuan.chen@linux.dev>
-Subject: Re: [PATCH bpf v2 0/3] tcp, bpf: fix CA state on open and the
- TCP_CONGESTION name check
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Paul Moses" <p@1g4.org>
-In-Reply-To: <0qI4bliEJoe1Gzuxoccq94xz28S015yDsjw2nfkjEAyABbd6OQ3d8MEGJ5WX6zuDQhbfOH2IxT36YERbqvYrlYwHeaRGXNsWeurXQahMGH0=@1g4.org>
-References: <cover.1796374535.git.p@1g4.org> <DNC9500T7CFW.33DZ9BCBYWA12@gmail.com> <0qI4bliEJoe1Gzuxoccq94xz28S015yDsjw2nfkjEAyABbd6OQ3d8MEGJ5WX6zuDQhbfOH2IxT36YERbqvYrlYwHeaRGXNsWeurXQahMGH0=@1g4.org>
-Content-Transfer-Encoding: 8bit
+        bh=v/qlunbltrMbXDVByIfzQDy7bZf6TMulGuJMaLTogMc=;
+        b=nmsoNkwz0K3WyA//i1i9gP8oHSVWNgtVKfGRvm7vw799/pEUjipsyDmBqAtSQDWuXF
+         dxXqrH24MHSJpvErBnIlSSM2nIxOy3v8YFxKhmHl9qHGFBrCCplt1FsYj+TB9EF69s+I
+         nOo+QcqLA3h21+oxt30ajC/yjEkJ806sj0k1zCzlsR0GgS6uwlsc0XP5nZ/pC5UVZSDf
+         byfq5DKm/0dnJ7dJI9m9+PKbP7ndUf4y29/fKF/dJjd07aFRLrRJgzgornocWM9T7Bxv
+         Z1MRIc4MnkvIdcW+Zm0LRk7D3WvMhiqbUpsg47EJOxADHeu5y5fB7BJoPSW0Ms24IKp3
+         GGcQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796434668; x=1797039468;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=v/qlunbltrMbXDVByIfzQDy7bZf6TMulGuJMaLTogMc=;
+        b=1SBMg4AxDLYyyRfQrCp73GYi3C/ArXrySUOXdtbFZCCImc9kXs29J7cM5xsNW8NEWX
+         0IlLPkYW6YuUvbCrml6f8GMJ4ly2f7D9EPC5tqe8LCpCFhnjpkXtZH5SzIjlftgWyvBd
+         1IyqGAV+7xZXnXrLi1CpIqf3ZUegcwZe36FDsazrqmj0s8k9zEBXa6dUmLjC/bsB1iA1
+         ejn5gbSNWfjcpiwmbmrtaWH2aLnHWGhj9C9WkN9dxyTWoCmCSXja1WD4oEk2HRObZIiw
+         N4oblf8eQ6JpcqqrRrq5Lte5Cz+Rd254jbMA5tpjW89clFTRS1uNW95nWWhIuBWSMPxF
+         1P9A==
+X-Forwarded-Encrypted: i=1; AL+hErGaO2Jb/uJnOggUYtDzVECG3aF7rw/xPkzh4t+HIHsqA1Yc5Agqhs2SFfRzL9OREGXo9mo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9+oZA9w04FpX9WsIS6FtyIX4t8t8li8sGrKl11INsTDZQENA0/
+	r1IqiOKScEOQKF9ntDRg5A5+uqAf/5CLhAmo5Sp7QMV42fAqZ+R2pjaAr99ff/45sKFSOta0cdC
+	cIW6HWw==
+X-Received: from pfjt6.prod.google.com ([2002:a05:6a00:21c6:b0:8dc:b2ad:ff9])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:b87:b0:89f:c156:d209
+ with SMTP id d2e1a72fcca58-8de2dd0018fmr3426316b3a.39.1796434667831; Fri, 04
+ Dec 2026 17:37:47 -0800 (PST)
+Date: Sat, 5 Dec 2026 10:37:47 +0900
+In-Reply-To: <20261204064347.1236840-1-p@1g4.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -100,27 +77,30 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261204064347.1236840-1-p@1g4.org>
+Message-ID: <axNq4vYPSp-QU_6a@google.com>
+Subject: Re: [PATCH net v2] tcp: Skip congestion control updates for the same instance
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Paul Moses <p@1g4.org>
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, edumazet@kernel.org, 
+	ncardwell@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, 
+	willemb@google.com, horms@kernel.org, martin.lau@kernel.org, kuifeng@meta.com, 
+	Alexei Starovoitov <ast@kernel.org>, stable@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-On Fri, Dec 04, 2026 at 01:26 PM Paul Moses <p@1g4.org> wrote:
-> Sorry, I should have been more clear why it's needed.
->
-> 1. Listener selects ca_noswitch → listener owns the only struct_ops map reference.
-> 2. Link and map fd are closed.
-> 3. Child inherits icsk_ca_ops = ca_noswitch but takes no reference.
-> 4. LSM hook switches child to cubic → tcp_cleanup_congestion_control() drops the
->    listener’s map reference.
-> 5. Map is freed.
-> 6. Listener close touches the dangling icsk_ca_ops
+On Fri, 04 Dec 2026 06:44:11 +0000, Paul Moses wrote:
+> bpf_struct_ops_map_link_update() invokes the subsystem update callback
+> even when the link already uses the new map. For TCP congestion control,
+> tcp_update_congestion_control() then adds and removes the same list
+> entry, which can corrupt tcp_cong_list.
+> 
+> Return success without changing the list when the old and new
+> congestion control ops are identical.
+> 
+> Fixes: 8fb1a76a0f35 ("net: Update an existing TCP congestion control algorithm.")
+> Suggested-by: Alexei Starovoitov <ast@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Paul Moses <p@1g4.org>
 
-That's the bug that [2] fixes. Its commit log has it:
-"TCP_CONGESTION: puts icsk->icsk_ca_ops, which the child holds no
-reference on."
-The put in step 4 happens in inet_csk_clone_lock(), before
-tcp_ca_openreq_child() runs.
-Patch 2 writes icsk_ca_initialized and icsk_ca_priv only.
-It doesn't get or put icsk_ca_ops.
-Steps 1-6 are the same with and without patch 2.
-So [2] is needed on its own. Patch 2 still doesn't depend on it.
-
-Pls drop the "Backport prereq" note from patch 2 when you resend.
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
