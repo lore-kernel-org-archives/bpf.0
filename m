@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796444272;
-	b=4kdWenQY2IDOk/u/cgt/1OQ8pjhdG7GQdP/+jyG6F5+BYQP7ZO+yQYi313jv9oQbeJ1U
-	 8gAopAMjZmC86yrcCL1oqq3chyq+NuqvJ6hWwyz54hc56R+ChNf1P4gTW4otIw35/4tuo
-	 PP68uE+/xIZcy2oenFnMipDBXN6WH5C74/sR7ycL5POGgfgRLJi8XXV5+mVDGYLyHo0Kz
-	 vUHW+D/nXZLpzCon0M9hL7U65c4IMmr5csqFXD2EUBJK3ZU1MJfP7e6sXrR4REhnxhz7d
-	 XBRvOFjEOnwKQi4Z66brxwQkmOwq89PzGd2KoU3rvH9PWHAh7Kgxs3yU1PTBd+hQSsA==
+	t=1796444312;
+	b=ABGWlbJiGGrvvJIEonvAZ1ukbDX5nS7XXsNQ9PsB2qopLkrRMjmP4nX+NXuxScMn09Uu
+	 IV/o8CF55egw1c29Zl1MLUis7ZB5O7GMwTuWIljfMSdWW+1mvy5nH3UWzYw3y+ynX5gm2
+	 ALqX53piE1vVLGqGD+1kj/T8lKTMcWeO6HBwAiOJ+/R9RF7ZuhYtI6EUcRzprXG9fLp3z
+	 /mu5kZogEhQTNYo4gVDSgPnlvQ9nsNU6q/EnmFR5l3Oh4sEeJsTFifKt9yevXwGnA2FpT
+	 rlPmRNXiG1tNGAfsqT6x33KTmiz8brkBA0VZwm1Jc18aUV02MFt8iJtW/n7leCTzmHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796444272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796444312;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=kwvCI6flBY0lXTN1VSAMe8/WrHIoeXquU0TzFb5yi8Y=;
-	b=3COikmtwTth7Pkc77ZUe6KTqWN2/PAZvPq0mpYpKV9nQgtKSOkaUsQHjvBzCZXiKTCl8
-	 oxUDBgqlmPb9ann5goLI8EhXceWbvWHw9TbM/yBUkkPsHu/cLEcZGkuUKbVbIdHobapaJ
-	 MqYDKZ50uyuA8k6g0NqWTvD++6EkpPRzAO6roRuCnpX/tAodwHmq7PGo3/osoPyQQfYIt
-	 fISV5DcTvX/3zJoFCMJWwh5VZkFEVppshtWb3+jZ3vwvQrWMkLHcbJd7W8WHUygx7SHWy
-	 AsmnXOE/MBHEjUz8p65C46uPewSOsQAMZaDnDYMmO00lq2LsjlS4bMe6sQ7FeNp8jlA==
+	bh=K65H86JEL62wDsGFLZXY9ZiKoeN2/lKAoBwB1blKbUY=;
+	b=0pxEBNuYAQY7f6ZNbniefbz5k/XdEoc6DRqCsWDVqKb3vH3n8paibz5pu7rTvigTAgHa
+	 LKKBD4hqzEXYWPO/eParbUQVpvxUywj7YTcZ/xk7gI99VvNCfkXs9fT+LUoAji2fEWULO
+	 oAk776xoPzjn974rvgZRWbgUmvBwA1KP34UvbHEp77jtChC1Qf97hWWHdpWxOebk1zj4f
+	 sh6rXdmJKs+WvGzM3WWDd0VabJQe7Q66x1P8zwypYTlS1oF6cRQg/jiJfX0nITAuQeq1d
+	 JLJT5qBxLqXzUUeFh6CAvXBAe41LPbHO67rW36EFl/B4z7pdQIdIpVOk5E5u0ftoCmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HE5EfmTL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrfKfZsG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CDE3606A32F;
-	Sat,  5 Dec 2026 04:17:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D23D2606A322
+	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 04:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HE5EfmTL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CC4F1F0092B;
-	Sat,  5 Dec 2026 04:17:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrfKfZsG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 499FB1F0092B;
+	Sat,  5 Dec 2026 04:18:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796444271;
-	bh=kwvCI6flBY0lXTN1VSAMe8/WrHIoeXquU0TzFb5yi8Y=;
+	s=k20260515; t=1796444312;
+	bh=K65H86JEL62wDsGFLZXY9ZiKoeN2/lKAoBwB1blKbUY=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=HE5EfmTLKOWCz7LIWGBLG+PbR9KUmuhn0I7++vlzEtKkQgkiozBiMuFWWXBRVOvsA
-	 Nbc5inmSAZl97QP8YakP15D7BTcdYgJ7LnhAj4zhKSeDmAiAruzcqf/wNl8+4Zz4Ay
-	 JBM4/oaafFeYzBziojKAhjY7szEQTQrXLbS1bkoquTi4GzPkcMa90LI5PY24PRO7zX
-	 VgK8BuR4JxtzxSouI0gN7DSYJxwulPtN5LVOR0vt+cI6EvRRWhI/e0lhLauGV7aQ0z
-	 N2b3wGyqkJ2kkxqwFq2OXRHvPh34+f3A3rrKoIvrz4r5OQli1Bb9AeKime8hqlGstH
-	 OgSGfU67/sf1Q==
-Content-Type: multipart/mixed; boundary="===============4011792300157996071=="
+	b=BrfKfZsG7RFSHM6woc6Q0unMEl0Dn8wqWrzQJ2BILZto7FKkRodSSTNU+8It3e1ol
+	 oKMYXe2XNILESQkpw1mGq8+oORMErKq9Zw9oN0mqtQ6rdilzVoIIsklSNGxX/7k3UZ
+	 +6E4paIl8u+zUmnFyDZvoAHHbvreXE2ZYTtie2luHYbafGpywSEtbYrq0Y7dak7IwV
+	 IY/HVeVsWgVpmzD8+7UzlQ0xQd7aSU4iJO5jg151s1o4WI8peotL/4NaAPe9pHnex1
+	 rCwFKp1lyxYiy57eUScY8ubNl2rsX8dJPn1bULTOiogNGlDihEmkhRjMSrw3WmVgzs
+	 IQvYtLb9jpYAw==
+Content-Type: multipart/mixed; boundary="===============1398556046230446424=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,65 +49,53 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <6a55c0f79ed188a3985b11f045ec7ca42736572ebea2162ff840a903d4d20fbc@mail.kernel.org>
-In-Reply-To: <20261205032633.1702772-19-jarkko@kernel.org>
-References: <20261205032633.1702772-19-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v10 18/28] fork: Support CLONE_INTO_RUN in clone3()
+Message-Id: <55534aab688fb760eb456827536c9fe6c0f6d95f4b7c9aded91550070f169254@mail.kernel.org>
+In-Reply-To: <20261205033801.1046411-6-alexei.starovoitov@gmail.com>
+References: <20261205033801.1046411-6-alexei.starovoitov@gmail.com>
+Subject: Re: [PATCH bpf-next 5/7] bpf, arm64: Keep the state of may_goto in x24
 From: bot+bpf-ci@kernel.org
-To: jarkko@kernel.org,fsdevel@vger.kernel.org
-Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
- a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sat,  5 Dec 2026 04:17:45 +0000 (UTC)
+To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
+Cc: daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Sat,  5 Dec 2026 04:18:31 +0000 (UTC)
 
---===============4011792300157996071==
+--===============1398556046230446424==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> fork: Support CLONE_INTO_RUN in clone3()
+> bpf, arm64: Keep the state of may_goto in x24
 
-TL;DR: Design/cleanup question, not a bug: new pid_ns_is_adding() in fork.c
-duplicates runfd_pidns_alive() and the loop in alloc_pid(), differing in
-READ_ONCE() and init_pid_ns handling. Could they share one helper?
+TL;DR: Nit only: call_needs_may_goto_fill() in the arm64 JIT appears identical
+to the x86 helper from the previous patch; could it move to
+include/linux/filter.h and be shared?
 
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
+> diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
+> --- a/arch/arm64/net/bpf_jit_comp.c
+> +++ b/arch/arm64/net/bpf_jit_comp.c
 
 [ ... ]
 
-> @@ -2019,6 +2035,17 @@ static bool need_futex_hash_allocate_default(u64 clone_flags)
->  	return clone_flags & CLONE_VM;
->  }
->  
-> +static bool pid_ns_is_adding(const struct pid *pid)
+> +static bool call_needs_may_goto_fill(const struct bpf_prog *prog, const struct bpf_insn *call)
 > +{
-> +	int i;
-> +
-> +	for (i = pid->level; i >= 0; i--) {
-> +		if (unlikely(!(pid->numbers[i].ns->pid_allocated & PIDNS_ADDING)))
-> +			return false;
-> +	}
-> +	return true;
+> +	return call > prog->insnsi && insn_is_may_goto_mov(call - 1) &&
+> +	       call[-1].off == BPF_MAY_GOTO_SPILL_CALL;
 > +}
-> +
 
-This isn't a bug, but this helper answers the same question as
-runfd_pidns_alive() in kernel/runfd.c, which walks pid_ns->parent using
-READ_ONCE() and stops before init_pid_ns.  alloc_pid() in kernel/pid.c also
-has an open-coded copy of the same loop:
+This isn't a bug, but is call_needs_may_goto_fill() identical to the helper
+of the same name added to arch/x86/net/bpf_jit_comp.c by the previous patch?
 
-    for (upid = pid->numbers + ns->level; upid >= pid->numbers; --upid)
-        if (unlikely(!(upid->ns->pid_allocated & PIDNS_ADDING)))
+It only tests generic BPF insns against the BPF_MAY_GOTO_SPILL_CALL contract
+documented in include/linux/filter.h, and the neighbouring predicates for that
+contract, insn_is_may_goto_mov() and insn_is_jit_may_goto(), already live there
+as static inlines.
 
-Could these share one helper in kernel/pid.c or pid_namespace.h?  Or is
-there a reason they differ in READ_ONCE() use and in whether init_pid_ns is
-checked?
+Could it go into include/linux/filter.h next to insn_is_may_goto_mov(), so the
+x86 and arm64 JITs share one definition?
 
 
 ---
 AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47474652355
---===============4011792300157996071==--
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47475675368
+--===============1398556046230446424==--
