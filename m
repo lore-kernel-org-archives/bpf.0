@@ -1,62 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796493416;
-	b=F8/Bnz1Fz+RhMnTnsyEY4gPO6FEwOne9/WEz4LNHzlhEQ9jY3KTzPzOObw0nA3imdiUZ
-	 9xii4XOVHo2tXMS4uBDkVVM+XN0pXoSDsL7rnB+hq/V94Y7IE84wCeuUjrxoFIBaoE0ov
-	 /wwkJOnZYXmDA1mfG9cBxUEuCqN44WDrwehd5ogqusoLmQZc8h303PvdkHfcHS7Zi1j9K
-	 ISmh1NCnT+B+mh8E9DSprn/LxwGGrCUOxiZHjGeXBEM9LxjxJzKdQzxdRlk+nMIHgE57r
-	 IzCIJ1HQj7kGfLU+zRh89Q/I7dgC9cRnJmF6alQ6b8hpdvjznB42kFpcQsFzAyADqcA==
+	t=1796494646;
+	b=LFTPbRh4cp8xoNTOaiohmOYIl17Rv/8sKMQYoUTi9miRRy6AAOKMqO18pXigxFrANicE
+	 6IDJVF2jK82n/WalhJg3lM80QTgHg/I0oBfO8E/zML2Lq2M7dq6aBxfh1U+lH8BBCrHOH
+	 i4LQnOrYWkS8MhhI/o4cqG/Yee+brdqQbdFRq3DMxpyjWlHuaZodn6L3rmtrzFDjQ5BK5
+	 sbJnP5dNVJ1ZSU7Ob68K/l8PCQFwT/dmobxNNl63CdvCSghh1dwnK5ykK8KPkB5L2Oxjv
+	 QcxCm7Dj3deQM98666V1LsfjeyRFuJbQ457xfzpwbPkSCEEQQDqp5IanwmzsRigLRjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796493416;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=nskHDU2scUaAt6Sfj0IENG3/71KW3bCO/ZK1sI1yU1j5lUPYmvGSqj2bDdJnv4amVF2A
-	 XBf7M7u7XcbRd4l0OLCA4boMV4+qgzYVqDn+79S8DK8GGa9+rTGmGALM3IS6fIHH9TQ3z
-	 CSXVwyC1nxjAWeuBdwAFZKRJHFo1I6nmTnCv6wQNthaZS/w92OMMZ2OjSIp/ISub5LXA8
-	 vBC0uLfQA1nUFSWHWQfhaxChg4pFXQ4XJmFvKdRmCzs6o8xv/66qKbE1e6PVK0+Anp4X7
-	 kJMfBEqi01Ek8GM2Ez92toy5vYAl9zjihoQS16MivDHJiBzHJ5K8k/hJ4i2uov978fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796494646;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=b46Nu2LpA+i4SN0yvmDZrPnLQRKkeD6BfmAr3UkHCF4=;
+	b=YZqA6wDnW1WpSxDC1NUfpCJYz95NrDMY00K6tsc1miQOe0cqB8LGDnW0N4IWAfKHjmaS
+	 KJ1laLjUhRoL5TKGlKXDb8cRkZ34HRK9NUaAq+lT8dal7frfAzRLeuku/n1XsYoSF+hq7
+	 ebIvodTSwahRLiygpaECfEglnz2pNuF4K/CiW4VrE7yQ0tIl8Lhwicd4QZvxaRWehPHwc
+	 gOR5urFSK7mkjYqGdxyiiYwC6SWWgxP/G2at/ms4oQTos2/UFj+GHznQav4/lrvIN276t
+	 tHLD3VTRJnqKxfuDLqUzKBjQm5kzK4aBJh4AbZXh/Jkrnr5Gzf4Hbcp1QcNu8iLODvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwmHLx5k;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vqx1iIe8;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2793606A31F;
-	Sat,  5 Dec 2026 17:56:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D5E606A332
+	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 18:17:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D5E606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwmHLx5k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6D641F0092B;
-	Sat,  5 Dec 2026 17:56:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796493415;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IwmHLx5k0FNE3I9UOoJ3TaPJEaTDfoC0Codm/RuDwDJrLD+7NI74w+LtkQ2akph7b
-	 yVdjOcCXpHpGqY7QDt202Da4PXypqi3IvJ+uJkuxsFAWkoTY7hfacBI75TRbK654DR
-	 /Mt/w5zgjdvJ2G6omwaWipIVhC3BdaoCsH8dlgllIAB1XYfWvn4GUgwJw9/1mAqDCQ
-	 hQiyooKIntxBCoNT1E+k9w7qndZRjg7TmxU0ggJ2sm+ObTYY06QC6xxVtJiAmJ6GBG
-	 XQ6uUUkyQaSxG6ECpI8nSu898tvsvtJTRjcP2E8ntkWc4+Il1OxXTdJaCxwWv2vUmS
-	 sCYx5q51qRUkw==
-From: netdev-bot+sinfo@kernel.org
-To: Jamal Hadi Salim <jhs@mojatatu.com>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Willem de Bruijn <willemb@google.com>, bpf@vger.kernel.org,
- Alexei Starovoitov <ast@kernel.org>, Jiri Pirko <jiri@resnulli.us>,
- Victor Nogueira <victor@mojatatu.com>
-Subject: Re: [PATCH net-next v2] net: neighbour: skip the stale dst lookup for
- a redirected skb
-Date: Sat, 05 Dec 2026 17:56:54 +0000
-Message-ID: <179649341442.3305.5323220470036877508@kernel.org>
-In-Reply-To: <CORE-J9UK.v2.r0.20261205124820-1@mojatatu.com>
-References: <CORE-J9UK.v2.r0.20261205124820-1@mojatatu.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vqx1iIe8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796494644;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b46Nu2LpA+i4SN0yvmDZrPnLQRKkeD6BfmAr3UkHCF4=;
+	b=Vqx1iIe8G8Mla9uQh3ntM0ri5+YNeuuI0PTKIfeJLfE4dGTNfMa0Wcj3wVwv8oEtANxl3p
+	rZB8+sjFG0nQZjgagrPdINOeCKMJQhwN6WqzgFV9aUmKy27MzawxZDMS91OpKq/ffAGIxB
+	oAUEAIkHUmfoNvZtTLKOIrcIOsGHRpE=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-593-eJr1IYbSM8W53RaiaHyHsA-1; Sat,
+ 5 Dec 2026 18:17:17 +0000
+X-MC-Unique: eJr1IYbSM8W53RaiaHyHsA-1
+X-Mimecast-MFC-AGG-ID: eJr1IYbSM8W53RaiaHyHsA_1796494633
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1D8D6180055B;
+	Sat,  5 Dec 2026 18:17:11 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 271DDC1A;
+	Sat,  5 Dec 2026 18:17:01 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sat,  5 Dec 2026 19:17:10 +0100 (CET)
+Date: Sat, 5 Dec 2026 19:17:00 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>
+Cc: Nickolai Zeldovich <nickolai@csail.mit.edu>, brauner@kernel.org,
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
+	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH] change next_thread() to use list_next_entry_circular()
+Message-ID: <axRVHMxacbVWuY86@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <axQ02FJTsnV-P6jA@redhat.com>
+ <1796489438.1.353697.0@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -66,22 +91,29 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1796489438.1.353697.0@kernel.org>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-Hi!
+On 12/05, Chris Mason wrote:
+>
+> On Sat, Dec 5, 2026, at 10:59 AM, Oleg Nesterov wrote:
+> > TODO: we actually need an list_next_entry_circular_rcu() which we
+> > don't have yet.
+>
+> It looks like we don't need it if check_unsafe_exec() uses for_each_thread(),
+> like in patch 2 of my series.  With your change, everything else that calls
+> next_thread() holds siglock or tasklist_lock.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Yes (although I need to recheck just in case).
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+But OTOH, if we add a simpler _rcu variant we don't need to change
+check_unsafe_exec() ;)
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+And in general this makes more sense to me, this way
+for_other_threads/next_thread/while_each_thread can have other
+rcu-protected users.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Oleg.
+
