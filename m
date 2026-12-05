@@ -1,103 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796471159;
-	b=qwvt1T0LG1BzYWyOraKh7VfNa1K0lFAL/SPQa6qaPVM40wEPQ6hJwzHD+LX808A4kFkF
-	 VvdGB26zdIJCY6uVkxXzwP3UYviJQZVnE/tZviaiaK/1APZGWHbwTQvV3dNoojpJtowmy
-	 jTJjH3dNBiegnmOwvyfFkU1nSmuNeAZ4ilYuI7piUQHvEeuNmo0pdgWIuns6ZamSKtSJn
-	 ReRDJMltVFDP5GeGSaqbQ+wMPaHcESgOS1vb1RVTpHWxaKqU/NUYTuFsyXcvHUFdLfDCd
-	 OTRxDv9pnga7xGF5tf9re3H3yfoyQov814XtkfgHq9venDKPfDgWx1RrbddkK/RiRmg==
+	t=1796471323;
+	b=b0ilO+U8GV1F9atfltbI1lmzuspvSwR7MqVK8dopNjm05MupByB3U9sE1yVsIYcEkUx7
+	 JUjyWMZL3oOWXD4glweGMuKX1/OQ7DfQp9K1Fa/Ou9+tmP7JGwPd7o7DOuVhLjOcKtGjU
+	 7i2j77BCTjkVH7/71lsGwsZf3p3Fun7E5WgUY7RVDaRADmm1PABZwcdyb3A70IZHoTJPf
+	 tdCg+ihYijb6+R31FrNGB5eoPPIWRom7Avl2cuyywriZy/qa+isS5b/JP4Jtn/aVbGdoe
+	 bwTJV1sJ6U4dW7nVjrEzq4BabS32i+rf3yyU6SidTtpjuKR+IKmn5VERUcNiRHwss9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796471159;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eDsT/jA62Q47cN8PeDZl/ZZ5NSnrh7hFw280o/Fj0Bg=;
-	b=t+YF9pe/93ZwFKJIZjXOowFDMHxxlWUB8rjEoR58aOMN4HFkGxLrlALsfU4hOlEBqxyJ
-	 +TAzInue/lAws7EUpW86drtTmJZ/fRs3wXiPMIBmfp3V/BWpK7LLLUpfxSH+gUAThn4Bw
-	 8KlubDhMtTgh6HxQleJBsj7LOh7++zSDhrAxmmS1b9oeCHJn22zHZE4+2nLxwOq4jbthO
-	 g1ujXHCzaAXyGMTneszQ9f2wsWV2XMLzNhh0mv3gGZBVjtElJlB9f+T4y5xnSRACRCZoQ
-	 dqHbqv4La+CWLPVKZ9kQeM53BrN7192hrIEOnu2nts8JrFnlAmGbarNRMke3w/gPVfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796471323;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=XiEEZBU43t62vcE91luiVW3iuG0oBaEFkPZ6ESIuXjU=;
+	b=Z2zsmjCSil+lw0CRLFrqlsezYWk+U1xnCk9Yu1k5fYMFHaucxlHC5z/tDsKlzLLysusW
+	 lG9py5A9clLMQXNsAmouSgQD42GTxg5zmayUF0mENSoq62LITSOy52YH9O9Lc8TP9cIZi
+	 0vSAUBJiu3G6NiiHt6fPjCB8XN/RWCynCPZDF/b0I5FkNMsL5YZI5ExMH8drqBZwD3h6c
+	 bWTJjW7xmbnIO0uh8kiATPuXwWDELbRSkUqdgIF4CrWx1DoYV0i0iq3RQvABGIwa8vZ/b
+	 qOZL2IyM0eHj6jWcU08oEudkvNSyH3QOwJBGmb8ahbQ0ImkQtOgmNkhh10+tlDk8Dbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BfxKf25v;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZVFqDWl7;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ITS5JT19;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B68FA606A322
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 11:45:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B68FA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 195A8606A322
+	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 11:48:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 195A8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BfxKf25v
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so1005761f8f.3
-        for <bpf@vger.kernel.org>; Sat, 05 Dec 2026 03:45:58 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZVFqDWl7;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ITS5JT19
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B596Aw3427135
+	for <bpf@vger.kernel.org>; Sat, 5 Dec 2026 11:48:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=XiEEZBU43t62vcE91luiVW3i
+	uG0oBaEFkPZ6ESIuXjU=; b=ZVFqDWl7cLJTVonNs9qpDWDwAtqzkxLK/iVl0YzQ
+	FtHryKxAaM8ovj4PccyjHcMO+ayAkcMG8uFNoMWANJYtuBUCh/1GQaWpflRpZBmq
+	1A3q5d8ZlpBELpnB46zLVwadk48CH54oz1w6I9mXtTphnGnCRMTKRSatiqo6ytFT
+	l5uFxoM4YHRwAV7T4KGmyXSyrY5zzTfya6rgLx55IB/voWZhQrlSzIiAVFdmFRZE
+	QW6OEsOiQDUahjLORwsXm6ltz/AfBNjWx7/ZriWCeHrkNE+C7Yydj/ax0h6VwS3l
+	F1AZWEWGP6Uzg2gu05cF08ZyRunb74EwnRV69Y6B832PHg==
+Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbw88sbe-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <bpf@vger.kernel.org>; Sat, 05 Dec 2026 11:48:35 +0000 (GMT)
+Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5f02370d352so291244e0c.2
+        for <bpf@vger.kernel.org>; Sat, 05 Dec 2026 03:48:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796471157; x=1797075957; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796471315; x=1797076115; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=eDsT/jA62Q47cN8PeDZl/ZZ5NSnrh7hFw280o/Fj0Bg=;
-        b=BfxKf25vtwB0U5aT96OgZmPY6O6twRiscv/1L2eVBWM0q2I0VOBqP0LTXIKz5RWxIR
-         wUN8ShCZjTA0J82g/mXNvMkrCNd2vGkqsgat2XlMy/1pK78WRs11vL8yohzOTdDBreZA
-         a8Ct7jyAbZbkXj17PincWOFYI24VMSwo9qcs+Pw5sZBu5eIA6NBhDMBRof7uKUL/0/LX
-         XSr74JMCSxIsn9fkySCCaWwMXDbt7S1DCWx3RcDhkdpSPW87klFK9SHSqIewzWY5BxSG
-         ihN8LhV9vxxf2VvqxAJ2EHWhobnyQ4G7seUCYnMxPVdFclGKR18av6NQNc7eNU9uN4wI
-         01UA==
+        bh=XiEEZBU43t62vcE91luiVW3iuG0oBaEFkPZ6ESIuXjU=;
+        b=ITS5JT198xijzaQf+IEDjoi3CEDPeXchhH1sqEg6OFWwuWNhyytcIpYUYy5UfdVNtW
+         bs0KnKGKsBK5uN+Nk6rpHTEf7op7f8TNZkfgdD591SP7UMsevgL+3SRDWhnzR0aRu44C
+         G2vP3ybeiczOWeF5dqugO/Lr8oGdR4DPr9aNQ48Sdad6n57zX2musaq0PT43EUH2hwVv
+         sHN+mbfG/Ci/7COchPfuK9xx51nLldTuRXfJipKrVnOic15hCp+6RQBnw2ifPkrFvFST
+         9EE1/VGgbAThu9e95tXCZBV5nDTRjeL7jd2Zcxs3XCJGGywzuopwBdSyOtKxdyNL1gIH
+         Rf9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796471157; x=1797075957;
+        d=1e100.net; s=20260707; t=1796471315; x=1797076115;
         h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eDsT/jA62Q47cN8PeDZl/ZZ5NSnrh7hFw280o/Fj0Bg=;
-        b=KDbYdmzAjM6aR75eOFG7+yxksHv1TCx6R9+CXtUVyg7xyl6JmjGbh5URUiGvUmRrVK
-         FNuhzEROIHQoa5TJSILj4ccm65GOK88zPzuM89Bqf7nS4TZJVor7/uxucuSr4k8s2F5c
-         sy5mvivpbsP07EgrpUqc+1xv7arssKynsOzTwGCTkV+KCHksQyUra00jOKbJK+u129l/
-         eu3g2qUk8QKNJCNWAEFcgqEc0njt8+ZLvKVt3YxXb8bKxaJkzJXIulOpr/Bg2hJ1H+qq
-         2pXOpO3vtBjBknOdsAh/akk0VinI0nFz5SwFQGREppSZDow+0Qbz1zWB4H4TqKBeBpe9
-         c9qA==
-X-Gm-Message-State: AB4q+uFogrIQzFwkJUUang/pV+GOvVs8ckk0KcC+wfKgIPUSK75/LueM
-	qUw7ky7VFvsQCxg4Bu64OKy497i97Kn1LCTZVOI3AT8GsdywWAJXsK+x
-X-Gm-Gg: AZFdTZeOKBCed4cZvtrPEpN4ru0v/JaT0T7N8e/YbjHkRkaFxsuyCHjI2R2dF6HaAYS
-	kol41UX30x/ZSHWByKYE19bdZChYNYBr48Xdm4Cu3exnKU8CLiguh2CaxXsWXF1WbGyKR3tmsz5
-	L/mTLefyWa//UJ33yq1i/BQwyt92seVsj+jPtrEbyKXgVXxvXaAX86YpmZeBb6joc1Lbw+uAJK1
-	EVASlapL6Tw4PA9OEw8hFFeI7KQXPFshDtJL3MgFVSzpp6Lduw4c0T2hydQq7+BZ9niBWH1LV9N
-	XLuwHQpveMNa7jjp6rMzGz/zrUaeUKzYkheW32YwAcpXtGMGdmm/GgPyZfcOBg24aBusXxNYdLq
-	a09aisLhrDag+h2fyXl9KLw747i6pklRK7UsCliw4gmtJc2HTNikSF/iVgU5tZrsh+9xNJfhn5T
-	qrRjx6QEA9JS5JZ1nIY7b7tqaSsY7cIZTbLY6syn0kbOAlYlmxzg2y1v851TsX36g162tSeI+MM
-	nifknD1bH8MSdBmF0CQzw3yYH3iRjyR9gS4lGzId2dv9KqQ4XsOYz5YmoAQ5eU7Ejglx+cFztCu
-	RvdpqD6Ado/mg93zaqmYLA==
-X-Received: by 2002:a05:6000:4501:b0:4b4:2ce4:6dc1 with SMTP id ffacd0b85a97d-4d1ea4b3fb9mr7549283f8f.44.1796471156930;
-        Sat, 05 Dec 2026 03:45:56 -0800 (PST)
-Received: from krava ([2a02:8308:a00c:e200::25dc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e0b0c8csm10419898f8f.2.2026.12.05.03.45.55
+        bh=XiEEZBU43t62vcE91luiVW3iuG0oBaEFkPZ6ESIuXjU=;
+        b=lUE0URQUdpULNox9TU1tNz3cMGDZiBDRvtkTsSN26Odq5wTzkFWw/1d7fG9eBGUFiT
+         MCfJZcFt50MXFNccAZpB8YniiVocnjsitZs0/DLX8IW3SbrrqmIe3NdzvTpxxEH0FVB8
+         1tCcKzzVhRI2ZEVFkhpCbfZ5+Mqmy8RM6vysvPQkgGiw2UgADs3QcHiv5QArkCjfzGNv
+         dVLEIudisZmy5zHNAsJ5RtsldzQNpOR3gwhbS51r5+RcDhfnmhLR9Y+nnnx5EyPOrRgi
+         qXXb2jI0emGosr41JSPf12TX5KnjPbdnya81JGlGe5+/dPmzc7Cuj0VPDHotxxLWpst8
+         bvCQ==
+X-Forwarded-Encrypted: i=1; AL+hErG+/XK4rW4DL4pcVNLjYESW4CxQt9uzXUDWoMCOyaU8xBYKgvEN6uBNP140G3HFyBz9zQw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHeDu1+ydr2mDTlNgc1C1AMWoHZbIrkK+z/iN2Z7xd31eb9ZQ6G
+	umzjNN1xXQeBWo+YQ4fcbQ5Uh1m7RLwP2op2lHcm4Zw5kT3QrnZUCBbk4L+tKlr5k7h46E3Rmsu
+	zzSR/Lb9Ha4eG74j9hVAixxF+Nzfi4N2lmVbur2faMTsR0DUOcKxlY24=
+X-Gm-Gg: AZFdTZe8pBQ3sCQRRg0hueEqGoCmJNzl88XI+pZIidl04cq8kiWaTtQiKpr05ZZrDuQ
+	xbp3d9u2qR8z8sP367Wg4MnuKzKVr07qODhDIeqkBWLBl4M/7fDXUBh5RAndvimWb6+prfvkm2K
+	VTkYLrTCgtYoaDVMmKAlcmw/WjG25c/APOjNYKz2Ccjcclc6ttfusj2fZWU0wcCviyWThjKEJtS
+	MMrFNHJHB5YGMP52FP5Dje4A5hNnscq5hSrDvZxOEacSOIUlKFVyJA0Gh5q/7a590KiQzTFyASE
+	460qg5Dg7tbsjXF9CUKaAr+CRmF+JCkTY90HogjQJ4DpudKB1kYzFIRgSbHa7ZDGiV1Cp320gMz
+	WZqurOhtbg/79NpoTCrw7i9AH4lqA78eZMakfhlkuGL3iR/8UHiCtMgL+KNOndA==
+X-Received: by 2002:a05:6102:3ec9:b0:7d0:6db8:dc43 with SMTP id ada2fe7eead31-7daec867f55mr4151903137.24.1796471314618;
+        Sat, 05 Dec 2026 03:48:34 -0800 (PST)
+X-Received: by 2002:a05:6102:3ec9:b0:7d0:6db8:dc43 with SMTP id ada2fe7eead31-7daec867f55mr4151882137.24.1796471313953;
+        Sat, 05 Dec 2026 03:48:33 -0800 (PST)
+Received: from localhost ([130.25.105.85])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm11474884f8f.35.2026.12.05.03.48.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 03:45:56 -0800 (PST)
-From: Jiri Olsa <olsajiri@gmail.com>
-X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
-Date: Sat, 5 Dec 2026 12:45:53 +0100
-To: Anton Protopopov <a.s.protopopov@gmail.com>
-Cc: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Viktor Malik <vmalik@redhat.com>
-Subject: Re: [PATCH v2 bpf-next 3/4] libbpf: Look up the functions of a
- module first
-Message-ID: <axP5cT1OKBxMTb5x@krava>
-References: <20261204154705.1411391-1-a.s.protopopov@gmail.com>
- <20261204154705.1411391-4-a.s.protopopov@gmail.com>
+        Sat, 05 Dec 2026 03:48:32 -0800 (PST)
+Date: Sat, 5 Dec 2026 12:48:31 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+        ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+        john.fastabend@gmail.com, sdf@fomichev.me, Jose.Abreu@synopsys.com,
+        boon.leong.ong@intel.com, horms@kernel.org, andrii@kernel.org,
+        eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
+        song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
+        emil@etsalapatis.com, ihor.solodrai@linux.dev,
+        matthew.gerlach@altera.com, boon.khai.ng@altera.com,
+        linux@armlinux.org.uk, willemb@google.com, netdev@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org,
+        nb@tipi-net.de
+Subject: Re: [PATCH net-next v14 2/5] net: stmmac: remove software VLAN tag
+ stripping
+Message-ID: <axP6DyBA-92gZtO9@lore-desk>
+References: <20261204-stmmac-rx-mb-v14-2-5506796fd39e@oss.qualcomm.com>
+ <179646788129.3146.10432733850677593398@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -107,150 +131,163 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="77XUscDjRDU+qUOK"
 Content-Disposition: inline
-In-Reply-To: <20261204154705.1411391-4-a.s.protopopov@gmail.com>
+In-Reply-To: <179646788129.3146.10432733850677593398@kernel.org>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA0NiBTYWx0ZWRfX7Es5AHRziIkO
+ AbEGsjRrNG+WtvzHLj5sugCF1rh+kj5FCi6k1Q8xBzeFNB1cCnemxT9cq30ZddIWCPMnEVh9EVt
+ hzajWQVCkS9PZneTRzDd6UJvGrNLs+k=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA0NiBTYWx0ZWRfXwdINXZxyKT3L
+ zs8uUZ2MX8wB7B+bUcizjNn6MGQe2vIxx6AoVZ3/VvEPbXAnWsNrM5qM+rcTYwIttieqsEbR9U/
+ wK9647BMwTy7+ZFxwIY7Qg5pYKu+Lyjr0IY7TbZ27P6z9Zq0EXJ9pgBY2VcEmJ2kdJQVQIOC/9M
+ FhgJGDbvf6OV+ZoH9e0BpvxM27DFSWtiAKHvi0Zgn9h/78DI5XAWMxNMygW4uPvLf26oy268Qfh
+ jJ/7sHkLnAfW1MZ7pwPCLPeEkaoQ3TIXqI+NP4mCD6TLzusaQODZiCJ10B8107dFa5Sl1Bxyq0u
+ X6wAxienaoV61ofg0S4cEvVROikjAT319fVUxoFupGb9Lc5TUU/z8l/VDLzeBkTSmfVH7NVwBeP
+ Mch8NFVIKY6jY2tdmvjr94PrjWKM5svxUNCE76kHmZmDbrQd7epVwrgEPQoom6Fj+zj0OZbWbnY
+ Q5Qt+99rSiWRZnD7mng==
+X-Proofpoint-GUID: PEUfc8J-cjTsD-HjNQ2Z02-JgE8xZeJB
+X-Authority-Analysis: v=2.4 cv=b7cncdGx c=1 sm=1 tr=0 ts=6b13fa13 cx=c_pps
+ a=+D9SDfe9YZWTjADjLiQY5g==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=9R54UkLUAAAA:8
+ a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=yYRB35bOVUg2bXbUDdYA:9 a=wPNLvfGTeEIA:10
+ a=JzKZBT1h1_UQ6mc5CisA:9 a=vmgOmaN-Xu0dpDh8OwbV:22 a=YTcpBFlVQWkNscrzJ_Dz:22
+X-Proofpoint-ORIG-GUID: PEUfc8J-cjTsD-HjNQ2Z02-JgE8xZeJB
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-05_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 impostorscore=0 malwarescore=0 adultscore=0
+ spamscore=0 bulkscore=0 clxscore=1015 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050046
 
-On Fri, Dec 04, 2026 at 03:47:02PM +0000, Anton Protopopov wrote:
-> For "mod:func" libbpf looks func up in the BTF of the module, and
-> that lookup searches the types of vmlinux first. If vmlinux has a
-> function of that name too, libbpf takes its ID, and the program
-> attaches to the module function with the vmlinux prototype. The
-> kernel now refuses this when the module has a function of its own of
-> that name. A glob of a tracing multi program for a module walks the
-> types of vmlinux too, and takes both IDs for such a name.
-> 
-> Look up the function of the module first, and take the one of
-> vmlinux only if the module has no function of that name. The dedup
-> of BTF merges a module function of the same prototype into the
-> vmlinux one, which is then the type of the module function.
+--77XUscDjRDU+qUOK
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-nice, as Alexei noted, this change is still needed because of the
-duplicate ids check in the multi link attach, one nit below
+On Dec 05, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =B7 High: 0 =B7 Medium: 1 =B7 Low: 0
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>=20
+> - [Medium] With this patch, the PHY is allowed to stop RXC in LPI on
+>   dwmac100/dwmac1000 and on DWXLGMAC builds that have no vlhash/vlins.
+>=20
+> --
+>=20
+> net: stmmac: remove software VLAN tag stripping
+>=20
+> This removes the software VLAN stripping fallback in stmmac_rx_vlan().
+> stmmac_has_ip_ethertype() is reworked so it still recognises IPv4/IPv6
+> behind a single in-payload C-tag on RX. NETIF_F_HW_VLAN_CTAG_RX and
+> NETIF_F_HW_VLAN_STAG_RX are now advertised only on cores that actually
+> provide hardware RX VLAN offload.
+>=20
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
+s/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > index b3524d46863da..c429cb9e1ccbe 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+>=20
+> [ ... ]
+>=20
+> > @@ -8282,15 +8255,15 @@ static int __stmmac_dvr_probe(struct device *de=
+vice,
+> >  	ndev->features |=3D ndev->hw_features | NETIF_F_HIGHDMA;
+> >  	ndev->watchdog_timeo =3D msecs_to_jiffies(watchdog);
+> >  #ifdef STMMAC_VLAN_TAG_USED
+> > -	/* Both mac100 and gmac support receive VLAN tag detection */
+> > -	ndev->features |=3D NETIF_F_HW_VLAN_CTAG_RX;
+> > -	if (priv->plat->core_type =3D=3D DWMAC_CORE_XGMAC)
+> > -		ndev->features |=3D NETIF_F_HW_VLAN_STAG_RX;
+> > -
+> > -	if (dwmac_is_xmac(priv->plat->core_type)) {
+> > +	if (stmmac_rx_8021q_offload(priv)) {
+> > +		ndev->features |=3D NETIF_F_HW_VLAN_CTAG_RX;
+> >  		ndev->hw_features |=3D NETIF_F_HW_VLAN_CTAG_RX;
+> >  		priv->hw->hw_vlan_en =3D true;
+> >  	}
+> > +
+> > +	if (stmmac_rx_8021ad_offload(priv))
+> > +		ndev->features |=3D NETIF_F_HW_VLAN_STAG_RX;
+> > +
+>=20
+> [Severity: Medium]
+> Can this change let the PHY stop RXC in LPI on cores where it never could
+> before, with CONFIG_VLAN_8021Q=3Dy?
+>=20
+> Before this patch, NETIF_F_HW_VLAN_CTAG_RX was set on every core. Now
+> dwmac100/dwmac1000 have no .vlan ops, and dwxlgmac2_vlan_ops has no
+> .rx_hw_vlan. On those cores without vlhash/vlins, NETIF_F_VLAN_FEATURES
+> is therefore empty by the time stmmac_phylink_setup() runs:
+>=20
+> stmmac_phylink_setup() {
+>     ...
+> 	if (!(priv->plat->flags & STMMAC_FLAG_RX_CLK_RUNS_IN_LPI) &&
+> 	    !(priv->dev->features & NETIF_F_VLAN_FEATURES))
+> 		config->eee_rx_clk_stop_enable =3D true;
+>     ...
+> }
+>=20
+> Because of that, RX clock stop is now on by default for dwmac1000 with EEE
+> and for DWXLGMAC without vlhash/vlins.
+>=20
+> stmmac_set_rx_mode() still writes the MAC address, hash and frame filter
+> registers through stmmac_set_filter() with BH disabled. It does not call
+> phylink_rx_clk_stop_block():
+>=20
+>  *  FIXME: This may need RXC to be running, but it may be called with BH
+>  *  disabled, which means we can't call phylink_rx_clk_stop*().
+>  */
+> static void stmmac_set_rx_mode(struct net_device *dev)
+>=20
+> If a multicast join, unicast address change or promisc toggle arrives
+> while the link is idle in LPI and RXC is stopped, can the hardware filter
+> end up out of sync with the software lists? One example is a missed IPv6
+> solicited-node multicast address, which would break ND until the next
+> set_rx_mode call.
+>=20
+> The commit message acknowledges this window and says a dedicated
+> follow-up will fix it. That follow-up does not seem to be part of this
+> series. At the last commit of the series ("net: stmmac: rework stmmac_rx
+> to support XDP rx multi-buff"), stmmac_phylink_setup() still uses the
+> same NETIF_F_VLAN_FEATURES gate.
+>=20
+> The patch also carries "Fixes: 534df0c1724b", so stable could pick it up
+> without the decoupling change. Could eee_rx_clk_stop_enable be decoupled
+> from NETIF_F_VLAN_FEATURES before this patch, or in the same series?
 
-Acked-by: Jiri Olsa <jolsa@kernel.org>
+As previously pointed out this issue is not introduced by this patch
+(CONFIG_VLAN_8021Q=3Dn) so I think it should be fixed with a dedicated patc=
+h.
 
-thanks,
-jirka
+Regards,
+Lorenzo
 
+>=20
+> --=20
+> Sashiko AI review =B7 https://netdev-ai.bots.linux.dev/sashiko/#/patchset=
+/20261204-stmmac-rx-mb-v14-0-5506796fd39e%40oss.qualcomm.com
 
-> 
-> Fixes: 8f8a024272f3 ("libbpf: support "module: Function" syntax for tracing programs")
-> Fixes: f2aa370dfe57 ("libbpf: Add support to create tracing multi link")
-> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
-> ---
->  tools/lib/bpf/libbpf.c | 75 ++++++++++++++++++++++++++++--------------
->  1 file changed, 51 insertions(+), 24 deletions(-)
-> 
-> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-> index 8ed4786e0e51..72330598a0f8 100644
-> --- a/tools/lib/bpf/libbpf.c
-> +++ b/tools/lib/bpf/libbpf.c
-> @@ -11869,7 +11869,14 @@ static int find_btf_by_prefix_kind(const struct btf *btf, const char *prefix,
->  	 */
->  	if (ret < 0 || ret >= sizeof(btf_type_name))
->  		return -ENAMETOOLONG;
-> -	return btf__find_by_name_kind(btf, btf_type_name, kind);
-> +	/*
-> +	 * A function of a module first, then the one of vmlinux, which the
-> +	 * dedup of BTF merges a module function of the same prototype into
-> +	 */
-> +	ret = btf__find_by_name_kind_own(btf, btf_type_name, kind);
-> +	if (ret > 0 || !btf__base_btf(btf))
-> +		return ret;
-> +	return btf__find_by_name_kind(btf__base_btf(btf), btf_type_name, kind);
->  }
->  
->  static inline int find_attach_btf_id(struct btf *btf, const char *name,
-> @@ -13887,40 +13894,60 @@ bool btf_type_is_traceable_func(const struct btf *btf, const struct btf_type *t)
->  	return true;
->  }
->  
-> +static int add_func_id_by_glob(const struct btf *btf, __u32 type_id, const char *pattern,
-> +			       bool skip_own, __u32 **ids, size_t *cap, size_t *cnt)
-> +{
-> +	const struct btf_type *t = btf__type_by_id(btf, type_id);
-> +	const char *name;
-> +
-> +	if (btf_kind(t) != BTF_KIND_FUNC)
-> +		return 0;
-> +	name = btf__name_by_offset(btf, t->name_off);
-> +	if (!name || !glob_match(name, pattern))
-> +		return 0;
-> +	if (!btf_type_is_traceable_func(btf, t))
-> +		return 0;
-> +	if (skip_own && btf__find_by_name_kind_own(btf, name, BTF_KIND_FUNC) > 0)
-> +		return 0;
-> +
-> +	if (libbpf_ensure_mem((void **) ids, cap, sizeof(**ids), *cnt + 1))
-> +		return -ENOMEM;
-> +	(*ids)[(*cnt)++] = type_id;
-> +	return 0;
-> +}
-> +
->  static int
->  collect_btf_func_ids_by_glob(const struct btf *btf, const char *pattern, __u32 **ids)
->  {
-> -	__u32 type_id, nr_types = btf__type_cnt(btf);
-> +	const struct btf *base_btf = btf__base_btf(btf);
-> +	__u32 type_id, start_id, nr_types = btf__type_cnt(btf);
->  	size_t cap = 0, cnt = 0;
-> +	int err;
->  
->  	if (!pattern)
->  		return -EINVAL;
->  
-> -	for (type_id = 1; type_id < nr_types; type_id++) {
-> -		const struct btf_type *t = btf__type_by_id(btf, type_id);
-> -		const char *name;
-> -		int err;
-> -
-> -		if (btf_kind(t) != BTF_KIND_FUNC)
-> -			continue;
-> -		name = btf__name_by_offset(btf, t->name_off);
-> -		if (!name)
-> -			continue;
-> -
-> -		if (!glob_match(name, pattern))
-> -			continue;
-> -		if (!btf_type_is_traceable_func(btf, t))
-> -			continue;
-> -
-> -		err = libbpf_ensure_mem((void **) ids, &cap, sizeof(**ids), cnt + 1);
-> -		if (err) {
-> -			free(*ids);
-> -			return -ENOMEM;
-> -		}
-> -		(*ids)[cnt++] = type_id;
-> +	/*
-> +	 * The functions of a module first, then the ones of vmlinux, which the
-> +	 * dedup of BTF merges module functions of the same prototype into
-> +	 */
-> +	start_id = base_btf ? btf__type_cnt(base_btf) : 1;
-> +	for (type_id = start_id; type_id < nr_types; type_id++) {
-> +		err = add_func_id_by_glob(btf, type_id, pattern, false, ids, &cap, &cnt);
+--77XUscDjRDU+qUOK
+Content-Type: application/pgp-signature; name=signature.asc
 
-nit, add_func_id_by_glob fails only with -ENOMEM, so we can drop
-err and return -ENOMEM directly on the error path
+-----BEGIN PGP SIGNATURE-----
 
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxP6DwAKCRA6cBh0uS2t
+rA0lAQC3jtqrB74JSCSdl5H4Yyf/cV2apCHmY9VfJ7JHt4BsGQD/bd969MIZF3BM
++p6DXr+2a23eeHjeLjFKzxFc95IEaAU=
+=SJCx
+-----END PGP SIGNATURE-----
 
-> +		if (err)
-> +			goto err_out;
-> +	}
-> +	for (type_id = 1; type_id < start_id; type_id++) {
-> +		err = add_func_id_by_glob(btf, type_id, pattern, true, ids, &cap, &cnt);
-> +		if (err)
-> +			goto err_out;
->  	}
->  
->  	return cnt;
-> +
-> +err_out:
-> +	free(*ids);
-> +	return err;
->  }
->  
->  static int collect_func_ids_by_glob(const struct bpf_program *prog, const char *pattern, __u32 **ids)
-> -- 
-> 2.43.0
-> 
+--77XUscDjRDU+qUOK--
