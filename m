@@ -1,57 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796480490;
-	b=4TownTcMx4cGdDxABmsBI7nyz0qla4dPZhy4Kcl0aRMRrdU+sX1OjMQjOkxlw9Yw6n6F
-	 PORIkNzcS/6s2M/XhTICR1wGr8ze23nudLX1bfdT+8EFU6k3OmYjeqPtUCAVkunGDuj3n
-	 PaUN44/JcbvmxdDi/iunOgluRl9zFKQPK7CsdDbJRZVofPJbmozp6uptDF94ulMFnCPY5
-	 yALodWhNpGxgzn9N2qnH7KKpM+ugnzMr0FmO67ZhkUI8ja2fuUtV7RS9eqx/YyEl3+L94
-	 cUhP04eDoGPohkzBUCGmAxIiPkQYbTTnHtvbqiZoWP5+DATk26sq8Einru73nHnX+Rw==
+	t=1796480541;
+	b=Prpx04xoschhs7GN8uCbiT6DrZbj9mUIJVjB3cfE8pDTAuWuzf0Lag43unl/VD5GiC5Y
+	 zJjQ9FBZ6wa8QqiB0slfrX6sTLiCzCJmQhHRcPwQtDtXvL46k61rrDJp+qM7RAmTDUHpM
+	 wNt9CBoiob6IJ77o0VjCtwkxI0Zqz1LQ6LpURW8gAd8bkRGpT6ANi/t8tnY52WYuYgMM/
+	 Xn7+HeSroA85weIr9pgr4i9tzMk9ti7O3Mp/DjxwomA5dBQri/PvAV43Z5Ha8wezz0zBO
+	 z/ray04XNr5y+GwK6FD8Mu4tVDWp+gp1z1Rdn4xxAbaWQBvH4YLmk19dzmi6YZBZN1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796480490;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=y7cgjfKmvOUIHA7VnGK4HsIrAFpyN3DvzAErJG8wK0k=;
-	b=PDh3T8RKrHYmE/S6+MdqjULARgqEhnnZIAmsbyoZBpLhpWw2XX+KMNm7YEGV3vvfD1kQ
-	 wk7068jNwnbnsWxG7pOSv4MTcmuuwycQa+LWtmXiGSvMcPmacYcTUnq1Th3FMtodoz8Zg
-	 dQ/BfhqVu/hBZ68jTihzOLLzkz42ZtuqPczHsz1hmq5E9VIwMNFnJ2YhO729Ramw+KdQ7
-	 k6zg8a+gP+NwNWnVQwbWV2mz7j+S6rVG8H8JMBmfi6OmVdG7kYEB8gB8IRmcG6jRbjf/r
-	 tza4h4cm0Lm0rUGYPFMR4CIFJI51Cyebs31dIHt06zEbB02xz8Vj+XmgMBT/KYF4pAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796480541;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=0kS1uGaQUc0uFaF53//VZGbuEzlozCjISpa6+Wq2MzE=;
+	b=Lncx+lo2i7msRvYe/0H/2kf/1gQgIbn+cHc45q3GZ9R59pwW4x/hsgqKOSNSI1K9oTPZ
+	 qA7SiUHaiQWobzIzksvHBLDObU7o3bdV/itT95xcEI/YLCBiuJ30Pp4QlArwWUUmIzDYh
+	 fK+X2M6xD/t64sy/bQr9ktEBhzwdjO9t2bwQ/uI8YF406o7T3SJKAmWrXdNUdP8H5DA9U
+	 eoL3Jmcr9vAOsv/8Cst1cb2ClU+WFQ90dhxzDcNd9fC3pgh3NbJy/dHWWlAve+lxZ7NxC
+	 As8noYrguV4wDvN8hDlJ28nHQ2ZbkSgUXb5FEr34n8uZNAQdpPUdhaOZcKd3O21IYqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bEFwy0p4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/rrfOLz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 388C0606A333
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 14:21:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id ED4BF606A322;
+	Sat,  5 Dec 2026 14:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bEFwy0p4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C05F31F00936;
-	Sat,  5 Dec 2026 14:21:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/rrfOLz
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CBDFD1F0092B;
+	Sat,  5 Dec 2026 14:22:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796480489;
-	bh=y7cgjfKmvOUIHA7VnGK4HsIrAFpyN3DvzAErJG8wK0k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bEFwy0p4gnjhjdo6luAkne7GXIaJg3q2UzGiCgOPDvaBjQT7dU4QgCd8deRqp/nfU
-	 z/zb3Odbyj/KXYf232B2psM5WoRZLPSVKDSPXGyXW93vRfq0OZv9ALejm+VrBOk6mB
-	 4dz4N/OHtk6gblQDKU1aV5TMIAN6IMbRciT/8bdsHIbTh2UBNB7srGYZoPvmkAOop6
-	 JuO/tDhKOdHJFIjV8BdZzi1VWRj4CDsRGER9GPHzJishQGnv4xBMiFgZa2t2KBELfg
-	 wHSOulrR1BcUgcITJnZfuuHEpKwqpSqEMpqaPskUXo8f5QDPFhs+96onFJL969VAtP
-	 mojFKYAQAGOwg==
-Message-ID: <sashiko-outbox-251624@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v4 5/5] xsk: Keep the shared info of zero-copy
- buffers in kernel memory
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, bpf@vger.kernel.org
-Cc: intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261204142030.626820-6-bjorn@kernel.org>
-References: <20261204142030.626820-1-bjorn@kernel.org>
- <20261204142030.626820-6-bjorn@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 14:21:29 +0000
+	s=k20260515; t=1796480540;
+	bh=0kS1uGaQUc0uFaF53//VZGbuEzlozCjISpa6+Wq2MzE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=a/rrfOLznWo6jR2xdeVyDY6B4XctCHbNHZqXwU2iX0Si/TLpZN5BHQKMlkAsc9z2Q
+	 RT96n83OEZkUu//fdMXE2ytj5nAkzp8twme7OHtypQxMIqIgPOpF0NVQ3gGmOLLLen
+	 RpA/lVY/sNrVjeLHQS/stWQeCVYBN01Qf2bUTamdK9on9mIxPA+SfFKLz4TzKqWwYD
+	 yid31hpzBMC8FkDx9MXhCJZLYjNgJlGMqOhhIUr3uSima1VDmlke4KDIz4DYimv5+H
+	 X2MKr/fM+r+pK2kA+oBFWAY5dztEjZComwlnc0G5RDQZzz3SYUF3NZHqf1wZUQKuF+
+	 qPwvATIO7VGMg==
+Date: Sat, 5 Dec 2026 16:22:16 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: bot+bpf-ci@kernel.org
+Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	aleksa@amutable.com, alex@amutable.com, viro@zeniv.linux.org.uk,
+	ast@kernel.org, akpm@linux-foundation.org, andrii@kernel.org,
+	luto@amacapital.net, arnd@arndb.de, baolin.wang@linux.alibaba.com,
+	bsegall@google.com, brauner@kernel.org, daniel@iogearbox.net,
+	david@kernel.org, dhowells@redhat.com, dwmw2@infradead.org,
+	dave@stgolabs.net, dietmar.eggemann@arm.com, eddyz87@gmail.com,
+	emil@etsalapatis.com, ebiggers@kernel.org,
+	georgia.garcia@canonical.com, giuseppe@scrivano.org,
+	gnoack@google.com, hughd@google.com, ihor.solodrai@linux.dev,
+	mingo@redhat.com, jmorris@namei.org, jack@suse.cz, jgg@nvidia.com,
+	jlayton@kernel.org, jolsa@kernel.org, john.johansen@canonical.com,
+	corbet@lwn.net, josef@toxicpand, a.com@smtp.subspace.kernel.org,
+	juri.lelli@redhat.com, kees@kernel.org, kprateek.nayak@amd.com,
+	kpsingh@kernel.org, memxor@gmail.com, lennart@poettering.net,
+	liam@infradead.org, manfred@colorfullife.com, martin.lau@linux.dev,
+	matt@bobrowski.net, mgorman@suse.de, mhocko@suse.com,
+	mic@digikod.net, rppt@kernel.org, neal@gompa.dev, oleg@redhat.com,
+	paul@paul-moore.com, ptikhomirov@virtuozzo.com,
+	peterz@infradead.org, rdunlap@infradead.org, serge@hallyn.com,
+	sergeh@kernel.org, skhan@linuxfoundation.org, song@kernel.org,
+	stephen.smalley.work@gmail.com, rostedt@goodmis.org,
+	vschneid@redhat.com, vincent.guittot@linaro.org,
+	yonghong.song@linux.dev, zygmunt.krynicki@canonical.com,
+	martin.lau@kernel.org, mason@kernel.org
+Subject: Re: [RFC PATCH v10 01/28] userns: Factor out idmap validation and
+ commit helpers
+Message-ID: <axQeGBZCTqCOOFQd@kernel.org>
+References: <20261205032633.1702772-2-jarkko@kernel.org>
+ <365dd57788b38361b492e0624f72521096a60f3bdd5c55e7d375649d6bac7160@mail.kernel.org>
+ <axQcDjIibe6iP9Uu@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,67 +87,52 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axQcDjIibe6iP9Uu@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] xsk: order-1 kmalloc demotion on 4K multi-buffer XDP_PASS skb
-  heads
---
+On Sat, Dec 05, 2026 at 04:13:38PM +0200, Jarkko Sakkinen wrote:
+> On Sat, Dec 05, 2026 at 04:01:58AM +0000, bot+bpf-ci@kernel.org wrote:
+> > > userns: Factor out idmap validation and commit helpers
+> > 
+> > TL;DR: Commit message only: it claims "no functional change", but the
+> > extent-limit check and the map_write() error-path cleanup were rewritten. It
+> > asks the author to say so and explain why they are equivalent.
+> 
+> This, and other commit message issues reported by Sashiko have been
+> addressed at
+> 
+> 	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=runfd
+> 
+> Other Sashiko and BPF bot issues have been addressed too, and fixup
+> diffs have been sent as responses to the corresponding patches.
+> 
+> Ucells is a Cells v3 ABI written in C:
+> 
+> 	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/ucells.git/about/?h=main
+> 
+> The gist:
+> 
+> - Ucells uses seccomp user notification to intercept Cells v3 syscalls
+>   and handle them in a userspace supervisor.
+> - The supervisor uses runfd to stage each cell’s namespaces,
+>   launch its init process, and track its exit.
+> - BPF programs enforce per-cell isolation rules at runfd and
+>   other kernel security hooks.
+> 
+> It's much more realistic than the Python daemon I had.
+> 
+> BPF LSM is still relatively fresh kernel feature that already exist in
+> the mainline, and  would really need more use cases so that we can make
+> it better.
+> 
+> I was wondering a while ago how I would practically use BPF LSM. Now it
+> found its use case :-) I'm glad it exists; otherwise this would not be
+> as conclusive as it is now.
 
-commit 97c565848cf50ed7cfbc3a8831daad9dd6b074f8
-Author: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+With this, I guess reached singularity, and the rest is recursive
+self-improvement.
 
-xsk: Keep the shared info of zero-copy buffers in kernel memory
-
-This commit moves the skb_shared_info of zero-copy XSK buffers from UMEM
-tailroom into struct xsk_buff_pool and drops the tailroom reservation
-from zero-copy multi-buffer Rx frame sizes.
-
-> diff --git a/include/net/xdp_sock_drv.h b/include/net/xdp_sock_drv.h
-> index a40ad3f90f13c..ec74bf3ffa510 100644
-> --- a/include/net/xdp_sock_drv.h
-> +++ b/include/net/xdp_sock_drv.h
-
-[ ... ]
-
-> @@ -58,18 +53,7 @@ static inline u32 __xsk_pool_get_rx_frame_size(struct =
-xsk_buff_pool *pool)
-> =20
->  static inline u32 xsk_pool_get_rx_frame_size(struct xsk_buff_pool *pool)
->  {
-> -	u32 frame_size =3D  __xsk_pool_get_rx_frame_size(pool);
-> -	struct xdp_umem *umem =3D pool->umem;
-> -	bool mbuf;
-> -
-> -	/* Reserve tailroom only for zero-copy pools that opted into
-> -	 * multi-buffer. The reserved area is used for skb_shared_info,
-> -	 * matching the XDP core's xdp_data_hard_end() layout.
-> -	 */
-> -	mbuf =3D pool->dev && (umem->flags & XDP_UMEM_SG_FLAG);
-> -	frame_size -=3D xsk_pool_get_tailroom(mbuf);
-> -
-> -	return ALIGN_DOWN(frame_size, 128);
-> +	return ALIGN_DOWN(__xsk_pool_get_rx_frame_size(pool), 128);
->  }
-
-[Severity: Medium]
-Does removing the tailroom subtraction demote 4 KiB-chunk multi-buffer
-XDP_PASS skb heads to order-1 kmalloc-8k allocations?
-
-With a 4096-byte UMEM chunk and zero headroom, xsk_pool_get_rx_frame_size()
-now returns 3840 bytes instead of 3456.  On idpf (libeth_xskfq_create()),
-a multi-buffer XDP_PASS head passes 256 + 3840 =3D 4096 bytes to
-xdp_build_skb_from_zc() -> xdp_zc_alloc_head().
-
-Because SKB_HEAD_ALIGN(4096) is 4416 > PAGE_SIZE (previously 4032),
-xdp_zc_alloc_head() bypasses system_page_pool and falls back to
-__netdev_alloc_skb() -> kmalloc-8k.  i40e_construct_skb_zc() hits the same
-order-1 fallback in napi_alloc_skb() once totalsize reaches 3840.
-
-This doubles skb head memory and truesize from 4 KiB to 8 KiB on every
-multi-buffer XDP_PASS packet, loses per-CPU page recycling, and risks
-GFP_ATOMIC order-1 allocation failures under memory fragmentation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204142030.6268=
-20-1-bjorn@kernel.org?part=3D5
+Br, Jarkko
