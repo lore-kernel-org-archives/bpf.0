@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796462731;
-	b=NNqkCSALRV2yXN9nfp4LLRs3efKzdiL129IM+LL/1u+qElrG++nABvxRwF8nEZhcwntH
-	 7BWjPKK33/EGUGMU3H8VZ1xdNWvW4DqTZoEzNX6WC9FWrqJNyYXgJmY+soWPajzd9ekzh
-	 TNEVwjI97S16kfpd5rHkYmkPHzZxDmnaOOWtnCNS8b4V9eSEkGMBBfVEbVLDbSDHo5Yae
-	 ET1ldpIX1g3wAt9B4Kf9JG2XMDEZcc/hkB+eYMw3pwFrHP0mgl8h6ZWL2B8E3K0MaECRB
-	 HbIFmPQG/uldqDJ5K9tZslPaP6nb7N1VMOUtj9A76LX+1z8RaoaytYA8K4prtK07daw==
+	t=1796462814;
+	b=G9qfUuO0pet0BC9DoLjmHPlXASUxqSAsr51BHlZZX6CGGurlS4zoHOB8RA2a+MtEQp2L
+	 XbBdfI8ZZNX1dos3N9i3DvEQxFf5wJ62o/snuW/E3L+zOB9lx6f2BxT6VvnrJPbYYvZcE
+	 7F26D6zirIT7eCGiZvPKlfmMDNI/+qeu09PCVltGrPkxRQC8mOGFYPQuh+4KyYTTsf1De
+	 fq+RaHeA9nxKoZ+cqfQDPEWblOs4Br4ychXQhT268JnoYgK9r/cVteEfu1J5UnRJGRdx2
+	 lpUkeRZ2gC6fO7bvhj2Mab0K+HieVW8tp2oSTRX3jsf5AUm2PNTecPMUTfvOC9YUOvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796462731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796462814;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zz2P7FlWmo2tilwuM1BQcqZPq6a6modqoOaCBIA0nt8=;
-	b=zqheCv842xQ2a3wF6tXItLCgqTwynu6Qdh6vPsJEKD70Ijps3e8VxXl77ImckC9A30p7
-	 GlJLWPfc1o5AOdxnZch7zdLyNjWqtvXCnz7PDegs36h9PdRY1k/dfYoH3d8w2hJQKBt3m
-	 67ZL/NTlpozWY7ZaNGkc7d0FMRfwwOyoMmPiLkb4veSKWbNwdgK3LbwdCwpz/oWpIH7BN
-	 6fGbI5sVZ4tSMWBfU2pD1YMO5qVVyXTH65EIGneF6WAFIOVmirA2MhRP82LFf80xX1hQZ
-	 rfcO8sqtvkuvf8SDPwEEajuTisdGsj3En4BO6C1cSBc/AkTEBL/0btL1/zCW9IhWRig==
+	bh=rPlNd+nhetJyU1LmfSBRqFhLnq/j2HK8ry+AdMy7FbI=;
+	b=3bOAg8B0Ffmj4W23GRDph5OBaZhbMgTa6K/vif8o2+0e1X7K5urayGCf6OyYkQSqxcCF
+	 3fXpe2piAsPTH17wjm4/RSc1UbHI4Qu3iLIFe0KfyUvyvQuU95ZphgZORxS9fM9tqdDmo
+	 oYJFPSgoxqae8SEdY/lgnWaYulS2G5hxgvWmSnnJUsjRtVQ/9qr1uaNuolXKcMBu14CGV
+	 eyIA4DOL1yMy3eh4fJjDdJ+WL0k237keihiJUOBk7Otv5ays6FAvT8OnwYsG7rnLSMuF3
+	 9nWrGjccXk3nwu8UyOntN/0wrJv1MV+ObfRsRyPtyEUHojd2ZP8XsDyncOtu8c0hh8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WU+PN6xv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3osPMch;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC7D606A322
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 09:25:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF6D8606A322
+	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 09:26:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WU+PN6xv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 683961F0092B;
-	Sat,  5 Dec 2026 09:25:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3osPMch
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADED01F00A07;
+	Sat,  5 Dec 2026 09:26:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796462731;
-	bh=zz2P7FlWmo2tilwuM1BQcqZPq6a6modqoOaCBIA0nt8=;
+	s=k20260515; t=1796462813;
+	bh=rPlNd+nhetJyU1LmfSBRqFhLnq/j2HK8ry+AdMy7FbI=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=WU+PN6xvoiSzMEqqlwiLzcp3Qtmo2Y8YOzjM0PPjXeDfB4ZQVTGEfpu3o81Syieud
-	 0FowLRNKMuRt5MdiqRjaxLpq6Rsvdjy9b4X1AN+T41nzN6/zivhHmE5WYHJBu7/B1F
-	 5Ovu+GGu84hYlo+QbhKFuB6m76xkH9UmHNTwFJqiQfOlyyDBkzOiOX3oBW9Nq+sS2x
-	 sZHpzNLXaNwCJCFFlVgYsjCQz+rVRxu9RnCFrBPy/kGSKlIenDSPvVRunqVomAEHD8
-	 ZSh6ZlaF5czD/PASuK3mH/N5HNxd32yqQ0eFfcHJFCnqogG64nAMcoQbPjd6TxrvNH
-	 ndjexmJXDNWXg==
-Message-ID: <sashiko-outbox-251340@kernel.org>
+	b=a3osPMchENU3pOU/WP1GCvJOSPWRKPa43B5yAjVce4vTBP7HIlm2SmX6nqR7THgg4
+	 NDPIs6gieJu6k0LUcegU9+fZLES52OQmFrjhgPASaSa5z+fg8gjShmBgK9nFxTwEi3
+	 nYkAx3daRZ0ApqmV0N5gJUumBtUuPZA4LTK9uU7afsFE5HMUc+2kK5yrj8eTxeb/XY
+	 O0U5tNYug08gtcfHjLvEBexGyVrl0OrCn3c7rjhmzkulWVYrA9KtiOBxYwAVqWydQ0
+	 MuskwSHhblMUiuXY0KiaBw40hwCsPwlnSDWfUAhnnPEJvAeKHdAaW/0FnwP8t07DPF
+	 8kJpSMUOYy00Q==
+Message-ID: <sashiko-outbox-251344@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf 2/2] selftests/bpf: Test raw_tp test_run ctx padding
- for tail calls
+Subject: Re: [PATCH bpf 1/2] bpf: Give a raw_tp test_run program the largest
+ context when it does tail calls
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Pragyansh Chaturvedi" <r41k0u@ubuntu.com>, bpf@vger.kernel.org
-In-Reply-To: <20261205090934.3813585-2-r41k0u@ubuntu.com>
+In-Reply-To: <20261205090934.3813585-1-r41k0u@ubuntu.com>
 References: <axPUDKyHAFXUXdp_@x1c>
  <20261205090934.3813585-1-r41k0u@ubuntu.com>
- <20261205090934.3813585-2-r41k0u@ubuntu.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 09:25:31 +0000
+Date: Sat, 05 Dec 2026 09:26:53 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -63,120 +62,114 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] selftests/bpf: unguarded clang unroll pragma in target()
-  breaks bpf-gcc
-- [Medium] bpf: bpf_prog_test_run_raw_tp() pads tail-call ctx to U16_MAX
-  instead of 96
-- [Low] selftests/bpf: multi-line comments violate BPF comment style
+- [High] bpf: Missing freplace tail_call_reachable check for raw_tp
+  targets
+- [Medium] bpf: Over-allocating U16_MAX via kvzalloc() in
+  bpf_prog_test_run_raw_tp()
+- [Low] bpf: Incorrect Fixes trailer citing 04fd61ab36ec instead of
+  1b4d60ec162f
 --
 
-commit 8ee6e23e90a8d457fc8e1491da0ce6b2ea624028
+commit c2e6212f3159dac850a188417860abf3db30dfb8
 Author: Pragyansh Chaturvedi <r41k0u@ubuntu.com>
 
-selftests/bpf: Test raw_tp test_run ctx padding for tail calls
-
-This commit adds the tailcall_raw_tp_ctx subtest to prog_tests/tailcalls.c
-and a companion BPF program in progs/tailcall_raw_tp_ctx.c.  The test runs
-a raw_tracepoint caller with an 8-byte ctx via BPF_PROG_TEST_RUN and
-checks that a tail-call target reading 96 bytes of ctx sees zeros past the
-first 8 bytes.
-
-> diff --git a/tools/testing/selftests/bpf/prog_tests/tailcalls.c b/tools/t=
-esting/selftests/bpf/prog_tests/tailcalls.c
-> index 88d223110ecd5..be3bb8584947e 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/tailcalls.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/tailcalls.c
-> @@ -17,6 +17,42 @@
->  #include "tailcall_callback.skel.h"
->  #include "tailcall_bpf2bpf2.skel.h"
->  #include "tailcall_bpf2bpf_fexit.skel.h"
-> +#include "tailcall_raw_tp_ctx.skel.h"
-> +
-> +/* test_tailcall_raw_tp_ctx checks that a raw_tp program run through
-> + * BPF_PROG_TEST_RUN gets a zero-padded ctx when it can be reached by a
-> + * tail call.  The caller supplies 8 bytes of ctx and tail-calls a
-> + * target that reads 96 bytes; without the padding the target reads
-> + * out of bounds and (almost surely) non-zero memory, failing the
-> + * retval check.
-> + */
+> bpf: Give a raw_tp test_run program the largest context when it does tail=
+ calls
+>
+> BPF_PROG_RUN for RAW_TRACEPOINT compares ctx_size_in with the
+> max_ctx_offset of the program that it runs. The target of a tail call
+> gets the same context:
+>
+>   first:   bpf_tail_call(ctx, ...)      max_ctx_offset 0, ctx_size_in 8
+>   target:  r0 =3D *(u64 *)(ctx + 96)      out of bounds
+>
+> The target is not known before the run. Pad the copy of the context
+> with zeros up to U16_MAX, no program can use more.
+>
+> This is the raw_tp instance of commit 08c987904970 ("bpf: Give a
+> syscall program the largest context when it does tail calls"), which
+> applied the same fix to the syscall test_run path only. With KASAN
+> and BPF_JIT_KASAN the raw_tp path reports:
+>
+>   BUG: KASAN: slab-out-of-bounds in bpf_prog_..._target+0x2a/0x259
+>   Read of size 8 at addr ffff88810486a818 by task rawtp_chain_leak/285
+>    bpf_prog_..._target+0x2a/0x259
+>    __bpf_prog_test_run_raw_tp+0x5b8/0x900
+>    bpf_prog_test_run_raw_tp+0x42f/0x7e0
+>   The buggy address belongs to the cache memdup_user-8 of size 8
+>
+> The copy is accounted now. It comes from kmalloc-cg or vmalloc, not
+> from the caches of memdup_user().
+>
+> Fixes: 04fd61ab36ec ("bpf: allow bpf programs to tail-call other bpf prog=
+rams")
+> Signed-off-by: Pragyansh Chaturvedi <r41k0u@ubuntu.com>
 
 [Severity: Low]
-This isn't a bug, but BPF code uses the modern kernel multi-line comment
-style where the opening /* sits on its own line, even when surrounding
-code uses the older style.  Both this comment and the multi-line comment
-in target() in progs/tailcall_raw_tp_ctx.c put text on the opening /*
-line.
+Commit 04fd61ab36ec ("bpf: allow bpf programs to tail-call other bpf
+programs") predates raw_tp test_run support.  Should the Fixes tag cite
+the commit that introduced bpf_prog_test_run_raw_tp() instead?
+
+  Fixes: 1b4d60ec162f ("bpf: Enable BPF_PROG_TEST_RUN for raw_tracepoint")
+
+> diff --git a/net/bpf/test_run.c b/net/bpf/test_run.c
+> index d6c9dc62182ee..f951a41082cd9 100644
+> --- a/net/bpf/test_run.c
+> +++ b/net/bpf/test_run.c
 
 [ ... ]
 
-> +	/* raw_tp test_run does not accept repeat */
-> +	LIBBPF_OPTS(bpf_test_run_opts, topts,
-> +		.ctx_in =3D ctx,
-> +		.ctx_size_in =3D 8,
-> +	);
-> +	err =3D bpf_prog_test_run_opts(bpf_program__fd(skel->progs.caller), &to=
-pts);
+> @@ -809,10 +810,18 @@ int bpf_prog_test_run_raw_tp(struct bpf_prog *prog,
+>  	if (prog->sleepable && (kattr->test.flags & BPF_F_TEST_RUN_ON_CPU))
+>  		return -EINVAL;
+> =20
+> -	if (ctx_size_in) {
+> -		info.ctx =3D memdup_user(ctx_in, ctx_size_in);
+> -		if (IS_ERR(info.ctx))
+> -			return PTR_ERR(info.ctx);
+> +	/* the target of a tail call can use that much */
+> +	if (prog->aux->tail_call_reachable)
+> +		size =3D max_t(u32, size, U16_MAX);
 
-[Severity: Medium]
-Should bpf_prog_test_run_raw_tp() pad the tail-call context to
-MAX_BPF_FUNC_ARGS * sizeof(u64) (96 bytes) instead of U16_MAX?
+[Severity: High]
+Can a BPF_PROG_TYPE_EXT extension attached to a non-tail-call raw_tp
+program bypass this check and trigger a NULL pointer dereference or slab
+out-of-bounds read?
 
-In the preceding patch in this series, commit "bpf: Give a raw_tp
-test_run program the largest context when it does tail calls":
+prog->aux->tail_call_reachable is never updated when an freplace extension
+attaches, and bpf_tracing_prog_attach() does not reject tail-call-reachable
+extensions on non-tail-call BPF_PROG_TYPE_RAW_TRACEPOINT targets.
 
-net/bpf/test_run.c:bpf_prog_test_run_raw_tp() {
-	...
-	/* the target of a tail call can use that much */
-	if (prog->aux->tail_call_reachable)
-		size =3D max_t(u32, size, U16_MAX);
-	...
-}
+Running BPF_PROG_TEST_RUN on such a raw_tp target with ctx_size_in 0 leaves
+info.ctx NULL, so a tail-called raw_tp callee reading *(u64 *)(ctx + 88)
+dereferences NULL (or reads past an 8-byte buffer when ctx_size_in is 8).
 
-raw_tp programs can only tail-call other raw_tp programs, and
-bpf_tracing_ctx_access() caps their context access at
-sizeof(__u64) * MAX_BPF_FUNC_ARGS (96 bytes), matching the ctx_size_in
-limit already enforced in bpf_prog_test_run_raw_tp().  Padding to U16_MAX
-makes every raw_tp test_run of a tail-calling program allocate and zero
-65,535 bytes via kvzalloc() (requiring order-4 pages or a vmalloc
-fallback) instead of a 96-byte slab allocation.
+Either bpf_tracing_prog_attach() should reject tail-call-reachable
+extensions on non-tail-call raw_tp targets, or bpf_prog_test_run_raw_tp()
+should unconditionally allocate the full 96-byte raw_tp context.
 
-[ ... ]
-
-> diff --git a/tools/testing/selftests/bpf/progs/tailcall_raw_tp_ctx.c b/to=
-ols/testing/selftests/bpf/progs/tailcall_raw_tp_ctx.c
-> new file mode 100644
-> index 0000000000000..e8380d19892a7
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/progs/tailcall_raw_tp_ctx.c
-
-[ ... ]
-
-> +SEC("raw_tracepoint/sched_switch")
-> +int target(void *ctx)
-> +{
-> +	__u64 *a =3D ctx;
 > +
-> +	/* The test runs the caller with an 8-byte ctx.  Everything past
-> +	 * the first u64 must read as zero: without the test_run ctx
-> +	 * padding, these reads are out of bounds and leak whatever
-> +	 * memory follows the small copy.
-> +	 */
-> +#pragma clang loop unroll(full)
-> +	for (int i =3D 1; i < 12; i++) {
-> +		if (a[i])
-> +			return 1;
-> +	}
+> +	if (size) {
+> +		info.ctx =3D kvzalloc(size, GFP_KERNEL_ACCOUNT | __GFP_NOWARN);
+> +		if (!info.ctx)
+> +			return -ENOMEM;
 
 [Severity: Medium]
-Does this unguarded #pragma clang loop unroll(full) break the
-test_progs-bpf_gcc build?
+Why pad info.ctx to U16_MAX with kvzalloc() instead of
+MAX_BPF_FUNC_ARGS * sizeof(u64) (96 bytes)?
 
-BPF_CFLAGS enables -Wall -Werror and the bpf-gcc build does not pass
--Wno-unknown-pragmas, so bpf-gcc fails with -Werror=3Dunknown-pragmas (and
-without -Werror would not be instructed to unroll the loop).  Including
-bpf_compiler.h and using __pragma_loop_unroll_full handles both Clang and
-bpf-gcc.
+bpf_tracing_ctx_access() rejects any BPF_PROG_TYPE_RAW_TRACEPOINT context
+access at or above 96 bytes, and raw_tp programs can only tail-call other
+raw_tp programs, so no reachable target can ever access past 96 bytes.
+
+Allocating 65,535 bytes on every test_run (which does not support repeat)
+bypasses SLUB caches, hitting order-4 buddy allocations or vmalloc/vfree
+while zeroing 64 KiB instead of 96 bytes.  Padding to
+MAX_BPF_FUNC_ARGS * sizeof(u64) via kzalloc() avoids this.
+
+The commit message example of *(u64 *)(ctx + 96) is also inaccurate, since
+bpf_tracing_ctx_access() rejects offsets >=3D 96.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205090934.3813=
-585-1-r41k0u@ubuntu.com?part=3D2
+585-1-r41k0u@ubuntu.com?part=3D1
