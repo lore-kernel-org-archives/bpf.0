@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796477407;
-	b=pbsWIFJ1IElG7eotAKkSzh59idiQ2VM4P/ebjks60cxt/POQ7orWYAWNZWGrDIA6V7Lw
-	 etUbHZ4NFen/1U5ffyP6ndMSXsYya/afSjQMCpPl8RTacdRyU2sN5JzjUkZK8RLTgbx8p
-	 l/hdmpklNJQVtaq4s2AxqxG66nmfYCgdop8ccu3Sgdouks32AtQNyw6aei+i0iipp68yI
-	 arJqNG4IcoGpOmdLwYa9fOQOnQPpj1rUFW1GBgIWZTT1RKSGgMlGnYOrN8X8gEJcJuQIh
-	 4TN3YCKFXbMQT+BQZ2R50/WPLE4DE66zA4OPWdS7p/LJipTCCKPjIYk6oNcL3Ing2kA==
+	t=1796477769;
+	b=dA6QaIVKTBUcAIPHZErp7qqs4x+ARscx2SEFflegWLFwC4fEpVIpkAcwxfCqGT0IDmWD
+	 9ak8Lp07JOoSKuQgUe/qY6WAknYeWYQPK8snKg8Ooa8dSKwSrNd3aVSQfvubfOro0jFAy
+	 N9zMlf6wVCktjIfaEw/fW65khAmF0l2tNMHa7KTJFeVT+Pux4t2qyKjfyZC37wTWLRrKe
+	 Ougs0L97UC4TIc3rqfhePNW7BJ3VDhps00o7pLDn0KES87PAGtD6za+BWkCLPATp5iN34
+	 pte/T/5jx2sebfebBTPi5xovm/SpgzyeonBYAphDccwyfRH4GAY6FjkZ6rSC4g3Qq7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796477407;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796477769;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=QL9e5EbZhH69s/m0cjF09Lzf79YJvXfl/WO+fCed2IQ=;
-	b=uGQC825JbPw1uTeeIuRTNBob+Cj/fxdERWNeKsv+IW/Bi2vAZ2tbCwDS8WW1LhAinISr
-	 aKmosCvpe1fpYtwdd/ikWaGlmAQiuZkCLCI1NniJRUhRNrpzllRIvWq5yz64rc16S2drW
-	 uP6hDej5U8foHLQ/6C8bVyF0YPm5uBmsHBhDwuJVxwztoKfROOe+xUNlXfGynlEdA4Fjh
-	 3VJSpiSB/iuTNAvsJCcBAiFPbSWfXt3tLeMIFwMZ+gcwF+M3OD8C7scR/CftBGllfkNuw
-	 ffo7VVevek6pdOysAJquko0o2Kre3+RGR5CAiJsKkeaXasw8QAR7yfBXfPbX8I5lA2g==
+	bh=Qs82HjsEYfci6HYU4slJh62ZTQbj/ed1ofApjW0SQoc=;
+	b=BWzpAFB67qsVUexeHHsDPlrvTCadwHX6tox9pnFxd++XSYf2xL84g6fLa8B5/fbNBSTZ
+	 K7d7gydzMLceO+vcFsF6nAM+rKITkCY54LIGHgpt8wNbenlqe4cLxLDTKZVIm66oklMXx
+	 G5159+lasGa33CpDIf3ni5x1d/HhwG5nmlkgc5RxoZ5bMZ8XDdPpw2DzI/qxC+2cZmPca
+	 Hf67QwO8O4HXdd6TrPieEg58rc/tOJOcZATgUrbYjMoWqtIa7ITG8gbv+wc27ATuTMWQ+
+	 BXUPB82JKucJSA2LiMCNttUD5BtMZUisC7ATwd36fEaRF4T/Nt7WllVz2OK9KIf8POQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBnlkssb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSL3lAe8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F16E606A322
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 13:30:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF49606A322;
+	Sat,  5 Dec 2026 13:36:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBnlkssb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 495A41F0092B;
-	Sat,  5 Dec 2026 13:30:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSL3lAe8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78A11F00936;
+	Sat,  5 Dec 2026 13:36:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796477407;
-	bh=QL9e5EbZhH69s/m0cjF09Lzf79YJvXfl/WO+fCed2IQ=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=iBnlkssbMenwbp//7JkUhYyxSc45wEnlkrflAVCYTzz5qBKN2n7QqvndFTEE4pbOO
-	 n+0e4ZM4HcFnbMSDOyVr5dqJoBk2Shf7Z3UMOuZq8Nt7rBH6T3xeP7P137CjEv3hVi
-	 HveLsBB8qdV+sXFUKt0tzy1BVg+sS3gL4o4IDSOYOwmUCrwVxfZ7jZQlXcXmU1ibVD
-	 FRaotfrSSut8950dkzBlNxa5FXDV/lk5W58iZzuL8hn+uMLl21GwsSyP0BYuY1DyFm
-	 5dZ+8J4qRoWVotVpdMJalRAaRejRiLYIigLF9Xy9FUly6BDMavq5goEIKVB/hxGrFk
-	 7vmUkOeKry1bg==
-Message-ID: <sashiko-outbox-251568@kernel.org>
+	s=k20260515; t=1796477768;
+	bh=Qs82HjsEYfci6HYU4slJh62ZTQbj/ed1ofApjW0SQoc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CSL3lAe8MRrv5Jn/vP5pCa8Ax5912uIIZ8aYhZL9bavaEOYAE9zQH17g3TyqeQAOy
+	 zeWPk3PwQ+BhuHJClhA6ZotvRHzSBeckqJ1ROp1ldhY09PGbe0sxmDfXvjEo3zVYXV
+	 zXUzgOylOsR9E0VfPQvfKy04MRErEH5gLIsLG+UQwHtWNo7+RhIhHVotIhR+lqCm4L
+	 8ERXf5aQ51QnhHSylhyIqXbBM5gpqkFrrIakazXKZKJY/Hl3sn179Z6BF/qtLh1whS
+	 QEPyEVSNgFBp5nwX/11PHIkJ+upPNMLRKmRH10GpcvEMNw9dkTOvG9X3xz5PE2vUJ1
+	 5GMq4OBCN9oLQ==
+Message-ID: <sashiko-outbox-251583@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf 1/2] bpf: Don't use an unset inner transport header
+Subject: Re: [PATCH v2 3/8] exit: reset a released task's parent and leader
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Mason" <mason@kernel.org>, bpf@vger.kernel.org
-In-Reply-To: <20261205012513.15379-2-mason@kernel.org>
-References: <20261205012513.15379-1-mason@kernel.org>
- <20261205012513.15379-2-mason@kernel.org>
+To: "Chris Mason" <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org
+Cc: akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com, kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev, linux-mm@kvack.org
+In-Reply-To: <20261204233428.14861-4-mason@kernel.org>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <20261204233428.14861-4-mason@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 13:30:06 +0000
+Date: Sat, 05 Dec 2026 13:36:07 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,82 +60,105 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] bpf: s16 cast in bpf_skb_net_hdr_pop() truncates inner
-  transport offset
-- [Medium] bpf: bpf_skb_net_hdr_pop() misplaces inner_transport_header
-  and masks GRO bug
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] exit: reset_parent_and_leader() breaks lockless RCU real_parent
+  walks
 --
 
-commit 1a1076a6002794e99517c8507268d7aa9c97eab5
+commit 4d9f47097374975327e6ccb2ac8993c54f45179d
 Author: Chris Mason <mason@kernel.org>
 
-bpf: Don't use an unset inner transport header
+exit: reset a released task's parent and leader
 
-This commit casts skb_inner_transport_offset(skb) to s16 in
-bpf_skb_net_hdr_pop() so that an unset inner_transport_header whose u16
-offset wrapped after a headroom reduction is still reset to off.
+This commit resets real_parent and parent to init_task and group_leader
+to the task itself in release_task() so BPF programs holding a task
+reference cannot follow stale pointers after the parent or group leader
+is freed.
 
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index ea20fd2be65c0..892e20291283d 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -3456,9 +3456,12 @@ static int bpf_skb_net_hdr_pop(struct sk_buff *skb=
-, u32 off, u32 len)
->  			/* It was in the removed bytes or before skb->data. */
->  			skb_set_transport_header(skb, off);
->  		}
-> -		/* Do not leave the inner transport header in front of @off. */
-> +		/*
-> +		 * Do not leave the inner transport header in front of @off. If
-> +		 * nobody has set it, its offset can have wrapped.
-> +		 */
->  		if (skb->encapsulation &&
-> -		    skb_inner_transport_offset(skb) < (int)off)
-> +		    (s16)skb_inner_transport_offset(skb) < (int)off)
->  			skb_set_inner_transport_header(skb, off);
+> diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
+> index 90ed5bc3c7afe..b30a66748af2c 100644
+> --- a/include/linux/sched/task.h
+> +++ b/include/linux/sched/task.h
+> @@ -80,6 +80,17 @@ extern void fork_init(void);
+> =20
+>  extern void release_task(struct task_struct * p);
+> =20
+> +/*
+> + * Nobody updates these pointers if @p isn't in the process tree, but BPF
+> + * programs can still follow them. So don't leave any that can go stale.
+> + */
+> +static inline void reset_parent_and_leader(struct task_struct *p)
+> +{
+> +	RCU_INIT_POINTER(p->real_parent, &init_task);
+> +	RCU_INIT_POINTER(p->parent, &init_task);
+> +	WRITE_ONCE(p->group_leader, p);
+> +}
+> +
+>  extern int copy_thread(struct task_struct *, const struct kernel_clone_a=
+rgs *);
+> =20
+>  extern void flush_thread(void);
+> diff --git a/kernel/exit.c b/kernel/exit.c
+> index d5e7bc2af804a..8a5985821e17d 100644
+> --- a/kernel/exit.c
+> +++ b/kernel/exit.c
+> @@ -288,6 +288,7 @@ void release_task(struct task_struct *p)
+>  			leader->exit_state =3D EXIT_DEAD;
 >  	}
+> =20
+> +	reset_parent_and_leader(p);
+>  	write_unlock_irq(&tasklist_lock);
+>  	proc_flush_pid(thread_pid);
+>  	put_pid(thread_pid);
 
-[Severity: Medium]
-Can casting skb_inner_transport_offset(skb) to s16 clobber valid offsets
->=3D 32768 and fail to reset offsets < -32768?
+[Severity: High]
+Can resetting p->real_parent to &init_task in release_task() before an
+RCU grace period elapses break concurrent lockless RCU ancestor walks?
 
-virtio_net_hdr_tnl_to_skb() can set inner_transport_header from csum_start
-up to U16_MAX - 1 via skb_partial_csum_set().  Under the s16 cast, offsets
->=3D 32768 sign-extend negative and are overwritten with off.
+CPU0 (task M exiting)             CPU1 (RCU walk from child C)
+                                  rcu_read_lock()
+                                  t =3D rcu_dereference(C->real_parent)
+exit_notify()
+  forget_original_parent(M)
+  release_task(M)
+    reset_parent_and_leader(M)
+      M->real_parent =3D &init_task
+                                  t =3D rcu_dereference(M->real_parent)
+                                    <-- jumps to init_task, skips A
 
-If skb->encapsulation stays set (for example in bpf_skb_proto_6_to_4()),
-that places inner_transport_header behind the outer transport_header,
-underflowing thlen in skb_gso_transport_seglen().
+When M is autoreaped (for example with SIG_IGN on SIGCHLD), exit_notify()
+reparents C to ancestor A via forget_original_parent() and immediately
+calls release_task(M).  A concurrent RCU reader that already loaded M
+then jumps to init_task and skips A and all higher ancestors.
 
-In the other direction, RX allows headroom up to SKB_MAX_RX_HEADROOM
-(32767) and bpf_skb_generic_pop() pulls up to 4095 bytes before this
-check.  An unset inner_transport_header at 0 then has an offset below
--32768, which wraps positive under s16 and skips the reset.
+An unprivileged process inside a monitored subtree can repeatedly trigger
+this fork/exit race to bypass a BPF LSM ancestor-deny policy.  In-tree,
+task_is_descendant() in security/yama/yama_lsm.c terminates early at
+init_task and spuriously fails PTRACE_ATTACH with -EPERM.
 
-[Severity: Medium]
-Does resetting a wrapped inner_transport_header to off misplace it when
-skb->encapsulation stays set, while leaving the GRO bug unfixed?
+The commit message also misses nfs_access_login_time() in fs/nfs/dir.c,
+which walks real_parent locklessly under RCU:
 
-When bpf_skb_net_hdr_pop() is not followed by bpf_skb_clear_encap() (for
-instance in bpf_skb_adjust_room() without decap flags, or when decapping
-only the outer layer of a nested tunnel), off points to the network header
-in BPF_ADJ_ROOM_MAC mode.
+fs/nfs/dir.c:nfs_access_login_time() {
+	for (;;) {
+		parent =3D rcu_dereference(task->real_parent);
+		pcred =3D __task_cred(parent);
+		if (parent =3D=3D task || cred_fscmp(pcred, cred) !=3D 0)
+			break;
+		task =3D parent;
+	}
+	ret =3D task->start_time;
 
-qdisc_pkt_len_segs_init() then reads the IP header as a TCP header at
-skb_inner_transport_offset(skb), dropping packets with
-SKB_DROP_REASON_SKB_BAD_GSO or miscomputing gso_segs and pkt_len.
+Jumping to init_task stops the walk early for non-root credentials
+(spurious cache invalidation).  For root credentials under a non-root
+ancestor, it matches init_cred and returns init_task.start_time (0),
+allowing stale pre-session cached access entries to be reused.
 
-This also leaves the root cause in place: the fraglist early return in
-tcp{4,6}_gro_complete() and udp{4,6}_gro_complete() omits setting
-inner_transport_header, so non-BPF forwarded encapsulated fraglist-GRO
-packets are still dropped in qdisc_pkt_len_segs_init().
-
-Fixing fraglist GRO completion to set inner_transport_header and avoiding
-u16 underflow of unset inner headers in skb_headers_offset_update() would
-handle both BPF and non-BPF paths without the s16 heuristic.
+In-tree walkers could detect stepping onto init_task from a !pid_alive()
+task and restart from the live starting task, whose real_parent was
+already reparented before release_task() ran.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205012513.1537=
-9-1-mason@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204233428.1486=
+1-1-mason@kernel.org?part=3D3
