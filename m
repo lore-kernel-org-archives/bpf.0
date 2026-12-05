@@ -1,112 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481593;
-	b=EyUKtmcrqVyfRYWD71YwRzDbrC56wEgz/XrD8rddTRmtbdSI2He88V/++i6tY8h3oS/p
-	 PrqzJZHksRIMMbmzhSKiCZYfMouRDZmtz+32TZk4QX4RmAs4iY9v1yEaxdt7w+Of9dxzB
-	 /X58yltR2gqPzpmtf7GMJwW1lu1L3iV/d/YpU1T39M0RqVtfr/o8ubNDK/V4Of0F6eAw8
-	 VPC8l1/6Wy7XsHBn4MsGm5+d8vW/RTP7GFzGaDWjDPGsTiuAFkEWTiT5ft/p5zDasfHP6
-	 M5kaRMPLSiYiZR308pWFuRCBHdti8lV31W5+e6wkxj16eL1WR30a9z6zdt6BqYxhLwQ==
+	t=1796483853;
+	b=wTxG4yDQ29EfC8/0XBKdmIpMkGm3GNojiAgpDgq5nR1coQCvce3LRuaJWYG7b1stW4jb
+	 KIfRO3OOgCLW7VJA9sKTMYJzQPfahwSpzqzX914HgEom2SCBGK+MCHYGLYE4tcZg1vYcF
+	 35QeO83A4e2j4cQmW2/VYgQioGAxXXfOGWL/2qMgQEu47RkvzI6OK6KmdLdRTmXWEHwgG
+	 WR6iq4uH2LTgcK67scyab98081Bz67A2YoquATC8DTGuy6NcQOKBHvkTriRB7R69wPvlU
+	 RLyrTdgqIbWGqz5uUfOB4t+UX3ZyoG4EJIybQPqxc9eisZZn4KWOhMz/RKjahIhHxyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481593;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ooCe6YOpabAFRaYuJ+5qsDqgtL42BbAZ2l1qQWxmMC0=;
-	b=PWAumLU1/B0XQJeDabd/8MBXngQ6p4ATP79qgggWVKimVOOiSucIk+zUfPT60G+vv/4Y
-	 /hhiz34ZRgp+/Q+n1sse0t3GCiIt3nJePUQvaSY651J5Mhm6mLM0c9eMpUKIzdKU/zfo4
-	 B6bG8bir5k8iVIKgrJ+KMkA67SSspqGX1jSD1BvB33WpEMCFgVgurOWgZ6yRjXCGw4ojo
-	 AJjDvAMT0s8MekYNsKfPUPTT3GZQDl7paSMj5BTkT1Vqm7q78kL6XKZaKmsc6wpaZpvxb
-	 ss9djaCKj+MBW4MMTRJVUzKP1f/BiH1MefS10IupUikQM2iu4cNvM/8QpyVAmPxDfFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483853;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=bnE5qquqS7Pv3MDSCJobyu9X9Nhbpq8gJ1eAS7xaSuI=;
+	b=R/mb2/vLZem7/1nKeNDI6jOVIOBQOoAsoSfLQInmkz+cOJr72iBWi3Iflqm3ojdLbfSt
+	 xHtsHQBPkCpGxLWVEZigA3qorDZQBK0Ba3fof5nzrgIk3FkIXVmxoYtF4l3qJlSbyeEuV
+	 F0NqpRzlW6k3Zff7tM2PeoIrtNAfFJqUbx06RNmcoU6nlcKh84nmd29grIzzGndaiInEe
+	 Lm43IINBuKkcFU0lLeNqtTUHoHdCuy8QgCLVtGOkTGCR3QAQEXIaJlanNMq5Vsk7Cz1AT
+	 WTq2lOEWDSKRMjgcbrS04va8X+x1RdsycYV5tiADTUaTkpo1eejfpMdiySLPN8uP2Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JErJhSED;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Md+xzacc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B8D606A332
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 14:39:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B8D606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D854D606A322;
+	Sat,  5 Dec 2026 15:17:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JErJhSED
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so18863715e9.2
-        for <bpf@vger.kernel.org>; Sat, 05 Dec 2026 06:39:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796481591; x=1797086391; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ooCe6YOpabAFRaYuJ+5qsDqgtL42BbAZ2l1qQWxmMC0=;
-        b=JErJhSEDamuEycieVfIibb2ASYT+EjSTHCe3PtwqpLv44mOeft4aop/ZkVu6/khKra
-         7q2GFYDiOwvPO8owOio1ryKFcqQZ9jizSW8DXI6hEooqfxYDu4DS53jO1NJLudmQRlCn
-         sylU5vzD+5L4ODd0hdCgCAH8SoGbOTmCEiLi+ezwfGFnqiq+mmEQNQRMpiwEo3F8mu9h
-         SQgXCiisRMKcqH10Lr6zI+AvGZ9z7nczVZXhVvYck6B7HiveuHPwFWRhZeUJxBPkxYrK
-         mkyfKM1sIjG3eeUFDs1hGLhexsrVm1hV3C00OqusEC2eLTjCrxspkbSs6DBDQHCsOGUK
-         wB8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796481591; x=1797086391;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ooCe6YOpabAFRaYuJ+5qsDqgtL42BbAZ2l1qQWxmMC0=;
-        b=oQNC6koP5BHYMxsYZcfLnQiDY7ymMG/W4NETLXHuIkNhUcTJad7bl5TWJYxqNGDjzU
-         GToSUN+RkORQqhmbeqkiEAilNh1o78LGcplbTgJJuiwgJdaMX859lp5DfwByTjDUCkq9
-         RXsuwpIEsBHUPFKmwR6Zmi0TVgjwFqTYCWxHlDSkqQt91HXIKQ9L+DU42/BEHPKg2ZFC
-         i04cBmmpMdxr7WceEKGx3ekVC3Gg+SkLs+qjZ7j4aAwY6HclCzy7Q10wULNYixFKMXLq
-         FGl2GH49/tqRhvdgKEefNNtgTCgUqkmEiXzM+mLjw/dnH0T6Dt6O+P3WxCDkjF9D1OZp
-         NliQ==
-X-Forwarded-Encrypted: i=1; AL+hErENdk55Kn7eY03q3Zjks2/j0dJfMA3e/Y7KAeKLh9oi0KUsCRz+xoO62IC2/NPwVrf8fKE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8fnVayfQGoMn2OV6xe2CTn551VUbJHQpUU5BE6Qq2CWzOPZ6AE
-	fJCyJtxtR4s08Nyc0KcJzEUqHflmz+fdp+FvQijsCnL/NzWtcgqKuXH2
-X-Gm-Gg: AZFdTZee2TGosGXWo1KqUtZ/FDooSAKwFZhXRiaorj4X7XUeUBmg8UzZpI9+mVKXYfm
-	KkBW3p8pNjl39gLO1Rl39Iw8F7vWJ3DjziDKdvINWow49FaeCeB9Y8zRruZyy6/6SC6FU8U0KLR
-	r+CBJfgL91vkyS59QR9qyzdF3Wb6q+QZDF8IQ3tvyUCkzGyMiygDl0wxHR+CGG+OYgLtL5gkLGK
-	XzlH9p06UBMUXd2CNv6RTKODwvQeVBaS126KoxEnSrf2o2gpSC2Apa6Ig71RKm+xHASZ3SWDkQw
-	vqVPGyNFic8NLiEmwSoRw1oASKiQpiA8d87ePfMc6DiTpOOCfyCRYdBIAVcvmllleyUvTHSDBVn
-	q5TTxVy0G3vDAHLO6w10Z5+rcQuD6sGW49zP9foCsOBH9fiqe13BYvhYTPl084SXjSgAy8EX9S6
-	xCVmWtEz0jSioQuoBha3/29NxngDi6S0o1UiqY44562AyxkW1zutuyIjgNsuWs0VXZLRz8L4Qah
-	SiiK+quYejHm2tzqeaWI92sk81Iab5NSw7nJ/6Zuf/Ol6YbPM12nCGUi1PIB0aa43xSFEd9HKpA
-	6LuTdIKjl1DhpNEXUJzcsa1lOJvHXpZI+dTdbIhaBm0xvZhnaS9BOcZ48zc2EX5ma8WUvf+jaXY
-	tA01QPR+fQuuDSf0JkMTbCBkF80Y=
-X-Received: by 2002:a05:600c:3b04:b0:4bb:db77:2a5f with SMTP id 5b1f17b1804b1-4bbeb8bcf84mr95758405e9.28.1796481590894;
-        Sat, 05 Dec 2026 06:39:50 -0800 (PST)
-Received: from andreayoga.localdomain (ftto-lindb29.fastnet.it. [195.96.196.30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2a0484sm131732215e9.11.2026.12.05.06.39.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:39:50 -0800 (PST)
-From: Andrea Parri <parri.andrea@gmail.com>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: Jan Kara <jack@suse.cz>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	Anton Protopopov <a.s.protopopov@gmail.com>,
-	linux-fsdevel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-nfs@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [BUG] bpf: fs/xattr: bpf_set_dentry_xattr() hangs on path_link and on inode_getxattr from nfsd
-Date: Sat,  5 Dec 2026 15:39:43 +0100
-Message-ID: <20261205143944.45754-1-parri.andrea@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Md+xzacc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9999E1F0092B;
+	Sat,  5 Dec 2026 15:17:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796483853;
+	bh=bnE5qquqS7Pv3MDSCJobyu9X9Nhbpq8gJ1eAS7xaSuI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Md+xzaccqjLZ9Eyk3uRixSyYdCq6+I5IR03CcM66xq5UkwRJF8ZEVDB7qJCUNsAvq
+	 Kd9Z4I/KlDZLa+He+d8Oawt4WHp8xh4xGUxmv6FtJcTWh4uDpEwkcafI94l/gEHchq
+	 I+5SE70ybeB4B1zzPtWptQuMSJnIv1wf7de8A7Wa5TsNib4Py2+nvBfKpEiTn82u06
+	 8p1AlUK7vLFOi7LIB2wwYVEvHDHFe+00ozJA7/+Ab46w+aloIwf7XjrHIJm5dFugr/
+	 OmUCNsD+vjVV5Lkrcswnow0sd2FIYuWtJHWh6hDAkjiBAGDWOfmhqks1BX3OCv6t8D
+	 ILLSHaN+kSV2w==
+Subject: Re: [PATCH net v4 1/5] libeth: xdp: Count completed XDP_TX buffers up
+From: netdev-bot+sashiko@kernel.org
+To: bjorn@kernel.org
+Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
+ aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, andrew+netdev@lunn.ch,
+ anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, horms@kernel.org,
+ sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, intel-wired-lan@lists.osuosl.org,
+ clecigne@google.com, michal.swiatkowski@linux.intel.com,
+ sriram.yagnaraman@ericsson.com, kurt@linutronix.de, michal.kubiak@intel.com
+Date: Sat, 05 Dec 2026 15:17:31 +0000
+Message-ID: <179648385109.3146.5021762353826565156@kernel.org>
+In-Reply-To: <20261204142030.626820-2-bjorn@kernel.org>
+References: <20261204142030.626820-2-bjorn@kernel.org>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -116,173 +71,199 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On 7.4-rc5 and next-20261204 (x86_64), a sleepable BPF LSM program that
-calls bpf_set_dentry_xattr() hangs the calling task in the two cases
-below.  Each case reproduced in 3 of 3 runs on each kernel, with the
-program and commands at the end of this mail.
+Critical: 0 · High: 2 (1) · Medium: 0 · Low: 0
 
-1. path_link, kfunc called on old_dentry
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-link("A", "A/x"), with A a directory, never returns.  Run as uid 65534
-with no capabilities and with fs.protected_hardlinks=1, the task stays
-in D state, also after SIGKILL, with security_path_link() and
-bpf_set_dentry_xattr() on its stack.  Two tasks running link("A", "B/y")
-and link("B", "A/x") in a loop both end up in D state with the same
-stack.  lockdep reported nothing in these runs.
+- [High] On an idpf XDPSQ that has an XSk pool, the frag descriptors of a
+  non-XSk multi-buffer XDP_TX frame are counted as XSk xmit completions.
+- [High] The restored in-flight counter still drifts for non-XSk XDP_TX
+  frames that are only partly sent.
 
-2. inode_getxattr, from nfsd
+Pre-existing issues:
+- [High] When an idpf XDPSQ is in XSk mode, it can still be cleaned by
+  the non-XSk routine `idpf_xdpsq_complete()`.
 
-getxattr() on a file of a loopback NFSv4.2 mount never returns.  The
-nfsd thread stays in D state, with nfsd_getxattr() and
-bpf_set_dentry_xattr() on its stack, and lockdep reports recursive
-locking.  The same getxattr() on the file's local path, run in the same
-VM before the export, returns ENODATA.
+--
 
-bpf_set_dentry_xattr() was added by commit 56467292794b ("bpf: fs/xattr:
-Add BPF kfuncs to set and remove xattrs").
+libeth: xdp: Count completed XDP_TX buffers up
 
-The bug was found with the help of an LLM, which was also used to write
-this report and the reproducer.
+This patch changes __libeth_xdp_complete_tx() to add the completed
+non-XSk-xmit buffers to cp->xdp_tx instead of subtracting them. With
+that, idpf's in-flight XDP_TX counter can return to zero. It also updates
+the struct libeth_cq_pp kernel-doc to say buffers rather than frames.
 
-Reproducer
-==========
+> diff --git a/include/net/libeth/xdp.h b/include/net/libeth/xdp.h
+> index 898723ab62e81..38fcd3fdff70e 100644
+> --- a/include/net/libeth/xdp.h
+> +++ b/include/net/libeth/xdp.h
+> @@ -1795,7 +1795,7 @@ __libeth_xdp_complete_tx(struct libeth_sqe *sqe, struct libeth_cq_pp *cp,
+>  	case LIBETH_SQE_XDP_TX:
+>  	case LIBETH_SQE_XDP_XMIT:
+>  	case LIBETH_SQE_XSK_TX:
+> -		cp->xdp_tx -= sqe->nr_frags;
+> +		cp->xdp_tx += sqe->nr_frags;
 
-repro.bpf.c:
+[Severity: High]
 
-  // SPDX-License-Identifier: GPL-2.0
-  #include <linux/bpf.h>
-  #include <bpf/bpf_helpers.h>
-  #include <bpf/bpf_tracing.h>
+The counter is exact now, but can idpf_xsksq_complete_slow() tell non-XSk
+XDP_TX frags apart from XSk xmit descriptors?
 
-  struct dentry {};
-  extern int bpf_set_dentry_xattr(struct dentry *dentry, const char *name__str,
-  				const struct bpf_dynptr *value_p, int flags) __ksym;
+A regular Rx queue picks its XDPSQ by CPU. __idpf_xdp_rxq_info_init() sets:
 
-  char _license[] SEC("license") = "GPL";
-  char value[1] = "x";
+	rxq->xdpsqs = &vport->txqs[rsrc->xdp_txq_offset];
 
-  static __always_inline void set_xattr(struct dentry *dentry)
-  {
-  	struct bpf_dynptr ptr;
+and __libeth_xdp_tx_init_bulk() then picks xdpsqs[libeth_xdpsq_id(num)].
+So XDP_TX from a regular Rx queue whose NAPI runs on CPU k lands on XDPSQ k,
+even when that queue is in XSk mode.
 
-  	bpf_dynptr_from_mem(value, sizeof(value), 0, &ptr);
-  	bpf_set_dentry_xattr(dentry, "security.bpf.x", &ptr, 0);
-  }
+For a multi-buffer XDP_TX frame, libeth_xdp_tx_fill_buf() sets a type only
+on the head SQE:
 
-  SEC("lsm.s/path_link")
-  int BPF_PROG(path_link, struct dentry *old_dentry)
-  {
-  	set_xattr(old_dentry);
-  	return 0;
-  }
+	if (!sinfo)
+		return desc;
 
-  SEC("lsm.s/inode_getxattr")
-  int BPF_PROG(inode_getxattr, struct dentry *dentry)
-  {
-  	set_xattr(dentry);
-  	return 0;
-  }
+	sqe = &sq->sqes[i];
+	sqe->type = LIBETH_SQE_XDP_TX;
 
-Build it as repro.bpf.o, from the kernel tree:
+The non-first frag SQEs stay LIBETH_SQE_EMPTY. In contrast, ndo_xdp_xmit
+frags get LIBETH_SQE_XDP_XMIT_FRAG and XSk XDP_TX frags get
+LIBETH_SQE_XSK_TX_FRAG.
 
-  make -C tools/lib/bpf
-  clang -O2 -g --target=bpf -I tools/include/uapi -I tools/lib \
-      -c repro.bpf.c -o repro.bpf.o
+idpf_xsksq_complete_slow() counts every EMPTY slot as an XSk completion:
 
-Both kernels were built with virtme-ng; "bpf" is in the resulting
-CONFIG_LSM:
+		if (sqe->type)
+			libeth_xdp_complete_tx(sqe, &cp);
+		else
+			xsk_frames++;
 
-  vng --build --skip-modules \
-      --configitem CONFIG_BPF_SYSCALL=y --configitem CONFIG_BPF_JIT=y \
-      --configitem CONFIG_BPF_LSM=y --configitem CONFIG_SECURITY=y \
-      --configitem CONFIG_SECURITY_PATH=y \
-      --configitem CONFIG_DEBUG_INFO_DWARF5=y \
-      --configitem CONFIG_DEBUG_INFO_BTF=y \
-      --configitem CONFIG_FUNCTION_TRACER=y \
-      --configitem CONFIG_DYNAMIC_FTRACE=y \
-      --configitem CONFIG_PROVE_LOCKING=y --configitem CONFIG_STACKTRACE=y \
-      --configitem CONFIG_TMPFS_XATTR=y \
-      --configitem CONFIG_DETECT_HUNG_TASK=y \
-      --configitem CONFIG_NFS_FS=y --configitem CONFIG_NFS_V4=y \
-      --configitem CONFIG_NFS_V4_2=y --configitem CONFIG_NFSD=y \
-      --configitem CONFIG_NFSD_V4=y
+idpf_xsksq_complete() then passes that count to
+xsk_tx_completed(xdpsq->pool, xsk_frames).
 
-Each case ran in a fresh VM, started with:
+For a frame with m frags, would the XSk completion ring producer move m
+entries past what was reserved? Userspace would then get completions for
+XSk xmit descriptors the NIC is still reading. The commit message says this
+outcome is removed.
 
-  vng --run arch/x86/boot/bzImage --user root --cpus 2
+The next patch in the series, "libeth: xsk: Count each XDP_TX buffer on its
+own", only changes libeth_xsk_tx_fill_buf() and the XSK_TX completion
+accounting. libeth_xdp_tx_fill_buf() is unchanged at the end of the series.
 
-The output below is from 7.4-rc5.
+[Severity: High]
 
-First, as root:
+Can xdpsq->xdp_tx still drift when a non-XSk XDP_TX frame is only partly
+sent?
 
-  mount -t bpf bpf /sys/fs/bpf
-  bpftool prog loadall repro.bpf.o /sys/fs/bpf/repro autoattach
-  mount -t tmpfs -o mode=1777 none /mnt
+On the send side, libeth_xdp_tx_xmit_bulk() counts only the descriptors it
+actually placed:
 
-Case 1; the link() call, made as an unprivileged user, never returns:
+	*sq.xdp_tx += n;
 
-  sysctl -w fs.protected_hardlinks=1
-  setpriv --reuid=65534 --regid=65534 --clear-groups \
-      python3 -c 'import os; os.mkdir("/mnt/A"); os.link("/mnt/A", "/mnt/A/x")'
+Here n can stop partway through a multi-buffer frame.
 
-The task is in D state, with /proc/<pid>/stack:
+On the completion side, __libeth_xdp_tx_fill_stats() sets the head SQE's
+nr_frags to the full frame:
 
-  bpf_set_dentry_xattr+0x38/0x70
-  bpf_prog_5c3a9b6ead487187_path_link+0x55/0x5c
-  bpf_trampoline_6442529122+0x65/0xf9
-  security_path_link+0x39/0x60
-  filename_linkat+0x232/0x2c0
-  __x64_sys_linkat+0x55/0x80
+	ue->nr_frags += us->nr_frags;
 
-The ABBA variant left two tasks with the same stack in each run:
+The line above returns that full count. idpf then does
+xdpsq->xdp_tx -= cp.xdp_tx.
 
-  mkdir /mnt/A /mnt/B
-  python3 -c '
-  import os
-  if os.fork(): a, b = "/mnt/A", "/mnt/B/y"
-  else:         a, b = "/mnt/B", "/mnt/A/x"
-  while True:
-      try: os.link(a, b)
-      except OSError: pass'
+A frame can be sent short in at least two ways. First,
+__libeth_xdp_finalize_rx() flushes with:
 
-Case 2 first reads the file locally; this getxattr() returns ENODATA:
+	flush_bulk(bq, flags | LIBETH_XDP_TX_DROP);
 
-  echo x > /mnt/f
-  python3 -c 'import os; os.getxattr("/mnt/f", "user.x")'
+If the XDPSQ fills mid-frame, the head and some frags go out. Then
+libeth_xdp_tx_exception()->libeth_xdp_tx_return_bulk() skips the unsent
+frags without adjusting any counter:
 
-It then exports /mnt over NFSv4.2 to 127.0.0.1 and mounts it on /srv.
-The writes to /proc/net/rpc stand in for rpc.mountd:
+		if (!(frm->len_fl & LIBETH_XDP_TX_FIRST))
+			continue;
 
-  mount -t nfsd nfsd /proc/fs/nfsd
-  echo "-3 +4 +4.1 +4.2" > /proc/fs/nfsd/versions
-  echo "tcp 2049" > /proc/fs/nfsd/portlist
-  echo 1 > /proc/fs/nfsd/threads
-  N=2147483647
-  echo "nfsd 127.0.0.1 $N d" > /proc/net/rpc/auth.unix.ip/channel
-  printf 'd 1 \\x00000000 %s /mnt\n' $N > /proc/net/rpc/nfsd.fh/channel
-  echo "d /mnt $N 9218 65534 65534 0" > /proc/net/rpc/nfsd.export/channel
-  mount -t nfs4 -o vers=4.2,addr=127.0.0.1 127.0.0.1:/ /srv
-  python3 -c 'import os; os.getxattr("/srv/f", "user.x")'
+Second, libeth_xdp_tx_queue_bulk() breaks out of its frag loop when
+flush_bulk(bq, 0) fails. That leaves a MULTI head in the bulk without its
+remaining frags, so it is sent short later.
 
-The getxattr() never returns, and the nfsd thread is in D state:
+Each such event leaves the u32 xdpsq->xdp_tx lower by the number of missing
+frags. On an XSk XDPSQ, could xdp_tx then read 0 while that many XDP_TX
+buffers are still in flight? That would happen long before the 2^31 wrap
+described in the commit message.
 
-  bpf_set_dentry_xattr+0x38/0x70
-  bpf_prog_5c3a9b6ead487187_inode_getxattr+0x55/0x5c
-  bpf_trampoline_6442529050+0x61/0xf9
-  security_inode_getxattr+0x34/0x60
-  vfs_getxattr+0x7f/0x150
-  nfsd_getxattr+0x7b/0x220
-  nfsd4_proc_compound+0x2f3/0x800
+When that happens, idpf_xsksq_complete() takes the fast path:
 
-  WARNING: possible recursive locking detected
-  nfsd/98 is trying to acquire lock:
-  (&sb->s_type->i_mutex_key#9){++++}-{4:4}, at: bpf_set_dentry_xattr+0x38/0x70
-  but task is already holding lock:
-  (&sb->s_type->i_mutex_key#9){++++}-{4:4}, at: nfsd_getxattr+0x64/0x220
+	if (likely(!xdpsq->xdp_tx)) {
+		...
+		xsk_frames = done_frames;
 
-Thanks,
-Andrea
+This reports in-flight XDP_TX descriptors through xsk_tx_completed(). It
+also skips their SQEs without freeing the page-pool buffers.
+
+Before this patch the fast path never ran after the first XDP_TX, so the
+drift had no effect. The next patch in the series switches only
+LIBETH_SQE_XSK_TX / LIBETH_SQE_XSK_TX_FRAG to per-buffer counting. The
+LIBETH_SQE_XDP_TX case still adds sqe->nr_frags at the end of the series.
+
+[Severity: High]
+
+This is a pre-existing issue and was not introduced by this patch. Can an
+XSk-mode idpf XDPSQ be cleaned by idpf_xdpsq_complete() instead of
+idpf_xsksq_complete()?
+
+In struct idpf_tx_queue, dev and pool share a union:
+
+	union {
+		struct device *dev;
+		struct xsk_buff_pool *pool;
+	};
+
+idpf_xsk_setup_txq() sets txq->pool = pool, so txq->dev then holds the pool
+pointer.
+
+idpf_xdp_xmit() passes &vport->txqs[xdp_txq_offset] to
+libeth_xdp_xmit_do_bulk(), which picks a queue by CPU without checking XSK.
+Regular-Rx XDP_TX goes through idpf_xdp_tx_flush_bulk, which uses the same
+prep callback. idpf_xdp_tx_prep() then cleans with the non-XSk routine
+whatever the queue mode:
+
+	if (free < xdpsq->thresh)
+		free += idpf_xdpsq_complete(xdpsq, xdpsq->thresh);
+
+idpf_xdpsq_complete() builds:
+
+	struct libeth_cq_pp cp = {
+		.dev	= xdpsq->dev,
+
+For completed LIBETH_SQE_XDP_XMIT and LIBETH_SQE_XDP_XMIT_FRAG SQEs,
+__libeth_xdp_complete_tx() then calls:
+
+		dma_unmap_page(cp->dev, dma_unmap_addr(sqe, dma),
+			       dma_unmap_len(sqe, len), DMA_TO_DEVICE);
+
+Does that hand a struct xsk_buff_pool to the DMA API as a struct device?
+The DMA ops, IOMMU and swiotlb lookups would then read fields out of pool
+memory.
+
+In the same loop, XSk xmit SQEs are EMPTY. __libeth_xdp_complete_tx()
+returns early for them, and next_to_clean moves past them, but
+xsk_tx_completed() is never called. Would the completion ring entries
+reserved for those frames be lost?
+
+idpf_xsksq_complete() follows the intended rules: it uses
+xdpsq->pool->dev and reports EMPTY slots. No patch in this series changes
+idpf_xdp_tx_prep(), idpf_xdpsq_complete() or idpf_xdp_xmit().
+
+>  
+>  		cp->xss->packets++;
+>  		cp->xss->bytes += sqe->bytes;
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204142030.626820-1-bjorn%40kernel.org
