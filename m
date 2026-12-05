@@ -1,45 +1,126 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478229;
-	b=ozHyI2xgcWozX7lKHfNEiHP696LF7s0o7Pz8Lv5a0J9Zbz4U8wHe6DPQUmDLfvV98iHl
-	 RHj1Xsq/UcvovJHqJyaVcDd9sjdc3cXsS2ssM6V41zfNEEFWx68AixiFxB6FcO6L8wV91
-	 e0QJAUEMWiOul0lTJTdGCE0cd37ZhESe3Il/YLi7pCN8shOenyrVQ6n71HXu+wmY0opmi
-	 D77wXLdAOb4/ZjYBPeAOfDQvA/3ybv23bkgi5318M22ISeETU3JoLvlzGYou9tJXl6EZ5
-	 hGBIyFpECtwtDEupoWMC51fajIcNxwMClSEcdcPGxla0c8swnSB9oiBN3JVxQwD2xMw==
+	t=1796478473;
+	b=Ymc9fywWcsOhWD0Fivv3o9yb68F4Yk9iE3g3p2ruMYradw7DDBL4JxDrw5y0osEJJ2fk
+	 tpUoB092uIDHqnjIwDRAt2LZVtqunXAMiaRgHk1MEI8H4wQdXKgaqZmXSMFo1qHdRaq2L
+	 JrYZhnWWmrNs32BGsL3tfof7fFLkWsdqV1f6yyrP0NmlOzjzA2oVwqiwsQN7uY1tf6fRV
+	 yNMRsU5sWntxvaxuCyzD4fy9JP4xSlvJ9O+uzEgaScdN29kBaCFbu5EoRczMOa3lrXyVp
+	 GtMZWLPlFin3MN3fwHf0wuh/EuIZhVbuj+RPOinTUZOWwgwLXBx8G9Pn0Jw04eBCQFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478229;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=kcG6z3NPhpjocrpMyOq4HJtFQkCsMC4TrIfhKHcXPV8=;
-	b=UAJha0kAh1gtaRMiWA0wDQe7D7aY4v5hs+3qsHnB8D2K5u1b+MUtQzlCXRIsOlcQTbgt
-	 e4ilAOJ17McYmXekll0kwvY3l0DZJbbxDfIrGmkP0d2N53T9AZw178Jb3ICeKalTzLayt
-	 Q/WZBYHn8TG+bYx29XXi6MSNUj69mlqWRdYtwd9+U7dQ+BE9xcdc7gJ2ovVBQoEzDY4LI
-	 OqWPFDMmYVHdu7gUPYZ5ANJzLJLAMGmPX2Ph4a9qRA27NFrmWTXvbEKexnuEpHqY05wxt
-	 pbr/lJyE8ULenj7SrF5mRuCItutB+9Lrg+8X3mPBOQWkWvyeDhiHSx5ErXjTootdWFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796478473;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=4A7sKf0/Dz1VYTrJ84aF3VifVp6nUPV7DEGrZqdIjYM=;
+	b=y9CazYT3E+apu1dAcongfX0OSnwK4LFaJ081nobu8RIJigL7bp0DqJZ9kNNgsYlcfrVX
+	 noVyp5J1aNyt13jVRWO78crN7ClIYK6GpZlY5cwiP8xi1uEafjl/7PdWiy9fhlQm3JL1K
+	 xbvc+5WtrLUadvK8GBf3gSy+3M4a0Ef+f2w6+2PqvaXDhFUUfUwumbKQ/vkmgLcihFrb5
+	 iv35rzHVrS0gagK95Nn+Zlm2QyjR5Tt75KhA0lRe9Ow2nKp13V9sSuvu6sH+9g+JkyHR9
+	 nYfvZBkeFIF6g3HNO66TVt8cVcVK2WtfjV9eCkM8n4f+OgDesd8h7wVTYkqFeF6my4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxdDsa7I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3hq1Ob2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A94606A322;
-	Sat,  5 Dec 2026 13:43:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E71E3606A322;
+	Sat,  5 Dec 2026 13:47:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxdDsa7I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 044351F00936;
-	Sat,  5 Dec 2026 13:43:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3hq1Ob2
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BEA9E1F0092B;
+	Sat,  5 Dec 2026 13:47:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478228;
-	bh=kcG6z3NPhpjocrpMyOq4HJtFQkCsMC4TrIfhKHcXPV8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=TxdDsa7IRyYISrzTcloa6ZP0rcAXH94pXKLMF4tietCfr4i3Fo3FT8J4v79JI48Xz
-	 O8mdS3mfZIbyxp7NjeGLxSXbdaWUuTSlisUCSDmLBQuwJJr/nbH14/W2fFVaBRvtMu
-	 Q0yQNeoRKj1zNsM7nSsPeK/ecM5UAGqbrIzQCCnIqtdPReBvnDfiMh7O52lpLJapdT
-	 o641ALuXL3CKAAYn7n0It+E9OjmXCvsO5r/AuzCjpin8WVMpg/3rbdeMdthkhwHLm8
-	 qx+dApBz9s/cORwXVSo6cMj+5X266kiCi1cPvrh8CLj/4m9qMWkx0h6zKNQ4SpVDBE
-	 5Uxvej/6RdVGQ==
-Content-Type: multipart/mixed; boundary="===============0484382179714864383=="
+	s=k20260515; t=1796478472;
+	bh=4A7sKf0/Dz1VYTrJ84aF3VifVp6nUPV7DEGrZqdIjYM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=X3hq1Ob29GlBFmCq9LKSIgOZhWpLsnvpgJA8IU1nooMe9ml4/C/hXPeLRwokbhy8C
+	 1gtfIGAvothBEFnnKiZYfjKoM3k+tq8e1xdB37U3K7gwRQnZsSRVYWJ+bTjqFNxIph
+	 Q59P7ckHqcwZXODJWGcOxTUnMURMbWbBKSO6LV2AlD1fDnneKklBwurffDqgA94R14
+	 qNpFQT4blBmf9Oed9V7h27Bxoo9MxPp6/IKy1ySsqKqWbJr5+MLH/w7OcjTF7WHtCo
+	 8b2XV6E3YCyCkphXwRTp2EhGy1PFVMJE69ugCT2nb0BBomH4GWXd5Y/nYQQuk4okLq
+	 VrGg7VOHjyQTA==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	aleksa@amutable.com,
+	alex@amutable.com,
+	viro@zeniv.linux.org.uk,
+	ast@kernel.org,
+	akpm@linux-foundation.org,
+	andrii@kernel.org,
+	luto@amacapital.net,
+	arnd@arndb.de,
+	baolin.wang@linux.alibaba.com,
+	bsegall@google.com,
+	brauner@kernel.org,
+	daniel@iogearbox.net,
+	david@kernel.org,
+	dhowells@redhat.com,
+	dwmw2@infradead.org,
+	dave@stgolabs.net,
+	dietmar.eggemann@arm.com,
+	eddyz87@gmail.com,
+	emil@etsalapatis.com,
+	ebiggers@kernel.org,
+	georgia.garcia@canonical.com,
+	giuseppe@scrivano.org,
+	gnoack@google.com,
+	hughd@google.com,
+	ihor.solodrai@linux.dev,
+	mingo@redhat.com,
+	jmorris@namei.org,
+	jack@suse.cz,
+	jgg@nvidia.com,
+	jlayton@kernel.org,
+	jolsa@kernel.org,
+	john.johansen@canonical.com,
+	corbet@lwn.net,
+	josef@toxicpanda.com,
+	juri.lelli@redhat.com,
+	kees@kernel.org,
+	kprateek.nayak@amd.com,
+	kpsingh@kernel.org,
+	memxor@gmail.com,
+	lennart@poettering.net,
+	liam@infradead.org,
+	manfred@colorfullife.com,
+	martin.lau@linux.dev,
+	matt@bobrowski.net,
+	mgorman@suse.de,
+	mhocko@suse.com,
+	mic@digikod.net,
+	rppt@kernel.org,
+	neal@gompa.dev,
+	oleg@redhat.com,
+	paul@paul-moore.com,
+	ptikhomirov@virtuozzo.com,
+	peterz@infradead.org,
+	rdunlap@infradead.org,
+	serge@hallyn.com,
+	sergeh@kernel.org,
+	skhan@linuxfoundation.org,
+	song@kernel.org,
+	stephen.smalley.work@gmail.com,
+	rostedt@goodmis.org,
+	vschneid@redhat.com,
+	vincent.guittot@linaro.org,
+	yonghong.song@linux.dev,
+	zygmunt.krynicki@canonical.com
+Subject: Re: [RFC PATCH v10 02/28] userns: Add NS_SET_IDMAP ioctl
+Date: Sat,  5 Dec 2026 15:47:43 +0200
+Message-ID: <20261205134743.1870007-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205032633.1702772-3-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-3-jarkko@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,71 +130,178 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <d80fbbfc884f95ac93a7aee04ea64285d1d2389eae710581b100f0445960c379@mail.kernel.org>
-In-Reply-To: <20261205131119.105160-2-blum@kernel.org>
-References: <20261205131119.105160-2-blum@kernel.org>
-Subject: Re: [PATCH bpf-next v2] lib/buildid: Avoid wraparound when aligning ELF note sizes
-From: bot+bpf-ci@kernel.org
-To: blum@kernel.org,akpm@linux-foundation.org,song@kernel.org,jolsa@kernel.org,ihor.solodrai@linux.dev,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,yonghong.song@linux.dev,emil@etsalapatis.com
-Cc: blum@kernel.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sat,  5 Dec 2026 13:43:46 +0000 (UTC)
+Content-Transfer-Encoding: quoted-printable
 
---===============0484382179714864383==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-> lib/buildid: Avoid wraparound when aligning ELF note sizes
-
-TL;DR: Commit message only: it claims note sizes 0xfffffffd-0xffffffff
-wrapping to 0 is a problem, but the review finds no real behaviour change, and
-asks what this u64 patch actually fixes.
-
-> lib/buildid: Avoid wraparound when aligning ELF note sizes
->
-> For u32 note sizes, ALIGN() wraps the values 0xfffffffd through
-> 0xffffffff to 0 before check_add_overflow() runs. Parsing can then
-> continue as if the affected size were 0.
-> Use u64 for name_sz and desc_sz to avoid alignment wraparound, allowing
-> check_add_overflow() to reject these malformed notes early.
->
-> Signed-off-by: Thorsten Blum <blum@kernel.org>
-
-> diff --git a/lib/buildid.c b/lib/buildid.c
-> --- a/lib/buildid.c
-> +++ b/lib/buildid.c
-> @@ -161,7 +161,8 @@ static int parse_build_id(struct freader *r, unsigned char *build_id, __u32 *siz
->  {
->  	const char note_name[] = "GNU";
->  	const size_t note_name_sz = sizeof(note_name);
-> -	u32 build_id_off, new_off, note_end, name_sz, desc_sz;
-> +	u32 build_id_off, new_off, note_end;
-> +	u64 name_sz, desc_sz;
->  	const Elf32_Nhdr *nhdr;
->  	const char *data;
-
-An earlier version of this patch drew a review comment that only
-0xfffffffd, 0xfffffffe and 0xffffffff wrap, that they behave like size 0,
-and that size 0 is valid in n_namesz and n_descsz and gives the same
-new_off.  The thread is at:
-
-https://lore.kernel.org/all/DN8ARGULOD13.2ES34FRWS1M2B@gmail.com/
-
-The commit message still says "Parsing can then continue as if the affected
-size were 0."  Is that an actual problem?
-
-In parse_build_id(), new_off still advances by at least
-sizeof(Elf32_Nhdr) and stays within note_end for such a note.  A note with
-those sizes can never match, since a match needs name_sz == note_name_sz
-and desc_sz <= BUILD_ID_SIZE_MAX.
-
-Could the commit message explain what behavior changes with this patch,
-given that analysis?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47525085165
---===============0484382179714864383==--
+diff --git a/fs/nsfs.c b/fs/nsfs.c
+index c3c511133d80..f246930c9fa3 100644
+--- a/fs/nsfs.c
++++ b/fs/nsfs.c
+@@ -366,7 +366,7 @@ static long ns_ioctl(struct file *filp, unsigned int io=
+ctl,
+ 		if (ns->ns_type !=3D CLONE_NEWUSER)
+ 			return -EINVAL;
+=20
+-		return userns_set_idmap(filp, to_user_ns(ns),
++		return userns_set_idmap(to_user_ns(ns),
+ 					(const struct userns_idmap __user *)arg,
+ 					_IOC_SIZE(ioctl));
+ 	default:
+diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
+index 7181c6011b44..079c66cbfa1c 100644
+--- a/include/linux/user_namespace.h
++++ b/include/linux/user_namespace.h
+@@ -35,7 +35,8 @@ struct uid_gid_map { /* 64 bytes -- 1 cache line */
+ 	};
+ };
+=20
+-#define USERNS_INIT_FLAGS USERNS_SETGROUPS_ALLOWED
++#define USERNS_STATE_SETGROUPS_ALLOWED 1UL
++#define USERNS_INIT_FLAGS USERNS_STATE_SETGROUPS_ALLOWED
+=20
+ struct ucounts;
+ struct userns_idmap;
+@@ -207,7 +208,7 @@ extern bool in_userns(const struct user_namespace *ance=
+stor,
+ 		       const struct user_namespace *child);
+ extern bool current_in_userns(const struct user_namespace *target_ns);
+ struct ns_common *ns_get_owner(struct ns_common *ns);
+-long userns_set_idmap(struct file *file, struct user_namespace *ns,
++long userns_set_idmap(struct user_namespace *ns,
+ 		      const struct userns_idmap __user *map, size_t size);
+=20
+ #if IS_ENABLED(CONFIG_KUNIT)
+@@ -267,8 +268,7 @@ static inline struct ns_common *ns_get_owner(struct ns_=
+common *ns)
+ 	return ERR_PTR(-EPERM);
+ }
+=20
+-static inline long userns_set_idmap(struct file *file,
+-				    struct user_namespace *ns,
++static inline long userns_set_idmap(struct user_namespace *ns,
+ 				    const struct userns_idmap __user *map,
+ 				    size_t size)
+ {
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index 0a6d77b57798..1ab18f621980 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -150,7 +150,7 @@ int create_user_ns(struct cred *new)
+ 	set_userns_rlimit_max(ns, UCOUNT_RLIMIT_MEMLOCK, rlimit(RLIMIT_MEMLOCK));
+ 	ns->ucounts =3D ucounts;
+=20
+-	/* Inherit USERNS_SETGROUPS_ALLOWED from our parent */
++	/* Inherit the setgroups policy from our parent. */
+ 	mutex_lock(&userns_state_mutex);
+ 	ns->flags =3D parent_ns->flags;
+ 	mutex_unlock(&userns_state_mutex);
+@@ -1034,7 +1034,7 @@ static bool unpriv_idmap_permitted(const struct user_=
+namespace *ns,
+ 	if (cap_setid =3D=3D CAP_SETUID)
+ 		return uid_eq(make_kuid(ns->parent, id), cred->euid);
+ 	if (cap_setid =3D=3D CAP_SETGID)
+-		return !(ns_flags & USERNS_SETGROUPS_ALLOWED) &&
++		return !(ns_flags & USERNS_STATE_SETGROUPS_ALLOWED) &&
+ 		       gid_eq(make_kgid(ns->parent, id), cred->egid);
+ 	return false;
+ }
+@@ -1246,27 +1246,24 @@ static int parse_user_idmap_extents(__u64 uptr, __u=
+32 nr_extents,
+=20
+ /**
+  * userns_set_idmap - Handle %NS_SET_IDMAP on a user namespace nsfs file
+- * @filp: ``nsfs`` file referencing @ns
+  * @ns: Target user namespace
+  * @map: User pointer to &struct userns_idmap configuration
+  * @size: Size of @map in bytes, encoded in the ioctl number
+  *
+  * Atomically configure UID, GID, and project ID mappings (and, when
+- * @map->nr_gid_extents is non-zero, the %USERNS_SETGROUPS_ALLOWED policy)=
+ of
+- * @ns. Requires ``CAP_SYS_ADMIN`` over @ns in the caller's or @filp opene=
+r's
+- * credentials, with parent ID ranges authorized against the caller's
+- * credentials.
++ * @map->nr_gid_extents is non-zero, the setgroups policy) of @ns. The
++ * caller must have ``CAP_SYS_ADMIN`` over @ns; the descriptor does not
++ * confer authority. Parent ID ranges are authorized against the caller.
+  *
+  * Return: 0 on success, negative error code on failure.
+  */
+-long userns_set_idmap(struct file *filp, struct user_namespace *ns,
++long userns_set_idmap(struct user_namespace *ns,
+ 		      const struct userns_idmap __user *map, size_t size)
+ {
+ 	struct uid_gid_map new_uid =3D {}, new_gid =3D {}, new_projid =3D {};
+ 	struct userns_idmap req =3D {};
+ 	unsigned long new_flags;
+ 	unsigned int flags;
+-	bool file_ok;
+ 	int ret;
+=20
+ 	BUILD_BUG_ON(sizeof(struct userns_idmap) !=3D USERNS_IDMAP_SIZE_VER0);
+@@ -1292,10 +1289,7 @@ long userns_set_idmap(struct file *filp, struct user=
+_namespace *ns,
+ 	if (current_user_ns() !=3D ns && current_user_ns() !=3D ns->parent)
+ 		return -EPERM;
+=20
+-	file_ok =3D (filp->f_cred->user_ns =3D=3D ns ||
+-		   filp->f_cred->user_ns =3D=3D ns->parent) &&
+-		  file_ns_capable(filp, ns, CAP_SYS_ADMIN);
+-	if (!ns_capable(ns, CAP_SYS_ADMIN) && !file_ok)
++	if (!ns_capable(ns, CAP_SYS_ADMIN))
+ 		return -EPERM;
+=20
+ 	if (req.nr_uid_extents) {
+@@ -1331,10 +1325,10 @@ long userns_set_idmap(struct file *filp, struct use=
+r_namespace *ns,
+=20
+ 	if (req.nr_gid_extents) {
+ 		if ((flags & USERNS_SETGROUPS_ALLOWED) &&
+-		    !(new_flags & USERNS_SETGROUPS_ALLOWED))
++		    !(new_flags & USERNS_STATE_SETGROUPS_ALLOWED))
+ 			goto out_unlock;
+ 		if (!(flags & USERNS_SETGROUPS_ALLOWED))
+-			new_flags &=3D ~USERNS_SETGROUPS_ALLOWED;
++			new_flags &=3D ~USERNS_STATE_SETGROUPS_ALLOWED;
+ 	}
+=20
+ 	if (req.nr_uid_extents) {
+@@ -1465,7 +1459,7 @@ int proc_setgroups_show(struct seq_file *seq, void *v)
+ 	unsigned long userns_flags =3D READ_ONCE(ns->flags);
+=20
+ 	seq_printf(seq, "%s\n",
+-		   (userns_flags & USERNS_SETGROUPS_ALLOWED) ?
++		   (userns_flags & USERNS_STATE_SETGROUPS_ALLOWED) ?
+ 		   "allow" : "deny");
+ 	return 0;
+ }
+@@ -1515,7 +1509,7 @@ ssize_t proc_setgroups_write(struct file *file, const=
+ char __user *buf,
+ 		/* Enabling setgroups after setgroups has been disabled
+ 		 * is not allowed.
+ 		 */
+-		if (!(ns->flags & USERNS_SETGROUPS_ALLOWED))
++		if (!(ns->flags & USERNS_STATE_SETGROUPS_ALLOWED))
+ 			goto out_unlock;
+ 	} else {
+ 		/* Permanently disabling setgroups after setgroups has
+@@ -1523,7 +1517,7 @@ ssize_t proc_setgroups_write(struct file *file, const=
+ char __user *buf,
+ 		 */
+ 		if (ns->gid_map.nr_extents !=3D 0)
+ 			goto out_unlock;
+-		ns->flags &=3D ~USERNS_SETGROUPS_ALLOWED;
++		ns->flags &=3D ~USERNS_STATE_SETGROUPS_ALLOWED;
+ 	}
+ 	mutex_unlock(&userns_state_mutex);
+=20
+@@ -1547,7 +1541,7 @@ bool userns_may_setgroups(const struct user_namespace=
+ *ns)
+ 	 */
+ 	allowed =3D ns->gid_map.nr_extents !=3D 0;
+ 	/* Is setgroups allowed? */
+-	allowed =3D allowed && (ns->flags & USERNS_SETGROUPS_ALLOWED);
++	allowed =3D allowed && (ns->flags & USERNS_STATE_SETGROUPS_ALLOWED);
+ 	mutex_unlock(&userns_state_mutex);
+=20
+ 	return allowed;
