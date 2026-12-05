@@ -1,97 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796493100;
-	b=WJ0Wt0KsrQW/6/1ODFNi5vy2ir+KFqEztxx8H3Q1Lqkisl8+ZHQva10ewNnb4jFUf8e2
-	 pPFcK2242gDAlJU02SLdcqwrbzwZ+uoGUX6n6YMB4dnrvz4eBAN20514aAUVT1WdNY3d5
-	 kJktxGEJfeKZaHNS22wjSlJuAvCtQV819UTRxjP4EAy+MDGVwwDDzCqosuV65HUjJ89ke
-	 NT61TLOFyIl9tv+BsLKid1gZQhIDA0XI3uGLYkk5RnsY5geLVm6IXxgMmG7ysF0/0JOK2
-	 6cuCgmZGUCJvTe4piOtMmeQBqmmECsr5zzmBVTPzqEYPvvvfB+walW3aSbQhdSg1SSw==
+	t=1796493416;
+	b=F8/Bnz1Fz+RhMnTnsyEY4gPO6FEwOne9/WEz4LNHzlhEQ9jY3KTzPzOObw0nA3imdiUZ
+	 9xii4XOVHo2tXMS4uBDkVVM+XN0pXoSDsL7rnB+hq/V94Y7IE84wCeuUjrxoFIBaoE0ov
+	 /wwkJOnZYXmDA1mfG9cBxUEuCqN44WDrwehd5ogqusoLmQZc8h303PvdkHfcHS7Zi1j9K
+	 ISmh1NCnT+B+mh8E9DSprn/LxwGGrCUOxiZHjGeXBEM9LxjxJzKdQzxdRlk+nMIHgE57r
+	 IzCIJ1HQj7kGfLU+zRh89Q/I7dgC9cRnJmF6alQ6b8hpdvjznB42kFpcQsFzAyADqcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796493100;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8eiaxcgLiEUSxDjSFjBTtnkB9Y4TnMe+SOhOip1oEBs=;
-	b=DXPZ1jdVXSWPO9CFoOdCvWcLgxw/itxhHT4pjyapxhAgbdLM/P12NJltoDxbXzy16Zhl
-	 L7LutTrMbTYZgFleVCpkNcRybNwn8YSiVUp0kZAOSOvCX5RPHXfxntH1/EeaPk777G/AW
-	 i3W2Jp971S0hVnA+T8iaQ/NPN1W79I9mD5snKJE61+qpFgXES2OpqN+6ZljaUxm7z2b4C
-	 QV61uGcEvkkLS+y0RHP9rI4hVrajMfpQS1DTtG3NjZl1fq3g6OJ/bZJxI1fAZd5VS1fho
-	 U1JSAk+udZoo9tmBCd8rxXaSLCG/Yp9jJ2KQSQj8sb6QN4Cj4ZO3apaXnUfzzMgDqBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796493416;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=nskHDU2scUaAt6Sfj0IENG3/71KW3bCO/ZK1sI1yU1j5lUPYmvGSqj2bDdJnv4amVF2A
+	 XBf7M7u7XcbRd4l0OLCA4boMV4+qgzYVqDn+79S8DK8GGa9+rTGmGALM3IS6fIHH9TQ3z
+	 CSXVwyC1nxjAWeuBdwAFZKRJHFo1I6nmTnCv6wQNthaZS/w92OMMZ2OjSIp/ISub5LXA8
+	 vBC0uLfQA1nUFSWHWQfhaxChg4pFXQ4XJmFvKdRmCzs6o8xv/66qKbE1e6PVK0+Anp4X7
+	 kJMfBEqi01Ek8GM2Ez92toy5vYAl9zjihoQS16MivDHJiBzHJ5K8k/hJ4i2uov978fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ZqAG9fbH;
-	arc=none smtp.remote-ip=209.85.222.44
-Received: from mail-ua1-f44.google.com (mail-ua1-f44.google.com [209.85.222.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwmHLx5k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79142606A31F
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 17:51:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79142606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2793606A31F;
+	Sat,  5 Dec 2026 17:56:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ZqAG9fbH
-Received: by mail-ua1-f44.google.com with SMTP id a1e0cc1a2514c-990703f817fso1068576241.1
-        for <bpf@vger.kernel.org>; Sat, 05 Dec 2026 09:51:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1796493098; x=1797097898; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8eiaxcgLiEUSxDjSFjBTtnkB9Y4TnMe+SOhOip1oEBs=;
-        b=ZqAG9fbHCPym1wVRB3ncBCQb1wQ3+n94EbFT4q8iIwDUZUGefGn6y069Ib8VhdrhtQ
-         UKqWy2swWRZdUToZnCHrVHPwzaWmy/uJ7gXYyemamTAGnlhHBfhBsXNLwhMJWZcIBjSI
-         QL3CGGY5V0y3T9LVYVeWCrDWcwRPX2MRFsZlw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796493098; x=1797097898;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8eiaxcgLiEUSxDjSFjBTtnkB9Y4TnMe+SOhOip1oEBs=;
-        b=fV7DJuFxYwklmjDVMJA4SzJ5JRbhdiWBfF9VsuE/AgWyZtGsurX48Yg0KS3Qq6Witp
-         qDjLwlQdBXmoFWCbCX8VifkofTPAiFtPXUfq+tapQx/5ejzg0KodScnd5sk14JQ1vJob
-         B2lLQfxw4dRbATEUFpxVRdHX34tn0cJqt9VXqufHIEpsWnbndTgQrQ4lAo3Qr6LDnRZu
-         f+kJJPe5DaDq2hxhoFByu6SRnHFrIN1ntQ4BMqofHxwFV+fN0KlBkur5PCGyjmY8vDia
-         L2rCwCHnn8mVktrz/KIRacp6zt75niZu82kXHK+o+/qEDMpVUxg3kuUtQNXU9brZAey2
-         yARQ==
-X-Forwarded-Encrypted: i=1; AL+hErHL0l1Zstdw/X9RreJOV6aGRlZIQ22OUdhDj+55NqgEtRZ+XewAHhZGg+2OhtkrjW5up9o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFoP7wnYmurjQQBaHtkh6Po+Eu5Mo4rTDTQYYNh55EDiWwqvjhr
-	ZUueq+OV5xPEeUtRl6e8uMi/69BJCwW6GlY9iH6DGKfm6BeQsScHOZG7xh+rPTfWiA==
-X-Gm-Gg: AZFdTZflnh7VEIaaLeTjYM5+rnhRWyzMNjGd1nJY2eQRedifvd7w01AzJ80CpAQO2BA
-	LgeuAIZnMLkT2jNj53H16/Kev3ySHMV437pGyd3Nl2ZfPgUCqA5T5xuNjJRf3v+kOV9to8L3tcm
-	ToWxR9pKiV3PGiMYLkphfd0rz3PFUAK2VpSr1cUH/uDHdm/sBSeR0l882urBraMTaTSUBU71Xh1
-	p7TPqcTtguBsd9gWd5TDJleKXJ//LizhgKbF+GdQi2Fv1B5z311NOJBELsVNykrOMn+siL1myJB
-	sSSwlCv8KT5wQ1oDleDIOj+kzjRocAE7U6Hr5jUdhOo5PHMc0jD1rJIc7MDXoP39ew+s0HPwhpl
-	vqPctu19XXNnaQJm3JxdmJEL9ywMKMzWlJFjp/IDDgY+xAGfzcj40G2JW88E37lrNr+9aWlv3o9
-	9p6kQRSNgYU6zXeJTRFT8Wj9BSweQlHXlYxS1KHdfy+57QAGUe8Mj+PHOhS9SJz2d7Cih2758OG
-	ZXu3Yu/a6j9gz6mH/JO6irS9xq+d7fT0medvC1G3CexylHy61J7wLvwggMwoyrHIcXYafH4Oyvw
-	o+uGYJHogOGwplgC9Oa7662GZgfucIW85iivpv1AUfLxCnzaAUDHssrnfiU6btFIut8nMfXIOij
-	SdsYAAq3A8HmyVGioMbCD1HuXz3j4IO1pKWCbarqSqVjaVGkNSX4yd40DfSRNabmKiPF/quBK
-X-Received: by 2002:a05:6122:390f:b0:5e6:82ca:c551 with SMTP id 71dfb90a1353d-5f01d110f31mr5315538e0c.22.1796493098259;
-        Sat, 05 Dec 2026 09:51:38 -0800 (PST)
-Received: from tg.tail33bf8.ts.net ([174.94.23.9])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d3bf4d6sm3140992e0c.10.2026.12.05.09.51.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 09:51:37 -0800 (PST)
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-To: netdev@vger.kernel.org
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	bpf@vger.kernel.org,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Victor Nogueira <victor@mojatatu.com>
-Subject: [PATCH net-next v2] net: neighbour: skip the stale dst lookup for a redirected skb
-Date: Sat,  5 Dec 2026 12:51:14 -0500
-Message-ID: <CORE-J9UK.v2.r0.20261205124820-1@mojatatu.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwmHLx5k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6D641F0092B;
+	Sat,  5 Dec 2026 17:56:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796493415;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IwmHLx5k0FNE3I9UOoJ3TaPJEaTDfoC0Codm/RuDwDJrLD+7NI74w+LtkQ2akph7b
+	 yVdjOcCXpHpGqY7QDt202Da4PXypqi3IvJ+uJkuxsFAWkoTY7hfacBI75TRbK654DR
+	 /Mt/w5zgjdvJ2G6omwaWipIVhC3BdaoCsH8dlgllIAB1XYfWvn4GUgwJw9/1mAqDCQ
+	 hQiyooKIntxBCoNT1E+k9w7qndZRjg7TmxU0ggJ2sm+ObTYY06QC6xxVtJiAmJ6GBG
+	 XQ6uUUkyQaSxG6ECpI8nSu898tvsvtJTRjcP2E8ntkWc4+Il1OxXTdJaCxwWv2vUmS
+	 sCYx5q51qRUkw==
+From: netdev-bot+sinfo@kernel.org
+To: Jamal Hadi Salim <jhs@mojatatu.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Willem de Bruijn <willemb@google.com>, bpf@vger.kernel.org,
+ Alexei Starovoitov <ast@kernel.org>, Jiri Pirko <jiri@resnulli.us>,
+ Victor Nogueira <victor@mojatatu.com>
+Subject: Re: [PATCH net-next v2] net: neighbour: skip the stale dst lookup for
+ a redirected skb
+Date: Sat, 05 Dec 2026 17:56:54 +0000
+Message-ID: <179649341442.3305.5323220470036877508@kernel.org>
+In-Reply-To: <CORE-J9UK.v2.r0.20261205124820-1@mojatatu.com>
+References: <CORE-J9UK.v2.r0.20261205124820-1@mojatatu.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -101,119 +66,22 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Alexei Starovoitov suggested guarding the re-lookup in
-neigh_update_process_arp_queue() with the skb's device instead of changing
-every producer that steers a packet to another device. This is that guard.
+Hi!
 
-The issue:
-neigh_update_process_arp_queue() re-looks the neighbour up from the skb's
-dst, because shapers, eql and sch_teql can output a packet through a
-different neigh object and it has to be reinjected at the top of the path.
-A packet steered to another device by bpf_redirect_neigh(), or by an nft
-"fwd ... device" rule, is parked on that device's neighbour while its dst
-is still the route that named the device it arrived on. The lookup returns
-the neighbour of that route, so the drained frame leaves the parking
-device with the arrived-on device's source address and that route's
-neighbour as the destination.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-The Fix:
-Skip the lookup when skb->dev is already neigh->dev; the parking neighbour
-is the top-level one in that case and can reinject the packet itself. The
-condition never consults dst->dev: teql still takes the lookup because
-there skb->dev is the master, not the slave's neigh->dev.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Some context:
-A route for one device is a normal thing to find on a frame that leaves
-another one; bpf_redirect() and mirred have always produced it, and the
-packet has to keep it for the xfrm, tunnel and lwtstate consumers further
-down. lwtstate, NBMA tunnels, the route realm and ICMP errors are
-unaffected, and the fast path does not change.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Conditions to recreate the bug:
-Two network namespaces joined by two veth pairs, va/vb in the first and
-va_peer/vb_peer in the second. vb_peer carries no address, so the
-neighbour for its side stays unresolved.
-
-    ip netns add ns1
-    ip netns add ns2
-    ip link add va type veth peer name va_peer
-    ip link add vb type veth peer name vb_peer
-    ip link set va netns ns1
-    ip link set va_peer netns ns2
-    ip link set vb netns ns1
-    ip link set vb_peer netns ns2
-    ip -n ns1 link set va address 02:aa:00:00:00:01
-    ip -n ns1 link set vb address 02:bb:00:00:00:01
-    ip -n ns1 addr add 10.10.0.1/24 dev va
-    ip -n ns1 addr add 10.1.0.1/24 dev vb
-    ip -n ns2 addr add 10.10.0.2/24 dev va_peer
-    ip -n ns1 link set va up
-    ip -n ns1 link set vb up
-    ip -n ns2 link set va_peer up
-    ip -n ns2 link set vb_peer up
-    ip -n ns1 neigh replace 10.10.0.2 lladdr 02:aa:00:00:00:ab dev va nud permanent
-    ip netns exec ns1 nft add table netdev t
-    ip netns exec ns1 nft "add chain netdev t c { type filter hook egress device va priority 0; policy accept; }"
-    ip netns exec ns1 nft add rule netdev t c fwd ip to 10.1.0.2 device vb
-
-One packet to 10.10.0.2 egresses va and the rule steers it through vb to
-10.1.0.2, whose neighbour is incomplete, so it is parked there with va's
-route. A cls_bpf program returning
-
-    struct bpf_redir_neigh nh = { .nh_family = AF_INET,
-                                  .ipv4_nh = htonl(0x0a010002) };
-
-    return bpf_redirect_neigh(vb, &nh, sizeof(nh), 0);
-
-in the same hook produces the same park. Making that neighbour valid
-drains the queue:
-
-    ip -n ns1 neigh replace 10.1.0.2 lladdr 02:bb:00:00:00:cd dev vb nud permanent
-
-The single frame that leaves vb_peer carries 02:aa:00:00:00:01 as its
-source and 02:aa:00:00:00:ab as its destination instead of vb's own
-addresses.
-
-Setup needs CAP_NET_ADMIN in a user namespace of its own (unshare -Urn);
-the payload itself does not.  The bpf_redirect_neigh() arm is a
-higher-privileged alternative; the nft route above is the minimum.
-
-Fixes: 13a43d94ab02 ("neigh: Convert over to dst_neigh_lookup_skb().")
-Link: https://lore.kernel.org/netdev/DMX7RM93TMGR.AXFN4YJ55REF@gmail.com/
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Acked-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
-
----
-v1 -> v2:
-- say what the guard actually tests: it is skipped when skb->dev is
-already neigh->dev and never consults dst->dev, so teql still takes the
-lookup because there skb->dev is the master, not the slave's neigh->dev.
-- add the Fixes: tag for the drain's dst-based re-lookup, and carry
-Alexei's Acked-by.
----
- net/core/neighbour.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/net/core/neighbour.c b/net/core/neighbour.c
-index 887d2e35cd04..219dc89716f8 100644
---- a/net/core/neighbour.c
-+++ b/net/core/neighbour.c
-@@ -1334,9 +1334,11 @@ static void neigh_update_process_arp_queue(struct neighbour *neigh)
- 		 * the packet in the output path.  So what we need to do
- 		 * here is re-lookup the top-level neigh in the path so
- 		 * we can reinject the packet there.
-+		 * When skb->dev is neigh->dev 'neigh' is the top-level one.
-+		 * dst can be a route via another device after a redirect.
- 		 */
- 		n2 = NULL;
--		if (dst &&
-+		if (dst && skb->dev != neigh->dev &&
- 		    READ_ONCE(dst->obsolete) != DST_OBSOLETE_DEAD) {
- 			n2 = dst_neigh_lookup_skb(dst, skb);
- 			if (n2)
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.43.0
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
