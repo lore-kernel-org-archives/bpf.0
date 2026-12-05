@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442842;
-	b=DsXmUQK6sTCUagxl5WUo4X/ol9H+C18JYxXiRpw+gq3PbMk6kYRc8tOhPh5aBur0q5y2
-	 8teMHyUJHk2RwSCwIp96Ay5/BCJIopHZPeU60loS8Cd/WInh8hhZwOsjheYKJX/kln0O+
-	 THz31+7wV/EE5T8qJNnyvLjpTe6vH7OsDqlkmM6YCLt+eiaMFPJKSBozVaz+Z7FqC9hPy
-	 PafI8RB7orvkLT+7w5klZLxdNp73viCl8i/bu1ljr4dMaFC9RvsbELe9A3eIctYcSURHw
-	 tbKW0eZ24Hx3wzOusEBjgXB8Dsul+UbiEZTD5f2bqrccPO3hFm6tWM8YaiHPxWDgo2A==
+	t=1796442860;
+	b=QkSMNkPZfT1DFXE9rS3MSsJj0SNEvl6D9RjowjhicRIkyR7HTX8BBy9uJwR+/RwgHamG
+	 Zxmh7mVMG5tUoEcrv7Hvw3Ke/JvNCbBenzhffWxNUkQQzcMQzbsTylKDKGiOu8FG71t/W
+	 dITKDggPv81p4VZULOqjACToxTKczuzNo1I6sni5uvFUoeqJyPV8n5WcB+GOL2iPGny6y
+	 Jidu3x3DSlVRWt112CL3r/dYY4BS5LtHs6CAzsyHZKun68FuYreYL/C0oubopLYJHsqbG
+	 YhCcH6U1adlTfO7fs4MoCS7IB56XPbsVCraEMzoMLetiJ6Op7t2c9S8d9iZBSNgu8Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442860;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=nV62HtlttzuY6qFeiPLadZRUqdOtYSTemdE90BZstI4=;
-	b=hq0vR9LXin7ye6Jd3O7+n75s++kY77Yo/bdu8NyzhcfbP0h9D1cM7FoL59oCSPUkXbXX
-	 zIWFF9Tok0nAd/x6QgwM7vxftLt0Dmx7/X7Fs6dHDQIy8CWIfaE4HGUDFNkIeNk3hwL7f
-	 NZLRmzSoKyz2HpeGqcKa49ty0ZsUuZOQYzcVqoW98VrWkFr//WLvr9Q9nSfrh7ZQCME9z
-	 aMOg/qNPYoUjwbjiXkyaRks0Q3aQ3wwi+OlLOkZVXFw9YNoFNs6g7AhBJFpge69aW2KoH
-	 pd1bZr03VJWViZsRbqIL6tS7k1cEsCzrJtMYzYPCetIeMSPMf+W1CeIQJLgtNZ47lDw==
+	bh=3XwwMJ7YpO7n8cIgKvjEkSNkrfG/gpEaWMLzpr2s6Iw=;
+	b=aGsillN8xCnKJI7lxjmdqHJlC4skqMXSBT4V98hFyTzRqAm6FvJUfE/jGXN+KXgdIWYJ
+	 M8oOBHDSVHZJK6vBVNbEiLIvC+4eyLx/3YKdNv3mqRYx/Ed/0d/fwlpB4ARK8wqkRcoik
+	 Wm4FhBuJWGpfyaewLoABA7OjFhcqLyUn88ppqIhrEPka4w4kv+8PD3aMOIXYDR6ltz8js
+	 VM4l9gSQS7eJgtbvxZxYC+OJIoN70yCxlMDtkAdP7Ea63c1PjRQmat7VzxfSFxBuEcqgv
+	 hVGwjrbJI6fHgQzLEAzgpUyOHSX17TCDc2pjbz20ZZQt5DZEW02ByOeVUdYnWFHcP4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RF92Leh7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IJaptpsA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83965606A322;
-	Sat,  5 Dec 2026 03:54:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3693F606A330;
+	Sat,  5 Dec 2026 03:54:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RF92Leh7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AD6C1F00A07;
-	Sat,  5 Dec 2026 03:53:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IJaptpsA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90C8E1F00936;
+	Sat,  5 Dec 2026 03:54:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796442842;
-	bh=nV62HtlttzuY6qFeiPLadZRUqdOtYSTemdE90BZstI4=;
+	s=k20260515; t=1796442859;
+	bh=3XwwMJ7YpO7n8cIgKvjEkSNkrfG/gpEaWMLzpr2s6Iw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RF92Leh7ZrT65IWiD+jsUANmS23BG0n0XL0YSObmU0nqK04pswDucZVrXtKrFnuto
-	 5QNVdJ8sNZum5aUCq0zTSQUowL8PpzhaP9vmPAXLO3+VV4tkPHEcEkPcv9pLotvCSB
-	 r7f1Cb1yEVX53YrCQ0Y2TAe6sk2v+T3N2T3wgHGUsrgnU1orPyhAsx3UNRwZ7I0Izh
-	 5c4at5VMwBLaJjACz4C1PMEyCKRIGUH7GQN8/Va0x6kWFs5GFMYc8mmqQn8vszV2sP
-	 JAAypDE756fKXcArtKzKUyvyBek40FhSV88rGSYZBRvffvw/s4FKUvqIHZ2JnEHfhQ
-	 /lnXrMRdl7ndQ==
-Message-ID: <sashiko-outbox-251016@kernel.org>
+	b=IJaptpsAmpNsaKN21fZ1LeKUBVGC/nBOntY8YGdlvAblPzFOUzaM4UFG3tR1wLkVC
+	 9/5l9qHM5iG4i4JXQcsA7V+NmfYRl0kcwBqT8nHyYm5/uTWQbkHOrPDpfhj5PYRHBX
+	 QEOF3e/SREIqlFzD4YA3RvvcBKX3S+OboiuBZ+0OkDhTEuYPzzQ9d5Qjzo8nJ/qhce
+	 +iCIMFmm2VioC1SmPCM8/zRDf8H9xw0mN5VJTo7POJjobj7SpN9G1mFLcIbmfIo7SX
+	 JXMj+4aJs1i/jgQT+9pq0MW89oukiDlYHV6SPpUZV9kkcaazi8O/OvfB6JTcq0lIcW
+	 Oh2+MldLrwJYw==
+Message-ID: <sashiko-outbox-251018@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v10 26/28] ioctl: Register the runfd ioctl range
+Subject: Re: [RFC PATCH v10 24/28] bpf: Register run LSM hooks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -76,12 +76,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261205032633.1702772-27-jarkko@kernel.org>
+In-Reply-To: <20261205032633.1702772-25-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-27-jarkko@kernel.org>
+ <20261205032633.1702772-25-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 03:53:59 +0000
+Date: Sat, 05 Dec 2026 03:54:17 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,54 +91,35 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] docs: misaligned runfd row in ioctl-number.rst breaks Sphinx
-  table parsing
-- [Low] docs: commit message misspells RUNFD_GET_NSFD and
-  RUNFD_SHARE_NSFD macros
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] bpf: unused linux/runfd.h include in kernel/bpf/bpf_lsm.c
 --
 
-commit 12f24bb8c444011258c204f7e19c1be777f577f1
+commit 18ecb711d622c12bdb132de0bbfc99e9963d9f28
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-ioctl: Register the runfd ioctl range
+bpf: Register run LSM hooks
 
-This commit registers ioctl magic 0xB9 (sequence numbers 0x00 through
-0x0F) for uapi/linux/runfd.h in the ioctl-number documentation table.
+This commit registers the runfd LSM hooks in the sleepable and untrusted
+BPF LSM hook sets under CONFIG_RUNFD.
 
-> Reserve ioctl magic 0xB9, sequence numbers 0x00 through 0x0F, for
-> RUNFS_GET_NFSD and RUNFS_SHARE_NFSD.
+> diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+> index ae23511fd811b..f41cebc1af4a7 100644
+> --- a/kernel/bpf/bpf_lsm.c
+> +++ b/kernel/bpf/bpf_lsm.c
+> @@ -16,6 +16,7 @@
+>  #include <linux/btf_ids.h>
+>  #include <linux/ima.h>
+>  #include <linux/bpf-cgroup.h>
+> +#include <linux/runfd.h>
 
 [Severity: Low]
-The commit message refers to RUNFS_GET_NFSD and RUNFS_SHARE_NFSD, but
-include/uapi/linux/runfd.h defines these ioctls as RUNFD_GET_NSFD and
-RUNFD_SHARE_NSFD.
-
-> diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documen=
-tation/userspace-api/ioctl/ioctl-number.rst
-> index dbe4620409999..ee1f8cd048c27 100644
-> --- a/Documentation/userspace-api/ioctl/ioctl-number.rst
-> +++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
-> @@ -385,6 +385,7 @@ Code  Seq#    Include File                           =
-                  Comments
->  0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                M=
-arvell CN10K DPI driver
->  0xB8  all    uapi/linux/mshv.h                                         M=
-icrosoft Hyper-V /dev/mshv driver
->                                                                         <=
-mailto:linux-hyperv@vger.kernel.org>
-> +0xB9  00-0F  uapi/linux/runfd.h                                       ru=
-nfd uAPI
-
-[Severity: Medium]
-Does this row start the Comments column one space too early?
-
-"runfd uAPI" begins inside the single-space column margin separating
-Include File and Comments, which causes make htmldocs to fail with a
-malformed table error.  Adding one space after uapi/linux/runfd.h
-aligns it with the surrounding entries.
+Is this include needed?  Nothing in kernel/bpf/bpf_lsm.c uses anything from
+linux/runfd.h, and struct run is already forward-declared in
+include/linux/security.h (pulled in via include/linux/lsm_hooks.h) for the
+LSM_HOOK prototypes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032633.1702=
-772-1-jarkko@kernel.org?part=3D26
+772-1-jarkko@kernel.org?part=3D24
