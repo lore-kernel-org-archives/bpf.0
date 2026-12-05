@@ -1,115 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442030;
-	b=coy+1rJENZQmVmp0l3FlX1W+3aedrRREP/j0jaf76ZzzoX8FYG/SNNgUXEUFC8YHfrtz
-	 E5ObDCUV/UGy8b4bkVWK7zJfHpFmKxixdKUX2YG+FIbBzXAM5YXtOXeXkFg3FapagLNh5
-	 IIS5q6HWPKjXrFAXhjlhnPLdierTmgy2jJaLPK2vJdc0SE5BJAHjNT6I6ny2rDuhYnEo5
-	 jbnkQOuWtCqRhCNmA5It/n+T/KC5YIrmR7Y6Fa+vkR3h5KCxFQAkHzW8tmEHdUsUd4rtw
-	 tEcJIzoPGf1OIv6xAt+NJ2LIm2bzoyczEbTsjtO+BS036B4UBGArDxAIFCtj5eeLFTA==
+	t=1796442416;
+	b=ga1mggHa+VVdj4a0ukqqhbTBnn9wTKNcXGxcSV2bV/MJd6O0UWT6CeSZcl/tlA2fCUIr
+	 WNUR31Ld7Qy0dYcUIb6EZfFIqrfbMdvNnOkJNjV4oki4FjfP4MhzCabjLq5FYtx3pj1cE
+	 zI2oAw5ltT277VBoeoDwQAQgDgCk1KiiJ5/peG7sgodLd4kV5FR+Hc0Ix7V9+ZAm/htHM
+	 DwbEVcNMv4bx4zhWO/0V2/Jl3XtbgwGvjMblIc4SNWAg8alTFWen6p4J9eQbbuLefQW3Q
+	 iYe4Tyj1vzhYFtmEV24mNP8CZUBMk5aTSBH6vfpgVa8TMk9Hh5i3p0qLm6VBqwNbDPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442030;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PYRw6iS+2X5CJ0LVnygvmyqITKQyySdL6W8ilNONRHg=;
-	b=VCqDFJnDhs7VDfXELi6Qe9z1mxJsm04DShb/8MWlQr42iIK8bG1T/yDofHb4TmezQ31P
-	 jRsNdejRbPSihiU2WB7YkRJDbTl4FYO5oF3lFX+esNL7VB6U5bU/ztP/g3NntJSj/JqQS
-	 vxHDRX7FI6ss7JEqtxwbmrFAZS1gp43h4y2+XniQvhq4f5pP7FiZ/1HptSXQrgUgBhEK5
-	 xom/6jbzGBVatK8OnP4wTTxqerY8YE0RobBZBZUUmShkmi/R4X1ww0+Sq0hKVaLPi+eDd
-	 jpvVFY1IyTZFSVvaNsDhHSY5tPYjdUXSUvBbix44iR0frTXjD+/3YwdHMuLIhSJJYdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442416;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=DZlVf9oMtDiOXiD/gXCBRXgTqFa/2jAXyscg0ZPn/ik=;
+	b=kNosd3fWxd8/GRKuAU5PzxQ8TEQ/oPC1x1DCAIgnka6GOQKNiYtZl4rG+KX/5lnJ11tn
+	 mF8RergiUxYuk+c0+cqivmVzPfep9/wOIyPj+NnYPyJJnT8gdIQzoW5q60/wm4m0NuSWP
+	 WvtTV+8MQaRs0FqJNU60EXF8mYa7BAu6ZanCil9lpOpqQglw2BNngxXoPRWtiXExKKrfF
+	 dQhX3LgZsTMSOl5o+vs3zadxL73Ea6jsPrTwsSZm6URCaH7mucCfImTdfCy3QQVBc7SmG
+	 OUpxfqC4yIwkbrl2Vp0vkzBjWU4K8gXc5E8uIS/kc5i5JisUfpXKUWugr15nC4jtVTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fNrfl3pD;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2ayQ8wW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76267606A32F
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 03:40:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76267606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37DDB606A322;
+	Sat,  5 Dec 2026 03:46:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fNrfl3pD
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b403511a3eso266186a91.1
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 19:40:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796442030; x=1797046830; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PYRw6iS+2X5CJ0LVnygvmyqITKQyySdL6W8ilNONRHg=;
-        b=fNrfl3pDNz5fg4jKWD3WZRlvm8tisyOPxZa9AvoqWqkwf0cjHusrLQL/0PU3qNS8HQ
-         vK3HmyqMk1u0jigKaFZyd6V+t3mIoJ1aXzdLB03vrbNXUMVSOrooyYoZNtX8m9F+DqSU
-         5hOthW0w3JRqPPdqyw+ErQJ1apOINNySmVmvx2VAkDSHRBkgYRo9jhjzV3EzYNtLbq9C
-         qOs2pt8ebBTZxP50u5FNtugSMN0JkX9+n6qjtM1QDezN78n/9TFFT5kZxTvrgujL5yp1
-         KfovBoNJsQ96UEVZlvIy0gQ1qGiDMpvOFTYcZTEQqfjRlRO1xPghaf9D8PIWwwz4hvZ5
-         cuoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796442030; x=1797046830;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PYRw6iS+2X5CJ0LVnygvmyqITKQyySdL6W8ilNONRHg=;
-        b=01f0OdV8xigdXH4GZEMbFCdIDO+0u7zkg6niBPO8pvK/1aqXvbrqb/3mpeagpT4BG1
-         sZlM+mJ00oyqFqNzDcEzMGHWLR/3/gHQzs8ct9WZyh3EIhTGjxiuHeUg69/pkSoF4813
-         GjVdwQUuQQLMo8wPrb+DWQR6zo8+RJuuSpJkPGB/P/ykfxLFZTvyzC/lQCs/fWCmvE/B
-         HNL91JU4pmaFxRm4cn8FQZp6POS+gdAIGjbEEwgWrdc4mp6r7uMyMPgS0R4AsR8bXRyJ
-         Zg242wwz8agjJWnFFb/KldaxvBsT87xmcDdReSk/HmYT3ShwAZ0sd7rPFxJhGLvM62r4
-         04qA==
-X-Forwarded-Encrypted: i=1; AL+hErGxsLhlTxczd6CElRYIgVInYNb0P7yukPzmZ9Gi60at4I4nWHzDVNVlqKyca7a4W9XCNmE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEVqt+9DrWPtc4/Ubrt7EfL0PkxFH54kclXNUs+MF9ydsQPTja
-	Q+tv/bReOhCm8Cpenuzpce7njvkvW2q8u/5AXftR6nKpcRAo5SqmXdJR
-X-Gm-Gg: AZFdTZdLY3gSP8k7+eZl7gYCoqK2/JXF9kdbNDIrlycCsgG+gJqNgyspZKiOP5VUpFQ
-	UV8Ionun9KL0hLszgbTKGkJ02IuTFaGmyF8h/BKEMNOnn6CqjXZ/KdKtLPyX7H9EirOzugwRSND
-	BDOj7ucl0ee4uRqZqvr0tkkA1+65AY9M1pVYpFucAIFGVu7wmjZ6pm2v5U5eJlUqHm5eyivD1OA
-	Rd06Zir/a6CCkzCz+MuhfjvczvJRrC7BZ7cZ9U8XixANVrv35t+oGn2ef/TEFg3gfMX5vpYzOz2
-	a9Fgk6L5aB0ib5zxD8b7Wm0oBoj3kQ4fkf+5v6cR5eRzgWdCDuz4pS+JU3Fe0NBElrCY8xoMS9m
-	CJ/YNcZMzGno+Mst6DDJYeNS0lvwbF6ixdiKWqEPzaL/itTfXFif+nHAKb0BGG6LtKxoHbBjGQc
-	wrv6QZOPVej+rD1eMCH+WpyGex0feFD4NOKbjt4hWWPI+lW8XU+QmkV98QiyCUW5RlQL2b9/IRG
-	y3d6OOWLZMSwkt7aEtzycIehmA9361xUjqnlNqdpeLFsJCfP1eFlu/Ae5rV9902CeQFIA0SKFIN
-	vmZSPk3lLOZMZ/S1ZYb2pFAns5rLgkfMvP7kIi2CD6i0dsXm5Pwf01W5fX277cI=
-X-Received: by 2002:a17:903:2acd:b0:2ef:d8ce:83e6 with SMTP id d9443c01a7336-2f1e7fa89famr22712755ad.0.1796442029648;
-        Fri, 04 Dec 2026 19:40:29 -0800 (PST)
-Received: from mi-ThinkCentre-M760t.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7941896sm21423225ad.52.2026.12.04.19.40.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:40:29 -0800 (PST)
-From: Chuanhua Han <hanchuanhua802@gmail.com>
-To: Suren Baghdasaryan <surenb@google.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: Chuanhua Han <hanchuanhua@xiaomi.com>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>,
-	David Hildenbrand <david@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 2/2] bpf: use try_lock_next_vma() in the task_vma iterator
-Date: Sat,  5 Dec 2026 11:39:51 +0800
-Message-Id: <20261205033951.1811578-3-hanchuanhua802@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
-References: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2ayQ8wW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78F411F0092B;
+	Sat,  5 Dec 2026 03:46:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796442415;
+	bh=DZlVf9oMtDiOXiD/gXCBRXgTqFa/2jAXyscg0ZPn/ik=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Q2ayQ8wWh58+tlSLNksRRXFfhO81nwS6hRgPMd1WarLwPn8LVeAFP17zDEbCzxOIx
+	 Y6mBq2WA4UY+eVB/mDfusuCKvU4LsPhIFCHKCrr7TzqmYC1C4uegsz9hWcq/RwM71d
+	 pSH1f+Y3DsuPpVP0VRX/D+XzzZJBhZXK6+bpqPcBUynHyOVVND21IRv17+ubrHAQZQ
+	 YzJ68Ib2ja5HDxygFY2qmXyrj4uuqGFemqpjZclHbxAERPmKCXhrUdt1v2rKMbvmku
+	 ccbtA1uTnxf2fv8yueiRAAEk/2FRoZXehclT6egO6UWA+WcDuaf+rdO5ZT15vX/Akr
+	 WHxaP98TbHLCQ==
+Message-ID: <sashiko-outbox-250999@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v10 03/28] mount: Add mnt_ns_get_root()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jarkko Sakkinen" <jarkko@kernel.org>
+Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
+ Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
+ Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
+ Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
+ Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
+ Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
+ Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
+ =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
+ Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
+ Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
+ Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
+ Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
+ Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
+ Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
+ Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
+ Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
+ Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
+ Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
+ Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
+ Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
+ E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
+ Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
+ Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
+ Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
+In-Reply-To: <20261205032633.1702772-4-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <20261205032633.1702772-4-jarkko@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 03:46:53 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -118,125 +90,60 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Chuanhua Han <hanchuanhua@xiaomi.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mount: missing API contract documentation for mnt_ns_get_root()
+--
 
-Commit bee9ef4a40a2 ("bpf: switch task_vma iterator from mmap_lock to
-per-VMA locks") made bpf_iter_task_vma_find_next() open-code a
-lock_next_vma() without the mmap_lock fallback, since the iterator can
-be called from contexts that cannot sleep. It finds the next VMA under
-RCU, leaves RCU, and locks it with lock_vma_under_rcu(), which looks it
-up again from the root of the VMA tree. Since the VMA may have changed
-in between, it retries on failure, advancing by PAGE_SIZE when the
-range it saw is stale, to guarantee progress.
+commit 6f336bfd8a54d1c830f04491f0b986e5e814490e
+Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-try_lock_next_vma() does the same without the second lookup. It locks
-the VMA the iterator found, and when that VMA has changed, it looks up
-the same address again with the same iterator, which only moves
-forward, so there is no stale range to advance past. Use it, and update
-the comment that says lock_vma_under_rcu() checks vma->vm_mm.
+mount: Add mnt_ns_get_root()
 
-As before, the iterator returns the next VMA it can lock that ends
-after the previous one, and skips a VMA it cannot lock.
+This commit adds mnt_ns_get_root() and declares it in
+include/linux/mnt_namespace.h to resolve the live root path of a mount
+namespace, returning -ENOENT if no filesystem is mounted over the initial
+root.
 
-A microbenchmark measures the lookup and locking cost of the
-iterator. A debugfs file, not part of this series, runs a copy of the
-old and the new bpf_iter_task_vma_find_next() alternately on the mm of
-the calling process, locking and unlocking every VMA in turn as the
-iterator does, and reports the median time of a full pass. The process
-maps single-page anonymous VMAs, alternately RW and RO so that they do
-not merge, which is the worst case for the lookup. On an i7-14700,
-bound to one P-core with the performance governor, the median of five
-runs in one boot, with the range of the five in brackets:
+> diff --git a/fs/namespace.c b/fs/namespace.c
+> index aecd05ac01705..781380945d784 100644
+> --- a/fs/namespace.c
+> +++ b/fs/namespace.c
+> @@ -6708,6 +6708,22 @@ static void mntns_put(struct ns_common *ns)
+>  	put_mnt_ns(to_mnt_ns(ns));
+>  }
+> =20
+> +int mnt_ns_get_root(struct mnt_namespace *mnt_ns, struct path *root)
+> +{
+> +	int err;
+> +
+> +	err =3D vfs_path_lookup(mnt_ns->root->mnt.mnt_root, &mnt_ns->root->mnt,
+> +			      "/", LOOKUP_DOWN, root);
+> +	if (err)
+> +		return err;
+> +	if (root->mnt =3D=3D &mnt_ns->root->mnt) {
+> +		path_put(root);
+> +		*root =3D (struct path){};
+> +		return -ENOENT;
+> +	}
+> +	return 0;
+> +}
 
-  VMAs   before               after                change
-  50023  3740 us [3729-3749]  2272 us [2246-2284]  -39%
-   5023   343 us [342-344]     197 us [197-198]    -43%
-    523    31 us [31-31]        17 us [17-17]      -45%
+[Severity: Low]
+Since mnt_ns_get_root() is exposed as a cross-subsystem helper in
+include/linux/mnt_namespace.h, should it have a kernel-doc comment
+documenting its preconditions and ownership rules?
 
-Per VMA, that is 74 -> 45 ns, 68 -> 39 ns and 60 -> 33 ns. With turbo
-disabled, the change is the same, -38% to -45%. Making every second
-VMA PROT_NONE gives the same results, since the iterator locks every
-VMA either way.
+Callers must hold an active reference to a non-anonymous mount namespace,
+since mnt_ns->root is dereferenced without namespace_sem and anonymous
+namespaces do not use a nullfs base root.
 
-Suggested-by: Lorenzo Stoakes <ljs@kernel.org>
-Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
----
- kernel/bpf/task_iter.c | 44 ++++--------------------------------------
- 1 file changed, 4 insertions(+), 40 deletions(-)
+Because it calls vfs_path_lookup() and path_put(), it requires sleepable
+context without mount_lock or namespace_sem held.  On success, the caller
+must release *root with path_put(); on -ENOENT *root is zeroed, while on
+other lookup errors it is left untouched.
 
-diff --git a/kernel/bpf/task_iter.c b/kernel/bpf/task_iter.c
-index 2ee7b3b3c10b..a12c125eef9d 100644
---- a/kernel/bpf/task_iter.c
-+++ b/kernel/bpf/task_iter.c
-@@ -941,53 +941,17 @@ __bpf_kfunc int bpf_iter_task_vma_new(struct bpf_iter_task_vma *it,
- 	return err;
- }
- 
--/*
-- * Find and lock the next VMA at or after data->next_addr.
-- *
-- * lock_vma_under_rcu() is a point lookup (mas_walk): it finds the VMA
-- * containing a given address but cannot iterate. An RCU-protected
-- * maple tree walk with vma_next() (mas_find) is needed first to locate
-- * the next VMA's vm_start across any gap.
-- *
-- * Between the RCU walk and the lock, the VMA may be removed, shrunk,
-- * or write-locked. On failure, advance past it using vm_end from the
-- * RCU walk. SLAB_TYPESAFE_BY_RCU can make vm_end stale, so fall back
-- * to PAGE_SIZE advancement to guarantee forward progress.
-- */
-+/* Find and lock the next VMA at or after data->next_addr. */
- static struct vm_area_struct *
- bpf_iter_task_vma_find_next(struct bpf_iter_task_vma_kern_data *data)
- {
-+	VMA_ITERATOR(vmi, data->mm, data->next_addr);
- 	struct vm_area_struct *vma;
--	struct vma_iterator vmi;
--	unsigned long start, end;
- 
--retry:
- 	rcu_read_lock();
--	vma_iter_init(&vmi, data->mm, data->next_addr);
--	vma = vma_next(&vmi);
--	if (!vma) {
--		rcu_read_unlock();
--		return NULL;
--	}
--	start = vma->vm_start;
--	end = vma->vm_end;
-+	vma = try_lock_next_vma(data->mm, &vmi, data->next_addr, ULONG_MAX);
- 	rcu_read_unlock();
- 
--	vma = lock_vma_under_rcu(data->mm, start);
--	if (!vma) {
--		if (end <= data->next_addr)
--			data->next_addr += PAGE_SIZE;
--		else
--			data->next_addr = end;
--		goto retry;
--	}
--
--	if (unlikely(vma->vm_end <= data->next_addr)) {
--		data->next_addr += PAGE_SIZE;
--		vma_end_read(vma);
--		goto retry;
--	}
--
- 	return vma;
- }
- 
-@@ -1020,7 +984,7 @@ __bpf_kfunc struct vm_area_struct *bpf_iter_task_vma_next(struct bpf_iter_task_v
- 	/*
- 	 * The verifier only trusts vm_mm and vm_file (see
- 	 * BTF_TYPE_SAFE_TRUSTED_OR_NULL in verifier.c). Take a reference
--	 * on vm_file; vm_mm is already correct because lock_vma_under_rcu()
-+	 * on vm_file; vm_mm is already correct because try_lock_next_vma()
- 	 * verifies vma->vm_mm == mm. All other pointers are untrusted by
- 	 * the verifier and left as-is.
- 	 */
--- 
-2.34.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032633.1702=
+772-1-jarkko@kernel.org?part=3D3
