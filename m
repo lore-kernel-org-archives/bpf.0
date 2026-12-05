@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796446272;
-	b=noHlfst/lWflYSpzKXJfbfRXm8JkvFMoT0eXWFPrqB117lttJUdeVW0SDjQy+p2wzbmB
-	 SQorXjPtrs0xfAyhRBC6hfhWjhtHMApF6T6AoaRbEx+4J1YDx9lpjjT/gUJ75E4Y9sMnA
-	 gHlF49SGyvaEa1vgN9oS/HZSWWR8WpupJKHMUCR1dBlDZxhmfU6Y3yNxq6Jg/5AKUze/+
-	 zBjS3gjjQm3Z0SAJDfuDdLcvhMe7cnG8VuLgnAtxn4vpCgJPdsHlDoj50x1n23KUIvLBw
-	 bf1wkPNAgg+adiV3aAFduSfZ8OtO7voGHCls6Jq8FI+ctvlgfqeLeqCEr/H0UOHvzJg==
+	t=1796446311;
+	b=2tsy6bbMHvSyQsUa2ZK0boTAXh/YwnY4/M12FzMk/W/wA1coeyotN61Cu8O1+MhmIkpu
+	 79WwoMBD5L+N3yGgwBvme8fAaP6EAxhASs8Fve1WKHvu89MGALyQLEtmFpKYrMEg0EPL9
+	 KF/dMdWP0E9cx8qun7RctxT/SkCL38cr2Zmg0ktsbCvcnkvfopHEaiu94mZpj41YZy3bv
+	 6JiQoIUBTHgIswPAVTDL0Rju8maIs49zSIZvIfgQt0tl3ku4rlHISZuVJp4qDUscAsJk9
+	 iZH4EvWXM5rqhW1y2k/VMIR7FIdYpYt6XeCIIZX4Vp0YuQNb6v2OlmOx43Cugwqf+oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796446272;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MOTlZc8MnT71NukjgPmiOVDH9+K9ay8B2WRVcjLKFVE=;
-	b=PSyOOOBGSycV9kKGl5n3ix8/mimcBHQMzjnVygp7dcAo+7pZpVNJWOOcANdD72lucMM6
-	 vKUzXpCNGA652KUgX+r+geBKR/L/+7VOvHFtZFAvxhFu1/PV8pQmvB3ei2axvBHjgdBNy
-	 JErIm6YdxbeNwjtcYjzV55RmA5utbvQgIUe+zDrFag1XYoS6uHfe71nPCPce05+AFw0Pl
-	 aiwnM3NpuhxSAs0+XzE/4JWjIzt573iz4liz28neYqxLHYeGLJetLYv2/CnvvydbWlR+v
-	 AYW2yecmy/1K3ghDwIkScEmOxGPYRnJs+H76vhnPQKdA6qCHz0sdTxCnnX1/H1fuOWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796446311;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
+	 Message-Id:From:To:Cc:Subject:In-Reply-To:References:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=9kvZtwMNpAPLolTOKNLSwkrTUVP6pPS+miRKKmIwH44=;
+	b=G+ZN6XyJrlGS8dlyVRIi6BNyGcoxIjg4maQQMYr3Qq8flk3l+n343lezTB9fTtgFHQHf
+	 wlesqRW1PkxiVsc5vAs+YX7olQ3NdW7NNRdshuKsTLjX0XP5hLD2IhQlQJXio2XbvfUDF
+	 1vacy7GvxYUuIlZUtlBwmpJvE0OZIAuL2C8wrHOoGqNYWQYAik1bt7LmWjF1Dpd6lTCjX
+	 QhcJMe8WIEvVfBr1cFv9PLAF513wUQvYMfTF1QlW2A2t9tSm/e7hSBjpCcIp9kozdysI9
+	 vpOE37LKskvJG48vp9NEbfdeaZ4CL6eHzauCDk2sRfoA/zNgx1V67/v7yWYEUJOmyJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TnTquO/J";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bT1sSB+Z;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C9C5606A32D
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 04:51:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42560606A32D
+	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 04:51:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42560606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnTquO/J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB3181F0092B;
-	Sat,  5 Dec 2026 04:51:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796446271;
-	bh=MOTlZc8MnT71NukjgPmiOVDH9+K9ay8B2WRVcjLKFVE=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=TnTquO/Jh7ooJ5P9baQsnTRrgnVPi3AaYY17hRdCNKm37qCxuY2ENrQZoIlrxjPvj
-	 9p1+HF24qwYFAfUORSF3AZzLQkzLpWWwdGqzEXqofnzISOSfHcNATbslpRhMYYC8zj
-	 CHsPBLo+M6RjAtwFuGxcyAEROQXf/g7Cx6Ji3vtYorgTCwQpHJsK34FdDif32pCuhn
-	 U6J3Vu/p77Mr4W/LB5Il6bAm1UdmZdsWK/SiGrkn6rEV3YV6nV5svbFcFmoU37sDZZ
-	 vwzf0J6kBUn4UjYMVYqN6mITMxQTaoEkaLMHiw8StmRuLkZ9LGIpmezJ6ROlo0sy5q
-	 ugWOj1dCR+4dw==
-Message-ID: <sashiko-outbox-251104@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 7/7] selftests/bpf: Test may_goto state across
- calls and clobbers of %r11
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261205033801.1046411-8-alexei.starovoitov@gmail.com>
-References: <20261205033801.1046411-1-alexei.starovoitov@gmail.com>
- <20261205033801.1046411-8-alexei.starovoitov@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 04:51:11 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bT1sSB+Z
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8a9f9473029so1011218b3a.2
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 20:51:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796446310; x=1797051110; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9kvZtwMNpAPLolTOKNLSwkrTUVP6pPS+miRKKmIwH44=;
+        b=bT1sSB+ZoExM3wU0R8lNnVnfnxi3PUv4bXev1JuBMWFZE9w7kdeFq3Q8wfkYhLSe67
+         QjrB/Ufzd6jb5e9pgljh0gL5V8P7wcieJm2chxBqLv8g6+Ami2Ikf2Hot23x2f8bvHZ6
+         1vcNqNOAMKiKlcRcHipBiijnWBlnXXoBr4x3aMtdO84zCxvT2fVqhmNp9m1bSIuzntdR
+         0G1KYNMzaNBiEymz3S/BIvaCEt04+IIpE+gfU8DoSFKDaW6jwlgPFZAWoAD9946QGLC5
+         1rgGHjL4f1rxRwTPeJIzbySRYsC5kC0VNrdjJPl65S/TQJUmx7dS4rqTl1u2RNeQa6x+
+         nbZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796446310; x=1797051110;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9kvZtwMNpAPLolTOKNLSwkrTUVP6pPS+miRKKmIwH44=;
+        b=wZylr0ow91m5BanTds/iay+kFnNZIq6PVU39ipTt8gFtyYqvKRcP4JpGCj7OhrOQSt
+         ytzhWCtf7PXPGhZvY5KRdmB0cFu3s0FE8wPOVv2v0bHnQHMGWPex1+hlcY1ZA204Fwa7
+         Fw2nWcewzipaAvwByHKzYnWJ6CK1yKEqVnOnqw8WHLgGtPtCdd5GtgI5rbfVo65gDmqY
+         dExdD6MnUt/k9GQ2zSJnYyORdgNWKBbG6GD8zryk44BCPpz7onRop4xPMUPOOzBghorY
+         Cr/xztm99s6hycedVh0UBEEPltvnEchcsdrIekSNQAA/lC6j8DGdaRAJ/L7MmabiJfb9
+         602w==
+X-Gm-Message-State: APuU4Z/cPfaznyRm7gopyUqxTlZm06+QMZxdSUZLtPlWJGFVJwkDL5jD
+	rWju+MARwvEtvpQo3PX8K8l2qACSwcPsWRvLlI7bu0ZR6xvSfpwTPYiu
+X-Gm-Gg: AZFdTZdruOL3+sb7pes3g+rvO4OI8mAnr1WPOpTpfiMu13aRmah4YRYA4ojAD3XG7BF
+	/GRrCKhlAfkRJ2zFePTpIDXc4de38NuGkQmU/Vy5mWu7CBZGLzoUgMlNjJ3iWiYxbW+TqN+i9Vn
+	xzJF+kX5L1xlG/PeTmU6360HAAKmo7TJOi+baShf8AP0Q+zytMjOw2/uqli2i7zFPcmkRQN0uVz
+	8wiGQiX0gFg5OI5Z8MYh11QBORZEueA564qONtTQ+Ymfl39eI8ZxnNymBA1n5oTu2LhLHWJFk1x
+	dnjaL6ABaZ0ZVg5qnGoXZq+F5tKNZnXDhd2JScauKtLgCfFSadYHOBTsp1XiJE3h4lKVqdVfBpn
+	V+CsOxsRwFym0sGSaKt2/7QIzGV5LdnkUbB9xzUGdd7GXVhq9SnABjTmMUOlXeVqzHsPIRZ/JoG
+	11GwGuh4NrKGKUTuNHcGd1/5zCr+3O6f7rxHVPK93JNTtwexNiTU7jsR0KLfB7O+ebFIQaeMBaJ
+	6CXVfEwucT6VsWuQrfuUTbU/P82zM5o/dFsyZIjoe6RJbQk84Z1+J+n8Ujd27hQY4xoaUPXXfiF
+	eiJ4cwhb2ib86yrYD3vU2IwdNTQ7HdNp+R+yyQQhJk0LqhQlN8NwPwmgJOwuA8clpC3t9WZuZIr
+	wXmRoAZEQQ7QBlBNMsQp7Ax9JBkCc1+HAhA==
+X-Received: by 2002:a05:6a00:39a3:b0:8b1:3137:d78b with SMTP id d2e1a72fcca58-8de2e3dca71mr3600308b3a.48.1796446310261;
+        Fri, 04 Dec 2026 20:51:50 -0800 (PST)
+Received: from localhost ([153.61.198.245])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de135933f6sm2674080b3a.50.2026.12.04.20.51.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 20:51:49 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 05 Dec 2026 04:51:49 +0000
+Message-Id: <DNCJ2HIRGUSU.19RJQE3WO4QTZ@gmail.com>
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Tiezhu Yang" <yangtiezhu@loongson.cn>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>
+Cc: <bpf@vger.kernel.org>, <loongarch@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH bpf-next v3 0/4] selftests/bpf: Handle unexpected
+ failures on unsupported hardware
+In-Reply-To: <143195c4-835b-3237-332a-21b0c1fb077f@loongson.cn>
+References: <20261116035907.4215-1-yangtiezhu@loongson.cn> <cd9c378d-fd48-facb-2190-9e7773f162c9@loongson.cn> <DNASQAL4SCCB.2FSZNY7167QWD@gmail.com> <143195c4-835b-3237-332a-21b0c1fb077f@loongson.cn>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,121 +102,18 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] selftests/bpf: fetch_fault_in_loop() fails on arm64 CPUs
-  without LSE atomics
-- [Low] selftests/bpf: nests() 2s bailout lacks iteration guard for
-  131071 trips
---
+On Wed, Dec 02, 2026 at 09:08 PM Tiezhu Yang <yangtiezhu@loongson.cn> wrote:
+> CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS is not always set on arm,
+> loongarch, m68k and riscv:
 
-commit 5645b13a4a71b76c527f8d3a4d37bbf30c734be9
-Author: Alexei Starovoitov <ast@kernel.org>
+selftests/bpf/config.riscv64 has
+CONFIG_RISCV_EFFICIENT_UNALIGNED_ACCESS=y
+x86_64, aarch64, s390x and ppc64el select it always.
+So every config.<arch> of the selftests has it.
 
-selftests/bpf: Test may_goto state across calls and clobbers of %r11
+> Would you be open to taking these three patches as a separate series?
+> If yes, I will send v4 for them; if not, I will drop them too.
 
-This commit adds BPF selftests verifying that timed may_goto loops still
-cancel across callback helpers, traced functions, instructions that clobber
-%r11, and nested program invocations, and checks that freplace on such
-programs is refused.
-
-> diff --git a/tools/testing/selftests/bpf/progs/timed_may_goto.c b/tools/t=
-esting/selftests/bpf/progs/timed_may_goto.c
-> index 250ea6ca4d9ed..037ddb81d38f5 100644
-> --- a/tools/testing/selftests/bpf/progs/timed_may_goto.c
-> +++ b/tools/testing/selftests/bpf/progs/timed_may_goto.c
-> @@ -256,6 +256,88 @@ int loop_not_inlined(void *ctx)
-
-[ ... ]
-
-> +/* The arena has no pages. The access is skipped and fetches 0. */
-> +static bool less_faults(struct bpf_rb_node *a, const struct bpf_rb_node =
-*b)
-> +{
-> +	__u64 *p =3D (void *)__PAGE_SIZE, n =3D zero;
-> +
-> +	asm volatile ("r0 =3D %[arena] ll" :: __imm_addr(arena) : "r0");
-> +	bpf_addr_space_cast(p, 0, 1);
-> +	while (n < 1 << 24 && can_loop)
-> +		n +=3D 1 + __sync_fetch_and_or(p, 1);
-> +	stuck_ret =3D n > 100 && n < 1 << 24;
-> +	return false;
-> +}
-> +
-> +SEC("tc")
-> +__description("timed may_goto: fault of a fetching atomic in a loop")
-> +__success __retval(1)
-> +int fetch_fault_in_loop(void *ctx)
-> +{
-> +	return run_stuck(less_faults) ?: stuck_ret;
-> +}
-
-[Severity: Medium]
-Will fetch_fault_in_loop() fail to load on arm64 CPUs without LSE atomics?
-
-timed_may_goto.c builds for both x86 and arm64, and fetch_fault_in_loop()
-expects unconditional load success. On arm64 without ARM64_HAS_LSE_ATOMICS,
-bpf_jit_supports_insn() rejects fetching arena atomics (LL/SC does not
-support BPF_PROBE_ATOMIC), so atomic_ptr_type_ok() returns -EACCES.
-
-Restricting fetch_fault_in_loop() with __arch_x86_64 (matching
-arena_atomics.c) or skipping when LSE is unavailable would avoid failing the
-suite on non-LSE arm64 hosts.
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/bpf/progs/timed_may_goto_user.c b/to=
-ols/testing/selftests/bpf/progs/timed_may_goto_user.c
-> index a1a13c9b8236e..709c3a12ea402 100644
-> --- a/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
-> +++ b/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
-> @@ -242,25 +242,29 @@ int spin_under_timer(void *ctx)
-
-[ ... ]
-
-> +/* The prog runs on top of itself on each trip. That doesn't give it mor=
-e time. */
-> +SEC("tcx/egress")
-> +int nests(struct __sk_buff *skb)
->  {
-> -	int i, n =3D 10;
-> +	__u64 t0 =3D bpf_ktime_get_ns();
-> =20
-> -	for (i =3D 0; i < TRIES; i++)
-> -		n +=3D replaced_global(zero);
-> -	return n;
-> +	if (nested) {
-> +		nested_cnt =3D counts_to_1000();
-> +		return 2;
-> +	}
-> +	nested =3D 1;
-> +	while (can_loop) {
-> +		bpf_clone_redirect(skb, 1, 0);
-> +		/* give up, so that the test fails and doesn't lock up */
-> +		if (bpf_ktime_get_ns() - t0 > 2000 * 1000 * 1000)
-> +			break;
-> +	}
-> +	return 10;
->  }
-
-[Severity: Low]
-Can the 2-second bailout in nests() fire before may_goto has a chance to
-unwind?
-
-Because the first bpf_may_goto_slowpath() call at trip 65,535 only
-initializes the start time and reloads 65,534 trips, nests() cannot unwind
-until trip 131,071.
-
-Each outer trip runs bpf_clone_redirect() (skb_clone(), pskb_expand_head(),
-and tcx egress dispatch) plus counts_to_1000() and two bpf_ktime_get_ns()
-calls. On debug kernels or slow virtualized guests, the 2-second timeout can
-expire first and return 10, spuriously failing test_nested().
-
-Guarding the timeout check with an outer iteration count of at least two
-slowpath rounds (as loop_calls_subprog_with_65534_iterations() in
-timed_may_goto.c does) would prevent false failures.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205033801.1046=
-411-1-alexei.starovoitov@gmail.com?part=3D7
+No. Pls drop them too.
