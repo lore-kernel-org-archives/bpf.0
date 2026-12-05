@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478532;
-	b=IR8MJV96gCJdGtmZ3fhCg+YPuWv1xAm4ZGQI5yHCOCxmy3c7X3VNAM3X39CYAETxXRkb
-	 7BzYPIDmqHz/guofG+R+j8FwPyg9JofNsFacGULh9zoZCZAv1R9v/BlN+5VSDKHUY7Cma
-	 jiwaT09lMrb9FKqLPKn1LDOlUQu3JC86W/apxPelLKJELhrrXR9MP7qmFj9ZIRXsUjT9b
-	 oFVV6aMwCFZuZNU3LzQ5KgejNTnH/HgliDR9l7/wkeyEPbReG93DEEIUuzkbQwSCeNLYZ
-	 KRfSsvujJVG4Xl44B1fmHtmHbM9pyR2yUFxkna5nm3PAC//iMMKwoC9YbPjr8jqhbbg==
+	t=1796478541;
+	b=INbbU0L5lus0woXLApWQ34f5+Mh7dJ0Ox7A2C/T/k229qI3ThnWfxw0EKGZ2xI3oJl4m
+	 nR3TH8tOgAYKKY2JCEetWs8itqcbFcb9e6IndNYyxCXpMUeHVMQz27ChcNiHeQvZgSnFV
+	 hg5DwVrEbRyM1Z1ZDpNQVQMu3n3WapOXHoH5Ar8YmxuyUEyrZLYE9mAf7WgZTvDzXNwRA
+	 8z/58WmFJDjn0S2K+fDnC8BPUXIXzdgZrQVbz3ZyRLh4WF4C2rLeNf/S6kBCtIH6fhAl+
+	 JSnoRRxCpWw9jn8XLQOu4d0sTnYT6sC2V+eL//o33scUA5vZxe7dfR+KIz9lvakIXPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796478541;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZgNV0m7MdqX5sa5vhlgRbSgBLUOk7Noowp//Hh2f/EU=;
-	b=1LBmJqZDCwVSrp/okxXyXR7TprQgEMcBHL6sDeFeJ6QTdGFiX1MlCpeKrDzSn3yqbmmd
-	 TQw5yrNT8P0m5QaIWQqA7SMt/G74ldpEQPVybhTpD1e/0ygSG8VkslE8R0JRSlqMFfUQM
-	 4k2CNMXgFgwzf0+9OzH5oo5IsdP1pi9P5k+GH7ZCKj3ftzIaKW9txlgs/i9hp3eXmW3wN
-	 +672s86f8FqgdGwzZ9rwdlt+yWEzEw5MgUmiJouSaJB1hSxqHQjGaIlJybvocR9qX8cqi
-	 AgVQPKgLJBBgljW+IRW2g8laCjidUJDj3yVXMQKNEed3keiAF+wQTxAOacy+Tf7VDJg==
+	bh=EGWmLTmKWThv+jVpRNCD3OhHjfPMKknafP4+N8zI6Nk=;
+	b=bKJM+7IwnV53vY4OvPp9RsGMvaXKUslBAjgeE9qnRSf9pprqRyngn9JjAGPf6Llp+eSS
+	 q9xOPtFsGNSGZ+Q/TgWHL1v1v5tPha5i/OPLhI5Bwn1Io/ZX8HBhI+QxBYgPFf09Ciaq3
+	 nF/LgxE1SjOPl+ZvbuDLnMiy+mUFtq+VuzXMiFzOyS95vuGLRR/0Pvrkm0kvJ9/Rv9vgC
+	 BhLRra+yAWOZ9z6c+JEpru8uKJasd+edcZQrcdvUevKAPU1thWHsorJxJugPEJ1+x7KHW
+	 7Oj8d7VeOrBCD6injvxiiHhM5ZG1rbYDna0g6MPvXk2qj8w7KhW4IRRA5qReIYMfYmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAB6NaN9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGVszPrQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CA57D606A322;
-	Sat,  5 Dec 2026 13:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D516D606A32F;
+	Sat,  5 Dec 2026 13:49:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAB6NaN9
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id F26011F00A10;
-	Sat,  5 Dec 2026 13:48:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGVszPrQ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 081F51F00A07;
+	Sat,  5 Dec 2026 13:49:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478532;
-	bh=ZgNV0m7MdqX5sa5vhlgRbSgBLUOk7Noowp//Hh2f/EU=;
+	s=k20260515; t=1796478541;
+	bh=EGWmLTmKWThv+jVpRNCD3OhHjfPMKknafP4+N8zI6Nk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lAB6NaN9vxAXOQYk/xVrwoJG1ilYp9wCQLTDL8lV1zoGKZCOS/41TeO8moN/7PnYV
-	 T1bhpQJEgFvX3JjsLZD41SGd6FfVrbXH+tSffEZ6tStD9mv1NUpy4f7nKumQsljsrN
-	 NJmlFnfUKxIMn1RRfx71Q0ftOru+eLsGPV3QuJDH1rWXT8dnWfUJd7/3z06EOksObh
-	 xUTtxaREOU0+mLpYue+T0Xg3nRIVhXjLhKqii52J3BhUGlZlTscFXimQ8IsRT++grx
-	 e9hpz5fWQIwg+kCLDFLLtufKEaMX2Bf6zIvVnc8A4VUD4JUGsB6pfuOwPiLyX2Rl3Y
-	 F/MmSyiqNsvRw==
+	b=QGVszPrQQ6ZVVhvYki6IUAt9PTUoPI+OH+SpHBaYxV7/wCF1oSogUPi59yXpTuQ8m
+	 4++xkBTsApNBpsxym5bKDlMCbxz0GANAl6B732BEWgSWM6Php2wt+eL2PqwOxPUtKr
+	 bnkxVPcPf2kEg9qyagMiOomP2G2FZLLzqtei659SXFcjNuVT5di9K3P4vXxD4tHW0z
+	 nBQYQC+1t62tNUiUNQMmk9k8Qqr99qa1A/6lh9opE7KRVSgpY+57T5/iymRSaEepTg
+	 6LI4R4sS3NKcgO8AHHoDqkrRf1E7wnJ05AAidILWvN5p7Ek1kzD/S7GzLAxTsK751i
+	 X0moCecXAaNMA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-fsdevel@vger.kernel.org
 Cc: bpf@vger.kernel.org,
@@ -115,12 +115,12 @@ Cc: bpf@vger.kernel.org,
 	vincent.guittot@linaro.org,
 	yonghong.song@linux.dev,
 	zygmunt.krynicki@canonical.com
-Subject: Re: [RFC PATCH v10 16/28] exit: Support P_RUNFD in waitid()
-Date: Sat,  5 Dec 2026 15:48:48 +0200
-Message-ID: <20261205134848.1870134-1-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 24/28] bpf: Register run LSM hooks
+Date: Sat,  5 Dec 2026 15:48:57 +0200
+Message-ID: <20261205134857.1870190-1-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205032633.1702772-17-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-17-jarkko@kernel.org>
+In-Reply-To: <20261205032633.1702772-25-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-25-jarkko@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -132,72 +132,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-diff --git a/kernel/runfd.c b/kernel/runfd.c
-index 843f7f52fa95..56149dd3b4be 100644
---- a/kernel/runfd.c
-+++ b/kernel/runfd.c
-@@ -69,6 +69,8 @@ void runfd_put(struct run *c)
- 	runfd_free(c);
- }
+diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+index f41cebc1af4a..00358940e21f 100644
+--- a/kernel/bpf/bpf_lsm.c
++++ b/kernel/bpf/bpf_lsm.c
+@@ -16,7 +16,6 @@
+ #include <linux/btf_ids.h>
+ #include <linux/ima.h>
+ #include <linux/bpf-cgroup.h>
+-#include <linux/runfd.h>
 =20
-+DEFINE_FREE(runfd_put, struct run *, runfd_put(_T))
-+
- static __poll_t runfd_poll(struct file *file, poll_table *wait)
- {
- 	struct run *run =3D file->private_data;
-@@ -241,17 +243,21 @@ static long runfd_share_nsfd(struct run *c, unsigned =
-long arg)
-  *
-  * ``waitid(P_RUNFD, run_fd, infop, options, NULL)`` waits freezably until
-  * ``run_fd`` reaches ``RUNFD_DEAD`` (unless ``WNOHANG`` or ``O_NONBLOCK``=
- is
-- * set) and writes init's exit information into ``infop`` without consumin=
-g it.
-+ * set) and writes init's exit information into ``infop``. The information
-+ * remains available to other waiters. Init's parent reaps the process
-+ * separately once it becomes waitable.
-+ *
-  * ``options`` must include ``WEXITED`` and may include ``WNOHANG`` and
-- * ``WNOWAIT``; ``rusage`` must be ``NULL``, and the caller must run in an
-- * ancestor active PID namespace.
-+ * ``WNOWAIT``. ``WNOWAIT`` leaves the behavior unchanged. ``rusage`` must=
- be
-+ * ``NULL``, and the caller must run in an ancestor active PID namespace.
-+ * ``IORING_OP_WAITID`` does not support ``P_RUNFD``.
-  */
- long runfd_waitid(int upid, struct waitid_info *infop, int options,
- 		  struct rusage *ru)
- {
- 	struct pid_namespace *pid_ns;
- 	unsigned int f_flags;
--	struct run *run;
-+	struct run *run __free(runfd_put) =3D NULL;
- 	bool nonblock;
- 	int status;
- 	kuid_t uid;
-@@ -264,13 +270,19 @@ long runfd_waitid(int upid, struct waitid_info *infop=
-, int options,
- 	if (!(options & WEXITED))
- 		return -EINVAL;
-=20
--	CLASS(fd, f)(upid);
--	if (fd_empty(f) || !runfd_is_file(fd_file(f)))
--		return -EBADF;
-+	{
-+		CLASS(fd, f)(upid);
-+
-+		if (fd_empty(f) || !runfd_is_file(fd_file(f)))
-+			return -EBADF;
-+
-+		f_flags =3D READ_ONCE(fd_file(f)->f_flags);
-+		run =3D fd_file(f)->private_data;
-+		refcount_inc(&run->usage);
-+		/* Don't pin the file across the wait: release may kill init. */
-+	}
-=20
--	f_flags =3D READ_ONCE(fd_file(f)->f_flags);
- 	nonblock =3D (options & WNOHANG) || (f_flags & O_NONBLOCK);
--	run =3D fd_file(f)->private_data;
- 	pid_ns =3D task_active_pid_ns(current);
-=20
- 	if (!pidns_is_ancestor(run->ns->pid_ns_for_children, pid_ns))
+ /* For every LSM hook that allows attachment of BPF programs, declare a nop
+  * function where a BPF program can be attached. Notably, we qualify each =
+with
