@@ -1,66 +1,115 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796499767;
-	b=d/77OsUl+4YuFC8sObOeCYx5/62QHciphj3PmrioI72iRrn7P8zbUb0wQLRHBsfrg/Y9
-	 Imnt0ov6i6EbxyXcTbUS2fA5dLeznMY5ErmPHwrEqJ0NNIgxfbZYtKqq8OHjWrfHtlHJe
-	 UGcyUxAeqbawg4tiCNm4LhbySV5GhvwzKcDDy1RI1gVXLgDdKJ+HyRpj9q/f7TaHbzSwS
-	 jJrAUDu+ancsKnGt+jO12aEbv/PvB1dYecPpghoTSb0M5KOZPml1+Vq+sWhV9IAPeUgb/
-	 719LJLsSjO4slga7teTPpWyBTfAlNdigEiR39DcsWrn1J3FPYzWAKLKE861yPSaGxNg==
+	t=1796502503;
+	b=P/xKSxhDR7SNiBHG0kEG5gbFQ4oIrQijUTy+KYIkmYg05JdP9a2BlU2Uc716Q3PWCfmE
+	 PvfakhyHZkz4SikovU2IcU0qaBXU0mGHg8l2Yz/+oTwVi+4QSXRwGEF6gS1/CUCvw8akz
+	 SXocMOv9jt7TZfDvc/LvKFMS/wDqKTBaw6LIXbLQhJGE3/49Wy7bkXz4K7lPefUzxY9rF
+	 DR9OVrEURxovVNd5Rf5a/FrmiYqliFlI4F82RHBOqJZZRmCMYCM+eaH6upm4SIRpR1e/E
+	 G+GCUprwCrlolxlEXnyO7+IctEUsGvm9vChgyKmQ8OzS8rtYWUFVOj/jBWmkVr7/9qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796499767;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LgZ+H34lopVEhT/vo4SXudVCuCaJSMjgFSUmPAgLb/8=;
-	b=geytFKiSG+P6rOylvhrDiJ+kBhiCguOcCYG4aOjk60EleQOJOZUmb/6/UVoojgYz65iZ
-	 G7PQnvz9pXxr3pQvPKDBZc/fKV+Uen5iXOOpfpLamdr1oZfyVl2kGoMTVITSPOXteunLZ
-	 3gmpI6gWcwRPpn2pH4gd1ONJSMtTWjI0SfNBtqj+F+lNJdEtf6iaTsSpLutGI7RrRiuLP
-	 9/kSN0b28QJNUpHy35B03HMygExqQfDpzlHyZjnjr7DPpQ4+cLONZqsat1DWanc1JPov0
-	 /7rOzGo+EKupGJnfIC+sU4fyYQ1Y/aokvszZhhOlvirM4uYBcrU/S7YRNop8vS9Obyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796502503;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=T/+VNwhKm8oWtOqIdKhMgn9W+TB9VN3yMAr4utICN6g=;
+	b=bVjSVRG01ToaKgIS1DCSW9YOXGBKYgZhmXZEChDFPlBgZJdSQRGPpAdhZ+2c8qtgp3pP
+	 AE4LJILyCBiEWCXunJaQLiiXYH009MS7qhJ3VYbr21b/8wL9BqNR6t7B5UlGM40f/8Bgn
+	 ejGPu6s3xJqdDrHoPpYrkdClW6/Dsf70TFEE861TQvIAmPp9uU7jo//s92MJ1Mlc8SeyX
+	 e28dgKePbbs0c3IVvtwZYlJkUUT/o3AGojbxh9VvlS6WD9rH97ZaEUYEG8dZxmdCmAdEU
+	 T7ZkstDMVFjavP9DC1l+jiU0jKbbvAqVBR5cEf/IF8NM22fj8M1vRRaIBWqk+LIZK/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8aEJjpg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJOkTXsc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D2A2606A330;
-	Sat,  5 Dec 2026 19:42:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A460A606A31F;
+	Sat,  5 Dec 2026 20:28:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8aEJjpg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F3D51F0092B;
-	Sat,  5 Dec 2026 19:42:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJOkTXsc
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 85B0D1F0092B;
+	Sat,  5 Dec 2026 20:28:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796499767;
-	bh=LgZ+H34lopVEhT/vo4SXudVCuCaJSMjgFSUmPAgLb/8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=W8aEJjpgLpqyPI7qhe36b4RXHJpI8IBhtD54ZEdR32dQYArFYMnGpmUVmb/47Ktmy
-	 YBXq/1OeFADtJe1/0/0qCzcaA676pkqAOrwG3a7wKxmwz1+Dqz/FUD6m8N70mi42EK
-	 L2De7YL/AgYU/ryXyHHbW47SpztnPJedHe0Tam+AQnUzY86SOP1D2lZm8Ll53Hd6nT
-	 PHwgcD2xIQnX1uKd7drO42fWU5FcH5t9SGs0anxa2xE1+i/flisCyZUbAsrYYE2t1B
-	 FyZN56lWk5Rm1BZChadrYSTJIYq06c57Y3BZNwjVPSqwVln9XlEOJ1sFZmhclR3ZYU
-	 lt047jo0SMCdw==
-Subject:
- Re: [PATCH net v6 2/2] xdp: Do not free ZC buffer when a frame redirect fails
-From: netdev-bot+sashiko@kernel.org
-To: maciej.fijalkowski@intel.com
-Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
- magnus.karlsson@intel.com, sdf@fomichev.me, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- jtollet@cisco.com, willemb@google.com, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, bpf@vger.kernel.org, bjorn@kernel.org,
- kerneljasonxing@gmail.com, marcin.knap@vecima.com, joshwash@google.com,
- hramamurthy@google.com, sgoutham@marvell.com, martin.lau@linux.dev,
- song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, toke@redhat.com,
- hangbin.liu@linux.dev
-Date: Sat, 05 Dec 2026 19:42:44 +0000
-Message-ID: <179649976493.3148.10047606663691842433@kernel.org>
-In-Reply-To: <20261204193929.1168874-3-maciej.fijalkowski@intel.com>
-References: <20261204193929.1168874-3-maciej.fijalkowski@intel.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796502503;
+	bh=T/+VNwhKm8oWtOqIdKhMgn9W+TB9VN3yMAr4utICN6g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fJOkTXsc7AYMluwbDRLy/ceyCvIWvbSUFOosVaxG2tcBqg0Q+6vJEJj0CYUITTza6
+	 ozrAtfYVTb2b/CQhfXzFDw816JsbofXjesKwg0+jKYDwxAZYYcGaFUHSpB3Z+8bc2H
+	 EYSb93/0RgYq1Gh6jkw/u30qvRTRFTHVhu7wHSGqfAhHoo84uhHkIFAzjHVQ5t4KnI
+	 5OX01F0VXdiZuzMbM4OrgV7eurwYdb0sKRF16KDIvnFXJXkQJCgpombwZiFyVEX2HM
+	 ipx39+r0DF6yu2/AUtuxUHNLi1VLSoA/r+lD+NePgxsluq2fM7O0typ8WpcCkf1Ww6
+	 Pa6qG0Pw8Ya4Q==
+Date: Sat, 5 Dec 2026 22:28:19 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
+Message-ID: <axRz48HlUe--NnpX@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <axRCTbaneaPNOEBz@kernel.org>
+ <axRdou_LGQ0L9RCA@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -70,134 +119,64 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axRdou_LGQ0L9RCA@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Sat, Dec 05, 2026 at 08:53:26PM +0200, Jarkko Sakkinen wrote:
+> On Sat, Dec 05, 2026 at 06:56:49PM +0200, Jarkko Sakkinen wrote:
+> > On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
+> >  > v10:
+> > > - Reduced to *SINGLE* new syscall.
+> > > - Rename nsexec_open() to runfd() and update the related interface names.
+> > > - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
+> > >   namespace descriptor.
+> > > - Drop the in-tree nsexec selftests and package the standalone ucells
+> > >   runner in the Buildroot runfd image.
+> > > - Include the runfd kernel-doc in the userspace API manual and register
+> > >   the ioctl range in a separate patch.
+> > 
+> > LSM pollution is the next potential target of redundancy now that
+> > syscall pollution has been fully addressed.
+> > 
+> > At least these are low-hanging fruit:
+> > 
+> > 1. security_runfd_free() is redundant against namespace_free().
+> > 2. security_runfd_share() should be replaced a shared hook with
+> >    Landlock, which already contains an equal hook.
+> > 
+> > I'll address this and then I don't know i.e., need to see first 
+> > how LSM surface appears after these updates.
+> > 
+> > My goal is to squeeze this patch set around 2000 LOC but not
+> > sure if that is possible :-) A realistic bet would be something
+> > like 2300 LOC of added complexity but let's see how this goes.
+> 
+> After:
+> 
+> 	85 files changed, 2446 insertions(+), 267 deletions(-)
+> 
+> That's ~100 insertions of complexity reduction.
+> 
+> I'll look the remaining LSM surface and try to see if they can be
+> tackled; or do they stick. Less is definitely more here.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+This is the refined set of hooks and I think all have a place in the
+life-cycle:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- runfd_alloc(): authorize creating a run.
+- runfd_clone(): authorize spawning into a specific run.
+- namespace_use():
+  - RUNFD_SHARE_NSFD: check whether the caller may add the namespace to
+    the run.
+  - clone3(CLONE_INTO_RUN): check whether the caller may enter each
+    destination namespace it isn’t already in.
 
-- [High] On the zero-copy XDP_TX paths of i40e, ixgbe and icssg, the bug
-  this patch fixes for xdp_do_redirect() is still there: a copied frame…
+Only by a pure guess, I'd expect security vulnerabilities appearing if
+namesace_use() is not invoked both at the time of namespace addition and
+entrance.
 
---
+It's a clean LSM surface as far as I'm concerned.
 
-xdp: Do not free ZC buffer when a frame redirect fails
-
-This patch adds __xdp_convert_zc_to_xdp_frame(), which takes a release
-flag. xdp_do_redirect() now uses it so that the zero-copy buffer is freed
-only after the copied frame has been redirected. If the redirect fails,
-the copy is returned with xdp_return_frame() and the XSk buffer is left to
-the driver. xdp_convert_zc_to_xdp_frame() still frees on success, for the
-zero-copy XDP_TX users.
-
-> diff --git a/net/core/xdp.c b/net/core/xdp.c
-> index 1d679e8fd6493..0466b1d62231e 100644
-> --- a/net/core/xdp.c
-> +++ b/net/core/xdp.c
-
-[ ... ]
-
-> @@ -607,9 +608,23 @@ struct xdp_frame *xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp)
->  	xdpf->frame_sz = PAGE_SIZE;
->  	xdpf->mem_type = MEM_TYPE_PAGE_ORDER0;
->  
-> -	xsk_buff_free(xdp);
-> +	if (release)
-> +		xsk_buff_free(xdp);
-> +
->  	return xdpf;
->  }
-> +
-> +/**
-> + * xdp_convert_zc_to_xdp_frame - copy an XSk buffer into a new &xdp_frame
-> + * @xdp: XSk buffer to copy, freed if the copy succeeds
-> + *
-> + * Return: new %MEM_TYPE_PAGE_ORDER0 frame, or %NULL if the data does not
-> + * fit into a page or the allocation fails.
-> + */
-> +struct xdp_frame *xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp)
-> +{
-> +	return __xdp_convert_zc_to_xdp_frame(xdp, true);
-> +}
-
-[Severity: High]
-
-The commit message says free-on-success is kept "for the zero-copy XDP_TX
-paths that rely on it, such as those of i40e, mlx5e and stmmac". The
-zero-copy XDP_TX paths in i40e, ixgbe and icssg seem to have the same leak
-of the copied page, and the same second xsk_buff_free(), that this patch
-fixes for xdp_do_redirect(). Is that right?
-
-In i40e the conversion frees the XSk buffer right away:
-
-drivers/net/ethernet/intel/i40e/i40e_txrx.c:i40e_xmit_xdp_tx_ring() {
-	struct xdp_frame *xdpf = xdp_convert_buff_to_frame(xdp);
-
-	if (unlikely(!xdpf))
-		return I40E_XDP_CONSUMED;
-
-	return i40e_xmit_xdp_ring(xdpf, xdp_ring);
-}
-
-i40e_xmit_xdp_ring() can then fail without freeing or storing xdpf. One
-case is a full ring, and the DMA mapping error path is another:
-
-	if (unlikely(I40E_DESC_UNUSED(xdp_ring) < 1 + nr_frags)) {
-		xdp_ring->tx_stats.tx_busy++;
-		return I40E_XDP_CONSUMED;
-	}
-
-i40e_run_xdp_zc() passes the CONSUMED result to out_failure. Then
-i40e_handle_xdp_result_zc() frees the XSk buffer a second time:
-
-	if (xdp_res == I40E_XDP_CONSUMED) {
-		xsk_buff_free(xdp_buff);
-		return;
-	}
-
-Would this leak the dev_alloc_page() page from
-__xdp_convert_zc_to_xdp_frame() for every XDP_TX packet that is dropped
-this way? A full XDP Tx ring is a normal runtime condition, and remote
-senders can cause it.
-
-ixgbe looks the same. In ixgbe_run_xdp_zc()->ixgbe_xmit_xdp_ring(), a full
-ring or a DMA map error returns IXGBE_XDP_CONSUMED without freeing xdpf.
-ixgbe_clean_rx_irq_zc() then calls xsk_buff_free(bi->xdp) again.
-
-icssg looks the same too. In emac_run_xdp()->emac_xmit_xdp_frame(), a
-failure to allocate a descriptor, map the buffer or push it returns
-ICSSG_XDP_CONSUMED. prueth_xmit_free() does not free xdpf, and
-emac_rx_packet_zc() then calls xsk_buff_free(xdp) again.
-
-The second free is harmless only because xp_free() ignores a buffer that
-is already on the free list. The commit message makes the same argument
-for the redirect case.
-
-mlx5e_xmit_xdp_buff() and stmmac_xdp_xmit_back() call
-xdp_return_frame(xdpf) on failure and skip the second XSk free. So this
-looks specific to these three drivers.
-
-There seem to be two ways to fix these XDP_TX paths:
-
-  - convert with __xdp_convert_zc_to_xdp_frame(xdp, false) and free the
-    XSk buffer only after a successful transmit, as xdp_do_redirect() now
-    does
-  - call xdp_return_frame(xdpf) when the transmit fails and skip the
-    caller's xsk_buff_free()
-
-Should one of these be applied? Also, should the commit message and the
-new kernel-doc stop presenting i40e as a correct user of the
-free-on-success contract?
-
->  EXPORT_SYMBOL_GPL(xdp_convert_zc_to_xdp_frame);
->  
->  /* Used by XDP_WARN macro, to avoid inlining WARN() in fast-path */
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204193929.1168874-1-maciej.fijalkowski%40intel.com
+Br, Jarkko
