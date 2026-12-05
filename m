@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796443370;
-	b=sGppi+XEgfB0j0T+kAcG7x5nrBwL0NXshAV25TJSdueiAL8D6m3r7SjrAUaSPLDdSez0
-	 XrEf0jSZmWueGURiOfG9U33/mrM0KFlStI3MAtbzNkKTuYYb93DQkiTC1b0gSXkcjf0uc
-	 KrdZYwbZa6duNsTaxIR6LgicgXWz0z40QuwTPRAICfFml8rRBGYSCrYhsfynGVlzHQuQv
-	 qcTHDjN6uwjVFIJRyyXc8iACPRQ2O9tMZCkZ8bXeEhXn+0YcuZzSiKbOuzWnRdHpLSaVa
-	 +lNA180ykio0fsY942l+LKKZjFqusFL0WdjHd/rBU4ZVOBpft9UeqWBSx7i4NKgLx7g==
+	t=1796443462;
+	b=klzwnPdwFLBKb0gBBBYP5cfEFnBHnD1lMDjZunEEXuOtoElPwCX07klCpqlwibCWK9bN
+	 BRa9ia3Cp4IWpiorFmk7tti1fTZZrHFocQ04mFxbDpZrfQL/u1Y4Qv+/haIjwvgERV8Ma
+	 2Vqj532djCTxOhklmXfseNusn7cS3tbSgGncilk4IlC/90Ab8GQkovhkgkIllQwRRUF+v
+	 L3ZoXAGGB2reP2h14rf2DsgIT8ev2gsfrK/HK9wWZW8rEf0cc/tctbm7m23UjcbbNNY/r
+	 xMvGlOksxNVQv5ufZM308yt+aoh/xxq06ZIsVYFLUCaYA/lhyO0FVDjUGWQBrsugg6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796443370;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796443462;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xNRkQJw12N+3S0jczW9kqGSMy0OMgUJTLix8jye5tEo=;
-	b=MFwPjhtKUMvHIk9OfY2mafqOM18EyEwKacLJ6mrn87wZrJEBm1nHUjDZTF+H3eYnAbip
-	 anjy45K1ffPCzX5vVJ1gQXp0zvfOyFkDAaMM8KZTXk/ADYT43lx171eepksAu5v0QTy8m
-	 7N/mLU4f5yPBzWuAz33/C2KSydOM+bskE0q2EmMdQ1KH62Z/PV2Ees+kML2xRPAGuFfJo
-	 hbIc6yUZnNYBM+s/KiG0opmrchtQD9/Qx+7MnjM253pZqi5b3RyLvMEp8DH0A5G8W08Hz
-	 T6a9pQqg/ZCEeSbAsPVdM8BiP4jnl8DMnbCyfJmSo7MCiGT9+4u/7h3yIvr2PgUffXQ==
+	bh=DrQb9akC8Dgt2VtJYV6YPinvL8HJjxtHOxEFGnP7DEw=;
+	b=HJ6z056VLaUP74yqav9QFpeftOV77AOTEp1J6eTW59S2rRdKRodUYcOjh/CYmgtglq0r
+	 KJ4Tjsn1i9RKSXqEqJjAlWGYktrDLKQ9CtTSr0H/gFVUAkKn97eit6V1Oe+9tYA1sinFU
+	 0tXZDYxR9CPWudO5JhJqH79NK1y3oA7RTUpleeuExcXEt4vknKAVP14UysJzHl1RP0MhA
+	 dBxMLLKptqUDrkOg424/QEj/6OfBqgOfT/xpkacaYiEXLcxGtEanO/ePkigT3drExT8mQ
+	 DRlWNGs+GsunNuHG721D3I4ILc7pk2oqzmbXXiI06rnYb+kV6zSH+X7MWV+RHp/RwBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Exs5lCYz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GckPcJto;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BDFD606A33B;
-	Sat,  5 Dec 2026 04:02:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C2C606A6A2;
+	Sat,  5 Dec 2026 04:04:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Exs5lCYz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CDB31F0092B;
-	Sat,  5 Dec 2026 04:02:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GckPcJto
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D7641F0092B;
+	Sat,  5 Dec 2026 04:04:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796443370;
-	bh=xNRkQJw12N+3S0jczW9kqGSMy0OMgUJTLix8jye5tEo=;
+	s=k20260515; t=1796443461;
+	bh=DrQb9akC8Dgt2VtJYV6YPinvL8HJjxtHOxEFGnP7DEw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Exs5lCYzgClgU40+Ja+hjJ2TEET7Uwe0mHrvGt1Ll093I9pTUXJkc3Vb3cL4bpmOn
-	 WWOfG3yA7Z9dwgaNVEM99gNZJ6+W7uWFKT5j6RzE+zCuWf1Mg4//2VUh5Hf7xEY5uA
-	 XOZhLgkHvXxJ4UT1BCDRm9moZIUBwCyw3PG1fDJ2AdE+qKAxpx0p/WXuu3pUz622YQ
-	 gHxeddBC0QKL/rDTmYeuvpQnj3tbN5ag5vhRe/hiCwplU0TS+cEx1Sl0ULrj1AO4LY
-	 6JDGovP9Uyu1bbmMWbu7iUfbFaLaPAgVUU9YcE6Iu+iTIzqGZRcpv7nrNLs0P6T+Pk
-	 7BXxhCI6tD0RA==
-Message-ID: <sashiko-outbox-251045@kernel.org>
+	b=GckPcJtoGeesPpCPnNetTrMu8KZ0dhnks+HiW7959DCRTOvMjKNP+FSWc9sZw1rV4
+	 koUiapk0BXo00wX9CmqemoKmBzSt0D4GImXEfnRZF7C6J78uENPiXvX1b1qp9vHglL
+	 ol0o+L5h3Nvsv8Wq3+q+xKig2zDYU1UHO7giJHddCP2IwXP8+zPLHYDrvMq5tSFZCz
+	 ciSzJ2Y2sgdyLZvSQ7I427SJEVEHyP97Ajr9Tztck5IZwGyE0vFom3XFRa/Igo6qVe
+	 J1vdB2jHi+hYVMEtAHI8PQ7MCGghuOHfukbA0Kso5LOuUyKC4P2ksw9a+NwwQ+26wS
+	 LrtlqJORLXwrQ==
+Message-ID: <sashiko-outbox-251046@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v10 19/28] fs: Support FSCONFIG_SET_RUN in
- fsconfig()
+Subject: Re: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the
+ userspace API manual
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -77,12 +77,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261205032633.1702772-20-jarkko@kernel.org>
+In-Reply-To: <20261205032633.1702772-28-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-20-jarkko@kernel.org>
+ <20261205032633.1702772-28-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 04:02:46 +0000
+Date: Sat, 05 Dec 2026 04:04:17 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -92,133 +92,71 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] fs: missing net_ns authorization check in fsconfig_set_run()
-- [Low] fs: undocumented locking contract for ->set_run() in
-  mount_api.rst
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] docs: runfd uAPI manual exposes kernel-internal enum and
+  userns_set_idmap()
 --
 
-commit dc21c813c62c5e4df497ad5f2435f915174cf31b
+commit 2da8b7eab3705fe03d967fc86b270313e166df1d
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-fs: Support FSCONFIG_SET_RUN in fsconfig()
+docs: Include runfd kernel-doc in the userspace API manual
 
-This commit adds the FSCONFIG_SET_RUN fsconfig() command, the ->set_run()
-fs_context operation, and the FS_RUN_MOUNT filesystem flag so callers
-with CAP_SYS_ADMIN in a run's user namespace can bind a new fs_context
-to that run's namespaces and create detached mounts for it.
+This commit adds Documentation/userspace-api/runfd.rst to pull in
+runfd kernel-doc comments and links it from the userspace API index.
 
-> diff --git a/Documentation/filesystems/mount_api.rst b/Documentation/file=
-systems/mount_api.rst
-> index e8b94357b4dff..3b597f727d23a 100644
-> --- a/Documentation/filesystems/mount_api.rst
-> +++ b/Documentation/filesystems/mount_api.rst
+> diff --git a/Documentation/userspace-api/runfd.rst b/Documentation/usersp=
+ace-api/runfd.rst
+> new file mode 100644
+> index 0000000000000..db6f2631d97af
+> --- /dev/null
+> +++ b/Documentation/userspace-api/runfd.rst
+> @@ -0,0 +1,77 @@
+> +.. SPDX-License-Identifier: GPL-2.0
+> +
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> +runfd uAPI
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 
 [ ... ]
 
-> @@ -272,6 +285,26 @@ manage the filesystem context.  They are as follows:
->       finds it's the standard key-val list then it may pass it off to
->       generic_parse_monolithic().
-> =20
-> +   * ::
+> +Lifecycle
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D
 > +
-> +	int (*set_run)(struct fs_context *fc,
-> +			   struct run *run);
+> +.. kernel-doc:: include/linux/runfd.h
+> +   :identifiers: runfd_state
+
+[ ... ]
+
+> +User namespace ID mapping
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D
 > +
-> +     Called by FSCONFIG_SET_RUN after updating fc->user_ns, fc->net_ns,
-> +     and fc->cred, setting fc->run_bound, and re-running
-> +     ->init_fs_context().  Filesystems opting into FS_RUN_MOUNT (or
-> +     FS_USERNS_DELEGATABLE) that capture additional namespaces from curr=
-ent in
-> +     ->init_fs_context() (such as PID or IPC namespaces) can implement t=
-his
-> +     operation to rebind their private context to the target run's
-> +     namespaces.  It may update fc->user_ns (for example to a shared
-> +     namespace's owning user namespace), in which case the caller must h=
-old
-> +     CAP_SYS_ADMIN in fc->user_ns or the bind fails with -EPERM.  When
-> +     ->set_run is NULL, fc->user_ns must equal run->user_ns after
-> +     ->init_fs_context() or the bind fails with -EOPNOTSUPP.
+> +.. kernel-doc:: include/uapi/linux/nsfs.h
+> +   :identifiers: userns_idmap_extent userns_flags userns_idmap
 > +
-> +     On success it should return 0.  In the case of an error, it should =
-return
-> +     a negative error code and the context transitions to FS_CONTEXT_FAI=
-LED.
+> +.. kernel-doc:: kernel/user_namespace.c
+> +   :identifiers: userns_set_idmap
 
 [Severity: Low]
-Should this document the locking contract for ->set_run()?
+Should this uAPI manual pull in kernel-internal enum runfd_state and
+userns_set_idmap()?
 
-fsconfig_set_run() calls ->set_run() in sleepable context under
-fc->uapi_mutex without run->lock held.  Meanwhile, runfd_share_nsfd()
-replaces mutable pointers in run->ns (such as ipc_ns) under run->lock
-and drops the old reference immediately after unlocking.
+enum runfd_state is defined in include/linux/runfd.h rather than
+include/uapi/, so rendering it as a C declaration in the uAPI reference
+can mislead userspace developers into treating internal symbols as
+exported uAPI.
 
-Documenting that callbacks must hold run->lock while taking a reference
-on replaceable namespaces would prevent future implementations from
-introducing a use-after-free.
+userns_set_idmap() is a kernel-internal helper taking struct file and
+struct user_namespace pointers.  Embedding it exposes an internal
+prototype while leaving the ioctl(userns_fd, NS_SET_IDMAP, &map)
+interface without a userspace-facing description.
 
-[ ... ]
-
-> diff --git a/fs/fsopen.c b/fs/fsopen.c
-> index 70024870fefa2..82351d6eabe0d 100644
-> --- a/fs/fsopen.c
-> +++ b/fs/fsopen.c
-
-[ ... ]
-
-> @@ -41,6 +46,84 @@ static inline const char *fetch_message_locked(struct =
-fc_log *log, size_t len,
-
-[ ... ]
-
-> +static int fsconfig_set_run(struct fs_context *fc, struct fs_parameter *=
-param)
-> +{
-> +	struct user_namespace *user_ns;
-> +	struct net *net;
-> +	struct run *c;
-> +	int ret;
-> +
-> +	if (!runfd_is_file(param->file))
-> +		return -EINVAL;
-> +
-> +	c =3D param->file->private_data;
-> +	user_ns =3D c->user_ns;
-> +	if (!ns_capable(user_ns, CAP_SYS_ADMIN))
-> +		return -EPERM;
-> +	if (!(fc->fs_type->fs_flags &
-> +	      (FS_RUN_MOUNT | FS_USERNS_DELEGATABLE)))
-> +		return -EOPNOTSUPP;
-
-[ ... ]
-
-> +	scoped_guard(spinlock, &c->lock)
-> +		net =3D get_net(c->ns->net_ns);
-> +	put_cred(fc->cred);
-> +	fc->cred =3D get_current_cred();
-> +	put_net(fc->net_ns);
-> +	fc->net_ns =3D net;
-
-[Severity: Medium]
-Can this bind fc->net_ns to a shared network namespace the caller is not
-authorized to access?
-
-runfd_share_nsfd() allows replacing c->ns->net_ns with a foreign network
-namespace such as init_net, and runfd_check_namespaces() enforces
-runfd_may_use_ns() on net_ns when spawning into the run.  Here,
-fsconfig_set_run() checks only ns_capable(c->user_ns, CAP_SYS_ADMIN).
-
-A task in an isolated net_ns with CAP_SYS_ADMIN in c->user_ns can open
-nfs (FS_USERNS_DELEGATABLE), bind fc->net_ns, and set addr to
-"fe80::1%<ifname>".  nfs_fs_context_parse_param() calls dev_get_by_name()
-on fc->net_ns before mount_capable(), probing interfaces in that net_ns.
-
-Checking net_eq(net, current->nsproxy->net_ns) ||
-ns_capable(net->user_ns, CAP_SYS_ADMIN) on the captured net before
-mutating fc, and returning -EPERM with put_net(net) on failure, would
-match the runfd_may_use_ns() policy.
+Documenting the lifecycle and NS_SET_IDMAP ioctl via userspace-facing
+kernel-doc sections instead would keep the page focused on the exported
+uAPI.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032633.1702=
-772-1-jarkko@kernel.org?part=3D19
+772-1-jarkko@kernel.org?part=3D27
