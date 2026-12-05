@@ -1,116 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796509930;
-	b=nxF2QrrCNOr1tJ/OmlIaJeIQvdb5l4WgqG8veDiftop+T2tzwdMvQpD/d5/nXc/Ox33O
-	 TAmqljA1WmZ93xlDy5elMDmZQfU2SSWvMJyJAF57126slnt6Ihg32k/yEKWVGYlNn7Ifz
-	 Of+g4q6+ENUeHEG2x3Y6kD5sKul5AjV/tkRf9/CJkiPwmOj3nkTI9P85XtOXAadDNyfTO
-	 PhXGny6D5cGiQZHbTwEBEFFFBGGSmqzjpn30GXngVLhl13dS7oloJNQoLgRpTC8+hvFso
-	 rP4dmIo1LEC03/rJCNA92rYFdBJ9THU22jm+P9hITRm/DEixnbHurFkhuZE6PTBiP+A==
+	t=1796510737;
+	b=3TkEg7SQxQi6nstx099veGPy689FPUh/vVzYZxNiR6clras09KtjEmNZtoFATUvOO6aP
+	 SCuU9+yhmnyiSrR3zjX165k9kIgLcOjfDXIU8l7+are+kbIwo3eYxjqBwjWSHpV2jvuhY
+	 /14G9nFWxXRVm3xG/iuM1tn3pX71M63HxU5sOOIZB6Oveet1PU8jBs6ZmwfvtYje6Sye5
+	 THoVy2H1e5L0pSNi2NS5OuFhTpUtD31fFZ1ym83iEaWT8pAus09bFcZnCC2DnLSfKw+4w
+	 cSM4JTD8Olnqkcey5XzqxH0QyRv/TaDQ3WqHCz8SoI+B/FQqGezvPDW/pu+PRR2pdog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796509930;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=qexlvZpNzl/WfMCfMB7UMjCYQgimwGn/ZILD8RoLZKk=;
-	b=jaSf8PUh1Vi/Px4nSqHnzvWQjYt2ebWoDiE4YnUjrlaCY6yICrC5GHpz2IYVujzWui/E
-	 orvixBi3jtG/MqzEFwBTtlKlzCsG9ZKLAJBbkAjuf7D9ldqKjakJD+L1WJY9xwGFQaAIS
-	 8A1cD+8IqfPo8JxjZZqrCilMYs4Mf3VknSFq9VDxUo7/pIZgTFv/8sp3Y/trNQSx/PSYv
-	 4tslEJf5aUWK4hdJ7RMUOojIzZyUaZTR5WfJhYO9GBRiTvt2CBFv1ObIG2rYFoHnyGiL8
-	 q2Xvs7HoHkYCjA3MYBVFiwXQurnJqa/MtmeGazOeBJgYR1kSGee+htnFWhb7GcSfaHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796510737;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=L4iskmTY4n29kPM8jVf6Do1WpbkBGOmv/9UhkfFL2v0=;
+	b=oVqEYhiJeDFAO6iphH9FL4bFdWk02hu9G9Mmxjg4q7AKHx3oNnDPB2v4W86yaq8/WT3Y
+	 /td0hPQsPFwN36O/+WLWWI9R+hzv4ZeUT0dyZSK1pxHMF6ao8u6wEJ+Pd9kT4AKyCCFKr
+	 XsUgVy98II29wXI4+yIwVLGjHc67/+PQR22PpGSsTUkNSfRV1Kyrz7PMsFL5rb7vNr8IX
+	 jhpqJZFM0hXTZNMkFCNo5luOVH5RI1SwmCyWOLGIlw0u8Rzvmuy9XwIEUVC6yIM79bIMp
+	 ca8aYPJ32gpP9XSed45iortMY4z0CuQZNZCxajo/2Pj1iqOEfFYv6rS711v7H58R1Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCUWSCr5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=da8V9qDI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8A4ED606A31F;
-	Sat,  5 Dec 2026 22:32:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97D44606A322;
+	Sat,  5 Dec 2026 22:45:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCUWSCr5
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 71CF81F0092B;
-	Sat,  5 Dec 2026 22:32:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=da8V9qDI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17F161F0092B;
+	Sat,  5 Dec 2026 22:45:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796509930;
-	bh=qexlvZpNzl/WfMCfMB7UMjCYQgimwGn/ZILD8RoLZKk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kCUWSCr5HLLBUYXXP5RCNfBt0jko7J3jvoSgT9/6oQNnJe2wUxjRqKBN+LQm0akgI
-	 ce/0mvCbmNmpkJRdmhM69XuonbliitPO6j4qo7Ys0CqbN7TQaKFutHc3TMXDUWI7+H
-	 /pWfzyywZuvxmiAL8wBjFW9ZTXnpA9sw3T3/ASWChGCnO9t9Eldd8o5yDRvYmrgxp7
-	 RKa//JWi/T3TbTSI1L9RUauESxmMn9HaAD0eft9+FW+KkOn2zNVv3m6APqRiKnZd/c
-	 jgAPiwPjHQxx2yrNNOU3lY7+nFheQodh4ziio7Ts4aAQ+kIvhcFv1bmOB2F5UtmD89
-	 nlvg8dyhYKLIg==
-Date: Sun, 6 Dec 2026 00:32:06 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
-Message-ID: <axSQ5p303usodeX3@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
- <axRCTbaneaPNOEBz@kernel.org>
- <axRdou_LGQ0L9RCA@kernel.org>
- <axRz48HlUe--NnpX@kernel.org>
+	s=k20260515; t=1796510737;
+	bh=L4iskmTY4n29kPM8jVf6Do1WpbkBGOmv/9UhkfFL2v0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=da8V9qDIAi0AtQx9u2E/E+PXy10QEVWdJ3vPs1+t7/GeFX4AV6yHRm18qfqWlUyNw
+	 fadI8VmierCO7dllbL2b6obclvhoi9yqVH4CbK1dH9l+rfyZoGuFuwkCv4MLnKS2Jv
+	 WWdaRmBKKNIN3IL6zivcFuSvWa504+V+CFq5oHPsJFl62RCRzIl8TttU0uQW5WadT6
+	 XJb6U6gnwtjtqfZXUOK0uJR65jeg9VzU843/s5U+mHJyjDZmTi77ElJ7CS32Or2aXj
+	 a1uZZKdGIBpezNDyEa9qt2Oz2IlRUjZNmsLhQ0KTeLmltUOL7DTsUSQ9zqj+0msqQB
+	 xu1GWgFIWy5NA==
+Message-ID: <sashiko-outbox-251969@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v5 1/2] net: keep the TCP fixed-ID flags on the
+ header they describe
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Julius Bairaktaris" <julius@bairaktaris.de>
+Cc: linux-rdma@vger.kernel.org, bpf@vger.kernel.org
+In-Reply-To: <1b35c02798f3e7c08bf0dda52cc2078161fa85e4.1796423663.git.julius@bairaktaris.de>
+References: <cover.1796423662.git.julius@bairaktaris.de>
+ <1b35c02798f3e7c08bf0dda52cc2078161fa85e4.1796423663.git.julius@bairaktaris.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 22:45:36 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -119,84 +60,88 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axRz48HlUe--NnpX@kernel.org>
 
-On Sat, Dec 05, 2026 at 10:28:23PM +0200, Jarkko Sakkinen wrote:
-> On Sat, Dec 05, 2026 at 08:53:26PM +0200, Jarkko Sakkinen wrote:
-> > On Sat, Dec 05, 2026 at 06:56:49PM +0200, Jarkko Sakkinen wrote:
-> > > On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
-> > >  > v10:
-> > > > - Reduced to *SINGLE* new syscall.
-> > > > - Rename nsexec_open() to runfd() and update the related interface names.
-> > > > - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
-> > > >   namespace descriptor.
-> > > > - Drop the in-tree nsexec selftests and package the standalone ucells
-> > > >   runner in the Buildroot runfd image.
-> > > > - Include the runfd kernel-doc in the userspace API manual and register
-> > > >   the ioctl range in a separate patch.
-> > > 
-> > > LSM pollution is the next potential target of redundancy now that
-> > > syscall pollution has been fully addressed.
-> > > 
-> > > At least these are low-hanging fruit:
-> > > 
-> > > 1. security_runfd_free() is redundant against namespace_free().
-> > > 2. security_runfd_share() should be replaced a shared hook with
-> > >    Landlock, which already contains an equal hook.
-> > > 
-> > > I'll address this and then I don't know i.e., need to see first 
-> > > how LSM surface appears after these updates.
-> > > 
-> > > My goal is to squeeze this patch set around 2000 LOC but not
-> > > sure if that is possible :-) A realistic bet would be something
-> > > like 2300 LOC of added complexity but let's see how this goes.
-> > 
-> > After:
-> > 
-> > 	85 files changed, 2446 insertions(+), 267 deletions(-)
-> > 
-> > That's ~100 insertions of complexity reduction.
-> > 
-> > I'll look the remaining LSM surface and try to see if they can be
-> > tackled; or do they stick. Less is definitely more here.
-> 
-> This is the refined set of hooks and I think all have a place in the
-> life-cycle:
-> 
-> - runfd_alloc(): authorize creating a run.
-> - runfd_clone(): authorize spawning into a specific run.
-> - namespace_use():
->   - RUNFD_SHARE_NSFD: check whether the caller may add the namespace to
->     the run.
->   - clone3(CLONE_INTO_RUN): check whether the caller may enter each
->     destination namespace it isn’t already in.
-> 
-> Only by a pure guess, I'd expect security vulnerabilities appearing if
-> namesace_use() is not invoked both at the time of namespace addition and
-> entrance.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] xfrm: missing skb_header_unclone() before gso_type write in
+  xfrm_output()
+--
 
-A new OCI monitor is not required as runfd() can be supplemented into
-any pre-existing container build flow when the syscall is available.
+commit 7dbada5cb7d60d1b2e2e417d84df7662ed0b13cc
+Author: Julius Bairaktaris <julius@bairaktaris.de>
 
-In order to address the thread scenario that agents impose in the actual
-sense of the word we need to count in SystemD and all the possible crazy
-ways namespaces and other shenanigans are used at wild so that anything
-can be patchable.
+net: keep the TCP fixed-ID flags on the header they describe
 
-This is a consequence of steep decrease in the price of the cybercrime
-activities for relatively obscure targets that might have only a few
-users but the assets might still be mission critical (for a company or
-for society). SystemD focused, or policy-focused designs, will
-inevitably leave this territory vulnerable.
+This commit reassigns SKB_GSO_TCP_FIXEDID to the innermost IPv4 header
+and replaces SKB_GSO_TCP_FIXEDID_INNER with SKB_GSO_TCP_FIXEDID_OUTER
+for the outermost header of encapsulated packets.  It updates GRO, GSO,
+tunnel, BPF, xfrm, and driver paths to set, propagate, or clear the
+outer flag accordingly.
 
-E.g., Landstrip is sort of niche but it is still widely used in Pi and
-OpenCode communities, and I've heard that it is even standardized tool
-in some university departments. The user base is not comparable
-to SystemD but it might still be part of protecting value assets
-for companies and educational insititutes.
+[ ... ]
 
-Br, Jarkko
+> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+> index 60ffe9549c094..00a1f69cf9cc0 100644
+> --- a/net/xfrm/xfrm_output.c
+> +++ b/net/xfrm/xfrm_output.c
+
+[ ... ]
+
+> @@ -807,7 +808,26 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
+>  		sp->xvec[sp->len++] =3D x;
+>  		xfrm_state_hold(x);
+> =20
+> +		/*
+> +		 * inner_protocol is only valid on an encapsulated skb: a tunnel
+> +		 * that decapsulated the packet leaves it set, and so does
+> +		 * iptunnel_handle_offloads() on a packet without offloads.
+> +		 * Clear it, so that the mode output records this packet's
+> +		 * inner headers.
+> +		 */
+> +		if (!encap)
+> +			skb->inner_protocol =3D 0;
+>  		xfrm_get_inner_ipproto(skb, x);
+> +		/*
+> +		 * Transport and BEET mode keep the IPv4 header and its ID, so
+> +		 * the header that SKB_GSO_TCP_FIXEDID describes is the outer
+> +		 * one as well.
+> +		 */
+> +		if (!encap &&
+> +		    (x->props.mode =3D=3D XFRM_MODE_TRANSPORT ||
+> +		     x->props.mode =3D=3D XFRM_MODE_BEET) &&
+> +		    (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID))
+> +			skb_shinfo(skb)->gso_type |=3D SKB_GSO_TCP_FIXEDID_OUTER;
+>  		skb->encapsulation =3D 1;
+> =20
+>  		if (skb_is_gso(skb)) {
+
+[Severity: Medium]
+Can this mutate skb_shinfo(skb)->gso_type on a header-cloned skb without
+calling skb_header_unclone() first?
+
+An xfrmi device advertises NETIF_F_GSO_SOFTWARE, so a TCPv4 GRO packet
+with SKB_GSO_TCP_FIXEDID reaches xmit_one() unsegmented.  If an
+AF_PACKET tap is attached, dev_queue_xmit_nit() clones it before
+xfrmi_xmit() -> xfrm_output(), leaving both skbs sharing skb_shared_info.
+
+CPU0                                  CPU1
+xmit_one()
+  dev_queue_xmit_nit()
+    skb_clone() -> packet_rcv()
+  xfrmi_xmit() -> ...
+    xfrm_output()                     packet_recvmsg()
+      skb_shinfo(skb)->gso_type |=3D      virtio_net_hdr_from_skb()
+        SKB_GSO_TCP_FIXEDID_OUTER         reads skb_shinfo(skb2)->gso_type
+                                          <-- data race
+
+Modifying gso_type in place causes a data race with concurrent readers
+on the clone and leaks the flag into sibling clones sharing
+skb_shared_info.
+
+Calling skb_header_unclone(skb, GFP_ATOMIC) before updating gso_type
+(as iptunnel_handle_offloads() does) avoids this for both
+SKB_GSO_TCP_FIXEDID_OUTER and the SKB_GSO_ESP write just below.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796423662.gi=
+t.julius@bairaktaris.de?part=3D1
