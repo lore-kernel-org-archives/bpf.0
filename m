@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441890;
-	b=oBWeMxigBLq19vZDRzlUAv7yzFsIzG6TpOzBrL5BZREZ4CCqsk9Xj1XH5wQOtC1lRWCc
-	 iy4/cwNo93TGwQudfSMsabAOcpGLaLTETDXOOtLiJ6bYRMJGeDqHHu1KfSZlKWqrc8ziu
-	 30UsA6ZoxvIJOFmvNhFvxElYR+OalhUgp1SRUpaeEGvrRSmEDGj1lU7b+ylUzK42h3vdm
-	 265xFnkmIGf/hOy8benoi6sy7J0HBu+sxx3Sjk4CNJGRfgGMr+hGwdTvs5d2ei67DfWTC
-	 O+WzRAxT3vSblJx0ezm6K8Xw32Sc2kSr4Ehq0dz1wr/LrzwRSWp1PSlu4RBu+kAz7IA==
+	t=1796441896;
+	b=pEE3v4GpBttlzr+/c+eGaPqN+q2mEviLxnX5U38va0zi9nVz9PZgULfxhJrjZdvw/EGx
+	 u5e20MclRio6JBOQnwMMzGlo9MGIs694TrbRmSiBK3kxIGQ4YPM/tLK5A9XYT6a6QthFb
+	 BsufgwfFf41mDUwdEvZ5DEX3lp/4Vz8IKeBJk4OLq2dTO5MtC8bxV762sbkyRkOrHvds3
+	 IH0Y3HRkmcaTygPRWKesywx4rGLW/ADAVATs44w/pnDRw6d9ZbTLH97EYGXElYI8VsD4T
+	 UFDUmmmlHzWWN3yVV/AvpBLHHGwuCEDldhqtBkxrx2q8rReBHaAkCS/KM36XRcbhMjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441896;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=4SmNXBw5J2NsJ0ejTxQ2ZdVDFm9lPATJ1v+3VgOcTgk=;
-	b=PXJnwsjFooIGBqELaK10tNQRzJGsUR/mmraxSqvKJ2bZYZuZrWHFtPg+LqBlnG8kuIdS
-	 HyDcxZoAFcDZNJmkyYxFmxpvT7uR2XWhmM3+uK/1fdGWSjMIvK/kOc6YIp/B9jxefoYi2
-	 nHB94zwSeQbNJEVkDkOm1f8jIrbd1o6wG2EJS0Dspyf0IJyAVqAz1l5x7SGd+mcAUDp48
-	 Kdj/vXLGgBFBHfZG+vy0u9/MTb2DIBgaGcvZX6oouuqFl/uAVYPkj0rcTYBwfMSLxkv8w
-	 YSF6asN4cvnxnrD4KdOEDxugmPmYIWX9YOEBp5PwdqDEV+/Aj3/UVttsZz6j8Y6rBlg==
+	bh=v9qIdu/N+gG+ePtytlHDobcm99MmoivskkBQcq8m2Aw=;
+	b=Kf2cm3RHirgyo6SNhAn/LrL9gkeEZlCE7pb2T3UDEBnY8bBZtNZBdxa5vDJ8xInZQXWY
+	 Qc650yUgSXRdl5Z5HRaj5agM4VYSt1gfgKjEcwTKDn8LEKD1XXzT3GO2+HjMn90QA3ZLl
+	 ZbWHyC7VMObjDe/u5Mvbdgn2QvMwf+C/sqhBqYR7/v2x9DPLe3FVaiWrwId9pelmEsV98
+	 AvvLLgCB8SsTX64o9sReTsvIHRWDtgBIiJ4rrTivCCVBSU8srIutFTb1KqVKA3BGIRxqb
+	 xrKp7EBX0M9x/i6LAfor0SwRCwxLUjTgViwiq1wHVPDJtFzHlMZka2fJZ/tkH3EspQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GKLlaOUc;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RrELF7qP;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1ADE606A322
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 03:38:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1ADE606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8B30606A322
+	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 03:38:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8B30606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GKLlaOUc
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8d9a1df134eso668560b3a.2
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 19:38:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RrELF7qP
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8ca6a12efd9so925195b3a.1
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 19:38:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796441889; x=1797046689; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796441895; x=1797046695; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4SmNXBw5J2NsJ0ejTxQ2ZdVDFm9lPATJ1v+3VgOcTgk=;
-        b=GKLlaOUckwDLBjRMoL7qQFVbSZ4hupNzRyiw+KnR8MlL0HKA7WJO6KbHwcGtOqnGsg
-         iXRht0JN0Vu6B8Z+LCXZhjWDUaOa+HXF0zFfhFt0NJFXpjKbhjCX7g+v/GHemYHFNWP5
-         amPoiCOI5TQtRIOcdMnj/moqyGhHgl4xv0Q4fUBO1nGkDMHOPfvpndbGeciILnm70oba
-         gYKwnWQxaDlVt/y4Em27JQx6gFbTYtvao/Fqqf19iLwn+5DkC/7gAukp64f7T2OmmTZe
-         l7zYPup0bmXwDYHJaNnu7DE7BvKgL1dZEEzjhs7isrTo01oUJUCnF18n4GdUKQEpMros
-         /R3A==
+        bh=v9qIdu/N+gG+ePtytlHDobcm99MmoivskkBQcq8m2Aw=;
+        b=RrELF7qP8UlAWKMZBy5Co+SGKpmZsZv1ZY/W2gxexy2bVBnIrv9R0TH6gdV4iIGhGD
+         3Agtk8olzkWSasgjmsro5YNEAgNGdD7w/Rznsys+oO6gCHrFHm1fWralUi9MRsB6UgY7
+         AXvP+rF7UhyAP3O/Ocf4vMBFpuwi24ASgZQGOJKBXLabPrK3EMZRPy6clWdwJkpIAU4q
+         LmHsIpzJZiOkA9hc+2RgVttgHAx35mHkS5Tw4PkTgm8zeyJtwH1XXZmGFVi7c1mjIq/B
+         pwheHUKWPDsUE5kWyoUFEvCLK13VF4090RMY3s7cEtUeSzwSizP0JqUbgteKjvJixt/L
+         RMlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796441889; x=1797046689;
+        d=1e100.net; s=20260707; t=1796441895; x=1797046695;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4SmNXBw5J2NsJ0ejTxQ2ZdVDFm9lPATJ1v+3VgOcTgk=;
-        b=sX5tNUagoQw8XFGIgGOyVpgqg6G1i1NzDGvW4eJ36hz/KcKMJOY1Ba1a+zMmp8MfbW
-         FVUwTZOiTiSOlXNY6ktrEmzU6EqWhlavLW76US1ZtXc5aBhQIWBrN2B236D6wMUYkckp
-         sD/OM9rFih7rGaLSK/IkcyvlBb2LHunRwH1TCRdYBPidxpZYTmQa31wbSNY4fhs1/dGs
-         KysbJ9z6RZxeD9wEYZDdEUQq1SBsehPvbhh24RO7yHpQHXdMrdC6QUcE5RfnAftk13ya
-         rwioXtcTohRxoBlBeooDvVe2j70Wvsk5DNQlyOHIR3/ph/1ipsAcqqn9Q7oEJtd5PxWE
-         ytWA==
-X-Gm-Message-State: AB4q+uGX4oqloxr0z01xhtMUQK+FC+FD7/rQlXNNcSZn8ZjEGmbGe82j
-	4t4EktjqMyQ+VIz9paee01oSCQFX+DjGXMSJBshkRUu/9NmegySp2c4HN9/z1w==
-X-Gm-Gg: AZFdTZebPrRGx7auyWMLRDChF6/H2ldjRh2r02yiVMx4fzEVcm0dURSD/OBWLjYkS+b
-	bwMOA4xcSQpv8wTmNTcS31Ae6a4Fxuxa4CeuDPWc90RO5wGHHu5E68Dx+Q+eOl3IZ47BYMHGSE1
-	RLKwrwr/Up+u6amhNGl9rJiwa7dDWwQaWnF5VrK6fWJRlyXcr4OnY3OyYOs2iKU5QluGgmlgYhP
-	jDL8Epts+xSIPOyQpVwdYe30zy6GQS3b1jqgJ/cOkzqjHKAREXMtz4VqzFF+MfnA8QwdoYfV8rf
-	F8d2rdB3Ybc3CWoyduUwBjVnEXQsMR8RSfmtZh5jbR3cqGyvGhuT5PojT97qwJSKMSn5zs+1u82
-	Ita6Z7ACPKflgmP2Uj3IqaDL59riaq+zyplahGFYwQFiOIul/7pLQy0hgIWU7CUW4ABxq+Jw4k2
-	4mwiW3tiiboK4QxSCGwOeuqR2eQV1MKMiZu1xUwRzEM1tv16fuD6XBj8DkltGafvlhq0j+O7ZGp
-	lRtj/xQDdayAnwWhYKHHcmExwmjBcCCWat6Qtt27QmDoRuGUTFzYxfVczFqYMBBXPFgVOXbDbgR
-	aJZlpfBdkjauVj+Wgb6rP2VZl0199bjAGtaJ3JIljFT00CXHAzThUngo7BW1Dtyf6wKzqE7d8KE
-	uK/E7kQatL2NnqUdMoHXPa+DVGAGslzIwTKzAsF0HRBXUH2kSrqfausgop0yFQbmPjAqhgbQtVg
-	4d
-X-Received: by 2002:a17:90b:4987:b0:3b5:cf2c:be2 with SMTP id 98e67ed59e1d1-3b5e0622dc2mr3075792a91.28.1796441888821;
-        Fri, 04 Dec 2026 19:38:08 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.251])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6166af840sm1124723a91.2.2026.12.04.19.38.08
+        bh=v9qIdu/N+gG+ePtytlHDobcm99MmoivskkBQcq8m2Aw=;
+        b=TM3rh814kGtpcJq4/lzkZptSfGF0eSC8fKQTjcJ+KgklIIzGpucoMetffHkFlg+2ca
+         vr5q69V33YAoe7ZM9tAI4QcNxYBrLSFUyqijfeR8S+88LZokKIy9utKxPO/2CYCAzint
+         4Y9YHckkPCDqnxUIpNK1dehy9xA7IpVoFoF6hc90U01nru1/rApnTAD25hnhixBRXWMw
+         IJnWPnAdJfj5NoHIStjwxXT73KKAxztX4iBHhQEItk8wRt9Ubl//BA+O98Io7Dx7SeJC
+         7vCKZiB5ZelPSrLqz+JOu5tvs9s84ZjueCrFJjHLJQJ+OLFneK8DqjVZni/Gg43RYYyc
+         Hveg==
+X-Gm-Message-State: APuU4Z8joMVZ5jRBIVX1c9mjddRZoEefmVvHpikNJpG+f0r/tKB7gaKY
+	x0abNN0FbNedKEMGHx573uiLg+ejVjHof5WK77HnvufWzE2Pvmu7tlF1zKixjg==
+X-Gm-Gg: AZFdTZeQNKPr5hyU2NYsfE8FsTqsOQkqpX0PrA9ben7KJQtsNzdHJ/DA3AWyqitVUa4
+	ZYaHOlw3OjMCiBM8dfF9ktXsd4JQy1FDUbrx6GQeugYkr7osrDOYsb32jPkNBtWZRaaW+B3D67V
+	YpVQ2nCgV9mQ0m0XyFbVA94dw6LNsL0irzrs+/uqxMkrYudOxiZc+l9S3ndyVUKiiw9CTP0ZaXs
+	McH2r0+kua3Um2SrTxVUKVQrQWv0yVzwfC/6HbmF87Wlw48/s+vrMUnlvr7lxVyjFQFekYoqXMu
+	J12mGOmhNloazbRZbvPHl1yCuAMCILg35TXgSzaRUq5QAEx3V89V3Kt2u3TOJX0Jq1QipDX5+Nw
+	fmfkhPfF8VrLoQ3hayAi3QaPv7ZrQR7gFtOL38VfQ91Pt3l9ikm3KbQj4B2lsLfP1W3JemEaekz
+	/tBRbRyODmgnFvl2HgqX+mftUzjWuUeb4hGz3FruthgI6XSYqthgW4e76HbHBQbNhf6/cHQCLPN
+	D0MdkwOiJjQDE2hJNbWO4v4yHOYL7Ix5qQHsmbXvMd9JEm3l+bEpwFB/IaEKAaMejUjL0pXHxWo
+	qCZpeE7/7bqJWUXe0YbBfn9XQEfKcynHQTHg+4kTshg9EwonKWaGNIL6ODXIm3ISfLV6wCdea6s
+	oGRGnkWEYp1Ch1Dc0cyhcRTdAqdqVR0lYoeO47367fKYOdLK5i+X4OmO+PYUYZXwH4MNJctktK4
+	A=
+X-Received: by 2002:a05:6a00:2e95:b0:878:34d7:69b2 with SMTP id d2e1a72fcca58-8de2f09bd4dmr3044342b3a.57.1796441894754;
+        Fri, 04 Dec 2026 19:38:14 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.249])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12db32besm2742012b3a.34.2026.12.04.19.38.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:38:08 -0800 (PST)
+        Fri, 04 Dec 2026 19:38:14 -0800 (PST)
 From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 To: bpf@vger.kernel.org
 Cc: daniel@iogearbox.net,
 	andrii@kernel.org,
 	eddyz87@gmail.com,
 	memxor@gmail.com
-Subject: [PATCH bpf-next 1/7] selftests/bpf: Don't depend on the expansion of may_goto
-Date: Sat,  5 Dec 2026 03:37:55 +0000
-Message-ID: <20261205033801.1046411-2-alexei.starovoitov@gmail.com>
+Subject: [PATCH bpf-next 2/7] selftests/bpf: Wait longer in parallel tests of libarena
+Date: Sat,  5 Dec 2026 03:37:56 +0000
+Message-ID: <20261205033801.1046411-3-alexei.starovoitov@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261205033801.1046411-1-alexei.starovoitov@gmail.com>
 References: <20261205033801.1046411-1-alexei.starovoitov@gmail.com>
@@ -104,144 +104,42 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-may_goto is about to become one BPF insn on x86-64 and arm64. These tests
-check other things, so let them match any form of it.
+The threads of these tests spin in a loop with may_goto until the other
+thread starts, and give up after BPF_MAX_LOOPS iterations. may_goto is
+about to get faster, so that's too early. Spin 8 times longer.
 
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 ---
- tools/testing/selftests/bpf/prog_tests/patch_list.c |  9 ++++++++-
- .../selftests/bpf/prog_tests/share_subprogs.c       |  9 ++++++---
- tools/testing/selftests/bpf/progs/verifier_budget.c | 13 ++-----------
- .../selftests/bpf/progs/verifier_loop_walk.c        |  2 +-
- tools/testing/selftests/bpf/progs/verifier_passes.c |  2 +-
- .../selftests/bpf/progs/verifier_trip_count.c       |  2 ++
- 6 files changed, 20 insertions(+), 17 deletions(-)
+ .../selftests/bpf/libarena/selftests/test_parallel_bitmap.bpf.c | 2 +-
+ .../selftests/bpf/libarena/selftests/test_parallel_spmc.bpf.c   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/patch_list.c b/tools/testing/selftests/bpf/prog_tests/patch_list.c
-index 68d22cac6937..230ffa539532 100644
---- a/tools/testing/selftests/bpf/prog_tests/patch_list.c
-+++ b/tools/testing/selftests/bpf/prog_tests/patch_list.c
-@@ -45,7 +45,7 @@ static int run(struct bpf_program *prog)
- }
- #endif
+diff --git a/tools/testing/selftests/bpf/libarena/selftests/test_parallel_bitmap.bpf.c b/tools/testing/selftests/bpf/libarena/selftests/test_parallel_bitmap.bpf.c
+index 017add229bef..a0fba6994a19 100644
+--- a/tools/testing/selftests/bpf/libarena/selftests/test_parallel_bitmap.bpf.c
++++ b/tools/testing/selftests/bpf/libarena/selftests/test_parallel_bitmap.bpf.c
+@@ -9,7 +9,7 @@
  
--/* One of the insns that set the may_goto count, in the stack or in per-cpu memory. */
-+/* One of the insns that set up may_goto at the start of a function. */
- static bool is_may_goto_setup(const struct bpf_insn *insn)
- {
- 	switch (insn->code) {
-@@ -53,7 +53,14 @@ static bool is_may_goto_setup(const struct bpf_insn *insn)
- 	case BPF_LD | BPF_IMM | BPF_DW:
- 	case 0: /* the second half of ld_imm64 */
- 	case BPF_ALU64 | BPF_MOV | BPF_X:
-+	case BPF_JMP | BPF_CALL:
-+	case BPF_ALU64 | BPF_ADD | BPF_K:
-+	case BPF_ALU64 | BPF_LSH | BPF_K:
-+	case BPF_LDX | BPF_MEM | BPF_DW:
-+	case BPF_STX | BPF_MEM | BPF_DW:
- 		return true;
-+	case BPF_ALU64 | BPF_MOV | BPF_K:
-+		return insn->dst_reg != BPF_REG_0;
- 	}
- 	return false;
- }
-diff --git a/tools/testing/selftests/bpf/prog_tests/share_subprogs.c b/tools/testing/selftests/bpf/prog_tests/share_subprogs.c
-index 607af342aede..45e7f70b6477 100644
---- a/tools/testing/selftests/bpf/prog_tests/share_subprogs.c
-+++ b/tools/testing/selftests/bpf/prog_tests/share_subprogs.c
-@@ -98,9 +98,12 @@ static void test_value(void)
- 	ASSERT_EQ(owner_of(bpf_program__fd(skel->progs.thrown_1)), 0, "copies");
- 	fd = bpf_program__fd(skel->progs.value_2);
- 	ASSERT_NEQ(owner_of(fd), 0, "shared");
--	/* the landing pad is 'r0 = 1; exit' */
--	if (ASSERT_OK(get_xlated_program(fd, &insns, &cnt), "xlated"))
--		ASSERT_EQ(insns[cnt - 2].imm, 1, "value");
-+	/* the landing pad is the last 'r0 = 1' */
-+	if (ASSERT_OK(get_xlated_program(fd, &insns, &cnt), "xlated")) {
-+		while (--cnt && insns[cnt].code != (BPF_ALU64 | BPF_MOV | BPF_K))
-+			;
-+		ASSERT_EQ(insns[cnt].imm, 1, "value");
-+	}
- 	free(insns);
- out:
- 	share_subprogs__destroy(skel);
-diff --git a/tools/testing/selftests/bpf/progs/verifier_budget.c b/tools/testing/selftests/bpf/progs/verifier_budget.c
-index 8fac2763239e..7e17decbf5b5 100644
---- a/tools/testing/selftests/bpf/progs/verifier_budget.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_budget.c
-@@ -1189,21 +1189,12 @@ __naked void guard_keeps_r0(void)
- 		: __imm_addr(var)			\
- 		: __clobber_all
+ #define TEST_BITMAP_THREADS	2
+ #define TEST_BITMAP_BITS	(2 * BITS_PER_LONG_LONG)
+-#define TEST_BITMAP_SYNC_SPINS	BPF_MAX_LOOPS
++#define TEST_BITMAP_SYNC_SPINS	(8 * BPF_MAX_LOOPS)
+ #define TEST_BITMAP_ITERS	10 * 1000 * 1000
+ #define TEST_BITMAP_NSEC	(50 * 1000 * 1000)
  
--/* No register is dead: R0 waits in the stack */
-+/* No register is dead */
- SEC("socket")
- __description("budget: may_goto where all registers are live")
- __arch_x86_64
- __arch_arm64
- __success __retval(36)
--__xlated("...")
--__xlated("*(u64 *)(r10 -8) = r0")
--__xlated("r0 = 0x{{.*}}")
--__xlated("r0 = &(void __percpu *)(r0)")
--__xlated("r13 = *(u64 *)(r0 +0)")
--__xlated("...")
--__xlated("*(u64 *)(r0 +0) = r13")
--__xlated("r0 = *(u64 *)(r10 -8)")
--__xlated("if r1 != 0x0 goto pc-{{[0-9]+}}")
- __naked void guard_all_regs_live(void)
- {
- 	asm volatile (
-@@ -1397,7 +1388,7 @@ __msg("processed {{[0-9][0-9]}} insns")
- __xlated("r8 += 1")
- __xlated("r7 <<= 1")
- __xlated("...")
--__xlated("if r13 == 0x0 goto")
-+__xlated("{{(if r13 == 0x0 goto|if r13 s< 0x0 goto|may_goto) pc}}")
- __xlated("...")
- __xlated("if r7 != 0x400 goto pc-{{[0-9]+}}")
- __naked void ten_trips_that_differ(void)
-diff --git a/tools/testing/selftests/bpf/progs/verifier_loop_walk.c b/tools/testing/selftests/bpf/progs/verifier_loop_walk.c
-index 0327597a902d..b19c3cd584cc 100644
---- a/tools/testing/selftests/bpf/progs/verifier_loop_walk.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_loop_walk.c
-@@ -73,7 +73,7 @@ __description("walk: a loop with two entries")
- __success __retval(0)
- __arch_x86_64
- __arch_arm64
--__xlated("if r13 == 0x0 goto")
-+__xlated("{{(if r13 == 0x0 goto|may_goto) pc}}")
- __xlated("...")
- __xlated("w3 += -1")
- __xlated("if w3 s< 0x0 goto pc+2")
-diff --git a/tools/testing/selftests/bpf/progs/verifier_passes.c b/tools/testing/selftests/bpf/progs/verifier_passes.c
-index 48c59e7935e2..bd3c40e8657c 100644
---- a/tools/testing/selftests/bpf/progs/verifier_passes.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_passes.c
-@@ -713,7 +713,7 @@ SEC("tc")
- __description("peel: the state that continues is from an earlier trip of the outer loop")
- __arch_x86_64 __arch_arm64
- __success
--__xlated("call unknown")
-+__xlated("{{(call unknown|may_goto pc)}}")
- __naked void prune_by_outer_loop(void)
- {
- 	ASM(VALUE_IN_R9
-diff --git a/tools/testing/selftests/bpf/progs/verifier_trip_count.c b/tools/testing/selftests/bpf/progs/verifier_trip_count.c
-index 23253770be58..ec9be17700e1 100644
---- a/tools/testing/selftests/bpf/progs/verifier_trip_count.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_trip_count.c
-@@ -4610,8 +4610,10 @@ __xlated("r8 += 1")
- __xlated("if r8 < 0x3 goto pc-2")
- __xlated("goto pc-{{[0-9]+}}")
- __xlated("r0 = 0")
-+__xlated("...")
- __xlated("exit")
- __xlated("r0 = 0")
-+__xlated("...")
- __xlated("exit")
- __naked void nested_terminating_prune(void)
- {
+diff --git a/tools/testing/selftests/bpf/libarena/selftests/test_parallel_spmc.bpf.c b/tools/testing/selftests/bpf/libarena/selftests/test_parallel_spmc.bpf.c
+index 5fa96eb74095..e04920738121 100644
+--- a/tools/testing/selftests/bpf/libarena/selftests/test_parallel_spmc.bpf.c
++++ b/tools/testing/selftests/bpf/libarena/selftests/test_parallel_spmc.bpf.c
+@@ -17,7 +17,7 @@
+  * and operations are wait-free we just spin around the quiescence
+  * point instead. If we time out, we just fail the benchmark.
+  */
+-#define TEST_SPMC_SYNC_SPINS BPF_MAX_LOOPS
++#define TEST_SPMC_SYNC_SPINS (8 * BPF_MAX_LOOPS)
+ 
+ /*
+  * We track all the values we retrieve from the queue
 -- 
 2.55.0
 
