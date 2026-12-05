@@ -1,88 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442995;
-	b=Hk3jV+4V2hmFI+W1Lo7sU1ZETaCfGu4tmBuCFJFQzocGiezRZsW/2Ty8vCLlkr9Mvkz4
-	 LKSVst+HSxVvffPtJ6vlueGHvpDrEEk70whLx9dHEkS/3PvIqs4J1JIFGYiNffDIAjyWY
-	 KEdvNsx8Q+Wmmr7unBDIBHNCOlJZ+YNiXyk97sQFXWtjJxSeqoRETaoXkQsCKyu/EsqUV
-	 0gSku7wAC3eqBuCOxBnSpOdW4HJGoFoyWMJANCn5/DxLX+RGdlw2qb1BKFG4usfuRybXq
-	 /sYXL1bNnUA2aPgiwruLAnjfEo+Oo0WsxIeXjEACYBDYa4skB+TBk7jY59fL7blgE0w==
+	t=1796443008;
+	b=htwXyZ38pAWIkxqXCjdbcPRQytlam3WcygEYlUNiPnxK70juBHp31f+HvhZefN0AAKb7
+	 6nw/f/ZB5Am+aS/qajyTB8a3/hw7lgBLUv3Yt+gYLdXaynIsuTZtwR7+uJut9GEjWJTLs
+	 4kUv3qwPKGG5d2+9snT7+qs6oIkmofpCF4QDsFAKWnuZDecNzoKKh789VNEXhd7vq51dg
+	 JXXTpthhUzChp3fa95u6vIAu5QKxARorcpQcmkbjKGJeK8QwqBuBG2qjER2BB3SJiMMpG
+	 vdhL+/nPALi7PA3rBnZVioGP+MnKTimHdwcGv9wA/Ya9dfio/u2zjO6uULkNse9nnQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796443008;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ys/qmEU7Z/EFzRv4k3+LWvpT5R9sEwyw1eRX2227xGI=;
-	b=ZrKbRQbjPJYn29vQr+UFDMVEItOrlfdAlkzAB21MiPr1NtaHD0HOhLStDizrItjzRGzy
-	 UG221avAf7XHgN0WI2nzd3wBi6TGPYPI/1jWl5x2B8kSgNIom4613fSTzWHwKKQiENbWe
-	 Uy69j70VcbfX2g+Kf1+RyNIuNJ2LEn6DKl1wdzMlh+2TCHtk8nsvmLRhtSQiK8nXV2EFa
-	 kgJbt3+z9D6EveVnzLOupHYOGL4G65QoEZ9IiHHDAom9kqyg/UsbkP5GhllwlHRSkiw6x
-	 VrzH51bUTw8indZOenT2Zk8NQMVrMu5ZPaCDj8BAq3rZbbAml2R5gBzrQyLSBDr2Zwg==
+	bh=LXLdHHTH83EECopkJl0CUwWSkNEHzl63oXlH4WjAezo=;
+	b=U1tISYOTzi0zHs12OX2RB7libDC/BTdkxD7F1GEnX9NJwjRisO8Ns7GJyGizpJ9YQIlW
+	 uSGsnXgBNQgnlEQgz+9SsP5STuXyLGmGpUirUi1qoWLwJUO2TxY4OMebq2YGjdmkpw+hc
+	 muokKrexEfv5D6mUX/dOWkjB7bvIQ1WE4+v0+TR016twLnmEpYx9yzPwVAlI1podPF6o8
+	 lq1OiAUkPcbBNKw5iOouQH/FmMmsnCS4Z621wmeXB+v79N3EZCoWjie/QANEcsyOLm2Q5
+	 g+TKyD8y6b5A5+G5ddIuSke8Ln90NC0OJQe0Rnz6Zhh88MdreL6r7fiBlcHi+XpQ3KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oakFy+rT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/OACGAL";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66AAA606A322;
-	Sat,  5 Dec 2026 03:56:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24839606A322
+	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 03:56:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oakFy+rT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7054B1F00936;
-	Sat,  5 Dec 2026 03:56:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/OACGAL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8FE91F00936;
+	Sat,  5 Dec 2026 03:56:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796442995;
-	bh=ys/qmEU7Z/EFzRv4k3+LWvpT5R9sEwyw1eRX2227xGI=;
+	s=k20260515; t=1796443007;
+	bh=LXLdHHTH83EECopkJl0CUwWSkNEHzl63oXlH4WjAezo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oakFy+rT9bHfUpP9DbfAqluQiBlHBXzBPxUOERJPgC+TPcYJt430W2QTpeNe57sDT
-	 L/bGk/SQw/h55GzqnuRhSr+hC3uP6kIDKs+O5c3BQv1BIW88s67+EPFJRBMDJ8HSh1
-	 uZnE3hc8ny9N8MqzKgGGaiLHSyPevRaAi9RgWhcE/w9WHhePJ5akKw6jgehLlDlI+0
-	 Ai/LSbdUaxcFQ9aE0OPbXPt1vu0RoVpmfG961DfrPHw6qoIY4BFYBHjqahi1oUTSLw
-	 19i43f72LokpwGKDxEaWBi369uqJa70kofIQIvFaN45Dv6HuOa/pmS4ZjbrmT/nvq7
-	 TU15uRYlbAYjw==
-Message-ID: <sashiko-outbox-251024@kernel.org>
+	b=a/OACGALkDTFzAA+ongVWKqz8LVUTm7SimtNb8p+EY7q7U4wt62fTrS19h/4iQeNx
+	 AnYOIuO/kIhpVJi0IO0PB5ec/e28zdbw6V6U4DxD8ELyUxn/qiUz2UzBcpXoArSEpb
+	 NAG4SCgO8r2Wt7SjAkiB++aWdLSWC7ovRftcSnuPkMEICScVQHXIdTJHJR/Q2j+M5g
+	 4J6+w5YL1H+kYdRjqOq6AGSmKnvrsIRaWCfT5MgZLns1uddBGqjH5O33wlBTofD+2w
+	 h0/fMnwAa6hCr6uMAIHIIjC1M3ZuDQ5sanhHgYFqNo3i1C/urx8yFU83E3wZdHuGnQ
+	 08Cm0YkhoOlDg==
+Message-ID: <sashiko-outbox-251025@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v10 20/28] proc: Implement ->set_run() fs_context
- operation
+Subject: Re: [RFC PATCH 1/2] mm/mmap_lock: add try_lock_next_vma()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261205032633.1702772-21-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-21-jarkko@kernel.org>
+To: "Chuanhua Han" <hanchuanhua802@gmail.com>, "Suren Baghdasaryan" <surenb@google.com>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Alexei
+ Starovoitov" <ast@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii
+ Nakryiko" <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>
+Cc: "Chuanhua Han" <hanchuanhua@xiaomi.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Pedro Falcato" <pfalcato@suse.de>, "David
+ Hildenbrand" <david@kernel.org>, "Jann Horn" <jannh@google.com>, "Martin
+ KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Barry
+ Song" <baohua@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org
+In-Reply-To: <20261205033951.1811578-2-hanchuanhua802@gmail.com>
+References: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
+ <20261205033951.1811578-2-hanchuanhua802@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 03:56:32 +0000
+Date: Sat, 05 Dec 2026 03:56:45 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -92,83 +70,81 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] proc: requiring gid=3D to map in fc->user_ns breaks cross-userns
-  mounts/remounts
-- [Medium] proc: commit message omits gid=3D, pidns=3D, and reconfigure
-  changes in root.c
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] mm: try_lock_next_vma() runs synchronous mmdrop() under RCU
+  read lock
 --
 
-commit 8e67503c4c1018d3d3eb6b19d1ba1139004a37c3
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+commit fd43adadc737249dfd917dd44af112219f9309df
+Author: Chuanhua Han <hanchuanhua@xiaomi.com>
 
-> proc: Implement ->set_run() fs_context operation
->
-> proc_init_fs_context() binds ctx->pid_ns to task_active_pid_ns(current)
-> and resets fc->user_ns to ctx->pid_ns->user_ns, overriding the user
-> namespace delegated by FSCONFIG_SET_RUN and leaving the context
-> attached to the caller's PID namespace.
->
-> Wire up proc_set_run() to verify that the target run's PID
-> namespace is a descendant of the caller's active PID namespace and
-> rebind ctx->pid_ns and fc->user_ns accordingly, and mark proc with
-> FS_RUN_MOUNT.
->
-> Co-developed-by: David Howells <dhowells@redhat.com>
-> Signed-off-by: David Howells <dhowells@redhat.com>
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+mm/mmap_lock: add try_lock_next_vma()
 
-[Severity: Medium]
-Should the commit message describe the other functional changes in
-fs/proc/root.c, or should they be split out?
+This commit adds try_lock_next_vma() to iterate and read-lock VMAs under
+RCU without falling back to mmap_lock, skipping any VMA whose lock cannot
+be taken.
 
-The changelog only mentions wiring up proc_set_run() and setting
-FS_RUN_MOUNT.  The diff also switches Opt_gid to fsparam_gid with
-kgid_has_mapping() checks and rejects pidns=3D with -EBUSY when
-fc->run_bound is set.
-
-In addition, it changes proc_init_fs_context() to preserve sb->s_user_ns
-and pid_ns on FS_CONTEXT_FOR_RECONFIGURE, and moves s->s_fs_info =3D
-fs_info before proc_apply_options() in proc_fill_super().
-
-> diff --git a/fs/proc/root.c b/fs/proc/root.c
-> index 7fbbe92bf73a7..de14a7933ee59 100644
-> --- a/fs/proc/root.c
-> +++ b/fs/proc/root.c
+> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+> index 073c5125b4247..8933735d7bad9 100644
+> --- a/mm/mmap_lock.c
+> +++ b/mm/mmap_lock.c
+> @@ -523,6 +523,68 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_=
+iter *rvmi,
+>  	return vma;
+>  }
 
 [ ... ]
 
-> @@ -178,7 +180,9 @@ static int proc_parse_param(struct fs_context *fc, st=
-ruct fs_parameter *param)
-> =20
->  	switch (opt) {
->  	case Opt_gid:
-> -		ctx->gid =3D result.uint_32;
-> +		if (!kgid_has_mapping(fc->user_ns, result.gid))
-> +			return invalfc(fc, "Invalid gid");
-> +		ctx->gid =3D result.gid;
->  		break;
+> +struct vm_area_struct *try_lock_next_vma(struct mm_struct *mm,
+> +					 struct vma_iterator *vmi,
+> +					 unsigned long from_addr,
+> +					 unsigned long end)
+> +{
+> +	struct vm_area_struct *vma, *locked;
+> +	unsigned long found_from;
+> +
+> +	RCU_LOCKDEP_WARN(!rcu_read_lock_held(), "no rcu read lock held");
+> +
+> +	while ((vma =3D vma_find(vmi, end))) {
+> +		/* the lowest address of interest where it was found */
+> +		found_from =3D max(from_addr, vma_iter_addr(vmi));
+> +
+> +		/* vma_start_read() leaves RCU on failure: keep the caller's */
+> +		rcu_read_lock();
+> +		locked =3D vma_start_read(mm, vma);
 
 [Severity: High]
-Does requiring gid=3D to map in fc->user_ns here and in
-proc_apply_options() cause a regression for cross-user-namespace mounts
-and remounts?
+Can vma_start_read() still run synchronous mmdrop() while the caller's
+RCU read lock is held?
 
-Mounting a child user-namespace procfs from init_user_ns with
-pidns=3D<child>,hidepid=3D2,gid=3D<host_gid>, or remounting a container pro=
-cfs
-from init_user_ns, now fails with -EINVAL whenever that gid is unmapped
-in the child user namespace (including gid=3D0).
+The commit message relies on commit 44926897b6c2 ("mm/vma: drop mm
+asynchronously in vma_start_read()"), which is not in this tree.
+vma_start_read() still drops other_mm synchronously:
 
-fsparam_gid already validates gid=3D in current_user_ns(), and procfs never
-uses fs_info->pid_gid for inode ownership: has_pid_permissions() only
-calls in_group_p(fs_info->pid_gid) and proc_show_options() formats it in
-init_user_ns.
+mm/mmap_lock.c:vma_start_read() {
+    ...
+err_unstable:
+    ...
+	rcu_read_unlock();
+	mmgrab(other_mm);
+	vma_refcount_put(vma);
+	mmdrop(other_mm);
+    ...
+}
 
-Dropping the kgid_has_mapping(fc->user_ns, ...) checks would preserve the
-existing behavior.
+Because try_lock_next_vma() takes a nested rcu_read_lock(), that single
+rcu_read_unlock() leaves the caller's RCU read lock held across
+mmdrop(other_mm).  If the VMA was reused by another mm whose last
+reference drops here, __mmdrop() runs synchronously under RCU.
+
+In non-sleepable contexts such as the BPF task_vma iterator, __mmdrop()
+-> mm_free_pgd() -> pgd_free() -> pgd_dtor() on x86 takes plain
+spin_lock(&pgd_lock), deadlocking on the same CPU if entered from softirq
+or a tracepoint while pgd_lock is held (and sleeping on CONFIG_PREEMPT_RT).
+
+cleanup_lazy_tlbs() also issues synchronous cross-CPU IPIs under RCU.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032633.1702=
-772-1-jarkko@kernel.org?part=3D20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205033951.1811=
+578-1-hanchuanhua802@gmail.com?part=3D1
