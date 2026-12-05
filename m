@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796503680;
-	b=IGBecM/BVSBtlke5Rbi/rIb2fUZUMqQ1Y+kXwk4HOZMDgEk7OBCFOqEYyhZXmUGcQSH+
-	 7HhMKu4cLhGf9OckM6m50i7cWpdGPT4SR0Z1QlDTEggKqJsq/onb3IRGP35HB6LJD2Lvn
-	 ptnIRBwbdd7R9Kn5Csjk/1/iNEqSHcpMdB9DR++9mTbBnQVBvF4e+VJzqFpF3Uu7R9gz0
-	 28FQ1gh8qEg5MdOVjk2soqh9MY1H8ZzOns4vnIx8FdIxuNeQNX6XEjWiEeToHSaAPRhQm
-	 pe+FqZGdgEcFUdQe1c++5bgdgJ2JILbYD9AOn9dVi8eDc4g7C8e8+loRWu51ieoG2UA==
+	t=1796504586;
+	b=rS2zaoIbsQvSiqi+3/lHSPcqAdnqdMkPABemg687nsWpbiiuRbBJfrRYFuC4MVAkXALd
+	 gKbX6fXvciwlV9k01xSuvVBigde+BMcLwOJCL2F5457DEwWEWt+TrVX43dc1mF3VnCPcF
+	 4/BrOOVudfU/E7n8eaqsXjbUgwRs/k0nBZsn4eEEXMGzeEQxDVgp1YmXYbXB+Jfh8/4Hr
+	 Iz9mtnGA+wspKVEF+6eI7e4uB38/+I1xDm4DTfc/fGRv6kotmQLzEPngeldM1qcg5Z2B6
+	 7pDUD6sIXmEqyljwlyW+6G6PI2JCLEY+FzZ4oOwUvYoXcsEN7T+YTD2AH8F6D2VMTSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796503680;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=Ttn6MAyXI2VfMxLPtvI5q1UF/DAUBWKZRVXSyyVOP3k=;
-	b=vqEuFKV+txBexgbcDLZw+3IORC0u8Gtzi5MpZ3tOb4YnfPfpgbbqO6dFigbqpSexdo8B
-	 p04bXyPPOvxVI51l4jQOdSK3CW7oaAlYpN3zzk/mfspNjCd9KqulQT8DTSPaWEIBbNhDn
-	 QlPfRvF89XiDfckvu1xcMfrDYl76tk+NjNsfpsE/7PXeDb6luZb1QWnwMCu1JAVPTfrbG
-	 8Q5PlSSKTKoJRnfB6JtIF5hKhzy1Y3GOPNfMBvSgMrjWGEegS5EZqokgLaCUAZNr1N27j
-	 owAbktMPyIEzPmFUBmhfKJJ4zlM4TKBHRROhCII+4Ys3YrAd2Rhl59WnmLsp7Vlw4gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796504586;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=QIVANsTp/UzYbe+/EykWYUA0+2I+laoYoRZ9zT1cJOk=;
+	b=uRDaduORKNBTQLzpKe/83U8gGG0Ya6311c+HV8NZ4UExCFqTCvfyZUgQbuPYvQunq4Z7
+	 Iai0x+H7YGfqHKaRsXjlQyZXAhg4O0uhmaU8TXKjeMkknhNEJ7YD9I00qEXlIBpjdZm/2
+	 uiPxaRiC+pxAk+NBc+Rt9JVxdnd8TebzrO7hjNUWtra2IDo186VqoImx+kyUW/6OfjbsO
+	 bVOuOzMXs4Oxen3Bt7usclaoKVDfuZAb3HNDPMuawjiIvLlS8oGgnEg0Rs4lawt2nTvxh
+	 STqfltc1maCK0O9zIXIe3bXSyMXiOASgvZkbiURzJRFo6SBeZE+6oqP2ZyPSQni0ETQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="iHCHF/+p";
-	arc=none smtp.remote-ip=209.85.210.200
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIFy4pAN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ABA3606A31F
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 20:48:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ABA3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB94606A31F
+	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 21:03:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iHCHF/+p
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8a08903566dso2259399b3a.0
-        for <bpf@vger.kernel.org>; Sat, 05 Dec 2026 12:48:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796503680; x=1797108480; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ttn6MAyXI2VfMxLPtvI5q1UF/DAUBWKZRVXSyyVOP3k=;
-        b=iHCHF/+p9Lcszc94tLtOeLcSqaAXGhcTzqWQqthP1Ana/6gnre6MNde66ILeRON7hW
-         X5QqnXBNwiXgQ4y+KrvSHxWGJuy2HUK9GNrB+oJgURFY9rT4sVWlpMwQN4bdfokpJjLf
-         cH7S1Y4c6rEBKhHdqRfF7uXo+Y3vC4a4eR20Y9QyqQliCpfe0ie+TR62aniPvMj+bX+p
-         hKWiB/Wkg4c2xiiW21FOg4Yw+9Web5DjEebIaV4AGQnYpLC4hO2C9PGnHVe70pcg9+Vd
-         tm2N8So2BcVQK62dH1Wc0vdgavPjgPRrMP91Do+/pzw7PVpYLCjibbVV6O0z3H9tpGpd
-         P1eA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796503680; x=1797108480;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ttn6MAyXI2VfMxLPtvI5q1UF/DAUBWKZRVXSyyVOP3k=;
-        b=sEPisfpnuPIg3M+vxZXXxND0Mf7Yu5Yy1Xh6Xs2C6OzQ0PhYpuNQAyn4e0MbtwXz1v
-         BSjcSFCSukzGxraMISZ4oT9Ymek8BBL9kAAaB0R+DOo5Xg7rjIbj4oDPR/771a/wpEkH
-         hIgwjvcSc0XaeVouImwo6I8lcioj/0+9IND0sRTxrH46Hdz5gv19D2psjzZoczAvo3CG
-         u/OGOqjHK3ymw+//DSSnRAehqPbTLHSTJIP+xFOwn8lypHLgUiiQJ7DYO+DV3kDz1WmS
-         lg9RhYFTQ13VNqP2Q4e58sEdSXzgDnRqOahzsGDUNOIoUfoeRuj3S/4j7qovkVbViM3D
-         LooQ==
-X-Gm-Message-State: AB4q+uF5u0ya7IZB/XDkNsyzZ18tgsQHy9XQyS2qYvnrv+oTCS6saxKR
-	Vvfj8COpb0wXGM2wmKbK5hSCjSe6mqDgjEreDcT6dpPl2M4vrjJqe0CwqviproIneD8ZzNZ2mKw
-	c8AXvOhTGPm6eSn+mPIN1Vg0O6EBM/0Ocw7RY7867U0yMEmrcAkF3x31AgEViJrmptCQxGEYHRF
-	/Zp7G9d0/VBAKZg1jy0843npwBax+DGE3qgB6D+TdElcRDUbGKcKXzXRNasaQhRfPM
-X-Received: from pjbok17.prod.google.com ([2002:a17:90b:1d51:b0:3b4:fbee:a0f4])
- (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:5306:b0:3a4:7195:ecba with SMTP id 98e67ed59e1d1-3b5e063169cmr3530039a91.20.1796503679274;
- Sat, 05 Dec 2026 12:47:59 -0800 (PST)
-Date: Sat,  5 Dec 2026 20:47:58 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIFy4pAN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A08F1F00A10;
+	Sat,  5 Dec 2026 21:03:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796504586;
+	bh=QIVANsTp/UzYbe+/EykWYUA0+2I+laoYoRZ9zT1cJOk=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=RIFy4pANQ5I2xyGh7HmgDY/F+J9ItXndeSZPDwkVjZFrnW+/Ecj0MQ+f0dyzFpHWJ
+	 SA7/98Lj8Vq+mkLUI6dINF3uv+gdTJJIBxp+t8YKX2fa0QdHNHHT4dzKj8lz6fRS91
+	 jOydmMEo4GkptsXIecERji5vFhfbcOD+eZJcYQMkB7gp6JopjDja8q7yuY5YfazhHr
+	 +vcxdDoV4t8WD/uo6uCSxFBs7mjW75SCYojgYkM4RTRHWO23FFvxJrO96kpKKXIG6+
+	 LlCCrfgIg5r+OvT3MGX9Bt0okIlc8c2LgJGroMdw1OOihjWcZIga4EZF5IT8jAk07w
+	 nJXc7GuHoc8FQ==
+Message-ID: <sashiko-outbox-251899@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf] bpf: Order map writecnt against frozen for
+ read-only maps
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zhenwen Liang" <zhenwenliang@google.com>, bpf@vger.kernel.org
+In-Reply-To: <20261205204758.954959-1-zhenwenliang@google.com>
+References: <20261205204758.954959-1-zhenwenliang@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 21:03:05 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -75,79 +58,55 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261205204758.954959-1-zhenwenliang@google.com>
-Subject: [PATCH bpf] bpf: Order map writecnt against frozen for read-only maps
-From: Zhenwen Liang <zhenwenliang@google.com>
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, John Fastabend <john.fastabend@gmail.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
 
-Updaters increment map->writecnt and then check map->frozen, and
-bpf_map_is_rdonly() reads frozen and then writecnt. Neither pair is
-ordered, so on weakly ordered CPUs (not x86) the verifier can see the
-map frozen with no write active while an update that passed its frozen
-check is stalled, as described in the Fixes: commit, and still writes.
-That brings back the issue fixed there, where the known scalar "is not
-guaranteed to be exactly the same at a later point when the program is
-executed". It needs both reorderings at once and was not reproduced.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] bpf: inaccurate commit message claim that RWC race needs both
+  reorderings
+--
 
-The update side was reported by sashiko-bot [1] in the review of
-b707068e0ed9. Add smp_mb__after_atomic() after the increment and
-smp_mb() between the two reads.
+commit ac10bb0a7f54106e48572a1161df774277051ed1
+Author: Zhenwen Liang <zhenwenliang@google.com>
 
-The problem was found, and this patch prepared, with the help of a
-formal analysis tool we are developing that uses AI assistance; I have
-reviewed the analysis and the patch.
+bpf: Order map writecnt against frozen for read-only maps
 
-Link: https://lore.kernel.org/all/20260707195600.5C2851F000E9@smtp.kernel.org/ [1]
-Fixes: 353050be4c19 ("bpf: Fix toctou on read-only map's constant scalar tracking")
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
----
-Compile-tested only (arm64, W=1). The signed-loader check added by
-b707068e0ed9 reads frozen and then writecnt in the same way; it would
-need the same smp_mb() between the two reads. It is not changed here
-because I have not analysed it.
+This commit adds smp_mb__after_atomic() to bpf_map_write_active_inc() and
+smp_mb() to bpf_map_is_rdonly() to order accesses to map->writecnt and
+map->frozen on weakly ordered architectures.
 
- kernel/bpf/syscall.c  | 2 ++
- kernel/bpf/verifier.c | 8 +++++---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+Link: https://lore.kernel.org/all/20260707195600.5C2851F000E9@smtp.kernel.o=
+rg/ [1]
 
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 91d078b..a23685a 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -122,6 +122,8 @@ const struct bpf_map_ops bpf_map_offload_ops = {
- static void bpf_map_write_active_inc(struct bpf_map *map)
- {
- 	atomic64_inc(&map->writecnt);
-+	/* Pairs with smp_mb() in bpf_map_is_rdonly() */
-+	smp_mb__after_atomic();
- }
- 
- static void bpf_map_write_active_dec(struct bpf_map *map)
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 85fec1f..0202479 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -6363,9 +6363,11 @@ bool bpf_map_is_rdonly(const struct bpf_map *map)
- 	 *    side have been completed. Only after that point, it's safe to
- 	 *    assume that map value(s) are immutable.
- 	 */
--	return (map->map_flags & BPF_F_RDONLY_PROG) &&
--	       READ_ONCE(map->frozen) &&
--	       !bpf_map_write_active(map);
-+	if (!(map->map_flags & BPF_F_RDONLY_PROG) || !READ_ONCE(map->frozen))
-+		return false;
-+	/* Pairs with smp_mb__after_atomic() in bpf_map_write_active_inc() */
-+	smp_mb();
-+	return !bpf_map_write_active(map);
- }
- 
- int bpf_map_direct_read(struct bpf_map *map, int off, int size, u64 *val,
+> guaranteed to be exactly the same at a later point when the program is
+> executed". It needs both reorderings at once and was not reproduced.
+
+[Severity: Low]
+Is it accurate that this race requires both reorderings at once?
+
+With three CPUs (updater, freezer, verifier), either reordering alone lets
+the updater see frozen =3D=3D false while the verifier sees frozen =3D=3D t=
+rue and
+writecnt =3D=3D 0.  For example, if only bpf_map_is_rdonly() reorders its
+reads while the updater executes in program order:
+
+CPU0 (updater)           CPU1 (freezer)     CPU2 (verifier)
+                                            read writecnt =3D=3D 0 (reorder=
+ed)
+writecnt =3D 1
+smp_mb__after_atomic()
+read frozen =3D=3D false
+                         frozen =3D true
+                                            read frozen =3D=3D true
+
+Symmetrically, if only the updater reorders reading frozen before
+incrementing writecnt, the same outcome occurs even with smp_mb() in
+bpf_map_is_rdonly().
+
+Because either reordering alone triggers the race, both barriers are
+strictly needed; saying both reorderings are required could mislead
+readers into thinking a single barrier on the updater side is enough for
+other readers such as bpf_prog_verify_signature().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205204758.9549=
+59-1-zhenwenliang@google.com?part=3D1
