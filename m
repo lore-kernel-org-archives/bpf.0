@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796443517;
-	b=Id4NblI+Gsm498cUgvM21q8yeLK8hKsQWntTdxsB1EgC9LgWAddlL/r8ewOh/GfXzav2
-	 tl0l7Nmy5cBafkKDYCM/d1HM0mtBhFPUg5OtNCmfPuZMabh6I5L2b1LSckR/AKQ0X9v+1
-	 M/wF8CPCEUwnswZ6clYT+6+aHZqYIFPd/1j8KmeuclGMBIz0puLAWVBTxLl/O2jT98gs3
-	 xqm+FBLazs1ZpMGJj0NeNvQv8U8tkIg4y/2VWxqvtPUlPZ0wlBsgZvEasDEFRLMfHQ3Va
-	 K+iRAqjOZeFEY/P2dLFGTk5xc6eAS9buuXRfitVmVxE7L4KW36WhlKCDzbfwuqJkZaQ==
+	t=1796443751;
+	b=uLUpaLhIrPGTrlNNkSvliISbK+da98v5/1OlCjUzEnTm6XA1LkIIc46YYwaRAZzDumtD
+	 LxCnSkI/2n07hLbzQ79J8vT44/hrCbW+di6JFeU/SFYHayQr+8K3P5vZQqar6NYLuix4T
+	 oZsO90glBDocvYrYAPrDwd3OVlHVAPLmHN4CEvKg7E8pBTJQO6P/o+41IlQBOwZuAI9kI
+	 c2GGb6HApdj2S1kPdc5Mmp4mImTktcIURoLjSJxWIQZiK6WzBzQXS8Ip6Ns5LtSMQEGUR
+	 BizY3fqrJWTcDHMD/Qcqob6uFDT22TcAMs1d0XaftUH4U60HXva2RDItY/A1CDniriw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796443517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796443751;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=lDKyQ22p65dCqO9PXKh/SpJ+hE0MNQ+KJ4QpDdPEyfo=;
-	b=DhsrUNVrNQL3cU2Tj1pJy9rFHEqZ6BoEDnBvE4GUPDT/yl+pqMVNJ28R3mTMNpghCwTi
-	 gviTINn8ogjxxUw5W6YzZPy28bw4pGCcSSZUW27JJe6Gv9MOyGnLLar2bQJuJFWSCNHDN
-	 aCjhaKdgQGQPobYmhQTPU8VZhGhevd0w6nuaFGuyPUpI56Hq+CSwGQzQCIBTZIjbTpFno
-	 vYzLxxGYhrf6CyYSyVh98Z92D5r63/MJzns9vPI3Kri8NatFvOD8DiFTeOBrgltcPkGKY
-	 sc95iwabi2VKTJtHSKYfagcB7wBYYZZO8On2J4R8aP+ntzEpO4ffs+XgLlH5KRkvy8w==
+	bh=Xt6GBaOrOwLK1Gbkzjq3qyLjRGYTk34lFZoDxiP8iWs=;
+	b=VjVUQ87uvenrExh2rsTmETU0hKs71AUIL3sRURO/ABKPhvxUka3yTTtjhDvhniRLr3Wh
+	 yZs6H7j5IOPA2F1m//y2em3A1jVlpzvAiLvOeYzB0fxZ4tR2NENuqI58e4ATr+obAFoRp
+	 /a0gfujSryX9ak7Z/UiEN7uT0rbnxeHJpmnhQK/Xy0WsKA7un6POyBH545WEzX/nkUAHo
+	 Ovgqi8vZQXoJRtJ/OQ9nPn+Zh3cSDkKMwbP/bPzQEhH0K0+TsWYZDK8Kl3XM3jnf5cQFs
+	 9RzNCerIx/58EjqKoNYJg7yVsMl8hm2k8uO/8414YmmlooMrHJwp729vQuU6TIGz17g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVMeCsst;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CcluRvUh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 332BB606A695;
-	Sat,  5 Dec 2026 04:05:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685E1606A322;
+	Sat,  5 Dec 2026 04:09:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVMeCsst
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689051F00936;
-	Sat,  5 Dec 2026 04:05:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CcluRvUh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7262A1F0092B;
+	Sat,  5 Dec 2026 04:09:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796443516;
-	bh=lDKyQ22p65dCqO9PXKh/SpJ+hE0MNQ+KJ4QpDdPEyfo=;
+	s=k20260515; t=1796443751;
+	bh=Xt6GBaOrOwLK1Gbkzjq3qyLjRGYTk34lFZoDxiP8iWs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RVMeCsstnTCnHQUKjO9JVMYfMMlJchh/2uT0UuPOYBLlm9533fb3Vgbti8/lZtsA+
-	 2LI7oxUrLQkKvV1vYbGhRaaI2K4unj02apVHFpDn1smu/TknJDBVg6tCM/CP64Ljs4
-	 jCecB4Aa5iRXnNLmmOzrqGLEpTYFPbTsUJYNnUa5vCQJkWmXRqfH3d+g/0uk8eftcd
-	 IJDAfclpOhg/n9XAdn33d8w8obU0eEvqO4bUhuNDxVv9qkSPMv9GlTFAM7A0e4f5Kb
-	 NGxy8Q0pSIfLf5iwuGZh1xcfXHM+Uj+Dq8LBLxD/hvQq4OcKwa0vdD16iB+QzkwXiB
-	 H0T+BS50Ueyig==
-Message-ID: <sashiko-outbox-251048@kernel.org>
+	b=CcluRvUhMvIqICA7Yk4R0raMptmj38j65Jsd+nEQXwJZqRxjgrRJEcNzREJTweO89
+	 liI/ylvo0uY4DjxdU3tKWLd/exX5Mxfi0WxBs8Q+RH5FFRg44qLZI+mNFf8v08AGeS
+	 mcfmYvQlyccC3vDcAts/ZYwS3HWQIp/XjAIlm+UdDKAdebO1FVJliRhfHr6d5nSjk3
+	 tUGwy+nYRgNeuvlaQJlmpM2ImuDufN6xGIIpuZMbH6Ca5yHebatVC53XQHxv2PryNy
+	 CVtKdd5gQiKx12OYsyX2yIIbVcJqLk6fHQFfbY62O4yS4VCfu/FUKpZsFt3QsTVsOH
+	 u7PQi6Wp4Mu4g==
+Message-ID: <sashiko-outbox-251050@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v10 05/28] mount: Support MOVE_MOUNT_T_MNTNS in
- move_mount()
+Subject: Re: [RFC PATCH v10 23/28] landlock: Enforce namespace use
+ restrictions on run
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -77,12 +77,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261205032633.1702772-6-jarkko@kernel.org>
+In-Reply-To: <20261205032633.1702772-24-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-6-jarkko@kernel.org>
+ <20261205032633.1702772-24-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 04:05:14 +0000
+Date: Sat, 05 Dec 2026 04:09:07 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -92,184 +92,78 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] fs: attach_recursive_mnt() wrongly locks propagated secondary
-  mount roots
-- [Medium] fs: move_mount_mntns() bypasses chroot without CAP_SYS_CHROOT
-  or fs->root
-- [Medium] fs: do_move_mount() seq_origin check breaks cross-mntns
-  detached sources
-- [Low] fs: move_mount_mntns() returns EINVAL instead of EFAULT for NULL
-  to_pathname
+- [High] landlock: missing namespace use enforcement for
+  FSCONFIG_SET_RUN
+- [Low] landlock: check_ns_type() kernel-doc cites run(2) instead of
+  runfd(2)
 --
 
-commit 1d692a9a5d165e51f86787f083ea069a8a04b467
+commit 6acef090a51d95ae4adcc6726feab0cc0e025f7a
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
+landlock: Enforce namespace use restrictions on run
 
-This commit adds the MOVE_MOUNT_T_MNTNS flag to move_mount() so detached
-anonymous mount trees can be attached into a target mount namespace nsfs
-file descriptor, either as its initial root or beneath its live root.
+This commit wires Landlock's namespace hooks into runfd_share and
+runfd_clone so LANDLOCK_PERMISSION_NAMESPACE_USE mediates sharing a
+namespace into a run and entering run namespaces on clone3(CLONE_INTO_RUN).
 
-> diff --git a/fs/namespace.c b/fs/namespace.c
-> index 1bb9f90a65239..45a7f9547c8e0 100644
-> --- a/fs/namespace.c
-> +++ b/fs/namespace.c
-
-[ ... ]
-
-> @@ -2725,11 +2742,22 @@ static int attach_recursive_mnt(struct mount *sou=
-rce_mnt,
->  	hlist_add_head(&source_mnt->mnt_hash, &tree_list);
-> =20
->  	hlist_for_each_entry_safe(child, n, &tree_list, mnt_hash) {
-> +		struct user_namespace *child_user_ns =3D
-> +			child->mnt_parent->mnt_ns->user_ns;
-> +		bool cross_child_src =3D src_user_ns &&
-> +				       !in_userns(child_user_ns, src_user_ns);
->  		struct mount *q;
-> +
->  		hlist_del_init(&child->mnt_hash);
-> -		/* Notice when we are propagating across user namespaces */
-> -		if (child->mnt_parent->mnt_ns->user_ns !=3D user_ns)
-> +		/*
-> +		 * Notice when we are propagating or attaching a foreign
-> +		 * source tree across user namespaces.
-> +		 */
-> +		if (child_user_ns !=3D user_ns || cross_child_src) {
->  			lock_mnt_tree(child);
-> +			if (cross_child_src && list_empty(&child->mnt_expire))
-> +				child->mnt.mnt_flags |=3D MNT_LOCKED;
-> +		}
-
-[Severity: High]
-Should propagated secondary roots (child !=3D source_mnt) receive MNT_LOCKED
-here?
-
-When MOVE_MOUNT_T_MNTNS attaches a detached mount from init_user_ns onto a
-shared mount with a slave in a child user namespace, cross_child_src is true
-for the propagated secondary root.  lock_mnt_tree() intentionally skips
-MNT_LOCKED on the root itself because the mountpoint is already visible the=
-re.
-
-Locking that root breaks umount() and other mount operations in the slave
-namespace with -EINVAL.  If the master then lazily unmounts the shared pare=
-nt
-with MNT_DETACH, propagate_mount_unlock() never unlocks the secondary root,=
- so
-handle_locked() leaves it stranded and un-unmountable until the slave exits.
+> diff --git a/security/landlock/ns.c b/security/landlock/ns.c
+> index 3d443599b16f4..5851195e31f05 100644
+> --- a/security/landlock/ns.c
+> +++ b/security/landlock/ns.c
 
 [ ... ]
 
-> @@ -3792,7 +3823,30 @@ static int do_move_mount(const struct path *old_pa=
-th,
->  	if (IS_ERR(mp.parent))
->  		return PTR_ERR(mp.parent);
-> =20
-> -	if (check_mnt(old)) {
-> +	if (flags & MNT_TREE_MNTNS) {
-> +		u64 seq;
-> +
-> +		if (!anon_ns_root(old) || old->mnt_ns =3D=3D mp.parent->mnt_ns ||
-> +		    mp.parent->mnt_ns !=3D target_mnt_ns)
-> +			return -EINVAL;
-> +		seq =3D old->mnt_ns->seq_origin;
-> +		if (seq && seq !=3D target_mnt_ns->ns.ns_id &&
-> +		    seq !=3D current->nsproxy->mnt_ns->ns.ns_id)
-> +			return -EINVAL;
-
-[Severity: Medium]
-Does checking old->mnt_ns->seq_origin here unintentionally reject detached
-mounts handed over from a third mount namespace?
-
-get_detached_copy() records the creator's mount namespace ID in seq_origin =
-for
-every open_tree(OPEN_TREE_CLONE) descriptor.  Standard move_mount() only
-checks seq_origin on an anonymous target via may_use_mount(), never on the
-detached source, so SCM_RIGHTS handover across namespaces works.
-
-With this check, a manager passing an open_tree(OPEN_TREE_CLONE) fd from
-namespace A into namespace C while running in namespace B gets -EINVAL, and
-this restriction is not documented.
-
-[ ... ]
-
-> @@ -4736,7 +4793,123 @@ static inline int vfs_move_mount(const struct pat=
-h *from_path,
-
-[ ... ]
-
-> +static int move_mount_mntns(int from_dfd, const char __user *from_pathna=
-me,
-> +			    int to_dfd, const char __user *to_pathname,
-> +			    unsigned int flags, enum mnt_tree_flags_t mflags)
-> +{
-> +	struct path from_path __free(path_put) =3D {};
-> +	struct path to_path __free(path_put) =3D {};
-> +	struct mnt_namespace *target_mnt_ns;
-> +	unsigned int lflags;
-> +	struct ns_common *ns;
-> +	bool is_root;
-> +	int ret;
-> +
-> +	CLASS(filename_maybe_null, to_name)(to_pathname, AT_EMPTY_PATH);
-> +	if (IS_ERR(to_name))
-> +		return PTR_ERR(to_name);
-> +	if (!to_name)
-> +		return -EINVAL;
+> @@ -93,10 +104,10 @@ static const struct access_masks ns_permission =3D {
+>   * @request_type: Namespace operation reported on denial.
+>   *
+>   * Shared check for namespace_init (creation via clone(2), unshare(2),
+> - * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2))=
+: denies
+> - * when the namespace type is not in the domain's allowed set.  At alloc=
+ation
+> - * time @ns->ns_id is already set even though the namespace is not reach=
+able
+> - * from user space yet.
+> + * open_tree(2), fsmount(2), or run(2)), namespace_install (use via
+> + * setns(2)), and runfd_share / runfd_clone: denies when the namespace
+> + * type is not in the domain's allowed set.  At allocation time @ns->ns_=
+id is
+> + * already set even though the namespace is not reachable from user spac=
+e yet.
 
 [Severity: Low]
-Will passing AT_EMPTY_PATH to filename_maybe_null() return -EINVAL instead =
-of
--EFAULT when to_pathname is NULL?
-
-getname_maybe_null() returns NULL without faulting when AT_EMPTY_PATH is se=
-t,
-even though MOVE_MOUNT_T_MNTNS disallows MOVE_MOUNT_T_EMPTY_PATH.  Using
-filename_flags(to_pathname, LOOKUP_EMPTY) and checking for an empty string
-would keep -EFAULT for NULL while returning -EINVAL for "".
+The syscall is defined as runfd(2) in kernel/runfd.c, not run(2).
 
 [ ... ]
 
-> +	target_mnt_ns =3D to_mnt_ns(ns);
-> +	if (is_anon_ns(target_mnt_ns))
-> +		return -EINVAL;
-> +	if (!ns_capable(target_mnt_ns->user_ns, CAP_SYS_ADMIN))
-> +		return -EPERM;
-> +
-> +	is_root =3D to_name->name[0] =3D=3D '/' && to_name->name[1] =3D=3D '\0';
-> +	if (is_root) {
-> +		if (flags & MOVE_MOUNT_BENEATH)
-> +			return -EINVAL;
-> +
-> +		to_path.mnt =3D mntget(&target_mnt_ns->root->mnt);
-> +		to_path.dentry =3D dget(target_mnt_ns->root->mnt.mnt_root);
-> +		mflags |=3D MNT_TREE_MNTNS_INIT;
-> +	} else {
-> +		struct path mntns_root __free(path_put) =3D {};
-> +
-> +		if (to_name->name[0] =3D=3D '/')
-> +			return -EINVAL;
-> +
-> +		ret =3D mnt_ns_get_root(target_mnt_ns, &mntns_root);
-> +		if (ret)
-> +			return ret;
+>  static struct security_hook_list landlock_hooks[] __ro_after_init =3D {
+>  	LSM_HOOK_INIT(namespace_init, hook_namespace_init),
+>  	LSM_HOOK_INIT(namespace_install, hook_namespace_install),
+> +#ifdef CONFIG_RUNFD
+> +	LSM_HOOK_INIT(runfd_share, hook_runfd_share),
+> +	LSM_HOOK_INIT(runfd_clone, hook_runfd_clone),
+> +#endif
+>  };
 
-[Severity: Medium]
-Can a chrooted process without CAP_SYS_CHROOT use this to bypass its chroot?
+[Severity: High]
+Does wiring only runfd_share and runfd_clone leave FSCONFIG_SET_RUN
+unmediated for LANDLOCK_PERMISSION_NAMESPACE_USE?
 
-move_mount_mntns() only checks CAP_SYS_ADMIN and always roots relative look=
-ups
-at mnt_ns_get_root(target_mnt_ns).  A chrooted task with CAP_SYS_ADMIN in
-target_mnt_ns->user_ns can pass its own /proc/self/ns/mnt to probe paths and
-attach mounts outside current->fs->root.
+In fs/fsopen.c, fsconfig_set_run() checks ns_capable(user_ns, CAP_SYS_ADMIN=
+),
+rebinds fc->user_ns and fc->net_ns to the run's namespaces, and invokes
+fc->ops->set_run() (e.g., mqueue_set_run() or proc_set_run()) without calli=
+ng
+any LSM hook mediated by Landlock.
 
-For comparison, mntns_install() requires CAP_SYS_CHROOT before resolving
-against mnt_ns->root, and grab_requested_root() uses get_fs_root() when
-targeting the caller's own mount namespace.
+A sandboxed task holding a pre-opened run fd with CAP_SYS_ADMIN in
+run->user_ns can bind an fs_context via FSCONFIG_SET_RUN and instantiate
+superblocks in the run's foreign namespaces.  When CLONE_NEWNS is allowed,
+fsmount() only checks CLONE_NEWNS and exposes those denied namespaces.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032633.1702=
-772-1-jarkko@kernel.org?part=3D5
+772-1-jarkko@kernel.org?part=3D23
