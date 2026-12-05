@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796496503;
-	b=aURmQFQscsYAr5J+UmCWD6NlnTshRbawCVHyLfld5LVCJegFXtvd5MMMsyXLBmKxjjy/
-	 qLgk+q4bWCQg/0vzBB9bU+0a1n7YIPjveuOMNMsXEBCZeA/Vo5gCkb//Q4pcfikUW76NF
-	 iust4nYpo7jJrC5qjg6DSO02Nin+Q4VoSpQwEAVLdqNEfvMojMO0AcPBinC/IpblM3PWC
-	 9BkFklR4CNV9zcVNPazl1tqYqsbg7KLn5Y8WmIjM6NTQsQJnQEhxpilx3NXD10D77DN0b
-	 YO7HPpgy9wNUdwAxLEraEAvI0/kJqx460tXm0Xh+rwtHY81xmUBBzyaJ7blbOXO7PUw==
+	t=1796496707;
+	b=tAgqcPSkfGeriWmpSycwWgGIDLF82RdnfCrbfbDekp2HoCIaSSFZ6JYavHiVA03KjxCb
+	 Zcp0MjoI35GKe1/SVtNHBP6M91ULOqI5a+v+kAKkeoZFbzDuTKeOZkYfiNnm8GLOlEs7d
+	 y60OeLSXLPMA56Ri1j0+f3AtYSqnFwqT1m7ejt+JBq3UhoYzf368dxqmRJlBQf2Ez1ssz
+	 DYBSwSEezVIlYx0K7qdPN8nRHoY9N2QPyI9TS3nZR2NjL8iX7tsHIL1NtWuZ6t8DuTwEC
+	 EgcHVV+vceYIgh9oGckKI0PRcVU3xW+63UsjvxacAUWxTr9x0vcYRpcutjKq0iMcH8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796496503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796496707;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=41Eu0cnyaxFgKcJlbPSBa9TFLQdNpo8vUQ9qAuFcxhM=;
-	b=YkCPIpAzW8iAiIoOVEf7maAjCeb56LNGZ19gzMVenskfULnzX7LejR3E2syEAquQZ3c2
-	 8boGoHsr/1y5qB2T3zpXN5LugXf014JSeSIxuvBy82X5CHkSalQkLSDjGXp4ZGiT28kDi
-	 AKun9v5z5x88+V3s9pA0ajd7ywoD5I/+CTc3TJ5Ph9FFuPx/9Z3K/zrXsqiC5UY/g9kuE
-	 xg/jYxfTKP5bGobBzjC40qG2KF0mn4rTqzMl4HlS03kLPqPQMQJm04q3jGE96coFA3u0g
-	 KJt9gsuB9UdjWcDaFkIyrfGI5PQmucFGax9yXxO4Lbs+5R70qI/drQP/A+iWsF3v21Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=p7xCPRNUaR8HU4ePw5UJwy7WwP/MWoWiNa3AWmIb3Jo=;
+	b=anHGY2TEhqM82o9v/Lqmov/MdX9mYrD6PDM7Xq7X1DXlFgpM/2N6fUqRueNId9YlJZQ2
+	 /DGjdiKin4MUHQNRPnnRLnKJyIHtM4KSVJG/WHLpztUnZo7WSY+m4VwkJcHqVxYjAMKYx
+	 85xWm5dkeUAhUjVvEkqkIcYnH3+Whg9yxYiRHC1sSL1HiS5Vje8uz8QsaYhFuWSyywmLg
+	 b0sqLDbz8bSHdUVDbz0ivqdUMSnq9OM7HU1mrI8eb3m8EzUBDzsniIY2hv/pnVRyW1rsI
+	 EdC/LUqKPmexj9ig+mrAOEjMh4VTJrwlT+G3ksAIlnfTFfSHdSV124varr0ocyFOc1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="C8mFf/I0";
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KnnjxrH3;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30BEF606A681
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 18:48:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30BEF606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0337606A68D
+	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 18:51:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0337606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C8mFf/I0
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdd77f53db5so986527a12.2
-        for <bpf@vger.kernel.org>; Sat, 05 Dec 2026 10:48:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KnnjxrH3
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f04580de55so15399685ad.0
+        for <bpf@vger.kernel.org>; Sat, 05 Dec 2026 10:51:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796496502; x=1797101302; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796496706; x=1797101506; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=41Eu0cnyaxFgKcJlbPSBa9TFLQdNpo8vUQ9qAuFcxhM=;
-        b=C8mFf/I0unWzDenRA0+BZugMU/bJt/CWWI8Q6gVf+t2255SMo2ypn5L8HUpb/RrLkn
-         Pfqlo4gur7qpBfUMmlskCfAqhbSvVrFXFhoIvf7FcrgRnVXXRVP8qLwdvFOybaUra4N3
-         5OpB/AnutjxFHURz+4uiS5mmIqYF7zmUCLl1GLyeceE1P7GWeveTz08XMWASBiMRF70D
-         hDLjciyMuvpZCTwf4W3Qi5dYsIHHBd5PiIALDy/0/asH4ogYsBC8avB6anRiFdAzx9T2
-         zIwC4de7b60hqSXmefHs5+cqVfsEQub8mPWKKmJkNcFQnH4qjY9/UVUuuTtVZFy6Prhg
-         3I+A==
+        bh=p7xCPRNUaR8HU4ePw5UJwy7WwP/MWoWiNa3AWmIb3Jo=;
+        b=KnnjxrH3FNPm0v09J5qdZhgoGPcPg2xM8LL70zCYf6sj06bRWF7mr1ONhubBzdjobG
+         0OHHLxC5DREvujT1rNWiILLnlqBN8VhWaHO1c+bON6zu4SBDZtlBWKF50Skig13JIXYI
+         +F3jOLiWLxObvGgNMW/yi8JdY7Nadjq43CCb+yCbQWDyvn1Ryo6ghZI8PE5Ab8GX8xi8
+         nl/17sSytWmO2NXzPRWG5ZzYLt7xqM//ynTothvWM8qC3fthAiaOC6QRZMkRlhi6nUvS
+         fN8UPtCZEEjJwikWozJWVxK/4phXRw8YN0ItHfoshHhEeT3IbKn5j4vf6BuDXtzlgi4F
+         2aPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796496502; x=1797101302;
+        d=1e100.net; s=20260707; t=1796496706; x=1797101506;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=41Eu0cnyaxFgKcJlbPSBa9TFLQdNpo8vUQ9qAuFcxhM=;
-        b=ZXZWN5+k0drQ3VQJ4Vf1pNHWSzTQzANDvl44R0iH082yOx5EBoUzyIGKdgYPJiXmkE
-         y69nc/JVQt9bRTI9N9SwkkQW1+UiZ2QvixnNc/NMf5H/sga1UZEEEAVDHVniWYBs0tOc
-         fdcxHZqxRejDtLUnlXwcdtJWCc0OT1tXZXvyj6qb7zSMl2usRPBrdZS/9qE6kKyb41gZ
-         NxH90ODCHQ3zIQIe+ETEHjWs+RpOXeS4JSnDmxuzrSDAyW+R4CxntjXFHc92EE+7eqcM
-         qil+FU8QWMtmGs0zhMyiIVPs252/wUyaFWwwYLIbnnYVt/ZyjnQpJlUL8WmbSGNy7E64
-         ycfw==
-X-Gm-Message-State: APuU4Z+0xPtxRIA1R8OYZjanmvulhSeDktQtwZq7vc9+GORjp+Hy9D9L
-	Qn22THWEetNQvW4lHKR3sUM9U+cDH75Sv/H6T2gdHpjzWUCjTP/CHI5Xi0pNKD+m/ks+k9HxppY
-	MQCsFo7T1usRzb5db5Mt7zO1glgqv8ui1+rDOiSIgZOef6k9X37nacqNRfwu2Z4KkrOc556xoaC
-	eFRk7dhZyk1Aia6zSNJlstkAnRAmIecSRoySKwnm3uWQstzCTia70cgODnozILxyqv
-X-Received: from pgjk13-n1.prod.google.com ([2002:a05:6a02:81cd:10b0:cc7:9d5b:c2ac])
+        bh=p7xCPRNUaR8HU4ePw5UJwy7WwP/MWoWiNa3AWmIb3Jo=;
+        b=vwedz7DAsgJVLIjMBI+W6TRrH/BHCknI34gqnrEt4nS+NGv+SmqsX9/b1kmFOuOOsc
+         PEOz0K5z9O3s7F3+EBossIaSQ3t6dVWdWvD91Hy7uPznHJMgwrypUoWrTZJZa8c/qjBT
+         uv0kzqWc7MB52WdMSSTrLf2DVD2XcbzfMdwragpkkihcBQcgpFj8CfMw7X5XlxERo4H7
+         dl0ufYlYz45X9sOCC4aUw7gm/lx9TfQljzUuk1bNhfVtWgJhDxBKWKumPZ2mQgllEtJg
+         q2z/kljHhVUghuhxyjuTwr1QeAjqlhZs37yiTdJANwrGq7buE5q/fpliM8CTwVlzMros
+         Y1RQ==
+X-Forwarded-Encrypted: i=1; AL+hErGIMYri0IEMSNOi+T+8nQoRoiJzqlfEyh9oTzbOIZVpktNb0sc9GNGULHq4uLtXkC2//3o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNaE+YjF1933J2C+GtU1vEOiymgr42CeM6f/KMSnLHO82oqZSX
+	VimioGqTlmkK5VTsdOrxEWLsbzFf0yYui3yWZg/vn3hqNeaFQtvjHvqV4m7f+TIwYlfI/oq1M8K
+	YHVFq8CT9TzTgw5RSlfb4+Msd2e97eQ==
+X-Received: from pllh4.prod.google.com ([2002:a17:902:7484:b0:2ee:11d:7853])
  (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:138f:b0:3f9:5c09:fc9b with SMTP id adf61e73a8af0-4156242fcdemr5673963637.54.1796496501937;
- Sat, 05 Dec 2026 10:48:21 -0800 (PST)
-Date: Sat,  5 Dec 2026 18:48:20 +0000
+ 2002:a17:902:f64b:b0:2f0:25ea:8faf with SMTP id d9443c01a7336-2f1ba1a4a1fmr59301905ad.36.1796496705874;
+ Sat, 05 Dec 2026 10:51:45 -0800 (PST)
+Date: Sat,  5 Dec 2026 18:51:45 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -77,56 +77,32 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261205184820.667739-1-zhenwenliang@google.com>
-Subject: [PATCH bpf] bpf: Clear rb node owner with release in bpf_rbtree_remove
+Message-ID: <20261205185145.681529-1-zhenwenliang@google.com>
+Subject: Request to backport cb339ac61d72 ("bpf: refactor __bpf_list_del to
+ take list node pointer") to 6.18.y and 6.12.y
 From: Zhenwen Liang <zhenwenliang@google.com>
-To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Kaitao Cheng <kaitao.cheng@linux.dev>, Kaitao Cheng <chengkaitao@kylinos.cn>, 
-	Dave Marchevsky <davemarchevsky@fb.com>
+To: stable@vger.kernel.org
+Cc: Kaitao Cheng <chengkaitao@kylinos.cn>, Kaitao Cheng <kaitao.cheng@linux.dev>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, bpf@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-bpf_rbtree_remove() clears the node's links with RB_CLEAR_NODE() and
-then sets node->owner to NULL with WRITE_ONCE(), which does not order
-the two stores. On weakly ordered CPUs __bpf_rbtree_add() on another
-tree can then see owner == NULL, link the node, and have the late
-RB_CLEAR_NODE() store make the node its own parent, corrupting the tree.
+Hi,
 
-This needs verifier-accepted programs that move a refcounted node
-between two trees; the corruption is derived from the code and was not
-reproduced on hardware. Use smp_store_release(), as bpf_rb_root_free()
-does and as commit cb339ac61d72 ("bpf: refactor __bpf_list_del to take
-list node pointer") did for __bpf_list_del().
+Please consider backporting this upstream commit to 6.18.y and 6.12.y:
 
-The problem was found, and this patch prepared, with the help of a
-formal analysis tool we are developing that uses AI assistance; I have
-reviewed the analysis and the patch.
+  cb339ac61d72 ("bpf: refactor __bpf_list_del to take list node pointer")
 
-Fixes: c3c510ce431c ("bpf: Add 'owner' field to bpf_{list,rb}_node")
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
----
-Compile-tested only (arm64, W=1). In an arm64 build the two stores are
-adjacent plain str instructions; smp_store_release() is a plain store
-on x86, so only weakly ordered architectures pay for the change.
+Besides the refactor, it turns the store that clears node->owner in
+__bpf_list_del() into smp_store_release(). Without it, a weakly
+ordered CPU can publish the cleared owner before the node is unlinked,
+so another BPF program can link the node into a new list while it is
+still on the old one, which can corrupt the lists. 6.18.66 and
+6.12.120 do not have the commit, and it applies cleanly to both.
 
- kernel/bpf/helpers.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The issue was found in 6.18.y with the help of a formal analysis tool we
+are developing that uses AI assistance; I have reviewed the analysis.
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index cebf9d8..e042cd1 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -2784,7 +2784,8 @@ __bpf_kfunc struct bpf_rb_node *bpf_rbtree_remove(struct bpf_rb_root *root,
- 
- 	rb_erase_cached(n, r);
- 	RB_CLEAR_NODE(n);
--	WRITE_ONCE(node_internal->owner, NULL);
-+	/* Ensure __bpf_rbtree_add() sees the node as unlinked. */
-+	smp_store_release(&node_internal->owner, NULL);
- 	return (struct bpf_rb_node *)n;
- }
- 
+Thanks,
+Zhenwen
