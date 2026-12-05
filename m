@@ -1,56 +1,116 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796506822;
-	b=zcrtQgXjtYcGrbdZsPB8u0hpkeE9T0zrBqALyGofvqbHPp8oh7pSqg2EY2hpdxCtiR2u
-	 GWXrWAO0ggHSgUniu1rzUZPQljLNihgLwZCuShe/12bvCjgyIw9bBJg+/6AUE2ismaMoM
-	 WiVkuVNgpirGAhkjzqxpgyLWowf5rvtCUvKyeGynflFbx/Z07KgqaO7KVGE6oVLRLH7Y0
-	 g9fQISOzO4Tlrgd1GlCBUxL8FpARb/KAQjCTW3iovHNLoF96ekMFs3kd2sdI0qTlm9FcZ
-	 YgUE6KgMAH5nXvtghewvlykbtgerz5M1NtmA1zURcrZL/C2jG1bSmOlioIZG2ELJN0A==
+	t=1796509930;
+	b=nxF2QrrCNOr1tJ/OmlIaJeIQvdb5l4WgqG8veDiftop+T2tzwdMvQpD/d5/nXc/Ox33O
+	 TAmqljA1WmZ93xlDy5elMDmZQfU2SSWvMJyJAF57126slnt6Ihg32k/yEKWVGYlNn7Ifz
+	 Of+g4q6+ENUeHEG2x3Y6kD5sKul5AjV/tkRf9/CJkiPwmOj3nkTI9P85XtOXAadDNyfTO
+	 PhXGny6D5cGiQZHbTwEBEFFFBGGSmqzjpn30GXngVLhl13dS7oloJNQoLgRpTC8+hvFso
+	 rP4dmIo1LEC03/rJCNA92rYFdBJ9THU22jm+P9hITRm/DEixnbHurFkhuZE6PTBiP+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796506822;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=IGlsJcA35NEAu0cwW/+WaOWz2RDwzFwzBeFX/pi+yIg=;
-	b=dZ0VW5RcPPEaeqNm58aPrwBvWDtPEIX3jvjyV2UDq/a0t4mf0kqH5I8e1P95CLtwrHtw
-	 N0KnS+2ZsYDiaZSFeHhiSKHkCHfy+FiF2FzJYKwT1Yhb8xdw14FogeUe1fEQ32WzFMtj4
-	 rvYNGSmQAsZMjSstjMeHsjk2O9OsYX3ZoaPiwe5C6ZTg8I8zZuSaDUUp3qphtzuJF87sm
-	 aglsiv+xeWEwQH7Cpg051p8901GLXzAWimtF+n0N+MBPTNe+BGv6zzKwCrTVy2e4xjyo+
-	 ptHfSTgVQnEJUxXcVpF72jz95xBy08sr1zaCqo+/3usv5asMTAtJGIdwt39Nn8Mc7Bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796509930;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=qexlvZpNzl/WfMCfMB7UMjCYQgimwGn/ZILD8RoLZKk=;
+	b=jaSf8PUh1Vi/Px4nSqHnzvWQjYt2ebWoDiE4YnUjrlaCY6yICrC5GHpz2IYVujzWui/E
+	 orvixBi3jtG/MqzEFwBTtlKlzCsG9ZKLAJBbkAjuf7D9ldqKjakJD+L1WJY9xwGFQaAIS
+	 8A1cD+8IqfPo8JxjZZqrCilMYs4Mf3VknSFq9VDxUo7/pIZgTFv/8sp3Y/trNQSx/PSYv
+	 4tslEJf5aUWK4hdJ7RMUOojIzZyUaZTR5WfJhYO9GBRiTvt2CBFv1ObIG2rYFoHnyGiL8
+	 q2Xvs7HoHkYCjA3MYBVFiwXQurnJqa/MtmeGazOeBJgYR1kSGee+htnFWhb7GcSfaHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEcclRvQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCUWSCr5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F295F606A31F
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 21:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8A4ED606A31F;
+	Sat,  5 Dec 2026 22:32:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEcclRvQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 771D61F0092B;
-	Sat,  5 Dec 2026 21:40:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCUWSCr5
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 71CF81F0092B;
+	Sat,  5 Dec 2026 22:32:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796506821;
-	bh=IGlsJcA35NEAu0cwW/+WaOWz2RDwzFwzBeFX/pi+yIg=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=eEcclRvQqtrE9CK3JFeSXHjFH44VFAamkyz4q4Z3oluAJwZGJo3swFloyU0smkbzD
-	 wluMF8l5WBMlKt2l26rOaah/JEYVL4+YZDkOKZUHFzqSQ264iZJDXIoBVkf2XxCF5U
-	 Eu9nTWk7Q5SFafKRS/fvoTG4TFl0wl1U1c+A5pHmUmwdfCUAjje1ikxZBnH2Bdd7h5
-	 KbzQ1lZJxu8fSbPcDwp/ryq+1t5/zInIWvyAWjEwHMr8stxs5LtF30yrw8t8tZXYp4
-	 wT3OjhB8S/KT+FJCa/NypAJLN3uSGCnpnC6blQ6TJuEii8eHZaKXMv8Z1ll+KoQdTA
-	 jkm6XHkNJ8Ocg==
-Message-ID: <sashiko-outbox-251915@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 3/3] selftests/bpf: Test weak typed ksyms
- without vmlinux BTF
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?R2V5c2xhbiBHcmVnw7NyaW8=?= <gg@condado.dev>, bpf@vger.kernel.org
-In-Reply-To: <20261205-libbpf-weak-typed-ksyms-no-vmlinux-btf-v1-3-77cc642f7d4b@condado.dev>
-References: <20261205-libbpf-weak-typed-ksyms-no-vmlinux-btf-v1-0-77cc642f7d4b@condado.dev>
- <20261205-libbpf-weak-typed-ksyms-no-vmlinux-btf-v1-3-77cc642f7d4b@condado.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 21:40:21 +0000
+	s=k20260515; t=1796509930;
+	bh=qexlvZpNzl/WfMCfMB7UMjCYQgimwGn/ZILD8RoLZKk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kCUWSCr5HLLBUYXXP5RCNfBt0jko7J3jvoSgT9/6oQNnJe2wUxjRqKBN+LQm0akgI
+	 ce/0mvCbmNmpkJRdmhM69XuonbliitPO6j4qo7Ys0CqbN7TQaKFutHc3TMXDUWI7+H
+	 /pWfzyywZuvxmiAL8wBjFW9ZTXnpA9sw3T3/ASWChGCnO9t9Eldd8o5yDRvYmrgxp7
+	 RKa//JWi/T3TbTSI1L9RUauESxmMn9HaAD0eft9+FW+KkOn2zNVv3m6APqRiKnZd/c
+	 jgAPiwPjHQxx2yrNNOU3lY7+nFheQodh4ziio7Ts4aAQ+kIvhcFv1bmOB2F5UtmD89
+	 nlvg8dyhYKLIg==
+Date: Sun, 6 Dec 2026 00:32:06 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
+Message-ID: <axSQ5p303usodeX3@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <axRCTbaneaPNOEBz@kernel.org>
+ <axRdou_LGQ0L9RCA@kernel.org>
+ <axRz48HlUe--NnpX@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,95 +119,84 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axRz48HlUe--NnpX@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] selftests/bpf: multi-line comment style in
-  weak_syms_no_vmlinux_btf()
-- [Low] selftests/bpf: weak_syms_no_vmlinux_btf() fails on missing
-  /sys/kernel/btf
-- [Low] selftests/bpf: ineffective out__typeless check in
-  weak_syms_no_vmlinux_btf()
---
+On Sat, Dec 05, 2026 at 10:28:23PM +0200, Jarkko Sakkinen wrote:
+> On Sat, Dec 05, 2026 at 08:53:26PM +0200, Jarkko Sakkinen wrote:
+> > On Sat, Dec 05, 2026 at 06:56:49PM +0200, Jarkko Sakkinen wrote:
+> > > On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
+> > >  > v10:
+> > > > - Reduced to *SINGLE* new syscall.
+> > > > - Rename nsexec_open() to runfd() and update the related interface names.
+> > > > - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
+> > > >   namespace descriptor.
+> > > > - Drop the in-tree nsexec selftests and package the standalone ucells
+> > > >   runner in the Buildroot runfd image.
+> > > > - Include the runfd kernel-doc in the userspace API manual and register
+> > > >   the ioctl range in a separate patch.
+> > > 
+> > > LSM pollution is the next potential target of redundancy now that
+> > > syscall pollution has been fully addressed.
+> > > 
+> > > At least these are low-hanging fruit:
+> > > 
+> > > 1. security_runfd_free() is redundant against namespace_free().
+> > > 2. security_runfd_share() should be replaced a shared hook with
+> > >    Landlock, which already contains an equal hook.
+> > > 
+> > > I'll address this and then I don't know i.e., need to see first 
+> > > how LSM surface appears after these updates.
+> > > 
+> > > My goal is to squeeze this patch set around 2000 LOC but not
+> > > sure if that is possible :-) A realistic bet would be something
+> > > like 2300 LOC of added complexity but let's see how this goes.
+> > 
+> > After:
+> > 
+> > 	85 files changed, 2446 insertions(+), 267 deletions(-)
+> > 
+> > That's ~100 insertions of complexity reduction.
+> > 
+> > I'll look the remaining LSM surface and try to see if they can be
+> > tackled; or do they stick. Less is definitely more here.
+> 
+> This is the refined set of hooks and I think all have a place in the
+> life-cycle:
+> 
+> - runfd_alloc(): authorize creating a run.
+> - runfd_clone(): authorize spawning into a specific run.
+> - namespace_use():
+>   - RUNFD_SHARE_NSFD: check whether the caller may add the namespace to
+>     the run.
+>   - clone3(CLONE_INTO_RUN): check whether the caller may enter each
+>     destination namespace it isn’t already in.
+> 
+> Only by a pure guess, I'd expect security vulnerabilities appearing if
+> namesace_use() is not invoked both at the time of namespace addition and
+> entrance.
 
-commit 5bb212acbecdd5b5802324ccf479855425cb6236
-Author: Geyslan Greg=C3=B3rio <gg@condado.dev>
+A new OCI monitor is not required as runfd() can be supplemented into
+any pre-existing container build flow when the syscall is available.
 
-selftests/bpf: Test weak typed ksyms without vmlinux BTF
+In order to address the thread scenario that agents impose in the actual
+sense of the word we need to count in SystemD and all the possible crazy
+ways namespaces and other shenanigans are used at wild so that anything
+can be patchable.
 
-This commit adds a BPF selftest subtest that hides /sys/kernel/btf in a chi=
-ld
-mount namespace to verify that objects with only weak typed ksyms load and
-run using btf_custom_path, while an object with a strong typed ksym fails to
-load with -ESRCH.
+This is a consequence of steep decrease in the price of the cybercrime
+activities for relatively obscure targets that might have only a few
+users but the assets might still be mission critical (for a company or
+for society). SystemD focused, or policy-focused designs, will
+inevitably leave this territory vulnerable.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/ksyms_btf.c b/tools/t=
-esting/selftests/bpf/prog_tests/ksyms_btf.c
-> index 1bc3089f10fca..d64bb2d7a3223 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/ksyms_btf.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/ksyms_btf.c
+E.g., Landstrip is sort of niche but it is still widely used in Pi and
+OpenCode communities, and I've heard that it is even standardized tool
+in some university departments. The user base is not comparable
+to SystemD but it might still be part of protecting value assets
+for companies and educational insititutes.
 
-[ ... ]
-
-> @@ -139,6 +145,135 @@ static void test_weak_syms_lskel(void)
-
-[ ... ]
-
-> +/* Runs in a child, in a mount namespace of its own: with /sys/kernel/btf
-> + * hidden, libbpf finds no kernel BTF, as on a kernel built without it.
-> + */
-> +static int weak_syms_no_vmlinux_btf(const char *btf_file)
-
-[Severity: Low]
-BPF code uses the multi-line comment style with the opening /* on its own
-line and the text starting on the next line.  The comment above
-bpf_prog_test_run_opts() in this same function uses the old style as well.
-
-[ ... ]
-
-> +	if (unshare(CLONE_NEWNS) ||
-> +	    mount("", "/", "", MS_REC | MS_PRIVATE, NULL) ||
-> +	    mount("none", "/sys/kernel/btf", "tmpfs", 0, NULL))
-> +		return NO_BTF_SETUP;
-> +
-> +	/* libbpf also takes kernel BTF from a vmlinux image, if it finds one */
-> +	btf =3D btf__load_vmlinux_btf();
-> +	if (!libbpf_get_error(btf)) {
-> +		btf__free(btf);
-> +		return NO_BTF_SKIP;
-> +	}
-
-[Severity: Low]
-Can mount() fail with ENOENT here when /sys/kernel/btf is absent?
-
-When sysfs is not mounted, btf__load_vmlinux_btf() in the parent still
-succeeds if a fallback vmlinux image with BTF exists in /boot or
-/lib/modules.  The child then returns NO_BTF_SETUP and fails the subtest
-instead of reaching the check below and skipping with NO_BTF_SKIP.
-
-Ignoring ENOENT on the /sys/kernel/btf mount would treat it as already hidd=
-en
-and let the subtest reach the skip check.
-
-[ ... ]
-
-> +	if (skel->data->out__typed_var !=3D 0)
-> +		ret =3D NO_BTF_TYPED_VAR;
-> +	else if (skel->data->out__typeless =3D=3D -1)
-> +		ret =3D NO_BTF_TYPELESS;
-
-[Severity: Low]
-Can the out__typeless =3D=3D -1 branch ever trigger?
-
-If handler() never ran, out__typed_var is still -1 and triggers first.  Once
-handler() runs, it overwrites out__typeless with either the resolved address
-or 0 because bpf_prog_active is __weak in test_ksyms_weak_no_btf.c, so this
-passes even when /proc/kallsyms resolution fails.
-
-Comparing out__typeless against kallsyms_find("bpf_prog_active", &addr) as
-test_basic() does, or dropping __weak from bpf_prog_active, would check
-kallsyms resolution.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-libbpf-wea=
-k-typed-ksyms-no-vmlinux-btf-v1-0-77cc642f7d4b@condado.dev?part=3D3
+Br, Jarkko
