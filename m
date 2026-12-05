@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796432741;
-	b=Ws5UNL1dir461/0fbLHQBuNpUFsYGkIWOlT/CvSpGPSXbyiPBAoRfqzbhboOFqMKYw/m
-	 KS1XFW/9uAmq7hugaBQyh06ZDuWzeEE9XB6/81BZ8JT/AzC8ih2exufoz/bVJ4RmhYZtn
-	 PVEASsiXEnZFJQkas2APAUXLUNbsngty3K2d7aMl5YkwIt3AtMHaJFkoP7kbp7IEj0ZVb
-	 nqX0dLD9KWf5HRYBRBUGM9vHhRs8wb3S8qjrijunhKOOmZ4D+RotHGuyDkM9gOsLcunhj
-	 Pb4IudvIG4+UmVYhfWrO2ol8fOVtVoXwNwt7S41KjMHVFw2oEczVI+YWsdxnAuwmtYA==
+	t=1796432747;
+	b=qkJigiGWgiGbExq6SzpngBu1x1vhoYiWPjb013foJH+ZcHCy4TgY1Rs7nWTPtvDVkV3x
+	 qgewDgURk5Nl9OPiDEQ8R6LaiqfIuYnQasZBekuxWtUzoOJV/EuQSNYH0OLLmtmBd01Uk
+	 L/XXsKlDo2kvOUpVObjmKh0VLGq8SZEVwSsfDWozgt7SJFsSzEe5qeIcz/ZEv5J5YYUH/
+	 TJSOt008RlQrYNhm6BKfZ2JMSpmiiJksLGqRVo1QDf88dnXJ92m+tUqpb3S7poFjpA5/h
+	 0ddYitxnSorILOsI+z7tkMZ7vBw9/R4wDF1sjWNDXW5hFOQjn9M4e1KATrbTsAqu2BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796432741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796432747;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=U4T1+biDWsW4I49GIUmS9i755bRgGf0fb9Qghv2qqFg=;
-	b=N0sx62l4REE7zxfhMWvnDxX2ZrOUOnSEokboDiDCeEOJ1/2Keb1Ua9RboPgzd/ldmuFV
-	 Lj8FUbS8LHUgPDrEtr4Jz4UOAeQ19wmUmRYyHzRMssIfO4RD5si06oVMtwJU+Zne3J5S8
-	 J+ET79Cq7vMU0qtNXfTLNtQI2jgTORua/91JPzv068vDUzkYNEHCHJMOGst8LcStJG0O0
-	 kpMfEkxxejjDPYF6hhm/RuorWZj7crneMiNT/KExGYKbyi1nXkoB17K78tdVdjFAYwHP2
-	 4YfD3SFBZceBmiDDnV18GEdqPkxqsRF4bCEI/8WyifViY8wdC1IAbxEo1zZ3YXcVCZA==
+	bh=hwYEKkzmfYPCESC90rO5O3e1Nw5vhcgI2stiDlCW2Ow=;
+	b=KtvVaWcZzhM/cvPUCjV6Tj+c4BqVDxzo8XmDltXozt2n8MXdUCfkJW3xLCgRZ9GcWr5s
+	 u6JEtJIeq89WuateE56aLG+5vneT42DrtJd4IOgEOipAgdJTDU7Pe7lTZWNzqcKpnzn5Q
+	 XZ6rj4284o5MJFj36Fi+mAUY9GJDkQ8XZfmFRoMyoToAsCEr9TsdtPfXjAV/eKuC+dnOV
+	 SdnmjwbbZ0l2RLZnkSgpBf3EMjiiK6gAF62jTjpqmfnC8YD4v3By2bUlqRBAVWkjsPZXB
+	 8cgrFnpwAJ6SrLKUd4NODFgiTuBfiVBVzAkb7TpLyPgN8kuo8fnYRH4kBJLFeuoePXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lMzwsiDO;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FeqNQSAJ;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03148606A33A
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 01:05:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03148606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E065F606A32F
+	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 01:05:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E065F606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lMzwsiDO
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso768164a91.0
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 17:05:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FeqNQSAJ
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce13249fff8so112581a12.0
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 17:05:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796432740; x=1797037540; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796432746; x=1797037546; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=U4T1+biDWsW4I49GIUmS9i755bRgGf0fb9Qghv2qqFg=;
-        b=lMzwsiDOkVO96eM7w6hePNceyA+653S+y5EyNg4msTr+041pTGLI8ZszExjMLw/Kpq
-         h/6AsnWyQ5tlehemp4JloUJOI7B0z76VtjUzpD80Vql//EyZ18HJ9OTbPFsfcfL6d672
-         PGmlQBZW6fJsyLoPpJNNCbkHtDIFS3LaxsXG5408IExhDn6L+GENJ2d1YI0JiqCibpm9
-         f9/N3EUMvrDTCVpTfAk+haa54pcdnzyTXtorSck6XLUODZQVUceyi4v/aw7lxrWrrtCP
-         JuB7+U0xb8R/amFUwqFvcc8TMIcZ4BHL62/NapBr4jr0XFktYMc0xWoAQPnJLH/b9uYz
-         TpFw==
+        bh=hwYEKkzmfYPCESC90rO5O3e1Nw5vhcgI2stiDlCW2Ow=;
+        b=FeqNQSAJSWpEaxLvpFQlTZrExqWzRk+bmmt8CxMUgjl7balmJD3fUg10mB4zUggK2o
+         KoqT2O7Wd/cpbJew/NpY+JTn4Qs/gYTA45W73ji+5vU1ehPkx7PKHX+7Sx1igr7TTAuF
+         mi58Q9R3nFgDVLipkikbj50nxjyGdq2oBh6ozk1D3mwYXwvzTIX+/LUJgK+vsQ7cKbrM
+         mQYOi3cUoaqPaYeWYi/RUwtAFzsLFQaqQp2E5SKNS65Q5XCrOJd3X5PomGd+Q5rjhmog
+         LwjoPxJkD5aW9GwXFBnuV6382gakZY+Ty75MDDgo+8wbDLtTG5iLIcm+kx7J2HqGdW75
+         Yc+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796432740; x=1797037540;
+        d=1e100.net; s=20260707; t=1796432746; x=1797037546;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U4T1+biDWsW4I49GIUmS9i755bRgGf0fb9Qghv2qqFg=;
-        b=PU33QoQLLuZNzRUs1V8MKCeVYht36qzML3av5qd/lJeqO2YkFjj/LryMeBDpPNJiob
-         oZbd9P1WXb2jRc8J7a9FJrPNkR9O3ciJeq55ID4jmq12fuUc4wd+XjLUcn2k+tYOUg8z
-         330wXYzL74dlUVlCB2w1wFNyv7D+o9YQoLcfSXZDmWYlAAxE9WCZ8CXqTmidxTDBkjAF
-         9BD20Nz1r5TK9Z12wruNpiO4zCUpL69XCfkyJH4CfHj4z/ZZd73D+wUb5jdj0XufqBkt
-         VeXe8SvZS7TIUy5n/Cmu3qU524PtCGUtmXTBe2Mp7VQJ7Lu46i4q7hWGQC9SHC7MbdAY
-         hvJg==
-X-Gm-Message-State: AB4q+uEkO5KfJWs9hALnqT//H3IFa9Vioq+NBJvemVBOcq/jR/c+kfYH
-	bhLVzzDPIn2EOEI3c28T74hfYTMpUlD/mH5+/tRLzSN9DeJYBFFipmIqf+gTEg==
-X-Gm-Gg: AZFdTZf/cb5CapuEigTl1ozhU5AQE43KoI7gvrq9r81cgtHndxltn/x3mW2X81XUBTA
-	ICzvWKSCxV51skH4nSmeh0Lf6NS8/rT3Lygz/THo1a8Dr3Y7gF+S4Irekr0F45tw/3WXWenAQk8
-	1YQn+OVrH7M6BH5J13ym5yaRH86UtM7MnhwMjzBGIKnATUmDF3msU3ECoEQU+L2aQerL7/5h2zp
-	CMWFq3LJYSdMI526Vag4CxCOA+3EwsK+j6ydhvGANc6TM23Nn4QPN78lffTd04v3rbZ0uVTuorL
-	kdS6QoMwEHnBcD2M+xBTd5PUTyLTJUQexGnWFGHD1byBmVgDcNWhe6TO++86co2P56bkHzZg9m6
-	lKxKHBvF7Wlr38WNTHY0kSifc1xoLiKTCNkpfjDQ05u6OnQWUCBm8YtB7lNbNabC3VuW3EOyx4P
-	YNssSe2kSYTXJb39zR1HJ3cqvqiUg/H/r66gxvmWFyFXmlu5QjLBgzVAHI7HRXKkQWPVWm4Bf3z
-	fFNqprp3SpxHp0msaGJ6oUUrLJkswD2j51k2zHLRkn3tnKVCh2dtfvlarsUPExINpMicZ6MZ4lB
-	V8bVUlTXIhQS+AdJDvjM94mPpkl+t9ry/Hroa52aRbZ2e9VlVP3+mCfr/wFypZi9uLq45bY+ROp
-	/TFPwdl30a27qWhPvDv2EKzeFh2w5eteOn4ckjo0bbFSnEf0X1X5cFSqs9eyrqgs76ZNNoQzqDh
-	66
-X-Received: by 2002:a17:90b:6c8:b0:3ac:a203:e092 with SMTP id 98e67ed59e1d1-3b5e054f7ffmr2869827a91.1.1796432739991;
-        Fri, 04 Dec 2026 17:05:39 -0800 (PST)
+        bh=hwYEKkzmfYPCESC90rO5O3e1Nw5vhcgI2stiDlCW2Ow=;
+        b=OGjejEBRcNRPE+2B7X98rtKAWwvrHs2hvge58DY+ZjShGHVBiGyHGuWG5ow48Oc83n
+         NTS8k6Fq+6ozV2A14t90Q42E3GWEqqJgBhS5iH3g2pLEULCKP51sCL24NDszSXKIIZtC
+         m/Hu631E70iDBBlWUi7r8u7jycYmylRjEDPTwkkMHD1Qg8E2Se7AzKaWsqqq4g3efgvp
+         B8GiTpp8GuX63vqOiRRkcDfZ9XwooQdPNk9fsxSn1d4KiRddeNPOGL2moqRuwWqq6fI6
+         HPzXfKoGB0eXpMHIhj5a7yBNBPtg2ud79gDtXg6XxrqRX8p6/txgfCZNoD3Nkv4OhgV2
+         8uww==
+X-Gm-Message-State: AB4q+uFcOD/2hmMTKhOc6sZIpKrVh0uAZZ3Vi6bqvrbdQXVcvd1g4Jbm
+	QNJiLDCD6BuLtDMfvI64jkg/hjfHnykTpryDgRdMqQYGB5UNWB1nodVd+nDdKA==
+X-Gm-Gg: AZFdTZe0beCWYnUMi0t+PUCz0xZC+6djvl5G25qWMcmekuuFRXhCSby98KKqt4EFnWp
+	fPfjqCufszfuiDqrnZdiNZbM5c4E7ItMZp7LfZlPY3dc+t7uVfnCeNnMitBwgipQFlWL5Dvzct4
+	r7nYVeKj57LdlsfAHXa5QFv1iM32nQtiyA3yps3HMVNMa+uh9hKZ+dzlWHSvirl6B4gvB7/EB2b
+	GF0coVn9ZLTYhpxYA0lEQbJMRrQHdttJKw4jg2fSo5LKwbkdtNCMDqVUROPU58MhENqyBwJNypy
+	q6S6AWEo0uVY4ZWbfxI6+L2vg1LHj+E+D8QKFUKgLe6KvCgIttM9qGo1Lehf3Q/CtkWhQ/TH3qE
+	Bvvxkno4M02di4mym3v9PRLP8X9ehgVM59uUy+yV2feZHQnG24uxuEkO+rab70Lx5XLVWOcMVKT
+	0unklquC4RYbfaNE2ktOHmK0noeUlhURBsEvGJvLLTJXLV0wyIKrn5G6qaLPBRqpWOUZlQO8eFP
+	9S5b4ZlAl82x4BhW72oVqZJa7mdt5zYgc7hHYKBzplRxg/QMbAe4H3J9aUE50IVTHDd7a+lNXzv
+	EZUX4nx0AciN6AdmZdVM4npmYiGsPT5Y7zIqgWLT9mAK6PwBUyKxmu6hDbbA9+VvynY95UuVp/z
+	80HppRTXIYK7/KbtJDPlSuc6UDJflHeyiNCNnhgiX6dNmcL4o0HchtLRBYFP3T0DYuPPxfjyEJh
+	Ke5oE+uKYWyPv6DRv/cITl
+X-Received: by 2002:a17:90b:514d:b0:39e:6c68:fd91 with SMTP id 98e67ed59e1d1-3b5e068dd5cmr2030096a91.38.1796432745841;
+        Fri, 04 Dec 2026 17:05:45 -0800 (PST)
 Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.244])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc54888sm6173387a91.11.2026.12.04.17.05.39
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d486efsm11799163a91.9.2026.12.04.17.05.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 17:05:39 -0800 (PST)
+        Fri, 04 Dec 2026 17:05:45 -0800 (PST)
 From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 To: bpf@vger.kernel.org
 Cc: daniel@iogearbox.net,
 	andrii@kernel.org,
 	eddyz87@gmail.com,
 	memxor@gmail.com
-Subject: [PATCH bpf-next 3/4] libbpf: Clear the stack of a loader without a helper
-Date: Sat,  5 Dec 2026 01:05:18 +0000
-Message-ID: <20261205010519.2565529-4-alexei.starovoitov@gmail.com>
+Subject: [PATCH bpf-next 4/4] selftests/bpf: Test places of programs and maps in a light skeleton
+Date: Sat,  5 Dec 2026 01:05:19 +0000
+Message-ID: <20261205010519.2565529-5-alexei.starovoitov@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261205010519.2565529-1-alexei.starovoitov@gmail.com>
 References: <20261205010519.2565529-1-alexei.starovoitov@gmail.com>
@@ -104,33 +104,162 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-bpf_probe_read_kernel() is not available with lockdown=confidentiality,
-so the verifier rejects the loader. A signed loader calls it only to clear
-8 bytes of its stack. Use two stores instead.
+Load a signed light skeleton with an arena, struct_ops, and programs and
+maps that are not loaded.
 
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 ---
- tools/lib/bpf/gen_loader.c | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ tools/testing/selftests/bpf/Makefile.skel     |  3 +-
+ .../bpf/prog_tests/struct_ops_lskel.c         | 32 ++++++++++
+ .../selftests/bpf/progs/struct_ops_places.c   | 63 +++++++++++++++++++
+ 3 files changed, 97 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/bpf/progs/struct_ops_places.c
 
-diff --git a/tools/lib/bpf/gen_loader.c b/tools/lib/bpf/gen_loader.c
-index 9d0009ac998f..7b36a84ee3e2 100644
---- a/tools/lib/bpf/gen_loader.c
-+++ b/tools/lib/bpf/gen_loader.c
-@@ -136,11 +136,8 @@ void bpf_gen__init(struct bpf_gen *gen, int log_level, int nr_progs, int nr_maps
- 	emit(gen, BPF_MOV64_REG(BPF_REG_6, BPF_REG_1));
+diff --git a/tools/testing/selftests/bpf/Makefile.skel b/tools/testing/selftests/bpf/Makefile.skel
+index 2b8ceecacb29..f1708da95e74 100644
+--- a/tools/testing/selftests/bpf/Makefile.skel
++++ b/tools/testing/selftests/bpf/Makefile.skel
+@@ -38,7 +38,8 @@ LSKELS := fexit_sleep.c trace_printk.c trace_vprintk.c map_ptr_kern.c 	\
+ 	struct_ops_vmlinux.c struct_ops_mod.c				\
+ 	test_ksyms_strong_typeless.c
  
- 	/* bzero stack */
--	emit(gen, BPF_MOV64_REG(BPF_REG_1, BPF_REG_10));
--	emit(gen, BPF_ALU64_IMM(BPF_ADD, BPF_REG_1, -stack_sz));
--	emit(gen, BPF_MOV64_IMM(BPF_REG_2, stack_sz));
--	emit(gen, BPF_MOV64_IMM(BPF_REG_3, 0));
--	emit(gen, BPF_EMIT_CALL(BPF_FUNC_probe_read_kernel));
-+	for (i = 0; i < stack_sz; i += 4)
-+		emit(gen, BPF_ST_MEM(BPF_W, BPF_REG_10, -stack_sz + i, 0));
+-LSKELS_SIGNED := fentry_test.c fexit_test.c share_subprogs_signed.c atomics.c
++LSKELS_SIGNED := fentry_test.c fexit_test.c share_subprogs_signed.c atomics.c \
++	struct_ops_places.c
  
- 	/*
- 	 * jump over cleanup code below:
+ # Generate both light skeleton and libbpf skeleton for these
+ LSKELS_EXTRA := test_ksyms_module.c test_ksyms_weak.c kfunc_call_test.c \
+diff --git a/tools/testing/selftests/bpf/prog_tests/struct_ops_lskel.c b/tools/testing/selftests/bpf/prog_tests/struct_ops_lskel.c
+index a1fe16af6934..f3eda59c1d1d 100644
+--- a/tools/testing/selftests/bpf/prog_tests/struct_ops_lskel.c
++++ b/tools/testing/selftests/bpf/prog_tests/struct_ops_lskel.c
+@@ -1,11 +1,13 @@
+ // SPDX-License-Identifier: GPL-2.0
+ 
+ #include <linux/btf.h>
++#include <linux/keyctl.h>
+ #include <test_progs.h>
+ #include "network_helpers.h"
+ #include "test_btf.h"
+ #include "struct_ops_vmlinux.lskel.h"
+ #include "struct_ops_mod.lskel.h"
++#include "struct_ops_places.lskel.h"
+ 
+ static int set_tcp_ca_cb(int fd, void *opts)
+ {
+@@ -115,6 +117,34 @@ static void test_module(void)
+ 	struct_ops_mod_lskel__destroy(skel);
+ }
+ 
++static void test_places(void)
++{
++	LIBBPF_OPTS(bpf_test_run_opts, opts);
++	struct struct_ops_places_lskel *skel;
++
++	if (!env.has_testmod) {
++		test__skip();
++		return;
++	}
++
++	skel = struct_ops_places_lskel__open();
++	if (!ASSERT_OK_PTR(skel, "open"))
++		return;
++	skel->keyring_id = KEY_SPEC_SESSION_KEYRING;
++	if (!ASSERT_OK(struct_ops_places_lskel__load(skel), "load"))
++		goto cleanup;
++
++	ASSERT_EQ(skel->maps.not_created.map_fd, 0, "not_created");
++	ASSERT_EQ(skel->progs.not_attached.prog_fd, 0, "not_attached");
++	ASSERT_EQ(skel->progs.not_loaded.prog_fd, 0, "not_loaded");
++	ASSERT_OK(struct_ops_places_lskel__attach(skel), "attach");
++	ASSERT_EQ(skel->bss->mul_result, 4 * 6, "mul_result");
++	ASSERT_OK(bpf_prog_test_run_opts(skel->progs.alloc_arena_page.prog_fd, &opts), "run");
++	ASSERT_EQ(opts.retval, 7, "alloc_arena_page");
++cleanup:
++	struct_ops_places_lskel__destroy(skel);
++}
++
+ static void check_crafted_btf(const char *field_name, __u32 int_off,
+ 			      __u32 int_bits, __u32 int_sz, __u32 member_bit_off)
+ {
+@@ -195,6 +225,8 @@ void test_struct_ops_lskel(void)
+ 		test_vmlinux();
+ 	if (test__start_subtest("module"))
+ 		test_module();
++	if (test__start_subtest("places"))
++		test_places();
+ 	if (test__start_subtest("invalid_local_btf"))
+ 		test_invalid_local_btf();
+ }
+diff --git a/tools/testing/selftests/bpf/progs/struct_ops_places.c b/tools/testing/selftests/bpf/progs/struct_ops_places.c
+new file mode 100644
+index 000000000000..7f0c9ab2ba88
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/struct_ops_places.c
+@@ -0,0 +1,63 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <vmlinux.h>
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++#include "bpf_experimental.h"
++#include <bpf_arena_common.h>
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARENA);
++	__uint(map_flags, BPF_F_MMAPABLE);
++	__uint(max_entries, 16);
++#ifdef __TARGET_ARCH_arm64
++	__ulong(map_extra, 0x1ull << 32);
++#else
++	__ulong(map_extra, 0x1ull << 44);
++#endif
++} arena SEC(".maps");
++
++int mul_result;
++
++SEC("?raw_tp/sys_enter")
++int not_attached(void *ctx)
++{
++	return 0;
++}
++
++SEC("struct_ops/none")
++int BPF_PROG(not_loaded)
++{
++	return 0;
++}
++
++/* The map turns it on */
++SEC("?struct_ops/test_2")
++void BPF_PROG(mul_args, int a, int b)
++{
++	mul_result = a * b;
++}
++
++SEC("syscall")
++int alloc_arena_page(void *ctx)
++{
++	return bpf_arena_alloc_pages(&arena, NULL, 1, NUMA_NO_NODE, 0) ? 7 : 0;
++}
++
++struct bpf_testmod_ops___places {
++	int data;
++	void (*test_2)(int a, int b);
++	int (*none)(void);
++};
++
++SEC("?.struct_ops.link")
++struct bpf_testmod_ops___places not_created = {
++	.none = (void *)not_loaded,
++};
++
++SEC(".struct_ops.link")
++struct bpf_testmod_ops___places mul_ops = {
++	.data = 6,
++	.test_2 = (void *)mul_args,
++};
++
++char _license[] SEC("license") = "GPL";
 -- 
 2.55.0
 
