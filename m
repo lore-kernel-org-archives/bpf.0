@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442703;
-	b=svDyIqY17RFq8fN4EavCGLQ9AQygcdY7fAoTSA4IZOPmUjx+UoT6DbM81DUAzuY/HTdH
-	 8WmwcB6aMAjfLA4TV/C14Cw5Z89SlvPHkdQ/V7BYDOHxBCzXzZS+JycBiO3YpFyTc0IbY
-	 IBkz7DKypb4OxCnacP5Dg0GVcBbKg7hVKTIsH+HCANpo1/u9SWS1yIoghnwQCnF6MAsob
-	 788Ip0OV7KS8Zh3uaiYdBjzopr2v1HPWxMM9GH7tSoi0h34YduSThh5PmHAnAqGisb8u+
-	 Cy9AsJk8hXn0Lm1R21q3G32nTfiGDOpFffauLmFbr0rPnvuT5XA1x8zizSkzkhy45VQ==
+	t=1796442727;
+	b=yE88jKrIWMhOIcNAfK9P8JNKiwbP7RwLBKlkdv01GePJr1v/CpQtIKH2rjXGCpNKV8O3
+	 6aTvt6or2KnCDTpLU1x5WgCY/3nRLUZvBQY3yPdpXLvZoqK0h0IbApigUViaTzwMNkKD5
+	 PCCQQo97QuEWMUQNviWcvdopWDaHrqsy42bgcDK8tUPJ62GLtGdUWGyn/HgKfD3IU0HnJ
+	 vX6NK18OuDFxJBRgsmV9YA2YF7+vhu969lk1H023lwAijPB1ppHFSvVcn8xDX4x+qOGxC
+	 IuqkagWlDzvYPY6PPzgQFQTCJVO4EDzUUgegkLvot/8HVRvhve7WeTBQdGtZgs99MdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442727;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=v+catJ+o6PB0WBkdXWPw+EDyFP57wmMY1zhVMpocFog=;
-	b=rLEdYUjiQ5IhbUomGnxgkOc8pGD/FmeoH7M1+g9LGmw/bao5zQy/7pXevcPvTxAxIrJq
-	 scsLgoTGoVTkvPmEJIVYMs00RIovdk90JXkg7o3bRFyFdb4fRtvjPeVCdkLROlQFhSxsG
-	 83EqTv3ki3wxiBBBKxmjqwftyKHiYeefFy3/yKpa5f0XcycZAYcAEnZN50cZZk739wJRx
-	 /CjmACAZRq7gBTLqkeVwLEDT22dsG5GAyY58iY7pNxBNTWtGn2ASr8CILQnQ7Xj7DVKJn
-	 ho3fhyWRwLTbvmYj9Ygeu6nj+6GZn5SMnojwQYO3T/L2iFnX4PCh4mWCf/htFjYBZxQ==
+	bh=yzKiQ7+ygSX6nilcTeRaq4zhXQxxVwKuBRUw2+znJas=;
+	b=mMpB6OOW+6R8mzha/v6Rv7N5K0ImitocI+Lx4BkJSwH6dG/40Pp/d5GgKnIms6wcs8WL
+	 GsDuwdxSfB3HtYl3zYmid0uLW6+EAAzINLVzrPbFXiXhWh7RlTU0JnmalRlHhKT7QPMmr
+	 eU3RZDr08BND5w0b7M4XunLM42O5w29RjBIM+3TEuYyYC3K7fkQnompLfBYyPrjIUpzEp
+	 dtz/sg3OTts5tUXIIWjUdviscURB3uJQGW+o8tJCmZTu8KEvVNqcE7/Z2R+Fn7nY1j+zn
+	 /t8NvFZwZkLV0nPxD8WfGn30JgXiIXCkSSwBTHEoFx0fB+UEJjIZf60aNfWzZiQwmig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RL+jCVxc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQr0HfgI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 812CF606A322;
-	Sat,  5 Dec 2026 03:51:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 163A6606A322;
+	Sat,  5 Dec 2026 03:52:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RL+jCVxc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85A471F0092B;
-	Sat,  5 Dec 2026 03:51:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQr0HfgI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEBD81F0092B;
+	Sat,  5 Dec 2026 03:52:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796442703;
-	bh=v+catJ+o6PB0WBkdXWPw+EDyFP57wmMY1zhVMpocFog=;
+	s=k20260515; t=1796442726;
+	bh=yzKiQ7+ygSX6nilcTeRaq4zhXQxxVwKuBRUw2+znJas=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RL+jCVxcY2whdm8505WbRDwBE1gHrs01jFhTQ6rSvIzARlc01rmHeUHOR2cesdayh
-	 Zo6TX9tQlaBhHagZgYetLrVYl7l7VHxr0sRr09cDsuEEXrQyIQpBr5iag4aLQWJgsv
-	 i+z3fXni/S4/xcYJNkjSLQ2i64Vtfmpvy4TPoYSO//9Ep9aNHUcL5+Q0ByH8TxQAmX
-	 JVFan88ysWaLO8IGo03yyw0G6+QU/j9fTLOX5k8fWKpO4W4zxCb2tbudhbcwbNh3Da
-	 KhnltCISwuYJLVmnIApKef/vYZMR8J/VhobVbYh+JBRZ/UPP6qPtw7bCBz9qYsMyS3
-	 9JL5zH1Oux2iQ==
-Message-ID: <sashiko-outbox-251011@kernel.org>
+	b=BQr0HfgI2h0NKTrxreijLx0vK0uvNTYnWeZvIH1EcDx9467HMBSCVwT66nSxwgKRp
+	 Q/8Oa2Yq/x3YnN44GwXF/QKcj0R9njczbppsnJxDtZt6HVypST8k3VvQSe+uERZG25
+	 h6iQW0XI8r7OHbdKki54rs/l0aORXf5n2T6L+3DkCgZj7EGQEbNLa1EYqh+VgZNIVM
+	 PNXbL2UH4syCutlu/N2NGJfXw0eUW+2deVLygW2svTCWPc82X9QDAzr0wdLgmJhrZr
+	 gZMyhoBrY9ruE0YbNMYcXtD6m1Bbs53oziiPor6fLf2/bNjnxmdAZCW+YXdIqE1rYO
+	 ZFarFdQxRu2vA==
+Message-ID: <sashiko-outbox-251012@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v10 08/28] apparmor: Mediate MOVE_MOUNT_CLONE as
- recursive bind
+Subject: Re: [RFC PATCH v10 21/28] ipc/mqueue: Implement ->set_run()
+ fs_context operation
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -77,12 +77,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261205032633.1702772-9-jarkko@kernel.org>
+In-Reply-To: <20261205032633.1702772-22-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-9-jarkko@kernel.org>
+ <20261205032633.1702772-22-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 03:51:40 +0000
+Date: Sat, 05 Dec 2026 03:52:03 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -94,106 +94,37 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] apparmor: PATH_TARGET_MNTNS bypasses disconnected and chroot
-  containment
+- [Low] ipc/mqueue: changelog omits reconfigure change in
+  mqueue_init_fs_context()
 --
 
-commit 422115d303e61b6a1be5047606a4ec753ad68040
+commit ff548e6f31a2bea33cf057d8097e063fe3026897
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
+> ipc/mqueue: Implement ->set_run() fs_context operation
+>
+> mqueue_init_fs_context() captures current->nsproxy->ipc_ns and resets
+> fc->user_ns to ctx->ipc_ns->user_ns, overriding the user namespace
+> delegated by FSCONFIG_SET_RUN and leaving the context bound to the
+> caller's IPC namespace.
+>
+> Wire up mqueue_set_run() to switch ctx->ipc_ns to the target
+> run's IPC namespace, update fc->user_ns to match, and mark mqueue
+> with FS_RUN_MOUNT.
+>
+> Co-developed-by: David Howells <dhowells@redhat.com>
+> Signed-off-by: David Howells <dhowells@redhat.com>
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-This commit passes move_mount() flags into aa_move_mount(), mediates
-MOVE_MOUNT_CLONE as MS_BIND | MS_REC while rejecting foreign or detached
-sources, and adds PATH_TARGET_MNTNS to resolve cross-namespace
-MOVE_MOUNT_T_MNTNS destination paths against the target mount namespace roo=
-t.
+[Severity: Low]
+Should the commit message also describe the FS_CONTEXT_FOR_RECONFIGURE
+change in mqueue_init_fs_context()?
 
-> diff --git a/security/apparmor/mount.c b/security/apparmor/mount.c
-> index 4ed7b9136bebf..2dfe26e99fc1b 100644
-> --- a/security/apparmor/mount.c
-> +++ b/security/apparmor/mount.c
-
-[ ... ]
-
-> @@ -423,31 +428,40 @@ int aa_mount_change_type(const struct cred *subj_cr=
-ed,
-> =20
->  int aa_move_mount(const struct cred *subj_cred,
->  		  struct aa_label *label, const struct path *from_path,
-> -		  const struct path *to_path)
-> +		  const struct path *to_path, unsigned int flags)
-
-[ ... ]
-
-> -	if (!our_mnt(from_path->mnt))
-> -		/* moving a mount detached from the namespace */
-> -		from_path =3D NULL;
-> +	if ((flags & MOVE_MOUNT_T_MNTNS) && !our_mnt(to_path->mnt))
-> +		pflags =3D PATH_TARGET_MNTNS;
->  	error =3D fn_for_each(label, profile,
->  			match_mnt(profile, to_path, to_buffer, from_path,
-> -				  from_buffer, NULL, MS_MOVE, NULL, false,
-> -				  &ad));
-> +				  from_buffer, NULL, mnt_flags, NULL, false,
-> +				  pflags, &ad));
-
-[ ... ]
-
-> diff --git a/security/apparmor/path.c b/security/apparmor/path.c
-> index 2494e81015384..3443f5a868717 100644
-> --- a/security/apparmor/path.c
-> +++ b/security/apparmor/path.c
-> @@ -116,14 +116,14 @@ static int d_namespace_path(const struct path *path=
-, char *buf, char **name,
->  	}
-> =20
->  	/* resolve paths relative to chroot?*/
-> -	if (flags & PATH_CHROOT_REL) {
-> +	if ((flags & PATH_CHROOT_REL) && !(flags & PATH_TARGET_MNTNS)) {
->  		struct path root;
->  		get_fs_root(current->fs, &root);
->  		res =3D __d_path(path, &root, buf, buflen);
->  		path_put(&root);
->  	} else {
->  		res =3D d_absolute_path(path, buf, buflen);
-> -		if (!our_mnt(path->mnt))
-> +		if (!(flags & PATH_TARGET_MNTNS) && !our_mnt(path->mnt))
->  			connected =3D 0;
->  	}
-> =20
-> @@ -143,7 +143,7 @@ static int d_namespace_path(const struct path *path, =
-char *buf, char **name,
->  			*name =3D buf;
->  			goto out;
->  		}
-> -	} else if (!our_mnt(path->mnt))
-> +	} else if (!(flags & PATH_TARGET_MNTNS) && !our_mnt(path->mnt))
->  		connected =3D 0;
-> =20
->  	*name =3D res;
-
-[Severity: High]
-Does unconditionally setting PATH_TARGET_MNTNS bypass AppArmor's
-disconnected-path and chroot containment for cross-namespace
-MOVE_MOUNT_T_MNTNS mounts?
-
-In d_namespace_path(), PATH_TARGET_MNTNS skips PATH_CHROOT_REL lookup and
-suppresses connected =3D 0 for !our_mnt(path->mnt), bypassing disconnect() =
-and
-profile->disconnected prefixing without any profile opt-in.  This applies to
-both MOVE_MOUNT_CLONE and detached-mount MOVE_MOUNT_T_MNTNS calls.
-
-Because move_mount() with MOVE_MOUNT_T_MNTNS skips may_mount() in the
-caller's namespace and move_mount_mntns() only checks CAP_SYS_ADMIN in
-target_mnt_ns->user_ns, a confined task can target an unprivileged user and
-mount namespace it controls.
-
-By creating a matching directory path in that namespace, d_absolute_path()
-resolves it to a root-relative path string that satisfies existing
-local-namespace mount rules.  This bypasses default disconnected-path
-rejection, attach_disconnected.path prefixing, and chroot_relative lookup.
+This patch skips setting ctx->ipc_ns and fc->user_ns during
+reconfiguration so fc->user_ns keeps the superblock's user namespace
+and ctx->ipc_ns stays NULL, which is explained in an inline comment but
+not mentioned in the changelog.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032633.1702=
-772-1-jarkko@kernel.org?part=3D8
+772-1-jarkko@kernel.org?part=3D21
