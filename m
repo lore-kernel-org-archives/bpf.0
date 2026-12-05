@@ -1,96 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441926;
-	b=1OIpujVAqG+P+3b/zLWf0U/oMGi4tbCwOkJk9Au8qJ1qMC/Q3Ms1IBUkBeE7f+43or2M
-	 pLTWzN8Kxi7kN8TIhoWHaq+TvQfxB+TeI/sG7+HCaJFMQnc00nTDCm2YzGaWvVzXvKYJh
-	 i5SkRGVk02uSFu/uiwTUlvES4cV3o9GFWk7k5cifGgEVzxFRXN3Nv6nKFOOmPNBpYGfwu
-	 Y1UjwlQwLla0QcOl6ozjYB5/HFeO/3nF+TZ07yTIKDDYBHyOY73xWP5YoYgIqIzu5UeR9
-	 zUF+OKtMj6gswbPBZfH4aU173x6QKB9n57Yhm0uRAb4Qr088THN0fuJ1lerHLMTlgBQ==
+	t=1796442015;
+	b=ak99U85wEJexsAlyLyFs52QcL/IgzRNIxzq7/YHJtbgiqE/Ma3/DZ5TwpXcJqJMU/rsk
+	 qr9Ubg530R5LeBmV2b7jxogXcm+QX7yuLp8D/pGrZ3NMPiaVdrDOlQemfTn7xYDANrV4J
+	 VojlXy/Wo2VQnEFKYCCdkZ5A1yDdeEg3QHu3pIlSQpk1vHs2drES+hqaWXNIpxAzn9fCs
+	 gd13iBe2Ay1w7gyVSQLBY368hSg4gU6b9cF+Q0QteN4TQfXEa//Rj2zvjgrCp/OHpaOLt
+	 egbXe/38mWsleDgHEymO3T/gorDFfBHwYi5CVcB51xpwMoE6ba0pbe6Bw8zWN1siqvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442015;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+MIlQVvs7D/rYvzgYzed0gNCwo8c0YjA0eJ8fkhcg1E=;
-	b=QCilR5vspwwQltHgUQCdwRNbgDPVW3PdZYbxjF8dCm9ifHInSE5XBmpUPfC7LeaBXMZM
-	 G32N8SV0xGFIBSe1XAaDwA+qRXnigFxyHldLdrDysZR2UcFsYSwJ0TNvAJes6t1SstMUy
-	 0sUnARVaFcN+2fiIRP9lRI1MdUS4ZQksx7CW3jaqNYxTaSZVJs/gTNftiG0NmkN84drwN
-	 Fq2hFmUPoCMQeUBOHY4LfS2wy6wuUPOKELGKHKobqx32jTpNhkGfmybsEy8olFYdUAuQX
-	 54fbk7+jMd0FoYUInWqTx8ZHspWIljBINEzWBmhOJ2ARBAeIvfZ0z6a18qkHEl5OFkQ==
+	bh=BXyvyckh2nchJ4WSyBGE5o8OBCGB0fMMZnOwtKGUBkc=;
+	b=e7Ri31swrsfu2EQiyVKB7qwK08kX6r3iM8MXjm+kKuSF+7A0ZZN9aofqgKOufF8ENte5
+	 sx+8bqythqoDDI0PT98Iv2W9BEXrAFKmjtyr6QfCJ7UaKCqY5lQTq2VqOE2gOPO3rjKVM
+	 Iny4tmwLEd+A/Iv8WcYDEbZMSUAlOKm8h9k5Y8wQqD0f1lCXtfJ+BC8umHGrudV2Ek9iz
+	 7AMq/LJd+Sin2PoRMGdiLbg6+UUV/8RHrDVAKb8JmPbMFceFDnryBs8KHspXzSkyXYsoB
+	 Yv5nRNd7PT4wybscVhVIOwMX2zNgbpMbVmGTsn8dhrr4NdO2Erfi17A+L4nrj+bXAJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mpJUdbuZ;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G+6zfAqH;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B8D606A322
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 03:38:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9B8D606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A95606A322
+	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 03:40:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7A95606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mpJUdbuZ
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so1073022a91.2
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 19:38:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G+6zfAqH
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b403511a3eso266137a91.1
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 19:40:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796441925; x=1797046725; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+MIlQVvs7D/rYvzgYzed0gNCwo8c0YjA0eJ8fkhcg1E=;
-        b=mpJUdbuZvI5keGqOYQ7V62ajnetMCdY0Qn3jaUVb2ILsRLtMgxUBuNdUf0y4zW5HHf
-         hGweLjD2SbS2KM0ez7ZZ46SaguImTZ6om/Kc4T52WAFsAg7sphQq049HYp4ufDq1/mvB
-         yqZ5I84j2iS7mss4ndksn55Nb4dF4209MAAeguqFOqgBqw9+C/sOsEsZ9q7B8zuPQanu
-         6AT244Hiemi4wUdgDD7JDpUc2/fD7klIuy+v81n92bIf9oMWr13p99zB8w4cwGxzvYI7
-         qCVkVFq+VSdwlZhkgVOBPX19Xu3q6u19e3NhWoeHaUvkEeFKesUtF1GoGMsCPHoq824e
-         ewRg==
+        d=gmail.com; s=20260707; t=1796442014; x=1797046814; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BXyvyckh2nchJ4WSyBGE5o8OBCGB0fMMZnOwtKGUBkc=;
+        b=G+6zfAqHqfhn5bpD3/hTjO7Bjs6UgdPp/SoZigqBndUwX3UkE72Hf7a/NssVxpmT4+
+         sXzmhlzqIAdjhSioaduwlrMJTKqacQjI04GILwee6VlL1ARARHJnU9qwhA6EHc/4+Beo
+         JV70o3Z3t91mITFB9RcFVo9YL1G/idBIs37wWuadfMSPcqScJSYeT8tqtsd6V8Se0iE7
+         MemDebI2VR8MupV54VSwLSqdCUsXW+QNQyWyHqE+EbfDEjUqi4rAA9yCzO6uXugMsvJ/
+         WCRdm5RyS3HnHVirVIsz8Pf4IkJJAe1C1V0xksAuThKXzQBaK0jmjqVyyyBJvynLBRE5
+         vVKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796441925; x=1797046725;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+MIlQVvs7D/rYvzgYzed0gNCwo8c0YjA0eJ8fkhcg1E=;
-        b=mUdQ8WWJOCbrAwNW6xoZjSc3U//au3REvdm2K5lrVvkb6LCft137bR1cuElp1frtS7
-         rWt+k+wFyjOVD+m1ticCPDKLOJ0UzWKU4mVHET8gam5a8n/V5jFFf3aw1GqJNe33J5Vi
-         EOuVYlla3rOi0o69mYzcMo/Plf8EZJtFzq9fQu8IDdo1M5fc4CKhwG1jskQIO+ZueP1M
-         ac9r7h5NT2qYgNKcX8j0pDyzWKJ87hsM7xKWCQU1EMegGkM8ncCwiGdD+CKpqVrIvi1G
-         VMR0nEmmGCNOLtsi3yZ6ZEfTuHDwPoGlELBftLgdJlrEfnGklVklxWRlhoxzyRMQgfqE
-         SJHA==
-X-Gm-Message-State: AB4q+uHT8Z6R8sHMNuCk3ri/uIvagNLeQ/NLROFckR5ujfzSvRKMotwq
-	fRRt+uJ1OhAfWrFYckvMNJpSvSIAQ0kSlvZeBrWl0GPU60W9XTGqGrJg44K9lQ==
-X-Gm-Gg: AZFdTZdOvdXZlmSYnIxK5iv8Jx9tFHnKgsOFbzZQcHuL6bdkMMULug+7mqfdOHrZYqi
-	228mT3Nx1oazmnFig5MJf7WsrXiNn5H6Cd0TNG2QM4vt9QVTuUco146/h/uS4GFMROyicxdHj7/
-	/OCFM3rRyHWPJiqDSO/BJ3labAcCnsXBp+NZl+cKSggYyiu7ACHVHfS+DpurxFfvTny8TxJ/LDe
-	L3zvsUzsI6IuVg3lEIeX+5vKRs9eVYApwFiNz42LoZaNcGmXI7enFEwtSYWkVcXR4TMqiWZz2Ka
-	sTOK0PJk7d9jVNwesT07xYgkmAdK+rZocMqiBQByRa6Vy0GQMsT9kq/SJcXSKLJmSfwuLtqrQxd
-	vhock3X4NQdTIslQsDmjBtaIxHlthUzTMAyuMhhvOxooRo8+dzsvEUFTdBtnd18Apae5uFzzGMZ
-	/9YmHxD7Y/ZUfkV2JNxrRM8YZCTU97qsUBHHXT9GEkcEOtifnWrVUcKl4Uo/wCbnRa2VQ6SwkwY
-	l3C9IbKxDj/mY7RrBezX0pmEuG/5qrHi4NH9lSBHcXi1yQFHLvgP9+7uGjWz9k2Lc9xs5JApoj0
-	+j4KLWy2AJcpRING4tf9oFxrIni5exIAR03K2pMl10y454qZfplXS+yxpbPt4oltYIEGH9ApPy1
-	LAtrexsG3AX78am5r+gINZ6fgBGVGDs5ONowz+XBNMA0W4kOJkCPqKiswtFzCnkRciZAtavfg4A
-	==
-X-Received: by 2002:a17:90b:5292:b0:3b5:35eb:5e86 with SMTP id 98e67ed59e1d1-3b5e06a4d05mr3585558a91.59.1796441924555;
-        Fri, 04 Dec 2026 19:38:44 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.249])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc15f49sm6641325a91.5.2026.12.04.19.38.43
+        d=1e100.net; s=20260707; t=1796442014; x=1797046814;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BXyvyckh2nchJ4WSyBGE5o8OBCGB0fMMZnOwtKGUBkc=;
+        b=H2iROVl4od0IoUfj9FsQ+qKJo3MOyHs2tiX1GPgCeCic1o8WpHMx8Z56oACcXy/UnZ
+         kri4hEvqnoAsaPoSADmsrxziEJjiCFaQr+vAmoz73/aLBlodtMRaCAcB/eACJU1vN2e1
+         Py27XXMmZCOtH73CoJ0fSLzqPMGDTFZU0RjkrQ4ohsnJb7F9EZNskZbdKPIicN7WzNht
+         bPOm/pGwQPS6NgNaAKe4MdR3fp12Sv90ixHOWoAHNIB3taCdfepNaS5VgnhEkJ1zrgZz
+         6jw5Ex/OmhrUb+ONnhlWnpRI9uC+fNkdrby7UrxiFsBPC2uoZ+M7no8AvfUKBZ77iUSf
+         rVtg==
+X-Forwarded-Encrypted: i=1; AL+hErHKYPuazpc7l9d8SiLKawPHGG7qZE6VuqSHK9o5H+CNv8HkCopoD3QkNWyWAvrdQ1QHdOw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8sKRL7TIc7AzH8khcDHY73HvPLHoCNRkFZG4qdOaRLErWNy3F
+	HOc+zgt93p8cHcjan4xMsz0BoO7qVXzeSadC/vtN1EQ9/3uBkYPBtMkH
+X-Gm-Gg: AZFdTZdH/Rbv7bLDSAKBz1nvGESiaxFJ7dQkA/tjaJzzwt79GQ1Se9pJefXWXeijk8j
+	U+1XAW6H7UJqihWX+PcS74R/SVhY/cTcQRsegJazDe8bE9GaNLegTAJxTq0Q+2Ni/iNcp7LUkpJ
+	Q2J/1BmhUSoxkT1B0qpEEWo/b9oaIutlXbcF8S3l1LW7eG5Uv2XP4TfGcZp9QU7zy9Tisv8zYjP
+	fn1uHkioBYzXovHwBSjK7xelDXN0OdKYTrcJQW8P1GTzHPxL1G17s2mQHyQ86B9MAAJR0tNH6Jr
+	7TeEZAWtPl3Z7xjU2Z5aN5UDQohmGoF71LJdkeHWPSYr4mZygeVIP3cOOF6FTs7a5liNiyVlzC2
+	grK0JKJL53HRbH6CcsoLyUev5umv984IzkOw0ciKIQyhJGLI32qkA4Mpr04WdvO9Kb5sOpLXdpy
+	Zfu5JKChjL+csQBZ9q7PuaZRE/FpO5vA+NB5Pbv/q1TKX5d+ZI9pVIcOFfZlvQgP6GnUaUety9r
+	W7m5KU8A8N5kzVEwnqFoiKVyB8hTLef0aLPUkiCfPgYID0FX18Vi2CyB5d8d1OOh3j6NJPpyHG8
+	32xbqQjMkmQV/OX1S9V8Vs9L6IU4wGdMdr60xVEU3kFxDtVkONBY2Gk37rA2S9zD1A0+wIsWl+P
+	emCWf6MAl
+X-Received: by 2002:a17:902:e5ca:b0:2e9:6468:2005 with SMTP id d9443c01a7336-2f1e83c5bdemr26041075ad.2.1796442013955;
+        Fri, 04 Dec 2026 19:40:13 -0800 (PST)
+Received: from mi-ThinkCentre-M760t.mioffice.cn ([43.224.245.178])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7941896sm21423225ad.52.2026.12.04.19.40.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:38:44 -0800 (PST)
-From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-To: bpf@vger.kernel.org
-Cc: daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com
-Subject: [PATCH bpf-next 7/7] selftests/bpf: Test may_goto state across calls and clobbers of %r11
-Date: Sat,  5 Dec 2026 03:38:01 +0000
-Message-ID: <20261205033801.1046411-8-alexei.starovoitov@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261205033801.1046411-1-alexei.starovoitov@gmail.com>
-References: <20261205033801.1046411-1-alexei.starovoitov@gmail.com>
+        Fri, 04 Dec 2026 19:40:12 -0800 (PST)
+From: Chuanhua Han <hanchuanhua802@gmail.com>
+To: Suren Baghdasaryan <surenb@google.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Chuanhua Han <hanchuanhua@xiaomi.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>,
+	David Hildenbrand <david@kernel.org>,
+	Jann Horn <jannh@google.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	linux-mm@kvack.org,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 0/2] mm: add try_lock_next_vma() and use it in the BPF task_vma iterator
+Date: Sat,  5 Dec 2026 11:39:49 +0800
+Message-Id: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -102,320 +119,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Chuanhua Han <hanchuanhua@xiaomi.com>
 
-Check that a loop is cancelled in time when it calls helpers with
-callbacks, calls functions that are traced, runs insns that clobber %r11,
-or runs the same prog again. Check that freplace is refused.
+This series adds try_lock_next_vma(), a variant of lock_next_vma()
+that never falls back to mmap_lock and skips a VMA it cannot lock, and
+converts the BPF task_vma iterator to it.
 
-The refusal comes before the check for a function that can unwind. Drop
-the test of the latter here, unwind_attach has it.
+In the discussion of the RFC "mm/mglru: walk page tables under per-VMA
+locks" [1], Suren suggested a lock_next_vma() variant that does not fall
+back to mmap_lock [2], and Lorenzo suggested modelling it on the BPF
+task_vma iterator and naming it try_lock_next_vma() [3]. This replaces
+the vma_start_read_rcu() helper from that RFC. Suren asked for these two
+patches on their own [4], to see whether they fit his planned cleanup of
+the VMA locking APIs. I'm happy to rework or drop them in favour of that
+work.
 
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
----
- .../selftests/bpf/prog_tests/timed_may_goto.c | 69 +++++++++++++---
- .../selftests/bpf/progs/timed_may_goto.c      | 82 +++++++++++++++++++
- .../selftests/bpf/progs/timed_may_goto_ext.c  | 18 ++++
- .../selftests/bpf/progs/timed_may_goto_user.c | 53 ++++++++----
- 4 files changed, 195 insertions(+), 27 deletions(-)
+try_lock_next_vma() takes the caller's vma_iterator and an end address,
+is called under rcu_read_lock() and never drops it, so the iterator
+stays valid across calls. It locks the VMA the iterator found with
+vma_start_read() instead of looking it up again from the root. Since
+vma_start_read() leaves RCU on failure, it takes a nested
+rcu_read_lock() around it. This relies on commit 44926897b6c2
+("mm/vma: drop mm asynchronously in vma_start_read()"), which is in
+mm-hotfixes-unstable, so this series is based on mm-unstable with that
+commit applied.
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/timed_may_goto.c b/tools/testing/selftests/bpf/prog_tests/timed_may_goto.c
-index 82f5874ea4b6..79a39ec7d0e4 100644
---- a/tools/testing/selftests/bpf/prog_tests/timed_may_goto.c
-+++ b/tools/testing/selftests/bpf/prog_tests/timed_may_goto.c
-@@ -77,22 +77,25 @@ static void test_timer_on_top(struct timed_may_goto_user *skel)
- 	ASSERT_LT(ticks, 100, "ticks");
- }
- 
--static void test_freplace(struct timed_may_goto_user *skel)
-+static void test_nested(struct timed_may_goto_user *skel)
- {
--	struct timed_may_goto_ext *ext;
--
--	/* replaced_global() is unwound, and the prog with it */
--	ASSERT_EQ(run_tc(skel->progs.freplace_target), 2, "not replaced");
-+	struct netns_obj *ns = netns_new("timed_may_goto", true);
-+	struct bpf_link *link;
- 
--	/* so it cannot be replaced */
--	ext = timed_may_goto_ext__open();
--	if (!ASSERT_OK_PTR(ext, "ext_open"))
-+	if (!ASSERT_OK_PTR(ns, "netns_new"))
- 		return;
--	bpf_program__set_attach_target(ext->progs.replacement,
--				       bpf_program__fd(skel->progs.freplace_target),
--				       "replaced_global");
--	ASSERT_ERR(timed_may_goto_ext__load(ext), "ext_load of what can unwind");
--	timed_may_goto_ext__destroy(ext);
-+	link = bpf_program__attach_tcx(skel->progs.nests, 1, NULL);
-+	if (ASSERT_OK_PTR(link, "attach_tcx")) {
-+		ASSERT_EQ(run_tc(skel->progs.nests), 2, "nests");
-+		ASSERT_EQ(skel->bss->nested_cnt, 1000, "nested_cnt");
-+	}
-+	bpf_link__destroy(link);
-+	netns_free(ns);
-+}
-+
-+static void test_freplace(struct timed_may_goto_user *skel)
-+{
-+	struct timed_may_goto_ext *ext;
- 
- 	ASSERT_EQ(run_tc(skel->progs.freplace_plain_target), 10, "not replaced");
- 	ext = timed_may_goto_ext__open();
-@@ -114,6 +117,38 @@ static void test_freplace(struct timed_may_goto_user *skel)
- 	ASSERT_EQ(run_tc(skel->progs.freplace_plain_target), 10, "not replaced");
- }
- 
-+static void test_freplace_refused(struct timed_may_goto_user *skel)
-+{
-+	struct timed_may_goto_ext *ext = timed_may_goto_ext__open();
-+
-+	if (!ASSERT_OK_PTR(ext, "ext_open"))
-+		return;
-+	bpf_program__set_attach_target(ext->progs.replacement,
-+				       bpf_program__fd(skel->progs.calls_in_loop), "traced_global");
-+	ASSERT_EQ(timed_may_goto_ext__load(ext), -EOPNOTSUPP, "ext_load");
-+	timed_may_goto_ext__destroy(ext);
-+}
-+
-+static void test_tracer(struct timed_may_goto_user *skel, int target_fd, const char *func)
-+{
-+	struct timed_may_goto_ext *ext = timed_may_goto_ext__open();
-+
-+	if (!ASSERT_OK_PTR(ext, "ext_open"))
-+		return;
-+	bpf_program__set_autoload(ext->progs.replacement, false);
-+	bpf_program__set_autoload(ext->progs.tracer, true);
-+	bpf_program__set_attach_target(ext->progs.tracer, target_fd, func);
-+	if (!ASSERT_OK(timed_may_goto_ext__load(ext), "ext_load") ||
-+	    !ASSERT_OK(timed_may_goto_ext__attach(ext), "ext_attach"))
-+		goto out;
-+	skel->bss->trips = 100000;
-+	ASSERT_EQ(run_tc(skel->progs.calls_in_loop), 10, "short loop");
-+	skel->bss->trips = 1 << 27;
-+	ASSERT_EQ(run_tc(skel->progs.calls_in_loop), 2, "long loop");
-+out:
-+	timed_may_goto_ext__destroy(ext);
-+}
-+
- /* What a prog leaves behind when its time is up doesn't matter for the next one on the cpu. */
- static void test_tail_call_and_throw(struct timed_may_goto_user *skel)
- {
-@@ -237,8 +272,16 @@ void serial_test_timed_may_goto(void)
- 		test_async(skel);
- 	if (test__start_subtest("timer_on_top"))
- 		test_timer_on_top(skel);
-+	if (test__start_subtest("nested"))
-+		test_nested(skel);
- 	if (test__start_subtest("freplace"))
- 		test_freplace(skel);
-+	if (test__start_subtest("freplace_refused"))
-+		test_freplace_refused(skel);
-+	if (test__start_subtest("fentry_helper"))
-+		test_tracer(skel, 0, "bpf_user_rnd_u32");
-+	if (test__start_subtest("fentry_subprog"))
-+		test_tracer(skel, bpf_program__fd(skel->progs.calls_in_loop), "traced_global");
- 	if (test__start_subtest("tail_call_and_throw"))
- 		test_tail_call_and_throw(skel);
- 	if (test__start_subtest("user_ringbuf"))
-diff --git a/tools/testing/selftests/bpf/progs/timed_may_goto.c b/tools/testing/selftests/bpf/progs/timed_may_goto.c
-index 250ea6ca4d9e..037ddb81d38f 100644
---- a/tools/testing/selftests/bpf/progs/timed_may_goto.c
-+++ b/tools/testing/selftests/bpf/progs/timed_may_goto.c
-@@ -256,6 +256,88 @@ int loop_not_inlined(void *ctx)
- 	return spun;
- }
- 
-+static int one_trip_cb(__u64 i, void *ctx)
-+{
-+	return !can_loop;
-+}
-+
-+SEC("tc")
-+__description("timed may_goto: the trips of a callback and of its caller add up")
-+__success __retval(2)
-+int count_over_callback(void *ctx)
-+{
-+	__u64 i;
-+
-+	for (i = zero; i < 1 << 29 && can_loop; i++)
-+		bpf_loop(1, one_trip_cb, NULL, zero);
-+	return 10;
-+}
-+
-+/* x86 divides by R0 with a temporary register. Returns 1. */
-+__u64 big = 1ULL << 62;
-+
-+static __always_inline __u64 divides(void)
-+{
-+	__u64 a = big;
-+
-+	asm volatile ("r0 = %[a]; %[a] /= r0" : [a]"+r"(a) :: "r0");
-+	return a;
-+}
-+
-+SEC("tc")
-+__description("timed may_goto: division in a loop")
-+__success __retval(2)
-+int div_in_loop(void *ctx)
-+{
-+	__u64 i;
-+
-+	for (i = zero; i < 1ULL << 32 && can_loop;)
-+		i += divides();
-+	return 10;
-+}
-+
-+/* The division by a constant becomes a high multiply, which x86 does with a temporary register */
-+SEC("tc")
-+__description("timed may_goto: high multiply in a loop")
-+__success __retval(2)
-+int hmul_in_loop(void *ctx)
-+{
-+	__u64 i, a;
-+
-+	for (i = zero; i < 1ULL << 32 && can_loop; i++) {
-+		a = big;
-+		asm volatile ("%[a] /= 7" : [a]"+r"(a));
-+	}
-+	return 10;
-+}
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARENA);
-+	__uint(map_flags, BPF_F_MMAPABLE);
-+	__uint(max_entries, 2);
-+} arena SEC(".maps");
-+
-+/* The arena has no pages. The access is skipped and fetches 0. */
-+static bool less_faults(struct bpf_rb_node *a, const struct bpf_rb_node *b)
-+{
-+	__u64 *p = (void *)__PAGE_SIZE, n = zero;
-+
-+	asm volatile ("r0 = %[arena] ll" :: __imm_addr(arena) : "r0");
-+	bpf_addr_space_cast(p, 0, 1);
-+	while (n < 1 << 24 && can_loop)
-+		n += 1 + __sync_fetch_and_or(p, 1);
-+	stuck_ret = n > 100 && n < 1 << 24;
-+	return false;
-+}
-+
-+SEC("tc")
-+__description("timed may_goto: fault of a fetching atomic in a loop")
-+__success __retval(1)
-+int fetch_fault_in_loop(void *ctx)
-+{
-+	return run_stuck(less_faults) ?: stuck_ret;
-+}
-+
- static int count_cb(__u64 i, int *calls)
- {
- 	(*calls)++;
-diff --git a/tools/testing/selftests/bpf/progs/timed_may_goto_ext.c b/tools/testing/selftests/bpf/progs/timed_may_goto_ext.c
-index d6cd5f370fd8..c1d81a1372cc 100644
---- a/tools/testing/selftests/bpf/progs/timed_may_goto_ext.c
-+++ b/tools/testing/selftests/bpf/progs/timed_may_goto_ext.c
-@@ -29,6 +29,24 @@ static __noinline int counts_to_1000(void)
- 	return cnt;
- }
- 
-+/* x86 divides by R0 with a temporary register. Returns 1. */
-+__u64 big = 1ULL << 62;
-+
-+static __always_inline __u64 divides(void)
-+{
-+	__u64 a = big;
-+
-+	asm volatile ("r0 = %[a]; %[a] /= r0" : [a]"+r"(a) :: "r0");
-+	return a;
-+}
-+
-+SEC("?fentry")
-+int tracer(void *ctx)
-+{
-+	divides();
-+	return 0;
-+}
-+
- /* The calls that had the time for a short loop before they used it up */
- int calls, counted_to_1000;
- 
-diff --git a/tools/testing/selftests/bpf/progs/timed_may_goto_user.c b/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
-index a1a13c9b8236..709c3a12ea40 100644
---- a/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
-+++ b/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
-@@ -242,25 +242,29 @@ int spin_under_timer(void *ctx)
- 	return 102;
- }
- 
--/*
-- * Extension prog. A function that can unwind cannot be replaced: an extension ends in its main
-- * prog. With a loop that may_goto stops that is replaced_global(). plain_global() cannot unwind.
-- */
--__noinline int replaced_global(int i)
--{
--	return spin() + i;
--}
-+int nested, nested_cnt;
- 
--SEC("tc")
--int freplace_target(void *ctx)
-+/* The prog runs on top of itself on each trip. That doesn't give it more time. */
-+SEC("tcx/egress")
-+int nests(struct __sk_buff *skb)
- {
--	int i, n = 10;
-+	__u64 t0 = bpf_ktime_get_ns();
- 
--	for (i = 0; i < TRIES; i++)
--		n += replaced_global(zero);
--	return n;
-+	if (nested) {
-+		nested_cnt = counts_to_1000();
-+		return 2;
-+	}
-+	nested = 1;
-+	while (can_loop) {
-+		bpf_clone_redirect(skb, 1, 0);
-+		/* give up, so that the test fails and doesn't lock up */
-+		if (bpf_ktime_get_ns() - t0 > 2000 * 1000 * 1000)
-+			break;
-+	}
-+	return 10;
- }
- 
-+/* Extension prog */
- int plain_global_calls;
- 
- /* It counts its calls: the compiler must not make one call of the calls in a loop */
-@@ -280,6 +284,27 @@ int freplace_plain_target(void *ctx)
- 	return n;
- }
- 
-+/* Tracing progs run on each trip. Returns 10 when the loop gets to its end. */
-+__u64 trips, traced_calls;
-+
-+__noinline int traced_global(int i)
-+{
-+	traced_calls++;
-+	return i;
-+}
-+
-+SEC("tc")
-+int calls_in_loop(void *ctx)
-+{
-+	__u64 i;
-+
-+	for (i = zero; i < trips && can_loop; i++) {
-+		bpf_get_prandom_u32();
-+		traced_global(zero);
-+	}
-+	return 10;
-+}
-+
- /*
-  * Tail calls
-  */
+Once locked, the VMA is checked again. If it was detached, or no longer
+covers the lowest address of interest, that range is looked up again.
+If only its end moved, the iterator is moved to the new end. So only a
+VMA that cannot be locked, or one mapped into a range already searched,
+is missed. The BPF iterator already skips a VMA it cannot lock, so it
+keeps that behaviour.
+
+Patch 2 has the numbers. In short, a debugfs microbenchmark of only the
+lookup and locking, over one-page VMAs (the worst case) on an
+i7-14700, goes from 68 to 39 ns per VMA at 5023 VMAs (-43%), and
+-38% to -45% across all sizes, with turbo on or off. Under KVM, a BPF
+program that walks all VMAs of a task with bpf_for_each(task_vma) gets
+about 37% faster at 5037 VMAs (504 -> 316 us per pass).
+
+Testing:
+ - Performance: the microbenchmark in patch 2 was run on bare metal
+   (i7-14700), and the end-to-end BPF benchmark under KVM on x86_64.
+   Both only cover the uncontended case.
+ - Functional, on x86_64 under KVM: the BPF selftests iters/task_vma,
+   bpf_iter/task_vma, task_vma_dead_task and find_vma pass with
+   PROVE_LOCKING and PROVE_RCU, with no splats.
+ - Stress, on x86_64 under KVM: a BPF program walks all VMAs of a task
+   in a loop while 2 or 4 threads split and merge random VMAs with
+   mprotect(). No splats, also with PROVE_LOCKING and PROVE_RCU. The
+   iterator resumes at the end of the VMA it returned last, so if that
+   VMA is merged with a neighbour in between, the next VMA returned
+   overlaps it or even starts before it. This happens without the series
+   too, at a similar rate: with 2000 VMAs and 2 writers, without
+   lockdep, about 1 in 10000 passes with the series and 2 in 10000
+   without it.
+
+I used an LLM (Claude Opus 5.5) as an assistant throughout this
+series. I have reviewed all of it, double checked the results, and take
+full responsibility for it.
+
+[1] https://lore.kernel.org/linux-mm/20261201131135.2914944-1-hanchuanhua@xiaomi.com/
+[2] https://lore.kernel.org/linux-mm/CAJuCfpFP_Zno2pN9GkUGJFKpjbe1=YRF8Qk5tWLck3uadgKFWA@mail.gmail.com/
+[3] https://lore.kernel.org/linux-mm/aw_fpcuaRgHvMhpW@gremlin/
+[4] https://lore.kernel.org/linux-mm/CAJuCfpEWYUfVOYKGzvRJoEsb9ny1SczEg7zkgFRMwHw=cEc26w@mail.gmail.com/
+
+Chuanhua Han (2):
+  mm/mmap_lock: add try_lock_next_vma()
+  bpf: use try_lock_next_vma() in the task_vma iterator
+
+ include/linux/mmap_lock.h |  4 +++
+ kernel/bpf/task_iter.c    | 44 +++------------------------
+ mm/mmap_lock.c            | 62 +++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 70 insertions(+), 40 deletions(-)
+
+
+base-commit: 7d1a16abe4cc5dccd21e3d6262e44433a5885d27
+prerequisite-patch-id: 5dff458c923da4b2ce990cf4e1f009e7043d88bf
 -- 
-2.55.0
+2.34.1
 
