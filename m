@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441902;
-	b=V0YhpHIGZKur5kqG1jvihfOX5J+i/n85mKIm5NFyMazfpjx4ZHOszvTfsdNBgfnoH6a+
-	 UojJr26+cuWBrIY5A0l47PGqBtDjMB2viqkQMeGkyttSGMK/LXtsyzaYe5cjI+I7Xe06U
-	 R6oT/truxfAFw7uxM0rEijDVjz4t1wx1PJ15c6fehL+9iqRGPYBZ6Uu/2qKNDyrHk8dC8
-	 jR1X10PTjHfT9Hot02dqHU85n3j/zdOkpJUI2hRLv6g7LYvJCU6+KmSceMXjBRbgffdfu
-	 oEx3Xzl1yOranLBCp0KMIdlgNNBEksx0QIFDvDxWm+chBMswoSDFcsX1XeyBjrHIzGw==
+	t=1796441908;
+	b=rfvhEB02GjnTru10fd0PNWDCN1icAaTXoeUGTt5WTwhyqNCoVV+hsjR/vctP+ugvZfIm
+	 ynnolGO8JhhziJTujNxwmDFCA2UZS9dVS3acD4tvmN8PyzB6S4DGy1fnpGp1Ch3Gckem1
+	 PGjuAjngnoizJsGJOs7QcGHtCqaO1pntlrkcAEA4S3dhkRJJ1ugRcJ0FTZPn4W45ydnHZ
+	 +65jV6cMZniSkkOG+LWPsIquuNBAgiXDm79XMyLU7OeHFfJvA1nigo7NTGXF763spzhtM
+	 2Az+1+YKx6DrzMEj2etN6K6ncxvrkL9IALF15sXHJD50FQJxaRfarwIaRVorTYwiN7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441902;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441908;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xkdDn5X1+7xgnP2IlwntuAzKVeXGpJmoGpnQcnX6EvE=;
-	b=0d26rRRR42cCpSEwp/BNm6GHTG13kVSF5DbDxU+LKebtQQG1NM6LrreMG9ab03w9Dx6T
-	 9WIlabatWZ/iJ+lUuhLpkZFE0sNl6payb1ojQUxNfuw8P5n0LGIbLfi59kZ/0DY89YBvI
-	 P2vRYOkpJ5KduFa8eB/qCKB8hYIJRNk4g0YMAvsehApZknkRR5T2S6H6gKKAmCU2ZHoFo
-	 ebbuI2lrTpQTh70o/w/rKIOGHWNMBon8Dy7lH3bdjD0Lx9Ji9ULBiLQYKyTZaZIddSP1n
-	 hmmt/Odx5vOVCSguXqeottCIXn/1+GGDNHFq9iupkgfz0C3XrOzslXDXozavMvtXh9w==
+	bh=r76NMjja6yDP7N8bEXcxGDB10eI9s35RXaoivi8JKGE=;
+	b=zrmm8w5KdX1ouHvNObwHsps+ifGeiCBKF6bsQGYaNPRJAN95iEQVGWPFaipWeAfP8Ogx
+	 rNOY2FyTJPN3vpMK82nMX/czKHZlhD6hfy10bCqt0KB/tckSr2OxfXchoW/pEoufW8YSD
+	 MKngydMbs9evuW/ZWTj6VIHH2lpCImLBk2gb2mVk77AaLVlOgyAawW502RMJm/vMo4Dhi
+	 sDMRO335tkFWHx4m6RyCvi1FBNtuKhQAt1PjgQOf6Ky6DsL+qnXwXa8v2zR0NCh3+9OoI
+	 KTZlTdzpgPS6Wf6hy4nh9HR8ZPgIJwuRYvKOtUMNfXMjwX3GMRv7CDE2KgHIwJwERMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WjAcuLPD;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Xeu3gXH/";
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E76B0606A322
-	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 03:38:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E76B0606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E48CA606A32D
+	for <bpf@vger.kernel.org>; Sat,  5 Dec 2026 03:38:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E48CA606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WjAcuLPD
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f07a960666so16056945ad.1
-        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 19:38:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xeu3gXH/
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so777608b3a.3
+        for <bpf@vger.kernel.org>; Fri, 04 Dec 2026 19:38:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796441901; x=1797046701; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796441907; x=1797046707; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xkdDn5X1+7xgnP2IlwntuAzKVeXGpJmoGpnQcnX6EvE=;
-        b=WjAcuLPDggX9SfUZZVwI+ltFKa6B160XDULpNOwnZCw3rlkYfBKzLgvunWmzuPsdIt
-         /wLQwAriXYEbpF/3cjSXsVmNgJlPQyUulkk1AspB85zgvClKZPTe5l11Wt2YxCcB5BH3
-         AAgPtYeHS8iUBH6NGnfMeZczjnE03pyCZIZ3HgJSyBPOOCcItb/c6h/PyLio6mQzda8/
-         fulZ0NDB+OaEJtLnDHynL6EEBZeqGRL6Ao0gicV/1S0GfPgFG4Ae+ewzLL/L2ho81jnH
-         OYPcbDtAv90+9k38cPN07tKJLD39Q+n+gf4DVOEfNIVLu6HA8kiJAlMSyUE6l7aJm901
-         qFCA==
+        bh=r76NMjja6yDP7N8bEXcxGDB10eI9s35RXaoivi8JKGE=;
+        b=Xeu3gXH/wXfjBzKIjp3Y+Ca9opYF3jdQ0EmgjI3daWL+WCh7C1fjELQwaNs3Xolftd
+         RC7l9zay9/C37V3X/S9QqerW98bzptocOoZ53/73e5CzCS5l3yJDG+E7XMh1AF7BV5OS
+         Nt05wtUFC8fzXbDJN/OWBDApIuRd+Zb7CvHjagWdUdD/CNiaUYZ28vY2d1ywylcrMOxk
+         nwh8zm3YIRE5MWT7+/DZRN1Jg8TwQaIJHNZ9X/q03uJt5owiYGAKGKVuUVSajl941yZr
+         77MWKIMHmK4A1a/+h8H1AL4clwnqhVKEKTCpffQQEVNg/OTQ7rUo6AEt3WMR763UUCNn
+         +YNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796441901; x=1797046701;
+        d=1e100.net; s=20260707; t=1796441907; x=1797046707;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xkdDn5X1+7xgnP2IlwntuAzKVeXGpJmoGpnQcnX6EvE=;
-        b=OTVjCtqS1YA7Af+OipWReQIA4IaAyfBFnVOzss/PIv+EWIufRTrAcc/ortDo0ua0K9
-         zq8bVvzdBTEkPTkKTvUPoLloeqq97V7bo3U5wO6e4hciVfr/IWUlu18jvh5DgjZUdx5K
-         xqMT6sTvHXJ8UQ2Str2k+KRB4FpWfk2/KwWqHqiOvm3HKGZ7MY8wHzoqB/tSqY/I9GDm
-         TinLA2IO6EX5vGVAHDNiWK8RqTUgKtm9brzDUCt2fOH2Il/OcjXjnTqpM/rHG/DOWrrz
-         Y7qHh/q5LazMYpYvxoRx8w0P5yaO1dni1fGaOGfgbYvNZPO5PXt/QgcoJRzoPlh6g6Uq
-         JmOg==
-X-Gm-Message-State: AB4q+uFIq2fe6NnhgMV9fg4rnpU1PadH0JEUywj4nt5ZvwZfO8ZH3Kl/
-	gxc3XntxN9qM0K/QPithwky1DAPn/1GNmzNv+MVnaYmSwPXnY01Mvlvf8IB6xw==
-X-Gm-Gg: AZFdTZdQz/iGM5WlNGWdoW/OFbeiZWQh5vkqqXRv/cqc1g4IC9yeHXT/1aNx131HrO/
-	HLsIMb0JkfupD6LpPFYEhJdpTJ1cW6BG6UE5FS2VIAdkl5qbu9c+V9nv/C4eKD1BL2Z9aMEql9f
-	uR/9BIYosvFCgHOKrwM1ZTUFJFV5ywUqOG1nZ7E4Awsn6gPApa1f7wXPY7Sq2RrnoRSJakrNwZy
-	CUVLjsFINCRHMDys+HsyvcMbDV30sA8DOfIS6RKcX3NjMhLj2+hE9zLaQI6YPx5zn5WJXjbXY/v
-	IIAj0Qu2EQbjbehPwAyzyAY6fYUqQAXclb9/Y4xeNrJcUBwXZaQNLWSxMHeTScfA0VjDk6VFB5q
-	sWQoLjeRSMawO/dMMwm0rWASocF52+pSz9ro8/3qIKE13UrCyaZXLmbMlmmvDMk2Ehm9S8J4P/w
-	OI68ANG/hPd59euXqKtO5F70ohSo5owJjLzR9M3epo+ze2/4bhqdeW3xoIcIz+S23kZP28UqMr/
-	XBoZbIxARpLqP0qw99GP29tBGQ1NbWsSkN2QxfNqkPKd3Z//dKZNKhCHaJkd3CUasV77escyvzr
-	XrX4lTG7KNbolCWuoR/10uMtuxq/Yt0LO9znLKDZTkxM1bNuWtS9d5TnRRIMUWepRge9OnPI0Q2
-	n6NxWieLg9UyuiXAJNyUjAwtwV70tC5Sfv739+M7xGjRUcYKngxtzs5G4yIgWWhUL9xt5IbqN5L
-	MYYpgov+NOEk6tixAIuwc=
-X-Received: by 2002:a17:902:ea0c:b0:2ef:f312:b848 with SMTP id d9443c01a7336-2f1ba223508mr44215975ad.48.1796441900679;
-        Fri, 04 Dec 2026 19:38:20 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.255])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e04esm21425445ad.9.2026.12.04.19.38.20
+        bh=r76NMjja6yDP7N8bEXcxGDB10eI9s35RXaoivi8JKGE=;
+        b=CCr9W0zwKWqw5ESdWrYhoGfabZ5p4hcdtA7/PpaLU0OR7uHWquDFPy8erCDzQQJIGf
+         ry2wG8PRIGMaee6JRT6yu0jz25IY7zqU4WdxhzzVlhUhGIV176xPdQB/WDf190f/q6bV
+         wsoWdMOv+o3gX8x66Bfwq1rz60osVHSUQLWFpYLrz4seyFzD0A99VApIGaTbCF2CvsRo
+         MX4VNoa7EtfWnOqgF0VHyRdA5s5mERBtwBIF+8POknc5Ld2dgEpNnFBHsAzNkDk0N0DS
+         C4Mzg64xWW0H9CuSlZ6jnZ1YVcx9H9Vj2iYL0f+PPo3Tup4kutIUV7RTKdNh0XZSHdox
+         blfA==
+X-Gm-Message-State: AB4q+uH1tXHGKIWxeJag1vl60dBh2myu2iw+fT3/O1/pXpwdmdP842OU
+	wRIA1zr3oMNVxqwvt+VMdYrmUx9RDxAHTLHF85kCoFA198fU0MhkylErP5Zk7Q==
+X-Gm-Gg: AZFdTZfTAXkNrS96k0NpQwGLJEMgoICadEkxya1CAjd2jayQEIDj18+l4Em8HW9toRA
+	lKKdXSHq9NGUvk59VIVmZl8wsyULgPnNBO64V9kLw8UfpnzB+Xi0Vxv7hLAyVa0UqfyfMC0wjYL
+	QdFv0H7Lwn1KXh7Yufq9VpLlQh8ey8+WYGBuizG38pxtCVaAvjoHZoNUytgy0/CxU+QObQ9AWO+
+	An+D0gJjb+ep7+3gXnVJ2ub9uJ3TnEPxL24epIqcJMp0Xo4IBj6b91xLVFRf7z5sKOcAY+K9ls9
+	LQ66n9dEtIx26kNno5Y76xuFEIDgezQrlzmYN1X5/XRaMbaKeAWv2u1KmuTfNyoApQtiA63Z+83
+	1vsqYoSAU1Dj5IboTFvcEIZNtokMjQOzEARnm24HpqQMGXYRTk9zzK2EJd+VNzmByjBbnqqfzCZ
+	aES6VHf3ZjOvkZ6TqDg6mlsTmHJe6hgyRviyaNww6iR9OVNNFJJqYQbUH2Zc5z67gq/zb6dW/Fn
+	UApc4IartesWaG5FkWN9t8rzdPuQWaqOtSaJnd/EIaJj9xcxURbdzNgGtOHKj+IL6WgpGrfShE5
+	TszzHwQza9DIrupElnhk+OxeFyyo0ah9frSLYR1zuiTKYKf9XAlyElhqfonqS62Y/KBwKvBhMw4
+	F/gtiQBkd9Ydv9OC7SnFoOidRfrhUvqBi3VB80oX3FqnE+Pv54ru5Lbn/HEJFxpDwuuHegQsIwW
+	hCL7J7XuKus/kjdZitD4V2
+X-Received: by 2002:a17:90b:5910:b0:3b4:a63:d55c with SMTP id 98e67ed59e1d1-3b5e0652f8bmr3339377a91.30.1796441906726;
+        Fri, 04 Dec 2026 19:38:26 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.249])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d911casm12623063a91.15.2026.12.04.19.38.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:38:20 -0800 (PST)
+        Fri, 04 Dec 2026 19:38:26 -0800 (PST)
 From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 To: bpf@vger.kernel.org
 Cc: daniel@iogearbox.net,
 	andrii@kernel.org,
 	eddyz87@gmail.com,
 	memxor@gmail.com
-Subject: [PATCH bpf-next 3/7] bpf: Keep the state of may_goto per invocation
-Date: Sat,  5 Dec 2026 03:37:57 +0000
-Message-ID: <20261205033801.1046411-4-alexei.starovoitov@gmail.com>
+Subject: [PATCH bpf-next 4/7] bpf, x86: Keep the state of may_goto in %r11
+Date: Sat,  5 Dec 2026 03:37:58 +0000
+Message-ID: <20261205033801.1046411-5-alexei.starovoitov@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261205033801.1046411-1-alexei.starovoitov@gmail.com>
 References: <20261205033801.1046411-1-alexei.starovoitov@gmail.com>
@@ -104,680 +104,1138 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-may_goto keeps the count of iterations and the start time in per-cpu
-memory of the prog. Each invocation resets them at entry, also when it
-preempts another one:
+may_goto takes 10 insns with a load and a store of the count. Turn it
+into:
 
-  task A                          task B
-  reset count and time
-  while (can_loop) ...
-          preempted       ->      reset count and time
-                                  while (can_loop) ...
-          runs again      <-      preempted
+  sub r11, 0x800000
+  jl  slow
 
-A goes on with the count and time of B. It gets more time than it should,
-or it is cancelled because B ran out of time. If A is preempted often
-enough it is never cancelled.
+There is no free callee saved register, so use %r11. Spill it around
+helpers, kfuncs and the few insns that need it, like division by a
+constant. Other users of %r11 switch to %r10 in progs with may_goto.
+Trampolines preserve %r11 when they are attached to BPF functions.
+Trampolines on kernel functions and progs without may_goto don't change.
 
-Keep the count, the time and the 'time is up' bit in one u64 in a cpu
-register. The kernel preserves it over preemption and interrupts.
+Ice Lake:
 
-BPF functions pass the register to each other. Helpers don't pass it to
-callbacks, so spill it to current before the call and fill it in the
-callback. Otherwise each call of the callback gets a new time slice. Do
-the same for subprogs of progs with tail calls, since the target of a tail
-call doesn't preserve the register. An extension doesn't either, so refuse
-freplace of a subprog when the prog has may_goto.
+  ns per iteration                     before   after
+  empty loop                             1.81    0.29
+  load and store in arena                1.44    1.15
+  call of bpf_get_numa_node_id()         2.01    1.81
+  may_goto in callback of bpf_loop()     2.61    2.02
+  call of a subprog with may_goto        3.49    1.99
+  the same in a prog with a tail call    2.99    4.28
 
-The time slice becomes 256 ms instead of 250, since the time is in units
-of 4 ms. No JIT supports the new form of may_goto yet.
+The last row is slower, since such progs pass the state through current.
 
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 ---
- include/linux/bpf.h          |   4 +
- include/linux/bpf_verifier.h |   9 ++
- include/linux/filter.h       |  59 +++++++++
- include/linux/sched.h        |   2 +
- kernel/bpf/arena.c           |   1 +
- kernel/bpf/core.c            |  29 +++++
- kernel/bpf/disasm.c          |  15 +++
- kernel/bpf/fixups.c          | 223 ++++++++++++++++++++++++++++++++++-
- kernel/bpf/helpers.c         |   3 +
- kernel/bpf/rqspinlock.c      |   2 +
- kernel/bpf/stream.c          |   1 +
- kernel/bpf/verifier.c        |  19 +++
- 12 files changed, 363 insertions(+), 4 deletions(-)
+ arch/x86/net/bpf_jit_comp.c                   | 362 +++++++++++++++---
+ arch/x86/net/bpf_timed_may_goto.S             |  17 +-
+ kernel/bpf/fixups.c                           |   2 +-
+ .../bpf/progs/verifier_arena_stack.c          |   7 +-
+ .../bpf/progs/verifier_bpf_fastcall.c         |  29 +-
+ .../selftests/bpf/progs/verifier_may_goto_1.c |  29 +-
+ .../selftests/bpf/progs/verifier_patch_list.c |  96 ++---
+ 7 files changed, 394 insertions(+), 148 deletions(-)
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index a1bd30e6511b..40e42e8caa92 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -2002,6 +2002,10 @@ struct bpf_prog_aux {
- 	struct bpf_prog_aux *main_prog_aux;
- 	/* main prog: there when the prog has timed may_goto */
- 	struct bpf_timed_may_goto __percpu *timed_may_goto;
-+	/* main prog: the JIT gets may_goto as an insn */
-+	bool has_may_goto;
-+	/* the function keeps the state of may_goto in the cpu register */
-+	bool may_goto_in_reg;
- 	void *jit_data; /* JIT specific data. arch dependent */
- 	struct bpf_jit_poke_descriptor *poke_tab;
- 	struct bpf_kfunc_desc_tab *kfunc_tab;
-diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index 39a0868c66be..afb6fb2ba7ef 100644
---- a/include/linux/bpf_verifier.h
-+++ b/include/linux/bpf_verifier.h
-@@ -1374,6 +1374,10 @@ struct bpf_insn_aux_data {
- 	 * accepts callback function as a parameter.
- 	 */
- 	u32 calls_callback:1;
-+	/* the helper or kfunc calls its callback before it returns */
-+	u32 calls_sync_cb:1;
-+	/* the callee can call bpf_may_goto_clear_cnt() */
-+	u32 may_dump_stack:1;
- 	/* true if some jump or call instruction targets this instruction */
- 	u32 jump_target:1;
- 	/* it can read or write the frame of a caller, in a call with a known callee */
-@@ -1574,6 +1578,10 @@ struct bpf_subprog_info {
- 	bool is_loop_cb: 1;
- 	/* another helper or a kfunc calls it */
- 	bool is_other_cb: 1;
-+	/* a helper or a kfunc calls it, not counting a bpf_loop() that was inlined */
-+	bool called_by_kernel: 1;
-+	/* it keeps the state of may_goto in the cpu register */
-+	bool may_goto_in_reg: 1;
- 	/* a call insn or callx calls it */
- 	bool is_called: 1;
- 	bool args_cached: 1;
-@@ -3089,6 +3097,7 @@ struct bpf_iarray *bpf_iarray_realloc(struct bpf_iarray *old, size_t n_elem);
- int bpf_copy_insn_array_uniq(struct bpf_map *map, u32 start, u32 end, u32 *off);
- bool bpf_insn_is_cond_jump(u8 code);
- bool bpf_is_may_goto_insn(struct bpf_insn *insn);
-+bool bpf_kfunc_may_dump_stack(const struct bpf_insn *insn);
+diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
+index c3edda0392fd..34d6fe93d78d 100644
+--- a/arch/x86/net/bpf_jit_comp.c
++++ b/arch/x86/net/bpf_jit_comp.c
+@@ -134,7 +134,7 @@ static int bpf_size_to_x86_bytes(int bpf_size)
+ #define X86_JG  0x7F
  
- void bpf_verbose_insn(struct bpf_verifier_env *env, struct bpf_insn *insn);
- bool bpf_get_call_summary(struct bpf_verifier_env *env, struct bpf_insn *call,
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 275c89ed7574..6fe38197cbbc 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -311,6 +311,62 @@ static inline bool insn_is_mov_percpu_addr(const struct bpf_insn *insn)
- static_assert(BPF_CANCEL_GOTO > BPF_UNWIND_GOTO);
- static_assert(BPF_CANCEL_EXIT > BPF_UNWIND_EXIT);
+ /* Pick a register outside of BPF range for JIT internal work */
+-#define AUX_REG (MAX_BPF_JIT_REG + 1)
++#define X86_REG_R11 (MAX_BPF_JIT_REG + 1)
+ #define X86_REG_R9 (MAX_BPF_JIT_REG + 2)
+ #define X86_REG_R12 (MAX_BPF_JIT_REG + 3)
  
-+/*
-+ * An invocation is one call from the kernel into the main prog or an async callback, with the
-+ * subprogs and sync callbacks it reaches. All its may_goto share 64 bits of state: a 16-bit count
-+ * of trips at bit BPF_MAY_GOTO_CNT_SHIFT, below it the time when the clock was read first, and
-+ * BPF_MAY_GOTO_EXPIRED. The bits above the count are 0, so the state is never negative.
-+ *
-+ * A JIT that has bpf_jit_supports_may_goto_insn() keeps the state in a cpu register, which calls
-+ * of BPF functions pass and return.
-+ *
-+ * may_goto: BPF_JMP32 | BPF_JCOND, the target in imm.
-+ *	if the subtraction of BPF_MAY_GOTO_CNT_ONE from the state borrows:
-+ *		old = state; state = bpf_may_goto_slowpath(state);
-+ *		if (old & BPF_MAY_GOTO_EXPIRED) goto target;
-+ *
-+ * Moves of the state. BPF_REG_AX as dst_reg names the cpu register. They may clobber AX.
-+ *	READ		dst_reg = the cpu register
-+ *	INIT		dst_reg = BPF_MAY_GOTO_INIT_STATE
-+ *	FILL		dst_reg = current->bpf_may_goto_state
-+ *	SPILL		current->bpf_may_goto_state = dst_reg
-+ *	SPILL_CALL	SPILL, and FILL after the call that follows and at its landing pads.
-+ *			The JIT emits the FILL, since unwind_goto has to follow the call.
-+ *	SAVE		*(u64 *)(r10 + imm) = current->bpf_may_goto_state
-+ *	RESTORE		current->bpf_may_goto_state = *(u64 *)(r10 + imm)
-+ */
-+#define BPF_MAY_GOTO_CNT_SHIFT	23
-+#define BPF_MAY_GOTO_CNT_ONE	BIT_ULL(BPF_MAY_GOTO_CNT_SHIFT)
-+#define BPF_MAY_GOTO_EXPIRED	1
-+#define BPF_MAY_GOTO_INIT_STATE	((BPF_MAX_TIMED_LOOPS - 1) * BPF_MAY_GOTO_CNT_ONE)
-+
-+enum {
-+	BPF_MAY_GOTO_READ = -8,
-+	BPF_MAY_GOTO_INIT,
-+	BPF_MAY_GOTO_FILL,
-+	BPF_MAY_GOTO_SPILL,
-+	BPF_MAY_GOTO_SPILL_CALL,
-+	BPF_MAY_GOTO_SAVE,
-+	BPF_MAY_GOTO_RESTORE,
-+};
-+
-+#define __BPF_MAY_GOTO_MOV(OP, REG, IMM)	\
-+	BPF_RAW_INSN(BPF_ALU64 | BPF_MOV | BPF_X, REG, REG, OP, IMM)
-+#define BPF_MAY_GOTO_MOV(OP, REG)	__BPF_MAY_GOTO_MOV(BPF_MAY_GOTO_##OP, REG, 0)
-+#define BPF_MAY_GOTO_SAVE_INSN(OFF)	__BPF_MAY_GOTO_MOV(BPF_MAY_GOTO_SAVE, BPF_REG_FP, OFF)
-+#define BPF_MAY_GOTO_RESTORE_INSN(OFF)	__BPF_MAY_GOTO_MOV(BPF_MAY_GOTO_RESTORE, BPF_REG_FP, OFF)
-+
-+static inline bool insn_is_may_goto_mov(const struct bpf_insn *insn)
-+{
-+	return insn->code == (BPF_ALU64 | BPF_MOV | BPF_X) &&
-+	       insn->off >= BPF_MAY_GOTO_READ && insn->off <= BPF_MAY_GOTO_RESTORE;
-+}
-+
-+static inline bool insn_is_jit_may_goto(const struct bpf_insn *insn)
-+{
-+	return insn->code == (BPF_JMP32 | BPF_JCOND) && insn->src_reg == BPF_MAY_GOTO;
-+}
-+
- /* gotol, cancel_goto and an unwind_goto that the verifier adds have a 32 bit offset, in imm */
- static inline bool bpf_jmp_offset_is_imm(const struct bpf_insn *insn)
+@@ -163,7 +163,7 @@ static const int reg2hex[] = {
+ 	[BPF_REG_FP] = 5, /* RBP readonly */
+ 	[BPF_REG_ARENA_SP] = 1, /* R9 */
+ 	[BPF_REG_AX] = 2, /* R10 temp register */
+-	[AUX_REG] = 3,    /* R11 temp register */
++	[X86_REG_R11] = 3, /* R11 state of may_goto, or AUX_REG */
+ 	[X86_REG_R9] = 1, /* R9 register, 6th function argument */
+ 	[X86_REG_R12] = 4, /* R12 callee saved */
+ };
+@@ -198,7 +198,7 @@ static bool is_atomic_fetch_op(const struct bpf_insn *insn)
+ static bool is_ereg(u32 reg)
  {
-@@ -1444,6 +1500,7 @@ bool bpf_jit_supports_arena_stack(void);
- bool bpf_jit_supports_local_atomics(void);
- bool bpf_jit_supports_large_stack(void);
- bool bpf_jit_supports_timed_may_goto(void);
-+bool bpf_jit_supports_may_goto_insn(void);
- bool bpf_jit_supports_fsession(void);
+ 	return (1 << reg) & (BIT(BPF_REG_5) |
+-			     BIT(AUX_REG) |
++			     BIT(X86_REG_R11) |
+ 			     BIT(BPF_REG_7) |
+ 			     BIT(BPF_REG_8) |
+ 			     BIT(BPF_REG_9) |
+@@ -292,9 +292,10 @@ int bpf_arch_text_invalidate(void *dst, size_t len)
+ /*
+  * The landing of an unwind_goto or cancel_goto, see BPF_JCOND in do_jit(): the
+  * @len bytes of @code that follow the native call, and a jump to insn @to.
++ * Also the slow path of may_goto.
+  */
+ struct jit_landing {
+-	u8 code[16];
++	u8 code[64];
+ 	u8 len;
+ 	int to;
+ };
+@@ -1347,7 +1348,7 @@ static int emit_kasan_check(struct bpf_verifier_env *env, u8 **pprog,
+ /*
+  * The one-operand x86 mul/imul forms use RAX as the implicit first
+  * operand and store the 128-bit product in RDX:RAX.
+- * The JIT uses AUX_REG as the explicit second operand.
++ * The JIT uses R11 as the explicit second operand.
+  */
+ static void emit_hmul_aux(u8 **pprog, u32 dst_reg, bool is_signed)
+ {
+@@ -1363,8 +1364,8 @@ static void emit_hmul_aux(u8 **pprog, u32 dst_reg, bool is_signed)
+ 
+ 	if (save_rax)
+ 		emit_mov_reg(&prog, true, BPF_REG_0, dst_reg);
+-	maybe_emit_1mod(&prog, AUX_REG, true);
+-	EMIT2(0xF7, add_1reg(mul_modrm_base, AUX_REG));
++	maybe_emit_1mod(&prog, X86_REG_R11, true);
++	EMIT2(0xF7, add_1reg(mul_modrm_base, X86_REG_R11));
+ 	if (save_rdx)
+ 		emit_mov_reg(&prog, true, dst_reg, BPF_REG_3);
+ 
+@@ -1733,19 +1734,19 @@ static int emit_atomic_rmw_index(u8 **pprog, u32 atomic_op, u32 size,
+ }
  
  /*
-@@ -1494,6 +1551,8 @@ u64 bpf_arch_uaddress_limit(void);
- void arch_bpf_stack_walk(bool (*consume_fn)(void *cookie, u64 ip, u64 sp, u64 bp), void *cookie);
- u64 arch_bpf_timed_may_goto(void);
- u64 bpf_check_timed_may_goto(struct bpf_timed_may_goto *);
-+u64 bpf_may_goto_slowpath(u64 state);
-+void bpf_may_goto_clear_cnt(const struct bpf_prog *prog);
- void bpf_timed_may_goto_check_time(const struct bpf_prog *prog);
- void bpf_timed_may_goto_save(const struct bpf_prog *prog, struct bpf_timed_may_goto *saved);
- void bpf_timed_may_goto_restore(const struct bpf_prog *prog, struct bpf_timed_may_goto *saved);
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index e4f6323d7855..691a1e322985 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -1633,6 +1633,8 @@ struct task_struct {
- 	/* Used for BPF run context */
- 	struct bpf_run_ctx		*bpf_ctx;
- #endif
-+	/* The state of BPF may_goto when it is not in a cpu register */
-+	u64				bpf_may_goto_state;
- 	/* Used by BPF for per-TASK xdp storage */
- 	struct bpf_net_context		*bpf_net_context;
- 
-diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
-index c0c431124a13..8d6e067aee89 100644
---- a/kernel/bpf/arena.c
-+++ b/kernel/bpf/arena.c
-@@ -1221,6 +1221,7 @@ u64 bpf_arena_stack_get(struct bpf_prog_aux *aux, u64 busy)
- 	bpf_stream_stage(ss, aux->prog, BPF_STDERR, ({
- 		bpf_stream_printk(ss, "ERROR: No memory for the stack in arena. The program didn't run\n");
- 	}));
-+	bpf_may_goto_clear_cnt(aux->prog);
- 	return 0;
- }
- 
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 143fa134fea5..933c19556725 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -4117,6 +4117,11 @@ bool __weak bpf_jit_supports_timed_may_goto(void)
- 	return false;
- }
- 
-+bool __weak bpf_jit_supports_may_goto_insn(void)
-+{
-+	return false;
-+}
-+
- u64 __weak arch_bpf_timed_may_goto(void)
+- * AUX_REG = dst_reg, with the low bits of dst_reg + off in the top bits. r12 + AUX_REG + off
++ * tmp = dst_reg, with the low bits of dst_reg + off in the top bits. r12 + tmp + off
+  * is not canonical when it's not aligned: the access faults, no split lock is taken.
+  */
+-static void emit_arena_align_check(u8 **pprog, const struct bpf_insn *insn, u32 dst_reg)
++static void emit_arena_align_check(u8 **pprog, const struct bpf_insn *insn, u32 dst_reg, u32 tmp)
  {
+ 	int size = BPF_LDST_BYTES(insn);
+ 	u8 *prog = *pprog;
+ 
+-	/* lea r11, [dst_reg + off % size] */
+-	EMIT2(add_2mod(0x48, dst_reg, AUX_REG), 0x8D);
+-	emit_insn_suffix(&prog, dst_reg, AUX_REG, insn->off & (size - 1));
+-	emit_shift_imm(&prog, BPF_LSH, AUX_REG, 64 - ilog2(size), true);
+-	emit_alu_reg(&prog, BPF_OR, AUX_REG, dst_reg, true);
++	/* lea tmp, [dst_reg + off % size] */
++	EMIT2(add_2mod(0x48, dst_reg, tmp), 0x8D);
++	emit_insn_suffix(&prog, dst_reg, tmp, insn->off & (size - 1));
++	emit_shift_imm(&prog, BPF_LSH, tmp, 64 - ilog2(size), true);
++	emit_alu_reg(&prog, BPF_OR, tmp, dst_reg, true);
+ 	*pprog = prog;
+ }
+ 
+@@ -1822,7 +1823,7 @@ static int emit_atomic_ld_st_index(u8 **pprog, u32 atomic_op, u32 size,
+  * rest of the sequence and restores R0 itself, see FIXUP_ARENA_R0_IN_AX.
+  */
+ static int emit_atomic_fetch_rmw(u8 **pprog, struct bpf_insn *insn, u32 dst_reg,
+-				 u32 src_reg, int index_reg, u8 **fault)
++				 u32 src_reg, u32 aux, int index_reg, u8 **fault)
+ {
+ 	bool is64 = BPF_SIZE(insn->code) == BPF_DW;
+ 	u8 *branch_target, *prog = *pprog;
+@@ -1832,33 +1833,33 @@ static int emit_atomic_fetch_rmw(u8 **pprog, struct bpf_insn *insn, u32 dst_reg,
+ 
+ 	/* Load old value */
+ 	if (index_reg >= 0)
+-		emit_arena_align_check(&prog, insn, dst_reg);
++		emit_arena_align_check(&prog, insn, dst_reg, aux);
+ 	if (fault)
+ 		fault[0] = prog;
+ 	if (index_reg < 0)
+ 		emit_ldx(&prog, BPF_SIZE(insn->code), BPF_REG_0, dst_reg, insn->off);
+ 	else
+-		emit_ldx_index(&prog, BPF_SIZE(insn->code), BPF_REG_0, AUX_REG,
++		emit_ldx_index(&prog, BPF_SIZE(insn->code), BPF_REG_0, aux,
+ 			       index_reg, insn->off);
+ 
+ 	/*
+ 	 * Perform the (commutative) operation locally, put the result in
+-	 * the AUX_REG.
++	 * @aux.
+ 	 */
+-	emit_mov_reg(&prog, is64, AUX_REG, BPF_REG_0);
+-	maybe_emit_mod(&prog, AUX_REG, src_reg, is64);
++	emit_mov_reg(&prog, is64, aux, BPF_REG_0);
++	maybe_emit_mod(&prog, aux, src_reg, is64);
+ 	EMIT2(simple_alu_opcodes[BPF_OP(insn->imm)],
+-	      add_2reg(0xC0, AUX_REG, src_reg));
++	      add_2reg(0xC0, aux, src_reg));
+ 
+ 	/* Attempt to swap in new value */
+ 	if (fault)
+ 		fault[1] = prog;
+ 	if (index_reg < 0)
+-		err = emit_atomic_rmw(&prog, BPF_CMPXCHG, dst_reg, AUX_REG,
++		err = emit_atomic_rmw(&prog, BPF_CMPXCHG, dst_reg, aux,
+ 				      insn->off, BPF_SIZE(insn->code));
+ 	else
+ 		err = emit_atomic_rmw_index(&prog, BPF_CMPXCHG, BPF_SIZE(insn->code),
+-					    dst_reg, AUX_REG, index_reg, insn->off);
++					    dst_reg, aux, index_reg, insn->off);
+ 	if (WARN_ON(err))
+ 		return err;
+ 
+@@ -1881,11 +1882,13 @@ static int emit_atomic_fetch_rmw(u8 **pprog, struct bpf_insn *insn, u32 dst_reg,
+  *
+  * Bit layout of `fixup` (32-bit):
+  *
+- * +-----------+-------------+----------+---------+--------+-----------+---------+----------+
+- * | 31        | 30          | 29       | 28      | 27-24  |   23-16   |   15-8  |    7-0   |
+- * |           |             |          |         |        |           |         |          |
+- * | ARENA_ACC | ARENA_WRITE | R0_IN_AX | UNWINDS | Unused | ARENA_REG | DST_REG | INSN_LEN |
+- * +-----------+-------------+----------+---------+--------+-----------+---------+----------+
++ * +-----------+-------------+----------+---------+------------+-----------+---------+----------+
++ * | 31        | 30          | 29       | 28      | 27         |   23-16   |   15-8  |    7-0   |
++ * |           |             |          |         |            |           |         |          |
++ * | ARENA_ACC | ARENA_WRITE | R0_IN_AX | UNWINDS | R11_PUSHED | ARENA_REG | DST_REG | INSN_LEN |
++ * +-----------+-------------+----------+---------+------------+-----------+---------+----------+
++ *
++ * Bits 26-24 are unused.
+  *
+  * - INSN_LEN (8 bits): How far past the faulting insn the BPF insn ends. That is its own length
+  *                      for a single-insn access, but the distance to the end of the whole
+@@ -1907,6 +1910,7 @@ static int emit_atomic_fetch_rmw(u8 **pprog, struct bpf_insn *insn, u32 dst_reg,
+  * - UNWINDS (1 bit): The frame holds nothing at the insn, and no unwind_goto follows it. The
+  *                    handler goes to prog->aux->fault_pad, the landing pad that all such
+  *                    accesses of the function share.
++ * - R11_PUSHED (1 bit): The CMPXCHG loop pushed R11, the state of may_goto. The handler pops it.
+  *
+  * Bit layout of `data` (32-bit):
+  *
+@@ -1924,12 +1928,24 @@ static int emit_atomic_fetch_rmw(u8 **pprog, struct bpf_insn *insn, u32 dst_reg,
+ #define FIXUP_INSN_LEN_MASK	GENMASK(7, 0)
+ #define FIXUP_REG_MASK		GENMASK(15, 8)
+ #define FIXUP_ARENA_REG_MASK	GENMASK(23, 16)
++#define FIXUP_ARENA_R11_PUSHED	BIT(27)
+ #define FIXUP_ARENA_UNWINDS	BIT(28)
+ #define FIXUP_ARENA_R0_IN_AX	BIT(29)
+ #define FIXUP_ARENA_WRITE	BIT(30)
+ #define FIXUP_ARENA_ACCESS	BIT(31)
+ #define DATA_ARENA_OFFSET_MASK	GENMASK(31, 16)
+ 
++/* The access was skipped. The next may_goto reads the clock. */
++static void may_goto_clear_cnt(struct pt_regs *regs)
++{
++	struct bpf_prog *prog;
++
++	guard(rcu)();
++	prog = bpf_prog_ksym_find(regs->ip);
++	if (prog && prog->aux->may_goto_in_reg)
++		regs->r11 &= BPF_MAY_GOTO_CNT_ONE - 1;
++}
++
+ bool ex_handler_bpf(const struct exception_table_entry *x, struct pt_regs *regs)
+ {
+ 	u32 reg = FIELD_GET(FIXUP_REG_MASK, x->fixup);
+@@ -1947,6 +1963,12 @@ bool ex_handler_bpf(const struct exception_table_entry *x, struct pt_regs *regs)
+ 		addr = *(unsigned long *)((void *)regs + arena_reg) + off;
+ 		pad = bpf_arena_fault(is_write, addr, regs->ip, end,
+ 				      x->fixup & FIXUP_ARENA_UNWINDS);
++		if (x->fixup & FIXUP_ARENA_R11_PUSHED) {
++			regs->r11 = *(unsigned long *)regs->sp;
++			regs->sp += sizeof(long);
++		}
++		if (pad == end)
++			may_goto_clear_cnt(regs);
+ 	}
+ 
+ 	/*
+@@ -2233,9 +2255,9 @@ static int emit_kfunc_arg_moves(const struct btf_func_model *fm, s32 stack_base,
+ 		 * BPF_REG_AX only to pass one stack slot to another.
+ 		 */
+ 		if (src == BPF_JIT_ARG_TMP) {
+-			reg = AUX_REG;
++			reg = X86_REG_R11;
+ 		} else if (src_mem) {
+-			reg = dst == BPF_JIT_ARG_TMP ? AUX_REG :
++			reg = dst == BPF_JIT_ARG_TMP ? X86_REG_R11 :
+ 			      dst_mem ? BPF_REG_AX : x86_arg_reg[dst];
+ 			emit_ldx(&prog, BPF_DW, reg, BPF_REG_FP,
+ 				 stack_base + (src - nreg) * 8);
+@@ -2245,7 +2267,7 @@ static int emit_kfunc_arg_moves(const struct btf_func_model *fm, s32 stack_base,
+ 
+ 		/* And leave it where the argument belongs. */
+ 		if (dst == BPF_JIT_ARG_TMP)
+-			emit_mov_reg(&prog, true, AUX_REG, reg);
++			emit_mov_reg(&prog, true, X86_REG_R11, reg);
+ 		else if (dst_mem)
+ 			emit_stx(&prog, BPF_DW, BPF_REG_FP, reg,
+ 				 stack_base + (dst - nreg) * 8);
+@@ -2503,19 +2525,25 @@ static bool call_has_cancel_goto(const struct bpf_insn *call, int cnt)
+  * unwind_exit, cancel_exit: replace the return address of this frame with what
+  * @target returns for it, bpf_unwind_target() or bpf_cancel_target(). The
+  * epilogue then returns there. r0 and r2 are returned, so they are saved
+- * around the call. So is BPF_REG_ARENA_SP, when it's used.
++ * around the call. So are BPF_REG_ARENA_SP and the state of may_goto, when they're used.
+  */
+-static int emit_unwind_ret_addr(u8 **pprog, u8 *ip, bool arena_sp, void *target)
++static int emit_unwind_ret_addr(u8 **pprog, u8 *ip, const struct bpf_prog_aux *aux, void *target)
+ {
++	bool has_may_goto = aux->main_prog_aux->has_may_goto;
++	bool arena_sp = aux->arena_stack_size;
+ 	u8 *prog = *pprog, *start = prog;
+ 
+ 	EMIT2(0x50, 0x56);			/* push rax; push rsi */
+ 	if (arena_sp)
+ 		push_r9(&prog);
++	if (has_may_goto)
++		EMIT2(0x41, 0x53);		/* push r11 */
+ 	EMIT4(0x48, 0x8B, 0x7D, 0x08);		/* mov rdi, [rbp + 8] */
+ 	if (emit_rsb_call(&prog, target, ip + (prog - start)))
+ 		return -EINVAL;
+ 	EMIT4(0x48, 0x89, 0x45, 0x08);		/* mov [rbp + 8], rax */
++	if (has_may_goto)
++		EMIT2(0x41, 0x5B);		/* pop r11 */
+ 	if (arena_sp)
+ 		pop_r9(&prog);
+ 	EMIT2(0x5E, 0x58);			/* pop rsi; pop rax */
+@@ -2523,6 +2551,133 @@ static int emit_unwind_ret_addr(u8 **pprog, u8 *ip, bool arena_sp, void *target)
  	return 0;
-@@ -4260,6 +4265,30 @@ void bpf_timed_may_goto_check_time(const struct bpf_prog *prog)
- 		this_cpu_write(tmg->count, 1);
  }
  
-+/* The count in @state ran out. Bit 1 of the state is 2^22 ns. The time slice is 256 ms. */
-+u64 bpf_may_goto_slowpath(u64 state)
++/* BPF_MAY_GOTO_MOV(). @reg is dst_reg of @insn, with FP mapped to R9 on a private stack. */
++static void emit_may_goto_mov(u8 **pprog, int op, const struct bpf_insn *insn, u32 reg)
 +{
-+	u32 mask = BPF_MAY_GOTO_CNT_ONE - 1, start = state & mask, now;
++	int task_off = offsetof(struct task_struct, bpf_may_goto_state);
++	u8 *prog = *pprog;
 +
-+	if (state & BPF_MAY_GOTO_EXPIRED)
-+		return BPF_MAY_GOTO_EXPIRED;
-+	now = (ktime_get_mono_fast_ns() >> 22 << 1) & mask;
-+	if (!start)
-+		return BPF_MAY_GOTO_INIT_STATE | now;
-+	/* Both times are rounded down. The clock of another cpu can be one step behind. */
-+	if (((now - start + 2) & mask) < (((NSEC_PER_SEC / 4) >> 22) + 3) << 1)
-+		return BPF_MAY_GOTO_INIT_STATE | start;
-+	bpf_prog_report_may_goto_violation();
-+	return BPF_MAY_GOTO_EXPIRED;
++	if (reg == BPF_REG_AX)
++		reg = X86_REG_R11;
++	if (op != BPF_MAY_GOTO_READ && op != BPF_MAY_GOTO_INIT) {
++		/* mov r10, gs:[current_task] */
++		if (IS_ENABLED(CONFIG_SMP))
++			EMIT1(0x65);
++		EMIT4_off32(0x4C, 0x8B, 0x14, 0x25, (u32)(unsigned long)&current_task);
++	}
++	switch (op) {
++	case BPF_MAY_GOTO_READ:
++		emit_mov_reg(&prog, true, reg, X86_REG_R11);
++		break;
++	case BPF_MAY_GOTO_INIT:
++		emit_mov_imm64(&prog, reg, BPF_MAY_GOTO_INIT_STATE >> 32,
++			       (u32)BPF_MAY_GOTO_INIT_STATE);
++		break;
++	case BPF_MAY_GOTO_FILL:
++		emit_ldx(&prog, BPF_DW, reg, BPF_REG_AX, task_off);
++		break;
++	case BPF_MAY_GOTO_SPILL:
++	case BPF_MAY_GOTO_SPILL_CALL:
++		emit_stx(&prog, BPF_DW, BPF_REG_AX, reg, task_off);
++		break;
++	case BPF_MAY_GOTO_SAVE:
++		emit_ldx(&prog, BPF_DW, BPF_REG_AX, BPF_REG_AX, task_off);
++		emit_stx(&prog, BPF_DW, reg, BPF_REG_AX, insn->imm);
++		break;
++	case BPF_MAY_GOTO_RESTORE:
++		/* push qword ptr [reg + imm]; pop qword ptr [r10 + task_off] */
++		EMIT2(add_1mod(0x40, reg), 0xFF);
++		emit_insn_suffix(&prog, reg, BPF_REG_2 /* FF /6 is push */, insn->imm);
++		EMIT3_off32(0x41, 0x8F, 0x82, task_off);
++		break;
++	}
++	*pprog = prog;
 +}
 +
-+/* A report is too slow for BPF_MAX_TIMED_LOOPS trips. The next may_goto reads the clock. */
-+void bpf_may_goto_clear_cnt(const struct bpf_prog *prog)
++static bool call_needs_may_goto_fill(const struct bpf_prog *prog, const struct bpf_insn *call)
 +{
-+	if (prog->aux->main_prog_aux->has_may_goto)
-+		current->bpf_may_goto_state &= BPF_MAY_GOTO_CNT_ONE - 1;
++	return call > prog->insnsi && insn_is_may_goto_mov(call - 1) &&
++	       call[-1].off == BPF_MAY_GOTO_SPILL_CALL;
 +}
 +
- /* for configs without MMU or 32-bit */
- __weak const struct bpf_map_ops arena_map_ops;
- __weak u64 bpf_arena_get_user_vm_start(struct bpf_arena *arena)
-diff --git a/kernel/bpf/disasm.c b/kernel/bpf/disasm.c
-index 8426c6c04610..ffde0a46841d 100644
---- a/kernel/bpf/disasm.c
-+++ b/kernel/bpf/disasm.c
-@@ -12,6 +12,8 @@
- #define BPF_ATOMIC_LOCAL 0x1000
- #define BPF_CANCEL_GOTO 2
- #define BPF_CANCEL_EXIT 2
-+#define BPF_MAY_GOTO_READ (-8)
-+#define BPF_MAY_GOTO_RESTORE (-2)
- 
- #define __BPF_FUNC_STR_FN(x) [BPF_FUNC_ ## x] = __stringify(bpf_ ## x)
- static const char * const func_id_str[] = {
-@@ -230,6 +232,15 @@ void print_bpf_insn(const struct bpf_insn_cbs *cbs,
- 		} else if (is_mov_percpu_addr(insn)) {
- 			verbose(cbs->private_data, "(%02x) r%d = &(void __percpu *)(r%d)",
- 				insn->code, insn->dst_reg, insn->src_reg);
-+		} else if (insn->code == (BPF_ALU64 | BPF_MOV | BPF_X) &&
-+			   insn->off >= BPF_MAY_GOTO_READ && insn->off <= BPF_MAY_GOTO_RESTORE) {
-+			static const char * const op[] = {
-+				"read", "init", "fill", "spill", "spill_call", "save", "restore"
-+			};
-+
-+			verbose(cbs->private_data, "(%02x) may_goto_%s r%d%+d",
-+				insn->code, op[insn->off - BPF_MAY_GOTO_READ], insn->dst_reg,
-+				insn->imm);
- 		} else if (BPF_SRC(insn->code) == BPF_X) {
- 			verbose(cbs->private_data, "(%02x) %c%d %s %s%c%d",
- 				insn->code, class == BPF_ALU ? 'w' : 'r',
-@@ -402,6 +413,10 @@ void print_bpf_insn(const struct bpf_insn_cbs *cbs,
- 			   insn->src_reg == BPF_MAY_GOTO) {
- 			verbose(cbs->private_data, "(%02x) may_goto pc%+d",
- 				insn->code, insn->off);
-+		} else if (insn->code == (BPF_JMP32 | BPF_JCOND) &&
-+			   insn->src_reg == BPF_MAY_GOTO) {
-+			verbose(cbs->private_data, "(%02x) may_goto pc%+d",
-+				insn->code, insn->imm);
- 		} else if (insn->code == (BPF_JMP | BPF_JCOND) &&
- 			   insn->src_reg == BPF_UNWIND_GOTO) {
- 			verbose(cbs->private_data, "(%02x) unwind_goto pc%+d",
-diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-index f8c70dd90bfb..f60a300c6a9b 100644
---- a/kernel/bpf/fixups.c
-+++ b/kernel/bpf/fixups.c
-@@ -2309,6 +2309,7 @@ static int jit_subprogs(struct bpf_verifier_env *env)
- 
- 		func[i]->aux->name[0] = 'F';
- 		func[i]->aux->stack_depth = env->subprog_info[i].stack_depth;
-+		func[i]->aux->may_goto_in_reg = env->subprog_info[i].may_goto_in_reg;
- 		if (env->subprog_info[i].priv_stack_mode == PRIV_STACK_ADAPTIVE)
- 			func[i]->aux->jits_use_priv_stack = true;
- 
-@@ -2725,6 +2726,203 @@ static int may_goto_expand_timed(struct bpf_insn *insn_buf, int *jmp,
- 	return cnt;
- }
- 
-+/* Only bpf_loop() or bpf_for_each_map_elem() call it. Their loop ends when it returns 1. */
-+static bool is_loop_cb_only(const struct bpf_subprog_info *sub)
++/* After a call the state is in the task, in the frame at @off, or the callee returned it in R11 */
++static void emit_fill_after_call(u8 **pprog, const struct bpf_prog *bpf_prog,
++				 const struct bpf_insn *call, int off)
 +{
-+	return !sub->main && sub->is_loop_cb && !sub->is_called && !sub->is_other_cb &&
-+	       !sub->is_async_cb;
++	if (call_needs_may_goto_fill(bpf_prog, call))
++		emit_may_goto_mov(pprog, BPF_MAY_GOTO_FILL, call - 1, BPF_REG_AX);
++	else if (off)
++		emit_ldx(pprog, BPF_DW, X86_REG_R11, BPF_REG_FP, off);
 +}
 +
-+/* Each bpf_loop() that calls it was inlined, so the calls are direct */
-+static bool is_inlined_loop_cb(const struct bpf_subprog_info *sub)
++/* In a prog with may_goto the code of @insn leaves R11 alone, or restores it itself */
++static bool insn_preserves_r11(const struct bpf_prog *prog, const struct bpf_insn *insn)
 +{
-+	return sub->is_loop_cb && !sub->called_by_kernel && !sub->is_async_cb;
-+}
++	u8 mode = BPF_MODE(insn->code);
 +
-+/* callx or a helper can call it. A call of an async callback is an invocation of its own. */
-+static bool is_indirect_callee(const struct bpf_subprog_info *sub)
-+{
-+	return sub->addr_taken && (!is_inlined_loop_cb(sub) || sub->via_callx) &&
-+	       (!sub->is_async_cb || sub->via_callx || sub->is_loop_cb || sub->is_other_cb);
-+}
-+
-+/* Marks of the call graph of bpf_insert_may_goto_spills() */
-+enum {
-+	MAY_GOTO_MOD		= BIT(0), /* it or a callee writes the state */
-+	MAY_GOTO_REF		= BIT(1), /* it or a callee tests BPF_MAY_GOTO_EXPIRED at entry */
-+	MAY_GOTO_MOD_REF	= MAY_GOTO_MOD | MAY_GOTO_REF,
-+	MAY_GOTO_SPILLS		= BIT(2), /* it or a callee spills the state to the task */
-+	MAY_GOTO_ARG_IN_TASK	= BIT(3), /* the state is passed and returned in the task */
-+};
-+
-+/* What the callee of insn @i does to the state in current->bpf_may_goto_state */
-+static u16 task_slot_mod_ref(struct bpf_verifier_env *env, struct bpf_call_graph *cg, int i)
-+{
-+	const struct bpf_insn_aux_data *aux = &env->insn_aux_data[i];
-+	struct bpf_insn *insn = &env->prog->insnsi[i];
-+	u16 callee = 0;
-+
-+	if (aux->may_dump_stack)
-+		return MAY_GOTO_MOD;
-+	if (bpf_pseudo_call(insn))
-+		callee = cg->marks[insn_callee(env, i)];
-+	else if (bpf_is_callx(insn) || aux->calls_sync_cb)
-+		callee = cg->marks[env->subprog_cnt];
-+	return callee & MAY_GOTO_ARG_IN_TASK ? callee & MAY_GOTO_MOD_REF : 0;
++	switch (BPF_CLASS(insn->code)) {
++	case BPF_ALU:
++	case BPF_ALU64:
++		switch (BPF_OP(insn->code)) {
++		case BPF_ADD:
++		case BPF_SUB:
++		case BPF_AND:
++		case BPF_OR:
++		case BPF_XOR:
++		case BPF_NEG:
++		case BPF_MOV:
++		case BPF_END:
++			return true;
++		case BPF_MUL:
++			return !bpf_insn_is_hmul(insn);
++		case BPF_DIV:
++		case BPF_MOD:
++			return BPF_SRC(insn->code) == BPF_X &&
++			       insn->src_reg != BPF_REG_0 && insn->src_reg != BPF_REG_3;
++		case BPF_LSH:
++		case BPF_RSH:
++		case BPF_ARSH:
++			return BPF_SRC(insn->code) == BPF_K || boot_cpu_has(X86_FEATURE_BMI2);
++		}
++		return false;
++	case BPF_LD:
++		return mode == BPF_IMM;
++	case BPF_LDX:
++		return mode == BPF_MEM || mode == BPF_PROBE_MEM || mode == BPF_PROBE_MEM32 ||
++		       mode == BPF_MEMSX || mode == BPF_PROBE_MEMSX || mode == BPF_PROBE_MEM32SX;
++	case BPF_ST:
++		return mode == BPF_MEM || mode == BPF_PROBE_MEM32 || mode == BPF_NOSPEC;
++	case BPF_STX:
++		return mode == BPF_MEM || mode == BPF_PROBE_MEM32 || mode == BPF_PROBE_ATOMIC ||
++		       (mode == BPF_ATOMIC && !is_atomic_fetch_op(insn));
++	}
++	if (insn->code != (BPF_JMP | BPF_CALL) || call_needs_may_goto_fill(prog, insn))
++		return true;
++	/* The target of a tail call returns for the subprog. It is a prog of its own. */
++	return insn->src_reg == BPF_PSEUDO_CALL && !prog->aux->tail_call_reachable;
 +}
 +
 +/*
-+ * Build the call graph and find the functions that modify or read the state. The last node stands
-+ * for indirect calls: callx and helpers call it, it calls each subprog whose address is taken.
++ * Emit the slow path of may_goto into @code, which runs at @ip. @next_ip is the insn after
++ * may_goto. The caller adds the jump to the target of may_goto.
 + */
-+static int mark_may_goto_mod_ref(struct bpf_verifier_env *env, struct bpf_call_graph *cg)
++static int emit_may_goto_slowpath(u8 *code, u8 *ip, u8 *next_ip)
 +{
-+	struct bpf_subprog_info *si = env->subprog_info;
-+	int i, s, indirect = env->subprog_cnt, err = 0;
++	u8 *prog = code;
 +
-+	for (s = 0; s < env->subprog_cnt; s++) {
-+		cg->marks[s] = is_loop_cb_only(&si[s]) ? MAY_GOTO_REF : 0;
-+		/* a direct call passes the state in the register: MOD keeps it there */
-+		if (cg->marks[s] && is_inlined_loop_cb(&si[s]))
-+			cg->marks[s] |= MAY_GOTO_MOD;
-+		for (i = si[s].start; i < si[s + 1].start; i++) {
-+			const struct bpf_insn_aux_data *aux = &env->insn_aux_data[i];
-+			struct bpf_insn *insn = &env->prog->insnsi[i];
++	EMIT3(0x4C, 0x8D, 0x15);			/* lea r10, [next_ip] */
++	EMIT(next_ip - (ip + (prog - code) + 4), 4);
++	if (emit_rsb_call(&prog, arch_bpf_timed_may_goto, ip + (prog - code)))
++		return -EINVAL;
++	EMIT4(0x41, 0xF6, 0xC2, BPF_MAY_GOTO_EXPIRED);	/* test r10b, 1 */
++	EMIT2(0x0F, X86_JE + 0x10);			/* je next_ip */
++	EMIT(next_ip - (ip + (prog - code) + 4), 4);
++	return prog - code;
++}
 +
-+			if (verifier_bug_if((aux->calls_sync_cb || aux->may_dump_stack) &&
-+					    !is_call(insn), env, "insn %d is no call", i))
-+				return -EFAULT;
-+			if (bpf_pseudo_call(insn))
-+				err = bpf_call_graph_add(cg, s, insn_callee(env, i));
-+			else if (bpf_is_callx(insn) || aux->calls_sync_cb)
-+				err = bpf_call_graph_add(cg, s, indirect);
-+			if (err)
-+				return err;
-+			/* A report clears the count. So does a fault in arena that is skipped. */
-+			if (insn_is_jit_may_goto(insn) || aux->may_dump_stack ||
-+			    (is_arena_access(insn) && !aux->fault_unwinds &&
-+			     !bpf_is_unwind_goto(insn + 1)))
-+				cg->marks[s] |= MAY_GOTO_MOD;
++/* R11 as a temporary. The JIT fails if insn_preserves_r11() is true for the insn. */
++#define AUX_REG ({ r11_used = true; X86_REG_R11; })
++
+ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *addrs, u8 *image,
+ 		  u8 *rw_image, int oldproglen, struct jit_context *ctx, bool jmp_padding)
+ {
+@@ -2540,6 +2695,11 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 	int ilen, moved, proglen = 0;
+ 	u8 *ip, *prog = temp;
+ 	u32 stack_depth;
++	/* R11 has the state of may_goto, so R10 is the temporary where one is enough */
++	bool has_may_goto = bpf_prog->aux->main_prog_aux->has_may_goto, r11_used;
++	u32 tmp = has_may_goto ? BPF_REG_AX : X86_REG_R11;
++	/* the spill slot of R11. spill_off is 0 when the insn needs no spill. */
++	int r11_off = 0, spill_off;
+ 	int callee_saved_size;
+ 	s32 outgoing_arg_base;
+ 	/* the program uses BPF_REG_ARENA_SP, which is R9 */
+@@ -2548,7 +2708,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 	bool arena_sp_save = arena_sp && calls_clobber_arena_sp(bpf_prog);
+ 	s32 arena_sp_off = 0;
+ 	/* the bytes emitted after the native call of the last call insn */
+-	u8 after_call[16], *ret_addr;
++	u8 after_call[sizeof_field(struct jit_landing, code)], *ret_addr;
+ 	/* how many of them the landing of unwind_goto repeats, and that of cancel_goto */
+ 	int after_call_len = 0, after_call_cancel_len = 0;
+ 	/* the number of landings in this pass, and their size in bytes so far */
+@@ -2563,6 +2723,19 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 		stack_depth = 0;
+ 	}
+ 
++	/*
++	 * A function with the state in R11 spills it around the insns that clobber it.
++	 * Other subprogs save it once, for their callers. A main prog need not preserve it.
++	 */
++	if (bpf_prog->aux->may_goto_in_reg || (has_may_goto && bpf_is_subprog(bpf_prog))) {
++		for (i = 0; i < insn_cnt && insn_preserves_r11(bpf_prog, insn + i); i++)
++			;
++		if (i < insn_cnt) {
++			stack_depth = round_up(stack_depth, 8) + 8;
++			r11_off = -stack_depth;
 +		}
 +	}
-+	for (s = 0; s < env->subprog_cnt && !err; s++)
-+		if (is_indirect_callee(&si[s]))
-+			err = bpf_call_graph_add(cg, indirect, s);
-+	if (err)
-+		return err;
-+	bpf_call_graph_sort(cg, 0);
-+	bpf_call_graph_mark_callers(cg, MAY_GOTO_MOD_REF, 0);
-+	return 0;
-+}
 +
-+/* Pick the calling convention of each function, and find the callers that have to spill for it */
-+static void mark_may_goto_call_conv(struct bpf_verifier_env *env, struct bpf_call_graph *cg)
-+{
-+	struct bpf_subprog_info *si = env->subprog_info;
-+	int i, s, indirect = env->subprog_cnt;
-+	bool tail_call_reachable = false;
-+
-+	/* The target of a tail call need not preserve the register */
-+	for (s = 0; s < env->subprog_cnt; s++)
-+		tail_call_reachable |= si[s].tail_call_reachable;
-+	/* All targets of indirect calls have one convention */
-+	for (s = 0; s < env->subprog_cnt; s++)
-+		if (tail_call_reachable ||
-+		    (is_indirect_callee(&si[s]) && si[s].is_cb && !is_inlined_loop_cb(&si[s]) &&
-+		     cg->marks[s] & MAY_GOTO_MOD_REF))
-+			cg->marks[indirect] |= MAY_GOTO_ARG_IN_TASK;
-+	for (s = 0; s < env->subprog_cnt; s++)
-+		if (tail_call_reachable || (si[s].is_cb && !is_inlined_loop_cb(&si[s])) ||
-+		    (is_indirect_callee(&si[s]) && cg->marks[indirect] & MAY_GOTO_ARG_IN_TASK))
-+			cg->marks[s] |= MAY_GOTO_ARG_IN_TASK;
-+	for (s = 0; s < env->subprog_cnt; s++)
-+		for (i = si[s].start; i < si[s + 1].start; i++)
-+			if (task_slot_mod_ref(env, cg, i))
-+				cg->marks[s] |= MAY_GOTO_SPILLS;
-+	bpf_call_graph_mark_callers(cg, MAY_GOTO_SPILLS, 0);
-+}
-+
-+static int insert_subprog_may_goto_spills(struct bpf_verifier_env *env,
-+					  struct bpf_call_graph *cg, int s)
-+{
-+	struct bpf_subprog_info *sub = &env->subprog_info[s];
-+	struct bpf_insn prologue[6], epilogue = {}, patch[2];
-+	u16 marks = cg->marks[s], callee;
-+	int i, cnt = 0, err;
-+
-+	/* a callback that only tests BPF_MAY_GOTO_EXPIRED reads it from the task */
-+	sub->may_goto_in_reg = sub->main || marks & (MAY_GOTO_MOD | MAY_GOTO_SPILLS);
-+
-+	if (sub->main && marks & MAY_GOTO_SPILLS) {
-+		sub->stack_depth = round_up(sub->stack_depth, 8) + 8;
-+		prologue[cnt++] = BPF_MAY_GOTO_SAVE_INSN(-sub->stack_depth);
-+		epilogue = BPF_MAY_GOTO_RESTORE_INSN(-sub->stack_depth);
-+	}
-+	if (sub->main) {
-+		prologue[cnt++] = BPF_MAY_GOTO_MOV(INIT, BPF_REG_AX);
-+	} else if (sub->may_goto_in_reg && marks & MAY_GOTO_ARG_IN_TASK) {
-+		prologue[cnt++] = BPF_MAY_GOTO_MOV(FILL, BPF_REG_AX);
-+		epilogue = BPF_MAY_GOTO_MOV(SPILL, BPF_REG_AX);
-+	}
-+	/* The time is up: return 1, see the same check in bpf_do_misc_fixups() */
-+	if (is_loop_cb_only(sub)) {
-+		prologue[cnt++] = sub->may_goto_in_reg ? BPF_MAY_GOTO_MOV(READ, BPF_REG_0) :
-+							 BPF_MAY_GOTO_MOV(FILL, BPF_REG_0);
-+		prologue[cnt++] = BPF_ALU64_IMM(BPF_AND, BPF_REG_0, BPF_MAY_GOTO_EXPIRED);
-+		prologue[cnt++] = BPF_JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 1);
-+		prologue[cnt++] = BPF_EXIT_INSN();
-+	}
-+	/* jumps to the first insn of the subprog skip the prologue */
-+	err = cnt ? bpf_patch_list_insert(env, sub->start, prologue, cnt) : 0;
-+
-+	for (i = sub->start; i < sub[1].start && !err; i++) {
-+		patch[1] = env->prog->insnsi[i];
-+		callee = sub->may_goto_in_reg ? task_slot_mod_ref(env, cg, i) : 0;
-+		if (callee & MAY_GOTO_MOD)
-+			patch[0] = BPF_MAY_GOTO_MOV(SPILL_CALL, BPF_REG_AX);
-+		else if (callee)
-+			patch[0] = BPF_MAY_GOTO_MOV(SPILL, BPF_REG_AX);
-+		else if (epilogue.code && (patch[1].code == (BPF_JMP | BPF_EXIT) ||
-+					   patch[1].code == (BPF_JMP | BPF_TAIL_CALL)))
-+			patch[0] = epilogue;
-+		else
-+			continue;
-+		err = PTR_ERR_OR_ZERO(bpf_patch_list_add(env, i, patch, 2));
-+	}
-+	return err;
-+}
-+
-+/*
-+ * The state of may_goto is a hidden argument and return value of BPF functions, in a cpu register.
-+ * Helpers and kfuncs don't pass it to their callbacks, so it goes through a slot in the task:
-+ *
-+ *   main: save; init                          cb: fill
-+ *         spill                                   may_goto
-+ *         call bpf_for_each_map_elem(cb)          spill
-+ *         fill                                    exit
-+ *         restore; exit
-+ *
-+ * The main prog saves and restores the slot, so invocations nest. A call gets no spill when the
-+ * callee doesn't touch the state, and no fill when the callee doesn't modify it.
-+ */
-+static int bpf_insert_may_goto_spills(struct bpf_verifier_env *env)
-+{
-+	struct bpf_call_graph cg;
-+	int s, err;
-+
-+	err = bpf_call_graph_init(&cg, env->subprog_cnt + 1) ?: mark_may_goto_mod_ref(env, &cg);
-+	if (err)
-+		goto out;
-+	mark_may_goto_call_conv(env, &cg);
-+	for (s = 0; s < env->subprog_cnt && !err; s++)
-+		if (cg.marks[s] & MAY_GOTO_MOD_REF)
-+			err = insert_subprog_may_goto_spills(env, &cg, s);
-+	env->prog->aux->may_goto_in_reg = env->subprog_info[0].may_goto_in_reg;
-+out:
-+	bpf_call_graph_free(&cg);
-+	return err;
-+}
-+
- #ifdef CONFIG_64BIT
- struct bpf_div_magic {
- 	u64 m;		/* multiplier, sign extended for signed division */
-@@ -2931,9 +3129,13 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 	u16 stack_depth_extra = 0;
- 	/* arch_bpf_timed_may_goto() takes and returns AX in a cpu register: for JITs only */
- 	bool timed_may_goto = prog->jit_requested && bpf_jit_supports_timed_may_goto();
-+	bool may_goto_insn = timed_may_goto && bpf_jit_supports_may_goto_insn();
- 	struct bpf_timed_may_goto __percpu *tmg = NULL;
+ 	/*
+ 	 * Follow x86-64 calling convention for both BPF-to-BPF and
+ 	 * kfunc calls:
+@@ -2656,6 +2829,9 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 	if (priv_frame_ptr)
+ 		emit_priv_frame_ptr(&prog, priv_frame_ptr);
  
- 	for (i = 0; i < insn_cnt;) {
-+		env->insn_aux_data[i].calls_sync_cb = bpf_is_sync_callback_calling_insn(insn);
-+		env->insn_aux_data[i].may_dump_stack = bpf_kfunc_may_dump_stack(insn);
++	if (r11_off && !bpf_prog->aux->may_goto_in_reg)
++		emit_stx(&prog, BPF_DW, BPF_REG_FP, X86_REG_R11, r11_off);
 +
- 		if (is_addr_space_cast32(env->prog, insn)) {
- 			/* convert to 32-bit mov that clears upper 32-bit */
- 			insn->code = BPF_ALU | BPF_MOV | BPF_X;
-@@ -3164,7 +3366,12 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			goto next_insn;
- 		}
+ 	ilen = prog - temp;
+ 	if (rw_image)
+ 		memcpy(rw_image + proglen, temp, ilen);
+@@ -2678,7 +2854,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 		u8 *func;
+ 		int nops;
+ 		u32 jmp_op = BPF_OP(insn->code);
+-		u32 fault_unwinds;
++		u32 fixup_flags;
+ 		s32 cmp_imm;
  
--		if (bpf_is_may_goto_insn(insn) && timed_may_goto) {
-+		if (bpf_is_may_goto_insn(insn) && may_goto_insn) {
-+			*insn = BPF_RAW_INSN(BPF_JMP32 | BPF_JCOND, 0, BPF_MAY_GOTO, 0, insn->off);
-+			prog->jit_required = 1;
-+			prog->aux->has_may_goto = true;
-+			goto next_insn;
-+		} else if (bpf_is_may_goto_insn(insn) && timed_may_goto) {
- 			u16 live = env->insn_aux_data[i].live_regs_before;
- 			int reg, jmp, save_off = 0, to = i + insn->off + 1;
+ 		if (priv_frame_ptr) {
+@@ -2692,13 +2868,20 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 		if (bpf_insn_is_indirect_target(env, bpf_prog, i - 1))
+ 			EMIT_ENDBR();
  
-@@ -3247,6 +3454,9 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			goto next_insn;
- 		/* imm is not the id of a helper */
- 		if (!insn->src_reg && insn->off == BPF_KERNEL_CALL) {
-+			/* a main prog exits when it gets no stack, a callback returns to its loop */
-+			env->insn_aux_data[i].may_dump_stack = !subprogs[cur_subprog].main &&
-+				insn->imm == BPF_CALL_IMM(bpf_arena_stack_get);
- 			insn->off = 0;
- 			goto next_insn;
- 		}
-@@ -3738,14 +3948,16 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 		return ret;
- 	prog = env->prog;
- 
-+	ret = prog->aux->has_may_goto ? bpf_insert_may_goto_spills(env) : 0;
-+	if (ret)
-+		return ret;
++		r11_used = false;
++		spill_off = 0;
++		if (bpf_prog->aux->may_goto_in_reg && !insn_preserves_r11(bpf_prog, insn))
++			spill_off = r11_off;
++		if (spill_off)
++			emit_stx(&prog, BPF_DW, BPF_REG_FP, X86_REG_R11, spill_off);
 +
- 	env->prog->aux->stack_depth = subprogs[0].stack_depth;
- 	for (i = 0; i < env->subprog_cnt; i++) {
- 		int stack_slots = subprogs[i].stack_extra / 8;
- 		/* an invocation begins, see bpf_timed_may_goto_save() for async callbacks */
- 		bool main_prog = tmg && subprogs[i].main;
--		/* only a helper calls it, in a loop that ends when it returns 1 */
--		bool loop_cb = tmg && i && subprogs[i].is_loop_cb && !subprogs[i].is_called &&
--			       !subprogs[i].is_other_cb && !subprogs[i].is_async_cb;
-+		bool loop_cb = tmg && is_loop_cb_only(&subprogs[i]);
+ 		ip = image + addrs[i - 1] + (prog - temp);
+ 		insn_idx = i - 1 + bpf_prog->aux->subprog_start;
+ 		accesses_stack_only =
+ 			env ? !env->insn_aux_data[insn_idx].non_stack_access :
+ 			      false;
+-		fault_unwinds = bpf_insn_fault_unwinds(env, bpf_prog, i - 1) ?
+-				FIXUP_ARENA_UNWINDS : 0;
++		fixup_flags = bpf_insn_fault_unwinds(env, bpf_prog, i - 1) ?
++			      FIXUP_ARENA_UNWINDS : 0;
  
- 		if (timed_may_goto ? !main_prog && !loop_cb : !stack_slots)
- 			continue;
-@@ -4003,6 +4215,9 @@ int bpf_optimize_bpf_loop(struct bpf_verifier_env *env)
- 					      inline_state->callback_subprogno);
+ 		switch (insn->code) {
+ 			/* ALU */
+@@ -2720,16 +2903,16 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 			if (insn_is_cast_user(insn)) {
+ 				/* mov dst_reg32, src_reg32 to zero extend the low half */
+ 				emit_mov_reg(&prog, false, dst_reg, src_reg);
+-				/* mov r11, the high half of user_vm_start; or r11, dst_reg */
+-				emit_mov_imm64(&prog, AUX_REG, user_vm_start >> 32, 0);
+-				emit_alu_reg(&prog, BPF_OR, AUX_REG, dst_reg, true);
++				/* mov tmp, the high half of user_vm_start; or tmp, dst_reg */
++				emit_mov_imm64(&prog, tmp, user_vm_start >> 32, 0);
++				emit_alu_reg(&prog, BPF_OR, tmp, dst_reg, true);
+ 				/* test dst_reg32, dst_reg32; a NULL pointer stays NULL */
+ 				maybe_emit_mod(&prog, dst_reg, dst_reg, false);
+ 				EMIT2(0x85, add_2reg(0xC0, dst_reg, dst_reg));
+-				/* cmovne dst_reg, r11 */
++				/* cmovne dst_reg, tmp */
+ 				/* WARNING: Intel swapped src/dst register encoding in CMOVcc !!! */
+-				maybe_emit_mod(&prog, AUX_REG, dst_reg, true);
+-				EMIT3(0x0F, 0x45, add_2reg(0xC0, AUX_REG, dst_reg));
++				maybe_emit_mod(&prog, tmp, dst_reg, true);
++				EMIT3(0x0F, 0x45, add_2reg(0xC0, tmp, dst_reg));
+ 				break;
+ 			} else if (insn_is_mov_percpu_addr(insn)) {
+ 				/* mov <dst>, <src> (if necessary) */
+@@ -2741,6 +2924,9 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 				EMIT((u32)(unsigned long)&this_cpu_off, 4);
+ #endif
+ 				break;
++			} else if (insn_is_may_goto_mov(insn)) {
++				emit_may_goto_mov(&prog, insn->off, insn, dst_reg);
++				break;
+ 			}
+ 			fallthrough;
+ 		case BPF_ALU | BPF_MOV | BPF_X:
+@@ -3194,7 +3380,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 							 image + proglen + (start_of_ldx - temp),
+ 							 prog - start_of_ldx, fixup_reg, arena_reg,
+ 							 (is_write ? FIXUP_ARENA_WRITE : 0) |
+-							 fault_unwinds, insn->off);
++							 fixup_flags, insn->off);
+ 				if (err)
+ 					return err;
+ 			}
+@@ -3250,18 +3436,18 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 				u8 *end_of_jmp;
+ 
+ 				/*
+-				 * lea r11, [src_reg + insn->off - VSYSCALL_ADDR]
++				 * lea tmp, [src_reg + insn->off - VSYSCALL_ADDR]
+ 				 *
+ 				 * VSYSCALL_ADDR is a small negative number, so the
+ 				 * whole offset fits into the 32-bit displacement.
+ 				 */
+ 				BUILD_BUG_ON((long)(s32)VSYSCALL_ADDR != (long)VSYSCALL_ADDR);
+-				EMIT2(add_2mod(0x48, src_reg, AUX_REG), 0x8D);
+-				emit_insn_suffix(&prog, src_reg, AUX_REG,
++				EMIT2(add_2mod(0x48, src_reg, tmp), 0x8D);
++				emit_insn_suffix(&prog, src_reg, tmp,
+ 						 insn->off - (s32)VSYSCALL_ADDR);
+ 
+-				/* shr r11, fls64(limit) */
+-				emit_shift_imm(&prog, BPF_RSH, AUX_REG, fls64(limit), true);
++				/* shr tmp, fls64(limit) */
++				emit_shift_imm(&prog, BPF_RSH, tmp, fls64(limit), true);
+ 
+ 				/* if not zero, goto load */
+ 				EMIT2(X86_JNE, 0);
+@@ -3371,7 +3557,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 			}
+ 			if (is_atomic_fetch) {
+ 				err = emit_atomic_fetch_rmw(&prog, insn, real_dst_reg,
+-							    real_src_reg, -1, NULL);
++							    real_src_reg, AUX_REG, -1, NULL);
+ 				if (err)
+ 					return err;
+ 				break;
+@@ -3409,10 +3595,17 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 				if (dst_reg == BPF_REG_0)
+ 					real_dst_reg = BPF_REG_AX;
+ 
++				if (has_may_goto) {
++					EMIT2(0x41, 0x53); /* push r11 */
++					fixup_flags |= FIXUP_ARENA_R11_PUSHED;
++				}
+ 				err = emit_atomic_fetch_rmw(&prog, insn, real_dst_reg,
+-							    real_src_reg, X86_REG_R12, fault);
++							    real_src_reg, X86_REG_R11,
++							    X86_REG_R12, fault);
+ 				if (err)
+ 					return err;
++				if (has_may_goto)
++					EMIT2(0x41, 0x5B); /* pop r11 */
+ 
+ 				/*
+ 				 * The page may be unmapped between the load and the
+@@ -3428,7 +3621,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 								 prog - fault[j],
+ 								 reg2pt_regs[real_src_reg],
+ 								 reg2pt_regs[real_dst_reg],
+-								 FIXUP_ARENA_WRITE | fault_unwinds |
++								 FIXUP_ARENA_WRITE | fixup_flags |
+ 								 FIXUP_ARENA_R0_IN_AX, insn->off);
+ 					if (err)
+ 						return err;
+@@ -3436,7 +3629,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 				break;
+ 			}
+ 			if (!bpf_atomic_is_load_store(insn))
+-				emit_arena_align_check(&prog, insn, dst_reg);
++				emit_arena_align_check(&prog, insn, dst_reg, tmp);
+ 			start_of_ldx = prog;
+ 
+ 			if (bpf_atomic_is_load_store(insn))
+@@ -3445,7 +3638,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 							      src_reg, X86_REG_R12, insn->off);
+ 			else
+ 				err = emit_atomic_rmw_index(&prog, insn->imm, BPF_SIZE(insn->code),
+-							    AUX_REG, src_reg, X86_REG_R12,
++							    tmp, src_reg, X86_REG_R12,
+ 							    insn->off);
  			if (err)
  				return err;
-+		} else if (is_bpf_loop_call(insn)) {
-+			/* push_callback_call() skips a call while it is fit for inlining */
-+			subprogs[inline_state->callback_subprogno].called_by_kernel = true;
- 		}
+@@ -3522,6 +3715,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 				emit_sub_rsp(&prog, 8);
+ 			if (arena_sp && call_clobbers_arena_sp(insn))
+ 				emit_ldx(&prog, BPF_DW, BPF_REG_ARENA_SP, BPF_REG_FP, arena_sp_off);
++			emit_fill_after_call(&prog, bpf_prog, insn, spill_off);
+ 			/*
+ 			 * The landing of cancel_goto ends here: after cancel_exit RDX
+ 			 * is not the second half of what the kfunc returned.
+@@ -3560,11 +3754,12 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 			ret_addr = prog;
+ 			if (priv_frame_ptr)
+ 				pop_r9(&prog);
++			emit_fill_after_call(&prog, bpf_prog, insn, spill_off);
+ 			after_call_len = after_call_cancel_len = prog - ret_addr;
+ 			memcpy(after_call, ret_addr, after_call_len);
+ 			break;
  
- 		if (subprogs[cur_subprog + 1].start == i + 1) {
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index 5054fbf25e6b..dc99c35a3eb4 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -1241,10 +1241,13 @@ static void bpf_run_async_cb(struct bpf_prog *prog, bpf_callback_t callback_fn,
- {
- 	struct bpf_run_ctx run_ctx, *old_ctx;
- 	struct bpf_timed_may_goto saved;
-+	u64 old_state = READ_ONCE(current->bpf_may_goto_state);
+-			/* unwind_goto, cancel_goto. The verifier expanded may_goto. */
++			/* may_goto, unwind_goto, cancel_goto */
+ 		case BPF_JMP | BPF_JCOND:
+ 		case BPF_JMP32 | BPF_JCOND: {
+ 			bool cancel_goto = bpf_is_cancel_goto(insn);
+@@ -3577,6 +3772,25 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 			int len = cancel_goto ? after_call_cancel_len : after_call_len;
+ 			struct jit_landing *landing;
  
- 	old_ctx = bpf_set_run_ctx_prog(&run_ctx, BPF_PROG_ASYNC_CB);
- 	bpf_timed_may_goto_save(prog, &saved);
-+	WRITE_ONCE(current->bpf_may_goto_state, BPF_MAY_GOTO_INIT_STATE);
- 	callback_fn((u64)(long)map, (u64)(long)key, (u64)(long)value, 0, 0);
-+	WRITE_ONCE(current->bpf_may_goto_state, old_state);
- 	bpf_timed_may_goto_restore(prog, &saved);
- 	bpf_reset_run_ctx(old_ctx);
- }
-diff --git a/kernel/bpf/rqspinlock.c b/kernel/bpf/rqspinlock.c
-index 14d379833589..4f23f0ded7b4 100644
---- a/kernel/bpf/rqspinlock.c
-+++ b/kernel/bpf/rqspinlock.c
-@@ -16,6 +16,7 @@
- #include <linux/smp.h>
- #include <linux/bug.h>
- #include <linux/bpf.h>
-+#include <linux/filter.h>
- #include <linux/err.h>
- #include <linux/cpumask.h>
- #include <linux/percpu.h>
-@@ -680,6 +681,7 @@ static void bpf_prog_report_rqspinlock_violation(const char *str, void *lock, bo
- 			bpf_stream_printk(ss, "Held lock[%2d] = 0x%px\n", i, rqh->locks[i]);
- 		bpf_stream_dump_stack(ss);
- 	}));
-+	bpf_may_goto_clear_cnt(prog);
- }
++			if (insn_is_jit_may_goto(insn)) {
++				if (nr_landings >= ctx->max_landings)
++					return -EFAULT;
++				/* sub r11, BPF_MAY_GOTO_CNT_ONE; jl slow. No state is negative. */
++				EMIT3_off32(0x49, 0x81, 0xEB, BPF_MAY_GOTO_CNT_ONE);
++				target = addrs[insn_cnt] + tail;
++				EMIT2_off32(0x0F, X86_JL + 0x10, target - addrs[i]);
++				landing = &ctx->landings[nr_landings++];
++				/* target is an estimate until there is an image */
++				len = emit_may_goto_slowpath(landing->code,
++							     image ? image + target : NULL,
++							     image + addrs[i]);
++				if (len < 0)
++					return len;
++				landing->len = len;
++				landing->to = to;
++				tail += len + 5;
++				break;
++			}
+ 			if (BPF_CLASS(insn[-1 - after_unwind].code) != BPF_JMP) {
+ 				if (cancel_goto) {
+ 					pr_err("bpf_jit: cancel_goto follows no call\n");
+@@ -3897,10 +4111,10 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
  
- #define REPORT_STR(ret) ({ (ret) == -ETIMEDOUT ? "Timeout detected" : "AA or ABBA deadlock detected"; })
-diff --git a/kernel/bpf/stream.c b/kernel/bpf/stream.c
-index c726e54a63c0..c312e74ebd57 100644
---- a/kernel/bpf/stream.c
-+++ b/kernel/bpf/stream.c
-@@ -444,6 +444,7 @@ __bpf_kfunc int bpf_stream_print_stack(int stream_id, struct bpf_prog_aux *aux)
- 	bpf_stream_stage(ss, prog, stream_id, ({
- 		bpf_stream_dump_stack(ss);
- 	}));
-+	bpf_may_goto_clear_cnt(prog);
- 
- 	return 0;
- }
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 832f2efcbce4..e49382e654e0 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -12068,6 +12068,9 @@ static int push_callback_call(struct bpf_verifier_env *env, struct bpf_insn *ins
- 	 * callbacks
- 	 */
- 	env->subprog_info[subprog].is_cb = true;
-+	if (bpf_pseudo_kfunc_call(insn) || insn->imm != BPF_FUNC_loop ||
-+	    !env->insn_aux_data[insn_idx].loop_inline_state.fit_for_inline)
-+		env->subprog_info[subprog].called_by_kernel = true;
- 	enter_empty_handed(env, subprog);
- 	if (bpf_pseudo_kfunc_call(insn) &&
- 	    !is_callback_calling_kfunc(insn->imm)) {
-@@ -14890,6 +14893,7 @@ enum special_kfunc_type {
- 	KF_bpf_arena_alloc_pages,
- 	KF_bpf_arena_free_pages,
- 	KF_bpf_session_is_return,
-+	KF_bpf_stream_print_stack,
- };
- 
- BTF_ID_LIST(special_kfunc_list)
-@@ -14991,6 +14995,16 @@ BTF_ID(func, bpf_session_is_return)
- #else
- BTF_ID_UNUSED
- #endif
-+BTF_ID(func, bpf_stream_print_stack)
-+
-+/* The kfunc can call bpf_may_goto_clear_cnt() */
-+bool bpf_kfunc_may_dump_stack(const struct bpf_insn *insn)
-+{
-+	return bpf_pseudo_kfunc_call(insn) && !insn->off &&
-+	       (insn->imm == special_kfunc_list[KF_bpf_stream_print_stack] ||
-+		insn->imm == special_kfunc_list[KF_bpf_res_spin_lock] ||
-+		insn->imm == special_kfunc_list[KF_bpf_res_spin_lock_irqsave]);
-+}
- 
- static bool is_bpf_cast_to_kern_ctx_kfunc(const struct bpf_call_arg_meta *meta)
- {
-@@ -26243,6 +26257,11 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
- 				BPF_REG_ARENA_SP);
- 			return -EOPNOTSUPP;
- 		}
-+		/* x86: the extension doesn't preserve the register with the state of may_goto */
-+		if (subprog && aux->has_may_goto && prog_extension) {
-+			bpf_log(log, "Cannot replace a subprog of a program with may_goto\n");
-+			return -EOPNOTSUPP;
-+		}
- 		if (aux->entry_cnt && (!subprog || aux->func[subprog]->aux->is_entry)) {
- 			bpf_log(log, "%s is a program of its own\n", tname);
+ 		case BPF_JMP | BPF_EXIT:
+ 			if (src_reg == BPF_UNWIND_EXIT && bpf_prog_can_unwind(bpf_prog) &&
+-			    emit_unwind_ret_addr(&prog, ip, arena_sp, bpf_unwind_target))
++			    emit_unwind_ret_addr(&prog, ip, bpf_prog->aux, bpf_unwind_target))
+ 				return -EINVAL;
+ 			if (src_reg == BPF_CANCEL_EXIT && bpf_prog_can_unwind(bpf_prog) &&
+-			    emit_unwind_ret_addr(&prog, ip, arena_sp, bpf_cancel_target))
++			    emit_unwind_ret_addr(&prog, ip, bpf_prog->aux, bpf_cancel_target))
+ 				return -EINVAL;
+ 			if (seen_exit) {
+ 				jmp_offset = ctx->cleanup_addr - addrs[i] + moved;
+@@ -3914,6 +4128,8 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 				if (emit_spectre_bhb_barrier(&prog, ip, bpf_prog))
+ 					return -EINVAL;
+ 			}
++			if (r11_off && !bpf_prog->aux->may_goto_in_reg)
++				emit_ldx(&prog, BPF_DW, X86_REG_R11, BPF_REG_FP, r11_off);
+ 			/* Deallocate outgoing args 7+ area and the slot of BPF_REG_ARENA_SP. */
+ 			emit_add_rsp(&prog, outgoing_rsp + (arena_sp_save ? 8 : 0));
+ 			pop_callee_regs(&prog, callee_regs_used);
+@@ -3936,6 +4152,12 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
  			return -EINVAL;
+ 		}
+ 
++		if (WARN_ON_ONCE(has_may_goto && r11_used &&
++				 insn_preserves_r11(bpf_prog, insn)))
++			return -EFAULT;
++		if (spill_off && BPF_CLASS(insn->code) != BPF_JMP)
++			emit_ldx(&prog, BPF_DW, X86_REG_R11, BPF_REG_FP, spill_off);
++
+ 		ilen = prog - temp;
+ 		if (ilen > BPF_MAX_INSN_SIZE) {
+ 			pr_err("bpf_jit: fatal insn size error\n");
+@@ -4488,7 +4710,7 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ 	int i, ret, nr_regs, stack_size = 0;
+ 	u8 pos_of_slot[MAX_BPF_FUNC_ARG_SLOTS];
+ 	int regs_off, func_meta_off, ip_off, run_ctx_off, arg_stack_off, rbx_off;
+-	int tcc_off = 0;
++	int tcc_off = 0, r11_off = 0;
+ 	struct bpf_tramp_nodes *fentry = &tnodes[BPF_TRAMP_FENTRY];
+ 	struct bpf_tramp_nodes *fexit = &tnodes[BPF_TRAMP_FEXIT];
+ 	struct bpf_tramp_nodes *fmod_ret = &tnodes[BPF_TRAMP_MODIFY_RETURN];
+@@ -4541,6 +4763,8 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ 	 *
+ 	 * RBP - tcc_off   [ tail_call_cnt_ptr ]  BPF_TRAMP_F_TAIL_CALL_CTX
+ 	 *
++	 * RBP - r11_off   [ r11 value       ]  the target is a BPF function
++	 *
+ 	 *                     [ stack slotN ]  BPF_TRAMP_F_CALL_ORIG,
+ 	 *                     [ ...         ]  the incoming stack
+ 	 *                     [ stack slot2 ]  arguments, alignment
+@@ -4580,6 +4804,12 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ 		tcc_off = stack_size;
+ 	}
+ 
++	/* BPF functions take and return the state of may_goto in R11 */
++	if (is_bpf_text_address((long)func_addr)) {
++		stack_size += 8;
++		r11_off = stack_size;
++	}
++
+ 	if (nr_regs > 6 && (flags & BPF_TRAMP_F_CALL_ORIG)) {
+ 		/* the space that used to pass arguments on-stack */
+ 		stack_size += get_nr_stack_slots(pos_of_slot, nr_regs) * 8;
+@@ -4633,6 +4863,8 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ 	if (flags & BPF_TRAMP_F_TAIL_CALL_CTX)
+ 		/* mov QWORD PTR [rbp - tcc_off], rax */
+ 		emit_stx(&prog, BPF_DW, BPF_REG_FP, BPF_REG_0, -tcc_off);
++	if (r11_off)
++		emit_stx(&prog, BPF_DW, BPF_REG_FP, X86_REG_R11, -r11_off);
+ 	/* mov QWORD PTR [rbp - rbx_off], rbx */
+ 	emit_stx(&prog, BPF_DW, BPF_REG_FP, BPF_REG_6, -rbx_off);
+ 
+@@ -4695,6 +4927,8 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ 			 */
+ 			LOAD_TRAMP_TAIL_CALL_CNT_PTR(tcc_off);
+ 		}
++		if (r11_off)
++			emit_ldx(&prog, BPF_DW, X86_REG_R11, BPF_REG_FP, -r11_off);
+ 
+ 		if (flags & BPF_TRAMP_F_ORIG_STACK) {
+ 			emit_ldx(&prog, BPF_DW, BPF_REG_6, BPF_REG_FP, 8);
+@@ -4708,6 +4942,8 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ 		}
+ 		/* remember return value in a stack for bpf prog to access */
+ 		emit_stx(&prog, BPF_DW, BPF_REG_FP, BPF_REG_0, -8);
++		if (r11_off)
++			emit_stx(&prog, BPF_DW, BPF_REG_FP, X86_REG_R11, -r11_off);
+ 	}
+ 
+ 	if (fmod_ret->nr_nodes) {
+@@ -4765,6 +5001,8 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ 		emit_ldx(&prog, BPF_DW, BPF_REG_0, BPF_REG_FP, -8);
+ 
+ 	emit_ldx(&prog, BPF_DW, BPF_REG_6, BPF_REG_FP, -rbx_off);
++	if (r11_off)
++		emit_ldx(&prog, BPF_DW, X86_REG_R11, BPF_REG_FP, -r11_off);
+ 
+ 	EMIT1(0xC9); /* leave */
+ 	im->ksym.fp_end = prog - (u8 *)rw_image;
+@@ -5051,7 +5289,8 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 	if (!addrs)
+ 		goto out_addrs;
+ 	for (i = 0; i < prog->len; i++)
+-		ctx.max_landings += bpf_is_pad_goto(&prog->insnsi[i]);
++		ctx.max_landings += bpf_is_pad_goto(&prog->insnsi[i]) ||
++				    insn_is_jit_may_goto(&prog->insnsi[i]);
+ 	if (ctx.max_landings) {
+ 		ctx.landings = kvmalloc_objs(*ctx.landings, ctx.max_landings);
+ 		if (!ctx.landings)
+@@ -5417,6 +5656,11 @@ bool bpf_jit_supports_timed_may_goto(void)
+ 	return true;
+ }
+ 
++bool bpf_jit_supports_may_goto_insn(void)
++{
++	return true;
++}
++
+ bool bpf_jit_supports_fsession(void)
+ {
+ 	return true;
+diff --git a/arch/x86/net/bpf_timed_may_goto.S b/arch/x86/net/bpf_timed_may_goto.S
+index da42de7cca98..a4e254314857 100644
+--- a/arch/x86/net/bpf_timed_may_goto.S
++++ b/arch/x86/net/bpf_timed_may_goto.S
+@@ -15,6 +15,10 @@ SYM_FUNC_START(arch_bpf_timed_may_goto)
+ 	pushq %rbp
+ 	movq %rsp, %rbp
+ 
++	/* r10 is the address after may_goto. A dump of the stack takes it as the return address. */
++	pushq 8(%rbp)
++	movq %r10, 8(%rbp)
++
+ 	/* Save r0-r5. */
+ 	pushq %rax
+ 	pushq %rdi
+@@ -25,15 +29,17 @@ SYM_FUNC_START(arch_bpf_timed_may_goto)
+ 	/* Save stack argument 6. */
+ 	pushq %r9
+ 
+-	/* r10 has the pointer to count and timestamp. Pass it as first argument. */
+-	movq %r10, %rdi
++	/* r11 has the state. Pass it as first argument. */
++	pushq %r11
++	movq %r11, %rdi
+ 
+ 	/* Emit call depth accounting for call below. */
+ 	CALL_DEPTH_ACCOUNT
+-	call bpf_check_timed_may_goto
++	call bpf_may_goto_slowpath
+ 
+-	/* BPF_REG_AX=r10 will be stored into count, so move return value to it. */
+-	movq %rax, %r10
++	/* The old state goes back in r10. */
++	popq %r10
++	movq %rax, %r11
+ 
+ 	popq %r9
+ 	/* Restore r5-r0. */
+@@ -43,6 +49,7 @@ SYM_FUNC_START(arch_bpf_timed_may_goto)
+ 	popq %rsi
+ 	popq %rdi
+ 	popq %rax
++	popq 8(%rbp)
+ 
+ 	leave
+ 	RET
+diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
+index f60a300c6a9b..9d4f89269711 100644
+--- a/kernel/bpf/fixups.c
++++ b/kernel/bpf/fixups.c
+@@ -3127,7 +3127,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
+ 	struct bpf_subprog_info *subprogs = env->subprog_info;
+ 	u16 stack_depth = subprogs[cur_subprog].stack_depth;
+ 	u16 stack_depth_extra = 0;
+-	/* arch_bpf_timed_may_goto() takes and returns AX in a cpu register: for JITs only */
++	/* arch_bpf_timed_may_goto() has a calling convention of its own: for JITs only */
+ 	bool timed_may_goto = prog->jit_requested && bpf_jit_supports_timed_may_goto();
+ 	bool may_goto_insn = timed_may_goto && bpf_jit_supports_may_goto_insn();
+ 	struct bpf_timed_may_goto __percpu *tmg = NULL;
+diff --git a/tools/testing/selftests/bpf/progs/verifier_arena_stack.c b/tools/testing/selftests/bpf/progs/verifier_arena_stack.c
+index 2a3210a50678..afe6dc7958b8 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_arena_stack.c
++++ b/tools/testing/selftests/bpf/progs/verifier_arena_stack.c
+@@ -1002,7 +1002,7 @@ __naked void callback_of_drain(void)
+ 	: __clobber_all);
+ }
+ 
+-/* 200000 iterations: may_goto calls arch_bpf_timed_may_goto() three times */
++/* 200000 iterations: may_goto takes its slow path three times */
+ SEC("syscall")
+ __description("arena stack: may_goto doesn't change r12")
+ __success __retval(42)
+@@ -1069,10 +1069,11 @@ static __naked __noinline __used long spin_cb(void)
+  */
+ SEC("syscall")
+ __description("arena stack: bpf_loop() ends when the time of may_goto is up")
++__arch_x86_64
+ __success __retval(121)
+ /* a call of the callback when the time is up returns 1 before it takes a stack */
+-__xlated("if r0 != 0x0 goto pc+2")
+-__xlated("r0 = 1")
++__xlated("r0 &= 1")
++__xlated("if r0 == 0x0 goto pc+1")
+ __xlated("exit")
+ __xlated("r6 = ")
+ __xlated("r6 = &(void __percpu *)(r6)")
+diff --git a/tools/testing/selftests/bpf/progs/verifier_bpf_fastcall.c b/tools/testing/selftests/bpf/progs/verifier_bpf_fastcall.c
+index 8a69d6b7874f..5b3d760bd160 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_bpf_fastcall.c
++++ b/tools/testing/selftests/bpf/progs/verifier_bpf_fastcall.c
+@@ -937,31 +937,16 @@ SEC("raw_tp")
+ __arch_x86_64
+ __log_level(4)
+ __msg("subprog 0 (may_goto_interaction_x86_64) main {{.*}} stack 8")
+-/* may_goto counter and timestamp */
+-__xlated("0: r0 = ")
+-__xlated("2: r0 = &(void __percpu *)(r0)")
++__xlated("0: may_goto_init")
++__xlated("1: r1 = 1")
+ __xlated("...")
+-__xlated("6: r1 = 1")
+-__xlated("...")
+-__xlated("8: r0 = &(void __percpu *)(r0)")
+-__xlated("...")
+-/* may_goto expansion starts, r0 and r1 are live */
+-__xlated("10: r2 = ")
+-__xlated("12: r2 = &(void __percpu *)(r2)")
+-__xlated("13: r13 = *(u64 *)(r2 +0)")
+ /* when the time is up may_goto goes to the landing pad of the prog */
+-__xlated("14: if r13 == 0x0 goto pc+7")
+-__xlated("15: r13 -= 1")
+-__xlated("16: if r13 != 0x0 goto pc+2")
+-__xlated("17: r13 = r2")
+-__xlated("18: call unknown")
+-__xlated("19: *(u64 *)(r2 +0) = r13")
+-/* may_goto expansion ends */
+-__xlated("20: *(u64 *)(r10 -8) = r1")
+-__xlated("21: exit")
++__xlated("may_goto pc+2")
++__xlated("*(u64 *)(r10 -8) = r1")
++__xlated("exit")
+ /* the landing pad */
+-__xlated("22: r0 = 0")
+-__xlated("23: exit")
++__xlated("r0 = 0")
++__xlated("exit")
+ __success
+ __naked void may_goto_interaction_x86_64(void)
+ {
+diff --git a/tools/testing/selftests/bpf/progs/verifier_may_goto_1.c b/tools/testing/selftests/bpf/progs/verifier_may_goto_1.c
+index f8861ad046ce..aeff39968a4d 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_may_goto_1.c
++++ b/tools/testing/selftests/bpf/progs/verifier_may_goto_1.c
+@@ -83,7 +83,6 @@ __naked void may_goto_batch_1(void)
+ SEC("raw_tp")
+ __description("may_goto batch with offsets 2/0")
+ __load_if_JITed()
+-__arch_x86_64
+ __arch_s390x
+ __arch_arm64
+ __arch_riscv64
+@@ -125,6 +124,34 @@ __naked void may_goto_batch_2(void)
+ 	: __clobber_all);
+ }
+ 
++SEC("raw_tp")
++__description("may_goto batch with offsets 2/0, JIT of may_goto")
++__load_if_JITed()
++__arch_x86_64
++__xlated("0: may_goto_init")
++/* when the time is up may_goto goes to the landing pad of the prog */
++__xlated("1: may_goto pc+3")
++__xlated("2: r0 = 1")
++__xlated("3: r0 = 2")
++__xlated("4: exit")
++/* the landing pad */
++__xlated("5: r0 = 0")
++__xlated("6: exit")
++__success
++__naked void may_goto_batch_2_insn(void)
++{
++	asm volatile (
++	".8byte %[may_goto1];"
++	".8byte %[may_goto3];"
++	"r0 = 1;"
++	"r0 = 2;"
++	"exit;"
++	:
++	: __imm_insn(may_goto1, BPF_RAW_INSN(BPF_JMP | BPF_JCOND, 0, 0, 2 /* offset */, 0)),
++	  __imm_insn(may_goto3, BPF_RAW_INSN(BPF_JMP | BPF_JCOND, 0, 0, 0 /* offset */, 0))
++	: __clobber_all);
++}
++
+ /*
+  * Use bpf_get_prandom_u32() to prevent DCE from removing the checks.
+  * retval: 0=all ok, 1-6=R0-R5 clobbered.
+diff --git a/tools/testing/selftests/bpf/progs/verifier_patch_list.c b/tools/testing/selftests/bpf/progs/verifier_patch_list.c
+index da5542bcb6e7..2a18f182c0db 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_patch_list.c
++++ b/tools/testing/selftests/bpf/progs/verifier_patch_list.c
+@@ -86,36 +86,27 @@ __naked void patch_list_backward(void)
+ }
+ 
+ /*
+- * The jump of may_goto leaves its own patch and crosses another one, on the way to the landing pad
+- * that follows the prog.
++ * The jump of may_goto crosses a patch on the way to the landing pad that follows the prog.
+  */
+ SEC("raw_tp")
+ __description("patch list: may_goto between patched insns")
+ __arch_x86_64
+-__arch_arm64
+ __success
+-__xlated("0: r0 = ")
+-__xlated("2: r0 = &(void __percpu *)(r0)")
+-__xlated("3: *(u64 *)(r0 +0) = 65535")
+-__xlated("...")
+-__xlated("6: call")
+-__xlated("7: r1 = r0")
++__xlated("0: may_goto_init")
++__xlated("1: call")
++__xlated("2: r1 = r0")
++__xlated("3: if r1 != 0x0 goto pc+2")
++__xlated("4: w0 ^= w0")
++__xlated("5: goto pc+1")
++__xlated("6: r0 /= r1")
++__xlated("7: may_goto pc+5")
+ __xlated("8: if r1 != 0x0 goto pc+2")
+ __xlated("9: w0 ^= w0")
+ __xlated("10: goto pc+1")
+ __xlated("11: r0 /= r1")
+-__xlated("12: r2 = ")
+-__xlated("14: r2 = &(void __percpu *)(r2)")
+-__xlated("15: r13 = *(u64 *)(r2 +0)")
+-__xlated("16: if r13 == 0x0 goto pc+10")
+-__xlated("...")
+-__xlated("22: if r1 != 0x0 goto pc+2")
+-__xlated("23: w0 ^= w0")
+-__xlated("24: goto pc+1")
+-__xlated("25: r0 /= r1")
+-__xlated("26: exit")
+-__xlated("27: r0 = 0")
+-__xlated("28: exit")
++__xlated("12: exit")
++__xlated("13: r0 = 0")
++__xlated("14: exit")
+ __naked void patch_list_may_goto(void)
+ {
+ 	asm volatile (
+@@ -316,38 +307,34 @@ int patch_list_indirect(void)
+ #endif
+ 
+ /*
+- * When the time is up may_goto goes to the landing pad, which follows the prog: over 8191
+- * divisions, 32764 insns once each of them is guarded by a patch of 4 insns. That does not fit
+- * the 16 bits of the jump that may_goto expands to, which has to become gotol.
++ * When the time is up may_goto goes to the landing pad, which follows the prog: over 8192
++ * divisions, 32768 insns once each of them is guarded by a patch of 4 insns. That does not fit
++ * 16 bits.
+  */
+ SEC("raw_tp")
+-__description("patch list: far may_goto expanded to gotol")
++__description("patch list: far may_goto")
+ __arch_x86_64
+-__arch_arm64
+ __success
+-__xlated("12: r13 = *(u64 *)(r2 +0)")
+-__xlated("13: if r13 == 0x0 goto pc+1")
+-__xlated("14: goto pc+1")
+-__xlated("15: gotol pc+32771")
++__xlated("4: may_goto pc+32770")
+ __xlated("...")
+-__xlated("32786: exit")
+-__xlated("32787: r0 = 0")
+-__xlated("32788: exit")
+-__naked void patch_list_may_goto_gotol(void)
++__xlated("32774: exit")
++__xlated("32775: r0 = 0")
++__xlated("32776: exit")
++__naked void patch_list_may_goto_far(void)
+ {
+ 	asm volatile ("					\
+ 	call %[bpf_get_prandom_u32];			\
+ 	r1 = r0;					\
+ 	r6 = 0;						\
+ 	.8byte %[may_goto];				\
+-	.rept 8191;					\
++	.rept 8192;					\
+ 	r0 /= r1;					\
+ 	.endr;						\
+ 	r0 = 0;						\
+ 	exit;						\
+ "	:
+ 	: __imm(bpf_get_prandom_u32),
+-	  __imm_insn(may_goto, BPF_RAW_INSN(BPF_JMP | BPF_JCOND, 0, 0, 8191 /* offset */, 0))
++	  __imm_insn(may_goto, BPF_RAW_INSN(BPF_JMP | BPF_JCOND, 0, 0, 8192 /* offset */, 0))
+ 	: __clobber_all);
+ }
+ 
+@@ -403,7 +390,7 @@ static unsigned long patch_list_loop_at_start(void)
+ 	: __clobber_all)
+ 
+ /*
+- * The check of the may_goto count goes in front of the callback of bpf_loop().
++ * The check of the time of may_goto goes in front of the callback of bpf_loop().
+  * The call of the inlined bpf_loop() lands on the check, the jump to the first
+  * insn of the callback behind it.
+  * This is the code for the JITs that support the timed may_goto and unwind programs: the callback
+@@ -413,28 +400,23 @@ static unsigned long patch_list_loop_at_start(void)
+ SEC("raw_tp")
+ __description("patch list: call of and jump to an insn with insns inserted in front")
+ __arch_x86_64
+-__arch_arm64
+ __success
+-__xlated("27: call pc+10")
+-__xlated("28: cancel_goto pc-15")
+-__xlated("...")
+-__xlated("37: exit")
+-__xlated("38: r0 = ")
+-__xlated("40: r0 = &(void __percpu *)(r0)")
+-__xlated("41: r0 = *(u64 *)(r0 +0)")
+-__xlated("42: if r0 != 0x0 goto pc+2")
+-__xlated("43: r0 = 1")
+-__xlated("44: exit")
+-__xlated("45: r1 += -1")
+-__xlated("...")
+-__xlated("50: if r13 == 0x0 goto pc+8")
++__xlated("22: call pc+10")
++__xlated("23: cancel_goto pc-15")
+ __xlated("...")
+-__xlated("56: if r1 != 0x0 goto pc-12")
+-__xlated("57: r0 = 0")
+-__xlated("58: exit")
+-__xlated("59: r0 = 0")
+-__xlated("60: r2 = 0")
+-__xlated("61: cancel_exit")
++__xlated("32: exit")
++__xlated("33: may_goto_read r0")
++__xlated("34: r0 &= 1")
++__xlated("35: if r0 == 0x0 goto pc+1")
++__xlated("36: exit")
++__xlated("37: r1 += -1")
++__xlated("38: may_goto pc+3")
++__xlated("39: if r1 != 0x0 goto pc-3")
++__xlated("40: r0 = 0")
++__xlated("41: exit")
++__xlated("42: r0 = 0")
++__xlated("43: r2 = 0")
++__xlated("44: cancel_exit")
+ __naked void patch_list_insert_in_front(void)
+ {
+ 	INSERT_IN_FRONT;
 -- 
 2.55.0
 
