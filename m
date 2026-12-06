@@ -1,59 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585679;
-	b=F2xiJsiYrxaU+snb+YP41aqTw3OUrDMXQmS3FCxS+0ftTC1f/Pn+nh4Sd6deTLWnmB4r
-	 N2cJkXCg1qYuBuiaFBBSxjm7Bmfb0K5t1jBu+gXpy3sEc72xKg48hsX97cKCOI9mme3XH
-	 nR47oMBiOwz7HkW27OJwgeZXaUXTh4uNBjnG/2Dh+TxyRslrcYrC+OvP7E8wExeZVqaeO
-	 kIkU/lGe07tdeN7wxQBAyXk2Otv2boYKhnfhB3MUHOnBT0WkQ6VSh9Gpww8R58nyPiFcT
-	 6I1MDKofqWrmBa893hGq+kbBlWAfBPHyIik8DwT0LsBSis7SqZrwVjCx7yPs3Wtgx9Q==
+	t=1796586359;
+	b=rxVlGZbRAkN6akgLhVhkiwwdK1j601hYLyoIGnVuDPmJIiKGW5EgqYnhEfSqrm0/L1nU
+	 xtRVbeOu/0C/sxP1su2MxphJN2h31R35Pl5nDs8xkzb/2JHFADF3lPT3LfLS9gYsoqnkW
+	 aIpVmFERJxJ8XqfLhfz8psl+oxPU4kImzdB+1Kkwic8zceGfevTQjdUu6GSwLD4gBFiUx
+	 MIoSWGWBaXPxEGG51X18cW7j9BZ9u6qjxRz5ry7ABa0DPkCiQxnziE8XYr/5phhamTd16
+	 L4adEbZqpNGIFQG8EKx/RCO/v9ZX+tABqkR4nampRwWWe+Hi/ngjrD3CYZp5JZwVNdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585679;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=kxJQmHFIeRLd9Lm1713zz4AQQyQ/zAoyy7n5BZiVTf0=;
-	b=bnPcTwET8omGU8RWF67Pnl7wpa19u8V4RfeW/Wx8gl8IAEa09H0lcSnEJx78mzJbLa4b
-	 cTUMxMk1yzmSTwIy6gnMXpuQmv7oIKXZuylhApSsh2TOIO4YpaO1Clhr8tLegrYPGtlSL
-	 lfNeJR4wiVfZ+mkvA5rFnnk8Fd1EUX2yk5xmHEtKH0FGEsx+ySsSJZXZ3blqXJdkTdivY
-	 WiJy5covh/N85DLIQhLAWTHQFS8x6U37tkWuOEl3XP+tfMZ7MlUQMGWaoO92qltKYHGI7
-	 tfLRGoY5eafsdGX39TjHJKK15YwBxEuUAjezpJYXK1+YDFXNHtULJ+EYnWt99PO4v4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796586359;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Rj1OkkzXZKTSiQk8qjOAAH7TE0B63K307Kj4qPzTd8s=;
+	b=OU7tTKiYnv0yVfTuzNVTVpxrsfLBSQHu39oxIRcLPnf2pRepUhaB63v9kL8sNjPG1l3o
+	 2ONMdm9Ey1O8pnM21Xhcwrq/kAH3MUhYQc4t7Xt3Ruz5+84HlMR5FdaSR5LMug6jBSZPF
+	 UxMgF39dQqYYxDXXqfoCiuoswhv8Ce/wJrHWAu/0ZOI7vnN7X81f9pEnpEIrG13C8j22D
+	 j0LKoHwaeRtdgKb8uSkY80d1dOP97r6rZAjwxqii74k6O2Eljp0dPo482NGogM7mKbgzh
+	 Qdok/Z0gm/TD7ensqMlwIup+aaB9XiE3YpIiJVxtEHPmzh9PbbuxDAc3L28isvi9Vwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=siFgdyX5;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NuIoIkN3;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=HNtvvXHC;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E472A606A688;
-	Sun,  6 Dec 2026 19:34:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E472A606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8952E606A31F;
+	Sun,  6 Dec 2026 19:45:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8952E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=siFgdyX5
-Received: from omf09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 6F2421C4244;
-	Sun,  6 Dec 2026 19:34:30 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf09.hostedemail.com (Postfix) with ESMTPA id 7C97520028;
-	Sun,  6 Dec 2026 19:34:27 +0000 (UTC)
-Date: Sun, 6 Dec 2026 14:34:26 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Chris Mason" <mason@kernel.org>
-Cc: mhiramat@kernel.org, linux-trace-kernel@vger.kernel.org,
- mathieu.desnoyers@efficios.com, jolsa@kernel.org, petr.pavlu@suse.com,
- mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, Luis Chamberlain <mcgrof@kernel.org>, Daniel
- Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
- Tomlin <atomlin@atomlin.com>
-Subject: Re: [PATCH] tracing: Reject event references on coming modules
-Message-ID: <20261206143426.6f1d5b35@gandalf.local.home>
-In-Reply-To: <20261204130200.15208-1-mason@kernel.org>
-References: <20261204130200.15208-1-mason@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NuIoIkN3;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=HNtvvXHC
+From: Nam Cao <namcao@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796586356;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Rj1OkkzXZKTSiQk8qjOAAH7TE0B63K307Kj4qPzTd8s=;
+	b=NuIoIkN3x75B9L9Xmzb7xT+9aBKAYb/W9/NZzsCh5ymxl6HyO/R8DgGEIWd//njKvnXvZ0
+	L6vnI4wgLyOCZojdtoZ2Xz1SQWqPUDciwKbSMkAWSZ5RTnDxaCdcAYImOha1gLOVKxFFtJ
+	rMijG3td4oS/ay+/bQb3rIthTrv/O3x8yvM8L36lMp35PdRCiY49FCoc/m0ZwymLafiNTo
+	atllsBJIPbtu0VBEH9OIPm/usPqAwef/3NEI0+Q2a59PclrAEj4DWaYH3bX+L8JlC5ZvXe
+	CaWupvIR8pUXGVQJD1oMaWizQ9tq5vk55YPKHIgUbL4QozAkOjIbTg6fQni/TQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796586356;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Rj1OkkzXZKTSiQk8qjOAAH7TE0B63K307Kj4qPzTd8s=;
+	b=HNtvvXHCmrLkAvA8NBvMRz/46kui0HCYpEtA5MmO9pPe7vb4POImsRUbKO06UUMm7PAlSc
+	yGrFTYMlai9/qDBg==
+To: Gabriele Monaco <gmonaco@redhat.com>, Alexei Starovoitov
+ <alexei.starovoitov@gmail.com>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org, Steven Rostedt
+ <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Wen Yang <wen.yang@linux.dev>, Tobias
+ Schaffner <tobias.schaffner@siemens.com>, Viktor Malik <vmalik@redhat.com>,
+ Peter Zijlstra <peterz@infradead.org>, John Ogness
+ <john.ogness@linutronix.de>
+Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
+ BPF kfuncs
+In-Reply-To: <7d3ff99e29991dadc6630acfb2dfef867334c66d.camel@redhat.com>
+References: <20261126130004.127155-1-gmonaco@redhat.com>
+ <20261126130004.127155-6-gmonaco@redhat.com>
+ <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com>
+ <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
+ <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
+ <08aa4bd5bbe71cd546f17fa9240154d7de32966f.camel@redhat.com>
+ <DN9PPGBRV63F.21DUTL1IQVKIV@gmail.com>
+ <7d3ff99e29991dadc6630acfb2dfef867334c66d.camel@redhat.com>
+Date: Sun, 06 Dec 2026 20:45:53 +0100
+Message-ID: <875wx6yyz2.fsf@yellow.woof>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -63,96 +87,34 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 7C97520028
-X-Stat-Signature: c59fzh4w4ryn9n8hmqe8jxsckp9crfum
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+5sgZpuLVckOMfCS3SdGtI2HDnh+hIPbI=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=kxJQmHFIeRLd9Lm1713zz4AQQyQ/zAoyy7n5BZiVTf0=; b=siFgdyX5ktAc6YE1yGNW+LQ7pmNmVSOTjs6ebE8y9jV0x0VlaZlLcI4cHzpIi2GF4bdvKXKkRvAhRNPLsYonNM0FTWVy9A2qk3nEvOMPGn1+i+zitPN97mg3xGn/SH5adi7xMRUYUwCXI1hHbnpSlKNMJ0xSfxTptQ1hXYhiJQ0=
-X-HE-Tag: 1796585667-97381
-X-HE-Meta: U2FsdGVkX18Q/VnSDskiIrXe+PrnZKJdjGGgmEt4G+Md56UQ3oBGfGevW+0xhMXqPtF7mobrH1GSe2uwi7twMLIoahJlWdXPa/4TJ5ZPXRmbEcVJG0s8G2IX19Y/TVYBwJTVTrclI81DKiVZV1J3OCgKE8DUSU4R5yir2RG6dcfYPQ3/DuITNyTpsXa+o8/j6384ijkRpM7s7zGFnFi8/s6WBgf5w8UQALIDSBxPD5vWIPcBGdWRtIUCYyzqYKStQ3dSYajJA4YWzSZtDvgmqFqslN9Qesp84D5YChcabjtefjU4AL4PUmYBR/tpfV0nBcsPOEO08SsPtzSHjddwWLTBjn2GuLO4
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 04 Dec 2026 10:03:49 -0500
-"Chris Mason" <mason@kernel.org> wrote:
+Gabriele Monaco <gmonaco@redhat.com> writes:
+> On Tue, 2026-12-01 at 21:25 +0000, Alexei Starovoitov wrote:
+>> Porbably no need for copies.
+>> If your names are in rodata than __str suffix on kfunc args will do. Lik=
+e:
+>>=20
+>> =C2=A0 void bpf_rv_da_event(const char *mon__str, const int *id__nullabl=
+e,
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 const char *st=
+ate__str, const char *event__str,
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 const char *ne=
+xt_state__str);
 
-> perf_trace_destroy() hits a use-after-free on p_event->tp_event if the
-> trace event's module fails to load after the perf event was opened.
-> 
-> tp_event points into the module's data, and the perf event holds a
-> module reference to keep it valid. But a failed load frees the module
-> without checking refcnt, and try_module_get() in
-> trace_event_try_get_ref() succeeds for a module in MODULE_STATE_COMING:
-> 
->     module load                       perf event
->     ===========                       ==========
->     prepare_coming_module()
->       trace_module_notify()
->         trace_module_add_events()
->                                       perf_trace_init()
->                                         trace_event_try_get_ref()
->                                         p_event->tp_event = tp_event
->     do_init_module()
->       mod->init() fails
->       free_module()
->                                       perf_trace_destroy()
->                                         tp_event->class
->                                           /* use after free */
-> 
-> The fix used here is to take the module reference only once the module
-> is live.
-> 
-> Fixes: 1c024eca51fd ("perf, trace: Optimize tracepoints by using per-tracepoint-per-cpu hlist to track events")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> ---
-> This is an AI generated fix, on top of v7.4-rc5.  Jiri flagged this
-> as a potential bug in a different thread:
-> 
->   https://lore.kernel.org/all/axKQe6swZjR5d65A@krava/
-> 
-> AI generated tests reproduce it with KASAN, and it's gone with this patch.  The
-> ftrace selftests give the same results as before.
-> 
-> While a module is loading, perf_event_open() on its trace events now fails with
-> EINVAL.
-> 
->  include/linux/trace_events.h | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
-> 
-> diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-> index 7a0aa23825de4..93fe5ffc43e3f 100644
-> --- a/include/linux/trace_events.h
-> +++ b/include/linux/trace_events.h
-> @@ -428,10 +428,16 @@ static inline bool trace_event_dyn_busy(struct trace_event_call *call)
->  
->  static inline bool trace_event_try_get_ref(struct trace_event_call *call)
->  {
-> +	struct module *mod;
-> +
->  	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
->  		return trace_event_dyn_try_get_ref(call);
-> -	else
-> -		return try_module_get(call->module);
+This function signature works fine for DA monitor, and somewhat fits the
+LTL monitors. But I fear it will be inadequate for future monitor types.
 
-Hmm, isn't this a bug in the module code?
+I am not sure how to write a kfunc, but perhaps something along the
+lines of
 
-I mean really? It's not up to the callers to know the module state to know
-that it got a reference or not. If it returns true, the caller should
-assume that the module WILL NOT GO AWAY!
+void bpf_rv_da_event(const char *mon_type__str, const char *mon__str,
+                     const int *id__nullable, union rv_data *data)
 
--- Steve
+mon_type__str determines the data format in *data, and for DA monitors
+*data has (state, event, next_state).
 
-
-> +
-> +	mod = call->module;
-> +	/* A failed load frees the module despite references */
-> +	if (mod && mod->state != MODULE_STATE_LIVE)
-> +		return false;
-> +	return try_module_get(mod);
->  }
->  
->  static inline void trace_event_put_ref(struct trace_event_call *call)
-> 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-
+Nam
