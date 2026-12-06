@@ -1,45 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796552373;
-	b=VN3F1iaP0gpro01KX9zzYPS8idyBytmfSNR661d7Fzd+W7fhjJqMvlRK5EQR6hgoJ6S9
-	 VQ3P32io9CxAxCyy2JPSncWmAm9k7PFhEDohhO2CNaNB1h9Ka1qXDVVLfjb51Cpk9h5mZ
-	 LVKg1+pqF9e1o5oB+/kL6uCJdi0KudBrcxu9LFfcK+t/0lq8mJaNwE51DTf7CR8u71nmQ
-	 jLX7uPy6I9S6DnD63O+hIS52QkaHiaenlUFIvR9bvDXPULKVec7BB39tkNDA0r+RmF2AQ
-	 nA/7ZC6s86272/Mb9i0nlj1MkTtRpel4wSdIbC+UNIueMZ1LwRGyCwoHk0mifWbUr9Q==
+	t=1796554117;
+	b=4vWKbr6/Ze3ZcRwhL9VUjwUvbeL9JXv151qov6+r437pfrGVKMhPpmJHqgRInwurb6pw
+	 n4/K6eWs43RVLvAkG/q05RUun2HJzT2jLlKh56wCo80SXeaV2l0CQe9Ec4MSClWsdCLFZ
+	 rt+qxGJqng02jSW0LS4Sptd5gITZ2LPNTtJLswq/kLH8+AhWziyCrzts88acyUzHXyfj2
+	 qpctV65v9e2EK1+HqqYQWXT9jZ81rhu90ObiJgBqQqxtpBc3tlYPBzuh0gBR1eUEViamx
+	 jGpCUxctHn8u1325TzZ+dBlK9BICHzzGZYONThEgB9CX0fAM4t1gJyVb856HMk6CFBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796552373;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=ddksQ+jDKSCvgUcs8KQsijS9L6ywgTeRcGbCGiw569s=;
-	b=mR0NlpU+Wj0JbGOrJ4HFkBrp4A3YWjpB+9y/dsej6hLij6KWb+Gc58P264Owjsfr31EJ
-	 apGxlwaWcRjQn3l786JHgCDNyZ2WV1GtymflVgQ58h6kG4nXgABARytBdUt320kDloIXl
-	 OhlZykcreR5vrxT43ZReAUIaAjH4ag9M7YArX5uqKO560IZabzHZn++D3XVVlCbBLabn1
-	 l2ApLseAhFAEo0e/7aYlHpHvzR2SfAUTXhPIY3iB2HGNbntrq9SMJ+DbSrECsF6GFQVGD
-	 pLa5cFb9JnXDXdDM5bJOl70SSRCBaMsQjQP/NJPK79lgt8QFo92lrZXV0ldDA6XBILA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796554117;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:Received:X-Gm-Message-State:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=qKpy9J8FX8M06cKbjgRj+b/CT4brm0/kimIl63qSDog=;
+	b=lme6zeSJtVuEF3qD9SRtFwAu6wE5YYQg4WItIi4cSskSxPYPicTz4wJvyc9b1CX0Y5C7
+	 E0GQuyeMHv1D5BdvvnEYbSQVeRI+blrKIMpp5/YLtKXbWEWRa4oOm/IoJKBJ+t3JbKKrz
+	 0uuSn25Oyl74byl16T5pd5S8uI4UMNzyEbOrX3yVSw4C5PGQgVI1UtSsSZRoI+08DJX2h
+	 /S/MIDuzqj7Ahw69Pd5AteDyUEK5hgDcBcVekIPCMtMtI/eFi/PuoQNHvzp/++HqeeSiP
+	 XpZshvJdvkd2+XDmA0DXvKwWQwV7kvpCmY3qkYrTd82RfaYrt2Y2ysGHhk6IxwI0n1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OikRCvio;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ubuntu.com;
+	spf=pass smtp.mailfrom=fe-bounces.ubuntu.com;
+	dkim=pass header.d=ubuntu.com header.i=@ubuntu.com header.a=rsa-sha256 header.s=fe-953a8a3ca9 header.b=Vduc3ggi;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=TmTsUSw+;
+	arc=none smtp.remote-ip=149.28.215.223
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97D77606A31F;
-	Sun,  6 Dec 2026 10:19:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D047606A322
+	for <bpf@vger.kernel.org>; Sun,  6 Dec 2026 10:48:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D047606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ubuntu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ubuntu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OikRCvio
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34E721F0092B;
-	Sun,  6 Dec 2026 10:19:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796552373;
-	bh=ddksQ+jDKSCvgUcs8KQsijS9L6ywgTeRcGbCGiw569s=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=OikRCviomBdfp7oNj49kX/gFjpbI1qBZFQ9XUcYBC2WyLXVgM/GOWtKH5i9fhyPj7
-	 lxCC4+tDC0clkQnzOZLAAgMXbpRMMYNALiS0dvSC1U3zGMOxTtLK4LPdapePSGlxnO
-	 MFMZGtlW5+yEDC9J5BWFfRH7uma5oN+5XhCLPg6Nv+Hi4Si/CXqPIulP5W7dzUErPo
-	 cm1YzLuwKSJrg5EJV+7r4PjXven3OMBbxNih7Z/dKjA+EG1aRjEic6+sLWBSOpWfkd
-	 l6m7E7kkBTKgExEbIWKolhShGvrktD6RoH6MXlyDNzU7Qf6cBsx2xzBRtM5ng+BvRF
-	 o5mEQlBz/ay0Q==
-Content-Type: multipart/mixed; boundary="===============6391529026390771039=="
+	dkim=pass (2048-bit key) header.d=ubuntu.com header.i=@ubuntu.com header.a=rsa-sha256 header.s=fe-953a8a3ca9 header.b=Vduc3ggi;
+	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=TmTsUSw+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ubuntu.com;
+ h=Content-Transfer-Encoding: Content-Type: Cc: To: Subject: Message-ID:
+ Date: From: In-Reply-To: References: MIME-Version: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=fe-953a8a3ca9; t=1796554111;
+ bh=qKpy9J8FX8M06cKbjgRj+b/CT4brm0/kimIl63qSDog=;
+ b=Vduc3ggileHxbZ949QZvqMoOmMnRqtnDcmFSEht5yI4rIeIxi8r49Yw0w6D7wQBT49EmYYaZV
+ HzXdszCuHw8z8joiO4MBLRoA8An05TsQ0DMcFw0jfWd18ejaXeGwwK/qYHIpuUmops75wzIqwW9
+ NCRjWbUZV+hwxCr/l8QdmFowTntC6eCfjBAXEQmHCXNP7Qyg37Ntu9UPGRk5seZWpfN+O5ERZI2
+ /cTvI7fkjAxoN/L7eTVzybsTp3tnWYj0Ap4qf5/T7f6YCJQHT9trjnKARjKS1b4cOmqOtFcnkp8
+ 8bcoio6hT0YFAZsZPiEzgRLFWlJ6K6l65wc3jExJa10w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=Content-Transfer-Encoding: Content-Type: Cc: To: Subject: Message-ID:
+ Date: From: In-Reply-To: References: MIME-Version: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=default; t=1796554111;
+ bh=qKpy9J8FX8M06cKbjgRj+b/CT4brm0/kimIl63qSDog=;
+ b=TmTsUSw+pXqU2I6CagD22O1Yvg9Kc2wuuHqSMsQq+H5M3MwhQ7XZk2HpvGQlFHUM84/peJgrN
+ yXPM2vi2GOV5DvR2XYbFcwuYP/wNvgTjajqvjHO/h7I7I55W9YfSR2wUF4b81cOhKIEWn+b2+sA
+ ddyNAZeubzXKYzTkEojIOBE=
+CFBL-Feedback-ID: 6b153d7b065c8291bf2898a1:229022aa6ec394b69cb98a9e2791c8d0
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b153d7b065c8291bf2898a1
+X-Forward-Email-Sender: rfc822; r41k0u@ubuntu.com, smtp.forwardemail.net,
+ 149.28.215.223
+X-Forward-Email-Version: 2.19.48
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+Received: by mail-oi1-f169.google.com with SMTP id 5614622812f47-4b28d7c729fso1896703b6e.0
+        for <bpf@vger.kernel.org>; Sun, 06 Dec 2026 02:48:26 -0800 (PST)
+X-Gm-Message-State: APuU4Z+YVvjD0M+/p3LDIB5eC2ddtduHXNLr9hP9/C6uiGn4QV8H6vPg
+	xPPECZoMcYQAJv+sa0ouzIRSO2qrEqTzQ94NgDr0KTz8edWougXLZP/OpjD5dnhEakzftuHgAZx
+	wPLplXXriOZZbUC7HccjM8887QnoWT90=
+X-Received: by 2002:a05:6808:178f:b0:571:7119:5855 with SMTP id
+ 5614622812f47-57f208af8f3mr6488257b6e.52.1796554105442; Sun, 06 Dec 2026
+ 02:48:25 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,49 +84,36 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <b22c6b6c5eb4be2a70f0377ac5d7f047c75d2917591c87b83c769a26b8d4e47d@mail.kernel.org>
-In-Reply-To: <a20bcab197a77976edcadd53ca00c7f522debc8e.1796545068.git.xukuohai@huawei.com>
-References: <a20bcab197a77976edcadd53ca00c7f522debc8e.1796545068.git.xukuohai@huawei.com>
-Subject: Re: [PATCH bpf-next 6/6] bpf, arm64: Remove instruction sync when invalidating freed memory
-From: bot+bpf-ci@kernel.org
-To: xukuohai@huaweicloud.com,bpf@vger.kernel.org,linux-kernel@vger.kernel.org
-Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,john.fastabend@gmail.com,puranjay@kernel.org,catalin.marinas@arm.com,will@kernel.org,mark.rutland@arm.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sun,  6 Dec 2026 10:19:31 +0000 (UTC)
+References: <axPUDKyHAFXUXdp_@x1c> <DNCZG0FYOXH5.QSJMLYZN0LS2@gmail.com>
+In-Reply-To: <DNCZG0FYOXH5.QSJMLYZN0LS2@gmail.com>
+From: Pragyansh Chaturvedi <r41k0u@ubuntu.com>
+Date: Sun, 6 Dec 2026 16:18:14 +0530
+X-Gmail-Original-Message-ID: <CA+UVXwRFb=A5mKiEypZO=yy0hbY30Mo+v=_xUA1yozjj-sxkgA@mail.gmail.com>
+X-Gm-Features: Aa3M54qTNg5jPwb6iRuNbEWlwUF-aQy-wk-Mud9JBRhe9fTL_MQMloTQ5GcUmO0
+Message-ID: <CA+UVXwRFb=A5mKiEypZO=yy0hbY30Mo+v=_xUA1yozjj-sxkgA@mail.gmail.com>
+Subject: Re: bpf: tail-call targets bypass max_ctx_offset checks (OOB read,
+ KASAN splats)
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: bpf@vger.kernel.org, varunrmallya@gmail.com, kc@kcsrk.info, 
+	ngs@cse.iitm.ac.in, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
+	eddyz87@gmail.com, yonghong.song@linux.dev, memxor@gmail.com, 
+	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
---===============6391529026390771039==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Hi, yes. The attached files are not patches, they are the bug
+reproducers. The patches have been sent as replies to the first mail.
+Lore link: https://lore.kernel.org/bpf/axPUDKyHAFXUXdp_@x1c/T/#m9d34e66b851=
+bfcdc1510bd57f054b404089fd516
 
-> bpf, arm64: Remove instruction sync when invalidating freed memory
-
-TL;DR: Nit only: aarch64_insn_set() now has no callers after this change;
-consider dropping it or making it skip the IPI instead of keeping both it and
-aarch64_insn_set_nosync().
-
-> diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
-> index 7b5519f1159c..605deb44ccff 100644
-> --- a/arch/arm64/net/bpf_jit_comp.c
-> +++ b/arch/arm64/net/bpf_jit_comp.c
-> @@ -353,7 +353,7 @@ static void jit_fill_hole(void *area, unsigned int size)
->  
->  int bpf_arch_text_invalidate(void *dst, size_t len)
->  {
-> -	if (!aarch64_insn_set(dst, AARCH64_BREAK_FAULT, len))
-> +	if (!aarch64_insn_set_nosync(dst, AARCH64_BREAK_FAULT, len))
->  		return -EINVAL;
->  
->  	return 0;
-
-This isn't a bug, but now that bpf_arch_text_invalidate() no longer calls
-aarch64_insn_set(), nothing else in the tree does either.  Should
-aarch64_insn_set() be dropped, or changed in place to skip the IPI,
-instead of keeping both it and aarch64_insn_set_nosync()?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47636473460
---===============6391529026390771039==--
+On Sat, Dec 5, 2026 at 11:12=E2=80=AFPM Alexei Starovoitov
+<alexei.starovoitov@gmail.com> wrote:
+>
+> On Sat Dec 5, 2026 at 9:06 AM UTC, Pragyansh Chaturvedi wrote:
+> >
+> > [sources attached]
+>
+> this is not the way to submit patches to the mailing list.
+>
+> pw-bot: cr
+>
