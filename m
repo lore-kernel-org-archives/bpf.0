@@ -1,23 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796550678;
-	b=Wc+yx6xunIqNysUNaBiwes/qeQA19oIvPqF6xcyoHLb3k+OhlHBIkVsy6BSf8ktUpGNE
-	 CYi3DMCMilEsmNfWNRw7DYhKQQHXkBpW8/swmFQsnEJ3gyUDadW3KXI5YxqjqCpA4Z9tA
-	 /qBbGTJYETieyuvXzDJ8/8ocohN+7YhLju180nCJf7injhM3wF5BPH6TZfTwIZNSGxfyA
-	 N6lXS53pv9C4U54yfNe1GeCLLxhsjCgfCF7cTxr8Ppv0gsneHKCsAY/ZNWsENP8wIW+q9
-	 eDbPo14N/I4KhqsnYa0r1ALekC4eG+ZF37owVwcO9TSDM+TF4t9jcCm+9glXgDou9Cg==
+	b=RgRcCcMN5x1ME4cH+skHjTn/DlDiYx0AKRC6GyJIcv54JEsqqHeriOgLY7cMtOVrVlI/
+	 ovwfj6yzEmzpjKk/cijI86PpWcDw5zgilM7Wzd3yAlf1FkuSHZt+dTj24pgzoQ3fhu4xq
+	 88M+aKsfsWRlaXvXwee5lDcLcI7j074QxmU5utIsFuhvJAahpaBr0Y4487w4wwccv9D7V
+	 yXMP51LCsmkVDuWsTJ2MLEZtw+wqbSWIyNr7VkvL3FrYpcbCh1ANmknJDGNfbET+bHYtf
+	 o/Lx9M8TS4KlmWBc3AghfrEJfbkB4AWWTfP5i5OjnsZFNhuyGVxviYRw0m/6Hwu321w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796550678;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=R4G2M0joxB5KNtewScTtaALVEg2ZDNSEdiaZ24O33JA=;
-	b=ROGgVN/xiN18is6QXX8VKqN5l7ZZDXZ+t5SbF7eNE5UnQV5/M8PnRvk8O+5vM6nMYeOZ
-	 Lqoz1rjMr79iTbSWtzS8dnPAxgVKcrSx4nzCQwtZiZA64+GB7GikWRqD7xhSKxbo+9uLc
-	 KEcXkAXZnfMgNGyx+2PDttJmvFE4xWwuo203Qj1D9I73kPg8MfQv4j8XP/9gLih7Nl6gG
-	 FpxYV5A5dZUenJDhMmDxm2hdX0qkevSrrdeHFzk6gNpVr/0MKmoeiX+euYomcb74XbrT/
-	 dUPnZMJBhMYPd1b7ZJ0zICsBANnjG5sGbPQeGcPbDAwTCGRLG4FbFAg2pzY85HsS7IA==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=89XYv769Yxtn/5+Wukn5ViB/rTScBnfcJPCLCBXEAOI=;
+	b=DoSixlFMh1RHCI/MM9nJUx4Ro9NUZVugQLhpLvdoMMVQdXCMQkjA84F8fi9T/PRjchfE
+	 tZyrje7a07HSWot1S1NzL5vmO4hCdimDKIB7P3U7zoQo5xeMOSyd2c7lFQmg9DXNVcUd0
+	 nLXk2IfST4dDLg+Sjpl8VOQUHLXNkEGPdtqVfNnIgqavvmwg3d0NsBw3A0+2joiYZdIJG
+	 bJVbGkSjfqPq+FJIPtDVZBLUZdxgY4YWrOSerxn0+7tqCFxn10VrTd7QNtMZeFyTb+8sW
+	 QCGaUhEXEyPGs4y3R2AUM6rVjv5oZ3mNItvr6eOky1MpeldNb6p3NwEiZMUR5IymQsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=huaweicloud.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
@@ -26,19 +25,19 @@ Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77146606A324;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76544606A322;
 	Sun,  6 Dec 2026 09:51:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77146606A324
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76544606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
 Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jj0pq3sb5z1rqrT;
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jj0pq3QFvz1rqZZ;
 	Sun,  6 Dec 2026 17:50:43 +0800 (CST)
 Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 75D2640960;
+	by mail.maildlp.com (Postfix) with ESMTP id 6746940963;
 	Sun,  6 Dec 2026 17:51:06 +0800 (CST)
 Received: from localhost.huawei.com (unknown [10.67.174.243])
-	by APP1 (Coremail) with UTF8SMTPA id cCh0CgA3IJcJMBVrHN8IAA--.22494S3;
+	by APP1 (Coremail) with UTF8SMTPA id cCh0CgA3IJcJMBVrHN8IAA--.22494S2;
 	Sun, 06 Dec 2026 17:51:06 +0800 (CST)
 From: Xu Kuohai <xukuohai@huaweicloud.com>
 To: bpf@vger.kernel.org,
@@ -57,12 +56,10 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
 	Mark Rutland <mark.rutland@arm.com>
-Subject: [PATCH bpf-next 1/6] bpf: Defer instruction sync to the end of load time
-Date: Sun,  6 Dec 2026 09:23:42 +0000
-Message-ID: <6a70b4a4ee0923fb8e580d2ada7f56848d3f84e2.1796545068.git.xukuohai@huawei.com>
+Subject: [PATCH bpf-next 0/6] bpf, arm64: Reduce instruction sync IPIs
+Date: Sun,  6 Dec 2026 09:23:41 +0000
+Message-ID: <cover.1796545068.git.xukuohai@huawei.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796545068.git.xukuohai@huawei.com>
-References: <cover.1796545068.git.xukuohai@huawei.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -73,101 +70,58 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgA3IJcJMBVrHN8IAA--.22494S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxur17WFWxCw48GF4UuFyrCrg_yoW5Xr1kpF
-	1DCa45AF4kur45u3s7JF48Zr13Grs7XFyxGa9xGa47A34Yvrn7ta1kWF4jqF90qr17Cw1F
-	vryqgF9xuw1UA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPIb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUGw
-	A2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	WxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2
-	WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkE
-	bVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7
-	AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02
-	F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_Wr
-	ylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r
-	1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jn
-	pnQUUUUU=
+X-CM-TRANSID:cCh0CgA3IJcJMBVrHN8IAA--.22494S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7uFyfAF17ArWxArW7CF47twb_yoW8GrWrpF
+	4kA345AFWjgrZ7u343Jw4Iva4fKa1kGr4UGFW7Gw1rK34Yvr9FgF1rKr43ZFZxGrnrCr4I
+	qFyj9r15Wa47A3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvab4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x
+	0267AKxVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02
+	F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4I
+	kC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7Cj
+	xVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2
+	IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v2
+	6r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2
+	IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv
+	67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyT
+	uYvjxUF1v3UUUUU
 X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
 
 From: Xu Kuohai <xukuohai@huawei.com>
 
-Instruction sync is currently performed at JIT time. For a program
-with multiple subprogs, this means one sync per subprog JIT, while
-only the last one is needed. Instruction sync is a heavy operation on
-some architectures, like arm64, which broadcasts IPIs to all online
-CPUs to flush the pipeline.
+On arm64, instruction sync broadcasts IPIs to all online CPUs. A BPF
+program with multiple subprograms can trigger this synchronization
+once for every subprogram during loading.
 
-So defer instruction sync to the end of load time. Two weak functions
-are introduced for architectures to override:
+So defer instruction sync until all JIT images have been created and
+the program is ready to execute. Apply the same approach to trampoline
+creation so struct_ops can sync multiple trampolines with one IPI
+broadcast.
 
-- bpf_arch_text_copy_nosync(): Copy JITed text without instruction sync.
-- bpf_arch_text_synchronize(): Perform the deferred sync.
+Also remove the synchronization performed when invalidating freed BPF
+image, since the memory is no longer executable and new code is
+synchronized before it can run.
 
-Signed-off-by: Xu Kuohai <xukuohai@huawei.com>
----
- include/linux/bpf.h |  2 ++
- kernel/bpf/core.c   | 17 ++++++++++++++++-
- 2 files changed, 18 insertions(+), 1 deletion(-)
+Xu Kuohai (6):
+  bpf: Defer instruction sync to the end of load time
+  bpf: Defer trampoline creation instruction sync
+  arm64: patching: Add nosync helpers for instruction copy and set
+  bpf, arm64: Defer JIT instruction sync
+  bpf, arm64: Defer trampoline creation instruction sync
+  bpf, arm64: Remove instruction sync when invalidating freed memory
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 4f8d419fd824..058630e00dda 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -4505,6 +4505,8 @@ void bpf_arch_poke_desc_update(struct bpf_jit_poke_descriptor *poke,
- 			       struct bpf_prog *new, struct bpf_prog *old);
- 
- void *bpf_arch_text_copy(void *dst, void *src, size_t len);
-+void *bpf_arch_text_copy_nosync(void *dst, void *src, size_t len);
-+void bpf_arch_text_synchronize(void);
- int bpf_arch_text_invalidate(void *dst, size_t len);
- 
- struct btf_id_set;
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 4249abbf6ae4..e3b7879992c7 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -194,6 +194,10 @@ void bpf_prog_jit_attempt_done(struct bpf_prog *prog)
- 
- 	bpf_free_kfunc_tab(prog->aux->kfunc_tab);
- 	prog->aux->kfunc_tab = NULL;
-+
-+	/* Synchronize instructions for all online CPUs */
-+	if (prog->jited)
-+		bpf_arch_text_synchronize();
- }
- 
- /* The jit engine is responsible to provide an array
-@@ -1559,7 +1563,8 @@ int bpf_jit_binary_pack_finalize(struct bpf_binary_header *ro_header,
- {
- 	void *ptr;
- 
--	ptr = bpf_arch_text_copy(ro_header, rw_header, rw_header->size);
-+	/* Synchronization is deferred to bpf_prog_jit_attempt_done() */
-+	ptr = bpf_arch_text_copy_nosync(ro_header, rw_header, rw_header->size);
- 
- 	kvfree(rw_header);
- 
-@@ -4072,6 +4077,16 @@ void * __weak bpf_arch_text_copy(void *dst, void *src, size_t len)
- 	return ERR_PTR(-ENOTSUPP);
- }
- 
-+void * __weak bpf_arch_text_copy_nosync(void *dst, void *src, size_t len)
-+{
-+	/* Fall back to sync copy if the arch does not override this hook */
-+	return bpf_arch_text_copy(dst, src, len);
-+}
-+
-+void __weak bpf_arch_text_synchronize(void)
-+{
-+}
-+
- int __weak bpf_arch_text_invalidate(void *dst, size_t len)
- {
- 	return -ENOTSUPP;
+ arch/arm64/include/asm/text-patching.h |  2 +
+ arch/arm64/kernel/patching.c           | 63 +++++++++++++++++++++++---
+ arch/arm64/net/bpf_jit_comp.c          | 22 +++++++--
+ include/linux/bpf.h                    |  6 +++
+ kernel/bpf/bpf_struct_ops.c            |  4 ++
+ kernel/bpf/core.c                      | 17 ++++++-
+ kernel/bpf/trampoline.c                |  3 ++
+ net/bpf/bpf_dummy_struct_ops.c         |  3 ++
+ 8 files changed, 108 insertions(+), 12 deletions(-)
+
 -- 
 2.47.3
 
