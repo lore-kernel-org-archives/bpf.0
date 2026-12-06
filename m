@@ -1,47 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796581515;
-	b=ccY3lf7aMCs5e7ZUltYqBBBE9ysB2J/RFk7OswjpAF49nx/5bIks33Ap6h935s3FKnF3
-	 f5ePmB8IDdSLL2v/c9vC3rfQHoLGQZM8IXIxRFlQ0uxXoYTz5KgD3nlgj4vF/5bAVgne+
-	 +9/jNayJ6z9A0o2smS4d/hIQ9+M7Lgl+cvdHjarT1HFd5d5eClinRVDLmkUeP92hvIk3j
-	 HdkLbSi6cRIOYq4bx/5YItsV+3Zx9U6zgBFTt2FfsBcLoUSSGy79hPAalWQrmyc4V694s
-	 rjgS0DWInG3MRwW/KgR/JEVl4tQ/neLe1d9+c3ydGOYrUWz5UZISZSplEyVJ2kXIhmA==
+	t=1796581842;
+	b=iT5zGtnQLOls9skFhGfIGCrj0c7Thba3isRtUKHzskw0P80VW/a19tbGF+lHtso5Dpr1
+	 h4Iz1A7XAxE80J8OoZI1q2lZe+Dp9uw58UHiyTgugIC7moZdIKkQ7gXFkhMwSAOfVM/9W
+	 jd1i4TVlRKVZNSei4eChvbH13oUFKrhoJoAsEtLIGx5F/drFIQ2CF7jbzYvlDQ4gHgiYQ
+	 NY8nAAlazCybtwIxtAF0JQsRy/bx1VF/4ijpTvnAQV0telBvC8hkKL+OBWHlPZQ0akXgz
+	 cvRcZItBj782izwanPv63flAGlDma+/BbISmAyOcp7wEhgzNvVqUBmfXMPsHqj7n+sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796581515;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=psxhbi+uTnairvtG25VkoDNKWlanpWBWoooJsGUfzAU=;
-	b=0Llq6buN7l7oXMUjti05bvtzujcXOBKr66XUwPFipvlbgmMnMTveAwILFGeFcBrzBuLo
-	 n6yI2+3chync8iQYHe1ycsnSpYuiopgSFmfvEMq8cQl6jQrcl4WmG6F8wUZ88jCBW80+n
-	 T9TToWE2HVxks/wkepCCdselfCVbJb3MmTYPbg+fdyuIBfbpddtowNuEMaKi+65+u/0id
-	 jwEa50JqDVkjUxUedkdp4A+xjh2UfL5E3SLqpo8fWCaBWZ2imA6qdNygqvAUZxnAdylBv
-	 KBJVdILToIAkMSAFilOvbGH1T/jmbUEisWftJM+kZ60aFD3S1iYeXHwFp43SE3DGRnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796581842;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=gCVDXkrv9LjuZoiyztb3qmf4xhpkUf1Ck2kTQAG5iCc=;
+	b=KqEppnEZe1PeafRxg5066JHHG7RM6CnJIYfQmD/a1RhlmUR8R2VbvUdoUcealYsraP2F
+	 kwyDsIt+2EdpExy3r6Z/2qcd35BJj8jRYcLAW7nOi/2m8fJ9D4jm0/qulVogBz3oaStiJ
+	 YZIfRpYRXWZyOelyI93AD7QeqakXFMxwwhQW1AgBDfzZOXTM+2ZUY+X0hKbwblzOKvtjz
+	 u8FnwQ6EcARXuTrxmi2Eaz+40bdJ/4I46D2uKHnM2cxdQn8frfkl2BXU4FSqAgqa4ZQjZ
+	 xdE/72vXRQoqzy2Vd4EFtyHw7uimwM0mR7Mj4d2SyZSv65Skb87IaX/kHZfWYw9FgQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhxCFRrc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hcxGWyyi;
+	arc=none smtp.remote-ip=91.218.175.172
+Received: from mta0.migadu.com (out-172.mta0.migadu.com [91.218.175.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48436606A31F;
-	Sun,  6 Dec 2026 18:25:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFCAE606A321
+	for <bpf@vger.kernel.org>; Sun,  6 Dec 2026 18:30:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFCAE606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhxCFRrc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3361F0093B;
-	Sun,  6 Dec 2026 18:25:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796581514;
-	bh=psxhbi+uTnairvtG25VkoDNKWlanpWBWoooJsGUfzAU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RhxCFRrc7mh/QeDSVimd1DDS/3qfV4rJKk29TzD+dri8nbSPyM8Hxc/zIpW4gpVLm
-	 DbDEyKUu22swY0ABJLdSxenruUpXA9kjIsBz5rZllZYqw/313rQXT6P74T3lpCPj59
-	 sVk/bvFaAjbuBh7sEcv2IaSOTII9ju76iAJzJrW/V5awWuBye+HWsGfI2OsCyNDkTx
-	 zcagM3pO5aJeOwk090lupa/iaSfWuok0XCw9gwKsa8c2UD5lYoElDJYrfKcE+KXF3D
-	 2aHwSG1AAFXYAlgWMBw3pB52cvkG0nJ4S7C+be4JIv0v0bzhjaP0aki6QhfbVC+CUp
-	 QoWKQJIYVuUtA==
-Message-ID: <a68a2407-ad3d-4be9-9b64-1cf47a19c99b@kernel.org>
-Date: Sun, 6 Dec 2026 18:25:09 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hcxGWyyi
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DSZp1+vxrKyTsxqVN0S/2Z7R7oCnokhr56fYAR9pqWY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796581840; v=1; x=1797186640;
+ b=hcxGWyyi0FD6DH8qYpwM/zsgDtyV7dKc7X7pMQk6XOlDLWkaocmi2NlcVtqhby1FGUAYjvqX
+ GVsawf4zZSQxKaHhQqHAmEga3bi1JY0EnWyHtMbTeJAq/7MHMxBPN5TohpuyXKO5aenUJgwEhnR
+ +8yyIMH/dCArohJYLaFfL9yc=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c86ed44dbf45f1e8;
+	Sun, 06 Dec 2026 18:30:39 +0000
+X-Mizu-Trace-ID: c86ed44dbf45f1e8
+X-Migadu-Flow: FLOW_OUT
+From: Yonghong Song <yonghong.song@linux.dev>
+To: bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	kernel-team@fb.com,
+	Yonghong Song <yonghong.song@linux.dev>
+Subject: [PATCH bpf-next v2 0/3] libbpf: Poison an ALU relocation whose value does not fit in the imm
+Date: Sun,  6 Dec 2026 10:30:26 -0800
+Message-ID: <20261206183026.35420-1-yonghong.song@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -51,141 +67,68 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC bpf-next 01/31] x86/ptrace: Add
- regs_get_dwarf_register function
-To: Jiri Olsa <jolsa@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Masami Hiramatsu <mhiramat@kernel.org>
-Cc: bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org, x86@kernel.org, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Quentin Monnet <qmo@kernel.org>
-References: <20261202123035.10335-1-jolsa@kernel.org>
- <20261202123035.10335-2-jolsa@kernel.org>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <20261202123035.10335-2-jolsa@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/2/26 12:30 PM, Jiri Olsa wrote:
-> Add regs_get_dwarf_register function that returns value of the register
-> specified by its DWARF register number from pt_regs.
-> 
-> It will be used in following changes to read arguments of inlined
-> functions, where the argument location is described in inline BTF
-> with DWARF register numbers.
-> 
-> The x86_64 version maps the DWARF register numbers as defined by
-> psABI, other archs get the generic version that returns -EOPNOTSUPP.
-> 
-> Signed-off-by: Jiri Olsa <jolsa@kernel.org>
+Clang now accepts the preserve_access_index attribute on an enum [1].
+Each reference to an enumerator of such an enum gets a
+BPF_CORE_ENUMVAL_VALUE relocation, and the relocated value is converted
+to the type of the enumerator, normally int. With the llvm change [2],
+clang loads the value of an enumerator of a type of at most 32 bits with
+a mov instead of a ld_imm64: ALU64 for int, which sign-extends the imm,
+and ALU for unsigned int, which zero-extends it. libbpf patches the imm
+with the low 32 bits of the target value without checking that it fits,
+so a target value out of range, e.g., 0x100000000 for an int enumerator,
+is silently truncated and the program uses a wrong value.
 
-looks great! one question below..
+Patch 1 poisons an ALU relocation whose target value does not fit in the
+imm, as is done for a missing enumerator, so the program is rejected
+only if the instruction is reachable. bpf_core_enum_value() and 64-bit
+enumerators keep the ld_imm64, which gets the 64-bit value as before.
 
-> ---
->  arch/x86/include/asm/ptrace.h |  8 +++++++
->  arch/x86/kernel/ptrace.c      | 42 +++++++++++++++++++++++++++++++++++
->  include/linux/ptrace.h        | 10 +++++++++
->  3 files changed, 60 insertions(+)
-> 
-> diff --git a/arch/x86/include/asm/ptrace.h b/arch/x86/include/asm/ptrace.h
-> index 7bb7bd90355d..56e8aa589d35 100644
-> --- a/arch/x86/include/asm/ptrace.h
-> +++ b/arch/x86/include/asm/ptrace.h
-> @@ -317,6 +317,14 @@ static __always_inline bool regs_irqs_disabled(struct pt_regs *regs)
->  /* Query offset/name of register from its name/offset */
->  extern int regs_query_register_offset(const char *name);
->  extern const char *regs_query_register_name(unsigned int offset);
-> +
-> +#ifdef CONFIG_X86_64
-> +/* Get value of the register specified by DWARF register number. */
-> +extern int regs_get_dwarf_register(struct pt_regs *regs, unsigned int regno,
-> +				   unsigned long *value);
-> +#define regs_get_dwarf_register regs_get_dwarf_register
-> +#endif
-> +
->  #define MAX_REG_OFFSET (offsetof(struct pt_regs, ss))
->  
->  /**
-> diff --git a/arch/x86/kernel/ptrace.c b/arch/x86/kernel/ptrace.c
-> index 953d577ebadd..3c9f1dab294a 100644
-> --- a/arch/x86/kernel/ptrace.c
-> +++ b/arch/x86/kernel/ptrace.c
-> @@ -147,6 +147,48 @@ const char *regs_query_register_name(unsigned int offset)
->  	return NULL;
->  }
->  
-> +#ifdef CONFIG_X86_64
-> +/* DWARF register numbers as defined by x86-64 psABI. */
-> +static const unsigned int dwarf_regs[] = {
-> +	offsetof(struct pt_regs, ax),
-> +	offsetof(struct pt_regs, dx),
-> +	offsetof(struct pt_regs, cx),
-> +	offsetof(struct pt_regs, bx),
-> +	offsetof(struct pt_regs, si),
-> +	offsetof(struct pt_regs, di),
-> +	offsetof(struct pt_regs, bp),
-> +	offsetof(struct pt_regs, sp),
-> +	offsetof(struct pt_regs, r8),
-> +	offsetof(struct pt_regs, r9),
-> +	offsetof(struct pt_regs, r10),
-> +	offsetof(struct pt_regs, r11),
-> +	offsetof(struct pt_regs, r12),
-> +	offsetof(struct pt_regs, r13),
-> +	offsetof(struct pt_regs, r14),
-> +	offsetof(struct pt_regs, r15),
-> +	offsetof(struct pt_regs, ip),
-> +};
-> +
-> +/**
-> + * regs_get_dwarf_register() - get register value from its DWARF number
-> + * @regs:	pt_regs from which register value is gotten.
-> + * @regno:	DWARF register number.
-> + * @value:	the register value is stored here.
-> + *
-> + * regs_get_dwarf_register() stores value of the register specified by its
-> + * DWARF register number @regno in @value and returns 0. If there's no
-> + * value for the register in @regs, this returns -EOPNOTSUPP;
-> + */
-> +int regs_get_dwarf_register(struct pt_regs *regs, unsigned int regno,
-> +			    unsigned long *value)
-> +{
-> +	if (regno >= ARRAY_SIZE(dwarf_regs))
+Patch 2 tests relocations whose target values fit in the imm, also from
+8-byte target enums and with negative values. Patch 3 tests target
+values that do not fit, which make the load fail.
 
-Do we need to handle BTF_LOC_PARAM_FBREG (0xffffffff) here too?
-(we use a clearly out of range register number for it to ensure
-it doesn't clash with other register numbers)
+  [1] https://github.com/llvm/llvm-project/pull/232498
+  [2] https://github.com/llvm/llvm-project/pull/246702
 
+Changelog:
+  v1 -> v2:
+    - v1: https://lore.kernel.org/bpf/20261126175602.1882988-1-yonghong.song@linux.dev/
+    - Instead of checking the target value against the type of the local
+      enumerator, which also rejected bpf_core_enum_value() users, let
+      clang load a 32-bit enum value with a mov [2] and check whether the
+      target value fits in the imm (Alexei).
+    - bpf_core_enum_value() is no longer affected, so drop the
+      bpf_core_read.h comment.
+    - Move the tests to a new test_core_reloc_enumval_pai.c with
+      preserve_access_index enums, and drop the ___byte_unpacked and
+      enum64val___err_sign cases.
 
-> +		return -EOPNOTSUPP;
-> +	*value = regs_get_register(regs, dwarf_regs[regno]);
-> +	return 0;
-> +}
-> +#endif
-> +
->  /*
->   * does not yet catch signals sent when the child dies.
->   * in exit.c or in signal.c.
-> diff --git a/include/linux/ptrace.h b/include/linux/ptrace.h
-> index 2839d5c8eaa0..04f6e0fa7447 100644
-> --- a/include/linux/ptrace.h
-> +++ b/include/linux/ptrace.h
-> @@ -398,6 +398,16 @@ static inline void user_single_step_report(struct pt_regs *regs)
->  #define exception_ip(x) instruction_pointer(x)
->  #endif
->  
-> +#ifndef regs_get_dwarf_register
-> +/* Get value of the register specified by DWARF register number. */
-> +static inline int regs_get_dwarf_register(struct pt_regs *regs,
-> +					  unsigned int regno,
-> +					  unsigned long *value)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +#endif
-> +
->  extern int task_current_syscall(struct task_struct *target, struct syscall_info *info);
->  
->  extern void sigaction_compat_abi(struct k_sigaction *act, struct k_sigaction *oact);
+Yonghong Song (3):
+  libbpf: Poison an ALU relocation whose value does not fit in the imm
+  selftests/bpf: Test enum value relocations within the imm range
+  selftests/bpf: Test enum value relocations out of the imm range
+
+ tools/lib/bpf/relo_core.c                     | 19 ++++
+ .../selftests/bpf/prog_tests/core_reloc.c     | 53 +++++++++++
+ .../progs/btf__core_reloc_enumval___enum64.c  |  3 +
+ .../progs/btf__core_reloc_enumval___err_int.c |  3 +
+ .../btf__core_reloc_enumval___err_too_big.c   |  3 +
+ .../btf__core_reloc_enumval___err_too_small.c |  3 +
+ .../btf__core_reloc_enumval___err_uint.c      |  3 +
+ .../btf__core_reloc_enumval___negative.c      |  3 +
+ .../selftests/bpf/progs/core_reloc_types.h    | 93 +++++++++++++++++++
+ .../bpf/progs/test_core_reloc_enumval_pai.c   | 90 ++++++++++++++++++
+ 10 files changed, 273 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/progs/btf__core_reloc_enumval___enum64.c
+ create mode 100644 tools/testing/selftests/bpf/progs/btf__core_reloc_enumval___err_int.c
+ create mode 100644 tools/testing/selftests/bpf/progs/btf__core_reloc_enumval___err_too_big.c
+ create mode 100644 tools/testing/selftests/bpf/progs/btf__core_reloc_enumval___err_too_small.c
+ create mode 100644 tools/testing/selftests/bpf/progs/btf__core_reloc_enumval___err_uint.c
+ create mode 100644 tools/testing/selftests/bpf/progs/btf__core_reloc_enumval___negative.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_core_reloc_enumval_pai.c
+
+-- 
+2.53.1-Meta
 
