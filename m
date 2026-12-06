@@ -1,62 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796514145;
-	b=JiU5mCC2Gv9oposi9GOvEtlJWIM1TAlm5mjC1bKCv+PXBAra9E1F7bl5Vb2H6JadluoN
-	 Xm4O2V8nGV+/U6jVpCwsXOCVyn7lbps1H6BKLgv5Z7ixYVQT1lDi6cZXBNDLn0KHZyGG+
-	 ySJWn0ryLiSgCfYA711mqxcv0sIleqJybeDy0hXGxuXz9PvW/0nE4rQeAX2f0AEw+zRA7
-	 Ctr5pB2n1X51ceRcrcEcncOlmCn/jIqOoU9ai/RcNN3ksoMcHABZflc5eWqVjQ0+rO7sc
-	 jq3Aqy+max6c87wkm480+WSTfEKcrHpiwQS0bRNBqFu834O69QeSfJTfhhzHy25gG/g==
+	t=1796518643;
+	b=z4RNBcz4gJrP6MalrbmHmE+66FMxvVLKzUcmJZDDqjKfJigFAeFHGkJVM0sPGCEqOXws
+	 jnJZltTr0Gg0Ig+FZhcVfZtuGoZu+sBX3cBpao6dhAEhFeNsqznpFHSfkvo+Yt16fjyrS
+	 9fj45ze5m8nPIwZxUeCbEFYYpBznDxfeEirgU7n2GAxe3IAHV+wiJbdLlJyK87AMbAO/2
+	 HmlncZLSpN0IgXTANlx7KVFprICjaWoRRKRDbM4irJve3cZXBELy8YlqNB6VnqVPDEToB
+	 +MtZFa6ojdbMn/AFj0zrqrV/vaJH8p8k1z+Y6EqxZLZJQz7GAR//nWpx1sDNuyQ3o4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796514145;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oC1PXMdWb0SF9evmNhMQ22X5d/eouWl4ahA8XgvA8GQ=;
-	b=oL0fTunKbSiz9n5O5CKf3urq6gQwEtXBxixzwoUC+BWyvkO2Ppp0ozmupqkd3QoZK9Ea
-	 9wbdSzrM+Lfn81qbYJZSTTYVPv9M4QsnNDMhZU/xHT8LwRp04Jy8RDTBkbT/Oz2+eXEER
-	 N/Sde+j9ZSfGS3FSLxainikf0LBKC+XCyvoOGX2vf7dfYT7wJVPFhjmvfZ9dIeqWhKp/j
-	 isTABzlyc8kVPFwnDG1P0hHOVXgR3rQha7nDXElDWeB2uG7daEurT6CICcV38vWB+8Y2g
-	 VezsXv51CpqNBTC0aaSPqrOBT+ASHpkf0PojYIscPL3FKo1ckoHdmDLSd5+KZ1agQ2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796518643;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=1VWo0UdJFNyfFFfQWdgKNVgG0UxhG9aF2SR6SH+YETI=;
+	b=mBH33psa3g/Hwe9qQdfsA7cerm59LjV6V8Hxu8yfHP34sJO6a8opmz9ncPwlX4yGrMgu
+	 E3qPP+jLhgxl2MWbgwF1pUplQY7AZXFj2QCNmpFvUOmHACy127mzUKk/AFqfB7HUbb79e
+	 4zzvnAICKX1JEi3Chj4Cj3Ym0NmfPUJKwxFlq0ZCjN/DeEHh5N9M9fZ6jVSksNFGK86wi
+	 up1m7WkdfIO1rmPJTx7BTzOiIu0u05QYuOGhUfwO1aYYKOp4F6iDFamFkjG2S/bKQSBZc
+	 XiD6TrQSIRgxi72Tik9SwDtQjm5PbG7eeAFVuwc/f2Fu5J8z6iMXWpErf2svFiTX9Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1JR2Jae;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sjd2qGmk;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 730F7606A31F;
-	Sat,  5 Dec 2026 23:42:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F1D606A31F
+	for <bpf@vger.kernel.org>; Sun,  6 Dec 2026 00:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54F1D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1JR2Jae
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C9251F0092B;
-	Sat,  5 Dec 2026 23:42:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796514145;
-	bh=oC1PXMdWb0SF9evmNhMQ22X5d/eouWl4ahA8XgvA8GQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b1JR2Jae/T4GmFNJK+HbJ7h0nIlIPKLSHj3N+njEwBU/wG4UICTp7uplNMwpbV5Y6
-	 0US0nLkZaxk5oBr2aQ5Kcbzs1jhFrtO9yKWoy/HREMa+lZ4LiwgxW3tuMqxruAmvBy
-	 Y3B95sNVIwEp8Xu80HakaLnp9EugEkZY0FWpE+lmGU3MMNkizip5AM8IEGZ9CtZIlB
-	 X8ipVbmVmi6kxpQjiwvc+nTPDiWiV5YqxpP0l/OoG32HJNETyz3xTWgKxlzW/ugUTa
-	 4lZEVQ2A+cyrwgY3l+XvGD8A64Ww+MGv0WADjrKGOw8Aml7jMYzMrzSI2Wufh39NPz
-	 HSxNK6YGNhKtA==
-Date: Sun, 6 Dec 2026 00:42:16 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, luca.boccassi@gmail.com
-Cc: paul@paul-moore.com, andrii@kernel.org, bpf@vger.kernel.org, 
-	casey@schaufler-ca.com, daniel@iogearbox.net, eddyz87@gmail.com, gnoack@google.com, 
-	haoluo@google.com, jmorris@namei.org, john.fastabend@gmail.com, jolsa@kernel.org, 
-	kpsingh@kernel.org, kuni1840@gmail.com, linux-security-module@vger.kernel.org, 
-	martin.lau@linux.dev, memxor@gmail.com, mic@digikod.net, netdev@vger.kernel.org, 
-	omosnace@redhat.com, sdf@fomichev.me, selinux@vger.kernel.org, serge@hallyn.com, 
-	song@kernel.org, stephen.smalley.work@gmail.com, yonghong.song@linux.dev
-Subject: Re: [PATCH v2 bpf-next 0/4] af_unix: Allow BPF LSM to filter
- SCM_RIGHTS at sendmsg()
-Message-ID: <20261205-wimpel-mitmachen-wachsen-c767aabe9f96@brauner>
-References: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
- <20261204163412.988198-1-luca.boccassi@gmail.com>
- <axNi4aU78yaigWx-@google.com>
- <DNCELO8NT5RN.PNBJWTFAIKO@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sjd2qGmk
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8c6c06b3321so1404920b3a.3
+        for <bpf@vger.kernel.org>; Sat, 05 Dec 2026 16:57:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796518642; x=1797123442; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1VWo0UdJFNyfFFfQWdgKNVgG0UxhG9aF2SR6SH+YETI=;
+        b=sjd2qGmkw2vHxdRVPJhtZ6Zp4XPrtKy1PSzmNzwsg6JME38TWVM2jS6wJTZJGPuwEs
+         VRS04GmQzB9OksbYkynDZHlO0JVzQTh35mYcDvpnEdHglaOmAecnyJ+/8UY1LS2UQ1OY
+         3hDBSgrkFLEAswtUnrMkrfeHFWVa7UAglJviPjFYV3/6E9B0KSv8BMQlcPZrvFvpUV+f
+         NEpqUp1w6QczmMZ9Z/8/DHCe+O5PoS3GKjcOwVLARx6ba/F9V2tt/ohOws0IESNxvfID
+         rohwYep3ujOav6nr3FpnfiithPjOWg9HIwofCnN/LQYiZKdFk/KHbSe8grP9HnCNeViY
+         e1lg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796518642; x=1797123442;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1VWo0UdJFNyfFFfQWdgKNVgG0UxhG9aF2SR6SH+YETI=;
+        b=VV99i4+tLurUcdJRb3fR0zDIiCxuq0BwzdL6FhCkSDCakHBhfTl40Z30F0ulpsAXds
+         lSoo7oduCGEl3TUKpZfrHPtYfS5W7ojeoLOYulkZQJLdguZB7pu8BQ0XT7PWbl78EJyH
+         mfsnp+Ln2LjDh25SisimvMnb7TObVf3pJJKeKb6002q9N3jGh1jUCUOUlSzBOYIGiHS9
+         rHvxbwOWr2IDZkb9kSQNW3+BWPKfdcoG7sidZtrVSZUcrztbAXkQksWf+RzsLmsSmzxA
+         J4DogLzLK6MBAclFGFpfNrKkU+ZgcFhU6P5i2jsyD9y2mRZEcy5tHVBSK9STIazN4UdA
+         AKIQ==
+X-Forwarded-Encrypted: i=1; AL+hErHIrBl+nDiCYP6R0OLykCWvHWA4V4DVYjLaiY9GyNRQ8xpBmCa5o+W/wv66lMbBsihKRio=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHu019VzmY5dza4Rt/UVXHQuqlVqFOCQOMM0EQeuFM8epShVvDA
+	Ei9786YpuMkoniINWGdUHue4OIK2zPmDNrImqIiCQrnVZWG9rdkRJy1L
+X-Gm-Gg: AZFdTZfVE5QqZmxRaZ6FqNK9bWxRIWxH0Qyjs88ZIOfZxvZ5grI8ZlrSPJ+s7FQXqhb
+	Eiy1rWathGsaDohJiE/qXO2zlI+956koQOi67FuPWSQQs/qXIg4g2PgDsidxBqmKLdmWEFyjqr8
+	ph4GrxDjFrywXnaWUKMWjZR41bCCkAV3glNpxuC3CEN7H9d/YluX9rvo0PIR50MwlCrYJDTLcYC
+	L0VeYmDr0U4R06vBjRGYNepV0yqW2mQ3rdX1rRgwjYvQnxmopRGeFB+M8H5aFyzd5xWoIClswh8
+	5feZyGinZTb3mx2X4OtVBp9fGgFmkSChyA2TmWIwCppna8RXWfoj4hqCQxeOVSE1aGdSqC6VDnx
+	kBJKeeXfb510/TbSCm1ukAEhCg6wVxBI7x0k9WmxF0dPBuOvbK5xIgMec9HjZteHkefbC3tB31f
+	lgVjkaw76U+YaFXvi8Taw/KUdMUxqkDmsL6lNesTkx96rl9br55hJOVe1CpSjc0kNJWbjdIDUsT
+	dOkyqbJgR211TVrECcQazOdeCtgkvjYL7xuOJ9/vBLfxr+iw23+npOYQFp+c49I7wWEU/t5K7WM
+	HTa/qo06GIt1Kt0tHlxbcbGgtCDK3uV1Xh6mznXeZ7N4efEYPLC+/rezA716mNJofC1VvsXF3XV
+	h2CIi+uRpXXQI3qZHJbmCuyk5/o0b4F75cXc=
+X-Received: by 2002:a17:90b:2682:b0:3a4:b0f3:6597 with SMTP id 98e67ed59e1d1-3b5e047a456mr6090750a91.0.1796518642337;
+        Sat, 05 Dec 2026 16:57:22 -0800 (PST)
+Received: from localhost ([153.61.198.253])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6166ab02esm3063122a91.2.2026.12.05.16.57.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 05 Dec 2026 16:57:21 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 06 Dec 2026 00:57:20 +0000
+Message-Id: <DND8PHZ702N0.1O5FE7F9TWUN9@gmail.com>
+Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>, "John Fastabend"
+ <john.fastabend@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>,
+ "Song Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>,
+ "Jiri Olsa" <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>,
+ "Ihor Solodrai" <ihor.solodrai@linux.dev>
+Subject: Re: [PATCH bpf] bpf: Order map writecnt against frozen for
+ read-only maps
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Zhenwen Liang" <zhenwenliang@google.com>, <bpf@vger.kernel.org>
+In-Reply-To: <20261205204758.954959-1-zhenwenliang@google.com>
+References: <20261205204758.954959-1-zhenwenliang@google.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -66,89 +106,13 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <DNCELO8NT5RN.PNBJWTFAIKO@gmail.com>
 
-On Sat, Dec 05, 2026 at 01:21:47AM +0000, Alexei Starovoitov wrote:
-> On Fri, Dec 04, 2026 at 05:07 PM Kuniyuki Iwashima <kuniyu@google.com> wrote:
-> > What has been changed then ?  Any context ?
+On Sat, Dec 05, 2026 at 12:47 PM Zhenwen Liang <zhenwenliang@google.com> wrote:
+> That brings back the issue fixed there, where the known scalar "is not
+> guaranteed to be exactly the same at a later point when the program is
+> executed". It needs both reorderings at once and was not reproduced.
 
-What I objected to last year was that
+So there is no reproducer and it's all theoretical.
+Pls don't send fixes for bugs that you didn't reproduce.
 
-a) only having lsm support wasn't good enough. We also needed to be able
-   to turn this off completely without it.
-b) fds cannot magically disappear or the fd list cut short as this
-   messes up the order. With -EBADF in the slot, an opt-in and a flag
-   the order is fine and it's transparent.
-
-> bpf lsm can do a part of this filtering already:
->
->   hook                 runs in  socket types      limit
->   -------------------  -------  ----------------  ------------------------
->   socket_sock_rcv_skb  sendmsg  dgram, seqpacket  silent drop of the skb
->   file_receive         recvmsg  all               final fput() in receiver
->
-> unix_dgram_sendmsg() calls sk_filter() after unix_scm_to_skb().
-> So socket_sock_rcv_skb sees the receiver and UNIXCB(skb).fp.
-> unix_stream_sendmsg() has no such hook.
-
-We woulde us it in at a bunch of cases. Two immediate ones that we
-already tried writing:
-
-(1) System services that have to accept fds from unprivileged peers
-    but must never end up holding certain types of files. FUSE files are
-    an obvious example but there's an a lot more.
-
-    SO_PASSRIGHTS doesn't help because we need ot receive some fds.
-    Filtering in recvmsg() doesn't help either because by then the
-    receiver may hold the last reference and has to put it.
-
-(2) Request filtering. A service is sent sockets or pidfds with xattrs
-    set on them and wants to reject the ones for requests it doesn't
-    want to handle based on those xattrs (they can be read locklessly).
-
-sk_filter() is a good place:
-
-* we're in the sender's context
-* we know the receiver
-* the files haven't been queued yet
-
-The crucial part for is that a file we reject is dropped right there and
-never makes it to the receiver otherwise the receiver will be
-responsible for cleaning it up which can be abused for a targeted DOS.
-
-So file_receive() doesn't work for this. socket_sock_rcv_skb throws out
-the whole skb so it doesn't work either. We need to be able to filter
-for fds we expect and want.
-
-The receive side has most of the pieces already since we did a lot of
-work in that area in 2025. Ever since SO_RIGHTS_NOTRUNC a file that an
-LSM denies in recvmsg() keeps its slot and gets the errno instead of
-truncating the array naturally preserving the order and thus allowing
-very targeted drops while leaving the array itself alone.
-
-So what we need is:
-
-* a per-file verdict in sendmsg() for all socket types, after
-  unix_scm_to_skb() and before scm_stat_add():
-  - unix_dgram_sendmsg() next to sk_filter()
-  - unix_stream_sendmsg() and queue_oob() for the skb carrying the fds
-
-* the file needs to be dropped right in sendmsg(). It can never show up
-  in the receive queue, the inflight accounting of the gc graph
-
-* recvmsg() puts -EBADF into the dropped slots and raises a new MSG_*
-  flag so the receiver knows fds were dropped. It can't be MSG_CTRUNC as
-  that will result in an abort in userspace.
-
-* receivers without SO_RIGHTS_NOTRUNC don't expect holes, so for them a
-  drop fails sendmsg() with EPERM like SO_PASSRIGHTS does
-
-Given that last time there was opposition to the idea of letting lsms
-modify data there's no need to pursue an lsm implementation.
-
-I have a bpf only series for this that will also allow us to neatly
-extend this for other filtering.
-
-I'll send that out soon.
+pw-bot: cr
