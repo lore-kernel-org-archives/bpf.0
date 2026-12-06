@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796551940;
-	b=f2LpkHvjQU46/3JwlFecnoI7a+GDZgQkbqlaRIEL6j4/GbpXVeTRJsuvtk4ngc1ShbGS
-	 nGGY61ACYxrmiQzrpl3IKscNq5gq3Jgd0qm8Bm5GDtSQVFH4+auIee6qTwWPErbTaUUpI
-	 8j4/G1JAIYG9jahuBt25zXUQ0whh6fZFdpRU/N0WvflOM9pY7hB/wuG0MtP7Ni6GwC+v4
-	 T6TXSY1DSQYEvfDsGlDt8lsS2eiV5/wrhH5I0tIrDsZl+Kpf10ZG2LU9Zoo2RPn2+wvmS
-	 740aNEatxOSa+v1EKErLAMf7JOJlW9Vh0/uHTJdoQ7YUQ9h2PIc067pT2ye47PY16Xw==
+	t=1796552074;
+	b=TiPvCdsqp9haXJk9WFYcx/O5jMhKuDgTWEY6TrwuRVZk7rlDh6VsPzrQBowRQkQgRi+n
+	 BtYY9/bPK1VmLw81rAVAfvY5yG7P9G86Ipdd/3D5IeBaVifwCTD06lx5f7vMweGAhjnX4
+	 mVorXnzjkUkHdKBFXbsk3RvMf77ZXFKSQFRGZPoh8J6kVq1qS9ANMhiVGiAIhaDVAXOys
+	 zE7UFxeupsqLHMco7Z0DZJijbNy1yAUarREAD/oHLQPGi79auFSeCd3+YM+LxRK1NlnFu
+	 IMF/G1vY8rJLycqTkfanpVOPxKTOGdplWtQs4mKh87rXVTa592ayVI21EXspT6WDPRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796551940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796552074;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=jh5FQcK2K5M/bL+Go4Y1RTby6ZsiZFhlurMu3IXfr7M=;
-	b=Rqadq/SrBYTnY/f0FkJisdVaALDX9cnGDWB5C+SvvO8iYlOMLKcbo82gE/OR27ao8mCl
-	 yTsKbA9TAwtpH2dOZ98ANoBiZPyw9+drDnyjYtpq5mf6O06bUrGQ1tlpnaFZFpqkwoLuM
-	 YFq0o0caz5rLZcU+7E5IWbiHVGav30yT5tZUXo3dHgP6R+if+CRisRX58k2zNTSnV4CG2
-	 oo9NGZg2vKOiNlV38JUa5+e/pS1bRapi/rJ9h01hKtpLzgdDytXNHqNkOMTIAAAVZ9KoN
-	 hRlvPhEBr7JqOTc08EgE4EwE6tpgwxD4JW2tVRedmK6/fVNbwXZOMaUfGPw6Dtvaqfw==
+	bh=mZwEuuOnryFKUvyytHWPjjwHxBTSbPZTNo2/l+WbYMY=;
+	b=LFtkDJop9iRyIyorsEVEJ6/8Qcl7JsmcEEiqtnz2fT+cy2xkKPVZUlBHzrEs82EVMJ8/
+	 8XMW4rKx+vpvXHrig+z/RE3pVCzxLznq9nedO9I1+ArT+E3nIJh3qvHAvZjbV38lgq70c
+	 9ON8O80NVTWnJfDzDKXS5WADGmLtfeMWXvgvBSkFIG4t22GiXyg5I/XJyLQWoNZ95f0gO
+	 xa3Yo/6Ud850wkJ0YybzYSBSPBfHyp+lKJ5mOuX3J8SzvkhjbTPpyFPJLAMHemMkpwnyg
+	 MbqgvU7EG5fEEGbyg8yZpqZUy12CwKWkL0s6eWj038o7dzBD1q/pTHmXoaLTdfZKOKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YbvZLmhW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff1VYDar;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 467BA606A31F
-	for <bpf@vger.kernel.org>; Sun,  6 Dec 2026 10:12:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C5D4606A31F
+	for <bpf@vger.kernel.org>; Sun,  6 Dec 2026 10:14:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YbvZLmhW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F06471F0092B;
-	Sun,  6 Dec 2026 10:12:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff1VYDar
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0D7D1F0092B;
+	Sun,  6 Dec 2026 10:14:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796551940;
-	bh=jh5FQcK2K5M/bL+Go4Y1RTby6ZsiZFhlurMu3IXfr7M=;
+	s=k20260515; t=1796552074;
+	bh=mZwEuuOnryFKUvyytHWPjjwHxBTSbPZTNo2/l+WbYMY=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=YbvZLmhWcxHC8rbikJF08GOoSly1yssvJILkwOlcpIdQaB2hPDLgC94y9xJvosfx+
-	 NF6kRX14xXEB4eboKSEDPRIZfMAVZDYBFjJW6hieMr90XfycsgVAjFaHKz3BTZXrA3
-	 z9nAauFSCR8KfZv+NKk0A2twHS9DzwX85STjL8NZGdiEAoIaAY4MsQYJTMy2IZpu/4
-	 5CH2pFQvp4p+OrJBylgzHvH5gR5/LWTZsSXBPYpOPpbbRmsMFct33QaXUKsnHJiGWV
-	 ZDorLULx+wHK4yI2XIj8ic2VAFyq4cXZNVX/fcG8GBvUDeG+/p+Fv/ntHSsinn7rLf
-	 zw/N3Tf4zrwbQ==
-Message-ID: <sashiko-outbox-252337@kernel.org>
+	b=ff1VYDar3pB8vqWB/jND9hX/5cnjoYLnnMIp/4Bb68Y9AkfgTL+Q5vwtA9doq/4Ty
+	 aDndFUNy3DgazbpDn0XHUonNSPGcenda/wjWmCCVFOwtLNl2uJCZ7awFbj3bgvxp/I
+	 1fW21M5UnigPpGlNYEPDQU94KcaHqq15+k8vUoJ10pb01VnjUnX+WtKJ9aomtKwolK
+	 VanKwhsWNXSgKZ4UZkvX+J4tubs11hJX53Voo8V06PZQaa8IjiCSNRhQ5AhMk8EIv0
+	 ANPbtsYtuiNGruYlEflby8wduxdTcGEziEaJ/W+06NpHgnXwxr+WBLeUThnZwWjTwF
+	 SlXj8CQTb1xQQ==
+Message-ID: <sashiko-outbox-252342@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 3/6] arm64: patching: Add nosync helpers for
- instruction copy and set
+Subject: Re: [PATCH bpf-next 4/6] bpf, arm64: Defer JIT instruction sync
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Xu Kuohai" <xukuohai@huaweicloud.com>, bpf@vger.kernel.org
-In-Reply-To: <bbcaf7df94dcdd01625a78ad3038fbe8fc6bac65.1796545068.git.xukuohai@huawei.com>
+In-Reply-To: <190c80959b4e35c8eadaa06dd0ed199c9500ebb4.1796545068.git.xukuohai@huawei.com>
 References: <cover.1796545068.git.xukuohai@huawei.com>
- <bbcaf7df94dcdd01625a78ad3038fbe8fc6bac65.1796545068.git.xukuohai@huawei.com>
+ <190c80959b4e35c8eadaa06dd0ed199c9500ebb4.1796545068.git.xukuohai@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 10:12:19 +0000
+Date: Sun, 06 Dec 2026 10:14:33 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,109 +59,80 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: missing local ISB on task migration before
-  kick_all_cpus_sync()
-- [Low] arm64: __text_poke() duplicates flush_icache_range() and its
-  KGDB check
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] bpf, arm64: bpf_arch_text_synchronize() omits local CPU ISB
+  after migration
 --
 
-commit f0adbfc81bbc8b0254c57fd9e19c900c17d58113
+commit 8b2bf7fd475c1e8e55dccee21aa58f89891e3c3e
 Author: Xu Kuohai <xukuohai@huawei.com>
 
-arm64: patching: Add nosync helpers for instruction copy and set
+bpf, arm64: Defer JIT instruction sync
 
-This commit adds aarch64_insn_copy_nosync() and aarch64_insn_set_nosync()
-so callers can defer cross-CPU instruction synchronization instead of
-sending an IPI on every poke.
+This commit implements bpf_arch_text_copy_nosync() and
+bpf_arch_text_synchronize() on arm64 to support deferred JIT instruction
+synchronization, and switches the JIT error path to the nosync copy.
 
-> diff --git a/arch/arm64/kernel/patching.c b/arch/arm64/kernel/patching.c
-> index 09f019c6547a0..5e28476db046c 100644
-> --- a/arch/arm64/kernel/patching.c
-> +++ b/arch/arm64/kernel/patching.c
+> diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
+> index 3ac287580d224..76d25947ace65 100644
+> --- a/arch/arm64/net/bpf_jit_comp.c
+> +++ b/arch/arm64/net/bpf_jit_comp.c
 
 [ ... ]
 
-> @@ -126,7 +127,15 @@ static void *__text_poke(text_poke_f func, void *add=
-r, void *src, size_t len)
->  	}
->  	raw_spin_unlock_irqrestore(&patch_lock, flags);
-> =20
-> -	flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
-> +	caches_clean_inval_pou((uintptr_t)addr, (uintptr_t)addr + len);
-> +	/*
-> +	 * IPI all online CPUs to force them to refetch the new instructions.
-> +	 * KGDB uses IPIs to round-up the secondary CPUs during the patching
-> +	 * operation, so we don't need extra IPIs here. See the comments in
-> +	 * flush_icache_range() in arch/arm64/include/asm/cacheflush.h.
-> +	 */
-> +	if (sync && !in_dbg_master())
-> +		kick_all_cpus_sync();
-> =20
->  	return addr;
+> @@ -3288,6 +3288,18 @@ void *bpf_arch_text_copy(void *dst, void *src, siz=
+e_t len)
+>  	return dst;
 >  }
-
-[Severity: Low]
-Can this call flush_icache_range() when sync is true and
-caches_clean_inval_pou() otherwise, instead of duplicating
-flush_icache_range() and its in_dbg_master() check here?
-
-arch/arm64/include/asm/cacheflush.h already implements this exact
-sequence in flush_icache_range().  Calling it directly keeps the KGDB
-workaround in one place and avoids relying on a transitive include of
-linux/kgdb.h in patching.c.
-
-[ ... ]
-
-> +/**
-> + * aarch64_insn_copy_nosync - Copy instructions into RX memory, no sync
-> + * @dst: address to modify
-> + * @src: source of the copy
-> + * @len: length to copy
-> + *
-> + * Same as aarch64_insn_copy(), but does not IPI other CPUs to refetch
-> + * the new instructions. The caller must do the synchronization before
-> + * the text is executed.
-> + */
-> +noinstr void *aarch64_insn_copy_nosync(void *dst, void *src, size_t len)
+> =20
+> +void *bpf_arch_text_copy_nosync(void *dst, void *src, size_t len)
 > +{
-> +	return __aarch64_insn_copy(dst, src, len, false);
+> +	if (!aarch64_insn_copy_nosync(dst, src, len))
+> +		return ERR_PTR(-EINVAL);
+> +	return dst;
+> +}
+> +
+> +void bpf_arch_text_synchronize(void)
+> +{
+> +	kick_all_cpus_sync();
 > +}
 
-[Severity: Medium]
-Can a task that migrates between caches_clean_inval_pou() and
-kick_all_cpus_sync() execute stale prefetched instructions on the new
-CPU?
+[Severity: High]
+Can bpf_arch_text_synchronize() return without executing an isb() on the
+calling CPU if the task migrated after bpf_arch_text_copy_nosync()?
 
-caches_clean_inval_pou() only executes isb on the local CPU.  If the
-caller migrates to another CPU via a voluntary switch from a thread
-sharing the same mm, switch_mm() is skipped and __switch_to() issues
-dsb(ish) without an unconditional isb().
+bpf_arch_text_copy_nosync() runs caches_clean_inval_pou(), which only
+executes isb() on the CPU performing the copy.  Because synchronization is
+deferred across preemptible work, the task can migrate before calling
+bpf_arch_text_synchronize():
 
-CPU0                              CPU1
-aarch64_insn_copy_nosync()
-  caches_clean_inval_pou()
-    isb (CPU0 only)
-... task migrates to CPU1 ...
-                                  __switch_to() (same mm, no isb)
-                                  kick_all_cpus_sync()
-                                    skips this_cpu (CPU1)
-                                  execute new text  <-- stale prefetch
+CPU0                                CPU1
+bpf_arch_text_copy_nosync()
+  caches_clean_inval_pou() (isb)
+  ... (task migrates to CPU1) ...
+                                    __switch_to() (dsb, no isb)
+                                    bpf_arch_text_synchronize()
+                                      kick_all_cpus_sync() (skips CPU1)
+                                    dummy_ops_call_op()  <-- stale prefetch
 
-kick_all_cpus_sync() calls smp_call_function_many_cond(), which excludes
-this_cpu, and sending the IPI does not guarantee a local isb() (for
-example, GICv2 gic_ipi_send_mask() uses dmb(ishst) and writel_relaxed()).
+On arm64, __switch_to() emits dsb(ish) without guaranteeing an isb() (as
+documented in emit_pte_barriers()).  kick_all_cpus_sync() executes
+smp_mb() (dmb(ish)) and smp_call_function(), which clears this_cpu from
+the target mask and skips SCF_RUN_LOCAL.
 
-Executing newly written text on CPU1, such as a reused BPF prog pack slot
-that held AARCH64_BREAK_FAULT, can hit stale prefetched instructions and
-cause unexpected BRK faults or corrupted execution.
+Sending the remote IPI does not guarantee an isb() on CPU1 either, for
+example on GICv2 or when no remote IPI needs to be dispatched.
 
-The same preemptible window exists in __text_poke() when sync is true,
-and aarch64_insn_set_nosync() shares this contract.  Using on_each_cpu()
-to run a local isb(), and documenting that callers of the nosync helpers
-must also synchronize the local CPU, would cover every online CPU.
+A caller such as bpf_struct_ops_test_run() can then immediately execute
+newly patched code on CPU1 with stale prefetched instructions from a
+reused bpf_prog_pack slot, hitting AARCH64_BREAK_FAULT (kernel oops) or
+stale code from a freed program.
+
+Executing isb() on the local CPU in the same non-migratable region as
+kick_all_cpus_sync() (e.g. under preempt_disable(), or via on_each_cpu()
+with an isb() callback) would close both migration windows.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796545068.gi=
-t.xukuohai@huawei.com?part=3D3
+t.xukuohai@huawei.com?part=3D4
