@@ -1,100 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796597884;
-	b=j1n+43qkXj11FehI6CN796AzaX0ksVuhEPZa3IT8SfWczsxnBPUlPWcXUolq12W8EovR
-	 +AqKK2mPOyWJKGzgqsZR6NZDHtgD9oAU/5bWAPHmImKdsvy474QqjiT/uauR9JCZmUOq+
-	 zsSThcLXfccrEsPBd6OqXwuTRpERSIe+USo0Jl59fsQch4sVxAJ2cY5KH5TG8EGruxh8w
-	 BtkguHFyKH8u65Q1lpPN/h11YjSUye4LwVLauzDMzMe20R4ZSx7UPM0cwlx3vyy2Om0Cl
-	 Q04GHrBmSDzsslqHaw1wGs5I5B+xv+VBDgxawgdxRepXz7R8AvKXLVMUJXW7P7QSjew==
+	t=1796600242;
+	b=VjnnZVYzp7pw/TK5TSOXOP+kJraBaSgXXF4GO4aNGv+E/YE6F0uGZ8i4aPSipjeJsx4t
+	 Ad8RbcpPGh6thCPKF3If5XS3VKBZMNnu5bJ2zOJZE1s7nNFijSr2ZkXAafao39wAr1Kb/
+	 wFYvAwKJw5egGj+81r42+rfG9RrCKpD0sD69AwTZTCKmESU1JnuN6HMRFxZ1rTWqrgSIY
+	 B6u1cFcShXpCmaDQgz4YW6QtdgIwTwSILD9iyp8ODpXTOQ1GYm0f469FO6lKt3D8DT9NL
+	 NeEkKqtuzNL+k33AzmEpqGAC+/kA1o6aAQY2IYoupEqRWh6v7vnhkq0yPhz6MDL3rJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796597884;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=jqgbv4j4H78EXxnbxpNe7b6zawr/+zmWBjdeUQGhfM0=;
-	b=mFISYESrXSIu4yQRYxEB42F9Rk74Bu9N7fyiTYGBi5cl15/VG1JR11Pnj1eBoD6ISJD8
-	 CMSE42c+uUC96djfgMPpb816K58AUUaDb1GiUc2niu2AM7TDcgdUiEbuy8gx9tlXgukc6
-	 99JcYX06mwl4YDSwgp8fYMknf30OFwRSjJPIEM1RUYambBbX057HWH04uj1mVjmaSvIIi
-	 spbQhHnc8BBTjnzOFZenniAfbRDAFnZVasACwwIAQ61sedVmoPVHlGnGmdGOMCZ8cHdtu
-	 ZcfH45FMAr1vRqd48UJUvkhY+RGJQkQ6ofLL1BZ51gDfxiSkow5YIo7YO4X2wcQL3fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796600242;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zPdOCKbufM8RTGxHGG87Kb/SGeym/MkxOIFg1V3SqQ8=;
+	b=qx8MQ+UIXcH3LfX4PA5qYTfMXAN6O/vPSM7KbkNiM8rgbjsNVLpwYWm8ErNMv2tIkrWX
+	 GIz+Re+E1EBfIW0Snj0lDb+N/T7g2ROvHXFoVC3NdRzizEPWM5FGwpWymjsxP2dhlbb1a
+	 7tR66GU/1ziZqZqhTy1FnCJGq87IUxWL1Jo0/ibf0nrt4iIjdaT9Qxl/Bq3yRBbdk/+WI
+	 HFTRJfVs1GxHX5ZocGkGSyTVm1MN3mntD3yc9I/JQ1PHIMAk7r4dPcB5JUgBraFeAPwZU
+	 iUWNjtZVyw9tkb0C9Wn/PrwFVM/1bvSj/taWojh1Gr5pchuEBYPBPkgM1Z1Fa9mFF1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1hUUFaY;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=USFZjI4D;
+	arc=none smtp.remote-ip=91.218.175.7
+Received: from mta0.migadu.com (out-7.mta0.migadu.com [91.218.175.7])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D5FA606A321
-	for <bpf@vger.kernel.org>; Sun,  6 Dec 2026 22:58:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D5FA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD03606A322
+	for <bpf@vger.kernel.org>; Sun,  6 Dec 2026 23:37:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AD03606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1hUUFaY
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e060f22dc2so392791b3a.0
-        for <bpf@vger.kernel.org>; Sun, 06 Dec 2026 14:58:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796597884; x=1797202684; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jqgbv4j4H78EXxnbxpNe7b6zawr/+zmWBjdeUQGhfM0=;
-        b=A1hUUFaYo4PBtSAsB3YDBn/ibslj/UVaRtQloaxjW+2NlrMVXW7gXja9KmSHmHVhYj
-         YU4zAhn9LYXflMTY5WXT7w0PmN4Wdt4b+Le6EjK68M0yS+g23FYiYqj/x3yEii1wwBF2
-         8OWyZ32xUr1G9S8XdNjgEx6/5qZKLaPzP5Nzpl/Ron8Pe9aK//uTaOQRsunlHGRcwwvI
-         BE4wG0SrkF6C1QtEVR4Woc/JwiAoMCdBrTBkongcifdnCwif1Ywbny+FDtFXnO0gaCnT
-         IaDXCrf1UgPcugP2En6SWRE62DM5vR3vRXEkpYGRJY7kGqk6W1DfQr045u02ODdd1tPB
-         c/vQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796597884; x=1797202684;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jqgbv4j4H78EXxnbxpNe7b6zawr/+zmWBjdeUQGhfM0=;
-        b=yKjE0GYAdM9bhJEw51RWjLq8Bby4sOQBO9UeomXjl58y7+RcDCFiJAPGw9gfy0ETEN
-         VG8txMIwXDTBieo1zyb9h8B0w8oxzRY3g0nYpnwE+Tr9chw5d+VkO/eNnwxT1/AlgL1L
-         oVoAeTxaj92L3agRnksFOM3mMgpWTCYR3AGgLUKHFNPNPSOhLm7JnszlSNn5Au/0w9e0
-         HO1WaJIpXNwD/Z9WBav2Xx3ZdV9Xcg3D2zynYkPlWq9OL/Q911P3W4FUODqjuerAyxOX
-         TBL0uvtvA7Pvz+JX0OZ+1/O/C2/MouArARVbWZ2GuQExmoVeWKj5aitIG+lymCfynYjb
-         BFeA==
-X-Forwarded-Encrypted: i=1; AL+hErHsbOutaxmEcq4E1o0grCoC+4P7l8ZoU6GfqDdQtWklQjeGISZVHu1Vinl/25zxMCgX2fM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOrOaGAEdAuzhnlX551zhQxKYQu8gilHrWEM7jc2dfPFFMH6GN
-	rUrk+tILvdVJzF6yG68bUN2LftSUBRDkZXr3OpwUsBQ4GHLr9wc0XyGW
-X-Gm-Gg: AZFdTZcALaWlgkK7XGwbzmJpFWQP3nILXOTyrd8jtueyXWjgBmxX0Lek94fukTOjCIT
-	c/Dn74BLAPjudB7QKkv81vqE4lmtNwaIqhb3RHSEk6wsckpWXlQCTOPPKiWOtcXibhrMr6XtHPR
-	caotK1c5fh7cjL/ycDgyq1M+6110olXbPFGF1FCAfpBCsvcPCBfEljMGcEo6Q3CEX7asb0QX73E
-	HLqyBRlGzozcqkgTOVdLCcih1jzxa8JjzpJJtyE0yaPYx5Fv0Pi4MfjVcp5wIJGUJskHnpGkGgy
-	LTJJCan3CcBDWNscwuhdGf5O55vrpAEP/wJS/m6iJtSlDYxEeK+DLJP0pOcRGXf/JQ2KuCfWPCG
-	/x21oJfALTXrnKy+JfCXB9wH2aDO4UPUltc9X7CgRcrLPQsZhSSB40NjJfSPOLUYAaYoOPgvLUx
-	ALO3YYTiaw7NHYMyAkTl/5QpvM4tPIaSHg7msq/B+4BKZm4/phbvZg5EyR+W9cokHJFNYbXV0eJ
-	xmaTfQMzJQvYdJLek64znBljX/4uIWFA54EaWkscZqukLdmB4zjRkqm4tyQe2a8GipLJHA5EQ+7
-	ijmaoDFtr8IjIzfvdmPAN882jge7eTLdLXBV5FVPjbaUkjVqtZx2PjY6rsWFm6obt0EMmbRzX0V
-	3AKn8QiO8juxb6NuRYnsotZzZtTYewR7krj0ahVSuPiWtVvp209EzcfsouA==
-X-Received: by 2002:a17:90b:380c:b0:3ac:9599:a689 with SMTP id 98e67ed59e1d1-3b5e0622a36mr6945781a91.34.1796597883486;
-        Sun, 06 Dec 2026 14:58:03 -0800 (PST)
-Received: from localhost ([153.61.198.253])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5de04dbbasm13497184a91.6.2026.12.06.14.58.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 14:58:03 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 06 Dec 2026 22:58:02 +0000
-Message-Id: <DNE0SPAE1M31.FXO0BT6E7OH@gmail.com>
-Cc: "Kaitao Cheng" <chengkaitao@kylinos.cn>, "Kaitao Cheng"
- <kaitao.cheng@linux.dev>, "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii
- Nakryiko" <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, <bpf@vger.kernel.org>,
- "Zhenwen Liang" <zhenwenliang@google.com>
-Subject: Re: Request to backport cb339ac61d72 ("bpf: refactor __bpf_list_del
- to take list node pointer") to 6.18.y and 6.12.y
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Sasha Levin" <sashal@kernel.org>, <stable@vger.kernel.org>
-In-Reply-To: <2026-12-06-1-daily-reply-0017@kernel.org>
-References: <20261205185145.681529-1-zhenwenliang@google.com> <2026-12-06-1-daily-reply-0017@kernel.org>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=USFZjI4D
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=f67LDzUJRTPxaVm0x0Vrms9TvbXFuIB1TiqSLg3E9L0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796600238; v=1; x=1797205038;
+ b=USFZjI4DhWZHOxfHXlzAY7JpUWh6sYQisezbmDm0D8l0aVCqRbREdQafyNlrn6ZugcL2Lba8
+ xvvvFNd58ieiWJoCkPEfpMdc5cu01FicBNu3V0cNPuCoBBs36PO23N+1MXbg9b7WDFRmf9ii16O
+ 9tNYuQspdB+AivE4zGnfb3Ao=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 959655b139f57dda;
+	Sun, 06 Dec 2026 23:37:18 +0000
+X-Mizu-Trace-ID: 959655b139f57dda
+X-Migadu-Flow: FLOW_OUT
+Date: Sun, 6 Dec 2026 15:37:16 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Ben Gardon <bgardon@google.com>
+Cc: Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Tejun Heo <tj@kernel.org>, JP Kobryn <jp.kobryn@linux.dev>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, 
+	Josh Don <joshdon@google.com>, Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, 
+	Chuyi Zhou <zhouchuyi@bytedance.com>, Yafang Shao <laoar.shao@gmail.com>, benbwgardon@gmail.com, 
+	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bpf-next v4 00/17] mm: BPF OOM
+Message-ID: <axXpDb8UmPWEXZAm@linux.dev>
+References: <20261202210415.517651-1-bgardon@google.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,14 +75,83 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202210415.517651-1-bgardon@google.com>
 
-On Sun, 6 Dec 2026 16:24:08 -0500, Sasha Levin wrote:
-> Ugh, why do we need it?
+On Wed, Dec 02, 2026 at 01:03:50PM -0800, Ben Gardon wrote:
+> Note: I am taking over this patch series from Roman Gushchin.
+> 
+> This series adds support for BPF OOM handling and proactive OOM prevention.
+> 
+> One might want this to:
+> 1) Implement custom reactive OOM handling policies with smarter,
+>    application-specific victim selection.
+> 2) Add greater NUMA awareness to task selection.
+> 3) Create proactive OOM prevention policies, which terminate tasks before a
+>    kernel OOM is invoked, to preserve memory QoS.
+> 
 
-We don't.
+Hi Ben,
 
-The only fix in there is smp_store_release() in __bpf_list_del().
-It closes a race on arm64: one prog pops a refcounted node while another
-prog adds it to a different list. The race is theoretical.
-Similar "fix" went into bpf-next recently.
-Not a candidate for backport either.
+Thanks for taking this over. I have been thinking about OOM problems for the
+last couple of months, as we at Meta are seeing new challenges with userspace
+OOM killers. Let me share how I think this whole problem should be solved. At
+the moment, the motivation of this proposal seems very wishy-washy, i.e. "one
+might want...". I believe there is a real problem for which a modified
+version of this proposal is the right answer. Let me define the problem and
+the modified proposal.
+
+The current kernel OOM killer is conservative by design. It acts only when
+reclaim fails, and then it only knows processes, not workloads. This can keep
+the system in an unusable state for hours and may kill a random process of a
+potentially higher-priority workload. To cater to that, many users like Meta
+and Android moved to userspace OOM killers (oomd, lmkd). These userspace OOM
+killers can act earlier, and they know the workloads and cgroups on the
+system. For a few years they have worked well enough.
+
+With the push for aggressive overcommit, they are reaching a breaking
+point. At Meta, we see oomd stuck in memory reclaim in syscalls and heap
+allocations, and stuck behind global locks like cgroup_mutex and
+kernfs_rwsem. It gets stuck exactly when it is needed. Today we need a
+reliable OOM killer with the same flexibility and high-level knowledge as
+userspace OOM killers.
+
+More specifically, a reliable OOM killer needs a CPU guarantee and a memory
+guarantee, and it must never block on sleeping locks or other shared
+resources. Only the kernel can give this; giving it to a userspace daemon
+would be hard and messy. So we think we need to go back to an in-kernel OOM
+killer, but a new one:
+
+1. A dedicated context. Today's OOM killer runs in whatever task hit
+   the OOM, which may be a low-priority or CPU-throttled task. The new
+   killer should have its own context, a kernel thread or maybe a
+   workqueue, with high priority and access to the memory reserves,
+   and it should never block while it decides and kills. Today's OOM
+   killer stays as the last resort.
+
+2. BPF for the decisions, to keep the flexibility of the userspace
+   killers:
+   - when to act: how aggressive the trigger to kill or release memory
+     should be;
+   - whom to act on: BPF describes the workloads on the system and
+     picks the victim.
+
+3. Workload-defined actions. A picked workload can say what should
+   happen: a cache can shrink itself, a build or test workload can kill
+   some of its jobs. Killing a process is not the only answer.
+
+This series moves the policy into BPF, but it still runs in the old
+contexts: handle_out_of_memory() runs under oom_lock in the task that
+hit the OOM, and the proactive path runs from PSI's averaging work,
+then from a bpf_wq or task_work callback, and then has to take
+oom_lock. Under heavy pressure these are exactly the contexts that get
+delayed. The watermark policy you mentioned is the kind of policy that
+should run in the dedicated context.
+
+I am working on a prototype of this. The BPF side will most probably remain
+same as this work. I would like us to build this together rather than in
+parallel. Would you be interested?
+
+thanks,
+Shakeel
