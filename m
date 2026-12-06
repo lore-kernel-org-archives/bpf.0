@@ -1,82 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796563668;
-	b=zataNlRdYOCVneMHRPjByZWEwOVyDQcDP9up9r5pSqwbcd8vGaIZ/9h3STe5fU2Ytr4h
-	 a4J5cW49TIarZCTgahBwh3MA0N2F+n3+y/ve6yRFQA8czNTlRirsnnuIWt42yNyElxQdy
-	 ztn9R1Hvg7xkc2cgAJ/BVEr6pYtG5XeznyXN6awLs3QoCe8E7sVPre35mT+22MLThO0+F
-	 jSIpqXQR2TfWt0I3IsqdtNBe5m9vcGLUMioLM7gzTry2c2TAVR1sjpeL3eQa98qnGWxJN
-	 3AX2F8p2PajqQzmxZlou/igP8k+wkcMDh5wQp9l6qPh7H2B1WWi1XbYo54PYmyZx3Hw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796563668;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OlC8E+jCSbLTkb8xBarMXd4JCEOa1cL91Qem/fYVtOs=;
-	b=MMN32mdzrvINxPYChgijVUiMPYIzJrB9zPrjhi9a1QHAzV5//ue6RW3m+aqA/3K8tQib
-	 aKGczlVzMagKs4kIcs0Qe5iwbfZF340BCnFaICkd7SoyAsnR0s+CfMx3wyy0GNjPCqGCI
-	 RXtrE2L565ySfudfZGkMUXjzoha8bhaTpvN6Jp9pVHAn3jG05Z5MDX2m/DeysX8VKFH8x
-	 y9PCLIGMO1F8SDwrevgTs64aVa6l9eBOzsW1MgWejEC/Soawps5cJht5x/BxBc0Y9d8t9
-	 1ZuN35eAnVAmMvDjCDxavbVopR8wB3MtU8ByNnxjkuL5LKbKeNcL00GifVa/zgKATGw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IZndtGgS;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6F3E606A321;
-	Sun,  6 Dec 2026 13:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6F3E606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796567351;
+	b=JZIWKEf5V+thedn1e08PiKNJ1LO2e98wnGguIpKI1Nxmeeu3FbZ9CIyALL98KlEp92dp
+	 FSFWZRCcxUqrKkw3+MUBMR6wk+xuqMWwTFPgibv3ebg4sBrSX0PsYn3OpqkaHMF40FV/Z
+	 xIgcFW9624sCFeVGDD3A8/wFFI5VQdrbP0+Q9XLKloUP4fCNjJT5eQ2iu9CHaEPAaZ3ys
+	 2B1P1jKbida09WocG6hMN3v9E2upQ97rqqkf6ouC8DDy7lK+rF1kQygpyyIrUq5PRvJeV
+	 n/VOzw//BG2sM6pKi9Fv9E8jva2FP+Y35bxOFIDkeg3rAtWuVavLpZC3ZJTtnm+DkqA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796567351;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=xMz7oTUjrI4/wN4z+Dm2VEYaQHwLBAo1moOYBqejh70=;
+	b=eyOFNHMmsleDrBaZp6GAKNAiNeLflsovPpeS++JYzyOsqpLtVweS2qIEq78UbaNkDK8d
+	 tJzwjumS58l3446gu3AU8sQ2ZJ3odWspHKaLYAMTrBYh0wexkbonnygTDJl4dY4qG1bDW
+	 lJ0aHYdKEwkKS6pWGB8zAkW1H3771pVIItNyv0umhF/IPZXsMu1osv2oyDCP4l6sTa2g+
+	 P/7E2OgUlghjPIRSNw6Cx/8TZuYVFDmzCGS2LmSLN3Z7LM5/ikrdO6cfTmwHq8dh5kNvx
+	 LP0wo+an+420nU7CvJ0aIsspABYAhTJus1121llz3HowKBdhQi16PzVtJHn/AW33zHA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=BofJRfem;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AEEF606A322
+	for <bpf@vger.kernel.org>; Sun,  6 Dec 2026 14:29:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AEEF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IZndtGgS
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=BofJRfem
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f046b0adc0so16549875ad.1
+        for <bpf@vger.kernel.org>; Sun, 06 Dec 2026 06:29:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796567350; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZgxVFHm2VvUUsbkFh7I3xY0ivFoaDRkO0nMGKY+/RulYkx6AuamjdsXRbyy4cuMNwx
+         y/uUCZCN7Yy7FURwOXjodvqBgmQo030Yy2u4oEVAEueg1mleqBzEa//4c6zX7XOdP6Fg
+         HMpi2Vi+Dwisp5WWl+oymK5BQzTRgEY5/wcFh7/7WHJXBrzJkunqB1hTxmlNMksrm6gu
+         kO2Sk0JEpynIXGqbxKFxXRHyfxU4feOovtBN7qaEMtUHYGuua11vlcmGGlK2kcfKs3AQ
+         nNEGTOpUIXbGTHatRW4XAuXDU3LgwxfRvTevooqnIYTrglJAo760JwzJK0dHlNlNZ3NZ
+         6exA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=xMz7oTUjrI4/wN4z+Dm2VEYaQHwLBAo1moOYBqejh70=;
+        fh=JDAOHknY0k7oel6UFOL5Y7LOjobB07m71KBXtU4UIc8=;
+        b=MgmTFaA5FO9OuJpeXLu+sO7BX1c3qepkg4cvdZbMxVg2lJq7R/Cat4qHx2d5nnFHLc
+         WM0rLJkj0oJAMUWXaHqEA9Z4ucZl5r/oQzzsxzbKm3XDqJOp0hPpRWAX7x55jZis94/5
+         isyqbo1lKWRs4pJp/vnLHSB9gw/2mo5O4dtLJD4zgoG4Wt3CDO+q+m17Tn9lcpKs8X1B
+         +n6Mb1AFyp7wYd9LXupwif+Rf1kiEU7DgFE8qYx4UmdJhVt/0g60Tp3+y4yg/dWxhdVt
+         H9nr00TmWiR3Kpry6s3ouWXuwZKA37FRApxxCKclTst8k2CQuS6hRdjyi4SJmI0EcdXQ
+         Xutg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=IZndtGgS7I4I/Vv6ufiIJQiE+iG/IM5xc2AL+7/1P9YoYDQ9m7W9k7bIurFiDnFIemV2dysXPBTlG
-	 qGy72EkGnDC+UHHd7T63FsuOLydERIpUyD6Gm8E/X6vUiXC8yPGQoXYSWv+RmpX5ylSADCdviJCzrw
-	 qrvfGgl5YuOSiSlE=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b1562ca336-7e08c;
-	Sun, 06 Dec 2026 21:27:38 +0800 (CST)
-X-RM-TRANSID:2ee66b1562ca336-7e08c
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[104.224.130.48])
-	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b1562909ac-d7268;
-	Sun, 06 Dec 2026 21:27:38 +0800 (CST)
-X-RM-TRANSID:2ee46b1562909ac-d7268
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>
-Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Yunjian Wang <wangyunjian@huawei.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net 2/2] vhost_net: drop TX packets with a bad header in the XDP batch path
-Date: Sun,  6 Dec 2026 05:26:36 -0800
-Message-ID: <20261206132636.17250-3-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com>
+        d=paul-moore.com; s=google; t=1796567350; x=1797172150; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xMz7oTUjrI4/wN4z+Dm2VEYaQHwLBAo1moOYBqejh70=;
+        b=BofJRfem2gw50pghIORXAANQoFyYcgnwUtROmV0IFF5dn673lN9MSne8dyGdhdXAUH
+         r3RTYBHnC2N0nlq34XDklJhTCOY6ub3E0ft1QWwnDWal8mCTD4Qg9F1Uo2Z22mkhZNts
+         KI3RuzwXSZYbkuMhTLWXufIIdznEm8xdxb1Yj04laYxQv+Ydpxc7j+BWNUzWH9JbCqKI
+         3kWKo+KHmuDpKw9PCiInYWqX2YqjcDvGm7MuYaHZCrhWFm6Np/6aHQDWyOkrnQm9uKMX
+         ZtWo+P5IwadxSb8jehLEkIthLqfOtI1gNxw0GGhTIhpb81xcH0F+2NFseqZmxOES3i5o
+         7fnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796567350; x=1797172150;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xMz7oTUjrI4/wN4z+Dm2VEYaQHwLBAo1moOYBqejh70=;
+        b=FUOfGRKtOpv20nkTIFIdqueaIqxiNDFsU7KjHz10egOgRmQ4e9pD3jgz8PvqH4ec0w
+         s6GxVuaNlNQA0/HHGKRqx7hL7yZumvuOSIJVrxtsAuNEnxK1wk2Lf31njU8uSwhxbjGD
+         QPFpqso5v6+yRZ3arQQ0PDf9VgEf+oqCSoMyiPt3gpnwk+hclNWonwuD5PesUvy6eHw/
+         e3QHeyhz51ZVhtzp1xpeXiGYVlhlxyjJf3+xBIPxSI2HX+j474I1OJd6uh1YezTJo3tS
+         bLJK4p0LmpViXBFEE52rQH9NZyxNImOVfFAepIGXLhrS65DDdDRtdDclIocagOm0E7/X
+         JKKA==
+X-Forwarded-Encrypted: i=1; AL+hErF1GpVsD1Um2TMAHGUGkWs7ur2yIRCaZzZp1paz9vSYULfhrTR3shBVVNV35RAQyBN1jdo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEeowoJtKYj9Myyya2yPJNk7E8ckvrWDIiJbQdgYLivylFGjdvF
+	SjLr9wJJ338hZzrPOSxZ9NR3/u9NRhV8U3TyfiyMAYC9OjZG+7f0kfRXyBr3tQdrJZPRl/MFsag
+	yI9vfnUPA7ED/nUbNzmzl8RrySV9yH6skzkKqMQ+r
+X-Gm-Gg: AZFdTZemG/mk4NXamke6m5cTidzjGv/eRNkQgCEHm6DD/ex+Nmfio6U5W4vQYCC/zzU
+	2oilniUax96fR4p2xwbyDNVAJhSG0jJSLfTKSIdrG/IdFuqV6IKQ8QnzLKx2LOjrOCSTlJ5s3Ac
+	Yc14CoQClEVJRHKGdgWmDKU2mGVivKs6C4Ph1KzGoMlZezvEWmuhZWIBa4LG6dVx25FZjkRnqS6
+	qLpIkv610BOqzxc4MeKs/D57RLT+Ie7u0wkZBR5JIcLiBR+zd1E1pRVuK1VmJWi1hNoAMKmfwQI
+	YL65XPH+FqdicEQInwcRpOG4RiyVJ+MGpzNPToRqS+XKcho0L0Kv4cRvYOiPCwQgTtTzbvrN140
+	EwGCHhVkrx4ACAH1JTjtCOys+UNQsLOZyHEyJSwklOXY76b1F0ZZi6nPXglTjXxe28Mxu6w==
+X-Received: by 2002:a17:902:ce10:b0:2df:9556:6848 with SMTP id
+ d9443c01a7336-2f1ba008766mr68037535ad.4.1796567349843; Sun, 06 Dec 2026
+ 06:29:09 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -86,49 +104,121 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
+ <20261204163412.988198-1-luca.boccassi@gmail.com> <axNi4aU78yaigWx-@google.com>
+ <DNCELO8NT5RN.PNBJWTFAIKO@gmail.com> <20261205-wimpel-mitmachen-wachsen-c767aabe9f96@brauner>
+In-Reply-To: <20261205-wimpel-mitmachen-wachsen-c767aabe9f96@brauner>
+From: Paul Moore <paul@paul-moore.com>
+Date: Sun, 6 Dec 2026 09:28:57 -0500
+X-Gm-Features: Aa3M54qeG4eAikzVRsXHz-1MfHY0BtZPOHIZ91KlLXtOkBgiy2JtONfcz35I5f0
+Message-ID: <CAHC9VhSzO7e16yPdEVRP20ZcJ08zy9v=YJeV0L5ypT4Hf4On1w@mail.gmail.com>
+Subject: Re: [PATCH v2 bpf-next 0/4] af_unix: Allow BPF LSM to filter
+ SCM_RIGHTS at sendmsg()
+To: Christian Brauner <brauner@kernel.org>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	luca.boccassi@gmail.com, andrii@kernel.org, bpf@vger.kernel.org, 
+	casey@schaufler-ca.com, daniel@iogearbox.net, eddyz87@gmail.com, 
+	gnoack@google.com, haoluo@google.com, jmorris@namei.org, 
+	john.fastabend@gmail.com, jolsa@kernel.org, kpsingh@kernel.org, 
+	kuni1840@gmail.com, linux-security-module@vger.kernel.org, 
+	martin.lau@linux.dev, memxor@gmail.com, mic@digikod.net, 
+	netdev@vger.kernel.org, omosnace@redhat.com, sdf@fomichev.me, 
+	selinux@vger.kernel.org, serge@hallyn.com, song@kernel.org, 
+	stephen.smalley.work@gmail.com, yonghong.song@linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When vhost_net_build_xdp() fails with anything but -ENOSPC,
-handle_tx_copy() puts the descriptor back and the worker retries the
-same packet at once. For -EINVAL (csum_start beyond the packet) this
-never ends: one bad packet stops the queue and the worker uses a full
-CPU.
-
-Drop the packet on -EINVAL and -EFAULT, as the non-batched path does.
-On -ENOMEM nothing has been copied yet, so send it as a single packet.
-
-Found by code review. Tested by queueing a bad packet followed by a good
-one on /dev/vhost-net for each error (-EINVAL, -EFAULT, injected
--ENOMEM): before, the queue is stuck; after, both packets complete.
-
-Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underlayer sockets")
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+On Sat, Dec 5, 2026 at 6:42=E2=80=AFPM Christian Brauner <brauner@kernel.or=
+g> wrote:
+> On Sat, Dec 05, 2026 at 01:21:47AM +0000, Alexei Starovoitov wrote:
+> > On Fri, Dec 04, 2026 at 05:07 PM Kuniyuki Iwashima <kuniyu@google.com> =
+wrote:
+> > > What has been changed then ?  Any context ?
+>
+> What I objected to last year was that
+>
+> a) only having lsm support wasn't good enough. We also needed to be able
+>    to turn this off completely without it.
+> b) fds cannot magically disappear or the fd list cut short as this
+>    messes up the order. With -EBADF in the slot, an opt-in and a flag
+>    the order is fine and it's transparent.
+>
+> > bpf lsm can do a part of this filtering already:
+> >
+> >   hook                 runs in  socket types      limit
+> >   -------------------  -------  ----------------  ---------------------=
 ---
- drivers/vhost/net.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> >   socket_sock_rcv_skb  sendmsg  dgram, seqpacket  silent drop of the sk=
+b
+> >   file_receive         recvmsg  all               final fput() in recei=
+ver
+> >
+> > unix_dgram_sendmsg() calls sk_filter() after unix_scm_to_skb().
+> > So socket_sock_rcv_skb sees the receiver and UNIXCB(skb).fp.
+> > unix_stream_sendmsg() has no such hook.
+>
+> We woulde us it in at a bunch of cases. Two immediate ones that we
+> already tried writing:
+>
+> (1) System services that have to accept fds from unprivileged peers
+>     but must never end up holding certain types of files. FUSE files are
+>     an obvious example but there's an a lot more.
+>
+>     SO_PASSRIGHTS doesn't help because we need ot receive some fds.
+>     Filtering in recvmsg() doesn't help either because by then the
+>     receiver may hold the last reference and has to put it.
+>
+> (2) Request filtering. A service is sent sockets or pidfds with xattrs
+>     set on them and wants to reject the ones for requests it doesn't
+>     want to handle based on those xattrs (they can be read locklessly).
+>
+> sk_filter() is a good place:
+>
+> * we're in the sender's context
+> * we know the receiver
+> * the files haven't been queued yet
+>
+> The crucial part for is that a file we reject is dropped right there and
+> never makes it to the receiver otherwise the receiver will be
+> responsible for cleaning it up which can be abused for a targeted DOS.
+>
+> So file_receive() doesn't work for this. socket_sock_rcv_skb throws out
+> the whole skb so it doesn't work either. We need to be able to filter
+> for fds we expect and want.
+>
+> The receive side has most of the pieces already since we did a lot of
+> work in that area in 2025. Ever since SO_RIGHTS_NOTRUNC a file that an
+> LSM denies in recvmsg() keeps its slot and gets the errno instead of
+> truncating the array naturally preserving the order and thus allowing
+> very targeted drops while leaving the array itself alone.
+>
+> So what we need is:
+>
+> * a per-file verdict in sendmsg() for all socket types, after
+>   unix_scm_to_skb() and before scm_stat_add():
+>   - unix_dgram_sendmsg() next to sk_filter()
+>   - unix_stream_sendmsg() and queue_oob() for the skb carrying the fds
+>
+> * the file needs to be dropped right in sendmsg(). It can never show up
+>   in the receive queue, the inflight accounting of the gc graph
+>
+> * recvmsg() puts -EBADF into the dropped slots and raises a new MSG_*
+>   flag so the receiver knows fds were dropped. It can't be MSG_CTRUNC as
+>   that will result in an abort in userspace.
+>
+> * receivers without SO_RIGHTS_NOTRUNC don't expect holes, so for them a
+>   drop fails sendmsg() with EPERM like SO_PASSRIGHTS does
+>
+> Given that last time there was opposition to the idea of letting lsms
+> modify data there's no need to pursue an lsm implementation.
 
-diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index 30ed1c8150c9a..107ee354ef90b 100644
---- a/drivers/vhost/net.c
-+++ b/drivers/vhost/net.c
-@@ -824,11 +824,11 @@ static void handle_tx_copy(struct vhost_net *net, struct socket *sock)
- 			err = vhost_net_build_xdp(nvq, &msg.msg_iter);
- 			if (!err) {
- 				goto done;
--			} else if (unlikely(err != -ENOSPC)) {
-+			} else if (unlikely(err != -ENOSPC && err != -ENOMEM)) {
-+				/* Bad packet, retrying can't help: drop it. */
- 				vhost_tx_batch(net, nvq, sock, &msg);
--				vhost_discard_vq_desc(vq, 1, ndesc);
--				vhost_net_enable_vq(net, vq);
--				break;
-+				pr_debug("Fail to build XDP buff: err %d", err);
-+				goto done;
- 			}
- 
- 			if (nvq->batched_xdp) {
--- 
-2.43.0
+While removing a portion of the data passed, e.g. dropping a passed
+file descriptor, isn't something we want to support in the LSM layer,
+but reassigning a file descriptor to a null/dummy/EBADF/etc. file
+based on a security configuration is reasonable for a LSM and
+something at least two of the LSMs do today; albeit not quite as
+needed/described above, but I see no reason why that couldn't be
+added.
 
-
-
+--=20
+paul-moore.com
