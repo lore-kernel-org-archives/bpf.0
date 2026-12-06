@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796530810;
-	b=f8T4NYebvBTOzP+mHd7kvQKA2db6psk+dhQ8U94jjAmb8j/lMgEjIRfKOI9Td30Xlc15
-	 ZqcmMDsgfKr6BaWfp6ajMAuLaCUsiLvTa8Ck56VYpdJewdindTm3GlD8LSC32Te3oBJtp
-	 wyJiBHDwtEsYpOdlucEUGFktj+KHO/t1t07DaZaP2JRr46zuwsScrWwbCZ4KWRjwFMwPx
-	 pz+CrZ4R3iISLHCkOYaBMGPcW1826baxhtOlE867ZIiIGRvwGSJoI+VrcFl86zkHxR2Ck
-	 vGUImxobQGoW1ud4dEg6Pzwu2b0gXAZDLGn84qA/7hsMRUXv+M96iRqT/zYSYFJR3RA==
+	t=1796532006;
+	b=En4ozW+IRe0kq0y8bpumQPwRM+nHR4OZ79VqiYrperNgX2NJ6zc4wEKhz5qqRbenAORu
+	 Kriq6XVs3rcoF6SWIUznVfT857R3MpvyZh+52373YKUZtODMLXfTd7bs8ie1tEbkppgBr
+	 fn3CyspUcytkGJWOx5CbhInyWhnuq2Qzo5bga7qhJv0EgZ1CX+533B5mpIvoYtwVy+xsE
+	 h7Ex8rdOsKpRqTL8EDYoPcMBH/rHvWWl1EdpT5wXYivh9bhFqYwTuTtYCOMgM1baDk70q
+	 +8YGcDJ9GQmqulSdFERH6a+nBzZCygQ3BaNJ827yws7czyz6fB0CNQ3DvqxCrBTaGRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796530810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796532006;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=NliV3whPBXkO3bGH1N6TbljtP2ep/Wn4QZLAE36D55A=;
-	b=LS9nPnVNgbWd/3Gye33ctPq5lhTzgSnUqNRbxYeuCYI45ovPh3eOiePGS73/Yj3vujOJ
-	 jTQv35soLRlvKV7syVf5U1j/AvQDVW6x3G7mNCpX/QGFU1SvDqoFsRv0niDAHtkzO0p7i
-	 UrVquJlju4EojknWnxeQgAlB7WH+NcP4eJbFlE1vq0ruITSzqXNxH59oAAObD5nsytnGs
-	 mtGKuPZVhkmWv0SwIkQa/cCJ/sclvJYqj8oQK+gq73V/aoJMzPpbj5IjhYLGbjYTt301q
-	 /CIeAVAuTJDCrk6CrA1mqkSSNCLu80Nn/HhIsoEA1zHPbk6mvlcYiue0VsZI/bp0sKw==
+	bh=3J99aOpEdhc/kN46NXHnXy9sdfDey+P++nXSCUpnk7k=;
+	b=32jThmlpgJz6zQ95Dr6R6KZ6khV/U4/ZkzUS55vV/WqzE6kNWcMM2nrT/kscrCMqJvFF
+	 UeFCQuJVlUPNV7VE/RlA1Zqtv9EfEW92PI9r4YJ+wIw3c8JcqBotmqfN++xdQApnxaK6r
+	 0kp7PKmpS/9GCIrArrDU5U6Okf5QFxYk9Ed7/RAAaT4ECP31yklelP2q/6t0euDe2hkmT
+	 /0Fqg8IHL/27R5fOCFZGHIjEQ8us1vOhxQSQNv7K/sMMYJSINfZMZCQJje065D82GufIZ
+	 sK9ulClLby8vDWSKo0k4CYUDtIoVrU++lA+uuNqTap2iqTBYeCbxOd33uE3AISgmlyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IT2rk6+4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W/BEL6yB";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 529E3606A33A;
-	Sun,  6 Dec 2026 04:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0184606A321;
+	Sun,  6 Dec 2026 04:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IT2rk6+4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC9911F00A07;
-	Sun,  6 Dec 2026 04:20:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/BEL6yB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 297E11F0093B;
+	Sun,  6 Dec 2026 04:40:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796530809;
-	bh=NliV3whPBXkO3bGH1N6TbljtP2ep/Wn4QZLAE36D55A=;
+	s=k20260515; t=1796532006;
+	bh=3J99aOpEdhc/kN46NXHnXy9sdfDey+P++nXSCUpnk7k=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=IT2rk6+4qAooOcZ5lupPa+yR4qxzgcB9M3D9sjkpT1XESqqdv4zW4kil29bXX27pn
-	 KosMrux5MtaxB66BiJZ+qy5uUhr6tH9cZDpAMRjRjhTiqo8H4ZbmelqXU4xhYQVTwb
-	 aVr2bTOA1lS6iwdun6hw9KE4oYB+sBxp3q9ABKFXyYrt1c9Jv+EVdWlyFf1alMhZRX
-	 /I1TcIy24K3IHIuBFX+4uHxy5Bp55Blvm1NQ2gilFgcRZykW3A8/bLkOzIIC9UJF4Z
-	 qWeMuJc37Wv/DEGdW94NfJiWXeVHt7WZPia6JWMAMJ1I12U0q75TbggCBYt1vj9kKP
-	 +TlEg+kwUfCvg==
+	b=W/BEL6yBnz9y35RYrOYWt3SoeKN4JT+UoywPLGzk3ool244ZXKzn3Fznnje6rtuGm
+	 158Csjox9gzwWEJ8teFEf6/WGa+AnHyqe5t7Z74xsOkGeBRpE1D9l68/VPY8iKNbzZ
+	 ygus37F0aUCKDEHu8L/4aZe0Y2l4RuEvdT0KtyHjCD5JkpcBCNtpQwp3ffeJaEWFRE
+	 FlQg1IMWquTbXMH3rUg1r/ldECPcn/NO8vVbrdSM51pOnMrUS9l+qXIcavKd5oikQ/
+	 +bmaj1YvNGMbpYljc5WEXwanfrqmoA4rMiGdbwhxJkXJBDFaUdiLf8A/NWgK5//Ql6
+	 naGv0+U56Q5eg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B7E3808236;
-	Sun,  6 Dec 2026 04:20:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB743808236;
+	Sun,  6 Dec 2026 04:40:06 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -54,42 +54,45 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3] bonding: check XDP support before enslaving
- changes state
+Subject: Re: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data to
+ read
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179653080840.2477196.66618126197108530.git-patchwork-notify@kernel.org>
-Date: Sun, 06 Dec 2026 04:20:08 +0000
-References: <20261130-bond_xdp_fix-v3-1-49be5fcd9376@kylinos.cn>
-In-Reply-To: <20261130-bond_xdp_fix-v3-1-49be5fcd9376@kylinos.cn>
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, razor@blackwall.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org
+ <179653200491.2482135.18152222478476070565.git-patchwork-notify@kernel.org>
+Date: Sun, 06 Dec 2026 04:40:04 +0000
+References: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
+In-Reply-To: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
+To: Jerome Mohm <jrmmhm.kernel@eldare.de>
+Cc: sgarzare@redhat.com, bobbyeshleman@meta.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, mst@redhat.com, ast@kernel.org, mhal@rbox.co,
+ linux-kernel@vger.kernel.org, virtualization@lists.linux.dev,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, sashiko-bot@kernel.org,
+ stable@vger.kernel.org
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 30 Nov 2026 12:47:09 +0800 you wrote:
-> From: Hangbin Liu <liuhangbin@kylinos.cn>
+On Tue, 01 Dec 2026 09:32:33 +0100 you wrote:
+> From: Jerome Mohm <jrmmhm.kernel@eldare.de>
 > 
-> The XDP capability checks in bond_enslave() - ndo_bpf/ndo_xdp_xmit
-> presence and whether the slave already runs an XDP program - run only
-> after the slave has been opened, linked and published to the
-> datapath. On failure the slave may already be bond->curr_active_slave
-> or reachable through bond->slave_cnt and the upper device list, so a
-> lot of state has to be undone, and bond_xdp_xmit() can observe the
-> slave before its capability was ever verified.
+> A blocking recv() on a vsock socket in a sockmap can keep sleeping
+> after its data has become readable, until its timeout or a signal.
+> 
+> vsock_sk_has_data() counts skbs in psock->ingress_skb, which recvmsg
+> cannot read. With skbs only there, vsock_bpf_recvmsg() falls back to
+> __vsock_recvmsg(), which waits for transport data and never looks at
+> ingress_msg, where a verdict program puts the data. This happens when
+> the socket is the target of an egress redirect and its peer does not
+> read: the socket's own data queues behind the redirected skbs.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v3] bonding: check XDP support before enslaving changes state
-    https://git.kernel.org/netdev/net-next/c/88aad5958aed
+  - [net] vsock/bpf: do not count psock->ingress_skb as data to read
+    https://git.kernel.org/netdev/net/c/68ece668d3d2
 
 You are awesome, thank you!
 -- 
