@@ -1,49 +1,114 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796532006;
-	b=En4ozW+IRe0kq0y8bpumQPwRM+nHR4OZ79VqiYrperNgX2NJ6zc4wEKhz5qqRbenAORu
-	 Kriq6XVs3rcoF6SWIUznVfT857R3MpvyZh+52373YKUZtODMLXfTd7bs8ie1tEbkppgBr
-	 fn3CyspUcytkGJWOx5CbhInyWhnuq2Qzo5bga7qhJv0EgZ1CX+533B5mpIvoYtwVy+xsE
-	 h7Ex8rdOsKpRqTL8EDYoPcMBH/rHvWWl1EdpT5wXYivh9bhFqYwTuTtYCOMgM1baDk70q
-	 +8YGcDJ9GQmqulSdFERH6a+nBzZCygQ3BaNJ827yws7czyz6fB0CNQ3DvqxCrBTaGRA==
+	t=1796532797;
+	b=Qtve2wdX/mANT/agVXx6W1kuZYnNoEOjO3KDj5utD3oekEpqGmjujy/ELFFTrvSB0QTk
+	 q+rhS+cF7Npj87dVWkpeUfPDbS3FbAt5bvc0wYJ2frJSoh7maPwTOvGk/5yQXnGTFXnrG
+	 VBR6cjhX+f7BdgvKlZgk4uXD1T7egQ95qeG5XnjOSyEdk+ls1+qBEXmrox9deTVvgtfcl
+	 vCZA8izadluooaVo/soqvE/I1+jm0wlr6OBWXqTXfx2N41+x0ysE9b5OFwMG8w4K5l9Bo
+	 zMjYvGr/n4ja61NGeWcY5NPT7oxD26Unm2XKCVm9hyv8fde4NxbY4mu6Qge5awTK/Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796532006;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=3J99aOpEdhc/kN46NXHnXy9sdfDey+P++nXSCUpnk7k=;
-	b=32jThmlpgJz6zQ95Dr6R6KZ6khV/U4/ZkzUS55vV/WqzE6kNWcMM2nrT/kscrCMqJvFF
-	 UeFCQuJVlUPNV7VE/RlA1Zqtv9EfEW92PI9r4YJ+wIw3c8JcqBotmqfN++xdQApnxaK6r
-	 0kp7PKmpS/9GCIrArrDU5U6Okf5QFxYk9Ed7/RAAaT4ECP31yklelP2q/6t0euDe2hkmT
-	 /0Fqg8IHL/27R5fOCFZGHIjEQ8us1vOhxQSQNv7K/sMMYJSINfZMZCQJje065D82GufIZ
-	 sK9ulClLby8vDWSKo0k4CYUDtIoVrU++lA+uuNqTap2iqTBYeCbxOd33uE3AISgmlyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796532797;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cB2ved3NRrgjHQrTk9ccc7QJYgnh2f4VQlcCylO9rVQ=;
+	b=hZMtg/T+1+yHm3X8qaoRsOngQrfr+ygMIE3eY1Lqk2b4ob2gRrLxtCK8O9yZFF1PlXmE
+	 N6b4TgRomRnycdLm+Y00yDsjcYDQNJESLC/fFKMzTYJjxRd4yJlmJKJkU3LDv5yd0mQjN
+	 cv31qUDCO5ZB4bmSXf+LevvRJYjReC5raqty+biy/iSw8IdqJ/ZY5OfcgRv6/+a9Jd7r3
+	 YnpBV/+8ofPHuK1KvNUhHqjxp4SebRFDACHt67JOcOChDaaVuvCcGLSdjaz1oqgOpoVP9
+	 w5tGnKzAB4RvrCA4bhu2aybcvqKzLJt8A24Q0ORIqDXiYPb6GLGAtsjorHKxzPddmFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W/BEL6yB";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9op2LXj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0184606A321;
-	Sun,  6 Dec 2026 04:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B6C75606A31F;
+	Sun,  6 Dec 2026 04:53:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/BEL6yB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 297E11F0093B;
-	Sun,  6 Dec 2026 04:40:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9op2LXj
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 857D71F0092B;
+	Sun,  6 Dec 2026 04:53:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796532006;
-	bh=3J99aOpEdhc/kN46NXHnXy9sdfDey+P++nXSCUpnk7k=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=W/BEL6yBnz9y35RYrOYWt3SoeKN4JT+UoywPLGzk3ool244ZXKzn3Fznnje6rtuGm
-	 158Csjox9gzwWEJ8teFEf6/WGa+AnHyqe5t7Z74xsOkGeBRpE1D9l68/VPY8iKNbzZ
-	 ygus37F0aUCKDEHu8L/4aZe0Y2l4RuEvdT0KtyHjCD5JkpcBCNtpQwp3ffeJaEWFRE
-	 FlQg1IMWquTbXMH3rUg1r/ldECPcn/NO8vVbrdSM51pOnMrUS9l+qXIcavKd5oikQ/
-	 +bmaj1YvNGMbpYljc5WEXwanfrqmoA4rMiGdbwhxJkXJBDFaUdiLf8A/NWgK5//Ql6
-	 naGv0+U56Q5eg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB743808236;
-	Sun,  6 Dec 2026 04:40:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796532797;
+	bh=cB2ved3NRrgjHQrTk9ccc7QJYgnh2f4VQlcCylO9rVQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=U9op2LXjIQ86QkSu2Y0Do1G82CjBBE4b/PIJTh0WycIeRaEltf5bI09Kub5vAQEoP
+	 ioz8mZqqq8zm6GVvrGrrAdAQRiigJzwcJdgjCnQRU4Ayw5YyFfDZgl68qS4leNlei+
+	 zG3G7WVFRhB1o0hlbKMwYrfZ7F00Mt+4zO+fWXcs2fJ5W58190hldxzNXqTtavBkX8
+	 FUFgGcGYskT3L8Uy5SCdUcbDMnr26uImJ1idozTbaSwv/2UgqIHDcpk72MoSt9wlZZ
+	 86vMSO2kdReZ/MnWjLwsTauFzrQjEigFMxkh3OJn7OuBR9VQFlY/GmG/OFarz9LyoH
+	 bomLVdHhDRTRA==
+Date: Sun, 6 Dec 2026 06:53:13 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the
+ userspace API manual
+Message-ID: <axTqOcDc2MuGtrGa@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <20261205032633.1702772-28-jarkko@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -53,50 +118,37 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data to
- read
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179653200491.2482135.18152222478476070565.git-patchwork-notify@kernel.org>
-Date: Sun, 06 Dec 2026 04:40:04 +0000
-References: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
-In-Reply-To: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
-To: Jerome Mohm <jrmmhm.kernel@eldare.de>
-Cc: sgarzare@redhat.com, bobbyeshleman@meta.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, mst@redhat.com, ast@kernel.org, mhal@rbox.co,
- linux-kernel@vger.kernel.org, virtualization@lists.linux.dev,
- netdev@vger.kernel.org, bpf@vger.kernel.org, sashiko-bot@kernel.org,
- stable@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205032633.1702772-28-jarkko@kernel.org>
 
-Hello:
-
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Tue, 01 Dec 2026 09:32:33 +0100 you wrote:
-> From: Jerome Mohm <jrmmhm.kernel@eldare.de>
+On Sat, Dec 05, 2026 at 05:26:32AM +0200, Jarkko Sakkinen wrote:
+> Add a page that pulls in existing kernel-doc and link it from the
+> userspace API index.
 > 
-> A blocking recv() on a vsock socket in a sockmap can keep sleeping
-> after its data has become readable, until its timeout or a signal.
-> 
-> vsock_sk_has_data() counts skbs in psock->ingress_skb, which recvmsg
-> cannot read. With skbs only there, vsock_bpf_recvmsg() falls back to
-> __vsock_recvmsg(), which waits for transport data and never looks at
-> ingress_msg, where a verdict program puts the data. This happens when
-> the socket is the target of an egress redirect and its peer does not
-> read: the socket's own data queues behind the redirected skbs.
-> 
-> [...]
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-Here is the summary with links:
-  - [net] vsock/bpf: do not count psock->ingress_skb as data to read
-    https://git.kernel.org/netdev/net/c/68ece668d3d2
+Documentation has been extensively refined:
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/plain/Documentation/userspace-api/runfd.rst?h=runfd
 
+It contains a lot of datasheet type of tabular information and lists for
+checking up things, and is actually a useful guide now to navigate all
+of this.
 
+The kdoc inclusions from other subsystems than runfd have been removed
+as a result. Also associated kdocs have been rewritten in the style
+and conventions of the respective subsystems.
+
+The supplemental documentation I added fully supplements it (and more),
+and kdoc-inclusions are only used for runfd API.
+
+I made these changes because documentation was not in par with the
+implementation anymore, and any interleaving between subsystem
+changes should be wiped away as spotted.
+
+The documentation contains detailed information of all phases of the
+container life-cycle and various constraints affecting them.
+There's also code examples.
+
+Br, Jarkko
