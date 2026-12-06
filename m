@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796578896;
-	b=WBC0Q18eTamYxwccCBFWw3pJ9RIjOO5bJbi+JBLb2tADxiM4TK8vX4ERBku7bfvSu5T3
-	 GrxcIG52YaF80NJWW4E/Od5dIMgFkWFdUGGxVFbn/d0Kz2xhpoD1SR0pZvtse9D8V5bre
-	 al0xCHDEr6Qdmu4FYY99VZPBEl08ylhPP8HD0mZlgJsznbwVJPieRophkpvsF+4sRO2pe
-	 KTuTeVJjkt39muf18NRWQBwRqIf2E3uhdx8Fk6zSxXTDeOyScOakj9py8CJPyL55arPkI
-	 lhXl7cBEgRyfah3zw6FTzaHTLPCieN/fZHtXNSEoZfJ02qaHjb8bYxqHIiPZg5Je1iA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796578896;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gjC2/0biWbBArj6TYMau5so0wTqhnRQFCZK+RoGfCR4=;
-	b=H6jlEM1SRXUyMHZszx4xwyHdYtUqhS+XMeaZCXllXbEuJWfGIdDEVuiyxHq8XZh0m19m
-	 gxuOc+E4BfM7yN4QJnkduaT/QsSgma88+Pe/0HdbRh0dsgbtXa5eEaH+2kG+npElIqvmu
-	 p4Q4G4wLHlcAl6nLQVWcPICWJhPeIGzR1Kmogwxc4JtV/Dir4QsJf576q5oEoqRaE8btV
-	 dZQAUi9wEI4OdpCGM8ivnALYS3twgGQfq13GmgphCKxhWLLzQw52Cdgjl8GCuyDJfAePv
-	 GMzP9JV8Lk9zJQTAfxn2/umC4CELCbz38+qbU5oMLjJIgROmNH+0vKhNNm57BQrwUnA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="SAQ0P/SC";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796581515;
+	b=ccY3lf7aMCs5e7ZUltYqBBBE9ysB2J/RFk7OswjpAF49nx/5bIks33Ap6h935s3FKnF3
+	 f5ePmB8IDdSLL2v/c9vC3rfQHoLGQZM8IXIxRFlQ0uxXoYTz5KgD3nlgj4vF/5bAVgne+
+	 +9/jNayJ6z9A0o2smS4d/hIQ9+M7Lgl+cvdHjarT1HFd5d5eClinRVDLmkUeP92hvIk3j
+	 HdkLbSi6cRIOYq4bx/5YItsV+3Zx9U6zgBFTt2FfsBcLoUSSGy79hPAalWQrmyc4V694s
+	 rjgS0DWInG3MRwW/KgR/JEVl4tQ/neLe1d9+c3ydGOYrUWz5UZISZSplEyVJ2kXIhmA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796581515;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=psxhbi+uTnairvtG25VkoDNKWlanpWBWoooJsGUfzAU=;
+	b=0Llq6buN7l7oXMUjti05bvtzujcXOBKr66XUwPFipvlbgmMnMTveAwILFGeFcBrzBuLo
+	 n6yI2+3chync8iQYHe1ycsnSpYuiopgSFmfvEMq8cQl6jQrcl4WmG6F8wUZ88jCBW80+n
+	 T9TToWE2HVxks/wkepCCdselfCVbJb3MmTYPbg+fdyuIBfbpddtowNuEMaKi+65+u/0id
+	 jwEa50JqDVkjUxUedkdp4A+xjh2UfL5E3SLqpo8fWCaBWZ2imA6qdNygqvAUZxnAdylBv
+	 KBJVdILToIAkMSAFilOvbGH1T/jmbUEisWftJM+kZ60aFD3S1iYeXHwFp43SE3DGRnA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhxCFRrc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C12C606A31F
-	for <bpf@vger.kernel.org>; Sun,  6 Dec 2026 17:41:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C12C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48436606A31F;
+	Sun,  6 Dec 2026 18:25:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SAQ0P/SC
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2e9ae391a05so16787335ad.1
-        for <bpf@vger.kernel.org>; Sun, 06 Dec 2026 09:41:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796578895; cv=none;
-        d=google.com; s=arc-20260327;
-        b=X3X+/DlepE0vwBzHYYiP71fWIoveEMmY5jaaJTA7VYtWRdz+p7CJt4B5+BlLcF8ljB
-         7/WZsyZwOOZzRWBuBppg/nUFbEGBwkLGrgSeK5VVZZajzBqjHFGdYoe50uiQGq/uerHR
-         e4ELE6w/5PAd3DUYfeZMpGao7ddivH2dPK1U6mq3VvR0OoSnxGWLeWLjypkX8LS8X+3M
-         7eQsx9ZI/B4M6u+DSpgiwX/WQwJlI+oJBMlwfQKQ8lGA6Jb6wvZuyNt9qam7flI7i4Id
-         ut2MdkxmDN/zar33KaZrTUmUrMGLnHeV5yv2gX8+TX2HYAkID+ffGPNeZg55gdaFfk+Y
-         vteg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=gjC2/0biWbBArj6TYMau5so0wTqhnRQFCZK+RoGfCR4=;
-        fh=9CwzfrB8CptFFTsjCcGz2VFEl69lxgMhoo4mTFzwjZw=;
-        b=YSC94TkExVY5JUSOBDpjp7nawVKKVzRvMG2fzLALgWLnD9saOuHogTTfRT3Fr4G6RL
-         AP7cuZLEnq6vXZSm0wBt5tsrlBAQSZcTrj/mf5+ZRsqRBxqtq0bvE+YYAjcPpQnwnpba
-         OF/BjDKMr0h9diHmlHsHdttvcCfQ/ywxlIJa4sM0a8G+bZ0C/F/y16p59oVgNFN8zTGF
-         0a7BHDObI85/R331hDNMBYanYbhU2iTaJE2ni4TSlciG16sNmA4H8GBwIEfw6+3stt/S
-         1SJ3YcVUgpOhz2dUSr7RlZR3U8r+9tdIvh4sOnaSIe2CoUZtJqH97GOoWRaP9B9zWGhE
-         J3pA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796578895; x=1797183695; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gjC2/0biWbBArj6TYMau5so0wTqhnRQFCZK+RoGfCR4=;
-        b=SAQ0P/SC7qVSt9YH3hFZ4COZrjeLDWwQJrc2SqmIyOX5SJEJcdY8mqJELMnQOMAQWB
-         5qMtcHCDszOSmgNHFqvjvKtv3f+B/Thi9hLud0RaMU0KGsy9b2zTcmU47AcaX33ikFua
-         iRWaHT/MpgYN2UCwSBzklmD7LV7swnBglToXl0tYDwzYX2nNuBEzcbI7IOgPr8DUmPB1
-         ns6LzloQgnaLYRSyFh/asORZcDLWNsVkB/hEplBNBh4PJhl2ndZwDk5A5CPXdHqBzQVB
-         szC84dVDRy0fFp/Y367cqiN0SOjRCpm9VTM0zCNLo4E6ygh01Z4aiJM0AvieFwNn3PkG
-         +7cA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796578895; x=1797183695;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gjC2/0biWbBArj6TYMau5so0wTqhnRQFCZK+RoGfCR4=;
-        b=Knts5JJUa5GxPelU/jR5ejDw+FZ6p3aXDag3vUV+f4LjMaOuqznEHOUFqSw9lTSMtv
-         3+LqDGcR2IoTltqRkGaZYjlPkmwyi6fnyMsO+na55l9RrJkvkM3uLA9m9n3rC4ks0KqX
-         5yrOA5NonSS3JnW5//3nu0JdEwMXGIRFKIcilMXmYxvUnyZroDgNxNx2RJaZENTwZ552
-         X9X5MJLlNR0klMSWAQN+UC6dRzTGyBfXKqG+GZEcBzgNMoucBtL9S7GlPIKT1yBskhfF
-         gR82XgjkCU/DsbZ/QbQ15AukUQXEtpXwvo19FtQiSS370Vys1lZKB1rnC5KC611iV0vv
-         f7Mw==
-X-Forwarded-Encrypted: i=1; AL+hErGRLtjvzEhYOLjNA3viEj+dOWWbeeSCDTffeS5ir9at5TAvvFY/qoTR0eV7OvsB8QKOXwo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/9CZztx9ImFVkU18rSLqwBCV0yerkT3atr6YCqLE4gZToTTRzj
-	REdgoJlevB8BXPpLcVlwZshMFPCbBXZfMq2N42ZnnO7AykQg0Tu7WH9KujJVWhQ3pz7V3KgWGB3
-	AAcbWkt/D0KIt0UYaA+5IBfh3k4gG8RA=
-X-Gm-Gg: AZFdTZe3sHThYzrBeHl5uqKwASKjeyfko6lLAkdNrrytw0fgMgjcKOyt8jGVEOSbe3h
-	pMpVT9qQqI0FTWjEsZQqMK9wsQIehFH2Rgi4RtKgZeCqvaf9me3Ayu6HcLYgO06xCgDqT2FmU8h
-	QdHWQOxYRjv+AeL+1EjDH5PWXJjCqAnXWcRgt+JALju1li2MExnA/1wka3gwu0IqNAVa5eH3TXR
-	WFApO+EzwmvZCJKcjQCZQEc+p6UG9ZUxY94CpoaMe8igyCAz6NDIPHEgxzs9RJ7kyhUD5q3fAFt
-	5o56O78OmcWCOxplChzorsgj/Hw0DGne7DNCxzSAtvi/tJwFBklRU3FMOJw5TLtgPJz3013xIWg
-	3P1Nu3yicG7NZISibFvqYESE+1p1fj+evTGLnTVKH3SJc9+262hBxiYJEtEBDtL26RcTKR7BZvf
-	OfyPmbNWsEhL4exIfd8cOK
-X-Received: by 2002:a17:903:b87:b0:2ef:e8c6:ebaa with SMTP id
- d9443c01a7336-2f1ba24e8a3mr59994275ad.12.1796578894778; Sun, 06 Dec 2026
- 09:41:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhxCFRrc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3361F0093B;
+	Sun,  6 Dec 2026 18:25:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796581514;
+	bh=psxhbi+uTnairvtG25VkoDNKWlanpWBWoooJsGUfzAU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=RhxCFRrc7mh/QeDSVimd1DDS/3qfV4rJKk29TzD+dri8nbSPyM8Hxc/zIpW4gpVLm
+	 DbDEyKUu22swY0ABJLdSxenruUpXA9kjIsBz5rZllZYqw/313rQXT6P74T3lpCPj59
+	 sVk/bvFaAjbuBh7sEcv2IaSOTII9ju76iAJzJrW/V5awWuBye+HWsGfI2OsCyNDkTx
+	 zcagM3pO5aJeOwk090lupa/iaSfWuok0XCw9gwKsa8c2UD5lYoElDJYrfKcE+KXF3D
+	 2aHwSG1AAFXYAlgWMBw3pB52cvkG0nJ4S7C+be4JIv0v0bzhjaP0aki6QhfbVC+CUp
+	 QoWKQJIYVuUtA==
+Message-ID: <a68a2407-ad3d-4be9-9b64-1cf47a19c99b@kernel.org>
+Date: Sun, 6 Dec 2026 18:25:09 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,53 +51,141 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125004911.3937193-1-tweek@google.com> <179652060664.2428268.17171719411523418801.git-patchwork-notify@kernel.org>
-In-Reply-To: <179652060664.2428268.17171719411523418801.git-patchwork-notify@kernel.org>
-From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Date: Sun, 6 Dec 2026 09:41:22 -0800
-X-Gm-Features: Aa3M54rM6uQjH-MKoXwSP36dfPQgUgwJkdlCVxsfF28qLooe6Zu_EAoJWBU6Mhs
-Message-ID: <CAADnVQLXP1zXHRtTvHz6uGg52VUftGT5y01f8yrACx5ydL6rLw@mail.gmail.com>
-Subject: Re: [PATCH bpf 0/3] bpftool: Reject non-autoload programs for light skeletons
-To: patchwork-bot+netdevbpf@kernel.org
-Cc: Quentin Monnet <qmo@kernel.org>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Shuah Khan <shuah@kernel.org>, Leon Hwang <leon.hwang@linux.dev>, 
-	bpf <bpf@vger.kernel.org>, 
-	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, Martin KaFai Lau <martin.lau@linux.dev>, 
-	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Siddharth Nayyar <sidnayyar@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC bpf-next 01/31] x86/ptrace: Add
+ regs_get_dwarf_register function
+To: Jiri Olsa <jolsa@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>
+Cc: bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, x86@kernel.org, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Quentin Monnet <qmo@kernel.org>
+References: <20261202123035.10335-1-jolsa@kernel.org>
+ <20261202123035.10335-2-jolsa@kernel.org>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <20261202123035.10335-2-jolsa@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 5, 2026 at 5:30=E2=80=AFPM <patchwork-bot+netdevbpf@kernel.org>=
- wrote:
->
-> Hello:
->
-> This series was applied to bpf/bpf-next.git (master)
-> by Alexei Starovoitov <ast@kernel.org>:
->
-> On Wed, 25 Nov 2026 11:49:08 +1100 you wrote:
-> > When generating a light skeleton (bpftool gen skeleton -L),
-> > bpf_object__load() skips non-autoload programs (e.g. SEC("?...")), but
-> > bpftool still emits struct bpf_prog_desc and link fields for all
-> > programs. This causes the loader program to store subsequent program FD=
-s
-> > into preceding struct fields and leave trailing prog_fd fields
-> > unpopulated (0).
-> >
-> > [...]
->
-> Here is the summary with links:
->   - [bpf,1/3] selftests/bpf: Move verifier failure tests out of test_glob=
-al_percpu_data
->     https://git.kernel.org/bpf/bpf-next/c/ffdbdc1d9f34
->   - [bpf,2/3] bpftool: Reject non-autoload programs for light skeletons
->     https://git.kernel.org/bpf/bpf-next/c/1b1048d8af5e
->   - [bpf,3/3] selftests/bpf: Test non-autoload rejection in light skeleto=
-ns
->     https://git.kernel.org/bpf/bpf-next/c/79c87fa4527b
+On 12/2/26 12:30 PM, Jiri Olsa wrote:
+> Add regs_get_dwarf_register function that returns value of the register
+> specified by its DWARF register number from pt_regs.
+> 
+> It will be used in following changes to read arguments of inlined
+> functions, where the argument location is described in inline BTF
+> with DWARF register numbers.
+> 
+> The x86_64 version maps the DWARF register numbers as defined by
+> psABI, other archs get the generic version that returns -EOPNOTSUPP.
+> 
+> Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 
-I reverted this set.
-The patches are not correct anymore and conflict with struct-ops lskel.
+looks great! one question below..
+
+> ---
+>  arch/x86/include/asm/ptrace.h |  8 +++++++
+>  arch/x86/kernel/ptrace.c      | 42 +++++++++++++++++++++++++++++++++++
+>  include/linux/ptrace.h        | 10 +++++++++
+>  3 files changed, 60 insertions(+)
+> 
+> diff --git a/arch/x86/include/asm/ptrace.h b/arch/x86/include/asm/ptrace.h
+> index 7bb7bd90355d..56e8aa589d35 100644
+> --- a/arch/x86/include/asm/ptrace.h
+> +++ b/arch/x86/include/asm/ptrace.h
+> @@ -317,6 +317,14 @@ static __always_inline bool regs_irqs_disabled(struct pt_regs *regs)
+>  /* Query offset/name of register from its name/offset */
+>  extern int regs_query_register_offset(const char *name);
+>  extern const char *regs_query_register_name(unsigned int offset);
+> +
+> +#ifdef CONFIG_X86_64
+> +/* Get value of the register specified by DWARF register number. */
+> +extern int regs_get_dwarf_register(struct pt_regs *regs, unsigned int regno,
+> +				   unsigned long *value);
+> +#define regs_get_dwarf_register regs_get_dwarf_register
+> +#endif
+> +
+>  #define MAX_REG_OFFSET (offsetof(struct pt_regs, ss))
+>  
+>  /**
+> diff --git a/arch/x86/kernel/ptrace.c b/arch/x86/kernel/ptrace.c
+> index 953d577ebadd..3c9f1dab294a 100644
+> --- a/arch/x86/kernel/ptrace.c
+> +++ b/arch/x86/kernel/ptrace.c
+> @@ -147,6 +147,48 @@ const char *regs_query_register_name(unsigned int offset)
+>  	return NULL;
+>  }
+>  
+> +#ifdef CONFIG_X86_64
+> +/* DWARF register numbers as defined by x86-64 psABI. */
+> +static const unsigned int dwarf_regs[] = {
+> +	offsetof(struct pt_regs, ax),
+> +	offsetof(struct pt_regs, dx),
+> +	offsetof(struct pt_regs, cx),
+> +	offsetof(struct pt_regs, bx),
+> +	offsetof(struct pt_regs, si),
+> +	offsetof(struct pt_regs, di),
+> +	offsetof(struct pt_regs, bp),
+> +	offsetof(struct pt_regs, sp),
+> +	offsetof(struct pt_regs, r8),
+> +	offsetof(struct pt_regs, r9),
+> +	offsetof(struct pt_regs, r10),
+> +	offsetof(struct pt_regs, r11),
+> +	offsetof(struct pt_regs, r12),
+> +	offsetof(struct pt_regs, r13),
+> +	offsetof(struct pt_regs, r14),
+> +	offsetof(struct pt_regs, r15),
+> +	offsetof(struct pt_regs, ip),
+> +};
+> +
+> +/**
+> + * regs_get_dwarf_register() - get register value from its DWARF number
+> + * @regs:	pt_regs from which register value is gotten.
+> + * @regno:	DWARF register number.
+> + * @value:	the register value is stored here.
+> + *
+> + * regs_get_dwarf_register() stores value of the register specified by its
+> + * DWARF register number @regno in @value and returns 0. If there's no
+> + * value for the register in @regs, this returns -EOPNOTSUPP;
+> + */
+> +int regs_get_dwarf_register(struct pt_regs *regs, unsigned int regno,
+> +			    unsigned long *value)
+> +{
+> +	if (regno >= ARRAY_SIZE(dwarf_regs))
+
+Do we need to handle BTF_LOC_PARAM_FBREG (0xffffffff) here too?
+(we use a clearly out of range register number for it to ensure
+it doesn't clash with other register numbers)
+
+
+> +		return -EOPNOTSUPP;
+> +	*value = regs_get_register(regs, dwarf_regs[regno]);
+> +	return 0;
+> +}
+> +#endif
+> +
+>  /*
+>   * does not yet catch signals sent when the child dies.
+>   * in exit.c or in signal.c.
+> diff --git a/include/linux/ptrace.h b/include/linux/ptrace.h
+> index 2839d5c8eaa0..04f6e0fa7447 100644
+> --- a/include/linux/ptrace.h
+> +++ b/include/linux/ptrace.h
+> @@ -398,6 +398,16 @@ static inline void user_single_step_report(struct pt_regs *regs)
+>  #define exception_ip(x) instruction_pointer(x)
+>  #endif
+>  
+> +#ifndef regs_get_dwarf_register
+> +/* Get value of the register specified by DWARF register number. */
+> +static inline int regs_get_dwarf_register(struct pt_regs *regs,
+> +					  unsigned int regno,
+> +					  unsigned long *value)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +#endif
+> +
+>  extern int task_current_syscall(struct task_struct *target, struct syscall_info *info);
+>  
+>  extern void sigaction_compat_abi(struct k_sigaction *act, struct k_sigaction *oact);
+
