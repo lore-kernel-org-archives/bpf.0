@@ -1,80 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796554117;
-	b=4vWKbr6/Ze3ZcRwhL9VUjwUvbeL9JXv151qov6+r437pfrGVKMhPpmJHqgRInwurb6pw
-	 n4/K6eWs43RVLvAkG/q05RUun2HJzT2jLlKh56wCo80SXeaV2l0CQe9Ec4MSClWsdCLFZ
-	 rt+qxGJqng02jSW0LS4Sptd5gITZ2LPNTtJLswq/kLH8+AhWziyCrzts88acyUzHXyfj2
-	 qpctV65v9e2EK1+HqqYQWXT9jZ81rhu90ObiJgBqQqxtpBc3tlYPBzuh0gBR1eUEViamx
-	 jGpCUxctHn8u1325TzZ+dBlK9BICHzzGZYONThEgB9CX0fAM4t1gJyVb856HMk6CFBA==
+	t=1796554836;
+	b=mmLTHRhv3e3rzBse+KEw4fZ4/DiZJaY2vBh3atieIWz5xxPQf6U1AOMwnDRfTd3vr3Y8
+	 iqvw/VTey6ADNgrUc85khM9UUFsO3YqMdAKHRB87dlo9wz/QJbUXLpOeMCIra+v+ntwv3
+	 WNUKjBhW0zcECz5+rbkZrkjGmTf5UQI59tcu5fOE+4iefy3iuVtz7h69peeXPI9Ipggcd
+	 FRa20CrJ0F67Yj9cM1+/JhnkTKkMwZC/h5fVEvvpwl2Wnq8UiaekVmPPi6uqUcODf/EPu
+	 SbiquY7/rL5KV+NMZvNjaN+ugXPb2BmdcDuc1uGL6Mh6LIvgAQd8u2GGsW/IMbOduZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796554117;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:Received:X-Gm-Message-State:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qKpy9J8FX8M06cKbjgRj+b/CT4brm0/kimIl63qSDog=;
-	b=lme6zeSJtVuEF3qD9SRtFwAu6wE5YYQg4WItIi4cSskSxPYPicTz4wJvyc9b1CX0Y5C7
-	 E0GQuyeMHv1D5BdvvnEYbSQVeRI+blrKIMpp5/YLtKXbWEWRa4oOm/IoJKBJ+t3JbKKrz
-	 0uuSn25Oyl74byl16T5pd5S8uI4UMNzyEbOrX3yVSw4C5PGQgVI1UtSsSZRoI+08DJX2h
-	 /S/MIDuzqj7Ahw69Pd5AteDyUEK5hgDcBcVekIPCMtMtI/eFi/PuoQNHvzp/++HqeeSiP
-	 XpZshvJdvkd2+XDmA0DXvKwWQwV7kvpCmY3qkYrTd82RfaYrt2Y2ysGHhk6IxwI0n1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796554836;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=9d5IForXKe/0lsGVZIykFI93LgY6JyJrwzF4M9KzD9c=;
+	b=n5y4hvTD0hDmLwYo7U8iPpl7r2HeW0pKMQ7I79/SjGD8aJomVUfVT2F/cps0j+JZ1mSQ
+	 k9mkbfYr9Q4Ib2qQ4IRKzUJvuHMP5XIpeGoPR3wjBhu1IFRg9xHBnhVv1goEXqQMIYjAq
+	 yCoBBMsjkRnZeahTK9Q9k2l5NSpfAb6CmEgIax/upz1geGlQFL+kqz80efpD2QoS8AjuV
+	 73pAfq/7J+Lqxi11poh0Hjt/7R2goJ8FhVW0j/pzQm1Rc/LQxlQSAGu1WhVL1ReCh4kgq
+	 sb8rpHwfSuZyDYGjVwPOdQUlr+kEPF08YnCt0BvShVM/jrSWxxqC2pc5q8ctAKmBmvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ubuntu.com;
-	spf=pass smtp.mailfrom=fe-bounces.ubuntu.com;
-	dkim=pass header.d=ubuntu.com header.i=@ubuntu.com header.a=rsa-sha256 header.s=fe-953a8a3ca9 header.b=Vduc3ggi;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=TmTsUSw+;
-	arc=none smtp.remote-ip=149.28.215.223
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=J1ErwBPp;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D047606A322
-	for <bpf@vger.kernel.org>; Sun,  6 Dec 2026 10:48:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D047606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ubuntu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ubuntu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B00606A322
+	for <bpf@vger.kernel.org>; Sun,  6 Dec 2026 11:00:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03B00606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ubuntu.com header.i=@ubuntu.com header.a=rsa-sha256 header.s=fe-953a8a3ca9 header.b=Vduc3ggi;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=TmTsUSw+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ubuntu.com;
- h=Content-Transfer-Encoding: Content-Type: Cc: To: Subject: Message-ID:
- Date: From: In-Reply-To: References: MIME-Version: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=fe-953a8a3ca9; t=1796554111;
- bh=qKpy9J8FX8M06cKbjgRj+b/CT4brm0/kimIl63qSDog=;
- b=Vduc3ggileHxbZ949QZvqMoOmMnRqtnDcmFSEht5yI4rIeIxi8r49Yw0w6D7wQBT49EmYYaZV
- HzXdszCuHw8z8joiO4MBLRoA8An05TsQ0DMcFw0jfWd18ejaXeGwwK/qYHIpuUmops75wzIqwW9
- NCRjWbUZV+hwxCr/l8QdmFowTntC6eCfjBAXEQmHCXNP7Qyg37Ntu9UPGRk5seZWpfN+O5ERZI2
- /cTvI7fkjAxoN/L7eTVzybsTp3tnWYj0Ap4qf5/T7f6YCJQHT9trjnKARjKS1b4cOmqOtFcnkp8
- 8bcoio6hT0YFAZsZPiEzgRLFWlJ6K6l65wc3jExJa10w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: Content-Type: Cc: To: Subject: Message-ID:
- Date: From: In-Reply-To: References: MIME-Version: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=default; t=1796554111;
- bh=qKpy9J8FX8M06cKbjgRj+b/CT4brm0/kimIl63qSDog=;
- b=TmTsUSw+pXqU2I6CagD22O1Yvg9Kc2wuuHqSMsQq+H5M3MwhQ7XZk2HpvGQlFHUM84/peJgrN
- yXPM2vi2GOV5DvR2XYbFcwuYP/wNvgTjajqvjHO/h7I7I55W9YfSR2wUF4b81cOhKIEWn+b2+sA
- ddyNAZeubzXKYzTkEojIOBE=
-CFBL-Feedback-ID: 6b153d7b065c8291bf2898a1:229022aa6ec394b69cb98a9e2791c8d0
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b153d7b065c8291bf2898a1
-X-Forward-Email-Sender: rfc822; r41k0u@ubuntu.com, smtp.forwardemail.net,
- 149.28.215.223
-X-Forward-Email-Version: 2.19.48
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Received: by mail-oi1-f169.google.com with SMTP id 5614622812f47-4b28d7c729fso1896703b6e.0
-        for <bpf@vger.kernel.org>; Sun, 06 Dec 2026 02:48:26 -0800 (PST)
-X-Gm-Message-State: APuU4Z+YVvjD0M+/p3LDIB5eC2ddtduHXNLr9hP9/C6uiGn4QV8H6vPg
-	xPPECZoMcYQAJv+sa0ouzIRSO2qrEqTzQ94NgDr0KTz8edWougXLZP/OpjD5dnhEakzftuHgAZx
-	wPLplXXriOZZbUC7HccjM8887QnoWT90=
-X-Received: by 2002:a05:6808:178f:b0:571:7119:5855 with SMTP id
- 5614622812f47-57f208af8f3mr6488257b6e.52.1796554105442; Sun, 06 Dec 2026
- 02:48:25 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=J1ErwBPp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796554833;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9d5IForXKe/0lsGVZIykFI93LgY6JyJrwzF4M9KzD9c=;
+	b=J1ErwBPpsAxBRnkNTTgRaS5JQTl7qIzf2MVGXZQBlkEwELwLYr42+y/NM1Iz44DT7W3oYt
+	e4ACZrheqxz9zRm4u9LWmla5MBlRWyo8Z3OQEsVmyPVBV/taFPN1O0KiDUFvoDcClzm9AZ
+	4P0NGPGvXEy5ioQiEnbdoFnyhG8DoyI=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-211-AoKqqwNpMWa02aXkqclkGw-1; Sun,
+ 6 Dec 2026 11:00:29 +0000
+X-MC-Unique: AoKqqwNpMWa02aXkqclkGw-1
+X-Mimecast-MFC-AGG-ID: AoKqqwNpMWa02aXkqclkGw_1796554825
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D749A180058C;
+	Sun,  6 Dec 2026 11:00:15 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 34F98195608B;
+	Sun,  6 Dec 2026 11:00:07 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sun,  6 Dec 2026 12:00:15 +0100 (CET)
+Date: Sun, 6 Dec 2026 12:00:06 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
+	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [RFC PATCH v2 8/8] signal: move group_leader into signal_struct
+Message-ID: <axVANhbORkGcrITl@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <20261204233428.14861-9-mason@kernel.org>
+ <axQsx5oQQZVvd39o@redhat.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -84,36 +89,47 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <axPUDKyHAFXUXdp_@x1c> <DNCZG0FYOXH5.QSJMLYZN0LS2@gmail.com>
-In-Reply-To: <DNCZG0FYOXH5.QSJMLYZN0LS2@gmail.com>
-From: Pragyansh Chaturvedi <r41k0u@ubuntu.com>
-Date: Sun, 6 Dec 2026 16:18:14 +0530
-X-Gmail-Original-Message-ID: <CA+UVXwRFb=A5mKiEypZO=yy0hbY30Mo+v=_xUA1yozjj-sxkgA@mail.gmail.com>
-X-Gm-Features: Aa3M54qTNg5jPwb6iRuNbEWlwUF-aQy-wk-Mud9JBRhe9fTL_MQMloTQ5GcUmO0
-Message-ID: <CA+UVXwRFb=A5mKiEypZO=yy0hbY30Mo+v=_xUA1yozjj-sxkgA@mail.gmail.com>
-Subject: Re: bpf: tail-call targets bypass max_ctx_offset checks (OOB read,
- KASAN splats)
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, varunrmallya@gmail.com, kc@kcsrk.info, 
-	ngs@cse.iitm.ac.in, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
-	eddyz87@gmail.com, yonghong.song@linux.dev, memxor@gmail.com, 
-	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axQsx5oQQZVvd39o@redhat.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-Hi, yes. The attached files are not patches, they are the bug
-reproducers. The patches have been sent as replies to the first mail.
-Lore link: https://lore.kernel.org/bpf/axPUDKyHAFXUXdp_@x1c/T/#m9d34e66b851=
-bfcdc1510bd57f054b404089fd516
+On 12/05, Oleg Nesterov wrote:
+>
+> --- x/kernel/fork.c
+> +++ x/kernel/fork.c
+> @@ -773,10 +773,15 @@ static inline void free_signal_struct(st
+>  	kmem_cache_free(signal_cachep, sig);
+>  }
+>  
+> -static inline void put_signal_struct(struct signal_struct *sig)
+> +static struct task_struct *put_signal_struct(struct signal_struct *sig)
+>  {
+> -	if (refcount_dec_and_test(&sig->sigcnt))
+> +	struct task_struct *leader = NULL;
+> +	if (refcount_dec_and_test(&sig->sigcnt)) {
+> +		leader = sig->group_leader;
+>  		free_signal_struct(sig);
+> +		free_task(leader);
+> +	}
+> +	return leader;
+>  }
+>  
+>  void __put_task_struct(struct task_struct *tsk)
+> @@ -792,9 +797,10 @@ void __put_task_struct(struct task_struc
+>  	security_task_free(tsk);
+>  	exit_creds(tsk);
+>  	delayacct_tsk_free(tsk);
+> -	put_signal_struct(tsk->signal);
+>  	sched_core_free(tsk);
+> -	free_task(tsk);
+> +	leader = put_signal_struct(tsk->signal);
+> +	if (tsk != leader);
+> +		free_task(tsk);
 
-On Sat, Dec 5, 2026 at 11:12=E2=80=AFPM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
->
-> On Sat Dec 5, 2026 at 9:06 AM UTC, Pragyansh Chaturvedi wrote:
-> >
-> > [sources attached]
->
-> this is not the way to submit patches to the mailing list.
->
-> pw-bot: cr
->
+OK, this won't work if somebody increments signal->sigcnt, but probably
+__put_task_struct() can check tsk == tsk->signal->group_leader before
+put_signal_struct(). Still not sure...
+
+Oleg.
+
