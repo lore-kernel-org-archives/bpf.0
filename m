@@ -1,83 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796586359;
-	b=rxVlGZbRAkN6akgLhVhkiwwdK1j601hYLyoIGnVuDPmJIiKGW5EgqYnhEfSqrm0/L1nU
-	 xtRVbeOu/0C/sxP1su2MxphJN2h31R35Pl5nDs8xkzb/2JHFADF3lPT3LfLS9gYsoqnkW
-	 aIpVmFERJxJ8XqfLhfz8psl+oxPU4kImzdB+1Kkwic8zceGfevTQjdUu6GSwLD4gBFiUx
-	 MIoSWGWBaXPxEGG51X18cW7j9BZ9u6qjxRz5ry7ABa0DPkCiQxnziE8XYr/5phhamTd16
-	 L4adEbZqpNGIFQG8EKx/RCO/v9ZX+tABqkR4nampRwWWe+Hi/ngjrD3CYZp5JZwVNdQ==
+	t=1796592272;
+	b=IO1x2NF7p3ZpWcWjK00Fj4dk1WsG3r2IZqu35H4M1m00JwV4AgKPULs2YOASsgZch99k
+	 EcSvCxxREJvQd0KryjI8wJOjQdz+wAQEBbsD3aHE9m88b1iMzpkySQCQrG3uY4nPqwTn4
+	 bz1af5VrG8FOHGI45rBKscsrHzhJEaHytm9d12hXJHLvhzyPcB0DsxM756JaZu+2YlL8N
+	 d3gM4ULny9sXvFSuVAJtuO8j/J/ogRjHN9DOMj8s6SOyT0lTFTAY2U/h2xRvvxZG85VIo
+	 SBB/Ro8O0CuDZMejCu3WWHOxAQZXFVii1gfHTZzhSY/MCiZfYH9JN+Z7/pse72sg4lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796586359;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Rj1OkkzXZKTSiQk8qjOAAH7TE0B63K307Kj4qPzTd8s=;
-	b=OU7tTKiYnv0yVfTuzNVTVpxrsfLBSQHu39oxIRcLPnf2pRepUhaB63v9kL8sNjPG1l3o
-	 2ONMdm9Ey1O8pnM21Xhcwrq/kAH3MUhYQc4t7Xt3Ruz5+84HlMR5FdaSR5LMug6jBSZPF
-	 UxMgF39dQqYYxDXXqfoCiuoswhv8Ce/wJrHWAu/0ZOI7vnN7X81f9pEnpEIrG13C8j22D
-	 j0LKoHwaeRtdgKb8uSkY80d1dOP97r6rZAjwxqii74k6O2Eljp0dPo482NGogM7mKbgzh
-	 Qdok/Z0gm/TD7ensqMlwIup+aaB9XiE3YpIiJVxtEHPmzh9PbbuxDAc3L28isvi9Vwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592272;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=oYyVYyr4AOtTSPlpBcGisAU5ji4IwiFrpYV9xup2kp0=;
+	b=Gdamqga0WunD2M4rJJdvBPNZstBHG/4VkUutcSOuLF7+qBrWlqqwDop77y7KPQsW+3O+
+	 ga8y+/gROL5bLANbsBCrWHicacakxP7SaTp7wglQ+BfxZjl2Gfr55kd2cXklM5o1fGceH
+	 oest+NPj+a04ZWyolqJMKD+jKpK3X2ljSy0d++ZPDuMQmTHAkCiqwhEGGoPYUM0ePK50W
+	 kuxElHJWpbBgOoGlOHtfU4TvTFIvqW7J7m3IGCzMQVmp+Nek6kYEx6JblJvq3nUck8e86
+	 rtiUkBt7xyVIZKSgUD8Ef1CxsLJOB0pzgj/QXlU0Zdi4JLKNND+kxuBcNovP14+i+CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NuIoIkN3;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=HNtvvXHC;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcgefcAQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8952E606A31F;
-	Sun,  6 Dec 2026 19:45:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8952E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C219606A322;
+	Sun,  6 Dec 2026 21:24:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NuIoIkN3;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=HNtvvXHC
-From: Nam Cao <namcao@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796586356;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Rj1OkkzXZKTSiQk8qjOAAH7TE0B63K307Kj4qPzTd8s=;
-	b=NuIoIkN3x75B9L9Xmzb7xT+9aBKAYb/W9/NZzsCh5ymxl6HyO/R8DgGEIWd//njKvnXvZ0
-	L6vnI4wgLyOCZojdtoZ2Xz1SQWqPUDciwKbSMkAWSZ5RTnDxaCdcAYImOha1gLOVKxFFtJ
-	rMijG3td4oS/ay+/bQb3rIthTrv/O3x8yvM8L36lMp35PdRCiY49FCoc/m0ZwymLafiNTo
-	atllsBJIPbtu0VBEH9OIPm/usPqAwef/3NEI0+Q2a59PclrAEj4DWaYH3bX+L8JlC5ZvXe
-	CaWupvIR8pUXGVQJD1oMaWizQ9tq5vk55YPKHIgUbL4QozAkOjIbTg6fQni/TQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796586356;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Rj1OkkzXZKTSiQk8qjOAAH7TE0B63K307Kj4qPzTd8s=;
-	b=HNtvvXHCmrLkAvA8NBvMRz/46kui0HCYpEtA5MmO9pPe7vb4POImsRUbKO06UUMm7PAlSc
-	yGrFTYMlai9/qDBg==
-To: Gabriele Monaco <gmonaco@redhat.com>, Alexei Starovoitov
- <alexei.starovoitov@gmail.com>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org, Steven Rostedt
- <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Wen Yang <wen.yang@linux.dev>, Tobias
- Schaffner <tobias.schaffner@siemens.com>, Viktor Malik <vmalik@redhat.com>,
- Peter Zijlstra <peterz@infradead.org>, John Ogness
- <john.ogness@linutronix.de>
-Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
- BPF kfuncs
-In-Reply-To: <7d3ff99e29991dadc6630acfb2dfef867334c66d.camel@redhat.com>
-References: <20261126130004.127155-1-gmonaco@redhat.com>
- <20261126130004.127155-6-gmonaco@redhat.com>
- <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com>
- <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
- <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
- <08aa4bd5bbe71cd546f17fa9240154d7de32966f.camel@redhat.com>
- <DN9PPGBRV63F.21DUTL1IQVKIV@gmail.com>
- <7d3ff99e29991dadc6630acfb2dfef867334c66d.camel@redhat.com>
-Date: Sun, 06 Dec 2026 20:45:53 +0100
-Message-ID: <875wx6yyz2.fsf@yellow.woof>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcgefcAQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5A9F1F00A12;
+	Sun,  6 Dec 2026 21:24:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796592271;
+	bh=oYyVYyr4AOtTSPlpBcGisAU5ji4IwiFrpYV9xup2kp0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=PcgefcAQztzMEBCB6NHIXtcr6WnX/IIaiq7GwaG4dAuhicVmxmDAKt/c8SPHNDMYS
+	 ofGZ2FORuD04TGAOu6xdQ6zlbe5KkcEaFj213gKJOU1iSPGFSjYO2K0LqtTO84C0AJ
+	 qYtn9tXCH2Dkqnb/8XZi1v/yonUkQQTxn/9u9osuHRZgT2HK6eMyINXH2hB42pgsDD
+	 VSSo96W0ex809dPwFhxSwR6ggvOLvy6xy6mSV344zDz+C79z31HJg+jH/yEAckuClz
+	 sE2x8OAACytAO2VTJSsGcZqyHucCaGSxz2fglLD4OliqXTYissQv6uMJ1u+lFeG45z
+	 1u42R1eSGWwdA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	Kaitao Cheng <chengkaitao@kylinos.cn>,
+	Kaitao Cheng <kaitao.cheng@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	bpf@vger.kernel.org,
+	Zhenwen Liang <zhenwenliang@google.com>
+Subject: Re: Request to backport cb339ac61d72 ("bpf: refactor __bpf_list_del to take list node pointer") to 6.18.y and 6.12.y
+Date: Sun,  6 Dec 2026 16:24:08 -0500
+Message-ID: <2026-12-06-1-daily-reply-0017@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205185145.681529-1-zhenwenliang@google.com>
+References: <20261205185145.681529-1-zhenwenliang@google.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -87,34 +66,14 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Gabriele Monaco <gmonaco@redhat.com> writes:
-> On Tue, 2026-12-01 at 21:25 +0000, Alexei Starovoitov wrote:
->> Porbably no need for copies.
->> If your names are in rodata than __str suffix on kfunc args will do. Lik=
-e:
->>=20
->> =C2=A0 void bpf_rv_da_event(const char *mon__str, const int *id__nullabl=
-e,
->> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 const char *st=
-ate__str, const char *event__str,
->> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 const char *ne=
-xt_state__str);
+> Please consider backporting this upstream commit to 6.18.y and 6.12.y:
+>
+>   cb339ac61d72 ("bpf: refactor __bpf_list_del to take list node pointer")
 
-This function signature works fine for DA monitor, and somewhat fits the
-LTL monitors. But I fear it will be inadequate for future monitor types.
+Ugh, why do we need it?
 
-I am not sure how to write a kfunc, but perhaps something along the
-lines of
-
-void bpf_rv_da_event(const char *mon_type__str, const char *mon__str,
-                     const int *id__nullable, union rv_data *data)
-
-mon_type__str determines the data format in *data, and for DA monitors
-*data has (state, event, next_state).
-
-Nam
+-- 
+Thanks,
+Sasha
