@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628340;
-	b=Rppbu2kJlWdzllb5wm3ighBbAKqTfTcgEFIYyu+Vfgo3r9ixJarr05T43R5IOM+19LRO
-	 5d72aBmJ+1/rP/uW6pc0czieSBRH/Hhx0mE/QUNrNr4EmPMe7nUYZWtgRtOOkKyMeMk93
-	 tS5b71az496cMD5AwPMIaEXErrkBgNs8EDfAnnNFpT/lQYG/Xd/6fteO8lmcsBhhRB1Fn
-	 Wmbj7oeXDyfpLHqeBbmVvf/70KfHebRUKgWh0KHd4mUXs4o6OIQ6pTMqun5ijLht5qUZg
-	 lFOJZiZIpHTrjN4wZfPNyVXZb6HHLzFB01C6iYK2t5E64JiCSpWURDRJDwi2/OMx6tA==
+	t=1796629457;
+	b=Cnw7OfSwW39yIDbXG18n6SA4zQh4dwhYvWweCwy66IPaFRjtwldVVQE6B7oG7mQm+PLi
+	 LYFoWDZZ/DHbxrhEDrKr1nQ+on1GhGpwUf18BDLxzhoAmF2ZvdftddpleAx6V2I0yDJcr
+	 ffogBLNGs2VTGH/rPEiQK9+tZ7b/BX2Uf8TrT9P6LKq7hRVbFjPOoIzfVmFCy9fyDjOt2
+	 U2uEMZuE9GV/9oaQfTUNwyJn/b3sHiLeRfL+X6tApuI4hKF/E/vc4EgV5U129XB1CZ1Tj
+	 OgQOf0Ugt7QWtmz6r5nkW6n+Zr+LhhKcaLet9OAunJnj4Zrx2vvWa60uCMrIbo7QZTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629457;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=wAlKWmQgr0YHOJU/Auj7N3EoHFLErP55TCTQMpRVO9U=;
-	b=tNTS2+pBFGTg4DZtNKeM/lnVSKv0plXpvuUvYj2I4VZHAGyaf0/ZLvVQi6ZOHY5cqF6a
-	 i/v+OIflYoHRBb4Im66x9UufCI064QaWKm7WikXHQTjPAZ9uZLC9W3JZ1fRUv8mzerD94
-	 erxxqp4/MedwyKuP3mnzF51YFSeHfDrbSeuTK035wB1gcT6gt918Y3KNw4L1snWDQll6m
-	 KsvJmU9TpwO9VvxzaYrW0Gow8ExReuQ1beQpFGkalHmbl6M0B5qRusHYYJRD2N1YIJXtP
-	 D0+GHWRgW3LZOAir2WpzuMlVU7F9X18CwF+q4jrVSf1Bp9H2E/59ddPjCGvzLBtDupw==
+	bh=JYbesI1ovp7i3zgi2VE7iwjUViwALtUpbYmRSX4gObY=;
+	b=uSHw+360sC2xZhc1lbBOlrEKRuF7zAb5CBX6AIyH59Hku9z9cjPJETSQhFFbiNxQhhra
+	 pRwOljFXm1I3FB0FQb1amOU0ScA8OAmMtxLBzXi9u4TyxzK7oD7r1YFwUQpu7o1EExmHR
+	 3g/2gWxIuc3gIdlTnSxRR1u40hS3weuy0DSWU00TXW+f3sl4Nwn8Ft61i2Y4lf5G/j4J1
+	 nyqlb+GeAEeKX9Robx6uEhuHSPYiFgD3LRu9IfiN0LczGdeZ8T3N7nzXRdeJwHHFnyHQY
+	 UwZ1JuaAlDpbw5AQqA2a7DvC/ankGytjwqw+waOxD2Kw6BIRYwvgzjTGn2jutdsn9kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAwe8VvA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwFkbICQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71AF6606A31D;
-	Mon,  7 Dec 2026 07:25:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB83606A330;
+	Mon,  7 Dec 2026 07:44:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAwe8VvA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7921D1F0093B;
-	Mon,  7 Dec 2026 07:25:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwFkbICQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15C901F00A12;
+	Mon,  7 Dec 2026 07:44:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796628340;
-	bh=wAlKWmQgr0YHOJU/Auj7N3EoHFLErP55TCTQMpRVO9U=;
+	s=k20260515; t=1796629457;
+	bh=JYbesI1ovp7i3zgi2VE7iwjUViwALtUpbYmRSX4gObY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GAwe8VvA7I4R6NRhDQ26YTdm2qsOmjm0Zuyomlp1GPaYicjhPCwORgeai6wCJGc9D
-	 g0wUZ+yP0v7U2sd+RNZqZN5rJSkWDtPXR0um+NxPRx4oQocWjU6QlH9KbO/0YhU/OR
-	 sWCUsfVrtKrgzckmWOIn4qJpTdVV2IKRzbUPQSGBLLNdIrmbyYfNb9IDghL/WWCNU8
-	 ge4mnAvkyInXvpE7UwHQV3KYBtb2GD2LybcgQ/s7sXflx5h3DMolQJk1Ulz6bYLwOL
-	 6Mp6Z1JP6448TB/bJL/iq8kQadxIiwjnVyYnCiITy4m+K2hd4b3mrR5EVwDZmDfONa
-	 kTIE4JTi3pWUw==
-Message-ID: <sashiko-outbox-253486@kernel.org>
+	b=MwFkbICQdYnmTW5qzd836G8yKE5j+y5t0vPQvdN8nj0OAZdeF7PD2lEoyObOiQlRN
+	 fFlwjMNYZLu5LUb6fXuqniVAnUHQf0JOPP/U0toSugAq48x+mlKBhejmxahGV1FP9b
+	 KtyV5V5bStnEJh1q7ZCqlzMrHq895/Dw6SivOxcK5wNRSNsOF1byziKxoG3PKEpkXA
+	 WPiJr+th7b53dJiRdjsj4Lv9d51Ovtxn7DF4204Sw30uCthVo6RZpXFMLN/XANjWmv
+	 EWVSGVA1KK8TWqWggSv4GokVDl8B5p22jRk2otXJBxR796y72XVTvPaq6Fy2zVj2Zm
+	 IWACNKLmSFb1w==
+Message-ID: <sashiko-outbox-253502@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 10/29] nsproxy: Expose create_new_namespaces()
+Subject: Re: [RFC PATCH v11 11/29] security: Add namespace_use hook
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -76,12 +76,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-11-jarkko@kernel.org>
+In-Reply-To: <20261207044042.3902629-12-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-11-jarkko@kernel.org>
+ <20261207044042.3902629-12-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 07:25:37 +0000
+Date: Mon, 07 Dec 2026 07:44:14 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -93,59 +93,62 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] nsproxy: expose create_new_namespaces() without documenting API
-  contracts
+- [Medium] security: move_mount_mntns() bypasses new
+  security_namespace_use() hook
 --
 
-commit 1c289e7fe701fba4fc629451574ad60f75b9b765
+commit 5d1cea08fcc17ad2afc9b1bfa3308e8e5a8f4bf1
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-nsproxy: Expose create_new_namespaces()
+security: Add namespace_use hook
 
-This commit removes the static qualifier from create_new_namespaces() and
-declares it in include/linux/nsproxy.h so external callers can allocate a
-detached nsproxy.
+This commit introduces the namespace_use LSM hook taking only struct
+ns_common, calls it from security_namespace_install(), and marks it
+sleepable for BPF LSM programs.
 
-> diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
-> index 2dcf105e8ee2d..3c4161515c3cd 100644
-> --- a/kernel/nsproxy.c
-> +++ b/kernel/nsproxy.c
-> @@ -85,9 +85,9 @@ void deactivate_nsproxy(struct nsproxy *ns)
->   * Return the newly created nsproxy.  Do not attach this to the task,
->   * leave it to the caller to do proper locking and attach it to task.
->   */
-> -static struct nsproxy *create_new_namespaces(u64 flags,
-> -	struct task_struct *tsk, struct user_namespace *user_ns,
-> -	struct fs_struct *new_fs)
-> +struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
-> +				      struct user_namespace *user_ns,
-> +				      struct fs_struct *new_fs)
->  {
->  	struct nsproxy *new_nsp;
->  	int err;
+> diff --git a/security/security.c b/security/security.c
+> index c93c94103d2e5..edef3bb3b9399 100644
+> --- a/security/security.c
+> +++ b/security/security.c
+> @@ -3431,6 +3431,20 @@ void security_namespace_free(struct ns_common *ns)
+>  	ns->ns_security =3D NULL;
+>  }
+> =20
+> +/**
+> + * security_namespace_use() - Check permission to use an existing namesp=
+ace
+> + * @ns: the namespace being used
+> + *
+> + * Check permission before allowing an existing namespace to be used, su=
+ch as
+> + * by installing it via setns(2).
+> + *
+> + * Return: Returns 0 if permission is granted, otherwise < 0 error code.
+> + */
+> +int security_namespace_use(struct ns_common *ns)
+> +{
+> +	return call_int_hook(namespace_use, ns);
+> +}
 
-[Severity: Low]
-Should create_new_namespaces() get a kernel-doc comment documenting its
-caller contracts now that it is exposed in include/linux/nsproxy.h?
+[Severity: Medium]
+Should move_mount_mntns() also call security_namespace_use()?
 
-The existing comment only mentions attaching to a task, yet the returned
-nsproxy holds only passive namespace references.  Freeing it with
-put_nsproxy() calls nsproxy_ns_active_put() and underflows active
-refcounts; callers must use nsproxy_free() unless it was activated.
+In fs/namespace.c, move_mount_mntns() checks CAP_SYS_ADMIN in
+target_mnt_ns->user_ns, then resolves paths under the foreign mount namespa=
+ce
+and calls vfs_move_mount() without invoking security_namespace_use(ns).
 
-A few other preconditions are also undocumented: tsk must be current or an
-unpublished child during fork, because create_new_namespaces() reads
-tsk->nsproxy without task_lock() and copy_pid_ns() and copy_cgroup_ns()
-inspect current directly.
+security_move_mount() does not cover this: it runs only after path lookup in
+target_mnt_ns, does not trigger bpf_lsm_namespace_use, and Landlock's
+hook_move_mount() returns 0 when no filesystem access rights are handled.
 
-Unlike copy_namespaces() and unshare_nsproxy_namespaces(), it omits the
-ns_capable(user_ns, CAP_SYS_ADMIN) check (except inside copy_cgroup_ns())
-and the CLONE_NEWIPC | CLONE_SYSVSEM check, and expects 64-bit clone flags.
+As a result, a process restricted by a BPF LSM namespace_use policy or a
+Landlock ruleset denying CLONE_NEWNS can still mutate a foreign mount
+namespace via move_mount(MOVE_MOUNT_T_MNTNS | MOVE_MOUNT_CLONE).
 
-Finally, when CLONE_NEWNS is set and new_fs is non-NULL, copy_mnt_ns()
-modifies new_fs->root and new_fs->pwd without new_fs->lock, so new_fs must
-be NULL or a private unshared fs_struct.
+Calling security_namespace_use(ns) in move_mount_mntns() after the
+CAP_SYS_ADMIN check would close this gap.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D10
+629-1-jarkko@kernel.org?part=3D11
