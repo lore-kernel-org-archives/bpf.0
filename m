@@ -1,104 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659837;
-	b=HMGh5E6aCNO0qJqX2sdpYNMD+nUYVnw8NwKZ5YsFsN0goTASKz306s2aBsyMzx/7dbEa
-	 vRRs6RFhOqrcwTghLVWcpfLqrIohu3wqykeNhWwcQQcLGG1dRT2pgfr+xAZAfcvbKMEcc
-	 hu1Xxhwwoj78FXn5PJRt6VBaEkZuNKEgSNima9bYcb0VQ6Au4q1MeWuSg/6DM2r0Yd7TL
-	 1d439RJ8cvGk25D9KlZj+i3u65dJ2gSEMJVRcvNhWw9FtZf58kunIUCB6ElcAeWsGlg8b
-	 /gTd37yYcdWoqNwUhwFfq1rsC2GH6P9oLwPeSCftIPdW/4/gnZIww7oom19VpBWCDag==
+	t=1796660168;
+	b=WMAcp8bUYsEVD0Jmm5Dw9x156ccrqE0M0jOxk67uRrn4o6dZIdodvrWvF+Lhi8kJIewU
+	 r2br5BZYWNZzAKC5gx2OJjmdutmvMZ4BBUnk7r7pC4LqhOul9cYAGv/V1gIToysUU/e+T
+	 DDYHYwC7tepphFrHyYfGxjzqEeVMV6f+GgShqWCn6TqooUfDVAMHf8I1S7HzrZPskL14m
+	 QPEMlIz8NnBuaTOta/nLb67HNVJ+SGG7mwOzkcrA0PLhXemTDO/hVWUskJosaAx86FccS
+	 LX3xZJHv11DE5W+ZtnUDPZKT20ERNr1nRBOXQZ7Uc1Djs/pR+yhwQ+ixgPQ0Q5rwmvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659837;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KT30R1cM8xUdxrqDikVv8w+qwTHjJVC57uwZOfBJN9Q=;
-	b=3eOddNGJBHniPl2dwNG+50tlUW+TgxkDT0kDbucbq/JA4H9D8jOEOcTeyiBnCV3EBM08
-	 vQ4ME2ifhq4NGNVJ4z+1FtZ/dZJ+wC7j1F5n5tBPeeSvRmUUdmKG7Fx4WmUOhciXB4JsN
-	 wQqNdqPvgL4G7jwN716rDPQ9zh1KQUVkweHV7ft62ULnePjHbQZ0Uu3hC7MtBE/KIvKML
-	 w0k6Z4GfvT+x5OXyDoAD9rqZx7hKV2dQ1Kejn2NpDK3fWhFXW5VT68QHe5eQKWIn7hlwk
-	 T5JTNQgv+T4AmOEuGZB9O4LjPquobiAfUB1liIttlE9wV+3jj0rY1JpMDC7GaXvlTXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660168;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=sq6uLmKHrG+GSNqTsqKBnJA7d4LcSHTzh6bnT8cJhbM=;
+	b=IW9QthisAOtSQVNpaqpWGK2CjqCax/NFYl1p+aEgEYVjXpDn1cLnatK4VabSKFEk1EuA
+	 SS9g62YIVg8vQ2UHhz25NDbscnpp3zSvZRCzFfvI0o9YgzaJ7//oN1qzRDcoZ5HS2Yxh+
+	 MEXlkPDO6HWe5jncsWcc2748mbeXNrqDA/xj3XMYo6lVp1XEewGaLZrNscdLz+843DNyS
+	 KDEwnwR33812RC0lP64Lbu8HWfADhwUrCFSRHvz2rxn74KEgq8vIE062v2175T+0QGLeO
+	 giCrsuXTl7FWJGZJWQsdKGgeJSpzavKycdXzdASIM3yD0EUqhjLgm8ITYtt/HI8QrNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RroMEyJo;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOkb+0cv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F898606A326
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 16:10:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F898606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C6A606A32F;
+	Mon,  7 Dec 2026 16:16:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RroMEyJo
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-492690dd5daso2573752f8f.1
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 08:10:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796659835; x=1797264635; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KT30R1cM8xUdxrqDikVv8w+qwTHjJVC57uwZOfBJN9Q=;
-        b=RroMEyJo7GlaJotofmxDpyzXGMkS3+BJ2g8Asuk8/begUIV1M6xNal0NaMSUN7mMpg
-         9JUSvxzqvv+XrbVAu6s8y1ctdt/Qgsbtq7WiRPomvty63W94ykAFmWkGBpOjvNy7ZIkk
-         +Sb5rSUh+itcnvspgslK3IF+HluLvmFEzRChyJAP0V1/8GgA8+pThTh/x6u6mMkf0T7n
-         J5ZChhiRMOnzvjP5fN9bz6YK6zXbZIyIE8FzMzNdv/v6iRINcp6sWWI3mjaXsV/WFCP2
-         UDIyEgzbg+B7UwXnqVabl+/AerP+BORyN2gqlsAkuZWplOwP5/QjiwqH3sNbAs+mfzFb
-         whow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796659835; x=1797264635;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KT30R1cM8xUdxrqDikVv8w+qwTHjJVC57uwZOfBJN9Q=;
-        b=ixm7xy12qjpka23fFECLU7r6uXqB3kyac9uH6rMTHemzjnEdCoIm581BK2jZM5y3vx
-         XBUTBBwJrO/hnW+SUP9uY2E3KBvZYUZN/x8fDeeVlNElwsEeZwbowULdPTdgTjFFZtsG
-         iLgMYQqoVDL2MahW1ayHd+w2znYYrgxB5f7xUqODZ4JOjmG5KkFh0UfR8UIpIB+cG84M
-         yAhLEws+HdLQEpqYDoLXRWY5vhYLExp4AKEQ2m5sHnkgS5gJQfRd6gq11ilD0ECdKNAN
-         H8i+Vkk7zq44oYQvVF2WMMSNmXE36St7O2CN9dhoIy7WBuBAia5EYDZpUfxTm09ME+v1
-         l1Ag==
-X-Gm-Message-State: AB4q+uH+LPb+QejNKyL/UEZNfOHlcj8hE4S1Mn4c8z2gGfbV/I/s/qva
-	Rp2L2zmzJN/lZUsfyGkDyDpuKT+0AE0sAxf/0o3z1FogxTlLeahH2dS95pyEvs/q
-X-Gm-Gg: AZFdTZd30zulk6GuRHd5o8t7El/xrw0Yd1ng1w2pI9nUhag2wbQDvvVSysQns9WFOmA
-	fqlQ39lXTxuCq1JjTqo9H/YdQgf/dAepbTlhNVa+pTknliR0rY3IdjNr0QEp+CoSduy64OilYUI
-	bYOInH9hH/a8nUjeOsrIdnC1YUls9nd1nIfZz2N9sSzvK9ArHNQGGlvMiXiHVviZ2Vy5VXb+GR2
-	CgVfXTO+sI7PQE18YxWVR23zr3/fqKl7f40l7YJWmKPHiIUROqCU0XFaFsdh/ndqIlmfyJpPE0U
-	kgqW+N0X1njtdDVMXzy/FG66RJDWI+ntISe52ve+imG6DmOYg02c3gV+f8e0wzOEJOI7WNxixmV
-	4O6/SIoVcBhbJXESxMt9Dlfl/LfI7Vgb5x8pHvGy7rhCcmZQZ1MGrFqBtRVVOzqP7hZPDdOccXv
-	zYFtVWXvXcllxG0/0OI7+WOuxbcqwoZkCXOeEJQSyuKc3g1uvm8243qSBx8kALTfbPOYuIQaug8
-	2IfYTWtw7/MBUpRMQvPRaPYx2Q3Aeer7FcfalagwWRVjVUZkyGOye8OmIc6w9RKoH5ukHaDMKPu
-	tFn/DKiubNmQw790w6EGCoQ2G0ktzyAlvQIj/AIhTN+2rBX9fcGtsE2CNLGnnLM9u9nPAw==
-X-Received: by 2002:a05:6000:4207:b0:48b:9d2:1a6a with SMTP id ffacd0b85a97d-4d1e291e169mr21376117f8f.1.1796659835263;
-        Mon, 07 Dec 2026 08:10:35 -0800 (PST)
-Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e113sm25427835f8f.52.2026.12.07.08.10.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:10:34 -0800 (PST)
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-To: bpf@vger.kernel.org,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Viktor Malik <vmalik@redhat.com>
-Cc: Anton Protopopov <a.s.protopopov@gmail.com>
-Subject: [PATCH v3 bpf-next 3/5] libbpf: Look up the functions of a module first
-Date: Mon,  7 Dec 2026 16:22:21 +0000
-Message-ID: <20261207162225.83915-4-a.s.protopopov@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207162225.83915-1-a.s.protopopov@gmail.com>
-References: <20261207162225.83915-1-a.s.protopopov@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOkb+0cv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E9BE1F00936;
+	Mon,  7 Dec 2026 16:16:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796660168;
+	bh=sq6uLmKHrG+GSNqTsqKBnJA7d4LcSHTzh6bnT8cJhbM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VOkb+0cvggEecJ2yck4GPRABWV+mvEua4SpSclTLNiBz94AlNWRa4TovTFDizDDnH
+	 I+azZ+6/9QlhrrpyWLYwYjCTzC8tmyPc8djwC15hpO+Zg0dqUhKsrmTJjzvZDovxMw
+	 MT65fa8XaIXizwwsdaaf5w1c4kXmyVXF+8rg/wbduCLzMRqkNapAVnfyr/u9HpC7nx
+	 p0T8PWWAyXFF+lYDKBO4TeiambM/sW/m2MqzwWBUFjI6hNbEkbFWXTSFXX6Vvy/CER
+	 +QJOqX/V9RxbqqqCOC9IHh0zIBpZauSmWJ5IESt7z8y8yeLzmXDvvEeHbmsboFLhF8
+	 q2jdRz/EL6hgg==
+Message-ID: <sashiko-outbox-254442@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 02/20] module: Introduce ksys_finit_module()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
+Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
+ Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207144609.401439-3-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207144609.401439-3-roberto.sassu@huaweicloud.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 16:16:07 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -107,135 +60,163 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-For "mod:func" libbpf looks func up in the BTF of the module, and
-that lookup searches the types of vmlinux first. If vmlinux has a
-function of that name too, libbpf takes its ID, and the program
-attaches to the module function with the vmlinux prototype. The
-kernel now takes the function of the module for such an ID, but older
-kernels don't. A glob of a tracing multi program for a module walks
-the types of vmlinux too, and takes both IDs for such a name. The
-kernel now refuses them, as they are one target.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] module: ksys_finit_module() clobbers audit_context union and
+  leaks module name
+- [Medium] module: idempotent() lacks recursion check for re-entrant
+  ksys_finit_module()
+- [Low] module: ksys_finit_module() breaks ksys_* API conventions and
+  lacks docs
+--
 
-Look up the function of the module first, and take the one of
-vmlinux only if the module has no function of that name. The dedup
-of BTF merges a module function of the same prototype into the
-vmlinux one, which is then the type of the module function.
+commit ad0000a497fb5e44a4dc5979a88ca4387cd21dca
+Author: Roberto Sassu <roberto.sassu@huawei.com>
 
-Fixes: 8f8a024272f3 ("libbpf: support "module: Function" syntax for tracing programs")
-Fixes: f2aa370dfe57 ("libbpf: Add support to create tracing multi link")
-Acked-by: Jiri Olsa <jolsa@kernel.org>
-Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
----
- tools/lib/bpf/libbpf.c | 75 ++++++++++++++++++++++++++++--------------
- 1 file changed, 51 insertions(+), 24 deletions(-)
+module: Introduce ksys_finit_module()
 
-diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-index 4fc5cbdd5a5b..0384057b54dc 100644
---- a/tools/lib/bpf/libbpf.c
-+++ b/tools/lib/bpf/libbpf.c
-@@ -11899,7 +11899,14 @@ static int find_btf_by_prefix_kind(const struct btf *btf, const char *prefix,
- 	 */
- 	if (ret < 0 || ret >= sizeof(btf_type_name))
- 		return -ENAMETOOLONG;
--	return btf__find_by_name_kind(btf, btf_type_name, kind);
-+	/*
-+	 * A function of a module first, then the one of vmlinux, which the
-+	 * dedup of BTF merges a module function of the same prototype into
-+	 */
-+	ret = btf__find_by_name_kind_own(btf, btf_type_name, kind);
-+	if (ret > 0 || !btf__base_btf(btf))
-+		return ret;
-+	return btf__find_by_name_kind(btf__base_btf(btf), btf_type_name, kind);
- }
- 
- static inline int find_attach_btf_id(struct btf *btf, const char *name,
-@@ -13917,40 +13924,60 @@ bool btf_type_is_traceable_func(const struct btf *btf, const struct btf_type *t)
- 	return true;
- }
- 
-+static int add_func_id_by_glob(const struct btf *btf, __u32 type_id, const char *pattern,
-+			       bool skip_own, __u32 **ids, size_t *cap, size_t *cnt)
-+{
-+	const struct btf_type *t = btf__type_by_id(btf, type_id);
-+	const char *name;
-+
-+	if (btf_kind(t) != BTF_KIND_FUNC)
-+		return 0;
-+	name = btf__name_by_offset(btf, t->name_off);
-+	if (!name || !glob_match(name, pattern))
-+		return 0;
-+	if (!btf_type_is_traceable_func(btf, t))
-+		return 0;
-+	if (skip_own && btf__find_by_name_kind_own(btf, name, BTF_KIND_FUNC) > 0)
-+		return 0;
-+
-+	if (libbpf_ensure_mem((void **) ids, cap, sizeof(**ids), *cnt + 1))
-+		return -ENOMEM;
-+	(*ids)[(*cnt)++] = type_id;
-+	return 0;
-+}
-+
- static int
- collect_btf_func_ids_by_glob(const struct btf *btf, const char *pattern, __u32 **ids)
- {
--	__u32 type_id, nr_types = btf__type_cnt(btf);
-+	const struct btf *base_btf = btf__base_btf(btf);
-+	__u32 type_id, start_id, nr_types = btf__type_cnt(btf);
- 	size_t cap = 0, cnt = 0;
-+	int err;
- 
- 	if (!pattern)
- 		return -EINVAL;
- 
--	for (type_id = 1; type_id < nr_types; type_id++) {
--		const struct btf_type *t = btf__type_by_id(btf, type_id);
--		const char *name;
--		int err;
--
--		if (btf_kind(t) != BTF_KIND_FUNC)
--			continue;
--		name = btf__name_by_offset(btf, t->name_off);
--		if (!name)
--			continue;
--
--		if (!glob_match(name, pattern))
--			continue;
--		if (!btf_type_is_traceable_func(btf, t))
--			continue;
--
--		err = libbpf_ensure_mem((void **) ids, &cap, sizeof(**ids), cnt + 1);
--		if (err) {
--			free(*ids);
--			return -ENOMEM;
--		}
--		(*ids)[cnt++] = type_id;
-+	/*
-+	 * The functions of a module first, then the ones of vmlinux, which the
-+	 * dedup of BTF merges module functions of the same prototype into
-+	 */
-+	start_id = base_btf ? btf__type_cnt(base_btf) : 1;
-+	for (type_id = start_id; type_id < nr_types; type_id++) {
-+		err = add_func_id_by_glob(btf, type_id, pattern, false, ids, &cap, &cnt);
-+		if (err)
-+			goto err_out;
-+	}
-+	for (type_id = 1; type_id < start_id; type_id++) {
-+		err = add_func_id_by_glob(btf, type_id, pattern, true, ids, &cap, &cnt);
-+		if (err)
-+			goto err_out;
- 	}
- 
- 	return cnt;
-+
-+err_out:
-+	free(*ids);
-+	return err;
- }
- 
- static int collect_func_ids_by_glob(const struct bpf_program *prog, const char *pattern, __u32 **ids)
--- 
-2.43.0
+This commit adds ksys_finit_module() so in-kernel callers can load a
+module from an open struct file with kernel-space parameters.
 
+> diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
+> index 552d9710a0d57..c78eb2dcb6b7c 100644
+> --- a/include/linux/syscalls.h
+> +++ b/include/linux/syscalls.h
+> @@ -1270,6 +1270,16 @@ int ksys_ipc(unsigned int call, int first, unsigne=
+d long second,
+>  int compat_ksys_ipc(u32 call, int first, int second,
+>  	u32 third, u32 ptr, u32 fifth);
+> =20
+> +#ifdef CONFIG_MODULES
+> +int ksys_finit_module(struct file *f, const char *kargs, int flags);
+> +#else
+> +static inline int ksys_finit_module(struct file *f, const char *kargs,
+> +				    int flags)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +#endif
+> +
+
+[Severity: Low]
+Should this helper use the ksys_* prefix and live in
+include/linux/syscalls.h?  Existing ksys_*() helpers keep the syscall's
+user-facing signature (int fd, __user pointers) and are shared with
+SYSCALL_DEFINE*(), whereas this takes a struct file * and kernel kargs.
+
+Declaring it in include/linux/syscalls.h rather than a module header also
+leaves callers without the MODULE_INIT_* flags and relies on an indirect
+forward declaration of struct file.
+
+When CONFIG_MODULES is disabled, the stub returns -EOPNOTSUPP instead of
+-ENOSYS like COND_SYSCALL(finit_module) and request_module(), diverging
+from the commit message claim that it behaves like finit_module().
+
+The new public API also lacks kernel-doc describing its context
+requirements (sleepable non-async process context), struct file
+expectations, NULL kargs handling, accepted flags, capability checks, and
+return values.
+
+> diff --git a/kernel/module/main.c b/kernel/module/main.c
+> index 34e0204ea37c1..9024d8e728ff8 100644
+> --- a/kernel/module/main.c
+> +++ b/kernel/module/main.c
+
+[ ... ]
+
+> @@ -3810,10 +3817,11 @@ static int init_module_from_file(struct file *f, =
+const char __user * uargs, int
+>  		info.len =3D len;
+>  	}
+> =20
+> -	return load_module(&info, uargs, flags);
+> +	return load_module(&info, uargs, kargs, flags);
+>  }
+> =20
+> -static int idempotent_init_module(struct file *f, const char __user * ua=
+rgs, int flags)
+> +static int idempotent_init_module(struct file *f, const char __user *uar=
+gs,
+> +				  const char *kargs, int flags)
+>  {
+>  	struct idempotent idem;
+> =20
+> @@ -3822,7 +3830,7 @@ static int idempotent_init_module(struct file *f, c=
+onst char __user * uargs, int
+> =20
+>  	/* Are we the winners of the race and get to do this? */
+>  	if (!idempotent(&idem, file_inode(f))) {
+> -		int ret =3D init_module_from_file(f, uargs, flags);
+> +		int ret =3D init_module_from_file(f, uargs, kargs, flags);
+>  		return idempotent_complete(&idem, ret);
+>  	}
+> =20
+> @@ -3832,23 +3840,46 @@ static int idempotent_init_module(struct file *f,=
+ const char __user * uargs, int
+>  	return idempotent_wait_for_completion(&idem);
+>  }
+
+[Severity: Medium]
+Can re-entering idempotent_init_module() via ksys_finit_module() on the
+same file inode self-deadlock the calling task?
+
+idempotent() hashes &idem solely by file_inode(f) without recording the
+owning task.  When userspace loads a parser module via finit_module() and
+an LSM hook inside kernel_read_file() triggers ksys_finit_module() on the
+same module file, the inner call matches the outer entry on its own stack:
+
+finit_module()
+  idempotent_init_module()
+    idempotent(&idem_outer, inode)     /* inserted into idem_hash */
+    init_module_from_file()
+      kernel_read_file()
+        security_kernel_read_file()
+          ...
+            ksys_finit_module()
+              idempotent_init_module()
+                idempotent(&idem_inner, inode)  /* matches idem_outer */
+                idempotent_wait_for_completion(&idem_inner)
+                  <-- waits forever for current to unwind
+    idempotent_complete(&idem_outer, ret)
+
+Because idempotent_complete() on the outer entry only runs after
+init_module_from_file() returns, the task blocks indefinitely in
+wait_for_completion_interruptible().  Tracking the owning task in
+struct idempotent would let idempotent() detect same-task recursion.
+
+[ ... ]
+
+> +int ksys_finit_module(struct file *f, const char *kargs, int flags)
+> +{
+> +	int err =3D finit_module_check(-1, NULL, kargs, flags);
+> +
+> +	if (err)
+> +		return err;
+> +
+> +	return idempotent_init_module(f, NULL, kargs ?: "", flags);
+> +}
+
+[Severity: Medium]
+Can calling ksys_finit_module() inside another audited syscall clobber
+current->audit_context and leak context->module.name?
+
+load_module() unconditionally calls audit_log_kern_module(), which sets
+context->module.name =3D kstrdup(...) and context->type =3D AUDIT_KERN_MODU=
+LE.
+In struct audit_context, module shares an anonymous union with execve,
+openat2, and mmap, discriminated only by context->type.
+
+When ksys_finit_module() runs during an audited execve() (for example from
+security_bprm_check()), exec_binprm() later calls audit_bprm() and
+overwrites context->type =3D AUDIT_EXECVE and context->execve.argc without
+freeing context->module.name.
+
+At syscall exit, audit_free_module() only frees context->module.name when
+context->type =3D=3D AUDIT_KERN_MODULE, permanently leaking the module name
+string and losing the AUDIT_KERN_MODULE record.  Calling it during
+openat2() or mmap() similarly clobbers the parent syscall's audit data.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
+39-1-roberto.sassu@huaweicloud.com?part=3D2
