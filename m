@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683750;
-	b=xoDZpWUkfQ+Yw7gNCN/CJJOLE/9wQdcSwrEsnMh+/4vf4RMYfD1Jyyt7MzvVcynlezWt
-	 3V/I5yZ3mx3TKKWHBFuIGoCbSxrOFBOyEG5LVl1w4JevWlJOFXNqeV+paxdTNQX4A/Vsa
-	 DLkdFTEisFUnQimYdU2j7kC02GMoxHKIi7/LuEcnQxbcmuz9PJAl0FLRH2Uj6pzK+rlpR
-	 4rCnv+IWrp8gEYHyCIroIsOHkNPJ7R9MbHMoVxYhz5CEXqCnoMwwhoJrKUY3EiMXuIExJ
-	 6oG1gWAJML2AYdpS3vSGvH47eLrIau1rD/D/2W46OB3I74nvlIAvajs0LN3U6IB8OfQ==
+	t=1796683752;
+	b=b6qynAdELPLtKixayP8Bh5ef57HrNExvX9G9KIZc/7N/KLbHHWX5kecQgwxpQNM4PhJE
+	 OErMyA0xIxZSGXIHfdPgmVGBF+xRnKL4WZbiXKRUFy+JIOcAuunm8WbaRpCIAtEujvId5
+	 oORQK1qTMzfA6v9/DmBR3RBO9llSXHKpLgsG766npsMkBzVNsmBE6f71GKisWSTZtPI8Q
+	 D9v8Mg7+SZJ+gR2OhjGwLr1nlxbORAkDc9oKKWDd3LmreyatqyTjBDEYuOSt/GfeQQuuL
+	 n850hO7F69nQh1EBh1YzuiwIyskku2XrTP2brspvnO6UjYOTFrqFNIWCxGWgJ18Ggcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683752;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version;
-	bh=JY4+yCI4ke30XpscFtkJWbMehNLtpyjTCws/sIjTypo=;
-	b=QrLJKY6e/usIrldh3lPG64IKpj08JOk+k+jS7aSeIIb++ebjq+kriBgZB2qnimDSdzCM
-	 lB8lO2zeI0798EtzRDKkepCat08t7AkX5w0sqBT3Bk5/zFHLN9EK0xiuM07SB0U2x7Ht6
-	 Qo82QUneBzcg1C1f/TX8z+/RFpLkvQ77FYFCL2rDsJLdi2WokXdFV2VqbIo4DTFVtVOd5
-	 afr9w87bAnUQQO6pcxcl+whmyk8DkZFhHzWaQPTFFB7RTZxEwpBIYkZvbVKnrk3DH1QNR
-	 pC/DPqqfGWgVihTf39ne0QLMfFtASvMyB2ln5imFUReUYqF339b9UY0z8FJI8HHO7zw==
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
+	bh=bZ66GDKkyteL/IzVc27nM4vI4htg99aSznpejF+Dt/c=;
+	b=SzzD1ZJ/xqbxXrDXPpDghYDbbFSbv5xJD4N7fEcjy2CbFdbyVs3MTFqyw46OqVx0tv/7
+	 ORTy0RDAU1Gmi3zg4EkSfZahYw81mTIZbf5kq9WAMRKEJmt7rWLy+Xi369WY1jmcQ3G40
+	 opsWX76bBbBhQFdTH0QCJ8x3YX3MKCmNZvlBQJtOmgq57DWC9BeF1UzJ4eKYDhcOBpXfZ
+	 tfiwzObMoUmfmyDZ9670f0xASAz8ckMoTk2dKO60hiAY9vUbph5uPP6V1DEEUlzB5SUsN
+	 RKFnwwgUp9is0mSVt41NjyDwMpnjhAFlSvrObq20Bup8NXbMlFi7UDV6dyV4hMPvuSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=g1om0WLA;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=P4VS33Xk;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B4E6606A33A;
-	Mon,  7 Dec 2026 22:49:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B4E6606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E8D606A6BC;
+	Mon,  7 Dec 2026 22:49:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68E8D606A6BC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=g1om0WLA
-Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JVoKN664660;
-	Mon, 7 Dec 2026 14:48:02 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=P4VS33Xk
+Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JWUkH2375755;
+	Mon, 7 Dec 2026 14:48:05 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=JY4+yCI4ke30XpscFtkJWbMehNLtpyjTCws/s
-	IjTypo=; b=g1om0WLAhVwylufaycMaltCOEkkDGHwLJaX8JsBH337bA4K3u/xIN
-	UpzfF4rK3XcLj5D6yF9T4bqQ/wNMboZCpMGlLuxNyhRLxeCr4Auj9duVZy/c6KBW
-	VjSS3Uw2H2fcOjp6odUKSEZXh/GuXrmU8Fmar4BeIGG7tfzu23WY2+kezgyvDTXW
-	raInMarH15RbtbPuGBHO82o5QW1a70sEuh/yGgjryVC2/56jpbyIReHhsOceJKwN
-	Ev7LQJqcgXVJZBwFohDOcDuHSeYHcS21g0gBatv3P4eJBBl8tYY76kdZEj2o+qz/
-	eIANQA+cuSB9dvIjdoPg6po8xnIpZaVYQ==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jch0fde62-1
+	pps82601-s2048-2026-q3; bh=bZ66GDKkyteL/IzVc27nM4vI4htg99aSznpej
+	F+Dt/c=; b=P4VS33Xk7U0DB0ZMOJIQoFWlL6NbNCj+8DNNE1RMm/Qzcl2aVht73
+	bS1+N+uqh2oUgNULKnUdYPqAPP866nK/BDvh7EVTt8VaQqEKDw7r7xq2JkaqYh2E
+	Zqt4O/kmz+JC7vKVxQsEK2mzoAwIQySXqyFpahbCcGhGliUCh4wO0e4j5cBiZGI3
+	ffCKO2S0wMnFiyhpTRQhYnJwCYIy7SGKogymDIslEKI4gcL2s0owcA8EhdXxJzlC
+	qQteJl2mxVHt3V6mQDybLniab/6zrY0aHvW5ozfLIdiWh5MG/Y7ZRAJU48RpZ2u3
+	4BfdNyUou55KRJyAfhHUc5bRAJUlKNwAQ==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jcjskve5t-2
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 07 Dec 2026 14:48:02 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::150d) by mail.thefacebook.com
- (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+	Mon, 07 Dec 2026 14:48:04 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:fe::f072) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Mon, 7 Dec
- 2026 22:48:01 +0000
+ 2026 22:48:02 +0000
 From: Todd Freed <toddfreed@meta.com>
 To: <netdev@vger.kernel.org>
 CC: "David S. Miller" <davem@davemloft.net>,
@@ -121,9 +121,9 @@ CC: "David S. Miller" <davem@davemloft.net>,
  Fastabend <john.fastabend@gmail.com>,
         Stanislav Fomichev <sdf@fomichev.me>,
         Alexandre Cassen <acassen@corp.free.fr>
-Subject: [PATCH net-next v4 07/13] net: drop PSP packets redirected from egress to ingress
-Date: Mon, 7 Dec 2026 14:47:20 -0800
-Message-ID: <20261207224731.1740952-8-toddfreed@meta.com>
+Subject: [PATCH net-next v4 09/13] selftests: drv-net: psp: test socket-less associations and the tc psp action
+Date: Mon, 7 Dec 2026 14:47:22 -0800
+Message-ID: <20261207224731.1740952-10-toddfreed@meta.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261207224731.1740952-1-toddfreed@meta.com>
 References: <20261207224731.1740952-1-toddfreed@meta.com>
@@ -138,108 +138,761 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-Authority-Analysis: v=2.4 cv=MtjHeGae c=1 sm=1 tr=0 ts=6b1737a2 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+X-Authority-Analysis: v=2.4 cv=HqPjiETS c=1 sm=1 tr=0 ts=6b1737a4 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=JnKecZnUtZousrUlYMGU:22 a=VabnemYjAAAA:8 a=cO5q3VspZC6md0pplxAA:9
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX8ePK7TKQLevs
- 0zGLWp6+ElEgyYR8qQ8FkX1tI1BeovkC7Oriwwj6PaEvxUrvMjpqu9MCslklM6VOhKnePvuoDik
- o3aB/VVEXX4DN3Xfssjc5irZXB3o2M/BJQYWVE2jFo2DxOSs6FmjyaYigBnxdXcEIcuynEXGv23
- rx9V4rr5tir1ol9dFBaLnQXcf+Nb1mCEzOv7YzzThI/hx6YJIuGuknqz1/hLgWoYN2bJLCJrQdX
- LVQXo7k73AWQBPq0xXqPwpxJ3l/yMYn+YuFSE+JG6bvAVWhFcuL22Eqh1aqSTT+c6X/0T8VAE6K
- MevHFwm57gAmCwI3u123cASmlPGfaxXu6m+o4Za7a3JrRnDxxl5erjdS+SFWLUg/sKqAEfy/kC3
- b2Ifsha64X64NDNjP2/kknpgGdS6gDCM5K4LQrGcM2Ic/YN3uZ1MXFvLp1P2QVw5XS+sUMDBb/i
- /xCaPzLiFpEQQuIPFaQ==
-X-Proofpoint-GUID: _j2XbDQmgxJdMbC4Bk9ezZnYqiHddpSG
-X-Proofpoint-ORIG-GUID: _j2XbDQmgxJdMbC4Bk9ezZnYqiHddpSG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX22M5dFOF+eJC
- N9Iinj8q+2EOtI4zXg75Mv5dbDC2q6V7IKKEJ6VXoSu7nRi4b6IWAJnAQpz9WlJ6RWEG3JniFlF
- bGeeh2cAEH56IiBQ/SmYLoCkxZUiXbo=
+ a=crHB47gyY4rKiduisYu9:22 a=VabnemYjAAAA:8 a=pLbneLCu8oBC1G42ds8A:9
+ a=O8hF6Hzn-FEA:10 a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX44gt3CS+olS1
+ 3eGb249tX17BlH3DH8GyVC5xk5O2FL65ZaSNm8vlNCaD7pbopeqBGSDYgAdvdxInl0XDfbA6YvY
+ r8ti/5m6KBkiCvoet1hAgl/LzQO6jRk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX+zTXy9GGtT6/
+ HDJkEd3Pk/Agd3dUbPiJwnvjt2J16gTUvfzhsfDVP7kU8GNztziVmnfeadm6nAlgtdF2Q0anU3o
+ BzBoKuvaTM56xMyzm9JfVPkmZUQ+us0kWTLXI9SyC9LP05sApA5m1yOPskTcR9aC77Ix0OLWcqD
+ cuKDUsYh8r6OufEni3T9r6rklIbj+/KeBiy0kOz5lTpxFbDy35cIMtgUWc6nidrlD6BmvwH4LLF
+ yVgA/Xs6ej0ngsWG7p2pSxPMyYI7oOCVaaDgC0khYCgLeX1S5fZZ8np66J8uudU0Cz53BRu7GwE
+ khicaXrTavd/H2aLMwg0RsLmWLC+d30K3lXfdcWmn96EC4M3FfXSe5Wu2aUai9WtUWs0EeBx+n7
+ AmTItekmrL6lrfWWpr3h3AHfs3WAtzzVc/n9KgimOV77/opiUnQzzeg4mucU1lVEFNLn+/RRlhh
+ SpronDznVZ3B7x56hUQ==
+X-Proofpoint-GUID: 4E-bG9jtMWtrdoE89h5AXOQ3EsL2-r2V
+X-Proofpoint-ORIG-GUID: 4E-bG9jtMWtrdoE89h5AXOQ3EsL2-r2V
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 
-A packet given a PSP association by act_psp encap must be transmitted
-on the main netdev of the association's PSP device, which encrypts it;
-the transmit path drops it anywhere else. mirred and bpf_redirect() can
-also send it from egress to ingress, where it never reaches those
-checks. That isn't a supported use of encap: the packet would be
-delivered locally rather than encrypted, still marked with
-skb->decrypted, which on receive means that the device decrypted it.
+Cover the socket-less PSP commands and the tc psp action.
 
-Drop skbs with skb->psp_md, which encap sets, when mirred or bpf send
-them from egress to ingress, with SKB_DROP_REASON_PSP_OUTPUT. Check the
-bit rather than the METADATA_PSP dst, which a later action could drop.
+The data path tests connect a plain local TCP socket to a PSP socket of
+the responder, and give the local side PSP with tc and socket-less PSP:
+on ingress, flower psp_spi, psp_ver and psp_dev match what was decrypted
+with the local Rx SPI, and psp decap removes its PSP state; on egress,
+psp encap attaches the Tx association to the socket's packets, which
+the device encrypts.
 
-Don't put the check behind the psp_md_needed static key, because an skb
-can outlive the last METADATA_PSP dst, after which the static key could
-be disabled.
+Test cases:
+
+  assoc_sockless_basic     rx-spi-alloc, and assoc-add / get / dump / del
+                           of a Tx association, only the SPI is ever
+                           reported
+  assoc_sockless_rotations rx-spi-alloc reports the key rotations, Tx
+                           associations are unaffected by them
+  assoc_sockless_bad       bad device, key size, missing key
+  assoc_sockless_tc        encap rejects an unknown association and
+                           takes a Tx association, decap is accepted
+                           without one
+  data_tc_basic_send       data to the responder and its ACKs back, for
+                           each PSP version and IP version
+  data_tc_no_decap         decrypted packets don't reach a plain socket
+  data_tc_assoc_del        the Tx association deleted while encap uses
+                           it, which holds it
+  data_tc_decap_match      decap only takes the packets of the filter's
+                           SPI, version and device
+  data_tc_encap_wrong_dev  packets redirected to another device drop
+  data_tc_encap_short_hdr  an IPv4 packet shorter than its header
+                           length is dropped by encap
+  data_tc_encap_too_big    packets which won't fit the MTU once
+                           encapsulated are dropped, with and without GSO
+  data_tc_encap_psp_sock   packets of a PSP socket, which are marked
+                           decrypted, are dropped by the psp encap action
+  data_tc_encap_to_ingress_mirred
+  data_tc_encap_to_ingress_tunnel_key
+  data_tc_encap_to_ingress_bpf
+                           packets sent from egress to ingress after
+                           encap, by mirred (also after tunnel_key unset
+                           drops their dst) or by bpf_redirect() (from a
+                           new tc program in net/lib), are dropped
+  removal_device_tc        PSP device removed while tc holds its Tx
+                           association
+
+Note that the tc tests require a newer tc, which has support for the psp
+action and the flower psp matches. If tc is missing that support, the tc
+tests skip.
 
 Signed-off-by: Todd Freed <toddfreed@meta.com>
 ---
- net/core/filter.c      | 11 +++++++++++
- net/sched/act_mirred.c | 11 +++++++++++
- 2 files changed, 22 insertions(+)
+ tools/testing/selftests/drivers/net/config    |   6 +
+ tools/testing/selftests/drivers/net/psp.py    | 595 +++++++++++++++++-
+ .../net/lib/tc_redirect_ingress.bpf.c         |  13 +
+ 3 files changed, 608 insertions(+), 6 deletions(-)
+ create mode 100644 tools/testing/selftests/net/lib/tc_redirect_ingress.bpf.c
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 88b8604133da..dec182941252 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -52,6 +52,7 @@
- #include <net/sch_generic.h>
- #include <net/cls_cgroup.h>
- #include <net/dst_metadata.h>
-+#include <net/psp/functions.h>
- #include <net/dst.h>
- #include <net/sock_reuseport.h>
- #include <net/busy_poll.h>
-@@ -2229,6 +2230,16 @@ static int __bpf_redirect_common(struct sk_buff *skb, struct net_device *dev,
- static int __bpf_redirect(struct sk_buff *skb, struct net_device *dev,
- 			  u32 flags)
- {
-+	/* A packet given a PSP association by act_psp encap is to be
-+	 * encrypted by the PSP device's netdev on transmit: don't send it
-+	 * to ingress
-+	 */
-+	if (unlikely((flags & BPF_F_INGRESS) && !skb_at_tc_ingress(skb) &&
-+		     psp_skb_md_marked(skb))) {
-+		kfree_skb_reason(skb, SKB_DROP_REASON_PSP_OUTPUT);
-+		return -EINVAL;
-+	}
-+
- 	if (dev_is_mac_header_xmit(dev))
- 		return __bpf_redirect_common(skb, dev, flags);
- 	else
-diff --git a/net/sched/act_mirred.c b/net/sched/act_mirred.c
-index 657dbc86c31e..72a436e2a86b 100644
---- a/net/sched/act_mirred.c
-+++ b/net/sched/act_mirred.c
-@@ -22,6 +22,7 @@
- #include <net/dst.h>
- #include <net/pkt_sched.h>
- #include <net/pkt_cls.h>
-+#include <net/psp/functions.h>
- #include <linux/tc_act/tc_mirred.h>
- #include <net/tc_act/tc_mirred.h>
- #include <net/tc_wrapper.h>
-@@ -285,6 +286,16 @@ static int tcf_mirred_to_dev(struct sk_buff *skb, struct tcf_mirred *m,
- 		goto err_cant_do;
- 	}
+diff --git a/tools/testing/selftests/drivers/net/config b/tools/testing/selftests/drivers/net/config
+index 98762922b1ae..f93e1b4b1bfe 100644
+--- a/tools/testing/selftests/drivers/net/config
++++ b/tools/testing/selftests/drivers/net/config
+@@ -2,11 +2,17 @@ CONFIG_BPF_SYSCALL=y
+ CONFIG_CONFIGFS_FS=y
+ CONFIG_DEBUG_INFO_BTF=y
+ CONFIG_DEBUG_INFO_BTF_MODULES=n
++CONFIG_DUMMY=m
+ CONFIG_HUGETLBFS=y
+ CONFIG_INET_PSP=y
+ CONFIG_IPV6=y
+ CONFIG_MACSEC=m
++CONFIG_NET_ACT_BPF=m
++CONFIG_NET_ACT_GACT=m
++CONFIG_NET_ACT_MIRRED=m
++CONFIG_NET_ACT_PSP=m
+ CONFIG_NET_ACT_SKBEDIT=m
++CONFIG_NET_ACT_TUNNEL_KEY=m
+ CONFIG_NET_CLS_ACT=y
+ CONFIG_NET_CLS_BPF=y
+ CONFIG_NET_CLS_FLOWER=m
+diff --git a/tools/testing/selftests/drivers/net/psp.py b/tools/testing/selftests/drivers/net/psp.py
+index 67577f722b3b..82f6c77c49ce 100755
+--- a/tools/testing/selftests/drivers/net/psp.py
++++ b/tools/testing/selftests/drivers/net/psp.py
+@@ -15,17 +15,19 @@ from contextlib import contextmanager
  
-+	/* A packet given a PSP association by act_psp encap is to be
-+	 * encrypted by the PSP device's netdev on transmit: don't send it
-+	 * to ingress
-+	 */
-+	if (unlikely(want_ingress && !at_ingress && psp_skb_md_marked(skb))) {
-+		if (is_redirect)
-+			tcf_set_drop_reason(skb, SKB_DROP_REASON_PSP_OUTPUT);
-+		goto err_cant_do;
-+	}
+ from lib.py import defer
+ from lib.py import ksft_run, ksft_exit, ksft_pr
+-from lib.py import ksft_true, ksft_eq, ksft_ne, ksft_gt, ksft_raises
++from lib.py import ksft_true, ksft_eq, ksft_ne, ksft_gt, ksft_ge
++from lib.py import ksft_raises
+ from lib.py import ksft_not_none
+ from lib.py import ksft_variants, KsftNamedVariant
+-from lib.py import KsftSkipEx, KsftFailEx
++from lib.py import KsftSkipEx, KsftFailEx, CmdExitFailure
+ from lib.py import NetDrvEpEnv, NetDrvContEnv
+ from lib.py import Netlink, NlError, PSPFamily, RtnlFamily
+ from lib.py import NetNSEnter
+ from lib.py import bkg, rand_port, wait_port_listen
+-from lib.py import ip
++from lib.py import cmd, ip, tc
+ 
+ TCP_ULP = 31
++UDP_SEGMENT = 103
+ 
+ 
+ _PSP_MAX_KEY_LEN = 32
+@@ -171,9 +173,9 @@ def _req_echo(cfg, s):
+     ksft_eq(_recv_careful(s, 5), b'echo\0')
+ 
+ 
+-def _check_data_outq(s, exp_len, force_wait=False):
++def _check_data_outq(s, exp_len, force_wait=False, tries=10):
+     outq = 0
+-    for _ in range(10):
++    for _ in range(tries):
+         outq = _get_outq(s)
+         if not force_wait and outq == exp_len:
+             break
+@@ -938,6 +940,586 @@ def data_mss_adjust(cfg, ipver):
+     _data_mss_adjust(cfg, ipver)
+ 
+ 
++#
++# Socket-less associations and the tc psp action
++#
 +
- 	/* we could easily avoid the clone only if called by ingress and clsact;
- 	 * since we can't easily detect the clsact caller, skip clone only for
- 	 * ingress - that covers the TC S/W datapath.
++def _assoc_del(cfg, assoc_id):
++    """ Delete a socket-less assoc, unless the test already did """
++    try:
++        cfg.pspnl.assoc_del({"id": assoc_id})
++    except NlError as e:
++        if e.nl_msg.error != -errno.ENOENT:
++            raise
++
++
++def _sockless_assocs(cfg, version=0):
++    """ Allocate an Rx SPI and add a Tx assoc with its key """
++    rx = cfg.pspnl.rx_spi_alloc({"dev-id": cfg.psp_dev_id,
++                                 "version": version})
++    tx = cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id,
++                              "version": version,
++                              "tx-key": rx['rx-key']})
++    defer(_assoc_del, cfg, tx['id'])
++    return rx, tx
++
++
++def _require_tc_psp(cfg):
++    if not hasattr(cfg, 'tc_psp'):
++        # tc exits with an error either way, look at what it says. The
++        # tests need both the psp action and the flower psp keys.
++        try:
++            act = cmd("tc action add action psp help", fail=False)
++            flt = cmd("tc filter add dev lo ingress flower help",
++                      fail=False)
++        except FileNotFoundError:
++            cfg.tc_psp = False
++        else:
++            cfg.tc_psp = ("psp encap" in act.stdout + act.stderr and
++                          "psp_spi" in flt.stdout + flt.stderr)
++    if not cfg.tc_psp:
++        raise KsftSkipEx("tc does not support the psp action and matches")
++
++
++def _tc_proto(ipver):
++    return "ip" if ipver == "4" else "ipv6"
++
++
++def _tc_clsact(ifname, host=None):
++    """ Add clsact to @ifname, unless it has one already: the env or the
++    host may use it too, so only remove it if it was added here
++    """
++    qdiscs = tc(f"qdisc show dev {ifname}", json=True, host=host)
++    if any(q['kind'] == 'clsact' for q in qdiscs):
++        return
++    tc(f"qdisc add dev {ifname} clsact", host=host)
++    defer(tc, f"qdisc del dev {ifname} clsact", host=host)
++
++
++def _make_tc_conn(cfg, version, ipver):
++    """ Connect a plain socket to a PSP socket of the responder """
++    _send_with_ack(cfg, b'conn psp\0' + struct.pack('BB', version, version))
++    family = socket.AF_INET if ipver == "4" else socket.AF_INET6
++    s = socket.socket(family, socket.SOCK_STREAM)
++    # The stack doesn't know tc will add PSP headers (40 bytes), leave room
++    # for them. TCP takes its options off the MSS.
++    mtu = ip(f"link show dev {cfg.ifname}", json=True)[0]['mtu']
++    iph = 20 if ipver == "4" else 40
++    s.setsockopt(socket.IPPROTO_TCP, socket.TCP_MAXSEG,
++                 mtu - 40 - iph - 20)
++    s.connect((cfg.remote_addr_v[ipver], cfg.comm_port))
++    defer(_tc_conn_close, cfg, s)
++    return s
++
++
++def _tc_conn_close(cfg, s):
++    """ Close a test's connection, unless the test got to do it """
++    if s.fileno() != -1:
++        _close_psp_conn(cfg, s)
++
++
++def _tc_psp_conn(cfg, version, ipver, decap=True):
++    """
++    Connect a plain socket to a PSP socket of the responder, and give that
++    flow PSP encap using socket-less assocs and tc: decap what was decrypted
++    with its Rx SPI, version and device on ingress, encap its packets on
++    egress, which the device encrypts. Returns the socket and the assocs.
++    """
++    proto = _tc_proto(ipver)
++
++    # The Rx SPI and the decap rule first: once connected, the responder
++    # waits for our key, and an error in between would leave the comm
++    # channel out of step
++    rx = cfg.pspnl.rx_spi_alloc({"dev-id": cfg.psp_dev_id,
++                                 "version": version})
++
++    _tc_clsact(cfg.ifname)
++    # The responder starts sending with our SPI as soon as it has our key
++    if decap:
++        tc(f"filter add dev {cfg.ifname} ingress pref 10 handle 1 "
++           f"protocol {proto} flower psp_spi {rx['rx-key']['spi']:#x} "
++           f"psp_ver {version} psp_dev {cfg.psp_dev_id} action psp decap")
++        defer(tc, f"filter del dev {cfg.ifname} ingress pref 10 handle 1 "
++              f"protocol {proto} flower")
++
++    s = _make_tc_conn(cfg, version, ipver)
++    tx_key = _spi_xchg(s, rx['rx-key'])
++    tx = cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id,
++                              "version": version,
++                              "tx-key": tx_key})
++    defer(_assoc_del, cfg, tx['id'])
++
++    # Make sure the SPI exchange got through in clear text
++    _check_data_outq(s, 0)
++
++    # The comm socket goes to the same port, match on ours
++    sport = s.getsockname()[1]
++    tc(f"filter add dev {cfg.ifname} egress pref 10 handle 1 "
++       f"protocol {proto} flower ip_proto tcp src_port {sport} "
++       f"action psp encap assoc {tx['id']}")
++    defer(tc, f"filter del dev {cfg.ifname} egress pref 10 handle 1 "
++          f"protocol {proto} flower")
++
++    return s, rx, tx
++
++
++def _tc_action_stats(cfg, direction):
++    """ Stats of the psp action of the pref 10 filter """
++    filters = tc(f"-s filter show dev {cfg.ifname} {direction} pref 10",
++                 json=True)
++    for flt in filters:
++        for act in flt.get("options", {}).get("actions", []):
++            if act["kind"] == "psp":
++                return act["stats"]
++    raise KsftFailEx(f"no psp action on {direction}")
++
++
++def assoc_sockless_basic(cfg):
++    """ Test socket-less Rx SPIs and Tx associations """
++    _init_psp_dev(cfg)
++
++    rx, tx = _sockless_assocs(cfg)
++    ksft_eq(rx['dev-id'], cfg.psp_dev_id)
++    ksft_gt(rx['rx-key']['spi'], 0)
++    ksft_eq(len(rx['rx-key']['key']), 16)
++    ksft_eq(rx['key-rotations'], _get_stat(cfg, 'key-rotations'))
++    # The kernel keeps no state for an Rx SPI
++    ksft_true('id' not in rx)
++    ksft_eq(tx['dev-id'], cfg.psp_dev_id)
++
++    # Only the SPI is ever reported, never the key
++    version = cfg.pspnl.consts["version"].entries_by_val[0].name
++    assoc = cfg.pspnl.assoc_get({"id": tx['id']})
++    ksft_eq(assoc['dev-id'], cfg.psp_dev_id)
++    ksft_eq(assoc['version'], version)
++    ksft_eq(assoc['tx-key'], {'spi': rx['rx-key']['spi']})
++    ksft_true('rx-key' not in assoc)
++
++    ids = [x['id'] for x in cfg.pspnl.assoc_get({}, dump=True)]
++    ksft_true(tx['id'] in ids)
++
++    cfg.pspnl.assoc_del({"id": tx['id']})
++    with ksft_raises(NlError) as cm:
++        cfg.pspnl.assoc_get({"id": tx['id']})
++    ksft_eq(cm.exception.nl_msg.error, -errno.ENOENT)
++    with ksft_raises(NlError) as cm:
++        cfg.pspnl.assoc_del({"id": tx['id']})
++    ksft_eq(cm.exception.nl_msg.error, -errno.ENOENT)
++
++
++def assoc_sockless_rotations(cfg):
++    """ Test rx-spi-alloc reports the key rotations, Tx assocs survive them """
++    _init_psp_dev(cfg)
++
++    # Make the associations left by earlier tests (e.g. of time-wait
++    # sockets) stale, so that stale-events only counts ours below
++    for i in range(2):
++        cfg.pspnl.key_rotate({"id": cfg.psp_dev_id})
++
++    rx, tx = _sockless_assocs(cfg)
++    rotations = _get_stat(cfg, 'key-rotations')
++    stales = _get_stat(cfg, 'stale-events')
++    ksft_eq(rx['key-rotations'], rotations)
++    for i in range(2):
++        cfg.pspnl.key_rotate({"id": cfg.psp_dev_id})
++        new = cfg.pspnl.rx_spi_alloc({"dev-id": cfg.psp_dev_id,
++                                      "version": 0})
++        ksft_eq(new['key-rotations'], rotations + i + 1)
++    # A Tx assoc holds the peer's key, which the device key rotation
++    # doesn't affect: it doesn't become stale
++    ksft_eq(_get_stat(cfg, 'stale-events'), stales)
++    assoc = cfg.pspnl.assoc_get({"id": tx['id']})
++    ksft_eq(assoc['tx-key'], {'spi': rx['rx-key']['spi']})
++
++
++def assoc_sockless_bad(cfg):
++    """ Test socket-less associations with bad arguments """
++    _init_psp_dev(cfg)
++
++    with ksft_raises(NlError) as cm:
++        cfg.pspnl.rx_spi_alloc({"dev-id": cfg.psp_dev_id + 1234567,
++                                "version": 0})
++    ksft_eq(cm.exception.nl_msg.error, -errno.ENODEV)
++
++    with ksft_raises(NlError) as cm:
++        cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id + 1234567,
++                             "version": 0,
++                             "tx-key": {"spi": 1, "key": b'\0' * 16}})
++    ksft_eq(cm.exception.nl_msg.error, -errno.ENODEV)
++
++    # Key of the wrong size for the version
++    with ksft_raises(NlError) as cm:
++        cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id,
++                             "version": 0,
++                             "tx-key": {"spi": 1, "key": b'\0' * 32}})
++    ksft_eq(cm.exception.nl_msg.error, -errno.EINVAL)
++
++    with ksft_raises(NlError) as cm:
++        cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id, "version": 0})
++    ksft_eq(cm.exception.nl_msg.error, -errno.EINVAL)
++
++
++def assoc_sockless_tc(cfg):
++    """ Test the tc psp action takes the right assoc """
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    _, tx = _sockless_assocs(cfg)
++    unknown = max(x['id'] for x in cfg.pspnl.assoc_get({}, dump=True)) + 1
++
++    # encap takes an existing Tx assoc. tc itself refuses decap with an
++    # assoc, so the kernel's check of that can't be tested with tc.
++    defer(cmd, "tc action del action psp index 101", fail=False)
++    ret = cmd(f"tc action add action psp encap assoc {unknown} index 101",
++              fail=False)
++    ksft_ne(ret.ret, 0)
++    ksft_true("PSP association not found" in ret.stderr, comment=ret.stderr)
++
++    defer(cmd, "tc action del action psp index 100", fail=False)
++    for act in (f"encap assoc {tx['id']}", "decap"):
++        tc(f"action add action psp {act} index 100")
++        tc("action del action psp index 100")
++
++
++@ksft_variants(_get_psp_ver_ip_variants())
++def data_tc_basic_send(cfg, version, ipver):
++    """ Test data send with socket-less assocs and the tc psp action """
++    cfg.require_ipver(ipver)
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++    if version:
++        _require_version(cfg, version)
++
++    rx_pkts = _get_stat(cfg, 'rx-packets')
++    tx_pkts = _get_stat(cfg, 'tx-packets')
++
++    s, _, _ = _tc_psp_conn(cfg, version, ipver)
++
++    data_len = _send_careful(cfg, s, 100)
++    _check_data_rx(cfg, data_len)
++    # ... and the ACKs got through decap
++    _check_data_outq(s, 0)
++
++    ksft_gt(_get_stat(cfg, 'rx-packets'), rx_pkts)
++    ksft_gt(_get_stat(cfg, 'tx-packets'), tx_pkts)
++    ksft_gt(_tc_action_stats(cfg, "ingress")["packets"], 0)
++    ksft_gt(_tc_action_stats(cfg, "egress")["packets"], 0)
++    _close_psp_conn(cfg, s)
++
++
++def data_tc_no_decap(cfg):
++    """ Test decrypted packets don't reach a plain socket without decap """
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    s, _, _ = _tc_psp_conn(cfg, 0, cfg.addr_ipver, decap=False)
++
++    # Without ACKs we can't send more than the initial window
++    data_len = _send_careful(cfg, s, 1)
++    _check_data_rx(cfg, data_len)
++    # The responder's ACKs come encrypted, and get dropped
++    _check_data_outq(s, data_len, force_wait=True)
++    _close_psp_conn(cfg, s)
++
++
++def data_tc_assoc_del(cfg):
++    """ Test deleting the Tx assoc while encap uses it: encap holds it """
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    s, _, tx = _tc_psp_conn(cfg, 0, cfg.addr_ipver)
++
++    data_len = _send_careful(cfg, s, 10)
++    _check_data_rx(cfg, data_len)
++
++    cfg.pspnl.assoc_del({"id": tx['id']})
++
++    data_len += _send_careful(cfg, s, 10)
++    _check_data_rx(cfg, data_len)
++    _check_data_outq(s, 0)
++    _close_psp_conn(cfg, s)
++
++
++def data_tc_decap_match(cfg):
++    """ Test decap only takes what the filter's PSP matches allow """
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    ipver = cfg.addr_ipver
++    s, rx, _ = _tc_psp_conn(cfg, 0, ipver)
++    spi, dev = rx['rx-key']['spi'], cfg.psp_dev_id
++
++    def match(m_spi, m_ver, m_dev):
++        return f"psp_spi {m_spi:#x} psp_ver {m_ver} psp_dev {m_dev}"
++
++    data_len = _send_careful(cfg, s, 10)
++    _check_data_rx(cfg, data_len)
++    _check_data_outq(s, 0)
++
++    # flower can only replace a filter with one matching the same keys
++    def decap_filter(keys):
++        tc(f"filter replace dev {cfg.ifname} ingress pref 10 handle 1 "
++           f"protocol {_tc_proto(ipver)} flower {keys} action psp decap")
++
++    for keys in (match(spi ^ 1, 0, dev), match(spi, 1, dev),
++                 match(spi, 0, dev + 1)):
++        # The responder's ACKs don't match, and the socket drops them
++        decap_filter(keys)
++        n = _send_careful(cfg, s, 1)
++        data_len += n
++        _check_data_rx(cfg, data_len)
++        _check_data_outq(s, n, force_wait=True)
++
++        # Once they match again, the retransmits get through
++        decap_filter(match(spi, 0, dev))
++        _check_data_outq(s, 0, tries=500)
++    _close_psp_conn(cfg, s)
++
++
++def data_tc_encap_wrong_dev(cfg):
++    """ Test packets with an assoc sent to another device are dropped """
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    ip("link add psp-dummy0 type dummy")
++    defer(ip, "link del psp-dummy0")
++    ip("link set psp-dummy0 up")
++
++    ipver = cfg.addr_ipver
++    s, _, tx = _tc_psp_conn(cfg, 0, ipver)
++
++    sport = s.getsockname()[1]
++    tc(f"filter replace dev {cfg.ifname} egress pref 10 handle 1 "
++       f"protocol {_tc_proto(ipver)} flower ip_proto tcp src_port {sport} "
++       f"action psp encap assoc {tx['id']} pipe "
++       f"action mirred egress redirect dev psp-dummy0")
++
++    def dummy_drops():
++        dev = ip("-s link show dev psp-dummy0", json=True)[0]
++        return dev['stats64']['tx']['dropped']
++
++    drops = dummy_drops()
++    data_len = _send_careful(cfg, s, 10)
++    _check_data_outq(s, data_len, force_wait=True)
++    _check_data_rx(cfg, 0)
++    ksft_gt(dummy_drops(), drops)
++    _close_psp_conn(cfg, s)
++
++
++def _tc_encap_to_ingress(cfg, redirect, skip_on_fail=False):
++    """
++    Encap the packets of a connection on egress, then send them to ingress
++    with the actions @redirect. They must be dropped: on ingress they would
++    keep skb->decrypted, and read as decrypted by the device. With
++    @skip_on_fail, skip the test if tc can't add the actions.
++    """
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    ipver = cfg.addr_ipver
++    proto = _tc_proto(ipver)
++    s, _, tx = _tc_psp_conn(cfg, 0, ipver)
++
++    # Count what reaches ingress, and stop it there
++    sport = s.getsockname()[1]
++    tc(f"filter add dev {cfg.ifname} ingress pref 20 handle 1 "
++       f"protocol {proto} flower ip_proto tcp src_port {sport} action drop")
++    defer(tc, f"filter del dev {cfg.ifname} ingress pref 20 handle 1 "
++          f"protocol {proto} flower")
++    try:
++        tc(f"filter replace dev {cfg.ifname} egress pref 10 handle 1 "
++           f"protocol {proto} flower ip_proto tcp src_port {sport} "
++           f"action psp encap assoc {tx['id']} pipe {redirect}")
++    except CmdExitFailure as e:
++        _close_psp_conn(cfg, s)
++        if not skip_on_fail:
++            raise
++        raise KsftSkipEx(f"redirect not supported: {e.cmd.stderr.strip()}")
++
++    data_len = _send_careful(cfg, s, 10)
++    _check_data_outq(s, data_len, force_wait=True)
++    _check_data_rx(cfg, 0)
++    ksft_gt(_tc_action_stats(cfg, "egress")["packets"], 0)
++    ksft_eq(_tc_act_pkts(cfg.ifname, 20), 0)
++    _close_psp_conn(cfg, s)
++
++
++def data_tc_encap_to_ingress_mirred(cfg):
++    """ Test mirred drops packets with an assoc redirected to ingress """
++    _tc_encap_to_ingress(cfg,
++                         f"action mirred ingress redirect dev {cfg.ifname}")
++
++
++def data_tc_encap_to_ingress_tunnel_key(cfg):
++    """ Test mirred drops packets which lost their assoc on the way """
++    _tc_encap_to_ingress(cfg, "action tunnel_key unset pipe "
++                         f"action mirred ingress redirect dev {cfg.ifname}")
++
++
++def data_tc_encap_to_ingress_bpf(cfg):
++    """ Test bpf drops packets with an assoc redirected to ingress """
++    prog = cfg.net_lib_dir / "tc_redirect_ingress.bpf.o"
++    if not prog.exists():
++        raise KsftSkipEx(f"{prog} not built")
++    # tc may be built without libbpf
++    _tc_encap_to_ingress(cfg, f"action bpf obj {prog} sec tc",
++                         skip_on_fail=True)
++
++
++def data_tc_encap_short_hdr(cfg):
++    """ Test encap drops an IPv4 packet shorter than its header length """
++    cfg.require_ipver("4")
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    _, tx = _sockless_assocs(cfg)
++    loc, rem = cfg.addr_v["4"], cfg.remote_addr_v["4"]
++    _tc_clsact(cfg.ifname)
++    # An IP protocol nothing else sends, so the filter only takes the
++    # test's frame
++    tc(f"filter add dev {cfg.ifname} egress pref 10 handle 1 protocol ip "
++       f"flower ip_proto 0xfd dst_ip {rem} "
++       f"action psp encap assoc {tx['id']}")
++    defer(tc, f"filter del dev {cfg.ifname} egress pref 10 handle 1 "
++          f"protocol ip flower")
++
++    # A 20 byte IPv4 header which claims 60 (ihl 15), and nothing after
++    # it. Encap must not take the 40 missing bytes for header. (Its total
++    # length check would drop it too: this covers the IPv4 length checks
++    # together.)
++    iph = struct.pack("!BBHHHBBH4s4s", 0x4f, 0, 60, 0, 0, 64, 253, 0,
++                      socket.inet_aton(loc), socket.inet_aton(rem))
++    eth = (b"\xff" * 6 + bytes.fromhex(cfg.dev["address"].replace(":", "")) +
++           struct.pack("!H", 0x0800))
++
++    drops = _tc_action_stats(cfg, "egress")["drops"]
++    with socket.socket(socket.AF_PACKET, socket.SOCK_RAW) as ps:
++        ps.bind((cfg.ifname, 0x0800))
++        try:
++            ps.send(eth + iph)
++        except OSError as e:
++            # The drop on egress is reported to the sender
++            if e.errno != errno.ENOBUFS:
++                raise
++    ksft_eq(_tc_action_stats(cfg, "egress")["drops"], drops + 1,
++            comment="short IPv4 header dropped by encap")
++
++
++def data_tc_encap_too_big(cfg):
++    """ Test packets too big for the MTU once encapsulated are dropped """
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    ipver = cfg.addr_ipver
++    _, tx = _sockless_assocs(cfg)
++    port = rand_port(socket.SOCK_DGRAM)
++    _tc_clsact(cfg.ifname)
++    tc(f"filter add dev {cfg.ifname} egress pref 10 handle 1 "
++       f"protocol {_tc_proto(ipver)} flower ip_proto udp dst_port {port} "
++       f"action psp encap assoc {tx['id']}")
++    defer(tc, f"filter del dev {cfg.ifname} egress pref 10 handle 1 "
++          f"protocol {_tc_proto(ipver)} flower")
++
++    # The UDP payload which fits the MTU once the device adds UDP, the PSP
++    # header and the ICV (40 bytes)
++    mtu = ip(f"link show dev {cfg.ifname}", json=True)[0]['mtu']
++    room = mtu - 40 - (20 if ipver == "4" else 40) - 8
++
++    family = socket.AF_INET if ipver == "4" else socket.AF_INET6
++    dst = (cfg.remote_addr_v[ipver], port)
++    with socket.socket(family, socket.SOCK_DGRAM) as s:
++        s.sendto(b'x' * room, dst)
++        with ksft_raises(OSError) as cm:
++            s.sendto(b'x' * (room + 1), dst)
++        ksft_eq(cm.exception.errno, errno.EMSGSIZE)
++
++        # GSO (UDP_SEGMENT): each segment must fit
++        s.setsockopt(socket.IPPROTO_UDP, UDP_SEGMENT, room)
++        s.sendto(b'x' * room * 2, dst)
++        s.setsockopt(socket.IPPROTO_UDP, UDP_SEGMENT, room + 1)
++        with ksft_raises(OSError) as cm:
++            s.sendto(b'x' * (room + 1) * 2, dst)
++        ksft_eq(cm.exception.errno, errno.EMSGSIZE)
++    ksft_ge(_tc_action_stats(cfg, "egress")["packets"], 4)
++
++
++def data_tc_encap_psp_sock(cfg):
++    """
++    Test psp encap drops packets of a PSP socket, which already have a crypto
++    offload
++    """
++
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    s = _establish_psp_conn(cfg, 0)
++    defer(_tc_conn_close, cfg, s)
++    data_len = _send_careful(cfg, s, 10)
++    _check_data_rx(cfg, data_len)
++
++    _, sl_tx = _sockless_assocs(cfg)
++    _tc_clsact(cfg.ifname)
++    sport = s.getsockname()[1]
++    tc(f"filter add dev {cfg.ifname} egress pref 10 handle 1 "
++       f"protocol {_tc_proto(cfg.addr_ipver)} flower ip_proto tcp "
++       f"src_port {sport} action psp encap assoc {sl_tx['id']}")
++    flt = defer(tc, f"filter del dev {cfg.ifname} egress pref 10 handle 1 "
++                f"protocol {_tc_proto(cfg.addr_ipver)} flower")
++
++    n = _send_careful(cfg, s, 1)
++    _check_data_outq(s, n, force_wait=True)
++    _check_data_rx(cfg, data_len)
++    ksft_gt(_tc_action_stats(cfg, "egress")["drops"], 0)
++
++    # Without the rule, the retransmits get through
++    flt.exec()
++    _check_data_outq(s, 0, tries=500)
++    _check_data_rx(cfg, data_len + n)
++    _close_psp_conn(cfg, s)
++
++
++def _tc_act_stats(dev, pref, host=None):
++    """ Stats of the first action of the ingress filter @pref of @dev """
++    filters = tc(f"-s filter show dev {dev} ingress pref {pref}",
++                 json=True, host=host)
++    for flt in filters:
++        for act in flt.get("options", {}).get("actions", []):
++            return act["stats"]
++    raise KsftFailEx(f"no action on the {dev} pref {pref} filter")
++
++
++def _tc_act_pkts(dev, pref, host=None):
++    """ Packets of the first action of the ingress filter @pref of @dev """
++    return _tc_act_stats(dev, pref, host)["packets"]
++
++
++def removal_device_tc(cfg):
++    """ Test removing a PSD with tc actions holding its assocs """
++    cfg.require_nsim()
++    _require_tc_psp(cfg)
++    # Only look the device up: enabling PSP would register an undo for the
++    # device which the test removes
++    if not hasattr(cfg, 'psp_dev_id'):
++        for dev in cfg.pspnl.dev_get({}, dump=True):
++            if dev['ifindex'] == cfg.ifindex:
++                cfg.psp_info = dev
++                cfg.psp_dev_id = dev['id']
++                break
++        else:
++            raise KsftSkipEx("No PSP devices found")
++
++    _, tx = _sockless_assocs(cfg)
++    tc(f"action add action psp encap assoc {tx['id']} index 100")
++    defer(tc, "action del action psp index 100")
++
++    __nsim_psp_rereg(cfg)
++
++    # The Tx assoc of the removed device can no longer be looked up
++    with ksft_raises(NlError) as cm:
++        cfg.pspnl.assoc_get({"id": tx['id']})
++    ksft_eq(cm.exception.nl_msg.error, -errno.ENOENT)
++
++
+ def _check_assoc_list(cfg, psp_dev_id, ifindex, nsid=None):
+     """Verify assoc-list contains device with given ifindex, no duplicates."""
+     dev_info = cfg.pspnl.dev_get({'id': psp_dev_id})
+@@ -1436,7 +2018,8 @@ def main() -> None:
+                                                          timeout=1)
+ 
+                 cases = [data_basic_send, data_mss_adjust,
+-                         rekey_rx_basic, rekey_tx_basic, rekey_both_sides]
++                         rekey_rx_basic, rekey_tx_basic, rekey_both_sides,
++                         data_tc_basic_send]
+ 
+                 if has_cont:
+                     cases += [
+diff --git a/tools/testing/selftests/net/lib/tc_redirect_ingress.bpf.c b/tools/testing/selftests/net/lib/tc_redirect_ingress.bpf.c
+new file mode 100644
+index 000000000000..1efdc745133d
+--- /dev/null
++++ b/tools/testing/selftests/net/lib/tc_redirect_ingress.bpf.c
+@@ -0,0 +1,13 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include <linux/bpf.h>
++#include <bpf/bpf_helpers.h>
++
++/* Redirect the packet to the ingress of the device it is on */
++SEC("tc")
++int tc_redirect_ingress(struct __sk_buff *skb)
++{
++	return bpf_redirect(skb->ifindex, BPF_F_INGRESS);
++}
++
++char _license[] SEC("license") = "GPL";
 -- 
 2.53.1-Meta
 
