@@ -1,45 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796620707;
-	b=ukUrnui7DR3ekV8LOEktRU/YGxJtryF1Kqg2BS1eFttpLO3Wco/0qry4LHFgAhq62fPZ
-	 +zPv2oH8EcHXE1FHs8pKZGUh5q3WeFygD+rudTQxwcwBAyk+uqO/YlhnvylUR2Pd4NyVx
-	 ACVAUYkyOe0sGxGeLnwXu1nj2+w0iHDSnGL/cOn0e37RmABG4izy/yAmmtVEQU6jLB7XC
-	 0Py+k2jO5aBjMKSQHI1b3DK8fUxM9erz5Re168Vet0/ZCoELF9j9FgdFAMi+EuyZ6f1Ak
-	 m0mHgd2pjXEV94lebXRhn+3xQH2NtcWxLk9zZrtt5htWZNneZ3w/NkEl2CVFiIitqhg==
+	t=1796621167;
+	b=I+UNWP1MI9kA79B5yk0OPCusMR2ikNFWh+d+xwJ7jM3NaD4XlibJRKP2in7SzBh0nYyM
+	 mC0OK1bZ/kASG+w427E2FJ99tQHcBIiFoI/tW/doxIS4CMvp7zD63DKTfvz7afWlKC1QJ
+	 as428fes7qrtDJld0vMDgrCAypsaXZ+Bpc074GtNDl3Caxe1Wx6DaugY4K2hGmDigXoWA
+	 1irQ2/APyCs1JxoHv/bo6Qeu+ru9hriAVjZ28aNM90A3PIUvu6aimqvRc+cXoATNY+gZI
+	 D+qp7gZGphcl8CFdQ8w7ZKNt7r+cxtZLDQr8zNXnc6krSOj9muIix4uSuhaQFZovzjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796620707;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=+mL0fc9++hsZDTW1NsIlPMUKshpI8Ae3Vdy80SXP8sY=;
-	b=fwlGoTXaTJRGGoHjUI82AGJ0ZcY2Pihl+JZCRoavo4qKWC/jQdnr9EcMk9bXYZ5/jD16
-	 6x2IfAaKDsG32ZFiuxv9eiXEky3FbeMRkXFGEE+7+JGnBNzjSuFgf0FjfgTXb+2Kjcom+
-	 veZCSOlkzB3patJ+BuEzpPQoGgJoWafoTQj1FUq2K0nBkguAMcmWkBXi3CntbpOo/XiR+
-	 UDojl/nyejTakuwgMjPzZTP4x4RhmMU1VG3dMOsz6YQwujt8aWedzgXdjjTAtnKxf27ff
-	 a67SUQtJ0UgsvQW0coc8klPY16BDMcxvlGCYZpm/Sv97j88wy3IwqC8dfa5A6ERLCZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621167;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=dJQJhtp64KB4u0AtKoyFDNwzB5rvWHGT3+EYp374nNg=;
+	b=vJllItOxkhVsld+MXdO9jfJ2CWSCTjKSKGY/hR+KZyWPO+yOAGq3+sWptlTCJw5iSRnv
+	 tIlqpSM75HNkJzHlFSSd7ZCaTpQBaH3IY/V9VssG/PsUg+UKaI2FfKuJygEWnRDtwadPg
+	 6FXZyRliX0H3PW/WBKE2xvWuaOItfHnkFqne87cK4rro0GL1UhSR2Ju4+3sUzXYVQXSv4
+	 mrozn0gpXL5Z/bH17moIX9I4sx8tZ/PJLp7MaVBZrKbNa2ZrrpdQ90K7PJyNixHG8v1LZ
+	 llCkGrTrl/hB9anDYFumDnvIerkELOqVVH+WLs2V02/DcY1Ma/tzXsGyDw+gv3Y3Hsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gS+ieDjI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MD0US5Ip;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B30B9606A69F;
-	Mon,  7 Dec 2026 05:18:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A1A606A31F
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 05:26:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18A1A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gS+ieDjI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3AE41F0093B;
-	Mon,  7 Dec 2026 05:18:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796620707;
-	bh=+mL0fc9++hsZDTW1NsIlPMUKshpI8Ae3Vdy80SXP8sY=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=gS+ieDjIzUJfjMfFKp29YGTF1qY1lZPDqDPvqqtZhtCbX1xtFekves9Lajs3zKLtE
-	 F6/AXrzTmk13wFM8cmaN32u0LQMRmeZbEzU+6IXQ98Sl5F57QHxLn0AabH1dKd0Ml+
-	 jJQCIQOo9cwWU6o1diOwDPee7Nh2vcvw0CrRFU9sU57aKbkmHqRVT0kCJq1/IhUy+d
-	 kMw/eCrdBFdTZ/Yb2jgu95tt8dQIzkirWTh3jx27ao61FMmQ9CeQeuYI4LW+v19c09
-	 QY5Av4iFSWDhmMc3lIsUiVft2xEBkFw5Rzs4W/DkT6LSiwOHz8ZnhP3GUSGqhDrXNe
-	 LW3k2SHjnEIjA==
-Content-Type: multipart/mixed; boundary="===============1525949941336557372=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MD0US5Ip
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f037bc348dso21634145ad.0
+        for <bpf@vger.kernel.org>; Sun, 06 Dec 2026 21:26:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796621166; x=1797225966; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dJQJhtp64KB4u0AtKoyFDNwzB5rvWHGT3+EYp374nNg=;
+        b=MD0US5Ip95RRUmzp3ZU4EBun27yawGez+p6Pcu+eGu3tWwGNEH4oD9KNDLBiQgZJ4o
+         Gw/3G3q8+Y41hZFWS7vhy4cHAbV844XlO0NXlOAG7/Xh7yGqo55AemB+ywGt2P8kJn+o
+         c+2KHsx0Mp6CLyxWVCfAb1rXgiGRJlT3hx5egNmRE/ZI4vjiAt6qx3ZhzzT/EGMOagmU
+         m0UdjDVf6tYE9foTTfUGlfRYA5V1ojtSr2FufALAffnSaaaIr26KEe4+xlsEhirnoDWm
+         t4Wy8vq7s6gK3k4ozqFpkqjWMuTYwyutyIWKkVy5aBJnredA2c2Tq3zridNI6ptdNakW
+         u3WA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796621166; x=1797225966;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dJQJhtp64KB4u0AtKoyFDNwzB5rvWHGT3+EYp374nNg=;
+        b=KrpoBuqLAv9mc+Igg8o0Z9UWhuaQIvdHI9VTLJjgmMP/WIIyJWg2Q/1TdHEObF+6zm
+         TpWuqqc94fgO7UjScvLApQIjS6eaDBxhdb8eJvGp+VJoWFTsvUHpsR4eLTyZ0fe1Sz0h
+         B+0Jy3aAy8BuB8+AeRRyuLcOxANoP1DNzu7C0SOm/3Kx5dk0p3d1dTK6pn7E7zFGA6Cb
+         AaIaCaHU46gYx40D1pd+RgSnACzAivcSONObWsR2hIYpQYIOIow1ZZAgMrDxnBjQdrGe
+         qClviddsTYE+xK0JMQx/LxpMP5MyDLEeFlWo1sU67rZnUj+DfuCZkPRMMgXRpE/G3F42
+         miEA==
+X-Forwarded-Encrypted: i=1; AL+hErG31A+RqQjPjK/NJlhsCowRIfnAqCNhH1KtLROUoWUFRcNQdpY1L4qS6OICz8HE4KIOIK0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCf7slCTuKfEAPeQvhhFleHoQVoeNODLIbD/HIZOeAHLkhfYFB
+	jNbwDx3U6U+MG4dGKFgKxF2r+lTEQEDHzwYlQHBsdKMvfTPvpPq65UtA
+X-Gm-Gg: AZFdTZcbCVsPvXYf8TA+kOloJQESs3psy+mumH5Rs70GxGUtmkyyx6gG8kB+93sz7dn
+	S71HuCXyPPQ4w6zc4BBPndnhRo0NUVRgHXe8whfoFdPx9hIrVRQbX7QWS4JvV2/Sk0bjwf/AIfL
+	DcwD5lku7WtN7sYNJUYRowKML7xTJoeXSn16qfd3OAajnZNoLpjzOrh+jO9etuYUquBWG9UjaWB
+	/UKbWkXwAjdfZ5Zbu0U9sh0sX/YpklKRxN2gFIXJVzheKk27G3HvLjOZp7WnSW6/YAEq4YCCBnV
+	A2zZs3JqSVxA/OMrRvZw06noAr7MVSN9HkT0flyRrPIIui7xPp1EHSDTSdiu9wfV2lIJEd9zDlP
+	zpniqO2wGshXoOjHxGrnYH4HbWwoA/yUytbyshP7eXcWy/YsCRg40GZ3KEF5m0wZ8rRoco/YYLv
+	qcZcfghFEYbFFynKptwQWg0xNnciwBa0TkIyOoOvN/jfbv1e7BPy2Y8F8y3mURdseYl24FpTERO
+	uoKOr3z/kyxbsJvTI5uKfEivOnrzInSLrz/ZftHP7vTYXJp+yyRpcJg1NdIMBshvdhmPceKbJFo
+	IZrG6pvhvXsMSrgutkOzSa9Yiu0k0Z7OgOQHxrRHBV3PWbEWdqwU2hHeop4aydW9W0RNi8mGcmt
+	SHSZ4N0Uh/DMAnmfQD5dqenMV+ap8wp2Jog==
+X-Received: by 2002:a17:902:d50b:b0:2e4:b112:14d with SMTP id d9443c01a7336-2f1ba225b6cmr93334555ad.54.1796621165970;
+        Sun, 06 Dec 2026 21:26:05 -0800 (PST)
+Received: from localhost ([153.61.198.251])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c609sm42468695ad.34.2026.12.06.21.26.05
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 21:26:05 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 05:26:05 +0000
+Message-Id: <DNE91T23H6MF.38J1IOZR57FV0@gmail.com>
+Cc: "Andrii Nakryiko" <andrii@kernel.org>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu"
+ <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa"
+ <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Samuel Wu"
+ <wusamuel@google.com>, "Shuah Khan" <shuah@kernel.org>,
+ <linux-kselftest@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH bpf-next 2/3] libbpf: Load objects with weak typed ksyms
+ on kernels without BTF
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: <gg@condado.dev>, =?utf-8?q?Geyslan_Greg=C3=B3rio_via_B4_Relay?=
+ <devnull+gg.condado.dev@kernel.org>, <bpf@vger.kernel.org>
+In-Reply-To: <20261205-libbpf-weak-typed-ksyms-no-vmlinux-btf-v1-2-77cc642f7d4b@condado.dev>
+References: <20261205-libbpf-weak-typed-ksyms-no-vmlinux-btf-v1-0-77cc642f7d4b@condado.dev> <20261205-libbpf-weak-typed-ksyms-no-vmlinux-btf-v1-2-77cc642f7d4b@condado.dev>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,72 +108,65 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <f4746fbc8e41bb192989feb3894e8037edba92d6c91697c4b3a0cbebfd42f581@mail.kernel.org>
-In-Reply-To: <20261207044042.3902629-22-jarkko@kernel.org>
-References: <20261207044042.3902629-22-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
-From: bot+bpf-ci@kernel.org
-To: jarkko@kernel.org,fsdevel@vger.kernel.org
-Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
- a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 05:18:20 +0000 (UTC)
 
---===============1525949941336557372==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Sat, Dec 05, 2026 at 01:28 PM Geyslan Gregório via B4 Relay <devnull+gg.condado.dev@kernel.org> wrote:
+> Have obj_needs_vmlinux_btf() tell whether vmlinux BTF is required, or
+> optional because weak typed ksyms are its only users. When it is
+> optional and libbpf finds no usable kernel BTF, go on without it.
+> bpf_object__resolve_externs() then skips the typed ksym lookup, and the
+> ksyms stay unresolved.
 
-> fork: Support CLONE_INTO_RUNFD in clone3()
+No need for the enum.
+bpf_object__resolve_externs() already rejects unresolved strong ksyms.
+So the ksym lookup can load vmlinux BTF itself and ignore -ESRCH.
 
-TL;DR: In runfd_finish_fork(), the -EINVAL to -EBUSY reclassification runs
-after runfd_abort(), so it may race with a woken waiter and wrongly return
--EBUSY on a failed clone3(CLONE_INTO_RUNFD).
+-ESRCH is also the error when the kernel has the kfuncs, but the process
+doesn't see /sys/kernel/btf. So keep the pr_warn().
 
-> diff --git a/kernel/runfd.c b/kernel/runfd.c
-> --- a/kernel/runfd.c
-> +++ b/kernel/runfd.c
+Reduce the selftest in patch 3 to bare minimum.
+Use proper kernel style comments.
 
-[ ... ]
+The diff on top of patch 1:
 
-> +int runfd_finish_fork(struct kernel_clone_args *args,
-> +		      struct task_struct *p)
-> +{
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index 2b188e6..595a865 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -3740,7 +3740,6 @@ static bool obj_needs_vmlinux_btf(const struct bpf_object *obj)
+ {
+ 	struct bpf_program *prog;
+ 	struct bpf_map *map;
+-	int i;
+ 
+ 	/* CO-RE relocations need kernel BTF, only when btf_custom_path
+ 	 * is not specified
+@@ -3748,15 +3747,6 @@ static bool obj_needs_vmlinux_btf(const struct bpf_object *obj)
+ 	if (obj->btf_ext && obj->btf_ext->core_relo_info.len && !obj->btf_custom_path)
+ 		return true;
+ 
+-	/* Support for typed ksyms needs kernel BTF */
+-	for (i = 0; i < obj->nr_extern; i++) {
+-		const struct extern_desc *ext;
+-
+-		ext = &obj->externs[i];
+-		if (ext->type == EXT_KSYM && ext->ksym.type_id)
+-			return true;
+-	}
+-
+ 	bpf_object__for_each_program(prog, obj) {
+ 		if (prog->load_strategy == BPF_PROG_LOAD_STRATEGY_DISABLED)
+ 			continue;
+@@ -9968,6 +9958,11 @@ static int bpf_object__resolve_ksyms_btf_id(struct bpf_object *obj)
+ 	struct extern_desc *ext;
+ 	int i, err;
+ 
++	/* no kernel BTF: typed ksyms stay unresolved, the caller rejects strong ones */
++	err = bpf_object__load_vmlinux_btf(obj, true);
++	if (err)
++		return err == -ESRCH ? 0 : err;
++
+ 	for (i = 0; i < obj->nr_extern; i++) {
+ 		ext = &obj->externs[i];
+ 		if (ext->type != EXT_KSYM || !ext->ksym.type_id)
 
-[ ... ]
-
-> +	ret = PTR_ERR(p);
-> +	if (args->run_bootstrapping) {
-> +		runfd_abort(run);
-> +		if (ret == -EINVAL && !args->set_tid_size &&
-> +		    (READ_ONCE(pid_ns->child_reaper) ||
-> +		     (READ_ONCE(pid_ns->pid_allocated) & ~PIDNS_ADDING)))
-> +			ret = -EBUSY;
-> +	}
-
-Can the -EBUSY reclassification here race with another caller?
-
-runfd_abort() puts the run back to RUNFD_NEW and calls wake_up_all() on
-run->waitq before pid_ns->child_reaper and pid_ns->pid_allocated are read.
-Until then the failing caller holds RUNFD_STARTING exclusively, so the
-check can only see a PID namespace that was entered outside runfd.
-
-Once runfd_abort() has run, a woken waiter in runfd_prepare_fork() can move
-the run to RUNFD_STARTING again and get through alloc_pid() in
-copy_process().  That raises pid_allocated, and the failing caller then
-turns its -EINVAL into -EBUSY.
-
-For example, clone3(CLONE_INTO_RUNFD | CLONE_PIDFD | CLONE_PIDFD_AUTOKILL)
-without CLONE_AUTOREAP fails in copy_process() with -EINVAL.  If a second
-thread was blocked in wait_event_killable() at that point, the first
-caller can return -EBUSY, which otherwise means the run already has PID 1.
-
-Would it be better to do the reclassification before runfd_abort(), while
-the run is still in RUNFD_STARTING?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47752458542
---===============1525949941336557372==--
+pw-bot: cr
