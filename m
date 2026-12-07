@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684688;
-	b=SrMFqJDumyz7wAhfUJaZrPwblOipAeJmjpLZ6EuZ+2fk7SblqWnNPeTQMVojIIks4G2K
-	 H954ZnyM7OC8vMFpjw0tqj5rN2Ig+tf8H13o/bajsDQ7teykSYaJGXao5bAQxmyCxhmUw
-	 TJXs+zbcnKbnOk88ZIBCoRGWjdX/JdRQ+JYnEs7bnmFOIcBgmfxFNzbwbm/TeFcFcoYp9
-	 z+EksNnlCGdVnwCXS9rVXbcs+kA7NVAs6M+Vbvj27SxHgYvo/O+VKRvuQuOGKasMYbuBs
-	 Rjw1vr/ES4+N+ejvykkXFVSqijnIbY08vObGB/GHD1kiQFPrjjyhw4ZfFkmFBAJD2lg==
+	t=1796685302;
+	b=1F1vWNCW7ZeNLT2H8fgrj2xNM+3f2SbZIo+BEQfD6RdS5HPDYougZ6S8vNDIrVdT7p6I
+	 3FcxuwKEr9Y054yDHwXEV9LzTFSomrkPb3wMLBeGqzSazMxCX2yhEbbllZ+QHQj9T9mjv
+	 wFNoE3pUOCQrDX/Mvr7lwYqiMljgwVCgnR5LV1vw3vItg0NZFE7OaVYx6QaCrDezIFINc
+	 PGBVJIQ/RLH1J9yEAq43w06jOKtxFaaGBaalt/P2xQ0u3JsO0TmUULkjaxcr/Ad+0bVx9
+	 ygSEP3gyAxFacsnW3luYR20LCKV5VSjP24eO/iPqUFMljioupFqRsThvTMMkavbkj+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685302;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=nlie1TPJVaavxGZEckwnvQOx5jkJTyGfFvEqz9wbOZU=;
-	b=Kuqa6/rjCjedRKaf7R8IQslLrhMViPflV6fm1AFZJO+02PbmV9KXS4dS7MFce6JQ8ioB
-	 jK1o5p6UMu7WMFo1IzZno6ruYrnrOM7o7YCqGyncu1zxX4oLOoAapkF5d4+U5GgBzJfe5
-	 hslZYuZm+M0UrnC4JGprJ8KK+acSwJFytSU9GB55ouIRWml3htHpCEqNL58CcBTgAs4dv
-	 YYdgGmTvMAWfWzXtrBMIcduS+cqFAwDfXPHtR/cpAzcAyFWD0mNSn0lHTxHLZmESSF/JD
-	 f7OzgPHyPVfbrAXPnjhZTg9UFGrXDR40LPjgphsy3tMrD83L7nahSiqMaqtXFgsK2Ag==
+	bh=mqr8KYbXXi/m1tzZANFq4xuJxq3jkvPBeSnI83MbHrs=;
+	b=M7tj5HycvpPFF9B60Z7ZilHScjdRGC/MLs3zBHT+ZQUt2/AJyv8hlaZXXdokfVCjJUDN
+	 HNgNNdGHIc+LqQ5tyxMafUmbpEcdS3lrBaZe5USyul1N/ajEte7gAqsZvRkFlM/DKpZsT
+	 L+zY3UFYMPLLkudKtcDktH223PIwfbLpQiNdsnMK97Jpje6SNT5rrawfOspCBNlXw0dSf
+	 bjnTyjN5BMixeUp9+lkQsvZUesro1+bPleOlUkTUejX1s606Ht9SxeS04BRedEfwOS0dO
+	 tpAfL0SaRe/NhUo8KGVyfDzY3fZELf7g3hoc8Y3fWbqlbrkcUFOdquPtJwnh12FY4CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWCPj6C4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FN4gUNuj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 090CA606A31D;
-	Mon,  7 Dec 2026 23:04:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB312606A31D;
+	Mon,  7 Dec 2026 23:15:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWCPj6C4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEDD31F00936;
-	Mon,  7 Dec 2026 23:04:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FN4gUNuj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 058011F00936;
+	Mon,  7 Dec 2026 23:15:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796684687;
-	bh=nlie1TPJVaavxGZEckwnvQOx5jkJTyGfFvEqz9wbOZU=;
+	s=k20260515; t=1796685302;
+	bh=mqr8KYbXXi/m1tzZANFq4xuJxq3jkvPBeSnI83MbHrs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WWCPj6C4TXC4/SKgcZ9HOFJ+fQUzvIn4m3b0XmlfE3Lg682i8Al9CuiDE386BVFYv
-	 tRRfdo8XFAXRoLzXtOSAy0w1vM7b6GfVxb3Qg4E6S0KB3eJWQDIgvGlg9xzU2MIjJA
-	 DDN+7LEZ1yKcRGvoUKt/XlwJh4MLnpPgqPOxp26/EJPw3+OLpc/eHc8yVoOQnV8L6B
-	 KTbcXH7ywbYTg4liqVFpjItPYSzUEzPKLlUwpSxMHedihyt1zFv1+0THPyHBz2rp+y
-	 qzxe+KADkfhbIg0l02yF/cSNAFHH7WpD42DYUPMTfAHoh0yFkMu4/OQNbgZN8qUpmV
-	 fViXgFBfLYSSw==
-Message-ID: <sashiko-outbox-255351@kernel.org>
+	b=FN4gUNuj9mZi3xNAc5UvtZSdUFPWPKC0gwjfe3KvqX1IRMm7duZ/VNfgBsGTWNrq1
+	 IajIXunzC33nf1sIU0My9NLgW4cQ3fLTM8x+ufyOLGnUqkdv/G+jUv8Yzn616TSykK
+	 3wnUYLqq0Zdp5VwmRoM+lK5u17FDibxh8Fm6D9ijZqef43VFwtMv5PJlguUigCkcOZ
+	 gJJgBS/BS2yMO1yhE11X23rklhIQh/C8D5XdUVUpLQRHQJpsm5RSInWLv1w+dDaM++
+	 i6OHNtakEkwPsiQRaZejdupjZ0BSXrNgaG7pf8sYPAoFRBlqKRSdDWobqcFaKoAs3i
+	 7vWzHYTZjG0lA==
+Message-ID: <sashiko-outbox-255368@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 05/12] net: bpf_nic: Register the struct_ops
+Subject: Re: [PATCH RFC v2 10/21] lsm: add security_bprm_revalidate_files()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261207205900.4033348-6-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
- <20261207205900.4033348-6-alexei.starovoitov@gmail.com>
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
+ Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
+ Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
+In-Reply-To: <20261207-work-exec-update_lock-v2-10-74de97910ece@kernel.org>
+References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
+ <20261207-work-exec-update_lock-v2-10-74de97910ece@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 23:04:47 +0000
+Date: Mon, 07 Dec 2026 23:15:01 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,129 +63,44 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] net: bpf_nic: synchronous resets and ops hold global
-  update_mutex up to 130s
-- [Medium] net: bpf_nic: bpf_nic_reg_ok() omits access size from BAR 0
-  bounds check
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] exec: alloc_bprm() comment omits
+  security_bprm_revalidate_files()
 --
 
-commit b6ae1b1c1173ae117613e899ff30473a7b8fceb3
-Author: Alexei Starovoitov <ast@kernel.org>
+commit e64c2db5f500b39a4e537b88645c94886902c1f0
+Author: Christian Brauner <brauner@kernel.org>
 
-net: bpf_nic: Register the struct_ops
+lsm: add security_bprm_revalidate_files()
 
-This commit registers the bpf_nic_ops struct_ops and its kfuncs for
-register access, DMA barriers, and sleeping, allowing a bpf_link to
-attach, update, and detach a BPF NIC driver on a PCI function.
+This commit adds the security_bprm_revalidate_files() LSM hook and calls
+it from begin_new_exec() after close_cloexec_files() and before
+exec_mmap() takes exec_update_lock, moving the task rename ahead of the
+new hook while keeping perf_event_comm() after perf_event_exec().
 
-> diff --git a/drivers/net/bpf_nic/struct_ops.c b/drivers/net/bpf_nic/struc=
-t_ops.c
-> new file mode 100644
-> index 0000000000000..c8cbe91b5f9ee
-> --- /dev/null
-> +++ b/drivers/net/bpf_nic/struct_ops.c
-> @@ -0,0 +1,331 @@
+> diff --git a/fs/exec.c b/fs/exec.c
+> index 87b78fce609de..29c81c39bc3eb 100644
+> --- a/fs/exec.c
+> +++ b/fs/exec.c
 
 [ ... ]
 
-> +static bool bpf_nic_reg_ok(struct bpf_nic *nic, u32 offset, u32 size)
-> +{
-> +	return IS_ALIGNED(offset, size) &&
-> +	       offset < pci_resource_len(nic->pdev, 0) &&
-> +	       !pci_channel_offline(nic->pdev);
-> +}
-
-[Severity: Medium]
-Can bpf_nic_write64() write 4 bytes past the end of BAR 0 here?
-
-bpf_nic_reg_ok() checks offset < pci_resource_len(nic->pdev, 0) without
-accounting for size.  PCI Enhanced Allocation (pci_ea_read()) allows fixed
-BAR 0 resources with 4-byte granularity, so a length of 8*k + 4 lets
-offset =3D len - 4 pass both IS_ALIGNED(offset, 8) and offset < len.
-
-If BAR 0 starts 4-byte aligned and ends on a page boundary, the 8-byte
-writeq() straddles into the unmapped VM_IOREMAP guard page and triggers a
-kernel page fault.  Checking (u64)offset + size <=3D pci_resource_len(...)
-would bound the full access and avoid u32 wraparound.
+> @@ -1217,11 +1219,52 @@ int begin_new_exec(struct linux_binprm * bprm)
 
 [ ... ]
 
-> +static int bpf_nic_reg(void *kdata, struct bpf_link *link)
-> +{
-> +	struct device *dev =3D bpf_nic_get_device(kdata);
-> +	int err =3D -EBUSY;
-> +
-> +	if (!dev)
-> +		return -ENODEV;
-> +
-> +	if (!dev_get_drvdata(dev))
-> +		err =3D bpf_nic_attach(to_pci_dev(dev), kdata, link);
-> +	bpf_nic_put_device(dev);
-> +	return err;
-> +}
-> +
-> +static int bpf_nic_update(void *kdata, void *old_kdata, struct bpf_link =
-*link)
-> +{
-> +	struct device *dev =3D bpf_nic_get_device(kdata);
-> +	struct bpf_nic *nic;
-> +	int err =3D -ENODEV;
-> +
-> +	if (!dev)
-> +		return err;
-> +
-> +	nic =3D dev_get_drvdata(dev);
-> +	if (nic && nic->link =3D=3D link) {
-> +		err =3D bpf_nic_replace(nic, kdata);
-> +		if (err) {
-> +			/*
-> +			 * Go back to the old driver. bpf_nic_work() starts it,
-> +			 * since update_mutex is held here.
-> +			 */
-> +			bpf_nic_halt(nic);
-> +			nic->ops =3D old_kdata;
-> +		}
-> +	}
-> +	bpf_nic_put_device(dev);
-> +	return err;
-> +}
-> +
-> +static void bpf_nic_unreg(void *kdata, struct bpf_link *link)
-> +{
-> +	struct device *dev =3D bpf_nic_get_device(kdata);
-> +	struct bpf_nic *nic;
-> +
-> +	/* The link outlives an unbind of the device */
-> +	if (!dev)
-> +		return;
-> +
-> +	nic =3D dev_get_drvdata(dev);
-> +	if (nic && nic->link =3D=3D link && nic->ops =3D=3D kdata)
-> +		bpf_nic_detach(nic);
-> +	bpf_nic_put_device(dev);
-> +}
+> +	/* Let LSMs revoke inherited files the new creds may not use. */
+> +	security_bprm_revalidate_files(bprm);
 
-[Severity: Medium]
-Can running synchronous resets and driver ops here hold the global
-struct_ops update_mutex long enough to stall unrelated callers and trip
-the 120-second hung-task detector?
+[Severity: Low]
+Should the AT_EXECVE_CHECK comment in alloc_bprm() also list
+security_bprm_revalidate_files()?
 
-bpf_struct_ops holds the global update_mutex across reg(), update(), and
-unreg().  While bpf_nic_attach(), bpf_nic_replace(), or bpf_nic_detach()
-runs PCI resets and sleepable ops, other struct_ops link operations and
-read-only link info queries (BPF_OBJ_GET_INFO_BY_FD, fdinfo) block.
-
-When the netdev is up and the new driver fails in configure() during
-bpf_nic_update(), the synchronous path runs old->close(), old->remove(),
-new->probe() (70s), new->open(), new->configure(), bpf_nic_open()'s
-cleanup new->close(), and bpf_nic_halt()'s new->remove() (10s each).
-
-That totals 130s of op timeouts alone, plus PCI reset, synchronize_net(),
-and per-op fsleep() overshoot, exceeding the 120-second hung-task limit
-that BPF_NIC_PROBE_TIMEOUT and BPF_NIC_OP_TIMEOUT are sized to stay under.
+That comment enumerates the security_bprm_*() hooks that are not called
+under AT_EXECVE_CHECK, and security_bprm_revalidate_files() is skipped
+along with them since bprm_execve() returns before exec_binprm().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207205900.4033=
-348-1-alexei.starovoitov@gmail.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
+update_lock-v2-0-74de97910ece@kernel.org?part=3D10
