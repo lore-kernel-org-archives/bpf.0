@@ -1,87 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646580;
-	b=5bUaU5EuCo3QdFI1hNV16wPTeE/d4QJld9YBzIDGsz8foNP7LYnG5z73T2MFZWziSp5D
-	 a8u+DGTd6gPIg38Y9O+0a2OqEKllXG9u2IeLtTF+2urqGArthruR7y7JPsC57pcWIjLfc
-	 4Lsia3ZkxvPyYdZ79o6UDCieJ5fCoRd5mdpHgNVCYAGs2CJ9tDjMDE+mY4JvCdE9OAWr0
-	 ZSm/ogQ5oVmBgHOqXmUx0dRamz/jfzpIFACEhm0tyaFweu6BvYg7AjRGn4UCoOhFIG2sw
-	 MK9+71u2MHleIcVpMdxc1CxPPeG2Vk6EvWyvhbsFZ+VT1xsEsxUUQc5zTFk6gONsj5Q==
+	t=1796646636;
+	b=goJngNS019fVpGfhup03X1PrpcB6JqTAsdZEaiKP+WEjg37ndocz6lOv6iGPBoFZxObG
+	 9W+5ocJvsrC9EqkpmfGijb6EBRifQaDulWeHW7bKz1p7ZUS4ifWnstUhQEHUE+uGoYgqC
+	 Rtc398ZWGpouTm10cRzY7p66pAGH6GztyMcRqzsO0k3ObWzt5OoRzNh6p9Tc+lE88OW6a
+	 d3QPjPOGuYBR8I8Mk7JV7VyRpS0Q0YYipphyhzduAoQ7SfMm9HQb3xpTeGkrjMQoXz9dz
+	 ryNw/TvoSGfwgVgfl+1isEmiKEirfNnNj3QHk79My1mVPAlEZls7mMQXSFDRCgAEcUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646580;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3XbdkZN6GXDSxszx5uf8rSohtVn8+q5AGcsmjh9tnhY=;
-	b=sQaPr7r/zb7scb+KNcUTpm2agH6DjeaxMvaV9GrU25YLbQIljAn6dy0O0iiqH3Scun4o
-	 Krn5yAmMkG6c6jRJAWtnpc10NQ7DxOM67Z9Z/+v+3EJOykC3gvy66XDr1I7dLQvSNxheN
-	 4Z5uf9pRVQmV4NlXfTdttjJYO5qHi4EFGU94ofQM9+WKKe/lOj+ex9ZjXs1DDzsxoPsa7
-	 kwn6GoBzNF9REQPP3Vj5Y/61O1hyQwHRzamivq83uBB79QyRLrAfa8GhkuaRkIKMjbIIl
-	 uhN0PM4ad7p8QF9JJuvjuNnAQxpHu2aCWPwBTxhn2zkDZPXNBHR8kX8E/eCaxLz2knw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646636;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=p5DMER7n/2h6I6/5zINYqsq3iLw/15HT1lmTMajNZJc=;
+	b=W/F8noA/9oJREwmCT7Oq7/H/XFoDORueuLW2USwgmLVgU6u4mEcu/mQmn9j04YHNETK5
+	 XH5sT6H//OAIAb/yzyWOZiAnGAJY7nEp/xfF8wprG9w8xirTtAQcWfYGx6vEJ/SU9i76z
+	 MK/dzdX6PZYM3M7DaOTqRjNMtcK6pJGoCI4uzvHhNPuaXXTyMR09PyKk3pyODMgMyFAyw
+	 iJ1MQghNaLAapv93wmMUnPNX9qu8Z/WZPq3GIDuaRYxpE6280Elb5PWWgALDBKBZRunQL
+	 KnYNsxUugrsx74twsgcsUMfjXJG8c04cmw+ILnZZ3HG5GOR2TrHmXLvoLmucKkKqP3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bS8t0ssE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=P0FhAQuv;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kC4iN2bs;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C83606A31D;
-	Mon,  7 Dec 2026 12:29:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83D1606A32F
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 12:30:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A83D1606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bS8t0ssE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E71171F0093B;
-	Mon,  7 Dec 2026 12:29:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646579;
-	bh=3XbdkZN6GXDSxszx5uf8rSohtVn8+q5AGcsmjh9tnhY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bS8t0ssE520aQO1bartwtPofv6cR+tJKHcyKNkocz77zUFmLpyMiRFjwGPK1Lu9pm
-	 Vi7HtpcNEBRELPh3RFYyeLf4BebwAp2/+LqhSXwD0UHZzhfCGVRxPtfMwANydCZual
-	 La4qp+uob9FfYP35ClGf6Tw97+1uEUsQFUXtN/M85VGBuP/7ISfIhPBNe+I3AWuQer
-	 N+/j1cKigmz+qNHJ2UDOvmgvc23l4paDOCAh7+Ynf5T9aLdIxGDms6NA+UQtEk4O05
-	 1+hQ7uNFpvs864Rfe/7ONhRCG5ilSK6dksJrTu3QRlu+zYH2cfCnVYS3JQeApT7YeN
-	 gRbvAU4YtjEhw==
-Message-ID: <sashiko-outbox-254017@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 25/29] security: Mediate run creation and entry
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-26-jarkko@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-26-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=P0FhAQuv;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kC4iN2bs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796646634;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=p5DMER7n/2h6I6/5zINYqsq3iLw/15HT1lmTMajNZJc=;
+	b=P0FhAQuvVXCXzZT8C0r49CMlKxqkN8rua1q1JdcmCmpBGta7SZZN9ytRrboD6LUgzZossj
+	TJ62vXDryu5Is7b3KGE1eSpaDTIAukCdFFjCz6/SpoRRg/lxUpvWbHLnyU5XndHpyl/inU
+	lFKPv9+0uve5boO6Cjb8VI01q5rbbsM=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-319-8NTRbbV9Me-t8k6D9ADG_w-1; Mon, 7 Dec 2026 12:30:32 +0000
+X-MC-Unique: 8NTRbbV9Me-t8k6D9ADG_w-1
+X-Mimecast-MFC-AGG-ID: 8NTRbbV9Me-t8k6D9ADG_w_1796646631
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bba856092dso24199015e9.1
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 04:30:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796646631; x=1797251431; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p5DMER7n/2h6I6/5zINYqsq3iLw/15HT1lmTMajNZJc=;
+        b=kC4iN2bsA91zp1xb/IPFZsr6y5WSUhlYTzLIaUwTYnciFT2mAGdFuvwnQJDX0M2ske
+         AJasC5JEpr+1JkAzjo7Sy5eDq6nIsyb2sTm7cGP+rpQMixADpSI8/e7m3K2i2AXd2p22
+         0KjM/SKCyAuE8CuEfhzP+sdZUtQK79tBcCbksOJyN5nrRWeYGhxmhUGGIEaczxFEhA+A
+         xEF+CMKZt64rHJfb/vy7BagpvNlHoPEP9js+Ob6xJIGJmOJJAj1DeAieRzMk78OXwD1v
+         akoQOiA8kcSzDTAXC5fXGkasMXSddtw7uJTEWm/EEr2xTduXWDFZ7pcVXZuNaX+56Bc9
+         kKcQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796646631; x=1797251431;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=p5DMER7n/2h6I6/5zINYqsq3iLw/15HT1lmTMajNZJc=;
+        b=MsYkaBNStaR4XG5g/1AMjy03RCTIVcqy+Z5qeU3w9VN64Ohtba43/vtJywmsLGa8eX
+         /ciZI2ysC2b9B4FrYAGA8wBUztsbz40Xs7bFN1pCZuzEZ0go+cF/YX7DUlIuE9oo3bFV
+         8B6UXr1FTb2ry3H2y37LDedUiJXYCWVV/GyHmLIx3deHHQ8a5guwdsgDXDOc0eEFSksI
+         FUReHsBuxF53tl446CjpwSec3nz5FtdVlTp/ttDBa9x4DItOK89AHugxb/1hoMVomkKX
+         FbHQ10z2zsArBcf7BgXUu4EC3RPjEZrGStTSQWnCK1ZZ5B3jC2+/Xn+IVtD0RI3qDh0L
+         kEZA==
+X-Forwarded-Encrypted: i=1; AL+hErFTI9yreHmC5JUJq65bzyQfg4uV422wd8cUUiab4HcK5OpA4KNZO5zxEcKloJ5evOgqzt8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8WFFwnAeSyXKw9GV4JhlzdaYfTWVTiCzwuSZmjXyxHEXR9xZd
+	lzsI7ybPWqlNHycPhcMreAHcPk98oMHbn7bGid9IIzfd8ukXtfgR/Wpi1rR01KDIS6GdTc2HAd1
+	rPX18IHONvS8cysKLb99h0biU/hkMQpvK5dtdbAbW6i17B1+538rDfg==
+X-Gm-Gg: AZFdTZcS5YvitEyYCKbWf3w1/Snw6P7GSju4oe7ssbml/W9Jdn2HYoMPtXhAPAp4JFL
+	7kPlAyus6BV/AD3sUQPHMV+xxFFV3VMYTzqSsPHHuLokUpdSLObIu4PYc8WewlW1yyfjF4f9y6u
+	RFwOiLXQgomJOq68pUCztaBwagC5YBfKQeG6929XdIkdY07nKsq+fDI0paWHlrCSvnlC48voe6D
+	BG9avFGG8kZhZbUN+v4r8K24dnU7nuH+I7j4eXewsUs7pCXeChQCgT1liP5nznEeEfhT3Q8mVAg
+	demmUY1W7elvJFT9kGsBoNAXAgtwchWcMSjsxrRoYXpvWzNyS9wadeAT9KDECn61n4p5vZVGoGN
+	+RpZtlZ944bJZsUiJUa0RsrScoGIGnSf0ZQmbtnv75nFJ+dsrnoNc+8V2IzH9fwcsKtg8FZbCbN
+	qYEA==
+X-Received: by 2002:a05:600c:6298:b0:4a2:191f:7cbd with SMTP id 5b1f17b1804b1-4bbeb8776a6mr196619615e9.11.1796646631034;
+        Mon, 07 Dec 2026 04:30:31 -0800 (PST)
+X-Received: by 2002:a05:600c:6298:b0:4a2:191f:7cbd with SMTP id 5b1f17b1804b1-4bbeb8776a6mr196618755e9.11.1796646630492;
+        Mon, 07 Dec 2026 04:30:30 -0800 (PST)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.134.236])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf168fc52sm87066535e9.0.2026.12.07.04.30.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 04:30:30 -0800 (PST)
+Message-ID: <6c37d10c13281d6d2bee7480500ebb54d7e14389.camel@redhat.com>
+Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
+ BPF kfuncs
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: Nam Cao <namcao@linutronix.de>, Alexei Starovoitov
+	 <alexei.starovoitov@gmail.com>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org, Steven Rostedt
+	 <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Wen Yang <wen.yang@linux.dev>, Tobias Schaffner
+	 <tobias.schaffner@siemens.com>, Viktor Malik <vmalik@redhat.com>, Peter
+ Zijlstra <peterz@infradead.org>, John Ogness <john.ogness@linutronix.de>
+Date: Mon, 07 Dec 2026 13:30:27 +0100
+In-Reply-To: <875wx6yyz2.fsf@yellow.woof>
+References: <20261126130004.127155-1-gmonaco@redhat.com>
+	 <20261126130004.127155-6-gmonaco@redhat.com>
+	 <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com>
+	 <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
+	 <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
+	 <08aa4bd5bbe71cd546f17fa9240154d7de32966f.camel@redhat.com>
+	 <DN9PPGBRV63F.21DUTL1IQVKIV@gmail.com>
+	 <7d3ff99e29991dadc6630acfb2dfef867334c66d.camel@redhat.com>
+	 <875wx6yyz2.fsf@yellow.woof>
+Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
+ keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
+ 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
+ Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
+ Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
+ cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
+ T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
+ eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
+ 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:29:36 +0000
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -90,158 +142,88 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] security: struct run is private to kernel/runfd.c and opaque
-  to LSMs
-- [Medium] security: missing runfd_free LSM teardown hook paired with
-  runfd_alloc
-- [Medium] security: missing LSM mediation in runfd_get_nsfd() and
-  fsconfig_set_run()
-- [Low] runfd: redundant runfd_free() split from runfd_put() in
-  runfd_create()
---
+On Sun, 2026-12-06 at 20:45 +0100, Nam Cao wrote:
+> Gabriele Monaco <gmonaco@redhat.com> writes:
+> > On Tue, 2026-12-01 at 21:25 +0000, Alexei Starovoitov wrote:
+> > > Porbably no need for copies.
+> > > If your names are in rodata than __str suffix on kfunc args will do. =
+Like:
+> > >=20
+> > > =C2=A0 void bpf_rv_da_event(const char *mon__str, const int *id__null=
+able,
+> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 const char =
+*state__str, const char *event__str,
+> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 const char =
+*next_state__str);
+>=20
+> This function signature works fine for DA monitor, and somewhat fits the
+> LTL monitors. But I fear it will be inadequate for future monitor types.
 
-commit 81c81d6eb738c8f0930f04b877c7202650dfc5ac
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+That's right, and it actually doesn't fit LTL completely, since it assumes
+state__str to be a constant string (the verifier would scream otherwise), w=
+hile
+LTL builds up the state based on the states bitmap.
 
-security: Mediate run creation and entry
+I need to experiment a bit the various possibilities, what you suggest late=
+r
+(using a struct to embed relevant data) is still on the table.
 
-This commit adds the runfd_alloc and runfd_clone LSM hooks to mediate
-run creation in runfd_create() and process spawning into a run in
-runfd_prepare_fork(), and registers them for BPF LSM programs.
+Though I'm starting to think trying to fit all monitor types in the same kf=
+unc
+is adding unnecessary complexity.
+If all monitors can have a tracepoint printed out as "from x event -> to" (=
+or
+whatever more general for "event"), we can use the same generic tracepoint =
+but
+the kfunc calling it can be different (e.g. using const where possible).
 
-> diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-> index 8ab37fead9063..7382031c59960 100644
-> --- a/include/linux/lsm_hook_defs.h
-> +++ b/include/linux/lsm_hook_defs.h
-> @@ -481,3 +481,8 @@ LSM_HOOK(int, 0, bdev_alloc_security, struct block_de=
-vice *bdev)
->  LSM_HOOK(void, LSM_RET_VOID, bdev_free_security, struct block_device *bd=
-ev)
->  LSM_HOOK(int, 0, bdev_setintegrity, struct block_device *bdev,
->  	 enum lsm_integrity_type type, const void *value, size_t size)
-> +
-> +#ifdef CONFIG_RUNFD
-> +LSM_HOOK(int, 0, runfd_alloc, struct run *run, unsigned int flags)
-> +LSM_HOOK(int, 0, runfd_clone, struct run *run)
-> +#endif /* CONFIG_RUNFD */
+What other types of model not fitting this pattern do you have in mind?
+Sticking to a generic printk-like stuff just to share the same kfuncs/trace=
+point
+keeping in mind, one day, some monitor may be different enough to need this
+generality isn't convincing me much.
 
-[Severity: Medium]
-Should struct run or read-only accessors for it be exposed in a public
-header such as include/linux/runfd.h?
+I'd rather really have per-class generic tracepoints and let them do what's=
+ best
+for their class. Tools can easily adapt to that.
 
-struct run is currently private to kernel/runfd.c with no LSM security
-blob, and include/linux/security.h only forward-declares it.  In-kernel
-LSMs therefore receive an opaque pointer and cannot inspect the run's
-namespaces, flags, or state, limiting these hooks to BPF LSM programs.
+>=20
+> I am not sure how to write a kfunc, but perhaps something along the
+> lines of
+>=20
+> void bpf_rv_da_event(const char *mon_type__str, const char *mon__str,
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 const int *id__nullable, u=
+nion rv_data *data)
+>=20
+> mon_type__str determines the data format in *data, and for DA monitors
+> *data has (state, event, next_state).
 
-[ ... ]
+The verifier is going to need to know about the size of data (one more
+argument), then on the kernel side we'd probably need to copy away from dat=
+a to
+avoid concurrent changes.
 
-> diff --git a/kernel/runfd.c b/kernel/runfd.c
-> index 6758bf7ce2804..fa36995687be1 100644
-> --- a/kernel/runfd.c
-> +++ b/kernel/runfd.c
-> @@ -98,11 +98,8 @@ struct run {
->  	enum runfd_state	state;
->  };
-> =20
-> -static void runfd_put(struct run *c)
-> +static void runfd_free(struct run *c)
->  {
-> -	if (!c || !refcount_dec_and_test(&c->usage))
-> -		return;
-> -
->  	if (c->ns)
->  		put_nsproxy(c->ns);
->  	if (c->init_pid)
-> @@ -114,6 +111,14 @@ static void runfd_put(struct run *c)
->  	kfree(c);
->  }
-> =20
-> +static void runfd_put(struct run *c)
-> +{
-> +	if (!c || !refcount_dec_and_test(&c->usage))
-> +		return;
-> +
-> +	runfd_free(c);
-> +}
+That's another option that probably would fit better LTL, though we'd need =
+to
+define a struct type and stick to it.
 
-[Severity: Medium]
-Is a paired runfd_free LSM hook needed here when a run is torn down?
+I also thought about passing the string definitions as a RO map and have th=
+e
+kernel do all the formatting. So we'd pass the bitmaps (or states ids for D=
+A)
+and string arrays and let the kernel handle it.
 
-Because struct run has no security blob or BPF local storage, a BPF LSM
-policy that tracks per-run state in a map from runfd_alloc to enforce
-decisions in runfd_clone gets no notification when runfd_put() frees the
-run (including if anon_inode_getfd() fails in sys_runfd()).
+This would have different kfuncs per class but could share the tracepoints.
 
-That leaks map entries and causes stale policy aliasing when the slab
-reuses the freed struct run address, similar to the gap addressed for
-namespaces in commit "security: Call namespace_free hook without a
-security blob".
+The error tracepoints are still fundamentally different though, so we may n=
+eed
+to have separate tracepoints per class anyway.
 
-[ ... ]
-
-> @@ -625,10 +630,14 @@ static struct run *runfd_create(unsigned int flags)
->  	c->ns =3D ns;
->  	nsproxy_ns_active_get(ns);
-> =20
-> +	ret =3D security_runfd_alloc(c, flags);
-> +	if (ret < 0)
-> +		goto err_free;
-> +
->  	return c;
-> =20
-> -err_put:
-> -	runfd_put(c);
-> +err_free:
-> +	runfd_free(c);
->  	return ERR_PTR(ret);
->  }
-
-[Severity: Low]
-Why is runfd_free() split out of runfd_put() for runfd_create()'s error
-paths?
-
-runfd_create() sets c->usage to 1 before any error path, and runfd_put()
-only decrements it to zero and calls runfd_free().  Without a
-security_runfd_free() call in runfd_put() to skip on failure, the split
-has no behavioral effect and is not mentioned in the commit message.
-
-[ ... ]
-
-> @@ -820,6 +829,10 @@ int runfd_prepare_fork(struct kernel_clone_args *arg=
-s)
->  	if (ret)
->  		goto err_forking;
-> =20
-> +	ret =3D security_runfd_clone(run);
-> +	if (ret)
-> +		goto err_forking;
-> +
->  	args->run_file =3D no_free_ptr(file);
->  	args->nsproxy =3D run->ns;
->  	args->user_ns =3D run->user_ns;
-
-[Severity: Medium]
-Can a caller denied by security_runfd_clone() bypass it via
-ioctl(RUNFD_GET_NSFD) and setns()?
-
-runfd_get_nsfd() returns nsfs descriptors for the run's namespaces via
-open_namespace() without calling any runfd hook or
-security_namespace_use().  A caller with CAP_SYS_ADMIN in run->user_ns
-can extract them and enter the run via setns() or alter ID maps.
-
-Similarly, fsconfig_set_run() binds an fs_context to the run's
-namespaces (and via fc->ops->set_ns() to proc's pid_ns or mqueue's
-ipc_ns) without calling security_namespace_use() or a runfd hook.
-
-move_mount_mntns() also attaches or clones mounts into a foreign mount
-namespace without calling security_namespace_use(), bypassing Landlock
-LANDLOCK_PERMISSION_NAMESPACE_USE policies that do not handle
-filesystem access rights.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D25
+What do you think?
+Thanks,
+Gabriele
