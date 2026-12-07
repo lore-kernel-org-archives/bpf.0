@@ -1,86 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796645631;
-	b=YSQoZ8ctCb+1Pv9HyF9DG0LilPXEu9M/Pl3VrLNDYCMbE6XLumtn1JqoKbtn+tbnG+Ol
-	 E1ggrkS5dF93VcEyV0eQaTCGIq8p4dquCZ0668c83CC94uUbdq4FUkBG5z+gvwYy+EzLj
-	 0A0HTEJOZuYKxEWUVlNJRXZ1QtO3iWMs177eYwHBrX77s3G53Fc6Ya1lVE5tU1Smn+ZLl
-	 ROByWP47KspPbq4ltzygOAZ8L5Tb1n/KZ9TXNnbGf6hQ8GeBKnfEeg5ke6fwjHc3F6LZz
-	 2j6Ru5KtaZ87HDljcj+w5pyeljkGHx+9ilirXHfjZ4051OfiATtxap4eToT/4ismFaA==
+	t=1796645834;
+	b=TZEUuGkxerQtVyZ3IHDGq3/zwlRnucNM8HBdEIb/cM7FUv+X3CY0nibaz2h/Zu5hIhO/
+	 RF2ea7Lag+Cz1Za5gC4sNhjI8aLw0DPr63jt2/3vgWK2BasV5qYIQh2h9Kq/2hXS9cXhC
+	 QEpgQRYeWU/9r1NWWazhkGTxbD2X0OMgMnIMEjlqS2Jh8f1sDlJl+f6nQC1Y1RIqbnVA4
+	 ONXLqa8Gh0AT/c8nkrFirKdW7CzORs/5j+Vdmnng9XNGmzcDRpjy07tuIMUWoHm1aimqO
+	 mUNelUlM3p0/4i/pyTIgZpbXrL/RNaeATc3fEUl7dFTMeACOeCZz1VZU5Q09Uj7xeOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796645631;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=5J0+1MEB+vLtCj/kAXdWZIzCAVLGs00640frMHET5GY=;
-	b=xsHn/qfXb9LP6Ccd17rfqIuaW4hRtRkiASFibCcIt311losgSGnZ895o3C6XFJ7tz1Dv
-	 Q1HSYU4DgQ+PTrvypCAMUm3XsmagFV5687TGCbcTRRg99ZVKpQ1TA1A0UPNvvR5fCJlql
-	 35trgfd1nZ3QrTVJSaeDBKvMJNH2Ey3HXb+T6zCRJVRKuVBI11950eFRfsVPPRvE0faBl
-	 DVwhenOnp/cskrV7NApfdTMUFmBnI/sy5FM8V8fgno/lzl0BmU887R1wW+LfxqWdv8JfA
-	 2dK95hwsb/KyxiTWTNEPoBexbWJ083TDUV8rz6y6tKlfey7hRb3H7pD+05lujk4xpjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645834;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=0GI9q2IXOvvlK6yg0nLthmJNUYXzoily0StApSoUp40=;
+	b=2EIp1caWzsO+2OQi3raefpAO//vvIc6c1L5PjlN8ZYp9OP/Q3GvBdb0tmuTPvUhvnFnw
+	 vcGe1+nEO/vu3BHBNkz8z2ejDIWWJzm23Y/gOnJBsYmn7/3HwB6oSwZ5ftXwAdpI2jRkn
+	 sF1tuPSd+RFlex2/FEEVKXQ42Xb2JCq4PICbwt3cOMa01O5jgPeBYjlpJulMnTC4Aigze
+	 9vAOACUz4x/YLHqeyVTBPqXYwJdejtD2KZ2ITxA+YrBheoeHlGid87xApn8MZ2ddbWNmI
+	 V8Pe9i/oSk56NcbuIPDBBZX7m7IqKEN7NQDU4BujLvgpUjSETI1JbSshg4UmQpAa1vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="NKw/MlIZ";
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.112
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D68F3606A31F
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 12:13:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D68F3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=NKw/MlIZ
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso3059868f8f.2
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 04:13:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796645629; x=1797250429; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5J0+1MEB+vLtCj/kAXdWZIzCAVLGs00640frMHET5GY=;
-        b=NKw/MlIZpJacZmlBDXiFJkR5baBWZV+/xeYDoh2T8bNqXz0GcOvJsztOGmN2MeoteI
-         3InzMVe13Oml6G28XWmlAXVtXmCaXoqJDOZHW+YCw0i/nFd0Yx7qn8csXGwxmxL35ypy
-         pcihJtDtvsgvuya51lQdltW/ksTo0nT8wF8dCNtye9GL+j1bDWfd4PObrA0D2MsX57o+
-         zMVXVMk2DjWdG7Y3ZhesJNHu5QCZxV7JWwYoLPbyfEDl2wTRl2XsUBEbZiMdtrFuHRuD
-         C7e6LUn6mOUhsw6W0D3W3pRx2OKKRtkhAAGU43fnlXKbFGu+zPqeWoh0u3L5JBjcgm9X
-         jluw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796645629; x=1797250429;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5J0+1MEB+vLtCj/kAXdWZIzCAVLGs00640frMHET5GY=;
-        b=KUZNjmskHYvMSPqNRlybk50fXBgqe2eYHBCUfuMCe55lfCQdlY1qcqlObIu3gbrUYB
-         S6NtEk633SC+nK5oYEbaeOyt+joL8o30ns+EtuMfjnSJHMCQFIFAvb/efCJIVccQz6Sw
-         6AWrScPltz/eAHTbNNsuL39URQtc3F2Rm2Ar7S4vJoF1XtDZw6m1F7A2ngAraYrajlXJ
-         bgO7TCxQ/vVkWpvsXNC60o8BOTYwvae8tiq/TidWbFHOSdS8ST6C7vpS0FJt39dLH9Oa
-         KLJ/6C+Vn/TMo+LyfxJWVeQEKHP9/3bLZ7Cit8nUCGs3YGc2qZlyo93KaeyjYEUQNvyc
-         PdVQ==
-X-Gm-Message-State: APuU4Z+dNIIrwxetaKk/JGvXJxAD4UDZeHPe1Dv4MV3Z8OnHSvgz92u+
-	x9ZHiPFQBFna5ubRD1TgDHKx2f2cfeFmvkCmft3JODaYRcHOPZ/eZNRYdTTyOifSoVY=
-X-Gm-Gg: AZFdTZdXczszubQ5ClJncQPpOyvtM1lefUP/UIvj8nctWKV1ChzYCGJx1bBQiK9eqxG
-	KzBCroOzkUw5B2YMQfVZDso+y+FKEQtQzcwryPA0SZuvGo/eG8Mc7RlgFJb5+E6tWCQY98MYyYe
-	9EFmYEhCEMxVCzn8/GkSegPDbc3R165WDy9bX82kmp5u7RSl/rQsWCjICMTgrwT3yC1VunUbSvk
-	Fo+587lLf+EGeFO2pMpWcqlRMxgVMWTgbreOupJ+NwaUDlSfRnV3zYqKHF395dZDONVWL9LAvkP
-	pnCKpZpKcdglp4EsNkKIWqnRssayWzCzgAjGqiZIpkcv/7RiObomiO7uNeX8ep/SDNYQf0WLOd7
-	C9Gf1DQvGHuqVmkCvLUk/Vh4/02ZoFdUBktQPBruLwtXzKNCC/Td0/AyuLw38ceihDiNg2OTZYg
-	q5Pqgyv3lprtjbF5W6qQO3/0JC4kyTYdCTOEfmyRHJQOuBel3P+P7+y59TOxU7NdMytidcJOd4g
-	DweyJ0ruk6rGdIZMlX2qCmBQYF0gsZzMffeFFWAl/Ci//KKm/tQBrB6OI+Q0rS+4lBxDDmOy0r0
-	Sr8e9BnJgXdtAi+Itor4Ws2f++07WLfS/MBwRXL78u9xhtpiSFOEGbNUDL5zo7Vt
-X-Received: by 2002:a05:600c:37cd:b0:4b6:267a:dd6e with SMTP id 5b1f17b1804b1-4bbeb8eca86mr206030135e9.28.1796645629288;
-        Mon, 07 Dec 2026 04:13:49 -0800 (PST)
-Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f363b8sm23757094f8f.22.2026.12.07.04.13.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 04:13:48 -0800 (PST)
-Message-ID: <9692cd76-c689-49f0-b2ca-b86bb89d0320@suse.com>
-Date: Mon, 7 Dec 2026 13:13:47 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C490606A31D
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 12:17:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C490606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.177])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jjh0m4Sv5z1xrx
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 20:16:40 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.75])
+	by mail.maildlp.com (Postfix) with ESMTP id D12474059A
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 20:17:05 +0800 (CST)
+Received: from [10.67.111.192] (unknown [10.67.111.192])
+	by APP2 (Coremail) with UTF8SMTPA id Syh0CgA33tLBoxZrlK+ZAA--.60149S2;
+	Mon, 07 Dec 2026 20:17:05 +0800 (CST)
+Message-ID: <7411ac36-f3e2-4f8c-a3f1-e03f1e1bc22f@huaweicloud.com>
+Date: Mon, 7 Dec 2026 20:17:05 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,77 +52,141 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf 2/2] bpf: Reject kprobe_multi links on coming modules
-To: Chris Mason <mason@kernel.org>
-Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, jolsa@kernel.org, song@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, rostedt@goodmis.org,
- mhiramat@kernel.org, mathieu.desnoyers@efficios.com, mjambigi@linux.ibm.com,
- linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261203202617.31741-1-mason@kernel.org>
- <20261203202617.31741-3-mason@kernel.org>
+Subject: Re: [PATCH bpf-next 3/6] arm64: patching: Add nosync helpers for
+ instruction copy and set
 Content-Language: en-US
-From: Petr Pavlu <petr.pavlu@suse.com>
-In-Reply-To: <20261203202617.31741-3-mason@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+References: <cover.1796545068.git.xukuohai@huawei.com>
+ <bbcaf7df94dcdd01625a78ad3038fbe8fc6bac65.1796545068.git.xukuohai@huawei.com>
+ <sashiko-outbox-252337@kernel.org>
+From: Xu Kuohai <xukuohai@huaweicloud.com>
+In-Reply-To: <sashiko-outbox-252337@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:Syh0CgA33tLBoxZrlK+ZAA--.60149S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxurykJFyfJF1UXw17WF4fGrg_yoWrWFWkpr
+	Za9r4rXw48ZrWjkw1UXa1UXr1xX39YqFW7Gw1kGF9a9rn8ZF97KFn3Kr109Fy5Cr13CayS
+	vF4qvr93WF15AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUglb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7
+	CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8C
+	rVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4
+	IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkE
+	bVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67
+	AF67kF1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI
+	42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMI
+	IF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVF
+	xhVjvjDU0xZFpf9x07UWHqcUUUUU=
+X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
 
-On 12/3/26 9:26 PM, Chris Mason wrote:
-> bpf_kprobe_multi_link_release() hits a use-after-free on struct module
-> if a probed module fails to load.
+On 12/6/2026 6:12 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] arm64: missing local ISB on task migration before
+>    kick_all_cpus_sync()
+> - [Low] arm64: __text_poke() duplicates flush_icache_range() and its
+>    KGDB check
+> --
 > 
-> get_modules_for_addrs() pins each probed module with try_module_get(),
-> which also succeeds in MODULE_STATE_COMING. But the error paths of
-> load_module() and do_init_module() free the module without checking
-> refcnt:
+> commit f0adbfc81bbc8b0254c57fd9e19c900c17d58113
+> Author: Xu Kuohai <xukuohai@huawei.com>
 > 
->     module load                         kprobe_multi link
->     ===========                         =================
->     complete_formation()
->       mod->state = MODULE_STATE_COMING
->                                         bpf_kprobe_multi_link_attach()
->                                           get_modules_for_addrs()
->                                             try_module_get()
->     do_init_module()
->       mod->init() fails
->       free_module()
->                                         bpf_kprobe_multi_link_release()
->                                           module_put()
->                                             /* use after free */
+> arm64: patching: Add nosync helpers for instruction copy and set
 > 
-> The fix used here is to pin a module only once it is live, as
-> btf_try_get_module() does.
+> This commit adds aarch64_insn_copy_nosync() and aarch64_insn_set_nosync()
+> so callers can defer cross-CPU instruction synchronization instead of
+> sending an IPI on every poke.
 > 
-> Fixes: e22061b2d309 ("bpf: Take module reference on kprobe_multi link")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> ---
->  kernel/trace/bpf_trace.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+>> diff --git a/arch/arm64/kernel/patching.c b/arch/arm64/kernel/patching.c
+>> index 09f019c6547a0..5e28476db046c 100644
+>> --- a/arch/arm64/kernel/patching.c
+>> +++ b/arch/arm64/kernel/patching.c
 > 
-> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-> index 7ad178c3d04db..dbe68a0805db9 100644
-> --- a/kernel/trace/bpf_trace.c
-> +++ b/kernel/trace/bpf_trace.c
-> @@ -2780,7 +2780,10 @@ static int get_modules_for_addrs(struct module ***mods, unsigned long *addrs, u3
->  				skip_add = true;
->  				break; /* scoped_guard */
->  			}
-> -			if (!try_module_get(mod))
-> +			/* A failed load frees the module despite references */
-> +			if (module_is_coming(mod))
-> +				err = -EBUSY;
-> +			else if (mod->state != MODULE_STATE_LIVE || !try_module_get(mod))
->  				err = -EINVAL;
->  		}
->  		if (skip_add)
+> [ ... ]
+> 
+>> @@ -126,7 +127,15 @@ static void *__text_poke(text_poke_f func, void *addr, void *src, size_t len)
+>>   	}
+>>   	raw_spin_unlock_irqrestore(&patch_lock, flags);
+>>   
+>> -	flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
+>> +	caches_clean_inval_pou((uintptr_t)addr, (uintptr_t)addr + len);
+>> +	/*
+>> +	 * IPI all online CPUs to force them to refetch the new instructions.
+>> +	 * KGDB uses IPIs to round-up the secondary CPUs during the patching
+>> +	 * operation, so we don't need extra IPIs here. See the comments in
+>> +	 * flush_icache_range() in arch/arm64/include/asm/cacheflush.h.
+>> +	 */
+>> +	if (sync && !in_dbg_master())
+>> +		kick_all_cpus_sync();
+>>   
+>>   	return addr;
+>>   }
+> 
+> [Severity: Low]
+> Can this call flush_icache_range() when sync is true and
+> caches_clean_inval_pou() otherwise, instead of duplicating
+> flush_icache_range() and its in_dbg_master() check here?
+> 
+> arch/arm64/include/asm/cacheflush.h already implements this exact
+> sequence in flush_icache_range().  Calling it directly keeps the KGDB
+> workaround in one place and avoids relying on a transitive include of
+> linux/kgdb.h in patching.c.
+>
 
-The checks added in both patches are mostly an open-coded implementation
-of strong_try_module_get(). I think a cleaner approach would be to
-export this function from the module loader and have the BPF code use
-it.
+Makes sense
 
--- 
-Thanks,
-Petr
+> [ ... ]
+> 
+>> +/**
+>> + * aarch64_insn_copy_nosync - Copy instructions into RX memory, no sync
+>> + * @dst: address to modify
+>> + * @src: source of the copy
+>> + * @len: length to copy
+>> + *
+>> + * Same as aarch64_insn_copy(), but does not IPI other CPUs to refetch
+>> + * the new instructions. The caller must do the synchronization before
+>> + * the text is executed.
+>> + */
+>> +noinstr void *aarch64_insn_copy_nosync(void *dst, void *src, size_t len)
+>> +{
+>> +	return __aarch64_insn_copy(dst, src, len, false);
+>> +}
+> 
+> [Severity: Medium]
+> Can a task that migrates between caches_clean_inval_pou() and
+> kick_all_cpus_sync() execute stale prefetched instructions on the new
+> CPU?
+> 
+> caches_clean_inval_pou() only executes isb on the local CPU.  If the
+> caller migrates to another CPU via a voluntary switch from a thread
+> sharing the same mm, switch_mm() is skipped and __switch_to() issues
+> dsb(ish) without an unconditional isb().
+> 
+> CPU0                              CPU1
+> aarch64_insn_copy_nosync()
+>    caches_clean_inval_pou()
+>      isb (CPU0 only)
+> ... task migrates to CPU1 ...
+>                                    __switch_to() (same mm, no isb)
+>                                    kick_all_cpus_sync()
+>                                      skips this_cpu (CPU1)
+>                                    execute new text  <-- stale prefetch
+> 
+> kick_all_cpus_sync() calls smp_call_function_many_cond(), which excludes
+> this_cpu, and sending the IPI does not guarantee a local isb() (for
+> example, GICv2 gic_ipi_send_mask() uses dmb(ishst) and writel_relaxed()).
+> 
+> Executing newly written text on CPU1, such as a reused BPF prog pack slot
+> that held AARCH64_BREAK_FAULT, can hit stale prefetched instructions and
+> cause unexpected BRK faults or corrupted execution.
+> 
+> The same preemptible window exists in __text_poke() when sync is true,
+> and aarch64_insn_set_nosync() shares this contract.  Using on_each_cpu()
+> to run a local isb(), and documenting that callers of the nosync helpers
+> must also synchronize the local CPU, would cover every online CPU.
+> 
+
+This bug exists before this series, will include a fix in v2.
+
