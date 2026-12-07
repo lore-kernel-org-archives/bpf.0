@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618504;
-	b=v4wyfmJ13NlrX5RXZRIM84NzsFthn1YTwNcGERwJQ0IgaxIXLoM4N1Rj+AWr6Ac/w/JF
-	 bFTMLUmf+sQdfrKu75LRgEV/N0/AKQDz1GYdz76zF6ZJhh9n6IgDpv5nOzBCKHBAXznu3
-	 vKw7l6T1Lm1xIprwrRostTPRgVP5GXERKQwyzH3QcN5bKKf7LdurE1Vv8je22llXEe0DI
-	 at86+diybgYontMkDahFOs8smcbnx20KwPdhSOIXYOIM9/gC2XyUcMST77vyNtPeIGKuE
-	 IOaO6Tw8PMNKIDZ99vlL2yaTknEds6GN1mJJeTd5g5bLsgV7D3KHpJnSU/NmAZfARrA==
+	t=1796618516;
+	b=QCuW83Vm3+kJ6/ex6hdzAyQQXCu/pHWRzDTHuSveXiFeL7ud6cMPkumoPoxHYVOCPeu9
+	 MmBYW5yVIFAC9tqs19zpszxxvdbC59z4xDwAMSqakxb744XkyKGwLp6MyBNt3CSqHjUFP
+	 D/TwDv1FRFeUDfZuznQG/BKq6PUeK4I42M+QaFBxgqDPPvJT9IoolHJ64Ae7qXpA5zJJP
+	 exrJ4HdCLNdsr4E/Tm6vbbEn285iB2iCONJNkvovM64R5w+cb1HknxovaZk3MIC44bB3d
+	 02XKu6nKl9BlV1Yx3w6Pdh5gDOckeTyyWKR9cRn46iW7S20dqcwAnkRdLBMBqUnGP2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618516;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JGcAxv3B4Ukf6aB19bcdEvZ73nOfYRZM6r8gQKkn178=;
-	b=Tz2K+bHkvYklOaJ0TTM8l52tVLty2k6z9Mw6HO7LhGjDo2mf2U95gvy+pyDYs6NMrNyk
-	 cuJzKeUcnXMJ8Qz5O8sZ3nBupguVLexdjgPhPQxClobB2N+U6HAMdVCAvOCpq9s7h4xdC
-	 rWteXOfG9LYqng9fhiaOGpb18R9y690ZlNo3LmuPkdAviaTUoY+oBAmjSdk3fPYJ5LICu
-	 nuPrM0p1KQF3aT92HXbIalqT37SAS/nu4ZOTE5vOKsyqNemkvZih94JHOF5YaTOkGGT7/
-	 lQyoijm4MD1wf6u4/D6X8pUzfRxhVRyEkt9K6UGLHr/C851BlRPDwVlWos/pb8vmMtw==
+	bh=G0c7af8PMvbXSogADYN8Eu5kTlJZZBbCRCQyC8qAp2M=;
+	b=GCB9jbHMWEnuwY+jIFPnlbchtoQ15Ua4Ic4ixpcPqmmzpH2zNurTaP6HKgwBF1pIcGdT
+	 m1GyyVUPwkt4ilYeqSwNJRg0ZTpZ6oaIykLAD7J4wP3t0Pkim7+hqWCGIGaZ5DtPBYSKj
+	 gIxD+oRE3btFPvyk3gGSBSwfk0qCF4RA7w6BqoUKBVpWPPo94dyKwXG9QY243A8pxMNsG
+	 L3fxVTRKSRTX+l3dDs9OvWpi/4F7pkhxmXhOXC0XaMMdJGCwpCgD7NfpaZ3A6smi94hhv
+	 MwXMYhjukCTSaaU0J8fm0vAq6jGxXT3ZgyjxcS9Slb/oxaVxtGjsIaCdZCmmBlN1NFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkChCLcK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9J7nuF2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3E7C5606A6B0;
-	Mon,  7 Dec 2026 04:41:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 40187606BFB9;
+	Mon,  7 Dec 2026 04:41:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkChCLcK
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 684AE1F0093B;
-	Mon,  7 Dec 2026 04:41:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9J7nuF2
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 14AF01F00ACB;
+	Mon,  7 Dec 2026 04:41:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618504;
-	bh=JGcAxv3B4Ukf6aB19bcdEvZ73nOfYRZM6r8gQKkn178=;
+	s=k20260515; t=1796618515;
+	bh=G0c7af8PMvbXSogADYN8Eu5kTlJZZBbCRCQyC8qAp2M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SkChCLcK97++shvSZMO/3aWW+rjzgCnbiFs5RmRJhyEd67DdJMDOGM9v/1c/pxeCn
-	 nQ3FMKGnfx2Uvu14oGnudcq/OkJ91DDHxMEBG4ZFQDCh8BLDX1JrXJBSRiJIuoL7TT
-	 ld1Jx2SKfaedMrqOzRvDAEsD8qB7seUv15Rdlst9ctgwoxhGrVfe2gsp+8JLGbyhHe
-	 CPk/L6E09kjsz+ZCQz5VDlHJUB2WRLjH1jV/eYTLHobm8mO+p4HxG6Gr1pUwAKtqrq
-	 WpeCR6q1WK7X7U0tzBAFKVFQmN0eyh+l8jTXWACzZJIe0XWdRs0HPeFYy49AnjgvED
-	 xvrfEn/vSKAcw==
+	b=a9J7nuF2o9ceZoujTZVZ43XZQpLHl31IXz54f6LwzI1INhUCkejUlhZdsy1/VFlb2
+	 WbKzUnewNFODrZZOyBrXtDf5INt6ed0OoIqzcraWDEuD0Ob7rm5CEgKM+02/Aabfou
+	 wlqun8gRFqQRGFet/+tZv76q9vY5NUDl92E0OLZpV74sPAsVtMeTUdznEa8NcPORQN
+	 Rt6gavrHJ30bSiPp0iBjwu9rVOmjspYI4FuCPJcRWo+xTfAGJFNojWx2ZKGseoObi1
+	 eU8jGUQn2iiwrIMWLFExD8/w4J1h+jWhjC86V9D8Y2U+gBT62Nv/s59nU4THjR/6WQ
+	 YZjtZ5XH/JUtA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v11 12/29] landlock: Use the common namespace use hook
-Date: Mon,  7 Dec 2026 06:40:25 +0200
-Message-ID: <20261207044042.3902629-13-jarkko@kernel.org>
+Subject: [RFC PATCH v11 15/29] runfd: Track init lifecycle via copy_process() and pid_namespace
+Date: Mon,  7 Dec 2026 06:40:28 +0200
+Message-ID: <20261207044042.3902629-16-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
@@ -134,79 +134,185 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Landlock checks namespace use in namespace_install, which covers only
-setns(). Move the check to namespace_use so it covers every path that
-uses an existing namespace.
+A run needs to record its init thread group's PID when bootstrapped
+and capture its exit status and UID once all processes in the run
+have terminated, without serializing normal fork() and exit() paths
+inside the run.
 
+Commit the bootstrap child reaper and bind pid_ns->run in
+runfd_copy() after copy_process() attaches PIDs and drops
+tasklist_lock, and invoke runfd_exit() from zap_pid_ns_processes()
+after the run's PID namespace has killed and reaped all member
+tasks.
+
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/landlock/ns.c                     | 14 +++++---------
- tools/testing/selftests/landlock/ns_test.c |  7 +++----
- 2 files changed, 8 insertions(+), 13 deletions(-)
+ include/linux/pid_namespace.h |  4 +++
+ include/linux/runfd.h         | 13 ++++++++++
+ kernel/fork.c                 |  4 +++
+ kernel/pid_namespace.c        |  2 ++
+ kernel/runfd.c                | 46 +++++++++++++++++++++++++++++++++++
+ 5 files changed, 69 insertions(+)
 
-diff --git a/security/landlock/ns.c b/security/landlock/ns.c
-index 3d443599b16f..44999f21e163 100644
---- a/security/landlock/ns.c
-+++ b/security/landlock/ns.c
-@@ -11,7 +11,6 @@
- #include <linux/lsm_hooks.h>
- #include <linux/ns/ns_common_types.h>
- #include <linux/ns_common.h>
--#include <linux/nsproxy.h>
- #include <uapi/linux/landlock.h>
+diff --git a/include/linux/pid_namespace.h b/include/linux/pid_namespace.h
+index b20baaa7e62b..996293e832db 100644
+--- a/include/linux/pid_namespace.h
++++ b/include/linux/pid_namespace.h
+@@ -15,6 +15,7 @@
+ #define MAX_PID_NS_LEVEL 32
  
- #include "cred.h"
-@@ -92,11 +91,9 @@ static const struct access_masks ns_permission = {
-  * @ns: The namespace being allocated or installed.
-  * @request_type: Namespace operation reported on denial.
-  *
-- * Shared check for namespace_init (creation via clone(2), unshare(2),
-- * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2)): denies
-- * when the namespace type is not in the domain's allowed set.  At allocation
-- * time @ns->ns_id is already set even though the namespace is not reachable
-- * from user space yet.
-+ * Shared check for namespace creation and use. Denies when the namespace
-+ * type is outside the domain's allowed set. At allocation time @ns->ns_id
-+ * is already set even though the namespace is unreachable from user space.
-  *
-  * Return: 0 if allowed, -EPERM if denied.
-  */
-@@ -135,15 +132,14 @@ static int hook_namespace_init(struct ns_common *const ns)
- 	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_CREATE);
- }
+ struct fs_pin;
++struct run;
  
--static int hook_namespace_install(const struct nsset *const nsset,
--				  struct ns_common *const ns)
-+static int hook_namespace_use(struct ns_common *const ns)
+ #if defined(CONFIG_SYSCTL) && defined(CONFIG_MEMFD_CREATE)
+ /* modes for vm.memfd_noexec sysctl */
+@@ -45,6 +46,9 @@ struct pid_namespace {
+ 	struct user_namespace *user_ns;
+ 	struct ucounts *ucounts;
+ 	int reboot;	/* group exit code if this pidns was rebooted */
++#ifdef CONFIG_RUNFD
++	struct run *run;
++#endif
+ 	struct ns_common ns;
+ 	struct work_struct	work;
+ } __randomize_layout;
+diff --git a/include/linux/runfd.h b/include/linux/runfd.h
+index 57fe336b2cb8..efa34301d324 100644
+--- a/include/linux/runfd.h
++++ b/include/linux/runfd.h
+@@ -12,14 +12,27 @@
+ struct file;
+ struct nsproxy;
+ struct pid;
++struct pid_namespace;
++struct task_struct;
+ 
+ #ifdef CONFIG_RUNFD
+ bool runfd_is_file(struct file *file);
++void runfd_copy(struct pid *pid, struct file *file);
++void runfd_exit(struct pid_namespace *pid_ns, struct task_struct *tsk);
+ #else
+ static inline bool runfd_is_file(struct file *file)
  {
- 	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
+ 	return false;
+ }
++
++static inline void runfd_copy(struct pid *pid, struct file *file)
++{
++}
++
++static inline void runfd_exit(struct pid_namespace *pid_ns,
++			      struct task_struct *tsk)
++{
++}
+ #endif /* CONFIG_RUNFD */
+ 
+ #endif /* _LINUX_RUNFD_H */
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 31c954cd00d7..46032e74e629 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -83,6 +83,7 @@
+ #include <linux/fs_struct.h>
+ #include <linux/magic.h>
+ #include <linux/perf_event.h>
++#include <linux/runfd.h>
+ #include <linux/posix-timers.h>
+ #include <linux/user-return-notifier.h>
+ #include <linux/oom.h>
+@@ -2571,6 +2572,9 @@ __latent_entropy struct task_struct *copy_process(
+ 	syscall_tracepoint_update(p);
+ 	write_unlock_irq(&tasklist_lock);
+ 
++	if (likely(p->pid) && thread_group_leader(p))
++		runfd_copy(pid, NULL);
++
+ 	if (pidfile)
+ 		fd_install(pidfd, pidfile);
+ 
+diff --git a/kernel/pid_namespace.c b/kernel/pid_namespace.c
+index 127a5fd23e70..4ffef95f5e28 100644
+--- a/kernel/pid_namespace.c
++++ b/kernel/pid_namespace.c
+@@ -24,6 +24,7 @@
+ #include <linux/sched/signal.h>
+ #include <linux/idr.h>
+ #include <linux/nstree.h>
++#include <linux/runfd.h>
+ #include <uapi/linux/wait.h>
+ #include "pid_sysctl.h"
+ 
+@@ -280,6 +281,7 @@ void zap_pid_ns_processes(struct pid_namespace *pid_ns)
+ 		current->signal->group_exit_code = pid_ns->reboot;
+ 
+ 	acct_exit_ns(pid_ns);
++	runfd_exit(pid_ns, me);
+ 	return;
  }
  
- static struct security_hook_list landlock_hooks[] __ro_after_init = {
- 	LSM_HOOK_INIT(namespace_init, hook_namespace_init),
--	LSM_HOOK_INIT(namespace_install, hook_namespace_install),
-+	LSM_HOOK_INIT(namespace_use, hook_namespace_use),
- };
- 
- __init void landlock_add_ns_hooks(void)
-diff --git a/tools/testing/selftests/landlock/ns_test.c b/tools/testing/selftests/landlock/ns_test.c
-index 52206ad94eca..8baced1cd794 100644
---- a/tools/testing/selftests/landlock/ns_test.c
-+++ b/tools/testing/selftests/landlock/ns_test.c
-@@ -768,10 +768,9 @@ TEST_F(ns_create, clone3)
+diff --git a/kernel/runfd.c b/kernel/runfd.c
+index 8687dc1c3652..395af2a117e1 100644
+--- a/kernel/runfd.c
++++ b/kernel/runfd.c
+@@ -80,6 +80,7 @@ struct run {
+ 	struct user_namespace	*user_ns;
+ 	struct nsproxy		*ns;
+ 	struct pid		*init_pid;
++	kuid_t			init_uid;
+ 	spinlock_t		lock;		/* Guards run lifecycle state */
+ 	wait_queue_head_t	waitq;
+ 	unsigned int		flags;
+@@ -144,3 +145,48 @@ bool runfd_is_file(struct file *file)
+ {
+ 	return file->f_op == &runfd_fops;
  }
- 
- /*
-- * setns exercises the namespace install path: validate_ns() ->
-- * security_namespace_install() -> hook_namespace_install().  This is a
-- * different LSM hook than creation, so it must be tested separately for each
-- * type.
-+ * setns exercises the common namespace use hook via
-+ * security_namespace_install().  This is a different LSM hook than creation,
-+ * so it must be tested separately for each type.
-  *
-  * Mount namespace setns requires both CAP_SYS_ADMIN and CAP_SYS_CHROOT (checked
-  * by mntns_install), so the allowed variant sets both.
++
++void runfd_copy(struct pid *pid, struct file *file)
++{
++	struct run *c;
++
++	if (likely(!file || !is_child_reaper(pid)))
++		return;
++
++	c = file->private_data;
++
++	scoped_guard(spinlock, &c->lock) {
++		if (c->state != RUNFD_STARTING)
++			return;
++		refcount_inc(&c->usage);
++		ns_of_pid(pid)->run = c;
++		WRITE_ONCE(c->init_pid, get_pid(pid));
++		WRITE_ONCE(c->state, RUNFD_RUNNING);
++	}
++}
++
++void runfd_exit(struct pid_namespace *pid_ns, struct task_struct *tsk)
++{
++	struct run *c = pid_ns->run;
++	struct task_struct *leader;
++	kuid_t uid;
++	int status;
++
++	if (!c)
++		return;
++
++	leader = tsk->group_leader;
++	uid = task_uid(leader);
++	status = (tsk->signal->flags & SIGNAL_GROUP_EXIT) ?
++		 tsk->signal->group_exit_code : leader->exit_code;
++
++	scoped_guard(spinlock, &c->lock) {
++		c->exit_code = status;
++		c->init_uid = uid;
++		WRITE_ONCE(c->state, RUNFD_DEAD);
++	}
++
++	pid_ns->run = NULL;
++	__wake_up(&c->waitq, TASK_NORMAL, 0, poll_to_key(EPOLLHUP));
++	runfd_put(c);
++}
 -- 
 2.47.3
 
