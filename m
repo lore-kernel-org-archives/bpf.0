@@ -1,114 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673136;
-	b=Qlp+IhKpvmmtT9VwXXgT3a6stNIWCshaPlcWCgBwxIvDJHyloHdbANrhdEf0JEe8lxPb
-	 bPVLk7ar2vVb93q131a3j+fE+foD2RRe2Z9NMJFa64Cz0dwAagR7LFnspQSuQQ2BTUfhZ
-	 SFciZ+OkvpOL43anaflkNZ4JZWgP4D6KQKi3GuO6ZlW+JvnkJz+uNqoTzsmd+iJRAB2yg
-	 ax0bw7YSVnTxTk1BiC9n7zgEderp6a+EDNEuehcz6rirxksSxa8A7+10e0AGo0Cp3mmuY
-	 d5mfgpHL3eiUloroGEvSk0g6RD3ctG0pAvunoTgtNCo1aqt5Gjl2wm+KNU0TWi8OFIg==
+	t=1796673444;
+	b=PYWSoLAEagsP/yUR7Ys7RKR8QwhKuVGhgJZZ967pte6DSz93YehrV6e3cXYQbGYr2nj8
+	 SLzZZOK+BiH8zanr651ziUMikdXQ5vWMDlFGlF0snCPDPFF9FG5lZfiwyIfCvjZWPb+m0
+	 b5ZWiRyU23W8brbbopdTUKl0RIMZQrTgTaQWIicKb+SDykaF3Mdo4ODQkQBpPCdXDLBov
+	 8ksXnPAqyteTfbmoJ2mgsur+1BACMKj/hF4W1KXsF076MnXTf9PWBi5ojpoTevNABZ/FM
+	 vkv1az/9TALBVsRUz9Y3QItriKMI/y6m6mF8RKLFlJp11iTzBPOoZpbUGXehHW+calg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673136;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SVOagT9TGplfRsc55hiIH3mGlsNJNM+9Y5ScFvkgQ7g=;
-	b=s+gGRox45mqUnzW0TSPKntOx/GkQ6XtciftRb5zXKf6UUgApKSuQQMRT9d5Y8Hzg3xkH
-	 5dcE/k/XO57YsAUAgd1Eaxw3fY2Vs0ruC13i0o+y9GvH11YXyAZjrdKFUNqUIHl0yugpD
-	 M7cmDGnlv7TtLWfLcK5vJIStQIb24olZtmJnQfZ5AMsTh92gHzEjZuxNpajuA9UCrukXh
-	 SLaxwyl/w7O4JNhyt998/3S47+D1e4oWGFHdAefdWWq/KPRvmqjWVYeJdZmPWn3pGvS5/
-	 bzP5YZ4hJ/afkS5ag9BwVWBSAaXjeLxa6XW4kDbum43Hfw9lmsiGnb6URwEoxolIAZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673444;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=KZE96/sK8E9MBypDFA0OYluqQAqh/8RLe1p19tN0xyg=;
+	b=psPkHOXMuxuo1hEYK6LerAQz8rpzUM64X0TBBtqv8AQyKp2o5I33+zBPXQA4EzxGeoj5
+	 jBRLf9oV2ZYmcK+xavL4tE5ygBijNGQCoK/7qBPLOGHyTPEZU+Hntvpmg+BEn//DKE/AN
+	 bkm9cKhX3b/ZphnDR2XWmLYiMnd44KyhzgDeqIvS8I7lpUVaEFTnA0JfwdS3lOG887f6V
+	 tQ0ftcsVwbAlJgcqk0xeWq8PNnyJjT5c54xv2/Cy6PKkq5ibwq4vCcZpgaA2r5/4Q9o1+
+	 P7fM9CKBt5YjzEBV6KU1/96jIgp5XjqHtZS50zl1QrwPX23aTGfb6Ul1MP3Ks90N84Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAjDzPPm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Zp3qz8AS;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BNEBMmma;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EDB2B606A31C;
-	Mon,  7 Dec 2026 19:52:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 743AD606A32D;
+	Mon,  7 Dec 2026 19:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 743AD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAjDzPPm
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CAD351F00936;
-	Mon,  7 Dec 2026 19:52:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796673135;
-	bh=SVOagT9TGplfRsc55hiIH3mGlsNJNM+9Y5ScFvkgQ7g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MAjDzPPm3k6e/vbsdItTUoSZgXKXpRCWKW0DbH4iXKgdIBLLhVywxQBdiPLzkm5Bd
-	 dieiNBy4LkREq+sUL5T0jO7+d0demwW54Gc3dJl/WrDFnIrEKWcnDHj7f31UORtKPT
-	 HlOvOG5Q34gjie1w9A93PZ4vkxRNrasu6UN9Vo5V1j7cXaf1gD0OI9hGx/PeLddV9N
-	 +vG9VrvXFaOl5kJc5cF4aufudQRFIwWeQD/ite4YrqXRkfeA6992TZmkNepuikPpXZ
-	 I82Kbh6QmO3FHsn+no/rrxUh63bJI8M+dhKOxzH+HSLdaww+oghE3RVJkLrzmxfite
-	 dhvXKklVNo9NA==
-Date: Mon, 7 Dec 2026 21:52:11 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 28/29] docs: Include runfd kernel-doc in the
- userspace API manual
-Message-ID: <axcOa43CJu14IM6S@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-29-jarkko@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Zp3qz8AS;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BNEBMmma
+From: Nam Cao <namcao@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796673441;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KZE96/sK8E9MBypDFA0OYluqQAqh/8RLe1p19tN0xyg=;
+	b=Zp3qz8ASzc6J3jnFuZTKF50C8yZI6W1iJjg6Fw1K0/S6gY0UmAER24QQf7R7GgQRMv66pB
+	QP1PWM8jaj8Xyzifwg68A973RxyErqmdi9yutz4kU5ehQ7cMFK3kgeOy79zmFGwfQ7USBH
+	NNkLJ1phbOPwmNxehFa9v8QNhsGzaHb1RYYMuh7Blwco0uCeEpaREU/wyRAstr3yDjdl17
+	S6ZOIx7BARJJZimB0Z8gkPhiH/2O+lWZ+R3dZIwSx6YTwO7ES2VcXUavipMC7gMZe2A4X/
+	aSnmuaEPXJsIiazSwGcgjgiPaQGkAj5QHR4tudprHCsFNtuaLmTuNXlwtEYTEA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796673441;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KZE96/sK8E9MBypDFA0OYluqQAqh/8RLe1p19tN0xyg=;
+	b=BNEBMmmaNAW+6joVgR79tZmyMDGbsSOe8qlrQ9Y+gwlXCn9s3o5DMjAgT0AYHk3MWNgmOo
+	QFfuoCkP8kXe4HAw==
+To: Gabriele Monaco <gmonaco@redhat.com>, Alexei Starovoitov
+ <alexei.starovoitov@gmail.com>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org, Steven Rostedt
+ <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Wen Yang <wen.yang@linux.dev>, Tobias Schaffner
+ <tobias.schaffner@siemens.com>, Viktor Malik <vmalik@redhat.com>, Peter
+ Zijlstra <peterz@infradead.org>, John Ogness <john.ogness@linutronix.de>
+Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
+ BPF kfuncs
+In-Reply-To: <6c37d10c13281d6d2bee7480500ebb54d7e14389.camel@redhat.com>
+References: <20261126130004.127155-1-gmonaco@redhat.com>
+ <20261126130004.127155-6-gmonaco@redhat.com>
+ <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com>
+ <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
+ <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
+ <08aa4bd5bbe71cd546f17fa9240154d7de32966f.camel@redhat.com>
+ <DN9PPGBRV63F.21DUTL1IQVKIV@gmail.com>
+ <7d3ff99e29991dadc6630acfb2dfef867334c66d.camel@redhat.com>
+ <875wx6yyz2.fsf@yellow.woof>
+ <6c37d10c13281d6d2bee7480500ebb54d7e14389.camel@redhat.com>
+Date: Mon, 07 Dec 2026 20:57:19 +0100
+Message-ID: <87mrqguan4.fsf@yellow.woof>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -118,43 +85,25 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207044042.3902629-29-jarkko@kernel.org>
+Content-Type: text/plain
 
-On Mon, Dec 07, 2026 at 06:40:41AM +0200, Jarkko Sakkinen wrote:
-> Add a page that pulls in the existing runfd kernel-doc, describes how
-> NS_SET_IDMAP, FSCONFIG_SET_RUNFD and MOVE_MOUNT_T_MNTNS are used to set
-> up a run, and link it from the userspace API index.
-> 
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Gabriele Monaco <gmonaco@redhat.com> writes:
+> What other types of model not fitting this pattern do you have in mind?
 
-As the next step I will reintroduce kselftest because only now it is
-has an anchor, and I know how it should be in order to make any sense.
+Nothing concrete yet. I have been having an eye on property
+specification language for quite a while, but I haven't looked deep into it.
 
-It'll be a model-based test with randomized runs and printed seed for
-replayability. I'll figure out a common sense model that intersects
-with the majority of the runfd.rst constraints.
+I just wanted to raise the point that we should keep potential future
+monitor types into consideration.
 
-Then, idea of runfd() will have implementations:
+> The error tracepoints are still fundamentally different though, so we may need
+> to have separate tracepoints per class anyway.
 
-1. The kernel source code.
-2. The specification.
-3. The kselftest model.
+I am not a huge fan of that. Suppose we have some scheduler monitors,
+some written using DA while others using LTL. It would be unfortunate to
+separate them due to their internal implementation details.
 
-The invariant is that they must be always in-sync while still being
-fully decoupled. Redundancy is good if it has a different viewpoint.
-They essentially give the rails for a long-term feature life-cycle.
+But I don't have anything much better than that to propose :/ I will
+yell if I come up with anything.
 
-Right after this, I plan to wire and verify the following software
-packages:
-
-1. K3s: A VM test.
-2. bootc: A VM test in an installation use case.
-3. Chromium browser: A bare-metal test. Does not make sense to do all
-   the effort and not test Chromium properly.
-
-If any of the above packages hit the wall, there's no reason to continue
-this effort. Let's do the science lab and see how it goes.
-
-Br, Jarkko
+Nam
