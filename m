@@ -1,162 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679560;
-	b=qJSugJAMt5VWN8VfWNl/QB2fsdOozyAaGfo38MwC8xKV9u94L6JDFI13+jgYMaVXW4Eu
-	 8OuQ1QxzgsIAV2ZrFWQxYV+qBLAVSXSdRXtEidMKjMQ6L5cNE7DpCclI1rTcF2+vmPH05
-	 olqORDYKD+5ektAdR1cVelNly+9lb7Ut5B3TxRW+SrXfsQA8jvPSFXJI6jnK2dXJ+lSRt
-	 VoBQxjtfdQghvzIYxwrtbxWpJ44DVv7rHWW3chN70Sw3m+Au29Zm/etWYVdiElu1nVN0i
-	 CDckPYLXTCzwIFhAQ2jatILUt1bJr9Dq0Rh1lYUX8i5sIbSGY55LTfYiZC6JkL2vXAw==
+	t=1796679578;
+	b=QGqLvodtJ+RfjL8lkiJyRH5lM10/1KTzEEK+isN2d7J0YtjxoDhi5xCDiNv+59w1bovx
+	 NRdabq7L0P/A5nhLP+PU5fPrvZ3ZwJyG8jLRNSOWJss9JncWnNULeetNFyH4J/NZslBHm
+	 WhWz9DaCcByneJwYPivISXlJqkqX5e8P+WR7TT7Z3kuIzsYEdcWSbHmLDrE/QiiPHRACg
+	 v0BD/I5TWRYRpESpf9JytkS+oXDU8q1Tqa5yq4kP2rAJdWrpGPsuKWbcna37JulzLdFa+
+	 lfPRs/YcjZPKb/MYsQF6rt4/WseDqt6Ma+9Wlvc43MUWCtTvm119WPn+/lrtOYmxpGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679560;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/F4voRpFwkC+coBnZlz5oi+kt/GuD+xMi8+V2SCxre0=;
-	b=0H5MVmZFeB8Zy6vGRD2dPPPBcHfqITX+gCS7KEfppziXzQ5XhgmBbMisHsKcj1YOxtKt
-	 BHaD7wuxui4vPHLZ+kNVL4NLu+WLzCDDJzn8r5WJUVIhRj5dWyPmg9ct1H+iz1B+BTW4u
-	 CvxdOi5OnqWqjlCfCNz5rXmHrIV3LGn6/CgDPwYChwgcT3L9hrLY4pYiM6xwWEjHi5r4Y
-	 HTUSmvSTxNxuqiaMMm5rIC2h2rui+ZY7C/UgTwaswTE8c0Yx6CCugHpTDk2GwsDpk5YxB
-	 0i2lIK5IFo9DYy5GLHCq5fGAfWWdptemt5Acsry3AR+BpcdGlfNIXfm4SdSsi19vWWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679578;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=+F8r8bBiUa8iK1lsd9WjCCU83pyRnOqiJTnGh/bip7I=;
+	b=YpmIevQ2Q1tkoRdBP5CLoi/EfDQhuAVWouKjCSf22AHo7ikEnzDnO3lkowHVVK3TvbUo
+	 2wLoLOJnMdLwFbAoxJ/5cMVlmaFMpd0qTgON55qMoBpY2w0ZYfNz2f5fC0+v2Ve9hlM2G
+	 ji0IhjhbBGa57+G2Q7NdmByJD+rb76lNoQZwmvQleXQN4HB3+nQap4AYmLEN33s7ALATa
+	 iwPlnfN44iidEV6i6mMxt0rWJXxrqE6U6tea4PMiYPBZWECdY1LA+AG0oQ8I0oIew8PsH
+	 6dL8PEQsBBDGz75h1szk9200Tc6je9L9cdGpyh+ujVBCS9kIt1qEr7yr6jAxkJOQmPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudflare.com;
-	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=HxvGdIpb;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNDeqfyW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A123606A31D
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 21:39:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A123606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EB7606A334;
+	Mon,  7 Dec 2026 21:39:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=HxvGdIpb
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-49d05d51553so26274265e9.2
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 13:39:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796679558; x=1797284358; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/F4voRpFwkC+coBnZlz5oi+kt/GuD+xMi8+V2SCxre0=;
-        b=HxvGdIpb/Tse+FMF6n9gJ1Jf8CaD0D9x9Mxybm/6N5NxUmJmv92Wr9XsyjO/odCven
-         XuiY3mAt/jqAgJxAYqOGI/fNPzAGZE/Onbk1LZyzRIzyhPtJ9KRIXDwt+fHGbCzgckpx
-         mBBrX6rwpBX6J34cPksTJTvzCXWChCInfDRFw5VbJcSsA0mv91fZzesbk1UOOLn56Mq3
-         C4OjjrNM3vaVk3HEWKV7gDlFY9RwwCNUC2LgC1yNHEs48oLVQOYg2iiYKGcIyLUKoSI4
-         Q5ig4hJKdjaKX25L814oflF8N6wNuqvS/VO5mAMJoW9BuXOhQ155xDqMblDXFQI6aC1r
-         SEWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679558; x=1797284358;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/F4voRpFwkC+coBnZlz5oi+kt/GuD+xMi8+V2SCxre0=;
-        b=Qkbe7HNCxDmpu2Ws34KIW1m5sGKOpAi1wlCQr8Mc+e3MP8ScYCZADpfrrVWT8tqwXl
-         uP/lwv9ST8lWvbv7UoaQQmlO+U57ZLUgnkv+O4cthZ45/uuMlLVqkcutFBhp08yvlL5J
-         jFXrLpevoMCCP0FI/x0zJfKWxiwy3C+DLQJ5ar/cQ9Ho6dxGhDDUDLUaqYclc9O8nVLJ
-         g1nRpFw/0Hr41HFqCOKD0mu9wTxLMvMl2vqXTbdwwomiXmRukVSt8dkiVPRV2l1clsCF
-         zZgQrp74XjIw5aYEpClkiHrOPwygHzhBSU3M/3qwzjMSPaBq9g7yOCy7Qmb3jZk50qvm
-         nz/Q==
-X-Forwarded-Encrypted: i=1; AL+hErEz1Xr5HxCrDOzSti1vDIhxm385KZKdMtjbHPEKx3cPRBoLQZulN1lvdacA1o8DQyencug=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+g0tDoOPMYOt96SSoUNOPoczNDq0FaISzTr6gB3uAMFb3T2H80
-	oI5628vT4PecFeWZ+dE9lMhxq9ty0Fi3jodhLH7QYGsAXrMslY/cBgg5vsbroUHAkZA=
-X-Gm-Gg: AZFdTZfrqpW2cAkgFsxeb36UQWff5snLx4CP+XcfhkIv6oHDew7wnWRpg+m3P/UpIYP
-	0F1OIiecteV4LJwQ67VpqiMJJjWMa40dexoOf7FTtS1l6nom/aAwv+Bxiw2nrvIjZdktDw6VXQk
-	vmpoekB0uLY8+0IbAgLI0Ngq7HC5iN6E8iy7DY/eTIq14VJ+xRT2q8GnJyMLc9trGrNVcfjwTxg
-	fO1LPe7TOYcNdIfjYp2P+zq+66ixPjt6hz0AJSvg6cJBfD/S97yZHQWdQumfsSCzpMPIdkgpL0X
-	FY0y3SmYM/+fdv/B77Nwazo6/BYO9GBKNC96Clk/jfi1ctdIGo4kcaWwfCNOQ5P/6P2gSzq67iM
-	2toH9CIQv5KB0GGgwoBj5qcbPUsb75aRBwb5qVdKxXuyf8dE+kKxvWm5EYFmmnxgTBd52NWNQZA
-	Kw5k647quQOmTf2U/iQPZ1fVF0o+zEddoBzIH9aI+jH0ZaMxj57VTww6rJbOht/6QvJjBraXDFS
-	N5Cf25+uyeMJ73dJ6VycK+gI//QxCSDLhwsIY6pkhBY60ss4kvSEBLUa+tP+mXkbaEYh17G5+zi
-	L+bmKA8IQNqObk6N3zNDEOFlSVNCaODx9Kc8e1aZWpvywDRcjt5H8Tv7yzIV42en1njoCP/tYpA
-	t2Y0=
-X-Received: by 2002:a05:600c:8b67:b0:4bb:e1f0:1fd6 with SMTP id 5b1f17b1804b1-4bbeb6fbfa9mr256704225e9.4.1796679557937;
-        Mon, 07 Dec 2026 13:39:17 -0800 (PST)
-Received: from L9JK9NPFH9 ([104.28.20.63])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c01020sm15462415e9.15.2026.12.07.13.39.08
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 13:39:16 -0800 (PST)
-From: Tianyi Gao <tianyi@cloudflare.com>
-To: Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Simon Horman <horms@kernel.org>,
-	David Keogh <dkeogh@amazon.com>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Nimrod Oren <noren@nvidia.com>,
-	Alasdair McWilliam <alasdair@mcwilliam.dev>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Breno Leitao <leitao@debian.org>,
-	=?UTF-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
-	Danielle Ratson <danieller@nvidia.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	bpf@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	kernel-team@cloudflare.com,
-	nh-open-source@amazon.com,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	"Remy D. Farley" <one-d-wide@protonmail.com>,
-	Amery Hung <ameryhung@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Roulin <aroulin@nvidia.com>,
-	Anil Kaushik <anilkaushikwireless@gmail.com>,
-	Demos Ra <demosthenes.ra@gmail.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Hangbin Liu <hangbin.liu@linux.dev>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Joe Damato <joe@dama.to>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Li RongQing <lirongqing@baidu.com>,
-	Louis Scalbert <louis.scalbert@6wind.com>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Martin Karsten <mkarsten@uwaterloo.ca>,
-	Matt Bobrowski <mattbobrowski@google.com>,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Song Liu <song@kernel.org>,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	Wang Zhan <wang.zhan@smartx.com>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zhou Qiuyue <n0ps1edzz@gmail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jeff Layton <jlayton@kernel.org>,
-	Tianyi Gao <tianyi.gao@linux.dev>
-Subject: Re: [PATCH net-next v3 09/11] veth: add VETH_INFO_TX_EXTRA_HEADROOM
-Date: Mon,  7 Dec 2026 21:39:05 +0000
-Message-ID: <20261207213905.78690-1-tianyi@cloudflare.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <CA+FuTSc4e4eVR6My20uUynjMQ8sPPLoj4iT1oJ4BAF3RJuSMJw@mail.gmail.com>
-References: <20261124175824.60470-1-tianyi@cloudflare.com> <20261124175824.60470-10-tianyi@cloudflare.com> <CA+FuTSc4e4eVR6My20uUynjMQ8sPPLoj4iT1oJ4BAF3RJuSMJw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNDeqfyW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 533EE1F0093B;
+	Mon,  7 Dec 2026 21:39:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796679577;
+	bh=+F8r8bBiUa8iK1lsd9WjCCU83pyRnOqiJTnGh/bip7I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZNDeqfyWAYCstbwhCY7q5wBVb5KYilpq8n+Vq4OT3dDsGNcd8MigeAap7Gdtc1jrN
+	 JfNcUe28UyDpakhLCDwPE1D5fgIbGWc5vfxmZznsFwH4EA7yNkQueNB6LBrzM/4T5C
+	 XL6Flb0sJfDeZEKWIKggMuQL6Urzpx8JDI5rEJjbxEYrLOvtvpyPBysjae4J8NBFgh
+	 0SBoNimOP1HKW01+IUIVYA7sgAvIojdY3KP/l/6cpPYPsQTwytmw3C2gOTNPGz3kOd
+	 VdAUvpsDhP/tPlY7I12K+A77GGIeZxltueGLaHG0P5hViNOKr14WcJY+BeE00KSz5h
+	 Hu2vz1h88dEGA==
+Message-ID: <sashiko-outbox-255188@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next 02/12] net: bpf_nic: Let a device reach the
+ arena and nothing else
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261207205900.4033348-3-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <20261207205900.4033348-3-alexei.starovoitov@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 21:39:36 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -165,114 +60,293 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
 
-Hi Willem,
+Thank you for your contribution! Sashiko AI review found 10 potential
+issues to consider:
+- [High] net: bpf_nic: bpf_nic_check_isolation() checks IOMMU cap not
+  DMA coherency
+- [Medium] net: bpf_nic: bpf_nic_map_page() allows DMA mapping of
+  arena->scratch_page
+- [Medium] net: bpf_nic: bpf_nic_check_isolation() allows IOMMU granule
+  > PAGE_SIZE
+- [Medium] net: bpf_nic: bpf_nic_dma_unmap_all() refcount > 2 memcg
+  uncharge is broken
+- [Medium] net: bpf_nic: bpf_nic_dma_map() skips rollback and sync on
+  partial failure
+- [Medium] net: bpf_nic: bpf_nic_dma_map() overwrites nic->arena without
+  consistency
+- [Medium] net: bpf_nic: missing cond_resched() in
+  bpf_nic_dma_unmap_all() loops
+- [Medium] bpf_nic: bpf_nic_check_isolation() misses relaxable IOMMU
+  direct maps
+- [Medium] net: bpf_nic: stale nic->arena in bpf_nic_dma_unmap_all()
+  races with NAPI
+- [Medium] net: bpf_nic: bpf_nic_check_isolation() misses deferred ATS
+  enablement
+--
 
-Thanks for the review.
+commit 104a51461d653a3749fa468df5bf2ba67e47401d
+Author: Alexei Starovoitov <ast@kernel.org>
 
-On Thu, 3 Dec 2026 03:17:37 +0000, Willem de Bruijn wrote:
-> On Tue, Nov 24, 2026 at 12:59 PM Tianyi Gao <tianyi@cloudflare.com> wrote:
-> > ---
-> >  Documentation/networking/netdevices.rst |  5 +++
-> >  drivers/net/veth.c                      | 44 +++++++++++++++++++++++++
-> >  include/linux/netdevice.h               |  5 +++
->
-> veth and core networking code should be split.
->
-> a callback just for this is unfortunate.
+net: bpf_nic: Let a device reach the arena and nothing else
 
-I will remove the callback in v4. This also removes the core code
-from 9/11, so it changes only veth.
+This commit adds the bpf_nic DMA mapping layer in drivers/net/bpf_nic/dma.c,
+including IOMMU isolation checks, the bpf_nic_dma_map() kfunc to map BPF ar=
+ena
+pages into the device's IOVA space, and bpf_nic_dma_unmap_all() to tear down
+those mappings on reset.
 
-> >         unsigned int            requested_headroom;
-> > +       unsigned int            tx_extra_headroom;
->
-> u16 to be consistent with tx_extra_headroom in net_device?
->
-> consider reducing both even to 8b to minimize overhead (even if it
-> fits in holes today, that is opportunity cost).
+> diff --git a/drivers/net/bpf_nic/dma.c b/drivers/net/bpf_nic/dma.c
+> new file mode 100644
+> index 0000000000000..3458b317f4698
+> --- /dev/null
+> +++ b/drivers/net/bpf_nic/dma.c
+> @@ -0,0 +1,170 @@
 
-See below.
+[ ... ]
 
-> > +static unsigned int veth_get_tx_extra_headroom(const struct net_device *dev)
-> > +{
-> > +       const struct veth_priv *priv = netdev_priv(dev);
-> > +
-> > +       return priv->tx_extra_headroom;
-> > +}
->
-> Let's avoid this complexity with the added callback.
->
-> If all sources just add their length, then they can also subtract it
-> unconditionally.
->
-> Downside is some overallocation, e.g., in the case of XDP. Is that
-> problematic, does it cause a fall-over to a next bigger buddy
-> allocator order?
+> +int bpf_nic_check_isolation(struct pci_dev *pdev)
+> +{
+> +	struct device *dev =3D &pdev->dev;
+> +	struct iommu_group *group;
+> +	const char *why =3D NULL;
+> +
+> +	group =3D iommu_group_get(dev);
+> +	if (!group || !iommu_is_dma_domain(iommu_get_domain_for_dev(dev)))
+> +		why =3D "no IOMMU translates its DMA";
 
-Yes, if needed_headroom is not 0. For example, a bridge with a vxlan
-port sets needed_headroom to 64. A fixed 256 on top of that gives 320
-bytes of headroom, against 256 in v3. Then an IPv4 UDP packet needs
-kmalloc-4096 instead of kmalloc-2048 from a payload of 1350 bytes. In
-v3 this starts at 1414 bytes. For IPv6 the two limits are 1337 and
-1401 bytes.
+[Severity: Medium]
+Can this accept an IOMMU domain whose minimum page granule is larger than
+PAGE_SIZE?
 
-Jesper suggested 192 instead of 256 for generic XDP and veth [1]. With
-192 in total, every payload up to 1472 bytes stays in kmalloc-2048,
-with or without the bridge. That is a separate change, so I will keep
-XDP_PACKET_HEADROOM in v4.
+iommu_dma_init_domain() derives iovad->granule from domain->pgsize_bitmap,
+which can exceed PAGE_SIZE on ARM64 (for example, 16 KiB Apple DART on a
+4 KiB kernel).  Because bpf_nic_map_page() maps PAGE_SIZE chunks at PAGE_SI=
+ZE
+offsets, dma_iova_link() will hit WARN_ON_ONCE and return -EIO on
+non-granule-aligned physical addresses, bounce through SWIOTLB without cache
+syncing, or round the mapping up to iovad->granule and expose adjacent
+non-arena memory to the device.
 
-> If the issue is that needed_headroom can change between XDP adding and
-> removing with it, then perhaps keep an extra net_device field just for
-> xdp_headroom instead. Easier done if both can be u8 (words, for
-> instance).
+Checking that the domain's minimum page size is <=3D PAGE_SIZE here would
+prevent this.
 
-Yes, openvswitch changes it in ovs_update_headroom() under ovs_mutex
-only. So needed_headroom can change at any time.
+[ ... ]
 
-I will take this approach in v4. The XDP part moves out of
-tx_extra_headroom into a new xdp_headroom field next to
-needed_headroom. tx_extra_headroom, xdp_headroom and the copy in
-veth_priv are all a u8 in units of 4 bytes.
+> +	else if (dev->iommu->require_direct)
+> +		why =3D "the platform has mapped memory for it";
 
-> Then the arithmetic between needed_headroom, tx_extra_headroom and
-> xdp_headroom has to be done on every allocation, but they're all
-> adjacent and two adds are not expensive.
+[Severity: Medium]
+Does checking dev->iommu->require_direct miss IOMMU_RESV_DIRECT_RELAXABLE
+regions?
 
-An XDP attach on the peer sets xdp_headroom to 256 bytes, and a
-detach sets it to 0. Each allocation reserves, in bytes:
+iommu_create_device_direct_mappings() sets dev->iommu->require_direct only
+for IOMMU_RESV_DIRECT, while still creating 1:1 mappings in DMA domains for
+IOMMU_RESV_DIRECT_RELAXABLE (for example, ARM64 IORT RMR entries with
+ACPI_IORT_RMR_REMAP_PERMITTED).  Because bpf_nic uses the default DMA domai=
+n,
+those platform mappings stay active and a buggy driver can DMA to them.
 
-    min(max(needed_headroom, xdp_headroom) + tx_extra_headroom,
-        needed_headroom + 512)
+dev->iommu->require_direct is also an IOMMU-core private field; walking
+iommu_get_resv_regions() and rejecting both IOMMU_RESV_DIRECT and
+IOMMU_RESV_DIRECT_RELAXABLE would cover both cases cleanly.
 
-needed_headroom is read at each allocation, so a later change takes
-effect at once.
+[ ... ]
 
-The extra headroom, XDP part included, is at most 512 bytes, as in
-v3. Any number of tcx programs can still be attached.
-tx_extra_headroom is the veth attribute plus their tags, capped at 512
-bytes.
+> +	else if (!device_iommu_capable(dev, IOMMU_CAP_CACHE_COHERENCY))
+> +		why =3D "its DMA is not coherent";
 
-veth writes its attribute to tx_extra_headroom once, when it creates
-the pair. tcx keeps the capped value it added in struct tcx_entry, so
-a detach subtracts exactly what it added. For example, a veth
-attribute of 128 and two tcx tags of 256 give 512, and a detach of
-both gives 128 again. Therefore the core no longer needs the callback.
+[Severity: High]
+Should this check dev_is_dma_coherent(dev) instead of
+IOMMU_CAP_CACHE_COHERENCY?
 
-The maximum of 512 bytes is 128 units. veth rounds up an attribute
-that is not a multiple of 4, and reports the rounded value. tcx
-rounds up the sum of the tags.
+IOMMU_CAP_CACHE_COHERENCY reports whether the IOMMU hardware supports
+coherent mappings (for example, arm_smmu_capable() checks SMMU features and
+viommu_capable() always returns true), not whether the PCI endpoint itself =
+is
+DMA-coherent.  __dma_iova_link() sets IOMMU_CACHE strictly from
+dev_is_dma_coherent(dev), so a non-coherent ARM64 device behind a coherent
+IOMMU passes this check and gets non-coherent mappings while bpf_nic perfor=
+ms
+no per-packet DMA cache synchronization, silently corrupting descriptors and
+packet data.
 
-I will also convert xdp_helper to getopt (4/11) as suggested, and keep
-the BPF maintainers in Cc.
+Passing DMA_ATTR_REQUIRE_COHERENT to dma_iova_link() in bpf_nic_map_page()
+would also enforce coherency and reject SWIOTLB bouncing there.
 
-Let me know if you have any questions on the plan. I plan to post v4
-later this week.
+> +	else if (pdev->ats_enabled)
+> +		why =3D "ATS is on, the IOMMU would wait for a hung device";
 
-[1] https://lore.kernel.org/all/afe441ca-d616-4132-ae68-95d3ae5e111f@kernel.org/
+[Severity: Medium]
+Can ATS still be enabled after this check when IOMMU attachment is deferred?
 
-Thanks,
-Tianyi
+In a kdump kernel with pre-enabled IOMMU translation on AMD-Vi or legacy-mo=
+de
+Intel VT-d, __iommu_device_set_domain() leaves dev->iommu->attach_deferred
+set and pdev->ats_enabled clear through probe.  When dma_iova_try_alloc()
+later triggers iommu_deferred_attach(), the IOMMU driver enables ATS via
+pci_enable_ats(), leaving bpf_nic running on a device with ATS active.
+
+Rejecting devices with deferred attach, or re-checking pdev->ats_enabled
+after deferred attachment completes, would close this gap.
+
+[ ... ]
+
+> +static int bpf_nic_map_page(struct bpf_nic *nic, void *mem, long offset)
+> +{
+> +	struct page *page =3D vmalloc_to_page(mem);
+> +	int err =3D -EFAULT;
+> +
+> +	if (!page || !get_page_unless_zero(page))
+> +		return err;
+> +	/* Another CPU could have freed it before we took the reference */
+> +	if (vmalloc_to_page(mem) !=3D page)
+> +		goto err_put;
+
+[Severity: Medium]
+Can bpf_nic_map_page() DMA-map aux->arena->scratch_page?
+
+When a kfunc faults on an unallocated arena address,
+bpf_arena_handle_page_fault() installs a present kernel PTE pointing to the
+shared arena->scratch_page, which has a non-zero refcount.  Because
+bpf_nic_map_page() does not reject arena->scratch_page (unlike
+arena_vm_fault()), it links scratch_page into nic->iova and stores it in
+nic->dma_pages.
+
+Later, bpf_arena_alloc_pages() can map a real page at that address while DMA
+and nic->dma_pages remain bound to scratch_page, letting unrelated arena
+faults overwrite skb fragments lent via bpf_nic_dma_page() and causing
+bpf_nic_dma_unmap_all() to uncharge the live scratch_page.
+
+[ ... ]
+
+> +void bpf_nic_dma_unmap_all(struct bpf_nic *nic)
+> +{
+> +	static DEFINE_MUTEX(uncharge_lock);	/* devices can share pages */
+> +	unsigned long index, run =3D 0;
+> +	struct page *page;
+> +
+> +	/* One IOTLB flush for each run of pages. It is never deferred. */
+> +	xa_for_each(&nic->dma_pages, index, page) {
+> +		run++;
+> +		if (xa_load(&nic->dma_pages, index + 1))
+> +			continue;
+> +		dma_iova_unlink(&nic->pdev->dev, &nic->iova,
+> +				PFN_PHYS(index + 1 - run), PFN_PHYS(run),
+> +				DMA_BIDIRECTIONAL, 0);
+> +		run =3D 0;
+> +	}
+
+[Severity: Medium]
+Should both xa_for_each() loops in bpf_nic_dma_unmap_all() call
+cond_resched(), matching bpf_nic_dma_map()?
+
+An arena can map up to 4 GiB of pages, and a fragmented arena can trigger a
+synchronous iommu_iotlb_sync() per run in dma_iova_unlink() on top of the
+second pass under uncharge_lock.  On non-preemptible kernels this can stall
+the CPU long enough to cause soft lockup warnings or RCU stalls during reset
+or detach.
+
+> +
+> +	mutex_lock(&uncharge_lock);
+> +	xa_for_each(&nic->dma_pages, index, page) {
+> +		/*
+> +		 * A socket can still hold this page. Uncharge it, so that the
+> +		 * cgroup does not pay for it and for the next driver too.
+> +		 */
+> +		if (page_ref_count(page) > 2)
+> +			memcg_kmem_uncharge_page(page, 0);
+> +		put_page(page);
+> +	}
+> +	mutex_unlock(&uncharge_lock);
+
+[Severity: Medium]
+Is the page_ref_count(page) > 2 heuristic reliable for uncharging socket-he=
+ld
+pages?
+
+If the driver freed the page via bpf_arena_free_pages() before reset (for
+example in remove() or close()), arena_free_range() already dropped the
+arena's reference, so a page pinned by one unread socket has refcount 2 and
+stays charged to the driver's cgroup.
+
+Conversely, a live arena page that is mmapped by userspace or shared with a
+second bpf_nic device has refcount >=3D 3 with no sockets holding it, so it
+gets prematurely uncharged while still in use.
+
+Calling memcg_kmem_uncharge_page() on a live page also writes
+page->memcg_data =3D 0 without synchronization, racing with lockless readers
+such as folio_memcg_check().
+
+> +	xa_destroy(&nic->dma_pages);
+> +}
+
+[Severity: Medium]
+Can leaving nic->arena set here cause bpf_nic_dma_page() to return the wrong
+page after live driver updates?
+
+If a driver update replaces arena A with an intermediate driver that does n=
+ot
+map DMA before A is freed, vmalloc can place a subsequent driver's arena C
+overlapping A at a shifted offset (C =3D A + delta).  When that driver calls
+bpf_nic_dma_map() for the first time from configure() or service() while NA=
+PI
+is already running:
+
+CPU0                                CPU1
+                                    bpf_nic_dma_page(nic, C + off1)
+                                      READ_ONCE(nic->arena) /* stale A */
+bpf_nic_dma_map(...)
+  WRITE_ONCE(nic->arena, C)
+  xa_store(&nic->dma_pages,
+           PFN_DOWN(off1 + delta),
+           page_2, ...)
+                                      xa_load(&nic->dma_pages,
+                                              PFN_DOWN(C + off1 - A))
+                                        <-- returns page_2, not page_1
+
+CPU1 then lends an unrelated arena page into an skb or checks the wrong
+page's refcount in bpf_nic_rx_busy().  Clearing nic->arena to NULL here whi=
+le
+NAPI is stopped prevents a stale base from ever matching a valid index.
+
+[ ... ]
+
+> +	WRITE_ONCE(nic->arena, mem__arena - offset);
+
+[Severity: Medium]
+Should bpf_nic_dma_map() reject a call whose arena base differs from an
+already-set nic->arena?
+
+Nothing enforces that all struct_ops programs in a bpf_nic_ops map share a
+single BPF arena.  If one sleepable op maps pages from one arena and a later
+op calls bpf_nic_dma_map() on a second arena, overwriting nic->arena breaks
+subsequent bpf_nic_dma_page() offset calculations for the already-mapped
+pages in nic->dma_pages.
+
+> +	for (done =3D 0; done < size; done +=3D PAGE_SIZE) {
+> +		err =3D bpf_nic_map_page(nic, mem__arena + done, offset + done);
+> +		if (err)
+> +			return err;
+> +		cond_resched();
+> +	}
+> +	return dma_iova_sync(&nic->pdev->dev, &nic->iova, offset, size);
+> +}
+
+[Severity: Medium]
+Does bpf_nic_dma_map() leak partial mappings and skip dma_iova_sync() when
+bpf_nic_map_page() fails mid-loop or dma_iova_sync() returns an error?
+
+Returning early leaves pages in [0, done) pinned, linked in nic->iova, and
+published in nic->dma_pages, so retries over an overlapping range fail with
+-EBUSY until the next reset and the IOTLB is never synced as dma_iova_link()
+requires.
+
+On the success path, bpf_nic_map_page() also publishes each page in
+nic->dma_pages before dma_iova_sync() completes, exposing pages to concurre=
+nt
+NAPI callers of bpf_nic_dma_page() before the IOMMU page tables are synced.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207205900.4033=
+348-1-alexei.starovoitov@gmail.com?part=3D2
