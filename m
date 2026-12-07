@@ -1,107 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652548;
-	b=BEPHndNEAJo/qKzX/d0zMqyHwyRa6oE0jgFTUBxXYMcvscT6DA7mRD96qjwB8fYlXF5J
-	 584q+zuDG8PF+gTNDqe27KX58XI/vw/4NqBWjXwkckSPoO0wzdHUudtpR3HX0X00JrxP0
-	 pD8dfysyKpLQuq8M34TsQd05xozlMK3UqCfyuggIAFe+bF5eySyMps78xlCD8OTnj04vu
-	 UJjrfvZtTUUOqDdcqXgbT8rqHzwuGi6QVcBMrSd8tpY7cZGUMHVMD2YUIrMZtkdPyA531
-	 HQjrbLec08xuOC9PfLHeN7DQ14Q8vDEOMPzLupjaK7S75n2i6GNGDf7Jfc0wzuvY4yQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652548;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+HC2RH02EXAlDLTxMDdgwW0091PI8cc5Qv7Rg7VVohk=;
-	b=VxdCyIkJuFKY1t3KYH1MOCK2tizRme7pMKFbdp2VSSY2fQDYVVh0Sakt3FM5EmF0mlG2
-	 SRSCQix72q0zv9jhvSNy107EGgvbwcbIfzGC3aBJ8DCFt0wWC/T8GPPhVfljnxvtcYVCu
-	 hCOYGJrAjsZui1+PacUMPty1bClc7e2jrv0dWcoBynd0wjzr4Syk8LGoIqGlYQdh8oDo1
-	 V6sZHW7GZOuJRQqP40AfKf5eAFO8k4V8UAt1ouXkgGKcPYdHLZ0lsXOp9HYE4F8SVriqI
-	 ZqtFXOGwE7sTye/ZMI7qqjZGlo12S5XMNIw2Jtv6xO24ku/lX4HYph6qEBg5U4hXLWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=clH9Xcbi;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=aL+KplCI;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796652783;
+	b=l7hj0G3S0MFSOGJ2rUJyiBsoxZRxN6ZUbLnnmEQ9TPmrO4ntYexjbwo2Ai5Rf9TY75QN
+	 SG69hz5fx7GvLyXm2e949HeETYHZtIA8K9vaDcaDgtNTifudJFgQ6rmvxLmiP0sENBkWa
+	 puLLZENIoi+gFjb6u1nn0xAI7E7SKDNjGdOS7tuyzxTpRsRZeG/snydYA5ncKiG82c3EJ
+	 A2lO+us/3zq+ueFCrjXQz+dwoLLkfRgz2YAvJh/mO5TtZl9TLZgH6vzLzzPXTJ5nafDpL
+	 +CruRPCiqW+8Hakrrvu25CkfXOhhQKUZ5qB1gEByx7LKBf7kBoqAF2I1SsBWISO007A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652783;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uNlqwsLCB42Kr2vukPN+6VwBIIXwPU5+nbgDgHkJ5+0=;
+	b=aOB2ApPqLI/HWUVras/09JlUM0C9cwbYpBLUfOE58GVLVEVP+obzXwsp0+DZlIjYm2ie
+	 sc2PLEiFyy8mtkV/M8UlB8yxYo78UMtgB5wL1jzRHXGt0LKt29BYZs5L6G6aJu5kJ2Qex
+	 j788xCy8NbYvfp+zal/o+Sq5CQmVuNihXs+w9sgONe67PVX756kkJVKRo1rYhHiem0Otp
+	 Akh90am60jOoRv8KqjGDm/tZHE9+sWDY7axa1/GSx67l1vXeZvnAu107v3VaXmbqfriVv
+	 5dkwJjbifDQ/qbQvE0FL0Q0KiT9sp5l6BQQVL+doB8f4+44hUY/owHqN0kUWtCaTZvQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtxkN4Q+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD2A606A321;
+	Mon,  7 Dec 2026 14:13:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtxkN4Q+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796652783;
+	b=G1oXxN5zm9EgQIMn/FeVKnv3xRFQLBcRddQexa8H6GcUrT4KPZI54+5fw2vZ+PE9ivCT
+	 Ij/tvSGKmeCripmGNZqGRtWVUnarJHwj2a3v71jsGAeKvYn3s5V8XqREavmF2NTAZPkFT
+	 9MdCFxu9tx7YHICiQp0YLVrhRHDVuBgGE0hfrmF83k9Dv45GBHIqiKbOgP3ocLjncgMYe
+	 RU8a8jk610CpUE7SDtHCFUyCa3gdUUJHVRhp2oPt4y0lfPWgQ12R9AHiTpVGl5Une+xz8
+	 FpbcdCA0Voimocui9jkWZQJLPqXNMeaVME+V1vfeGY1m8NcyPvFSKlIhnW2Y4dHc/Zg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796652783;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uNlqwsLCB42Kr2vukPN+6VwBIIXwPU5+nbgDgHkJ5+0=;
+	b=jSpCoAmmXthEBpCAvDuFYhjxklT0sM4XQFtiLwgRIATMxO5dNzKwvTNZsZHdujQfxrW0
+	 Icbq3OgvGlaQATK+kAYMdts4FhXP2J5D4kze56IvVXbLI6U59WhY3Pf0chCrSsIxEgzHz
+	 3JMvFL4o469AaX75ILpfKKVnDHllXVDc+WWcX6osHMF2Kx3Cx665cgUYpCcnjVmScemAs
+	 8tEFAfagjxPssxTK0UifpzY8LidNptPMvglFhoRaXZPpHRUl9i33Cz4PRvU1cWzaXL/3v
+	 uXzDh2ndIOwP1MNxCsO9Y+zL8Ij2dTv9Kr8pqFNIqqjpy7hcw9uQsrekgD9RTKJQHGg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79EF606A337
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 14:09:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E79EF606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=clH9Xcbi;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=aL+KplCI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796652545;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+HC2RH02EXAlDLTxMDdgwW0091PI8cc5Qv7Rg7VVohk=;
-	b=clH9XcbiVXe3pb0Z1XVYmOoGBQCnjhFiwW5PVoFXp03zQnbKFH8F9CQh30lN/uy2OHXpfw
-	+PL5Gd0q3yd55s5jJCEV0vlTfZdBNOLuFCbqBxcaGUG6dtBjeOBCLHa1cTN8aAvAWToPqz
-	fwSf6rXfRybh5ST+3Nl6B231x5Kx7bk=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-388-Qcg8noH7Ntm9c55QJ0a6Zw-1; Mon, 7 Dec 2026 14:09:02 +0000
-X-MC-Unique: Qcg8noH7Ntm9c55QJ0a6Zw-1
-X-Mimecast-MFC-AGG-ID: Qcg8noH7Ntm9c55QJ0a6Zw_1796652542
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4ba01393800so19078875e9.1
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 06:09:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796652541; x=1797257341; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+HC2RH02EXAlDLTxMDdgwW0091PI8cc5Qv7Rg7VVohk=;
-        b=aL+KplCIATvmye3x02f8nFRl4VyC50omh2C+QgkMwljz4YcWR6Tu+QGbJQI7O+pRy2
-         HvPAcTWbFUYrEErXrq9wyRdpBHRkaPRQ2Ib6iGIC+A54Pbc//QTZcUUCe6uZ4Oo02cij
-         Ev1FJ81GWDP25TeX8I50dbvUK1dYQvNPFUMK5jwuN+dqqayBWzpMW+K+gSFGrhzoQP44
-         wVFByVOJ1TSg5439DS2b8DvFN0xvXmyNKzIUBKmSPHXwn72JzshKMCN3JbY1I1/qpAjS
-         smtdqi6R8mhHG70aU5aSpmvx+GH68RADiIyTE64pJgTcxs4Bv6obN+Als+bVcDg93jTq
-         D36g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796652541; x=1797257341;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+HC2RH02EXAlDLTxMDdgwW0091PI8cc5Qv7Rg7VVohk=;
-        b=P8mwBruVOGTi66BAm6eZMVIkYv6kViOXv+yuOuIv9yINs6HfnFHGbhxBNpPAZrCfQR
-         vyvXzu+SdYVklzAUyyWXqrsOBQtjiagLNBrKY1LhmBSJt+SRm3AlsUO41Dg0icVSfrj6
-         p1mxhlWGaDLLLk2uThXqI3eLOrExFMD7B9dVFy6cT1VIBl8KhTvzsPFttlpwKfhF7770
-         qAc73/KqI92R2xCMjJv5+GwXLWcdPuYRa49cEj/oRHYM9RTQvc4vQD2ZzN+jFq+oWMXG
-         AHLGQCQr1/P5h+8pLVa8AX/GtoEuCp/GEju4ICZVmudSfMjvawMzto2gj78UaxMPfpFg
-         cJZA==
-X-Forwarded-Encrypted: i=1; AL+hErFMMlAmABMSwk1Nb81TrDaOzaYXcAxXEOvS7BAAePABq1VwjUd3m4fJ+oStKNCBTxJKvK4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z96KUWrbqi4Vs6E0dkQspkD1Yq6nXHNThSU8creEILTtbywLqcU
-	gixwhJL1CLTaRNQR9MLJtonMNPT0/HiCrIv6cyYtH4DKSX4JG3P8ktuIKn0p3IcUi2aCFpwUbxc
-	n9TUUp2Gzg08eXg0N+/LmQhR5JWPCkWYHPWSRUvvNJdwjeYO5/RiZ
-X-Gm-Gg: AZFdTZenULs2+K2zDq5dcmznoGTDBKK5kRsxTsJfoDMv33mjQ9IK9DpLicbEgz3NHOf
-	z9F7jNzIWr7eYumxDNjpen7GnqcDvBbLLj7i0Xi0WC2r7FsLY7zoNSUQ6YrpJE6S94WJwsOO53l
-	TqeEqFmzLfWxaJZ4aV5xn0AJ5qeySc5K33FIIJGpxi350c+RLqe3l1xqTF4+TwMpB84qV6/Rpyy
-	kMS63uwsykgzi1ksvx7yaZDFrjeSFGvOpedd69uqWIRZIqZ04b9ItjUu01i1IDGTvNZoly2QEiM
-	OVAEqxfG8UDZVgz7p3grallKlj0cuymS97ONTM/nEbZrsu4QHdQfT6zA2I+YtwuZZnBMMTfpmTS
-	RafQY9NedRN9CZRppzJZxBlozI5y3WPrfJcr/xTf4PrLKQ0E8TvVjUoKtmNjMtONRZLi0648o0E
-	YRD77lUQ==
-X-Received: by 2002:a05:600c:3510:b0:4a4:fc8c:cfd9 with SMTP id 5b1f17b1804b1-4bbeb8e0e88mr190955675e9.25.1796652541620;
-        Mon, 07 Dec 2026 06:09:01 -0800 (PST)
-X-Received: by 2002:a05:600c:3510:b0:4a4:fc8c:cfd9 with SMTP id 5b1f17b1804b1-4bbeb8e0e88mr190955025e9.25.1796652541139;
-        Mon, 07 Dec 2026 06:09:01 -0800 (PST)
-Received: from [192.168.0.101] (185-219-167-205-static.vivo.cz. [185.219.167.205])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf1679cc8sm157872145e9.0.2026.12.07.06.08.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 06:09:00 -0800 (PST)
-Message-ID: <36f9fc67-dd79-413f-b9e9-aa48ed788aa7@redhat.com>
-Date: Mon, 7 Dec 2026 15:08:58 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id A46A81F00A12;
+	Mon,  7 Dec 2026 14:13:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796652783;
+	bh=uNlqwsLCB42Kr2vukPN+6VwBIIXwPU5+nbgDgHkJ5+0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=AtxkN4Q+jMpKkKuQfaeHi3qu86/BuVwbKieIzMe+lWL2BxymF14owA+G6Dr0qucUw
+	 ZvfcZX7IgaBSoqRmQl3NWc0zQAHgJOa+I9e8cmvqyw0d5u19XAwIGuxsXtaUvtY36V
+	 vEtOe0NdfSuQRQHGoUshqy5b3ojfMQgZCITR+Tn2lKgRzFLpPMD6dVAq3u1Nj5HE2+
+	 3WBLepeqstu+2P0B3G22Qt0yUrXWvTZ7sHjbuZM0L0UX9du2BCc/zK8z0MsKNdWkth
+	 MgSUyuKqvYgjD7vkSsr19hXCJwog3CMH9E5iYRytwtHFLCS8Bhxq5pShEkM1tL2EdJ
+	 5OrfjzuGjU2JA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0343D50D5A;
+	Mon,  7 Dec 2026 14:13:02 +0000 (UTC)
+From: Florent Carli via B4 Relay <devnull+fcarli.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 15:12:39 +0100
+Subject: [PATCH net v2] veth: disable preemption between the NAPI mark and
+ its wake-up
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -111,150 +83,179 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 0/2] bpf, x86: Restrict BPF JIT IBPB flush to
- CPUs that ran BPF
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Valentin Schneider <vschneid@redhat.com>, Dave Hansen
- <dave.hansen@intel.com>, bpf@vger.kernel.org
-Cc: Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- John Fastabend <john.fastabend@gmail.com>, Thomas Gleixner
- <tglx@kernel.org>, Borislav Petkov <bp@alien8.de>,
- Peter Zijlstra <peterz@infradead.org>, Josh Poimboeuf <jpoimboe@kernel.org>,
- Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
- Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- Tomas Glozar <tglozar@redhat.com>, Greg KH <gregkh@kernel.org>
-References: <cover.1796391323.git.vmalik@redhat.com>
- <xhsmhse0dm6n9.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
- <1f691f58-62bb-4d6a-bff9-dfd721517265@intel.com>
- <xhsmhpkvhlz1b.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
- <DNC7DS9HOMRB.2BZDDXJNMKFT2@gmail.com>
-From: Viktor Malik <vmalik@redhat.com>
-Content-Language: en-US
-In-Reply-To: <DNC7DS9HOMRB.2BZDDXJNMKFT2@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com>
+X-B4-Tracking: v=1; b=H4sIANa+FmsC/1WNwQ6CMBBEf4Xs2TVtxSKc/A/DocIWNpFC2qbRE
+ P7dpvHi8c1k3uwQyDMF6KodPCUOvLoM6lTBMBs3EfKYGZRQWipxwURxRmc2Rh9R2lY3NzuSNDX
+ kyebJ8rvoHuAoQp/DmUNc/adcJFmqn63+tyWJEoV6tkLY5ip0c58Ww6/zsC7QH8fxBbtgtPatA
+ AAA
+X-Change-ID: 20261203-veth-napi-rt-1f9678fde1a4
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Stanislav Fomichev <sdf@fomichev.me>
+Cc: netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+ bpf@vger.kernel.org, Toshiaki Makita <toshiaki.makita1@gmail.com>, 
+ stable@vger.kernel.org, Florent Carli <fcarli@gmail.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796652781; l=6661;
+ i=fcarli@gmail.com; s=20261204; h=from:subject:message-id;
+ bh=c4Sa5LTm2jzU47sJHlTdZa4dts3eBeJXwH2rLP7aLiE=;
+ b=k9TrhwWRMqTD0xJgxHvEkKZNbjzA0gHcEWs5upFRuNNkRjs5TyswD+fEjHHGF3v//nfbE9XUR
+ zNGaiybxOfmCFa4rYusblalmgFaQlAjLNywpV+68YLCyxi9zh0lQvck
+X-Developer-Key: i=fcarli@gmail.com; a=ed25519;
+ pk=LtXAbmnVRRI6IWayDMMvVruZ5HRJ3iDEu1u1zxGXq1Q=
+X-Endpoint-Received: by B4 Relay for fcarli@gmail.com/20261204 with
+ auth_id=1740
+X-Original-From: Florent Carli <fcarli@gmail.com>
+Reply-To: fcarli@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On 12/4/26 20:42, Alexei Starovoitov wrote:
-> On Fri, Dec 04, 2026 at 09:46 AM Valentin Schneider <vschneid@redhat.com> wrote:
->> On 04/12/26 08:37, Dave Hansen wrote:
->>> The NOHZ_FULL people aren't running untrusted code anyway. So I'm not
->>> sure why they care in the first place other than being confused.
->>>
->>> Shouldn't you be getting them all running mitigations=off in the first
->>> place?
->>
->> That would make our lives so much easier :-) Unfortunately, no... AIUI with
->> Openshift we can have all sorts of things running on the HK CPUs, it's all
->> containerized but that doesn't really count anymore.
-> 
-> if untrusted tasks stay on HK CPUs there is no need to track every prog.
-> Lets flush HK CPUs as today and track nohz_full CPUs only.
-> 
-> So JIT marks the CPU in the epilogue of unprivileged cBPF only.
-> 
-> I'm strongly against penalizing eBPF.
-> 
-> Instead of patches 1 and 2:
+From: Florent Carli <fcarli@gmail.com>
 
-The problem is that, IIUC, this leaves the "train branch predictor on
-privileged eBPF -> abuse with unprivileged cBPF" exploit open on
-nohz_full CPUs (yes, both privileged eBPF and unprivileged cBPF may run
-on nohz_full CPUs in production).
+On PREEMPT_RT the callers of __veth_xdp_flush() are preemptible: the
+BH-disabled sections of the transmit path leave preemption enabled
+there. A producer can be preempted after napi_schedule_prep() has
+marked the peer's NAPI as scheduled, before __napi_schedule() wakes it
+up. Every later producer then sees rx_notify_masked or
+NAPI_STATE_SCHED set, queues its packet in the ptr_ring and returns.
+When the peer runs threaded NAPI, its thread then sleeps until the
+preempted producer runs again. The other producers do not block on a
+lock, so priority inheritance cannot shorten the wait.
 
-To properly close that, we'd need to write to x86_cbpf_ran after *any*
-BPF program execution (i.e. my original patch, just limited to nohz_full
-CPUs).
+A low priority producer can thus hold the packets of every higher
+priority producer of the same veth for as long as it stays preempted.
+Keeping RT and non-RT traffic on separate interfaces helps and leaves
+a case open: a packet that reaches the veth through the per-CPU backlog
+is transmitted by the task that runs NET_RX on that CPU, which can be
+an ordinary task even when the packet comes from an RT one.
 
-Alternatively, we could directly flush IBPB on nohz_full CPUs after any
-BPF program execution and do the pre-allocation flush on HK CPUs only.
+We traced this on a real machine, with periodic packets delivered
+through a veth whose peer runs threaded NAPI to a real-time reader on
+an isolated CPU, and a nice 19 test sender: the sender was preempted
+for 4.33 ms, the peer's NAPI thread was not woken during that time,
+then was woken 4 us after the sender ran again and polled 23 packets at
+once.
 
-Viktor
+Mark and wake with preemption disabled. preempt_disable_nested() does
+it on PREEMPT_RT only; elsewhere the callers already run with BH, and
+so preemption, disabled. __napi_schedule() takes raw locks only and
+masks interrupts itself, so it is fine to call with preemption
+disabled on PREEMPT_RT.
 
-> 
-> diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
-> index 1abeb9a..8ad4a94 100644
-> --- a/arch/x86/include/asm/nospec-branch.h
-> +++ b/arch/x86/include/asm/nospec-branch.h
-> @@ -444,6 +444,7 @@ extern void write_ibpb(void);
->  
->  #ifdef CONFIG_BPF_JIT
->  extern void bpf_arch_ibpb(void);
-> +DECLARE_PER_CPU(bool, x86_cbpf_ran);
->  #endif
->  
->  #ifdef CONFIG_X86_64
-> diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-> index 4ced10c..baefb8f 100644
-> --- a/arch/x86/kernel/cpu/bugs.c
-> +++ b/arch/x86/kernel/cpu/bugs.c
-> @@ -13,6 +13,7 @@
->  #include <linux/module.h>
->  #include <linux/nospec.h>
->  #include <linux/prctl.h>
-> +#include <linux/sched/isolation.h>
->  #include <linux/sched/smt.h>
->  #include <linux/pgtable.h>
->  #include <linux/bpf.h>
-> @@ -2251,14 +2252,24 @@ static void __init spectre_v2_update_mitigation(void)
->  }
->  
->  #ifdef CONFIG_BPF_JIT
-> +/* Set by JITed unprivileged cBPF on exit, with nohz_full= only */
-> +DEFINE_PER_CPU(bool, x86_cbpf_ran);
-> +
->  static void __bpf_arch_ibpb(void *unused)
->  {
-> +	this_cpu_write(x86_cbpf_ran, false);
->  	write_ibpb();
->  }
->  
-> +static bool bpf_cpu_needs_ibpb(int cpu, void *unused)
-> +{
-> +	return housekeeping_cpu(cpu, HK_TYPE_KERNEL_NOISE) ||
-> +	       READ_ONCE(per_cpu(x86_cbpf_ran, cpu));
-> +}
-> +
->  void bpf_arch_ibpb(void)
->  {
-> -	on_each_cpu(__bpf_arch_ibpb, NULL, 1);
-> +	on_each_cpu_cond(bpf_cpu_needs_ibpb, __bpf_arch_ibpb, NULL, 1);
->  }
->  
->  static bool __init cpu_wants_ibpb_bpf(void)
-> diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
-> index c3edda0..4edf578 100644
-> --- a/arch/x86/net/bpf_jit_comp.c
-> +++ b/arch/x86/net/bpf_jit_comp.c
-> @@ -13,6 +13,7 @@
->  #include <linux/bpf_unwind.h>
->  #include <linux/bpf_verifier.h>
->  #include <linux/memory.h>
-> +#include <linux/sched/isolation.h>
->  #include <linux/sort.h>
->  #include <linux/extable.h>
->  #include <asm/extable.h>
-> @@ -3913,6 +3914,13 @@ emit_jmp:
->  			    !ns_capable_noaudit(&init_user_ns, CAP_SYS_ADMIN)) {
->  				if (emit_spectre_bhb_barrier(&prog, ip, bpf_prog))
->  					return -EINVAL;
-> +				if (static_branch_unlikely(&bpf_pred_flush_enabled) &&
-> +				    housekeeping_enabled(HK_TYPE_KERNEL_NOISE)) {
-> +					/* mov byte ptr gs:[x86_cbpf_ran], 1 */
-> +					EMIT4_off32(0x65, 0xC6, 0x04, 0x25,
-> +						    (u32)(unsigned long)&x86_cbpf_ran);
-> +					EMIT1(1);
-> +				}
->  			}
->  			/* Deallocate outgoing args 7+ area and the slot of BPF_REG_ARENA_SP. */
->  			emit_add_rsp(&prog, outgoing_rsp + (arena_sp_save ? 8 : 0));
-> 
-> pw-bot: cr
+This covers threaded NAPI. Without it, __napi_schedule() leaves the
+poll to the softirq of the producer's CPU, which normally runs when the
+producer leaves its BH-disabled section: a preemption anywhere in that
+section can still hold the packets of the other producers.
+
+Reproducer, in a PREEMPT_RT guest of this tree (4 vCPUs, each on its
+own host CPU): a veth pair, the peer with GRO on and threaded NAPI,
+its thread SCHED_FIFO 50 on CPU 2; a SCHED_FIFO 50 task sends a
+timestamped packet every 250 us from CPU 1; a nice 19 task sends
+100k packets/s on the same veth from CPU 3, where a SCHED_FIFO 10 task
+runs in bursts; a SCHED_FIFO 60 packet socket reader on the peer
+measures the delay of each periodic packet.
+
+Each kernel ran on two sets of host CPUs, 600 s (2.4M periodic
+packets) per burst length. Packets delayed over 1 ms on set A / set B,
+and the worst delay:
+
+  bursts             before                     after
+  1 ms every 1.2 ms  98 / 102, max 2.3 ms       0 / 93 (*), max 0.64 ms
+  4 ms every 5 ms    2105 / 2024, max 4.1 ms    0 / 0, max 0.74 ms
+  10 ms every 12 ms  2241 / 2035, max 10.1 ms   0 / 0, max 0.62 ms
+
+(*) all in a single stall of 24 ms, which was not traced.
+
+To check the window itself, the test kernels also took a parameter
+that delays 50 us between napi_schedule_prep() and __napi_schedule()
+(not part of this patch). With the 1 ms bursts, over 480000 packets:
+29671 over 1 ms before, none (max 0.58 ms) after. With the delay and no
+bursts, both stayed under 0.31 ms.
+
+Tested on this tree: the reproducer above with PREEMPT_RT, and
+tools/testing/selftests/net/veth.sh in a 4-vCPU guest with PREEMPT_RT
+and without it (PREEMPT, PROVE_LOCKING, DEBUG_PREEMPT): all 60 checks
+pass. Without PREEMPT_RT, packets sent through dev_queue_xmit(),
+dev_direct_xmit(), pktgen, a tc redirect, XDP redirect and XDP_TX raise
+no lockdep warning either.
+
+Fixes: 948d4f214fde ("veth: Add driver XDP")
+Cc: stable@vger.kernel.org # 6.12.x
+Signed-off-by: Florent Carli <fcarli@gmail.com>
+---
+Notes (not part of the commit message):
+
+- Guest runs with the patch showed rare stalls of 13 to 24 ms, including
+  the one in the table. Two of them were traced: a vCPU showed no
+  activity for that time, which points to the host.
+- v1 was also tested on the system where we hit this: the Debian 7.3.4
+  PREEMPT_RT kernel with only veth.ko rebuilt, and a nice 19 task
+  sending 2000 packets/s through the same veth as the periodic packets.
+  Without the patch: 6 late (3 over 3 ms) and 2 lost periodic packets in
+  30 min, the first after 14 min. With it: none in 60 min.
+- The reproducer (a small C program and the scripts that build and boot
+  the guest) can be posted if useful.
+- The analysis, the reproducer and this patch were prepared with an AI
+  coding assistant (Claude); I reviewed and tested them and stand by
+  them.
+---
+Changes in v2:
+- Use preempt_disable_nested() (Sebastian).
+- Limit the comment and the commit message to threaded NAPI, where the
+  patch helps (Sashiko review, Sebastian).
+- Drop the veth_poll() hunk: with threaded NAPI the thread re-schedules
+  itself, so a preemption there only delays its own NAPI (Sashiko
+  review). The helper goes with it.
+- Cc stable from 6.12 on: PREEMPT_RT cannot be enabled on x86 before,
+  and preempt_disable_nested() does not exist before 6.1.
+- Explain why separate RT and non-RT interfaces leave a case open
+  (Sebastian's question).
+- Also tested without PREEMPT_RT, with lockdep and DEBUG_PREEMPT,
+  through eight transmit paths (Sebastian's question about a
+  preemptible ndo_start_xmit).
+- New numbers: in the reproducer, the bursts no longer keep one fixed
+  phase against the nice 19 sender.
+- Link to v1: https://lore.kernel.org/r/20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com
+---
+ drivers/net/veth.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index faa837acea7b7ec14445ce54708bb4dd2b9d7fd7..05dcade3c02a353da27865a9cecb0cf255bc54d6 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -303,11 +303,18 @@ static void __veth_xdp_flush(struct veth_rq *rq)
+ {
+ 	/* Write ptr_ring before reading rx_notify_masked */
+ 	smp_mb();
++	/* Once napi_schedule_prep() has marked the NAPI, the other producers
++	 * leave the wake-up to this caller. On PREEMPT_RT the callers are
++	 * preemptible: with threaded NAPI, a preemption here would hold the
++	 * wake-up back for all of them.
++	 */
++	preempt_disable_nested();
+ 	if (!READ_ONCE(rq->rx_notify_masked) &&
+ 	    napi_schedule_prep(&rq->xdp_napi)) {
+ 		WRITE_ONCE(rq->rx_notify_masked, true);
+ 		__napi_schedule(&rq->xdp_napi);
+ 	}
++	preempt_enable_nested();
+ }
+ 
+ static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
+
+---
+base-commit: 90ae4042bd9f35a9098d14b1a12a43df9b326e2b
+change-id: 20261203-veth-napi-rt-1f9678fde1a4
+
+Best regards,
+-- 
+Florent Carli <fcarli@gmail.com>
+
 
