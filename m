@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642388;
-	b=U6G7ADZ3Pbfgw9R0gEfggsQRHHVz8Qs8W2a1XLEppbMSvXbi5WqtbfdYEeOTwDJLEfzf
-	 F0hal9padQ+gfllX3p9gAOlWEoI8CB4RMlav+19lcA8E5ToHA3QRON4ZssTDliEifgQ3j
-	 CVpJUGfxuQcLvU5EVJxfm4KlDrIKHAipE8pd/3QMafZ3xsin3fds95ITxskb+dOMXUyy8
-	 uWg9KCTGqvMvM3DatNyJu0+QAUfdYFPuUcnLTlVLC81cJ/xeFdE342tWooL6QmlghJorY
-	 7i5oyBoCOOODCT0aPjheq0z3zYc2qE8qhu6VAUxrA1DTJeA8Mwg6hIEWe4fp5hNHgUA==
+	t=1796642614;
+	b=eWLC+4UqRrUWdUeMkx/lJiqpTqjCS5yCoUcfOXR2EDQF+tLQcmX6FD6WgR+otUwG28Gc
+	 PC4OT3LhHofjYDZdJ9TEc8CMsM9mgVvUjmFIJITAVanq8R551qnmrsbnFKstfdYwcSdWR
+	 OVTWvZhattAGWhbphKnsODphk/roygCr1jZa8XBMJh4Nn2rIjY0LNNeMcNqhJrYHY2u/R
+	 oIHn0IPZ6A9CjwTN9bt7v1wn+smbuNjUkhSqtuLgj6qRwNWn8bxHAvLY0vV99+2DYYb3D
+	 J4/WCE/pIv1jPZFLwzHClZhHgOzvm5A/jGKEJlAUDwe1W88DkXzDwgSzqVk9Pf+YHKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642614;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=hxK9uXErWeIATzYVp3UKGlPsCThzUVVauDPOIyrZO9I=;
-	b=JQLOxRgmY722bnFXkdpU6ehsszT7KoHjczcLEINehItnCd19zbqiZeiYCRi1sYumYzQo
-	 IN2oGvu79PAncmtXRJN3G2hwzImBgkIfJCqbZvXmGSlHC2kme72P3iKgMO4zCSEqXmz/4
-	 H0+uQpXc+jYLnnjxeily0tFHZF8lMJiFe8VLohfiChNiwvbznGHH8NlbYsRqJ4UKhufGJ
-	 8tY9sFGz241GBllF5jo11vHStehXobEKNizTkZ+tiKba5LMGbXSJmgmOIMnCaIKAvAaZ6
-	 sNjAWJrlKA24y4g2SsqYpwFG09v45Mc0xOQBzZA3vWqgEvIzR985v3j+mPj1+MGW9jg==
+	bh=4HGZzgdMaV5nLQ2NoXGDm0mLbmF6q1zBCgqbWAI3syg=;
+	b=0AKkNDIV1Mn7nUTQIyvfLbAolHWegmxizv7OtGylMR7NKHcIb1uMAfkzqXYRXonG0Z3P
+	 NCDVJic14YM0xKWNsl8qXWHuzvxwGqEOW4OlVO5gN2qZxa+8brMexxbeW+dbxF/SLqPAo
+	 Y0eybmvqSHi/PVV+3BcU1n+pVSyf1oiS3s8AGo71xi0+u+5ohIi7zp7lJAo3+IWrTHYpd
+	 oLYey6OSudzBt8HR4V72FAUwgvI1Xr5LW4VtwunKiOGQmyUACLHcNYm+AnuUa5CwQNqaG
+	 rCU6OlWNnIj8HCdziUUohdjQxwLpl2A3zI9bZqGdBIiZo7aFhSSxH1kAUV4n19eO+eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSL+PVFW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaGbcsNg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D89A606A333;
-	Mon,  7 Dec 2026 11:19:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E58AA606A31D;
+	Mon,  7 Dec 2026 11:23:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSL+PVFW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D75F1F00A10;
-	Mon,  7 Dec 2026 11:19:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaGbcsNg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CC771F00936;
+	Mon,  7 Dec 2026 11:23:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796642388;
-	bh=hxK9uXErWeIATzYVp3UKGlPsCThzUVVauDPOIyrZO9I=;
+	s=k20260515; t=1796642613;
+	bh=4HGZzgdMaV5nLQ2NoXGDm0mLbmF6q1zBCgqbWAI3syg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CSL+PVFWrOpJstL8v2yvF4gEyrpqKSinfAkWqrw4wpIyt7pc+EAoFeLWiyiw+dzae
-	 1penYdJQxUFA894YHn0IYHCkKM3foyGuy2xJPRz/HZqkXnnFPem68DjZ6HRf3pKHBF
-	 pL8YZ+IHRDeHG3tnHH8hgEptBN7bjfo2uq0kbAYjZKE9hZiCvZJsZ68bt73l0bImfZ
-	 En4gBa36O6F9lX8uGxV13IovYJV+OxtTOCjV3GYBkOLk4HYE4b+V6Das8Bxft5w2qt
-	 3c6DW5pnNVHjlK1W6+1ZmBOOcVQstiHpaAFqk3dgnp53PNlf+7b3FR1QS+wF0Fg1vj
-	 CEccZwsSaA9qw==
-Message-ID: <sashiko-outbox-253884@kernel.org>
+	b=TaGbcsNgSA/2fGaLDvxvSSHeqzkGxiOZBM0A0P4LRJysRFE9HE0Lrt8wZdTiY02OO
+	 KYxVWthvVYdYDwuulf3wOQ23RshMVKTxM1MfibMAAHmuzYN9uXVcam/FAn3J3bXN0F
+	 kYzi44oS49IVttnFWkqVuqwULK1GV+8YyPSBoKIetRUOaTM5ZUqAUyDi3h3TIt3/Jv
+	 Rp9nEjHNf6jvlUCjFdu11O2yLS/jRKDktUc1d1evNyjrgdx6vc8l7VFieqUbId6vNY
+	 rv6ITocA7ROQF0c3dXinzEKBjw72jPb3f+3yYJq4bZR5wCjf6sBiWSmNDl41YFvR7z
+	 EBF9ky8GJKqfA==
+Message-ID: <sashiko-outbox-253893@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 4/8] lsm: remove unused lockdown audit data
+Subject: Re: [PATCH v5 6/8] lockdown: bound the status string with scnprintf
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Cai Xinchen" <caixinchen1@huawei.com>
 Cc: linux-security-module@vger.kernel.org, bpf@vger.kernel.org
-In-Reply-To: <20261207114433.2340643-5-caixinchen1@huawei.com>
+In-Reply-To: <20261207114433.2340643-7-caixinchen1@huawei.com>
 References: <20261207114433.2340643-1-caixinchen1@huawei.com>
- <20261207114433.2340643-5-caixinchen1@huawei.com>
+ <20261207114433.2340643-7-caixinchen1@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:19:48 +0000
+Date: Mon, 07 Dec 2026 11:23:33 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,44 +62,53 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] lsm: security/lsm_audit.c retains unused linux/security.h
-  include
+- [Low] lockdown: unpaired READ_ONCE() on kernel_locked_down in
+  lockdown_read()
 --
 
-commit 607c2ef6e264d8cd0240364c55ea16646ef558d8
+commit f87f4691c1090d4645bfc2a7dcc95392a0dcb192
 Author: Cai Xinchen <caixinchen1@huawei.com>
 
-lsm: remove unused lockdown audit data
+lockdown: bound the status string with scnprintf
 
-This commit drops LSM_AUDIT_DATA_LOCKDOWN, the u.reason member of
-struct common_audit_data, and the corresponding lockdown_reasons[] case in
-audit_log_lsm_data().
+This commit replaces sprintf() with scnprintf() in lockdown_read(),
+sizes the local status buffer from the compile-time lengths of the level
+labels, and snapshots kernel_locked_down with READ_ONCE() before the
+loop.
 
-> diff --git a/security/lsm_audit.c b/security/lsm_audit.c
-> index 955b2e7b2c8e4..4b653edcb77ee 100644
-> --- a/security/lsm_audit.c
-> +++ b/security/lsm_audit.c
-> @@ -393,10 +393,6 @@ void audit_log_lsm_data(struct audit_buffer *ab,
->  				 a->u.ibendport->dev_name,
->  				 a->u.ibendport->port);
->  		break;
-> -	case LSM_AUDIT_DATA_LOCKDOWN:
-> -		audit_log_format(ab, " lockdown_reason=3D\"%s\"",
-> -				 lockdown_reasons[a->u.reason]);
-> -		break;
->  	case LSM_AUDIT_DATA_ANONINODE:
->  		audit_log_format(ab, " anonclass=3D%s", a->u.anonclass);
->  		break;
+> diff --git a/security/lockdown/lockdown.c b/security/lockdown/lockdown.c
+> index 84efd533fe5a6..ee265deb847fe 100644
+> --- a/security/lockdown/lockdown.c
+> +++ b/security/lockdown/lockdown.c
+
+[ ... ]
+
+> @@ -134,7 +149,8 @@ static int __init lockdown_lsm_init(void)
+>  static ssize_t lockdown_read(struct file *filp, char __user *buf, size_t=
+ count,
+>  			     loff_t *ppos)
+>  {
+> -	char temp[80] =3D "";
+> +	char temp[LOCKDOWN_STATUS_LEN] =3D "";
+> +	enum lockdown_reason locked_down =3D READ_ONCE(kernel_locked_down);
+>  	int i, offset =3D 0;
 
 [Severity: Low]
-Can #include <linux/security.h> also be removed from security/lsm_audit.c?
+Should this READ_ONCE(kernel_locked_down) be paired with WRITE_ONCE() in
+lock_kernel_down()?
 
-Commit 59438b46471a ("security,lockdown,selinux: implement SELinux lockdown=
-")
-added that include solely for lockdown_reasons[] in the removed
-LSM_AUDIT_DATA_LOCKDOWN case, and nothing else in security/lsm_audit.c uses
-linux/security.h.
+lockdown_write() calls lock_kernel_down() without serialization against
+lockdown_read(), and lock_kernel_down() still performs a plain store to
+kernel_locked_down.  lockdown_is_locked_down() also reads it with a
+plain load.
+
+Under KCSAN, READ_ONCE() racing with a plain store is still a data race
+and does not prevent store tearing on the writer side, which could cause
+lockdown_read() to omit the active-level brackets.
+
+Using WRITE_ONCE() in lock_kernel_down() and READ_ONCE() in
+lockdown_is_locked_down() would make the concurrent accesses consistent.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207114433.2340=
-643-1-caixinchen1@huawei.com?part=3D4
+643-1-caixinchen1@huawei.com?part=3D6
