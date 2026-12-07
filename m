@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641779;
-	b=FI3VWsnzAtO205FS+GwK+kOKsTQ71G8imNwNeoJi3MuY2mvxXiOUE9NHQZIfQoo+y7si
-	 IPOqI2w5iDWhovXIZ0VK9baumqSblgelUqXaK2guQ2BQxV9fxfsS3nFx0yLUBUYadC3XD
-	 KYc41cS55xIiC70Uy45uaHrFv6GFYulXRvEuGgHSLZZQtvPTnDVVowjI/7AwnC29l/Rny
-	 Fjfe59N8x3aU4G74fs35xVgGMMjeiFUSJdCh94KFPfXmlxkP6LZHuor5DlXCGKNaJzlhB
-	 /UlMYtg2bM4FP7D72ykVSrsl01Xw6ZYpNX9iz0zQSUW6PAlTv52ZQnSIO1g+7Bvrp0Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641779;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=FspK5BS36dZcgj5hrTL5MGGxLst7jRUCm9+fdn3xTDs=;
-	b=02vXPtt4vBnuuIcHGdO6gz5PdqOlNPT+/geBt/JlpwyNvBB3VbSEabnNY+7DExu4ltKR
-	 GHn6wa3UMJypszn/IZlJZlORDYLew9ZwciNxaaUJVcg7ySiNuObGaTmM4t5PhgpKPq9uZ
-	 xmWfTjFad1yJ1aSdUoEXhroochLsMH67QSuEN+hcF+H1GQWUgLriAQrLi8hS+NVFVggn2
-	 aC1BJXtJvtgmLFITLcUJqEbist383Zrnx18vBwaVWsH9YEZtbu2cNbJQ+yV1NC4cxOXeX
-	 ZVYlYZUkrxdOjISUx1THMybLhZIOkYt0iTqh6OhlT9x3W4eI3mdnbbKlTjskUdp9nQQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ms7zIhBh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796641806;
+	b=1RzqbB0aPQT7tq99KnVuK8iNDZb5FOtQGXYOUs/IzRKP/E3ppBxTJ9n6VRv+rYZeI2IB
+	 YVScnncQJnm81uiq+JQKo53dUlODdfAKgK5jGH3gtzkz2qCXS+Uadk0v5rvDjcckrWUZK
+	 mFrkqd4rgsl5QnLjWUUirg1OqZd+fwCP8Yrt4RV3sOu0SxM8GaPMaW0TUyE+Hu0BPGNQi
+	 KyS0OUKvWQdvgOt1nbdkIXre7voCzXWpTA9vxXPb9avrBGZtXIpUL3gDYLOYvD6ZtB+DU
+	 hskxUXG/zuDqFz5Kpdj7iZEGEdti177v3mC/5hWW2G0/THXbC/lY7iUpkR6SdF38ebw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641806;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=x/EZYbITHQn6rOJ1J3X1u/92+zQpfQdYcpft9Y1+BNw=;
+	b=s0+thpOqvPrswZ1VbWrQtCzyWXkTJvkZaN0KbksVbKpjbk2sZCaj99smZbpdtUHthaTp
+	 /lfZSpUNcTZTda4rhMJ9zdZM/S8b33sscGEjNYTda85rtTRE4sehc4/hhKH/KrWniMf9z
+	 5KuZWORXNA/Bnol+oto/C9iOVN1+2iwlXvUgPI/TCcQCCtrEUjzp/AcqkBbnBMlIREsf2
+	 FZ2VWUL/EGWymwmOgfeZO58mWuf+u2BZkUXpXgz0yS7eSOBJCZ2o6sYKfxN1gokqgs79Z
+	 oBjkSoIF1NBaNB7YWfHwnCQBuGoMRVawvO7SU9X6+IAFR05abK/ZO5M/Qs4xEzWC0vg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pp52PMrX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F45606A31D;
-	Mon,  7 Dec 2026 11:09:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D03C606A322
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 11:10:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D03C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ms7zIhBh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA6781F00A07;
-	Mon,  7 Dec 2026 11:09:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796641779;
-	bh=FspK5BS36dZcgj5hrTL5MGGxLst7jRUCm9+fdn3xTDs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ms7zIhBhM9ftF5zNLAcr8AIpizDukbARWuVqCyUbqHAvtvlKiZaDelm9qCv3EAdBR
-	 M+fYxdAUKb2iMLVQtMrW5/pUlT3wk+ohabckM1HXXo02Pl6cAAMG9WAbNqubjLMaoj
-	 Qa3XEboePqZto9fANhdQIAgFGamcziRRPMcOdQHC3lmYqyfq7k1PT29Sa/88sg7Osj
-	 eTYO050gQa1jD2yBgEG75MBUDTCEZSQPTOVg/fq4HCyZNiAA9Z4LCFFM7wVX9veh0W
-	 LV9nN6xU5X9/dyWhoIqQNESSkDZfIYJeM3Gt6ZN7kUGm4Uia110oLeC07ON6nqft9H
-	 +XuJj5dz63gGg==
-Message-ID: <sashiko-outbox-253863@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in
- clone3()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-22-jarkko@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-22-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:09:36 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pp52PMrX
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c554563b826so233177366b.1
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 03:10:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796641803; cv=none;
+        d=google.com; s=arc-20260327;
+        b=beVS0KjRtLm/HfFm/rZxvvMdPkS/h8i9r1rOqC/wHy72K3+GVRDGpuK5S+y2edBJvR
+         JX+sgv/AvOEC0v+SJHS2BMAvhdkwbnaCsghCe2s1tqDdi3vRadazSYqMdsapmoE4hud3
+         ZKm4uTJmKPHMegl66GrzUeMJN1Y0vH6WoumAXpiYhmzFpL6DovDM+xv2+bkzuT/BF5a2
+         elpqjuCoEs0Qv+aBo5MPP8oBDrNP/7fCF5G6+9WrA6zgWfimESdpH+4fFvFcqhSY125H
+         Yfir24ijhpz3juE0dN9r59sD7uisMDPbyBP/Kl82ClDP0YHGQuALj5hQWhCrmUIZRYW3
+         uaFA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=x/EZYbITHQn6rOJ1J3X1u/92+zQpfQdYcpft9Y1+BNw=;
+        fh=dx0Oad0XtW4oIMkaLI3/1ndKERYRp9FqawXCWyMVMIo=;
+        b=CM6diGUkKqDyg6FqK+XpV/qJ2ZP3etg/mXz5rVESRLiOYwWRdtZCe/MTow/TVC2QUb
+         mxTecDfchkzo0DcNceUdUO/C/lA8pF5CfNyJbApR+h5okeYk5ZF/2bkRVQ4SGr9I2AkE
+         71IBDMV8fypq0WrDv64gNgJ3T7o31q+ENwtmCij+dmY7iGCNzCuLIxP/n6/jTMBdvlOz
+         L+nv0HF3fQ7kbfuZdzyBCpuBmmiFQH1+RAuyldNPpqaXWS2lfzidTBDpy94M+97uoOOa
+         LO66lDXD7NYgHzo99oTLPMmXkpQ8iS96Dgs96tOan9zVA1dwSHGoCp9nnBL2yWAmIh/A
+         USjA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796641803; x=1797246603; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=x/EZYbITHQn6rOJ1J3X1u/92+zQpfQdYcpft9Y1+BNw=;
+        b=Pp52PMrX2dt6V0ziFALszz29PsHbQjJgrBEYF8+quwsTgDugwEFUn5lhBoe7JdQ0Ve
+         uzRsdfaAZTEefBvh5j5N9Q3mgUUyQc6RB3atZOLvWaVz5xWsU/9MIozC4dKXYGI27KpK
+         4swHo1jhOYkZEVB0E1fP+QBJ8Ukx+JW5m30DpJ2wxgPFW9PUpUTcSn/r7eGIxr9nNaB5
+         KqP1s3YfsGbPrnwLGfwoJJDsr9ItdJyoiKq1qUkoNxwaAgmCFgnVPNGnQpJ254KAwN6P
+         REXcqyh9sOQMwy/ZOI8nNON56W3yTtiEgoQJ8Io1/vnnnHsX4Z8YHx51awwvsbRbqHet
+         6+SQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796641803; x=1797246603;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=x/EZYbITHQn6rOJ1J3X1u/92+zQpfQdYcpft9Y1+BNw=;
+        b=XvYelyvz9SvSJUx7kFyhmqjlORSzrYvkBNzGjHeg2f+jBM669Qp38zfbRu2ueIQTxJ
+         XInHSEsWua9ebUIbPVNt+i5BOuhoPHt1OacqF3HcZug5RpWtP34vX3Lk3E++2krMD0Ui
+         xGgNtV90euUifh+xVNBbsP7BCBNJCVOijr4u4BHXQD/9k1Zcrqz431dXMi7YqV1ISyOW
+         XK0F5fv0Ucz0/yVjXYcCnp29Yx/+glfDs/F3D5DyNwg/Op7T1t2pTQfmwrqgsp8BaqV5
+         89osZ1YeQx/tfRvhUKqHQA9ju9Mg30bZLNmr4cMNVbH/VbODKAFqb9pWO50bMBwqPVTs
+         kXXw==
+X-Forwarded-Encrypted: i=1; AL+hErFZfQQJvC4dzSREbzdWKJm7xWeRWcEfXaorWMh95e1DxBd7Ms6QfO9MtjXnQT8T0yUzlRs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ONlamRmK4xlVbUApE7kY97Bi4pjOCCGxxPpRFsyTwm6KKfKut
+	7sGgXJmddk/3CxU4EWIek1bDaIf7MqZrHJLudLJvagFDnt437eJp5DYGfXf9JOoZN/LSCFgh1L0
+	7tTgP5uyqc4bUS9V1CPugGTZ2gcOF5WU=
+X-Gm-Gg: AZFdTZfliGZskTyiRrPUzMsMJx21xMzj5Obet1mWBKYZCHIgae+BRBju0N3gxTR476R
+	O60ei3bGxV9nd+i4FSY0cB2K4SqlW0nwoaUcyvAtdNqomIjbhUAfF74TjVLRkqKxBH3ViMF99P0
+	bupEo/qT+bjc32tPoHiM/e7rTFr+JljHWgdKTAYyuBtX8VJKD4VPY7Ct68nfI76r9cPlwDoAh+S
+	prbVSZctGzAgkvlRsI1W91bk88c6Kwvid6Y5DzoPcm6pliYhEVNRTPj1aWlQ63qbxxslisxBrjh
+	QpDBP3bGWWavTZ/NWdLAZLG2Wki4BVfqMny0FmoVG7qRucLyevdcXNDwmjNYamzCtGUgN81L2in
+	bFGzcDRAGh1UVI/3MyD8Z309vuSw9ngIrh0qxxQI8U/+pKB/23XPzNl2ATPqARt6B0YngMV5558
+	I1Aq5qiF03czQ+kh0=
+X-Received: by 2002:a17:907:944d:b0:c55:27b1:2dfd with SMTP id
+ a640c23a62f3a-c5527b1325amr341768066b.15.1796641802570; Mon, 07 Dec 2026
+ 03:10:02 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,277 +104,224 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261205172057.53933-2-bestswngs@gmail.com> <CAAVpQUDV5kNyQbcQk2RsOeR5h8xJiQMo0yEdU-2cvXpoaKxcsQ@mail.gmail.com>
+In-Reply-To: <CAAVpQUDV5kNyQbcQk2RsOeR5h8xJiQMo0yEdU-2cvXpoaKxcsQ@mail.gmail.com>
+From: Weiming Shi <bestswngs@gmail.com>
+Date: Mon, 7 Dec 2026 19:09:25 +0800
+X-Gm-Features: Aa3M54psPZ9Xq-SXfnPea0Ns1_WQVAegqq5I8Xgv4wnEEiEzAYjKhY0v-Mu3r64
+Message-ID: <CANgPUi0EoeBv7tukRpp6P6vMtU5Os5f20+TAWneQXM1ftu3NHw@mail.gmail.com>
+Subject: Re: [PATCH net v2] net: init sk_refcnt, sk_state, sk_bpf_storage on clone
+To: Kuniyuki Iwashima <kuniyu@google.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>, Neal Cardwell <ncardwell@google.com>, 
+	Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
+	Geliang Tang <geliang@kernel.org>, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, 
+	Xin Long <lucien.xin@gmail.com>, netdev@vger.kernel.org, mptcp@lists.linux.dev, 
+	linux-sctp@vger.kernel.org, bpf@vger.kernel.org, co+c4bff1ab7d214997@bugs.sh, 
+	Xiang Mei <xmei5@asu.edu>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] fork: global init_fs.seq contention and throwaway refcounts
-  in copy_fs()
-- [Medium] cred: copy_creds() unconditionally overwrites dumpable with
-  suid_dumpable
-- [Medium] runfd: race between bootstrap wakeup and timens_commit()
-  vvar_page init
-- [Low] fork: unconditional path_put() overhead on non-runfd paths in
-  copy_fs()
-- [Low] runfd: runfd_abort() races with pid_ns error check in
-  runfd_finish_fork()
-- [Low] runfd: runfd_prepare_fork() mixes cleanup helpers with goto
-  error handling
---
+Kuniyuki Iwashima <kuniyu@google.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=887=E6=
+=97=A5=E5=91=A8=E4=B8=80 12:25=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On Sat, Dec 5, 2026 at 9:21=E2=80=AFAM Weiming Shi <bestswngs@gmail.com> =
+wrote:
+> >
+> > sk_clone() allocates newsk via sk_prot_alloc() without __GFP_ZERO. With
+> > init_on_alloc off, sk_refcnt, sk_state, and sk_bpf_storage are
+> > uninitialized in security_sk_alloc(). sock_copy() skips sk_refcnt and
+> > calls security_sk_clone() while newsk is still half-initialized and
+> > newsk->sk_bpf_storage still points to the parent's storage. Early BPF
+> > hooks can call bpf_sk_storage_get() on newsk. It shifts by sk_state in
+> > sk_fullsock(), dereferences sk_bpf_storage, and calls
+> > refcount_inc_not_zero(&newsk->sk_refcnt). Uninitialized sk_refcnt can
+> > cause early free after sk_clone() sets it to 2, or refcount saturation
+> > and underflow in sock_put():
+> >
+> >   refcount_t: underflow; use-after-free.
+> >   kernel BUG at lib/refcount.c:37!
+> >   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+> >   RIP: 0010:refcount_warn_saturate (lib/refcount.c:37)
+> >   Call Trace:
+> >    <IRQ>
+> >    bpf_sk_storage_get_tracing (net/core/bpf_sk_storage.c:261)
+> >    bpf_prog_f686ef25e9cfe862_skst_fe+0x83/0xd3
+> >    bpf_trampoline_6442635922+0x4c/0xb4
+> >    sk_filter_charge (net/core/filter.c:1255)
+> >    sk_clone (net/core/sock.c:2594)
+> >    inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
+> >    tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
+> >    tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
+> >    tcp_check_req (net/ipv4/tcp_minisocks.c:934)
+> >    tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2173)
+> >   Kernel panic - not syncing: Fatal exception
+> >
+> > Initialize sk_refcnt, sk_state, and sk_bpf_storage in sk_prot_alloc()
+> > when __GFP_ZERO is not set. Remove the conditional refcount_set() in
+> > bpf_sk_storage_clone().  Move security_sk_clone() out of sock_copy() to
+> > after the clone is initialized and before it is exposed: before
+> > security_inet_csk_clone() in inet_csk_clone_lock() and
+> > mptcp_sk_clone_init(), and before sctp_sock_migrate() in
+> > sctp_clone_sock().
+> >
+> > Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM prog=
+rams")
+> > Reported-by: <co+c4bff1ab7d214997@bugs.sh>
+> > Assisted-by: LLM
+>
+> This tag is obsolete.
 
-commit 0f99322208416a8f7a74a02d5177529da9f250a5
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+Will remove it in v3.
 
-fork: Support CLONE_INTO_RUNFD in clone3()
+>
+>
+> > Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> > ---
+> > v2:
+> >   - Move security_sk_clone() out of sock_copy() into inet_csk_clone_loc=
+k(),
+> >     mptcp_sk_clone_init(), and sctp_clone_sock() (Kuniyuki Iwashima). P=
+lace
+> >     it before sctp_sock_migrate() in sctp_clone_sock(), since migration
+> >     already exposes and unlocks newsk via assoc->base.sk.
+> >   - Document the caller requirement in sk_clone().
+> > v1: https://lore.kernel.org/netdev/20261202185641.4035600-2-bestswngs@g=
+mail.com/
+> >
+> >  include/net/bpf_sk_storage.h    |  7 +++++++
+> >  net/core/bpf_sk_storage.c       |  7 -------
+> >  net/core/sock.c                 | 12 ++++++++----
+> >  net/ipv4/inet_connection_sock.c |  1 +
+> >  net/mptcp/protocol.c            |  1 +
+> >  net/sctp/socket.c               |  2 ++
+> >  6 files changed, 19 insertions(+), 11 deletions(-)
+> >
+> > diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storage.=
+h
+> > index 2926f1f00d65..6435c319ef11 100644
+> > --- a/include/net/bpf_sk_storage.h
+> > +++ b/include/net/bpf_sk_storage.h
+> > @@ -29,6 +29,10 @@ struct sk_buff;
+> >  struct nlattr;
+> >
+> >  #ifdef CONFIG_BPF_SYSCALL
+> > +static inline void bpf_sk_storage_init(struct sock *sk)
+> > +{
+> > +       RCU_INIT_POINTER(sk->sk_bpf_storage, NULL);
+> > +}
+> >  int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk);
+> >  struct bpf_sk_storage_diag *
+> >  bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs);
+> > @@ -38,6 +42,9 @@ int bpf_sk_storage_diag_put(struct bpf_sk_storage_dia=
+g *diag,
+> >                             int stg_array_type,
+> >                             unsigned int *res_diag_size);
+> >  #else
+> > +static inline void bpf_sk_storage_init(struct sock *sk)
+> > +{
+> > +}
+> >  static inline int bpf_sk_storage_clone(const struct sock *sk,
+> >                                        struct sock *newsk)
+> >  {
+> > diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
+> > index 1c59300af05c..02203b89e16e 100644
+> > --- a/net/core/bpf_sk_storage.c
+> > +++ b/net/core/bpf_sk_storage.c
+> > @@ -164,13 +164,6 @@ int bpf_sk_storage_clone(const struct sock *sk, st=
+ruct sock *newsk)
+> >         if (!sk_storage || hlist_empty(&sk_storage->list))
+> >                 goto out;
+> >
+> > -       /*
+> > -        * The maps lead to newsk as soon as an element is linked, but
+> > -        * sk_clone() sets sk_refcnt only later.  Until then it holds w=
+hatever
+> > -        * the slab object held before: no reference can be had yet.
+> > -        */
+> > -       refcount_set(&newsk->sk_refcnt, 0);
+> > -
+> >         hlist_for_each_entry_rcu(selem, &sk_storage->list, snode) {
+> >                 struct bpf_local_storage_elem *copy_selem;
+> >                 struct bpf_local_storage_map *smap;
+>
+> Why are these churn still needed ?
 
-This commit adds CLONE_INTO_RUNFD and struct clone_args.runfd to clone3() so
-callers can spawn child processes directly into a run's namespaces and root
-mount. It also serializes concurrent bootstrap callers until PID 1 is creat=
-ed
-and checks ancestor PID namespaces before publishing a cross-namespace chil=
-d.
+Sorry, I forgot to explain this in the commit message.
 
-> diff --git a/kernel/cred.c b/kernel/cred.c
-> index d01df40a9a386..920970e07b1f6 100644
-> --- a/kernel/cred.c
-> +++ b/kernel/cred.c
+bpf_sk_storage_init() was only to avoid #ifdef CONFIG_BPF_SYSCALL in
+sk_prot_alloc(), and zeroing sk_refcnt in sk_prot_alloc() made this
+refcount_set() redundant. I can drop the bpf_sk_storage.{h,c} changes in
+v3 and use #ifdef in sk_prot_alloc() instead.
 
-[ ... ]
+>
+>
+> > diff --git a/net/core/sock.c b/net/core/sock.c
+> > index 5675053625e6..a4c0075aa4c4 100644
+> > --- a/net/core/sock.c
+> > +++ b/net/core/sock.c
+> > @@ -2262,7 +2262,6 @@ static void sock_copy(struct sock *nsk, const str=
+uct sock *osk)
+> >
+> >  #ifdef CONFIG_SECURITY_NETWORK
+> >         nsk->sk_security =3D sptr;
+> > -       security_sk_clone(osk, nsk);
+> >  #endif
+> >  }
+> >
+> > @@ -2283,6 +2282,11 @@ static struct sock *sk_prot_alloc(struct proto *=
+prot, gfp_t priority,
+> >                 sk =3D kmalloc(prot->obj_size, priority);
+> >
+> >         if (sk !=3D NULL) {
+> > +               if (!(priority & __GFP_ZERO)) {
+> > +                       refcount_set(&sk->sk_refcnt, 0);
+> > +                       WRITE_ONCE(sk->sk_state, 0);
+> > +                       bpf_sk_storage_init(sk);
+> > +               }
+>
+> Same.
 
-> @@ -287,6 +290,20 @@ int copy_creds(struct task_struct *p, u64 clone_flag=
-s)
->  	if (!new)
->  		return -ENOMEM;
-> =20
-> +	if (user_ns) {
-> +		struct task_exec_state *exec_state;
-> +
-> +		if (new->user_ns !=3D user_ns) {
-> +			ret =3D install_user_ns_cred(new, user_ns);
-> +			if (ret < 0)
-> +				goto error_put;
-> +		}
-> +		exec_state =3D rcu_dereference_protected(p->exec_state, true);
-> +		if (exec_state->user_ns !=3D user_ns)
-> +			WRITE_ONCE(exec_state->dumpable,
-> +				   READ_ONCE(suid_dumpable));
-> +	}
+I tested a kernel with only security_sk_clone() moved and
+init_on_alloc=3D0. security_sk_alloc() right below still runs before
+sock_copy(), so an lsm/sk_alloc_security prog calling
+bpf_sk_storage_get() hits uninitialized sk_state/sk_refcnt/sk_bpf_storage,
+or a dangling sk_bpf_storage on a recycled tcp_sock:
 
-[Severity: Medium]
-Can this raise an inherited TASK_DUMPABLE_OFF back up to suid_dumpable?
+  BUG: KASAN: slab-use-after-free in bpf_sk_storage_get+0x5ae/0x690
+  Call Trace:
+    <IRQ>
+    bpf_sk_storage_get+0x5ae/0x690
+    bpf_prog_1d4816f59791fee8_check_sk_alloc+0x43/0x60
+    bpf_trampoline_6442564797+0x65/0xfd
+    security_sk_alloc+0x168/0x230
+    sk_prot_alloc+0x122/0x280
+    sk_clone+0x81/0x1800
+    inet_csk_clone_lock+0x37/0x7b0
 
-If the parent called prctl(PR_SET_DUMPABLE, 0), copy_exec_state() copies
-TASK_DUMPABLE_OFF into the child, and this unconditional write overwrites it
-with TASK_DUMPABLE_ROOT when fs.suid_dumpable=3D2 or TASK_DUMPABLE_OWNER wh=
-en
-fs.suid_dumpable=3D1. Because coredump_skip() only skips dumps when dumpabl=
-e is
-TASK_DUMPABLE_OFF, fs.suid_dumpable=3D2 re-enables core dumps of the copied
-parent address space before execve().
+Also in sk_clone(), sk_filter_charge() runs before
+bpf_sk_storage_clone(), where 22f100bd0134 zeroes newsk->sk_refcnt only
+if the parent has sk_storage. Our fentry/sk_filter_charge reproducer
+still panics on refcount underflow unless sk_refcnt is zeroed earlier.
 
-When fs.suid_dumpable=3D1, task_still_dumpable() also returns true immediat=
-ely
-for TASK_DUMPABLE_OWNER without checking CAP_SYS_PTRACE in
-exec_state->user_ns, allowing processes inside the run to ptrace the child =
-or
-read /proc/<pid>/{exe,mem,fd} before execve(), contrary to DOC:
-CLONE_INTO_RUNFD. Only demoting exec_state->dumpable when it is
-TASK_DUMPABLE_OWNER avoids raising an explicit TASK_DUMPABLE_OFF.
+>
+>
+> >                 if (security_sk_alloc(sk, family, priority))
+> >                         goto out_free;
+> >
+> > @@ -2507,6 +2511,8 @@ static void sk_init_common(struct sock *sk)
+> >   *
+> >   * If @lock is true, the clone is locked by bh_lock_sock(), and
+> >   * caller must unlock socket even in error path by bh_unlock_sock().
+> > + * Caller must call security_sk_clone() once the clone is initialized
+> > + * and before exposing it to concurrent readers.
+> >   */
+>
+> No need to add doc.
 
-[ ... ]
+Ok, will drop it in v3
 
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> index 46032e74e6299..29e63c016c8e8 100644
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
-
-[ ... ]
-
-> @@ -1617,8 +1618,9 @@ enum copy_fs_flags_t {
->  };
-> =20
->  static int copy_fs(u64 clone_flags, struct task_struct *tsk,
-> -		   enum copy_fs_flags_t flags)
-> +		   enum copy_fs_flags_t flags, struct nsproxy *nsproxy)
->  {
-> +	struct path root __free(path_put) =3D {};
->  	struct fs_struct *fs;
-
-[Severity: Low]
-Does declaring root with __free(path_put) at the top of copy_fs() add an
-unconditional path_put() call to every non-runfd fork and thread creation?
-
-__free_path_put expands directly to the out-of-line path_put(), which calls
-dput(NULL) and mntput(NULL) on every exit even when nsproxy is NULL. Handli=
-ng
-the nsproxy case in its own branch or helper would keep this off the normal
-copy_fs() hot path.
-
-> @@ -1635,6 +1637,12 @@ static int copy_fs(u64 clone_flags, struct task_st=
-ruct *tsk,
->  		fs =3D userspace_init_fs;
->  	} else if (flags & COPY_FS_IDLE) {
->  		fs =3D &init_fs;
-> +	} else if (nsproxy) {
-> +		int err =3D mnt_ns_get_root(nsproxy->mnt_ns, &root);
-> +
-> +		if (err)
-> +			return err;
-> +		fs =3D &init_fs;
->  	} else {
->  		fs =3D current->fs;
->  		VFS_WARN_ON_ONCE(current->fs !=3D current->real_fs);
-> @@ -1655,6 +1663,11 @@ static int copy_fs(u64 clone_flags, struct task_st=
-ruct *tsk,
->  	tsk->real_fs =3D tsk->fs =3D copy_fs_struct(fs);
->  	if (!tsk->fs)
->  		return -ENOMEM;
-> +	if (nsproxy) {
-> +		tsk->fs->umask =3D READ_ONCE(current->fs->umask);
-> +		set_fs_root(tsk->fs, &root);
-> +		set_fs_pwd(tsk->fs, &root);
-> +	}
->  	return 0;
->  }
-
-[Severity: Medium]
-Does routing every CLONE_INTO_RUNFD clone through copy_fs_struct(&init_fs)
-introduce unnecessary global lock contention and cacheline bouncing?
-
-copy_fs_struct(&init_fs) takes the single global init_fs.seq spinlock and
-increments init_fs.root and init_fs.pwd refcounts, only for set_fs_root() a=
-nd
-set_fs_pwd() to drop both references right afterward. Concurrent
-clone3(CLONE_INTO_RUNFD) callers into independent runs will serialize on
-init_fs.seq and bounce the global root dentry lockref four times per clone.
-Allocating and initializing a fresh struct fs_struct directly with root and
-READ_ONCE(current->fs->umask) would avoid this.
-
-[ ... ]
-
-> diff --git a/kernel/runfd.c b/kernel/runfd.c
-> index a8df3d78534a8..6758bf7ce2804 100644
-> --- a/kernel/runfd.c
-> +++ b/kernel/runfd.c
-
-[ ... ]
-
-> +int runfd_prepare_fork(struct kernel_clone_args *args)
-> +{
-> +	struct file *file __free(fput) =3D fget(args->run_fd);
-
-[ ... ]
-
-> +	ret =3D runfd_check_namespaces(run);
-> +	if (ret)
-> +		goto err_forking;
-> +
-> +	ret =3D runfd_check_namespace_use(run);
-> +	if (ret)
-> +		goto err_forking;
-> +
-> +	args->run_file =3D no_free_ptr(file);
-> +	args->nsproxy =3D run->ns;
-> +	args->user_ns =3D run->user_ns;
-> +	args->run_bootstrapping =3D bootstrapping;
-> +	return 0;
-> +
-> +err_forking:
-> +	if (bootstrapping)
-> +		runfd_abort(run);
-> +	return ret;
-> +}
-
-[Severity: Low]
-This isn't a bug, but runfd_prepare_fork() mixes scope-based cleanup helpers
-(__free(fput) and scoped_guard()) with goto-based error unwinding
-(goto err_forking) in the same new function.
-
-> +int runfd_finish_fork(struct kernel_clone_args *args,
-> +		      struct task_struct *p)
-> +{
-> +	struct file *file __free(fput) =3D args->run_file;
-> +	struct run *run =3D file->private_data;
-> +	struct pid_namespace *pid_ns =3D run->ns->pid_ns_for_children;
-> +	int ret;
-> +
-> +	args->run_file =3D NULL;
-> +	args->nsproxy =3D NULL;
-> +	args->user_ns =3D NULL;
-> +	if (!IS_ERR(p)) {
-> +		if (args->run_bootstrapping)
-> +			wake_up_all(&run->waitq);
-> +		if (current->nsproxy->time_ns !=3D run->ns->time_ns)
-> +			timens_commit(p, run->ns->time_ns);
-> +		return 0;
-> +	}
-
-[Severity: Medium]
-Can waking waiters before timens_commit() expose an uninitialized timens
-vvar_page to a concurrently spawned child?
-
-runfd_copy() publishes RUNFD_RUNNING during copy_process() and
-runfd_finish_fork() wakes run->waitq before timens_commit() initializes
-ns->vvar_page. Inside timens_set_vvar_page(), ns->frozen_offsets is checked
-locklessly on entry and set to true before timens_setup_vdso_clock_data()
-populates the page:
-
-CPU0 (bootstrapper)               CPU1 (concurrent caller)
-runfd_copy()
-  run->state =3D RUNFD_RUNNING
-runfd_finish_fork()
-  wake_up_all(&run->waitq)
-                                  runfd_prepare_fork()
-                                    sees RUNFD_RUNNING
-                                  copy_process() -> p2
-  timens_commit(p1, ns)
-    timens_set_vvar_page()
-      lock(&timens_offset_lock)
-      ns->frozen_offsets =3D true
-                                  runfd_finish_fork()
-                                    timens_commit(p2, ns)
-                                      timens_set_vvar_page()
-                                        if (ns->frozen_offsets) return;
-                                  wake_up_new_task(p2)
-                                  p2 faults ns->vvar_page  <-- uninitialized
-      timens_setup_vdso_clock_data()
-      unlock(&timens_offset_lock)
-
-If p2 maps ns->vvar_page while it is still zeroed or partially written, vDSO
-clock_gettime() can return {0, 0} for coarse clocks or torn offsets for
-monotonic and boottime clocks. Deferring RUNFD_RUNNING publication and
-wake_up_all() until after timens_commit() completes (or using release/acqui=
-re
-ordering on ns->frozen_offsets after populating vvar_page in
-timens_set_vvar_page()) would close this race.
-
-> +	ret =3D PTR_ERR(p);
-> +	if (args->run_bootstrapping) {
-> +		runfd_abort(run);
-> +		if (ret =3D=3D -EINVAL && !args->set_tid_size &&
-> +		    (READ_ONCE(pid_ns->child_reaper) ||
-> +		     (READ_ONCE(pid_ns->pid_allocated) & ~PIDNS_ADDING)))
-> +			ret =3D -EBUSY;
-> +	}
-> +	if ((ret =3D=3D -ENOMEM || ret =3D=3D -EBUSY) &&
-> +	    !pidns_is_adding(pid_ns))
-> +		return -ESRCH;
-> +
-> +	return ret;
-> +}
-
-[Severity: Low]
-Can calling runfd_abort(run) before inspecting pid_ns misclassify ret on a
-failing bootstrap clone?
-
-If a bootstrap call fails in copy_process() with -EINVAL (for example,
-CLONE_AUTOREAP with a non-zero exit_signal), runfd_abort() resets run->state
-to RUNFD_NEW and wakes any waiting clone3(CLONE_INTO_RUNFD) caller. That
-woken caller can immediately allocate PID 1 or exit before the failing call=
-er
-reads pid_ns->child_reaper, pid_ns->pid_allocated, and pidns_is_adding(),
-turning its -EINVAL into -EBUSY or -ESRCH. Finalizing ret before calling
-runfd_abort(run) would avoid this race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D21
+Thanks,
+Weiming
