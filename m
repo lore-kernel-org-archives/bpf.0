@@ -1,87 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634739;
-	b=XWjqgXaYqLWm3dv+CGRL/2iMxaHXg2qjVxBDk9mBBoLwsUJVFGy612dXp2rl72k/0282
-	 3jPYxu3llCDYe4OVrgCVdkEhA3aHF3fskYkIeuWog52IRyPt3OSkWC3uBRTJ6ndHR31n2
-	 x8s+pZWwGUOlClfQimsjK9HjXJQu7V9Z//gEJKfQLMUuJPh1H2+djoVJ8/8xwPPr6jSr2
-	 2UXcFq5952QiTObdQQp7/Yk3VLPHzGvot1UdFSCWQoG4vVEPompR155A85FQ5ES0gAA+f
-	 BR3s2bMC883L5O8Zmi8W0627rxge61gKAJSfQIxe19x5mINausLebudZZ8dbimdkVWQ==
+	t=1796636186;
+	b=qr9Z4GI8JNHai8d3a3GzGH2Y+LvfTqoRXwdDW7OCFt9c66x5huZqRdNEKv818YeyjsF+
+	 by9pwz77Ey+amk5yXj3XZBq+3R0nZNfzvqqv1OPYDp34Tsu3V4x7mv/m9mNZz4DsC8+KJ
+	 1+V8Cf0pA7DPfFhenezYYp/Gvvg7WiBGF8j169pit1IlgIgkld6418SB6Oqz4l44xlnOX
+	 YHI2vdN7UEN0xJAD4/ZQLBcbP/z4nPHl4OfE6G2ecpGEbfolTWMkNe4oLsExVQy60AjjZ
+	 AjWOaLb8svnPchCQVjRmOhtaYJeTrDegcZx6wvXvURYPloqzjbOrI4RmzsY5W8tjiZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634739;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=0JVddoBKB8lMrx2DSrHvLboYmnuH3wJhUftBCekWEKc=;
-	b=NFouwIKt+suxyd37sT3/yPB36eHt/KhagPllw8iHpfmAZIbdQ0MvkrOAw9fBYQotZHu/
-	 ANgMnILsETY1RNSM/sTJJDuh+rVAurHaK/U5CxMiTiuP4B2suBnqZ8Tm5yFngnkMB5lXi
-	 WF0ZzCJdJxd6HHbkDSK0Je/yeaEwmkt1bNb9chYgU8/hLRDNIr8pF3PUj7TxVqBaoQOOJ
-	 m7S1gQJfa0oDpnmjjRGy+5lLEgjHHPJyEKiA6fmrRAA6jqZRXUlFMc3jB4EWtVKj9Vh5Y
-	 6o4ww7/KGZ9Qf7bkRGwAZy7WPSwkHN/vnaAuNVP08Bqxu25CUtrFjz6/k8VeCj1fX9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636186;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=kSVW71kRO4lIVUj/OBX6STT2Krhk6k+KkCvvNsk4GSU=;
+	b=J7idENT5qbY4FXp8BzdidZJ7j7k9cnmJy2Xzx+hxfeCDs32IviUVLeXeDDjgjNvTevmt
+	 Xl98H20OdWfOIQ6Nc4lRuT9RL1hPgXIwibZeBLsoHLU7f8rPutjm+2VCIB4p8TUU6OgYn
+	 +MKqw/2yMujZDLyNeONQiNZKJIIscM3ve04udGnIHLYaihL4sRR6/PqiB9glp+G4W4IyW
+	 JLYG0S6ZyGihzEYwMzU7VYx85EmC36mlJlGnBcU5G4cf3AvRJcENVc1mhj6n7WtRMWSaL
+	 gFyhoLEt//+WKixxh91jYHnskZlZDyx/F+uQxGNG2t/8cL1A8tYyXj3131gbqXJMc9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax9eQGGg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xgMQFqGL;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=f7tkTRcm;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CBE606A31D;
-	Mon,  7 Dec 2026 09:12:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 453A3606A322;
+	Mon,  7 Dec 2026 09:36:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 453A3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax9eQGGg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E205C1F00A14;
-	Mon,  7 Dec 2026 09:12:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796634739;
-	bh=0JVddoBKB8lMrx2DSrHvLboYmnuH3wJhUftBCekWEKc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ax9eQGGgW+daLjG02xglVmBmEtRmru4YpcmYTP2FJiJb7msOeq6Hhwl2EphGQC0gZ
-	 E7ve1M5amX666s7xIvmskd0mxqwIxWuOZd2PeEIYmJ7gbQMLPpTYaYV8kqTORrffap
-	 HChkKZUbyuVVXnw3reX4pTBizhj8WCFfzj/Uogwq30fwJFNmV9PS3QfUGFITajzBHQ
-	 d+tkRm6Mn5AcdUjeC+EjjCzYsO8qrs72MMCRV+B1v8tHBr5+OMnbddlCqQIix3y3WJ
-	 3Y+Ov1lYueKY+btVv+bFBmEHTqR91dQL4yTnHOulFdAh4wJULto3Rgop56PD3wxrgI
-	 sEPQLz9vtmV3g==
-Message-ID: <sashiko-outbox-253665@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 16/29] runfd: Add runfd() system call
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-17-jarkko@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-17-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 09:12:16 +0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xgMQFqGL;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=f7tkTRcm
+Date: Mon, 7 Dec 2026 10:36:23 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796636184;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kSVW71kRO4lIVUj/OBX6STT2Krhk6k+KkCvvNsk4GSU=;
+	b=xgMQFqGLeGrqRRu7BhvAJRMoA7UPZxIM5ClA1g7nDLXmW9GzM2FiE+0Hc6CX/90oxk2x5M
+	83my8OCxJkIKw/Zr4xbK5owaSGYMhISKyriWc5xwMybWEkdZAdpoLJobKKtBMVRwn31igv
+	HEl85bORsKz4rJ2QIUaEqa0G37KR3+ys8m2kpdhK+GIM/ul205yXoEmxXs3qYUiMXU1xe6
+	gNYwI84nZSGcLtUFSDQN+rBo64aefStd4b7z+PDL/4f2eZke4VGQpbbPBZTQc5tIqFskH6
+	4pYscKc7nbLl9Zxf2TGGRmxhcld2D3GNL485/CPHFEOtKXSyVdg0HN1oxx5NlQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796636184;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kSVW71kRO4lIVUj/OBX6STT2Krhk6k+KkCvvNsk4GSU=;
+	b=f7tkTRcm1m3TmP3u7YCloJRtLhDrdZVQ/VFKO8zK3uVa4hfLjcdPOaEWcbgD+gtVztD1f2
+	/BarwAsZte3eRLAg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Florent Carli <fcarli@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org,
+	Toshiaki Makita <toshiaki.makita1@gmail.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] veth: disable preemption between the NAPI mark and
+ its wake-up
+Message-ID: <20261207093623.1JEfL_Wn@linutronix.de>
+References: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
+ <20261204092007.CKM9zFQP@linutronix.de>
+ <CAJuRqcAyCDyxi3ijhPvpJQth85BnEzD7PWRcnOtV5FRcxp3L1A@mail.gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -90,72 +87,68 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <CAJuRqcAyCDyxi3ijhPvpJQth85BnEzD7PWRcnOtV5FRcxp3L1A@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] runfd: runfd_create() unconditionally allocates replaceable
-  namespaces upfront
-- [Low] runfd: missing GFP_KERNEL_ACCOUNT for struct run in
-  runfd_create()
---
+On 2026-12-04 11:38:09 [+0100], Florent Carli wrote:
+> [...]
+> > I would argue that you shouldn't have a nice-19 task sending packets.
+>=20
+> The nice 19 sender is in the reproducer on purpose: it stands for the
+> traffic we cannot control. Our critical sender runs SCHED_FIFO, but the
+> same host also runs ordinary tasks, and any of them can send ARP, ND or
+> MLD frames that reach the reader's veth. No configuration can make all
+> of them RT.
 
-commit 6a341150e27f5a6dfc5325543f722d636326559f
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+RV (runtime-verification) should complain here because low prio wakes
+high prio. While this reduces the window, you can still have "low prio
+sender" sends a lot of data and "high prio sender" gets at the back of
+the queue.
+veth is not real hardware. Why not have two interfaces, one for low and
+one for high priority.
 
-runfd: Add runfd() system call
+=E2=80=A6
+> > With real hardware, the traffic is usually split into high and low
+> > priority. For that NICs provide queues and you can configure them.
+>=20
+> veth has queues as well, and steering the periodic frames to an rx
+> queue of their own would keep the ordinary traffic away from that
+> queue's NAPI. Its producers would still be the tasks that happen to
+> carry these frames, as above. Our setup also has event frames, just as
+> critical, that RT threads send from housekeeping CPUs: there, any
+> ordinary task that leaves a BH section can carry them to veth_xmit().
 
-This commit adds the runfd() system call, which allocates a struct run
-with a fresh user namespace and new mount, PID, UTS, IPC, network,
-cgroup, and time namespaces, and returns an anonymous-inode file
-descriptor.
+This part I don't follow.
 
-> diff --git a/kernel/runfd.c b/kernel/runfd.c
-> index 395af2a117e16..c74b7e8e270c3 100644
-> --- a/kernel/runfd.c
-> +++ b/kernel/runfd.c
-> @@ -190,3 +190,111 @@ void runfd_exit(struct pid_namespace *pid_ns, struc=
-t task_struct *tsk)
+> On a real NIC, the NAPI of an rx queue is scheduled by that queue's
+> interrupt, from hardirq or from its RT irq thread. On veth, every
+> sender schedules the peer's NAPI at its own priority, and nothing
+> boosts the one that set NAPI_STATE_SCHED.
 
-[ ... ]
+That is correct, but I would expect the RT on non-RT traffic to be
+separated.
 
-> +static struct run *runfd_create(unsigned int flags)
-> +{
-> +	u64 clone_flags =3D CLONE_NEWNS | CLONE_EMPTY_MNTNS | CLONE_NEWPID |
-> +			  CLONE_NEWCGROUP | CLONE_NEWUTS | CLONE_NEWIPC |
-> +			  CLONE_NEWNET |
-> +			  (IS_ENABLED(CONFIG_TIME_NS) ? CLONE_NEWTIME : 0);
+> Without PREEMPT_RT the patch changes nothing, since BH disabled already
+> implies preemption disabled. With PREEMPT_RT the non-preemptible
+> section covers napi_schedule_prep() and the wakeup of the NAPI thread.
+> For v2 I would use preempt_disable_nested(), as
+> Documentation/core-api/real-time/differences.rst suggests for code that
+> relies on BH disabling preemption; it is a no-op without PREEMPT_RT.
+> Would a v2 with the commit message limited to the threaded NAPI case
+> work for you?
 
-[Severity: Medium]
-Should runfd() allow callers to opt out of allocating replaceable
-namespaces (cgroup, UTS, IPC, network, time) upfront?
+Conceptually it looks wrong if the two classes (RT and non-RT) of
+traffic can affect each other. On the other hand it just affects veth
+and is not a class-problem for all drivers. So if this closes the small
+hole, why not.=20
+If it is contained with the nested version then it wouldn't even affect
+!RT traffic. It might yell if there is a preemptible path, I think
+ndo_start_xmit could be preeptible. I'm not entirely sure.
 
-Unconditionally setting all five flags in clone_flags charges each
-ucount quota before RUNFD_SHARE_NSFD (from commit "runfd: Add
-RUNFD_SHARE_NSFD ioctl") can replace them.  If user.max_net_namespaces is
-0, copy_net_ns() fails with -ENOSPC even for a host-networked run.
+> Thanks,
+> Florent
 
-Similarly, a Landlock domain that denies creating any one of these
-namespace types rejects runfd() with -EPERM in hook_namespace_init(),
-even when the caller intends to stay in its current namespace.
-
-Even when permitted, shared-namespace runs allocate throwaway net and IPC
-namespaces only to drop them into cleanup_net() and free_ipc, where
-rcu_barrier() delays dec_net_namespaces() so bursts can spuriously hit
--ENOSPC.  Opt-in flags to inherit them would keep flags =3D=3D 0 isolated.
-
-> +	struct user_namespace *user_ns;
-> +	struct nsproxy *ns;
-> +	struct run *c;
-> +	int ret;
-> +
-> +	c =3D kzalloc_obj(*c, GFP_KERNEL);
-
-[Severity: Low]
-Should struct run be allocated with GFP_KERNEL_ACCOUNT?  The companion
-namespace objects allocated immediately below (nsproxy, user_namespace,
-and the new namespaces) are all accounted to the caller's memcg, leaving
-struct run unaccounted per open runfd.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D16
+Sebastian
