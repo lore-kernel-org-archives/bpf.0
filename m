@@ -1,81 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626573;
-	b=H7/lE9awY9/vU58FfVyboK4RsW8MTExvx30zXEsAVOHe9z0NZ1lq3K3dQf256zv0/2QM
-	 vlQryBhGHvbLFgF3MTwBnvFX2zTO82ZGwU/VP2ypbhvCjrSlEwmEiMpEUdos6+qiytM7A
-	 X/gHC5E21x7kbeAqDNkrvCNIPZ/fwNQS6hDpldTNy0Thkwh0klQfMd6I4hJ/UxhegLu8H
-	 71ndCKRxseOcY++uzAnlHwMEd0pPUKjmguYCCzh69ZntG3y9zAPNsjzmsT1lrNi+CNwVm
-	 dPyqCLnpGSDs05A7dBj9IWEr5YLB29JWj5ZSaCf0WrQJo1B0NUV20yKuwHO0YJpPA7Q==
+	t=1796626577;
+	b=jcyo2pcBd4RPJ3tee/EfiRAUjg2AtTWrgpmG3ffyjNdUGj/IHbLuiY690rxAL79edbWL
+	 t2p9+xDtnVz9tFSOn/q3Y6agGiu48X4mFr6Yuh4fnFpZPpT/4MxpototM9uQf9bt3TJ7A
+	 TNy9hncYWtXsa1WpBJ5SNxOo4Wc1F1ORsCm7IIFA2yJ+nErmyoF9zYDEaQSWWDYx+Lxzm
+	 o6V7XEIwqBTFFpD7x5vCStCWR4jNhDpYrV81FSMDBYu4PAdLa9GpKYG/Li8wEiZWGOLEu
+	 sNIrchWMG6EC344OqNUDHqxRhsbAbzDtpK8kkyg1tFvtSIT3fvl6NpnubRkhCN1aUjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626577;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=BfZ+679AMEFJCIkV4OK+wsg8+L8PhF5KGhN4yx/DQ6Q=;
-	b=b+CmFJVAFNs8lwzOKVkvN5obE3OcGFbS7RiQWanS1t23rBMnIxWQamyOewwyK6YTPWdQ
-	 uxy/ZyzAH97ZKhZjJSVSCfhzod+7KjW6AT7QlQdmrDOH3SBzVjojXI0ltXY2stJ4G0ECe
-	 Uh/kPdjqKWzEhMY6pMMLZJSWhFh+JI83Gs+7UjNYWWFXgGSqF8nZOaWDGG3p/CUXfcxah
-	 9zELFWzIbgGQYmMwcQAKOX7kI/L7fTmkLnAmHyz/qIQZmWfEFBA/LbCG5NyYdM62Sth7I
-	 rbdiar9EUCauPid0HCdYOYW27mAzRJ5yduRQENzWCAnGwA3Vqpgq88gr4F2wWlt4RxQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VRHiyLapaQh89U/UkqWJIG4p3QUpGS4d3ZtPiYboCJk=;
+	b=EAcOLIUA2IWCmq8wHrndPpnoW+JRycscB6Agy4QFcgKfJCWYKOoeVHUwBllxAvJWgvPL
+	 YusvpdoUhPRHqz7hKEJEzVYAd+3tFI69mnF8NBk94gONTuAT9O/M6e2QcPr5UBnFSQ9rz
+	 vKOAUeTp0sy+RwNjtTXIJRGwPAvL3ntq7vwYOVUI3tt7nv9mtozc0HjOatS7PBh7scKOi
+	 eifC3+7maSQwHsa59CZP0VGWtEqHsSXouwaSjrupkZI4OvQlo/NI9pCGZ5f06XIqyvJam
+	 s4TrGar2Ue3WswsV5jz8B5Yz5ikabP7a3TYsD7Z8mHyPLNmE5H4/40B8m6V40zJ5AIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WJgcnI8U;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qPOEHIOh;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BAC4606A31D
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 06:56:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BAC4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3596606A31D
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 06:56:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3596606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WJgcnI8U
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso1828373a91.2
-        for <bpf@vger.kernel.org>; Sun, 06 Dec 2026 22:56:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qPOEHIOh
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f06ff94acfso19497475ad.0
+        for <bpf@vger.kernel.org>; Sun, 06 Dec 2026 22:56:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796626572; x=1797231372; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BfZ+679AMEFJCIkV4OK+wsg8+L8PhF5KGhN4yx/DQ6Q=;
-        b=WJgcnI8UhKIHTLgGJnXW7PlEIERl6IbquNDnQ0SPRymM578vKngdrSER5cE9czJF4v
-         JZLTmK2EGg/SpsDVxSUcxEoGkQ2aYXIV6YjRVmQSPmzRBHvBqBKDnEZpcwkmXwKDZl+m
-         du6eEDPPMs5nqmOYuQ5CpWp8bHzbmC6Q97k2VLL4EuofdDZNGwJCVlKvg95Ts21Od98V
-         JlY5E/lzOSS29ZTfskuN8hYG18poW4oIBMFeoLa7ug1xU90O+RNiEdSlsR9HgokiqCa3
-         dwJmDt5fGpvvoUFkCNSC6OtgiJWWM1xdv9EEtrLfE8wVOK1vhianFRRRqyuZOO67wXX1
-         yYXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796626572; x=1797231372;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796626576; x=1797231376; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BfZ+679AMEFJCIkV4OK+wsg8+L8PhF5KGhN4yx/DQ6Q=;
-        b=EOj00JdkdMN4WQRQHHmK8LbhJ3HXCpBcC5k73iZcu+BI9JUk2qPjmvuRXVrr6A6mMq
-         6gx0jh0GVZuk2hQQm1KwN5NkP1vfxYTC8GDZxnHjrnvlXsCxoA+w4SgHZkC7psRnxcJA
-         UEA0l1Trx2YrhvT5b7Y9wdKy2YMCrRpkrQa18WbUT1rN1JqVBPPXlJV9sGe3FlFg2aH2
-         oMhBRl2yROVuIA0GKQsqPXeR/nLfs0xLM07waIKTPMj5+dB53UEk8i7h6ve7T6HQsDa7
-         +27oUzUpEnpL1niDGtjijLwOGSosTugBSUZ30nnj0uHPYHE8zH7wUyHegaSeoZqXQiTP
-         8hoA==
-X-Gm-Message-State: AB4q+uG7VsiAIEgtUwIVI6N58BL6qnEpOBJPqol0iZv2bS2SM9GKc54G
-	6/+FE3hmV0SX+rWsDkIhgbGCqrIrmB5lVosP+5E2qJdQvSUGI7sE0hDfrpboO+XJ
-X-Gm-Gg: AZFdTZdbN/cD8s82cVtBsC+6NEX8e+lgDERspq3+SDhXG4WHfSpg8qqquscicGVaFU1
-	ER0nV6UkV00NkCx0UlFnYOHCtVBFDoYkGNWlEyhuK0pnf8ZDyQAeTd7mDzl+XkwBgFgnS4heGrD
-	J2jz5sq+WkIfgmxzfASlmNynWsYltYXcVBxpj6NeTuteKMXZ3rBjyvB3MbuNSs5ql7a/7AcVKB5
-	lBVC0DdtYiqymQg+Uv/ObfszTBlq0JbZaWhgBiAzaDRldAYx8qPi1m1SyDnUoQFRNjH2ke9j+2+
-	mTyURUTqjsxxJ3MAaExg9yVoyV/spfH8XH0+cgMvb3+55V2HJZOFkKbXf0RvNL//gVFb2Lsmwxd
-	4nm1x9p708VQ7j9cC/IPWg8YwTFCKKKMVtqDXb7CJXkkyDGGzC6Ckwhmo5U1a33ge3opmZPKMef
-	Vli8u28BpAqxFNhwn7abxcFRcu4jK3WdVIyCZVFIRaFDniJScMAwZdbzXZlIOxZmETsLfXPPvbE
-	7B4+WnGfxSj8y8sbVgqOixylOma9zAVElMr7BzcLT4AeL81zMve+TppENC1k5IueIS1EN3ERYOw
-	OsfD48X+ooBWiq6F5vvO/wRdiE3fJTYfQmHYAeMYBQShlATL/Yy4RV/URmHP8bhljrQLFAjME6I
-	YuXOYDEnapduPuI4i55ukzKhDoszPAK/NjMzwbvuScA==
-X-Received: by 2002:a17:90b:2c88:b0:3b4:d22:8600 with SMTP id 98e67ed59e1d1-3b5e063ec52mr8277467a91.18.1796626572295;
-        Sun, 06 Dec 2026 22:56:12 -0800 (PST)
+        bh=VRHiyLapaQh89U/UkqWJIG4p3QUpGS4d3ZtPiYboCJk=;
+        b=qPOEHIOhL+Dcn9HxFjqJ6dezRIU6UrZtKobmMLFcPU7LwTKMgYaPL9K4uVQbDSG4wG
+         hyrtwRe4PPHwjbb6aw14CIA9KNH8UlK7GrSkyrd9/fe+R/zBew6W+P4Fo+mu2EBOei7e
+         bbdjiocZCljIfDDV7RJUFfYE+uOL7GCne7JXK5KRQYa0gpN9r/w8z46dpcozPJ4S5Jmz
+         CLolcy5OKhdzyHy6PMTriUw0Hl2/okHVHMU57xDWIm6PSGx83wdjz5PXsL0oHjEAJpkf
+         wC5zHJchWkJ+jtw3breVJVotcKXX38stfCwT84sCyeGBzleDwfm/wYu06eJrInic9tZG
+         kGGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796626576; x=1797231376;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VRHiyLapaQh89U/UkqWJIG4p3QUpGS4d3ZtPiYboCJk=;
+        b=U+ozXdoBax6RpA2aj+nX2hU3MLH2MfEGPf1mXhXAQacJzhdQYX1XCl4lJRPMr4DMxG
+         IQudybCvPOpURM2dr4UmGJfBBL+nSREuUrsegnGnHqaVN76oxWYU/1iKyamWkDrLcApw
+         07icKgKi94KRVXR0X8/2shPq9Lw0VWjCf88xm5AFOKXEbvYVG6CCHnUT0R4pfGH3HLB0
+         BgyqiwGdbvP3GboTRSYuqJ+TW9c4/zUozlfHT8fUcOkyVlrSFSuxkrstyaWpK81lUIPE
+         UVHk05rELVbYeX9LEnD/3lbIzfh2sdqf/olY3AHsdgcKn98g9X4KZUAOB93fN7qpH8Fa
+         2Xzg==
+X-Gm-Message-State: AB4q+uEK9VsGY16ioKFpYOKn18o4isl5dR1tTzCXarvpQLms0pOe49Xt
+	f1KcQ6DoH8tgWnxq3VeR5aEBMi+wiUD/rr5gPKEPqJvDkLKYrC8C3h74xBROzWuh
+X-Gm-Gg: AZFdTZcx6PUXD2RLMXAFB7iztR4ZfZY8b4v6prGdbhgt+/ZxgirKYaF/Dm+TxyphvpR
+	omYOBn5TAbt4tb4LriqWGDo8fXdrggR+23QFA0djWM+Sd1z9SkdTkP1rW480/t3NavQXrAMde/n
+	XlvXZ0lAi3J8jRDGMBUntDJ8p5Qnh4VndtiwMYwIkKh0qpPy4wuvJZoLzwalzNMEpuoqKWoWFwu
+	yNuONGdb2GT92lAdkFtc2P596w+JweOUFqyvu4DlT8QmCc/8/Cv2o4Asz0KKB8fQG8WIZ1Xw4JW
+	IJ0xETcDln2gDgWk5TlkPetXfAcKBOlKgSCjtBpONwZKAXuFhU0pzN/24Sl0RQrLTTGCmqbSngM
+	AcnOMwlSLE/GTeKPPN/g7kpHc3SFCMcBHkPPUKpFQPBC9d5UUJOLbRyAtK9D2mFnhFrbyxsgJre
+	tn8LlVq2ZcYjit5c4DTFv6wNIJHjRseNM38whwxhJHmoNWBiQKdqf2oa9QQCZRy1zSIgxwQhOlU
+	NYqAD5e1anEdCmEVrSaWVOXh7i3wk/82pcZsYfjODwYFmef+Wto+tylGOlltaH82s5X7PtuQG4k
+	NOAFox4xlW6dOIULwmakU1bpogB+nN+ToZeZcTphXLuC2SV7RrRCPeHCliZB3ZjjpdCizdU6+zS
+	PEDCQOXNE0q5pNBG2ANyfFQRU0sirD3RqRi4yQxJkAw==
+X-Received: by 2002:a17:90b:164f:b0:3b0:ac2c:1619 with SMTP id 98e67ed59e1d1-3b5e067af39mr8751519a91.39.1796626576110;
+        Sun, 06 Dec 2026 22:56:16 -0800 (PST)
 Received: from EECS-EME049-L01.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc37998sm15586819a91.10.2026.12.06.22.56.11
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc37998sm15586819a91.10.2026.12.06.22.56.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 22:56:11 -0800 (PST)
+        Sun, 06 Dec 2026 22:56:15 -0800 (PST)
 From: Swarn Priya <priya13swarn@gmail.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -91,10 +93,12 @@ Cc: ast@kernel.org,
 	emil@etsalapatis.com,
 	ihor.solodrai@linux.dev,
 	Swarn Priya <priya13swarn@gmail.com>
-Subject: [PATCH bpf-next 0/2] bpf: Keep the upper half of 32-bit results zero
-Date: Sun,  6 Dec 2026 22:55:52 -0800
-Message-ID: <20261207065554.1051065-1-priya13swarn@gmail.com>
+Subject: [PATCH bpf-next 1/2] bpf: Zero-extend 32-bit ALU results whose range is not computed
+Date: Sun,  6 Dec 2026 22:55:53 -0800
+Message-ID: <20261207065554.1051065-2-priya13swarn@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261207065554.1051065-1-priya13swarn@gmail.com>
+References: <20261207065554.1051065-1-priya13swarn@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -106,49 +110,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For a signed division or modulo by a divisor that is not a constant, and
-for a shift whose count may be at least the width of the operation,
-scalar_alu() marks the destination unknown and returns before the zero
-extension that the other 32-bit results get. For a BPF_ALU insn the
-verifier then forgets that the upper half of the register is zero, and
-rejects programs that bound the lower half of such a result and use it
-as an offset. Every BPF_ALU insn other than BPF_END zeroes the upper half
-of its destination, whatever the lower half becomes.
+scalar_alu() does not compute the range of a signed division or modulo
+by a divisor that is not a constant, nor of a shift whose count may be
+at least the width of the operation. For these it marks the destination
+unknown and returns before the zero extension that the end of the
+function applies to the other 32-bit results. For a BPF_ALU insn the
+verifier then forgets that the upper half of the register is zero.
 
-Patch 1 goes to the common zero extension instead of returning. It also
-updates the expected log of an existing alu range test, whose 32-bit
-results are now within 32 bits, so that each commit passes the
-selftests. Patch 2 adds tests for 32-bit lsh, rsh, arsh, sdiv and smod.
+The upper half is zero for every BPF_ALU insn other than BPF_END
+(instruction-set.rst: "'(u32)' indicates that the upper 32 bits are
+zeroed"), whatever the lower half becomes: x86-64 and arm64 use 32-bit
+instructions, which zero it, LoongArch zero-extends every 32-bit result,
+the other JITs rely on the zero extension the verifier inserts when the
+upper half is used, and the interpreter and the fixups of division and
+modulo by 0 or -1 write a u32. The lower half stays unknown: the
+verifier does not compute it for a signed division or modulo by a
+non-constant divisor, and for a shift by 32 or more JITs emit native
+shifts whose result is implementation-defined (see the comment above
+SHT() in kernel/bpf/core.c).
 
-I ran into this with programs from a compiler that keeps 32-bit values
-in 64-bit registers.
+Losing the upper half makes the verifier reject programs that bound the
+lower half of such a result and use it as an offset, e.g.
 
-No Fixes: tag: the verifier was too strict, not unsafe.
+  w7 s/= w6          ; w6 not a constant
+  if w7 > 3 goto out
+  r7 <<= 3
+  r1 = r10
+  r1 += -32
+  r1 += r7           ; math between fp pointer and register with
+                     ; unbounded min value is not allowed
 
-Testing (x86_64, config from tools/testing/selftests/bpf/config, the
-same build with and without patch 1, on bpf-next e34ea5098071; the
-verifier tests were run again on the base below, with the same results):
-- test_progs, test_progs-no_alu32 and test_progs-cpuv4 -t verifier:
-  with the tests of patch 2 but without patch 1, three verifier_alu_range
-  subtests fail; with both patches they pass. No other result changes.
-  (Groups that need bpf_testmod fail in both builds: bpf_testmod does not
-  load in my VM. test_verifier needs it too and was not run.)
-- veristat on the selftests' *.bpf.o (8029 programs): 4 differ. The two
-  new tests go from failure to success; verifier_trip_count
-  rsh32_by_reg_32 and lsh32_by_reg_32 are rejected in both, as they
-  expect, and process 111 instead of 108 and 118 instead of 111
-  instructions.
+Go to the common zero extension instead of returning. The expected log
+of the existing test "not known: a count of 64 or 32, a signed
+division" is updated in this patch, so that each commit passes the
+selftests: after w8 >>= w6 and w8 s%= w6, R8 is now within 32 bits.
 
-Swarn Priya (2):
-  bpf: Zero-extend 32-bit ALU results whose range is not computed
-  selftests/bpf: Test 32-bit results whose range is not computed
+Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
+---
+ kernel/bpf/verifier.c                                  | 3 ++-
+ tools/testing/selftests/bpf/progs/verifier_alu_range.c | 9 ++++++---
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
- kernel/bpf/verifier.c                         |  3 +-
- .../selftests/bpf/progs/verifier_alu_range.c  | 31 +++++++++++++++++--
- 2 files changed, 30 insertions(+), 4 deletions(-)
-
-
-base-commit: a1cee05b9e57ac871fbc20ff7dfc093b22b9923f
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index e49382e654e..5463cc3a977 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -18588,7 +18588,7 @@ void scalar_alu(struct scalar *dst, const struct scalar *src, const struct bpf_i
+ 
+ 	if (!is_safe_to_compute_dst_reg_range(insn, src)) {
+ 		scalar_set_unknown(dst);
+-		return;
++		goto out;
+ 	}
+ 
+ 	/* The count of a shift is a range: a bit of dst can end up in more than one place */
+@@ -18751,6 +18751,7 @@ void scalar_alu(struct scalar *dst, const struct scalar *src, const struct bpf_i
+ 		break;
+ 	}
+ 
++out:
+ 	/*
+ 	 * ALU32 ops are zero extended into 64bit register.
+ 	 *
+diff --git a/tools/testing/selftests/bpf/progs/verifier_alu_range.c b/tools/testing/selftests/bpf/progs/verifier_alu_range.c
+index 7bd13812941..649739cc931 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_alu_range.c
++++ b/tools/testing/selftests/bpf/progs/verifier_alu_range.c
+@@ -147,12 +147,15 @@ __naked void mod32_by_zero(void)
+ 	ALU(0, 3, 128, 127, "w7 %%= w6;" UNLESS("w7 <= 2"));
+ }
+ 
+-/* The cpu takes the count modulo 64 or 32, and a signed division can change the sign */
++/*
++ * A count of 64 or 32 is not reduced in the same way by every cpu, and a signed
++ * division can change the sign. A 32-bit result is still 0 in its upper half.
++ */
+ OK("not known: a count of 64 or 32, a signed division")
+ __msg("r7 >>= r6 {{.*}} R7=scalar()")
+-__msg("w8 >>= w6 {{.*}} R8=scalar()")
++__msg("w8 >>= w6 {{.*}} R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))")
+ __msg("r7 s/= r6 {{.*}} R7=scalar()")
+-__msg("w8 s%= w6 {{.*}} R8=scalar()")
++__msg("w8 s%= w6 {{.*}} R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))")
+ __naked void not_known(void)
+ {
+ 	ALU(63, 1, 128, 127, "r7 >>= r6; r6 += -32; w8 >>= w6;"
 -- 
 2.53.0
 
