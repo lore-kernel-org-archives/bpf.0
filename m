@@ -1,88 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796624258;
-	b=G/BHcKXoByIozoRlXcqp046pRF7CyoVfiqUmUPcd/G1gBpBk9Od0M31w3VW83JPKDmQ9
-	 lY3YoqeE+scRFBxNCjngpp3Zq7UIIkCe6w3mSTOuqr+0cLAqSRxZIlE1iX4RvXvTqIgl7
-	 L2xgwNS3bS66WLmhbJIu1RlreFbJVyZkT072Ushkjz+UiLG7lLz1RxIkf2sMPcMnYALn/
-	 +LEZ/spnxvGCkEQNXO5P/GBZ4JlA04iISdi6bMm20tc2R8usUk5i12WPqWsg6MUAM+zzA
-	 sGNDS+gp/i1KRgPrVPbyd0ESqTP4kQgECWsBlgt4IK44d9EP0eWpqpvp+JXgfcIqRDA==
+	t=1796625839;
+	b=lG3/qz2DPImWi9FYeLHus2l9rLmOAMbJu3lPJLMe//6DGT+go8U+fMBXK/KB3YpkgspU
+	 d4JzjuNQ3yCwg30YjaL0Xpi1egepNv9M88LPFFjFM5IMFu8xETtK2vxlrxpIof55HlN7c
+	 AbjHlec7nBDEODAyHmL228HNo7vVo3L27+OVr849/Vx1TtYHBJ2K5SA/ifNCsr3YSC/Ot
+	 kLJ4r0afpqQXLky/00vfEvGmdcuXQWSccJ6ztg8a33saNb4dSaQp+OnI6Dqn94dpeIc9+
+	 WnzuLkcAsA9V87MBFgf0Mzbq1Rn3Bz1otZOCb4tTPNINm4bdjz7dL/R/jcnBUVQs1og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796624258;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xcjQhgAFYsocbLdnjhPM0dzoJRh61CzOqKUcTH65NEg=;
-	b=4M6rmGkr1vNsCUW3u2OLTTGgSmPGBY9Rw//P7sJTRppRD0avyyfxzo/G4dsn3Uhm7f2h
-	 EyCpSbH2EdMgzA9S1WScmWNWXo8di6AZuGO3cMsluiJWAefhhsewCE8ZSxKK15FzeLjIg
-	 u7p4QgcFjHiMXG6ASJmw+TRZL1DR2ZrkQj9z4GsyJe3TC7VqLWA5oNV2A+Uv0G3rHdbFR
-	 uoj+pEyCSv7h64dFJeQgFWDHaMLvCix7/+S1gEkLl7Bz/Nxa0HR2NzSN09DlOq7C+iupV
-	 epRWZ6zHujo0E/2K1p6Yekq199IlUew3F7tvRjIPw2MjKtwh31DHPOdbbmYfMaGyl2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796625839;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TVc/vko3SvhUSEx6KeVclZjY4NiPxN/utpYT25FfE28=;
+	b=qvhe0Ewc4i57nvnmWd+vwAN2IEk1LQny44wTknEtlGb74MsqOt4p15HBKVetsRO7MSy2
+	 V871jWNKrIEngTynwzJjfZJphPQOVuRQ9J7KLG8OcEqL5q6n1uZi2GLE1FLKqY6xHvV/k
+	 iiMblx9QgcS8Nf1nxxk4yPStfPWSKxjWgbpN5Pe0Z/r/Rvpj5zSMSPUccW0ci1Nu4fkVa
+	 uw1Dtk6BMK6C57mVHh1+5pRFiRn1zaQYDjBvnLuxriPGBn3H1/olB3yiV7FKb4ZvztXXj
+	 EwnArevkybxGH+bYF3cutO1vGcSCXaHzB6AULeFDGV2va3bWPwXMbjQIbVUbA6N+uqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8h6luao;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3fZP9xu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D810606A31D;
-	Mon,  7 Dec 2026 06:17:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 19B93606A31D;
+	Mon,  7 Dec 2026 06:43:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8h6luao
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D2DC1F00A11;
-	Mon,  7 Dec 2026 06:17:35 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3fZP9xu
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 014ED1F00936;
+	Mon,  7 Dec 2026 06:43:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796624258;
-	bh=xcjQhgAFYsocbLdnjhPM0dzoJRh61CzOqKUcTH65NEg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=S8h6luaozCHe0TcAnYsSTInAszo96kuddMUcdBfeyXnldAmZiYG2E5KMDK+5ZRDew
-	 Bj/L375N/ACPMKJ+kJ3cig9S4HFRzZDmkXEKXJcLx4Da/bY4ofzCfGRqY0lLkFZWVp
-	 39UI+uQzepivovZlTXMZIiTZUTlLXhFqY5Scmsg4jKaad7zingduZ++QxThQUFjT27
-	 5tCpaytWHZaebVbydSarW9bKxG+Vdas+Z8SK4Ypy/pUORQktYBfs3OhBvftnoTbvJC
-	 ZI/ooS0dfGR6LYwpOPvWXyOBtCLZwY3eRtarXwRkyDgvRC30Rq9EBP8nBcEYo9JQ0w
-	 sDg/oiSvl5/jw==
-Message-ID: <sashiko-outbox-253390@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 05/29] mount: Support MOVE_MOUNT_T_MNTNS in
- move_mount()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-6-jarkko@kernel.org>
+	s=k20260515; t=1796625838;
+	bh=TVc/vko3SvhUSEx6KeVclZjY4NiPxN/utpYT25FfE28=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Q3fZP9xub1KcONYQnv1ttGD27I5rxONcqTpOzDnOZNiia5L/TO7ISZxXFWCRUSmom
+	 1bYwWH7o/EoJsqnLyKVkRtPTTc42wwy1ZY6tFlxb0ha1+Rfmzgxa/Tx4loHAsAyKRl
+	 5JiIfdZVGvjcD8efAbkKRMOPRVaZz6MqSP8Kc9blghzPNjN8XlEhlwXFFM00u2qUKT
+	 V1NdSGC7uE0qvR0zONt/JkAV+cme9UozgYA3lbn3U3h2dsvE6ymYOSsSOKEbvA8aD8
+	 lZZECdwKyTFbCB7YdcDYQ0FcmOoJIcPEeyba2WcW1BU97xYKlvd0lQ3xs6UXowLMai
+	 f2Tjg0zEjtXsg==
+Date: Mon, 7 Dec 2026 08:43:54 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 00/29] runfd: Staged namespace execution
+Message-ID: <axZVqmI4W_TRE9_j@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-6-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 06:17:34 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,155 +115,37 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] fs: attach_recursive_mnt() wrongly locks propagated secondary
-  mount roots
-- [Medium] fs: move_mount_mntns() bypasses chroot without CAP_SYS_CHROOT
-  or fs->root
-- [Low] fs: move_mount_mntns() returns -EINVAL instead of -EFAULT for
-  NULL path
---
+On Mon, Dec 07, 2026 at 06:40:13AM +0200, Jarkko Sakkinen wrote:
+> RESOURCES
+> =========
+> 
+> [1] https://lwn.net/Articles/780364/
+> [2] https://github.com/jarkkojs/systemd/tree/main
+> [3] https://github.com/jarkkojs/bubblewrap/tree/main
+> [4] https://github.com/jarkkojs/podman/tree/main
+> [5] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/ucells.git/
+> [6] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/
+> [7] https://lore.kernel.org/all/20190217001152.GR2217@ZenIV.linux.org.uk/
+> [8] https://lore.kernel.org/all/20190217001440.GS2217@ZenIV.linux.org.uk/
+> [9] https://lore.kernel.org/all/20261105-b4-cells-v3-0-bc9095937a84@toxicpanda.com/
+> [10] https://lore.kernel.org/all/axYge9SX8wyIr1Bn@kernel.org/
 
-commit 87ff66651cb3ce223cba4b6229612d62a67b95c3
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+Bubblewrap, Podman, and SystemD are a bit too correlated targets to
+derive any conclusions. Getting any of them right gets two other in the
+ballpark right.
 
-mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
+Next, I will patch Chromium's sandbox [1] and try to get that working
+inside a Debian VM. Getting Chromium right gets most of the Linux
+desktops right; at least in the ballpark.
 
-This commit adds the MOVE_MOUNT_T_MNTNS flag to move_mount() so callers
-can attach detached anonymous mount trees directly into a target mount
-namespace referenced by an nsfs file descriptor.
+If the Chromium trial is successful (to be seen), the combined evidence
+will have full end-to-end operating system coverage.
 
-> diff --git a/fs/namespace.c b/fs/namespace.c
-> index 8039935db8d85..5c98b2c5c25a3 100644
-> --- a/fs/namespace.c
-> +++ b/fs/namespace.c
+[1] https://chromium.googlesource.com/chromium/src.git/+/master/sandbox/linux/
 
-[ ... ]
-
-> @@ -2725,11 +2742,22 @@ static int attach_recursive_mnt(struct mount *sou=
-rce_mnt,
->  	hlist_add_head(&source_mnt->mnt_hash, &tree_list);
-> =20
->  	hlist_for_each_entry_safe(child, n, &tree_list, mnt_hash) {
-> +		struct user_namespace *child_user_ns =3D
-> +			child->mnt_parent->mnt_ns->user_ns;
-> +		bool cross_child_src =3D src_user_ns &&
-> +				       !in_userns(child_user_ns, src_user_ns);
->  		struct mount *q;
-> +
->  		hlist_del_init(&child->mnt_hash);
-> -		/* Notice when we are propagating across user namespaces */
-> -		if (child->mnt_parent->mnt_ns->user_ns !=3D user_ns)
-> +		/*
-> +		 * Notice when we are propagating or attaching a foreign
-> +		 * source tree across user namespaces.
-> +		 */
-> +		if (child_user_ns !=3D user_ns || cross_child_src) {
->  			lock_mnt_tree(child);
-> +			if (cross_child_src && list_empty(&child->mnt_expire))
-> +				child->mnt.mnt_flags |=3D MNT_LOCKED;
-> +		}
-
-[Severity: High]
-Should MNT_LOCKED be set on propagated secondary roots here, or only on
-source_mnt itself?
-
-do_move_mount() unconditionally sets src_user_ns =3D old->mnt_ns->user_ns
-for MNT_TREE_MNTNS.  When a host process attaches a detached mount onto a
-shared mount in an init_user_ns mount namespace that has a slave mount in
-a child user namespace, cross_child_src is true for the propagated
-secondary root child, so child receives MNT_LOCKED even though
-lock_mnt_tree() deliberately leaves propagated roots unlocked (p !=3D mnt).
-
-With MNT_LOCKED set on child, umount() and move_mount() on it fail with
--EINVAL inside the slave namespace.  Furthermore, if the master namespace
-lazily unmounts the shared parent mount with MNT_DETACH,
-propagate_mount_unlock() does not clear MNT_LOCKED on child, so trim_one()
-and handle_locked() leave child permanently mounted and un-unmountable
-until the slave mount namespace is destroyed.
-
-[ ... ]
-
-> +static int move_mount_mntns(int from_dfd, const char __user *from_pathna=
-me,
-> +			    int to_dfd, const char __user *to_pathname,
-> +			    unsigned int flags, enum mnt_tree_flags_t mflags)
-> +{
-> +	struct path from_path __free(path_put) =3D {};
-> +	struct path to_path __free(path_put) =3D {};
-> +	struct mnt_namespace *target_mnt_ns;
-> +	unsigned int lflags;
-> +	struct ns_common *ns;
-> +	bool is_root;
-> +	int ret;
-> +
-> +	CLASS(filename_maybe_null, to_name)(to_pathname, AT_EMPTY_PATH);
-> +	if (IS_ERR(to_name))
-> +		return PTR_ERR(to_name);
-> +	if (!to_name)
-> +		return -EINVAL;
-
-[Severity: Low]
-Why is AT_EMPTY_PATH passed to filename_maybe_null() when move_mount()
-forbids MOVE_MOUNT_T_EMPTY_PATH with MOVE_MOUNT_T_MNTNS?
-
-Because getname_maybe_null() returns NULL before faulting when
-AT_EMPTY_PATH is set, passing a NULL to_pathname returns -EINVAL instead
-of -EFAULT, unlike standard move_mount() without MOVE_MOUNT_T_EMPTY_PATH
-or other invalid user pointers.
-
-[ ... ]
-
-> +	target_mnt_ns =3D to_mnt_ns(ns);
-> +	if (is_anon_ns(target_mnt_ns))
-> +		return -EINVAL;
-> +	if (!ns_capable(target_mnt_ns->user_ns, CAP_SYS_ADMIN))
-> +		return -EPERM;
-> +
-> +	is_root =3D to_name->name[0] =3D=3D '/' && to_name->name[1] =3D=3D '\0';
-> +	if (is_root) {
-> +		if (flags & MOVE_MOUNT_BENEATH)
-> +			return -EINVAL;
-> +
-> +		to_path.mnt =3D mntget(&target_mnt_ns->root->mnt);
-> +		to_path.dentry =3D dget(target_mnt_ns->root->mnt.mnt_root);
-> +		mflags |=3D MNT_TREE_MNTNS_INIT;
-> +	} else {
-> +		struct path mntns_root __free(path_put) =3D {};
-> +
-> +		if (to_name->name[0] =3D=3D '/')
-> +			return -EINVAL;
-> +
-> +		ret =3D mnt_ns_get_root(target_mnt_ns, &mntns_root);
-> +		if (ret)
-> +			return ret;
-> +
-> +		lflags =3D LOOKUP_IN_ROOT;
-> +		if (flags & MOVE_MOUNT_T_SYMLINKS)
-> +			lflags |=3D LOOKUP_FOLLOW;
-> +		if (flags & MOVE_MOUNT_T_AUTOMOUNTS)
-> +			lflags |=3D LOOKUP_AUTOMOUNT;
-> +		ret =3D filename_lookup(AT_FDCWD, to_name, lflags, &to_path,
-> +				      &mntns_root);
-
-[Severity: Medium]
-Can a chrooted process without CAP_SYS_CHROOT use move_mount_mntns() to
-resolve paths and mount outside its chroot?
-
-move_mount_mntns() checks only CAP_SYS_ADMIN in target_mnt_ns->user_ns
-and always resolves relative paths from mnt_ns_get_root(), even when
-targeting current->nsproxy->mnt_ns.  In contrast, mntns_install() requires
-CAP_SYS_CHROOT before resolving from mnt_ns->root, and
-grab_requested_root() confines lookups in the caller's own mount namespace
-to current->fs->root.
-
-With an open mount namespace fd such as /proc/self/ns/mnt, a chrooted
-process that retains CAP_SYS_ADMIN without CAP_SYS_CHROOT can probe
-directories, trigger automounts, and attach detached mounts outside its
-chroot jail.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D5
+Br, Jarkko
