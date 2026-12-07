@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682363;
-	b=MgjRYTDhRteCJkJquE1njOEs56VWXD24+4fAEJdwvxtoGdqt/rcAHTTuFLiVKi72FU6w
-	 ziY9ZwzhGmwmBvPUBadUlikq7rKsN0y0xpSz8YWL+rDuvIvy69aWoGq31hM2Mtiv+ZjjD
-	 vUGF0TJ2BZErcbVGPxVGefW9Bzg+6upjRlvNQdaBhhamAFfyXxTz9vFOJnClkeekRfJzS
-	 en5FhQmQsIVrrRo4Yy2ZfD4NTb53cyxHMe0DTxBTTNQo9Gvo5MMTWg7ycaf2LterxoXo7
-	 Sci/xnwNkMtc3TMq2tS9T/7+ex8utDo8NOumbH4Z+a01gviPjS+YZzPwIPHNBtUVYtw==
+	t=1796682601;
+	b=j0wYzEC+V/ll9epNU3zvl7n7aFe5RVxVfcXd26BhM++X3pgqEGXoN+esCw4yKrA0Mb5K
+	 Q8VFPr/0MITtDh5jst8miRETRlB2OvHxrn+dXDZS9Ily+O0voyHw5fQq4Idxn030vBbge
+	 ptVQqw4jL1pZH/xgv2dF1worjjWbbeqRl0Ux+8ryDCrg/p2myPN6rgzBWYV/6o1N7za1d
+	 D8oiiErylKTIVVMmaXIyGFv0uVenliAJ6Ta/hpVG4L4VlhgPyIj9Wz2cQaWTRIC/9OME3
+	 wqYZDYKjw0DlC+N9mY2F6j97uZBjHJluFGEP9BMLq3up1V+RfBOriXJpR4n6pp6lngA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682363;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=K2/6ShlEPU6jky+v9CZtC+v52VvXHdUvSuCHZaXbMlQ=;
-	b=wBNSxfQlTxcQUJ2JsgP0UTShmXYLQmYBl2G6v5JGLV3AMf0LIwXXJRilRYB90R2/heVm
-	 pah9jHVk1YV0bhLbOD/stzfSTqm59ZQhTn+vLLwZ+GVjjHMH+E/CeUJSyJa26z9RY1Ouh
-	 SUzu5K0fAN5IQzyQxhVK8b3agXVb0DmCp8YEforACgcrb4w/zgm0jtJ1+3r7uNpoJKDEz
-	 wJ3etpdpecRy0hXp0vywX/Ec3FWMMKeifVK19QhKMRomiN+mUIgG1zJ0X5SvdPyncWLDo
-	 OS3Rx143nJjpM+bRHvVpYRt2vmmY5tESH67v4h/wmp3Roo39Y1wokm9aWhEC1hlIPOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682601;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=bE4BGtccQ4u5k7z8L8IqhQJFyGSB7a1PhHTf3w/wHUc=;
+	b=2gdMjx7aMdIY1Wqfr8aNe+4ejYrLXM9lHSx06U2jpRO10kENFzcLX+GUwF3glqCC7yfn
+	 qIrodpVgY7/4sB8YNK5SLCX+pN9UIYpmg5Vzdy43lOLCzWd/JvZxG9xBqweob+Znmrkm/
+	 N058Ggadgxisl6wUqbnOqcxJFo22C3/XSFr1Ic5ELsbuBT+s+yKhTfoACMk73iJYXBalJ
+	 nw0MbGgW3+EiGJVoYWGEmxkuiNWQQb/se1J5xfNJxIZjw4RBXb4qmvAkrFecPjzBgxPw3
+	 UsmEQVFIiN/JeclYtbcke6GZ7YwYebYOTUtBc66VPTE8mHuQF/ibZMl5R5dt2ztdA1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DDR53L1/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYwmpow1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 915E5606A68A;
-	Mon,  7 Dec 2026 22:26:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 995DF606A68B;
+	Mon,  7 Dec 2026 22:30:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDR53L1/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8EA1F00936;
-	Mon,  7 Dec 2026 22:26:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYwmpow1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB87B1F00A14;
+	Mon,  7 Dec 2026 22:29:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796682363;
-	bh=K2/6ShlEPU6jky+v9CZtC+v52VvXHdUvSuCHZaXbMlQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DDR53L1/rCpaIN4jMw+w3n/F2inXrRXSvykRiPJ9PFDlaPbb/p8xZEaX9Qsc//Rr3
-	 tnF9/pID3PjZUf9RAwno3XeSVq7DWx0FOd+NPQKTLMVYzfSW3Txmj1CDEBKYj19IeK
-	 MwGfa459J4/DEylVHjJNvGJ6qQIYnyLmaRYNRBXkZcqLY1lbLrrmQTs8y6GkSerX/2
-	 60s6z1rGxDN/h+cTWV6oKCf8IxNiFt4cXOT8LfPLP6K1qFgy9dgjgTXnBIxc5GFvTJ
-	 jwdVEkhE/hjWoPPbJUG66DOvhAliTOl+leIs0JhBQ/yjhBUqueaei6aSZ96me58A90
-	 cP8xQY/fSB86w==
-Message-ID: <sashiko-outbox-255287@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/4] module: Move strong_try_module_get() to module.h
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Mason" <mason@kernel.org>, linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org
-Cc: bpf@vger.kernel.org, "Petr Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261207201254.15208-3-mason@kernel.org>
-References: <20261207201254.15208-1-mason@kernel.org>
- <20261207201254.15208-3-mason@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:26:02 +0000
+	s=k20260515; t=1796682601;
+	bh=bE4BGtccQ4u5k7z8L8IqhQJFyGSB7a1PhHTf3w/wHUc=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=YYwmpow1ufB5ejlnt9eXBUQY4rQIeNd7p3754QMxdyfwFVO50zEH3SqyKKiefPmQH
+	 6YWVAKGCBcr82jPo+tPcqCbmWW0G4zVtPocfaEmg7/7gKT7xAQ7YGuJFbik9weAMd4
+	 jODvKsRSldo9l1HXq3OFP9b0S2WFuh7rSfs6kda1QhAiujMTRB9bBvuEv+SgEsGLd+
+	 GtDngHOH6KjqA/l93KiMlu1VrX5UUZMJNSlbOYYtAwZmoSMVyTWqKplFHK7zrAsq6t
+	 /0JVV06z0uwnkLGIlV5mjqpvMpVVE51sEHaC9mBTmzWh932Y3PFIoOLWeo7G5xdKBJ
+	 M9PGCHZvDwk1A==
+Content-Type: multipart/mixed; boundary="===============0234066104011617382=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,71 +48,58 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Message-Id: <655043a6853fd574bf7e18e565b09a110b5a1e18559023be48305ce7052c9f87@mail.kernel.org>
+In-Reply-To: <20261207195925.14861-3-mason@kernel.org>
+References: <20261207195925.14861-3-mason@kernel.org>
+Subject: Re: [PATCH v3 2/7] fork: make init_task the parent of idle tasks
+From: bot+bpf-ci@kernel.org
+To: mason@kernel.org,brauner@kernel.org,oleg@redhat.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org
+Cc: Felix.Kuehling@amd.com,amd-gfx@lists.freedesktop.org,akpm@linux-foundation.org,peterz@infradead.org,mingo@redhat.com,kees@kernel.org,tj@kernel.org,bsingharora@gmail.com,eddyz87@gmail.com,memxor@gmail.com,yonghong.song@linux.dev,martin.lau@linux.dev,song@kernel.org,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,jason.wessel@windriver.com,danielt@kernel.org,dianders@chromium.org,kgdb-bugreport@lists.sourceforge.net,sched-ext@lists.linux.dev,linux-mm@kvack.org,mason@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon,  7 Dec 2026 22:29:57 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] module: strong_try_module_get() lacks !CONFIG_MODULES no-op stub
---
+--===============0234066104011617382==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit f38c2ccaa3382de995248e647382d3f97723fbc6
-Author: Chris Mason <mason@kernel.org>
+> fork: make init_task the parent of idle tasks
 
-module: Move strong_try_module_get() to module.h
+TL;DR: Commit message only: the Fixes: tag (b637a328bd4f, RCU stall stack
+dumps) seems to point at the wrong commit, since the idle-task parentage
+problem predates it. Should it be dropped or changed?
 
-This commit moves strong_try_module_get() from kernel/module/main.c into
-include/linux/module.h as a __always_inline helper so tracing code can
-call it.
+> The parent of an idle task can be a stale pointer.
+>
+> PID 1's first thread forks the idle tasks and becomes their real_parent.
+> If another thread of PID 1 calls exec, the first one exits and is freed.
+> The idle tasks don't get a new parent then, because they aren't on its
+> list of children. So sched_show_task() or a BPF program can read a freed
+> task_struct.
+>
+> The fix used here is to make init_task the real_parent of idle tasks.
+>
+> Fixes: b637a328bd4f ("rcu: Print remote CPU's stacks in stall warnings")
+> Signed-off-by: Chris Mason <mason@kernel.org>
 
-> diff --git a/include/linux/module.h b/include/linux/module.h
-> index 76f4f35964773..1b386d48a7440 100644
-> --- a/include/linux/module.h
-> +++ b/include/linux/module.h
-> @@ -892,6 +892,32 @@ static inline void add_taint_module(struct module *m=
-od, unsigned flag,
->  }
->  #endif /* CONFIG_MODULES */
-> =20
-> +/**
-> + * strong_try_module_get() - take a reference to a module that has loaded
-> + * @mod: the module, or NULL for built-in code
-> + *
-> + * Unlike try_module_get(), this fails while @mod is still loading, beca=
-use a
-> + * failed load frees the module despite references.
-> + *
-> + * The caller must keep @mod from being freed during the call.
-> + *
-> + * Return: 0 on success, -EBUSY if @mod is in MODULE_STATE_COMING, -ENOE=
-NT
-> + *         otherwise.
-> + */
-> +static __always_inline int strong_try_module_get(struct module *mod)
-> +{
-> +	if (mod && mod->state =3D=3D MODULE_STATE_COMING)
-> +		return -EBUSY;
-> +	/* try_module_get() accepts MODULE_STATE_UNFORMED */
-> +	if (mod && mod->state !=3D MODULE_STATE_LIVE)
-> +		return -ENOENT;
-> +	/* With __always_inline, the module_get trace event shows our caller */
-> +	if (try_module_get(mod))
-> +		return 0;
-> +	else
-> +		return -ENOENT;
-> +}
+Is this Fixes: tag pointing at the right commit?
 
-[Severity: Low]
-Should strong_try_module_get() live inside #ifdef CONFIG_MODULES with a
-return 0 stub in the #else block, alongside try_module_get()?
+b637a328bd4f only added dump_cpu_task() and rcu_dump_cpu_stacks() for RCU
+stall reports.  It did not touch fork_idle(), idle task parentage or
+real_parent handling.
 
-As written, CONFIG_MODULES=3Dn callers passing a struct module pointer load=
-ed
-from memory cannot constant-fold the call to 0.
+The problem described is that fork_idle() lets idle tasks inherit the
+forking thread of PID 1 as real_parent, and that thread is not
+reparented when it exits.  That predates the RCU commit, and readers such
+as sched_show_task() or BPF programs are only the victims.
 
-In commit "tracing: Reject event references on coming modules", switching
-trace_event_try_get_ref() from try_module_get() to strong_try_module_get()
-retains dead pointer checks, mod->state comparisons, and unreachable error
-branches in CONFIG_MODULES=3Dn builds.
+Should the tag be dropped, or changed to the commit that made idle tasks
+children of the forking thread?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207201254.1520=
-8-1-mason@kernel.org?part=3D2
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47930854332
+--===============0234066104011617382==--
