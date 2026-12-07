@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796659839;
-	b=WykESoIS9ELCsbGmfOhEzUi3kq37tVieCOyhuxgYsD7kHb1Ig/GUMGvdTwc/Kq52qbrg
-	 PRCLwgCA+gZKGtPp02lnoVvNQEyn3mhaSKhb6CXaFEGtDytb05RqTtbvM9GoAmnEPNGkF
-	 VjRVt4tZTkg19KlKvAf6FK8d6K9CmYxkYwI+/e7Q0S+7w3BspKwcRN8qfH3dFg1Ek2X+D
-	 FejgeW//U/kTKF7hXBY+HgcTCiaX8fv1p9g0kxI0uYqdFSCuVIybWLahQXnH7AAOn9mK9
-	 AeCN7j+p9nlUp4C0MzJAAWyPu7MZbcKXplHwqVxExKtUTKzgLn3oVggqyNl8/HFR+aw==
+	b=lQusir1DrmQh+LViV4qWLRnC835VRPeFtF+9EXLUWzeqhJquHpNqADNqPE0a23isK513
+	 jjHHXW2L+itrL5TLS0PqKk8oHFyamsfYH7IVSrLfbCLWnYs2Mljn31vaG+aVJFmsiQDeV
+	 8fTYqVzHKmdEbLEq3JsknaOXP5SyRBxdWgtgKczhaEPUpC5yB12QoCiCZzYkhjAAB4OpM
+	 9qe5DL8b4XeHR6cIbMJymFEaLGcfkxr8B/HGBkdSoO/pL0JDF2HUoGE3Gv3hysOCrx3ah
+	 f+/AQVLUgVNJwdN/EBFyQnlkboY0x7yufNrehG7Ovxm+XVxx+p3a4QwCj9XBxBl+bIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796659839;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=L5gpTAbxMtJXYpniWRSvY9HZu7Ps0jm/87sOsppfTZw=;
-	b=12EQ8FHxhkJo+yUKrLTx6qhwj+m43he4OpQFH2sqW0qOksKwwKW1lnxqMwL1nD4OkNdg
-	 DKjnGljeO50+8fFYH1Qa6S6vgUBu0wRGGYkm3ZU3OzB+3n5ZlRFV6JtIh8vLlx+3OkFA7
-	 D78s78jrXJcuWFmaEN+zgLhw/t0+bKUvmOYcO5f0LQgLd+sEVkElyXBh5/KotmdeYOuLZ
-	 yVArJWqTE4+VYoObwE68pBmRAo/sW6tm+erGcTi4ImFnnOnx2O5w7BSPmzOLrIXKGq1Xj
-	 2mKDBJIZ/qHNkEXo3seHlZVVLsf08h2RZre4T+kI3FwmJ63LpuuBQ86AQNLIkZbCfFA==
+	bh=yzryBmtKf1Dj8cK3WfjCdJWCeJfprRp+VJanroOlukY=;
+	b=d/rhAU7GCT6jdetGEsFlFaPP1437k26rr3ed1ySlqTafb/4m4iErOT/XhqoV8McFZSb4
+	 dAe76/4H0M51rEHicoZagy29uAfHrUWQD/qb2KKjm5640ytN1ePa4K0Xq7jbNuXj4fCoL
+	 e7A2LbGzYpI737LMg6dxWcH3FS9YxMRszZ8VKk8etw3qZc+4GtHNbQhBZ+nS9kDQvlAtu
+	 1tiRByBRgR7+iKMSTVGqbN0pHoDbwS0zHgn6mE5c5zhu2lr1cmm539wXxQyUCrxiABxfd
+	 9g6OxgOBDuUuqFT4lKJUOjANlupfD6AGYUXIVYgeLPN0YLTYfzu1G+faoGabTAYlBKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B9gZPGOU;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BC5qIn6b;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEE6F606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC50606A322
 	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 16:10:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEE6F606A330
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAC50606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B9gZPGOU
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so2978388f8f.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BC5qIn6b
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2345555f8f.0
         for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 08:10:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796659837; x=1797264637; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=L5gpTAbxMtJXYpniWRSvY9HZu7Ps0jm/87sOsppfTZw=;
-        b=B9gZPGOUDEtsAUM5FWjbsGk+F9LunNx+VgkStM5x/k1f8V00cAtjbW+Qu4zJRy+PVU
-         ebGHj1JaKgq5IjrRqGQebJDJ16F8/WjfcL4uClY5e3pvnrx0tRnSOWhl7e0Cs/kqRay8
-         MMaFZO5YE87lbmIfmEwnk4TQCY2ynnMLKS1r7AU90Id3YLN7NcL97VJzDWudYSxQG9YG
-         Rrr0Y8A61+/JzO8vBi5fkrG4HhQh7s3YEqD3bIUXKFeoLr9eMG0Z0ocDKXKA6dThUe8/
-         GYWXFQ4BB/QL23OuaUele7fbONWOCp/0INm4qn18Ned/LtDkGM41FJ/eGFJ4czH2BplF
-         gANA==
+        bh=yzryBmtKf1Dj8cK3WfjCdJWCeJfprRp+VJanroOlukY=;
+        b=BC5qIn6b1KUK4ijoeCQmQpG0JQaKo+6j4g2FXkcrrfaVTaylYHLS+cp6qCZLfwFIKb
+         KSfiDaYzuSN2w0NX5eJQLqJO8dae1SnP7E4X8Uq4KQSfr33ST0l9Zd4JdJnflEi0QUNX
+         cn/oP2UeMEoli++1Lp4HuWum1QbXbYwU4om48EjsHmg+jKYSLPCboeGFa+wPSkY6gjKo
+         SswerTHDt8FRcEEvhEKRQjJK9zEfHx4Cki84SX9kWb7dBS7XAEL40nJtN4IlQm1Ed5f7
+         iYUWXA/pjhBo92ogrNenutZ3O++XtKTVlA8WN+eqbPrAcD+Pzx82VJrxq8JD1PcbAd5s
+         6mtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796659837; x=1797264637;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L5gpTAbxMtJXYpniWRSvY9HZu7Ps0jm/87sOsppfTZw=;
-        b=zPI18fNa7l60QPcWD2rxzpM4UroA16mQQECiN31DMv7MkZbKwKC1IZ1KKx2SaCrqou
-         MXfDLqCthIZf93IMGxnA2z7uwSc8h3RmTszXNuAzM91AHdTDUyTmoH3tBkDM43Vpdvor
-         IX69qW+uAbsOBfiU1dVS2VhudSYx7uMAlvOYVKMCnGyWimP5wV6uAT9FuCkT+GnzzB/2
-         cF2XCgn+P3Wf+eNHJnnTUMur9brmVhxNks3VOgoDNLhGJRlCFOY1dZG8SuKrCvvcm5H0
-         ttAcXIeSHktrBlJ9UlxfvNElArshimLvHFB3GmieOxRagIB6egebqgC/BJbxH2mL16Wc
-         3EUg==
-X-Gm-Message-State: AB4q+uEpiC80DaTUYQQDKVMQ5jtrEuCppgr2Hg9FB2RxWAaQODeZ8inR
-	SiG1oz5udt+4E49l54X5pQpkOJ5BJWyZ/XEN6VFQKzKh7GexgqOR8/MXd251Q2Sv
-X-Gm-Gg: AZFdTZeE5DLS/hdDqP9ZcmvbZrzO0jIner6/ZAJJBinWtRGsZpyiN33VlnWokCV/gws
-	fLxoCP7OH0wFdRcYVIP2PFYzOjqckmZFcnIppZ5A0nLepmO1FcqtafAK0t3HZvo6/oG6S6P7gAY
-	4b+toEeHdKVe/VLw1+pUg4eKg7sr/9/THLPRoASVWbkBGCr7R/LgRSt3QmoN9kHeVQj0yuW/kJz
-	n35prp4Ysx8xrMjJ1sesjcAj0NotyvsMOyO+pNmDihIgzMDRhEG+OxDzXLzGMbcLHdS7rsXlEe4
-	7CrIMaRH1aWp0TfrRqExRcdoS+ZZT74UDXrXBxLCsALJfdjbXtLUktFxXX/R4H8O+MSt3UR8B5t
-	jHYeKWEoemYLYcZvNEmMDzPuycKwDxGmqE8/5PSkSoCgKdhey1xsKkM4BU5orzCuVnZoAbeKYvR
-	qoyfFLy98YplEJZzu5JGY0Bek0QcIsnn6YiZ+a7U7LMvgowoCN46zfBRRVVDVWY/kgv9AkXPmn6
-	czfaJjTcABpRuaSYZAm8gFyLUmTyvvt2vMF0I4j+ebSItx1pSqvy34Xn994EEO17XMGOkKAReME
-	8UZhRddh7rgGQd/68kTnfAAlzlNvetOpJ5vaKW25GIMnzFU=
-X-Received: by 2002:a05:6000:178a:b0:4a9:dcdb:2e11 with SMTP id ffacd0b85a97d-4d1eae458c8mr23323640f8f.41.1796659836149;
-        Mon, 07 Dec 2026 08:10:36 -0800 (PST)
+        bh=yzryBmtKf1Dj8cK3WfjCdJWCeJfprRp+VJanroOlukY=;
+        b=Cz1wf9IV4ZAA/SI+1KUGj6/zdhIN2RNrJ/NLfsakZie/KXcxjAg5gAtgi9Y3NA+WoH
+         rhxOKjZHtWb3fbCl9HaABnhXd/UbDNJKxUFQsoJx2aDclNWZBdx9CDrUXgSC17MoB1uK
+         oDuXHJ1WmAQZS9xyRAaIdDKf4D4MfdpBbTNrP2mwfzKmyP9INtkyppHl/jZtzlRCZp/1
+         Ff0voXgViEHXO/xBcrB84ArNXljhwlmOulvRWYYA3fR6BHnpyEJVBhfLiGOv7bCJwffg
+         UPBSXAXvmElH5GsVNax0l6+tCVZQwh9X+4+OL7IwC+++46TZ4Jij/oSur6XVOuoKKblw
+         0DsQ==
+X-Gm-Message-State: AB4q+uHaQWIcHxbFSK/ZfgT1aO32tyX5cKFwLhoHwN5pTm5FQJeX1WLE
+	xtg8FW1OtkvReD/lZzcEvTi0zTqVYedR5869K69O2ml8q3xh02rwsvLFXBViPuT7
+X-Gm-Gg: AZFdTZdxUl2hZoQ1OhFGxplldKGfc3AXhV+iwUUcqFmukBGDU8EPL+wXyulRJPjig5y
+	ySnp/6e/MFtdxSCCcgKViEC5QgvNOMyD39MDeyXFJuJnDYJkwTh8FR5RmEzG/6g4pu8c4bJa9SF
+	iSQ84CICm3uadMTYZVOuXmkOhslyEIlGgWuKd0ys7PwoBuuKoy+qTkR5UKyo96y0Pl+pYYFc9/+
+	NK4R5CY8euQwlj9adRbV3mkgb3GkFdy3j/y2lzv2zySApuBYdL2AnCqp/x+v70ry0LidHDB68xo
+	BIi7Auh9tAcAHDPC/bB3eePe5V32Es1WMEYHXrJ26mZ/JMw710k9ZxnCRonWJjcmRIZXQTT/r8N
+	DduKH1FJobvumKlpeiovlMX1lHu2GG+uLeKDfWfemQY4jxNGIj087E9j7m44I10dbexaQzW3MuA
+	lptAkPCjXuh6L/tO/2rq9EN0gTSS6JxMTc0DlFVX45fm77NP0yQQ44oFFuvHq8rpSKnhOy7Ntl8
+	/+BBVzK6KxA8/7TMotme9l1v7RD+7CjCqNKbDRgejMW4MmHZiRPykhG3rK2LXyYqEvZGIY5iv/e
+	Qn6Ede7duTbUZIqGIob8Cb4gLahpQB41Y5GWfwR+EGZpdDk=
+X-Received: by 2002:a05:6000:290a:b0:4b8:75e5:301d with SMTP id ffacd0b85a97d-4d1dd3af57fmr23628924f8f.0.1796659837192;
+        Mon, 07 Dec 2026 08:10:37 -0800 (PST)
 Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e113sm25427835f8f.52.2026.12.07.08.10.35
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e113sm25427835f8f.52.2026.12.07.08.10.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:10:35 -0800 (PST)
+        Mon, 07 Dec 2026 08:10:36 -0800 (PST)
 From: Anton Protopopov <a.s.protopopov@gmail.com>
 To: bpf@vger.kernel.org,
 	Alexei Starovoitov <ast@kernel.org>,
@@ -93,9 +93,9 @@ To: bpf@vger.kernel.org,
 	John Fastabend <john.fastabend@gmail.com>,
 	Viktor Malik <vmalik@redhat.com>
 Cc: Anton Protopopov <a.s.protopopov@gmail.com>
-Subject: [PATCH v3 bpf-next 4/5] libbpf: Take only functions of a module for a module glob
-Date: Mon,  7 Dec 2026 16:22:22 +0000
-Message-ID: <20261207162225.83915-5-a.s.protopopov@gmail.com>
+Subject: [PATCH v3 bpf-next 5/5] selftests/bpf: Test a vmlinux function ID with the BTF of a module
+Date: Mon,  7 Dec 2026 16:22:23 +0000
+Message-ID: <20261207162225.83915-6-a.s.protopopov@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207162225.83915-1-a.s.protopopov@gmail.com>
 References: <20261207162225.83915-1-a.s.protopopov@gmail.com>
@@ -110,181 +110,279 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A glob of a tracing multi program for a module walks the functions of
-vmlinux too, as the dedup of BTF merges a module function into the
-vmlinux FUNC of the same prototype. But it also takes the vmlinux
-functions which the module doesn't have. For example
-"bpf_testmod:bpf_fentry_*" takes bpf_fentry_test1() of vmlinux. The
-kernel looks the address of each function up by name in the module,
-doesn't find it and refuses the whole link.
+Add a bpf_fexit_test_ret_ppfile() to bpf_testmod which takes an
+argument. The vmlinux function of the same name takes none, so the
+module has a FUNC of its own for it. Check in module_fentry_shadow
+that the ID of the vmlinux function with the BTF of the module gets
+the prototype of the module function: a program which reads the
+argument loads, and a tracing multi link attaches to the FUNC of the
+module. Check in module_attach that libbpf takes the function of the
+module for "bpf_testmod:bpf_fexit_test_ret_ppfile", for both fentry
+and fentry.multi, and that the glob "bpf_testmod:bpf_fentry_*"
+attaches, though it matches functions of vmlinux which bpf_testmod
+doesn't have. Only x86_64 has tracing multi, so the multi parts are
+skipped elsewhere. Split module_fentry_shadow into the subtests
+shadow and multi for that.
 
-Take the FUNC of vmlinux only if the module has a symbol of that
-name in /proc/kallsyms. The program is still attached to the
-function of the module and the vmlinux FUNC only gives its
-prototype. The BTF can't tell a merged function from a missing one,
-but the symbols of the module can.
-
-Fixes: f2aa370dfe57 ("libbpf: Add support to create tracing multi link")
 Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
 ---
- tools/lib/bpf/libbpf.c | 91 ++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 83 insertions(+), 8 deletions(-)
+ .../selftests/bpf/prog_tests/module_attach.c  |  20 +++
+ .../bpf/prog_tests/module_fentry_shadow.c     | 119 ++++++++++++++++--
+ .../selftests/bpf/progs/test_module_attach.c  |  26 ++++
+ .../selftests/bpf/test_kmods/bpf_testmod.c    |  10 ++
+ 4 files changed, 168 insertions(+), 7 deletions(-)
 
-diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-index 0384057b54dc..eca9b22f625b 100644
---- a/tools/lib/bpf/libbpf.c
-+++ b/tools/lib/bpf/libbpf.c
-@@ -13924,8 +13924,67 @@ bool btf_type_is_traceable_func(const struct btf *btf, const struct btf_type *t)
- 	return true;
+diff --git a/tools/testing/selftests/bpf/prog_tests/module_attach.c b/tools/testing/selftests/bpf/prog_tests/module_attach.c
+index 92c336333fcb..9cbb2d0314a4 100644
+--- a/tools/testing/selftests/bpf/prog_tests/module_attach.c
++++ b/tools/testing/selftests/bpf/prog_tests/module_attach.c
+@@ -179,6 +179,26 @@ void test_module_attach(void)
+ 					READ_SZ,
+ 					"bpf_testmod:bpf_testmod_test_read", 0);
+ 	}
++	/* libbpf must pick the function of the module, not the one of vmlinux */
++	if (test__start_subtest("handle_fentry_own_func"))
++		test_module_attach_prog("handle_fentry_own_func", 0, NULL, 0);
++	if (test__start_subtest("handle_fentry_multi_own_func")) {
++#ifdef __x86_64__
++		test_module_attach_prog("handle_fentry_multi_own_func", 0, NULL, 0);
++#else
++		printf("%s:SKIP:tracing multi is supported only on x86_64\n", __func__);
++		test__skip();
++#endif
++	}
++	/* libbpf must skip the functions of vmlinux which the module doesn't have */
++	if (test__start_subtest("handle_fentry_multi_glob")) {
++#ifdef __x86_64__
++		test_module_attach_prog("handle_fentry_multi_glob", 0, NULL, 0);
++#else
++		printf("%s:SKIP:tracing multi is supported only on x86_64\n", __func__);
++		test__skip();
++#endif
++	}
+ 	if (test__start_subtest("handle_fexit"))
+ 		test_module_attach_prog("handle_fexit", READ_SZ, NULL, -EIO);
+ 	if (test__start_subtest("handle_fexit_ret"))
+diff --git a/tools/testing/selftests/bpf/prog_tests/module_fentry_shadow.c b/tools/testing/selftests/bpf/prog_tests/module_fentry_shadow.c
+index bea05f78de5f..9a06e03fffa1 100644
+--- a/tools/testing/selftests/bpf/prog_tests/module_fentry_shadow.c
++++ b/tools/testing/selftests/bpf/prog_tests/module_fentry_shadow.c
+@@ -8,6 +8,7 @@
+ 
+ static const char *module_name = "bpf_testmod";
+ static const char *symbol_name = "bpf_fentry_shadow_test";
++static const char *other_name = "bpf_fexit_test_ret_ppfile";
+ 
+ static int get_bpf_testmod_btf_fd(void)
+ {
+@@ -53,20 +54,16 @@ static int get_bpf_testmod_btf_fd(void)
+ 	return -ENOENT;
  }
  
-+/* The names of the symbols of a module, sorted */
-+struct module_syms {
-+	char **names;
-+	size_t cnt;
-+};
+-void test_module_fentry_shadow(void)
++static void test_shadow(void)
+ {
+ 	struct btf *vmlinux_btf = NULL, *mod_btf = NULL;
+-	int err, i;
++	int err, i, fd;
++	__s32 id;
+ 	int btf_fd[2] = {};
+ 	int prog_fd[2] = {};
+ 	int link_fd[2] = {};
+ 	__s32 btf_id[2] = {};
+ 
+-	if (!env.has_testmod) {
+-		test__skip();
+-		return;
+-	}
+-
+ 	LIBBPF_OPTS(bpf_prog_load_opts, load_opts,
+ 		.expected_attach_type = BPF_TRACE_FENTRY,
+ 	);
+@@ -75,6 +72,12 @@ void test_module_fentry_shadow(void)
+ 		BPF_MOV64_IMM(BPF_REG_0, 0),
+ 		BPF_EXIT_INSN(),
+ 	};
++	/* Reads the first argument */
++	const struct bpf_insn arg_program[] = {
++		BPF_LDX_MEM(BPF_DW, BPF_REG_2, BPF_REG_1, 0),
++		BPF_MOV64_IMM(BPF_REG_0, 0),
++		BPF_EXIT_INSN(),
++	};
+ 
+ 	vmlinux_btf = btf__load_vmlinux_btf();
+ 	if (!ASSERT_OK_PTR(vmlinux_btf, "load_vmlinux_btf"))
+@@ -120,6 +123,26 @@ void test_module_fentry_shadow(void)
+ 	err = bpf_prog_test_run_opts(prog_fd[0], NULL);
+ 	ASSERT_OK(err, "running test");
+ 
++	/*
++	 * The bpf_fexit_test_ret_ppfile() of vmlinux takes no arguments and the
++	 * one of bpf_testmod takes one. A program which reads the argument
++	 * loads with the vmlinux ID and the BTF of the module only if the
++	 * kernel takes the prototype of the module function.
++	 */
++	id = btf__find_by_name_kind_own(mod_btf, other_name, BTF_KIND_FUNC);
++	if (!ASSERT_GT(id, 0, "module func"))
++		goto out;
++	id = btf__find_by_name_kind(vmlinux_btf, other_name, BTF_KIND_FUNC);
++	if (!ASSERT_GT(id, 0, "vmlinux func"))
++		goto out;
++	load_opts.attach_btf_id = id;
++	load_opts.attach_btf_obj_fd = btf_fd[1];
++	fd = bpf_prog_load(BPF_PROG_TYPE_TRACING, NULL, "GPL", arg_program,
++			   ARRAY_SIZE(arg_program), &load_opts);
++	ASSERT_GE(fd, 0, "vmlinux func with module btf");
++	if (fd >= 0)
++		close(fd);
 +
-+static void free_module_syms(struct module_syms *syms)
+ out:
+ 	btf__free(vmlinux_btf);
+ 	btf__free(mod_btf);
+@@ -132,3 +155,85 @@ void test_module_fentry_shadow(void)
+ 			close(link_fd[i]);
+ 	}
+ }
++
++/* A multi program gets the ID with its link */
++static void test_multi(void)
 +{
-+	size_t i;
++	LIBBPF_OPTS(bpf_prog_load_opts, load_opts,
++		.expected_attach_type = BPF_TRACE_FENTRY_MULTI,
++	);
++	LIBBPF_OPTS(bpf_link_create_opts, link_opts,
++		.tracing_multi.cnt = 1,
++	);
++	const struct bpf_insn trace_program[] = {
++		BPF_MOV64_IMM(BPF_REG_0, 0),
++		BPF_EXIT_INSN(),
++	};
++	struct btf *vmlinux_btf = NULL, *mod_btf = NULL;
++	struct bpf_link_info info = {};
++	__u32 len = sizeof(info);
++	int btf_fd, fd, link_fd;
++	__s32 id, own_id;
++	__u32 ids[1];
 +
-+	for (i = 0; i < syms->cnt; i++)
-+		free(syms->names[i]);
-+	free(syms->names);
++#ifndef __x86_64__
++	printf("%s:SKIP:tracing multi is supported only on x86_64\n", __func__);
++	test__skip();
++	return;
++#endif
++
++	btf_fd = get_bpf_testmod_btf_fd();
++	if (!ASSERT_GE(btf_fd, 0, "get_bpf_testmod_btf_fd"))
++		return;
++
++	vmlinux_btf = btf__load_vmlinux_btf();
++	if (!ASSERT_OK_PTR(vmlinux_btf, "load_vmlinux_btf"))
++		goto out;
++	mod_btf = btf_get_from_fd(btf_fd, vmlinux_btf);
++	if (!ASSERT_OK_PTR(mod_btf, "btf_get_from_fd"))
++		goto out;
++	id = btf__find_by_name_kind(vmlinux_btf, other_name, BTF_KIND_FUNC);
++	if (!ASSERT_GT(id, 0, "vmlinux func"))
++		goto out;
++	own_id = btf__find_by_name_kind_own(mod_btf, other_name, BTF_KIND_FUNC);
++	if (!ASSERT_GT(own_id, 0, "module func"))
++		goto out;
++
++	load_opts.attach_btf_obj_fd = btf_fd;
++	fd = bpf_prog_load(BPF_PROG_TYPE_TRACING, NULL, "GPL", trace_program,
++			   ARRAY_SIZE(trace_program), &load_opts);
++	if (!ASSERT_GE(fd, 0, "load multi"))
++		goto out;
++
++	ids[0] = id;
++	link_opts.tracing_multi.ids = ids;
++	link_fd = bpf_link_create(fd, 0, BPF_TRACE_FENTRY_MULTI, &link_opts);
++	if (!ASSERT_GE(link_fd, 0, "vmlinux func with module btf, multi"))
++		goto close_prog;
++
++	/* The link attaches to the function of the module */
++	info.tracing_multi.ids = ptr_to_u64(ids);
++	info.tracing_multi.count = 1;
++	if (ASSERT_OK(bpf_link_get_info_by_fd(link_fd, &info, &len), "link info"))
++		ASSERT_EQ(ids[0], own_id, "module func id");
++	close(link_fd);
++close_prog:
++	close(fd);
++out:
++	btf__free(mod_btf);
++	btf__free(vmlinux_btf);
++	close(btf_fd);
 +}
 +
-+static int load_module_syms(const char *mod_name, struct module_syms *syms)
++void test_module_fentry_shadow(void)
 +{
-+	char line[1024], sym_name[500], sym_mod[64];
-+	size_t cap = 0;
-+	int err = 0;
-+	FILE *f;
-+
-+	f = fopen("/proc/kallsyms", "re");
-+	if (!f) {
-+		err = -errno;
-+		pr_warn("failed to open /proc/kallsyms: %s\n", errstr(err));
-+		return err;
++	if (!env.has_testmod) {
++		test__skip();
++		return;
 +	}
 +
-+	while (fgets(line, sizeof(line), f)) {
-+		if (sscanf(line, "%*x %*c %499s [%63[^]]]", sym_name, sym_mod) != 2 ||
-+		    strcmp(sym_mod, mod_name))
-+			continue;
-+		err = libbpf_ensure_mem((void **)&syms->names, &cap, sizeof(*syms->names),
-+					syms->cnt + 1);
-+		if (err)
-+			break;
-+		syms->names[syms->cnt] = strdup(sym_name);
-+		if (!syms->names[syms->cnt]) {
-+			err = -ENOMEM;
-+			break;
-+		}
-+		syms->cnt++;
-+	}
-+	fclose(f);
++	if (test__start_subtest("shadow"))
++		test_shadow();
++	if (test__start_subtest("multi"))
++		test_multi();
++}
+diff --git a/tools/testing/selftests/bpf/progs/test_module_attach.c b/tools/testing/selftests/bpf/progs/test_module_attach.c
+index 5609e388fb58..cd832333c225 100644
+--- a/tools/testing/selftests/bpf/progs/test_module_attach.c
++++ b/tools/testing/selftests/bpf/progs/test_module_attach.c
+@@ -56,6 +56,32 @@ int BPF_PROG(handle_fentry,
+ 	return 0;
+ }
+ 
++/*
++ * bpf_testmod has a function of its own with the name of a vmlinux function
++ * of another prototype
++ */
++SEC("?fentry/bpf_testmod:bpf_fexit_test_ret_ppfile")
++int BPF_PROG(handle_fentry_own_func, int a)
++{
++	return 0;
++}
 +
-+	if (err) {
-+		free_module_syms(syms);
-+		return err;
-+	}
-+	qsort(syms->names, syms->cnt, sizeof(*syms->names), avail_func_cmp);
++SEC("?fentry.multi/bpf_testmod:bpf_fexit_test_ret_ppfile")
++int BPF_PROG(handle_fentry_multi_own_func)
++{
 +	return 0;
 +}
 +
 +/*
-+ * mod_syms is NULL for a function of the module itself and the symbols of the
-+ * module for a function of vmlinux
++ * Matches bpf_fentry_shadow_test() of bpf_testmod, which has the FUNC of
++ * vmlinux, and functions of vmlinux which bpf_testmod doesn't have
 + */
- static int add_func_id_by_glob(const struct btf *btf, __u32 type_id, const char *pattern,
--			       bool skip_own, __u32 **ids, size_t *cap, size_t *cnt)
-+			       const struct module_syms *mod_syms, __u32 **ids, size_t *cap,
-+			       size_t *cnt)
- {
- 	const struct btf_type *t = btf__type_by_id(btf, type_id);
- 	const char *name;
-@@ -13937,7 +13996,10 @@ static int add_func_id_by_glob(const struct btf *btf, __u32 type_id, const char
- 		return 0;
- 	if (!btf_type_is_traceable_func(btf, t))
- 		return 0;
--	if (skip_own && btf__find_by_name_kind_own(btf, name, BTF_KIND_FUNC) > 0)
-+	if (mod_syms &&
-+	    (btf__find_by_name_kind_own(btf, name, BTF_KIND_FUNC) > 0 ||
-+	     !bsearch(&name, mod_syms->names, mod_syms->cnt, sizeof(*mod_syms->names),
-+		      avail_func_cmp)))
- 		return 0;
- 
- 	if (libbpf_ensure_mem((void **) ids, cap, sizeof(**ids), *cnt + 1))
-@@ -13947,10 +14009,12 @@ static int add_func_id_by_glob(const struct btf *btf, __u32 type_id, const char
- }
- 
- static int
--collect_btf_func_ids_by_glob(const struct btf *btf, const char *pattern, __u32 **ids)
-+collect_btf_func_ids_by_glob(const struct btf *btf, const char *mod_name, const char *pattern,
-+			     __u32 **ids)
- {
- 	const struct btf *base_btf = btf__base_btf(btf);
- 	__u32 type_id, start_id, nr_types = btf__type_cnt(btf);
-+	struct module_syms mod_syms = {};
- 	size_t cap = 0, cnt = 0;
- 	int err;
- 
-@@ -13963,15 +14027,25 @@ collect_btf_func_ids_by_glob(const struct btf *btf, const char *pattern, __u32 *
- 	 */
- 	start_id = base_btf ? btf__type_cnt(base_btf) : 1;
- 	for (type_id = start_id; type_id < nr_types; type_id++) {
--		err = add_func_id_by_glob(btf, type_id, pattern, false, ids, &cap, &cnt);
-+		err = add_func_id_by_glob(btf, type_id, pattern, NULL, ids, &cap, &cnt);
- 		if (err)
- 			goto err_out;
- 	}
-+	if (!base_btf)
-+		return cnt;
++SEC("?fentry.multi/bpf_testmod:bpf_fentry_*")
++int BPF_PROG(handle_fentry_multi_glob)
++{
++	return 0;
++}
 +
-+	/* The FUNCs of vmlinux only for the symbols of the module */
-+	err = load_module_syms(mod_name, &mod_syms);
-+	if (err)
-+		goto err_out;
- 	for (type_id = 1; type_id < start_id; type_id++) {
--		err = add_func_id_by_glob(btf, type_id, pattern, true, ids, &cap, &cnt);
-+		err = add_func_id_by_glob(btf, type_id, pattern, &mod_syms, ids, &cap, &cnt);
- 		if (err)
--			goto err_out;
-+			break;
- 	}
-+	free_module_syms(&mod_syms);
-+	if (err)
-+		goto err_out;
+ SEC("?fentry")
+ int BPF_PROG(handle_fentry_manual,
+ 	     struct file *file, struct kobject *kobj,
+diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
+index 86d25638a727..2e72b54d2445 100644
+--- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
++++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
+@@ -922,6 +922,16 @@ noinline int bpf_fentry_shadow_test(int a)
+ }
+ EXPORT_SYMBOL_GPL(bpf_fentry_shadow_test);
  
- 	return cnt;
++/*
++ * Has the name of a vmlinux function, but not its prototype, so it has a
++ * FUNC of its own
++ */
++noinline int bpf_fexit_test_ret_ppfile(int a)
++{
++	return a;
++}
++EXPORT_SYMBOL_GPL(bpf_fexit_test_ret_ppfile);
++
+ __bpf_hook_end();
  
-@@ -13984,8 +14058,8 @@ static int collect_func_ids_by_glob(const struct bpf_program *prog, const char *
- {
- 	struct bpf_object *obj = prog->obj;
- 	const struct module_btf *mod;
-+	const char *sep, *mod_name = NULL;
- 	struct btf *btf = NULL;
--	const char *sep;
- 	int err;
- 
- 	err = bpf_object__load_vmlinux_btf(obj, true);
-@@ -14001,6 +14075,7 @@ static int collect_func_ids_by_glob(const struct bpf_program *prog, const char *
- 			goto cleanup;
- 		}
- 		btf = mod->btf;
-+		mod_name = mod->name;
- 		pattern = sep + 1;
- 	} else {
- 		/* Program is loaded for kernel module. */
-@@ -14011,7 +14086,7 @@ static int collect_func_ids_by_glob(const struct bpf_program *prog, const char *
- 		btf = obj->btf_vmlinux;
- 	}
- 
--	err = collect_btf_func_ids_by_glob(btf, pattern, ids);
-+	err = collect_btf_func_ids_by_glob(btf, mod_name, pattern, ids);
- 
- cleanup:
- 	bpf_object_cleanup_btf(obj, false);
+ static struct bin_attribute bin_attr_bpf_testmod_file __ro_after_init = {
 -- 
 2.43.0
 
