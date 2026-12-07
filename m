@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648276;
-	b=QIm2V8yjzmtvkyCFDtUr84pDgasBWFwRlNUOxot7QpC5OeyLJ2iVt1z9zXl8MM/GVyrt
-	 XuXzA3BSY/6tfip3rmdXc6ZysTbOMOkpw2oMvo4+ae1rHvNBLEtqWr/y9Tg3qEjl8qGGG
-	 ga1Bcm5h/vuy25FdZ7px931bikhA+RSyHH1NIJNdktI7Vlhnny2i82dR6e+wycI8gTdHU
-	 lRAnZoXZv/5ygPbw3N6hpaabaDwrQULiQ/UMBZN/PI91Dk/xzMu+MFxYxeYSNLdV2kK57
-	 oLn4yrcYtKEYnhCAPHKCSVb9QfprNc0JubISCF4J8Egp2pevXV3RTzTTpJldejezTPA==
+	t=1796648278;
+	b=V7WlPM5TgpIjZ+I+jdBc/S/Kmuea5N1eTxdi6OUYjGAM19NVwG/L1XhDCUzC7n36WrBl
+	 p4grNg2rlFY86qEJGm23m+mqAMIvQer/NU/MArs3qixIHNG3KptMvN8tV78qVdfqAgM8X
+	 vC5MhgFW6FCXh4AB1K1HXoeAFuhIJsm4Q25G0AEu+m0Ke2XPsfEhCyCEa/idmCmicSpVQ
+	 pjFfL+B/NC0uHXEydAWuvbqbf8kIT2SCFZCTDH5kPX9bGcY9IJoYOS9Ww4l62ryEdXX6c
+	 brLAQK72363e7k7dPK1HwDQt9ay+5dnvQij1+JrprYp6YlH4e4SftiDFV2NhT1iyv5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648278;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ftDawf3tKBv22M8mtzkgC8+ZDvkx6JNTAM56u7me46c=;
-	b=1vvltSWlORpMjq4NydfOiwSRdpImj9ZR2mMFfHu/71pD2mw8yceHbccaGOhj3Up01Zkj
-	 kiRJl/d1uthQJHeGqcSkg91gd+Lpe8cgtWq9R0AT654ouZx4Y7vpITUxWvInwEvm+pa6a
-	 USuNcpfIlUxz7/QL9ICHGRGGhNJbGAS7iBnZ9ub+30pc6235Y5uAs3EszOPQU5kqTxIkr
-	 1xTFyLcw3aTZPF9kHzBCoLVcOZE9ixW5ZqZbmBId3UiDVjTCmLUxcf1Wmd/TXZo/2TWqt
-	 f6KX5xk7JpDIp8o7RHIQ7a7AQ7KK+/GSMs/c11hRF9g0ETT8EIeH879WMCvzqvicOpA==
+	bh=fBIlKZaz3jzaGJHhh98PGSxvxYZy2EYmwpQS1MF1L+c=;
+	b=d7lUQ7fiKU49IUwJ25Lk9HFbDpSDM63Fe0JzeGv+keASWSnhEUDI5TnxakXq1GvWY/sQ
+	 EeOZ6HKjzV+PIOjnHRGegcwFg4gkf8ARKiVpccdL/7Hw2LIMfTQHfcp3v+JqV9H+To/w/
+	 QcUfFQrzLIOS0qAz0gHCy3PY+Z2rwuBDGo8YsC0XC0zh1ygc5n61NaLmhF2AFYW1Gls4a
+	 SvaSCt9dYZMh+mX3Pys9OFhHxuCQIneCLqHnSmGeN5MY5o75AjuC7biawjGuIDD0qMtWG
+	 vgsgAXEfs1CVn17qapUjEdUfANX59O/VSADjBwp1NZh5eYqb82HfvwjTWfsJh8BcHgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cloudflare.com;
 	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=NCs0B2VP;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b="O/VDDji/";
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C2E606A684
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 12:57:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C2E606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E0EA606A699
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 12:57:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E0EA606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=NCs0B2VP
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c4d28f75d62so489917466b.0
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 04:57:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=O/VDDji/
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c55410acdb0so238858666b.1
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 04:57:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796648274; x=1797253074; darn=vger.kernel.org;
+        d=cloudflare.com; s=google09082023; t=1796648276; x=1797253076; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ftDawf3tKBv22M8mtzkgC8+ZDvkx6JNTAM56u7me46c=;
-        b=NCs0B2VPP+wBefWE2xR+jeIEiGxfdDQd9NaoBrBTcdVtgyJrPtAePDMMhsjp8z8hjs
-         cQVOSIPAQVlC4mC+xveU3C7LHEP6MpytTVryeK1uyrqeS0RJqVrb8nEodQIMI2YqoYXw
-         S9rTlSaprz0rNSJPpae9fDmh7GczMzfk6vX2N8+/W0qs8ebwY0PQy2ZYKOOr/ZNrF9hB
-         +JQCiHwEylZovhWj5G947HZU47PqgOJ8x2EunL/cH1AYQhXwxrf9Ray5Pg4eQfM/VXCW
-         EvUqbyQxaiLiDHEIClS6PuGreDIMGqhdzg3+i+4I/wB9orDGRIqACwwSD5sVtmCxyPSA
-         Yrwg==
+        bh=fBIlKZaz3jzaGJHhh98PGSxvxYZy2EYmwpQS1MF1L+c=;
+        b=O/VDDji/hehiCOAE88QoYXFS+/07t61zOgWMhkiDtlJIa52EFN2NMwQ8tiDCXZd97s
+         2t1QeCMI1+M2U+vrdDktAMoAjLfijcTvsS3GDK4zH4gp0/8+rli66KVbCDd73xP5cH64
+         4cgwKYvqEMK4MktqEjctReMArIpeIFGJ4z1c0uS3cMr4QhMlUXOUR0Ojoa07htA8D+Mp
+         eKvzWCuSPlDjS1823rJtRUOyd+sFgtZpE0/ssmPEaZoAmt8nxJiSAHwsPcQN2sB4ZLnP
+         3zIcA4AMXt7hbUvwmPwTR91yyOITfERwA0BOx53velMW0dtMcXqCuAyVPMKyioUHFhpp
+         W9dg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796648274; x=1797253074;
+        d=1e100.net; s=20260707; t=1796648276; x=1797253076;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ftDawf3tKBv22M8mtzkgC8+ZDvkx6JNTAM56u7me46c=;
-        b=K/nansKaJNWoOh1WCwb/mn1LyDueP25WeDaPk/295qMyfpvo8Ap3VdZcBjcd40+1sK
-         dD4Ze1C0U6RhkgRQwptFpfVVoR2N3k68bCWq4MZSosGjo85L5K8+4jREuhzrdecfDRXY
-         THc0bv+nFKzlMF1aUGg6IBcJnhMmwXlZ3yneaTOfJNc+feeleqBLsKCs1gNe3kUCl/9A
-         3Os2ZhxRm1q9FdGyCxGMp5b6e5uzHO/WeWc/69BRoeR625KJz9j+ZDD8liILNruvmysS
-         q4wKGpRWikLmtDMsgG6k8U2uwQlCGmVT/VzTSnaO2UBJT6k0TYnWkBVaXG3xa/y2Mmp8
-         zPtA==
-X-Gm-Message-State: AB4q+uGMT9qPvk9RsrxpvwmisjSPBDeRy8N9e+MHWAWD6sQbB8KgZsBu
-	eA5BHnuf9ghlzQK3QNPhA/NMJqqiwBIVlJpXXmUlPCF+har2AneX84q/lba8hnjAhvM=
-X-Gm-Gg: AZFdTZdnbk8oSyd2XcdCyHMCW67i5WhpO3+1gdNiMfTaeu3SZ+uu/FU6PeGM4dnmSB1
-	3yTdsO9LHizvBV3liJq8fctIKvhaNYQBHts5rM4TEPlcS0onrj1Kcp8pYHkFNum+XWHALM9wF7L
-	oAd9wcarZBPrrDJGD9asxsKhejCXYMbruBLflpkPJkGDU0aOVmA4RBs1DF85YrdHBExI6E0R5Yg
-	AZsVJCEWICCb5VcUjCIp9BKqsim0rhbWKFz0VIB5GrmTHRQrobwXiQiSWIkWDe+bQKZ8hBIKW4T
-	o/+0W3iWHjXc8VryUguSF4iIHuKDPkRoiwFLEwScskpRwMva3NaQ1v49zinDq9q+ZPuDWBQOEyt
-	5ig0me/Uz4sN5YcaEStHkvKc8UOljB7+0uq7UCguqyDNtMJoQsp23Ro3OVjs5miJ5M9yGUuB1TO
-	kjdWLokcWkxISph/ROmj2uZ/MvMe4Kwwxb5QIjkxfp2Oc9bKeL9GH0kU8koem/RJGer+XjpFkJY
-	1OYP1YV17WS+izZs4Ng5kzbu1nLkoNoCtPMWdwkFqKWCJP9j1NSMPgZlUa9MCvfjYM4Sf+9fOR/
-	GxKDLZefAIu31x4Zk+IvTpeEPq2AaWrkRreWoy5UPqldrAsKl+bO5u9PDMAz4iXf1Gj7L5WVSMB
-	sGNXVvgzi9HZymXe6/k5vX1M3dm5Vn+TvJ9VrO46CrRelE7lvI2HM0BMuZhIOx/Mr
-X-Received: by 2002:a17:907:96aa:b0:c55:5185:3a40 with SMTP id a640c23a62f3a-c55518543aamr225875766b.11.1796648274347;
-        Mon, 07 Dec 2026 04:57:54 -0800 (PST)
+        bh=fBIlKZaz3jzaGJHhh98PGSxvxYZy2EYmwpQS1MF1L+c=;
+        b=pG6QE17rwteEgY8lu6bged+A39L4VEL4qAgHEgkw64JgSwl3GXeV/OIJiCNZTa290E
+         +vGGaC04Rnh8GeRvRWT7VU8lix+CsZnyUhfJuolxEZxOznnF6IoXiT3s6xfEuHwSfGPH
+         mQspq6xos6x8MIjJUHXl63E1tPyyCdF0NZRHfuWuomeLhSVIlJq1wW48YIVUMpIXziRQ
+         aUVxeL6JBlDqgt7cAxw2YhyN2g8eRjpI9CSyo/jshd+3PmE1Ce/Ttt/T9RcxDh0onyIP
+         FX5DQFYTbXj7od3641omxpslRGW70PmK+xy0lYD4o+2HLKHeiMW0IiKQpbzlpMmj7SgI
+         1a5A==
+X-Gm-Message-State: APuU4Z9ok9jJ7RaYIRf0wIJ98Gb17i68hYEp7cnhIggrz60bNgXBT5b0
+	8G93ncBSK84cwDkrGfbTYrAHMlJkTpC4CXcxfjyJpbABcpna9GA8LOmZegYlga4GMYo=
+X-Gm-Gg: AZFdTZewsJiZJdzDU4NaYAcwzwN+utlyWm6Yw6jtn4VhhZzMNd4Q4jrxuB5mpNRGGsy
+	LI+PLRohJszlYm8WvpzbFPIG0CHHBOAPeWOc3k3BNSa9E5CI45Wba4nw4mFXBiFzvI9yrVohntv
+	oQdATDi9quz4HSZvL8UPLnqmKgnBS+4SqxWqZKafDf4LKPAY6IiWxR44Cmm4W4qDCU+lHcR7vPo
+	sX0bKt7OiMthqI9Mwf+s2s4ALyv2Wz0YWiaDCrO/+SVdTUYqQXHEzRPffgq+CfPvKQ/4byPK83H
+	Hokbff3EVHa5WJmN5+zcPMdXDMFTgS3ZGni7Jb2lPCL5D/iiPVGFqmeno/WqjKcTQYrJSD1Cn/B
+	UHV0Q57XbjsAgjjQs4lUAM63HJGabzRo23e3sFGOow2ezZrAXcBg8whma1VO5IBc9dzcwM/VRVI
+	enJ3P2GfR3ih5MDaTIDgfTAYaXN+fEl3cX9jLSWzRqNN42+/h6gbGAz4xaXjd4NTXnoh+R0pyyU
+	7DtpfQdG6VoK0tiR1MDSiZZC+Bn9n7ayQApGHDSHdJqIONv2k4HHcOdeAADgxjDR/waWKCDliSS
+	EVXivkkalolnVGn9ozPG5n9xaQZw7oHB9Epc6PNjJXMJCVI81C4dhiBfBGe4SBuHfOoxcBnZ5xw
+	3USbEw8pa2AzmJHppL2oV9b9fQLUhG6qt14IAt4L5qvU=
+X-Received: by 2002:a17:907:3c82:b0:c52:4c56:bb56 with SMTP id a640c23a62f3a-c5262242d39mr714733666b.29.1796648275906;
+        Mon, 07 Dec 2026 04:57:55 -0800 (PST)
 Received: from cloudflare.com (2a01-110f-4920-e500-bd49-b4c8-fe58-8735.aa.ipv6.supernova.orange.pl. [2a01:110f:4920:e500:bd49:b4c8:fe58:8735])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b724esm421462266b.42.2026.12.07.04.57.53
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b438430sm424097066b.70.2026.12.07.04.57.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:57:53 -0800 (PST)
+        Mon, 07 Dec 2026 04:57:55 -0800 (PST)
 From: Jakub Sitnicki <jakub@cloudflare.com>
-Date: Mon, 07 Dec 2026 13:57:39 +0100
-Subject: [PATCH net-next v2 02/10] selftests/bpf: Basic tests for metadata
- passing with gated skb tracepoints
+Date: Mon, 07 Dec 2026 13:57:40 +0100
+Subject: [PATCH net-next v2 03/10] selftests/bpf: Test passing metadata
+ across veth and GRE
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-bpf-meta-gated-tracepoints-v2-2-2a3082d3420e@cloudflare.com>
+Message-Id: <20261207-bpf-meta-gated-tracepoints-v2-3-2a3082d3420e@cloudflare.com>
 References: <20261207-bpf-meta-gated-tracepoints-v2-0-2a3082d3420e@cloudflare.com>
 In-Reply-To: <20261207-bpf-meta-gated-tracepoints-v2-0-2a3082d3420e@cloudflare.com>
 To: netdev@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
@@ -114,117 +114,122 @@ Cc: bpf@vger.kernel.org, kernel-team@cloudflare.com,
  Eric Dumazet <edumazet@kernel.org>
 X-Mailer: b4 0.16.0
 
-Cover metadata passing where test programs stash per-packet metadata in a
-hash map (meta_map) keyed by the skb address, tag packets as traced with
-bpf_trace_skb(), and reclaim entries from the tp_btf/skb_release
-tracepoint.
+Stash metadata at TC egress and read it back at TC ingress after the packet
+crosses device boundaries, relying on the gated skb tracepoints to reclaim
+the stash once the packet is freed:
 
-The write_read subtest stashes metadata at tap ingress, reads it back on
-the same hook after a device round trip, and verifies the release
-tracepoint drained the meta_map.
-
-Make the accounting idempotent because skb_release can fire more than once
-for the same shell: decrement tracked_count only when deleting an entry
-actually succeeds.
+- survives_veth: veth forwarding between two netns
+- survives_gre: GRE encap/decap between two gretap endpoints over loopback
 
 Signed-off-by: Jakub Sitnicki <jakub@cloudflare.com>
 ---
- .../bpf/prog_tests/xdp_context_test_run.c          | 79 ++++++++++++++++++++--
- tools/testing/selftests/bpf/progs/test_xdp_meta.c  | 58 ++++++++++++++++
- 2 files changed, 132 insertions(+), 5 deletions(-)
+ .../bpf/prog_tests/xdp_context_test_run.c          | 194 +++++++++++++++++++++
+ 1 file changed, 194 insertions(+)
 
 diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c b/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
-index 448807676176..6adbe31cdf70 100644
+index 6adbe31cdf70..c32b6e89d636 100644
 --- a/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
 +++ b/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
-@@ -16,6 +16,7 @@
- #define DUMMY_NAME "dum0"
- #define TAP_NETNS "xdp_context_tuntap"
- #define LWT_NETNS "xdp_context_lwt"
-+#define SKB_TRACE_NETNS "skb_trace_tuntap"
- 
- #define TEST_PAYLOAD_LEN 32
- static const __u8 test_payload[TEST_PAYLOAD_LEN] = {
-@@ -331,10 +332,11 @@ void test_xdp_context_veth(void)
- 	netns_free(tx_ns);
+@@ -10,6 +10,10 @@
+ #define TX_NAME "veth1"
+ #define TX_NETNS "xdp_context_tx"
+ #define RX_NETNS "xdp_context_rx"
++#define SKB_TRACE_RX_NAME "skb_trace_veth0"
++#define SKB_TRACE_TX_NAME "skb_trace_veth1"
++#define SKB_TRACE_TX_NETNS "skb_trace_tx"
++#define SKB_TRACE_RX_NETNS "skb_trace_rx"
+ #define RX_MAC "02:00:00:00:00:01"
+ #define TX_MAC "02:00:00:00:00:02"
+ #define TAP_NAME "tap0"
+@@ -749,6 +753,192 @@ static void test_skb_trace__tuntap(struct test_xdp_meta *skel)
+ 	bpf_link__destroy(link);
  }
  
--static void test_tuntap(struct bpf_program *xdp_prog,
--			struct bpf_program *tc_prio_1_prog,
--			struct bpf_program *tc_prio_2_prog,
--			bool *test_pass)
-+static void __test_tuntap(const char *nsname,
-+			  struct bpf_program *xdp_prog,
-+			  struct bpf_program *tc_prio_1_prog,
-+			  struct bpf_program *tc_prio_2_prog,
-+			  bool *test_pass)
- {
- 	LIBBPF_OPTS(bpf_tc_hook, tc_hook, .attach_point = BPF_TC_INGRESS);
- 	LIBBPF_OPTS(bpf_tc_opts, tc_opts, .handle = 1, .priority = 1);
-@@ -345,7 +347,7 @@ static void test_tuntap(struct bpf_program *xdp_prog,
- 
- 	*test_pass = false;
- 
--	ns = netns_new(TAP_NETNS, true);
-+	ns = netns_new(nsname, true);
- 	if (!ASSERT_OK_PTR(ns, "create and open ns"))
- 		return;
- 
-@@ -396,6 +398,15 @@ static void test_tuntap(struct bpf_program *xdp_prog,
- 	netns_free(ns);
- }
- 
-+static void test_tuntap(struct bpf_program *xdp_prog,
-+			struct bpf_program *tc_prio_1_prog,
-+			struct bpf_program *tc_prio_2_prog,
-+			bool *test_pass)
++/* Test if skb_ext survives veth cross-netns forward */
++static void test_skb_trace__veth(struct test_xdp_meta *skel)
 +{
-+	__test_tuntap(TAP_NETNS, xdp_prog, tc_prio_1_prog, tc_prio_2_prog,
-+		      test_pass);
-+}
-+
- /* Write a packet to a tap dev and copy it to ingress of a dummy dev */
- static void test_tuntap_mirred(struct bpf_program *xdp_prog,
- 			       struct bpf_program *tc_prog,
-@@ -693,3 +704,61 @@ void test_xdp_context_lwt_encap(void)
- 
- 	test_xdp_meta__destroy(skel);
- }
-+
-+static bool is_map_empty(struct bpf_map *map)
-+{
-+	void *key;
-+
-+	return bpf_map_get_next_key(bpf_map__fd(map), NULL, &key) &&
-+	       errno == ENOENT;
-+}
-+
-+static void reset_skb_trace_test_state(struct test_xdp_meta *skel)
-+{
-+	int fd = bpf_map__fd(skel->maps.meta_map);
-+	void *key;
-+
-+	while (!bpf_map_get_next_key(fd, NULL, &key))
-+		bpf_map_delete_elem(fd, &key);
-+
-+	skel->bss->test_pass = false;
-+	skel->bss->tracked_count = 0;
-+	skel->bss->write_done = false;
-+}
-+
-+static void test_skb_trace__tuntap(struct test_xdp_meta *skel)
-+{
-+	struct bpf_link *link;
++	LIBBPF_OPTS(bpf_tc_hook, tx_hook, .attach_point = BPF_TC_EGRESS);
++	LIBBPF_OPTS(bpf_tc_opts, tx_opts, .handle = 1, .priority = 1);
++	LIBBPF_OPTS(bpf_tc_hook, rx_hook, .attach_point = BPF_TC_INGRESS);
++	LIBBPF_OPTS(bpf_tc_opts, rx_opts, .handle = 1, .priority = 1);
++	struct netns_obj *rx_ns = NULL, *tx_ns = NULL;
++	struct bpf_link *put_link = NULL;
++	struct nstoken *nstoken = NULL;
++	int rx_ifindex, tx_ifindex;
++	int ret;
 +	int i;
 +
 +	reset_skb_trace_test_state(skel);
 +
-+	link = bpf_program__attach(skel->progs.skb_free);
-+	if (!ASSERT_OK_PTR(link, "prog_attach"))
++	put_link = bpf_program__attach(skel->progs.skb_free);
++	if (!ASSERT_OK_PTR(put_link, "put_attach"))
 +		return;
 +
-+	__test_tuntap(SKB_TRACE_NETNS, NULL /* xdp */, skel->progs.tc_meta_write,
-+		      skel->progs.tc_meta_read, &skel->bss->test_pass);
++	tx_ns = netns_new(SKB_TRACE_TX_NETNS, false);
++	if (!ASSERT_OK_PTR(tx_ns, "create tx_ns"))
++		goto close;
++
++	rx_ns = netns_new(SKB_TRACE_RX_NETNS, false);
++	if (!ASSERT_OK_PTR(rx_ns, "create rx_ns"))
++		goto close;
++
++	SYS(close, "ip link add " SKB_TRACE_RX_NAME " netns " SKB_TRACE_RX_NETNS
++	    " type veth peer name " SKB_TRACE_TX_NAME " netns " SKB_TRACE_TX_NETNS);
++
++	/* Setup RX side: TC ingress reader */
++	nstoken = open_netns(SKB_TRACE_RX_NETNS);
++	if (!ASSERT_OK_PTR(nstoken, "setns rx_ns"))
++		goto close;
++
++	SYS(close, "ip link set dev " SKB_TRACE_RX_NAME " up");
++
++	rx_ifindex = if_nametoindex(SKB_TRACE_RX_NAME);
++	if (!ASSERT_GT(rx_ifindex, 0, "if_nametoindex rx"))
++		goto close;
++
++	rx_hook.ifindex = rx_ifindex;
++	ret = bpf_tc_hook_create(&rx_hook);
++	if (!ASSERT_OK(ret, "bpf_tc_hook_create rx"))
++		goto close;
++
++	rx_opts.prog_fd = bpf_program__fd(skel->progs.tc_meta_read);
++	ret = bpf_tc_attach(&rx_hook, &rx_opts);
++	if (!ASSERT_OK(ret, "bpf_tc_attach rx"))
++		goto close;
++
++	close_netns(nstoken);
++
++	/* Setup TX side: TC egress writer */
++	nstoken = open_netns(SKB_TRACE_TX_NETNS);
++	if (!ASSERT_OK_PTR(nstoken, "setns tx_ns"))
++		goto close;
++
++	SYS(close, "ip link set dev " SKB_TRACE_TX_NAME " up");
++
++	tx_ifindex = if_nametoindex(SKB_TRACE_TX_NAME);
++	if (!ASSERT_GT(tx_ifindex, 0, "if_nametoindex tx"))
++		goto close;
++
++	tx_hook.ifindex = tx_ifindex;
++	ret = bpf_tc_hook_create(&tx_hook);
++	if (!ASSERT_OK(ret, "bpf_tc_hook_create tx"))
++		goto close;
++
++	tx_opts.prog_fd = bpf_program__fd(skel->progs.tc_meta_write);
++	ret = bpf_tc_attach(&tx_hook, &tx_opts);
++	if (!ASSERT_OK(ret, "bpf_tc_attach tx"))
++		goto close;
++
++	skel->bss->test_pass = false;
++
++	ret = send_test_packet(tx_ifindex);
++	if (!ASSERT_OK(ret, "send_test_packet"))
++		goto close;
++
++	/* Poll every 10 msec up to 1 sec */
++	for (i = 0; i < 100 && !skel->bss->test_pass; i++)
++		usleep(10000);
++	ASSERT_TRUE(skel->bss->test_pass, "test_pass");
 +
 +	/* Wait for all tracked skbs to be freed */
 +	for (i = 0; i < 100 && skel->bss->tracked_count > 0; i++)
@@ -232,99 +237,114 @@ index 448807676176..6adbe31cdf70 100644
 +	ASSERT_EQ(skel->bss->tracked_count, 0, "tracked_count");
 +	ASSERT_TRUE(is_map_empty(skel->maps.meta_map), "stash drained");
 +
-+	bpf_link__destroy(link);
++close:
++	bpf_link__destroy(put_link);
++	close_netns(nstoken);
++	netns_free(rx_ns);
++	netns_free(tx_ns);
 +}
 +
-+void test_skb_trace_basic(void)
++/* Test if skb_ext survives GRE tunnel encap+decap */
++static void test_skb_trace__gre(struct test_xdp_meta *skel)
 +{
-+	struct test_xdp_meta *skel = NULL;
++	LIBBPF_OPTS(bpf_tc_hook, tx_hook, .attach_point = BPF_TC_EGRESS);
++	LIBBPF_OPTS(bpf_tc_opts, tx_opts, .handle = 1, .priority = 1);
++	LIBBPF_OPTS(bpf_tc_hook, rx_hook, .attach_point = BPF_TC_INGRESS);
++	LIBBPF_OPTS(bpf_tc_opts, rx_opts, .handle = 1, .priority = 1);
++	struct bpf_link *put_link = NULL;
++	struct netns_obj *ns = NULL;
++	int tx_ifindex;
++	int rx_ifindex;
++	int ret;
++	int i;
 +
-+	skel = test_xdp_meta__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open and load skeleton"))
++	reset_skb_trace_test_state(skel);
++
++	put_link = bpf_program__attach(skel->progs.skb_free);
++	if (!ASSERT_OK_PTR(put_link, "put_attach"))
 +		return;
 +
-+	if (test__start_subtest("write_read"))
-+		test_skb_trace__tuntap(skel);
++	ns = netns_new("gre_test", true);
++	if (!ASSERT_OK_PTR(ns, "netns_new"))
++		goto close;
 +
-+	test_xdp_meta__destroy(skel);
++	/* Setup: gre_tx -> lo -> gre_rx */
++	SYS(close, "ip link set lo up");
++	SYS(close, "ip link add gre_tx type gretap"
++	    " local 127.0.0.1 remote 127.0.0.2");
++	SYS(close, "ip link set gre_tx up");
++	SYS(close, "ip addr add 127.0.0.2/8 dev lo");
++	SYS(close, "ip link add gre_rx type gretap"
++	    " local 127.0.0.2 remote 127.0.0.1");
++	SYS(close, "ip link set gre_rx up");
++
++	/* Write skb_ext on TC egress on GRE tx */
++	tx_ifindex = if_nametoindex("gre_tx");
++	if (!ASSERT_GT(tx_ifindex, 0, "tx_ifindex"))
++		goto close;
++
++	tx_hook.ifindex = tx_ifindex;
++	ret = bpf_tc_hook_create(&tx_hook);
++	if (!ASSERT_OK(ret, "tx_hook_create"))
++		goto close;
++
++	tx_opts.prog_fd = bpf_program__fd(skel->progs.tc_meta_write);
++	ret = bpf_tc_attach(&tx_hook, &tx_opts);
++	if (!ASSERT_OK(ret, "tx_attach"))
++		goto close;
++
++	/* Read skb_ext on TC ingress on GRE rx */
++	rx_ifindex = if_nametoindex("gre_rx");
++	if (!ASSERT_GT(rx_ifindex, 0, "rx_ifindex"))
++		goto close;
++
++	rx_hook.ifindex = rx_ifindex;
++	ret = bpf_tc_hook_create(&rx_hook);
++	if (!ASSERT_OK(ret, "rx_hook_create"))
++		goto close;
++
++	rx_opts.prog_fd = bpf_program__fd(skel->progs.tc_meta_read);
++	ret = bpf_tc_attach(&rx_hook, &rx_opts);
++	if (!ASSERT_OK(ret, "rx_attach"))
++		goto close;
++
++	/* Then use send_test_packet on GRE tx */
++	skel->bss->test_pass = false;
++
++	ret = send_test_packet(tx_ifindex);
++	if (!ASSERT_OK(ret, "send_test_packet"))
++		goto close;
++
++	/* Poll every 10 msec up to 1 sec */
++	for (i = 0; i < 100 && !skel->bss->test_pass; i++)
++		usleep(10000);
++	ASSERT_TRUE(skel->bss->test_pass, "test_pass");
++
++	/* Wait for all tracked skbs to be freed */
++	for (i = 0; i < 100 && skel->bss->tracked_count > 0; i++)
++		usleep(10000);
++	ASSERT_EQ(skel->bss->tracked_count, 0, "tracked_count");
++	ASSERT_TRUE(is_map_empty(skel->maps.meta_map), "stash drained");
++
++close:
++	bpf_link__destroy(put_link);
++	netns_free(ns);
 +}
-diff --git a/tools/testing/selftests/bpf/progs/test_xdp_meta.c b/tools/testing/selftests/bpf/progs/test_xdp_meta.c
-index 08b03be0b891..2c841c7bd979 100644
---- a/tools/testing/selftests/bpf/progs/test_xdp_meta.c
-+++ b/tools/testing/selftests/bpf/progs/test_xdp_meta.c
-@@ -3,9 +3,11 @@
++
+ void test_skb_trace_basic(void)
+ {
+ 	struct test_xdp_meta *skel = NULL;
+@@ -759,6 +949,10 @@ void test_skb_trace_basic(void)
  
- #include <bpf/bpf_endian.h>
- #include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
- #include <errno.h>
+ 	if (test__start_subtest("write_read"))
+ 		test_skb_trace__tuntap(skel);
++	if (test__start_subtest("survives_veth"))
++		test_skb_trace__veth(skel);
++	if (test__start_subtest("survives_gre"))
++		test_skb_trace__gre(skel);
  
- #include "bpf_kfuncs.h"
-+#include "bpf_misc.h"
- #include "bpf_tracing_net.h"
- 
- #define META_SIZE 32
-@@ -689,4 +691,60 @@ int helper_skb_change_proto(struct __sk_buff *ctx)
- 	return TC_ACT_SHOT;
+ 	test_xdp_meta__destroy(skel);
  }
- 
-+struct {
-+	__uint(type, BPF_MAP_TYPE_RHASH);
-+	__uint(map_flags, BPF_F_NO_PREALLOC);
-+	__uint(max_entries, 128);
-+	__type(key, struct __sk_buff *);
-+	__type(value, __u8[META_SIZE]);
-+} meta_map SEC(".maps");
-+
-+bool write_done;
-+int tracked_count;
-+
-+static void write_meta(struct __sk_buff *ctx, void *map)
-+{
-+	if (bpf_map_update_elem(map, &ctx, &meta_want, BPF_NOEXIST))
-+		return;
-+	if (bpf_trace_skb(ctx, 0))
-+		return;
-+	__sync_fetch_and_add(&tracked_count, 1);
-+	write_done = true;
-+}
-+
-+/* Stash test metadata in the meta_map, keyed by the skb address */
-+SEC("tc")
-+int tc_meta_write(struct __sk_buff *ctx)
-+{
-+	if (!is_test_packet_tc(ctx))
-+		return TC_ACT_SHOT;
-+
-+	write_meta(ctx, &meta_map);
-+	return TC_ACT_UNSPEC;
-+}
-+
-+/* Read test metadata stashed in the meta_map on the same hook */
-+SEC("tc")
-+int tc_meta_read(struct __sk_buff *ctx)
-+{
-+	__u8 *meta_have;
-+
-+	meta_have = bpf_map_lookup_elem(&meta_map, &ctx);
-+	if (!meta_have)
-+		return TC_ACT_SHOT;
-+	if (!check_metadata(meta_have))
-+		return TC_ACT_SHOT;
-+
-+	test_pass = true;
-+	return TC_ACT_UNSPEC;
-+}
-+
-+SEC("tp_btf/skb_release")
-+int BPF_PROG(skb_free, struct sk_buff *skb, void *location)
-+{
-+	if (!bpf_map_delete_elem(&meta_map, &skb))
-+		__sync_fetch_and_sub(&tracked_count, 1);
-+	return 0;
-+}
-+
- char _license[] SEC("license") = "GPL";
 
 -- 
 2.43.0
