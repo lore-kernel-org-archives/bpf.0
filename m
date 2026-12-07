@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668778;
-	b=UECishCui4gqw/0fVM8GEL7hp5bl9FqqOjxHag6e7vnZrcavjY3sLt8T/jYl8YJvApGT
-	 YW3L3BZkgP+he0hR5kSOoXnssjojsJrUwADz7iNP/waXkYa0RkPLKfVPXgA+Dx53O8lY8
-	 3L2Y0YJqTBifeOHO0e1OBUKuE8M52z4zgT6CBXxsdS3OPIZina25W2693VmTVzTg/h0Vu
-	 Rn1pjODqRY/f+XbXRnjYJgilKMldjec5x1CvbgDc20rPTZL6Ht3lN1dQE5EBhn2Ah22cW
-	 6TrNnPDdr/9B+GElUdj3Xc10Z/nqiANx+T60D9bFBeYJkPrLSbboo8gk7degxnX8Ubg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668778;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=4fmlYuRb4X1t87D91ipvF38xe8I2l9IaGumqFCUarfA=;
-	b=jH8wA/CkrbKyuarh7gdeJIeoY/WGFxzQyU6IGevi4LTqmZXRvzF9nbKMyx6os7rjB6le
-	 1lYDHxsFwk5r3DMYg8E9PSzlIA1Xlnjn7LtXLiclB+YdFY+e0GEBm4c7B9U9YCOOMqa2G
-	 BseJireN+fN97adaA0q39Dp2HNk/WTk1vnvJZzX+EAPPKKzKXkGOsXg8e1pe65BmsQBTV
-	 xNAvRv9abu2yMQdlV5lUDFcDLkoYiGdBVtZ42T+bDaJyaL2And+fJTeS6MMyCW+9zwJZ9
-	 XZIqCvZlA5KoQ+OpmAJQEgQiVGbPPItI+aC5dmaS/tw+TgWKvaQekaBKLfg/38o0Dgw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0lFobSg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.221.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796668807;
+	b=vINW0hPoIKO0GoMIR6CYis6F8bU0P4T4nP0TnTL9vbByRXZk94oqWTqGIUnY9zghQIdo
+	 fXpDnx00IqYhAWWEWYZWKkBLX6RBxTia3r8RkJXMSSzpZU8WjB53NNwSyn/pin/Bkea13
+	 w2zwV8c/zIMQiEpnOGXO1stKA/MrgVaCCgArIfGTd7jRGXTiQ1vlCy1zsdutjoK99gwR6
+	 zyB6R7+se5wP4B2YxZyTVD9C85yBPIpHyIpHuf4vPwrmQ6PUZ2o4UzybTSyHi3z4bbecP
+	 mkKj9TpnywUQl3zS8pEK6x9nrUB4SsmE4NGsnrUqJvfXpDXS5lQyHVmk0OR1lEjQvjQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668807;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=l7rb2rhkMSmJYUG5j8tsZkfFWqPkqYyp703XaQZAsZE=;
+	b=sSAKqGyqFvr2kuJ4q7HLxO1KOrQ+LBWkDSWV+VxmvRr1k3YwMW7PzuDPjoEBCV4mJYRU
+	 hVN2itL1PSGXGApc0Hbr3n0afde9r6UDZKzBRYO+MYhgXzHoaTDlJihEvvLPqpFmwBku0
+	 7uCac5GBDAcANMTjhseRmqGM12FPMaZuu40TMB5W13mNoW+J6lq5oABO65RJsanB0weJ7
+	 8/64gKR0zyRLmt8CkztGm9kQ36vbhln5S4SB7q8iS29/d2nMue+igxzexxc1Xw51uHQr3
+	 uIO8cfZ/zaF1Ik5SShK0b7kMenNArmQG3TUWp7CUOjfXkAoYdH1lAA++hZdezjHTj5w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lMexx1yg;
+	arc=fail smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7586606A31D
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 18:39:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F0B2606A32F
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 18:40:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F0B2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0lFobSg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6518C1F00A07;
-	Mon,  7 Dec 2026 18:39:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796668777;
-	bh=4fmlYuRb4X1t87D91ipvF38xe8I2l9IaGumqFCUarfA=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=D0lFobSgPGzZcfkxKGOks0LOHJOGY3t6onutB1v7BcvmEYTj2VzsQronzAc5Xl87+
-	 S7zLdtQ3Wl8usIwR//swF24Oqe7M2rW3vcYOsuDVF2nBUzn69O4NLgKyoBmexL/Ew0
-	 79agPVCyGo4xAincxbyVI+9k5aLaPj0pi3Lmcm0Pc6eg1bfn6WGJQ6l8bPpln1/pd/
-	 2XctAcum0pAPvqOx1xlzdI4c8ECTP8Be+SebwyK8VGaC7K8PCrBUj17Zo+CpODgCuf
-	 S3nKAOpyQzIinSKI21owkaakj14IZF84vfIvC47Iy7lncZPRUYy/BHFGRYJmwlqWPL
-	 V2DOU+GPGgAow==
-Message-ID: <sashiko-outbox-254755@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 bpf-next 5/5] selftests/bpf: Test a vmlinux function
- ID with the BTF of a module
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Anton Protopopov" <a.s.protopopov@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261207162225.83915-6-a.s.protopopov@gmail.com>
-References: <20261207162225.83915-1-a.s.protopopov@gmail.com>
- <20261207162225.83915-6-a.s.protopopov@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 18:39:37 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lMexx1yg
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a32576da88so2240287f8f.3
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 10:40:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796668806; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YQyZBgH7hi34YTh3XwV2dRavwYeOFBrvdHr4g8dB+1xiPRSzKPVV1YO9h28PnsyWBF
+         X/YJCYHcjCXZ9j9ytCqlIoNNFfThMTyRbTiJmBYdI7N+EFMnHdI/rzOrM84CN6NC4Ynz
+         uiVFJrt/8gfUblpkxPpw7yMEFGO9LdUiG4V1QeXwvJVozi8o+Zo89azwW5/BReQpQs+N
+         T9gDcNTPE6WPOgOb51wSHQPO8aNhxY7xWHv0sC7CNfuf2hixMVD5HTOLw42C+h/GkGeE
+         74g/B2Fj+VeJq3TK2SJalYPnXO+/b7Cc4Eu6tb2PjoTDNQJOg9aBjSa5T0Ft4l0qAaoP
+         WxHg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=l7rb2rhkMSmJYUG5j8tsZkfFWqPkqYyp703XaQZAsZE=;
+        fh=Vsm52PywBqzdtQZRwUlj3QY5PUcytNQvkA229SMK6i8=;
+        b=RDc1hwMSqu3LNhEoxUy86fy69ppivBqppS217SJg42Y5S0MNbmC39rr9XDzzmjXOfv
+         t4l0UJ34I/LUTDFPKzzCcu5ftSB16us0S/tjfIQLITW+3gTrLxBsmeCbJVoUTNMxzD/u
+         kaNmBgbhvph2l14qmZwtDBRGP49V7OYggkSClpyxZf6Zeo8Esix8DeMoMxp0WrHHnq6+
+         Q3/Pem84QR8X6JacnmCboQZU43IYhnbBcKMcM5zPhhqj0yIxivxS2hFMGPbGoyjl9ycR
+         7MNjbtcH42WuLq6a3RMOFvJEvXX8RSV9qvK94i/jrWnUfrObFhzTHtypvWjuDbgqNlcS
+         OewA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796668806; x=1797273606; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=l7rb2rhkMSmJYUG5j8tsZkfFWqPkqYyp703XaQZAsZE=;
+        b=lMexx1ygvWQfHGTKvIPNc1IjpslfnZ0VZFXIOjLzGqSp5tXmpcltmI4i0QzBCcyrro
+         IRgZxzQUv+iN5bghTgOF/3eWqXFqmUjfdqCJwo17hR7epZ6TUWoumtDhm9GKVme3kdAK
+         Ghx5nLiVoMyz7mU27UNf7zNGbNa4SevZIh/2xM+/I+lIJzIQQkIXwTnbVdEgt7Q+38Uu
+         BM2MQKE2t+Zp1ssY47TimGgp6H4+1iIBQQFkWLhgArKgutG3zAaNBg9cYGNN02en4PyX
+         O3YzON9xL4ZH6QKYkLob/75agf7fCjwaHvET1EOo101zeV1FsmeSdhOPYovACvSIUoyN
+         UWbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796668806; x=1797273606;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=l7rb2rhkMSmJYUG5j8tsZkfFWqPkqYyp703XaQZAsZE=;
+        b=feYopWEdkB4z91nOIeDbjVZ1snvBBduu6KsD08xn//YO/xbgjiY2p687ztbCiGWD3X
+         ibVSZ59UGvt84uR/l3HUwWmpXQWJoM4kLP1CAt0Kpjse70LaKKTvKRUlWGhB8WNrxsL6
+         pfOK8t+rlpY7CghPQ9PywecVYLk1b72Q0cfgIhlnXlJs9ODkS+sYAJR4ffYvcW78utN4
+         nJOkfSseqlunOudtHeQOXL3bJOX+3MXV5JrgTNkNyHp8ir63nYBpRLG8vTxj11fGYNre
+         GvmQKN7FJZlxUTvCwEO7cgXtU+NwOoav4S/r6Dc/HxR1j4z+0mIoAey5fJt5vNu5bALL
+         xlcQ==
+X-Forwarded-Encrypted: i=1; AL+hErHv7Yn2KJLCCmVIgf7s6R8pHWyz4Mitt2SPPek99JAM3rTZqZH2cN265RRbUdEFD8ck0ZQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF2RFHreHbON9tqf8EVApG9NwLrOnhw3z6+aDuWriTvBCUITARl
+	BPGSUbhWEHte4vHH9Bmmnz9C39P7Fp+Ayk3wR6/gA/t5r/Tx96XmtBb/OZa+lv9m0hJWpCBWwX+
+	1wQDTJYfCe5Nbp5twLhlIoqVkRtPXVCTzjVQCSBdN
+X-Gm-Gg: AZFdTZeGwwnc7RK2nit4B/pR5YEN3F/FJ4KyvxfmpbFqV3UXY6yRubq3SNFWBINFHtw
+	wAn27RCLbMs+T5JXM6MNVg2hSUEXS7lFAhfvaOEtkBPmM31w2l8l+1UsFGKEH8sM82qS/X4mqm1
+	5ieo07U4gEnZAcWFWobWk6PPSEVYqxXVz77IFxFiV9Qbtk+M8RdzeIlvfc+G1ZzrjEo/rbFFjWs
+	V9ZkwN6WVcIPhWc/BamjdV2/VdEjQ2Pgnr9vIx9lxHCs1R+rpC1uSndZk+g0D94E4BTQnApXoXU
+	FU88U6qGLHxHMRmS3eWb2q6n5I/bYMxq5w2FX6KhMAaYJ0J26REBW9rFrQz8LOMVUzNBUQiEU2Y
+	adGohLOg4RmfVTqQRYLD6NlBeAN6eRujV+w2IlQ==
+X-Received: by 2002:a05:6000:2886:b0:4a8:dbbd:69ab with SMTP id
+ ffacd0b85a97d-4d1e851dad2mr23121417f8f.27.1796668805292; Mon, 07 Dec 2026
+ 10:40:05 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,121 +103,49 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261202210415.517651-1-bgardon@google.com> <DNAPERZSY84G.2RL1GJAU48RG9@gmail.com>
+ <CANgfPd9sWf=mGENbBR=UQ8QhDYrR4Th2msezS3g0sL04O0mRng@mail.gmail.com>
+ <DNBMLKXS06SC.77S9LNUVAOAP@gmail.com> <179655145461.76477.1081548912221408111@gmail.com>
+In-Reply-To: <179655145461.76477.1081548912221408111@gmail.com>
+From: Ben Gardon <bgardon@google.com>
+Date: Mon, 7 Dec 2026 10:39:53 -0800
+X-Gm-Features: Aa3M54pLSSJVXF8kkc-vUqp1okGrYmTr-TUDyzEKSdUREzaFfi3IauFggO0iX2A
+Message-ID: <CANgfPd_m5XYR+sM4TMEioqHjGqKafH-84UMuf0yf-LovYf+KQw@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v4 00/17] mm: BPF OOM
+To: Lian Wang <lianux.mm@gmail.com>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] selftests/bpf: handle_fentry_own_func() never verifies module
-  func selection
-- [Low] libbpf: NULL passed to qsort() and bsearch() when module has
-  zero symbols
---
+On Sun, Dec 6, 2026 at 2:04=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wrot=
+e:
+>
+> Hi Ben and Alexei,
+>
+> The watermark policy would be useful to us too. We're working on
+> protecting latency-sensitive workloads that share a machine with batch
+> jobs. We want to shed batch work before those workloads stall.
+> Being able to configure the watermark and identify eligible cgroups
+> would let us try the same policy with our workload layout.
 
-commit 6155e2f47ce35586beaa352add3a75b3ab18fd5d
-Author: Anton Protopopov <a.s.protopopov@gmail.com>
+Thank you for the interest. I will include a free memory watermark
+policy in the next version of the series.
 
-selftests/bpf: Test a vmlinux function ID with the BTF of a module
-
-This commit adds a bpf_fexit_test_ret_ppfile() function taking one argument
-to bpf_testmod and adds selftest cases in module_fentry_shadow and
-module_attach to verify module function prototype selection and module glob
-attachment.
-
-> diff --git a/tools/testing/selftests/bpf/prog_tests/module_attach.c b/too=
-ls/testing/selftests/bpf/prog_tests/module_attach.c
-> index 92c336333fcb1..9cbb2d0314a46 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/module_attach.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/module_attach.c
-> @@ -179,6 +179,26 @@ void test_module_attach(void)
-
-[ ... ]
-
-> +	/* libbpf must skip the functions of vmlinux which the module doesn't h=
-ave */
-> +	if (test__start_subtest("handle_fentry_multi_glob")) {
-> +#ifdef __x86_64__
-> +		test_module_attach_prog("handle_fentry_multi_glob", 0, NULL, 0);
-> +#else
-> +		printf("%s:SKIP:tracing multi is supported only on x86_64\n", __func__=
-);
-> +		test__skip();
-> +#endif
-> +	}
-
-[Severity: Low]
-Can the module glob path exercised by handle_fentry_multi_glob pass NULL to
-qsort() and bsearch() in libbpf?
-
-In commit "libbpf: Take only functions of a module for a module glob",
-collect_btf_func_ids_by_glob() zero-initializes mod_syms and calls
-load_module_syms().  If /proc/kallsyms has no matching entries for the modu=
-le
-(for instance if it is unloaded between BTF lookup and opening
-/proc/kallsyms), load_module_syms() returns 0 with syms->cnt =3D=3D 0 and
-syms->names =3D=3D NULL:
-
-tools/lib/bpf/libbpf.c:load_module_syms() {
-    ...
-	qsort(syms->names, syms->cnt, sizeof(*syms->names), avail_func_cmp);
-	return 0;
-}
-
-tools/lib/bpf/libbpf.c:add_func_id_by_glob() {
-    ...
-	if (mod_syms &&
-	    (btf__find_by_name_kind_own(btf, name, BTF_KIND_FUNC) > 0 ||
-	     !bsearch(&name, mod_syms->names, mod_syms->cnt, sizeof(*mod_syms->nam=
-es),
-		      avail_func_cmp)))
-		return 0;
-    ...
-}
-
-Passing NULL to qsort() or bsearch() is undefined behavior in C11 even when
-the element count is 0, and triggers UBSan (-fsanitize=3Dnonnull-attribute)
-failures.  Guarding both calls on cnt > 0, as other call sites in libbpf.c
-do, avoids this.
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/bpf/progs/test_module_attach.c b/too=
-ls/testing/selftests/bpf/progs/test_module_attach.c
-> index 5609e388fb58a..cd832333c2252 100644
-> --- a/tools/testing/selftests/bpf/progs/test_module_attach.c
-> +++ b/tools/testing/selftests/bpf/progs/test_module_attach.c
-> @@ -56,6 +56,32 @@ int BPF_PROG(handle_fentry,
->  	return 0;
->  }
-> =20
-> +/*
-> + * bpf_testmod has a function of its own with the name of a vmlinux func=
-tion
-> + * of another prototype
-> + */
-> +SEC("?fentry/bpf_testmod:bpf_fexit_test_ret_ppfile")
-> +int BPF_PROG(handle_fentry_own_func, int a)
-> +{
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does handle_fentry_own_func() actually verify that libbpf picked the module
-function instead of vmlinux's?
-
-Because parameter a is unused and selftest BPF programs are compiled with
--O2, clang optimizes away the ctx[0] load generated by BPF_PROG().  The
-verifier only checks fentry argument count via btf_ctx_access() when the
-program reads from r1, so this test passes even against vmlinux's 0-argument
-bpf_fexit_test_ret_ppfile() on an unpatched kernel.
-
-Even if handle_fentry_own_func() is changed to read a,
-test_module_attach_prog() only checks that load and attach succeed.  Because
-bpf_prog_alloc_attr() remaps a vmlinux attach_btf_id to the module's FUNC ID
-via btf_remap_func_id() (from commit "bpf: Use the prototype of a module
-function for a vmlinux ID"), a load-and-attach-only test would still pass if
-libbpf's module-first lookup in commit "libbpf: Look up the functions of a
-module first" regressed.  Checking the BTF ID libbpf selected before load
-(or reading a and inspecting the selected attach_btf_id) would catch both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207162225.8391=
-5-1-a.s.protopopov@gmail.com?part=3D5
+>
+> I'd like to test a batch leaf and a latency-sensitive sibling under a
+> parent with memory.oom.group enabled. With the two-stage approach you
+> discussed, would you declare the OOM on the batch leaf so that fallback
+> selection and group killing stay within that subtree?
+>
+> I'd be happy to review the watermark policy and help write a selftest.
+> I'd start with one eligible task in the batch leaf. If it stays there,
+> the proactive request should kill it and leave the sibling alone. If it
+> exits between selection and handling, the sibling should still survive.
+> If it moves into the sibling instead, both the moved task and the
+> sibling's original task should survive. I'd test ordinary allocation OOM
+> separately so its normal fallback is exercised independently.
+>
+> Thanks,
+> Lian Wang
