@@ -1,88 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631364;
-	b=gra91IdGpC0AvEZupDmbeVxRm5vweowhzUv/5Xh9nJ2zM0WmhE/6xPnuHjLFZPEK6k9Q
-	 7znAui90hp/0cegU4MgJww7kLpg6yendXVdb6k8bPfTpuAOOxkmZ0G+Yp63Td6cXgEUk8
-	 FbmwmhPJs6YOi4nA3aboapeTmNamsmPna18N79itZZPXDkdapb70B8QxQjudssaAoqKSV
-	 DIF3GS+EkOVbesGVCUAeTjSbnmzBGCQqEHit00SEon9GPezx807HEpVZjnTwxTUhgaGlO
-	 K//rOAvphOnOWZ3YfehE6j1Ggu8gzZBbzY/TUkzDhpbV/qPQa3LZCUZscmelaD52iZg==
+	t=1796632285;
+	b=n0z9k1np5VVDk3nADuWYpkmnJqHTTxeKASX44nYHKnw/2rrOebNI5lNPTrNy0M4mCGNj
+	 ts5FkINAjqXfrdwHy0xamwRI2jUIgS1vyCmmi77Rzry9/hW1C/wdqrL8wumxa8UZyQOUB
+	 Llvz6xmVi07OsHOtFkq/FpZo/Lyw6zWL3c6+yprjlbthiKOG0VAK2PeBDANUkuMHnkilM
+	 sRZbI8uOyTHaCsmB22H35b88KrlEz0hVfGKAUvDyXpPEW2Q2w2L9xR1kabFBtABqIRPwi
+	 K9ySih6Vm6h+mE0O2okkzwJf5KBYapU4hsnT4z3YOJG92ZO3Xx5/jSth8OrxMfkRA9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631364;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=//8ujychcRutlWh8P5WZrXCX+TPPSVsDNpEqIq+/y7M=;
-	b=JDLfyK1mWXDIdFF6FdhNZTCAox2A2MVEbWDj8XNsxM0nZ58BKvicHa+Uo5tauNW2zeNO
-	 HHWJpovaib5F5yreII6SXCC5rMgxWZzqfsbfip+i5CKeHga1YgO2ha7dz9pxHhXn/r1tH
-	 3pGi3iBCd0I6wKE7AN8AhiF/juW/wNUdNyNStgJH30H+nklObhmyG+dMagcCcz9Hyhk50
-	 SbehRZ10DI+uJsZ8UnhA0/stMV8W+KwQ42vGp56iX/3nSV521WGM8bj65fqxdtq0lVM48
-	 Ia+WPnQPGvPZSOMdRQfkBqH4xFvBdA4dXS6A4Vw9bTa9mN4hsHN6hKc4Ti6HKDhUQfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632285;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=YR/P1FmUp9cDvx+9IlMfnSJw1dMf+RQkWWz8F/oF444=;
+	b=v4Froe9oTJq7icMc7c5QCUWo5h/x1blBPwU9uM/x/sJG6iVVhqNdVFn9M8Ry1fOUrjJV
+	 q1qJar8gctORu7gshC5tg2+11pgg5/X2Wqdkgirk1vXYRQrjftJqp9C2sR6Uy8B6yF0zT
+	 eYpC8Lv2ADdViCD4hBc+WVUu0+sYRVjLGhJ7uGZ+FEZswWjKKhSUMoQpb9m4h8Lb+Vhvo
+	 BT7rCmtXHC7ZoJwq2D4oM5qlZ7csrrkc/Hjpy+3+EtU8140mYprFgkx29RiS2g3B3lFOg
+	 a1DA63gMIAUz4m8ZFGxKwBcrNPRSganWbO37zXsunVqd05VyLKB8bs1uZnme1ocGxVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OK7w5bfw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lY7EAAKi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D88C8606A31D;
-	Mon,  7 Dec 2026 08:16:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1DF43606A31D;
+	Mon,  7 Dec 2026 08:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OK7w5bfw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0634D1F00A10;
-	Mon,  7 Dec 2026 08:16:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lY7EAAKi
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 000041F0093B;
+	Mon,  7 Dec 2026 08:31:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796631364;
-	bh=//8ujychcRutlWh8P5WZrXCX+TPPSVsDNpEqIq+/y7M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OK7w5bfwGavAdQuaxp8Lf6keXjvLFb0WM7NxMqjnnI3roff10gJ1Uh+ihTWXtXChb
-	 paf8Rna6FmAfzlDQdDQMZVtjE6qAqArtUS4jvD2W+qIzsFKOOEqTrN9Z61ezZfgG7G
-	 sJAvrvbp83UfQkD/0F0eVu7KbgzNU5IZ6rXlLSexFEgOwSjvd/wINprY9Vjyh1GJzr
-	 /AcohI1Ja6t3+yljKS0cX9rFh0JsEsRH5qj3fdmUpG2ej2tMYRvWj093i+e7v9ZwRm
-	 NbxCGuf095G5QWuZXgglDow8Mkucf1QZ5999Q3ytJ0b5CNrg4TAZqyAej3CEbwr+SK
-	 SpbjrPb/cafcg==
-Message-ID: <sashiko-outbox-253549@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 13/29] security: Call namespace_free hook
- without a security blob
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-14-jarkko@kernel.org>
+	s=k20260515; t=1796632284;
+	bh=YR/P1FmUp9cDvx+9IlMfnSJw1dMf+RQkWWz8F/oF444=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lY7EAAKi41WVrfTM0d1K/v+N6AWDDAuqxeEBshRpq8L4O6PFVE2dRlNTtvdoCFsMW
+	 fhHnR4DrqYWcdmHzkTVUvDqc4MU2tIt0VmES0ayaKEuYlCTB2ScA9fV67GWshMHSnp
+	 QF6EjX25C5IW8O03mqdm8ROllYoHhuuyoH2+wxnrmIp4kc/EaWCfuNWLGdsFm7aMy1
+	 t/OUl9WAGf7jGNuLZrhPcGJcnBWrNOlyGsXazckoIXkO8HgDT2sLqd4ydxrZooi3kq
+	 vM1iIjcrZ5SozaYCY+grLd5MFqhGKIcejGsmlHe1WSnR351p4onK8j6dCrDIudcwL8
+	 WDTC+k0JoiAsw==
+Date: Mon, 7 Dec 2026 10:31:20 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 18/29] runfd: Add RUNFD_SHARE_NSFD ioctl
+Message-ID: <axZu2A0VqplFTLdZ@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-14-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 08:16:01 +0000
+ <20261207044042.3902629-19-jarkko@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,33 +116,42 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207044042.3902629-19-jarkko@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] security: missing Fixes trailer for security_namespace_free()
-  bug fix
---
-
-commit 29a640f2f7e717768d2abec3ea701f8d70dc9c25
-Author: Jarkko Sakkinen <jarkko@kernel.org>
-
-> security: Call namespace_free hook without a security blob
->
-> security_namespace_free() returns early when ns->ns_security is NULL,
-> skipping the namespace_free hook whenever no LSM allocates a namespace
-> blob. Policies that keep namespace state outside the blob, such as BPF
-> LSM programs using maps, are then not told when a namespace goes away.
->
-> Call the hook unconditionally. kfree() already accepts NULL.
->
+On Mon, Dec 07, 2026 at 06:40:31AM +0200, Jarkko Sakkinen wrote:
+> runfd() isolates every namespace by default rather than relying
+> on unshare() deny-listing, which prevents workloads such as
+> host-networked sandboxes or sidecars sharing a network or IPC namespace
+> from opting into specific existing namespaces.
+> 
+> Add the build-phase RUNFD_SHARE_NSFD ioctl to replace the run's
+> cgroup, IPC, UTS, network, or time namespace with a supplied nsfs file
+> descriptor in-place under run->lock while the run is still in
+> RUNFD_NEW, rejecting calls with -EBUSY once CLONE_INTO_RUNFD
+> begins. Require CAP_SYS_ADMIN in the run's user namespace, and
+> require CAP_SYS_ADMIN in the target namespace's owning user namespace
+> when the caller is not already a member of that namespace, and call
+> security_namespace_use() on it.
+> 
+> Add runfd_get_nsproxy() to hand the run's namespace set to other
+> subsystems, and fail RUNFD_SHARE_NSFD with -EBUSY while the set is
+> held so its members stay fixed for the holder.
+> 
 > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-[Severity: Low]
-This fixes the early return in security_namespace_free() introduced when
-namespace LSM hooks were added.  Should this include:
+It's a Process... It's a Thread...
 
-  Fixes: f675d2e95569 ("lsm: add LSM blob and hooks for namespaces")
+The thing is that a process *is a* container; invisible at first sight
+because unshare semantics do not make it apparent.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D13
+By turning unshare semantics around into share semantics, previously
+invisible containers turn into Holy Containers, managed by run.
+
+This follows the same philosophy why we don't have e.g., special data
+type for thread, and retains all three entities as transmutated
+versions of the same entity.
+
+Br, Jarkko
