@@ -1,45 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796656414;
-	b=F+KcrgmBRDmrehGu0TQbBQxSeTdyDmlAAFJDmgK2oXA/g9TBZT/+1zXjJd1k8tB6bCZL
-	 sYkql93zLbl96Olecc0ZjQrhSmXIguVUxKSnkqLgC/snT5EZQNhw10pMBm1ocQyBNXNpN
-	 DdNpVTNUgCPLVe6c7DkL0BYUK0XffYG4B4SdGHJyuAgwoE6gNPLV18FQ6iMI8Zu5IwEpF
-	 R0cVndLUUhCddaGMW4mNAtf/jXBx86cIB6NvkJQjw2al9tR35+adNInNxeZegJwWeO83D
-	 FP77remjRbSmj4BhprUwVoJ6IOW+UbCKQ83Ae0qOWluUfCbjGC/EuWYgoCF9W73T7mA==
+	t=1796658103;
+	b=gANvJGM8oxyPeN+UiUP997QHfPiquCV4UikAE5i2LK91Pfh/nWLbWrrdf2v3YywTV4Cv
+	 z7FXNAAgo1XzQ68smlB7e57K3jViz8lXv8SIoNw++zkrdCnQTJhNb4Y2pn316UgVRInwj
+	 d/x8EB0Wtvxog/tJe6/QLXVGBOgrE7uNsKDoy9cNVTjjdR3OcQ9izXeU6pmO58UTBPOnj
+	 CqdQKAEM4hJ01u/cwIBHS3yJs/5xJ5PoSCtUzvRaQDkMNzjmwdNhGlr5/D2u74D7yUa7u
+	 gYvN1AXcJi5/q+Ku4ZB0MXNTRiOGFf38PtX9o76eJBsUA+fJA/cEdim5XB7NBohGZMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656414;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=1WUV+GpZeCSCJnckGM96NY0DwBZNcRIfzwu8r0yR8DA=;
-	b=AzUE8mAHiOSVMnzlayEJfG3hFRIxK8TLqCr7TSSteelgiSofmuq+H9yphURwxpqehOlr
-	 /KUVC1Ln0vaUAwLIzEUMzT8KSdMrJefOTA7GE+Y7cDaXh/GHexGEEgWEh7H7aJhVOJcAe
-	 UDyASZWraqUKkge9u5o0NFHKooyeWJOvi49o6R1Grt9TQ5NLCQYDq3IG9ITtFSX/teO++
-	 6NTP3Yr6dzQ8Qo7GRGOchv0eoYlvokzmF9l5Y3mEMUj7KkEdf/a3NEJzyestxIaBygWTM
-	 WlYI+7lNMTmMXUOPMTmuyzy3DwkGyocnmtq0yeWhIsWh8V7Bgd+7iB5Yir/3Pvn5PFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658103;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=JmYKM77LinPqOStBq57v8otX26kV6kt8vuTPcsFEAiE=;
+	b=fXYwEeHi6Y0V9dNpj6dmgHm65tOgiEaB1iKFf6lEp38B0tqcEDHOMaOeLHKrd6QjodCY
+	 trQpgpXRDbpe2trmrtUpfUlPCUgs+SxgQyWgXrN9OkGBtC60JKttxxy9u+RUm8bUmQzF7
+	 jdCENSMktj9e9PVHexlArrT0PZm4JRORoXn7fQmWNOZgq/raixgT04OioeNxPGGpnlUGr
+	 SHd52/0sXZrO13tG/KV12Sjk9coqKxmFQS4qiB9TetCXPtgozBQDPmIqZntNoKMwXlqUt
+	 l10SC6fzRKVwAOZEwqsMjGKevHddrNjvQDADxZ8DDMMx6tWXGnYC1eQpmx2NYvKJhYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeOEsKf0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtAeDrCq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0DC3606A6B1;
-	Mon,  7 Dec 2026 15:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A27A606A31D;
+	Mon,  7 Dec 2026 15:41:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeOEsKf0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFDAC1F00936;
-	Mon,  7 Dec 2026 15:13:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtAeDrCq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B4B81F00936;
+	Mon,  7 Dec 2026 15:41:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656414;
-	bh=1WUV+GpZeCSCJnckGM96NY0DwBZNcRIfzwu8r0yR8DA=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=QeOEsKf0dbRGFDA/NaGayerxzVO8lwhJ5XASQXvJDVb4dZUx1rK4DIhIwsqAAHLuB
-	 fuP/OgAGdHPvWHRUpxd8eppIUbuLvDvqjNWK6vYUf5HRC+9qXdzNPYcQ+fxG7KrkIn
-	 yPEbxVHy9PIWTkspdX53Eg+60WbfM3O8ym29JrUG9n+ZyFJ/g3Ob67lxPr6APdpv9P
-	 gkyHUIcHagsmAY0HkXVyclDZL8eUIWvrcXxCYgtaLf/BImFM7EpIl3tpV/PtIOs0P9
-	 uhG4u4Ur7F+ojwNSbmcaMSIGO2IB3ChQ2MsE8XVFjWqy6MNhbJVznOvRQN+7e7zdJ2
-	 G78eq9bJTrQMw==
-Content-Type: multipart/mixed; boundary="===============3926558726156543322=="
+	s=k20260515; t=1796658102;
+	bh=JmYKM77LinPqOStBq57v8otX26kV6kt8vuTPcsFEAiE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gtAeDrCqGM+fzGwIfvd4QP0UdWGepSLhcPxFWS5XJxJPEHgebPrCqU0iakPiA9+wh
+	 uVhUEWZohHVeCkRZLVKL5tE19oDVeqhw/UMxcf5topDJCbqWc8xmTMEXp/lY696ori
+	 y0zNrEt9WreXFJ140G2bigzYsK29qdHa21Acm84QYcqb1oBWp/cDS3TRl9T/qyZvgv
+	 tDtTvXx9AoeKyeokyYVbtUkNKa7UqrA1Wh5h9Qpp13GeXX5qxzQCMyY4BZ9QOKPmET
+	 +g0P9IzHbKF7+G1BwPZpfWQCVjmVJMcEzUvzzGZSGn9w6ARh/JnbLc8LillMf4/Nne
+	 FprWN2UcuHZiQ==
+Message-ID: <sashiko-outbox-254379@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v2 4/4] selftests/bpf: Test perf event and
+ multi-probe link creation logs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Leon Hwang" <leon.hwang@linux.dev>, bpf@vger.kernel.org
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261207143634.40150-5-leon.hwang@linux.dev>
+References: <20261207143634.40150-1-leon.hwang@linux.dev>
+ <20261207143634.40150-5-leon.hwang@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 15:41:42 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -48,56 +60,31 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-Id: <284da99424288e5dcf33a50343ad21bfbed312dc3dd535f14ca33cf3fac45527@mail.kernel.org>
-In-Reply-To: <20261207143634.40150-3-leon.hwang@linux.dev>
-References: <20261207143634.40150-3-leon.hwang@linux.dev>
-Subject: Re: [PATCH bpf-next v2 2/4] bpf: Add log support for kprobe_multi link_create
-From: bot+bpf-ci@kernel.org
-To: leon.hwang@linux.dev,bpf@vger.kernel.org
-Cc: ast@kernel.org,daniel@iogearbox.net,john.fastabend@gmail.com,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,kpsingh@kernel.org,matt@bobrowski.net,rostedt@goodmis.org,mhiramat@kernel.org,mathieu.desnoyers@efficios.com,shuah@kernel.org,leon.hwang@linux.dev,linux-kernel@vger.kernel.org,linux-trace-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 15:13:31 +0000 (UTC)
 
---===============3926558726156543322==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] selftests/bpf: commit message misstates tracepoint link_log
+  subtest behavior
+--
 
-> bpf: Add log support for kprobe_multi link_create
+commit 80f85899b1e32ccc8d07a8f88bcddb954e6344de
+Author: Leon Hwang <leon.hwang@linux.dev>
 
-TL;DR: Nit-level question: the !cnt check in bpf_kprobe_multi_link_attach()
-still returns a bare -EINVAL with no log message, though the commit message
-claims failed checks are identified. Add a log or narrow the claim?
+selftests/bpf: Test perf event and multi-probe link creation logs
 
-> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-> --- a/kernel/trace/bpf_trace.c
-> +++ b/kernel/trace/bpf_trace.c
+This commit adds perf_event, tracepoint, kprobe_multi and uprobe_multi
+subtests to the link_log BPF selftest, verifying the returned errno,
+diagnostic message and reported log size for each failed link creation.
 
-[ ... ]
+> Check the link creation log for a perf event program with an invalid
+> target fd and a tracepoint program targeting a software perf event.
 
->  	cnt = attr->link_create.kprobe_multi.cnt;
->  	if (!cnt)
->  		return -EINVAL;
-> -	if (cnt > MAX_KPROBE_MULTI_CNT)
-> +	if (cnt > MAX_KPROBE_MULTI_CNT) {
-> +		bpf_log(log, "kprobe_multi.cnt %u is larger than limit %u.\n",
-> +			cnt, MAX_KPROBE_MULTI_CNT);
->  		return -E2BIG;
-> +	}
+[Severity: Low]
+Is this description of the tracepoint subtest accurate?  In link_log.c,
+the tracepoint case sets .flags =3D 1 with target_fd =3D 0 and checks for
+"flags must be zero" (-EINVAL) from bpf_perf_link_attach(), rather than
+opening or targeting a software perf event.
 
-The commit message says the patch will "Identify the failed check", and
-every other -EINVAL return in bpf_kprobe_multi_link_attach() now logs a
-reason.  The !cnt branch still returns a bare -EINVAL with an empty log,
-while the upper-bound check right after it gets a message.
-
-Should the !cnt branch also log, for example "kprobe_multi.cnt must be
-non-zero.\n"?  Otherwise, could the commit message be narrowed so it does
-not claim every failed check is identified?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47847360087
---===============3926558726156543322==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207143634.4015=
+0-1-leon.hwang@linux.dev?part=3D4
