@@ -1,73 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680041;
-	b=TxpUeu6V4TgzgNppjAfemPthO0FSYkL6Zz7myevgfTeOU/31YTSHM5qljQM4nR/N3M87
-	 DhjtEPMCcFcXSh0Fi9Oc/hHbZylUyzYzcs7wnJHTeEOYQZoHm2oYU4hf31VWv7tZquAlq
-	 Btov9mrvUgC3dhl38D+jM13wopsAWka598Oddn0ktdH5/O2A4H5bhZ0bRLXKdgNqvf9+2
-	 BKc/6AWk9Fsd6ggHV/lFUwvI5XWoqv2dniukF+BdXGuHq/wqPbVL5/xUtX+3rLxt1VKe3
-	 dNV9ZMNrAJjmWi3KXngbP+kNf03S5jQ1Txjk5l8KoMo3CBe9Q5gJnPyz4NO8DXm8Qsg==
+	t=1796680067;
+	b=A738VnLDpf/Uu04NOsWuLi39Tp+VODbRHMf9VjtfFcgRTlpmhXdw40RoLpCVxTwfD2dC
+	 RV037yuxcULIOmvf0nINogx4AJDQOWzQnHtgEQY+0ow2FLd9wH361xODo9YCcp5tlt9eu
+	 VPAap2oX/BZesSJdHSiFBWCDicM5Dz4NYY20njArtyTkR/j/Dcw8YxkmHOJodaJoZB5Oz
+	 +WuCfEBsxrnyziWBI5Ubx/LlxBOBtCTn0Q2SIVPSD+CfdQG5ck4T/xX9k95MGPpKnYhma
+	 uTl/moa0dR+RCUjyoJAccPs0J4SoPG6YOc/TWkyBOMaE7B5ytfpMX8/CLY94PvxOCYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680041;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Peb6lGp9gfQxt4QlQqymIddK9p8R2Ws4F1XL5hPegsk=;
-	b=D4L7Ht37/NfUKn6u7V9m1NtbjvTEznvwp9R/YxFhQ3qXRkq7SA9dIxt/eNVQD2zauIOs
-	 UGtnTzrFfHgS+iiH6FqJ7e6nBtTPlD02hK+QPmKmakOKt1EkISos9pQ4gZJZevqreBzJF
-	 Svu/IAJ0Nwym2uu0+HTcOhZvecU4Z0tMyUPRKzRoXSMFp3Wa/ja1GE61zinjJMz/LNj9Y
-	 BksUQWnE1peopMu7r7ooUi3er13JCxDWtjGtH9JgPoUe5dyUotcdbtyzoAohUvC5wWgbX
-	 J7krfeyoFTxAwyCoo1Q9SPUpbg2bXB7sYBkzkpC42Ga9kewNtry414VdZE5IomEa4kA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680067;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=G+aalf1kOTz9HKMrVrCvEuOeRcQlbQ9MewD5X4kYblE=;
+	b=4ZIeIKxu4rDolbzaWbu0tfT2G+Afzg65N4d0AKaWoahtKJYfNQLKNlZ3uRJsV4EEMYab
+	 kMpDKTiXDTamWCGgMkfvLYPySkkcywx48pJbFku1TOj1bms/tvTbrpRhFLzOOzuaPLhF8
+	 VGsicp6lm2dkg2rsIlbcCvdoebC3C2fdsjCaYRq0XPqOIJXqXjEkC1Mgd9Rczx9I8Xk9x
+	 UDx/TZNGSucT4LYKZY7zsbQSoBe4GZwc+0XmdD35/xjnq1gt5fLf8DhNygdfXDRLWkdVQ
+	 OCouO4HrYhBusJ1gBnYH2SQrqw1HIFybABrWtsIEvvP5GswT1z5+GUURXl9PGfwKamQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7vOlAs3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WPY9hD5Q;
+	arc=none smtp.remote-ip=95.215.58.121
+Received: from mta1.migadu.com (out-121.mta1.migadu.com [95.215.58.121])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1C9606A31C;
-	Mon,  7 Dec 2026 21:47:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C20B606A31C
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 21:47:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C20B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7vOlAs3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C3FF1F00A07;
-	Mon,  7 Dec 2026 21:47:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680041;
-	bh=Peb6lGp9gfQxt4QlQqymIddK9p8R2Ws4F1XL5hPegsk=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=j7vOlAs3SVvh08vaL7Vz0OOICscr28OuARYQxBptgyeYjM+CL54Gmbj7ASq+cGm5m
-	 6MCpVdCQR6Gwckw7LkjRwuePGggPsdUJ92NEH7hkg8WDZHX+j06wZZgpL/0o01h5Gx
-	 HlaMopKXajTyEfPaIsvrGi50IQh5tGgUOevQZa623Ghxj1+PZB0y3tU2JcduISGFIG
-	 8p98DKVDsaXk2iX9/Ll5Iyl6WNADrOelMKHtVGuYtFQoLTUedGCO5V2TwODGCexD1r
-	 WF+BhwNzquutEYrQ0m4OtSTwTlnZnZDt55TWWk0VZZev5ooE859svYQeHSjahqwUyB
-	 beJiQs9WlgJwg==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id E734E780043;
-	Mon,  7 Dec 2026 16:47:19 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 16:47:19 -0500
-X-ME-Sender: <xms:ZykXa4da5hsjhTKH_1TTlE0pjxMGXJBREga3j_ixelJhbgb6NmUrwg>
-    <xme:ZykXa1CpbDh1Ldp7lUd6EeBxRx0c6J6A2LO93u3T20T7k3ofL7_eiHKp8MWPr2Djx
-    nQHE5JPP_zfV7Kx3Uttq7TVAkPh1MjqIiaG860UiTAA_bpHCjT5B00>
-X-ME-Proxy-Cause: dmFkZTFIvAVLycLPWE37xVcinxZRX5/QWH+60Nc6xONrmEdasUZGiudEYwBndkMR13mVLN
-    XVDKEJHTMMZ9ncocvKjZYnWTTsuPlFFRGkHZ2lGRKJv3M5czwAOtZ6RmiGZ1XTikJvjP3I
-    JeCLvy1gVot9J5EfIbStiC04gTu5tgeafJWmxPhcEEPmQTTE0u1XNHknPB6hVNACE5bjLY
-    P+xICQh3Z39BVqethSCsgF+Xdl0tuTm9g/Ugzja45KbPpBKyckGYIqHjg5ORbRaAoke7hu
-    3ts4nKyQhbdmRtEPswZwvipES1sgAIjNGqI3bKPMIKIdScinxsZtCh5v41KtLqJtja4XTU
-    M+Ih5gfU11MVoqVwN7jV/b6C4mxoz12OUL4a+zUzymjv3MPXH/5AnFQTf2RHvFU3bwPlUR
-    NSh58nc0w4i0XBAUm+SmfjZ+S0Brn6TS/aSxUI9Kv8wSvdpm8IX0tQo670AJ1XqtfPGGH7
-    amOfjTHQHkHlV7nBZfhWMGsjznjc/kqAQpeA9gSW3bLvJJuVHeKTH1mUomOoqrlvP5Bc/g
-    7XfHKPjB0A6m2hk2TCQRNl6sEYbmHbaq2yh2AQrofWtghd6SX3Rtc6erQ0wXHgTK8wW5uV
-    bLS40tuEiRgE+Jc6aZwiy5D6GARxu+OVxkZTW92+wcnm0UO1WIGf6yerEufw
-X-ME-Proxy: <xmx:ZykXa-pwqgAi_Im1htor3vcm7A7--3wQoZxaZRBGDfzcM1SfOu9YtA>
-    <xmx:ZykXa9ZYL6-0EuUyb3d7-bEJvVm8Qx7iinUqkImyh69Z94fTuQCo0g>
-    <xmx:ZykXa8FGBshL-eB_73j3WL3Gh6j54j_b4UhFsaKhwZ9ENPaj_gKh5w>
-    <xmx:ZykXa1wcyKu98fxfrVpXfsZt2v08INHx3-IM8KIyFMVHW393qwMYqQ>
-    <xmx:ZykXa9D9ULWa73zplMExQa1pqHKhXHB47niUhMaN0_80cATk-mbRVA1H>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id B3087F60088; Mon,  7 Dec 2026 16:47:19 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WPY9hD5Q
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=CiTYk3KHl1QJifOh0Qbph2dZLa8fBCarZpQ1h7pgMiU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796680064; v=1; x=1797284864;
+ b=WPY9hD5Q2W904wrlZOiI0ZSRoT3D2O364cUstHXb0bRpHk4YnaOuQ4NcOMgmpAP9HeF0V/W+
+ OzESm1o1UQASdnwFSmh77JP6cNXVKNcF3DV4q4IntorfzRH5kn90k1W8UHpyw+l4b2NHJoyvlg6
+ JUw3JJ2WwlbOQIt3KIbFi49k=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7f5c2678c9b68755;
+	Mon, 07 Dec 2026 21:47:44 +0000
+X-Mizu-Trace-ID: 7f5c2678c9b68755
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <18dd786c-87c9-407c-88f5-51b6e6303cbf@linux.dev>
+Date: Mon, 7 Dec 2026 13:47:39 -0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -77,429 +58,107 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AIz4UmlSrrao
-Date: Mon, 07 Dec 2026 16:46:59 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
- akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
- kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
- memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev,
- song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
- dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
- sched-ext@lists.linux.dev, linux-mm@kvack.org, mason@kernel.org
-Message-Id: <20261207210718.14861-7-mason@kernel.org>
-In-Reply-To: <20261207195925.14861-1-mason@kernel.org>
-References: <20261207195925.14861-1-mason@kernel.org>
-Subject: [PATCH v3 6/7] bpf: don't trust a task's parent and group leader
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v3] percpu: do not put btf_type_tag on per-cpu
+ variable declarations
+To: sashiko-reviews@lists.linux.dev, ast@kernel.org, andrii@kernel.org,
+ daniel@iogearbox.net, bpf@vger.kernel.org
+Cc: dennis@kernel.org, tj@kernel.org, cl@gentwo.org, linux-mm@kvack.org,
+ akpm@linux-foundation.org, chris@chrisdown.name, acme@kernel.org,
+ yonghong.song@linux.dev, eddyz87@gmail.com, martin.lau@linux.dev,
+ nathan@kernel.org, nsc@kernel.org, linux-kbuild@vger.kernel.org,
+ ndesaulniers@google.com, morbo@google.com, justinstitt@google.com
+References: <20261207192655.247988-1-vineet.gupta@linux.dev>
+ <sashiko-outbox-254975@kernel.org>
+Content-Language: en-US
+From: Vineet Gupta <vineet.gupta@linux.dev>
+In-Reply-To: <sashiko-outbox-254975@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-BPF programs cause a use-after-free if they use the parent or group
-leader of a task that has been reaped.
+On 12/7/26 12:08 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] percpu: missing Fixes trailer for commit 9216c9162378
+> --
+>
+> commit 2d0a97d09df486ff2765c2d9c7dd9d96617fe41c
+> Author: Vineet Gupta <vineet.gupta@linux.dev>
+>
+>> percpu: do not put btf_type_tag on per-cpu variable declarations
+>>
+>> __percpu carries BTF_TYPE_TAG(percpu), which records that a pointer
+>> points to per-cpu memory. __PCPU_ATTRS() applies __percpu to the per-cpu
+>> variable itself, so DECLARE_PER_CPU() and DEFINE_PER_CPU() put the tag in
+>> declaration specifier position on the variable's own type.
+>>
+>> arch/x86/include/asm/processor.h has
+>>
+>>          DECLARE_PER_CPU_READ_MOSTLY(struct cpuinfo_x86, cpu_info);
+>>
+>> which an x86 defconfig preprocesses to
+>>
+>>          extern __seg_gs __attribute__((btf_type_tag("percpu")))
+>>          __attribute__((section(".data..percpu" "..read_mostly")))
+>>          __typeof__(struct cpuinfo_x86) cpu_info;
+>>
+>> and GCC warns:
+>>
+>>          processor.h:232:36: warning: ignoring attributes applied to
+>>          'struct cpuinfo_x86' after definition [-Wattributes]
+>>
+>> which -Werror turns into a build failure.
+>>
+>> The compiler is right to object to a type tag on the aggregate, and the
+>> issue is fundamental: every variant of an aggregate shares one DIE, so
+>> there is nowhere to put it. clang drops it silently and GCC warns.
+>>
+>> The tag is meant to record that a pointer points to per-cpu memory, and
+>> cpu_info is not a pointer.
+>>
+>> And this gets worse: for a pointer-typed per-cpu variable GCC attaches
+>> the tag to the pointee, so
+>>
+>>          static DEFINE_PER_CPU(struct bpf_hrtimer *, hrtimer_running);
+>>
+>> comes out as PTR -> TYPE_TAG 'percpu' -> struct bpf_hrtimer. The truth
+>> is the other way round: hrtimer_running lives in per-cpu memory and
+>> points at ordinary memory, while that record says it is an ordinary
+>> pointer to per-cpu memory. clang emits no tag there at all.
+>>
+>> Add __percpu_var, which skips the BTF tag (__percpu under sparse) and
+>> use it in __PCPU_ATTRS(). The cpu_info declaration above becomes
+>>
+>>          extern __seg_gs
+>>          __attribute__((section(".data..percpu" "..read_mostly")))
+>>          __typeof__(struct cpuinfo_x86) cpu_info;
+>>
+>> The pointer spelling, T __percpu *p, is unchanged and keeps its tag.
+>>
+>> A side effect is that an x86 defconfig built with clang (not GCC) loses
+>> 140 TYPE_TAG records and the 140 pointers to them, and .BTF shrinks by
+>> 3360 bytes. The reason is that before the patch, the tag on the
+>> declaration also tagged the type of the explicit cast in
+>> __verify_pcpu_ptr():
+>>
+>>          const void __percpu *__vpp_verify = (typeof((ptr) + 0))NULL;
+>>
+>> clang records the type of each explicit cast in DWARF, and pahole
+>> converted these types to additional "orphan" BTF records, not referenced
+>> by any other BTF record. The verifier uses the percpu tag only on attach
+>> function arguments and struct members. So the loss of these tags is
+>> actually a net improvement.
+>>
+>> Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
+>> Reviewed-by: Chris Down <chris@chrisdown.name>
+>> Tested-by: Chris Down <chris@chrisdown.name>
+> [Severity: Low]
+> This fixes a GCC -Wattributes build failure and wrong BTF type tags on
+> per-CPU variable declarations introduced when __percpu gained
+> btf_type_tag("percpu").  Should this include:
+>
+>    Fixes: 9216c9162378 ("compiler_types: Define __percpu as __attribute__((btf_type_tag("percpu")))")
 
-The verifier treats these pointers as valid in an RCU section, so
-helpers and kfuncs accept them. But nobody updates them once the task
-has been reaped, so they can point to tasks that were freed long ago.
+This is more of a side-effect thing and not really in fixes territory.
 
-The fix used here is to mark real_parent, parent and group_leader as
-untrusted, so that programs can only read through them.
-
-Programs that pass them, or a pointer read through them, to a task
-helper or kfunc no longer load. They have to look the task up first. The
-new bpf_task_from_pid_rcu() does that in all program types, and takes no
-reference.
-
-Fixes: fa28dcb82a38 ("bpf: Introduce helper bpf_get_task_stack()")
-Signed-off-by: Chris Mason <mason@kernel.org>
----
- Documentation/bpf/kfuncs.rst                  |  7 +++-
- kernel/bpf/helpers.c                          | 28 +++++++++++++
- kernel/bpf/verifier.c                         | 26 ++++++++++--
- .../selftests/bpf/prog_tests/task_kfunc.c     |  2 +-
- .../selftests/bpf/progs/rcu_read_lock.c       | 42 +++++++++----------
- .../selftests/bpf/progs/task_kfunc_common.h   |  1 +
- .../selftests/bpf/progs/task_kfunc_success.c  | 19 ++++++---
- .../bpf/progs/verifier_global_ptr_args.c      |  7 +++-
- 8 files changed, 97 insertions(+), 35 deletions(-)
-
-diff --git a/Documentation/bpf/kfuncs.rst b/Documentation/bpf/kfuncs.rst
-index 31389dd5c9f6d..a93ee23153140 100644
---- a/Documentation/bpf/kfuncs.rst
-+++ b/Documentation/bpf/kfuncs.rst
-@@ -94,8 +94,6 @@ or
- 	BTF_TYPE_SAFE_RCU(struct task_struct) {
- 		const cpumask_t *cpus_ptr;
- 		struct css_set __rcu *cgroups;
--		struct task_struct __rcu *real_parent;
--		struct task_struct *group_leader;
- 	};
- 
- In other words, you must:
-@@ -916,6 +914,11 @@ Here is an example of it being used:
- 		return 0;
- 	}
- 
-+bpf_task_from_pid_rcu() does the same without a reference:
-+
-+.. kernel-doc:: kernel/bpf/helpers.c
-+   :identifiers: bpf_task_from_pid_rcu
-+
- 4.2 struct cgroup * kfuncs
- --------------------------
- 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index 0f4a709682406..542f62fbb25a7 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -3068,6 +3068,33 @@ __bpf_kfunc struct task_struct *bpf_task_from_pid(s32 pid)
- 	return p;
- }
- 
-+/**
-+ * bpf_task_from_pid_rcu - Find a struct task_struct from its pid by looking it
-+ * up in the root pid namespace idr. This takes no reference, so the task is
-+ * only valid until the end of the program's RCU read-side critical section.
-+ * @pid: The pid of the task being looked up.
-+ *
-+ * Programs can only read through a task's real_parent, parent and group_leader.
-+ * With this function, they can also pass these tasks to kfuncs and helpers. For
-+ * example, this checks a task's process and all parents of it::
-+ *
-+ *	t = bpf_task_from_pid_rcu(task->tgid) ?: task;
-+ *	bpf_repeat(100) {
-+ *		if (!t->pid)
-+ *			break;
-+ *		p = bpf_task_from_pid_rcu(t->tgid);
-+ *		if (p)
-+ *			check(p);
-+ *		t = t->real_parent;
-+ *	}
-+ */
-+__bpf_kfunc struct task_struct *bpf_task_from_pid_rcu(s32 pid)
-+{
-+	/* For lockdep. The program is in an RCU section already. */
-+	guard(rcu)();
-+	return find_task_by_pid_ns(pid, &init_pid_ns);
-+}
-+
- /**
-  * bpf_task_from_vpid - Find a struct task_struct from its vpid by looking it up
-  * in the pid namespace of the current task. If a task is returned, it must
-@@ -5289,6 +5316,7 @@ BTF_ID_FLAGS(func, bpf_call_rcu_tasks_trace, KF_IMPLICIT_ARGS)
- BTF_ID_FLAGS(func, bpf_dynptr_from_file)
- BTF_ID_FLAGS(func, bpf_dynptr_file_discard, KF_RELEASE)
- BTF_ID_FLAGS(func, bpf_timer_cancel_async)
-+BTF_ID_FLAGS(func, bpf_task_from_pid_rcu, KF_RET_NULL | KF_RCU_PROTECTED)
- BTF_KFUNCS_END(common_btf_ids)
- 
- static const struct btf_kfunc_id_set common_kfunc_set = {
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 85fec1f389277..050df2d26601f 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -6520,8 +6520,6 @@ void bpf_adjust_func_ptrs_after_remove(struct bpf_verifier_env *env, u32 off, u3
- BTF_TYPE_SAFE_RCU(struct task_struct) {
- 	const cpumask_t *cpus_ptr;
- 	struct css_set __rcu *cgroups;
--	struct task_struct __rcu *real_parent;
--	struct task_struct *group_leader;
- };
- 
- BTF_TYPE_SAFE_RCU(struct cgroup) {
-@@ -6613,6 +6611,13 @@ BTF_TYPE_SAFE_TRUSTED_OR_NULL(struct vm_area_struct) {
- 	struct file *vm_file;
- };
- 
-+/* These can point to freed tasks, so programs can only read through them. */
-+static const char * const untrusted_task_ptrs[] = {
-+	"real_parent",
-+	"parent",
-+	"group_leader",
-+};
-+
- static bool type_is_rcu(struct bpf_verifier_env *env,
- 			struct bpf_reg_state *reg,
- 			const char *field_name, u32 btf_id)
-@@ -6665,6 +6670,17 @@ static bool type_is_trusted_or_null(struct bpf_verifier_env *env,
- 					  "__safe_trusted_or_null");
- }
- 
-+static bool is_untrusted_task_ptr(const struct btf *btf, const char *tname,
-+				  const char *field_name, u32 btf_id)
-+{
-+	const struct btf_type *t = btf_type_by_id(btf, btf_id);
-+
-+	/* Compare names, as a module's BTF can have its own task_struct. */
-+	return !strcmp(tname, "task_struct") &&
-+	       !strcmp(btf_name_by_offset(btf, t->name_off), "task_struct") &&
-+	       match_string(untrusted_task_ptrs, ARRAY_SIZE(untrusted_task_ptrs), field_name) >= 0;
-+}
-+
- /*
-  * The member holds the kernel address of arena memory, which the rewritten
-  * load turns into an arena pointer, see arena_member_fixup(). NULL needs no
-@@ -6819,9 +6835,11 @@ static int check_ptr_to_btf_access(struct bpf_verifier_env *env,
- 	if (ret != PTR_TO_BTF_ID) {
- 		/* just mark; */
- 
--	} else if (type_flag(reg->type) & PTR_UNTRUSTED) {
-+	} else if (type_flag(reg->type) & PTR_UNTRUSTED ||
-+		   is_untrusted_task_ptr(reg->btf, tname, field_name, btf_id)) {
- 		/* If this is an untrusted pointer, all pointers formed by walking it
--		 * also inherit the untrusted flag.
-+		 * also inherit the untrusted flag. Those in untrusted_task_ptrs always
-+		 * get it.
- 		 */
- 		flag = PTR_UNTRUSTED;
- 
-diff --git a/tools/testing/selftests/bpf/prog_tests/task_kfunc.c b/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
-index 30d403028f984..b75fac0207530 100644
---- a/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
-+++ b/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
-@@ -175,7 +175,7 @@ static const char * const success_tests[] = {
- 	"test_task_from_pid_arg",
- 	"test_task_from_pid_current",
- 	"test_task_from_pid_invalid",
--	"task_kfunc_acquire_trusted_walked",
-+	"test_task_from_pid_rcu",
- 	"task_kfunc_acquire_after_spin_unlock_non_sleepable",
- 	"task_kfunc_acquire_after_spin_unlock_explicit_rcu",
- 	"task_kfunc_acquire_after_spin_unlock_preempt_disabled",
-diff --git a/tools/testing/selftests/bpf/progs/rcu_read_lock.c b/tools/testing/selftests/bpf/progs/rcu_read_lock.c
-index cdb255addbc30..46a25b4f6b3c9 100644
---- a/tools/testing/selftests/bpf/progs/rcu_read_lock.c
-+++ b/tools/testing/selftests/bpf/progs/rcu_read_lock.c
-@@ -36,6 +36,8 @@ void bpf_rcu_read_lock(void) __ksym;
- void bpf_rcu_read_unlock(void) __ksym;
- struct task_struct *bpf_task_acquire(struct task_struct *p) __ksym;
- void bpf_task_release(struct task_struct *p) __ksym;
-+struct task_struct *bpf_task_from_pid_rcu(s32 pid) __ksym;
-+u32 bpf_cpumask_first(const struct cpumask *cpumask) __ksym;
- 
- SEC("?fentry.s/" SYS_PREFIX "sys_getpgid")
- int get_cgroup_id(void *ctx)
-@@ -71,7 +73,7 @@ int task_succ(void *ctx)
- 
- 	bpf_rcu_read_lock();
- 	/* region including helper using rcu ptr real_parent */
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	ptr = bpf_task_storage_get(&map_a, real_parent, &init_val,
-@@ -90,12 +92,12 @@ out:
- SEC("?fentry.s/" SYS_PREFIX "sys_nanosleep")
- int no_lock(void *ctx)
- {
--	struct task_struct *task, *real_parent;
-+	struct task_struct *task, *last_wakee;
- 
- 	/* old style ptr_to_btf_id is not allowed in sleepable */
- 	task = bpf_get_current_task_btf();
--	real_parent = task->real_parent;
--	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-+	last_wakee = task->last_wakee;
-+	(void)bpf_task_storage_get(&map_a, last_wakee, 0, 0);
- 	return 0;
- }
- 
-@@ -109,7 +111,7 @@ int two_regions(void *ctx)
- 	bpf_rcu_read_lock();
- 	bpf_rcu_read_unlock();
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-@@ -125,7 +127,7 @@ int non_sleepable_1(void *ctx)
- 
- 	task = bpf_get_current_task_btf();
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-@@ -144,7 +146,7 @@ int non_sleepable_2(void *ctx)
- 	bpf_rcu_read_unlock();
- 
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-@@ -160,12 +162,11 @@ int task_acquire(void *ctx)
- 
- 	task = bpf_get_current_task_btf();
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 
--	/* rcu_ptr->rcu_field */
--	gparent = real_parent->real_parent;
-+	gparent = bpf_task_from_pid_rcu(real_parent->real_parent->tgid);
- 	if (!gparent)
- 		goto out;
- 
-@@ -215,7 +216,7 @@ int non_sleepable_rcu_mismatch(void *ctx)
- 	task = bpf_get_current_task_btf();
- 	/* non-sleepable: missing bpf_rcu_read_unlock() in one path */
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-@@ -236,7 +237,7 @@ int inproper_sleepable_helper(void *ctx)
- 	task = bpf_get_current_task_btf();
- 	/* sleepable helper in rcu read lock region */
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	regs = (struct pt_regs *)bpf_task_pt_regs(real_parent);
-@@ -278,7 +279,7 @@ int nested_rcu_region(void *ctx)
- 	task = bpf_get_current_task_btf();
- 	bpf_rcu_read_lock();
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-@@ -297,7 +298,7 @@ int nested_rcu_region_unbalanced_1(void *ctx)
- 	task = bpf_get_current_task_btf();
- 	bpf_rcu_read_lock();
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-@@ -318,7 +319,7 @@ int nested_rcu_region_unbalanced_2(void *ctx)
- 	bpf_rcu_read_lock();
- 	bpf_rcu_read_lock();
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-@@ -331,13 +332,12 @@ out:
- SEC("?fentry.s/" SYS_PREFIX "sys_getpgid")
- int task_trusted_non_rcuptr(void *ctx)
- {
--	struct task_struct *task, *group_leader;
-+	struct task_struct *task;
- 
- 	task = bpf_get_current_task_btf();
- 	bpf_rcu_read_lock();
--	/* the pointer group_leader is explicitly marked as trusted */
--	group_leader = task->real_parent->group_leader;
--	(void)bpf_task_storage_get(&map_a, group_leader, 0, 0);
-+	/* the pointer cpus_ptr is explicitly marked as trusted */
-+	(void)bpf_cpumask_first(task->cpus_ptr);
- 	bpf_rcu_read_unlock();
- 	return 0;
- }
-@@ -349,7 +349,7 @@ int task_untrusted_rcuptr(void *ctx)
- 
- 	task = bpf_get_current_task_btf();
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	bpf_rcu_read_unlock();
- 	/* helper use of rcu ptr outside the rcu read lock region */
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-@@ -364,7 +364,7 @@ int cross_rcu_region(void *ctx)
- 	/* rcu ptr define/use in different regions */
- 	task = bpf_get_current_task_btf();
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	bpf_rcu_read_unlock();
- 	bpf_rcu_read_lock();
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-diff --git a/tools/testing/selftests/bpf/progs/task_kfunc_common.h b/tools/testing/selftests/bpf/progs/task_kfunc_common.h
-index a0c599b58c290..ce8bc976c6d1e 100644
---- a/tools/testing/selftests/bpf/progs/task_kfunc_common.h
-+++ b/tools/testing/selftests/bpf/progs/task_kfunc_common.h
-@@ -35,6 +35,7 @@ struct {
- struct task_struct *bpf_task_acquire(struct task_struct *p) __ksym;
- void bpf_task_release(struct task_struct *p) __ksym;
- struct task_struct *bpf_task_from_pid(s32 pid) __ksym;
-+struct task_struct *bpf_task_from_pid_rcu(s32 pid) __ksym;
- struct task_struct *bpf_task_from_vpid(s32 vpid) __ksym;
- void bpf_rcu_read_lock(void) __ksym;
- void bpf_rcu_read_unlock(void) __ksym;
-diff --git a/tools/testing/selftests/bpf/progs/task_kfunc_success.c b/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-index 6545b124dee14..3ba739f308377 100644
---- a/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-+++ b/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-@@ -352,17 +352,24 @@ int BPF_PROG(test_task_from_pid_invalid, struct task_struct *task, u64 clone_fla
- }
- 
- SEC("tp_btf/task_newtask")
--int BPF_PROG(task_kfunc_acquire_trusted_walked, struct task_struct *task, u64 clone_flags)
-+int BPF_PROG(test_task_from_pid_rcu, struct task_struct *task, u64 clone_flags)
- {
--	struct task_struct *acquired;
-+	struct task_struct *leader, *acquired;
-+
-+	if (!is_test_kfunc_task())
-+		return 0;
- 
--	/* task->group_leader is listed as a trusted, non-NULL field of task struct. */
--	acquired = bpf_task_acquire(task->group_leader);
-+	leader = bpf_task_from_pid_rcu(task->tgid);
-+	if (!leader || leader->pid != task->group_leader->pid) {
-+		err = 1;
-+		return 0;
-+	}
-+
-+	acquired = bpf_task_acquire(leader);
- 	if (acquired)
- 		bpf_task_release(acquired);
- 	else
--		err = 1;
--
-+		err = 2;
- 
- 	return 0;
- }
-diff --git a/tools/testing/selftests/bpf/progs/verifier_global_ptr_args.c b/tools/testing/selftests/bpf/progs/verifier_global_ptr_args.c
-index 4c55b70df0724..067a21e20445c 100644
---- a/tools/testing/selftests/bpf/progs/verifier_global_ptr_args.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_global_ptr_args.c
-@@ -11,6 +11,7 @@
- 
- extern struct task_struct *bpf_task_acquire(struct task_struct *p) __ksym __weak;
- extern void bpf_task_release(struct task_struct *p) __ksym __weak;
-+extern struct task_struct *bpf_task_from_pid_rcu(s32 pid) __ksym __weak;
- 
- __weak int subprog_trusted_task_nullable(struct task_struct *task __arg_trusted __arg_nullable)
- {
-@@ -318,10 +319,14 @@ __msg("Caller passes invalid args into func#{{.*}}")
- int memrcu_to_trusted(void *ctx)
- {
- 	struct task_struct *cur = bpf_get_current_task_btf();
-+	struct task_struct *parent;
- 
- 	if (!cur)
- 		return 0;
--	return subprog_trusted_task_nullable(cur->real_parent);
-+	parent = bpf_task_from_pid_rcu(cur->real_parent->tgid);
-+	if (!parent)
-+		return 0;
-+	return subprog_trusted_task_nullable(parent);
- }
- 
- __weak int subprog_char_untrusted(char *p __arg_untrusted)
+-Vineet
