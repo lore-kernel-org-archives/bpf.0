@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796644885;
-	b=0b76KEbZiY4XCo636O+RJwFU8dzyGZ6fkjxuSaFNeNeILBkWgRhnTsbH0h/YDKKLIIDx
-	 6T6z4FYW3HWdKtezMEXdhMZ4HrM7vG0SfN6cYC918lWGCkSa2bEVC0butiOQ33a1iprZc
-	 mCUDxKhH/0WNnm9DSC8+6ZFrZMkBd7ra7BEtyi0KApXQpq6yRpFvttNsvK8/+unojXhf/
-	 i4T/3ylFmrQ7Z8/t7n6SVfoexZNqN2DJ6MTmxR1Z3MkbHjw9ld886RwYlQ/oLsVZt1kFb
-	 omIaPeD2C+Cx78nWE/voU8opu8Z6xuzJD6EszF7CvTu46zHg/gPeec/BN22va3RYi9Q==
+	t=1796644887;
+	b=KPCNZy7MmvZagOmOt3ql/shhN3waXy3AmvEqrN0amrs0kAvr7Q0iKHuzat4W4n8dNftv
+	 x3Cuxwkpc6VlbjYQpqLUP2GFzEc9oREWjRmv7Hxa28mT/WNRMbMvLiIh7Nj8PnN/s5N3S
+	 spua9B+W3LvKbZFRK8BxxMCxMW5amZtqZwF05e4PAPZ/J5z7P2ahWUVEijW7uWN9Psyv3
+	 fyQpNDNjBk1m8KZ/Do0GBWtBLUuWLVvYZO1PSroAcwQGjN1s8bPUIc9V+gaRp9q1BJNjl
+	 mZbGHTVdVwrHWFfKqYTtk2cvZERhS6dEsUWeC8TEKXB+ahp+4bRkl7JLoTG6uM+lSRA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644887;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZTj0EJwCbRxO/2TAcYsf/iQD7490PEa3+PHa+sddXFU=;
-	b=FYf5vAZny5f5WNy3eZ1LH4UHguf54Mab6JlnD5pqXdclhN2Lu7vRSAOubLJNlAYt1q56
-	 BxKoSf/vcg8Y0xKNaEdHh8PPkqAdwwd8X3qtp/laTJu1b6MpnGIOfgke+WVDStX43KTRB
-	 0jry4pKENqqkiS4CKK2uygXyTgrSCJQLwCXw9vVXml74mpDQj0LhY+dP+SoSWtjw/3JPY
-	 1X7no9cHt5qsLACjrT7pJ8irXPgssq5M+xTsKiQ21XdryKpk2cUd63f3Up6eCzxxF/bE7
-	 4hGwTQjcZjmz2lwMrPUNTgRWOSUbThQMPS39shVo3NdKE0BQU09froqtAFW315RYPcA==
+	bh=HUS+Tq/K+ct98gm8ikub5r23Eo3tU5uDKVA9WX8zKvk=;
+	b=Z6fHJu3WACt0yyteScxPJcUiZokRvJlvqGdtWozM+A+hsGXlKpU35CObe5n8Ra+ChIhV
+	 uqV752p+WBfhOqLGVKJUvWCMWAenRiyp3P34sEWmMQCQ4xRyYAWdp5a0GygFJnUe7S6vN
+	 UVCZpDnpGx9OtI0Tpzl07ymXHblkL4qtqkD0QqdsbaKOERhs+OefHMA+zOhSjHtm9pecL
+	 ZvtFGf/lv8xqYHMQgg8Ao61nqtpsKwd0XEO6A5LfKXlXkbTA9vmzdkF1M8yDh1ToG7Wl2
+	 Pq3xwdUXGDh24QbRYeq6dQNdFzut0U655n3ArRb22zJ33sfqoTBnwgBLbppVuuCwLng==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QFEg2bhO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YroMnM0a;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 353C4606A326;
-	Mon,  7 Dec 2026 12:01:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBD8606A6A1;
+	Mon,  7 Dec 2026 12:01:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QFEg2bhO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YroMnM0a
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796644884;
-	b=uV/rApRll5G7Zb1fkak9lah9pN9vqxiELBvWbzotFqdyu3ZiDVpA/qSE2oEVfTANviAt
-	 yVdMUosZ/b+th0Q0E5/wToqZ5UBzKf+ECbXeiawMVtLSqQggAsJVk2qXtm8uZ3gPcb4aQ
-	 DNuYrklo3ZDuaSFd2tlzxyHiTbZlxK6A1OC2FMHLuHE8a6tNAH85Vf9ZiP/xBLQzqOmp/
-	 l5UOqncjtoE0xp4ZPsyyGEca/60/a5N678Q0dYApOVKse8PE2YQW47ULV9bO7tpPZKQJw
-	 JUwM2/Zmg8Eiob2chdO7wEt9ZkwzbeRta9XycoyfuE06ScHp8+aYsG7mCSurfaJKlOg==
+	t=1796644886;
+	b=cT3rgsHSQdbNexY+SShnzafDsHflw5L2uFCF23fFPEu3x4YVOR+UKF4lQD4VIcL6Qju5
+	 AAL6GPl/lAn7gtmR1Ik+gBBcAonPJel0n8+cBPyuccXqa33L2qnbciVHvK2149K5wnMmg
+	 L3XCCcWaTvdeffTxNWkMHILnSHG+m1QxWr2Nl2Dc92rAJShogjw8FWT1U6vk8broIaKiq
+	 6XU3IfY24ZFE4RSCZm1YEG9cszmIGKcbViLAIvXVE/eNXrdZ8PDcnCfSJurNw1cOXyMCA
+	 r9O8TkTvQLIrayT8GFmXiuyH4I2//mvA5sAjzHBi1nH6m3hpsc9qBcX9uRsiCcZQnLw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796644884;
+	c=relaxed/relaxed; t=1796644886;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZTj0EJwCbRxO/2TAcYsf/iQD7490PEa3+PHa+sddXFU=;
-	b=ifaZKdyO8p4UVuKQs8/67x8cCVAc1sU7xUTbagglZeIDMi/gCvJwaoeP8rzaDASyz1vl
-	 o8WddkvgO+Y3P2L+VBn6kSpRtg+Rx1zhreWnscDg/1P9BVDDMETVL9XKHgZUFnVToOFtf
-	 CN5lEiTcpuNyUgo8guxakunG9qVBRHpriHDHGrmdetYL/V4Ag5ynWYva8i5DxxboHI/Qc
-	 6+ZMmDZOjoJlQ5fIkta5idit/rCiU49IN5UCZmwK4U4Ljt6v5PK3lgweouT5uBeUAvaHH
-	 /ED3lNwxY9lrbjsUN6V0SEkK0zf1LvVuPI88Ci105nGCMkW4PRRpTj33bK1Oj3L0m5g==
+	bh=HUS+Tq/K+ct98gm8ikub5r23Eo3tU5uDKVA9WX8zKvk=;
+	b=Z50iW9xqzq1Xuj9GxOZsnlkpZ1o95xIKQp/l89eNtEcMpxW7dRxCowqsnYDUU0iOsSfY
+	 Hl1amXBPaZDWBWz3T7+tCRY0kqjIywuz4buWfFQ2YP88WpKESdPLViYK0T1Ym4g1NzcBY
+	 sWMbbceBxbn1x8/FZMbDMnncKpCKwbJDwKj81Ks8R7lR0sA2sjFFAdWDyjVTAVee74WTt
+	 8vVX/UwC6N7XhbiVjwuvSOcsBNvmBWASV5OJ056BfjyGsFbFXnHBg3bhNaF/6kdD+NHbq
+	 80epBwcd4zT6stajo1y4QsHBjBK6tVmNg/WF0ockJIoz5obXD6/GJbs3CDYuYw+FxJQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4199D1F00A07;
+	by smtp.kernel.org (Postfix) with ESMTPS id 974C61F00A11;
 	Mon,  7 Dec 2026 12:01:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796644884;
-	bh=ZTj0EJwCbRxO/2TAcYsf/iQD7490PEa3+PHa+sddXFU=;
+	s=k20260515; t=1796644886;
+	bh=HUS+Tq/K+ct98gm8ikub5r23Eo3tU5uDKVA9WX8zKvk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QFEg2bhO5JMxfqro+tRwnrVmne6RVG9K+UJ2wqn2Vvy2XVvmdSW6tM8/O8ZtgOL5z
-	 0F8+a+7dg1J4gWABtMM1IYf6OUSeiANgFhfdq+dHAucr5+8SPwHhlN6Ro+T304pdLt
-	 Whd70C1/DgqT1A5lyoMOjtQoTSvyG3amCrpQ9BJyowH0/Og9MSFrJ0PchuZO+9owTb
-	 xU4rlWu4RtgNx4QEvuydubObkVn34b2hPD9AvElPxYg2sAA48LPP9+QiBWUzMWvIdF
-	 ToYDvR1SqJrNn3ir+Gn5bc6DKf1bgxXX9x31yXgP44N5a7NArKmeNiSx048ApSD8+0
-	 DxzxtQu0vPR1w==
+	b=YroMnM0aNcFqsjYUSEjj67k5xJx3KqY/BXbpgVhBT11udToXMlY9xMTAJGjWo8lcb
+	 XOH2iK9xgVLlSJoOy2eJlfkSMY3S9TRZSlF+iMZUoVCdhcYPwX5y5XdbzBD5FKCQgm
+	 mPAvHml4PnwB241itI6+Tj9UwNqYYF5w/yBrBjgku0YcAdNnQNZwkzY7klbKXVSqSY
+	 Ju9/sruLMRcPfBLT+sIc/M9WAJu437qXA3ItSx1tXop4xWPx4TdwZiLdvj4JzMc1z+
+	 eaXxmz+/eUeyp6QBKjK+lQnH6xetLvgcuRAabGWCaZMljWCtJA3jLlYONfvVGGwuai
+	 JWIiq6SiSIHeg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C336F50C8D;
-	Mon,  7 Dec 2026 12:01:23 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2233E50C97;
+	Mon,  7 Dec 2026 12:01:24 +0000 (UTC)
 From: =?utf-8?q?Geyslan_Greg=C3=B3rio_via_B4_Relay?= <devnull+gg.condado.dev@kernel.org>
-Date: Mon, 07 Dec 2026 09:01:16 -0300
-Subject: [PATCH bpf-next v2 1/3] libbpf: Do not resolve typed ksyms through
- kallsyms
+Date: Mon, 07 Dec 2026 09:01:18 -0300
+Subject: [PATCH bpf-next v2 3/3] selftests/bpf: Test weak typed ksyms
+ without vmlinux BTF
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-libbpf-weak-typed-ksyms-no-vmlinux-btf-v2-1-92ae7ea3ed1a@condado.dev>
+Message-Id: <20261207-libbpf-weak-typed-ksyms-no-vmlinux-btf-v2-3-92ae7ea3ed1a@condado.dev>
 References: <20261207-libbpf-weak-typed-ksyms-no-vmlinux-btf-v2-0-92ae7ea3ed1a@condado.dev>
 In-Reply-To: <20261207-libbpf-weak-typed-ksyms-no-vmlinux-btf-v2-0-92ae7ea3ed1a@condado.dev>
 To: bpf@vger.kernel.org
@@ -100,11 +100,11 @@ Cc: Andrii Nakryiko <andrii@kernel.org>,
  linux-kernel@vger.kernel.org, tweek@google.com, 
  =?utf-8?q?Geyslan_Greg=C3=B3rio?= <gg@condado.dev>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796644882; l=2087;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796644882; l=4697;
  i=gg@condado.dev; s=20261205; h=from:subject:message-id;
- bh=MnoHSRdcLPkivxZpKM+JhQ0mzczir/e5aISgCySoom4=;
- b=492/EQwnTlC+X/yrJgAI4t8LKjYGz8dF4BNNq0dicXd6l04sWqCF0rJK8s+7TsgpqOkSbwe6A
- jlhFNpQks2JBKH7BDpBQZDVYa2MQx5qZyhQuAyStBYmLcm5WgLncK7j
+ bh=wKh0NEKkELCSBO5lVSBk4keIyHOVbdFw8jpvHtp+x5Q=;
+ b=HgQWh13KlX/pryhnIvw8IHO9EtfELUG2jeD9s/RkiA1lUk10VIztEuKXAtt6tPaXYh9gnSJ3s
+ v/jnYDcaGe+D5XngAROVUCQnzgWEvfaMlAQDTVT7oqqcUG7Ij5kioNO
 X-Developer-Key: i=gg@condado.dev; a=ed25519;
  pk=iqdtnNU73f31AFToNb/1HhaWgNZlFWKaIzcm7iTVwI4=
 X-Endpoint-Received: by B4 Relay for gg@condado.dev/20261205 with
@@ -115,60 +115,158 @@ Content-Transfer-Encoding: 8bit
 
 From: Geyslan Gregório <gg@condado.dev>
 
-libbpf reads /proc/kallsyms when an object has a typeless ksym, and
-kallsyms_cb() marks every variable ksym it finds there as set, typed
-ones too. Typed ksyms are resolved through kernel BTF, and the
-relocation of a typed ksym that is set uses its BTF id only.
+Add a subtest that loads an object whose typed ksyms are all weak, a
+variable and a kfunc pair, when libbpf finds no kernel BTF. It has to
+load, and its program has to see them as absent. The object also has a
+typeless ksym, so libbpf reads /proc/kallsyms, which lists the typed
+variable too.
 
-A weak typed variable that kernel BTF does not have is left unresolved
-by bpf_object__resolve_ksym_var_btf_id(). If kallsyms has a symbol of
-that name, the extern is set all the same, and it is relocated as
-BPF_PSEUDO_BTF_ID with id 0. The verifier rejects the program:
+The test kernel has BTF, so the subtest runs in a child that hides
+/sys/kernel/btf in a mount namespace of its own. It is skipped where
+libbpf still finds kernel BTF in a vmlinux image.
 
-  pseudo btf_id 0 in ldimm64 isn't KIND_VAR or KIND_FUNC
-
-For example, on a kernel whose BTF describes per-CPU variables only:
-
-  extern const struct file_operations bpf_link_fops __ksym __weak;
-  extern const void bpf_prog_active __ksym;
-
-Have kallsyms_cb() skip typed ksyms. A function ksym always has a type,
-so this replaces the check that skipped functions. A weak typed
-variable missing from kernel BTF now reads as absent, as it already
-does in an object with no typeless ksym.
-
-Fixes: 2211c825e7b6 ("libbpf: Support weak typed ksyms.")
 Signed-off-by: Geyslan Gregório <gg@condado.dev>
 ---
- tools/lib/bpf/libbpf.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ tools/testing/selftests/bpf/prog_tests/ksyms_btf.c | 65 ++++++++++++++++++++++
+ .../selftests/bpf/progs/test_ksyms_weak_no_btf.c   | 33 +++++++++++
+ 2 files changed, 98 insertions(+)
 
-diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-index 2b188e64e356..e3e17bbfa960 100644
---- a/tools/lib/bpf/libbpf.c
-+++ b/tools/lib/bpf/libbpf.c
-@@ -9769,7 +9769,6 @@ static int kallsyms_cb(unsigned long long sym_addr, char sym_type,
- 		       const char *sym_name, void *ctx)
+diff --git a/tools/testing/selftests/bpf/prog_tests/ksyms_btf.c b/tools/testing/selftests/bpf/prog_tests/ksyms_btf.c
+index 1bc3089f10fc..f96869686ea1 100644
+--- a/tools/testing/selftests/bpf/prog_tests/ksyms_btf.c
++++ b/tools/testing/selftests/bpf/prog_tests/ksyms_btf.c
+@@ -1,6 +1,10 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /* Copyright (c) 2020 Google */
+ 
++#define _GNU_SOURCE
++#include <sched.h>
++#include <sys/mount.h>
++#include <sys/wait.h>
+ #include <test_progs.h>
+ #include <bpf/libbpf.h>
+ #include <bpf/btf.h>
+@@ -8,6 +12,7 @@
+ #include "test_ksyms_btf_null_check.skel.h"
+ #include "test_ksyms_weak.skel.h"
+ #include "test_ksyms_weak.lskel.h"
++#include "test_ksyms_weak_no_btf.skel.h"
+ #include "test_ksyms_btf_write_check.skel.h"
+ #include "test_ksyms_strong_typeless.lskel.h"
+ 
+@@ -139,6 +144,63 @@ static void test_weak_syms_lskel(void)
+ 	test_ksyms_weak_lskel__destroy(skel);
+ }
+ 
++/*
++ * Runs in a child, which hides /sys/kernel/btf in a mount namespace of its
++ * own: libbpf then finds no kernel BTF, as on a kernel built without it.
++ */
++static int weak_syms_no_vmlinux_btf(void)
++{
++	LIBBPF_OPTS(bpf_test_run_opts, topts);
++	struct test_ksyms_weak_no_btf *skel;
++	struct btf *btf;
++	int prog_fd, ret = 1;
++
++	if (unshare(CLONE_NEWNS) ||
++	    mount("", "/", "", MS_REC | MS_PRIVATE, NULL))
++		return 1;
++	if (mount("none", "/sys/kernel/btf", "tmpfs", 0, NULL) &&
++	    errno != ENOENT)
++		return 1;
++
++	/* libbpf also reads kernel BTF from a vmlinux image, if it finds one */
++	btf = btf__load_vmlinux_btf();
++	if (!libbpf_get_error(btf)) {
++		btf__free(btf);
++		return 2;
++	}
++
++	skel = test_ksyms_weak_no_btf__open_and_load();
++	if (!skel)
++		return 1;
++
++	prog_fd = bpf_program__fd(skel->progs.handler);
++	if (!bpf_prog_test_run_opts(prog_fd, &topts))
++		ret = skel->data->out__typed_var || skel->data->out__kfunc;
++	test_ksyms_weak_no_btf__destroy(skel);
++	return ret;
++}
++
++static void test_weak_syms_no_vmlinux_btf(void)
++{
++	int status;
++	pid_t pid;
++
++	pid = fork();
++	if (!ASSERT_GE(pid, 0, "fork"))
++		return;
++	if (pid == 0)
++		_exit(weak_syms_no_vmlinux_btf());
++
++	if (!ASSERT_EQ(waitpid(pid, &status, 0), pid, "waitpid") ||
++	    !ASSERT_TRUE(WIFEXITED(status), "exited"))
++		return;
++	if (WEXITSTATUS(status) == 2) {
++		test__skip();
++		return;
++	}
++	ASSERT_EQ(WEXITSTATUS(status), 0, "weak ksyms without vmlinux BTF");
++}
++
+ static void test_strong_typeless_lskel(void)
  {
- 	struct bpf_object *obj = ctx;
--	const struct btf_type *t;
- 	struct extern_desc *ext;
- 	const char *res;
+ 	struct test_ksyms_strong_typeless_lskel *skel;
+@@ -199,6 +261,9 @@ void test_ksyms_btf(void)
+ 	if (test__start_subtest("weak_ksyms_lskel"))
+ 		test_weak_syms_lskel();
  
-@@ -9781,8 +9780,11 @@ static int kallsyms_cb(unsigned long long sym_addr, char sym_type,
- 	if (!ext || ext->type != EXT_KSYM)
- 		return 0;
++	if (test__start_subtest("weak_ksyms_no_vmlinux_btf"))
++		test_weak_syms_no_vmlinux_btf();
++
+ 	if (test__start_subtest("strong_typeless_lskel"))
+ 		test_strong_typeless_lskel();
  
--	t = btf__type_by_id(obj->btf, ext->btf_id);
--	if (!btf_is_var(t))
-+	/*
-+	 * Typed ksyms, variables and functions, are resolved through kernel
-+	 * BTF only.
-+	 */
-+	if (ext->ksym.type_id)
- 		return 0;
- 
- 	if (ext->is_set && ext->ksym.addr != sym_addr) {
+diff --git a/tools/testing/selftests/bpf/progs/test_ksyms_weak_no_btf.c b/tools/testing/selftests/bpf/progs/test_ksyms_weak_no_btf.c
+new file mode 100644
+index 000000000000..67c9e2ddcd27
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/test_ksyms_weak_no_btf.c
+@@ -0,0 +1,33 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include "vmlinux.h"
++
++#include <bpf/bpf_helpers.h>
++
++int out__typed_var = -1;
++int out__kfunc = -1;
++__u64 out__typeless;
++
++extern const struct rq runqueues __ksym __weak;
++/* a typeless ksym makes libbpf read /proc/kallsyms, which has runqueues */
++extern const void bpf_prog_active __ksym;
++void bpf_rcu_read_lock(void) __ksym __weak;
++void bpf_rcu_read_unlock(void) __ksym __weak;
++
++SEC("raw_tp")
++int handler(const void *ctx)
++{
++	out__typed_var = bpf_ksym_exists(&runqueues);
++	out__typeless = (__u64)&bpf_prog_active;
++
++	out__kfunc = 0;
++	if (bpf_ksym_exists(bpf_rcu_read_lock)) {
++		bpf_rcu_read_lock();
++		bpf_rcu_read_unlock();
++		out__kfunc = 1;
++	}
++
++	return 0;
++}
++
++char _license[] SEC("license") = "GPL";
 
 -- 
 2.56.1
