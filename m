@@ -1,128 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796645558;
-	b=agsYvYnYXsv485OHhhS8eBuUTC2XJ7YmwRp+pdFyWV2vydMk1tG6k69Jgk2fJN/Vf31z
-	 36+mk8Q2KIEw8FpmkWEReFJQlJHGAgoLJCzQ7rWTevaaxKr03G5Ntyrrjp8f32qbFUVZ7
-	 GQ+phqskcCGHVpSP4+bOQLn9Ym+yQTLi6VNI2ND2hgrqKOLd6A9WFhPXlV5ctYGwN45Ij
-	 L5z2YWCPoOhhFENFK41MAKCwsRsQuyeaf426uEcfaUTnu++oPfMcO9V9uMYmx9oam0wIO
-	 6BgwBnGIXHe8MMCsawZcTru4WjXd9sMtFIaPuAKgRwq6itfI+mEb4Oy8bQgC8tUcNiA==
+	t=1796645575;
+	b=j2RVmfid+NZLeALi4M0npVvt4Mi400eoJrBq/FupE2V58nhoK1+KOsHSNvfYwBexuf9U
+	 SzCRtCVYWncGJ6He9A7KzA/2zLQLvGczZQToYpJMFMWQhHmskx/HVbmZu3mLdB5Vs4aQ2
+	 A833CAbrOoYtqDtU7TBUCqIpGNnsz1usiaZkIRBpjr4iEv+hBt/m4ANccqRgr6/xN5Gmy
+	 S24HMiZnKRnlOyogoE0Nwl4dCYuk3SI8wgu9twQhl+yQ4Ni6sDQRYu/zRG5mxohQ0tbIg
+	 2aze+lexq3fJbujjHLy1TMzGAIDni6K2imRESVNN205Viw6nM81hhryPZBO8FIrwYJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796645558;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=CsCxjcbnXCxtHFvg7nFksZQL/dhnVgILI+Mq4k+AVSg=;
-	b=3JzAGa2nTZlYlzf4qCN7TqO7f+en6SdW3YAumKocwTISwlIsdP9MQxzlzgCrvg+Kzu28
-	 1ACjpsp13Xd7Q2Fx3KJRHuJVLv06CNLnmmTVEm7SGhMkKa9vUjvaHJsLS4+3lXRDL5lVw
-	 suQmg6HMO5DRCWji0mrLZqhse1B+p5Ug/Mr8q9N1m6YyWaOjD/Fk2ZZCwsU1vB3p2GAyA
-	 Q5JaXATl3q7cyPwnsvlgnJf0vTDrhFXYjuSoq4WcVtxqy8T7oT5zVkZJOJH7IR+CD13xe
-	 1Z72hSEElpE+yxPs66vja1NNWO53s/a6xxFaAu6U64tnlMgFhxoi1hZIYpqFA+QkKPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645575;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=2v+D5hCa3OR8snjDflyJtfcO9d/5KyIErS+UdANAWus=;
+	b=ctjeqBQRzEJuJzRQWiBDKqTufIYPoxwMbCdGExzD63YC7VS1GnQenegGhjhmH6Q/bXmI
+	 IuBCrbx5sVsRihV5TlXWoAV74F8Em/eX1dA8N1EGklUU1lRuMHL4jCjKRO4zt1VNfS92r
+	 VF+Dv2fMXNk2rKwOMaLz1w7uzEp4YoEjdJIDh6oee7k9mG6bznE2gr7vlc/sVUckFpzGX
+	 cTSHBv2QAYjZ4JekprqgslSYwTUG0JXjjQJG3kmBloIbTsk3ved6VvQiK4CBNsfXu2Ryn
+	 g4IZMiMnuO+81oO4bGHnphDhsWGrIMyppLBeR6jt5ZMyUfEqB5ilNNz9pS46vA8C0Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RJFYfiYm;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h9czntOk;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.112
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC3C8606A31D
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 12:12:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC3C8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RJFYfiYm;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h9czntOk
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7APvhO1528280
-	for <bpf@vger.kernel.org>; Mon, 7 Dec 2026 12:12:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=CsCxjcbnXCxtHFvg7nFksZQL
-	/dhnVgILI+Mq4k+AVSg=; b=RJFYfiYmsSmDt9inH4js9uDvg5PC6+d46ZkZTce0
-	u/zgU34IFUxR4DxsGETrdFD09IaV4euN96BrnOugoHhRi4TcI5zzqj5CmhZYqY6t
-	WtNkM3/hIUUYPAI/XSeP/CxrOapMeXC5lwdeZ666m+ikmsaJXa8po9tCFIiXUyAI
-	cnSB7wmrm3NOtShClFzvTq5AzPKNezd0oEmZ4G3udKKVxALDpg+moaIqNnyBm6r/
-	JN8DfYy5ahX4tktZ0/umnslPIBlmzKKK7t3svwT2SeOel3DH5bYYYOBGF1uXQFa4
-	FcSzhUSosDUOG6pggVKCbsS5GsQnHq9rNMtN9ApnbbJAiQ==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdtqsgekq-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 12:12:36 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7cc450e6dc2so2692633137.2
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 04:12:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796645556; x=1797250356; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CsCxjcbnXCxtHFvg7nFksZQL/dhnVgILI+Mq4k+AVSg=;
-        b=h9czntOkaD6SvwLp9diGEceCt+qpNPOgGaxrWx2ixicjULvG5SXAqps+nKwWY9Nwl9
-         8A4p7fERIcukeCBL2akE+KtJLqx0a74Tud8DgF6UuNWaYxRyPn/MSO91qDn2rQ+24Yj5
-         iEyh0G0yUmwPoJVvGUNnoHHE5XLJs/scufkFs7a2BWjMSaN0un8+z+VA2u48uq6NHdJZ
-         FJIXyKojeUsEIyi26OFA0nkSWkQVtAXmmFa0bEzNleNneCLrqOgt1+GmYmEx/bJNA7M4
-         E+kjgEexzaxEfSrgQTCIggaaycXKPxNMEi3dE78xGE/y+oyKwBwZ7648g8B89bK2B7SN
-         E1AQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796645556; x=1797250356;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CsCxjcbnXCxtHFvg7nFksZQL/dhnVgILI+Mq4k+AVSg=;
-        b=NpZEKYJ+da+nzpe3bROaKR7a91kd2wBbZzSRag6be13S5J22mnHF2E59FdVAv0mNFY
-         PlIn/S+5hGY4eSWEWDizzeYwK0KHtBCaiBMVdDd8UQw5BzJBo3JsCY4BZkJ353qSRjQ1
-         +yu0snNjhtqHznv4mw9uglJamVEBUYYOkXWzgrGknoPYd/bKUVhEbtJ4gKjaKqaiwx/w
-         Q71dmiXEJMI/Z3POutq1M8swzcw6iXcxq+Bg64EY9KuBZJmIVi7hJ6Phj4RRS+Lqn2/E
-         vu+fCKT/VVbnxdtVn5nBVwDtJezujlUfdjNJsV+wqR2E0N8ZamzLOpO/b5zLCkt9l4Wc
-         oozA==
-X-Forwarded-Encrypted: i=1; AL+hErFkvvsnFuWdr//JpJ4BMF0XihZ5+4jxlu7Hn0dT+6sa0CRN/JLaz6eBVXlHefo8yx6pjyg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAvJmqnwX+e5OnEgDdry9PoESrPCtZmH/yI157QISHz4mEYw/X
-	/WyBizc4OXxg/oBlzpyja88AlgJ18bLREj6hxOiy5hyAG6yAof4cDBzAJyUP5FEabJcOdw8gw11
-	RAQdtb3KKmCUpHUBedBB8HD42VLUqsoNmgnEO2dTBHWL/iE8WiR26rJ0=
-X-Gm-Gg: AZFdTZev1gA/lCZAKE6uf3lKqLjzZb99LnH91frvMhP4XGuAWY0dRW2w6O7LFN9uKLq
-	Esnk/Lamyo1mbB12HBymtnyhzBQel6wKFPf6j3Bc8q+0cJ1f2h1Kl8bllBu8ynWYerv0cUHQlyc
-	YKr7SI/4D8b5l+sVYpHHlirFfINIIEUrPprV1PxodVs0iRlFBZW3iIHvwo+/gdwXL9mXnzV2dez
-	+Wadllck+293AZ/IRGIDi4GKLR8RPiktlquuMFDnQkmtgP+CXWJq26bh4du14V+g5qxEa/7BDpS
-	vwozAPl+Bof2v1qs+2Mr8yjRn6aG+DfzntYFpdwkQHgH9s/qWkLJ8oS4Xhh+dg0+iwsWQuBXkXC
-	nQfSC9K4bNmRABR+2pV+6eWYyVsSPGfs8KI9gUpQRF+myK4+wOJAaVcCoEWlXIg==
-X-Received: by 2002:a67:e7c2:0:b0:7cf:61e8:c508 with SMTP id ada2fe7eead31-7daec7c31femr8446748137.21.1796645555763;
-        Mon, 07 Dec 2026 04:12:35 -0800 (PST)
-X-Received: by 2002:a67:e7c2:0:b0:7cf:61e8:c508 with SMTP id ada2fe7eead31-7daec7c31femr8446717137.21.1796645555253;
-        Mon, 07 Dec 2026 04:12:35 -0800 (PST)
-Received: from localhost ([130.25.105.85])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dc5e609a9csm2055728f8f.58.2026.12.07.04.12.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:12:34 -0800 (PST)
-Date: Mon, 7 Dec 2026 13:12:33 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Alexei Starovoitov <ast@kernel.org>,
-        Daniel Borkmann <daniel@iogearbox.net>,
-        Jesper Dangaard Brouer <hawk@kernel.org>,
-        John Fastabend <john.fastabend@gmail.com>,
-        Stanislav Fomichev <sdf@fomichev.me>,
-        Ong Boon Leong <boon.leong.ong@intel.com>, netdev@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org
-Subject: Re: [PATCH net] net: stmmac: reject XDP TX frames exceeding
- descriptor limits
-Message-ID: <axaisUn7y2KWnUxn@lore-desk>
-References: <20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624@oss.qualcomm.com>
- <179664531075.3307.18436633638051675762@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B8B6606A31D;
+	Mon,  7 Dec 2026 12:12:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B8B6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jjgvk0NdCz1yvv;
+	Mon,  7 Dec 2026 20:12:18 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.75])
+	by mail.maildlp.com (Postfix) with ESMTP id 41EF84056B;
+	Mon,  7 Dec 2026 20:12:43 +0800 (CST)
+Received: from [10.67.111.192] (unknown [10.67.111.192])
+	by APP2 (Coremail) with UTF8SMTPA id Syh0CgCnT9S5ohZriEmZAA--.59337S2;
+	Mon, 07 Dec 2026 20:12:43 +0800 (CST)
+Message-ID: <7ba29932-3dc4-4966-bd90-9466479d1330@huaweicloud.com>
+Date: Mon, 7 Dec 2026 20:12:41 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -132,91 +51,268 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="pC78hkWSKbE4fbMO"
-Content-Disposition: inline
-In-Reply-To: <179664531075.3307.18436633638051675762@kernel.org>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzOCBTYWx0ZWRfX9KLtoC/RIgw5
- zIbI9mZ45LqPpjFzH+8a0UyN8XB2Z+h65+kh0T73MVdaHNr44XTTAFIRmCQ0Xl1WRP5tKshiVcI
- vQPEbTgEr4vVflHNObE5ZF6oWdZNhdc=
-X-Authority-Analysis: v=2.4 cv=SJfXx+vH c=1 sm=1 tr=0 ts=6b16a2b4 cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=jeKYxtEjmYGD5WCmXysA:9
- a=CjuIK1q_8ugA:10 a=tNWLXHXCNqi6Uo4PuuQA:9 a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-ORIG-GUID: FmnmYoWVE4GnIOBiYfqLlwZhMEoOFG5F
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzOCBTYWx0ZWRfXyhpDFfAwTqOP
- 3iLFp5JsGIilMYAeOXNUJfHpVQipOaq98XxvHsaeqwBDs3a9V6REnQ819QJQuiVTVbWdrGj3US3
- IS9kXyRsEDgEl61WQY/KRdygEgiMxFarQSrpXnepGMx2FP/sXQSjjN3HC89CUirftv2XEd81ZD1
- CoC7TUQlbOppYDFjVh9qgA3yf2q45ft692lUM//NpZS1HzVXKPpMs3aI1B2GMshA/woVIo0wo+I
- qbSNlAvo9Q+XGymlgsr6YASxgKVqPlqQ/OHMANGIHfF923V+jdTA8irOC6GWBUMSJUivnMgOR0s
- 1824czv7CQgHKUB7p0tNG8nfiBO85PeqT7in7L20LFQjc0h8Vvewl0LukaCV8LGML1znrr+9Hly
- HBXNXEnqPCn5JbyUn8o/ubBaj2aAac+rpRVTfDzFgqamBSG4530DDSnKVuVEEgOb60SEKtShgcd
- w5Qr6jJ3PLC7bpWVVkg==
-X-Proofpoint-GUID: FmnmYoWVE4GnIOBiYfqLlwZhMEoOFG5F
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0
- adultscore=0 malwarescore=0 lowpriorityscore=0 phishscore=0
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070038
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 0/6] bpf, arm64: Reduce instruction sync IPIs
+Content-Language: en-US
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Cc: Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Puranjay Mohan <puranjay@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>
+References: <cover.1796545068.git.xukuohai@huawei.com>
+ <DNE8U59ZT843.1UKB50FHOLDBK@gmail.com>
+From: Xu Kuohai <xukuohai@huaweicloud.com>
+In-Reply-To: <DNE8U59ZT843.1UKB50FHOLDBK@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:Syh0CgCnT9S5ohZriEmZAA--.59337S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3JFWfWF15ZFy8WryxuFWxWFg_yoW3uF43pF
+	n0vFyfCF4UXr4UAF97JF4jqF13CwsIgry7Gr9xCa48Ca4UZrnrKFs3KF10vFWrC34jkrWF
+	vrWqvFZxXF1UJFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvYb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7
+	CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8C
+	rVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4
+	IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kK
+	e7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c
+	02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_
+	WrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
+	CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
+	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07
+	UAwIDUUUUU=
+X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
 
---pC78hkWSKbE4fbMO
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On 12/7/2026 1:16 PM, Alexei Starovoitov wrote:
+> On Sun, Dec 06, 2026 at 01:23 AM Xu Kuohai <xukuohai@huaweicloud.com> wrote:
+>> On arm64, instruction sync broadcasts IPIs to all online CPUs. A BPF
+>> program with multiple subprograms can trigger this synchronization
+>> once for every subprogram during loading.
+> 
+> There is not a single number in the series.
+> Pls add the load time of a prog with many subprogs.
+> For the free path pls run the test from the log of commit 3c61cdf2d32c.
+>
 
-> Hi!
->=20
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->=20
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
+OK, I'll get benchmark numbers.
 
-I discovered this issue during code development.
+>> So defer instruction sync until all JIT images have been created and
+>> the program is ready to execute. Apply the same approach to trampoline
+>> creation so struct_ops can sync multiple trampolines with one IPI
+>> broadcast.
+> 
+> I like the idea, but two versions of every helper is kinda heavy.
+> 
+> can we drop bpf_arch_text_copy_nosync() and let bpf_arch_text_copy()
+> on arm64 skip the IPI ?
+> After the series only bpf_dispatcher_update() calls the sync version.
+> arm64 has no arch_prepare_bpf_dispatcher() and never gets to the copy.
+> Nothing calls aarch64_insn_set() after patch 6 either.
+> Only aarch64_insn_copy() has a user that needs the IPI:
+> module_write_place().
+> 
+> Patch 2 adds the sync right after arch_protect_bpf_trampoline() in all
+> three callers. On arm64 that hook is 'return 0'. The IPI can go there.
+> 
+> IPI broadcasts on arm64:
+> 
+>                                  today   series  diff below
+>    ----------------------------  ------  ------  ----------------
+>    load a prog with N subprogs   N       1       1
+>    free it                       N       0       0
+>    update of a trampoline        1       1       1
+>    struct_ops map with M progs   M       1       1 per image page
+> 
+> A struct_ops map has 8 image pages at most.
+> 
+> Then no need for 'bool sync', __aarch64_insn_copy(),
+> __aarch64_insn_set(), the weak fallback, patch 2,
+> most of patches 4 and 5.
+> 
+> The generic part compiles on x86-64. The arm64 part is not compiled:
+> 
+> diff --git a/arch/arm64/include/asm/text-patching.h b/arch/arm64/include/asm/text-patching.h
+> index 587bdb9..33d4ebe 100644
+> --- a/arch/arm64/include/asm/text-patching.h
+> +++ b/arch/arm64/include/asm/text-patching.h
+> @@ -8,8 +8,9 @@ int aarch64_insn_read(void *addr, u32 *insnp);
+>   int aarch64_insn_write(void *addr, u32 insn);
+> 
+>   int aarch64_insn_write_literal_u64(void *addr, u64 val);
+> -void *aarch64_insn_set(void *dst, u32 insn, size_t len);
+> +void *aarch64_insn_set_nosync(void *dst, u32 insn, size_t len);
+>   void *aarch64_insn_copy(void *dst, void *src, size_t len);
+> +void *aarch64_insn_copy_nosync(void *dst, void *src, size_t len);
+> 
+>   int aarch64_insn_patch_text_nosync(void *addr, u32 insn);
+>   int aarch64_insn_patch_text(void *addrs[], u32 insns[], int cnt);
+> diff --git a/arch/arm64/kernel/patching.c b/arch/arm64/kernel/patching.c
+> index 09f019c..0b58ffb 100644
+> --- a/arch/arm64/kernel/patching.c
+> +++ b/arch/arm64/kernel/patching.c
+> @@ -126,7 +126,7 @@ static void *__text_poke(text_poke_f func, void *addr, void *src, size_t len)
+>   	}
+>   	raw_spin_unlock_irqrestore(&patch_lock, flags);
+> 
+> -	flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
+> +	caches_clean_inval_pou((uintptr_t)addr, (uintptr_t)addr + len);
+> 
+>   	return addr;
+>   }
+> @@ -144,14 +144,15 @@ static void text_poke_memset(void *dst, void *src, size_t patched, size_t len)
+>   }
+> 
+>   /**
+> - * aarch64_insn_copy - Copy instructions into (an unused part of) RX memory
+> + * aarch64_insn_copy_nosync - Copy instructions into (an unused part of) RX memory
+>    * @dst: address to modify
+>    * @src: source of the copy
+>    * @len: length to copy
+>    *
+>    * Useful for JITs to dump new code blocks into unused regions of RX memory.
+> + * The caller has to kick_all_cpus_sync() before the new instructions can run.
+>    */
+> -noinstr void *aarch64_insn_copy(void *dst, void *src, size_t len)
+> +noinstr void *aarch64_insn_copy_nosync(void *dst, void *src, size_t len)
+>   {
+>   	/* A64 instructions must be word aligned */
+>   	if ((uintptr_t)dst & 0x3)
+> @@ -160,15 +161,24 @@ noinstr void *aarch64_insn_copy(void *dst, void *src, size_t len)
+>   	return __text_poke(text_poke_memcpy, dst, src, len);
+>   }
+> 
+> +noinstr void *aarch64_insn_copy(void *dst, void *src, size_t len)
+> +{
+> +	dst = aarch64_insn_copy_nosync(dst, src, len);
+> +	if (dst)
+> +		kick_all_cpus_sync();
+> +	return dst;
+> +}
+> +
+>   /**
+> - * aarch64_insn_set - memset for RX memory regions.
+> + * aarch64_insn_set_nosync - memset for RX memory regions.
+>    * @dst: address to modify
+>    * @insn: value to set
+>    * @len: length of memory region.
+>    *
+>    * Useful for JITs to fill regions of RX memory with illegal instructions.
+> + * Other CPUs are not forced to refetch. Nothing is supposed to run there.
+>    */
+> -noinstr void *aarch64_insn_set(void *dst, u32 insn, size_t len)
+> +noinstr void *aarch64_insn_set_nosync(void *dst, u32 insn, size_t len)
+>   {
+>   	if ((uintptr_t)dst & 0x3)
+>   		return NULL;
+> diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
+> index 3ac2875..e4f7744 100644
+> --- a/arch/arm64/net/bpf_jit_comp.c
+> +++ b/arch/arm64/net/bpf_jit_comp.c
+> @@ -353,7 +353,7 @@ static void jit_fill_hole(void *area, unsigned int size)
+> 
+>   int bpf_arch_text_invalidate(void *dst, size_t len)
+>   {
+> -	if (!aarch64_insn_set(dst, AARCH64_BREAK_FAULT, len))
+> +	if (!aarch64_insn_set_nosync(dst, AARCH64_BREAK_FAULT, len))
+>   		return -EINVAL;
+> 
+>   	return 0;
+> @@ -3283,11 +3283,16 @@ bool bpf_jit_supports_arena_args(void)
+> 
+>   void *bpf_arch_text_copy(void *dst, void *src, size_t len)
+>   {
+> -	if (!aarch64_insn_copy(dst, src, len))
+> +	if (!aarch64_insn_copy_nosync(dst, src, len))
+>   		return ERR_PTR(-EINVAL);
+>   	return dst;
+>   }
+> 
+> +void bpf_arch_text_synchronize(void)
+> +{
+> +	kick_all_cpus_sync();
+> +}
+> +
+>   u64 bpf_jit_alloc_exec_limit(void)
+>   {
+>   	return VMALLOC_END - VMALLOC_START;
+> @@ -3957,6 +3962,8 @@ void arch_free_bpf_trampoline(void *image, unsigned int size)
+> 
+>   int arch_protect_bpf_trampoline(void *image, unsigned int size)
+>   {
+> +	/* All trampolines of the image are copied and none of them runs yet */
+> +	bpf_arch_text_synchronize();
+>   	return 0;
+>   }
+> 
+> diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+> index 4f8d419..ccf1c0f 100644
+> --- a/include/linux/bpf.h
+> +++ b/include/linux/bpf.h
+> @@ -4504,7 +4504,12 @@ int bpf_arch_text_poke(void *ip, enum bpf_text_poke_type old_t,
+>   void bpf_arch_poke_desc_update(struct bpf_jit_poke_descriptor *poke,
+>   			       struct bpf_prog *new, struct bpf_prog *old);
+> 
+> +/*
+> + * Other CPUs may still hold old insns after bpf_arch_text_copy().
+> + * Call bpf_arch_text_synchronize() once before the new text can run.
+> + */
+>   void *bpf_arch_text_copy(void *dst, void *src, size_t len);
+> +void bpf_arch_text_synchronize(void);
+>   int bpf_arch_text_invalidate(void *dst, size_t len);
+> 
+>   struct btf_id_set;
+> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+> index 4249abb..ade7585 100644
+> --- a/kernel/bpf/core.c
+> +++ b/kernel/bpf/core.c
+> @@ -194,6 +194,10 @@ void bpf_prog_jit_attempt_done(struct bpf_prog *prog)
+> 
+>   	bpf_free_kfunc_tab(prog->aux->kfunc_tab);
+>   	prog->aux->kfunc_tab = NULL;
+> +
+> +	/* Once for the images of all subprogs */
+> +	if (prog->jited)
+> +		bpf_arch_text_synchronize();
+>   }
+> 
+>   /* The jit engine is responsible to provide an array
+> @@ -4072,6 +4076,10 @@ void * __weak bpf_arch_text_copy(void *dst, void *src, size_t len)
+>   	return ERR_PTR(-ENOTSUPP);
+>   }
+> 
+> +void __weak bpf_arch_text_synchronize(void)
+> +{
+> +}
+> +
+>   int __weak bpf_arch_text_invalidate(void *dst, size_t len)
+>   {
+>   	return -ENOTSUPP;
+> diff --git a/kernel/bpf/dispatcher.c b/kernel/bpf/dispatcher.c
+> index 79f0c22..a49c3d3 100644
+> --- a/kernel/bpf/dispatcher.c
+> +++ b/kernel/bpf/dispatcher.c
+> @@ -121,6 +121,7 @@ static void bpf_dispatcher_update(struct bpf_dispatcher *d, int prev_num_progs)
+>   			return;
+>   		if (IS_ERR(bpf_arch_text_copy(new, tmp, PAGE_SIZE / 2)))
+>   			return;
+> +		bpf_arch_text_synchronize();
+>   	}
+> 
+>   	__BPF_DISPATCHER_UPDATE(d, new ?: (void *)&bpf_dispatcher_nop_func);
+>
 
->=20
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
+Agree, this is cleaner.
 
-This is a theoretical issue, I have never triggered it.
+> Also pls cc linux-arm-kernel on respin.
 
->=20
->  - What hardware the change was tested on. For driver fixes please
->    mention the device (and if relevant firmware version) used for
->    testing, or say that the change was not tested on real hardware.
+Sure
 
-I tested this patch on a Qualcomm rb3-gen2 board.
+> pw-bot: cr
 
-Regards,
-Lorenzo
-
->=20
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->=20
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --=20
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
-
---pC78hkWSKbE4fbMO
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxaisQAKCRA6cBh0uS2t
-rGcSAQDvQeE+4twqj5CKIGgDnr4oyldbEZlt9ba4ntJMHzv3DAEApqxPEAaoZ+eg
-lIXriSOtvHXoVeC6B2EcDpPC2AYz9Ak=
-=5dSb
------END PGP SIGNATURE-----
-
---pC78hkWSKbE4fbMO--
