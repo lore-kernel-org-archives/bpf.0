@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618551;
-	b=mQbfDeWC5XJDnWYZoPWk8RCNww/sTDLsR7PUEE3IYIFwcDpXKSYJUSfsFxB+76MyYxGT
-	 zz8aBltilwBK8q+el1+/iXkP61yBy8Nys1Vct5+rsb/CopJd4fzpv7/Rda5w1YnOSuOlR
-	 +oC+7nPAGGL92jAvDa/Qbr65JEA7vpPwNnSJ9g+r0g2+elCZxqiognEoupGTYrFx+LuBP
-	 QAliMhF5jAuA8A9VCfg1W5vCr1/DCQsZlQQMsixmz+gYnqyuXxVN1P/AtmB2zRmwTWdCw
-	 iGs6gJm6OmTaSGgMpSMHnWZNDpY9vt+Jccfhr2eT33Js9XHTedycaTEw7EzPbqqDPHg==
+	t=1796618560;
+	b=mntn/lmPx/2Q4F+T9J0VTPANyIh8w/RZimnxKFVW+OMPrOcpJUQ1Fx5gayP1jdUFu3LD
+	 gT6UtlAOgYucdhbZq9uEDMpoACNZrk0+7uZujPrMtprC4BrBEHDRTouua8Wdvl/5pz0Ss
+	 eKjLeOTQ+tGPTJaVfif2d9R0QovRtCI5UXuIvmRt4TXLLmmGEJP6llO2Gc7LNkRS5msJO
+	 J2kyknuLWa0VdviD7q69yczh8/mMr7zvSakV94YTRsyBMV6CqoftqkttjE9/+LwK1bbju
+	 u3j2wdyDi36nUVQ0wRxs+Bb2YYJjkfJQhkMr6eWh/xwJKzMzabsAOKqI3/T5UiSL7Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618551;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618560;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4Ro6mu2urcshAvvA+LKVVn4qIGA6lehbK74Fft5KkF4=;
-	b=RI+/PeLH9o6Zj5m3RpV5a2SJ1xiqknelCMzJQxl/jykexvgDkrjRR/Ygrxjy8WE6sCr9
-	 7hpIn6HuG6VE9z3IsbTvkwON/YG5GTbyTjfbm+Cu2IG+3ZF/1yEz4Fk8590Eab7nFFeQS
-	 acWzEkVZ8REA5dcodDK6HHVZkxRk1QX2go9tdlIxf5DZgPvCubXOqbo2Gp/46Fcl9oEcA
-	 zp0Pq9OgxI5POKKian6NGb0Hx2kZXEoFMImB1eUHbup1UBX/L87OhjRPfZHY+I8GDo+Q0
-	 ZotWpWRwRzsQw/ehnxpmk3g2G9107aL9TVxwqbaYhfeIItMUVVdOD5NDIu67VhiFr7A==
+	bh=OqESECEY78lcxErZa6BuaJ5CG8tA10v+d/+btrjiYao=;
+	b=wAt4be8Muf2VMZwe48cN1Vntx20v0hrbPAbhs254RspbECU5xOwTKEqkazTAjDxKCyWC
+	 PmyfolRQgRp1n5znOdvMGI3wdMKMrlJ+8meqDYTImqiAnUKpkMsc4gK/mI72CcmvG/uN4
+	 Ob0jWegbkfb2le1RapU1etI6pss5vzl1/avnn0tl9yTVjcKPEH9kRyjDeW7mPVJ0zXPjF
+	 IPTanLEf4sXWfxHrEXzFaLGZkyOypQMhPRFuWSboWnhvdEAUp+HsEYSsjEuWmJR8LeSvF
+	 ase2RBlvQeEsgZxQTWWdVbO7ZZi+I+IbiIIsQg9O8fJ2qO9wQnWkhC7Z5pVbKdnej8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMcj1yM6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9dZ7W8D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CA8B7606AAA3;
-	Mon,  7 Dec 2026 04:42:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id F166A606AAA3;
+	Mon,  7 Dec 2026 04:42:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMcj1yM6
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id EFB151F00A07;
-	Mon,  7 Dec 2026 04:42:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9dZ7W8D
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CEA391F00A22;
+	Mon,  7 Dec 2026 04:42:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618551;
-	bh=4Ro6mu2urcshAvvA+LKVVn4qIGA6lehbK74Fft5KkF4=;
+	s=k20260515; t=1796618559;
+	bh=OqESECEY78lcxErZa6BuaJ5CG8tA10v+d/+btrjiYao=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hMcj1yM65hvETKzD4aMAxX1W9dMK9Ihgf3NIKyRDO0zn8uLJKickG9EKu27luMXuo
-	 lRnUcYl84sTbYEy0GxXC7WMh1/Jdo/co2/fLcWIhFOc/1X8SgzksPVFFwMiro7O0IL
-	 wZNILCH/lMJyHDhfgc8j0Gaopm7szYlor884jTO8KjvBMHemk4PE4C0nqgCwFdvMwT
-	 wuGVlN6ZEeNp6EwWqdXXnehImG/9nRpxQ6OAn/ELfAOXWn3APMedazmKqwuZV3+Ez5
-	 pQVBDAy7fjJvX8Dt1FyYCsVMEVGEzPz9OPKRR6WWk2Dr/qttI7US3RqpsKfSSnm2pM
-	 mHfshoUSMmjKA==
+	b=U9dZ7W8D/oEdeOX9jy+YCOgP2PAz9gyb9MQjEq49/fKtrqIsHnzcwPlsCDAdLfzYF
+	 gvrn9bDeOXOA6ArHkMNNHJnH/g3wavZHz7iaPxcp9jr3Ok3JdkJ+UFb0aWb0KO9WEn
+	 UHcff3vjqrdqkv3HMMlYcF2QSJdAJlpragFwHoGptRrmYrH/QivuninVZDjC0mah7W
+	 MStXARQxIaIXVfLD7KTR40mOX76Igq1yUnXkRxU76Q/IL8pii1XD3PZEkNiqnHyhyC
+	 BmyOgp7Bw4hOvaWNXEsEu9gbcPCNTtCzCDrJo3SGMH2FjTUzRAOiAO1LQcC2HnKTI7
+	 YiYqxvVDYa6CQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v11 24/29] ipc/mqueue: Implement ->set_ns() fs_context operation
-Date: Mon,  7 Dec 2026 06:40:37 +0200
-Message-ID: <20261207044042.3902629-25-jarkko@kernel.org>
+Subject: [RFC PATCH v11 26/29] arch: Wire up runfd() system call
+Date: Mon,  7 Dec 2026 06:40:39 +0200
+Message-ID: <20261207044042.3902629-27-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
@@ -134,83 +134,329 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mqueue_init_fs_context() captures current->nsproxy->ipc_ns and resets
-fc->user_ns to ctx->ipc_ns->user_ns, overriding the user namespace
-delegated by FSCONFIG_SET_RUNFD and leaving the context bound to the
-caller's IPC namespace.
+Now that run lifecycle and VFS mount-tree installation are in
+place, expose runfd() (473, 583 on Alpha) across all
+architecture system call tables, asm-generic unistd.h, and the mirrored
+copies under tools/.
 
-Wire up mqueue_set_ns() to switch ctx->ipc_ns to the target
-run's IPC namespace, update fc->user_ns to match, and mark mqueue
-with FS_RUNFD_MOUNT.
-
-During reconfiguration, keep the superblock's user namespace and
-leave ctx->ipc_ns unset: no new mount is created.
-
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- ipc/mqueue.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ arch/alpha/kernel/syscalls/syscall.tbl              | 1 +
+ arch/arm/tools/syscall.tbl                          | 1 +
+ arch/arm64/tools/syscall_32.tbl                     | 1 +
+ arch/m68k/kernel/syscalls/syscall.tbl               | 1 +
+ arch/microblaze/kernel/syscalls/syscall.tbl         | 1 +
+ arch/mips/kernel/syscalls/syscall_n32.tbl           | 1 +
+ arch/mips/kernel/syscalls/syscall_n64.tbl           | 1 +
+ arch/mips/kernel/syscalls/syscall_o32.tbl           | 1 +
+ arch/parisc/kernel/syscalls/syscall.tbl             | 1 +
+ arch/powerpc/kernel/syscalls/syscall.tbl            | 1 +
+ arch/s390/kernel/syscalls/syscall.tbl               | 1 +
+ arch/sh/kernel/syscalls/syscall.tbl                 | 1 +
+ arch/sparc/kernel/syscalls/syscall.tbl              | 1 +
+ arch/x86/entry/syscalls/syscall_32.tbl              | 1 +
+ arch/x86/entry/syscalls/syscall_64.tbl              | 1 +
+ arch/xtensa/kernel/syscalls/syscall.tbl             | 1 +
+ include/uapi/asm-generic/unistd.h                   | 6 +++++-
+ scripts/syscall.tbl                                 | 1 +
+ tools/include/uapi/asm-generic/unistd.h             | 6 +++++-
+ tools/perf/arch/arm/entry/syscalls/syscall.tbl      | 1 +
+ tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl | 1 +
+ tools/perf/arch/powerpc/entry/syscalls/syscall.tbl  | 1 +
+ tools/perf/arch/s390/entry/syscalls/syscall.tbl     | 1 +
+ tools/perf/arch/sh/entry/syscalls/syscall.tbl       | 1 +
+ tools/perf/arch/sparc/entry/syscalls/syscall.tbl    | 1 +
+ tools/perf/arch/x86/entry/syscalls/syscall_32.tbl   | 1 +
+ tools/perf/arch/x86/entry/syscalls/syscall_64.tbl   | 1 +
+ tools/perf/arch/xtensa/entry/syscalls/syscall.tbl   | 1 +
+ tools/scripts/syscall.tbl                           | 1 +
+ 29 files changed, 37 insertions(+), 2 deletions(-)
 
-diff --git a/ipc/mqueue.c b/ipc/mqueue.c
-index 322c3dd98c44..b9856d7c80f6 100644
---- a/ipc/mqueue.c
-+++ b/ipc/mqueue.c
-@@ -400,6 +400,17 @@ static struct inode *mqueue_get_inode(struct super_block *sb,
- 	return ERR_PTR(ret);
- }
+diff --git a/arch/alpha/kernel/syscalls/syscall.tbl b/arch/alpha/kernel/syscalls/syscall.tbl
+index 52e3538cc7df..ff7cd33dff15 100644
+--- a/arch/alpha/kernel/syscalls/syscall.tbl
++++ b/arch/alpha/kernel/syscalls/syscall.tbl
+@@ -512,3 +512,4 @@
+ 580	common	listns				sys_listns
+ 581	common	rseq_slice_yield		sys_rseq_slice_yield
+ 582	common	fchroot				sys_fchroot
++583	common	runfd				sys_runfd
+diff --git a/arch/arm/tools/syscall.tbl b/arch/arm/tools/syscall.tbl
+index 55717ed32c27..9ed325268843 100644
+--- a/arch/arm/tools/syscall.tbl
++++ b/arch/arm/tools/syscall.tbl
+@@ -487,3 +487,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/arm64/tools/syscall_32.tbl b/arch/arm64/tools/syscall_32.tbl
+index df2d1d82fb3c..9c4bf7000658 100644
+--- a/arch/arm64/tools/syscall_32.tbl
++++ b/arch/arm64/tools/syscall_32.tbl
+@@ -484,3 +484,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/m68k/kernel/syscalls/syscall.tbl b/arch/m68k/kernel/syscalls/syscall.tbl
+index ba7a4d8903d0..a5aa9abbde17 100644
+--- a/arch/m68k/kernel/syscalls/syscall.tbl
++++ b/arch/m68k/kernel/syscalls/syscall.tbl
+@@ -472,3 +472,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/microblaze/kernel/syscalls/syscall.tbl b/arch/microblaze/kernel/syscalls/syscall.tbl
+index 76d7cbe2a133..dafd96846faa 100644
+--- a/arch/microblaze/kernel/syscalls/syscall.tbl
++++ b/arch/microblaze/kernel/syscalls/syscall.tbl
+@@ -478,3 +478,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/mips/kernel/syscalls/syscall_n32.tbl b/arch/mips/kernel/syscalls/syscall_n32.tbl
+index 9ae88e4eac61..8dd8659744ef 100644
+--- a/arch/mips/kernel/syscalls/syscall_n32.tbl
++++ b/arch/mips/kernel/syscalls/syscall_n32.tbl
+@@ -411,3 +411,4 @@
+ 470	n32	listns				sys_listns
+ 471	n32	rseq_slice_yield		sys_rseq_slice_yield
+ 472	n32	fchroot				sys_fchroot
++473	n32	runfd				sys_runfd
+diff --git a/arch/mips/kernel/syscalls/syscall_n64.tbl b/arch/mips/kernel/syscalls/syscall_n64.tbl
+index 83dc93a0712f..912884b56767 100644
+--- a/arch/mips/kernel/syscalls/syscall_n64.tbl
++++ b/arch/mips/kernel/syscalls/syscall_n64.tbl
+@@ -387,3 +387,4 @@
+ 470	n64	listns				sys_listns
+ 471	n64	rseq_slice_yield		sys_rseq_slice_yield
+ 472	n64	fchroot				sys_fchroot
++473	n64	runfd				sys_runfd
+diff --git a/arch/mips/kernel/syscalls/syscall_o32.tbl b/arch/mips/kernel/syscalls/syscall_o32.tbl
+index 9c62429c9b7b..28747fa27c53 100644
+--- a/arch/mips/kernel/syscalls/syscall_o32.tbl
++++ b/arch/mips/kernel/syscalls/syscall_o32.tbl
+@@ -460,3 +460,4 @@
+ 470	o32	listns				sys_listns
+ 471	o32	rseq_slice_yield		sys_rseq_slice_yield
+ 472	o32	fchroot				sys_fchroot
++473	o32	runfd				sys_runfd
+diff --git a/arch/parisc/kernel/syscalls/syscall.tbl b/arch/parisc/kernel/syscalls/syscall.tbl
+index 88adc4016cce..90d728826d5b 100644
+--- a/arch/parisc/kernel/syscalls/syscall.tbl
++++ b/arch/parisc/kernel/syscalls/syscall.tbl
+@@ -471,3 +471,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/powerpc/kernel/syscalls/syscall.tbl b/arch/powerpc/kernel/syscalls/syscall.tbl
+index cfbb70039ff0..c54bdbad7fd2 100644
+--- a/arch/powerpc/kernel/syscalls/syscall.tbl
++++ b/arch/powerpc/kernel/syscalls/syscall.tbl
+@@ -563,3 +563,4 @@
+ 470	common	listns				sys_listns
+ 471	nospu	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	nospu	runfd				sys_runfd
+diff --git a/arch/s390/kernel/syscalls/syscall.tbl b/arch/s390/kernel/syscalls/syscall.tbl
+index 1b45e68a217b..d151b4194701 100644
+--- a/arch/s390/kernel/syscalls/syscall.tbl
++++ b/arch/s390/kernel/syscalls/syscall.tbl
+@@ -399,3 +399,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/sh/kernel/syscalls/syscall.tbl b/arch/sh/kernel/syscalls/syscall.tbl
+index ace068dff0de..bfdb1c3b0ffb 100644
+--- a/arch/sh/kernel/syscalls/syscall.tbl
++++ b/arch/sh/kernel/syscalls/syscall.tbl
+@@ -476,3 +476,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/sparc/kernel/syscalls/syscall.tbl b/arch/sparc/kernel/syscalls/syscall.tbl
+index 5b9fe0e8140f..d6285e223698 100644
+--- a/arch/sparc/kernel/syscalls/syscall.tbl
++++ b/arch/sparc/kernel/syscalls/syscall.tbl
+@@ -518,3 +518,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/x86/entry/syscalls/syscall_32.tbl b/arch/x86/entry/syscalls/syscall_32.tbl
+index 2c172ef48dfd..48bf4d1c87fd 100644
+--- a/arch/x86/entry/syscalls/syscall_32.tbl
++++ b/arch/x86/entry/syscalls/syscall_32.tbl
+@@ -478,3 +478,4 @@
+ 470	i386	listns			sys_listns
+ 471	i386	rseq_slice_yield	sys_rseq_slice_yield
+ 472	i386	fchroot			sys_fchroot
++473	i386	runfd			sys_runfd
+diff --git a/arch/x86/entry/syscalls/syscall_64.tbl b/arch/x86/entry/syscalls/syscall_64.tbl
+index d5b6045b0090..be371f958850 100644
+--- a/arch/x86/entry/syscalls/syscall_64.tbl
++++ b/arch/x86/entry/syscalls/syscall_64.tbl
+@@ -397,6 +397,7 @@
+ 470	common	listns			sys_listns
+ 471	common	rseq_slice_yield	sys_rseq_slice_yield
+ 472	common	fchroot			sys_fchroot
++473	common	runfd			sys_runfd
  
-+static int mqueue_set_ns(struct fs_context *fc, struct nsproxy *ns)
-+{
-+	struct mqueue_fs_context *ctx = fc->fs_private;
+ #
+ # Due to a historical design error, certain syscalls are numbered differently
+diff --git a/arch/xtensa/kernel/syscalls/syscall.tbl b/arch/xtensa/kernel/syscalls/syscall.tbl
+index d354bb231796..161b868fa478 100644
+--- a/arch/xtensa/kernel/syscalls/syscall.tbl
++++ b/arch/xtensa/kernel/syscalls/syscall.tbl
+@@ -443,3 +443,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/include/uapi/asm-generic/unistd.h b/include/uapi/asm-generic/unistd.h
+index 5b7e77a7c736..5800afe963c0 100644
+--- a/include/uapi/asm-generic/unistd.h
++++ b/include/uapi/asm-generic/unistd.h
+@@ -867,8 +867,12 @@ __SYSCALL(__NR_rseq_slice_yield, sys_rseq_slice_yield)
+ #define __NR_fchroot 472
+ __SYSCALL(__NR_fchroot, sys_fchroot)
+ 
++/* kernel/runfd.c */
++#define __NR_runfd 473
++__SYSCALL(__NR_runfd, sys_runfd)
 +
-+	put_ipc_ns(ctx->ipc_ns);
-+	ctx->ipc_ns = get_ipc_ns(ns->ipc_ns);
-+	put_user_ns(fc->user_ns);
-+	fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
-+	return 0;
-+}
+ #undef __NR_syscalls
+-#define __NR_syscalls 473
++#define __NR_syscalls 474
+ 
+ /*
+  * 32 bit systems traditionally used different
+diff --git a/scripts/syscall.tbl b/scripts/syscall.tbl
+index 0ab531605120..a36bbed7670f 100644
+--- a/scripts/syscall.tbl
++++ b/scripts/syscall.tbl
+@@ -413,3 +413,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/include/uapi/asm-generic/unistd.h b/tools/include/uapi/asm-generic/unistd.h
+index 5b7e77a7c736..5800afe963c0 100644
+--- a/tools/include/uapi/asm-generic/unistd.h
++++ b/tools/include/uapi/asm-generic/unistd.h
+@@ -867,8 +867,12 @@ __SYSCALL(__NR_rseq_slice_yield, sys_rseq_slice_yield)
+ #define __NR_fchroot 472
+ __SYSCALL(__NR_fchroot, sys_fchroot)
+ 
++/* kernel/runfd.c */
++#define __NR_runfd 473
++__SYSCALL(__NR_runfd, sys_runfd)
 +
- static int mqueue_fill_super(struct super_block *sb, struct fs_context *fc)
- {
- 	struct inode *inode;
-@@ -453,9 +464,15 @@ static int mqueue_init_fs_context(struct fs_context *fc)
- 	if (!ctx)
- 		return -ENOMEM;
+ #undef __NR_syscalls
+-#define __NR_syscalls 473
++#define __NR_syscalls 474
  
--	ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
--	put_user_ns(fc->user_ns);
--	fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
-+	/*
-+	 * Reconfiguration creates no superblock, so it needs no IPC namespace
-+	 * and keeps the user namespace of the existing superblock.
-+	 */
-+	if (fc->purpose != FS_CONTEXT_FOR_RECONFIGURE) {
-+		ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
-+		put_user_ns(fc->user_ns);
-+		fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
-+	}
- 	fc->fs_private = ctx;
- 	fc->ops = &mqueue_fs_context_ops;
- 	return 0;
-@@ -1613,6 +1630,7 @@ static const struct super_operations mqueue_super_ops = {
+ /*
+  * 32 bit systems traditionally used different
+diff --git a/tools/perf/arch/arm/entry/syscalls/syscall.tbl b/tools/perf/arch/arm/entry/syscalls/syscall.tbl
+index 55717ed32c27..9ed325268843 100644
+--- a/tools/perf/arch/arm/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/arm/entry/syscalls/syscall.tbl
+@@ -487,3 +487,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl b/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
+index 83dc93a0712f..912884b56767 100644
+--- a/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
++++ b/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
+@@ -387,3 +387,4 @@
+ 470	n64	listns				sys_listns
+ 471	n64	rseq_slice_yield		sys_rseq_slice_yield
+ 472	n64	fchroot				sys_fchroot
++473	n64	runfd				sys_runfd
+diff --git a/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl b/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
+index cfbb70039ff0..c54bdbad7fd2 100644
+--- a/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
+@@ -563,3 +563,4 @@
+ 470	common	listns				sys_listns
+ 471	nospu	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	nospu	runfd				sys_runfd
+diff --git a/tools/perf/arch/s390/entry/syscalls/syscall.tbl b/tools/perf/arch/s390/entry/syscalls/syscall.tbl
+index 1b45e68a217b..d151b4194701 100644
+--- a/tools/perf/arch/s390/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/s390/entry/syscalls/syscall.tbl
+@@ -399,3 +399,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/perf/arch/sh/entry/syscalls/syscall.tbl b/tools/perf/arch/sh/entry/syscalls/syscall.tbl
+index ace068dff0de..bfdb1c3b0ffb 100644
+--- a/tools/perf/arch/sh/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/sh/entry/syscalls/syscall.tbl
+@@ -476,3 +476,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/perf/arch/sparc/entry/syscalls/syscall.tbl b/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
+index 5b9fe0e8140f..d6285e223698 100644
+--- a/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
+@@ -518,3 +518,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl b/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
+index 2c172ef48dfd..48bf4d1c87fd 100644
+--- a/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
++++ b/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
+@@ -478,3 +478,4 @@
+ 470	i386	listns			sys_listns
+ 471	i386	rseq_slice_yield	sys_rseq_slice_yield
+ 472	i386	fchroot			sys_fchroot
++473	i386	runfd			sys_runfd
+diff --git a/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl b/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
+index d5b6045b0090..be371f958850 100644
+--- a/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
++++ b/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
+@@ -397,6 +397,7 @@
+ 470	common	listns			sys_listns
+ 471	common	rseq_slice_yield	sys_rseq_slice_yield
+ 472	common	fchroot			sys_fchroot
++473	common	runfd			sys_runfd
  
- static const struct fs_context_operations mqueue_fs_context_ops = {
- 	.free		= mqueue_fs_context_free,
-+	.set_ns		= mqueue_set_ns,
- 	.get_tree	= mqueue_get_tree,
- };
- 
-@@ -1620,7 +1638,7 @@ static struct file_system_type mqueue_fs_type = {
- 	.name			= "mqueue",
- 	.init_fs_context	= mqueue_init_fs_context,
- 	.kill_sb		= kill_anon_super,
--	.fs_flags		= FS_USERNS_MOUNT,
-+	.fs_flags		= FS_USERNS_MOUNT | FS_RUNFD_MOUNT,
- };
- 
- int mq_init_ns(struct ipc_namespace *ns)
+ #
+ # Due to a historical design error, certain syscalls are numbered differently
+diff --git a/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl b/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
+index d354bb231796..161b868fa478 100644
+--- a/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
+@@ -443,3 +443,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/scripts/syscall.tbl b/tools/scripts/syscall.tbl
+index 0ab531605120..a36bbed7670f 100644
+--- a/tools/scripts/syscall.tbl
++++ b/tools/scripts/syscall.tbl
+@@ -413,3 +413,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
 -- 
 2.47.3
 
