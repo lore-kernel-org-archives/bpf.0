@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665730;
-	b=tWkQ8NxcthB9lc3VANedXrKaXtLkCE0yHnBlglG7Td/IKnFPgvmmYSqe1EFyIko8/hzQ
-	 C5XQhgUEFjd0QEKqB54ZD1EqDrX6DHUKHmS2Atbocd/P2O7dr/kk/rdrrGqTinLGeCqU2
-	 EVOW+ivj2YMVNI/2WnKHfOaC3Fry91Pk+XyoMQU0LTnsDqw50iNEhRgBFy1FjEJiqD9p9
-	 oWuaLwAeIoZBYTVbBJhPzMXPd97LPKgemWwvjR8dCbxKtYdM5i+ZHQr5lDXKP8Ikv1dfb
-	 QTFMkiOxX5XLVML8JxQLn5Y0XLrsHeu4p//aSuDryi+Py8msfQEgOq9FHMb7dYseQLw==
+	t=1796666756;
+	b=P9Z/2bLpqB+P02vMRzPbpD8F6OOO7YoTQ+OOAEPpj14d62OD1c8rob8TwnP0SRpk1D9H
+	 iCP+2ko49Myeh8gTvrgco2+FTyAxFYm1VqedGzbpgZjySKqyPQf1U56VLPeDdGksh1E1K
+	 pkGhdJ1YwgnCGcL5+IubSQ/F/HLpDKDKdJhcjWud+6WMQI5hnHSFJcF7fymlwfdm7ba4u
+	 ZdbbmQhZMrHmDAtu+ZrYc1jC2S1vKehG1vPefWazGQg51PxMgElbA6lEoWg/Va3rkSVDp
+	 CqCM0sWxKnGcV/6Rv7gxmk1I5D9Vkkjodcitg+MkQe+1CgI9/DKQZnNF0nSDjZ1nJrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666756;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2byelCKom+bJM1btbSyLJ6kiFCCZxar21EGgglC1pQk=;
-	b=azgfrUdj0l/+oJrX/G2u05B9ELfl34QY51F6JuoLJm+y4YJKsOAHaoxe4UaKdPwDWMo6
-	 GVQvn6JNpHYc5KhCybXUOQR226v5VL9cbqoYXFIMx69efxpST1O0VDniGYqG606AnIt1R
-	 NtCpfxNpZkvA2JYjDP+sy0yrE1w1AOW7aS5wbxCxNPPNoXQQBWW2VEhTNKPhjyVuDs5hN
-	 B5hNZTa1kgScyDUu2LsSbS0vtJwwXvKc35Vy6c4X2jhrNSvY18n9kNEx1nXrEdQSuX/Co
-	 qK1sP66uGEYJGm40WfthjYzOPRWynKC29/rGnXsYbnWiJ98tGZYeRAYD7em89gFSDTg==
+	bh=8ksL7BvrWcHk4KbAyD0f2/bOVsPO+0bLOP6d4JjKyRY=;
+	b=KAILCAkQa+Rf4b+tOBhgEIIQuEeDgApw2jzhft6AAehkGGHM3u4MKY7nxZjKkap3IAOe
+	 MHm6woU+GKYpINa9bni6CdZQvM8O8aL8DhGyPvaSU8Sn9UGCDb9qUA9mbWwonzFBvX5Oz
+	 VFk3lXWhZ4eeMMtSGkO58gaDZ5ORNGFj02ODkWuOFDSyO6EhomXzMcA5q4ixnmKM6sADf
+	 Q87c2gJgLzcNYQ/ctgVg6QpoQJqTA4eFmHzVlJ0JMZC5LVSumOMa9XN9U/5FxY9DMk3Yh
+	 8IVkANfEHH+IwyIsId9zS3TtA9Wslel6TQFIcQsCRbM1/2PaLzp8Ci/kcDv82SumKmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dt7MiUTX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lXY/4X+z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE218606A32D;
-	Mon,  7 Dec 2026 17:48:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C3B8606A330;
+	Mon,  7 Dec 2026 18:05:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dt7MiUTX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A0261F00936;
-	Mon,  7 Dec 2026 17:48:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXY/4X+z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82E3D1F00A07;
+	Mon,  7 Dec 2026 18:05:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796665730;
-	bh=2byelCKom+bJM1btbSyLJ6kiFCCZxar21EGgglC1pQk=;
+	s=k20260515; t=1796666755;
+	bh=8ksL7BvrWcHk4KbAyD0f2/bOVsPO+0bLOP6d4JjKyRY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dt7MiUTXcklQFIbzAhuPif/lCYSbxCAx8HH9/z4vyamrLL2XEQ7I0iRa/34ujw2O/
-	 lC6mp70m6Zt9CeC6WOWoFsWBBIptnceZCvZtf0NsR5iaeaEsVSTCDIi1Ur7fcpPGdF
-	 4nmiY0Gp1wpJnXPlr46vgPZX+RlPTXYwzoy7vq1xP9ND198X8o0gwNhD8MLMY1ZI+Q
-	 myi32shD1OOFEgPLh8zwALIKnFSyXxD6660LDb0kWpHR/lrLfa1Ggecl50bCIYp8jf
-	 BmK5LVx55ds+n0wwBxJLMnQg5PafminfT/nRI+f1ayHRF3WSKrOaEqG8mUTkyXMjKI
-	 QEK9svR8YxiqA==
-Message-ID: <sashiko-outbox-254655@kernel.org>
+	b=lXY/4X+zjXj2CLJPl4XE+bp+3D6ASovsNRmfC+Iy4wgkMj4nCibroOJWC4diRmIOK
+	 NQ1v6E9cxff1XWiDm6l1V58MUok7UdhTPNHfbsFhgc/JIHEw8fOP3VDxUtOtw0vCDC
+	 ixhBuMx86VeD37EH+hENhNbTf0ASMgswZ6MuwGCFLfRriOoS/6N+fZoYR9LTLzaTGG
+	 XEWiaFTUAeoD+1+Zu5K4rQiMHHILRL1EyH3E7kZ9Ilxc3Z2dOXLW88TZ7qdMrA8YO/
+	 tIoerdasB9Ick/KyilwTMWc/3Rwds9nYMUsh/lTut0EklVLh8BkqXVq/z+bctqFW+O
+	 vTYPz5VvIhX2w==
+Message-ID: <sashiko-outbox-254688@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 07/20] digest_cache: Add sysfs interface
+Subject: Re: [PATCH v7 08/20] digest_cache: Add hash tables and operations
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
 Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
  Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261207145329.405000-5-roberto.sassu@huaweicloud.com>
+In-Reply-To: <20261207145329.405000-6-roberto.sassu@huaweicloud.com>
 References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
  <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-5-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-6-roberto.sassu@huaweicloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:48:49 +0000
+Date: Mon, 07 Dec 2026 18:05:55 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,140 +62,151 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] digest_cache: leak digest_cache_mark_cachep on
-  digest_cache_do_init() error
-- [Medium] digest_cache: embedded NUL bytes bypass newline check in
-  default_path_store()
-- [Low] digest_cache: missing length bound in default_path_store()
-- [Low] digest_cache: embedded NUL bypasses newline check in
-  default_path_store()
-- [Low] digest_cache: default_path_store() rejects trailing newline on
-  sysfs write
+- [Medium] digest_cache: INTEGRITY_DIGEST_CACHE missing select
+  CRYPTO_HASH_INFO
+- [Medium] digest_cache: htable teardown runs under dig_mutex without
+  cond_resched()
+- [Low] digest_cache: DIGEST_CACHE_HTABLE_DEPTH missing depends on
+  INTEGRITY_DIGEST_CACHE
+- [Low] digest_cache: undocumented locking and context rules for
+  exported Parser APIs
 --
 
-commit 6b06fd95126bade3a830d0b6571721e01311ad2a
+commit e8e6779637c6c9980cfea776da81469ea1e9b8b8
 Author: Roberto Sassu <roberto.sassu@huawei.com>
 
-digest_cache: Add sysfs interface
+digest_cache: Add hash tables and operations
 
-This commit adds a /sys/kernel/digest_cache/default_path sysfs attribute
-allowing root to read and update the default digest list path at runtime,
-and allocates digest_cache_def_path_str dynamically during initialization.
+This commit adds per-algorithm, per-type hash tables to struct digest_cache
+along with the parser, debug, and client APIs for initializing, populating,
+looking up, and freeing cached digests.
 
-> diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
-> index 5820019de6413..f02049f45c32e 100644
-> --- a/fs/digest_cache/main.c
-> +++ b/fs/digest_cache/main.c
-
-[ ... ]
-
-> @@ -592,8 +592,25 @@ static int __init digest_cache_do_init(void)
->  		goto out_group;
->  	}
+> diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
+> index 708181ac77677..0bb3611cf220a 100644
+> --- a/fs/digest_cache/Kconfig
+> +++ b/fs/digest_cache/Kconfig
+> @@ -22,3 +22,15 @@ config DIGEST_CACHE_DEFAULT_PATH
 > =20
-> +	digest_cache_def_path_str =3D kstrdup(CONFIG_DIGEST_CACHE_DEFAULT_PATH,
-> +					    GFP_KERNEL);
-> +	if (!digest_cache_def_path_str) {
-> +		ret =3D -ENOMEM;
-> +		goto out_cred;
-> +	}
+>  	  It can be changed at run-time, by writing the new path to the
+>  	  sysfs interface.
 > +
-> +	ret =3D digest_cache_sysfs_init();
-> +	if (ret < 0)
-> +		goto out_path;
-> +
->  	digest_cache_group =3D new_group;
->  	return 0;
-> +out_path:
-> +	kfree(digest_cache_def_path_str);
-> +	digest_cache_def_path_str =3D NULL;
-> +out_cred:
-> +	put_cred(digest_cache_cred);
-> +	digest_cache_cred =3D NULL;
->  out_group:
->  	fsnotify_put_group(new_group);
->  	return ret;
+> +config DIGEST_CACHE_HTABLE_DEPTH
+> +	int "Desired average depth of digest cache hash tables"
+> +	range 1 1024
+> +	default 30
 
-[Severity: Medium]
-Does the error path here leak digest_cache_mark_cachep?
+[Severity: Low]
+Should DIGEST_CACHE_HTABLE_DEPTH have "depends on INTEGRITY_DIGEST_CACHE",
+like DIGEST_CACHE_DEFAULT_PATH above?  Because fs/Kconfig sources
+fs/digest_cache/Kconfig unconditionally, this option is currently prompted
+for and written to .config even when INTEGRITY_DIGEST_CACHE is disabled.
 
-digest_cache_do_init() creates digest_cache_mark_cachep with KMEM_CACHE()
-before fsnotify_alloc_group(), digest_cache_init_cred(), kstrdup(), and
-digest_cache_sysfs_init(), so a failure in any of those leaves the slab
-cache allocated without calling kmem_cache_destroy().
-
-Also, on sysfs_create_group() failure in digest_cache_sysfs_init(),
-kobject_put(digest_cache_kobj) frees the kobject without clearing the
-file-scope digest_cache_kobj pointer to NULL.
-
-> diff --git a/fs/digest_cache/sysfs.c b/fs/digest_cache/sysfs.c
+> diff --git a/fs/digest_cache/htable.c b/fs/digest_cache/htable.c
 > new file mode 100644
-> index 0000000000000..2594c8caa780b
+> index 0000000000000..db2b7d25cd405
 > --- /dev/null
-> +++ b/fs/digest_cache/sysfs.c
+> +++ b/fs/digest_cache/htable.c
 
 [ ... ]
 
-> +static ssize_t default_path_store(struct kobject *kobj,
-> +				  struct kobj_attribute *attr,
-> +				  const char *buf, size_t buf_len)
+> +int digest_cache_htable_init(struct digest_cache *digest_cache, u64 num_=
+digests,
+> +			     enum hash_algo algo, enum digest_cache_types type)
 > +{
 
+[Severity: Low]
+Should the kernel-doc for the exported Parser API functions
+(digest_cache_htable_init(), digest_cache_htable_add(), and
+digest_cache_htable_lookup()) document their concurrency, context, and
+lifetime expectations?
+
+digest_cache_htable_init() and digest_cache_htable_add() allocate with
+GFP_KERNEL and mutate digest_cache->htables and h->slots[] without locking,
+while digest_cache_htable_lookup() reads them locklessly.  Because these
+functions are exported for third-party parser modules, it would help to
+state that init and add must be called sequentially from sleepable context
+during cache initialization, that the tables are immutable once published,
+and that they are freed automatically when the digest cache is released.
+
 [ ... ]
 
-> +	if (buf[buf_len - 1] =3D=3D '\n') {
-> +		pr_err("Default path ending with newline\n");
-> +		return -EINVAL;
-> +	}
-
-[Severity: Low]
-Should default_path_store() strip a trailing newline instead of rejecting
-it with -EINVAL?
-
-default_path_show() appends a newline via sysfs_emit(buf, "%s\n", ...), so
-rejecting a trailing newline breaks standard shell usage (such as echo
-/path > /sys/kernel/digest_cache/default_path) and violates the read/write
-buffer symmetry described in Documentation/filesystems/sysfs.rst.
-
+> +	digest_len =3D hash_digest_size[algo];
 > +
-> +	new_default_path_str =3D kstrndup(buf, buf_len, GFP_KERNEL);
-> +	if (!new_default_path_str)
-> +		return -ENOMEM;
+> +	entry =3D kmalloc(struct_size(entry, digest, digest_len), GFP_KERNEL);
 
 [Severity: Medium]
-Can an embedded or trailing NUL byte bypass the newline check and silently
-truncate the stored path?
+Can this fail to link when CONFIG_INTEGRITY_DIGEST_CACHE is enabled without
+another subsystem selecting CONFIG_CRYPTO_HASH_INFO?
 
-kernfs_fop_write_iter() copies raw userspace bytes without filtering NUL
-bytes, while kstrndup() stops at the first NUL via strnlen().  Writing
-"/etc/digest_lists\n\0" passes the buf[buf_len - 1] =3D=3D '\n' check and
-stores a newline-terminated path that breaks later kern_path() lookups in
-digest_cache_new(), while writing "/etc/a\0/etc/b" silently truncates the
-path to "/etc/a" and still returns buf_len.  Rejecting embedded NUL bytes
-with memchr(buf, '\0', buf_len) would avoid both.
+digest_cache_htable_add() and digest_cache_htable_lookup() unconditionally
+reference hash_digest_size (and pr_debug() references hash_algo_name),
+which are defined in lib/crypto/hash_info.c only when
+CONFIG_CRYPTO_HASH_INFO is enabled.  CRYPTO_HASH_INFO is a promptless
+symbol, and config INTEGRITY_DIGEST_CACHE in fs/digest_cache/Kconfig only
+selects FSNOTIFY.  Adding "select CRYPTO_HASH_INFO" under
+INTEGRITY_DIGEST_CACHE fixes the build.
 
-[Severity: Low]
-Is default_path_store() missing an upper bound on buf_len?
+[ ... ]
 
-kernfs_fop_write_iter() permits writes up to PAGE_SIZE bytes, so a path of
-PATH_MAX bytes or longer is accepted and bumps digest_cache_seq_num even
-though kern_path() in digest_cache_new() will always fail with
--ENAMETOOLONG.  A path of PAGE_SIZE - 1 bytes or longer is also silently
-truncated by sysfs_emit(buf, "%s\n", ...) in default_path_show().  Bounding
-buf_len to min_t(size_t, PATH_MAX - 1, PAGE_SIZE - 2) would prevent both.
+> +void digest_cache_htable_free(struct digest_cache *digest_cache)
+> +{
+> +	struct digest_cache_htable *h, *h_tmp;
+> +	struct digest_cache_entry *p;
+> +	struct hlist_node *q;
+> +	u32 i;
+> +
+> +	list_for_each_entry_safe(h, h_tmp, &digest_cache->htables, next) {
+> +		for (i =3D 0; i < h->num_slots; i++) {
+> +			hlist_for_each_entry_safe(p, q, &h->slots[i], hnext) {
+> +				hlist_del(&p->hnext);
+> +				pr_debug("Removed digest %s:%*phN from digest cache %s:%llu\n",
+> +					 hash_algo_name[h->algo],
+> +					 hash_digest_size[h->algo], p->digest,
+> +					 digest_cache->path_str,
+> +					 digest_cache->serial);
+> +				kfree(p);
+> +			}
+> +		}
+> +
+> +		list_del(&h->next);
+> +		kvfree(h->slots);
+> +		kfree(h);
+> +	}
+> +}
 
-[Severity: Low]
-Does checking buf[buf_len - 1] =3D=3D '\n' disagree with kstrndup() when the
-input contains a NUL terminator?
+[Severity: Medium]
+Could freeing a large digest cache here cause scheduling stalls or hold
+dig_mark->dig_mutex across the entire hash table teardown?
 
-Because kstrndup() uses strnlen(buf, buf_len), writing a NUL-terminated
-string such as "/etc/digest_lists\n\0" has buf[buf_len - 1] =3D=3D '\0',
-bypassing the documented trailing-newline rejection and storing a path
-ending in '\n'.  Validating against strnlen(buf, buf_len) or rejecting
-embedded NUL bytes would close this mismatch.
+digest_cache_htable_free() iterates up to 65536 slots and frees an
+unbounded number of individually allocated entries without calling
+cond_resched(), which risks latency spikes or soft lockups on
+CONFIG_PREEMPT_NONE or CONFIG_PREEMPT_VOLUNTARY kernels during cache
+teardown.  Since _digest_cache_put() already requires sleepable context
+via might_sleep(), calling cond_resched() periodically in the teardown
+loop avoids stalling the CPU.
+
+In addition, digest_cache_create() calls digest_cache_put() on an
+invalidated dig_owner while holding dig_mark->dig_mutex:
+
+fs/digest_cache/main.c:digest_cache_create() {
+	...
+	if (dig_mark->dig_owner &&
+	    test_bit(INVALID_CLEAR, &dig_mark->dig_owner->flags)) {
+		digest_cache_put(dig_mark->dig_owner);
+		WRITE_ONCE(dig_mark->dig_owner, NULL);
+	}
+	...
+}
+
+When dig_owner holds the final reference, the full O(N) hash table
+teardown and kvfree() run under dig_mutex, blocking concurrent callers
+on the same mark.  Detaching dig_owner into a local pointer under
+dig_mutex and calling digest_cache_put() after mutex_unlock() avoids
+holding the mutex across teardown.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
-39-1-roberto.sassu@huaweicloud.com?part=3D7
+39-1-roberto.sassu@huaweicloud.com?part=3D8
