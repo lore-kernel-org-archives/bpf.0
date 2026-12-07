@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660168;
-	b=WMAcp8bUYsEVD0Jmm5Dw9x156ccrqE0M0jOxk67uRrn4o6dZIdodvrWvF+Lhi8kJIewU
-	 r2br5BZYWNZzAKC5gx2OJjmdutmvMZ4BBUnk7r7pC4LqhOul9cYAGv/V1gIToysUU/e+T
-	 DDYHYwC7tepphFrHyYfGxjzqEeVMV6f+GgShqWCn6TqooUfDVAMHf8I1S7HzrZPskL14m
-	 QPEMlIz8NnBuaTOta/nLb67HNVJ+SGG7mwOzkcrA0PLhXemTDO/hVWUskJosaAx86FccS
-	 LX3xZJHv11DE5W+ZtnUDPZKT20ERNr1nRBOXQZ7Uc1Djs/pR+yhwQ+ixgPQ0Q5rwmvg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660168;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sq6uLmKHrG+GSNqTsqKBnJA7d4LcSHTzh6bnT8cJhbM=;
-	b=IW9QthisAOtSQVNpaqpWGK2CjqCax/NFYl1p+aEgEYVjXpDn1cLnatK4VabSKFEk1EuA
-	 SS9g62YIVg8vQ2UHhz25NDbscnpp3zSvZRCzFfvI0o9YgzaJ7//oN1qzRDcoZ5HS2Yxh+
-	 MEXlkPDO6HWe5jncsWcc2748mbeXNrqDA/xj3XMYo6lVp1XEewGaLZrNscdLz+843DNyS
-	 KDEwnwR33812RC0lP64Lbu8HWfADhwUrCFSRHvz2rxn74KEgq8vIE062v2175T+0QGLeO
-	 giCrsuXTl7FWJGZJWQsdKGgeJSpzavKycdXzdASIM3yD0EUqhjLgm8ITYtt/HI8QrNw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOkb+0cv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796660523;
+	b=tfhFYhPRQsgw2aKselUYK33fuvep8Df8Pl1QckD5aeLSsf6XXwEf9ryckvD9J2v21z92
+	 IgbnHDWxKp/CvFNmUGjy0T943n1LXZtxlaLNvPs9+6AztIhFx9Vr6L7qUPEAsPvv2I2aC
+	 fcfsWtuKRTCzVZWvW4pPtvt430OuXn22LeUFewdGT58SwC8Vpw914yxZVNcI1bCxnjQqS
+	 vHi04JVCrlsZ9Qwfcz2pBlIA0Hy1vvc3EnqW5pzIHu1JG6JFkXFbmerx61fMGgy0vGkAp
+	 U+jEOVn4J98RRKwmrhyN/rLnZP35HwVHM9iVKvx0snwbvpLZSrqN7ek36QclX7zC2HQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660523;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=oF20fAlugKwt9W15bwZXmUC8prQUgpAdDOrHyb0d8MU=;
+	b=Fdp7+R9W0Pg6SubQrStg3qNRpMY3u8Zrtq3ThAsSWUO1nv3EHiR7uYsnc7SqWBdf565F
+	 hkXNeCQbmg0hFAorH1Cxs8FQ353B1RofjjWE+tpQQET07kWo+p583+eIEXz6YQFtn9qh3
+	 6aCXGXGrRfq4S37HxpkVw70hfCEa8dDcCNRUauwI+t59kU+n5TjqqhnlCsLHmgseCglLq
+	 vgTew+7uaxuh/cS0Z0dLQdg1R5CmFI94P1/IjUoAVZZzy8W4f/3le/H6/FmpRL68NN3Md
+	 /k/qPK7axgnYH5wpc1tchOjwgTAmpirJvglAfuNyWWCwIrGeutwP5KbY33YIrtLFV6w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CFIDShwA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C6A606A32F;
-	Mon,  7 Dec 2026 16:16:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97828606A321
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 16:22:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97828606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOkb+0cv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E9BE1F00936;
-	Mon,  7 Dec 2026 16:16:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660168;
-	bh=sq6uLmKHrG+GSNqTsqKBnJA7d4LcSHTzh6bnT8cJhbM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VOkb+0cvggEecJ2yck4GPRABWV+mvEua4SpSclTLNiBz94AlNWRa4TovTFDizDDnH
-	 I+azZ+6/9QlhrrpyWLYwYjCTzC8tmyPc8djwC15hpO+Zg0dqUhKsrmTJjzvZDovxMw
-	 MT65fa8XaIXizwwsdaaf5w1c4kXmyVXF+8rg/wbduCLzMRqkNapAVnfyr/u9HpC7nx
-	 p0T8PWWAyXFF+lYDKBO4TeiambM/sW/m2MqzwWBUFjI6hNbEkbFWXTSFXX6Vvy/CER
-	 +QJOqX/V9RxbqqqCOC9IHh0zIBpZauSmWJ5IESt7z8y8yeLzmXDvvEeHbmsboFLhF8
-	 q2jdRz/EL6hgg==
-Message-ID: <sashiko-outbox-254442@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 02/20] module: Introduce ksys_finit_module()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
-Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
- Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261207144609.401439-3-roberto.sassu@huaweicloud.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207144609.401439-3-roberto.sassu@huaweicloud.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 16:16:07 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CFIDShwA
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so1841842a91.1
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 08:22:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796660523; cv=none;
+        d=google.com; s=arc-20260327;
+        b=U+R9ZkOjHmhGfZ2pEf3+uDsM7lnlOADqTHlDS547DzBDgT+L7oO7q4wgwxrocxeSbs
+         srJ3DwdDEG1fakPpA/sFOlxVla/W5FegXVlGD7nyFEe1jHBE3zCoWn+I5tLTaJPQb/f/
+         zJpGMAQO691OSTWQXq02FIMl0K60lQcZomyMdfF1VTxoPkmMHLmB2lxJjq/euJ485Ucm
+         szyLUqmriiCLXlvc8lEmxTJrg8V0rq/+nPPVbLrxT7lUKoKN280teUeNITiH5/zYDHuK
+         Q0yZPKRVvReO25AUyRohP6mT5hH7B56Abi28Ij+j1frmWfu4oQiy2qzk3UCXp7VjLZlL
+         Ij0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=oF20fAlugKwt9W15bwZXmUC8prQUgpAdDOrHyb0d8MU=;
+        fh=gHZWoaez4mG9xhNpv1KRYXe/WmdPCg3G7KKcbSnSYNs=;
+        b=GD91s1ERg+7Zo3cZIvSfD0S/odoHTP6ghlBELmwlJN0fsmUuGJO8eMn9g/YcMlBnj2
+         +j0K40pQKydtPWe+e80HK+nHsn+5oMX1pzUY/AqPXXQO8vwfmuRGhu7HY2TAXQ1M2cV2
+         NTWORifbnqs/FVlT/pyQat2KiC7JFST3bg1caDeZTUfxz9LWJLttNqt9TeW6pZcIUJGA
+         xqX+j3LNg+LOGWtnwzK2j7gptJZfcoJYPJhwj8UZELd4Fdft8ieyzITuBKMhX95RrL1E
+         LK4ASv/+yVz/AR6yBagAqV9DWLaTmjt6oOLcMqBrD0x5GNPtL0auDuikwysonRlvqJQ/
+         QxvQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796660523; x=1797265323; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oF20fAlugKwt9W15bwZXmUC8prQUgpAdDOrHyb0d8MU=;
+        b=CFIDShwACm3khlKca74093DjAX66aS0SNOwPhthfx9QbvQy43SxA4bXEpZTz/Vst2C
+         uqd8wSMBKTfl4O8c6iB+uSNGghpxPn5kiio0u5+T+kdvZRqZXkIHuSkFnT8k5pVRsf5l
+         F6J++Ap1LPlk5Gn7sHEG7lMI83zqBPD/JFKOVFfcFsgt+M0Y2cg09WiXbWO1B4iC1zqG
+         ifItmNPMzKBf6hjBa0woaXxq7KY+rQM3Gimg5KpjfVBwkzEGUoYT+0M78hThxgDjW4NP
+         gQ6vf4l2AKGilniighYCHvy3pdci4sDwKYcDglMav7mJ/pA0ku6nCVMpsKPgfzbA5Mu5
+         NDKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796660523; x=1797265323;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oF20fAlugKwt9W15bwZXmUC8prQUgpAdDOrHyb0d8MU=;
+        b=s3l2dXeWrUHSHKhwys5iSJSaPiqj0Ukd1QsO+T7JFiDE2y+237N81roOTXxZO+Omfb
+         UDg+eJv7GQwNlY5iasI9q8iYY1Frpoml7DVQIL4fDjgYcygCDoVmkIW+qNO4hx4C+3mr
+         07O+jIHDftA7HUlWFqLVkwPdT23d2KMMPk6a8hANtnt4FhpYjgCetysQ9H6lGKn2EsBv
+         6Ez13l8a62EPK1VFQ1tNOvz/t3LPJM28MWPtWY0vibQcNZq4rc0b3rBbFZRxH4IjMKq6
+         wdFnD8FBl7UGLMY9YeDkFBGnLOiF8odjA5dCxj7nOz6FBGXhqccNbU8L5POAdVSJbvdG
+         +t4w==
+X-Forwarded-Encrypted: i=1; AL+hErHNbIqcJuwteOuGyBwCgJQm+gg00tzsJI4BpS3OhUH3OSaSOi+s2UDjeOxq6VsnRFIUZUU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaqCUrssrtwqQccfTdWcMci+mXK90Md2ryth8afNXzoAsj9Z3E
+	AgHJ3xoiXMq8OSVULi8AO8Ud9V3QLhXznfNsrk7RBn69SHIy+qSqpFARAwUM4pRXZKuM+nbu8jh
+	dPMagyuXEV2YFuBIhgSk6PpzWQS0Bvzs=
+X-Gm-Gg: AZFdTZf3wKNtyWn4PkdnEPqqq0o+jIaeMnJiD+mMR+c74Y+e4cbwDr/2+c3rwvcxW5N
+	r2P3WVmEvTRzWZOtLsgeaGUdGQ1pfz1SyihBz11EHGIDBV8qyELwD1BfqG0dOkPBocSaZlb2v+6
+	606IbvU+e19QTxsbN8SJq1PhXV+iTtblYZ8XtwEVh6iv3to0URn53T5lmX9A+ASZdG2odebJABa
+	vhYL5G2487NBZwxrGqi/Em7TYIre9M264HvavLoj+XsXS4sQw/2n3lNR30rfjlQQ99PsDLDat/E
+	gvw/wdjU7Ysr+mhh50EnpvjuXX5rfYivvQPQ14Au3pI9HtcwOI60R0r0kjH6HMyINqRkpWGTIEF
+	N5yMfQsXBGuXILRsNXW0UJtL6LhmfG4vV0mPSZLnDu6+gRQKp5kiS34uj3AiCtuGVjrE=
+X-Received: by 2002:a17:90b:5910:b0:3b5:32db:12d with SMTP id
+ 98e67ed59e1d1-3b5e0658b8dmr10257892a91.16.1796660522745; Mon, 07 Dec 2026
+ 08:22:02 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,163 +102,56 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
+ <20261204092007.CKM9zFQP@linutronix.de> <CAJuRqcAyCDyxi3ijhPvpJQth85BnEzD7PWRcnOtV5FRcxp3L1A@mail.gmail.com>
+ <20261207093623.1JEfL_Wn@linutronix.de> <CAJuRqcBR=HpZ+ExWe485JFzuXMU=XzY2raPZEO6hS-HC8J9aDQ@mail.gmail.com>
+ <20261207154820.nKzjBDHm@linutronix.de>
+In-Reply-To: <20261207154820.nKzjBDHm@linutronix.de>
+From: Florent Carli <fcarli@gmail.com>
+Date: Mon, 7 Dec 2026 17:21:51 +0100
+X-Gm-Features: Aa3M54rr2rcG8k6jBpq3kxmEN-JI8o508jgfcum3niSTYZOgPwkMZlgGO0nJyMw
+Message-ID: <CAJuRqcBBt_ovc_BWZUzK0haW3KCHf7+4BvEbD0C-AdqcQRs-4g@mail.gmail.com>
+Subject: Re: [PATCH net] veth: disable preemption between the NAPI mark and
+ its wake-up
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+	bpf@vger.kernel.org, Toshiaki Makita <toshiaki.makita1@gmail.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] module: ksys_finit_module() clobbers audit_context union and
-  leaks module name
-- [Medium] module: idempotent() lacks recursion check for re-entrant
-  ksys_finit_module()
-- [Low] module: ksys_finit_module() breaks ksys_* API conventions and
-  lacks docs
---
+> > I also got one thing wrong
+> > in my previous mail: on PREEMPT_RT, the backlog runs in the
+> > backlog_napi threads only for packets queued from another CPU. For a
+> > packet queued locally, ____napi_schedule() goes to use_local_napi, and
+> > the task that runs NET_RX on that CPU handles it.
+>
+> This is enqueued on a remote CPU due to RPS?
 
-commit ad0000a497fb5e44a4dc5979a88ca4387cd21dca
-Author: Roberto Sassu <roberto.sassu@huawei.com>
+Yes. enqueue_to_backlog() gets another CPU only from get_rps_cpu(), so
+only with RPS or RFS configured. napi_schedule_rps() then schedules the
+backlog of that CPU, and ____napi_schedule() wakes its backlog_napi
+thread. Without RPS or RFS, as in the reproducer, a packet always goes
+to the backlog of the local CPU, and the task that runs NET_RX there
+handles it.
 
-module: Introduce ksys_finit_module()
+> > With two interfaces, one of them for RT traffic only:
+[...]
+> The part that both use the same backlog device is probably subject to
+> delays.
 
-This commit adds ksys_finit_module() so in-kernel callers can load a
-module from an open struct file with kernel-space parameters.
+Yes, that is step 3: A's packet waits for B in the shared backlog, and
+the patch does not change that. Step 4 is the veth window again. It
+holds the packets that other CPUs send to the RT interface, which never
+went through that backlog.
 
-> diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
-> index 552d9710a0d57..c78eb2dcb6b7c 100644
-> --- a/include/linux/syscalls.h
-> +++ b/include/linux/syscalls.h
-> @@ -1270,6 +1270,16 @@ int ksys_ipc(unsigned int call, int first, unsigne=
-d long second,
->  int compat_ksys_ipc(u32 call, int first, int second,
->  	u32 third, u32 ptr, u32 fifth);
-> =20
-> +#ifdef CONFIG_MODULES
-> +int ksys_finit_module(struct file *f, const char *kargs, int flags);
-> +#else
-> +static inline int ksys_finit_module(struct file *f, const char *kargs,
-> +				    int flags)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +#endif
-> +
+> Correct. I probably mixed it up with something else.
 
-[Severity: Low]
-Should this helper use the ksys_* prefix and live in
-include/linux/syscalls.h?  Existing ksys_*() helpers keep the syscall's
-user-facing signature (int fd, __user pointers) and are shared with
-SYSCALL_DEFINE*(), whereas this takes a struct file * and kernel kargs.
+Thanks for checking. v2 is out, with preempt_disable_nested():
+https://lore.kernel.org/r/20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com
 
-Declaring it in include/linux/syscalls.h rather than a module header also
-leaves callers without the MODULE_INIT_* flags and relies on an indirect
-forward declaration of struct file.
-
-When CONFIG_MODULES is disabled, the stub returns -EOPNOTSUPP instead of
--ENOSYS like COND_SYSCALL(finit_module) and request_module(), diverging
-from the commit message claim that it behaves like finit_module().
-
-The new public API also lacks kernel-doc describing its context
-requirements (sleepable non-async process context), struct file
-expectations, NULL kargs handling, accepted flags, capability checks, and
-return values.
-
-> diff --git a/kernel/module/main.c b/kernel/module/main.c
-> index 34e0204ea37c1..9024d8e728ff8 100644
-> --- a/kernel/module/main.c
-> +++ b/kernel/module/main.c
-
-[ ... ]
-
-> @@ -3810,10 +3817,11 @@ static int init_module_from_file(struct file *f, =
-const char __user * uargs, int
->  		info.len =3D len;
->  	}
-> =20
-> -	return load_module(&info, uargs, flags);
-> +	return load_module(&info, uargs, kargs, flags);
->  }
-> =20
-> -static int idempotent_init_module(struct file *f, const char __user * ua=
-rgs, int flags)
-> +static int idempotent_init_module(struct file *f, const char __user *uar=
-gs,
-> +				  const char *kargs, int flags)
->  {
->  	struct idempotent idem;
-> =20
-> @@ -3822,7 +3830,7 @@ static int idempotent_init_module(struct file *f, c=
-onst char __user * uargs, int
-> =20
->  	/* Are we the winners of the race and get to do this? */
->  	if (!idempotent(&idem, file_inode(f))) {
-> -		int ret =3D init_module_from_file(f, uargs, flags);
-> +		int ret =3D init_module_from_file(f, uargs, kargs, flags);
->  		return idempotent_complete(&idem, ret);
->  	}
-> =20
-> @@ -3832,23 +3840,46 @@ static int idempotent_init_module(struct file *f,=
- const char __user * uargs, int
->  	return idempotent_wait_for_completion(&idem);
->  }
-
-[Severity: Medium]
-Can re-entering idempotent_init_module() via ksys_finit_module() on the
-same file inode self-deadlock the calling task?
-
-idempotent() hashes &idem solely by file_inode(f) without recording the
-owning task.  When userspace loads a parser module via finit_module() and
-an LSM hook inside kernel_read_file() triggers ksys_finit_module() on the
-same module file, the inner call matches the outer entry on its own stack:
-
-finit_module()
-  idempotent_init_module()
-    idempotent(&idem_outer, inode)     /* inserted into idem_hash */
-    init_module_from_file()
-      kernel_read_file()
-        security_kernel_read_file()
-          ...
-            ksys_finit_module()
-              idempotent_init_module()
-                idempotent(&idem_inner, inode)  /* matches idem_outer */
-                idempotent_wait_for_completion(&idem_inner)
-                  <-- waits forever for current to unwind
-    idempotent_complete(&idem_outer, ret)
-
-Because idempotent_complete() on the outer entry only runs after
-init_module_from_file() returns, the task blocks indefinitely in
-wait_for_completion_interruptible().  Tracking the owning task in
-struct idempotent would let idempotent() detect same-task recursion.
-
-[ ... ]
-
-> +int ksys_finit_module(struct file *f, const char *kargs, int flags)
-> +{
-> +	int err =3D finit_module_check(-1, NULL, kargs, flags);
-> +
-> +	if (err)
-> +		return err;
-> +
-> +	return idempotent_init_module(f, NULL, kargs ?: "", flags);
-> +}
-
-[Severity: Medium]
-Can calling ksys_finit_module() inside another audited syscall clobber
-current->audit_context and leak context->module.name?
-
-load_module() unconditionally calls audit_log_kern_module(), which sets
-context->module.name =3D kstrdup(...) and context->type =3D AUDIT_KERN_MODU=
-LE.
-In struct audit_context, module shares an anonymous union with execve,
-openat2, and mmap, discriminated only by context->type.
-
-When ksys_finit_module() runs during an audited execve() (for example from
-security_bprm_check()), exec_binprm() later calls audit_bprm() and
-overwrites context->type =3D AUDIT_EXECVE and context->execve.argc without
-freeing context->module.name.
-
-At syscall exit, audit_free_module() only frees context->module.name when
-context->type =3D=3D AUDIT_KERN_MODULE, permanently leaking the module name
-string and losing the AUDIT_KERN_MODULE record.  Calling it during
-openat2() or mmap() similarly clobbers the parent syscall's audit data.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
-39-1-roberto.sassu@huaweicloud.com?part=3D2
+Florent
