@@ -1,58 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.194
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669551;
-	b=NJfFapx0Gy7rwPkhygaJEh8vNBNOtPV13ITTQgAfvRXC+krkVmxcIdvKXsfscO5azx2d
-	 Cn5zQ82hBLZKyiLa686EN246oCjlJvyQbywiTv712aAziPA9hLiRxI6N8ARSndCCyoCan
-	 3UmhD51B7NJmXG+JKHzwBCIvOnj7O0SrOYssFixHdq6vYW1wIAJWWMRb1hSiQ3XobljNb
-	 WtDEQ1cuuX/WtRWitiO6emYrfdLzwaFtPXeJ4p/L4M2VxYWO/YmUN+xrYaN9Wf1tJt6EF
-	 QB82EsOt2x1pTrcZw2B96qBBJ31hblSS/TFVvKKXgw8q29oIJekyPPASQPyWCQUsS4A==
+	t=1796669967;
+	b=zAoAs5bxnU4xguBiO3cXnVwAjPZCJ35r1n9agIfmh9rULxZeIVKShqUkdhFz0UAKffs2
+	 1LiStvEBOEEs3H1IMYIezpab2xVFn2pFWjtc2/KPrnXQrcKXsqT5YeBITemZEstpG1A1n
+	 Uu4DZDfEWZBSO49O1fAEayJ1obqDLhw0Sc+U0xUf9GI6ECSUCAVjtl0ApxJAR6mxdkahL
+	 ShD/ajPh71825nRMqx8+YT09MKbSKTN13sugwHjHc0IlbakRgXkYqndUCpBFmeJzOidbG
+	 jijmqc4aNq0MkoELxo5Wjn/oT3aNRVu5T2+BLHXmDdkYVqbvP0bleTnzRw9x3BbWlnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669551;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=aZW3aX7zayM767fbO/DeFEg/rQR5YHNtKBMueJKlbug=;
-	b=E/lcPw+Wvy+HpOm/aHeA/K5d96BxBLn8LBkRUmydpQn97kVvG0RivvqduFjmkSocQ4m+
-	 thCBAdNRkh0+dzJhgxN3zfse8QZZuaXGuyYCSc9VvyOy7RKcT8xb9hVTYBsbSEbHIb+45
-	 4ml/iONNGySKdB7VhC12nG+EVDuhTjMMpTpzJ+cA+uTzq37ZA6ZpvasKQr9pAdegLRK8f
-	 GKramtvNp1Zt1NDNshgNrEA+n9C7PnZ9uOoJXK666x6JB6gc2nSG046o9LcQk7ZO2o0tZ
-	 VTjQnH9xA/35YIbLH7VQi90zh3S3/ZoagDNKORK7LbEq+1ahBXWm5SAPAF6rvKgE6fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669967;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=pXenAbCGGTrGNcGxtgapxdoAuhGFVgjiDeV6y0vPYRk=;
+	b=Vri5xo5hpT+jwLPDeeB2bi3Y799i3hW5BT8Bzu8W1SEizAuaqkNF6ebRVIc3kWq54yjF
+	 eS3X092wmZoa+9gYPAZEkyh8VS82WoYzqKjDwFsjAcya8E22/zJcbeXgpU4oVxB8Stpcr
+	 lWw7yT7Xi2h6SMdRHqbz3yiw59WA91Mwl/pTrbegEv9VrcpHdBacJjEFeW5HaGpi/j46+
+	 p3q0QnNYO+yY5qEx/fppKYaE0Q3NSC0o44J9KV8VjllfTj5Ea6I83wwV+6QzlL22MsO1m
+	 NXrnUfCe53JlJVgwLXp2E8VOT0L6nR2eZ9GZ495i+5tc1IvyKdvTr99YpgxnReElgCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipcWWJYP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SyG2cXpQ;
+	arc=none smtp.remote-ip=91.218.175.194
+Received: from mta0.migadu.com (out-194.mta0.migadu.com [91.218.175.194])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD1B606A32D;
-	Mon,  7 Dec 2026 18:52:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08399606A31D
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 18:59:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08399606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipcWWJYP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A84661F00936;
-	Mon,  7 Dec 2026 18:52:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796669550;
-	bh=aZW3aX7zayM767fbO/DeFEg/rQR5YHNtKBMueJKlbug=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ipcWWJYPL3/MBahmZ99+oPc1CZHDiPEnlNPgBig8T69vWpOeyg5CHGkbNY9EgJ6Ix
-	 leTZ834EG5VeJh2Yy4wzfBSKMJ3rkbRCHAeq7aqpdzOjcKRxERpZ9REAky4u6EV2fY
-	 oqCXiEUZ7yz0qivGc5sC+cP52/Rsdg+lfTMFE+pJpBjAHVtY47/lGzHd0/0wnyDDvL
-	 KEOO+SOPxeo8Q3EWZBouHBB+nJzjGbdzxMxKB8/p78hG8neC09Uym3QiJ98lmsOKHH
-	 XSmNEYriW4PJHFm4KXu83SdpgLcdmfV308+D2iV8ENmHUt9tSQSQygDkmDpxw4yHBo
-	 tuj9M8I8svpvA==
-Message-ID: <sashiko-outbox-254791@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 10/20] digest_cache: Parse tlv digest lists
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
-Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
- Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261207145329.405000-8-roberto.sassu@huaweicloud.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-8-roberto.sassu@huaweicloud.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 18:52:30 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SyG2cXpQ
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=lsarOdX5sHCZaB67WF/lfxhqO6A1jACRXBDXlGsCPao=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796669964; v=1; x=1797274764;
+ b=SyG2cXpQhW/H1RR8aOVvVW3S9PpKnC9ErdI4nDN8fS/kyazhYhJeOzEVoRG5QBlCWla3ItN1
+ +E3cs9rE/k0pswEcY2IUQGfFY9jeru4X8W48SDAgXCwnfDw+YrsrcArjTH1aZRLklRIWNdg/kD5
+ 8B2fzRDFPZ+PJQk0elEwWPcc=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9ecf40cba93e0af8;
+	Mon, 07 Dec 2026 18:59:24 +0000
+X-Mizu-Trace-ID: 9ecf40cba93e0af8
+X-Migadu-Flow: FLOW_OUT
+From: Yonghong Song <yonghong.song@linux.dev>
+To: bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	kernel-team@fb.com,
+	Yonghong Song <yonghong.song@linux.dev>
+Subject: [PATCH bpf-next v3 0/2] libbpf: Poison an ALU relocation whose value does not fit in the imm
+Date: Mon,  7 Dec 2026 10:59:12 -0800
+Message-ID: <20261207185912.26513-1-yonghong.song@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,189 +66,61 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] digest_cache: missing select CRYPTO_HASH_INFO for TLV parser
-- [Medium] digest_cache: missing duplicate check for
-  TLV_DIGEST_LIST_ENTRY_DIGEST
-- [Low] digest_cache: incomplete UAPI wire-format docs and unused
-  include
-- [Low] digest_cache: parse_digest_list_num_entries() lacks data_len
-  upper bound
---
+Clang now accepts the preserve_access_index attribute on an enum [1].
+Each reference to an enumerator of such an enum gets a
+BPF_CORE_ENUMVAL_VALUE relocation, and the relocated value is converted
+to the type of the enumerator, normally int. With the llvm change [2],
+clang loads the value of an enumerator of a type of at most 32 bits with
+a mov instead of a ld_imm64: ALU64 for int, which sign-extends the imm,
+and ALU for unsigned int, which zero-extends it. libbpf patches the imm
+with the low 32 bits of the target value without checking that it fits,
+so a target value out of range, e.g., 0x100000000 for an int enumerator,
+is silently truncated and the program uses a wrong value.
 
-commit def7ce6b880b4db0c4967811935fa17975419bfc
-Author: Roberto Sassu <roberto.sassu@huawei.com>
+Patch 1 poisons an ALU relocation whose target value does not fit in the
+imm, as is done for a missing enumerator, so the program is rejected
+only if the instruction is reachable. bpf_core_enum_value() and 64-bit
+enumerators keep the ld_imm64, which gets the 64-bit value as before.
 
-digest_cache: Parse tlv digest lists
+Patch 2 relocates the imm of a 32-bit and a 64-bit mov against
+enumerators in vmlinux BTF and checks which target values are patched
+and which are poisoned. It loads raw instructions, so it doesn't depend
+on the compiler.
 
-This commit adds a TLV digest list parser module for the Integrity Digest
-Cache, along with its Kconfig option and UAPI header defining the TLV
-field and digest type enums.
+  [1] https://github.com/llvm/llvm-project/pull/232498
+  [2] https://github.com/llvm/llvm-project/pull/246702
 
-> diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
-> index 61571afd99392..9fb9781a55eaf 100644
-> --- a/fs/digest_cache/Kconfig
-> +++ b/fs/digest_cache/Kconfig
-> @@ -39,3 +39,14 @@ config DIGEST_CACHE_HTABLE_DEPTH
->  	  A smaller number will increase the amount of hash table slots, and
->  	  make the search faster. A bigger number will decrease the number of
->  	  hash table slots, but make the search slower.
-> +
-> +config DIGEST_CACHE_TLV_PARSER
-> +	tristate "TLV digest list parser"
-> +	depends on INTEGRITY_DIGEST_CACHE
-> +	select TLV_PARSER
-> +	help
-> +	  Add support for parsing TLV-formatted (Type Length Value)
-> +	  digest list.
+Changelog:
+  v2 -> v3:
+    - v2: https://lore.kernel.org/bpf/20261206183026.35420-1-yonghong.song@linux.dev/
+    - Replace the tests of patches 2 and 3, which need a clang with [2],
+      with a raw instruction test in core_reloc_raw.c that works with any
+      compiler (Alexei).
+    - Explain in the log of patch 1 that for BTF before v6.0, the local
+      value decides whether 0xffffffff is -1 (Alexei).
+  v1 -> v2:
+    - v1: https://lore.kernel.org/bpf/20261126175602.1882988-1-yonghong.song@linux.dev/
+    - Instead of checking the target value against the type of the local
+      enumerator, which also rejected bpf_core_enum_value() users, let
+      clang load a 32-bit enum value with a mov [2] and check whether the
+      target value fits in the imm (Alexei).
+    - bpf_core_enum_value() is no longer affected, so drop the
+      bpf_core_read.h comment.
+    - Move the tests to a new test_core_reloc_enumval_pai.c with
+      preserve_access_index enums, and drop the ___byte_unpacked and
+      enum64val___err_sign cases.
 
-[Severity: Medium]
-Does DIGEST_CACHE_TLV_PARSER (or INTEGRITY_DIGEST_CACHE) need to select
-CRYPTO_HASH_INFO?
+Yonghong Song (2):
+  libbpf: Poison an ALU relocation whose value does not fit in the imm
+  selftests/bpf: Test enum value relocations of an ALU imm
 
-parse_digest_list_entry_digest() uses hash_digest_size and
-parse_digest_list_algo() uses hash_algo_name, both built only when
-CONFIG_CRYPTO_HASH_INFO is enabled.  Without another subsystem selecting
-it, the build fails with undefined references at link or modpost time.
+ tools/lib/bpf/relo_core.c                     | 19 ++++++++
+ .../selftests/bpf/prog_tests/core_reloc_raw.c | 43 +++++++++++++++++++
+ 2 files changed, 62 insertions(+)
 
-> diff --git a/fs/digest_cache/parsers/tlv.c b/fs/digest_cache/parsers/tlv.c
-> new file mode 100644
-> index 0000000000000..a871b2e9bff1f
-> --- /dev/null
-> +++ b/fs/digest_cache/parsers/tlv.c
+-- 
+2.53.1-Meta
 
-[ ... ]
-
-> +static int parse_digest_list_num_entries(struct tlv_callback_data *tlv_d=
-ata,
-> +					 enum tlv_digest_list_fields field,
-> +					 const u8 *field_data,
-> +					 u32 field_data_len)
-> +{
-> +	u32 num_entries;
-> +	int ret =3D 0;
-
-[ ... ]
-
-> +	num_entries =3D get_unaligned_be32(field_data);
-> +	if (!num_entries) {
-> +		pr_debug("Number of entries cannot be zero\n");
-> +		ret =3D -EBADMSG;
-> +		goto out;
-> +	}
-> +
-> +	tlv_data->exp_num_entries =3D num_entries;
-> +	tlv_data->exp_num_entries_parsed =3D true;
-> +out:
-> +	kleave(" =3D %d", ret);
-> +	return ret;
-> +}
-
-[Severity: Low]
-Should parse_digest_list_num_entries() bound num_entries against the
-remaining or total data_len?
-
-A tiny malformed list declaring UINT_MAX entries passes this check and
-causes parse_digest_list_entry() to allocate up to 65,536 hlist_head
-slots (512 KiB on 64-bit) in digest_cache_htable_init() before
-digest_list_parse_tlv() rejects it with -EBADMSG.
-
-Storing data_len in tlv_callback_data and rejecting num_entries larger
-than data_len / sizeof(struct tlv_entry) would avoid the wasted
-allocation.
-
-[ ... ]
-
-> +static int parse_digest_list_entry(struct tlv_callback_data *tlv_data,
-> +				   enum tlv_digest_list_fields field,
-> +				   const u8 *field_data, u32 field_data_len)
-> +{
-> +	int ret;
-> +
-> +	kenter(",%u,%u", field, field_data_len);
-> +
-> +	if (tlv_data->algo =3D=3D HASH_ALGO__LAST ||
-> +	    tlv_data->digest_type =3D=3D DIGEST_CACHE_TYPE__LAST) {
-> +		pr_debug("Digest algo/type not set\n");
-> +		ret =3D -EBADMSG;
-> +		goto out;
-> +	}
-> +
-> +	if (tlv_data->cur_num_entries =3D=3D 1) {
-> +		ret =3D digest_cache_htable_init(tlv_data->digest_cache,
-> +					       tlv_data->exp_num_entries,
-> +					       tlv_data->algo,
-> +					       tlv_data->digest_type);
-> +		if (ret < 0)
-> +			goto out;
-> +	}
-> +
-> +	ret =3D tlv_parse(digest_list_entry_callback, tlv_data, field_data,
-> +			field_data_len);
-> +out:
-> +	kleave(" =3D %d", ret);
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Can a single TLV_DIGEST_LIST_ENTRY contain multiple
-TLV_DIGEST_LIST_ENTRY_DIGEST fields (or none at all)?
-
-digest_cache_htable_init() sizes the hash table from exp_num_entries, but
-parse_digest_list_entry_digest() inserts every nested digest with no
-duplicate check.  A list declaring one entry with N digests packed inside
-gets a single-slot table, degrading lookups to O(N) linear scans.
-
-Tracking a per-entry digest-seen flag in tlv_callback_data would reject
-both duplicate and missing digests within an entry.
-
-> diff --git a/include/uapi/linux/tlv_digest_list.h b/include/uapi/linux/tl=
-v_digest_list.h
-> new file mode 100644
-> index 0000000000000..96ecf34f04053
-> --- /dev/null
-> +++ b/include/uapi/linux/tlv_digest_list.h
-
-[ ... ]
-
-> +#include <linux/types.h>
-> +
-> +/**
-> + * enum tlv_digest_list_fields - TLV digest list fields
-> + * @TLV_DIGEST_LIST_ALGO: Digest algorithm
-> + * @TLV_DIGEST_LIST_NUM_ENTRIES: Number of TLV_DIGEST_LIST_ENTRY records
-> + * @TLV_DIGEST_LIST_ENTRY: Digest list entry record
-> + * @TLV_DIGEST_LIST_DIGEST_TYPE: Type of digest
-> + * @TLV_DIGEST_LIST_FIELD__LAST: Last element
-> + *
-> + * Enumerates the digest list fields.
-> + */
-
-[ ... ]
-
-> +/**
-> + * enum tlv_digest_types - Digest types
-> + * @TLV_DIGEST_TYPE_CONTENT: Digest of the file content
-> + * @TLV_DIGEST_TYPE_FSVERITY: fsverity file digest
-> + * @TLV_DIGEST_TYPE__LAST: Last element
-> + *
-> + * Enumerates the type of digests (written as big endian in
-> + * TLV_DIGEST_LIST_DIGEST_TYPE).
-> + */
-
-[Severity: Low]
-Should this UAPI header document the exact wire widths and algorithm enum
-required by the parser?
-
-tlv.c enforces __be16 for TLV_DIGEST_LIST_ALGO (using enum hash_algo from
-linux/hash_info.h) and TLV_DIGEST_LIST_DIGEST_TYPE, and a non-zero __be32
-for TLV_DIGEST_LIST_NUM_ENTRIES.  Userspace tools reading only this
-header cannot tell the required widths and may emit rejected lists.
-
-Also, #include <linux/types.h> is unused here and can be dropped.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
-39-1-roberto.sassu@huaweicloud.com?part=3D10
