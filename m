@@ -1,88 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796622457;
-	b=MjMYXmvlww40bMYqhBtO6DcOeKtVImSHFqdqmlC0gKyZuRBHTacQLje495zmgT01ne1x
-	 sYW1MkTLH33ECWBmNToYcBYo5r5UuK+bLMlx9pW333Tt7WQqAgPDoURtTrGFseltwK4TZ
-	 Bti8KslaZWjF57s6u3IfvkjnU1Ni5d/u1WYhgKLV7ikoGOksH58wGX73NDYRPygV2FSjT
-	 cbC4DD0Mx++0MvmB6MDF5Z6qiLrGocYqjN91byb5o7ULwy9ncIameJr3RjrYz5hLAypq7
-	 5Pn16Pt6nn3whKBEkRGyatn/K4rNNp6qnxaFNsjamCYFNgd7uf0BTYHpmJdo2dYKDGA==
+	t=1796622571;
+	b=A8MmS0hrtmxonBkjfUoCDmkRsK7+rx+VCm+ra8LJYCzusE6VimeqHdd5F855pAGdG6Lt
+	 Ijm/TJOzg3kx0qIAA6fWsP68FDJ+PJuLe47wbbzjcaklCo8gYg7spLe7JyF0C1PlvVhBe
+	 PpuHfrVcfJIErnZoNik69uDTBsJmVgJqlcEUOhmzQL7n2OGhp8IkYKTVc98F29Sm0RgSb
+	 cfNoEBNePQxHDRcw+BabHIN5n6kNhuoQhCkJ/taY1q87bbvhkA5pLJDyGfdnq3aUNLpRt
+	 bq/256h/VZ3KzXYG9bJohTF6mbMkq0fEdZpxTdJKG8w7bqYcIlOYeSuudyQrvX9lr5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796622457;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=9K4TN3GPTfLWSLdaKOAxj5xJmYIvGFD3hv0VFGX9Jqw=;
-	b=AIPZCtzN2guWVWW/GsvVzQSB48JgwPK267v3N3hbxUmJrdVcPw7NBHBWeUOFM2dp6MYK
-	 2a8XsmcGNDU1vOShGU6nC/Y1jcF7D1JDpeOAXxMmVZnFXjI9X2qxrXLG7vFlneoYXPKTG
-	 O0Nmn4lRypI4u+3K7QgnR69EO34VRebEXfAXnC62UlBYi5/VXjLWrdLxCxD1kGg9tTtGd
-	 ac1zyiZpV5GTP8ZRVAdIYPKVUY/l6CksdFC8EtuCkYao96InfEPg5LyyTuUVixKni1t0/
-	 fw7HT1+LSjh6JGMKzWbAamw5wmxHSq+/HwSmBLbaa1G8RRLebWigaQEKSPRltoF778Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796622571;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=YZhuEiS2kHe3Qhnj6N7MlKgQyorAdOpzaYG2sbtcHVk=;
+	b=nUlnPz+hyMkMw8EvQT3guBneBJsT7dxxz2wpPjwemCnCzFDzvDV015FYuMd2wfHQWIbJ
+	 NdHDNPjgjRzNmCsTLTLO0cYagjyNNgxDHYXBgtTJ/4l2R+S2RQNbXbfAVzvBNFA0opYkz
+	 61p3e2dYlw418Hq909fg7x5MDsJ7Slr5ptE289K35pdaw5TIGg6oMVIJ07Gh85s5/RnM6
+	 1zIShdBVGHz7/0aufB6ebWo3dae1izXIdZGDbyTwYA1fc4B7zs6Q/J25Wt/PcbzQif2Oj
+	 zqZ9gTkcWOnptxAUpAjDHBvYFUkvVpBhT2SmVFzl+Mf42rMUp9lWkVn/HF9RqdgUsvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPbUgavi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BFEA606A31D;
-	Mon,  7 Dec 2026 05:47:37 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=V8wJsqdZ;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2BC4D606A31F;
+	Mon,  7 Dec 2026 05:49:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BC4D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPbUgavi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91F881F00936;
-	Mon,  7 Dec 2026 05:47:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796622457;
-	bh=9K4TN3GPTfLWSLdaKOAxj5xJmYIvGFD3hv0VFGX9Jqw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MPbUgavigvOI0Ww1hbUGE9SqLOAjRf/ohWcXMBqjbVBdwZYrdJmcp0J7dHDtd1R4M
-	 0yPxPp3eCUITYbyK0WHwLcCUDUYs6UnnpdQPBHMmiCTNwji6MTUFi3VD2VDAtGKzZe
-	 7kVIXwcRDOfU+73EOuAd6BekoGt3mA/6Bda03Sta2QGX7qdqce0h0pDEYvz65tpBmy
-	 5MspcoFkKYkDb+1DWu/Dz+dtqPTecCQCKuDWXla03PLmP4S78/06MJ4eg+G6snRBSa
-	 rfaanHVZua/NAG7av7/yWEzMwsVyExPX21XJ2HQvIxTJVWQmh2CYGr/4HE3+F0m/Rb
-	 kJrCwYk0t5mjA==
-Message-ID: <sashiko-outbox-253374@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 04/29] mount: Enforce mount_too_revealing() for
- foreign mntns
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-5-jarkko@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-5-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 05:47:34 +0000
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=V8wJsqdZ
+Received: by linux.microsoft.com (Postfix, from userid 1134)
+	id 29CCD20B7186; Sun,  6 Dec 2026 21:49:29 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 29CCD20B7186
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796622569;
+	bh=YZhuEiS2kHe3Qhnj6N7MlKgQyorAdOpzaYG2sbtcHVk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=V8wJsqdZpCd4swMbKQ+S78dd1dwxRGwRZYbGzIblUxZKyddRgCEEUwEZNyLxkxaMj
+	 kX7wAjcYgMEqLG5GeXuddba9U3NER3G5c1KchncWw1VKTlOnySElRKYeBBy+TT4XMJ
+	 BIfex5t081OIHSjB0EtuWIIHKnjlnt8W0FQ0555w=
+Date: Sun, 6 Dec 2026 21:49:29 -0800
+From: Shradha Gupta <shradhagupta@linux.microsoft.com>
+To: Jesper Dangaard Brouer <hawk@kernel.org>
+Cc: netdev@vger.kernel.org, linux-hyperv@vger.kernel.org,
+	bpf@vger.kernel.org, "K . Y . Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>
+Subject: Re: [PATCH net-next] net: mana: add XDP RX hash metadata
+Message-ID: <axZI6S6yBP8bgOGS@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+References: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
+ <58dfd816-19ab-4340-a8b1-646405b07609@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,57 +68,169 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <58dfd816-19ab-4340-a8b1-646405b07609@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mount: global mount_lock spinlock held across O(N)
-  mnt_already_visible() walk
---
+On Fri, Dec 04, 2026 at 11:47:35AM +0100, Jesper Dangaard Brouer wrote:
+> 
+> 
+> On 12/3/26 12:30, Shradha Gupta wrote:
+> > XDP programs attached to a MANA netdevice currently cannot access the
+> > receive RSS hash or its protocol type. They must either recompute the
+> > hash or operate without metadata that the hardware has already
+> > provided.
+> > 
+> > Expose the hardware RSS hash and type through xdp_metadata_ops so XDP
+> > programs can use the same receive-hash information as the skb path.
+> > Keep the hash value packet-local for coalesced receive completions, and
+> > decode the NDIS hash-type bitmask with protocol-specific L4 types
+> > taking precedence over L3-only types. Return -ENODATA when no
+> > recognized hash type is present.
+> > 
+> > Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
+> > Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
+> > ---
+> >   .../net/ethernet/microsoft/mana/mana_bpf.c    | 48 +++++++++++++++++++
+> >   drivers/net/ethernet/microsoft/mana/mana_en.c | 11 +++--
+> >   include/net/mana/mana.h                       |  7 +++
+> >   3 files changed, 63 insertions(+), 3 deletions(-)
+> > 
+> > diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+> > index 494267b30..5aec18b19 100644
+> > --- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+> > +++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+> > @@ -10,6 +10,54 @@
+> >   #include <net/mana/mana.h>
+> > +static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
+> > +{
+> > +	if (hash_type & NDIS_HASH_TCP_IPV4)
+> > +		return XDP_RSS_TYPE_L4_IPV4_TCP;
+> > +	if (hash_type & NDIS_HASH_UDP_IPV4)
+> > +		return XDP_RSS_TYPE_L4_IPV4_UDP;
+> > +	if (hash_type & NDIS_HASH_TCP_IPV6_EX)
+> > +		return XDP_RSS_TYPE_L4_IPV6_TCP_EX;
+> > +	if (hash_type & NDIS_HASH_UDP_IPV6_EX)
+> > +		return XDP_RSS_TYPE_L4_IPV6_UDP_EX;
+> > +	if (hash_type & NDIS_HASH_TCP_IPV6)
+> > +		return XDP_RSS_TYPE_L4_IPV6_TCP;
+> > +	if (hash_type & NDIS_HASH_UDP_IPV6)
+> > +		return XDP_RSS_TYPE_L4_IPV6_UDP;
+> > +	if (hash_type & NDIS_HASH_IPV4)
+> > +		return XDP_RSS_TYPE_L3_IPV4;
+> > +	if (hash_type & NDIS_HASH_IPV6)
+> > +		return XDP_RSS_TYPE_L3_IPV6;
+> > +	if (hash_type & NDIS_HASH_IPV6_EX)
+> > +		return XDP_RSS_TYPE_L3_IPV6_EX;
+> 
+> Why does NDIS_HASH_IPV6 take precedence over NDIS_HASH_IPV6_EX?
+> 
+> Especially when above NDIS_HASH_TCP_IPV6_EX takes precedence over
+> NDIS_HASH_TCP_IPV6.
+> 
+> Other drivers have a lookup table to avoid this kind of if-statements,
+> but I assume you have some good reason for not doing a lookup table(?)
+> 
+> --Jesper
+>
 
-commit ea9fd14cc74980a6aa15e987e194e8419384437b
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+Hi Jesper,
 
-mount: Enforce mount_too_revealing() for foreign mntns
+You are right, _EX type should take precedence.
+I will fix the ordering and send out a v2
 
-This commit enforces mount_too_revealing() checks when the caller lacks
-CAP_SYS_ADMIN in its current mount namespace, rejects chrooted callers in
-foreign mount namespaces, and takes mount_lock while inspecting mount
-flags in mnt_already_visible().
-
-> diff --git a/fs/namespace.c b/fs/namespace.c
-> index e762174ea2e13..8039935db8d85 100644
-> --- a/fs/namespace.c
-> +++ b/fs/namespace.c
-
-[ ... ]
-
-> @@ -6590,6 +6590,7 @@ static bool mnt_already_visible(struct mnt_namespac=
-e *ns,
->  		return false;
-> =20
->  	guard(namespace_shared)();
-> +	guard(mount_locked_reader)();
->  	hlist_for_each_entry(mnt, &ns->mnt_visible_mounts, mnt_ns_visible) {
->  		const struct super_block *sb_visible =3D mnt->mnt.mnt_sb;
->  		struct mount *child;
-
-[Severity: Medium]
-Does holding mount_locked_reader across the entire mnt_already_visible()
-walk introduce avoidable contention on the global mount_lock spinlock?
-
-mount_locked_reader acquires read_seqlock_excl(&mount_lock), taking the
-host-wide spinlock with preemption disabled across both the outer
-ns->mnt_visible_mounts loop and the inner mnt->mnt_mounts child walk.
-
-In a namespace with many procfs/sysfs or child mounts (up to
-sysctl_mount_max), this serializes concurrent userns mounts and contends
-with all system-wide mount_lock writers and exclusive readers.
-
-Since namespace_shared already keeps the mount lists and MNT_LOCKED
-stable, could mnt_already_visible() sample mnt->mnt.mnt_flags per
-matching mount with a lockless read_seqbegin()/read_seqretry() loop on
-mount_lock instead?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D4
+Thanks,
+Shradha.
+ 
+> > +
+> > +	return XDP_RSS_TYPE_NONE;
+> > +}
+> > +
+> > +static int mana_xdp_rx_hash(const struct xdp_md *ctx, u32 *hash,
+> > +			    enum xdp_rss_hash_type *rss_type)
+> > +{
+> > +	const struct mana_xdp_buff *mxdp = (const void *)ctx;
+> > +	enum xdp_rss_hash_type hash_type;
+> > +
+> > +	if (!(mxdp->xdp.rxq->dev->features & NETIF_F_RXHASH) ||
+> > +	    !mxdp->cqe->rx_hashtype)
+> > +		return -ENODATA;
+> > +
+> > +	hash_type = mana_xdp_rss_type(mxdp->cqe->rx_hashtype);
+> > +	if (hash_type == XDP_RSS_TYPE_NONE)
+> > +		return -ENODATA;
+> > +
+> > +	*hash = mxdp->pkt_hash;
+> > +	*rss_type = hash_type;
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +const struct xdp_metadata_ops mana_xdp_metadata_ops = {
+> > +	.xmo_rx_hash		= mana_xdp_rx_hash,
+> > +};
+> > +
+> >   void mana_xdp_tx(struct sk_buff *skb, struct net_device *ndev)
+> >   {
+> >   	u16 txq_idx = skb_get_queue_mapping(skb);
+> > diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> > index 95bf153c3..6bfc3cff1 100644
+> > --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> > +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> > @@ -2145,7 +2145,11 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+> >   	struct net_device *ndev = rxq->ndev;
+> >   	u16 rxq_idx = rxq->rxq_idx;
+> >   	struct napi_struct *napi;
+> > -	struct xdp_buff xdp = {};
+> > +	struct mana_xdp_buff mxdp = {
+> > +		.cqe = cqe,
+> > +		.pkt_hash = pkt_hash,
+> > +	};
+> > +	struct xdp_buff *xdp = &mxdp.xdp;
+> >   	struct sk_buff *skb;
+> >   	u32 act;
+> > @@ -2157,7 +2161,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+> >   		return;
+> >   	}
+> > -	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, from_pool, pkt_len);
+> > +	act = mana_run_xdp(ndev, rxq, xdp, buf_va, from_pool, pkt_len);
+> >   	if (act == XDP_REDIRECT && !rxq->xdp_rc)
+> >   		return;
+> > @@ -2165,7 +2169,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+> >   	if (act != XDP_PASS && act != XDP_TX)
+> >   		goto drop_xdp;
+> > -	skb = mana_build_skb(rxq, buf_va, pkt_len, &xdp);
+> > +	skb = mana_build_skb(rxq, buf_va, pkt_len, xdp);
+> >   	if (!skb)
+> >   		goto drop;
+> > @@ -3968,6 +3972,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
+> >   	ndev->netdev_ops = &mana_devops;
+> >   	ndev->ethtool_ops = &mana_ethtool_ops;
+> > +	ndev->xdp_metadata_ops = &mana_xdp_metadata_ops;
+> >   	ndev->mtu = ETH_DATA_LEN;
+> >   	ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
+> >   	ndev->min_mtu = ETH_MIN_MTU;
+> > diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
+> > index 84afc4199..1085266e3 100644
+> > --- a/include/net/mana/mana.h
+> > +++ b/include/net/mana/mana.h
+> > @@ -297,6 +297,12 @@ struct mana_rxcomp_oob {
+> >   	u32 rx_wqe_offset;
+> >   }; /* HW DATA */
+> > +struct mana_xdp_buff {
+> > +	struct xdp_buff xdp;
+> > +	const struct mana_rxcomp_oob *cqe;
+> > +	u32 pkt_hash;
+> > +};
+> > +
+> >   struct mana_tx_comp_oob {
+> >   	struct mana_cqe_header cqe_hdr;
+> > @@ -717,6 +723,7 @@ void mana_pre_dealloc_rxbufs(struct mana_port_context *apc);
+> >   void mana_unmap_skb(struct sk_buff *skb, struct mana_port_context *apc);
+> >   extern const struct ethtool_ops mana_ethtool_ops;
+> > +extern const struct xdp_metadata_ops mana_xdp_metadata_ops;
+> >   extern struct dentry *mana_debugfs_root;
+> >   /* A CQ can be created not associated with any EQ */
+> > 
+> > base-commit: ed3135d0881a926de56a7f490dea3d51698ba118
