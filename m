@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796681946;
-	b=lUps4ZHvRhTNQjGykARsCLWk365zlQNOH9o6aJsVLYYOkMmU8fFouoDQw9uasz9ejZV+
-	 MKW3IJqjS5g++Tci4sfqXcojrmTzpmGtEH1QeFUyaBMKpBlBeS56NIjimst4F0HuD8Hpu
-	 rxUjpdZrt/okECzU8WHUwyi+X0iaI0hyUpI9WqNhXopScoNIE3VRWhToBtBjuYSADJPcY
-	 9gcB0sXxL2gCb3ZOMBggV+Agbsd8MRbipNoCfLDAD8uIeOnURIGFRqZ7NhmvKmSm2GRQa
-	 Zmt05Zw040mZ8EibS1nz4nuqHnYBN9udHeIGHZ8/PrTbdp9r8qcqR7hhD4+S+EF9tzg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681946;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=aUeT8uY5VEcmsw5Lo0gjOzyu3z0zo+g3bURiZaVoRUY=;
-	b=VQa5DBt6qkBoaPbDr1dj4IezYnzEcAJ60Tubd9OxSYOb4Pzms/tx3cRzxIMl7OUgYLHo
-	 Lzoa7i5A1m8ZvaWjEX9EGEvduUrpWDzS8hoe1ZWQqDiPhP97cwBrTyaZQ1DtQxV5gyGD+
-	 zrYG/fM5dDHfjX9SZT0KQX8tKfL7W3UaQASJTQ/8rR24y+o4kRxGJPykO+KjNRflPa512
-	 Ifj5W1kYAxRLAD7xcVKSL81j+z+2RprS3MJGICp6Hj6mX4yoVu8c7NBXiBnz056nCsRUw
-	 Xv/pNf5V64hkdG4fVCeH4gDX254s8ZpxSvpa+D8yA3OpGfP2ZNNpnvyrCLctylzcnPg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=epYgZ6Ao;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.12
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010012.outbound.protection.outlook.com [52.101.61.12])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796682082;
+	b=CNnrxfzAiS/3hERNm4k69iIqEH8o7BxWYcVLJnq1Ju62IYM00wuXvCmWUepEP5gTjzw9
+	 H2KLGFWmpUpDrPC6IX/meejPc2JpNiARhM002U4vNtbKWIC9Hq/XVh0k9aG7mt7A5vHww
+	 6GkIRYWCt3hTeYMBZDMfAXEMqkCB1JPXAz/U8BCHLTMg+GDu+mvjw+8ggjAKVLjZUAZO/
+	 VoxBNdm1nATdJkx/RHyAMafI17CkDNEr3wiULidg9HkyQe0U1OwrC/zxzvtFgbrzoWVMa
+	 oVFyid7v7+7lNbRivO6H82zuf3DyMXIRULPloe8py0PcHS+izVUVvXzKxd8JOufo6EQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682082;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=+SOknLKzT7B4K94y0I+GKH7Pr99dpqgGb9xsHbmrbk4=;
+	b=PL1jFvVG/H/vqTak4UJVyY/qmPSlA74i4AWARjjwE+fq7eZ8Ndchk6QTWY47fkvm/9ra
+	 4QIIfgX5XWyep2xovsV6CyTv6Kf9ggV6eenxUxN5MoEF7Xq+TuuRTA00O5bVFE0k8A+v9
+	 GYYlwh997jQmmL4eH0JUWsuGI4nLw3DQjMa98G6uzuKYOlZqrWxWG8hFZbhbgffIghN0T
+	 RZYuJCVPRGjrGO+/SD1bM8qs6yDmwm/LtUxbj4btp1kUaCzJw7Hv/yTEerCoZIMQVdIgK
+	 zKbJC7/nN/iiin+SDqoB6CocR/UJtNMWEdF2iaQuVNT8sTy3w57u0mcP4MIhXJGSKDg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TWU9gT4U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CC0E606A338;
-	Mon,  7 Dec 2026 22:19:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CC0E606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01740606A336
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 22:21:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=epYgZ6Ao
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YipnpYK3uT8jjeYBh1BJR6RapiJjeJ36e+Jm9LTcEQ0v4rIjV/KmtF/dzXTSN896lcYJpsKjDrk1ScUSxJpWaH0kY9NIG0yepnxwgnAYSwgTw8PcrSQpI3MUWLQ5oVwwQ3f3QAcU9YUVOGXuAr+FqWNwCSgedwHcGCP22HO0q6VUZ5766+4vDLzNWLRLDsRpyE8ZVob731BgWstL9318Ol0CyvYcZZY4VuRTD4uZp52leLzw1osJqDaeImCADfqBww2IP355tEEzCx8+p/1GbbATzAziC/wCNuQLfpMb+JuOe7jDULcjmwIBFcj3luECS1l/GcCPQsL3b07JUEQkDA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aUeT8uY5VEcmsw5Lo0gjOzyu3z0zo+g3bURiZaVoRUY=;
- b=NxDTpzvgzOSdU8z/6eZmulrvNaCC7IVhy7Z2IPH7ga2rfQgIhUXSW4NYjkmKhlWckoQ1iJLdWKgEW4HzKvFuCDhtmKYWBeyk5Lpi3Cs7rNqzyZ1IIlBSJm7l6vLTwNzwgSj5cKbgxdPC3LCBUTgUzlWTnX2R5r6ndfHXN8wrLhGxgOzEBydN50WTh2d0qUICr+H3Mvj0FiumiSktLONPjKGPy/7TnUFJLlA4VKlIwhvLGUEM9Fsq3zUc/ZkadZHo/+00gJ9KbzwAsOiN3aZLa1jhBgG3s1ZgWPkQwK3sfVWHCth5ofFgDJolrCQ0KawvyDDKYnxN+2xEBi9mjJ2wCQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aUeT8uY5VEcmsw5Lo0gjOzyu3z0zo+g3bURiZaVoRUY=;
- b=epYgZ6AorpEVa4+CpGcu+VRkkZWHbM1YQilnMurPNbZ4mfzBJh2HtUq9ej7siPKqiILVK7X0CAmsZG3K56QlIDzZswJ6MhKum+05LTQkKZB3JlruU6rxZBoFsjjrqv7jd14blsxw8xsuuc4Hmi9lxGCptChINEnNutzqcXx7a+w=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from LV8SPRMB0063.namprd12.prod.outlook.com (2603:10b6:408:242::10)
- by IA0PPF7D094C5BF.namprd12.prod.outlook.com (2603:10b6:20f:fc04::bd4) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 7 Dec
- 2026 22:19:01 +0000
-Received: from LV8SPRMB0063.namprd12.prod.outlook.com
- ([fe80::6cb:fff:7dc4:2fc0]) by LV8SPRMB0063.namprd12.prod.outlook.com
- ([fe80::6cb:fff:7dc4:2fc0%4]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
- 22:19:01 +0000
-Message-ID: <7288e39e-e389-49af-bc16-e96905e2a368@amd.com>
-Date: Mon, 7 Dec 2026 17:18:59 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/7] drm/amdkfd: fix exit races in kfd_create_process()
-To: Chris Mason <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com,
- ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
- bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
- peterz@infradead.org, mingo@redhat.com, kees@kernel.org, tj@kernel.org,
- bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com,
- yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- jason.wessel@windriver.com, danielt@kernel.org, dianders@chromium.org,
- kgdb-bugreport@lists.sourceforge.net, sched-ext@lists.linux.dev,
- linux-mm@kvack.org
-References: <20261207195925.14861-1-mason@kernel.org>
- <20261207195925.14861-5-mason@kernel.org>
-Content-Language: en-US
-From: "Kuehling, Felix" <felix.kuehling@amd.com>
-In-Reply-To: <20261207195925.14861-5-mason@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YT3PR01CA0025.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:86::29) To LV8SPRMB0063.namprd12.prod.outlook.com
- (2603:10b6:408:242::10)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TWU9gT4U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7331F00A17;
+	Mon,  7 Dec 2026 22:21:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796682081;
+	bh=+SOknLKzT7B4K94y0I+GKH7Pr99dpqgGb9xsHbmrbk4=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=TWU9gT4UXPRY0qONu1itA/EDEQJlxob/ncVonDT6YIVm3EuvFmlB0MxwogfVlaAdv
+	 7bgjQKOec1UsxEdY/d8myDDjC3SxXjqQou+lg3N7ueaBOrp9ZR23uszuCHn9d2jZL0
+	 om9fZxauPBhIjEFDCaYKqqttNOdyJPh7SxCaJWMNgbGJg4HbQGfbjLlAsv+JQOPgnp
+	 jjcBUouf68uWBsUWyZSbUog3YJT5RNoOcnEyMweCcCz2uIwUhK/tc1iJ34eGm6FVw3
+	 k8WGcGkniZqHtdeAx/y45MhPrn28E89IQHXfu3tcJ2HFyxwUahKokjbQo0DfKLbUhC
+	 Aj+xa/kJbaoBw==
+Message-ID: <sashiko-outbox-255270@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf v2] bpf: Restore transport_header from csum_start
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Chris Mason" <mason@kernel.org>, bpf@vger.kernel.org
+In-Reply-To: <20261207213431.15950-1-mason@kernel.org>
+References: <20261207213431.15950-1-mason@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 22:21:21 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,218 +57,135 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|IA0PPF7D094C5BF:EE_
-X-MS-Office365-Filtering-Correlation-Id: 582988b3-d889-42ca-13cd-08df54b0188a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|4143699003|5023799004|6133799003|261009223027099003|22082099003|18002099003|10067099003|261021121427099003|56012099006|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info:
-	4ZPhqISi2gBUiRpQGTKrGi1PfCKuksa6D7mnk3DOIHrFlv8sEdSD+3751w18yqYom4xp5m6GN+7KRsAEUWwSLau7pzrsaPAzS/HaOe+4KOM14xTl97N3/M6O4WndvP5OJobKr+jwQmrC6tZDO0kXi8kF4O0r79d/7jrvw7qlfUWvWW8vjYdjlX3Xnt2Sz1Q+FL07VGw9GLvyzWuAfXPYDMB84ZZZcPJs9gCH6YWxFdrkL53lwdDGItq8uQdSKmRSEMOedhmqDe9m210VnaR96sG51Em9iGa65uSnjwdQBxj124ue9fnvFcRTiaHuUH1Qqim7lEgXFeWI9a70MFyyxD3FnYWcXMFMb0LUlN5JeB0nQCDeu4BW7dKyOw3DveDT6ZdBY2pVHbrCDSvj/Vl65e9AKnIhGXHgbOTatdPiNiGvFR83yBn/RDw5XG17pIQ8giRSi+AETv4uCRBy2xn50iGRy88HYoTJDwLybWyy7pnFIAZ7TkQ2b7FTYmoZf+tE2Z5Q3/0OQygDX+yRDo9wbvqy5dWD1N+MUcMvHerouSPaPLF7oIda0K02torSRN78G/b6AF2jNV/noHoipfS6XylCBQlfsPg1W57/b3Gblw/dUW3fys3nbo4eJYZ1KE6HhHNv1DQyn5/Fb+odli7TU1Y++QOLRUKTlSNKM6t1sxA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8SPRMB0063.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(5023799004)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(261021121427099003)(56012099006)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TlFPdUxTR1VobW9JY0oyQmh0Yno1VWY0UUN3YWRBRnJabHJHL0dFWUxzeWd3?=
- =?utf-8?B?VjlWeC9ENWs5anVId1R2U0d1ajM3RXd3cThXeEI4UzVyc0s0bVcvN3JsaHgx?=
- =?utf-8?B?ek04U0premMvU3lvN0pDYjJDK2x2bU1ybkw2TE1DYlJTR2pVSC9jek02TmRt?=
- =?utf-8?B?Rmwxbmtua1QwdVFoNXl6bmZraE9MN0F3a09ZRzVpcWtUWmdRNFJIRU5aYkFi?=
- =?utf-8?B?YmlMaUpVSGZFM2ZPc2V2TnJ2WFdFUGNoMHFLNWVzYUJVY0U2aTA1aVJ1Mlpk?=
- =?utf-8?B?SUZyOEh2VWRtY0pvaTBmaCsrRjlwMG9NNnkzeTIwK09uZWtIaXdvVWswVSth?=
- =?utf-8?B?VFVkeXZ5MTlmclJGL21iaGRMeGEvRXlxVXJWMlNYc2gvL1JGSWozc3I3b3ll?=
- =?utf-8?B?QUhwS0F2T1ZNMFNTUFF6YXhDVlZIQ1ZGZzVmdGdEL2tpcmhTRDlNakpNandi?=
- =?utf-8?B?UWM0cEdBdVRLWWlSMjFwdDNPNDhSVndzNWplTHJWSXVHS1VDV0FneStQVmFq?=
- =?utf-8?B?WHJndFVLNUVVa1FxVHhydUlsOUc5UFUxaU4weFNoU2kxZGI4ck9nZE5TMWtQ?=
- =?utf-8?B?WEdFblJxNVQ0aGluc0wxc1FTb0xxZmczanlvS1V5cHhXaFFxY0NlTjNpcmpP?=
- =?utf-8?B?U3Y2cnMwVXpkUzVncERXd0wyY0dsNi9xZURIdWdVT3FDNFEvNnhXUkFaa1Rp?=
- =?utf-8?B?L3Y4bWU0V3J6S3IyVldtMW9xcW1ENVByZTRVT3FTQ1htamVFRDRma0MzdVVo?=
- =?utf-8?B?V1NVdjJSb0RVbE1lRndEd0xmSXhRZFlzOVdlZFcyS000TGdTc3cwdHl0VjJz?=
- =?utf-8?B?ZEpqS0hmQjJ1aVVoeTNGVm5EZjFPZUVod3JpQmZ1azlLUmZsK2l0Y0JRRFNQ?=
- =?utf-8?B?ZkRFNmozdDJURDV1cDNUZUZHN1NSMTZFY2VvMHlyM21TbHBIeEkwNVgxakdP?=
- =?utf-8?B?eXZFdFlhZTcvNFRGVWx6WTIyb2Zvc2xXeW43Yis2elFOTUVrbUlTbk9pQVhM?=
- =?utf-8?B?NXBLaUVlbjRHSVhROCtwR3ErQ0NaeENZZHgxVHJ5c2lDRTZhSFhCOUlGSnQ0?=
- =?utf-8?B?ZlpwM0NrOWJyZzFXKy8rMlZab09LenZrSXYrSnV0UGRIeVVDU1JWTkVGTDBX?=
- =?utf-8?B?Vk01MVozeVU3UVVZTDFVNXpBZ0c1c3E2VHY1ZHN4UzFwcFlJSFNEVWNKN213?=
- =?utf-8?B?ckhkQ1hnak85QXJycm9UMGV3QkRaS1RPRFVmYXZpTS9zOUJ1d1VGczU0NHVZ?=
- =?utf-8?B?ZW1BTWpUMkJlcFVqeGxJY0VaL1crTWIvYk1ZZ0tkcDlrVnQzdlBHYVFSK3FX?=
- =?utf-8?B?aFhFdVNVelhDRGJidmYyNDk3amZscjBleCs5MHAwNG94R2VyU1dVQjUvWFYy?=
- =?utf-8?B?WjVqYlZUSjVpNE55YUFDY3N3Nyt5QklMN1VGSHRnTllmOWVMYmFjUHU0V1pp?=
- =?utf-8?B?S1czT3d1YUlXcTFxaHlyMVRTZEVPNG04VGZGWHFGQS9iR3pFZkhPdWFuYnFn?=
- =?utf-8?B?OTB0Kzg1TE9MNUVQL05wNTVwVzQ1MGxOL01kTlpZWWdtZ0VSc3phOWs4T3NZ?=
- =?utf-8?B?L0ZxVWVpR3Ewc3JuOHlIZkFHcGl4bWI5WXEwNjJqVTBPbGdnd2VJTU9NRUtt?=
- =?utf-8?B?SmZsakFuN05vU05ha3RlUk9UaktXRDFHL1ZRVjlsWFdBeDdPKzdsL3FxNWJ5?=
- =?utf-8?B?VzVjL3k0b21DUHFQWERvakR4TDBlZWJZWis5amQ2TVdrMmg0dEFXWmVOeEtQ?=
- =?utf-8?B?TzdURjF2SEpYRlJONCtYclJQRUJvR2xJWG0rM3lsbFRyZ0FUaUVQOWt6aGZS?=
- =?utf-8?B?eU5xNDRUcEpiaVVDM3hYZWxjR1h5MFNaTnZSMmE4NU9mZENDYzFzdkZjL3dx?=
- =?utf-8?B?aU9VbXZsQUhYTlhVZEN4R0tFa0dUYkdSaTZjYmFCNFAwV3hCeU9KRXpDZ0xJ?=
- =?utf-8?B?eUVKYU9SSW9ZYzc4bHNHSDVZL0paY2YvZGhuTDlpUkhLWmlFYlAyRFlFQ3hL?=
- =?utf-8?B?bHZIWGJNK3BnamJpY0E5UkduR2NodE93ZGZMUENOKzVqaUY1WlVTMEVWamZy?=
- =?utf-8?B?QklFd2hhbVJXd1JsdDlGR0Q4ZTVoVkJ4Vk85alhLaVFMbUN5YlBVVzd0aU1i?=
- =?utf-8?B?RHRQM3loa1MvN0tCRlRUNUc3SDB5OVd4b29kRVZOSkNoV3hTd0xmcVYxTCsx?=
- =?utf-8?B?bENJL3ZXWkV5Q09WTk5nV2J4d0hlcVB2dVlBTnM0MjRlSmhGZUFhQXA3dXp2?=
- =?utf-8?B?YlgxM0Nneit0VGZ1UGliZEpSNWswU3lQYmZCTFlBalVYSENtaXZBdlZBMlFp?=
- =?utf-8?Q?l0bCp8qy+HNrTJO4g5?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 582988b3-d889-42ca-13cd-08df54b0188a
-X-MS-Exchange-CrossTenant-AuthSource: LV8SPRMB0063.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 22:19:01.4572
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5tB0nBHEy11r4JMVEoGZl4dTrYRSH9U6btUTDVExn2wklN8gk47qPNCcVtuEOTb/vz7/QfLv8iMBbv2JCQeChw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PPF7D094C5BF
 
-On 2026-12-07 16:46, Chris Mason wrote:
-> KFD_IOC_DBG_TRAP_ENABLE causes a use-after-free or an oops if the
-> debugged process exits at the same time.
->
-> create_process() takes a reference on the debugged thread's group
-> leader. But nothing keeps the leader once that thread has been reaped,
-> so it may already have been freed. kfd_create_process() also reads the
-> thread's mm several times, although an exiting thread sets it to NULL.
->
-> The fix used here is to read the leader and the mm only once, and to
-> take a reference before they can go away.
->
-> Fixes: 0ab2d7532b05 ("drm/amdkfd: prepare per-process debug enable and disable")
-> Signed-off-by: Chris Mason <mason@kernel.org>
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] bpf: bpf_skb_net_hdr_push() csum_start heuristic corrupts
+  transport_header
+- [Medium] bpf: bpf_skb_net_hdr_push() breaks encapsulated skb transport
+  headers
+- [Medium] bpf: bpf_skb_net_hdr_push() misses restore when pop clears
+  CHECKSUM_PARTIAL
+- [Low] bpf: commit message misstates tunnel handling and omits known
+  regressions
+- [Low] bpf: missing skb_transport_header_was_set() check in
+  bpf_skb_net_hdr_push()
+--
 
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+commit 9269e5d1b1456546044430add61f7092f8c7657c
+Author: Chris Mason <mason@kernel.org>
 
-Thank you!
+bpf: Restore transport_header from csum_start
 
+This commit restores skb->transport_header from skb->csum_start in
+bpf_skb_net_hdr_push() when a prior bpf_skb_net_hdr_pop() appears to
+have removed part of the transport header on a CHECKSUM_PARTIAL skb.
 
-> ---
->   drivers/gpu/drm/amd/amdkfd/kfd_chardev.c |  2 +-
->   drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |  3 ++-
->   drivers/gpu/drm/amd/amdkfd/kfd_process.c | 33 +++++++++++++++---------
->   3 files changed, 24 insertions(+), 14 deletions(-)
->
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-> index 3984b2c3bf45d..a46a4e498ac51 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-> @@ -3363,7 +3363,7 @@ static int kfd_ioctl_create_process(struct file *filep, struct kfd_process *p, v
->   		return -EINVAL;
->   	}
->   
-> -	process = create_process(current, false);
-> +	process = create_process(current, current->mm, false);
->   	if (IS_ERR(process)) {
->   		mutex_unlock(&kfd_processes_mutex);
->   		return PTR_ERR(process);
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-> index 70d67f9d8cd75..e70d47ec8617d 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-> @@ -1113,7 +1113,8 @@ struct amdkfd_ioctl_desc {
->   };
->   bool kfd_dev_is_large_bar(struct kfd_node *dev);
->   
-> -struct kfd_process *create_process(const struct task_struct *thread, bool primary);
-> +struct kfd_process *create_process(const struct task_struct *thread,
-> +				   struct mm_struct *mm, bool primary);
->   int kfd_process_create_wq(void);
->   void kfd_process_destroy_wq(void);
->   void kfd_cleanup_processes(void);
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-> index 336c66d9c5a73..6d35dd7db4c6f 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-> @@ -66,8 +66,6 @@ static struct workqueue_struct *kfd_process_wq;
->    */
->   static struct workqueue_struct *kfd_restore_wq;
->   
-> -static struct kfd_process *find_process(const struct task_struct *thread,
-> -					bool ref);
->   static void kfd_process_ref_release(struct kref *ref);
->   
->   static void evict_process_worker(struct work_struct *work);
-> @@ -966,9 +964,11 @@ static void kfd_process_free_id(struct kfd_process *process)
->   struct kfd_process *kfd_create_process(struct task_struct *thread)
->   {
->   	struct kfd_process *process;
-> +	struct mm_struct *mm;
->   	int ret;
->   
-> -	if (!(thread->mm && mmget_not_zero(thread->mm)))
-> +	mm = get_task_mm(thread);
-> +	if (!mm)
->   		return ERR_PTR(-EINVAL);
->   
->   	/* If the process just called exec(3), it is possible that the
-> @@ -999,13 +999,13 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
->   	}
->   
->   	/* A prior open of /dev/kfd could have already created the process.
-> -	 * find_process will increase process kref in this case
-> +	 * kfd_lookup_process_by_mm will increase process kref in this case
->   	 */
-> -	process = find_process(thread, true);
-> +	process = kfd_lookup_process_by_mm(mm);
->   	if (process) {
->   		pr_debug("Process already found\n");
->   	} else {
-> -		process = create_process(thread, true);
-> +		process = create_process(thread, mm, true);
->   		if (IS_ERR(process))
->   			goto out;
->   
-> @@ -1025,7 +1025,7 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
->   	}
->   out:
->   	mutex_unlock(&kfd_processes_mutex);
-> -	mmput(thread->mm);
-> +	mmput(mm);
->   
->   	return process;
->   }
-> @@ -1680,7 +1680,8 @@ void kfd_process_set_trap_debug_flag(struct qcm_process_device *qpd,
->    * On return the kfd_process is fully operational and will be freed when the
->    * mm is released
->    */
-> -struct kfd_process *create_process(const struct task_struct *thread, bool primary)
-> +struct kfd_process *create_process(const struct task_struct *thread,
-> +				   struct mm_struct *mm, bool primary)
->   {
->   	struct kfd_process *process;
->   	struct mmu_notifier *mn;
-> @@ -1692,13 +1693,20 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
->   
->   	kref_init(&process->ref);
->   	mutex_init(&process->mutex);
-> -	process->mm = thread->mm;
-> -	process->lead_thread = thread->group_leader;
-> +	process->mm = mm;
->   	/*
->   	 * Take the reference on the lead thread before the process can be
->   	 * released through kfd_process_wq_release(), which drops it again.
-> +	 * A process that's being debugged can exit meanwhile.
->   	 */
-> -	get_task_struct(process->lead_thread);
-> +	rcu_read_lock();
-> +	if (pid_alive(thread))
-> +		process->lead_thread = get_task_struct(READ_ONCE(thread->group_leader));
-> +	rcu_read_unlock();
-> +	if (!process->lead_thread) {
-> +		err = -ESRCH;
-> +		goto err_lead_thread;
-> +	}
->   	process->n_pdds = 0;
->   	process->queues_paused = false;
->   
-> @@ -1816,8 +1824,9 @@ err_init_apertures:
->   err_process_pqm_init:
->   	kfd_event_free_process(process);
->   err_event_init:
-> -	mutex_destroy(&process->mutex);
->   	put_task_struct(process->lead_thread);
-> +err_lead_thread:
-> +	mutex_destroy(&process->mutex);
->   	kfree(process);
->   err_alloc_process:
->   	return ERR_PTR(err);
+> Packets that aren't CHECKSUM_PARTIAL have no csum_start, so they stay as
+> they are. So do tunnel packets.
+
+[Severity: Low]
+Does the commit message accurately describe tunnel handling?  Because
+trans_removed in bpf_skb_net_hdr_push() does not check
+!skb->encapsulation, encapsulated CHECKSUM_PARTIAL packets still enter
+the trans_removed branch and have their outer transport_header modified.
+
+Also, the two regressions noted below the --- separator (permanent TCP
+option removal followed by growing behind the IP header, and restoring an
+IP header before calling bpf_skb_change_tail()) will be stripped by
+git am rather than recorded in the commit message.
+
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index 4e1e1b71049cd..a921ada402ef7 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+
+[ ... ]
+
+> @@ -3422,6 +3422,10 @@ static bool bpf_skb_trans_hdr_moves(const struct s=
+k_buff *skb, u32 off)
+>  static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
+>  {
+>  	bool trans_moves =3D bpf_skb_trans_hdr_moves(skb, off);
+> +	/* bpf_skb_net_hdr_pop() leaves a removed transport header at @off. */
+> +	bool trans_removed =3D skb->ip_summed =3D=3D CHECKSUM_PARTIAL &&
+> +			     skb->transport_header =3D=3D skb_headroom(skb) + off &&
+> +			     skb->transport_header >=3D skb->csum_start;
+>  	int ret;
+
+[Severity: Medium]
+Can trans_removed overwrite outer skb->transport_header on encapsulated
+packets?
+
+Without a !skb->encapsulation check, popping across outer UDP into inner
+TCP and pushing the bytes back sets outer transport_header to inner
+csum_start while leaving skb->inner_transport_header shifted, causing
+qdisc_pkt_len_segs_init() to drop the GSO packet.
+
+Similarly, when bpf_skb_net_grow() encapsulates a shrunk TCP GSO packet,
+it snapshots inner_trans before bpf_skb_net_hdr_push() runs, leaving
+skb->inner_transport_header shifted past the inner TCP header.
+
+[Severity: Medium]
+Will this miss restoring transport_header when bpf_skb_generic_pop()
+clears CHECKSUM_PARTIAL on a TCP-only shrink?
+
+bpf_skb_generic_pop() calls __skb_pull(skb, len) before
+skb_postpull_rcsum(), which downgrades CHECKSUM_PARTIAL to CHECKSUM_NONE
+whenever len exceeds the original csum_start offset.
+
+On an L3 IPv4 device (mac_len =3D=3D 0, off =3D=3D 20), removing 24-32 byte=
+s of a
+TCP header with timestamps via BPF_ADJ_ROOM_NET clears CHECKSUM_PARTIAL.
+When those bytes are pushed back, trans_removed is false, transport_header
+stays shifted, and qdisc_pkt_len_segs_init() drops the GSO packet.
+
+[Severity: Low]
+Should trans_removed also check skb_transport_header_was_set(skb), like
+bpf_skb_trans_hdr_moves() and bpf_skb_net_hdr_pop() do?
+
+If a CHECKSUM_PARTIAL skb has transport_header unset to (u16)~0U (e.g.,
+from gro_cells_receive() under CONFIG_DEBUG_NET) and skb_headroom(skb) +
+off hits 65535, trans_removed matches the sentinel and sets
+transport_header into newly zeroed bytes, causing GSO drops on redirect.
+
+[ ... ]
+
+> @@ -3432,7 +3436,10 @@ static int bpf_skb_net_hdr_push(struct sk_buff *sk=
+b, u32 off, u32 len)
+>  	if (likely(!ret)) {
+>  		skb->mac_header -=3D len;
+>  		skb->network_header -=3D len;
+> -		if (trans_moves)
+> +		if (trans_removed)
+> +			skb_set_transport_header(skb,
+> +				max_t(int, skb_checksum_start_offset(skb), off));
+> +		else if (trans_moves)
+>  			skb->transport_header -=3D len;
+>  	}
+
+[Severity: Medium]
+Can this csum_start heuristic move transport_header into newly zeroed
+bytes or the middle of an IP header?
+
+skb_postpull_rcsum() leaves CHECKSUM_PARTIAL and a stale csum_start
+intact whenever the popped length does not exceed the old csum_start
+offset.  Permanently removing TCP options and then growing behind the IP
+header with BPF_ADJ_ROOM_NET falsely triggers trans_removed.
+
+That rewinds transport_header into the newly zeroed space, so
+qdisc_pkt_len_segs_init() reads a zero TCP header length and drops the
+GSO packet with SKB_DROP_REASON_SKB_BAD_GSO.
+
+Popping IP plus part of TCP at BPF_ADJ_ROOM_MAC also keeps
+CHECKSUM_PARTIAL, so restoring the IP header places transport_header
+inside it and causes later bpf_skb_change_tail() calls to return -EINVAL.
+
+Likewise, decapsulating an outer-CHECKSUM_PARTIAL UDP tunnel (where
+bpf_skb_clear_encap() promotes inner_transport_header while outer
+csum_start stays stale) before a BPF_ADJ_ROOM_NET grow rewinds
+transport_header off the inner TCP header into the zeroed gap.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207213431.1595=
+0-1-mason@kernel.org?part=3D1
