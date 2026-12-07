@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612698;
-	b=FRQ9eKd6G/Zi3yeiJ6BBGdjNRUtRW3Wq16TWEnDelXsCctxq6HFnhMjHYTZP/DV4rj9o
-	 IqLxH8gmIDL+hpjY+SeyGWXu7UX4hF0mBnRVLU0/PEfcrhLzpaUFwmK3nSBJu6UIkZLAD
-	 G5t8PbOMHWWdxKSfOkhWpp2F5wH+cdm5+CeEI7zu49rr3bB3tvK4xam07ijTLzeqlQFnJ
-	 G8BhTh/Wz8S9/uSpOpYNbJ8U4H1mm6dv/jzh3ZoUaIpk29vijrhSf57m8QaazTFKxyfV4
-	 LFTHiimOFSMTZSca9d2A919ozFp20uAW1hl5l6m30SLMzlYYVjE5Wzr2M3B/4oAv5lQ==
+	t=1796612704;
+	b=iAvjM6qujUNlQrQWlZmZkEidKDMRaElOggIR9ow/DEcD0QuU4ktZGwc61sB0bFuQl6Ys
+	 /zX+oFbaWb7KcjWoG5LIzh2pwWx9ftZ5stFidoN0kNgEn+Pp5q7LD4lOaj9W98cJAzO1I
+	 eRhcWBfD9XJkj2BluLwaz606SG4BST7AHt0cqF9y9rXqnDlq656fRHw7fPmNxgk1e9dq7
+	 8Uv8KJ54y9q58+8AcyEDaJiqK0dFJ+M4XCmv5+iPQPi40oko05JDW1QkxysFAAfKbvPkc
+	 1Wk3BoNkSIc0dmtZtZfO8gLedDkdPR+RLcDpvhLqL3axTmGsGml6IEEVUE+Fy0bCNdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612704;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=MZE0PGJI/DGYiIGdDX0A85wjMQ55OZIteaobomtjs18=;
-	b=GNMCHoyC5a0MSxNHleDOYn2J+DY0soJ2u81ha7ncz7t4JJKlLAflKDyz85G4BHtzNVtZ
-	 YMk+Ny5xpOqrhoaEKIOdi+S8g6ew763EI2aKwdMRimbQZT8N+XvWqa0gvTlkzFXTITCeA
-	 +ID0Z72rJXt5g7J/rE1Zh54rKBlxTIndIIgSLk5VIW3iiFaU2ewePbJbuqp4vF0F4Gd/n
-	 cBgKECeBDS76wDzPU7Xjqc9R8NRa1UBUg7kfw0NRqHjtY3QjKSJYzMmi0E8P3gBDx+67u
-	 pYkHE+PauEjY2P8KJRJhZaYQnTre8aa9vQ3EG+8FYfZ+jXjfsn4bWS1QqHzIs/x31Vg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=23iQXycbGofGNrcK/EXUG75ILJkLRqHUR/JXyqlHwzs=;
+	b=vNvA/I7MuelP9GOpjfk1RCCNX9TK51iV2E1VBHSEGGgO605lZCPZNkeV0FwmzNfKYVRa
+	 JqQ9iaxn5Kq2Rz+rjPbfiHOZ0DFvcaKumdYibq6L/bgr4seVtUA8lQLnXbQddS8Ye2DbC
+	 DMuvQcsjWEuY8Utpe+nfTh9Sev8nCQc4dhIjyXS36U6WRzRVns/az+PDYICgwovOQQj+b
+	 fJyIyiTRHbfdRuOQx2bND5mXE5LbspwOeK73ddADXh16HKFWnDcDc5iYvWPdOHdZviFOl
+	 S/BNNnbeH/CIXn9JMfXnEFSF4eU+zmidxz+JXvnboq5CPA9sIzkGhBw2jpQPAa8Pl7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tjyd5wj3;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C3y5UqBb;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E68606A31F
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 03:04:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30E68606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25829606A321
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 03:05:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25829606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tjyd5wj3
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso18569465ad.0
-        for <bpf@vger.kernel.org>; Sun, 06 Dec 2026 19:04:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C3y5UqBb
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f02f04a426so22087985ad.1
+        for <bpf@vger.kernel.org>; Sun, 06 Dec 2026 19:05:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796612697; x=1797217497; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MZE0PGJI/DGYiIGdDX0A85wjMQ55OZIteaobomtjs18=;
-        b=Tjyd5wj3gVxCYoxYBfMn3AN9qCqi4epUTgEmQq7XS3iuSAN05fQ4X0j+43ShLY0u4t
-         NGdpYmF7uC25m+JjURMeU8wIF4j3vpF+fV7Rb2vchFXH+RVURdw2koU9V50dS9pzbX7g
-         U5Z6ISfeSnr0vOv4sBGfVotTRGsBXObCZvDg/eIVmK3TFlZQkIJWgqrt3SJ9OUIsJbkH
-         DuZayMfN1yfnBMQVb7324O/m/gcDYj4Q9xNiE1Slm7+4RAfikS+xUZXSNRIIYuZL3gD7
-         7X7NzcFU3m/g6Z3Nei73G1bNkRgDTKDaSx9AuJ8Tlu4410+1dUTJjwKuU2bTU+adoz7z
-         TDaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612697; x=1797217497;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796612703; x=1797217503; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MZE0PGJI/DGYiIGdDX0A85wjMQ55OZIteaobomtjs18=;
-        b=urb3YYDagIwl8jA03WkutfmML6uOdX6hL43ebMGrpMnF3Mu03lh7UrYbkJsrw+ZnXr
-         7l4tdbpB38DMtApb8rsZ9m1EVAHf1yIa9BIfopSxqJIF/xeIDzFsHIis1YxbIfieG+bk
-         FXEb093k3Om9h2JgGOXjDhFHXx45gI3tGrKdMnRZjy6s3xUeVpwtVXS1rIEEQKpZkO3L
-         S4PDLgeNk33vCT+WvK07c9kEa/p04dCe+OKReCG3nEBYKzTp+3Z0fxKIEquK94pB3hqB
-         rvH1JC0AIrd2OXxMC5EHSbdwi/QnkBpV0J9bNutf2alOHRkqEe2xrHShc95emGcrouGK
-         spUA==
-X-Gm-Message-State: AB4q+uFlvz2joWenUXWTvJoOg/kdeKn4uwLS3zW5gWWTlOgmss0/nPyT
-	CdFCf9f/Jaxo2Mi1b4yQMIB9ddS5YLzOn9lZeATLGezESE/5Y9PZtfOVCf1XsA==
-X-Gm-Gg: AZFdTZe/nc3yLHjkf9ETDVJ3yDxhz9lVgAi5OmV15IXsDh3AR7tnCNifyhroGiNIar0
-	Z4nEASIJOYgSqzSnxlVKr++4SweY5Aau261QZu27SiLjbldub+silaBCCzlmJnlo2DFYKlK1nAH
-	05GxuoWkJpSIZYKYbQ+ibU2sJ8L8XpdImqh+WRxvJbVVI4ZqMS511CPnwyP3G9ODx/tGaWHOhGs
-	C27aQM56dHkk0I9VtuSUG27O9pkOf8Iz04Jj2IMdRRmCSSMNOH5TNzva4Wen8x1fABcbII0hvOf
-	0AXayEcBTyhguq9kzBfIIQSl4SuHQX2F/mHjHQCYXDDGq+DkB4Gpjf/wo3cizSYGlm4qsH1Z+Xc
-	3eFfsyCcX73gxm1ebDBuJb/acfCUZroPsVq5PmSsVaCMb/9yQqaUHMcqLyEQBquDQQVPlqYEyr9
-	i2LORkJasQKhXqXl+0OJdd7Z7fq1rzD6ZH87yf/HvvYIR/mbaHL8tsSnoTo1ygEufyqba0qOgY3
-	9ykpQ5BDiTWEXYkz54NbH2Zudu6EJQEFlSO86U7jt8Gd5+uxs10Gtz4B2DDelhprYy8a2gGnriI
-	1Xztt4rBZb1YrjqK0E9ax7JAUyV4cps5W9wIcPFkRBIt7/rgXZDbKwkFxCx7ZmLnRWO2gDzsOE3
-	KYkibdJdzcdWo6biJFB+PsYZLrWfR1cvElGssxRSrse7MtxEa4h3VjaBvKIxmjqFxgI/k2dtsHg
-	==
-X-Received: by 2002:a17:903:388e:b0:2e9:6333:fba8 with SMTP id d9443c01a7336-2f1ba281417mr64051855ad.16.1796612696885;
-        Sun, 06 Dec 2026 19:04:56 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.244])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7941896sm40766255ad.52.2026.12.06.19.04.56
+        bh=23iQXycbGofGNrcK/EXUG75ILJkLRqHUR/JXyqlHwzs=;
+        b=C3y5UqBbYAQfw7JDb0GeOvL2h4buk7tQAsSRiKfFLlPryCgw6Tdi2TP6rrIcBRVf4H
+         LQ4Rle1MwgLAM6vi73UnPg11Fl3x+l4H2Ub4kK3CFPk5BdSVpFHSD2VW0K2rNMxybI14
+         AixKEkzgvtZf6tt0kXoExR6zG+tCSmYJU4vAOjNqII78IYhVJ5Y2uaOSa2XxHxo/i2FO
+         DgQoLBwvfrTyvAAlAIwkWEiC0K02Tq6vLcOr/28nHn26FvEVSFJspz96MNfAdU0F27A5
+         4bX3w3BL5/7x30mXRBjgN+JvJvaxIzLc38lCCjndAQawE2x9jo+HEnEW1sNrdmdn/mlI
+         AEYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796612703; x=1797217503;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=23iQXycbGofGNrcK/EXUG75ILJkLRqHUR/JXyqlHwzs=;
+        b=YYW0WHYAnotH9mzpmFuEA34JUFCH/iiTPEj+7+RmuI1Mx+VhcT29A5adOsuEBLWHzh
+         iLsQYSlLbsXFXipdztOFdSIOd1yds0R0nY+SEJ1nLf7sYAfYQqvdNaRgb+mK66cVlO/B
+         FrZmhDErR4/pvk2mPErdGRwatQNwnq14s9kxRKmZfq6uWiR+r2Oiiydr35eLIEaGmwIc
+         KusHxcUwBiI5QgIZJBt/IOycmg0+0iIQgFIWTws9nV/dD+LnE2/6PaMH+SiEsqIJcTR1
+         swmmBoSsXKUVDyHBxFArGT4knHEui1FZWcQnXQe/EirTnBtF+WmsTQ6/RycNYvHgbsQm
+         GIWQ==
+X-Gm-Message-State: AB4q+uE2N27G6SM5FibtwBQjFHtfk2cDoyhYtRxyk/agm/76bgzZShfL
+	8RtyzoCD8h3L+e7ucz8ESFvuawBKhxbY8+WM9D/hObdi+MRZ5WCxaE2xnv4iAw==
+X-Gm-Gg: AZFdTZcoidLrOe7gt5jkjJ65PkIEhV0i5h+etH7bzU9rrpQJtTsHrYqePyJciAi8Z8P
+	Gadr6uMVbVn7727C3u/wmCULv70eVREzakr51Rh1ayoPHAabf98KOvqKJt8gdcHP36ohxniIt2E
+	y/ZoYJkewYEAAP4R6BWbYMe7bl9F+Xs/ZIAKUxS4sbVEmJKaIxZ1+tjhJhf9Y/rhDxWbqC/KEM/
+	xYnpNqtRq1/ORsRhjvs6jbNmH/rSIqg1m9k7h4QgQie3AjFkjjbo+/PPVNh3PszXSnksC3vjjU5
+	WJJMjgY7wOX4yXkaeRWceh2KWL5pkHHZawE+LDqWO4pZw2Z6S/m4XCQHOEsNYe1HwEM8Ruw3yAd
+	yvsQISgPn1ZA+tSkgHvtQgnlN+ez8SHAEAsdeaqmQAXS3wnZK54dtcdKVQrJu2KIotlaomHjK1n
+	ij+BztuGAZphowLTeV8St//jBcrD7oA9+vyoIllGkxitbIV+wrBlGzOJPhtoxAchI84kmER9xcZ
+	HTr5xmajfsRSW1Jmy80/+0tq+W/dEUGgVlbXCxi5JmmITy8UxhpoMY+BgjDpR8dlKGF6wFgA/AG
+	CyTvaruEsXBPs+mHp6qrWWiLJPA/fxiz98KA9ecg22u3GC55KyDlaS/6FMx/BcMIQegFSjdjnL2
+	1ewIinEktQDTirdpXyS/+OafhiRW9lIuj09151OfrLfhC9C1Px83/gokMMWZ1SLcM/KMzV7KzTr
+	iwBaBBt6nQdBuWGEZUCJ4=
+X-Received: by 2002:a17:902:d487:b0:2ef:effd:4606 with SMTP id d9443c01a7336-2f1b9e789b8mr98691585ad.2.1796612702936;
+        Sun, 06 Dec 2026 19:05:02 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.245])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b798ef28sm41518025ad.74.2026.12.06.19.05.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:04:56 -0800 (PST)
+        Sun, 06 Dec 2026 19:05:02 -0800 (PST)
 From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 To: bpf@vger.kernel.org
 Cc: daniel@iogearbox.net,
@@ -86,10 +88,12 @@ Cc: daniel@iogearbox.net,
 	puranjay@kernel.org,
 	xukuohai@huaweicloud.com,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH bpf-next 0/7] bpf: Make calls of subprogs cheaper on x86 and arm64
-Date: Mon,  7 Dec 2026 03:04:47 +0000
-Message-ID: <20261207030454.1522917-1-alexei.starovoitov@gmail.com>
+Subject: [PATCH bpf-next 1/7] bpf: Load the arena base once per invocation
+Date: Mon,  7 Dec 2026 03:04:48 +0000
+Message-ID: <20261207030454.1522917-2-alexei.starovoitov@gmail.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261207030454.1522917-1-alexei.starovoitov@gmail.com>
+References: <20261207030454.1522917-1-alexei.starovoitov@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -103,57 +107,230 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-Programs are split into more and more small functions, and most of their
-data is in arena. JITs still treat each function as if the kernel could
-call it at any time: CFI hash, ENDBR, room for tail calls, a load of the
-arena base and a full frame.
+Each function that accesses arena saves r12 on x86 or x28 on arm64,
+loads the arena base into it and restores it on exit. A program that is
+split into small functions pays for it in every call:
 
-Most subprogs are only called by their own program. The kernel never has a
-pointer to them. Use that:
+  main:                      main:
+    call a                     push r12
+  a:                           r12 = base
+    push r12                   call a
+    r12 = base               a:
+    r0 = *(r12 + rdi)          r0 = *(r12 + rdi)
+    call b                     call b
+    pop r12                  b:
+  b:                           r0 = *(r12 + rdi)
+    push r12                 main:
+    ...                        pop r12
 
-  1  x86, arm64: load the arena base once per invocation
-  2  x86:        short prologue
-  3  x86:        'call foo; exit' is a jump
-  6  arm64:      short frame
+The register is callee saved. It's enough to load it where the kernel
+enters the program.
 
-The other patches make the code between the calls shorter:
+Add aux->direct_calls_only for subprogs that are entered by call insns of
+their own program only. Callbacks, targets of callx and the exception
+callback are not such subprogs, since the kernel can call them. Main
+programs and the functions that are not direct_calls_only load the base
+when any function of the program accesses arena. The rest inherit it.
 
-  4  x86:        return thunk for ITS only where it's needed
-  5  x86:        one insn for two, like lea for mov + add
-
-24 calls, in ns:
-
-                                  before   after
-  Icelake, in tail position          102      34
-  Icelake, not in tail position      104      47
-  Neoverse V2                         34      21
+8 nested calls of subprogs that access arena take 16.7 ns instead of
+18.4 ns on Icelake, and 23.6 ns instead of 25.5 ns on Neoverse V2.
 
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+---
+ arch/arm64/net/bpf_jit_comp.c |  6 +++---
+ arch/x86/net/bpf_jit_comp.c   | 21 +++++++++++----------
+ include/linux/bpf.h           |  2 ++
+ include/linux/filter.h        | 15 +++++++++++++--
+ kernel/bpf/core.c             |  2 +-
+ kernel/bpf/fixups.c           |  5 +++++
+ 6 files changed, 35 insertions(+), 16 deletions(-)
 
-Alexei Starovoitov (7):
-  bpf: Load the arena base once per invocation
-  bpf, x86: Emit short prologue for subprogs
-  bpf, x86: Turn calls in tail position into jumps
-  bpf, x86: Use return thunk for ITS only where it's needed
-  bpf, x86: Combine pairs of insns
-  bpf, arm64: Emit short frames for subprogs
-  selftests/bpf: Test JITed calls of subprogs
-
- arch/arm64/include/asm/insn.h                 |   2 +
- arch/arm64/lib/insn.c                         |  12 +-
- arch/arm64/net/bpf_jit.h                      |   3 +
- arch/arm64/net/bpf_jit_comp.c                 | 195 +++++++++--
- arch/x86/net/bpf_jit_comp.c                   | 307 ++++++++++++++++--
- include/linux/bpf.h                           |   2 +
- include/linux/filter.h                        |  25 +-
- kernel/bpf/core.c                             |   2 +-
- kernel/bpf/fixups.c                           |   5 +
- .../selftests/bpf/prog_tests/verifier.c       |  35 +-
- .../selftests/bpf/progs/verifier_jit_inline.c |   4 +-
- .../bpf/progs/verifier_jit_subprog.c          | 184 +++++++++++
- .../bpf/progs/verifier_private_stack.c        |   2 +-
- 13 files changed, 730 insertions(+), 48 deletions(-)
- create mode 100644 tools/testing/selftests/bpf/progs/verifier_jit_subprog.c
-
-
-base-commit: f7b94a6f83119a5f09b236234fc5be1ac9a63255
+diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
+index 3ac287580d22..3167c0a2f1d6 100644
+--- a/arch/arm64/net/bpf_jit_comp.c
++++ b/arch/arm64/net/bpf_jit_comp.c
+@@ -857,7 +857,7 @@ static void find_used_callee_regs(struct jit_ctx *ctx)
+ 	if (reg_used & 32)
+ 		ctx->used_callee_reg[i++] = bpf2a64[MAY_GOTO_STATE];
+ 
+-	if (ctx->arena_vm_start)
++	if (bpf_prog_sets_arena_base(prog))
+ 		ctx->used_callee_reg[i++] = bpf2a64[ARENA_VM_START];
+ 
+ 	/* subprogs get it from the caller and leave it as it was, unless the kernel calls them */
+@@ -1025,8 +1025,8 @@ static int build_prologue(struct jit_ctx *ctx, bool ebpf_from_cbpf)
+ 	if (ctx->stack_arg_size)
+ 		emit(A64_SUB_I(1, A64_SP, A64_SP, ctx->stack_arg_size), ctx);
+ 
+-	if (ctx->arena_vm_start)
+-		emit_a64_mov_i64(arena_vm_base, ctx->arena_vm_start, ctx);
++	if (bpf_prog_sets_arena_base(prog))
++		emit_a64_mov_i64(arena_vm_base, bpf_arena_get_kern_vm_start(prog->aux->arena), ctx);
+ 
+ 	return 0;
+ }
+diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
+index 34d6fe93d78d..8f7948e2fee8 100644
+--- a/arch/x86/net/bpf_jit_comp.c
++++ b/arch/x86/net/bpf_jit_comp.c
+@@ -862,7 +862,7 @@ static void emit_bpf_tail_call_indirect(struct bpf_prog *bpf_prog,
+ 	EMIT4(0x48, 0x83, 0x00, 0x01);            /* add qword ptr [rax], 1 */
+ 
+ 	pop_callee_regs(&prog, callee_regs_used);
+-	if (bpf_prog_uses_arena_insns(bpf_prog))
++	if (bpf_prog_sets_arena_base(bpf_prog))
+ 		pop_r12(&prog);
+ 
+ 	/* Pop tail_call_cnt_ptr. */
+@@ -923,7 +923,7 @@ static void emit_bpf_tail_call_direct(struct bpf_prog *bpf_prog,
+ 	EMIT4(0x48, 0x83, 0x00, 0x01);                /* add qword ptr [rax], 1 */
+ 
+ 	pop_callee_regs(&prog, callee_regs_used);
+-	if (bpf_prog_uses_arena_insns(bpf_prog))
++	if (bpf_prog_sets_arena_base(bpf_prog))
+ 		pop_r12(&prog);
+ 
+ 	/* Pop tail_call_cnt_ptr. */
+@@ -2689,7 +2689,8 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 	u8 temp[BPF_MAX_INSN_SIZE + BPF_INSN_SAFETY];
+ 	void __percpu *priv_frame_ptr = NULL;
+ 	u16 out_stack_arg_cnt, outgoing_rsp;
+-	u64 arena_vm_start = 0, user_vm_start = 0;
++	bool sets_arena_base = bpf_prog_sets_arena_base(bpf_prog);
++	u64 arena_vm_start, user_vm_start = 0;
+ 	void __percpu *priv_stack_ptr;
+ 	int i, excnt = 0;
+ 	int ilen, moved, proglen = 0;
+@@ -2767,10 +2768,8 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 	 *   [below]             BPF_REG_ARENA_SP, when it's used and there are calls
+ 	 *   [below]             outgoing args 7+ (= rsp)
+ 	 */
+-	if (bpf_prog_uses_arena_insns(bpf_prog)) {
+-		arena_vm_start = bpf_arena_get_kern_vm_start(bpf_prog->aux->arena);
++	if (bpf_prog_uses_arena_insns(bpf_prog))
+ 		user_vm_start = bpf_arena_get_user_vm_start(bpf_prog->aux->arena);
+-	}
+ 
+ 	detect_reg_usage(insn, insn_cnt, callee_regs_used);
+ 
+@@ -2781,13 +2780,13 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 	bpf_prog->aux->ksym.fp_start = prog - temp - cfi_get_offset();
+ 	bpf_prog->aux->ksym.fp_end = U32_MAX;
+ 
+-	if (arena_vm_start)
++	if (sets_arena_base)
+ 		push_r12(&prog);
+ 	push_callee_regs(&prog, callee_regs_used);
+ 
+ 	/* Compute callee-saved register area size. */
+ 	callee_saved_size = 0;
+-	if (arena_vm_start)
++	if (sets_arena_base)
+ 		callee_saved_size += 8; /* r12 */
+ 	for (i = 0; i < 4; i++)
+ 		if (callee_regs_used[i])
+@@ -2822,9 +2821,11 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 		outgoing_rsp = out_stack_arg_cnt * 8;
+ 	emit_sub_rsp(&prog, outgoing_rsp);
+ 
+-	if (arena_vm_start)
++	if (sets_arena_base) {
++		arena_vm_start = bpf_arena_get_kern_vm_start(bpf_prog->aux->arena);
+ 		emit_mov_imm64(&prog, X86_REG_R12,
+ 			       arena_vm_start >> 32, (u32) arena_vm_start);
++	}
+ 
+ 	if (priv_frame_ptr)
+ 		emit_priv_frame_ptr(&prog, priv_frame_ptr);
+@@ -4133,7 +4134,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 			/* Deallocate outgoing args 7+ area and the slot of BPF_REG_ARENA_SP. */
+ 			emit_add_rsp(&prog, outgoing_rsp + (arena_sp_save ? 8 : 0));
+ 			pop_callee_regs(&prog, callee_regs_used);
+-			if (arena_vm_start)
++			if (sets_arena_base)
+ 				pop_r12(&prog);
+ 			EMIT1(0xC9);         /* leave */
+ 			bpf_prog->aux->ksym.fp_ret = proglen + (prog - temp) - cfi_get_offset();
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 4f8d419fd824..befeb780476a 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -1986,6 +1986,8 @@ struct bpf_prog_aux {
+ 	bool in_recursion;
+ 	/* has insns that work with the arena base, see bpf_prog_has_arena_insns() */
+ 	bool uses_arena_insns;
++	/* a subprog that is entered by call insns of its program only */
++	bool direct_calls_only;
+ 	/* one of the entries of main_prog_aux, or the func that has its code */
+ 	bool is_entry;
+ 	struct {
+diff --git a/include/linux/filter.h b/include/linux/filter.h
+index 66dcdc86240f..05ddcb0b9391 100644
+--- a/include/linux/filter.h
++++ b/include/linux/filter.h
+@@ -1329,16 +1329,27 @@ static inline unsigned int bpf_prog_size(unsigned int proglen)
+ bool bpf_prog_has_arena_insns(const struct bpf_prog *prog);
+ 
+ /*
+- * Whether a JIT has to set up the arena base for @prog. A program bound to
++ * Whether @prog has insns that need the arena base. A program bound to
+  * an arena need not touch it, libbpf binds the arena of an object to every
+  * program in it. The flag caches bpf_prog_has_arena_insns() for the function
+- * about to be JITed, see bpf_prog_jit_compile() and jit_subprogs().
++ * about to be JITed, see bpf_prog_jit_compile() and jit_subprogs(). The flag
++ * of aux->main_prog_aux is for all functions of the program.
+  */
+ static inline bool bpf_prog_uses_arena_insns(const struct bpf_prog *prog)
+ {
+ 	return prog->aux->uses_arena_insns;
+ }
+ 
++/*
++ * For JITs that keep the base in a callee saved register. The functions that the kernel
++ * or callx call load it for all that they call. Another prog, a trampoline or a helper
++ * that runs in between preserves it.
++ */
++static inline bool bpf_prog_sets_arena_base(const struct bpf_prog *prog)
++{
++	return prog->aux->main_prog_aux->uses_arena_insns && !prog->aux->direct_calls_only;
++}
++
+ static inline bool bpf_prog_was_classic(const struct bpf_prog *prog)
+ {
+ 	/* When classic BPF programs have been loaded and the arch
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index 4249abbf6ae4..d9d6e2b7db3b 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -3073,7 +3073,7 @@ static bool bpf_prog_select_interpreter(struct bpf_prog *fp)
+ 
+ /*
+  * Whether a function has an insn that works with the arena base, which a JIT
+- * sets up in the prologue when bpf_prog_uses_arena_insns() says so. Decided on
++ * sets up in the prologue when bpf_prog_sets_arena_base() says so. Decided on
+  * the final insns of the function: an access through an arena pointer has been
+  * rewritten to a BPF_PROBE_MEM32 form by then, a cast to the user address
+  * space keeps BPF_ADDR_SPACE_CAST, and a kfunc call with an __arena argument,
+diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
+index 58238249fce4..29942f0fc6a2 100644
+--- a/kernel/bpf/fixups.c
++++ b/kernel/bpf/fixups.c
+@@ -2209,6 +2209,8 @@ static int jit_subprogs(struct bpf_verifier_env *env)
+ 	int err, num_exentries;
+ 	bool main;
+ 
++	prog->aux->uses_arena_insns = bpf_prog_has_arena_insns(prog);
++
+ 	err = bpf_prog_alloc_jited_linfo(prog);
+ 	if (err)
+ 		goto out_done;
+@@ -2309,6 +2311,9 @@ static int jit_subprogs(struct bpf_verifier_env *env)
+ 		func[i]->aux->arena_stack_size = prog->aux->arena_stack_size;
+ 		func[i]->aux->arena_stack_entry = env->subprog_info[i].arena_stack_entry;
+ 		func[i]->aux->uses_arena_insns = bpf_prog_has_arena_insns(func[i]);
++		/* callx, helpers and kfuncs call nothing but subprogs with addr_taken */
++		func[i]->aux->direct_calls_only = !main && !env->subprog_info[i].addr_taken &&
++						  !env->subprog_info[i].is_exception_cb;
+ 		func[i]->aux->used_maps = env->insn_array_maps;
+ 		func[i]->aux->used_map_cnt = env->insn_array_map_cnt;
+ 		num_exentries = 0;
