@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678575;
-	b=VMUkB38HKLVtUKom0oGMCM/iTJu6CijNYfYagkWRUYkZjTq+4+fTq9W2INQP0nEHwnwF
-	 y/f72XeYEyCF6K0hLFIxKVN4B9ye17YkEGaSvzMNdkSPIKuEHFxdrk+5VeGZZ09gH3JPj
-	 0dne9PrkeKGmHb5e6ax6yWr22IMsse/+BFamnyKQMZuy3cyf3Adn9u6Mvm4X+Sd0123Wg
-	 eqKgDs2PwTD8uf5CWzQBZKawPWTka1Jis0Czj2KyWs1vg0EvUK3cuYHDXjzrUQm0MKyjz
-	 44SNhPWB57HEmjjuV82ZWTGMT/OXljaT50lRQPPSLPVs3/ScAuq75uRRf5s5jEakfDQ==
+	t=1796678576;
+	b=LOrvFwn6oIOkxZbrxjTnNEOsmBpr/eKne3Q8WQhCJe6MvdHjgqcHj+j4HKJ/YrT/lPWK
+	 xHGcoUOzebWgRWMcAmqE/QJgyNpvW0/3Ta//8fZ6DHynfwvJSHEEUAVv4aoka6obmSodL
+	 Yh+QTrKsiZ+Fsv92HM6zKBw/xgPbi6mU3ORXJRZdjBXVAP6UCcjKpKvX9nECLnGyCBkrf
+	 HhdEw+CRWl3UIkEtgIBOAzGaIkgHXdXel9JM597ZhFydL3dk6SnWMPG0DCdx7N72y3/Oq
+	 ZiSGd8z9zdAR0sNvzq/sSpIqSVb3OUEpS9PCXN/HICsSZ8m2yQs3tnEBRfx/plEhAoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678576;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3ZmPcSIreTRNpc1x17CY8cQSpIx+bak+yfJEHXgK+TY=;
-	b=sJcTpyisIoXJwlA16I3N6lJYr8g7L25Fj+tYhUxbsjVBi4a8tD9m5b2kVuMMf8DscdDw
-	 VyTh2FPLy/Sm9Ypi05v3KYQO9WrzZNrd4LNSue7TD+ZVcujmvWoxc/D8xTFK5fEgSrk2P
-	 U1jK9LzzJY7iGv5/PNdGt3l2ZMULnmm0+EXvsRkwWuOiPqL3FKrHmHgSy+zm3ajOU+4UG
-	 wP2hEBRc92pg928Hjr9ybh25gkCj9ezxjXiRz5WlxsJxSr4uI01DIezooi72+D9sFvh0H
-	 p0b9NRvbwt93VGJierB4qFv/XqZqc0iATARpEf9kPY+YyfunV8NHI8HJT4djn75a9rQ==
+	bh=naAxrGk5oOhohmhW057MW/d4X5sDXWP6uwcNiGC8/wI=;
+	b=u4ALzAc+nKzV63+VStu5vF7Wy0IYi48jBL1WlceCTQbSGZAr38BgXL5mgZEURuL42/kB
+	 5i/T5Zg34htyKn7egah5Vu1ZuVz6CKlkmUvkjCnei819X6XF8xozA/vMyumQk4da4mu0d
+	 OmUb89eS1r0DbdVYPrEbeyGz3Um8kc4Sc9jWLiTJ7UaE+SkaE5Ltfze67UKVr2lXRowwE
+	 ppDRxZsE58NempZ5uSDDlLRXBlRLTjIsmhwF7Sn5wDBMg0v3oWJVlp38pWlwPcfyC1tfk
+	 5SEhp777Vx/ZGU+j+YILMVrlraPHTCy9v+qnBhVKa6SvJXe8STxb8MBC6Z/jHQoEMTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OV/oxevC";
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G4EEiUgq;
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754BE606A339
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 21:22:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 754BE606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6161B606A330
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 21:22:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6161B606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OV/oxevC
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so149365a91.0
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 13:22:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G4EEiUgq
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce1525052a1so578208a12.2
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 13:22:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796678575; x=1797283375; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796678576; x=1797283376; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3ZmPcSIreTRNpc1x17CY8cQSpIx+bak+yfJEHXgK+TY=;
-        b=OV/oxevCIspJmzQoK9QzfAimIqItkQS6zQqoiZC3aHlCiZXD4Ae68ydcXFAqBC6wj7
-         M/GLnZPxxQos9SireTutF0Z/Iag7ogAEQm+iDer1eUVJ1j7ZOmBqipf2Y1UsMHoHg2Ky
-         RLflum8DaaJwRuZR/OviZJtcXlCuj5B8ZfVhPw3jRe4JodIJsGjbX1saX90ovWbuur/D
-         gZiQI0WGgs+9HNx2oK+Ku1vEsb8KOZ9ndcyVCDH3NwVDfZ77VHLrZNsxuroZD1apjwQp
-         88TP96lwJKw+vSRbTEQIXFIO304Z4WpqFAgWHvmF0eW1sG3lTPAvt3JgFOX3Qc/62ynD
-         7/sA==
+        bh=naAxrGk5oOhohmhW057MW/d4X5sDXWP6uwcNiGC8/wI=;
+        b=G4EEiUgqhbIyUSgTAyc/OENb2JJiOc1NO1U0q/+BMJzplK8NiaUXhmk16JHWOHC7gE
+         MBqtFxU7agAG6khQGaEtF9a3B35t77hyNBjsTzlekP/T+rpzV+x8DiLdXkxxGtNl9eBT
+         lHQ3B9rzHSmLiybGWX9VqoQdoX54xtWCZL9YC2aIOHZeSBzJZfI6Tl/4d4s1z8Ho3R7/
+         aEDI84DYqNWZiL/9r5siiGDY5F5636HCg+N5ci0+0KsHIn2M040bx04Y/KXZStdVi1Ay
+         GHHv0/rwF2trVddjVqLlgKvjgNCHgtxgMSE9CGXGIo6GyhObooRKLX5JjjXkllqeuVhO
+         EcSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796678575; x=1797283375;
+        d=1e100.net; s=20260707; t=1796678576; x=1797283376;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3ZmPcSIreTRNpc1x17CY8cQSpIx+bak+yfJEHXgK+TY=;
-        b=07yo9n+nHOfDXruIf3jrJnw0w0dUC2uj3gaR0r6tvsSVLA32M+eA3QAF7siXDXVC5a
-         eaQmUwuokBYlM/QMzoJduEUeCMC8kYLdLTFW2pN69n4mshGHyqqR0wTj+NRaVets8hv9
-         ZWqn0Ck8c1lf7bmL8nyO7aOsoPXXnE+pbgzu1ad99L33tQ3zNprqgrUd2yDTpHa3uZ4r
-         5g7jo9YQ/+a4h8cbtrOdMlPGPOkFhRCHYo51mHJkdDmMeDwhOY6xkMCa2WmkHjz0A3af
-         HxEA6gyLHHIbrVFdW8XxJjT8oV4Cif2oIwqt5dZFhfRnue9lEnogcn248f7KZvZLevts
-         jtqA==
-X-Gm-Message-State: AB4q+uEvdG0H7BFnZeGBccrVUSYFD/PG7baTFOGrI2gElYpeepHWER5G
-	nZ4md4kotq3CKsbKY3hk/uA+7pUMBb7ZkItzrRq72mQCpHQFcUHumgKT5Zw+zbGS
-X-Gm-Gg: AZFdTZcodl4QbW2+zDjk6OUlnzhFDRuNQddyrBjScIKtalhhfKCamjmb+K1KytjxjqW
-	rI1COQIrtTbRmcaL+hBfQHCLX6Xxd9vIQl9GoP5KIzdiyU0iX4zL0lQACchHX5hHzvLa0c5FX24
-	LGlRFcKCWtc5bKGtsfyz9wWgp5mgrdQD9I/CBRDlA21wRhRBDfzgz6li8vkHSNQg+CG5lkH8zXj
-	Hm6A2qJkQx8xvSWQzSraZLV+l1FgI1/k9LznPK0k/SrgcI1Ju1son7wUw90dTznt92HXxUDwxHg
-	WfrnoUf2TnVbXCS9gp6mB6A/UoqBUPJWEXCtUTS66SNat47cVo5dOmPtUvyeMHW508/wNyJxsNA
-	LY4ThgqwVq7bSWBbYGocWNc587nBcwdJwEw5GTKm5RXJ01HwNn5U9xIn3zNBNySazGIZ8VeNNpB
-	Hq1EjrKz0TIAdmqJP6IdUu+yfsrKFV6TgRNT8P0duOCGVa0MonpvtiaMpYfDbEyHDl9sBSJ2Pu8
-	9Wd5Zf8hYiJiNBmTYutirMoJX6lDKsKy5DpwwmqEp9LB3dgzfu3MLKpv68BaHZtZMYBokITshKF
-	hbJ5Nu9yl1b6ruFEpmUHBw+4KIPtgANMYF/XFAt8Slyindl4AsWsApDD/uSa0tU0SmxYingdRU6
-	MHd3cCp1XLzN394w0bwQfj4GtYpiiBrlHjojKIJF2yQ==
-X-Received: by 2002:a17:90b:4d04:b0:3a6:f87a:46d9 with SMTP id 98e67ed59e1d1-3b84bfb9c1dmr422349a91.42.1796678574698;
-        Mon, 07 Dec 2026 13:22:54 -0800 (PST)
+        bh=naAxrGk5oOhohmhW057MW/d4X5sDXWP6uwcNiGC8/wI=;
+        b=1vOv9cV2StC1gZ9Vb97IHMb2OPuFzyONlp923/4poIOfvj/jAG0QIrHkeAayUMZwYR
+         Plh4hB/W7MEIGghMGr2EzYJXAGa6Rui8SbUTP1kre6HEH3bTcHJssK2fvfsXu9kMl64g
+         BbnOxL23YakfVPKmGocUR23AiZH39rBOb0fYkjANz+NUC0liVvbFeVgz7Cu452d9U5R3
+         zs3cMVEkqbEnnP2YVaDhno24+2vgXlonYVwupOZ0TOnj29Iz7x30yEPtnhR+VUJUp5LD
+         2RYUmwGnXu/ZwYv/j8BmIBSRmJnQC+RSQ9Hfcukj8fzYmbtNrxoH3IfZ/UI2bwoiMkY2
+         oU+Q==
+X-Gm-Message-State: APuU4Z/mRfSYr7zUn7OJGv2HqoAwyhrfhMestHN8LjejsiDs5Lmjj6Qd
+	mJJ+Ow3/sd/gpxhkp9/4upbX15UO09vLtRCgQdJ6fLOL1E3j6R/ach2xziHTwcRW
+X-Gm-Gg: AZFdTZeQHqp/eBBdNI/ui4b6vJQmj998dMAXWBR4ImogarZ2yieDZgcFuJQqhOK18bH
+	JSOEovbmLA1eU4sk7qxECK5uUpPqSCP63rHfoE3U/nqYW8KfDgrE2NjDWKFla5EoF675J1jJBoO
+	ouvX7cBy5363xYiE1PcE50NrE8KOE14kJBP1VQYWTUJPrfju+35ctjuRSE5cddFrE2XVyNS2xrI
+	MZKlzFA8HAS/mbILczFEY2LHkxU8vwJWL/sKCliIFZO+cPO/3dV4jBOopFUEv47X9fLR99qd1Hp
+	HN4qgtfpl1VSswTAbe42Upz5WYvEK5sspHBwZwB8HlPubfQpio26k08ik2Kj5DGAvL2Qvpqc7MA
+	FwvRZK9XcpsPYdfi2v3fEw22UsQKrLszSV1buP9cpwoVouXVrOA/nlGIdovOE38xAku9WjcWzdf
+	2n6NysAZ9P+LSIZjJypBKS6pN32xmsY9+WrGSikNj/APKJIAwnl3M2Im5dxOzufBX4UlghcBYGw
+	0hWLjpufJhXBGH/3a0/TUN9/Zh+DICyJX5sve4nEb4llJJZvHZ9HnOFi04H0lvCNeozYePflD7W
+	7doNAN1uOx7uqnccn0BUWrO1C+AyNaRJVJ067KnB+jJ4GlXbKWgkOVDJIrgt4k4zX/PH/ejDLvr
+	cWXwPaHNZ8CHw4Pk2Dh+4RF+4lMDjMguTFNwnGR/Q4Q==
+X-Received: by 2002:a05:6a21:7014:b0:3f9:357c:bb82 with SMTP id adf61e73a8af0-41562223906mr11444199637.52.1796678575723;
+        Mon, 07 Dec 2026 13:22:55 -0800 (PST)
 Received: from EECS-EME049-L01.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1235ac4d5sm5423195a12.15.2026.12.07.13.22.53
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1235ac4d5sm5423195a12.15.2026.12.07.13.22.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:22:54 -0800 (PST)
+        Mon, 07 Dec 2026 13:22:55 -0800 (PST)
 From: Swarn Priya <priya13swarn@gmail.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -95,9 +95,9 @@ Cc: ast@kernel.org,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Swarn Priya <priya13swarn@gmail.com>
-Subject: [RFC PATCH bpf-next 3/4] bpf: Keep the high 32 bits of a spill whose other half is dead
-Date: Mon,  7 Dec 2026 13:22:26 -0800
-Message-ID: <20261207212227.1207691-4-priya13swarn@gmail.com>
+Subject: [RFC PATCH bpf-next 4/4] selftests/bpf: Test 4-byte spills into the half of a slot closer to FP
+Date: Mon,  7 Dec 2026 13:22:27 -0800
+Message-ID: <20261207212227.1207691-5-priya13swarn@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207212227.1207691-1-priya13swarn@gmail.com>
 References: <20261207212227.1207691-1-priya13swarn@gmail.com>
@@ -112,199 +112,228 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-At a checkpoint, when only the half of a slot closer to FP is alive, an
-8-byte scalar spill in the slot becomes STACK_MISC, unless it is zero:
+On little endian, a bounded value stored into the half of a slot closer
+to FP is known when it is loaded back:
+- spill32_into_high_half: stored from a register;
+- spill32_imm_into_high_half: stored as an immediate;
+- spill32_into_high_half_ldsx: loaded back by a sign-extending load;
+- spill32_into_high_half_checkpoint: across a checkpoint where the other
+  half is dead.
 
-  *(u64 *)(r10 - 8) = r6
-  goto +0                   ; checkpoint, r10 - 8 is not read ahead
-  r7 = *(u32 *)(r10 - 4)    ; R7 is unknown
-
-On little endian, that half holds the high 32 bits of the spill, read
-back by the first patch. Keep them, and make the low 32 bits unknown.
-The slot's equation is forgotten as well, to be conservative: it was
-dropped before, with the spill. The dead half stays STACK_SPILL;
-nothing reads it ahead.
-
-Without this, the spill made by the previous patch is lost at the first
-checkpoint after the store when the half farther from FP is not read
-again.
-
-Selftest whose expectation changes on little endian:
-imprecise_scalar_spill_half_dead reads the high 32 bits of 0 and of
-100500, which are 0 on both paths: it now succeeds. A copy of it,
-imprecise_scalar_spill_half_dead_both_halves, stores 100500 in both
-halves, so that the second path is still out of bounds: it now carries
-the check that the second path is not pruned.
+These fail without the series. The next ones pass without it and guard
+against unsound tracking:
+- spill32_into_high_half_keeps_low_half: what is known about the other
+  half stays known;
+- spill32_into_high_half_twice: a second store into the same half
+  replaces the first one;
+- spill32_into_high_half_two_paths: two paths that store distinct values
+  into that half are not pruned into one.
 
 Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
 ---
- include/linux/bpf_verifier.h                  |  1 +
- kernel/bpf/states.c                           | 17 +++++-
- kernel/bpf/verifier.c                         | 10 +++
- .../selftests/bpf/progs/verifier_spill_fill.c | 61 +++++++++++++++++--
- 4 files changed, 83 insertions(+), 6 deletions(-)
+ .../selftests/bpf/progs/verifier_spill_fill.c | 191 ++++++++++++++++++
+ 1 file changed, 191 insertions(+)
 
-diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index afb6fb2ba7e..4c019ac2544 100644
---- a/include/linux/bpf_verifier.h
-+++ b/include/linux/bpf_verifier.h
-@@ -3126,6 +3126,7 @@ bool bpf_same_memory_origin(const struct bpf_reg_state *reg_a,
- void bpf_blur_far_offset(struct bpf_verifier_env *env, struct bpf_reg_state *reg);
- void bpf_trim_pkt_range(struct bpf_reg_state *reg, s64 smax);
- void scalar_set_unknown(struct scalar *s);
-+void bpf_scalar_forget_low32(struct scalar *s);
- void scalar_set_const(struct scalar *s, u64 imm);
- void scalar_step_scale(struct scalar *dst, s64 amount);
- void scalar_add(struct scalar *dst, const struct scalar *a, const struct scalar *b);
-diff --git a/kernel/bpf/states.c b/kernel/bpf/states.c
-index 4a2dbe48b26..4968b58bd65 100644
---- a/kernel/bpf/states.c
-+++ b/kernel/bpf/states.c
-@@ -168,6 +168,7 @@ static bool pkt_range_safe(const struct bpf_reg_state *rold, const struct bpf_re
- }
- 
- static void __clean_func_state(struct bpf_verifier_env *env,
-+			       struct bpf_verifier_state *vst,
- 			       struct bpf_func_state *st,
- 			       u16 live_regs, int frame)
- {
-@@ -246,6 +247,20 @@ static void __clean_func_state(struct bpf_verifier_env *env,
- 					/* keep what is known about the low half */
- 					if (bpf_register_is_null(spill))
- 						continue;
-+					/*
-+					 * On little endian the live half holds the high
-+					 * 32 bits of an 8-byte spill: keep them. The dead
-+					 * half stays STACK_SPILL, nothing reads it ahead.
-+					 */
-+					if (bpf_spill_size(bpf_stack_slot(st, i)) == BPF_REG_SIZE &&
-+					    !IS_ENABLED(CONFIG_CPU_BIG_ENDIAN)) {
-+						u64 xreg = bpf_xreg(frame, bpf_spi_to_xreg(i));
-+
-+						spill->id = 0;
-+						bpf_scalar_forget_low32(scalar_of(spill));
-+						bpf_equations_forget_xreg(env, vst, xreg);
-+						continue;
-+					}
- 					for (j = 0; j < 4; j++) {
- 						u8 *t = &bpf_stack_slot(st, i)->slot_type[j];
- 
-@@ -270,7 +285,7 @@ int bpf_clean_verifier_state(struct bpf_verifier_env *env, struct bpf_verifier_s
- 	if (err)
- 		return err;
- 	for (i = 0; i <= st->curframe; i++)
--		__clean_func_state(env, st->frame[i], bpf_frame_live_regs(env, st, i), i);
-+		__clean_func_state(env, st, st->frame[i], bpf_frame_live_regs(env, st, i), i);
- 	bpf_equations_clean(env, st);
- 	return bpf_renumber_ids(env, st);
- }
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 369d92590ce..179267754d8 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -4071,6 +4071,16 @@ static bool stack_write_high_half32(struct bpf_verifier_env *env,
- 	return true;
- }
- 
-+/* Forget the low 32 bits of @s, keep its high 32 bits */
-+void bpf_scalar_forget_low32(struct scalar *s)
-+{
-+	struct tnum t;
-+	u32 min, max;
-+
-+	scalar_half32(s, true, &t, &min, &max);
-+	scalar_from_halves32(s, tnum_subreg(tnum_unknown), 0, U32_MAX, t, min, max);
-+}
-+
- /* check_stack_{read,write}_fixed_off functions track spill/fill of registers,
-  * stack boundary and alignment are checked in check_mem_access()
-  */
 diff --git a/tools/testing/selftests/bpf/progs/verifier_spill_fill.c b/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
-index 13b2d7468a9..5558b197584 100644
+index 5558b197584..c034ad91aac 100644
 --- a/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
 +++ b/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
-@@ -1421,8 +1421,15 @@ __naked void partial_fill_from_cleaned_pointer_spill(void)
+@@ -1610,4 +1610,195 @@ int spill_fill_const_ptr_to_dynptr(void)
+ 	return spill_fill_dynptr_subprog(&ptr);
  }
  
- SEC("raw_tp")
--__failure
--__msg("access may be outside object bounds")
-+/*
-+ * r10 - 4 holds the high 32 bits of r6 on little endian: 0 on both paths.
-+ * On big endian it holds the low 32 bits.
-+ */
 +#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-+__success
-+#else
-+__failure __msg("access may be outside object bounds")
-+#endif
- __flag(BPF_F_TEST_STATE_FREQ)
- __naked void imprecise_scalar_spill_half_dead(void)
- {
-@@ -1443,9 +1450,10 @@ __naked void imprecise_scalar_spill_half_dead(void)
- 	"goto +0;"
- 	"*(u64 *)(r10 - 8) = r6;"
- 	/*
--	 * Force stack cleanup, only the low half of the spill is alive,
--	 * so the dead high half is degraded to raw stack bytes.
--	 * Buggy verifier converted it to STACK_ZERO w/o proper precision propagation.
-+	 * Force stack cleanup, only the half of the slot at r10 - 4 is alive.
-+	 * Buggy verifier converted it to STACK_ZERO w/o proper precision propagation;
-+	 * imprecise_scalar_spill_half_dead_both_halves below checks that the second
-+	 * path is not pruned.
- 	 */
- 	"goto +0;"
- 	"r7 = *(u32 *)(r10 - 4);"
-@@ -1460,6 +1468,49 @@ __naked void imprecise_scalar_spill_half_dead(void)
- : __clobber_all);
- }
- 
-+/* The same, with 100500 in both halves of r6 */
-+SEC("raw_tp")
-+__failure
-+__msg("access may be outside object bounds")
-+__flag(BPF_F_TEST_STATE_FREQ)
-+__naked void imprecise_scalar_spill_half_dead_both_halves(void)
++/* A 4-byte spill into the half of a slot closer to FP is tracked */
++SEC("socket")
++__log_level(2)
++__success __retval(0)
++__msg("r2 = *(u32 *)(r10 -4) {{.*}}R2=3")
++__naked void spill32_into_high_half(void)
 +{
 +	asm volatile (
-+	/*
-+	 * Fork two paths: the one explored first spills an imprecise zero,
-+	 * the one explored second, an imprecise non-zero scalar.
-+	 */
++	"r6 = 0;"
++	"*(u64 *)(r10 - 16) = r6;"
++	"*(u64 *)(r10 - 8) = r6;"
++	"call %[bpf_get_prandom_u32];"
++	"w1 = 3;"
++	"*(u32 *)(r10 - 4) = r1;"
++	"r2 = *(u32 *)(r10 - 4);"
++	"r0 &= 0xff;"
++	"if r0 > r2 goto 1f;"
++	/* r0 is 0 .. 3: an index into 8 bytes */
++	"r1 = r10;"
++	"r1 += -16;"
++	"r1 += r0;"
++	"r0 = *(u8 *)(r1 + 0);"
++"1:"
++	"r0 = 0;"
++	"exit;"
++	:
++	: __imm(bpf_get_prandom_u32)
++	: __clobber_all);
++}
++
++/* The same with an immediate store */
++SEC("socket")
++__log_level(2)
++__success __retval(0)
++__msg("r2 = *(u32 *)(r10 -4) {{.*}}R2=3")
++__naked void spill32_imm_into_high_half(void)
++{
++	asm volatile (
++	"r6 = 0;"
++	"*(u64 *)(r10 - 8) = r6;"
++	".8byte %[fp4_st_3];" /* LLVM-18+: *(u32 *)(r10 - 4) = 3; */
++	"r2 = *(u32 *)(r10 - 4);"
++	"r0 = 0;"
++	"exit;"
++	:
++	: __imm_insn(fp4_st_3, BPF_ST_MEM(BPF_W, BPF_REG_FP, -4, 3))
++	: __clobber_all);
++}
++
++/*
++ * What is known about the half farther from FP stays known. This passes
++ * without tracking the other half as well: it guards against a regression.
++ */
++SEC("socket")
++__success __retval(0)
++__naked void spill32_into_high_half_keeps_low_half(void)
++{
++	asm volatile (
++	"r6 = 0;"
++	"*(u64 *)(r10 - 16) = r6;"
++	"w1 = 3;"
++	"*(u32 *)(r10 - 8) = r1;"
++	"call %[bpf_get_prandom_u32];"
++	"*(u32 *)(r10 - 4) = r0;"
++	"r2 = *(u32 *)(r10 - 8);"
++	"r1 = r10;"
++	"r1 += -16;"
++	"r1 += r2;"
++	"r0 = *(u8 *)(r1 + 0);"
++	"r0 = 0;"
++	"exit;"
++	:
++	: __imm(bpf_get_prandom_u32)
++	: __clobber_all);
++}
++
++/* A second spill into the same half replaces the first one */
++SEC("socket")
++__failure __msg("access may be outside object bounds")
++__naked void spill32_into_high_half_twice(void)
++{
++	asm volatile (
++	"r6 = 0;"
++	"*(u64 *)(r10 - 8) = r6;"
++	"w1 = 0;"
++	"*(u32 *)(r10 - 4) = r1;"
++	"call %[bpf_get_prandom_u32];"
++	"*(u32 *)(r10 - 4) = r0;"
++	"r7 = *(u32 *)(r10 - 4);"
++	"r1 = %[single_byte_buf] ll;"
++	"r1 += r7;"
++	"r0 = *(u8 *)(r1 + 0);"
++	"r0 = 0;"
++	"exit;"
++	:
++	: __imm(bpf_get_prandom_u32),
++	  __imm_addr(single_byte_buf)
++	: __clobber_all);
++}
++
++/*
++ * Two paths spill distinct values into the half closer to FP: the path
++ * explored first must not stand for the other one. Both halves are read
++ * after the checkpoint, so that both are alive there.
++ */
++SEC("raw_tp")
++__failure __msg("access may be outside object bounds")
++__flag(BPF_F_TEST_STATE_FREQ)
++__naked void spill32_into_high_half_two_paths(void)
++{
++	asm volatile (
++	"r6 = 0;"
++	"*(u64 *)(r10 - 8) = r6;"
 +	"call %[bpf_get_prandom_u32];"
 +	"if r0 > 42 goto 1f;"
-+	"r6 = 0;"
++	"w7 = 0;"
 +	"goto 2f;"
 +"1:"
-+	/* causes out of bounds access on a second path, whatever half is read */
-+	"r6 = 100500;"
-+	"r1 = r6;"
-+	"r1 <<= 32;"
-+	"r6 |= r1;"
++	"w7 = 100500;"
 +"2:"
-+	/* Force a checkpoint before the spill. */
-+	"goto +0;"
-+	"*(u64 *)(r10 - 8) = r6;"
-+	/*
-+	 * Force stack cleanup, only the half of the slot at r10 - 4 is alive.
-+	 * Buggy verifier converted it to STACK_ZERO w/o proper precision propagation.
-+	 */
++	"*(u32 *)(r10 - 4) = r7;"
 +	"goto +0;"
 +	"r7 = *(u32 *)(r10 - 4);"
-+	/* Use r7 as an offset into a one-byte buffer. */
++	"r6 = *(u32 *)(r10 - 8);"
 +	"r1 = %[single_byte_buf] ll;"
 +	"r1 += r7;"
 +	"r0 = *(u8 *)(r1 + 0);"
 +	"exit;"
-+:
-+: __imm(bpf_get_prandom_u32),
++	:
++	: __imm(bpf_get_prandom_u32),
 +	  __imm_addr(single_byte_buf)
-+: __clobber_all);
++	: __clobber_all);
 +}
 +
- /*
-  * The first half-slot of a 64-bit spill holds its low 32 bits on little endian only.
-  * The test spills to r10 - 8. The first four bytes of the slot are an offset into one byte.
++/* The spill survives a checkpoint where the half farther from FP is dead */
++SEC("raw_tp")
++__log_level(2)
++__success
++__flag(BPF_F_TEST_STATE_FREQ)
++__msg("r2 = *(u32 *)(r10 -4) {{.*}}R2=3")
++__naked void spill32_into_high_half_checkpoint(void)
++{
++	asm volatile (
++	"r6 = 0;"
++	"*(u64 *)(r10 - 16) = r6;"
++	"*(u64 *)(r10 - 8) = r6;"
++	"call %[bpf_get_prandom_u32];"
++	"w1 = 3;"
++	"*(u32 *)(r10 - 4) = r1;"
++	"goto +0;"
++	"r2 = *(u32 *)(r10 - 4);"
++	"r0 &= 0xff;"
++	"if r0 > r2 goto 1f;"
++	"r1 = r10;"
++	"r1 += -16;"
++	"r1 += r0;"
++	"r0 = *(u8 *)(r1 + 0);"
++"1:"
++	"r0 = 0;"
++	"exit;"
++	:
++	: __imm(bpf_get_prandom_u32)
++	: __clobber_all);
++}
++
++#if (defined(__TARGET_ARCH_arm64) || defined(__TARGET_ARCH_x86) || \
++	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64) || \
++	defined(__TARGET_ARCH_arm) || defined(__TARGET_ARCH_s390) || \
++	defined(__TARGET_ARCH_loongarch)) && \
++	(__clang_major__ >= 18 || defined(__BPF_FEATURE_LDSX))
++/* A sign-extending fill of the half closer to FP */
++SEC("socket")
++__log_level(2)
++__success __retval(0)
++__msg("r2 = *(s32 *)(r10 -4) {{.*}}R2=-3")
++__naked void spill32_into_high_half_ldsx(void)
++{
++	asm volatile (
++	"r6 = 0;"
++	"*(u64 *)(r10 - 8) = r6;"
++	"w1 = -3;"
++	"*(u32 *)(r10 - 4) = r1;"
++	"r2 = *(s32 *)(r10 - 4);"
++	"r0 = 0;"
++	"exit;"
++	::: __clobber_all);
++}
++#endif
++#endif
++
+ char _license[] SEC("license") = "GPL";
 -- 
 2.53.0
 
