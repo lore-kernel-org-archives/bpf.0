@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614114;
-	b=v1/1aMg95e4N6l931pj7TCSEyrH8Izya9CtQGtUcNpOEif9jnaLfEfM6Fh9sem15ELqj
-	 GA3wUGFi4xAnV8MgoipicCEywZF1EK/byFlsFBPZrsuNT/ur9piz9FeXxV17Wc3I030UT
-	 mOTw59HDvA0rxzzx9Gmrmz0GB8GLwlpp7ZE9+Wt0thH5FJkmG6KdMIQhtyzOx9rJl4Obo
-	 bSHn+nBQELY7vVOP3L69rHTXxrqCeYbk6LRKt9CJqOUVd9phgseCKA+AVtLtcDA/K48C/
-	 edus+YMao0Qq5F/6xtnGZsSKztIdZ3vGcrtTxXgU5KUouEzui+pGYVchecJ0OSFveGQ==
+	t=1796614124;
+	b=F2mK0PffhfThPrjp/XuPN5bWz52vthYXD30mcM0fIwW0QGmWBWWuttGb76YbMBlA45U2
+	 z3et3yABJwFO9HnbDreg/tnRvT4J3EHbNix7TX2t9nIs3ciqJTLkTEnl8Iyelc1XG40Nh
+	 wagYtrWcplI749MuhAhWhg0RiBgd3fpjUNFL20ujuI/t2qTaBrR1WylEFJDOGU3k7v4qJ
+	 C5JQ50Pb8Kd3sy4jDu1Sl0VkNY+LX+CW3lryld6wpcEtd1Fy65O5+LuqI+XmdRwLpMtaw
+	 wisSjpVW5Fw22PZfp5CzyFkv/w6+qYZ89d1YEO0TJlzoLH3mUDLDFhOdq0Yy67c9Rrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796614124;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=VjHRXk0yGXPeCpGAq7p5molAn+Y53mrWJdhPfWbZdZs=;
-	b=w5qYkydXS8GU0aQBXWgHu/p448EDaaR4MDOwxc16SLJanzx4uOexuCzSzHPkzODEOLY6
-	 Uj2SPP9cwwNMIX7+bWTgES2oY7KAgA0PLeNey9I7qkQ2oXfeklzgPyV/qVupc9VJeEUs8
-	 lMy3eJ5gAoH9/NLozcA2tWYxLLxyaMeERkHAG2DVwoL6wn0SeFOEGSVaMo+l3KBzOinlU
-	 jMvHjKNRaSuLe1jBVs7xhjV3qr9ysYPk+jQikJNgFbrD5jsBdbXzeYEwyC7V2EdiHszV4
-	 1oe6jX6sPi8UgSbnteq8d7EL1nuqPHDzfO2Kl3/WyhDCqbbH+JRwX07KO7bGeO5KxYw==
+	bh=2lB00aULmKu9hvKEyfsCQrh7+GxwstPr3X5nWELKycY=;
+	b=eh1EXcHPZ7lTjYjVqcannyqxuaGLAHcLRE8I4KvLcEPO2HKr8IQ3jztMExSmw6ekSeFX
+	 Jk3sqYAittkbjL7dWeBdAiv25Cu+lNZgIiZZekQQZ/FeBynneFLT+/5a+tBX4A8W5FDwn
+	 z4uZXL9tDp06f+5kkXgjruwZNkE55/bgkexYKFhIpr0Nmg/bpG44sSXUrJxFknVePzDGV
+	 z+pVk4WbUF94L5hQPyavkgs7vXE6G0jFDEBht+AVAp0WOktpJwfEC7UDLCJHyTCwn3Dvu
+	 24bHdz1V/Ta4cm6LfsYidwDiCZlk5ysXz0gNfO6joDIUk4/v3i7rfBU5I7MizG2HeSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NeDU6Ly2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQsnUj+X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2318606A31D
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 03:28:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C9A6606A338
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 03:28:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NeDU6Ly2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75EDA1F00936;
-	Mon,  7 Dec 2026 03:28:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQsnUj+X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F0071F00A13;
+	Mon,  7 Dec 2026 03:28:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796614113;
-	bh=VjHRXk0yGXPeCpGAq7p5molAn+Y53mrWJdhPfWbZdZs=;
+	s=k20260515; t=1796614124;
+	bh=2lB00aULmKu9hvKEyfsCQrh7+GxwstPr3X5nWELKycY=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=NeDU6Ly2BkG+ltCdYo6wMraNHYSF7cmUW/Iruqt+YXLep+aY+xw2vRFo+Paa+szR+
-	 2h/2mFRobThhynfbqEh2Gl5vSJ6jvQbh8vfMrDwDT3OOBNpgjKnSIb/KbY5ecKjlFW
-	 4gVjQKQsCYpnb3Q8PnHbnB+IYdcLcpeMX9ldigcbIS82OSz9TWvzvWP4Khc76f8wgh
-	 ASI24MiDlYAzP8TU7cr7DaatSS5CRuZQVqj+bHarGGdJxETw9y62ItDhkUNp+7nrXn
-	 wUAJ1Kh/LS2VRb3bWaxvow1T/KH0gaQGtsYWRk46I6ckQ4z1FxHJcWGyHZLyrsb/az
-	 0nBlefuZbp3gQ==
-Message-ID: <sashiko-outbox-253215@kernel.org>
+	b=nQsnUj+XE3sNJAWxPfWO1Mnv763Ykmzkn0AEks7ZehP6YM+xCdu8NbUejjzsY9RUR
+	 1qTVrZIbDwsNj6ZgZDU9ALO4hEWbnBTmj6W+LN/QABdCIGAJqe2nCORX1YCJPfTrwc
+	 wrhB/Dm/OX/VwiQJ5op1QJjjUCxAWathtVor2amtZ0xHYLnsIBwjLr6yOYlV7fwVZR
+	 7YvEyqSL67gv7zReLN0j+Mqc+JHXDQZ0G2Wr0QY21Xx23sLA4WIwGYoU6qhQ8xZM/3
+	 l+Y8QPYXZ6Hz9RJOksTOGgyOY5rmakcjVCluAwJjks7dQ8U+gLd8DDkt/0s2He+U7V
+	 xPp2rl3q1xE3Q==
+Message-ID: <sashiko-outbox-253216@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 1/7] bpf: Load the arena base once per
- invocation
+Subject: Re: [PATCH bpf-next 5/7] bpf, x86: Combine pairs of insns
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261207030454.1522917-2-alexei.starovoitov@gmail.com>
+In-Reply-To: <20261207030454.1522917-6-alexei.starovoitov@gmail.com>
 References: <20261207030454.1522917-1-alexei.starovoitov@gmail.com>
- <20261207030454.1522917-2-alexei.starovoitov@gmail.com>
+ <20261207030454.1522917-6-alexei.starovoitov@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 03:28:33 +0000
+Date: Mon, 07 Dec 2026 03:28:43 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,117 +59,58 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] bpf: bpf_prog_sets_arena_base() sets base in arena-free
-  entries and callbacks
-- [Medium] bpf: jit_subprogs() excludes inlined bpf_loop callbacks via
-  raw addr_taken
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] bpf: narrowing BPF_PROBE_MEM32 DW load in do_jit() suppresses
+  arena faults
 --
 
-commit cf8e9aa47a38e8c6cc4af8b6575c7f4c7c0e376c
+commit 66f27f086c74b545f14da941691236291a5344e0
 Author: Alexei Starovoitov <ast@kernel.org>
 
-bpf: Load the arena base once per invocation
+bpf, x86: Combine pairs of insns
 
-This commit adds aux->direct_calls_only and bpf_prog_sets_arena_base() so
-x86-64 and arm64 JITs load the arena base register once in entry points and
-indirectly called subprogs instead of in every subprog that uses arena
-instructions.
+This patch teaches the x86-64 BPF JIT to fuse common instruction pairs
+and triples, including move-plus-add into lea, per-CPU loads into a
+single %gs-relative load, and 64-bit arena loads followed by 32-bit
+zero-extension into a 32-bit load.
 
-[ ... ]
-
-> diff --git a/include/linux/filter.h b/include/linux/filter.h
-> index 66dcdc86240fd..05ddcb0b93914 100644
-> --- a/include/linux/filter.h
-> +++ b/include/linux/filter.h
-> @@ -1329,16 +1329,27 @@ static inline unsigned int bpf_prog_size(unsigned=
- int proglen)
->  bool bpf_prog_has_arena_insns(const struct bpf_prog *prog);
-> =20
->  /*
-> - * Whether a JIT has to set up the arena base for @prog. A program bound=
- to
-> + * Whether @prog has insns that need the arena base. A program bound to
->   * an arena need not touch it, libbpf binds the arena of an object to ev=
-ery
->   * program in it. The flag caches bpf_prog_has_arena_insns() for the fun=
-ction
-> - * about to be JITed, see bpf_prog_jit_compile() and jit_subprogs().
-> + * about to be JITed, see bpf_prog_jit_compile() and jit_subprogs(). The=
- flag
-> + * of aux->main_prog_aux is for all functions of the program.
->   */
->  static inline bool bpf_prog_uses_arena_insns(const struct bpf_prog *prog)
->  {
->  	return prog->aux->uses_arena_insns;
->  }
-> =20
-> +/*
-> + * For JITs that keep the base in a callee saved register. The functions=
- that the kernel
-> + * or callx call load it for all that they call. Another prog, a trampol=
-ine or a helper
-> + * that runs in between preserves it.
-> + */
-> +static inline bool bpf_prog_sets_arena_base(const struct bpf_prog *prog)
-> +{
-> +	return prog->aux->main_prog_aux->uses_arena_insns && !prog->aux->direct=
-_calls_only;
-> +}
-
-[Severity: Medium]
-Does checking main_prog_aux->uses_arena_insns cause arena-free entries and
-callbacks to save, load, and restore the arena base register?
-
-In a multi-entry program merged by libbpf's bpf_object_load_shared(), every
-entry has main set and therefore direct_calls_only false.  A single arena
-access in one cold entry sets main_prog_aux->uses_arena_insns for the whole
-program.
-
-Every arena-free hot entry, as well as any arena-free callback such as
-bpf_for_each_map_elem(), then emits push/movabs/pop r12 on x86-64 and x28
-save/load/restore on arm64 on every invocation, partially reverting
-a8471eb0747f ("bpf: Set up the arena base only in functions that use it").
-
-Propagating arena usage over the direct call graph, similar to
-mark_arena_stack_entries() using bpf_call_graph_mark_callers(), would avoid
-charging unrelated entries and callbacks.
+> diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
+> index 3c492c055f806..bbe9c0b8f751a 100644
+> --- a/arch/x86/net/bpf_jit_comp.c
+> +++ b/arch/x86/net/bpf_jit_comp.c
 
 [ ... ]
 
-> diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-> index 58238249fce49..29942f0fc6a2d 100644
-> --- a/kernel/bpf/fixups.c
-> +++ b/kernel/bpf/fixups.c
-> @@ -2309,6 +2311,9 @@ static int jit_subprogs(struct bpf_verifier_env *en=
-v)
->  		func[i]->aux->arena_stack_size =3D prog->aux->arena_stack_size;
->  		func[i]->aux->arena_stack_entry =3D env->subprog_info[i].arena_stack_e=
-ntry;
->  		func[i]->aux->uses_arena_insns =3D bpf_prog_has_arena_insns(func[i]);
-> +		/* callx, helpers and kfuncs call nothing but subprogs with addr_taken=
- */
-> +		func[i]->aux->direct_calls_only =3D !main && !env->subprog_info[i].add=
-r_taken &&
-> +						  !env->subprog_info[i].is_exception_cb;
+> @@ -3390,6 +3566,10 @@ static int do_jit(struct bpf_verifier_env *env, st=
+ruct bpf_prog *bpf_prog, int *
+>  			if (BPF_CLASS(insn->code) =3D=3D BPF_LDX) {
+>  				if (BPF_MODE(insn->code) =3D=3D BPF_PROBE_MEM32SX)
+>  					emit_ldsx_r12(&prog, BPF_SIZE(insn->code), dst_reg, src_reg, insn->=
+off);
+> +				else if (BPF_SIZE(insn->code) =3D=3D BPF_DW &&
+> +					 !test_bit(i, ctx->jmp_target) &&
+> +					 is_zext(insn + 1, dst_reg))
+> +					emit_ldx_r12(&prog, BPF_W, dst_reg, src_reg, insn->off);
+>  				else
+>  					emit_ldx_r12(&prog, BPF_SIZE(insn->code), dst_reg, src_reg, insn->o=
+ff);
+>  			} else {
 
 [Severity: Medium]
-Should purely inlined bpf_loop() callbacks be excluded from
-direct_calls_only because of addr_taken?
+Can narrowing a 64-bit BPF_PROBE_MEM32 load to BPF_W silently suppress
+arena page faults on unaligned accesses?
 
-Every BPF_PSEUDO_FUNC reference sets subprog_info[i].addr_taken, and
-bpf_optimize_bpf_loop() never clears it after rewriting eligible bpf_loop()
-calls into direct BPF_CALL_REL instructions.  In an arena-using program, an
-inlined bpf_loop() callback therefore gets direct_calls_only =3D=3D false.
+check_ptr_alignment() returns 0 for PTR_TO_ARENA, so an unaligned 8-byte
+arena load at PAGE_SIZE - 4 before an unmapped page is allowed.  An
+8-byte load faults into ex_handler_bpf() -> bpf_arena_fault(), reporting
+the violation and zeroing dst_reg or unwinding.
 
-An arena-free inlined callback then regresses by saving, reloading, and
-restoring r12/x28 on every loop iteration, while an arena-using one misses
-the optimization of loading the arena base once per invocation.
-
-Allowing subprogs that satisfy is_inlined_loop_cb(sub) && !sub->via_callx to
-be marked direct_calls_only would avoid this.
+With a 4-byte load, only the mapped page is touched, so the fault is
+never raised and the program silently continues with the low 32 bits.
+Restricting this narrowing to loads known to be 8-byte aligned would
+preserve the fault semantics.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207030454.1522=
-917-1-alexei.starovoitov@gmail.com?part=3D1
+917-1-alexei.starovoitov@gmail.com?part=3D5
