@@ -1,94 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670835;
-	b=0dWp888QxKBzPA656I1Afv9AKxLFJPyTO2aek2YhpEjA/hbFQ3qE5ILkfzx+QnEIEhuH
-	 H968fw4XkFHrh5KiWOjxSbqyW4PeCRSPuKe0hsaRHi4XhnuHApdUUuLwqfnO/SbdPFdtc
-	 t3b+j7aHACR285iOdE9vEUgQ2RU5xeKK5SiIu5SxlfCSOgxT26vdSXm8N8B/VQHehisIN
-	 SD/TEqAchy0aonNoYCKG7chHm8ioa+Jd9cwRGCZpKbv9jTWKcNtIHxKjpMkcBzpx9oS/0
-	 smycvIlp9iLWbPCzl3cGnw/twkFkqONpvQp7CJGsoBCKMNHimgJBbUgcAMmfmorR04g==
+	t=1796671136;
+	b=avuWGfv8zF9enTJzJHa7gZjdGrrBiFje5E2ACJPSN2vbpO4w832FCcmBip7VV5wgP4Go
+	 axAuIGzPWSnDiAn6yOyAoypHeqmPHSLiIAIiW7MrZS4HiTtVqlK5YrpualT5fb3RCwRo9
+	 Qcg6LEFVUXiQ4xKO9RE0qsn+fQWHyv4l6zyZs0au3+4OvZOl5pj0q6SCw76Az/4FoIwQy
+	 CetKkxMyqfmpDqD9UH1yN0bwwxotEy76XUjVuxmkLFJt1oe8mIV4BkBFGQiPf1vF+DcTI
+	 lHewoux7/b/O2f1h5vVBl/r+cFHPg2kOzgrP/WzwMuSt9Cy6p2vX22vxc/kyg2HnM9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670835;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=bRwFaKvOslhPmbyXqxYYsBkDUUiTPbRWefrX/lFuGEo=;
-	b=3vzfXqBD2t7KYuI60eRA8c3GREphIPKVhDq2rbvU2VAq+QZ+EaT3eh6dKB+1hnIiNi8Y
-	 aJ5K65KO/Yfax9DenlHDEzQEaJw5CdcafK/KmA727rL9IVXkQjBgZ8x60aOl4nFXuuGsj
-	 A1dFCiR2Pus3/+53411LlGbB5yFFkVfiSyJGjS196HQXwcpg0kc2JlAeJ2bYjHbnZHGYi
-	 KryHWANAs+8+cyBWEVFLJ/enepqmLJx2eyKI++xcK8ETkqrz5mWOH8KCX1ZlVq7b9f6MQ
-	 73KpM5YHkFmNuW1ZaF7eaA5dkyoluQ51OErhNscrnKaeE7VnrGMdYRX9n9TCwpjFHcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671136;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=KCVm+G71RzvMZy4TCxkSKJZolkWdILnI8u6T0nw0kR8=;
+	b=Vvj2yQxd35glDkiZ1DZ3WU4r2MG0VUD3ZBf5/M3wiq3gGXeDuDepSfh+RozKN0JMLjoR
+	 qe5DXGXVj4kEND8ahy6PutnbFLTfJ7iugOPg374Z4dLlB7xQT21WAANqWBmcbQGswG4eX
+	 4zstNDtnshTWfzAK1ejjmkqK/YpY2qJVUZCTmzgSW/X+ZI/hlRNCJwFfQx/TaEjE6oXgC
+	 hOSn4z8vj876uWjCf8xL9ujyfyOyGFavOuiV0jHYBYsNeML7wDzJOdi4MpWip8V5sq3/Q
+	 x3SlTVIsdzQFWnkCq3PoQa2tWmixu/5uMiX5rnlr2Y3flEx46ScfIUr7O8uh+9t0eTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=etsalapatis.com;
-	spf=pass smtp.mailfrom=etsalapatis.com;
-	dkim=pass header.d=etsalapatis.com header.i=@etsalapatis.com header.a=rsa-sha256 header.s=google header.b=e7886d9Q;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNwkeyEL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB0B8606A31D
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 19:13:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB0B8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=etsalapatis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=etsalapatis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0BC3606A31D;
+	Mon,  7 Dec 2026 19:18:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=etsalapatis.com header.i=@etsalapatis.com header.a=rsa-sha256 header.s=google header.b=e7886d9Q
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so1625715a12.0
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 11:13:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=etsalapatis.com; s=google; t=1796670834; x=1797275634; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bRwFaKvOslhPmbyXqxYYsBkDUUiTPbRWefrX/lFuGEo=;
-        b=e7886d9QjJ91VaEqDqHfkyNjy/JZDMZJfpwZHy0KjSnUgQuR16HCBQ4rqTsVVNZp6E
-         MI4JW3IsOb4Ahy2cXzU6bZiaL1b7U2VdpvyiB/B4XBXk1UDyTELlgD4PcpENd+EgYpCu
-         qzlq7qMXKrIH4/sdbqNNgYuK8719PWc7kmijN9dEfF2mnQJTVrjrkmDDICKWehTZAnI/
-         108NkcKSzuJNy2otZjrTfnN99TSUncp7Rb0eFH216tzDBqKXzPnU6ZHVBUHiTeX3AVm9
-         m+pI/vp2bs1naYoi7DT97p5zCPCl/8HDzy8eOxzmvfLBPevHEH9uigDv4h6ogBYlI3Ka
-         7uSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796670834; x=1797275634;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bRwFaKvOslhPmbyXqxYYsBkDUUiTPbRWefrX/lFuGEo=;
-        b=cr1wjBgr/GJMIYHTdAn2ZqYOgP7pWzm3vzAZQ1csq4oPIcQM7sIoNtFa9SBMOVBcBN
-         w9nrZzqPNVOGj8Rf95D7koLK2qw01OR1qIBGdanfnRy6dgud740Bd3+991xMhkS7nM4A
-         VEwHdSdLCxsidlAVzSVVojX1TnojmjKy739qdPB8wsrbbD2gRbQFqe1vQxj+RnHDydPw
-         y/78f/2iRn9CZdWFJE9Ao0GHJF36NU1wMEKlislShCV37NUcPlYWVaJUb6aaHIdX/5CM
-         k5xfQ+wp8tdK9+xbFbmHtpOAK5EbGSROzq5FadwjzPXNHc9uzF4IrLXoNoe7AEoaa03t
-         RulA==
-X-Gm-Message-State: AB4q+uE0HL+8Ar32vWl0etJkMp3tjqJo5e39g6zcq9QLfv+X2KMiNqlH
-	Ep5v07Zb/nOsgQaBGAUY98vE43oZqAP8+9YQdcnpuDhX8HWeSUcgVwCZCmdGxKhCuCxMMQulLlr
-	TNWkjN2I=
-X-Gm-Gg: AZFdTZcT6WEBAuKGIyUBvWiY509DE0t6+yKkFKig86DYJ1+7NOhIsXNyapENOypERw9
-	q9uTcX7EueUAMpRGW204GfRkXpb3wv4sa33LbJb8BAwuFmvVU8Me4RHW0NYxtbZp2/6gtTJqRKR
-	WpmfhuL/stCCAz6bhirIeIhhAXTpei1z37u3/FikOWP2oZHW63CXKNT6nrfyymjxSPmWB0BBCVr
-	MuL2vX7HNOlK4mXFFQPj9KxPBvrWaHndVT0HBr5tk9Ptn5LBVfscHaq+uMRFYK6F26h5Vv6WD/b
-	qXW7fVcH/Bf8ESLblPcChlU0FmJQwDK8yQc3NBaX3S1nZcG2+9X6HDd0B1qPb/FNXufq0nONKmS
-	7bPiXFta9TO1BK/KdYqZ3wgN6x2Qp/LHXFZT1PUr1irSvZA6Hqi/LSNSEuJDMd7gVf4VIU4ZyCD
-	O1quO3EP/l25kH6DJ0R1hCpnPrhul04J90Tw1+Uqstyy0sci+hUxIqzA2j9RQfaRcwuvbN/6dEj
-	ZykQ6VGBUa5UJJFgbmXY+0X8kSv6fxRaEc47piZpMgvApNg4bt7AAp8qDMZ222DwGp8tQtT+wds
-	CR2Ni11jrIYgrP+LPg0/pIoJQPLfVPLGMbsXMf99jnrO4sa7UkZ6ZSpNP9ckYncC/cjDAIuR2sh
-	PyCyqHlz+ILW1d3nMtbJosxgLMd+PGYVvVVJ4tna3Oo3UrB8B
-X-Received: by 2002:a17:90b:4fd1:b0:3b5:728d:2d1b with SMTP id 98e67ed59e1d1-3b5e064f5f2mr10352970a91.43.1796670833968;
-        Mon, 07 Dec 2026 11:13:53 -0800 (PST)
-Received: from alpine05.ht.home (107-190-31-93.cpe.teksavvy.com. [107.190.31.93])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bda8849sm527671a91.8.2026.12.07.11.13.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:13:53 -0800 (PST)
-From: Emil Tsalapatis <emil@etsalapatis.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	daniel@iogearbox.net,
-	Emil Tsalapatis <emil@etsalapatis.com>
-Subject: [PATCH bpf v1] bpf: Deny tracing RCU read helpers
-Date: Mon,  7 Dec 2026 19:13:39 +0000
-Message-ID: <20261207191339.4929-1-emil@etsalapatis.com>
-X-Mailer: git-send-email 2.54.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNwkeyEL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3D9E1F00A07;
+	Mon,  7 Dec 2026 19:18:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796671136;
+	bh=KCVm+G71RzvMZy4TCxkSKJZolkWdILnI8u6T0nw0kR8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bNwkeyELdjGWYkXZWZ/gncdXeX/BzLt7UXv8zmUAxnljAJzlsVKPV1/KUrVW40wvb
+	 BW/xD/Wnn6J0m6QXpTrOkEu6Oz15dZiCMT200VWBV4+dW7iUm7wDjzHhxIG1NlORH9
+	 w4UYJ0FWq4un3cihMtOYxz2E/ZOs9u6PE/aXxFosMKK7SwSA36229WDKHmgzZhXZBC
+	 3HIzCNQiABxNjxf0XTaehPBPIKupgQfi6y7pmTz7Jt9IIW+X8cDNOi+Ik0Q6L/yF1O
+	 VHVBtAlFxdy9/SZPEOMcnl9SO0eH63H/HZJriD6TR1FiZkQGwdSKjqWrsyu2AtALqE
+	 m/oVHC407kWCQ==
+Message-ID: <sashiko-outbox-254863@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 11/20] digest_cache: Populate the digest cache from a
+ digest list
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
+Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
+ Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207145329.405000-9-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-9-roberto.sassu@huaweicloud.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 19:18:55 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -97,76 +62,219 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-With CONFIG_PREEMPT_RCU disabled, the compiler can emit out-of-line
-copies of __rcu_read_lock() and __rcu_read_unlock() that the verifier
-allows as tracing targets, risking recursive trampoline entry.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] digest_cache: kernel_file_open() in caller context poisons
+  INVALID_KEEP
+- [Medium] digest_cache: partial htables retained on
+  digest_cache_populate() error
+- [Medium] ipe: READING_DIGEST_LIST as IPE_OP_INVALID triggers WARN and
+  denies loading
+- [Medium] selinux: BUILD_BUG_ON_MSG bumped without handling
+  READING_DIGEST_LIST
+- [Medium] digest_cache: digest_cache_populate() reads file before
+  checking parser
+- [Low] digest_cache: GPL-2.0 modsig.c linked into Dual MIT/GPL module
+--
 
-Reject both helpers by name for single- and multi-target tracing
-attachments. The inline helpers can have zero or multiple BTF IDs.
+commit b862ea8f267946ac5068e3f48f2c2c52d99bf5d6
+Author: Roberto Sassu <roberto.sassu@huawei.com>
 
-Fixes: a0c109dcafb1 ("bpf: Add __rcu_read_{lock,unlock} into btf id deny list")
-Signed-off-by: Emil Tsalapatis <emil@etsalapatis.com>
----
- kernel/bpf/verifier.c | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+digest_cache: Populate the digest cache from a digest list
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index e7013ed8cadd..0e103df6cf40 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -24299,6 +24299,16 @@ static int check_ext_args(struct bpf_verifier_log *log, const struct bpf_prog *p
- 	return 0;
- }
- 
-+static bool is_rcu_read_lock_helper(const char *name)
-+{
-+	/*
-+	 * BPF trampolines can call these helpers. The inline implementations
-+	 * can have zero or multiple BTF IDs, so match by function name.
-+	 */
-+	return !strcmp(name, "__rcu_read_lock") ||
-+	       !strcmp(name, "__rcu_read_unlock");
-+}
-+
- int bpf_check_attach_target(struct bpf_verifier_log *log,
- 			    const struct bpf_prog *prog,
- 			    const struct bpf_prog *tgt_prog,
-@@ -24596,6 +24606,12 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
- 				btf_id);
- 			return -EINVAL;
- 		}
-+		if (prog_tracing && !tgt_prog && is_rcu_read_lock_helper(tname)) {
-+			bpf_log(log,
-+				"Attaching tracing programs to function '%s' is rejected.\n",
-+				tname);
-+			return -EINVAL;
-+		}
- 		if (prog_extension &&
- 		    (btf_check_type_match(log, prog, btf, t) ||
- 		     check_ext_args(log, prog, tgt_prog, subprog)))
-@@ -24732,10 +24748,6 @@ BTF_ID(func, rcu_read_unlock_strict)
- BTF_ID(func, preempt_count_add)
- BTF_ID(func, preempt_count_sub)
- #endif
--#ifdef CONFIG_PREEMPT_RCU
--BTF_ID(func, __rcu_read_lock)
--BTF_ID(func, __rcu_read_unlock)
--#endif
- BTF_SET_END(btf_id_deny)
- 
- /* fexit and fmod_ret can't be used to attach to __noreturn functions.
-@@ -24930,7 +24942,7 @@ int bpf_check_attach_btf_id_multi(struct btf *btf, struct bpf_prog *prog, u32 bt
- 	if (!t)
- 		return -EINVAL;
- 	tname = btf_name_by_offset(btf, t->name_off);
--	if (!tname)
-+	if (!tname || is_rcu_read_lock_helper(tname))
- 		return -EINVAL;
- 	t = btf_attach_func_proto(NULL, btf, btf_id);
- 	if (!t || !btf_type_is_func_proto(t))
--- 
-2.54.1
+This commit adds digest_cache_populate() to open a digest list, read it via=
+ a
+workqueue item with the new READING_DIGEST_LIST file type, strip any append=
+ed
+module-style signature, and parse the digests into the digest cache.  It al=
+so
+updates SELinux and IPE hooks for the new kernel_read_file_id value.
 
+[ ... ]
+
+> diff --git a/fs/digest_cache/modsig.c b/fs/digest_cache/modsig.c
+> new file mode 100644
+> index 0000000000000..d7cc2e284dbc0
+> --- /dev/null
+> +++ b/fs/digest_cache/modsig.c
+> @@ -0,0 +1,67 @@
+> +// SPDX-License-Identifier: GPL-2.0
+
+[Severity: Low]
+modsig.c is licensed GPL-2.0 only and linked into digest_cache.o, while
+fs/digest_cache/main.c declares MODULE_LICENSE("Dual MIT/GPL") and the
+other files in fs/digest_cache/ are Dual MIT/GPL.  Should the
+MODULE_LICENSE() declaration in main.c be updated to match?
+
+[ ... ]
+
+> diff --git a/fs/digest_cache/populate.c b/fs/digest_cache/populate.c
+> new file mode 100644
+> index 0000000000000..5046b9728a7a3
+> --- /dev/null
+> +++ b/fs/digest_cache/populate.c
+> @@ -0,0 +1,131 @@
+
+[ ... ]
+
+> +int digest_cache_populate(struct path *digest_list_path,
+> +			  struct digest_cache *digest_cache)
+> +{
+> +	struct digest_cache_read_work w;
+> +	struct file *file;
+> +	void *data;
+> +	size_t data_len;
+> +	int ret;
+> +
+> +	file =3D kernel_file_open(digest_list_path, O_RDONLY, digest_cache_cred=
+);
+> +	if (IS_ERR(file)) {
+> +		pr_debug("Unable to open digest list %s, ret: %ld\n",
+> +			 digest_cache->path_str, PTR_ERR(file));
+> +		return PTR_ERR(file);
+> +	}
+
+[Severity: High]
+Can calling kernel_file_open() in the triggering task's context
+permanently poison the digest cache for all users?
+
+Unlike kernel_read_file(), kernel_file_open() still runs in current's
+context.  Under TOMOYO, tomoyo_file_open() checks tomoyo_domain()
+instead of f->f_cred and returns -EPERM if a confined task triggers the
+first lookup; fanotify FAN_OPEN_PERM watches or break_lease() can also
+return -ERESTARTSYS if current has a pending signal.
+
+digest_cache_init() treats neither -EPERM nor -ERESTARTSYS as transient,
+so it sets INVALID_KEEP and pins the failed cache in dig_mark->dig_owner,
+breaking lookups for all users until inode eviction.
+
+Moving kernel_file_open() and the xarray store/erase into
+digest_cache_read_digest_list() and treating -ERESTARTSYS as transient
+would avoid this.
+
+[ ... ]
+
+> +	queue_work(system_dfl_wq, &w.work);
+> +	flush_work(&w.work);
+> +	destroy_work_on_stack(&w.work);
+> +
+> +	xa_erase(&digest_cache_files, (unsigned long)file);
+> +	fput(file);
+> +
+> +	ret =3D w.ret;
+> +	data =3D w.data;
+> +
+> +	if (ret < 0) {
+> +		pr_debug("Unable to read digest list %s, ret: %d\n",
+> +			 digest_cache->path_str, ret);
+> +		return ret;
+> +	}
+> +
+> +	data_len =3D digest_cache_strip_modsig(data, ret);
+> +
+> +	/* Digest list parsers initialize the hash table and add the digests. */
+> +	ret =3D digest_cache_parse_digest_list(digest_cache, data, data_len);
+
+[Severity: Medium]
+Does digest_cache_populate() need to open, read, and verify the entire
+digest list before checking whether a parser is available?
+
+digest_cache_parse_digest_list() resolves the format from
+digest_cache->path_str and returns -EAGAIN without inspecting data when
+no parser is registered and the caller lacks CAP_SYS_MODULE.
+
+Because digest_cache_init() maps -EAGAIN to INVALID_CLEAR, every
+unprivileged lookup while a modular parser is unloaded repeats the open,
+kworker flush, vmalloc/vfree, full-file read, and LSM verification.
+
+Checking parser availability before reading the file would avoid this.
+
+> +	if (ret < 0)
+> +		pr_debug("Error parsing digest list %s, ret: %d\n",
+> +			 digest_cache->path_str, ret);
+> +
+> +	vfree(data);
+> +	return ret;
+> +}
+
+[Severity: Medium]
+On a parse error, does this leave partially populated hash tables
+attached to digest_cache->htables?
+
+Parsers like digest_list_parse_tlv() allocate hash tables and entries
+before finishing validation and can fail later with -EBADMSG.  When
+digest_cache_init() sets INVALID_KEEP, dig_mark->dig_owner retains its
+reference so the partial tables stay pinned until inode eviction.
+
+Calling digest_cache_htable_free(digest_cache) on failure would release
+them immediately.
+
+[ ... ]
+
+> diff --git a/security/ipe/hooks.c b/security/ipe/hooks.c
+> index d878b52ceec84..274d48476d074 100644
+> --- a/security/ipe/hooks.c
+> +++ b/security/ipe/hooks.c
+> @@ -161,6 +161,10 @@ int ipe_kernel_read_file(struct file *file, enum ker=
+nel_read_file_id id,
+>  	case READING_X509_CERTIFICATE:
+>  		op =3D IPE_OP_X509;
+>  		break;
+> +	case READING_DIGEST_LIST:
+> +		/* No dedicated operation yet, use the global default action. */
+> +		op =3D IPE_OP_INVALID;
+> +		break;
+
+[Severity: Medium]
+Can mapping READING_DIGEST_LIST to IPE_OP_INVALID trigger WARN(1) or
+permanently block digest list loading under IPE?
+
+validate_policy() allows IPE policies with no global default action when
+all per-operation defaults are set.  Under such a policy,
+ipe_evaluate_event() hits WARN(1, "no default rule set for unknown op,
+ALLOW it") on every digest list read and fails open.
+
+Under an enforcing policy with a global default deny rule,
+ipe_evaluate_event() skips rule evaluation and returns -EACCES with no
+way to allow digest lists, causing digest_cache_init() to mark the cache
+INVALID_KEEP permanently.
+
+> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+> index 6c4c64d6e9042..cdd35ae2bd50e 100644
+> --- a/security/selinux/hooks.c
+> +++ b/security/selinux/hooks.c
+> @@ -4544,7 +4544,7 @@ static int selinux_kernel_read_file(struct file *fi=
+le,
+>  {
+>  	int rc =3D 0;
+> =20
+> -	BUILD_BUG_ON_MSG(READING_MAX_ID > 8,
+> +	BUILD_BUG_ON_MSG(READING_MAX_ID > 9,
+>  			 "New kernel_read_file_id introduced; update SELinux!");
+> =20
+>  	switch (id) {
+> @@ -4581,7 +4581,7 @@ static int selinux_kernel_load_data(enum kernel_loa=
+d_data_id id, bool contents)
+>  {
+>  	int rc =3D 0;
+> =20
+> -	BUILD_BUG_ON_MSG(LOADING_MAX_ID > 8,
+> +	BUILD_BUG_ON_MSG(LOADING_MAX_ID > 9,
+>  			 "New kernel_load_data_id introduced; update SELinux!");
+> =20
+>  	switch (id) {
+
+[Severity: Medium]
+Should selinux_kernel_read_file() and selinux_kernel_load_data() add a
+case for READING_DIGEST_LIST / LOADING_DIGEST_LIST instead of only
+bumping the BUILD_BUG_ON_MSG thresholds?
+
+As written, selinux_kernel_read_file() falls through default: break and
+returns 0 without checking any SELinux permission on the digest list
+file label, contradicting the commit message claim that SELinux handles
+READING_DIGEST_LIST.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
+39-1-roberto.sassu@huaweicloud.com?part=3D11
