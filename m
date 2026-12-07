@@ -1,73 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680020;
-	b=G1L0AmtvCPuyg/aY/YyqcVi5XDwHIrLinCybzsq1SrVP4wm4FL6s207pGcaGXDOx045k
-	 GsBFma7iO7jPGwJeSYHc4kfLBf1Oh8TjuyJBGUxHMnsm5JULiEKYlb/gUk+pLeKirmorq
-	 +SHoq0nop2bSlsx9pQI204HZXwNCh1NqSsCUaNnPcaeY0vIHXcxG4IwfdCaaBMe35K/vS
-	 C1CjgamSQgJ/YMCyL043Srij2OSikJ8JfJNAL47PCrqtoGevcSihJMGySfrJgyFmjz6qE
-	 wLDbl9nwH7XqXs7o5NKEr5EeJUaqKWpW1WIX0TV4nmSEVZOcqX+P21pc2FRgVDpoZBw==
+	t=1796680021;
+	b=H+OwQL0Qe2bp3WbFPxb+LTRx6l6+ngOKSkh3NMHg9zZWWwHkWqHLuqJcMEFv1WS2t5KN
+	 jJNeXjgn4LRhNwAyuuU+27SvWfb+mvnczmQV5Sg/y28n6IlPvMP21tkgZOCiRcS6HVvGZ
+	 n3mHBDowam8tMPuJrCbjqZsqOtT2AT78eYD1UAfk+HoKrA4T7bjg/LOFV87lpN4aJS8fO
+	 oHLS07so2X4H2kK62ogoOvzYP/dayur/WrWg/xPwc3VJNRlVJU9DckefCzKPlxK6GUj+b
+	 Pe5WJG2gKwKurRu1ysNuQAZCk9GX3MdSuRP2mC3UdafaF/ATpbdYT0x7Yc+jFxspFHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680020;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=XCcC33EISWB60rf3w0cFZ9tWEedCayvKT8d5OE2JzhQ=;
-	b=Mrhuu90mQJWtgLYEU3cBAGQQf1UpO916NAUzdtdZlEdpYjSUAJbqNndkqWUVOhsq11pO
-	 VW1vh19zB0u4/Jco6o60KBkAsJb/bguzozaHPSp/1aulwn5PYTza8Rfhsi3XJ/x6I3Mi/
-	 GFAXUe5Zl48RW+UDIqNQXmdiOdCCGFjnW9Y6JodE4jQu2iEQeRecXi9aeeHWlMaUyYVnR
-	 5jH9m4Yit9MK0eE09o64GL/GtAjhgh4VzolB2APnRz9kej8xwA0tq4e1cxdECRyxTnsZJ
-	 L+F37qrWXHOI2BaEAz+Y0wqHfpPUlyh04QcA1jOhF8K68RGl5G0UVf3oZ1t0TC7gGlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680021;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
+	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=6dtIi6Fg68jq/qNVWdzJm/8/9ltrf3LFh2vaG7mNjrE=;
+	b=o0SUrKi2mnxETv6yaLOs1GzsKhhk9eznSh+gsIzRq9HAWKVV64z0ae6oJ0+il+iPbs8d
+	 K2mWIzyo3vZVEOTssTP0xfhA8ughFd8jUsQi0Xqc1aOB65loGcAaUpubZcPl3PCdWrqD7
+	 C/Yi+Iot4D2xCCBfyMqoVyhuG+UnQYxP7k6WDjr9l/8A82V1aKmd3jsIbM99H1W6f9bNi
+	 Pf8h32dBUgyg3I5TlJ9PzbVeIQWU7gnMPr8vOoFfoPKeXGro6dohHavTmUhlI9OYHzonb
+	 hG02Gua0cNZySEnlib2OorZ9f4rCUhskq4WMHEEcAAcyDspoV7ftf+XYMMwpTg+B5Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+5ZzmoH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="icQAM/GQ";
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20182606A688;
-	Mon,  7 Dec 2026 21:47:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C0E606A69B
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 21:47:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27C0E606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+5ZzmoH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EFA31F00A07;
-	Mon,  7 Dec 2026 21:46:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680019;
-	bh=XCcC33EISWB60rf3w0cFZ9tWEedCayvKT8d5OE2JzhQ=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=P+5ZzmoHvQqDxVw3C4HuR6tc4bGwAV5chucTL3+qa1i2D84V5ry6OfzXW5KqFyeQN
-	 n26VcIgunx456AjXS0wfbaPJT9/Amen0ZsyIX0XUYjGkkzugIIBDGkJAKlPivAw628
-	 A8uRMfZhTGui0DB4lcqjDNZeqkGV80fEBMy4diSLnSBtLwP5gRD79rXjB+6f9CnQhw
-	 eu8kSKgUrke3DxCNQZUpkMYNY9NFgyWYkEDMnwpGvoSIfd3QQrOW+3nbIqdF6WJAbP
-	 18PmqnBXgvt/WmNQ98gUV49JKB1IaoPc9UHRqAA+3SCsCm8JtJwSHw1D/P8Wro666t
-	 4hn7yXndSrsbw==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id E6DEE780043;
-	Mon,  7 Dec 2026 16:46:58 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 16:46:58 -0500
-X-ME-Sender: <xms:UikXa4qtwewlELho0SR7Npb3-mywqCSac4Rljl2LRifDP3zasYPUyw>
-    <xme:UikXa5ezJ1MRgvDAfxKyLWE1SA1mGdlhYL22G3H0tRVGKqBrWwsO5-R00zACa-wb8
-    WEPWyyXU3NHT56CD8bhHSeYhJaaPJohaeAn8OFhj4iF6eH8Jgv4Kik>
-X-ME-Proxy-Cause: dmFkZTGvYDCLKBtI91mmf8Yg26fdGKK9xnKIvHlEqjQPuGbpNZsNghePvoKRuFrzUeQ6XZ
-    MNc9MDqq/HJ7P7WA8ALT251kF757bQwppSvOLQLk6SfFqeNr9YE7zoyfM6sCiYaRGyqtaZ
-    QeKSezSGGP6UNSqHQSRH4P9RxjnGKLWml0DN4Uz1Icfi/Lg+UnvsCC8hoT5ceI1BZE1n5S
-    jfZRbpP5MuzJH13ybPsG/sNfRl/tKlTJOTSpbiubwoqfFgq9Qa2ghn751X1/BsezfvfDLj
-    TYU/9uWl4LKOUT+/Sr2SVsi6SJPyrRKaamm9cIth0pQKknR0rFEP1uGWVOUT8xt+9lMisv
-    ArlM73OFd4hg5vRm8RibGDNgGvZStfrNUlr/zxUpjZc9qE1QGdjCLlTAT2+YMm+GyQ6TCK
-    I6bL8ztornLj60hSjf5LDM/Krn3STpwIF+2h83/yGcoUPmDh0f8CNEFDNK7SE4L88Idzrs
-    XeLqL+3LDbsdMnbQqOlq5Pp+SVJlnI0AquHe6Xj3Y/Ebkodp86yu8rrC0zOVAyV6sL8JNi
-    REODg++HLFYbS6Y6CXYq2Q3iNhUnKOwtTbEJhHL8D7xiB6xXZtX7UzwEw2URjsRnm/nyYo
-    0qlfq7umCR8mu/E0IhKWbtE9CfbYCD4sgh0Hd9QmYSQOjemvDJDXxx9eoKcg
-X-ME-Proxy: <xmx:UikXax3AigYaMJJw_eMaJZB12eRrl4Q1soo3iuBUuiuPhW5d81Fz5Q>
-    <xmx:UikXa_wJL-DDmZ-pgk4rENBUWdsKuOLJkxnRH009wBEZcsPSzlQGkw>
-    <xmx:UikXa3s-7rjQPN2GNktjNm63EWCmcz6YqIgydBvfZRqxpO853fOKEQ>
-    <xmx:UikXawNfyeeCWhL0jHsOz288ooiVQwXYeFGDYwtfCILtGuyYmBu-DQ>
-    <xmx:UikXa_yV8SOZY0CiVQFyDnpyqAtH0jMqG3uDdnTYkgnCYA4dCyNraz9D>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id B4EBAF60088; Mon,  7 Dec 2026 16:46:58 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=icQAM/GQ
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b5e1644e2fso1618017a91.2
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 13:47:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796680020; x=1797284820; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6dtIi6Fg68jq/qNVWdzJm/8/9ltrf3LFh2vaG7mNjrE=;
+        b=icQAM/GQnPoQQSit121SoGg+sN8PKkxR8sPiXn+KBVItZbsNkKyDmPf4VBOaCv+44K
+         pyxhVt4L7rm4ixTmholRjlJzPjG4as5jUN0a0AqzCXT9hAfYp7Lf1rN8mbPIGd2Brd2i
+         MObQYWc4VCfRMntD5DXwLtJIOJ4zIcO8rcI9slubxKLUiz7ZROaN+Wnf1Nbq6XKIjbsD
+         XQDtQZqscXDAMCEar08qGeBIP+PtgCdUJCJVsZ/NDUeZ9n94P4WOgPRM5SKEaY7tQ2Cs
+         chA9XKBd8I4StowH9JwjkWyhRBHgYxsJxiGjO9Jo/LdwFynEUeq9fkBqAZFw9p62qbd9
+         o3uA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796680020; x=1797284820;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6dtIi6Fg68jq/qNVWdzJm/8/9ltrf3LFh2vaG7mNjrE=;
+        b=JPTZ8reSErCilff+Hvek/98G/KR09hd9FOeoU1IUiS9M4ytc57kHSznUTQiIUohknN
+         qqZ5/n5oUMeyEyQlAMteQyw5J+oHVM8I1t3Nu6CoESM9W9D0ZnlFlG7xGQw5cFPj8gNA
+         bw7I3Zhw9Q+KSurPPJrAdU8T0vX76oqbOG19IVaoNBQWqtrvbG3bmvtfch3fpeCAE69+
+         mVUFYTQACQedzm4SjOjr0debiGmC2BSNyvZyY8PLmFKCiOUi/Q0gIjruEkyHjT8rWFCZ
+         Py3SzCsk4G2IplQLRF3DnA1D6VekFKf/EvjIe6uP3A+6FzfSuT5sFZrOJsFI7O19PU+U
+         4dgA==
+X-Gm-Message-State: AB4q+uFFPElkCqFAgryhm76oLFq94WRrp5sKdjvidKUE/hsTUo5rbXZL
+	eIYR0uVbFDTQZ8ikuTb5gwfvWjyfXnAgRvP06tkh2t/QliI82MD6DFgHQOuOjA==
+X-Gm-Gg: AZFdTZdgw0LLi0fjaZt99Oq8kesViMKZ1oCaWrT7KS90YcRb3Cp6jGK2oXpT10FtC5B
+	k4VpyZRU/uZn2Mma9RZg4hUSGfZrsnEmetc/JL/JsDAdq1M3C7JXCX3cQHdwyxzEbvpZf2oYipz
+	JwIZ3PVCpKb3M0ndcAqxAGU/gMdYD7HU0m5xjMWJObqK/PDMiK/jMltPGv7vJ7QS9LTMS552vww
+	OTwd+HTKGJD436wQ7paA+WHmgHIRkMDh/ofcrrXKxrG7Txcxsyt0crlmwLrwLj3osHT9ZORYZB9
+	fYeAjSAS5labgjIaK4LYkGLtTdSO3CNZ89w5jye80kCQQyAGJDqPy5RICYmPX1adZOIhfCMZeLW
+	cGM6Oc6rlzDjjLIud9Vgy7gesbYUIOXDWgxXjDezqMF6luGu0N+sUY21JIrpqCdlmdPsuSc/a5P
+	QRypam5BKIQsBt8Ixw543UAuFUomR2mPah55h43/W5J/5bNbNdCFTDrVYHKW2Xw0Mq0Q/PN/7YP
+	6wZEWDaXzPiGv3mB2arHFyxFGTsZjhQqrZUIFNsytpY6gP++2PUA8O7L8yh/qBEcv3ediO3E2zr
+	a+2GxPli29m+rxBrORuORju90GG/wBhD9ZzctHanyMXn/bjpcWoSZSW0BPX4BcRQSYfOS/02J/8
+	vQzLDj/ekehyza+P3rEWYaJnRAKU5jDRI8g==
+X-Received: by 2002:a17:90b:4490:b0:3ac:7556:8eed with SMTP id 98e67ed59e1d1-3b5e0626070mr10387798a91.44.1796680020498;
+        Mon, 07 Dec 2026 13:47:00 -0800 (PST)
+Received: from localhost ([153.61.198.253])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e0c77eab9esm3185690b3a.11.2026.12.07.13.46.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 13:46:59 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 21:46:59 +0000
+Message-Id: <DNETWU894459.MXG4RIXG1QAN@gmail.com>
+Cc: <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
+ <linux-pci@vger.kernel.org>, <iommu@lists.linux.dev>,
+ <gregkh@linuxfoundation.org>, <kuba@kernel.org>, <bhelgaas@google.com>,
+ <robin.murphy@arm.com>, <saeedm@nvidia.com>, <leonro@nvidia.com>,
+ <tariqt@nvidia.com>, <mbloch@nvidia.com>
+Subject: Re: [PATCH bpf-next 07/12] net: bpf_nic: Add a driver for igb
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Linus Torvalds" <torvalds@linux-foundation.org>
+In-Reply-To: <CAHk-=wjhFNqv9CYa8FVhsZeQ5MHysk9Far4ONPK-YQ_cWZfWzA@mail.gmail.com>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <20261207205900.4033348-8-alexei.starovoitov@gmail.com> <CAHk-=wjhFNqv9CYa8FVhsZeQ5MHysk9Far4ONPK-YQ_cWZfWzA@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -77,167 +102,79 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AIz4UmlSrrao
-Date: Mon, 07 Dec 2026 16:46:38 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
- akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
- kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
- memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev,
- song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
- dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
- sched-ext@lists.linux.dev, linux-mm@kvack.org, mason@kernel.org
-Message-Id: <20261207195925.14861-5-mason@kernel.org>
-In-Reply-To: <20261207195925.14861-1-mason@kernel.org>
-References: <20261207195925.14861-1-mason@kernel.org>
-Subject: [PATCH v3 4/7] drm/amdkfd: fix exit races in kfd_create_process()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-KFD_IOC_DBG_TRAP_ENABLE causes a use-after-free or an oops if the
-debugged process exits at the same time.
+On Mon, Dec 7, 2026 at 1:21 PM Linus Torvalds <torvalds@linux-foundation.org> wrote:
+>
+> This looks interesting, but does bpf really have to have this
+> disgusting pattern where you have typeless initializers?
+>
+> It's not the 80's any more. We use proper types. Why can't bpf structs do it?
+>
+> Having to cast to 'void *' is a sign o fa design problem. Could
+> whatever design that forces this be improved on?
 
-create_process() takes a reference on the debugged thread's group
-leader. But nothing keeps the leader once that thread has been reaped,
-so it may already have been freed. kfd_create_process() also reads the
-thread's mm several times, although an exiting thread sets it to NULL.
+tbh that 'void *' cast wasn't on my radar as something to fix,
+since the verifier does full type check of bpf prog args vs what struct-ops
+declares as an interface in the kernel, so compiler cast like 'void *'
+are there just to shut up C compiler.
 
-The fix used here is to read the leader and the mm only once, and to
-take a reference before they can go away.
+The underlying reason for the cast is now historical.
 
-Fixes: 0ab2d7532b05 ("drm/amdkfd: prepare per-process debug enable and disable")
-Signed-off-by: Chris Mason <mason@kernel.org>
----
- drivers/gpu/drm/amd/amdkfd/kfd_chardev.c |  2 +-
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |  3 ++-
- drivers/gpu/drm/amd/amdkfd/kfd_process.c | 33 +++++++++++++++---------
- 3 files changed, 24 insertions(+), 14 deletions(-)
+BPF ISA used to have 5 args max, but struct-ops needed 6+ args,
+so bpf trampoline saves all args on the stack and bpf prog gets
+a pointer to them.
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-index 3984b2c3bf45d..a46a4e498ac51 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-@@ -3363,7 +3363,7 @@ static int kfd_ioctl_create_process(struct file *filep, struct kfd_process *p, v
- 		return -EINVAL;
- 	}
- 
--	process = create_process(current, false);
-+	process = create_process(current, current->mm, false);
- 	if (IS_ERR(process)) {
- 		mutex_unlock(&kfd_processes_mutex);
- 		return PTR_ERR(process);
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-index 70d67f9d8cd75..e70d47ec8617d 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-@@ -1113,7 +1113,8 @@ struct amdkfd_ioctl_desc {
- };
- bool kfd_dev_is_large_bar(struct kfd_node *dev);
- 
--struct kfd_process *create_process(const struct task_struct *thread, bool primary);
-+struct kfd_process *create_process(const struct task_struct *thread,
-+				   struct mm_struct *mm, bool primary);
- int kfd_process_create_wq(void);
- void kfd_process_destroy_wq(void);
- void kfd_cleanup_processes(void);
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-index 336c66d9c5a73..6d35dd7db4c6f 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-@@ -66,8 +66,6 @@ static struct workqueue_struct *kfd_process_wq;
-  */
- static struct workqueue_struct *kfd_restore_wq;
- 
--static struct kfd_process *find_process(const struct task_struct *thread,
--					bool ref);
- static void kfd_process_ref_release(struct kref *ref);
- 
- static void evict_process_worker(struct work_struct *work);
-@@ -966,9 +964,11 @@ static void kfd_process_free_id(struct kfd_process *process)
- struct kfd_process *kfd_create_process(struct task_struct *thread)
- {
- 	struct kfd_process *process;
-+	struct mm_struct *mm;
- 	int ret;
- 
--	if (!(thread->mm && mmget_not_zero(thread->mm)))
-+	mm = get_task_mm(thread);
-+	if (!mm)
- 		return ERR_PTR(-EINVAL);
- 
- 	/* If the process just called exec(3), it is possible that the
-@@ -999,13 +999,13 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
- 	}
- 
- 	/* A prior open of /dev/kfd could have already created the process.
--	 * find_process will increase process kref in this case
-+	 * kfd_lookup_process_by_mm will increase process kref in this case
- 	 */
--	process = find_process(thread, true);
-+	process = kfd_lookup_process_by_mm(mm);
- 	if (process) {
- 		pr_debug("Process already found\n");
- 	} else {
--		process = create_process(thread, true);
-+		process = create_process(thread, mm, true);
- 		if (IS_ERR(process))
- 			goto out;
- 
-@@ -1025,7 +1025,7 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
- 	}
- out:
- 	mutex_unlock(&kfd_processes_mutex);
--	mmput(thread->mm);
-+	mmput(mm);
- 
- 	return process;
- }
-@@ -1680,7 +1680,8 @@ void kfd_process_set_trap_debug_flag(struct qcm_process_device *qpd,
-  * On return the kfd_process is fully operational and will be freed when the
-  * mm is released
-  */
--struct kfd_process *create_process(const struct task_struct *thread, bool primary)
-+struct kfd_process *create_process(const struct task_struct *thread,
-+				   struct mm_struct *mm, bool primary)
- {
- 	struct kfd_process *process;
- 	struct mmu_notifier *mn;
-@@ -1692,13 +1693,20 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
- 
- 	kref_init(&process->ref);
- 	mutex_init(&process->mutex);
--	process->mm = thread->mm;
--	process->lead_thread = thread->group_leader;
-+	process->mm = mm;
- 	/*
- 	 * Take the reference on the lead thread before the process can be
- 	 * released through kfd_process_wq_release(), which drops it again.
-+	 * A process that's being debugged can exit meanwhile.
- 	 */
--	get_task_struct(process->lead_thread);
-+	rcu_read_lock();
-+	if (pid_alive(thread))
-+		process->lead_thread = get_task_struct(READ_ONCE(thread->group_leader));
-+	rcu_read_unlock();
-+	if (!process->lead_thread) {
-+		err = -ESRCH;
-+		goto err_lead_thread;
-+	}
- 	process->n_pdds = 0;
- 	process->queues_paused = false;
- 
-@@ -1816,8 +1824,9 @@ err_init_apertures:
- err_process_pqm_init:
- 	kfd_event_free_process(process);
- err_event_init:
--	mutex_destroy(&process->mutex);
- 	put_task_struct(process->lead_thread);
-+err_lead_thread:
-+	mutex_destroy(&process->mutex);
- 	kfree(process);
- err_alloc_process:
- 	return ERR_PTR(err);
+So BPF_PROG() macro hides it from humans, but not from the compiler.
+
+  int BPF_PROG(igb_poll, struct bpf_nic *nic, struct bpf_nic_poll *poll)
+
+is really
+
+  int igb_poll(unsigned long long *ctx)
+  {
+          return ____igb_poll(ctx, ctx[0], ctx[1]);
+  }
+
+and igb_poll() doesn't match .poll in struct bpf_nic_ops. Hence the cast.
+
+As a stopgap we can add a macro like 
+
+  #define BPF_NIC_OP(name, args...)                                     \
+  __prog_##name(unsigned long long *ctx) asm(#name);                    \
+  typeof(__prog_##name(0)) name(args);                                  \
+  static __always_inline typeof(__prog_##name(0))                       \
+  ____##name(unsigned long long *ctx, ##args);                          \
+  typeof(__prog_##name(0)) __prog_##name(unsigned long long *ctx)       \
+  {                                                                     \
+          _Pragma("GCC diagnostic push")                                \
+          _Pragma("GCC diagnostic ignored \"-Wint-conversion\"")        \
+          return ____##name(___bpf_ctx_cast(args));                     \
+          _Pragma("GCC diagnostic pop")                                 \
+  }                                                                     \
+  static __always_inline typeof(__prog_##name(0))                       \
+  ____##name(unsigned long long *ctx, ##args)
+
+
+and the casts will be gone:
+
+  -int BPF_PROG(igb_poll, struct bpf_nic *nic, struct bpf_nic_poll *poll)
+  +int BPF_NIC_OP(igb_poll, struct bpf_nic *nic, struct bpf_nic_poll *poll)
+
+  -       .poll           = (void *)igb_poll,
+  +       .poll           = igb_poll,
+
+but I suspect you won't like it and I don't like it either.
+
+Now BPF has support for 6+ arguments. So both bpf trampoline and
+struct_ops can be redesigned to pass arguments in a natural way.
+Then the prog will be a normal C function without macros and casts:
+
+  SEC("struct_ops")
+  int igb_poll(struct bpf_nic *nic, struct bpf_nic_poll *poll)
+
+This might improve performance too, since copy to stack
+will be gone and the cost of bpf trampoline and calling from
+kernel into bpf via struct-ops will be lower.
+
+I'll start on that. That was a good nudge.
 
