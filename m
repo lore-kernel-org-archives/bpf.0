@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646319;
-	b=CuQUber9yXEf+IM/ND/w5Z5cb7qCgxZrz7otseHUMJRogBn4/urXScSE5iXUT9xeRDMa
-	 IE4ghU+DM27yJLWjA0/4w7RMOQOypoqhyV/4JCXqGcWeHhU5D4GPgchVN1PV++71vL3oT
-	 r0gh6GzfbPgznvXjzv/RT0liNqpQmXKwwTJ1zBLdYTrgrnxtKTjkYccVMQp5RAdS4+zYM
-	 TS/X09KWERa9zBEazxCh0egSET1pPrlV8KltYHQvMo5+FOPDmvuIw4Br2HH/jV/eKUYXi
-	 3EH2Gk1d+PurpMtALN6uQIqFDtsPfhC/REPfQjMtG62Uziq/OL8m75jfzVx4hLaiFjg==
+	t=1796646549;
+	b=yPdzh6WgbM+6SA4hg4H5xJzyDNZ4aNhdqtJ3L9CmAJbGau2hRSKGpx0XzHY2iEVmavpw
+	 2mwHQ/9kLPleEbp3pI+jls5ZTyUo9K2azG5Htg24cA7wmVy9a6gOk7BF5yAAnsy0Q74V8
+	 0ihWq0kJkxWXovBiHoHWuW2ey9mCcAZTz1XdSyOIGBq/9hhtnCps93IEoIfHuldThNWAx
+	 UP8mi3B337NxCO83O0nXCu2TvRlU5o/qn3+KSW2IV9J/goC1VAr7yr+MuXPi+S7ecSB3g
+	 ZUpniiz/iJ01O0+4cfqObfP2cyP1kahgs8j/dpymOmD0FK+KhYzuUX81TIyiM6vVu7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646319;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=9qaYgZ32jaU5gQxPAabmIshRA8Y73QAomPquh4ffVbQ=;
-	b=F6V/3xhM/NMam94iXUhR/wd44ZawmIptS73STXuqFip/DbaOdfMSZULScDbMkxwlYQ0y
-	 STPURiVrITcZ8Ph/GLJjmjvWJvQm4/IQwt4lsemRJzanC5mPpg1dKYWBgrBt94WXfq+9W
-	 Uk3oqDglB1nNoLNARGynJNgxveWKGctlrWmmrb1F1+7vd7elEWK0M6meQ53Ams6iTlL4e
-	 2Rjbcn4U4Ez/+IdbiJs1Y64npLw/XggIm/9QyfOJ+9huEm+mToeUDrs6jHMEf6Vz9f6ry
-	 zgkOB72EbIfBoKJC306uf1/5OW+JF5XyX4+vijD6Ew+WHd87B63J49dtlx9lEJrGwzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646549;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=nzzbbbKdJIRpVzxdDIq5kq/7IUfyP6IiNavhpjbNukg=;
+	b=oZZHdBKFdqsvIGhco4CIIQZ7dGksivbIyqBAIN6uqxBDlwfOXDvKPPVSfN4yha4RBG3b
+	 9ucHUSTTk7eSuwQf+Zjl6RRvX0UU6Nr6kwyHW/o/IQpiWOmvLTsZQDHVvXDM74osVWTGH
+	 6IY4LCk0IfZuljALoA/L4dm9cZ+g2h/iuFsqe6GV0hXHUSvYvaLg4x9oFw2tQiCpcdGUm
+	 vFJGwCIFJW+2s4rCrMiKUGZF8CxifKbsSuePTvGbKv8zeNuWZ7VXjwXBHrmh6D9njOxyV
+	 Fnu2FGsbH93XSOMMJjQSePHLA7T1B6gtztiAByszjmcHMfdhW8LWUmICzMDI+WqWLlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csGbbn1s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uif2euSL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7F2C606A31D
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 12:25:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5E23606A31F;
+	Mon,  7 Dec 2026 12:29:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csGbbn1s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 552F31F00A11;
-	Mon,  7 Dec 2026 12:25:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uif2euSL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AB1D1F00936;
+	Mon,  7 Dec 2026 12:29:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646319;
-	bh=9qaYgZ32jaU5gQxPAabmIshRA8Y73QAomPquh4ffVbQ=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=csGbbn1sADPNArkXzvHRrdh94ACMQSo+wA2mzf+UVwVGvFBCZFeTiQJAUJef2Yq/s
-	 tbvl6mrjN8rjSAaWKEZ39ZHwRXhsExUkb70wIfx6oehm3gECevnGQdYkB55CKIM5Dc
-	 KITHu+x4kfMPh2jhv9OXYTK8xlHrXaMDL+Ov4B+BCCyweliY5pdL6v9+4kvyYrRgRR
-	 xBocekT+QRADdhxVfIZaZrDIigp7DrjihD06NdVnbTa9T87NOoihmWtMUGVQdHLbut
-	 HCxCmu1wRGzoFR//fUzyr277BjnX5EJJtog4QioxDgOSMvLY/D6mCjyBM/i5R3+Y6E
-	 /PVUSphc13fyA==
-Message-ID: <sashiko-outbox-254013@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2 2/3] libbpf: Load objects with weak typed
- ksyms on kernels without BTF
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?R2V5c2xhbiBHcmVnw7NyaW8=?= <gg@condado.dev>, bpf@vger.kernel.org
-In-Reply-To: <20261207-libbpf-weak-typed-ksyms-no-vmlinux-btf-v2-2-92ae7ea3ed1a@condado.dev>
-References: <20261207-libbpf-weak-typed-ksyms-no-vmlinux-btf-v2-0-92ae7ea3ed1a@condado.dev>
- <20261207-libbpf-weak-typed-ksyms-no-vmlinux-btf-v2-2-92ae7ea3ed1a@condado.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:25:18 +0000
+	s=k20260515; t=1796646549;
+	bh=nzzbbbKdJIRpVzxdDIq5kq/7IUfyP6IiNavhpjbNukg=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=Uif2euSL5bTu7CaSfBsImBNbSKun+n8aua/52ySes3uh0QYftx159TEchBH5BJz4m
+	 uUdfESM8nZr9oMjwCO3Il0NUVEN9j5rCtkcXdca/i+CJ0sU25vvxOFWShnEspDmiN/
+	 CyF65w0ZGu0iCFtNUgJxjOoOq7lZ+qz4wt1Surjo/oH39iorPi/v1gE8IEhTy2OSn5
+	 AS6Ia6RE56jzN79cD9Va546G2JgeGKpT8QmkFUvIXV0IX796dOuEf2NrBiTTbMY7+V
+	 q4MUAj//v20cNIOCktm2fnInGms3LaYAAS1gzTWL9z6CFqpJFCDf2LSPImGULV7yup
+	 7qewucXNaH73w==
+Content-Type: multipart/mixed; boundary="===============0649974405587126731=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,63 +48,84 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Message-Id: <573ebf123f0e01aa76873ffe6827ec6f8f2b509ffe33894039298f85528a3472@mail.kernel.org>
+In-Reply-To: <20261207-libbpf-weak-typed-ksyms-no-vmlinux-btf-v2-2-92ae7ea3ed1a@condado.dev>
+References: <20261207-libbpf-weak-typed-ksyms-no-vmlinux-btf-v2-2-92ae7ea3ed1a@condado.dev>
+Subject: Re: [PATCH bpf-next v2 2/3] libbpf: Load objects with weak typed ksyms on kernels without BTF
+From: bot+bpf-ci@kernel.org
+To: gg@condado.dev,bpf@vger.kernel.org
+Cc: andrii@kernel.org,eddyz87@gmail.com,ihor.solodrai@linux.dev,ast@kernel.org,daniel@iogearbox.net,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,wusamuel@google.com,shuah@kernel.org,linux-kselftest@vger.kernel.org,linux-kernel@vger.kernel.org,tweek@google.com,gg@condado.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon,  7 Dec 2026 12:29:07 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] libbpf: bpf_object__resolve_externs() masks vmlinux BTF
-  errors as -EINVAL
---
+--===============0649974405587126731==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 431a59db06a014bcb79924d2c6a2697a5df94167
-Author: Geyslan Greg=C3=B3rio <gg@condado.dev>
+> libbpf: Load objects with weak typed ksyms on kernels without BTF
 
-libbpf: Load objects with weak typed ksyms on kernels without BTF
-
-This commit removes typed ksyms from obj_needs_vmlinux_btf() and instead
-loads vmlinux BTF inside bpf_object__resolve_ksyms_btf_id(), treating
--ESRCH as unresolved so objects with only weak typed ksyms can load on
-kernels without BTF.
+TL;DR: Possible error-code change in libbpf: if vmlinux BTF fails to load for
+typed ksyms (e.g. unreadable file), resolve_externs() may now return -EINVAL
+instead of the real error, contradicting the commit message.
 
 > diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-> index e3e17bbfa960f..ebf594f5371e5 100644
 > --- a/tools/lib/bpf/libbpf.c
 > +++ b/tools/lib/bpf/libbpf.c
 
 [ ... ]
 
-> @@ -9970,6 +9960,14 @@ static int bpf_object__resolve_ksyms_btf_id(struct=
- bpf_object *obj)
+> @@ -9972,6 +9962,14 @@ static int bpf_object__resolve_ksyms_btf_id(struct bpf_object *obj)
 >  	struct extern_desc *ext;
 >  	int i, err;
-> =20
+>  
 > +	/*
 > +	 * No kernel BTF: typed ksyms stay unresolved, the caller rejects
 > +	 * strong ones.
 > +	 */
-> +	err =3D bpf_object__load_vmlinux_btf(obj, true);
+> +	err = bpf_object__load_vmlinux_btf(obj, true);
 > +	if (err)
-> +		return err =3D=3D -ESRCH ? 0 : err;
+> +		return err == -ESRCH ? 0 : err;
 > +
 
-[Severity: Medium]
-Does bpf_object__resolve_externs() mask the non-ESRCH error returned here
-as -EINVAL?
+The commit message says "Any other error loading kernel BTF stays fatal."
+Is the original error code still what bpf_object__load() returns here?
 
-tools/lib/bpf/libbpf.c:bpf_object__resolve_externs() {
+The caller discards the code:
+
+bpf_object__resolve_externs() {
     ...
 	if (need_vmlinux_btf) {
-		err =3D bpf_object__resolve_ksyms_btf_id(obj);
+		err = bpf_object__resolve_ksyms_btf_id(obj);
 		if (err)
 			return -EINVAL;
 	}
     ...
 }
 
-Previously, bpf_object_prepare() loaded vmlinux BTF for typed ksyms and
-propagated errors like -EACCES or -ENOMEM to bpf_object__load().  When no
-other consumer needs vmlinux BTF, callers now get -EINVAL instead.  Should
-bpf_object__resolve_externs() propagate err directly?
+Before this patch, obj_needs_vmlinux_btf() returned true for a typed ksym,
+and a failure came from bpf_object__load_vmlinux_btf(obj, false) in
+bpf_object_prepare(), with its error code reaching bpf_object__load()
+unchanged.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-libbpf-wea=
-k-typed-ksyms-no-vmlinux-btf-v2-0-92ae7ea3ed1a@condado.dev?part=3D2
+Consider an object whose only need for kernel BTF is typed ksyms, with
+/sys/kernel/btf/vmlinux present but unreadable.  btf__load_vmlinux_btf()
+would return something like -EACCES or -ENOMEM, but bpf_object__load()
+now returns -EINVAL.  The pr_warn() messages still show the real cause,
+but callers testing the returned code see -EINVAL.
+
+Could resolve_externs() propagate the error from
+bpf_object__resolve_ksyms_btf_id() instead of returning -EINVAL, or load
+vmlinux BTF before calling it and return that error unchanged?
+
+>  	for (i = 0; i < obj->nr_extern; i++) {
+>  		ext = &obj->externs[i];
+>  		if (ext->type != EXT_KSYM || !ext->ksym.type_id)
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47817642260
+--===============0649974405587126731==--
