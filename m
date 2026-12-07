@@ -1,45 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681751;
-	b=pu8tOp7BaMb0dCqpJKVexWIF5uR31aq12E9JfP0PCM+ngWR/ZaUH7N8ZAPN1m/z6GJxL
-	 jQZmUtOBBXOzKmaNnNiAewTU8YcTzRfdlFeigvj7y5Fk+mKSVYYOHDngI4Icodph7J9Qh
-	 +bxJHcEjr7VQavGoBmxdPw3a9kusuOQoV6iY5ZEYjoCl3FK0zQ2R+zMPzn2buxJcx0jKJ
-	 GxwI+QX0d/onQ0rLYOdzUsXr7DNXDDwMfIfctj+DB3XTcC1/HkxCYrZ5t0TGeZPP0EaHB
-	 oAxHFqogAOgzuWdCeM4a/MASPAKGJvP7n3sDYP27yCnSm9K4JHt81rMuZapHd9sFfZA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681751;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=C/v3PM+u1scMAttd32DyXtcGHdmyxdKcBzjdfVHynRA=;
-	b=n1q9Fx/f+9HZPTCLGXzpg/npMDKC29GiICVK9wGBAgIpekIhC8xiI+f2csl27pYi6+w+
-	 GoIwfbLmf4T27TZ2FukA79OH60SPsQJaJia1quD+oZHBb/26yI+q64ym1HU48DvLO6QE8
-	 9pZw+CcMNWLLeQSDWclbdD/doE5jm3asnDQ5XFUO0Hin9IxYqQsH9fJhb31jNzAeF/i27
-	 Hebk9hplsHMFIg2kbMCzLvp31Zt8c8qEw6BaOz+Sqv8oiIX1YSoFZqa3xxB4tcroGKYYU
-	 MxdcA4xnasoT48mnHl1RN7SlnVd9rRKCjEo4ZiC2OhH9a4YL4y5kReiLskjKL8udVeQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQIovFOi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796681946;
+	b=lUps4ZHvRhTNQjGykARsCLWk365zlQNOH9o6aJsVLYYOkMmU8fFouoDQw9uasz9ejZV+
+	 MKW3IJqjS5g++Tci4sfqXcojrmTzpmGtEH1QeFUyaBMKpBlBeS56NIjimst4F0HuD8Hpu
+	 rxUjpdZrt/okECzU8WHUwyi+X0iaI0hyUpI9WqNhXopScoNIE3VRWhToBtBjuYSADJPcY
+	 9gcB0sXxL2gCb3ZOMBggV+Agbsd8MRbipNoCfLDAD8uIeOnURIGFRqZ7NhmvKmSm2GRQa
+	 Zmt05Zw040mZ8EibS1nz4nuqHnYBN9udHeIGHZ8/PrTbdp9r8qcqR7hhD4+S+EF9tzg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681946;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=aUeT8uY5VEcmsw5Lo0gjOzyu3z0zo+g3bURiZaVoRUY=;
+	b=VQa5DBt6qkBoaPbDr1dj4IezYnzEcAJ60Tubd9OxSYOb4Pzms/tx3cRzxIMl7OUgYLHo
+	 Lzoa7i5A1m8ZvaWjEX9EGEvduUrpWDzS8hoe1ZWQqDiPhP97cwBrTyaZQ1DtQxV5gyGD+
+	 zrYG/fM5dDHfjX9SZT0KQX8tKfL7W3UaQASJTQ/8rR24y+o4kRxGJPykO+KjNRflPa512
+	 Ifj5W1kYAxRLAD7xcVKSL81j+z+2RprS3MJGICp6Hj6mX4yoVu8c7NBXiBnz056nCsRUw
+	 Xv/pNf5V64hkdG4fVCeH4gDX254s8ZpxSvpa+D8yA3OpGfP2ZNNpnvyrCLctylzcnPg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=epYgZ6Ao;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.12
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010012.outbound.protection.outlook.com [52.101.61.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAAF4606A31D;
-	Mon,  7 Dec 2026 22:15:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CC0E606A338;
+	Mon,  7 Dec 2026 22:19:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CC0E606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQIovFOi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED9F1F00936;
-	Mon,  7 Dec 2026 22:15:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796681751;
-	bh=C/v3PM+u1scMAttd32DyXtcGHdmyxdKcBzjdfVHynRA=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=YQIovFOibcmviOFG2wleZLU3AJp9UfcnrRs+0cOv85iul89ynGzS/g5TZK2VfLYnh
-	 KUVyDE8JvWDC6WKWhSn3t8GcdHVUzWYYVGipWwh6DDbUTVT1i8Mpd6EH+NLwA9md+p
-	 tKkpM1ytG+SMhMM0aArvsAAFpcGnWfEeT/L8eEEeKrnyuy8WzlUkk3JcBxTiRoyhkC
-	 VmxfvDTA9nRWYQKkOwGOpIhMHLGeZ+9DdlfypmHvQvVth959VmqjLztj/abo3GnX1d
-	 cZ9HFBBbERtdNmR59ac3pkf3kTSxABgA3SbF8vWOFqHR+ez+mSRR/ybEK7AMpdwVRs
-	 opZMHhEN9540A==
-Content-Type: multipart/mixed; boundary="===============0300524950092610611=="
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=epYgZ6Ao
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YipnpYK3uT8jjeYBh1BJR6RapiJjeJ36e+Jm9LTcEQ0v4rIjV/KmtF/dzXTSN896lcYJpsKjDrk1ScUSxJpWaH0kY9NIG0yepnxwgnAYSwgTw8PcrSQpI3MUWLQ5oVwwQ3f3QAcU9YUVOGXuAr+FqWNwCSgedwHcGCP22HO0q6VUZ5766+4vDLzNWLRLDsRpyE8ZVob731BgWstL9318Ol0CyvYcZZY4VuRTD4uZp52leLzw1osJqDaeImCADfqBww2IP355tEEzCx8+p/1GbbATzAziC/wCNuQLfpMb+JuOe7jDULcjmwIBFcj3luECS1l/GcCPQsL3b07JUEQkDA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=aUeT8uY5VEcmsw5Lo0gjOzyu3z0zo+g3bURiZaVoRUY=;
+ b=NxDTpzvgzOSdU8z/6eZmulrvNaCC7IVhy7Z2IPH7ga2rfQgIhUXSW4NYjkmKhlWckoQ1iJLdWKgEW4HzKvFuCDhtmKYWBeyk5Lpi3Cs7rNqzyZ1IIlBSJm7l6vLTwNzwgSj5cKbgxdPC3LCBUTgUzlWTnX2R5r6ndfHXN8wrLhGxgOzEBydN50WTh2d0qUICr+H3Mvj0FiumiSktLONPjKGPy/7TnUFJLlA4VKlIwhvLGUEM9Fsq3zUc/ZkadZHo/+00gJ9KbzwAsOiN3aZLa1jhBgG3s1ZgWPkQwK3sfVWHCth5ofFgDJolrCQ0KawvyDDKYnxN+2xEBi9mjJ2wCQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=aUeT8uY5VEcmsw5Lo0gjOzyu3z0zo+g3bURiZaVoRUY=;
+ b=epYgZ6AorpEVa4+CpGcu+VRkkZWHbM1YQilnMurPNbZ4mfzBJh2HtUq9ej7siPKqiILVK7X0CAmsZG3K56QlIDzZswJ6MhKum+05LTQkKZB3JlruU6rxZBoFsjjrqv7jd14blsxw8xsuuc4Hmi9lxGCptChINEnNutzqcXx7a+w=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from LV8SPRMB0063.namprd12.prod.outlook.com (2603:10b6:408:242::10)
+ by IA0PPF7D094C5BF.namprd12.prod.outlook.com (2603:10b6:20f:fc04::bd4) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 7 Dec
+ 2026 22:19:01 +0000
+Received: from LV8SPRMB0063.namprd12.prod.outlook.com
+ ([fe80::6cb:fff:7dc4:2fc0]) by LV8SPRMB0063.namprd12.prod.outlook.com
+ ([fe80::6cb:fff:7dc4:2fc0%4]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
+ 22:19:01 +0000
+Message-ID: <7288e39e-e389-49af-bc16-e96905e2a368@amd.com>
+Date: Mon, 7 Dec 2026 17:18:59 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 4/7] drm/amdkfd: fix exit races in kfd_create_process()
+To: Chris Mason <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com,
+ ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+ bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
+ peterz@infradead.org, mingo@redhat.com, kees@kernel.org, tj@kernel.org,
+ bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com,
+ yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ jason.wessel@windriver.com, danielt@kernel.org, dianders@chromium.org,
+ kgdb-bugreport@lists.sourceforge.net, sched-ext@lists.linux.dev,
+ linux-mm@kvack.org
+References: <20261207195925.14861-1-mason@kernel.org>
+ <20261207195925.14861-5-mason@kernel.org>
+Content-Language: en-US
+From: "Kuehling, Felix" <felix.kuehling@amd.com>
+In-Reply-To: <20261207195925.14861-5-mason@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT3PR01CA0025.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:86::29) To LV8SPRMB0063.namprd12.prod.outlook.com
+ (2603:10b6:408:242::10)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,153 +105,217 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <7d9d9c4cdaa2a43d5762908fb31f508a34ab91e4f5aa6e7c64a1989b240b05ae@mail.kernel.org>
-In-Reply-To: <20261207212227.1207691-3-priya13swarn@gmail.com>
-References: <20261207212227.1207691-3-priya13swarn@gmail.com>
-Subject: Re: [RFC PATCH bpf-next 2/4] bpf: Track 4-byte spills into the half of a slot closer to FP
-From: bot+bpf-ci@kernel.org
-To: priya13swarn@gmail.com,bpf@vger.kernel.org
-Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,shuah@kernel.org,linux-kselftest@vger.kernel.org,priya13swarn@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 22:15:49 +0000 (UTC)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|IA0PPF7D094C5BF:EE_
+X-MS-Office365-Filtering-Correlation-Id: 582988b3-d889-42ca-13cd-08df54b0188a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|4143699003|5023799004|6133799003|261009223027099003|22082099003|18002099003|10067099003|261021121427099003|56012099006|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info:
+	4ZPhqISi2gBUiRpQGTKrGi1PfCKuksa6D7mnk3DOIHrFlv8sEdSD+3751w18yqYom4xp5m6GN+7KRsAEUWwSLau7pzrsaPAzS/HaOe+4KOM14xTl97N3/M6O4WndvP5OJobKr+jwQmrC6tZDO0kXi8kF4O0r79d/7jrvw7qlfUWvWW8vjYdjlX3Xnt2Sz1Q+FL07VGw9GLvyzWuAfXPYDMB84ZZZcPJs9gCH6YWxFdrkL53lwdDGItq8uQdSKmRSEMOedhmqDe9m210VnaR96sG51Em9iGa65uSnjwdQBxj124ue9fnvFcRTiaHuUH1Qqim7lEgXFeWI9a70MFyyxD3FnYWcXMFMb0LUlN5JeB0nQCDeu4BW7dKyOw3DveDT6ZdBY2pVHbrCDSvj/Vl65e9AKnIhGXHgbOTatdPiNiGvFR83yBn/RDw5XG17pIQ8giRSi+AETv4uCRBy2xn50iGRy88HYoTJDwLybWyy7pnFIAZ7TkQ2b7FTYmoZf+tE2Z5Q3/0OQygDX+yRDo9wbvqy5dWD1N+MUcMvHerouSPaPLF7oIda0K02torSRN78G/b6AF2jNV/noHoipfS6XylCBQlfsPg1W57/b3Gblw/dUW3fys3nbo4eJYZ1KE6HhHNv1DQyn5/Fb+odli7TU1Y++QOLRUKTlSNKM6t1sxA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8SPRMB0063.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(5023799004)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(261021121427099003)(56012099006)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TlFPdUxTR1VobW9JY0oyQmh0Yno1VWY0UUN3YWRBRnJabHJHL0dFWUxzeWd3?=
+ =?utf-8?B?VjlWeC9ENWs5anVId1R2U0d1ajM3RXd3cThXeEI4UzVyc0s0bVcvN3JsaHgx?=
+ =?utf-8?B?ek04U0premMvU3lvN0pDYjJDK2x2bU1ybkw2TE1DYlJTR2pVSC9jek02TmRt?=
+ =?utf-8?B?Rmwxbmtua1QwdVFoNXl6bmZraE9MN0F3a09ZRzVpcWtUWmdRNFJIRU5aYkFi?=
+ =?utf-8?B?YmlMaUpVSGZFM2ZPc2V2TnJ2WFdFUGNoMHFLNWVzYUJVY0U2aTA1aVJ1Mlpk?=
+ =?utf-8?B?SUZyOEh2VWRtY0pvaTBmaCsrRjlwMG9NNnkzeTIwK09uZWtIaXdvVWswVSth?=
+ =?utf-8?B?VFVkeXZ5MTlmclJGL21iaGRMeGEvRXlxVXJWMlNYc2gvL1JGSWozc3I3b3ll?=
+ =?utf-8?B?QUhwS0F2T1ZNMFNTUFF6YXhDVlZIQ1ZGZzVmdGdEL2tpcmhTRDlNakpNandi?=
+ =?utf-8?B?UWM0cEdBdVRLWWlSMjFwdDNPNDhSVndzNWplTHJWSXVHS1VDV0FneStQVmFq?=
+ =?utf-8?B?WHJndFVLNUVVa1FxVHhydUlsOUc5UFUxaU4weFNoU2kxZGI4ck9nZE5TMWtQ?=
+ =?utf-8?B?WEdFblJxNVQ0aGluc0wxc1FTb0xxZmczanlvS1V5cHhXaFFxY0NlTjNpcmpP?=
+ =?utf-8?B?U3Y2cnMwVXpkUzVncERXd0wyY0dsNi9xZURIdWdVT3FDNFEvNnhXUkFaa1Rp?=
+ =?utf-8?B?L3Y4bWU0V3J6S3IyVldtMW9xcW1ENVByZTRVT3FTQ1htamVFRDRma0MzdVVo?=
+ =?utf-8?B?V1NVdjJSb0RVbE1lRndEd0xmSXhRZFlzOVdlZFcyS000TGdTc3cwdHl0VjJz?=
+ =?utf-8?B?ZEpqS0hmQjJ1aVVoeTNGVm5EZjFPZUVod3JpQmZ1azlLUmZsK2l0Y0JRRFNQ?=
+ =?utf-8?B?ZkRFNmozdDJURDV1cDNUZUZHN1NSMTZFY2VvMHlyM21TbHBIeEkwNVgxakdP?=
+ =?utf-8?B?eXZFdFlhZTcvNFRGVWx6WTIyb2Zvc2xXeW43Yis2elFOTUVrbUlTbk9pQVhM?=
+ =?utf-8?B?NXBLaUVlbjRHSVhROCtwR3ErQ0NaeENZZHgxVHJ5c2lDRTZhSFhCOUlGSnQ0?=
+ =?utf-8?B?ZlpwM0NrOWJyZzFXKy8rMlZab09LenZrSXYrSnV0UGRIeVVDU1JWTkVGTDBX?=
+ =?utf-8?B?Vk01MVozeVU3UVVZTDFVNXpBZ0c1c3E2VHY1ZHN4UzFwcFlJSFNEVWNKN213?=
+ =?utf-8?B?ckhkQ1hnak85QXJycm9UMGV3QkRaS1RPRFVmYXZpTS9zOUJ1d1VGczU0NHVZ?=
+ =?utf-8?B?ZW1BTWpUMkJlcFVqeGxJY0VaL1crTWIvYk1ZZ0tkcDlrVnQzdlBHYVFSK3FX?=
+ =?utf-8?B?aFhFdVNVelhDRGJidmYyNDk3amZscjBleCs5MHAwNG94R2VyU1dVQjUvWFYy?=
+ =?utf-8?B?WjVqYlZUSjVpNE55YUFDY3N3Nyt5QklMN1VGSHRnTllmOWVMYmFjUHU0V1pp?=
+ =?utf-8?B?S1czT3d1YUlXcTFxaHlyMVRTZEVPNG04VGZGWHFGQS9iR3pFZkhPdWFuYnFn?=
+ =?utf-8?B?OTB0Kzg1TE9MNUVQL05wNTVwVzQ1MGxOL01kTlpZWWdtZ0VSc3phOWs4T3NZ?=
+ =?utf-8?B?L0ZxVWVpR3Ewc3JuOHlIZkFHcGl4bWI5WXEwNjJqVTBPbGdnd2VJTU9NRUtt?=
+ =?utf-8?B?SmZsakFuN05vU05ha3RlUk9UaktXRDFHL1ZRVjlsWFdBeDdPKzdsL3FxNWJ5?=
+ =?utf-8?B?VzVjL3k0b21DUHFQWERvakR4TDBlZWJZWis5amQ2TVdrMmg0dEFXWmVOeEtQ?=
+ =?utf-8?B?TzdURjF2SEpYRlJONCtYclJQRUJvR2xJWG0rM3lsbFRyZ0FUaUVQOWt6aGZS?=
+ =?utf-8?B?eU5xNDRUcEpiaVVDM3hYZWxjR1h5MFNaTnZSMmE4NU9mZENDYzFzdkZjL3dx?=
+ =?utf-8?B?aU9VbXZsQUhYTlhVZEN4R0tFa0dUYkdSaTZjYmFCNFAwV3hCeU9KRXpDZ0xJ?=
+ =?utf-8?B?eUVKYU9SSW9ZYzc4bHNHSDVZL0paY2YvZGhuTDlpUkhLWmlFYlAyRFlFQ3hL?=
+ =?utf-8?B?bHZIWGJNK3BnamJpY0E5UkduR2NodE93ZGZMUENOKzVqaUY1WlVTMEVWamZy?=
+ =?utf-8?B?QklFd2hhbVJXd1JsdDlGR0Q4ZTVoVkJ4Vk85alhLaVFMbUN5YlBVVzd0aU1i?=
+ =?utf-8?B?RHRQM3loa1MvN0tCRlRUNUc3SDB5OVd4b29kRVZOSkNoV3hTd0xmcVYxTCsx?=
+ =?utf-8?B?bENJL3ZXWkV5Q09WTk5nV2J4d0hlcVB2dVlBTnM0MjRlSmhGZUFhQXA3dXp2?=
+ =?utf-8?B?YlgxM0Nneit0VGZ1UGliZEpSNWswU3lQYmZCTFlBalVYSENtaXZBdlZBMlFp?=
+ =?utf-8?Q?l0bCp8qy+HNrTJO4g5?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 582988b3-d889-42ca-13cd-08df54b0188a
+X-MS-Exchange-CrossTenant-AuthSource: LV8SPRMB0063.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 22:19:01.4572
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5tB0nBHEy11r4JMVEoGZl4dTrYRSH9U6btUTDVExn2wklN8gk47qPNCcVtuEOTb/vz7/QfLv8iMBbv2JCQeChw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PPF7D094C5BF
 
---===============0300524950092610611==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On 2026-12-07 16:46, Chris Mason wrote:
+> KFD_IOC_DBG_TRAP_ENABLE causes a use-after-free or an oops if the
+> debugged process exits at the same time.
+>
+> create_process() takes a reference on the debugged thread's group
+> leader. But nothing keeps the leader once that thread has been reaped,
+> so it may already have been freed. kfd_create_process() also reads the
+> thread's mm several times, although an exiting thread sets it to NULL.
+>
+> The fix used here is to read the leader and the mm only once, and to
+> take a reference before they can go away.
+>
+> Fixes: 0ab2d7532b05 ("drm/amdkfd: prepare per-process debug enable and disable")
+> Signed-off-by: Chris Mason <mason@kernel.org>
 
-> bpf: Track 4-byte spills into the half of a slot closer to FP
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
 
-TL;DR:
-- Turning the slot into an 8-byte spill may break get_max_map_key(), so array
-  map lookups without NULL check could be rejected
-- Narrow-fill zero detection and the other half's equation are also lost,
-  possibly rejecting previously loading programs
-
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
-
-[ ... ]
-
-> +static bool stack_write_high_half32(struct bpf_verifier_env *env,
-> +				    struct bpf_func_state *state, int off, int spi,
-> +				    struct bpf_reg_state *reg, struct bpf_insn *insn)
-> +{
-
-[ ... ]
-
-> +	scalar_of(tmp_reg)->from_unproven = (reg && scalar_of(reg)->from_unproven) ||
-> +					    scalar_of(&ss->spilled_ptr)->from_unproven;
-> +	save_register_state(env, state, spi, tmp_reg, BPF_REG_SIZE);
-> +	bpf_equations_forget_xreg(env, env->cur_state,
-> +				  bpf_xreg(state->frameno, bpf_spi_to_xreg(spi)));
-> +	return true;
-> +}
-
-Can this turn the slot into an 8-byte spill and break get_max_map_key()?
-Programs that used to load without a NULL check on an array map lookup
-look like they would now be rejected.
-
-Before this patch, a 4-byte scalar store into the half closer to FP of a
-slot whose other half holds a 4 or 8-byte scalar spill went to the final
-else branch of check_stack_write_fixed_off().  That branch kept the farther
-half as a 4-byte spill and marked the written bytes STACK_MISC, or
-STACK_ZERO when the stored value is 0.
-
-Now the slot becomes [STACK_SPILL x 8] with a combined value, while
-get_max_map_key() depends on the old layout:
-
-    for (i = off; i >= 0 && stype[i] == STACK_ZERO; i--)
-            zero_size++;
-    ...
-    for (i = off; i >= 0 && stype[i] == STACK_SPILL; i--)
-            spill_size++;
-    if (spill_size != key_size)
-            return -EOPNOTSUPP;
-
-Case (a), zero key in the half closer to FP:
-
-    call bpf_get_prandom_u32
-    *(u32 *)(r10 - 8) = r0      ; 4-byte spill, half farther from FP
-    r1 = 0
-    *(u32 *)(r10 - 4) = r1      ; was STACK_ZERO, now part of an 8-byte spill
-    r2 = r10
-    r2 += -4
-    r1 = map_array ll           ; BPF_MAP_TYPE_ARRAY
-    call bpf_map_lookup_elem
-    r0 = *(u32 *)(r0 + 0)       ; no NULL check
-
-Before, zero_size == 4, so *value = 0 and PTR_MAYBE_NULL was cleared in
-check_helper_call().  After, there is no STACK_ZERO.  The spill path finds
-spill_size == 4, but reg_umax() of the combined value is
-(0 << 32 | U32_MAX), which is >= max_entries.  The result stays
-map_value_or_null and the load fails with "invalid mem access
-'map_value_or_null'".
-
-Case (b), key spilled into the half farther from FP, then another u32
-stored next to it:
-
-    r1 = 0
-    *(u32 *)(r10 - 8) = r1      ; key
-    r1 = 1
-    *(u32 *)(r10 - 4) = r1      ; other u32 in the same slot
-    r2 = r10
-    r2 += -8
-    ... bpf_map_lookup_elem, dereference without NULL check
-
-Before, spill_size == 4 == key_size and reg_umax == 0, so the NULL check
-was elided.  After, spill_size == 8 != key_size, so get_max_map_key()
-returns -EOPNOTSUPP and the program is rejected.
-
-Narrow loads lose the known zero in the same way.  With case (a),
-r3 = *(u8 *)(r10 - 1) used to give 0 through zero_cnt in
-check_stack_read_fixed_off().  It is now unknown unless the whole 64-bit
-value is 0.
-
-The commit message says compilers put two 32-bit variables in one slot,
-which is exactly the layout of these programs.  It lists only two changed
-selftest expectations, and the later commits in the series (d3bfc5dd42c1,
-0d87f798c1e3) do not touch get_max_map_key() or STACK_ZERO handling.
-
-Should get_max_map_key() and the narrow-fill zero detection handle a 4-byte
-half of an 8-byte scalar spill, or should this path be skipped when the
-written bytes would have become STACK_ZERO or are next to a 4-byte key
-spill?
-
-Separately, the bpf_equations_forget_xreg() call also drops the equation of
-the spill in the half farther from FP.  Before this patch the else branch
-kept the 4-byte spill and made no equation call, so the slot kept the
-equation from bpf_equations_spill().  A later 4-byte fill went through
-bpf_equations_fill() and bpf_equations_after_insn(), where assign_sym() ->
-bpf_xreg_expr() returned that sym and expr_low_bits()/take_expr_if_fits()
-took its refined bounds.
-
-This program, a variant of write_next_to_spill in verifier_equations.c with
-the check on r6 instead of a fill, loaded before and looks like it is
-rejected now:
-
-    call bpf_ktime_get_ns
-    r6 = r0
-    *(u32 *)(r10 - 128) = r6    ; slot = sym(r6)
-    *(u32 *)(r10 - 124) = 1     ; now: slot equation forgotten
-    if r6 > 7 goto 9f           ; refines sym(r6) only
-    r7 = *(u32 *)(r10 - 128)    ; before: [0, 7]; after: [0, U32_MAX]
-    r1 = r10
-    r1 += -8
-    r1 += r7
-    *(u8 *)(r1 + 0) = 0
-
-The forget is needed for soundness, because an 8-byte fill would otherwise
-claim slot == r6.  Is the loss of the existing equation of the other half
-intended?  The commit message says the other case is left alone because
-"its equation would have to be forgotten", but does not say that this case
-also loses the equation of the half farther from FP, and no later commit in
-the series restores it.
+Thank you!
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47925814636
---===============0300524950092610611==--
+> ---
+>   drivers/gpu/drm/amd/amdkfd/kfd_chardev.c |  2 +-
+>   drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |  3 ++-
+>   drivers/gpu/drm/amd/amdkfd/kfd_process.c | 33 +++++++++++++++---------
+>   3 files changed, 24 insertions(+), 14 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+> index 3984b2c3bf45d..a46a4e498ac51 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+> @@ -3363,7 +3363,7 @@ static int kfd_ioctl_create_process(struct file *filep, struct kfd_process *p, v
+>   		return -EINVAL;
+>   	}
+>   
+> -	process = create_process(current, false);
+> +	process = create_process(current, current->mm, false);
+>   	if (IS_ERR(process)) {
+>   		mutex_unlock(&kfd_processes_mutex);
+>   		return PTR_ERR(process);
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+> index 70d67f9d8cd75..e70d47ec8617d 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+> @@ -1113,7 +1113,8 @@ struct amdkfd_ioctl_desc {
+>   };
+>   bool kfd_dev_is_large_bar(struct kfd_node *dev);
+>   
+> -struct kfd_process *create_process(const struct task_struct *thread, bool primary);
+> +struct kfd_process *create_process(const struct task_struct *thread,
+> +				   struct mm_struct *mm, bool primary);
+>   int kfd_process_create_wq(void);
+>   void kfd_process_destroy_wq(void);
+>   void kfd_cleanup_processes(void);
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+> index 336c66d9c5a73..6d35dd7db4c6f 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+> @@ -66,8 +66,6 @@ static struct workqueue_struct *kfd_process_wq;
+>    */
+>   static struct workqueue_struct *kfd_restore_wq;
+>   
+> -static struct kfd_process *find_process(const struct task_struct *thread,
+> -					bool ref);
+>   static void kfd_process_ref_release(struct kref *ref);
+>   
+>   static void evict_process_worker(struct work_struct *work);
+> @@ -966,9 +964,11 @@ static void kfd_process_free_id(struct kfd_process *process)
+>   struct kfd_process *kfd_create_process(struct task_struct *thread)
+>   {
+>   	struct kfd_process *process;
+> +	struct mm_struct *mm;
+>   	int ret;
+>   
+> -	if (!(thread->mm && mmget_not_zero(thread->mm)))
+> +	mm = get_task_mm(thread);
+> +	if (!mm)
+>   		return ERR_PTR(-EINVAL);
+>   
+>   	/* If the process just called exec(3), it is possible that the
+> @@ -999,13 +999,13 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
+>   	}
+>   
+>   	/* A prior open of /dev/kfd could have already created the process.
+> -	 * find_process will increase process kref in this case
+> +	 * kfd_lookup_process_by_mm will increase process kref in this case
+>   	 */
+> -	process = find_process(thread, true);
+> +	process = kfd_lookup_process_by_mm(mm);
+>   	if (process) {
+>   		pr_debug("Process already found\n");
+>   	} else {
+> -		process = create_process(thread, true);
+> +		process = create_process(thread, mm, true);
+>   		if (IS_ERR(process))
+>   			goto out;
+>   
+> @@ -1025,7 +1025,7 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
+>   	}
+>   out:
+>   	mutex_unlock(&kfd_processes_mutex);
+> -	mmput(thread->mm);
+> +	mmput(mm);
+>   
+>   	return process;
+>   }
+> @@ -1680,7 +1680,8 @@ void kfd_process_set_trap_debug_flag(struct qcm_process_device *qpd,
+>    * On return the kfd_process is fully operational and will be freed when the
+>    * mm is released
+>    */
+> -struct kfd_process *create_process(const struct task_struct *thread, bool primary)
+> +struct kfd_process *create_process(const struct task_struct *thread,
+> +				   struct mm_struct *mm, bool primary)
+>   {
+>   	struct kfd_process *process;
+>   	struct mmu_notifier *mn;
+> @@ -1692,13 +1693,20 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
+>   
+>   	kref_init(&process->ref);
+>   	mutex_init(&process->mutex);
+> -	process->mm = thread->mm;
+> -	process->lead_thread = thread->group_leader;
+> +	process->mm = mm;
+>   	/*
+>   	 * Take the reference on the lead thread before the process can be
+>   	 * released through kfd_process_wq_release(), which drops it again.
+> +	 * A process that's being debugged can exit meanwhile.
+>   	 */
+> -	get_task_struct(process->lead_thread);
+> +	rcu_read_lock();
+> +	if (pid_alive(thread))
+> +		process->lead_thread = get_task_struct(READ_ONCE(thread->group_leader));
+> +	rcu_read_unlock();
+> +	if (!process->lead_thread) {
+> +		err = -ESRCH;
+> +		goto err_lead_thread;
+> +	}
+>   	process->n_pdds = 0;
+>   	process->queues_paused = false;
+>   
+> @@ -1816,8 +1824,9 @@ err_init_apertures:
+>   err_process_pqm_init:
+>   	kfd_event_free_process(process);
+>   err_event_init:
+> -	mutex_destroy(&process->mutex);
+>   	put_task_struct(process->lead_thread);
+> +err_lead_thread:
+> +	mutex_destroy(&process->mutex);
+>   	kfree(process);
+>   err_alloc_process:
+>   	return ERR_PTR(err);
