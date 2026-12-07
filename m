@@ -1,75 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674137;
-	b=xyILvaf8lcN/tx8udwseXbA5VnSuKoH+XfzgNjnR/9NmPiZ2wz/lLet7soC80fJq1JWP
-	 vn6eUvJlwuO9ekj54DFmFbmMN1JGK4WziQSkmYu+Y1M7EcbbH9Vv+2skq2TX/8Zfq4p1z
-	 oiHJEAxqzwIkOVkRn5Xob+7bD0rCb9Ycuie/dTNHUKTx8t0lc+iZdlCw7b5hyzi+8Gpmm
-	 GZdY8Rijot1cLUdMgFxpPuNbt6mRnTCMI74UcIK+QIym7QyP77DOyO744JCrqCWyvwOxP
-	 9+u+7uCC3nO5auMMFQdoSEiB7s1sU1Esmy3H5/TRNP8mQ4+2mNI1IYJhjmCGFpNxe2A==
+	t=1796674149;
+	b=zKVvc8aJfIQPzRn+ejMB1c63BXTXNkWm7bqutSR2zhSj/rFDlhCXUqKBP2ooDXwCkuch
+	 7UpiV7bUPgZ9P6XW0TS0yJHzBTkrGH5Kkw2h3pKfbD9B3bjN09pMrDqu8MWVQlba9emYP
+	 fOm/urrg14Q87PQe0Eix1t1SKA3J7s9rfsYXq+wr3YPVIyGXTt54UwPSU46uFpQB88WO3
+	 0ix43qFs+PKxrOBDouZLE6Ps6Tp2zBHJbktebe04cg/iDJJB93wb7kZbesm9gih6GARYD
+	 9SydJiZrXQGXhUAj3fQSI8juHyd/1DoaCqF8wyGvPS501ntE3WKnyko2ACfxDO/XYfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674137;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=m7CK2rEyuFomHP7vXHB1V1F0W1qgqxgUQ6Qp69d+l+0=;
-	b=MSCRrLmrP9KGXkL6eTUOAjsfCPj0/b5yjoWXh7SM3jDISHljOOdCDsYKjvfmtM5CoFin
-	 kkX9cpEbcTGTIP2cExuect7X7ucu091Aril7MHcXLLUIqbexHUMVnXXcz5+v37RM30vzK
-	 hly0bHyP26fBtzNP8x1PdgfXB0e4t6Wgb1O/ayvln+uD7ZT1wR0M12BPRiq6yGzYYnBfN
-	 yN7MeCF7MnqI2Jsbw+0m6QJUKSSPldiE/V+WrHrJdctTAplaSzbtJyiS6i9ziIdoI1GiL
-	 gLFQ6khvc6nIz847p/UGy0WxbUDide9BmZGX/56zqVOeEBFTF5rApu4QV1LaxZ3LQFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674149;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/JBKb+KTlxpMIiEM2QpHeTMmQZzOYRdGvv17FciAkLI=;
+	b=c0Ci3ikD/dUSFyej1x67qzJjPwPCoEp9AUlTJpKe42/Wzl19YqW4EgsCy8rz4PKbn+Et
+	 9VTROpptGaNc5pdmruct7NHSjpQka5jo7GsmsVSM5qngJtkhTMwyIcyjo0X8n2zZeEnE/
+	 5AkCo8MJ0abEm1lfFs7UYIuHp6M9PdNT2yBBTjXzhqGsN7yTuFryKXgOITyTFKLjeDbJt
+	 AiyM+j76dOJ9YlUzMFM/SdU7/UlP083XLKD/B9eT+3EZefOsvnKUvhXR4ksw5XqOQHxE1
+	 +Pww6U3yooUD54VR4eVbFfvebcMauFLlIxQo1sWdr/9lAleyJStNObHnfuKegyYTH4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tavip.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Dj+tf9Un;
-	arc=none smtp.remote-ip=209.85.160.72
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T/jm0uHS";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9E25606A336
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 20:08:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9E25606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tavip.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 267CC606A31C;
+	Mon,  7 Dec 2026 20:09:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Dj+tf9Un
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-45e6091d8a1so98188fac.1
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 12:08:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796674136; x=1797278936; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m7CK2rEyuFomHP7vXHB1V1F0W1qgqxgUQ6Qp69d+l+0=;
-        b=Dj+tf9UnkTFIpbT1cGVOm6TvFyynEXkV6pHVhM2XludvPvBkff5/UX52u6vg9E9WoH
-         ThHg0WzjjPRi1iEPfTE+0aHc8NPfUcUP6uZtao7Vx7WVZjQ6vh/NsN62vA2kxdzwdXUe
-         Qy7mO1BJUCseiizXOpu8JavR8yUggePaJ7QZY+nLIt3Q2GVI5auSQveobqp+sEl+XlRI
-         JRq+c9UXMwMcMojAr5igAPdx8yoze59aOqxLebitmJc6eJw8Wa3LWfu22Sx0R/ioc3RW
-         BhrxplCs2Svx3an9cqwlUQnJ2TcdZnk+4sm0owAxIO2HoxoDgLfDEsmlXFl7p57eNzEG
-         jlJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796674136; x=1797278936;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m7CK2rEyuFomHP7vXHB1V1F0W1qgqxgUQ6Qp69d+l+0=;
-        b=1vnmsVsiBTiANVisNLfNGttyFX+hfulEfzcNabR2KBdHCeaVAzyJXHz7SmgadhiQjd
-         KKCE4q9oOUt7x0qWnZb4G3vehGsOKbh1meX1zCqP9ldn1rlpZj/GPH2k7eilY5OML1Kq
-         DWuBrNoW7/K5j419LqVUiIJ797aSWYQsT9yFr/KeewEqD3+KQ4rp0lxxFdPj3Nax2yLC
-         Yb/GWaenqxuU/j05+HOWnDAFHXyiS77necZQlAHU7amtQfQVirW1xZWj64BbFtgmtxCj
-         pn0hh7oanKyleB03TUA5Ukl0HVFmiPOnyMPpZXLW7zHKOBGLEHNyo6U97Qbi+KBIr51/
-         UnOg==
-X-Forwarded-Encrypted: i=1; AL+hErHk2bpyCLmQsM9mhJAqqKI9UXgIuAUdsJ2R48bE3KSNirw7ijSiHROv4FKOLIUHIe5ZB3E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGghh8uAXsPvAe+jFj7AUFf43U1atSz2EXql9ee4RuBPaz4Oc2l
-	+/V5CZchwCdIXFN3AZdAhjd+hsCBT11P/LdBUY6FlqftLhSLGDHawmc9BVA0kIIwU5T1dedAAOG
-	JPQ==
-X-Received: from oacm11-n2.prod.google.com ([2002:a05:6870:f08b:20b0:4b0:1fc9:4b6])
- (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6871:329c:b0:4a9:552a:1a61
- with SMTP id 586e51a60fabf-4e3d6810a95mr9419174fac.32.1796674135593; Mon, 07
- Dec 2026 12:08:55 -0800 (PST)
-Date: Mon,  7 Dec 2026 20:08:44 +0000
-In-Reply-To: <cover.1796673102.git.tavip@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/jm0uHS
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 417C51F0093B;
+	Mon,  7 Dec 2026 20:09:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796674149;
+	bh=/JBKb+KTlxpMIiEM2QpHeTMmQZzOYRdGvv17FciAkLI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=T/jm0uHSyWFRmgDOu8fHY7d6S6i334c2vXwesvKQegQXzd/5+dSw1jD13XBx9RiL0
+	 qZS3q+pMQmQ0qxjPPUaZ117DFY/q08TPFp2OIcmmYPbqDb83ZTrdpyTTLPCjWeSLbk
+	 fNsKDY425enwOMrpG89XPb5Vn3dRpU5qNMhyTeBtsLMZFQ0ELGMgHGDmbM5qZ/Bh2I
+	 bI2sTNb/lbzTvhuwElpoBWLgQKsj2zn/UIy4H6CK6jRGJUZZsau3IBhcRxkR6DPZD4
+	 a8bqDYiqn3OyVTUyC1FKnb/vphT0EL7Pk8SpctzGTNcAclyv3DhxZfUcUAKatBX4Bz
+	 YYprS3NOeL9Zg==
+Date: Mon, 7 Dec 2026 22:09:04 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
+Message-ID: <axcSYFV-Cjia8tPy@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-22-jarkko@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -78,600 +116,74 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1796673102.git.tavip@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <084977afaa886f5093df34b3e4eb319710f691a9.1796673102.git.tavip@google.com>
-Subject: [PATCH net v2 8/8] net: kunit: test unreadable net_iov defrag and skb helpers
-From: Octavian Purdila <tavip@google.com>
-To: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Cc: Mina Almasry <almasrymina@google.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Kaiyuan Zhang <kaiyuanz@google.com>, David Ahern <dsahern@kernel.org>, 
-	Ido Schimmel <idosch@nvidia.com>, John Fastabend <john.fastabend@gmail.com>, 
-	Jakub Sitnicki <jakub@cloudflare.com>, Jiayuan Chen <jiayuan.chen@linux.dev>, 
-	Sabrina Dubroca <sd@queasysnail.net>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207044042.3902629-22-jarkko@kernel.org>
 
-Add KUnit regression tests in net_test covering:
+On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
+> Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
+> safely mutate process-wide filesystem state in place before spawning a
+> child into a target namespace set.
+> 
+> Add CLONE_INTO_RUNFD and struct clone_args.runfd
+> (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
+> whose root mount has been installed. Transition the run from
+> RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
+> process so it becomes PID 1, serialize concurrent entrants on waitq
+> until bootstrap resolves, and admit subsequent callers into the running
+> PID namespace until teardown begins.
+> 
+> Derive child credentials from current, require CAP_SYS_ADMIN and
+> CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
+> namespace, preserve caller umask, reset dumpability when exec_state
+> originates outside the target user namespace, commit time namespace vvar
+> mappings after copy_process() succeeds, and look up the live mount
+> namespace root. Call security_namespace_use() for each namespace of
+> the run that current is not a member of. Restrict companion flags to
+> CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
+> CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
+> 
+> Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
+> teardown scan between PID allocation and publication can miss the
+> child. For forks that cross into a different PID namespace, also
+> check the ancestors because the caller may not be visible to the scan.
+> For same-namespace forks, rely on fatal_signal_pending() for ancestor
+> teardown as before. Reuse the ancestor check in runfd.
+> 
+> Co-developed-by: David Howells <dhowells@redhat.com>
+> Signed-off-by: David Howells <dhowells@redhat.com>
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-- IPv4 fragment reassembly across readable/unreadable and uniformly
-  unreadable fragments, including wrapper clone->unreadable propagation
-  in inet_frag_reasm_prepare(), non-coalescing of mixed-readability
-  fragments onto frag_list with head->unreadable propagation, clean
-  pskb_may_pull()/skb_copy_bits() failure, and frag_list devmem
-  binding validation in validate_xmit_skb_list().
-- Scatterlist conversion via skb_to_sgvec() and socket transmission via
-  skb_send_sock_locked(), verifying that linear-only ranges succeed
-  while ranges spanning unreadable frags or frag_list children fail
-  with -EFAULT without partially transmitting the linear prefix.
-- strparser unreadable skb handling, verifying head->unreadable
-  propagation across chained skbs and -EFAULT abort on mid-message
-  non-zero offset pskb_pull() failure.
+My current standing with clone3() is that it depends:
 
-All tests verify balanced page_pool and devmem binding reference counts,
-and fragment tests synchronously kill and flush any incomplete fragment
-queue on failure so no queued skb outlives the test environment.
+1. If a container is a task_struct with extra jingles attached, clone3()
+   is actually by force majeure way to go. In the case runfd(), there
+   is nothing but task_struct's. Some of them are pinned with runs
+   but they are still task_structs.
+2. If a container is an object that is not a transmutation of a
+   task_struct i.e. but instead a parallel entity, using clone3()
+   is by force majeure forbidden. Then it absolutely makes sense
+   to have something PIDNS_EMPTY.
 
-Signed-off-by: Octavian Purdila <tavip@google.com>
----
- net/core/net_test.c | 518 ++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 518 insertions(+)
+What is quite interesting neutral observation about Cells and runfd()
+and somehow intriguing is that they are completely disjoint. I.e.  you
+can have both features in the same kernel image without them fighting
+with each other (tested with few minor tweaks). It's just fascinating
+how you can end up from so completely different angles to two different
+features aiming the similar goals with no much at all intersection.
 
-diff --git a/net/core/net_test.c b/net/core/net_test.c
-index eca578dcfa90d..9540134f3f4c1 100644
---- a/net/core/net_test.c
-+++ b/net/core/net_test.c
-@@ -516,14 +516,20 @@ static void ip_tunnel_flags_test_run(struct kunit *test)
- /* Netmem & SKB fragment refcounting */
- 
- #include <linux/etherdevice.h>
-+#include <linux/rhashtable.h>
-+#include <linux/scatterlist.h>
- #include <linux/skbuff_ref.h>
- #include <net/gro.h>
-+#include <net/inet_frag.h>
- #include <net/ip.h>
- #include <net/netdev_lock.h>
- #include <net/netdev_rx_queue.h>
- #include <net/netmem.h>
- #include <net/page_pool/helpers.h>
- #include <net/page_pool/memory_provider.h>
-+#if IS_REACHABLE(CONFIG_STREAM_PARSER)
-+#include <net/strparser.h>
-+#endif
- #include <net/tcp.h>
- #include "devmem.h"
- #include "netmem_priv.h"
-@@ -2072,6 +2078,515 @@ static void netmem_unreadable_test_gro_mismatch(struct kunit *test)
- 	kunit_release_action(test, gro_test_napi_cleanup_action, ctx);
- 	netmem_unreadable_env_check(test, env);
- }
-+
-+#define TEST_IPV4_SRC	htonl(0xc0000201)
-+#define TEST_IPV4_DST	htonl(0xc0000202)
-+
-+static struct sk_buff *alloc_ipv4_frag_skb(u16 id, u16 frag_off)
-+{
-+	struct sk_buff *skb;
-+	struct iphdr *iph;
-+
-+	skb = alloc_skb(64, GFP_KERNEL);
-+	if (!skb)
-+		return NULL;
-+
-+	skb->dev = init_net.loopback_dev;
-+	skb->protocol = htons(ETH_P_IP);
-+	skb_reset_network_header(skb);
-+	iph = skb_put_zero(skb, sizeof(*iph));
-+	iph->version = 4;
-+	iph->ihl = 5;
-+	iph->ttl = 64;
-+	iph->id = htons(id);
-+	iph->protocol = IPPROTO_UDP;
-+	iph->saddr = TEST_IPV4_SRC;
-+	iph->daddr = TEST_IPV4_DST;
-+	iph->frag_off = htons(frag_off);
-+	iph->tot_len = htons(sizeof(*iph) + 16);
-+	ip_send_check(iph);
-+	return skb;
-+}
-+
-+/* Look up and pin the fragment queue for @id so the failure path can
-+ * synchronously kill, flush, and wait for any in-flight ip_expire() timer
-+ * before env is torn down, even if ip_expire() has already unhashed @q.
-+ */
-+static struct inet_frag_queue *lookup_ipv4_frag_queue(u16 id)
-+{
-+	struct fqdir *fqdir = init_net.ipv4.fqdir;
-+	struct frag_v4_compare_key key = {
-+		.saddr = TEST_IPV4_SRC,
-+		.daddr = TEST_IPV4_DST,
-+		.user = IP_DEFRAG_LOCAL_DELIVER,
-+		.vif = 0,
-+		.id = htons(id),
-+		.protocol = IPPROTO_UDP,
-+	};
-+	struct inet_frag_queue *q;
-+
-+	rcu_read_lock();
-+	q = rhashtable_lookup_fast(&fqdir->rhashtable, &key,
-+				   fqdir->f->rhash_params);
-+	if (q && !refcount_inc_not_zero(&q->refcnt))
-+		q = NULL;
-+	rcu_read_unlock();
-+
-+	return q;
-+}
-+
-+static void kill_frag_queue_ref(struct inet_frag_queue *q)
-+{
-+	int refs = 0;
-+
-+	if (!q)
-+		return;
-+
-+	spin_lock_bh(&q->lock);
-+	inet_frag_kill(q, &refs);
-+	inet_frag_queue_flush(q, 0);
-+	spin_unlock_bh(&q->lock);
-+
-+	timer_delete_sync(&q->timer);
-+	inet_frag_putn(q, refs + 1);
-+}
-+
-+static struct sk_buff *run_ipv4_defrag_pair(struct kunit *test, u16 id,
-+					    struct sk_buff *frag1,
-+					    struct sk_buff *frag2)
-+{
-+	struct inet_frag_queue *q1 = NULL;
-+	int err1, err2 = -EINVAL;
-+
-+	local_bh_disable();
-+	err1 = ip_defrag(&init_net, frag1, IP_DEFRAG_LOCAL_DELIVER);
-+	if (err1 == -EINPROGRESS) {
-+		q1 = lookup_ipv4_frag_queue(id);
-+		err2 = ip_defrag(&init_net, frag2, IP_DEFRAG_LOCAL_DELIVER);
-+	}
-+	local_bh_enable();
-+
-+	if (err1 != -EINPROGRESS) {
-+		if (!err1)
-+			consume_skb(frag1);
-+		consume_skb(frag2);
-+		kill_frag_queue_ref(lookup_ipv4_frag_queue(id));
-+		KUNIT_FAIL_AND_ABORT(test, "frag1 ip_defrag failed: %d", err1);
-+	}
-+
-+	if (err2) {
-+		kill_frag_queue_ref(q1);
-+		kill_frag_queue_ref(lookup_ipv4_frag_queue(id));
-+		KUNIT_FAIL_AND_ABORT(test, "frag2 ip_defrag failed: %d", err2);
-+	}
-+
-+	if (q1) {
-+		timer_delete_sync(&q1->timer);
-+		inet_frag_putn(q1, 1);
-+	}
-+
-+	return frag2;
-+}
-+
-+KUNIT_DEFINE_ACTION_WRAPPER(free_netdev_action, free_netdev,
-+			    struct net_device *);
-+
-+static void netmem_unreadable_test_ip_defrag(struct kunit *test)
-+{
-+	static const struct net_device_ops dummy_ops = {};
-+	struct netmem_unreadable_env *env = netmem_unreadable_env_init(test);
-+	struct sk_buff *frag1, *frag2, *child, *res;
-+	struct net_device *tx_dev;
-+	struct page *page;
-+	bool again = false;
-+	u8 buf[16];
-+
-+	/* 1. Readable page_pool first fragment + unreadable net_iov second
-+	 * fragment: reassembly must succeed, keep the unreadable fragment on
-+	 * frag_list rather than coalescing into head->frags[], propagate
-+	 * head->unreadable, refuse pskb_may_pull()/skb_copy_bits(), and
-+	 * validate frag_list devmem bindings in validate_xmit_skb_list().
-+	 */
-+	page = page_pool_dev_alloc_pages(env->pool);
-+	KUNIT_ASSERT_NOT_NULL(test, page);
-+	frag1 = alloc_ipv4_frag_skb(0x4242, IP_MF);
-+	frag2 = alloc_ipv4_frag_skb(0x4242, 16 >> 3);
-+	if (!frag1 || !frag2) {
-+		consume_skb(frag1);
-+		consume_skb(frag2);
-+		page_pool_put_full_page(env->pool, page, false);
-+		KUNIT_FAIL_AND_ABORT(test, "failed to allocate IPv4 frags");
-+	}
-+	frag1->pp_recycle = 1;
-+	skb_add_rx_frag_netmem(frag1, 0, page_to_netmem(page), 0, 16,
-+			       PAGE_SIZE);
-+	netmem_unreadable_add_frag(frag2, env, 0, 16);
-+
-+	res = run_ipv4_defrag_pair(test, 0x4242, frag1, frag2);
-+	KUNIT_EXPECT_FALSE(test, skb_frags_readable(res));
-+	KUNIT_EXPECT_TRUE(test, skb_has_frag_list(res));
-+	KUNIT_EXPECT_EQ(test, res->len, sizeof(struct iphdr) + 32);
-+	KUNIT_EXPECT_FALSE(test, pskb_may_pull(res, res->len));
-+	KUNIT_EXPECT_EQ(test, skb_copy_bits(res, sizeof(struct iphdr) + 16,
-+					    buf, sizeof(buf)),
-+			-EFAULT);
-+
-+	tx_dev = alloc_etherdev(0);
-+	if (!tx_dev) {
-+		consume_skb(res);
-+		KUNIT_ASSERT_NOT_NULL(test, tx_dev);
-+	}
-+	tx_dev->netdev_ops = &dummy_ops;
-+	tx_dev->netmem_tx = NETMEM_TX_DMA;
-+	tx_dev->features = NETIF_F_SG | NETIF_F_FRAGLIST | NETIF_F_HIGHDMA;
-+	if (kunit_add_action_or_reset(test, free_netdev_action, tx_dev)) {
-+		consume_skb(res);
-+		KUNIT_FAIL_AND_ABORT(test, "failed to register netdev cleanup");
-+	}
-+
-+	res->dev = tx_dev;
-+	env->binding.dev = tx_dev;
-+	res = validate_xmit_skb_list(res, tx_dev, &again);
-+	KUNIT_ASSERT_NOT_NULL(test, res);
-+
-+	env->binding.dev = NULL;
-+	res = validate_xmit_skb_list(res, tx_dev, &again);
-+	KUNIT_EXPECT_NULL(test, res);
-+	consume_skb(res);
-+	kunit_release_action(test, free_netdev_action, tx_dev);
-+
-+	/* 2. Unreadable first fragment + readable linear second fragment. */
-+	frag1 = alloc_ipv4_frag_skb(0x4243, IP_MF);
-+	frag2 = alloc_ipv4_frag_skb(0x4243, 16 >> 3);
-+	if (!frag1 || !frag2) {
-+		consume_skb(frag1);
-+		consume_skb(frag2);
-+		KUNIT_FAIL_AND_ABORT(test, "failed to allocate IPv4 frags");
-+	}
-+	netmem_unreadable_add_frag(frag1, env, 0, 16);
-+	skb_put_zero(frag2, 16);
-+
-+	res = run_ipv4_defrag_pair(test, 0x4243, frag1, frag2);
-+	KUNIT_EXPECT_FALSE(test, skb_frags_readable(res));
-+	KUNIT_EXPECT_EQ(test, res->len, sizeof(struct iphdr) + 32);
-+	KUNIT_EXPECT_FALSE(test, pskb_may_pull(res, res->len));
-+	consume_skb(res);
-+
-+	/* 3. Uniformly unreadable fragments reassemble cleanly. */
-+	frag1 = alloc_ipv4_frag_skb(0x4244, IP_MF);
-+	frag2 = alloc_ipv4_frag_skb(0x4244, 16 >> 3);
-+	if (!frag1 || !frag2) {
-+		consume_skb(frag1);
-+		consume_skb(frag2);
-+		KUNIT_FAIL_AND_ABORT(test, "failed to allocate IPv4 frags");
-+	}
-+	netmem_unreadable_add_frag(frag1, env, 0, 16);
-+	netmem_unreadable_add_frag(frag2, env, 0, 16);
-+
-+	res = run_ipv4_defrag_pair(test, 0x4244, frag1, frag2);
-+	KUNIT_EXPECT_FALSE(test, skb_frags_readable(res));
-+	KUNIT_EXPECT_EQ(test, res->len, sizeof(struct iphdr) + 32);
-+	consume_skb(res);
-+
-+	/* 4. Unreadable first fragment that already carries a frag_list
-+	 * propagates unreadable to the wrapper skb in inet_frag_reasm_prepare.
-+	 */
-+	frag1 = alloc_ipv4_frag_skb(0x4245, IP_MF);
-+	frag2 = alloc_ipv4_frag_skb(0x4245, 16 >> 3);
-+	child = alloc_skb(0, GFP_KERNEL);
-+	if (!frag1 || !frag2 || !child) {
-+		consume_skb(frag1);
-+		consume_skb(frag2);
-+		consume_skb(child);
-+		KUNIT_FAIL_AND_ABORT(test, "failed to allocate IPv4 frags");
-+	}
-+	netmem_unreadable_add_frag(child, env, 0, 16);
-+	skb_shinfo(frag1)->frag_list = child;
-+	frag1->data_len = child->len;
-+	frag1->len += child->len;
-+	frag1->truesize += child->truesize;
-+	frag1->unreadable = 1;
-+	netmem_unreadable_add_frag(frag2, env, 0, 16);
-+
-+	res = run_ipv4_defrag_pair(test, 0x4245, frag1, frag2);
-+	KUNIT_EXPECT_FALSE(test, skb_frags_readable(res));
-+	KUNIT_EXPECT_NOT_NULL(test, skb_shinfo(res)->frag_list);
-+	if (skb_shinfo(res)->frag_list)
-+		KUNIT_EXPECT_FALSE(test,
-+				   skb_frags_readable(skb_shinfo(res)->frag_list));
-+	consume_skb(res);
-+
-+	netmem_unreadable_env_check(test, env);
-+}
-+
-+KUNIT_DEFINE_ACTION_WRAPPER(sock_release_action, sock_release, struct socket *);
-+KUNIT_DEFINE_ACTION_WRAPPER(consume_skb_action, consume_skb, struct sk_buff *);
-+
-+static int dummy_sendmsg_locked(struct sock *sk, struct msghdr *msg,
-+				size_t size)
-+{
-+	size_t *sent = sk->sk_user_data;
-+
-+	*sent += size;
-+	return size;
-+}
-+
-+static void netmem_unreadable_test_sg_and_send(struct kunit *test)
-+{
-+	static const struct proto_ops test_ops = {
-+		.sendmsg_locked = dummy_sendmsg_locked,
-+	};
-+	struct netmem_unreadable_env *env = netmem_unreadable_env_init(test);
-+	const struct proto_ops *orig_ops;
-+	struct sk_buff *skb, *head, *child;
-+	struct scatterlist sg[4];
-+	struct socket *tx_sock;
-+	size_t sent_bytes = 0;
-+	int ret;
-+
-+	skb = alloc_skb(32, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, skb);
-+	skb_put_zero(skb, 8);
-+	netmem_unreadable_add_frag(skb, env, 0, 64);
-+	KUNIT_ASSERT_EQ(test,
-+			kunit_add_action_or_reset(test, consume_skb_action,
-+						  skb),
-+			0);
-+
-+	/* Linear prefix is readable; spanning into unreadable frag fails. */
-+	sg_init_table(sg, ARRAY_SIZE(sg));
-+	KUNIT_EXPECT_EQ(test, skb_to_sgvec(skb, sg, 0, 8), 1);
-+	sg_init_table(sg, ARRAY_SIZE(sg));
-+	KUNIT_EXPECT_EQ(test, skb_to_sgvec(skb, sg, 0, skb->len), -EFAULT);
-+
-+	KUNIT_ASSERT_EQ(test,
-+			sock_create_kern(&init_net, AF_INET, SOCK_DGRAM,
-+					 IPPROTO_UDP, &tx_sock),
-+			0);
-+	KUNIT_ASSERT_EQ(test,
-+			kunit_add_action_or_reset(test, sock_release_action,
-+						  tx_sock),
-+			0);
-+
-+	orig_ops = tx_sock->ops;
-+
-+	/* Linear-only send succeeds; spanning send must fail with -EFAULT
-+	 * before transmitting the linear prefix.
-+	 */
-+	lock_sock(tx_sock->sk);
-+	tx_sock->sk->sk_user_data = &sent_bytes;
-+	tx_sock->ops = &test_ops;
-+
-+	ret = skb_send_sock_locked(tx_sock->sk, skb, 0, 8);
-+	KUNIT_EXPECT_EQ(test, ret, 8);
-+	KUNIT_EXPECT_EQ(test, sent_bytes, (size_t)8);
-+
-+	sent_bytes = 0;
-+	ret = skb_send_sock_locked(tx_sock->sk, skb, 0, skb->len);
-+	KUNIT_EXPECT_EQ(test, ret, -EFAULT);
-+	KUNIT_EXPECT_EQ(test, sent_bytes, (size_t)0);
-+
-+	ret = skb_send_sock_locked(tx_sock->sk, skb, 8, 64);
-+	KUNIT_EXPECT_EQ(test, ret, -EFAULT);
-+	KUNIT_EXPECT_EQ(test, sent_bytes, (size_t)0);
-+
-+	tx_sock->ops = orig_ops;
-+	tx_sock->sk->sk_user_data = NULL;
-+	release_sock(tx_sock->sk);
-+
-+	/* Readable head with unreadable frag_list child must also fail. */
-+	head = alloc_skb(32, GFP_KERNEL);
-+	child = alloc_skb(0, GFP_KERNEL);
-+	if (!head || !child) {
-+		consume_skb(head);
-+		consume_skb(child);
-+		KUNIT_FAIL_AND_ABORT(test, "failed to allocate frag_list skbs");
-+	}
-+	skb_put_zero(head, 8);
-+	netmem_unreadable_add_frag(child, env, 0, 64);
-+	skb_shinfo(head)->frag_list = child;
-+	head->data_len = child->len;
-+	head->len += child->len;
-+	head->truesize += child->truesize;
-+
-+	sg_init_table(sg, ARRAY_SIZE(sg));
-+	KUNIT_EXPECT_EQ(test, skb_to_sgvec(head, sg, 0, 8), 1);
-+	sg_init_table(sg, ARRAY_SIZE(sg));
-+	KUNIT_EXPECT_EQ(test, skb_to_sgvec(head, sg, 0, head->len), -EFAULT);
-+
-+	lock_sock(tx_sock->sk);
-+	tx_sock->sk->sk_user_data = &sent_bytes;
-+	tx_sock->ops = &test_ops;
-+
-+	sent_bytes = 0;
-+	ret = skb_send_sock_locked(tx_sock->sk, head, 0, 8);
-+	KUNIT_EXPECT_EQ(test, ret, 8);
-+	KUNIT_EXPECT_EQ(test, sent_bytes, (size_t)8);
-+
-+	sent_bytes = 0;
-+	ret = skb_send_sock_locked(tx_sock->sk, head, 0, head->len);
-+	KUNIT_EXPECT_EQ(test, ret, -EFAULT);
-+	KUNIT_EXPECT_EQ(test, sent_bytes, (size_t)0);
-+
-+	tx_sock->ops = orig_ops;
-+	tx_sock->sk->sk_user_data = NULL;
-+	release_sock(tx_sock->sk);
-+
-+	consume_skb(head);
-+	kunit_release_action(test, sock_release_action, tx_sock);
-+	kunit_release_action(test, consume_skb_action, skb);
-+
-+	netmem_unreadable_env_check(test, env);
-+}
-+
-+#if IS_REACHABLE(CONFIG_STREAM_PARSER)
-+struct test_strp_ctx {
-+	struct strparser strp;
-+	struct socket *sock;
-+	bool rcv_called;
-+	bool rcv_readable;
-+	bool rcv_pull_ok;
-+};
-+
-+static void test_strp_ctx_cleanup(struct test_strp_ctx *ctx)
-+{
-+	strp_stop(&ctx->strp);
-+	strp_done(&ctx->strp);
-+	ctx->sock->sk->sk_state = TCP_CLOSE;
-+	sock_release(ctx->sock);
-+}
-+
-+KUNIT_DEFINE_ACTION_WRAPPER(test_strp_cleanup_act, test_strp_ctx_cleanup,
-+			    struct test_strp_ctx *);
-+
-+static int dummy_strp_parse(struct strparser *strp, struct sk_buff *skb)
-+{
-+	return 64;
-+}
-+
-+static void dummy_strp_rcv(struct strparser *strp, struct sk_buff *skb)
-+{
-+	struct test_strp_ctx *ctx =
-+		container_of(strp, struct test_strp_ctx, strp);
-+
-+	ctx->rcv_called = true;
-+	ctx->rcv_readable = skb_frags_readable(skb);
-+	ctx->rcv_pull_ok = pskb_may_pull(skb, skb->len);
-+	kfree_skb(skb);
-+}
-+
-+static struct test_strp_ctx *alloc_test_strp_ctx(struct kunit *test,
-+						 u32 rcv_nxt)
-+{
-+	static const struct strp_callbacks cb = {
-+		.parse_msg = dummy_strp_parse,
-+		.rcv_msg = dummy_strp_rcv,
-+	};
-+	struct test_strp_ctx *ctx;
-+	int ret;
-+
-+	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, ctx);
-+	KUNIT_ASSERT_EQ(test,
-+			sock_create_kern(&init_net, AF_INET, SOCK_STREAM,
-+					 IPPROTO_TCP, &ctx->sock),
-+			0);
-+	ctx->sock->sk->sk_state = TCP_ESTABLISHED;
-+	ctx->sock->sk->sk_shutdown = RCV_SHUTDOWN;
-+	tcp_sk(ctx->sock->sk)->copied_seq = 0;
-+	tcp_sk(ctx->sock->sk)->rcv_nxt = rcv_nxt;
-+
-+	ret = strp_init(&ctx->strp, ctx->sock->sk, &cb);
-+	if (ret) {
-+		ctx->sock->sk->sk_state = TCP_CLOSE;
-+		sock_release(ctx->sock);
-+		KUNIT_ASSERT_EQ(test, ret, 0);
-+	}
-+	ret = kunit_add_action_or_reset(test, test_strp_cleanup_act, ctx);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	return ctx;
-+}
-+#endif
-+
-+static void netmem_unreadable_test_strp(struct kunit *test)
-+{
-+#if !IS_REACHABLE(CONFIG_STREAM_PARSER)
-+	kunit_skip(test, "CONFIG_STREAM_PARSER not reachable");
-+#else
-+	struct netmem_unreadable_env *env = netmem_unreadable_env_init(test);
-+	struct test_strp_ctx *ctx;
-+	struct sk_buff *skb1, *skb2;
-+
-+	/* 1. Appending an unreadable skb onto a readable message head must
-+	 * propagate head->unreadable so pskb_may_pull() fails cleanly.
-+	 */
-+	ctx = alloc_test_strp_ctx(test, 64);
-+	skb1 = alloc_skb(32, GFP_KERNEL);
-+	skb2 = alloc_skb(0, GFP_KERNEL);
-+	if (!skb1 || !skb2) {
-+		consume_skb(skb1);
-+		consume_skb(skb2);
-+		KUNIT_FAIL_AND_ABORT(test, "failed to allocate strp skbs");
-+	}
-+	skb_put_zero(skb1, 32);
-+	TCP_SKB_CB(skb1)->seq = 0;
-+	TCP_SKB_CB(skb1)->end_seq = 32;
-+
-+	netmem_unreadable_add_frag(skb2, env, 0, 32);
-+	TCP_SKB_CB(skb2)->seq = 32;
-+	TCP_SKB_CB(skb2)->end_seq = 64;
-+
-+	skb_queue_tail(&ctx->sock->sk->sk_receive_queue, skb1);
-+	skb_queue_tail(&ctx->sock->sk->sk_receive_queue, skb2);
-+
-+	local_bh_disable();
-+	bh_lock_sock(ctx->sock->sk);
-+	strp_data_ready(&ctx->strp);
-+	bh_unlock_sock(ctx->sock->sk);
-+	local_bh_enable();
-+
-+	KUNIT_EXPECT_TRUE(test, ctx->rcv_called);
-+	KUNIT_EXPECT_FALSE(test, ctx->rcv_readable);
-+	KUNIT_EXPECT_FALSE(test, ctx->rcv_pull_ok);
-+	KUNIT_EXPECT_FALSE(test, ctx->strp.stopped);
-+	kunit_release_action(test, test_strp_cleanup_act, ctx);
-+
-+	/* 2. Mid-message non-zero orig_offset on an unreadable skb fails
-+	 * pskb_pull() and must abort with -EFAULT instead of -ENOMEM retry.
-+	 */
-+	ctx = alloc_test_strp_ctx(test, 88);
-+	skb1 = alloc_skb(32, GFP_KERNEL);
-+	skb2 = alloc_skb(0, GFP_KERNEL);
-+	if (!skb1 || !skb2) {
-+		consume_skb(skb1);
-+		consume_skb(skb2);
-+		KUNIT_FAIL_AND_ABORT(test, "failed to allocate strp skbs");
-+	}
-+	skb_put_zero(skb1, 32);
-+	TCP_SKB_CB(skb1)->seq = 0;
-+	TCP_SKB_CB(skb1)->end_seq = 32;
-+
-+	netmem_unreadable_add_frag(skb2, env, 0, 64);
-+	TCP_SKB_CB(skb2)->seq = 24;
-+	TCP_SKB_CB(skb2)->end_seq = 88;
-+
-+	skb_queue_tail(&ctx->sock->sk->sk_receive_queue, skb1);
-+	skb_queue_tail(&ctx->sock->sk->sk_receive_queue, skb2);
-+
-+	local_bh_disable();
-+	bh_lock_sock(ctx->sock->sk);
-+	strp_data_ready(&ctx->strp);
-+	bh_unlock_sock(ctx->sock->sk);
-+	local_bh_enable();
-+
-+	KUNIT_EXPECT_TRUE(test, ctx->strp.stopped);
-+	KUNIT_EXPECT_EQ(test, READ_ONCE(ctx->sock->sk->sk_err), EFAULT);
-+	kunit_release_action(test, test_strp_cleanup_act, ctx);
-+
-+	netmem_unreadable_env_check(test, env);
-+#endif
-+}
- #endif
- #endif
- 
-@@ -2144,6 +2659,9 @@ static struct kunit_case net_test_cases[] = {
- 	KUNIT_CASE(netmem_unreadable_test_napi_pull_fail),
- 	KUNIT_CASE(netmem_unreadable_test_napi_reuse),
- 	KUNIT_CASE(netmem_unreadable_test_gro_mismatch),
-+	KUNIT_CASE(netmem_unreadable_test_ip_defrag),
-+	KUNIT_CASE(netmem_unreadable_test_sg_and_send),
-+	KUNIT_CASE(netmem_unreadable_test_strp),
- #endif
- #endif
- 	{ },
--- 
-2.56.1.987.g2ec0ab4260-goog
+Considering just how complex both are, I just think what are the odds
+of this happening but that's how it is. There goes my lottery...
+Anyway, for what it is worth you could have them as independent
+defence layers too.
 
+That proves at least the claim I originally had i.e., that I'm not
+doing the same thing as Cells BUT without weighting over another.
+This is actually really favoring property for both patch sets.
+
+I.e., just formally speaking, I've not formally stepped over anyone's
+toes ;-) I've done zero lines of code of that. Weird.
+
+Br, Jarkko
+   
