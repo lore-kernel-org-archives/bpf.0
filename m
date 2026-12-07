@@ -1,67 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669991;
-	b=pP4PdM9TskUeezsiWO5HBDAcCGKqNuO18c3UFO0aLBoLI2RVywuH5xO2jGzI+uc1IRse
-	 raQ1wJe1VzOpwg99W/arpO58G6Q+22r3tpxukLAOyOhFbcwh7avTivAMc25uQ0Y/GaY01
-	 hrbNv+YLWokMccQEjUPGS+0FfC5/Vb9T715mmuLww7coipU+UyBCTKcjM53wCP/Djey1r
-	 awTfm4H93lkeJbln8mlygIPzC6VLvwkrxKvILaveLQFz4Imv87W1aonLI4UUVvYk4Q55h
-	 8E4VlPQT5NKlTBuZBg+JV/UpB0B2TG7CcdYLbEByoIczJiL7hy0H8bEhdgjFgeJcTrA==
+	t=1796670678;
+	b=AV2wohk35PcvCYbZBMRcP/CEp2P8YDXOLDc7i04Niuc4QoEUtx9dqJIkEaTjIVXbovWY
+	 g1ypGcQi9EWQQCVUPjfMJ/f6gX+SDV35OvxVsAOnu50UOOdjo8NztMFXAJQWCfUMr6YY7
+	 L2MkPIy3FF4eo34scmatJV9VYC8zeXNXYB7NtZi8P1hFPg5unHRdj7tfLIwU8yqfF8hrT
+	 PrpwpxwFd2HHt+OIR2y4BoSuIS8pMmGZrwx9cbMouSF2xe2fS5cw2m0j2tjghA237J57a
+	 iLk1jBZFFWXOcmJH88KcDmCcF03Zyzw8LoZAa++8TiE2ANmzELd7nX0FLcyu0/sYuGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669991;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TeE3JVlJ27/K784LyfyLk9TFJjcBoMw+zJzKzQ2uuN4=;
-	b=CHA7PMt84eA4w5Ttge+SVvTx3d5OPPxSbM30VIQ1BWCb+5UlVBoRuUB1jIPVLLydzPiy
-	 tpSXdKt03LgQBtEH1JUCBu+14igbPujsWtAt1/vhw8NzBEML4MpbLNZUS0FZz0erVflRu
-	 Vj5Qm3Yx80RipwiANVq4QZZsVqBhNmRi+8OSwcxp1DDDjnZNjtfB5gRUpTe2YOWMijvvC
-	 t1cOzez8TVus+FAUOBzp94d6Umv7qGFlwJzSYmMCJ3GtqxOgO2gjJMtAQD59HgCpDan7h
-	 L9M28CxN361H3G5iqypJnJ/Z7aG9+6DvZXwZ7cnFgriXdFLwx/uUiSM89gCMLk8Wbtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670678;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=1PUZwlEatVU2KyhzYTuS5B1myENy9Pr2X9nigimUkV4=;
+	b=SKfsVGI02vp/bpej5S0LEeFZmP8cIts/Vcxat8WCGTlDyHZ4mEAd0MMyMixIyd2liocU
+	 uaPwxAlOQFCUw5Sx99TiZ5QGYe0jKP5BBVn9ZXeyxEbmxMkSZ1kbJmIngrXoZwFxFLAWI
+	 Z8arS/JtoEDbrU1LcmIy4/kjM2+inKzdHpy1lQxcNRtT8PgtrG8M9p1HFEByLO/squtFw
+	 9zzayQdu9WKAETj5mcmMwuOSI5qbviWIBvIBG6/mPchxNNYlFHfyMdKy9dGkAN1TpjYjV
+	 G23QMCFg4ws8mrm2qLVpwf8MpwucMWkf1k+4yrB/9pBJZ0FS/EMBJa2GyHXAk84s6sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L6Vsfj4U;
-	arc=none smtp.remote-ip=91.218.175.203
-Received: from mta0.migadu.com (out-203.mta0.migadu.com [91.218.175.203])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=Z9VL8IJi;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2559D606A31D
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 18:59:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2559D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6732C606A32F;
+	Mon,  7 Dec 2026 19:11:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6732C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L6Vsfj4U
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=r6x7ljysQljcgrvxQsORFbWejwN3cNiT38fsBbIk5mI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796669989; v=1; x=1797274789;
- b=L6Vsfj4U+MXOSt+VF4CSIXy9VyUO6H89nvScejUIEfL7YqqRh7m6muxhWPGsGelE/3HeNTuO
- cj/9C+j2b6Grbjcu3XeSXo2Z8CU/MGkBHZB5AK6jmDcZDgPF8ICrEhJ0M4Ju5wLGyjDSf4wP4Nl
- bApt/ZI0pyJvOvLtB3JaycN8=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id eaab64a193631ba0;
-	Mon, 07 Dec 2026 18:59:49 +0000
-X-Mizu-Trace-ID: eaab64a193631ba0
-X-Migadu-Flow: FLOW_OUT
-From: Yonghong Song <yonghong.song@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	kernel-team@fb.com,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Subject: [PATCH bpf-next v3 2/2] selftests/bpf: Test enum value relocations of an ALU imm
-Date: Mon,  7 Dec 2026 10:59:40 -0800
-Message-ID: <20261207185940.26668-1-yonghong.song@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261207185912.26513-1-yonghong.song@linux.dev>
-References: <20261207185912.26513-1-yonghong.song@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=Z9VL8IJi
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 3040E40662
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1796670671; bh=1PUZwlEatVU2KyhzYTuS5B1myENy9Pr2X9nigimUkV4=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=Z9VL8IJiD5u9qla1MIpCh1nryi4GQKDpH0+OhLTTyfypw3cBfQKKiKgiIJ0+vSYIQ
+	 eGIQSFcAm2GMNJKyT/gk0Q9O2I93ecSAXNADQCyr1nSmjeFh2bWkWw5vGsnGJi0BGE
+	 UExcMa613orQiCidB8Y2pnwbFEg0rJulqfJKimSBUDPR2AqWeFnP8yuBx6OvH1i+eE
+	 Ld79jNACVdhvKB3Uw4870OfcayZefoiGwTxjlBl0vq3SJ4PpHkiBjuiIStnX7Dxjh+
+	 PBQEi0eRPSUbpchga1x86EFeJCGVwq3dtayJWin9+17+Cf+ieF59A9SyGKXDAGz6LW
+	 TIWEwpryOyBoQ==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id 3040E40662;
+	Mon,  7 Dec 2026 19:11:11 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Mark Brown <broonie@kernel.org>, Kumar Kartikeya Dwivedi
+ <memxor@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>, Daniel Borkmann
+ <daniel@iogearbox.net>, Alexei Starovoitov <ast@kernel.org>, Andrii
+ Nakryiko <andrii@kernel.org>, bpf <bpf@vger.kernel.org>, Networking
+ <netdev@vger.kernel.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Linux Next
+ Mailing List <linux-next@vger.kernel.org>, Mark Severson
+ <gr3yf0x87@skyn3tlab.com>, Yonghong Song <yonghong.song@linux.dev>
+Subject: Re: linux-next: manual merge of the bpf-next tree with the jc_docs
+ tree
+In-Reply-To: <awhFZdaQIUEMbV9W@sirena.org.uk>
+References: <awhFZdaQIUEMbV9W@sirena.org.uk>
+Date: Mon, 07 Dec 2026 12:11:10 -0700
+Message-ID: <878q203nzl.fsf@trenco.lwn.net>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -71,89 +72,28 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-Relocate the imm of a mov against an enumerator in vmlinux BTF.
-DCACHE_PRIVATE is 0x80000000 and PERF_EVENT_STATE_OFF is -1. A 32-bit
-mov gets 0x80000000 but not -1, and a 64-bit mov gets -1 but not
-0x80000000. A local value with bit 31 set accepts both. The test loads
-raw instructions with a CO-RE relocation, so it doesn't depend on the
-compiler.
+Mark Brown <broonie@kernel.org> writes:
 
-Without the libbpf fix, the two out-of-range cases load with a wrong
-value:
+> Hi all,
+>
+> Today's linux-next merge of the bpf-next tree got a conflict in:
+>
+>   Documentation/process/changes.rst
+>
+> between commit:
+>
+>   138ede2edc502 ("lib/Kconfig.debug: Set the minimum required pahole version to v1.24")
+>
+> from the bpf-next tree and commit:
+>
+>   edb9f53371e4a ("docs: changes.rst: set the pahole minimum back to 1.22")
+>
+> from the jc_docs tree.
 
-  enumval_imm:FAIL:DCACHE_PRIVATE unexpected DCACHE_PRIVATE: 'value out
-  of range' is not a substring of '...
-  prog '': relo #0: patched insn #0 (ALU/ALU64) imm 1 -> 2147483648
-  ...
-  enumval_imm:FAIL:PERF_EVENT_STATE_OFF unexpected PERF_EVENT_STATE_OFF:
-  'value out of range' is not a substring of '...
-  prog '': relo #0: patched insn #0 (ALU/ALU64) imm 1 -> 18446744073709551615
+So I pondered on this for some time, trying to figure out what was going
+on here.  In the end, I reverted edb9f53371e4a, so that Linus only
+receives one opinion on what the minimum version should actually be.
 
-Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Signed-off-by: Yonghong Song <yonghong.song@linux.dev>
----
- .../selftests/bpf/prog_tests/core_reloc_raw.c | 43 +++++++++++++++++++
- 1 file changed, 43 insertions(+)
-
-diff --git a/tools/testing/selftests/bpf/prog_tests/core_reloc_raw.c b/tools/testing/selftests/bpf/prog_tests/core_reloc_raw.c
-index 51f42b02a267..aad90e9dff0f 100644
---- a/tools/testing/selftests/bpf/prog_tests/core_reloc_raw.c
-+++ b/tools/testing/selftests/bpf/prog_tests/core_reloc_raw.c
-@@ -309,9 +309,52 @@ static void test_bad_local_id(void)
- 	close(btf_fd);
- }
- 
-+/*
-+ * Relocate the imm of a mov to an enumerator of vmlinux.
-+ * DCACHE_PRIVATE is 0x80000000, PERF_EVENT_STATE_OFF is -1.
-+ */
-+static void test_enumval_imm(void)
-+{
-+	struct {
-+		struct bpf_insn mov;
-+		const char *type, *name;
-+		bool fits;
-+	} tests[] = {
-+		{ BPF_MOV32_IMM(BPF_REG_0, 1), "dentry_flags", "DCACHE_PRIVATE", true },
-+		{ BPF_MOV64_IMM(BPF_REG_0, 1), "dentry_flags", "DCACHE_PRIVATE", false },
-+		{ BPF_MOV32_IMM(BPF_REG_0, 1), "perf_event_state", "PERF_EVENT_STATE_OFF", false },
-+		{ BPF_MOV64_IMM(BPF_REG_0, 1), "perf_event_state", "PERF_EVENT_STATE_OFF", true },
-+		/* bit 31 of the local value is set: both forms fit */
-+		{ BPF_MOV64_IMM(BPF_REG_0, -1), "dentry_flags", "DCACHE_PRIVATE", true },
-+		{ BPF_MOV32_IMM(BPF_REG_0, -1), "perf_event_state", "PERF_EVENT_STATE_OFF", true },
-+	};
-+	int i, enum_id, str_off, prog_fd;
-+	struct btf *btf;
-+
-+	for (i = 0; i < ARRAY_SIZE(tests); i++) {
-+		struct bpf_insn insns[] = { tests[i].mov, BPF_EXIT_INSN() };
-+
-+		btf = btf__new_empty();
-+		if (!ASSERT_OK_PTR(btf, "btf_new"))
-+			return;
-+		enum_id = btf__add_enum(btf, tests[i].type, 4);
-+		btf__add_enum_value(btf, tests[i].name, tests[i].mov.imm);
-+		str_off = btf__add_str(btf, "0");
-+		ASSERT_OK(btf__load_into_kernel(btf), "btf_load");
-+		prog_fd = load_core_relo_insns(btf__fd(btf), insns, ARRAY_SIZE(insns), NULL, 0,
-+					       enum_id, str_off, 0, true);
-+		ASSERT_HAS_SUBSTR(log, tests[i].fits ? "patched insn #0" : "value out of range",
-+				  tests[i].name);
-+		close(prog_fd);
-+		btf__free(btf);
-+	}
-+}
-+
- void test_core_reloc_raw(void)
- {
- 	test_early_core_relo();
-+	if (test__start_subtest("enumval_imm"))
-+		test_enumval_imm();
- 	if (test__start_subtest("bad_local_id"))
- 		test_bad_local_id();
- }
--- 
-2.53.1-Meta
-
+jon
