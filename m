@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618492;
-	b=EgATMDOcuv2C5NgTAUZZL9LLy2c1CuRpf8xnG0BF8X+bg0nvE4iir3GU4quN2/dFy0Zx
-	 EDOQP0Yt3ZTW/d6weeCPoK++7n9fXpvlSnW/UfEJMdJY8ADErO1S/FM2XLuNwRB6ucBcb
-	 XoeCNlDn0DRRDPZ8wRjL0FSVg2PciRYPpb7XgQinK0B0tDUMOkW67XbqNapnwzXIeCdus
-	 KA5C7jAgE/+cg6ID/qdp3mZTgeY4wAfRuC3hLaduXzRQVusXGPgWEi5WB05WE7quykGTL
-	 Kt7yhsa+YSnGZlc/OyUUyhJ+OliY8qMECbvFUw1cUc5wLYUDEm/xbiVvPK5t0DF9/qA==
+	t=1796618500;
+	b=HstdeKw1LOTjo+xwiqxn00A+2rFzYUmPcQmMV3W5jm5O7nC0EuyJRdeZdBjMp6POOYb/
+	 vFnu+T7H5VE2ghBYhnFj26dkziqiXrYENhmGI3DovmSnlfyct7+tHzpnbaJqEaPUllSrw
+	 h+ZgW17NteiXrcd5g87AVDs3WGfVD/biMTgKwVWxPwN/OOSjoPz6+qgtJbeoJmSd75Bcs
+	 REdLrFV/OEgkIbdTvqRqUoLrk/FMGDqWGSVfYk7930TrI9+iKIrQNaVBNeiIDs4s2CRWd
+	 xXc9OWS7/atsX07IT22SRjskDEVfR9tRTjaLaVkdzChONHiHXE091OpFuC7JORhMNlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618500;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mVHKN9gq9kHqBIaZVTQEvG+Y3BRcmfJuZonEeKK++pw=;
-	b=BglvMKRTQOJqFzYohWjrQeetdAx/HVsLXrdefj1YjofW3xaeoGPu3afvX3wR04q79lBD
-	 fsf7cHrqGWwB4YvgeLrpZ8rMTv8/RK7pOYGc0wVkyAgqeU3JGvcdIxjgmwfIDc65edD2q
-	 Mzqqpyv23lMoINKvFtuBgbYfzy8AGN6VyRYJHA1Sm3jNOm0Gq2GPb8BYQ1jvcgnTojtu7
-	 MYFhUMzS2daDtLbuDj5NXKsO/+3BUYoavDW+fXG/6mGqYjMu4HTbEW6wlfTlul7aVpLCk
-	 Lgm3vrTJphEN7CoycLtDJH8CSP+RgQUOQehfIW3o22AVTZN0OIcQepiKtrzJbrmwnPQ==
+	bh=Ce7UtxtVecDScK9A8H4uu/iUZMeth+ndBTK8iwKeKrI=;
+	b=3THVvnk7054xRS1e3pZzBhNMMNsPk+nF4XnrBCEx33ePBdHgOYvZEj/V78Ua/j+1IN1q
+	 PcdV51WmiswJ1LEuLiVPFYcbK0lQr1r0Rj673dqXQgVbiAgZGDCS7gL+gYfcOyyUJGULZ
+	 G/vbhFPB1dt/dd3oi4IQPJG7bwnYFojmqV+f67SvGedEhAv4xveksug2B9TbmG3urIT4S
+	 snqI5CRgqgOD26YmOmYF582Ixh6ldaKtEgS5OIAvXsroTiAO3maHIBsdsdoATOhIAyKUh
+	 zI0BOLrGpcQ0sUxsHKxp6jKmGcW+4pru2kL8pOdX6dJi9atULI7pGzvncNQAhj+hPmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=osemLHe8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYd25PH6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D2709606A686;
-	Mon,  7 Dec 2026 04:41:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9426C606A6B1;
+	Mon,  7 Dec 2026 04:41:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=osemLHe8
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AA2521F0093B;
-	Mon,  7 Dec 2026 04:41:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYd25PH6
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8992E1F00A13;
+	Mon,  7 Dec 2026 04:41:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618492;
-	bh=mVHKN9gq9kHqBIaZVTQEvG+Y3BRcmfJuZonEeKK++pw=;
+	s=k20260515; t=1796618500;
+	bh=Ce7UtxtVecDScK9A8H4uu/iUZMeth+ndBTK8iwKeKrI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=osemLHe8dEE5DQwzlzpt4+ZUzQ5UdFeoEGH0KbPV/TxsSWj2XBPF7eYGTApP6s3me
-	 25N616o1oyohaK34RbDD8lu/wwhRDGBYzoPJtqHqbm4BsismI3FnEKqmr4hlArAlob
-	 qc0EOvBprkMNkjmjztLpMSE0RapPqUKsFKRuX7jse9NWGb8P4T93wbYF08s59l9lvf
-	 2T9+g7rRe9YezOnel3ZyQJo/JVvKOmXwvltu6rjb3mJcKs/mYynoUcVMEbTPAu1A55
-	 gNEqY+E8bN68auntD7EaPNuR/ZGm4JwAO2WiNhrEyZ6XVOA8TvIFb/Q0RL4M8fucSd
-	 cT0jd3kgvTGIA==
+	b=gYd25PH6+L1IhRKH8ftGDUmQAs3JOwc5ELm50RCdulLMUYOAD/LB0r5JKDcBpAJzz
+	 QfnZFeg76NivZeMKjL8Z8A6bi2jqDfrO+1PX/KAs/5lYC+WQb8GHR2wuSXCFZ4Wral
+	 zY9mS+PXE6ThfTiEJRKGv6oiu4thI9VASBx1m6PooFA9PZQySrB2MO+fVGNzgXLfhR
+	 kkdIVX001GQlHQ9V9Y9hf3CCY8yYFPUIkZpjvNCthjAv9vzsU7pj+M/llD79Lo3v9K
+	 oz78qMKi1Z+g0xv49ObjKFhqUXlklNalLxdvkpfNTRFaEF7CasbMyuoxRxxOj5ENCM
+	 cZ+kIYrsgOOTQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v11 09/29] userns: Factor out install_user_ns_cred()
-Date: Mon,  7 Dec 2026 06:40:22 +0200
-Message-ID: <20261207044042.3902629-10-jarkko@kernel.org>
+Subject: [RFC PATCH v11 11/29] security: Add namespace_use hook
+Date: Mon,  7 Dec 2026 06:40:24 +0200
+Message-ID: <20261207044042.3902629-12-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
@@ -134,77 +134,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-userns_install() updates a credential's owning user namespace and
-rebinds its ucounts inline, which cannot be reused by fork paths that
-switch a newly allocated child credential into a target user namespace.
+namespace_install is called only from setns() and receives the nsset
+being configured, so policies cannot use it to mediate other ways of
+using an existing namespace that do not go through setns().
 
-Factor this logic out into install_user_ns_cred() with a !CONFIG_USER_NS
-stub so callers outside kernel/user_namespace.c can install a target
-user namespace on a prepared struct cred.
+Add a namespace_use hook that takes only the namespace, call it from
+security_namespace_install() before namespace_install, and mark it
+sleepable for BPF LSM programs.
 
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/user_namespace.h |  7 +++++++
- kernel/user_namespace.c        | 12 ++++++++----
- 2 files changed, 15 insertions(+), 4 deletions(-)
+ include/linux/lsm_hook_defs.h |  1 +
+ include/linux/security.h      |  6 ++++++
+ kernel/bpf/bpf_lsm.c          |  1 +
+ security/security.c           | 20 ++++++++++++++++++++
+ 4 files changed, 28 insertions(+)
 
-diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
-index 795893d1292c..079c66cbfa1c 100644
---- a/include/linux/user_namespace.h
-+++ b/include/linux/user_namespace.h
-@@ -184,6 +184,7 @@ static inline struct user_namespace *get_user_ns(struct user_namespace *ns)
+diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
+index 005a350681c3..8ab37fead906 100644
+--- a/include/linux/lsm_hook_defs.h
++++ b/include/linux/lsm_hook_defs.h
+@@ -269,6 +269,7 @@ LSM_HOOK(int, 0, userns_create, const struct cred *cred)
+ LSM_HOOK(int, 0, namespace_init, struct ns_common *ns)
+ LSM_HOOK(void, LSM_RET_VOID, namespace_free, struct ns_common *ns)
+ LSM_HOOK(int, 0, namespace_install, const struct nsset *nsset, struct ns_common *ns)
++LSM_HOOK(int, 0, namespace_use, struct ns_common *ns)
+ LSM_HOOK(int, 0, ipc_permission, struct kern_ipc_perm *ipcp, short flag)
+ LSM_HOOK(void, LSM_RET_VOID, ipc_getlsmprop, struct kern_ipc_perm *ipcp,
+ 	 struct lsm_prop *prop)
+diff --git a/include/linux/security.h b/include/linux/security.h
+index 9c8f8da83251..bcfc6806413a 100644
+--- a/include/linux/security.h
++++ b/include/linux/security.h
+@@ -550,6 +550,7 @@ int security_create_user_ns(const struct cred *cred);
+ int security_namespace_init(struct ns_common *ns);
+ void security_namespace_free(struct ns_common *ns);
+ int security_namespace_install(const struct nsset *nsset, struct ns_common *ns);
++int security_namespace_use(struct ns_common *ns);
+ int security_ipc_permission(struct kern_ipc_perm *ipcp, short flag);
+ void security_ipc_getlsmprop(struct kern_ipc_perm *ipcp, struct lsm_prop *prop);
+ int security_msg_msg_alloc(struct msg_msg *msg);
+@@ -1457,6 +1458,11 @@ static inline void security_namespace_free(struct ns_common *ns)
+ {
  }
  
- extern int create_user_ns(struct cred *new);
-+int install_user_ns_cred(struct cred *cred, struct user_namespace *user_ns);
- extern int unshare_userns(unsigned long unshare_flags, struct cred **new_cred);
- extern void __put_user_ns(struct user_namespace *ns);
- 
-@@ -228,6 +229,12 @@ static inline int create_user_ns(struct cred *new)
- 	return -EINVAL;
- }
- 
-+static inline int install_user_ns_cred(struct cred *cred,
-+				       struct user_namespace *user_ns)
++static inline int security_namespace_use(struct ns_common *ns)
 +{
-+	return -EINVAL;
++	return 0;
 +}
 +
- static inline int unshare_userns(unsigned long unshare_flags,
- 				 struct cred **new_cred)
+ static inline int security_namespace_install(const struct nsset *nsset,
+ 					     struct ns_common *ns)
  {
-diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-index 9e9f50a1fd63..6902f805a866 100644
---- a/kernel/user_namespace.c
-+++ b/kernel/user_namespace.c
-@@ -1584,6 +1584,13 @@ static void userns_put(struct ns_common *ns)
- 	put_user_ns(to_user_ns(ns));
+diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+index ae23511fd811..d24fa8952c79 100644
+--- a/kernel/bpf/bpf_lsm.c
++++ b/kernel/bpf/bpf_lsm.c
+@@ -404,6 +404,7 @@ BTF_ID(func, bpf_lsm_task_setscheduler)
+ BTF_ID(func, bpf_lsm_userns_create)
+ BTF_ID(func, bpf_lsm_bdev_alloc_security)
+ BTF_ID(func, bpf_lsm_bdev_setintegrity)
++BTF_ID(func, bpf_lsm_namespace_use)
+ BTF_SET_END(sleepable_lsm_hooks)
+ 
+ BTF_SET_START(untrusted_lsm_hooks)
+diff --git a/security/security.c b/security/security.c
+index c93c94103d2e..edef3bb3b939 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -3431,6 +3431,20 @@ void security_namespace_free(struct ns_common *ns)
+ 	ns->ns_security = NULL;
  }
  
-+int install_user_ns_cred(struct cred *cred, struct user_namespace *user_ns)
++/**
++ * security_namespace_use() - Check permission to use an existing namespace
++ * @ns: the namespace being used
++ *
++ * Check permission before allowing an existing namespace to be used, such as
++ * by installing it via setns(2).
++ *
++ * Return: Returns 0 if permission is granted, otherwise < 0 error code.
++ */
++int security_namespace_use(struct ns_common *ns)
 +{
-+	put_user_ns(cred->user_ns);
-+	set_cred_user_ns(cred, get_user_ns(user_ns));
-+	return set_cred_ucounts(cred);
++	return call_int_hook(namespace_use, ns);
 +}
 +
- static int userns_install(struct nsset *nsset, struct ns_common *ns)
+ /**
+  * security_namespace_install() - Check permission to install a namespace
+  * @nsset: the target nsset being configured
+@@ -3443,6 +3457,12 @@ void security_namespace_free(struct ns_common *ns)
+  */
+ int security_namespace_install(const struct nsset *nsset, struct ns_common *ns)
  {
- 	struct user_namespace *user_ns = to_user_ns(ns);
-@@ -1609,10 +1616,7 @@ static int userns_install(struct nsset *nsset, struct ns_common *ns)
- 	if (!cred)
- 		return -EINVAL;
++	int ret;
++
++	ret = security_namespace_use(ns);
++	if (ret)
++		return ret;
++
+ 	return call_int_hook(namespace_install, nsset, ns);
+ }
  
--	put_user_ns(cred->user_ns);
--	set_cred_user_ns(cred, get_user_ns(user_ns));
--
--	if (set_cred_ucounts(cred) < 0)
-+	if (install_user_ns_cred(cred, user_ns) < 0)
- 		return -EINVAL;
- 
- 	return 0;
 -- 
 2.47.3
 
