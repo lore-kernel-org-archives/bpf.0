@@ -1,114 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674378;
-	b=3Oaud5+hoKI+t0KPVFGti19Fj669beDz6c0VtGXxq1QONNx0/Y9gX7QCa0WjHaWH3DxQ
-	 kGgQrSpl6WAbKD8ZZ7GQXG868ld6MTN+dp1M1sbrhvZlejIbNL8KovOg++vYqkl1dHuji
-	 C8GX9eEX5DDYvN1fbtyblSYRFhcCf0EsNWaTZrClMKTRdUVOLWAydh0o9Y2nbCaSyvhBD
-	 Q5nV+B6sol08x7nlWjhlYZiGFH15FGZ1lhP02GRTWADTjXO/RWqbg+YMXTBReQawIMtax
-	 UrqSMhlWAWGV0pMrwgHofNcxXdqEVsuS2HnJYINw+NaGMHIAvZV6ngvt029L9Zfk+7g==
+	t=1796674906;
+	b=xH0pLctY9Gapt28SspfbKyRnj/OpVgEp4iNx7nUaZGvth8Fkq+NsZz9FEFkoHYmfrRHR
+	 QuFn94zXX2JH0oHHCXJ8zdE+LuChXvXWQL4V2Zpuljk3VoXjtaXFzRsCB9o7dYp/yaLd3
+	 KrDcyZeFk+qaSi65qEamJBb1tbuYJ/5w4ZoNJVVsU3dEs/L03o3HTiXUN+GCL7zw6qc2l
+	 0TsXc8T/L6RT28yKW/AxA9rfU+4dNbVt7CgcNNkZoie4TvVRSWDw9YH2jGGp1dMsRQR5f
+	 Asb7+Q29hDhfwn0MuV8+KnezPfITlwOKfqQl5iF//uaUJ7HFGzQsrzXwpjcWbnSTzcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674378;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XlduEcFVnPbufLkYwmMMbhID2D62pVcqNULRmgVTafM=;
-	b=aHxQTrxBlg1wz3ZJOEcu9GzqVShZujmpU2FM5Oegm3+qO7LWjfmtpGtE5NEzoTt/swf2
-	 7FUV3F+D0EfdgH4t4i7CFKMN7yi0uthcUDpH2UtLbxGTtraDRUSSfCYyohcMamDRjr9Oh
-	 gQwe1zqW5aAXtZGl0YjqDZ3D78WGlOLG8PKRMSY/U8X90Xh5Ju3AOeF41YKpFCVopZw9g
-	 YSCujQvWCZpQFanuzNToLvriSEkQiyfFPW2PkJbIkCOfkff7iKXocOpoz5/dnHiC82OhE
-	 BGd73MYyi9lDlx0m38oJv9LLbvZ1Y8SNbbfeV87tytOaBLe2kC8hwCM2NOpil4JPpKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674906;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=0/tKv5qEOHxGa9UyML15IMZN7ZhixOd+aCnhy9PzkNs=;
+	b=z1Y7UY3fMIT/ApWdvsFqiiJ7dQj+vGhGy/AGSrigPPhXf4fvwAeJEvC4W3ZF8a7ZloNY
+	 kliHofYVkFJe6TBPe4EK9sC9OnqiQLAZkpQ0acxfhj/pj5oV11wsofEBOWTw1bhC7vsUd
+	 5nV4f/1XWxDcbUd4pJ+d0AhXsVbRiLSTrwDpI7OuCIDAVw/UyCZSMRIPDrs49hJsFptWc
+	 /Y5q9R6eetxlFyYjM2Fl9ESoIOp+JYdQptjJjVtyiktHEZ3b/Lx9ltdB9orSnCOxCRgvz
+	 FYydZtdVF1YYJOnw27QGplkKPshnVYZqtt1W371kiDRt4EU57fm5R6paCHsNy7aBJjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KU2V1fpt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+P98faa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DBB90606A31C;
-	Mon,  7 Dec 2026 20:12:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2615606A31C;
+	Mon,  7 Dec 2026 20:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KU2V1fpt
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DE1221F00936;
-	Mon,  7 Dec 2026 20:12:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+P98faa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46D821F00936;
+	Mon,  7 Dec 2026 20:21:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674378;
-	bh=XlduEcFVnPbufLkYwmMMbhID2D62pVcqNULRmgVTafM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KU2V1fpt8ugaKHRKpOJUcNNKfsXGXeFYQcXloPe7Zsv5i7/FydQDUKrDm+1E8BbnR
-	 lNj+aLNITKN/GrUk8YnGOo2kLQZ6gmJO62mpjVHXaFAs6Pohs1Z3ShK277Z8tw/4k/
-	 PWQu6xddWQnRRe2aFeqO+3e7Cn52NKYF+/QeNbDMyu0RD4BBGW+j81DCY7YkqUdviw
-	 4fZWvzNuJLP05GqzsWsA9fSSda/bWIadduTaWpIfjUQ2QalN6HJ7JXUwXLU2/Yhrwt
-	 G91/Yg8u3xXDDKbOtTT9+wQV9b0g5+TVN9wxYHT/qKlykt/4wdr9Fv6OCo2G04V32Y
-	 Psc3KoEtXwxwA==
-Date: Mon, 7 Dec 2026 22:12:54 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
-Message-ID: <axcTRvhNbcwpRFoN@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-22-jarkko@kernel.org>
- <axcSYFV-Cjia8tPy@kernel.org>
+	s=k20260515; t=1796674906;
+	bh=0/tKv5qEOHxGa9UyML15IMZN7ZhixOd+aCnhy9PzkNs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=J+P98faaJ5RlpbxiUvfJ+d9BZj45WUmHVNzPOzrInuSylE/3L/MLto8sixlpxZ0wQ
+	 HgFXGsdQ+OAUtCJcRfeNqfK8x/nu/0HaBqSduTDAQk9lCOByU8T0x5Y2jsTaMBIMSA
+	 h+lh3kseA0EbO9WE07TnTrm/9faml7I31m66p+WEk+15agAte67h0utCDnCbliw2FD
+	 tzwl9dP2JPX4R6UEY9YdcXzERrwOqXL7WVxRhdsSTWUPgZsbcs4yQtil2tZ9G3gJ4l
+	 tBqL2xIxogrQZeJYX5+y/iz7YpGzIcx916D2nufiF/R1LBmIiflyECqWkIfm2eFedQ
+	 7r+K3dy6/SzuQ==
+Message-ID: <sashiko-outbox-255005@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 14/20] digest_cache: Optimize digest lookup for
+ directory digest caches
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
+Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
+ Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207145329.405000-12-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-12-roberto.sassu@huaweicloud.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 20:21:45 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -117,80 +62,202 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axcSYFV-Cjia8tPy@kernel.org>
 
-On Mon, Dec 07, 2026 at 10:09:09PM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
-> > Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
-> > safely mutate process-wide filesystem state in place before spawning a
-> > child into a target namespace set.
-> > 
-> > Add CLONE_INTO_RUNFD and struct clone_args.runfd
-> > (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
-> > whose root mount has been installed. Transition the run from
-> > RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
-> > process so it becomes PID 1, serialize concurrent entrants on waitq
-> > until bootstrap resolves, and admit subsequent callers into the running
-> > PID namespace until teardown begins.
-> > 
-> > Derive child credentials from current, require CAP_SYS_ADMIN and
-> > CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
-> > namespace, preserve caller umask, reset dumpability when exec_state
-> > originates outside the target user namespace, commit time namespace vvar
-> > mappings after copy_process() succeeds, and look up the live mount
-> > namespace root. Call security_namespace_use() for each namespace of
-> > the run that current is not a member of. Restrict companion flags to
-> > CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
-> > CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
-> > 
-> > Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
-> > teardown scan between PID allocation and publication can miss the
-> > child. For forks that cross into a different PID namespace, also
-> > check the ancestors because the caller may not be visible to the scan.
-> > For same-namespace forks, rely on fatal_signal_pending() for ancestor
-> > teardown as before. Reuse the ancestor check in runfd.
-> > 
-> > Co-developed-by: David Howells <dhowells@redhat.com>
-> > Signed-off-by: David Howells <dhowells@redhat.com>
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> 
-> My current standing with clone3() is that it depends:
-> 
-> 1. If a container is a task_struct with extra jingles attached, clone3()
->    is actually by force majeure way to go. In the case runfd(), there
->    is nothing but task_struct's. Some of them are pinned with runs
->    but they are still task_structs.
-> 2. If a container is an object that is not a transmutation of a
->    task_struct i.e. but instead a parallel entity, using clone3()
->    is by force majeure forbidden. Then it absolutely makes sense
->    to have something PIDNS_EMPTY.
-> 
-> What is quite interesting neutral observation about Cells and runfd()
-> and somehow intriguing is that they are completely disjoint. I.e.  you
-> can have both features in the same kernel image without them fighting
-> with each other (tested with few minor tweaks). It's just fascinating
-> how you can end up from so completely different angles to two different
-> features aiming the similar goals with no much at all intersection.
-> 
-> Considering just how complex both are, I just think what are the odds
-> of this happening but that's how it is. There goes my lottery...
-> Anyway, for what it is worth you could have them as independent
-> defence layers too.
-> 
-> That proves at least the claim I originally had i.e., that I'm not
-> doing the same thing as Cells BUT without weighting over another.
-> This is actually really favoring property for both patch sets.
-> 
-> I.e., just formally speaking, I've not formally stepped over anyone's
-> toes ;-) I've done zero lines of code of that. Weird.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] digest_cache: eager dir_slots allocation retained on error or
+  empty directory
+- [Medium] digest_cache: failed dir entry permanently defeats
+  dir_entries_added fast path
+- [Medium] digest_cache: duplicate file_cache entries in
+  digest_cache_dir_htable_add()
+- [Medium] digest_cache: dir htable reverses and breaks seq_num lookup
+  precedence
+- [Low] digest_cache: Kconfig DIGEST_CACHE_DIR_SLOTS lacks
+  INTEGRITY_DIGEST_CACHE dep
+- [Low] digest_cache: Kconfig DIGEST_CACHE_HTABLE_DEPTH lacks
+  INTEGRITY_DIGEST_CACHE
+--
 
-And for this reason I can also say that I'm eagerly waiting for new
-Cells series and can help on making it better because these are not
-formally competing features.
+commit 9b786641dee07b81a32311de1459023f43d2d36a
+Author: Roberto Sassu <roberto.sassu@huawei.com>
 
-It's benefical to pursue these orthogonal ideas further.
+digest_cache: Optimize digest lookup for directory digest caches
 
-Br, Jarkko
+This commit adds a hash table to directory digest caches to index file
+digest caches by their digests, avoiding a linear scan over all directory
+entries during lookup.
+
+> diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
+> index 9fb9781a55eaf..c044582e64796 100644
+> --- a/fs/digest_cache/Kconfig
+> +++ b/fs/digest_cache/Kconfig
+> @@ -50,3 +50,20 @@ config DIGEST_CACHE_TLV_PARSER
+> =20
+>  	  The format is flexible enough to introduce more fields without
+>  	  changing the TLV parser itself.
+> +
+> +config DIGEST_CACHE_DIR_SLOTS
+> +	int "Number of hash table slots in a directory digest cache"
+> +	range 1 65536
+> +	default 16384
+
+[Severity: Low]
+Should DIGEST_CACHE_DIR_SLOTS have "depends on INTEGRITY_DIGEST_CACHE"?
+Because fs/Kconfig sources fs/digest_cache/Kconfig unconditionally, Kconfig
+currently prompts for this option and writes it to .config even when
+INTEGRITY_DIGEST_CACHE is disabled.
+
+[Severity: Low]
+Similarly, DIGEST_CACHE_HTABLE_DEPTH earlier in fs/digest_cache/Kconfig
+(added in commit "digest_cache: Add hash tables and operations") is also
+missing "depends on INTEGRITY_DIGEST_CACHE" and is exposed when
+INTEGRITY_DIGEST_CACHE is disabled.
+
+> diff --git a/fs/digest_cache/dir.c b/fs/digest_cache/dir.c
+> index 05c9ccf809022..a6ccc6b1a03a0 100644
+> --- a/fs/digest_cache/dir.c
+> +++ b/fs/digest_cache/dir.c
+
+[ ... ]
+
+> @@ -114,6 +121,10 @@ int digest_cache_dir_add_entries(struct path *digest=
+_list_path,
+>  	};
+>  	int ret;
+> =20
+> +	ret =3D digest_cache_dir_htable_init(digest_cache);
+> +	if (ret < 0)
+> +		return ret;
+> +
+>  	dir_file =3D kernel_file_open(digest_list_path, O_RDONLY,
+>  				    digest_cache_cred);
+>  	if (IS_ERR(dir_file)) {
+
+[Severity: Medium]
+Does allocating dir_slots here pin 128 KiB to 512 KiB of unused memory for
+empty or failed directories?
+
+If kernel_file_open() or iterate_dir() fails with a permanent error,
+digest_cache_init() sets INVALID_KEEP and leaves the failed digest_cache
+(and its dir_slots) pinned on dig_mark->dig_owner until inode eviction.
+The same happens for an empty directory, where
+digest_cache_dir_lookup_digest() returns early on list_empty() without
+touching dir_slots.
+
+Deferring digest_cache_dir_htable_init() until after iterate_dir() succeeds
+with at least one regular file would avoid this, since
+digest_cache_dir_htable_free() already handles a NULL dir_slots pointer.
+
+[ ... ]
+
+> @@ -157,6 +178,8 @@ digest_cache_dir_entry_create(struct file *file_user,
+>  			      struct digest_cache_dir_entry *dir_entry)
+>  {
+>  	struct digest_cache *cache, *entry_cache;
+> +	unsigned int cur_added =3D INT_MAX;
+> +	int ret;
+> =20
+>  	cache =3D digest_cache_create(file_user, dir_path, dir_cache->path_str,
+>  				    dir_entry->name, dir_cache->seq_num);
+> @@ -177,6 +200,17 @@ digest_cache_dir_entry_create(struct file *file_user,
+>  		return entry_cache;
+>  	}
+> =20
+> +	ret =3D digest_cache_dir_htable_add(dir_cache, cache);
+> +
+> +	spin_lock(&dir_cache->lock);
+> +	if (!ret)
+> +		/* Pairs with atomic_read_acquire() in dir lookup digest. */
+> +		cur_added =3D
+> +		  atomic_inc_return_release(&dir_cache->dir_entries_added);
+> +
+> +	dir_entry->cur_entries_added =3D cur_added;
+> +	spin_unlock(&dir_cache->lock);
+> +
+>  	return cache;
+>  }
+
+[Severity: Medium]
+Can a single non-digest-list or invalid regular file in the directory
+permanently defeat the dir_entries_added fast path?
+
+digest_cache_dir_iter() counts every DT_REG file in dir_num_entries, but if
+digest_cache_create() returns NULL (or digest_cache_dir_htable_add() returns
+-ENOMEM), dir_entries_added is never incremented.  Then cur_added =3D=3D
+digest_cache->dir_num_entries in digest_cache_dir_lookup_digest() can never
+become true, so every cache miss falls back to scanning dir_entries,
+acquiring dir_cache->lock per entry, and retrying digest_cache_create() on
+the failed entry.
+
+> diff --git a/fs/digest_cache/htable.c b/fs/digest_cache/htable.c
+> index 7c011cf6fe112..60ac5f21e97f5 100644
+> --- a/fs/digest_cache/htable.c
+> +++ b/fs/digest_cache/htable.c
+
+[ ... ]
+
+> +int digest_cache_dir_htable_add(struct digest_cache *dir_cache,
+> +				struct digest_cache *file_cache)
+> +{
+> +	struct digest_cache_entry_dir *entry_dir;
+> +	struct digest_cache_entry *entry;
+> +	struct digest_cache_htable *h;
+> +	unsigned int key;
+> +	u32 i;
+> +
+> +	list_for_each_entry(h, &file_cache->htables, next) {
+> +		for (i =3D 0; i < h->num_slots; i++) {
+> +			hlist_for_each_entry(entry, &h->slots[i], hnext) {
+> +				entry_dir =3D kmalloc_obj(*entry_dir, GFP_KERNEL);
+> +				if (!entry_dir)
+> +					return -ENOMEM;
+> +
+> +				entry_dir->cache =3D file_cache;
+> +
+> +				key =3D digest_cache_hash_key(entry->digest,
+> +						CONFIG_DIGEST_CACHE_DIR_SLOTS);
+> +				spin_lock(&dir_cache->lock);
+> +				hlist_add_head_rcu(&entry_dir->hnext,
+> +						   &dir_cache->dir_slots[key]);
+> +				spin_unlock(&dir_cache->lock);
+> +			}
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can digest_cache_dir_htable_add() insert duplicate digest_cache_entry_dir
+nodes for the same file_cache into the same dir_slots[key] bucket?
+
+struct digest_cache_entry_dir only stores the file_cache pointer, so when
+multiple digests in one file hash to the same slot (for example, a 65536
+digest file with the default 16384 slots, or smaller
+CONFIG_DIGEST_CACHE_DIR_SLOTS down to 1), each collision adds another
+identical entry_dir.  This wastes slab memory and causes
+digest_cache_dir_htable_lookup() to repeatedly search the same file_cache
+under rcu_read_lock() on a miss.
+
+Deduplicating (file_cache, key) before allocating and inserting would bound
+each file_cache to at most one entry per slot.
+
+[Severity: Medium]
+Does using hlist_add_head_rcu() here break the ascending seq_num lookup
+precedence established by digest_cache_dir_iter()?
+
+Prepending places later-loaded, higher-seq_num file digest caches ahead of
+earlier, lower-seq_num ones in dir_slots[key].  When two digest lists share
+a digest, digest_cache_dir_htable_lookup() returns the first match from head
+to tail, switching the returned cache (and its verification metadata) to the
+higher-seq_num list once it is indexed.
+
+In addition, digest_cache_dir_lookup_digest() returns immediately on a
+dir_slots hit before scanning unindexed entries in dir_entries, so a
+higher-seq_num cache can shadow a lower-seq_num entry that failed
+digest_cache_dir_htable_add() or is still being indexed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
+39-1-roberto.sassu@huaweicloud.com?part=3D14
