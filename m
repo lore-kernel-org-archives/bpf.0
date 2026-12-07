@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796613233;
-	b=xITf4oB73QKRuS92v1KRbHMbHBWI6nQqe22C0ialb7PGFLTjIMVErtNmq2PTfDubHwtH
-	 9d1k6BZzYhTdtzKJ7HTj9c3lHGSiu4g+LvzFtSNcTicPDculDKPk1WE2A/09DClRW4rHL
-	 uLI6BmE+RMB39o68GH7+EiCMsZt382wqVffNhUfQ/j9dxzWye6p/2R0D+uddqKz3JZ1yQ
-	 0n/WvFDna774DQClTXse6DmZN+N27rLYBgimh/jNZg91DW3bsloCSrlI1CEU1GzPVODKP
-	 v+gV4sZs7tHpQ67pkg10Sb8Ncoc7zbEK52lhKOKxSMkcQalQQ9Wa5BcCUFOOH0XlbNg==
+	t=1796613535;
+	b=Fr2qsy+SntV7gNX4wDD5gd25Wwt0nJXIyOHVoocD5S5yN2atfmcQaIHznx6ADyMZyS39
+	 ZBvPFLbRN2X7pc+oVQF1Pwk5b3lNGchfM+M16dy4K5BywQrlFGyHkh+JZIPPzdHQstMHU
+	 aauL02vM1KxFBdLsB2sAZkHqGju3lMa45N6EaX0yojdy6KOQXRppSoSHTBUeC2806DUH0
+	 kdORA5CO6SdVqciLJitM3oaQizTvye4zE2s/R0kcfQB64ke0hKq2rKeQV8ck2R7zXJeMa
+	 3fYDVleIBHv1RFQ7Lnk+CHuznf0W1XJagHkYWxHWn3+qP6Zi4ojVLydjT070aRH+Oyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796613233;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=wmrxwgwpUs5u6nrYL92vJqfv+Yn33Rym758qRNmrGMA=;
-	b=nc3QZuJwh6b9/Cu9560hw0YJs7wb4VWJxmnUlNA0pCGl8pe6zlDwbB1z6yWnI2XAhhIn
-	 hVbF6UrLuAV98HsdUKqdrx8BuBkrKL3gAcbcNHu/uJh2zd1eqTv3L3ROakY1AEVKcEfpM
-	 cxUNs9sPTNmAyXZHlzQ2c7z+bBJZtI68o7s+2N7p2msn8x8dlLZT6B+Dwqj/YucxGAj9N
-	 zupGAnSpICIrpFXT61/WtP0zNcyKWloeUR0nULD2DZY596xbjPPFX/HIEmsGOKMmxGR5R
-	 qIVtB6753HDng15wjISNoyP9PPGJpuUKMguyb12vR7R/FK6CbW1kukO4gOfurXYUq2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796613535;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Wd4NMHiHuopyR0/AkaEzR82acbSCVvfD3B7zLkmOMV8=;
+	b=LUZhiLnodtANMG/sbI9gTSxxztQ4ne/TiB4WpYZD4OQwa9GL+5iiG/9guIyoTJa/AS5W
+	 tg6ZGFd7nyjO+joKJgf3fioOZhh6nJy6uRaUzDdreKKZ76loGGiZbZcLLGkV0rjMTlD4+
+	 RaKcW1hzTB34noXrfyPj2j2Wu1eJScYc/heEmhzOq+p9cb4Pc1JAyqajYQaZzBFHkYc4k
+	 oNgbbndApP5moYBGlMjmpFLPOZu/tzOhk7focZw6k5ihIOt8avV43ien9gIW08RmnBoBF
+	 GlNKqFXAKxuHGsPCrbpADDOSHhRHz4/dmZNhSVrVZM5sOmbrmebkKXhri4ytYIa4mkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixnLCnmn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q49z45FB;
+	arc=none smtp.remote-ip=95.215.58.226
+Received: from mta1.migadu.com (out-226.mta1.migadu.com [95.215.58.226])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818B5606A31F
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 03:13:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137F1606A321
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 03:18:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 137F1606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixnLCnmn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 750F51F0093B;
-	Mon,  7 Dec 2026 03:13:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796613233;
-	bh=wmrxwgwpUs5u6nrYL92vJqfv+Yn33Rym758qRNmrGMA=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=ixnLCnmnUByKgwb7dEFajVCL0LW4knHZl/1m5+Ye79TWvgRgyFjSO81UvvExL0zjb
-	 N6XDy1hZrNv/b8QXa1zQfQ6M21D4Z9SWZn7NDIEm0B8SD0+BwnOQSpzpzU0YAnK5uZ
-	 F7FLSKjHyxsb1cF3RFBDrojERy9c2p/h3zgb3JtBb8nM7705ePQGCWQbwlTtFSPWOK
-	 kBU8p2Prb5sHQ4QoTKhF6sOoniRfjat8bRimVN8ay1w4I4MJJnc1LlObvHbXnP5qRb
-	 27eYuYfyh8sX6CYpWflUEPDi0oETOdzrz9uE+l95moP/W9zGMO3tzc/ac7+7EhNbte
-	 V2/Qs0ZxEg8yg==
-Message-ID: <sashiko-outbox-253184@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 08/10] riscv: implement preemptible this_cpu cmpxchg
- operations
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yunhui Cui" <cuiyunhui@bytedance.com>, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, nick.desaulniers+lkml@gmail.com, 
- morbo@google.com, justinstitt@google.com, qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
-In-Reply-To: <20261207023553.4591-9-cuiyunhui@bytedance.com>
-References: <20261207023553.4591-1-cuiyunhui@bytedance.com>
- <20261207023553.4591-9-cuiyunhui@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 03:13:50 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q49z45FB
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=3Y82iN8+hnGYrdzFNJwBbk5OOmeRJ7xRnvzF/jb1Clo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796613533; v=1; x=1797218333;
+ b=q49z45FB8v6xVJCU8E+rJqKDZtZQ/C6FeG2bLgQJy8NR7alCpDj8RpRcayivxOMrYfmwPiey
+ hHIDiRXh8q46neuj1T1B52SDwON87Fe+8cv7SKcpIzAkuVhOwgjFX3y7oy3FGUkVQQ8EZWJ27v+
+ QxNg+hzvWsYBOsI8CKzey/78=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8570d408da49827c;
+	Mon, 07 Dec 2026 03:18:52 +0000
+X-Mizu-Trace-ID: 8570d408da49827c
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <5db997d0-23c0-49e0-9edc-89b8407f88ae@linux.dev>
+Date: Mon, 7 Dec 2026 11:18:43 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,97 +57,69 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf 1/2] bpf: lwt: fix NULL deref in IPv6 reroute
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
+ Fernando Fernandez Mancera <fmancera@suse.de>, Junseo Lim
+ <zirajs7@gmail.com>, Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+ Leon Hwang <leon.hwang@linux.dev>, Yuqiang Sun <izaiahsun@gmail.com>,
+ Peter Oskolkov <posk@google.com>, netdev@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+References: <20261122041401.189733-1-jiayuan.chen@linux.dev>
+ <DNCMBFMJW17C.36HNP6GCWA26K@gmail.com>
+ <f9a53a3a-d829-4997-98ea-262eb4fa62b2@linux.dev>
+ <DNE5ECMDD89D.3B01V3ZZQ20Q1@gmail.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <DNE5ECMDD89D.3B01V3ZZQ20Q1@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] riscv: duplicate AMOCAS inline asm in __PERCPU_CMPXCHG_CASE
-  macros
---
 
-commit 4c273506f60b0e87e8ed2bb084d417d3c01bd061
-Author: Yunhui Cui <cuiyunhui@bytedance.com>
 
-riscv: implement preemptible this_cpu cmpxchg operations
+On 12/7/26 10:34 AM, Alexei Starovoitov wrote:
+> On Sun Dec 6, 2026 at 6:26 PM PST, Jiayuan Chen wrote:
+>>>> diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
+>>>> index 72c86ff2a847..33f710d92106 100644
+>>>> --- a/net/core/lwt_bpf.c
+>>>> +++ b/net/core/lwt_bpf.c
+>>>> @@ -278,7 +278,11 @@ static int bpf_lwt_xmit_reroute(struct sk_buff *skb)
+>>>>  		fl6.daddr = iph6->daddr;
+>>>>  		fl6.saddr = iph6->saddr;
+>>>>  
+>>>> -		dst = ip6_dst_lookup_flow(net, skb->sk, &fl6, NULL);
+>>>> +		if (ipv6_addr_any(&fl6.saddr) &&
+>>>> +		    sk && sk->sk_family != AF_INET6)
+>>>> +			sk = NULL;
+>>>> +
+>>>> +		dst = ip6_dst_lookup_flow(net, sk, &fl6, NULL);
+>>>
+>>> Is this still needed? Resend if necessary.
+>>>
+>>> pw-bot: cr
+>>
+>>
+>> The issue still exist.
+>>
+>> If we can only move forward aftger gettting an ack from netdev folks,
+>> it is pretty difficult nowadays. We'll just have to leave the issue here.
+> 
+> patches that touch net/*bpf*.c don't strictly need netdev acks unless
+> they're doing something odd like messing with refcnt.
+> Above hunk adds a simple check to bpf_lwt_xmit_reroute(),
+> so it's clear bpf/bpf-next material.
 
-This commit implements preemptible this_cpu_cmpxchg operations for RISC-V
-using recoverable per-CPU address handling, with amocas when Zacas is
-available and an lr/sc loop otherwise.
 
-Link: https://lore.kernel.org/r/20260826010748.zphu3wh2hlm4t4o2@offworld
+Thanks for letting me know, will resend
 
-> diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/per=
-cpu.h
-> index 18dcf921814cf..fc8b0c69e13f4 100644
-> --- a/arch/riscv/include/asm/percpu.h
-> +++ b/arch/riscv/include/asm/percpu.h
 
-[ ... ]
-
-> @@ -289,6 +290,113 @@ __percpu_xchg_case_##sz(void __percpu *pcp, unsigne=
-d long val)		\
->  __PERCPU_8_16_XCHG_CASE(8, .b)
->  __PERCPU_8_16_XCHG_CASE(16, .h)
-> =20
-> +#define __PERCPU_CMPXCHG_CASE(sz, sfx)					\
-> +static __always_inline unsigned long					\
-> +__percpu_cmpxchg_case_##sz(void __percpu *pcp, unsigned long old,	\
-> +			   unsigned long new)				\
-> +{									\
-> +	__PCPU_OP_CONTEXT();						\
-> +	u##sz ret =3D (u##sz)old;						\
-> +									\
-> +	if (IS_ENABLED(CONFIG_RISCV_ISA_ZACAS) &&			\
-> +	    IS_ENABLED(CONFIG_TOOLCHAIN_HAS_ZACAS) &&			\
-> +	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZACAS)) {	\
-> +		asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)\
-> +			".option push\n"				\
-> +			".option arch, +zacas\n"			\
-> +			"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"	\
-> +			".option pop\n"					\
-> +			__PCPU_GPRS_END(gprs)				\
-> +			: [gprs] "=3Dm" (__ti->pcpu_gprs),		\
-> +			  [off] "=3D&r" (__off), [addr] "=3D&r" (__addr),	\
-> +			  [ret] "+&r" (ret)				\
-> +			: [pcpu_offset] "m" (__ti->pcpu_offset),	\
-> +			  [pcp] "r" (pcp), [new] "r" ((u##sz)new)	\
-> +			: "memory");					\
-
-[ ... ]
-
-> +#define __PERCPU_8_16_CMPXCHG_CASE(sz, sfx)				\
-> +static __always_inline unsigned long					\
-> +__percpu_cmpxchg_case_##sz(void __percpu *pcp, unsigned long old,	\
-> +			   unsigned long new)				\
-> +{									\
-> +	u##sz ret =3D (u##sz)old;						\
-> +									\
-> +	if (IS_ENABLED(CONFIG_RISCV_ISA_ZABHA) &&			\
-> +	    IS_ENABLED(CONFIG_RISCV_ISA_ZACAS) &&			\
-> +	    IS_ENABLED(CONFIG_TOOLCHAIN_HAS_ZACAS) &&			\
-> +	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZABHA) &&	\
-> +	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZACAS)) {	\
-> +		__PCPU_OP_CONTEXT();					\
-> +									\
-> +		asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)\
-> +			".option push\n"				\
-> +			".option arch, +zacas, +zabha\n"		\
-> +			"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"	\
-> +			".option pop\n"					\
-> +			__PCPU_GPRS_END(gprs)				\
-> +			: [gprs] "=3Dm" (__ti->pcpu_gprs),		\
-> +			  [off] "=3D&r" (__off), [addr] "=3D&r" (__addr),	\
-> +			  [ret] "+&r" (ret)				\
-> +			: [pcpu_offset] "m" (__ti->pcpu_offset),	\
-> +			  [pcp] "r" (pcp), [new] "r" ((u##sz)new)	\
-> +			: "memory");					\
-
-[Severity: Low]
-This isn't a bug, but this amocas asm block duplicates the one in
-__PERCPU_CMPXCHG_CASE, differing only in the .option arch extension list
-(+zacas vs +zacas, +zabha).  Could this be factored into a shared helper
-macro like __PERCPU_AMO so the recoverable per-CPU register constraints
-only have to be maintained in one place?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207023553.4591=
--1-cuiyunhui@bytedance.com?part=3D8
