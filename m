@@ -1,116 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796687438;
-	b=fRV8LSmaPzUlX1i04ufJeafyPBHDacd6NuygfjoPi4EHPlxSSzM7vNaG3sFkYFJiB8/W
-	 OJYokm04clLSoeVZzujKKsH6IMMp+5uKTCFPZqPCTCk+ZV7wtyxKbETQ9Zo0YCKrQyi6t
-	 +Wcfzf4s1jWToiUnS+6FKQJ1wRA6pgcAhmaJar4vZwbA7qyqd+wOaJ9gSaHztKeDauwYW
-	 IKbcoEtHqU3Ey4/Q21DMdWuv1fEoSgfLXiIlrTOPoyCalJzfNvj3MhFoLoa0lNA61h++d
-	 mfs2bOquI7tzx8RwJyXt0c9QMUr9o2ctUzLLgbViuXFeqLkmeD3SlN5avSQmoxU7HHA==
+	t=1796687899;
+	b=PedELfSqRm3zqkfbRyuk+i2HA49db7VoOlCA77OyJg4gQNStVmrlhoikkL9LqXAjVZM2
+	 2YkMUrW2y6+ZMgCL3DeUdII6pdGMA6cWuausEH/dATo+hM83LY9I7FvmkaRs2sdkjV5sL
+	 pOsRgfHcthQPAx4952gPUmH+OAfOadkAUIyB+0bvxeK+T8e9ApBlBffQgPMT7RD4sIFgy
+	 gx35hRfHUUKO8n7lnpr+RR5kJo+RyL5pPCglQApdDXWQ1COTT+Nqh2a6Samp7zDr5Sg23
+	 /2rhc2Pz9dVrG49C0+tVHtzQipSLap6k9AaZ9Bj6eZgEBDaZoTcmBkicK091puA5xoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796687438;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mFCa7QeD/3wROWwAcAyE0vsUSVKGyukisqWHLZNwLaQ=;
-	b=5QY36lxZuawm7FOwrB1McFOvycIzUKyWQHPWqj6QI2Nz/UwCtVmVFg0uOuWlNtsBHMLu
-	 P4WCboRJJ54D0VhZeXyG2OFF7YKbbIU0GDvl3ZtodZa6hRAQqC1Vf3B1uNQG6+3W6sXho
-	 AY7WQVqIfzInbeWgFN/XFBoQgRbCHXiwU4giyZiU9nNaULHBgDuTsFU21kGIV0vDg5DLi
-	 FMptGVTz9SJ/Xh1uwONkX6wJpECh8DrAkhFJQ2OU/s6Uqik3HcnRbyeRkjVmV2UknpzT2
-	 Mrk95PlHUwDmLuyvYfkYmW3uZcmP8K9g6Z8rKdLOoCBUywbxRBpytuyYdjotCJJTuNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796687899;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=/sP8Vkfs8RFKUFGiBshRzY13BigWnKSLQp5/SFy1PZI=;
+	b=bEDNu2QcsKf7W2LgNAZTQ3Y1qYkO2q/Zp35Ncebqo12eSYBjmpYablgwFMsIM50owga8
+	 9OzRMb2jm1FJzn8IIHztlCm/SriPG0S0ioi/QQRm6cJldQN8hpS+0hXxX5WGqDGOn+aWh
+	 2tAAKHXCXZ2VJCa71dBz6/qw/s07RQLSshAhp+LERv2Dv2wTUDro4s6V6xNMUmuLy1pQ7
+	 SKPfcRwyOCyWpmw0H9mMBXiEbiGA414ahDvhXdSB45mI2hcE9SQvKBoMzqoDh9mra3KTH
+	 3ByLpJJrCZ9fjgpl+EjPKOWAIW1EKImTfrXFv/+Fx2jXylWLt1OFFK9vzRYMFt51xfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBQWOzlQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y05xVtGn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 12D8E606A32D;
-	Mon,  7 Dec 2026 23:50:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B98606A32F;
+	Mon,  7 Dec 2026 23:58:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBQWOzlQ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E286B1F0093B;
-	Mon,  7 Dec 2026 23:50:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y05xVtGn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA7581F00936;
+	Mon,  7 Dec 2026 23:58:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796687437;
-	bh=mFCa7QeD/3wROWwAcAyE0vsUSVKGyukisqWHLZNwLaQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YBQWOzlQ0G9LhWHDYdndx9UlilaEVLAYzZkrFrWFnH7yahnyliRLzSpfZoZpBnZ11
-	 w1BbAcoZTuepRWpy13lghCltOVWW26guK9wy2Q3gUfOUlfOxDFvHlQg8PGNGlMTKZn
-	 0WsAv1FTxr9FfDhN8H9d1fXvXylQ2d/dWn4ML4YJvGSRLkbsZB792TkFy3IW2z/2OZ
-	 KY4J+VzW75mG3iXybcntJwCc6pynh5VW7MKT3xljUZCmDLaGzzkz4KdrhVYs3kG8sJ
-	 bkCrpdblvqCxm6za3OrmMjkKbbKqn1znjll8HdrSdcM0jj529vVqjBXneyIvO9n7Xm
-	 0jrPrAgUwxQww==
-Date: Tue, 8 Dec 2026 01:50:33 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
-Message-ID: <axdGSc8zaKpiUYSB@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-22-jarkko@kernel.org>
- <axcSYFV-Cjia8tPy@kernel.org>
- <axcTRvhNbcwpRFoN@kernel.org>
- <axdC6M8UwEnO5HLN@kernel.org>
+	s=k20260515; t=1796687899;
+	bh=/sP8Vkfs8RFKUFGiBshRzY13BigWnKSLQp5/SFy1PZI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Y05xVtGnGq0kwfMihd9ZUEwjZucpc/K8PRzZsSnHBBQ+u4SNH41GgKR0r3CH1uRW9
+	 eJe5a68NQWYQ3ZS4CwjEFDlvYBjxwxed08ZkT4y1xkje4srq4SA0VK5+uSmewakQ6x
+	 OcMuqi21O+3+ErANWdasFAGpvOwzp/MPUqQe22jPbHv/16pOwiHs8PVrFj15JkdMYQ
+	 ymZjjcCpLT6rXuh6FzaJ+munaIu2ypt8KJ47OPmXu6gbVxlTrGR6/KnG/pGn+qZ+9Y
+	 NKNl58prHjD9pk8T3lMIPH28cMdgScUcO/ZFmKAMpPTnpcNiQs9MahtBsu49KFJKao
+	 MHTTTMYYsl7Xw==
+Message-ID: <sashiko-outbox-255424@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next 07/12] net: bpf_nic: Add a driver for igb
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261207205900.4033348-8-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <20261207205900.4033348-8-alexei.starovoitov@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 23:58:18 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -119,142 +59,237 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axdC6M8UwEnO5HLN@kernel.org>
 
-On Tue, Dec 08, 2026 at 01:36:12AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 07, 2026 at 10:12:59PM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Dec 07, 2026 at 10:09:09PM +0200, Jarkko Sakkinen wrote:
-> > > On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
-> > > > Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
-> > > > safely mutate process-wide filesystem state in place before spawning a
-> > > > child into a target namespace set.
-> > > > 
-> > > > Add CLONE_INTO_RUNFD and struct clone_args.runfd
-> > > > (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
-> > > > whose root mount has been installed. Transition the run from
-> > > > RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
-> > > > process so it becomes PID 1, serialize concurrent entrants on waitq
-> > > > until bootstrap resolves, and admit subsequent callers into the running
-> > > > PID namespace until teardown begins.
-> > > > 
-> > > > Derive child credentials from current, require CAP_SYS_ADMIN and
-> > > > CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
-> > > > namespace, preserve caller umask, reset dumpability when exec_state
-> > > > originates outside the target user namespace, commit time namespace vvar
-> > > > mappings after copy_process() succeeds, and look up the live mount
-> > > > namespace root. Call security_namespace_use() for each namespace of
-> > > > the run that current is not a member of. Restrict companion flags to
-> > > > CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
-> > > > CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
-> > > > 
-> > > > Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
-> > > > teardown scan between PID allocation and publication can miss the
-> > > > child. For forks that cross into a different PID namespace, also
-> > > > check the ancestors because the caller may not be visible to the scan.
-> > > > For same-namespace forks, rely on fatal_signal_pending() for ancestor
-> > > > teardown as before. Reuse the ancestor check in runfd.
-> > > > 
-> > > > Co-developed-by: David Howells <dhowells@redhat.com>
-> > > > Signed-off-by: David Howells <dhowells@redhat.com>
-> > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > > 
-> > > My current standing with clone3() is that it depends:
-> > > 
-> > > 1. If a container is a task_struct with extra jingles attached, clone3()
-> > >    is actually by force majeure way to go. In the case runfd(), there
-> > >    is nothing but task_struct's. Some of them are pinned with runs
-> > >    but they are still task_structs.
-> > > 2. If a container is an object that is not a transmutation of a
-> > >    task_struct i.e. but instead a parallel entity, using clone3()
-> > >    is by force majeure forbidden. Then it absolutely makes sense
-> > >    to have something PIDNS_EMPTY.
-> > > 
-> > > What is quite interesting neutral observation about Cells and runfd()
-> > > and somehow intriguing is that they are completely disjoint. I.e.  you
-> > > can have both features in the same kernel image without them fighting
-> > > with each other (tested with few minor tweaks). It's just fascinating
-> > > how you can end up from so completely different angles to two different
-> > > features aiming the similar goals with no much at all intersection.
-> > > 
-> > > Considering just how complex both are, I just think what are the odds
-> > > of this happening but that's how it is. There goes my lottery...
-> > > Anyway, for what it is worth you could have them as independent
-> > > defence layers too.
-> > > 
-> > > That proves at least the claim I originally had i.e., that I'm not
-> > > doing the same thing as Cells BUT without weighting over another.
-> > > This is actually really favoring property for both patch sets.
-> > > 
-> > > I.e., just formally speaking, I've not formally stepped over anyone's
-> > > toes ;-) I've done zero lines of code of that. Weird.
-> > 
-> > And for this reason I can also say that I'm eagerly waiting for new
-> > Cells series and can help on making it better because these are not
-> > formally competing features.
-> > 
-> > It's benefical to pursue these orthogonal ideas further.
-> 
-> I think I got one model think of this now.
-> 
-> runfd() is an isolated layer and after more deeply studying Cells,
-> it is a migratable envelope.
-> 
-> The problems where Cells hits the wall are:
-> 
-> 1. It's a mixed bag. With a better scope everybody would get it,
->    and then it would makes sense.
-> 2. Because Cells tries to solve all container problems in a
->    single feature it is hard to migrate into, and will not fix
->    the threat scenarios associated with coding agents at scale.
-> 
-> By taking "isolation" and "migration" into disjoint pieces the
-> role of Cells becomes quite obvious.
-> 
-> Here's an imaginary example:
-> 
-> 	int cellfd = cell_create(-1, 0);
-> 	cell_configure(cellfd, CELL_SET_FD, "budget", cg_dfd, 0);
-> 
-> 	int run_app = runfd(0);
-> 	ioctl(userns_fd, NS_SET_IDMAP, &idmap);
-> 
-> 	int run_sidecar = runfd(0);
-> 	ioctl(run_sidecar, RUNFD_SHARE_NSFD, netns_fd);
-> 
-> 	cell_configure(cellfd, CELL_ADD_RUNFD, "app", run_app, 0);
-> 	cell_configure(cellfd, CELL_ADD_RUNFD, "sidecar", run_sidecar, 0);
-> 	cell_configure(cellfd, CELL_CMD_SEAL, NULL, 0, 0);
-> 
-> 	struct clone_args args = {
-> 	    .flags  = CLONE_INTO_RUN | CLONE_CLEAR_SIGHAND,
-> 	    .run_fd = run_app,
-> 	};
-> 	pid_t init_pid = clone3(&args, sizeof(args));
-> 
-> Please don't nitpick, I think it demonstrates the high-level idea
-> reasonably well.
-> 
-> This way we can (A) patch the Internet, and (B) by pratical means
-> get everything that everybody wants in much more stable overall
-> construction.
-> 
-> I thought I was insane booting up kernel with with Cells + runfd()
-> but this is what that experiment unpurged. I think this is progress.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] net: bpf_nic: igb injects multi-descriptor RX tails and sets
+  RLPML too late
+- [Medium] net: bpf_nic: igb_own_phy() ignores SMBI timeout and corrupts
+  regs on U32_MAX
+- [Medium] net: bpf_nic: igb_reset() omits PCIe master disable, flush,
+  and ICR clear
+- [Medium] net: bpf_nic: unaligned IGB_RX_BUF causes shared-page RX copy
+  fallback
+- [Medium] net: bpf_nic: igb_clean_rx() writes E1000_EICS on every
+  full-budget poll
+--
 
-Correcting myself: I was wrong about "asymmetric advantage" because it
-would be formally impossible. I also quantitatively now see why Cells
-makes sense, and why it is useful.
+commit b65f0a375966248f02721b4f55d99a932538b743
+Author: Alexei Starovoitov <ast@kernel.org>
 
-I don't know. There's been noise yes but for the overall good getting
-so obsessed with this brought more good than harm. Do I regret
-embarrasing myself: yes. Would I change the course of event if I
-could: absolutely not.
+net: bpf_nic: Add a driver for igb
 
-The isolation problem has been on my lips for so long so that I couldn't
-help it, and this is the outcome of opening the gates I suppose.
-Sometimes crazy is good too...
+This commit adds a BPF NIC driver for the Intel 82576 (igb) as an example
+driver supporting 4 queues with RSS, checksum offload, TSO, jumbo frames,
+promiscuous mode, and link state.
 
-Br, Jarkko
+> diff --git a/drivers/net/bpf_nic/progs/igb.bpf.c b/drivers/net/bpf_nic/pr=
+ogs/igb.bpf.c
+> new file mode 100644
+> index 0000000000000..2fd66159f1e4e
+> --- /dev/null
+> +++ b/drivers/net/bpf_nic/progs/igb.bpf.c
+> @@ -0,0 +1,564 @@
+
+[ ... ]
+
+> +#define IGB_MAX_QUEUES	4
+> +#define IGB_RX_RING	256
+> +#define IGB_RX_BUF	(10 * 1024)
+
+[Severity: Medium]
+Can the non-page-aligned IGB_RX_BUF stride silently demote RX zero-copy
+lending to full-frame copies?
+
+igb_probe() passes IGB_RX_BUF (10240 bytes) to rx_bufs_alloc(), which packs
+adjacent rx_buf mem and spare regions back-to-back without PAGE_SIZE
+alignment.  On 4 KiB pages every even/odd pair shares a boundary page, and
+on 16 KiB or 64 KiB pages several consecutive buffers share each page.
+
+When a neighbor slot lends a frame above RX_COPYBREAK, the shared page's
+refcount rises above 2.  bpf_nic_rx_busy() aligns down to PAGE_SIZE and
+checks page_ref_count(page) !=3D 2 on every overlapping page, so the adjace=
+nt
+slot falsely sees its spare buffer as busy and falls back to
+napi_alloc_skb() + skb_put_data().  Aligning the RX buffer stride to
+PAGE_SIZE (while keeping SRRCTL BSIZEPKT within hardware limits) would avoid
+these false-busy copy fallbacks.
+
+[ ... ]
+
+> +static u32 igb_rx_flags(u64 lo, u64 status)
+> +{
+> +	u32 flags =3D 0;
+> +
+> +	if ((status & E1000_RXDEXT_ERR_FRAME_ERR_MASK) ||
+> +	    !(status & E1000_RXD_STAT_EOP))
+> +		return BPF_NIC_RX_ERROR;
+> +
+> +	if (BIT(lo & 0xf) & E1000_RSS_L4_TYPES_MASK)
+> +		flags |=3D BPF_NIC_RX_HASH_L4;
+> +	if ((status & (E1000_RXD_STAT_TCPCS | E1000_RXD_STAT_UDPCS)) &&
+> +	    !(status & (E1000_RXD_STAT_IXSM | E1000_RXDEXT_STATERR_TCPE |
+> +			E1000_RXDEXT_STATERR_IPE)))
+> +		flags |=3D BPF_NIC_RX_CSUM_OK;
+> +	return flags;
+> +}
+> +
+> +static void igb_clean_rx(struct bpf_nic *nic, struct bpf_nic_poll *poll)
+> +{
+> +	struct igb_queue __arena *q =3D &queues[poll->queue];
+> +	u32 i;
+> +
+> +	for (i =3D 0; i < poll->budget; i++) {
+> +		struct igb_desc __arena *desc =3D &q->rx_ring[q->rx_next];
+> +		struct rx_buf __arena *buf =3D &q->rx_bufs[q->rx_next];
+> +		u64 status =3D READ_ONCE(desc->hi);
+> +		u16 len =3D status >> 32;
+> +
+> +		if (!(status & E1000_RXD_STAT_DD) || !len)
+> +			break;
+> +		bpf_nic_dma_rmb();	/* read the frame after DD */
+> +		rx_buf_pass(buf, poll, 0, len, desc->lo >> 32,
+> +			    igb_rx_flags(desc->lo, status));
+
+[Severity: Medium]
+Can igb_clean_rx() deliver the trailing fragment of a multi-descriptor RX
+frame to the stack as a standalone Ethernet frame?
+
+igb_open() enables RX with E1000_RCTL_LPE and activates the RX queues
+without programming E1000_RLPML, which stays at its post-reset default
+(larger than the 10240-byte IGB_RX_BUF).  In bpf_nic_open(), NAPI is
+enabled and scheduled before bpf_nic_configure() -> igb_configure() clamps
+E1000_RLPML to max_frame.
+
+If a peer on the segment sends a frame larger than IGB_RX_BUF during that
+window, igb_rx_flags() rejects the leading non-EOP descriptor with
+BPF_NIC_RX_ERROR, but igb_clean_rx() has no state to discard the remaining
+descriptors of the frame.  The closing descriptor has E1000_RXD_STAT_EOP
+set, so rx_buf_pass() passes the trailing payload bytes as a new Ethernet
+frame, potentially with BPF_NIC_RX_CSUM_OK inherited from the split packet.
+Programming E1000_RLPML in igb_open() before enabling RX and tracking a
+drop-until-EOP flag per queue in igb_clean_rx() would handle both issues.
+
+> +		desc->lo =3D dma_addr(rx_buf_post(buf));
+> +		desc->hi =3D 0;
+> +		q->rx_next =3D (q->rx_next + 1) % IGB_RX_RING;
+> +	}
+> +	if (i)
+> +		bpf_nic_write32(nic, E1000_RDT(poll->queue),
+> +				(q->rx_next - 1) % IGB_RX_RING);
+> +	/*
+> +	 * More frames may be left, but their interrupt can be cleared already.
+> +	 * Set it again. It fires when igb_irq_enable() unmasks it.
+> +	 */
+> +	if (i =3D=3D poll->budget)
+> +		bpf_nic_write32(nic, E1000_EICS, BIT(poll->queue + 1));
+> +}
+
+[Severity: Medium]
+Does writing E1000_EICS on every full-budget poll add unnecessary MMIO
+writes and guarantee a spurious interrupt when a burst drains?
+
+bpf_nic_napi_poll() stays in polling mode without calling igb_irq_enable()
+for up to BPF_NIC_BUSY_ROUNDS (1024) consecutive full-budget rounds, so
+1023 of every 1024 E1000_EICS writes happen while EIMS is still masked,
+doubling RX-poll MMIO writes (and QEMU VM exits) under sustained traffic.
+
+In addition, E1000_EICR is never cleared by igb_poll() or igb_irq_enable(),
+so the bit latched by E1000_EICS remains pending after a burst of 64 or more
+packets finishes draining on a subsequent partial-budget round.  Unmasking
+E1000_EIMS in igb_irq_enable() then fires a spurious MSI-X interrupt and an
+empty NAPI poll.  Recording (i =3D=3D poll->budget) in struct igb_queue and
+writing E1000_EICS in igb_irq_enable() only when set avoids both.
+
+[ ... ]
+
+> +/* Take or drop the PHY, which is shared with the firmware */
+> +static int igb_own_phy(struct bpf_nic *nic, bool own)
+> +{
+> +	u32 func =3D bpf_nic_read32(nic, E1000_STATUS) & E1000_STATUS_FUNC_MASK;
+> +	u32 mask =3D func ? E1000_SWFW_PHY1_SM : E1000_SWFW_PHY0_SM;
+> +
+> +	for (int i =3D 0; i < 200; i++) {
+> +		u32 sync;
+> +		bool ok;
+> +
+> +		/*
+> +		 * Ignore a timeout: an op that was cancelled can have left the
+> +		 * semaphore taken.
+> +		 */
+> +		igb_wait(nic, E1000_SWSM, E1000_SWSM_SMBI, 0);
+> +		igb_modify(nic, E1000_SWSM, 0, E1000_SWSM_SWESMBI);
+> +
+> +		sync =3D bpf_nic_read32(nic, E1000_SW_FW_SYNC);
+> +		ok =3D (bpf_nic_read32(nic, E1000_SWSM) & E1000_SWSM_SWESMBI) &&
+> +		     !(own && (sync & mask << 16));
+> +		if (ok)
+> +			igb_modify(nic, E1000_SW_FW_SYNC, mask, own ? mask : 0);
+> +
+> +		igb_modify(nic, E1000_SWSM,
+> +			   E1000_SWSM_SMBI | E1000_SWSM_SWESMBI, 0);
+> +		if (ok)
+> +			return 0;
+> +		bpf_nic_sleep(nic, 5000);
+> +	}
+> +	return -EBUSY;
+> +}
+
+[Severity: Medium]
+Can igb_own_phy() corrupt E1000_SW_FW_SYNC and E1000_SWSM when nic->deadline
+expires, or steal the hardware semaphore from a sibling PCI function?
+
+Once nic->deadline (10s in bpf_nic_open()) expires, bpf_nic_read32() returns
+U32_MAX while bpf_nic_write32() still issues writel().  If that happens
+during igb_own_phy(nic, false), the ignored igb_wait() timeout leads into
+ok evaluating to true (U32_MAX & E1000_SWSM_SWESMBI with !own), so
+igb_modify() writes ~mask to E1000_SW_FW_SYNC and 0xFFFFFFFC to E1000_SWSM,
+wedging PHY/NVM arbitration for firmware and the other port.  igb_start_phy=
+()
+also ignores the return value of igb_own_phy(nic, false).
+
+Separately, ignoring a timeout from igb_wait(nic, E1000_SWSM,
+E1000_SWSM_SMBI, 0) violates the 82576 semaphore protocol (compare
+igb_get_hw_semaphore() in drivers/net/ethernet/intel/igb/e1000_mac.c): if
+the sibling function holds SMBI and SWESMBI for more than 100 ms, this
+proceeds without owning SMBI, treats the sibling's SWESMBI bit as ok,
+modifies E1000_SW_FW_SYNC concurrently, and clears both semaphore bits
+under the sibling.
+
+[ ... ]
+
+> +static int igb_reset(struct bpf_nic *nic)
+> +{
+> +	bpf_nic_write32(nic, E1000_RCTL, 0);
+> +	bpf_nic_write32(nic, E1000_TCTL, E1000_TCTL_PSP);
+> +	bpf_nic_sleep(nic, 10000);
+> +
+> +	igb_modify(nic, E1000_CTRL, 0, E1000_CTRL_RST);
+> +	bpf_nic_sleep(nic, 1000);
+> +	igb_wait(nic, E1000_EECD, E1000_EECD_AUTO_RD, E1000_EECD_AUTO_RD);
+> +
+> +	bpf_nic_write32(nic, E1000_IMC, ~0);
+> +	bpf_nic_write32(nic, E1000_EIMC, ~0);
+> +	return igb_wait(nic, E1000_CTRL, E1000_CTRL_RST, 0);
+> +}
+
+[Severity: Medium]
+Can igb_reset() hang the PCIe bus on real 82576 hardware by asserting
+E1000_CTRL_RST while DMA master requests are still enabled?
+
+On interface down, bpf_nic_close() calls igb_close() -> igb_reset() with
+PCIe bus mastering still active.  Unlike igb_reset_hw_82575() in
+drivers/net/ethernet/intel/igb/e1000_82575.c, igb_reset() does not mask
+interrupts, flush the posted RCTL/TCTL writes before sleeping 10 ms, or set
+E1000_CTRL_GIO_MASTER_DISABLE and wait for E1000_STATUS_GIO_MASTER_ENABLE
+to clear before resetting the MAC.
+
+In addition, E1000_IMC and E1000_EIMC are written before waiting for
+E1000_CTRL_RST to clear, which risks dropping those writes.  Neither
+igb_reset() nor igb_open() reads E1000_ICR to clear stale causes either, so
+a latched E1000_ICR_DRSTA bit will make the first igb_service() call after
+open return -ENETRESET.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207205900.4033=
+348-1-alexei.starovoitov@gmail.com?part=3D7
