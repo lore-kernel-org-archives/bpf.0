@@ -1,104 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677230;
-	b=bW/uG3yfQJsC3pNWGTrTlD3k+V/3z8SnIkLsSAr13Vb0feCA4OAWE7v6pY+ACenICDxw
-	 YEXl963SKVoCER7RnAavcNAi5wleYGNI2LBSig/mqYn5aHPBPMuUABt1Gj+ypor5QdGFA
-	 XCOt5k0qowO8md0ZqdXr3gm5RYKIzrrg9Xa//NBmR7zkF/uo2rjjJ9Pp51QXq0xv+T9YR
-	 D7DSKEGM7YneSvu0tSQCkFli15EdY9gFRtWgPshSyhVPklRG759enWHH1dURXP5Yt2cqt
-	 f1yK5LKzs4bDsQJPhPUidsBaMJwPj2MaGCwjlcLebhDAQJkEoyOWRIUIVB4dMFla3RQ==
+	t=1796678046;
+	b=aIvrqmppoJDvtANrGecp4ty2dwFwgDs0CnRLxkAynxVBZqDEEE8xT7bm83GdIJdx5C0q
+	 r+frtHXPf4y4Rmp67+yqiSeuEj1S7DtFRYOqAas0RPzgbxn3q/5ysiamnQW3OvskE7hY9
+	 rof0ULA8busmuZcgtGBI8ctLY5kBDOVLLvTvYujeVXAk7Mlk64dMKduANmjF2goV13m+v
+	 FET9/UesnTSsytB2Z973ALK3kNaabWUa5Y3D8frCbBHzN/eza20Twl0pTk2alIT82kg4a
+	 R96c34N6vcUJLqTInKodquaLycSq+8x8SlajefDGPr9mjUGf8PRlTSqcHw/u1aRTwAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677230;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Umx38CJIezTzWWeq+yIyEC8aUXmcBb50dCD9OEEzvvE=;
-	b=LSxjnyVYsjo40j7ZrlfRruP8+yvz/cm3qkWAEt/+xSano6E6FL/7b+fNPWW/dS++RZpm
-	 H6kKZ7oh3rtd/wJ2gzw9yudXeh2n1Zj6rOahXoNrs8+EkT4GFAgYHLbWoHadr/J3/+7pX
-	 TBM66A0dhh3xLZpff9pAD/w+PdnR7DKmUdBRmPGVDjD2eTWBuMvf1HnfVPbpuz/prtuAj
-	 z/AgGXl4HwXp25pZEohp9a/26WyuW8XRuN05hZuEHdF3WDDULDQS5w+FGrZqm2OBxlXW3
-	 uJY8PcC829wfHvRhuuRaRAglibHVoAoPuZRJyxsprFidhacE25gPyhaZMAi0VTOhDHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678046;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=EqnINzEhEH8ZBFVK4xYlCH/t463hIty5Y5B37/O+yE8=;
+	b=mtnqJ1krBFblh7VY8B49Og+XXGNg0D7A7r8QMZSxJUzLemoM6hr6B3X2O9J5bcp/sji5
+	 Z9/Ssr/R1wLnLQ4mb5dkS8OuwQEJdu2jcXNV1df+jI5PWsptIoQxSRWH9b2cXhXO28NfF
+	 toIpa14u7S+FtO3mBvFk1P+Vfi675OdZQIMD6YfYtBfSre13TAtM0gEVjeBSx/sSagbrK
+	 sCBkDstWawj/ltkX/N0UN22uPmASWmjiz58mIXztW3Fle0MyaGcaxe+B7nL6lwdF1/U45
+	 TPIiiCNGiXyx0hO9r5eqreC6+vmvAYbCJvUOH/c01Fwm9/5Y2q6y9+8Ch28J+xr7qKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TDD6OU40;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HSWLdpQp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19E9606A334
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 21:00:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F19E9606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F1C606A31C;
+	Mon,  7 Dec 2026 21:14:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TDD6OU40
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce1304755b3so1588486a12.2
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 13:00:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796677228; x=1797282028; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Umx38CJIezTzWWeq+yIyEC8aUXmcBb50dCD9OEEzvvE=;
-        b=TDD6OU40VQidOuBM16+d4zj+0Gr60MvONY7rf9GSZSgdfJogD/HIwOmjWjdm4wFLD9
-         xdBrRSg6J/zATGkTDOS0dK5+oCadB3qsv3WOvdH6NLWElSTxDrnjj3ytomBLTCguZC+S
-         rtwg7h1zBLoEbBmD61vIYQxGW3I7z74XI7DwBz8IerRU2yuASvyCkuzNQhg5VyagvR6z
-         zqaCqt4Q4yDL6AL5Hs5oXDDd7qOVK904CVx2glGEJLLWUijEWZ4ZBD3sMgjHRMH27yRx
-         HygT74vx30uoCXiWOo2aCQ3ZhTw0HIUlcMx+5vuIGDRPUS17iyOVPoRToYpz4FkB/YUY
-         diIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677228; x=1797282028;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Umx38CJIezTzWWeq+yIyEC8aUXmcBb50dCD9OEEzvvE=;
-        b=GoZt3s0Hri3TVs01sJqZOompL7NpkZkpFYIRSsqpdW2xghaNZOqSmvAXBwGLYzd69h
-         R9RrHWFkZjduRAR4YO2q/gX6s/xCaI+c5ITpt7ONM2g+DFQJOvtTkYfuX9nrJ8Cv0xm+
-         5HeySGP9s+f3EL+1EEy24cOBzj2gKnMOOyHPFc1YvLCHgRzZ75pYvI1CIfJvg1lG0g9U
-         jnSbhXHJUlcFMNHBnSGdKieLgKOjFTUwCTRYEt368mSZHnf8U8rb0l3XF/QXabH/eqyI
-         SvqNIh4F5+cxcAHnRby9G6G00sXybCGhNa/FOQ1q0XIixpRzkRxcaaCtV64UdmfW1u+H
-         eQpg==
-X-Gm-Message-State: AB4q+uGyWOanh1ROvFrEeb7PEYpyMPavrbZ1uzwSS/KvfpxGeWJOk/cw
-	ykb5+SaptpwU79S9WiM+mqlPBz6k7ZGsThB81FjakxfUefFwR3z9ygKmY5EgQQ==
-X-Gm-Gg: AZFdTZcttnua9lPyMosFKHiGvvlYRdvKyoY8RudGf+iCMWLyMxRkmqFnKSRv1rm2icC
-	Ac3Vqu62meeK4660/IjfcdIg3X6awKc3ptl7Pt85R+zfTEcR5i3QoWTCSlhnUPrptl1aZKlpMa7
-	IoO1b2Ul3V22+5yC2hPNb5+yDRh0b4nyv3j07gGBMqPRnxCJy+1K6ipchR6P6UclgX9bPk+2NEU
-	o3DXjbjk9SreL1GYE1X4gB2qDzjE4VpUHkFhRU7gqRlqVW6ta5U8//5CCqGnZVL2CN5EKFvAEVk
-	61PtirD9u0dEFCZaLS72M6NOGu58Rn/+3FWIjicbpS12Zxm8P7JWml+QEVWYAOjid+/Lum0WKZi
-	VMUrKqYsZgmvY0sIGp2zbKBYN68K9iMUxVk112y/06N8kDLbif04Zt/oijIVrIug+3D8wLDeWN+
-	jYIFBbtXAJnuAa1j9LlJoG/10lEfEgPB5emufCIO0Zzv8tmMEzgvqE2WNAFRBckeu4KcM0DcoJB
-	jlor1EIEKn+tPFBgnzGHYd50eI4+lvXsfKIFSgay/SPOZYAVRAwpuejU1PVEQj0BXPySTxF+7vb
-	U/eqTyoyTd11Izla0510Jc2MjGTgemsuSwOnhgUsM0vUqW8ozfs8bnDHO71ynCRl6OBT37HzyyL
-	nvpF5/Q3LDloVLTJX9dsgBgvDco554sKVfaDYugda7gqa1Gylwgr9DF4JfUtop46f6rvCeSUxsQ
-	==
-X-Received: by 2002:a17:90b:4c4b:b0:3b4:a90:7f3a with SMTP id 98e67ed59e1d1-3b5e0699768mr11842049a91.55.1796677228023;
-        Mon, 07 Dec 2026 13:00:28 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.252])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd8c8fasm819876a91.5.2026.12.07.13.00.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:00:27 -0800 (PST)
-From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-To: bpf@vger.kernel.org
-Cc: netdev@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev,
-	torvalds@linux-foundation.org,
-	gregkh@linuxfoundation.org,
-	kuba@kernel.org,
-	bhelgaas@google.com,
-	robin.murphy@arm.com,
-	saeedm@nvidia.com,
-	leonro@nvidia.com,
-	tariqt@nvidia.com,
-	mbloch@nvidia.com
-Subject: [PATCH bpf-next 12/12] net: bpf_nic: mlx5: Add steering, RSS and the port
-Date: Mon,  7 Dec 2026 20:58:58 +0000
-Message-ID: <20261207205900.4033348-13-alexei.starovoitov@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HSWLdpQp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E3541F00936;
+	Mon,  7 Dec 2026 21:14:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796678046;
+	bh=EqnINzEhEH8ZBFVK4xYlCH/t463hIty5Y5B37/O+yE8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HSWLdpQpXNxC9doJU8NSX7PkvsRo22WdV7Ft490015dvqC8yinzlmHkSakLtVQuBP
+	 SMzKBr5zZ7CMShlRgfZvLN8Q33B5JKbceH9wIQtz/nNm3Hha5gc7/nr9zxtA17ick9
+	 PP7o03B9zq5LSVOSeXDkpgduTwAKAopvb80vfs9SKZbgKoxwbdlRphFqOxn4Eu6qRW
+	 jvFlZfkaBrSRHw955qrO9mplUKIoN9hCs3Tc9ABT8VjQolKS2kwjd8IoOxrwrXQukO
+	 DicCRo8Ht4mnpjbktGTAglxdHp/mnuh56UonmIJUuyf1jzt0JVlsrA8j/JiyokewDk
+	 p5Bri8HGg3uwA==
+Message-ID: <sashiko-outbox-255129@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 16/20] digest_cache: Reset digest cache on
+ file/directory change
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
+Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
+ Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207145329.405000-14-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-14-roberto.sassu@huaweicloud.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 21:14:05 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -107,1121 +62,410 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Alexei Starovoitov <ast@kernel.org>
+Thank you for your contribution! Sashiko AI review found 13 potential
+issues to consider:
+- [High] digest_cache: digest_cache_get_mark() sets full file mask on
+  request inodes
+- [High] digest_cache: i_rwsem and dig_mutex lock inversion via
+  __vfs_getxattr()
+- [Medium] digest_cache: list_empty() bypasses reset check in dir lookup
+- [Medium] digest_cache: setting RESET in free_mark leaves
+  eviction/unmount race window
+- [Medium] digest_cache: dir lookup misses reset child cache on
+  non-colliding lookup
+- [Medium] digest_cache: synchronous digest_cache_put() under dig_mutex
+  stalls fsnotify
+- [Medium] digest_cache: dig_mutex vs fs_reclaim lock inversion on
+  FS_DELETE_SELF
+- [Medium] digest_cache: stale prefetch disable and missing re-enable on
+  dir resets
+- [Medium] digest_cache: RESET leaves dig_owner pinned in mark and
+  blocks queries
+- [Medium] digest_cache: rename race during digest_cache_create() drops
+  FS_MOVE_SELF
+- [Low] digest_cache: missed reset check in
+  digest_cache_dir_lookup_digest()
+- [Low] digest_cache: digest_cache_create() rebuilds cache with stale
+  seq_num
+- [Low] digest_cache: false sharing between digest_cache_seq_num and
+  rwsem
+--
 
-Tell the card which frames to receive, and on which queue:
+commit 3903b9673c58c008641bb4643277ab66247d33db
+Author: Roberto Sassu <roberto.sassu@huawei.com>
 
-  frame -> L2 table -> TTC table -> TIR -> RQT -> RQ
-           our         type of      RSS    queue
-           address?    traffic      hash   number
+digest_cache: Reset digest cache on file/directory change
 
-configure() sets the MTU, and adds and deletes rules of the L2 table. VLANs
-are not filtered. service() handles events from the card, and reports the
-link and its speed. It returns an error if a queue has failed.
+This patch adds fsnotify-based invalidation of file and directory digest
+caches when watched files or directories change, along with sequence number
+checks and digest_cache_reset_all().
 
-Another function can own the port, and a VF can lack the right to change
-its vport. Ignore such errors. Otherwise the kernel would restart the
-driver for ever. Two errors are not ignored: a jumbo MTU that the port
-refuses, and loopback that cannot be turned off.
+> diff --git a/fs/digest_cache/dir.c b/fs/digest_cache/dir.c
+> index 0d850af2e61a0..989f56ec57575 100644
+> --- a/fs/digest_cache/dir.c
+> +++ b/fs/digest_cache/dir.c
 
-The driver is complete. Load it in test_progs too.
+[ ... ]
 
-It was tested on a VF of a BlueField-3, in an arm64 guest with 64K pages,
-with IPv6 and an MTU of 1500. Other setups, a PF too, were tested only on
-a software model.
+> @@ -255,6 +259,9 @@ digest_cache_dir_lookup_digest(struct file *file_user,
+>  	if (list_empty(&digest_cache->dir_entries))
+>  		return NULL;
+> =20
+> +	if (digest_cache_check_reset(digest_cache, false))
+> +		return ERR_PTR(-EAGAIN);
+> +
+>  	scoped_with_init_fs()
+>  		ret =3D kern_path(digest_cache->path_str, 0, &dir_path);
 
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
----
- drivers/net/bpf_nic/progs/mlx5.bpf.c          | 745 ++++++++++++++++++
- drivers/net/bpf_nic/progs/mlx5.h              | 104 +++
- .../selftests/bpf/prog_tests/bpf_nic.c        |   2 +
- .../selftests/bpf/progs/bpf_nic_mlx5.c        |   5 +
- 4 files changed, 856 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/progs/bpf_nic_mlx5.c
+[Severity: Medium]
+Does returning early on list_empty(&digest_cache->dir_entries) bypass
+digest_cache_check_reset() when an initially empty directory digest cache is
+reset?
 
-diff --git a/drivers/net/bpf_nic/progs/mlx5.bpf.c b/drivers/net/bpf_nic/progs/mlx5.bpf.c
-index 704adb608538..069bd55b15b3 100644
---- a/drivers/net/bpf_nic/progs/mlx5.bpf.c
-+++ b/drivers/net/bpf_nic/progs/mlx5.bpf.c
-@@ -10,6 +10,7 @@
-  * Copyright (c) 2013-2021, Mellanox Technologies. All rights reserved.
-  * Copyright (c) 2021, NVIDIA CORPORATION & AFFILIATES.
-  */
-+#include <linux/in.h>
- #include "mlx5.h"
- 
- static struct mlx5_dev __arena *mdev;
-@@ -272,6 +273,11 @@ static int mlx5_reg_exec(struct bpf_nic *nic)
- 	return mlx5_cmd_query(nic, mdev->cmd.inlen);
- }
- 
-+static void __arena *mlx5_reg_out(void)
-+{
-+	return MLX5_ADDR_OF(access_register_out, &mdev->cmd.out, register_data);
-+}
-+
- /*
-  * Objects that the firmware creates, such as rings and tables. A new object can
-  * use older ones. So they are on a stack, and the newest is destroyed first.
-@@ -313,6 +319,18 @@ static int mlx5_destroy_obj(struct bpf_nic *nic, struct mlx5_obj __arena *obj)
- 	/* Commands poll EQs. This one must not poll the EQ that it destroys. */
- 	obj->exists = false;
- 
-+	if (op == MLX5_CMD_OP_DESTROY_FLOW_TABLE) {
-+		in = mlx5_cmd_init(op, MLX5_ST_SZ_BYTES(destroy_flow_table_in));
-+		MLX5_SET(destroy_flow_table_in, in, table_id, obj->id);
-+		return mlx5_cmd_exec(nic);
-+	}
-+	if (op == MLX5_CMD_OP_DESTROY_FLOW_GROUP) {
-+		in = mlx5_cmd_init(op, MLX5_ST_SZ_BYTES(destroy_flow_group_in));
-+		MLX5_SET(destroy_flow_group_in, in, table_id, obj->table_id);
-+		MLX5_SET(destroy_flow_group_in, in, group_id, obj->id);
-+		return mlx5_cmd_exec(nic);
-+	}
-+
- 	in = mlx5_cmd_init(op, MLX5_ST_SZ_BYTES(dealloc_pd_in));
- 	MLX5_SET(dealloc_pd_in, in, pd, obj->id);
- 	return mlx5_cmd_exec(nic);
-@@ -527,6 +545,15 @@ static void mlx5_handle_event(struct bpf_nic *nic, struct mlx5_eqe __arena *eqe)
- 		else
- 			mlx5_give_pages(nic, function, npages);
- 		break;
-+	case MLX5_EVENT_TYPE_CQ_ERROR:
-+	case MLX5_EVENT_TYPE_WQ_CATAS_ERROR:
-+	case MLX5_EVENT_TYPE_WQ_INVAL_REQ_ERROR:
-+	case MLX5_EVENT_TYPE_WQ_ACCESS_ERROR:
-+		mdev->queue_error = true;
-+		break;
-+	case MLX5_EVENT_TYPE_PORT_CHANGE:
-+		mdev->link_changed = true;
-+		break;
- 	}
- }
- 
-@@ -552,6 +579,7 @@ __weak __noinline void mlx5_poll_eq(struct bpf_nic *nic __arg_trusted,
- static void mlx5_poll_events(struct bpf_nic *nic)
- {
- 	mlx5_poll_eq(nic, &mdev->pages_eq, false);
-+	mlx5_poll_eq(nic, &mdev->async_eq, false);
- }
- 
- /* A command that creates a ring ends with the list of its pages */
-@@ -596,6 +624,9 @@ static int mlx5_start_events(struct bpf_nic *nic)
- 	int err;
- 
- 	err = mlx5_alloc_eq(nic, &mdev->pages_eq);
-+	if (err)
-+		return err;
-+	err = mlx5_alloc_eq(nic, &mdev->async_eq);
- 	if (err)
- 		return err;
- 
-@@ -876,6 +907,10 @@ static int mlx5_check_caps(struct bpf_nic *nic)
- 	    !MLX5_CAP_GEN(mdev, nic_flow_table))
- 		return -EOPNOTSUPP;
- 
-+	err = mlx5_get_caps(nic, MLX5_CAP_FLOW_TABLE, HCA_CAP_OPMOD_GET_CUR,
-+			    mdev->caps.flow_table);
-+	if (err)
-+		return err;
- 	err = mlx5_get_caps(nic, MLX5_CAP_ETHERNET_OFFLOADS,
- 			    HCA_CAP_OPMOD_GET_CUR, mdev->caps.eth);
- 	if (err)
-@@ -913,6 +948,7 @@ static int mlx5_function_teardown(struct bpf_nic *nic)
- 	int err;
- 
- 	mdev->pages_eq.obj.exists = false;
-+	mdev->async_eq.obj.exists = false;
- 
- 	if (mdev->initialized) {
- 		mlx5_cmd_init(MLX5_CMD_OP_TEARDOWN_HCA,
-@@ -1358,6 +1394,7 @@ static int mlx5_query_vport(struct bpf_nic *nic)
- {
- 	u32 outlen = MLX5_ST_SZ_BYTES(query_nic_vport_context_out);
- 	void __arena *ctx, *out = &mdev->cmd.out;
-+	__be64 __arena *addr;
- 	int err;
- 
- 	mlx5_cmd_init(MLX5_CMD_OP_QUERY_NIC_VPORT_CONTEXT,
-@@ -1368,6 +1405,8 @@ static int mlx5_query_vport(struct bpf_nic *nic)
- 
- 	ctx = MLX5_ADDR_OF(query_nic_vport_context_out, out, nic_vport_context);
- 	mlx5_set_min_inline(ctx);
-+	addr = MLX5_ADDR_OF(nic_vport_context, ctx, permanent_address);
-+	mdev->perm_addr = be64_to_cpu(*addr) & MLX5_ADDR_BROADCAST;
- 	return 0;
- }
- 
-@@ -1658,6 +1697,648 @@ static void mlx5_update_missed(struct bpf_nic *nic)
- 	mdev->out_of_buffer = count;
- }
- 
-+/* The port, which functions share, and the vport of this function */
-+
-+static int mlx5_query_max_mtu(struct bpf_nic *nic)
-+{
-+	void __arena *reg;
-+	u32 mtu;
-+	int err;
-+
-+	reg = mlx5_reg_init(MLX5_REG_PMTU, MLX5_ST_SZ_BYTES(pmtu_reg), false);
-+	MLX5_SET(pmtu_reg, reg, local_port, 1);
-+	err = mlx5_reg_exec(nic);
-+	if (err)
-+		return err;
-+
-+	mtu = MLX5_GET(pmtu_reg, mlx5_reg_out(), max_mtu);
-+	mdev->max_mtu = mtu - min(mtu, MLX5E_ETH_HARD_MTU);
-+	return 0;
-+}
-+
-+static void __arena *mlx5_modify_vport_init(void)
-+{
-+	return mlx5_cmd_init(MLX5_CMD_OP_MODIFY_NIC_VPORT_CONTEXT,
-+			     MLX5_ST_SZ_BYTES(modify_nic_vport_context_in));
-+}
-+
-+static int mlx5_set_mtu(struct bpf_nic *nic, u32 mtu)
-+{
-+	u32 hw_mtu = mtu + MLX5E_ETH_HARD_MTU;
-+	void __arena *in, *reg;
-+
-+	if (mtu == mdev->mtu)
-+		return 0;
-+
-+	reg = mlx5_reg_init(MLX5_REG_PMTU, MLX5_ST_SZ_BYTES(pmtu_reg), true);
-+	MLX5_SET(pmtu_reg, reg, local_port, 1);
-+	MLX5_SET(pmtu_reg, reg, admin_mtu, hw_mtu);
-+	/* Another function can own the port. Standard frames pass anyway. */
-+	if (mlx5_reg_exec(nic) && mtu > ETH_DATA_LEN)
-+		return -EINVAL;
-+
-+	in = mlx5_modify_vport_init();
-+	MLX5_SET(modify_nic_vport_context_in, in, field_select.mtu, 1);
-+	MLX5_SET(modify_nic_vport_context_in, in, nic_vport_context.mtu,
-+		 hw_mtu);
-+	mlx5_cmd_exec(nic);	/* a VF may lack the right */
-+
-+	mdev->mtu = mtu;
-+	return 0;
-+}
-+
-+/* Do not receive the frames that this function sends */
-+static int mlx5_disable_local_lb(struct bpf_nic *nic)
-+{
-+	void __arena *in, *ctx;
-+
-+	if (!MLX5_CAP_GEN(mdev, disable_local_lb_mc) ||
-+	    !MLX5_CAP_GEN(mdev, disable_local_lb_uc))
-+		return 0;
-+
-+	in = mlx5_modify_vport_init();
-+	MLX5_SET(modify_nic_vport_context_in, in,
-+		 field_select.disable_mc_local_lb, 1);
-+	MLX5_SET(modify_nic_vport_context_in, in,
-+		 field_select.disable_uc_local_lb, 1);
-+	ctx = MLX5_ADDR_OF(modify_nic_vport_context_in, in, nic_vport_context);
-+	MLX5_SET(nic_vport_context, ctx, disable_mc_local_lb, 1);
-+	MLX5_SET(nic_vport_context, ctx, disable_uc_local_lb, 1);
-+	return mlx5_cmd_exec(nic);
-+}
-+
-+/* Ignore errors, since another function can own the port */
-+static void mlx5_set_admin_state(struct bpf_nic *nic, bool up)
-+{
-+	void __arena *in, *reg;
-+
-+	reg = mlx5_reg_init(MLX5_REG_PAOS, MLX5_ST_SZ_BYTES(paos_reg), true);
-+	MLX5_SET(paos_reg, reg, local_port, 1);
-+	MLX5_SET(paos_reg, reg, ase, 1);
-+	MLX5_SET(paos_reg, reg, admin_status,
-+		 up ? MLX5_PORT_UP : MLX5_PORT_DOWN);
-+	mlx5_reg_exec(nic);
-+
-+	if (!MLX5_CAP_GEN(mdev, eswitch_manager) ||
-+	    !MLX5_CAP_GEN(mdev, uplink_follow))
-+		return;
-+
-+	in = mlx5_cmd_init(MLX5_CMD_OP_MODIFY_VPORT_STATE,
-+			   MLX5_ST_SZ_BYTES(modify_vport_state_in));
-+	MLX5_SET(modify_vport_state_in, in, op_mod,
-+		 MLX5_VPORT_STATE_OP_MOD_UPLINK);
-+	MLX5_SET(modify_vport_state_in, in, admin_state,
-+		 up ? MLX5_VPORT_ADMIN_STATE_AUTO :
-+		      MLX5_VPORT_ADMIN_STATE_DOWN);
-+	mlx5_cmd_exec(nic);
-+}
-+
-+/* In Mb/s, by enum mlx5e_ext_link_mode */
-+static const u32 mlx5_link_speeds[] = {
-+	[0]		= 100,
-+	[1]		= 1000,
-+	[3]		= 5000,
-+	[4]		= 10000,
-+	[5]		= 40000,
-+	[6]		= 25000,
-+	[7 ... 8]	= 50000,
-+	[9 ... 11]	= 100000,
-+	[12 ... 14]	= 200000,
-+	[15 ... 17]	= 400000,
-+	[19 ... 20]	= 800000,
-+	[23]		= 1600000,
-+};
-+
-+static u32 mlx5_query_speed(struct bpf_nic *nic)
-+{
-+	void __arena *reg;
-+	u32 modes;
-+
-+	reg = mlx5_reg_init(MLX5_REG_PTYS, MLX5_ST_SZ_BYTES(ptys_reg), false);
-+	MLX5_SET(ptys_reg, reg, local_port, 1);
-+	MLX5_SET(ptys_reg, reg, proto_mask, MLX5_PTYS_EN);
-+	if (mlx5_reg_exec(nic))
-+		return 0;
-+
-+	modes = MLX5_GET(ptys_reg, mlx5_reg_out(), ext_eth_proto_oper);
-+	if (!modes)
-+		return 100 * MLX5_GET(ptys_reg, mlx5_reg_out(), data_rate_oper);
-+
-+	for (u32 i = 0; i < ARRAY_SIZE(mlx5_link_speeds); i++) {
-+		if (modes & BIT(i))
-+			return mlx5_link_speeds[i];
-+	}
-+	return 0;
-+}
-+
-+static void mlx5_update_carrier(struct bpf_nic *nic)
-+{
-+	u32 state;
-+
-+	/* Clear it first. The commands below poll events, and can set it. */
-+	mdev->link_changed = false;
-+
-+	mlx5_cmd_init(MLX5_CMD_OP_QUERY_VPORT_STATE,
-+		      MLX5_ST_SZ_BYTES(query_vport_state_in));
-+	if (mlx5_cmd_query(nic, MLX5_ST_SZ_BYTES(query_vport_state_out)))
-+		return;
-+
-+	state = MLX5_GET(query_vport_state_out, &mdev->cmd.out, state);
-+	bpf_nic_set_link(nic, state == VPORT_STATE_UP, mlx5_query_speed(nic));
-+}
-+
-+/*
-+ * Steering and RSS. How a frame gets to its queue:
-+ *
-+ *   frame
-+ *     v
-+ *   L2 table   does a rule match the address?  --no--> drop
-+ *     v
-+ *   TTC table  which type of traffic is it?    --not IP--> TIR --> RQ 0
-+ *     v
-+ *   TIR        hash the headers of that type
-+ *     v
-+ *   RQT        look up the hash
-+ *     v
-+ *   RQ         of one channel
-+ */
-+
-+static const struct mlx5_match mlx5_ttc_rules[MLX5_NUM_TT] = {
-+	[MLX5_TT_IPV4_TCP]		= { ETH_P_IP,   4, IPPROTO_TCP },
-+	[MLX5_TT_IPV6_TCP]		= { ETH_P_IPV6, 6, IPPROTO_TCP },
-+	[MLX5_TT_IPV4_UDP]		= { ETH_P_IP,   4, IPPROTO_UDP },
-+	[MLX5_TT_IPV6_UDP]		= { ETH_P_IPV6, 6, IPPROTO_UDP },
-+	[MLX5_TT_IPV4_IPSEC_AH]		= { ETH_P_IP,   4, IPPROTO_AH },
-+	[MLX5_TT_IPV6_IPSEC_AH]		= { ETH_P_IPV6, 6, IPPROTO_AH },
-+	[MLX5_TT_IPV4_IPSEC_ESP]	= { ETH_P_IP,   4, IPPROTO_ESP },
-+	[MLX5_TT_IPV6_IPSEC_ESP]	= { ETH_P_IPV6, 6, IPPROTO_ESP },
-+	[MLX5_TT_IPV4]			= { ETH_P_IP,   4 },
-+	[MLX5_TT_IPV6]			= { ETH_P_IPV6, 6 },
-+};
-+
-+static const struct {
-+	u32 first;
-+	u32 last;
-+	struct mlx5_match mask;
-+} mlx5_groups[MLX5_NUM_FG] = {
-+	[MLX5_FG_ADDRS] = {
-+		.first	= 0,
-+		.last	= MLX5_MAX_ADDRS - 1,
-+		.mask	= { .dmac = MLX5_ADDR_BROADCAST },
-+	},
-+	[MLX5_FG_ALLMULTI] = {
-+		.first	= MLX5_L2_ALLMULTI,
-+		.last	= MLX5_L2_ALLMULTI,
-+		.mask	= { .dmac = MLX5_ADDR_MULTICAST },
-+	},
-+	[MLX5_FG_PROMISC] = {
-+		.first	= MLX5_L2_PROMISC,
-+		.last	= MLX5_L2_PROMISC,
-+	},
-+	[MLX5_FG_TTC_L4] = {
-+		.first	= MLX5_TT_IPV4_TCP,
-+		.last	= MLX5_TT_IPV6_IPSEC_ESP,
-+		.mask	= { 0xffff, 0xf, 0xff },
-+	},
-+	[MLX5_FG_TTC_L3] = {
-+		.first	= MLX5_TT_IPV4,
-+		.last	= MLX5_TT_IPV6,
-+		.mask	= { 0xffff, 0xf },
-+	},
-+	[MLX5_FG_TTC_ANY] = {
-+		.first	= MLX5_TT_ANY,
-+		.last	= MLX5_TT_ANY,
-+	},
-+};
-+
-+static int mlx5_create_rqt(struct bpf_nic *nic)
-+{
-+	u32 size = BIT(MLX5_CAP_GEN(mdev, log_max_rqt_size));
-+	__be32 __arena *rqns;
-+	void __arena *in;
-+
-+	size = min(size, MLX5_RQT_SIZE);
-+	in = mlx5_cmd_init(MLX5_CMD_OP_CREATE_RQT,
-+			   MLX5_ST_SZ_BYTES(create_rqt_in));
-+	MLX5_SET(create_rqt_in, in, rqt_context.rqt_max_size, size);
-+	MLX5_SET(create_rqt_in, in, rqt_context.rqt_actual_size, size);
-+
-+	rqns = mlx5_cmd_put(size * sizeof(*rqns));
-+	for (u32 i = 0; i < size; i++) {
-+		u32 queue = i % mdev->num_channels;
-+
-+		rqns[i] = cpu_to_be32(mdev->channels[queue].rq.obj.id);
-+	}
-+	return mlx5_create_obj(nic, &mdev->rqt, MLX5_CMD_OP_DESTROY_RQT);
-+}
-+
-+static void mlx5_set_tir_rss(void __arena *tirc, const struct mlx5_match *rule)
-+{
-+	u8 proto = rule->ip_protocol;
-+	u32 fields = MLX5_HASH_IP;
-+	void __arena *sel;
-+
-+	MLX5_SET(tirc, tirc, disp_type, MLX5_TIRC_DISP_TYPE_INDIRECT);
-+	MLX5_SET(tirc, tirc, indirect_table, mdev->rqt.id);
-+	MLX5_SET(tirc, tirc, rx_hash_fn, MLX5_RX_HASH_FN_TOEPLITZ);
-+	arena_memcpy(MLX5_ADDR_OF(tirc, tirc, rx_hash_toeplitz_key),
-+		     mdev->rss_key, sizeof(mdev->rss_key));
-+
-+	if (proto == IPPROTO_TCP || proto == IPPROTO_UDP)
-+		fields = MLX5_HASH_IP_L4PORTS;
-+	else if (proto == IPPROTO_AH || proto == IPPROTO_ESP)
-+		fields = MLX5_HASH_IP_IPSEC_SPI;
-+
-+	sel = MLX5_ADDR_OF(tirc, tirc, rx_hash_field_selector_outer);
-+	MLX5_SET(rx_hash_field_select, sel, selected_fields, fields);
-+	if (rule->ethertype == ETH_P_IPV6)
-+		MLX5_SET(rx_hash_field_select, sel, l3_prot_type,
-+			 MLX5_L3_PROT_TYPE_IPV6);
-+	if (proto == IPPROTO_UDP)
-+		MLX5_SET(rx_hash_field_select, sel, l4_prot_type,
-+			 MLX5_L4_PROT_TYPE_UDP);
-+}
-+
-+static int mlx5_create_tir(struct bpf_nic *nic, u32 tt)
-+{
-+	void __arena *in, *tirc;
-+
-+	in = mlx5_cmd_init(MLX5_CMD_OP_CREATE_TIR,
-+			   MLX5_ST_SZ_BYTES(create_tir_in));
-+	tirc = MLX5_ADDR_OF(create_tir_in, in, ctx);
-+	MLX5_SET(tirc, tirc, transport_domain, mdev->td.id);
-+	if (tt == MLX5_TT_ANY)
-+		MLX5_SET(tirc, tirc, inline_rqn, mdev->channels[0].rq.obj.id);
-+	else
-+		mlx5_set_tir_rss(tirc, &mlx5_ttc_rules[tt]);
-+	return mlx5_create_obj(nic, &mdev->tirs[tt], MLX5_CMD_OP_DESTROY_TIR);
-+}
-+
-+static int mlx5_create_rss(struct bpf_nic *nic)
-+{
-+	int err;
-+
-+	arena_random(mdev->rss_key, sizeof(mdev->rss_key));
-+	err = mlx5_create_rqt(nic);
-+	if (err)
-+		return err;
-+
-+	for (u32 tt = 0; tt < MLX5_NUM_TT; tt++) {
-+		err = mlx5_create_tir(nic, tt);
-+		if (err)
-+			return err;
-+	}
-+	return 0;
-+}
-+
-+static int mlx5_create_ft(struct bpf_nic *nic, struct mlx5_obj __arena *ft,
-+			  u32 level, u32 log_size)
-+{
-+	void __arena *in, *ctx;
-+
-+	in = mlx5_cmd_init(MLX5_CMD_OP_CREATE_FLOW_TABLE,
-+			   MLX5_ST_SZ_BYTES(create_flow_table_in));
-+	ctx = MLX5_ADDR_OF(create_flow_table_in, in, flow_table_context);
-+	MLX5_SET(flow_table_context, ctx, level, level);
-+	MLX5_SET(flow_table_context, ctx, log_size, log_size);
-+	return mlx5_create_obj(nic, ft, MLX5_CMD_OP_DESTROY_FLOW_TABLE);
-+}
-+
-+static int mlx5_set_root_ft(struct bpf_nic *nic, struct mlx5_obj __arena *ft)
-+{
-+	void __arena *in;
-+
-+	in = mlx5_cmd_init(MLX5_CMD_OP_SET_FLOW_TABLE_ROOT,
-+			   MLX5_ST_SZ_BYTES(set_flow_table_root_in));
-+	MLX5_SET(set_flow_table_root_in, in, table_id, ft->id);
-+	return mlx5_cmd_exec(nic);
-+}
-+
-+static void mlx5_set_match(void __arena *param, const struct mlx5_match *m)
-+{
-+	void __arena *h = MLX5_ADDR_OF(fte_match_param, param, outer_headers);
-+
-+	MLX5_SET(fte_match_set_lyr_2_4, h, dmac_47_16, m->dmac >> 16);
-+	MLX5_SET(fte_match_set_lyr_2_4, h, dmac_15_0, m->dmac);
-+	MLX5_SET(fte_match_set_lyr_2_4, h, ip_protocol, m->ip_protocol);
-+	if (MLX5_CAP_FLOWTABLE_NIC_RX(mdev, ft_field_support.outer_ip_version))
-+		MLX5_SET(fte_match_set_lyr_2_4, h, ip_version, m->ip_version);
-+	else
-+		MLX5_SET(fte_match_set_lyr_2_4, h, ethertype, m->ethertype);
-+}
-+
-+static bool mlx5_is_ttc_group(u32 group)
-+{
-+	return group >= MLX5_FG_TTC_L4;
-+}
-+
-+static int mlx5_create_group(struct bpf_nic *nic, u32 group)
-+{
-+	const struct mlx5_match *mask = &mlx5_groups[group].mask;
-+	struct mlx5_obj __arena *ft, *fg = &mdev->groups[group];
-+	void __arena *in;
-+
-+	ft = mlx5_is_ttc_group(group) ? &mdev->ttc_ft : &mdev->l2_ft;
-+	fg->table_id = ft->id;
-+
-+	in = mlx5_cmd_init(MLX5_CMD_OP_CREATE_FLOW_GROUP,
-+			   MLX5_ST_SZ_BYTES(create_flow_group_in));
-+	MLX5_SET(create_flow_group_in, in, table_id, ft->id);
-+	MLX5_SET(create_flow_group_in, in, start_flow_index,
-+		 mlx5_groups[group].first);
-+	MLX5_SET(create_flow_group_in, in, end_flow_index,
-+		 mlx5_groups[group].last);
-+	if (mask->dmac || mask->ethertype)
-+		MLX5_SET(create_flow_group_in, in, match_criteria_enable,
-+			 MLX5_MATCH_OUTER_HEADERS);
-+	mlx5_set_match(MLX5_ADDR_OF(create_flow_group_in, in, match_criteria),
-+		       mask);
-+	return mlx5_create_obj(nic, fg, MLX5_CMD_OP_DESTROY_FLOW_GROUP);
-+}
-+
-+static int mlx5_add_rule(struct bpf_nic *nic, u32 group, u32 index,
-+			 const struct mlx5_match *match)
-+{
-+	u32 dest_type = MLX5_IFC_FLOW_DESTINATION_TYPE_FLOW_TABLE;
-+	struct mlx5_obj __arena *fg = &mdev->groups[group];
-+	u32 dest_id = mdev->ttc_ft.id;
-+	void __arena *in, *ctx, *dest;
-+
-+	if (mlx5_is_ttc_group(group)) {
-+		dest_type = MLX5_IFC_FLOW_DESTINATION_TYPE_TIR;
-+		dest_id = mdev->tirs[index].id;
-+	}
-+
-+	in = mlx5_cmd_init(MLX5_CMD_OP_SET_FLOW_TABLE_ENTRY,
-+			   MLX5_ST_SZ_BYTES(set_fte_in));
-+	MLX5_SET(set_fte_in, in, table_id, fg->table_id);
-+	MLX5_SET(set_fte_in, in, flow_index, index);
-+
-+	ctx = MLX5_ADDR_OF(set_fte_in, in, flow_context);
-+	MLX5_SET(flow_context, ctx, group_id, fg->id);
-+	MLX5_SET(flow_context, ctx, action, MLX5_FLOW_CONTEXT_ACTION_FWD_DEST);
-+	MLX5_SET(flow_context, ctx, destination_list_size, 1);
-+	mlx5_set_match(MLX5_ADDR_OF(flow_context, ctx, match_value), match);
-+
-+	dest = mlx5_cmd_put(MLX5_ST_SZ_BYTES(dest_format_struct));
-+	MLX5_SET(dest_format_struct, dest, destination_type, dest_type);
-+	MLX5_SET(dest_format_struct, dest, destination_id, dest_id);
-+	return mlx5_cmd_exec(nic);
-+}
-+
-+static int mlx5_del_rule(struct bpf_nic *nic, struct mlx5_obj __arena *ft,
-+			 u32 index)
-+{
-+	void __arena *in;
-+
-+	in = mlx5_cmd_init(MLX5_CMD_OP_DELETE_FLOW_TABLE_ENTRY,
-+			   MLX5_ST_SZ_BYTES(delete_fte_in));
-+	MLX5_SET(delete_fte_in, in, table_id, ft->id);
-+	MLX5_SET(delete_fte_in, in, flow_index, index);
-+	return mlx5_cmd_exec(nic);
-+}
-+
-+static u32 mlx5_ttc_group(u32 tt)
-+{
-+	if (tt == MLX5_TT_ANY)
-+		return MLX5_FG_TTC_ANY;
-+	return tt < MLX5_TT_IPV4 ? MLX5_FG_TTC_L4 : MLX5_FG_TTC_L3;
-+}
-+
-+/* The L2 table starts empty, configure() fills it */
-+static int mlx5_create_steering(struct bpf_nic *nic)
-+{
-+	int err;
-+
-+	err = mlx5_create_ft(nic, &mdev->ttc_ft, MLX5_TTC_FT_LEVEL,
-+			     MLX5_LOG_TTC_FT_SIZE);
-+	if (err)
-+		return err;
-+	err = mlx5_create_ft(nic, &mdev->l2_ft, MLX5_L2_FT_LEVEL,
-+			     MLX5_LOG_L2_FT_SIZE);
-+	if (err)
-+		return err;
-+	err = mlx5_set_root_ft(nic, &mdev->anchor_ft);
-+	if (err)
-+		return err;
-+
-+	for (u32 group = 0; group < MLX5_NUM_FG; group++) {
-+		err = mlx5_create_group(nic, group);
-+		if (err)
-+			return err;
-+	}
-+	for (u32 tt = 0; tt < MLX5_NUM_TT; tt++) {
-+		err = mlx5_add_rule(nic, mlx5_ttc_group(tt), tt,
-+				    &mlx5_ttc_rules[tt]);
-+		if (err)
-+			return err;
-+		mdev->num_ttc_rules++;
-+	}
-+	return mlx5_set_root_ft(nic, &mdev->l2_ft);
-+}
-+
-+/* Turn promisc or allmulti on or off: add or delete the one rule of @group */
-+static int mlx5_set_wildcard(struct bpf_nic *nic, u32 group,
-+			     bool __arena *is_on, bool on)
-+{
-+	u32 index = mlx5_groups[group].first;
-+	int err;
-+
-+	if (*is_on == on)
-+		return 0;
-+
-+	if (on)
-+		err = mlx5_add_rule(nic, group, index,
-+				    &mlx5_groups[group].mask);
-+	else
-+		err = mlx5_del_rule(nic, &mdev->l2_ft, index);
-+	if (err)
-+		return err;
-+
-+	*is_on = on;
-+	return 0;
-+}
-+
-+/*
-+ * MPFS, the switch between the PFs of a port, has to know the unicast addresses
-+ * of each PF. Its table is small.
-+ */
-+static bool mlx5_is_for_mpfs(u32 index, u64 addr)
-+{
-+	return MLX5_CAP_GEN(mdev, eswitch_manager) &&
-+	       !(addr & MLX5_ADDR_MULTICAST) &&
-+	       index + 1 < BIT(MLX5_CAP_GEN(mdev, log_max_l2_table));
-+}
-+
-+static int mlx5_find_addr(const u64 __arena *addrs, u64 addr)
-+{
-+	for (u32 i = 0; i < MLX5_MAX_ADDRS; i++) {
-+		if (addrs[i] == addr)
-+			return i;
-+	}
-+	return -ENOENT;
-+}
-+
-+static int mlx5_add_addr(struct bpf_nic *nic, u64 addr)
-+{
-+	struct mlx5_match match = { .dmac = addr };
-+	u32 index = mlx5_find_addr(mdev->addrs, 0);
-+	void __arena *in;
-+	int err;
-+
-+	err = mlx5_add_rule(nic, MLX5_FG_ADDRS, index, &match);
-+	if (err)
-+		return err;
-+	mdev->addrs[index] = addr;
-+
-+	if (mlx5_is_for_mpfs(index, addr)) {
-+		in = mlx5_cmd_init(MLX5_CMD_OP_SET_L2_TABLE_ENTRY,
-+				   MLX5_ST_SZ_BYTES(set_l2_table_entry_in));
-+		MLX5_SET(set_l2_table_entry_in, in, table_index, index);
-+		MLX5_SET64(set_l2_table_entry_in, in, mac_address, addr);
-+		mlx5_cmd_exec(nic);
-+	}
-+	return 0;
-+}
-+
-+static int mlx5_del_addr(struct bpf_nic *nic, u32 index)
-+{
-+	u64 addr = mdev->addrs[index];
-+	void __arena *in;
-+	int err;
-+
-+	err = mlx5_del_rule(nic, &mdev->l2_ft, index);
-+	if (err)
-+		return err;
-+	mdev->addrs[index] = 0;
-+
-+	if (mlx5_is_for_mpfs(index, addr)) {
-+		in = mlx5_cmd_init(MLX5_CMD_OP_DELETE_L2_TABLE_ENTRY,
-+				   MLX5_ST_SZ_BYTES(delete_l2_table_entry_in));
-+		MLX5_SET(delete_l2_table_entry_in, in, table_index, index);
-+		mlx5_cmd_exec(nic);
-+	}
-+	return 0;
-+}
-+
-+/* The rules of the addresses that stay are not touched, so no frame is lost */
-+static int mlx5_sync_addrs(struct bpf_nic *nic)
-+{
-+	u64 addr;
-+	int err;
-+
-+	for (u32 i = 0; i < MLX5_MAX_ADDRS; i++) {
-+		addr = mdev->addrs[i];
-+		if (!addr || mlx5_find_addr(mdev->new_addrs, addr) >= 0)
-+			continue;
-+		err = mlx5_del_addr(nic, i);
-+		if (err)
-+			return err;
-+	}
-+	for (u32 i = 0; i < MLX5_MAX_ADDRS; i++) {
-+		addr = mdev->new_addrs[i];
-+		if (!addr || mlx5_find_addr(mdev->addrs, addr) >= 0)
-+			continue;
-+		err = mlx5_add_addr(nic, addr);
-+		if (err)
-+			return err;
-+	}
-+	return 0;
-+}
-+
-+static void mlx5_set_vport_list(struct bpf_nic *nic, u32 type, u32 log_max)
-+{
-+	u64 kind = type == MLX5_NVPRT_LIST_TYPE_MC ? MLX5_ADDR_MULTICAST : 0;
-+	void __arena *in, *ctx;
-+	__be64 __arena *entry;
-+	u32 size = 0;
-+
-+	in = mlx5_modify_vport_init();
-+	for (u32 i = 0; i < MLX5_MAX_ADDRS && size < BIT(log_max); i++) {
-+		u64 addr = mdev->new_addrs[i];
-+
-+		if (!addr || (addr & MLX5_ADDR_MULTICAST) != kind)
-+			continue;
-+		entry = mlx5_cmd_put(sizeof(*entry));
-+		*entry = cpu_to_be64(addr);
-+		size++;
-+	}
-+
-+	MLX5_SET(modify_nic_vport_context_in, in,
-+		 field_select.addresses_list, 1);
-+	ctx = MLX5_ADDR_OF(modify_nic_vport_context_in, in, nic_vport_context);
-+	MLX5_SET(nic_vport_context, ctx, allowed_list_type, type);
-+	MLX5_SET(nic_vport_context, ctx, allowed_list_size, size);
-+	mlx5_cmd_exec(nic);
-+}
-+
-+/* Tell the eswitch what to pass to this function. It is free to refuse. */
-+static void mlx5_update_vport(struct bpf_nic *nic)
-+{
-+	void __arena *in, *ctx;
-+
-+	mlx5_set_vport_list(nic, MLX5_NVPRT_LIST_TYPE_UC,
-+			    MLX5_CAP_GEN(mdev, log_max_current_uc_list));
-+	mlx5_set_vport_list(nic, MLX5_NVPRT_LIST_TYPE_MC,
-+			    MLX5_CAP_GEN(mdev, log_max_current_mc_list));
-+
-+	in = mlx5_modify_vport_init();
-+	MLX5_SET(modify_nic_vport_context_in, in, field_select.promisc, 1);
-+	ctx = MLX5_ADDR_OF(modify_nic_vport_context_in, in, nic_vport_context);
-+	MLX5_SET(nic_vport_context, ctx, promisc_mc, mdev->allmulti);
-+	MLX5_SET(nic_vport_context, ctx, promisc_all, mdev->promisc);
-+	mlx5_cmd_exec(nic);
-+}
-+
-+/* The addresses to receive are in mdev->new_addrs */
-+__weak __noinline int mlx5_set_rx_mode(struct bpf_nic *nic __arg_trusted,
-+				       bool promisc, bool allmulti)
-+{
-+	int err;
-+
-+	err = mlx5_set_wildcard(nic, MLX5_FG_PROMISC, &mdev->promisc, promisc);
-+	if (err)
-+		return err;
-+	err = mlx5_set_wildcard(nic, MLX5_FG_ALLMULTI, &mdev->allmulti,
-+				allmulti);
-+	if (err)
-+		return err;
-+	err = mlx5_sync_addrs(nic);
-+	if (err)
-+		return err;
-+
-+	mlx5_update_vport(nic);
-+	return 0;
-+}
-+
-+/* A table can be destroyed when it is not the root and has no rules */
-+static int mlx5_stop_traffic(struct bpf_nic *nic)
-+{
-+	int err;
-+
-+	if (mdev->up)
-+		mlx5_set_admin_state(nic, false);
-+	err = mlx5_set_root_ft(nic, &mdev->anchor_ft);
-+	if (err)
-+		return err;
-+
-+	if (mdev->up) {
-+		mdev->up = false;
-+		arena_memset(mdev->new_addrs, 0, sizeof(mdev->new_addrs));
-+		err = mlx5_set_rx_mode(nic, false, false);
-+		if (err)
-+			return err;
-+	}
-+
-+	for (u32 tt = 0; tt < mdev->num_ttc_rules; tt++) {
-+		err = mlx5_del_rule(nic, &mdev->ttc_ft, tt);
-+		if (err)
-+			return err;
-+	}
-+	mdev->num_ttc_rules = 0;
-+	return 0;
-+}
-+
- /* The ops that sleep */
- 
- /* The cards of this driver, for probe() and for the loader */
-@@ -1704,17 +2385,31 @@ int BPF_PROG(mlx5_probe, struct bpf_nic *nic, const struct bpf_nic_hw *hw)
- 	if (err)
- 		return err;
- 
-+	err = mlx5_disable_local_lb(nic);
-+	if (err)
-+		return err;
- 	err = mlx5_create_resources(nic);
-+	if (err)
-+		return err;
-+	/* An empty table, to be the root while there is no other */
-+	err = mlx5_create_ft(nic, &mdev->anchor_ft, MLX5_ANCHOR_FT_LEVEL, 0);
- 	if (err)
- 		return err;
- 	mdev->last_probe_obj = mdev->last_obj;
- 
- 	err = mlx5_query_vport(nic);
-+	if (err)
-+		return err;
-+	err = mlx5_query_max_mtu(nic);
- 	if (err)
- 		return err;
- 	err = mlx5_alloc_channels(nic, hw->max_queues);
- 	if (err)
- 		return err;
-+	err = bpf_nic_set_info(nic, mdev->perm_addr, mdev->num_channels,
-+			       mdev->max_mtu);
-+	if (err)
-+		return err;
- 
- 	return 0;
- }
-@@ -1725,6 +2420,10 @@ int BPF_PROG(mlx5_remove, struct bpf_nic *nic)
- 	if (!mdev || !mdev->enabled)
- 		return 0;
- 
-+	/* Delete the rules of a failed open(), to free their tables */
-+	if (mdev->anchor_ft.exists && mlx5_stop_traffic(nic))
-+		return mlx5_function_teardown(nic);
-+
- 	mlx5_destroy_objs(nic, NULL);
- 	return mlx5_function_teardown(nic);
- }
-@@ -1734,25 +2433,66 @@ int BPF_PROG(mlx5_open, struct bpf_nic *nic)
- {
- 	int err;
- 
-+	mdev->queue_error = false;
-+	err = mlx5_create_eq(nic, &mdev->async_eq, 0,
-+			     BIT(MLX5_EVENT_TYPE_PORT_CHANGE) |
-+			     BIT(MLX5_EVENT_TYPE_CQ_ERROR) |
-+			     BIT(MLX5_EVENT_TYPE_WQ_CATAS_ERROR) |
-+			     BIT(MLX5_EVENT_TYPE_WQ_INVAL_REQ_ERROR) |
-+			     BIT(MLX5_EVENT_TYPE_WQ_ACCESS_ERROR));
-+	if (err)
-+		return err;
- 	err = mlx5_open_channels(nic);
-+	if (err)
-+		return err;
-+	err = mlx5_create_rss(nic);
-+	if (err)
-+		return err;
-+	err = mlx5_create_steering(nic);
- 	if (err)
- 		return err;
- 
-+	mdev->up = true;
-+	mlx5_set_admin_state(nic, true);
-+	mdev->link_changed = true;	/* no event comes if it was up */
- 	return 0;
- }
- 
- SEC("struct_ops.s")
- int BPF_PROG(mlx5_close, struct bpf_nic *nic)
- {
-+	int err;
-+
-+	err = mlx5_stop_traffic(nic);
-+	if (err)
-+		return err;
- 	return mlx5_destroy_objs(nic, mdev->last_probe_obj);
- }
- 
-+SEC("struct_ops.s")
-+int BPF_PROG(mlx5_configure, struct bpf_nic *nic,
-+	     const struct bpf_nic_config *cfg)
-+{
-+	int err;
-+
-+	err = mlx5_set_mtu(nic, cfg->mtu);
-+	if (err)
-+		return err;
-+
-+	mdev->new_addrs[0] = cfg->addr;
-+	mdev->new_addrs[1] = MLX5_ADDR_BROADCAST;
-+	for (u32 i = 0; i < BPF_NIC_MAX_MC; i++)
-+		mdev->new_addrs[2 + i] = i < cfg->mc_count ? cfg->mc[i] : 0;
-+	return mlx5_set_rx_mode(nic, cfg->promisc, cfg->allmulti);
-+}
-+
- SEC("struct_ops.s")
- int BPF_PROG(mlx5_service, struct bpf_nic *nic)
- {
- 	u64 now = bpf_ktime_get_ns();
- 
- 	mlx5_poll_eq(nic, &mdev->pages_eq, false);
-+	mlx5_poll_eq(nic, &mdev->async_eq, true);
- 
- 	if (now >= mdev->next_health_poll) {
- 		mdev->next_health_poll = now + MLX5_HEALTH_POLL_NS;
-@@ -1762,9 +2502,13 @@ int BPF_PROG(mlx5_service, struct bpf_nic *nic)
- 		mlx5_poll_heartbeat(nic);
- 		mlx5_update_missed(nic);
- 	}
-+	if (mdev->up && mdev->link_changed)
-+		mlx5_update_carrier(nic);
- 
- 	if (mdev->lost)
- 		return -ENETRESET;
-+	if (mdev->up && mdev->queue_error)
-+		return -EIO;
- 	return 0;
- }
- 
-@@ -1774,6 +2518,7 @@ struct bpf_nic_ops driver = {
- 	.remove		= (void *)mlx5_remove,
- 	.open		= (void *)mlx5_open,
- 	.close		= (void *)mlx5_close,
-+	.configure	= (void *)mlx5_configure,
- 	.service	= (void *)mlx5_service,
- 	.xmit		= (void *)mlx5_xmit,
- 	.tx_flush	= (void *)mlx5_tx_flush,
-diff --git a/drivers/net/bpf_nic/progs/mlx5.h b/drivers/net/bpf_nic/progs/mlx5.h
-index 92d8f3291b4d..54840c648a70 100644
---- a/drivers/net/bpf_nic/progs/mlx5.h
-+++ b/drivers/net/bpf_nic/progs/mlx5.h
-@@ -50,6 +50,9 @@
- 	MLX5_GET(cmd_hca_cap, (mdev)->caps.gen_max, cap)
- #define MLX5_CAP_ETH(mdev, cap) \
- 	MLX5_GET(per_protocol_networking_offload_caps, (mdev)->caps.eth, cap)
-+#define MLX5_CAP_FLOWTABLE_NIC_RX(mdev, cap) \
-+	MLX5_GET(flow_table_nic_cap, (mdev)->caps.flow_table, \
-+		 flow_table_properties_nic_receive.cap)
- 
- #define PCI_VENDOR_ID_MELLANOX		0x15b3
- #define MLX5_DEV_ID_CONNECTX6_DX	0x101d
-@@ -86,12 +89,16 @@
- #define MLX5_EQN_SHIFT			24
- 
- /* Registers of the command ACCESS_REG */
-+#define MLX5_REG_PMTU			0x5003
-+#define MLX5_REG_PTYS			0x5004
-+#define MLX5_REG_PAOS			0x5006
- #define MLX5_REG_HOST_ENDIANNESS	0x7004
- #define MLX5_HOST_ENDIANNESS_SZ		16
- 
- /* Capabilities */
- #define MLX5_CAP_GENERAL		0
- #define MLX5_CAP_ETHERNET_OFFLOADS	1
-+#define MLX5_CAP_FLOW_TABLE		7
- #define MLX5_LOG_MAX_QP			12
- #define MLX5_LOG_MAX_LSO		16
- 
-@@ -327,12 +334,86 @@ struct mlx5_db {
- 	DIV_ROUND_UP(MLX5_INLINE_OFFSET + BPF_NIC_TX_MAX_HDR + \
- 		     sizeof(struct mlx5_wqe_data_seg), MLX5_SEND_WQE_BB)
- 
-+/* The port and the vport */
-+#define MLX5E_ETH_HARD_MTU		(ETH_HLEN + VLAN_HLEN + ETH_FCS_LEN)
-+#define MLX5_PORT_UP			1
-+#define MLX5_PORT_DOWN			2
-+#define MLX5_PTYS_EN			BIT(2)
-+#define VPORT_STATE_UP			1
-+#define MLX5_VPORT_ADMIN_STATE_DOWN	0
-+#define MLX5_VPORT_ADMIN_STATE_AUTO	2
-+#define MLX5_NVPRT_LIST_TYPE_UC		0
-+#define MLX5_NVPRT_LIST_TYPE_MC		1
-+
-+/* RSS */
-+#define MLX5_RQT_SIZE			256
-+#define MLX5_RSS_KEY_SIZE	MLX5_FLD_SZ_BYTES(tirc, rx_hash_toeplitz_key)
-+#define MLX5_L3_PROT_TYPE_IPV6		1
-+#define MLX5_L4_PROT_TYPE_UDP		1
-+#define MLX5_HASH_IP			0x03
-+#define MLX5_HASH_IP_L4PORTS		0x0f
-+#define MLX5_HASH_IP_IPSEC_SPI		0x13
-+
-+/* Steering. Addresses are in the format of ether_addr_to_u64(). */
-+#define MLX5_MATCH_OUTER_HEADERS	BIT(0)
-+#define MLX5_ADDR_MULTICAST		0x010000000000
-+#define MLX5_ADDR_BROADCAST		0xffffffffffff
-+#define MLX5_MAX_ADDRS			(2 + BPF_NIC_MAX_MC)
-+
-+/* A table can only forward to a higher level */
-+#define MLX5_L2_FT_LEVEL		1
-+#define MLX5_TTC_FT_LEVEL		2
-+#define MLX5_ANCHOR_FT_LEVEL		3
-+
-+/* The entries of the L2 table: one for each address, then these two */
-+#define MLX5_L2_ALLMULTI		MLX5_MAX_ADDRS
-+#define MLX5_L2_PROMISC			(MLX5_MAX_ADDRS + 1)
-+#define MLX5_LOG_L2_FT_SIZE		8
-+
-+/* The entries of the TTC table, the classifier of traffic types */
-+enum mlx5_traffic_types {
-+	MLX5_TT_IPV4_TCP,
-+	MLX5_TT_IPV6_TCP,
-+	MLX5_TT_IPV4_UDP,
-+	MLX5_TT_IPV6_UDP,
-+	MLX5_TT_IPV4_IPSEC_AH,
-+	MLX5_TT_IPV6_IPSEC_AH,
-+	MLX5_TT_IPV4_IPSEC_ESP,
-+	MLX5_TT_IPV6_IPSEC_ESP,
-+	MLX5_TT_IPV4,
-+	MLX5_TT_IPV6,
-+	MLX5_TT_ANY,
-+	MLX5_NUM_TT,
-+};
-+
-+#define MLX5_LOG_TTC_FT_SIZE		4
-+
-+/* A flow group is a range of entries that have the same mask */
-+enum {
-+	MLX5_FG_ADDRS,
-+	MLX5_FG_ALLMULTI,
-+	MLX5_FG_PROMISC,
-+	MLX5_FG_TTC_L4,
-+	MLX5_FG_TTC_L3,
-+	MLX5_FG_TTC_ANY,
-+	MLX5_NUM_FG,
-+};
-+
-+/* The value of an entry, or the mask of a group */
-+struct mlx5_match {
-+	u16 ethertype;
-+	u8 ip_version;
-+	u8 ip_protocol;
-+	u64 dmac;
-+};
-+
- /* The rest is the state of the driver. Counters of rings are free running. */
- 
- /* Something that a command has created in the card */
- struct mlx5_obj {
- 	struct mlx5_obj __arena *prev;
- 	u32 id;
-+	u32 table_id;		/* of a flow group */
- 	u16 destroy_opcode;
- 	bool exists;
- };
-@@ -417,6 +498,7 @@ struct mlx5_dev {
- 		u32 gen[MLX5_ST_SZ_DW(cmd_hca_cap)];
- 		u32 gen_max[MLX5_ST_SZ_DW(cmd_hca_cap)];
- 		u32 eth[MLX5_ST_SZ_DW(cmd_hca_cap)];
-+		u32 flow_table[MLX5_ST_SZ_DW(cmd_hca_cap)];
- 	} caps;
- 
- 	struct mlx5_obj __arena *last_obj;
-@@ -424,6 +506,7 @@ struct mlx5_dev {
- 	struct mlx5_obj uar;
- 	struct mlx5_eq pages_eq;	/* polled, never armed */
- 
-+	struct mlx5_eq async_eq;	/* from open() to close() */
- 	struct mlx5_obj pd;
- 	struct mlx5_obj td;
- 	struct mlx5_obj mkey;
-@@ -432,9 +515,30 @@ struct mlx5_dev {
- 	u32 out_of_buffer;
- 	u32 inline_mode;
- 	u32 min_inline;
-+	bool queue_error;
-+	bool up;
- 	u32 num_channels;
- 	struct mlx5_channel channels[BPF_NIC_MAX_QUEUES];
- 
-+	struct mlx5_obj rqt;
-+	struct mlx5_obj tirs[MLX5_NUM_TT];
-+	u32 rss_key[MLX5_RSS_KEY_SIZE / sizeof(u32)];
-+
-+	struct mlx5_obj anchor_ft;
-+	struct mlx5_obj l2_ft;
-+	struct mlx5_obj ttc_ft;
-+	struct mlx5_obj groups[MLX5_NUM_FG];
-+	u32 num_ttc_rules;
-+	u64 addrs[MLX5_MAX_ADDRS];	/* by entry of l2_ft, 0 if free */
-+	u64 new_addrs[MLX5_MAX_ADDRS];
-+	bool allmulti;
-+	bool promisc;
-+
-+	u64 perm_addr;
-+	u32 max_mtu;
-+	u32 mtu;
-+	bool link_changed;
-+
- 	/* pages_cmd can run while cmd does, see mlx5_cmd_run() */
- 	struct mlx5_cmd cmd;
- 	struct mlx5_cmd pages_cmd;
-diff --git a/tools/testing/selftests/bpf/prog_tests/bpf_nic.c b/tools/testing/selftests/bpf/prog_tests/bpf_nic.c
-index 1e6d6414fbeb..c7618f463395 100644
---- a/tools/testing/selftests/bpf/prog_tests/bpf_nic.c
-+++ b/tools/testing/selftests/bpf/prog_tests/bpf_nic.c
-@@ -91,6 +91,8 @@ void test_bpf_nic(void)
- 
- 	if (test__start_subtest("igb"))
- 		load_driver("bpf_nic_igb.bpf.o");
-+	if (test__start_subtest("mlx5"))
-+		load_driver("bpf_nic_mlx5.bpf.o");
- 
- 	for (i = 0; i < ARRAY_SIZE(refusals); i++)
- 		if (test__start_subtest(refusals[i].map))
-diff --git a/tools/testing/selftests/bpf/progs/bpf_nic_mlx5.c b/tools/testing/selftests/bpf/progs/bpf_nic_mlx5.c
-new file mode 100644
-index 000000000000..743057c675f2
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/bpf_nic_mlx5.c
-@@ -0,0 +1,5 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#if defined(__BPF_FEATURE_ADDR_SPACE_CAST) && \
-+	defined(__BPF_FEATURE_LOAD_ACQ_STORE_REL)
-+#include "bpf_nic/progs/mlx5.bpf.c"
-+#endif
+If a directory digest cache is created while the directory is empty and a
+file is later added (FS_CREATE), list_empty() returns NULL before
+digest_cache_check_reset() runs.  digest_cache_lookup_digest_noretry() turns
+NULL into -ENOENT instead of -EAGAIN, so digest_cache_lookup_digest() exits
+with a miss rather than retrying and rebuilding the directory cache.
+
+Moving digest_cache_check_reset() ahead of list_empty() matches
+digest_cache_htable_lookup().
+
+[Severity: Low]
+Can digest_cache_dir_lookup_digest() also miss a concurrent reset and return
+NULL instead of ERR_PTR(-EAGAIN) when kern_path() fails or
+digest_cache_create() returns NULL?
+
+If default_path is switched (bumping digest_cache_seq_num) and the old
+directory is removed or replaced after the initial reset check, kern_path()
+fails or digest_cache_create() returns NULL.  Both error paths return NULL
+without re-checking digest_cache_check_reset(), so
+digest_cache_lookup_digest() reports a miss instead of retrying on the new
+default_path.
+
+[ ... ]
+
+> @@ -312,6 +319,12 @@ digest_cache_dir_lookup_digest(struct file *file_use=
+r,
+>  			break;
+>  	}
+>  out:
+> +	if (found =3D=3D ERR_PTR(-EAGAIN)) {
+> +		pr_debug("Resetting %s due to dir entry RESET\n",
+> +			 digest_cache->path_str);
+> +		set_bit(RESET, &digest_cache->flags);
+> +	}
+> +
+>  	digest_cache_put(dir_cache);
+>  	path_put(&dir_path);
+>  	return found;
+
+[Severity: Medium]
+Once all directory entries are indexed (cur_added =3D=3D dir_num_entries), =
+can a
+lookup for a newly added digest miss a child cache that was marked RESET?
+
+When a child digest list file is modified through a hardlink outside the
+watched directory (or evicted and modified), only the child file cache gets
+RESET while the parent directory cache does not.  Because
+digest_cache_dir_htable_lookup() only invokes digest_cache_htable_lookup()
+on file caches in dir_slots[key] for the queried digest, looking up a new
+digest in a non-colliding bucket returns NULL (-ENOENT) and never resets
+dir_cache.
+
+[ ... ]
+
+> @@ -389,6 +407,14 @@ digest_cache_dir_lookup_filename(struct file *file_u=
+ser, struct path *dir_path,
+>  	    dir_cache->dir_num_entries)
+>  		digest_cache_prefetch_disable(dir_path, path_str);
+> =20
+> +	if (found && digest_cache_check_reset(found, false)) {
+> +		pr_debug("Resetting %s due to dir entry RESET\n",
+> +			 dir_cache->path_str);
+> +		set_bit(RESET, &dir_cache->flags);
+> +		digest_cache_put(found);
+> +		found =3D NULL;
+> +	}
+> +
+>  	digest_cache_put(dir_cache);
+>  	return found;
+>  }
+
+[Severity: Medium]
+Can calling digest_cache_prefetch_disable() here permanently disable
+prefetching across directory resets?
+
+digest_cache_prefetch_disable() runs before checking
+digest_cache_check_reset(found, false) and without verifying under dig_mutex
+that dir_cache is still the active, un-reset dig_mark->dig_owner.  A thread
+finishing the last entry of a stale dir_cache (or an initially empty
+directory where 0 =3D=3D 0) clears DIG_PREFETCH_ENABLED while leaving
+DIG_PREFETCH_CHECKED set.
+
+In addition, digest_cache_handle_inode_event() only clears
+DIG_PREFETCH_CHECKED on non-child FS_ATTRIB events, not on FS_CREATE,
+FS_DELETE, FS_MOVED_FROM, FS_MOVED_TO, child resets, or
+digest_cache_reset_all().  Subsequent digest_cache_new() calls then skip
+directory-order prefetching, breaking deterministic measurement order.
+
+[ ... ]
+
+> diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
+> index bb5a5186bd2f1..cac578d2b14b8 100644
+> --- a/fs/digest_cache/main.c
+> +++ b/fs/digest_cache/main.c
+> @@ -65,6 +65,8 @@ struct digest_cache_mark *digest_cache_get_mark(struct =
+inode *inode, bool alloc)
+> =20
+>  	fsnotify_init_mark(&dig_mark->mark, digest_cache_group);
+>  	dig_mark->mark.flags |=3D FSNOTIFY_MARK_FLAG_NO_IREF;
+> +	dig_mark->mark.mask =3D S_ISDIR(inode->i_mode) ? DIGEST_CACHE_DIR_MASK :
+> +						       DIGEST_CACHE_FILE_MASK;
+> =20
+>  	ret =3D fsnotify_add_inode_mark(&dig_mark->mark, inode, 0);
+
+[Severity: High]
+Does setting DIGEST_CACHE_FILE_MASK unconditionally here regress the VFS
+open() and write() hot paths for every queried regular file?
+
+digest_cache_begin_query() attaches a persistent mark to each queried reque=
+st
+inode until eviction.  With FS_OPEN and FS_MODIFY set on
+inode->i_fsnotify_mask, every later open() and write() on those files falls
+off the fsnotify fast path into srcu_read_lock(&fsnotify_mark_srcu) (two
+full smp_mb() barriers) and mark dispatch before
+digest_cache_handle_inode_event() discards the event on !dig_owner.
+
+On every write(), send_to_group() in fs/notify/fsnotify.c also
+unconditionally writes mark->ignore_mask =3D 0 because
+FSNOTIFY_MARK_FLAG_IGNORED_SURV_MODIFY is not set, bouncing the shared
+digest_cache_mark cacheline across CPUs under concurrent writers.
+
+Attaching request-inode marks with only the mask they need and upgrading to
+DIGEST_CACHE_FILE_MASK via fsnotify_modify_mark_mask() in
+digest_cache_create() when attaching dig_owner avoids this overhead.
+
+[ ... ]
+
+> @@ -463,7 +466,8 @@ struct digest_cache *digest_cache_create(struct file =
+*file_user,
+>  		goto out_unlock;
+> =20
+>  	if (dig_mark->dig_owner &&
+> -	    test_bit(INVALID_CLEAR, &dig_mark->dig_owner->flags)) {
+> +	    (test_bit(INVALID_CLEAR, &dig_mark->dig_owner->flags) ||
+> +	     digest_cache_check_reset(dig_mark->dig_owner, false))) {
+>  		digest_cache_put(dig_mark->dig_owner);
+>  		WRITE_ONCE(dig_mark->dig_owner, NULL);
+>  	}
+
+[Severity: Medium]
+Can calling digest_cache_put(dig_mark->dig_owner) while holding
+dig_mark->dig_mutex stall fsnotify event delivery and fsnotify_mark_srcu
+grace periods?
+
+When dig_mark->dig_owner is the last reference to a populated reset cache,
+digest_cache_put() synchronously frees all hash table entries and, for
+directory caches, all dir_slots and pinned child caches under dig_mutex.
+Concurrent digest_cache_handle_inode_event() calls acquire dig_mutex while
+holding srcu_read_lock(&fsnotify_mark_srcu), stalling VFS notifications and
+synchronize_srcu(&fsnotify_mark_srcu) callers.
+
+Saving dig_mark->dig_owner to a local variable, clearing it under dig_mutex,
+and calling digest_cache_put() after mutex_unlock() avoids holding dig_mutex
+across teardown.
+
+[Severity: Medium]
+Can a concurrent rename during digest_cache_create() drop FS_MOVE_SELF and
+attach a non-RESET digest cache with a stale path_str?
+
+CPU0                                CPU1
+digest_cache_create()
+  digest_cache_get_path()
+  digest_cache_get_mark()
+  mutex_lock(&dig_mark->dig_mutex)
+  WRITE_ONCE(dig_owner, NULL)
+  digest_cache_alloc_init()
+                                    rename()
+                                      fsnotify_move() -> FS_MOVE_SELF
+                                        digest_cache_handle_inode_event()
+                                          !READ_ONCE(dig_owner) -> return 0
+  WRITE_ONCE(dig_owner, new_cache)  <-- RESET clear, stale path_str
+
+Because digest_cache_get_path() resolves the path before the mark is
+attached and dig_owner is NULL during creation and replacement allocations,
+FS_MOVE_SELF in this window is lost.  The new cache stays non-RESET with the
+pre-rename path_str, so lookups can keep matching a renamed-away digest list
+or reuse a cache parsed with the wrong format under the new filename.
+
+[Severity: Low]
+When digest_cache_check_reset() evicts dig_mark->dig_owner due to a sequence
+number mismatch, does digest_cache_create() immediately rebuild and attach a
+new cache stamped with the caller's stale seq_num?
+
+If digest_cache_seq_num increments after digest_cache_dir_lookup_digest()
+checks reset and before digest_cache_create() acquires dig_mutex,
+digest_cache_create() drops dig_owner for the mismatch and then allocates
+and populates a replacement with the same outdated seq_num.  That cache is
+immediately rejected with -EAGAIN and either rebuilt again on retry or left
+pinned on the old directory inode until eviction.
+
+Checking seq_num against atomic64_read(&digest_cache_seq_num) before
+allocating a replacement avoids the wasted allocation and directory scan.
+
+[ ... ]
+
+> @@ -593,13 +601,16 @@ static void digest_cache_free_mark(struct fsnotify_=
+mark *inode_mark)
+> =20
+>  	dig_mark =3D digest_cache_mark_inode(inode_mark);
+>  	mutex_destroy(&dig_mark->dig_mutex);
+> -	if (dig_mark->dig_owner)
+> +	if (dig_mark->dig_owner) {
+> +		set_bit(RESET, &dig_mark->dig_owner->flags);
+>  		digest_cache_put(dig_mark->dig_owner);
+> +	}
+> =20
+>  	kmem_cache_free(digest_cache_mark_cachep, dig_mark);
+>  }
+> =20
+>  static const struct fsnotify_ops digest_cache_fsnotify_ops =3D {
+> +	.handle_inode_event =3D digest_cache_handle_inode_event,
+>  	.free_mark =3D digest_cache_free_mark,
+>  };
+
+[Severity: Medium]
+Does setting RESET only in .free_mark leave a race window after inode
+eviction or unmount where stale digest hits are still served?
+
+CPU0                                CPU1
+__destroy_inode()
+  fsnotify_destroy_marks()
+    detach mark from inode
+    fsnotify_put_mark()
+      queue reaper_work
+                                    reopen & modify file (no mark)
+                                    digest_cache_htable_lookup()
+                                      RESET =3D=3D 0  <-- serves stale dige=
+st
+fsnotify_mark_destroy_workfn()
+  synchronize_srcu(&fsnotify_mark_srcu)
+  digest_cache_free_mark()
+    set_bit(RESET, ...)
+
+Because FSNOTIFY_MARK_FLAG_NO_IREF allows watched inodes to be evicted while
+dig_owner is still referenced, detaching the mark stops notifications
+immediately while .free_mark is deferred behind FSNOTIFY_REAPER_DELAY and
+synchronize_srcu(&fsnotify_mark_srcu).
+
+Implementing .freeing_mark to synchronously set RESET on
+READ_ONCE(dig_mark->dig_owner) under rcu_read_lock() closes this window.
+
+> diff --git a/fs/digest_cache/reset.c b/fs/digest_cache/reset.c
+> new file mode 100644
+> index 0000000000000..d8e0053aa1746
+> --- /dev/null
+> +++ b/fs/digest_cache/reset.c
+
+[ ... ]
+
+> +	mutex_lock(&dig_mark->dig_mutex);
+> +	if (dig_mark->dig_owner &&
+> +	    !test_and_set_bit(RESET, &dig_mark->dig_owner->flags)) {
+> +		pr_debug("Resetting %.*s, reason: %s\n", (int)file_name_len,
+> +			 file_name_str, digest_cache_event_str(mask, evbuf,
+> +							       sizeof(evbuf)));
+> +	}
+
+[Severity: Medium]
+Does acquiring dig_mark->dig_mutex on FS_DELETE_SELF create a lockdep
+lock-ordering inversion with fs_reclaim?
+
+CPU0                              CPU1
+----                              ----
+lock(&dig_mark->dig_mutex)
+                                  lock(fs_reclaim)
+lock(fs_reclaim)
+                                  lock(&dig_mark->dig_mutex)
+
+ *** DEADLOCK ***
+
+CPU0: digest_cache_create() -> digest_cache_alloc_init() (GFP_KERNEL)
+CPU1: prune_dcache_sb() -> shrink_kill() -> dentry_unlink_inode()
+      -> fsnotify_inoderemove() -> digest_cache_handle_inode_event()
+
+digest_cache_create() and digest_cache_prefetch_is_enabled() hold dig_mutex
+across GFP_KERNEL allocations without memalloc_nofs_save().  If an unlinked
+watched directory is still pinned by a hashed negative child dentry when
+rmdir() runs, prune_dcache_sb() later evicts that child and shrink_kill()
+kills the parent directory, delivering FS_DELETE_SELF under fs_reclaim and
+triggering a lockdep splat under CONFIG_PROVE_LOCKING.
+
+[Severity: High]
+Does acquiring dig_mark->dig_mutex in digest_cache_handle_inode_event()
+invert lock ordering with inode->i_rwsem via
+digest_cache_prefetch_is_enabled()?
+
+CPU0                              CPU1
+----                              ----
+lock(&dig_mark->dig_mutex)
+                                  lock(&inode->i_rwsem)
+lock(&lower_inode->i_rwsem)
+                                  lock(&dig_mark->dig_mutex)
+
+ *** DEADLOCK ***
+
+CPU0: digest_cache_prefetch_is_enabled() -> __vfs_getxattr()
+      -> ecryptfs_getxattr_lower()
+CPU1: vfs_setxattr() -> fsnotify_xattr()
+      -> digest_cache_handle_inode_event()
+
+VFS paths such as vfs_setxattr() hold inode->i_rwsem while invoking fsnotify
+hooks.  In the reverse direction, digest_cache_prefetch_is_enabled() holds
+dig_mutex across __vfs_getxattr(), which locks lower_inode->i_rwsem on
+eCryptfs and performs a synchronous userspace upcall on FUSE (deadlocking if
+the FUSE daemon triggers a watched fsnotify event or lookup on the
+directory).
+
+Calling __vfs_getxattr() outside dig_mutex avoids this inversion.
+
+[Severity: Medium]
+Does setting RESET without detaching dig_mark->dig_owner leave stale digest
+caches pinned in memory and block future queries on former digest list
+inodes?
+
+Neither digest_cache_handle_inode_event() nor digest_cache_reset_all()
+clears dig_mark->dig_owner, so a digest list or directory moved out of
+default_path or orphaned by a default_path change keeps its hash tables and
+pinned child caches allocated until inode eviction (never on tmpfs/ramfs
+while linked).
+
+Furthermore, digest_cache_begin_query() rejects queries whenever
+dig_mark_user->dig_owner is non-NULL, so a former digest list inode cannot
+be queried by digest_cache_lookup_digest() until eviction.  Detaching
+dig_owner under dig_mutex when INIT_IN_PROGRESS is clear and calling
+digest_cache_put() after unlocking avoids both issues.
+
+[ ... ]
+
+> +	seq_num =3D atomic64_read(&digest_cache_seq_num);
+
+[Severity: Low]
+Can reading digest_cache_seq_num locklessly on every lookup cause false
+sharing with digest_cache_change_sem?
+
+In fs/digest_cache/main.c, digest_cache_seq_num is declared immediately
+before DECLARE_RWSEM(digest_cache_change_sem) in .bss without __read_mostly
+or cacheline alignment, so on non-debug SMP builds both share a 64-byte
+cacheline.  Concurrent slow-path digest_cache_new() calls modify
+digest_cache_change_sem on down_read()/up_read(), bouncing that cacheline
+across CPUs running fast-path digest_cache_check_reset() lookups.
+
+Annotating digest_cache_seq_num with __read_mostly avoids this false sharin=
+g.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
+39-1-roberto.sassu@huaweicloud.com?part=3D16
