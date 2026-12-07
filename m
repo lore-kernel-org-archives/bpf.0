@@ -1,49 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677181;
-	b=VWjxBA0tIYX45cNqon2hMLLp9EWTF0+jdLDcJX6osutj3rBrOpAlS/Gm07ZOcvAE32Rd
-	 1QQKpsXi+5+V0sSFOscnEEj0qUgBDeTI2f2Y8Ab24FWXHZT8s98WDe4C64sPGCPpqlSqN
-	 nst0MYZefp8ORzM1dudvkFo0btUWxv1tj60Rmt559mxz/btpxX/IimNOk53Cf6+9ZC6d4
-	 G7xF0US0hpcH2TtkCG04veLerauXd9SUgCAA/lrUJ6PjcUGsRK1rWFY60clJZQjaN7+WJ
-	 GvzQ3XJ/u84+b0mjJeTyyB+Kqw0Ug538frvSNT9+n+5peJo9xArvQpEXBegicb6H1Bg==
+	t=1796677186;
+	b=sCgFTjZEB77pfVvG23lmZxU+BemLiM4zsQVhTkvdclyj3v2DhRlwRla7hP7bKttkS3bp
+	 bvDDGUIY0VOCyzTIkd+UGfTnQXJtMpQi7Noh/koBhZ3Zi+D19UvXwyY2GNHisi3rAvEyg
+	 e6Ympgn/2039kSnP4T4bdrRX5HAJbFIKdsj2Y6Hm4iE4nX78TJIey+lyM7IhSISseaS3D
+	 B03X461+OOHpmtUJ4tAywXt3hoMpSoE/T4SqXL//AhTFF1H+nXjGc5Nq23bI4JJceQJNw
+	 iIiuEdwzUwGeXWDriZ0gpzTdNxKB8Syn9Hcl+PtECmIgt0RrNANcSxffu+PxQkFZRxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677181;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=KM+MwALKu07SXh36troP57i2FziZond5PxN/gCFTzkk=;
-	b=YMdHpKwOxDeoWF/pc0n71MNtXv6DF0yOrOSnxc02aYz1h3VyKUKLyMFKYNurBsvec3ny
-	 RSiMIa14tEZ/LLnOth29nF8kyib9b43kD/HPbEUY6KQDq/vMkLWYYIbFML9DWTARTf0HX
-	 Ico7qgVi+M5xJodWSzhPKbwn0u2wTuowPycVUHOFXfmKxcXJwJmqOKtW2CgoR4KT+gOph
-	 EKXv3n2Zz1Vu7kNQX199bNLszqmcRlCoFwCwTotD/q7y72N66+DuEvnF5NQK4dvnKaUN8
-	 Q7PHPPgx+PdOLIoLZuMzuIPqO5S7aELtJ7vXfJLXQehlLdNivl+IvavTxKeh+tL/OWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677186;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QGcnDTr2kjMNZ6lQ7792o2b1mO9ql4a+XmjNYauISAo=;
+	b=kio5WIidGus0rdojQqe7Op9YQjRfG6SUmvARKS7b8n5QAZgNuqkAA0Ii4B5qFmlUlKss
+	 criUGAaflm7fmMOVNak5QfbRO027a52whAYW64nEeJR74+1wfw1OFlpdPDFfk/XA9mTHN
+	 Jk55sYa2qy96NrTELT3mTxVQCQmnfnhk9s8/WVz6VI3jztunxcUackGnUwfbpigjIULkZ
+	 8hJ7tNvrh/Cyy41a7mMwSVnu7eqG8+78g5Fae+eW7yqIFwhPJ5iHVmubOzoTg7OBM1DqJ
+	 /IYE7diPKul/pHmLNQADgGJH0V5vkTNk9MdjTPGz8NUUQYO82vu9yFkux5RZpzyGEAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ev2pdbhd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cz2Gh61x;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75284606A32F;
-	Mon,  7 Dec 2026 20:59:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2ACC606A334
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 20:59:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2ACC606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ev2pdbhd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E3B81F00A04;
-	Mon,  7 Dec 2026 20:59:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677181;
-	bh=KM+MwALKu07SXh36troP57i2FziZond5PxN/gCFTzkk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Ev2pdbhdM/YYLJZM/TrRBBuzWz/l/gcaWASC6s4OFf3S3mpovMmdMdWfn2Yu7YJqY
-	 eV+HP1kJ7i9VFJpl6dj1nT5WvaYK3p6ar5Apq1DvClxq57pnGN6/ux0CJNVOP8EzPP
-	 CLkyMRm5g/r2Yjfh/yweWainu3gJ4EXtx+qh9eLPrgEvUmPTdoUG2Q/2Q5Xoi/LM7y
-	 HLAxgev9TwXsaJxVIhKH8lLmfy9j+AbkxZUF5cgP420RJjiEYlTxdm//y64VVJxOc1
-	 v55EGmw+su6fNE9vXE2DFQcrnhDwj2F7lQTHjTyTT9ejvSn++h7KYAKrz9oPl38tn5
-	 E6JUdD0OoR3jA==
-From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 07 Dec 2026 21:57:26 +0100
-Subject: [PATCH RFC v2 21/21] selftests/exec: test when a vfork() parent is
- woken up
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cz2Gh61x
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b439e37813so2561937a91.3
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 12:59:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796677185; x=1797281985; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QGcnDTr2kjMNZ6lQ7792o2b1mO9ql4a+XmjNYauISAo=;
+        b=cz2Gh61xKsZGe88eCRFXllo33RplBLgew5V4hGrei2Nrya4o6soXARNc/vNYeMHzs3
+         0Wf7jekhDIbLrXrIZ5RVsgqdtIMSsqXrvdVrJsYCONCj2ak0tXSkLvSX0P4ZjxOBFf9N
+         H6cERbY71XgzXbcZmqqNlfS2i3AejUJ5HsldJKghl/q5rbFA7uFAPmrTx5cNSQo3Ybw+
+         iaf/BzTBPqTOKxguwNfaDnfOR7idCUDAsdk47I/lss6DcZfztJSnurPCeJvJotSoJLpY
+         P0FVliEguXUKwiIdyVkpL0WUVQg7uYEw90Hk3Cti2xmsE5+5/hu9feA/FPzOAKXYc+L+
+         cJVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796677185; x=1797281985;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QGcnDTr2kjMNZ6lQ7792o2b1mO9ql4a+XmjNYauISAo=;
+        b=zBN4aeAcn2AFG7sBro6NVVKJ1xT4ZQqXSxK8Anb79vfiKQAcFkaqxo9kGHiYiZXxFh
+         /UvI2c1hnLBDBo4q9uzJC1bZlKqVGBVKG9OBWEyzop/gfT5LFhAhDdE9dPr8tVp6jNED
+         OC7HjgM6kTW9OLekN5Y01dcGolpiot9aoeWt1MWDmbMOk2uEldBGv00JUEKKFn8xFIZc
+         FVmGvHdj5Yw3yT1kOGBz4pff45KUJfPWzFOcA4TL87IPMisjZgzdMlTmLB1tUbtxDqAv
+         eoCEiCXOX6+hJFuUlLa8Im/yAv3KU5N6tXvvhgmC09ae+Ubemq8NrfwD/Ry9TZO3Ain2
+         RKzw==
+X-Gm-Message-State: AB4q+uFx3ZgnWui7Vg075851KOzn05lZd78caneieGE53+mg/QkgRER3
+	uBMalrdCR4tRl6jrNmulG4vT9Dzm5NAf0vGuxai+QqCoS98QVxsOhUy2VYO2Ng==
+X-Gm-Gg: AZFdTZdeXbYGfsT7g9ESvIPiEqWBVgKjDwGPBjyMBrV1M0KINwA+Yl+fTeNAn/Yoy6u
+	0TgBlpJ36mG40ouw9yHgKeFZGvpHmxfxbapYRoK7yvku7sOnidkZ5t9vPhbeuaouKgxwmzZ7nmN
+	dEr0w45SSHruHM1MAAW8xsXckGkOmDrrEoGe4fKqk3SbZPFKbb/8zAMSK5OrAX6D9ugmvcbRuUq
+	Eb+Xevgq8SgcYHkTL97JkcwdzI1DskuVedIWn7RKcLQRbV6krI5kIwgjdxCZBmEh1QxSaR+ic/H
+	3is/NZBuxySpsBqq5mfC6kowd5xvNOLog2S214QPY9PGF2jgYsG9UqvjAHp9mkOnhdGhqwivsC7
+	r7yHJb+GUHe+EXcMmmuy+J9GZgH/QAIZzLF6PWT3jxmLz94wiTHi2lBz3ZMqynxoqBOkiNfKi/r
+	k8x+9JYM6Un/U9NUAAislMxbgleOMy8VuFNI6WKuzXAzCsZ1z6QCEcRiarNoBizK5VteDmGaXh0
+	jy62+L3nrahr8ghGonT0z56I1TxNjx/BwkEYgNRrhjwuIHWhQVcPri5mHNE6AleaGPY/rzU8krg
+	p28X9LuD8R6oT/E37Crdg1XQNDCVaIdRW5HYy3i3zFxqJyD2TSNOWXYMZME6lXm+SerUpwJlQ8z
+	emxux+p1rHEyKkBuMWHZpGt6CoXlKnqmzRQ9cIIaZAhSDgTeXb/1rV0UL/3jV7xNeq1Rfqt5tJg
+	==
+X-Received: by 2002:a17:90b:3c06:b0:3a4:ba6e:65c9 with SMTP id 98e67ed59e1d1-3b5e066b1femr8845224a91.59.1796677185034;
+        Mon, 07 Dec 2026 12:59:45 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.252])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd047b1sm845205a91.2.2026.12.07.12.59.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 12:59:44 -0800 (PST)
+From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+To: bpf@vger.kernel.org
+Cc: netdev@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev,
+	torvalds@linux-foundation.org,
+	gregkh@linuxfoundation.org,
+	kuba@kernel.org,
+	bhelgaas@google.com,
+	robin.murphy@arm.com,
+	saeedm@nvidia.com,
+	leonro@nvidia.com,
+	tariqt@nvidia.com,
+	mbloch@nvidia.com
+Subject: [PATCH bpf-next 05/12] net: bpf_nic: Register the struct_ops
+Date: Mon,  7 Dec 2026 20:58:51 +0000
+Message-ID: <20261207205900.4033348-6-alexei.starovoitov@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -53,459 +108,388 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-work-exec-update_lock-v2-21-74de97910ece@kernel.org>
-References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
-In-Reply-To: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: Jann Horn <jannh@google.com>, 
- Linus Torvalds <torvalds@linux-foundation.org>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
- selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
- linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
- David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12229; i=brauner@kernel.org;
- h=from:subject:message-id; bh=hKHNfpn2geDLf4ROJ3OZAKv4I5DzT+NQbSyIKs+6leA=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFx3dGt8SqrnjHYOXntmvznt5cK6RIjWlVsMA3
- BMB06eT7OmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxcd3QAKCRCOsFbVPuyx
- Lf0bEACheAyisGDdm0rQ9RXRPVuq89vBRPgZWiDxMqpq6xX3Ug8MTj2UdM9oCGC2Y9RQ3bZoc60
- FL+KoyRhNBrhiHlcxVP2CA883lI+dv6XM48UpAZng/fRqsPn16h/TszwXeDmkwXG3PLTNQY67Xp
- mG7hWn51pIoqlG4ma1xrEwFjf0CgFcEOtZ+1HLB3L+JitF9m76JsismQZ1YuyAaFr8GiQ2CV1mR
- xX+7jrYNlex76oBtE1KSpDk9so7aqtd6l/pxc4AkdfmxO+BO0n1wNtGiP2ASY8DIdKGTqgUuS68
- kWHl2dVadYChQlDBY2s8ZEFjkT3gebWXtaoEsV6XLAeqTGe3e/l03BeTnEp25dLzpyt5C2XdjAe
- iMRFmLi98cjunh2BIJ6nNEIEFJU6Dgd7cObHewMg8hAq7QNUm6E4gFdUmwnEf6Brep154Gb5fvi
- pf+8K0Gk3U6Lh9QCVicqS+TcAlnB6qQA+qmk7/Gs/82YrNJlkJoqwmHTpQFGZhDGXBmfuPlhwC9
- +lEkNgFy4MbO06GL5yMfN2VpH1fCMDZjSqkd16JVFNSW9Fd+zHGW6ItHqvvgDDtszBKU1FBYI/G
- SJHhVgOXqjXozcrd5EomODCoHzdza0KNqyuBmnDUj3wBm26wloQ0LlQ92c6+N/JTtF8iBXJoJ3N
- +6u8IhLxHTQv5dA==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
 
-Test that a task which called vfork() only runs again once the child has
-left the mm:
+From: Alexei Starovoitov <ast@kernel.org>
 
-- when the child execs
+Register the struct_ops. A bpf_link now controls a driver:
 
-- when the child is killed in the middle of the exec
+  bpf_link         kernel
+  --------         ------
+  create           starts the driver on the PCI function that it names
+  update           replaces the driver and keeps the netdev. If the new one
+                   does not start, the old one runs again.
+  destroy          stops the driver and removes the netdev
 
-- when the child exits
+Attaching takes CAP_SYS_RAWIO.
 
-A parent that is woken up too early only has a few instructions to catch
-the child on the mm. So the parent runs in a realtime scheduling class
-on the cpu of the child and preempts it as soon as it's woken up. That
-takes a kernel with preemption. The tests are skipped without it and
-without the right to use a realtime class.
+A bad access to the arena or an endless loop cancels the op. Make that an
+error like any other: the op returns -ECANCELED, the kernel resets the
+card and starts the driver again.
 
-To kill the child between the release of the old mm and the switch to
-the new one it has to wait for exec_update_lock there. So there are more
-readers of its /proc/<pid>/stat than the cpu they share can run and some
-of them are preempted with the lock held.
+Add the kfuncs for registers, barriers and sleeping. Register accesses are
+checked against the size of BAR 0.
 
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 ---
- tools/testing/selftests/exec/.gitignore |   1 +
- tools/testing/selftests/exec/Makefile   |   1 +
- tools/testing/selftests/exec/vfork-mm.c | 363 ++++++++++++++++++++++++++++++++
- 3 files changed, 365 insertions(+)
+ Documentation/networking/bpf_nic.rst |   1 +
+ drivers/net/bpf_nic/Makefile         |   1 +
+ drivers/net/bpf_nic/struct_ops.c     | 331 +++++++++++++++++++++++++++
+ 3 files changed, 333 insertions(+)
+ create mode 100644 drivers/net/bpf_nic/struct_ops.c
 
-diff --git a/tools/testing/selftests/exec/.gitignore b/tools/testing/selftests/exec/.gitignore
-index b27f4db42f87..24f8f80543df 100644
---- a/tools/testing/selftests/exec/.gitignore
-+++ b/tools/testing/selftests/exec/.gitignore
-@@ -18,6 +18,7 @@ null-argv
- /set-exec
- /unshare-sighand
- /update-lock-fault
-+/vfork-mm
- xxxxxxxx*
- pipe
- S_I*.test
-diff --git a/tools/testing/selftests/exec/Makefile b/tools/testing/selftests/exec/Makefile
-index 70f090a5f764..7d61203d6547 100644
---- a/tools/testing/selftests/exec/Makefile
-+++ b/tools/testing/selftests/exec/Makefile
-@@ -22,6 +22,7 @@ TEST_GEN_PROGS += null-argv
- TEST_GEN_PROGS += check-exec
- TEST_GEN_PROGS += update-lock-fault
- TEST_GEN_PROGS += unshare-sighand
-+TEST_GEN_PROGS += vfork-mm
- 
- # binfmt_misc must not be reachable as an exec source or as a stacking layer,
- # or an 'F' entry can pin the instance that owns it. Unprivileged, no bpf.
-diff --git a/tools/testing/selftests/exec/vfork-mm.c b/tools/testing/selftests/exec/vfork-mm.c
+diff --git a/Documentation/networking/bpf_nic.rst b/Documentation/networking/bpf_nic.rst
+index 076d442767bc..5c3f8f384e94 100644
+--- a/Documentation/networking/bpf_nic.rst
++++ b/Documentation/networking/bpf_nic.rst
+@@ -237,3 +237,4 @@ Reference
+ .. kernel-doc:: drivers/net/bpf_nic/dma.c
+ .. kernel-doc:: drivers/net/bpf_nic/netdev.c
+ .. kernel-doc:: drivers/net/bpf_nic/txrx.c
++.. kernel-doc:: drivers/net/bpf_nic/struct_ops.c
+diff --git a/drivers/net/bpf_nic/Makefile b/drivers/net/bpf_nic/Makefile
+index a8bd90611339..e8f4d2640bce 100644
+--- a/drivers/net/bpf_nic/Makefile
++++ b/drivers/net/bpf_nic/Makefile
+@@ -3,3 +3,4 @@ obj-$(CONFIG_BPF_NIC) += bpf_nic.o
+ bpf_nic-y := dma.o
+ bpf_nic-y += netdev.o txrx.o
+ bpf_nic-y += pci.o
++bpf_nic-y += struct_ops.o
+diff --git a/drivers/net/bpf_nic/struct_ops.c b/drivers/net/bpf_nic/struct_ops.c
 new file mode 100644
-index 000000000000..43cdae8e1e7b
+index 000000000000..c8cbe91b5f9e
 --- /dev/null
-+++ b/tools/testing/selftests/exec/vfork-mm.c
-@@ -0,0 +1,363 @@
++++ b/drivers/net/bpf_nic/struct_ops.c
+@@ -0,0 +1,331 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Test that a task which called vfork() only runs again once the child has
-+ * left the mm, i.e. once it has switched to its new mm in exec or has dropped
-+ * the mm in exit, also when it is killed in the middle of an exec.
-+ *
-+ * The first field of /proc/<pid>/statm is the size of the mm a task is on.
-+ * The parent has a mapping that is larger than anything the child ends up
-+ * with: an exec'd image of this program is a lot smaller and a task that has
-+ * dropped its mm shows 0.
-+ *
-+ * A parent that is woken up too early only has a few instructions to look
-+ * before the child is gone. So it runs in a realtime scheduling class and the
-+ * child, which is on the same cpu, doesn't. On a kernel with preemption the
-+ * parent runs as soon as it's woken up and the child doesn't get any further
-+ * meanwhile. Without preemption the child gets too far for the parent to see
-+ * anything so the tests are skipped there.
++ * The struct_ops: attach, update and detach a driver. Also the kfuncs for
++ * registers, barriers and sleep.
 + */
-+#define _GNU_SOURCE
-+#include <fcntl.h>
-+#include <linux/futex.h>
-+#include <sched.h>
-+#include <signal.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/prctl.h>
-+#include <sys/syscall.h>
-+#include <sys/utsname.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
++#include <linux/bpf_verifier.h>
++#include <linux/btf_ids.h>
++#include <linux/delay.h>
 +
-+#include "kselftest_harness.h"
++#include "nic.h"
 +
-+/* 32 bit architectures that only have the time64 system calls. */
-+#if !defined(SYS_futex) && defined(SYS_futex_time64)
-+#define SYS_futex SYS_futex_time64
-+#endif
-+
-+/* Makes the exec'd image wait to be killed. */
-+#define EXECED_ARG	"execed"
-+
-+/* Exit status of a child that never made it into the exec'd image. */
-+#define EXIT_NO_EXEC	127
-+
-+/* How often the parent looks at a child. */
-+#define ROUNDS		16
-+
-+/* What only the mm of the parent has. */
-+#define MAPPING_SIZE	(1UL << 30)
-+
-+/* How many readers of /proc/<pid>/stat share one cpu. */
-+#define READERS		8
-+
-+/* Size in pages of the mm @pid is on, 0 if it has none. */
-+static long mm_size(pid_t pid)
++static bool bpf_nic_reg_ok(struct bpf_nic *nic, u32 offset, u32 size)
 +{
-+	char path[64], buf[128];
-+	ssize_t len;
-+	int fd;
-+
-+	snprintf(path, sizeof(path), "/proc/%d/statm", pid);
-+	fd = open(path, O_RDONLY | O_CLOEXEC);
-+	if (fd < 0)
-+		return -1;
-+	len = read(fd, buf, sizeof(buf) - 1);
-+	close(fd);
-+	if (len <= 0)
-+		return -1;
-+	buf[len] = '\0';
-+	return strtol(buf, NULL, 10);
++	return IS_ALIGNED(offset, size) &&
++	       offset < pci_resource_len(nic->pdev, 0) &&
++	       !pci_channel_offline(nic->pdev);
 +}
 +
-+/* A kernel that preempts kernel code says so in its version string. */
-+static bool kernel_preempts(void)
-+{
-+	struct utsname u;
++__bpf_kfunc_start_defs();
 +
-+	return !uname(&u) && strstr(u.version, "PREEMPT");
++/**
++ * bpf_nic_read32 - read a register
++ * @nic: the device
++ * @offset: in BAR 0
++ *
++ * A hung device is slow to answer, so only ops that sleep can read.
++ *
++ * Return: the value. All ones if @offset is bad or the op is out of time.
++ */
++__bpf_kfunc u32 bpf_nic_read32(struct bpf_nic *nic, u32 offset)
++{
++	if (!bpf_nic_reg_ok(nic, offset, sizeof(u32)) ||
++	    time_is_before_jiffies(nic->deadline))
++		return U32_MAX;
++
++	cond_resched();
++	return readl(nic->regs + offset);
 +}
 +
-+/* The child only gets to call exec and _exit(). */
-+static pid_t vfork_exec(void)
++/**
++ * bpf_nic_write32 - write a register, after all earlier stores to the arena
++ * @nic: the device
++ * @offset: in BAR 0. Nothing is written if it is bad.
++ * @val: the value
++ */
++__bpf_kfunc void bpf_nic_write32(struct bpf_nic *nic, u32 offset, u32 val)
 +{
-+	pid_t pid = vfork();
-+
-+	if (pid == 0) {
-+		execl("/proc/self/exe", "vfork-mm", EXECED_ARG, (char *)NULL);
-+		_exit(EXIT_NO_EXEC);
-+	}
-+	return pid;
++	if (bpf_nic_reg_ok(nic, offset, sizeof(val)))
++		writel(val, nic->regs + offset);
 +}
++
++/**
++ * bpf_nic_write64 - like bpf_nic_write32(), for a register of 64 bits
++ * @nic: the device
++ * @offset: in BAR 0
++ * @val: the value
++ */
++__bpf_kfunc void bpf_nic_write64(struct bpf_nic *nic, u32 offset, u64 val)
++{
++	if (bpf_nic_reg_ok(nic, offset, sizeof(val)))
++		writeq(val, nic->regs + offset);
++}
++
++/**
++ * bpf_nic_dma_rmb - dma_rmb()
++ */
++__bpf_kfunc void bpf_nic_dma_rmb(void)
++{
++	dma_rmb();
++}
++
++/**
++ * bpf_nic_dma_wmb - dma_wmb()
++ */
++__bpf_kfunc void bpf_nic_dma_wmb(void)
++{
++	dma_wmb();
++}
++
++/**
++ * bpf_nic_sleep - wait for the device
++ * @nic: the device
++ * @usecs: how long, a second at most
++ *
++ * An op that is out of time does not sleep. If it goes on waiting, it spins
++ * and is cancelled like any other endless loop.
++ *
++ * Return: 0, or -ETIME if the op is out of time.
++ */
++__bpf_kfunc int bpf_nic_sleep(struct bpf_nic *nic, u32 usecs)
++{
++	if (time_is_before_jiffies(nic->deadline))
++		return -ETIME;
++
++	fsleep(min(usecs, USEC_PER_SEC));
++	cond_resched();
++	return 0;
++}
++
++__bpf_kfunc_end_defs();
 +
 +/*
-+ * Same, but the child tells whoever reads from @tell who it is and waits to
-+ * be told on @go. The kernel clears *@tid when the child releases the mm.
++ * Any struct_ops program can call the barriers. The other kfuncs need a first
++ * argument that only the ops of bpf_nic get.
 + */
-+static pid_t vfork_exec_tid(int tell, int go, int *tid)
-+{
-+	pid_t pid = vfork();
++BTF_KFUNCS_START(bpf_nic_kfuncs)
++BTF_ID_FLAGS(func, bpf_nic_read32, KF_SLEEPABLE)
++BTF_ID_FLAGS(func, bpf_nic_write32)
++BTF_ID_FLAGS(func, bpf_nic_write64)
++BTF_ID_FLAGS(func, bpf_nic_dma_rmb)
++BTF_ID_FLAGS(func, bpf_nic_dma_wmb)
++BTF_ID_FLAGS(func, bpf_nic_sleep, KF_SLEEPABLE)
++BTF_ID_FLAGS(func, bpf_nic_dma_map, KF_SLEEPABLE | KF_IMPLICIT_ARGS)
++BTF_ID_FLAGS(func, bpf_nic_set_info, KF_SLEEPABLE)
++BTF_ID_FLAGS(func, bpf_nic_set_link, KF_SLEEPABLE)
++BTF_ID_FLAGS(func, bpf_nic_rx_missed)
++BTF_ID_FLAGS(func, bpf_nic_tx_copy, KF_IMPLICIT_ARGS)
++BTF_ID_FLAGS(func, bpf_nic_tx_done)
++BTF_ID_FLAGS(func, bpf_nic_rx)
++BTF_ID_FLAGS(func, bpf_nic_rx_busy)
++BTF_KFUNCS_END(bpf_nic_kfuncs)
 +
-+	if (pid == 0) {
-+		pid_t self = getpid();
-+		char c;
-+
-+		*tid = self;
-+		syscall(SYS_set_tid_address, tid);
-+		if (write(tell, &self, sizeof(self)) == sizeof(self) &&
-+		    read(go, &c, 1) == 1)
-+			execl("/proc/self/exe", "vfork-mm", EXECED_ARG,
-+			      (char *)NULL);
-+		_exit(EXIT_NO_EXEC);
-+	}
-+	return pid;
-+}
-+
-+static pid_t vfork_exit(void)
-+{
-+	pid_t pid = vfork();
-+
-+	if (pid == 0)
-+		_exit(EXIT_SUCCESS);
-+	return pid;
-+}
-+
-+FIXTURE(vfork_mm)
-+{
-+	char *map;
-+	long pages;
-+	/* The clear_child_tid word of a child, shared with the helper. */
-+	int *tid;
-+	/* The cpu the parent and its children are on. */
-+	int cpu;
-+	/* The cpus the test was started on. */
-+	cpu_set_t allowed;
++static const struct btf_kfunc_id_set bpf_nic_kfunc_set = {
++	.owner	= THIS_MODULE,
++	.set	= &bpf_nic_kfuncs,
 +};
 +
-+FIXTURE_SETUP(vfork_mm)
++/* Find the device among those that are bound to bpf_nic, and lock it */
++static struct device *bpf_nic_get_device(const struct bpf_nic_ops *ops)
 +{
-+	struct sched_param param = { .sched_priority = 1 };
-+	cpu_set_t cpus;
-+	long size;
++	struct device_driver *drv = &bpf_nic_pci_driver.driver;
++	struct device *dev;
 +
-+	if (!kernel_preempts())
-+		SKIP(return, "Needs a kernel with preemption");
++	dev = driver_find_device_by_name(drv, ops->device);
++	if (!dev)
++		return NULL;
 +
-+	self->pages = MAPPING_SIZE / sysconf(_SC_PAGESIZE);
-+	self->map = mmap(NULL, MAPPING_SIZE, PROT_NONE,
-+			 MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
-+	if (self->map == MAP_FAILED)
-+		SKIP(return, "Can't map %lu bytes", MAPPING_SIZE);
-+	size = mm_size(getpid());
-+	if (size < 0)
-+		SKIP(return, "Can't read /proc/self/statm");
-+	ASSERT_GE(size, self->pages);
-+
-+	self->tid = mmap(NULL, sizeof(*self->tid), PROT_READ | PROT_WRITE,
-+			 MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(self->tid, MAP_FAILED);
-+
-+	/* Too many cpus for the mask: the helper takes any cpu it can get. */
-+	if (sched_getaffinity(0, sizeof(self->allowed), &self->allowed))
-+		memset(&self->allowed, 0xff, sizeof(self->allowed));
-+
-+	/* The policy isn't inherited, the cpu is. */
-+	self->cpu = sched_getcpu();
-+	CPU_ZERO(&cpus);
-+	CPU_SET(self->cpu, &cpus);
-+	if (sched_setaffinity(0, sizeof(cpus), &cpus) ||
-+	    sched_setscheduler(0, SCHED_FIFO | SCHED_RESET_ON_FORK, &param))
-+		SKIP(return, "Can't make the parent preempt the child");
++	device_lock(dev);
++	if (dev->driver == drv)
++		return dev;
++	device_unlock(dev);
++	put_device(dev);
++	return NULL;
 +}
 +
-+FIXTURE_TEARDOWN(vfork_mm)
++static void bpf_nic_put_device(struct device *dev)
 +{
-+	munmap(self->map, MAPPING_SIZE);
-+	munmap(self->tid, sizeof(*self->tid));
++	device_unlock(dev);
++	put_device(dev);
 +}
 +
-+TEST_F(vfork_mm, exec)
++static int bpf_nic_reg(void *kdata, struct bpf_link *link)
 +{
-+	int status;
-+	pid_t pid;
-+	long size;
-+	int i;
++	struct device *dev = bpf_nic_get_device(kdata);
++	int err = -EBUSY;
 +
-+	for (i = 0; i < ROUNDS; i++) {
-+		pid = vfork_exec();
-+		/* Look before anything else. */
-+		size = mm_size(pid);
-+		ASSERT_GT(pid, 0);
-+		kill(pid, SIGKILL);
-+		ASSERT_EQ(waitpid(pid, &status, 0), pid);
-+		/* It didn't exit on its own so the exec didn't fail. */
-+		ASSERT_TRUE(WIFSIGNALED(status));
-+		ASSERT_GE(size, 0);
-+		ASSERT_LT(size, self->pages) {
-+			TH_LOG("round %d: vfork() returned with the child still on the mm", i);
++	if (!dev)
++		return -ENODEV;
++
++	if (!dev_get_drvdata(dev))
++		err = bpf_nic_attach(to_pci_dev(dev), kdata, link);
++	bpf_nic_put_device(dev);
++	return err;
++}
++
++static int bpf_nic_update(void *kdata, void *old_kdata, struct bpf_link *link)
++{
++	struct device *dev = bpf_nic_get_device(kdata);
++	struct bpf_nic *nic;
++	int err = -ENODEV;
++
++	if (!dev)
++		return err;
++
++	nic = dev_get_drvdata(dev);
++	if (nic && nic->link == link) {
++		err = bpf_nic_replace(nic, kdata);
++		if (err) {
++			/*
++			 * Go back to the old driver. bpf_nic_work() starts it,
++			 * since update_mutex is held here.
++			 */
++			bpf_nic_halt(nic);
++			nic->ops = old_kdata;
 +		}
 +	}
++	bpf_nic_put_device(dev);
++	return err;
 +}
 +
-+/* Take exec_update_lock of @pid for reading until it's gone. */
-+static void stat_reader(pid_t pid, int ready)
++static void bpf_nic_unreg(void *kdata, struct bpf_link *link)
 +{
-+	char path[64], buf[1024];
-+	int fd;
++	struct device *dev = bpf_nic_get_device(kdata);
++	struct bpf_nic *nic;
 +
-+	snprintf(path, sizeof(path), "/proc/%d/stat", pid);
-+	fd = open(path, O_RDONLY | O_CLOEXEC);
-+	if (fd < 0 || pread(fd, buf, sizeof(buf), 0) <= 0 ||
-+	    write(ready, "", 1) != 1)
-+		_exit(EXIT_FAILURE);
-+	while (pread(fd, buf, sizeof(buf), 0) > 0)
-+		;
-+	_exit(EXIT_SUCCESS);
++	/* The link outlives an unbind of the device */
++	if (!dev)
++		return;
++
++	nic = dev_get_drvdata(dev);
++	if (nic && nic->link == link && nic->ops == kdata)
++		bpf_nic_detach(nic);
++	bpf_nic_put_device(dev);
++}
++
++static int bpf_nic_validate(void *kdata)
++{
++	const struct bpf_nic_ops *ops = kdata;
++
++	if (!capable(CAP_SYS_RAWIO))
++		return -EPERM;
++	if (!ops->probe || !ops->remove || !ops->open || !ops->close ||
++	    !ops->configure || !ops->service || !ops->xmit || !ops->tx_flush ||
++	    !ops->poll || !ops->irq_enable)
++		return -EINVAL;
++	return 0;
++}
++
++static int bpf_nic_init_member(const struct btf_type *t,
++			       const struct btf_member *member,
++			       void *kdata, const void *udata)
++{
++	u32 offset = __btf_member_bit_offset(t, member) / 8;
++	const struct bpf_nic_ops *uops = udata;
++	struct bpf_nic_ops *ops = kdata;
++
++	if (offset != offsetof(struct bpf_nic_ops, device))
++		return 0;
++	return strscpy(ops->device, uops->device) > 0 ? 1 : -EINVAL;
++}
++
++static int bpf_nic_check_member(const struct btf_type *t,
++				const struct btf_member *member,
++				const struct bpf_prog *prog)
++{
++	u32 offset = __btf_member_bit_offset(t, member) / 8;
++
++	if (prog->sleepable && offset >= offsetof(struct bpf_nic_ops, xmit))
++		return -EINVAL;
++	return 0;
 +}
 +
 +/*
-+ * Kill whoever shows up on @tell right when it has released its mm in exec.
-+ * It only stops there if it has to wait for exec_update_lock. So there are
-+ * more readers of its /proc/<pid>/stat than the one cpu they share can run:
-+ * most of them are preempted at any time, some of them with the lock held.
++ * A bad access to the arena or an endless loop cancels the op. The op then
++ * returns this error, and the kernel resets the device.
 + */
-+static void killer(FIXTURE_DATA(vfork_mm) *self, pid_t parent, int tell,
-+		   int go)
++static int bpf_nic_cancelled_retval(const struct bpf_prog *prog)
 +{
-+	struct sched_param param = { .sched_priority = 1 };
-+	pid_t helper = getpid();
-+	cpu_set_t cpus;
-+	int ready[2];
-+	int cpu, tid;
-+	pid_t pid;
-+	char c;
-+	int i;
-+
-+	prctl(PR_SET_PDEATHSIG, SIGKILL);
-+	if (getppid() != parent)
-+		_exit(EXIT_FAILURE);
-+
-+	/* Any cpu the test may use but the one of the child. */
-+	for (cpu = 0; cpu < CPU_SETSIZE; cpu++) {
-+		if (cpu == self->cpu || !CPU_ISSET(cpu, &self->allowed))
-+			continue;
-+		CPU_ZERO(&cpus);
-+		CPU_SET(cpu, &cpus);
-+		if (!sched_setaffinity(0, sizeof(cpus), &cpus))
-+			break;
-+	}
-+
-+	if (read(tell, &pid, sizeof(pid)) != sizeof(pid) ||
-+	    pipe2(ready, O_CLOEXEC))
-+		_exit(EXIT_FAILURE);
-+
-+	for (i = 0; i < READERS; i++) {
-+		pid_t reader = fork();
-+
-+		if (reader < 0)
-+			_exit(EXIT_FAILURE);
-+		if (reader == 0) {
-+			prctl(PR_SET_PDEATHSIG, SIGKILL);
-+			if (getppid() != helper)
-+				_exit(EXIT_FAILURE);
-+			stat_reader(pid, ready[1]);
-+		}
-+	}
-+	for (i = 0; i < READERS; i++) {
-+		if (read(ready[0], &c, 1) != 1)
-+			_exit(EXIT_FAILURE);
-+	}
-+
-+	/* The kernel wakes us up when it has cleared the word. */
-+	if (sched_setscheduler(0, SCHED_FIFO, &param) || write(go, "", 1) != 1)
-+		_exit(EXIT_FAILURE);
-+	while ((tid = __atomic_load_n(self->tid, __ATOMIC_RELAXED)))
-+		syscall(SYS_futex, self->tid, FUTEX_WAIT, tid, NULL, NULL, 0);
-+	kill(pid, SIGKILL);
-+
-+	/* The readers go when we do. */
-+	for (;;)
-+		pause();
++	return -ECANCELED;
 +}
 +
-+/*
-+ * A child that is killed in exec after it has released the mm doesn't get to
-+ * switch to a new one. It leaves the mm when it exits.
-+ */
-+TEST_F(vfork_mm, exec_killed)
++static int bpf_nic_init_btf(struct btf *btf)
 +{
-+	pid_t parent = getpid();
-+	int tell[2], go[2];
-+	pid_t pid, helper;
-+	int nomm = 0;
-+	int status;
-+	long size;
-+	int i;
-+
-+	for (i = 0; i < ROUNDS; i++) {
-+		ASSERT_EQ(pipe2(tell, O_CLOEXEC), 0);
-+		ASSERT_EQ(pipe2(go, O_CLOEXEC), 0);
-+		*self->tid = 1;
-+
-+		helper = fork();
-+		ASSERT_GE(helper, 0);
-+		if (helper == 0) {
-+			close(tell[1]);
-+			close(go[0]);
-+			killer(self, parent, tell[0], go[1]);
-+		}
-+		close(tell[0]);
-+		close(go[1]);
-+
-+		pid = vfork_exec_tid(tell[1], go[0], self->tid);
-+		/* Look before anything else. */
-+		size = mm_size(pid);
-+		ASSERT_GT(pid, 0);
-+		kill(pid, SIGKILL);
-+		ASSERT_EQ(waitpid(pid, &status, 0), pid);
-+		kill(helper, SIGKILL);
-+		ASSERT_EQ(waitpid(helper, NULL, 0), helper);
-+		close(tell[1]);
-+		close(go[0]);
-+		ASSERT_TRUE(WIFSIGNALED(status));
-+		ASSERT_GE(size, 0);
-+		ASSERT_LT(size, self->pages) {
-+			TH_LOG("round %d: vfork() returned with the child still on the mm", i);
-+		}
-+		if (!size)
-+			nomm++;
-+	}
-+	if (!nomm)
-+		SKIP(return, "The child was never killed before it got to the new mm");
++	return 0;
 +}
 +
-+TEST_F(vfork_mm, exit)
++static int bpf_nic_stub(struct bpf_nic *nic)
 +{
-+	int status;
-+	pid_t pid;
-+	long size;
-+	int i;
-+
-+	for (i = 0; i < ROUNDS; i++) {
-+		pid = vfork_exit();
-+		/* Look before anything else. */
-+		size = mm_size(pid);
-+		ASSERT_GT(pid, 0);
-+		ASSERT_EQ(waitpid(pid, &status, 0), pid);
-+		ASSERT_TRUE(WIFEXITED(status));
-+		ASSERT_EQ(size, 0) {
-+			TH_LOG("round %d: vfork() returned with the child still on the mm", i);
-+		}
-+	}
++	return 0;
 +}
 +
-+int main(int argc, char **argv)
++static int bpf_nic_stub_probe(struct bpf_nic *nic, const struct bpf_nic_hw *hw)
 +{
-+	if (argc == 2 && !strcmp(argv[1], EXECED_ARG)) {
-+		for (;;)
-+			pause();
-+	}
-+	return test_harness_run(argc, argv);
++	return 0;
 +}
-
--- 
-2.53.0
-
++
++static int bpf_nic_stub_configure(struct bpf_nic *nic,
++				  const struct bpf_nic_config *cfg)
++{
++	return 0;
++}
++
++static int bpf_nic_stub_xmit(struct bpf_nic *nic, struct bpf_nic_tx *tx)
++{
++	return 0;
++}
++
++static int bpf_nic_stub_poll(struct bpf_nic *nic, struct bpf_nic_poll *poll)
++{
++	return 0;
++}
++
++static int bpf_nic_stub_queue(struct bpf_nic *nic, u32 queue)
++{
++	return 0;
++}
++
++static struct bpf_nic_ops bpf_nic_stubs = {
++	.probe		= bpf_nic_stub_probe,
++	.remove		= bpf_nic_stub,
++	.open		= bpf_nic_stub,
++	.close		= bpf_nic_stub,
++	.configure	= bpf_nic_stub_configure,
++	.service	= bpf_nic_stub,
++	.xmit		= bpf_nic_stub_xmit,
++	.tx_flush	= bpf_nic_stub_queue,
++	.poll		= bpf_nic_stub_poll,
++	.irq_enable	= bpf_nic_stub_queue,
++};
++
++static const struct bpf_verifier_ops bpf_nic_verifier_ops = {
++	.get_func_proto		= bpf_base_func_proto,
++	.is_valid_access	= bpf_tracing_btf_ctx_access,
++};
++
++static struct bpf_struct_ops bpf_nic_struct_ops = {
++	.verifier_ops		= &bpf_nic_verifier_ops,
++	.init			= bpf_nic_init_btf,
++	.init_member		= bpf_nic_init_member,
++	.check_member		= bpf_nic_check_member,
++	.validate		= bpf_nic_validate,
++	.reg			= bpf_nic_reg,
++	.update			= bpf_nic_update,
++	.unreg			= bpf_nic_unreg,
++	.cancelled_retval	= bpf_nic_cancelled_retval,
++	.cfi_stubs		= &bpf_nic_stubs,
++	.name			= "bpf_nic_ops",
++	.owner			= THIS_MODULE,
++};
++
++static int __init bpf_nic_init(void)
++{
++	int err;
++
++	err = register_btf_kfunc_id_set(BPF_PROG_TYPE_STRUCT_OPS,
++					&bpf_nic_kfunc_set);
++	if (err)
++		return err;
++	return register_bpf_struct_ops(&bpf_nic_struct_ops, bpf_nic_ops);
++}
++late_initcall(bpf_nic_init);
