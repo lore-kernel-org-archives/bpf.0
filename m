@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668251;
-	b=wQXkmMqhkiSsFTmkEH1vGO23QjYdtcz09aB2uMEbZXbr/7T/l1jw9fFLeIFJyk02P92B
-	 92Uge7jAAe+84o8x/xgTNIDD6Weh+5SLTnmMBYTEeQOcROcA/6mP3LEOXko4i2cOWvM9i
-	 fwQG/zGsDIaG+4/yZNxLHmL/pBGw6D2CBhQY/E4VbBNOtJ2mANOmL4YLQAMrLcNc6WaVC
-	 +qtGVJo4g080/M4MUxaFMpg+rj4NIZXtuwfvvilCTb+3JsOpZHvpqjDvwWkundZKTycfH
-	 eAGlMssiOgSeOXHO4icvhTJ18TFEn91hUKRm7Dvm+Gme7w9jiElnR7Tj7LyenfxQLuQ==
+	t=1796668429;
+	b=GqFf/+t1+BFVOlJE86wNo6w8Yrfvua7S0bmu7sdljS65VDpR/x84rY7/O/LcrExH5L/A
+	 94qv8nBblaQy373nJo60J4swwjTTp1c9miyQzO3bXMX7MuyOA78SUdpImQpI/URyNhVrF
+	 QgWb8Cg2idlC4F//ZYmU2IqER9olf/riX4Me1eIQf4ucyHuGqBA6NUFYejmey+c3tcebA
+	 1KIbkUImiC1bJgUN3ULkRdP3VmpKN+/DUoNGCWDAQZ7LKltH61CGviCDqKSSj2T8cQQtD
+	 lGXRawX/mvHYBMJJo5OUITNFO58WVWEXc+oekEndtdMOK3uyozjyzf+Cyr5jg+vi/BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668251;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MaiE7QxTHPttWuhIZaQyp43I+8cyHk/F6OGczQkwr54=;
-	b=FSLOpB2T9khDius3pf3A2Cse6j9P2TYorao26HEnosiYvmfyVhg0RGlgzPoUG5cCN0Qe
-	 mko/R8fBtD+th2A0QEGzDFM25TjvlLlxcmQg5ZA8m3K1rap+KV8KyjzhIcrwcRZP0x8aR
-	 Z0k5RJjjpH3VMs/17TUTJmODVwavMI8Ar3otlNy3AALdGD/Nx6wiwNjMjnQdpCIKO+ELT
-	 C9kV/byjvYh9LaVTjPJvHoNod6mUcekE7Uf4xnrpd0ZNjcD55AnvE5DgMLWzcumud1p+o
-	 2ETI63H3BBa3cfiBZvVuNugHVvaETd4oAoSc8lPtNB8UmmZOLWILdcEqTSySeWUqLEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668429;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=gl0FwX28+THOpCpZICXeu/2DmmYFzyJnYsDsqd/EzLs=;
+	b=HsilZ+UfX43agBgoCpeomwtBmKmFRgHeAxq4nWjCPwl/8mPMELMAYiIj9VJ63+cxJw6Q
+	 c1pl3/TWuvA7+wwSB+oJccPieOqadtbvjvFsKJ4ckoovAr7tsGSNq4RuDKP0Ue+Y1nA/B
+	 5CZb2y1OHuJG96hicQijeXMr9dPOFVMXcc81ETPuYOXBvN/Rpzdu2Zs0jwGTj1/21jrb1
+	 3oN+6uD6lcIFE75Jrzx1lmUC0q10eF278acfzP1b9fvFcUvKvS7YQyg032XYnku50lTn4
+	 9otmOT2qj0H2JMs+cjZzpSWLvVR0dMjmiCzgUpXT/p9VB231tf+upXXLVYMonL1Ek5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lzNene7D;
-	arc=none smtp.remote-ip=95.215.58.209
-Received: from mta1.migadu.com (out-209.mta1.migadu.com [95.215.58.209])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuX9i4pe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D2A5606A32D
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 18:30:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D2A5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C37A606A31D;
+	Mon,  7 Dec 2026 18:33:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lzNene7D
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=8usaQfI2VtVuEKloUIBkza8tLdTrp+f7pzhQTPrn5ak=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796668248; v=1; x=1797273048;
- b=lzNene7D+TXU8yX8JZRSvaebKGdif9EmnC4dOvZ6KT8cYRNhbTXmd4j/2FS67S8OfsGaTsg2
- UxkhMrI1GlL35wgbV6cobxZWdU9TxkSD9xcHypTgJ2pnI5Dm8YNYj7n8t2h4sbIoEuddXThKjuz
- RtT1za23VV0qFe1XFmsMLNl0=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d8897aebd6078a23;
-	Mon, 07 Dec 2026 18:30:43 +0000
-X-Mizu-Trace-ID: d8897aebd6078a23
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <2c336bb5-b497-4b1c-8ed3-1e1847fd5fc6@linux.dev>
-Date: Mon, 7 Dec 2026 10:30:37 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuX9i4pe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B238E1F0093B;
+	Mon,  7 Dec 2026 18:33:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796668429;
+	bh=gl0FwX28+THOpCpZICXeu/2DmmYFzyJnYsDsqd/EzLs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OuX9i4peHSTZWJl8RehGD8fK98rhoVhbQ1sSaqDje0RtYi8ul5PHPGlUSoGeetwVs
+	 FY2pSjGEcFSuONtvoNGYsFPmDK8YkNIyVGOOU48ccq6GwirkVjqLpw7RZRUDiqJvGA
+	 yxuTMZlMVx2lt53yaZTefPIOPpJ66bpRG2PwrOhyze3DM+xGg8UPwS0tuWbMEmVhbG
+	 +5KqMEAmrddqKQYKqhHABbtmBLIU3aji/YhGzbQ0FMqg4KoS/QBNrKcnA1300L56rX
+	 lZkkLBOkn2qnuNu5th1kSiO0/WUVzfZ2B+2SiZ8uRzKgoXU/ClMMFEVe7fHpp9Cw8I
+	 iGEo6OfnDJu8Q==
+Message-ID: <sashiko-outbox-254745@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 09/20] digest_cache: Allow registration of digest
+ list parsers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
+Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
+ Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207145329.405000-7-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-7-roberto.sassu@huaweicloud.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 18:33:48 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -57,193 +62,205 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 0/9] uprobes: Don't stall fork() when mmap_lock
- is busy
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, oleg@redhat.com, peterz@infradead.org,
- mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
- liam@infradead.org, ljs@kernel.org, surenb@google.com, david@kernel.org,
- vbabka@kernel.org, jannh@google.com, hughd@google.com, kees@kernel.org,
- mingo@redhat.com, tglx@kernel.org, x86@kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- Martin Kelly <martin.kelly@crowdstrike.com>,
- Andrey Grodzovsky <andrey.grodzovsky@crowdstrike.com>
-References: <20261022015712.1297331-1-alexei.starovoitov@gmail.com>
-Content-Language: en-US
-From: JP Kobryn <jp.kobryn@linux.dev>
-In-Reply-To: <20261022015712.1297331-1-alexei.starovoitov@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hi Alexei,
-On 10/21/26 6:57 PM, Alexei Starovoitov wrote:
-> From: Alexei Starovoitov <ast@kernel.org>
-> 
-> uprobe_register() and uprobe_unregister() stall every fork() in the system
-> when some process keeps its mmap_lock busy:
-> - register_for_each_vma() sleeps on that mmap_lock with dup_mmap_sem held
->   for writing.
-> - fork() of that process sleeps on that mmap_lock with dup_mmap_sem held
->   for reading. The next register_for_each_vma() waits for it, and other
->   forks wait for the writer. The process doesn't have to map the file.
-> 
-> We found it the hard way by using uprobes in production. uprobes were
-> attached to libraries and binaries that many processes map, on a large
-> number of hosts. On some of them every fork() was stuck for minutes while
-> uprobe was being registered.
-> 
-> Patch 5 fixes the first one. Patch 6 fixes the second one. Patch 1 is
-> a helper for them and patch 9 is the selftest.
-> 
-> The rest fix old bugs that patches 5 and 6 make easier to hit:
-> - Patch 2: exit_mmap() runs under dup_mmap_sem.
-> - Patches 3, 4: x86. The removal of optimized uprobe that failed half-way
->   is never finished, and SIGKILL triggers WARN_ON_ONCE().
-> - Patch 7: the child loses the breakpoint of an inherited perf event.
-> - Patch 8: the tracer that is killed leaves its breakpoints behind.
-> 
-> A process loops over mmap(4G, MAP_POPULATE) and munmap(). Another process
-> calls fork() in a loop. The longest fork() while uprobes are being attached
-> and the time to attach, in msec. 32 cpu VM, HZ=1000, no debug options,
-> median of 15-45 runs:
-> 
->                                        fork()          attach
->                                     before  after   before  after
-> the busy process maps the file
->   uprobe_multi, 1 uprobe               201   0.25      217    232
->   uprobe_multi, 4 uprobes              422   0.34     1483   1558
->   perf_event, 4 uprobes                421   0.47     3150   3322
-> it forks and doesn't map the file
->   uprobe_multi, 1 uprobe               198   0.07      212    9.6
->   uprobe_multi, 4 uprobes              203   0.08      213   13.4
->   perf_event, 4 uprobes                419   0.08      630   12.3
-> nobody keeps mmap_lock busy
->   uprobe_multi, 1000 processes        1.93   1.83     4.24   4.49
->   uprobe_multi, 5000 processes        8.88   8.60     8.33   9.23
-> 
-> I don't care which tree it goes through. It targets bpf-next only because
-> BPF CI will run the patches, including the new selftest.
-> 
-> Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-> 
-> Alexei Starovoitov (9):
->   mm: Bring back mmap_write_trylock()
->   uprobes: Don't run exit_mmap() under dup_mmap_sem
->   uprobes/x86: Finish an unoptimization which failed half-way
->   uprobes/x86: Don't WARN if an optimized probe can't be written
->   uprobes: Don't sleep on mmap_lock under dup_mmap_sem
->   uprobes: Don't sleep on mmap_lock with dup_mmap_sem held in dup_mmap()
->   fork: Let the new task point to its mm before uprobes can find it
->   uprobes: Don't leak the breakpoints if the unregistering task is
->     killed
->   selftests/bpf: Test uprobes and fork() with busy mmap_lock
-> 
->  arch/x86/kernel/uprobes.c                     |  23 +-
->  include/linux/mmap_lock.h                     |  12 +
->  include/linux/uprobes.h                       |   5 +
->  kernel/events/uprobes.c                       | 260 ++++++++--
->  kernel/fork.c                                 |  13 +-
->  mm/internal.h                                 |   3 +-
->  mm/mmap.c                                     |  33 +-
->  mm/nommu.c                                    |   3 +-
->  .../selftests/bpf/prog_tests/uprobe_busy_mm.c | 447 ++++++++++++++++++
->  .../selftests/bpf/progs/uprobe_busy_mm.c      |  22 +
->  10 files changed, 766 insertions(+), 55 deletions(-)
->  create mode 100644 tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
->  create mode 100644 tools/testing/selftests/bpf/progs/uprobe_busy_mm.c
-> 
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] digest_cache: finit_module() deadlock in load_parser() via
+  idempotent hash
+- [Medium] digest_cache: missing CONFIG_MODULES check in
+  digest_cache_parse_digest_list()
+- [Medium] digest_cache: incomplete format validation in
+  digest_cache_parse_digest_list()
+- [Medium] digest_cache: third-party parser path conflicts with Kbuild
+  modules_install
+- [Low] digest_cache: wrong %zd format specifier for size_t in parsers.c
+- [Low] digest_cache: unprefixed public symbols in
+  include/linux/digest_cache.h
+--
 
-Are there any plans or would any help be needed to move this series along?
-I wanted to share that I tested this series as of e34ea5098071 on
-bpf-next/for-next.
+commit caf3eefe98b2d0568bfdb70ae8071262a2b9d88f
+Author: Roberto Sassu <roberto.sassu@huawei.com>
 
-Baseline results (with the single selftest patch 9 applied):
-uprobe_busy_mm/fork_multi:OK
-uprobe_busy_mm/fork_perf:OK
-test_fork_not_blocked:FAIL:fork_not_blocked unexpected
-fork_not_blocked: got FALSE
-test_attach_not_blocked:FAIL:attach_not_blocked unexpected
-attach_not_blocked: got FALSE
+digest_cache: Allow registration of digest list parsers
 
-These waiting stacks were observed while the tests were running:
+This commit adds an API for registering and unregistering digest list
+parsers, parses digest list filenames to select a parser, and introduces
+on-demand parser module loading via ksys_finit_module().
 
-1. fork waiting on dup_mmap_sem for reading
-schedule+0xb2/0x100
-percpu_rwsem_wait+0x113/0x180
-__percpu_down_read+0x70/0x90
-uprobe_start_dup_mmap+0xb4/0xc0
-copy_mm+0x97/0x2a0
-copy_process+0xc9e/0x14e0
-kernel_clone+0xa3/0x310
-__x64_sys_clone+0xb8/0xd0
+> diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
+> index 0bb3611cf220a..61571afd99392 100644
+> --- a/fs/digest_cache/Kconfig
+> +++ b/fs/digest_cache/Kconfig
+[ ... ]
+> @@ -10,7 +11,11 @@ config INTEGRITY_DIGEST_CACHE
+> =20
+>  	  Digests can be extracted from supported data formats (e.g. a
+>  	  TLV-based format). Support for more formats can be added through
+> -	  third-party kernel modules.
+> +	  third-party kernel modules, named <format>.ko and installed in
+> +	  /lib/modules/<kernel ver>/kernel/fs/digest_cache/parsers, either
+> +	  compressed with the configured algorithm, or uncompressed
+> +	  (e.g. make M=3D<dir> INSTALL_MOD_DIR=3Dkernel/fs/digest_cache/parsers
+> +	  modules_install).
 
-2. uprobe attach waiting on readers to drain on dup_mmap_sem
-schedule+0xb2/0x100
-percpu_down_write+0xf6/0x140
-register_for_each_vma+0x2f/0x470
-uprobe_register+0x32f/0x450
-bpf_uprobe_multi_link_attach+0x4e6/0x5b0
-link_create+0x453/0x4a0
-__sys_bpf+0x5b4/0x600
-__x64_sys_bpf+0x24/0x80
+[Severity: Medium]
+Won't installing third-party parser modules under $(MODLIB)/kernel cause
+them to be deleted by an in-tree make modules_install?
 
-3. uprobe detach waiting on readers to drain on dup_mmap_sem
-__schedule+0x8d0/0xf80
-schedule+0xb2/0x100
-percpu_down_write+0xf6/0x140
-register_for_each_vma+0x2f/0x470
-uprobe_unregister_nosync+0x5d/0x150
-bpf_uprobe_multi_link_release+0x28/0x90
-bpf_link_free+0x4e/0xe0
-bpf_link_release+0x14/0x20
-__fput+0x112/0x290
-__x64_sys_close+0x39/0x70
-do_syscall_64+0x122/0x400
-entry_SYSCALL_64_after_hwframe+0x4b/0x53
+scripts/Makefile.modinst unconditionally runs rm -fr $(MODLIB)/kernel when
+installing in-tree modules, and places external modules under
+$(MODLIB)/updates by default.  Because PARSERS_DIR in
+fs/digest_cache/parsers.c only searches
+/lib/modules/<release>/kernel/fs/digest_cache/parsers, third-party parser
+modules installed as documented here are wiped on kernel module reinstalls,
+while modules installed in updates/ cannot be loaded by load_parser().
 
-patched results(full series applied. *see note below on rebase conflict):
-uprobe_busy_mm/fork_multi:OK
-uprobe_busy_mm/fork_perf:OK
-uprobe_busy_mm/fork_not_blocked:OK
-uprobe_busy_mm/attach_not_blocked:OK
-uprobe_busy_mm:OK
+Could load_parser() also search an external module directory outside
+$(MODLIB)/kernel (such as updates/fs/digest_cache/parsers) and Kconfig
+point third-party modules there instead?
 
-There's now a rebase conflict. Some code in patch 6 had to be adjusted.
-Between the time the series was submitted and now, a patch (ef694e2d2101)
-landed that fixed a race between memcpy() (in dup_mm()) and a concurrent
-brk(). Basically the source oldmm could mutate so the fix was acquiring
-the mmap_lock before that memcpy(), moving the lock acquisition from
-dup_mmap() to dup_mm(). The notable effect is the acquire/release
-symmetry that existed in do_mmap() is now spread across dup_mm() and
-dup_mmap().
+[ ... ]
 
-At the time of original submission:
-dup_mm()
-	memcpy(mm, oldmm, sizeof(*mm)); <- oldmm vulnerable
-	dup_mmap(mm, oldmm);
+> diff --git a/fs/digest_cache/parsers.c b/fs/digest_cache/parsers.c
+> new file mode 100644
+> index 0000000000000..1726f447e794e
+> --- /dev/null
+> +++ b/fs/digest_cache/parsers.c
+[ ... ]
+> +	/* No recursion, digest_cache_get() rejects fds opened by us. */
+> +	file =3D kernel_file_open(&path, O_RDONLY, digest_cache_cred);
+> +	if (IS_ERR(file)) {
+> +		pr_debug("Cannot open %s\n", parser_path);
+> +		ret =3D PTR_ERR(file);
+> +		goto out_path;
+> +	}
+> +
+> +	ret =3D ksys_finit_module(file, "", flags);
+> +	if (ret < 0)
+> +		pr_debug("Cannot load module %s\n", parser_path);
 
-dup_mmap(mm, oldmm)
-	uprobe_start_dup_mmap(); <- acquire dup_mmap_sem (read)
-	mmap_write_lock_killable(oldmm); <- acquire mmap_lock (write)
-	/* copy vma's */
-	mmap_write_unlock(oldmm); <- release mmap_lock
-	uprobe_end_dup_mmap(); <- rlease dup_mmap_sem
+[Severity: High]
+Can calling ksys_finit_module() here self-deadlock on idem_hash when
+userspace loads a parser module via finit_module()?
 
-After rebase and fix-up:
-dup_mm()
-	uprobe_start_dup_mmap(); <- acquire dup_mmap_sem (read)
-	mmap_write_lock_killable(oldmm); <- acquire mmap_lock (write)
-	memcpy(mm, oldmm, sizeof(*mm)); <- oldmm no longer vulnerable
-	dup_mmap(mm, oldmm);
+Opening the file with digest_cache_cred only avoids recursion when the
+outer open came from the digest cache itself.  If a CAP_SYS_MODULE task
+calls finit_module() on a parser module that is not yet loaded and an
+integrity hook during kernel_read_file() looks up a digest list of that
+same format, load_parser() re-enters idempotent_init_module() for the same
+inode:
 
-dup_mmap(mm, oldmm)
-	mmap_assert_write_locked(oldmm)
-	/* copy vma's */
-	mmap_write_unlock(oldmm); <- release mmap_lock
-	uprobe_end_dup_mmap(); <- rlease dup_mmap_sem
+finit_module(fd)
+  idempotent_init_module()
+    idempotent(&idem, file_inode(f))     /* inserts inode in idem_hash */
+    init_module_from_file()
+      kernel_read_file() -> security_kernel_post_read_file()
+        digest_cache_lookup_digest()
+          digest_cache_create()          /* sets INIT_IN_PROGRESS */
+            digest_cache_parse_digest_list()
+              load_parser()
+                ksys_finit_module()
+                  idempotent_init_module()
+                    idempotent_wait_for_completion()  <-- hangs forever
 
-Tested-by: JP Kobryn (CrowdStrike) <jp.kobryn@crowdstrike.com>
+The same dependency also produces a two-task ABBA deadlock if one task
+holds idem_hash for the parser module while waiting on INIT_IN_PROGRESS in
+digest_cache_init_wait_check(), and another task holds INIT_IN_PROGRESS
+while blocked in load_parser() -> idempotent_wait_for_completion().
+
+[ ... ]
+
+> +	if (format !=3D filename) {
+> +		if (*format !=3D '-')
+> +			return ret;
+> +
+> +		format++;
+> +	}
+> +
+> +	next_sep =3D strchr(format, '-');
+> +	if (!next_sep)
+> +		return ret;
+> +
+> +	format_len =3D next_sep - format;
+> +	if (!format_len) {
+> +		pr_debug("Format length must be greater than zero\n");
+> +		return ret;
+> +	}
+
+[Severity: Medium]
+Should this also reject format names that start with a digit or exceed
+PARSER_MAX_NAME_LENGTH?
+
+digest_cache_parser_name_valid() forbids parser names starting with '0'..'9'
+or having length >=3D PARSER_MAX_NAME_LENGTH, so no registered parser can
+match them.  For a filename like 0-123-list or an overlong format token,
+missing this check here causes unprivileged callers to get -EAGAIN
+(re-creating and re-parsing the cache on every lookup) and CAP_SYS_MODULE
+callers to attempt a futile load_parser() lookup instead of returning
+-EINVAL.
+
+> +	pr_debug("Parsing %s, format: %.*s, size: %zd\n", path_str,
+> +		 (int)format_len, format, data_len);
+
+[Severity: Low]
+data_len is an unsigned size_t; should this use %zu instead of %zd?
+
+[ ... ]
+
+> +	if (!parser && !retried) {
+> +		mod_capable =3D ns_capable_noaudit(&init_user_ns, CAP_SYS_MODULE);
+> +		if (mod_capable) {
+> +			ret =3D load_parser(format, format_len);
+> +			if (ret < 0 && ret !=3D -EEXIST)
+> +				return ret;
+> +
+> +			retried =3D true;
+> +			goto retry;
+> +		}
+> +	}
+> +
+> +	if (!parser) {
+> +		pr_debug("Digest list parser %.*s not found%s\n",
+> +			 (int)format_len, format,
+> +			 mod_capable ? "" : " (cannot load module)");
+> +		return mod_capable ? -ENOENT : -EAGAIN;
+> +	}
+
+[Severity: Medium]
+Should this fallback be gated on IS_ENABLED(CONFIG_MODULES)?
+
+CONFIG_INTEGRITY_DIGEST_CACHE does not depend on CONFIG_MODULES.  On a
+non-modular kernel, an unavailable parser can never be loaded, yet
+unprivileged callers keep getting -EAGAIN (triggering repeated digest list
+re-reads on every lookup instead of caching -ENOENT), while CAP_SYS_MODULE
+callers allocate parser_path and open files under /lib/modules only to hit
+the !CONFIG_MODULES ksys_finit_module() stub returning -EOPNOTSUPP.
+
+[ ... ]
+
+> diff --git a/include/linux/digest_cache.h b/include/linux/digest_cache.h
+> index 9d6faf3199e76..cd5c1dc9f26b9 100644
+> --- a/include/linux/digest_cache.h
+> +++ b/include/linux/digest_cache.h
+> @@ -13,6 +13,8 @@
+>  #include <linux/fs.h>
+>  #include <crypto/hash_info.h>
+> =20
+> +#define PARSER_MAX_NAME_LENGTH 64
+> +
+[ ... ]
+> +typedef int (*parser_func)(struct digest_cache *digest_cache, const u8 *=
+data,
+> +			   size_t data_len);
+
+[Severity: Low]
+Should PARSER_MAX_NAME_LENGTH and parser_func carry a DIGEST_CACHE_ /
+digest_cache_ prefix like the rest of include/linux/digest_cache.h?
+
+These generic names are exposed in a public header and risk identifier
+collisions in callers or parser modules; PARSER_MAX_NAME_LENGTH is only
+used in fs/digest_cache/parsers.c and could also live in internal.h.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
+39-1-roberto.sassu@huaweicloud.com?part=3D9
