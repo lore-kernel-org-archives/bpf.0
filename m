@@ -1,58 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672081;
-	b=bm35IFAq+Y6yjufRMCMsn05gYJisEBagl4u0IUc1rVr8l92M1PByVmfpjmrdU3iBh3jO
-	 kIB1/60BkE9p3T8FOOCdEMBmfMdjufYZXiTPaTlZpJs3SUCSEycK5nuNW4IM1xPd4Ehql
-	 brsy1qOjNxclCQvV9X6KLIB/fiVhs7PjZJAx20nO/hIsmsSnv4uUXoG6r+qXUln6rNGfY
-	 cxhJYkMdCRIQ2Thd2h55TRdUQNWn6wTg/qVViEOyHSZKlnnWQ00o0Rz/MpneXnOouurKL
-	 Jh+D4pShl4t+53pqe0XpumlQjT62UlBTL3Ftodf5sHkgwdNF4OPSiTUzxbRvMtE5uJQ==
+	t=1796672121;
+	b=jxEvBvQvm4GdhhRY9FSRnYHez+h3Oe+Yy13cWDw/F+HzD2qEe4015B1KzyUiI8VTFykU
+	 LAEYx+9ZsBPGMLQNItPwD1kWwgy2BBcBV0hyzPtwdPG+cunAZC8+NWv89q+roCkycfe2/
+	 cP4qCJY22ZpsXjzw9EdXxNfIVSoD0sUcuoUPYoylFBmIxee0nFIf9lZFgzMZ0fgP5xDGx
+	 6XQ2YgOo20FfaOUxrlz0zq6QcqcDx1VUuPbvCXy00aaZ6698/VJey56GH6MJk4KNn2ALE
+	 jYLOd2UyAmWE50fuNqEHY4cPyZLKG5tPVXWVKj5KWDcAsrULY9v64WhHbOtXu4eTp2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672081;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=56YJ2VSfY+Gue0VkvcAb1SatdVM61N3lVQXzMzyF4Yw=;
-	b=CE8LUaCKqz8Cvuvkrs8yW2nyhXd5OvNHXEeC+qbAVtYcWLeLvBTJ7Xql9YLlMLoa1R/s
-	 XKCXOX2gMCCfLEy2usKc1IaFu43loxv5zqbJ/f/2sWjH1hb1M806rnKxzwqjNHHVeZle8
-	 nnWTcJPJGAD6/loEz5diaopKKcCghoPxxj9DFtWCYyWgCtaSRpzEeEFrws89nSI0Ski8e
-	 EVKAOEpI/uG8eKbbgS6f7dd5IvY3I9H+g5XmZdlC8SoEQ/fXFoXDGZEtmFeIaF+mTDspD
-	 DduUDkVTtUO3PM+vvWFHoGaP/7L89aonlq39EAq7KvqkHIz22+Z3IAp+T1sAsk+FNyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672121;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=mClII07PExfyTjTo8sz/non2cv5mL0MBahmuvdPQm0M=;
+	b=USNf1Y0fUUNE180i+nrjHAq1m1aS4c3haAqhubje+pshusd+7JMwu37JcNhgVy1ifDfd
+	 HIfX2ibSoijlkb3akdDDQ8YoXIoylXuJEmcbNIFGdwkzD11XOMESye7/k9273FTBCWUrp
+	 P78/v7Z2ABt9VmMXKV2yJ7xEaD75WXC7SXDwoOkDwk6rNiOY5UlVZtWLQ6NxPILaNAAMv
+	 Pe3oBwYkwz/fWnsuKwki79mYytyK1XsRTzwFtXaLYKDnft99vOc1nV/Eb+aQtA5SNRc3Y
+	 xn8mTQ1po1pHgehWAdkiuqyEgyPKnAC3GCpbRD+aQD/hca3upWYc47gx9p4C2Rua9Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=pfUdwTIT;
-	arc=none smtp.remote-ip=216.40.44.13
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KX0b89U+;
+	arc=none smtp.remote-ip=209.85.217.45
+Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E543D606A31C;
-	Mon,  7 Dec 2026 19:34:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E543D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8292C606A681
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 19:35:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8292C606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=pfUdwTIT
-Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id E010740AC7;
-	Mon,  7 Dec 2026 19:34:33 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id 0D5498000F;
-	Mon,  7 Dec 2026 19:34:31 +0000 (UTC)
-Date: Mon, 7 Dec 2026 14:34:30 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Andrea Parri <parri.andrea@gmail.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org
-Subject: Re: [PATCH 1/2] tracepoint: Always use the iterator for faultable
- tracepoints
-Message-ID: <20261207143430.60c7fe10@gandalf.local.home>
-In-Reply-To: <20261204153452.17096-2-parri.andrea@gmail.com>
-References: <20261204153452.17096-1-parri.andrea@gmail.com>
-	<20261204153452.17096-2-parri.andrea@gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KX0b89U+
+Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7db06eacdd2so565057137.2
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 11:35:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796672120; x=1797276920; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mClII07PExfyTjTo8sz/non2cv5mL0MBahmuvdPQm0M=;
+        b=KX0b89U+7xafl35g+GumVwUDYZtiN1w5RP4v7+yPiT5BfiT5YNhasEn77mgm/lTJ+o
+         qVD3PsRjSoE2Bwaa9RPdxZft19MgQ2dXDbHmBYpUM5CsSVNX+bBtEHfIH22hrG1m4PhB
+         Gmf2xAB66GyNGzUUpd9Ij2idiH8zOGluof8ioFfrQgGCyiRw6Et5NUHcpniibS04yprC
+         SpOSndqHluRP0uNnjsN7+rg1RALAOlPDE7Ma5eIeYiOw6mNRk8yVScq5QybFzVn4NdKl
+         orDtaKarSctFzGJTx2tAkAb7O8GuXJ3068FEQ4d8l45g6xZba+WOu47hRKaHpg/wDppE
+         AkJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796672120; x=1797276920;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mClII07PExfyTjTo8sz/non2cv5mL0MBahmuvdPQm0M=;
+        b=NMpq/jR/3HW2M9zQAU17ZgAzLphKFPdBZRq2+oqs6HeeqQHj7iwwzq6YO/TVS+BSJ0
+         H9A3EIBtn6esopZ3gszcHlxuIzr5rzq8Lgaz+ooaXScwN2JQst/imFZqDz569UPd2h9o
+         REP/in5PPctzfiUKvGFQJUxHjAb3+FOdHFUaaXuWV+JRywdUKcsOakX61cuEckjSCzVP
+         HZTMJVMBknLt4C79fY9K7FVtP7dEHrIrWAU/vbJGLDbJ5nmobDeL/czM2Gvi/+wt7IR2
+         jSCHGtlXRxqb1hnlhfCoUmJ7O5tsHGqKgilCMrjALifRpevHwzQKH06xI76y43pnNmmZ
+         D+0w==
+X-Forwarded-Encrypted: i=1; AL+hErEJZ/ztoMDRvmFJtkWOpAx4/dAii+yV/t6NHJhKpMWwX2VClqcRDRsiaB9J8PcWOzU4V4c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHri7uRjIv0OphWFI9i0ZUMZLViul2i1p2wMascH1UW+vCFNaAt
+	helpwzeTwL0v18oFgK6LuMjVYMYEcDe7lPrSw8lJ7w/fqpGd7LFOYA+psE3mDw==
+X-Gm-Gg: AZFdTZcpV7qfQ+yZZVHOu8FwjZireq7d8TjIJayOlXmlfJvo699BXSiBqXKmGm9GPe3
+	N72jFm9TCq6v8uyUooVhjn0PhiChk6MO/FW5l9GQxupCc0vgDLT/57a7sDpYGgeZMBcgkAZ8dqW
+	+Jt5Ou7o8MXzuj5RPONKM44ZgRgzJS+uHOL7sdd+2bqoNA41U8XJPA3WwW+Q2G2AnZFcsrhHhU2
+	SeWpfTg6xOYRShrXykJ7P8bosEoC5aUmXrYAgjvrUhuMIvCHl+ghwp0b5pllraPF2nyMXaEb2tS
+	vIfU1ROdjRlLQf3H9uXs8enWZzpJ93K3cBIZMIQ11sD6ECoLClvWJVp8G0uLXjpMWIBaQxsV2AN
+	6yGea7Qk6ABofbWhMXfbDKqi6buqaPDWyZhWSdIc9Yo26ISyTuF/wvynzqrPkv6UtIOiww/Vby1
+	/q4rhwatRDzePK/4pc2fMyXqh4AgxDgGTHbbJed6zWmNdGxezduDADIArNYFWp4ff+yt4JWWbQe
+	6a3cpXzYUKk79z+lajSSSH5b7VeC82m4XFeZcv3FU4x+otE9q/BRkEQ6sq2gK84563yHUd9MFLl
+	c7IoSTxdoSy2WpPTk7uNa0Q4MN/q8YTNwaoY5Y2I5AY9/A+/xUFYF0lgPgARTpUlGPhHDD6tgT4
+	zy4z3qeHOwNiaQ3Qnr93Zmy+xjTpSIvTzYqYH
+X-Received: by 2002:a05:6102:4412:b0:7c1:5862:a97c with SMTP id ada2fe7eead31-7daec9085e0mr10179864137.37.1796672120221;
+        Mon, 07 Dec 2026 11:35:20 -0800 (PST)
+Received: from [127.0.0.1] (251.204.73.34.bc.googleusercontent.com. [34.73.204.251])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a1038057cesm288982241.5.2026.12.07.11.35.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 11:35:19 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 11:35:07 -0800
+Message-Id: <DNER3VMWJC47.2DQKI601HV96@gmail.com>
+Cc: "Linux Kernel Mailing List" <linux-kernel@vger.kernel.org>, "Linux Next
+ Mailing List" <linux-next@vger.kernel.org>, "Mark Severson"
+ <gr3yf0x87@skyn3tlab.com>, "Yonghong Song" <yonghong.song@linux.dev>
+Subject: Re: linux-next: manual merge of the bpf-next tree with the jc_docs
+ tree
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Jonathan Corbet" <corbet@lwn.net>, "Mark Brown" <broonie@kernel.org>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii
+ Nakryiko" <andrii@kernel.org>, "bpf" <bpf@vger.kernel.org>, "Networking"
+ <netdev@vger.kernel.org>
+In-Reply-To: <878q203nzl.fsf@trenco.lwn.net>
+References: <awhFZdaQIUEMbV9W@sirena.org.uk> <878q203nzl.fsf@trenco.lwn.net>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,66 +106,11 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout04
-X-Rspamd-Queue-Id: 0D5498000F
-X-Stat-Signature: ofpgsw8ke7y49enn1st4dbm4f3mr8mw7
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/jxiGRXokc46QCsZ2HcMvFFMGE6l5bxQQ=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=56YJ2VSfY+Gue0VkvcAb1SatdVM61N3lVQXzMzyF4Yw=; b=pfUdwTIT+6+fzzra77HWKcnOvfGPWQByVKzh7m1Ah9lcH2smT883xJdC3Xj2rrVLBNwcu2moTq3zgPCHMmgR0UR51aHazrWxfSoHiM5K5Oi0jdsaJNoR+U1sLBAkvSLffF9CvQDOoCnXw7jpAUeuE0k8QisCUoEBu/rWshMkWZQ=
-X-HE-Tag: 1796672071-368173
-X-HE-Meta: U2FsdGVkX1+HiNL/QYDovS2CI5g4IvojuYifYvyRCsI+tj3tH8Huu4dnBRNyLV78CFLWWazLeFa0MlcMVnwKLkTLFA48sRJrrGi94zxoFi/QaDlFWC6hbDGkv5CUyTYi2QVekwDOVVc87jbBTRrd6JF9qSkDYNJKgFmoqGtPolpsCTXDd1ePPZ9f45kFU2szXc1KSU9W1+LCZvsyv3QYvrv/htacC1brZmRN+7CHLmRke7q1YZK6ealwCRYXMkkcc4YFtMcd150U8exyWDQPMzyADXdlGak1uYQQYv0ymWrdQr+Y3+p8fZWkVycLLT2774L4eZc3JK/4I+CC8affBgU4tEytJIT6
 
-On Fri,  4 Dec 2026 16:34:50 +0100
-Andrea Parri <parri.andrea@gmail.com> wrote:
+On Mon, Dec 7, 2026 at 11:11 AM Jonathan Corbet <corbet@lwn.net> wrote:
+>
+> So I pondered on this for some time, trying to figure out what was going
+> on here.  In the end, I reverted edb9f53371e4a, so that Linus only
+> receives one opinion on what the minimum version should actually be.
 
-> diff --git a/kernel/tracepoint.c b/kernel/tracepoint.c
-> index dffef52a807bc..11401df67e7b2 100644
-> --- a/kernel/tracepoint.c
-> +++ b/kernel/tracepoint.c
-> @@ -275,7 +275,14 @@ static void tracepoint_update_call(struct tracepoint *tp, struct tracepoint_func
->  	/* Synthetic events do not have static call sites */
->  	if (!tp->static_call_key)
->  		return;
-> -	if (nr_func_state(tp_funcs) == TP_FUNC_1)
-> +	/*
-> +	 * Faultable tracepoint readers can be preempted between loading
-> +	 * funcs[0].data and the static call, and tp_rcu_cond_sync() does not
-> +	 * wait for them. Keep the iterator, which loads each probe together
-> +	 * with its data.
-
-Nuke the comment, it's way too much info. AI loves to do these :-p
-
-> +	 */
-> +	if (nr_func_state(tp_funcs) == TP_FUNC_1 &&
-> +	    !tracepoint_is_faultable(tp))
-
-Make the above one line. We don't do a hard 80 character limit anymore. By
-making it one line, it's just 81 characters. Anything less than 100 is fine.
-
--- Steve
-
-
->  		func = tp_funcs[0].func;
->  	__static_call_update(tp->static_call_key, tp->static_call_tramp, func);
->  }
-> @@ -319,7 +326,7 @@ static int tracepoint_add_func(struct tracepoint *tp,
->  		 * 1->0->1 transition sequence.
->  		 */
->  		tp_rcu_cond_sync(TP_TRANSITION_SYNC_1_0_1);
-> -		/* Set static call to first function */
-> +		/* Set static call to first function, unless faultable */
->  		tracepoint_update_call(tp, tp_funcs);
->  		/* Both iterator and static call handle NULL tp->funcs */
->  		rcu_assign_pointer(tp->funcs, tp_funcs);
-> @@ -401,7 +408,7 @@ static int tracepoint_remove_func(struct tracepoint *tp,
->  		if (tp_funcs[0].data != old[0].data)
->  			tp_rcu_get_state(TP_TRANSITION_SYNC_N_2_1);
->  		tp_rcu_cond_sync(TP_TRANSITION_SYNC_N_2_1);
-> -		/* Set static call to first function */
-> +		/* Set static call to first function, unless faultable */
->  		tracepoint_update_call(tp, tp_funcs);
->  		break;
->  	case TP_FUNC_2:		/* N->N-1 (N>2) */
-
+1.24 is the right minimum. Thanks.
