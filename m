@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796687251;
-	b=p74TntbuRwJWDT3P5JYwmOSzy8ZvS2YJwYLMcy/zOP1NV4BzBs4mrp9fvjKDK8jdWgeS
-	 2ZLaP3DWWvPuSZGnXo3nKlq5KPuZ/4wGIhdd1Uw4o+NbeW7xNyFT+gVYjsRgw0j9I3dYx
-	 UsisuCM+KvCUzvgPTiamba7lXol/UIEAaIsmiAu0HRNsnqrvkbhS8Ff1CjfR8oPTaKs8P
-	 FWdkwe3Ly49vl9z+zpwJejui5CNHzMZv51bSWAEqrOL68zMFMgA+Nv3aohsjSU1YucJ4Z
-	 JKiqHkPGxUYz3nYNLS0aZ/vF6GLQRGvTRnRuLh6mGE8i30hNm4DdbPUNdtJauglGTHA==
+	t=1796687254;
+	b=oCzcZirXRWoNjIGQrTXaWQQIO0dY2X2S4lB5noFhLrIfGUjywdnW+w6vZYNuH0i9t5G5
+	 4wwj6NpzV2YqJ/B4bR4MTM6T+F5+E6Rgpg4BaXt989AhNDYevQb/BHjs372wvzzDTwXZ/
+	 cWaeJeEMrRseBbftz0ada0AhTEp1XQ0eKIJ8/MAXoHAlN+ubDdP+W3RkGC9pSOA898rw7
+	 sYP/3347Qeave7gdU8VXmKM4UCnXcNMCUN88t+v0LKJ7ZKS2DlbzjRnQmRCpOyA1RUUi6
+	 HiM4ImA32yE1eUHBWzodXsPAmC64qPXwtDE2HknNB48+Ahca1WKM5sQ84mSnGCA7OIQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796687251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796687254;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=VFpOP5o+M3LO+z2ESPvSoW8Nh+stRk4fN/mzUb/1Km4=;
-	b=hulE4CfIOvMt6Qd0FUsytmiwoOtqstDFmkw1VeBIPbkuWygdYKe9eXx0mrtVFPORpRXs
-	 /f7CETCVrWlTQ4wSna1Rq7mqgOKi5nATTAWlxJspb5VTKZ4iznbEOyN8lNAmaLKVfu4xm
-	 uLpNelXY0SKNpTLAIVVIhvj0lhGZ11+bm2ZiYepbK6sWKcEY1sCdy/5CHyGS3gKFRWAoQ
-	 KxPeqohdvQjSXSgEFbyZ0ay/PT8qnWn7iHt7ZsUTBytTLB6tXCD/14Igu63x4Z+oFQ45G
-	 tX6cntzdSvL0JTg/lopl3SJA+zuuqNG3zq8kf3AdOetToYm56CD/u3EspE9fIxYTntA==
+	bh=7QXAFcwXxOLFkuno410S8s5xHFMKq9AvpAzEUpZjfI8=;
+	b=CdclC+tkbM6V53d9nFDhlVW4NW2kJWYoSSDSzAcwwsmQTfEXYeVmx5A4UO+lJ8pQWO8w
+	 9DXM9/aiAe2OLCGrkWDn6ZQjbwM6ivR90DEN3cZPJIG8buHB1z/OrUSXqNJgxh5uxNRSp
+	 AXGHX3i8aiIunDYSnIejAzeDWpOBjjdYy2fUyfmX507S2pUB0M1UFeSXMTqWJpGVgl7K1
+	 klDwxCSzsKOm++p0GNpAtvjVTjQ0DDsHycTDSlhw7TXA8yQJpCH3bOhNYtkARvdSZr8Gp
+	 s4cN2UCjRqdVkWZCL+/APq1sWFrvNqwhVzOvaTrTSLcHuhuoEBzesZ0022uSrEsQaEg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcjTObPN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vE3zQp0i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C27F8606A31D
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 23:47:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C27F8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C82E606A31D
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 23:47:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C82E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcjTObPN
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc08ef4666so323635e9.0
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 15:47:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796687249; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vE3zQp0i
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so33068915e9.2
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 15:47:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796687253; cv=none;
         d=google.com; s=arc-20260327;
-        b=jIMtOlulTr1jeGfMqYeQijLfpZFaRrNKM/Z4SbvPAqPqY8kVG4RnkYAcGwBw0dkQPD
-         akvJaa3o5YqZYm3bWr3drTekPUl7k2+SXOZw4CCXj0n63FIUjtvntyjgZ8VULQDwuiUY
-         B3Q3e5C0X1ld4YYYGzBWHN4BkyRZkqwGdfWvXrkbl6pp3uvYyhUznSVPK/qoky+V5ZbC
-         LAG9KFmTkCqWX3QJpe6a/KeYUDjp9bSW3tKnKuurTWrZXsFxhGbKpa5EBmPMM7VUT/OV
-         6vpS4OnMz15taKm+LrMSu/Ic4OaqKW/c4mNTTSXXudOvm5uHahafOIz642frV8BKWAnl
-         Iy4A==
+        b=UgosK16vc9ykjO6kyas52KBkrSUiKwZEvNmLfFLHgOgn6kQycIU9kKG77G74t5X59e
+         sUn9zzEOh3f4vCRXEZydpNufSoVrP8Wgy7ZkXzuK4eGveuxw6/eOGX+NCHgg18QURMKI
+         pzV1PW2ZS1N1yjtNQmXzx34BTBOQ/TvYVR4lS2sinpwsY3u8pKcP2Al0JAUCLLq982zK
+         maumO/cCPGEnGXY4xWf1GjPXqu1EXel37GIH4SO3zx4+yywEIB3LiMdaNx7cPohJQmCz
+         OIQ/AgFM2J/O1OIXjOpCBN+lNIQ/wBIDFeDzfmWKFsRNne50ugF60fvvd6d39keYGNE5
+         KRrA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=VFpOP5o+M3LO+z2ESPvSoW8Nh+stRk4fN/mzUb/1Km4=;
-        fh=CUWJQOMMA+4ub7eLe75TO1F2Ahe7PtewyRkPxUn7JOE=;
-        b=PZk3kGWauLOrOqUgQbNzw1x+6n48SIOhQbxnsubeOCvsj+UYT7PjNRYp7JQWFrFqqP
-         /+iulHo/oykFPhPKeIuYhwHmzDFg8iYPEXh/OEuz5EiBLlZv3mnzK46tDPmarUVhqemO
-         JHJT6lo/sU+bHHQtmS4B5Zt1L6FZkfdpp7tCUvuN9HwngHIPHhgltA6bHNqGGV2Va6pA
-         CVTFjpd/66EZHGk+5SUoa2KbhUmlsK16qku/YASTVo/LkotthUs98/y95Jk6MjM3pBxB
-         dnaQJFzvVUmtMHIVlyC0rwvOsxZ8oc3IXlmeWEuf8aPcZeG2X2uPpqVHU0L5664C6gg/
-         twtg==;
+        bh=7QXAFcwXxOLFkuno410S8s5xHFMKq9AvpAzEUpZjfI8=;
+        fh=F6xIGapivLaerp5grYfO9GZYAWLatwM1ZS9BngIypa4=;
+        b=YED9yrQwCJnRFdg+/QEMfVVrfKbu1p7/P0FzGzcrJpqWzakFXwK2gevz6kc4i48JJH
+         rZOw/kEvJnJuVwUB9cUE1mDc3PeF8Z0kB1IjYUupBBkLmsGn3nL2Xvbaq07SazAbWrKB
+         fJTXyKlYtQG1W2jY1VB0FQtp2OgKGBKy5IzsCzS6XthWLkqUGtNFGMN1NniAOhbazmWZ
+         OaRTg1UOyjvPK7q0Ah7aw3wXkuWkFhEzp8LsNPWzAiNK8tlsDy3D2Ay7aY+reEy3C6Su
+         Z3zyIFd51n+P0wW0glT3mziMArwoySlbEFBv/UQJKGIk7O662NxHgjiR9kNbGm36x0uj
+         OUzg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796687249; x=1797292049; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796687253; x=1797292053; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=VFpOP5o+M3LO+z2ESPvSoW8Nh+stRk4fN/mzUb/1Km4=;
-        b=dcjTObPN7SzxN3bLJE9NXhfAm5ilbh/dxsj/Wz1EBTSh8S3vsxurqpWxK2gs8JK/uW
-         W97WODC6vUlG++NHu/3X9T8DqS+MANy/DAOtSH0ZqKgxN0zRTUK/IMEabxbY3T527Lky
-         RsHsQE3WYTGFVF7QfvR/zQ3PRufNZcWU04AR699mcpPv4FB4rZ9Y1hLmpK+yk4qvT7w1
-         JyIET5mRHJGOrhVrMZMqld5DUEvinmJos5BUOekDGcX1rpdhML61u8PVOLQJWAvmT4Np
-         FDm88WX/oLHRUNIyZfOFZ7DbprJkKwi0nvBnPaxblYR9aI0OuNKRa6DW6p49wAgkqSov
-         3mng==
+        bh=7QXAFcwXxOLFkuno410S8s5xHFMKq9AvpAzEUpZjfI8=;
+        b=vE3zQp0iGXY/SEx3949BUu8x7MjAdm2GTS3WgsYYF2SqvvccZl0eOPZv4kAqvSc47W
+         aShVlSHI/uO11ab06T4zDzXxWYLroaJuSjVbdl7ic8OJltU3WsELJcjujv/K6k4AcmSq
+         MJO/5gJcMzrxfaLr4BKuqfUttPPqvYORNrG8ul98SlQMmZRnC1j9Y7ckL5Uns2oaJt84
+         WZHRWXSxOoK/5pYpL0RHbJJGsSRs5ZdNYIevNno+GD+sT+44ACJXO2yVgXaqx8PM3xM4
+         rQAZPA2r0/FltRe5Lgcqrdx4hffYTmm6nmGhgk5RY0uhJZ3PjrKQPjgAD+XLrHG3qtP5
+         Y9rg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796687249; x=1797292049;
+        d=1e100.net; s=20260707; t=1796687253; x=1797292053;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VFpOP5o+M3LO+z2ESPvSoW8Nh+stRk4fN/mzUb/1Km4=;
-        b=Q1BI5gYk3mI/hqLaoZo4IRmBsd/AgPe5kyvaib/gytiDYreoR4PytrkK1NYryr8jVo
-         oygk+gXlyPQhgWlGY2V9kqm8nvrXUdgn2xJgNN3udK7eW+XFdl1VNfcXBDEakyOkZwCv
-         vOKAVwDIyDEO9Aj0FWaiftIHW5ME00p/lnsC2MgXPJWD9pyPvztNPmiIzCOHyYDmKcCu
-         9xQa8/8QGaxIK7m+boPRHRSAQNupN9yWcIuAyCNo3/RVoYGNA2wTGIqut9vX2T908qq0
-         aIV/YNhOjy5POPxg93rgICkZYEEV5LIBK0H94VhD0OTgiK9i0T/nNUvrcjfrsjgYXOkJ
-         BzWQ==
-X-Forwarded-Encrypted: i=1; AL+hErGmzfX5XyikxRa82/wfqQZCkddJLeXSXCKbYuSwhY9tf+ZwfkBgSVIv9vWNHhsg5p/V2jg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+K7qFmbvh1bHySHLFIkZejDEWowWHJJGsqqy1fTdJFiR5eeqzp
-	POnxnezcdtautfWOnNlHmNagWa3bVg/4MJbdUNvYNRnYaMrqbzKIS00iX6WYvNIg8xzPCfjtsDm
-	vX55bXKajDNq25gNWMaWUeJV1KFPX6OI=
-X-Gm-Gg: AZFdTZdQ7Ttys3HiOn+3TEAi/x7S0VePWblSCCLnh+lF4d5WsiPMdtrHvKWtDZelrgl
-	U9kaanqpj0sxEMT2QK9yL2kknx9fhSZeUGNm9SbqEhdP6hl4FicqWFrF0L40JWdLP2GnEj81SFz
-	Tg67M6wjTXDXWTN1HtRwNYOWsJcttBE5fefX8l30vzI9Lr1TyDsDqT4YLmmwpQbJ7LmBc0Mq4Hd
-	VQauYwXcN3mlTg124zIr3BXmk9Fdk5d47i6+BKX8auK4FIWaGLTGU72G2oqLWkCLeniQL0hIplN
-	b8AqU7coaRC2/i0gQlyrj1RzIy568hZnfIeL/KTaQRsIFcsJYzYARrbTcSlLqE+U5Kh/L8ezgjX
-	+rfMnbQdUJqGnsTwYAWIPpdvTLYT31tE5t3zMd558FZsm+lFIR4CH2yxDDckqH1ZAnOz9gzNLak
-	URjQggebEA3oMUkamun+7sRaZSBztQcWZfPQ==
-X-Received: by 2002:a05:600c:8114:b0:4ba:4928:8aec with SMTP id
- 5b1f17b1804b1-4bc06bc0066mr21719165e9.9.1796687248987; Mon, 07 Dec 2026
- 15:47:28 -0800 (PST)
+        bh=7QXAFcwXxOLFkuno410S8s5xHFMKq9AvpAzEUpZjfI8=;
+        b=De2T+nYudqabMyGyslsJR3oWc2Hg7SYK9ztabbhM2RTWGUDsR1Sr0KJheWjvkaXdhe
+         HGAwTna3RlRsfErC5h0bckXguSyJaLuy0qM6pIhPztXoWUp6LPfQbnMe7YDdX+xqPUI+
+         7FN7tP5K3RDpv0F/j66/TuiKDfAdKepkNnePNsc1qExBOghJfuN2iQSal2ay9w7Y+auF
+         WXs3b4hKuFLtz7AA5imYqtDs7o0fOFV6b4I6fUWZZzjqF92F49kER9K7SoKrTWS4U4VB
+         L8hMIeQh9dmpzz5DlTFpg8Z0mZE24RyI8nvKWNBM1UjkUIHJAQEEAqEtkVAhfqRoTZkf
+         1FNQ==
+X-Forwarded-Encrypted: i=1; AL+hErG8I2Q9SZgq6bumaTe1mHPoo7eiHCC7wmhhkZhJ2AAH7RPTZJXHjbKfTR/vuKLoYPNlU4s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhox72v0Ts8JWBVJw9H01+ilxWXV8oPnk52GUX+Zo/4vDpf5Rq
+	sgJDjXZQerGylTPIi0rNsc4x0DKwncjZ65ZOjMI7wW6cRpvpFovmxB5G+chBBfjK8PMJSc0TOb3
+	SlPy8QS1dRTdyCNXG6Coe37Fxiip9weE=
+X-Gm-Gg: AZFdTZcpIjn2m5okm0xM2OoYNSrISQjUJ0hhXy/4dG6g6fl1FWCWIiaHtr+FLaLSJi/
+	MqzIfBOURXr/++CyH/9T1f983GhFbYMS4HGzdX4dUh/zFjOFkNma1Gx9fvGpFBXK0RMoJVOEu4i
+	o04SoJEe4BFfmDmFU7kKhFSy5q4SA2UGCzdRlLYiysZkiAry29zIwr9stUuyGq6G73L34S343hI
+	rKCqlVrJjHll/vSJ7NcidYfixnkytbTNiter0/IK05240D9BC+dJW+fVTaScsQWcEMqycd5242q
+	b4N8Yv0A5JOTeqpFrk5JN+LJHKTPNOOCb8Kwj/LjUfdtC6T8j3wXfuavDl3FAhPNSPPeFDHM6Bc
+	RtChMOFBh/RLL3IUuI3yef4fxXzpoVsdhj+b3RGX2a+3BfDFX/84wohrtdsyJNvAsejK8YKXjH+
+	wrQh3UzURF4FF7rLgX3SnAakQOx1Ap/5SwOQ==
+X-Received: by 2002:a05:6000:25c3:b0:48e:7508:bc20 with SMTP id
+ ffacd0b85a97d-4d1e291c3b1mr26159233f8f.2.1796687252677; Mon, 07 Dec 2026
+ 15:47:32 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,13 +105,14 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-bpf-relax-get-next-id-v5-0-0a5507bc4d6e@toke.dk> <20261130-bpf-relax-get-next-id-v5-2-0a5507bc4d6e@toke.dk>
-In-Reply-To: <20261130-bpf-relax-get-next-id-v5-2-0a5507bc4d6e@toke.dk>
+References: <20261130-bpf-relax-get-next-id-v5-0-0a5507bc4d6e@toke.dk> <20261130-bpf-relax-get-next-id-v5-3-0a5507bc4d6e@toke.dk>
+In-Reply-To: <20261130-bpf-relax-get-next-id-v5-3-0a5507bc4d6e@toke.dk>
 From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Date: Mon, 7 Dec 2026 15:47:16 -0800
-X-Gm-Features: Aa3M54oA2q5W2aN_xpqQdECiAf5Qhg6rKS3HxPd7JRhKbnOEqpk6t1tb5Gt1LBU
-Message-ID: <CAEf4BzbgofjtFHAfPgKLTJ0mUOv7PScM2bhA8VSKqocaUgXNWg@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v5 2/6] libbpf: Add bpf_btf_get_next_id_opts() function
+Date: Mon, 7 Dec 2026 15:47:21 -0800
+X-Gm-Features: Aa3M54qgRq8kWGDNA2vsSg34dWu2j-YiGrFi-jLO5N855POkaJhN5Pq-FJequeA
+Message-ID: <CAEf4Bzbtp4zWOUevXkMP+OfWt-BAax1z4d-2cWo4p+zTtKDMNA@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v5 3/6] libbpf: Move bpf_object_prepare_token()
+ to object creation
 To: =?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@toke.dk>
 Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
@@ -125,128 +126,75 @@ Content-Transfer-Encoding: quoted-printable
 On Mon, Nov 30, 2026 at 3:58=E2=80=AFAM Toke H=C3=B8iland-J=C3=B8rgensen <t=
 oke@toke.dk> wrote:
 >
-> Add opts-based variants of the bpf_btf_get_next_id() function which allow
-> passing in a token fd to add to the bpf() syscall. We reuse the
-> bpf_get_fd_by_id_opts for this to mirror the kernel API.
+> Move the automatic acquisition of a bpf_token from object prepare time
+> to object creation time. This ensures that the token is available for
+
+not a big fan of this, tbh. open phase shouldn't try to get privileges
+and stuff. token isn't needed during open, it's only either prepare
+step or setting target that needs permissions, so maybe let's make
+bpf_object_prepare_token() lazily load and set token on bpf_object,
+whichever happens first?
+
+
+> any probing done before loading the object, in particular for BTF access
+> in bpf_program__set_attach_target().
+>
+> To avoid the move re-instating the token fd into a generated loader,
+> clear the token fd in bpf_object__gen_loader(), and remove the now
+> redundant check for obj->gen_loader in bpf_object_prepare_token().
 >
 > Signed-off-by: Toke H=C3=B8iland-J=C3=B8rgensen <toke@toke.dk>
 > ---
->  tools/lib/bpf/bpf.c      | 24 ++++++++++++++++++------
->  tools/lib/bpf/bpf.h      |  3 +++
->  tools/lib/bpf/libbpf.map |  1 +
->  3 files changed, 22 insertions(+), 6 deletions(-)
+>  tools/lib/bpf/libbpf.c | 10 ++++++----
+>  1 file changed, 6 insertions(+), 4 deletions(-)
 >
-> diff --git a/tools/lib/bpf/bpf.c b/tools/lib/bpf/bpf.c
-> index ad6b356cc48c..6e5329a5975c 100644
-> --- a/tools/lib/bpf/bpf.c
-> +++ b/tools/lib/bpf/bpf.c
-> @@ -1160,14 +1160,20 @@ int bpf_prog_test_run_opts(int prog_fd, struct bp=
-f_test_run_opts *opts)
->         return libbpf_err_errno(ret);
+> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+> index 61a388868373..3967572ed75c 100644
+> --- a/tools/lib/bpf/libbpf.c
+> +++ b/tools/lib/bpf/libbpf.c
+> @@ -5270,9 +5270,6 @@ static int bpf_object_prepare_token(struct bpf_obje=
+ct *obj)
+>         bool mandatory;
+>         enum libbpf_print_level level;
+>
+> -       if (obj->gen_loader)
+> -               return 0;
+> -
+>         /* token is explicitly prevented */
+>         if (obj->token_path && obj->token_path[0] =3D=3D '\0') {
+>                 pr_debug("object '%s': token is prevented, skipping...\n"=
+, obj->name);
+> @@ -9284,6 +9281,7 @@ static struct bpf_object *bpf_object_open(const cha=
+r *path, const void *obj_buf,
+>         err =3D err ? : bpf_object__init_maps(obj, opts);
+>         err =3D err ? : bpf_object_init_progs(obj, opts);
+>         err =3D err ? : bpf_object__collect_relos(obj);
+> +       err =3D err ? : bpf_object_prepare_token(obj);
+>         if (err)
+>                 goto out;
+>
+> @@ -9876,7 +9874,6 @@ static int bpf_object_prepare(struct bpf_object *ob=
+j, const char *target_btf_pat
+>         }
+>
+>         err =3D bpf_object_check_gen_loader(obj);
+> -       err =3D err ? : bpf_object_prepare_token(obj);
+>         err =3D err ? : bpf_object__probe_loading(obj);
+>         err =3D err ? : bpf_object__load_vmlinux_btf(obj, false);
+>         err =3D err ? : bpf_object__resolve_externs(obj, obj->kconfig);
+> @@ -10546,6 +10543,11 @@ int bpf_object__gen_loader(struct bpf_object *ob=
+j, struct gen_loader_opts *opts)
+>         gen->opts =3D opts;
+>         gen->swapped_endian =3D !is_native_endianness(obj);
+>         obj->gen_loader =3D gen;
+> +       if (obj->token_fd) {
+> +               close(obj->token_fd);
+> +               obj->token_fd =3D 0;
+> +               obj->feat_cache->token_fd =3D 0;
+> +       }
+>         return 0;
 >  }
 >
-> -static int bpf_obj_get_next_id(__u32 start_id, __u32 *next_id, int cmd)
-> +static int bpf_obj_get_next_id(__u32 start_id, __u32 *next_id, int cmd,
-> +                              const struct bpf_get_fd_by_id_opts *opts)
->  {
-> -       const size_t attr_sz =3D offsetofend(union bpf_attr, open_flags);
-> +       const size_t attr_sz =3D offsetofend(union bpf_attr, fd_by_id_tok=
-en_fd);
->         union bpf_attr attr;
->         int err;
->
-> +       if (!OPTS_VALID(opts, bpf_get_fd_by_id_opts))
-> +               return libbpf_err(-EINVAL);
-> +
->         memset(&attr, 0, attr_sz);
->         attr.start_id =3D start_id;
-> +       attr.fd_by_id_token_fd =3D OPTS_GET(opts, token_fd, 0);
-> +       attr.open_flags =3D OPTS_GET(opts, open_flags, 0);
->
->         err =3D sys_bpf(cmd, &attr, attr_sz);
->         if (!err)
-> @@ -1178,22 +1184,28 @@ static int bpf_obj_get_next_id(__u32 start_id, __=
-u32 *next_id, int cmd)
->
->  int bpf_prog_get_next_id(__u32 start_id, __u32 *next_id)
->  {
-> -       return bpf_obj_get_next_id(start_id, next_id, BPF_PROG_GET_NEXT_I=
-D);
-> +       return bpf_obj_get_next_id(start_id, next_id, BPF_PROG_GET_NEXT_I=
-D, NULL);
->  }
->
->  int bpf_map_get_next_id(__u32 start_id, __u32 *next_id)
->  {
-> -       return bpf_obj_get_next_id(start_id, next_id, BPF_MAP_GET_NEXT_ID=
-);
-> +       return bpf_obj_get_next_id(start_id, next_id, BPF_MAP_GET_NEXT_ID=
-, NULL);
->  }
->
->  int bpf_btf_get_next_id(__u32 start_id, __u32 *next_id)
->  {
-> -       return bpf_obj_get_next_id(start_id, next_id, BPF_BTF_GET_NEXT_ID=
-);
-> +       return bpf_obj_get_next_id(start_id, next_id, BPF_BTF_GET_NEXT_ID=
-, NULL);
-> +}
-> +
-> +int bpf_btf_get_next_id_opts(__u32 start_id, __u32 *next_id,
-> +                            const struct bpf_get_fd_by_id_opts *opts)
-
-I'd add prog/map versions of this in the same commit to be consistent
-with non-opts. OR. Have generic bpf_get_next_id_opts() and pass
-BPF_*_GET_NEXT_ID cmd as extra argument. No particularly strong
-preference, but generic at this point is probably a bit cleaner.
-
-pw-bot: cr
-
-
-> +{
-> +       return bpf_obj_get_next_id(start_id, next_id, BPF_BTF_GET_NEXT_ID=
-, opts);
->  }
->
->  int bpf_link_get_next_id(__u32 start_id, __u32 *next_id)
->  {
-> -       return bpf_obj_get_next_id(start_id, next_id, BPF_LINK_GET_NEXT_I=
-D);
-> +       return bpf_obj_get_next_id(start_id, next_id, BPF_LINK_GET_NEXT_I=
-D, NULL);
->  }
->
->  int bpf_prog_get_fd_by_id_opts(__u32 id,
-> diff --git a/tools/lib/bpf/bpf.h b/tools/lib/bpf/bpf.h
-> index 2ac143fd1102..1f648872eb10 100644
-> --- a/tools/lib/bpf/bpf.h
-> +++ b/tools/lib/bpf/bpf.h
-> @@ -554,6 +554,9 @@ LIBBPF_API int bpf_link_get_fd_by_id_opts(__u32 id,
->                                 const struct bpf_get_fd_by_id_opts *opts)=
-;
->  LIBBPF_API int bpf_obj_get_info_by_fd(int bpf_fd, void *info, __u32 *inf=
-o_len);
->
-> +LIBBPF_API int bpf_btf_get_next_id_opts(__u32 start_id, __u32 *next_id,
-> +                                        const struct bpf_get_fd_by_id_op=
-ts *opts);
-> +
->  /**
->   * @brief **bpf_prog_get_info_by_fd()** obtains information about the BP=
-F
->   * program corresponding to *prog_fd*.
-> diff --git a/tools/lib/bpf/libbpf.map b/tools/lib/bpf/libbpf.map
-> index a45666f546fa..30f199c9d14e 100644
-> --- a/tools/lib/bpf/libbpf.map
-> +++ b/tools/lib/bpf/libbpf.map
-> @@ -476,6 +476,7 @@ LIBBPF_1.8.0 {
->
->  LIBBPF_1.9.0 {
->         global:
-> +               bpf_btf_get_next_id_opts;
->                 bpf_program__load;
->                 bpf_program__load_strategy;
->                 bpf_program__set_load_strategy;
 >
 > --
 > 2.56.1
