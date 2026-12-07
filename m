@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679758;
-	b=Zlmn/k75+9qbQBwV6sfMGrFtcgT9p9VxMTFDsOWS96GRhAghF0Dz/XKrJjpRxvsFjL3l
-	 Uiz+FSTMo1YQlrcJrKxr0CpPErW/DoT2HSg5SmgNMdC8W1X+iJpAAObaUkkxQD/XlPGcA
-	 WYR8O6sKm7NZ3h+aEuo9UvFAloeZMBfRuE50vu6qApD3jBxAhAHn18GWdjzLUXvwA6vLU
-	 cgNqjqAR5LUNWLjz5W//E46dDOtQqbhUFSyT/tf4pF0WhakgX8O5KXA1Vqi1Prg/lWUmk
-	 SRyLAFPyDRcrpiMm0o7Cfza4iLTwnouZwVV7VH+XIRV5TDxisCqg7SYfhvb0Csyxilg==
+	t=1796679765;
+	b=v1JyPYRvJw5nBIMrVkLMtEJGen8X93wdDefq7JGypNJco76scgdGz/U2TG3YbxpdInQU
+	 8ACqaGn+oT/WzKmVlJUXoLkLhXA3EKdswQiKgmJyxd8iUbx0/HCIq2m7UkQ8AygWI30LI
+	 9kKuxhIZH1SfLhamxnVORtxCRs7Ak8kiZ3TYqUkMnABw7vUUFMHbI6VrqZPTcplPiTvXc
+	 cdR8Zxazn2YXlCnV0tfwkv6hvOEek4wuchOfI1jPWjpi6yHJVUe8f0m6I2+zGcm0XxmnV
+	 jrYlSZSIwFH8OSA3RW9SzlrGNpOZoNOtvWbOy+5SX+Wphbf0fk8QXCmh4HXZxbKFc5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679765;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Zs8r2vgawj1+iEZGqqkBXJTIx1qvnFA2u9mCqLj116I=;
-	b=ow4NvW+imuHgcG20Le4eYb24Ih2zaPHlZvvRXXKwJ/9kSRWRjtaL9BAwUeN/6ZUq9Jg7
-	 0sMhjFiDnvWJwK85gEP/568D8eymjYOLJ6y/lCsehuc0085Wo/PlnVG95sLA+YFSDS3QL
-	 VqGupMMCz7rOTfzfHWDYWHQJi/SZ+/RdHpqfHH60+g1ggt/SFoq/jPBkaMkOdeA0PW+WW
-	 2t0JcN/om/ithwW3O1mSQ9sYXgot0tBGaxJkOBHi9TFlFVfcVPQEDUWw9fJ8YXjqMZK9K
-	 doDyMhj58dbu4etFGi7eLTqq+x0MKYEGJfU/W/EkAtgSg05QdJgD+E7oaN29jhjU+yw==
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=yhPlk23fZFY0klDHGJ7I8M7pstCliMI5y7vy9FF1a6k=;
+	b=offh9e6XSFtX+MEYI7GM4GtfVE+any41PLsgfAYoBnbmTBiqJo1MH3wbDXCLfgVybymp
+	 U00kIjfruxH3AO8TnbR7TxUp1jAd4rJNyGJ/sY3y/n/VO3v0XqB9nVCYv2dl7MaVf3ray
+	 4Qj4qpK+MnBDlMgmqXB6ohDPwLpjI6H2sqGgr+5lOP5l5Bv04qkfjIbgXW23Uvk7j8uLv
+	 upMSdyhx7vaQ+6808FZDweYhAYci11wTMHl4HelUgm3hPK5u/0h/WGFkgeB2CIEnj7aLu
+	 ahMHfw4laIzkIshpIeEv5dFCIPmAXDG26zCSdnceHxePS1zbY0UDl2W59VHfCDYVgnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IJUGeTm/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAX15s7F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A660B606A31C;
-	Mon,  7 Dec 2026 21:42:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B053606A335
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 21:42:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IJUGeTm/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D471A1F00A10;
-	Mon,  7 Dec 2026 21:42:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAX15s7F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 068701F00A15;
+	Mon,  7 Dec 2026 21:42:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679758;
-	bh=Zs8r2vgawj1+iEZGqqkBXJTIx1qvnFA2u9mCqLj116I=;
-	h=Date:From:To:Cc:Subject;
-	b=IJUGeTm/J+Dl2tVEzU28Lc5cIMLzSnD5rkB1gxMxZvhZMruLCrWh2eUx9udcrge15
-	 47DNYa/9mxOv7IE9dBaGUZ/LdAoL4LvMsbE1vfeLt2FXBrK/g5ZIrfBz1opbv+G5g6
-	 gA0vNIVQwxN7E3fkLiwSZoK75Kfu7SNOutqOiRc76K6lxMfm4m1Siqs9SEJSMa4tEh
-	 sMtBf1KVSTPdFssSVgsM+QnjVpaFEnY2Nn0CBo8ioHmnfg4WR9oqBpUh51NqmthKMN
-	 xAlZXrPVt0V2ZJZm8cCppKn+86ha96vU0uXgQCTJO+BVEACDiouRy4DloW+DrFFlWw
-	 3CIcWcHA7Ebxw==
+	s=k20260515; t=1796679765;
+	bh=yhPlk23fZFY0klDHGJ7I8M7pstCliMI5y7vy9FF1a6k=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=lAX15s7FHdj79y5V7DS5t3TZZHbzLVqFZ1kSUsJLdXiJerKQxbwUJxvBzoyknNDhM
+	 GKDH22z6tn6JMIAYZyZepYMJifZjU8Uwn+iEBcQ0Nb+96IjSKJd0srwcH5IuBig3JR
+	 Sv7hGJh+XY9ggs2lLx0i93rW7SC3t5IPmwIYFTkK+UYhnAT62PXAbO9JI/SzSH/Yoh
+	 30nfXKPpO0rpdc/e1C/9La9BKnJ1sHRJGPzNwFFZS/lsO/aTf9GY2NBlBUTzw5cz4l
+	 U51mXhTmXFdrVgUgcSsj5Mtpnshh8RVJxSr9t3CwvG8pXjCa27uaCNSh+MRg/v6uuA
+	 c0wRiNYpRCutQ==
 Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 3D9A3780043;
-	Mon,  7 Dec 2026 16:42:37 -0500 (EST)
+	by mailfauth.stl.internal (Postfix) with ESMTP id 90205780043;
+	Mon,  7 Dec 2026 16:42:44 -0500 (EST)
 Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 16:42:37 -0500
-X-ME-Sender: <xms:TSgXa3QnP1akHSP2c2zxQxu5WrHmiwVorYWJoQSl_9VG1gHRQNpTfQ>
-    <xme:TSgXaznY1EgWgzBwzRJ1uqDYPCurY80F17mYF0ttPSEFdLbUXZqtChfknHH2NR1Vk
-    6HapxJchdPhMgnO3iOpMnbjv6up58ESF6RyvE2gJyh0m8boEl2ttvA>
-X-ME-Proxy-Cause: dmFkZTEaQS2vyjtS9yHqYICBXsGsA/4Vz/9Q8t1XGy4fvuGA+j6QrqBDiqn46EPFuYbhhr
-    MYK+rDkdFNGO5PuTlSGBRHFGnLK3smUH3XSY3PqlHSquVBLbskKYfaNqbXRku2GJPtXJz1
-    vCyfMNs66jBrmMiF9HF9dnoc3POwKOsouv8Z/DSONaKJFV80f+XqXdkX2VV9evxfa8y2ve
-    wQ7p6yR/Fl11QwzYzn7B3wNPfLKmnKPiTq21ZKGOr0YQrRbsPg+WApLvc9yB6NiFlivPSW
-    hQ1qLO+LmffpLaoiA1squnbcnXBrNKmi33gNys/LWMneSaNSejQ5x66pwcRIif77zECBDX
-    jC9BKQRz3h/770oOaw81KNEO4yaUQgdkO8TpG2nC4Mb9rJtJR89EZFkhYP8iL2qQ7nfXzY
-    wCIsDbY2BAL63GaPiu00trWcTdv1hfEuvjZnrDeCrIeFYKPb5ojaXo7Ivg+FrFdhN1jVX1
-    sPrZDTMaSe0MRpFOEKlqPHXmflWi/Y+Fu1dtc2rHkkRp89/77gz/dR0CByGZpHZxroCUzM
-    SGnVR0BAc0oemYdjfcC4k5XPBiR9PuGQuBq+PiTlHyHOP/vmTkaRkqV45yyea8A6wX1zsL
-    W6fFzypnfwkA0TBSHFjStXcE/wVglz0BKSoyKIjm17FQ7AaW1WOnNIiyvZMA
-X-ME-Proxy: <xmx:TSgXa4Z2WvmvS-b3WHKsqPJwkejRHMaoZv89w3Z1XUKRgHqjXqrS3g>
-    <xmx:TSgXa-3s0ejthHkasqBtGjvXScd3EiPjE0DXtPAHpr27NclM8VP2tw>
-    <xmx:TSgXaxr1q_wbTRMKetH2sflWhjNmyQhUu2nVYT5BzWO21euCdMnudg>
-    <xmx:TSgXa_zmBuwPFM6CIDWASjI8uN7o1uXc5EWYZNYncPjXB27wy4vrRg>
-    <xmx:TSgXa6ANEVO-D7-b_JnHZNfkam4HVJVYNML15djWqb47WG1Of_sILEof>
+  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 16:42:44 -0500
+X-ME-Sender: <xms:VCgXa_fdBJlj-r6gnvEsOLaYXxAnsWT2N3O-eQJK_TssjOSXr0QVpQ>
+    <xme:VCgXawBAwTN6LJi1JMBnQ-W20ITiu0vc18X_bLNNPNM5YOIQ9yZA22QI-bmc66UBr
+    CIL-7DPjd11lbRpKKO1NWgjWX5ASewa5IlRXgNCfTK8wYdTbrMTa1IX>
+X-ME-Proxy-Cause: dmFkZTEY6Jg6dYpnOxzQe2/BpMnxDBSEyPc/UoQq4hBkjfFsm4diyXbiOYKpx/gBjTBImU
+    ehDLHx/PP5oJzaFnrXxEpLZ5qutCmaS87RAm3aosVzuJevtg3aova7h2xSQeT3ovy6fOms
+    HslCneMO/4v1hkd/emjr7EguQH6x/kJ0Z2pvL/DpPBZhU3tKXNzqFKtzyrkrLySERJ0On5
+    2cCNt8nSxqQ0ht4BNFPOrcu7GOEkSF30FMBjbydQ6cBnSixkNoreCRnDkl/VxgPVsGsX2C
+    b8AAsypFRdEHE/7HXXyI0QzxyEVyHGWy52VdjrtgBjMuUQt7pAAe/rYXaAlqQy3iwlEHgl
+    JE6uOxz/1c0kYEbJRv/2IOCC9c+tIPGp8HavD87xmLLUrpYfXod1IfyGC+LWBgbFn1WvwV
+    OnwIyPzz6PxFrYJ7aqdx8+uFPhFfGr7ru95rL4Jhc6U1/J4BcQKcnJWCeanso10POAz3CD
+    0ttJBB7tlRDK9J4TPB8KbKTCGxJMQ9rCXJMtPL13zFpWaNAgGCc4zfQn2wQ3YkpDGrxqvf
+    TnQmp0Ezzd8NWiCQQWxbsjwNmKdQAhO7PSSowf8D3EZqJwrZOHeoCAakejcF5+WnNVDSGt
+    5sm/WdGTZWY75bbV28RnA3dXC/U5V7qPA68WUCtTAma7zTIVrVhbkPV3jsyQ
+X-ME-Proxy: <xmx:VCgXa1nWXApl4Wgela0_rasjUWBtM_daJOw7r-jthoeKcbb8ObEruw>
+    <xmx:VCgXa8RLcJmMmCHwdRn28f8THjbrlzBirFo9gLiL3bzq5zv1yMYt1w>
+    <xmx:VCgXa6WAg1ltATUOIODuoXvZzScS-9kJefz6tpI09l2BulDVCnEq6g>
+    <xmx:VCgXayszUEmTVyhDuanvUCjIoUpBVGHPEl6YjFxQrlD15Emj5rNFag>
+    <xmx:VCgXa6O3DOOZbfVwFiw-DjUbGqC99fsUI-iZybQX7Pxw3sq-1N-YNjGY>
 Feedback-ID: iccae4b50:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id DE52AF6008B; Mon,  7 Dec 2026 16:42:36 -0500 (EST)
+	id 6028AF60088; Mon,  7 Dec 2026 16:42:44 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -78,7 +78,7 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-ThreadId: AaFrYcZdFvaR
-Date: Mon, 07 Dec 2026 16:42:16 -0500
+Date: Mon, 07 Dec 2026 16:42:23 -0500
 From: "Chris Mason" <mason@kernel.org>
 To: rostedt@goodmis.org, mhiramat@kernel.org, petr.pavlu@suse.com,
  linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org
@@ -88,57 +88,89 @@ Cc: mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
  memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
  yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
  mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-Id: <20261207201254.15208-1-mason@kernel.org>
-Subject: [PATCH v2 0/4] tracing: Reject event references on coming modules
+Message-Id: <20261207201254.15208-3-mason@kernel.org>
+In-Reply-To: <20261207201254.15208-1-mason@kernel.org>
+References: <20261207201254.15208-1-mason@kernel.org>
+Subject: [PATCH v2 2/4] module: Move strong_try_module_get() to module.h
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-Hi everyone,
+This is a prep patch that allows us to call strong_try_module_get() from
+tracing code.
 
-This is v2 of the AI generated fix for perf events on modules that fail to load.
+The later commit "tracing: Reject event references on coming modules"
+uses it to refuse references to modules that are still loading.
 
-v1 checked the module state in tracing, and as Steven said, that's not up to the
-callers.  Petr suggested strong_try_module_get() for the same checks in BPF, so
-tracing and BPF both use it now.
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+ include/linux/module.h | 26 ++++++++++++++++++++++++++
+ kernel/module/main.c   | 18 ------------------
+ 2 files changed, 26 insertions(+), 18 deletions(-)
 
-- Patch 1: a fix for strong_try_module_get() itself.  symbol_get() can hit its
-  BUG_ON() while a module is unloading.
-- Patch 2: prep patch.
-- Patch 3: the fix for tracing.
-- Patch 4: BPF uses the function too.
+diff --git a/include/linux/module.h b/include/linux/module.h
+index 76f4f35964773..1b386d48a7440 100644
+--- a/include/linux/module.h
++++ b/include/linux/module.h
+@@ -892,6 +892,32 @@ static inline void add_taint_module(struct module *mod, unsigned flag,
+ }
+ #endif /* CONFIG_MODULES */
+ 
++/**
++ * strong_try_module_get() - take a reference to a module that has loaded
++ * @mod: the module, or NULL for built-in code
++ *
++ * Unlike try_module_get(), this fails while @mod is still loading, because a
++ * failed load frees the module despite references.
++ *
++ * The caller must keep @mod from being freed during the call.
++ *
++ * Return: 0 on success, -EBUSY if @mod is in MODULE_STATE_COMING, -ENOENT
++ *         otherwise.
++ */
++static __always_inline int strong_try_module_get(struct module *mod)
++{
++	if (mod && mod->state == MODULE_STATE_COMING)
++		return -EBUSY;
++	/* try_module_get() accepts MODULE_STATE_UNFORMED */
++	if (mod && mod->state != MODULE_STATE_LIVE)
++		return -ENOENT;
++	/* With __always_inline, the module_get trace event shows our caller */
++	if (try_module_get(mod))
++		return 0;
++	else
++		return -ENOENT;
++}
++
+ #ifdef CONFIG_SYSFS
+ extern struct kset *module_kset;
+ extern const struct kobj_type module_ktype;
+diff --git a/kernel/module/main.c b/kernel/module/main.c
+index 56eb3683349e2..93125ce5d20e4 100644
+--- a/kernel/module/main.c
++++ b/kernel/module/main.c
+@@ -176,24 +176,6 @@ int unregister_module_notifier(struct notifier_block *nb)
+ }
+ EXPORT_SYMBOL(unregister_module_notifier);
+ 
+-/*
+- * We require a truly strong try_module_get(): 0 means success.
+- * Otherwise an error is returned due to ongoing or failed
+- * initialization etc.
+- */
+-static inline int strong_try_module_get(struct module *mod)
+-{
+-	if (mod && mod->state == MODULE_STATE_COMING)
+-		return -EBUSY;
+-	/* try_module_get() accepts MODULE_STATE_UNFORMED */
+-	if (mod && mod->state != MODULE_STATE_LIVE)
+-		return -ENOENT;
+-	if (try_module_get(mod))
+-		return 0;
+-	else
+-		return -ENOENT;
+-}
+-
+ /**
+  * add_taint_module: add a taint flag if not already set for a specific module
+  * @mod: pointer to the module that caused the problem
 
-A few other places can use freed memory if a load fails, and this series doesn't
-change them: validate_probe_symbol(), trace_fprobe_create_internal(),
-register_kprobe(), register_fprobe(), and perf events on synthetic events that a
-module has created.
-
-AI generated tests reproduce the use-after-free and the BUG_ON(), and both are
-gone with these patches.  The ftrace and BPF selftests give the same results as
-before.
-
-Changes since v1:
-
-- Patch 3: use strong_try_module_get() (Steven, Petr).
-- Patches 1, 2 and 4: new.
-
-v1: https://lore.kernel.org/all/20261204130200.15208-1-mason@kernel.org/
-
-This is on top of v7.4-rc6, and patch 4 needs the bpf fixes in there.  In
-linux-next, patch 2 conflicts with "module: Add stubs.c for CONFIG_MODULES=n
-module_put_and_kthread_exit()", and both sides stay.
-
-Chris Mason (4):
-  module: Remove BUG_ON() from strong_try_module_get()
-  module: Move strong_try_module_get() to module.h
-  tracing: Reject event references on coming modules
-  bpf: Use strong_try_module_get()
-
- include/linux/module.h       | 26 ++++++++++++++++++++++++++
- include/linux/trace_events.h |  2 +-
- kernel/module/main.c         | 16 ----------------
- kernel/trace/bpf_trace.c     | 10 ++--------
- kernel/trace/trace_events.c  |  2 +-
- 5 files changed, 30 insertions(+), 26 deletions(-)
-
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
