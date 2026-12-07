@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674134;
-	b=uhONb+oma/E6QFSi+PHpQFL/nfsCXUtcSTtGzgmWoTZGn/n8jT/LSymqV2GxslnGVH2Q
-	 Ou/RxSXrGqQS6aCUdhPL2dTwe6F645Uk8sP9gC3a0GcDSXf/K6oOKtINh29m1ZJK3U2rO
-	 3cEuUjpCzKXK4I0Gffq6R1S5IwRzPiO7OliA8xvgyk0XWnssT9eLQCQ2xhq6UYE2yS1an
-	 Mj1nzPiAL+neEACcVv74e6mOAXVGMtBpWPCL9R68gkEFnHUGjPXPLLYDQT23y1xX6PyCZ
-	 8YujYKd4XjuvDSJhtSqxRJzkAYldSRSiq7L8BEOw2/DJWiABdv/KnHP5GjKRF2mbxuA==
+	t=1796674135;
+	b=hWjBco1yTO6Zu7NT00aWldVq0WkTi8DfZO2OO8JOYq8cCkZxFvJ0p0ME04MHizrFe7Rv
+	 NzYuMrQBg+eTE4jF+KDdAWImrCMH9zslmWCWwqs6pYyK044G3ydoOPFwztCxKiC1FkYdj
+	 3MB5lfD63JaTAO/sm3JueSNm8nnMFMR+k+7qAaPr+uveI79ybwtz3PtgJh9R33uIitl+Y
+	 a7xXJ63xCzQWtgjv1svci/+8IPMoW8gXN2qxClpBFSfZENzq3KVSrs83jXPCPcPKQ6n7m
+	 ABpfDlRs8CbJUI+Sgqj7f3NaYU/gQ+VFSBl4PHIEIcl0XN1p0XrKDUuN9kTLCtbtvtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674135;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=G9a2lO/BhmA8CihiuFGs1H8eEc/EwLN6Kr7xcXkljlo=;
-	b=dgukCSg1EYlJsyhQRUgIMpLRYoHwAk8DKEgIFgI4AmpKCTgrX05C4e9D7cQdWfN/Kd43
-	 nMkpTDUE4ke1fdH76yi7LNWwznUGQvxAJiO5cWC8SFliP4YlzKxCJCSILCU0nvGT+jHO/
-	 LCiUZv3s1ulipj528Pv1eyfTBP+z5s61n8BgUxzo51t7D6hfDjIGWdGVCcUZWu8FHU0em
-	 3njjToivNDuJPNzyqomBdH1iqZfyn9AgFL2BwbAOd9w1+f4jam+eRF7K2/WOVnavrsohz
-	 cx/oH0QMDUoTK4ySYpef14OYYUJbs+vE4VxbsHGvy7O/VM+FlVKq406kh38F/1qkyIw==
+	bh=KpsLI5FZcaB7NF5VazhBsmtrGfcOFTDh0AjjfhwEoho=;
+	b=e87HwBp54YnN5vC+TjtRaPvz4L5WgDjS2M4Bzqh/chaAOxjl/a0mdnAxSwnR+DV546kD
+	 9hKmWn7QIOr/xZQkwoDgwXJ1pA05vatGReg4G+RvZiHhFnqfOI7JQ7hHHpLr5ib7oF2PH
+	 d1Hfob46adwNHKqFYI2oE0pnftUt5HOfastaSryxz29At/1n+LBDIz1ZH8fQY+R0kGrYY
+	 v/eiJxdJQ10goCs8xT6EL3PdzGbq/qEduFe6fohI5u0V6d0jX8STTS7eZgHbr8COfLLmp
+	 n+GJlRgjMnLVtIFHG4hQvjPqYmnJQDKoz8BUiUlcLK+L1Pp47DOSg3Bq5hg3zH38NJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--tavip.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fvj9FGGA;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TgzwymDi;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D0F606A685
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 20:08:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0D0F606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9497C606A334
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 20:08:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9497C606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tavip.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fvj9FGGA
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-86313f7f4faso4485149a34.1
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 12:08:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TgzwymDi
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b4139b7abcso83025a91.3
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 12:08:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796674132; x=1797278932; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796674134; x=1797278934; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=G9a2lO/BhmA8CihiuFGs1H8eEc/EwLN6Kr7xcXkljlo=;
-        b=fvj9FGGAGSdpwnayZ32Zl95FYpOuZ9PDLfTzQABTa02FRCHG4AeaqjiyRoHk8UXhXm
-         Xfzp3T3rnOZfgyUWG0NboLe23/JlkfbmHlNdz0siLEWoztgl/wKszTDhVfg62YwYavQD
-         4NxfM2U3jjtgo0+IaNZ34aYLX2Ro4cltbggA3Etuf5r1yUlRlB5zeYdQxOU5OUYaN+gd
-         ynylrShO8lZny+81i2A1YJaG1THtbjiJJFP2/qC0BSqOtMvKsgMjnTmJfAVfEJ3fxku7
-         jhsbWWUkgX42D/4WWER9PpaMI8eHcRt0DV0QlR0sYNA2RhePUu+vFcNCkAdT2ynxf29K
-         /hmQ==
+        bh=KpsLI5FZcaB7NF5VazhBsmtrGfcOFTDh0AjjfhwEoho=;
+        b=TgzwymDieA9x/bdbrrVdzQTSMlbvcNwDHTk6WqpM4zuEudXC47AUnmDXLuApgInTIR
+         B9r11sz99CmTeb1L0z/US30Ahvn01u/MgGYeUokItDC674JrTHGf/kEpdSPfklXAsNqO
+         b4HF1xEyByNEprNr1Tv8utdpvEUeDrrrjOoDgWOLRXHPDf7D13BDTrZAQ/WYadsB/oc9
+         lIGdQYWbhDWqlB9Tk2adszzb2pBXHMcO6/7lQP5+ML3G6uQwG7lpkr71op6H6Wb+1nn+
+         W8NIbS4zlAm3d6AvLPi07kXLm4uhX5cPNCPdD7N5PwzkbLoOSMBvHB/JTzMoXy6NDzm1
+         cetA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796674132; x=1797278932;
+        d=1e100.net; s=20260707; t=1796674134; x=1797278934;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=G9a2lO/BhmA8CihiuFGs1H8eEc/EwLN6Kr7xcXkljlo=;
-        b=pAuoRCJOLNpROdK9Ga2tt6VUC6HpRWG4MogkV3KRvWUcQik+pg2qRAncZW6UM+YipM
-         qp4+P1+oOUfP57a0A47/wZiBtX63aedJIj9cinkdKczyqyraF4ZcLiPc9kiAUcgpTF04
-         GRfBcnO0i4xdrW4m2A1dyI5U0qd7lDwHH3/DjYN74y1M4GzkdBBORdyAM7jIeIHF9Chi
-         4cpw9rnvt24f7MVHwhP+eNEVNbBb5Mjy0A0F/t1TvYe7qjwePNOqhXjNljmRGUxgU6P6
-         McFhedjELOe7Jhj82R8f92rmoeoLJn1ij7xNPUN8ZQMaMb1RSpPe+ekATy0cWIJECq6l
-         qg2g==
-X-Forwarded-Encrypted: i=1; AL+hErGXRIKtUHHy+bZ5JXa2NhB9WGKk9l792UzCy2hTvBX6YGqJ3vRitYYe33z5akMkY4PYbLc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+3hR0DD5L4Kj5wEJwzlEArH/3lcuplGfPcW5V0hisdimWHwKQI
-	Li505PL36bvqez0Q0Uc2611RoeGW+fA+e/SHwe4Yq5wQCqnhnkxlr5YDnCN9A+Gl32vFBf8OmkA
-	26Q==
-X-Received: from otjf5-n1.prod.google.com ([2002:a05:6830:a0c5:10b0:82b:27e4:68be])
- (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:3494:b0:862:c089:d895
- with SMTP id 46e09a7af769-863f884f796mr10987264a34.0.1796674132115; Mon, 07
- Dec 2026 12:08:52 -0800 (PST)
-Date: Mon,  7 Dec 2026 20:08:40 +0000
+        bh=KpsLI5FZcaB7NF5VazhBsmtrGfcOFTDh0AjjfhwEoho=;
+        b=HvP4ZQcFA1+8IpfcVsYEoTkEKuXzev0BWSWgeFYynNoF3uo0d3s0MwzeHmSmSTvKp5
+         3rl0mqjf2XD+G6eCi3zNcyO+0Qy77hELHwdOSLrxJSJc9kNDxI48ics0b/jXon32P4Hc
+         Tsrr0VVMOj7xy5WPQsKWw4K+rH8ujpRqogyRp+H+ps9XQHdo0MX0bNBKBxzgpxwVmv1u
+         MyzwpZj9f3GTW94FPf2P0CV1mRp7t3/ijZkT2qCaFslMGaIrnyw11wuoiWhPteHRShII
+         7wNzuC2LS0vtK4sK+I0kmjY/GZbPH1dnMJHzjI8ZmSJHfXveV7fxrPWwXUrEzvieg/0u
+         qv6A==
+X-Forwarded-Encrypted: i=1; AL+hErF8s2ISvjd4uHH3lJpYgQcZq0ZYueXpviaKaROnT6OO4f5uzM4PrIsCsxmVbY4qCPZiukk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyJdtC0YrCchabiyhmZqqYW+hxifbmaexp8GkPbgAcEPoAWjqx
+	7Gnry7hMfXZIXdBSKmtL3Nh0TLcdzalmG5Y1Lo+rCUg48G9sJ5vglmn27WTRw/GBv+VGiHjs8ps
+	/oQ==
+X-Received: from pjbnc14.prod.google.com ([2002:a17:90b:37ce:b0:3b4:33e:4471])
+ (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:164f:b0:3b5:4f49:b828
+ with SMTP id 98e67ed59e1d1-3b5e06fccb6mr9605584a91.67.1796674133777; Mon, 07
+ Dec 2026 12:08:53 -0800 (PST)
+Date: Mon,  7 Dec 2026 20:08:42 +0000
 In-Reply-To: <cover.1796673102.git.tavip@google.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1796673102.git.tavip@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <fa7f6e2bdd27a01981bcb64eb192c489822e02a5.1796673102.git.tavip@google.com>
-Subject: [PATCH net v2 4/8] inet: frag: propagate unreadable flag during
- fragment reassembly
+Message-ID: <27e1ce48dfbdf09cb07d47546ca697f15de2098d.1796673102.git.tavip@google.com>
+Subject: [PATCH net v2 6/8] tls: handle skb_copy_bits() errors in tls_strp
 From: Octavian Purdila <tavip@google.com>
 To: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
 	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -97,124 +96,210 @@ Cc: Mina Almasry <almasrymina@google.com>, Stanislav Fomichev <sdf@fomichev.me>,
 	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-When IP fragment reassembly combines fragments that land on different RX
-queues (for example a readable first fragment followed by an unreadable
-net_iov fragment from a devmem or io_uring zcrx queue), the reassembled
-head skb keeps head->unreadable clear while chaining the unreadable
-fragment onto head->frag_list. Subsequent callers that check
-skb_frags_readable(head) before pulling or copying data -- notably
-__pskb_pull_tail() -- then hit BUG_ON(skb_copy_bits()) when reaching the
-unreadable frag_list member.
+tls_strp_skb_copy() and tls_strp_copyin_frag() wrap skb_copy_bits() in
+WARN_ON_ONCE() and ignore its return value. When skb_copy_bits() fails
+(for instance with -EFAULT on unreadable net_iov fragments in the
+receive queue), tls_strp triggers kernel warnings and advances skb->len,
+skb->data_len, and fragment sizes over uninitialized pages allocated by
+alloc_page() or alloc_skb_with_frags().
 
-Similarly, when inet_frag_reasm_prepare() wraps an unreadable first
-fragment that already carries a frag_list into a freshly allocated
-clone skb, clone->unreadable was left clear.
+Handle skb_copy_bits() failures generically across tls_strp:
 
-Propagate fp->unreadable onto head->unreadable in
-inet_frag_reasm_finish() when chaining fp onto head->frag_list (after
-skb_try_coalesce() declines mismatched readability), and copy
-head->unreadable onto the wrapper skb in inet_frag_reasm_prepare().
-Unlike rejecting mixed-readability fragments outright, this preserves
-fragmented datagrams for consumers such as io_uring zcrx that handle
-readable and unreadable fragments individually.
+- Return ERR_PTR(err) from tls_strp_skb_copy(), tls_strp_msg_make_copy(),
+  and tls_strp_msg_detach() so callers distinguish permanent copy errors
+  such as -EFAULT from -ENOMEM instead of misreporting them or
+  scheduling tls_strp_wq retries, and clear skb->unreadable on the
+  freshly allocated readable copy in tls_strp_skb_copy() after
+  skb_copy_header().
+- Abort the strparser and return the error in tls_strp_copyin_frag()
+  (before advancing skb/frag lengths) and in tls_strp_copyin_skb() for
+  non-ENOMEM failures, and propagate tls_strp_read_copyin() errors from
+  tls_strp_read_copy().
 
-Because head->unreadable can now be set while head's own frags[0] is a
-readable page (with the unreadable net_iov living in frag_list), update
-validate_xmit_unreadable_skb() to check skb_frag_net_iov() instead of
-unconditionally calling netmem_to_net_iov(), and validate any
-unreadable frag_list members as well.
+Together with the existing skb_copy_bits() check in tls_rx_msg_size()
+and the skb_to_sgvec() check in tls_decrypt_sg(), this handles
+unreadable skbs cleanly without adding explicit readability checks in
+TLS.
 
 This issue was found by code inspection while developing per-socket
-devmem RX and reproduced and verified with the accompanying net_test
-KUnit tests.
+devmem RX.
 
 Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
 Signed-off-by: Octavian Purdila <tavip@google.com>
 ---
- net/core/dev.c           | 39 ++++++++++++++++++++++++++++-----------
- net/ipv4/inet_fragment.c |  2 ++
- 2 files changed, 30 insertions(+), 11 deletions(-)
+ net/tls/tls_strp.c | 64 +++++++++++++++++++++++++++++-----------------
+ net/tls/tls_sw.c   |  9 ++++---
+ 2 files changed, 46 insertions(+), 27 deletions(-)
 
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 3202166848563..9d5ffe3bfe665 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -4168,12 +4168,35 @@ static struct sk_buff *sk_validate_xmit_skb(struct sk_buff *skb,
+diff --git a/net/tls/tls_strp.c b/net/tls/tls_strp.c
+index 53d3256d0114a..090756950676b 100644
+--- a/net/tls/tls_strp.c
++++ b/net/tls/tls_strp.c
+@@ -48,20 +48,25 @@ tls_strp_skb_copy(struct tls_strparser *strp, struct sk_buff *in_skb,
+ 	skb = alloc_skb_with_frags(0, len, TLS_PAGE_ORDER,
+ 				   &err, strp->sk->sk_allocation);
+ 	if (!skb)
+-		return NULL;
++		return ERR_PTR(-ENOMEM);
+ 
+ 	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
+ 		skb_frag_t *frag = &skb_shinfo(skb)->frags[i];
+ 
+-		WARN_ON_ONCE(skb_copy_bits(in_skb, offset,
+-					   skb_frag_address(frag),
+-					   skb_frag_size(frag)));
++		err = skb_copy_bits(in_skb, offset,
++				    skb_frag_address(frag),
++				    skb_frag_size(frag));
++		if (unlikely(err)) {
++			kfree_skb(skb);
++			return ERR_PTR(err);
++		}
+ 		offset += skb_frag_size(frag);
+ 	}
+ 
+ 	skb->len = len;
+ 	skb->data_len = len;
+ 	skb_copy_header(skb, in_skb);
++	skb->unreadable = 0;
  	return skb;
  }
  
-+static bool skb_devmem_xmit_dev_ok(const struct sk_buff *skb,
-+				   const struct net_device *dev)
-+{
-+	const struct skb_shared_info *shinfo = skb_shinfo(skb);
-+	const struct sk_buff *iter;
-+
-+	if (shinfo->nr_frags > 0) {
-+		const struct net_iov *niov =
-+			skb_frag_net_iov(&shinfo->frags[0]);
-+
-+		if (niov && net_is_devmem_iov(niov) &&
-+		    READ_ONCE(net_devmem_iov_binding(niov)->dev) != dev)
-+			return false;
-+	}
-+
-+	if (unlikely(skb_has_frag_list(skb))) {
-+		skb_walk_frags(skb, iter) {
-+			if (!skb_frags_readable(iter) &&
-+			    !skb_devmem_xmit_dev_ok(iter, dev))
-+				return false;
+@@ -73,8 +78,8 @@ static struct sk_buff *tls_strp_msg_make_copy(struct tls_strparser *strp)
+ 
+ 	skb = tls_strp_skb_copy(strp, strp->anchor, strp->stm.offset,
+ 				strp->stm.full_len);
+-	if (!skb)
+-		return NULL;
++	if (IS_ERR(skb))
++		return skb;
+ 
+ 	rxm = strp_msg(skb);
+ 	rxm->offset = 0;
+@@ -104,7 +109,7 @@ struct sk_buff *tls_strp_msg_detach(struct tls_sw_context_rx *ctx)
+ 		 */
+ 		skb = alloc_skb(0, strp->sk->sk_allocation);
+ 		if (!skb)
+-			return NULL;
++			return ERR_PTR(-ENOMEM);
+ 
+ 		swap(strp->anchor, skb);
+ 		return skb;
+@@ -126,8 +131,8 @@ int tls_strp_msg_cow(struct tls_sw_context_rx *ctx)
+ 		return 0;
+ 
+ 	skb = tls_strp_msg_make_copy(strp);
+-	if (!skb)
+-		return -ENOMEM;
++	if (IS_ERR(skb))
++		return PTR_ERR(skb);
+ 
+ 	tls_strp_anchor_free(strp);
+ 	strp->anchor = skb;
+@@ -214,7 +219,7 @@ static int tls_strp_copyin_frag(struct tls_strparser *strp, struct sk_buff *skb,
+ 	unsigned int nfrag = skb->len / PAGE_SIZE;
+ 	size_t len, chunk;
+ 	skb_frag_t *frag;
+-	int sz;
++	int sz, err;
+ 
+ 	if (unlikely(nfrag >= skb_shinfo(skb)->nr_frags)) {
+ 		DEBUG_NET_WARN_ON_ONCE(1);
+@@ -228,10 +233,14 @@ static int tls_strp_copyin_frag(struct tls_strparser *strp, struct sk_buff *skb,
+ 	if (!strp->stm.full_len) {
+ 		/* Assume one page is more than enough for headers */
+ 		chunk =	min_t(size_t, len, PAGE_SIZE - skb_frag_size(frag));
+-		WARN_ON_ONCE(skb_copy_bits(in_skb, offset,
+-					   skb_frag_address(frag) +
+-					   skb_frag_size(frag),
+-					   chunk));
++		err = skb_copy_bits(in_skb, offset,
++				    skb_frag_address(frag) +
++				    skb_frag_size(frag),
++				    chunk);
++		if (unlikely(err)) {
++			tls_strp_abort_strp(strp, err);
++			return err;
 +		}
+ 
+ 		skb->len += chunk;
+ 		skb->data_len += chunk;
+@@ -266,10 +275,14 @@ static int tls_strp_copyin_frag(struct tls_strparser *strp, struct sk_buff *skb,
+ 	while (len && strp->stm.full_len > skb->len) {
+ 		chunk =	min_t(size_t, len, strp->stm.full_len - skb->len);
+ 		chunk = min_t(size_t, chunk, PAGE_SIZE - skb_frag_size(frag));
+-		WARN_ON_ONCE(skb_copy_bits(in_skb, offset,
+-					   skb_frag_address(frag) +
+-					   skb_frag_size(frag),
+-					   chunk));
++		err = skb_copy_bits(in_skb, offset,
++				    skb_frag_address(frag) +
++				    skb_frag_size(frag),
++				    chunk);
++		if (unlikely(err)) {
++			tls_strp_abort_strp(strp, err);
++			return err;
++		}
+ 
+ 		skb->len += chunk;
+ 		skb->data_len += chunk;
+@@ -299,8 +312,13 @@ static int tls_strp_copyin_skb(struct tls_strparser *strp, struct sk_buff *skb,
+ 	chunk = min(chunk, in_len);
+ 
+ 	nskb = tls_strp_skb_copy(strp, in_skb, offset, chunk);
+-	if (!nskb)
+-		return -ENOMEM;
++	if (IS_ERR(nskb)) {
++		int err = PTR_ERR(nskb);
++
++		if (err != -ENOMEM)
++			tls_strp_abort_strp(strp, err);
++		return err;
 +	}
-+
-+	return true;
-+}
-+
- static struct sk_buff *validate_xmit_unreadable_skb(struct sk_buff *skb,
- 						    struct net_device *dev)
- {
--	struct skb_shared_info *shinfo;
--	struct net_iov *niov;
+ 
+ 	shinfo = skb_shinfo(skb);
+ 	if (!shinfo->frag_list) {
+@@ -361,7 +379,7 @@ static int tls_strp_copyin(read_descriptor_t *desc, struct sk_buff *in_skb,
+ 		ret = tls_strp_copyin_frag(strp, skb, in_skb, offset, in_len);
+ 	if (ret < 0) {
+ 		desc->error = ret;
+-		ret = 0;
++		return 0;
+ 	}
+ 
+ 	if (strp->stm.full_len && strp->stm.full_len == skb->len) {
+@@ -425,9 +443,7 @@ static int tls_strp_read_copy(struct tls_strparser *strp, bool qshort)
+ 	strp->anchor->data_len = 0;
+ 	strp->anchor->truesize = round_up(need_spc, PAGE_SIZE);
+ 
+-	tls_strp_read_copyin(strp);
 -
- 	if (likely(skb_frags_readable(skb) ||
- 		   dev->netmem_tx == NETMEM_TX_NO_DMA))
- 		goto out;
-@@ -4181,14 +4204,8 @@ static struct sk_buff *validate_xmit_unreadable_skb(struct sk_buff *skb,
- 	if (dev->netmem_tx == NETMEM_TX_NONE)
- 		goto out_free;
+-	return 0;
++	return tls_strp_read_copyin(strp);
+ }
  
--	shinfo = skb_shinfo(skb);
--
--	if (shinfo->nr_frags > 0) {
--		niov = netmem_to_net_iov(skb_frag_netmem(&shinfo->frags[0]));
--		if (net_is_devmem_iov(niov) &&
--		    READ_ONCE(net_devmem_iov_binding(niov)->dev) != dev)
--			goto out_free;
--	}
-+	if (!skb_devmem_xmit_dev_ok(skb, dev))
-+		goto out_free;
+ static bool tls_strp_check_queue_ok(struct tls_strparser *strp,
+diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+index efff7a02aef2f..4a04d9242ed36 100644
+--- a/net/tls/tls_sw.c
++++ b/net/tls/tls_sw.c
+@@ -1527,10 +1527,13 @@ tls_decrypt_device(struct sock *sk, struct msghdr *msg,
+ 	rxm->full_len -= pad;
  
- out:
- 	return skb;
-diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-index f330d0a398233..0614d616569d0 100644
---- a/net/ipv4/inet_fragment.c
-+++ b/net/ipv4/inet_fragment.c
-@@ -639,6 +639,7 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
- 		head->truesize += clone->truesize;
- 		clone->csum = 0;
- 		clone->ip_summed = head->ip_summed;
-+		clone->unreadable = head->unreadable;
- 		add_frag_mem_limit(q->fqdir, clone->truesize);
- 		skb_shinfo(head)->frag_list = clone;
- 		nextp = &clone->next;
-@@ -710,6 +711,7 @@ void inet_frag_reasm_finish(struct inet_frag_queue *q, struct sk_buff *head,
- 				head->data_len += fp->len;
- 				head->len += fp->len;
- 				head->truesize += fp->truesize;
-+				head->unreadable |= fp->unreadable;
+ 	if (!darg->zc) {
++		struct sk_buff *skb;
++
+ 		/* Non-ZC case needs a real skb */
+-		darg->skb = tls_strp_msg_detach(ctx);
+-		if (!darg->skb)
+-			return -ENOMEM;
++		skb = tls_strp_msg_detach(ctx);
++		if (IS_ERR(skb))
++			return PTR_ERR(skb);
++		darg->skb = skb;
+ 	} else {
+ 		unsigned int off, len;
  
- 				*nextp = fp;
- 				nextp = &fp->next;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
