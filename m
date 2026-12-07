@@ -1,101 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796641806;
-	b=1RzqbB0aPQT7tq99KnVuK8iNDZb5FOtQGXYOUs/IzRKP/E3ppBxTJ9n6VRv+rYZeI2IB
-	 YVScnncQJnm81uiq+JQKo53dUlODdfAKgK5jGH3gtzkz2qCXS+Uadk0v5rvDjcckrWUZK
-	 mFrkqd4rgsl5QnLjWUUirg1OqZd+fwCP8Yrt4RV3sOu0SxM8GaPMaW0TUyE+Hu0BPGNQi
-	 KyS0OUKvWQdvgOt1nbdkIXre7voCzXWpTA9vxXPb9avrBGZtXIpUL3gDYLOYvD6ZtB+DU
-	 hskxUXG/zuDqFz5Kpdj7iZEGEdti177v3mC/5hWW2G0/THXbC/lY7iUpkR6SdF38ebw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641806;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=x/EZYbITHQn6rOJ1J3X1u/92+zQpfQdYcpft9Y1+BNw=;
-	b=s0+thpOqvPrswZ1VbWrQtCzyWXkTJvkZaN0KbksVbKpjbk2sZCaj99smZbpdtUHthaTp
-	 /lfZSpUNcTZTda4rhMJ9zdZM/S8b33sscGEjNYTda85rtTRE4sehc4/hhKH/KrWniMf9z
-	 5KuZWORXNA/Bnol+oto/C9iOVN1+2iwlXvUgPI/TCcQCCtrEUjzp/AcqkBbnBMlIREsf2
-	 FZ2VWUL/EGWymwmOgfeZO58mWuf+u2BZkUXpXgz0yS7eSOBJCZ2o6sYKfxN1gokqgs79Z
-	 oBjkSoIF1NBaNB7YWfHwnCQBuGoMRVawvO7SU9X6+IAFR05abK/ZO5M/Qs4xEzWC0vg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pp52PMrX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796642027;
+	b=vwTIeijEXd6SUs3XOb1pYRscE90oep4SmfxFYa0cQNH7F0vPyfiXMAP/UKudI9NMSvWK
+	 hPYdsHNsio0P/D7f5i1p3g8vt/qwloZ2al9o+fNGxLwgTvUV0n7q64b/nYJMuT7G24ncU
+	 flx8Zxv56xMwd/IIDfAbQnbUjF9ksU0rZJXDJq8XVhCEeMZzcVnIlhtj5Dd/iKN64nVtu
+	 74MIzveD2ce0wf2vpUAAyo2q3Bq1eFMjE8C8AYj7IBdIjez/ABV0AL3WnBuPHAU9VXJLO
+	 2gu/cxFUDjJOZnl918fcCGyB3NCPLBgyOTYglALEcoOkeCgl5eDGDXujuoNZDFdl+Lw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642027;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
+	bh=ePCbcHrKMDbhikupkCU9JWWU9K26ZSekXmMeC9jd2jc=;
+	b=OKFO7tRcxWqOQmpOBtDf8YccUm5s9RwqqUyd9QReIOK+/TeDLratMgnd2QM9P/Is7Swd
+	 uxnplzHSht5mUqdjtUMrlav3mIr9XTQ/kWlqe8mBOhm5FiYI3wuRFCQsoOtc4LXfK4PPK
+	 C9lgCv6QpG70fdBQ2CFsQ/yZp3rj51KX68EZkVmL+P/Tzhe6VhcDoMgfQwhto/iZm+xnB
+	 Ux09iQ1Oien7+XBxeDYDmyBVPvyA1lgAGfK8B+2YOuMCMfcEym+GvpfRWyhZS49ZAdCGR
+	 tBrh2DsNzzNLDdxHb3i6xeUI+YZtYm+E+pASaQcPql/ZVzbRkZlUgyFVc/CtQ0ZRTrQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=VhAMQvvt;
+	arc=none smtp.remote-ip=113.46.200.227
+Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D03C606A322
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 11:10:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D03C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7898606A31D;
+	Mon,  7 Dec 2026 11:13:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7898606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pp52PMrX
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c554563b826so233177366b.1
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 03:10:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796641803; cv=none;
-        d=google.com; s=arc-20260327;
-        b=beVS0KjRtLm/HfFm/rZxvvMdPkS/h8i9r1rOqC/wHy72K3+GVRDGpuK5S+y2edBJvR
-         JX+sgv/AvOEC0v+SJHS2BMAvhdkwbnaCsghCe2s1tqDdi3vRadazSYqMdsapmoE4hud3
-         ZKm4uTJmKPHMegl66GrzUeMJN1Y0vH6WoumAXpiYhmzFpL6DovDM+xv2+bkzuT/BF5a2
-         elpqjuCoEs0Qv+aBo5MPP8oBDrNP/7fCF5G6+9WrA6zgWfimESdpH+4fFvFcqhSY125H
-         Yfir24ijhpz3juE0dN9r59sD7uisMDPbyBP/Kl82ClDP0YHGQuALj5hQWhCrmUIZRYW3
-         uaFA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=x/EZYbITHQn6rOJ1J3X1u/92+zQpfQdYcpft9Y1+BNw=;
-        fh=dx0Oad0XtW4oIMkaLI3/1ndKERYRp9FqawXCWyMVMIo=;
-        b=CM6diGUkKqDyg6FqK+XpV/qJ2ZP3etg/mXz5rVESRLiOYwWRdtZCe/MTow/TVC2QUb
-         mxTecDfchkzo0DcNceUdUO/C/lA8pF5CfNyJbApR+h5okeYk5ZF/2bkRVQ4SGr9I2AkE
-         71IBDMV8fypq0WrDv64gNgJ3T7o31q+ENwtmCij+dmY7iGCNzCuLIxP/n6/jTMBdvlOz
-         L+nv0HF3fQ7kbfuZdzyBCpuBmmiFQH1+RAuyldNPpqaXWS2lfzidTBDpy94M+97uoOOa
-         LO66lDXD7NYgHzo99oTLPMmXkpQ8iS96Dgs96tOan9zVA1dwSHGoCp9nnBL2yWAmIh/A
-         USjA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796641803; x=1797246603; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=x/EZYbITHQn6rOJ1J3X1u/92+zQpfQdYcpft9Y1+BNw=;
-        b=Pp52PMrX2dt6V0ziFALszz29PsHbQjJgrBEYF8+quwsTgDugwEFUn5lhBoe7JdQ0Ve
-         uzRsdfaAZTEefBvh5j5N9Q3mgUUyQc6RB3atZOLvWaVz5xWsU/9MIozC4dKXYGI27KpK
-         4swHo1jhOYkZEVB0E1fP+QBJ8Ukx+JW5m30DpJ2wxgPFW9PUpUTcSn/r7eGIxr9nNaB5
-         KqP1s3YfsGbPrnwLGfwoJJDsr9ItdJyoiKq1qUkoNxwaAgmCFgnVPNGnQpJ254KAwN6P
-         REXcqyh9sOQMwy/ZOI8nNON56W3yTtiEgoQJ8Io1/vnnnHsX4Z8YHx51awwvsbRbqHet
-         6+SQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796641803; x=1797246603;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x/EZYbITHQn6rOJ1J3X1u/92+zQpfQdYcpft9Y1+BNw=;
-        b=XvYelyvz9SvSJUx7kFyhmqjlORSzrYvkBNzGjHeg2f+jBM669Qp38zfbRu2ueIQTxJ
-         XInHSEsWua9ebUIbPVNt+i5BOuhoPHt1OacqF3HcZug5RpWtP34vX3Lk3E++2krMD0Ui
-         xGgNtV90euUifh+xVNBbsP7BCBNJCVOijr4u4BHXQD/9k1Zcrqz431dXMi7YqV1ISyOW
-         XK0F5fv0Ucz0/yVjXYcCnp29Yx/+glfDs/F3D5DyNwg/Op7T1t2pTQfmwrqgsp8BaqV5
-         89osZ1YeQx/tfRvhUKqHQA9ju9Mg30bZLNmr4cMNVbH/VbODKAFqb9pWO50bMBwqPVTs
-         kXXw==
-X-Forwarded-Encrypted: i=1; AL+hErFZfQQJvC4dzSREbzdWKJm7xWeRWcEfXaorWMh95e1DxBd7Ms6QfO9MtjXnQT8T0yUzlRs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ONlamRmK4xlVbUApE7kY97Bi4pjOCCGxxPpRFsyTwm6KKfKut
-	7sGgXJmddk/3CxU4EWIek1bDaIf7MqZrHJLudLJvagFDnt437eJp5DYGfXf9JOoZN/LSCFgh1L0
-	7tTgP5uyqc4bUS9V1CPugGTZ2gcOF5WU=
-X-Gm-Gg: AZFdTZfliGZskTyiRrPUzMsMJx21xMzj5Obet1mWBKYZCHIgae+BRBju0N3gxTR476R
-	O60ei3bGxV9nd+i4FSY0cB2K4SqlW0nwoaUcyvAtdNqomIjbhUAfF74TjVLRkqKxBH3ViMF99P0
-	bupEo/qT+bjc32tPoHiM/e7rTFr+JljHWgdKTAYyuBtX8VJKD4VPY7Ct68nfI76r9cPlwDoAh+S
-	prbVSZctGzAgkvlRsI1W91bk88c6Kwvid6Y5DzoPcm6pliYhEVNRTPj1aWlQ63qbxxslisxBrjh
-	QpDBP3bGWWavTZ/NWdLAZLG2Wki4BVfqMny0FmoVG7qRucLyevdcXNDwmjNYamzCtGUgN81L2in
-	bFGzcDRAGh1UVI/3MyD8Z309vuSw9ngIrh0qxxQI8U/+pKB/23XPzNl2ATPqARt6B0YngMV5558
-	I1Aq5qiF03czQ+kh0=
-X-Received: by 2002:a17:907:944d:b0:c55:27b1:2dfd with SMTP id
- a640c23a62f3a-c5527b1325amr341768066b.15.1796641802570; Mon, 07 Dec 2026
- 03:10:02 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=VhAMQvvt
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=ePCbcHrKMDbhikupkCU9JWWU9K26ZSekXmMeC9jd2jc=;
+	b=VhAMQvvtLcoAbGNTzdztVNwJDwlPGZJlp2XWAVJ9CYa+d38CEMUcYuMCMkDN1g9iNMbUuNW+A
+	RPd87JiRl6BuJTGVULdr2U+fZYEJ1lyQU89HlLdD+Y2NxnEQb3uS6p1oq7oVG6sjpeNC9beT3Cl
+	2puk7XMK/HxWgMbjFwjCmb8=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jjfbJ3rj7znTZ4;
+	Mon,  7 Dec 2026 19:13:00 +0800 (CST)
+Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
+	by mail.maildlp.com (Postfix) with ESMTPS id 848664057A;
+	Mon,  7 Dec 2026 19:13:42 +0800 (CST)
+Received: from octopus.huawei.com (10.67.174.191) by
+ whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 7 Dec 2026 19:13:41 +0800
+From: Cai Xinchen <caixinchen1@huawei.com>
+To: <nicolas.bouchinet@oss.cyber.gouv.fr>, <xiujianfeng@huawei.com>,
+	<paul@paul-moore.com>, <jmorris@namei.org>, <serge@hallyn.com>,
+	<shuah@kernel.org>, <kalevi@kolttonen.fi>, <maguicai@kylinos.cn>,
+	<caixinchen1@huawei.com>
+CC: <linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
+	<lujialin4@huawei.com>
+Subject: [PATCH v5 2/8] lockdown: remove useless decrement operation
+Date: Mon, 7 Dec 2026 19:44:27 +0800
+Message-ID: <20261207114433.2340643-3-caixinchen1@huawei.com>
+X-Mailer: git-send-email 2.18.0.huawei.25
+In-Reply-To: <20261207114433.2340643-1-caixinchen1@huawei.com>
+References: <20261207114433.2340643-1-caixinchen1@huawei.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,223 +73,41 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205172057.53933-2-bestswngs@gmail.com> <CAAVpQUDV5kNyQbcQk2RsOeR5h8xJiQMo0yEdU-2cvXpoaKxcsQ@mail.gmail.com>
-In-Reply-To: <CAAVpQUDV5kNyQbcQk2RsOeR5h8xJiQMo0yEdU-2cvXpoaKxcsQ@mail.gmail.com>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Mon, 7 Dec 2026 19:09:25 +0800
-X-Gm-Features: Aa3M54psPZ9Xq-SXfnPea0Ns1_WQVAegqq5I8Xgv4wnEEiEzAYjKhY0v-Mu3r64
-Message-ID: <CANgPUi0EoeBv7tukRpp6P6vMtU5Os5f20+TAWneQXM1ftu3NHw@mail.gmail.com>
-Subject: Re: [PATCH net v2] net: init sk_refcnt, sk_state, sk_bpf_storage on clone
-To: Kuniyuki Iwashima <kuniyu@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>, Neal Cardwell <ncardwell@google.com>, 
-	Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
-	Geliang Tang <geliang@kernel.org>, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, 
-	Xin Long <lucien.xin@gmail.com>, netdev@vger.kernel.org, mptcp@lists.linux.dev, 
-	linux-sctp@vger.kernel.org, bpf@vger.kernel.org, co+c4bff1ab7d214997@bugs.sh, 
-	Xiang Mei <xmei5@asu.edu>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
+ whupemk100010.china.huawei.com (7.152.184.41)
 
-Kuniyuki Iwashima <kuniyu@google.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=887=E6=
-=97=A5=E5=91=A8=E4=B8=80 12:25=E5=86=99=E9=81=93=EF=BC=9A
->
-> On Sat, Dec 5, 2026 at 9:21=E2=80=AFAM Weiming Shi <bestswngs@gmail.com> =
-wrote:
-> >
-> > sk_clone() allocates newsk via sk_prot_alloc() without __GFP_ZERO. With
-> > init_on_alloc off, sk_refcnt, sk_state, and sk_bpf_storage are
-> > uninitialized in security_sk_alloc(). sock_copy() skips sk_refcnt and
-> > calls security_sk_clone() while newsk is still half-initialized and
-> > newsk->sk_bpf_storage still points to the parent's storage. Early BPF
-> > hooks can call bpf_sk_storage_get() on newsk. It shifts by sk_state in
-> > sk_fullsock(), dereferences sk_bpf_storage, and calls
-> > refcount_inc_not_zero(&newsk->sk_refcnt). Uninitialized sk_refcnt can
-> > cause early free after sk_clone() sets it to 2, or refcount saturation
-> > and underflow in sock_put():
-> >
-> >   refcount_t: underflow; use-after-free.
-> >   kernel BUG at lib/refcount.c:37!
-> >   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-> >   RIP: 0010:refcount_warn_saturate (lib/refcount.c:37)
-> >   Call Trace:
-> >    <IRQ>
-> >    bpf_sk_storage_get_tracing (net/core/bpf_sk_storage.c:261)
-> >    bpf_prog_f686ef25e9cfe862_skst_fe+0x83/0xd3
-> >    bpf_trampoline_6442635922+0x4c/0xb4
-> >    sk_filter_charge (net/core/filter.c:1255)
-> >    sk_clone (net/core/sock.c:2594)
-> >    inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
-> >    tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
-> >    tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
-> >    tcp_check_req (net/ipv4/tcp_minisocks.c:934)
-> >    tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2173)
-> >   Kernel panic - not syncing: Fatal exception
-> >
-> > Initialize sk_refcnt, sk_state, and sk_bpf_storage in sk_prot_alloc()
-> > when __GFP_ZERO is not set. Remove the conditional refcount_set() in
-> > bpf_sk_storage_clone().  Move security_sk_clone() out of sock_copy() to
-> > after the clone is initialized and before it is exposed: before
-> > security_inet_csk_clone() in inet_csk_clone_lock() and
-> > mptcp_sk_clone_init(), and before sctp_sock_migrate() in
-> > sctp_clone_sock().
-> >
-> > Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM prog=
-rams")
-> > Reported-by: <co+c4bff1ab7d214997@bugs.sh>
-> > Assisted-by: LLM
->
-> This tag is obsolete.
+From: Kalevi Kolttonen <kalevi@kolttonen.fi>
 
-Will remove it in v3.
+The length of the written state is only used to strip the trailing
+newline; it is never read afterwards, so decrementing it while
+stripping the newline serves no purpose.  Drop the decrement, and with
+it the braces around the now single-statement if.
 
->
->
-> > Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-> > ---
-> > v2:
-> >   - Move security_sk_clone() out of sock_copy() into inet_csk_clone_loc=
-k(),
-> >     mptcp_sk_clone_init(), and sctp_clone_sock() (Kuniyuki Iwashima). P=
-lace
-> >     it before sctp_sock_migrate() in sctp_clone_sock(), since migration
-> >     already exposes and unlocks newsk via assoc->base.sk.
-> >   - Document the caller requirement in sk_clone().
-> > v1: https://lore.kernel.org/netdev/20261202185641.4035600-2-bestswngs@g=
-mail.com/
-> >
-> >  include/net/bpf_sk_storage.h    |  7 +++++++
-> >  net/core/bpf_sk_storage.c       |  7 -------
-> >  net/core/sock.c                 | 12 ++++++++----
-> >  net/ipv4/inet_connection_sock.c |  1 +
-> >  net/mptcp/protocol.c            |  1 +
-> >  net/sctp/socket.c               |  2 ++
-> >  6 files changed, 19 insertions(+), 11 deletions(-)
-> >
-> > diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storage.=
-h
-> > index 2926f1f00d65..6435c319ef11 100644
-> > --- a/include/net/bpf_sk_storage.h
-> > +++ b/include/net/bpf_sk_storage.h
-> > @@ -29,6 +29,10 @@ struct sk_buff;
-> >  struct nlattr;
-> >
-> >  #ifdef CONFIG_BPF_SYSCALL
-> > +static inline void bpf_sk_storage_init(struct sock *sk)
-> > +{
-> > +       RCU_INIT_POINTER(sk->sk_bpf_storage, NULL);
-> > +}
-> >  int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk);
-> >  struct bpf_sk_storage_diag *
-> >  bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs);
-> > @@ -38,6 +42,9 @@ int bpf_sk_storage_diag_put(struct bpf_sk_storage_dia=
-g *diag,
-> >                             int stg_array_type,
-> >                             unsigned int *res_diag_size);
-> >  #else
-> > +static inline void bpf_sk_storage_init(struct sock *sk)
-> > +{
-> > +}
-> >  static inline int bpf_sk_storage_clone(const struct sock *sk,
-> >                                        struct sock *newsk)
-> >  {
-> > diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
-> > index 1c59300af05c..02203b89e16e 100644
-> > --- a/net/core/bpf_sk_storage.c
-> > +++ b/net/core/bpf_sk_storage.c
-> > @@ -164,13 +164,6 @@ int bpf_sk_storage_clone(const struct sock *sk, st=
-ruct sock *newsk)
-> >         if (!sk_storage || hlist_empty(&sk_storage->list))
-> >                 goto out;
-> >
-> > -       /*
-> > -        * The maps lead to newsk as soon as an element is linked, but
-> > -        * sk_clone() sets sk_refcnt only later.  Until then it holds w=
-hatever
-> > -        * the slab object held before: no reference can be had yet.
-> > -        */
-> > -       refcount_set(&newsk->sk_refcnt, 0);
-> > -
-> >         hlist_for_each_entry_rcu(selem, &sk_storage->list, snode) {
-> >                 struct bpf_local_storage_elem *copy_selem;
-> >                 struct bpf_local_storage_map *smap;
->
-> Why are these churn still needed ?
+No functional change.
 
-Sorry, I forgot to explain this in the commit message.
+Reviewed-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
+Signed-off-by: Kalevi Kolttonen <kalevi@kolttonen.fi>
+---
+ security/lockdown/lockdown.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-bpf_sk_storage_init() was only to avoid #ifdef CONFIG_BPF_SYSCALL in
-sk_prot_alloc(), and zeroing sk_refcnt in sk_prot_alloc() made this
-refcount_set() redundant. I can drop the bpf_sk_storage.{h,c} changes in
-v3 and use #ifdef in sk_prot_alloc() instead.
+diff --git a/security/lockdown/lockdown.c b/security/lockdown/lockdown.c
+index 263dcc80d839..8648508d49b2 100644
+--- a/security/lockdown/lockdown.c
++++ b/security/lockdown/lockdown.c
+@@ -130,10 +130,8 @@ static ssize_t lockdown_write(struct file *file, const char __user *buf,
+ 		return PTR_ERR(state);
+ 
+ 	len = strlen(state);
+-	if (len && state[len-1] == '\n') {
++	if (len && state[len-1] == '\n')
+ 		state[len-1] = '\0';
+-		len--;
+-	}
+ 
+ 	for (i = 0; i < ARRAY_SIZE(lockdown_levels); i++) {
+ 		enum lockdown_reason level = lockdown_levels[i];
+-- 
+2.18.0.huawei.25
 
->
->
-> > diff --git a/net/core/sock.c b/net/core/sock.c
-> > index 5675053625e6..a4c0075aa4c4 100644
-> > --- a/net/core/sock.c
-> > +++ b/net/core/sock.c
-> > @@ -2262,7 +2262,6 @@ static void sock_copy(struct sock *nsk, const str=
-uct sock *osk)
-> >
-> >  #ifdef CONFIG_SECURITY_NETWORK
-> >         nsk->sk_security =3D sptr;
-> > -       security_sk_clone(osk, nsk);
-> >  #endif
-> >  }
-> >
-> > @@ -2283,6 +2282,11 @@ static struct sock *sk_prot_alloc(struct proto *=
-prot, gfp_t priority,
-> >                 sk =3D kmalloc(prot->obj_size, priority);
-> >
-> >         if (sk !=3D NULL) {
-> > +               if (!(priority & __GFP_ZERO)) {
-> > +                       refcount_set(&sk->sk_refcnt, 0);
-> > +                       WRITE_ONCE(sk->sk_state, 0);
-> > +                       bpf_sk_storage_init(sk);
-> > +               }
->
-> Same.
-
-I tested a kernel with only security_sk_clone() moved and
-init_on_alloc=3D0. security_sk_alloc() right below still runs before
-sock_copy(), so an lsm/sk_alloc_security prog calling
-bpf_sk_storage_get() hits uninitialized sk_state/sk_refcnt/sk_bpf_storage,
-or a dangling sk_bpf_storage on a recycled tcp_sock:
-
-  BUG: KASAN: slab-use-after-free in bpf_sk_storage_get+0x5ae/0x690
-  Call Trace:
-    <IRQ>
-    bpf_sk_storage_get+0x5ae/0x690
-    bpf_prog_1d4816f59791fee8_check_sk_alloc+0x43/0x60
-    bpf_trampoline_6442564797+0x65/0xfd
-    security_sk_alloc+0x168/0x230
-    sk_prot_alloc+0x122/0x280
-    sk_clone+0x81/0x1800
-    inet_csk_clone_lock+0x37/0x7b0
-
-Also in sk_clone(), sk_filter_charge() runs before
-bpf_sk_storage_clone(), where 22f100bd0134 zeroes newsk->sk_refcnt only
-if the parent has sk_storage. Our fentry/sk_filter_charge reproducer
-still panics on refcount underflow unless sk_refcnt is zeroed earlier.
-
->
->
-> >                 if (security_sk_alloc(sk, family, priority))
-> >                         goto out_free;
-> >
-> > @@ -2507,6 +2511,8 @@ static void sk_init_common(struct sock *sk)
-> >   *
-> >   * If @lock is true, the clone is locked by bh_lock_sock(), and
-> >   * caller must unlock socket even in error path by bh_unlock_sock().
-> > + * Caller must call security_sk_clone() once the clone is initialized
-> > + * and before exposing it to concurrent readers.
-> >   */
->
-> No need to add doc.
-
-Ok, will drop it in v3
-
-Thanks,
-Weiming
