@@ -1,115 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686572;
-	b=rFjMyQSipzV/8CmWyY87KJKiINz0r1GdeHE13cIlDYlDYsFF6K++SfM7V8J7kQr5y9/C
-	 DcL4SHHuYVXj2lL0bBdU2yWnJ4YJ95TQdO1alsZkzhhXcdu7zw9Jt3PjlwtsgJcyC6LzE
-	 9z0kac2HpM2x+golsIJQwvjrPJ5qSOchwqje/ug82ZOWoFjN2mGCzPFMHsBB1Li6GFSwH
-	 6+oNmSt+fKjU4tNtbaXh7uJQzDJruJKZ4mdG7Rp6FZ7xmn0SW5Kdlq3l9rApUwfSBQSfT
-	 hqGD1hxE1PDXptLM9w6f5v9wwyb/KDMXBv2gye9Wr6IqYif7BVuXAXyfMewYjSVbhcA==
+	t=1796686608;
+	b=NYGwa+loJjftYy+W4/UeXPl0YGEZNtSyeBkR8M6Ik/tSx9pnYaXh8Sfm7Tq8VNMoprbL
+	 xSwi4eHYIIcw5H2yIHFt/dsdGaPM09jNPFr+swS2qrQXs45UgdLoKNEpvkhAgHQlZckqd
+	 GyTBCIc6+2szQhT00wugaRYqERGX0nBc7HuNNQIT78caBbOmx65nYVhBsXOmzCtHhI8Ga
+	 Z+wTXvekQoNEfmWQcure/TzEEnesGgmTHUrFnZLvNle/5GWgSbrjCh6lkuPAqGkAOhle+
+	 WnYfCNrty87G/Tj7OpiqvcJWf+VaP//PTPQyEbt1MDHrsxFkkv4rWiLNbUTN/CZFneg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686572;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3eDhhJ/qHxkdQlA1zBRgbdnqGodd0W31PHr8hziWQ30=;
-	b=siE8BB/VlVG2fNd5q8CzWA7JFQypmMhty8SwEmO/wwnqq4PISP8DyIupEF3KdGU7z+3g
-	 BCxltt8SjEI9kztrAAEzrdAjMhTtLlqnvyG2ViiGP2JtbmB/H5HI7RZwXqb1YzocT30IT
-	 wJmseE6zVLUAvvwNW+fB9HYtLRu6WMUQfnUtUqWNSirHboXk/NrhVqEMlQ71Z5X+3qnxX
-	 yzfEK+wKqEJtV+O4uc0m+eLqd6lbI2aIQryjZ5LPs/m9Gr7J60/zDxxBcWbyhrIyYRfID
-	 GdhpimRZmUOMaZ7zdbWLpOyb1T6E1m4jVnU9lWBOMyI4SU16jABS823ROxjSVmdt8Sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686608;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=RItvus+68zhmMKNnMDiiygTJ4VdB0UeSS8p7qGw71lk=;
+	b=G76G1YWBiuS/LjWqeqv6kOdMcGPYpepTYk/H9bo6TEZ74xUX6AE3mBv0xpsS8YHKDBA6
+	 FYjUxwjFpPVvdlAQLDGA69wXBDfvN4Kfoe6FLBLiWITc2kGhPX4oxnu6sArULQ0MajVHa
+	 mBClWDHiOa0Ba8NhSK7gFcPUqUtQHk+4ScyodNZpYZnvqbjhtKfYMMSnzxhqnINuncrqc
+	 i4sD0Jd8s/RQpe9L27w9j8x8lCkNdkjlxZXqvu4vEL1bLMcD0ic5w2kk3Ot4xQwBmip4u
+	 Z5kQ8DQ8SjqSxPg4Nq/iB2Ba/GUeBrIJIYMcFPRIeXPdRzbcXG4Jm/qDEx5VRD+vmuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaCYJnFM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HENf+mpU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A7735606A336;
-	Mon,  7 Dec 2026 23:36:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E87CE606A335;
+	Mon,  7 Dec 2026 23:36:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaCYJnFM
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D08F71F00A07;
-	Mon,  7 Dec 2026 23:36:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HENf+mpU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FAF31F00936;
+	Mon,  7 Dec 2026 23:36:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796686572;
-	bh=3eDhhJ/qHxkdQlA1zBRgbdnqGodd0W31PHr8hziWQ30=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QaCYJnFMiQyNWWj69fNPmVOJ/qY3LZHe8y8v/J0b8hgaiK2xVQt8Iw5q0b1ScDeQa
-	 Ein8S4Uho5oBBDB4jZ4uBbQP4GnduFo8TZHU3s9RAYUwva3I79tjMEPlBbHnTaTMnD
-	 2X6RmIWWF8BE8xWAlMx/dHxgNzbYY2XbWAhxnN01XxWWStREBlbSwrhG+jSb6BzK1b
-	 iXW9Cc8ZCmU7pV+rAIzlyfXof0qYr2Sac2fBnWjb65gj+w9dRcyoVwfDzvL8rbN7uW
-	 ypVYclxgJ9yc2lVaMBGian7H15IyqwwD2mJkddp3RCYwgyCcNO1O1g4Ci3q2fiDh5S
-	 bRa8BNa5xBX5g==
-Date: Tue, 8 Dec 2026 01:36:08 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
-Message-ID: <axdC6M8UwEnO5HLN@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-22-jarkko@kernel.org>
- <axcSYFV-Cjia8tPy@kernel.org>
- <axcTRvhNbcwpRFoN@kernel.org>
+	s=k20260515; t=1796686607;
+	bh=RItvus+68zhmMKNnMDiiygTJ4VdB0UeSS8p7qGw71lk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HENf+mpUsAuDB7INjenQLcGI1bWUWrybDcXaS0TqiTYq7pQsZcWIcWBCd3+mlQRBr
+	 tr2MufWADKStm5jGkbiTG51l2klNpjJCgVVxAKCOlRRSZ7gQpOVgJVL0ICqL4cb9Ea
+	 H2kQm9+5mFZ8eg/p/pT0YPRRQ7AvrK1hQe5u1Y/foC1GTL03BQMMeaf8A/BT7rfF3C
+	 r22ExptI+7OmR/Gh2EY9s60WvHe7FMefC/6WAdyFvgLzl5/vQJ2q5nEDnjSif6GFS8
+	 xrsm5DfUrRLGI2uxXak2vWSmYsZ0pnMkTWR0rmLqWgFCYohEFUiUXQFFCAo7DDOj22
+	 aAGbw8e8iJdsQ==
+Message-ID: <sashiko-outbox-255397@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC v2 12/21] selinux: revalidate inherited files before
+ taking exec_update_lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
+ Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
+ Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
+In-Reply-To: <20261207-work-exec-update_lock-v2-12-74de97910ece@kernel.org>
+References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
+ <20261207-work-exec-update_lock-v2-12-74de97910ece@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 23:36:46 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -118,128 +63,94 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axcTRvhNbcwpRFoN@kernel.org>
 
-On Mon, Dec 07, 2026 at 10:12:59PM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 07, 2026 at 10:09:09PM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
-> > > Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
-> > > safely mutate process-wide filesystem state in place before spawning a
-> > > child into a target namespace set.
-> > > 
-> > > Add CLONE_INTO_RUNFD and struct clone_args.runfd
-> > > (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
-> > > whose root mount has been installed. Transition the run from
-> > > RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
-> > > process so it becomes PID 1, serialize concurrent entrants on waitq
-> > > until bootstrap resolves, and admit subsequent callers into the running
-> > > PID namespace until teardown begins.
-> > > 
-> > > Derive child credentials from current, require CAP_SYS_ADMIN and
-> > > CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
-> > > namespace, preserve caller umask, reset dumpability when exec_state
-> > > originates outside the target user namespace, commit time namespace vvar
-> > > mappings after copy_process() succeeds, and look up the live mount
-> > > namespace root. Call security_namespace_use() for each namespace of
-> > > the run that current is not a member of. Restrict companion flags to
-> > > CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
-> > > CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
-> > > 
-> > > Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
-> > > teardown scan between PID allocation and publication can miss the
-> > > child. For forks that cross into a different PID namespace, also
-> > > check the ancestors because the caller may not be visible to the scan.
-> > > For same-namespace forks, rely on fatal_signal_pending() for ancestor
-> > > teardown as before. Reuse the ancestor check in runfd.
-> > > 
-> > > Co-developed-by: David Howells <dhowells@redhat.com>
-> > > Signed-off-by: David Howells <dhowells@redhat.com>
-> > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > 
-> > My current standing with clone3() is that it depends:
-> > 
-> > 1. If a container is a task_struct with extra jingles attached, clone3()
-> >    is actually by force majeure way to go. In the case runfd(), there
-> >    is nothing but task_struct's. Some of them are pinned with runs
-> >    but they are still task_structs.
-> > 2. If a container is an object that is not a transmutation of a
-> >    task_struct i.e. but instead a parallel entity, using clone3()
-> >    is by force majeure forbidden. Then it absolutely makes sense
-> >    to have something PIDNS_EMPTY.
-> > 
-> > What is quite interesting neutral observation about Cells and runfd()
-> > and somehow intriguing is that they are completely disjoint. I.e.  you
-> > can have both features in the same kernel image without them fighting
-> > with each other (tested with few minor tweaks). It's just fascinating
-> > how you can end up from so completely different angles to two different
-> > features aiming the similar goals with no much at all intersection.
-> > 
-> > Considering just how complex both are, I just think what are the odds
-> > of this happening but that's how it is. There goes my lottery...
-> > Anyway, for what it is worth you could have them as independent
-> > defence layers too.
-> > 
-> > That proves at least the claim I originally had i.e., that I'm not
-> > doing the same thing as Cells BUT without weighting over another.
-> > This is actually really favoring property for both patch sets.
-> > 
-> > I.e., just formally speaking, I've not formally stepped over anyone's
-> > toes ;-) I've done zero lines of code of that. Weird.
-> 
-> And for this reason I can also say that I'm eagerly waiting for new
-> Cells series and can help on making it better because these are not
-> formally competing features.
-> 
-> It's benefical to pursue these orthogonal ideas further.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selinux: no_tty() runs before flush_signal_handlers() on exec
+--
 
-I think I got one model think of this now.
+commit 0bb3d3afc2ce9f3bf0eaca18ffdbb6f470a99f18
+Author: Christian Brauner <brauner@kernel.org>
 
-runfd() is an isolated layer and after more deeply studying Cells,
-it is a migratable envelope.
+selinux: revalidate inherited files before taking exec_update_lock
 
-The problems where Cells hits the wall are:
+This commit moves flush_unauthorized_files() out of
+selinux_bprm_committing_creds() into the new selinux_bprm_revalidate_files()
+hook so inherited files are revalidated before exec_update_lock is taken.
 
-1. It's a mixed bag. With a better scope everybody would get it,
-   and then it would makes sense.
-2. Because Cells tries to solve all container problems in a
-   single feature it is hard to migrate into, and will not fix
-   the threat scenarios associated with coding agents at scale.
+> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+> index ebad9760038b8..9e12bf079a829 100644
+> --- a/security/selinux/hooks.c
+> +++ b/security/selinux/hooks.c
+> @@ -2531,6 +2531,20 @@ static inline void flush_unauthorized_files(const =
+struct cred *cred,
+>  		fput(devnull);
+>  }
+> =20
+> +/*
+> + * Close files for which the new task SID is not authorized. Called befo=
+re
+> + * exec_update_lock is taken as closing files may block in the filesyste=
+m.
+> + */
+> +static void selinux_bprm_revalidate_files(const struct linux_binprm *bpr=
+m)
+> +{
+> +	const struct cred_security_struct *new_crsec =3D selinux_cred(bprm->cre=
+d);
+> +
+> +	if (new_crsec->sid =3D=3D new_crsec->osid)
+> +		return;
+> +
+> +	flush_unauthorized_files(bprm->cred, current->files);
+> +}
+> +
+>  /*
+>   * Prepare a process for imminent new credential changes due to exec
+>   */
+> @@ -2544,9 +2558,6 @@ static void selinux_bprm_committing_creds(const str=
+uct linux_binprm *bprm)
+>  	if (new_crsec->sid =3D=3D new_crsec->osid)
+>  		return;
+> =20
+> -	/* Close files for which the new task SID is not authorized. */
+> -	flush_unauthorized_files(bprm->cred, current->files);
+> -
+>  	/* Always clear parent death signal on SID transitions. */
+>  	current->pdeath_signal =3D 0;
 
-By taking "isolation" and "migration" into disjoint pieces the
-role of Cells becomes quite obvious.
+[Severity: Medium]
+Does moving flush_unauthorized_files() here cause no_tty() to run before
+flush_signal_handlers() and break SIGHUP delivery on controlling-tty
+revocation?
 
-Here's an imaginary example:
+In begin_new_exec(), security_bprm_revalidate_files() runs before
+exec_mmap() and flush_signal_handlers(me, 0).  Previously, no_tty() ran
+from selinux_bprm_committing_creds() after caught signal handlers had
+been reset to SIG_DFL.
 
-	int cellfd = cell_create(-1, 0);
-	cell_configure(cellfd, CELL_SET_FD, "budget", cg_dfd, 0);
+When a session leader in the foreground process group has a custom
+SIGHUP handler and transitions to a domain denied tty access and
+PROCESS__SIGINH, no_tty() -> disassociate_ctty(0) -> kill_pgrp() sends
+SIGHUP while the custom handler is still active.
 
-	int run_app = runfd(0);
-	ioctl(userns_fd, NS_SET_IDMAP, &idmap);
+complete_signal() then sees sig_fatal() as false and queues SIGHUP
+without setting SIGNAL_GROUP_EXIT or SIGKILL.
 
-	int run_sidecar = runfd(0);
-	ioctl(run_sidecar, RUNFD_SHARE_NSFD, netns_fd);
+Since flush_signal_handlers() does not promote queued signals,
+selinux_bprm_committed_creds() sees !fatal_signal_pending(current) and
+flushes shared_pending, silently dropping SIGHUP so the new program
+survives instead of terminating.
 
-	cell_configure(cellfd, CELL_ADD_RUNFD, "app", run_app, 0);
-	cell_configure(cellfd, CELL_ADD_RUNFD, "sidecar", run_sidecar, 0);
-	cell_configure(cellfd, CELL_CMD_SEAL, NULL, 0, 0);
+Additionally, when SIGHUP is already SIG_DFL, no_tty() now sets
+fatal_signal_pending(current) before exec_mmap(), allowing a contended
+down_write_killable(&tsk->signal->exec_update_lock) to fail with -EINTR
+and abort begin_new_exec() before commit_creds().
 
-	struct clone_args args = {
-	    .flags  = CLONE_INTO_RUN | CLONE_CLEAR_SIGHAND,
-	    .run_fd = run_app,
-	};
-	pid_t init_pid = clone3(&args, sizeof(args));
+Since no_tty() does not close files or call filesystem ->flush()
+methods, keeping controlling-tty revocation in
+selinux_bprm_committing_creds() would avoid both regressions.
 
-Please don't nitpick, I think it demonstrates the high-level idea
-reasonably well.
-
-This way we can (A) patch the Internet, and (B) by pratical means
-get everything that everybody wants in much more stable overall
-construction.
-
-I thought I was insane booting up kernel with with Cells + runfd()
-but this is what that experiment unpurged. I think this is progress.
-
-Br, Jarkko
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
+update_lock-v2-0-74de97910ece@kernel.org?part=3D12
