@@ -1,59 +1,114 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672444;
-	b=ka9b5iNTeVGGMKzKh/g/2eL0wSE6TMbl/sQzrcwbRS3q/4ELyUp4MxyGWU8ICnQet0ak
-	 7P7Z0jBPlAeejCTWcHNZg4OzD9uSl4Om7td/R9s6SBFXtEHR7k8SzA9zxCthHIjf3l0x1
-	 TI4ffaEB79TzaJRbXAOdLnwv3HCVdU1HeJa3A2xn8Rgd7rtKGfBzGUDh3QE2fsFDERbzu
-	 hnrjG/k43p+7kBEujOYUcYDXaolwEaym0QlBWMDrEqsBntrzk8HvTYfEIsW/LnjKVyTNq
-	 2svCQs9H3z9/RDTzS82U6syJ6ITD85ZxUi8lf6CqkqK33Jr7NqLrNZjuP2Wzo5JrEzA==
+	t=1796673136;
+	b=Qlp+IhKpvmmtT9VwXXgT3a6stNIWCshaPlcWCgBwxIvDJHyloHdbANrhdEf0JEe8lxPb
+	 bPVLk7ar2vVb93q131a3j+fE+foD2RRe2Z9NMJFa64Cz0dwAagR7LFnspQSuQQ2BTUfhZ
+	 SFciZ+OkvpOL43anaflkNZ4JZWgP4D6KQKi3GuO6ZlW+JvnkJz+uNqoTzsmd+iJRAB2yg
+	 ax0bw7YSVnTxTk1BiC9n7zgEderp6a+EDNEuehcz6rirxksSxa8A7+10e0AGo0Cp3mmuY
+	 d5mfgpHL3eiUloroGEvSk0g6RD3ctG0pAvunoTgtNCo1aqt5Gjl2wm+KNU0TWi8OFIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672444;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=/SLAD/PrTQSc1U+D3d3t6GaGrPu17ZbvZdvBIHs+gmA=;
-	b=wuRob9pLG0qoRoew67TlE5WWWTVU55W1xKEZPYwvqrJKHNLHM88cdqafpscKz9GjkUtg
-	 ys7IoTNPScr2NJIsv87ULB1d0eMtVccWTDrddekf7rIX+rwVjoFZoH83ZRslaC5owbl6Z
-	 m8nyLWvB5HT0f4xaG4EdXq0PR6JmjJ+EBGfmtN3kcK6eFt0DhcjpgwO89qxBQrrw5YlhZ
-	 YTxyLMT5fT7CQ5X/D/S26Ef4rNaG1pN5qlhOim2L4N2d+EHoS6xzYQTbZ8NmJG/RLUV4a
-	 5mMRtsKbqTpuD1Nig3U6NFZZYLEuj5TR6pTdORIMXeG3UYUwB4u5zW9eF4fU+Sv88ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673136;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SVOagT9TGplfRsc55hiIH3mGlsNJNM+9Y5ScFvkgQ7g=;
+	b=s+gGRox45mqUnzW0TSPKntOx/GkQ6XtciftRb5zXKf6UUgApKSuQQMRT9d5Y8Hzg3xkH
+	 5dcE/k/XO57YsAUAgd1Eaxw3fY2Vs0ruC13i0o+y9GvH11YXyAZjrdKFUNqUIHl0yugpD
+	 M7cmDGnlv7TtLWfLcK5vJIStQIb24olZtmJnQfZ5AMsTh92gHzEjZuxNpajuA9UCrukXh
+	 SLaxwyl/w7O4JNhyt998/3S47+D1e4oWGFHdAefdWWq/KPRvmqjWVYeJdZmPWn3pGvS5/
+	 bzP5YZ4hJ/afkS5ag9BwVWBSAaXjeLxa6XW4kDbum43Hfw9lmsiGnb6URwEoxolIAZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jwl69LTW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAjDzPPm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCFA9606A31C;
-	Mon,  7 Dec 2026 19:40:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EDB2B606A31C;
+	Mon,  7 Dec 2026 19:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jwl69LTW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32CD91F0093B;
-	Mon,  7 Dec 2026 19:40:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAjDzPPm
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CAD351F00936;
+	Mon,  7 Dec 2026 19:52:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796672444;
-	bh=/SLAD/PrTQSc1U+D3d3t6GaGrPu17ZbvZdvBIHs+gmA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jwl69LTWY6sd923mRHAhWU/CwGFCP4TS2BqJJlUSrswhZBI6rH6d+jiSW7H6BjZLi
-	 zxT+Xi/68KhHDWEF7eZvL/UP8FUa+iBznPfhJa5573+IL6CEYf0qZOEpRkt0ClkaVR
-	 7MdkIWbYJrxo3CWvzKnlBJsK0hGiCs0xKUdcTjHuklpGMe4Si+9iaj5xfd2XI0DAHs
-	 XmbNsiX3+PZZ2FuSY7A6s52DPh9+HvZC6YnSpVcuGJfj9eCOC4J8KD7to7xZ/xD5we
-	 opn05hc9oXsexayjIn8I0y6QObRfi6AdNqNJAN8+1msOHcB2K5M/3/yC4CY+4qjByM
-	 HfZ1MgqHrt3uQ==
-Message-ID: <sashiko-outbox-254916@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 12/20] digest_cache: Add management of verification
- data
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
-Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
- Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261207145329.405000-10-roberto.sassu@huaweicloud.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-10-roberto.sassu@huaweicloud.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:40:43 +0000
+	s=k20260515; t=1796673135;
+	bh=SVOagT9TGplfRsc55hiIH3mGlsNJNM+9Y5ScFvkgQ7g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MAjDzPPm3k6e/vbsdItTUoSZgXKXpRCWKW0DbH4iXKgdIBLLhVywxQBdiPLzkm5Bd
+	 dieiNBy4LkREq+sUL5T0jO7+d0demwW54Gc3dJl/WrDFnIrEKWcnDHj7f31UORtKPT
+	 HlOvOG5Q34gjie1w9A93PZ4vkxRNrasu6UN9Vo5V1j7cXaf1gD0OI9hGx/PeLddV9N
+	 +vG9VrvXFaOl5kJc5cF4aufudQRFIwWeQD/ite4YrqXRkfeA6992TZmkNepuikPpXZ
+	 I82Kbh6QmO3FHsn+no/rrxUh63bJI8M+dhKOxzH+HSLdaww+oghE3RVJkLrzmxfite
+	 dhvXKklVNo9NA==
+Date: Mon, 7 Dec 2026 21:52:11 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 28/29] docs: Include runfd kernel-doc in the
+ userspace API manual
+Message-ID: <axcOa43CJu14IM6S@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-29-jarkko@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,166 +117,44 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207044042.3902629-29-jarkko@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] digest_cache: spin_lock() and slab allocs unsafe in kprobe
-  verif context
-- [Medium] digest_cache: kprobe-unsafe slab alloc and free in
-  digest_cache_verif_add()
-- [Low] digest_cache: commit message says verif set on open instead of
-  read
-- [Low] digest_cache: 32-bit offset truncation in
-  digest_cache_verif_read()
---
+On Mon, Dec 07, 2026 at 06:40:41AM +0200, Jarkko Sakkinen wrote:
+> Add a page that pulls in the existing runfd kernel-doc, describes how
+> NS_SET_IDMAP, FSCONFIG_SET_RUNFD and MOVE_MOUNT_T_MNTNS are used to set
+> up a run, and link it from the userspace API index.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-commit 7f41bbbe374bd3461b84f2b00b90fbfd67bcc555
-Author: Roberto Sassu <roberto.sassu@huawei.com>
+As the next step I will reintroduce kselftest because only now it is
+has an anchor, and I know how it should be in order to make any sense.
 
-digest_cache: Add management of verification data
+It'll be a model-based test with randomized runs and printed seed for
+replayability. I'll figure out a common sense model that intersects
+with the majority of the runfd.rst constraints.
 
-This patch adds APIs to attach, read, and free opaque verification data on
-a digest cache, protected by a new spinlock on struct digest_cache.
+Then, idea of runfd() will have implementations:
 
-> Introduce digest_cache_verif_set() to the Client API, to let the chosen
-> Integrity Providers evaluate the digest list being used to create a digest
-> cache at the time the Integrity Digest Cache opens it. The Integrity
-> Providers can find that a digest list is being opened from the file type
-> (READING_DIGEST_LIST) passed to the security hooks.
+1. The kernel source code.
+2. The specification.
+3. The kselftest model.
 
-[Severity: Low]
-Should this say "reads" and "being read" instead of "opens" and "being
-opened"?
+The invariant is that they must be always in-sync while still being
+fully decoupled. Redundancy is good if it has a different viewpoint.
+They essentially give the rails for a long-term feature life-cycle.
 
-In digest_cache_populate(), kernel_file_open() runs before the file is
-stored in digest_cache_files via xa_store(), so calling
-digest_cache_verif_set() during file open fails with -ENOENT.
-READING_DIGEST_LIST is passed during kernel_read_file(), which matches the
-kernel-doc of digest_cache_verif_set().
+Right after this, I plan to wire and verify the following software
+packages:
 
-> diff --git a/fs/digest_cache/internal.h b/fs/digest_cache/internal.h
-> index d72d47bb88a7a..e44eff99fcd45 100644
-> --- a/fs/digest_cache/internal.h
-> +++ b/fs/digest_cache/internal.h
+1. K3s: A VM test.
+2. bootc: A VM test in an installation use case.
+3. Chromium browser: A bare-metal test. Does not make sense to do all
+   the effort and not test Chromium properly.
 
-[ ... ]
+If any of the above packages hit the wall, there's no reason to continue
+this effort. Let's do the science lab and see how it goes.
 
-> @@ -89,6 +108,8 @@ struct digest_cache {
->  	u64 serial;
->  	u64 seq_num;
->  	unsigned long flags;
-> +	struct list_head verif_data;
-> +	spinlock_t lock;
->  };
-
-[Severity: High]
-Can digest_cache->lock be a plain spinlock_t acquired with spin_lock() if
-digest_cache_verif_set() is called from a kprobe handler?
-
-Kprobe handlers execute with preemption disabled (for example in
-kprobe_ftrace_handler()), and x86 int3 kprobes run in NMI context with
-local IRQs disabled via exc_int3() -> irqentry_nmi_enter().  On
-CONFIG_PREEMPT_RT, spinlock_t maps spin_lock() to sleeping rt_spin_lock(),
-triggering sleeping-in-atomic-context bugs from any kprobe handler; on
-non-RT kernels, acquiring spinlock_t inside an NMI kprobe violates
-CONFIG_PROVE_RAW_LOCK_NESTING.
-
-Because digest_cache_alloc_init() publishes digest_cache in
-digest_cache_serials before digest_cache_populate() runs,
-digest_cache_verif_read() can hold digest_cache->lock with IRQs enabled on
-the same CPU where an IRQ-disabled kprobe calls digest_cache_verif_set():
-
-digest_cache_verif_read()
-  spin_lock(&digest_cache->lock)
-  <int3 kprobe>
-    digest_cache_verif_set()
-      digest_cache_verif_add()
-        spin_lock(&digest_cache->lock)  <-- spins forever
-
-This risks a same-CPU deadlock and triggers lockdep IRQ-state inversion
-warnings.  Additionally, neither digest_cache_verif_set() nor
-digest_cache_verif_read() (which reaches might_sleep() via
-digest_cache_put()) documents its calling-context constraints.  Supporting
-kprobe callers safely requires raw_spinlock_t with
-raw_spin_lock_irqsave()/raw_spin_unlock_irqrestore() (along with
-atomic/NMI-safe allocation), or dropping kprobe support and documenting the
-sleepable contract.
-
-> diff --git a/fs/digest_cache/verif.c b/fs/digest_cache/verif.c
-> new file mode 100644
-> index 0000000000000..1ce57620ab356
-> --- /dev/null
-> +++ b/fs/digest_cache/verif.c
-
-[ ... ]
-
-> +static int digest_cache_verif_add(struct digest_cache *digest_cache,
-> +				  const char *verif_id, const void *data,
-> +				  size_t data_len, gfp_t flags)
-> +{
-> +	struct digest_cache_verif *new_verif, *verif;
-> +	int ret =3D -ENOMEM;
-> +
-> +	new_verif =3D kzalloc_obj(*new_verif, flags);
-> +	if (!new_verif)
-> +		goto out;
-> +
-> +	new_verif->verif_id =3D kstrdup(verif_id, flags);
-> +	if (!new_verif->verif_id) {
-> +		free_verif(new_verif);
-> +		goto out;
-> +	}
-> +
-> +	new_verif->data =3D kmemdup(data, data_len, flags);
-> +	if (!new_verif->data) {
-> +		free_verif(new_verif);
-> +		goto out;
-> +	}
-
-[Severity: Medium]
-Are kzalloc_obj(), kstrdup(), kmemdup(), and kfree() in free_verif() safe
-to call from a kprobe handler even when flags is GFP_ATOMIC?
-
-Standard SLUB allocations and kfree() do not support preempt-disabled
-contexts on CONFIG_PREEMPT_RT (where SLUB acquires sleeping locks) or NMI
-context such as x86 exc_int3() kprobes (which require kmalloc_nolock() and
-kfree_nolock()).  Calling digest_cache_verif_set() from a kprobe handler
-can therefore trigger sleeping-in-atomic bugs on PREEMPT_RT or SLUB lock
-deadlocks in NMI context.
-
-[ ... ]
-
-> +	spin_lock(&digest_cache->lock);
-> +	list_for_each_entry(verif, &digest_cache->verif_data, list) {
-> +		if (!strcmp(verif->verif_id, verif_id)) {
-> +			verif_data_len =3D verif->data_len;
-> +			if (offset < 0 || (size_t)offset > verif_data_len) {
-> +				ret =3D -EINVAL;
-> +				break;
-> +			}
-> +
-> +			to_read =3D (ssize_t)min_t(size_t, buf_len,
-> +						 verif_data_len - offset);
-> +			memcpy(buf, verif->data + offset, to_read);
-> +			ret =3D 0;
-> +			break;
-> +		}
-> +	}
-
-[Severity: Low]
-Can casting offset to size_t here bypass the bounds check on 32-bit
-architectures?
-
-loff_t is 64-bit signed on all architectures while size_t is 32-bit
-unsigned on 32-bit systems, so (size_t)offset drops the upper 32 bits.  A
-positive offset >=3D 4 GiB whose low 32 bits are <=3D verif_data_len passes=
- the
-check, wraps verif_data_len - offset and verif->data + offset, and silently
-reads from the wrapped offset instead of returning -EINVAL.
-
-Comparing (u64)offset > verif_data_len and casting offset to size_t
-afterward avoids the truncation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
-39-1-roberto.sassu@huaweicloud.com?part=3D12
+Br, Jarkko
