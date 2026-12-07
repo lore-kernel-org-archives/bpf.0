@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684591;
-	b=0a52e0j5NTAJN3UeyxQQbZ4sjDRzId76H+LBSWtj6VSJAoxzPsrkuVZ8lChY0QGtPjvF
-	 eCnuVY70wS51/yTMXjmZIxiy2G1eIlhX/kZ+NTur165MOapYcUisg/ebjrWAEkplJUwMG
-	 2qMfjjAbOFW0485N4LYo6xg++2QLooP+EwX63EvVGkjKyswcp1Odwo5H1yR50VVmQBzeY
-	 r6ZCPCyrXva6HO49L9SR2IZPHTJgmi5yhw3wpixUyXccZ66KjTctro1pUraS6CPV6YXPX
-	 XHOX//ipzJOM3CSW2jEOZ+vnJFVpLIAUfiSCHFJblPrWTTTYUkavSxlXcKP9sejaPNQ==
+	t=1796684688;
+	b=SrMFqJDumyz7wAhfUJaZrPwblOipAeJmjpLZ6EuZ+2fk7SblqWnNPeTQMVojIIks4G2K
+	 H954ZnyM7OC8vMFpjw0tqj5rN2Ig+tf8H13o/bajsDQ7teykSYaJGXao5bAQxmyCxhmUw
+	 TJXs+zbcnKbnOk88ZIBCoRGWjdX/JdRQ+JYnEs7bnmFOIcBgmfxFNzbwbm/TeFcFcoYp9
+	 z+EksNnlCGdVnwCXS9rVXbcs+kA7NVAs6M+Vbvj27SxHgYvo/O+VKRvuQuOGKasMYbuBs
+	 Rjw1vr/ES4+N+ejvykkXFVSqijnIbY08vObGB/GHD1kiQFPrjjyhw4ZfFkmFBAJD2lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796684688;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=h6f1ZNxnXZpnsZ25DxRm7hj+1FNbLPTHGe3/06pY7FI=;
-	b=BXI+DVIwjzfqDjHDr6RBhF95C4qdWycyj35mGPDWYCKwuebiZ+Hq7/jDgiYMbkvJJuzL
-	 i6i3Ab7TBDl4DK3jgEeBALmFIqqEUW2iGSqkBaTT6NZiNVa1FBrjnvUiFgWVGDEX+O4LI
-	 Z1+plis4/Dudl2wcFPk/2uxjLErfUCxw72gbM/ChMUdgsNU2J4GoGpkXEgdC8ffes8EVg
-	 ZBmkHL66Jk+gPj/JqsKveCI3+dQySyNBA/uSIUuniW8v9VZAKqnNHiWsldGzWumELG7Jh
-	 n1FMLIkgdz0LCQ1j4zVPlOhJ6zxywZgVBdptHZjkxOwHAlVSeT0go1NiykUQQft14XQ==
+	bh=nlie1TPJVaavxGZEckwnvQOx5jkJTyGfFvEqz9wbOZU=;
+	b=Kuqa6/rjCjedRKaf7R8IQslLrhMViPflV6fm1AFZJO+02PbmV9KXS4dS7MFce6JQ8ioB
+	 jK1o5p6UMu7WMFo1IzZno6ruYrnrOM7o7YCqGyncu1zxX4oLOoAapkF5d4+U5GgBzJfe5
+	 hslZYuZm+M0UrnC4JGprJ8KK+acSwJFytSU9GB55ouIRWml3htHpCEqNL58CcBTgAs4dv
+	 YYdgGmTvMAWfWzXtrBMIcduS+cqFAwDfXPHtR/cpAzcAyFWD0mNSn0lHTxHLZmESSF/JD
+	 f7OzgPHyPVfbrAXPnjhZTg9UFGrXDR40LPjgphsy3tMrD83L7nahSiqMaqtXFgsK2Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8RoUsXm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWCPj6C4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25C0A606A682;
-	Mon,  7 Dec 2026 23:03:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 090CA606A31D;
+	Mon,  7 Dec 2026 23:04:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8RoUsXm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 781731F00A15;
-	Mon,  7 Dec 2026 23:03:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWCPj6C4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEDD31F00936;
+	Mon,  7 Dec 2026 23:04:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796684591;
-	bh=h6f1ZNxnXZpnsZ25DxRm7hj+1FNbLPTHGe3/06pY7FI=;
+	s=k20260515; t=1796684687;
+	bh=nlie1TPJVaavxGZEckwnvQOx5jkJTyGfFvEqz9wbOZU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R8RoUsXmku4NzhxnV3oU9ZTJJolz5+jAWKN3BGN+LYX0kI7dzButRPQFShZIg6n4m
-	 ThvLbLzurpaHcdBKAw78ZMyjxUrlL/eR3xnT6JD+VygMlkbABkZLywHk9hJbHO+/JJ
-	 JaD9jjb67rRFK089jTXkJpneel6iAjHTM8r+exnrJpJYjMjkdfvaVMPkbK9fHvflut
-	 Cy63xgAVSd8/4bOiUyG7zLIOtRuQVK+FhW52hbPVERy0OkjV+0vg7ZPIDe1+iIPfVn
-	 upvBNnxob/UooTYZGQBOJzRgVullI8romku/89lrYqKMXF+tF+RtgrcCu999VgAeYY
-	 v495DM7kZd8CQ==
-Message-ID: <sashiko-outbox-255349@kernel.org>
+	b=WWCPj6C4TXC4/SKgcZ9HOFJ+fQUzvIn4m3b0XmlfE3Lg682i8Al9CuiDE386BVFYv
+	 tRRfdo8XFAXRoLzXtOSAy0w1vM7b6GfVxb3Qg4E6S0KB3eJWQDIgvGlg9xzU2MIjJA
+	 DDN+7LEZ1yKcRGvoUKt/XlwJh4MLnpPgqPOxp26/EJPw3+OLpc/eHc8yVoOQnV8L6B
+	 KTbcXH7ywbYTg4liqVFpjItPYSzUEzPKLlUwpSxMHedihyt1zFv1+0THPyHBz2rp+y
+	 qzxe+KADkfhbIg0l02yF/cSNAFHH7WpD42DYUPMTfAHoh0yFkMu4/OQNbgZN8qUpmV
+	 fViXgFBfLYSSw==
+Message-ID: <sashiko-outbox-255351@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 09/21] selftests/exec: test exec with a shared
- signal table
+Subject: Re: [PATCH bpf-next 05/12] net: bpf_nic: Register the struct_ops
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>
-Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
- Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
- Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
-In-Reply-To: <20261207-work-exec-update_lock-v2-9-74de97910ece@kernel.org>
-References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
- <20261207-work-exec-update_lock-v2-9-74de97910ece@kernel.org>
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261207205900.4033348-6-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <20261207205900.4033348-6-alexei.starovoitov@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 23:03:10 +0000
+Date: Mon, 07 Dec 2026 23:04:47 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,128 +60,129 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] selftests/exec: missing linux/mman.h include for
-  MADV_POPULATE_READ
-- [Low] selftests/exec: unconditional 1 GiB mmap() assert fails on
-  32-bit VA splits
-- [Low] selftests/exec: shared-TLS concurrent libc calls in
-  exec_unshares_sighand()
-- [Low] selftests/exec: passing sched_getcpu() directly to CPU_SET()
-  macro
+- [Medium] net: bpf_nic: synchronous resets and ops hold global
+  update_mutex up to 130s
+- [Medium] net: bpf_nic: bpf_nic_reg_ok() omits access size from BAR 0
+  bounds check
 --
 
-commit 666740019012be852d02a6f0cd4fbe6938a98066
-Author: Christian Brauner <brauner@kernel.org>
+commit b6ae1b1c1173ae117613e899ff30473a7b8fceb3
+Author: Alexei Starovoitov <ast@kernel.org>
 
-selftests/exec: test exec with a shared signal table
+net: bpf_nic: Register the struct_ops
 
-This commit adds the unshare-sighand selftest under
-tools/testing/selftests/exec/ to verify that exec gives a task created
-with CLONE_SIGHAND (and without CLONE_THREAD) a private signal handler
-table before resetting dispositions or waking a vfork() parent.
+This commit registers the bpf_nic_ops struct_ops and its kfuncs for
+register access, DMA barriers, and sleeping, allowing a bpf_link to
+attach, update, and detach a BPF NIC driver on a PCI function.
 
-> diff --git a/tools/testing/selftests/exec/unshare-sighand.c b/tools/testi=
-ng/selftests/exec/unshare-sighand.c
+> diff --git a/drivers/net/bpf_nic/struct_ops.c b/drivers/net/bpf_nic/struc=
+t_ops.c
 > new file mode 100644
-> index 0000000000000..425b46d4d5c9c
+> index 0000000000000..c8cbe91b5f9ee
 > --- /dev/null
-> +++ b/tools/testing/selftests/exec/unshare-sighand.c
-> @@ -0,0 +1,236 @@
+> +++ b/drivers/net/bpf_nic/struct_ops.c
+> @@ -0,0 +1,331 @@
 
 [ ... ]
 
-> +static int sharer(void *arg)
+> +static bool bpf_nic_reg_ok(struct bpf_nic *nic, u32 offset, u32 size)
 > +{
-> +	/* The parent only gets to see this if the table really is shared. */
-> +	if (!set_disposition(SHARER_SIGNAL, handler))
-> +		execl("/proc/self/exe", "unshare-sighand", EXECED_ARG,
-> +		      (char *)NULL);
-> +	_exit(EXIT_NO_EXEC);
+> +	return IS_ALIGNED(offset, size) &&
+> +	       offset < pci_resource_len(nic->pdev, 0) &&
+> +	       !pci_channel_offline(nic->pdev);
 > +}
-> +
-> +TEST(exec_unshares_sighand)
-> +{
-> +	char *stack;
-> +	int status;
-> +	pid_t pid;
-> +
-> +	ASSERT_EQ(setup_dispositions(), 0);
-> +
-> +	stack =3D mmap(NULL, STACK_SIZE, PROT_READ | PROT_WRITE,
-> +		     MAP_PRIVATE | MAP_ANONYMOUS | MAP_STACK, -1, 0);
-> +	ASSERT_NE(stack, MAP_FAILED);
-> +
-> +	pid =3D clone(sharer, stack + STACK_SIZE,
-> +		    CLONE_VM | CLONE_SIGHAND | SIGCHLD, NULL);
-> +	ASSERT_GT(pid, 0);
-> +	ASSERT_EQ(waitpid(pid, &status, 0), pid);
-
-[Severity: Low]
-Can parent and child race on shared TLS here when making concurrent libc
-calls?
-
-clone() passes CLONE_VM without CLONE_VFORK or CLONE_SETTLS, so both
-tasks run concurrently with the same TLS pointer (THREAD_SELF and errno).
-Because this is the first test in the forked harness process, neither
-waitpid() nor execl() has been resolved yet, and the Makefile links
-dynamically with -lpthread without -Wl,-z,now.  Under lazy PLT binding,
-both tasks can enter the dynamic linker at the same time with the same
-THREAD_SELF, defeating recursive mutex checks (such as dl_load_lock on
-older glibc) and crashing or hanging the test.
-
-Using raw syscalls in sharer() would avoid concurrent libc calls over
-shared TLS.
-
-[ ... ]
-
-> +	/* One page table entry per page, all of them the zero page. */
-> +	writer.map =3D mmap(NULL, WRITER_SIZE, PROT_READ,
-> +			  MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
-> +	ASSERT_NE(writer.map, MAP_FAILED);
-
-[Severity: Low]
-Will this unconditional 1 GiB mmap() assert fail on 32-bit kernels with
-CONFIG_VMSPLIT_1G?
-
-WRITER_SIZE is hardcoded to 1UL << 30, which cannot fit in a 1 GiB user
-virtual address space alongside the binary, libraries, and stack.  Since
-the mmap_writer thread is only a best-effort helper to widen the race
-window, falling back to a smaller mapping or skipping the writer thread
-on MAP_FAILED would avoid spurious test failures.
-
-> +	madvise(writer.map, WRITER_SIZE, MADV_NOHUGEPAGE);
-> +	madvise(writer.map, WRITER_SIZE, MADV_POPULATE_READ);
 
 [Severity: Medium]
-Will this fail to compile on older C libraries without linux/mman.h?
+Can bpf_nic_write64() write 4 bytes past the end of BAR 0 here?
 
-This file only includes sys/mman.h, which does not define
-MADV_POPULATE_READ on glibc < 2.35 or musl < 1.2.3.  The exec selftest
-Makefile already passes $(KHDR_INCLUDES) in CFLAGS, so including
-linux/mman.h makes the UAPI definition available.
+bpf_nic_reg_ok() checks offset < pci_resource_len(nic->pdev, 0) without
+accounting for size.  PCI Enhanced Allocation (pci_ea_read()) allows fixed
+BAR 0 resources with 4-byte granularity, so a length of 8*k + 4 lets
+offset =3D len - 4 pass both IS_ALIGNED(offset, 8) and offset < len.
+
+If BAR 0 starts 4-byte aligned and ends on a page boundary, the 8-byte
+writeq() straddles into the unmapped VM_IOREMAP guard page and triggers a
+kernel page fault.  Checking (u64)offset + size <=3D pci_resource_len(...)
+would bound the full access and avoid u32 wraparound.
 
 [ ... ]
 
-> +	CPU_ZERO(&cpu);
-> +	CPU_SET(sched_getcpu(), &cpu);
-> +	if (!sched_setaffinity(0, sizeof(cpu), &cpu))
-> +		sched_setscheduler(0, SCHED_FIFO | SCHED_RESET_ON_FORK, &param);
+> +static int bpf_nic_reg(void *kdata, struct bpf_link *link)
+> +{
+> +	struct device *dev =3D bpf_nic_get_device(kdata);
+> +	int err =3D -EBUSY;
+> +
+> +	if (!dev)
+> +		return -ENODEV;
+> +
+> +	if (!dev_get_drvdata(dev))
+> +		err =3D bpf_nic_attach(to_pci_dev(dev), kdata, link);
+> +	bpf_nic_put_device(dev);
+> +	return err;
+> +}
+> +
+> +static int bpf_nic_update(void *kdata, void *old_kdata, struct bpf_link =
+*link)
+> +{
+> +	struct device *dev =3D bpf_nic_get_device(kdata);
+> +	struct bpf_nic *nic;
+> +	int err =3D -ENODEV;
+> +
+> +	if (!dev)
+> +		return err;
+> +
+> +	nic =3D dev_get_drvdata(dev);
+> +	if (nic && nic->link =3D=3D link) {
+> +		err =3D bpf_nic_replace(nic, kdata);
+> +		if (err) {
+> +			/*
+> +			 * Go back to the old driver. bpf_nic_work() starts it,
+> +			 * since update_mutex is held here.
+> +			 */
+> +			bpf_nic_halt(nic);
+> +			nic->ops =3D old_kdata;
+> +		}
+> +	}
+> +	bpf_nic_put_device(dev);
+> +	return err;
+> +}
+> +
+> +static void bpf_nic_unreg(void *kdata, struct bpf_link *link)
+> +{
+> +	struct device *dev =3D bpf_nic_get_device(kdata);
+> +	struct bpf_nic *nic;
+> +
+> +	/* The link outlives an unbind of the device */
+> +	if (!dev)
+> +		return;
+> +
+> +	nic =3D dev_get_drvdata(dev);
+> +	if (nic && nic->link =3D=3D link && nic->ops =3D=3D kdata)
+> +		bpf_nic_detach(nic);
+> +	bpf_nic_put_device(dev);
+> +}
 
-[Severity: Low]
-Can passing sched_getcpu() directly into CPU_SET() misbehave when the
-macro evaluates its argument more than once?
+[Severity: Medium]
+Can running synchronous resets and driver ops here hold the global
+struct_ops update_mutex long enough to stall unrelated callers and trip
+the 120-second hung-task detector?
 
-Per CPU_SET(3), CPU_SET() may evaluate its cpu argument multiple times;
-musl libc evaluates it three times (for the bounds check, word index,
-and bit shift).  Because the thread is not yet pinned here, migrating
-between evaluations can set the wrong CPU bit or, on systems with more
-than 1024 CPUs, write past cpu on the stack.
+bpf_struct_ops holds the global update_mutex across reg(), update(), and
+unreg().  While bpf_nic_attach(), bpf_nic_replace(), or bpf_nic_detach()
+runs PCI resets and sleepable ops, other struct_ops link operations and
+read-only link info queries (BPF_OBJ_GET_INFO_BY_FD, fdinfo) block.
 
-Storing the result of sched_getcpu() in a local variable and checking
-that it is in [0, CPU_SETSIZE) before calling CPU_SET() avoids this.
+When the netdev is up and the new driver fails in configure() during
+bpf_nic_update(), the synchronous path runs old->close(), old->remove(),
+new->probe() (70s), new->open(), new->configure(), bpf_nic_open()'s
+cleanup new->close(), and bpf_nic_halt()'s new->remove() (10s each).
+
+That totals 130s of op timeouts alone, plus PCI reset, synchronize_net(),
+and per-op fsleep() overshoot, exceeding the 120-second hung-task limit
+that BPF_NIC_PROBE_TIMEOUT and BPF_NIC_OP_TIMEOUT are sized to stay under.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
-update_lock-v2-0-74de97910ece@kernel.org?part=3D9
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207205900.4033=
+348-1-alexei.starovoitov@gmail.com?part=3D5
