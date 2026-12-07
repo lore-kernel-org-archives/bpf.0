@@ -1,87 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638646;
-	b=oaAENurqdW1gwrMdXzBJbqOwqoHl/VkEO1vFNVQIYvUMoJY6SdJIBZu2XLbh4179/8Xv
-	 9rbgJYWBerrMeBbaYZmpSQJ9mSjLmkowhmVRn6VjInp6M6mSx8vpmiZ0QCFaqi7VZTdRv
-	 iaGRz5Lz4JRD5CF+5m+QKc+ARXfzWUy1krNO5HNPK4tG+poRwE+0D33Kzrb/giLNJNzl0
-	 zMLLcmdziguciE9ho9DdE73ZKVFF33TIXdgZEzFKozCed6qFEZJVwKSCSS8lXu0QaYmZ1
-	 gdGYAeWx7Q90yKAd+9k60zcLLn5M4vbef70j/ZPkUeDAGvID0Cd6dvHZwdvJtiYz6og==
+	t=1796638847;
+	b=voLAefRBJQkHmh61SxtFgPc/5E0JDWwAx8UZiNV9ww+WPwQGws5xg3owVSz91hmHBZBy
+	 p6AbpIJxysNjfy846cd3fFKhoUhhr1yi3Ms8mWLlG6B67wr1JrCtFmc1VtkEHzr13FkBe
+	 iuckNgjf2/5Fid2TCRlWYHfB27hvZfW2HHJPFZ+CZgAw4p+YxIXpBUF0YE0DaFNwGHOb3
+	 86K2k5I6q+DyFBpq2iAOrUIWGRCwkJEPYdTvJSpAfh6u6XT6T5ZlphMqWgL+kABoX5rlU
+	 1tGlhI/9J1y0v7lpConwNHNLtqiQwAcm2S0tC+rgwi200aMAHFMojrt6OLEfcxBYW8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638646;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=KxTMZnVFnGdQHPVEso7kKQ9if60q8IPuhRj+JJHPuB0=;
-	b=3b3fERGHIe9rSfjJ/376zbejM69dFDSmvt7DveWJb37UfgM2ju5Ss+7WOTCvkx3oBmEs
-	 o38iSHeHxDGp0s5lTTLEPq+ADdB1GWaLmzrbDAfmsIk/aCuh6HQeIIcho3PHUTUE2bEYr
-	 2KrVKA8BNIGMmmtdwsOo6BcowUXejafJmXeQUsA2ocGRpqiHwy6T0eoLtTP6EElKVu42z
-	 FnHrz0RHYnnaQ0NeSPkePb2k58Udogt+l5aVC956CLy4OPF/5sFRW3Pn1Ye2w56E4BX+U
-	 HsoKuNNPcnAvSCDvdWuzCP2UpbAaLyV9DvuwXTk3jjqlAHw2rdn7i93UIpxU3mHO3EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638847;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=rs09sGv5XIflCJZ6zwqPfJ5dWHQP8bop0fezyelBU5g=;
+	b=xSqKqBkQ2YW7b20F1bcqxBvA8eDHbJ5sx32RGxlHuYx0rKdIRgY3DOQfwNnoX6mZ4XpM
+	 ktNTOSZBDQ74mCaILNER/5ODjsQzM4ymN0ED0tsG/mlE+gwHU0Z+fLxF07WsKjbz96oVH
+	 rqG56obn/MBAZXOQSDXUBlgGm1CrQf6Pn73qzBGJoSPo8l9u5S8XZz37ygjdthgMASgOl
+	 Nd3kpmvWWLIsdKlCzF/IlLpY9CLynBfgsGtRStD9kP4d7HBsBiI+UPMSsA4Jglok2CQ5S
+	 vg/8f2t6dRYflhMVYLx6+3aNP7OC3FiPHt/hb749z8RJimWt/pYQvORa5Id1gpcfRzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCpU198K;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=idKLWnw5;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B229606A31D;
-	Mon,  7 Dec 2026 10:17:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52D3606A332
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 10:20:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B52D3606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCpU198K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 558001F0093B;
-	Mon,  7 Dec 2026 10:17:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796638646;
-	bh=KxTMZnVFnGdQHPVEso7kKQ9if60q8IPuhRj+JJHPuB0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BCpU198K3a/Xv2IdKtj8V/UJZ2BELPbgMuKbpNj056sQF1qciHFqdjtQVROaFd7+Q
-	 S2TvCovUn619XQlXV1C+E5Rionk2XbDMbBEBtnbTRbGzO4Av/wjc+LVYhcI4o/pRSk
-	 2gdK13Tyupd9keC/u/i6LUBM6lBmY8PmNxqshs+RP6NuKtWKnbJs/6b52A/XnxotJE
-	 h/QryRHUB6cfZXMIxe+EvUDv51qLkdwzNC/cR8nyTIJQnI1CE9AI9qGRgbtIRWnU5o
-	 H3sXArwLEWUv4H/29UBW9SeYMj02H16aipgRllo19WqUYYZWRm6fpjdpOy1OEkmqGR
-	 1//SoNORQ67gA==
-Message-ID: <sashiko-outbox-253777@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 19/29] exit: Support P_RUNFD in waitid()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-20-jarkko@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-20-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 10:17:21 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=idKLWnw5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796638846;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=rs09sGv5XIflCJZ6zwqPfJ5dWHQP8bop0fezyelBU5g=;
+	b=idKLWnw5vG6Vn5jSc9rYIyfDpbFHqaGqea3bIJY1x2W4SfqSqNnj9Kb7EJbLmNNDDmSWLe
+	K1hI+oYCo+Fd4KDnD89caNkpHNQGgxsamrT6iu68HRq3CpE1U/DLDyVKe7oJzAHEDLdSQW
+	HP0b+CZf7N1GLX+3irEtX2cg2M59MZE=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-363-JOXXClSOPla2t58mAgGzyg-1; Mon,
+ 7 Dec 2026 10:20:41 +0000
+X-MC-Unique: JOXXClSOPla2t58mAgGzyg-1
+X-Mimecast-MFC-AGG-ID: JOXXClSOPla2t58mAgGzyg_1796638838
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 080CB180135D;
+	Mon,  7 Dec 2026 10:20:38 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7358418004F7;
+	Mon,  7 Dec 2026 10:20:31 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: netdev@vger.kernel.org
+Cc: Petr Oros <poros@redhat.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Henry Tieman <henry.w.tieman@intel.com>,
+	Anirudh Venkataramanan <anirudh.venkataramanan@intel.com>,
+	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
+	Jesse Brandeburg <jbrandeb@kernel.org>,
+	Preethi Banala <preethi.banala@intel.com>,
+	Kiran Patil <kiran.patil@intel.com>,
+	Dan Nowlin <dan.nowlin@intel.com>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: [PATCH net v2 00/10] ice: port missing i40e fixes
+Date: Mon,  7 Dec 2026 11:20:17 +0100
+Message-ID: <20261207102028.1027184-1-poros@redhat.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -90,160 +96,75 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] runfd: deferred fput in runfd_waitid() can deadlock
-  RUNFD_AUTOKILL
-- [Medium] exit: P_RUNFD overloads waitid() with non-reaping UAPI
-  semantics
-- [Low] runfd: missing linux/errno.h include in include/linux/runfd.h
-- [Low] runfd: unused linux/freezer.h include in kernel/runfd.c
---
+This series fixes bugs in ice that have been fixed in i40e, some of them
+years ago, but are still present in ice. They were found by going
+through the i40e history and checking each fix against the current ice
+code.
 
-commit 38f7f355afbf47a4b9c2ad662145af98dc81de1c
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+Patches 3, 6 and 8 have no i40e counterpart. They showed up while
+verifying the ports and are kept in the series. Patch 3 was found while
+testing patch 2. With the IRQ unwind fixed the netdev still could not be
+opened again after the failed ndo_open, so patch 2 alone does not make
+that error path recoverable. Patch 6 was found while building a
+reproducer for the i40e MAC filter overflow fixes. Those are not part of
+this series, because a full switch table on E810 leaves no room for the
+promiscuous rule either. Patch 8 was found while checking the i40e PF
+reset fixes. It is an ice regression of the poll loop timeout check,
+which i40e does correctly.
 
-exit: Support P_RUNFD in waitid()
+Every patch was checked on E810 before and after the change. Patches 1,
+4, 5 and 6 have plain reproducers, which show UDP tunnel offload lost
+after CORER, an always empty default XPS map, VF tx_dropped stuck at
+zero and multicast filters silently not programmed. Patches 2, 3, 8, 9
+and 10 need conditions the test box does not hit on its own (a failing
+request_irq, a hung PFR, a WoL capable port, counters past 2^32) and
+were verified with fault injection. Patch 7 was verified by filling the
+switch table, with debug prints for the failure analysis.
 
-This commit adds the P_RUNFD idtype to waitid() and wires kernel_waitid()
-to runfd_waitid() so callers can wait on a run file descriptor until it
-reaches RUNFD_DEAD and read init's exit status without reaping it.
+An LLM was used to go through the i40e history, to write the
+reproducers and fault injection hooks and to draft the patches and
+changelogs. All of it was reviewed, and every fix was tested on E810 as
+described above.
 
-> diff --git a/include/linux/runfd.h b/include/linux/runfd.h
-> index b3f425b64baae..910cbcd07fed0 100644
-> --- a/include/linux/runfd.h
-> +++ b/include/linux/runfd.h
+Resending directly to netdev. The series went through review on
+intel-wired-lan and collected tags, but was never picked up.
 
-[ ... ]
+Changes since v1:
+- repost to netdev, rebased on net, no code change
+- patch 7 has a second Fixes tag, for the ice_vsi_sync_fltr() part
+- Reviewed-by and Tested-by tags collected in the patches
+- Assisted-by tags dropped, the process documentation no longer asks
+  for them
 
-> @@ -39,6 +43,12 @@ static inline void runfd_exit(struct pid_namespace *pi=
-d_ns,
->  			      struct task_struct *tsk)
->  {
->  }
-> +
-> +static inline long runfd_waitid(int upid, struct waitid_info *infop,
-> +				int options, struct rusage *ru)
-> +{
-> +	return -EINVAL;
-> +}
->  #endif /* CONFIG_RUNFD */
-> =20
->  #endif /* _LINUX_RUNFD_H */
+Link to v1:
+https://lore.kernel.org/all/20261002130752.2597259-1-poros@redhat.com/
 
-[Severity: Low]
-Does include/linux/runfd.h need to include linux/errno.h for -EINVAL in
-the !CONFIG_RUNFD stub?  Right now it only includes linux/types.h, so
-including the header standalone when CONFIG_RUNFD is disabled fails to
-compile.
+Petr Oros (10):
+  ice: replay UDP tunnel ports after a core or global reset
+  ice: fix IRQ freeing in ice_vsi_req_irq_msix() error path
+  ice: stop the LAN Tx queues when ice_vsi_open() fails
+  ice: restore the default XPS map after a netdev TC change
+  ice: report VF tx_dropped with tx_errors instead of tx_discards
+  ice: keep adding MAC filters after one that already exists
+  ice: take the switch rule AQ error from the response descriptor
+  ice: detect a PF reset that does not complete
+  ice: program multicast magic wake before tearing down the main VSI
+  ice: fix unsigned stat widths
 
-> diff --git a/include/uapi/linux/wait.h b/include/uapi/linux/wait.h
-> index 85b809fc9f118..fc36f4e12d6e9 100644
-> --- a/include/uapi/linux/wait.h
-> +++ b/include/uapi/linux/wait.h
-> @@ -18,6 +18,7 @@
->  #define P_PID		1
->  #define P_PGID		2
->  #define P_PIDFD		3
-> +#define P_RUNFD	4
-> =20
-> =20
->  #endif /* _UAPI_LINUX_WAIT_H */
+ drivers/net/ethernet/intel/ice/ice.h        |  8 ++---
+ drivers/net/ethernet/intel/ice/ice_common.c |  2 +-
+ drivers/net/ethernet/intel/ice/ice_lib.c    |  6 ++++
+ drivers/net/ethernet/intel/ice/ice_main.c   | 36 ++++++++++++++-------
+ drivers/net/ethernet/intel/ice/ice_sriov.c  |  2 +-
+ drivers/net/ethernet/intel/ice/ice_switch.c | 17 +++++++---
+ 6 files changed, 49 insertions(+), 22 deletions(-)
 
-[Severity: Medium]
-Should P_RUNFD be exposed as a waitid() idtype when its semantics diverge
-from the rest of waitid()?
 
-For P_ALL, P_PID, P_PGID, and P_PIDFD, WEXITED without WNOWAIT reaps the
-zombie and consumes its exit status.  runfd_waitid() instead leaves the
-status reusable on every call and accepts WNOWAIT as a no-op, while
-rejecting non-NULL rusage and standard waitid() options.
+base-commit: 5a3d7fad06b5ea74280f6b14ad837f45d1f19d0f
+-- 
+2.56.1
 
-Because kernel_waitid() short-circuits P_RUNFD before
-kernel_waitid_prepare(), IORING_OP_WAITID also fails with -EINVAL for
-P_RUNFD unlike the other P_* idtypes.
-
-When pidfd needed repeatable, non-reaping exit status retrieval from
-non-parents, fs/pidfs.c kept waitid(P_PIDFD) reaping and paired poll()
-EPOLLHUP with an extensible PIDFD_GET_INFO ioctl.  Since runfd already
-reports EPOLLHUP in runfd_poll() and has runfd_ioctl(), a RUNFD_GET_INFO
-ioctl would avoid locking in an inconsistent waitid() UAPI.
-
-[ ... ]
-
-> diff --git a/kernel/runfd.c b/kernel/runfd.c
-> index 065112119c106..7650e2f04b571 100644
-> --- a/kernel/runfd.c
-> +++ b/kernel/runfd.c
-> @@ -19,6 +19,7 @@
->  #include <linux/wait.h>
->  #include <uapi/linux/wait.h>
->  #include <linux/file.h>
-> +#include <linux/freezer.h>
->  #include <linux/fs.h>
->  #include <linux/anon_inodes.h>
->  #include <linux/runfd.h>
-
-[Severity: Low]
-Is linux/freezer.h needed here?  wait_event_freezable() is defined in
-linux/wait.h (already included above), and nothing in kernel/runfd.c uses
-any declarations from linux/freezer.h.
-
-[ ... ]
-
-> +	{
-> +		CLASS(fd, f)(upid);
-> +
-> +		if (fd_empty(f) || !runfd_is_file(fd_file(f)))
-> +			return -EBADF;
-> +
-> +		f_flags =3D READ_ONCE(fd_file(f)->f_flags);
-> +		run =3D fd_file(f)->private_data;
-> +		refcount_inc(&run->usage);
-> +		/* Don't pin the file across the wait: release may kill init. */
-> +	}
-
-[ ... ]
-
-> +		ret =3D wait_event_freezable(run->waitq,
-> +					   READ_ONCE(run->state) =3D=3D
-> +					   RUNFD_DEAD ||
-> +					   READ_ONCE(run->state) =3D=3D
-> +					   RUNFD_NEW);
-
-[Severity: Medium]
-Can deferred fput() when leaving the CLASS(fd, f) block deadlock
-RUNFD_AUTOKILL if a peer thread closes the last control fd concurrently?
-
-In a multi-threaded process with a shared file table, CLASS(fd, f)(upid)
-takes a reference on the struct file.  If another thread closes the last
-fd before the block exits, fdput() drops the final reference via
-__fput_deferred(), which queues ____fput -> runfd_release() onto current's
-TWA_RESUME task_work:
-
-CPU0 (waiter)                      CPU1 (peer thread)
-runfd_waitid()
-  CLASS(fd, f)(upid)
-    file->f_ref: 1 -> 2
-                                   close(run_fd)
-                                     fput_close_sync()
-                                       file->f_ref: 2 -> 1
-  fdput(f) -> fput(file)
-    file->f_ref: 1 -> 0
-    __fput_deferred()
-      task_work_add(..., TWA_RESUME)
-  wait_event_freezable()           <-- sleeps with ____fput queued
-
-Because TWA_RESUME only sets TIF_NOTIFY_RESUME, wait_event_freezable()
-does not wake up or run task_work_run().  runfd_release() never fires
-SIGKILL on init, leaving waitid(P_RUNFD) blocked until externally
-signaled.
-
-Dropping the verified runfd file reference synchronously (for example via
-__fput_sync()) or draining task_work before waiting would avoid this
-deadlock.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D19
