@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684218;
-	b=v9IhzAF86hrEa5TlRMh0m58zvA1iFvF/kAS4jy4nX1vAX3sjSmhu96anFsCIPNno7zkX
-	 4Hp3AAbwYLKjnBCZyaJj1wUKsLNG4PzHBC4Qki0IupHL89yitZMW7fgtDE2UhG5iDq9Fv
-	 K0qENUtQ6cfMaarFSiBecyGZeboymcmZhKBOVt6EMHueAnY8mYK4I+IbVfiEwgzh8GHIB
-	 Ztn0Qe/tzyFvNxFJWVU9D+wZT7NVoXtoxElFoY3yMVYrJ7fm6YaPPY7X8k2H6ILxqPY0X
-	 aSCP0ZnyGOcJw1BXSHbPoxa1atn/FAa8BK2V8I3BzrzEiC3jPItofHJANqbLm2V3kgg==
+	t=1796684591;
+	b=0a52e0j5NTAJN3UeyxQQbZ4sjDRzId76H+LBSWtj6VSJAoxzPsrkuVZ8lChY0QGtPjvF
+	 eCnuVY70wS51/yTMXjmZIxiy2G1eIlhX/kZ+NTur165MOapYcUisg/ebjrWAEkplJUwMG
+	 2qMfjjAbOFW0485N4LYo6xg++2QLooP+EwX63EvVGkjKyswcp1Odwo5H1yR50VVmQBzeY
+	 r6ZCPCyrXva6HO49L9SR2IZPHTJgmi5yhw3wpixUyXccZ66KjTctro1pUraS6CPV6YXPX
+	 XHOX//ipzJOM3CSW2jEOZ+vnJFVpLIAUfiSCHFJblPrWTTTYUkavSxlXcKP9sejaPNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684218;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=H9DnxuIb2FD7oEk5ToV3Bt1nsCILvKLu9WtTShx5BLs=;
-	b=UMzl1Nfoq0SsA1c6sdRcmDkHJSiQ5LLsesUQYrckvgVkgxMNLmwcdUbAINyO045tNG0M
-	 x1mEfPSBoNi/V1zsri4dZMh02ln/vvodoo0LxXG/sx+PCsZDGfZdpcU2XeddgUCsTJzwk
-	 PAk0b9ip0B1szuHSBiUwrXB38YcMnWCAqzc1wdf9ClfeBRrBLtaqvxO9txfCasj1gIGmx
-	 PLncsfvJZQ+I5O/w7nrpUo6+rD5ATD6EYpB8YyS/FdsC9YzaT449A9xddkcf/rtuEwdXd
-	 O0yfPzsulyQksmLL4IQ4/krOAtJpLNRznVvA2vG78MFMjfqjLag+ZyhsL36voJREsvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796684591;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=h6f1ZNxnXZpnsZ25DxRm7hj+1FNbLPTHGe3/06pY7FI=;
+	b=BXI+DVIwjzfqDjHDr6RBhF95C4qdWycyj35mGPDWYCKwuebiZ+Hq7/jDgiYMbkvJJuzL
+	 i6i3Ab7TBDl4DK3jgEeBALmFIqqEUW2iGSqkBaTT6NZiNVa1FBrjnvUiFgWVGDEX+O4LI
+	 Z1+plis4/Dudl2wcFPk/2uxjLErfUCxw72gbM/ChMUdgsNU2J4GoGpkXEgdC8ffes8EVg
+	 ZBmkHL66Jk+gPj/JqsKveCI3+dQySyNBA/uSIUuniW8v9VZAKqnNHiWsldGzWumELG7Jh
+	 n1FMLIkgdz0LCQ1j4zVPlOhJ6zxywZgVBdptHZjkxOwHAlVSeT0go1NiykUQQft14XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LMXqIHHE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8RoUsXm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBABD606A33C
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 22:56:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25C0A606A682;
+	Mon,  7 Dec 2026 23:03:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LMXqIHHE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA1CC1F00A14
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 22:56:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8RoUsXm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 781731F00A15;
+	Mon,  7 Dec 2026 23:03:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796684217;
-	bh=H9DnxuIb2FD7oEk5ToV3Bt1nsCILvKLu9WtTShx5BLs=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=LMXqIHHEQXOE6JIicfRb001iR4pQpSrKF9yGj6ZbWSJcE5NaB7zBDiK2/5wKTBJxc
-	 D+jMqv3Z4XoMXtX4GxhT+zTkWRYyIHNfKIivYT9Vsy/ZAoCX6X1vEA9eMiks+fBAyw
-	 m8aGXvAkgV+5+FmxFq8n2C4e+QkeM3RUxRMjJDFXqs1y+gtU04QGguEVp2/iA3LJ6O
-	 LcOD6hPtLaYEk7BofUuGKfK7df+NteNBb+UhJOT9PUjBBGpv9G+FVjqApzeLIgMzmG
-	 3A2M7LYcHwXr58tGwhJj4qoORTXDc9rkZxVTiqpfp/8D4WOJUvO7mvGMywQl7IlqFH
-	 FsNcXH+i31JDw==
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-9217fbf97fbso42622986d6.2
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 14:56:57 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErECaCoY1e6YSYROaOgGE62pqKjY1bSorH7jjGJ9o0bLHF83ux9Seu5WaqbbLJlterJwe0s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uECSLMDRxM7cN56xDDOYzA/BSL4j4fxwXQGkNSAtIMCuSSx/OkE
-	w6xG867vamzdCjtamgXvVKM5M/1fduZt/hhduUijVM7nz0HtyIAa/ANmD8J7CLaNvUUFf+RWg2z
-	DKjHnNbMDbA2j+nWpkr5BGuMlRpT0kzc=
-X-Received: by 2002:ad4:5aac:0:b0:921:d697:9f51 with SMTP id
- 6a1803df08f44-921e267fd2bmr167203346d6.48.1796684216672; Mon, 07 Dec 2026
- 14:56:56 -0800 (PST)
+	s=k20260515; t=1796684591;
+	bh=h6f1ZNxnXZpnsZ25DxRm7hj+1FNbLPTHGe3/06pY7FI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=R8RoUsXmku4NzhxnV3oU9ZTJJolz5+jAWKN3BGN+LYX0kI7dzButRPQFShZIg6n4m
+	 ThvLbLzurpaHcdBKAw78ZMyjxUrlL/eR3xnT6JD+VygMlkbABkZLywHk9hJbHO+/JJ
+	 JaD9jjb67rRFK089jTXkJpneel6iAjHTM8r+exnrJpJYjMjkdfvaVMPkbK9fHvflut
+	 Cy63xgAVSd8/4bOiUyG7zLIOtRuQVK+FhW52hbPVERy0OkjV+0vg7ZPIDe1+iIPfVn
+	 upvBNnxob/UooTYZGQBOJzRgVullI8romku/89lrYqKMXF+tF+RtgrcCu999VgAeYY
+	 v495DM7kZd8CQ==
+Message-ID: <sashiko-outbox-255349@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC v2 09/21] selftests/exec: test exec with a shared
+ signal table
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
+ Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
+ Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
+In-Reply-To: <20261207-work-exec-update_lock-v2-9-74de97910ece@kernel.org>
+References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
+ <20261207-work-exec-update_lock-v2-9-74de97910ece@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 23:03:10 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,90 +63,129 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
- <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local>
- <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
- <undine-1796351292985256604-4bff1b4983af2813@undined.local>
- <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
- <undine-1796398914565982910-3410a3bada702b0f@undined.local>
- <CAPhsuW6HLXijy2kkfmVeQwzfJ8KLc9h+VJ=TnqgEndMHiUmEQg@mail.gmail.com> <20261207150759.0c42485d@gandalf.local.home>
-In-Reply-To: <20261207150759.0c42485d@gandalf.local.home>
-From: Song Liu <song@kernel.org>
-Date: Mon, 7 Dec 2026 14:56:45 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW4C2LuYhgx49xxc8simnX9tU8H_khE8c77rjEDQ5KEP0w@mail.gmail.com>
-X-Gm-Features: Aa3M54oUNi3y-EbRvpXI653lfcq5z1PL9fs4LNShBwGBy6AUA93cHi4GfiEMbhc
-Message-ID: <CAPhsuW4C2LuYhgx49xxc8simnX9tU8H_khE8c77rjEDQ5KEP0w@mail.gmail.com>
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
-	bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
-	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
-	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
-	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
-	kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Steven,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] selftests/exec: missing linux/mman.h include for
+  MADV_POPULATE_READ
+- [Low] selftests/exec: unconditional 1 GiB mmap() assert fails on
+  32-bit VA splits
+- [Low] selftests/exec: shared-TLS concurrent libc calls in
+  exec_unshares_sighand()
+- [Low] selftests/exec: passing sched_getcpu() directly to CPU_SET()
+  macro
+--
 
-On Mon, Dec 7, 2026 at 12:08=E2=80=AFPM Steven Rostedt <rostedt@goodmis.org=
-> wrote:
-[...]
-> Note, all of kernel/trace has notrace by default, unless you enable the n=
-ew
-> config CONFIG_FUNCTION_SELF_TRACING, which does selective enabling of fil=
-es
-> in the directory and makes sure all functions that should not be traced a=
-re
-> marked with notrace.
->
-> There are likely a few places in ftrace.h that needs no trace that
-> currently has inline (like function_graph_enter()).
->
-> > > Yes, I think that approach should work. In any case, I believe it wou=
-ld
-> > > be better to introduce a post-build tool that performs static analysi=
-s.
-> > > Steve, what do you think?
-> >
-> > Thanks Masami!
-> >
-> > To ensure we are on the same page, the next step would be:
-> >
-> > 1. Thoroughly review all instances of "inline" in the tracing subsystem=
-.
-> >    Add necessary "notrace" to functions that should not be traced.
->
-> You shouldn't need to look at the kernel/trace directory, as that's
-> something that shouldn't be bothered with it.
+commit 666740019012be852d02a6f0cd4fbe6938a98066
+Author: Christian Brauner <brauner@kernel.org>
 
-To confirm, we mostly need to look at ftrace.h and trace functions in
-arch/*. Is this correct?
+selftests/exec: test exec with a shared signal table
 
-> > 2. Move notrace from "inline" to "__always_inline". This is just like t=
-he
-> >    set does now.
->
-> Well, notrace shouldn't need to be part of __always_inline as an inlined
-> function is never traced ;-)
+This commit adds the unshare-sighand selftest under
+tools/testing/selftests/exec/ to verify that exec gives a task created
+with CLONE_SIGHAND (and without CLONE_THREAD) a private signal handler
+table before resetting dispositions or waking a vfork() parent.
 
-It appears to me that __always_inline doesn't guarantee there is no
-out-of-line version of the function. There are multiple reasons for this:
-1. An __always_inline function can be called via a function pointer, for
-   example, tcp6_gro_receive.
-2. An __always_inline function defined in .c file can be called from anothe=
-r
-   file, for example, current_obj_cgroup.
+> diff --git a/tools/testing/selftests/exec/unshare-sighand.c b/tools/testi=
+ng/selftests/exec/unshare-sighand.c
+> new file mode 100644
+> index 0000000000000..425b46d4d5c9c
+> --- /dev/null
+> +++ b/tools/testing/selftests/exec/unshare-sighand.c
+> @@ -0,0 +1,236 @@
 
-Therefore, I think we still need notrace in __always_inline. 22/22 of v2 he=
-re
-actually includes this change. WDYT?
+[ ... ]
 
-Thanks,
-Song
+> +static int sharer(void *arg)
+> +{
+> +	/* The parent only gets to see this if the table really is shared. */
+> +	if (!set_disposition(SHARER_SIGNAL, handler))
+> +		execl("/proc/self/exe", "unshare-sighand", EXECED_ARG,
+> +		      (char *)NULL);
+> +	_exit(EXIT_NO_EXEC);
+> +}
+> +
+> +TEST(exec_unshares_sighand)
+> +{
+> +	char *stack;
+> +	int status;
+> +	pid_t pid;
+> +
+> +	ASSERT_EQ(setup_dispositions(), 0);
+> +
+> +	stack =3D mmap(NULL, STACK_SIZE, PROT_READ | PROT_WRITE,
+> +		     MAP_PRIVATE | MAP_ANONYMOUS | MAP_STACK, -1, 0);
+> +	ASSERT_NE(stack, MAP_FAILED);
+> +
+> +	pid =3D clone(sharer, stack + STACK_SIZE,
+> +		    CLONE_VM | CLONE_SIGHAND | SIGCHLD, NULL);
+> +	ASSERT_GT(pid, 0);
+> +	ASSERT_EQ(waitpid(pid, &status, 0), pid);
+
+[Severity: Low]
+Can parent and child race on shared TLS here when making concurrent libc
+calls?
+
+clone() passes CLONE_VM without CLONE_VFORK or CLONE_SETTLS, so both
+tasks run concurrently with the same TLS pointer (THREAD_SELF and errno).
+Because this is the first test in the forked harness process, neither
+waitpid() nor execl() has been resolved yet, and the Makefile links
+dynamically with -lpthread without -Wl,-z,now.  Under lazy PLT binding,
+both tasks can enter the dynamic linker at the same time with the same
+THREAD_SELF, defeating recursive mutex checks (such as dl_load_lock on
+older glibc) and crashing or hanging the test.
+
+Using raw syscalls in sharer() would avoid concurrent libc calls over
+shared TLS.
+
+[ ... ]
+
+> +	/* One page table entry per page, all of them the zero page. */
+> +	writer.map =3D mmap(NULL, WRITER_SIZE, PROT_READ,
+> +			  MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
+> +	ASSERT_NE(writer.map, MAP_FAILED);
+
+[Severity: Low]
+Will this unconditional 1 GiB mmap() assert fail on 32-bit kernels with
+CONFIG_VMSPLIT_1G?
+
+WRITER_SIZE is hardcoded to 1UL << 30, which cannot fit in a 1 GiB user
+virtual address space alongside the binary, libraries, and stack.  Since
+the mmap_writer thread is only a best-effort helper to widen the race
+window, falling back to a smaller mapping or skipping the writer thread
+on MAP_FAILED would avoid spurious test failures.
+
+> +	madvise(writer.map, WRITER_SIZE, MADV_NOHUGEPAGE);
+> +	madvise(writer.map, WRITER_SIZE, MADV_POPULATE_READ);
+
+[Severity: Medium]
+Will this fail to compile on older C libraries without linux/mman.h?
+
+This file only includes sys/mman.h, which does not define
+MADV_POPULATE_READ on glibc < 2.35 or musl < 1.2.3.  The exec selftest
+Makefile already passes $(KHDR_INCLUDES) in CFLAGS, so including
+linux/mman.h makes the UAPI definition available.
+
+[ ... ]
+
+> +	CPU_ZERO(&cpu);
+> +	CPU_SET(sched_getcpu(), &cpu);
+> +	if (!sched_setaffinity(0, sizeof(cpu), &cpu))
+> +		sched_setscheduler(0, SCHED_FIFO | SCHED_RESET_ON_FORK, &param);
+
+[Severity: Low]
+Can passing sched_getcpu() directly into CPU_SET() misbehave when the
+macro evaluates its argument more than once?
+
+Per CPU_SET(3), CPU_SET() may evaluate its cpu argument multiple times;
+musl libc evaluates it three times (for the bounds check, word index,
+and bit shift).  Because the thread is not yet pinned here, migrating
+between evaluations can set the wrong CPU bit or, on systems with more
+than 1024 CPUs, write past cpu on the stack.
+
+Storing the result of sched_getcpu() in a local variable and checking
+that it is in [0, CPU_SETSIZE) before calling CPU_SET() avoids this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
+update_lock-v2-0-74de97910ece@kernel.org?part=3D9
