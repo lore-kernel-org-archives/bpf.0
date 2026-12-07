@@ -1,45 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682606;
-	b=wb+C6XDanu5RibZwYGgpwuzAGB4aIeLqKRlsHlY9se3KQeWk9EyCd4JZl1tKXwTw6dCG
-	 X6I5ldrlQ2vJGuYDHhy0Hov+z/bnHZhpEeutIW39omDKb7AC8FPlG/5B8GWymGpu8eqfu
-	 Ny6CPM3YF+6aHH6udLP8OEmAG9ecvLWvgwU57c9Zv3D4QcBNIfbJdZSIxYW5VvADBJchu
-	 IHExp+sVLE5FRkduqBXa0YKlXhv2ko1Rb3FiS74mE1j5aPTxNjbG0xu6ahtNAcYiItTIJ
-	 0R110VrvIkBkuwTzyVe4P9WePI79KYt4L1XQWmlMklVdwI4qyqXfJoBQNiKCJGlZMYQ==
+	t=1796682927;
+	b=vOyKZjss8iG811UC+L63NAvJQ5RA3FvRog8ixChZXvrlg61xm5R77bQ6pG5zXjk8cioB
+	 O+XlB8sz/YdIeQyVssymCczdFrbBL0rt9Or7QR3s7AvDzHGoA5TQzdHYzvOPLrR0rDAl0
+	 0WiMwJgze2bJYAWHVbjBQ9xANVKuGKEzKs95yvpXrSnpQY7OhexsmhKGfqUfBI9PZ++6P
+	 LeawXL2QlZb8+45n7RC8jDAXyIeTePMPXMYZ32lzJzlQAHPuRc9NyqzydsuCL21DhAlPl
+	 ck60uyYslALH+Ea1F0MoUgAMkK+zcUhNHXkYwRC47mkadKBZzszaqA+65FYXyuNB3VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682606;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=gnmOZoPbadSDwAun/bTFyYNA9o/k9Phk6ekUBdqJgk4=;
-	b=2ku12epbtaKiWurjRah3z2RtAPns52m7L7kW4AhepNIi+Tj5Yy5Gv0nvc3lLz6u5gg82
-	 0uHr2MKa36Wbx8ZO3abDsEcM20yLggapggDkUduR0qlMpzEhtny/rBP0nm/UyJgGDYyv8
-	 UNTOA2imH8A7owtdu8H1oP35wonjFk9OD3PK/WJ9T1O3HuUAodvXjPUmfkKcXKM6ax++m
-	 PelWwEnXSoAhIohcIPdiXz2WSmwFPmNlX8N7FRUJQis9GyfTP3LnapQn6hL3p0oLXhVh5
-	 KC5WDdzTiHsxzsednhY+lBVwI0jC1vwJVgofSWt6xHdpW1J04er6t2LeJmPzeH2tgxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682927;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=mrFqvyMT1lleLNfbFU7sColo2taIzCNJYMR93BBsmv8=;
+	b=cIYTO/gCJuuIfT70cjoWBcTT9yBJnqIBzOTE+5db5KvMK63gu2F17dNkw+xbLUJcodlk
+	 Bpko/cEjw7RHEUmWJkHe+7uofNxLKyM3oo/1pzfAzR+mPG9qwG+QiNYkTz5XoiSzWfxSI
+	 LGXxJh5mym9YgbfPMmVYV7bWIKJwYih4cCZhPnzzrxiwm0+88LV3QAohDO5wwZackNSLC
+	 kwh2CDlDrxCRl9OyHvLmxFzSL8SlajzMos6o33Wteans91b0IIUeXt36B/6i44Wc9CXzr
+	 SBWhqFeGHUhnTb+MkLd06ih1F1/y9lxTG0PPHP2nrNh2K7cTF49WjYnig4crbhLngiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dq9jU4SG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7WpuL7C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82801606A685;
-	Mon,  7 Dec 2026 22:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B710606A31D;
+	Mon,  7 Dec 2026 22:35:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dq9jU4SG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DF4B1F00A1C;
-	Mon,  7 Dec 2026 22:30:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7WpuL7C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACEB91F00936;
+	Mon,  7 Dec 2026 22:35:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796682606;
-	bh=gnmOZoPbadSDwAun/bTFyYNA9o/k9Phk6ekUBdqJgk4=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Dq9jU4SGaO5/5vwQEAUc+L1i+7n6Z9vOkbajiAuVG4HEjJm7MVSsjYHnZ21hkSj1W
-	 3D6f+aC8fFXTegAOmmQ/BqiopWnehLmSJv27hhBKZQhkCAFV0lX9fWd/s51s/RQcqr
-	 wiOQW1B4j+wyc4pif0TSPuMqL16+s2gqyQWeaLE3e2d662ZXI2QKUQVxhj8/uGnJCB
-	 qJyC1QXIR1aDjJvK7dMxNu86HbKfSsDjyGJjVtUY0QywGxfjzddHim8fPhI8d0uxrl
-	 SApDudMo4GDjQ2EHuqm5HFjpvY04tE+vkZdH0X3Dz6C5syxPja0F12unVo3fR65F6x
-	 1QE7j+8mf04Ww==
-Content-Type: multipart/mixed; boundary="===============7577405866811544288=="
+	s=k20260515; t=1796682926;
+	bh=mrFqvyMT1lleLNfbFU7sColo2taIzCNJYMR93BBsmv8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=O7WpuL7CYBdGAvxVnEZdzSfMXw8f6ugd6dh8+9kGkdzzeuZk8dSJDLWHqk9ylsUAI
+	 ZeAu9R9Q7AE98w+0baNk+rvtl0KZTLCRAIW/4Y6Nk91l3n0rddDv94p2XpEOg/8XFk
+	 ZENK57eycPbw4NC3KoaQC2t41wMEIkyYP6n3PQKVAt+Ek/Uim06kzuLkORwIE3Zs/F
+	 If/Gn+n5jx56i4KLTX0gR59OIn1qHf4c/UHnLS4HG8FTfFeZr0YI0I5vnISrBGnGOs
+	 /oKaFVg5L5QgoLs7a0jew34WnAFCxc78v9ooQBZ2X6anNmPUNgLS0CLccqyOzK+nlU
+	 msBhu9GcB0Acg==
+Message-ID: <sashiko-outbox-255304@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next 04/12] net: bpf_nic: Add the PCI driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261207205900.4033348-5-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <20261207205900.4033348-5-alexei.starovoitov@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 22:35:26 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -48,110 +59,161 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-Id: <69f5453d841a5c10840919c3cdc17efd2bb9fd0160829e44ef4b6ef7a4ab6285@mail.kernel.org>
-In-Reply-To: <20261207210718.14861-7-mason@kernel.org>
-References: <20261207210718.14861-7-mason@kernel.org>
-Subject: Re: [PATCH v3 6/7] bpf: don't trust a task's parent and group leader
-From: bot+bpf-ci@kernel.org
-To: mason@kernel.org,brauner@kernel.org,oleg@redhat.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org
-Cc: Felix.Kuehling@amd.com,amd-gfx@lists.freedesktop.org,akpm@linux-foundation.org,peterz@infradead.org,mingo@redhat.com,kees@kernel.org,tj@kernel.org,bsingharora@gmail.com,eddyz87@gmail.com,memxor@gmail.com,yonghong.song@linux.dev,martin.lau@linux.dev,song@kernel.org,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,jason.wessel@windriver.com,danielt@kernel.org,dianders@chromium.org,kgdb-bugreport@lists.sourceforge.net,sched-ext@lists.linux.dev,linux-mm@kvack.org,mason@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 22:30:02 +0000 (UTC)
 
---===============7577405866811544288==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] net: bpf_nic: bpf_nic_reset() resets bus without upstream
+  bridge lock
+- [Medium] net: bpf_nic: bpf_nic_probe() requests and enables legacy I/O
+  BARs
+- [Medium] net: bpf_nic: AER perm failure restart leaves MSI-X
+  unprogrammed
+- [Medium] net: bpf_nic: bpf_nic_reset_done() starts driver after failed
+  reset
+--
 
-> bpf: don't trust a task's parent and group leader
+commit c0bcaaab885b77c31144cc5895f439453c814be9
+Author: Alexei Starovoitov <ast@kernel.org>
 
-TL;DR:
-- Fixes: tag points at the bpf_get_task_stack() commit, likely the wrong
-  commit
-- selftest rcu_window_rcu_ptr may no longer test RCU invalidation across
-  subprogs; convert it as the other tests were
+net: bpf_nic: Add the PCI driver
 
-> bpf: don't trust a task's parent and group leader
->
-> BPF programs cause a use-after-free if they use the parent or group
-> leader of a task that has been reaped.
->
-> The verifier treats these pointers as valid in an RCU section, so
-> helpers and kfuncs accept them. But nobody updates them once the task
-> has been reaped, so they can point to tasks that were freed long ago.
->
-> The fix used here is to mark real_parent, parent and group_leader as
-> untrusted, so that programs can only read through them.
->
-> Programs that pass them, or a pointer read through them, to a task
-> helper or kfunc no longer load. They have to look the task up first. The
-> new bpf_task_from_pid_rcu() does that in all program types, and takes no
-> reference.
->
-> Fixes: fa28dcb82a38 ("bpf: Introduce helper bpf_get_task_stack()")
-> Signed-off-by: Chris Mason <mason@kernel.org>
+This commit adds the PCI driver for bpf_nic, which binds through
+driver_override, owns BAR 0 and MSI-X vectors, and drives attach,
+replace, detach, and error recovery through PCI function resets.
 
-The Fixes: tag points at the commit that introduced bpf_get_task_stack(),
-which does not look related to the verifier treating real_parent and
-group_leader as RCU-trusted.  Those fields were added to the
-BTF_TYPE_SAFE_RCU(struct task_struct) table by a different commit.  Should
-this be:
-
-  Fixes: 6fcd486b3a0a ("bpf: Refactor RCU enforcement in the verifier.")
-
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
+> diff --git a/drivers/net/bpf_nic/pci.c b/drivers/net/bpf_nic/pci.c
+> new file mode 100644
+> index 0000000000000..2a3cae17ca529
+> --- /dev/null
+> +++ b/drivers/net/bpf_nic/pci.c
 
 [ ... ]
 
-> @@ -7292,9 +7308,11 @@ static int check_ptr_to_btf_access(struct bpf_verifier_env *env,
->  	if (ret != PTR_TO_BTF_ID) {
->  		/* just mark; */
->
-> -	} else if (type_flag(reg->type) & PTR_UNTRUSTED) {
-> +	} else if (type_flag(reg->type) & PTR_UNTRUSTED ||
-> +		   is_untrusted_task_ptr(reg->btf, tname, field_name, btf_id)) {
->  		/* If this is an untrusted pointer, all pointers formed by walking it
-> -		 * also inherit the untrusted flag.
-> +		 * also inherit the untrusted flag. Those in untrusted_task_ptrs always
-> +		 * get it.
->  		 */
->  		flag = PTR_UNTRUSTED;
+> +static void bpf_nic_reset_done(struct pci_dev *pdev)
+> +{
+> +	struct bpf_nic *nic =3D pci_get_drvdata(pdev);
+> +
+> +	if (!nic)
+> +		return;
+> +
+> +	bpf_nic_dma_unmap_all(nic);
+> +	if (!bpf_nic_can_start(nic))
+> +		return;
+> +	pci_set_master(pdev);
+> +	bpf_nic_start(nic);
+> +}
 
-This isn't a bug, but does rcu_window_rcu_ptr in
-tools/testing/selftests/bpf/progs/verifier_subprog_callers.c still test what
-its description says?
+[Severity: Medium]
+Can bpf_nic_reset_done() restart the driver on a device whose reset
+failed?
 
-That test does:
+pci_reset_function_locked() invokes pci_dev_restore() -> reset_done()
+even when __pci_reset_function_locked() returns an error, such as
+-ETIMEDOUT.  bpf_nic_reset_done() then enables bus mastering and calls
+bpf_nic_start(), clearing nic->failed and reopening the netdev.
 
-	bpf_rcu_read_lock();
-	parent = task->real_parent;
-	if (!parent)
-		goto out;
-	rcu_window();
-	parent = bpf_task_acquire(parent);
+bpf_nic_reset() returns that error without halting the driver or
+clearing bus mastering, and bpf_nic_restart() ignores the return value.
+Because nic->iova reuses the same dma_base, stale DMA engines on the
+un-reset device can access newly mapped arena pages.
 
-and expects __msg("R1 must be a rcu pointer").  Before this patch, parent
-was MEM_RCU and only became PTR_UNTRUSTED because rcu_window() (a static
-subprog calling bpf_rcu_read_unlock() then bpf_rcu_read_lock()) triggered
-invalidate_rcu_protected_refs().
+> +
+> +/* The caller holds the device lock */
+> +static int bpf_nic_reset(struct bpf_nic *nic)
+> +{
+> +	int err;
+> +
+> +	pci_cfg_access_lock(nic->pdev);
+> +	err =3D pci_reset_function_locked(nic->pdev);
+> +	pci_cfg_access_unlock(nic->pdev);
+> +	if (err)
+> +		return err;
+> +	return READ_ONCE(nic->failed) ? -EIO : 0;
+> +}
 
-With this patch, is_untrusted_task_ptr() makes parent PTR_UNTRUSTED as soon
-as it is loaded, so bpf_task_acquire() fails in check_func_arg() with the
-same message whether or not rcu_window() is called.  The test would keep
-passing even if the cross-subprog RCU invalidation broke.
+[Severity: Medium]
+Is it safe to call pci_reset_function_locked() here without locking the
+upstream PCI bridge?
 
-The equivalent tests in rcu_read_lock.c and verifier_global_ptr_args.c were
-converted to bpf_task_from_pid_rcu().  Would the same conversion work here,
-for example:
+When a device falls back to bus reset (e.g. no FLR/PM reset or bus in
+sysfs reset_method), pci_reset_function_locked() calls
+pci_bridge_secondary_bus_reset() without bridge->block_cfg_access held.
+That triggers pci_warn_once() and races on PCI_BRIDGE_CONTROL.
 
-	parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
+Compare pci_reset_function(), which locks pci_upstream_bridge(dev)
+before locking dev.  Since callers of bpf_nic_reset() already hold the
+child device lock, the upstream bridge must be locked before the child
+to preserve parent-before-child lock order.
 
+[ ... ]
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+> +static int bpf_nic_probe(struct pci_dev *pdev, const struct pci_device_i=
+d *id)
+> +{
+> +	int err;
+> +
+> +	err =3D bpf_nic_check_isolation(pdev);
+> +	if (err)
+> +		return err;
+> +	err =3D pcim_request_all_regions(pdev, "bpf_nic");
+> +	if (err)
+> +		return err;
+> +	err =3D pci_enable_device(pdev);
+> +	if (err)
+> +		return err;
+> +	pci_save_state(pdev);
+> +	dma_set_mask(&pdev->dev, DMA_BIT_MASK(48));
+> +	return 0;
+> +}
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47930854332
---===============7577405866811544288==--
+[Severity: Medium]
+Should bpf_nic_probe() enable and request only memory BARs instead of
+all regions?
+
+bpf_nic only uses MMIO space, but pcim_request_all_regions() and
+pci_enable_device() also claim legacy I/O BARs.  On ARM64 systems
+without a PCI I/O aperture, probing a NIC with an unassigned I/O BAR
+(such as igb) fails with -EBUSY or -EINVAL.
+
+Using pci_enable_device_mem() followed by memory-only region requests
+would match drivers like igb and avoid this failure.
+
+[ ... ]
+
+> +static pci_ers_result_t bpf_nic_error_detected(struct pci_dev *pdev,
+> +					       pci_channel_state_t state)
+> +{
+> +	bpf_nic_suspend(&pdev->dev);
+> +	if (state !=3D pci_channel_io_perm_failure)
+> +		return PCI_ERS_RESULT_CAN_RECOVER;
+> +
+> +	/*
+> +	 * The PCI core does not call resume() after this. But another device
+> +	 * can be the one that failed, so let bpf_nic_work() try a restart.
+> +	 */
+> +	bpf_nic_resume(&pdev->dev);
+> +	return PCI_ERS_RESULT_DISCONNECT;
+> +}
+
+[Severity: Medium]
+Does restarting after pci_channel_io_perm_failure leave MSI-X vectors
+unprogrammed?
+
+When pcie_do_recovery() fails because another device under the bridge
+cannot recover, pdev->error_state remains pci_channel_io_frozen.
+pci_device_is_present() still returns true in that state, so
+bpf_nic_can_start() allows bpf_nic_work() to reset and restart the NIC.
+
+During pci_reset_function_locked() -> __pci_restore_msix_state(),
+__pci_write_msi_msg() and pci_msix_write_vector_ctrl() check
+pci_channel_offline(pdev) and silently skip programming and unmasking
+the MSI-X table.
+
+The netdev then comes back up with dead interrupts, causing TX timeouts
+and repeated restart loops.  Checking !pci_channel_offline(nic->pdev)
+in bpf_nic_can_start() would prevent restarting while the channel is
+offline.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207205900.4033=
+348-1-alexei.starovoitov@gmail.com?part=3D4
