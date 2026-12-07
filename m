@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677167;
-	b=dRDkXU4qB94eF28NZAogL30FR/19v603BSKg0/J3hWFQCkCQPDpSgsprCJVuM8Z3M/BI
-	 OMy22fbxTFJgyyYOUWBbM+NFBeJGmFogIYuRj84f7zbO3ZWusmKJXvl5cILeWVgdp0z0J
-	 n7g6lPxD4yL8Gir9tqPr8J/QI6JoGzg31Xg3fs4LfZMyxhzkr2wL4i33mwiOdLeLPfemm
-	 UdFGgb7UiwC8Cu1nvf+cCEAFzVwi5TTVPY/cmA1fOmMb3bKcGA8IF2B6qyp3MaGMcvNXc
-	 0BfDBepyx5CPcG34WkS0e7r7S0dqvQyPJyC6777OOefq7cks3SKegi8BoB+nk3UlUJg==
+	t=1796677158;
+	b=JqZseQ056LZrGO1V8bgT0tuFtkz8mhzThZ2vsBAWAGqbEdz1z3pOp0sQvUieYGpIZZ80
+	 lkOUwWhO4hgrs2qNZWxfCGQiA8DGN1E3Xk5W8AswCF3sJOGtnUkqUrpgxKfi6pvWnYjRd
+	 YkyhDCCOVc8Pm07+q1HJu9XR9XBIRYayu4kHSj3NxihmI69RN87kuWSV/qEY7CUKGpZi/
+	 c6ly6MzOBTpLC8uk7cANOvbwKGhXZXi9fP020h2cCsW0XWbMT8tIMr7Mlj2JVHQWyJ5z4
+	 lElbM/YYAFdA4Tcww9yb2fuLP1/kA9RrbdTPhspgGaOLW7KcmE7WS4AzZTJDaFjlBug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677158;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=wr5M978uz6+6IxdA86DVDRpBdxoqopzVTS0L6YAYybo=;
-	b=q0s2tG9XRFbNpt8QIE1WjLRW7Cf7zwDPO0SgonQ0TjhewZjcFQ5PuaGXi9tY7oJB3vNA
-	 pW+IpqzBlazwGPw586DvqjOSQPyzS/x/ou2/MS6fT6oOrvlqBSkrIir6AsR9gBIzEWFmQ
-	 8j42YEjI0d73g+IFpxVW7s9cKklXqyc4Kp89MI8Vp4DweJaHLswqORTVcS7AUn3fw5NFh
-	 7iZ946whTsCT4Lnyrm/kIp769LSBvGbpiQskXP1AoAVvIoOrEpJ/dUZTQWKI2w9hLCQB2
-	 FNLm1wcVdswSSev8BSgN257pIW1F2R4J5F4TzNC1wBRZtl6IzIZ6eICrrA4ahmnFgUA==
+	bh=KviIgMT8b6+ACKtQ+IyYKlfLj+iV17xtHvBUzJo2bf4=;
+	b=h8Qhy9FfqbmD9j9OD0OfIE0vjyaoHFY40TVt5AgObHVS+L9y0r2cNdz7aJPAhe7MH9Cg
+	 wAivM2BY+/C7KhSXci2NiE8nMYf2VxHsS9hrsbyemjjbJVzpQ9eUgUzRRmo5/7Xru6K3R
+	 nPFuddq+Ux8C+1AbNHOnXcWHB+/X2ickObwxG+MBlI52skQgAyFkGSNx2J5iKFyKw7fq0
+	 fbquubx1UaQiQaOmXp8irti4+oHtKf5LbMREztzKbO+AYUgOMisUoeU8Z1iNe/ngTh/uL
+	 QlShp0SYXDqUw2Jz87S79xaHQuiTo7rgdptgWnnYwaMd2QRWLJsMe6L5iRZ8VdcMgtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZ1rQBy8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FW15h6DW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2140606A31D;
-	Mon,  7 Dec 2026 20:59:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48DEB606A32F;
+	Mon,  7 Dec 2026 20:59:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZ1rQBy8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C773F1F00A18;
-	Mon,  7 Dec 2026 20:59:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FW15h6DW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDE9B1F00A04;
+	Mon,  7 Dec 2026 20:59:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677166;
-	bh=wr5M978uz6+6IxdA86DVDRpBdxoqopzVTS0L6YAYybo=;
+	s=k20260515; t=1796677157;
+	bh=KviIgMT8b6+ACKtQ+IyYKlfLj+iV17xtHvBUzJo2bf4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=JZ1rQBy8jQCYj1kpNBbtNdIhyJJuQQ42f5BtpFhmap/csQCmTWUbQPDxJYspqEwYg
-	 btvxceA2gaoQ0Vd0qzpfhEixFb57F339xrzwhO6axMUDD9zddedwQea/PZd/n6XuF2
-	 1KiztaY+Kz13bd15ZtQG5iquVGqv3hczCLaDgFlVkj2gJdrDNB06uT71HTaj9npms3
-	 PYNgqI2QHQZsnENkB0ZsgfmYN/OMdI8AE+fwTDhXV2WmBtEhyi5E+Z6AL29N6q+eqI
-	 kLE1Y/n6OCr0GV0NUuFoVnQ+QTBnyh1FV4N8/7fnTs6i4MK8LjE/kL4CNPUlpEhkaW
-	 BemA1+s2FjGrQ==
+	b=FW15h6DWRAkwq4zeggnptOKi/eHxSEMeSKaS2eEkPtG0KQfWHRV4GNQ4RDuqrmrto
+	 SlnKWcfDGQuwj+eUEzl4LSTn1xoYGkFr5Bzhy1A7JTL1W5NCWoH2b6Q7FzfpBMnSb5
+	 4S3XnmYid+DH4T6BzMKavEuTGF1gOCwjtGi66J3ym4SPTYbpkPaZO3dk9WJJ/w/whY
+	 GQoPnFgNyOBNVNhZ+k8nqFo1/aXimhUe1+IbUgCxGYK782kBc/eQ61NzwMkFKrHdhr
+	 47LOBL4Hyneb6oEjC+IMm2Mh50pJ/c5skuzJ8vCdoG/1N/nZYgX/PCo804LyGingoW
+	 OJbInJyV3YKkA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 07 Dec 2026 21:57:22 +0100
-Subject: [PATCH RFC v2 17/21] exit: don't take the mmap lock in exit_mm()
+Date: Mon, 07 Dec 2026 21:57:20 +0100
+Subject: [PATCH RFC v2 15/21] exec: switch time namespace after dropping
+ exec_update_lock
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-work-exec-update_lock-v2-17-74de97910ece@kernel.org>
+Message-Id: <20261207-work-exec-update_lock-v2-15-74de97910ece@kernel.org>
 References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
 In-Reply-To: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -67,72 +68,67 @@ Cc: Jann Horn <jannh@google.com>,
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1830; i=brauner@kernel.org;
- h=from:subject:message-id; bh=CaYSwCwf/fMoSViY/vIeFS7FrBHZLRthgFYXR8dWoo8=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFx3W6QEvmkcKEfgic+Zk1OnWZGJWs5jcu7yrn
- Us0xg8wrySJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxcd1gAKCRCOsFbVPuyx
- LTHeEACQAK8GpgyG6RHd2OPkrBNomKSRcNjRlIqSjp/7NqKsidp0S+uDeTLgZwNBZSAIC4sv6Yd
- 42A8sD5/LiN9zFvxI6EqH+MhjTQWKXh8oCPBrdBpM91Dp0kwUFnktBbtrRReI55DKtdXyr27wcM
- 87tPez0oO34lbM/wsEVAMphUJsFbl7+hCDoc+p4Qb78RVYNk94XOJla1kroe8Tyud2PsdRH2ji1
- aNFz6AKT0Vk502qnMFXC8P7bKhZ4/RbRFZ6fJ76KTVYs3zz+dKaPpPR/EHpywTV1shuZ9AXWkMT
- QSPdyUBeccrWSJqiv3RsMQQAxs26pVcV+QWRZtiXeUCRRgjYnImPW0Ir7MdV1Z9xIFMTolYZNJ2
- BaQV4BatDaCEPpIEPs6tkbH+ti7pE3gLx2CNLGBBYpp3+3ttetzvjJa+HIVbmp2qYaO2SRtl18D
- v6jbkeS4Bxnqy2oYzdtl7QTg9+nRHqByuIWQXZUz/xzLd+DCkzKvXiIPixv5cUlvIAXtr2K+V17
- 4kkwjKvSLZsHFrckUjVqCz3oSUCzcqfmrSCg+4v/M+S6N7OyiMGVqQcd0c6dZ9jFfY7X17D5GDo
- L4J3D9iiZqsqhgp4v1/n88y1+Worp6b7uL2aCv3L7SG9RJPzbSFmXs1/FFAPAL61I5Ixc7tMdca
- 8bsbozBI2w8K9Kw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1621; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=x4KPEsojf+FZ7GwFNmW/MYQbrSgEPCtmezgitlX3O90=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFx3TvOAFp8tXJZWk9JfjC+iXL097kUq7oLHD2
+ ODRKx4kWoiJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxcd0wAKCRCOsFbVPuyx
+ LUktEACS1RfsmOL0T0qwvfWD9bMi24TdJ3UrRlCcGYcnz6wXo3xZfIoYqG7e36y+SsuNLxyxhlQ
+ i/kvGvggTGlJfQSbjAhXlkjjmfW+XBlXv+6hS+7lj+WD+uRH9XQOeyb/ieeBpT5RYEVIBvg+ODO
+ CKDekjbisW07gnv2S7xtiVMbiZCi+AyBHhDf5wMCM3frSpAhcHqB3MSxZmbcsYHoTLs4D4qVXMU
+ usc7K5WMNq2dbzUCVdTHkRvR5WfwwMpztuF79bJWhDUTOpwDi80XHFHrAPNsw3xUKmuhoka7FLc
+ M9MmF5UA5XY/338sR92rbxs/asPSXly67BhhfvqB7DaMLWQsVsxqHSSvZ49wt9L/cERLt/yIBBC
+ 5afXQCERqUMezZ2qWOCAamlCxq0cSp5E+kD1hr/Zj7HjzR4P1/oMhkYqcWHOGXnIkL6W5xDqE4X
+ foXa7U04bCJMZFvsvf7REjp89IjdBFs7tC7ziv6kk8R/toFPvwc8rox3NPA4s+yfsOQ0a+jo15t
+ UR9hFKrNKkBgGaBzkd5JRWwc1NIVpjkuOwX+UhJsfjxY1sZLoRoN0yL1KNs+FNUAdjmawiXvqjW
+ GkfxhWneT8SpG+bLS6UbMiHmpmiyKbcjuB4Oy1iHQJ6ghDyQILCUzK3CqQoDSlSkUeytYTPHIUB
+ DwbsAuMUMIIn5fA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-exit_mm() takes the mmap lock for reading around clearing current->mm.
-That goes back to 2003 (cf. [1]). A coredump took the lock for writing
-and counted every thread that had an mm in mm->core_waiters. An exiting
-thread had to look at core_waiters and clear its mm without the dumping
-thread getting in between.
+If the task has unshared its time namespace then exec moves it into the
+new time namespace as it's getting a new mm. That allocates a new
+nsproxy, may take the timens offset mutex and the mmap lock of the new
+mm to switch the vdso data and may drop the last reference to the old
+nsproxy. Currently, all of that happens with exec_update_lock held.
 
-Commit 92307383082d ("coredump:  Don't perform any cleanups before
-dumping core") moved that check into coredump_task_exit() which runs
-before exit_mm(). And commit 0258b5fd7c71 ("coredump: Limit coredumps to
-a single thread group") moved core_state into signal_struct and the
-check under siglock. Since then the lock in exit_mm() doesn't protect
-anything a coredump looks at.
-
-So don't take it.
-
-While at it, drop the comment that calls task_lock() more a memory
-barrier than a real lock. It's the only lock that's left around clearing
-current->mm.
-
-[1]: https://git.kernel.org/pub/scm/linux/kernel/git/history/history.git/commit/?id=99365bd4725d431255ff4bdd51fb3dca60c47322
+The time namespace switch isn't tied to the credentials changing. So do
+it after exec_update_lock has been dropped. It still happens before the
+vdso is mapped. Call it after security_bprm_committed_creds() so there's
+no failure between committing the credentials and telling the LSMs about
+it.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- kernel/exit.c | 3 ---
- 1 file changed, 3 deletions(-)
+ fs/exec.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/exit.c b/kernel/exit.c
-index d5e7bc2af804..38de318a07aa 100644
---- a/kernel/exit.c
-+++ b/kernel/exit.c
-@@ -559,10 +559,8 @@ static void exit_mm(void)
+diff --git a/fs/exec.c b/fs/exec.c
+index e039313cefee..0771d98434a4 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -1272,10 +1272,6 @@ int begin_new_exec(struct linux_binprm * bprm)
  
- 	sched_cache_exit_mm(current);
+ 	bprm->mm = NULL;
  
--	mmap_read_lock(mm);
- 	mmgrab_lazy_tlb(mm);
- 	BUG_ON(mm != current->active_mm);
--	/* more a memory barrier than a real lock */
- 	task_lock(current);
- 	/*
- 	 * When a thread stops operating on an address space, the loop
-@@ -581,7 +579,6 @@ static void exit_mm(void)
- 	enter_lazy_tlb(mm, current);
- 	local_irq_enable();
- 	task_unlock(current);
--	mmap_read_unlock(mm);
- 	mm_update_next_owner(mm);
- 	mmput(mm);
- 	if (test_thread_flag(TIF_MEMDIE))
+-	retval = exec_task_namespaces();
+-	if (retval)
+-		goto out_unlock_exec_update;
+-
+ 	me->flags &= ~(PF_RANDOMIZE | PF_FORKNOEXEC |
+ 					PF_NOFREEZE | PF_NO_SETAFFINITY);
+ 	flush_thread();
+@@ -1353,6 +1349,11 @@ int begin_new_exec(struct linux_binprm * bprm)
+ 	 */
+ 	security_bprm_committed_creds(bprm);
+ 
++	/* Switch time namespace now that the task has a new mm. */
++	retval = exec_task_namespaces();
++	if (retval)
++		goto out_unlock_cred_guard;
++
+ 	/* Pass the opened binary to the interpreter. */
+ 	if (bprm->have_execfd) {
+ 		struct file *executable = bprm->executable;
 
 -- 
 2.53.0
