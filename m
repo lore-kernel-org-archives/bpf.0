@@ -1,45 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621323;
-	b=tduVCvXYpSeIcMUzeVtohh+5ZjQE9smLCKzd5e7gw/xBXyzPZ53RhSCDQaHklO6SN0u3
-	 3DqUkyfbS7UqWfacVJFjlTKD2LomBtZyRnS4ev6IP57eluPJ4aIoMDI7tGVdXZZQ6Rt++
-	 WEdrSJn3bCmzAzIoumdGdWO75xnLePFHIS7yhVBJt8cFkLA3mBI8DCQ4caXvoXXNgWc8P
-	 oqXXIzU78Y/Gg4/af0wRZmj9fYsRhNPldu6/Ol1ltggD08vcvm6iI+O8bZE9zXpR6bMdu
-	 q25p70c6vaShgVTiQPXEGeTGpApdsZmnLdT8tVbQPTyykMr6mtcfieZlrZVxoU36Z0g==
+	t=1796621373;
+	b=5CwJWScA51ZqcOiKSefCd3rQutAiNGXMuSKMpVOiA+Ymnet3wvYPsW6q/YI43hOaKpcv
+	 ZXpHaZnsd9GuJqDdn/O+WJrZbbHOwa6L8MgobddRptq9LkRNmH7XUIjgcimTN4Kq3F9Xr
+	 sVbpTHax8+sNaqnQ3BEfObRieoue/GhTj6ezAjqfpv9NrgK285skdMVJQeIJtP6nKUxMj
+	 nGCbs0wyL/Za2yJzRA3/TONkz59dD7T/NfvyjANay/bvIiMPpJG1sC1RFaiheCjTqTkWD
+	 W6qy7ViltrhH9J+ybPcXPIo1TwKejlDhcD62SzS+E5QYsOM0nXH9fWJ6+SJ1kAeZOOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621323;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=PBvZWE7MSOpIFH61kGdAmiRLPd2g6sQjw7aP6O5p7EM=;
-	b=vDw4K5hYz7MVR0JgsOvfu023knQtrRqKpxJPAz6I15OHx7KwikWwqVAYJSbgOPQyeaHr
-	 iyVKtM3TxVB/XDeHCFbKQfQEM51M9qXXVHmi9IbxZNtilg9KFOKvvh51J7LT2A6Fjw0fg
-	 Grs+0JWnBAyiMpnAueY33T1Z01hTMqHjutPf0W9kaAKBKWWDWK05mQdHXmwZqvwVH7Zfb
-	 1puf9eXpER5i1k/QiE8GrgHLkBeWaDvzBcRQ4e6Xk1vI1Q0xpR9NWtj2Q6NnjDjiV7oyK
-	 VRHVhe2OVzuMhuW25/ZfVVsbj+CyCq+Y9j3bYQBP9HL+lZX/o5QBWau6X+4/lvIroLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621373;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=69ZKR0ag2UxGQfAtTdugkZg/BHnLQEInrP3SJtbTtZ0=;
+	b=imXmBWTiNLJnOvb48kGuChN9oVVtYkdm1t6qKo7VJnC07yklXZVqCMIkNVRvyAkkULTy
+	 dl4uFKJbLvGwtau3H1+I6cmfzV6+8aQRd2tga/idxgxrnyENTvXyJG112kxY7wRlIpOR7
+	 NyjdB2JS3U4lKBXMv6+ALH09Frw4WwV7cAVFp/roPE07b2Ixqc8w6rbFzzBPFLOJ//fyY
+	 21BXQGhjInWjX9XogMKMHTUdX258drv0hINqYSTHavAjzpVtIzJY9D8MhQiRJLnc8NHLk
+	 RPThfy5+16x8NFjJNjm1vbOWqxBi/g3ICysf44UwObbrw+Gx5bld3dJF541EIg6t4bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gti6E/ge";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cd7WvD2P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C16A606A31D;
-	Mon,  7 Dec 2026 05:28:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79016606A336;
+	Mon,  7 Dec 2026 05:29:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gti6E/ge
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA9731F0093B;
-	Mon,  7 Dec 2026 05:28:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cd7WvD2P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14C5D1F0093B;
+	Mon,  7 Dec 2026 05:29:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796621323;
-	bh=PBvZWE7MSOpIFH61kGdAmiRLPd2g6sQjw7aP6O5p7EM=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=gti6E/ge2X1yAfhpbNe+2mA0vUJ5J6chgt03YPUN5eEY5q+4mY91M/KPefEWx7xQC
-	 ZiP+PNQU1V1KB7/q+30onLgisOhlrzeuBGwt7bcRuV3iHbB0H/VjZofNK22cv9tTaf
-	 6nMwprX5J4WpvNvZihW0ABp0v+1jFipb4nlLURiAbdY7vNLAiqZ+eZuSsRqCKDukZ3
-	 DqQtbxU2dMuHzFN6+se5ylX4ufrB6TSyQRq6eU0GMhanR8eXB17dbc5F1p0czhHn/u
-	 EPZDIdhqLafqqSzVy7/4NYM58bXZLgeVFCoMOWnZMVm+fbFRPpxFe+GxeHHuAnlQwh
-	 j6suSeLeXMIzQ==
-Content-Type: multipart/mixed; boundary="===============2141725060935679485=="
+	s=k20260515; t=1796621373;
+	bh=69ZKR0ag2UxGQfAtTdugkZg/BHnLQEInrP3SJtbTtZ0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cd7WvD2P9eH96uMORZMOsQVrontFT+URqi+pkx0nFDuGJNP2MWq1C7wPIJlFuZj9V
+	 R8hbrzwT9o7Q9vhoLwBWk/YcbldttZofe+aJmVm9e82ZVxqfu9c729nt0TFBgg42Oj
+	 JOqknUGSiS1jfeKoPaQKWk0NlWtbzBie6Ci9M0SUeA9Akc56e6TFDVdoNiOO2mOMxt
+	 f4//zny0LxGtifx5g8NKvI6ufpJF5k853xhDvxHkJfW89wHNIxFH+m+1eNFmChXbcT
+	 xQCUA7pksjnY846jQuIX1ZUvaSP6UiVpWUIgiXwnL9CCoUd1aToMUjymUdKuSbDOUH
+	 2kEOnuIxFpppg==
+Message-ID: <sashiko-outbox-253360@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v11 03/29] mount: Add mnt_ns_get_root()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jarkko Sakkinen" <jarkko@kernel.org>
+Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
+ Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
+ Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
+ Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
+ Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
+ Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
+ Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
+ =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
+ Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
+ Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
+ Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
+ Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
+ Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
+ Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
+ Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
+ Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
+ Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
+ Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
+ Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
+ Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
+ E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
+ Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
+ Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
+ Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
+In-Reply-To: <20261207044042.3902629-4-jarkko@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-4-jarkko@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 05:29:30 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -48,80 +90,83 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-Id: <c1d63fa94ef4dce1fd56e8d0dacd860b023aded5c04292b4c98556d77e4ca515@mail.kernel.org>
-In-Reply-To: <20261207044042.3902629-6-jarkko@kernel.org>
-References: <20261207044042.3902629-6-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v11 05/29] mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
-From: bot+bpf-ci@kernel.org
-To: jarkko@kernel.org,fsdevel@vger.kernel.org
-Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
- a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 05:28:36 +0000 (UTC)
 
---===============2141725060935679485==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mount: mnt_ns_get_root() can return knullfs cover on
+  concurrent unmount
+--
 
-> mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
+commit df0fb427619d94b7350dbc9c8697379ae13812a6
+Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-TL;DR: The "root can be installed only once" claim for MOVE_MOUNT_T_MNTNS "/"
-may not hold: a task in the namespace can umount the root with MNT_DETACH,
-letting a second root be installed. Fix the docs or add real one-shot state?
+mount: Add mnt_ns_get_root()
+
+This commit adds mnt_ns_get_root() to resolve the live root path of a
+mount namespace via vfs_path_lookup() from mnt_ns->root, returning
+-ENOENT if nothing is mounted over the initial root.
 
 > diff --git a/fs/namespace.c b/fs/namespace.c
+> index aecd05ac01705..e762174ea2e13 100644
 > --- a/fs/namespace.c
 > +++ b/fs/namespace.c
-
+> @@ -6708,6 +6708,34 @@ static void mntns_put(struct ns_common *ns)
 [ ... ]
+> +int mnt_ns_get_root(struct mnt_namespace *mnt_ns, struct path *root)
+> +{
+> +	int err;
+> +
+> +	err =3D vfs_path_lookup(mnt_ns->root->mnt.mnt_root, &mnt_ns->root->mnt,
+> +			      "/", LOOKUP_DOWN, root);
+> +	if (err)
+> +		return err;
+> +	if (root->mnt =3D=3D &mnt_ns->root->mnt) {
+> +		path_put(root);
+> +		*root =3D (struct path){};
+> +		return -ENOENT;
+> +	}
+> +	return 0;
+> +}
 
-> +/**
-> + * move_mount_mntns - move a mount tree into a target mount namespace
-[ ... ]
-> + * Attach a detached anonymous mount tree to the mount namespace referred to
-> + * by @to_dfd. If @to_pathname is "/", the tree becomes the initial root mount
-> + * on top of the nullfs root of an empty mount namespace, which can happen only
-> + * once. Otherwise @to_pathname must be relative and is resolved beneath the
-> + * live root of the target mount namespace.
+[Severity: Medium]
+Can mnt_ns_get_root() return the internal knullfs cover mount here instead
+of -ENOENT or the live root?
 
-The kernel-doc says installing "/" "can happen only once", and the commit
-message says the root is attached "at most once".  Is that enforced?
+When vfs_path_lookup() falls back to ref-walk, __traverse_mounts() runs
+each lookup_mnt() step without holding mount_lock across iterations.  With
+a stack M0 -> M1 -> M2 over mnt_ns->root (M0 on empty directory D0, M1 on
+D0 with root D1, M2 on D1), a concurrent rmdir can leave a cover on M1:
 
-The only check is in do_move_mount():
+CPU0                                CPU1
+mnt_ns_get_root()
+  vfs_path_lookup(..., LOOKUP_DOWN)
+    __traverse_mounts()
+      step mnt_ns->root -> M0 -> M1
+      (path =3D {M1, D1})
+                                    vfs_rmdir(D0)
+                                      __detach_mounts(D0)
+                                        umount_tree(M1, UMOUNT_COVER)
+                                          M1, M2 marked MNT_UMOUNT
+                                          leave_cover(M2) on M1->mnt_covers
+      lookup_mnt({M1, D1})
+        __lookup_mnt() -> knullfs   <-- returns internal cover
+  root->mnt !=3D &mnt_ns->root->mnt
+  return 0 with root =3D knullfs
 
->  		if (flags & MNT_TREE_MNTNS_INIT) {
->  			if (mp.parent != target_mnt_ns->root)
->  				return -EBUSY;
+Because __lookup_mnt() returns knullfs when it hits a cover in mnt_covers
+on an unmounted mount, __traverse_mounts() stops there and
+vfs_path_lookup() returns 0.  The equality check against &mnt_ns->root->mnt
+misses it and returns 0 with root set to the read-only internal nullfs.
 
-This only tests whether the nullfs root is covered right now.  Nothing
-records that a root was installed before, and nothing prevents the installed
-root from being removed.
+In clone3(CLONE_INTO_RUNFD) (commit "fork: Support CLONE_INTO_RUNFD in
+clone3()"), this installs knullfs as the new child's root and pwd,
+stranding the process in an empty read-only mount where every lookup fails
+with -ENOENT.
 
-Consider this sequence.  A manager installs tree R on an empty namespace T
-with move_mount(..., T_fd, "/", MOVE_MOUNT_T_MNTNS).  When the source user
-namespace is inside T's owning user namespace, attach_recursive_mnt() leaves
-R unlocked, since child_user_ns == user_ns and cross_child_src is false.
+Resolving topmost_overmount(mnt_ns->root) under guard(mount_locked_reader)(=
+),
+as current_chrooted() does, would avoid stepping into knullfs.
 
-A task in T with CAP_SYS_ADMIN over T->user_ns can then call
-umount2("/", MNT_DETACH).  can_umount() and do_umount() accept this:
-check_mnt() passes, MNT_LOCKED is not set, mnt_has_parent(R) is true because
-the parent is nullfs, and MNT_DETACH skips the do_umount_root() special case.
-
-The nullfs root of T is now uncovered, so a second MOVE_MOUNT_T_MNTNS "/"
-call passes the mp.parent == target_mnt_ns->root test and installs another
-root.
-
-Should the comment and the commit message say that the root can be installed
-only while nothing covers the nullfs root?  Otherwise, does the code need
-real one-shot state?  The follow-up commit 1042982e4602 ("mount: Support
-MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS") keeps the same wording, so the
-series does not address this.
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47752458542
---===============2141725060935679485==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
+629-1-jarkko@kernel.org?part=3D3
