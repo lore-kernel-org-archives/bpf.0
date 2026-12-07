@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643632;
-	b=yW00IAIzTipX6neO4pBgAH0LihNq2EPyCTmIa4aDZZy8wBW5JuXCopGvMhh7Wb1wGbzr
-	 4V9lSEXKmQqsjqudTprcBsQm8IKjmBQ/4+8HF4w7tw5RN/Zpre5UV9tveTiyFfz5LR7WS
-	 H3i3TD3fGAbkU0jKCTR32rRSX9cfhoox5FHMXthlmFkvxdEgJ6N7BM3/xaPEcFvhTbcqj
-	 iLFFyYXxQSAQxpffUhB3KH46ZjUt2YAcj/dT86sofedEfq5NYOMC+LthVDIQXrjcfxdTS
-	 DV2FGTnOs9wCB4Dz3LHoc/nb/UxeCGekl3OXPKVz15cjKGf8fRMemTI2H3nJ7vW4e2A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643632;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796643743;
+	b=pzC4aPgJyohlPfulOXxf0C3qkk2WF8rqMBsEyOH8OiPypP4uq70CrsQto3qydmaLUNLS
+	 pjQGsIdjTlPJCcZbgWRxI7q3UR2UZl4zoyqlr+7mT7cn2ePEgQ0qA0XnWLe56r73KFKrU
+	 15xgljin+Ou+Msg20oYjsg+RQfrgyXuzIvUO1bVQXyZeHjJXuTlHU2vGAxr3wX2hgYfro
+	 3bGaVDw8+QQmM9kBXNVRbRso5GULzxzpe6Hy+PPVXVVrpGeEtMBRaFmfP7gRmKKy8vUpW
+	 NZTLAJJV43anONQJ6BpT3N+kbPApUhhtTy5R+h2IubdudmzX6wBCZ9eaNjLWiftujDg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643743;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rXdegbsewmj2qc4zsGlL2EZwBQC+WYd0W4HT7jcsorE=;
-	b=EYWj/sZm6EBmAs+8kXf6Og9ecRVEtu/ysCCJ4Ty161xollnxvWxhsvMcIwh0MsRCK6td
-	 0eV9Ouh+Aeb0FkcxqmwbCutx5RcW4n4pDYr3a+dUOXOSz1WZpkUbon/RTtD5gXGhB/pP4
-	 JvWy/WksrgdIlcxxTdNXD2O/aHKoEps69d7dgiDv1WMujzrbxuvZPXCPx2JAo6P7tNfNJ
-	 1orRWuCAPwcL1iQAGVSBqhmUyWs3zyqX83yVRbOSl+EBlo4mWUnW99ZBcVNWVqcl4t6+w
-	 akBoLDnuhIWi/af/YkFriJ7P0SHmwLWgCwrWm/XB/cdEYF9ZoZYex4BPi7FHw6mUJ0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xTj/jLll";
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=++kQtNxGi5R5Eb0VyIZHsH8LYW0rFTXTzQEKTox5YT0=;
+	b=uAH5uOAbHSweOqxPfcNqMqhXfNI8EUlzOKXeoTQfl/9IcmaETHOAkbvxhnLjHIQMNKuK
+	 z+pHWOLg/1UfogrU2bZ3hverrheSiI0VHQaxdeserbX+U4NA0F7crgS84cuGCIzc2GnD6
+	 euA5zCHicec8qVW8yv9N0FERNP4aAbWuidoZpIICmvch6q0eJdYoD0LBW8pNOHJgB0zT9
+	 eEjldIP4oYGybJUWFEuZZeX3/EPS3K0xeYPcwYRAEeoRRnTotMecEfZ6sZURPtPQFOqkA
+	 1x1NRGRIUR2q+VYbkW5neUrfH/3bNE+cx1pMkszYyG7V2iewinOwX6MJ/4fArOoKfIw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=OzjyfPY7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.169
+Received: from mail-oi1-f169.google.com (mail-oi1-f169.google.com [209.85.167.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C0F606A682
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 11:40:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1C0F606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8822606A31F
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 11:42:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8822606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xTj/jLll
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so2684700f8f.3
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 03:40:31 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=OzjyfPY7
+Received: by mail-oi1-f169.google.com with SMTP id 5614622812f47-4b28d9537bcso2257182b6e.0
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 03:42:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796643741; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RQbv7SC9JjEdcyQjX4Eu+1VkClbWEcKpC+xgKNyLiprgu8X/TtJyITG3SDNbAed3ZS
+         UMHGY9mQ+sHkOGZt2hGmasYlvtxUfyC5GcPUjorPQa37qnZzUReHRHDi4hM2GR8XQ3Aq
+         vCqdt1w0+8bi0wTgrWiVFKYmBEI5WHzPV6MGDCOuiA+yJdy4UeVjXm0PC6sl0AgKgIFG
+         X4h/riyYvzzSTcxr5S098d5DLwa7cidm73K2VzeHW3gWfRpKLczmD6foWa4gKXCnjqDT
+         BXkCt6yxqINRJKwnnpk8E4l7UNCIm6My0L5+6mUbz1D3jsYMzxgbQTo+OvGESZ/EAriR
+         /suQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=++kQtNxGi5R5Eb0VyIZHsH8LYW0rFTXTzQEKTox5YT0=;
+        fh=qxGkc3JM0v00/yBFA57ZvMMFojsISWzfQ3xqjwxyGbQ=;
+        b=KkwJAf3tiyxiX6TUoPnYmBow7DM4VEpOoCEN6210frvX1dgBtIBTfj3XZQstdrx58y
+         fF0wyKeQR4YlGBhBobxFkPii7ia22SSa9Gc1nTB58NkLUtPXnKPqklvZmjfvZ2jOcsxE
+         EOTP1WVqvR+WF9ZF6GC+kZIyBFhm5zLQYNv4+2nMiY6fIeMWKRC0Jjzfk2NwPLMwUxzH
+         rQAsnnM1P+Z9swYOf8nwlGLapIIOTaKmHJzltk37/tYmDiUaIyodhC8IYWvOY8iXofGa
+         Kqf7rsHPTKm1vvxzFRxzQpgaRMv0npWeoftXoScd4y0c9dQaMWGZ7/295ynjabCcJX3q
+         JlNg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796643630; x=1797248430; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rXdegbsewmj2qc4zsGlL2EZwBQC+WYd0W4HT7jcsorE=;
-        b=xTj/jLllkZHE01aRXyJNzR+FnPQpPsJQRjy/ep/lbYkystnN3tZO0yKyRV5x1jJXY7
-         3lfAxskho6xyqEfpa4Ug62pqEGg3GImkXQ8b09CZn+zBawAqanG+Lp5Sq6BuuvlPtudW
-         RkoOfAPrC6skWlj/ZJ6QvgccdRybYxmJ2vsgayH4Vruh+CFlkYaEQD6op8GXq0iOBRBE
-         MmlRiYdB2jps8KhtqVaK4r0XZivbN/dCKTqP39GourKOUIoquuhpbaiWY6Z17rBssUO5
-         vc1rYBYub8Co2pCdRpZQsjl22Jltom1t/PjawGNs5lA4EEq8r2oO/HCjpdyyeKzkcKAi
-         2tKg==
+        d=bytedance.com; s=google; t=1796643741; x=1797248541; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=++kQtNxGi5R5Eb0VyIZHsH8LYW0rFTXTzQEKTox5YT0=;
+        b=OzjyfPY7RXRLYZxhWhSeGRW8Uk7F3pIf1FvZZhXAnFxgx8rX/uXqoQKzAG+d7qUvxP
+         +3mKJ3jc7bEhZddPF4gYJDIvSFupld4Ep4Jc/3qSxf7yy+8wxo3Q6jIgXHqrqARO1QrE
+         7vWxVblElXlRrFzMEQjYiReiW0hW4oggF0eCLtlG8aM5pjEHAgXDdZ6P8JpDR1JkJRem
+         XGuoW54Lcb9CEJd+tjQqUJzDfVVuXMLJOeMISLQ0PHZzWiC4qX9SsVLn+vU9LjuDEYWh
+         kP9KnCAg+INM86S6oYuLiiCqTtlr9clxPVT+BA2ROr4OJsujZjY0BUJkmWCdxYKNJwpd
+         tWaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796643630; x=1797248430;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rXdegbsewmj2qc4zsGlL2EZwBQC+WYd0W4HT7jcsorE=;
-        b=wLBob2h1cNbPGGI4qqxZa5JCaI4D8R/ekqxoaxgfs4aYpPwyeZp2bGvdcvTOXrOLFt
-         IY7azEi5kePwQhCubAwtL7pKor6FNiNDC/++rfz6FJcB8wbtOSntD2JySGS7cvCI+H6H
-         Dy/j2Y/FbN0vk212tLQhgLxUO70sOBLDmQbOleuhPU6GLhpF2PyIqKfeG3YhUf9CTxLg
-         IQnzbEB5ZMVFFfHr/3XFGB6jd/3wjU0gzy0PFeFzFnq+8nW2aZ8v6lPqg/XdDdIH5Q+f
-         SYoxMK9tNGOoRL1rK8LF5XdRy3WEmLjczdPPi3uscHaKf5y//1Iagcg6qnsVPKHW6wOl
-         GLtQ==
-X-Forwarded-Encrypted: i=1; AL+hErGqQomR9TbtANW+mniO5g+9E/r9N6hEZoPDUIQpvJ6DeSYJmO6riwSRqR/TjLXzWsvfox4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHbn7Q0Yt6VeuFaZuYOw9FXrKbpDlD8LjqBKpfwqpsfdkzYZocJ
-	K3yNFNm5AMeG4/Hc5H1tXKKSbtmxHD3Lxluu6EdxTwExh/kBVItRsXJI
-X-Gm-Gg: AZFdTZeqY+BlOluzHfettk1LZhsMeab1VLxSgTzcmuiDti2qizWlOiKR0qs5eu7aSjH
-	W65mV4mwFtDVwnNfoIYDNGxND4crgqc1iYZlntKOMr/nqSQO1cwDRXHUdL9+xiSD8iDVnoTJDYI
-	J04Y4VNBJb6/XS1pLSzEVLSo0gX9JukWBLHioWup5TZ0qPYTwTUhqoQIYTfwhWcwxvryRoZFcp0
-	bYg5DDjjFuIxs8LL2tavvTvCqyQtaLuV2AU6ysovIXQOTrxYJpHZAXt1EPDmzkHzJ+kXYlZQP6S
-	Ddhd4oeNp6zw6ZR/omUBPMJPDk/OFGcn440GLjoDXzl3uCGLpDx5hVjVD5BbCjeFw2RF0I8kmu2
-	lbWBMRKd3UwfsABJvFQgBHbDpwSzzME/xETGjQZVugP8BKYcWuX8qI6wG7lEqK4bPZP32V5Xwk4
-	l7YAz+YzkQAIaEacUGAq1kSDJ7ApUVM+jpi+Vo8PCTYPeHEcWhZYCRPyCTx55/xa3nfafjqOqaH
-	dI5atS2yaD+VqpRwL3osMgWXvVCFjZUdjcvey8yify1hkV8p8N5glQUIqZeIZXViO6HRM65Wg4S
-	sMcIWv93o1dDvVY541UbTx6fln0yxHnJ1ZbXpda19U7tMmlTytE91q5jApI6txXAiB1YuRHL0v1
-	qLYUgfUY8
-X-Received: by 2002:a05:6000:480f:b0:4a7:557:fc0 with SMTP id ffacd0b85a97d-4d1ead4f94emr21528804f8f.32.1796643630068;
-        Mon, 07 Dec 2026 03:40:30 -0800 (PST)
-Received: from ?IPV6:2a03:83e0:1126:4:b9a3:38c6:be18:8bfd? ([2620:10d:c092:500::6:a65])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc3aesm128580f8f.42.2026.12.07.03.40.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 03:40:29 -0800 (PST)
-Message-ID: <7ffd744b-3cf6-4ebe-a02f-228efb81e1af@gmail.com>
-Date: Mon, 7 Dec 2026 11:40:29 +0000
+        d=1e100.net; s=20260707; t=1796643741; x=1797248541;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=++kQtNxGi5R5Eb0VyIZHsH8LYW0rFTXTzQEKTox5YT0=;
+        b=yup6A8r1ZQGmF7+h4+JcsqzM4AtTxldQBTHSoBUIQaz386Tpq9NrnZ3aCUrRVbeA1S
+         oJJZj9oMQ4MjoUmjIAUUNWupRUpYGwkDpPq6UhIqvtjnRx9qonapgvD4sKB69mtOphZK
+         F2oDhQ+fTmoZ6ox7N5IkMvHCLc/GoRCsgBP2B5g/p+ePpxtHeNrsyOHnN7d8DhqgqrYq
+         K8aO7ydGW+JmbIflhoEOLn0mMPX0LjdCPts3a6fMkJpLtP1lnz/CLNYqpGO4yWgOZRY5
+         vli9MBSNm7myoEBbo+1pTIJZSn0WaWjwSLFCI6eLQcoUs/bMm6oKZg5ULjRj2MUUUAX6
+         bExw==
+X-Forwarded-Encrypted: i=1; AL+hErHnxFmFqxNS083BTZBA/F70SpS9hrPpZYLZ4qaLhGV1HnYaMTpQh9VZZvcnYb9joec6c+g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+7UIzynxrzgV1YAD/xk2ECE+hFTOEaHVz4NFi98X+mGElIJtro
+	84767TpxM9D9J7832FDc+wxLlpn7HgAOJmTcTIrriVYKmCFO+1Xmf8j9PK6T+omrtswnyRq/+YA
+	XfeFVQda4y6pXPdplPS/WO0u0UontTsTVrzMj+Gm/Fg==
+X-Gm-Gg: AZFdTZeYLHi78VYuo9ynN6v1867s/vjFwTwDuop0fTOOED2na2W2sYrDihCOBleQPcf
+	zpMFSC9kg9VNsYDqdmxW8zlFNExoDPafxpfUmqXeDI64zzlpSo1DciCJ2R8qjoKwyNoq7GdwJmO
+	xrT6Guq+fyMFDD+128KPDtZKRf9PvQ5es4uBEo4zFzwoOmWLziP07jMZ9hN1kEWtFjvE9jfLAWt
+	xWA9a+y+6Nl8ZveOtC3aBz/EOSDK03wpVaVW2bxxx6sYSUYFu0BFv+DwwAu9DFKPwO/gCeWrQsm
+	KMNj7tz8xJemjiCLwWHPWtqXHBVwerXWGvgIg+gA/KKDh+U5Y8VMfNRZYg13cev6EN3hMVO1Wjn
+	Vt/os/Q560Y12n5JBbJVQY+KtFqjBNc8GKTZHcZM=
+X-Received: by 2002:a05:6808:2e4f:b0:573:8f51:6f1 with SMTP id
+ 5614622812f47-57f207efaafmr6174440b6e.23.1796643741358; Mon, 07 Dec 2026
+ 03:42:21 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -93,69 +104,132 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] bpf: Mix the seed into 8-byte resizable hashtab keys
- before folding
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Hao Peng <flyingpenghao@gmail.com>
-Cc: andrii@kernel.org, bpf@vger.kernel.org, yatsenko@meta.com
-References: <20261130140332.80373-1-flyingpeng@tencent.com>
- <DN92K6ZOESRF.3F4B146XQP25R@gmail.com>
- <CAPm50aKE55mmQ6wmaJVcJxY-e+TK1N9p9CEwFu==aadr-NnKsw@mail.gmail.com>
- <cd92450a-b149-425e-b4f6-397c1d0479e4@gmail.com>
- <DNASSOF0GVMD.AAPF3FCZ8AHQ@gmail.com>
- <CAPm50aK9vG0dzsn4J-LeC5BFt2d5R_Yy=wnwgnwZqpTUaa2ckA@mail.gmail.com>
- <DNBK9GX56BRZ.16TYM14YSNPSF@gmail.com>
- <b90f47a7-4547-4656-9b72-be3dbfc1b2dd@gmail.com>
- <DNCIMB13WU4G.W6ZYJBTTNF5O@gmail.com>
-Content-Language: en-US
-From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
-In-Reply-To: <DNCIMB13WU4G.W6ZYJBTTNF5O@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261207023553.4591-1-cuiyunhui@bytedance.com>
+ <20261207023553.4591-3-cuiyunhui@bytedance.com> <sashiko-outbox-253162@kernel.org>
+In-Reply-To: <sashiko-outbox-253162@kernel.org>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Mon, 7 Dec 2026 19:42:09 +0800
+X-Gm-Features: Aa3M54rOAyDjEW-tTzVNxe5CUqpq6bBKCJtBgJtlP32aZZa1pCwIooTbktFUn3c
+Message-ID: <CAEEQ3wnajTMw0hhVfW74L_YR3uAt9bSUaPzmreL88-sjrVhF1A@mail.gmail.com>
+Subject: Re: [External] Re: [PATCH v13 02/10] riscv: add infrastructure for
+ preemptible this_cpu operations
+To: sashiko-reviews@lists.linux.dev
+Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, 
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, 
+	yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, 
+	ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, 
+	puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, 
+	david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, 
+	conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, 
+	ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, 
+	samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, 
+	seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, 
+	cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, 
+	apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, 
+	nick.desaulniers+lkml@gmail.com, morbo@google.com, justinstitt@google.com, 
+	qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hi sashiko,
 
+On Mon, Dec 7, 2026 at 11:05=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] riscv: thread_info reordering spills syscall_work into second
+>   cache line
+> --
+>
+> commit 3ffa0e07d317a203c62cf46226a4dea95f6f01cc
+> Author: Yunhui Cui <cuiyunhui@bytedance.com>
+>
+> riscv: add infrastructure for preemptible this_cpu operations
+>
+> This commit adds per-CPU GPR tracking in thread_info and pt_regs along wi=
+th
+> exception entry/exit fixup helpers so RISC-V this_cpu operations can rema=
+in
+> preemptible across CPU migrations.
+>
+> Link: https://lore.kernel.org/r/20261108213254.67805ef0@pumpkin
+> Link: https://lore.kernel.org/r/avG07pmpcLGkq5i-@xhacker
+>
+> [ ... ]
+>
+> > diff --git a/arch/riscv/include/asm/thread_info.h b/arch/riscv/include/=
+asm/thread_info.h
+> > index 523e95c1eedb8..7889ffe8ecc72 100644
+> > --- a/arch/riscv/include/asm/thread_info.h
+> > +++ b/arch/riscv/include/asm/thread_info.h
+> > @@ -61,14 +61,20 @@ struct thread_info {
+> >        */
+> >       long                    kernel_sp;      /* Kernel stack pointer *=
+/
+> >       long                    user_sp;        /* User stack pointer */
+> > -     unsigned long           syscall_work;   /* SYSCALL_WORK_ flags */
+> >  #ifdef CONFIG_SMP
+> > +     /*
+> > +      * Keep the offset and frequently written GPR state on the same
+> > +      * cache line. Match the state width to pt_regs and assembly acce=
+sses.
+> > +      */
+> >       unsigned long           pcpu_offset;
+> > +     unsigned long           pcpu_gprs;
+> >  #endif
+> >  #ifdef CONFIG_SHADOW_CALL_STACK
+> > +     /* Keep both pointers on one cache line for shadow-stack checks. =
+*/
+> >       void                    *scs_base;
+> >       void                    *scs_sp;
+> >  #endif
+> > +     unsigned long           syscall_work;   /* SYSCALL_WORK_ flags */
+> >  #ifdef CONFIG_64BIT
+> >       /*
+> >        * Used in handle_exception() to save a0, a1 and a2 before knowin=
+g if we
+>
 
-On 12/5/26 4:30 AM, Alexei Starovoitov wrote:
-> On Thu, Dec 03, 2026 at 09:55 PM Mykyta Yatsenko <mykyta.yatsenko5@gmail.com> wrote:
->> I tried this variant:
->> static __always_inline u32 rhtab_hashfn_long(const void *data, u32 len, u32 seed)
->> {
->> 	u64 k = *(const unsigned long *)data;
->> 	u64 x = ((k >> 3) ^ seed) * GOLDEN_RATIO_64;
->>
->> 	return (u32)swab64(x) ^ (k & 7);
->> }
-> 
-> yep. Even better.
-> All bits of k >> 3 reach the top byte of the product.
-> swab64() moves that byte to the low bits of the hash, and
-> rht_bucket_index() takes those.
-> 
->> keys  max/nr   xor     jhash            GR Alexei        GR swap
->> seq   1M/750K  76.91   19.07 (-75.2%)   48.72 (-36.7%)   48.70 (-36.7%)
->> seq   1M/1M    76.12   16.52 (-78.3%)   44.74 (-41.2%)   47.19 (-38.0%)
-> 
-> I think it's almost there. not quite xor, but clearly better than jhash.
-> 
-> Could you do one more experiment and keep 6 bits of the key instead of 3 ?
-> 
-> 	u64 x = ((k >> 6) ^ seed) * GOLDEN_RATIO_64;
-> 
-> 	return (u32)swab64(x) ^ (k & 63);
-> 
-> Then 64 sequential keys use 8 cache lines in a row
-> and hopefully hw prefetcher will do its job.
+Thanks for pointing out the syscall_work placement.
 
-Yes, it does better on seq 1M benchmarks:
+Yes, syscall_work moves to offset 64 in that configuration and is read
+on normal syscall entry and exit. It also shares that cache line with
+scheduler state.
 
-keys  max/nr   xor     GR swap (3 bits)   GR swap (6 bits)
-seq   1K/750   81.98   72.49 (-11.6%)     71.84 (-12.4%)
-seq   1K/1K    81.47   72.80 (-10.6%)     73.44 (-9.9%)
-seq   1M/750K  77.00   47.26 (-38.6%)     62.39 (-19.0%)
-seq   1M/1M    78.07   48.51 (-37.9%)     62.97 (-19.3%)
-rand  1K/750   66.62   60.84 (-8.7%)      60.27 (-9.5%)
-rand  1K/1K    65.98   58.28 (-11.7%)     59.31 (-10.1%)
-rand  1M/750K  20.93   20.27 (-3.2%)      20.49 (-2.1%)
-rand  1M/1M    17.98   16.41 (-8.7%)      17.10 (-4.9%)
+The placement keeps pcpu_offset/pcpu_gprs and scs_base/scs_sp together
+in the first 64-byte cache line. Without CONFIG_SHADOW_CALL_STACK,
+syscall_work remains in that first cache line.
 
+The SCS bounds check uses both pointers to check the stack extent and
+end marker. With CONFIG_SCHED_STACK_END_CHECK=3Dy, this check runs on every
+scheduling invocation. I kept these related fields together for that path.
+
+I compared A (the current layout) with B (your suggested layout), using
+the same base, compiler and configuration, with
+CONFIG_SHADOW_CALL_STACK=3Dy and CONFIG_SCHED_STACK_END_CHECK=3Dy.
+The only A/B source difference was the field layout.
+
+Both commands below were pinned to CPU 2. The table reports medians of
+10 measured runs per layout across two independent boots, excluding
+warm-up runs.
+
+Elapsed time in seconds; lower is better. Change is (B/A - 1) * 100:
+
+Command                                                 A (s)
+  B        Change
+perf bench syscall basic -l 100000000   12.5745   12.5700   -0.036%
+perf bench sched pipe -l 1000000         2.6050      2.6100    +0.192%
+
+The observed timing differences between the two layouts were small
+in these tests. Given the scheduling-check access pattern and these
+measurements, I plan to retain the current layout.
+
+Thanks,
+Yunhui
+
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207023553.45=
+91-1-cuiyunhui@bytedance.com?part=3D2
