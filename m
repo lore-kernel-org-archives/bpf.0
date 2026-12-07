@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682258;
-	b=VJwN+h50SEIdusJ/w+FEABgEk6ghMlVqOGqn276h1saq3IKETaQof+qIe/JRvZPQzmGm
-	 VSdWyVhxuRKss7ooaQeajcCzTyBVU0+gU4t60/CHv5NnVXJlWcX63owe6uBJcsIsffU/W
-	 3TkvyfXfUqVWEAfEJbPCTUFRjE10Dp3dSGBPG/AzBtIizUWt9NmbZWPIFXpIrndQmniNi
-	 aYRsUw7zspDDA+yCe7x5drDqfrJENOEVWqOzGjM7VTmZv/z211wIsF5WmYEbxPVvikxYL
-	 aejVBtKTbg0B7RUjGtz/w7s4S8Lb32Fk/wRLdkl7bDGHwMwiwJQ0GvuF/sJtmDDeJdw==
+	t=1796682363;
+	b=MgjRYTDhRteCJkJquE1njOEs56VWXD24+4fAEJdwvxtoGdqt/rcAHTTuFLiVKi72FU6w
+	 ziY9ZwzhGmwmBvPUBadUlikq7rKsN0y0xpSz8YWL+rDuvIvy69aWoGq31hM2Mtiv+ZjjD
+	 vUGF0TJ2BZErcbVGPxVGefW9Bzg+6upjRlvNQdaBhhamAFfyXxTz9vFOJnClkeekRfJzS
+	 en5FhQmQsIVrrRo4Yy2ZfD4NTb53cyxHMe0DTxBTTNQo9Gvo5MMTWg7ycaf2LterxoXo7
+	 Sci/xnwNkMtc3TMq2tS9T/7+ex8utDo8NOumbH4Z+a01gviPjS+YZzPwIPHNBtUVYtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682258;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682363;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=jyLBKInZ6AgnLRL7tnAzfe65+r95gmgFFOe4+5seUbg=;
-	b=3Bou1nboaynf0esFwP9Ppn763dYgGC7ABhd4j19ofAa3tXJSvym9Fj1pV4YRWaKMj/dS
-	 7RTKjs9dKNoG+hOamklsuVxQKULPHvFyGSOeyWZxw+IU/ZIkY3imWwbjUp6ZoPsbCZakF
-	 +ml0XBzs9aNBYvHJb3hKB5EYGivPt01W/jSJY/oflbkZTEL6nnZmnWESdN8Y5DQoYss1k
-	 GxoWQvQU8KhfdSpgy+CR544LxxpWp8Ip20Ar2I5OJI+B5Oc1Ct4X7u5TXQMpMp6tWZjBc
-	 0G+Zlb7Kn33RhOPu8k9xemXMP/QvQKhlrBPTpLxTLC6LgU1JwmbLy9mdznBknC6dGtg==
+	bh=K2/6ShlEPU6jky+v9CZtC+v52VvXHdUvSuCHZaXbMlQ=;
+	b=wBNSxfQlTxcQUJ2JsgP0UTShmXYLQmYBl2G6v5JGLV3AMf0LIwXXJRilRYB90R2/heVm
+	 pah9jHVk1YV0bhLbOD/stzfSTqm59ZQhTn+vLLwZ+GVjjHMH+E/CeUJSyJa26z9RY1Ouh
+	 SUzu5K0fAN5IQzyQxhVK8b3agXVb0DmCp8YEforACgcrb4w/zgm0jtJ1+3r7uNpoJKDEz
+	 wJ3etpdpecRy0hXp0vywX/Ec3FWMMKeifVK19QhKMRomiN+mUIgG1zJ0X5SvdPyncWLDo
+	 OS3Rx143nJjpM+bRHvVpYRt2vmmY5tESH67v4h/wmp3Roo39Y1wokm9aWhEC1hlIPOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAf7VWol;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DDR53L1/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 218D0606A699
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 22:24:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 915E5606A68A;
+	Mon,  7 Dec 2026 22:26:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAf7VWol
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E179E1F00936;
-	Mon,  7 Dec 2026 22:24:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDR53L1/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8EA1F00936;
+	Mon,  7 Dec 2026 22:26:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796682258;
-	bh=jyLBKInZ6AgnLRL7tnAzfe65+r95gmgFFOe4+5seUbg=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=cAf7VWolZG7JhYzss29nWRA8+Xi4L6GoL1xL4x6LwHstV6QJANvHGAszSTZE7XN/r
-	 ATwRtXfrlXAJ2Q7OLFaIiVzoCkLeT0WKcpv6km+UCCwNp5T0NyXl0w8O1OGRKfQ1zg
-	 LFuoEgpPZuH9uyMxrcYpp+ToCVwGd6F9+FqPDoRdfc9WaAzbuaCiFLU+e8WJwQh53c
-	 9wqn8Qlm5/WORwe+Mu72sAqDmzzOXbUkBw/OVg6/zuTGfzaDHejZ37ZIcLIYmLfWPP
-	 wGvofCRNf39EL4vFPFo2e8fTmyr9kFxFUz57udEQwihve9XLd6q3K4gmFmc1+aO+/A
-	 KG7siaui9D0Hg==
-Message-ID: <sashiko-outbox-255276@kernel.org>
+	s=k20260515; t=1796682363;
+	bh=K2/6ShlEPU6jky+v9CZtC+v52VvXHdUvSuCHZaXbMlQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DDR53L1/rCpaIN4jMw+w3n/F2inXrRXSvykRiPJ9PFDlaPbb/p8xZEaX9Qsc//Rr3
+	 tnF9/pID3PjZUf9RAwno3XeSVq7DWx0FOd+NPQKTLMVYzfSW3Txmj1CDEBKYj19IeK
+	 MwGfa459J4/DEylVHjJNvGJ6qQIYnyLmaRYNRBXkZcqLY1lbLrrmQTs8y6GkSerX/2
+	 60s6z1rGxDN/h+cTWV6oKCf8IxNiFt4cXOT8LfPLP6K1qFgy9dgjgTXnBIxc5GFvTJ
+	 jwdVEkhE/hjWoPPbJUG66DOvhAliTOl+leIs0JhBQ/yjhBUqueaei6aSZ96me58A90
+	 cP8xQY/fSB86w==
+Message-ID: <sashiko-outbox-255287@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH bpf-next 3/4] bpf: Keep the high 32 bits of a spill
- whose other half is dead
+Subject: Re: [PATCH v2 2/4] module: Move strong_try_module_get() to module.h
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Swarn Priya" <priya13swarn@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261207212227.1207691-4-priya13swarn@gmail.com>
-References: <20261207212227.1207691-1-priya13swarn@gmail.com>
- <20261207212227.1207691-4-priya13swarn@gmail.com>
+To: "Chris Mason" <mason@kernel.org>, linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org
+Cc: bpf@vger.kernel.org, "Petr Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207201254.15208-3-mason@kernel.org>
+References: <20261207201254.15208-1-mason@kernel.org>
+ <20261207201254.15208-3-mason@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:24:17 +0000
+Date: Mon, 07 Dec 2026 22:26:02 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,71 +62,68 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] bpf: __clean_func_state() keeps unbounded STACK_SPILL,
-  regressing pruning
+- [Low] module: strong_try_module_get() lacks !CONFIG_MODULES no-op stub
 --
 
-commit dd4d51a2405d696e45d59167ec0008ccdde70959
-Author: Swarn Priya <priya13swarn@gmail.com>
+commit f38c2ccaa3382de995248e647382d3f97723fbc6
+Author: Chris Mason <mason@kernel.org>
 
-bpf: Keep the high 32 bits of a spill whose other half is dead
+module: Move strong_try_module_get() to module.h
 
-This commit preserves the high 32 bits of an 8-byte scalar spill on
-little-endian systems during stack cleanup when only the half closer to FP
-is alive, instead of degrading the slot to STACK_MISC and STACK_POISON.  It
-adds bpf_scalar_forget_low32() to forget the low 32 bits and updates the
-verifier_spill_fill selftests.
+This commit moves strong_try_module_get() from kernel/module/main.c into
+include/linux/module.h as a __always_inline helper so tracing code can
+call it.
 
-> diff --git a/kernel/bpf/states.c b/kernel/bpf/states.c
-> index 4a2dbe48b26d7..4968b58bd6582 100644
-> --- a/kernel/bpf/states.c
-> +++ b/kernel/bpf/states.c
+> diff --git a/include/linux/module.h b/include/linux/module.h
+> index 76f4f35964773..1b386d48a7440 100644
+> --- a/include/linux/module.h
+> +++ b/include/linux/module.h
+> @@ -892,6 +892,32 @@ static inline void add_taint_module(struct module *m=
+od, unsigned flag,
+>  }
+>  #endif /* CONFIG_MODULES */
+> =20
+> +/**
+> + * strong_try_module_get() - take a reference to a module that has loaded
+> + * @mod: the module, or NULL for built-in code
+> + *
+> + * Unlike try_module_get(), this fails while @mod is still loading, beca=
+use a
+> + * failed load frees the module despite references.
+> + *
+> + * The caller must keep @mod from being freed during the call.
+> + *
+> + * Return: 0 on success, -EBUSY if @mod is in MODULE_STATE_COMING, -ENOE=
+NT
+> + *         otherwise.
+> + */
+> +static __always_inline int strong_try_module_get(struct module *mod)
+> +{
+> +	if (mod && mod->state =3D=3D MODULE_STATE_COMING)
+> +		return -EBUSY;
+> +	/* try_module_get() accepts MODULE_STATE_UNFORMED */
+> +	if (mod && mod->state !=3D MODULE_STATE_LIVE)
+> +		return -ENOENT;
+> +	/* With __always_inline, the module_get trace event shows our caller */
+> +	if (try_module_get(mod))
+> +		return 0;
+> +	else
+> +		return -ENOENT;
+> +}
 
-[ ... ]
+[Severity: Low]
+Should strong_try_module_get() live inside #ifdef CONFIG_MODULES with a
+return 0 stub in the #else block, alongside try_module_get()?
 
-> @@ -246,6 +247,20 @@ static void __clean_func_state(struct bpf_verifier_e=
-nv *env,
->  					/* keep what is known about the low half */
->  					if (bpf_register_is_null(spill))
->  						continue;
-> +					/*
-> +					 * On little endian the live half holds the high
-> +					 * 32 bits of an 8-byte spill: keep them. The dead
-> +					 * half stays STACK_SPILL, nothing reads it ahead.
-> +					 */
-> +					if (bpf_spill_size(bpf_stack_slot(st, i)) =3D=3D BPF_REG_SIZE &&
-> +					    !IS_ENABLED(CONFIG_CPU_BIG_ENDIAN)) {
-> +						u64 xreg =3D bpf_xreg(frame, bpf_spi_to_xreg(i));
-> +
-> +						spill->id =3D 0;
-> +						bpf_scalar_forget_low32(scalar_of(spill));
-> +						bpf_equations_forget_xreg(env, vst, xreg);
-> +						continue;
-> +					}
+As written, CONFIG_MODULES=3Dn callers passing a struct module pointer load=
+ed
+from memory cannot constant-fold the call to 0.
 
-[Severity: Medium]
-Should this fall through to STACK_MISC/STACK_POISON degradation when the hi=
-gh
-32 bits of spill are completely unknown?
-
-For an unknown 64-bit scalar or a signed range straddling zero,
-bpf_scalar_forget_low32() leaves spill completely unbounded, yet all 8 bytes
-stay STACK_SPILL with no precision gain over STACK_MISC/STACK_POISON.
-
-In stacksafe(), an old_slot left as STACK_SPILL fails to prune a cur_slot
-holding STACK_ZERO in slot_type[0..3] (for example, from a 4-byte zero store
-to r10 - 4) because scalar_reg_for_stack() rejects STACK_ZERO, whereas
-STACK_MISC/STACK_POISON previously subsumed it.
-
-When the slot is in precision dependencies, compare_slots() sees STACK_SPILL
-against STACK_ZERO and returns CMP_ALL (including CMP_TYPE), so
-bpf_must_keep_apart() blocks pruning and joining even at loop headers.  This
-regression can multiply states and push accepted programs over limits.
-
-Checking whether scalar_half32() retained any constraint (min > 0 ||
-max < U32_MAX || t.mask !=3D U32_MAX) and falling through to the existing
-degradation otherwise would avoid this without losing precision.
+In commit "tracing: Reject event references on coming modules", switching
+trace_event_try_get_ref() from try_module_get() to strong_try_module_get()
+retains dead pointer checks, mod->state comparisons, and unreachable error
+branches in CONFIG_MODULES=3Dn builds.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207212227.1207=
-691-1-priya13swarn@gmail.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207201254.1520=
+8-1-mason@kernel.org?part=3D2
