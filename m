@@ -1,58 +1,162 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679355;
-	b=V+g+k5lQ8b/xO5A+z2kyFl8q2TF6hxrxTOBWGDSIV4ZDNQK7J9Dqq8iEInJ5j5gc8LJy
-	 eBT9LTlQw49OS3uIWR6A5IsWrNjWjl48sNpROVrAMf1XSjY3qJ9EuQ2PyTYGXKxnoggGh
-	 QDFb8+qKsKeuk3G9eXaTBhGiJlqGjqYTs/8RQL2xjr1v394UHxWhUVClj39c1EoimGXzN
-	 1E2WdUCIZelyFXTdhi6enNo7pbiEOnfVnBmxUkHVxAfso7tcoMS/r1jx5bTi2NAYK7+nY
-	 +U1n8rZ9h0ZO1XraAORcRR7/fNLBPkiv+AkGMi7fkuOfNjYnhW+ix7T//6ZrpehaneA==
+	t=1796679560;
+	b=qJSugJAMt5VWN8VfWNl/QB2fsdOozyAaGfo38MwC8xKV9u94L6JDFI13+jgYMaVXW4Eu
+	 8OuQ1QxzgsIAV2ZrFWQxYV+qBLAVSXSdRXtEidMKjMQ6L5cNE7DpCclI1rTcF2+vmPH05
+	 olqORDYKD+5ektAdR1cVelNly+9lb7Ut5B3TxRW+SrXfsQA8jvPSFXJI6jnK2dXJ+lSRt
+	 VoBQxjtfdQghvzIYxwrtbxWpJ44DVv7rHWW3chN70Sw3m+Au29Zm/etWYVdiElu1nVN0i
+	 CDckPYLXTCzwIFhAQ2jatILUt1bJr9Dq0Rh1lYUX8i5sIbSGY55LTfYiZC6JkL2vXAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679355;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=TrYeU1pZNwm4uLCWaZqUdP04qo8Rld/hNFf4y+vdAb8=;
-	b=lUVaataN4Ck1FqRJqhXbrXoRbAvfYcsbOCMH/LV/Q48WF4Z/jNxLAZQulbkYAUMLX2h0
-	 gZnMOBZGbUXWhXrcMykjsnJpP1bZPaGQG8yp1DwRQ/TGMpP2Y/E6h0oBjtsfvlp3lI8Aq
-	 XZ4fJ9FT6QnKQL6jUkie6BHBF6zeh20BCLvpeLGvWB4KqXX5qEvC4MgMkWvoAzBvRiB4f
-	 bnkQoeoGDNnLdkX/i1dBhelPNXe5RFBJwYKOsWCe8mkl6zWV7lRu3Q5zKStafki/kGJ9t
-	 2VBMBjqje3j4+oGv7F0Jwhqs223u0paLIVzTgOqYC9PpOEWTdFMo0Jg+WrSCOd/Ne5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679560;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=/F4voRpFwkC+coBnZlz5oi+kt/GuD+xMi8+V2SCxre0=;
+	b=0H5MVmZFeB8Zy6vGRD2dPPPBcHfqITX+gCS7KEfppziXzQ5XhgmBbMisHsKcj1YOxtKt
+	 BHaD7wuxui4vPHLZ+kNVL4NLu+WLzCDDJzn8r5WJUVIhRj5dWyPmg9ct1H+iz1B+BTW4u
+	 CvxdOi5OnqWqjlCfCNz5rXmHrIV3LGn6/CgDPwYChwgcT3L9hrLY4pYiM6xwWEjHi5r4Y
+	 HTUSmvSTxNxuqiaMMm5rIC2h2rui+ZY7C/UgTwaswTE8c0Yx6CCugHpTDk2GwsDpk5YxB
+	 0i2lIK5IFo9DYy5GLHCq5fGAfWWdptemt5Acsry3AR+BpcdGlfNIXfm4SdSsi19vWWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnRGf9Kh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=HxvGdIpb;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81E4E606A685;
-	Mon,  7 Dec 2026 21:35:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A123606A31D
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 21:39:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A123606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnRGf9Kh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD83A1F0093B;
-	Mon,  7 Dec 2026 21:35:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679355;
-	bh=TrYeU1pZNwm4uLCWaZqUdP04qo8Rld/hNFf4y+vdAb8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lnRGf9Khv14B/IWOpJKSu7Zbph5+UfcxdP+arLjx8WsRBr1Hv7ngw99Hs8aZs5haw
-	 pQTDt+tjuKlGL3ep2232lHIYfiqnESmQwu/AaXe+ZK11ueKFozzLEJ9YFOdag9Fbrb
-	 BsKhEdfDWsdxvkra6U52oii+RddfVWI1e6x7ZqgjUNsxWQQvoBEmYIN44iZ3hu7BdR
-	 zp39w/331oDPeVRNdkgomnVUgZUpGiaIYV5m2FuWi5YEo6uBDr6beeb/ZnNvq8cNlr
-	 eKuWxMszSA+PyxdlUeUbLuGUnItDN/vS9IxtzBa4dUNBBOweWxOmyaR75DV0/Q06WH
-	 cy4pvzMg+zBuQ==
-Message-ID: <sashiko-outbox-255180@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 17/20] digest_cache: Track digest lookup results
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
-Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
- Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261207145329.405000-15-roberto.sassu@huaweicloud.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-15-roberto.sassu@huaweicloud.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:35:54 +0000
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=HxvGdIpb
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-49d05d51553so26274265e9.2
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 13:39:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudflare.com; s=google09082023; t=1796679558; x=1797284358; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/F4voRpFwkC+coBnZlz5oi+kt/GuD+xMi8+V2SCxre0=;
+        b=HxvGdIpb/Tse+FMF6n9gJ1Jf8CaD0D9x9Mxybm/6N5NxUmJmv92Wr9XsyjO/odCven
+         XuiY3mAt/jqAgJxAYqOGI/fNPzAGZE/Onbk1LZyzRIzyhPtJ9KRIXDwt+fHGbCzgckpx
+         mBBrX6rwpBX6J34cPksTJTvzCXWChCInfDRFw5VbJcSsA0mv91fZzesbk1UOOLn56Mq3
+         C4OjjrNM3vaVk3HEWKV7gDlFY9RwwCNUC2LgC1yNHEs48oLVQOYg2iiYKGcIyLUKoSI4
+         Q5ig4hJKdjaKX25L814oflF8N6wNuqvS/VO5mAMJoW9BuXOhQ155xDqMblDXFQI6aC1r
+         SEWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796679558; x=1797284358;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/F4voRpFwkC+coBnZlz5oi+kt/GuD+xMi8+V2SCxre0=;
+        b=Qkbe7HNCxDmpu2Ws34KIW1m5sGKOpAi1wlCQr8Mc+e3MP8ScYCZADpfrrVWT8tqwXl
+         uP/lwv9ST8lWvbv7UoaQQmlO+U57ZLUgnkv+O4cthZ45/uuMlLVqkcutFBhp08yvlL5J
+         jFXrLpevoMCCP0FI/x0zJfKWxiwy3C+DLQJ5ar/cQ9Ho6dxGhDDUDLUaqYclc9O8nVLJ
+         g1nRpFw/0Hr41HFqCOKD0mu9wTxLMvMl2vqXTbdwwomiXmRukVSt8dkiVPRV2l1clsCF
+         zZgQrp74XjIw5aYEpClkiHrOPwygHzhBSU3M/3qwzjMSPaBq9g7yOCy7Qmb3jZk50qvm
+         nz/Q==
+X-Forwarded-Encrypted: i=1; AL+hErEz1Xr5HxCrDOzSti1vDIhxm385KZKdMtjbHPEKx3cPRBoLQZulN1lvdacA1o8DQyencug=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+g0tDoOPMYOt96SSoUNOPoczNDq0FaISzTr6gB3uAMFb3T2H80
+	oI5628vT4PecFeWZ+dE9lMhxq9ty0Fi3jodhLH7QYGsAXrMslY/cBgg5vsbroUHAkZA=
+X-Gm-Gg: AZFdTZfrqpW2cAkgFsxeb36UQWff5snLx4CP+XcfhkIv6oHDew7wnWRpg+m3P/UpIYP
+	0F1OIiecteV4LJwQ67VpqiMJJjWMa40dexoOf7FTtS1l6nom/aAwv+Bxiw2nrvIjZdktDw6VXQk
+	vmpoekB0uLY8+0IbAgLI0Ngq7HC5iN6E8iy7DY/eTIq14VJ+xRT2q8GnJyMLc9trGrNVcfjwTxg
+	fO1LPe7TOYcNdIfjYp2P+zq+66ixPjt6hz0AJSvg6cJBfD/S97yZHQWdQumfsSCzpMPIdkgpL0X
+	FY0y3SmYM/+fdv/B77Nwazo6/BYO9GBKNC96Clk/jfi1ctdIGo4kcaWwfCNOQ5P/6P2gSzq67iM
+	2toH9CIQv5KB0GGgwoBj5qcbPUsb75aRBwb5qVdKxXuyf8dE+kKxvWm5EYFmmnxgTBd52NWNQZA
+	Kw5k647quQOmTf2U/iQPZ1fVF0o+zEddoBzIH9aI+jH0ZaMxj57VTww6rJbOht/6QvJjBraXDFS
+	N5Cf25+uyeMJ73dJ6VycK+gI//QxCSDLhwsIY6pkhBY60ss4kvSEBLUa+tP+mXkbaEYh17G5+zi
+	L+bmKA8IQNqObk6N3zNDEOFlSVNCaODx9Kc8e1aZWpvywDRcjt5H8Tv7yzIV42en1njoCP/tYpA
+	t2Y0=
+X-Received: by 2002:a05:600c:8b67:b0:4bb:e1f0:1fd6 with SMTP id 5b1f17b1804b1-4bbeb6fbfa9mr256704225e9.4.1796679557937;
+        Mon, 07 Dec 2026 13:39:17 -0800 (PST)
+Received: from L9JK9NPFH9 ([104.28.20.63])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c01020sm15462415e9.15.2026.12.07.13.39.08
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 13:39:16 -0800 (PST)
+From: Tianyi Gao <tianyi@cloudflare.com>
+To: Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Simon Horman <horms@kernel.org>,
+	David Keogh <dkeogh@amazon.com>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	Nimrod Oren <noren@nvidia.com>,
+	Alasdair McWilliam <alasdair@mcwilliam.dev>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Magnus Karlsson <magnus.karlsson@intel.com>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Breno Leitao <leitao@debian.org>,
+	=?UTF-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+	Danielle Ratson <danieller@nvidia.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	bpf@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	kernel-team@cloudflare.com,
+	nh-open-source@amazon.com,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	"Remy D. Farley" <one-d-wide@protonmail.com>,
+	Amery Hung <ameryhung@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Roulin <aroulin@nvidia.com>,
+	Anil Kaushik <anilkaushikwireless@gmail.com>,
+	Demos Ra <demosthenes.ra@gmail.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Hangbin Liu <hangbin.liu@linux.dev>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Joe Damato <joe@dama.to>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Li RongQing <lirongqing@baidu.com>,
+	Louis Scalbert <louis.scalbert@6wind.com>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Martin Karsten <mkarsten@uwaterloo.ca>,
+	Matt Bobrowski <mattbobrowski@google.com>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	Song Liu <song@kernel.org>,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	Wang Zhan <wang.zhan@smartx.com>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zhou Qiuyue <n0ps1edzz@gmail.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Jeff Layton <jlayton@kernel.org>,
+	Tianyi Gao <tianyi.gao@linux.dev>
+Subject: Re: [PATCH net-next v3 09/11] veth: add VETH_INFO_TX_EXTRA_HEADROOM
+Date: Mon,  7 Dec 2026 21:39:05 +0000
+Message-ID: <20261207213905.78690-1-tianyi@cloudflare.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <CA+FuTSc4e4eVR6My20uUynjMQ8sPPLoj4iT1oJ4BAF3RJuSMJw@mail.gmail.com>
+References: <20261124175824.60470-1-tianyi@cloudflare.com> <20261124175824.60470-10-tianyi@cloudflare.com> <CA+FuTSc4e4eVR6My20uUynjMQ8sPPLoj4iT1oJ4BAF3RJuSMJw@mail.gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,214 +165,114 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] digest_cache: fast path skips path check and dir move fails to
-  reset children
-- [Medium] digest_cache: unconditional fsnotify mark attached on every
-  lookup
-- [Medium] digest_cache: check_path uses current_cred() and globally
-  sets RESET on error
-- [Low] digest_cache: unnecessary kern_path() on serial mismatch during
-  revalidation
-- [Low] digest_cache: inverted bool return in
-  digest_cache_lookup_revalidate()
-- [Low] digest_cache: duplicated result list teardown in
-  digest_cache_result_changed()
---
+Hi Willem,
 
-commit 06414880a865fd098460496bd2fbc3ff12900e2f
-Author: Roberto Sassu <roberto.sassu@huawei.com>
+Thanks for the review.
 
-digest_cache: Track digest lookup results
+On Thu, 3 Dec 2026 03:17:37 +0000, Willem de Bruijn wrote:
+> On Tue, Nov 24, 2026 at 12:59 PM Tianyi Gao <tianyi@cloudflare.com> wrote:
+> > ---
+> >  Documentation/networking/netdevices.rst |  5 +++
+> >  drivers/net/veth.c                      | 44 +++++++++++++++++++++++++
+> >  include/linux/netdevice.h               |  5 +++
+>
+> veth and core networking code should be split.
+>
+> a callback just for this is unfortunate.
 
-This commit tracks per-inode digest lookup results in the fsnotify mark to
-add a fast path to digest_cache_lookup_digest() and introduces
-digest_cache_lookup_revalidate() so callers can check if a previous lookup
-is still valid.
+I will remove the callback in v4. This also removes the core code
+from 9/11, so it changes only veth.
 
-> diff --git a/fs/digest_cache/htable.c b/fs/digest_cache/htable.c
-> index c55d2f111403a..25b57dfa62e9d 100644
-> --- a/fs/digest_cache/htable.c
-> +++ b/fs/digest_cache/htable.c
+> >         unsigned int            requested_headroom;
+> > +       unsigned int            tx_extra_headroom;
+>
+> u16 to be consistent with tx_extra_headroom in net_device?
+>
+> consider reducing both even to 8b to minimize overhead (even if it
+> fits in holes today, that is opportunity cost).
 
-[ ... ]
+See below.
 
-> +u64 digest_cache_lookup_digest(struct file *file_user, const u8 *digest,
-> +			       enum hash_algo algo,
-> +			       enum digest_cache_types type)
-> +{
-> +	struct digest_cache *digest_cache, *found;
-> +	struct digest_cache_mark *dig_mark;
-> +	u64 found_serial =3D 0;
-> +	u64 xattr_gen;
-> +
-> +	if (!S_ISREG(file_inode(file_user)->i_mode) ||
-> +	    digest_cache_managed_file(file_user))
-> +		return 0;
-> +
-> +	lockdep_assert_not_held(&file_inode(file_user)->i_rwsem);
-> +
-> +	/* Attach the mark first, to receive the events during the lookup. */
-> +	dig_mark =3D digest_cache_get_mark(file_inode(file_user), true);
-> +	if (!dig_mark)
-> +		return 0;
+> > +static unsigned int veth_get_tx_extra_headroom(const struct net_device *dev)
+> > +{
+> > +       const struct veth_priv *priv = netdev_priv(dev);
+> > +
+> > +       return priv->tx_extra_headroom;
+> > +}
+>
+> Let's avoid this complexity with the added callback.
+>
+> If all sources just add their length, then they can also subtract it
+> unconditionally.
+>
+> Downside is some overallocation, e.g., in the case of XDP. Is that
+> problematic, does it cause a fall-over to a next bigger buddy
+> allocator order?
 
-[Severity: Medium]
-Should this attach an fsnotify mark unconditionally before checking whether
-the default path or any digest list exists?
+Yes, if needed_headroom is not 0. For example, a bridge with a vxlan
+port sets needed_headroom to 64. A fixed 256 on top of that gives 320
+bytes of headroom, against 256 in v3. Then an IPv4 UDP packet needs
+kmalloc-4096 instead of kmalloc-2048 from a payload of 1350 bytes. In
+v3 this starts at 1414 bytes. For IPv6 the two limits are 1337 and
+1401 bytes.
 
-digest_cache_get_mark() takes the global digest_cache_group->mark_mutex and
-attaches DIGEST_CACHE_FILE_MASK (FS_OPEN | FS_MODIFY | FS_ATTRIB |
-FS_MOVE_SELF) until inode eviction.  Even when no digest lists are
-configured, every queried file then defeats the fsnotify() fast path.
+Jesper suggested 192 instead of 256 for generic XDP and veth [1]. With
+192 in total, every payload up to 1472 bytes stays in kmalloc-2048,
+with or without the bridge. That is a separate change, so I will keep
+XDP_PACKET_HEADROOM in v4.
 
-Each subsequent open, write, attrib, and rename takes srcu_read_lock(), and
-FS_ATTRIB takes dig_mark->dig_mutex even when results is empty.  Could
-request inodes attach only after a digest list is found, or watch only
-FS_ATTRIB?
+> If the issue is that needed_headroom can change between XDP adding and
+> removing with it, then perhaps keep an extra net_device field just for
+> xdp_headroom instead. Easier done if both can be u8 (words, for
+> instance).
 
-> +
-> +	/* Fast path: search in the digest cache of a valid lookup result. */
-> +	digest_cache =3D digest_cache_result_get(file_user, dig_mark, algo, typ=
-e,
-> +					       false);
+Yes, openvswitch changes it in ovs_update_headroom() under ovs_mutex
+only. So needed_headroom can change at any time.
 
-[Severity: High]
-Can hardcoding check_path to false here cause a regression where revoked
-digest lists keep matching indefinitely?
+I will take this approach in v4. The XDP part moves out of
+tx_extra_headroom into a new xdp_headroom field next to
+needed_headroom. tx_extra_headroom, xdp_headroom and the copy in
+veth_priv are all a u8 in units of 4 bytes.
 
-Before this commit, digest_cache_lookup_digest() walked the default path on
-every lookup, so replacing or overmounting the digest list directory took
-effect immediately.  Now the fast path validates only the cached child file
-digest cache serial with check_path disabled.
+> Then the arithmetic between needed_headroom, tx_extra_headroom and
+> xdp_headroom has to be done on every allocation, but they're all
+> adjacent and two adds are not expensive.
 
-When the digest list directory is renamed, fsnotify_move() notifies only
-the directory inode, so digest_cache_handle_inode_event() sets RESET only
-on the directory cache and leaves child file caches valid (and overmounting
-delivers no event at all).
+An XDP attach on the peer sets xdp_headroom to 256 bytes, and a
+detach sets it to 0. Each allocation reserves, in bytes:
 
-Callers that rely on digest_cache_lookup_digest() without calling
-digest_cache_lookup_revalidate(..., true) (such as IPE) will then keep
-accepting digests from the replaced directory indefinitely.
+    min(max(needed_headroom, xdp_headroom) + tx_extra_headroom,
+        needed_headroom + 512)
 
-[ ... ]
+needed_headroom is read at each allocation, so a later change takes
+effect at once.
 
-> diff --git a/fs/digest_cache/result.c b/fs/digest_cache/result.c
-> new file mode 100644
-> index 0000000000000..7b6c212024766
-> --- /dev/null
-> +++ b/fs/digest_cache/result.c
+The extra headroom, XDP part included, is at most 512 bytes, as in
+v3. Any number of tcx programs can still be attached.
+tx_extra_headroom is the veth attribute plus their tags, capped at 512
+bytes.
 
-[ ... ]
+veth writes its attribute to tx_extra_headroom once, when it creates
+the pair. tcx keeps the capped value it added in struct tcx_entry, so
+a detach subtracts exactly what it added. For example, a veth
+attribute of 128 and two tcx tags of 256 give 512, and a detach of
+both gives 128 again. Therefore the core no longer needs the callback.
 
-> +bool digest_cache_lookup_revalidate(struct file *file_user,
-> +				    enum hash_algo algo,
-> +				    enum digest_cache_types type,
-> +				    u64 digest_cache_serial, bool check_path)
-> +{
-> +	struct digest_cache_mark *dig_mark;
-> +	struct digest_cache *digest_cache;
-> +	bool valid =3D false;
-> +
-> +	if (!digest_cache_serial)
-> +		return true;
-> +
-> +	if (!S_ISREG(file_inode(file_user)->i_mode) ||
-> +	    digest_cache_managed_file(file_user))
-> +		return true;
-> +
-> +	/* The path walk might take directory locks. */
-> +	if (check_path)
-> +		lockdep_assert_not_held(&file_inode(file_user)->i_rwsem);
-> +
-> +	dig_mark =3D digest_cache_get_mark(file_inode(file_user), false);
-> +	if (!dig_mark)
-> +		return true;
-> +
-> +	digest_cache =3D digest_cache_result_get(file_user, dig_mark, algo, typ=
-e,
-> +					       check_path);
+The maximum of 512 bytes is 128 units. veth rounds up an attribute
+that is not a multiple of 4, and reports the rounded value. tcx
+rounds up the sum of the tags.
 
-[Severity: Medium]
-Can an unprivileged caller with check_path set to true poison the globally
-shared digest cache?
+I will also convert xdp_helper to getopt (4/11) as suggested, and keep
+the BPF maintainers in Cc.
 
-This is the first path that passes check_path=3Dtrue to
-digest_cache_check_reset() -> digest_cache_check_path():
+Let me know if you have any questions on the plan. I plan to post v4
+later this week.
 
-fs/digest_cache/reset.c:digest_cache_check_path() {
-	...
-	scoped_with_init_fs()
-		ret =3D kern_path(digest_cache->path_str, 0, &digest_list_path);
-	if (ret < 0) {
-		pr_debug("Cannot find path %s\n", digest_cache->path_str);
-		return false;
-	}
-	...
-}
+[1] https://lore.kernel.org/all/afe441ca-d616-4132-ae68-95d3ae5e111f@kernel.org/
 
-scoped_with_init_fs() swaps current->fs but not current->cred, so
-kern_path() checks permissions against current_cred().  When the digest
-list directory is restricted, an unprivileged caller hits -EACCES and sets
-RESET on the shared digest_cache, forcing full reloads for all users.
-
-Overriding credentials with digest_cache_cred around kern_path() and not
-treating transient errors like -ENOMEM as a reset would prevent this.
-
-> +	if (digest_cache) {
-> +		valid =3D (digest_cache->serial =3D=3D digest_cache_serial);
-> +		digest_cache_put(digest_cache);
-> +	}
-
-[Severity: Low]
-Does calling digest_cache_result_get() before comparing the serial do
-unnecessary work when a caller revalidates a superseded serial?
-
-If dig_mark->results already holds a newer serial, digest_cache_result_get()
-still runs the xarray lookup and kern_path() (when check_path is true) only
-to discard the result.  Comparing result->serial against digest_cache_serial
-before calling digest_cache_result_check() would avoid this.
-
-> +
-> +	digest_cache_put_mark(dig_mark);
-> +	return !valid;
-> +}
-
-[Severity: Low]
-Returning true when the cached lookup is invalid is the opposite polarity
-of standard VFS revalidate helpers like d_revalidate(), which can easily
-trip up future callers of this exported API.  Should this return true when
-valid, or be named something like digest_cache_lookup_need_revalidate()?
-
-[ ... ]
-
-> +void digest_cache_result_changed(const char *filename,
-> +				 unsigned int filename_len,
-> +				 struct digest_cache_mark *dig_mark)
-> +{
-> +	struct digest_cache_result *result;
-> +	struct hlist_node *tmp;
-> +
-> +	lockdep_assert_held(&dig_mark->dig_mutex);
-> +
-> +	dig_mark->xattr_gen++;
-> +
-> +	pr_debug("File %.*s, bumped xattr gen to %llu\n", (int)filename_len,
-> +		 filename, dig_mark->xattr_gen);
-> +
-> +	hlist_for_each_entry_safe(result, tmp, &dig_mark->results, list) {
-> +		hlist_del(&result->list);
-> +		kfree(result);
-> +	}
-> +}
-
-[Severity: Low]
-This loop duplicates digest_cache_result_free() directly below it.  Since
-digest_cache_result_free() takes no locks and dig_mark->dig_mutex is already
-held here, could this just call digest_cache_result_free(dig_mark)?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
-39-1-roberto.sassu@huaweicloud.com?part=3D17
+Thanks,
+Tianyi
