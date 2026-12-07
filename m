@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796613535;
-	b=Fr2qsy+SntV7gNX4wDD5gd25Wwt0nJXIyOHVoocD5S5yN2atfmcQaIHznx6ADyMZyS39
-	 ZBvPFLbRN2X7pc+oVQF1Pwk5b3lNGchfM+M16dy4K5BywQrlFGyHkh+JZIPPzdHQstMHU
-	 aauL02vM1KxFBdLsB2sAZkHqGju3lMa45N6EaX0yojdy6KOQXRppSoSHTBUeC2806DUH0
-	 kdORA5CO6SdVqciLJitM3oaQizTvye4zE2s/R0kcfQB64ke0hKq2rKeQV8ck2R7zXJeMa
-	 3fYDVleIBHv1RFQ7Lnk+CHuznf0W1XJagHkYWxHWn3+qP6Zi4ojVLydjT070aRH+Oyw==
+	t=1796613608;
+	b=5iIPobv2koWHvrWxqXs8VV/UNr6BsAP9k7AwYikq4sSYE/7H123CoUGiBrw+DIi+tw3E
+	 RpKpw6gA8Nh4ws7l/WahD2Wbrmmcg/oJB230m+G2NlfsdFFyPadMt0z6Pm5YG8mX7w5Dl
+	 0HHsD6PKCaUDuSi7H0pnM7P8+2QdtZcdGHm4N+67RwWZ+IhFuBDmbG+xqClyMw9RWpx6I
+	 edAwqYV9+wplid3PoTkYjF76t6awHo4iUxzJYsvT8q4qQQFBQnM7F/t13ie5fb4Oy5yS1
+	 P9pVbwYauUC5kTWWnvZQVuByReqP/RIJcTpTBJ1QHhKHg22CCvSkoflRSgESzagOxWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796613535;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Wd4NMHiHuopyR0/AkaEzR82acbSCVvfD3B7zLkmOMV8=;
-	b=LUZhiLnodtANMG/sbI9gTSxxztQ4ne/TiB4WpYZD4OQwa9GL+5iiG/9guIyoTJa/AS5W
-	 tg6ZGFd7nyjO+joKJgf3fioOZhh6nJy6uRaUzDdreKKZ76loGGiZbZcLLGkV0rjMTlD4+
-	 RaKcW1hzTB34noXrfyPj2j2Wu1eJScYc/heEmhzOq+p9cb4Pc1JAyqajYQaZzBFHkYc4k
-	 oNgbbndApP5moYBGlMjmpFLPOZu/tzOhk7focZw6k5ihIOt8avV43ien9gIW08RmnBoBF
-	 GlNKqFXAKxuHGsPCrbpADDOSHhRHz4/dmZNhSVrVZM5sOmbrmebkKXhri4ytYIa4mkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796613608;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=y456DwXZXioIDM1g22hs8TaYOmkDUxrxGWz+Sv7timE=;
+	b=z8mktZK/0io+SetNp5a/tRy7wjTM1KoU/YfGh2ExKVtjNnPdLiUozLGcfaUW2fimIRS4
+	 pBzlyCFJERen9AYk+buRCyl+Cgw8wAoC3cleZmfLnr5BOyEifLy6ITq57gBPtPIDr9CtY
+	 qpeTpPzD0K5e/xdl7nGRspB/S4CPf4Qz7YLT4nbCoFsbzwnavnZg/EF+GCF8nJsDg7fEs
+	 iscycHtVVOQdm4j1L4J8CJ4O0N/4x+BI75Lgt/ceu46377eQRdskTGI9xRdMiNMQhGAMy
+	 hAO/Kj5RfZlUWsuq7BEPWTDNAyWDaXCAZXgTTw8AhTxSzX+bNshJFLX7eel/qRA8vCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q49z45FB;
-	arc=none smtp.remote-ip=95.215.58.226
-Received: from mta1.migadu.com (out-226.mta1.migadu.com [95.215.58.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzL9ZSum;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137F1606A321
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 03:18:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 137F1606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C57F606A31D;
+	Mon,  7 Dec 2026 03:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q49z45FB
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=3Y82iN8+hnGYrdzFNJwBbk5OOmeRJ7xRnvzF/jb1Clo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796613533; v=1; x=1797218333;
- b=q49z45FB8v6xVJCU8E+rJqKDZtZQ/C6FeG2bLgQJy8NR7alCpDj8RpRcayivxOMrYfmwPiey
- hHIDiRXh8q46neuj1T1B52SDwON87Fe+8cv7SKcpIzAkuVhOwgjFX3y7oy3FGUkVQQ8EZWJ27v+
- QxNg+hzvWsYBOsI8CKzey/78=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8570d408da49827c;
-	Mon, 07 Dec 2026 03:18:52 +0000
-X-Mizu-Trace-ID: 8570d408da49827c
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <5db997d0-23c0-49e0-9edc-89b8407f88ae@linux.dev>
-Date: Mon, 7 Dec 2026 11:18:43 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzL9ZSum
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 256851F0093B;
+	Mon,  7 Dec 2026 03:20:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796613608;
+	bh=y456DwXZXioIDM1g22hs8TaYOmkDUxrxGWz+Sv7timE=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=AzL9ZSumRS0mRkrxzKn6o1rTABj29S6lgsxXBoNkmvRkbdKbLgjD4yZjIWxtc+AZz
+	 Gx8K2D+i6orHw6MDrOrSF1gJ23U136JvzEBAHLghrnB7PTIIDZLFP/XetNZMsGpCjn
+	 brkj6Rj6t7n2rLVF+FIXATSrWQ6Cp4YgyC+RcuKi0NEHyquGpZ3rupsdEklqAMsxCT
+	 +Mb6Dh8FNa4oAjKgwsAb1fPjpEM8fvivDx+HRr7dTkCPQHsVuNdtJUb+OMAESVrBlx
+	 wgqMUFBhEqMMG20VXxy8veCgZqx3Ki2/LLZWznq15/LH/l14IH/isTGzZJhYj0fYVj
+	 3kUf1fJqOyqRQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB403808236;
+	Mon,  7 Dec 2026 03:20:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,68 +53,43 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf 1/2] bpf: lwt: fix NULL deref in IPv6 reroute
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
- Fernando Fernandez Mancera <fmancera@suse.de>, Junseo Lim
- <zirajs7@gmail.com>, Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
- Leon Hwang <leon.hwang@linux.dev>, Yuqiang Sun <izaiahsun@gmail.com>,
- Peter Oskolkov <posk@google.com>, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-References: <20261122041401.189733-1-jiayuan.chen@linux.dev>
- <DNCMBFMJW17C.36HNP6GCWA26K@gmail.com>
- <f9a53a3a-d829-4997-98ea-262eb4fa62b2@linux.dev>
- <DNE5ECMDD89D.3B01V3ZZQ20Q1@gmail.com>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <DNE5ECMDD89D.3B01V3ZZQ20Q1@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net: dpaa2-eth: recycle XDP_TX buffers on partial
+ enqueue
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179661360690.3364559.8461983719199251288.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 03:20:06 +0000
+References: <20261130074406.98151-1-zhiqizhangg@gmail.com>
+In-Reply-To: <20261130074406.98151-1-zhiqizhangg@gmail.com>
+To: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Cc: ioana.ciornei@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, netdev@vger.kernel.org, bpf@vger.kernel.org
 
+Hello:
 
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-On 12/7/26 10:34 AM, Alexei Starovoitov wrote:
-> On Sun Dec 6, 2026 at 6:26 PM PST, Jiayuan Chen wrote:
->>>> diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
->>>> index 72c86ff2a847..33f710d92106 100644
->>>> --- a/net/core/lwt_bpf.c
->>>> +++ b/net/core/lwt_bpf.c
->>>> @@ -278,7 +278,11 @@ static int bpf_lwt_xmit_reroute(struct sk_buff *skb)
->>>>  		fl6.daddr = iph6->daddr;
->>>>  		fl6.saddr = iph6->saddr;
->>>>  
->>>> -		dst = ip6_dst_lookup_flow(net, skb->sk, &fl6, NULL);
->>>> +		if (ipv6_addr_any(&fl6.saddr) &&
->>>> +		    sk && sk->sk_family != AF_INET6)
->>>> +			sk = NULL;
->>>> +
->>>> +		dst = ip6_dst_lookup_flow(net, sk, &fl6, NULL);
->>>
->>> Is this still needed? Resend if necessary.
->>>
->>> pw-bot: cr
->>
->>
->> The issue still exist.
->>
->> If we can only move forward aftger gettting an ack from netdev folks,
->> it is pretty difficult nowadays. We'll just have to leave the issue here.
+On Mon, 30 Nov 2026 15:44:06 +0800 you wrote:
+> dpaa2_eth_xdp_flush() clears xdp_fds->num before returning. That
+> makes the XDP_TX flush path lose the number of descriptors it tried
+> to enqueue. When enqueue retries stop after only a subset of the batch
+> has been accepted, dpaa2_eth_xdp_tx_flush() therefore skips its
+> cleanup loop and leaves the remaining frame buffers unrecycled while
+> still accounting only the successful descriptors.
 > 
-> patches that touch net/*bpf*.c don't strictly need netdev acks unless
-> they're doing something odd like messing with refcnt.
-> Above hunk adds a simple check to bpf_lwt_xmit_reroute(),
-> so it's clear bpf/bpf-next material.
+> [...]
 
+Here is the summary with links:
+  - [net] net: dpaa2-eth: recycle XDP_TX buffers on partial enqueue
+    https://git.kernel.org/netdev/net-next/c/34039135b164
 
-Thanks for letting me know, will resend
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
