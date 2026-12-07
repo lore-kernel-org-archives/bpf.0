@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648265;
-	b=V3yLlkrBcFup6MngUyUqnTUBpGnKSB0kdLbZyoK2/hKF+EXz/dMmtDZHYUVXg6G4NMKZ
-	 YSNESrfXnKci2LrBhE1D3WVcdP/0nuAssj8U3Nw5HEPn06fq0Xd80IbrOKkgCVyFcBllw
-	 4DoEr6k8XaPo1pwLKz667vaB1cGYqDOSa5cu92SLv0VyE58QJkCxVNsaiz+K4s8hptajc
-	 PLqHoWI35z9sQyhqXtE+Wvn4zZsqT3E9URJlkcXVxQNRYde8HuoZUjiVm9GujErHUjx79
-	 ofGGtY0tfZdYv2seW3hx02QEQb8vo4ljO/8uB+6e7WMOXwr5PWfHzVVATSqI4/wmzGw==
+	t=1796648274;
+	b=mQm4lafGttO3mUUYsRdi7m7eUacK+ivsLrkqpb9aRgR05PNC5x7McUcPNroQLixqeiEq
+	 nOxqMI+etvFlD143+PwW0viT/4sKnT3l+mcPQRK70PqafZbcYqyTOBmZwvCG3SUPhKu9f
+	 yO3zF96BAG+GCxagzm5/UiVw77WYEKxHMyNBukkixhBEwTG83FqsTpKi4t0m/KdTvWcUY
+	 7xd01Q5K9mbR0vaE0lqgN1FiJlcpJVTUZqw4Wh0xB4FUGHZxnlb2N9jMT20RBjrY+/HF3
+	 SASMEapCfUOlUva5+f/GwNoExmsnn67Jihz7rI3vhIQRGmtgh3K9ll7zdD5lj1JsqTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648265;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=EIVFVhcoPffEJfc/VK5/ufX+dfn0FQatYTfbqphTtrU=;
-	b=co+oRK2IRkRJAzTR1+p8aMyRrcIwBznyTWzDp+0n3BSr7x6y9mubUxf3Qk4GXkOL7w3j
-	 /QIUWjP7lnh/9vYa/K1Nok8PYa822tBbTJ2rh4PPSRULXURbDNSwSSkhKSGkqMaDltdSx
-	 J4aJKILFYHiHFetEXCpQ+VMlRcZK/0vb3Y3PGBJ1YY3rs3gymmLuZyzND1YubZSlK1LeD
-	 UkrbY6MZQSwnTOHaRv9lNjNE1c78xac1spTCPecGIaqlEzgOBaRSQ9WlyPOM0/Xh3mHbl
-	 FOOECQHHoztehxvmW7TY729Z8DYPJLZTkO3Ep390zbEuN8g+Z1KhSxQS5NJViwtZr2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648274;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=w80br9S9UATtWBm8Tbp34w4NrtGr7Iu+lvr7AbP1ebM=;
+	b=HDlhaIZNSOI/tdF6tur6CYOVOgsV1R3GLII/7dAYTAMUpXTzcAd6e0O7oxi4S9I8Da9B
+	 xcQg89e6XQtvgZx1lTJm76ycNfVBepXFbWpUSHvk+uEJdhmlwWKw2MMfyAiarEd/4A5Xy
+	 Ec7qofxy0z8gnwI6inHXAvG1GUqfy/PUhlv/fdyMavTASOKXJOxoqr6lq3lBAdX99I80A
+	 lpHQUllJhJm607lb3qsJ8yRXY7934je0prRHHy6pDnb/Uu95ji6OCTAZyDG3+Jim2Dd4M
+	 +XQh7HTuWYUcDRrOyfQkxtzAfFXuA0eKS9PiOi82FqmLCqgTXSu6baWLZk3y39ym/jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MS+sXBBN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b="Vs2/O7sm";
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C47606A31D;
-	Mon,  7 Dec 2026 12:57:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73788606A31F
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 12:57:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73788606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MS+sXBBN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 353EC1F00936;
-	Mon,  7 Dec 2026 12:57:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648264;
-	bh=EIVFVhcoPffEJfc/VK5/ufX+dfn0FQatYTfbqphTtrU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MS+sXBBNsQpa6chvOiqEXR/MjGl0hkv+6EIMOYr19ayVVJ1YS+/+tBCeA829NWy+M
-	 RtPPY0u6KxfSA0k2g8ypKjuOc7WkEsHQ2s/H/Wqi2ZKs1FZrLASq9qLIQQRcMTxuwm
-	 WQROw7idMt4LOaoqcU9a2XznhbcjQnpPPXk7fPBFwzHUWX+Pvc2cp8v5Bt04doVbYA
-	 L8dh9AHiYFq+f7f1+yBFEo1BTO3WWsPanrPDb9jKp45eMOKXqi5uowJ/Yh/pBkoD+b
-	 2ugJJyk4IrQySTFMgvKPAojyELuo0rd7DvAmZlIdcwNMaHB+PViMksknsiJazVkTEZ
-	 OLDFi1lIVJxoA==
-Message-ID: <sashiko-outbox-254074@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 28/29] docs: Include runfd kernel-doc in the
- userspace API manual
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-29-jarkko@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-29-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:57:41 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=Vs2/O7sm
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5336a72359so252184166b.2
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 04:57:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudflare.com; s=google09082023; t=1796648272; x=1797253072; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=w80br9S9UATtWBm8Tbp34w4NrtGr7Iu+lvr7AbP1ebM=;
+        b=Vs2/O7smJoLRqXoWoch9PGQNQ6COE2az5TCkzms3WaXhxBpa3cf0/57jGMHqkysr/f
+         8nfYbp+P2svhJrpF+YL4PwDCCWxndyRSeFkNV7z+dNoZmzYHnJeiZNLGmnx1sjH56AP6
+         K6Jskzcxsy7vr2QidDmCYTNUVup15AqkWm+C8SEv/mAPkLiX4NHH7kzV9g3APw+kyc9J
+         7gDr77sEg9SPUL7Vbdpbepc72AOEPSbdsCRiL7qkOsxuND3UnDUOGaYTmLZczFjlfHCV
+         AYDANLaUg8mz/woy9Y5akVk5xp5WwKms+dw1RZvGFSktdWtKNmP/VY6lFaWB1lB76YpX
+         Sg0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796648272; x=1797253072;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=w80br9S9UATtWBm8Tbp34w4NrtGr7Iu+lvr7AbP1ebM=;
+        b=GthINhgXTooLWZE7wwNJCtsZRYcK3iRf6/lXvTc3+zxkAfPvbctc85ZyaXhF+GLq6M
+         HuqogdfAhSkuEiDzHfuWF++YPmlm6E8jgHpQcYv/qZfcx+qNWJOXO+fINCGP1DXmyCCP
+         3gFw77tdL0/+G1tcEdh/piq1WuxS0H7l2tHtxlDkjHncsSEL1fbnGuAL9apFSQojovDE
+         1Z9QSzzdGBUp6AEvjI2d+PXtKyG+CTIWawMdStQiJ+oV+TMq/BaoUG9+ft8wCbbSmhUa
+         qKYRMsBgh5mmTJmZSUUH737PuUOZOc5xjuUpkCTw+zGbo7UcKLUCRAVW0Z6K9PN7J3N0
+         8I+A==
+X-Gm-Message-State: APuU4Z8ieK2oKSVVLsHoee0Aba1ph5O0Mn7L4Zk99krrYv6vOkvc9E7g
+	9wpnkH0zQKK8sfnifTxpXf/Z6OLyoGIsKOhUM9HXI29BAPYXxCz+zO6/pE4b7vYSMGSCu5KQoTK
+	h3EoicaA=
+X-Gm-Gg: AZFdTZd6cj/ILGhnEti9/VNtmSs0GCsDJElNUMlYZOS8WnGVD3sb2vUNd7Moa8XU6P7
+	aUQ9rfFJ0BwJyxzqPcF4mKvNjt+nDFcf8+xEi13lLqWz5FdD6hGG7NJI4TTpE6iMJCSIY8MN0ZQ
+	9t7jssC8+2NBXOD6dpovFjrjLqzKaylw6VhW8F5jjXWdq8xCVL3OUkXJOtKzonRWtZcAVJI2ofH
+	EOmwQ8HfyfmO+4WqJp47qxfMsQkxm4CbgtFpzSCwaEuzsbRDiGZ6MrMlw5CyPE2zkOO6Dk5TdDG
+	lOo13p5KzUzcByd8GqmX8XjaNW1C6NwCUG6RcjI7ynr4fw6HHSNGy97NJ4wVE5TmzFhNgYICU3U
+	ea4nmgoOYs7p3fV5ONA93iKiyBuInBcUY9g2G9id2r7yKjbq1TCK8Z7R6QbEQDDLqOFJ3KqWfDq
+	wy434tmTAE8yye9T8Og2osFzq9gVyaTBY6qy8ustgQdF2IwUPzCy3gQ56OlvJ62YdFjSQJ1BpLY
+	9YjrHxyHNCLO7v++mfk5C7enGw8zWD5s6tgBBC0m86GviZJNZHcde1wcBFSWG6xEvpapQzt7uEp
+	INq7UGJm3y3m2rmhediumDVl2u7lhz8S/rY7bl+irXubD25sJ7Kfn7GFxfDi2uE6ymkIANlcKLW
+	sGq8GCcBff2c8QkLxlecolXIn3WMrlYjhjCaR9Yv2/04=
+X-Received: by 2002:a17:907:2d0f:b0:c55:46d2:ad17 with SMTP id a640c23a62f3a-c5546d2af07mr298645066b.48.1796648271876;
+        Mon, 07 Dec 2026 04:57:51 -0800 (PST)
+Received: from cloudflare.com (2a01-110f-4920-e500-bd49-b4c8-fe58-8735.aa.ipv6.supernova.orange.pl. [2a01:110f:4920:e500:bd49:b4c8:fe58:8735])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5536c7e210sm217331566b.73.2026.12.07.04.57.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 04:57:51 -0800 (PST)
+From: Jakub Sitnicki <jakub@cloudflare.com>
+Subject: [PATCH net-next v2 00/10] Conditional tracepoint skb release (was
+ gated skb tracepoints)
+Date: Mon, 07 Dec 2026 13:57:37 +0100
+Message-Id: <20261207-bpf-meta-gated-tracepoints-v2-0-2a3082d3420e@cloudflare.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,66 +92,158 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAEGtFmsC/32OQQ6CMBREr0L+2m9KaRBdeQ/DorS/UIMtaQvBE
+ O4uoGuXk5l5MwtECpYi3LIFAk02Wu82wU8ZqE66ltDqTQNnvGRXLrAZDL4oSWxlIo0pSEWDty5
+ FFPJS5EYzMqWADTAEMnY+4A9wlNDRnKD+OnFsnqTSzt6znY3Jh/fxY8qPxm+y+jc55ciwEkI3p
+ qCctLmr3o/a9DLQWfkX1Ou6fgBNgIiS5QAAAA==
+X-Change-ID: 20260924-bpf-meta-gated-tracepoints-4a731fd0ef64
+To: netdev@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>, 
+ Paolo Abeni <pabeni@redhat.com>, Stanislav Fomichev <sdf@fomichev.me>
+Cc: bpf@vger.kernel.org, kernel-team@cloudflare.com, 
+ Daniel Borkmann <daniel@iogearbox.net>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ "David S. Miller" <davem@davemloft.net>, Simon Horman <horms@kernel.org>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>, 
+ Eric Dumazet <edumazet@kernel.org>
+X-Mailer: b4 0.16.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] docs: runfd.rst misstates fsmount() errno for FSMOUNT_NAMESPACE
-- [Low] docs: runfd uAPI manual embeds kernel-private enum runfd_state
---
+I had high hopes for the gated skb tracepoints [1] but iterating over
+implementation to cover all the corner cases made me question that
+direction.
 
-commit 1495de2b72c2197876258c262b40c474ea1a17a9
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+In short - skb's lifecycle is a complex beast and that leads to tracepoints
+peppered over the network stack if you want all the paths covered.
 
-docs: Include runfd kernel-doc in the userspace API manual
+This series covers just the bare minimum to be useful by itself -
+tracepoint for skb release, meaning consumed or dropped, so BPF progs can
+clean up their metadata stash.
 
-This patch adds a runfd userspace API documentation page with an example
-program, pulls in the existing runfd kernel-doc, and links it from the
-userspace API index.
+Covering skb_clone/copy is another can of worms, which I don't want to
+open in the same series. It quickly gets quite messy once you realize you
+have to handle GSO segmentation, IP fragmentation, TCP coalesce/collapse,
+and more exotic corner cases.
 
-> diff --git a/Documentation/userspace-api/runfd.rst b/Documentation/usersp=
-ace-api/runfd.rst
-> new file mode 100644
-> index 0000000000000..a00f8b29a7046
-> --- /dev/null
-> +++ b/Documentation/userspace-api/runfd.rst
+Nevertheless, I gave it a fair shot and ended up with patch that is too
+intrusive for my taste despite having left out a few things out of
+scope (kTLS, IPTFS, TCP MTU probes). I posted the patch at [2] so everyone
+can form their own opinion.
 
-[ ... ]
+* What's next?
 
-> +fsmount(2) on a bound context works as follows:
-> +
-> +- The caller must have ``CAP_SYS_ADMIN`` in the user namespace of the
-> +  context.
-> +- ``FSMOUNT_NAMESPACE`` is rejected with ``-EINVAL``.
+I strongly suspect we don't want a bunch of new tracepoint call sites
+sprayed over the network stack, while it looks like this is what it will
+take to cover skb copy/clone events. This patch set can be the starting
+point for this work but I personally wouldn't go down this route.
 
-[Severity: Low]
-Does fsmount() always reject FSMOUNT_NAMESPACE with -EINVAL on a bound
-context?
+So unless there's a strong preference from the maintainers toward skb
+tracepoints then I'm ready to give up on that idea and go back to the skb
+extension for BPF patch set [3].
 
-In fs/namespace.c, SYSCALL_DEFINE3(fsmount) checks CAP_SYS_ADMIN in
-current_user_ns() when FSMOUNT_NAMESPACE is set and returns -EPERM before
-inspecting fc->run_bound.  Unprivileged callers therefore see -EPERM
-rather than -EINVAL.
+Regarding the implementation in patch 1, I want to address a couple
+questions that I might come up up front:
 
-[ ... ]
+* Can we just piggyback on existing trace_kfree/consume_skb?
 
-> +Lifecycle states
-> +----------------
-> +
-> +.. kernel-doc:: kernel/runfd.c
-> +   :identifiers: runfd_state
+If we do only that then we lack coverage for skbs that tcp consumes and
+frees directly like ACKs (see calls to __kfree_skb() in tcp_input.c).
 
-[Severity: Low]
-Should the uAPI reference section pull in enum runfd_state from
-kernel/runfd.c?
+Having a new event emitted from skb_release_head_state() is the best
+compromise I found and even that doesn't cover all the paths.
 
-enum runfd_state is private to kernel/runfd.c rather than exported in
-include/uapi/linux/runfd.h, and its kernel-doc references kernel-internal
-copy_process().  Publishing it under API reference can mislead userspace
-developers into treating it as an exported uAPI type.
+(There is also another smaller gap - when we call kfree_skb_napi_cache from
+skb_attempt_defer_free nodefer branch. But that seems like an oversight
+that could be patched up.)
 
-The conceptual lifecycle states are already documented in the Lifecycle
-section above.
+* Can we colocate the conditional tracepoint with skb_ext release?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D28
+Yes, that's the idea that I've tried to follow. The trace_skb_release event
+is colocated with skb_ext_reset/put with one exception - udp skb
+handling. skb extensions get released early when enqueuing the
+skb (udp_try_make_stateless), while the skb_release event gets emitted late
+when the stateless udp skb ends its life (__consume_stateless_skb).
+
+* Performance (update)
+
+I've re-run the benchmarks for completeness.
+
+| variant           | Δ busy         | ns/pkt @146k |
+|-------------------|----------------|--------------|
+| gated tracepoints | +15.1 ± 1.7 pp | ≈ +1033      |
+| bpf skb ext       | +6.6 ± 1.1 pp  | ≈ +450       |
+
+Setup:
+- 146k pps spread over 3 flows,
+- 36B UDP msgs over loopback,
+- 6 measured vCPUs on pinned cores clamped @ 2.7 GHz,
+- per-packet metadata on every packet,
+- KVM halt polling disabled on host.
+
+Full benchmark results + setup + code on GH as before [4].
+
+Thanks,
+-jkbs
+
+[1]: https://lpc.events/event/20/contributions/2549/
+[2]: cdc434a10e65 ("bpf: Add a gated skb_copy tracepoint for metadata propagation")
+     https://github.com/jsitnicki/linux/commit/cdc434a10e653dac7cecb13230373c3bbfc6ec94
+[3]: https://lore.kernel.org/all/20260814-bpf-meta-inside-skb-ext-v1-0-767edd862656@cloudflare.com/
+[4]: https://github.com/jsitnicki/skb-metadata-bench
+
+Signed-off-by: Jakub Sitnicki <jakub@cloudflare.com>
+---
+Changes in v2:
+- Drop bpf_skb_fclone_orig kfunc from series. Will address TCP egress use
+  case once we have the basics covered.
+- Switch added bpf helpers to take pointers to __sk_buff and drop the
+  unnecessary verifier change that made kfuncs accept projection where
+  respective kernel context pointer was expected.
+- Use TRACE_EVENT_CONDITION/TP_CONDITION(skb->traced) for the gated
+  tracepoints instead of open-coded skb_maybe_trace_*() wrappers
+- Drop CONFIG_SKB_GATED_TRACEPOINTS option now that the skb->traced check
+  happens after the static-key check thanks to TP_CONDITION
+- Drop gated tracepoints for skb clone/copy from scope.
+- Rename trace_skb_free to trace_skb_release to reflect that it covers both
+  skb consume and drop event.
+- Report -EBUSY from bpf_trace_skb() when skb is shared (Sashiko)
+- Rely on bpf_map_get_next_key->ENOENT in tests to detect empty RHASH
+  (Sashiko)
+- Ensure test cleanup doesn't touch init nets TC hook (Sashiko)
+- Use unique names for test namespaces to avoid races in parallel
+  test runs (Sashiko)
+- Terminate tests when metadata stash is empty rather than when first
+  tagged packet has been freed to avoid flakiness (Sashiko)
+- Link to v1: https://patch.msgid.link/20260928-bpf-meta-gated-tracepoints-v1-0-844dbf3e1edf@cloudflare.com
+
+---
+Jakub Sitnicki (10):
+      bpf: Add a conditional skb_release tracepoint for per-packet metadata
+      selftests/bpf: Basic tests for metadata passing with gated skb tracepoints
+      selftests/bpf: Test passing metadata across veth and GRE
+      selftests/bpf: Test metadata passing to cgroup_skb and sk_filter hooks
+      selftests/bpf: Test passing metadata to sock_ops and LSM hooks
+      selftests/bpf: Test passing metadata to kfree_skb tracepoint
+      selftests/bpf: Test passing metadata to netfilter hook
+      selftests/bpf: Test passing metadata to/from LWT hooks
+      selftests/bpf: Test passing metadata to seg6local End.BPF hook
+      selftests/bpf: Test passing metadata to sk_skb stream verdict hook
+
+ include/linux/skbuff.h                             |    2 +
+ include/trace/events/skb.h                         |   28 +
+ net/core/filter.c                                  |   72 ++
+ net/core/net-traces.c                              |    1 +
+ net/core/skbuff.c                                  |    6 +
+ .../selftests/bpf/prog_tests/socket_helpers.h      |    1 +
+ .../bpf/prog_tests/xdp_context_test_run.c          | 1092 +++++++++++++++++++-
+ tools/testing/selftests/bpf/progs/test_xdp_meta.c  |  290 ++++++
+ 8 files changed, 1487 insertions(+), 5 deletions(-)
+
