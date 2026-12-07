@@ -1,45 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614996;
-	b=rF40pTl+4sVlvHmOb5aqctp2Sv/qZVEI9s+6cFXV5lhM4FKhmloI8h7+hRdCg0g7Dy0c
-	 HROmqhDBHds5bGzbuAlxmSnucaf7j96H9SC54RkkwiaUjpahQxtehnBYMAum+mgARFv9n
-	 OYAtr2ajwRczn7SeK231Hnkc2RrjzdYvVnLDAjqcUUu07sHZif1MQFcLZJm50ajXlSBt0
-	 jSetqPikm8/ydRNV5gjbcWQfZ+IYF408GdNiP3aaXZA09Gzx2eZ9XgIDtpA3X5jWv07TT
-	 gEq2Ga6nSuDFXkw2B7McEOX4mR83Hy0CTvcbvlWreV7to4XPOOKT5RcZxRezrmXvA/Q==
+	t=1796617008;
+	b=0Xlz9OzeXatGlILp43NYRhC/41JY9CuHXx3aZ+BcEs9ov+X2NKDe5y3igrwDVhi9yGXs
+	 IUxBK15dtn7xSULt5jylFQpLAdKzTANMBhSfKuggHxvOHs3hRc3ZnVivI5ZXNEioB3wAQ
+	 auxtjaJGvXKcBgNiLKMLRJm2xwikCDAzWsFx2P/MLqPjoax9uua2Nk4260z+QIpGg8Ewe
+	 U82wJXp4sEYUgmFPzvi4EcDXIoRgfLEiRz6k0/KhdOOxJRAS275/8diqoU+rFDGEMBWyg
+	 dmyxGzlv+86OT1865/YFuG4qMqwOlMoZOIC8+AWtnKSR5TX50abOvo0qfvmJ/xu4dKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614996;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=1rZnlTftII6vIdFCF/gFLb6wOy0N+TprRmD7TXzIiw8=;
-	b=g6bZQBFeovyze1YSJxYSo188rTpYC7kil6L4WNZU8IB8MDsETbNHSkOb+Dzwj9qE7zmV
-	 L/Ym0Ao53wZxcAxt/DO3j5hCGW8di7SM3jGSxLBwFZjRoDn+KruHk7LfgVMPppDUJuhL5
-	 Nhe8l6lL1TrfN4tSQcfuWdIKJ+7k2kK8VrvWp0xsifQMPC00Ho5HQrztRqQ9vv3LRK9Yk
-	 6ZN0Pg16edb+2YFVFjJUxsTANN65yGhSZYQf0EXp8J0pGj9LFfaDl1TYDzEGMJX6jDlRs
-	 +Pc8ZFkNXzAMfbFc9gXQC0uYrUu+MaNem/RkNpQbXIrB3OCA/3wE06ZZdSxkszH5V+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617008;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DtIxw//7/KRRtgAEbAwsv8a0bL9VRXyULy+kcePudt4=;
+	b=luSL0uxtUUw2c7TfIWhOfJivJVwqEK7Xi6brtgqMqRo1x3WClmINEUZD8g+4VZeFSSet
+	 U0nHtPWgOn/iP7/CSimOVS6XGC67LWTJZKApST2Gx6YHlmVkKjH/myI5Bowt7R+ASKcoA
+	 P/nBXDZh3bPCjaYksFm/kZ7ZDVCrFA8vK9vf7AsEqZeNTKVAj4i+xE0jElbGI7c4zoDiV
+	 +tAj0d4um7hUlH/U4HF2+djXH361DpTfB/Hf5kfzADL/sAAbULRqdl79XJoC9MMGyVyWz
+	 p/teNevqgOOeRR8dXkBPAd/uFCyU+/5vdF42C+9kF3FkQNqgNPjrapv2tR79XXpjq9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jAag1xQB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tR//JQWf";
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E26606A31D
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 03:43:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7454606A31D
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 04:16:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7454606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jAag1xQB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49DBF1F0093B;
-	Mon,  7 Dec 2026 03:43:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796614996;
-	bh=1rZnlTftII6vIdFCF/gFLb6wOy0N+TprRmD7TXzIiw8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=jAag1xQBH4yXm9+SfJEss7xJoySqMJvKCX2LR0S97yS33u03Sun1Kutfv4Z4p0CSA
-	 JA2+m0sSZVCAyje62T/U+HO+Ro8FCrPdZHAsUydv/yVea68lZyhvPcom/vQKs2zvF1
-	 KwsyrB6Cv2TjjDLctkzI2ZoNIANO+u8U/zObrD7BIudeEas0Gs/bHCKymhUfN60yqc
-	 oWsUml+hA0MGyJluPsGW8b9hE+11F9nRI4X2Bloqqy9YuOjuHOXSygDwg3pYfxWOwz
-	 ecM3KhhgTYrGLH72QQcSqZ9QND6hhE4LjtAW1PcW6oXSckVr4P2k4TlTMbzmY8vRA1
-	 Fq/hClU+3EijQ==
-Content-Type: multipart/mixed; boundary="===============5792208403252454175=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tR//JQWf
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ccca948203aso1366257a12.3
+        for <bpf@vger.kernel.org>; Sun, 06 Dec 2026 20:16:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796617007; x=1797221807; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DtIxw//7/KRRtgAEbAwsv8a0bL9VRXyULy+kcePudt4=;
+        b=tR//JQWftjUZ8aBBIFSQamMRf6HQ61014qKCZrda+k7QeMqRGPnksuxyQPH+O4+8IU
+         xZnZvZJil5U0/lPJ+01AA5HRjUi5zv1XMFX0DObDhSgsIDGwNucaTNWNNYXbk77NG9cp
+         /kicBX9kRjGQd1doj1TCXzr3L33B7zcom7+M6MKUzgraJiAOJ4htIdmFkWiszyFUmk3W
+         6d8BDMYIoS7Int19czXo3dGgCD2jKgNcZq3uBYmfg0SBG6pUKSIOu9FWZXeWnOMPyEL2
+         tENZAWdf3Vh25OF2UVufufGuENr3i8N902JdjtXp9cnduszqcI6vMnSaSENqDW39FdD9
+         3jew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796617007; x=1797221807;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DtIxw//7/KRRtgAEbAwsv8a0bL9VRXyULy+kcePudt4=;
+        b=gPEL2klItOs+myoUVj+M4abD9G2faU5LEOVWBq16c2Cmh4ZeS7ObJQPjYxMtP3qr+2
+         ECOzW+0Y3sOfx7th1yXjTqguDddloEFrVzIaJBx+EGN5+f3KHs4odbDrVsE4K+nyWhZi
+         f2AeD/TOWxDd8xjuSnUqaBr22XgVhEK6T2XIgNPft9kXDd2Jgs5ExNBObs+bWioI8xxg
+         4t2EaPIIBCWuYSnF7Vpf+cCYKkway5Jhiqux0jxZAI61Bor/aX1wY+ZvhqfZzcErqrUM
+         k+2uB4Uegi959ygbP62vAm74L/wDtLwZ7um3k0Y4PdQcL04HNp+ACZsv4VKvstZrBpxe
+         p1lg==
+X-Gm-Message-State: APuU4Z/YJpIaan6TqPhcJvbDA8AtYpBnxY7/LXXFeaVoXv43AjtsRIIW
+	IQID39Gs2ggEZNEDI2CyIwI9NikEITS0GHW7T7fHcnGonkTi7NP1K8qr6gK71w==
+X-Gm-Gg: AZFdTZfz+wxWI+ad2+iUnsJCZOlS6R5bkgvSTTgy6zS9r5tHl0/+hWaj0viszKRLNMx
+	8a8MCjbYfGRtSneYr91e8h/53m3uiVzlpMOHoNz5j17G8qgOHGIcb9OHyREEwZUfwvkj2p8J/xC
+	7akEqjtP4sSLX7s4zavaR14zOg/bupA1d2y28xn3RhCdnmNVKVfXdb74qK1khL0RAJTteLbCUBQ
+	n7ALr6PeX0QQy/DajxKs76b7yysNvbrZL9JJRqrekbT12VDP69vZs/V7VlqHpV7Zc6rASJ7v/lm
+	AadtG29LCq9D8U6lr8tvq2AtMexKhikd4Dv7Aby/9261lNaNMe9tv5v7VK0hUzdmEvYgVHX+soC
+	60iUI3CZ1uhUD1iUrH4o8tTfCwXelgA7c1jxOLxuD5IkBO1A7uLXxKW3MUBr/bcg2UraKy6ykSB
+	VD0iqUAVHM05kaMMXWC+LCBI2r7vmxas71GOW02qgtvz1otU43JN4+XEsu+nNTI2ALzeVVOhdyh
+	QyTyRFmKWKEC+WKLfSsyh+l05raWgGi4+CP11a3bSbQOjPVAEqakU8I/q8MRiMDkxsN6Okd6wo5
+	lHirWFEx/SKWg21gcMqI98MrZWl5irT/DBZLbMmGIEh9lGjqx3VYr+yJkJTD8zxkbz0PLcn9DDG
+	Rh7/CHSf70mJ3mfxvDwiTQlVlr0HakAXyFxJbnhHJ1d3n88keP4Ox/Y4/49SQRxzM+pDA7bzKM/
+	Jm
+X-Received: by 2002:a05:6a20:9e48:b0:3fa:6965:fbd7 with SMTP id adf61e73a8af0-41561e35957mr8407817637.43.1796617006611;
+        Sun, 06 Dec 2026 20:16:46 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.255])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce123564738sm4154077a12.6.2026.12.06.20.16.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 20:16:46 -0800 (PST)
+From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+To: bpf@vger.kernel.org
+Cc: daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com
+Subject: [PATCH bpf-next 0/2] libbpf: Bind the arena to programs of a light skeleton
+Date: Mon,  7 Dec 2026 04:16:42 +0000
+Message-ID: <20261207041644.1801926-1-alexei.starovoitov@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,102 +96,30 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <fb9a5ac4d21e992d18aa95240aba811918293cbe0c26280f6423f132f4f2f24b@mail.kernel.org>
-In-Reply-To: <20261207030454.1522917-2-alexei.starovoitov@gmail.com>
-References: <20261207030454.1522917-2-alexei.starovoitov@gmail.com>
-Subject: Re: [PATCH bpf-next 1/7] bpf: Load the arena base once per invocation
-From: bot+bpf-ci@kernel.org
-To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
-Cc: daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,puranjay@kernel.org,xukuohai@huaweicloud.com,linux-arm-kernel@lists.infradead.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 03:43:15 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
 
---===============5792208403252454175==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+From: Alexei Starovoitov <ast@kernel.org>
 
-> bpf: Load the arena base once per invocation
+libbpf binds the arena of an object to all its programs. The loader of a
+light skeleton doesn't. A struct_ops program that takes a pointer to arena
+as an argument and doesn't refer to the arena map loads with libbpf and is
+rejected as a light skeleton. Fix it.
 
-TL;DR: Commit message only, plus a comment nit: the stated reason for
-excluding the exception callback (kernel can call it) looks wrong, though the
-exclusion is safe, and a code comment misdescribes JITs not converted.
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 
-> bpf: Load the arena base once per invocation
->
-> Each function that accesses arena saves r12 on x86 or x28 on arm64,
-> loads the arena base into it and restores it on exit. A program that is
-> split into small functions pays for it in every call:
-> [ ... ]
-> Add aux->direct_calls_only for subprogs that are entered by call insns of
-> their own program only. Callbacks, targets of callx and the exception
-> callback are not such subprogs, since the kernel can call them. Main
-> programs and the functions that are not direct_calls_only load the base
-> when any function of the program accesses arena. The rest inherit it.
-> [ ... ]
-> Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Alexei Starovoitov (2):
+  libbpf: Bind the arena to programs of a light skeleton
+  selftests/bpf: Test that a light skeleton binds the arena
 
-The message says the exception callback is excluded because the kernel
-can call it.  Is that accurate?
-
-bpf_throw() is never called; the verifier replaces each call with a jump
-to a landing pad (kernel/bpf/pads.c), and mark_subprog_exc_cb() notes
-"The landing pads of the main program call it":
-
-kernel/bpf/fixups.c emit_pad() emits BPF_CALL_REL(0) in the pads of a main
-program, and that call is retargeted to the exception callback's start.
-bpf_check_attach_target() also rejects fentry/freplace attachment to it
-("programs cannot attach to exception callback").
-
-So the exception callback appears to be entered only by call insns of its
-own program, from a frame that has already loaded the base.  Excluding it
-via !env->subprog_info[i].is_exception_cb is safe, since it only makes the
-callback save and reload r12/x28 again, but the stated reason looks wrong.
-
-Later patches in the series build on direct_calls_only (the short prologue
-without ENDBR/CFI in 7e2797cc7001, sibling calls in 85fa41e6bfed and the
-short arm64 frames in 70c87d825e08).  Could the message state the real
-reason for keeping the exclusion (for example, being conservative), or
-drop it?
-
-> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-> index 4249abbf6ae4..d9d6e2b7db3b 100644
-> --- a/kernel/bpf/core.c
-> +++ b/kernel/bpf/core.c
-> @@ -3073,7 +3073,7 @@ static bool bpf_prog_select_interpreter(struct bpf_prog *fp)
->  
->  /*
->   * Whether a function has an insn that works with the arena base, which a JIT
-> - * sets up in the prologue when bpf_prog_uses_arena_insns() says so. Decided on
-> + * sets up in the prologue when bpf_prog_sets_arena_base() says so. Decided on
->   * the final insns of the function: an access through an arena pointer has been
->   * rewritten to a BPF_PROBE_MEM32 form by then, a cast to the user address
->   * space keeps BPF_ADDR_SPACE_CAST, and a kfunc call with an __arena argument,
-
-This isn't a bug, but is the new wording accurate for every JIT?
-
-Only the x86 and arm64 JITs are converted here.  The other arena-capable
-JITs still decide per function with bpf_prog_uses_arena_insns():
-
-arch/riscv/net/bpf_jit_core.c:     if (bpf_prog_uses_arena_insns(prog)) {
-arch/powerpc/net/bpf_jit_comp.c:   if (bpf_prog_uses_arena_insns(fp)) {
-arch/s390/net/bpf_jit_comp.c:      if (bpf_prog_uses_arena_insns(fp)) {
-arch/loongarch/net/bpf_jit.c:      if (bpf_prog_uses_arena_insns(prog)) {
-
-For those JITs a direct_calls_only subprog with arena insns still loads
-the base in its own prologue even though bpf_prog_sets_arena_base() returns
-false for it, and the old wording was correct for all of them.  The new
-comment on bpf_prog_sets_arena_base() in filter.h ("For JITs that keep the
-base in a callee saved register") has the same problem, since riscv keeps
-the base in callee-saved S7 (RV_REG_ARENA) and does not use that helper.
-
-Could the comment name both helpers, for example "... sets up in the
-prologue when bpf_prog_sets_arena_base(), or bpf_prog_uses_arena_insns()
-for the JITs that load it in every function, says so"?
+ tools/lib/bpf/bpf_gen_internal.h              |  4 +-
+ tools/lib/bpf/gen_loader.c                    | 52 ++++++++++++++++++-
+ tools/lib/bpf/libbpf.c                        |  6 ++-
+ tools/testing/selftests/bpf/Makefile.skel     |  2 +-
+ .../bpf/prog_tests/test_struct_ops_arena.c    | 40 ++++++++++++++
+ .../bpf/progs/struct_ops_arena_autobind.c     |  3 ++
+ .../bpf/progs/struct_ops_arena_light.c        | 18 +++++++
+ 7 files changed, 120 insertions(+), 5 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/progs/struct_ops_arena_light.c
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47741295801
---===============5792208403252454175==--
+base-commit: f7b94a6f83119a5f09b236234fc5be1ac9a63255
