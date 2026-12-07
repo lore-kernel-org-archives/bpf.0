@@ -1,107 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.153.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796681587;
-	b=RH4h1FLn+5zjWQd9O+1pQKwe6E0dfXfoOekUI41BwjcUy4qCSwYYWLwDhTzuSz4PiyoJ
-	 F2/AmupbumpGcsR7/9/OEZqf1m1sbB7PK2ixhnC4cEuYGDtI1gQUyZINivAOOBMw11qgf
-	 euaXWdREMA3pgikytjvgqAR+6GM0WPmpEvwXhCn039d6sZ4/Qm76JDtBAlvZFa0a7gkcH
-	 y7DDIBwlDPzpBWsVJExObY6hO2yAyXRaT9uqz/jK0WJorrG7el3GZUjCHQNpn09wi1xgm
-	 hE9Sy7JZVvph3y2GkbmLCtpHVDzxbM76kVDkBqErJNlkkB3GkXyFQeOiuFp3voLoEow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681587;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=t8wXqYYCDcHVTgXXS8Plac7x2NI4aMysNKLzrqLeI9I=;
-	b=xgA3MzOeEA3eH1Zn5nnL+Bk4rOZOi7RsgL7gjE7l3cMdvmFX9KKvWzt3zS9YUr8mbH9e
-	 txSqljKGWFNejokKQ2zK9Efrk21VAZgl7nz0v0YxqdE6fXQSvmU/pf70atsm1Awz+eoRx
-	 FDs27c42GL3sQ2Vzm2HbNAtshamu98n3lEdWY1C/4PHYIvAvyjJ2I6V4vl0im/nErTTiF
-	 63WMLa35BN4jieAjbVYNXKMdYENfkpXcByhBW08USeI98JRIxh40Xnq1YOUt2mD9nA/tK
-	 NtgLPk4ImK/zUXNPw7Fthk4iFsYDTm3slKxJ+2KyrgAhCkCRFgZ1UZdYfVBgCqvo0Ag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=GH47OoMo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796681751;
+	b=pu8tOp7BaMb0dCqpJKVexWIF5uR31aq12E9JfP0PCM+ngWR/ZaUH7N8ZAPN1m/z6GJxL
+	 jQZmUtOBBXOzKmaNnNiAewTU8YcTzRfdlFeigvj7y5Fk+mKSVYYOHDngI4Icodph7J9Qh
+	 +bxJHcEjr7VQavGoBmxdPw3a9kusuOQoV6iY5ZEYjoCl3FK0zQ2R+zMPzn2buxJcx0jKJ
+	 GxwI+QX0d/onQ0rLYOdzUsXr7DNXDDwMfIfctj+DB3XTcC1/HkxCYrZ5t0TGeZPP0EaHB
+	 oAxHFqogAOgzuWdCeM4a/MASPAKGJvP7n3sDYP27yCnSm9K4JHt81rMuZapHd9sFfZA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681751;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=C/v3PM+u1scMAttd32DyXtcGHdmyxdKcBzjdfVHynRA=;
+	b=n1q9Fx/f+9HZPTCLGXzpg/npMDKC29GiICVK9wGBAgIpekIhC8xiI+f2csl27pYi6+w+
+	 GoIwfbLmf4T27TZ2FukA79OH60SPsQJaJia1quD+oZHBb/26yI+q64ym1HU48DvLO6QE8
+	 9pZw+CcMNWLLeQSDWclbdD/doE5jm3asnDQ5XFUO0Hin9IxYqQsH9fJhb31jNzAeF/i27
+	 Hebk9hplsHMFIg2kbMCzLvp31Zt8c8qEw6BaOz+Sqv8oiIX1YSoFZqa3xxB4tcroGKYYU
+	 MxdcA4xnasoT48mnHl1RN7SlnVd9rRKCjEo4ZiC2OhH9a4YL4y5kReiLskjKL8udVeQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQIovFOi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB6C606A68B
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 22:13:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDB6C606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAAF4606A31D;
+	Mon,  7 Dec 2026 22:15:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=GH47OoMo
-Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JVucS4077568
-	for <bpf@vger.kernel.org>; Mon, 7 Dec 2026 14:13:06 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=t8wXqYYCDcH
-	VTgXXS8Plac7x2NI4aMysNKLzrqLeI9I=; b=GH47OoMoth+o9imKuBvRvo8LiDo
-	+s5iby9ddhilKzYbVLtBcpkrWmxSUgBUBnUJM5E5fRrR2mqkznxur0DyhrwixkEf
-	crwcD8a+cvpXHkWgMsfxcAvBzbLHRcUyLdCVks7v7ygiWuOOa7rTt2aPxlhVn3JO
-	QtdU1iTD4peBRwSaY5ZNijW8hlAe/yHnP619ggufAMltT2aM6Hn+McVqRchjsig+
-	glGq7eIbai8lLt8rl2PP4dUS5zDTnyZeSyBJ7BkxSfuAYHcaxpZnQHAg4kcoAfjZ
-	3lZXC+sco7mByzHkK5loRfDCVbLtq9D73CPLO7SdxLeeQ+uq2B31CZ2/F3Q==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jd44nhshp-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 14:13:05 -0800 (PST)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e28c8219d9so953554b3a.2
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 14:13:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796681585; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nW6ck8AoPocuwTrgyg0VDJWwppaHQf//ecShbXpGnBJ8fhzbvZX/VNJh0x0qCo+XeT
-         4GctWalR/LMKSmx9HbjPG6JTAUVRTEPrsqJvKh7KaRqCqUmljC1W/bZFm+wht+pLC18k
-         islWiX5o8ZrRJUEXi4hiwccqZod9f6TFS92sJ9lEd9gikbcfe5hWerLPaTJwxTuv2tr2
-         U1wzPVXJXN7rS+AzIOqedK/ZplqbdrMFuCFEz3UzWLT5hnSUzzjmXbYqQXSvQwRrS7oI
-         Utem9vxpdlKiaKkrsZeBhwoksZ6+yqBTsmrP9Oq+H1jXhSdiy0u9qY0daHREArboG/ej
-         RsAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version;
-        bh=t8wXqYYCDcHVTgXXS8Plac7x2NI4aMysNKLzrqLeI9I=;
-        fh=7Cmha+6+eDqgilKlQVfT9B7gJBrWZswlGfEZfutuurQ=;
-        b=LbuaahUtmqajHgK9K8LJvx0pQrmH4ihCX3s8xSeJxBwWBc/UPtO5Ns2gbkBCORRQAw
-         V1rRBSKrHCpZD6z7Qu5ZBGGXI8JvhoEpiJeW1VQxBnTkNMUPO1Q9SUlsMHfGB/XPbQ0d
-         WKF0MIK75ZBiaMSiZu6/yljLm6qtRkn/nw2zy7ulNnF9EKQ4ScU+JgjauRcjxyRxvGKT
-         6euSqXYfIfjCHgh5LID0C+t5krmvauTn+THfadZBzgtwO9oAA2Pr3MsO2Tit4S9bTRjF
-         cYclL65Gdgr5iMtn05pdnCVR5EJIkOR2oA+GdPhgJqhnfOC0twEkZ8UGPpLzFS/1AFRs
-         vOQQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681585; x=1797286385;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=t8wXqYYCDcHVTgXXS8Plac7x2NI4aMysNKLzrqLeI9I=;
-        b=q3SJ7b8zpxZegkBdOwwELQ//PpjWwayvqLLi7llyDFTIPSMUu07OQes2nRRU2n7DXD
-         nvrz/Z/virFGKagKCpmfrIuDcRXlOiMjO6K8PxwyIzZcgz7XM812nKCvCgVHoXyWhiVD
-         blIJ/KbdAVO6UB2eGuWN3HE9dUfx92sBWyzTmq5wN2Z6eCQU+tajdrGq39UaBESv2oQR
-         mGuqTvDYbyHScMZnJyfMwxR2h2s/2Gz+OtUYZu5NzQNRhTHbCaCALVJp/0H1AzFuhLBC
-         O9kGiqUVaFwo2qxUxXTsp9SMUjAmk3CW1TV+89yCLCVocfRIYsoGRUsxeHXDVRJMcucE
-         oMSg==
-X-Forwarded-Encrypted: i=1; AL+hErExYiZ26PTRR0F7xxdJz2saJ73N7NFemaxM0xP7yl5qaex9SxXYlKag/icW52V1ItLiFho=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/dQjZ4aFMZzDaO8CWIowGt6xbGB0AygsXAcwGb0eTjkL7u3z6C
-	vkkTaM83fnUNUtigJ0yWrWjW9dWjNZWX8YK5Yl3G1idk1/MamAVkebL3LPSVhP0Wfath0AJRUDy
-	B8GAT3fQqTViX+wm/6eYIXfsF9+Fp1VujtnlF63WIIHDfuwcJgUxOymtNjN/gAd/+HhiOnS+Jh5
-	gI0IswQlnvYe4Qf2rK5j/POhT5hvg=
-X-Gm-Gg: AZFdTZemHGvBQPyRwWPghqrBl0wV9u/qD01E5+mq11RjKik3YsodLao8RTZCWJlLUGD
-	RcsP+sWmJdIQOY44dYshLdOSbHj1LeU+C5CYcCxDXj0JU2waTSfqsC8h1wt3EiYrqhMc+BYDhUO
-	V10xFQBLLqqm2TkAhr+PAS3qtbCyET1L5B+WckNY/KUQ8bMaEFyyJwQkOzK7y0/NIXy+w0IZUBU
-	4trxI5tDjt3GovAE1nGz3otIMyVKqYf9oMr0ALXKfk2rgHVGJE=
-X-Received: by 2002:a05:6a00:448a:b0:874:705d:f659 with SMTP id d2e1a72fcca58-8de2dd004e9mr10755777b3a.39.1796681584947;
-        Mon, 07 Dec 2026 14:13:04 -0800 (PST)
-X-Received: by 2002:a05:6a00:448a:b0:874:705d:f659 with SMTP id
- d2e1a72fcca58-8de2dd004e9mr10755753b3a.39.1796681584453; Mon, 07 Dec 2026
- 14:13:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQIovFOi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED9F1F00936;
+	Mon,  7 Dec 2026 22:15:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796681751;
+	bh=C/v3PM+u1scMAttd32DyXtcGHdmyxdKcBzjdfVHynRA=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=YQIovFOibcmviOFG2wleZLU3AJp9UfcnrRs+0cOv85iul89ynGzS/g5TZK2VfLYnh
+	 KUVyDE8JvWDC6WKWhSn3t8GcdHVUzWYYVGipWwh6DDbUTVT1i8Mpd6EH+NLwA9md+p
+	 tKkpM1ytG+SMhMM0aArvsAAFpcGnWfEeT/L8eEEeKrnyuy8WzlUkk3JcBxTiRoyhkC
+	 VmxfvDTA9nRWYQKkOwGOpIhMHLGeZ+9DdlfypmHvQvVth959VmqjLztj/abo3GnX1d
+	 cZ9HFBBbERtdNmR59ac3pkf3kTSxABgA3SbF8vWOFqHR+ez+mSRR/ybEK7AMpdwVRs
+	 opZMHhEN9540A==
+Content-Type: multipart/mixed; boundary="===============0300524950092610611=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -111,59 +49,153 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124221758.3230929-1-toddfreed@meta.com> <20261124221758.3230929-6-toddfreed@meta.com>
- <sashiko-outbox-234240@kernel.org>
-In-Reply-To: <sashiko-outbox-234240@kernel.org>
-From: Todd Bert Freed <toddfreed@meta.com>
-Date: Mon, 7 Dec 2026 14:12:52 -0800
-X-Gm-Features: Aa3M54ry1x8atUJQlTXfNppHfh1QbIVh2pnKqaHczfdFn2hN8KIK7DzFuSBjK9w
-Message-ID: <CADh2yMwB8XMWA9eEPHC5azH715uYVrs755ZrM5t4=44r8sehNw@mail.gmail.com>
-Subject: Re: [PATCH net-next v3 05/12] net: add METADATA_PSP dst to carry a
- psp association on an skb
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rdma@vger.kernel.org, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Proofpoint-GUID: ZGZ1uVDay52JLi2WFgoNux_cbaANWwWZ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA3OCBTYWx0ZWRfX2/SQ4PbdBsqY
- 6aNB7BiWdcreBwB2ee//8DjJDfyYvybfPjRm6Ve4LH0sbwPWZUxYEHWivd277nOaJo9a0IWPhY0
- QMYampS6doggCIFYCpQI2MmsR4TMDLHFulc3bCXDYL2pjvDex8Lq1cXQJXJRlNXaXBZAawCqQSh
- IZs5q1Qly0nzPbyXvSTg4tlh7laPuk809SO/QE5G51UfENIgJ/1cJTIGU2dpHsjjSBDEPLcQHFO
- XgTU3YY9jWK4aKlSC7H3pHYv4zQdVK0M7THLhj6eheDNKB5JmZkGnLjHE/k1oiib9Y6/LZPqqmJ
- kvyPGyro8BIu8JGskzav1zDIz7UHRmL+A8EnB7C1fdKLMPKprXiqpNwztLnOD1oxpCKC2dOV22A
- ime2TgxjCqGJQfepx3pYfzpYRj5ico5pXOGe9eTVt8uFk+IXCP0bKbPnBxW4AMk3geyuTPUMiOE
- pUS4ew6YnKtzsF/fDLg==
-X-Proofpoint-ORIG-GUID: ZGZ1uVDay52JLi2WFgoNux_cbaANWwWZ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA3OCBTYWx0ZWRfX7tMRaFvSvywJ
- wNiKdvQXnKu+tPsI3lCXXd0pZXjlIfCTcbTIV9TtQDPVWC+hG6Vrh6ZWS4XsTXi7QwpN0y0tYSo
- o1OW3FjSwpLMJaxO4JhrPm0bKaQVkQE=
-X-Authority-Analysis: v=2.4 cv=WJzqzXsR c=1 sm=1 tr=0 ts=6b172f71 cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22
- a=vqANru5fHli3wIeMlGMA:9 a=QEXdDO2ut3YA:10 a=IoOABgeZipijB_acs4fv:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+Message-Id: <7d9d9c4cdaa2a43d5762908fb31f508a34ab91e4f5aa6e7c64a1989b240b05ae@mail.kernel.org>
+In-Reply-To: <20261207212227.1207691-3-priya13swarn@gmail.com>
+References: <20261207212227.1207691-3-priya13swarn@gmail.com>
+Subject: Re: [RFC PATCH bpf-next 2/4] bpf: Track 4-byte spills into the half of a slot closer to FP
+From: bot+bpf-ci@kernel.org
+To: priya13swarn@gmail.com,bpf@vger.kernel.org
+Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,shuah@kernel.org,linux-kselftest@vger.kernel.org,priya13swarn@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon,  7 Dec 2026 22:15:49 +0000 (UTC)
 
-> [Severity: Medium]
-> Can a packet carrying a METADATA_PSP dst bypass sk_validate_xmit_skb() if
-> it is requeued onto q->gso_skb after initial validation?
->
-> If psp_dev_unregister() runs while the skb is parked in q->gso_skb (or
-> skb->sk gains its own encryption offload), the subsequent
-> sch_direct_xmit() call skips validate_xmit_skb_list() and hands the skb
-> directly to ndo_start_xmit(), where the driver (such as
-> mlx5e_psp_set_state()) retrieves pas via psp_skb_get_assoc_rcu() and reads
-> a destroyed hardware encryption key ID from pas->drv_data.
+--===============0300524950092610611==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-I agree that this looks possible. It isn't specific to socket-less PSP though.
-The packets of PSP and kTLS sockets take this path, too. This series doesn't
-try to address it.
+> bpf: Track 4-byte spills into the half of a slot closer to FP
 
-Also, I was unable to reproduce this on mlx5 (what I am testing with), and I
-think it's impossible there. mlx5 unregisters the PSP device in
-mlx5e_nic_disable(), after mlx5e_close_locked() has stopped TX queues, and
-dev_deactivate(true) resets the qdisc and purges q->gso_skb.
+TL;DR:
+- Turning the slot into an 8-byte spill may break get_max_map_key(), so array
+  map lookups without NULL check could be rejected
+- Narrow-fill zero detection and the other half's equation are also lost,
+  possibly rejecting previously loading programs
 
-I have not tried to repro with other drivers.
+> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+> --- a/kernel/bpf/verifier.c
+> +++ b/kernel/bpf/verifier.c
 
--Todd
+[ ... ]
+
+> +static bool stack_write_high_half32(struct bpf_verifier_env *env,
+> +				    struct bpf_func_state *state, int off, int spi,
+> +				    struct bpf_reg_state *reg, struct bpf_insn *insn)
+> +{
+
+[ ... ]
+
+> +	scalar_of(tmp_reg)->from_unproven = (reg && scalar_of(reg)->from_unproven) ||
+> +					    scalar_of(&ss->spilled_ptr)->from_unproven;
+> +	save_register_state(env, state, spi, tmp_reg, BPF_REG_SIZE);
+> +	bpf_equations_forget_xreg(env, env->cur_state,
+> +				  bpf_xreg(state->frameno, bpf_spi_to_xreg(spi)));
+> +	return true;
+> +}
+
+Can this turn the slot into an 8-byte spill and break get_max_map_key()?
+Programs that used to load without a NULL check on an array map lookup
+look like they would now be rejected.
+
+Before this patch, a 4-byte scalar store into the half closer to FP of a
+slot whose other half holds a 4 or 8-byte scalar spill went to the final
+else branch of check_stack_write_fixed_off().  That branch kept the farther
+half as a 4-byte spill and marked the written bytes STACK_MISC, or
+STACK_ZERO when the stored value is 0.
+
+Now the slot becomes [STACK_SPILL x 8] with a combined value, while
+get_max_map_key() depends on the old layout:
+
+    for (i = off; i >= 0 && stype[i] == STACK_ZERO; i--)
+            zero_size++;
+    ...
+    for (i = off; i >= 0 && stype[i] == STACK_SPILL; i--)
+            spill_size++;
+    if (spill_size != key_size)
+            return -EOPNOTSUPP;
+
+Case (a), zero key in the half closer to FP:
+
+    call bpf_get_prandom_u32
+    *(u32 *)(r10 - 8) = r0      ; 4-byte spill, half farther from FP
+    r1 = 0
+    *(u32 *)(r10 - 4) = r1      ; was STACK_ZERO, now part of an 8-byte spill
+    r2 = r10
+    r2 += -4
+    r1 = map_array ll           ; BPF_MAP_TYPE_ARRAY
+    call bpf_map_lookup_elem
+    r0 = *(u32 *)(r0 + 0)       ; no NULL check
+
+Before, zero_size == 4, so *value = 0 and PTR_MAYBE_NULL was cleared in
+check_helper_call().  After, there is no STACK_ZERO.  The spill path finds
+spill_size == 4, but reg_umax() of the combined value is
+(0 << 32 | U32_MAX), which is >= max_entries.  The result stays
+map_value_or_null and the load fails with "invalid mem access
+'map_value_or_null'".
+
+Case (b), key spilled into the half farther from FP, then another u32
+stored next to it:
+
+    r1 = 0
+    *(u32 *)(r10 - 8) = r1      ; key
+    r1 = 1
+    *(u32 *)(r10 - 4) = r1      ; other u32 in the same slot
+    r2 = r10
+    r2 += -8
+    ... bpf_map_lookup_elem, dereference without NULL check
+
+Before, spill_size == 4 == key_size and reg_umax == 0, so the NULL check
+was elided.  After, spill_size == 8 != key_size, so get_max_map_key()
+returns -EOPNOTSUPP and the program is rejected.
+
+Narrow loads lose the known zero in the same way.  With case (a),
+r3 = *(u8 *)(r10 - 1) used to give 0 through zero_cnt in
+check_stack_read_fixed_off().  It is now unknown unless the whole 64-bit
+value is 0.
+
+The commit message says compilers put two 32-bit variables in one slot,
+which is exactly the layout of these programs.  It lists only two changed
+selftest expectations, and the later commits in the series (d3bfc5dd42c1,
+0d87f798c1e3) do not touch get_max_map_key() or STACK_ZERO handling.
+
+Should get_max_map_key() and the narrow-fill zero detection handle a 4-byte
+half of an 8-byte scalar spill, or should this path be skipped when the
+written bytes would have become STACK_ZERO or are next to a 4-byte key
+spill?
+
+Separately, the bpf_equations_forget_xreg() call also drops the equation of
+the spill in the half farther from FP.  Before this patch the else branch
+kept the 4-byte spill and made no equation call, so the slot kept the
+equation from bpf_equations_spill().  A later 4-byte fill went through
+bpf_equations_fill() and bpf_equations_after_insn(), where assign_sym() ->
+bpf_xreg_expr() returned that sym and expr_low_bits()/take_expr_if_fits()
+took its refined bounds.
+
+This program, a variant of write_next_to_spill in verifier_equations.c with
+the check on r6 instead of a fill, loaded before and looks like it is
+rejected now:
+
+    call bpf_ktime_get_ns
+    r6 = r0
+    *(u32 *)(r10 - 128) = r6    ; slot = sym(r6)
+    *(u32 *)(r10 - 124) = 1     ; now: slot equation forgotten
+    if r6 > 7 goto 9f           ; refines sym(r6) only
+    r7 = *(u32 *)(r10 - 128)    ; before: [0, 7]; after: [0, U32_MAX]
+    r1 = r10
+    r1 += -8
+    r1 += r7
+    *(u8 *)(r1 + 0) = 0
+
+The forget is needed for soundness, because an 8-byte fill would otherwise
+claim slot == r6.  Is the loss of the existing equation of the other half
+intended?  The commit message says the other case is left alone because
+"its equation would have to be forgotten", but does not say that this case
+also loses the equation of the half farther from FP, and no later commit in
+the series restores it.
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47925814636
+--===============0300524950092610611==--
