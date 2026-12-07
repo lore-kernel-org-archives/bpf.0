@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681235;
-	b=LdO/dvliUgP9oVE8/El9K7vO7P/QER76f/M7vQJdZ4ZPtz3TPy5mEzqZ0mk/ZBUbOxGU
-	 EQ8ddf4o6UboUowxJ2j3PrvCjSyGVULlyFGeaI6nnd27ow0Zbr0s3ofTF8/P2RCn/129o
-	 GNfHrcGfKZWRltoBX7S5Ys9JOdfR+TMeuSTh7WfY//l0VYP7t/mf4yowhp1+H0zt0ZFhU
-	 GCAJnqOf7o4AjFKexX/+LVnD301z82vDCKfFwI1U7ygmEju6GWCDQI07cEgW4mBiCd5P7
-	 PD+8jaZqC8t0x69XulRj+X/jOEwKwITcHroS9PKV5ze/d0JUYH5sA3AP434n8QOiHxA==
+	t=1796681460;
+	b=C9JPhazNuYBOJjzJdmOVnx6/GNuML4T/J8QFl95+XwpkT7PItVEWj+rbxuz6VktYgXAw
+	 Ns7rW4qzKy56ZaXO1S8ALrtnv8oeu1+farfit+du88EoLcDXNRSK/24hmcmUrHXo53I96
+	 BeQN0u9sS47svD3R5tZfZZMcuWYUNW3IPcfkogB38U+EW0H/e7Z5pmgn4KGcP0f5l1aiw
+	 GVWnhxbQg1ZcUNUBMEAnptG5voh5Yu2Njoy2MZ0DCiCdcbQ+dBvxAcdOGrTtQp0J8O4GU
+	 ZsHFZQ8jAi8zbGFVV1TZBsAeNsgzhzeYFvrU2Abso4ioOtJ/8RLKqYVZBsoFAIdERIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681235;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681460;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=R9Do0iq0HNUl1AFNX/ImaR/MN9ZwzGE6XBIbGBi0UZE=;
-	b=SguhvTLlnpvwC1xf7rBG473Cfe8doi1A8fNxi37aUvVDVJ3Lf5V9hXKtLYMBXuIFVLWt
-	 v6nBxP2jiOFgq2KjelMZO23sPj2P+gMBzYkyT1+/wmcfZv6LWebAaSU+dcyQ2/QF9rBqe
-	 kfoI3EBRX8Mq23PanNvbj4ZQGWbgG12dNNPeRk5Jc6LKo53XQdWQnvBVmBbi/jI6kAblu
-	 jjF28bIflTBge0PlSVnqepCptyfXO7fTBCQjNLxRey6pgW24Kwm7lO+Cyt7BsXd5rlnrq
-	 Ui9/FhFyrT/OE66Z1vul/IEOPez1az8oOz/vgdqkoSzTczy2ex1tEKJ7gU46uSD6IhA==
+	bh=0gajAVGb6DhPL3gKca110NeJiGZOtj/G9odct1/IN54=;
+	b=cbSJR7srXJDwgvt7D7U9ohLH4uL6y/yDkZ2YwSVp55MuqTRTAdUUPuusgdy8WcNS46RZ
+	 j8JPP5sr/6CDcTqlC4VdZqRVDriH9vuPHJUL6NUC0x94qLK7Zg6IGgkgVXsLf87+9mVZG
+	 JbYJFUlsJaXpmP6PTOMAY8Z6/Utrqo+D+q7x85gx2gmBb8MBsS9DFGMpnlspqzqKvtARF
+	 teW6ZWv3MGcbE5rYW3Vb13qhncF/+XPcp2JkslmeYbHEl/vdEFTkhFpwSUV0awmC0vx3T
+	 HpcUG02uusFkbNspw6NClMfPiTj5z6UyJMvCQo1ez//S6FcPU3EuIcxtMz9nEWGTJJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0q0NOOw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsH7Gle0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF325606A32F
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 22:07:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50881606A32D;
+	Mon,  7 Dec 2026 22:11:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0q0NOOw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58C311F00936;
-	Mon,  7 Dec 2026 22:07:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsH7Gle0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAEF81F00936;
+	Mon,  7 Dec 2026 22:10:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796681235;
-	bh=R9Do0iq0HNUl1AFNX/ImaR/MN9ZwzGE6XBIbGBi0UZE=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=I0q0NOOwzHz+Qe179uRteQS7uNTfAPSBI36mcNW+Y0qWtGKnMxy/U1FWEfWMeaDsI
-	 165FJ8gXiDnAj6gliczzxayA5OuV+4ktVM8qiu7BBVuPA7zfUOPdpbvMkAWjqvo8K0
-	 bPCyVg2u4mxLJyQ563F/9FtxWPmgRj/wLyncDRQtpGjNFXOjNOr82c9T8uOqHPmERJ
-	 AkS00P0cR2HWImxlxBBdBZEr0bS+QdQU4NkUGqTsplZZrNU2oGaspKyn75sMbxwyW/
-	 DZiGmwqpu8V8LdVRl4UEKCZeuXdLqK5fddVtrIcbcwNaBvhBzSfd/WST6XWG+7/lNx
-	 CHgJt7Y4CNAGw==
-Message-ID: <sashiko-outbox-255240@kernel.org>
+	s=k20260515; t=1796681459;
+	bh=0gajAVGb6DhPL3gKca110NeJiGZOtj/G9odct1/IN54=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HsH7Gle0L3ZAaJNx1653CWesxGDrAwea8Y0lAiQ42gSlcKGXsQPb28JspoIzngGva
+	 1EL/66JdfhU2x9dnIfP97u2zdpRaaJbmeRdDBmVDD8MCa1aw6YvprgcOeV/lthQ9Y1
+	 tGGQHiE4NI07M5uF7zIB/kq0Czo3S7CBLKxpRX9/8TDZ8s5wNP4EWKnbPosVgIOKN3
+	 72dxhDCFxFzaFKd5C4xA7jSB0T1JekjEMSKj/VA7t4UGDLLZTEcDw81IDtntY/C/h5
+	 afxVTb9cpg/325x4FQS2uRrp34IoMgSgsgfZjIE8FMmTolPwwJS+J9FxIkV0PGK7UW
+	 Tk2nn/bUjtZwg==
+Message-ID: <sashiko-outbox-255249@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH bpf-next 2/4] bpf: Track 4-byte spills into the half
- of a slot closer to FP
+Subject: Re: [PATCH bpf-next 03/12] net: bpf_nic: Add the netdev and the
+ data path
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Swarn Priya" <priya13swarn@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261207212227.1207691-3-priya13swarn@gmail.com>
-References: <20261207212227.1207691-1-priya13swarn@gmail.com>
- <20261207212227.1207691-3-priya13swarn@gmail.com>
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261207205900.4033348-4-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <20261207205900.4033348-4-alexei.starovoitov@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:07:14 +0000
+Date: Mon, 07 Dec 2026 22:10:59 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,167 +61,186 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] bpf: stack_write_high_half32() breaks zero tracking for
-  narrow stack reads
-- [Medium] bpf: stack_write_high_half32() destroys low-half spill
-  equation refinement
-- [Medium] bpf: stack_write_high_half32() breaks get_max_map_key()
-  NULL-check elision
-- [Medium] bpf: stack_write_high_half32() breaks loop widening, joins,
-  and pruning
-- [Medium] bpf: high-half scalar tracking causes helper writes to scrub
-  low-half spills
-- [Medium] bpf: stack_write_high_half32() breaks STACK_ZERO and 4-byte
-  spill tracking
+- [Medium] net: bpf_nic: bpf_nic_rx() defers pinning tail pages of
+  multi-page frames
+- [Medium] net: bpf_nic: bpf_nic_configure() omits nic->failed check
+  before op call
+- [Low] net: bpf_nic: bpf_nic_rx_busy() bypasses per-poll page cap on
+  busy pages
+- [Low] net: bpf_nic: bpf_nic_tx_complete() wakes stopped txq when
+  frames is 0
+- [Low] net: bpf_nic: race between bpf_nic_set_link() and
+  bpf_nic_result()
 --
 
-commit 0a2740386a93f1d2bfb4fac6c76d0919f9874304
-Author: Swarn Priya <priya13swarn@gmail.com>
+commit fcd145e6adf0bf6df858bbf25b21ffa8a564633e
+Author: Alexei Starovoitov <ast@kernel.org>
 
-bpf: Track 4-byte spills into the half of a slot closer to FP
+net: bpf_nic: Add the netdev and the data path
 
-This commit tracks 4-byte scalar stores into the upper half of an 8-byte
-stack slot on little-endian systems when the lower half already holds a
-4- or 8-byte scalar spill, combining both halves into an 8-byte scalar
-spill and forgetting the slot's equation.
+This commit adds the netdev lifecycle, NAPI polling, and TX/RX data path
+for bpf_nic, along with the kfuncs used by BPF NIC drivers to pass frames
+and link state between the driver and the kernel.
 
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> index 28b90c9af60f9..369d92590cefe 100644
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
-> @@ -4014,6 +4014,63 @@ static void scalar_from_halves32(struct scalar *s,=
- struct tnum lo, u32 lo_min,
-
+> diff --git a/drivers/net/bpf_nic/netdev.c b/drivers/net/bpf_nic/netdev.c
+> new file mode 100644
+> index 0000000000000..c40888d3e05f6
+> --- /dev/null
+> +++ b/drivers/net/bpf_nic/netdev.c
+> @@ -0,0 +1,352 @@
 [ ... ]
-
-> +static bool stack_write_high_half32(struct bpf_verifier_env *env,
-> +				    struct bpf_func_state *state, int off, int spi,
-> +				    struct bpf_reg_state *reg, struct bpf_insn *insn)
+> +static int bpf_nic_configure(struct bpf_nic *nic, const u8 *addr, u32 mt=
+u)
 > +{
-
+> +	struct bpf_nic_config *cfg =3D &nic->config;
+> +	struct net_device *dev =3D nic->dev;
+> +	struct netdev_hw_addr *ha;
+> +
+> +	if (!nic->opened)
+> +		return 0;
 [ ... ]
-
-> +	scalar_from_halves32(scalar_of(tmp_reg), lo, lo_min, lo_max, hi, hi_min=
-, hi_max);
-> +	scalar_of(tmp_reg)->from_unproven =3D (reg && scalar_of(reg)->from_unpr=
-oven) ||
-> +					    scalar_of(&ss->spilled_ptr)->from_unproven;
-> +	save_register_state(env, state, spi, tmp_reg, BPF_REG_SIZE);
-
-[Severity: Medium]
-Does promoting a 4-byte zero store at r10 - 4 to an 8-byte STACK_SPILL
-regress constant-zero tracking for narrower stack reads?
-
-Before this patch, storing 0 to r10 - 4 next to a non-zero or unknown
-scalar spill at r10 - 8 left slot_type[0..3] as STACK_ZERO, so 1-byte,
-2-byte, and variable-offset reads from [r10 - 4 .. r10 - 1] yielded
-constant 0.  Now save_register_state() marks all 8 bytes as STACK_SPILL
-with a non-zero or unknown 64-bit spilled_ptr.
-
-Because check_stack_read_fixed_off() only extracts the high half for
-4-byte reads, and both check_stack_read_fixed_off() and
-mark_reg_stack_read() test for a full 64-bit zero on spilled_ptr, those
-reads now return an unknown scalar and previously accepted programs can
-be rejected.
-
-[Severity: Medium]
-Can promoting the slot to an 8-byte STACK_SPILL break get_max_map_key()
-NULL-check elision for 4-byte array map keys?
-
-When a bounded 4-byte key at r10 - 8 shares a slot with another 4-byte
-store at r10 - 4, save_register_state() sets all 8 bytes to STACK_SPILL.
-get_max_map_key() then sees spill_size =3D=3D 8 instead of key_size (4) and
-returns -EOPNOTSUPP.
-
-Similarly, if a 4-byte zero key is stored at r10 - 4 next to a large or
-unknown scalar at r10 - 8, slot_type[0..3] is no longer STACK_ZERO, so
-get_max_map_key() checks 64-bit reg_umax(&ss->spilled_ptr) >=3D max_entries
-and fails.  Previously accepted programs that omit a NULL check after
-bpf_map_lookup_elem() on an array map will now be rejected.
-
-[Severity: Medium]
-Will packing two independent 32-bit locals into one 64-bit spilled_ptr
-regress loop widening, state joins, and dead high-half pruning?
-
-If a loop keeps a bounded index at r10 - 8 and increments a counter at
-r10 - 4, bits 32..63 of spilled_ptr grow past U32_MAX.  At the loop
-header join, join_range() -> scalar_widen() widens max to S64_MAX,
-resets r32 to CNUM32_UNBOUNDED, and widens var_off, wiping the bounds on
-the unmodified low-half variable and rejecting loops that cannot be
-peeled.
-
-If only one branch writes *(u32 *)(r10 - 4), join_slot() fails memcmp()
-between the 4-byte and 8-byte slot_type arrays and scrubs the slot in
-Pass 0, while compare_slots() returns CMP_ALL in Pass 1 and forces state
-splitting.
-
-Also, when r10 - 4 is dead and r10 - 8 is live, __clean_func_state()
-poisons slot_type[0..3] to STACK_POISON without clearing bits 32..63 of
-spilled_ptr, so stacksafe() compares all 64 bits in regsafe() and fails
-to prune states differing only in the dead high half.
-
-[Severity: Medium]
-Does marking slot_type[0..3] as STACK_SPILL cause writable helper or
-subprog accesses to r10 - 4 to scrub an unrelated scalar spill at
-r10 - 8?
-
-Suppose a program stores a bounded scalar at r10 - 8, initializes
-r10 - 4 with a 4-byte scalar store, and then passes r10 - 4 as a 4-byte
-writable buffer to a global subprog or non-const kfunc.
-check_stack_range_initialized() with clobber =3D true now sees
-*stype =3D=3D STACK_SPILL on slot_type[0..3], marks ss->spilled_ptr unknown,
-and scrubs all 8 bytes of slot_type.
-
-Before this patch, slot_type[0..3] stayed STACK_ZERO or STACK_MISC, so
-slot_type[4..7] and ss->spilled_ptr were preserved.  Reloading
-*(u32 *)(r10 - 8) now yields an unbounded scalar and rejects previously
-accepted programs.
-
-[Severity: Medium]
-Even with commit "bpf: Keep the high 32 bits of a spill whose other half
-is dead", does replacing STACK_ZERO and 4-byte spills with an 8-byte
-STACK_SPILL still regress across checkpoints?
-
-After a checkpoint where the low half at r10 - 8 is dead,
-bpf_scalar_forget_low32() turns spilled_ptr into [0, U32_MAX] while
-keeping all 8 bytes marked STACK_SPILL.  For a 4-byte zero stored at
-r10 - 4, 1-byte and 2-byte fixed-offset reads in
-check_stack_read_fixed_off(), variable-offset reads in
-mark_reg_stack_read(), and 4-byte zero array keys in get_max_map_key()
-all lose constant-zero tracking because slot_type[0..3] is no longer
-STACK_ZERO and spilled_ptr is non-zero.
-
-Likewise, a bounded 4-byte array key at r10 - 8 still fails
-get_max_map_key() because spill_size is now 8 rather than 4, causing
-previously accepted programs to be rejected.
-
-> +	bpf_equations_forget_xreg(env, env->cur_state,
-> +				  bpf_xreg(state->frameno, bpf_spi_to_xreg(spi)));
-> +	return true;
+> +	nic->deadline =3D jiffies + BPF_NIC_OP_TIMEOUT;
+> +	return bpf_nic_result(nic, "configure", nic->ops->configure(nic, cfg));
 > +}
 
 [Severity: Medium]
-Does calling bpf_equations_forget_xreg() unconditionally here break
-bounds propagation for a register spilled into the low half?
+Should bpf_nic_configure() check READ_ONCE(nic->failed) before calling
+nic->ops->configure()?
 
-Consider a sequence that spills a live register to the low half, writes
-the sibling upper half, and then bounds-checks the register before
-reloading:
+In bpf_nic_open(), NAPIs are enabled and scheduled before
+bpf_nic_configure() runs.  If ops->poll() or ops->irq_enable() fails
+immediately and sets nic->failed, bpf_nic_configure() still invokes
+ops->configure(); if it returns 0, bpf_nic_open() skips bpf_nic_close(),
+wakes the TX queues, and returns 0 on a failed device.
 
-  *(u32 *)(r10 - 128) =3D r6
-  *(u32 *)(r10 - 124) =3D 1
-  if r6 > 7 goto out
-  r7 =3D *(u32 *)(r10 - 128)
+Similarly, after bpf_nic_halt() sets nic->failed before taking
+netdev_lock(), concurrent ndo_set_rx_mode_async or ndo_change_mtu
+callbacks still see nic->opened and can stall in ops->configure() for up
+to BPF_NIC_OP_TIMEOUT under netdev_lock() and RTNL.  Returning -EIO when
+READ_ONCE(nic->failed) is set matches the other non-teardown ops.
 
-Before this patch, the store to r10 - 124 took the else branch in
-check_stack_write_fixed_off(), preserved the 4-byte low spill, and kept
-the equation created by bpf_equations_spill(), so bpf_equations_jump()
-refined ss->spilled_ptr to [0, 7].  Deleting the slot equation here
-causes r7 to reload as [0, U32_MAX] and rejects previously accepted
-programs.
+[ ... ]
+
+> +__bpf_kfunc void bpf_nic_set_link(struct bpf_nic *nic, bool up, u32 spee=
+d)
+> +{
+> +	nic->speed =3D speed <=3D SPEED_1600000 ? speed : 0;
+> +	if (up && !READ_ONCE(nic->failed) && nic->opened)
+> +		netif_carrier_on(nic->dev);
+> +	else
+> +		netif_carrier_off(nic->dev);
+> +}
+
+[Severity: Low]
+Can bpf_nic_set_link() leave the carrier asserted after bpf_nic_result()
+marks the device failed?
+
+bpf_nic_set_link() runs under netdev_lock(), while bpf_nic_result() runs
+locklessly from bpf_nic_xmit(), bpf_nic_napi_poll(), and
+bpf_nic_tx_timeout():
+
+CPU0                                CPU1
+bpf_nic_set_link()                  bpf_nic_result()
+  !READ_ONCE(nic->failed) =3D=3D true
+                                      WRITE_ONCE(nic->failed, true)
+                                      netif_carrier_off(nic->dev)
+  netif_carrier_on(nic->dev)  <-- carrier left on while failed
+
+This leaves netif_carrier_ok() true while nic->failed drops TX frames and
+skips NAPI polling until the restart work runs bpf_nic_halt().
+Re-checking READ_ONCE(nic->failed) after netif_carrier_on() and calling
+netif_carrier_off() if set would close the window.
+
+[ ... ]
+
+> diff --git a/drivers/net/bpf_nic/txrx.c b/drivers/net/bpf_nic/txrx.c
+> new file mode 100644
+> index 0000000000000..da9ea08f10596
+> --- /dev/null
+> +++ b/drivers/net/bpf_nic/txrx.c
+> @@ -0,0 +1,483 @@
+[ ... ]
+> +	frames =3D min(q->tx_done, q->tx_head - q->tx_tail);
+> +	for (i =3D 0; i < frames; i++) {
+> +		skb =3D q->tx_skbs[q->tx_tail++ % BPF_NIC_TX_FRAMES];
+> +		bytes +=3D skb->len;
+> +		dev_dstats_tx_add(dev, skb->len);
+> +		napi_consume_skb(skb, budget);
+> +	}
+> +	q->tx_bytes -=3D bytes;
+> +	netdev_tx_completed_queue(txq, frames, bytes);
+> +	if (netif_tx_queue_stopped(txq) && !bpf_nic_tx_full(q))
+> +		netif_tx_wake_queue(txq);
+
+[Severity: Low]
+Can bpf_nic_tx_complete() wake a stopped TX queue prematurely when frames
+is 0?
+
+On a driver restart, bpf_nic_close() stops all TX queues via
+netif_tx_disable() and purges in-flight skbs, and bpf_nic_open() then
+schedules NAPI before bpf_nic_configure() completes.  If ops->poll()
+reports spurious completions via bpf_nic_tx_done() while no frames are in
+flight, frames evaluates to 0, but netif_tx_wake_queue() still wakes the
+queue and lets bpf_nic_xmit() race with bpf_nic_configure().  Returning
+early when !frames would avoid waking queues when nothing was completed.
+
+[ ... ]
+
+> +	if ((flags & BPF_NIC_RX_LEND) &&
+> +	    min(len, PAGE_SIZE - offset) > BPF_NIC_RX_HEAD)
+> +		f->page =3D bpf_nic_rx_page(q, f);
+> +	if (f->page) {
+> +		get_page(f->page);	/* the buffer is busy from now on */
+> +		net_prefetch(page_address(f->page) + offset);
+> +		return;
+> +	}
+
+[Severity: Medium]
+Does bpf_nic_rx() leave trailing pages of a multi-page lent frame unpinned
+until ops->poll() returns?
+
+Only the first page is pinned here with get_page(f->page); subsequent
+pages of a jumbo frame or a frame straddling a page boundary are not
+pinned until bpf_nic_rx_frags() runs after ops->poll() returns.  During
+the rest of that poll(), those trailing pages still have
+page_ref_count(page) =3D=3D 2, so bpf_nic_rx_busy() returns false for them.
+
+A driver checking RX buffers at page granularity can therefore repost or
+overwrite a trailing page for DMA before bpf_nic_rx_frags() delivers it to
+the stack, silently corrupting the packet payload.
+
+[ ... ]
+
+> +__bpf_kfunc bool bpf_nic_rx_busy(struct bpf_nic_poll *poll, void *buf__a=
+rena,
+> +				 u32 size)
+> +{
+> +	void *mem =3D PTR_ALIGN_DOWN(buf__arena, PAGE_SIZE);
+> +	struct bpf_nic_queue *q =3D poll->q;
+> +	struct page *page;
+> +
+> +	for (; mem < buf__arena + size; mem +=3D PAGE_SIZE, q->rx_pages--) {
+> +		page =3D bpf_nic_dma_page(q->nic, mem);
+> +		/* The arena has one reference, and the mapping has one */
+> +		if (!q->rx_pages || !page || page_ref_count(page) !=3D 2)
+> +			return true;
+> +	}
+> +	return false;
+> +}
+
+[Severity: Low]
+Does this loop bypass the 1024-page per-poll cap in bpf_nic_rx_busy() on
+busy or unmapped pages?
+
+Because q->rx_pages-- runs in the loop increment, every early return true
+for a busy or unmapped page leaves q->rx_pages unchanged, letting a buggy
+driver spin on repeated XArray lookups in NAPI context.  Even after
+q->rx_pages reaches 0, bpf_nic_dma_page() still runs once on every
+subsequent call before !q->rx_pages is checked.  Checking and decrementing
+q->rx_pages before calling bpf_nic_dma_page() would enforce the cap.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207212227.1207=
-691-1-priya13swarn@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207205900.4033=
+348-1-alexei.starovoitov@gmail.com?part=3D3
