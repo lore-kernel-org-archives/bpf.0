@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612704;
-	b=iAvjM6qujUNlQrQWlZmZkEidKDMRaElOggIR9ow/DEcD0QuU4ktZGwc61sB0bFuQl6Ys
-	 /zX+oFbaWb7KcjWoG5LIzh2pwWx9ftZ5stFidoN0kNgEn+Pp5q7LD4lOaj9W98cJAzO1I
-	 eRhcWBfD9XJkj2BluLwaz606SG4BST7AHt0cqF9y9rXqnDlq656fRHw7fPmNxgk1e9dq7
-	 8Uv8KJ54y9q58+8AcyEDaJiqK0dFJ+M4XCmv5+iPQPi40oko05JDW1QkxysFAAfKbvPkc
-	 1Wk3BoNkSIc0dmtZtZfO8gLedDkdPR+RLcDpvhLqL3axTmGsGml6IEEVUE+Fy0bCNdw==
+	t=1796612710;
+	b=t/DqcANtYa1pCLHxdLaXy53zcRDbZJrU1V85gXG1mB3GPtOYi+Yghh2/pyEbZ5ZhvmoA
+	 hlRzk71vrJyHIxl5Pwi8Dls3gJ28QJEGozcsLci1ESfBQ/0oESnk2Z1tm3Os+ZL38FyrL
+	 0TeVwKJyUr0o3tKvdXyS4nXv7zmNws7QnfW9IvTWqEOcRQzTocHoJpEcO9OqcXUKg8lgO
+	 O/9gyOiz9KFstLXi9LoRg0RGnnPWCuBPQm3MAXgwmvKqZtOUCU9e92CFi1N8pUq/G7wWz
+	 xrI45oRsPmFaxLmTK0zWl/IARUWwOmRNTns+aCY22RKP4qvWVPRZuip+TX5JyLC5mEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612710;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=23iQXycbGofGNrcK/EXUG75ILJkLRqHUR/JXyqlHwzs=;
-	b=vNvA/I7MuelP9GOpjfk1RCCNX9TK51iV2E1VBHSEGGgO605lZCPZNkeV0FwmzNfKYVRa
-	 JqQ9iaxn5Kq2Rz+rjPbfiHOZ0DFvcaKumdYibq6L/bgr4seVtUA8lQLnXbQddS8Ye2DbC
-	 DMuvQcsjWEuY8Utpe+nfTh9Sev8nCQc4dhIjyXS36U6WRzRVns/az+PDYICgwovOQQj+b
-	 fJyIyiTRHbfdRuOQx2bND5mXE5LbspwOeK73ddADXh16HKFWnDcDc5iYvWPdOHdZviFOl
-	 S/BNNnbeH/CIXn9JMfXnEFSF4eU+zmidxz+JXvnboq5CPA9sIzkGhBw2jpQPAa8Pl7A==
+	bh=K/i4PmipvoBrLbJ6c46sXmdQYtxIDTJgXRbG/9lwe/4=;
+	b=fBpfCd6HNfv3ZDvqnkI4DdoYvA933PtxKqQ0KizBkKDvTkmeCWxu1eoNS+RV0BddzWku
+	 qQQL7jt+3dHCLkx5cKzrWdCTQkhKtg280kJbEaMwnraO46kY18kQCSWlXhpweq8AYYoiU
+	 afD7RlMDBqk8NARYQtW3naO5z3ye9j8RsIH3ILJIG9BIyue6u9YHJCBhY+p8fPBAie0wb
+	 ZpcCLJTiSbULz8xgUQUBTgxQcqA+v86l62Fe2fGcBAcqDfWYAU9WQLabf8gSsGmV5N0QL
+	 CRVVRh9IiI8R/93uKiv76gLWp3Webp85q9E6lr9Mj/vXHacwkM3nGjwZgWSrBvQHttA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C3y5UqBb;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LC1s2buH;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25829606A321
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 03:05:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25829606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B37E9606A31F
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 03:05:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B37E9606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C3y5UqBb
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f02f04a426so22087985ad.1
-        for <bpf@vger.kernel.org>; Sun, 06 Dec 2026 19:05:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LC1s2buH
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8dff56e9033so551686b3a.0
+        for <bpf@vger.kernel.org>; Sun, 06 Dec 2026 19:05:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796612703; x=1797217503; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796612709; x=1797217509; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=23iQXycbGofGNrcK/EXUG75ILJkLRqHUR/JXyqlHwzs=;
-        b=C3y5UqBbYAQfw7JDb0GeOvL2h4buk7tQAsSRiKfFLlPryCgw6Tdi2TP6rrIcBRVf4H
-         LQ4Rle1MwgLAM6vi73UnPg11Fl3x+l4H2Ub4kK3CFPk5BdSVpFHSD2VW0K2rNMxybI14
-         AixKEkzgvtZf6tt0kXoExR6zG+tCSmYJU4vAOjNqII78IYhVJ5Y2uaOSa2XxHxo/i2FO
-         DgQoLBwvfrTyvAAlAIwkWEiC0K02Tq6vLcOr/28nHn26FvEVSFJspz96MNfAdU0F27A5
-         4bX3w3BL5/7x30mXRBjgN+JvJvaxIzLc38lCCjndAQawE2x9jo+HEnEW1sNrdmdn/mlI
-         AEYw==
+        bh=K/i4PmipvoBrLbJ6c46sXmdQYtxIDTJgXRbG/9lwe/4=;
+        b=LC1s2buHJboy9xy00MA4l6or7m+1B2TzD9zni0eIb9NpFcQ2EKZ3BAy3Q9dDyCueB+
+         /8vYGRVAfyC74H2tcfYmQqqjdVyBsM5BXUoZkez5b2DJtTdfild0vkL0BuxsoK7BXVXT
+         sX8udcc7v0VNJH96UlTy4vC4WDc7A90EWvTC3m+CyuBsclSU5mtSuP4uk9/+knc7RFnh
+         u4r6Fg0gx0svbD15n//B0jsCg+4k/QR6dtxqJjwhIHDgvgAmzMc1OBaAf+/xJK1lvegv
+         es4EZAIhdZ/GC+8vWaIhjiRsYKhqSOSxoo9laYdv94MGbo/UymygGstGjdbfpaEOMboR
+         Hb2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612703; x=1797217503;
+        d=1e100.net; s=20260707; t=1796612709; x=1797217509;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=23iQXycbGofGNrcK/EXUG75ILJkLRqHUR/JXyqlHwzs=;
-        b=YYW0WHYAnotH9mzpmFuEA34JUFCH/iiTPEj+7+RmuI1Mx+VhcT29A5adOsuEBLWHzh
-         iLsQYSlLbsXFXipdztOFdSIOd1yds0R0nY+SEJ1nLf7sYAfYQqvdNaRgb+mK66cVlO/B
-         FrZmhDErR4/pvk2mPErdGRwatQNwnq14s9kxRKmZfq6uWiR+r2Oiiydr35eLIEaGmwIc
-         KusHxcUwBiI5QgIZJBt/IOycmg0+0iIQgFIWTws9nV/dD+LnE2/6PaMH+SiEsqIJcTR1
-         swmmBoSsXKUVDyHBxFArGT4knHEui1FZWcQnXQe/EirTnBtF+WmsTQ6/RycNYvHgbsQm
-         GIWQ==
-X-Gm-Message-State: AB4q+uE2N27G6SM5FibtwBQjFHtfk2cDoyhYtRxyk/agm/76bgzZShfL
-	8RtyzoCD8h3L+e7ucz8ESFvuawBKhxbY8+WM9D/hObdi+MRZ5WCxaE2xnv4iAw==
-X-Gm-Gg: AZFdTZcoidLrOe7gt5jkjJ65PkIEhV0i5h+etH7bzU9rrpQJtTsHrYqePyJciAi8Z8P
-	Gadr6uMVbVn7727C3u/wmCULv70eVREzakr51Rh1ayoPHAabf98KOvqKJt8gdcHP36ohxniIt2E
-	y/ZoYJkewYEAAP4R6BWbYMe7bl9F+Xs/ZIAKUxS4sbVEmJKaIxZ1+tjhJhf9Y/rhDxWbqC/KEM/
-	xYnpNqtRq1/ORsRhjvs6jbNmH/rSIqg1m9k7h4QgQie3AjFkjjbo+/PPVNh3PszXSnksC3vjjU5
-	WJJMjgY7wOX4yXkaeRWceh2KWL5pkHHZawE+LDqWO4pZw2Z6S/m4XCQHOEsNYe1HwEM8Ruw3yAd
-	yvsQISgPn1ZA+tSkgHvtQgnlN+ez8SHAEAsdeaqmQAXS3wnZK54dtcdKVQrJu2KIotlaomHjK1n
-	ij+BztuGAZphowLTeV8St//jBcrD7oA9+vyoIllGkxitbIV+wrBlGzOJPhtoxAchI84kmER9xcZ
-	HTr5xmajfsRSW1Jmy80/+0tq+W/dEUGgVlbXCxi5JmmITy8UxhpoMY+BgjDpR8dlKGF6wFgA/AG
-	CyTvaruEsXBPs+mHp6qrWWiLJPA/fxiz98KA9ecg22u3GC55KyDlaS/6FMx/BcMIQegFSjdjnL2
-	1ewIinEktQDTirdpXyS/+OafhiRW9lIuj09151OfrLfhC9C1Px83/gokMMWZ1SLcM/KMzV7KzTr
-	iwBaBBt6nQdBuWGEZUCJ4=
-X-Received: by 2002:a17:902:d487:b0:2ef:effd:4606 with SMTP id d9443c01a7336-2f1b9e789b8mr98691585ad.2.1796612702936;
-        Sun, 06 Dec 2026 19:05:02 -0800 (PST)
+        bh=K/i4PmipvoBrLbJ6c46sXmdQYtxIDTJgXRbG/9lwe/4=;
+        b=16UZEma8/q9RmeN0tUQ1sIkJgdYyq2Hh5oxMaLqsPz3LYW+sby4jc69NpuWpI89Uw+
+         c8uIKNTnw3rp5za270QHzIcY2nYxwi7JW4qNfMdGhba2oGKbTk+k6m1kUFyR993PMWfo
+         di4Icy3PHZNlLrFASAuslYZ096FeoS2ifrdGQEpQ4Net7q7j6XI6pVXACZYVpnCqBwXv
+         tJjmdKxAydyCTUNZW28MGx1IvGHrtwT5r76vdQtXIpfGSnAvJH97Gvcl4e0xpa/qUd4P
+         gZHKxZBgUl+DQ2e/dKQXZpcMvxUlxRHXYLoZhW0GOJQqDfeCiuvs0VdHev5RpoE9sf1I
+         R6rw==
+X-Gm-Message-State: APuU4Z+Z03ekSha8hxWLhvEzbgcoADAPJGedCltm69mixzAcPP+RiPiF
+	diUeeX7m39yTzTwyB2jGsrIUUBznUNgciY14n/uAw3f9dP4s+Wb1vtVLNDj4zg==
+X-Gm-Gg: AZFdTZc+3r1WJhTnczVqotfCISprBTotVHDnJzgiDm6L4QGvn6pC+mKFoZWxCHrPmSl
+	wy9Ut9IcbFGvmQhn60IQo4gOriOBqx2YKb+q9AgWRvbyeU8JqFtI3NFaA4ekEQcWRPSJQKJt9Sh
+	egpIAOLE68wYBwIxHowu2rSSxaPlly6uUQ+8HsVerV5NYNkbYukCBB2AInA1UFhFV71gLlWbqVX
+	z7eDPe4Af8wkJJO5TpHhRonN9C869aNHQIykG43mzZI6NrA86pDjkwRm20inBjOXNg9pbobPkyv
+	lT7B0xzPjlFxJ2aZ5yVZH5W6gypulLvssyoXJyJFiELMHaf3PU6xlPjXo4EGDEuLqOzRCxTdTH7
+	aZQfd4Gwi2JrAIyldwvC2uIYyh336GS7C/P4M2uUozoWuESIJ6uNVH1uVqfWZxOIGA6DMfB8TWz
+	mvUaGc0RdtN2vG30RH6KnHr5qn/Rf9FEEsPoK/5fdGlf1ynqj1RHyKS4rTh6DTRTQ+vvOYYSMhu
+	FCzRpw8tPFhdCMwYTejF30IH6LkBYNvvcBhc2I9qTCRJ+hN/Y69OJkeEcHOGft/JwdpZEu6ZkPA
+	bnihiUkQpDMIkzTzDNRjY1rSdCpQoB3vIRKffw00OldEPXiNDTkwfwpQb1yuy99JTtGQS3nIPFf
+	QwXoy5lFWnvB3ybHu8CjAvK5kQ8uYs55wC005cwO8Wpkpb5mZm+4Gxbpl4iURNcqutt7U0Zsj0q
+	U=
+X-Received: by 2002:a05:6a00:929f:b0:886:458a:42e9 with SMTP id d2e1a72fcca58-8de2e9c21demr7793658b3a.49.1796612708774;
+        Sun, 06 Dec 2026 19:05:08 -0800 (PST)
 Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.245])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b798ef28sm41518025ad.74.2026.12.06.19.05.02
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de138818e7sm4875368b3a.54.2026.12.06.19.05.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:05:02 -0800 (PST)
+        Sun, 06 Dec 2026 19:05:08 -0800 (PST)
 From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 To: bpf@vger.kernel.org
 Cc: daniel@iogearbox.net,
@@ -88,9 +88,9 @@ Cc: daniel@iogearbox.net,
 	puranjay@kernel.org,
 	xukuohai@huaweicloud.com,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH bpf-next 1/7] bpf: Load the arena base once per invocation
-Date: Mon,  7 Dec 2026 03:04:48 +0000
-Message-ID: <20261207030454.1522917-2-alexei.starovoitov@gmail.com>
+Subject: [PATCH bpf-next 2/7] bpf, x86: Emit short prologue for subprogs
+Date: Mon,  7 Dec 2026 03:04:49 +0000
+Message-ID: <20261207030454.1522917-3-alexei.starovoitov@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261207030454.1522917-1-alexei.starovoitov@gmail.com>
 References: <20261207030454.1522917-1-alexei.starovoitov@gmail.com>
@@ -107,230 +107,67 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-Each function that accesses arena saves r12 on x86 or x28 on arm64,
-loads the arena base into it and restores it on exit. A program that is
-split into small functions pays for it in every call:
+The prologue of a subprog has ENDBR, CFI hash and the insns for tail
+calls. A subprog with aux->direct_calls_only is never a target of an
+indirect branch and doesn't need the first two. The last one is needed
+only when a tail call can be reached.
 
-  main:                      main:
-    call a                     push r12
-  a:                           r12 = base
-    push r12                   call a
-    r12 = base               a:
-    r0 = *(r12 + rdi)          r0 = *(r12 + rdi)
-    call b                     call b
-    pop r12                  b:
-  b:                           r0 = *(r12 + rdi)
-    push r12                 main:
-    ...                        pop r12
+  old: endbr64                 new: nopl (5 bytes)
+       nopl (5 bytes)               push rbp
+       nopl (3 bytes)               mov rbp, rsp
+       push rbp
+       mov rbp, rsp
+       endbr64
 
-The register is callee saved. It's enough to load it where the kernel
-enters the program.
+Keep 5 byte nop for fentry and freplace. Keep the space for the CFI hash
+too, since bpf_func is at a fixed offset, but fill it with int3.
 
-Add aux->direct_calls_only for subprogs that are entered by call insns of
-their own program only. Callbacks, targets of callx and the exception
-callback are not such subprogs, since the kernel can call them. Main
-programs and the functions that are not direct_calls_only load the base
-when any function of the program accesses arena. The rest inherit it.
-
-8 nested calls of subprogs that access arena take 16.7 ns instead of
-18.4 ns on Icelake, and 23.6 ns instead of 25.5 ns on Neoverse V2.
+It's 11 bytes per subprog with IBT. test_xdp_noinline is 4.4% smaller.
 
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 ---
- arch/arm64/net/bpf_jit_comp.c |  6 +++---
- arch/x86/net/bpf_jit_comp.c   | 21 +++++++++++----------
- include/linux/bpf.h           |  2 ++
- include/linux/filter.h        | 15 +++++++++++++--
- kernel/bpf/core.c             |  2 +-
- kernel/bpf/fixups.c           |  5 +++++
- 6 files changed, 35 insertions(+), 16 deletions(-)
+ arch/x86/net/bpf_jit_comp.c | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
-index 3ac287580d22..3167c0a2f1d6 100644
---- a/arch/arm64/net/bpf_jit_comp.c
-+++ b/arch/arm64/net/bpf_jit_comp.c
-@@ -857,7 +857,7 @@ static void find_used_callee_regs(struct jit_ctx *ctx)
- 	if (reg_used & 32)
- 		ctx->used_callee_reg[i++] = bpf2a64[MAY_GOTO_STATE];
- 
--	if (ctx->arena_vm_start)
-+	if (bpf_prog_sets_arena_base(prog))
- 		ctx->used_callee_reg[i++] = bpf2a64[ARENA_VM_START];
- 
- 	/* subprogs get it from the caller and leave it as it was, unless the kernel calls them */
-@@ -1025,8 +1025,8 @@ static int build_prologue(struct jit_ctx *ctx, bool ebpf_from_cbpf)
- 	if (ctx->stack_arg_size)
- 		emit(A64_SUB_I(1, A64_SP, A64_SP, ctx->stack_arg_size), ctx);
- 
--	if (ctx->arena_vm_start)
--		emit_a64_mov_i64(arena_vm_base, ctx->arena_vm_start, ctx);
-+	if (bpf_prog_sets_arena_base(prog))
-+		emit_a64_mov_i64(arena_vm_base, bpf_arena_get_kern_vm_start(prog->aux->arena), ctx);
- 
- 	return 0;
- }
 diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
-index 34d6fe93d78d..8f7948e2fee8 100644
+index 8f7948e2fee8..4dfdde673e54 100644
 --- a/arch/x86/net/bpf_jit_comp.c
 +++ b/arch/x86/net/bpf_jit_comp.c
-@@ -862,7 +862,7 @@ static void emit_bpf_tail_call_indirect(struct bpf_prog *bpf_prog,
- 	EMIT4(0x48, 0x83, 0x00, 0x01);            /* add qword ptr [rax], 1 */
+@@ -530,6 +530,21 @@ static void emit_prologue_tail_call(u8 **pprog, bool is_subprog)
+ 	*pprog = prog;
+ }
  
- 	pop_callee_regs(&prog, callee_regs_used);
--	if (bpf_prog_uses_arena_insns(bpf_prog))
-+	if (bpf_prog_sets_arena_base(bpf_prog))
- 		pop_r12(&prog);
- 
- 	/* Pop tail_call_cnt_ptr. */
-@@ -923,7 +923,7 @@ static void emit_bpf_tail_call_direct(struct bpf_prog *bpf_prog,
- 	EMIT4(0x48, 0x83, 0x00, 0x01);                /* add qword ptr [rax], 1 */
- 
- 	pop_callee_regs(&prog, callee_regs_used);
--	if (bpf_prog_uses_arena_insns(bpf_prog))
-+	if (bpf_prog_sets_arena_base(bpf_prog))
- 		pop_r12(&prog);
- 
- 	/* Pop tail_call_cnt_ptr. */
-@@ -2689,7 +2689,8 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 	u8 temp[BPF_MAX_INSN_SIZE + BPF_INSN_SAFETY];
- 	void __percpu *priv_frame_ptr = NULL;
- 	u16 out_stack_arg_cnt, outgoing_rsp;
--	u64 arena_vm_start = 0, user_vm_start = 0;
-+	bool sets_arena_base = bpf_prog_sets_arena_base(bpf_prog);
-+	u64 arena_vm_start, user_vm_start = 0;
- 	void __percpu *priv_stack_ptr;
- 	int i, excnt = 0;
- 	int ilen, moved, proglen = 0;
-@@ -2767,10 +2768,8 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 	 *   [below]             BPF_REG_ARENA_SP, when it's used and there are calls
- 	 *   [below]             outgoing args 7+ (= rsp)
- 	 */
--	if (bpf_prog_uses_arena_insns(bpf_prog)) {
--		arena_vm_start = bpf_arena_get_kern_vm_start(bpf_prog->aux->arena);
-+	if (bpf_prog_uses_arena_insns(bpf_prog))
- 		user_vm_start = bpf_arena_get_user_vm_start(bpf_prog->aux->arena);
--	}
++/* No indirect branch comes here, and no tail call: no hash, no ENDBR */
++static void emit_short_prologue(u8 **pprog, u32 stack_depth)
++{
++	u8 *prog = *pprog;
++
++	for (int i = 0; i < cfi_get_offset(); i++)
++		EMIT1(0xCC);
++	emit_nops(&prog, X86_PATCH_SIZE);
++	EMIT1(0x55);             /* push rbp */
++	EMIT3(0x48, 0x89, 0xE5); /* mov rbp, rsp */
++	emit_sub_rsp(&prog, round_up(stack_depth, 8));
++
++	*pprog = prog;
++}
++
+ /*
+  * Emit x86-64 prologue code for BPF program.
+  * bpf_tail_call helper will skip the first X86_TAIL_CALL_OFFSET bytes
+@@ -2773,9 +2788,12 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
  
  	detect_reg_usage(insn, insn_cnt, callee_regs_used);
  
-@@ -2781,13 +2780,13 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+-	emit_prologue(&prog, image, stack_depth,
+-		      bpf_prog_was_classic(bpf_prog), tail_call_reachable,
+-		      bpf_is_subprog(bpf_prog));
++	if (bpf_prog->aux->direct_calls_only && !tail_call_reachable)
++		emit_short_prologue(&prog, stack_depth);
++	else
++		emit_prologue(&prog, image, stack_depth,
++			      bpf_prog_was_classic(bpf_prog), tail_call_reachable,
++			      bpf_is_subprog(bpf_prog));
+ 
  	bpf_prog->aux->ksym.fp_start = prog - temp - cfi_get_offset();
  	bpf_prog->aux->ksym.fp_end = U32_MAX;
- 
--	if (arena_vm_start)
-+	if (sets_arena_base)
- 		push_r12(&prog);
- 	push_callee_regs(&prog, callee_regs_used);
- 
- 	/* Compute callee-saved register area size. */
- 	callee_saved_size = 0;
--	if (arena_vm_start)
-+	if (sets_arena_base)
- 		callee_saved_size += 8; /* r12 */
- 	for (i = 0; i < 4; i++)
- 		if (callee_regs_used[i])
-@@ -2822,9 +2821,11 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 		outgoing_rsp = out_stack_arg_cnt * 8;
- 	emit_sub_rsp(&prog, outgoing_rsp);
- 
--	if (arena_vm_start)
-+	if (sets_arena_base) {
-+		arena_vm_start = bpf_arena_get_kern_vm_start(bpf_prog->aux->arena);
- 		emit_mov_imm64(&prog, X86_REG_R12,
- 			       arena_vm_start >> 32, (u32) arena_vm_start);
-+	}
- 
- 	if (priv_frame_ptr)
- 		emit_priv_frame_ptr(&prog, priv_frame_ptr);
-@@ -4133,7 +4134,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 			/* Deallocate outgoing args 7+ area and the slot of BPF_REG_ARENA_SP. */
- 			emit_add_rsp(&prog, outgoing_rsp + (arena_sp_save ? 8 : 0));
- 			pop_callee_regs(&prog, callee_regs_used);
--			if (arena_vm_start)
-+			if (sets_arena_base)
- 				pop_r12(&prog);
- 			EMIT1(0xC9);         /* leave */
- 			bpf_prog->aux->ksym.fp_ret = proglen + (prog - temp) - cfi_get_offset();
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 4f8d419fd824..befeb780476a 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -1986,6 +1986,8 @@ struct bpf_prog_aux {
- 	bool in_recursion;
- 	/* has insns that work with the arena base, see bpf_prog_has_arena_insns() */
- 	bool uses_arena_insns;
-+	/* a subprog that is entered by call insns of its program only */
-+	bool direct_calls_only;
- 	/* one of the entries of main_prog_aux, or the func that has its code */
- 	bool is_entry;
- 	struct {
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 66dcdc86240f..05ddcb0b9391 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -1329,16 +1329,27 @@ static inline unsigned int bpf_prog_size(unsigned int proglen)
- bool bpf_prog_has_arena_insns(const struct bpf_prog *prog);
- 
- /*
-- * Whether a JIT has to set up the arena base for @prog. A program bound to
-+ * Whether @prog has insns that need the arena base. A program bound to
-  * an arena need not touch it, libbpf binds the arena of an object to every
-  * program in it. The flag caches bpf_prog_has_arena_insns() for the function
-- * about to be JITed, see bpf_prog_jit_compile() and jit_subprogs().
-+ * about to be JITed, see bpf_prog_jit_compile() and jit_subprogs(). The flag
-+ * of aux->main_prog_aux is for all functions of the program.
-  */
- static inline bool bpf_prog_uses_arena_insns(const struct bpf_prog *prog)
- {
- 	return prog->aux->uses_arena_insns;
- }
- 
-+/*
-+ * For JITs that keep the base in a callee saved register. The functions that the kernel
-+ * or callx call load it for all that they call. Another prog, a trampoline or a helper
-+ * that runs in between preserves it.
-+ */
-+static inline bool bpf_prog_sets_arena_base(const struct bpf_prog *prog)
-+{
-+	return prog->aux->main_prog_aux->uses_arena_insns && !prog->aux->direct_calls_only;
-+}
-+
- static inline bool bpf_prog_was_classic(const struct bpf_prog *prog)
- {
- 	/* When classic BPF programs have been loaded and the arch
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 4249abbf6ae4..d9d6e2b7db3b 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -3073,7 +3073,7 @@ static bool bpf_prog_select_interpreter(struct bpf_prog *fp)
- 
- /*
-  * Whether a function has an insn that works with the arena base, which a JIT
-- * sets up in the prologue when bpf_prog_uses_arena_insns() says so. Decided on
-+ * sets up in the prologue when bpf_prog_sets_arena_base() says so. Decided on
-  * the final insns of the function: an access through an arena pointer has been
-  * rewritten to a BPF_PROBE_MEM32 form by then, a cast to the user address
-  * space keeps BPF_ADDR_SPACE_CAST, and a kfunc call with an __arena argument,
-diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-index 58238249fce4..29942f0fc6a2 100644
---- a/kernel/bpf/fixups.c
-+++ b/kernel/bpf/fixups.c
-@@ -2209,6 +2209,8 @@ static int jit_subprogs(struct bpf_verifier_env *env)
- 	int err, num_exentries;
- 	bool main;
- 
-+	prog->aux->uses_arena_insns = bpf_prog_has_arena_insns(prog);
-+
- 	err = bpf_prog_alloc_jited_linfo(prog);
- 	if (err)
- 		goto out_done;
-@@ -2309,6 +2311,9 @@ static int jit_subprogs(struct bpf_verifier_env *env)
- 		func[i]->aux->arena_stack_size = prog->aux->arena_stack_size;
- 		func[i]->aux->arena_stack_entry = env->subprog_info[i].arena_stack_entry;
- 		func[i]->aux->uses_arena_insns = bpf_prog_has_arena_insns(func[i]);
-+		/* callx, helpers and kfuncs call nothing but subprogs with addr_taken */
-+		func[i]->aux->direct_calls_only = !main && !env->subprog_info[i].addr_taken &&
-+						  !env->subprog_info[i].is_exception_cb;
- 		func[i]->aux->used_maps = env->insn_array_maps;
- 		func[i]->aux->used_map_cnt = env->insn_array_map_cnt;
- 		num_exentries = 0;
