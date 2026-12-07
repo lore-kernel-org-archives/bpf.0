@@ -1,45 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679951;
-	b=YcVyGnMKVGc2/Z98e0r9Pwi5PrVLV6HxmvhnLqDvOvdF3AQ0fR2AZ3Hbqj4ngnayighA
-	 Xd2ly4h+I4ipeCnETqpKeKHqtsoXR7BQxhc7y8K4WXdPw+PeRGWz7dhbjfaCJuDUa5IlS
-	 7J3zZL3Vs4Etd1M25D0XH9+K8govKMMQxsW8R9DPq/SI1fCt8g7dN6TDIUbyycTF1EYuX
-	 e+01JlCrtqSWX1m0WYnf2UdJ1b3G1WD+toG/0BikvsoxhHWeqXB+mKiDIb9xUZD011cpW
-	 B4dmgbtlhVs86AWw4L1PATA1opg8NRUXpq0OnKVZa8WfmxNjNodvOPvoC5ZnlRyBndw==
+	t=1796680000;
+	b=OBFED4eTVm4fRgNHKlLrhZeS7EkwP6EoqaWm01j3p6DdfrziQhewUKnmGKbTEtdQGWLR
+	 WGXaIsQOxFNAqE1G2YvZPlv15/9Z0wDk5o8dPEur8NE4E2rP3mT88xVm1YIFMXUZmShXS
+	 OTYcySuU9whCBOrqof3wppzYfgP01CKFr9yKNYC22p/dUtABSkP9FbnpGcxrifi2Bxk8c
+	 aeYQdAZk41A1zbTz4y76O77BQCjxz43MC3LXYVxZjaQlH+3+pbYPrcECs8RroBb+5nPfX
+	 gqNV5V9p9XKg1wTK4RxxSdVTToR1WrWgshKc/rbMiKcxJxr1bYBpa/ZukFAOfpIGhjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679951;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=6WIGZfo+/tjPJraxZSv6/+a4kCO6dRAsNSvkENTo3+c=;
-	b=Ai8SYTnFAaehgBDDaKQk+Csz9Uhx73nIapmlgBgQ22n9uH64i/arvbmF1RIu+QTYvUqx
-	 borpJR7waXH/omMXgSwwnCWe5SqLV8gLHa+EHtpsr78Lu+EL/ZtouK+ukYZYBwpWFuCYN
-	 HYrWf2WdTpTRDTitVtXdMFmhvkG0GQlCNhd5e+RvJkIcdmc3oPQFyKfCJ/LjQ/DgSJRYK
-	 dmfAPYApwPU4gDO10Zepkh06YbZG0cjIY0CkiElKRzlIbt7DjjIuTP41ACBD/+UOmLkZB
-	 cjejn9Eu4TgFQeUvYcvHcEdE4N0zPNBaTpor64AgkKHAVvhI5UQxxPYoYzRrrTv5MQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680000;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=f5PErsi3ofjzGDeXDpj1X/xxJhqG6fxdXnNYyvmEXeE=;
+	b=MXbzgR8cQ5mjaiR64vfFGPk/oisY6u4RTCgy+gVX7Vz7jfGNeRCLuvBhMclqve4oGnUZ
+	 chkOrSL3dKOBAnA89pIX9ZMsRE7iKKigRx5o0Q8l+JW/0zcpuui8ynYzgniEkJ64v0CYi
+	 wu0qn4QpYIV6MH+UMrOXwSheRUAq8sGerGrsrHOj24bznsq8f8zgFnI9gBOiLYKlTllb0
+	 eTQTUHjOTrl/wyN4a2Y+2fOOg9JhZUByxQd28+q9Nv58L/+HaBQbpoFhAdm9oW5eE4Zpf
+	 INEys93vzqo8GpugWXw1FTov5/x6y6o8/X4g7r95F7kls3+n84hSvIl3UuTyEfE/OJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJUcsn4I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hmKam0IW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7DF1606A32F;
-	Mon,  7 Dec 2026 21:45:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 403DD606A31C;
+	Mon,  7 Dec 2026 21:46:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJUcsn4I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E489A1F00936;
-	Mon,  7 Dec 2026 21:45:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hmKam0IW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4CA71F00936;
+	Mon,  7 Dec 2026 21:46:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679950;
-	bh=6WIGZfo+/tjPJraxZSv6/+a4kCO6dRAsNSvkENTo3+c=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=HJUcsn4Isrg3w1ITJ5iDXRmptHSJ20zI14FtZfn6wboB2l9XspL0Nc2yq6d3k4x3H
-	 +to68I+P3llnPWDtRr0sVKosTfYRwAHlBw4FSHDs+uPenOCJC2eEImuSN7EqEmfsNi
-	 74lq7W24IalYhkSAYsSMbeMZE8+i0izMAVnF3gcfsf/ZKvAkc3Oq44sJwdOUnOT49U
-	 525t0cx0mwp0jrzmIMgNDsruCHqohDNI4CkOi5iWnhMYfNOtIXDrxvFL2o0IoEHPj0
-	 bXCjG/NWgBWakqa9zo4bOWzPF+8JLOMMkG/ocNNJC+Nfdqjq+5EJXLcLTQKDCJPH7S
-	 zbCjn/uZyBmig==
-Content-Type: multipart/mixed; boundary="===============5303547049099669808=="
+	s=k20260515; t=1796680000;
+	bh=f5PErsi3ofjzGDeXDpj1X/xxJhqG6fxdXnNYyvmEXeE=;
+	h=Date:From:To:Cc:Subject;
+	b=hmKam0IWSvI2kZeZZM71tGi1ONGA/vDX0md91Uo9pCQJwpPCQkqfKVIihyKoaNADA
+	 bHptstZZaDAk1n+LKmHdfy6Lo21biXbOvsFhXUx2sXMsLEjKSUco/wDIAwDhKGh0rX
+	 TEHIxPAc/KFD3YavnrKPg5XWTWOcZYzbLuUs7RlATc7cMczITPgxT1emagMDXZXoi/
+	 yfU2LwNcJ8/N0eEcoDqkE5RqwTveSiwQcto/j6pM6TPwXmONOWIpoEqO6dOZU/tiWY
+	 A6jPjwd7JNanVMYpES5T89OYZ3Q7pQHcXtHQfvp6938Xjh84RW+de0t909ykjVEIi+
+	 3zEZ88ilJi9sg==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 44C60780043;
+	Mon,  7 Dec 2026 16:46:39 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 16:46:39 -0500
+X-ME-Sender: <xms:PykXa4LwUekUk7qux4WxWBixQCwdxVM4BnMCdykBKmljamryVbz2tw>
+    <xme:PykXay8HX0Wm-8HRDLEVLGmwcHlbjnStLJ2B1Npvtq4wzAYeU2e4Js4inmfnHuG3D
+    Sk3p3UCFjhasaPv2Wa5jWO9y8bFKOIZyiPwPGReaaKslJjMWWJdKcY>
+X-ME-Proxy-Cause: dmFkZTEzxXwVFBcLNRygddJAYdQrDfBZWyxd0/83Ff1H73Qox36lQOGAAwYpsM6rusg17M
+    kCOjdovadtKX8H2soi+4ICbW+z+kZXj76s+A7MqV968plCeqlmXPqAlYFDGtKVKRxw53k5
+    FW9TmtMZ6URC1PuXLuF9LOWyP4zmZxaICgHidhrNWGm8XBkUEr1UNifQY+5kIpd1+ZAEKx
+    c0a0K3DJQ527lRK/gW+AYxVXf+3GEN4dwKackfKnEXWTCdu2GGNYkm9surPRUS3Oi60325
+    y89kGFJVvfex6knIQVDEg5+kDhgcMihyfuo+w/UWq+jH3Kr3ffSFKXr75JRCwdid7cEBRn
+    lrqsYaKHo58ynDSRasmDf5g2kGFTjYmjdqWCLmmKqZHko5rCa8KjfBoymF4iWS62MGHPSl
+    8R/9MauFTMK6gs+0ihnadJS6NsGHjQWigoeQeP/ZIuBskUC3alL+MVlyJNa0B5GGzQEhF/
+    9j/R3GuwEsUg/SAoUhUmoChpR6WLQ6CQtLHKQDYahdcbqRnyTZbiiGdqVvt7EMHJNe96Qt
+    gQMQD35uTwvXVNx66K0bMG0AdNbkVvqPZ7mPh3uovHyOMicqY3ixzqNMIxfvGM/PUJA/oW
+    /1h7IEbbcJsCt/QpDPhXI+Ou1Dqe4v/bY4A47W6C+M+Ok0Ahw0+cMGjY/GNA
+X-ME-Proxy: <xmx:PykXa-XfQIsVVuyYMPMwdm-I3NQiTqfwW77dHZad4aCf5CGvZnTKjQ>
+    <xmx:PykXa7UbVtKd16-SnOjce84lK5YO_DU3d04cqs1WF9zniqA1jFOFiA>
+    <xmx:PykXa7SZL5odeuzHL2O1dpL6MwZNNmJWOcB1q6cHVSIwsA5gEJde7Q>
+    <xmx:PykXa9O_6nnp18qRvpnQMA4Xmjd8B2siL4lP8quPaOhyQyHmZlsBDQ>
+    <xmx:PykXa3uBoXwFPGMTrIWYcRsKRoekW3M8tYSJJJFrNgOL87vY1nZjZgE3>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id F1A96F60088; Mon,  7 Dec 2026 16:46:38 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,91 +77,85 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <84ee85fadd7b8e4e28e21dd43427ddeb94fd415f9017864afbfbc7d15b97a73b@mail.kernel.org>
-In-Reply-To: <20261207205900.4033348-4-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-4-alexei.starovoitov@gmail.com>
-Subject: Re: [PATCH bpf-next 03/12] net: bpf_nic: Add the netdev and the data path
-From: bot+bpf-ci@kernel.org
-To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
-Cc: netdev@vger.kernel.org,linux-pci@vger.kernel.org,iommu@lists.linux.dev,torvalds@linux-foundation.org,gregkh@linuxfoundation.org,kuba@kernel.org,bhelgaas@google.com,robin.murphy@arm.com,saeedm@nvidia.com,leonro@nvidia.com,tariqt@nvidia.com,mbloch@nvidia.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 21:45:48 +0000 (UTC)
-
---===============5303547049099669808==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+X-ThreadId: AIz4UmlSrrao
+Date: Mon, 07 Dec 2026 16:46:18 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
+ akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
+ kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
+ memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev,
+ song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
+ dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
+ sched-ext@lists.linux.dev, linux-mm@kvack.org, mason@kernel.org
+Message-Id: <20261207195925.14861-1-mason@kernel.org>
+Subject: [PATCH v3 0/7] bpf, fork: fix use-after-frees on task pointers
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-> net: bpf_nic: Add the netdev and the data path
+Hi everyone,
 
-TL;DR: Race between bpf_nic_set_link() and a concurrent driver-op failure may
-leave the carrier on while the device is marked failed, so the link reports up
-but all tx frames are dropped, for up to 30 s.
+This is v3 of the AI generated fixes for stale pointers in task_struct.
 
-> diff --git a/drivers/net/bpf_nic/netdev.c b/drivers/net/bpf_nic/netdev.c
-> --- /dev/null
-> +++ b/drivers/net/bpf_nic/netdev.c
+A task's real_parent, parent and group_leader can point to freed tasks once the
+task has been released, or while it's still being forked.  v1 and v2 changed
+fork and exit to keep these pointers valid.  v3 leaves them alone, and fixes the
+code that follows them at the wrong time instead.  It takes no references and
+pushes all the work into bpf programs instead.
 
-[ ... ]
+- Patch 1: BPF thread walks.
+- Patch 2: idle tasks, which never get a new parent.
+- Patches 3-5: taskstats, amdkfd and kdb.  Patch 4 isn't tested on hardware.
+- Patch 6: the BPF verifier doesn't trust these pointers any more.  Programs can
+  still read through them, but have to look up a task before they pass it to a
+  helper or a kfunc.  bpf_task_from_pid_rcu() is new, and does that.
+- Patch 7: selftests for patch 6.
 
-> +int bpf_nic_result(struct bpf_nic *nic, const char *op, int ret)
-> +{
-> +	if (likely(!ret))
-> +		return 0;
-> +
-> +	dev_err_ratelimited(&nic->pdev->dev, "%s failed: %d\n", op, ret);
-> +	WRITE_ONCE(nic->failed, true);
-> +	netif_carrier_off(nic->dev);
-> +	return -EIO;
-> +}
+The downside is that patch 6 breaks BPF programs that pass these pointers on.
+In the tree, that's eight selftest programs, which patch 6 changes.  Outside of
+it, scx_layered has to change one line.  I don't know how hot this path is for
+sched_ext, so I'll let them yell if this is a terrible mistake.
 
-[ ... ]
+Changes since v2:
 
-> +__bpf_kfunc void bpf_nic_set_link(struct bpf_nic *nic, bool up, u32 speed)
-> +{
-> +	nic->speed = speed <= SPEED_1600000 ? speed : 0;
-> +	if (up && !READ_ONCE(nic->failed) && nic->opened)
-> +		netif_carrier_on(nic->dev);
-> +	else
-> +		netif_carrier_off(nic->dev);
-> +}
+- Patches 1, 2 and 5-7: new.
+- Patches 3 and 4: were patches 1 and 6.
+- Dropped everything else.
 
-Can the carrier end up on while @failed is set?
+v2: https://lore.kernel.org/all/20261204233428.14861-1-mason@kernel.org/
+v1: https://lore.kernel.org/all/20261203200612.26376-1-mason@kernel.org/
 
-bpf_nic_set_link() runs from service() under the instance lock, but
-bpf_nic_result() can run at the same time without that lock, from NAPI
-poll(), from ndo_start_xmit() and from bpf_nic_tx_timeout():
+This is on top of v7.4-rc6.
 
-    CPU0 service() -> bpf_nic_set_link(up)   CPU1 NAPI poll() fails
-    READ_ONCE(nic->failed) == false
-    nic->opened == true
-                                             WRITE_ONCE(nic->failed, true)
-                                             netif_carrier_off(dev)
-    netif_carrier_on(dev)
+Chris Mason (7):
+  bpf: don't let the task iterator reach freed tasks
+  fork: make init_task the parent of idle tasks
+  tsacct: don't read the leader of a reaped thread
+  drm/amdkfd: fix exit races in kfd_create_process()
+  kdb: don't read the parent of a reaped task
+  bpf: don't trust a task's parent and group leader
+  selftests/bpf: test untrusted task pointers
 
-After this, @failed is true and the carrier is on.  bpf_nic_service() stops
-calling service(), bpf_nic_napi_poll() skips poll() and irq_enable(), and
-bpf_nic_xmit() drops every skb without calling bpf_nic_result(), so nothing
-turns the carrier off again until the restart.
-
-In bpf_nic_work() (pci.c, fe0b6a2fc502), bpf_nic_restart() returns early
-while 'since < nic->pause', and a failed device_trylock() skips the restart
-entirely.  For a driver that keeps failing the pause doubles up to
-BPF_NIC_MAX_PAUSE (30 s), so the link can report up while every transmitted
-frame is dropped.  The tx watchdog ends this early only if a tx queue
-happened to be stopped.
-
-This conflicts with the commit message ("error from an op ... turns the
-carrier off, asks for a reset") and with bpf_nic.rst ("Then the carrier goes
-off").
-
-Would it work to re-check @failed after netif_carrier_on() (with the needed
-ordering) and call netif_carrier_off() again if it is now set?  No later
-commit in the series changes bpf_nic_set_link() or bpf_nic_result().
+ Documentation/bpf/kfuncs.rst                  | 10 +++-
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c      |  2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h         |  3 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c      | 33 ++++++++-----
+ kernel/bpf/helpers.c                          | 32 ++++++++++++
+ kernel/bpf/task_iter.c                        |  4 ++
+ kernel/bpf/verifier.c                         | 31 ++++++++++--
+ kernel/debug/kdb/kdb_main.c                   |  2 +-
+ kernel/fork.c                                 |  4 ++
+ kernel/tsacct.c                               |  6 ++-
+ .../selftests/bpf/prog_tests/task_kfunc.c     |  3 +-
+ .../selftests/bpf/progs/rcu_read_lock.c       | 42 ++++++++--------
+ .../selftests/bpf/progs/task_kfunc_common.h   |  1 +
+ .../selftests/bpf/progs/task_kfunc_failure.c  | 49 +++++++++++++++++++
+ .../selftests/bpf/progs/task_kfunc_success.c  | 39 +++++++++++++--
+ .../bpf/progs/verifier_global_ptr_args.c      |  7 ++-
+ .../bpf/progs/verifier_kfunc_prog_types.c     | 12 +++++
+ 17 files changed, 229 insertions(+), 51 deletions(-)
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47919704757
---===============5303547049099669808==--
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
