@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678574;
-	b=E0++jul1U3eBUNcAO8AuAexICQrfVAA3Ae0iVq/SqMh/Yof8adnzjsETDikq81Maj7lP
-	 /z/thiOKJ5J9BBY4kRtUVel+BCV2hTMlRoeEQ8NZ+Z+FaMxNKJsZvjykON05fA4r7p38N
-	 53lGfZnonx1EZIQUuuQ/QoGI8HeFD4X6DXMQaz4GQ53tzJJOVfA38A8Rx7z3pEB5RH9+2
-	 tEy+Dz+Vpl0r1BEdstxhD4q3COBbGRmm9jF7jXR/s4ToEthezcg3OnTV1Xqyywn2ED5e7
-	 LXMB3leDLwHGxqtAPtE/rDJoW42NyQ4myOtsqIipmO25lPcINIrt3rNpc0sqgAN1LZA==
+	t=1796678575;
+	b=VMUkB38HKLVtUKom0oGMCM/iTJu6CijNYfYagkWRUYkZjTq+4+fTq9W2INQP0nEHwnwF
+	 y/f72XeYEyCF6K0hLFIxKVN4B9ye17YkEGaSvzMNdkSPIKuEHFxdrk+5VeGZZ09gH3JPj
+	 0dne9PrkeKGmHb5e6ax6yWr22IMsse/+BFamnyKQMZuy3cyf3Adn9u6Mvm4X+Sd0123Wg
+	 eqKgDs2PwTD8uf5CWzQBZKawPWTka1Jis0Czj2KyWs1vg0EvUK3cuYHDXjzrUQm0MKyjz
+	 44SNhPWB57HEmjjuV82ZWTGMT/OXljaT50lRQPPSLPVs3/ScAuq75uRRf5s5jEakfDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678575;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dzBzg+FqmM6rtUecZSljWo4XGyhTO3vIcw2uaf01Gng=;
-	b=Wat7Gl4P5DrDOr3/T3dB0es3WFtq4fHxXyaqIqAcWtAmJjV0EFm+k+KqRpI7Gy0xyYo3
-	 vTALqHFCbN5s4/SS6/Hdq08rL5B223Fb5J9bPMT3n3AYWLsVV8v+OSWJ2z2arJp7azhxO
-	 YBfbAbo/Z3DY6wb10RbYPPQ1qvN1/2MqMCV25UaBGjYizeq+0zG5Myc3vzCoqDIYizgTQ
-	 dYuT/owC8kprsQ+Url3LwBFfminTilzVh9uo9CqvddDC8MMnUxWEgQxe7Hr+aoO9Mz+cR
-	 aKOf59mE8pXbz8HVsopWmh0MsXi9MPFcYDGaa43FKn1OinyQZTecB3taXL1P7twz0jg==
+	bh=3ZmPcSIreTRNpc1x17CY8cQSpIx+bak+yfJEHXgK+TY=;
+	b=sJcTpyisIoXJwlA16I3N6lJYr8g7L25Fj+tYhUxbsjVBi4a8tD9m5b2kVuMMf8DscdDw
+	 VyTh2FPLy/Sm9Ypi05v3KYQO9WrzZNrd4LNSue7TD+ZVcujmvWoxc/D8xTFK5fEgSrk2P
+	 U1jK9LzzJY7iGv5/PNdGt3l2ZMULnmm0+EXvsRkwWuOiPqL3FKrHmHgSy+zm3ajOU+4UG
+	 wP2hEBRc92pg928Hjr9ybh25gkCj9ezxjXiRz5WlxsJxSr4uI01DIezooi72+D9sFvh0H
+	 p0b9NRvbwt93VGJierB4qFv/XqZqc0iATARpEf9kPY+YyfunV8NHI8HJT4djn75a9rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dgo4aqJU;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OV/oxevC";
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6229C606A31C
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 21:22:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6229C606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754BE606A339
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 21:22:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 754BE606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dgo4aqJU
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce13249fff8so153902a12.0
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 13:22:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OV/oxevC
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so149365a91.0
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 13:22:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796678574; x=1797283374; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796678575; x=1797283375; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dzBzg+FqmM6rtUecZSljWo4XGyhTO3vIcw2uaf01Gng=;
-        b=Dgo4aqJUfsGRn67XU7xN+LLeq69c4uxx8ewiKpcsIk+WF4z2nx84G5xpG+bVYzbM3d
-         Zi/XTueiiYWfyoaSOkKswNmiov+ZtVzrovEHyHr9J8QNT/c/Xr4djC+W1AFX0t0/d5A9
-         Fh1817XL8IU1UpZVVi2wF+TIAxMFshkUywoVa+u7YK8xHLXYSjJxqt1rn1v09m+mOx+M
-         8QdSV0WASlmXlLDXbV9QxGcS1M0pNummR1gFXNb3c7B7sdFKrzFtITnMpw9x3RMFjm6S
-         jlAmsCvsFKlp5D2E8nGsmPiUv42IUpbwiShNs8Na10mrCvned8HF+a9cBRBx+0qk7bwH
-         QP/w==
+        bh=3ZmPcSIreTRNpc1x17CY8cQSpIx+bak+yfJEHXgK+TY=;
+        b=OV/oxevCIspJmzQoK9QzfAimIqItkQS6zQqoiZC3aHlCiZXD4Ae68ydcXFAqBC6wj7
+         M/GLnZPxxQos9SireTutF0Z/Iag7ogAEQm+iDer1eUVJ1j7ZOmBqipf2Y1UsMHoHg2Ky
+         RLflum8DaaJwRuZR/OviZJtcXlCuj5B8ZfVhPw3jRe4JodIJsGjbX1saX90ovWbuur/D
+         gZiQI0WGgs+9HNx2oK+Ku1vEsb8KOZ9ndcyVCDH3NwVDfZ77VHLrZNsxuroZD1apjwQp
+         88TP96lwJKw+vSRbTEQIXFIO304Z4WpqFAgWHvmF0eW1sG3lTPAvt3JgFOX3Qc/62ynD
+         7/sA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796678574; x=1797283374;
+        d=1e100.net; s=20260707; t=1796678575; x=1797283375;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dzBzg+FqmM6rtUecZSljWo4XGyhTO3vIcw2uaf01Gng=;
-        b=XDoJOEEZnli+YgMP9yutJfJXVKakZ9KmY3kJMP4l2RRfsM3v2nqNvv0QindeZLLTub
-         SZr+eXAzcZtd/Ct2v/CSisD+ACBS1+zTbtBkCjqAPnBv84d/3o4v/alusj9ownJ4bglG
-         FSurnntHR+79nSaswyGCtMLD8zbB0tSWc/odjlPClrhpQZnqKO//eSwtSYWw83xXLt2X
-         Rx/M5z2I/zpd8/e8WqBCLHdC0lreL0ZDVNqOHXe8c/sR+j+guhqvJD/IgZqhbgtvJkcU
-         Id6zsoABbHvjsn0YkpdlctFG34EyicgsdlQ2HvLJ0Cno9M8bzjXORvuXOhBk6vIII0wX
-         EPOQ==
-X-Gm-Message-State: APuU4Z+fdGHg3Gtq+CHydPrKGDtTihEKzi7mFcJ5GLN0yXSWEo/4qbpS
-	E+iw3Jbf533C4YrKkscQ8ePFXVQPEt18U0sy5VxEm/yxNQdz0NhYQx+eNf/ouoQu
-X-Gm-Gg: AZFdTZd2YwbBifQ2yLyx4bsQ6fUZyry+YnXEtevOMrX1FbcantfzkhITb3qTn4Tqoyp
-	uXVGhQq5Y90313mUkwHoc+13p6M016R1R/L0k1RUL4uHxbHLWETGaeU5PDxvV0pAw9iCqKdMruc
-	U4XRuM1CPET/kMGBjreSoSvXd3O2US1VLGVPFJGajasQI/Tqkoy0V6vDa2aS+G4egjn1Nf5t9Um
-	jLZKeZDsoSwRwnpHcJqU9myCP9w+ny5N4XNS4dOwJME+i/BaAvhV1EhxXKQUuE28yoiD/qXKQp8
-	DFmL7fbmITLoiCKpJBHNb4llvfvN8b/ZDoyMOo721Z/gdBvf8/tJch1XDmyoYGqv9Hea91eoLOY
-	JOl5BMjdYyXheCqR416GNqOGqxhxGxcj7XzO1DuwnNej8hA1YGjYeS4Oj2c6Oj/zTTc1Sf4Eld7
-	UCPA7mVUMw4HDVzdWYbqr37woTWaZz3d1DK16Gomm9EEbTo7QxNiGKbaHek/94l9mhbbvXVZZo/
-	yE8FskVSrUCzv98g4rkwqgYGcnawNSfIg11OlgcNpLi+/KOrSnXnIJwt2I6BeWxrKjTpG08O3oV
-	46Cut50lIJR6DhbcV0t8w3bPetO/wxs+YNby+pMsX42rmCkQ+K9/HHveO6Z1cro+oLsUHzVM4r8
-	H2FSZYUIP3D9+DhCCBarIXWM6M81GmIknLaerF82fhQ==
-X-Received: by 2002:a05:6a21:2d90:b0:3fa:a6a8:1cfb with SMTP id adf61e73a8af0-41ac544ebb9mr445419637.26.1796678573707;
-        Mon, 07 Dec 2026 13:22:53 -0800 (PST)
+        bh=3ZmPcSIreTRNpc1x17CY8cQSpIx+bak+yfJEHXgK+TY=;
+        b=07yo9n+nHOfDXruIf3jrJnw0w0dUC2uj3gaR0r6tvsSVLA32M+eA3QAF7siXDXVC5a
+         eaQmUwuokBYlM/QMzoJduEUeCMC8kYLdLTFW2pN69n4mshGHyqqR0wTj+NRaVets8hv9
+         ZWqn0Ck8c1lf7bmL8nyO7aOsoPXXnE+pbgzu1ad99L33tQ3zNprqgrUd2yDTpHa3uZ4r
+         5g7jo9YQ/+a4h8cbtrOdMlPGPOkFhRCHYo51mHJkdDmMeDwhOY6xkMCa2WmkHjz0A3af
+         HxEA6gyLHHIbrVFdW8XxJjT8oV4Cif2oIwqt5dZFhfRnue9lEnogcn248f7KZvZLevts
+         jtqA==
+X-Gm-Message-State: AB4q+uEvdG0H7BFnZeGBccrVUSYFD/PG7baTFOGrI2gElYpeepHWER5G
+	nZ4md4kotq3CKsbKY3hk/uA+7pUMBb7ZkItzrRq72mQCpHQFcUHumgKT5Zw+zbGS
+X-Gm-Gg: AZFdTZcodl4QbW2+zDjk6OUlnzhFDRuNQddyrBjScIKtalhhfKCamjmb+K1KytjxjqW
+	rI1COQIrtTbRmcaL+hBfQHCLX6Xxd9vIQl9GoP5KIzdiyU0iX4zL0lQACchHX5hHzvLa0c5FX24
+	LGlRFcKCWtc5bKGtsfyz9wWgp5mgrdQD9I/CBRDlA21wRhRBDfzgz6li8vkHSNQg+CG5lkH8zXj
+	Hm6A2qJkQx8xvSWQzSraZLV+l1FgI1/k9LznPK0k/SrgcI1Ju1son7wUw90dTznt92HXxUDwxHg
+	WfrnoUf2TnVbXCS9gp6mB6A/UoqBUPJWEXCtUTS66SNat47cVo5dOmPtUvyeMHW508/wNyJxsNA
+	LY4ThgqwVq7bSWBbYGocWNc587nBcwdJwEw5GTKm5RXJ01HwNn5U9xIn3zNBNySazGIZ8VeNNpB
+	Hq1EjrKz0TIAdmqJP6IdUu+yfsrKFV6TgRNT8P0duOCGVa0MonpvtiaMpYfDbEyHDl9sBSJ2Pu8
+	9Wd5Zf8hYiJiNBmTYutirMoJX6lDKsKy5DpwwmqEp9LB3dgzfu3MLKpv68BaHZtZMYBokITshKF
+	hbJ5Nu9yl1b6ruFEpmUHBw+4KIPtgANMYF/XFAt8Slyindl4AsWsApDD/uSa0tU0SmxYingdRU6
+	MHd3cCp1XLzN394w0bwQfj4GtYpiiBrlHjojKIJF2yQ==
+X-Received: by 2002:a17:90b:4d04:b0:3a6:f87a:46d9 with SMTP id 98e67ed59e1d1-3b84bfb9c1dmr422349a91.42.1796678574698;
+        Mon, 07 Dec 2026 13:22:54 -0800 (PST)
 Received: from EECS-EME049-L01.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1235ac4d5sm5423195a12.15.2026.12.07.13.22.52
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1235ac4d5sm5423195a12.15.2026.12.07.13.22.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:22:53 -0800 (PST)
+        Mon, 07 Dec 2026 13:22:54 -0800 (PST)
 From: Swarn Priya <priya13swarn@gmail.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -95,9 +95,9 @@ Cc: ast@kernel.org,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Swarn Priya <priya13swarn@gmail.com>
-Subject: [RFC PATCH bpf-next 2/4] bpf: Track 4-byte spills into the half of a slot closer to FP
-Date: Mon,  7 Dec 2026 13:22:25 -0800
-Message-ID: <20261207212227.1207691-3-priya13swarn@gmail.com>
+Subject: [RFC PATCH bpf-next 3/4] bpf: Keep the high 32 bits of a spill whose other half is dead
+Date: Mon,  7 Dec 2026 13:22:26 -0800
+Message-ID: <20261207212227.1207691-4-priya13swarn@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207212227.1207691-1-priya13swarn@gmail.com>
 References: <20261207212227.1207691-1-priya13swarn@gmail.com>
@@ -112,191 +112,199 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Only a spill at the start of an 8-byte stack slot is tracked. A 4-byte
-store into the other half, closer to FP, makes that half STACK_MISC, so
-a bounded value stored there is unknown when it is loaded back:
+At a checkpoint, when only the half of a slot closer to FP is alive, an
+8-byte scalar spill in the slot becomes STACK_MISC, unless it is zero:
 
-  r6 = 0
   *(u64 *)(r10 - 8) = r6
-  w1 = 3
-  *(u32 *)(r10 - 4) = r1
-  r2 = *(u32 *)(r10 - 4)    ; R2 is unknown, though it is 3
+  goto +0                   ; checkpoint, r10 - 8 is not read ahead
+  r7 = *(u32 *)(r10 - 4)    ; R7 is unknown
 
-Compilers that put two 32-bit variables in one slot produce such code.
-The selftest "Spill and refill a u32 const scalar at non 8byte aligned
-stack addr.  Offset to skb->data" expects a safe program to be rejected
-for this reason.
+On little endian, that half holds the high 32 bits of the spill, read
+back by the first patch. Keep them, and make the low 32 bits unknown.
+The slot's equation is forgotten as well, to be conservative: it was
+dropped before, with the spill. The dead half stays STACK_SPILL;
+nothing reads it ahead.
 
-On little endian, the half closer to FP holds the high 32 bits of the
-slot. When the other half holds the low 32 bits of a 4 or 8-byte scalar
-spill, make a 4-byte scalar store into the half closer to FP an 8-byte
-scalar spill of both halves, read back by the previous patch. The slot
-is not a copy of the stored register, so its equation is forgotten.
+Without this, the spill made by the previous patch is lost at the first
+checkpoint after the store when the half farther from FP is not read
+again.
 
-Two cases are left as they are:
-- When the half farther from FP holds no spill (STACK_MISC, for
-  instance), the slot could become a spill whose low 32 bits are
-  unknown. A spill compares less easily than STACK_MISC when states are
-  pruned, and we have no program that needs it.
-- A 4-byte store into the half farther from FP keeps a 4-byte spill and
-  its equation, and the other half is still lost. Keeping it would make
-  the slot differ from the stored register, so its equation would have
-  to be forgotten.
-
-Selftests whose expectation changes on little endian:
-- "Spill and refill a u32 const scalar at non 8byte aligned stack addr.
-  Offset to skb->data" succeeds.
-- write_over_high_half_read_all is still rejected, now with a known
-  range: "value -4294967296 makes fp pointer be out of bounds".
+Selftest whose expectation changes on little endian:
+imprecise_scalar_spill_half_dead reads the high 32 bits of 0 and of
+100500, which are 0 on both paths: it now succeeds. A copy of it,
+imprecise_scalar_spill_half_dead_both_halves, stores 100500 in both
+halves, so that the second path is still out of bounds: it now carries
+the check that the second path is not pruned.
 
 Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
 ---
- kernel/bpf/verifier.c                         | 60 +++++++++++++++++++
- .../selftests/bpf/progs/verifier_equations.c  | 14 +++++
- .../selftests/bpf/progs/verifier_spill_fill.c | 11 +++-
- 3 files changed, 82 insertions(+), 3 deletions(-)
+ include/linux/bpf_verifier.h                  |  1 +
+ kernel/bpf/states.c                           | 17 +++++-
+ kernel/bpf/verifier.c                         | 10 +++
+ .../selftests/bpf/progs/verifier_spill_fill.c | 61 +++++++++++++++++--
+ 4 files changed, 83 insertions(+), 6 deletions(-)
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 28b90c9af60..369d92590ce 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -4014,6 +4014,63 @@ static void scalar_from_halves32(struct scalar *s, struct tnum lo, u32 lo_min,
- 	scalar_bounds_sync(s);
+diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
+index afb6fb2ba7e..4c019ac2544 100644
+--- a/include/linux/bpf_verifier.h
++++ b/include/linux/bpf_verifier.h
+@@ -3126,6 +3126,7 @@ bool bpf_same_memory_origin(const struct bpf_reg_state *reg_a,
+ void bpf_blur_far_offset(struct bpf_verifier_env *env, struct bpf_reg_state *reg);
+ void bpf_trim_pkt_range(struct bpf_reg_state *reg, s64 smax);
+ void scalar_set_unknown(struct scalar *s);
++void bpf_scalar_forget_low32(struct scalar *s);
+ void scalar_set_const(struct scalar *s, u64 imm);
+ void scalar_step_scale(struct scalar *dst, s64 amount);
+ void scalar_add(struct scalar *dst, const struct scalar *a, const struct scalar *b);
+diff --git a/kernel/bpf/states.c b/kernel/bpf/states.c
+index 4a2dbe48b26..4968b58bd65 100644
+--- a/kernel/bpf/states.c
++++ b/kernel/bpf/states.c
+@@ -168,6 +168,7 @@ static bool pkt_range_safe(const struct bpf_reg_state *rold, const struct bpf_re
  }
  
-+/*
-+ * The low 32 bits of a 4 or 8-byte scalar spill: on little endian, the half
-+ * of the slot farther from FP.
-+ */
-+static bool stack_low_half32(const struct bpf_stack_state *ss, struct tnum *t,
-+			     u32 *min, u32 *max)
+ static void __clean_func_state(struct bpf_verifier_env *env,
++			       struct bpf_verifier_state *vst,
+ 			       struct bpf_func_state *st,
+ 			       u16 live_regs, int frame)
+ {
+@@ -246,6 +247,20 @@ static void __clean_func_state(struct bpf_verifier_env *env,
+ 					/* keep what is known about the low half */
+ 					if (bpf_register_is_null(spill))
+ 						continue;
++					/*
++					 * On little endian the live half holds the high
++					 * 32 bits of an 8-byte spill: keep them. The dead
++					 * half stays STACK_SPILL, nothing reads it ahead.
++					 */
++					if (bpf_spill_size(bpf_stack_slot(st, i)) == BPF_REG_SIZE &&
++					    !IS_ENABLED(CONFIG_CPU_BIG_ENDIAN)) {
++						u64 xreg = bpf_xreg(frame, bpf_spi_to_xreg(i));
++
++						spill->id = 0;
++						bpf_scalar_forget_low32(scalar_of(spill));
++						bpf_equations_forget_xreg(env, vst, xreg);
++						continue;
++					}
+ 					for (j = 0; j < 4; j++) {
+ 						u8 *t = &bpf_stack_slot(st, i)->slot_type[j];
+ 
+@@ -270,7 +285,7 @@ int bpf_clean_verifier_state(struct bpf_verifier_env *env, struct bpf_verifier_s
+ 	if (err)
+ 		return err;
+ 	for (i = 0; i <= st->curframe; i++)
+-		__clean_func_state(env, st->frame[i], bpf_frame_live_regs(env, st, i), i);
++		__clean_func_state(env, st, st->frame[i], bpf_frame_live_regs(env, st, i), i);
+ 	bpf_equations_clean(env, st);
+ 	return bpf_renumber_ids(env, st);
+ }
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 369d92590ce..179267754d8 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -4071,6 +4071,16 @@ static bool stack_write_high_half32(struct bpf_verifier_env *env,
+ 	return true;
+ }
+ 
++/* Forget the low 32 bits of @s, keep its high 32 bits */
++void bpf_scalar_forget_low32(struct scalar *s)
 +{
-+	int spill = bpf_is_spilled_scalar_reg(ss) ? bpf_spill_size(ss) : 0;
++	struct tnum t;
++	u32 min, max;
 +
-+	if (spill != BPF_REG_SIZE && spill != BPF_REG_SIZE / 2)
-+		return false;
-+	scalar_half32(scalar_of(&ss->spilled_ptr), false, t, min, max);
-+	return true;
-+}
-+
-+/*
-+ * On little endian, a 4-byte scalar store into the half of a slot closer to
-+ * FP sets the high 32 bits of the slot. When the low 32 bits are those of a
-+ * scalar spill, the slot becomes an 8-byte scalar spill of both: otherwise
-+ * the stored value would be lost, as only a spill at the start of a slot is
-+ * tracked. The slot is not a copy of the stored register, so its equation
-+ * is forgotten.
-+ */
-+static bool stack_write_high_half32(struct bpf_verifier_env *env,
-+				    struct bpf_func_state *state, int off, int spi,
-+				    struct bpf_reg_state *reg, struct bpf_insn *insn)
-+{
-+	struct bpf_stack_state *ss = bpf_stack_slot(state, spi);
-+	bool stores_scalar = reg ? reg->type == SCALAR_VALUE : is_bpf_st_mem(insn);
-+	struct tnum hi, lo;
-+	u32 hi_min, hi_max, lo_min, lo_max;
-+	struct bpf_reg_state *tmp_reg;
-+
-+	if (IS_ENABLED(CONFIG_CPU_BIG_ENDIAN) || !env->bpf_capable || !stores_scalar)
-+		return false;
-+	if (!(off % BPF_REG_SIZE) || !stack_low_half32(ss, &lo, &lo_min, &lo_max))
-+		return false;
-+
-+	if (reg) {
-+		scalar_half32(scalar_of(reg), false, &hi, &hi_min, &hi_max);
-+	} else {
-+		hi = tnum_const((u32)insn->imm);
-+		hi_min = (u32)insn->imm;
-+		hi_max = hi_min;
-+	}
-+	tmp_reg = &env->fake_reg[0];
-+	memset(tmp_reg, 0, sizeof(*tmp_reg));
-+	tmp_reg->type = SCALAR_VALUE;
-+	scalar_from_halves32(scalar_of(tmp_reg), lo, lo_min, lo_max, hi, hi_min, hi_max);
-+	scalar_of(tmp_reg)->from_unproven = (reg && scalar_of(reg)->from_unproven) ||
-+					    scalar_of(&ss->spilled_ptr)->from_unproven;
-+	save_register_state(env, state, spi, tmp_reg, BPF_REG_SIZE);
-+	bpf_equations_forget_xreg(env, env->cur_state,
-+				  bpf_xreg(state->frameno, bpf_spi_to_xreg(spi)));
-+	return true;
++	scalar_half32(s, true, &t, &min, &max);
++	scalar_from_halves32(s, tnum_subreg(tnum_unknown), 0, U32_MAX, t, min, max);
 +}
 +
  /* check_stack_{read,write}_fixed_off functions track spill/fill of registers,
   * stack boundary and alignment are checked in check_mem_access()
   */
-@@ -4075,6 +4132,9 @@ static int check_stack_write_fixed_off(struct bpf_verifier_env *env,
- 		return err;
- 
- 	mark_stack_slot_scratched(env, spi);
-+	if (size == BPF_REG_SIZE / 2 &&
-+	    stack_write_high_half32(env, state, off, spi, reg, insn))
-+		return 0;
- 	if (reg && !(off % BPF_REG_SIZE) && reg->type == SCALAR_VALUE && env->bpf_capable) {
- 		save_register_state(env, state, spi, reg, size);
- 	} else if (!reg && !(off % BPF_REG_SIZE) && is_bpf_st_mem(insn) &&
-diff --git a/tools/testing/selftests/bpf/progs/verifier_equations.c b/tools/testing/selftests/bpf/progs/verifier_equations.c
-index 21a30e6c9b3..6d6824248e3 100644
---- a/tools/testing/selftests/bpf/progs/verifier_equations.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_equations.c
-@@ -590,12 +590,26 @@ INDEX_TEST(write_over_high_half_of_spill, 8, 7,
- 	"r7 = *(u32 *)(r10 - 128);")
- #endif
- 
-+/*
-+ * On little endian the store makes the slot a spill of r6 | 0xffffffff << 32,
-+ * so the read gives a known out-of-bounds range. On big endian the slot holds
-+ * unknown bytes.
-+ */
-+#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-+ONE_TEST(write_over_high_half_read_all,
-+	 __failure __msg("makes fp pointer be out of bounds"), 8,
-+	"r6 &= 7;"
-+	"*(u64 *)(r10 - 128) = r6;"
-+	"*(u32 *)(r10 - 124) = -1;"
-+	"r7 = *(u64 *)(r10 - 128);")
-+#else
- ONE_TEST(write_over_high_half_read_all,
- 	 __failure __msg("math between fp pointer"), 8,
- 	"r6 &= 7;"
- 	"*(u64 *)(r10 - 128) = r6;"
- 	"*(u32 *)(r10 - 124) = -1;"
- 	"r7 = *(u64 *)(r10 - 128);")
-+#endif
- 
- ONE_TEST(write_into_low_half_of_spill, BAD_WRITE, 8,
- 	"r6 &= 7;"
 diff --git a/tools/testing/selftests/bpf/progs/verifier_spill_fill.c b/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
-index 56a316d787a..13b2d7468a9 100644
+index 13b2d7468a9..5558b197584 100644
 --- a/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
 +++ b/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
-@@ -358,7 +358,12 @@ l0_%=:	r0 = 0;						\
+@@ -1421,8 +1421,15 @@ __naked void partial_fill_from_cleaned_pointer_spill(void)
+ }
  
- SEC("tc")
- __description("Spill and refill a u32 const scalar at non 8byte aligned stack addr.  Offset to skb->data")
-+/* On little endian a 4-byte spill into the half of a slot closer to FP is tracked */
+ SEC("raw_tp")
+-__failure
+-__msg("access may be outside object bounds")
++/*
++ * r10 - 4 holds the high 32 bits of r6 on little endian: 0 on both paths.
++ * On big endian it holds the low 32 bits.
++ */
 +#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-+__success __retval(0)
++__success
 +#else
- __failure __msg("invalid access to packet")
++__failure __msg("access may be outside object bounds")
 +#endif
- __naked void addr_offset_to_skb_data(void)
+ __flag(BPF_F_TEST_STATE_FREQ)
+ __naked void imprecise_scalar_spill_half_dead(void)
  {
- 	asm volatile ("					\
-@@ -369,11 +374,11 @@ __naked void addr_offset_to_skb_data(void)
- 	*(u32*)(r10 - 4) = r4;				\
- 	r4 = *(u32*)(r10 - 4);				\
- 	r0 = r2;					\
--	/* r0 += r4 R0=pkt R2=pkt R3=pkt_end R4=umax=U32_MAX */\
-+	/* r0 += r4 R0=pkt R2=pkt R3=pkt_end R4=20 (little endian) */\
- 	r0 += r4;					\
--	/* if (r0 > r3) R0=pkt,umax=U32_MAX R2=pkt R3=pkt_end R4= */\
-+	/* if (r0 > r3) R0=pkt,off=20 R2=pkt R3=pkt_end R4=20 */\
- 	if r0 > r3 goto l0_%=;				\
--	/* r0 = *(u32 *)r2 R0=pkt,umax=U32_MAX R2=pkt R3=pkt_end R4= */\
-+	/* r0 = *(u32 *)r2 R0=pkt,off=20,r=20 R2=pkt,r=20 R3=pkt_end R4=20 */\
- 	r0 = *(u32*)(r2 + 0);				\
- l0_%=:	r0 = 0;						\
- 	exit;						\
+@@ -1443,9 +1450,10 @@ __naked void imprecise_scalar_spill_half_dead(void)
+ 	"goto +0;"
+ 	"*(u64 *)(r10 - 8) = r6;"
+ 	/*
+-	 * Force stack cleanup, only the low half of the spill is alive,
+-	 * so the dead high half is degraded to raw stack bytes.
+-	 * Buggy verifier converted it to STACK_ZERO w/o proper precision propagation.
++	 * Force stack cleanup, only the half of the slot at r10 - 4 is alive.
++	 * Buggy verifier converted it to STACK_ZERO w/o proper precision propagation;
++	 * imprecise_scalar_spill_half_dead_both_halves below checks that the second
++	 * path is not pruned.
+ 	 */
+ 	"goto +0;"
+ 	"r7 = *(u32 *)(r10 - 4);"
+@@ -1460,6 +1468,49 @@ __naked void imprecise_scalar_spill_half_dead(void)
+ : __clobber_all);
+ }
+ 
++/* The same, with 100500 in both halves of r6 */
++SEC("raw_tp")
++__failure
++__msg("access may be outside object bounds")
++__flag(BPF_F_TEST_STATE_FREQ)
++__naked void imprecise_scalar_spill_half_dead_both_halves(void)
++{
++	asm volatile (
++	/*
++	 * Fork two paths: the one explored first spills an imprecise zero,
++	 * the one explored second, an imprecise non-zero scalar.
++	 */
++	"call %[bpf_get_prandom_u32];"
++	"if r0 > 42 goto 1f;"
++	"r6 = 0;"
++	"goto 2f;"
++"1:"
++	/* causes out of bounds access on a second path, whatever half is read */
++	"r6 = 100500;"
++	"r1 = r6;"
++	"r1 <<= 32;"
++	"r6 |= r1;"
++"2:"
++	/* Force a checkpoint before the spill. */
++	"goto +0;"
++	"*(u64 *)(r10 - 8) = r6;"
++	/*
++	 * Force stack cleanup, only the half of the slot at r10 - 4 is alive.
++	 * Buggy verifier converted it to STACK_ZERO w/o proper precision propagation.
++	 */
++	"goto +0;"
++	"r7 = *(u32 *)(r10 - 4);"
++	/* Use r7 as an offset into a one-byte buffer. */
++	"r1 = %[single_byte_buf] ll;"
++	"r1 += r7;"
++	"r0 = *(u8 *)(r1 + 0);"
++	"exit;"
++:
++: __imm(bpf_get_prandom_u32),
++	  __imm_addr(single_byte_buf)
++: __clobber_all);
++}
++
+ /*
+  * The first half-slot of a 64-bit spill holds its low 32 bits on little endian only.
+  * The test spills to r10 - 8. The first four bytes of the slot are an offset into one byte.
 -- 
 2.53.0
 
