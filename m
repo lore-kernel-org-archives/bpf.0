@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683747;
-	b=34fTalmQPeIiUF24aeyX0qSzydbz29Gcf/g1/ryVF2CVNbh9U8e7Cr5GnPpOh2zCQ8M4
-	 eUkZEmpJzTED/uI6HNbF5lB+Ou8UySW5E075hcHTPjfZfL+K7WX2Sz3ZGULfFVw5RUmxN
-	 0GeWZvKfHteMEx6PtFYefUxJHcJ5HfgczV4FuyaI5YDPHF2ZL6qO4Ili7fPBPA4ZsRc6g
-	 yy3eukqi77jPapWKRKbD877v5YQuzp/LlnNf5r3jqQkE3LgL1ON9zeyyXYjZypO5Toyav
-	 2jgcVnSACi2qvulkC3B2/iFxo7m2Ma/LTK+a09H51ElUm6KeXqiIOffo8e7altkFKag==
+	t=1796683750;
+	b=ShyqXhAEL9nDFP+aQpq1EsHUNC4FM/mI9CA2SxJ+MrLv6JHbXC+fIAxlfbpw5IYWKiJL
+	 0LUQHi0A9qvoRqqdtmqvVa/6v1uR6HWUMohTMym73hsr67RLGTa1JOmqibXuJiCwqs7t/
+	 5bmAUISAW2tbvJBwTgzkWSakateTH/ssHlMJf+Leu5eIt+nq+XEqRBvIgemsti9mUJ7Jh
+	 By1svFj5Bd49iDuKQeA9lry4PfvvKGjLsLEF92MVIiJo/rLjafX18a+ZSaXi1ArN55oqk
+	 FP3+2fVlPXnVE8UYbhesQhNgQ9EFGVNdJbYHHaXE14AInCED645coBsbK4NnJ4i2xjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683750;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version;
-	bh=Srt6ZDF/TZsYDqRiy8Pk3nm0L/G0LWX/WQjKsAaXrKw=;
-	b=0QdyegqYp4tBkPKSxJye+A4vNT8RB7ImsTWZo21+2Va1+qzESjep4A0Yf+yP6Pf0+/pX
-	 YKkUMewhqVrXwkuYFovtsTVsMSk/zfS7nl1JmiMyID+aB68LBWwPsumVPGV8jkALx3pv8
-	 aAftwg0RTa1HoT5/L8jyfYZ/tKC8buN2p6Tjk/6f1IXhEhnCG9x6TrAcX9nPV9QJ8EZrJ
-	 I00PmdrGc2+a84ge/uSeeWrDXLHqxkqn+KTAsAfRNkqu2+lBJ7UUhUaqjWPUbA7GRJKsV
-	 01SwVrDmEYwkOzXlEbtDP7HUDQ3ki8D7g2VgmufZi842YYXF1OTKINraxt+XKaroRpg==
+	bh=TE3igCOY3nNb5t/HuFsZp0qk7AgCaz91rf3dPLwQHIw=;
+	b=iHIrmY1jk1HUcdhS/cGBWnI1QLlO9TEOW/KlNg8SzhiutJ5LyiUJC+sU2oMaG74Nb9hW
+	 3iKkjcLBgfpJr1fOdU+lLgWe2hr/OUdmM7LfNAjHoXOSZB1j9QkcWOkHPpkrWt+kiTM0H
+	 LhtoUWN4v6ccKOUEDAyO2m6uh7Ka26Uy+GnjrelKl0Ej9lWTf21HMtcGbnojMhZWEQgrU
+	 d2+4sP7f0XKa9Y4EqZNmEPFq00mYCfQrjcpHbyeDN5BxiejaHtZG0eh18Uy24wd5FDFmm
+	 UQVGWxddWJKx6lfI+uNg5GEYCspHNsRT0AAra9p5oy/ByN2tcV+b4ffmQ8omFzR/XbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=EHRoJ3Ai;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=HMwEGdkg;
 	arc=none smtp.remote-ip=67.231.153.30
 Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87600606A6A3;
-	Mon,  7 Dec 2026 22:49:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87600606A6A3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13DFB606A33F;
+	Mon,  7 Dec 2026 22:49:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13DFB606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=EHRoJ3Ai
-Received: from pps.filterd (m0528005.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JVoSM4179330;
-	Mon, 7 Dec 2026 14:48:06 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=HMwEGdkg
+Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JVoKP664660;
+	Mon, 7 Dec 2026 14:48:03 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=Srt6ZDF/TZsYDqRiy8Pk3nm0L/G0LWX/WQjKs
-	AaXrKw=; b=EHRoJ3AiIzfRyTkF7yXvZf2jviBDBOhH2xEGohfAsFxRTOMS5pfS1
-	SGEyfW3ELmE/7shXWrDE/6yUPJg4KAvj48VBCcyju7MHn+ouBiCY9XUk/rl0Rwmt
-	PMLa7IQh44h0lrZaHxGIK8mztd7/mKMc05jPvpBA8oHplOK4pbe80zrQbXGcORll
-	yxriH7Ddp3iEC9waYZefTcOQcXDFkstZOefijEY2IIjz6ry7Jp7x9rsIKfxfxesC
-	7q6SXi8QTTiLnmV4Io+gYKKCldNtcI0v01rg6SxmMRiaPqkpo0Zegma/dK4U1cfx
-	Wg303h2xoDhH/Wik+/nFm/DHlNbmblwRg==
+	pps82601-s2048-2026-q3; bh=TE3igCOY3nNb5t/HuFsZp0qk7AgCaz91rf3dP
+	LwQHIw=; b=HMwEGdkg/BRSU/K70wc2JKurYMQAzvaS1b9Dz9EXDlkWUH032hf5F
+	HmNd1JsA2sNrH5SDcsaNiEengR4V6scMrfZatnVhuf3rYcvCCiGDFXhU4dComjL4
+	M54qzaYS4/ESpep7FTpMc8mPi/oidAK2t4kZALGYTyGMU2Gje63tFACGvr95goNN
+	ZOy+u8RlYhuNbWH+qozInrl6g0GhIvCs7AEho6k5N5iy/GEcofINeX1L2PDZ0dAM
+	sXnqcUAmqs2bcNQIn87Gigzkq7T82ApVgmYSMRRdYJxyL+kroaol5uYtzx1ewXHq
+	GlVfoXqynsmlqARoZrcQ6q1+2IWLFW0GA==
 Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jd52nsuwq-3
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jch0fde62-2
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 07 Dec 2026 14:48:06 -0800 (PST)
+	Mon, 07 Dec 2026 14:48:02 -0800 (PST)
 Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
  (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Mon, 7 Dec
- 2026 22:48:04 +0000
+ 2026 22:48:01 +0000
 From: Todd Freed <toddfreed@meta.com>
 To: <netdev@vger.kernel.org>
 CC: "David S. Miller" <davem@davemloft.net>,
@@ -121,9 +121,9 @@ CC: "David S. Miller" <davem@davemloft.net>,
  Fastabend <john.fastabend@gmail.com>,
         Stanislav Fomichev <sdf@fomichev.me>,
         Alexandre Cassen <acassen@corp.free.fr>
-Subject: [PATCH net-next v4 12/13] selftests: tc-testing: add tests for the psp action
-Date: Mon, 7 Dec 2026 14:47:25 -0800
-Message-ID: <20261207224731.1740952-13-toddfreed@meta.com>
+Subject: [PATCH net-next v4 08/13] net/sched: flower: add psp_spi, psp_ver, and psp_dev matches
+Date: Mon, 7 Dec 2026 14:47:21 -0800
+Message-ID: <20261207224731.1740952-9-toddfreed@meta.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261207224731.1740952-1-toddfreed@meta.com>
 References: <20261207224731.1740952-1-toddfreed@meta.com>
@@ -138,510 +138,362 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-Proofpoint-GUID: 0DMOt_3t1kGB_wru6Y_IrqAPmojDbBV6
-X-Proofpoint-ORIG-GUID: 0DMOt_3t1kGB_wru6Y_IrqAPmojDbBV6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX5e2kKmI7Dmri
- 1WLHyhqDXmdM3YX/JntsfKP1NTqmhP+0Lyu1a3MJ9msvsQRS9qDSlnQ7UoUREeo6OdBYBUuBMNc
- GmfMW39577ZCurfeTUNtS4UNyIThRgs=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfXx0M3S2SpStPj
- FiZiLmqeLh9Bsr5ZnxwDDf5dwqg/fUF5zX/BQ29M5dThWzLKh02GOQjPGHX0fsb9DjrhdkZ2xS2
- 55zXZ+7mfebZzjLvO7Kwf6WjfPry7kgcH9R25dBx86K0LhaeRhn0Zy+X1zC7obi4EMSCrGTDitJ
- qCYEw4mwgys49jx8XOnc5NKJDWD7z8KD/u8sFmMkjnjxkcTIUFNoZZJr5fizC6e8Vga+EZPi5P9
- V+YBzlv50ILvnGCyCX75HNDNQ/0c2AtXRa8w8Y97NHsnvMk4QIc1exWBWoA4s3NuCiKt26p1oSk
- t4MT3KW5xR55i0pCp5XmKGdmy+n5SXAXyyoUyV86cdDH4TRvJDIebcftsY4TUTP9SDlkg2KBXDV
- AP5X/u6l9T98GFckWSQ+JgjX9hU9VVEliVnN81p/cw5S5MMmrs76OozvoqxeszUnXlin6PY4N8m
- FJ33i9hp2AD5/KJYzRQ==
-X-Authority-Analysis: v=2.4 cv=S7hMU4sP c=1 sm=1 tr=0 ts=6b1737a6 cx=c_pps
+X-Authority-Analysis: v=2.4 cv=MtjHeGae c=1 sm=1 tr=0 ts=6b1737a3 cx=c_pps
  a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=jCddH8ec0KUNCymVuxII:22 a=VabnemYjAAAA:8 a=9j4IQkXZfjSUHsAYhOIA:9
+ a=JnKecZnUtZousrUlYMGU:22 a=VabnemYjAAAA:8 a=yTY9RDNjto_UKInJn5oA:9
  a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfXw4aIvGfXPcwE
+ aODnKCkjl/S3y/fzHPa5dq0dItw8aGitfOd3f3ojmAGfvNXTBw8nfftAUOj4AEkr9MtUALR3+uP
+ WAtX1CGprqosEyNs20ejQQGJgNlfS27xd7316Ld5JIqv3tmNocRmVM7Rqdn/AjukQZelMiEepDj
+ VnSSSV3LegL//ET6o8cgGsFcc1G3UCvCbsXXhDowmh2uyMHz4YyvacKl9AfQkjDhK1KqlcoG5Qd
+ CX3Y5XaAJcikzhes5adrt0pMrHwb3gGDH+vxPHdPCOdOZ+dVvCgbr7snbR82vBY0efrz8gOyYT5
+ o1+arhqDqq5+GVcJYZ8oYzyRu5zKK62UQWsGBOy/cGgbAEXfWCHFikx1gDaMfgonp7cD1kBw+Bg
+ bBdoJiLwxb/4YEHo4PZVjYL1qfC+o6xIJd/It8qXbP/fFRpGhsLxhFh0voKSsWxAIHbBj42hrmX
+ QookCHxBQ9B7e3Z23jA==
+X-Proofpoint-GUID: 58icZIqK2qSMvfXn4WEmNx-7_rUpAGl8
+X-Proofpoint-ORIG-GUID: 58icZIqK2qSMvfXn4WEmNx-7_rUpAGl8
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX0nb3QGXPMVGj
+ gsNOerjk5ip15b9W/hSmH36xCYwqHdZqilO2+OJhE0uKDG83J9qiuzI0eXs4vCI+T2AwEKaFfA6
+ 3UpidbnWh3BGYMk9hVYxEjW5DVvkS7o=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 
-Add / replace / delete / flush psp decap actions, check that
-associations which don't exist are rejected, and add flower filters
-matching on psp_spi, psp_ver and psp_dev, out of range psp_ver and
-psp_dev rejected.
+Add a flow dissector key filled from the PSP Rx state (SKB_EXT_PSP) the
+device attached to a decrypted packet, and corresponding flower matches:
+the SPI the packet was decrypted with (psp_spi, with a mask), the PSP
+version (psp_ver), and the ID of the PSP device which decrypted it
+(psp_dev).
 
-The tests of rejected actions match the kernel's extack message, so
-that they don't pass on tc's own argument checks. tc itself refuses
-decap with an association, and encap without one, so those kernel
-checks aren't covered here.
+For example, to take the packets of one Rx SPI (allocated with
+rx-spi-alloc), and remove their PSP state so that they can be forwarded:
 
-Creating associations takes the PSP netlink family and a PSP device;
-the drv-net psp.py test covers actions using them.
+  tc filter add dev eth0 ingress protocol ipv6 flower
+      psp_spi 0x80000001 psp_ver 0 psp_dev 1
+      action psp decap
 
-The tests need a tc with the psp action and the flower psp_* keys; they
-skip without it (dependsOn).
+Together these matches tie a rule to one Rx SPI, in a form which
+hardware can match on (offload comes in a follow-up series). The SPI is
+only unique on its PSP device, and is allocated for one PSP version.
+This matches the per-packet check that PSP sockets have against their
+association, with an important exception - the generation of the device
+key is not checked.
+
+This means that a rule for an SPI could match packets after two device
+key rotations, if the device allocates the same SPI again (which it is
+free to do).
+
+Userspace is responsible for handling this. It must replace a rule which
+matches on SPI before the device key has had two rotations. The existing
+key rotation notification may be used for this purpose.
+
+No driver offloads these matches yet, and some drivers offload a rule
+without checking which keys it uses, so it would match without them.
+Don't offload a rule which uses them, and reject it with skip_sw. A
+rule which isn't offloaded is not on the filter's hw list either, so
+it isn't offloaded later when the block gets another device.
+
+Note that these flower matches only ever match packets which were
+decrypted, even if the mask is 0. So "psp_spi 0/0" matches any decrypted
+PSP packet.
 
 Signed-off-by: Todd Freed <toddfreed@meta.com>
 ---
- tools/testing/selftests/tc-testing/config     |   2 +
- .../tc-testing/tc-tests/actions/psp.json      | 427 ++++++++++++++++++
- tools/testing/selftests/tc-testing/tdc.sh     |   1 +
- 3 files changed, 430 insertions(+)
- create mode 100644 tools/testing/selftests/tc-testing/tc-tests/actions/psp.json
+ Documentation/netlink/specs/tc.yaml | 19 +++++++
+ include/linux/skbuff.h              |  4 ++
+ include/net/flow_dissector.h        | 18 +++++++
+ include/uapi/linux/pkt_cls.h        |  5 ++
+ net/core/flow_dissector.c           | 27 ++++++++++
+ net/sched/cls_flower.c              | 77 +++++++++++++++++++++++++++++
+ 6 files changed, 150 insertions(+)
 
-diff --git a/tools/testing/selftests/tc-testing/config b/tools/testing/selftests/tc-testing/config
-index 0e5618be0335..7828161cc3c8 100644
---- a/tools/testing/selftests/tc-testing/config
-+++ b/tools/testing/selftests/tc-testing/config
-@@ -101,6 +101,8 @@ CONFIG_NET_ACT_TUNNEL_KEY=m
- CONFIG_NET_ACT_CT=m
- CONFIG_NET_ACT_MPLS=m
- CONFIG_NET_ACT_GATE=m
-+CONFIG_INET_PSP=y
-+CONFIG_NET_ACT_PSP=m
- CONFIG_NET_IFE_SKBMARK=m
- CONFIG_NET_IFE_SKBPRIO=m
- CONFIG_NET_IFE_SKBTCINDEX=m
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/actions/psp.json b/tools/testing/selftests/tc-testing/tc-tests/actions/psp.json
-new file mode 100644
-index 000000000000..f503aa280709
---- /dev/null
-+++ b/tools/testing/selftests/tc-testing/tc-tests/actions/psp.json
-@@ -0,0 +1,427 @@
-+[
-+    {
-+        "id": "8357",
-+        "name": "Add psp decap action",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp decap index 1",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions get action psp index 1",
-+        "matchPattern": "action order [0-9]+: psp decap pipe.*index 1 ref",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "7676",
-+        "name": "Add psp decap action with drop control",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp decap drop index 2",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions get action psp index 2",
-+        "matchPattern": "action order [0-9]+: psp decap drop.*index 2 ref",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "9a26",
-+        "name": "Add psp decap action without index",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp decap",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp decap pipe",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "156e",
-+        "name": "Replace psp decap action",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ],
-+            "$TC actions add action psp decap index 3"
-+        ],
-+        "cmdUnderTest": "$TC actions replace action psp decap pass index 3",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions get action psp index 3",
-+        "matchPattern": "action order [0-9]+: psp decap pass.*index 3 ref",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "006b",
-+        "name": "Add psp action with an existing index",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ],
-+            "$TC actions add action psp decap index 4"
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp decap pass index 4 2>&1 | grep -q 'PSP action already exists'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions get action psp index 4",
-+        "matchPattern": "action order [0-9]+: psp decap pipe.*index 4 ref",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "3f41",
-+        "name": "Delete psp action",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ],
-+            "$TC actions add action psp decap index 5"
-+        ],
-+        "cmdUnderTest": "$TC actions del action psp index 5",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "2b21",
-+        "name": "Flush psp actions",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ],
-+            "$TC actions add action psp decap index 6",
-+            "$TC actions add action psp decap drop index 7"
-+        ],
-+        "cmdUnderTest": "$TC actions flush action psp",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "2d50",
-+        "name": "Add psp action without encap or decap",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp index 12 2>&1 | grep -q 'Missing PSP action, encap or decap'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "3203",
-+        "name": "Add psp encap action with an unknown assoc",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp encap assoc 4294967295 index 9 2>&1 | grep -q 'PSP association not found'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "a744",
-+        "name": "Add flower psp_spi filter with psp decap",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi && $TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_spi 0x1234 action psp decap",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_spi 0x1234.*psp decap pipe",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "be4e",
-+        "name": "Add flower psp_spi filter with mask",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ipv6 pref 1 flower psp_spi 0x80001234/0x8000ffff action drop",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_spi 0x80001234/0x8000ffff",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "4e1f",
-+        "name": "Add flower psp_spi, psp_ver and psp_dev filter with psp decap",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi && $TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_spi 0x1234 psp_ver 1 psp_dev 7 action psp decap",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_spi 0x1234.*psp_ver 1.*psp_dev 7.*psp decap pipe",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "7c3a",
-+        "name": "Add flower psp_ver 0 filter",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ipv6 pref 1 flower psp_ver 0 action drop",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_ver 0",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "b58d",
-+        "name": "Add flower psp_ver filter with an invalid version",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_ver 4 action drop",
-+        "expExitCode": "2",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_ver",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "2f96",
-+        "name": "Add flower psp_dev filter with an invalid device",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_dev 65536 action drop",
-+        "expExitCode": "2",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_dev",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "d0fe",
-+        "name": "Add flower psp_dev filter with device 0",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_dev 0 action drop",
-+        "expExitCode": "2",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_dev",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    }
-+]
-diff --git a/tools/testing/selftests/tc-testing/tdc.sh b/tools/testing/selftests/tc-testing/tdc.sh
-index 25cdc256287d..433af92364ac 100755
---- a/tools/testing/selftests/tc-testing/tdc.sh
-+++ b/tools/testing/selftests/tc-testing/tdc.sh
-@@ -24,6 +24,7 @@ try_modprobe act_mpls
- try_modprobe act_nat
- try_modprobe act_pedit
- try_modprobe act_police
-+try_modprobe act_psp
- try_modprobe act_sample
- try_modprobe act_simple
- try_modprobe act_skbedit
+diff --git a/Documentation/netlink/specs/tc.yaml b/Documentation/netlink/specs/tc.yaml
+index 67445b247a1c..65d01c7afb65 100644
+--- a/Documentation/netlink/specs/tc.yaml
++++ b/Documentation/netlink/specs/tc.yaml
+@@ -2939,6 +2939,25 @@ attribute-sets:
+         byte-order: big-endian
+         enum: flower-key-ctrl-flags
+         enum-as-flags: true
++      -
++        name: key-psp-spi
++        type: u32
++        byte-order: big-endian
++      -
++        name: key-psp-spi-mask
++        type: u32
++        byte-order: big-endian
++      -
++        name: key-psp-version
++        type: u8
++        checks:
++          max: 3
++      -
++        name: key-psp-dev
++        type: u32
++        checks:
++          min: 1
++          max: 65535
+   -
+     name: flower-key-enc-opts-attrs
+     name-prefix: tca-flower-key-enc-opts-
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index 616a330d0fc9..9b7d1f2fe59a 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -1669,6 +1669,10 @@ void skb_flow_dissect_hash(const struct sk_buff *skb,
+ 			   struct flow_dissector *flow_dissector,
+ 			   void *target_container);
+ 
++void skb_flow_dissect_psp(const struct sk_buff *skb,
++			  struct flow_dissector *flow_dissector,
++			  void *target_container);
++
+ static inline __u32 skb_get_hash_net(const struct net *net, struct sk_buff *skb)
+ {
+ 	if (!skb->l4_hash && !skb->sw_hash)
+diff --git a/include/net/flow_dissector.h b/include/net/flow_dissector.h
+index ced79dc8e856..151ae03d5ad5 100644
+--- a/include/net/flow_dissector.h
++++ b/include/net/flow_dissector.h
+@@ -339,6 +339,23 @@ struct flow_dissector_key_cfm {
+ 	u8	opcode;
+ };
+ 
++/**
++ * struct flow_dissector_key_psp - PSP Rx state of a decrypted packet
++ * @spi: SPI of the PSP association the packet was decrypted with
++ * @dev_id: ID of the PSP device which decrypted the packet
++ * @version: PSP version (enum psp_version) the packet was decrypted with
++ * @present: packet was decrypted by a PSP device
++ *
++ * Taken from the PSP Rx state the device attached to the skb, not from the
++ * packet, which no longer carries the PSP header.
++ */
++struct flow_dissector_key_psp {
++	__be32	spi;
++	u16	dev_id;
++	u8	version;
++	u8	present;
++};
++
+ #define FLOW_DIS_CFM_MDL_MASK GENMASK(7, 5)
+ #define FLOW_DIS_CFM_MDL_MAX 7
+ 
+@@ -376,6 +393,7 @@ enum flow_dissector_key_id {
+ 	FLOW_DISSECTOR_KEY_L2TPV3, /* struct flow_dissector_key_l2tpv3 */
+ 	FLOW_DISSECTOR_KEY_CFM, /* struct flow_dissector_key_cfm */
+ 	FLOW_DISSECTOR_KEY_IPSEC, /* struct flow_dissector_key_ipsec */
++	FLOW_DISSECTOR_KEY_PSP, /* struct flow_dissector_key_psp */
+ 
+ 	FLOW_DISSECTOR_KEY_MAX,
+ };
+diff --git a/include/uapi/linux/pkt_cls.h b/include/uapi/linux/pkt_cls.h
+index 14cff8f5da74..0cfa7425404b 100644
+--- a/include/uapi/linux/pkt_cls.h
++++ b/include/uapi/linux/pkt_cls.h
+@@ -561,6 +561,11 @@ enum {
+ 	TCA_FLOWER_KEY_ENC_FLAGS,	/* be32 */
+ 	TCA_FLOWER_KEY_ENC_FLAGS_MASK,	/* be32 */
+ 
++	TCA_FLOWER_KEY_PSP_SPI,		/* be32 */
++	TCA_FLOWER_KEY_PSP_SPI_MASK,	/* be32 */
++	TCA_FLOWER_KEY_PSP_VERSION,	/* u8, enum psp_version */
++	TCA_FLOWER_KEY_PSP_DEV,		/* u32, PSP device ID */
++
+ 	__TCA_FLOWER_MAX,
+ };
+ 
+diff --git a/net/core/flow_dissector.c b/net/core/flow_dissector.c
+index 1be6c739e3c7..95d3fa3b1568 100644
+--- a/net/core/flow_dissector.c
++++ b/net/core/flow_dissector.c
+@@ -28,6 +28,7 @@
+ #include <linux/ptp_classify.h>
+ #include <net/flow_dissector.h>
+ #include <net/pkt_cls.h>
++#include <net/psp/types.h>
+ #include <scsi/fc/fc_fcoe.h>
+ #include <uapi/linux/batadv_packet.h>
+ #include <linux/bpf.h>
+@@ -511,6 +512,32 @@ void skb_flow_dissect_hash(const struct sk_buff *skb,
+ }
+ EXPORT_SYMBOL(skb_flow_dissect_hash);
+ 
++void skb_flow_dissect_psp(const struct sk_buff *skb,
++			  struct flow_dissector *flow_dissector,
++			  void *target_container)
++{
++#if IS_ENABLED(CONFIG_INET_PSP)
++	struct flow_dissector_key_psp *key;
++	struct psp_skb_ext *pse;
++
++	if (!dissector_uses_key(flow_dissector, FLOW_DISSECTOR_KEY_PSP))
++		return;
++
++	pse = skb_ext_find(skb, SKB_EXT_PSP);
++	if (!pse)
++		return;
++
++	key = skb_flow_dissector_target(flow_dissector,
++					FLOW_DISSECTOR_KEY_PSP,
++					target_container);
++	key->spi = pse->spi;
++	key->dev_id = pse->dev_id;
++	key->version = pse->version;
++	key->present = 1;
++#endif
++}
++EXPORT_SYMBOL(skb_flow_dissect_psp);
++
+ static enum flow_dissect_ret
+ __skb_flow_dissect_mpls(const struct sk_buff *skb,
+ 			struct flow_dissector *flow_dissector,
+diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
+index 23eba4a00a94..744efd01e77f 100644
+--- a/net/sched/cls_flower.c
++++ b/net/sched/cls_flower.c
+@@ -35,6 +35,7 @@
+ #include <net/dst_metadata.h>
+ 
+ #include <uapi/linux/netfilter/nf_conntrack_common.h>
++#include <uapi/linux/psp.h>
+ 
+ #define TCA_FLOWER_KEY_CT_FLAGS_MAX \
+ 		((__TCA_FLOWER_KEY_CT_FLAGS_MAX - 1) << 1)
+@@ -81,6 +82,7 @@ struct fl_flow_key {
+ 	struct flow_dissector_key_l2tpv3 l2tpv3;
+ 	struct flow_dissector_key_ipsec ipsec;
+ 	struct flow_dissector_key_cfm cfm;
++	struct flow_dissector_key_psp psp;
+ } __aligned(BITS_PER_LONG / 8); /* Ensure that we can do comparisons as longs. */
+ 
+ struct fl_flow_mask_range {
+@@ -343,6 +345,7 @@ TC_INDIRECT_SCOPE int fl_classify(struct sk_buff *skb,
+ 				    ARRAY_SIZE(fl_ct_info_to_flower_map),
+ 				    post_ct, zone);
+ 		skb_flow_dissect_hash(skb, &mask->dissector, &skb_key);
++		skb_flow_dissect_psp(skb, &mask->dissector, &skb_key);
+ 		skb_flow_dissect(skb, &mask->dissector, &skb_key,
+ 				 FLOW_DISSECTOR_F_STOP_BEFORE_ENCAP);
+ 
+@@ -465,6 +468,16 @@ static int fl_hw_replace_filter(struct tcf_proto *tp,
+ 	bool skip_sw = tc_skip_sw(f->flags);
+ 	int err = 0;
+ 
++	/* No driver offloads the PSP matches yet, and some offload a rule
++	 * without checking which keys it uses: it would match without them
++	 */
++	if (dissector_uses_key(&f->mask->dissector, FLOW_DISSECTOR_KEY_PSP)) {
++		if (!skip_sw)
++			return 0;
++		NL_SET_ERR_MSG_MOD(extack, "PSP matches can't be offloaded");
++		return -EOPNOTSUPP;
++	}
++
+ 	cls_flower.rule = flow_rule_alloc(tcf_exts_num_actions(&f->exts));
+ 	if (!cls_flower.rule)
+ 		return -ENOMEM;
+@@ -633,6 +646,12 @@ static void *fl_get(struct tcf_proto *tp, u32 handle)
+ 	return __fl_get(head, handle);
+ }
+ 
++/* SKB_EXT_PSP holds the PSP device ID in 16 bits, and IDs start at 1 */
++static const struct netlink_range_validation fl_psp_dev_range = {
++	.min = 1,
++	.max = U16_MAX,
++};
++
+ static const struct nla_policy fl_policy[TCA_FLOWER_MAX + 1] = {
+ 	[TCA_FLOWER_UNSPEC]		= { .strict_start_type =
+ 						TCA_FLOWER_L2_MISS },
+@@ -745,6 +764,12 @@ static const struct nla_policy fl_policy[TCA_FLOWER_MAX + 1] = {
+ 	[TCA_FLOWER_KEY_SPI]		= { .type = NLA_U32 },
+ 	[TCA_FLOWER_KEY_SPI_MASK]	= { .type = NLA_U32 },
+ 	[TCA_FLOWER_L2_MISS]		= NLA_POLICY_MAX(NLA_U8, 1),
++	[TCA_FLOWER_KEY_PSP_SPI]	= { .type = NLA_BE32 },
++	[TCA_FLOWER_KEY_PSP_SPI_MASK]	= { .type = NLA_BE32 },
++	[TCA_FLOWER_KEY_PSP_VERSION]	= NLA_POLICY_MAX(NLA_U8,
++						       PSP_VERSION_HDR0_AES_GMAC_256),
++	[TCA_FLOWER_KEY_PSP_DEV]	= NLA_POLICY_FULL_RANGE(NLA_U32,
++							&fl_psp_dev_range),
+ 	[TCA_FLOWER_KEY_CFM]		= { .type = NLA_NESTED },
+ 	[TCA_FLOWER_KEY_ENC_FLAGS]	= NLA_POLICY_MASK(NLA_BE32,
+ 							  TCA_FLOWER_KEY_ENC_FLAGS_POLICY_MASK),
+@@ -2077,6 +2102,34 @@ static int fl_set_key(struct net *net, struct nlattr *tca_opts,
+ 			return ret;
+ 	}
+ 
++	if (tb[TCA_FLOWER_KEY_PSP_SPI_MASK] && !tb[TCA_FLOWER_KEY_PSP_SPI]) {
++		NL_SET_ERR_ATTR_MISS(extack, tca_opts, TCA_FLOWER_KEY_PSP_SPI);
++		return -EINVAL;
++	}
++	if (tb[TCA_FLOWER_KEY_PSP_SPI] || tb[TCA_FLOWER_KEY_PSP_VERSION] ||
++	    tb[TCA_FLOWER_KEY_PSP_DEV]) {
++		if (!IS_ENABLED(CONFIG_INET_PSP)) {
++			NL_SET_ERR_MSG(extack, "PSP isn't enabled");
++			return -EOPNOTSUPP;
++		}
++		fl_set_key_val(tb, &key->psp.spi, TCA_FLOWER_KEY_PSP_SPI,
++			       &mask->psp.spi, TCA_FLOWER_KEY_PSP_SPI_MASK,
++			       sizeof(key->psp.spi));
++		if (tb[TCA_FLOWER_KEY_PSP_VERSION]) {
++			key->psp.version =
++				nla_get_u8(tb[TCA_FLOWER_KEY_PSP_VERSION]);
++			mask->psp.version = 0xff;
++		}
++		if (tb[TCA_FLOWER_KEY_PSP_DEV]) {
++			key->psp.dev_id =
++				nla_get_u32(tb[TCA_FLOWER_KEY_PSP_DEV]);
++			mask->psp.dev_id = 0xffff;
++		}
++		/* Only match packets which were actually decrypted */
++		key->psp.present = 1;
++		mask->psp.present = 0xff;
++	}
++
+ 	if (tb[TCA_FLOWER_KEY_ENC_IPV4_SRC] ||
+ 	    tb[TCA_FLOWER_KEY_ENC_IPV4_DST]) {
+ 		key->enc_control.addr_type = FLOW_DISSECTOR_KEY_IPV4_ADDRS;
+@@ -2263,6 +2316,8 @@ static void fl_init_dissector(struct flow_dissector *dissector,
+ 			     FLOW_DISSECTOR_KEY_IPSEC, ipsec);
+ 	FL_KEY_SET_IF_MASKED(mask, keys, cnt,
+ 			     FLOW_DISSECTOR_KEY_CFM, cfm);
++	FL_KEY_SET_IF_MASKED(mask, keys, cnt,
++			     FLOW_DISSECTOR_KEY_PSP, psp);
+ 
+ 	skb_flow_dissector_init(dissector, keys, cnt);
+ }
+@@ -3651,6 +3706,28 @@ static int fl_dump_key(struct sk_buff *skb, struct net *net,
+ 			    sizeof(key->ipsec.spi)))
+ 		goto nla_put_failure;
+ 
++	if (mask->psp.present &&
++	    fl_dump_key_val(skb, &key->psp.spi, TCA_FLOWER_KEY_PSP_SPI,
++			    &mask->psp.spi, TCA_FLOWER_KEY_PSP_SPI_MASK,
++			    sizeof(key->psp.spi)))
++		goto nla_put_failure;
++	/* With a 0 SPI mask and no version or device, the SPI still carries
++	 * the match on a decrypted packet: dump it with its mask
++	 */
++	if (mask->psp.present && !mask->psp.spi && !mask->psp.version &&
++	    !mask->psp.dev_id &&
++	    (nla_put(skb, TCA_FLOWER_KEY_PSP_SPI, sizeof(key->psp.spi),
++		     &key->psp.spi) ||
++	     nla_put(skb, TCA_FLOWER_KEY_PSP_SPI_MASK, sizeof(mask->psp.spi),
++		     &mask->psp.spi)))
++		goto nla_put_failure;
++	if (mask->psp.version &&
++	    nla_put_u8(skb, TCA_FLOWER_KEY_PSP_VERSION, key->psp.version))
++		goto nla_put_failure;
++	if (mask->psp.dev_id &&
++	    nla_put_u32(skb, TCA_FLOWER_KEY_PSP_DEV, key->psp.dev_id))
++		goto nla_put_failure;
++
+ 	if ((key->basic.ip_proto == IPPROTO_TCP ||
+ 	     key->basic.ip_proto == IPPROTO_UDP ||
+ 	     key->basic.ip_proto == IPPROTO_SCTP) &&
 -- 
 2.53.1-Meta
 
