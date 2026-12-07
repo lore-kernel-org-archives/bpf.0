@@ -1,79 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653133;
-	b=NZupComno2SfMb+5OMtmmMKRU0fc4Eq4cBsbhuUJxMPb27232zYgSfu/kQQ9nq3bR1aR
-	 HJNwlfvR048XhY9uLgfUpIQTVDwE1vUTVNbypYdrs2r7LV7ut/xQYKGRZxQbRvyInoupK
-	 LqZQcjlT03nPzvGBKXZo2fmGuB5sT/Q92OkxmPKSBFQvdIvMjqjzdmWf1qqqfNRcMiMUB
-	 0S3HGE8dpOlA9aiKjIRc0er0xq0/Fpac0aqr2tqvyfActYGxA7dcksr2V0T/XEhsDmtoZ
-	 ow/aaqn6nY/9r16nJYX1ejmCHmyDyBfP38W+HRPdW3vuZJfKsUg96j/I0w+g7wjeQmg==
+	t=1796653207;
+	b=zwYXe5l7nLJ1pSttxeF0qnHbHgd2cqmvIlnE6rabJgr/2X6duEAMj3w6/eipacnjOmWx
+	 +kCxcz0sleU8Q4MTBi8v1ZRzis24H6Xunfpqu3B4aW4kQlOdG5qDUO0YmtPgdliCFlyn2
+	 htlaAuw/22MSZ4/maUUcQWvC63C12v1NwFOOAR4SS7fLcN1vklVDP8oVoLNRz6+UYrsEV
+	 dV8XnIBjZ08jtL764JvMtZDAbfaxB6te6b6nOfryVJDvxm8PeYt2ICic2Kft6bP0/vQsc
+	 J59fvOCgHl4m1lemCdsqfFWzm4IslnKiNKRHYU5sLXSNNAEmjvObP/KrjjbmVtAdqMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653133;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=I9w7sGs7C3PPgUlxZNUsUWcHp6F9A1Eys55k+baiDPE=;
-	b=3tMqaphaTta1PF4CQBdvyJxGnqdIqttHEAOMf9E+Gks/O3F5zenTLj20URvEJiH8VE2I
-	 mO+rICQUf7TWHwJ1BSTH2E43zEEqrydl5Gyt+61593wQOQN3/ifDbQLHF9ZUXoBBlm198
-	 wJkK3E2HL8qv64NFQrGQJWlRsPLSevGoYjLMXrfntMp9TVW+SjbGB8TCKUIuMX+9XbE8x
-	 ICryACmiQ07icgOVqmAPZv/60xEG4uZDoTBqMRcwQ+ZdVGMmIHO3onnvO+VZX0+DHLHGd
-	 3rMPhs+JlAF4cq42Krbj/59gPh9C1FLrlUPdkbyDmKgFa7HVusOifSnjcrht43lK3ZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653207;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=CbTE3oruu3fv1MvzBQbZ8bPqQHUrbLstRyM/2JWuvGs=;
+	b=4+1hbhszGOiFddHQtDD55ghFnHD4wzrBeTbgMJqDjxLhui7P7J2teypdMfpEru+tgijr
+	 iCH0zUZBbBHgQP7JEXFT2Pe6PCi7uHKwvRzc1IQn81uxzLd7Yx3JE1LA0WxVY+eew3Ow+
+	 jI/tWaXc7hAGZk7LgWnQHP9wObI3LVWiHgR4IPLixnpOOBJymFM07rKZNTQMXxNjoBiyY
+	 P5VuQztUhPbL21csGdlsfWvl0wTEi3HjJ0CKFV0j96DYwzkSSCn3HffOhe6B+5hPcU58H
+	 1VJBxBAJaFcXB+Y4aFDPsh67R0DSia7xa4upUfvpHI4Sot98jzBtCpGsQDjty+kfY1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVGbdyc1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvpMysMG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E964C606A31D;
-	Mon,  7 Dec 2026 14:18:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02DE2606A333;
+	Mon,  7 Dec 2026 14:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVGbdyc1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7C7F1F0093B;
-	Mon,  7 Dec 2026 14:18:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvpMysMG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FEB91F00A14;
+	Mon,  7 Dec 2026 14:20:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796653132;
-	bh=I9w7sGs7C3PPgUlxZNUsUWcHp6F9A1Eys55k+baiDPE=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=AVGbdyc1t7q47t5gqwJzirE/pPY3h24XbexF6iaVhN/29ke/SOt58eeF1nnD4eUwU
-	 eSmCh0TqAgrL9GkIR29r289fg+j3FakdPbzhF8K5ScB/SaJkB2kXJXn8eBumR3BzJX
-	 RgP8TRwEGdyeIp9UVHkIi1Z239BJWH7KJtKdq6DnbVuN7PPhf9tDpq3jnQzmEO188N
-	 JO6lrrZUvP1Y6XFYzaB+igXbLUCyVmyzv+UjHmWv9UmdVsUDm04vxPe0omexlBNBxa
-	 TEilGrO3TmWp+majKVG7nF49GSsF0YQyjTV7x3qISUgD1Jq9RYNOt9B2G0Bi+peuRz
-	 NFXSbN2z1/JDA==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Magnus Karlsson <magnus.karlsson@gmail.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Alexei
- Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
- <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
- <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
- Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
- <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
- <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
- <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
- <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
- <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
- <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei
- <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>,
- linux-kernel@vger.kernel.org, kernel-team@meta.com, "Mike Marciniszyn
- (Meta)" <mike.marciniszyn@gmail.com>, linux-rdma@vger.kernel.org,
- linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v2 05/15] xsk: Back a queue's page pools with
- UMEM chunks
-In-Reply-To: <CAJ8uoz2-DN_O1pX8ANmf=Rjpvi3e_s6WdDexeqynPxAxbpsGZQ@mail.gmail.com>
-References: <20261204162723.755897-1-bjorn@kernel.org>
- <20261204162723.755897-6-bjorn@kernel.org>
- <CAJ8uoz2-DN_O1pX8ANmf=Rjpvi3e_s6WdDexeqynPxAxbpsGZQ@mail.gmail.com>
-Date: Mon, 07 Dec 2026 15:18:49 +0100
-Message-ID: <87o6axxjg6.fsf@all.your.base.are.belong.to.us>
+	s=k20260515; t=1796653206;
+	bh=CbTE3oruu3fv1MvzBQbZ8bPqQHUrbLstRyM/2JWuvGs=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=PvpMysMG5QbEtLytlhs2BOHzwMB3iDvObicHF5QCBl6pKQfpmrYyW/WOsEEVSVTNH
+	 anVhGVHYs+lTkastPyEDskk0kqvNWJWXE6XT5bHJ0ilNbOm4+N6bvDHHmnFWdxhaMH
+	 FQU1+W3s71XOS0LujyfChMVeukodWGcuAuRU62jhylZcolL1XLH8e/GCZeTB931zYp
+	 1kmRdBMqhi6/59mp1rL5CHkNK9B74/raxYd9O2ZzVdJpUtrRPI0oqwvlPG/HHCuCvS
+	 KCAzkCqLutx/qJK+YtDHlLcxhviFAhWckI4orImIJao/JTbosjrGs3n/qdii0nREgS
+	 QJG/mjeGK/AHQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B293808236;
+	Mon,  7 Dec 2026 14:20:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -83,42 +53,48 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v4 0/2] xsk: handle two header issues
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179665320540.3699870.3586372500771699062.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 14:20:05 +0000
+References: <20261201075731.36746-1-kerneljasonxing@gmail.com>
+In-Reply-To: <20261201075731.36746-1-kerneljasonxing@gmail.com>
+To: Jason Xing <kerneljasonxing@gmail.com>
+Cc: willemb@google.com, magnus.karlsson@intel.com,
+ maciej.fijalkowski@intel.com, sdf@fomichev.me, bjorn@kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, netdev@vger.kernel.org, bpf@vger.kernel.org
 
-Magnus Karlsson <magnus.karlsson@gmail.com> writes:
+Hello:
 
-> On Fri, 4 Dec 2026 at 17:29, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wro=
-te:
->> diff --git a/net/xdp/Makefile b/net/xdp/Makefile
->> index 30cdc4315f42..add6c7a7dec4 100644
->> --- a/net/xdp/Makefile
->> +++ b/net/xdp/Makefile
->> @@ -189,6 +193,12 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
->>         if (force_zc && force_copy)
->>                 return -EINVAL;
->>
->> +       /* Explicit return lets the kernel place the packets, which is
->> +        * neither of the classic modes
->> +        */
->> +       if (umem_flags & XDP_UMEM_EXPLICIT_RETURN && (force_zc || force_=
-copy))
->> +               return -EOPNOTSUPP;
->
-> Just some food for thought and not something to address for this patch
-> set: would it make sense to have an "emulated" copy mode for your new
-> mode at some point in time, or could we just defer any copy use-case
-> to the legacy mode that exists today? Is there a use case for it
-> except "nice to have the exactly the same programming model for both
-> modes"? We do not want to add pointless code. The complexity seems to
-> be significant, but I have not looked into this at all.
+This series was applied to netdev/net.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-Looking back, copy mode was mostly introduced because implementing full
-XSK zero-copy support in drivers was so much work. Since ER already
-reduces that driver effort to a minimum, a copy mode for it feels
-redundant. It would essentially just be reinventing AF_PACKET. It could
-theoretically be added later if a strong use case emerges, but we'd need
-to think it through carefully, and definitely not now.
+On Tue,  1 Dec 2026 15:57:29 +0800 you wrote:
+> Cover more potential mac_headers cases in __dev_direct_xmit, including
+> xsk.
+> 
+> Initialize the metadata of headers in xsk.
+> 
+> ---
+> V4
+> Link: https://lore.kernel.org/all/20261129111056.11124-1-kerneljasonxing@gmail.com/#t
+> 1. address Sashiko's reported issue by adding strict check to prevent
+>    packet being writting a csum value into the wrong place.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net,v4,1/2] net: reset the mac header in __dev_direct_xmit()
+    https://git.kernel.org/netdev/net/c/748d6366ed6b
+  - [net,v4,2/2] xsk: fill in header offsets for TX checksum offload
+    https://git.kernel.org/netdev/net/c/67d7d9d30d97
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
-Bj=C3=B6rn
