@@ -1,109 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796675714;
-	b=WJhG0CbkWzFKbnUHNmbCbnngOQGuotIVvfTDuXeKm0iY6xUDB2I+nUzPW+zRQueO4iAY
-	 KzY1btjdtD3yuHYrE7QxfXqQ7JSSJXl46vGa/FFxVT9gLVgHGVpjWA0tgfAOlRY4SNTH4
-	 /Ql+xgtUfYDOlUrP/kXkgZIDkLwKN6+1kfatX4zGpjTUHQYOxmvmEqIdCLW1WJ1AT7V4F
-	 iJuPVqB7x1vwhS6OFC/iuKioPo8T6wwrsbdwP1mXJwkrXRyt955GQAs7mwc7jU6CMQdB1
-	 D4jJeLR+eAAaOPS6DKjPxNTTre3hQv6btVyjkYCZ9iRuq2YqYHbV1G66EkdDukYILAA==
+	t=1796676252;
+	b=GUcSm39mIx9mBW3xGqJSKJp8KNfh4gP34s/3+LLDqzZP7P/KyokHu78E1h+dxiyKsIu4
+	 sHo7Q/DEEaJAzXI7s5qDbgvTvF44ZYhe/nskYVw/qLvtkNkgCiyVmgwkek82c4mUM+ki9
+	 YOHeUMKx8hV4PX4F3wmo0HYgjhnFH+hn3fKe4XGsFwHYWjuNqflCuiN+IqamQUdNZy6ei
+	 KqhgKaCoRsMEFAjlvS13f0IPSOE2D2rXesT2LYvPvlgdPWITejmjZDaWpRP1PtWyqRda9
+	 JXcwt6dl1T4UZfulHgbo5H7o9uWiNF1z9lszO77LMq3nZDXhu8P5L4/o6Vkyf1mPtVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675714;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QRj9M0iWftM5uXabSUni2wrOwflwZweV+BHuFzyrYao=;
-	b=Apo9WLKohIm1icah/j6aML2+h0bPHhlPSSOI2TQDHyFJorySIU1eXg+Px5IvF4W1+ffZ
-	 4TZZXyZpqIQ/a/6ZchmAZntEWWdWf71uDf7zumRTMVbKOV4WMOMVmesas6jd9W+UBz5kB
-	 kk1otVxCFA9DRaS2FPuzg6xKptzxRrpJBjG9AzheT9wq7MF5bH9TPm2XxdZmefVutRY2P
-	 zwH6/2ROSUzCnALJvc0wkow5G/WttrKQBzI+ryyyiQ9ZaqWNOoRoCdlt26Wf2nck4aqbF
-	 7sgE35MGm8g35Zoq3dYawD2iwCwXJqH/9xk9N2jAGBnFz/UXJF/shdZ4QNhd788eVQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676252;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=SzimfpvJQuLkPl7yduWHvseCw9QQQsQffnA61ScIN6I=;
+	b=Kg8x1RZDtCEirJFkmoGxhrD5ByL1YGX6+WBlI9Y3yDuHegSQME2llFqpyK1mrSgxBnGk
+	 rfJirBI2rA7r9blXiouL4l7kqpB+f03Q6YAO6lly4gHEKdAoFR2Bl1sbyCfG5d3DR3pLC
+	 4gqmygIZLUvtDrVEFijNYuciuYJXUNiTffOZtbqxV934BQdaSEx4Y3rLnORX3kOZwifsR
+	 DbyY4gWSYT0++N0D9R3sZSsMkdo4YTiF0i3uQv0MsHbhPuzuagDfnPiRMa8Ngjf7oICHG
+	 ee8f1FbICxKodTFQhNYX5GZaf5Dit9QE0Uo0kOW6h1DiZ04IeSldsPwLe+akCQp1gUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wM4ZpoBV;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WE/tkuoP";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 241FE606A693
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 20:35:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 241FE606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE616606A31D;
+	Mon,  7 Dec 2026 20:44:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wM4ZpoBV
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so2580125e9.1
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 12:35:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796675712; x=1797280512; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QRj9M0iWftM5uXabSUni2wrOwflwZweV+BHuFzyrYao=;
-        b=wM4ZpoBVpNxK363GT2rsp1vMoIQTmqecfMfnaGcFgCLgifJJOP9RDc7zFjnIUHMi3q
-         BYImDIcAnt2znLeMgQPbU3bwZLJhNxeot+g+kDet+W0+SRefT1BuDOsoFQmoEK6RES6w
-         EWmHHnUaw5A8oT2TVwbIYsqvCUC7VAtexYmmQUOA6KaTPvZLnK8+r1HwA/OqbxDaN8FV
-         iAitjR7svrJznCLjOorIbkHix1uAcEjCz6UepHQ8Z3vK9yN6dQ5EO+Gya5rRIORlfAs7
-         k0xMBnUqZz/SEZCuNT1DE8elcku7bXzQwbGPLzaNSCnMbZr9I+dEjg7YkHR2YenRabzI
-         nXwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796675712; x=1797280512;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QRj9M0iWftM5uXabSUni2wrOwflwZweV+BHuFzyrYao=;
-        b=nBfe6jP7jRMHZRYbElFYAiICEmc9GQZdfbEGLPeCqSebcgQdYVzISk6KtmRNUfOdgn
-         BxY91+4taaDg6h97JO2YbzsX2CqUwRe9ULmImvtceRC0jjiy3WE2OrZUr2pI8dVyzgfo
-         1JwWP2tsh0SWOM8GpgERcK9+16QOFw/t3Vt/0sw3k+WSy9JgQ0rj/hcOcDEZpdmMJrbZ
-         55pAXhJRj90zjVgjdkcsHKKFvjOkiXJirBEBXaeWBKg1rpzgNnctL0ASad+2mRAMDJEw
-         R8tYZA3JCBMQex6HFEEhFIu6/GFAYu8YqlEz6zgShD9Ofb/Wtpuuz68eAqNLOa52ETUr
-         +5Eg==
-X-Forwarded-Encrypted: i=1; AL+hErHHqSY1AKO08JLNCqL1Dx6lSVGdSm6Jx3KZRhApJ3ZdB7JhBjs2m0D6eSq3NlCmS4Mg41o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9yL1mRmnjKGtkkFVB+KI9r3Zw+VPS8s2PqXArWeI0ksT7jDWxn
-	4knBYW3xbzl4wsFOAlcetPKZ1oIp2gR3Jg8fbguJL9SBstvDEa+UDDcp
-X-Gm-Gg: AZFdTZc7mSUakaerCEVU4WepQzwcnj9WmmfY5gRAyhxCAxNSNdQzggMXajH5WHy+vFP
-	nkX61lfSFwomizdGBgpBWWAseg6mGCgnrZ+0LkWtC9VEO/FLeDw0zLyiqAmdufP60EaeXBCPaOJ
-	6oFduQBvl2zTprSGiO3mqJnt2J/0PcH/pfev6UOTY15WJq+HnsTrCqeBEwFTqD/a4ZsZtSRsgNH
-	ED6yDotvlsGlEJ8sNTkqhx2MKL4tOzWLzHxX+YmGu83crrw77gaApv3rV4lf1hzsssvqs02bfmF
-	J+g/jV9HMa1pr8H1+LcYDiYWyDCEgXQcrQS8uybvrZn9Ffy05VS0XSvKbqwt7r+0oU0XF9Qr7sE
-	3OXhJ6LMUp249hVz3ar2/5BtGos8JDypnfQK9xy9pmPsYHrfz5MXruyjhJyfoTJvWMlHgvF3hBq
-	+Et+6LWi99jmGEufj+DMYFAxPQOG58GS83jg5qFcuNRcywP8uUjHG5x2YQqr37ulVY8UBEuztH1
-	JnJUHJ8Sm2i1xy7gO5xn9wJ4gw1PAjZmAYkPSc4wFUJDTHNu0HSo3B6e9xuhfhk9lOxbhFtknVs
-	fIIzPVh/y+SM5K/S6PPajgQZi3cehVnkBCLLInPhuJqvEqA=
-X-Received: by 2002:a05:600c:524d:b0:4bc:541:3765 with SMTP id 5b1f17b1804b1-4bc06bd562amr14866035e9.14.1796675712509;
-        Mon, 07 Dec 2026 12:35:12 -0800 (PST)
-Received: from nixos.tail416d29.ts.net ([46.56.66.94])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07e63626sm1678625e9.3.2026.12.07.12.35.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 12:35:12 -0800 (PST)
-From: Mathew Kastrama <mathewkastrama@gmail.com>
-To: netdev@vger.kernel.org
-Cc: David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	Shuah Khan <shuah@kernel.org>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	linux-kselftest@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Leonard Lausen <leonard@lausen.nl>,
-	Mathew Kastrama <mathewkastrama@gmail.com>
-Subject: [PATCH net 2/2] selftests: netfilter: cover IPv6 FIB throw routes
-Date: Mon,  7 Dec 2026 22:34:38 +0200
-Message-ID: <20261207203438.433842-3-mathewkastrama@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207203438.433842-1-mathewkastrama@gmail.com>
-References: <20261207203438.433842-1-mathewkastrama@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WE/tkuoP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B92271F00936;
+	Mon,  7 Dec 2026 20:44:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796676252;
+	bh=SzimfpvJQuLkPl7yduWHvseCw9QQQsQffnA61ScIN6I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WE/tkuoP4RCeNqLfxBnO/DOgKXDUz2AthD7nGu+wDe58VsbGGv+VEuywmV4yPH3WS
+	 69g6J7157coCpuG8c0fKnCzWo5cuwgZUd9NQdQ0cv1N31uCqL0ahUNafUifmZWZ1p8
+	 xOlCxDb6kKgxwibziYjIUf2DSJEroY4gbJ9hGvxLz7sFq2v2uqd+6Ezxh3orzbuXMJ
+	 T07xsE/0GB+Y8DRY5SreKr88QG/7GnsEfgEdNazHnYgggU+FZDuaFqGn/JyAnqj/dd
+	 HrMC5eObRZoU+HZ8v8xYw0h0nF+cp5O7XkMIr2C2G2CzuR6OHLMzNOZYKsuwPBxX2h
+	 hg93+ViKzRkXA==
+Message-ID: <sashiko-outbox-255056@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 15/20] digest_cache: Prefetch digest lists if
+ requested
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
+Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
+ Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207145329.405000-13-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-13-roberto.sassu@huaweicloud.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 20:44:08 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -112,40 +62,310 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Extend the IPv6 policy rule checks in nft_fib.sh with a throw route for
-the probe prefix in table 128. The rule lookup must skip it and resolve
-the source through table 129, like "ip -6 route get" does.
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [High] digest_cache: out-of-order measurement and stall on
+  signal/error in prefetch
+- [Medium] digest_cache: prefetch never disabled when any dir entry
+  fails creation/add
+- [Medium] digest_cache: digest_cache_dir_lookup_digest() ignores fatal
+  signals
+- [Medium] digest_cache: persistent O(N) dir_cache->lock scan during
+  prefetch lookup
+- [Medium] digest_cache: transient xattr errors permanently disable
+  prefetching
+- [Medium] digest_cache: digest_cache_prefetch_disable() keeps
+  DIG_PREFETCH_CHECKED set
+- [Medium] digest_cache: holding dig_mutex across __vfs_getxattr() risks
+  deadlock
+- [Medium] digest_cache: shared dir locks taken on every
+  digest_cache_new()
+- [Low] digest_cache: make digest_cache_prefetch_is_enabled() static
+--
 
-Without the fix, the FIB expression stops at the throw route, the
-counter for the expected output device stays at zero and the check
-fails.
+commit adeaf32e181fd7c00b2120daf52bcffb974c9360
+Author: Roberto Sassu <roberto.sassu@huawei.com>
 
-The test was drafted with an AI coding assistant (Claude, Anthropic).
+digest_cache: Prefetch digest lists if requested
 
-Signed-off-by: Mathew Kastrama <mathewkastrama@gmail.com>
----
- tools/testing/selftests/net/netfilter/nft_fib.sh | 5 +++++
- 1 file changed, 5 insertions(+)
+This commit adds optional sequential prefetching of digest lists in the
+default directory, enabled via the trusted.digest_cache.prefetch xattr,
+so that digest lists are measured in directory order regardless of when
+they are requested.  It caches the prefetch state in digest_cache_mark
+and routes labeled-file lookups through digest_cache_dir_lookup_filename()
+until all directory entries have been indexed.
 
-diff --git a/tools/testing/selftests/net/netfilter/nft_fib.sh b/tools/testing/selftests/net/netfilter/nft_fib.sh
-index 25e13197f..a29596652 100755
---- a/tools/testing/selftests/net/netfilter/nft_fib.sh
-+++ b/tools/testing/selftests/net/netfilter/nft_fib.sh
-@@ -926,6 +926,11 @@ if ip -net "$nsrouter" -6 rule add pref 100 to dead:1::99 table 128 \
- 		ip -net "$nsrouter" -6 route del table 128 default
- 	fi
- 
-+	ip -net "$nsrouter" -6 route add throw dead:1::/64 \
-+		table 128 || exit 1
-+	test_fib_suppress "continue after throw route" veth0 || ret=1
-+	ip -net "$nsrouter" -6 route del throw dead:1::/64 table 128
-+
- 	ip -net "$nsrouter" -6 rule del pref 100
- 	ip -net "$nsrouter" -6 rule del pref 101
- 	ip -net "$nsrouter" -6 route flush table 129
--- 
-2.56.1
+> diff --git a/fs/digest_cache/dir.c b/fs/digest_cache/dir.c
+> index a6ccc6b1a03a0..0d850af2e61a0 100644
+> --- a/fs/digest_cache/dir.c
+> +++ b/fs/digest_cache/dir.c
+> @@ -317,6 +317,82 @@ digest_cache_dir_lookup_digest(struct file *file_use=
+r,
+>  	return found;
+>  }
 
+[Severity: Medium]
+Does digest_cache_dir_lookup_digest() also need to abort when a fatal
+signal interrupts wait_on_bit()?
+
+fs/digest_cache/dir.c:digest_cache_dir_lookup_digest() {
+	...
+		if (!cache)
+			cache =3D digest_cache_dir_entry_create(file_user,
+							      dir_cache,
+							      &dir_path,
+							      dir_entry);
+
+		if (!cache)
+			continue;
+	...
+}
+
+When SIGKILL interrupts wait_on_bit(&digest_cache->flags,
+INIT_IN_PROGRESS, TASK_KILLABLE) in digest_cache_init_wait_check(),
+digest_cache_dir_entry_create() returns NULL and the loop continues to
+the next entry.  The dying task then initializes remaining directory
+entries via system_dfl_wq and stalls uninterruptibly in
+flush_work(&w.work) inside digest_cache_populate(), measuring them out
+of order before exiting.
+
+[ ... ]
+
+> +	list_for_each_entry(dir_entry, &dir_cache->dir_entries, list) {
+> +		filename_found =3D !strcmp(dir_entry->name, filename);
+> +
+> +		spin_lock(&dir_cache->lock);
+> +		cache =3D dir_entry->digest_cache;
+> +		spin_unlock(&dir_cache->lock);
+
+[Severity: Medium]
+Does taking dir_cache->lock on every list entry create unnecessary O(N)
+lock contention while prefetching remains enabled?
+
+dir_entry->digest_cache is write-once until digest_cache_dir_free(), so
+acquiring dir_cache->lock per entry contends directly with
+digest_cache_dir_htable_add(), which takes the same lock once per digest
+during indexing.  Because the loop breaks as soon as filename_found is
+true, prefetching also stays enabled indefinitely whenever the last
+digest list in directory order is never requested.  Reading already-pinned
+dir_entry->digest_cache pointers locklessly (for example with READ_ONCE())
+would avoid the per-entry lock traffic.
+
+> +		if (!cache)
+> +			cache =3D digest_cache_dir_entry_create(file_user,
+> +							      dir_cache,
+> +							      dir_path,
+> +							      dir_entry);
+> +
+> +		if (filename_found) {
+> +			if (cache)
+> +				found =3D digest_cache_ref(cache);
+> +			break;
+> +		}
+> +	}
+
+[Severity: High]
+Can a NULL return from digest_cache_dir_entry_create() break deterministic
+measurement ordering and stall a SIGKILL-terminated task?
+
+CPU0 (entry 0)                    CPU1 (looking up entry 1)
+digest_cache_dir_entry_create()
+  digest_cache_create(entry 0)
+    digest_cache_populate()
+      queue_work(system_dfl_wq)
+                                  digest_cache_dir_lookup_filename()
+                                    digest_cache_dir_entry_create(entry 0)
+                                      wait_on_bit(INIT_IN_PROGRESS,
+                                                  TASK_KILLABLE)
+                                      <SIGKILL -> returns NULL>
+                                    /* loop continues to entry 1 */
+                                    digest_cache_dir_entry_create(entry 1)
+                                      digest_cache_populate()
+                                        flush_work(&w.work)
+                                          <-- measures entry 1 out of order
+                                              and stalls dying task
+
+Because neither !cache nor fatal_signal_pending(current) stops the loop,
+a killed task (or a task hitting a transient INVALID_CLEAR error on an
+earlier entry) skips ahead and measures later digest lists on an
+unsignaled kworker while entry 0 is still in flight.
+
+In addition, digest_cache_new() unconditionally falls back to direct
+digest_cache_create() on any NULL return from
+digest_cache_dir_lookup_filename().  That bypasses prefetch ordering if
+creating or waiting on dir_cache fails or is signaled, and it retries
+digest_cache_create() a second time on the same file when filename_found
+is true but creation of that entry failed.
+
+> +	/*
+> +	 * All entries pinned and indexed: nothing left to prefetch.
+> +	 * No acquire needed: nothing here depends on the data published
+> +	 * before the _release() in dir entry create.
+> +	 */
+> +	if (atomic_read(&dir_cache->dir_entries_added) =3D=3D
+> +	    dir_cache->dir_num_entries)
+> +		digest_cache_prefetch_disable(dir_path, path_str);
+
+[Severity: Medium]
+Can prefetching remain permanently enabled if any directory entry fails
+creation or hash-table insertion?
+
+digest_cache_dir_iter() counts every regular file in dir_num_entries.  If
+digest_cache_create() returns NULL for an entry (such as a malformed or
+non-digest-list file), dir_entry->digest_cache stays NULL and
+dir_entries_added never reaches dir_num_entries, so every lookup for
+subsequent entries repeatedly retries creation on that failing entry.
+Likewise, if digest_cache_dir_htable_add() fails with -ENOMEM,
+dir_entry->digest_cache is already pinned non-NULL so it is never retried,
+yet dir_entries_added is not incremented.
+
+[ ... ]
+
+> diff --git a/fs/digest_cache/new.c b/fs/digest_cache/new.c
+> index ca71ab948a156..55ad190f0dfc2 100644
+> --- a/fs/digest_cache/new.c
+> +++ b/fs/digest_cache/new.c
+> @@ -13,6 +13,97 @@
+>  #include <linux/xattr.h>
+>  #include "internal.h"
+
+[ ... ]
+
+> +bool digest_cache_prefetch_is_enabled(struct path *digest_list_path,
+> +				      const char *path_str)
+
+[Severity: Low]
+Can digest_cache_prefetch_is_enabled() be marked static and its
+declaration removed from fs/digest_cache/internal.h?  It is only called
+from digest_cache_new() in this file.
+
+[ ... ]
+
+> +	/*
+> +	 * __vfs_getxattr() is called without i_rwsem (per VFS doc), so
+> +	 * dig_mutex can be held here without inverting with callers that hold
+> +	 * i_rwsem and take dig_mutex (e.g. fsnotify event handlers).
+> +	 */
+> +	mutex_lock(&dig_mark->dig_mutex);
+> +	if (dig_mark->flags & BIT(DIG_PREFETCH_CHECKED))
+> +		goto out;
+> +
+> +	ret =3D __vfs_getxattr(digest_list_path->dentry, inode,
+> +			     XATTR_NAME_DIG_PREFETCH, &prefetch_value,
+> +			     sizeof(prefetch_value));
+
+[Severity: Medium]
+Is it safe to hold dig_mark->dig_mutex across __vfs_getxattr()?
+
+Although the VFS does not hold i_rwsem on entry to ->get(), filesystems
+can still block or acquire locks internally.  On FUSE, fuse_getxattr()
+waits on the userspace daemon while dig_mutex is held; if the daemon
+accesses a file that re-enters digest_cache_new() on the same directory,
+both threads deadlock on dig_mutex.
+
+On eCryptFS, ecryptfs_getxattr_lower() acquires inode_lock(lower_inode)
+inside __vfs_getxattr().  Because all dig_mutex instances share one
+lockdep class and fsnotify callbacks (such as
+digest_cache_handle_inode_event() in commit "digest_cache: Reset digest
+cache on file/directory change") take dig_mutex under i_rwsem, this
+triggers an ABBA lockdep inversion:
+
+CPU0                              CPU1
+----                              ----
+lock(&dig_mark->dig_mutex)
+                                  lock(&lower_inode->i_rwsem)
+lock(&lower_inode->i_rwsem)
+                                  lock(&dig_mark->dig_mutex)
+
+ *** DEADLOCK ***
+
+CPU0: digest_cache_prefetch_is_enabled() -> __vfs_getxattr() ->
+      ecryptfs_getxattr_lower()
+CPU1: vfs_setxattr() -> fsnotify_xattr() ->
+      digest_cache_handle_inode_event()
+
+Reading the xattr outside dig_mutex and re-checking for concurrent
+invalidations after reacquiring it would avoid both issues.
+
+> +	if (ret =3D=3D sizeof(prefetch_value) && prefetch_value =3D=3D '1') {
+> +		pr_debug("Prefetching has been enabled for directory %s\n",
+> +			 path_str);
+> +		dig_mark->flags |=3D BIT(DIG_PREFETCH_ENABLED);
+> +	}
+> +
+> +	dig_mark->flags |=3D BIT(DIG_PREFETCH_CHECKED);
+
+[Severity: Medium]
+Should transient errors from __vfs_getxattr() or digest_cache_get_mark()
+avoid latching DIG_PREFETCH_CHECKED and avoid falling through to direct
+creation?
+
+If __vfs_getxattr() fails with a transient error (such as -ENOMEM from
+btrfs_getxattr()), DIG_PREFETCH_CHECKED is still set while
+DIG_PREFETCH_ENABLED stays clear, permanently caching prefetching as
+disabled for the directory inode.  In both that case and a NULL return
+from digest_cache_get_mark(), returning false lets digest_cache_new()
+fall through to digest_cache_create() and measure the requested list out
+of order.  Only definitive outcomes (-ENODATA, -EOPNOTSUPP, -ERANGE, or
+a non-'1' value) should set DIG_PREFETCH_CHECKED, while transient errors
+should be propagated.
+
+[ ... ]
+
+> +	mutex_lock(&dig_mark->dig_mutex);
+> +	if (dig_mark->flags & BIT(DIG_PREFETCH_ENABLED)) {
+> +		pr_debug("Prefetching has been disabled for directory %s\n",
+> +			 path_str);
+> +		dig_mark->flags &=3D ~BIT(DIG_PREFETCH_ENABLED);
+> +	}
+> +	mutex_unlock(&dig_mark->dig_mutex);
+
+[Severity: Medium]
+Does clearing DIG_PREFETCH_ENABLED while leaving DIG_PREFETCH_CHECKED set
+permanently disable prefetching across directory updates and cache resets?
+
+Because digest_cache_prefetch_is_enabled() skips re-reading the xattr
+whenever DIG_PREFETCH_CHECKED is set, prefetching will not run again when
+dir_cache is later invalidated and rebuilt (for instance after adding new
+digest lists to the directory or calling digest_cache_reset_all()), since
+child directory changes do not generate an FS_ATTRIB event on the parent
+directory.  In addition, if a lookup runs while the directory is still
+empty (dir_num_entries =3D=3D 0), the 0 =3D=3D 0 check in
+digest_cache_dir_lookup_filename() disables prefetching before any digest
+lists are populated.  Scoping the completion state to dir_cache (or
+resetting it when dir_cache is replaced) would avoid losing prefetching.
+
+[ ... ]
+
+> @@ -92,6 +194,15 @@ struct digest_cache *digest_cache_new(struct file *fi=
+le_user)
+>  		 XATTR_NAME_DIGEST_LIST, dentry_user, def_path_str,
+>  		 digest_list_filename[0] !=3D '\0' ? digest_list_filename : NULL);
+>  create:
+> +	if (digest_list_filename[0] !=3D '\0' &&
+> +	    digest_cache_prefetch_is_enabled(&default_path, def_path_str)) {
+> +		digest_cache =3D digest_cache_dir_lookup_filename(file_user,
+> +						&default_path, def_path_str,
+> +						digest_list_filename, seq_num);
+> +		if (digest_cache)
+> +			goto out;
+> +	}
+
+[Severity: Medium]
+Does calling digest_cache_prefetch_is_enabled() here serialize concurrent
+labeled-file lookups on the default directory inode even when prefetching
+is disabled or finished?
+
+Previously, labeled-file lookups in digest_cache_new() resolved their
+child digest list without taking any exclusive lock on the shared default
+directory inode.  Now every lookup reaching digest_cache_new() (including
+first lookups of distinct files during parallel boot or builds) calls
+digest_cache_get_mark() -> fsnotify_find_mark(), acquiring conn->lock and
+bouncing mark->refcnt, and then takes dig_mark->dig_mutex just to test
+two cached flag bits.  Checking the cached state without taking exclusive
+directory locks on the fast path would avoid this regression.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
+39-1-roberto.sassu@huaweicloud.com?part=3D15
