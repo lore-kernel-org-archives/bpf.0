@@ -1,73 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661445;
-	b=pdKjMOUgMcyuqIF6a4YhH86YBFBZ2fWXeEir3PMWVUsoQnyt6Zu5rCPfi/PH79s7JUMy
-	 Ovfwb91/XiTB80akKowaeHith8kN3IAyQy/vsCOfsh/wbiQrc2tlTrdbF6mrKmBBUml3H
-	 LYO9nrQwN1j7lkqTQFKUlk63UNwNMUJYf9klE8pNgAyIrjgRrvT+R+sC5QQAOKTPDgpDy
-	 k5NkMQJZ+n0Va+l/8N45RwfwU28dlXfLLQMPQ/xFUGozNGF+sVcjPfhoFt7PF3aikw8Ye
-	 FPqxHTDbaEAYu5AXmgfnnUxVy8xxQeIKxT681vP3+Sl8QFfyfmq2kv9gsdFhKGPqTBQ==
+	t=1796662030;
+	b=pxvE7/kkZV0QjxjDlQwfZhcKKraeiArvY6RAzlKUmJAfjeVv/tgEpS1JwC/9d0UFeBni
+	 goudtPL5Y+lv5xxhdCqHEyA76gWaeuFmPDQ+nTdI1IzuuND1+BWwjuOieg8bMQ4BZnEs5
+	 jrma9s2GcRpxE4S6b/w3j+N+63BKAg1P9d5yMhMy8TH8HruO9r7RkPpBL2knVz1Yxxeje
+	 C8++QGCfqjsBQYYajW+quUDG84AM/vV9knBturw7Fj/uCt6z0MMoe5NJeYpqoDMxTNNoO
+	 ICtEhjgsd6i340kf3BmWXihBZFIEFw6fH6yl70k79LfAciXs9EgSCJsUxfznd6hvotw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661445;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZNnWFPuWzBcQQ+m2LstS7m5rpIiLlIB0z9598Er9S4w=;
-	b=WKhvj7nppqDjNDm6uZvWco08gGFRarMUDzoY0M3hpJfDTTUZNUJ4Lmq5V3C4ynzk8iW8
-	 s6kRmj/ul9ZGpKtoNAAPRw4qeG9qRmC8KqhDagKX6tuvgxRL43omHQ2ZGWdEA+Wgd6mGq
-	 IAE4Bblifz/5to5gZinNDu6SWnBScdkOJl7XnLi7hoYjgI0kmuM8JAqT5hPLDT2HgufiA
-	 NvtHDAiW9AcnFF0UX5/RdI/zxzPI/S8komy8RTnNzqnGau8tUVem7HxlBbUDxTmGT9Bwx
-	 uthLalGOCw2rZ5tIyvACXnMkka9pu3oGY0DpnAdE0XDT9AGg2qSyzPiNvhao9G1+k5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662030;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=+E0h+3WF5n8oWPPmr5M3vlTQPR2MaYkkHi5wJ8GGsQ8=;
+	b=lriIdL0WHo0RZOMNDGCREOzY7KP9X/bTDbGpe7eIlGHhViCKcUKEy6wFztFCEnHNKQ1l
+	 0KRPd6+L0IKrjPVV/SAiZ+zXvz105ikMWBckaJ8YCJ85/e/2DtaNvATfZHmhiFXR8YdgR
+	 dt498q3SeZcpJOHfWAIPU+It28dcdHayD05ToyIyM8KntB1g46mxycgK2Bcmpq+HKubOV
+	 1PGTaAZz0E6eUAVxnDn85WslcbEAS9n5R+FHOigjKioCQOkYvDvLyY/eoIcY/DiYaQHdX
+	 HzWh9Madfnvz6WgW7uFCrtx9ETvcAbd2mpuh2fl4XqWezUdQcidAHewLxgdsUICdxGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHZTp6nb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="D9gX//SV";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A15B606A31D;
-	Mon,  7 Dec 2026 16:37:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA81606A31D
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 16:47:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHZTp6nb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BC2A1F00A10;
-	Mon,  7 Dec 2026 16:37:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9gX//SV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B929A1F00A13;
+	Mon,  7 Dec 2026 16:47:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661445;
-	bh=ZNnWFPuWzBcQQ+m2LstS7m5rpIiLlIB0z9598Er9S4w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AHZTp6nbhVQH0or6lgK5mZeGXjfl/3Qe7+tzKeb2BOTaMGi/TSpGDIFw2OPmbQdF+
-	 YZaJG6cSOTn0o33eac5f9R7VEdknchlNgxGY09esmrCJxivOwCqF+zMXjN31MPexDk
-	 kM6AxSAd/QwOBpGywRMeIiEUoYUYjhkY/iGcvl/aQwOYSJ4Tj1TXSDCs+YLSMu1DQ7
-	 xVj+LJEtw+VKxADv9979r05LdDfJ6GiX/RxPBIRQccdu2S3MjEFF42HqXGprnh+8uX
-	 hUFfiCevSE0Kh8MpvYfhF5ssznkW6LrbTj+XOdEA/fMAK7qgAPmCvlrhdyBoM+Ap7b
-	 nS5dsP8JtLCOg==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: Michael Chan <michael.chan@broadcom.com>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
-	Ajit Khaparde <ajit.khaparde@broadcom.com>,
-	Somnath Kotur <somnath.kotur@broadcom.com>,
-	David Wei <dw@davidwei.uk>,
-	Simon Horman <horms@kernel.org>,
-	Andy Gospodarek <gospo@broadcom.com>
-Subject: [PATCH net 3/3] bnxt_en: Return XDP_TX fragments when freeing a TX ring
-Date: Mon,  7 Dec 2026 17:37:01 +0100
-Message-ID: <20261207163704.3826223-4-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207163704.3826223-1-bjorn@kernel.org>
-References: <20261207163704.3826223-1-bjorn@kernel.org>
+	s=k20260515; t=1796662030;
+	bh=+E0h+3WF5n8oWPPmr5M3vlTQPR2MaYkkHi5wJ8GGsQ8=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=D9gX//SVLL/qmj2wy606AKg90MwG/gqvenMR5cizHlw/XH/Rd0PIzxcKydbdsw0kl
+	 ZdCilnvELNJjAd4yMVYFnSK3VWwWAdTTd0G6+jfIIhC3OdUYHj2iIAGBlnftH0/9n4
+	 i0YYRvduyyIupB+tF7pyAndxyZDd5qUtovDXiELt4aRFM1DKUi4784ucq0vLGTwQKA
+	 E/mS0HdhlzpRFE0dTaDRDEuKgpEd5XS97Dz2I+ZZ5fggS34D+6e0T8PEuM/icd27Fq
+	 uZySbiz7y8y/dOAmhbvOfg+JGc950hojUvOOD5b1ebd7uFV2eGryQc2omn+3B82L1z
+	 UXq0wzqDBw93w==
+Content-Type: multipart/mixed; boundary="===============2448889022157633251=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -77,76 +49,87 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Message-Id: <1a56ba08eea3ae7eea86f1f18c83d48f4df3b859defaf6df59e5ef173db580d2@mail.kernel.org>
+In-Reply-To: <20261207162225.83915-5-a.s.protopopov@gmail.com>
+References: <20261207162225.83915-5-a.s.protopopov@gmail.com>
+Subject: Re: [PATCH v3 bpf-next 4/5] libbpf: Take only functions of a module for a module glob
+From: bot+bpf-ci@kernel.org
+To: a.s.protopopov@gmail.com,bpf@vger.kernel.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,vmalik@redhat.com
+Cc: a.s.protopopov@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon,  7 Dec 2026 16:47:08 +0000 (UTC)
 
-bnxt sends the fragments of a multi-buffer XDP_TX frame from pages of
-the RX page pool, and returns them when the frame completes. With TPH,
-a queue restart frees and clears the completion ring right after the
-TX ring, so frames still in flight never complete. Their fragments
-never go back, as bnxt_free_one_tx_ring_skbs() frees only XDP_REDIRECT
-frames, and the page pool keeps them in flight after it is destroyed.
-Close is not affected, as the NAPI handles the completions of a freed
-ring before its completion ring goes.
+--===============2448889022157633251==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Return the fragments of XDP_TX frames still in flight to the page pool
-of their RX ring, which frees the head. The NAPI still runs on a
-restart, so let it finish the completions it saw first.
-bnxt_tph_update() restarts an RX queue when its IRQ moves to a CPU
-with another steering tag.
+> libbpf: Take only functions of a module for a module glob
 
-On a BCM57504 at MTU 9000, 50 RX queue restarts with multi-buffer
-XDP_TX, from a test-only debugfs hook, left 22766 pages in flight for
-good. With this patch, none.
+TL;DR: Module glob attach now reads /proc/kallsyms eagerly, so it may fail
+where it worked before (no /proc, LSM denial), even for globs matching only
+module functions. Suggests lazy loading; commit message omits this dependency.
 
-Fixes: a7559bc8c17c ("bnxt: support transmit and free of aggregation buffers")
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
+> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+> --- a/tools/lib/bpf/libbpf.c
+> +++ b/tools/lib/bpf/libbpf.c
+
+[ ... ]
+
+> @@ -13963,15 +14027,25 @@ collect_btf_func_ids_by_glob(const struct btf *btf, const char *pattern, __u32 *
+>  	 */
+>  	start_id = base_btf ? btf__type_cnt(base_btf) : 1;
+>  	for (type_id = start_id; type_id < nr_types; type_id++) {
+> -		err = add_func_id_by_glob(btf, type_id, pattern, false, ids, &cap, &cnt);
+> +		err = add_func_id_by_glob(btf, type_id, pattern, NULL, ids, &cap, &cnt);
+>  		if (err)
+>  			goto err_out;
+>  	}
+> +	if (!base_btf)
+> +		return cnt;
+> +
+> +	/* The FUNCs of vmlinux only for the symbols of the module */
+> +	err = load_module_syms(mod_name, &mod_syms);
+> +	if (err)
+> +		goto err_out;
+
+Can this make a module glob fail where it used to work?
+
+load_module_syms() runs as soon as base_btf is set, before any vmlinux
+FUNC has passed glob_match(), btf_type_is_traceable_func() or the own-FUNC
+check.  If fopen("/proc/kallsyms") fails, the error is returned through
+err_out and bpf_program__attach_tracing_multi() fails, even for a glob
+that matches only FUNCs owned by the module.
+
+For example, "bpf_testmod:bpf_testmod_fentry_test*" in
+test_module_link_api_pattern() never needs the symbol list, but would now
+fail in a mount namespace without /proc, with ProcSubset=pid, or when an
+LSM denies the read.
+
+This also adds a full /proc/kallsyms read and parse to every module glob
+attach, even when no vmlinux FUNC matches.
+
+Would it work to load the symbols lazily on the first vmlinux FUNC that
+passes the other checks in add_func_id_by_glob()?  bpf_fentry_test1()
+would still be rejected for "bpf_testmod:bpf_fentry_*", and globs that
+match only the module's own functions would not depend on /proc/kallsyms.
+
+The commit message also does not mention the new dependency on
+/proc/kallsyms or what happens when it is unavailable.
+
+>  	for (type_id = 1; type_id < start_id; type_id++) {
+> -		err = add_func_id_by_glob(btf, type_id, pattern, true, ids, &cap, &cnt);
+> +		err = add_func_id_by_glob(btf, type_id, pattern, &mod_syms, ids, &cap, &cnt);
+>  		if (err)
+> -			goto err_out;
+> +			break;
+>  	}
+
+[ ... ]
+
+
 ---
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 24 +++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index a998d5c0a702..1bb77f0ab7ce 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -3511,6 +3511,26 @@ static void bnxt_free_one_tx_ring_skbs(struct bnxt *bp,
- 			continue;
- 		}
- 
-+		/* The head of an XDP_TX frame stays on the RX ring, but its
-+		 * fragments go back to the page pool only on completion, see
-+		 * bnxt_tx_int_xdp()
-+		 */
-+		if (idx < bp->tx_nr_rings_xdp && tx_buf->action == XDP_TX) {
-+			struct page_pool *pool = txr->bnapi->rx_ring->page_pool;
-+
-+			last = tx_buf->nr_frags;
-+			tx_buf->action = 0;
-+			for (j = 1; j <= last; j++) {
-+				tx_buf = &txr->tx_buf_ring[(i + j) &
-+							   bp->tx_ring_mask];
-+				page_pool_put_full_page(pool, tx_buf->page,
-+							false);
-+				tx_buf->page = NULL;
-+			}
-+			i += last + 1;
-+			continue;
-+		}
-+
- 		skb = tx_buf->skb;
- 		if (!skb) {
- 			i++;
-@@ -11862,6 +11882,10 @@ static void bnxt_tx_queue_stop(struct bnxt *bp, int idx)
- 
- 		bnxt_hwrm_tx_ring_free(bp, txr, true);
- 		bnxt_hwrm_cp_ring_free(bp, txr->tx_cpr);
-+		/* The NAPI may still complete frames it saw before the ring
-+		 * free, so let it finish before freeing what is left
-+		 */
-+		synchronize_net();
- 		bnxt_free_one_tx_ring_skbs(bp, txr, txr - bp->tx_ring);
- 		bnxt_clear_one_cp_ring(bp, txr->tx_cpr);
- 	}
--- 
-2.56.1
-
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47866788067
+--===============2448889022157633251==--
