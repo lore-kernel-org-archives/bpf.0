@@ -1,57 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658103;
-	b=gANvJGM8oxyPeN+UiUP997QHfPiquCV4UikAE5i2LK91Pfh/nWLbWrrdf2v3YywTV4Cv
-	 z7FXNAAgo1XzQ68smlB7e57K3jViz8lXv8SIoNw++zkrdCnQTJhNb4Y2pn316UgVRInwj
-	 d/x8EB0Wtvxog/tJe6/QLXVGBOgrE7uNsKDoy9cNVTjjdR3OcQ9izXeU6pmO58UTBPOnj
-	 CqdQKAEM4hJ01u/cwIBHS3yJs/5xJ5PoSCtUzvRaQDkMNzjmwdNhGlr5/D2u74D7yUa7u
-	 gYvN1AXcJi5/q+Ku4ZB0MXNTRiOGFf38PtX9o76eJBsUA+fJA/cEdim5XB7NBohGZMA==
+	t=1796658505;
+	b=jMlDKfpsQ9eF6fMOrzaAHvvFa4OQL0fENB9cNqZT6DbUSnfbFfmTO8N4uyGVfRv0UTzB
+	 4PSm5xrY9i96Mwu+CcstgMfoUfmpyBKI30pQecFqYbc16c0D8tz9ZQt3lgDEZBiFoNwxT
+	 rAEX03BZRXqmVfAyVqukQsrp6twaH6Eot5ofvjfWqPXmcUyMRE4jyuTsaxOBflqZqqdjp
+	 ofp2Pg9lH/r9s//fb7aSa+NfKLtKMQq4UzBNl6bdi3HBv05UA/nSdVwIuEcVaz6zJ9ffT
+	 U6psNLAyXC2UWPKbqdeO1dWEA6xthvX6SSnUPDDeCcGbUb1IYFcMmEK9RZ4WscLokSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658103;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=JmYKM77LinPqOStBq57v8otX26kV6kt8vuTPcsFEAiE=;
-	b=fXYwEeHi6Y0V9dNpj6dmgHm65tOgiEaB1iKFf6lEp38B0tqcEDHOMaOeLHKrd6QjodCY
-	 trQpgpXRDbpe2trmrtUpfUlPCUgs+SxgQyWgXrN9OkGBtC60JKttxxy9u+RUm8bUmQzF7
-	 jdCENSMktj9e9PVHexlArrT0PZm4JRORoXn7fQmWNOZgq/raixgT04OioeNxPGGpnlUGr
-	 SHd52/0sXZrO13tG/KV12Sjk9coqKxmFQS4qiB9TetCXPtgozBQDPmIqZntNoKMwXlqUt
-	 l10SC6fzRKVwAOZEwqsMjGKevHddrNjvQDADxZ8DDMMx6tWXGnYC1eQpmx2NYvKJhYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658505;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=o1JfKZP+vkYD2mDM689auNU4X73duKGeQI1I0iq2bCQ=;
+	b=cYTCoZ1mnlcuSpN6hcODZL0tnAY0uedBEGWc4tFObHzbxjLOZpAGZe7tPzxdK8Ox6EWF
+	 8XWjh6bVbU8bpQ9bpnQQZfUZOsxnh0yYql6Y3sASuO5uxqvCMn0lgvjY7KEBsjo/lSdN4
+	 eL1iG4RSR1qxfd2wLPS0HP3/nbk6OV02WJK+tw099shTnjZyzV8kK3POMa0CdlkIY1duJ
+	 lkySJCvMtl7pZCKWl1cq2A79rrij9MhT+wtC6d3ZuzV2rlOwoWTtemx3TJXTWg3MsSq8c
+	 1w+ofKw6opg6G/B1u38v6clpUx/6OHsdgN+2XztlrUiCXYlb4c9El+C/hpFDSTDKBSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtAeDrCq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="qslo7+u/";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=53+TBvp9;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A27A606A31D;
-	Mon,  7 Dec 2026 15:41:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4D9606A31D;
+	Mon,  7 Dec 2026 15:48:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E4D9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtAeDrCq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B4B81F00936;
-	Mon,  7 Dec 2026 15:41:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796658102;
-	bh=JmYKM77LinPqOStBq57v8otX26kV6kt8vuTPcsFEAiE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gtAeDrCqGM+fzGwIfvd4QP0UdWGepSLhcPxFWS5XJxJPEHgebPrCqU0iakPiA9+wh
-	 uVhUEWZohHVeCkRZLVKL5tE19oDVeqhw/UMxcf5topDJCbqWc8xmTMEXp/lY696ori
-	 y0zNrEt9WreXFJ140G2bigzYsK29qdHa21Acm84QYcqb1oBWp/cDS3TRl9T/qyZvgv
-	 tDtTvXx9AoeKyeokyYVbtUkNKa7UqrA1Wh5h9Qpp13GeXX5qxzQCMyY4BZ9QOKPmET
-	 +g0P9IzHbKF7+G1BwPZpfWQCVjmVJMcEzUvzzGZSGn9w6ARh/JnbLc8LillMf4/Nne
-	 FprWN2UcuHZiQ==
-Message-ID: <sashiko-outbox-254379@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2 4/4] selftests/bpf: Test perf event and
- multi-probe link creation logs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Leon Hwang" <leon.hwang@linux.dev>, bpf@vger.kernel.org
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261207143634.40150-5-leon.hwang@linux.dev>
-References: <20261207143634.40150-1-leon.hwang@linux.dev>
- <20261207143634.40150-5-leon.hwang@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 15:41:42 +0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=qslo7+u/;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=53+TBvp9
+Date: Mon, 7 Dec 2026 16:48:20 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796658502;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=o1JfKZP+vkYD2mDM689auNU4X73duKGeQI1I0iq2bCQ=;
+	b=qslo7+u/MOLNmZGlV0Ur8AZA16LcAxrXBGQVny7LkhwioBZvU85P6oHH+hro9FyGhURBdB
+	4XniW38k1/OMTe0m+J1FZW18x0QuZ9I0IbHfNzucYNx0PEsUw+orSvy3j6ykRl8Qyskjhp
+	sUV3pnEvC2RLyC7r9k2P5xBJ/Ph8g+BxUWlo/P24ERJOL6/3MoJIFkashpBUEYYLH/SKiB
+	BC1xjeqr8vueJLDMdzHCJ75zrdaN1MlGtbNbGo8RkkCOabm4pX0W4m5i9Ad77hEjdFMoNR
+	3FPISb5pNVvkGbHXL7Ole2L0b8rVoDFD7QkfdLbLBVw2daVNLbo9eD9UqEhSxQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796658502;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=o1JfKZP+vkYD2mDM689auNU4X73duKGeQI1I0iq2bCQ=;
+	b=53+TBvp91dsbVUe9PtfYAULjJP10/to1Im1l9nBCNo1hc4EQSBhSaCJ/ozfhxrWMYHW9BT
+	+iN9x06A1TtubfCA==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Florent Carli <fcarli@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org,
+	Toshiaki Makita <toshiaki.makita1@gmail.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] veth: disable preemption between the NAPI mark and
+ its wake-up
+Message-ID: <20261207154820.nKzjBDHm@linutronix.de>
+References: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
+ <20261204092007.CKM9zFQP@linutronix.de>
+ <CAJuRqcAyCDyxi3ijhPvpJQth85BnEzD7PWRcnOtV5FRcxp3L1A@mail.gmail.com>
+ <20261207093623.1JEfL_Wn@linutronix.de>
+ <CAJuRqcBR=HpZ+ExWe485JFzuXMU=XzY2raPZEO6hS-HC8J9aDQ@mail.gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,31 +87,53 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAJuRqcBR=HpZ+ExWe485JFzuXMU=XzY2raPZEO6hS-HC8J9aDQ@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/bpf: commit message misstates tracepoint link_log
-  subtest behavior
---
+On 2026-12-07 11:31:15 [+0100], Florent Carli wrote:
+> > veth is not real hardware. Why not have two interfaces, one for low and
+> > one for high priority.
+> [...]
+> > This part I don't follow.
+> 
+> I agree that the two should be separated, and two interfaces help. They
+> leave a case open, which I explained badly. I also got one thing wrong
+> in my previous mail: on PREEMPT_RT, the backlog runs in the
+> backlog_napi threads only for packets queued from another CPU. For a
+> packet queued locally, ____napi_schedule() goes to use_local_napi, and
+> the task that runs NET_RX on that CPU handles it.
 
-commit 80f85899b1e32ccc8d07a8f88bcddb954e6344de
-Author: Leon Hwang <leon.hwang@linux.dev>
+This is enqueued on a remote CPU due to RPS?
 
-selftests/bpf: Test perf event and multi-probe link creation logs
+> With two interfaces, one of them for RT traffic only:
+> 
+> 1. An ordinary task B, which only sends on the other interface, is in
+>    process_backlog(). The RT sender A preempts it, on the same CPU.
+> 2. A sends. Its packet first crosses a veth without NAPI, so it goes
+>    to the backlog of this CPU. B already owns that backlog
+>    (NAPI_STATE_SCHED), so A only queues the packet.
+> 3. A sleeps. B continues, finds A's packet in the backlog, forwards it
+>    and calls veth_xmit() on the RT interface.
+> 4. B is preempted again, between napi_schedule_prep() and
+>    __napi_schedule(). The RT packets that other CPUs send to the RT
+>    interface now wait for B.
 
-This commit adds perf_event, tracepoint, kprobe_multi and uprobe_multi
-subtests to the link_log BPF selftest, verifying the returned errno,
-diagnostic message and reported log size for each failed link creation.
+The part that both use the same backlog device is probably subject to
+delays.
 
-> Check the link creation log for a perf event program with an invalid
-> target fd and a tracepoint program targeting a software perf event.
+> > If it is contained with the nested version then it wouldn't even affect
+> > !RT traffic. It might yell if there is a preemptible path, I think
+> > ndo_start_xmit could be preeptible. I'm not entirely sure.
+> 
+> I went through the callers and found no preemptible path. netdevices.rst
+> documents ndo_start_xmit as called with BH disabled (interrupts
+> disabled for netconsole), and veth already relies on it: without NAPI,
+> veth_xmit() calls __netif_rx(), which has a lockdep assert for it.
 
-[Severity: Low]
-Is this description of the tracepoint subtest accurate?  In link_log.c,
-the tracepoint case sets .flags =3D 1 with target_fd =3D 0 and checks for
-"flags must be zero" (-EINVAL) from bpf_perf_link_attach(), rather than
-opening or targeting a software perf event.
+Correct. I probably mixed it up with something else.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207143634.4015=
-0-1-leon.hwang@linux.dev?part=3D4
+> Florent
+
+Sebastian
