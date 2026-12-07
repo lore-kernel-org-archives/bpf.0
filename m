@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683236;
-	b=cs2MEsW/NQofYbKKmgOOveXJH2k3DQyKgId8587UWnorXGq2IThtmO1ffn4InMn31tsW
-	 lpz1u1mpJuQ9JG1bqxCz1dStjq60v0+xuMKQvn3FGTsnjWmjLvFC3DCCrYz4Arw2e+R+z
-	 qivwDqGsiO1wLIxKYDbqelqucn5GfIN6VcLqxeGRekEhVCH96rcqpM7mAQ6R96EgRbXQ/
-	 tOnGGhAJp1D80GXdq3fKaUYD85/I/SrFbZtFcCaTh3eVZyHmlM50z8NWoAvKSaINdnh/l
-	 GYHgVvJBmxNSSRurF9eJdRUAvrJsTnHmQty5p4rkXOOL8+YPsJ8SV3tpQdxu3jbGDdA==
+	t=1796683362;
+	b=rWyV8LkRSMrcuFoRKlt16e607kqoDtJ8zEtN+MZS4hdcVXaS/yF4KgSYd/lUzKlajBrH
+	 Cy9tSCLW62mWI/jS+i+Dwd7YyTLNS/eXzG7tkDluYc1X5nOaBgU8r3CRbvV4qwzbhgn9q
+	 vlFEuvqRQ/c3K3GukqP1iFoEBTAPSHpl0Ke+8XCy3lK+K3s+kZUo1sLH0e1zdUceQzaNn
+	 8B+lscSfjJ//2kSo6VfbyL/tpomb45S0M6MVBFnccbiEvpLI3pb2/V93zIuamL8y5+bAc
+	 h+Twdoe9qWZm/il3b9peTEKpOEjrf4379ohTqhWkSdHuGcvGyX1vksiGuaVAl4o4UNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683362;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=+BUGyYNxGD2611x/bjdo4bK//fIWTT8tJGwaUXWbtao=;
-	b=peAS0jCrH+YNqNNpZKXbw6lDlK5aUzss890ZjvYqcP/dX/XcWBGiSEN77po5aehLnJvU
-	 m4vECdzmjZzJDRRFP9QsaFTexrRwPVWKnRFbjqZqr68o4tvQl8EzzBtWhXxtqM3WeJSJe
-	 z0VOfQ8ILoWssD3skIlSTQCPIQK17FTaz0Vf1wBTw5HBI5Lt/Q5O4HfAyZSIHD++h244j
-	 Ntv5Ys+Rh8mm3BnqxfY9C/zgHFJhdhqu++mhcdjJNNqfsw5Cf7gEQTdXlm2uBSGRUXoqL
-	 E1pDlJBZ4MHonc/1QNkw04SqZRdKplmZPZmW4FjEbtn+1c+6iUS6GC+xybmbRBoRAOg==
+	bh=eU2WqKgeY7q16tPPpu08mehYHTesb9iuCk6Yb6zyFx4=;
+	b=WCg0I2oqk2mNt+QiFdyHcU1WCLU6WzLOkofOzubjX2t9RU3ad4MxpOZDdDJNckeawzeg
+	 Vvm+LHUJx4BFiWNiJWgUW12wMl8GxBiXBT/JCtkv3nYgPM/E36Ocd6m0MiAufGGhwI0cj
+	 llTv+Zl4tTGMDzNIBb0a7kQaJLiwaLEdw8+GrYlWMPHorTttVQ8dLLGZ/H4x4g43ykhLt
+	 cj6kHpcx32vVmTI+MvAkKhcbTMH7mqhNvGFZlDYvgpdsHZt73tgDA9jeXOJ1Qy2a33MkQ
+	 yKgYPtpnGaKKSHB5s/f9cJZNOoxEcdQs6hx/+Hkdr/WMhoesjyqYU11Ru6Cv5uyYyTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MAX5/DKs";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKQ5iQRo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E346606A31D;
-	Mon,  7 Dec 2026 22:40:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3022606A31D;
+	Mon,  7 Dec 2026 22:42:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAX5/DKs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 825C41F00936;
-	Mon,  7 Dec 2026 22:40:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKQ5iQRo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFD3C1F00936;
+	Mon,  7 Dec 2026 22:42:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796683235;
-	bh=+BUGyYNxGD2611x/bjdo4bK//fIWTT8tJGwaUXWbtao=;
+	s=k20260515; t=1796683362;
+	bh=eU2WqKgeY7q16tPPpu08mehYHTesb9iuCk6Yb6zyFx4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MAX5/DKs9tgfHbkCijMGV8+0+8IITU6UxVCc/ywJ59qTuKKGUF3kp62lTfTa5IC2n
-	 r6LrGxuf4vQm1h4fxiZCgJJdqRP63LaXKmTZLqsnoM9nGg4MU9fuWLLPkRR/rAF7Jd
-	 lAGLNIHuHbJqnJqlGYBL1GBmfNpiV2FRxHxpWqxjwEobbn7y78qtXwFmGshJ52ulOn
-	 LQatVVii0KR+6HWhikw2MfmdsHSqqggzBKxqFoV0pa9t5Nqjp5EgF3d726wYp586FC
-	 kUTDTGqDU9RSNHiV+Dpf7Na0TDGwyvOEX+ZgVH5pfcq1YfZOtueGcK52pWWj8QIzNT
-	 7xOyqKi8+PdAQ==
-Message-ID: <sashiko-outbox-255319@kernel.org>
+	b=LKQ5iQRovwzedkzSEvf+44H8ULfl52X9hLejopd8QXxcF0Y1lOvflj2EUkMKePBhm
+	 bd5iptP4EaQkRueBiPgFko3qMzRRivP78Gn8JAaUPSD4Cbg14KRKlyTyfqgbLDa/xb
+	 Ipv0Om7aY6803zGXw1moFbz1eHXT+ceGkc8UQaqx6IzAlzdzfvrh5C0+XP8Y8sO+5d
+	 PAq/YAOm5WKLbhK+XnivZq6DfFvFb1WB1gILQFXBibSZ0OUatEF88bpk8YzmTJDHgj
+	 hPMQfmAdwIIMZJuMWY4wpLzaMDQ8GbSp4SAX6ilEULdhb/qxMNMtY/ft6dgKTMkCZi
+	 TSvj3sr8QwiZw==
+Message-ID: <sashiko-outbox-255322@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/7] tsacct: don't read the leader of a reaped thread
+Subject: Re: [PATCH RFC v2 08/21] selftests/exec: test exec with a task
+ sleeping in a page fault
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Mason" <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com, kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org, dianders@chromium.org, sched-ext@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261207195925.14861-4-mason@kernel.org>
-References: <20261207195925.14861-1-mason@kernel.org>
- <20261207195925.14861-4-mason@kernel.org>
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
+ Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
+ Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
+In-Reply-To: <20261207-work-exec-update_lock-v2-8-74de97910ece@kernel.org>
+References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
+ <20261207-work-exec-update_lock-v2-8-74de97910ece@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:40:34 +0000
+Date: Mon, 07 Dec 2026 22:42:41 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,61 +66,76 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] tsacct: unmarked lockless read of group_leader in
-  bacct_add_tsk()
+- [Medium] selftests/exec: TOCTOU race in caller_wait_sleeping() turns
+  kcmp() errors into SKIP
 --
 
-commit 9d387c69741e1586fd8f0e001932f6188961fcc7
-Author: Chris Mason <mason@kernel.org>
+commit bed72ad4bb2d27408fa680ad1d0bf456cb8ce0cb
+Author: Christian Brauner <brauner@kernel.org>
 
-tsacct: don't read the leader of a reaped thread
+selftests/exec: test exec with a task sleeping in a page fault
 
-This commit wraps the tsk->group_leader->start_time read in
-bacct_add_tsk() with rcu_read_lock() and falls back to tsk->start_time
-when pid_alive(tsk) is false.
+This commit adds the update-lock-fault selftest to verify that a task
+sleeping in a userfaultfd page fault during /proc/<pid>/ns/mnt readlink(),
+kcmp(KCMP_EPOLL_TFD), or perf event read()/ioctl() does not block an
+exec() of the target task.
 
-> diff --git a/kernel/tsacct.c b/kernel/tsacct.c
-> index 48320684c7c01..d8e941674fb13 100644
-> --- a/kernel/tsacct.c
-> +++ b/kernel/tsacct.c
-> @@ -30,8 +30,10 @@ void bacct_add_tsk(struct user_namespace *user_ns,
-> =20
->  	/* calculate task elapsed time in nsec */
->  	now_ns =3D ktime_get_ns();
-> -	/* store whole group time first */
-> -	delta =3D now_ns - tsk->group_leader->start_time;
-> +	/* store whole group time first, or tsk's own if it's been released */
-> +	rcu_read_lock();
-> +	delta =3D now_ns - (pid_alive(tsk) ? tsk->group_leader : tsk)->start_ti=
-me;
-> +	rcu_read_unlock();
+> diff --git a/tools/testing/selftests/exec/update-lock-fault.c b/tools/tes=
+ting/selftests/exec/update-lock-fault.c
+> new file mode 100644
+> index 0000000000000..d57a6703f56c5
+> --- /dev/null
+> +++ b/tools/testing/selftests/exec/update-lock-fault.c
+> @@ -0,0 +1,547 @@
+
+[ ... ]
+
+> +static int caller_wait_sleeping(struct __test_metadata *_metadata,
+> +				struct caller *caller, long nr)
+> +{
+> +	struct pollfd pfd =3D { .fd =3D caller->pipe[0], .events =3D POLLIN };
+> +	int ret;
+> +
+> +	for (;;) {
+> +		ret =3D poll(&pfd, 1, 0);
+> +		ASSERT_GE(ret, 0);
+> +		if (ret > 0)
+> +			return 0;
+> +		ret =3D thread_sleeps_in(caller->tid, nr);
+> +		if (ret)
+> +			return ret;
+> +		sched_yield();
+> +	}
+> +}
 
 [Severity: Medium]
-Can this lockless plain read of tsk->group_leader race with de_thread()?
+Can caller_wait_sleeping() return -1 instead of 0 if the worker thread
+finishes and exits between poll() and thread_sleeps_in()?
 
-fill_stats_for_pid() calls bacct_add_tsk() without tasklist_lock, while
-de_thread() in fs/exec.c updates tsk->group_leader and
-leader->group_leader with plain stores while pid_alive() is still true:
+main thread                        comparer thread
+caller_wait_sleeping()
+  poll(&pfd, 1, 0) -> 0
+                                   caller_thread()
+                                     do_kcmp_epoll_mutex() -> error
+                                     write(pipe[1], ...)
+                                     exit and auto-reap
+  thread_sleeps_in() -> -1  <-- ENOENT or -ESRCH on exited tid
+  return -1
 
-CPU0                              CPU1
-fill_stats_for_pid()              execve()
-  ... -> bacct_add_tsk()            de_thread()
-    rcu_read_lock()                   write_lock_irq(&tasklist_lock)
-    pid_alive(tsk)  /* true */
-    tsk->group_leader->start_time     tsk->group_leader =3D tsk
-                                        <-- data race
-                                      leader->group_leader =3D tsk
-                                      write_unlock_irq(&tasklist_lock)
-                                      release_task(leader)
+When a non-leader thread exits, it is auto-reaped without waiting for
+pthread_join(), so /proc/self/task/<tid>/syscall disappears (ENOENT) or
+returns -ESRCH on an already-open fd.  Because thread_sleeps_in() maps
+both to -1, caller_wait_sleeping() returns -1 instead of 0.
 
-Without READ_ONCE()/WRITE_ONCE(), this unmarked pointer data race allows
-load/store tearing or refetching of the dereferenced task_struct pointer
-and omits address-dependency ordering on weakly ordered architectures,
-which can cause a corrupted ->start_time dereference and triggers KCSAN.
+In TEST(kcmp_epoll_mutex), the sleeping < 0 branch runs before
+not_supported(&comparer) and ASSERT_EQ(comparer.err, 0), so a real kcmp()
+failure can be silently turned into a SKIP() claiming /proc/<pid>/syscall
+cannot be read.
 
-Pairing READ_ONCE(tsk->group_leader) here with WRITE_ONCE() in
-de_thread() would close the race.
+Re-polling pfd when thread_sleeps_in() returns -1 and returning 0 if the
+pipe is now readable would separate an exited worker from an unreadable
+/proc file.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207195925.1486=
-1-1-mason@kernel.org?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
+update_lock-v2-0-74de97910ece@kernel.org?part=3D8
