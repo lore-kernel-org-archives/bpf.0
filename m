@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796617020;
-	b=l7Sw8dzcmrnQERlPiiZL3jba7Q4Dg/izsk/WzHTcoS7mfRUpIMBcqKbBelTzcHqxMGnZ
-	 R1gDuNJHprdwbH0PTTm0PhSwzGEcVEJ1KofMK2nHeYYjG1ndMBjDY1Mk0lmLXGZFV190v
-	 P3YIQ4ZmsW7g1O+dikXiTM98JGh5puvbE4HsteUxpYLxHUG4olKwX6lRjtBUJIXkNAh07
-	 QLVHQ3nFo53agaYgXeyF9v586HTnkIZMlq+nG6kpwML6Joj0/iO+y7e0sirsmaAiLI43T
-	 A/SdX5Z1HXofkOVaVy2QlTK0u2TTruz0Swq2uT8RCR0tesXeKIIAZdydVQ6C2HLwm4Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617020;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796617539;
+	b=v8JWxTeIx/G16+o/Orcpms9BnUzVGipLtifaOdko/iiptE5prQakpjsaWXLsx4j4zXo3
+	 fQp+NgbDLZEle8c4G9fJzKxvrQdgzYT3mZza3Z0wT33dTPeqW8Qp+EwEMLzS/YjB87E84
+	 kzWFiYVJBvq88qH+3OCnlcRruy7TJ6gmSFMPiNemrbEewMczr6796Du67ydwXHbhBc+dy
+	 U3JXZxfVX7nGgH+8nk6Lg1QeY0QUJ+5UMVF1JuMU/BRPag1SobA+XYGfEXdURVNdCHSGi
+	 YwWr7mNJhfKyrjNDIqmHtG7rM2+s2x1O7iJKp2zL394CJXMmHp0F7FlDJX6jCKQeSjA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617539;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ftC4f6+ou+CniS/eJSWNmLpRFA9rC2zeMhILPTQpdX4=;
-	b=qyuCaB+CXM2c4NV+VpAh++tccG8eSpZv+3F2/eA0UFZiXkOlHPV++0jthCfekCWthD4C
-	 Q8U/oHw3lbZI1mERwKPGoBfTdQEAYp+EQV1kXp2CyM0xFXtkVIUa5oLV+yheGGFLmFXT5
-	 E1P9IGiMZPzWjJv29fnBdVXwZuqFMqUDnJbgMKeasH758ncQuE3zucZ/A6gQt8ngrQnQe
-	 Wa2qBqeSPrlFwNxZazgbHu7/orPMIWLLSZaYj90Cwve7GZfqnfon6r/ohqxd+Mr0RsAUV
-	 R6l8wWPA1kAV3uOqXZUqcI9+xXCmkYQR/klWCWsPrZnpsCjB79p6Iw406tF1sBHnGGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=isqT3p43;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=/jz1pu8gdf/7Ec8BLhBwk7HUGg5lCOnRuxNwkHU1wiw=;
+	b=M4qpKL5jy99HfARHfHdKQZSEt3R5rinjxKVUohKQWvDj/uBgLuMVIxh78je+gOYC4ZRV
+	 8iIHZlme3W8IBCChg816CjMZNFHAHKeEsiDGmQX/Gvl5iTEHp0990pgOF0zTjywxFmniW
+	 e4RW/GNSxwxsldGxHkRJvLAIRe96hI7YoVEkRiB8Hn9+aXINAtcQVgsr+RfA4kMUqAUqu
+	 XNpCQlcGhCKZJZIDey9d5bcq4sNzP96xBg5piXGWGE7Rb4wYs7ypSoZl1ABwreozjC5XV
+	 0Bso8lE1EvPpagCD3KPXYqvahOYss6O46yvFnjDVpb9dKzjwcztVWbcSxLJLz2f6e9g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RXvA6bPc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB1B2606A31D
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 04:16:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB1B2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E58606A69C
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 04:25:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77E58606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=isqT3p43
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f048476ab9so23442895ad.0
-        for <bpf@vger.kernel.org>; Sun, 06 Dec 2026 20:16:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RXvA6bPc
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d60183f9so3443000c88.1
+        for <bpf@vger.kernel.org>; Sun, 06 Dec 2026 20:25:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796617537; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WLiaY4RARudivnYr2Dz4Fu9dSaLbQ2VxJkPTktFdrNJEDEN1dp8ykZ9aIjw1cd2K9Q
+         ZvJcVIMqsWewpms7RLo4szzGS/HDlD8c3kLvsDt5ETZlHaQAAAAiJDNThbFT76pB+jEN
+         NEclr5ltsyTF7gvEHV/YMw4puPGUtnV96EEOBrlaflxmNhTB1B/DWBKks+U5lBpS3QZG
+         JWI7QmrqG1BjoUcWN+MB8O31mR2wQzezLSwWM1tR8nsWpmiVtw8/+aF+/C/uspRJngKQ
+         t4urQgIDqAvtFAsP+/NZHipqu9voMITuyq993gObMQiWmEkWdj+NJd/xYT0U1LduIi0N
+         MUPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=/jz1pu8gdf/7Ec8BLhBwk7HUGg5lCOnRuxNwkHU1wiw=;
+        fh=Ta4cawhFpdXfdmjbRKl2PDXUp2fZdW3+tYfG0Jv5+9k=;
+        b=ay70WLetp9DHjERgbgjjcd70UnxK16KRkmMd+1cA1nib3gMwl2GvXm8k4eMK3nAawY
+         Bu/DyCLklyjNEMe4iyQi0jzBUzlK9/Blfc5imGvxPQ4vlSTWDDoZbGkajwQ4OzBU7fNj
+         nvplfzX5wgMK5p++6Wrn9clct7MWpC6uy/rx0jqDgi6ymsRC3s/2IlMGRZuidaIJH5EY
+         qX+D2hzRjKEdIERsnlNOeeeVmv7i7Vn9nnjyNShTiv/vA7uJ0Vk2+kRb1l/UEy1MpaBn
+         XCu8rD2szLxILrgZe3M2j+NMyMnn2UmF9SnWDsjHzCLJapbgW4S9KX0yr1+22+CVkO3j
+         1g4g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796617019; x=1797221819; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ftC4f6+ou+CniS/eJSWNmLpRFA9rC2zeMhILPTQpdX4=;
-        b=isqT3p43CTx17uNUDWVwocMML2kLyMfYnGLnoD2kBkc8S8Y9LXFpUmtNJ7MU0JLk1S
-         aPch6FhJCblKH0PvyZps6ppz3K4kRRRPYOWwWHkZ7b+V/NpFlFguXzoDCO5/k4k2LgUr
-         xSZDF03l/YZeVQWj3KhFVuMY2dSoSCsNq/SWGrbYkQL/b93QFxB/a1Zv2UzwT1DwIDvi
-         XGn10/dj9azySWq1J6oLKuTRUZJvOtqOUcQZSbY3d9SK2nAsPJ/kNOCTKP5mLQkhOREp
-         8R5xd8ZyfrR+eleTHNj3fl0rp/P4K/ndIr4P0cP/PYZv721QYZPQjwAz65HHMYo1dDPM
-         AF+Q==
+        d=google.com; s=20260707; t=1796617537; x=1797222337; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/jz1pu8gdf/7Ec8BLhBwk7HUGg5lCOnRuxNwkHU1wiw=;
+        b=RXvA6bPceZsB7bpP6iJCncRcnOP0+dBF3Z4gxRfaEHqAnwmaPxBVvrokndHITQpI9Z
+         VnkG2cAWxZcekZl5Bk3IJZ183fKz4B0fQMgAnEEzXYuwR7Nn477gfvdtb9Aq6bHEz361
+         RxLSxeDYapU2VR1SXV+EqLuVa4tobkN07m5aO3KUFbzalw7v2bjvHrckjIX8XBh1LTsE
+         rem45pnBSVEM7NM6fkgz76SgK2ICSAwxi+vsCrKgNBtYzo3yzxDZ7S+qfbDVETWSp2SG
+         B+TcgOpB6TIpAZ9fB6bCGASq59JQctSMZXjkX+s1FbD+4FnI9JVLl0I/CFYnLdoU1YDd
+         Yy+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796617019; x=1797221819;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ftC4f6+ou+CniS/eJSWNmLpRFA9rC2zeMhILPTQpdX4=;
-        b=gCFHf2owkYm0TjO41I3nl3lCGqo8J2Ap81TFHJk9+xyEs1OJR0S4/O6NG/gRq5FfvA
-         uxhWtloU32wf8RWDw8tjPxqHA+d/JSvEVpBAS3QhcTuEHt0jvZD1zWycC5qdWP+IctC8
-         L88KwF0xwOiTYb3JIIrhtFDlQmYo2R8O511AAnIRI7RhWBjz8W2/UV+KPIjlfKKtRgr9
-         pwYQTsYchDGqpilvvr4k9a20bvK3wlOnY0VSRc1EWCzYWzFkJesrgEION2dJxc8pwDfu
-         M6rBCvS2iWOhimQZFoktPEl8ej6ck7RDfx1E0doZlt3bCyZalYyH0AYj7UlWwg5LS1lv
-         ZvgQ==
-X-Gm-Message-State: AB4q+uGuRAog6UX2AUsWBgYKc9aiA2DqPEf/Q14SEXK26u82+EvjA0Ya
-	eO98wBYydKZHt/zVaWOei0t5+m79kIDjoNA19nWlbthj13fJeHvX1sdyXSvHFA==
-X-Gm-Gg: AZFdTZextcukgL5bM9uD383d6EafqHhRnKcVT81Sqtf8IydYqwR2QzZ6Kie+mpDtkcS
-	QM9jgdspuO5DKLnIsT6fM9F5cA61PHdjsXo12uzeHHx0OTW57ULbdyU5I49JmEIgSezNYbx5Jtv
-	W9ImyH3fvoJM9y8XRTlhexoOXS0stZOm5aYaSvDK7QvIGaNMiyOQYUMkL9uXIN/9bH/IdVb6YV/
-	lIgpG2u1mH/Wd8sz/AdKmedTAUbJLkWCdBGOpudfZnGW+OWpg74mCeuB0T2c9/ELhTM3OMfF0Cp
-	c3lZfZi4MvIzFPs5p7+PbNBtS1ryJK7khgLdFvFd+b1RSgGqwCulvn5l4uc4ScKTnT/1dlAfFAB
-	Cm1Eg6l/SZPwwHwGZYNcrlxCbdB3p2JHTS6IEHK/zfetkM4xFBCWKN8FZqhzkEfD95pEEa71Csn
-	un28QZLsVDs/6QGnQca7jKiDvwYO/3JjxxYpu9fY0pt+n8h4zh+gN9tcRlZY4xqPwhBIK/mA7Yh
-	CukTzdN//oCmJaQTH4LcV02XTHe6qgQgfJSpM9nUfGnqrRctHB+s+5mpKhx/VE7wcTjhawJpAqw
-	kTTktEkfxfKyFiI88Emxp5iLBvJJgj86Z1lWuv9eSULpP8suOTTDwwx78ego5hNb1oxFFN2gngD
-	hEMTMpssrEzDv3EM4v9shrZBr7PEw+ha+VwTpe79YV1l7K+9akk6Q0xgYz8SyPWtXy4Ms/RWe0u
-	M=
-X-Received: by 2002:a17:90b:4c43:b0:3b3:886d:621 with SMTP id 98e67ed59e1d1-3b5e067d7camr9394133a91.34.1796617018297;
-        Sun, 06 Dec 2026 20:16:58 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.242])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d9c004sm20230569a91.17.2026.12.06.20.16.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 20:16:58 -0800 (PST)
-From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-To: bpf@vger.kernel.org
-Cc: daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com
-Subject: [PATCH bpf-next 2/2] selftests/bpf: Test that a light skeleton binds the arena
-Date: Mon,  7 Dec 2026 04:16:44 +0000
-Message-ID: <20261207041644.1801926-3-alexei.starovoitov@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261207041644.1801926-1-alexei.starovoitov@gmail.com>
-References: <20261207041644.1801926-1-alexei.starovoitov@gmail.com>
+        d=1e100.net; s=20260707; t=1796617537; x=1797222337;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/jz1pu8gdf/7Ec8BLhBwk7HUGg5lCOnRuxNwkHU1wiw=;
+        b=eQYrhD8zTdVUek4EmhXuIeboXFf1KDryoRYAVXPcWvMz7hxxAAe5RZ2BtqhcDkjv+p
+         ArgmvsmO4biU+fvSJFIeYLZC/kVGJmEhmikx9sP5BPT6E1fxEIx+lvh9G89iTuSdL85O
+         hsl5q6IomoNEvx6ebq8qOXWQJnw8l1O99NWaHpFuZS0m3CvUOB85O1EFw2HR4uLp8r/e
+         OslgRVIluhczs9YajAR4Wov74w8yqRUiNFzDMWg1cBtS6BO3wYCSYMu2YQwr+YXi6fo3
+         RGq3okaD3p5OjwU26s1mUNlqlnUXIEOaJ23fPYTb+hwfXPRRSWxyJe6itGIEVK0QsFxn
+         OtMA==
+X-Forwarded-Encrypted: i=1; AL+hErFjllKJccecJM7QGFFGpjRVnxgREPZUYu4uYOpKhQLIAYDYKsfqupxCoYBHeA5mim+ZjEo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/TvE9yX1u4RH0CPWlhcc7E45w8TMAUvrM0v7OY3nn7PCAEjTuM
+	qDTkE+Roys73YtizRZtpiOG2J480DHTCgfI1u96ZaCXV1ofVNZ77GaV0m/einhSpvULIpq+ubiA
+	wCuoecR00+UyHZtS+mH7MuKRoAEGn9jEtsOsuy+7Om1QKtaKMtVOOjpJ3
+X-Gm-Gg: AZFdTZdjNovKquo8tMGujFIf5DzEPua1XRHskgm4Gowe0nWVR/ApAK4aY3c7nsaneKs
+	h3KSsJk11s0gW667AsE+HPgpmvg9+Yo46QBBHajpZ+0Xu053GwMSw1pUqtouaVUCkuwVYboD2ny
+	BxR/WAERhb/EBiIs+6Wbf64Oz/tICIUnds/wF9572ah4iIgZXGBGz8cTKTrYo3N3GO+w59mHzVl
+	N4Rm21aNNstSkYepJiACDNCizWTksFBdzob5ck9IPNg6Vx5BYhWyGnEo/C0JKo9mNGdfZWmKJM1
+	cz565j3MtuJnIRWbtE9EkxrWXN1OoDCaaLCXVQzydiTPBRKigKWvw27kC1BL02KgXxN9nIuf+Rc
+	lnmVEr/LgDVCBxDhWhaKkutnQvKWM6AReFLXyXt8u8RSb42DMtE0cajLmdcU9CywZwsL6HB7j3u
+	K+1ny18UqJQYKAZEcdaDnxg6adzXkMDJ/1tMuN+Fh4gnlN0exw
+X-Received: by 2002:a05:7023:e4b:10b0:1b5:25e:958d with SMTP id
+ a92af1059eb24-1b5d705e2d9mr9337064c88.5.1796617535851; Sun, 06 Dec 2026
+ 20:25:35 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -100,139 +105,183 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261205172057.53933-2-bestswngs@gmail.com>
+In-Reply-To: <20261205172057.53933-2-bestswngs@gmail.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
+Date: Sun, 6 Dec 2026 20:25:23 -0800
+X-Gm-Features: Aa3M54olAiuvu5Kn4DQQ57avolOIU92zW0RlAhHlijRv2hG1ZW6E9JtPlnPdLY0
+Message-ID: <CAAVpQUDV5kNyQbcQk2RsOeR5h8xJiQMo0yEdU-2cvXpoaKxcsQ@mail.gmail.com>
+Subject: Re: [PATCH net v2] net: init sk_refcnt, sk_state, sk_bpf_storage on clone
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>, Neal Cardwell <ncardwell@google.com>, 
+	Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
+	Geliang Tang <geliang@kernel.org>, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, 
+	Xin Long <lucien.xin@gmail.com>, netdev@vger.kernel.org, mptcp@lists.linux.dev, 
+	linux-sctp@vger.kernel.org, bpf@vger.kernel.org, co+c4bff1ab7d214997@bugs.sh, 
+	Xiang Mei <xmei5@asu.edu>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Alexei Starovoitov <ast@kernel.org>
+On Sat, Dec 5, 2026 at 9:21=E2=80=AFAM Weiming Shi <bestswngs@gmail.com> wr=
+ote:
+>
+> sk_clone() allocates newsk via sk_prot_alloc() without __GFP_ZERO. With
+> init_on_alloc off, sk_refcnt, sk_state, and sk_bpf_storage are
+> uninitialized in security_sk_alloc(). sock_copy() skips sk_refcnt and
+> calls security_sk_clone() while newsk is still half-initialized and
+> newsk->sk_bpf_storage still points to the parent's storage. Early BPF
+> hooks can call bpf_sk_storage_get() on newsk. It shifts by sk_state in
+> sk_fullsock(), dereferences sk_bpf_storage, and calls
+> refcount_inc_not_zero(&newsk->sk_refcnt). Uninitialized sk_refcnt can
+> cause early free after sk_clone() sets it to 2, or refcount saturation
+> and underflow in sock_put():
+>
+>   refcount_t: underflow; use-after-free.
+>   kernel BUG at lib/refcount.c:37!
+>   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+>   RIP: 0010:refcount_warn_saturate (lib/refcount.c:37)
+>   Call Trace:
+>    <IRQ>
+>    bpf_sk_storage_get_tracing (net/core/bpf_sk_storage.c:261)
+>    bpf_prog_f686ef25e9cfe862_skst_fe+0x83/0xd3
+>    bpf_trampoline_6442635922+0x4c/0xb4
+>    sk_filter_charge (net/core/filter.c:1255)
+>    sk_clone (net/core/sock.c:2594)
+>    inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
+>    tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
+>    tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
+>    tcp_check_req (net/ipv4/tcp_minisocks.c:934)
+>    tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2173)
+>   Kernel panic - not syncing: Fatal exception
+>
+> Initialize sk_refcnt, sk_state, and sk_bpf_storage in sk_prot_alloc()
+> when __GFP_ZERO is not set. Remove the conditional refcount_set() in
+> bpf_sk_storage_clone().  Move security_sk_clone() out of sock_copy() to
+> after the clone is initialized and before it is exposed: before
+> security_inet_csk_clone() in inet_csk_clone_lock() and
+> mptcp_sk_clone_init(), and before sctp_sock_migrate() in
+> sctp_clone_sock().
+>
+> Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM progra=
+ms")
+> Reported-by: <co+c4bff1ab7d214997@bugs.sh>
+> Assisted-by: LLM
 
-Load the programs of struct_ops_arena_autobind as a light skeleton. Check
-that each of them gets the arena and no other map, and run the struct_ops
-callback. Add a program that uses other maps to check map fds that the
-loader stores into insns.
+This tag is obsolete.
 
-The loader doesn't mmap the arena, so set map_extra.
 
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> ---
+> v2:
+>   - Move security_sk_clone() out of sock_copy() into inet_csk_clone_lock(=
+),
+>     mptcp_sk_clone_init(), and sctp_clone_sock() (Kuniyuki Iwashima). Pla=
+ce
+>     it before sctp_sock_migrate() in sctp_clone_sock(), since migration
+>     already exposes and unlocks newsk via assoc->base.sk.
+>   - Document the caller requirement in sk_clone().
+> v1: https://lore.kernel.org/netdev/20261202185641.4035600-2-bestswngs@gma=
+il.com/
+>
+>  include/net/bpf_sk_storage.h    |  7 +++++++
+>  net/core/bpf_sk_storage.c       |  7 -------
+>  net/core/sock.c                 | 12 ++++++++----
+>  net/ipv4/inet_connection_sock.c |  1 +
+>  net/mptcp/protocol.c            |  1 +
+>  net/sctp/socket.c               |  2 ++
+>  6 files changed, 19 insertions(+), 11 deletions(-)
+>
+> diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storage.h
+> index 2926f1f00d65..6435c319ef11 100644
+> --- a/include/net/bpf_sk_storage.h
+> +++ b/include/net/bpf_sk_storage.h
+> @@ -29,6 +29,10 @@ struct sk_buff;
+>  struct nlattr;
+>
+>  #ifdef CONFIG_BPF_SYSCALL
+> +static inline void bpf_sk_storage_init(struct sock *sk)
+> +{
+> +       RCU_INIT_POINTER(sk->sk_bpf_storage, NULL);
+> +}
+>  int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk);
+>  struct bpf_sk_storage_diag *
+>  bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs);
+> @@ -38,6 +42,9 @@ int bpf_sk_storage_diag_put(struct bpf_sk_storage_diag =
+*diag,
+>                             int stg_array_type,
+>                             unsigned int *res_diag_size);
+>  #else
+> +static inline void bpf_sk_storage_init(struct sock *sk)
+> +{
+> +}
+>  static inline int bpf_sk_storage_clone(const struct sock *sk,
+>                                        struct sock *newsk)
+>  {
+> diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
+> index 1c59300af05c..02203b89e16e 100644
+> --- a/net/core/bpf_sk_storage.c
+> +++ b/net/core/bpf_sk_storage.c
+> @@ -164,13 +164,6 @@ int bpf_sk_storage_clone(const struct sock *sk, stru=
+ct sock *newsk)
+>         if (!sk_storage || hlist_empty(&sk_storage->list))
+>                 goto out;
+>
+> -       /*
+> -        * The maps lead to newsk as soon as an element is linked, but
+> -        * sk_clone() sets sk_refcnt only later.  Until then it holds wha=
+tever
+> -        * the slab object held before: no reference can be had yet.
+> -        */
+> -       refcount_set(&newsk->sk_refcnt, 0);
+> -
+>         hlist_for_each_entry_rcu(selem, &sk_storage->list, snode) {
+>                 struct bpf_local_storage_elem *copy_selem;
+>                 struct bpf_local_storage_map *smap;
+
+Why are these churn still needed ?
+
+
+> diff --git a/net/core/sock.c b/net/core/sock.c
+> index 5675053625e6..a4c0075aa4c4 100644
+> --- a/net/core/sock.c
+> +++ b/net/core/sock.c
+> @@ -2262,7 +2262,6 @@ static void sock_copy(struct sock *nsk, const struc=
+t sock *osk)
+>
+>  #ifdef CONFIG_SECURITY_NETWORK
+>         nsk->sk_security =3D sptr;
+> -       security_sk_clone(osk, nsk);
+>  #endif
+>  }
+>
+> @@ -2283,6 +2282,11 @@ static struct sock *sk_prot_alloc(struct proto *pr=
+ot, gfp_t priority,
+>                 sk =3D kmalloc(prot->obj_size, priority);
+>
+>         if (sk !=3D NULL) {
+> +               if (!(priority & __GFP_ZERO)) {
+> +                       refcount_set(&sk->sk_refcnt, 0);
+> +                       WRITE_ONCE(sk->sk_state, 0);
+> +                       bpf_sk_storage_init(sk);
+> +               }
+
+Same.
+
+
+>                 if (security_sk_alloc(sk, family, priority))
+>                         goto out_free;
+>
+> @@ -2507,6 +2511,8 @@ static void sk_init_common(struct sock *sk)
+>   *
+>   * If @lock is true, the clone is locked by bh_lock_sock(), and
+>   * caller must unlock socket even in error path by bh_unlock_sock().
+> + * Caller must call security_sk_clone() once the clone is initialized
+> + * and before exposing it to concurrent readers.
+>   */
+
+No need to add doc.
+
 ---
- tools/testing/selftests/bpf/Makefile.skel     |  2 +-
- .../bpf/prog_tests/test_struct_ops_arena.c    | 40 +++++++++++++++++++
- .../bpf/progs/struct_ops_arena_autobind.c     |  3 ++
- .../bpf/progs/struct_ops_arena_light.c        | 18 +++++++++
- 4 files changed, 62 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/bpf/progs/struct_ops_arena_light.c
-
-diff --git a/tools/testing/selftests/bpf/Makefile.skel b/tools/testing/selftests/bpf/Makefile.skel
-index f1708da95e74..84f12e9a008f 100644
---- a/tools/testing/selftests/bpf/Makefile.skel
-+++ b/tools/testing/selftests/bpf/Makefile.skel
-@@ -35,7 +35,7 @@ LSKELS := fexit_sleep.c trace_printk.c trace_vprintk.c map_ptr_kern.c 	\
- 	core_kern.c core_kern_overflow.c test_ringbuf.c			\
- 	test_ringbuf_n.c test_ringbuf_map_key.c test_ringbuf_write.c    \
- 	test_ringbuf_overwrite.c callx_rodata.c many_progs.c		\
--	struct_ops_vmlinux.c struct_ops_mod.c				\
-+	struct_ops_vmlinux.c struct_ops_mod.c struct_ops_arena_light.c	\
- 	test_ksyms_strong_typeless.c
- 
- LSKELS_SIGNED := fentry_test.c fexit_test.c share_subprogs_signed.c atomics.c \
-diff --git a/tools/testing/selftests/bpf/prog_tests/test_struct_ops_arena.c b/tools/testing/selftests/bpf/prog_tests/test_struct_ops_arena.c
-index e53ec9d7f413..134dc5795a4a 100644
---- a/tools/testing/selftests/bpf/prog_tests/test_struct_ops_arena.c
-+++ b/tools/testing/selftests/bpf/prog_tests/test_struct_ops_arena.c
-@@ -14,6 +14,7 @@
- #include "struct_ops_arena_member_fail__write.skel.h"
- #include "struct_ops_arena_member_fail__no_arena.skel.h"
- #include "struct_ops_arena_autobind.skel.h"
-+#include "struct_ops_arena_light.lskel.h"
- 
- #if defined(__x86_64__) || defined(__aarch64__)
- /*
-@@ -191,6 +192,43 @@ static void arena_autobind(void)
- 	struct_ops_arena_autobind__destroy(skel);
- }
- 
-+/* The same binding by the loader of a light skeleton. */
-+static void arena_autobind_lskel(void)
-+{
-+	LIBBPF_OPTS(bpf_test_run_opts, topts);
-+	struct struct_ops_arena_light_lskel *skel;
-+	struct bpf_prog_info prog_info = {};
-+	struct bpf_map_info info = {};
-+	__u32 len = sizeof(info);
-+	int fd, key = 0, value = 0;
-+
-+	skel = struct_ops_arena_light_lskel__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "struct_ops_arena_light_lskel__open_and_load"))
-+		return;
-+
-+	ASSERT_OK(bpf_map_get_info_by_fd(skel->maps.arena.map_fd, &info, &len), "arena_info");
-+	assert_prog_map(skel->progs.test_arena_cb.prog_fd, info.id, "test_arena_cb");
-+	assert_prog_map(skel->progs.unrelated.prog_fd, info.id, "unrelated");
-+	assert_prog_map(skel->progs.trigger.prog_fd, info.id, "trigger");
-+
-+	fd = skel->progs.other_maps.prog_fd;
-+	len = sizeof(prog_info);
-+	ASSERT_OK(bpf_prog_get_info_by_fd(fd, &prog_info, &len), "prog_info");
-+	ASSERT_EQ(prog_info.nr_map_ids, 3, "arena_array_bss");
-+	skel->bss->value = 42;
-+	ASSERT_OK(bpf_prog_test_run_opts(fd, &topts), "other_maps");
-+	ASSERT_OK(bpf_map_lookup_elem(skel->maps.array.map_fd, &key, &value), "array_lookup");
-+	ASSERT_EQ(value, 42, "array_value");
-+
-+	fd = struct_ops_arena_light_lskel__testmod_arena_autobind__attach(skel);
-+	if (!ASSERT_OK_FD(fd, "attach"))
-+		goto out;
-+	ASSERT_OK(bpf_prog_test_run_opts(skel->progs.trigger.prog_fd, &topts), "test_run");
-+	ASSERT_EQ(topts.retval, 0, "trigger_retval");
-+out:
-+	struct_ops_arena_light_lskel__destroy(skel);
-+}
-+
- /*
-  * The same binding through bpf_object__prepare() and bpf_program__clone(),
-  * the arena takes slot 0 of a continuous fd_array, next to the module BTF
-@@ -353,6 +391,8 @@ void serial_test_struct_ops_arena(void)
- 	}
- 	if (test__start_subtest("arena_autobind"))
- 		arena_autobind();
-+	if (test__start_subtest("arena_autobind_lskel"))
-+		arena_autobind_lskel();
- 	if (test__start_subtest("arena_autobind_clone"))
- 		arena_autobind_clone();
- 	if (test__start_subtest("arena_autobind_manual"))
-diff --git a/tools/testing/selftests/bpf/progs/struct_ops_arena_autobind.c b/tools/testing/selftests/bpf/progs/struct_ops_arena_autobind.c
-index 3455ca9e2d47..47dab91b9d79 100644
---- a/tools/testing/selftests/bpf/progs/struct_ops_arena_autobind.c
-+++ b/tools/testing/selftests/bpf/progs/struct_ops_arena_autobind.c
-@@ -15,6 +15,9 @@ struct {
- 	__uint(type, BPF_MAP_TYPE_ARENA);
- 	__uint(map_flags, BPF_F_MMAPABLE);
- 	__uint(max_entries, 1);
-+#ifdef ARENA_VM_START
-+	__ulong(map_extra, ARENA_VM_START);
-+#endif
- } arena SEC(".maps");
- 
- /*
-diff --git a/tools/testing/selftests/bpf/progs/struct_ops_arena_light.c b/tools/testing/selftests/bpf/progs/struct_ops_arena_light.c
-new file mode 100644
-index 000000000000..7c8dfaa96719
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/struct_ops_arena_light.c
-@@ -0,0 +1,18 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#define ARENA_VM_START (1ull << 32)
-+#include "struct_ops_arena_autobind.c"
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARRAY);
-+	__uint(max_entries, 1);
-+	__type(key, int);
-+	__type(value, int);
-+} array SEC(".maps");
-+
-+int key, value;
-+
-+SEC("syscall")
-+int other_maps(void *ctx)
-+{
-+	return bpf_map_update_elem(&array, &key, &value, BPF_ANY);
-+}
+pw-bot: cr
