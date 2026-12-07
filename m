@@ -1,66 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659296;
-	b=EH/2UKs5zCLI700VqOJNxSCNgT0ZsUey9oGG8ac3p7ddqtXOnH2XKfCt2HrenB0P7WK4
-	 mc+KrTvY4mLDWQbk8b9EY0eRJA+mdxlBU/QjocasMyR1cTAR1PAk+2bQ0W+vWiLgSXZR1
-	 Bs4Dw9cL4Cn4qnZVbvV+OFop/0UbHrPB5G3FMTBbeeH+BeDCFfdyqWy973nHrt/TF9vGv
-	 AeZT+cx+vpvsEycVc9BQp9e1tid5HbW1XrhMVT0uTJIUS57ptFFrGShJi5DVbPvsFLNF4
-	 G1i6PxxVZE8cZMfEJhr0ewR1adyddICLJPTDaEwI5FE6KD2eu6sKXdmGJiboitEAXdg==
+	t=1796659834;
+	b=H0s/FvGkUM+pvCIvB/lubYc4OimaQ2ErI3ikUqbOtWQ7IWNkV1keP0rEpvpzrhmMdPb4
+	 UTt1s68giEHCaWjDlTUSb3498ZLs95G9dPMpUf66NO3ds0/GH63Mgyngt2Dvh5adywbsl
+	 vHLKR5XWJVI8k5Y/PYu+vnhp+B0pWJYIPAivNa5qjxvoA3nw8pqmXNdELpKY5iSFMkVWx
+	 4jpkzLabxXp1J5I+BJfOQ2hYRIWaePY9nWixdF4brVv+fgILwhKpAuuQ0gyZfMSaWypeG
+	 jf6JfimF71h0tP8dgmMK4p9RRyxFd8ljrFNafokSdMFYQB8bjvaOWG0mDHiiDsLRBig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659296;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rvC6An4HEB400wnD4wLafOmkIAc+mtURPWs7a0yuj/I=;
-	b=pS79vs4UaHT69Kdgc4xs23HgTNqoRVKEdCCi4n78xdHqIApsaVy8HsbyIC2Pa6Sot7tF
-	 rsiYZ13WwtPvXfSTuO4IEYWgttZDP4giEidXrfBWWhEYbhMIKVaFXcobGemF8CO6w3evi
-	 SZDwOl/zNW111e9kAVzDeDMW9dDWzR/b3zwudwhdqv1IR9gGyRY0U/1EKT/2EbMSLrd+h
-	 5B6BRM5dMMEhQ2JfrakXrnYBwCyr10h3VrZEH/XEryd0FX5yx7eSdFtoNI/KJilO2Peix
-	 PjigpOsHXg4o6iyHLT8tZpW97OmdijaH3Znv6kAk5TXFPJIW++uB0n4EUkysoJ7iqzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659834;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=50JTsZeeAJbJKZzaedfWIxf2Dwy/wJcKT3FDgxi3W4Q=;
+	b=e7pqqA97M/X5J9RkaPxV73FeytTuAsF1i1I+e8WUcdG/z3XVkcdebxAytBzoFVWIj9vJ
+	 E5/iL8JpwO1CKsOBuwjWBGaHAcNN8M8l3K+YXAPMmVvi4zdZIWru6Bv6rwzLCwiHI7aBr
+	 MdaVD2IOBufWIRJfUijNJ5R4gWjoQQC5NVCwchIFaDf0os54jIV1nQXor+VFNozSwA6XY
+	 E74tVy9q1VM/SxqlvhvyPS5FuUKzg8AHpOXmrpbv2GU/lYQ9DD1FEFGm2DhkKWrpqNcjk
+	 wC47F5ikSfcZs+PDGLZC9bkan0sLHXrNn9ilSzL42vi/hNaGauF4Lk1pNBYTFVQbs3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1ks6nhM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXt0CNbo;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C44E606A322;
-	Mon,  7 Dec 2026 16:01:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E37CB606A31D
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 16:10:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E37CB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1ks6nhM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D429C1F00A15;
-	Mon,  7 Dec 2026 16:01:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796659296;
-	bh=rvC6An4HEB400wnD4wLafOmkIAc+mtURPWs7a0yuj/I=;
-	h=From:To:Cc:Subject:Date;
-	b=E1ks6nhMZNW6/cLdcIQmhzpdjQYsEYE4A8+39oE4y2EkAGJo776npwPFTmwfWZUis
-	 1vgbkicX4MsUmoAanb6Irxc2uMFA8jvUBrHZIKkRKUmYce99ajhQeHrAFttJSXP7pP
-	 +yLnxFB/fOH7zqCuWRzlajR+gvgy4aK7U/5X8YHrSHnTvCp+R9Yzuk9rbUwT1+Asp0
-	 RoLMpd9XRnFudNrpowNDUbhQSdgxsa0BhnBWDo0RqKcWVUneFMuzHfIiLFY/MidTBr
-	 ot4+fxO0bfQailjs6uxwxSQBx/cHenHcEHee+CAsiOCSI/anPYIRuBj7ndxnt7RjSY
-	 mVpDV0AoMMsGA==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXt0CNbo
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so37322985e9.1
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 08:10:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796659832; x=1797264632; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=50JTsZeeAJbJKZzaedfWIxf2Dwy/wJcKT3FDgxi3W4Q=;
+        b=GXt0CNboQvqziyHuJKclc56ZuFo2m2NvA4xT5JIWL18+67cpBQqP0gg6mVqhvnVTXZ
+         bEJVBOU3QTzU4cOn1jvDunhwjp0lv8DdcRzrnQl4HLCd/PeTW3HRH3GD8QFtEJgPf5Lx
+         RbgRmomJT0S1Tay/QGvfziob0v1FWj6wzfs2dR3jA7f5nyZLFnfYhBjqJK7yBAqQxXA1
+         6lMIDAVvJdct4zb5PR1oAjMIR9f7AtJumgKKacCiqhta6z2TCBWvDV7595APotdwI3nq
+         lTYhNKIhBFFGeEcXHH5gX+lyiD5PxyRn8PD4Tb4p2Cb3vq+lFrBLe7m26Z/1iNyyYtzJ
+         leqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796659832; x=1797264632;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=50JTsZeeAJbJKZzaedfWIxf2Dwy/wJcKT3FDgxi3W4Q=;
+        b=w8UAEnF6T4L7l8FjiNrw6vJ3yId7vvA8oxxuHvef0beRI1u2LWcp+ePr0Ns10qtcm8
+         Qb//VTLKey00MD0BiO0P3Pe8oygel6pVrWe8Y5Gt8cvE1u1QpLK7JjPMF2c8hfEiNVvT
+         6Lmy4QDWtFrJ9HvpnyjWuxCAGIhSTKxuCUrpZz0ekjGgZ/KLAnlzmvuhWjK2SxBVE+P7
+         VtOAf64jJA8notoKTJ7mufQi3PJ4qpms/du2zF/iWyOTMMcMqLdK/X+Myc0wa3TIK7R3
+         yrT6pQn5Y6TsligXWh4yYX6uYa3UexPqp35Gb9VgiFz7o4TVRHC31iNyq8grGUu2trHG
+         uUxQ==
+X-Gm-Message-State: APuU4Z9u4U891q11dPegy+OR/OxLt327S/Q9d+0NPLY1Acrqfsrqk0wL
+	3v3Npvlfd3pvEktt3Sn2knUNbeDERng+SU1fXPoU03XtFv5MqhU6cwqDTHzyBGVu
+X-Gm-Gg: AZFdTZfy8Ae8lGtScanGcFJt5fFQpNVxExUP2kqlgBZl0q/4QmSQfbIx6GzbdAARpCz
+	stdLyJ+JB16ncPL3Gl9G2twxGYBf0zOOoQhYHZGWHfD0NSev0xCpscmWnw4KyUlOAReZSVaDe7j
+	P2/heUfr2D+7SGZFmgJbiIl+dM8WfpKqwXzS4fpC2nHuZ3lrQvWQtks6l8ZD7Zprn2Xr7lQQiCT
+	KcsvOG+TOQTEAFXwEj/HcEKn9ZtZVGsDLXrwNkANpFVeakHE4GEF7Sp3Yk7VPd+HG7CRCyzNG3m
+	4k5Wl24A2kySLnT7KLjpvO1e2+JQ8UgODalTcRtn1Hy6PAYdfMuRs/+MAjatKWT6mR9Amw1zrLF
+	X1YfeV60AT7drjnRw72po+zxPj2itoymKJgcv/knTPk0kno6+a7UQRkPmrT8as5TNHhy90x8A28
+	M6JsAbz4tRZoK5EH5iL2Tsns0O8lcVpNg6ypVS90hBZMgd2oPJvbeCrMWBVE49cTeLoeLfBXms+
+	CEO4gmnXZdwCpX9hdzC8O3UGhzJ8cBCRJgY2Mm58clMn0dzanY1mw+i2eEFyC3rJaRu2MV1ONhT
+	UOPCVgB2I+yizgo5Ecv0bWZL3soiMU/trjfg+xJzdmWWgI0=
+X-Received: by 2002:a05:600c:a4b:b0:4a7:8fe8:130c with SMTP id 5b1f17b1804b1-4bbeb8d0de5mr206997255e9.28.1796659831975;
+        Mon, 07 Dec 2026 08:10:31 -0800 (PST)
+Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e113sm25427835f8f.52.2026.12.07.08.10.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:10:31 -0800 (PST)
+From: Anton Protopopov <a.s.protopopov@gmail.com>
+To: bpf@vger.kernel.org,
 	Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	John Fastabend <john.fastabend@gmail.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Simon Horman <horms@kernel.org>,
-	Jonathan Lemon <jonathan.lemon@gmail.com>
-Subject: [PATCH net] xsk: Annotate the lockless accesses of cached_need_wakeup
-Date: Mon,  7 Dec 2026 17:01:26 +0100
-Message-ID: <20261207160128.3797634-1-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	Viktor Malik <vmalik@redhat.com>
+Cc: Anton Protopopov <a.s.protopopov@gmail.com>
+Subject: [PATCH v3 bpf-next 0/5] bpf: Use the prototype of a module function for a vmlinux ID
+Date: Mon,  7 Dec 2026 16:22:18 +0000
+Message-ID: <20261207162225.83915-1-a.s.protopopov@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -70,129 +104,82 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drivers set and clear the need_wakeup flags of a buffer pool from
-their NAPI, while sendmsg, recvmsg and poll read them in the context
-of the application, without a lock. Currently, all of these are plain
-accesses, so the compiler may tear or repeat them. Poll reads the
-flags twice: it may test one value and pass another to the driver.
+A tracing program can be loaded with the BTF of a module and the ID
+of a vmlinux function. The kernel then attaches it to the module
+function but with the vmlinux prototype. If the two prototypes differ
+the program reads the arguments as wrong types. Even worse, if the
+module function takes more arguments the trampoline doesn't save
+them. A tracing multi link has the same problem with its IDs.
+And libbpf makes such pairs itself for "fentry/mod:func" and for
+module globs, since it searches the types of vmlinux first.
 
-KCSAN reports the race with igb in zero-copy mode:
+Patches 1 and 2 make the kernel take the FUNC of the module for such
+an ID when the module has a FUNC of that name, at load and at the
+creation of a tracing multi link. Loaders which pass the vmlinux ID
+keep working and get the prototype of the module function. Patch 3
+makes libbpf look up the functions of a module first. Otherwise a
+glob for a module passes both IDs of such a function, which are one
+target now and are refused. Patch 4 is a minor fix: a glob for a
+module also takes the functions of vmlinux which the module doesn't
+have, and the kernel then refuses the whole link. libbpf now skips
+them. Patch 5 tests the kernel and libbpf.
 
-  BUG: KCSAN: data-race in xsk_clear_rx_need_wakeup / xsk_poll
+The vmlinux ID can't be refused with the BTF of a module, because
+pahole and resolve_btfids dedup the BTF of a module against vmlinux
+and a module function with the name and the prototype of a vmlinux
+function is merged into the vmlinux FUNC. The vmlinux ID is then the
+only way to attach to it.
 
-  read-write to 0xffff0000ca569ba5 of 1 bytes by interrupt on cpu 0:
-   xsk_clear_rx_need_wakeup+0x6c/0x90
-   igb_clean_rx_irq_zc+0xac0/0xb28
-   igb_poll+0x7ac/0x20c8
-   __napi_poll+0x64/0x218
-   net_rx_action+0x2c4/0x670
+One case stays open: a module function which pahole leaves out of
+BTF and which has the name of a vmlinux function of another
+prototype. pahole drops a function whose prototype doesn't match how
+it is compiled or whose name has several prototypes in the module.
+Its symbol is still in kallsyms and the module has no FUNC to remap
+to, so the kernel takes the vmlinux ID and uses the wrong prototype.
+As a follow-up I plan to make pahole mark the functions it drops in
+the BTF of a module, and the kernel then refuses the vmlinux ID for
+such a name.
 
-  read to 0xffff0000ca569ba5 of 1 bytes by task 328 on cpu 2:
-   xsk_poll+0x14c/0x2e8
-   sock_poll+0x158/0x180
-   do_sys_poll+0x520/0x8a8
+Patches 1-4 have Fixes tags, however the bug is old and needs CAP_BPF
+and CAP_PERFMON, so I am sending this to bpf-next.
 
-  value changed: 0x03 -> 0x02
+v2 -> v3:
+  * (new patch 4) Skip the functions of vmlinux which the module
+    doesn't have in a glob for a module
+  * Take the FUNC of the module instead of refusing the vmlinux ID (Alexei)
+  * Name the function btf_remap_func_id() (Jiri)
+  * Test that the prototype of the module function is used and that a
+    glob for a module skips the functions of vmlinux which the module
+    doesn't have
 
-Write the flags with WRITE_ONCE(), and read them with READ_ONCE(), once
-in poll.
+v1 -> v2: https://lore.kernel.org/bpf/20261204154705.1411391-1-a.s.protopopov@gmail.com/
+  * Refuse the ID in bpf_check_attach_target(), which logs why, and
+    fix the Fixes tag (patch 1)
+  * Don't search the module twice when it has no function of that
+    name (patch 3)
 
-Fixes: 77cd0d7b3f25 ("xsk: add support for need_wakeup flag in AF_XDP rings")
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
----
- net/xdp/xsk.c | 23 +++++++++++++++--------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+v1: https://lore.kernel.org/bpf/20261203172617.1137735-1-a.s.protopopov@gmail.com
 
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index 48a835e53518..df195d31e11f 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -54,7 +54,8 @@ void xsk_set_rx_need_wakeup(struct xsk_buff_pool *pool)
- 		return;
- 
- 	pool->fq->ring->flags |= XDP_RING_NEED_WAKEUP;
--	pool->cached_need_wakeup |= XDP_WAKEUP_RX;
-+	WRITE_ONCE(pool->cached_need_wakeup,
-+		   pool->cached_need_wakeup | XDP_WAKEUP_RX);
- }
- EXPORT_SYMBOL(xsk_set_rx_need_wakeup);
- 
-@@ -71,7 +72,8 @@ void xsk_set_tx_need_wakeup(struct xsk_buff_pool *pool)
- 	}
- 	rcu_read_unlock();
- 
--	pool->cached_need_wakeup |= XDP_WAKEUP_TX;
-+	WRITE_ONCE(pool->cached_need_wakeup,
-+		   pool->cached_need_wakeup | XDP_WAKEUP_TX);
- }
- EXPORT_SYMBOL(xsk_set_tx_need_wakeup);
- 
-@@ -81,7 +83,8 @@ void xsk_clear_rx_need_wakeup(struct xsk_buff_pool *pool)
- 		return;
- 
- 	pool->fq->ring->flags &= ~XDP_RING_NEED_WAKEUP;
--	pool->cached_need_wakeup &= ~XDP_WAKEUP_RX;
-+	WRITE_ONCE(pool->cached_need_wakeup,
-+		   pool->cached_need_wakeup & ~XDP_WAKEUP_RX);
- }
- EXPORT_SYMBOL(xsk_clear_rx_need_wakeup);
- 
-@@ -98,7 +101,8 @@ void xsk_clear_tx_need_wakeup(struct xsk_buff_pool *pool)
- 	}
- 	rcu_read_unlock();
- 
--	pool->cached_need_wakeup &= ~XDP_WAKEUP_TX;
-+	WRITE_ONCE(pool->cached_need_wakeup,
-+		   pool->cached_need_wakeup & ~XDP_WAKEUP_TX);
- }
- EXPORT_SYMBOL(xsk_clear_tx_need_wakeup);
- 
-@@ -1378,7 +1382,7 @@ static int __xsk_sendmsg(struct socket *sock, struct msghdr *m, size_t total_len
- 		return 0;
- 
- 	pool = xs->pool;
--	if (pool->cached_need_wakeup & XDP_WAKEUP_TX) {
-+	if (READ_ONCE(pool->cached_need_wakeup) & XDP_WAKEUP_TX) {
- 		if (xs->zc)
- 			return xsk_wakeup(xs, XDP_WAKEUP_TX);
- 		return xsk_generic_xmit(sk);
-@@ -1418,7 +1422,7 @@ static int __xsk_recvmsg(struct socket *sock, struct msghdr *m, size_t len, int
- 	if (xsk_no_wakeup(sk))
- 		return 0;
- 
--	if (xs->pool->cached_need_wakeup & XDP_WAKEUP_RX && xs->zc)
-+	if (READ_ONCE(xs->pool->cached_need_wakeup) & XDP_WAKEUP_RX && xs->zc)
- 		return xsk_wakeup(xs, XDP_WAKEUP_RX);
- 	return 0;
- }
-@@ -1441,6 +1445,7 @@ static __poll_t xsk_poll(struct file *file, struct socket *sock,
- 	struct sock *sk = sock->sk;
- 	struct xdp_sock *xs = xdp_sk(sk);
- 	struct xsk_buff_pool *pool;
-+	u8 need_wakeup;
- 
- 	sock_poll_wait(file, sock, wait);
- 
-@@ -1449,10 +1454,12 @@ static __poll_t xsk_poll(struct file *file, struct socket *sock,
- 		goto out;
- 
- 	pool = xs->pool;
-+	/* Drivers change it from their NAPI */
-+	need_wakeup = READ_ONCE(pool->cached_need_wakeup);
- 
--	if (pool->cached_need_wakeup) {
-+	if (need_wakeup) {
- 		if (xs->zc)
--			xsk_wakeup(xs, pool->cached_need_wakeup);
-+			xsk_wakeup(xs, need_wakeup);
- 		else if (xs->tx)
- 			/* Poll needs to drive Tx also in copy mode */
- 			xsk_generic_xmit(sk);
+Anton Protopopov (5):
+  bpf: Use the prototype of a module function for a vmlinux ID
+  bpf: Use the prototype of a module function in multi links
+  libbpf: Look up the functions of a module first
+  libbpf: Take only functions of a module for a module glob
+  selftests/bpf: Test a vmlinux function ID with the BTF of a module
 
-base-commit: 229a3df3965f65d673a40b89433518812091eee5
+ include/linux/btf.h                           |   1 +
+ kernel/bpf/btf.c                              |  46 +++++-
+ kernel/bpf/syscall.c                          |   1 +
+ kernel/trace/bpf_trace.c                      |   5 +
+ tools/lib/bpf/libbpf.c                        | 154 +++++++++++++++---
+ .../selftests/bpf/prog_tests/module_attach.c  |  20 +++
+ .../bpf/prog_tests/module_fentry_shadow.c     | 119 +++++++++++++-
+ .../selftests/bpf/progs/test_module_attach.c  |  26 +++
+ .../selftests/bpf/test_kmods/bpf_testmod.c    |  10 ++
+ 9 files changed, 341 insertions(+), 41 deletions(-)
+
 -- 
-2.53.1
+2.43.0
 
