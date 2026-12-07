@@ -1,73 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679774;
-	b=SXjpyEA95SlCOC30VqEaVR3aIqZVg2WIGaXWy2jir4SuwW9o9Aub6uKT9o7dMQ/vxyI4
-	 ddqLt8V2Oi32De/UY5YoaSSVUujQSJEhLIXki13BOLcc5qOs4qzJAjfnPb5VudwL4+Du1
-	 ghgLa6rtUZXSCDBUsngCeMy4H7LFuQw6JZZ0+i7OiiW/bl7bk3eFgvhab7pU7jA/AUCC2
-	 UPkJnuH8Jz+kryoW9bFK9zfpSOH6AhlkS1UKjnMQ8InWHTbYUhFVSGLQPnF4IOJoB2q0C
-	 L3DCm99msizAeYMPFWHmH6W543T0Y2iJIvYJeSgmI7NKb0q57+HLns/grWEcNa3lKHw==
+	t=1796679940;
+	b=wXTetKyEAeeESd1THSe07/JFWKsHh/NxUYOMfDeeH7TMqAweYc1vmxLhmBYtjamR4OwZ
+	 41WqacO15pHj3zhPU0Xx2WPS6nRWlG+bxJRemQ4OFLofmh3QMkHtVleIuwsZvbUiVEpyF
+	 +WYAZg3IXr+2HCRN3RV/t/F7v9K0jpHhg3Ietm99k92v100DzaEM9S/SiEZWM4N+1xHf9
+	 cQEs+satdg8rGBG0ji9UBQwUbv5hfmWBDXRnDCzvmux4LDU8lGHEKROs8kB1TU1fIQNN8
+	 qdXUTtS8jRjAtQfBCZmWvGmNzR3IxjZHElhfPglRrxvM3ORZ5fr3LC8KRgWbBXzkUKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679774;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=+FmOdBV3Lw3krUeayIyfs2abbqCLO80iFtAv1YG+J98=;
-	b=cEhPpg/jA64yabpeM3R/pXCPiDXsKxDIIp2n6YL9f2aElnHH7LSRp4vIwvpLN8IHBn2y
-	 dxnDQ5z+esH3dlnX+/uBUgC++6CP8BupMBW6lLOcCfG55G3/SLdzbHwBSHpydz530/T0u
-	 YPFLcGP98KETKw1LbJZDzat21Dr7Fneqk3u6SxM/uMk11DIDSIMinbkZ9YNs4oy2O+nsn
-	 xhKhw7mzCgX15KGmbEMBw8GC5Fdexp74e6ioMxjnzfdpS7brz5shpuLMDIbrINjKo/wUE
-	 VAo5rDSgN1TC7rSpR2l/EXQ9UbkTjYyX4g6t5CJrPSFxx107bIrBmJn13KPY8PxP9EQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679940;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=sLoGWcEm2LExJRC5fPb/6sTdgi7y0doaVVxfky0zxIg=;
+	b=oLXGKKJuZgux4dg7oLno2zul2AsLBVoTL90z30jBINAnxnJNwZG2ZTqRDPpmP2qSgcma
+	 EqvMdwSdPZotdcEN8cLwPkOZjdjUUt90V8NEM7dPbISY/uxSLFQRiiNNBrkhrhar6f3Cz
+	 gGKH3Xv8ShzpIsup8/Z2Wc4/W/73xaYS2obxtdjpf7U62KOzORLW7z+L0NX+r6X5da1tO
+	 HPtYtXy9ituOvVpKwTJC19Jv5PY6+965x/wWlhWlVSBaObohl+Yxfxzd0tKfA3GPTsxf0
+	 7eh0rGPlfCc23CvaLN0HW23TayfJaYrSXfaQbiIxUNvAvPWEG1A0NWnYopNPexUmZXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfiK8Oso;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faG3yYsO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 253E4606A330;
-	Mon,  7 Dec 2026 21:42:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AABE606A31C;
+	Mon,  7 Dec 2026 21:45:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfiK8Oso
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C67A1F00A04;
-	Mon,  7 Dec 2026 21:42:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faG3yYsO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07C831F00936;
+	Mon,  7 Dec 2026 21:45:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679773;
-	bh=+FmOdBV3Lw3krUeayIyfs2abbqCLO80iFtAv1YG+J98=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=bfiK8OsoJ+dcqXlrudYE3pcq1Q9Ybw528RgkuUgCQobOV9YSZ9lde35v8K1wN/GX8
-	 NVBPA0/Bl1xdP24rAominiNm7jPswgcDMBnbvcvQbyl0PysNgWaInWC/MsbZ2Jc2R6
-	 R/MEPBuSfxEJUz9oYANGqShu7jaXKnEL7gB1BhHMTAkjqBwZaTk2Sf160vszPA/s4F
-	 LEg6gnC9a5EWACYq46IHLiwqWjHPD7glnWDQ2qejstVeHnf07HVfvseCPj/uOQbSUT
-	 lAAlb3qqvyHbAi1OfYARW/ZZY4ulgH2ZL6daMdbHRLqrC/wGlIVyTBrPeWgGQet+QV
-	 EA3mPvhTqqD7w==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 14D72780043;
-	Mon,  7 Dec 2026 16:42:53 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 16:42:53 -0500
-X-ME-Sender: <xms:XCgXayTaaqh6HY3TYfhyqwTEuRcORfDBqRg2FpmB5bxwyOnHtJvmoA>
-    <xme:XCgXaykNOuJPVmHw6FmRtBpYXwTzhfIxGyeUxMm3P5p81wckS9sBPUfDpfbtWkpCt
-    9MZvFvK75xxossGv0aGI1YZuL8g3HrDawoYI81IZ5PWMquOWV1OA5E>
-X-ME-Proxy-Cause: dmFkZTFxMcolsHKho6jBlULrpbT9oJ0s0Fc1SSCDtLCbVuBuGuGIS9Tq8NHS3yk8vzZFc5
-    r1MB/onAJzx+2p0twFjkmFjSvmzsa6AhhnqyPX/hgZsEiSUNqcw97kiOHt6FL6jCllItQk
-    +KErYj+LvW7S/w9G3G2SHHQmsfZfKN4ctWQ40NaIiS5dhTQEsHLDcYSi3s4BcTbUvgd8sK
-    fOhrQxwNuPX76PppjWuciUZKmFQtQP4d1pyysysx29OLefaJlSuWZ+N4ZLUcyA9j/rtva0
-    /NRycJLXMfCex4RFOM00/+sPDR1USMLsRqvvfWYaVNOGg8Z78ffdCdXTMt1IAiSIXQWjO0
-    3jQNNTDymKOgnHGEcgS0ihwPXff5L2u0xBbXVYDvoTxcoDZuEABjxvUEarhAwk2OCzOJSK
-    rE1oaMaC0ThYBK7o6gsKyHdaAPoM4Bps1EbgMr7Mp/DuVdF4P8qM0ocseX6xG/EuWDxjfF
-    BYZBl9l3JKUL0ZZDGxEpKhO998DMdU577AECwMwnMwXWjMd+hpMmMSfoQAf6zPMQq9OGOO
-    ZnnuvFpOBL5DUmVyXl5uH6/QItpr73iC5ymWYT6m7o738qhYjQrB8Dk8vrFdxXP9fOM8wp
-    SSbj8MFkzrFqXH5/z8jQJ5taGGeqtyT3zbraAVzqsvoOMe+WsBTIuCrJ8aeQ
-X-ME-Proxy: <xmx:XSgXazZWSTdO8Z2exHmK2vv3mi0wsv9MqeNx-8RwjAJN7mRxgV0pkw>
-    <xmx:XSgXa91Kv7q8rp4G82cATbT5IgTTNMw0XCTx0a9AtjXLD_D7_pNNCQ>
-    <xmx:XSgXa0qUYlqGlNp17zCIKHkz8cKPtokuhpCiOeKdnDMAj8mWR-gOmQ>
-    <xmx:XSgXa2zODUahoU4lo_NmEsjXSfK59eWyylEd-2H2_KPLOjbglnKt6Q>
-    <xmx:XSgXa1A4MFdOhYe2ALbqgEcix7B8UlxLeZfLRfJ6utxN4-sMfqUl4oeG>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id D5D35F6008B; Mon,  7 Dec 2026 16:42:52 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796679939;
+	bh=sLoGWcEm2LExJRC5fPb/6sTdgi7y0doaVVxfky0zxIg=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=faG3yYsO3qpKb7W6JCU1KYOCoPsNONUETS+r+HMxqn0SyBujAL6CPqiErZ+q+/fl/
+	 404LR5iBxoT7IdHR5MYGIC0TJkM/Gda5YBPCrxBKcKobe+sIZgdjpV9EP44HNOF2mc
+	 mJn9bZwky1fxynmAqRdwADfxlwdMUprsuV1rjje0ThBwwozooYtTF9+UAj3XrF3lEo
+	 LZr52GLeJWE7L11D2PRNzrvr/VLT5f4R+6ls7UGg/cfGIPlDzd+3lYwxxnciBMYnig
+	 ZXdMJCkBWIMxYP38H+YMgspvOlkv780fRDlOLyGv7RYXLaizZRYu+lSCnzHmkeknRr
+	 iPrLzFDFdUZgg==
+Content-Type: multipart/mixed; boundary="===============0603823499189089635=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -77,61 +49,95 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AaFrYcZdFvaR
-Date: Mon, 07 Dec 2026 16:42:32 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: rostedt@goodmis.org, mhiramat@kernel.org, petr.pavlu@suse.com,
- linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org
-Cc: mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
- samitolvanen@google.com, atomlin@atomlin.com, jolsa@kernel.org,
- ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-Id: <20261207201254.15208-5-mason@kernel.org>
-In-Reply-To: <20261207201254.15208-1-mason@kernel.org>
-References: <20261207201254.15208-1-mason@kernel.org>
-Subject: [PATCH v2 4/4] bpf: Use strong_try_module_get()
-Content-Type: text/plain
+Message-Id: <1bd5cace899f48dc83ba0eab965478305417f0248e79e012aa5955aa1049ab5e@mail.kernel.org>
+In-Reply-To: <20261207205900.4033348-6-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-6-alexei.starovoitov@gmail.com>
+Subject: Re: [PATCH bpf-next 05/12] net: bpf_nic: Register the struct_ops
+From: bot+bpf-ci@kernel.org
+To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
+Cc: netdev@vger.kernel.org,linux-pci@vger.kernel.org,iommu@lists.linux.dev,torvalds@linux-foundation.org,gregkh@linuxfoundation.org,kuba@kernel.org,bhelgaas@google.com,robin.murphy@arm.com,saeedm@nvidia.com,leonro@nvidia.com,tariqt@nvidia.com,mbloch@nvidia.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon,  7 Dec 2026 21:45:37 +0000 (UTC)
+
+--===============0603823499189089635==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-This is a cleanup. Raw tracepoint links and kprobe_multi links open-code
-strong_try_module_get(), so call it instead.
+> net: bpf_nic: Register the struct_ops
 
-Creating a kprobe_multi link on a module that is being unloaded now
-fails with ENOENT instead of EINVAL.
+TL;DR: The CAP_SYS_RAWIO check sits in struct_ops validate(), which only runs
+at map update, so a task without the capability holding a populated map fd may
+be able to attach, replace or repeatedly reset the NIC.
 
-Suggested-by: Petr Pavlu <petr.pavlu@suse.com>
-Signed-off-by: Chris Mason <mason@kernel.org>
+> diff --git a/drivers/net/bpf_nic/struct_ops.c b/drivers/net/bpf_nic/struct_ops.c
+> --- /dev/null
+> +++ b/drivers/net/bpf_nic/struct_ops.c
+
+[ ... ]
+
+> +static int bpf_nic_validate(void *kdata)
+> +{
+> +	const struct bpf_nic_ops *ops = kdata;
+> +
+> +	if (!capable(CAP_SYS_RAWIO))
+> +		return -EPERM;
+
+The commit message says "Attaching takes CAP_SYS_RAWIO."  Is this the
+right place for that check?
+
+->validate() runs once, from __bpf_struct_ops_map_update_elem(), in the
+context of the task that writes the struct_ops map value.  For a
+BPF_F_LINK map that write only moves the map to READY.
+
+The attach happens later:
+
+  BPF_LINK_CREATE
+    link_create()
+      bpf_struct_ops_link_create()
+        st_ops->reg() = bpf_nic_reg()
+          bpf_nic_attach()
+
+and the replace happens through:
+
+  BPF_LINK_UPDATE
+    link_update()
+      bpf_struct_ops_map_link_update()
+        bpf_nic_update()
+
+Neither path tests a capability, and bpf_struct_ops_link_create() only
+calls bpf_struct_ops_valid_to_reg().
+
+Can a task without CAP_SYS_RAWIO that holds the fd of a populated map
+(received through SCM_RIGHTS, inherited, or from a pinned map) start the
+driver on the PCI function named in the map?  It could also create the
+link again and again from the same READY map, and each attach resets the
+card.
+
+The documentation says "Loading one takes CAP_BPF, CAP_PERFMON and
+CAP_SYS_RAWIO", which matches the code, but the commit message does not.
+The kernel-doc of bpf_struct_ops.validate also describes it as "static
+checks on the map", and a test of current's capabilities is not a
+property of the map.
+
+If the intent is that attaching needs CAP_SYS_RAWIO, should the test be in
+bpf_nic_reg() and bpf_nic_update(), where current is the task that
+attaches?  For non-link maps reg() also runs from the map update, so that
+path would still be covered.  Otherwise, should the commit message say
+that writing the map value takes CAP_SYS_RAWIO?
+
+> +	if (!ops->probe || !ops->remove || !ops->open || !ops->close ||
+> +	    !ops->configure || !ops->service || !ops->xmit || !ops->tx_flush ||
+> +	    !ops->poll || !ops->irq_enable)
+> +		return -EINVAL;
+> +	return 0;
+> +}
+
+[ ... ]
+
+
 ---
- kernel/trace/bpf_trace.c | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index dbe68a0805db9..edf4006b55e86 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -65,9 +65,7 @@ static struct bpf_raw_event_map *bpf_get_raw_tracepoint_module(const char *name)
- 		for (i = 0; i < btm->module->num_bpf_raw_events; ++i) {
- 			btp = &btm->module->bpf_raw_events[i];
- 			if (!strcmp(btp->tp->name, name)) {
--				/* A failed load frees the module despite references */
--				if (btm->module->state == MODULE_STATE_LIVE &&
--				    try_module_get(btm->module))
-+				if (!strong_try_module_get(btm->module))
- 					ret = btp;
- 				goto out;
- 			}
-@@ -2780,11 +2778,7 @@ static int get_modules_for_addrs(struct module ***mods, unsigned long *addrs, u3
- 				skip_add = true;
- 				break; /* scoped_guard */
- 			}
--			/* A failed load frees the module despite references */
--			if (module_is_coming(mod))
--				err = -EBUSY;
--			else if (mod->state != MODULE_STATE_LIVE || !try_module_get(mod))
--				err = -EINVAL;
-+			err = strong_try_module_get(mod);
- 		}
- 		if (skip_add)
- 			continue;
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47919704757
+--===============0603823499189089635==--
