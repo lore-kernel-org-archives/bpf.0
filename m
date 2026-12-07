@@ -1,100 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.135
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796613149;
-	b=1VdVtcpeGNJETqUR2S5waCn5pSbSiEJ0xdZTNAwiFz12Me0ZC2vFmdQoidxMW3fvY7Om
-	 8F6Y8PLwXYOts2l9EoOL+p2x7idZt9Tb55GZMGc540RGRuB4YGWBsxfWIDSbmJBgS5oNg
-	 SPFvVCSdlg6bwoWMFiCJh6QzHnP4hBwDRZV0AlAOvVvP9xdAyr52oB8HdnrgBcQ4BsPZ3
-	 yuwxy8T4fjPhc1YJWXzgGhNaKiq2+ptKHmVR20UbN/CFnnQ3Tg7xMZ8eJ5oBZXOHWOg+1
-	 JO/kPlrnWiEdv57Yns5X699DQub7NhNzYhbiQBtByZQ05XfaIBqLTNu+XMTXJWNMnvw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796613149;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vM2oyf/HM5KVf4ua9KnTrOU+Mcn0Jl3QF3kIbrDFapI=;
-	b=THB6LtlY5Yf60AFqU/XJX19nHOLm2OOJPZJIdlhUAHL3B4hKVb7IAT/m5kWac5k5DiOc
-	 tG/8vPbjadUwT9Xx3sHrxNfF24jDLW/IpsVh5/IifOv+r1JQctBblO4tpWp/1D5aq8Bv4
-	 7bCXerQzwSqDaOJ13jqpQPF/qDBtXl+BO0uAbdmMqnjoJbvNvKXdncGQh7kXhMDqKBUnd
-	 0FbPDhLCxd2G2pUIo2U5/CO4U8vBHFZKE/VySu8dywUeHd+r0fh3oZujYJNDi585vXvWu
-	 lHX0lZIl7izhfhK1tkZnEpOj2Xu72FfRawAmZUsDM9aJ8t2rLWB4DKSmJgDQFxjUS/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HcfesTtf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.135
-Received: from mail-qv2-f7.google.com (mail-qv2-f7.google.com [74.125.230.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796613214;
+	b=4OztdYR2VXPwEeq3MB34JOqpx+77aKCg8L8wkQPyUTi+fCVEbpaAM5z0gqg+E1Y4pXmp
+	 548Y2+5eBu6Y+96nrtWTRgeQF1W26r88Xki57hBaBu2Hg7ZVQoq37H1UVZduFSxZuziUx
+	 YXNQ7zE3vr74BNJvplqNEDIrKKqyqhs9V8DJEqmki/4sDoGxHgDFCNq7xEWauW838W70m
+	 GvoxPOK7vCZn2YBxEdSkGaAbxuXq7lbL07YANw2J+esNjUGMnGPe0d8Sv8uZaTVSQ/c2y
+	 kakFvtkDofKzvL4mhLQwN66psjQTpwbmHGin9tnU3yFguDiMnK6vGNzldrfC/SeKqFQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796613214;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=WzM3DZwF24ObhlSLfemuaZp5gjcz6zJR2vYdAow4DSY=;
+	b=W+HT5bHbMVYytLiFi6qexNG5kHcRd2biaCaW7mH3t+SGq4irsWcBA5NOGxruhgiBxzUx
+	 c/InzZ873sSkbu3MIJ4J9+oxH5c8cLZl4tLEKgr7MG01pQLspVAuEoFrhSXZLbjBnxHsO
+	 6Eyv5Zi65OuQjxDo+gj2Vwy37aWE7hAPcKLOs5d2CnwzvGNw0AHmegiboy96foHd3T7S+
+	 lW022/N7xoZRMVIjREvLPkQgQYpyldLIAG5FVOQNHJoWaB7cyis2xvpaVxZOoGgg7O/zG
+	 43ApQJl1x62NpcTD2I66gZ3QgMjBIYzeMb5rfee0brD/TX+8U4Gb4+lkusrUuaPMVyw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Si0bn3gz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C85606A31F
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 03:12:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87C85606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7B1606A31F;
+	Mon,  7 Dec 2026 03:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HcfesTtf
-Received: by mail-qv2-f7.google.com with SMTP id 6a1803df08f44-921df3fcd6dso21591996d6.1
-        for <bpf@vger.kernel.org>; Sun, 06 Dec 2026 19:12:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796613148; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EWYxuzj/sv34TdFXicbH1aSGOVYMuVM6yiakhagNypoe4FwH1R8MumXKBhCcRWxyeV
-         X40smc/nUClgXcHd3a/77HUgWew9c29pBoJojRlcuXiPjMCkB8gecVMrsHmPF8pr6a58
-         aRSlmFqgITpDfObk/X0QTHJXzrciD4A5sA7hFbqu2bBYWpZQLne1jf1bGX1wWifbIDnT
-         sSluDd6+dUSvYxrh52flXgik4/XeaLc05l357/DiYckzVQ8eMf1pOJ+ch9ADbuAoEFor
-         q/XZLwPTriOWZIREei15xPWEr5PesbOiM0TwYG15xO9SkaOdclJivG517rjXcgZePMnF
-         FQZg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vM2oyf/HM5KVf4ua9KnTrOU+Mcn0Jl3QF3kIbrDFapI=;
-        fh=VpX4NPi+SaZWXK8ok0g162m48MCR4wOLZL9Mi9CZTmc=;
-        b=NBBWc9DXo/CC0qTll1lT3kf7A8HlWLqY40V1srH8FTlXXr9ZMq1K2uvyyzkYKiG4G4
-         r2GyOjRtrwdhgsAoBQARdNJwbJarxM6G2FueKmwAPAr+NTj1YZm6qUFrpghCORXbrf+D
-         MxT69XgAl+dXvI/hde76H7D1psq2N82aml/0A4cI9mNSecgxkIY05Aw8Jp33t5NvRp+h
-         qStrFj3YHY8dzBf/56QprTy/sBnj2P7HLfN4axQoqIVUSg2pp1cD1jeKLtwUW4XcPBhC
-         OpadmRUmp2XCn/uBJLeTt+U+8sAWeqEDjgJ4vhN46hJdMV6HcW3AfzhHK2cIGmI9sGTZ
-         D8GQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796613148; x=1797217948; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vM2oyf/HM5KVf4ua9KnTrOU+Mcn0Jl3QF3kIbrDFapI=;
-        b=HcfesTtf4nJs9/IRD7vLT63L1RCr69/F0gX2Jl6zTyvF4yHQ2/yhUuDml5l+0F2Y1b
-         w+3OXZg+KDjDi7Yb7ux/Hc8Ak7qtvyU2lxlp8a886caHAFdRZGBJn8nb20zb/nb/KI/V
-         CvMLsvpJzLdtm7ThMj0sdwoWdFxfiVlAWcQbDSy2k0hkoSIhxjvCi8IkFTYnKf08Hs2a
-         IWKzKCmU3MluSS/ii8kKENjfUIeAB1t+6rhECHNrsD7ZGTHY+NV4aHc7AnBTy8gpsFM0
-         4TNtuRPJMuzTEYS6PW9jmTRC6MAADXgTMf/eKLXyaKsqih4LAM2DXv98P7BkuNnmOCfv
-         m80g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796613148; x=1797217948;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vM2oyf/HM5KVf4ua9KnTrOU+Mcn0Jl3QF3kIbrDFapI=;
-        b=I1LCWfWOPPJ2GE8Ohgh/XTwnJ2ld3XuoIxde5nSuVs/YMG8enOj9XV8iBgh5ouAM8b
-         buH50kYjCcdH3GYEwALiNVGK+SGeG3QMsI0jQPQkiKERkkZ1uNTlpAmA83qgCJ5M2FuM
-         rh4wAUjlbAzFjLSw8c4drDC+VUPfJELCPXjeUEwFEY5aaUnYIrhW87boahlkbFHWuUy3
-         nxqu3eMXLFGim+v1k8HZxkM/B9XT6ZErmrH1chTDietyLgXMs+B4BCRRdICqss6d+l/H
-         JNgAI0Feyi0JSKbzklLCv66NaewzOo5yn81ku2CML+ozKbOe1FcwJMfcyQkGRM66NbxM
-         XlVA==
-X-Forwarded-Encrypted: i=1; AL+hErGpZdwNEZU0rKa9sCa7ZVeqnGg6g6zddLYEq1hkZv1QmpNTGKIpQTMz3tBrrt9sEjz0qPo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGYHevzPPV7xOD9WRdeAGUfFLQ1iYYt6CtulA9WCXulQbXbkzIy
-	HkzdFUb1z/8yentoYGtrYclYhrjLcItJ5LZD1MLmCW8TFSDSqPLkXKYGHvsnyCuMTdiOTT2FABA
-	4en5zhoUz+g4FPsj4DcNlTP9Q5+8rzoc=
-X-Gm-Gg: AZFdTZd92RDhhVgCY0CAYlOtDtuzIGI4dYubMkSgsVV8l+McwL/Si/sPMl+fckxIOTE
-	pr3sDehbhw9HbD+5ORcuuVxFsEIJ/+vAVB5O2kh1y71q5pgpBYu4X6Nfp6KLGQP1y4kZEvhqt3m
-	EwyBXZQWoBu2adoORb9r/pV/M1GvGYlim7xbtAW1ip8//JsKQjDbLENkXlubgs9ibw8TIYuHtkm
-	BbST88hElvAQp4dI1/+hLtpsdTBW/CNpIw4/Db3ikzczYEeY65RB0x6rFBya+bPrOBrLSvs8KDc
-	UJrA4QU2faEMCGnsFtD+48OgmgsbntsxRSRH0xDEMdgx4FaKS4uwaxb9/6mdPw7fcdSBPm8tMbC
-	1QPg+zxWNrVcwLKJX63IdFZc1UIgAzAbWVD2iuQ==
-X-Received: by 2002:a05:6214:2f02:b0:921:69ec:ebb1 with SMTP id
- 6a1803df08f44-921e244c6a8mr131612296d6.12.1796613148475; Sun, 06 Dec 2026
- 19:12:28 -0800 (PST)
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Si0bn3gz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F4621F0093B;
+	Mon,  7 Dec 2026 03:13:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796613214;
+	bh=WzM3DZwF24ObhlSLfemuaZp5gjcz6zJR2vYdAow4DSY=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=Si0bn3gz/26Yq0+EH57tpp4C2iMO03uUKxTRfbwkMkuBqON8c83+EBq6lk0wOVEpO
+	 7qdyXmh5Mw9FSoH7v6H6664lPsFNsE0OXn4CgGYm1c1QfnMXo8wuRHMptSIHtghPzE
+	 AofcvpvPiW9v8jUk0+kDyVVeSlxl+g9HJI9cD6BOL15cInWGs1tDggdFz7BdH8MmHG
+	 n0bw96ZY8XRzkB/8cBRxP4KQtFIWQ91c21HP+lCUwKPOXL2cAZn5fFMfEjV2iyOstP
+	 sQSqQ3cBPdBupdWrUJ4syI166HVK7ux6XPerBE+DuaPVhDkGIg35iLDQY7iXxiQ5jp
+	 hktsmRR9pun9w==
+Content-Type: multipart/mixed; boundary="===============5002509378178249333=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,43 +49,68 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAKW5h4XXTMXkOodpj+DTfo_R89mNh5wdBh=CgiMff=guOp=Dsw@mail.gmail.com>
- <2026120712-erratic-refresh-3357@gregkh>
-In-Reply-To: <2026120712-erratic-refresh-3357@gregkh>
-From: Xuanzhe Yu <xuanzheyu6@gmail.com>
-Date: Mon, 7 Dec 2026 11:12:17 +0800
-X-Gm-Features: Aa3M54qjaJEAzM2E-9o7TzEinpJfXhrHXq9iI6t5e9KDQlXEvHVUHaEyWB1s2EE
-Message-ID: <CAKW5h4VB69ZxsjkA-fE_-0bG9QozZyYPFMTdtzkBc=EfP9JmOg@mail.gmail.com>
-Subject: Re: tun: release the BPF program reference when attachment fails
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: security@kernel.org, willemdebruijn.kernel@gmail.com, jasowangio@gmail.com, 
-	bpf@vger.kernel.org, liuy40307@gmail.com, yigejiang86@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Message-Id: <a0e4739a2f8419f78aee9bf4ebe5f4c631bc5d47fb7c926f29e0af752153d8b8@mail.kernel.org>
+In-Reply-To: <20261207023553.4591-4-cuiyunhui@bytedance.com>
+References: <20261207023553.4591-4-cuiyunhui@bytedance.com>
+Subject: Re: [PATCH v13 03/10] riscv: add common helpers for preemptible this_cpu operations
+From: bot+bpf-ci@kernel.org
+To: cuiyunhui@bytedance.com,pjw@kernel.org,palmer@dabbelt.com,aou@eecs.berkeley.edu,alex@ghiti.fr,dennis@kernel.org,tj@kernel.org,cl@gentwo.org,oleg@redhat.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,bjorn@kernel.org,pulehui@huawei.com,puranjay@kernel.org,broonie@kernel.org,cuiyunhui@bytedance.com,dave@stgolabs.net,david.laight.linux@gmail.com,jszhang@kernel.org,tglx@kernel.org,conor.dooley@microchip.com,thuth@redhat.com,ajones@ventanamicro.com,ben.dooks@codethink.co.uk,rkrcmar@ventanamicro.com,samuel.holland@sifive.com,zong.li@sifive.com,debug@rivosinc.com,seanwascoding@gmail.com,andybnac@gmail.com,menglong8.dong@gmail.com,cyrilbur@tenstorrent.com,wangruikang@iscas.ac.cn,atishp@rivosinc.com,apatel@ventanamicro.com,arnd@arndb.de,nathan@kernel.org,nick.desaulniers+lkml@gmail.com,morbo@google.com,justinstitt@google.c
+ om,qingfang.deng@siflower.com.cn,linux-riscv@lists.infradead.org,linux-kernel@vger.kernel.org,linux-mm@kvack.org,bpf@vger.kernel.org,linux-arch@vger.kernel.org,llvm@lists.linux.dev
+Cc: ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon,  7 Dec 2026 03:13:29 +0000 (UTC)
 
-Thanks, I will!
+--===============5002509378178249333==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Best regards,
-Xuanzhe Yu
+> riscv: add common helpers for preemptible this_cpu operations
+
+TL;DR: Not a bug, but the '.option arch, +a' wrapper in the new riscv percpu
+AMO helpers may be unnecessary; only the Zabha callers might need an option
+string.
+
+> diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
+> --- a/arch/riscv/include/asm/percpu.h
+> +++ b/arch/riscv/include/asm/percpu.h
+
+[ ... ]
+
+> +#ifdef CONFIG_AS_HAS_OPTION_ARCH
+> +#define __PCPU_AMO_OPTION(isa)					\
+> +	".option arch, +" isa "\n"
+> +#else
+> +#define __PCPU_AMO_OPTION(isa)
+> +#endif
+
+[ ... ]
+
+> +#define __PERCPU_AMO_OP_CASE(name, sz, sfx, op)				\
+> +static __always_inline unsigned long					\
+> +__percpu_##name##_case_##sz(void __percpu *pcp, unsigned long val)	\
+> +{									\
+> +	u##sz tmp;							\
+> +									\
+> +	__PERCPU_AMO("amo" #name #sfx, "a", tmp, pcp, (u##sz)val);	\
+
+This isn't a bug, but is the '.option arch, +a' wrapper needed here, along
+with the CONFIG_AS_HAS_OPTION_ARCH #else branch that exists to support it?
+
+arch/riscv/Makefile always builds with -march=rv32ima or rv64ima, so '+a'
+does not change anything for these native width AMOs.
+
+The Zabha users are already under IS_ENABLED(CONFIG_RISCV_ISA_ZABHA),
+which depends on TOOLCHAIN_HAS_ZABHA and so on AS_HAS_OPTION_ARCH.
+Neighbouring code in cmpxchg.h emits a plain amoswap in __arch_xchg() and
+writes '.option arch, +zabha' inline in __arch_xchg_masked().
+
+Could __PERCPU_AMO take an optional option string so that only the Zabha
+callers emit '.option arch, +zabha'?
 
 
-On Mon, Dec 7, 2026 at 11:04=E2=80=AFAM Greg KH <gregkh@linuxfoundation.org=
-> wrote:
->
-> On Mon, Dec 07, 2026 at 10:36:19AM +0800, gaergga treha wrote:
-> > Hello,
-> >
-> >     We found a refcount leak in Linux 7.3.4.
-> >     The root case it that `tun_set_ebpf()`(drivers/net/tun.c) does not
-> > `bpf_prog_put()` when `__tun_set_ebpf()` fails to allocate `struct
-> > tun_prog` (-ENOMEM).
-> >     We provide a `fix.patch`.
->
-> As that can only happen if you are out of memory (i.e. not a
-> user-controlled issue), this is just a normal bugfix.  Please send this
-> patch in the proper format upstream in public to get it merged that way,
-> it's not a security issue.
->
-> thanks,
->
-> greg k-h
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47737943077
+--===============5002509378178249333==--
