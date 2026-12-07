@@ -1,104 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677180;
-	b=wQAUI0YUuYgjYdlAMo3CC5Hf2Gxh8U52/kmiUowfhN+e6JrbKc4cBTHceVvFBedhbF/3
-	 5buiyyPQVU19V5I/YhwXtwj1lzKjHgxuvq2LmtyK5H3tnyhoZTe2vz+4jRYe/9KKO/37d
-	 dWO7vTdZoNThDrhqiVxvqPBQBS0mPN4wCjzRamBz47W+dbq+xKiWPAO4D/E94/igNgeEB
-	 CjnvVOE/XoFSyLjejMxeX+G3A2HvkyrkyjUYuGwaGWtv3bni7S+RJiGkXnMdQp32XibSE
-	 ac4/M4V+YMHBizZ6y0DkmZd5qsmXRtTGhRNJS42qMZ/s7aTMX7lk1mRwhKFBImt08Ww==
+	t=1796677177;
+	b=A5XUyy879UuqTa5RLySv18cV5ZbRBM3fqmkxGZ8ohOmQF+gQeUJYztR/EQCy/wAKp351
+	 I7VkbJJtAIHuJxh7t4RxQ4iA6eoby3G6zVHNTkcU4PYk3rF7weM0GqJ+xvgJTPV8tJwPy
+	 TEAJJtkGFc2Dx2aSgqLE3w3cYTrFJ924C1X9/bW8MunYgk9ow5y+6FnOzz/Zoj0QBdHZr
+	 9i9EYkfK8Vmu3e2VuesB3iMRX6BIuG8Pb6ecScCVXvmab9W6dcgsiS44bT+fTB0rFQyR9
+	 wPIxU3U3O11fZ0UaPFFV5swm2q3tKcgMXScgNdtwWjuMXrgqGOJj2XzM+WihnSESTXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677180;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kq+ZnUNpSUWZloKuoQaYJQ49YFUzKB4bIyG95FtOuTg=;
-	b=NW2vTecsK6EB0dEJOnc+tzD2wQvDUWwsVg0FC87otGFQn0dqwcUt51sLiGi3dbfgf4u+
-	 Vn4rEtEfVgOWnYjGRNdZgd3AX+r5u0WnpO05D2iCAfY495wX/zhGDR4asoAPfkY65J8fo
-	 upYZeNGzDP6RDmSibe+RRWQnLSqAzzf3XwBVxxm2zOlbVsZYTMmZ6acMVnCMVIeVwwwki
-	 gFeggGh0Bgs+LvKGIMQVKD4MMsRJMOeIrAfjAaOS6yGHLDtqPjxGrUbkLAgP1Zw2MELAO
-	 XEGzXeD6Y6C903HGgFQwVSXKaBQAMuJWWZF6g72xYOVBZrimVlKUmDD07HYQsMzJctQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677177;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Ty6rV0LJG/+r/p0jIsK4QKurHzJ1yZLcYjTLp37GXUE=;
+	b=oa5Ct4//F7tOvbyDFG0045Yeg8F1Vuet5e2h1FxscvM6i3WPRuhjZIssZt+GuorqgXjm
+	 +6sGnuOK4yQPZo2CHa0mB7ybdCA/5fEnSwS1shiW3edRLKilCGq6g3VM+uldrpst5dzba
+	 oT1dfRIYkQutD92k/Vtum/eIVI2dW5Ap2CRkNCQC/vxnD3KI76MTxY/+PnXt93faKvxm2
+	 rzYHheBMA0cnC1Wm1CeWaI1j+NWR8dOFvGNg6UAlXg6NMyq1VqIsCUvgdA9v7x9ebUXEd
+	 NFn6JwIKQdzwQrk/ZdsKShwkMszQws+4qWoWbrxAzHqx8XQVxI8eY2LafLwT1YUFx7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QBlhr1OZ;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GI9OtJy2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A74606A336
-	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 20:59:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7A74606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA03606A31C;
+	Mon,  7 Dec 2026 20:59:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QBlhr1OZ
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cded697ba49so36607a12.1
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 12:59:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796677179; x=1797281979; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kq+ZnUNpSUWZloKuoQaYJQ49YFUzKB4bIyG95FtOuTg=;
-        b=QBlhr1OZvn38cNGF4TbUTCtGpGeX6n2C0CJ6VdX9uUVgfklmD2uBwjaWMvlxXH0jrH
-         8hwi49ZAOFYCuifmwTYyq+shb9ew4NV/soZtKeoAZXW/gliq91c4KqqvfPYtheZZT/Jo
-         K8DRJ7/uNRo8dzQpI97yLr/q8+7X0jI+4Q8M615j5RNP8IEquOibwIiQpwCAIRH4k9VC
-         qFf61Ybo6ZRfwBJfMEI2IV3w1UZnc5PuHcf8g2uqFiZGZpiIVl5lDAjWh94WkbIjA0FQ
-         O2lKG7wwCcOa2RLe9pqqMZYH5SL5iQxzjXx5h2p2blYH8hGhuKFLSNKbbRKdsGCuBqol
-         wyvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677179; x=1797281979;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kq+ZnUNpSUWZloKuoQaYJQ49YFUzKB4bIyG95FtOuTg=;
-        b=De7ojVyLr+XutgfppkSBCwqLUl91fheJ7VxpIRQXs7HLrWMUN2ZzMzdqlwrrffaUWn
-         i3A8z71MFePCSVB2ee+SmQRgtUU/WS83pG9a9Y6P9lynpMzCz0i1FQYLK2qiqi4BAeK+
-         EFsfLUxgRkG0d8tw8mhy08jRBR0YiRJGbDSpKUszIRkjFzQDwowlnhfPgPpUWHKZVNOI
-         CiTVeX9oZxzVaEGLjKcPpj2XX4Kd2+GMbuaimInfUjHZpX2j3XnUR4opGdP5NWGTioUT
-         dFR0z9QabB1TMXydTZXEey3Xqc+gdH8WHyg09OCZx/5DV/arT8Efy9YcSlNR7fh4ueDq
-         EKyA==
-X-Gm-Message-State: AB4q+uE9LolYX1MflwmKRG8wTWROgneshZI68Cq7NLRrZPHrZnviN0lr
-	Mj9lmFXYLgURe12xxfEE86iwtbCor+1O9qrXAkog4cMuZclm21gWAFV01jYhVA==
-X-Gm-Gg: AZFdTZdHG7YwuO97Cl1HBbwQPQIvgL03EbO8q1Daf/YJpQYFa6IIJQlF0Zy8xCFuxWF
-	xX7/mhkIBJmIJANNEiXzNVviAVvewJfn9QVHC2HjhYpOz+wFYihKByKdO1P/uESBlfjd1yv3W5g
-	eOucDDuS62K+GOvlY+/WDnSStvRc4OiBTPasPbvEtv5RBHVfeSyxvxwR5+PSh6ZD3bIR3aiEVKl
-	P7y1cL7w1yTDF6M8CEIm0a7JHTCO59B7HqgE0b+uk9scA6imf4BaM8m/VwBnQULe7Nbl0AZs+DG
-	xn8HkLLq/y4M9PLjK7CZx2Sij57i9AMMR2HRbga/eiwtVFB6iBUJdrMC4x1JQpH5C7J/9Dv9Htx
-	Iry8iX5W6ltwlxpN8xrLC8ZE+w5SyX2vtA/8LB2Awr+KxvLjLrKDREfKPE/qiGEqbpIU0Btz5CI
-	deuYtWi3JTkqE99eGVUkhwNJ8AqZUzzMyAxVy0gaFwK4c1GnnxmwHQnB4HUvbmsCmhLmnav/5lr
-	6QK8tGsdgtOs5P0tvWFZIsV0JEMBpCh3rChp7j0FK+5wHum+k3+6SV5b3YHpLbLXXPDPyA+qrlF
-	iq730fLKdf5Iuz8XtlziHFtdf/0sPjKLVJ+w3GknjpC3fq0hTBEGQFbrMPNsu3OqIw3Hr6/jUvf
-	gVMIzOYM6OqZu7/m45ykAcwg3jITYL9DPNUD7ZFa/sWotIzram8zUSH0ho1y3eExgSQzUHliWBV
-	QOp5vHa5O5cZCaDaeyA8U=
-X-Received: by 2002:a17:90b:5843:b0:3b5:5c8a:985e with SMTP id 98e67ed59e1d1-3b5e06f13ecmr10345798a91.63.1796677179090;
-        Mon, 07 Dec 2026 12:59:39 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.241])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd402e7sm835658a91.10.2026.12.07.12.59.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 12:59:38 -0800 (PST)
-From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-To: bpf@vger.kernel.org
-Cc: netdev@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev,
-	torvalds@linux-foundation.org,
-	gregkh@linuxfoundation.org,
-	kuba@kernel.org,
-	bhelgaas@google.com,
-	robin.murphy@arm.com,
-	saeedm@nvidia.com,
-	leonro@nvidia.com,
-	tariqt@nvidia.com,
-	mbloch@nvidia.com
-Subject: [PATCH bpf-next 04/12] net: bpf_nic: Add the PCI driver
-Date: Mon,  7 Dec 2026 20:58:50 +0000
-Message-ID: <20261207205900.4033348-5-alexei.starovoitov@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GI9OtJy2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 889711F00A06;
+	Mon,  7 Dec 2026 20:59:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796677177;
+	bh=Ty6rV0LJG/+r/p0jIsK4QKurHzJ1yZLcYjTLp37GXUE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=GI9OtJy2Z6zecbuSGGoO7B1FR7bV18kjvEHMXorrmH/cOVuv5Da6Azwd/vXZciyfH
+	 2joXttG9HrbA2zlN1t3cxwoKT72/TwZ2vOp8xryN71S1uR48CfowQhhh7HZ3oMTqIm
+	 8YYcl/J5MHuIx6Lnb2ssh+UtuEQi3ZqqNgBxYkga5rBCaUEfE2B8+mhJJpgJtJAxdp
+	 dKmSNWYYGYvJ3oHrNuBKWpz86te/mWRcMR3Cn2aEq8e7Zl/cf9Ba3OYXlcoJow3ogl
+	 WHwHo6n7ScKv2iWMwh7RS3PRVaM3rcF05oW8b7oxwSff3wTA8jgVmpeyK/apNxBxxr
+	 6MskSJuGEylug==
+From: Christian Brauner <brauner@kernel.org>
+Date: Mon, 07 Dec 2026 21:57:25 +0100
+Subject: [PATCH RFC v2 20/21] vfork: wake up the parent once the child has
+ left the mm
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -108,417 +53,184 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-work-exec-update_lock-v2-20-74de97910ece@kernel.org>
+References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
+In-Reply-To: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: Jann Horn <jannh@google.com>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
+ selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
+ linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
+ David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5379; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=NwPYjRUbIIMagGTBd0MrbkO8PeoxAynihBf2+2G5UKg=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFx3b/AiPDqDSyuW/5zhO2zRsHtihxOwXIj7AI
+ 8PaH5fsFUqJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxcd2wAKCRCOsFbVPuyx
+ LfHZD/0Wo8F4yAm6upyF2hzl5zly4rY3tLSOuFk3YDKWy4V39nr5mJ94uidO1JObLG3YXYbgCAx
+ AHjCEqjD1dppXiTtEamsvOGtGjd9Nnct+02dq1Kc6ltq2T564fA+C/OBYLTHKuspuQLursxmiPq
+ pZUblDLoX6nKDrrZnBhBj3VPTouu2finoFuSLX2Lrm8xTiOh3Uqozq6rnSaC58c8FeYeVcFv2lV
+ 1JE70Ov9A2YHbzX2Jypb8CLInpc4dc8Va79Mwe743kloebkIaDan9xqlH52Qg8pJXrwCjU31iFw
+ 3Xh4414klGCKcGof497eOBGU3Y/U/HkH1re7C57XDpsjoDFPrlDdZBLT9Km4Np1Ycd1WxjhRDKK
+ OYgSCztTBwe1xQ7wvfHhTwTFzc4aQCisikq6zF1zxjmxe9O+FZox9wjK6pClVS1Pqfyqm3+SJzF
+ KtZhgMVNamN4cpszgn2nCHAcF0DnhMKLQGJwi/LxiuBn4gxj6krLkYkwwVaivTv90GLBnlcJbKL
+ YIlElTZIEDEdPSl296A8eciol/Rx66WjBeW1nq0V/yYqyB7ce+Mh2iTjt/EE9YpTe4q9cTagxM9
+ s8ONWQEaVs3op4nSZ85nBxyQDf8Vm9Mg1s9S98IesBP6eDVTod8pKR3U1Tyob6WaLGCA2jlNGm0
+ XVQ/qjna9U1q+TA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-From: Alexei Starovoitov <ast@kernel.org>
+A task that called vfork() sleeps until the child has released the mm in
+mm_release(). But exec_mmap() releases the old mm, then waits for
+exec_update_lock and only then switches to the new mm. And exit_mm()
+releases the mm and only then drops it. So the parent is woken up while
+the child is still on its mm.
 
-After a bug in a BPF driver the state of the card is unknown. So a driver
-always starts on a card that was just reset:
+It wasn't meant to be that way. When mm_release() was added in 2.2 it
+was called after the task had been switched away from the mm. exec only
+moved it in front of the switch in 2.5.56 because deactivate_mm() and
+the write to the child tid address need the old mm (cf. [1]).
 
-  attach ------------------+
-  update ------------------+        bpf_nic_reset_prepare()
-  op failed ---------------+          close(), remove()
-  op was cancelled --------+-->     reset of the PCI function
-  tx timeout --------------+        bpf_nic_reset_done()
-  resume from suspend -----+          unmap all DMA
-  PCIe error --------------+          probe(), open(), configure()
+The release has to stay where it is as it can sleep in a page fault for
+as long as userspace likes. So take the wakeup out of mm_release(). Wake
+up the parent in exec_mmap() once the task has switched to its new mm
+and in exit_mm() once it has dropped the mm.
 
-There is only this one path. If the driver keeps failing, the pause
-between restarts doubles from 1 to 30 seconds.
+While at it, fix the comment above mm_release(). It hasn't been called
+after the mm was removed from the task since 2.5.56.
 
-Add the PCI driver. It owns BAR 0 and the MSI-X vectors. It has no table
-of devices, and binds through driver_override.
+[1]: https://git.kernel.org/pub/scm/linux/kernel/git/history/history.git/commit/?id=03a85f8e25d52e15112eb5e146e2766337217ed5
 
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- drivers/net/bpf_nic/Makefile |   1 +
- drivers/net/bpf_nic/nic.h    |  12 ++
- drivers/net/bpf_nic/pci.c    | 336 +++++++++++++++++++++++++++++++++++
- 3 files changed, 349 insertions(+)
- create mode 100644 drivers/net/bpf_nic/pci.c
+ fs/exec.c                |  3 ++-
+ include/linux/sched/mm.h |  4 +++-
+ kernel/exit.c            |  7 ++++++-
+ kernel/fork.c            | 24 ++++++++++++++----------
+ 4 files changed, 25 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/net/bpf_nic/Makefile b/drivers/net/bpf_nic/Makefile
-index 5751ef7d6cf3..a8bd90611339 100644
---- a/drivers/net/bpf_nic/Makefile
-+++ b/drivers/net/bpf_nic/Makefile
-@@ -2,3 +2,4 @@
- obj-$(CONFIG_BPF_NIC) += bpf_nic.o
- bpf_nic-y := dma.o
- bpf_nic-y += netdev.o txrx.o
-+bpf_nic-y += pci.o
-diff --git a/drivers/net/bpf_nic/nic.h b/drivers/net/bpf_nic/nic.h
-index ed1c4cb081b2..86cf0fcacba5 100644
---- a/drivers/net/bpf_nic/nic.h
-+++ b/drivers/net/bpf_nic/nic.h
-@@ -53,10 +53,15 @@ struct bpf_nic_queue {
- struct bpf_nic {
- 	struct net_device *dev;
- 	struct pci_dev *pdev;
-+	void __iomem *regs;
+diff --git a/fs/exec.c b/fs/exec.c
+index 1def3165fa51..3cedcbdfedb1 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -851,7 +851,6 @@ static int exec_mmap(struct linux_binprm *bprm,
+ 	struct mm_struct *old_mm, *active_mm;
+ 	int ret;
  
- 	/* Under the device lock. @ops changes while the driver is halted */
- 	const struct bpf_nic_ops *ops;
-+	const struct bpf_link *link;
- 	bool probed;
-+	bool suspended;			/* a reset does not start the driver */
-+	unsigned long restarted;	/* jiffies of the last restart */
-+	unsigned long pause;		/* shortest time to the next one */
+-	/* Notify parent that we're no longer interested in the old VM */
+ 	tsk = current;
+ 	old_mm = current->mm;
+ 	/* Clean up futexes and release the mm */
+@@ -894,6 +893,8 @@ static int exec_mmap(struct linux_binprm *bprm,
+ 		mmdrop_lazy_tlb(active_mm);
+ 	}
+ 	futex_exec_done(tsk);
++	/* We've left the old mm so a vfork() parent can run again. */
++	complete_vfork_done(tsk);
+ 	return 0;
+ }
  
- 	/* The device needs a reset. Any context can set this */
- 	bool failed;
-@@ -77,6 +82,13 @@ struct bpf_nic {
- 	struct bpf_nic_queue queues[];
- };
+diff --git a/include/linux/sched/mm.h b/include/linux/sched/mm.h
+index d7c6a942aa7e..2adfba621713 100644
+--- a/include/linux/sched/mm.h
++++ b/include/linux/sched/mm.h
+@@ -158,9 +158,11 @@ extern struct mm_struct *mm_access(struct task_struct *task, unsigned int mode);
  
-+/* pci.c */
-+extern struct pci_driver bpf_nic_pci_driver;
-+int bpf_nic_attach(struct pci_dev *pdev, const struct bpf_nic_ops *ops,
-+		   const struct bpf_link *link);
-+int bpf_nic_replace(struct bpf_nic *nic, const struct bpf_nic_ops *ops);
-+void bpf_nic_detach(struct bpf_nic *nic);
-+
- /* dma.c */
- int bpf_nic_check_isolation(struct pci_dev *pdev);
- long bpf_nic_arena_offset(struct bpf_prog_aux *aux, void *mem, u32 len);
-diff --git a/drivers/net/bpf_nic/pci.c b/drivers/net/bpf_nic/pci.c
-new file mode 100644
-index 000000000000..2a3cae17ca52
---- /dev/null
-+++ b/drivers/net/bpf_nic/pci.c
-@@ -0,0 +1,336 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * The PCI driver. It has no ID table and binds through driver_override.
+ /*
+  * Remove the current tasks stale references to the old mm_struct on exit() and
+- * exec(). Cleans up futexes as well.
++ * exec(). Cleans up futexes as well. A parent that sleeps in vfork() is only
++ * woken up by complete_vfork_done() once the task has left the mm.
+  */
+ extern void mm_exit_exec_release(struct task_struct *, struct mm_struct *);
++void complete_vfork_done(struct task_struct *tsk);
+ 
+ #ifdef CONFIG_MEMCG
+ extern void mm_update_next_owner(struct mm_struct *mm);
+diff --git a/kernel/exit.c b/kernel/exit.c
+index 38de318a07aa..6120f0dc3b17 100644
+--- a/kernel/exit.c
++++ b/kernel/exit.c
+@@ -554,8 +554,11 @@ static void exit_mm(void)
+ 	struct mm_struct *mm = current->mm;
+ 
+ 	mm_exit_exec_release(current, mm);
+-	if (!mm)
++	if (!mm) {
++		/* kthread_stop() waits for this. */
++		complete_vfork_done(current);
+ 		return;
++	}
+ 
+ 	sched_cache_exit_mm(current);
+ 
+@@ -579,6 +582,8 @@ static void exit_mm(void)
+ 	enter_lazy_tlb(mm, current);
+ 	local_irq_enable();
+ 	task_unlock(current);
++	/* We've left the mm so a vfork() parent can run again. */
++	complete_vfork_done(current);
+ 	mm_update_next_owner(mm);
+ 	mmput(mm);
+ 	if (test_thread_flag(TIF_MEMDIE))
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 6d7ca36f2611..7981e9e14c84 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -1412,10 +1412,21 @@ struct mm_struct *mm_access(struct task_struct *task, unsigned int mode)
+ 	return mm;
+ }
+ 
+-static void complete_vfork_done(struct task_struct *tsk)
++/**
++ * complete_vfork_done - wake up whoever waits for @tsk in vfork()
++ * @tsk: task that execs or exits
 + *
-+ * A BPF driver always starts on a device that was just reset, so all starts
-+ * take one path:
-+ *
-+ *   attach:  bpf_nic_attach() ---+
-+ *   update:  bpf_nic_replace() --+--> bpf_nic_reset() --+
-+ *   error:   bpf_nic_restart() --+                      |
-+ *                                                       v
-+ *   reset by a user in sysfs -----> the PCI core resets the device:
-+ *
-+ *                                   bpf_nic_reset_prepare()
-+ *                                     ops->close(), ops->remove()
-+ *                                   the reset, which stops all DMA
-+ *                                   bpf_nic_reset_done()
-+ *                                     unmap the arena
-+ *                                     ops->probe()
-+ *                                     if the netdev is up:
-+ *                                       ops->open(), ops->configure()
++ * A parent that sleeps in vfork() must not run before the child is off its
++ * mm. So this is called once @tsk has switched to its new mm in exec or has
++ * dropped its mm in exit. kthread_stop() uses this completion as well.
 + */
-+#include <linux/delay.h>
-+#include <linux/interrupt.h>
-+
-+#include "nic.h"
-+
-+#define BPF_NIC_MAX_PAUSE	(30 * HZ)
-+
-+static bool bpf_nic_can_start(struct bpf_nic *nic)
-+{
-+	return !nic->suspended && pci_device_is_present(nic->pdev);
-+}
-+
-+static void bpf_nic_reset_prepare(struct pci_dev *pdev)
-+{
-+	struct bpf_nic *nic = pci_get_drvdata(pdev);
-+	u16 cmd;
-+
-+	if (nic)
-+		bpf_nic_halt(nic);
-+
-+	/*
-+	 * The PCI core saves config space after this, and restores it after the
-+	 * reset. If the device has lost its config space, restore it first.
-+	 */
-+	pci_read_config_word(pdev, PCI_COMMAND, &cmd);
-+	if (!(cmd & PCI_COMMAND_MEMORY))
-+		pci_restore_state(pdev);
-+	pci_clear_master(pdev);
-+}
-+
-+static void bpf_nic_reset_done(struct pci_dev *pdev)
-+{
-+	struct bpf_nic *nic = pci_get_drvdata(pdev);
-+
-+	if (!nic)
++void complete_vfork_done(struct task_struct *tsk)
+ {
+ 	struct completion *vfork;
+ 
++	if (!tsk->vfork_done)
 +		return;
 +
-+	bpf_nic_dma_unmap_all(nic);
-+	if (!bpf_nic_can_start(nic))
-+		return;
-+	pci_set_master(pdev);
-+	bpf_nic_start(nic);
-+}
-+
-+/* The caller holds the device lock */
-+static int bpf_nic_reset(struct bpf_nic *nic)
-+{
-+	int err;
-+
-+	pci_cfg_access_lock(nic->pdev);
-+	err = pci_reset_function_locked(nic->pdev);
-+	pci_cfg_access_unlock(nic->pdev);
-+	if (err)
-+		return err;
-+	return READ_ONCE(nic->failed) ? -EIO : 0;
-+}
-+
-+/* A driver that keeps failing waits longer each time */
-+static void bpf_nic_restart(struct bpf_nic *nic)
-+{
-+	unsigned long since = jiffies - nic->restarted;
-+
-+	if (!READ_ONCE(nic->failed) || since < nic->pause ||
-+	    !bpf_nic_can_start(nic))
-+		return;
-+
-+	if (since > 2 * BPF_NIC_MAX_PAUSE)
-+		nic->pause = 0;
-+	nic->pause = clamp(2 * nic->pause, HZ, BPF_NIC_MAX_PAUSE);
-+	bpf_nic_reset(nic);
-+	nic->restarted = jiffies;
-+}
-+
-+static void bpf_nic_work(struct work_struct *work)
-+{
-+	struct bpf_nic *nic = container_of(work, struct bpf_nic, work.work);
-+
-+	bpf_nic_service(nic);
-+
-+	/* Only try: whoever holds the device lock may wait for this work */
-+	if (READ_ONCE(nic->failed) && device_trylock(&nic->pdev->dev)) {
-+		bpf_nic_restart(nic);
-+		device_unlock(&nic->pdev->dev);
-+	}
-+
-+	/* A storm of interrupts must not tie the worker to this CPU */
-+	fsleep(USEC_PER_MSEC);
-+	queue_delayed_work(system_dfl_long_wq, &nic->work, HZ);
-+}
-+
-+static irqreturn_t bpf_nic_service_irq(int irq, void *data)
-+{
-+	struct bpf_nic *nic = data;
-+
-+	mod_delayed_work(system_dfl_long_wq, &nic->work, 0);
-+	return IRQ_HANDLED;
-+}
-+
-+static irqreturn_t bpf_nic_queue_irq(int irq, void *napi)
-+{
-+	napi_schedule_irqoff(napi);
-+	return IRQ_HANDLED;
-+}
-+
-+static void bpf_nic_free_irqs(struct bpf_nic *nic, u32 queues)
-+{
-+	u32 i;
-+
-+	for (i = 0; i < nic->dev->num_tx_queues; i++)
-+		netif_napi_set_irq(&nic->queues[i].napi, -1);
-+	for (i = 0; i < queues; i++)
-+		pci_free_irq(nic->pdev, i + 1, &nic->queues[i].napi);
-+	pci_free_irq(nic->pdev, 0, nic);
-+	disable_delayed_work_sync(&nic->work);
-+}
-+
-+static int bpf_nic_request_irqs(struct bpf_nic *nic)
-+{
-+	struct pci_dev *pdev = nic->pdev;
-+	int err;
-+	u32 i;
-+
-+	err = pci_request_irq(pdev, 0, bpf_nic_service_irq, NULL, nic,
-+			      "bpf_nic@%s", pci_name(pdev));
-+	if (err)
-+		return err;
-+
-+	for (i = 0; i < nic->dev->num_tx_queues; i++) {
-+		err = pci_request_irq(pdev, i + 1, bpf_nic_queue_irq, NULL,
-+				      &nic->queues[i].napi, "bpf_nic%u@%s", i,
-+				      pci_name(pdev));
-+		if (err) {
-+			bpf_nic_free_irqs(nic, i);
-+			return err;
-+		}
-+	}
-+	return 0;
-+}
-+
-+int bpf_nic_attach(struct pci_dev *pdev, const struct bpf_nic_ops *ops,
-+		   const struct bpf_link *link)
-+{
-+	struct bpf_nic *nic;
-+	int vectors, err;
-+
-+	vectors = 1 + min(netif_get_num_default_rss_queues(),
-+			  BPF_NIC_MAX_QUEUES);
-+	vectors = pci_alloc_irq_vectors(pdev, 2, vectors, PCI_IRQ_MSIX);
-+	if (vectors < 0)
-+		return vectors;
-+
-+	err = -ENOMEM;
-+	nic = bpf_nic_alloc(pdev, vectors - 1);
-+	if (!nic)
-+		goto err_free_vectors;
-+	nic->ops = ops;
-+	nic->link = link;
-+	INIT_DELAYED_WORK(&nic->work, bpf_nic_work);
-+
-+	nic->regs = pci_ioremap_bar(pdev, 0);
-+	if (!nic->regs)
-+		goto err_free_netdev;
-+	if (!dma_iova_try_alloc(&pdev->dev, &nic->iova, 0, SZ_4G))
-+		goto err_unmap_regs;
-+	err = bpf_nic_request_irqs(nic);
-+	if (err)
-+		goto err_free_iova;
-+
-+	pci_set_drvdata(pdev, nic);
-+	err = bpf_nic_reset(nic);
-+	if (!err)
-+		err = netif_set_real_num_queues(nic->dev, nic->nr_queues,
-+						nic->nr_queues);
-+	if (!err)
-+		err = register_netdev(nic->dev);
-+	if (err) {
-+		bpf_nic_detach(nic);
-+		return err;
-+	}
-+	queue_delayed_work(system_dfl_long_wq, &nic->work, HZ);
-+	return 0;
-+
-+err_free_iova:
-+	dma_iova_free(&pdev->dev, &nic->iova);
-+err_unmap_regs:
-+	iounmap(nic->regs);
-+err_free_netdev:
-+	free_netdev(nic->dev);
-+err_free_vectors:
-+	pci_free_irq_vectors(pdev);
-+	return err;
-+}
-+
-+int bpf_nic_replace(struct bpf_nic *nic, const struct bpf_nic_ops *ops)
-+{
-+	bpf_nic_halt(nic);
-+	nic->ops = ops;
-+	nic->pause = 0;
-+	return bpf_nic_reset(nic);
-+}
-+
-+void bpf_nic_detach(struct bpf_nic *nic)
-+{
-+	struct pci_dev *pdev = nic->pdev;
-+
-+	bpf_nic_halt(nic);
-+	if (nic->dev->reg_state == NETREG_REGISTERED)
-+		unregister_netdev(nic->dev);
-+
-+	/* Leave no DMA running for the next driver of the device */
-+	nic->suspended = true;
-+	bpf_nic_reset(nic);
-+	pci_clear_master(pdev);
-+	bpf_nic_dma_unmap_all(nic);
-+	pci_set_drvdata(pdev, NULL);
-+
-+	bpf_nic_free_irqs(nic, nic->dev->num_tx_queues);
-+	dma_iova_free(&pdev->dev, &nic->iova);
-+	iounmap(nic->regs);
-+	free_netdev(nic->dev);
-+	pci_free_irq_vectors(pdev);
-+}
-+
-+static int bpf_nic_probe(struct pci_dev *pdev, const struct pci_device_id *id)
-+{
-+	int err;
-+
-+	err = bpf_nic_check_isolation(pdev);
-+	if (err)
-+		return err;
-+	err = pcim_request_all_regions(pdev, "bpf_nic");
-+	if (err)
-+		return err;
-+	err = pci_enable_device(pdev);
-+	if (err)
-+		return err;
-+	pci_save_state(pdev);
-+	dma_set_mask(&pdev->dev, DMA_BIT_MASK(48));
-+	return 0;
-+}
-+
-+static void bpf_nic_remove(struct pci_dev *pdev)
-+{
-+	struct bpf_nic *nic = pci_get_drvdata(pdev);
-+
-+	if (nic)
-+		bpf_nic_detach(nic);
-+	pci_disable_device(pdev);
-+}
-+
-+static int bpf_nic_suspend(struct device *dev)
-+{
-+	struct bpf_nic *nic = dev_get_drvdata(dev);
-+
-+	if (nic)
-+		nic->suspended = true;
-+	bpf_nic_reset_prepare(to_pci_dev(dev));
-+	return 0;
-+}
-+
-+/* bpf_nic_suspend() has set @failed, so bpf_nic_work() restarts the driver */
-+static int bpf_nic_resume(struct device *dev)
-+{
-+	struct bpf_nic *nic = dev_get_drvdata(dev);
-+
-+	if (nic)
-+		nic->suspended = false;
-+	return 0;
-+}
-+
-+static void bpf_nic_shutdown(struct pci_dev *pdev)
-+{
-+	bpf_nic_suspend(&pdev->dev);
-+}
-+
-+static pci_ers_result_t bpf_nic_error_detected(struct pci_dev *pdev,
-+					       pci_channel_state_t state)
-+{
-+	bpf_nic_suspend(&pdev->dev);
-+	if (state != pci_channel_io_perm_failure)
-+		return PCI_ERS_RESULT_CAN_RECOVER;
-+
-+	/*
-+	 * The PCI core does not call resume() after this. But another device
-+	 * can be the one that failed, so let bpf_nic_work() try a restart.
-+	 */
-+	bpf_nic_resume(&pdev->dev);
-+	return PCI_ERS_RESULT_DISCONNECT;
-+}
-+
-+static void bpf_nic_error_resume(struct pci_dev *pdev)
-+{
-+	pci_restore_state(pdev);
-+	bpf_nic_resume(&pdev->dev);
-+}
-+
-+static const struct pci_error_handlers bpf_nic_err_handler = {
-+	.error_detected	= bpf_nic_error_detected,
-+	.resume		= bpf_nic_error_resume,
-+	.reset_prepare	= bpf_nic_reset_prepare,
-+	.reset_done	= bpf_nic_reset_done,
-+};
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(bpf_nic_pm, bpf_nic_suspend, bpf_nic_resume);
-+
-+struct pci_driver bpf_nic_pci_driver = {
-+	.name		= "bpf_nic",
-+	.probe		= bpf_nic_probe,
-+	.remove		= bpf_nic_remove,
-+	.shutdown	= bpf_nic_shutdown,
-+	.err_handler	= &bpf_nic_err_handler,
-+	.driver.pm	= pm_sleep_ptr(&bpf_nic_pm),
-+};
-+builtin_pci_driver(bpf_nic_pci_driver);
+ 	task_lock(tsk);
+ 	vfork = tsk->vfork_done;
+ 	if (likely(vfork)) {
+@@ -1449,8 +1460,8 @@ static int wait_for_vfork_done(struct task_struct *child,
+  * mmput is called whenever we stop holding onto a mm_struct,
+  * error success whatever.
+  *
+- * mm_release is called after a mm_struct has been removed
+- * from the current process.
++ * mm_release is called when the current process is about to
++ * leave a mm_struct in exec or in exit. It's still on it.
+  *
+  * This difference is important for error handling, when we
+  * only half set up a mm_struct for a new process and need to restore
+@@ -1482,13 +1493,6 @@ static void mm_release(struct task_struct *tsk, struct mm_struct *mm)
+ 		}
+ 		tsk->clear_child_tid = NULL;
+ 	}
+-
+-	/*
+-	 * All done, finally we can wake up parent and return this mm to him.
+-	 * Also kthread_stop() uses this completion for synchronization.
+-	 */
+-	if (tsk->vfork_done)
+-		complete_vfork_done(tsk);
+ }
+ 
+ void mm_exit_exec_release(struct task_struct *tsk, struct mm_struct *mm)
+
+-- 
+2.53.0
+
