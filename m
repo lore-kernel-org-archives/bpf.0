@@ -1,65 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649700;
-	b=pNZjW/yJN9/DOlREJiuW+BsWlne/szxpAzWfPWvArF4pmEfbc1DnyC7xtiKOm+EkxWBL
-	 z7UgiiaBfzFFbzI3k320UsiPWltasKf6p7oJctyh2vSK+qBGakPyMlywZLOaAd1I9aiMO
-	 2RFdsyQ0yvGM0cl4vAd2sEl72btBc92VzAOPCRgzSPQxvg8fM/jm/VMxoCZgxJxxnibwy
-	 xPP/gwjg2NdxP8G6K9hh1SP1e2FKyuNafW/Ohn6TcVMyGW79i4ojq0hHaAp2+oHz2iKlq
-	 ppTDdkJ/ya4zL4K2cDM2AXGO+98Z5YYenEzTQghgE9SmOAiCcIVGeNflinMforNUzpg==
+	t=1796650047;
+	b=GYeG784btfV2DXxxRUFq8nIPYFKvhatCRVumqAQ8gKItoj7qTMM5mEdNkC3p7WeLg60q
+	 KGfrPzGsvjwbguv+IPYis+mLQ8xGmP84mFzr0en6xlb/D9Hy8txKwwzrVPe21wefH3jj3
+	 A5pqKL2wO35S7cjU7QwfPEZ+p+ysATgM5qnvikVdFACeNweUlhwqAcsHrk6jKEnkpe3YO
+	 osOGXEjE9daWqiQ7XDsQ9udog4nubNys4jVxSukKlKpjOH9Xs8PWNHljNJafE+A1ML6K6
+	 4z+p6kbSWfsv1ZYMRckvSwKmSeTt+v2QO+Mwussa8l0qLBW3HaGP74W2xZT25st515Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649700;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=qxp6Qw5n+SBm4k+Rp/P2Me0H6BzEezG81mxxs03QBws=;
-	b=w4LsHHsEWJxTLnll+qXjVFLyvo2Gm36DwQOFnvWpS9TGg8BpUMQaMTjBQ//sc6CJCDPq
-	 Q7MRuWC331h5apVi3jXMiweIgQzKgeK0ncZ2BTmGpjFjQS2YhPmFSYFLv5SMRc1dK6HeX
-	 NvxyxS7iPjf51PZLKU6Vt6RqmWTkXA9WEUWfX0WUPShWB+BT0mJbCgoEGn1l+dUKaLCJ6
-	 XlfKA+1HomlgWUccqghPUwP/aYzvWvor2acyv3cho216RtGfTlE8JrQoOT8j+Ol67QIWZ
-	 0zzMCsSsNFBES7HhNdAhAok3fAn1RZn3uc4bGiUQEJ/Nm42hjELc/P80KLdPepwWPMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650047;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=XWVF3Q1ZAnqHafphna0tWoBLMA6iCB6+w3smPh78tBE=;
+	b=BGSomzIZoanVifZ2DDE7c0gRHVSyRCbqY+20K2AnCH+FqzDrfWJwLmCSk6D7OBo59THz
+	 PSVBQj0TIHZ6I2GIMgxbe1JmZY4St+nrdoxPl17Un6zJ1lP1CB37F6GOU1lGC+42MsmOz
+	 rgkhR7itdc7l/zcCpjfZJy82DLKd2P2+7OMrFYKXdYK+oYu6joFEV4ts5I9y79zjpnxoP
+	 vWGU/7MhR3rzKjukUIpE4x/OtHyaR63OsX6tU5V+TUi6R1DW9/HBSofnf7xjPv56JlV5J
+	 ITm0myB7MgYcS4HR5f6D4M5sZtAgwXwJvbLLOp07ZKNzcaFj99YKF4DiW88kjJIC8rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHGsFwNq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+Zr1yqD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD12B606A682;
-	Mon,  7 Dec 2026 13:21:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05904606A31D;
+	Mon,  7 Dec 2026 13:27:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHGsFwNq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44B391F0093B;
-	Mon,  7 Dec 2026 13:21:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+Zr1yqD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 243F71F00A10;
+	Mon,  7 Dec 2026 13:27:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649700;
-	bh=qxp6Qw5n+SBm4k+Rp/P2Me0H6BzEezG81mxxs03QBws=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lHGsFwNqVqBhJiUNimOTyBkKYWwhRaePRiAjHyXI1eEkJc3b8bmWCjf6Z6MVZuS45
-	 QfFe+ZnduvYpfYbgLVJG/+JFOYRGT8fMD7aStWzB2G4SfkiM/W72Xerf/pFDetZTcN
-	 3kCem2cBvGO6o2H0BGKULuMhqCkpMbTgw93/n6z/PFXTRNfwTm5xnsdMsJ9kZLQhY9
-	 Bgl3YjbaBG0spTeM9wHSAJEJHkY5Kf0M0DUHj0EA4sI8BMbU4kduAy3fuTm3xJGMET
-	 Vs5kJjSglz1V3rFCo4jAl12jW74E83PvViMGifCtFpGDo8WsGjVE49iqMZNYnhi/00
-	 wL+UeikkGdtUQ==
-Date: Mon, 7 Dec 2026 14:21:30 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Paul Moore <paul@paul-moore.com>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, luca.boccassi@gmail.com, andrii@kernel.org, bpf@vger.kernel.org, 
-	casey@schaufler-ca.com, daniel@iogearbox.net, eddyz87@gmail.com, gnoack@google.com, 
-	haoluo@google.com, jmorris@namei.org, john.fastabend@gmail.com, jolsa@kernel.org, 
-	kpsingh@kernel.org, kuni1840@gmail.com, linux-security-module@vger.kernel.org, 
-	martin.lau@linux.dev, memxor@gmail.com, mic@digikod.net, netdev@vger.kernel.org, 
-	omosnace@redhat.com, sdf@fomichev.me, selinux@vger.kernel.org, serge@hallyn.com, 
-	song@kernel.org, stephen.smalley.work@gmail.com, yonghong.song@linux.dev
-Subject: Re: [PATCH v2 bpf-next 0/4] af_unix: Allow BPF LSM to filter
- SCM_RIGHTS at sendmsg()
-Message-ID: <20261207-vornahm-vorenthalten-schnecken-a2527081eb13@brauner>
-References: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
- <20261204163412.988198-1-luca.boccassi@gmail.com>
- <axNi4aU78yaigWx-@google.com>
- <DNCELO8NT5RN.PNBJWTFAIKO@gmail.com>
- <20261205-wimpel-mitmachen-wachsen-c767aabe9f96@brauner>
- <CAHC9VhSzO7e16yPdEVRP20ZcJ08zy9v=YJeV0L5ypT4Hf4On1w@mail.gmail.com>
+	s=k20260515; t=1796650046;
+	bh=XWVF3Q1ZAnqHafphna0tWoBLMA6iCB6+w3smPh78tBE=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=c+Zr1yqDboGofnr7scldWc3zSUqGMLlrMgrzjCFT3MHlHGOdrrgVXHwEb21OAdNoL
+	 oSWrqxL25jPGjkqTpZ8s8EPRtev5jBZaov65Dd/IcRiE87tYsGvxCRNX9Jfa9s0ZRA
+	 I8aCjVU8O4CnfGkFanJpjleRFu9I68V8ITGcKe973UhMZPFk9CO9N1GgzcixeSyu/V
+	 MyxT/m5zdKUxNBvdVGD8zNSj/nf2x/70p7BYyHoWE8z9hu1P/VmYS35SZ1CTfRvdLQ
+	 8NxLDXLViI59eEe7AkTgFFtYnht4tO9nPtxzcMULra5b0WqLmyBDd3yrgc/ULtuMn1
+	 zVjOWKweXIp8g==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 49D84198003A;
+	Mon,  7 Dec 2026 08:27:23 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 08:27:23 -0500
+X-ME-Sender: <xms:N7QWazIZHEARbJfoiXtsuKCxR3eCYj68QPN7llEDyWqVRxPHGdJmUQ>
+    <xme:N7QWax96QPzek4q0ZeqlUzIK7feoVADJjwOqF3nEZE52H2vH0wjPazKmpKONrKaEt
+    Rurw5xFLFSzwAeHK09U1AEXKGmMEzBZ1K2r_xRcQBcvoiL6IJitJmg5>
+X-ME-Proxy-Cause: dmFkZTGIK8qIBLBrrqYkbOVMsR+D33EEhXH9xPbW+XsvbcyCnw2Hv1tcNz3G3h7qcjExsf
+    j9Sv/lu70b1oYO4EgpVLY7lCjXVcPcLYR6qQ8uBKOMOf+1RFe2obcsjpxqu9qAyyf3mdFk
+    JXiSR+M5r484wFCCUMpe0s8uYH/xH6lrZMHbSpcO2NJZd61IDIO2y99R2P3tJigulV85/Q
+    LLrFbz5eGHSE0HeoteOQnH9IhvsECn5ZfI0qrn0AdFBeDNvmxLVaqyu1+DshsdTojHnSx7
+    TX7QxbMhoEWolRbMX8lODybn7R4jSMuSUrlF2uSTcUkkxsP1HiLNkzIkHUunJZmRQTeyYY
+    pu1GEddfi/AFIGg0hM9pxYV0if2JANmEIx6plPezgFGHXi4OzfOI/E4BUEmqOwUoKh5iGv
+    zNbASB1bfq78sxf5plClWvhWlde8Fjvea1OguB/8l3rQ+78xlx55gRhISWmT8A49y0cgnP
+    d4FG6BWH+wOAuGcDPL3XY6j+skL1dlX5xRWCKDFmOt8Vo3t3ylJw8M4N/WdDfyMCw7ox6l
+    8a2ZNUz3W0U4lLQqrc3T/8+Vf266erD5MtlgLg9kLsOs5/ptYPomUDznyP9wCdZ1rndt2F
+    uIxoOCTA1rt+qJ0i3GtXTJSXxG3gy1xtQrBSn2Tqpvdw6FuleTsYOTjsufgQ
+X-ME-Proxy: <xmx:O7QWa-mUog32VwSWm-8vk6f1uOyyx2aZclyIr_JBmvhNiqSAReKeZQ>
+    <xmx:O7QWa_DGf4TZ11Rgrlhqq-l2d4u4swI88dNWfuyePkq5nNF-_zOKbA>
+    <xmx:O7QWa2w1EbovMGrY2dIjIpL2E--qp8jHIfJ3XWmY8Q3HubLVdGhIDA>
+    <xmx:O7QWazcaBtT2xf8aAE9Qo5JzwR83v20kIroQXTQlu-KcAGwwwHQX6Q>
+    <xmx:O7QWa4x9lYN3VmFJYG8l5jkZzrZ6QNvf8BnnSBH6xT53uBqGBgKKuwOk>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id EAA84F80093; Mon,  7 Dec 2026 08:27:18 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -69,117 +77,91 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Mon, 07 Dec 2026 14:26:48 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Mukesh Pilaniya" <mpilaniy@redhat.com>,
+ "Jason Gunthorpe" <jgg@nvidia.com>
+Cc: "Philipp Rudo" <prudo@redhat.com>, "Pingfan Liu" <atlarge80@qq.com>,
+ "Mark Rutland" <mark.rutland@arm.com>, "Alexei Starovoitov" <ast@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "John Fastabend" <john.fastabend@gmail.com>,
+ "Andrii Nakryiko" <andrii@kernel.org>,
+ "Martin KaFai Lau" <martin.lau@linux.dev>,
+ "Eduard Zingerman" <eddyz87@gmail.com>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>,
+ "Jeremy Linton" <jeremy.linton@arm.com>,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
+ "Simon Horman" <horms@kernel.org>, "Gerd Hoffmann" <kraxel@redhat.com>,
+ "Vitaly Kuznetsov" <vkuznets@redhat.com>, "Viktor Malik" <vmalik@redhat.com>,
+ "Jan Hendrik Farr" <kernel@jfarr.cc>, "Baoquan He" <baoquan.he@linux.dev>,
+ "Andrew Morton" <akpm@linux-foundation.org>, kexec@lists.infradead.org,
+ bpf@vger.kernel.org, systemd-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, "Dave Young" <ruirui.yang@linux.dev>
+Message-Id: <2ff8cd2b-96a3-4dd9-97ac-ecfe958b6346@app.fastmail.com>
+In-Reply-To: <f6b0a24c-d12b-4e3f-acf1-d49a6093cbeb@redhat.com>
+References: <20260322014402.8815-1-piliu@redhat.com>
+ <20261011201325.GA918242@nvidia.com>
+ <722bd9d8-5620-498a-a6c2-d9a1f498e0b7@app.fastmail.com>
+ <20261020194719.4fbd4e4a@rotkaeppchen> <20261020183609.GI3008132@nvidia.com>
+ <C1A88CB3-C096-4E01-8EE4-1403C26EAC04@redhat.com>
+ <f6b0a24c-d12b-4e3f-acf1-d49a6093cbeb@redhat.com>
+Subject: Re: [PATCHv7 00/13] kexec: Use BPF lskel to enable kexec to load PE format
+ boot image
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhSzO7e16yPdEVRP20ZcJ08zy9v=YJeV0L5ypT4Hf4On1w@mail.gmail.com>
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 06, 2026 at 09:28:57AM -0500, Paul Moore wrote:
-> On Sat, Dec 5, 2026 at 6:42 PM Christian Brauner <brauner@kernel.org> wrote:
-> > On Sat, Dec 05, 2026 at 01:21:47AM +0000, Alexei Starovoitov wrote:
-> > > On Fri, Dec 04, 2026 at 05:07 PM Kuniyuki Iwashima <kuniyu@google.com> wrote:
-> > > > What has been changed then ?  Any context ?
-> >
-> > What I objected to last year was that
-> >
-> > a) only having lsm support wasn't good enough. We also needed to be able
-> >    to turn this off completely without it.
-> > b) fds cannot magically disappear or the fd list cut short as this
-> >    messes up the order. With -EBADF in the slot, an opt-in and a flag
-> >    the order is fine and it's transparent.
-> >
-> > > bpf lsm can do a part of this filtering already:
-> > >
-> > >   hook                 runs in  socket types      limit
-> > >   -------------------  -------  ----------------  ------------------------
-> > >   socket_sock_rcv_skb  sendmsg  dgram, seqpacket  silent drop of the skb
-> > >   file_receive         recvmsg  all               final fput() in receiver
-> > >
-> > > unix_dgram_sendmsg() calls sk_filter() after unix_scm_to_skb().
-> > > So socket_sock_rcv_skb sees the receiver and UNIXCB(skb).fp.
-> > > unix_stream_sendmsg() has no such hook.
-> >
-> > We woulde us it in at a bunch of cases. Two immediate ones that we
-> > already tried writing:
-> >
-> > (1) System services that have to accept fds from unprivileged peers
-> >     but must never end up holding certain types of files. FUSE files are
-> >     an obvious example but there's an a lot more.
-> >
-> >     SO_PASSRIGHTS doesn't help because we need ot receive some fds.
-> >     Filtering in recvmsg() doesn't help either because by then the
-> >     receiver may hold the last reference and has to put it.
-> >
-> > (2) Request filtering. A service is sent sockets or pidfds with xattrs
-> >     set on them and wants to reject the ones for requests it doesn't
-> >     want to handle based on those xattrs (they can be read locklessly).
-> >
-> > sk_filter() is a good place:
-> >
-> > * we're in the sender's context
-> > * we know the receiver
-> > * the files haven't been queued yet
-> >
-> > The crucial part for is that a file we reject is dropped right there and
-> > never makes it to the receiver otherwise the receiver will be
-> > responsible for cleaning it up which can be abused for a targeted DOS.
-> >
-> > So file_receive() doesn't work for this. socket_sock_rcv_skb throws out
-> > the whole skb so it doesn't work either. We need to be able to filter
-> > for fds we expect and want.
-> >
-> > The receive side has most of the pieces already since we did a lot of
-> > work in that area in 2025. Ever since SO_RIGHTS_NOTRUNC a file that an
-> > LSM denies in recvmsg() keeps its slot and gets the errno instead of
-> > truncating the array naturally preserving the order and thus allowing
-> > very targeted drops while leaving the array itself alone.
-> >
-> > So what we need is:
-> >
-> > * a per-file verdict in sendmsg() for all socket types, after
-> >   unix_scm_to_skb() and before scm_stat_add():
-> >   - unix_dgram_sendmsg() next to sk_filter()
-> >   - unix_stream_sendmsg() and queue_oob() for the skb carrying the fds
-> >
-> > * the file needs to be dropped right in sendmsg(). It can never show up
-> >   in the receive queue, the inflight accounting of the gc graph
-> >
-> > * recvmsg() puts -EBADF into the dropped slots and raises a new MSG_*
-> >   flag so the receiver knows fds were dropped. It can't be MSG_CTRUNC as
-> >   that will result in an abort in userspace.
-> >
-> > * receivers without SO_RIGHTS_NOTRUNC don't expect holes, so for them a
-> >   drop fails sendmsg() with EPERM like SO_PASSRIGHTS does
-> >
-> > Given that last time there was opposition to the idea of letting lsms
-> > modify data there's no need to pursue an lsm implementation.
-> 
-> While removing a portion of the data passed, e.g. dropping a passed
-> file descriptor, isn't something we want to support in the LSM layer,
-> but reassigning a file descriptor to a null/dummy/EBADF/etc. file
-> based on a security configuration is reasonable for a LSM and
-> something at least two of the LSMs do today; albeit not quite as
-> needed/described above, but I see no reason why that couldn't be
-> added.
 
-Silently dup()ing the file descriptor to /dev/null like selinux does
-during exec is not enough and it's also a cause for subtle data bugs.
-The reason selinux can't do this during exec is that it is not ok to
-just silently lose a file descriptor so dup()-ing to /dev/null is the
-best shot.
 
-For SCM_RIGHTS it is the correct behavior though because the caller can
-learn at _receive time_ what fds were dropped. It must inspect the
-array. After exec you cannot require a task to re-evaluate it's
-non-cloexec file descriptors.
+On Fri, 4 Dec 2026, at 13:35, Mukesh Pilaniya wrote:
+> On 04/12/26 4:27 pm, MUKESH KUMAR PILANIYA wrote:
+>> Hi Ard,
+>> Hi Jason,
+>>=20
+>> I've been testing and extending your efiloader-kexec branch
+>> (https://git.kernel.org/pub/scm/linux/kernel/git/ardb/linux.git/log/?=
+h=3Defiloader-kexec)
+>> and I'm preparing crash/kdump support on top of it. Here's where thin=
+gs stand
+>> in case it=E2=80=99s useful.
+>>=20
+>> Your branch's base had drifted behind mainline, so I rebased my local
+>> copy of your commits onto current origin/master (3f963696da44). The t=
+hree
+>> efi:/efi-libstub prep commits that have since merged dropped out on t=
+heir
+>> own; the remaining six applied with zero conflicts.
+>>=20
+>> With that in place, I built the branch unmodified (rustc 1.99) and
+>> confirmed all four PE formats load via kexec_file_load(): bare Image,
+>> zboot, UKI, and UKI-with-zboot-inside. Each one ran its real EFI stub=
+ and
+>> suspended at ExitBootServices(), as expected.
+>>=20
 
-So for SCM_RIGHTS dup()-ing the fd to something else is worse because
-instead of the other side immediately realizing that a file descriptor
-didn't get sent it will end up using a file descriptor that is a sink
-potentially dumping a bunch of important data into /dev/null without
-ever realizing that.
+Thanks for testing! These are very useful data points, much appreciated.
 
-So we want to keep the array in tact, inform the other side that fds
-were dropped and raising -EBADF in the position in the array. If that's
-acceptable that's great, if not then that's also ok and then we can
-proceed with a bpf only solution.
+My local branch has already progressed quite a bit: it removes the page =
+size
+restriction and some other limitations. It also permits the EFI loader t=
+o be
+built as a module, so that it can be removed after the kexec-load (the e=
+xec
+step does not rely on any of it). It also accepts CPIO archives serving =
+as
+the ESP (with the bootable image at EFI/BOOT/BOOTAA64.EFI as usual) so t=
+hat
+UKIs can find sidecars and other associated files
+
+Another thing I intend to implement is kpkeys support, so that the memory
+that the EFI runtime can write to is limited to the allocation set aside
+for it. That should address some of the robustness/hardening concerns,
+although the [signed] payload does still run at the kernel's privilege l=
+evel.
+
+In any case, this needs discussion with and buy-in from a wider audience:
+distro folks, systemd folks, DRTM folks, etc etc. I personally think this
+is the way to go for various reasons, but I don't know whether the arm64
+maintainers share my enthousiasm.
+
+
+
