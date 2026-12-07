@@ -1,59 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681471;
-	b=f7NIufGnESrcWJpytjYiF9fpL6/DUgvCStJF9NKFCDrizWvq9zi9eCgIHXF7CJwi+swW
-	 UXzxlJjxu4jX6qEhNvhHgoRqws31z6Fr4sVFskbT7FbtbRN7hEglnrJJ8yvMK0EfMpq/N
-	 xX+BXYxhOPUlDOntJGiFLokk6uy4eJjc3d4iPnGJbP7b0OAlGvst2QWDNYLJaPaItFIvm
-	 TGqdoeogq7QrKyymD2CDLkJlbzxe1qhLNMvmaNCBL2lGPFAU6/hPFQyoFuOg4cuHTeIja
-	 OY04sQdMERfqWyTIyybYoN9ZCcHqkqzIunmQTRcLXpKiiLqZ1eQvgM50N9xIM1nNcgA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681471;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=vpZn5KRbz1hmXUqydB8YeV24d6x4F1GqDj0GKPrCMts=;
-	b=48Y1Fdb0UtX5Q7eZb19nbJW/aQe/WnAecVquZq9894qzGCqlkkdePRHuzq2lJGJwT903
-	 67Li/MO8qz1HbJgRlp5wDXEV8q9aIM+tome8nTsRKPGgnWZjaUrkJDsZl2dCKfu6k+fRl
-	 VeDk/ZagjenDdylH3L2Q1fG6T3sza8tKxha7LAX0nfO9c7MfHXrVpv1dJi7pIM+eq/aTY
-	 iqnEScv80h3liaJ4r9D/pp9ognJUlcbiRdCG0mylQeSI/vH+zg7ybnDkY1whv3mNI88+Z
-	 hvxv+uUxcJYKEBYSuFodWtKMaC977i1tnp1rcj9Kz0teGXa7O2vX+2tMYorXevUtEkg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+qWbeCd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.153.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796681587;
+	b=RH4h1FLn+5zjWQd9O+1pQKwe6E0dfXfoOekUI41BwjcUy4qCSwYYWLwDhTzuSz4PiyoJ
+	 F2/AmupbumpGcsR7/9/OEZqf1m1sbB7PK2ixhnC4cEuYGDtI1gQUyZINivAOOBMw11qgf
+	 euaXWdREMA3pgikytjvgqAR+6GM0WPmpEvwXhCn039d6sZ4/Qm76JDtBAlvZFa0a7gkcH
+	 y7DDIBwlDPzpBWsVJExObY6hO2yAyXRaT9uqz/jK0WJorrG7el3GZUjCHQNpn09wi1xgm
+	 hE9Sy7JZVvph3y2GkbmLCtpHVDzxbM76kVDkBqErJNlkkB3GkXyFQeOiuFp3voLoEow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681587;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=t8wXqYYCDcHVTgXXS8Plac7x2NI4aMysNKLzrqLeI9I=;
+	b=xgA3MzOeEA3eH1Zn5nnL+Bk4rOZOi7RsgL7gjE7l3cMdvmFX9KKvWzt3zS9YUr8mbH9e
+	 txSqljKGWFNejokKQ2zK9Efrk21VAZgl7nz0v0YxqdE6fXQSvmU/pf70atsm1Awz+eoRx
+	 FDs27c42GL3sQ2Vzm2HbNAtshamu98n3lEdWY1C/4PHYIvAvyjJ2I6V4vl0im/nErTTiF
+	 63WMLa35BN4jieAjbVYNXKMdYENfkpXcByhBW08USeI98JRIxh40Xnq1YOUt2mD9nA/tK
+	 NtgLPk4ImK/zUXNPw7Fthk4iFsYDTm3slKxJ+2KyrgAhCkCRFgZ1UZdYfVBgCqvo0Ag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=GH47OoMo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20803606A681;
-	Mon,  7 Dec 2026 22:11:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB6C606A68B
+	for <bpf@vger.kernel.org>; Mon,  7 Dec 2026 22:13:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDB6C606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+qWbeCd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69AE41F00936;
-	Mon,  7 Dec 2026 22:11:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796681470;
-	bh=vpZn5KRbz1hmXUqydB8YeV24d6x4F1GqDj0GKPrCMts=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=D+qWbeCd1OibPtc9znaBJyyqABcdPD4NCOkkYHHeS6rvDOSydvXXFcwNo7wCViwW2
-	 IlbxrScJJmeTCL3wBISWMk04eSdusbJgpqqyQUlzm4I9a8onFZbtG3cofZtk7vreeJ
-	 nkxZx/GgfHEN9NJ5Da9G4UMYAAOnDI7OSWoe9wZOuYn6KA7gUhfkkkH+bZ+SvTANTt
-	 q1Md+8XUAwiIu3cIbgitmF4F1c6xAO4+Qlin8NNpZGTtxDmoJ7oPXNX31isAwj92C+
-	 +YNOVZAowLCkXbytZ/1C3NPoR6zI5Z1i2fkrW4C7omrh4JmajcC8od9IfpAH7P5PAl
-	 /fOKpqk3xEkcA==
-Message-ID: <sashiko-outbox-255250@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 19/20] selftests/digest_cache: Add selftests for the
- Integrity Digest Cache
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
-Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
- Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261207145329.405000-17-roberto.sassu@huaweicloud.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-17-roberto.sassu@huaweicloud.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:11:10 +0000
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=GH47OoMo
+Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JVucS4077568
+	for <bpf@vger.kernel.org>; Mon, 7 Dec 2026 14:13:06 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=t8wXqYYCDcH
+	VTgXXS8Plac7x2NI4aMysNKLzrqLeI9I=; b=GH47OoMoth+o9imKuBvRvo8LiDo
+	+s5iby9ddhilKzYbVLtBcpkrWmxSUgBUBnUJM5E5fRrR2mqkznxur0DyhrwixkEf
+	crwcD8a+cvpXHkWgMsfxcAvBzbLHRcUyLdCVks7v7ygiWuOOa7rTt2aPxlhVn3JO
+	QtdU1iTD4peBRwSaY5ZNijW8hlAe/yHnP619ggufAMltT2aM6Hn+McVqRchjsig+
+	glGq7eIbai8lLt8rl2PP4dUS5zDTnyZeSyBJ7BkxSfuAYHcaxpZnQHAg4kcoAfjZ
+	3lZXC+sco7mByzHkK5loRfDCVbLtq9D73CPLO7SdxLeeQ+uq2B31CZ2/F3Q==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jd44nhshp-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 14:13:05 -0800 (PST)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e28c8219d9so953554b3a.2
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 14:13:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796681585; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nW6ck8AoPocuwTrgyg0VDJWwppaHQf//ecShbXpGnBJ8fhzbvZX/VNJh0x0qCo+XeT
+         4GctWalR/LMKSmx9HbjPG6JTAUVRTEPrsqJvKh7KaRqCqUmljC1W/bZFm+wht+pLC18k
+         islWiX5o8ZrRJUEXi4hiwccqZod9f6TFS92sJ9lEd9gikbcfe5hWerLPaTJwxTuv2tr2
+         U1wzPVXJXN7rS+AzIOqedK/ZplqbdrMFuCFEz3UzWLT5hnSUzzjmXbYqQXSvQwRrS7oI
+         Utem9vxpdlKiaKkrsZeBhwoksZ6+yqBTsmrP9Oq+H1jXhSdiy0u9qY0daHREArboG/ej
+         RsAg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version;
+        bh=t8wXqYYCDcHVTgXXS8Plac7x2NI4aMysNKLzrqLeI9I=;
+        fh=7Cmha+6+eDqgilKlQVfT9B7gJBrWZswlGfEZfutuurQ=;
+        b=LbuaahUtmqajHgK9K8LJvx0pQrmH4ihCX3s8xSeJxBwWBc/UPtO5Ns2gbkBCORRQAw
+         V1rRBSKrHCpZD6z7Qu5ZBGGXI8JvhoEpiJeW1VQxBnTkNMUPO1Q9SUlsMHfGB/XPbQ0d
+         WKF0MIK75ZBiaMSiZu6/yljLm6qtRkn/nw2zy7ulNnF9EKQ4ScU+JgjauRcjxyRxvGKT
+         6euSqXYfIfjCHgh5LID0C+t5krmvauTn+THfadZBzgtwO9oAA2Pr3MsO2Tit4S9bTRjF
+         cYclL65Gdgr5iMtn05pdnCVR5EJIkOR2oA+GdPhgJqhnfOC0twEkZ8UGPpLzFS/1AFRs
+         vOQQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796681585; x=1797286385;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=t8wXqYYCDcHVTgXXS8Plac7x2NI4aMysNKLzrqLeI9I=;
+        b=q3SJ7b8zpxZegkBdOwwELQ//PpjWwayvqLLi7llyDFTIPSMUu07OQes2nRRU2n7DXD
+         nvrz/Z/virFGKagKCpmfrIuDcRXlOiMjO6K8PxwyIzZcgz7XM812nKCvCgVHoXyWhiVD
+         blIJ/KbdAVO6UB2eGuWN3HE9dUfx92sBWyzTmq5wN2Z6eCQU+tajdrGq39UaBESv2oQR
+         mGuqTvDYbyHScMZnJyfMwxR2h2s/2Gz+OtUYZu5NzQNRhTHbCaCALVJp/0H1AzFuhLBC
+         O9kGiqUVaFwo2qxUxXTsp9SMUjAmk3CW1TV+89yCLCVocfRIYsoGRUsxeHXDVRJMcucE
+         oMSg==
+X-Forwarded-Encrypted: i=1; AL+hErExYiZ26PTRR0F7xxdJz2saJ73N7NFemaxM0xP7yl5qaex9SxXYlKag/icW52V1ItLiFho=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/dQjZ4aFMZzDaO8CWIowGt6xbGB0AygsXAcwGb0eTjkL7u3z6C
+	vkkTaM83fnUNUtigJ0yWrWjW9dWjNZWX8YK5Yl3G1idk1/MamAVkebL3LPSVhP0Wfath0AJRUDy
+	B8GAT3fQqTViX+wm/6eYIXfsF9+Fp1VujtnlF63WIIHDfuwcJgUxOymtNjN/gAd/+HhiOnS+Jh5
+	gI0IswQlnvYe4Qf2rK5j/POhT5hvg=
+X-Gm-Gg: AZFdTZemHGvBQPyRwWPghqrBl0wV9u/qD01E5+mq11RjKik3YsodLao8RTZCWJlLUGD
+	RcsP+sWmJdIQOY44dYshLdOSbHj1LeU+C5CYcCxDXj0JU2waTSfqsC8h1wt3EiYrqhMc+BYDhUO
+	V10xFQBLLqqm2TkAhr+PAS3qtbCyET1L5B+WckNY/KUQ8bMaEFyyJwQkOzK7y0/NIXy+w0IZUBU
+	4trxI5tDjt3GovAE1nGz3otIMyVKqYf9oMr0ALXKfk2rgHVGJE=
+X-Received: by 2002:a05:6a00:448a:b0:874:705d:f659 with SMTP id d2e1a72fcca58-8de2dd004e9mr10755777b3a.39.1796681584947;
+        Mon, 07 Dec 2026 14:13:04 -0800 (PST)
+X-Received: by 2002:a05:6a00:448a:b0:874:705d:f659 with SMTP id
+ d2e1a72fcca58-8de2dd004e9mr10755753b3a.39.1796681584453; Mon, 07 Dec 2026
+ 14:13:04 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,300 +110,60 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261124221758.3230929-1-toddfreed@meta.com> <20261124221758.3230929-6-toddfreed@meta.com>
+ <sashiko-outbox-234240@kernel.org>
+In-Reply-To: <sashiko-outbox-234240@kernel.org>
+From: Todd Bert Freed <toddfreed@meta.com>
+Date: Mon, 7 Dec 2026 14:12:52 -0800
+X-Gm-Features: Aa3M54ry1x8atUJQlTXfNppHfh1QbIVh2pnKqaHczfdFn2hN8KIK7DzFuSBjK9w
+Message-ID: <CADh2yMwB8XMWA9eEPHC5azH715uYVrs755ZrM5t4=44r8sehNw@mail.gmail.com>
+Subject: Re: [PATCH net-next v3 05/12] net: add METADATA_PSP dst to carry a
+ psp association on an skb
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-rdma@vger.kernel.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Proofpoint-GUID: ZGZ1uVDay52JLi2WFgoNux_cbaANWwWZ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA3OCBTYWx0ZWRfX2/SQ4PbdBsqY
+ 6aNB7BiWdcreBwB2ee//8DjJDfyYvybfPjRm6Ve4LH0sbwPWZUxYEHWivd277nOaJo9a0IWPhY0
+ QMYampS6doggCIFYCpQI2MmsR4TMDLHFulc3bCXDYL2pjvDex8Lq1cXQJXJRlNXaXBZAawCqQSh
+ IZs5q1Qly0nzPbyXvSTg4tlh7laPuk809SO/QE5G51UfENIgJ/1cJTIGU2dpHsjjSBDEPLcQHFO
+ XgTU3YY9jWK4aKlSC7H3pHYv4zQdVK0M7THLhj6eheDNKB5JmZkGnLjHE/k1oiib9Y6/LZPqqmJ
+ kvyPGyro8BIu8JGskzav1zDIz7UHRmL+A8EnB7C1fdKLMPKprXiqpNwztLnOD1oxpCKC2dOV22A
+ ime2TgxjCqGJQfepx3pYfzpYRj5ico5pXOGe9eTVt8uFk+IXCP0bKbPnBxW4AMk3geyuTPUMiOE
+ pUS4ew6YnKtzsF/fDLg==
+X-Proofpoint-ORIG-GUID: ZGZ1uVDay52JLi2WFgoNux_cbaANWwWZ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA3OCBTYWx0ZWRfX7tMRaFvSvywJ
+ wNiKdvQXnKu+tPsI3lCXXd0pZXjlIfCTcbTIV9TtQDPVWC+hG6Vrh6ZWS4XsTXi7QwpN0y0tYSo
+ o1OW3FjSwpLMJaxO4JhrPm0bKaQVkQE=
+X-Authority-Analysis: v=2.4 cv=WJzqzXsR c=1 sm=1 tr=0 ts=6b172f71 cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22
+ a=vqANru5fHli3wIeMlGMA:9 a=QEXdDO2ut3YA:10 a=IoOABgeZipijB_acs4fv:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [Medium] selftests/digest_cache: fail instead of skip on missing
-  prerequisites
-- [Medium] selftests/digest_cache: test_init() leaks resources and sysfs
-  state on error
-- [Medium] selftests/digest_cache: non-POSIX fts.h dependency breaks
-  musl libc builds
-- [Medium] selftests/digest_cache: check_verif_data() disables prefetch
-  after first file
-- [Medium] selftests/digest_cache: sleeping ops in kprobe
-  kernel_post_read_file_hook()
-- [Medium] selftests/digest_cache: wrong Kconfig guard for
-  regs_get_kernel_argument()
-- [Medium] selftests/digest_cache: bad 32-bit arg index in
-  kernel_post_read_file_hook()
-- [Low] selftests/digest_cache: fd leaks and stale file in
-  test_file_changes()
-- [Low] selftests/digest_cache: errno clobbered before logging and
-  return
-- [Low] selftests/digest_cache: custom test wrapper and missing header
-  guards
---
+> [Severity: Medium]
+> Can a packet carrying a METADATA_PSP dst bypass sk_validate_xmit_skb() if
+> it is requeued onto q->gso_skb after initial validation?
+>
+> If psp_dev_unregister() runs while the skb is parked in q->gso_skb (or
+> skb->sk gains its own encryption offload), the subsequent
+> sch_direct_xmit() call skips validate_xmit_skb_list() and hands the skb
+> directly to ndo_start_xmit(), where the driver (such as
+> mlx5e_psp_set_state()) retrieves pas via psp_skb_get_assoc_rcu() and reads
+> a destroyed hardware encryption key ID from pas->drv_data.
 
-commit 1fc5daffdfa4a6f066c6e7c1603b1033db3bdbe9
-Author: Roberto Sassu <roberto.sassu@huawei.com>
+I agree that this looks possible. It isn't specific to socket-less PSP though.
+The packets of PSP and kTLS sockets take this path, too. This series doesn't
+try to address it.
 
-selftests/digest_cache: Add selftests for the Integrity Digest Cache
+Also, I was unable to reproduce this on mlx5 (what I am testing with), and I
+think it's impossible there. mlx5 unregisters the PSP device in
+mlx5e_nic_disable(), after mlx5e_close_locked() has stopped TX queues, and
+dev_deactivate(true) resets the qdisc and purges q->gso_skb.
 
-This commit adds userspace selftests, digest helpers, and a TLV digest list
-generator for the Integrity Digest Cache under
-tools/testing/selftests/digest_cache/.
+I have not tried to repro with other drivers.
 
-> The tests which require verification data are skipped if the kernel does
-> not have CONFIG_HAVE_REGS_AND_STACK_ACCESS_API enabled.
-
-[Severity: Medium]
-Should this check CONFIG_HAVE_FUNCTION_ARG_ACCESS_API instead of
-CONFIG_HAVE_REGS_AND_STACK_ACCESS_API?
-
-In tools/testing/selftests/digest_cache/testmod/kern.c (added in commit
-"selftests/digest_cache: Add kernel module for selftests"),
-kernel_post_read_file_hook() calls regs_get_kernel_argument(), which is
-guarded by CONFIG_HAVE_FUNCTION_ARG_ACCESS_API in arch/Kconfig.
-Architectures such as arm and mips select HAVE_REGS_AND_STACK_ACCESS_API
-without defining regs_get_kernel_argument(), so building
-digest_cache_kern.ko fails with an undeclared function error there.
-
-> diff --git a/tools/testing/selftests/digest_cache/all_test.c b/tools/test=
-ing/selftests/digest_cache/all_test.c
-> new file mode 100644
-> index 0000000000000..5188d4fd5bd20
-> --- /dev/null
-> +++ b/tools/testing/selftests/digest_cache/all_test.c
-> @@ -0,0 +1,2327 @@
-
-[ ... ]
-
-> +#include <fts.h>
-
-[Severity: Medium]
-Will including <fts.h> break builds against musl libc?
-
-fts_open(), fts_read(), and fts_close() in test_cleanup() are non-POSIX
-and unavailable on musl.  Using POSIX nftw() from <ftw.h> or a small
-opendir/unlinkat/rmdir helper would keep the test portable.
-
-[ ... ]
-
-> +#define TEST_F_CUSTOM(fixture, func) \
-> +	TEST_F(fixture, func) { \
-> +		ASSERT_EQ(0, func(self, _metadata)); \
-> +	}
-
-[Severity: Low]
-Wrapping every test in TEST_F_CUSTOM() and returning -EINVAL after manual
-if-and-log checks causes kselftest_harness to report only ASSERT_EQ(0,
-func(self, _metadata)) instead of the failing assertion and values, and
-leads to duplicate wrappers like default_path_file() / default_path_dir()
-where FIXTURE_VARIANT would fit better.
-
-Also, common_user.h and generators.h are missing include guards even
-though generators.h defines struct digest and enum digest_cache_types.
-
-[ ... ]
-
-> +	base_dir =3D mkdtemp(self->base_dir);
-> +	if (!base_dir) {
-> +		write_log("Failed to create %s temp directory (%s)\n",
-> +			  self->base_dir, strerror(errno));
-> +		return -errno;
-> +	}
-
-[ ... ]
-
-> +	self->module_loaded =3D true;
-> +
-> +	/* Open Integrity Digest Cache debug interface. */
-> +	self->debugfd =3D open(DIGEST_CACHE_DEBUG_INTERFACE, O_RDWR, 0);
-> +	if (self->debugfd =3D=3D -1) {
-> +		write_log("Failed to open %s (%s)\n",
-> +			  DIGEST_CACHE_DEBUG_INTERFACE, strerror(errno));
-> +		return -errno;
-> +	}
-
-[ ... ]
-
-> +	/* Write the path of the digest lists directory. */
-> +	ret =3D set_default_path(self, _metadata, self->digest_lists_dir,
-> +			       strlen(self->digest_lists_dir));
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	/* Ensure that no verifier is enabled at the beginning of a test. */
-> +	for (i =3D 0; i < VERIF__LAST; i++) {
-> +		ret =3D send_cmd(self, _metadata, "%s|%s",
-> +			       commands_str[DIGEST_CACHE_DISABLE_VERIF],
-> +			       verifs_str[i]);
-> +		if (ret =3D=3D -EOPNOTSUPP)
-> +			self->no_kprobe =3D 1;
-> +		else if (ret < 0)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-Does test_init() leak temporary directories, the loaded kernel module, and
-modified sysfs state when an intermediate step fails?
-
-kselftest_harness skips FIXTURE_TEARDOWN when FIXTURE_SETUP fails, so
-test_cleanup() never runs.  If opening DIGEST_CACHE_PATH_INTERFACE fails
-(for example with CONFIG_INTEGRITY_DIGEST_CACHE=3Dn) or the
-DIGEST_CACHE_DISABLE_VERIF loop fails, /tmp/digest_cache_test_dirXXXXXX
-and digest_cache_kern.ko are left behind, and
-/sys/kernel/digest_cache/default_path remains overwritten with the
-temporary directory path.  Unwinding acquired resources on error (with
-guards in test_cleanup() for partially initialized state) would avoid
-this.
-
-[ ... ]
-
-> +FIXTURE_SETUP(shared_data)
-> +{
-> +	ASSERT_EQ(0, test_init(self, _metadata));
-> +}
-
-[Severity: Medium]
-Should missing kernel or environment prerequisites skip the tests instead
-of failing them?
-
-Because digest_cache is in tools/testing/selftests/Makefile TARGETS,
-running make run_tests on a kernel without CONFIG_INTEGRITY_DIGEST_CACHE,
-CONFIG_MODULES, or CAP_SYS_MODULE turns every negative return from
-test_init() into a hard assertion failure across all 14 test cases instead
-of calling SKIP() with a reason string.
-
-[ ... ]
-
-> +	ret =3D renameat(self->digest_lists_dirfd, digest_list_filename, fd,
-> +		       digest_list_filename);
-> +
-> +	close(fd);
-> +
-> +	if (ret < 0) {
-> +		write_log("Failed to rename %s (%s)\n", digest_list_filename,
-> +			  strerror(errno));
-> +		return -errno;
-> +	}
-
-[Severity: Low]
-Can close(fd) and write_log() clobber errno from renameat() before it is
-logged and returned?
-
-The same pattern of calling write_log() before returning -errno appears in
-set_default_path() and several other helpers, and set_default_path() also
-logs strerror(errno) on a short positive write.  Saving errno immediately
-after the failing syscall avoids misleading error reports.
-
-[ ... ]
-
-> +		ret =3D write(fd, test_str, strlen(test_str));
-> +		if (ret !=3D (int)strlen(test_str)) {
-> +			write_log("Failed to write to %s/%s (%s)\n",
-> +				  self->digest_lists_dir, digest_list_filename,
-> +				  strerror(errno));
-> +			return (ret >=3D 0) ? -EIO : -errno;
-> +		}
-> +
-> +		close(fd);
-
-[ ... ]
-
-> +	case FILE_RENAME:
-> +		ret =3D renameat(self->digest_lists_dirfd, digest_list_filename,
-> +			       self->digest_lists_dirfd,
-> +			       digest_list_filename_new);
-
-[Severity: Low]
-Do the error-return paths in FILE_WRITE, FILE_FTRUNCATE, FILE_SETXATTR,
-and FILE_REMOVEXATTR leak fd?
-
-In addition, FILE_WRITE logs a stale strerror(errno) on a short positive
-write, and FILE_RENAME leaves tlv-digest_list6 (containing digest 0) in
-self->digest_lists_dir across later iterations of file_reset(), including
-FILE_REMOVEXATTR.
-
-[ ... ]
-
-> +	for (i =3D NUM_DIGEST_LISTS_PREFETCH; i >=3D 0; i--) {
-> +		ret =3D snprintf(digest_list_filename,
-> +			       sizeof(digest_list_filename),
-> +			       "%d-tlv-digest_list%d", i, i);
-
-[ ... ]
-
-> +		ret =3D gen_tlv_list_seq(self->digest_lists_dirfd,
-> +				       digest_list_filename,
-> +				       HASH_ALGO_SHA256,
-> +				       DIGEST_CACHE_TYPE_CONTENT, i, 1,
-> +				       TLV_NO_FAILURE);
-
-[ ... ]
-
-> +		/* Perform the test with the digest list set in the xattr. */
-> +		ret =3D _check_verif_data(self, _metadata, digest_list_filename,
-> +					i, HASH_ALGO_SHA256);
-
-[Severity: Medium]
-Does generating and immediately querying each digest list in the same loop
-defeat prefetching in verif_data_prefetch()?
-
-On the first iteration (i =3D 102), self->digest_lists_dir has only one
-file, so digest_cache_dir_lookup_filename() sees dir_entries_added =3D=3D
-dir_num_entries (1 =3D=3D 1) and calls digest_cache_prefetch_disable().  Th=
-at
-clears DIG_PREFETCH_ENABLED while leaving DIG_PREFETCH_CHECKED set, and
-subsequent file creations trigger FS_CREATE rather than directory
-FS_ATTRIB, so prefetching stays disabled for the remaining 102 files.
-
-Generating all digest lists in a separate loop before querying, as
-prepare_prefetch() does, would ensure verif_data_prefetch() actually
-exercises multi-file prefetching.
-
-[ ... ]
-
-> +static int verif_data_no_prefetch(struct _test_data_shared_data *self,
-> +				  struct __test_metadata *_metadata)
-> +{
-> +	if (self->no_kprobe)
-> +		SKIP(return 0, "kprobe-based verifiers not available");
-> +
-> +	return check_verif_data(self, _metadata);
-> +}
-
-[Severity: Medium]
-Will the kprobe-based verifier and prefetch tests fail on 32-bit kernels
-such as i386, powerpc32, and riscv32?
-
-In tools/testing/selftests/digest_cache/testmod/kern.c (added in commit
-"selftests/digest_cache: Add kernel module for selftests"),
-kernel_post_read_file_hook() extracts enum kernel_read_file_id id from
-security_kernel_post_read_file() using regs_get_kernel_argument(regs, 3).
-Because parameter 2 is a 64-bit loff_t size, it occupies two 32-bit
-argument slots on 32-bit architectures, so slot 3 reads part of size
-instead of id and misses READING_DIGEST_LIST.
-
-[ ... ]
-
-> +	/* Do batch of get/put to test with concurrent requests. */
-> +	for (i =3D 0; i < NUM_DIGEST_LISTS_PREFETCH; i++) {
-> +		t_arg[i].suffix =3D i;
-> +		t_arg[i].delay =3D rand() % 100000;
-> +		t_arg[i].base_dir =3D self->base_dir;
-> +
-> +		ret =3D pthread_create(&t[i], 0, digest_cache_async_req,
-> +				     &t_arg[i]);
-> +		if (ret !=3D 0)
-> +			break;
-> +	}
-
-[Severity: Medium]
-Can running the verifier and prefetch tests trigger sleeping-in-atomic
-splats on CONFIG_PREEMPT_RT kernels?
-
-The kprobe pre_handler kernel_post_read_file_hook() in testmod/kern.c
-runs with preemption (or IRQs) disabled and invokes prefetch_update(),
-which acquires a regular spinlock_t (prefetch_lock), as well as
-filename_update() and number_update(), which call
-digest_cache_verif_set(..., GFP_ATOMIC) -> digest_cache_verif_add() to
-perform slab allocations and acquire digest_cache->lock.  On
-CONFIG_PREEMPT_RT, regular spinlock_t and slab local_lock_t map to
-sleeping rt_mutex locks, so concurrent hits from prefetch_async can sleep
-in atomic context.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
-39-1-roberto.sassu@huaweicloud.com?part=3D19
+-Todd
