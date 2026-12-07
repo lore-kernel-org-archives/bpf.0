@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663729;
-	b=FKm7RY69khZkx+UYvGpMmB2dMBSyv7HxDDwYI1TulFoqxUc3+AwPt1ycJNCHO2U0zNGa
-	 fWIVhkrTFwrwZQYaNERQ7lqYn8C4YYH+X8/cNddM0xSmoBB0wCt0sPyKuorkV2mL5OEB+
-	 P0vRbhls5MiOr2q8M+c+PrmDYogKBETDjJkrmqY4D73Ao9Jq/+9E195aH96WPq5mXnzef
-	 y03FQAOgL4jqBWyU5QE+UdFVmWvxGG2QCxpBwSKq3YgVPiPMNDooDaG2zVi9XW5LbPi2y
-	 5AsHhc1tWNb3QgSWc6XuIBtxSfzW1zL1u0Bs69wdMoztG5vv/24eHASL/8juhgY9IKQ==
+	t=1796663882;
+	b=YhJyIhWpVX7BXFVfGD7v/H2Ljzg5yH7HMGSfIVdKz8RqKfYRYgigsm58YkSMDgdO3v2m
+	 78okE/l3AfeJmjGsaRuWieukc1Bw+ZEkg6K/0lCir67Tu9Y9E1LausEp2/4MLeiX9eKrB
+	 bRiXdNFx2ZhulKJFqXuenOhuUSAZ55MHETp1JiED6q/gTgvQpgnzBvC9wjHxs+zVj0rvU
+	 CALsf/boZGt4dEjLry8IY6YlFDAn+Bc/o56L8TcK03ph5n+fKSsoab16nvS29DbjSgUYy
+	 jGNjxfTJNLK/XkgMY5JHj4rWBv2qaH8BTdZToLS6OYf6fTUZb01jYjy5ii8LseCfXNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663882;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=OyW3Zk967e3YFr6uD/Sq4WGA0LHu/KSwF73mnAk7rjw=;
-	b=Bnc/U+pZNvK4PJZo3GbXHRFXX9zMQLI0y5wykZfknSUR+Te+zY71Kzb5sZB4C5wpOCR+
-	 YHW0VUvMH8QIc4LhF1UoQFrlqcU1nSyxbwPNdTveQpjj3DQTxZPNz+WD4Yx3jYHiMXnsg
-	 IRIvoBc7mj84/rKGQOVicXuZohKrmH+fgFXVj3JAausw2L8ww/yYR/ORVkinjp/uBG1wb
-	 sHPt+G/+L86LBKTNA2hmMP+UJEFutqLoC0ubzbQp66RhBLFqq8B1Xz7Z0+cUE8/WYeAvu
-	 xogli767jXHyOX6P/K0otvnpvahVPROYSUlaDkwSOUXJqNRrt4/1ZAWXUh36vV8wZ1Q==
+	bh=YfCICO018/nlr9m8MlNnsRrPWZhS6mUwdRsalSTGHEE=;
+	b=fEjesoyUevYDK95ASPBsTkDM64NnVs4Ia0k4az8vqouK6+YRIa2RvWBU7o3uXuc3pRW8
+	 AHD3HfZtjvOo8/1xcYLKW0mHgKso+xH/YTduFDhrTUNf7tSXloiT7FNouXp91pbJJ2lxA
+	 GoSKTgGpDl+rLUSaV8wI4tMYVDPRkSux4fwQ1aGn+uaiZTKJgmJZYHhspf9g6SgLjIVC0
+	 ahjCKOpyqLlHCMkQeRjvvrYKF1wqpt6JCLEkX2Bh+r2qQQuu280QNB6G/2QeARTtdO+om
+	 cKuOJz4YY5fLf36w8yA5Qpt9mmtaNy+GsWgsgJs/DHWJSltpY/DvT16j/VhywGC+7JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1I9wxml;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GO8G+zwT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B314606A31D;
-	Mon,  7 Dec 2026 17:15:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AEE6606A31D;
+	Mon,  7 Dec 2026 17:18:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1I9wxml
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFE851F0093B;
-	Mon,  7 Dec 2026 17:15:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GO8G+zwT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 621C81F00936;
+	Mon,  7 Dec 2026 17:18:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796663729;
-	bh=OyW3Zk967e3YFr6uD/Sq4WGA0LHu/KSwF73mnAk7rjw=;
+	s=k20260515; t=1796663881;
+	bh=YfCICO018/nlr9m8MlNnsRrPWZhS6mUwdRsalSTGHEE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=D1I9wxmlWRKmg8BxqBcaZbkXYqMjhHHGrBP5CmA/zrQJy6ttp4tjjwMaB4r73dOsT
-	 t+iBA0VXUAvrgKWOSCKMAwmj2Hg2GDWPp5CjQVFz9hy2MTfBEgRPWm1XhWp1W8NqHF
-	 w4JzzaIpTCL6u0FIgGz1nw27YsMUXIKfkWFTVuFUN2fe/NyZnrkX+AKH7p47w3DF4U
-	 Be+k2x96pf1FckQSvp2oI/SeeRfaL7LvoUQRW9Vd/Q6Yp8CRv2Yv549CuFO2Uv2AZo
-	 1hW7n7cB1TXMdDbKLGHyYW26rcUTXC5f9qjJqwEIGDDKVPjDT8grca0droMANowocr
-	 Rsay7D3GiNxdg==
-Message-ID: <sashiko-outbox-254568@kernel.org>
+	b=GO8G+zwT4fxZA8pBP7NDALiFmSjb9Zg65KE0rpI7KLxjbjRrKolzBiDSUvWGL1s0p
+	 k/NOfAaTbEiX+vCDDs5je8zlJ6CuxLYW1vTH1jIhgCKSDeM6hmS6HsgFaNSL2SrFT8
+	 Ws6W2rGBVZQ1VsR6t8a6qknyc4L80Us5Tgl7SMOKvEOqU8MUqjqOQZVZy5TlE/VdPt
+	 WbX/IySRpKQszIoX82I3DusXbkTw5gKNfiCq4oSoIZWI2UW8Nk9ACC8E8LJbGliebm
+	 lY/xOx1G3gt26cfGMKAwmtFxGWjoe7RrQfSX4cRwoiexqHVZR9XSPiKYtqDWzWWV3u
+	 Tx/HN9LdZfNZA==
+Message-ID: <sashiko-outbox-254578@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v6 1/3] xfrm: unclone the header before the
- offload path sets SKB_GSO_ESP
+Subject: Re: [PATCH v7 05/20] digest_cache: Create digest caches
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Julius Bairaktaris" <julius@bairaktaris.de>
-Cc: linux-rdma@vger.kernel.org, bpf@vger.kernel.org
-In-Reply-To: <20261206165742.2696132-2-julius@bairaktaris.de>
-References: <20261206165742.2696132-1-julius@bairaktaris.de>
- <20261206165742.2696132-2-julius@bairaktaris.de>
+To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
+Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
+ Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207145329.405000-3-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-3-roberto.sassu@huaweicloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:15:28 +0000
+Date: Mon, 07 Dec 2026 17:18:01 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,69 +62,78 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] xfrm: premature skb_header_unclone() before xfrm_output_gso()
-  fallback
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] digest_cache: path lookups use current_cred() instead of
+  digest_cache_cred
+- [Medium] digest_cache: global rwsem and false sharing in
+  digest_cache_new()
 --
 
-commit bbc3815ae59ce422611dee6744bbcd78f1aad6d7
-Author: Julius Bairaktaris <julius@bairaktaris.de>
+commit 95757e6b265b0b4d9321c4bd75dd2bc111d433ad
+Author: Roberto Sassu <roberto.sassu@huawei.com>
 
-xfrm: unclone the header before the offload path sets SKB_GSO_ESP
+digest_cache: Create digest caches
 
-This commit calls skb_header_unclone() on GSO packets in the ESP offload
-branch of xfrm_output() before SKB_GSO_ESP is ORed into
-skb_shinfo(skb)->gso_type.
+This commit introduces digest_cache_new(), digest_cache_create(),
+digest_cache_get(), and digest_cache_get_from_serial() to locate, create,
+and index digest caches from the configured default path and optional
+trusted.digest_cache.list xattr.
 
-> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-> index 60ffe9549c094..f4419ff8dda03 100644
-> --- a/net/xfrm/xfrm_output.c
-> +++ b/net/xfrm/xfrm_output.c
-> @@ -796,6 +796,13 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
->  	if (xfrm_dev_offload_ok(skb, x)) {
->  		struct sec_path *sp;
-> =20
-> +		/* SKB_GSO_ESP goes into the shared info */
-> +		if (skb_is_gso(skb)) {
-> +			err =3D skb_header_unclone(skb, GFP_ATOMIC);
-> +			if (err)
-> +				goto error;
-> +		}
+> diff --git a/fs/digest_cache/new.c b/fs/digest_cache/new.c
+> new file mode 100644
+> index 0000000000000..ca71ab948a156
+> --- /dev/null
+> +++ b/fs/digest_cache/new.c
+> @@ -0,0 +1,104 @@
+[ ... ]
+> +struct digest_cache *digest_cache_new(struct file *file_user)
+> +{
+[ ... ]
+> +	/* All the changes must be done under down_write() for consistency. */
+> +	down_read(&digest_cache_change_sem);
+> +	def_path_str =3D kstrdup(digest_cache_def_path_str, GFP_KERNEL);
+> +	seq_num =3D atomic64_read(&digest_cache_seq_num);
+> +	up_read(&digest_cache_change_sem);
+
+[Severity: Medium]
+Can taking the global digest_cache_change_sem across kstrdup() here
+become a scalability bottleneck?
+
+Every cold-inode lookup or miss calls digest_cache_new(), doing two global
+atomic operations on digest_cache_change_sem and holding the read lock
+across a sleeping GFP_KERNEL allocation.  Under memory pressure, direct
+reclaim in kstrdup() stalls down_write() and blocks new readers.
+
+In fs/digest_cache/main.c, digest_cache_change_sem also sits in .bss
+alongside digest_cache_serials and digest_cache_seq_num without cacheline
+isolation.  Dirtying the rwsem in digest_cache_new() therefore bounces the
+cacheline used by lockless lookups in digest_cache_get_from_serial().
+
+Publishing the path string and sequence number together in an
+RCU-protected immutable struct would avoid both the global rwsem and the
+allocation under lock.
+
 > +
->  		sp =3D secpath_set(skb);
->  		if (!sp) {
->  			XFRM_INC_STATS(net, LINUX_MIB_XFRMOUTERROR);
+> +	if (!def_path_str)
+> +		return NULL;
+> +
+> +	scoped_with_init_fs()
+> +		ret =3D kern_path(def_path_str, 0, &default_path);
 
-[Severity: Low]
-Does calling skb_header_unclone() here unnecessarily expand the head of
-encapsulated GSO packets that fall back to xfrm_output_gso()?
+[Severity: Medium]
+Should kern_path() here and lookup_one_positive_unlocked() in
+digest_cache_get_path() run under scoped_with_creds(digest_cache_cred)
+instead of current_cred()?
 
-Further down in xfrm_output(), encapsulated tunnel-mode GSO packets
-return early without modifying gso_type:
+Both helpers call inode_permission() with MAY_EXEC, checking DAC and LSM
+permissions against the calling task's credentials.  On a root-owned 0700
+directory, or under an enforcing LSM policy where confined domains lack
+search access, lookup fails with -EACCES before reusing an existing cache.
 
-net/xfrm/xfrm_output.c:xfrm_output() {
-	...
-	if (skb_is_gso(skb)) {
-		if (skb->inner_protocol && x->props.mode =3D=3D XFRM_MODE_TUNNEL)
-			return xfrm_output_gso(net, sk, skb);
-
-		skb_shinfo(skb)->gso_type |=3D SKB_GSO_ESP;
-		goto out;
-	}
-	...
-}
-
-When a header-cloned encapsulated GSO packet hits a tunnel-mode offload
-SA, xfrm_output_gso() segments it and immediately frees the skb via
-kfree_skb(), wasting the pskb_expand_head() allocation and adding an
-extra -ENOMEM drop path.
-
-Moving skb_header_unclone() into the existing skb_is_gso(skb) block
-right after the xfrm_output_gso() return would avoid both the wasted
-allocation and the duplicate skb_is_gso() check, as the error label's
-kfree_skb() already cleans up sec_path and the xfrm_state reference.
+Wrapping these lookups with scoped_with_creds(digest_cache_cred) would
+align path resolution with digest_cache_cred-based file opens.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206165742.2696=
-132-1-julius@bairaktaris.de?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
+39-1-roberto.sassu@huaweicloud.com?part=3D5
