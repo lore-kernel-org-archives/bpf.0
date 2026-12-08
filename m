@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796696117;
-	b=rWXs1ryLmfjMDqpxhnbVX5CE2JO7zYBYMnI/v2MdQ1cyS7tKdOyrNgIGGWzNukLHvtWF
-	 1hZPms+sgrtrmvPl+cvSe/5G+88dUGEVkBWP77pJ8kKcj2OWmSA5/iw6TuzDe4x66O9/t
-	 3DanlQOK7Ctq64G81CMOaHYbvsOBQD0eAqX0qo3Fr/0jUFAkVwGYStYuBtShjg14ghdhK
-	 WtZlR/c9z3ko79g4tIqnJi7MIIccFR3J4NenIqq/Q74hmW9yf5WsNcQI74S6RPEtEWLfY
-	 Cv7w01p6z7kzHpRl5YGnPa6QSSlH8G9/226bsw+noDOmOaZhEz2uZYvU7fU14Pkg6Sg==
+	t=1796696426;
+	b=PvoaL5qzD0yzz7dtjs9UGtJdUNIciGXFALCqF2qHgOjQB5bYjsZRQ/jZSZmwL+DpA62n
+	 DClauoL3ZPiNvW/Kb7na+JMGBVRngWWAmqRwUWNW099rcoW0awNdUA4rY7Wvw3neWPT6j
+	 zFkf/DvKf5Wte9XOULJdhoWJ21uXMcw4s7JhhXNHaPvl2hrShGYSRdSyzFHeMh0bUC1I4
+	 m+4EPngvu104GiEKXGBQ6kaAeLXydyddDpJqiJtolRWr/GYu1sRs9Uv5Dps9LpotkoUKP
+	 3Qz8iDe/W3GZwbQ/d2giBFB5waUYzzLY21ScbGUWH+4iYFbU5BNvhRYGFwqEQYHR5cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696117;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=ryPLQ5jxX0RxUos93GhtPoNwsDuKTzT2/2o9tjbmQ/c=;
-	b=btaJ6Cvv9YTlEv2sTsHJnGu2rhDxvShDInvSV2P3YrMqAx6M65r25we8FyZjfZBT7jVq
-	 lCcRtIdc4Tvbo592zNnWeZBHVMlMcMpJDpqqgRBUbKWembhXUjxkTZUtWa2VoCY82wtmx
-	 aEEAWv8OptbYx8WnO2xVQM/s9crEtE570w2sJcB7NpeuNPfu5aIyDIJcLqaZogXeGisb6
-	 Xao48pocjJN2CuwJxeVTAu5TCv6QNsIeXNWXOL3uF/VwBZojCnlkUhUn9xUpFeqKkdhfr
-	 rBRT9JOcP49qawGUx6zmfjJt1U65rJU+dvshiVS7RdGo365EydbYZCOdVCZ5gqwR+HQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696426;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ludLdOa6Q7fRDDTujzsCAHHwE01rB1SOyvjkn7JGGyc=;
+	b=N3bE+pYQwsMecrXNTz/t8xmk/r1FkluquMU6UzVH7tvZh4AaM4JqeKtCYYLSn9wXaxng
+	 gJHwvREyrLhM3W8a5lpZZLFvp137Pk7NsBj0dZQbhraHr40xYzWzlB+afWNA+d7lFd0t1
+	 Y2HvbrkfgdHiuPykwlA8CVKMAdhtoHX5ZXBQiVNtlSoVhfV42o3KCNrJn6dZ2lfJcnrrZ
+	 ZKrFyKTTsLaRvEqmVZygg2fLDLYTYGUgRK9bt5K9/OEKQ9I/JvbyEOH0mLPVTaoG07v5q
+	 nwYcOvKwU2dn8uAHgXIWUo5jUHpcVKEvaqMYDIUz9q8uSgxVgJXZd32hBVAECoJMALw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=jqH04QTZ;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ+Bht1h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE09606A31D;
-	Tue,  8 Dec 2026 02:15:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CE09606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77AC0606A31D;
+	Tue,  8 Dec 2026 02:20:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=jqH04QTZ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=ryPLQ5jxX0RxUos93GhtPoNwsDuKTzT2/2o9tjbmQ/c=; b=jqH04Q
-	TZdlQRl4x02MO4llUfHozhoqlTr8hTmOwWEI7jag8wOdK3k9M/d3S+k2nYoeXtqx/X49ZAVMWiwsk
-	nFcCW4ohjkrMHnrJrunJaNqIfIIVX/eE52wlNfjeA/33VqU5KFB8k3/5v14aiXkVaHx0v2TX+WBfp
-	99PsgfD1P6i6kxTF4KRC7xuu3s/oKJ8Wd1U9cEZlTstbiqKlM6/1FycA5PGRsVHYgwXMYIHQ8cZBg
-	peOPYc6mGhWayDJjhBjV1OZzk1rLz+38iOQ+sC6CZnZeXUy7cW6sK3Cqi0Szi39PB0UOSzIRZhq+B
-	eNEQ84nukOki0TuksIASAwTbAewg==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xakj8-00000003FL2-2AHE;
-	Tue, 08 Dec 2026 02:14:46 +0000
-Message-ID: <f0cc18ff64a00c5fd305cefcde463811d9f82555.camel@surriel.com>
-Subject: Re: [PATCH v3 1/7] bpf: don't let the task iterator reach freed
- tasks
-From: Rik van Riel <riel@surriel.com>
-To: Chris Mason <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com, 
-	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
- bpf@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Cc: Felix Kuehling <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org, 
-	akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
- kees@kernel.org, 	tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
- memxor@gmail.com, 	yonghong.song@linux.dev, martin.lau@linux.dev,
- song@kernel.org, jolsa@kernel.org, 	emil@etsalapatis.com,
- ihor.solodrai@linux.dev, jason.wessel@windriver.com, 	danielt@kernel.org,
- dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net, 
-	sched-ext@lists.linux.dev, linux-mm@kvack.org
-Date: Mon, 07 Dec 2026 21:14:43 -0500
-In-Reply-To: <20261207195925.14861-2-mason@kernel.org>
-References: <20261207195925.14861-1-mason@kernel.org>
-	 <20261207195925.14861-2-mason@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ+Bht1h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEE5E1F0092B;
+	Tue,  8 Dec 2026 02:20:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796696426;
+	bh=ludLdOa6Q7fRDDTujzsCAHHwE01rB1SOyvjkn7JGGyc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WJ+Bht1hYDRPkU1rGDZHP60w+TVPWBRP7MIjPU5Gre0wb10dX1pgFFauKjBuKKLQy
+	 xw2kH4Ez8PH7tqhrForamzllkZlu5jx6mXYfsguXLuRx+D7lbbzcABKRbHVSdJ0hdi
+	 GbWUPmRz6+gbp3TN3u3vlug3gbeTwtUzad1CZ+h+GaIVHLluJvYiIeqC+jZ7/uuMul
+	 bZX+Sb+MxvG+jAHeiTG5wMhv3OEq4pWiR+K1Hf+stEqPB5kzSgKe6mUQZoGuqnlTAi
+	 LdLOVZej0CIHnMwwg2xuPOD5EqeGzOiYtvrzX2lTeSq5GOkIfVa35mysHF8XcKSu/C
+	 dFwFU1X71iprA==
+Message-ID: <sashiko-outbox-255603@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next 12/12] net: bpf_nic: mlx5: Add steering, RSS
+ and the port
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261207205900.4033348-13-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <20261207205900.4033348-13-alexei.starovoitov@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,28 +61,150 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Tue, 08 Dec 2026 02:20:25 +0000
 
-On Mon, 2026-12-07 at 16:46 -0500, Chris Mason wrote:
-> BPF's open-coded task iterator causes a use-after-free if it starts
-> at a
-> task that has been reaped.
->=20
-> bpf_iter_task_next() follows that task's thread_node. But nobody
-> updates
-> it once the task is off the thread list, so the next thread may have
-> been freed. The same goes for a new task that isn't on the list yet:
-> its
-> thread_node is a copy of the forking thread's.
->=20
-> The fix used here is to return only the threads that the process
-> still
-> has, or only the task itself if it is still being forked.
->=20
-> Fixes: c68a78ffe2cb ("bpf: Introduce task open coded iterator
-> kfuncs")
-> Signed-off-by: Chris Mason <mason@kernel.org>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] net: bpf_nic: mlx5: mlx5_disable_local_lb() requires both UC
+  and MC caps
+- [Medium] net: bpf_nic: mlx5: adding table_id to mlx5_obj splits
+  mlx5_sq TX cacheline
+- [Low] net: bpf_nic: mlx5: mlx5_query_speed() misses data_rate_oper
+  fallback
+--
 
-Reviewed-by: Rik van Riel <riel@surriel.com>
+commit dddbca1234ecfe7fedc259f179617af049078e53
+Author: Alexei Starovoitov <ast@kernel.org>
+
+net: bpf_nic: mlx5: Add steering, RSS and the port
+
+This commit completes the mlx5 BPF NIC driver by adding RSS, L2 and TTC flow
+steering, MTU and link/speed configuration, async event handling, and a
+selftest loader entry.
+
+> diff --git a/drivers/net/bpf_nic/progs/mlx5.bpf.c b/drivers/net/bpf_nic/p=
+rogs/mlx5.bpf.c
+> index 704adb6085386..069bd55b15b3d 100644
+> --- a/drivers/net/bpf_nic/progs/mlx5.bpf.c
+> +++ b/drivers/net/bpf_nic/progs/mlx5.bpf.c
+
+[ ... ]
+
+> @@ -1658,6 +1697,648 @@ static void mlx5_update_missed(struct bpf_nic *ni=
+c)
+
+[ ... ]
+
+> +/* Do not receive the frames that this function sends */
+> +static int mlx5_disable_local_lb(struct bpf_nic *nic)
+> +{
+> +	void __arena *in, *ctx;
+> +
+> +	if (!MLX5_CAP_GEN(mdev, disable_local_lb_mc) ||
+> +	    !MLX5_CAP_GEN(mdev, disable_local_lb_uc))
+> +		return 0;
+> +
+> +	in =3D mlx5_modify_vport_init();
+> +	MLX5_SET(modify_nic_vport_context_in, in,
+> +		 field_select.disable_mc_local_lb, 1);
+> +	MLX5_SET(modify_nic_vport_context_in, in,
+> +		 field_select.disable_uc_local_lb, 1);
+> +	ctx =3D MLX5_ADDR_OF(modify_nic_vport_context_in, in, nic_vport_context=
+);
+> +	MLX5_SET(nic_vport_context, ctx, disable_mc_local_lb, 1);
+> +	MLX5_SET(nic_vport_context, ctx, disable_uc_local_lb, 1);
+> +	return mlx5_cmd_exec(nic);
+> +}
+
+[Severity: Medium]
+Does mlx5_disable_local_lb() skip disabling local loopback when firmware
+advertises only one of disable_local_lb_mc or disable_local_lb_uc?
+
+Those two capabilities are independent (see mlx5_nic_vport_update_local_lb()
+in drivers/net/ethernet/mellanox/mlx5/core/vport.c).  With || here, a device
+that only supports disabling unicast local loopback returns early and leaves
+it enabled, allowing the function to receive frames it transmitted itself.
+
+Returning early only when both capabilities are absent and gating each
+field_select bit on its own capability would handle partial support.
+
+[ ... ]
+
+> +static u32 mlx5_query_speed(struct bpf_nic *nic)
+> +{
+> +	void __arena *reg;
+> +	u32 modes;
+> +
+> +	reg =3D mlx5_reg_init(MLX5_REG_PTYS, MLX5_ST_SZ_BYTES(ptys_reg), false);
+> +	MLX5_SET(ptys_reg, reg, local_port, 1);
+> +	MLX5_SET(ptys_reg, reg, proto_mask, MLX5_PTYS_EN);
+> +	if (mlx5_reg_exec(nic))
+> +		return 0;
+> +
+> +	modes =3D MLX5_GET(ptys_reg, mlx5_reg_out(), ext_eth_proto_oper);
+> +	if (!modes)
+> +		return 100 * MLX5_GET(ptys_reg, mlx5_reg_out(), data_rate_oper);
+> +
+> +	for (u32 i =3D 0; i < ARRAY_SIZE(mlx5_link_speeds); i++) {
+> +		if (modes & BIT(i))
+> +			return mlx5_link_speeds[i];
+> +	}
+> +	return 0;
+> +}
+
+[Severity: Low]
+Can mlx5_query_speed() miss the data_rate_oper fallback when
+ext_eth_proto_oper reports an unmapped link mode?
+
+mlx5_link_speeds[] has zero-valued holes (bits 2, 18, 21, and 22) and does
+not cover bits 24 through 31, so a matching bit returns 0 instead of falling
+back to 100 * data_rate_oper, leaving bpf_nic_set_link() with speed 0.
+
+Checking mlx5_link_speeds[i] !=3D 0 in the loop and falling back to
+100 * data_rate_oper after the loop would cover both zero and unmapped mode=
+s.
+
+[ ... ]
+
+> diff --git a/drivers/net/bpf_nic/progs/mlx5.h b/drivers/net/bpf_nic/progs=
+/mlx5.h
+> index 92d8f3291b4d7..54840c648a707 100644
+> --- a/drivers/net/bpf_nic/progs/mlx5.h
+> +++ b/drivers/net/bpf_nic/progs/mlx5.h
+
+[ ... ]
+
+> @@ -327,12 +334,86 @@ struct mlx5_db {
+
+[ ... ]
+
+>  /* Something that a command has created in the card */
+>  struct mlx5_obj {
+>  	struct mlx5_obj __arena *prev;
+>  	u32 id;
+> +	u32 table_id;		/* of a flow group */
+>  	u16 destroy_opcode;
+>  	bool exists;
+>  };
+
+[Severity: Medium]
+Does adding table_id to struct mlx5_obj split the hot TX cacheline of
+struct mlx5_sq?
+
+struct mlx5_obj grows from 16 to 24 bytes, which pushes sq->pc and
+sq->frames_sent past byte 64 onto cacheline 1 alongside frames_at[0..13].
+Every mlx5_xmit() then dirties two cachelines instead of one and false-shar=
+es
+cacheline 1 with NAPI reads of c->sq.frames_at[index] in mlx5_poll_tx_cq().
+
+Because struct mlx5_obj is also embedded in eq, rx_cq, tx_cq, and rq, the
+poll-side eq + rx_cq + tx_cq layout in struct mlx5_channel expands from two
+cachelines to three.
+
+Only the six flow groups in mdev->groups[] use table_id in
+mlx5_destroy_obj(); deriving it from the group index or storing it outside
+struct mlx5_obj would keep struct mlx5_obj at 16 bytes.
 
 --=20
-All Rights Reversed.
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207205900.4033=
+348-1-alexei.starovoitov@gmail.com?part=3D12
