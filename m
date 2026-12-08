@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.145.95.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753103;
-	b=YyHTr0F/UUSPZLun2Pzv6DIEK38H70gmPUGenOS0pHc06iStXxjt3OsSwLKgAHnRk1X/
-	 j54Xxjqvg4d+dV+IxfaGKDscf0ypx39Ku2DAJjf8g/Rm19CU4Q8oRSOyHIZnWAQ17c7RD
-	 3FFEzEpufPfafPY9eKrb+oxfhwvsjyJLU5D9965PuT8qz64iG81M65gfYDg9ZDhFjrDLm
-	 Q1d0LyDSTPnfcQ4BI9UWNJ55kfK0iHxH/9cRRWhLbJ2bgY3Afj/y9muMdYdaMRONQnvm8
-	 5eBYJVVLn8/yDIW4X2iGQcis/iji4x1qun1zeqSvWo65MmPhC/lSUBQkTPVBtUmCW8w==
+	t=1796753104;
+	b=wMEGtf8XV2DJY1N42FRnwKGl+42FjPJNLauCabRGlingz/elyQkifkIRWbzYUtULumQY
+	 MCkY6koPxOOICzs5xNpSeSjLf1vYamqSJL+z1gRtidEbvjnxRZAnnmhMATMHZBMqVjXJT
+	 WK7vSAmiUeaei7HV25rWDmtu7T1vtULa4SB4rGsJef5QVInFm3Or4g71V937VUBlYrQFD
+	 OhhTRdQbTazPqzr1XhOnWLmQfofjMp6glTecoG/Owm6KF1OKtn9WJ05/FSZCIgRVPJ4Wx
+	 F7/Vp9jcvAogx9DfrX+MV1amefCeQI3TP7Z4VeGtr5zXryhc2NBwGq7i6E6F/mTUT9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753104;
 	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc;
-	bh=pwbdSTqQcG3xPhrk3YGWgjCKudJkKU4RFgx4rhYncBs=;
-	b=w0q4oSNp4tgzfwH73YScuoPUd5VTtueP+baST1/DKooYtXu6/Kq+bpI9Q0fm944cBaUR
-	 GEFj76vSulAX/GV804WMjaNNmtVNjvZ41uwQGYc3NnrRrO5NQXpllMeUCvEXqSCDrpLu/
-	 uTr6zrIFvuFiWTtHSs/kY/5F4hoDsBzTFuREh+QxKSlCBPRWc5emRnZc7GaHMIVarHUAU
-	 MRWqBqbKo0PSdP3mWxYfkiK5jyzXcxSikPQ+APKTF45Rl1fB+71zxEhkTonqxN9uJZLPu
-	 DbfdpQ/GaYTSI+4OppZwUjss/zdwt45+O7ATNx0m+t+jq+dtrYE0UzHSOx4vVEJTjVQ==
+	bh=uz82eWfEOPBBK4upwgy0A4Uz2+Wrb8e2dCBH3YeSfTs=;
+	b=bRS3iz2t4pDy5b7icLWkgnQoFcYlCDOnFZX6RwcGZhey9zS8r9ChpNrM3+5/qOga5v9V
+	 d7h99cBWO/9pvvh0Yw5SoBFycY20+u95d8JsddVtTP1PD+Bdl/GVo5/KvqJOGG5NgyhzG
+	 +8XKW/OguPgXoKQXrzgUagd/vb9sma5xb466gThR834hK4znvTEYiZUKrNwBHe/lp4w/z
+	 /pCQpgha0puo6+QUfPz0KvQvG3dWvYyMIvM6ZyhNYtDmcL8tA0MYl+CRUWECWMaAOTTYt
+	 h7/OcimbkmI0H/eQEmWW1Fpe3IttBrVRZTVC/PyqwettXXor13HXiqGW0GTiOVT2t0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=toke.dk;
 	spf=pass smtp.mailfrom=toke.dk;
-	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=Tj1Ohhft;
+	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=CtF6KIOg;
 	arc=none smtp.remote-ip=45.145.95.4
 Received: from mail.toke.dk (mail.toke.dk [45.145.95.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3121A606A333
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 18:05:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3121A606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFA5606A333
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 18:05:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FFA5606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=toke.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toke.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=Tj1Ohhft
+	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=CtF6KIOg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
-	t=1796753100; bh=Fko/+YLpc9mjCevZ1YhKdwl7g0fH5h8YLX8kumRWvLs=;
+	t=1796753100; bh=T+jkK+2H0zPpDBXIK7yiIeYAZGYDDxBIBYvZzAjDl48=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Tj1OhhftSaMnpZNmOdr+rckJmwMcDX+WblF2ZPG/WOmKuqYnmdLJc7Y5lJ8gzXRbr
-	 IPiO8Aa5OvYpaHGOw+xsmsslet/7z8i7lvEd+vP6/WI0ceM8ykD8mYHLRulVYbROgr
-	 Dc26+Wgl0ViL5qwioH9jqvSMDo6j8xrdiFzeoMRv6/hxT13Q5Xpok0WeEaoQpVF1FO
-	 VPUcdDi9V3q+m5Et/kUpcriATjxPpo1fvxsNzqpT4hMb3LTa4kxvH7U9557sc3+7Ju
-	 xd38EMMaWxBbfXHPTK4d0gxb7FZLLyQ+wudV/rzBPpVxmOJMEezjC5Aog9+LRdzzcb
-	 qOXxIe3qMMv5w==
+	b=CtF6KIOge4D651D5o33c9B72WrXd6Z26PoB3FiLtASh1ICKhU0Dz6ui3kb1M7VCm+
+	 nOpwJvYCID0uqoRTl2vcMyZ7MZESN2nretyAbrjDl8vVUeW9z45vf/OI0LnMM0ykin
+	 +3AgkoqrnwYW4NnP6P33urKwK3QxIT3zXq79QxFLY3qzFgn0NzmqQSfNe+oXeiWyNQ
+	 h53KYVRFAP4kZXdp6CCdh/nx8zTz9sDftgJ6YwI9HhJJeO1q5IHU3xIDCV3XVswIeF
+	 JEsDx9uzEWCE0HzVPi8FUSumN+j1UK6/bAb0Xj+KKZnpzDu39ggZzkak4CGkdcA7lX
+	 XldXU+RwtM66w==
 From: =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-Date: Tue, 08 Dec 2026 19:04:59 +0100
-Subject: [PATCH bpf-next v7 4/6] libbpf: Pass in token_fd when iterating
- kernel BTF objects
+Date: Tue, 08 Dec 2026 19:05:00 +0100
+Subject: [PATCH bpf-next v7 5/6] selftests/bpf: Explicitly disable token in
+ token/obj_priv_freplace_prog_fail test
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -57,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261208-bpf-relax-get-next-id-v7-4-92919eb64f08@toke.dk>
+Message-Id: <20261208-bpf-relax-get-next-id-v7-5-92919eb64f08@toke.dk>
 References: <20261208-bpf-relax-get-next-id-v7-0-92919eb64f08@toke.dk>
 In-Reply-To: <20261208-bpf-relax-get-next-id-v7-0-92919eb64f08@toke.dk>
 To: Alexei Starovoitov <ast@kernel.org>, 
@@ -72,71 +72,77 @@ To: Alexei Starovoitov <ast@kernel.org>,
 Cc: bpf@vger.kernel.org, 
  =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
 
-When loading module BTF, libbpf will iterate through the available BTF
-IDs in the kernel and try to load them. This fails inside a user
-namespace because of missing permissions. The kernel now supports
-passing in a bpf_token to BPF_BTF_GET_NEXT_ID, so amend the iteration to
-pass in a token if it exists.
+Now that we changed the behaviour of libbpf to automatically load the
+token fd when setting an attach target, we can no longer rely on the
+absence of bpf_object__prepare() preventing the token from being
+present. Instead, explicitly disable the token by setting token_path to
+and empty string in the token/obj_priv_freplace_prog_fail test.
 
-Passing in the token doesn't work on older kernels, but if we have a
-valid token fd we know we are running inside a user namespace, in which
-case access without the token will also be denied. So if we have a
-token, and we get an EINVAL back when trying to iterate, we just abort
-with a success return code, like we do on an EPERM return.
+Drop the now redundant bpf_object__prepare() call in the succeeding
+test, and update the test comment accordingly.
 
 Signed-off-by: Toke Høiland-Jørgensen <toke@toke.dk>
 ---
- tools/lib/bpf/libbpf.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ tools/testing/selftests/bpf/prog_tests/token.c | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-index 761f57151c50..11768129e5db 100644
---- a/tools/lib/bpf/libbpf.c
-+++ b/tools/lib/bpf/libbpf.c
-@@ -6092,6 +6092,9 @@ static bool is_btf_mod_allowed(const struct bpf_object *obj, const char *name)
+diff --git a/tools/testing/selftests/bpf/prog_tests/token.c b/tools/testing/selftests/bpf/prog_tests/token.c
+index f2f5d36ae00a..6499db1704bb 100644
+--- a/tools/testing/selftests/bpf/prog_tests/token.c
++++ b/tools/testing/selftests/bpf/prog_tests/token.c
+@@ -797,7 +797,7 @@ static int userns_obj_priv_prog(int mnt_fd, struct token_lsm *lsm_skel)
+ }
  
- static int load_module_btfs(struct bpf_object *obj)
+ static int userns_obj_priv_freplace_setup(int mnt_fd, struct priv_freplace_prog **fr_skel,
+-					  struct priv_prog **skel, int *tgt_fd)
++					  struct priv_prog **skel, int *tgt_fd, bool fr_token)
  {
-+	LIBBPF_OPTS(bpf_get_fd_by_id_opts, opts,
-+		    .open_flags = obj->token_fd ? BPF_F_TOKEN_FD : 0,
-+		    .token_fd = obj->token_fd);
- 	struct bpf_btf_info info;
- 	struct module_btf *mod_btf;
- 	struct btf *btf;
-@@ -6116,23 +6119,31 @@ static int load_module_btfs(struct bpf_object *obj)
- 		return 0;
+ 	LIBBPF_OPTS(bpf_object_open_opts, opts);
+ 	int err;
+@@ -813,6 +813,8 @@ static int userns_obj_priv_freplace_setup(int mnt_fd, struct priv_freplace_prog
+ 	if (!ASSERT_OK(err, "priv_prog__load"))
+ 		return -EINVAL;
  
- 	while (true) {
--		err = bpf_btf_get_next_id(id, &id);
-+		err = bpf_get_next_id_opts(id, &id, BPF_BTF_GET_NEXT_ID, &opts);
- 		if (err && errno == ENOENT)
- 			return 0;
- 		if (err && errno == EPERM) {
- 			pr_debug("skipping module BTFs loading, missing privileges\n");
- 			return 0;
- 		}
-+		if (err && errno == EINVAL && obj->token_fd) {
-+			pr_debug("skipping module BTFs loading, kernel rejects the token\n");
-+			return 0;
-+		}
- 		if (err) {
- 			err = -errno;
- 			pr_warn("failed to iterate BTF objects: %s\n", errstr(err));
- 			return err;
- 		}
++	if (!fr_token)
++		opts.bpf_token_path = "";
+ 	*fr_skel = priv_freplace_prog__open_opts(&opts);
+ 	if (!ASSERT_OK_PTR(*skel, "priv_freplace_prog__open_opts"))
+ 		return -EINVAL;
+@@ -821,23 +823,17 @@ static int userns_obj_priv_freplace_setup(int mnt_fd, struct priv_freplace_prog
+ 	return 0;
+ }
  
--		fd = bpf_btf_get_fd_by_id(id);
-+		fd = bpf_btf_get_fd_by_id_opts(id, &opts);
- 		if (fd < 0) {
- 			if (errno == ENOENT)
- 				continue; /* expected race: BTF was unloaded */
-+			if (errno == EPERM) {
-+				pr_debug("skipping module BTFs loading, missing privileges\n");
-+				return 0;
-+			}
- 			err = -errno;
- 			pr_warn("failed to get BTF object #%u FD: %s\n", id, errstr(err));
- 			return err;
+-/* Verify that freplace works from user namespace, because bpf token is loaded
+- * in bpf_object__prepare
+- */
++/* Verify that freplace works from user namespace */
+ static int userns_obj_priv_freplace_prog(int mnt_fd, struct token_lsm *lsm_skel)
+ {
+ 	struct priv_freplace_prog *fr_skel = NULL;
+ 	struct priv_prog *skel = NULL;
+ 	int err, tgt_fd;
+ 
+-	err = userns_obj_priv_freplace_setup(mnt_fd, &fr_skel, &skel, &tgt_fd);
++	err = userns_obj_priv_freplace_setup(mnt_fd, &fr_skel, &skel, &tgt_fd, true);
+ 	if (!ASSERT_OK(err, "setup"))
+ 		goto out;
+ 
+-	err = bpf_object__prepare(fr_skel->obj);
+-	if (!ASSERT_OK(err, "freplace__prepare"))
+-		goto out;
+-
+ 	err = bpf_program__set_attach_target(fr_skel->progs.new_xdp_prog2, tgt_fd, "xdp_prog1");
+ 	if (!ASSERT_OK(err, "set_attach_target"))
+ 		goto out;
+@@ -858,7 +854,7 @@ static int userns_obj_priv_freplace_prog_fail(int mnt_fd, struct token_lsm *lsm_
+ 	struct priv_prog *skel = NULL;
+ 	int err, tgt_fd;
+ 
+-	err = userns_obj_priv_freplace_setup(mnt_fd, &fr_skel, &skel, &tgt_fd);
++	err = userns_obj_priv_freplace_setup(mnt_fd, &fr_skel, &skel, &tgt_fd, false);
+ 	if (!ASSERT_OK(err, "setup"))
+ 		goto out;
+ 
 
 -- 
 2.56.1
