@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688831;
-	b=WZkSkqJSOKilMGvLYrd2l7B8ocf9PY1nzw5QsjU6pJvUzgp5gFe5ylqBjZm3vUBEL+y6
-	 l/DQ4fq28722yd3Zn0I1iykrlXQoXhy+UQvIkaEmCoebi+0rGQ92CQmWn9xjQRkRo7xxZ
-	 RCU4kOzecfhTGtdvuSRDLhtEbMMqAOzHY6vnrkeVlqOmeg5JJjFZMt0L0Ash4q984OLQw
-	 +6e1lYMjmCpdfwjXkzl9SxPEOs1QDBdM1lAktlfl2qFqIAq6UP2GpeJeUNrd9ZTqkcwh2
-	 rUn0sQlJPYKFfbbtzIa96B0jtVprAMJTn51hdT/OGucTFpEKFj1OHPSsHRkVlh6647Q==
+	t=1796688944;
+	b=sDD6Y97k1xwGfk0nddwAaIY4jdERwyhnpS/fHgqu7p3n3IMevEwfJWLnUt427ZHQrX+L
+	 9vj8cS+cXFQ63SiAdh6qFnWfslWTV3vbY+iXL+c6EmE+HLUvlz88pQ/dhrqM1PDIAnzYd
+	 QzeeMBZ84y6NEyuMrjrc1dNFP5OlInAisG0mzA4awThoAueT5vOs827yy3FnytcAuDTaW
+	 RxGXG1YYliyNBOz7gNKXsEKJLkMcIFZIp72cZXQOv6RAE1EtGv6P6gLi8iiBfBrnS1jvE
+	 nfGXFOXNYYYOYIhx2g7rEjG9h3CUjMBQ8tPqqrcrLC5fE+8PpGx/75q2d2BMSpWICuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688944;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zqYSIB9GVLVu5IEaMVtp14PxV01kUkPVzwivDYz/Edc=;
-	b=O267uMUNMaCDe24ZFLpS2Fww+p7iDu+RVQual8idqLkdpq6g1WaSAizWHRmiVWjqpxFw
-	 b5w9InkYclQeFAXZeYQjbe918VJtRGgkQdI+C4+xYCOJEjeOTuR3bLdKCdCOHXYXWErQV
-	 ygAqdXydIRuw4O5bSkUP+7rAg6SushKlbzDcznkxvRytjCpP7fr3Dic6P1x50nTh++UZa
-	 EOF14VNaM18t1QYo4h677d2oqehY3MMTmiEka5tEwA4pTNPcIqJRJ5sGjNPuDGKhl42oc
-	 USM8LuLGKXQwnr07QPeAHJ1Yqhe004N2N4czbjU0WgGF6eIZfbCbtrXK3IcQ3XMAPmw==
+	bh=uZ/J6K3yb/FsX3BHqQ7SOTZuvFv9Qg3S1wXkiOytCRw=;
+	b=udGjikb2sZP/dpH6XfvVGAwFfPQBkWuzW4paxDh1aG0H5a5OmhSfTLizsIEyvqayWaex
+	 3mVrBW4ArxSmgqvVVznQ6wepbMSkYwvnEMvi2zTHFL66IYzdq6aSOQ1pXExrQQO++fSx3
+	 TwSUdTioyAJ0FjbcG/7ZPpPqwifDD2zwS6HjGyZL2kaXdC0CBAMD2I26MvO5NvkxO9H1+
+	 GKgAOECldoWLMyfXA9kRDMSuQVpylVg0S3TblXx8U8ik3zgMWnjAlEU/IABylYzsi4aBi
+	 OovOXemYFB8svasPjoZJCcid8nD/VKTSQVGFgeP6yC282HDAisHeOoF/AaPk2D3YQPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wo3yi6l4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdA81uN8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06FE8606A31D;
-	Tue,  8 Dec 2026 00:13:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42132606A31D;
+	Tue,  8 Dec 2026 00:15:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wo3yi6l4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EA4C1F00936;
-	Tue,  8 Dec 2026 00:13:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdA81uN8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9064D1F00936;
+	Tue,  8 Dec 2026 00:15:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796688830;
-	bh=zqYSIB9GVLVu5IEaMVtp14PxV01kUkPVzwivDYz/Edc=;
+	s=k20260515; t=1796688944;
+	bh=uZ/J6K3yb/FsX3BHqQ7SOTZuvFv9Qg3S1wXkiOytCRw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Wo3yi6l4W3jShswkqhBSkMSszjRJwDJWmLKczdWPB7u1Ne1Pgd5RbiaXXSwgqaIyS
-	 0O/aAckO0LTLm86H/2xlZWg/MEgv/Appx52GyJGD9grLFAr7jYYgacURcjWSffzDsU
-	 XNlfFZaXovHp/d7Oy+efC+Ge+PGKBX9hnYvbPdFzFwEVd230f7/CN1p49XT3YIjfuw
-	 U71QbSm+CNAcBFPBTznRQxJYCWzGSD0g2koG9OjVtmZNUlQegzJYy8/1ZSOmQL0Z7I
-	 wZv3wFSNefYImy+qzIlzKU5Uei8G/uTn7dQtFBuKSHxCfV9zn5hXJPcG9S4NYW14yP
-	 B0bNj5mGMZFqw==
-Message-ID: <sashiko-outbox-255442@kernel.org>
+	b=DdA81uN8RjXOK+TkL1Z9U8rIwHPRUWubwamePuUCThNKIGVmWPfB70M+FjA3uzbFU
+	 oTUN58Kv60a0YR8c6EzpHUo63CSigueBELaoHDx7PCjtNvjrLqsjByJFA0IojgU94T
+	 9EfCQYF58lQIACvL+M65GACqJ2Qv5jkmfViBOZiaVQdsteztBdZ3OVlPjK6xYuBpte
+	 eq7hva9pM2kmKW8aUfyjPONuDSelfaVRtdvRfeiEI/6nS+Xk+13bE+/2ntWkTjDQDQ
+	 Dm7lTCNfKcPdT1cZik0dz8FSHCK+luqWgRi5k4eTjdPkbn4/5R3RBfxnqyqLZlYE/R
+	 aAtw8111jZ0Kg==
+Message-ID: <sashiko-outbox-255448@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 08/12] selftests/bpf: Load the NIC drivers
+Subject: Re: [PATCH RFC v2 14/21] exec: drop exec_update_lock after the
+ credentials are committed
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261207205900.4033348-9-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
- <20261207205900.4033348-9-alexei.starovoitov@gmail.com>
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
+ Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
+ Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
+In-Reply-To: <20261207-work-exec-update_lock-v2-14-74de97910ece@kernel.org>
+References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
+ <20261207-work-exec-update_lock-v2-14-74de97910ece@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 00:13:49 +0000
+Date: Tue, 08 Dec 2026 00:15:43 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,76 +64,107 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] selftests/bpf: MAP_FIXED arena mmap in bpf_nic.c breaks ASAN
-  runs
-- [Low] selftests/bpf: test_bpf_nic() creates arenas in parallel test
-  phase
-- [Low] selftests/bpf: test_bpf_nic() skips silently without a skip
-  reason
+- [Medium] exec: early exec_update_lock drop races x86 mm->context.flags
+- [Medium] exec: drop exec_update_lock before setup_new_exec() sets
+  mm->task_size
 --
 
-commit 6c59ee3a726b19a491f212641e392d2178178a66
-Author: Alexei Starovoitov <ast@kernel.org>
+commit 732b9813591598624797c50625b3714220f0d40d
+Author: Christian Brauner <brauner@kernel.org>
 
-selftests/bpf: Load the NIC drivers
+exec: drop exec_update_lock after the credentials are committed
 
-This commit adds BPF selftests that load the igb BPF NIC driver and
-verify that the verifier rejects invalid bpf_nic_ops callbacks.
+This commit moves up_write(&me->signal->exec_update_lock) from
+setup_new_exec() up into begin_new_exec(), right after
+perf_event_exit_task(), and updates related comments.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/bpf_nic.c b/tools/tes=
-ting/selftests/bpf/prog_tests/bpf_nic.c
-> new file mode 100644
-> index 0000000000000..1e6d6414fbebf
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/bpf_nic.c
+> diff --git a/fs/exec.c b/fs/exec.c
+> index 29c81c39bc3eb..e039313cefee9 100644
+> --- a/fs/exec.c
+> +++ b/fs/exec.c
 
 [ ... ]
 
-> +	bpf_map__set_autocreate(map, true);
-> +	ASSERT_ERR(bpf_object__load(obj), "load");
+> @@ -1340,6 +1342,10 @@ int begin_new_exec(struct linux_binprm * bprm)
+>  	 */
+>  	if (task_exec_state_get_dumpable(me) !=3D TASK_DUMPABLE_OWNER)
+>  		perf_event_exit_task(me);
+> +
+> +	/* The mm, exec state and creds are switched. Let readers back in. */
+> +	up_write(&me->signal->exec_update_lock);
+> +
+>  	/*
+>  	 * cred_guard_mutex must be held at least to this point to prevent
+>  	 * ptrace_attach() from altering our determination of the task's
 
 [Severity: Medium]
-Can bpf_object__load() here and in load_driver() break ASAN runs and
-clobber existing mappings at 0x100000000?
+Can dropping exec_update_lock here race with x86 personality setup on
+mm->context.flags?
 
-Both objects inherit the arena map from drivers/net/bpf_nic/progs/driver.h
-with map_extra =3D BIT(32).  With standard libbpf (non-gen_loader),
-bpf_object__create_maps() mmaps it with MAP_FIXED at 0x100000000, inside
-ASAN's ShadowGap on x86_64, and bpf_nic is not in DENYLIST.asan.
+mm_alloc() zeroes the new mm_struct, leaving mm->context.flags at 0.
+On x86-64, load_elf_binary() calls SET_PERSONALITY2() after
+begin_new_exec() returns, where set_personality_64bit() updates
+mm->context.flags using non-atomic __set_bit() without locking.
 
-Since the test never accesses the arena from userspace and the map sets
-BPF_F_NO_USER_CONV, calling bpf_map__set_map_extra(arena, 0) before
-bpf_object__load() avoids MAP_FIXED.
+CPU0 (execve)                    CPU1 (/proc/pid/maps)
+begin_new_exec()
+  exec_mmap() /* flags =3D=3D 0 */
+  up_write(&exec_update_lock)
+                                 proc_maps_open() -> mm_access()
+                                 m_start() -> get_gate_vma(mm)
+                                   test_bit(MM_CONTEXT_HAS_VSYSCALL,
+                                            &mm->context.flags)
+                                     <-- data race, returns NULL
+load_elf_binary()
+  SET_PERSONALITY2()
+    set_personality_64bit()
+      __set_bit(..., &mm->context.flags)
+
+Once exec_update_lock is released, a concurrent /proc/pid/maps reader
+can acquire the new mm via mm_access() and race with
+set_personality_64bit() in get_gate_vma().  The reader can see
+MM_CONTEXT_HAS_VSYSCALL as 0 and transiently omit the [vsyscall] VMA.
 
 [ ... ]
 
-> +void test_bpf_nic(void)
+> @@ -1410,7 +1419,6 @@ void setup_new_exec(struct linux_binprm * bprm)
+>  	 * some architectures like powerpc
+>  	 */
+>  	me->mm->task_size =3D TASK_SIZE;
+> -	up_write(&me->signal->exec_update_lock);
+>  	mutex_unlock(&me->signal->cred_guard_mutex);
 
-[Severity: Low]
-Should this be serial_test_bpf_nic() instead of test_bpf_nic()?
+[Severity: Medium]
+Does moving the unlock out of setup_new_exec() expose mm->task_size as 0
+to concurrent readers?
 
-Both objects create a BPF_MAP_TYPE_ARENA map (~512 MiB of KASAN shadow
-each), so running this in the parallel phase of test_progs -j risks
-tripping the OOM killer on KASAN CI VMs, as fixed for other arena tests
-in commit a14f9ba080c1 ("selftests/bpf: Run arena tests serially").
+mm_alloc() zero-initializes mm->task_size, and nothing sets it until
+setup_new_exec() runs this plain store.  With exec_update_lock already
+dropped in begin_new_exec(), a concurrent /proc/pid/pagemap reader can
+pin the new mm via mm_access() before TASK_SIZE is written.
 
-> +{
-> +	int i;
-> +
-> +	if (!supported()) {
-> +		test__skip();
-> +		return;
-> +	}
+CPU0 (execve)                    CPU1 (/proc/pid/pagemap)
+begin_new_exec()
+  exec_mmap() /* task_size =3D=3D 0 */
+  up_write(&exec_update_lock)
+                                 pagemap_open() -> mm_access()
+                                 pagemap_read()
+                                   end_vaddr =3D mm->task_size;
+                                     <-- data race, sees 0
+setup_new_exec()
+  me->mm->task_size =3D TASK_SIZE;
 
-[Severity: Low]
-Could this print a reason before calling test__skip()?
+pagemap_read() reads mm->task_size without locking, creating a data race
+with setup_new_exec().  When it sees 0, it skips the page walk and
+returns a spurious 0-byte read on a live process.
 
-When supported() returns false, the silent skip does not indicate whether
-the object was built without the required clang cpuv4 features or the
-kernel lacks CONFIG_BPF_NIC.
+On x86, arch_setup_new_exec() also calls mm_reset_untag_mask() unlocked
+after exec_update_lock is dropped, racing with untagged_addr_remote() in
+pagemap_read() (though init_new_context() already set untag_mask to
+-1UL).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207205900.4033=
-348-1-alexei.starovoitov@gmail.com?part=3D8
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
+update_lock-v2-0-74de97910ece@kernel.org?part=3D14
