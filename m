@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742857;
-	b=h+GrwHxpMk4BPEhJ1SDDWfkAmQ/v1d/qqZ2Q/xmoTCTMf0Qpv3+H5aMcepZhgWFmiS1A
-	 bh1YZmfz8wHlOQQo/dMHjtSLpUlrE0jXqRNH3iglAGPoP0xV0EPdmx2qei+ukdWV4uhgR
-	 4nNZB+nvLUT0y68DMbU8JwZlxuEl5+Q4C3nhcP8bMEe1LQgR8uHcACFDWHhGvRBGQLUKp
-	 7SQu+5UAR+GmcHz6LpBBoZoQkISucljmSwqqc4fuu9uK8MfaENPYKzvJCkDNnSwU2EAmv
-	 zxYTyYOKwCwBADHlia8FbroHumDtTqHunIm1E3WGk2cUyHtBak/yJqM83a4mE3Y/vyQ==
+	t=1796743062;
+	b=rEptmcxi+V5F22q0nuqd3aXG3ESF4wD9TDbyBZuF/p/IknjmJ8zKHbBW7trokdUjxVnm
+	 nNBi3pHT02p5zd28AeEosojxwBBSHyTgqop/eczwons2KzWOcg9cZ91x1i/nUMP8YQ5WY
+	 HsMG2//m8cAxKX/boUai2RqqeD1kvk+nNrlbBCu7gTCP4esCMjB1EgRI7QyCRd+1NemkI
+	 FkfUqQcxVpMwJ0IVLwKnfSIi2LMbkqq6CSdKaXel3/26rlKK0b58+obUTYrzg+234GjX3
+	 VIs5zr+hwfZ/2zlJgYRnxi+XklEMpvUqhO0eFaTRfH99fKBOeuTgz0rw3TjDHrb7XJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743062;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=yT5AcKbZO96MV/UVi/F5JVdTMaymv/VgWVPBSvxld/c=;
-	b=LwPtT/vs40eO4hNmefdMA4ZMTYvZpA/ICdbboyYTqFhsps+ptGV9G/Cz5VKBd+QK6R8x
-	 ULcD1XF5KbL7gITG8p0Y07rehBh/UdLQLJaKtWl+L0TBhUsWpLJdAVqJPBE/cx4YF9be4
-	 vkC7M2GL5I+HQhH2aN1k7SY+kOsdG9BCsnBsM2CrIY3Guq71GEKPSm3+PXIY8FEyIPzPH
-	 kjvTdjhWNf6eNcoas2gMVjfIX8NodgetxHXAHld3KppXhJYRsgTL+y6r5NpOM2xqsE92W
-	 ECvi1pQJsZ2B/PpvM5829G/nDnHQnT+aaikced/BMv57BLYbk6FrtnzmaM9V4r5gxjw==
+	bh=FUErg1rvzxZA3PY7+rG5uzRzjNb66ORA/uw1gQbidTM=;
+	b=49CjBipn2NmMZwdLbIhkQNOz8H8O9yCGxZP3y/B0Jj4NIea/exM0fPJtUo9p+WWZo1hf
+	 4sMc+Z8bJ7Bz1+Ft0ml7J8NHBfhy87DuiCDbupqg5EonRIDOIJze9WsACv6NkPTPt2zEG
+	 1kLB1Ut5CI5bXMDt160fVqay50XKFQzs4BrofuQxhvJfTTUI5IUVfxgStEhLvdrZAXV3b
+	 elEk+8pPbo7kdPLKm0C1SAxnYNqeDOEjnWBlwZB/6mdGtHHWGBnFFhJCeokaj8BjcLVq6
+	 IB744MwhskKvmwYUoclCydmS30ZRpQpm5K3Wu0vbuiKmqtHnxmawdGkNL2gPThxMaRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avJKELbe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EoVfDopm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA06606A336;
-	Tue,  8 Dec 2026 15:14:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02238606A330;
+	Tue,  8 Dec 2026 15:17:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avJKELbe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 290B71F0092B;
-	Tue,  8 Dec 2026 15:14:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EoVfDopm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD5031F00936;
+	Tue,  8 Dec 2026 15:17:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742857;
-	bh=yT5AcKbZO96MV/UVi/F5JVdTMaymv/VgWVPBSvxld/c=;
+	s=k20260515; t=1796743061;
+	bh=FUErg1rvzxZA3PY7+rG5uzRzjNb66ORA/uw1gQbidTM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=avJKELbeL0JSGuibouGEO90RhB3kvxnoIJS2ui6q5lZrJ/ZpkmpcxurI9RTO1DMbC
-	 ErKpWi2QGoVC4QeBtJ/w5wmeCk8nYw9Gt5yYc/FHYFZrCnH3tM957wB0Ussw8GA+g2
-	 sTIZHNve7o/oow4CYx7GzMa8w+wemj9kGEnbOrhy8CoisPvCeIrmsrOUU0AVMQ7sk/
-	 hkWr91/ScaITivjlN4BdJSCM7JOZF97qQkYA0A1myiaX/Q2gZrp1vKwGIYAT+cWyxt
-	 rggHHP1ZMf417BlbmVOX4sAOUqjClI4dbJ9WfOsaloiEZ4PpSG0Lsh5jzAsEx8g9Ib
-	 P4zIMYdEX+sLw==
-Message-ID: <sashiko-outbox-256858@kernel.org>
+	b=EoVfDopmdfSvSgnLdSxKyYkXH3IX/XizbCaFSqvAgHi7SwEQz6CaWQKAQhbf13stI
+	 6qcU6YbQBnP4Dka+Qo8pbyoZNvgOGBnmxvE33OtVRm5KxWeqgkIYUa3NGiIg6JW/yE
+	 9GN0Nct33/w2xC2ah/lBupk7K0pGIH44G8x4bDF7JUAdcwBaP7OZ+4zuK7UP9hHxTK
+	 8iz125nvZ0lA47Ehy0ZNwA1Wl4wkoolEU2WCjeXf7HanvfWi3jlvLxSAoiPywrpI2c
+	 BE9k9OVCl2DwX5mLpUfhi+iSHoANKxXQBGIc9fcGeN3RJcSiJJRUHj0zECv2O+7NsH
+	 nMCG52h7A7M2w==
+Message-ID: <sashiko-outbox-256872@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v12 05/30] mount: Support MOVE_MOUNT_T_MNTNS in
- move_mount()
+Subject: Re: [RFC PATCH v12 17/30] runfd: Add RUNFD_GET_NSFD ioctl
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -78,9 +77,9 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261208144501.1176622-6-jarkko@kernel.org>
+In-Reply-To: <20261208144501.1176622-18-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
- <20261208144501.1176622-6-jarkko@kernel.org>
+ <20261208144501.1176622-18-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -92,74 +91,51 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 15:14:13 +0000
+Date: Tue, 08 Dec 2026 15:17:38 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] fs: attach_recursive_mnt() leaves propagated cross-userns
-  copies unlocked
+- [Medium] runfd: missing linux/proc_ns.h include breaks build in
+  runfd_get_nsfd()
 --
 
-commit b3ed05cffd720eccf9d2dd99516370a34ef8c563
+commit 1f9e91c970fe79e1a639ecb574de64a54d054d61
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
+runfd: Add RUNFD_GET_NSFD ioctl
 
-This commit adds the MOVE_MOUNT_T_MNTNS flag to move_mount() so detached
-anonymous mount trees can be attached into a target mount namespace via its
-nsfs file descriptor, locking moved mount trees in attach_recursive_mnt()
-when crossing user namespace boundaries.
+This commit adds the RUNFD_GET_NSFD ioctl to open an O_CLOEXEC nsfs file
+descriptor for a member namespace of a runfd, exposing open_namespace() in
+include/linux/nsfs.h.
 
-> diff --git a/fs/namespace.c b/fs/namespace.c
-> index 394feef98260f..e2f5bfa8a7fc1 100644
-> --- a/fs/namespace.c
-> +++ b/fs/namespace.c
+> diff --git a/kernel/runfd.c b/kernel/runfd.c
+> index fae612eab7c0d..36e127fe1a657 100644
+> --- a/kernel/runfd.c
+> +++ b/kernel/runfd.c
 
 [ ... ]
 
-> @@ -2756,11 +2773,23 @@ static int attach_recursive_mnt(struct mount *sou=
-rce_mnt,
->  	hlist_add_head(&source_mnt->mnt_hash, &tree_list);
-> =20
->  	hlist_for_each_entry_safe(child, n, &tree_list, mnt_hash) {
-> +		struct user_namespace *child_user_ns =3D
-> +			child->mnt_parent->mnt_ns->user_ns;
-> +		bool cross_child_src =3D src_user_ns &&
-> +				       !in_userns(child_user_ns, src_user_ns);
->  		struct mount *q;
-> +
->  		hlist_del_init(&child->mnt_hash);
-> -		/* Notice when we are propagating across user namespaces */
-> -		if (child->mnt_parent->mnt_ns->user_ns !=3D user_ns)
-> +		/*
-> +		 * Notice when we are propagating or attaching a foreign
-> +		 * source tree across user namespaces.
-> +		 */
-> +		if (child_user_ns !=3D user_ns || cross_child_src) {
->  			lock_mnt_tree(child);
-> +			if (child =3D=3D source_mnt && cross_child_src &&
-> +			    list_empty(&child->mnt_expire))
-> +				child->mnt.mnt_flags |=3D MNT_LOCKED;
+> +static long runfd_get_nsfd(struct run *run, unsigned long nstype)
+> +{
+
+[ ... ]
+
+> +	if (!is_current_namespace(ns)) {
+> +		ret =3D security_namespace_use(ns);
+> +		if (ret) {
+> +			ns->ops->put(ns);
+> +			return ret;
 > +		}
->  		q =3D __lookup_mnt(&child->mnt_parent->mnt,
->  				 child->mnt_mountpoint);
->  		commit_tree(child);
+> +	}
 
-[Severity: High]
-Does restricting MNT_LOCKED to child =3D=3D source_mnt leave propagated cop=
-ies
-unlocked at their root when crossing user namespaces?
+[Severity: Medium]
+Does this dereference of ns->ops fail to build with CONFIG_RUNFD=3Dy?
 
-lock_mnt_tree() skips MNT_LOCKED on the root of the passed subtree
-(p !=3D mnt).  When a privileged manager attaches a foreign mount tree with
-MOVE_MOUNT_T_MNTNS onto a shared mount that has a peer in an unprivileged
-user namespace, the propagated peer copy is committed without MNT_LOCKED.
-
-An unprivileged container admin can then unmount that peer copy, which runs
-umount_tree() -> propagate_mount_unlock() to clear MNT_LOCKED on source_mnt
-and unmount source_mnt via propagate_umount().  With MOVE_MOUNT_BENEATH,
-this also invalidates unlocking q and lets the container uncover what q hid.
+struct proc_ns_operations is only forward-declared by the headers included
+in kernel/runfd.c, so ns->ops->put(ns) fails with an incomplete-type error
+and breaks git bisect at this commit.  Moving #include <linux/proc_ns.h>
+here from commit "runfd: Add RUNFD_SHARE_NSFD ioctl" would fix the build.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208144501.1176=
-622-1-jarkko@kernel.org?part=3D5
+622-1-jarkko@kernel.org?part=3D17
