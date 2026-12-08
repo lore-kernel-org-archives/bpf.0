@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751653;
-	b=Yg8FR7p9L03WjdRt0JEVX8bGucpOH184TlNjQQP7f7eRiZ08jvRbG2coaGhwtMS2DRwo
-	 3cCXjPMlWlr5CvT4aPX0Kg2zKRYhIylsDOuggs+7YEEQXmKjyldTPbLs24d1bXWvjHnXv
-	 sg3TWhx09nMYZxvl5gi56IXCnuVFOBmD/b/DRHAC8pGHn87cqo+iKH9+c9UgCnCotKspz
-	 qBeGiiqot6v+7so6mJ2NvlMhGcATT3VReqd1HCZ+H1kMj/4SV0m25cU4AQBNMz3UkiMJz
-	 ugymb3yuNQ76fBv6beqr2hqKFeJaIWzZoRuj+sMHcXRh38gKlc4/gAWg1D9GzlFSbOg==
+	t=1796751833;
+	b=bbaybIj1TbWCCaGBreM896r/PkvR9Hpb1OqnTF4nfDavVjW9xYupY0YnZi/DsVJFOEq5
+	 4BNhkSiyN/nVmlQhcbMexQEfgP/RZLXRdp1IqsqK0Fe9x/jRateOQ0/rVlpPGcKt9iw67
+	 V9k2Ta8cNqEU1oQpQcgxv9DR4HHjpjiBdV4iZTjW9HMgYpCgSeTaqvlitIFE/WD2c720W
+	 ibdIyMEiY+nQ+ZAfoy6l0g+OHWHDEq/PW3FfA0dFdjsxHA+J8mQPjLWXSbWfYngfNbuk3
+	 vgKpX79H3i9EHM+R8eQY+5j5ELNHgZ1pRSvgf2uJmKKvhXntNMGoSifSGLxGwjq2vlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751653;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=8H/Nkcwda6mRuGwrcHL66gH83UaZhwxhI67svf3GAnA=;
-	b=mFVkCnPqcppWnEBd+t1sFn77wXnDZKbtY4fez7Tsnalwdft+FQmLwsk1EwfV/569D3af
-	 1UWuF7N0fULkRLjzY+wgZvBJLlBKuZf8dh0MS8KyeDQ7OWPqWlGbhlhh9+K2qUi3ApKTv
-	 KvjsxCVW2rHTVDx1a2Vr20vAjTWBsrHIlDWuIb6l5DX8lmgJUiGwinxVMVGOY2t9TPFiF
-	 VghM0k8TQjMIxKE+e5D0/Ai3f1dtApyvFxdaciLJdfi65cYlPf0j91TVbp2+Vh9I272RB
-	 Dh3j0jQtsuDLuwSvM1KhPdc/1nlVvsXpH5KIA6xNnNLDwKeRq7vFhM5FB2rKTR5BdDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751833;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Tt7gDHyG5PZMnPkF09kAjKLv+RaJrnuYJnYtWZOLJmk=;
+	b=K7UuRlNjHdx6gHKEpHjQr2faT8q8zaVez09f/PwDzGGvC0HtUqhAdW5VnxZz4v9s8HwD
+	 Jz3gjiMJm0iAajgacw78BkFKqF62H50FjuX4sqMF/2o30uTWEblfwn1EZK0MQNaJ55N4d
+	 EKAR21i8ZK4Nt3mP4hZmbrL1o8KQlbxkKku4LqHEn81iH9lww5SRcVBo/JSl/2PGGLqP8
+	 n/Z/X2HK9KKn8FBos4AFTRUPtt/biILLkbUzu31o5ciDdFtunZ3PjwWZ/r8ese5WOktTn
+	 8EU/nJtf8ibHIovmuu6UcsQPlLSYDH8LMEV6g7s1mHzSAt3u8eGseloGV9zv3Cx2FZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=RHtUfbTi;
-	arc=none smtp.remote-ip=216.40.44.16
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Whrd0Lda;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E421B606A68C;
-	Tue,  8 Dec 2026 17:40:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E421B606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A25F606A31D
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 17:43:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A25F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=RHtUfbTi
-Received: from omf15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 5876BC018D;
-	Tue,  8 Dec 2026 17:40:51 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf15.hostedemail.com (Postfix) with ESMTPA id 9598517;
-	Tue,  8 Dec 2026 17:40:49 +0000 (UTC)
-Date: Tue, 8 Dec 2026 12:40:48 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Matthias Bertschy <matthias.bertschy@gmail.com>
-Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Mykyta Yatsenko <yatsenko@meta.com>, linux-trace-kernel@vger.kernel.org,
- bpf@vger.kernel.org, regressions@lists.linux.dev
-Subject: Re: [REGRESSION] 7.1.y: BPF programs on syscall enter tracepoints
- only run on CPUs with a perf event
-Message-ID: <20261208124048.0fa604d1@gandalf.local.home>
-In-Reply-To: <CAJr6hDTZ0-G+wiwctRzQ5Wed2Pt4Qr43+54pUDnnE6ueWRWGwA@mail.gmail.com>
-References: <CAJr6hDTZ0-G+wiwctRzQ5Wed2Pt4Qr43+54pUDnnE6ueWRWGwA@mail.gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Whrd0Lda
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38747f42472so5876eec.0
+        for <bpf@vger.kernel.org>; Tue, 08 Dec 2026 09:43:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796751831; x=1797356631; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Tt7gDHyG5PZMnPkF09kAjKLv+RaJrnuYJnYtWZOLJmk=;
+        b=Whrd0Lda6VFEbVBgfQ7iZLXKRrIa1cxKvNqm/NoGdiEHADBeJQFFqmjcZRpKfjSyyb
+         UjU2lX9Aw0qEFyp6pPsFqwNicsHN0ZV5dJNIPw1dkfpNYJ+YZtKxtbjJRiBKzFEgiV66
+         cqJRM3y3G404AJJHR10zGW/T9HcLv1I1A8V30=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796751831; x=1797356631;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Tt7gDHyG5PZMnPkF09kAjKLv+RaJrnuYJnYtWZOLJmk=;
+        b=ltgI7iAES/Jgk8CTaNKvoRdtphSkmTPT6scsBEtJXMyKiNeEsCXC3MJpCiZY4QeWXd
+         818DMUtBnT0VW3WZn9fvFzc8+EE0l/jcT8JwugPLN/XBP4X4FB9Zt2UErbY1sqiJj+2E
+         Kn366oPe5Dx5g8HzLHGJumhMaxek5Po87/25p3uAN5sNG9AIG9bbyZy0hDZUj7KBoBnh
+         EFYRwAdhfcEznF4u1GZGqYarr5f9sKnE26q9N7du3pjLQl7EfofSppYfZjymP1mspgaa
+         o5dhnWv8GO+dAqlOuv6sBUuQsoYZU1I8uBkt9PulS5EGIT+4hO8aAGmwXYWTPy13mY8+
+         hWMw==
+X-Forwarded-Encrypted: i=1; AL+hErEzViY/HVz0uOnt/O3lemAhN+AhGDl3ab2NEytqDHrnkWNWN4YgkDg2Mx7OBjY/dWcMmss=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyWK/QBAsWjEQ15zozXjnHfrDh6vQarW0yryuyGfA3qsq5b5OE
+	j8baO8O/hvHTzxYaK0n/rlcsLB0q7TwpUI3nCNaffNAFU4FsUIAMlsE04theSVUjA40=
+X-Gm-Gg: AZFdTZfH6cbGbxuapUQXDNdZgKZ9RgDzsg5m6y1jGubqYwW03rmttTx2+tlwgzQVqHV
+	dv9AmNZxmyb2iZLQWCQX5h9ZZxPau1J5pVYlLmemBklCPKlbUoKQWUczvinDDl31JtNo+u50eR8
+	V8xFirPSsRA4IAb1ki6mLF4R94nBT3d57SPIB+eVdtr42cQfIDSiViGjpBo4Os5adU8WAR3rJR9
+	I/8sw26LG2W/cXwfgzExqrpnFTNmgq5zxNU5ALFNgpEjbZQRhrS+rl6Z/jsjFgPv+AfEHPIbYY4
+	MLW4N+wBKcAHByfTfslOvD01lMM8bygiSYI8sHJPzvmz7I9fXkGdT6U8Yq5jGhtnxhdrVGJYKAs
+	R8ShP31cJYx6ZqymRrvFRbMNn1T0wl7Jzqnla46bvzN+kL7Tt5GfRBnWvobC1/Uum/MRBQDpzhT
+	KGAzryxH7aHHBcX893lhyYyXMXKVGKHQqOWjW5eAxwaka3cp8Ky35a6HimYj4Al54OU6yMR7m4G
+	Ybr4gO1yUPpbyJQ65qXyPOdP/Ujc1LKZZi0SdiHC0bpo9xn6W7ok3EhuuTmBlgkHBkDvvUGLwwB
+	cULVSQikNtCSku+fnb8RpM5cS+gI/MN4KEnFh+hWAF8l8ugXZ4G8JtyDq17X9Uo74rrbIBjpdOd
+	UDQqKUMyJ8sxGTf+q+5H4yqQHHPKEN1NxwU4ocNoGoo8N8NwzDG/fQVjvvjAu0Mho
+X-Received: by 2002:a05:7300:7f26:b0:381:d92e:ecab with SMTP id 5a478bee46e88-389bc32a39fmr186644eec.11.1796751831148;
+        Tue, 08 Dec 2026 09:43:51 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm59682241eec.14.2026.12.08.09.43.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 09:43:50 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org
+Cc: Aaron Tomlin <atomlin@atomlin.com>,
+	Kapil Vaswani <kapil@presceralabs.ai>,
+	Andrii Nakryiko <andrii@kernel.org>
+Subject: [PATCH] module: Ignore SHT_NOBITS sections in any_section_objs()
+Date: Tue,  8 Dec 2026 23:13:44 +0530
+Message-Id: <20261208174344.478067-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,36 +99,65 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: qfd1rpr84593sumgzogfm7n77o33c4s3
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: 9598517
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18e3PPYaHqwFtNObv9Pm27hu7OyFGz0mRk=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=8H/Nkcwda6mRuGwrcHL66gH83UaZhwxhI67svf3GAnA=; b=RHtUfbTiiKraL4fR0j4L0p0EOVuWpjog4iX4b6yGFBwL6PYSlezuu4DJNtFC9Wu/dBUBNQbzMZVrGo8J7edm3kVrgA9b2CXzTeePq8o4OBPQQVLjd1xcembp67hp+J3dtVF7vzevn5s1QNBqxx5fQfQP+fcw2juaLH6QOkud1TY=
-X-HE-Tag: 1796751649-669404
-X-HE-Meta: U2FsdGVkX180ufyb7iRqf+UwiwTlA3+sfuDERz7d9Peah52BvJt8chqaPq9bEh6O2n8eTwvA7DI2dsVFIQ3KWe3hPXxVyITIN8tPBMCOgu/7IM75mQKxvlDNJnJlNhcYRvcVo4zQhpQUWG/8cdlyPK0D2gKlyQrhorMymkJxRiOILvoOmm7YRQvpa+5sW/MRpV5TXKxVC7hDMv7raJmBa3YlX1VjjMtWraiHwADOW089cL6DwbacJG29XbQqEDJNNVA7RQU7z0mt/Nih0E4T/lXtQIGPIpUxCfaTa6svbptY5iMh2k6KQPQ6uwgSgj2Dnk2v6/YF0hPBsHF/CDL5gPkQEOBAcFvk
+Content-Transfer-Encoding: 8bit
 
-On Tue, 8 Dec 2026 13:51:33 +0100
-Matthias Bertschy <matthias.bertschy@gmail.com> wrote:
+find_module_sections() looks up .BTF, .BTF.base and .BTF.inline with
+any_section_objs(), which returns sh_addr and sh_size whatever the
+section type.  elf_validity_cache_sechdrs() does not check SHT_NOBITS
+sections against the image, and move_module() skips one without
+SHF_ALLOC, so its sh_addr is left pointing into the temporary image at
+an unchecked sh_offset.  btf_parse_module() then copies sh_size bytes
+from there.  A module whose .BTF is SHT_NOBITS at offset 0 and one byte
+longer than the image gives:
 
-> Possible fixes
-> --------------
-> 
-> Either drop the early return from the mayfault block in 7.1.y, keeping
-> the existing "if (!valid_prog_array && hlist_empty(head))" check after
-> it, or backport 57918341dd19 before be94a3a77e7e, as in mainline.
+  BUG: KASAN: vmalloc-out-of-bounds in kvmemdup+0x46/0x60
+  Read of size 2217 at addr ffffc90001696000 by task hunt/9466
+   kvmemdup (mm/util.c:178)
+   btf_parse_split (kernel/bpf/btf.c:6995)
+   btf_parse_module (kernel/bpf/btf.c:7132)
+   btf_module_notify (kernel/bpf/btf.c:9510)
+   prepare_coming_module (kernel/module/main.c:3387)
+   load_module (kernel/module/main.c:3572)
 
-The only fix is simply to revert be94a3a77e7e ("tracing: perf: Fix stale
-head for perf syscall tracing").
+Only a caller with CAP_SYS_MODULE can load such a module, and with
+module.sig_enforce=1 an unsigned one is rejected before it is parsed.
+By the code, without KASAN the copy reads kernel memory outside the
+image and oopses if it reaches an unmapped page.
 
-It had the wrong fixes, and was incorrectly backported to 7.1. It doesn't
-fix anything in that release. It just creates this bug. That commit's fixes
-should have been:
+A SHT_NOBITS section has no data in the image, so treat it as missing.
 
- Fixes: 57918341dd19e ("bpf: Add sleepable support for classic tracepoint programs")
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
 
-Which was introduced in 7.2.
+Fixes: 36e68442d1af ("bpf: Load and verify kernel module BTFs")
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+---
+Tested on d70570cf8003 with KASAN and CONFIG_DEBUG_INFO_BTF_MODULES=y:
+20 of 20 such loads hit the report before, 0 of 20 after, where
+init_module() returns 0 and the module has no BTF.  Modules with a valid
+.BTF or none load as before.  A SHT_NOBITS .modinfo or __versions makes
+get_next_modinfo() or check_version() read past the image the same way;
+that is not changed here.  Reproducer available on request.
 
--- Steve
+ kernel/module/main.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/kernel/module/main.c b/kernel/module/main.c
+index 34e0204ea37c..3b0e0d191acc 100644
+--- a/kernel/module/main.c
++++ b/kernel/module/main.c
+@@ -336,6 +336,10 @@ static __maybe_unused void *any_section_objs(const struct load_info *info,
+ {
+ 	unsigned int sec = find_any_sec(info, name);
+ 
++	/* A SHT_NOBITS section has no data in the image. */
++	if (info->sechdrs[sec].sh_type == SHT_NOBITS)
++		sec = 0;
++
+ 	/* Section 0 has sh_addr 0 and sh_size 0. */
+ 	*num = info->sechdrs[sec].sh_size / object_size;
+ 	return (void *)info->sechdrs[sec].sh_addr;
+-- 
+2.34.1
+
