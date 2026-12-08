@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734704;
-	b=J9HVwJE/V+5ds5eNgSnggCi3TogyLAyjZVd/ugj7cwvY50VSqSLZS1VYB+bnKnXUNCCN
-	 +oQM7RFuKyVFinh/Tg983LsRrTrg1qjfMNBxF9pZ6Y3HoHzhcxZtp4wbZr1PYWsqm0QOu
-	 Et6hhO4WGCeLymZlDGv4MzVZhdQgF2rsaWDu5hPONqoFW8lRGLV6aKmgpDTtmmMOovCSf
-	 mri9rXd2UA/DHGD7OmmotJQyR5jFFPyHK1+q2eIHouoz7330aAKfdF8X9L94DmYeJEmaJ
-	 PtN47GMuys+1HhvY0u3zhm9hLJwPPCvoIGGggzzTv79EL1zhB9Po+l5iupQUAK1xpKQ==
+	t=1796734707;
+	b=HeNUQQrjymhLXTlTJgXEoSuEpWVV49kv1wiJ8Oc9G5LD50IjVvCS9MAJm1Eqyo1Pg14+
+	 rxxRji8FmGRKdbvJWg2llxQ6O6fwOsHkG64r7WUdue/q8MZsLhLbRdEXLz14lhBxuBIB8
+	 rQDfl+uc+7j8IUOyziFdAGbFn6eFyIfl/SKGbEhhy84EZPzvvaTLJ/xZ21qDKsLtKdwgq
+	 4ekHVJ3Rgu6ZyrWh1+pFX2KKNmKCoP71U/Hy8j6Hoy2J2bpE0ttraA+P780uoLm9LiI7c
+	 HhtMpUudmcSj8Iir/T4fL8io7hqdwqeDItxRvziL5W5arKGzCb5BVDoUZ117uaRXNcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734707;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WEbSNlqfcFk6qewqoXE7CmbmOqt/H7x2aJbKiK1wHm4=;
-	b=ODPlq/vkrfbhyxTsjZkfiVJMgE9g69siARHQoipz5p+EHs2BQgpnuy1NvghPki9WJlve
-	 XKQZXOyXwUpqBUZMX++DAfIZnFOorkdhBSZriNkG5inCr6Q+ZTQpOKc878Eam6FalMLD1
-	 n+bQvQZdK+p/OSF3N928Z3+1Gm35NnqiBRD5xdhWEsGZ17k2zo6TfOfsTQXLF1xqu7Za/
-	 SvzNX3A2iYign9P+Y+LzXsXV4BEdQiKdkmILol4mksnS14myE5CArP18hHFH+IBnVT/iN
-	 QbDEC2nq35I59hLI/NpX1NgJEpinDV4FZVQIdz5oIeGiGNZ0onxcQpqL8oX1kKDAKLQ==
+	bh=Y6f8SkctC1HcH6ohffkFS0j1KO2BLasefbVWwB5+s+A=;
+	b=imlR78+jquoq9omd3/+YworWAezE1hvFBkVTBPOU5uTG6lDEARFdnnY4ea/+7wphIEmG
+	 rYBITTvH7IEpyQbREhxMwqrpfb0WZe2HL4vGs85N4OYY7whbcKzF3H/plFlO0iE4GchXv
+	 oaHjzM0TLKCIcozEQO0tbm5CCf6WCU5El0LAvyrGtPkjsGuJ/hAgSD7UeuHlSTd1scJf0
+	 qdPPOc3yXye0B+SEYEiXzIelfXxiv/zS+J6qQt81WZiw7vl4NY0QbFh4ACCwt3Ajbewer
+	 KejfWDlKSCGd7GXUzAyIm2Dgg48X+su3+Hx3ocqzR5MPgs756liCJxwOJOh8KO62UyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iQd/qcWQ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQKoWCo0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB0C606A680
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 12:58:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874D2606A336
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 12:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQd/qcWQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AAB01F00936;
-	Tue,  8 Dec 2026 12:58:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQKoWCo0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CF931F00936;
+	Tue,  8 Dec 2026 12:58:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796734703;
-	bh=WEbSNlqfcFk6qewqoXE7CmbmOqt/H7x2aJbKiK1wHm4=;
+	s=k20260515; t=1796734707;
+	bh=Y6f8SkctC1HcH6ohffkFS0j1KO2BLasefbVWwB5+s+A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iQd/qcWQEpWmPZh1peIPE8MDd4mFQ2q8S+dNHe/Hi7y0+Y50AFMpfia0PME1sJy/S
-	 Vp/JAcItXln8xKq2jKbbke5vGxzNtJ4loLScn3G1XCB4FZhwJrwA9I3zcvRJxJ+yQJ
-	 GiwRODcievRqUcKzb9KPMXNgKYbERrwL6SgweEvFz91QmzO5YJ0bRwsu/2rHCJZ15s
-	 dbWazc5+eKSxTSQqiJcidEsnWEvMKSgvIBfAEPWvViMr4zh67UbKCO38PBXoSSGvIz
-	 KNwM0ATkZQyxDD2cRT3Dlwmrdc47GuozUiIUaqtIhqPtr6E4qvjPwssRwdmxmK+noD
-	 ZQe9MRbE+Oc1A==
-Message-ID: <sashiko-outbox-256553@kernel.org>
+	b=CQKoWCo0bJ/CK/PKZbBDHePmH/ALbW4Uzv1PwPIk4LbukYc5zvhTTMGz9UqFuzr83
+	 5IyNgoNYgcedWyjzQsixPCUHvHSMN+55SKQrNdluNEIpYulImtveFNvVn8S32URAzQ
+	 neebXwHyjzX/KbHJ2vvyIUMVtjE5ZpXgnR/IiF+97vyWbMi2B426tf6G+VCHkY442t
+	 fuCOS8gXV0MGQe88YvD5+io4pPxvQ1c6Ijzm4Fr66vH0BePAGkLz+2AXYq60rJWSjr
+	 lEzts4hmZ3dX0U06iytsVJpvkCHIAYDmOzzqhCQV11VolhLnoPdOEV7eZMzkyQs+dR
+	 sASw7tUu4M94w==
+Message-ID: <sashiko-outbox-256554@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v2 09/10] selftests/bpf: Test passing metadata
- to seg6local End.BPF hook
+Subject: Re: [PATCH net-next v2 10/10] selftests/bpf: Test passing metadata
+ to sk_skb stream verdict hook
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jakub Sitnicki" <jakub@cloudflare.com>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261207-bpf-meta-gated-tracepoints-v2-9-2a3082d3420e@cloudflare.com>
+In-Reply-To: <20261207-bpf-meta-gated-tracepoints-v2-10-2a3082d3420e@cloudflare.com>
 References: <20261207-bpf-meta-gated-tracepoints-v2-0-2a3082d3420e@cloudflare.com>
- <20261207-bpf-meta-gated-tracepoints-v2-9-2a3082d3420e@cloudflare.com>
+ <20261207-bpf-meta-gated-tracepoints-v2-10-2a3082d3420e@cloudflare.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -63,131 +63,91 @@ Precedence: list
 MIME-Version: 1.0
 Date: Tue, 08 Dec 2026 12:58:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] selftests/bpf: wrong netns in bpf_tc_hook_destroy() of
-  seg6local test
-- [Low] selftests/bpf: error paths skip close_netns() in
-  test_skb_trace__seg6local()
-- [Low] selftests/bpf: unguarded close(server_fd) in
-  test_skb_trace__seg6local()
-- [Low] selftests/bpf: multi-line comment style in
-  test_skb_trace__seg6local()
-- [Low] selftests/bpf: hand-rolled netns setup in
-  test_skb_trace__seg6local()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] bpf: unsynchronized reverse TCP ACK race in
+  test_skb_trace__sk_skb()
 --
 
-commit 600062a1f8b45b9c97571383f9160569fb27f6b7
+commit a6e173a50ca0a11739d1bb8b76ccb88e8f21092f
 Author: Jakub Sitnicki <jakub@cloudflare.com>
 
-selftests/bpf: Test passing metadata to seg6local End.BPF hook
+selftests/bpf: Test passing metadata to sk_skb stream verdict hook
 
-This commit adds a selftest verifying that stashed skb metadata written at
-TC egress can be read back from a seg6local End.BPF hook across a three
-network namespace topology.
+This commit adds the tc_to_sk_skb subtest to xdp_context_test_run,
+verifying that metadata stashed in a BPF map by a TC ingress program on
+loopback can be read by an sk_skb/stream_verdict program attached to a
+sockmap.
 
 > diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.=
 c b/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
-> index f722f91aaf20a..90811cbe763ff 100644
+> index 90811cbe763ff..7c68532be4dcd 100644
 > --- a/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
 > +++ b/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
-> @@ -1456,6 +1456,193 @@ static void test_skb_trace__lwt(struct test_xdp_m=
-eta *skel, const char *name,
+> @@ -1643,6 +1643,102 @@ static void test_skb_trace__seg6local(struct test=
+_xdp_meta *skel)
 
 [ ... ]
 
-> +static void test_skb_trace__seg6local(struct test_xdp_meta *skel)
+> +static void test_skb_trace__sk_skb(struct test_xdp_meta *skel)
 > +{
 
 [ ... ]
 
-> +	SYS(cleanup_put, "ip netns add seg6_1");
-> +	SYS(cleanup_put, "ip netns add seg6_2");
-> +	SYS(cleanup_put, "ip netns add seg6_3");
+> +	n =3D send(p1, test_payload, TEST_PAYLOAD_LEN, 0);
+> +	if (!ASSERT_EQ(n, TEST_PAYLOAD_LEN, "send"))
+> +		goto cleanup_pair;
+> +
+> +	n =3D recv_timeout(c1, buf, sizeof(buf), MSG_DONTWAIT, IO_TIMEOUT_SEC);
+> +	ASSERT_EQ(n, TEST_PAYLOAD_LEN, "recv");
+> +
+> +	/* Poll every 10 msec up to 1 sec */
+> +	for (i =3D 0; i < 100 && !skel->bss->test_pass; i++)
+> +		usleep(10000);
+> +	ASSERT_TRUE(skel->bss->test_pass, "test_pass");
+> +
+> +	/* Wait for all tracked skbs to be freed */
+> +	for (i =3D 0; i < 100 && skel->bss->tracked_count > 0; i++)
+> +		usleep(10000);
+> +	ASSERT_EQ(skel->bss->tracked_count, 0, "tracked_count");
+> +	ASSERT_TRUE(is_map_empty(skel->maps.meta_map), "stash drained");
 
 [Severity: Low]
-Could this use netns_new() and netns_free() instead of hand-rolling
-ip netns add/del and bringing lo up in each namespace?  Other tests in this
-file (such as test_skb_trace__veth()) use netns_new(), which also enables
-test_progs -m traffic monitoring.
+Can the reverse TCP ACK skb race with the tracked_count and meta_map
+drain assertions here?  tc_meta_write_port() matches both sport and dport
+against target_port, so it tags both the p1-to-c1 data skb (S1) and the
+reverse c1-to-p1 ACK skb (S2) queued in tcp_rcv_established().
 
-[ ... ]
+If loopback softirq processing of S2 is deferred to ksoftirqd (for
+example when process_backlog() hits its quota under load), the test
+thread can receive and free S1 before tc_meta_write_port() runs on S2:
 
-> +	/* NS2: seg6local End.BPF for fd01::1, then forward to NS3.
-> +	 * Use open_netns so the pinned prog on bpffs is accessible.
-> +	 */
+CPU0 (ksoftirqd)                  CPU1 (test thread)
+tcp_rcv_established(c1, S1)
+  __tcp_ack_snd_check()
+    enqueue_to_backlog(S2)
+  tcp_data_ready(c1)
+    sk_skb_meta_read(S1)
+      test_pass =3D true
+                                  recv_timeout(c1, ...)
+                                    __sk_msg_recvmsg()
+                                      consume_skb(S1) -> skb_free(S1)
+                                        tracked_count-- (1 -> 0)
+                                  /* tracked_count =3D=3D 0, exits poll loo=
+p */
+__netif_receive_skb(S2)
+  tc_meta_write_port(S2)
+    write_meta(S2)
+      bpf_map_update_elem(...)
+                                  ASSERT_EQ(tracked_count, 0)
+                                  ASSERT_TRUE(is_map_empty(...)) <-- fails
+      tracked_count++ (0 -> 1)
 
-[Severity: Low]
-This isn't a bug, but BPF code uses the multi-line comment style with the
-opening /* on its own line (same for the NS3 and NS1 comments below).
-
-[ ... ]
-
-> +	nstoken =3D open_netns("seg6_1");
-> +	if (!ASSERT_OK_PTR(nstoken, "open seg6_1"))
-> +		goto cleanup_server;
-> +
-> +	tc_hook.ifindex =3D if_nametoindex("veth1");
-> +	if (!ASSERT_GT(tc_hook.ifindex, 0, "ifindex veth1"))
-> +		goto cleanup_nstoken;
-> +
-> +	ret =3D bpf_tc_hook_create(&tc_hook);
-> +	if (!ASSERT_OK(ret, "bpf_tc_hook_create"))
-> +		goto cleanup_nstoken;
-> +
-> +	tc_opts.prog_fd =3D bpf_program__fd(skel->progs.tc_meta_write);
-> +	ret =3D bpf_tc_attach(&tc_hook, &tc_opts);
-> +	if (!ASSERT_OK(ret, "bpf_tc_attach"))
-> +		goto cleanup_tc;
-> +
-> +	client_fd =3D socket(AF_INET6, SOCK_DGRAM, 0);
-> +	if (!ASSERT_GE(client_fd, 0, "socket"))
-> +		goto cleanup_tc;
-
-[Severity: Low]
-Do these error paths leak nstoken and leave the process in seg6_1?
-
-Jumping to cleanup_tc skips cleanup_nstoken above it, so
-close_netns(nstoken) is never called when bpf_tc_attach() or socket()
-fails.  That leaks struct nstoken and its orig_netns_fd and leaves
-subsequent subtests running inside the deleted seg6_1 namespace.
-
-[ ... ]
-
-> +cleanup_nstoken:
-> +	close_netns(nstoken);
-> +cleanup_client:
-> +	if (client_fd >=3D 0)
-> +		close(client_fd);
-> +cleanup_tc:
-> +	bpf_tc_hook_destroy(&tc_hook);
-
-[Severity: Medium]
-Does bpf_tc_hook_destroy(&tc_hook) run in the wrong network namespace here?
-
-tc_hook.ifindex was resolved for veth1 inside seg6_1, but by the time
-cleanup_tc runs (on the normal path and after cleanup_nstoken),
-close_netns() has already returned the process to the host namespace.
-Calling bpf_tc_hook_destroy() with BPF_TC_EGRESS sends RTM_DELTFILTER with
-prio 0 in the current namespace, which flushes all TC egress filters on
-whichever host interface shares that ifindex (commonly eth0 or a parallel
-test's interface under test_progs -j).
-
-Deleting seg6_1 already tears down veth1 and its TC hook, so
-bpf_tc_hook_destroy() can be dropped or moved inside seg6_1 before
-close_netns().
-
-> +cleanup_server:
-> +	close(server_fd);
-
-[Severity: Low]
-Can cleanup_server call close(-1) on early failures?
-
-Error paths before start_server() succeeds jump to cleanup_nstoken and fall
-through to cleanup_server while server_fd is still -1.  Guarding this with
-if (server_fd >=3D 0), as done for client_fd above, avoids the bogus close(=
-).
+Because write_meta() inserts S2 into meta_map before incrementing
+tracked_count, the test thread can exit the tracked_count polling loop
+while S2 is still in flight and spuriously fail either the is_map_empty()
+or tracked_count =3D=3D 0 assertion.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-bpf-meta-g=
-ated-tracepoints-v2-0-2a3082d3420e@cloudflare.com?part=3D9
+ated-tracepoints-v2-0-2a3082d3420e@cloudflare.com?part=3D10
