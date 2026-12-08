@@ -1,63 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.145.95.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738178;
-	b=e7QH0qr2Wv3mDIUcYXMN+WFI3pfeUq3DRXVwtz3nKBnGRhIq1QMKzDqXafmgTM9KF/4A
-	 Lgf9W4OQzK8kQzGKZuALJHa2zWlkGNT1wb7JU4Y238O+HrAPrNZjTbLmA+qr4Rj/xE9nE
-	 QC5bIgnnOw63MFwLEWSsFULvCQVORQckOV9z3HAgL26vBe49t3IWeQCTQngO5QNhS69tF
-	 +57EhCEUPc8bQAV4EKmc0/aJQGEmz3iFf05MmzLGcCi1+fUMw7td1MpJQMqgRK4fLYBvd
-	 VyRmGUR6ioMq3yQ77yjgW91j+oKZKz2GSs9feSIT79PNfmIiMdi9GPBy+UewjnljJgA==
+	t=1796738407;
+	b=47BxyzHVKjxP2eje/qlcI+QQBWMARDDMn/w2JDR44XSMxgA+vWYgXtOJWyDDCrpRo0AY
+	 AvmELa9qq1w+jy/2PJTmvtfkP/QMtWEaSDthVdQlPh9Qr8TnmzSLP2FWsxgMjSqlm7YhU
+	 rxwzobT2PytFW0e+8mmEkwvazzrQyZhBPJIIxL72QdL15MkdG1QiW536z08z/fbn3di6i
+	 8ybDGPwSgjyjvUd9C2BqSYz5nshfRr51//cSLj/dJr+wL5bN4kYdCNHUNLpW7hyTBB/pN
+	 GSlaY4ebHxivrp7Zq0/9ZUwcEE8YApVqUERRzMIh7jyyqgcBDbgnKDyn5VwM/2jXHQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738178;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=Y07yn0/e0BuRsETavAdNDJeYfwAyDZUeOy7Jqhzep5E=;
-	b=OdZbVRk9jNNXIsLrNlAN8EH0VBmQ9q0A4tYeXu5CRufkqCCpA1OkaPl5CmG7TZexoMn9
-	 p/GQwUrFgviTu0QSGdY5n8FpwfyZ8Jo68+b5YzLVCkUpZQASBLyYUBodZlCyXKub6xMKG
-	 C88afBiZBTIkt1nj5eZdp9JZbEavFvglqI8fCgHSdL5dL/+sNzBHKI4a7L6vQk1ASGvHH
-	 xG8zlOMrjbNd1wsJUUyKzPeTjkTQo0EFDyqfya1FfucdG4RmilxL6+dWK2eAWPJ5CCM0y
-	 zqYIJcpCBBzYqqCDDMjmt2TJcRGIHX6skRhn8uUA6V07r4VU1xrVvxY9hLVB3CvxIXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738407;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc;
+	bh=eyGTmVDwlQTlyvMhXpp8t9IG8z257AUA6mLrGAdZPWM=;
+	b=dbwX7PDUSar8mBMbbMShDBd+xa+gnFPTgWsr/NR5QOQY87MBPuNh82+WS2Q9KHql4v5l
+	 Fchf6jR1lIeGbEjrQmOjGaivalx4aEw/xPVK6dJnnohB+PLrE+xL53HCZzbA1d5gxPjqw
+	 3bGKPNeDz/IUtzwNnxsuwO9V1Apt2kAXhlJkFNbGfLEQFSVH7GgQdtPh7D3HBt2lC/jJ9
+	 Zij6r3FYCY5kT+f/JdU66Yp71ddcg+wjKLuiGmmWu1ItDwBbTNQZtnnc8lFMsEfuRbUIr
+	 RiZ/jvmGBwlon3vmebX+/qfOEZqRW+zQDe4kINN813GCgs55C+0ZiUwgt5RU7TjGydA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=V7ZyOAjo;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dmarc=pass header.from=toke.dk;
+	spf=pass smtp.mailfrom=toke.dk;
+	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=bbSHpDYx;
+	arc=none smtp.remote-ip=45.145.95.4
+Received: from mail.toke.dk (mail.toke.dk [45.145.95.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56DD1606A31D;
-	Tue,  8 Dec 2026 13:56:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56DD1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 016BE606A32F
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 14:00:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 016BE606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=toke.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toke.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=V7ZyOAjo
-Received: from omf09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 546A1160BF9;
-	Tue,  8 Dec 2026 13:56:14 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf09.hostedemail.com (Postfix) with ESMTPA id AEF4C20028;
-	Tue,  8 Dec 2026 13:56:09 +0000 (UTC)
-Date: Tue, 8 Dec 2026 08:56:08 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Chris Mason" <mason@kernel.org>
-Cc: mhiramat@kernel.org, petr.pavlu@suse.com,
- linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
- mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
- samitolvanen@google.com, atomlin@atomlin.com, jolsa@kernel.org,
- ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/4] tracing: Reject event references on coming
- modules
-Message-ID: <20261208085608.51ea3c7f@gandalf.local.home>
-In-Reply-To: <20261207201254.15208-4-mason@kernel.org>
-References: <20261207201254.15208-1-mason@kernel.org>
-	<20261207201254.15208-4-mason@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=bbSHpDYx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
+	t=1796738405; bh=klAcawQ6XeO4r/b8N9DBDX9BnLpFvn8Vd3njr+DqLRw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=bbSHpDYxo2TsTS37dwmxWnt3k1ewIZ/bQub6yifuRU00rrbusnjb6rGrTUkETd+Jf
+	 fsNUmFdLImt4NJDAtwwNAFDZ4PK9YWHwmioCMkI4F0VMOesRgiP25ZpJoC45gGtfEd
+	 j1M1DWNil1RWaPuMpuwlR5sAXKmE43cE/IywnkhlGX6yf0CroLT386J8L+v/Rp2Ns6
+	 ENNxBr1PqbMtTjWisRrVIzWCWIXmkJVkacArisETUVZnCp0INwfIIumirW4W9q0NO2
+	 FYJ5lQ1rZTxdce1QHqLkYzBx0WpLtfud2IH9kkQOdyFr6Kr1rK+9qy9eloHU2Z/GWS
+	 4GGFaYlyS1QVQ==
+From: =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+Date: Tue, 08 Dec 2026 14:59:36 +0100
+Subject: [PATCH bpf-next v6 3/6] libbpf: Call bpf_object_prepare_token()
+ when setting attach target
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -67,52 +55,73 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: AEF4C20028
-X-Stat-Signature: 44g1q9mf3gg687iqgp7yh4r9o3yioix6
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/9Y6W2Fd+Oaz3tlVzzPGyBcphYjtFrxM8=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Y07yn0/e0BuRsETavAdNDJeYfwAyDZUeOy7Jqhzep5E=; b=V7ZyOAjogm9NC4GxHXVKT/lqpFtHGHfNRsH9OKK68E1uqpZVO/+Q+EOioSyhSEB640BuCZHn8ryKJYu860KJuQwGRR6GzTC6UuNC8++CbmBcA0o0CtvYcZqHHIdPiC/ZBCHTk+MyW1ZLETJZnkKS98bCarzZsax10PFsLlaq1As=
-X-HE-Tag: 1796738169-357368
-X-HE-Meta: U2FsdGVkX1+udRb1pREaLSEAwX6Rh8GrPrHyyQ/POKdt8L0PQD7CeGCGSxK8fpBufjPR9A5TD0vvgrqJm9DmRiCR6G9EiSSkp3CMTGrkeI2DwBvty04TaSDJJkc8B042a0oHBhYZwRto8487FmkEoySbko8pz+iF8f6+NIx7XoBuaxIInrw3kJDy78D2wObuqQgxH07dvalYASHLrBo5kz6pxngHWuwljGmojIeyJaiUu1sxlSPf4s3XxBBC13LvVnfppjI6YLGEjj6PzPpwD+zKtjvfr4udssqBC3lIAWn6xxQtvkQ0wf5v0dl8YYBmqpwEVvcf3Z0NW3w5JOYNgrt8EBp7KDKW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261208-bpf-relax-get-next-id-v6-3-e021465980af@toke.dk>
+References: <20261208-bpf-relax-get-next-id-v6-0-e021465980af@toke.dk>
+In-Reply-To: <20261208-bpf-relax-get-next-id-v6-0-e021465980af@toke.dk>
+To: Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ John Fastabend <john.fastabend@gmail.com>
+Cc: bpf@vger.kernel.org, 
+ =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
 
-On Mon, 07 Dec 2026 16:42:27 -0500
-"Chris Mason" <mason@kernel.org> wrote:
+We need the automatically acquired bpf_token to be available for BTF
+access when setting an attach target, so make bpf_object_prepare_token()
+be idempotent and add an additional call for it in
+bpf_program__set_attach_target().
 
-> --- a/include/linux/trace_events.h
-> +++ b/include/linux/trace_events.h
-> @@ -431,7 +431,7 @@ static inline bool trace_event_try_get_ref(struct trace_event_call *call)
->  	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
->  		return trace_event_dyn_try_get_ref(call);
->  	else
-> -		return try_module_get(call->module);
-> +		return !strong_try_module_get(call->module);
->  }
->  
->  sta
+To avoid the move re-instating the token fd into a generated loader,
+clear the token fd in bpf_object__gen_loader() if it has been set.
 
+Signed-off-by: Toke Høiland-Jørgensen <toke@toke.dk>
+---
+ tools/lib/bpf/libbpf.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Hmm, does this break cached events for modules? There's a feature to enable
-events within a module when it gets loaded:
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index 4fc5cbdd5a5b..7f300bf10661 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -5335,7 +5335,7 @@ static int bpf_object_prepare_token(struct bpf_object *obj)
+ 	bool mandatory;
+ 	enum libbpf_print_level level;
+ 
+-	if (obj->gen_loader)
++	if (obj->token_fd || obj->gen_loader)
+ 		return 0;
+ 
+ 	/* token is explicitly prevented */
+@@ -10962,6 +10962,11 @@ int bpf_object__gen_loader(struct bpf_object *obj, struct gen_loader_opts *opts)
+ 	gen->opts = opts;
+ 	gen->swapped_endian = !is_native_endianness(obj);
+ 	obj->gen_loader = gen;
++	if (obj->token_fd) {
++		close(obj->token_fd);
++		obj->token_fd = 0;
++		obj->feat_cache->token_fd = 0;
++	}
+ 	return 0;
+ }
+ 
+@@ -16092,6 +16097,10 @@ int bpf_program__set_attach_target(struct bpf_program *prog,
+ 		return 0;
+ 	}
+ 
++	err = bpf_object_prepare_token(prog->obj);
++	if (err)
++		return err;
++
+ 	if (attach_prog_fd) {
+ 		btf_id = libbpf_find_prog_btf_id(attach_func_name,
+ 						 attach_prog_fd, prog->obj->token_fd);
 
- ~# cd /sys/kernel/tracing
- ~# echo '*:mod:trace-events-sample' > set_event
- ~# cat set_event
-*:*:mod:trace_events_sample
- ~# modprobe trace-events-sample
- ~# cat set_event
-sample-trace:foo_bar
-sample-trace:foo_bar_with_cond
-sample-trace:foo_bar_with_fn
-sample-trace:foo_with_template_simple
-sample-trace:foo_with_template_cond
-sample-trace:foo_with_template_fn
-sample-trace:foo_with_template_print
-sample-trace:foo_rel_loc
-sample-trace:foo_timer_fn
+-- 
+2.56.1
 
-I need to add a selftest to test this feature.
-
--- Steve
