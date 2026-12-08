@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.145.95.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796753102;
-	b=bGexJrpRsaG3BWQ9rfBZv8wCJj9QStCjMeQn55bTJoBrypLLnRUz7i895tfn5BnlEe78
-	 6GP1m1sAMog7Vlo43J5Ch9zhPgZwWsI4yCN6r09d077hSY8Yv0HBl9605KzJvQuyeIlPE
-	 TK6/k09a822ZFBs1MHCLq8giC/i4r6dlWTuak4UbPBvwJWQKmvH8SjFsvvHI9s19o4OnP
-	 c6TUjYLTJFudUEJQxR4G5BTz2Voj5Y8SoGHTk70SbkupLO7Lt4BiCbfLh+QVF+IK5ken9
-	 d+fLqaTOl9MmeuR2ZviBkTiJ744qoQiplHrnYiOT9N9AeiZvpxq/8coBU0Bjqp5eCqg==
+	b=guUzUnYDmG3rVgHk/1EB82Jvrnpl3drNBxAY6dg9JBbwKscSuJ4dJuxHfKoUFK/+jGgM
+	 7xiQiJ+VKB1KtJdRmomXQ2ZHw9EFKSbWDuU9rH0kOxzNwNmmciLvK/pfayhfAu063xfmS
+	 EY/tpDTTxGyPsGCrNQjausPs1WljEXJCX2uASmxiVOFn2K6nZjzl62UNijck2V+wXbjz3
+	 8ycZW5tIey04RGpEPk/Utf9KIZMj5/UzYWZkN00ewPcXtN+EUDx46JD7otoQY0/qyzpsD
+	 GBDg2sptazTgMfaF+DFPk37Ha1kayPHuxesdO+7KV4p5PEKDXP2XW65cgAtf3+5DZvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796753102;
-	h=DMARC-Filter:DKIM-Signature:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc;
-	bh=hb7svFbdz9BCi17sNTYLLoSTSBLb3+7STzkeKjsS03M=;
-	b=4XxostwZJCPN2+ezRYezXEjEa4Ba+LYljswAUCRWInpVCATwv1ZqkrIIqU3MNM2UOadA
-	 cwOMq+JgiP6Rl+ATTqxnW0oTaFRJ2fXO4hhLYppijNCXFTtvSsTXkoUdg3w8Yi5He6x/5
-	 GuxArGUOt4ZomoWNe1t8yWk13k84XJkRnq9yaCqOIYS7AbxHcjL5xaVEXdH6AXrKwB7cK
-	 TlKIwL4so9lTNJvtwx8oxwaGpAmpEl4tKA0ZYzSd0NlFyc7bVYHkkNF5yNb6TrhGXg+4G
-	 lLyYenuDioPMYEwplSuK8tgiE+TxBbnZsPnZlfY+sh4Lfg11XSBo3oTJCDuAMXATLqw==
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc;
+	bh=lKG3jbgxvLok3cyeTPaL6kyzkUXxeVFyQFZ20HEKS6Y=;
+	b=lOeodmgGV77cZB3PLuDB6mRTZJAwsO4q2hG3kElzGnCefsIQ4Ty4z5orfDuK534X0/x2
+	 Tw7P8FOdeEhv4xn+AG8n1kCqu2NXU1BlwbKAceSkJS30SlSQgpNRY6QRsfSmVJntkQpvP
+	 628Xo4S/Hney+vPkZxVcUivXUDHtyZ2pD/xJGTgLYPGsu5z0K7r+QXoz1G3b7ahQZo7NU
+	 8Qd3G6E6MuOM7WkXaAylub7YSiXsrGsf+WTcphox0j+R1s3QF4MdvllIo3mxgPxJ2NjSG
+	 NPIH/jHnyi+t/jwXs5NMFEj5bMtldrZyT/8KRKnT9Sa84INSakyuCDyUYtTn20n12tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=toke.dk;
 	spf=pass smtp.mailfrom=toke.dk;
-	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=MjKgRshZ;
+	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=Gb2DZ8da;
 	arc=none smtp.remote-ip=45.145.95.4
 Received: from mail.toke.dk (mail.toke.dk [45.145.95.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2B6F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD913606A32F
 	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 18:05:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2B6F606A32D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD913606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=toke.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toke.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=MjKgRshZ
+	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=Gb2DZ8da
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
-	t=1796753099; bh=i33eiz+E8pPrKMoD0RK5kmRzjtxJQ9jCVVZl1gvCfCg=;
-	h=From:Subject:Date:To:Cc:From;
-	b=MjKgRshZ2hIZrXLiSYf5H4xGGnl1etnM503TU1L/l7Iy4b3IBTBKECOmHO6ek43+G
-	 VzbYp7kgSIffUHcFmykBUs1j971fzm/8l1F7q0vrewJYc2xBYAEIvVsZzvYLloVO8c
-	 psmHsz+Ji/WRrkb2zK+ae+g0yOf5I52CA1KLN9LfDVB26ueumoXSiwXpbPcDsGV0KE
-	 WTgXa8775rdF341vE+wk43vr2bVqUGMZNWylFgIXL5xBcOnATYl7scsIb7Sq9UW1DY
-	 5cf7LM6UOqvgGDhUCvo2PstjHPk6FPudMn0a3kcaQ3fZbdsFzWw2OqtEtw/mRp1RRZ
-	 8KX6zlHGjtvzQ==
+	t=1796753099; bh=UbUYy5+7YXfifniTEOx+SBBo+3cfHcdlNl3Oeseab/w=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=Gb2DZ8dahSQCTleebMc7TqF62bhqNV8rIpGiQ5NnjLXfrFdUywZcR90XpZGb7RsaL
+	 DVjH8d8gmIcsouO0qFHlV+SPtXi5YG2Bfl9fp5Pyb915jzvmoIdXd+hmsn2d4WXrdz
+	 dyBvIJHxedbm85JWRCggLNiRX+Zp1AvKszAmGgHtY6vgqQ81n4JLI72Fy6xvwq8Kzb
+	 XXxNqMGT35lFKOwkJOF1B1291w50pb8Mx55Q/orsZ/xq77vSENP0B1Dz9ivVvMb0ar
+	 9BCy7RP2bz218dZOkwpRaQoNL0lu5P3ycu4+bXpvJuJ40cFRYWc3fDfqVP+7ZVM2sk
+	 bbR8zSt8zjwnQ==
 From: =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-Subject: [PATCH bpf-next v7 0/6] Improvements to access module BTF with
- bpf_token
-Date: Tue, 08 Dec 2026 19:04:55 +0100
-Message-Id: <20261208-bpf-relax-get-next-id-v7-0-92919eb64f08@toke.dk>
+Date: Tue, 08 Dec 2026 19:04:56 +0100
+Subject: [PATCH bpf-next v7 1/6] bpf: Allow BPF_*_GET_NEXT_ID permission
+ checks to pass with bpf_token
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,12 +57,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43QwW6DMAwG4Fepcl4mxyFx6GnvMe0AwbRZJ6gIi
- 5gq3n2BHQYHpB6t/P5s5yEiD4GjOJ8eYuAUYui7XNDLSfhr1V1YhibXAgGtArCyvrdy4K9qkhc
- eZcfTmBPSNoDGac3MJHLvfeA2TKv7LpaWJSg+/l7id/3JflzYJXsNceyHn3WFpNaOdZpCczAtK
- QmyKBUZRPLOt29jf+PX5rZOSLg1jjZOmA3QJZdIhtrS7w39lKGzobVj1WggYtobxcbQcGQU2XB
- AjLXR3iPuDfOUYZZbKmOAal80lveG/TcQ3JFhs8GAqrCmdFBt/nSe51/RUtIdKAIAAA==
-X-Change-ID: 20261006-bpf-relax-get-next-id-6d025833eee7
+Message-Id: <20261208-bpf-relax-get-next-id-v7-1-92919eb64f08@toke.dk>
+References: <20261208-bpf-relax-get-next-id-v7-0-92919eb64f08@toke.dk>
+In-Reply-To: <20261208-bpf-relax-get-next-id-v7-0-92919eb64f08@toke.dk>
 To: Alexei Starovoitov <ast@kernel.org>, 
  Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
  Eduard Zingerman <eddyz87@gmail.com>, 
@@ -76,102 +72,154 @@ To: Alexei Starovoitov <ast@kernel.org>,
 Cc: bpf@vger.kernel.org, 
  =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
 
-This series helps seamlessly run an application inside a user namespace
-with a bpf_token delegation. The need for these changes was discussed at
-my talk at this yeas's LPC:
+The BPF_*_GET_NEXT_ID commands are currently restricted to system-wide
+CAP_SYS_ADMIN, but iterating the objects themselves is not actually an
+administrator-only operation, so this seems overly restrictive.
 
-https://lpc.events/event/20/contributions/2441/
+In particular, being able to walk the BTF IDs is necessary for libbpf to
+attach to functions in modules. So the CAP_SYS_ADMIN restriction
+prevents some BPF applications from working with permissions delegated
+by a bpf_token.
 
-The problem the series aims to fix is one we discovered while developing
-the bpf-rbacd application discussed in the talk: when delegating
-permissions with a bpf_token, a libbpf-based tracing application works
-seamlessly when it is attaching an fentry program to a function that is
-in vmlinux, but fails if it tries to attach the same program to a
-function that's defined in a module. There are two reasons for this:
+Change the permission check in bpf_obj_get_next_id() to
+token_capable(CAP_SYS_ADMIN) instead. This is identical to what we
+already do for turning a BTF ID into an FD (BPF_BTF_GET_FD_BY_ID
+command), so we can reuse the check from that command, moving it to a
+new helper. We also reuse the bpf_attr struct member for the token fd.
 
-(1) When trying to find the BTF ID to attach to in the module, libbpf
-    uses the BPF_BTF_GET_NEXT_ID command for the bpf() syscall, which
-    requires global CAP_SYS_ADMIN.
-
-(2) Even with the issue above fixed, libbpf does not have the token
-    available at the time it does the BTF iteration.
-
-The first patch relaxes the kernel's permission check to make it
-possible to iterate BTF objects with bpf_token permissions, fixing
-issue (1) above.
-
-Patches 2-4 changes libbpf's behaviour around accessing tokens so that
-token loading is also done when setting an attach target, and adds the
-token when iterating BTF objects in the kernel, fixing issue (2) above.
-
-The change in patch 4 temporarily breaks the token selftests because it
-relies on the old behaviour. Patch 5 updates the selftests to fix this
-up. Finally, patch 6 adds a new test that checks that we can attach
-fentry programs to module functions inside a user namespace, which was
-the original issue resolved by this series.
+The other operations that turn the other ID types into file
+descriptors (BPF_{PROG,MAP,LINK}_GET_FD_BY_ID commands) are unchanged
+and still require global CAP_SYS_ADMIN.
 
 Signed-off-by: Toke Høiland-Jørgensen <toke@toke.dk>
 ---
-Changes in v7:
-- Use libbpf_err() in bpf_program__set_attach_target() (Alexei)
-- Rephrase commit messages in patch 3 and 5 (Alexei and Sashiko)
-- Link to v6: https://patch.msgid.link/20261208-bpf-relax-get-next-id-v6-0-e021465980af@toke.dk
+ kernel/bpf/syscall.c | 72 +++++++++++++++++++++++++++++-----------------------
+ 1 file changed, 40 insertions(+), 32 deletions(-)
 
-Changes in v6 (all from Andrii):
-- Lazily load token in bpf_object__set_attach_target() instead of on load
-- Change exposed API function to a generic bpf_get_next_id_opts()
-- Separate out the check and return when passing a token fails
-- Link to v5: https://patch.msgid.link/20261130-bpf-relax-get-next-id-v5-0-0a5507bc4d6e@toke.dk
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index b9cd3d50dee5..596d85c3dd4b 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -5114,21 +5114,50 @@ static int bpf_prog_test_run(const union bpf_attr *attr,
+ 	return ret;
+ }
+ 
+-#define BPF_OBJ_GET_NEXT_ID_LAST_FIELD next_id
++static int bpf_obj_id_capable(const union bpf_attr *attr, enum bpf_cmd cmd)
++{
++	struct bpf_token *token = NULL;
++	int err = 0;
+ 
+-static int bpf_obj_get_next_id(const union bpf_attr *attr,
++	if (attr->open_flags & ~BPF_F_TOKEN_FD)
++		return -EINVAL;
++
++	if (attr->open_flags & BPF_F_TOKEN_FD) {
++		token = bpf_token_get_from_fd(attr->fd_by_id_token_fd);
++		if (IS_ERR(token))
++			return PTR_ERR(token);
++		if (!bpf_token_allow_cmd(token, cmd)) {
++			bpf_token_put(token);
++			token = NULL;
++		}
++	}
++
++	if (!bpf_token_capable(token, CAP_SYS_ADMIN)) {
++		bpf_token_put(token);
++		return -EPERM;
++	}
++
++	bpf_token_put(token);
++	return err;
++}
++
++#define BPF_OBJ_GET_NEXT_ID_LAST_FIELD fd_by_id_token_fd
++
++static int bpf_obj_get_next_id(enum bpf_cmd cmd,
++			       const union bpf_attr *attr,
+ 			       union bpf_attr __user *uattr,
+ 			       struct idr *idr,
+ 			       spinlock_t *lock)
+ {
+ 	u32 next_id = attr->start_id;
+-	int err = 0;
++	int err;
+ 
+ 	if (CHECK_ATTR(BPF_OBJ_GET_NEXT_ID) || next_id >= INT_MAX)
+ 		return -EINVAL;
+ 
+-	if (!capable(CAP_SYS_ADMIN))
+-		return -EPERM;
++	err = bpf_obj_id_capable(attr, cmd);
++	if (err)
++		return err;
+ 
+ 	next_id++;
+ 	spin_lock_bh(lock);
+@@ -5926,32 +5955,11 @@ static int bpf_btf_load(const union bpf_attr *attr, bpfptr_t uattr, struct bpf_l
+ 
+ static int bpf_btf_get_fd_by_id(const union bpf_attr *attr)
+ {
+-	struct bpf_token *token = NULL;
+-
+ 	if (CHECK_ATTR(BPF_BTF_GET_FD_BY_ID))
+ 		return -EINVAL;
+ 
+-	if (attr->open_flags & ~BPF_F_TOKEN_FD)
+-		return -EINVAL;
+-
+-	if (attr->open_flags & BPF_F_TOKEN_FD) {
+-		token = bpf_token_get_from_fd(attr->fd_by_id_token_fd);
+-		if (IS_ERR(token))
+-			return PTR_ERR(token);
+-		if (!bpf_token_allow_cmd(token, BPF_BTF_GET_FD_BY_ID)) {
+-			bpf_token_put(token);
+-			token = NULL;
+-		}
+-	}
+-
+-	if (!bpf_token_capable(token, CAP_SYS_ADMIN)) {
+-		bpf_token_put(token);
+-		return -EPERM;
+-	}
+-
+-	bpf_token_put(token);
+-
+-	return btf_get_fd_by_id(attr->btf_id);
++	return bpf_obj_id_capable(attr, BPF_BTF_GET_FD_BY_ID) ?:
++		btf_get_fd_by_id(attr->btf_id);
+ }
+ 
+ static int bpf_task_fd_query_copy(const union bpf_attr *attr,
+@@ -6767,15 +6775,15 @@ static int __sys_bpf(enum bpf_cmd cmd, bpfptr_t uattr, unsigned int size,
+ 		err = bpf_prog_test_run(&attr, uattr.user);
+ 		break;
+ 	case BPF_PROG_GET_NEXT_ID:
+-		err = bpf_obj_get_next_id(&attr, uattr.user,
++		err = bpf_obj_get_next_id(cmd, &attr, uattr.user,
+ 					  &prog_idr, &prog_idr_lock);
+ 		break;
+ 	case BPF_MAP_GET_NEXT_ID:
+-		err = bpf_obj_get_next_id(&attr, uattr.user,
++		err = bpf_obj_get_next_id(cmd, &attr, uattr.user,
+ 					  &map_idr, &map_idr_lock);
+ 		break;
+ 	case BPF_BTF_GET_NEXT_ID:
+-		err = bpf_obj_get_next_id(&attr, uattr.user,
++		err = bpf_obj_get_next_id(cmd, &attr, uattr.user,
+ 					  &btf_idr, &btf_idr_lock);
+ 		break;
+ 	case BPF_PROG_GET_FD_BY_ID:
+@@ -6830,7 +6838,7 @@ static int __sys_bpf(enum bpf_cmd cmd, bpfptr_t uattr, unsigned int size,
+ 		err = bpf_link_get_fd_by_id(&attr);
+ 		break;
+ 	case BPF_LINK_GET_NEXT_ID:
+-		err = bpf_obj_get_next_id(&attr, uattr.user,
++		err = bpf_obj_get_next_id(cmd, &attr, uattr.user,
+ 					  &link_idr, &link_idr_lock);
+ 		break;
+ 	case BPF_ENABLE_STATS:
 
-Changes in v5:
-- Update commit message to match the changed code in patch 4
-- Remove now-redundant check for obj->gen_loader in patch 3
-- Link to v4: https://patch.msgid.link/20261130-bpf-relax-get-next-id-v4-0-807e2b53cc22@toke.dk
-
-Changes in v4 (all suggested by Alexei):
-- Reuse the check from BPF_BTF_GET_FD_BY_ID, so that the *_GET_NEXT_ID
-  checks become token_capable(CAP_SYS_ADMIN)
-- Only add one new getter function to libbpf (bpf_btf_get_next_id_opts)
-- Don't retry in load_module_btfs() if the kernel rejects the token,
-  just treat it like an EPERM (returning 0).
-- Drop the patch that automatically sets BPF_F_TOKEN_FD in bpf_btf_get_fd_by_id_opts()
-- Link to v3: https://patch.msgid.link/20261126-bpf-relax-get-next-id-v3-0-338e1d3077e7@toke.dk
-
-Changes in v3:
-- Update the comment on CAP_BPF in capability.h to match the changes.
-- Unset obj->token_fd in bpf_object__gen_loader().
-- Remove redundant bpf_object__prepare() in succesful test and update
-  comment.
-- Link to v2: https://patch.msgid.link/20261126-bpf-relax-get-next-id-v2-0-039e92757f9c@toke.dk
-
-Changes in v2:
-- Pass the right struct name to OPTS_VALID in bpf_get_next_id_opts().
-- Add the new symbols to the right libbpf version section.
-- Reorder permission checks in load_module_btfs() and check for EPERM
-  after bpf_btf_get_fd_by_id_opts().
-- Assign empty string to the bpf_token_path instead of '\0' to disable
-  the token.
-- Rebase on newest bpf-next.
-- Link to v1: https://patch.msgid.link/20261125-bpf-relax-get-next-id-v1-0-49175227c8cf@toke.dk
-
----
-Toke Høiland-Jørgensen (6):
-      bpf: Allow BPF_*_GET_NEXT_ID permission checks to pass with bpf_token
-      libbpf: Add bpf_get_next_id_opts() function
-      libbpf: Call bpf_object_prepare_token() when setting attach target
-      libbpf: Pass in token_fd when iterating kernel BTF objects
-      selftests/bpf: Explicitly disable token in token/obj_priv_freplace_prog_fail test
-      selftests/bpf: Add test for attaching fentry to a module with bpf_token
-
- kernel/bpf/syscall.c                            | 72 ++++++++++++++-----------
- tools/lib/bpf/bpf.c                             | 28 +++++++---
- tools/lib/bpf/bpf.h                             |  3 ++
- tools/lib/bpf/libbpf.c                          | 26 +++++++--
- tools/lib/bpf/libbpf.map                        |  1 +
- tools/testing/selftests/bpf/prog_tests/token.c  | 53 ++++++++++++++----
- tools/testing/selftests/bpf/progs/priv_module.c | 15 ++++++
- 7 files changed, 147 insertions(+), 51 deletions(-)
----
-base-commit: a1cee05b9e57ac871fbc20ff7dfc093b22b9923f
-change-id: 20261006-bpf-relax-get-next-id-6d025833eee7
+-- 
+2.56.1
 
