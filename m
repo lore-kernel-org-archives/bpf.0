@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796725322;
-	b=Y8uOSCUTP6yv4lLWIAgYqobJB8A4yhOX5gpRgFXmP8uZovqvM5GG0ERMf3WhhrqgFVJ4
-	 XucNrxGyKhIDkUF6XksLmeRmYivArMquY2iRgu8PHvndrVjFlsxXNPdUi1+kh9zXOtloU
-	 L2MR5HbLuQH21nPE70DR1Y510/uYsm+qrjHHkgXR8VRIRNwybhr2wIeIj6UlAb5iDSpeA
-	 JtV9gZWaLTerJTRz5m5hBcL3WWuU5yeQUYgaOxWFC1e/mqprP2yAXUUNUujj+QG2+r1Yv
-	 XM1JrwWQI65zl1lgkz2MZk0/etGyL5Y051prciMS3gZmyWGRwrXKyQHKeR1gEEIRMug==
+	t=1796725323;
+	b=lgMY/O8YIvMEJv35ouaWNRzXISASQSZpZOcrl/bl6CXVJusjxeipQBbGouCyU346yVdl
+	 GbpsMg7109cgjtRnhr6QfCRONidP+JhDzN7y4yZdWGDUOpO9z7/389M6mpAxKh23EXs92
+	 q4byQ4BsKCVcNcOirqIE/alMjix3lwXcu140JO25A8ImGKt1aRr2qm47x4235iXEFreG/
+	 c2BpQi5YgPUwOvEBsYtQa2s6CB2Rou3MFi/S0pO7CkGrpwlgfhBgC2/iI86dhqpbjrrlH
+	 FmSwSKg6PRj3sxtdWSqmG0gLjf9tjqNvtRJiCxuXXikf1FyXATjScbAqA5xlW2IDqjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725322;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725323;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=okUnuI/n5hG9zCVCVuHtVn7d1ZBIH7ulO6ywVE2928g=;
-	b=o/ALwl330o/1VhR4ZrvU7ESIxrEwByvq0p2CP0OlciykbHaneqbslv8ywLdV/mh08nHE
-	 6B8b/P/hi1UU+1SJxkNQFLcPIywckaf2Xtslb5aXciu9yob/x3MOOdJa9r7KEpHBkNeZl
-	 6H67kBLeBbvZd3eU+F9ujkOVH+pn21tZzPVvMRYiSfbishrsERJEDx9gmlX5AzDYmuUDI
-	 cM3Klv6bxJNvzFIKqPOvP2no91m7zj7IoIX+uQwqEUDbwyk0uzBF0JRqRcbmDv92YZi3i
-	 kHth6/EEuxX+X7jmh+QTyLezTqTGTNcffP2eS8HXdS8nUCpTKGDI8x6OqXgr54yivkw==
+	bh=4XuBNg0y4+z+9vFXVkIWQbtbK9YsAgGtKUlMcg1wr0Q=;
+	b=VYIsiL+dTjtSppHZesVlOs1FTkpNFKkU+OuMnkR2QQ3/T9S1p7j++HKfrqeXb20PbOqS
+	 sXcaajMk8r/gB59VSlggfx5O0auOrIWAC1U2mK4ZmpGsiyVtkx8C/FEPgvPdiKEex8+Zm
+	 2EDjheClOClh/uen0S1A21bJ+tulCcZeZAwYYDQVSbG3RIw3Ne6vKrn/VLjRIOyLNRwlI
+	 nagD9rsyb1PYZPpzAlH3phbNT5E6KE0D/FkkXveK/rQr1/u+tjg1fwi7ioUsafhaRTVRT
+	 RFvYV181PhaXl0VItkJ9cSHz+6JdMZYmA9459ozkeoWPkJXpDSHphorU9un7luvhC1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avl6gvqI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aobk7sDE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9033606A334
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 10:22:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ACF6606A339
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 10:22:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avl6gvqI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7727D1F00A04;
-	Tue,  8 Dec 2026 10:22:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aobk7sDE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CAC41F00936;
+	Tue,  8 Dec 2026 10:22:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796725322;
-	bh=okUnuI/n5hG9zCVCVuHtVn7d1ZBIH7ulO6ywVE2928g=;
+	s=k20260515; t=1796725323;
+	bh=4XuBNg0y4+z+9vFXVkIWQbtbK9YsAgGtKUlMcg1wr0Q=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=avl6gvqIxUcx5j18Z0hytxOTOOZqv397b+sHSghBlpTv72eD2f0NHkngvt9RvIOg7
-	 O0f1/3XGjKXcgy8h50n2dy5BUy9jQ3qsOEwE73bejw0j6tKx4rWBJ362j5Ds4EVtZw
-	 GZ3GRd7pA43FJbqbxgCUoBa4HgMHU7PfUyDclGnj9S1CFXxMvpxOR5WbNQAzbPH+Ma
-	 m99pff02Y1KHs52UClWWKTS54knImazvgLWBMNmnWdF1z0Goq/Ot47akuh7M3m9s8v
-	 YiH4Nns7yeQNoKNrk1DFGZHXm09WxJsODkbJQcmQh5PK36FoODGmYEUS8iYpdxYCRp
-	 Ky0NOh2EDenCw==
-Message-ID: <sashiko-outbox-256169@kernel.org>
+	b=Aobk7sDE9rgOq+E6i9PB8Loh0XIPcY3I7JjrHJgS4OtkDB38D1CSzO37uswflw0lT
+	 NsPT2gurvodZazk8V3AjwS5NbWMYupg/ylhOJrlvsONZvvHHxEYrJ52Txk3YlTi1dI
+	 RKjQF1yYriyHnhCy4Hw81C431hYU1EDP8m0Gt7EY9aAWqEB08nzrcL+nB+v5Psvlbx
+	 ubzk56tLlymCKh7OMNvLcMWJVCn7163xF2BfjQzCKS60NgJomITaq9WD3HiHgO2PaA
+	 D7FUzBVAhEoh2by+Fe7a2ORWXtplJnjd9IINe3OwbL0QiGZQyzp7v1/3CbbUO3xn/a
+	 XX1IJDoOmbSyg==
+Message-ID: <sashiko-outbox-256172@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2 04/10] ice: restore the default XPS map after a
- netdev TC change
+Subject: Re: [PATCH net v2 07/10] ice: take the switch rule AQ error from
+ the response descriptor
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Petr Oros" <poros@redhat.com>
 Cc: intel-wired-lan@lists.osuosl.org, bpf@vger.kernel.org
-In-Reply-To: <20261207102028.1027184-5-poros@redhat.com>
+In-Reply-To: <20261207102028.1027184-8-poros@redhat.com>
 References: <20261207102028.1027184-1-poros@redhat.com>
- <20261207102028.1027184-5-poros@redhat.com>
+ <20261207102028.1027184-8-poros@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -65,63 +65,58 @@ Date: Tue, 08 Dec 2026 10:22:02 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ice: unprotected vsi->tx_rings access in
-  ice_vsi_cfg_netdev_tc()
+- [Medium] ice: ice_aq_alloc_free_res() drops ENOSPC on shared MAC VSI
+  list alloc
 --
 
-commit 776f7a3c0e45fc0204f8b10abb01e71d025a43f2
+commit b351d5dc1f19a6fcbee13290c0d3a4cf0d6b2758
 Author: Petr Oros <poros@redhat.com>
 
-ice: restore the default XPS map after a netdev TC change
+ice: take the switch rule AQ error from the response descriptor
 
-This commit clears ICE_TX_XPS_INIT_DONE on each Tx ring in
-ice_vsi_cfg_netdev_tc() and moves the ice_vsi_cfg_netdev_tc() call in
-ice_vsi_open() before ice_vsi_cfg_lan() so the default XPS map is not wiped
-right after being configured.
+This commit reads the admin queue error from desc.retval in
+ice_aq_sw_rules() instead of hw->adminq.sq_last_status, translates
+LIBIE_AQ_RC_ENOSPC on rule addition to -ENOSPC, and updates
+ice_vsi_sync_fltr() to check err =3D=3D -ENOSPC.
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_lib.c b/drivers/net/ether=
-net/intel/ice/ice_lib.c
-> index 910951a179502..c54b87e2ce470 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_lib.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_lib.c
-> @@ -3267,6 +3267,12 @@ void ice_vsi_cfg_netdev_tc(struct ice_vsi *vsi, u8=
- ena_tc)
->  	if (vsi->type =3D=3D ICE_VSI_CHNL)
->  		return;
-> =20
-> +	if (vsi->tx_rings)
-> +		ice_for_each_txq(vsi, i)
-> +			if (vsi->tx_rings[i])
-> +				clear_bit(ICE_TX_XPS_INIT_DONE,
-> +					  vsi->tx_rings[i]->xps_state);
+> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethe=
+rnet/intel/ice/ice_main.c
+> index d06bd5f28509f..bbc20f362c440 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_main.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
+
+[ ... ]
+
+> @@ -383,7 +381,7 @@ static int ice_vsi_sync_fltr(struct ice_vsi *vsi)
+>  		 * should go into promiscuous mode. There should be some
+>  		 * space reserved for promiscuous filters.
+>  		 */
+> -		if (hw->adminq.sq_last_status =3D=3D LIBIE_AQ_RC_ENOSPC &&
+> +		if (err =3D=3D -ENOSPC &&
+>  		    !test_and_set_bit(ICE_FLTR_OVERFLOW_PROMISC,
+>  				      vsi->state)) {
+>  			promisc_forced_on =3D true;
 
 [Severity: Medium]
-Can this race with ice_vsi_rebuild() freeing vsi->tx_rings?
+Can this miss MAC filter overflow handling when a shared MAC filter
+exhausts firmware VSI list replication resources?
 
-During a PF reset, ice_rebuild() calls ice_rebuild_channels() after
-ice_vsi_rebuild_by_type() has dropped vsi->xdp_state_lock and rtnl_lock.
-ice_rebuild_channels() then reaches ice_vsi_cfg_netdev_tc() without holding
-vsi->xdp_state_lock, rtnl_lock, pf->tc_mutex, or rcu_read_lock().
+When adding a MAC address already present on another VSI,
+ice_fltr_add_mac_list() calls ice_create_vsi_list_rule() ->
+ice_aq_alloc_free_vsi_list() -> ice_aq_alloc_free_res() to allocate a
+VSI list.
 
-With ADQ active, a concurrent mqprio qdisc delete or replace can enter
-ice_setup_tc_mqprio_qdisc() -> ice_vsi_rebuild(), which does not check
-ice_is_reset_in_progress() and frees vsi->tx_rings synchronously:
+Unlike ice_aq_sw_rules(), ice_aq_alloc_free_res() returns the raw status
+from ice_aq_send_cmd() without translating LIBIE_AQ_RC_ENOSPC in
+desc.retval to -ENOSPC, so it returns -EIO.
 
-CPU0                                CPU1
-ice_rebuild()                       ice_setup_tc_mqprio_qdisc()
-  ice_rebuild_channels()              ice_vsi_rebuild()
-    ice_vsi_cfg_tc()                    mutex_lock(&vsi->xdp_state_lock)
-      ice_vsi_cfg_netdev_tc()           ice_vsi_decfg()
-        if (vsi->tx_rings)                ice_vsi_clear_rings()
-                                          ice_vsi_free_arrays()
-                                            devm_kfree(dev, vsi->tx_rings)
-                                            vsi->tx_rings =3D NULL
-        vsi->tx_rings[i]  <-- use-after-free
+Because err is -EIO, ice_vsi_sync_fltr() skips forcing promiscuous mode,
+re-arms the filter changed bits, and causes ice_sync_fltr_subtask() to
+retry endlessly while repeatedly logging "Failed to add MAC filters".
 
-This can cause a use-after-free read or NULL pointer dereference of
-vsi->tx_rings, or a use-after-free clear_bit() write to a ring freed by
-kfree_rcu() in ice_vsi_clear_rings().
+Translating LIBIE_AQ_RC_ENOSPC to -ENOSPC on allocation failure in
+ice_aq_alloc_free_res() would preserve the overflow path.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207102028.1027=
-184-1-poros@redhat.com?part=3D4
+184-1-poros@redhat.com?part=3D7
