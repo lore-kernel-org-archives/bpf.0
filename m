@@ -1,111 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796689671;
-	b=fRxXcXBjv0i+82F3eqcISQ7MfARWs0qgMnEx5+/kBOZ2udBerX2br6oug7CjZPAKcDOC
-	 6KwD3ZJsIsdHxAh7y1uO+AnCIzU6nUOAcELUc0qDLqtHEhVR3RpgpFS9p5fCsvnQwg+3v
-	 w+GPJyqyacbTANZ7hqclEKGyAzNbvW3vHDZMwoOUEx4m/8cFr9WZaqk7cVWkRn7tVqlNm
-	 9bGotaLJhffc77O8cHMrphUGpyuRX5zb0P+AqkKbG92jEYZdlSNXku/DESTPt3dLLr2WX
-	 2yjr2NBC4/54w+bykrxXrDras6oNwlA8L3ws4V5XQvKdJdLrWgry6evM67g+pioOmqw==
+	t=1796690077;
+	b=adt/RhbIKVBvK3FdcBqOKuIXqsJVQxeowzzuc2U7Q/GRjCbYmJf02jA1S9Sb0OFP0fvh
+	 Ys6k65e5T3pVy3vO8WTyyJO/8F2rzqorMoktKSySIP5epa7BuIlTtt8iuByo2lGFp3iwK
+	 PS89XIhhvt4Wrb72eOvgWIpDhDlSjQqB0dcFb77VFrmRpAwMvKEXkOL4Ys9JvkLEv39gh
+	 YQ93pRtHiCvaLv/3ph2xI0bhgkFh7TDP+G6e32VDePIun06+ka6psECLd2hEnnPNk7Cg8
+	 qnqEStSyEDErcY+FiJWI4EcYoCx0fqyKPlKbVBodOxn6WRKTHQgaJlKSdIGffyVP14g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689671;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=52Pz9OCXS5Z+7F7teh26TKgNOiHgnKZQoCepH7aT3v8=;
-	b=jkMUAlkPOluzBY4FjzyyhIbL5/0/74ElnHVNXmuSVTrPkC828o/fZg7msoYyajKY2AAR
-	 K4FhnjhjrT2k3fp+YoJVDEiyRtjqpM662qsb9vBg30pAOheXz2kXQM4RQRxb2nI/YAwMy
-	 1NDdDwlGG6KZpGE+Wo83YqDUxgFl3rq4DN6zTHIAg4yQgfWdlTmuuKs2SSn2/i8EJi/WU
-	 0WMNAHj5/owqPABy8LsH1+iaxm+V5hSJdzmCgrIMREFvVcOg8id04uDuX2yOMCefogErT
-	 Q7QgkTDbyiQw78Oplh3bqqqpwKxby6kclnhV+gxE8m0LNiOujpwsQzc9QijrmId0f8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690077;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=cZ3w2qWPPcBKMe4mU3V23nNmgg7Zt9FWzf0AVORvg0I=;
+	b=NpP+wtCKuUZ0/Y3YER5ONrX46M1WxdyP+pmua8LZn7+DKt6ReDO+9yq7S2oUDcf+hnYt
+	 ennvF19wmhy9hSnZVpQmbs8TSESjq1hmYh3XOjfsOMTvubDBFA/PxDNPnhI4L+1+AiDKl
+	 92R0Mgkd6iO30xyjUzhc8BSseq4zGxNy782eAJdEUApczeP2ErF7B51Qjz8BoUx5PToVa
+	 FSwYYkqtpcN/NjF45Wse4K0BXOIK8RbhG/cmVd/bC9arEIJ5WzYYEBXOSTxLnMuL9E8cv
+	 9nn7JHhvvaW8CyA1A4n9VDHDD51AnRfwXhW2T3aVGVu+vDidOKfM3B4e//r2NFK1LRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hN4q2iST;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1Cm1pKr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E83760A2614
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 00:27:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30659606A6A8;
+	Tue,  8 Dec 2026 00:34:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hN4q2iST
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5AB41F00A2D;
-	Tue,  8 Dec 2026 00:27:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1Cm1pKr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AE7F1F00A07;
+	Tue,  8 Dec 2026 00:34:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796689671;
-	bh=52Pz9OCXS5Z+7F7teh26TKgNOiHgnKZQoCepH7aT3v8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hN4q2iSTT1C9JX/3xbzi447lrag3hajAV440s619DJHsfcyR5wpcz0VfSKa03UqwQ
-	 zPNcUHyMQemVuGnfxM3vONghsTZtUpHm6/8oAHuffJoce2Bgz9medqXaNKbRIWIXmG
-	 FrDSEe6DzeTXwSrqwB4aibZffclwzmNYXi3s454TndQcte/56UrdD5Br6elGplngzU
-	 HePqwrvftYKOj98G1VEbQsaaOUWxROfuNbD3GlgHBQX1X59RDv/e8JJJIFe9n1Aasu
-	 /oyiw9s7a1w2drZ+B924lA1N6nFvak/8+hnwxXG4rUw4uZ8WDmiNESi92LoBluD/Aw
-	 9ZIHVGDxa0zBg==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id E998C780069;
-	Mon,  7 Dec 2026 19:27:49 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 19:27:49 -0500
-X-ME-Sender: <xms:BU8Xa9bWbucQemJDlW0_pe-agAfHcyeE_57D64YJpAeXqCII5mwfsw>
-    <xme:BU8Xa_OQDJxy8fypYLOzC4Ki81CWt4dny5KRLUZIesXgE0vV8S7jqq0L5-kqlObiW
-    f6lcg2DrtcpKuXj_-SjSIq8SP2AbHGO4oqDgEIxqoEX8PwtSSP3ols>
-X-ME-Proxy-Cause: dmFkZTGLPm01HCBN0F6rdd8JvhLn4uxFbYkeoE31SnuNIEUZhhHgL3S0165a9XkWi2aMVk
-    8rZXoRi59hzDjBqAbEZtQvitdMe+jEKAwWYVeGNyF/FwDA2TQ3/OAGbbF5v4L6Ta4B/+La
-    MwCCH1+mWd2l2SLejnNzRcnuylRBJfdMeWSj8phGtbKhhZzlMDUe8xNlzQ8NB2xWHkxFVj
-    PudPZKb/4KMw2PMp4/JJKH3mnMay7LVBK0MUr8E7DuF2KOkykBNtdiTuJeb+8FjfeLyiw4
-    emhOw784hD78CngULix2GyDQbpKXpWcz0YLaBxsP4+5SkgTBCTV9vLnkNv9YN6ny/f1olQ
-    kcaPh3lAr8NznXd3U70JmauEKDFTLOd6RX550aY+y7OXqTGlr0SiQVKJclrXGRc4Idz5H1
-    8dIDhnF39qEirjULMSMY24CDiutIT79nC0XY+Y+r46BCwmWAOVqoZ9X8AOXu2b36G7KXTC
-    yJ7HlobErG/guca+DiUFHEwhUcn6CrYr6jkHtti1uO0O968qtKDcxd+9/Ja2mG2mAt5wVg
-    pFTjM9meApAD8V4Ydldry8r2vQmtbpZVCpu8CSHcI72jtBnAMRA+U4sL5SGfz9gtkkyIhj
-    9RtSbSs+gYtjh2qPGztBcbTX7RjpX0bWVg4SADCh79Z+kGbHl7tI/+SwCvQw
-X-ME-Proxy: <xmx:BU8Xa88hNBN1NoFhlKrFklVWw78RxSDZU8KFwXFQ6l1IOcDUzZ42mg>
-    <xmx:BU8Xa6CU2Xqe7LTEWnjM2KXUowBV2CnE-AoasIRCYetufiCgTCwIZw>
-    <xmx:BU8Xa-H_eerxvTWrGCkZtypGUviNthF68uA5R-TUfUko6VAExl00HQ>
-    <xmx:BU8Xa5D7zlCLHvdxDozlxJQdAno1iD9UlcosQVoGR4dzQCG5UJlKsw>
-    <xmx:BU8Xa3e9RSb4IVsEwbN7YjjTWo8uMYhhcdFSDhu3Iw78uTrdaZ3LImGo>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 94C91F6008B; Mon,  7 Dec 2026 19:27:49 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
-From: Chris Mason <mason@kernel.org>
-To: bot+bpf-ci@kernel.org
-Cc: brauner@kernel.org,
- oleg@redhat.com,
- ast@kernel.org,
- daniel@iogearbox.net,
- andrii@kernel.org,
- bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- felix.kuehling@amd.com,
- amd-gfx@lists.freedesktop.org,
- akpm@linux-foundation.org,
- peterz@infradead.org,
- mingo@redhat.com,
- kees@kernel.org,
- tj@kernel.org,
- bsingharora@gmail.com,
- eddyz87@gmail.com,
- memxor@gmail.com,
- yonghong.song@linux.dev,
- martin.lau@linux.dev,
- song@kernel.org,
- jolsa@kernel.org,
- emil@etsalapatis.com,
- ihor.solodrai@linux.dev,
- jason.wessel@windriver.com,
- danielt@kernel.org,
- dianders@chromium.org,
- kgdb-bugreport@lists.sourceforge.net,
- sched-ext@lists.linux.dev,
- linux-mm@kvack.org,
- martin.lau@kernel.org
-Subject: Re: [PATCH v3 2/7] fork: make init_task the parent of idle tasks
-Date: Tue, 08 Dec 2026 00:24:50 -0000
-Message-ID: <1796689489.1.21264.0@kernel.org>
-In-Reply-To: <655043a6853fd574bf7e18e565b09a110b5a1e18559023be48305ce7052c9f87@mail.kernel.org>
-References: <20261207195925.14861-3-mason@kernel.org>
- <655043a6853fd574bf7e18e565b09a110b5a1e18559023be48305ce7052c9f87@mail.kernel.org>
+	s=k20260515; t=1796690077;
+	bh=cZ3w2qWPPcBKMe4mU3V23nNmgg7Zt9FWzf0AVORvg0I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=l1Cm1pKrohJBupNuswfyt4eNZUWVYSpzZaoNEnD7gLgtDbn93i5LG2s1834FO/kF8
+	 rnhN7Y03s+3tCTHSOs6ena/ArmVz6fLrXIgQZLdmXHsWyngmxJJFYfvVbY6gHEGJBn
+	 mlZv8JoPIPoGjzPayrthhj5AdjiuJMJrZIFxmZrBlLA6nKO0YDTdB2V/fRHNkYAm5P
+	 WV3W1cDYtKLHJWeHn0toLza8306ndHS7Lfd/EDxF4ulbq5RvmwXd+MNmJBorg9eWRN
+	 AA1uEthhz3YPLKeKoy1JJtnAVgmQhO9m+LuoFgX84VrPp9F76DJg5jAcROVgIWV8+C
+	 /E1Uwp9dP8wQw==
+Message-ID: <sashiko-outbox-255467@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC v2 15/21] exec: switch time namespace after dropping
+ exec_update_lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
+ Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
+ Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
+In-Reply-To: <20261207-work-exec-update_lock-v2-15-74de97910ece@kernel.org>
+References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
+ <20261207-work-exec-update_lock-v2-15-74de97910ece@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 00:34:36 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -114,25 +63,81 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 7, 2026, at 5:29 PM, bot+bpf-ci@kernel.org wrote:
-> b637a328bd4f only added dump_cpu_task() and rcu_dump_cpu_stacks() for RCU
-> stall reports.  It did not touch fork_idle(), idle task parentage or
-> real_parent handling.
->
-> The problem described is that fork_idle() lets idle tasks inherit the
-> forking thread of PID 1 as real_parent, and that thread is not
-> reparented when it exits.  That predates the RCU commit, and readers such
-> as sched_show_task() or BPF programs are only the victims.
->
-> Should the tag be dropped, or changed to the commit that made idle tasks
-> children of the forking thread?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] exec: exec_task_namespaces() after exec_update_lock unlock
+  races readers
+--
 
-The stale pointer is older than git.  It looks like b637a328bd4f is where the
-kernel started to read it: dump_cpu_task() passes idle tasks to
-sched_show_task(), and that prints the pid of their parent.
+commit 52ca31fc3d4a46da3022efa465ae357cf75d1f26
+Author: Christian Brauner <brauner@kernel.org>
 
--chris
+exec: switch time namespace after dropping exec_update_lock
+
+This commit moves the exec_task_namespaces() call in begin_new_exec()
+from under exec_update_lock to after exec_update_lock is dropped and
+security_bprm_committed_creds() has run.
+
+> diff --git a/fs/exec.c b/fs/exec.c
+> index e039313cefee9..0771d98434a4d 100644
+> --- a/fs/exec.c
+> +++ b/fs/exec.c
+> @@ -1272,10 +1272,6 @@ int begin_new_exec(struct linux_binprm * bprm)
+> =20
+>  	bprm->mm =3D NULL;
+> =20
+> -	retval =3D exec_task_namespaces();
+> -	if (retval)
+> -		goto out_unlock_exec_update;
+> -
+>  	me->flags &=3D ~(PF_RANDOMIZE | PF_FORKNOEXEC |
+>  					PF_NOFREEZE | PF_NO_SETAFFINITY);
+>  	flush_thread();
+> @@ -1353,6 +1349,11 @@ int begin_new_exec(struct linux_binprm * bprm)
+>  	 */
+>  	security_bprm_committed_creds(bprm);
+> =20
+> +	/* Switch time namespace now that the task has a new mm. */
+> +	retval =3D exec_task_namespaces();
+> +	if (retval)
+> +		goto out_unlock_cred_guard;
+
+[Severity: Medium]
+Can moving exec_task_namespaces() after dropping exec_update_lock let a
+peer open the pre-exec time namespace under post-exec credentials?
+
+proc_ns_get_link(), proc_ns_readlink(), and pidfd_ioctl() for
+PIDFD_GET_TIME_NAMESPACE hold exec_update_lock to keep ptrace_may_access()
+consistent with task->nsproxy.  When a non-dumpable or privileged task
+calls unshare(CLONE_NEWTIME) and execve() into a dumpable domain:
+
+CPU0 (execve)                      CPU1 (peer)
+begin_new_exec()
+  task_exec_state_set_dumpable()
+  commit_creds(bprm->cred)
+  up_write(&exec_update_lock)
+  security_bprm_committed_creds()
+                                   proc_ns_get_link()
+                                     down_read_killable(&exec_update_lock)
+                                     ptrace_may_access() <-- passes
+                                     ns_get_path()       <-- old time_ns
+  exec_task_namespaces()
+    switch_task_namespaces()
+
+This lets the peer obtain an nsfs fd to the pre-exec time_ns, leaking its
+identity, pinning it alive, or entering it via setns().
+
+Separately, because task_exec_state_set_dumpable(TASK_DUMPABLE_OWNER) runs
+before exec_task_namespaces() freezes frozen_offsets via
+timens_set_vvar_page(), a post-exec peer with CAP_SYS_TIME in the new time
+namespace's user namespace can write /proc/<pid>/timens_offsets first.
+
+Preparing the new nsproxy and freezing offsets before exec_mmap(), swapping
+current->nsproxy under exec_update_lock, and deferring put_nsproxy() until
+after the unlock would avoid holding exec_update_lock across allocations
+and teardown without opening this race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
+update_lock-v2-0-74de97910ece@kernel.org?part=3D15
