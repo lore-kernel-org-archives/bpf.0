@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796751241;
-	b=RCarc4XB4UM/NHPykGllNxvxBt0981Kt3GTBZkQGpVhgmrjwwyEhwAu2nh1GC+aG6SR5
-	 YZnC3gc/YoGOomBzRPH8uRHo7AIxgv7zm7q2ykB/GUQ/+t+I+78IgLP0oMF4VvzFirGLb
-	 g2ObnbpQEBQmG/Kjh83csStJjiKnY9+3y18ILooQWvigh4vwBpArHUN4z2dg58reH8inJ
-	 iAD6C/jaJsTbB+36VJVFwV8EaAiEDoNcRPRBdVWo++VH/wTKAuqKWjWyE9d+exxlINlAx
-	 Mwuz0oSKSb8/5ELJFsAZKEQq9RGac7bMr1lsOIn3sgBJ6OxIAX4stBFw65RP1IC3kcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751241;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=luze2yDt8b0RK0RN0FcC0Rj0AiKjo7bLMU2z+EmI56g=;
-	b=SWxR2MY/teLPqPi3TmQkxmBILijB/6Hd5DvcjUYMOqBfiuA4vId0CfQePJ3Y3kQU3pmx
-	 wkXt1bRu7XEypjimsqvjT2RzbhpePhyzGJMJIkV3xXJDbuRXaY2ffVhzefSV4Z3GgP+Iz
-	 Ut632npTeGicOA9+9k0WgnW5+1Dkdl/dTUa0qImPDZPImrIOPMhiCTi9RZNxRnW/nAeJq
-	 QoRta8T1/w+3QepTvM69OrH24sJEFt3oh5qgjodVtj+uedRjF9QXOmkv4Y/CueujBAYmP
-	 JsVoVF7p2BGP3trlA7ro4zkUBsRGJc4B5S5Mska1kYO/mkms22sxIZDxzJWoDCIsPFA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fZHmLvf9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796751653;
+	b=Yg8FR7p9L03WjdRt0JEVX8bGucpOH184TlNjQQP7f7eRiZ08jvRbG2coaGhwtMS2DRwo
+	 3cCXjPMlWlr5CvT4aPX0Kg2zKRYhIylsDOuggs+7YEEQXmKjyldTPbLs24d1bXWvjHnXv
+	 sg3TWhx09nMYZxvl5gi56IXCnuVFOBmD/b/DRHAC8pGHn87cqo+iKH9+c9UgCnCotKspz
+	 qBeGiiqot6v+7so6mJ2NvlMhGcATT3VReqd1HCZ+H1kMj/4SV0m25cU4AQBNMz3UkiMJz
+	 ugymb3yuNQ76fBv6beqr2hqKFeJaIWzZoRuj+sMHcXRh38gKlc4/gAWg1D9GzlFSbOg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751653;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=8H/Nkcwda6mRuGwrcHL66gH83UaZhwxhI67svf3GAnA=;
+	b=mFVkCnPqcppWnEBd+t1sFn77wXnDZKbtY4fez7Tsnalwdft+FQmLwsk1EwfV/569D3af
+	 1UWuF7N0fULkRLjzY+wgZvBJLlBKuZf8dh0MS8KyeDQ7OWPqWlGbhlhh9+K2qUi3ApKTv
+	 KvjsxCVW2rHTVDx1a2Vr20vAjTWBsrHIlDWuIb6l5DX8lmgJUiGwinxVMVGOY2t9TPFiF
+	 VghM0k8TQjMIxKE+e5D0/Ai3f1dtApyvFxdaciLJdfi65cYlPf0j91TVbp2+Vh9I272RB
+	 Dh3j0jQtsuDLuwSvM1KhPdc/1nlVvsXpH5KIA6xNnNLDwKeRq7vFhM5FB2rKTR5BdDQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=RHtUfbTi;
+	arc=none smtp.remote-ip=216.40.44.16
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC4F4606A31D
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 17:34:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC4F4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E421B606A68C;
+	Tue,  8 Dec 2026 17:40:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E421B606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fZHmLvf9
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-492690dd5daso75543f8f.1
-        for <bpf@vger.kernel.org>; Tue, 08 Dec 2026 09:34:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796751239; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dLUf39HeW6tDdJ35iqE+tT9vEOW8pV90uDYhsTkz1JpEu4ybW6oeRfXSvooF3giw3j
-         3Dju93rdc4Q/PkmW1NzhgiNK76wDOUvVTTk0/VTN8zBhqfAoM3wvgZIR4Zf9l+zFbpa5
-         YLaUKOF0mdMOty1eYvPtQR2MAIpWz9rBfWqcIuGWa7dza8tKyfV92rb+9SawB2oN+Wmj
-         rirsFK4lgCDlGhu3wpJDpiLY6eeiZrjT9wnKNV+sbrQCFRVes5ylx20+4EHxs4SRQZen
-         VP67Bbfr9ifx72VGySXpRLz8HMKWH3FE3fqrPfCwD9yLpbkFHM34gL9vQQryE0ZSIesB
-         zAUQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=luze2yDt8b0RK0RN0FcC0Rj0AiKjo7bLMU2z+EmI56g=;
-        fh=Xaj2SFFYoeHlKqo29jz3hd17Kq7mPQ7L0YPLyBQq/N0=;
-        b=AW5jMRJy4D+2Dm3kGpcgy8sbEcrhMwl0efcDP8jO1Gw624wUD6JbCJoSMvxdcR79ba
-         EIraFUQFBvkMoXc/pvgFbgcbnIAA950ZsM7PG8XA6QlkgMw1Bnjlp8xf5uyJFFLE+5Pm
-         QXO4dZhvkkh5TnyxIUVc/bmy3mDcDXfay9n55rdmEYw+vs8h6L35l6/Q73RJPcLiHqmI
-         ydKLrucV2Rs+TCTYnQmalJ3l2ULs9yePjnvh+qsdWRi7zEC/81PiRGjIhdYCGFjiqTrf
-         GDlD6B3wDwAOxZCGvVsPFC3H3kBQHBhNSc7sL8ZoTxYb5aTFMgezUtJLukscZU0lOqFd
-         LZoA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796751239; x=1797356039; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=luze2yDt8b0RK0RN0FcC0Rj0AiKjo7bLMU2z+EmI56g=;
-        b=fZHmLvf9ECiFEUlCqMyoyGF+xBgDyXXd0YShAqqdzabriatHvjnVqFIqi2sMlkJlqj
-         pjD1LAEuJaOBYw5mvLeX9d4wGZ/ndI5duzZQFSW3klwCm9tmoceHEGQumaZ6OJ8oURGQ
-         6lQpAy1Gsibc4md2LKd3ScZqwim/LCDyF0f6ZBbqN1/EdXX9PSTyvUDue43/j2hozJZm
-         CgnWpdNg/GqohHmoyKurRlu7VlBAZONvGYhp4pM+s+NI9da08W6536hT9VyWS1t2Sk7d
-         UgbKaE07bqORrsmKcXpBvSl3rYDHcmwpXGCcB27DtvUs87mu3vSaShmtIBNijGYzvvtI
-         dVbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796751239; x=1797356039;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=luze2yDt8b0RK0RN0FcC0Rj0AiKjo7bLMU2z+EmI56g=;
-        b=hx6kael/8C4kYMhF/gvhqI3C80r1FkAly3IQkdM0pC8hZTXCHVO0Ly9BbV1+6ybBqB
-         ckLgTBBC2I7IZP1agoS3arYj/xjI/mi+7YbEK9fBEtzXtD/oB+u8r1DvNyK0ocEJo0PF
-         Lb+wGOv7ZPfQWj3V2Ntdv9Z1XFlBJWpS/urLeML1EH/JpdTwGcBTbTQpQf+bv4KAK1zH
-         P8DE3vJBfv6QfQT9rt5mGvyFmjsQAcUJlTHzViR//X0LloyK5bL5d+6hckkIFDGFyFfz
-         HautClSX3pdWpCPHlCgAePFPpW57nIZmIHG6Snu06XqWG3XfyzVtDzS6lzUl27qb79xC
-         Cp4A==
-X-Forwarded-Encrypted: i=1; AL+hErFW12VmiAu7tOzGwUAMdRSCtUNYJ2/EU1TSPAK34j0w5t5AU02oHfqJpTAaVRwk+i3UJH0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNHrQ84w7VOBiVm4bRgVq2KH3aBpkuk3DGzcjhDcnMu/UziS/u
-	i2Y9WfKjLKUFdTz6fVscdKUphQrWkgReMFJXuQijyvZENj8CyN3el98tlZfP5EyDFdprMI/gArx
-	bmDcsx0svqF5Bb5wnsaicusPD1lGQ4XWb+OrhHXuZ
-X-Gm-Gg: AZFdTZdOVYxKJYSj6xeUdwg1RlTIFA1kTu9rbjNsg0JhmVrdIoRX6YwYn5hMJPS5qvH
-	nfATrPLcIZdHphX3/4i33dI/c+0s3umkEm+pWYq+GIPY5Sqz07i0gD5jHh3s3TfQwVI/GE+MLdL
-	YyGhBAWtVTyl5jbhi54kdBZYOGdguk8jcfdBs8TeUiG/jppM5B2mWyap5ORWtfL7BWsvs6o++sQ
-	fb304a/1716mlWcdxLeEJG3rsTrof9oBPdQcX5sndpPPHPXUYqaBZfIBirF4/Dwg1N0ZCVpWiZf
-	4LK6dsM45ObPmUOXhMZ5xXbOsNlLPGIwaYuYkhgSWfYCQi0CwMt1JMfxcgeUvUOd6t3XcwjbYFW
-	MoAgz+b06a50GY+iH81GTimJkVf0sBVDdX6mTSM9KujRru1bdmCf0VUedY6cHHdgQ7mDzu66fwc
-	kI1b5/MJAPmYbjwlI=
-X-Received: by 2002:a05:6000:41d9:b0:48e:b62:d133 with SMTP id
- ffacd0b85a97d-4e03fc97f8emr215930f8f.5.1796751238791; Tue, 08 Dec 2026
- 09:33:58 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=RHtUfbTi
+Received: from omf15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 5876BC018D;
+	Tue,  8 Dec 2026 17:40:51 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf15.hostedemail.com (Postfix) with ESMTPA id 9598517;
+	Tue,  8 Dec 2026 17:40:49 +0000 (UTC)
+Date: Tue, 8 Dec 2026 12:40:48 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Matthias Bertschy <matthias.bertschy@gmail.com>
+Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Mykyta Yatsenko <yatsenko@meta.com>, linux-trace-kernel@vger.kernel.org,
+ bpf@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [REGRESSION] 7.1.y: BPF programs on syscall enter tracepoints
+ only run on CPUs with a perf event
+Message-ID: <20261208124048.0fa604d1@gandalf.local.home>
+In-Reply-To: <CAJr6hDTZ0-G+wiwctRzQ5Wed2Pt4Qr43+54pUDnnE6ueWRWGwA@mail.gmail.com>
+References: <CAJr6hDTZ0-G+wiwctRzQ5Wed2Pt4Qr43+54pUDnnE6ueWRWGwA@mail.gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,67 +61,36 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202210415.517651-1-bgardon@google.com> <DNAPERZSY84G.2RL1GJAU48RG9@gmail.com>
- <CANgfPd9sWf=mGENbBR=UQ8QhDYrR4Th2msezS3g0sL04O0mRng@mail.gmail.com>
- <DNBMLKXS06SC.77S9LNUVAOAP@gmail.com> <179655145461.76477.1081548912221408111@gmail.com>
- <CANgfPd_m5XYR+sM4TMEioqHjGqKafH-84UMuf0yf-LovYf+KQw@mail.gmail.com> <CAD1ZK4bAKtbzHf48-DAYHSMB6so8nXb1YuwxpEw58ONLy66S7A@mail.gmail.com>
-In-Reply-To: <CAD1ZK4bAKtbzHf48-DAYHSMB6so8nXb1YuwxpEw58ONLy66S7A@mail.gmail.com>
-From: Ben Gardon <bgardon@google.com>
-Date: Tue, 8 Dec 2026 09:33:47 -0800
-X-Gm-Features: Aa3M54pKcp8wqGjKMRTuLQVDlnBxRrY5gXZcBNzVEQVICAXVgZOED7W8rpEC2Pc
-Message-ID: <CANgfPd-DjaKf+RQ76GNi6WfiuY=2n_DryM=ohXXPyPQuW9by4A@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v4 00/17] mm: BPF OOM
-To: Lian Wang <lianux.mm@gmail.com>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: qfd1rpr84593sumgzogfm7n77o33c4s3
+X-Rspamd-Server: rspamout02
+X-Rspamd-Queue-Id: 9598517
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18e3PPYaHqwFtNObv9Pm27hu7OyFGz0mRk=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=8H/Nkcwda6mRuGwrcHL66gH83UaZhwxhI67svf3GAnA=; b=RHtUfbTiiKraL4fR0j4L0p0EOVuWpjog4iX4b6yGFBwL6PYSlezuu4DJNtFC9Wu/dBUBNQbzMZVrGo8J7edm3kVrgA9b2CXzTeePq8o4OBPQQVLjd1xcembp67hp+J3dtVF7vzevn5s1QNBqxx5fQfQP+fcw2juaLH6QOkud1TY=
+X-HE-Tag: 1796751649-669404
+X-HE-Meta: U2FsdGVkX180ufyb7iRqf+UwiwTlA3+sfuDERz7d9Peah52BvJt8chqaPq9bEh6O2n8eTwvA7DI2dsVFIQ3KWe3hPXxVyITIN8tPBMCOgu/7IM75mQKxvlDNJnJlNhcYRvcVo4zQhpQUWG/8cdlyPK0D2gKlyQrhorMymkJxRiOILvoOmm7YRQvpa+5sW/MRpV5TXKxVC7hDMv7raJmBa3YlX1VjjMtWraiHwADOW089cL6DwbacJG29XbQqEDJNNVA7RQU7z0mt/Nih0E4T/lXtQIGPIpUxCfaTa6svbptY5iMh2k6KQPQ6uwgSgj2Dnk2v6/YF0hPBsHF/CDL5gPkQEOBAcFvk
 
-On Mon, Dec 7, 2026 at 6:23=E2=80=AFPM Lian Wang <lianux.mm@gmail.com> wrot=
-e:
->
-> Hi Ben,
->
-> > Thank you for the interest. I will include a free memory watermark
-> > policy in the next version of the series.
->
-> Thanks for picking this up. I'd like to work with you on the design and
-> implementation of the watermark policy as the series evolves. One part
-> I can take on is how to keep a proactive OOM within the chosen batch
-> cgroup if the selected task exits or moves. If that fits what you have
-> in mind, I can sketch an approach on the list and work with you on the
-> follow-up patches.
->
-> I can also write a selftest for those cases and try the policy with our
-> mix of batch and latency-sensitive workloads.
+On Tue, 8 Dec 2026 13:51:33 +0100
+Matthias Bertschy <matthias.bertschy@gmail.com> wrote:
 
-That sounds great! Here's what I will probably do in the next version
-of the series I send out:
-1. Add an incredibly naive policy which checkd NR_FREE_PAGES every
-second and declares an OOM in the root cgroup if it's less than some
-configurable value
-2. Add some allowlists to target which cgroups are eligible to have
-OOMs declared, instead of the root
-3. Incorporate a simple OOM handler that checks the PID so the policy
-can select which PID to terminate
+> Possible fixes
+> --------------
+> 
+> Either drop the early return from the mayfault block in 7.1.y, keeping
+> the existing "if (!valid_prog_array && hlist_empty(head))" check after
+> it, or backport 57918341dd19 before be94a3a77e7e, as in mainline.
 
-That would give us a minimal base from which to collaborate, and then
-we can add:
-4. Prioritization by memory usage, oom_score_adj, age, NUMA, etc.
-5. The constraint you mentioned about keeping the OOM within a selected cgr=
-oup
-6. The test you offered
-7. Batch terminations to get back above the target free memory threshold
-8. More useful esimate of free memory on the system than NR_FREE_PAGES
-9. Variable frequency of the checks to reduce overhead when memory is
-plentiful and provide more responsiveness when it's tight
-10. etc.
+The only fix is simply to revert be94a3a77e7e ("tracing: perf: Fix stale
+head for perf syscall tracing").
 
-I suspect that many organizations managing hosts and running batch
-jobs have built some version of this at some point, so I hope it will
-be widely applicable.
-Looking forward to our collaboration.
+It had the wrong fixes, and was incorrectly backported to 7.1. It doesn't
+fix anything in that release. It just creates this bug. That commit's fixes
+should have been:
 
->
-> Thanks,
-> Lian Wang
+ Fixes: 57918341dd19e ("bpf: Add sleepable support for classic tracepoint programs")
+
+Which was introduced in 7.2.
+
+-- Steve
