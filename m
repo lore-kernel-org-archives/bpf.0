@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742780;
-	b=luPSAmg9a0Oq4ZHESu/yzxjFqDtJ0RL7lYYfEj+Rvddr00pDBvfeD8eF4reoa6A5DkvY
-	 Nu6b+iChqdJYUVCIonT/X2rIH/DXjcDCKcSvwra2xpuuBY8Z29hmZo5YkdZbhOWjWSjAX
-	 ML7pauatWyAluY6GtqU/KEB/h+HCiinT9w4jWuVOA/hKi2gCO09H3HY3e50M3pkr1fKBo
-	 n+PXYWzYmOepUVM/g088PIuhmHIRBjvDx/E/kJw9PCe3nimlPTVZKbxUaReKsU8+BZPOn
-	 LCYyRFDjjxQgMBA/ZN2Nv5pGMOQSNV0ptcVNUScy6ZTmnDzQOHPUi3/iM2Ksrxf5xXQ==
+	t=1796742857;
+	b=h+GrwHxpMk4BPEhJ1SDDWfkAmQ/v1d/qqZ2Q/xmoTCTMf0Qpv3+H5aMcepZhgWFmiS1A
+	 bh1YZmfz8wHlOQQo/dMHjtSLpUlrE0jXqRNH3iglAGPoP0xV0EPdmx2qei+ukdWV4uhgR
+	 4nNZB+nvLUT0y68DMbU8JwZlxuEl5+Q4C3nhcP8bMEe1LQgR8uHcACFDWHhGvRBGQLUKp
+	 7SQu+5UAR+GmcHz6LpBBoZoQkISucljmSwqqc4fuu9uK8MfaENPYKzvJCkDNnSwU2EAmv
+	 zxYTyYOKwCwBADHlia8FbroHumDtTqHunIm1E3WGk2cUyHtBak/yJqM83a4mE3Y/vyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742857;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=DevD/+XUwOm6mifIzpXb7M9mNBwe8dDEbVQseLk/nWw=;
-	b=lFUJqcj8ofyMR8vwz6f0zrS98jaknqQBD4iz9erxCHnaMLY6j4oDwrg/TIczZCoTT18Q
-	 afFUr6JqWq3Diy69ftyoesrFJIHxhen1gByVtyl7lUSPH676MagdYO1x0IK00zXpOleuK
-	 +u0E5vTlj3BAMb1kcKDC8uTX/1WcDIw0nzq2hVHd9LT0l1Sn7eRLNCSHK1sup0XwB9hj8
-	 vTI5FXV7cuDVs5ntOcEe2psMoi78dTLwlfxMqmbPW97OJgoiOVwXNjQv7VJ+NucDUCA/H
-	 Iiy2T0wu1eMoONtklA76EmuXJHoZkyukR86XyQZ7DTWjpcxqqFl5IJm9k3sgdBG+kgA==
+	bh=yT5AcKbZO96MV/UVi/F5JVdTMaymv/VgWVPBSvxld/c=;
+	b=LwPtT/vs40eO4hNmefdMA4ZMTYvZpA/ICdbboyYTqFhsps+ptGV9G/Cz5VKBd+QK6R8x
+	 ULcD1XF5KbL7gITG8p0Y07rehBh/UdLQLJaKtWl+L0TBhUsWpLJdAVqJPBE/cx4YF9be4
+	 vkC7M2GL5I+HQhH2aN1k7SY+kOsdG9BCsnBsM2CrIY3Guq71GEKPSm3+PXIY8FEyIPzPH
+	 kjvTdjhWNf6eNcoas2gMVjfIX8NodgetxHXAHld3KppXhJYRsgTL+y6r5NpOM2xqsE92W
+	 ECvi1pQJsZ2B/PpvM5829G/nDnHQnT+aaikced/BMv57BLYbk6FrtnzmaM9V4r5gxjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gw3rvuKY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avJKELbe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AFF6606A686;
-	Tue,  8 Dec 2026 15:12:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA06606A336;
+	Tue,  8 Dec 2026 15:14:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gw3rvuKY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1DFA1F0092B;
-	Tue,  8 Dec 2026 15:12:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avJKELbe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 290B71F0092B;
+	Tue,  8 Dec 2026 15:14:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742779;
-	bh=DevD/+XUwOm6mifIzpXb7M9mNBwe8dDEbVQseLk/nWw=;
+	s=k20260515; t=1796742857;
+	bh=yT5AcKbZO96MV/UVi/F5JVdTMaymv/VgWVPBSvxld/c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gw3rvuKY5zmNS9PBLIsb2TfQDFyoGAXU5qc/1JrZYOVaNoI1Rnebwon2SGbN7eDqY
-	 bUV4y3TAY2vnBn9FbEhD5v/7Sg8fBuQPw9EhqaBXVYKeyxIw34GdgUPx5/eHqCQZKN
-	 69eDJBPwQ7K1abF7JdPld7sSO/wzOBRfSoIqn9vbopjF5huxabHE0dZ7rPxEdR+dg4
-	 hhwDEbFgLPLs0y2BtipyVVVikWjKEHAUSj8SI0PJNkeALZV3qW/UtP8V+S+vNg12N4
-	 lwwmJICkF/ZMGc2+dbpaVjLLnwyirwK5rKoj+uv1/+hk2mekotXDZg/YVTWkL80PRj
-	 cUXjyp4qzxqZA==
-Message-ID: <sashiko-outbox-256852@kernel.org>
+	b=avJKELbeL0JSGuibouGEO90RhB3kvxnoIJS2ui6q5lZrJ/ZpkmpcxurI9RTO1DMbC
+	 ErKpWi2QGoVC4QeBtJ/w5wmeCk8nYw9Gt5yYc/FHYFZrCnH3tM957wB0Ussw8GA+g2
+	 sTIZHNve7o/oow4CYx7GzMa8w+wemj9kGEnbOrhy8CoisPvCeIrmsrOUU0AVMQ7sk/
+	 hkWr91/ScaITivjlN4BdJSCM7JOZF97qQkYA0A1myiaX/Q2gZrp1vKwGIYAT+cWyxt
+	 rggHHP1ZMf417BlbmVOX4sAOUqjClI4dbJ9WfOsaloiEZ4PpSG0Lsh5jzAsEx8g9Ib
+	 P4zIMYdEX+sLw==
+Message-ID: <sashiko-outbox-256858@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v12 11/30] security: Add namespace_use hook
+Subject: Re: [RFC PATCH v12 05/30] mount: Support MOVE_MOUNT_T_MNTNS in
+ move_mount()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -77,9 +78,9 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261208144501.1176622-12-jarkko@kernel.org>
+In-Reply-To: <20261208144501.1176622-6-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
- <20261208144501.1176622-12-jarkko@kernel.org>
+ <20261208144501.1176622-6-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -91,80 +92,74 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 15:12:56 +0000
+Date: Tue, 08 Dec 2026 15:14:13 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] security: namespace_use omits proc_parse_pidns_param() and
-  userns_set_idmap()
-- [Low] security: commit message omits move_mount_mntns() hook call
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] fs: attach_recursive_mnt() leaves propagated cross-userns
+  copies unlocked
 --
 
-commit 89dbd7d7f29e35958236d801da869002cee0a199
+commit b3ed05cffd720eccf9d2dd99516370a34ef8c563
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-> security: Add namespace_use hook
->
-> namespace_install is called only from setns() and receives the nsset
-> being configured, so policies cannot use it to mediate other ways of
-> using an existing namespace that do not go through setns().
->
-> Add a namespace_use hook that takes only the namespace, call it from
-> security_namespace_install() before namespace_install, and mark it
-> sleepable for BPF LSM programs.
->
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
 
-[Severity: Low]
-Should the commit message mention the new security_namespace_use() call
-in move_mount_mntns()?  The diff adds this check in fs/namespace.c when
-target_mnt_ns !=3D current->nsproxy->mnt_ns, introducing a new denial
-point and a same-namespace exemption that are omitted from the log.
+This commit adds the MOVE_MOUNT_T_MNTNS flag to move_mount() so detached
+anonymous mount trees can be attached into a target mount namespace via its
+nsfs file descriptor, locking moved mount trees in attach_recursive_mnt()
+when crossing user namespace boundaries.
+
+> diff --git a/fs/namespace.c b/fs/namespace.c
+> index 394feef98260f..e2f5bfa8a7fc1 100644
+> --- a/fs/namespace.c
+> +++ b/fs/namespace.c
 
 [ ... ]
 
-> diff --git a/security/security.c b/security/security.c
-> index c93c94103d2e5..edef3bb3b9399 100644
-> --- a/security/security.c
-> +++ b/security/security.c
-> @@ -3431,6 +3431,20 @@ void security_namespace_free(struct ns_common *ns)
->  	ns->ns_security =3D NULL;
->  }
+> @@ -2756,11 +2773,23 @@ static int attach_recursive_mnt(struct mount *sou=
+rce_mnt,
+>  	hlist_add_head(&source_mnt->mnt_hash, &tree_list);
 > =20
-> +/**
-> + * security_namespace_use() - Check permission to use an existing namesp=
-ace
-> + * @ns: the namespace being used
-> + *
-> + * Check permission before allowing an existing namespace to be used, su=
-ch as
-> + * by installing it via setns(2).
-> + *
-> + * Return: Returns 0 if permission is granted, otherwise < 0 error code.
-> + */
-> +int security_namespace_use(struct ns_common *ns)
-> +{
-> +	return call_int_hook(namespace_use, ns);
-> +}
+>  	hlist_for_each_entry_safe(child, n, &tree_list, mnt_hash) {
+> +		struct user_namespace *child_user_ns =3D
+> +			child->mnt_parent->mnt_ns->user_ns;
+> +		bool cross_child_src =3D src_user_ns &&
+> +				       !in_userns(child_user_ns, src_user_ns);
+>  		struct mount *q;
+> +
+>  		hlist_del_init(&child->mnt_hash);
+> -		/* Notice when we are propagating across user namespaces */
+> -		if (child->mnt_parent->mnt_ns->user_ns !=3D user_ns)
+> +		/*
+> +		 * Notice when we are propagating or attaching a foreign
+> +		 * source tree across user namespaces.
+> +		 */
+> +		if (child_user_ns !=3D user_ns || cross_child_src) {
+>  			lock_mnt_tree(child);
+> +			if (child =3D=3D source_mnt && cross_child_src &&
+> +			    list_empty(&child->mnt_expire))
+> +				child->mnt.mnt_flags |=3D MNT_LOCKED;
+> +		}
+>  		q =3D __lookup_mnt(&child->mnt_parent->mnt,
+>  				 child->mnt_mountpoint);
+>  		commit_tree(child);
 
-[Severity: Medium]
-Should security_namespace_use() also be called in
-proc_parse_pidns_param() and userns_set_idmap()?
+[Severity: High]
+Does restricting MNT_LOCKED to child =3D=3D source_mnt leave propagated cop=
+ies
+unlocked at their root when crossing user namespaces?
 
-In fs/proc/root.c, proc_parse_pidns_param() handles pidns=3D as shorthand
-for pidns_install(), binding ctx->pid_ns and fc->user_ns to a foreign
-PID namespace and its user namespace.  A caller blocked from setns() by
-a namespace_use policy can still mount procfs for that foreign pidns.
+lock_mnt_tree() skips MNT_LOCKED on the root of the passed subtree
+(p !=3D mnt).  When a privileged manager attaches a foreign mount tree with
+MOVE_MOUNT_T_MNTNS onto a shared mount that has a peer in an unprivileged
+user namespace, the propagated peer copy is committed without MNT_LOCKED.
 
-In kernel/user_namespace.c, userns_set_idmap() handles NS_SET_IDMAP on
-a userns nsfs fd.  When current_user_ns() =3D=3D ns->parent, a caller can
-mutate that foreign child user namespace's ID mappings and setgroups
-policy without triggering security_namespace_use(&ns->ns).
-
-Both paths run in sleepable process context, so adding
-security_namespace_use() checks when the target namespace differs from
-the caller's current namespace would close these policy bypasses.
+An unprivileged container admin can then unmount that peer copy, which runs
+umount_tree() -> propagate_mount_unlock() to clear MNT_LOCKED on source_mnt
+and unmount source_mnt via propagate_umount().  With MOVE_MOUNT_BENEATH,
+this also invalidates unlocking q and lets the container uncover what q hid.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208144501.1176=
-622-1-jarkko@kernel.org?part=3D11
+622-1-jarkko@kernel.org?part=3D5
