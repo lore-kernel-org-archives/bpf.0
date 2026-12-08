@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691131;
-	b=X1BnqnCXpunerMQEQqM+UsOh9czg5Tyo4W81BIq9LCm/qI539AgJQ0dwZv7GgEH4OBcl
-	 PsxIqToBoVjvW73/gqGIFQB2EgiB7rJvXBz6wpQdHHtsKnYOMDSjYNEAG01UfGhtNQbH2
-	 saBrkVeCiogluPvKtVS2ESi48ku+w4e99IXLXt63RBJKYAmlESt74PUNlr3RJKuMByrUR
-	 zH2nUSP04rhMKGQw10j7ETd3HKvxUkBvgN1Hsw5SUOsATJKeyp9AZjUT5X4HItyyl5JTD
-	 JGA82S2zEq0YA5oo0DyfSSFUu4oyrN0NfjCDCRKVqJ5IcZNYE/oPc4DKsWMxR/KnJxQ==
+	t=1796691133;
+	b=0Wq2kquJ82gXKfdfO9TiY/wdmi6qaNmb9WeJxi+2A+KFuGEb4Jlh+qmkI+WAJILBRTrf
+	 +ETpmlmHktOKwtpVqob1SERxReb/UbA/5tDw1U3AWibh0CwaHHY2+jGl2TUM80zwPEiif
+	 UFDButjCUGEz89vO4C1MQ7GBhCQU+qlUHpIKltqWWj1I54QqIQn9+mDKP9AQ+hAQ6oRfl
+	 YxdQrFeXSe0ZngbCZmkEWSmuf+p0rlxBGv4aUj22dD83JJGTeEslmRrciZB1UuJB82zAK
+	 5Z1Rw5QoneiSuC0kaJcOl6mKMAT6HOkNLDh63WtmO1ckDx6YS46lFD6faTaFF0xfLsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691131;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wwEsgke7vZiXqiVe4BLn0G02JpStVeEMMD3uX1D3XcE=;
-	b=wxGiZo722UDAcLMA5u/IEi+DhIEkEpFQUeqv4OXjZThE7ObqRNNyXN7vE7FPqes4y/sI
-	 ztIA69g3ZVlG/Nuukab5sFKcWAU8QQx3wYpxkDJtMewdXjwic1MWOFIsEByayj+S4MWZF
-	 d8EQomXJbM6cDQlDQs7gglIw+lYexVM4CjDdcsgY7cgDCe0Ltkjp19jK467uh00V2T4Pa
-	 CGTHHreyeSHVHKyGUGC4F20DLqAQ3UqfZ1wYh9ioVHSxs/zT+zebFYdZXcO6AaGmUq5p2
-	 SbJFSLwbJGFf5da1EW+5UhJFG+YYlwSzrotzckq/imIMqYsPPMLlR1qQaiEP87y+B3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691133;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SUpCSjlzOpNTk7GK0CzCUlhIR8E+XwQ4swDjYvQHY+o=;
+	b=QU4e9liLdUO7n7b7rjrLsUpsB8yEr3hya67QRvjsAt4OO5eZh9y2Up4Xl4/HrPnu3vOv
+	 qfxyB7O+X8bSfyvsehtvoTM3QBg0y01NeAlrPPnShpO7aIRUZGu+XwcjnTJTfG53gztbw
+	 RLVzaPjc9koAMcMJIf8JkUb95xL5s6Evt3Y346y3neWkhIEXefO4dVgtLmspOqS1LmvHt
+	 H0jCzvUR9jklrzlWBFIv3UKLw0jglvcjaMZef1xKGIlABf4kGvUXQhBJzSeBdzbFfGPTw
+	 8J5IN57mZGbNE+L1rnXWTTyK80vUoE2CYEPE1cQdk/L+IfSO6EiTj/hgPogCUVCq+PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zs/72Vuu";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMmO8Zus;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E80F2606A32D;
-	Tue,  8 Dec 2026 00:52:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E69606A335
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 00:52:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zs/72Vuu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 083921F0092B;
-	Tue,  8 Dec 2026 00:52:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMmO8Zus
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9771F00A14
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 00:52:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796691130;
-	bh=wwEsgke7vZiXqiVe4BLn0G02JpStVeEMMD3uX1D3XcE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Zs/72Vuu3Y9bxhFHziv/O6wzOKTInDHYXLppQa23oxUTUCOaUWIAl8WpLSDOvGJ90
-	 HGOWDhrYFhpeNmDNPtwfiIuK95YVQmQciYTjR+Y5Sb3D0tlUc2F7+0nH3mqKBTniSY
-	 AEhnWp0b0YIq6Y2b/baTIlZert9dGJ+TdDXX0vJ5wdOYnxJS6PTN4nciq881ORyp1H
-	 wnHs3KF2YvPdhaO5G8PdJ+KMbwmTYI7yNVHimjgej/juQK56+ubf9pctEOw1fIVEIR
-	 rQtHevR5cCnmNDL2eIzn0clx6gQd23sgzXr/nV3wDGMHLKpgyegBsTJWIjnjsH1W9s
-	 QawTnSiTV95og==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: song@kernel.org
-Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-Date: Tue, 08 Dec 2026 09:52:02 +0900
-Message-ID: <undine-1796691122241716059-d89128f96377d57d@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <CAPhsuW4C2LuYhgx49xxc8simnX9tU8H_khE8c77rjEDQ5KEP0w@mail.gmail.com>
-References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local> <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local> <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com> <undine-1796351292985256604-4bff1b4983af2813@undined.local> <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com> <undine-1796398914565982910-3410a3bada702b0f@undined.local> <CAPhsuW6HLXijy2kkfmVeQwzfJ8KLc9h+VJ=TnqgEndMHiUmEQg@mail.gmail.com> <20261207150759.0c42485d@gandalf.local.home> <CAPhsuW4C2LuYhgx49xxc8simnX9tU8H_khE8c77rjEDQ5KEP0w@mail.gmail.com>
+	s=k20260515; t=1796691132;
+	bh=SUpCSjlzOpNTk7GK0CzCUlhIR8E+XwQ4swDjYvQHY+o=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=EMmO8ZusF4VNn3sivKO9qjV7PsnKu2Q5HB6dieXyjUpIVxdqjQFGD1ozce1fCZHAC
+	 trjViC37wlAtXcfe4B1Cmzs7S3yVqxp5NUb49IqnydSSKPqK8T1929eGEtw34K0rKW
+	 8zb60o4xBWU6lb3/8kSYkw8kMBDnYzAZ6hX4Fwtkqx+iR+Odj5lZxvs/tfjOkkhkAT
+	 oT3sm189PDvx8cwL3IGvFzYUezNcX0U0aTa2WDhvFCZI6QDdRAkwRXcKIcO2fx06ls
+	 QEo60vd+puqop11Say0kZtd9FWl5/CbAihcqp3rSXmH5J0coRSThkgoO49+4ZL2jCs
+	 vqOr3t8GHCXtw==
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-93f2049ea7aso279101385a.2
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 16:52:12 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFJS+3WZ/CtvqbsV2kMy2/Ykz7GV83a2Kano7b+w9B88RffCI2jkCFFCC02XPDB+R0uguQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9+5WCjS5BOjJaVsrd6+jT6wxHcPMwLSLU5fQ5wB36LAhessZsU
+	u4Xg5ONlu3QFPG8OL8eLYdqD3UdYOKG5BU6LwNSXiyzQz9k4pWvL9QBh1XpCBUCnST/EgIb33ko
+	pTC1GY81RBLw8hNCnunhe68M/RhAS+C4=
+X-Received: by 2002:a05:622a:40e:b0:536:9140:e2be with SMTP id
+ d75a77b69052e-55e38d9e291mr169385351cf.74.1796691131973; Mon, 07 Dec 2026
+ 16:52:11 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,53 +59,44 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+References: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
+ <20261205033951.1811578-2-hanchuanhua802@gmail.com> <sashiko-outbox-251025@kernel.org>
+ <CAD0eUrZWxcW+EipyPdPq_8X_tw2vhd1kf3tAa6OY8Rmgg29OQg@mail.gmail.com>
+In-Reply-To: <CAD0eUrZWxcW+EipyPdPq_8X_tw2vhd1kf3tAa6OY8Rmgg29OQg@mail.gmail.com>
+From: Barry Song <baohua@kernel.org>
+Date: Tue, 8 Dec 2026 08:52:00 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4yP88=cy-CxZbpcgfJBKO06krgJ+tCSZiU03WZ64fPjSg@mail.gmail.com>
+X-Gm-Features: Aa3M54qgZiCw8-Thyw3QCz6klgv6h7QXj9YAGlknRtzhWOcqu2bCo6TSCkRkccA
+Message-ID: <CAGsJ_4yP88=cy-CxZbpcgfJBKO06krgJ+tCSZiU03WZ64fPjSg@mail.gmail.com>
+Subject: Re: [RFC PATCH 1/2] mm/mmap_lock: add try_lock_next_vma()
+To: chuanhua han <hanchuanhua802@gmail.com>
+Cc: sashiko-reviews@lists.linux.dev, Suren Baghdasaryan <surenb@google.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Yonghong Song <yonghong.song@linux.dev>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Chuanhua Han <hanchuanhua@xiaomi.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, linux-mm@kvack.org, 
+	bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Song,
+On Mon, Dec 7, 2026 at 10:40=E2=80=AFAM chuanhua han <hanchuanhua802@gmail.=
+com> wrote:
+>
+> On Sat, Dec 5, 2026 at 11:56=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+> > [Severity: High]
+> > Can vma_start_read() still run synchronous mmdrop() while the caller's
+> > RCU read lock is held?
+>
+> Only without commit 44926897b6c2 ("mm/vma: drop mm asynchronously in
+> vma_start_read()"), which this series depends on, as the cover letter
+> says. That commit is in mm-hotfixes-unstable, but not yet in the tree
+> tested here.
 
-On Mon, 7 Dec 2026 14:56:45 -0800
-Song Liu <song@kernel.org> wrote:
+The patch is now in Linus' tree as of Linux 7.5-rc6:
 
-> > You shouldn't need to look at the kernel/trace directory, as that's
-> > something that shouldn't be bothered with it.
-> 
-> To confirm, we mostly need to look at ftrace.h and trace functions in
-> arch/*. Is this correct?
-
-Not only ftrace.h and arch/* trace functions: we also need to cover the
-inline helpers in non-tracing headers that are called from notrace code
-or before ftrace's recursion protection is acquired.
-
-For example:
-- tracing_gen_ctx() / tracing_gen_ctx_flags() (used before
-  preempt_disable_notrace() and recursion checks) call
-  arch_local_save_flags() and arch_irqs_disabled_flags() in
-  arch/*/include/asm/irqflags.h.
-- trace_test_and_set_recursion() uses current / current_thread_info()
-  before setting current->trace_recursion.
-- is_kernel_text() (called via core_kernel_text() in MIPS
-  prepare_ftrace_return()) calls in_gate_area_no_mm().
-
-> > Well, notrace shouldn't need to be part of __always_inline as an inlined
-> > function is never traced ;-)
-> 
-> It appears to me that __always_inline doesn't guarantee there is no
-> out-of-line version of the function. There are multiple reasons for this:
-> 1. An __always_inline function can be called via a function pointer, for
->    example, tcp6_gro_receive.
-> 2. An __always_inline function defined in .c file can be called from another
->    file, for example, current_obj_cgroup.
-> 
-> Therefore, I think we still need notrace in __always_inline. 22/22 of v2 here
-> actually includes this change. WDYT?
-
-Agreed. If that happens, keeping notrace on __always_inline preserves the
-existing guarantee that those helpers stay untraced.
-
-Thank you,
-
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
-
-
+https://lwn.net/Articles/1111668/
