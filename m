@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741208;
-	b=DuWsF8OZvLgoPHPCi2tD8YoD78tQGPx+CQKJZ/ivxMSAsmwYUtm3kPiKLc+V2b3f20jW
-	 J3dLkaWtDU5yBiv92e7Um8FlHnxm1txDqkqqTIMHKmxndb1kU/89G/LReHbFMSgqlcUMk
-	 SKsAE3bM46fK4GA6UAuBLpfV3lH6mOmvhzbbVwa94UT8DZZ3rVjs9uMqnvVBeq43UD2HK
-	 v540tKnye18vG1rgx7wMxaZcJi/InuZNlhc+yUFAC/moTza0dCx8OhlbOJAau9X/5yAdG
-	 qudkmzjvzSAldijUNqtvpTv5Cny2KRt5eJnMfnNiuBpNXUvRHPdG83eY8gntV4yhgOA==
+	t=1796741220;
+	b=PIw4JwWOk8IA2K78h5r7Zc0RPipVjd7vIYWZDtUwSobCZ34DWnnAjPkRCSJZrSmnMJxo
+	 wFjBIHbD+DuLc5OhsXDIp1zvGz+Azr8VqaRuXf96bqx3dFD7M++CgwQYx8XqvHLgwI8lM
+	 dl14Vx6to+kjlMoPMwpv2+HS6DCEeKXwq3tO+SeJR/QieHskyl3zCzJKxYaLklOmnmACI
+	 p39rujJqxTV1gSz/TJYR1666M2l/FPEQ9kZ9qNRcfYz9bVOgI7DPtQYkNuPRKYAiJgn66
+	 75GhHDlO4K0keJnv9wAs9bCIj85ocZ5TpbE+7fw0sAM8zSgRkKs7QzRCmqDo2QVBOcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741220;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=xHCG9s+yAHtF3cvaBEHqvZrcrtPrcD4S23kxeXtmbrY=;
-	b=yYj+bo4tiXr4D52shUv29MM9LLGT82hrq1iFjeudfvxGKN+6HftzKsux5l4+ssE6v59x
-	 mNMycARBDC4PdKIMEDH3kPU/rt5cF0gcadqZmpUIZkA4CbCsc4FsEcPCoYACLMptxPoND
-	 jiDir5Gi8+jklJ403+uuEBiJXCtlw0nzrKcuwboLWmT3eJ/gWe1qyV5zJeP82tEHwMAEd
-	 QxNmp1F7B65Oe3NhpXvvBULy1HCuLRyhTB+u/yxLDpjZiusRHRS4ebcPyUIOUiq+0NpEV
-	 gNRTMC2+hMFK8tasSCHfJ8txPab3tgiQLZS1Ss3/kMQ/U/p7/XQPUUj8csmn77e3TqQ==
+	bh=HgJknNVhN77wx/naZmrJrEmIyiR5V2M/uSsaNJnYBqM=;
+	b=eO5hxHmxRJKqTqgSYumV4TSOFsEPzjZMuXiivKFCb8AId/W2vPjmiAP+o3bpa7Vr/pZL
+	 QWR2uEZYT0sHOslp3CkrycN5Wg/bt2gIg1djpx3aMPyjBYouzxzX506pbXeAJc60cAFqU
+	 NVLGkUagYZbcect6XAFP3RFVyXDxp3cv01pkMSTZuLjxv4kvtlYMWEMlWwEGkdpxCn173
+	 SEoeGOPBQDE1NmjfcshMJwJ5/Myb2jgVFLUZ46rD3Ndx9FngJBmSgZbuxzU66U2PafrD2
+	 MUi8AfPP7W+prPxayX9c4plzsmVY62OM4hzLCJ2rcG9Pi0gQxJgAzoIKFeCy2fBm0AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hGeZ9/t/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC0NARsD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5C7DB606A32D;
-	Tue,  8 Dec 2026 14:46:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 33AFA606A686;
+	Tue,  8 Dec 2026 14:46:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGeZ9/t/
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 480FA1F00A04;
-	Tue,  8 Dec 2026 14:46:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC0NARsD
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D30671F0092B;
+	Tue,  8 Dec 2026 14:46:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741208;
-	bh=xHCG9s+yAHtF3cvaBEHqvZrcrtPrcD4S23kxeXtmbrY=;
+	s=k20260515; t=1796741219;
+	bh=HgJknNVhN77wx/naZmrJrEmIyiR5V2M/uSsaNJnYBqM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hGeZ9/t/vukpdwrRsQTjl3vFDXYySNmiqsRpekWop+B0hnWDgUQIF/Pbj33T9rc0W
-	 MNkdvlh06txumYL2cj0tfETun2fWFRLl/iaiVtzsMsfcKQX55j0TJB+XVyxtJBA5kI
-	 iOPYT40AAxjlhfi+KUUG05r6u6dUm3IAEqyZp7ht21o4rtuldL4oiP0hfeZsx4pDUn
-	 Q6fg6NpHeqFFNMUkDSjHmufqu9gv0oeufWlmkMB/ct4PsDdHHfKjD4jhJhsu6sqhkn
-	 f68KxB+sPcn1GDCNJ3Dpt5EgyZ2x3y+royfMmwDcaypYxCuZpULpGWo1Fo0w72MWKC
-	 iMDy9qgwVXr6A==
+	b=VC0NARsDS/2Nmh2S77P4PZrQFSGRWvzrM6U3YsXCQpHrVX/OphDnNI32Bfpu3vhCi
+	 D61fXJGavFpvxFmf2syvfGzAN3/439R8VA/cg2nX0BI06WvyMhUisXBPAYflxNNw5i
+	 AL8NodWjj+7ftzX832cjKi1AWCekz82LISlEMBPvZMjwqcLTivyakUEa+vJWg7y3m5
+	 4BtnyiuDLpVy3SvSl1fiTs3WuFcdLZH426aSKp/Xg/ggkS0fp3px68o6xGiwRt0tNf
+	 Y5jzUzI3b/LUGeSuDH96fvU2TnzBsXTXnxUm8NDw7fuRLRU/szQjxNPlUNxEHIutdI
+	 2BvrAJ6mBDa9w==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v12 25/30] security: Mediate run creation and entry
-Date: Tue,  8 Dec 2026 16:44:55 +0200
-Message-ID: <20261208144501.1176622-26-jarkko@kernel.org>
+Subject: [RFC PATCH v12 28/30] selftests/runfd: A model-based kselftest
+Date: Tue,  8 Dec 2026 16:44:58 +0200
+Message-ID: <20261208144501.1176622-29-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
@@ -134,311 +134,843 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Namespace creation hooks see individual namespaces, while task_alloc
-cannot identify the destination run. Add runfd_alloc and runfd_clone
-so policies can make decisions about the run itself. Signal delivery
-uses the task_kill hook for each recipient. Provide read-only accessors
-for LSMs to inspect a run's namespaces and creation flags.
+The selftest is a seeded test executing artificial container runs. The test
+makes indeterministic choices on each step taken, and executes total 32
+runs.
 
-Pair runfd_alloc with runfd_free so policies can drop per-run state
-on teardown and after a rejected allocation. Mark the allocation and
-clone hooks sleepable for BPF LSM programs, and the newly
-allocated or dying run passed to runfd_alloc and runfd_free as untrusted.
+The ideal is to keep this in par with runfd.rst, which is done with best
+effort i.e., improved over time.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/lsm_hook_defs.h |  6 +++
- include/linux/runfd.h         |  3 ++
- include/linux/security.h      | 24 ++++++++++++
- kernel/bpf/bpf_lsm.c          |  8 ++++
- kernel/runfd.c                | 73 ++++++++++++++++++++++++++---------
- security/security.c           | 43 +++++++++++++++++++++
- 6 files changed, 138 insertions(+), 19 deletions(-)
+ tools/testing/selftests/Makefile           |   1 +
+ tools/testing/selftests/runfd/Makefile     |   5 +
+ tools/testing/selftests/runfd/config       |  15 +
+ tools/testing/selftests/runfd/runfd_test.c | 769 +++++++++++++++++++++
+ 4 files changed, 790 insertions(+)
+ create mode 100644 tools/testing/selftests/runfd/Makefile
+ create mode 100644 tools/testing/selftests/runfd/config
+ create mode 100644 tools/testing/selftests/runfd/runfd_test.c
 
-diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-index 8ab37fead906..b7020f412579 100644
---- a/include/linux/lsm_hook_defs.h
-+++ b/include/linux/lsm_hook_defs.h
-@@ -481,3 +481,9 @@ LSM_HOOK(int, 0, bdev_alloc_security, struct block_device *bdev)
- LSM_HOOK(void, LSM_RET_VOID, bdev_free_security, struct block_device *bdev)
- LSM_HOOK(int, 0, bdev_setintegrity, struct block_device *bdev,
- 	 enum lsm_integrity_type type, const void *value, size_t size)
+diff --git a/tools/testing/selftests/Makefile b/tools/testing/selftests/Makefile
+index 07c3719f8b04..732d3832aab2 100644
+--- a/tools/testing/selftests/Makefile
++++ b/tools/testing/selftests/Makefile
+@@ -119,6 +119,7 @@ TARGETS += riscv
+ TARGETS += rlimits
+ TARGETS += rseq
+ TARGETS += rtc
++TARGETS += runfd
+ TARGETS += rust
+ TARGETS += sched_ext
+ TARGETS += seccomp
+diff --git a/tools/testing/selftests/runfd/Makefile b/tools/testing/selftests/runfd/Makefile
+new file mode 100644
+index 000000000000..391811fe5285
+--- /dev/null
++++ b/tools/testing/selftests/runfd/Makefile
+@@ -0,0 +1,5 @@
++# SPDX-License-Identifier: GPL-2.0-only
++CFLAGS += -Wall -Wextra $(KHDR_INCLUDES)
++TEST_GEN_PROGS := runfd_test
 +
-+#ifdef CONFIG_RUNFD
-+LSM_HOOK(int, 0, runfd_alloc, struct run *run, unsigned int flags)
-+LSM_HOOK(void, LSM_RET_VOID, runfd_free, struct run *run)
-+LSM_HOOK(int, 0, runfd_clone, struct run *run)
-+#endif /* CONFIG_RUNFD */
-diff --git a/include/linux/runfd.h b/include/linux/runfd.h
-index 11101c3cb3f7..a980da04999f 100644
---- a/include/linux/runfd.h
-+++ b/include/linux/runfd.h
-@@ -15,12 +15,15 @@ struct kernel_clone_args;
- struct nsproxy;
- struct pid;
- struct pid_namespace;
-+struct run;
- struct siginfo;
- struct task_struct;
- 
- #ifdef CONFIG_RUNFD
- bool runfd_is_file(struct file *file);
- struct nsproxy *runfd_get_nsproxy(struct file *file);
-+const struct nsproxy *runfd_nsproxy(const struct run *run);
-+unsigned int runfd_flags(const struct run *run);
- void runfd_copy(struct pid *pid, struct file *file);
- void runfd_exit(struct pid_namespace *pid_ns, struct task_struct *tsk);
- int runfd_send_signal(struct file *file, int sig,
-diff --git a/include/linux/security.h b/include/linux/security.h
-index bcfc6806413a..b8a2273f8bc3 100644
---- a/include/linux/security.h
-+++ b/include/linux/security.h
-@@ -84,6 +84,7 @@ struct audit_krule;
- struct ns_common;
- struct user_namespace;
- struct timezone;
-+struct run;
- 
- enum lsm_event {
- 	LSM_POLICY_CHANGE,
-@@ -2477,4 +2478,27 @@ static inline void security_initramfs_populated(void)
- }
- #endif /* CONFIG_SECURITY */
- 
-+#ifdef CONFIG_RUNFD
-+#ifdef CONFIG_SECURITY
-+int security_runfd_alloc(struct run *run, unsigned int flags);
-+void security_runfd_free(struct run *run);
-+int security_runfd_clone(struct run *run);
++include ../lib.mk
+diff --git a/tools/testing/selftests/runfd/config b/tools/testing/selftests/runfd/config
+new file mode 100644
+index 000000000000..9a4784945c3e
+--- /dev/null
++++ b/tools/testing/selftests/runfd/config
+@@ -0,0 +1,15 @@
++CONFIG_CGROUPS=y
++CONFIG_IPC_NS=y
++CONFIG_MULTIUSER=y
++CONFIG_NAMESPACES=y
++CONFIG_NET=y
++CONFIG_NET_NS=y
++CONFIG_PID_NS=y
++CONFIG_PROC_FS=y
++CONFIG_RUNFD=y
++CONFIG_SHMEM=y
++CONFIG_SYSVIPC=y
++CONFIG_TMPFS=y
++CONFIG_UNIX=y
++CONFIG_USER_NS=y
++CONFIG_UTS_NS=y
+diff --git a/tools/testing/selftests/runfd/runfd_test.c b/tools/testing/selftests/runfd/runfd_test.c
+new file mode 100644
+index 000000000000..786bfce78408
+--- /dev/null
++++ b/tools/testing/selftests/runfd/runfd_test.c
+@@ -0,0 +1,769 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <linux/mount.h>
++#include <linux/nsfs.h>
++#include <linux/runfd.h>
++#include <linux/sched.h>
++#include <poll.h>
++#include <signal.h>
++#include <stdint.h>
++#include <sys/ioctl.h>
++#include <sys/random.h>
++#include <sys/socket.h>
++#include <sys/stat.h>
++#include <sys/syscall.h>
++#include <sys/wait.h>
++#include <unistd.h>
++
++#include "../kselftest.h"
++
++#if !defined(__NR_runfd) || !defined(__NR_clone3)
++int main(void)
++{
++	ksft_print_header();
++	ksft_exit_skip("runfd() and clone3() are required\n");
++}
 +#else
-+static inline int security_runfd_alloc(struct run *run,
-+				       unsigned int flags)
++#define TIMEOUT_MS 5000
++#define INIT_EXIT_STATUS 42
++
++struct member {
++	pid_t pid;
++	int pidfd;
++	int socket;
++};
++
++struct member_view {
++	pid_t pid;
++	uid_t uid;
++	gid_t gid;
++	int marker_error;
++};
++
++static int member_main(int socket, bool init)
 +{
++	struct member_view view = { .pid = getpid(), .uid = geteuid(), .gid = getegid() };
++	char byte;
++	ssize_t n;
++
++	if (access("/mnt/marker", F_OK) < 0)
++		view.marker_error = errno;
++	if (send(socket, &view, sizeof(view), MSG_NOSIGNAL) != sizeof(view))
++		return EXIT_FAILURE;
++	if (!init)
++		return EXIT_SUCCESS;
++	do {
++		n = recv(socket, &byte, sizeof(byte), 0);
++	} while (n < 0 && errno == EINTR);
++	return n == 0 ? INIT_EXIT_STATUS : EXIT_FAILURE;
++}
++
++static int member_check(const struct member *m, bool init, bool mounted)
++{
++	struct pollfd pfd = { .fd = m->socket, .events = POLLIN };
++	struct member_view view;
++	ssize_t n;
++	int ret;
++
++	ret = poll(&pfd, 1, TIMEOUT_MS);
++	if (ret <= 0)
++		return ret < 0 ? -errno : -ETIMEDOUT;
++	n = recv(m->socket, &view, sizeof(view), MSG_DONTWAIT);
++	if (n < 0)
++		return -errno;
++	if (n != sizeof(view))
++		return -EPROTO;
++	if ((init ? view.pid != 1 : view.pid <= 1) || view.uid || view.gid ||
++	    view.marker_error != (mounted ? 0 : ENOENT)) {
++		ksft_print_msg("%s in run: pid=%d uid=%u gid=%u /mnt/marker: %s\n",
++			       init ? "init" : "joined child", view.pid, view.uid,
++			       view.gid, strerror(view.marker_error));
++		return -EPROTO;
++	}
 +	return 0;
 +}
 +
-+static inline void security_runfd_free(struct run *run)
++static int member_reap(struct member *m, int *status)
 +{
-+}
++	struct pollfd pfd = { .fd = m->pidfd, .events = POLLIN };
++	int ret;
 +
-+static inline int security_runfd_clone(struct run *run)
-+{
-+	return 0;
-+}
-+#endif /* CONFIG_SECURITY */
-+#endif /* CONFIG_RUNFD */
-+
- #endif /* ! __LINUX_SECURITY_H */
-diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-index d24fa8952c79..4ce43606ca76 100644
---- a/kernel/bpf/bpf_lsm.c
-+++ b/kernel/bpf/bpf_lsm.c
-@@ -405,6 +405,10 @@ BTF_ID(func, bpf_lsm_userns_create)
- BTF_ID(func, bpf_lsm_bdev_alloc_security)
- BTF_ID(func, bpf_lsm_bdev_setintegrity)
- BTF_ID(func, bpf_lsm_namespace_use)
-+#ifdef CONFIG_RUNFD
-+BTF_ID(func, bpf_lsm_runfd_alloc)
-+BTF_ID(func, bpf_lsm_runfd_clone)
-+#endif /* CONFIG_RUNFD */
- BTF_SET_END(sleepable_lsm_hooks)
- 
- BTF_SET_START(untrusted_lsm_hooks)
-@@ -423,6 +427,10 @@ BTF_ID(func, bpf_lsm_sk_free_security)
- BTF_ID(func, bpf_lsm_task_free)
- BTF_ID(func, bpf_lsm_bdev_alloc_security)
- BTF_ID(func, bpf_lsm_bdev_free_security)
-+#ifdef CONFIG_RUNFD
-+BTF_ID(func, bpf_lsm_runfd_alloc)
-+BTF_ID(func, bpf_lsm_runfd_free)
-+#endif /* CONFIG_RUNFD */
- BTF_SET_END(untrusted_lsm_hooks)
- 
- bool bpf_lsm_is_sleepable_hook(u32 btf_id)
-diff --git a/kernel/runfd.c b/kernel/runfd.c
-index 8621e7c3ff23..f2e0670d87ca 100644
---- a/kernel/runfd.c
-+++ b/kernel/runfd.c
-@@ -91,11 +91,33 @@ struct run {
- 	enum runfd_state	state;
- };
- 
--static void runfd_put(struct run *c)
-+/**
-+ * runfd_nsproxy() - Inspect the namespaces of a run from a runfd LSM hook
-+ * @run: the run passed to the hook
-+ *
-+ * The namespace set is stable for the duration of a runfd_alloc, runfd_free
-+ * or runfd_clone hook. The caller must not modify or retain the result.
-+ *
-+ * Return: The run's borrowed namespace set.
-+ */
-+const struct nsproxy *runfd_nsproxy(const struct run *run)
- {
--	if (!c || !refcount_dec_and_test(&c->usage))
--		return;
-+	return run->ns;
-+}
- 
-+/**
-+ * runfd_flags() - Inspect the creation flags of a run from a runfd LSM hook
-+ * @run: the run passed to the hook
-+ *
-+ * Return: The flags passed to runfd().
-+ */
-+unsigned int runfd_flags(const struct run *run)
-+{
-+	return run->flags;
-+}
-+
-+static void runfd_free(struct run *c)
-+{
- 	if (c->ns)
- 		put_nsproxy(c->ns);
- 	if (c->init_pid)
-@@ -107,6 +129,15 @@ static void runfd_put(struct run *c)
- 	kfree(c);
- }
- 
-+static void runfd_put(struct run *c)
-+{
-+	if (!c || !refcount_dec_and_test(&c->usage))
-+		return;
-+
-+	security_runfd_free(c);
-+	runfd_free(c);
-+}
-+
- static __poll_t runfd_poll(struct file *file, poll_table *wait)
- {
- 	struct run *run = file->private_data;
-@@ -535,20 +566,20 @@ static struct run *runfd_create(unsigned int flags)
- 	user_ns = runfd_create_user_ns();
- 	if (IS_ERR(user_ns)) {
- 		ret = PTR_ERR(user_ns);
--		goto err_put;
-+		goto err_free;
- 	}
- 	c->user_ns = user_ns;
- 	ns_ref_active_get(user_ns);
- 
- 	if (!ns_capable(user_ns, CAP_SYS_ADMIN)) {
- 		ret = -EPERM;
--		goto err_put;
-+		goto err_free;
- 	}
- 
- 	ns = create_new_namespaces(clone_flags, current, user_ns, NULL);
- 	if (IS_ERR(ns)) {
- 		ret = PTR_ERR(ns);
--		goto err_put;
-+		goto err_free;
- 	}
- 
- 	if (ns->time_ns != ns->time_ns_for_children) {
-@@ -559,10 +590,16 @@ static struct run *runfd_create(unsigned int flags)
- 	c->ns = ns;
- 	nsproxy_ns_active_get(ns);
- 
-+	ret = security_runfd_alloc(c, flags);
++	do {
++		ret = poll(&pfd, 1, TIMEOUT_MS);
++	} while (ret < 0 && errno == EINTR);
++	if (ret <= 0)
++		return ret < 0 ? -errno : -ETIMEDOUT;
++	if (!(pfd.revents & POLLIN))
++		return -EPROTO;
++	do {
++		ret = waitpid(m->pid, status, WNOHANG);
++	} while (ret < 0 && errno == EINTR);
 +	if (ret < 0)
-+		goto err_security;
++		return -errno;
++	if (!ret)
++		return -EPROTO;
++	m->pid = 0;
++	return 0;
++}
 +
- 	return c;
- 
--err_put:
--	runfd_put(c);
-+err_security:
-+	security_runfd_free(c);
-+err_free:
-+	runfd_free(c);
- 	return ERR_PTR(ret);
- }
- 
-@@ -747,23 +784,21 @@ int runfd_prepare_fork(struct kernel_clone_args *args)
- 	}
- 
- 	ret = runfd_check_namespaces(run);
--	if (ret)
--		goto err_forking;
--
--	ret = runfd_check_namespace_use(run);
--	if (ret)
--		goto err_forking;
++static int member_destroy(struct member *m)
++{
++	int ret = 0;
++	int status;
++	int err;
++
++	if (m->socket >= 0) {
++		close(m->socket);
++		m->socket = -1;
++	}
++	if (m->pid) {
++		if (syscall(__NR_pidfd_send_signal, m->pidfd, SIGKILL, NULL, 0) < 0 &&
++		    errno != ESRCH)
++			ret = -errno;
++		err = member_reap(m, &status);
++		if (!ret)
++			ret = err;
++	}
++	if (m->pidfd >= 0) {
++		close(m->pidfd);
++		m->pidfd = -1;
++	}
++	return ret;
++}
++
++struct run {
++	int fd;
++	int uts;
++	struct member init;
++	struct member child;
++};
++
++static int run_create(struct run *r, unsigned int run_flags)
++{
++	int fd, flags;
++	*r = (struct run) {
++		.fd = -1,
++		.uts = -1,
++		.init = { .pidfd = -1, .socket = -1 },
++		.child = { .pidfd = -1, .socket = -1 },
++	};
++	r->fd = syscall(__NR_runfd, run_flags);
++	if (r->fd < 0)
++		return -errno;
++	flags = fcntl(r->fd, F_GETFD);
++	if (flags < 0)
++		return -errno;
++	if (!(flags & FD_CLOEXEC))
++		return -EPROTO;
++
++	fd = syscall(__NR_runfd, CLONE_NEWUTS);
++	if (fd < 0)
++		return errno == EINVAL ? 0 : -errno;
++	close(fd);
++	return -EPROTO;
++}
++
++static int run_destroy(struct run *r)
++{
++	int child;
++	int init;
++
++	if (r->fd >= 0) {
++		close(r->fd);
++		r->fd = -1;
++	}
++	if (r->uts >= 0) {
++		close(r->uts);
++		r->uts = -1;
++	}
++	child = member_destroy(&r->child);
++	init = member_destroy(&r->init);
++	return child ? child : init;
++}
++
++static int run_map_ids(const struct run *r)
++{
++	struct userns_idmap_extent uid = { .lower_first = geteuid(), .count = 1 };
++	struct userns_idmap_extent gid = { .lower_first = getegid() };
++	struct userns_idmap ids = {
++		.nr_uid_extents = 1,
++		.nr_gid_extents = 1,
++		.uid_extents = (uintptr_t)&uid,
++		.gid_extents = (uintptr_t)&gid,
++	};
++	int ret = -EPROTO;
++	int fd;
++
++	fd = ioctl(r->fd, RUNFD_GET_NSFD, CLONE_NEWUSER);
++	if (fd < 0)
++		return -errno;
++	if (ioctl(fd, NS_SET_IDMAP, &ids) != -1 || errno != EINVAL) {
++		ksft_print_msg("NS_SET_IDMAP accepted a bad extent or did not return EINVAL\n");
++		goto out;
++	}
++	gid.count = 1;
++	if (ioctl(fd, NS_SET_IDMAP, &ids) < 0) {
++		ret = -errno;
++		ksft_print_msg("NS_SET_IDMAP retry: %s\n", strerror(-ret));
++		goto out;
++	}
++	if (ioctl(fd, NS_SET_IDMAP, &ids) == -1 && errno == EPERM)
++		ret = 0;
++	else
++		ksft_print_msg("NS_SET_IDMAP on an installed map did not return EPERM\n");
++out:
++	close(fd);
++	return ret;
++}
++
++static int run_check_uts(const struct run *r, bool shared)
++{
++	struct stat target;
++	struct stat host;
++	int ret = 0;
++	int fd;
++
++	fd = ioctl(r->fd, RUNFD_GET_NSFD, CLONE_NEWUTS);
++	if (fd < 0)
++		return -errno;
++	if (fstat(r->uts, &host) < 0 || fstat(fd, &target) < 0)
++		ret = -errno;
++	else if (shared != (host.st_dev == target.st_dev &&
++			    host.st_ino == target.st_ino))
++		ret = -EPROTO;
++	close(fd);
++	return ret;
++}
++
++static int run_setup(struct run *r)
++{
++	int ret = run_map_ids(r);
++
++	if (ret)
++		return ret;
++	r->uts = open("/proc/self/ns/uts", O_RDONLY | O_CLOEXEC);
++	if (r->uts < 0)
++		return -errno;
++	ret = run_check_uts(r, false);
++	if (ret)
++		return ret;
++	if (ioctl(r->fd, RUNFD_SHARE_NSFD, r->uts) < 0)
++		return -errno;
++	return run_check_uts(r, true);
++}
++
++static int run_spawn(struct run *r, struct member *m, int *error)
++{
++	struct clone_args args = {
++		.flags = CLONE_INTO_RUNFD | CLONE_PIDFD,
++		.pidfd = (uintptr_t)&m->pidfd,
++		.exit_signal = SIGCHLD,
++		.runfd = r->fd,
++	};
++	int sockets[2];
++	int ret;
++
++	if (socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, sockets) < 0)
++		return -errno;
++	ret = syscall(__NR_clone3, &args, sizeof(args));
++	if (!ret) {
++		close(sockets[0]);
++		if (r->init.socket >= 0)
++			close(r->init.socket);
++		if (r->init.pidfd >= 0)
++			close(r->init.pidfd);
++		close(r->uts);
++		close(r->fd);
++		_exit(member_main(sockets[1], m == &r->init));
++	}
++	if (ret > 0) {
++		m->pid = ret;
++		m->socket = sockets[0];
++	} else {
++		*error = errno;
++		m->pidfd = -1;
++		close(sockets[0]);
++	}
++	close(sockets[1]);
++	return 0;
++}
++
++static int run_tmpfs(const struct run *r)
++{
++	int tree;
++	int fs;
++
++	fs = syscall(__NR_fsopen, "tmpfs", FSOPEN_CLOEXEC);
++	if (fs < 0)
++		return -errno;
++	if (syscall(__NR_fsconfig, fs, FSCONFIG_SET_RUNFD, NULL, NULL, r->fd) < 0 ||
++	    syscall(__NR_fsconfig, fs, FSCONFIG_CMD_CREATE, NULL, NULL, 0) < 0) {
++		tree = -errno;
++	} else {
++		tree = syscall(__NR_fsmount, fs, FSMOUNT_CLOEXEC, 0);
++		if (tree < 0)
++			tree = -errno;
++	}
++	close(fs);
++	return tree;
++}
++
++static int run_mount(const struct run *r, bool root, int *error)
++{
++	unsigned int flags = MOVE_MOUNT_F_EMPTY_PATH | MOVE_MOUNT_T_MNTNS;
++	const char *target = root ? "/" : "mnt";
++	int ret = 0;
++	int marker;
++	int tree;
++	int ns;
++
++	tree = run_tmpfs(r);
++	if (tree < 0)
++		return tree;
++	if (root) {
++		if (mkdirat(tree, "mnt", 0755) < 0)
++			ret = -errno;
++	} else {
++		marker = openat(tree, "marker", O_CREAT | O_EXCL | O_WRONLY, 0644);
++		if (marker < 0)
++			ret = -errno;
++		else
++			close(marker);
++	}
++	if (ret)
++		goto out;
++	ns = ioctl(r->fd, RUNFD_GET_NSFD, CLONE_NEWNS);
++	if (ns < 0) {
++		ret = -errno;
++		goto out;
++	}
++	if (syscall(__NR_move_mount, tree, "", ns, target, flags) < 0)
++		*error = errno;
++	close(ns);
++out:
++	close(tree);
++	return ret;
++}
++
++static int run_stop(struct run *r, bool force)
++{
++	struct pollfd pfd = { .fd = r->fd };
++	int ret;
++
++	if (force) {
++		if (syscall(__NR_pidfd_send_signal, r->fd, SIGKILL, NULL, 0) < 0)
++			return -errno;
++	} else {
++		ret = close(r->init.socket);
++		r->init.socket = -1;
++		if (ret < 0)
++			return -errno;
++	}
++	ret = poll(&pfd, 1, TIMEOUT_MS);
++	if (ret <= 0)
++		return ret < 0 ? -errno : -ETIMEDOUT;
++	return pfd.revents & POLLHUP ? 0 : -EPROTO;
++}
++
++static int run_check_autokill(void)
++{
++	struct run r;
++	int cleanup, dupfd, error = 0, ret, status;
++
++	ret = run_create(&r, RUNFD_AUTOKILL);
 +	if (!ret)
-+		ret = runfd_check_namespace_use(run);
++		ret = run_setup(&r);
 +	if (!ret)
-+		ret = security_runfd_clone(run);
++		ret = run_mount(&r, true, &error);
++	if (!ret && !error)
++		ret = run_spawn(&r, &r.init, &error);
++	if (!ret && error)
++		ret = -error;
++	if (ret)
++		goto out;
++	ret = member_check(&r.init, true, false);
++	if (ret)
++		goto out;
++
++	dupfd = dup(r.fd);
++	if (dupfd < 0) {
++		ret = -errno;
++		goto out;
++	}
++	close(r.fd);
++	r.fd = dupfd;
++	if (syscall(__NR_pidfd_send_signal, r.fd, 0, NULL, 0) < 0) {
++		ret = -errno;
++		goto out;
++	}
++	close(r.fd);
++	r.fd = -1;
++	ret = member_reap(&r.init, &status);
++	if (!ret && (!WIFSIGNALED(status) || WTERMSIG(status) != SIGKILL))
++		ret = -EPROTO;
++out:
++	cleanup = run_destroy(&r);
++	return ret ? ret : cleanup;
++}
++
++enum phase {
++	NO_ROOT, ROOT_READY, ROOT_WITH_CHILD_MOUNT, LIVE, LIVE_WITH_CHILD_MOUNT,
++	EXITED, KILLED,
++};
++
++enum action {
++	INSTALL_ROOT, MOUNT_CHILD, CLONE, SHARE_UTS, JOIN, EXIT_INIT, KILL_INIT,
++};
++
++struct transition {
++	enum phase from;
++	enum phase to;
++	enum action action;
++	int error;
++};
++
++static const struct transition lifecycle[] = {
++	{ NO_ROOT, NO_ROOT, CLONE, ENOENT },
++	{ NO_ROOT, NO_ROOT, MOUNT_CHILD, ENOENT },
++	{ NO_ROOT, ROOT_READY, INSTALL_ROOT, 0 },
++	{ ROOT_READY, ROOT_READY, INSTALL_ROOT, EBUSY },
++	{ ROOT_READY, ROOT_WITH_CHILD_MOUNT, MOUNT_CHILD, 0 },
++	{ ROOT_READY, LIVE, CLONE, 0 },
++	{ ROOT_WITH_CHILD_MOUNT, LIVE_WITH_CHILD_MOUNT, CLONE, 0 },
++	{ LIVE, LIVE, SHARE_UTS, EBUSY },
++	{ LIVE, LIVE, JOIN, 0 },
++	{ LIVE, LIVE_WITH_CHILD_MOUNT, MOUNT_CHILD, 0 },
++	{ LIVE_WITH_CHILD_MOUNT, LIVE_WITH_CHILD_MOUNT, SHARE_UTS, EBUSY },
++	{ LIVE_WITH_CHILD_MOUNT, LIVE_WITH_CHILD_MOUNT, JOIN, 0 },
++	{ LIVE_WITH_CHILD_MOUNT, EXITED, EXIT_INIT, 0 },
++	{ LIVE_WITH_CHILD_MOUNT, KILLED, KILL_INIT, 0 },
++	{ EXITED, EXITED, CLONE, ESRCH },
++	{ EXITED, EXITED, SHARE_UTS, EBUSY },
++	{ KILLED, KILLED, CLONE, ESRCH },
++	{ KILLED, KILLED, SHARE_UTS, EBUSY },
++};
++
++static const char * const phase_name[] = {
++	[NO_ROOT] = "no root",
++	[ROOT_READY] = "root ready",
++	[ROOT_WITH_CHILD_MOUNT] = "root and child mount ready",
++	[LIVE] = "init live",
++	[LIVE_WITH_CHILD_MOUNT] = "init live with child mount",
++	[EXITED] = "init exited",
++	[KILLED] = "init killed",
++};
++
++static const char * const action_name[] = {
++	[INSTALL_ROOT] = "mount(/)",
++	[MOUNT_CHILD] = "mount(/mnt)",
++	[CLONE] = "clone3(CLONE_INTO_RUNFD)",
++	[SHARE_UTS] = "share_ns(UTS)",
++	[JOIN] = "join",
++	[EXIT_INIT] = "exit(init)",
++	[KILL_INIT] = "signal(SIGKILL)",
++};
++
++struct run_view {
++	int pidns_error;
++	int signal_error;
++	int status_error;
++	short events;
++	uint32_t status;
++};
++
++static int run_observe(const struct run *r, struct run_view *view)
++{
++	struct pollfd pfd = { .fd = r->fd, .events = POLLIN };
++	int ns;
++
++	*view = (struct run_view) {};
++	ns = ioctl(r->fd, RUNFD_GET_NSFD, CLONE_NEWPID);
++	if (ns < 0)
++		view->pidns_error = errno;
++	else
++		close(ns);
++	if (syscall(__NR_pidfd_send_signal, r->fd, 0, NULL, 0) < 0)
++		view->signal_error = errno;
++	if (ioctl(r->fd, RUNFD_GET_EXIT_STATUS, &view->status) < 0)
++		view->status_error = errno;
++	if (poll(&pfd, 1, 0) < 0)
++		return -errno;
++	view->events = pfd.revents;
++	return 0;
++}
++
++static int run_check(const struct run *r, enum phase phase)
++{
++	uint32_t status = phase == KILLED ? SIGKILL : INIT_EXIT_STATUS << 8;
++	bool live = phase == LIVE || phase == LIVE_WITH_CHILD_MOUNT;
++	bool dead = phase == EXITED || phase == KILLED;
++	int status_error = dead ? 0 : EAGAIN;
++	int ns_error = live ? 0 : ESRCH;
++	struct run_view view;
++	int ret;
++
++	ret = run_check_uts(r, true);
 +	if (ret) {
-+		if (bootstrapping)
-+			runfd_abort(run);
++		ksft_print_msg("%s: shared UTS lookup: %s\n",
++			       phase_name[phase], strerror(-ret));
 +		return ret;
 +	}
- 
- 	args->run_file = no_free_ptr(file);
- 	args->nsproxy = run->ns;
- 	args->user_ns = run->user_ns;
- 	args->run_bootstrapping = bootstrapping;
- 	return 0;
--
--err_forking:
--	if (bootstrapping)
--		runfd_abort(run);
--	return ret;
- }
- 
- int runfd_finish_fork(struct kernel_clone_args *args,
-diff --git a/security/security.c b/security/security.c
-index b7d57ca7197e..a9be3bc01f7d 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -5820,3 +5820,46 @@ void security_initramfs_populated(void)
- {
- 	call_void_hook(initramfs_populated);
- }
-+
-+#ifdef CONFIG_RUNFD
-+/**
-+ * security_runfd_alloc() - Check permission to create a run
-+ * @run: the new run
-+ * @flags: creation flags passed to runfd()
-+ *
-+ * Check permission before a new run is created via runfd(2).
-+ *
-+ * Return: Returns 0 if permission is granted, otherwise < 0 error code.
-+ */
-+int security_runfd_alloc(struct run *run, unsigned int flags)
-+{
-+	return call_int_hook(runfd_alloc, run, flags);
++	ret = run_observe(r, &view);
++	if (ret)
++		return ret;
++	if (view.pidns_error != ns_error || view.signal_error != ns_error ||
++	    view.status_error != status_error || view.events != (dead ? POLLHUP : 0) ||
++	    (dead && view.status != status)) {
++		ksft_print_msg("%s: pidns=%s signal(0)=%s poll=%#x status=%s (%#x)\n",
++			       phase_name[phase], strerror(view.pidns_error),
++			       strerror(view.signal_error), view.events,
++			       strerror(view.status_error), view.status);
++		return -EPROTO;
++	}
++	return 0;
 +}
 +
-+/**
-+ * security_runfd_free() - Discard security state for a run
-+ * @run: the run being freed
-+ *
-+ * Also called if a runfd_alloc hook rejects the run, to release state
-+ * that an earlier hook may have allocated.
-+ */
-+void security_runfd_free(struct run *run)
++static int run_join(struct run *r, bool mounted)
 +{
-+	call_void_hook(runfd_free, run);
++	int error = 0;
++	int status;
++	int ret;
++
++	ret = run_spawn(r, &r->child, &error);
++	if (ret || error)
++		return ret ? ret : -error;
++	ret = member_check(&r->child, false, mounted);
++	if (ret)
++		return ret;
++	ret = member_reap(&r->child, &status);
++	if (ret)
++		return ret;
++	if (!WIFEXITED(status) || WEXITSTATUS(status))
++		return -EPROTO;
++	return member_destroy(&r->child);
 +}
 +
-+/**
-+ * security_runfd_clone() - Check permission to spawn into a run
-+ * @run: the target run
-+ *
-+ * Check permission before a new process is spawned into @run via clone3(2).
-+ * Other operations on the run's namespaces are governed by namespace policy,
-+ * independently of this hook.
-+ *
-+ * Return: Returns 0 if permission is granted, otherwise < 0 error code.
-+ */
-+int security_runfd_clone(struct run *run)
++/* Keep fixture errors separate from the syscall result the edge checks. */
++static int run_apply(struct run *r, const struct transition *edge, int *error)
 +{
-+	return call_int_hook(runfd_clone, run);
++	switch (edge->action) {
++	case INSTALL_ROOT:
++	case MOUNT_CHILD:
++		return run_mount(r, edge->action == INSTALL_ROOT, error);
++	case CLONE:
++		return run_spawn(r, r->init.pid ? &r->child : &r->init, error);
++	case SHARE_UTS:
++		if (ioctl(r->fd, RUNFD_SHARE_NSFD, r->uts) < 0)
++			*error = errno;
++		return 0;
++	case JOIN:
++		return run_join(r, edge->from == LIVE_WITH_CHILD_MOUNT);
++	case EXIT_INIT:
++	case KILL_INIT:
++		return run_stop(r, edge->action == KILL_INIT);
++	}
++	return -EINVAL;
 +}
-+#endif /* CONFIG_RUNFD */
++
++struct model {
++	enum phase phase;
++	unsigned int seed;
++	const struct transition *trace[ARRAY_SIZE(lifecycle)];
++	unsigned int count;
++};
++
++static int model_step(struct model *m, struct run *r, const struct transition *edge)
++{
++	bool mounted = edge->to == LIVE_WITH_CHILD_MOUNT;
++	int error = 0;
++	int ret;
++
++	if (m->count == ARRAY_SIZE(m->trace))
++		return -ELOOP;
++	m->trace[m->count++] = edge;
++	ret = run_apply(r, edge, &error);
++	if (ret) {
++		ksft_print_msg("%s: %s\n", action_name[edge->action], strerror(-ret));
++		return ret;
++	}
++	if (error != edge->error) {
++		ksft_print_msg("%s: expected %s, got %s\n", action_name[edge->action],
++			       strerror(edge->error), strerror(error));
++		return error ? -error : -EPROTO;
++	}
++	ret = run_check(r, edge->to);
++	if (ret || edge->error)
++		return ret;
++	if (edge->action == CLONE) {
++		ret = member_check(&r->init, true, mounted);
++		if (ret) {
++			ksft_print_msg("read init report: %s\n", strerror(-ret));
++			return ret;
++		}
++	}
++	m->phase = edge->to;
++	return 0;
++}
++
++static int model_walk(struct model *m, struct run *r)
++{
++	unsigned int loop_seed = m->seed;
++	int ret;
++
++	ret = run_check(r, m->phase);
++	while (!ret) {
++		const struct transition *loops[ARRAY_SIZE(lifecycle)];
++		const struct transition *next[ARRAY_SIZE(lifecycle)];
++		unsigned int nr_loops = 0;
++		unsigned int nr_next = 0;
++		unsigned int i;
++
++		for (i = 0; i < ARRAY_SIZE(lifecycle); i++) {
++			const struct transition *edge = &lifecycle[i];
++
++			if (edge->from != m->phase)
++				continue;
++			if (edge->from == edge->to)
++				loops[nr_loops++] = edge;
++			else
++				next[nr_next++] = edge;
++		}
++
++		/* Exercise every self-loop in random order before advancing. */
++		while (nr_loops) {
++			i = nr_loops > 1 ? rand_r(&loop_seed) % nr_loops : 0;
++			ret = model_step(m, r, loops[i]);
++			if (ret)
++				return ret;
++			loops[i] = loops[--nr_loops];
++		}
++		if (!nr_next)
++			break;
++		ret = model_step(m, r, next[rand_r(&m->seed) % nr_next]);
++	}
++	return ret;
++}
++
++static int model_run(struct model *m, struct run *r)
++{
++	uint32_t observed;
++	int status;
++	int ret;
++
++	ret = model_walk(m, r);
++	if (!ret) {
++		if (m->phase != EXITED && m->phase != KILLED)
++			ret = -EPROTO;
++		else
++			ret = member_reap(&r->init, &status);
++		if (!ret && m->phase == EXITED &&
++		    (!WIFEXITED(status) || WEXITSTATUS(status) != INIT_EXIT_STATUS))
++			ret = -EPROTO;
++		if (!ret && m->phase == KILLED &&
++		    (!WIFSIGNALED(status) || WTERMSIG(status) != SIGKILL))
++			ret = -EPROTO;
++		if (!ret && ioctl(r->fd, RUNFD_GET_EXIT_STATUS, &observed) < 0)
++			ret = -errno;
++		if (!ret && observed != (uint32_t)status)
++			ret = -EPROTO;
++		if (ret)
++			ksft_print_msg("reap init: %s\n", strerror(-ret));
++	}
++	return ret;
++}
++
++static void model_print_trace(const struct model *m, unsigned int seed)
++{
++	unsigned int i;
++
++	if (!m->count)
++		return;
++	ksft_print_msg("seed %u: ", seed);
++	for (i = 0; i < m->count; i++) {
++		const struct transition *edge = m->trace[i];
++
++		printf("%s%s", i ? ", " : "", action_name[edge->action]);
++		if (edge->action == JOIN)
++			printf("(marker=%s)", edge->from == LIVE_WITH_CHILD_MOUNT ?
++			       "present" : "absent");
++		if (edge->error)
++			printf(" [expect %s]", strerror(edge->error));
++	}
++	putchar('\n');
++}
++
++int main(int argc, char **argv)
++{
++	unsigned int seeds[32] = { 0, 4 };
++	unsigned int count;
++	unsigned int i;
++	int autokill;
++
++	ksft_print_header();
++	if (argc > 2) {
++		ksft_print_msg("usage: %s [seed]\n", argv[0]);
++		return KSFT_FAIL;
++	}
++
++	if (argc == 2) {
++		unsigned long seed;
++		char *end;
++
++		errno = 0;
++		seed = strtoul(argv[1], &end, 0);
++		if (errno || end == argv[1] || *end || argv[1][0] == '-' || seed > UINT_MAX) {
++			ksft_print_msg("invalid seed: %s\n", argv[1]);
++			return KSFT_FAIL;
++		}
++		seeds[0] = seed;
++		count = 1;
++	} else {
++		ssize_t bytes = sizeof(seeds) - 2 * sizeof(*seeds);
++
++		if (getrandom(&seeds[2], bytes, 0) != bytes) {
++			ksft_print_msg("could not read random seeds\n");
++			return KSFT_FAIL;
++		}
++		count = ARRAY_SIZE(seeds);
++	}
++
++	for (i = 0; i < count; i++) {
++		struct model model = { .phase = NO_ROOT, .seed = seeds[i] };
++		struct run run;
++		int cleanup;
++		int ret;
++
++		ret = run_create(&run, 0);
++		if (!i && ret == -ENOSYS)
++			ksft_exit_skip("runfd is not available\n");
++		if (!i)
++			ksft_set_plan(count + 1);
++		ksft_print_msg("seed %u\n", seeds[i]);
++		fflush(stdout);
++		if (!ret) {
++			ret = run_setup(&run);
++			if (ret)
++				ksft_print_msg("set up IDs and UTS: %s\n", strerror(-ret));
++		}
++		if (!ret)
++			ret = model_run(&model, &run);
++		cleanup = run_destroy(&run);
++		model_print_trace(&model, seeds[i]);
++		if (ret)
++			ksft_print_msg("run failed: %s\n", strerror(-ret));
++		if (cleanup)
++			ksft_print_msg("cleanup failed: %s\n", strerror(-cleanup));
++		ksft_test_result(!ret && !cleanup, "runfd seed %u\n", seeds[i]);
++		if (cleanup)
++			break;
++	}
++	if (i == count) {
++		autokill = run_check_autokill();
++		ksft_test_result(!autokill, "RUNFD_AUTOKILL final close: %s\n",
++				 strerror(-autokill));
++	}
++	ksft_finished();
++}
++#endif
 -- 
 2.47.3
 
