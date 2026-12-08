@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796725323;
-	b=lgMY/O8YIvMEJv35ouaWNRzXISASQSZpZOcrl/bl6CXVJusjxeipQBbGouCyU346yVdl
-	 GbpsMg7109cgjtRnhr6QfCRONidP+JhDzN7y4yZdWGDUOpO9z7/389M6mpAxKh23EXs92
-	 q4byQ4BsKCVcNcOirqIE/alMjix3lwXcu140JO25A8ImGKt1aRr2qm47x4235iXEFreG/
-	 c2BpQi5YgPUwOvEBsYtQa2s6CB2Rou3MFi/S0pO7CkGrpwlgfhBgC2/iI86dhqpbjrrlH
-	 FmSwSKg6PRj3sxtdWSqmG0gLjf9tjqNvtRJiCxuXXikf1FyXATjScbAqA5xlW2IDqjA==
+	t=1796725324;
+	b=t5dendn2QrRzFzf3/TIIUlA8Vns6LrOPPmtefWyJls0uCC8tkMDRIyZLBM1eEEpR9KcK
+	 zQ1ytsc3d/AiDj0mG4lmDve3hx3SP1VLg+UZ9CTXfxrPrjQkoPQVNuzfJjHNrFTQKBdyJ
+	 ZObSn8FnxtfKMhG4hvQ5mS/6b7+zSkR+TJ4xPHxUngFdtgoHdzvSo8WU5GFoOO+mrBt6C
+	 7FrKFzPgQSAsoepWO3ewceprbjT72abml/IXpVXgtSLhY8uLZUmuCiYOHS3dvEMmmYPBG
+	 /bAqVeu5G85K3U+0F2evFhW3AOhBIPa+0dWmP+2PVMANKsCkK6y2G+4K+JoLifCy9zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725324;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4XuBNg0y4+z+9vFXVkIWQbtbK9YsAgGtKUlMcg1wr0Q=;
-	b=VYIsiL+dTjtSppHZesVlOs1FTkpNFKkU+OuMnkR2QQ3/T9S1p7j++HKfrqeXb20PbOqS
-	 sXcaajMk8r/gB59VSlggfx5O0auOrIWAC1U2mK4ZmpGsiyVtkx8C/FEPgvPdiKEex8+Zm
-	 2EDjheClOClh/uen0S1A21bJ+tulCcZeZAwYYDQVSbG3RIw3Ne6vKrn/VLjRIOyLNRwlI
-	 nagD9rsyb1PYZPpzAlH3phbNT5E6KE0D/FkkXveK/rQr1/u+tjg1fwi7ioUsafhaRTVRT
-	 RFvYV181PhaXl0VItkJ9cSHz+6JdMZYmA9459ozkeoWPkJXpDSHphorU9un7luvhC1g==
+	bh=e7gO2oyKg/bgQMWqMeuguTECfCDco2ZG6sWXe6eK7RY=;
+	b=GdtSXlEve2CDwmSIju3YCzrV5pup3cCFVmTe6LgO0vdctLKn1m1MfdYwbyLWM7OK/Uyo
+	 IuU77YnxhL13ExAUGwm2pD+7/hwCijnlrIh/QhiSAgrw0W03vOzSfuN/yA16biIRymzie
+	 9goAgdIx/4u7pPeN78mBv48tm1z4PvvW4flefzWTs4+ST6nazUr6dbzUOhVM92iaz/W7N
+	 91MDO3xdcZ+A1jUxk96HDSp8hFODmp7p7jLqZ+jbFJWvqVhDx9Qdfn0E7/NZ2wo0R2/QG
+	 XHHlaGotj/kzF+C++ADu+5+aEasAZjqQDSLXyoh7EEPg957BbgxalfBDuxuYQpguftw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aobk7sDE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2OoUz1C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ACF6606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6455606A330
 	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 10:22:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aobk7sDE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CAC41F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2OoUz1C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8D661F0092B;
 	Tue,  8 Dec 2026 10:22:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796725323;
-	bh=4XuBNg0y4+z+9vFXVkIWQbtbK9YsAgGtKUlMcg1wr0Q=;
+	bh=e7gO2oyKg/bgQMWqMeuguTECfCDco2ZG6sWXe6eK7RY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Aobk7sDE9rgOq+E6i9PB8Loh0XIPcY3I7JjrHJgS4OtkDB38D1CSzO37uswflw0lT
-	 NsPT2gurvodZazk8V3AjwS5NbWMYupg/ylhOJrlvsONZvvHHxEYrJ52Txk3YlTi1dI
-	 RKjQF1yYriyHnhCy4Hw81C431hYU1EDP8m0Gt7EY9aAWqEB08nzrcL+nB+v5Psvlbx
-	 ubzk56tLlymCKh7OMNvLcMWJVCn7163xF2BfjQzCKS60NgJomITaq9WD3HiHgO2PaA
-	 D7FUzBVAhEoh2by+Fe7a2ORWXtplJnjd9IINe3OwbL0QiGZQyzp7v1/3CbbUO3xn/a
-	 XX1IJDoOmbSyg==
-Message-ID: <sashiko-outbox-256172@kernel.org>
+	b=A2OoUz1CVtsH3Rnob0LynJcZC4ODV8oaRo7i6+9INLpLdXWW9NFcsQm0c5mfmmMCY
+	 Oocx/r2zspF4D7/giCwT7nhATZDNlsl+osp3J+ozWzldH8Mi/EWcceC6PIlQKLhM0N
+	 9hRJFpiKk/aL7ZvoJoJy4pF0l11qqQPp3YVpdHI2Wn0ovPfLuT+htpB5HGUIddFRkN
+	 mgfhPt9XYbkj8eRviySRt6zJ5hWDQk0j2zP5hYoXDWBG4jOesqQkvSqb6Wr0ZdiWyk
+	 1Gr91jDYcjMUC37+ZFeI0VNvLGYr0TLDQHAGfE/8m5YIkuJ5WQAieXFEktsX4rwPQL
+	 eYP6fmYIucJzg==
+Message-ID: <sashiko-outbox-256174@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2 07/10] ice: take the switch rule AQ error from
- the response descriptor
+Subject: Re: [PATCH net v2 09/10] ice: program multicast magic wake before
+ tearing down the main VSI
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Petr Oros" <poros@redhat.com>
 Cc: intel-wired-lan@lists.osuosl.org, bpf@vger.kernel.org
-In-Reply-To: <20261207102028.1027184-8-poros@redhat.com>
+In-Reply-To: <20261207102028.1027184-10-poros@redhat.com>
 References: <20261207102028.1027184-1-poros@redhat.com>
- <20261207102028.1027184-8-poros@redhat.com>
+ <20261207102028.1027184-10-poros@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,62 +61,66 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 10:22:02 +0000
+Date: Tue, 08 Dec 2026 10:22:03 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ice: ice_aq_alloc_free_res() drops ENOSPC on shared MAC VSI
-  list alloc
+- [Medium] ice: ice_setup_mc_magic_wake() before ice_unload() races with
+  MAC and WoL
 --
 
-commit b351d5dc1f19a6fcbee13290c0d3a4cf0d6b2758
+commit b7b70997d470305d03eee2b390e1dc110c96347f
 Author: Petr Oros <poros@redhat.com>
 
-ice: take the switch rule AQ error from the response descriptor
+ice: program multicast magic wake before tearing down the main VSI
 
-This commit reads the admin queue error from desc.retval in
-ice_aq_sw_rules() instead of hw->adminq.sq_last_status, translates
-LIBIE_AQ_RC_ENOSPC on rule addition to -ENOSPC, and updates
-ice_vsi_sync_fltr() to check err =3D=3D -ENOSPC.
+This commit moves the call to ice_setup_mc_magic_wake() in ice_remove()
+earlier, before devlink teardown, ice_unload(), and ice_deinit(), so the
+main VSI and its netdev are still present when programming multicast
+magic packet wake.
 
 > diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethe=
 rnet/intel/ice/ice_main.c
-> index d06bd5f28509f..bbc20f362c440 100644
+> index bbc20f362c440..0d5ab4b9768c1 100644
 > --- a/drivers/net/ethernet/intel/ice/ice_main.c
 > +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-
-[ ... ]
-
-> @@ -383,7 +381,7 @@ static int ice_vsi_sync_fltr(struct ice_vsi *vsi)
->  		 * should go into promiscuous mode. There should be some
->  		 * space reserved for promiscuous filters.
->  		 */
-> -		if (hw->adminq.sq_last_status =3D=3D LIBIE_AQ_RC_ENOSPC &&
-> +		if (err =3D=3D -ENOSPC &&
->  		    !test_and_set_bit(ICE_FLTR_OVERFLOW_PROMISC,
->  				      vsi->state)) {
->  			promisc_forced_on =3D true;
+> @@ -5394,6 +5394,8 @@ static void ice_remove(struct pci_dev *pdev)
+>  	if (!ice_is_safe_mode(pf))
+>  		ice_remove_arfs(pf);
+> =20
+> +	ice_setup_mc_magic_wake(pf);
+> +
+>  	devl_lock(priv_to_devlink(pf));
+>  	ice_dealloc_all_dynamic_ports(pf);
+>  	ice_deinit_devlink(pf);
 
 [Severity: Medium]
-Can this miss MAC filter overflow handling when a shared MAC filter
-exhausts firmware VSI list replication resources?
+Can calling ice_setup_mc_magic_wake() before ice_unload() allow
+ice_set_mac_address() to overwrite the firmware WoL flags?
 
-When adding a MAC address already present on another VSI,
-ice_fltr_add_mac_list() calls ice_create_vsi_list_rule() ->
-ice_aq_alloc_free_vsi_list() -> ice_aq_alloc_free_res() to allocate a
-VSI list.
+During ice_unload() -> ice_unregister_netdev(), NETDEV_UNREGISTER runs
+while ICE_DOWN is still clear.  On a bonded interface with a non-permanent
+MAC, __bond_release_one() restores the permanent MAC via
+ice_set_mac_address().
 
-Unlike ice_aq_sw_rules(), ice_aq_alloc_free_res() returns the raw status
-from ice_aq_send_cmd() without translating LIBIE_AQ_RC_ENOSPC in
-desc.retval to -ENOSPC, so it returns -EIO.
+Because ICE_DOWN is clear, ice_set_mac_address() sends
+ice_aq_manage_mac_write() with only ICE_AQC_MAN_MAC_UPDATE_LAA_WOL,
+clearing ICE_AQC_MAN_MAC_WR_MC_MAG_EN and
+ICE_AQC_MAN_MAC_WR_WOL_LAA_PFR_KEEP.
 
-Because err is -EIO, ice_vsi_sync_fltr() skips forcing promiscuous mode,
-re-arms the filter changed bits, and causes ice_sync_fltr_subtask() to
-retry endlessly while repeatedly logging "Failed to add MAC filters".
+While vsi->netdev is still registered, ice_setup_mc_magic_wake() also
+reads vsi->netdev->dev_addr without rtnl_lock() or netif_addr_lock_bh(),
+which is a data race with eth_hw_addr_set() in ice_set_mac_address() and
+can read a torn MAC address or lose wake flags to a concurrent MAC change.
 
-Translating LIBIE_AQ_RC_ENOSPC to -ENOSPC on allocation failure in
-ice_aq_alloc_free_res() would preserve the overflow path.
+Similarly, checking pf->wol_ena before ice_unregister_netdev() while
+ice_set_wake() reads it afterward races with ice_set_wol(), leaving
+firmware wake state out of sync with PFPM_APM and PFPM_WUFC.
+
+Calling ice_setup_mc_magic_wake() after ice_unregister_netdev() completes
+and before ice_decfg_netdev() frees vsi->netdev would avoid both the
+NETDEV_UNREGISTER overwrite and the concurrent netdev and ethtool races.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207102028.1027=
-184-1-poros@redhat.com?part=3D7
+184-1-poros@redhat.com?part=3D9
