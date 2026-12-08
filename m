@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796707008;
-	b=aEbvA5l+cZLt9jl/hak1tEhNcixkv4ukpSrLs29EPy/7dUewJ0MZg4g+LdRjmi5bazpy
-	 b/LiDZh9PPOQoo3OzwzqE0cv6Zh4dFS480w7jMNfNL5uTuESDUAK6ZiFMmBtXxO3jnPzC
-	 TnBAu1NNv8eOqGQ6pbXes4+35e9Hp2QuMuTzxi8OupZLXCu8dH1vASz9oztg5WJ9hN8w7
-	 uDb6ZKcMzgVdjIzk7YfK4UTr30bbTjmZOJwwulbwabFYn5ao4/GAVY+A8Ocy0G/ZOnqe5
-	 0TWa2rLxdDzuaaKv+QeZLxNdsfG/ZJoav0uXqRERLcYLfh6WDiMJNGzfcBTh4CFv27Q==
+	t=1796709122;
+	b=xc6wFSJXVG7JQORQv989OxUrtROzs4DEwt6ehJd6HQ48dkaSUYOZo2O0+RMcSNHD+owL
+	 4HRJMMz6AYFt5aBGRbTi+QMbU7NHzQS3AKb/HjJwF87zT5grqm7jLfhBRq+lpNT8evd9I
+	 SksjQLjWtQo1AYSe2xbEUJzyH2THOkE2a4cEBVfic7h+ZMEnVb3fwW8vzbW8oNrxXQFno
+	 MW6orF8hd/PfHHfNgYEZ6VPUAimtd2U4de6Dz1xgEF2tFuOZbNen8UIcgSNRSYfMFVRAB
+	 XDsPSux1cliYMazycVzYFNug/41oP4RwJ4PTIIMuCGLsquqGCb3m2QC2HeZjI5RCnBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796707008;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796709122;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=El4padiE0cfP4Yw0Qu9GNwuW1zN7sBmghRS1Ah+Z3K8=;
-	b=rOcarw2wdbPMRC9zczUiHMWWPDOkLiZzg532YdHAzl0gYO2wqsy4229VDIWhfKjbE0jb
-	 RP7aSvG95+3FornjxCBGpgMMXQ8NpAPU+tmopSFtmLMVfDrPi3GCTWMSnHttFCHi3/p1j
-	 lchQ5ka7LnafFzWlQu66yzt9852t0HPGJ712MGcYhGXv21dyMKyvikgkEYAq12PAaOFOJ
-	 oSHiVzK/tyOOMdNLeAnEBh5ygFMnH8P2ECfFC/HsxY6llQgwOXsfhWe7KIh3olo5hqb2y
-	 Dw/qvF4vWAnSKxIyF399i0kupaE0Xj0N/WyYDQDztXT1nNAJLZEzlQrZMraXbg7ZjPA==
+	bh=Nlf8jpjPzK1THB+zLupdvrWqmlARBi6m831q7SabIV0=;
+	b=Eto+trpBr7uifN44M/iU8sqPyCHpLIv04tO2xBw/b6PkjSlUwUFumlvBTOx8c2KN0/rd
+	 2DLjP6t/X6pSIP9GNzEQ+z3o2nNl35TVL5B9r3uQsI4lzGjupZ3d7/PIr33fQ1AK7+9W/
+	 dnzDUkQW3XUH7l8WX6Gh6vznr4Dqqw9IhCAWxRkKd5BJm9CX939Napv2F/R4zEw9B/uUV
+	 HCxCYZwPQlCIRIaoktZ+MuytwFTboFQVAvB6ECqJZHjzPPr4I+fQD705ZcYHwMlO4xdht
+	 vtD4LyLcPwxCjIh3eYCC3h+wnbtE/7lw7PzCwo2llIJml9+86JZihRmykApUYWyM5oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=1g4.org;
-	spf=pass smtp.mailfrom=1g4.org;
-	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=MncE+v7x;
-	arc=none smtp.remote-ip=185.70.43.20
-Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="LopO6r/7";
+	arc=none smtp.remote-ip=95.215.58.222
+Received: from mta1.migadu.com (out-222.mta1.migadu.com [95.215.58.222])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBE5606A31D
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 05:16:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDBE5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8B5606A32F
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 05:52:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B8B5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=MncE+v7x
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
-	s=protonmail; t=1796707004; x=1796966204;
-	bh=El4padiE0cfP4Yw0Qu9GNwuW1zN7sBmghRS1Ah+Z3K8=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=MncE+v7xCQKy8hY2i1DSv5RQ5Rbqzyx66jxcu/yCHZVRjfWHwm/j8PmeAfwgTo5jU
-	 E/qHj2mY+sJQR59BmThIRhNniDAJn4IERiP/DDcGaLuj5WqE/2Xvyd5eX6XjXtTzfR
-	 BCHkrX8/Nr8lJKAolmbL7Xns0TXYWNhnLvgEkngfGYZ7DW1HoftiI6d3ePzTUa6Oxj
-	 D0i0re4pSG8TCpwbDcEG2Z6Oi+gBIUb250Paovfo8SIeWJ6BBW5kz08bNauzCV4wbB
-	 7Zc7ADWvfPGWPf+oIgq756MXBnOu3JRpAm7hFld6oYxSlSaQs7n4o1XMQU85oHuuAF
-	 xdGmPy5m7HQKg==
-Date: Tue, 08 Dec 2026 05:16:40 +0000
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-From: Paul Moses <p@1g4.org>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, edumazet@kernel.org, ncardwell@google.com
-Subject: Re: [PATCH bpf 3/3] bpf: Validate TCP option lengths in bpf_tcp_ops_store_hdr_opt()
-Message-ID: <ozVItSqN_3mervfTv1T5UCcxhKaOkFNAJZaXW1su8GC-8dmENaIMIBKeaD0V7HRCLILOnEgjnRq_8ed5J2yXt3qzIx-rf_i2Rh5wohlU-Hc=@1g4.org>
-In-Reply-To: <DNF261KV95UT.1JQRX4DOQOFAX@gmail.com>
-References: <20261208035253.665405-1-p@1g4.org> <20261208035253.665405-4-p@1g4.org> <DNF261KV95UT.1JQRX4DOQOFAX@gmail.com>
-Feedback-ID: 8253658:user:proton
-X-Pm-Message-ID: 0d541932c773cbcc5b26b989b0590b0a94491f40
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LopO6r/7
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=kYv+BSpuJ4/UuqqMzev6wC3t1gQ+Rj/MZgts5F6cY8E=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796709116; v=1; x=1797313916;
+ b=LopO6r/7vcYE9IWkRuEfdhm0rbUOTqlUfg0CqbMisHxGF6xRZhGFQloHBDObg03+oH+1VdPB
+ GtRV7LJwuG+hOXV0Aqliroif/bvenLKEwGdKPgeCqEkQa/FpeIvJFeU7LLBY3Ob+0UZxZAO0bF/
+ wE6fSenXnjJV6nUOzv48Wz+Q=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 861fa03cb16468df;
+	Tue, 08 Dec 2026 05:51:56 +0000
+X-Mizu-Trace-ID: 861fa03cb16468df
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <33332ce9-4ad0-4bb6-b0c1-d30f5cb4fd66@linux.dev>
+Date: Tue, 8 Dec 2026 13:51:47 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,131 +58,61 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v2 2/4] bpf: Add log support for kprobe_multi
+ link_create
+To: bot+bpf-ci@kernel.org, bpf@vger.kernel.org
+Cc: ast@kernel.org, daniel@iogearbox.net, john.fastabend@gmail.com,
+ andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ kpsingh@kernel.org, matt@bobrowski.net, rostedt@goodmis.org,
+ mhiramat@kernel.org, mathieu.desnoyers@efficios.com, shuah@kernel.org,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, martin.lau@kernel.org, mason@kernel.org
+References: <20261207143634.40150-3-leon.hwang@linux.dev>
+ <284da99424288e5dcf33a50343ad21bfbed312dc3dd535f14ca33cf3fac45527@mail.kernel.org>
+Content-Language: en-US
+From: Leon Hwang <leon.hwang@linux.dev>
+In-Reply-To: <284da99424288e5dcf33a50343ad21bfbed312dc3dd535f14ca33cf3fac45527@mail.kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+On 7/12/26 23:13, bot+bpf-ci@kernel.org wrote:
+>> bpf: Add log support for kprobe_multi link_create
+> 
+> TL;DR: Nit-level question: the !cnt check in bpf_kprobe_multi_link_attach()
+> still returns a bare -EINVAL with no log message, though the commit message
+> claims failed checks are identified. Add a log or narrow the claim?
+> 
+>> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+>> --- a/kernel/trace/bpf_trace.c
+>> +++ b/kernel/trace/bpf_trace.c
+> 
+> [ ... ]
+> 
+>>  	cnt = attr->link_create.kprobe_multi.cnt;
+>>  	if (!cnt)
+>>  		return -EINVAL;
+>> -	if (cnt > MAX_KPROBE_MULTI_CNT)
+>> +	if (cnt > MAX_KPROBE_MULTI_CNT) {
+>> +		bpf_log(log, "kprobe_multi.cnt %u is larger than limit %u.\n",
+>> +			cnt, MAX_KPROBE_MULTI_CNT);
+>>  		return -E2BIG;
+>> +	}
+> 
+> The commit message says the patch will "Identify the failed check", and
+> every other -EINVAL return in bpf_kprobe_multi_link_attach() now logs a
+> reason.  The !cnt branch still returns a bare -EINVAL with an empty log,
+> while the upper-bound check right after it gets a message.
+> 
+> Should the !cnt branch also log, for example "kprobe_multi.cnt must be
+> non-zero.\n"?  Otherwise, could the commit message be narrowed so it does
+> not claim every failed check is identified?
 
+No need to add a log for '!cnt', because it is really obvious to user to
+identify the failure.
 
-
-
-On Monday, December 7th, 2026 at 10:15 PM, Alexei Starovoitov <alexei.staro=
-voitov@gmail.com> wrote:
-
-> On Mon, Dec 07, 2026 at 07:53 PM Paul Moses <p@1g4.org> wrote:
-> > +static int bpf_tcp_ops_append_off(const u8 *hdr, u32 off, u32 end)
-> > +{
-> > +=09if (off > end)
-> > +=09=09return -EFAULT;
->=20
-> Patches 1 and 2 are not necessary. Don't trust your LLM so blindly.
->=20
-> instead of all 3:
->=20
-> diff --git a/net/ipv4/bpf_tcp_ops.c b/net/ipv4/bpf_tcp_ops.c
-> index 432ca07..78f7171 100644
-> --- a/net/ipv4/bpf_tcp_ops.c
-> +++ b/net/ipv4/bpf_tcp_ops.c
-> @@ -120,7 +120,8 @@ BPF_CALL_4(bpf_tcp_ops_store_hdr_opt, void *, ctx, co=
-nst void *, from,
->  =09op =3D skb->data + opt_off;
->  =09opend =3D skb->data + tcp_hdrlen(skb);
->  =09while (op < opend && *op !=3D TCPOPT_NOP) {
-> -=09=09if (*op =3D=3D TCPOPT_EOL || op + 1 >=3D opend || op[1] < 2)
-> +=09=09if (*op =3D=3D TCPOPT_EOL || op + 1 >=3D opend || op[1] < 2 ||
-> +=09=09    op[1] > opend - op)
->  =09=09=09break;
->  =09=09op +=3D op[1];
->  =09}
->=20
-> pw-bot: cr
->=20
-
-The repro used both the forged length and the unbounded walk, so=20
-I closed what was actually used. Stable is still untested. I was
-trying to get rid of all these double fetch bugs. If you have a=20
-easy one for this one too?
-
-Unable to handle kernel NULL pointer dereference at virtual address 0000000=
-000000000
-Mem abort info:
-  ESR =3D 0x0000000096000006
-  EC =3D 0x25: DABT (current EL), IL =3D 32 bits
-  SET =3D 0, FnV =3D 0
-  EA =3D 0, S1PTW =3D 0
-  FSC =3D 0x06: level 2 translation fault
-Data abort info:
-  ISV =3D 0, ISS =3D 0x00000006, ISS2 =3D 0x00000000
-  CM =3D 0, WnR =3D 0, TnD =3D 0, TagAccess =3D 0
-  GCS =3D 0, Overlay =3D 0, DirtyBit =3D 0
-user pgtable: 4k pages, 48-bit VAs, pgdp=3D0000000042698000
-[0000000000000000] pgd=3D0800000043551403, p4d=3D0800000043551403, pud=3D08=
-0000004354b403, pmd=3D0000000000000000
-Internal error: Oops: 0000000096000006 [#1]  SMP
-Modules linked in:
-CPU: 0 UID: 0 PID: 51 Comm: bpf_bprintf Not tainted 7.4.0-rc5+ #14 PREEMPT=
-=20
-Hardware name: linux,dummy-virt (DT)
-pstate: 80400005 (Nzcv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=3D--)
-pc : __pi_strlen+0x14/0x150
-lr : bstr_printf+0x10c/0x3f8
-sp : ffff800080003990
-x29: ffff8000800039a0 x28: ffffc2bbb4849615 x27: 0000000000000020
-x26: ffff8000800ce000 x25: ffff8000800ce002 x24: ffff0000bf9ab134
-x23: ffff8000800d5000 x22: 0000000000000405 x21: 0000000000000000
-x20: ffff0000bf9ab534 x19: ffff0000bf9ab134 x18: 0000000100000001
-x17: 0000840000000404 x16: 0000000120021001 x15: ffffc2bbb4a4f0a9
-x14: 0000000000000008 x13: 0000000000000004 x12: 0000000000000000
-x11: 0000000000000000 x10: 0000000000000005 x9 : 0000000000000000
-x8 : 0101010101010101 x7 : 0000000000000000 x6 : ffffc2bbb458958c
-x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
-x2 : ffff800080003998 x1 : 0000000000000405 x0 : 0000000000000000
-Call trace:
- __pi_strlen+0x14/0x150 (P)
- bpf_trace_vprintk+0x84/0x1a8
- bpf_prog_486d5de60245a025_bpf_bprintf_probe+0x88/0xb0
- sk_filter_trim_cap+0x158/0x390
- udp_queue_rcv_one_skb+0xb8/0x448
- udp_queue_rcv_skb+0x114/0x158
- udp_unicast_rcv_skb+0x84/0x98
- udp_rcv+0x3e0/0x508
- ip_protocol_deliver_rcu+0x4c/0x130
- ip_local_deliver_finish+0xd4/0x150
- ip_local_deliver+0x6c/0x120
- ip_rcv_finish+0x6c/0x88
- ip_rcv+0x3c/0xf0
- __netif_receive_skb_one_core+0x4c/0x68
- __netif_receive_skb+0x20/0x68
- process_backlog+0x154/0x450
- __napi_poll+0x44/0x250
- net_rx_action+0x138/0x2c8
- handle_softirqs+0x140/0x468
- __do_softirq+0x18/0x20
- ____do_softirq+0x14/0x28
- call_on_irq_stack+0x30/0x58
- do_softirq_own_stack+0x20/0x30
- do_softirq+0x48/0x60
- __local_bh_enable_ip+0x88/0x98
- __dev_queue_xmit+0x578/0xb70
- ip_finish_output2+0x45c/0x4d8
- __ip_finish_output+0x68/0x140
- ip_finish_output+0x1c/0x118
- ip_output+0xa0/0x170
- ip_local_out+0x64/0x88
- ip_send_skb+0x24/0x90
- udp_send_skb+0x208/0x2d0
- udp_sendmsg+0x6c4/0x770
- inet_sendmsg+0x48/0x68
- __sock_sendmsg+0x48/0xc0
- __sys_sendto+0x108/0x160
- __arm64_sys_sendto+0x2c/0x40
- do_el0_svc+0x90/0xe0
- el0_svc+0x20/0x58
- el0t_64_sync_handler+0x40/0x100
- el0t_64_sync+0x154/0x158
-Code: 92402c04 b200c3e8 f13fc09f 5400088c (a9400c02)=20
----[ end trace 0000000000000000 ]---
-
-
-
-
+Thanks,
+Leon
 
