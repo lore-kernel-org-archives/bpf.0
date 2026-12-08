@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741142;
-	b=vFxKvooviR5Q//1eU35SyiXhBmUzQDsp6ys2X5NnRfbqK7dqjr6zOB7LB/HlKoFUI7EU
-	 yk96VdUYy6alTLMtIVYIqnXCWn5Zw3AS9QOslnFqI8gjRBh8jlIxqIijEigK8wQ2CeFNm
-	 8s+5N+thSLRu8pyMy+ev+xWKcc1sJPcsQybB6z0EXsmRASB7v8n/1I6baHIqETwDi8Y9e
-	 z1/WBrg3/nkRbneGmFIEGq8ZJllZ3B/GTBB6mQTG64kR5BpHPX77Hbyd/klMBHKYx1hMv
-	 WeY4QcIA1YSEOLN69wdGIfcApFMNrf1MFJzIv0rywmA6HNftwvdbSB7InYxP+0ApiFw==
+	t=1796741150;
+	b=3/fmKMs6ij405S2ZFWX6rLGDKgbuY8+4uAPKxW0OsFhillfgDjKIAXM7FamNWEJB6WiT
+	 CoNIbopoFtg0gJ+J52GPifIKkQFDCV09ZDwCreG9h5K6sWMtWGpuEbZR92ViBX8bZaF0i
+	 e6xkTpRTAU3FDjzIakTkNRKmoVlS7HSpurXdoBVTrbx4YJyNfLQNVE+yHKakmxcdrPZ9S
+	 10q9bFJLhyv+aVMzUsR1L2VrFG+PJbi22/jdqRSkyuzZOKdzoV3Zw00viwR/hxOaJZWc4
+	 vsadEsKnYBusqkeac+0xtPDyoPpoas5Usgw7VZ3+1Q2nj0VloK0DEbLFJUoZO6Mgbzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741150;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wvy/9I9tW2OUD8Dca+qmbvjQN+lCkoqlLVI2hChesSw=;
-	b=PdnpkLZ15Lq51+gwQU1LFHekRfRTqeG1bWqhS8xV+Z5tTs/VzRKjyRFCQ2+pEf6h5LOP
-	 zepDT7jzKWoVzq1Ed78eDTTHv5OT7Wvy1WeQCfnHyXtR660xanuyR8f5gWGdxmS+CSwsl
-	 DaO2Y/SA8lN9lWApSpRTM12EzTGFdQts489IO45YG9fvOokUAyXGrClfZp57MgqaZ5PLu
-	 V0FwR8TtthTcfuWbUCac29JyTqnC0sS+lb7G7Ipw7y24t1hjkxg+UgAq42GiQSzveRPOk
-	 w0UZM73wFcjzoTu5dDUsTZd/Qap1lB/NO2OJnYvgYf4T4KOf/6Zr6y0dVITGIzvbVJg==
+	bh=uNlpzyaPdhF2e3HcyWU3cx3+15DyHnklsTKUxKZVQfA=;
+	b=ECzqCzHw/vEgTh9LHfUwFJiVILHg2mVjvywbgnFgYQHb89XUtFNV/bOYXrQbDJf/iFvf
+	 9MiYidGiRcZjLdPV34fykvnVJRrtq7s4aJUI5WjbsXpXPKRZPoNL7W7OQGlarlNQ9WgX5
+	 sf71Khh4bYykAycLHTCd5WOgjmt56nK7usCCQs236AIz7mBdOPymC3wQ4RM7VifJ+aR0q
+	 mhNNZx6Z7BUEBZ7GbRR3UCSb2ji8LR/SX883OV+8YofJAw3KYGmqP6G3qDqKzGexNrnAU
+	 RstBLPx5AQ1U/KAHL9ifYY/WdJsfGfPXm/F4AdjOuhLey/KPpIJYiN+tGGua7GHeJyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRGQGAFw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fg7yTYSA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7D773606A32F;
-	Tue,  8 Dec 2026 14:45:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2A823606A33F;
+	Tue,  8 Dec 2026 14:45:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRGQGAFw
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A17331F00A12;
-	Tue,  8 Dec 2026 14:45:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fg7yTYSA
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4EAD11F00A14;
+	Tue,  8 Dec 2026 14:45:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741142;
-	bh=wvy/9I9tW2OUD8Dca+qmbvjQN+lCkoqlLVI2hChesSw=;
+	s=k20260515; t=1796741150;
+	bh=uNlpzyaPdhF2e3HcyWU3cx3+15DyHnklsTKUxKZVQfA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cRGQGAFwCgcmlOxGN1YJ7F8Ok+qA1SQTEP0OHBWgSWoysKuGVtqntYpn1I09b2j8/
-	 izMTxCuJMHRiMQ5zgUAiH9LcFdk1UY7RiicnzXxg5zc8AG6q9D6RSouwMNP8yEirjK
-	 /sFvGxVGBfRQRjsw5cxhUlt+1aecfIwdX530gldHccM+D8yImDsKQ2cSzEGE1pgsTy
-	 ujduVpq24yuJwqIGyZX4Td5hFqsuAbRoqj5nJxj+qgbx0k8u+cy+TAUT6sKClV/9KH
-	 aKPJZuyV8zyaRh4VkYCZ/XIDo9+0rg2yw6fRQlIDLHmQ+DkbH2oF9FhEGlAFvadwQ0
-	 rla92ev6UZPHA==
+	b=Fg7yTYSA5AuHUoqB1uXKE2wRXWSmFJbjB+fAApfkmOFunsaoRdcFCqXw77KBi5LWA
+	 WPHkXZTswmbJG5FtvCUy/Kvo3Y6wIE/EW7vbWw31aQPJW/hESFhndAn+TprcNsquKp
+	 a6FgWvJnMGTNQt6If9LBSV1z46VjsFIvphsowkt5MTHAJ2+hrin5S87dig+cKsSPTS
+	 NUHTNbQnbY9rWnWqMC7IkaQxi9C3F8QdTeQVidAmWGWO2FKa2gJV4uwhP+l0h5hb/f
+	 W81fD43FtaaYOXfm4i1QqogHczHGC0Qsuzcv6EfOsH4shva+oU4nyOIl5Dx9ZVJ9kV
+	 LWpJd8h9+NF3w==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v12 08/30] apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
-Date: Tue,  8 Dec 2026 16:44:38 +0200
-Message-ID: <20261208144501.1176622-9-jarkko@kernel.org>
+Subject: [RFC PATCH v12 10/30] nsproxy: Expose create_new_namespaces()
+Date: Tue,  8 Dec 2026 16:44:40 +0200
+Message-ID: <20261208144501.1176622-11-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
@@ -134,105 +134,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When move_mount() is invoked with MOVE_MOUNT_CLONE, the source mount is
-recursively loopback-cloned from the caller's mount namespace into a
-target mount namespace file descriptor rather than moved or attached
-from a detached anonymous mount.
+create_new_namespaces() is currently static to kernel/nsproxy.c,
+preventing callers outside kernel/nsproxy.c from constructing a child
+nsproxy without mutating a task.
 
-Pass flags through aa_move_mount(), mediate MOVE_MOUNT_CLONE as
-MS_BIND | MS_REC while keeping from_path, reject detached or foreign
-MOVE_MOUNT_CLONE sources with -EINVAL. Keep existing chroot and
-disconnected-path policy for the destination.
+Expose create_new_namespaces() in <linux/nsproxy.h> so runfd()
+can allocate a detached namespace set from current.
 
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/apparmor/include/mount.h |  2 +-
- security/apparmor/lsm.c           |  2 +-
- security/apparmor/mount.c         | 20 +++++++++++++-------
- 3 files changed, 15 insertions(+), 9 deletions(-)
+ include/linux/nsproxy.h |  4 ++++
+ kernel/nsproxy.c        | 24 +++++++++++++++++-------
+ 2 files changed, 21 insertions(+), 7 deletions(-)
 
-diff --git a/security/apparmor/include/mount.h b/security/apparmor/include/mount.h
-index 46834f828179..d771ee240d42 100644
---- a/security/apparmor/include/mount.h
-+++ b/security/apparmor/include/mount.h
-@@ -43,7 +43,7 @@ int aa_move_mount_old(const struct cred *subj_cred,
- 		      const char *old_name);
- int aa_move_mount(const struct cred *subj_cred,
- 		  struct aa_label *label, const struct path *from_path,
--		  const struct path *to_path);
-+		  const struct path *to_path, unsigned int flags);
+diff --git a/include/linux/nsproxy.h b/include/linux/nsproxy.h
+index dc2447f5f092..d611c40cb4ce 100644
+--- a/include/linux/nsproxy.h
++++ b/include/linux/nsproxy.h
+@@ -12,6 +12,7 @@ struct ipc_namespace;
+ struct pid_namespace;
+ struct cgroup_namespace;
+ struct fs_struct;
++struct user_namespace;
  
- int aa_new_mount(const struct cred *subj_cred,
- 		 struct aa_label *label, const char *dev_name,
-diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
-index aefa71bc1cd2..797944de8273 100644
---- a/security/apparmor/lsm.c
-+++ b/security/apparmor/lsm.c
-@@ -751,7 +751,7 @@ static int apparmor_move_mount(const struct path *from_path,
- 	label = __begin_current_label_crit_section(&needput);
- 	if (!unconfined(label))
- 		error = aa_move_mount(current_cred(), label, from_path,
--				      to_path);
-+				      to_path, flags);
- 	__end_current_label_crit_section(label, needput);
+ /*
+  * A structure to contain pointers to all per-process
+@@ -92,6 +93,9 @@ static inline struct cred *nsset_cred(struct nsset *set)
+  *
+  */
  
- 	return error;
-diff --git a/security/apparmor/mount.c b/security/apparmor/mount.c
-index 4ed7b9136beb..d246491bf293 100644
---- a/security/apparmor/mount.c
-+++ b/security/apparmor/mount.c
-@@ -423,30 +423,36 @@ int aa_mount_change_type(const struct cred *subj_cred,
++struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
++				      struct user_namespace *user_ns,
++				      struct fs_struct *new_fs);
+ int copy_namespaces(u64 flags, struct task_struct *tsk);
+ void switch_cred_namespaces(const struct cred *old, const struct cred *new);
+ void exit_nsproxy_namespaces(struct task_struct *tsk);
+diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
+index 2dcf105e8ee2..8e6f08f85050 100644
+--- a/kernel/nsproxy.c
++++ b/kernel/nsproxy.c
+@@ -80,14 +80,24 @@ void deactivate_nsproxy(struct nsproxy *ns)
+ 	nsproxy_free(ns);
+ }
  
- int aa_move_mount(const struct cred *subj_cred,
- 		  struct aa_label *label, const struct path *from_path,
--		  const struct path *to_path)
-+		  const struct path *to_path, unsigned int flags)
+-/*
+- * Create new nsproxy and all of its the associated namespaces.
+- * Return the newly created nsproxy.  Do not attach this to the task,
+- * leave it to the caller to do proper locking and attach it to task.
++/**
++ * create_new_namespaces - create a detached namespace proxy
++ * @flags: 64-bit clone flags selecting which namespaces to create
++ * @tsk: current or an unpublished child being created by current
++ * @user_ns: owning user namespace for newly created namespaces
++ * @new_fs: private filesystem state to update for a new mount namespace,
++ *          or NULL to skip the update
++ *
++ * The caller validates the clone flags and checks permission to create the
++ * requested namespaces. The returned proxy is not attached to @tsk and holds
++ * passive namespace references. Release it with nsproxy_free() unless it has
++ * been activated, after which put_nsproxy() releases it.
++ *
++ * Return: The new namespace proxy or an ERR_PTR() on failure.
+  */
+-static struct nsproxy *create_new_namespaces(u64 flags,
+-	struct task_struct *tsk, struct user_namespace *user_ns,
+-	struct fs_struct *new_fs)
++struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
++				      struct user_namespace *user_ns,
++				      struct fs_struct *new_fs)
  {
- 	struct aa_profile *profile;
- 	char *to_buffer = NULL, *from_buffer = NULL;
-+	unsigned long mnt_flags = (flags & MOVE_MOUNT_CLONE) ?
-+				  (MS_BIND | MS_REC) : MS_MOVE;
- 	int error;
- 	DEFINE_AUDIT_MOUNT(ad, OP_MOUNT, subj_cred);
--	ad.mnt.flags = MS_MOVE;
-+	ad.mnt.flags = mnt_flags;
- 
- 	AA_BUG(!label);
- 	AA_BUG(!from_path);
- 	AA_BUG(!to_path);
- 
-+	if (!our_mnt(from_path->mnt)) {
-+		if (flags & MOVE_MOUNT_CLONE)
-+			return -EINVAL;
-+		/* moving a mount detached from the namespace */
-+		from_path = NULL;
-+	}
-+
- 	to_buffer = aa_get_buffer(false);
- 	from_buffer = aa_get_buffer(false);
- 	error = -ENOMEM;
- 	if (!to_buffer || !from_buffer)
- 		goto out;
- 
--	if (!our_mnt(from_path->mnt))
--		/* moving a mount detached from the namespace */
--		from_path = NULL;
- 	error = fn_for_each(label, profile,
- 			match_mnt(profile, to_path, to_buffer, from_path,
--				  from_buffer, NULL, MS_MOVE, NULL, false,
-+				  from_buffer, NULL, mnt_flags, NULL, false,
- 				  &ad));
- out:
- 	aa_put_buffer(to_buffer);
-@@ -467,7 +473,7 @@ int aa_move_mount_old(const struct cred *subj_cred, struct aa_label *label,
- 	if (error)
- 		return error;
- 
--	error = aa_move_mount(subj_cred, label, &old_path, path);
-+	error = aa_move_mount(subj_cred, label, &old_path, path, 0);
- 	path_put(&old_path);
- 
- 	return error;
+ 	struct nsproxy *new_nsp;
+ 	int err;
 -- 
 2.47.3
 
