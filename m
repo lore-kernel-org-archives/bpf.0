@@ -1,53 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688100;
-	b=juvGh3lzibM1j64ZUXHwh3m9FK0pUjTNAzh8XH5y5B0gWfJQW3zVwgkMLBhMhbFkkHGa
-	 bHvpKyTeZqEB6p+HkmJnCR74w3QYQIHZlfIZbNzlXu8R9GjJH8zdzCui/LEtVUdwb+B1O
-	 VbajBPgfkLric9VoX4bj1QYjEX6NylkF+9Kzu6u4tCJV2/K2G6nkvTz2v5pixI1FweKt/
-	 leB8GR9aPzI9ncNTG45DRSLdTbsiI4FHqSK/yYiO4MvrS5k1cr3av1igmyFyQM+od/Q73
-	 tSVaNHP32vayxipjLMQSsxtJ1OfbuTbiFVhnnTquOliLQ3Dz0wQR7Db81ocA3r8oS+w==
+	t=1796688585;
+	b=ZnVmTSDf4dNqOJpieWhjGKR57l8y0JAQ681A7D+nTlQqHx5N6qqhyM8OEzR4yZ1Cnu8W
+	 /qBKmoIlmTzTFbwaQ5k6sZeWsClWgeaeTEFIe4Of/OqyGWxvjiV+TqyWY6X80dF/BQddU
+	 c1FfC7doa1INWWz4df9OPjMANXBxsj/FKTvJvkrnxS57PuKOsVjJsWzoce6XHmAFzeQnV
+	 5xqa1bGiw0pJAnezZi1fLRILULPUd0AYL3+XuzmR1XtklXvF5aDtJ7+D/UcHxUASaCjMX
+	 Qs7VIp1nqr7A5B70n2QkgvC2B97+BlF+lJlw9xlauDufbFuVoZI8rUDQTSUTFEz4P/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688100;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=f7Z1JSKoONbfkBVPKFuvYLBQopPQzuCZAKrXakE1yAk=;
-	b=37cQdr/3SkOYU69RnqOvwcYYCg/PFtLuua0MnXNXH0OwC0H1Fsv0wxU/RJqA4rQd6hnM
-	 alRvy4Jgbat/MUNzvTAAN0gzwS8iV9OGoffpTLhvRBy1DqiKU20qvdhda8MXOb1+lMZnd
-	 YFCX12THRTvHWhQ+uHkvSRXdKSwSvx969Eok8hLaoJmz/pM3VLzALxU4dyrtIhRvCp+b9
-	 Pb0JvJJVcIizoAfuYD5SRAEPeGTxBdalx/uVvWO/4VMn1dNEBIf9iZUzRYLEsGJVlK5QD
-	 2aCu3NfB1JyXCNb6Pmu/vwewwh0TC4o/abV2xC4/oBlHd7ykBB7KPkZSiUmvRMYWQ6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688585;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=0cOT0Om1x3L+uN4OYpyaF1fPG6Qa5i+usXXs9CYu0g8=;
+	b=H41l4XJKPwhVQyNX03MR/P0JfGzkMTnSOyblUimQdqG4foiISoB00PcGCRz3isKMmAip
+	 KHDngpnxa1hC60y6GWRp1liXF99z7SeiTMLkXTVkksIANa8+yhqg4zR9ug0GoreGsX/9c
+	 8cRah53W6ALF06M4s0is0cKPq6ilqbmgfOlqySqWa9W4ojqhfwa4N1obkY4pO96aJWDy7
+	 E2GlCniWmMEbvR5uCvFeZZlsPHcxapsuD8Ae12FExsQ+pBgJBXqppVBTDgzXjsZaUbh7B
+	 XXlZjnxzUItMYn64cf2atk7w6ZSXffyFwIQ8ggzbVSurPIY/CekqgdAJaWckKjkHRvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CbeONWhh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uG3acFTF;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA1A606A31D;
-	Tue,  8 Dec 2026 00:01:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A1B606A31D
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 00:09:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25A1B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CbeONWhh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31B841F00936;
-	Tue,  8 Dec 2026 00:01:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796688100;
-	bh=f7Z1JSKoONbfkBVPKFuvYLBQopPQzuCZAKrXakE1yAk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CbeONWhhdW5ff8owPL9OQvEjNMaizRiYW6NDuxbCUvzgw1wfmYzgeyUhAmGsE7UcG
-	 L4NcUpSNJ2f6HnlOTcuXRb8hGvsI43kuEuuNUombBTqUlyq1CDI7wgbR0KEbDpn3PT
-	 +j/Tq8JERIYd2wK+Ru+XzRgCfKLLiHDSc/24AWUw=
-Date: Tue, 8 Dec 2026 09:01:36 +0900
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, torvalds@linux-foundation.org,
-	kuba@kernel.org, bhelgaas@google.com, robin.murphy@arm.com,
-	saeedm@nvidia.com, leonro@nvidia.com, tariqt@nvidia.com,
-	mbloch@nvidia.com
-Subject: Re: [PATCH bpf-next 04/12] net: bpf_nic: Add the PCI driver
-Message-ID: <2026120844-marlin-abroad-828f@gregkh>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
- <20261207205900.4033348-5-alexei.starovoitov@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uG3acFTF
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e2e3488d2cso504527b3a.1
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 16:09:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796688584; x=1797293384; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=0cOT0Om1x3L+uN4OYpyaF1fPG6Qa5i+usXXs9CYu0g8=;
+        b=uG3acFTFmDT+Chwc9p0Y0avRRBducTukpkl6Wb4RD7vh8h9wLMcVVVIr8+D0Fy9F4V
+         TGaDAAwGegBfmoDaBckEkknvriQ58+OMZqArF90F8HnxgOBtROEDIkzYIVr7lhlY3MQ8
+         866+0M5eLrpj1cCKulhJxYguPohhQ7urjwkmnlQlEkjbUOepMlU76cbbax2MwG7nw2uV
+         qy5d1HjSUcxVjLdIJA2S2fny+DzfZrxpd+NRTuYsV/A9UB0gui2eMf9kakJVT6tKHWgO
+         URbBd0ARB7QWLnGSjiyULQ73wJzchgm/f97Dw35jyI7D5eAHAHJBsLkUIXaprh9RUxaD
+         ffiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796688584; x=1797293384;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0cOT0Om1x3L+uN4OYpyaF1fPG6Qa5i+usXXs9CYu0g8=;
+        b=qgQLU9N6B4M7j0g9jaGYB6SG9/AuB2PGCOR3CG9NSMUVdaot39TfobvSpJBYJxfXUZ
+         xtnEiWj5Gm95lUQTYzR9q97Z9GiBxRpw3ZmogwnsY/hy013ItbRV1dHVh2PhxB1Egxr7
+         tbE39BKxMYussO/pOvCqtQyZ2QK7BppFtwQ/JW/H0J/e4x1IzlHzhJHCn9ubRSV0TAh5
+         Yat8RE6H0SI3DsVCLQFj2Y6gimAYg4nt58Rmxge+9Q6VQeeJDrpYlHl44UbH3C3QvLUt
+         OF6nkwUiedRNHDHslYQl5vO65YLbmSv8dOTmTwGEsIEuV8rnk2Qyt1yFkd/7+hDa8l/z
+         Zvhw==
+X-Forwarded-Encrypted: i=1; AL+hErHoPfWE7xA+tRZKguDaoFabeXL4ToYPfG08kUyIDJjaXQRSskmd33d4wrqg+9SyOfqRj5s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/odZIFpc8rr2mQUvQIYoPwl5Tp7omJLZ6eBj8vOC+9JqxZwzge
+	bESO64ihF64VPvK2X5LDayTjnYZ5jQIg8g5HHK1EE6UEs7/cGF+d0amY
+X-Gm-Gg: AZFdTZfHGheAQg5WLaTbFqZ7yRZhFfZ7Ea1OqWH/hpuOvNVZxzJxKPh2shagbCQ2RmM
+	H/uo4HF0uz+cN5UCl8LGdxZTX3gotYg9LAa6z9cUEFVarSNPFs+E0H6Ladogma/3yBsFHdqocRK
+	uUokxXeI59qsqxIFD4VTnuCrumNu6+IJ8CndGtLLY6CoDeEFd7Seb0kd59AX65xhgP3j4sUSNll
+	OFdStvZpiWc1KpEmi7kpGneVQ66kiruL1tMb/QpAmndvSsUR0FGuQYaryv79LDjOUpLjHGjvTWo
+	hXxuMkja3pegb8iUe3yrDnKg4LVuwSRsrHzbSsptWw96I4d1/1UlrSHBl2mBPBuxSqV/5NqKGyU
+	Ws7m7FmLOLhFhDLH99TZifeo1LCv77XuGuwsIKM7VTSa4ho5nn3BonAtR3k+LfgLvuejSc/7A9N
+	hazXw7KX/81G7JN8NF68irV/zf6pkAhDdmiFIQ394Zwi8Rl5rQj8V+QIAB7kGWW/eRConW/OBpO
+	95783uOP3YYJxR4luQQpC8i9xHDHWEVyl/D9qHaZBTjh62rHFfB+iGrzOQlSz8W0rTCLe/32rpE
+	10O1jNcWljNMuCHfJRQyUsjgW5EBOoX7kFRa9XxL1BmiIZ0SSR+DCgdwCA==
+X-Received: by 2002:a05:6a00:908e:b0:8e1:8f12:314f with SMTP id d2e1a72fcca58-8e18f123270mr5165490b3a.19.1796688584415;
+        Mon, 07 Dec 2026 16:09:44 -0800 (PST)
+Received: from [192.168.0.226] ([38.34.87.7])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fed01sm6826435b3a.19.2026.12.07.16.09.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 16:09:44 -0800 (PST)
+Message-ID: <6c0c25059c67332a1ec89f6423ef76b1bb31c5ee.camel@gmail.com>
+Subject: Re: [PATCH bpf-next v3 1/2] libbpf: Poison an ALU relocation whose
+ value does not fit in the imm
+From: Eduard Zingerman <eddyz87@gmail.com>
+To: Yonghong Song <yonghong.song@linux.dev>, bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko
+ <andrii@kernel.org>,  Daniel Borkmann <daniel@iogearbox.net>,
+ kernel-team@fb.com, Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Date: Mon, 07 Dec 2026 17:09:42 -0700
+In-Reply-To: <20261207185929.26595-1-yonghong.song@linux.dev>
+References: <20261207185912.26513-1-yonghong.song@linux.dev>
+	 <20261207185929.26595-1-yonghong.song@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -57,41 +103,46 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207205900.4033348-5-alexei.starovoitov@gmail.com>
 
-On Mon, Dec 07, 2026 at 08:58:50PM +0000, Alexei Starovoitov wrote:
-> From: Alexei Starovoitov <ast@kernel.org>
-> 
-> After a bug in a BPF driver the state of the card is unknown. So a driver
-> always starts on a card that was just reset:
-> 
->   attach ------------------+
->   update ------------------+        bpf_nic_reset_prepare()
->   op failed ---------------+          close(), remove()
->   op was cancelled --------+-->     reset of the PCI function
->   tx timeout --------------+        bpf_nic_reset_done()
->   resume from suspend -----+          unmap all DMA
->   PCIe error --------------+          probe(), open(), configure()
-> 
-> There is only this one path. If the driver keeps failing, the pause
-> between restarts doubles from 1 to 30 seconds.
-> 
-> Add the PCI driver. It owns BAR 0 and the MSI-X vectors. It has no table
-> of devices, and binds through driver_override.
+On Mon, 2026-12-07 at 10:59 -0800, Yonghong Song wrote:
 
-Ugh, really?  We are trying to get rid of driver_override and want to
-taint when that happens.  Please use a real pci device table, that way
-you get all the proper functionality of autoloading and the like.
-Otherwise you are attempting to do all of that in userspace and that's
-only going to cause problems in the long term (i.e. look at the mess
-that dpdk and virtio does with overrides...)
+Hi Yonghong,
 
-override was a developer option that seems to have been abused by people
-thinking it was a valid solution for ignoring the kernel infrastructure,
-let's not keep that going here.
+...
 
-thanks,
+> diff --git a/tools/lib/bpf/relo_core.c b/tools/lib/bpf/relo_core.c
+> index b54227faf670..b2c863294d56 100644
+> --- a/tools/lib/bpf/relo_core.c
+> +++ b/tools/lib/bpf/relo_core.c
+> @@ -1031,6 +1031,20 @@ static int insn_bytes_to_bpf_size(__u32 sz)
+>  	}
+>  }
+> =20
+> +/*
+> + * ALU zero-extends imm, ALU64 sign-extends it. BTF before v6.0 has no s=
+ign of
 
-greg k-h
+I don't think we care about the kernels older than v6.0.
+Especially given that this is a safety net feature.
+
+> + * an enum, so accept both forms when bit 31 of the local value is set.
+> + */
+> +static bool insn_imm_fits(const struct bpf_insn *insn, __u64 val)
+> +{
+> +	bool zext =3D val =3D=3D (__u32)val;
+> +	bool sext =3D (__s64)val =3D=3D (__s32)val;
+> +
+> +	if (insn->imm < 0)
+> +		return zext || sext;
+
+Could you please elaborate a bit on why exact `insn->imm` value
+matters at all?
+
+> +	return BPF_CLASS(insn->code) =3D=3D BPF_ALU ? zext : sext;
+> +}
+> +
+>  /*
+>   * Patch relocatable BPF instruction.
+>   *
+
+...
