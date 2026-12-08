@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729845;
-	b=MtKCkKrOuBgV3TPYHDUKyfVssBsA/BL1yZyOWb6Q7uJ4FIWcRNCtdj19t2gq1PtjOjtW
-	 uXB7aw3pqgSnOQwDH+IgmOwiv7dCnF6+HIv3defSnbCLnHPVRReAuE7y4264iwQ9CKo8n
-	 fiG0zqjpBToTuB//YOUiT2dIEDCoryPEzAYXwh6QkZPm0YZpOdkM7qblJvt/iNdloSzSI
-	 s3/C3S9iztNEG46/uG+Xd1IIW8sjjfY4ZpiI2Cw/o9HNMMBmkXN3VkAm7utEsXsltpbEn
-	 lfmNlqgQN69Of5ZwOJMqelZe3dT+AMXHCCOIYN+yupJ82gdKw5zFF9hDKkkkWZc/gjg==
+	t=1796731389;
+	b=DCvo2krzhG/rEkBmlfry/8gUIWBuwRKaCGH1ctTIGMsLxwXMOH5fRugxOmof1V9Z+bN4
+	 O+nHoJS+yFqJNRhHg18PXLSbiSeFsaWvVU6gXvqq4EBvAZu9ECHzAAujgXYYq7d1hv5AT
+	 ITYKZcJAJ39DfhtUh5AZDzP1Rh2OpzBlsoU0ul8iTHR6oR3VmW0SLjO2PnXoePNVa9QPK
+	 ntD+qAnAS8bW7p1kI4ndPAC2042ySS9r2fB5JBEcyzik1YgJ7aC9Ptzbk5Awg0CvdCerX
+	 bWXpdzKDe6wIEQz/yuBT4yx55AeX9LPRhmyvuoxROJG+uMWBYXGGPk1WA/CTduYan6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731389;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=j79fyU7ZoF6dfSvVwip1DkAu0HwLn+7bFrfkqzzMJgA=;
-	b=Fy7ZSaYp1brSk+nyUbBqqUeJu4ogGD5SHmEflPLlToJuGyIX0VlQolos5UDDE+HSR+5t
-	 S0N+tq2ycRwDpOh+1JndYvKnX2kR3GrcLB2PC3Cdf5CnnO/x7UdhozdGtRil3dKVLcgYv
-	 wk+EUnQPM6euElf1DdGKUWtRH/o8JMZXlNbTN8qgnbAk0RZDfvFMecRp5fBi3CsNppRF6
-	 94ISLRVlW81z5++f1kuUzYsOPNq2L93OlmN/OYVUz6AGx5mKXnN/06CxjNa5V9c7ToBnm
-	 xJl624NVHEGojWS6pIEIZKWnFJ57ejfw369m/LjsVZt4snWpzGwEIfpeq6QPC7BapGg==
+	bh=ZgSBnHQJHYUHDEGsRsR6yaJEqaLldZ9ZNOyvcCgPqJg=;
+	b=RgOJWhXNDcryrmGBxlFj6vbTE2HYyzeHRSpy9hE/yjdRr7Dv7Yw9OnzavrvL7TRjvWY+
+	 eiOcEWX5LUyJle603Tvsqa96IIrlciVCsnpRCw2s6zK6jnEXrtJXJTeiF8j4J4lBWibDP
+	 +jNFjA5YF5SI+W2d6OUEiUg6uTfHSM51BjQOIvM2vW6QsVa/LbumP1gBSp0NS++Z66gwL
+	 XOvPqTpHv9ruF2K+APsQjelRQ8x/hVzI4lIJAu2U0VKfDBMTWFYRqckK6n7RBKXX52gDK
+	 e+6so7PnAJvV6q1D1MQ+UJw06sW3kASw0iU7WbnEsA0UAC71421LyS9NovjhL+9PVNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R0Ue1IAI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhThX+8o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF22606A339
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 11:37:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 876F7606A31D
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 12:03:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R0Ue1IAI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08B281F0092B;
-	Tue,  8 Dec 2026 11:37:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhThX+8o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F37571F00936;
+	Tue,  8 Dec 2026 12:03:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796729845;
-	bh=j79fyU7ZoF6dfSvVwip1DkAu0HwLn+7bFrfkqzzMJgA=;
+	s=k20260515; t=1796731389;
+	bh=ZgSBnHQJHYUHDEGsRsR6yaJEqaLldZ9ZNOyvcCgPqJg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R0Ue1IAIKfm1oSZ+tJYP0sboqqssD9VJVaoVGoF0VGesiClMoLqrbHoiVhV+NB0+b
-	 QE4E35zNJ4FCn4GiGwnWP5p83tRn72RoT7tfQrco6ikZ7RjoFGOh3Wy0lTAQX1ROsV
-	 XUytu3lGMyRsLMPTImmM1lVfZqXpTvmVakAvXa/lQeqHC217PRAIToc7DlUqpKnH7y
-	 WCF7W8aggbkLrUyp9Y+1Ym+pM3kbXKxry/pHO/OB2Lh7j6tMUkUy8xFeOKBWtUGb6C
-	 dYCIpxNdOMqsrgn2IdZN1trEaA8AO8Dbd4F+H+c54m8mxShlIBl3z3KR8PfNNTwMSR
-	 RC3BiE+VbaoOQ==
-Message-ID: <sashiko-outbox-256302@kernel.org>
+	b=XhThX+8o7IGE+cyH5BDOsbji/ILRwGyum8qDUK2bsac8jcztJAtya3jScDytLcPH8
+	 nypKQo24KYLS8x9oVl6j+jxD9wiPv14nhtuSDrJZDErs6pdX4JiuVNGYAa+cVeW4Am
+	 LVMViP10/NVQFKy6PGNK0x0tLWCpJdc294URCnRiAVelxnNWd2EhzD6/435PnIrgFx
+	 BHZMiiP/iViv7TKFolUzzPIrimxhYwHnxA0hApT2G2sPydvxCzDmq14FMwUHqtXlSD
+	 +XunuHCdEOa5rBH9JlfXL73cnqmhUJ3sxvIS0EDEVR21U8re0H772WsJuT/C7jcX7G
+	 a5QotgQdfEzcA==
+Message-ID: <sashiko-outbox-256381@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3 2/2] net: stmmac: retry a failed RX refill from a
- timer
+Subject: Re: [PATCH net] net: stmmac: reject XDP TX frames exceeding
+ descriptor limits
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Anandu Padinhare" <Anandu.Padinhare@electrifex.com>
-Cc: =?utf-8?b?YnBmQHZnZXIua2VybmVsLm9yZw==?= <bpf@vger.kernel.org>
-In-Reply-To: <MA0PR01MB9217C91E66D2496FAF4A922BFD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-References: <MA0PR01MB9217FBE758C5792E5F413750FD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
- <MA0PR01MB9217C91E66D2496FAF4A922BFD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
+To: "Lorenzo Bianconi" <lorenzo.bianconi@oss.qualcomm.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624@oss.qualcomm.com>
+References: <20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,61 +60,53 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 11:37:24 +0000
+Date: Tue, 08 Dec 2026 12:03:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] net: stmmac: stmmac_rx_refill_timer() leaves RX DMA IRQ
-  unmasked
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [High] net: stmmac: unsolicited hardware checksum insertion in
+  stmmac_xdp_xmit_xdpf() [1]
 --
 
-commit f8d29b325b954c9115e8e9c723b90b96354a6926
-Author: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
+commit 9bfa2a42e7ff434e2b222441e1715d4239587e9f
+Author: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
-net: stmmac: retry a failed RX refill from a timer
+net: stmmac: reject XDP TX frames exceeding descriptor limits
 
-This commit adds a per-channel timer that reschedules RX NAPI when a
-poll leaves few buffers with the DMA after a failed refill, and returns
-the full budget when a poll stopped before dirty_rx and the refill
-succeeds.
-
-Link: https://lore.kernel.org/netdev/20260331195927.3353cc6d@kernel.org/
-Link: https://lore.kernel.org/netdev/20260402174049.0ac088cc@kernel.org/
+This commit validates the per-buffer length of each XDP TX frame head and
+fragment against the descriptor limits in stmmac_xdp_xmit_xdpf(), and rejec=
+ts
+frames whose total length exceeds the 15-bit TDES3 field on GMAC4/XGMAC.
 
 > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
 net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 15c6fb5319650..b9fa2d65dc062 100644
+> index 39a65e9753ab9..7b30914702b68 100644
 > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 
 [ ... ]
 
-> +static void stmmac_rx_refill_timer(struct timer_list *t)
-> +{
-> +	struct stmmac_channel *ch =3D timer_container_of(ch, t, rx_refill_timer=
-);
-> +
-> +	napi_schedule(&ch->rx_napi);
-> +}
+>  static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
+>  				struct xdp_frame *xdpf, bool dma_map)
+>  {
+>  	struct skb_shared_info *sinfo =3D xdp_get_shared_info_from_frame(xdpf);
+>  	struct stmmac_tx_queue *tx_q =3D &priv->dma_conf.tx_queue[queue];
+>  	bool csum =3D !priv->plat->tx_queues_cfg[queue].coe_unsupported;
+> +	int i =3D 0, max_buf_len =3D stmmac_xdp_max_buf_len(priv);
 
-[Severity: Medium]
-Does stmmac_rx_refill_timer() leave the RX DMA interrupt unmasked while
-rx_napi is polling?
+[Severity: High]
+This problem wasn't introduced by this patch, but doesn't
+stmmac_xdp_xmit_xdpf() unconditionally enable hardware checksum insertion
+for XDP frames [1]?
 
-When stmmac_napi_poll_rx() arms rx_refill_timer and completes NAPI, it
-re-enables the RX DMA interrupt.  Once the timer schedules rx_napi,
-incoming RX interrupts in stmmac_napi_check() fail napi_schedule_prep(),
-skip stmmac_disable_dma_irq(), and set NAPIF_STATE_MISSED.
+csum is set solely from the queue's coe_unsupported capability and passed to
+stmmac_prepare_tx_desc(), even though xdp_frame carries no checksum offload
+request.  For packets already checksummed by the XDP program, this can
+overwrite valid packet headers and corrupt transmitted frames.
 
-Under sustained traffic during refill recovery, this bypasses NAPI
-interrupt mitigation so RX hard IRQs keep firing while NAPI polls (every
-frame when priv->use_riwt is 0), and NAPIF_STATE_MISSED keeps
-napi_complete_done() rescheduling until a quiet sub-budget poll completes.
-
-Checking napi_schedule_prep(), masking the RX DMA interrupt under ch->lock
-with stmmac_disable_dma_irq(), and calling __napi_schedule() as
-stmmac_tx_timer() does would keep the interrupt masked during the poll.
+[1] https://sashiko.dev/#/bug/linux-0db13049-6971-4685-8adb-86dad637859c
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/MA0PR01MB9217FBE758=
-C5792E5F413750FD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-stmmac_xdp=
+_tx_unmap_fix-v1-1-061724dd4624@oss.qualcomm.com?part=3D1
