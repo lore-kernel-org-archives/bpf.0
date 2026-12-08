@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796768563;
-	b=yNEc9ZpbZOtajlr3NjvT8ExYPMr2MT5niMqTaCqmuRe60ajNummInenWIcGcX1/LTUt8
-	 jnwVUZaZipk780+3lXjGCbTnUeIUZ7OtQRE61aq+35zeKBURaE8n9V7XD6Bi9iNC8RChD
-	 I5tyDFB3Byws49Z0Xzi342HMeTaBfnd9ZNAHCT2nYL9+ynm9XPEPdFlidsLvA1rxpTNjx
-	 FFNWYTR7wO0RkSKlNY5m3KMXBq2Ieb2l1DTmvyHZ/OD6Wbm2KONCivMCe1R5Nwkn1w5Bn
-	 6eTs0bx2QldJE20NYvgF4bVt6NlhbEb8RGCI+Jdbpmps3pC5S285e1r2UifO5HjTKvA==
+	t=1796768570;
+	b=UlubHfZ+0mVM91rN5dxIK1pRmj8/iXQiWZA++0s2FnZ4LkXtGWtav+hkhBGx/A6VO1N0
+	 +Y3RnADcWC3cabuSk2tq66hEGZsZ4Q++iTHJH0VQwNl9Q2JIZuSHF+1101y9O/HPp+kHL
+	 bsVt4UiAGwTvFrLnNDTarCGBfZ5BGd6pjGTs1+Sh9o5RvEBd+K5Uz+ISoMGmtGASIMZK3
+	 LHDDDWNSaP6nK5U2vhum+/FBMCRtWle3CiDCUekRdp+W4+02k00EO7lvecAJTFFDcu+Zr
+	 2Qz6WEm156gcIjsjLySj+gFhUfoAd1qB8X6O39V6LoPCZbbgbGV7VlldI1M+0quIx3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796768563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796768570;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=00UZXB84DId7mUa3uHg2PUkd9yjpdKZ/nVvxNCrruGw=;
-	b=4+djGEG9/Wko8aEd3bbs6Da7fef31+Cm0VzDl7WWA/4Smv2i79LZ3kXsx+Y3M181RE2X
-	 dT1IDh3FCVvvyfJTyIFY5vJXSetK7uulBAgP1uj7N8elb9w9nheBM3wNQZF401T+gTVqP
-	 I9GUpG1BdsPw3fsX2ifc/G7wxbvhPmCHTJ80SD7Nyvyr/D394cYnUE7Q2PP3WKGs7tS4P
-	 5FWddERdXDCdrHIL2ydsXocbtlnacEmDpXTzsoJgUDKlkcmTAJODnd08EZReQtPGNbWv9
-	 ffsGwZcjO+HRlXJQB/svD6CS0lbyNd5X6KIzjRh6Kw8Md9X2Qz8VJ8xX8f4mFFTKvqQ==
+	bh=kAT5uXBMj8Rq0uVwTsqzITNavDCXTlQMVI5BB5LYClk=;
+	b=sL8FMOv97IdSP4Ipt2HdiZNvSeEoHoxZ8r8IK9/ttujDOiDHulrEtxRIIF1XCUsIbsng
+	 0It86In9QoV4piJV0DG2LOPnEpz/nisBhccRiKaPATn7ZwLICS6bgI8KSRACzHDqt5E+q
+	 up7BcyssKM57jQ/I1wcrR6coe8cTXfLuSJgkNcBXij2sCtbRri4KKFgJiMgQnP9vMc9+1
+	 Shp39uZlUiOGnJRz7NV1DJKpt5yrA6hfskiN2JW6GsUXbS03ve95mUzQvt6QN89PEkTLi
+	 WtZY7E0XwonIizqsSJUblDi+vflqACrEqvPP8kFeuArgkq24neLEJ7yYeHxX9ZnKobQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zo+PQOKc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wn04PyRo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB60606A33C;
-	Tue,  8 Dec 2026 22:22:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A5B860A2601;
+	Tue,  8 Dec 2026 22:22:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zo+PQOKc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BD6E1F00A12;
-	Tue,  8 Dec 2026 22:22:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wn04PyRo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23CC01F00A14;
+	Tue,  8 Dec 2026 22:22:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796768563;
-	bh=00UZXB84DId7mUa3uHg2PUkd9yjpdKZ/nVvxNCrruGw=;
+	s=k20260515; t=1796768569;
+	bh=kAT5uXBMj8Rq0uVwTsqzITNavDCXTlQMVI5BB5LYClk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Zo+PQOKczb4jCKwW4LjyCtK84eIWDs1+Ui6X2Z/S1aYRwv2OOma+hBBcC3FTkZnQG
-	 A072a3jA/DkauDNmxcKCvlYiOxBlET8yy6+fMbOJGDgWUb9s5zivRipFdcHEJHW2mQ
-	 03Eo465tvLOP3bY1c0icWkz+2O+AXMBVr2e30ygPovog/Kb4NFQ8xqyt7Lw2w0SZWo
-	 1tPDpGgmZutASyEPcb7P5HQ07KzLKJqSuy4o//cu6QRY/kFyNxz0l1nEPkAxCjCvB7
-	 aHnUHMnY1m+5yulC24eh3vKurhrK+8hktj5/HEIL2aFGxt9T4983BltVR5Lk70ZntJ
-	 yl6tjA5ntpBrg==
-Subject: Re: [PATCH net v2 04/10] ice: restore the default XPS map after a
- netdev TC change
+	b=Wn04PyRo2UJHi+hj9iYsVuQ/CLxHoeshUR2br0EqVdvA/gI9MwDasb3aITr6h3RT4
+	 bxmdCHPnxhOK2yGS5fqoDBQwTVQmRLSliHYmRmcVyEyr5C/n5aFmtboZYOsJMIx1cc
+	 wI7st82JH8HVqvo9EBawgnmrb5deEwQCoro/y5O7oKIipHvRi4aoAsvb19Lneur/RL
+	 JiuFGp/Atw6S6BuTWseBeluPB21fZoE6TkAwudU4rvAvnlSRX489kOSUIHptQm0Bwm
+	 NlHFxzevrtrDgJYG6bwOdouN8y6k6vQ7LrR8KTDDcrCLJrnqNLu8dISE/tiu6pNPhZ
+	 eXGUcEfMqMuxQ==
+Subject: Re: [PATCH net v2 10/10] ice: fix unsigned stat widths
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
@@ -55,11 +54,11 @@ Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
  stephen@networkplumber.org, intel-wired-lan@lists.osuosl.org,
  linux-kernel@vger.kernel.org, bpf@vger.kernel.org, alexander.nowlin@intel.com,
  aleksandr.loktionov@intel.com, ivecera@redhat.com
-Date: Tue, 08 Dec 2026 22:22:41 +0000
-Message-ID: <179676856117.3148.11295217091039416316@kernel.org>
-In-Reply-To: <20261207102028.1027184-5-poros@redhat.com>
-References: <20261207102028.1027184-5-poros@redhat.com>
-X-sashiko-severity: High
+Date: Tue, 08 Dec 2026 22:22:47 +0000
+Message-ID: <179676856765.3148.11442989339714218933@kernel.org>
+In-Reply-To: <20261207102028.1027184-11-poros@redhat.com>
+References: <20261207102028.1027184-11-poros@redhat.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -72,139 +71,97 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The fix leaves one ice_vsi_cfg_tc() path broken: after a PF
-  reset (ICE_RESET_PFR) with ADQ active (tc mqprio in channel mode, so…
-- [Low] The comment in ice_cfg_xps_tx_ring()
-  (drivers/net/ethernet/intel/ice/ice_base.c:275) says "We only…
+- [Low] This patch makes vsi->tx_restart, vsi->tx_busy,
+  vsi->rx_buf_failed and vsi->rx_page_failed u64…
 
 --
 
-ice: restore the default XPS map after a netdev TC change
+ice: fix unsigned stat widths
 
-This patch clears ICE_TX_XPS_INIT_DONE on every Tx ring in
-ice_vsi_cfg_netdev_tc(). It also moves the ice_vsi_cfg_netdev_tc() call in
-ice_vsi_open() so it runs before ice_vsi_cfg_lan(). The goal is for
-ice_cfg_xps_tx_ring() to program the default XPS map again after the netdev
-TC reset has wiped it.
+This commit changes tx_restart, tx_busy, rx_buf_failed and rx_page_failed
+in struct ice_vsi from u32 to u64. ice_update_vsi_ring_stats() fills them
+with sums of 64-bit per-ring counters, and before this change the
+ethtool statistics wrapped at 2^32.
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_lib.c b/drivers/net/ethernet/intel/ice/ice_lib.c
-> index 910951a179502..c54b87e2ce470 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_lib.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_lib.c
-> @@ -3267,6 +3267,12 @@ void ice_vsi_cfg_netdev_tc(struct ice_vsi *vsi, u8 ena_tc)
->  	if (vsi->type == ICE_VSI_CHNL)
->  		return;
->  
-> +	if (vsi->tx_rings)
-> +		ice_for_each_txq(vsi, i)
-> +			if (vsi->tx_rings[i])
-> +				clear_bit(ICE_TX_XPS_INIT_DONE,
-> +					  vsi->tx_rings[i]->xps_state);
-> +
-
-[Severity: High]
-Clearing the bit only helps if a Tx queue config runs afterwards. Is there
-still a path where ice_vsi_cfg_tc() resets the netdev TCs on a VSI that is
-already open, so the XPS map ends up empty anyway?
-
-This looks reachable after a PF reset (ICE_RESET_PFR) with ADQ active, i.e.
-tc mqprio in channel mode. In ice_rebuild() the PF VSI is reopened first,
-and with this patch that programs XPS:
-
-ice_rebuild()
-  ice_vsi_rebuild_by_type(pf, ICE_VSI_PF)
-    ice_ena_vsi()
-      ice_open_internal()
-        ice_vsi_open()
-          ice_vsi_cfg_netdev_tc()     <- bit cleared
-          ice_vsi_cfg_lan()
-            ice_vsi_cfg_txq()
-              ice_cfg_xps_tx_ring()   <- default map written, bit set
-
-Then ice_rebuild_channels() runs on the main VSI, which is still open:
-
-ice_rebuild()
-  ice_rebuild_channels()
-    ice_vsi_cfg_tc(main_vsi, main_vsi->old_ena_tc)
-      ice_vsi_cfg_netdev_tc()         <- bit cleared
-        netdev_set_num_tc()
-          netif_reset_xps_queues_gt(dev, 0)   <- XPS maps dropped
-
-On PFR, ice_prepare_for_reset() keeps mqprio_qopt in TC_MQPRIO_MODE_CHANNEL
-and keeps ICE_FLAG_TC_MQPRIO set. Because of that, ice_vsi_cfg_tc() skips
-its early return:
-
-	if (vsi->tc_cfg.ena_tc == ena_tc &&
-	    vsi->mqprio_qopt.mode != TC_MQPRIO_MODE_CHANNEL)
-		return 0;
-
-The rest of ice_rebuild_channels() rebuilds the CHNL VSIs, replays filters,
-and sets up ITR, the bandwidth limit and the RSS LUT. ice_cfg_xps_tx_ring()
-is only reached through ice_vsi_cfg_txq(). That runs from
-ice_vsi_cfg_txqs() and ice_vsi_cfg_single_txq(), and neither is called on
-this path.
-
-So the netdev comes back with xps_cpus of 0000 on every queue. That is the
-symptom the commit message describes, reached through ice_vsi_cfg_tc(). It
-stays that way until the next ifdown/ifup.
-
-The DCB path and the ADQ mqprio setup path seem to work only because they
-close the VSI before ice_vsi_cfg_tc() and reopen it afterwards.
-
-Would it make sense to reprogram XPS after the netdev TC reset when the VSI
-is already open, rather than relying on a later Tx queue config?
-
->  	if (!ena_tc) {
->  		netdev_reset_tc(netdev);
->  		return;
-> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-> index 2857f83fc5ef7..d06bd5f28509f 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_main.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-> @@ -7499,6 +7499,9 @@ int ice_vsi_open(struct ice_vsi *vsi)
->  	if (err)
->  		goto err_setup_rx;
->  
-> +	if (bitmap_empty(pf->txtime_txqs, pf->max_pf_txqs))
-> +		ice_vsi_cfg_netdev_tc(vsi, vsi->tc_cfg.ena_tc);
-> +
->  	err = ice_vsi_cfg_lan(vsi);
->  	if (err)
->  		goto err_stop_tx;
+> diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
+> index 432da05c48c08..a14e290ef27af 100644
+> --- a/drivers/net/ethernet/intel/ice/ice.h
+> +++ b/drivers/net/ethernet/intel/ice/ice.h
+> @@ -345,10 +345,10 @@ struct ice_vsi {
+>  	u64 tx_linearize;
+>  	DECLARE_BITMAP(state, ICE_VSI_STATE_NBITS);
+>  	unsigned int current_netdev_flags;
+> -	u32 tx_restart;
+> -	u32 tx_busy;
+> -	u32 rx_buf_failed;
+> -	u32 rx_page_failed;
+> +	u64 tx_restart;
+> +	u64 tx_busy;
+> +	u64 rx_buf_failed;
+> +	u64 rx_page_failed;
 
 [Severity: Low]
-This isn't a bug, but with this ordering the comment in
-ice_cfg_xps_tx_ring() in ice_base.c no longer matches the code:
+Can these widened fields be torn on 32-bit builds?
 
-	/* We only initialize XPS once, so as not to overwrite user settings */
-	if (test_and_set_bit(ICE_TX_XPS_INIT_DONE, ring->xps_state))
-		return;
+ICE in Kconfig does not depend on 64BIT, and ice_osdep.h has a
+CONFIG_64BIT-off branch. On 32-bit, a u64 load or store is done as two
+32-bit accesses. The fields are still written and read with no
+u64_stats_sync, seqcount or lock.
 
-Every ice_vsi_open() now clears ICE_TX_XPS_INIT_DONE and resets the netdev
-TCs before ice_vsi_cfg_lan(). That happens on ifup, ethtool -L, rebuild,
-and so on, and also on every DCB TC reconfiguration. Each time, the default
-map is written again, so user xps_cpus settings are replaced with the
-defaults.
+The writer is ice_update_vsi_ring_stats(), which does plain stores after
+rcu_read_unlock():
 
-Could the comment be updated? The kernel-doc for ice_vsi_cfg_netdev_tc()
-also doesn't mention that it now resets the per-ring XPS init state, even
-though ice_cfg_xps_tx_ring() depends on that.
+drivers/net/ethernet/intel/ice/ice_main.c:ice_update_vsi_ring_stats() {
+    ...
+	rcu_read_unlock();
 
-The commit message carries a Fixes: tag for 122045ca7704. Should it also
-say that user XPS settings are still lost on every down/up? Before
-122045ca7704 they survived close/open, so as written, a backporter can't
-tell that 122045ca7704 is only partly undone.
+	/* Save non-netdev (extended) stats */
+	vsi->tx_restart = tx_stats.tx_restart_q;
+	vsi->tx_busy = tx_stats.tx_busy;
+	vsi->tx_linearize = tx_stats.tx_linearize;
+	vsi->rx_buf_failed = rx_stats.rx_buf_failed;
+	vsi->rx_page_failed = rx_stats.rx_page_failed;
+    ...
+}
+
+Three paths reach this function, and they can run at the same time:
+
+  ice_watchdog_subtask()->ice_update_vsi_stats(), from the service task
+  __ice_get_ethtool_stats()->ice_update_vsi_stats(), under rtnl
+  ice_get_stats64(), which can be called without rtnl (/proc/net/dev)
+
+The reader is __ice_get_ethtool_stats(). Since sizeof_stat is now
+sizeof(u64), it takes the u64 branch:
+
+drivers/net/ethernet/intel/ice/ice_ethtool.c:__ice_get_ethtool_stats() {
+    ...
+	for (j = 0; j < ICE_VSI_STATS_LEN; j++) {
+		p = (char *)vsi + ice_gstrings_vsi_stats[j].stat_offset;
+		data[i++] = (ice_gstrings_vsi_stats[j].sizeof_stat ==
+			     sizeof(u64)) ? *(u64 *)p : *(u32 *)p;
+	}
+    ...
+}
+
+When a sum carries into the high word, a reader could combine the low
+half of one value with the high half of another. Two writers could also
+interleave their half-stores and leave a mixed value in the field until
+the next update.
+
+The effect is limited to a briefly wrong sample of tx_restart, tx_busy,
+rx_alloc_fail or rx_pg_alloc_fail. The neighbouring tx_linearize,
+eth_stats and net_stats fields already use the same unsynchronized u64
+pattern, and i40e does the same after commit 3b8428b84539. So this
+follows existing practice and does not need to block the patch.
+
+Would it be worth converting these counters to u64_stats_sync in a later
+change?
 
 [ ... ]
 
