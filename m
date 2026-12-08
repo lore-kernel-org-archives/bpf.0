@@ -1,51 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.145.95.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753102;
-	b=09N6F8ECKZEQZMas4dz/YMGyQiVgAEad9L8bToomd6QaWv+CPZ8wR0Cc/f4pkWfEEl6V
-	 +s2Fzajtethf6Ifmbe7EDQYdqlFOwrVTqSCURLB6F5cbZ5loti+h7070xYJVzEOS0aTTk
-	 ckPsoQaq3KVwaWjSE1Bk5Fz0xikjSvOf8yPEKaxuSY2wxcoyI788s/+oI67cLNunhQw4k
-	 AezJ6zUdACFGZ8QcSUNE6e/iA4FumEtj8vyYEgX2WQyeLd5PDjl35FzVTs/bWy5+o2R9m
-	 56wJqjMMtFvXYVgBAJPxN3AlWZcrOZwRFqIH8MzmRWGpmTyovnmt0aN1BGBWwK8Ir/Q==
+	t=1796753195;
+	b=Y6jn9iG2DtE0On/9b1Dq/fW4SXMtayaM10gQLBHeorXQcESbYIkeJZ6OLsasj73dve9H
+	 8pSCP02QJqYH3DG46htRsj/BZPI7G7OMSrALmFTDt2gBUECXeX/VKOlmejj1D7Mwa5gTn
+	 uFmhNIULn3zQTa/RstAe+QWEXSCWZlYVtmup+5/uYdWGogHTtCsJ+2La7/HgqE6j9yOUx
+	 hsZ73GA39zVRf4GuVkEcH6Y+XjiJz+dMTJ9ZeMT20USP+g7+dsaFksdEPSpoWMRlLVAK4
+	 rqWS6nCa+42Uqbr+c9mmSRxC9buHYy1ItcP1ADV4+vwRLPiWYJa7nG6IHHvemAR9Yrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753102;
-	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc;
-	bh=4WwrD4eFRzKITqyYCyeNz51jvJ8OINOATwhNZaRKqtE=;
-	b=NehnZK+g6fg69pylZaDjGy+yD6u/UpRURM5YN9Z7Z/OVfVCfpG8iVFT/Om3vhCxXxft6
-	 ceqinrnsViKlfUuqjxDVU/S91erfDsJ1r9Irc2YhGSb199G+d4ARfSKMSYc95Rd+TMY5q
-	 yk7hB3w8eyltNGucHe2lsq0v7WK/eB3q0EboLpz6OUQESG3AUBu/4IkC8Pj6Qy1GqLVYt
-	 eT8PiOonE8bbb3Sz8I4+2c+ayMRJBcYQGmOSPBZoLtFp5uZ7kn8i1EpUKYCnYOJ9bHV8e
-	 QKmx+w1PddTGXmp1zB77xH8Q35ZLZXgr0hNbJhwg7EDX8pMYx0MUqvpXVhbkiHn/d4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753195;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=uaHhqiDxPS8h3w5AvY1Z0IjqXXG+0PGZ6tEy0Mhi/5Y=;
+	b=fiMNRMoSSOkih8Y7Po9fbKmJY23nRY6DZ1NuKHKO4HNc4wwDNwugn/5hS7nO7bHngEZj
+	 JsY8QHybzEGGiGpxB4XMvt9LRU0Fz1BHqDWr5s/IHAu/5tQpjhAqxr3/l/R30R/mWBY/F
+	 KAOiKGGEAkOfi+T5YlOwcN96yntQUY4ddt2jXcKoXq5PDxxKl3WViCAug8WkB2a1hG3HJ
+	 IszBZ5G5hlj64nviMceQy7Bnp0fNiRcvpZE/7oghF7rfJJ+u/ANPvhZhtSf58imebrVL0
+	 apX0uxRTRQvhGOd79DuqbFvJqcn3hkm3Q4RJuGasncyFwUFtgZ6F3BY+EHofkmHIjjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=toke.dk;
-	spf=pass smtp.mailfrom=toke.dk;
-	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=gUJHlpih;
-	arc=none smtp.remote-ip=45.145.95.4
-Received: from mail.toke.dk (mail.toke.dk [45.145.95.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hy+Toa7h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2150606A330
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 18:05:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2150606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=toke.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toke.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E772D606A31D;
+	Tue,  8 Dec 2026 18:06:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=gUJHlpih
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
-	t=1796753100; bh=JkhbsbcaFu/hDNAAggJ9zfx8f833lPwYl3RkdN2rvuk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=gUJHlpihRUOlAkyd7hc+nyCWXT9XTRJxsNwKe6/U9EbmF/PRfFbHZjuf9Lxqp4cO5
-	 O4UKSecP3jRAA/xzbGDZnVWTl/tQx7PFsWU+9DrjP/FpondqOf+Klr27W/95MarZhd
-	 mSlkipowLyLHRDey6Itbfo9Nr4DlBzxfbXSz/ARkFk9nCIXhEGI2FZXqO88WzDvPlX
-	 opeC1E0BfLcotUrDKFGsff3oz09XAAqti9yszFvJISMP27DYCwNSr1Nt2OLluWBAGi
-	 BvgIZZqk+CGBISp8nIN/anYwL7UbOL7prMzG6+811NK/Q277zVYBHf2+SJ5e/X+fqC
-	 X6RPMKlexnkVg==
-From: =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-Date: Tue, 08 Dec 2026 19:05:01 +0100
-Subject: [PATCH bpf-next v7 6/6] selftests/bpf: Add test for attaching
- fentry to a module with bpf_token
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hy+Toa7h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5522E1F0092B;
+	Tue,  8 Dec 2026 18:06:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796753194;
+	bh=uaHhqiDxPS8h3w5AvY1Z0IjqXXG+0PGZ6tEy0Mhi/5Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hy+Toa7hF3r3mVJm3uvGoPVqN/fYu2Juek2Lf1rUMR+gw4wRmEJ5t/czoFkd7EuNu
+	 nKLWVmilbc7tfhSQFbCdnfMnfL+E63FtrUsiFmU9begKluigM1+FNtTTWmo/tRKqXn
+	 bHdruWMljNFBg1hk5tqo03peKuskNboHbcSHKQ2P0dJcb4uW3zqvlKdY2njy5ekJyJ
+	 7YAgz1onZxjUYjic+sKc+p/35tEpe5nYl69wuRg4KlRgEh0bHdj5dfHnT0O9iOcG9o
+	 DmCLuWRogHBIC2OG5EynLiAepBCWH85qpF1ZjVGBfA2Uf9+pGvWLQq/AJPs4ME9Puz
+	 uktY7Jhzg/a5g==
+Message-ID: <sashiko-outbox-257217@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] module: Ignore SHT_NOBITS sections in
+ any_section_objs()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Piyus Kedia" <piyus@iiitd.ac.in>, linux-modules@vger.kernel.org, bpf@vger.kernel.org
+Cc: "Petr Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261208174344.478067-1-piyus@iiitd.ac.in>
+References: <20261208174344.478067-1-piyus@iiitd.ac.in>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -55,118 +60,51 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261208-bpf-relax-get-next-id-v7-6-92919eb64f08@toke.dk>
-References: <20261208-bpf-relax-get-next-id-v7-0-92919eb64f08@toke.dk>
-In-Reply-To: <20261208-bpf-relax-get-next-id-v7-0-92919eb64f08@toke.dk>
-To: Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
- Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, 
- John Fastabend <john.fastabend@gmail.com>
-Cc: bpf@vger.kernel.org, 
- =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+Date: Tue, 08 Dec 2026 18:06:33 +0000
 
-Add a new subtest to the token prog_test which attaches an fentry
-program to a module function. This requires libbpf to read the module
-BTF information using a bpf_token, which is only possible with the
-fixes in the previous commits.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] module: any_section_objs() misses SHT_NULL sections, leaving
+  BTF OOB read
+--
 
-Signed-off-by: Toke Høiland-Jørgensen <toke@toke.dk>
----
- tools/testing/selftests/bpf/prog_tests/token.c  | 37 +++++++++++++++++++++++++
- tools/testing/selftests/bpf/progs/priv_module.c | 15 ++++++++++
- 2 files changed, 52 insertions(+)
+commit 9079bfd849f13b22b5ad4674d2e6dbb4d9406d21
+Author: Piyus Kedia <piyus@iiitd.ac.in>
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/token.c b/tools/testing/selftests/bpf/prog_tests/token.c
-index 6499db1704bb..b16b9b4d3d45 100644
---- a/tools/testing/selftests/bpf/prog_tests/token.c
-+++ b/tools/testing/selftests/bpf/prog_tests/token.c
-@@ -26,6 +26,7 @@
- #include "token_kallsyms.skel.h"
- #include "token_lsm.skel.h"
- #include "priv_freplace_prog.skel.h"
-+#include "priv_module.skel.h"
- 
- static inline int sys_mount(const char *dev_name, const char *dir_name,
- 			    const char *type, unsigned long flags,
-@@ -1099,6 +1100,34 @@ static int userns_obj_priv_prog_kallsyms(int mnt_fd, struct token_lsm *lsm_skel)
- 	return err;
- }
- 
-+static int userns_obj_priv_fentry_module(int mnt_fd, struct token_lsm *lsm_skel)
-+{
-+	LIBBPF_OPTS(bpf_object_open_opts, opts);
-+	struct priv_module *skel = NULL;
-+	char buf[256];
-+	int err;
-+
-+	/* use bpf_token_path to provide BPF FS path */
-+	snprintf(buf, sizeof(buf), "/proc/self/fd/%d", mnt_fd);
-+	opts.bpf_token_path = buf;
-+	skel = priv_module__open_opts(&opts);
-+	if (!ASSERT_OK_PTR(skel, "priv_module__open_opts"))
-+		return -EINVAL;
-+
-+	err = priv_module__load(skel);
-+	if (!ASSERT_OK(err, "priv_module__load"))
-+		goto out;
-+
-+	err = priv_module__attach(skel);
-+	if (!ASSERT_OK(err, "priv_module__attach"))
-+		goto out;
-+
-+out:
-+	priv_module__destroy(skel);
-+	return err;
-+}
-+
-+
- #define bit(n) (1ULL << (n))
- 
- static int userns_bpf_token_info(int mnt_fd, struct token_lsm *lsm_skel)
-@@ -1195,6 +1224,14 @@ void serial_test_token(void)
- 		};
- 		subtest_userns(&opts, userns_obj_priv_freplace_prog_fail);
- 	}
-+	if (test__start_subtest("obj_priv_fentry_module")) {
-+		struct bpffs_opts opts = {
-+			.cmds = bit(BPF_BTF_LOAD) | bit(BPF_PROG_LOAD) | bit(BPF_BTF_GET_FD_BY_ID) | bit(BPF_BTF_GET_NEXT_ID),
-+			.progs = bit(BPF_PROG_TYPE_TRACING),
-+			.attachs = ~0ULL,
-+		};
-+		subtest_userns(&opts, userns_obj_priv_fentry_module);
-+	}
- 	if (test__start_subtest("obj_priv_btf_fail")) {
- 		struct bpffs_opts opts = {
- 			/* disallow BTF loading */
-diff --git a/tools/testing/selftests/bpf/progs/priv_module.c b/tools/testing/selftests/bpf/progs/priv_module.c
-new file mode 100644
-index 000000000000..3743ceb43c42
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/priv_module.c
-@@ -0,0 +1,15 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+#include <bpf/bpf_core_read.h>
-+#include "../test_kmods/bpf_testmod.h"
-+
-+SEC("fentry/bpf_testmod_test_read")
-+int BPF_PROG(handle_fentry)
-+{
-+	return 0;
-+}
-+
-+char _license[] SEC("license") = "GPL";
+module: Ignore SHT_NOBITS sections in any_section_objs()
 
--- 
-2.56.1
+This commit makes any_section_objs() treat SHT_NOBITS sections as missing
+so BTF loading does not read from an unvalidated sh_addr and sh_size.
 
+> diff --git a/kernel/module/main.c b/kernel/module/main.c
+> index 34e0204ea37c1..3b0e0d191accf 100644
+> --- a/kernel/module/main.c
+> +++ b/kernel/module/main.c
+> @@ -336,6 +336,10 @@ static __maybe_unused void *any_section_objs(const s=
+truct load_info *info,
+>  {
+>  	unsigned int sec =3D find_any_sec(info, name);
+> =20
+> +	/* A SHT_NOBITS section has no data in the image. */
+> +	if (info->sechdrs[sec].sh_type =3D=3D SHT_NOBITS)
+> +		sec =3D 0;
+> +
+>  	/* Section 0 has sh_addr 0 and sh_size 0. */
+>  	*num =3D info->sechdrs[sec].sh_size / object_size;
+>  	return (void *)info->sechdrs[sec].sh_addr;
+
+[Severity: Medium]
+Should this also ignore SHT_NULL sections?
+
+elf_validity_cache_sechdrs() skips validate_section_offset() for both
+SHT_NULL and SHT_NOBITS, and rewrite_section_headers() still sets
+sh_addr from sh_offset.  A non-zero SHT_NULL .BTF section whose sh_size
+exceeds the image still triggers the same vmalloc out-of-bounds read.
+
+Filtering only after find_any_sec() also lets an inactive SHT_NULL or
+SHT_NOBITS section shadow a valid later section with the same name.
+Skipping both types inside find_any_sec() would handle both issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208174344.4780=
+67-1-piyus@iiitd.ac.in?part=3D1
