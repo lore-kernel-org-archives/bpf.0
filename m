@@ -1,55 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796696426;
-	b=PvoaL5qzD0yzz7dtjs9UGtJdUNIciGXFALCqF2qHgOjQB5bYjsZRQ/jZSZmwL+DpA62n
-	 DClauoL3ZPiNvW/Kb7na+JMGBVRngWWAmqRwUWNW099rcoW0awNdUA4rY7Wvw3neWPT6j
-	 zFkf/DvKf5Wte9XOULJdhoWJ21uXMcw4s7JhhXNHaPvl2hrShGYSRdSyzFHeMh0bUC1I4
-	 m+4EPngvu104GiEKXGBQ6kaAeLXydyddDpJqiJtolRWr/GYu1sRs9Uv5Dps9LpotkoUKP
-	 3Qz8iDe/W3GZwbQ/d2giBFB5waUYzzLY21ScbGUWH+4iYFbU5BNvhRYGFwqEQYHR5cw==
+	t=1796696470;
+	b=H1y4Zrie2N/q1k2Fgzxk/odoXi4rIR6YtDkkQwOewPYSggxPkc8cw7ElinpQCY56JHu/
+	 mmZg3tY3ashhha3kEMSHQSw7GzVmdzK+rqaoKMsyDvnnxtCnzptqzGxCkY+HFgq+w1Do+
+	 i4Os7fgOM0KLwJgYLBjUyw+0alKNpUw/mZvfvtaWWqpcCctJ+uHL8klcQTzdf7zHM0yjM
+	 1NjYRm9/9SqDBbKVzIGwiuMnTHzBQcHpRkAt0ceQfPUEwHaURftv4hQJNH5lUD/oIx/Sr
+	 10bEGabIiFCbZWYToJDMbxH5dg4+jE6bnG/AxnUrmS/zyqeSxscg3QtGbgDhxShe3Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696470;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ludLdOa6Q7fRDDTujzsCAHHwE01rB1SOyvjkn7JGGyc=;
-	b=N3bE+pYQwsMecrXNTz/t8xmk/r1FkluquMU6UzVH7tvZh4AaM4JqeKtCYYLSn9wXaxng
-	 gJHwvREyrLhM3W8a5lpZZLFvp137Pk7NsBj0dZQbhraHr40xYzWzlB+afWNA+d7lFd0t1
-	 Y2HvbrkfgdHiuPykwlA8CVKMAdhtoHX5ZXBQiVNtlSoVhfV42o3KCNrJn6dZ2lfJcnrrZ
-	 ZKrFyKTTsLaRvEqmVZygg2fLDLYTYGUgRK9bt5K9/OEKQ9I/JvbyEOH0mLPVTaoG07v5q
-	 nwYcOvKwU2dn8uAHgXIWUo5jUHpcVKEvaqMYDIUz9q8uSgxVgJXZd32hBVAECoJMALw==
+	bh=Q2Zm2HEANhyz6MD7MwDhzfPlxI94s1TCt92zjblrXBM=;
+	b=Nig6Ttl1p0Kk2G6q8MZxjA4pjaKN3IWbpupUBvPY9+Ko38+fyQ4wFc3lGqsUKd8uDm/f
+	 Ku/eHizvDiGc4hOPoyIf35kuvtjLNALfGeWi9fs/IBbqWUNBB9m0Ekl0gMqFD0nA8lOdY
+	 76gufGoffvbv0+Wa1a4qE+0UzKsHNbS2txRKIjnv1f8emx/iu8QA8a9bfmXmD+HO+rBoa
+	 Rk57OeW2Go7lxPacN150vkUOm7OP00ewidQ9jGPJYERt89dqKsVfbQ+4+TxUlH/TXuMAV
+	 xK2FYeEY3f3RsGtQOJTgZmap73qrR/EjiCTfLz9aro+IQRzCPY0nvgs273pokwXQHfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ+Bht1h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drPALYYH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77AC0606A31D;
-	Tue,  8 Dec 2026 02:20:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196ED606A32D;
+	Tue,  8 Dec 2026 02:21:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ+Bht1h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEE5E1F0092B;
-	Tue,  8 Dec 2026 02:20:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drPALYYH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D0B31F00A10;
+	Tue,  8 Dec 2026 02:21:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796696426;
-	bh=ludLdOa6Q7fRDDTujzsCAHHwE01rB1SOyvjkn7JGGyc=;
+	s=k20260515; t=1796696469;
+	bh=Q2Zm2HEANhyz6MD7MwDhzfPlxI94s1TCt92zjblrXBM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WJ+Bht1hYDRPkU1rGDZHP60w+TVPWBRP7MIjPU5Gre0wb10dX1pgFFauKjBuKKLQy
-	 xw2kH4Ez8PH7tqhrForamzllkZlu5jx6mXYfsguXLuRx+D7lbbzcABKRbHVSdJ0hdi
-	 GbWUPmRz6+gbp3TN3u3vlug3gbeTwtUzad1CZ+h+GaIVHLluJvYiIeqC+jZ7/uuMul
-	 bZX+Sb+MxvG+jAHeiTG5wMhv3OEq4pWiR+K1Hf+stEqPB5kzSgKe6mUQZoGuqnlTAi
-	 LdLOVZej0CIHnMwwg2xuPOD5EqeGzOiYtvrzX2lTeSq5GOkIfVa35mysHF8XcKSu/C
-	 dFwFU1X71iprA==
-Message-ID: <sashiko-outbox-255603@kernel.org>
+	b=drPALYYHVTpDBQkxu8Nc4ScrNS/oNxMbeF4dmWTU5SfyFew5nIdnv4HYEPZR6OULv
+	 BnkFMPPYpuav+b8Dw1SZ8WiU/QO8A77PpfQD4PUvZYsO2xPCo7xRFMV2NaegvkLdTB
+	 39j6nZpLZOzhGW93fr5IgBdkxf9WXiUmFsj6yr/m7vsrWrpcGTTj5MwvhT+zDTRYWG
+	 i9S7iCZVc20rUVP+I3GPcI9fu+GLM9mSUUWAJMV8vnSjyF9JqiWiSs4em/p3vegCPk
+	 gUzXCOirnEC9ns/1HosOqC2pNHlqitS8wsT9nri2L2EkHDpl8ZtBhCgnINIMZfT6Yj
+	 xJ+0tSvcr+TKg==
+Message-ID: <sashiko-outbox-255605@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 12/12] net: bpf_nic: mlx5: Add steering, RSS
- and the port
+Subject: Re: [PATCH bpf-next 3/6] bpf: allow var overlap in read-only data
+ sections
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261207205900.4033348-13-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
- <20261207205900.4033348-13-alexei.starovoitov@gmail.com>
+To: "Stephen Brennan" <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org, linux-kbuild@vger.kernel.org, linux-modules@vger.kernel.org
+Cc: "Aaron Tomlin" <atomlin@atomlin.com>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Arnd
+ Bergmann" <arnd@arndb.de>, "Daniel Borkmann" <daniel@iogearbox.net>, "Daniel
+ Gomez" <da.gomez@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Jiri
+ Olsa" <jolsa@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>, "Luis Chamberlain" <mcgrof@kernel.org>, "Martin
+ KaFai Lau" <martin.lau@linux.dev>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
+ Schier" <nsc@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>, "Randy Dunlap" <rdunlap@infradead.org>, "Sami
+ Tolvanen" <samitolvanen@google.com>, "Shuah Khan" <shuah@kernel.org>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Yonghong
+ Song" <yonghong.song@linux.dev>
+In-Reply-To: <20261208010400.2462647-4-stephen.s.brennan@oracle.com>
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+ <20261208010400.2462647-4-stephen.s.brennan@oracle.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,150 +72,60 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 02:20:25 +0000
+Date: Tue, 08 Dec 2026 02:21:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] net: bpf_nic: mlx5: mlx5_disable_local_lb() requires both UC
-  and MC caps
-- [Medium] net: bpf_nic: mlx5: adding table_id to mlx5_obj splits
-  mlx5_sq TX cacheline
-- [Low] net: bpf_nic: mlx5: mlx5_query_speed() misses data_rate_oper
-  fallback
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] bpf: btf_datasec_check_meta() .ro prefix misses valid
+  read-only sections
 --
 
-commit dddbca1234ecfe7fedc259f179617af049078e53
-Author: Alexei Starovoitov <ast@kernel.org>
+commit 27562e8838b3826061881ea3860d88fbbc889675
+Author: Stephen Brennan <stephen.s.brennan@oracle.com>
 
-net: bpf_nic: mlx5: Add steering, RSS and the port
+bpf: allow var overlap in read-only data sections
 
-This commit completes the mlx5 BPF NIC driver by adding RSS, L2 and TTC flow
-steering, MTU and link/speed configuration, async event handling, and a
-selftest loader entry.
+This patch relaxes BTF datasec verification in btf_datasec_check_meta()
+to allow overlapping variables and skip the variable size-sum check when
+the section name starts with ".ro".
 
-> diff --git a/drivers/net/bpf_nic/progs/mlx5.bpf.c b/drivers/net/bpf_nic/p=
-rogs/mlx5.bpf.c
-> index 704adb6085386..069bd55b15b3d 100644
-> --- a/drivers/net/bpf_nic/progs/mlx5.bpf.c
-> +++ b/drivers/net/bpf_nic/progs/mlx5.bpf.c
-
-[ ... ]
-
-> @@ -1658,6 +1697,648 @@ static void mlx5_update_missed(struct bpf_nic *ni=
-c)
+> diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+> index 104f936e28f4f..e5debed991863 100644
+> --- a/kernel/bpf/btf.c
+> +++ b/kernel/bpf/btf.c
 
 [ ... ]
 
-> +/* Do not receive the frames that this function sends */
-> +static int mlx5_disable_local_lb(struct bpf_nic *nic)
-> +{
-> +	void __arena *in, *ctx;
-> +
-> +	if (!MLX5_CAP_GEN(mdev, disable_local_lb_mc) ||
-> +	    !MLX5_CAP_GEN(mdev, disable_local_lb_uc))
-> +		return 0;
-> +
-> +	in =3D mlx5_modify_vport_init();
-> +	MLX5_SET(modify_nic_vport_context_in, in,
-> +		 field_select.disable_mc_local_lb, 1);
-> +	MLX5_SET(modify_nic_vport_context_in, in,
-> +		 field_select.disable_uc_local_lb, 1);
-> +	ctx =3D MLX5_ADDR_OF(modify_nic_vport_context_in, in, nic_vport_context=
-);
-> +	MLX5_SET(nic_vport_context, ctx, disable_mc_local_lb, 1);
-> +	MLX5_SET(nic_vport_context, ctx, disable_uc_local_lb, 1);
-> +	return mlx5_cmd_exec(nic);
-> +}
+> @@ -5384,6 +5385,7 @@ static s32 btf_datasec_check_meta(struct btf_verifi=
+er_env *env,
+>  		return -EINVAL;
+>  	}
+> =20
+> +	is_ro =3D strncmp(btf_str_by_offset(env->btf, t->name_off), ".ro", 3) =
+=3D=3D 0;
+>  	btf_verifier_log_type(env, t, NULL);
 
 [Severity: Medium]
-Does mlx5_disable_local_lb() skip disabling local loopback when firmware
-advertises only one of disable_local_lb_mc or disable_local_lb_uc?
+Does matching only the ".ro" prefix miss standard read-only sections
+such as .init.rodata, .ref.rodata, and .data.rel.ro?
 
-Those two capabilities are independent (see mlx5_nic_vport_update_local_lb()
-in drivers/net/ethernet/mellanox/mlx5/core/vport.c).  With || here, a device
-that only supports disabling unicast local loopback returns early and leaves
-it enabled, allowing the function to receive frames it transmitted itself.
+Module linking in scripts/module.lds.S leaves .init.rodata (used by
+__initconst), .ref.rodata, and .data.rel.ro* as separate sections rather
+than merging them into .rodata.
 
-Returning early only when both capabilities are absent and gating each
-field_select bit on its own capability would handle partial support.
+When the compiler folds identical constants in one of those sections
+(such as qed_mfw_ext_1g and qed_mfw_legacy_1g in
+drivers/net/ethernet/qlogic/qed/qed_main.c), btf_datasec_check_meta()
+returns -EINVAL and btf_parse_module() discards the module's global BTF.
 
-[ ... ]
+Userspace BPF objects have a similar gap: libbpf treats .data.rel.ro and
+.data.rel.ro.* as SEC_RODATA, so merged constants there will also fail
+BPF_BTF_LOAD.
 
-> +static u32 mlx5_query_speed(struct bpf_nic *nic)
-> +{
-> +	void __arena *reg;
-> +	u32 modes;
-> +
-> +	reg =3D mlx5_reg_init(MLX5_REG_PTYS, MLX5_ST_SZ_BYTES(ptys_reg), false);
-> +	MLX5_SET(ptys_reg, reg, local_port, 1);
-> +	MLX5_SET(ptys_reg, reg, proto_mask, MLX5_PTYS_EN);
-> +	if (mlx5_reg_exec(nic))
-> +		return 0;
-> +
-> +	modes =3D MLX5_GET(ptys_reg, mlx5_reg_out(), ext_eth_proto_oper);
-> +	if (!modes)
-> +		return 100 * MLX5_GET(ptys_reg, mlx5_reg_out(), data_rate_oper);
-> +
-> +	for (u32 i =3D 0; i < ARRAY_SIZE(mlx5_link_speeds); i++) {
-> +		if (modes & BIT(i))
-> +			return mlx5_link_speeds[i];
-> +	}
-> +	return 0;
-> +}
-
-[Severity: Low]
-Can mlx5_query_speed() miss the data_rate_oper fallback when
-ext_eth_proto_oper reports an unmapped link mode?
-
-mlx5_link_speeds[] has zero-valued holes (bits 2, 18, 21, and 22) and does
-not cover bits 24 through 31, so a matching bit returns 0 instead of falling
-back to 100 * data_rate_oper, leaving bpf_nic_set_link() with speed 0.
-
-Checking mlx5_link_speeds[i] !=3D 0 in the loop and falling back to
-100 * data_rate_oper after the loop would cover both zero and unmapped mode=
-s.
-
-[ ... ]
-
-> diff --git a/drivers/net/bpf_nic/progs/mlx5.h b/drivers/net/bpf_nic/progs=
-/mlx5.h
-> index 92d8f3291b4d7..54840c648a707 100644
-> --- a/drivers/net/bpf_nic/progs/mlx5.h
-> +++ b/drivers/net/bpf_nic/progs/mlx5.h
-
-[ ... ]
-
-> @@ -327,12 +334,86 @@ struct mlx5_db {
-
-[ ... ]
-
->  /* Something that a command has created in the card */
->  struct mlx5_obj {
->  	struct mlx5_obj __arena *prev;
->  	u32 id;
-> +	u32 table_id;		/* of a flow group */
->  	u16 destroy_opcode;
->  	bool exists;
->  };
-
-[Severity: Medium]
-Does adding table_id to struct mlx5_obj split the hot TX cacheline of
-struct mlx5_sq?
-
-struct mlx5_obj grows from 16 to 24 bytes, which pushes sq->pc and
-sq->frames_sent past byte 64 onto cacheline 1 alongside frames_at[0..13].
-Every mlx5_xmit() then dirties two cachelines instead of one and false-shar=
-es
-cacheline 1 with NAPI reads of c->sq.frames_at[index] in mlx5_poll_tx_cq().
-
-Because struct mlx5_obj is also embedded in eq, rx_cq, tx_cq, and rq, the
-poll-side eq + rx_cq + tx_cq layout in struct mlx5_channel expands from two
-cachelines to three.
-
-Only the six flow groups in mdev->groups[] use table_id in
-mlx5_destroy_obj(); deriving it from the group index or storing it outside
-struct mlx5_obj would keep struct mlx5_obj at 16 bytes.
+Conversely, a 3-byte ".ro" prefix also matches arbitrary writable
+section names starting with ".ro", disabling overlap and size-sum checks
+for them.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207205900.4033=
-348-1-alexei.starovoitov@gmail.com?part=3D12
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208010400.2462=
+647-1-stephen.s.brennan@oracle.com?part=3D3
