@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796760546;
-	b=C1xvJyJdC5VJdfoT5xXaUpJttLFgVlRHf8ETvW/iMwLP98KTuvpSRBMBMhIcVvqDORCc
-	 MSOYN/rOP5sY1Plgr4PyBeYx5Msz+FqTuFZykCv5DxBE19tvljb0YgqHyMRDrX73Y+Flx
-	 ee3QkfgEJ3K4GdyfFQMr+2PI727ji+LMsEAQY4WVYKYez4VGUSQTuv3/iN/ooQP6PEmYJ
-	 k5lNpEhgGJ3ZZpMdS14A1w1hIPw7u5wQ+nPeCj6xiP7nqWku7Kjt/G9bfp4UoWb2Iesr2
-	 9tEB4TfnHvuxjLjUalKq1dQZSrPLwxvQFQESP2h6d7Z7MsKKgsUyUEDMfMFkqEtAkWA==
+	t=1796761814;
+	b=W7OLVOcjnqBxw1KJBAIinKGlCI25NEMY4Y7ltZYQYT7gcsXvI2iXNDsCYEvpvqPfzmvS
+	 kBBGbKCFqhi7/dIcGVLwF7E2QVC8iajfDO1aIQz6G5aT2r6Bu/G5fGUMiItFOlVADV60L
+	 bXbFh7c4J3Zp9sQL+nNJsIuZQzS3zHutLtl2P/X/azpqQfSS9BS+fdvpp7xqz0Zxxtrcq
+	 e9dzRs/ZRtv/eG0DsrL5H+bJ/ngaSORuIbXxZ62B8rlRbYEbsez3k8Az/3UEbyETAFIHl
+	 Ul+AbfTSldFhsAwg2fTAKgK2Q0v+/zTDpf+NUOMr9ChqGtf9C1O8sqHlp4USul8Ym1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796760546;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=5PVRmZ/C5pEJtJs0egX+lzQOQEHJ4zQ8h3RB7izSP4s=;
-	b=Aq3U+jOJ7Fno3B6AXDbWCOYBcAS9QVCNerKFlrhBWjjzwnHV5AOAuggvReG8kdy/W7/E
-	 oka+oG7cSiYY4BoLo4JO1wp7vNc3fRYnui/Nf0x6vK4fq2fprJWD8HRlTCfjSEbPiJJbk
-	 +0RD9vBwvW9B3bKbnr0BUW6BwONuo7xi/+5ok3S7aDyKgtrblSbLyXhfqR0w/wjH3AC9c
-	 YXIZEZMl4EA41PzRMsdHP4sPEoCC3MOVgk/8UMPfQXNq+lUOplVCawjam4fXhnXaZhoTe
-	 KuA2P31UEqutoI5s3jJk6WSbjo0XlM7VvHNWmrtU2a0BMDeCXd1CQnaM+3RU20RCIoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761814;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Q0xqjcQIBUYe8UmcDpYt9Ex087mqPov7vRC+vmXqJpo=;
+	b=ICtKCWiwD25PMoBw0ZmL3sVnggfbTx6iyLJtn1fmO+vqdYnLEMQphlKJZBkc9RvcHdRi
+	 tz6Ct0oh4ow630FPFchZWZf3lUTxsBkcf+seVuImszHzU0lJxjKt+ERzImt6OCYWxSkzo
+	 QMTMuZu40A5LLLNRMZO6Qbru5WpeHT25OuuLbi1iZ4AiYgwHv13HsGIEPbC/3UTMOyhkj
+	 HJkgZ6arRz5FzYOSVitaBBCdiDKTYVhUjd6r+eWLxEC1L2W9tGhgt1iqjB81UWMC0WVef
+	 7W/Tw8o21pFN4EfYvPKl1SUiMmyPQM848X543aJy395YPPvsyBjBSJEaxGZphmRIaxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X9vnZ/ju";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqnoQm0j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F94606A330
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 20:09:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5690B606A32F;
+	Tue,  8 Dec 2026 20:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9vnZ/ju
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B424E1F0092B;
-	Tue,  8 Dec 2026 20:09:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqnoQm0j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE73F1F0092B;
+	Tue,  8 Dec 2026 20:30:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796760545;
-	bh=5PVRmZ/C5pEJtJs0egX+lzQOQEHJ4zQ8h3RB7izSP4s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=X9vnZ/juQgGHOHmOoRq59zmMTHcR/UBYmAWqdlCQLyVQN+5YasNKUKFYXfb1h75dB
-	 91rh7TxqIAe9ISI9ZVRHt9nsLetanRu1Qxg0fM/SEeevL0jzQzboDe0E0EHQfz/hFe
-	 /tygEaD+pj+6qUMZchjJjERFbXxXteU/0WXta+33CurlWdxANvvnKKi1xjNmTK/5Nn
-	 2VL3tX+ewxGesDJ8v/vKVJxCthyquVtwUsADjJmN23THkJCH2hb2+3Ll3sYcvTAnjw
-	 oxDSmYNcevycBbkQc5io1w6fnk0uF1U2tDG1JWGo7H1qUrXwEJQotijK7Ws3TK7TaE
-	 uA8fxtFCYLV1w==
-Message-ID: <sashiko-outbox-257393@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2 8/8] net: kunit: test unreadable net_iov defrag
- and skb helpers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Octavian Purdila" <tavip@google.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <084977afaa886f5093df34b3e4eb319710f691a9.1796673102.git.tavip@google.com>
-References: <cover.1796673102.git.tavip@google.com>
- <084977afaa886f5093df34b3e4eb319710f691a9.1796673102.git.tavip@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796761814;
+	bh=Q0xqjcQIBUYe8UmcDpYt9Ex087mqPov7vRC+vmXqJpo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HqnoQm0jfRH4GhMvjVChxowEyY0Pw8K6TB2orMdqKTCxuKswH9XhEY5Mk1XGK2CiJ
+	 Nat9huC/36FiThLpUMCsicR0X2Xpxj4qMiKYNUAMPwYUmh2MbNVerrmJdMeRGNCevT
+	 K23BjO8q2nlncPJKFSclzEO+RGYN389gQXM3znNYaXtrEswucO6elmORQJ7Tomb3x0
+	 W8kJKxBL23UydMN6ZfGS2eaJBjefG1JcnV8pNtR3aw2Yd8vmdI+ZhewDfQAgiR7r4t
+	 i6Gtowog7vrjjQDAat5rwK+oetQCzZI428OOsgCbfiukgiCOvfQabbtZCYp/cKUAf5
+	 m98HvVfenBHLQ==
+Date: Tue, 8 Dec 2026 13:30:07 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Vineet Gupta <vineet.gupta@linux.dev>, ast@kernel.org,
+	andrii@kernel.org, daniel@iogearbox.net, bpf@vger.kernel.org,
+	dennis@kernel.org, tj@kernel.org, cl@gentwo.org, linux-mm@kvack.org,
+	akpm@linux-foundation.org, chris@chrisdown.name, acme@kernel.org,
+	yonghong.song@linux.dev, eddyz87@gmail.com, martin.lau@linux.dev,
+	nsc@kernel.org, linux-kbuild@vger.kernel.org,
+	ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bpf-next v3] percpu: do not put btf_type_tag on per-cpu
+ variable declarations
+Message-ID: <20261208203007.GA3637786@ax162>
+References: <20261207192655.247988-1-vineet.gupta@linux.dev>
+ <DNF2EAZH47YZ.COJV5I8150K5@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,148 +64,26 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 20:09:05 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNF2EAZH47YZ.COJV5I8150K5@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] net: kunit: TOCTOU race with ip_expire() in
-  run_ipv4_defrag_pair()
-- [Low] net: kunit: unlocked reads racing with do_strp_work() in strp
-  test
---
+On Tue, Dec 08, 2026 at 04:25:56AM +0000, Alexei Starovoitov wrote:
+> On Mon Dec 7, 2026 at 7:26 PM UTC, Vineet Gupta wrote:
+> >
+> >  include/linux/compiler_types.h | 8 ++++++++
+> >  include/linux/percpu-defs.h    | 2 +-
+> >  2 files changed, 9 insertions(+), 1 deletion(-)
+> 
+> Nathan,
+> 
+> this is a prep for GCC build, so kinda in your domain.
+> pls ack so we can take it via bpf-next.
 
-commit 738b0437e7cc75c90e49c79206514afaa465b0fe
-Author: Octavian Purdila <tavip@google.com>
+Sure, this seems reasonable.
 
-net: kunit: test unreadable net_iov defrag and skb helpers
+Acked-by: Nathan Chancellor <nathan@kernel.org>
 
-This commit adds KUnit tests in net_test covering unreadable net_iov
-handling across IPv4 fragment reassembly, skb_to_sgvec() and
-skb_send_sock_locked(), and strparser.
-
-> diff --git a/net/core/net_test.c b/net/core/net_test.c
-> index eca578dcfa90d..9540134f3f4c1 100644
-> --- a/net/core/net_test.c
-> +++ b/net/core/net_test.c
-
-[ ... ]
-
-> +static struct sk_buff *run_ipv4_defrag_pair(struct kunit *test, u16 id,
-> +					    struct sk_buff *frag1,
-> +					    struct sk_buff *frag2)
-> +{
-> +	struct inet_frag_queue *q1 =3D NULL;
-> +	int err1, err2 =3D -EINVAL;
-> +
-> +	local_bh_disable();
-> +	err1 =3D ip_defrag(&init_net, frag1, IP_DEFRAG_LOCAL_DELIVER);
-> +	if (err1 =3D=3D -EINPROGRESS) {
-> +		q1 =3D lookup_ipv4_frag_queue(id);
-> +		err2 =3D ip_defrag(&init_net, frag2, IP_DEFRAG_LOCAL_DELIVER);
-> +	}
-> +	local_bh_enable();
-> +
-> +	if (err1 !=3D -EINPROGRESS) {
-> +		if (!err1)
-> +			consume_skb(frag1);
-> +		consume_skb(frag2);
-> +		kill_frag_queue_ref(lookup_ipv4_frag_queue(id));
-> +		KUNIT_FAIL_AND_ABORT(test, "frag1 ip_defrag failed: %d", err1);
-> +	}
-> +
-> +	if (err2) {
-> +		kill_frag_queue_ref(q1);
-> +		kill_frag_queue_ref(lookup_ipv4_frag_queue(id));
-> +		KUNIT_FAIL_AND_ABORT(test, "frag2 ip_defrag failed: %d", err2);
-> +	}
-
-[Severity: Medium]
-Can ip_expire() still race with env teardown here and cause a use-after-free
-on env->niov and env->pool?
-
-local_bh_disable() only disables softirqs on the local CPU.  If
-net.ipv4.ipfrag_time is 0 or very small (proc_dointvec_jiffies enforces no
-lower bound), ip_expire() can run on another CPU between ip_defrag()
-unlocking qp->q.lock for frag1 and lookup_ipv4_frag_queue(id) running:
-
-CPU0                              CPU1
-run_ipv4_defrag_pair()
-  ip_defrag(..., frag1, ...)
-    /* arms q->timer, unlocks */
-                                  ip_expire()
-                                    inet_frag_kill(q, ...)
-                                    head =3D inet_frag_pull_head(q)
-                                    spin_unlock(&q->lock)
-                                    rcu_read_unlock()
-  q1 =3D lookup_ipv4_frag_queue()
-    /* NULL, q already unhashed */
-  ip_defrag(..., frag2, ...)
-    /* new queue, -EINPROGRESS */
-  if (err2)
-    kill_frag_queue_ref(q1)
-    KUNIT_FAIL_AND_ABORT()
-      /* tears down env */
-                                    kfree_skb_reason(head, ...)
-                                      <-- use-after-free
-
-Because q1 is NULL, kill_frag_queue_ref(q1) is a no-op and
-KUNIT_FAIL_AND_ABORT() runs netmem_unreadable_env_cleanup_action(),
-destroying env->pool, exiting env->binding.ref, and freeing env while
-ip_expire() on CPU1 still holds frag1 and frees it via kfree_skb_reason().
-
-[ ... ]
-
-> +	local_bh_disable();
-> +	bh_lock_sock(ctx->sock->sk);
-> +	strp_data_ready(&ctx->strp);
-> +	bh_unlock_sock(ctx->sock->sk);
-> +	local_bh_enable();
-> +
-> +	KUNIT_EXPECT_TRUE(test, ctx->rcv_called);
-> +	KUNIT_EXPECT_FALSE(test, ctx->rcv_readable);
-> +	KUNIT_EXPECT_FALSE(test, ctx->rcv_pull_ok);
-> +	KUNIT_EXPECT_FALSE(test, ctx->strp.stopped);
-> +	kunit_release_action(test, test_strp_cleanup_act, ctx);
-
-[ ... ]
-
-> +	local_bh_disable();
-> +	bh_lock_sock(ctx->sock->sk);
-> +	strp_data_ready(&ctx->strp);
-> +	bh_unlock_sock(ctx->sock->sk);
-> +	local_bh_enable();
-> +
-> +	KUNIT_EXPECT_TRUE(test, ctx->strp.stopped);
-> +	KUNIT_EXPECT_EQ(test, READ_ONCE(ctx->sock->sk->sk_err), EFAULT);
-> +	kunit_release_action(test, test_strp_cleanup_act, ctx);
-
-[Severity: Low]
-Do the unlocked reads of ctx->rcv_* and ctx->strp.stopped in both subtests
-race with do_strp_work()?
-
-If a GFP_ATOMIC skb_clone() or skb_unclone() inside strp_recv() returns
--ENOMEM under memory pressure, strp_data_ready() queues ctx->strp.work on
-strp_wq.  Once bh_unlock_sock() releases the socket spinlock, do_strp_work()
-can run concurrently under lock_sock(strp->sk) and update ctx->rcv_* in
-dummy_strp_rcv() or ctx->strp.stopped in strp_abort_strp():
-
-CPU0                              kworker
-netmem_unreadable_test_strp()
-  bh_lock_sock(sk)
-  strp_data_ready(&ctx->strp)
-    /* -ENOMEM -> queue_work */
-  bh_unlock_sock(sk)
-                                  do_strp_work()
-                                    lock_sock(sk)
-                                    dummy_strp_rcv()
-                                      ctx->rcv_called =3D true;
-  KUNIT_EXPECT_TRUE(...,
-    ctx->rcv_called)  <-- data race
-
-This causes a data race (KCSAN warning) and potentially inconsistent test
-assertions.  Flushing ctx->strp.work or holding lock_sock(ctx->sock->sk)
-around the assertions would serialize the reads.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796673102.gi=
-t.tavip@google.com?part=3D8
+-- 
+Cheers,
+Nathan
