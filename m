@@ -1,59 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726857;
-	b=FOpc/XNw85P3lgcBl/iw1XIwYgsovJrH6qIQhANsvTDBkNttvR7S8yUKzEbdqUTmqOy+
-	 9alqQr3IEKazvPYaMkg9XIwVg2Dc5I88yBwnqFPn2JV37wMylgMb7FSksIFc+3utZeY5R
-	 QI66cf9sP+Q49wI4UWAzV8u0ejVi0syBwgcLv/E3I1mUi7ZfFD2KhRtsSSl+NtszPjapL
-	 qpFcV8RAAhiYYmfTKUCNoSGl/rkG7Qavlxhxu2TSjwiRREPaZUJo4lnO2lTUb1JJnw9qb
-	 cmNzXigIS4xSQG+4bujwwbxQyEU2LRcPDB2Q5hmgaczvA2eYJkFv+xXx7PlvD/K/9uA==
+	t=1796727910;
+	b=onJx+PFYPkADfGm574dPzosZEkzd18mae2sJRxmx5Phv/a99V7NBrconhQQjnBh7w1qz
+	 kcT+Md+1M4TXci7LAU++fLWYeo+g+sq57I+yq3GwJUOhnc5ORgR4g5ZCFFJhAxCXCu8+l
+	 pvJ/qbpVPhm4YCuwmu3f9SZDPlBxVhHJ7cSsyBW8aP4IYaPaLkzPWNS4X50m6a9MyJ6f3
+	 Y9/OlE1+sI24rZPyKNkckCS9y+gA9MrYxCtpEoHlSGk+/k8A01VC0AZ1hNjwZWejLnaET
+	 FQwePvpysQ6N3hw3O1EZFDLRKi+Mk53h6QyNny5AVNiVNEPW3HgaG+A4PmIiZtfPiFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726857;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DV8edLBL5KAcfazYrqgR2QPOi6WKihkhzuugCYsyPYI=;
-	b=u1frqc0fV03TytHEl/3GDtiPJg3Ybt8xZ1lQ9JDXsOXG+Qbo5GEdAWslI7lk8a7NTaCA
-	 cEpIIVx8/uaBCF06IEbHUFrYXU35z2FWEFHkr4KskH0LIY03cpzqUsmbKITG7ACKic6Ds
-	 B8OocyiWakovQB/v25dIt4idMREUY5rdx8jPEzkl6BDdvzVGKJX4LrHm64h50VZ2BLC41
-	 QphgZZktyK+uQ5oOK6g88q3FxdqqjNUVeWEE3FgZy4+ALWWtb/rMr5mVA06gH8SvQaceu
-	 9OkFT6/jxrwmLXigRsCWHvylTe2koKDNCfwIs79YvXzybeq6vZkWr6f+RCXb6E5cZXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796727910;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=LftT8tHqb+gjn8iQ6bryTLTF83Nb/J7pVRJ9/zjaXuc=;
+	b=2NgOY5wYwf043zJqR3OJNJ2sJpSU/QYCV2Gwv8ZQbNy8EUGcK6b0ELLl3lA5vIyYGTR8
+	 L0/SswdpfYIKcWWrCBQALf8DJjbLbR+dKnXsXwACyMSnLgufucOHHyB7mviDazJVHHgc8
+	 pGa8mSKzcFcKkSMMGT1Jy0RElWtxxefybO0Eqqd4kMx/FdO41Lm8sJHvp06A/0nwEM8GH
+	 k9bkN8KBKKBfA06VF4gal+WWJzewlquuYFz/jmMbR7AjaqqmO5/TdexB9Gl7yVtvWrBGO
+	 KQhbY1zmdx28HzZE4rtpdu2pK0+NkqnQLrvQAf2Wgd1RtOLSD4Itdoh5FoecbNV6G+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nqvFmTQ/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XRKNBPgf;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8235606A31D
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 10:47:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50982606A32F
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 11:05:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50982606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqvFmTQ/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36B6C1F0092B;
-	Tue,  8 Dec 2026 10:47:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796726857;
-	bh=DV8edLBL5KAcfazYrqgR2QPOi6WKihkhzuugCYsyPYI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nqvFmTQ/iOrpWW15o9k79VJ/o9eaDY5oA2qqQHX563rwR7pa5EwOzPwT2H+ESQS/M
-	 E3FEP+Sz0SBKvH7N1jiBlkTOjagYa4Ua1FCUFNMezpVotZEQA8j5SP5Le5n4ChSDBX
-	 EhSIrnx+Zj8FUqI5lAvAjGv7s6fDMFzICwbhpITjHUGD1OlVMQpjUEEIdHbHt44HD5
-	 FyHRiVn7o4CO20Kv5o6k+6i+oFTwNXQ8JE8TSGGrngSa7+/9IO1N6gwGZ2+ar0MUUQ
-	 Qky6RN+ElbMWqnoXhE9yoq6Ijm4TYFUbQDA9W0KbOW03v6Vb4lJIL0+ptz/k1a+wBE
-	 UCjkJ3LpwHh9w==
-Message-ID: <sashiko-outbox-256227@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v11 1/2] bpf: tcp: add ecn_init callback to
- bpf_tcp_ops for per-connection ECN
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Irlanki Sandeep" <irlanki.s@samsung.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261208103356.495507-2-irlanki.s@samsung.com>
-References: <20261127132411.2523201-1-irlanki.s@samsung.com>
- <20261208103356.495507-1-irlanki.s@samsung.com>
- <CGME20261208103315epcas5p170771eca0242954adc65f6b8cb481936@epcas5p1.samsung.com>
- <20261208103356.495507-2-irlanki.s@samsung.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XRKNBPgf
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4b467581b98so33651215e9.0
+        for <bpf@vger.kernel.org>; Tue, 08 Dec 2026 03:05:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796727908; x=1797332708; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LftT8tHqb+gjn8iQ6bryTLTF83Nb/J7pVRJ9/zjaXuc=;
+        b=XRKNBPgfVJLRVUORTSLNAbA8YUSRps+rpfDbwRhNmICFiCTicnZP8yUE5cP0P7n0+q
+         OtwHl4O2ko41m24s5QWMoy3UlCcT8E31qRRlOh//oT8ogSfmWL0mjy0YS/QpSSHzwCQq
+         MtEvAUcMc64yga6MAphQRHHSlB9zxALUvPGlQEMh+ZRGMqCTHZ5qDerndEVVkTXpn+vp
+         +XNXxSr7jHYrpj0gqeI5S8hhy4e1MVGKY+gbUGceuVyu5u8tYhULjZx0PnnQyUd/3Izp
+         hiVN8ya6d0c3xMjU+77HCZZw+p7BjAZVL6gaI2qdlsS6qzQHGb0hKUmwKm70Vw63vDmu
+         +7jQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796727908; x=1797332708;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LftT8tHqb+gjn8iQ6bryTLTF83Nb/J7pVRJ9/zjaXuc=;
+        b=0ClmuPrUvj6X7tNvenLzh8YcGev7VSd7kvwAM+pXKuVFAYOXKb/0uqjZ24xTEC7gXu
+         7DKx2FcOeFDEgkhPEh/37PFpCHXsbFVjHuNy62ASh0zoncai6cJC8tcFZ5Uq3h2w5Zvd
+         j/JRI7lnfa5Y2CWTJrob2WbPGAek95M/fDUAM96YBBkIXl5Cj6Nn1f1ifL8qeF2UHIzI
+         TaKuRZ//FyiQ8QN/V69U0MfpPjGZbJuDkaQ9fjRf3J2x8hzbFGSQKmjYZqTn2HFUXB8g
+         VxgH/bkt8ry8YwdDJGjAsuJPSbKomuGyTvXWYdPoDb8/L6pX26yy/uQQzsGxbkzC8qDQ
+         snMA==
+X-Forwarded-Encrypted: i=1; AL+hErE2jFEDQF2wC+rjP4MsqiQL+pw+Mvky6VUPZXGjP0h9Q513W3PIgaca0hbEcQnJgo7GqJ4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/AbVNiJsjboCLbvm7buD2NvHEZaMtkursKmHeWukOoHSZFRvMo
+	V1gRWyfNM+S6WxwcjnoO0TtCFO6oWqMgnsyew81THcBGcPBNnPj7LE6L
+X-Gm-Gg: AZFdTZfuJ37zpsCj9Sxeyzdi3XGsQni1sp4XVVBLg/50DvQi6L6iBMgdcx8onB6p8xb
+	zDM1fBYjOnVzEKLumBL0HZJMynSjLh6jadb+zJiu90einmpMJJPmjJ1BV+RQP5OqhIWxkq2Q3El
+	GEX5HfQPmfo/HnLCUioHu4twqhAJZnh71ecen5+OaNBVzA103FtONsJEGXy5yluCaah4+GFLc2B
+	TUeyLNd8OJ4XNip0os1EFyfa+ZXCI4morunNQFHhfOFMU8Rk9oyWUzoWcqBCZX7PcpCB3NFfnD7
+	T9eTs9BNeS/tNXS0VKwygiGvFPnP4bTaU6i9VuBVzcWPYqputs6Yhv4wMQ5pZWKfJAs2XCFc3Z+
+	/tgRGrf5ZRenCC94RO65a9SELdbfzArYaC+noPszUtvisqXQJ5M5oSrvZMNJOEhnDdN0OxrjOJ6
+	uXvuVy+FCWpmyi7mvyWOtpoCE5KDHF5LV8zT8m+OBNWXaqjvvXE5tRpnLZtzQxiobi7qWtRROub
+	CjFMaPfH0LiCtvK9+0DA/+P9ZOJtv2g3yj9XYdjxSISphuMnJTbX9Ul0GGtIU9SXT8RBikkT3DN
+	6d+aTP12fSfNuDnv5yM6bC8kkEJooIXQ9tOKMXlY+29zAscdFFT2MeqJQHFAnhh2FoTR+9qey8m
+	bzup6ybwPxNSwItElmHFNKIANip4=
+X-Received: by 2002:a05:600c:b93:b0:4a6:30c3:1114 with SMTP id 5b1f17b1804b1-4bbeb8d75b3mr291372085e9.12.1796727908139;
+        Tue, 08 Dec 2026 03:05:08 -0800 (PST)
+Received: from andreayoga.localdomain (ftto-lindb29.fastnet.it. [195.96.196.30])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c30215sm70186485e9.6.2026.12.08.03.05.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 03:05:07 -0800 (PST)
+From: Andrea Parri <parri.andrea@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH 0/2] tracepoint: Fix stale probe data in system call tracepoints
+Date: Tue,  8 Dec 2026 12:05:00 +0100
+Message-ID: <20261208110502.166600-1-parri.andrea@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261207143031.313818a7@gandalf.local.home>
+References: <20261204153452.17096-1-parri.andrea@gmail.com> <e9de6675-b1b6-438d-81ca-d4310380f80a@efficios.com> <20261204155131.24670-1-parri.andrea@gmail.com> <20261207143031.313818a7@gandalf.local.home>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -63,52 +101,35 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 10:47:36 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] bpf: multi-line comments in bpf_tcp_ops code violate BPF comment
-  style
---
+On Mon, Dec 07, 2026 at 02:30:31PM -0500, Steven Rostedt wrote:
+> On Fri,  4 Dec 2026 16:51:29 +0100
+> Andrea Parri <parri.andrea@gmail.com> wrote:
+>
+> > Keeping the iterator for faultable tracepoints removes the need for
+> > that wait, at the cost of an indirect call while the tracepoint has a
+> > single probe.
+>
+> And that's a common case. Tracing system calls is something that can be
+> done in production. I would like to see benchmarks on baremetal with the
+> latest intel and arm processors with a distro config to see if it's in the
+> noise.
 
-commit 78f9334cf3297952155d29420ecd22155d1156c8
-Author: Irlanki Sandeep <irlanki.s@samsung.com>
+I don't have access to bare-metal machines with recent Intel or arm64
+processors, so I can't run those benchmarks.
 
-bpf: tcp: add ecn_init callback to bpf_tcp_ops for per-connection ECN
+On arm64, static calls are only used with CONFIG_CFI, which GCC does not
+support yet, so the series doesn't change the reader path of GCC-built
+distro kernels.
 
-This patch adds an ecn_init struct_ops callback to struct bpf_tcp_ops so
-cgroup-attached BPF programs can override net.ipv4.tcp_ecn per connection
-during active and passive TCP handshakes.
+Alternatively, the static call can be kept for a single probe: it stays
+on the iterator until a call_rcu_tasks_trace() callback queues a work
+item that switches it to the probe, unless tp->funcs has changed
+meanwhile.  This is close to Mathieu's suggestion, but nothing waits
+for Tasks Trace under tracepoints_mutex.  I have a version that passes
+the v1 tests; it adds about 70 lines to kernel/tracepoint.c.  Would
+you prefer it over v1?
 
-> diff --git a/net/ipv4/bpf_tcp_ops.c b/net/ipv4/bpf_tcp_ops.c
-> index 2ba73dd6c52cc..785517364f0be 100644
-> --- a/net/ipv4/bpf_tcp_ops.c
-> +++ b/net/ipv4/bpf_tcp_ops.c
-
-[ ... ]
-
-> @@ -202,10 +211,11 @@ BPF_CALL_0(bpf_tcp_ops_get_retval)
->  	struct bpf_tramp_run_ctx *ctx =3D
->  		container_of(current->bpf_ctx, struct bpf_tramp_run_ctx, run_ctx);
-> =20
-> -	/* bpf_get_retval() is only exposed to timeout_init/rwnd_init, which
-> -	 * always run via bpf_tcp_ops_call_int(). Its run_ctx carries the int
-> -	 * return value chained across the bpf_tcp_ops attached to the cgroup
-> -	 * and is this program's saved_run_ctx.
-> +	/* bpf_get_retval() is only exposed to timeout_init, rwnd_init and
-> +	 * ecn_init, which always run via bpf_tcp_ops_call_int(). Its
-> +	 * run_ctx carries the int return value chained across the
-> +	 * bpf_tcp_ops attached to the cgroup and is this program's
-> +	 * saved_run_ctx.
->  	 */
-
-[Severity: Low]
-BPF code uses the multi-line comment style with the opening /* on its own
-line and the text starting on the next line, even when nearby comments still
-use the older style.  The same applies to the new ecn_init comment in
-struct bpf_tcp_ops (include/net/tcp.h) and the new syncookie comment in
-tcp_conn_request() (net/ipv4/tcp_input.c).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208103356.4955=
-07-1-irlanki.s@samsung.com?part=3D1
+Thanks,
+Andrea
