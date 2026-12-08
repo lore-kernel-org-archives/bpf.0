@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.85
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796695861;
-	b=4DMHlm+88W96ZXF0ZzaCU8/84TXNOwMerM7cot69kax4TPL8k44sZISvUeMVT9tTq1jT
-	 B5oEwD2N/O3NA6j0KcTiD92mHWe42Ji8moF+wEgVF/Sgnw9T5mH17ITduZOTZQ8pPMv6o
-	 R4t4xCjsZ8Q/ZgScUh7Up6gttVJZge838vN9rdIi9wng4pTjQtpw4ECsceyudf8KH+9w1
-	 EAfiTffEKl3lvFsFO5J3ABXofNp24cgYkFK4DbIG6sEzvi4i7nF+4UzOXjYR9wdD55hVy
-	 4+omPpDA7E/m0jSgfnNjRzS1eoQJmpV55CXZLta3bINYrBGkux6w2888jyMdHCsmlUQ==
+	t=1796696117;
+	b=rWXs1ryLmfjMDqpxhnbVX5CE2JO7zYBYMnI/v2MdQ1cyS7tKdOyrNgIGGWzNukLHvtWF
+	 1hZPms+sgrtrmvPl+cvSe/5G+88dUGEVkBWP77pJ8kKcj2OWmSA5/iw6TuzDe4x66O9/t
+	 3DanlQOK7Ctq64G81CMOaHYbvsOBQD0eAqX0qo3Fr/0jUFAkVwGYStYuBtShjg14ghdhK
+	 WtZlR/c9z3ko79g4tIqnJi7MIIccFR3J4NenIqq/Q74hmW9yf5WsNcQI74S6RPEtEWLfY
+	 Cv7w01p6z7kzHpRl5YGnPa6QSSlH8G9/226bsw+noDOmOaZhEz2uZYvU7fU14Pkg6Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796695861;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=gWMr/DQXafucGX2xkOhmu4EgmaTgOvnaFWWWzcBh7ww=;
-	b=BgWOJFHjOieegrLTrWJvGzeHyVBrFlJ5e/zlNIphax1hGoOSqNi98jZt5zmrQIcBG4DS
-	 qPu0SXHRmWzx6/W66cLQ/J60DwLZMGc0g3g4V5XCT/apNmb5jCp40kYUyFLPm3IRSptfq
-	 P+Ngnkr0OVEHJ2oWABECtSVvvXBfsdERYHdVAK1wlqhUABYp6zYlqeDNu9GshvEMKni2E
-	 o2iPJOaENxD+90opvm+XeZbGTWwhRF8pUGIJ4nXnHfKUz5e9eds4vhV5M0QeKbZAGqg5f
-	 smxG8proLNiOGJ5p0zevJmhgzm8Trv92XL7FQlWtxXwz2bbQxb6IVncPelxy65U8IJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696117;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=ryPLQ5jxX0RxUos93GhtPoNwsDuKTzT2/2o9tjbmQ/c=;
+	b=btaJ6Cvv9YTlEv2sTsHJnGu2rhDxvShDInvSV2P3YrMqAx6M65r25we8FyZjfZBT7jVq
+	 lCcRtIdc4Tvbo592zNnWeZBHVMlMcMpJDpqqgRBUbKWembhXUjxkTZUtWa2VoCY82wtmx
+	 aEEAWv8OptbYx8WnO2xVQM/s9crEtE570w2sJcB7NpeuNPfu5aIyDIJcLqaZogXeGisb6
+	 Xao48pocjJN2CuwJxeVTAu5TCv6QNsIeXNWXOL3uF/VwBZojCnlkUhUn9xUpFeqKkdhfr
+	 rBRT9JOcP49qawGUx6zmfjJt1U65rJU+dvshiVS7RdGo365EydbYZCOdVCZ5gqwR+HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="RsF/gsdX";
-	arc=none smtp.remote-ip=91.218.175.85
-Received: from mta0.migadu.com (out-85.mta0.migadu.com [91.218.175.85])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=jqH04QTZ;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB12606A33A
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 02:11:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EB12606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE09606A31D;
+	Tue,  8 Dec 2026 02:15:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CE09606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RsF/gsdX
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ysAmBUauSQ533nsCBKDFGWnldF34/uN1zmwFHXoPg78=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796695858; v=1; x=1797300658;
- b=RsF/gsdXdnyDlBavuoVjpr6FxknZ3VdD6Yma/Hhsy5n1vGcFLGU3LTtRxG5z2ORPm/2MiKvD
- AB9ESjjCCkoRj9seuIPAhkAIzcoatkq7utLfVf22gtgSb7Hnqt42a1mQvB9GP3/iyBwR1ndvRAv
- 6vBoyGhc512yBplguBheGiWQ=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 49da65696543657f;
-	Tue, 08 Dec 2026 02:10:58 +0000
-X-Mizu-Trace-ID: 49da65696543657f
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <073ddccc-94fd-47a1-84ad-ae859bfb4463@linux.dev>
-Date: Mon, 7 Dec 2026 18:10:52 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=jqH04QTZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=ryPLQ5jxX0RxUos93GhtPoNwsDuKTzT2/2o9tjbmQ/c=; b=jqH04Q
+	TZdlQRl4x02MO4llUfHozhoqlTr8hTmOwWEI7jag8wOdK3k9M/d3S+k2nYoeXtqx/X49ZAVMWiwsk
+	nFcCW4ohjkrMHnrJrunJaNqIfIIVX/eE52wlNfjeA/33VqU5KFB8k3/5v14aiXkVaHx0v2TX+WBfp
+	99PsgfD1P6i6kxTF4KRC7xuu3s/oKJ8Wd1U9cEZlTstbiqKlM6/1FycA5PGRsVHYgwXMYIHQ8cZBg
+	peOPYc6mGhWayDJjhBjV1OZzk1rLz+38iOQ+sC6CZnZeXUy7cW6sK3Cqi0Szi39PB0UOSzIRZhq+B
+	eNEQ84nukOki0TuksIASAwTbAewg==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xakj8-00000003FL2-2AHE;
+	Tue, 08 Dec 2026 02:14:46 +0000
+Message-ID: <f0cc18ff64a00c5fd305cefcde463811d9f82555.camel@surriel.com>
+Subject: Re: [PATCH v3 1/7] bpf: don't let the task iterator reach freed
+ tasks
+From: Rik van Riel <riel@surriel.com>
+To: Chris Mason <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com, 
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+ bpf@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Cc: Felix Kuehling <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org, 
+	akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
+ kees@kernel.org, 	tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
+ memxor@gmail.com, 	yonghong.song@linux.dev, martin.lau@linux.dev,
+ song@kernel.org, jolsa@kernel.org, 	emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, jason.wessel@windriver.com, 	danielt@kernel.org,
+ dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net, 
+	sched-ext@lists.linux.dev, linux-mm@kvack.org
+Date: Mon, 07 Dec 2026 21:14:43 -0500
+In-Reply-To: <20261207195925.14861-2-mason@kernel.org>
+References: <20261207195925.14861-1-mason@kernel.org>
+	 <20261207195925.14861-2-mason@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,72 +104,28 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v3 1/2] libbpf: Poison an ALU relocation whose
- value does not fit in the imm
-To: Eduard Zingerman <eddyz87@gmail.com>, bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, kernel-team@fb.com,
- Alexei Starovoitov <alexei.starovoitov@gmail.com>
-References: <20261207185912.26513-1-yonghong.song@linux.dev>
- <20261207185929.26595-1-yonghong.song@linux.dev>
- <6c0c25059c67332a1ec89f6423ef76b1bb31c5ee.camel@gmail.com>
-Content-Language: en-GB
-From: Yonghong Song <yonghong.song@linux.dev>
-In-Reply-To: <6c0c25059c67332a1ec89f6423ef76b1bb31c5ee.camel@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+On Mon, 2026-12-07 at 16:46 -0500, Chris Mason wrote:
+> BPF's open-coded task iterator causes a use-after-free if it starts
+> at a
+> task that has been reaped.
+>=20
+> bpf_iter_task_next() follows that task's thread_node. But nobody
+> updates
+> it once the task is off the thread list, so the next thread may have
+> been freed. The same goes for a new task that isn't on the list yet:
+> its
+> thread_node is a copy of the forking thread's.
+>=20
+> The fix used here is to return only the threads that the process
+> still
+> has, or only the task itself if it is still being forked.
+>=20
+> Fixes: c68a78ffe2cb ("bpf: Introduce task open coded iterator
+> kfuncs")
+> Signed-off-by: Chris Mason <mason@kernel.org>
 
+Reviewed-by: Rik van Riel <riel@surriel.com>
 
-On 12/7/26 4:09 PM, Eduard Zingerman wrote:
-> On Mon, 2026-12-07 at 10:59 -0800, Yonghong Song wrote:
->
-> Hi Yonghong,
->
-> ...
->
->> diff --git a/tools/lib/bpf/relo_core.c b/tools/lib/bpf/relo_core.c
->> index b54227faf670..b2c863294d56 100644
->> --- a/tools/lib/bpf/relo_core.c
->> +++ b/tools/lib/bpf/relo_core.c
->> @@ -1031,6 +1031,20 @@ static int insn_bytes_to_bpf_size(__u32 sz)
->>   	}
->>   }
->>   
->> +/*
->> + * ALU zero-extends imm, ALU64 sign-extends it. BTF before v6.0 has no sign of
-> I don't think we care about the kernels older than v6.0.
-> Especially given that this is a safety net feature.
-
-This change requires llvm24, but it can still apply to older than
-v6.0 kernel with llvm24. See https://github.com/libbpf/libbpf/blob/master/README.md.
-
->
->> + * an enum, so accept both forms when bit 31 of the local value is set.
->> + */
->> +static bool insn_imm_fits(const struct bpf_insn *insn, __u64 val)
->> +{
->> +	bool zext = val == (__u32)val;
->> +	bool sext = (__s64)val == (__s32)val;
->> +
->> +	if (insn->imm < 0)
->> +		return zext || sext;
-> Could you please elaborate a bit on why exact `insn->imm` value
-> matters at all?
-
-The exact value indeed does not matter. The only care is
-whether bit 31 is set or not, and this tries to accommodate
-pre v6.0 kernels.
-
-If we only allow >= v6.0 kernel, then this can be simplified.
-
->
->> +	return BPF_CLASS(insn->code) == BPF_ALU ? zext : sext;
->> +}
->> +
->>   /*
->>    * Patch relocatable BPF instruction.
->>    *
-> ...
-
+--=20
+All Rights Reversed.
