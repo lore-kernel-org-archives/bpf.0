@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766156;
-	b=4RZFewVSOXSFU0Gs8oqpkMmO5XtfO3qp/a1A5kWf1rwf3aGT81MLtmbvyTw+Btf+6hLn
-	 bVz0kvU5re3HosHk2aHaz0GBuv2MuHbP4swc8Z3oEqseWVxBgnySZxKzZ0gBOLFGoiv2C
-	 VN8jnWnzkKOq5D9I2B1fww8qsb4TtRETXxefzZrD4aje/LU5/V9+lr/daH0+dI5WS4M8x
-	 d8fq2CFGPI7n1+378HjSWG2Dw/un53F21J7en0zWy8ReQdgDWwveyc/VQ3qAe643fIw3r
-	 Aw8uI7Tw+J1MDkrSKOiWhccYmBD8y9XOvkbC83vNdmdi5QKoTBtnRp+nw2GQXDTF92g==
+	t=1796766187;
+	b=YFacR82HQxNwAY8efaFkjTMhfchNggWcDjbV3Sxhse9hfpLU4HIEvKncEVvPThDEaGVi
+	 jDPJfl4EAhsavI+y8xRtPly87MJDbf0x9f4QB0aYZkcCjon0rnG3MD8r45XWttp893qc/
+	 LKQgGNWBUhAxjuhZ0E5kF3vKrYh76jzgVv+653FwN91bEOqWEhLNRfffYGpiIKlMHyaBY
+	 Xcf9f3dkFzRdFchKCgf+h7W4Qd/3G0vosIICT3tYy7jZAKYAEgmWQujUPe8t0DTaM5buk
+	 bjABwQY+AfjaSnV3PeUEdh0wO7kO7r1SK0pMK4Jopeyoo58qnnTbcfS1+0gLx1Ttvew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766187;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=H18mS1DrbPUMz9HzwW9t6kbme1RtA4ZSVMwbFvp30sw=;
-	b=qlW5jNBePxaRDNVt13in8+mReE3tqHx/FQP+1wyksSWDhd9phFYEm51akWSPAcCgu9SD
-	 j9hWAngCVugpvIQpogiJxKljKQBcWqRpH8juSG5y+eebUPFFmK6F74+DgwjP3IFWYubgd
-	 PrqfJok4FRc0MBVjX6pis+15/K1RKJZtizZuhbfUPzWoDArClhDemIOIwVO5iV7jgbAyy
-	 VhS88JmlldJw8ro3Fq292uk2FdbXQepbENbHkaViEunNLBl0etni11cBB6BUl+n/oYa0x
-	 Vy7A7pAqUjVY/phdogycHy18zDLScN/0nJP+pv+MnOXeO8zbCluBYd/QIPmPITsNWtA==
+	bh=YOBrZMgR6q96JAn1TqZwQbhQoBZQD2zbJN07o7m3Gso=;
+	b=cfAzK6PpqOgmogYCe5sg/c4Oc8Xt5kh8mVD015x6rFqsH/wsFmfKCaPyp4ccUenAAXdC
+	 wks8msROLnLVmjR9o5tpUwWJ3oCACZCuhrqLc5ZUzVvhxd4ab+qrrWHEt+Cw6kvqVfs8b
+	 Tt0BnBfORIlLGa3PIhiTPBwnvGBAS8Je1cNYzn43dpD/jeIB5csQavHfBOzTVScNA4Ier
+	 hYo7QVVfvbFZzk5chDtrdKaSfYPYcMTSX5p/bZjGURcl+1EP1iObdipu+JljN7HRuraMa
+	 A5CHniBvERP7E7F926rlc2WopWsYO6UbMXs48cF0COc0qYbGiJ/4lUEO93+76e3JjIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwcjqPOK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ev9oWnV8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B92606A31D
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 21:42:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A8C2606A32D
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 21:43:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwcjqPOK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 697221F0092B;
-	Tue,  8 Dec 2026 21:42:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ev9oWnV8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7CB51F0092B;
+	Tue,  8 Dec 2026 21:43:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796766156;
-	bh=H18mS1DrbPUMz9HzwW9t6kbme1RtA4ZSVMwbFvp30sw=;
+	s=k20260515; t=1796766187;
+	bh=YOBrZMgR6q96JAn1TqZwQbhQoBZQD2zbJN07o7m3Gso=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=iwcjqPOKUQw5rWlNqNWVFHonhIx6BAS3dlMiwa0EkD8QdnPyaYfJDmkKv/sM57KSW
-	 BhiK7wCp/hyaU7S+8EwnKNixYx+LkD147pUcHf9U5or1F25jKefvnVAg+1L29Bzckk
-	 jOqBatRfnzs6YUffuhF8eK6xHd8qaV9NgbHGs6EN4PeXY1x8JWcTnG4b/7JRnNl5G9
-	 n6WQoGizRoUC3S3PYNQS6qAbT4ONWr2tWa5IxtrDVazQy0fr/qnTjz1Is0z63Lgkxv
-	 u1oEImbj5YwZE8xgGRYTnJui0ecOMXUmrntr/PzxqDF4FTPWi++LSJgu47fAWqWJac
-	 znbMCyBEzMH0A==
-Message-ID: <sashiko-outbox-257543@kernel.org>
+	b=Ev9oWnV8GRErpcqAhptg5BbMfLzOk7Y22IUmQHfMyyQZDscOy0PIFdkAl66/z6hoo
+	 fMdssuzQVZqOixjx+aF7VpPYKyaYlFsE/NksjZQDS42zfhBU0oV0M4w0pYWLjpGnbp
+	 HxHO5suQ3PpoAhzauTTTs0qCHayH2yWAE/CAQQ+RUe3f38+Vtf7FyWhI9WKTzLbr/a
+	 C2BZIHLUwF+nO7Bqf3o2zzMxEXKRtgkp2xZ+PQXzY+DoSDGBARJtrkm+7d4AcV0j/+
+	 9UmAZy5sx74k9IeRjQiNurw3U1uegzREx2VwFv2GX6QQawo702+LvDC9pbWkOYymAO
+	 q6Hdkg1Q98seg==
+Message-ID: <sashiko-outbox-257545@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 5/5] selftests/bpf: Cover BPF map create
- strategies and manual creation
+Subject: Re: [PATCH bpf-next 3/5] libbpf: Populate map-in-map slots after
+ all maps are created
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andrey Grodzovsky" <andrey.grodzovsky@crowdstrike.com>, bpf@vger.kernel.org
-In-Reply-To: <20261208212621.1900721-6-andrey.grodzovsky@crowdstrike.com>
+In-Reply-To: <20261208212621.1900721-4-andrey.grodzovsky@crowdstrike.com>
 References: <20261208212621.1900721-1-andrey.grodzovsky@crowdstrike.com>
- <20261208212621.1900721-6-andrey.grodzovsky@crowdstrike.com>
+ <20261208212621.1900721-4-andrey.grodzovsky@crowdstrike.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,89 +60,104 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:42:35 +0000
+Date: Tue, 08 Dec 2026 21:43:06 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] libbpf: bpf_object__pin_maps() leaks auto-pinned MANUAL map
-  on conflict
-- [Low] libbpf: bpf_map__created() stays true after reused map fd close
+- [Medium] libbpf: auto-pinned map-in-map published before static slots
+  are populated
+- [Low] libbpf: bpf_object_unload() leaves map->reused set after closing
+  map FD
 --
 
-commit 7c198796139305369ebeba18e4c906d75d7c4010
+commit 5df0952d28adfe85df3b1ddba1303e9e951958b1
 Author: Andrey Grodzovsky <andrey.grodzovsky@crowdstrike.com>
 
-selftests/bpf: Cover BPF map create strategies and manual creation
+libbpf: Populate map-in-map slots after all maps are created
 
-This commit adds BPF selftests covering map create strategies and manual map
-creation introduced earlier in the series.
+This commit moves static map-in-map slot population out of map_create_impl()
+into a separate bpf_object_init_map_in_map_slots() pass after
+bpf_object__create_maps() finishes, so outer maps can reference inner maps
+that appear later in .maps.
 
 > diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-> index 4fc5cbdd5a5b3..db6b789960742 100644
+> index ea0765801cbb1..513213908f4c2 100644
 > --- a/tools/lib/bpf/libbpf.c
 > +++ b/tools/lib/bpf/libbpf.c
 
 [ ... ]
 
-> @@ -5210,22 +5211,64 @@ static int bpf_get_map_info_from_fdinfo(int fd, s=
-truct bpf_map_info *info)
->  	return 0;
->  }
-> =20
-> -static bool map_is_created(const struct bpf_map *map)
-> +bool bpf_map__created(const struct bpf_map *map)
->  {
-> -	return map->obj->state >=3D OBJ_PREPARED || map->reused;
-> +	return map->created || map->reused;
->  }
-
-[Severity: Low]
-Can bpf_map__created() stay true after a reused map's fd is closed?
-
-Error unwind in map_create_impl() and bpf_object__create_maps(), as well as
-bpf_object_unload(), close map->fd with zclose() and clear map->created, but
-leave map->reused set.  If auto-pinning fails on a reused map in
-map_create_impl(), bpf_map__fd() returns -1 while bpf_map__created() is tru=
-e.
-
-Map helpers such as bpf_map__lookup_elem() then pass the !bpf_map__created()
-check in validate_map_op() and issue BPF syscalls on fd -1, failing with
--EBADF instead of -ENOENT.  Checking map->fd >=3D 0 in bpf_map__created() or
-clearing map->reused when closing map->fd would keep them consistent.
-
-[ ... ]
-
-> @@ -10664,6 +10872,13 @@ int bpf_object__pin_maps(struct bpf_object *obj,=
- const char *path)
->  			continue;
+> @@ -5956,11 +5986,6 @@ map_create_impl(struct bpf_map *map)
+>  				relocate_arena_ptrs(obj, map);
+>  			}
 >  		}
+> -		if (map->init_slots_sz && map->def.type !=3D BPF_MAP_TYPE_PROG_ARRAY) {
+> -			err =3D init_map_in_map_slots(obj, map);
+> -			if (err < 0)
+> -				goto err_out;
+> -		}
+>  	}
 > =20
-> +		/* The caller asks for the map to be pinned, so it has to exist. */
-> +		if (!bpf_map__created(map)) {
-> +			err =3D bpf_map__create(map);
-> +			if (err)
-> +				goto err_unpin_maps;
-> +		}
-> +
->  		err =3D bpf_map__pin(map, pin_path);
->  		if (err)
->  			goto err_unpin_maps;
+>  	if (map->pin_path && !map->pinned) {
 
 [Severity: Medium]
-Does this leak a pinned map on bpffs when a manual map already has a
-different pin_path?
+Can removing init_map_in_map_slots() here publish an auto-pinned outer
+map-in-map to bpffs before its static slots are populated?
 
-If an uncreated manual map has map->pin_path set (for example via
-bpf_map__set_pin_path()) and bpf_object__pin_maps() gets a different path,
-bpf_map__create() creates and auto-pins it at map->pin_path in
-map_create_impl(), before bpf_map__pin() fails with -EINVAL on the conflict.
+Previously, map_create_impl() populated static slots before calling
+bpf_map__pin().  Now bpf_object__create_maps() pins the empty outer map
+before bpf_object_init_map_in_map_slots() runs, so a concurrent loader
+sharing the pin path can reuse it and skip slot population:
 
-The err_unpin_maps loop starts at bpf_object__prev_map(obj, map) and skips =
-the
-failing map itself, leaving the newly created map pinned on bpffs after
-bpf_object__pin_maps() returns an error and keeping its kernel memory alive
-past bpf_object__close().
+Process A                            Process B
+bpf_object__create_maps()
+  map_create_impl(outer)
+    bpf_map__pin(outer)
+                                     bpf_object__create_maps()
+                                       bpf_object__reuse_map(outer)
+                                         outer->reused =3D true
+                                     bpf_object_init_map_in_map_slots()
+                                       skip (reused) <-- slots empty
+  map_create_impl(next) -> err
+  bpf_object_unpin()
+
+Process B loads and runs against an unpopulated outer map, and if Process A
+fails on a later map or slot update and rolls back, Process B is left
+permanently holding an unlinked, empty map.  Deferring auto-pinning of outer
+maps with static slots until after bpf_object_init_map_in_map_slots() would
+preserve the previous guarantee.
+
+> @@ -10354,6 +10379,7 @@ static int bpf_object_prepare(struct bpf_object *=
+obj, const char *target_btf_pat
+>  	err =3D err ? : bpf_object__relocate(obj, obj->btf_custom_path ? : targ=
+et_btf_path);
+>  	err =3D err ? : bpf_object__sanitize_and_load_btf(obj);
+>  	err =3D err ? : bpf_object__create_maps(obj);
+> +	err =3D err ? : bpf_object_init_map_in_map_slots(obj);
+>  	err =3D err ? : bpf_object_prepare_progs(obj);
+> =20
+>  	if (err) {
+
+[Severity: Low]
+Does bpf_object_unload() on this error path leave map->reused set after
+closing map->fd?
+
+tools/lib/bpf/libbpf.c:bpf_object_unload() {
+    ...
+	for (i =3D 0; i < obj->nr_maps; i++) {
+		zclose(obj->maps[i].fd);
+		obj->maps[i].created =3D false;
+    ...
+}
+
+Because bpf_map__created() returns map->created || map->reused (added in
+commit "libbpf: BPF map create strategy enum"), reused maps still report
+created after a failed prepare or load even though their fd is -1, so
+validate_map_op() passes through to syscalls that fail with -EBADF instead
+of returning -ENOENT.  Resetting obj->maps[i].reused =3D false in
+bpf_object_unload() would keep bpf_map__created() consistent with the
+closed fd.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208212621.1900=
-721-1-andrey.grodzovsky@crowdstrike.com?part=3D5
+721-1-andrey.grodzovsky@crowdstrike.com?part=3D3
