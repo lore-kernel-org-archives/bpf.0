@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766032;
-	b=KtPSu/vucpRkHFHZ08vAaWF3MOUmNej2HV3aIDCd7h2WTqXRmkIczeHXGuS2wyn97+2c
-	 aUTKQbKk0mEE+URF3tjeBhbhCXfB2qekM6YanoxHzjmeOK8Yet5tMUi2I6YC1lOQcmjtD
-	 lpIagiLAoUDYdKcQDR6V5hLFu8z+MOmlJ1H5OmKhIxi3J3oF00KUrGd9NbdMAvFCss9O/
-	 ITCAdUtrBw7k8MTfLxuQZPiscuv0Z4cQoeUbK467A3CMqOPRnKEPIVOKN6oFBUkzlmced
-	 bfIBUkPXTQCty8Z0l5pFo+ErvbxjeF7tSEVYFeJkyfHtlo27plmyM6k0gvt4QpUqPdA==
+	t=1796766084;
+	b=G4zal6xn/JrsckTK4HQY2Kc7laBpFx/6hNSwlwMUq8aXqg9P2+2WGzF7B7e6EAEydOPW
+	 0ul5iSG3BHLPLFvIuFSE0TPXkoJle5mZZgq2Y85sggocgdFAPqOtuBikit4LB00tXq6us
+	 1CtUIMlLasai7g5ZNmwGW8j87bsHwbyO8RlvHuapb58kJr/9JE3V7/+MoInIU09foeGWP
+	 vtbxxN3onzzfy8F1myXpX5OP1P+aHUx+mwFxqMMD/78DogAkItLOc1NMlcEjvxEHbK/Vf
+	 mhaqvTxLofL6fwoVaoenrPvTDmQCOldEfnWU3rSYPnB77Kb8PVVjZeyPlJ8SiRYeKPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766084;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Tdls4UqLm1NGDVUJSgBtkh16/ZG2fvAwQHgN7WGpJWA=;
-	b=XaEoDVbhgbSSCT3dGzEpIkRbZRuQ3FX/srjfZArm9HcnJBEvjGaR+aFltBhuQWRYMOUK
-	 +6fgw3Fm1ma13S8DJO44cZQ3pWlLxC22b2WD+QwA/TMnDggKxUH1Hp2UXKM/YkRb6jkvf
-	 hgzcAqcMfqCjv387Wa4kB0T/tGfNzG6+/GZi/NSWHUGgHW+jCxMJiJfa9dwliuJ/+mA+a
-	 ioVQ06A56NR4JTxoOmHUKKgiWQjJtiL7GEyFzPboyJ4tdXWfv5QQk2n8I94rQZuTVSfGd
-	 oTOGaX/JzVl6twEeLecslej2BixZvX14Svb5IT6j6tculf1XWYLizk3SHuQAK03HeMA==
+	bh=cwBDpLT0agowKb6z1Eqnm3JtiGvnEQeTGkLxycEGKtU=;
+	b=y72AP/zyaWbZm+NWDOCmCkq/+Gdx1KJDNTN4Ps3fxY+5+NKrwmWlidW2lp+O+sDUPQdH
+	 Pg1OIgYiU69aY+TgNKC5/Cn8y2YWNy5Hx6YaH72zk2y+owdIZXHjgFFtioL+ybr/hd0tc
+	 DdyyfXwABZpHwnHYqT+xjEib4vPL/uZmest2btoxfXpXrWYScm1pUoNlhJ9opREsg94lh
+	 Aasi/xi3z1TDBB3sHpP1Iag0cd2bZ3p9vDYn58+uB5jnXD0QB7mWvLEz85No7ImoyiQj1
+	 CeXdsowVUHxvuS6bLG0yE2sNLxGKE70QKB1f2cncOOSsETChl+EK8YGWm7ohn8qDH7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEah2l8W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J/1yvqWq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D06606A31D;
-	Tue,  8 Dec 2026 21:40:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF77D606A31D;
+	Tue,  8 Dec 2026 21:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEah2l8W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E4B1F0092B;
-	Tue,  8 Dec 2026 21:40:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/1yvqWq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35DA71F0092B;
+	Tue,  8 Dec 2026 21:41:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796766032;
-	bh=Tdls4UqLm1NGDVUJSgBtkh16/ZG2fvAwQHgN7WGpJWA=;
+	s=k20260515; t=1796766084;
+	bh=cwBDpLT0agowKb6z1Eqnm3JtiGvnEQeTGkLxycEGKtU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cEah2l8WvxHpNah5YJuQbRVdeTfBmZpxHt6LIuB12c7t2emU/5duCYpE7s7xjDFID
-	 BmHaNWkZ/Oy5B/Zq+SzXAieoMzQRiSZh/D7O34wEjXqT8+rfoQM7YlRgnth1NufXbG
-	 8OjBk0h/OFSzKIXauQ1LjWJDDwuKM21X9yWPvT7EB45yjvDtLVw+qhr9H+87ADvT1O
-	 Yq1PgL1JIrmHC0Ek1lejoq81m+0qq76Ms4l7VCxxTD18YiMoYxrXj0EURxzhe5fWFG
-	 kzFPFfacUF1wM6Qo8A8NlfrLA3Z5vS1PcLXkXEhylm/hzowJ2BBqaFv40SfGH7YIJd
-	 5A4tiKrs70TLA==
-Message-ID: <sashiko-outbox-257538@kernel.org>
+	b=J/1yvqWqoOXPs24MstFyHZBnQcXqv2O5t3k2kwtEWoyszMLjmPzOp+xfay9C03TGq
+	 Z2FlyVw9BDRnPctH9a0esFPvCVIzkb+a0a2lo+VXtKShkuJBjxhbkA2OymnSZ5nYEH
+	 VWwlXOZNlymNwFky5tXK9Bl9ZqcpYggrdNqLXWtc5fMYn2KNLmuVThTZRXy3Kfl6cJ
+	 7CdB70Sryrf61E7VdpcPNasKF6jYAt6gXhfpU7iZntW9Q2Whq2eQh1J6fPsVJfgtHR
+	 sn0LivpTY9ksVpC2BEsRaFtD2BJHO2HZNfo6GYDvGGGMAZhLSZ7eq47ZPqnOVDKouS
+	 S5JL+zphnQSnw==
+Message-ID: <sashiko-outbox-257540@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH bpf-next 1/5] simd: Add architecture API for reading
- user registers
+Subject: Re: [PATCH bpf-next v4 3/7] tsacct: don't read the leader of a
+ reaped thread
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Derek Parker" <deparker@redhat.com>, bpf@vger.kernel.org
-Cc: linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261208213000.2441599-2-deparker@redhat.com>
-References: <20261208213000.2441599-1-deparker@redhat.com>
- <20261208213000.2441599-2-deparker@redhat.com>
+To: "Chris Mason" <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org
+Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, "Rik van Riel" <riel@surriel.com>, amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com, kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org, dianders@chromium.org, sched-ext@lists.linux.dev, linux-mm@kvack.org
+In-Reply-To: <20261208195337.14861-4-mason@kernel.org>
+References: <20261208195337.14861-1-mason@kernel.org>
+ <20261208195337.14861-4-mason@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,58 +61,64 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:40:31 +0000
+Date: Tue, 08 Dec 2026 21:41:22 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] simd: arch_read_user_simd_reg() omits sleepability and locking
-  contract
+- [Medium] tsacct: unmarked RCU read of group_leader in bacct_add_tsk()
 --
 
-commit 21b5b010452658d5b854bee5d3a18a0713295e1c
-Author: Derek Parker <deparker@redhat.com>
+commit 7d8cdb7c70009185e79e5895fd1ae1fe7e2d8ee5
+Author: Chris Mason <mason@kernel.org>
 
-simd: Add architecture API for reading user registers
+tsacct: don't read the leader of a reaped thread
 
-This commit adds the HAVE_USER_SIMD_REG_ACCESS Kconfig symbol and the
-arch_read_user_simd_reg() interface in include/linux/simd_regs.h so tracing
-code can read user SIMD registers for the current task.
+This commit wraps reading tsk->group_leader->start_time in bacct_add_tsk()
+with rcu_read_lock() and falls back to tsk->start_time when pid_alive(tsk)
+is false.
 
-> diff --git a/include/linux/simd_regs.h b/include/linux/simd_regs.h
-> new file mode 100644
-> index 0000000000000..81e856ff425d0
-> --- /dev/null
-> +++ b/include/linux/simd_regs.h
-> @@ -0,0 +1,36 @@
-[ ... ]
-> +/**
-> + * arch_read_user_simd_reg - Read one of the current task's user SIMD re=
-gisters
-> + * @regno: architecture-defined SIMD register number
-> + * @dst: destination buffer, at least @len bytes
-> + * @len: architecture-defined number of bytes to read
-> + *
-> + * Copy the low-order @len bytes of the register's in-memory representat=
-ion.
-> + * Aliases such as XMM, YMM and ZMM share a register number. Each archit=
-ecture
-> + * defines the register numbers, supported lengths and CPU requirements.
-> + * Validate the request before writing. Leave @dst untouched on error.
-> + *
-> + * The caller must be handling a user breakpoint or return probe for the
-> + * current task, with interrupts enabled. A probe on kernel code is not
-> + * a valid caller: the task may be in the middle of restoring user state.
+> diff --git a/kernel/tsacct.c b/kernel/tsacct.c
+> index 48320684c7c01..d8e941674fb13 100644
+> --- a/kernel/tsacct.c
+> +++ b/kernel/tsacct.c
+> @@ -30,8 +30,10 @@ void bacct_add_tsk(struct user_namespace *user_ns,
+> =20
+>  	/* calculate task elapsed time in nsec */
+>  	now_ns =3D ktime_get_ns();
+> -	/* store whole group time first */
+> -	delta =3D now_ns - tsk->group_leader->start_time;
+> +	/* store whole group time first, or tsk's own if it's been released */
+> +	rcu_read_lock();
+> +	delta =3D now_ns - (pid_alive(tsk) ? tsk->group_leader : tsk)->start_ti=
+me;
+> +	rcu_read_unlock();
 
-[Severity: Low]
-Should this kernel-doc also state that arch_read_user_simd_reg() must not
-sleep and may be called under rcu_read_lock(), migrate_disable(), and
-(on !CONFIG_PREEMPT_RCU) with preemption disabled?
+[Severity: Medium]
+Can this unmarked load of tsk->group_leader race with de_thread()?
 
-Regular uprobe handlers can sleep, but non-sleepable BPF uprobe programs in
-uprobe_prog_run() and bpf_prog_run_array_uprobe() run under rcu_read_lock()
-and migrate_disable().  Without this requirement documented, future
-architecture implementations could sleep and hit sleep-in-atomic bugs.
+fill_stats_for_pid() calls bacct_add_tsk() without tasklist_lock.
+Concurrently, when a non-leader thread calls execve(), de_thread() updates
+tsk->group_leader and leader->group_leader with plain stores under
+write_lock_irq(&tasklist_lock) while pid_alive() is still true for both:
+
+CPU0                                CPU1
+fill_stats_for_pid()                de_thread()
+  ...                                 write_lock_irq(&tasklist_lock)
+  bacct_add_tsk()                     ...
+    rcu_read_lock()
+    pid_alive(tsk) /* true */
+    tsk->group_leader->start_time     tsk->group_leader =3D tsk <-- data ra=
+ce
+
+write_lock_irq(&tasklist_lock) does not exclude rcu_read_lock() readers, so
+this is a data race on a dereferenced pointer.  Without marked accesses, the
+compiler can tear or refetch the pointer before reading ->start_time, and
+weakly ordered architectures lack address-dependency ordering.
+
+Reading tsk->group_leader with READ_ONCE() paired with WRITE_ONCE() in
+de_thread() (or annotating group_leader with __rcu like real_parent) would
+close the race.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208213000.2441=
-599-1-deparker@redhat.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208195337.1486=
+1-1-mason@kernel.org?part=3D3
