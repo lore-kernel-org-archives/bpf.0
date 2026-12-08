@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.145.95.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796753103;
-	b=dQs3kEWOFEqes09I7ndnLxbGuc2b3/08KRSy/5LoA2Btk7pYqzLqO1wtXCkwNFKPYjuS
-	 HDLaGVdTOgZ9ldyNR7lAN9AnHJwEm9fubqLxcae1plHBf5JDdR1Rx/z6nTK6FGVzKKcW9
-	 qJt/JD3zpdQsRL6ck483iPzRP5xVY4da1iv4gp1RTN72BVo9tuTFlDqPCKr35VtZW+3X8
-	 ceQEUd3Rd6hazF7leSog/hMFg43DS5S2ElhOllUvOdWF/YKTazsDxay4sOeSo6bz47Sud
-	 MgdBxUdkqxngMzv+oOhlomGadRGz8DejMlstL0MyeW6kP9BYxOJ9wAsaqsOmwksyijg==
+	b=YyHTr0F/UUSPZLun2Pzv6DIEK38H70gmPUGenOS0pHc06iStXxjt3OsSwLKgAHnRk1X/
+	 j54Xxjqvg4d+dV+IxfaGKDscf0ypx39Ku2DAJjf8g/Rm19CU4Q8oRSOyHIZnWAQ17c7RD
+	 3FFEzEpufPfafPY9eKrb+oxfhwvsjyJLU5D9965PuT8qz64iG81M65gfYDg9ZDhFjrDLm
+	 Q1d0LyDSTPnfcQ4BI9UWNJ55kfK0iHxH/9cRRWhLbJ2bgY3Afj/y9muMdYdaMRONQnvm8
+	 5eBYJVVLn8/yDIW4X2iGQcis/iji4x1qun1zeqSvWo65MmPhC/lSUBQkTPVBtUmCW8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796753103;
 	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc;
-	bh=B4fduCR2EoN0KZimVEZY0WXXJ2BW8vGwuiNzrIchC8s=;
-	b=cQ9YWIlCQ7Ac0ugiDsOgLcqh45rmcpwrpiSOljRFEi5DHYiRbYsVw5XzCmxjoQqvAAsC
-	 /zln0yQrMa/KCBclVLZb+fb4nQF6RAO5m5+Sb+kNFGrSoQscxPWkd2hI/GS6vqVcLPLgj
-	 3TY25bDixxUjf1Hmd1Jhr7azJPXFgNwkgRZFK3fShjYsffTVbh8VipFw0FQZn4XhLzqOJ
-	 JNgrpVRo3nZDr1gekw2b/uXeb017u9YYgItbK051KYwVl3+azc3c+c3nNDTUA8rVkA+PE
-	 IVqtaJUFNvAK0pSfTzlJK7umzGGCt6TxVRh8zfYVNQADifFGhOa7lA+yPTAxYyKm9ug==
+	bh=pwbdSTqQcG3xPhrk3YGWgjCKudJkKU4RFgx4rhYncBs=;
+	b=w0q4oSNp4tgzfwH73YScuoPUd5VTtueP+baST1/DKooYtXu6/Kq+bpI9Q0fm944cBaUR
+	 GEFj76vSulAX/GV804WMjaNNmtVNjvZ41uwQGYc3NnrRrO5NQXpllMeUCvEXqSCDrpLu/
+	 uTr6zrIFvuFiWTtHSs/kY/5F4hoDsBzTFuREh+QxKSlCBPRWc5emRnZc7GaHMIVarHUAU
+	 MRWqBqbKo0PSdP3mWxYfkiK5jyzXcxSikPQ+APKTF45Rl1fB+71zxEhkTonqxN9uJZLPu
+	 DbfdpQ/GaYTSI+4OppZwUjss/zdwt45+O7ATNx0m+t+jq+dtrYE0UzHSOx4vVEJTjVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=toke.dk;
 	spf=pass smtp.mailfrom=toke.dk;
-	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=g+wAlvY1;
+	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=Tj1Ohhft;
 	arc=none smtp.remote-ip=45.145.95.4
 Received: from mail.toke.dk (mail.toke.dk [45.145.95.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2954606A31D
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 18:05:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2954606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3121A606A333
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 18:05:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3121A606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=toke.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toke.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=g+wAlvY1
+	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=Tj1Ohhft
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
-	t=1796753099; bh=c0Og/nBGUBUvUI/i+Y4b+YPTreaIGZTor0z3/C7r+qg=;
+	t=1796753100; bh=Fko/+YLpc9mjCevZ1YhKdwl7g0fH5h8YLX8kumRWvLs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=g+wAlvY1sHYqKu47vmkC6XBk334nDDRZxTI5Qxh5kcURAw+2DXfSaG9L3AM0eb1So
-	 0v2wNbJ5REqjeM7INWf+w/94FQTiHANxKoPP3R5qJ+3JTGQpWShEwHFwabbkqdj6pj
-	 UfJztKeAG4UEWS5Ll5Yjz/Npe2Pse6XEYlmMlU1NvdX3egS2eZuLQshza+MUsOA5MF
-	 ccFgcCNdg8D8NhdB5kvFMrJKhmwwqySzJgcptqCtIFtOXILRgRK3vwx8ex71tn50l/
-	 irP/NPh0OwOdeK9vqdQbHpYcXysdSm9UXyQnvvSjBE5ecVt2UADA5boplmf7qjI1Fi
-	 cE2tQx6zOASsQ==
+	b=Tj1OhhftSaMnpZNmOdr+rckJmwMcDX+WblF2ZPG/WOmKuqYnmdLJc7Y5lJ8gzXRbr
+	 IPiO8Aa5OvYpaHGOw+xsmsslet/7z8i7lvEd+vP6/WI0ceM8ykD8mYHLRulVYbROgr
+	 Dc26+Wgl0ViL5qwioH9jqvSMDo6j8xrdiFzeoMRv6/hxT13Q5Xpok0WeEaoQpVF1FO
+	 VPUcdDi9V3q+m5Et/kUpcriATjxPpo1fvxsNzqpT4hMb3LTa4kxvH7U9557sc3+7Ju
+	 xd38EMMaWxBbfXHPTK4d0gxb7FZLLyQ+wudV/rzBPpVxmOJMEezjC5Aog9+LRdzzcb
+	 qOXxIe3qMMv5w==
 From: =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-Date: Tue, 08 Dec 2026 19:04:57 +0100
-Subject: [PATCH bpf-next v7 2/6] libbpf: Add bpf_get_next_id_opts()
- function
+Date: Tue, 08 Dec 2026 19:04:59 +0100
+Subject: [PATCH bpf-next v7 4/6] libbpf: Pass in token_fd when iterating
+ kernel BTF objects
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -57,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261208-bpf-relax-get-next-id-v7-2-92919eb64f08@toke.dk>
+Message-Id: <20261208-bpf-relax-get-next-id-v7-4-92919eb64f08@toke.dk>
 References: <20261208-bpf-relax-get-next-id-v7-0-92919eb64f08@toke.dk>
 In-Reply-To: <20261208-bpf-relax-get-next-id-v7-0-92919eb64f08@toke.dk>
 To: Alexei Starovoitov <ast@kernel.org>, 
@@ -72,108 +72,71 @@ To: Alexei Starovoitov <ast@kernel.org>,
 Cc: bpf@vger.kernel.org, 
  =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
 
-Add an opts-based generic variant of the bpf_*_get_next_id() functions
-which allow passing in a token fd to add to the bpf() syscall. We reuse
-the bpf_get_fd_by_id_opts for this to mirror the kernel API, and keep it
-to one function which also takes the command as a parameter.
+When loading module BTF, libbpf will iterate through the available BTF
+IDs in the kernel and try to load them. This fails inside a user
+namespace because of missing permissions. The kernel now supports
+passing in a bpf_token to BPF_BTF_GET_NEXT_ID, so amend the iteration to
+pass in a token if it exists.
+
+Passing in the token doesn't work on older kernels, but if we have a
+valid token fd we know we are running inside a user namespace, in which
+case access without the token will also be denied. So if we have a
+token, and we get an EINVAL back when trying to iterate, we just abort
+with a success return code, like we do on an EPERM return.
 
 Signed-off-by: Toke Høiland-Jørgensen <toke@toke.dk>
 ---
- tools/lib/bpf/bpf.c      | 28 ++++++++++++++++++++++------
- tools/lib/bpf/bpf.h      |  3 +++
- tools/lib/bpf/libbpf.map |  1 +
- 3 files changed, 26 insertions(+), 6 deletions(-)
+ tools/lib/bpf/libbpf.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/tools/lib/bpf/bpf.c b/tools/lib/bpf/bpf.c
-index d61f1cd0585d..363e997b327a 100644
---- a/tools/lib/bpf/bpf.c
-+++ b/tools/lib/bpf/bpf.c
-@@ -1194,14 +1194,30 @@ int bpf_prog_test_run_opts(int prog_fd, struct bpf_test_run_opts *opts)
- 	return libbpf_err_errno(ret);
- }
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index 761f57151c50..11768129e5db 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -6092,6 +6092,9 @@ static bool is_btf_mod_allowed(const struct bpf_object *obj, const char *name)
  
--static int bpf_obj_get_next_id(__u32 start_id, __u32 *next_id, int cmd)
-+int bpf_get_next_id_opts(__u32 start_id, __u32 *next_id, enum bpf_cmd cmd,
-+			 const struct bpf_get_fd_by_id_opts *opts)
+ static int load_module_btfs(struct bpf_object *obj)
  {
--	const size_t attr_sz = offsetofend(union bpf_attr, open_flags);
-+	const size_t attr_sz = offsetofend(union bpf_attr, fd_by_id_token_fd);
- 	union bpf_attr attr;
- 	int err;
++	LIBBPF_OPTS(bpf_get_fd_by_id_opts, opts,
++		    .open_flags = obj->token_fd ? BPF_F_TOKEN_FD : 0,
++		    .token_fd = obj->token_fd);
+ 	struct bpf_btf_info info;
+ 	struct module_btf *mod_btf;
+ 	struct btf *btf;
+@@ -6116,23 +6119,31 @@ static int load_module_btfs(struct bpf_object *obj)
+ 		return 0;
  
-+	switch (cmd) {
-+	case BPF_PROG_GET_NEXT_ID:
-+	case BPF_MAP_GET_NEXT_ID:
-+	case BPF_BTF_GET_NEXT_ID:
-+	case BPF_LINK_GET_NEXT_ID:
-+		break;
-+	default:
-+		return libbpf_err(-EINVAL);
-+	}
-+
-+	if (!OPTS_VALID(opts, bpf_get_fd_by_id_opts))
-+		return libbpf_err(-EINVAL);
-+
- 	memset(&attr, 0, attr_sz);
- 	attr.start_id = start_id;
-+	attr.fd_by_id_token_fd = OPTS_GET(opts, token_fd, 0);
-+	attr.open_flags = OPTS_GET(opts, open_flags, 0);
+ 	while (true) {
+-		err = bpf_btf_get_next_id(id, &id);
++		err = bpf_get_next_id_opts(id, &id, BPF_BTF_GET_NEXT_ID, &opts);
+ 		if (err && errno == ENOENT)
+ 			return 0;
+ 		if (err && errno == EPERM) {
+ 			pr_debug("skipping module BTFs loading, missing privileges\n");
+ 			return 0;
+ 		}
++		if (err && errno == EINVAL && obj->token_fd) {
++			pr_debug("skipping module BTFs loading, kernel rejects the token\n");
++			return 0;
++		}
+ 		if (err) {
+ 			err = -errno;
+ 			pr_warn("failed to iterate BTF objects: %s\n", errstr(err));
+ 			return err;
+ 		}
  
- 	err = sys_bpf(cmd, &attr, attr_sz);
- 	if (!err)
-@@ -1212,22 +1228,22 @@ static int bpf_obj_get_next_id(__u32 start_id, __u32 *next_id, int cmd)
- 
- int bpf_prog_get_next_id(__u32 start_id, __u32 *next_id)
- {
--	return bpf_obj_get_next_id(start_id, next_id, BPF_PROG_GET_NEXT_ID);
-+	return bpf_get_next_id_opts(start_id, next_id, BPF_PROG_GET_NEXT_ID, NULL);
- }
- 
- int bpf_map_get_next_id(__u32 start_id, __u32 *next_id)
- {
--	return bpf_obj_get_next_id(start_id, next_id, BPF_MAP_GET_NEXT_ID);
-+	return bpf_get_next_id_opts(start_id, next_id, BPF_MAP_GET_NEXT_ID, NULL);
- }
- 
- int bpf_btf_get_next_id(__u32 start_id, __u32 *next_id)
- {
--	return bpf_obj_get_next_id(start_id, next_id, BPF_BTF_GET_NEXT_ID);
-+	return bpf_get_next_id_opts(start_id, next_id, BPF_BTF_GET_NEXT_ID, NULL);
- }
- 
- int bpf_link_get_next_id(__u32 start_id, __u32 *next_id)
- {
--	return bpf_obj_get_next_id(start_id, next_id, BPF_LINK_GET_NEXT_ID);
-+	return bpf_get_next_id_opts(start_id, next_id, BPF_LINK_GET_NEXT_ID, NULL);
- }
- 
- int bpf_prog_get_fd_by_id_opts(__u32 id,
-diff --git a/tools/lib/bpf/bpf.h b/tools/lib/bpf/bpf.h
-index afad5f491b05..dcda58ea9cb2 100644
---- a/tools/lib/bpf/bpf.h
-+++ b/tools/lib/bpf/bpf.h
-@@ -561,6 +561,9 @@ LIBBPF_API int bpf_link_get_fd_by_id_opts(__u32 id,
- 				const struct bpf_get_fd_by_id_opts *opts);
- LIBBPF_API int bpf_obj_get_info_by_fd(int bpf_fd, void *info, __u32 *info_len);
- 
-+LIBBPF_API int bpf_get_next_id_opts(__u32 start_id, __u32 *next_id, enum bpf_cmd cmd,
-+				    const struct bpf_get_fd_by_id_opts *opts);
-+
- /**
-  * @brief **bpf_prog_get_info_by_fd()** obtains information about the BPF
-  * program corresponding to *prog_fd*.
-diff --git a/tools/lib/bpf/libbpf.map b/tools/lib/bpf/libbpf.map
-index a45666f546fa..2f257707db6c 100644
---- a/tools/lib/bpf/libbpf.map
-+++ b/tools/lib/bpf/libbpf.map
-@@ -476,6 +476,7 @@ LIBBPF_1.8.0 {
- 
- LIBBPF_1.9.0 {
- 	global:
-+		bpf_get_next_id_opts;
- 		bpf_program__load;
- 		bpf_program__load_strategy;
- 		bpf_program__set_load_strategy;
+-		fd = bpf_btf_get_fd_by_id(id);
++		fd = bpf_btf_get_fd_by_id_opts(id, &opts);
+ 		if (fd < 0) {
+ 			if (errno == ENOENT)
+ 				continue; /* expected race: BTF was unloaded */
++			if (errno == EPERM) {
++				pr_debug("skipping module BTFs loading, missing privileges\n");
++				return 0;
++			}
+ 			err = -errno;
+ 			pr_warn("failed to get BTF object #%u FD: %s\n", id, errstr(err));
+ 			return err;
 
 -- 
 2.56.1
