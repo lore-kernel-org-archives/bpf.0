@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734700;
-	b=O7x3gn990z/vTNucfjO02WdTvkGL6XrqHPzKD/sQDODHBsAANjy/UUGdN3u21z0c/b12
-	 SD3Y6xtbtmweCMztli5GMpRG3POA5no2/HTTqxSFRofL1otWu2Nt/s+oi6zVqSR9Mb+0u
-	 uF0AVu2PntSbqtE6AoZtBiggWQpD6V0DYQN4rlewiBjFqrgXbcEJ3yCjw9bPCzKPzaAV+
-	 tq0HkFIKnFqN07KDh7AFKBF8dJ552Is2+txP3S1I5Inxmriecd/6P3cIAj3U1pdFwxRDk
-	 FRIdWnL4X/jHXBd6RTmUtHPrT2xUhq6007LN2SBnpUQ3LTq3O1sdyPjb0Gz9MU5prIA==
+	t=1796734701;
+	b=XQ7dHxC4ZGQvvgnWV2NomOpjgrwTa8bBp1egk8yLC1UzctjWx8c/4v4IHPWpvU7XAr6g
+	 uf+ktkU7nDHRhYzp//uJMWyQqOp/hx6xNYn9u8osrf0t2KtGqf9hs4su6otwXJPhX8m57
+	 wMrj5J+pAe37ZYoApZs00Xh0jez1AuJwcmER5iBjoWz7ZFKRSjZk9yenKKgacxkkfID2j
+	 wI13D5Fi+vBpRvRuT7qG6f5SeVsFR39L9ITGndTufUIN7j9J4w28BHjugYKFtCvgyt7Lf
+	 2wFvwA9jBcCxyJ1SvpJRQcBO/7QE0aF/Y2Re3ncQnW+gOWlHBZquiRxCImoGBsxNrYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734701;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=eUZMELyNdiuoTbk3EGB3nKdm2xjlXNdcnM2UGqAxHOE=;
-	b=DQ+8QMIFZLlVQbIZ+G3WaNeocWLb1I7JxrCskzfvAMKJs3/jtMeaass06fLcv8qsIRtU
-	 UjGSuIzkDAzk9fvWUQfaL7Eju/VxpwcK5B6d93wm+ddFwxt1t9UrCBtCZukv2Y7HTwgzX
-	 Z02AmXZnn9kCXqFkzPKfkVGv5IlKDz/jsh5Ktm77GXeQnXNy+USG2BacQhvAKV3P76n/l
-	 ykfdKSSZ0nyqFEcpoOzqslPJmXOC87Db4jgtxFdB2VgUZiOAp3Jib8hUDpd+OkMauGxLf
-	 tiiMrE8fYQtO+BpPZVziSe0G4ni5iTGt9nI+VmZZowg7J/00vdgAX+jvd1pfM4XRaKg==
+	bh=JTyWn+0XPz7tUTJmS5TrPTWEVWBEPWA1Ei/HEU9MaBI=;
+	b=AXkKJdcWlL7CETmGLOOvC8i/Uh5i7u4hkA55hVrw+b3Yee3vpqSXACO3AgJj8KKXnopO
+	 8N5xS9H7ESdBbyF64ReuuwThTzhr2wqQfIVFHWv9MztXhrKj5wCOJmtgTmnTSRmoQVr65
+	 oOtlKz4dLal5gdqkm+TBZ/faG3l2znUuflAu2URLRZW2QG+ter600EUoz3I7h/uEi6pYA
+	 EHHJOBebOeVXCDdxTuIvdazm4lP7Fslb2VOPMQdoaxbgLooxawdKk2lgNI4AuiwO0GNq9
+	 FGUPBwstogBpdNWkMVRdJPqzPkIm28vyxySiK2sxwF0nRUbE8NnoPZTXlTE0zwv4Q0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlU05F3u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEheTY6v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82903606A333
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 12:58:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4586C606A33C
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 12:58:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlU05F3u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D2401F00A07;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEheTY6v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D31051F00936;
 	Tue,  8 Dec 2026 12:58:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796734700;
-	bh=eUZMELyNdiuoTbk3EGB3nKdm2xjlXNdcnM2UGqAxHOE=;
+	bh=JTyWn+0XPz7tUTJmS5TrPTWEVWBEPWA1Ei/HEU9MaBI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HlU05F3uFDDr8wc+7vLjXb+/SGk1bflWqofVqO+SLZjRqk9M5Ii9DGzlkDaVEvInm
-	 WUbL2kz6Kf6gZ10o0HJqOmUOkd391vxqkO9LHHeSPYLW+Cw3J1lYLdcFx7lDLWWgiR
-	 RuxDJ029BjPc4T79Pf2iLe44Ez8bi+hSczZVVoSRg0hfWGjatlu1y0rRBkql9u3hxu
-	 DO4+ETfGlWDcTk+hD12wxek0RRGXcgrglOxqdCwohJA1EratRk7Vq5mEJzeccg7394
-	 FBFmiFkna5EqIDJZGkYCjvgP9PN+pBeKPLwzEeQgOtlbFH+1XTFzgAwKq4agiC19tV
-	 GgRRhrmoudmIQ==
-Message-ID: <sashiko-outbox-256546@kernel.org>
+	b=AEheTY6vAWLQ8jaSRR22T/6rSwr6rrAn4CA17YKAk1zCqeLND97+5Srcdh4HhZHi1
+	 CHdcq8ZHDSinWO67+b1C2CGEM73FCOZ6D2JwyBAdHc44D5H0NSeXe8a1Xi/wWJmR6d
+	 aeobUexENzjmc9b5BruiXXWY3ErswDYQ4Mplk0iPNSphrRVureAdRnucOiMBXipC+i
+	 xuhLKvvOjxE3z9Olf/TGsXmtXd9Kiz4+qXIF3Xw1Z+3tA6nSLUE7F16HWirSCPuKWe
+	 zsxNKYtJnaAdoRBvpqjsV8dqiXvBrpFpTqna3bPxWyk+d2g2kz/Sx8I+DHlT0eNX5i
+	 pE1LIuxys4zGg==
+Message-ID: <sashiko-outbox-256547@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v2 02/10] selftests/bpf: Basic tests for
- metadata passing with gated skb tracepoints
+Subject: Re: [PATCH net-next v2 03/10] selftests/bpf: Test passing metadata
+ across veth and GRE
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jakub Sitnicki" <jakub@cloudflare.com>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261207-bpf-meta-gated-tracepoints-v2-2-2a3082d3420e@cloudflare.com>
+In-Reply-To: <20261207-bpf-meta-gated-tracepoints-v2-3-2a3082d3420e@cloudflare.com>
 References: <20261207-bpf-meta-gated-tracepoints-v2-0-2a3082d3420e@cloudflare.com>
- <20261207-bpf-meta-gated-tracepoints-v2-2-2a3082d3420e@cloudflare.com>
+ <20261207-bpf-meta-gated-tracepoints-v2-3-2a3082d3420e@cloudflare.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,153 +61,99 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 12:58:19 +0000
+Date: Tue, 08 Dec 2026 12:58:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] selftests/bpf: 32-bit stack overflow from void *key on 8-byte
-  meta_map
-- [Low] selftests/bpf: write_meta() leaks meta_map entry when
-  bpf_trace_skb() fails
-- [Low] selftests/bpf: unused write_done/bpf_misc.h and inaccurate
-  commit message
-- [Low] selftests/bpf: missing NULL check for xdp_prog in
-  __test_tuntap()
+- [Low] bpf: 32-bit stack overflow in is_map_empty() and
+  reset_skb_trace_test_state()
+- [Low] bpf: stale skb_ext comments in test_skb_trace__veth() and
+  test_skb_trace__gre()
+- [Low] selftests/bpf: duplicated verify logic and redundant test_pass
+  reset
 --
 
-commit 636c7431c571f2cf924bc4b7dff43a6261b2cdd6
+commit 948fdf4db78e1f6b38654af45eaa92586b2e52f4
 Author: Jakub Sitnicki <jakub@cloudflare.com>
 
-selftests/bpf: Basic tests for metadata passing with gated skb tracepoints
+selftests/bpf: Test passing metadata across veth and GRE
 
-This commit adds a write_read selftest subtest that stashes per-packet
-metadata in a hash map keyed by the skb address, marks packets with
-bpf_trace_skb(), and reclaims entries from tp_btf/skb_release.
+This commit adds the survives_veth and survives_gre subtests to
+test_skb_trace_basic() to verify passing skb-keyed metadata across veth
+netns forwarding and GRE tunnel encap/decap with gated skb tracepoint
+reclamation.
 
 > diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.=
 c b/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
-> index 448807676176c..6adbe31cdf707 100644
+> index 6adbe31cdf707..c32b6e89d6360 100644
 > --- a/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
 > +++ b/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
 
 [ ... ]
 
-> @@ -693,3 +704,61 @@ void test_xdp_context_lwt_encap(void)
-> =20
->  	test_xdp_meta__destroy(skel);
+> @@ -749,6 +753,192 @@ static void test_skb_trace__tuntap(struct test_xdp_=
+meta *skel)
+>  	bpf_link__destroy(link);
 >  }
-> +
-> +static bool is_map_empty(struct bpf_map *map)
-> +{
-> +	void *key;
-> +
-> +	return bpf_map_get_next_key(bpf_map__fd(map), NULL, &key) &&
-> +	       errno =3D=3D ENOENT;
-> +}
-> +
-> +static void reset_skb_trace_test_state(struct test_xdp_meta *skel)
-> +{
-> +	int fd =3D bpf_map__fd(skel->maps.meta_map);
-> +	void *key;
-> +
-> +	while (!bpf_map_get_next_key(fd, NULL, &key))
-> +		bpf_map_delete_elem(fd, &key);
+> =20
+> +/* Test if skb_ext survives veth cross-netns forward */
+> +static void test_skb_trace__veth(struct test_xdp_meta *skel)
 
-[Severity: Medium]
-Can passing &key as a void * overflow the stack on 32-bit userspace?
+[Severity: Low]
+Are the skb_ext references in this comment and the three comments in
+test_skb_trace__gre() stale?
 
-meta_map uses __type(key, struct __sk_buff *), and libbpf sets the BTF
-pointer size to 8 bytes, so map->key_size is always 8.  On 32-bit
-userspace where sizeof(void *) is 4, bpf_map_get_next_key() overflows
-key by 4 bytes, and bpf_map_delete_elem() reads 4 bytes past it.
-
-On 32-bit kernels, map_check_btf() also rejects the map with -EINVAL
-because btf_type_id_size() resolves BTF_KIND_PTR to sizeof(void *)
-instead of 8.  Using __u64 for both the meta_map key type and key here
-avoids both mismatches.
+tc_meta_write, tc_meta_read, and skb_free stash metadata in meta_map
+keyed by the sk_buff address and use bpf_trace_skb() rather than
+skb_ext.  skb_scrub_packet() actually calls skb_ext_scrub(skb) on
+cross-netns and tunnel paths, so the comments describe the opposite of
+what the test exercises.
 
 [ ... ]
 
-> +static void test_skb_trace__tuntap(struct test_xdp_meta *skel)
-> +{
-> +	struct bpf_link *link;
-> +	int i;
-> +
 > +	reset_skb_trace_test_state(skel);
-> +
-> +	link =3D bpf_program__attach(skel->progs.skb_free);
-> +	if (!ASSERT_OK_PTR(link, "prog_attach"))
-> +		return;
-> +
-> +	__test_tuntap(SKB_TRACE_NETNS, NULL /* xdp */, skel->progs.tc_meta_writ=
-e,
-> +		      skel->progs.tc_meta_read, &skel->bss->test_pass);
 
 [Severity: Low]
-Does __test_tuntap() handle a NULL xdp_prog?
+Can reset_skb_trace_test_state() and is_map_empty() overflow the stack
+on 32-bit userspace builds?
 
-Unlike tc_prio_2_prog, __test_tuntap() calls bpf_program__fd(xdp_prog)
-unconditionally and passes the result to bpf_xdp_attach().  With NULL,
-bpf_program__fd() returns -EINVAL (-22), which only succeeds because
-dev_change_xdp_fd() treats any negative fd as a detach no-op.
+Both helpers (called from test_skb_trace__veth() and
+test_skb_trace__gre()) declare a local void *key and pass &key to
+bpf_map_get_next_key(), and reset_skb_trace_test_state() also passes
+&key to bpf_map_delete_elem().
 
-Guarding bpf_xdp_attach() with if (xdp_prog) avoids passing an error
-code as a program fd.
+Because meta_map uses __type(key, struct __sk_buff *) for the 64-bit
+BPF ISA, map->key_size is 8 bytes on every architecture.  On 32-bit
+builds, a non-empty meta_map causes bpf_map_get_next_key() to overflow
+key by 4 bytes and bpf_map_delete_elem() to read 4 bytes past it.
 
-> diff --git a/tools/testing/selftests/bpf/progs/test_xdp_meta.c b/tools/te=
-sting/selftests/bpf/progs/test_xdp_meta.c
-> index 08b03be0b891c..2c841c7bd9790 100644
-> --- a/tools/testing/selftests/bpf/progs/test_xdp_meta.c
-> +++ b/tools/testing/selftests/bpf/progs/test_xdp_meta.c
+Declaring key as __u64 matches the map key size on all architectures.
 
 [ ... ]
 
-> @@ -689,4 +691,60 @@ int helper_skb_change_proto(struct __sk_buff *ctx)
->  	return TC_ACT_SHOT;
->  }
-> =20
-> +struct {
-> +	__uint(type, BPF_MAP_TYPE_RHASH);
-> +	__uint(map_flags, BPF_F_NO_PREALLOC);
-> +	__uint(max_entries, 128);
-> +	__type(key, struct __sk_buff *);
-> +	__type(value, __u8[META_SIZE]);
-> +} meta_map SEC(".maps");
+> +	skel->bss->test_pass =3D false;
 > +
-> +bool write_done;
-> +int tracked_count;
+> +	ret =3D send_test_packet(tx_ifindex);
+> +	if (!ASSERT_OK(ret, "send_test_packet"))
+> +		goto close;
+> +
+> +	/* Poll every 10 msec up to 1 sec */
+> +	for (i =3D 0; i < 100 && !skel->bss->test_pass; i++)
+> +		usleep(10000);
+> +	ASSERT_TRUE(skel->bss->test_pass, "test_pass");
+> +
+> +	/* Wait for all tracked skbs to be freed */
+> +	for (i =3D 0; i < 100 && skel->bss->tracked_count > 0; i++)
+> +		usleep(10000);
+> +	ASSERT_EQ(skel->bss->tracked_count, 0, "tracked_count");
+> +	ASSERT_TRUE(is_map_empty(skel->maps.meta_map), "stash drained");
 
 [Severity: Low]
-Is write_done needed?  It is set in write_meta() and cleared in
-reset_skb_trace_test_state(), but nothing ever reads or asserts it.
-
-Also, #include "bpf_misc.h" added at the top of this file is unused.
-In the commit message, write_read is described as reading metadata back
-"after a device round trip", whereas tc_meta_write and tc_meta_read run
-back-to-back at priorities 1 and 2 on the same tap0 ingress hook.
-
-> +
-> +static void write_meta(struct __sk_buff *ctx, void *map)
-> +{
-> +	if (bpf_map_update_elem(map, &ctx, &meta_want, BPF_NOEXIST))
-> +		return;
-> +	if (bpf_trace_skb(ctx, 0))
-> +		return;
-> +	__sync_fetch_and_add(&tracked_count, 1);
-> +	write_done =3D true;
-> +}
-
-[Severity: Low]
-Does write_meta() leak the meta_map entry if bpf_trace_skb() fails?
-
-bpf_trace_skb() can return -EBUSY on a shared skb without setting
-skb->traced.  Returning early leaves the inserted entry in meta_map
-without incrementing tracked_count, so skb_free() either never reclaims
-it or later decrements tracked_count below zero if the address is reused.
-
-Calling bpf_trace_skb() before bpf_map_update_elem(), or deleting the
-entry on failure, avoids the leak and underflow.
+This isn't a bug, but skel->bss->test_pass is already cleared by
+reset_skb_trace_test_state(), and this entire send/poll/drain block is
+duplicated verbatim in test_skb_trace__gre().  Extracting it into a
+shared helper would avoid repeating the boilerplate.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-bpf-meta-g=
-ated-tracepoints-v2-0-2a3082d3420e@cloudflare.com?part=3D2
+ated-tracepoints-v2-0-2a3082d3420e@cloudflare.com?part=3D3
