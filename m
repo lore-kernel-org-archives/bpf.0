@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796767783;
-	b=o8CcgfX6P6YvcQ3+GmG6BfikMRKLqIi3YqaZGuM5NqmNtLBrMwMZH84qwVY2vrQDWv0/
-	 XthhQWc3NRx904pOFQ5BRsndmFc8ZbWclP0Dalu5bV1tR9u2KvxwWRWYZyor493/cHuzs
-	 6FQEAc/oeGOKO4j7YtKXFE3/DfVGImHCB5sl5vsFzqjuGnn2TKMneOqIatUMz2xKcNyYh
-	 4A88Nci3Rkk0Z8ezywqG30Bb6qLuZRryv7JhYaE6MxCfOp6loXQnFuop2ky7shXd2oURe
-	 Op8gNSBOP7QR/YuB8a4jM5ERYjRkwnyfM+aB9lhYaiY4zGu8P3MyblQkg4Qde0werrw==
+	t=1796767852;
+	b=L+jDf8ptmCKEHSSSZfAgOTaJNE3g7rgamBvfil5UO87J33wa04dWWu1lvGm9hXPWuQk0
+	 6YQKUOJTf+OAxwgGmemnCsJ2NZxxvXxBn8r+f2vC+5P+BWqfRodNuvWtfYtyS17uC86O7
+	 NrvXFkAbTyCu2sDiqrwRPNSXz4950U1LawmFVlCSCog+qsq/YrVlvMBw5ZhU8Z59UtPTB
+	 pRsp08b5fKULAkRodS+WtUTcwSEkl/8G/bMS3SaG6O98j2+i578fikp43JRbwN2S5Pwfq
+	 f/zDpiDBYBR0R0oUN0IL4SfJ1AwxEXNuIOkuh/Xo25j6xGZ+tiB0vHMP+n+jXg1+dPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796767783;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796767852;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=S/W1mF2K1X5ola46XimB0bk9e9t3ypPK0r9ZPOkMQmg=;
-	b=0uqWFyuUXTXBEE6DPTcORWcjcUlgglgacx3ko3Ws0qhYHDeXkYn8klHl3ttLol2ivHDS
-	 u9ikBeT/LrKuFMXBxY/Uzf3Q5ajDRdrDH5REV47ocppC519kWqhQzXfVM9tAw1HDTHZgb
-	 5WtY+j6hPlQLZ3gag2R+0oDUuZb0JTwKFp6l/1V8txWJpWTka/+Qn3pQLmRDGLHOIP+1W
-	 71IQ5zdq8fqb/EGyoDexa4cuxnmnTrSpKBu31QMGdLOW/IzBlhDocsidN6QRvIMVa96Ck
-	 utSdCone18qSRrsGCZ2oF7Ty+zDqsmXk67pdqEMxVmyMcpgF8uQzkfHes78yvzFDVzQ==
+	bh=+6lZ4P+SppzCpKx7GVg7JyediY4+DGNyOEhL/JEiks4=;
+	b=j+Z9GzB7NOCcTLoIAtcVKDLT/rCddL+CUQhCKbOT7FhnnBpZGsoTf5r1EeAS7DV2zykL
+	 jNknsLUTWXNFc2zTaCbQL61TeKsukGcPWulTFOKcHaa5Kyu836bmZXxkzYtS3iYjf17Fs
+	 CUxcpATEOUB34DYP8ZP1yUduhvuL7j0S2b+kOLH/T98bzSVfL/ATteBB74gcL6Ro70rIF
+	 BrQCXjeEItl/QW2xHwkFlDrr4zSeAY4vZ/qlWdJwgk0srCwZccgQRKymHTzyjztgvLlWx
+	 eGzoiATBkdkabGf/SzK86VTh5uzKoh+Z8lQRZj/Rza1pq1JcfHczqbK4b1HQ9yMb3ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HA3Yz27o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B5G/HAwf";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9F95606A31D
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 22:09:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDE3606A31D;
+	Tue,  8 Dec 2026 22:10:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HA3Yz27o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 623471F0092B;
-	Tue,  8 Dec 2026 22:09:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5G/HAwf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18FFA1F00A12;
+	Tue,  8 Dec 2026 22:10:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796767783;
-	bh=S/W1mF2K1X5ola46XimB0bk9e9t3ypPK0r9ZPOkMQmg=;
+	s=k20260515; t=1796767852;
+	bh=+6lZ4P+SppzCpKx7GVg7JyediY4+DGNyOEhL/JEiks4=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=HA3Yz27o+n8v716e9LJrtmIrI+iG2kyALW1TNvWmB1Wdanlf2tyyAR/yCd3ciFt+R
-	 /nnH7RW3nYWYy5QLDcj2BD4amQasBidXQLDU4OKXbrNWD2jodXfeX6qZQZZhYswlEZ
-	 i8UTupK2WEtFG6WohVG3vIoHX8ATQk+2Pls8ECUe9vCkOGhj432nC6Suf/A4Re/d84
-	 hi1jFeIvmcIAL0ZQFAAaLxSR1/TTS9Hh08XHVVMXBhujKZ5NHTshQ8E2/M4Kl4yPTd
-	 Lijg7921syykcT9xyI8kq4ulGdgPqn1ieoQ/ssDwv72bszy/LPAfrPuZ6BoEjK9qFP
-	 TfHvFQdJc+jXw==
-Content-Type: multipart/mixed; boundary="===============2757647211634817695=="
+	b=B5G/HAwfP15fpmruxrjYc2iNZ14TDY58kmGAbz0llHivt3DfLdoqQ4BSaJNQV4WaN
+	 awCljjeOdCvqDw27aEuKIJITXR+ygYMhY9fpBIG3HRAxj69HrmUpwFnLNpHPFetpNa
+	 iokWXvRcA5kinIfsTwOlISzfaV2amPsRa/h9ROQBlRl9bnkvkfHnRr95pCUiC9GfyG
+	 cGbbd0FryaFlEd/ifzcaz/Az1yECZyNV5dOAK27w5fXccepyLDGc0biZ1qYmkRK5xh
+	 MBlgUUa5BucVleZqNm/IPES+PVtyuxStB3vu4F3fkDllYJGKK1B9uYmZFO0+G98TBB
+	 uupJW4Mq2Pblw==
+Content-Type: multipart/mixed; boundary="===============5591920491707235219=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,73 +49,87 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <11e7e61335d5a6be3cf56c264c0894367a283b6bd20295d6590ee0dbaa30a0b2@mail.kernel.org>
-In-Reply-To: <20261208212621.1900721-5-andrey.grodzovsky@crowdstrike.com>
-References: <20261208212621.1900721-5-andrey.grodzovsky@crowdstrike.com>
-Subject: Re: [PATCH bpf-next 4/5] libbpf: BPF maps manual creation
+Message-Id: <421dd61287aae10c0d538f0fea47eb9e099a2a5542b7670e0cdd47a4ab5dbdce@mail.kernel.org>
+In-Reply-To: <20261208213000.2441599-4-deparker@redhat.com>
+References: <20261208213000.2441599-4-deparker@redhat.com>
+Subject: Re: [RFC PATCH bpf-next 3/5] bpf: Add kfunc to read current user SIMD registers
 From: bot+bpf-ci@kernel.org
-To: andrey.grodzovsky@crowdstrike.com,bpf@vger.kernel.org
-Cc: andrii@kernel.org,ast@kernel.org,slava.imameev@crowdstrike.com,martin.kelly@crowdstrike.com,linux-open-source@crowdstrike.com,jp.kobryn@crowdstrike.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  8 Dec 2026 22:09:43 +0000 (UTC)
+To: deparker@redhat.com,bpf@vger.kernel.org
+Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,tglx@kernel.org,mingo@redhat.com,bp@alien8.de,dave.hansen@linux.intel.com,x86@kernel.org,mhiramat@kernel.org,oleg@redhat.com,peterz@infradead.org,rostedt@goodmis.org,linux-trace-kernel@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Tue,  8 Dec 2026 22:10:52 +0000 (UTC)
 
---===============2757647211634817695==
+--===============5591920491707235219==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> libbpf: BPF maps manual creation
+> bpf: Add kfunc to read current user SIMD registers
 
-TL;DR: Doc nit in libbpf.h: the MANUAL map strategy docs omit that
-bpf_program__clone() and bpf_object__pin_maps()/pin() also create MANUAL maps,
-so the list looks complete but isn't.
+TL;DR: Nits only: the commit message doesn't say why the
+in_task()/irqs_disabled() and KF_PERFMON checks are still needed beside the
+frame check, and the is_user_task() test in bpf_get_user_simd_reg() may be
+redundant.
 
-> diff --git a/tools/lib/bpf/libbpf.h b/tools/lib/bpf/libbpf.h
-> --- a/tools/lib/bpf/libbpf.h
-> +++ b/tools/lib/bpf/libbpf.h
+>     bpf: Add kfunc to read current user SIMD registers
+>
+>     A floating-point parameter passed in a register may never reach the
+>     stack. Add bpf_get_user_simd_reg() so a uprobe can read it. Use dst__sz
+>     to bound the write and select the register width.
+>     Legacy perf-event uprobes and kprobes both load as KPROBE programs.
+>     Record the BPF frame while dispatching a uprobe program. Check that the
+>     current frame matches before reading the register. A kernel probe on the
+>     same task can have uprobe task state, but it runs in a different frame.
+>     The same check covers multi and session uprobes without casting between
+>     run-context layouts. Keep the task and interrupt checks and KF_PERFMON.
+>     Keep register numbering and FPU handling in architecture code, as
+>     requested in the earlier discussions below. Document the x86 widths
+>     and the weak kfunc declaration for use on older kernels.
+>     Link: https://lore.kernel.org/bpf/20220512074321.2090073-1-davemarchevsky@fb.com/
+>     Link: https://lore.kernel.org/bpf/CAO658oXvAN12PFQhAQR2UXs78K-1vF3tAefd6-ToEzzQucNM=Q@mail.gmail.com/
+>     Signed-off-by: Derek Parker <deparker@redhat.com>
+
+This isn't a bug, but the sentence "Keep the task and interrupt checks and
+KF_PERFMON." reads as a note relative to an earlier revision.  Someone
+reading git log will not know what the checks are kept relative to, or why
+they are still needed next to the frame check.
+
+Could the changelog say why in_task()/irqs_disabled() and KF_PERFMON are
+still needed alongside the frame check?  For example, irqs_disabled()
+rejects a call made inside a bpf_local_irq_save() region.
+
+> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
 
 [ ... ]
 
-> @@ -1183,13 +1186,21 @@ bpf_object__prev_map(const struct bpf_object *obj, const struct bpf_map *map);
->   *   rejects any program accessing a disabled map.
->   * - BPF_MAP_CREATE_STRATEGY_AUTO: the map is created when the bpf_object is
->   *   prepared.
-> + * - BPF_MAP_CREATE_STRATEGY_MANUAL: the map is created when a program that
-> + *   references it is loaded manually, with **bpf_program__load()**, or on
-> + *   demand with **bpf_map__create()**. If an AUTO program references it, or it
-> + *   is a static slot target of an AUTO map-in-map, libbpf promotes it to AUTO
-> + *   and creates it when the bpf_object is prepared.
+> +__bpf_kfunc int bpf_get_user_simd_reg(void *dst__uninit, u32 dst__sz, u32 regno)
+> +{
+> +	if (!in_task() || irqs_disabled() || !bpf_running_uprobe())
+> +		return -EAGAIN;
+> +
+> +	/* Only user tasks have user SIMD state; the architecture checks too. */
+> +	if (!is_user_task(current))
+> +		return -EAGAIN;
+> +
+> +	return arch_read_user_simd_reg(regno, dst__uninit, dst__sz);
+> +}
 
-This isn't a bug, but the MANUAL bullet lists only bpf_program__load() and
-bpf_map__create(), while the code creates MANUAL maps in two more places.
+This isn't a bug, but can is_user_task(current) be false here once
+bpf_running_uprobe() has returned true?
 
-bpf_program__clone() calls bpf_program_create_maps(prog) before
-bpf_prog_load(), and the commit message itself names this case:
+A uprobe program only runs on behalf of a task that hit a user breakpoint
+or return probe, so a kthread or PF_USER_WORKER should not get this far.
+The x86 arch_read_user_simd_reg() also repeats the check:
 
-  "It creates the map when a program that references it is loaded with
-  bpf_program__load() or bpf_program__clone(), or when the caller asks
-  with bpf_map__create()"
+	if (current->flags & (PF_KTHREAD | PF_USER_WORKER))
+		return -EAGAIN;
 
-bpf_object__pin_maps() also creates every non-DISABLED map it pins that
-is not created yet:
-
-    /* The caller asks for the map to be pinned, so it has to exist. */
-    if (!bpf_map__created(map)) {
-        err = bpf_map__create(map);
-
-With a non-NULL path, or through bpf_object__pin(), this creates every
-MANUAL map in the object, which spends the kernel memory MANUAL is meant to
-save.
-
-The docs for bpf_program__clone() and bpf_object__pin_maps() each mention
-their own side effect, but this bullet reads as a complete list.
-
-Could the MANUAL bullet also name bpf_program__clone() and
-bpf_object__pin_maps() (and bpf_object__pin())?
+If it cannot be false, could this test and its comment go, leaving the
+frame check and the architecture check?
 
 
 ---
 AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48169146868
---===============2757647211634817695==--
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48169198490
+--===============5591920491707235219==--
