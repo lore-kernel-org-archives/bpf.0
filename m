@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739080;
-	b=klXzLBj9G+ddhb0FcTCNtYDIPYrf/2C1P+QFXD3kkuvITGKjpcwQ0XP8cRStsFRl5+34
-	 td82T6FBhyMccnoCoMzmJI2YHhJigj5uz0Q9TnLghxRNnMQJkMXkoplofpVMgQNyM8DPX
-	 fRucloG/jYQ42ZjzRL0Y1N8BqQJJNeUPFTRa/I+m6B48WLno2+m2PoTosQo4XR6SVmcFR
-	 6TlYVMTWVu0+rxFjUZqjlkIQmN9OG3QbyNRqVoGSWoswlA8aCfWcHMZHvqQ8RACDKDSZi
-	 SEOTxKb+bu7WLSv90FcV7MJLoWQh+5lX3tTSs1l0VI+9U9ATtctPhjfIqVeCMLvNIdg==
+	t=1796739350;
+	b=BUixhIOF9rUhxtdOqd8ihcPn14WviBh0iyldFpzMLn2AFtQgxGtAfgWdP7EA5y/kMeFS
+	 wHbVvlH0nDNZldpHxs8C5/bcdyEQPEMW+vUftgoTsINR4czNtCQDECGhgWofuDQaIpf/N
+	 DwU3zvvepjN70WPkZv+bgohby0Mld4tJ7YkDmp+5JskNvtOdLs7tiKQ4I4TrdQnsOJ+DE
+	 I0qyExqy1QLNoUfsQVvhgwhaQWabogQdphYQFs9mnX57Cf6ADZchWatvumVr/cvazrv0k
+	 u+UNnE52Vlp4TtFEsj+VM8BGNcMdBO7ASyo6UsqqkLO7Ei7/ziQT7DE+jk41uCFHXrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739350;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Cb/qI9hQYJWttyKld7mtkUWr6xl32WpzjrscCr1uyWQ=;
-	b=NmDS48j1wtT8vP3XsT13+i2blMSVLaXjyaWPwIMytJukA0SsJo8I7msc9eFg7hrHAQR9
-	 NLX+4e2h3ofz+bBApCq8/yE7sV2Nfj9HCQnYDh7TIgHgCWwYQejsdkyrKJ4g/huu/AZyL
-	 uHMD+a3LgE84E3TGFRc6gwOMdgCc1fyvBW/Tocj5QTreTkQMWOmx6oPjDY0LDmpU64a2d
-	 DnCL7hk/RIMh53J1k4b1U+735S6qNyIsELUfqgQzSxHl3G9Qq3JlbjK26omQayxzxzbef
-	 AuC7GyR1G2ctvODGNsZfeV7GcTiidNRqkQkLPiVeonv5iME6TsCSVEL6oP9fQzCJP6A==
+	bh=EZroK6zct/XwO9TCBfWFi3xFug07EW4lMdETefixOpY=;
+	b=VjBZI7Y9xqGlNaUDuxccZjsZSOBGgXbzQi60N6K6dlYsaia3i2jjpmHkNrjseVpj5PvX
+	 Foc9HafcOgOCCYChLhY3ZF2ix+KQWz8ONHKCjnMjGgCA9/uXkKg0G/gIgqkokjKiX1zHW
+	 SJK0n/QnB/2CLVQ4iep2Egdtr3jw0fQXE0PVL2FZiIE/3Ipw2PQRm+MMVH6ZVruV1w5lg
+	 vbqtJwqAW827VkJ1gRSGskgz+7uE2dhaqCm6ebY7++WUIiriJGY19AtWBZPqmsLrae5vN
+	 Jj+3fPVcXEHKFzO/Fsylj70yRkn89IgX1bHoRn+MmVgs3FANqjQyyNHKkpXrwtR+8kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3j9IMWG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYgIpadM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49F12606A6AA
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 14:11:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18140606A68F
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 14:15:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3j9IMWG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C981D1F00A04;
-	Tue,  8 Dec 2026 14:11:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYgIpadM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D74061F0092B;
+	Tue,  8 Dec 2026 14:15:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796739079;
-	bh=Cb/qI9hQYJWttyKld7mtkUWr6xl32WpzjrscCr1uyWQ=;
+	s=k20260515; t=1796739350;
+	bh=EZroK6zct/XwO9TCBfWFi3xFug07EW4lMdETefixOpY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M3j9IMWGSsINS1m3o9xk+F8LSw5pX4BkbCgt+I3V4p4BTlzbxLr8Xz4cgzp0RusDL
-	 bAt08NKTjHiqvf6YVDK3gN729RDlWZm8oLKgpAVOL5ZL/j30R1s9z46s3bk4gchwwX
-	 7xSiOXVcCk06RiyKL2O+G/sxPMvLqc6b9zpviNuSbFX+Qz0b6vFWiFSBIacrCSYHn8
-	 tQmKtqozrWj0tI4dIgsoqYbNLW3K5Hf0QO0jyDG02xBIaa7IcmKnzexZu8dIQCPmGk
-	 /phtZXx9TVbjKtgyvWmPNvMR3JpWApQqcE+grRnTkRD3/OwElntBp9MY7qlium3M5/
-	 gLG3Uo+9uii4Q==
-Message-ID: <sashiko-outbox-256712@kernel.org>
+	b=JYgIpadMlOJtOHBgjAhQjrId25wfKgDx0wDNlLJKW6CwDPwXQNf7AEKMuUQej7BTr
+	 bHmZwX1MnL+ZiR/aN7PA+3Jot3eyt07MWQ3DarZwFL0oIn/TQOXl1ah9PayUBqwDdU
+	 6VV1Ao9S8PXvEl0PwoN0YcHi05xJpbX0Rdx0jxvW4TjC1QbOX3OdxU9YXzTQNNTrPC
+	 sYVAfa+jMhoqZi0A2/rAI1b4MKlEsI/909TFu3k6gJ1wNTTF+0yLV8haugDSPCmcnf
+	 YVGA6eQaFqv7LThSlgCMVLn3QpoBLuGZ9doDNmlT4usHt7TbICJS0PfobokExBIrxe
+	 0IsqqT2sN4uNw==
+Message-ID: <sashiko-outbox-256718@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 4/6] libbpf: Pass in token_fd when iterating
- kernel BTF objects
+Subject: Re: [PATCH bpf-next v6 3/6] libbpf: Call bpf_object_prepare_token()
+ when setting attach target
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@toke.dk>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261208-bpf-relax-get-next-id-v6-4-e021465980af@toke.dk>
+In-Reply-To: <20261208-bpf-relax-get-next-id-v6-3-e021465980af@toke.dk>
 References: <20261208-bpf-relax-get-next-id-v6-0-e021465980af@toke.dk>
- <20261208-bpf-relax-get-next-id-v6-4-e021465980af@toke.dk>
+ <20261208-bpf-relax-get-next-id-v6-3-e021465980af@toke.dk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,57 +61,87 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 14:11:19 +0000
+Date: Tue, 08 Dec 2026 14:15:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
 - [Medium] libbpf: missing libbpf_err() wrapper in
   bpf_program__set_attach_target()
+- [Low] libbpf: prepare token before arg check in
+  bpf_program__set_attach_target()
+- [Low] libbpf: bpf_object_prepare_token() does not cache negative token
+  probe
 --
 
-commit 6b7bb2fae98a498668a0a00883a3446b1c9348bb
+commit 3f3dbae0999dc448b8664c2c8712bdcab55e35a7
 Author: Toke H=C3=B8iland-J=C3=B8rgensen <toke@toke.dk>
 
-libbpf: Pass in token_fd when iterating kernel BTF objects
+libbpf: Call bpf_object_prepare_token() when setting attach target
 
-This patch passes obj->token_fd when iterating and opening kernel module
-BTF objects in load_module_btfs(), and skips module BTF loading when the
-kernel rejects the token or denies permission.
+This commit makes bpf_object_prepare_token() skip re-creating a token when
+obj->token_fd is already set, invokes it from
+bpf_program__set_attach_target(), and clears any acquired token fd in
+bpf_object__gen_loader().
 
 > diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-> index 7f300bf10661c..c6427244eb73e 100644
+> index 4fc5cbdd5a5b3..7f300bf10661c 100644
 > --- a/tools/lib/bpf/libbpf.c
 > +++ b/tools/lib/bpf/libbpf.c
-> @@ -6092,6 +6092,9 @@ static bool is_btf_mod_allowed(const struct bpf_obj=
-ect *obj, const char *name)
+> @@ -5335,7 +5335,7 @@ static int bpf_object_prepare_token(struct bpf_obje=
+ct *obj)
+>  	bool mandatory;
+>  	enum libbpf_print_level level;
 > =20
->  static int load_module_btfs(struct bpf_object *obj)
->  {
-> +	LIBBPF_OPTS(bpf_get_fd_by_id_opts, opts,
-> +		    .open_flags =3D obj->token_fd ? BPF_F_TOKEN_FD : 0,
-> +		    .token_fd =3D obj->token_fd);
+> -	if (obj->gen_loader)
+> +	if (obj->token_fd || obj->gen_loader)
+>  		return 0;
+> =20
+>  	/* token is explicitly prevented */
+
+[Severity: Low]
+Does this still repeat the token probe when no BPF token is available?
+
+When obj->token_path is NULL and /sys/fs/bpf has no token delegation,
+bpf_object_prepare_token() returns 0 with obj->token_fd still 0.  Each
+bpf_program__set_attach_target() call and the later bpf_object_prepare()
+then re-run open(), bpf_token_create(), close(), and the debug log.
+
+Tracking a boolean on struct bpf_object (similar to btf_modules_loaded)
+would cache the negative probe.
+
+[ ... ]
+
+> @@ -16092,6 +16097,10 @@ int bpf_program__set_attach_target(struct bpf_pr=
+ogram *prog,
+>  		return 0;
+>  	}
+> =20
+> +	err =3D bpf_object_prepare_token(prog->obj);
+> +	if (err)
+> +		return err;
+> +
+>  	if (attach_prog_fd) {
+>  		btf_id =3D libbpf_find_prog_btf_id(attach_func_name,
+>  						 attach_prog_fd, prog->obj->token_fd);
 
 [Severity: Medium]
-On the attach-target path that prepares obj->token_fd before calling into
-load_module_btfs(), should bpf_program__set_attach_target() wrap the
-bpf_object_prepare_token() error return in libbpf_err()?
+Should this return libbpf_err(err) instead of raw err?
 
-In commit "libbpf: Call bpf_object_prepare_token() when setting attach
-target", bpf_program__set_attach_target() returns err directly:
+bpf_program__set_attach_target() is a public LIBBPF_API entry point, and
+bpf_object_prepare_token() calls __pr() and close() on its failure paths
+(such as failing to open a mandatory bpf_token_path), which can clobber
+errno for callers that inspect it.
 
-tools/lib/bpf/libbpf.c:bpf_program__set_attach_target() {
-    ...
-	err =3D bpf_object_prepare_token(prog->obj);
-	if (err)
-		return err;
-    ...
-}
+[Severity: Low]
+Can bpf_object_prepare_token() be moved after the !attach_func_name check
+for attach_prog_fd =3D=3D 0?
 
-bpf_program__set_attach_target() is a public libbpf API function whose
-other error returns all use libbpf_err().  bpf_object_prepare_token()
-calls __pr() and close() on failure paths such as opening the bpffs mount,
-so returning err directly can leave callers with a wrong or stale errno.
+With attach_prog_fd =3D=3D 0 and attach_func_name =3D=3D NULL, this now ope=
+ns the
+token and allocates obj->feat_cache before the else branch rejects the
+call with -EINVAL, or returns a token error instead of -EINVAL if a
+mandatory token path fails.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-bpf-relax-=
-get-next-id-v6-0-e021465980af@toke.dk?part=3D4
+get-next-id-v6-0-e021465980af@toke.dk?part=3D3
