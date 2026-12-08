@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796714470;
-	b=KaOPG2/t6A+W/peajaNeceNynL5+rLABvV0pF+dZyHV9V5LVB0WBs5VNOFiLI7KEuQw/
-	 g1L2HMcAXz7IkG80CJLiaTKn9OyslFxXzeUJntwq9sUgtpJX/H7k3DrWh3I6cd1tnVGc/
-	 K3BOwbwj+jkO1x2TSHqKdDY02D2bVRbVhFcwIF52GlPCmpqappgyRNlmgPyaHd2rxx4JX
-	 XmNtMKwJI9uVeS/kEyG9GAsKccX+3weLYavyk3H8HLJtArYVkPm1utlQBnQkZYdZj2KRw
-	 BwhRPARE3ywGivKRr6Lw/odx8CaXJ4iQCS2cdUtskKOZlKCef+vx82jfSQrTdfiT8Wg==
+	t=1796714834;
+	b=o/cFwWO8NaK4r+aoMTeGzmlEsENiVW6oqDQdWsADdyLbIYnN7DST9ftrXZ3dAQPFdIUB
+	 t2ZmkVJjrEesuLkWZKXW+BeJk/e8ZvOv6vW3TGpQ5zqtMG2JXeaioNqpFGqtwnUCVZECH
+	 ZxIUjcq3h1zNVVm8lZhPZzM+vZAwtAu3jUYkgfeK497pGgQH0RfENDaZOzQB1pZHGuLhU
+	 KS4JGody5LK6iP3QsZb/rjK/R9s5kia9yahnoajctRiJZFLLZOV8Ch1fM3pfq68un4flU
+	 OgvxZU5daMFam1sk6O64mhqrKuVGAGaA8EusJWeG1Ok71Y3/UGI4Js3Uth1Z9iG1frw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796714470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796714834;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lw8FgmsCyWwpy5hP+i3hSP7WH4iJGwD4Ax1e06dwG6A=;
-	b=qC4Tk0jNiJ9qLRVNDaLg0SdXMLtwIh0M/JUXrMK37zzIOzU9z1gdEJlWQT1FaBpT+XVp
-	 ltJ2i7Vps3Vl4sqULodK28PBptwajLu+9t4gqRm0Lytx4Nynv7Su0FFqko07SZlhMTBdZ
-	 s7nXqosVXLfBbd3igslSb584/A6yikboPcW/5z87ZOHvdVvuw+tHFa9FAlaP4MM275nS/
-	 OumAbOkoFW0zX9vSVPA7xHD5euOEFWPS+rlWLkZ7Q8JkixT1cA7NJIb6uSPeHm2ZSuw6l
-	 Kehc1tPTpKw2VM1TG1HBrl/DrOsSJEOnieXYKsuA3InXrwE7ZTNdmQuCN+oEY3HUkpw==
+	bh=vgUycAkdLAAkO9yyflmy91x/pk/Vne+MIpeMbqGBdeI=;
+	b=fu3+0Ma/WLQAtDCRZUJDMJfrXxQ0sQoyyzQmm6sNhAE3wnsDJQueNRav/mEC2PzJkZxC
+	 CkWmeEkPrO56cXf7WNthUhWHj9Yn6pC0h96lS1hOa9L86WOl2nZgscHEFSL064XgKR+1w
+	 f5NHRxOq2tAt0SdNE+LWDgRHiRBLDppeMHh/pWzL8Hv8UURKKBdM+tBr53gH98edauFKU
+	 VQA2eCeE2J2y9mA2aru40g3s3MoXOWxz0f6YwXFsvjWeX/sr3H0J60m4Q/ZLBKStzQS04
+	 tDjNP9MAHBWZMmvpeUzqxqGXhhJisWUapohwg+xNM54MT2rrrr+QHM1zB+AQ5pWmpzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmUydzod;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aAk5C9aT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8095F606A31D
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 07:21:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB73606A31D
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 07:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmUydzod
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A1C71F0092B;
-	Tue,  8 Dec 2026 07:21:10 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aAk5C9aT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 673E91F0092B;
+	Tue,  8 Dec 2026 07:27:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796714470;
-	bh=lw8FgmsCyWwpy5hP+i3hSP7WH4iJGwD4Ax1e06dwG6A=;
+	s=k20260515; t=1796714833;
+	bh=vgUycAkdLAAkO9yyflmy91x/pk/Vne+MIpeMbqGBdeI=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=DmUydzodt0aD/RV5pEE6zojXLuQXLW2s2VQXVzBkDPjfPjaaONfqhK0FcNLK3Aqol
-	 6hM9D0aWuVaghR8LvAmANmAMrZIfle1cBpN9v0S5jalLcxMgJ17IHIynQhb7zQBrEo
-	 Vo4mss/o1r/vQsSmQMivuit4D4qn4BQhXWhyXCcJfevWaWKJUabD7z9jYc8Uw65YpL
-	 0XuE/fk6zsRvMXHDDNESW2IkdMesX8ruLXd1UQg+scI1dVjPtpxdqKbiE97iEDSsvS
-	 X4IlMhtqKyqnmxE2/NnbP0Ls3DUwWw01XX8oSxBFbEXSXl0qwoB6QDc4hcxxyw6fSr
-	 dA765D97dKpGw==
-Message-ID: <sashiko-outbox-255914@kernel.org>
+	b=aAk5C9aTMTrRrZdLEzfmAWxxFCJ2XFyCBNHaDwj1E5D/gh0sVcZGbiv+ZkOilIItD
+	 opWTcMtl85xFEVWxBIfioQmQFABFzr+3gR+l6G9FwuFRPMqu07++hIoVymHvS6W0NO
+	 Cztx20TtQo4psl2PUjOXMbrTL4Q/GkBxjApmxee5xwwClf+kGwFocGcQqd/B43rqYl
+	 BTj3hUEuctfdNGQiJos/Lm0QmvaGWANs+s10LEKZqXcLer9NlXkPRBOI3LPv3N43Gv
+	 BNpcRoxLV84NFiziZbx/1b+1/6pEzC4zGHxp2o+4XNr59kDDDfBA9uJIyOipV0HTob
+	 sevuHWfXL68Ag==
+Message-ID: <sashiko-outbox-255921@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf] bpf, sockmap: Disable the stream parser
+Subject: Re: [PATCH bpf v2 2/2] selftests/bpf: Test raw_tp test_run ctx
+ backing for tail calls
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiayuan Chen" <jiayuan.chen@linux.dev>, bpf@vger.kernel.org
-In-Reply-To: <20261208070355.151149-1-jiayuan.chen@linux.dev>
-References: <20261208070355.151149-1-jiayuan.chen@linux.dev>
+To: "Pragyansh Chaturvedi" <r41k0u@ubuntu.com>, bpf@vger.kernel.org
+In-Reply-To: <20261208070905.128385-3-r41k0u@ubuntu.com>
+References: <axPUDKyHAFXUXdp_@x1c>
+ <20261208070905.128385-3-r41k0u@ubuntu.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -58,48 +60,71 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 07:21:09 +0000
+Date: Tue, 08 Dec 2026 07:27:13 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] bpf: stale CONFIG_BPF_STREAM_PARSER=3Dy in hid selftest config and
-  defconfigs
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] selftests/bpf: missing __pragma_loop_unroll_full in target()
+  ctx loop
+- [Low] selftests/bpf: target() skips a[0], leaving bytes 0..7 unchecked
 --
 
-commit 1ae0bd7b09cf9397e80eaa30eca9d54b63182e5d
-Author: Jiayuan Chen <jiayuan.chen@linux.dev>
+commit 9c83973cee61d1718aa8d3111eec56b1be904486
+Author: Pragyansh Chaturvedi <r41k0u@ubuntu.com>
 
-bpf, sockmap: Disable the stream parser
+selftests/bpf: Test raw_tp test_run ctx backing for tail calls
 
-This commit marks BPF_STREAM_PARSER as BROKEN in net/Kconfig and removes
-stream parser tests and configuration from the BPF selftests.
+This commit adds a tailcall_raw_tp_ctx selftest to verify that
+BPF_PROG_TEST_RUN backs a raw_tracepoint context with zeros when a caller
+tail-calls a target reading beyond the supplied context size.
 
-> diff --git a/net/Kconfig b/net/Kconfig
-> index 76ab44aa439a6..eebce224536c8 100644
-> --- a/net/Kconfig
-> +++ b/net/Kconfig
-> @@ -362,6 +362,7 @@ config BPF_STREAM_PARSER
->  	depends on INET
->  	depends on BPF_SYSCALL
->  	depends on CGROUP_BPF
-> +	depends on BROKEN
->  	select STREAM_PARSER
->  	select NET_SOCK_MSG
->  	help
+> diff --git a/tools/testing/selftests/bpf/progs/tailcall_raw_tp_ctx.c b/to=
+ols/testing/selftests/bpf/progs/tailcall_raw_tp_ctx.c
+> new file mode 100644
+> index 0000000000000..d21b91d231ad9
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/progs/tailcall_raw_tp_ctx.c
+> @@ -0,0 +1,37 @@
+[ ... ]
+> +SEC("raw_tracepoint/sched_switch")
+> +int target(void *ctx)
+> +{
+> +	__u64 *a =3D ctx;
+> +
+> +	/*
+> +	 * The test runs the caller with an 8-byte or empty ctx.  Everything
+> +	 * past the supplied bytes must read as zero: without the test_run
+> +	 * ctx backing, these reads go out of bounds.  The verifier only
+> +	 * accepts constant-offset ctx loads, so the loop must unroll.
+> +	 */
+> +	for (int i =3D 1; i < 12; i++) {
+> +		if (a[i])
+> +			return 1;
+> +	}
+> +	return 42;
+> +}
+
+[Severity: Medium]
+Should this loop use __pragma_loop_unroll_full from bpf_compiler.h?
+
+The test_progs-bpf_gcc flavor compiles BPF programs at -O2 without
+-funroll-loops, so GCC-BPF may leave this loop rolled and rewrite the
+index as a PTR_TO_CTX pointer comparison against an end pointer.
+
+Because bpf_same_memory_origin() does not handle PTR_TO_CTX,
+is_branch_taken() cannot prove the loop exit at offset 96.  The verifier
+then peels an extra iteration and rejects target() in
+bpf_tracing_ctx_access() with -EACCES.
 
 [Severity: Low]
-Should CONFIG_BPF_STREAM_PARSER=3Dy also be removed from
-tools/testing/selftests/hid/config?
+Does starting the loop at i =3D 1 leave a[0] (bytes 0..7) unchecked during
+the empty-ctx run?
 
-With BPF_STREAM_PARSER depending on BROKEN, merging the HID selftest
-config via scripts/kconfig/merge_config.sh (for example through
-tools/testing/selftests/hid/vmtest.sh) triggers a mismatch warning and
-fails under strict mode (-s).
-
-arch/loongarch/configs/loongson32_defconfig and
-arch/loongarch/configs/loongson64_defconfig also still set
-CONFIG_BPF_STREAM_PARSER=3Dy.
+test_tailcall_raw_tp_ctx() runs caller with ctx_size_in =3D 0 and asserts
+that the empty ctx is backed with zeros, while the comments say target()
+reads all 96 bytes.  Starting at i =3D 0 would cover slot 0 as well, since
+ctx[0] is already zero in the 8-byte run.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208070355.1511=
-49-1-jiayuan.chen@linux.dev?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208070905.1283=
+85-1-r41k0u@ubuntu.com?part=3D2
