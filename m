@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796761889;
-	b=vbbsSpCV+nNkmlWTI62PtMiiHrQAASQAM17B+1CgOgyVAyGngb+f4EzGysMtp1nFHAH6
-	 OTstso48Pn8z6QAZVOS3fPIitDc6r6evGuJBoaINreMC9pmNcL0oRLAwIgKQbzYwmV8Yu
-	 KfdvF/yLaONOax679l38Mx2uWKj+BvgSV8TDJV/l/BejceAzcEvsslIqZkVy85G4LW8X8
-	 jcDMF1Bjp2aoBXBdYoN8mZZwynPmGOTmkG7y6tOFjTIELqX86MOLKMxHbLvW2L/LUq2s3
-	 v3uJwvn1lcd1gsJPk8hPP2qsqpwrg3H/lZa0Ju86XFWN/AjlKSXaSpnnzTh9m38wJeg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761889;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NJzIWXGA1rmOy51qhU5fcOoCH1qlCsNBUd4Kr0/lR3g=;
-	b=FkyTuYy5sFq2e7mLXjrks/t4rhgWtUPeT2zEkZQWW0cqLAtHmy8UnmPBOsAgZtO+82+k
-	 3ej5oqDq2Vis/RfY8v7w/VrGMmwCUIBG2gTONDThJIDSV4qf9ze60dHqnWSry442yPgCf
-	 nMzSWYGDrVdcCRYB4lcB76qY9T7UEe4feyrHiACqYtotxkCYDxvKmbJeDJPm3yMmDyRR3
-	 jnGnjVfjDhB2Vu1cjREeiWES6yP8lwmZmTZa9HzDIZZU42RxVfguvDIqQE/qTXQRjoo9t
-	 9qUj2WGcKnkkI0AKK1DaEgxrmI3shNJl1pOTlS8iOVwzom/q2O3LB6XrQzKlM8UNqxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J26Ez0rI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796762127;
+	b=VMzIotgo7/eSYANfVHjQs6RXEpt+jPrBaumZgVWj/PjF0cLmfIYTaCXsWJIlwgT7jJrf
+	 bs2EIp7MO9ZJMLFeI7vzKimw6nrgR2Ljj8KEjmtm/1cmR5yfMielRuKaKgZ/296jZWUij
+	 dsVA8KbKLzU+bgn1LKKBg+C9tM2wU6IJC7gji/vw+SknFHDW+bSidyFMH0Lo7juWwRvv+
+	 ZfXs/26XhWWuMs9AR0XC2q+AVHubSMlgWYOo1XbqX8MrSXXrFcvEWPvLu2EalOXPUvERq
+	 U3HNhuguQR34vkPU+4Ohojkc0OwKsmOqy+o88m8ik9yGbezMg+BjnltPqpv4nN14P6g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762127;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=M8O1aKztgkEQYHKURN0xRi4ZU8hiQ6m/TpJmsDc0btI=;
+	b=NQiHt17edCwBmWX3Kthftehu2o2fPfADOooarHN/3POGzSNUV5r+F6EMyWV5V80W09OZ
+	 kXMtgk27/hhgDwYfcXW1qngKTN3wV89WomhxArzv/1J6uhHp3EZyDLREURw6ocjFjyShj
+	 oL73OKVedJxuaJ3ArNbidwMJrbEka1prfe+wy6wAdKUIzKA7wKW75swR8fk0SCpsmN7+j
+	 6jpW+57+XAdYQnPbsEFBl4YxyQyAhYvsxuODtRuV7AaZS2oRCyR9jpuMfnrym01pIk602
+	 OEOXkFR0DuiDbKJrD3Zin5H0wf9j50E7lHgmXQ7CHxMuDWiBq5UBuCwNBk8F7pu5yUg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qxmwhn6o;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32BAB606A31D
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 20:31:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32BAB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F15B1606A697
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 20:35:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J26Ez0rI
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-55c7445cf85so62851cf.1
-        for <bpf@vger.kernel.org>; Tue, 08 Dec 2026 12:31:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796761888; cv=none;
-        d=google.com; s=arc-20260327;
-        b=su4cordhoTW4YuFKx8BLP4NKVt+FZWIBHImVjZ41kwT84PYxbYPwkr8UFpYp3dBDIU
-         Nj4D4o5N52xz9tSrHb7JUV2HOQXEQYXHLNBt8+V0hTwXN9LVdz3bq5mgwTB8r23nWv9d
-         AUnCdfKAxkyeKCu9jM692nthfRIouvuQYYquJ0hxzvfpisqjmmXzAdY8x8zWISm+F0Lo
-         ESf1vYlsmhykm6NhTXj9bylMnlfSeE/IHrSgsNo2viV0lw5NIrvQYqVSt4TYt7q1aByX
-         si07d0CL0siXAh7fJwHPEIxaq0x0dT/h5FWCYI4Z7pWRzbW4WSeWDX1pg41zSUTJvZ7x
-         1sCA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NJzIWXGA1rmOy51qhU5fcOoCH1qlCsNBUd4Kr0/lR3g=;
-        fh=alx+WYBqSONR11UGZgGeNJ1ZiOy3SkBNUKKg7XZKcIw=;
-        b=MAhSy5n7VSj8NNLYJi519faqYxQrjqr6EmzeWjKH4Eca1kVTmN9swIMBWVJpHG4Q0Q
-         engd3M4poy08isNqid6Mphh+q2q1gP9sb3Ot9EYMPMDLtR5vRi6flz68XoXw+di/eZrr
-         +5CnffX9kueMtu8CKdjicX32HZ7bm54TDlQLtCaNmyfH8xi5nCCU2jMz3LbrwU+K+Pa4
-         bQmaAcad5PtvHqFC8bPpvYk3lWAy8fh3I/RXiYmqgLWSZAMznOwcxw/x1N6QfhNNGKK+
-         WMKj6jVkHbp7z7sqt2njMpk/cyJ1mYvgPWHFvKCTwV6ATI46YaSAar58i0yPeQsHdAw3
-         qzaQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796761888; x=1797366688; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NJzIWXGA1rmOy51qhU5fcOoCH1qlCsNBUd4Kr0/lR3g=;
-        b=J26Ez0rIRLgMxIpo2AewimdtSsmVG/H8dryih5nvqoNtiAoFpBQ8xQ2F6X3NeOyDdt
-         c4fsLl3Bk34AEkwCwG8R31NyaVjheqSSuoU3GDW9eQxBpnqLDhOTW+bZH/4ZXjekXd7j
-         F8DBnurBptAK89lNZNZ9rjfvubvstZE0WMutSBL0A9oA6BbtzO0/d7qxEJFZhZrgldiy
-         4u9Bwbs4l2N0XABdybSg7E1rI7NdmDKv4fa734m5G+IWmeqUlRAxTd/7TwaFU5/I+HYf
-         jgSJ2OlGEZCBO8nd/C6yxBbY88lxM1JoJ83Ntx6W+51olCmyRseOLH+FcgTMA2zMmG5X
-         Le0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796761888; x=1797366688;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NJzIWXGA1rmOy51qhU5fcOoCH1qlCsNBUd4Kr0/lR3g=;
-        b=pC10wcpTWqTo4yATQDQX1r2jpg7rUz4i8oG0OR3zUc7TFr3zTNdfkO7hdueOp2Ghc9
-         dBWYwI963aknbhFof7Ky4hgppKaHH6n14fQSseCuSjHoQhT1oMIE9JNlzGqdSdY7oc1C
-         8tj5pHMZs5fe/7ih1BAgtOjQT2rTraKS4ohHRaSB606mQZBZtKrn8ocCSG/pkBtwoMuK
-         57gozb56YfU3x8hA7NWyiMDSK3SNmgl08w1Sl8p4jFTyL5pPOBPPdm7iqNHiQs0OII1e
-         FI9RpM4uwZjfLU6za98Y1cEnwllyGkGbgVO5U2fxQPbY4WJY5Ga6Wks87x1QfxmBUDRv
-         nb6g==
-X-Forwarded-Encrypted: i=1; AL+hErEM4nMooQqjxfouGmQmYd8P51t0EPv9Uu1gF/7qhSPzA46UZU4AIiiPeqa1hrO4ru2LrDU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+l5HlBDXPu+xrjxSLYO8wntsL3p2NYRlbYNF++Fx8w8vz58pGM
-	P069Sr0X7L2LAnh3t+1oZ61oMNKT62Es4G2Bso3i4vO9TOE9ztONIra3DZWUAZPVdVz8Su7fIML
-	f9DaHN7PiIG/azoBWy7zAQYcYjTR+3zxlCd83S9A5
-X-Gm-Gg: AZFdTZeVAL9qezZWi6DS8kseJxPlToeFQ0Wm9WFZmnyxvUaTWOUdYY2UahaNF5Fyd4Q
-	YoTnvq7EHvcKGoANJvgIZ6659euaT2/7t+F06B5uQQHGp8W9Nmir0nQB5JFJvlEmf2gQCEsOAoG
-	H10cDAp7hI7YgBFhDSdx+nAfGGuun0kh6yxpZuviddahFz+sqahX0fqGZNtrn/QKO93C2/0mBsw
-	0ajeguhYOxRWdGeEQBLDbV70I+3f5h3+1sVkIGtp+A2cNYwoMjn1zbKsmFcvseC4fkIWx1+jdUW
-	J/uTNUKkWaiIINkYV5G54IBIcbfhLUPtTWM/syiefvwIyIN7FXQ/dFh/71A3MR+pgRq/02ddzVT
-	b9+0atgmtciLFHmRtPxbKy9JYr1ozoXfpQL+a9Y0A1mxFsxPT7O6k96hho8NpHGMFDg9qXNd1cJ
-	XIkPcPF80nK2Oh
-X-Received: by 2002:ac8:610d:0:b0:55e:36fa:2730 with SMTP id
- d75a77b69052e-55e6a0b0559mr13904161cf.31.1796761887427; Tue, 08 Dec 2026
- 12:31:27 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qxmwhn6o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 793341F00A17;
+	Tue,  8 Dec 2026 20:35:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796762126;
+	bh=M8O1aKztgkEQYHKURN0xRi4ZU8hiQ6m/TpJmsDc0btI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Qxmwhn6ogGwCGHQaj4i81Mg5kkcQn1AsQ8nV7i44ubTcELvGppDAn8PNB6MZcSNxE
+	 1GFYxFUmeqBgoaFS9nd9ZEWielO1iqJMQgPCdXvdQkwrX3DGddvoFl7ZVilblgW2MN
+	 Tm+DRrDwTVZY8qfJk7nQ4exVSIf3e73twSTItNtWXtuk84iByLRnDwSKv6+J6yx+4/
+	 7izUtEjye96Zdq4pgXcUsnitzxMGOJozCfeIKwoRdz7TiXki77Z1Cski3RPEeIyn4l
+	 NJDlqoku0Se1XCTtpLWq/L1FBpmoMtO+Pk/4/m7i6OfKfmOkkiTdOBLOVvHjlTCWlP
+	 AxHOhOkCAlTEA==
+Message-ID: <sashiko-outbox-257425@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net 1/2] ipv6: Honor throw routes in fib6_lookup()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathew Kastrama" <mathewkastrama@gmail.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261207203438.433842-2-mathewkastrama@gmail.com>
+References: <20261207203438.433842-1-mathewkastrama@gmail.com>
+ <20261207203438.433842-2-mathewkastrama@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,91 +60,116 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201071653.827828-1-irogers@google.com>
-In-Reply-To: <20261201071653.827828-1-irogers@google.com>
-From: Ian Rogers <irogers@google.com>
-Date: Tue, 8 Dec 2026 12:31:16 -0800
-X-Gm-Features: Aa3M54pkRrCr9jMrysDuN1u_5072qGPEEts_F9pDe63W_4B-iHsNuBzFDO-FgnA
-Message-ID: <CAP-5=fU6guHtGCvhoKiFUCwBAHbUW6WXa-VHWCx+f5xxXSaQcA@mail.gmail.com>
-Subject: Re: [PATCH v1 0/2] perf/bpf: Fix BPF program inheritance and overflow races
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org
-Cc: Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 20:35:26 +0000
 
-On Mon, Nov 30, 2026 at 11:17=E2=80=AFPM Ian Rogers <irogers@google.com> wr=
-ote:
->
-> This two-patch series fixes pre-existing races, cookie handling, and a
-> reference leak in how perf_event handles BPF programs attached to
-> non-tracing and tracing events:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ipv6: fib6_lookup() ignores RTN_THROW without custom FIB
+  rules
+- [Low] ipv6: Fixes tag cites nft_fib_ipv6 switch instead of
+  fib6_lookup()
+--
 
-Ping.
+commit 227a1c8ab4cfaeb46a32559350a16bd2288478e1
+Author: Mathew Kastrama <mathewkastrama@gmail.com>
 
-Thanks,
-Ian
+> ipv6: Honor throw routes in fib6_lookup()
+>
+> When custom FIB rules are configured, fib6_lookup() performs the lookup
+> via fib6_rule_action_alt(), which takes any result of
+> fib6_table_lookup() other than fib6_null_entry as final. A throw route
+> is returned like other reject routes, with RTF_REJECT set and fib6_type
+> RTN_THROW, so the rule walk stops at the table holding the throw route
+> and the caller sees a reject result.
+>
+> ip6_route_output() and IPv4 continue with the next rule instead: there
+> the throw route yields -EAGAIN (fib6_prop[] and fib_props[] for
+> RTN_THROW), which fib_rules_lookup() treats as "try the next rule".
+>
+> Since commit 1c32b24c234b ("netfilter: nft_fib_ipv6: switch to
+> fib6_lookup") the nftables FIB expression uses fib6_lookup(), so a
+> reverse path filter such as
+>
+>   fib saddr . mark . iif oif exists accept
+>
+> drops IPv6 packets whose source address is covered by a throw route in
+> a table consulted by an earlier rule, while "ip -6 route get" and the
+> IPv4 equivalent resolve it through the next rule. Tailscale with an
+> exit node installs exactly this: a default route via tailscale0 plus
+> throw routes for local prefixes in table 52, looked up by rule 5270.
+> Replies from a local TUN or container subnet are then dropped by the
+> NixOS firewall, which uses the rule above.
+>
+> Return -EAGAIN for throw routes, as for fib6_null_entry, so the lookup
+> continues with the next rule.
+>
+> bpf_fib_lookup() calls fib6_lookup() too and, by code inspection,
+> returns BPF_FIB_LKUP_RET_NOT_FWDED for such destinations; this was
+> not tested.
+>
+> The bug was analysed and the patch drafted with an AI coding assistant
+> (Claude, Anthropic); the submitter reviewed it.
+>
+> Fixes: 1c32b24c234b ("netfilter: nft_fib_ipv6: switch to fib6_lookup")
+> Link: https://github.com/projectcalico/calico/issues/14122
+> Signed-off-by: Mathew Kastrama <mathewkastrama@gmail.com>
 
-> 1. perf_event_alloc() / perf_event_set_bpf_handler() /
->    perf_event_free_bpf_handler():
->    - Skip inheriting parent_event->prog on tracing events (tracepoints,
->      kprobes, uprobes), where copying event->prog without attaching to
->      tp_event->prog_array caused child teardown to detach the parent's
->      program.
->    - Protect lockless inheritance of parent_event->prog with
->      rcu_tasks_trace + rcu read locks, smp_load_acquire()/
->      smp_store_release(), xchg(), synchronize_rcu() for sleepable
->      programs, and bpf_prog_inc_not_zero().
->    - Preserve parent_event->bpf_cookie across event inheritance.
->    - Move perf_event_free_bpf_prog() into __free_event() so
->      perf_event_alloc() error paths cannot leak the inherited bpf_prog
->      reference.
->
-> 2. __perf_event_overflow() / bpf_overflow_handler():
->    - Avoid dereferencing event->prog->type outside an RCU read-side
->      critical section in __perf_event_overflow().
->    - Check prog->type =3D=3D BPF_PROG_TYPE_PERF_EVENT under rcu_read_lock=
-()
->      using smp_load_acquire(), returning 1 if event->prog was
->      concurrently cleared so samples are not dropped.
->
-> These issues were identified via code audit and Sashiko automated
-> review while developing perf/BPF changes; the fixes, regression tests,
-> and changelogs were drafted with an AI coding assistant.
->
-> Testing:
-> - Build-tested kernel/events/core.o across x86_64, arm64, riscv,
->   loongarch, CONFIG_BPF_SYSCALL=3Dn (W=3D1 clean), and
->   CONFIG_BPF_SYSCALL=3Dy + CONFIG_EVENT_TRACING=3Dy + CONFIG_BPF_EVENTS=
-=3Dn.
-> - Runtime-tested in x86_64 QEMU/KVM with CONFIG_PROVE_LOCKING=3Dy and
->   CONFIG_PROVE_RCU=3Dy using targeted C regression tests covering:
->   (1) inherited tracepoint BPF program continuing to fire after an
->       inherited child exits,
->   (2) bpf_get_attach_cookie_pe() returning the parent's cookie on an
->       inherited child event, and
->   (3) concurrent sampling overflow and bpf_perf_link_release() detach
->       stress loops (40 iterations, zero lockdep/RCU splats).
->
-> Both patches are based on torvalds/master (and apply cleanly to
-> tip/perf/urgent).
->
-> Ian Rogers (2):
->   perf/bpf: Fix BPF program inheritance races, cookie, and leak in
->     perf_event_alloc()
->   perf/bpf: Fix racy event->prog dereference in __perf_event_overflow()
->
->  kernel/events/core.c | 84 ++++++++++++++++++++++++++++++++++----------
->  1 file changed, 65 insertions(+), 19 deletions(-)
->
->
-> base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
-> --
-> 2.56.1.839.g22a8290db9-goog
->
+[Severity: Low]
+Should the Fixes tag cite 138118ec96cb ("net/ipv6: Add fib6_lookup")
+instead of 1c32b24c234b ("netfilter: nft_fib_ipv6: switch to fib6_lookup")?
+
+fib6_rule_action_alt() has ignored RTN_THROW since it was added.  Citing
+the netfilter commit limits automated stable backporting and misses older
+LTS trees where other fib6_lookup() callers such as bpf_ipv6_fib_lookup()
+and ip6_route_check_nh() are already affected.
+
+> diff --git a/net/ipv6/fib6_rules.c b/net/ipv6/fib6_rules.c
+> index 7efb0515b5c8b..8055a95356e2f 100644
+> --- a/net/ipv6/fib6_rules.c
+> +++ b/net/ipv6/fib6_rules.c
+> @@ -191,7 +191,8 @@ static int fib6_rule_action_alt(struct fib_rule *rule=
+, struct flowi *flp,
+> =20
+>  	oif =3D (int *)arg->lookup_data;
+>  	err =3D fib6_table_lookup(net, table, *oif, flp6, res, flags);
+> -	if (!err && res->f6i !=3D net->ipv6.fib6_null_entry)
+> +	if (!err && res->f6i !=3D net->ipv6.fib6_null_entry &&
+> +	    res->fib6_type !=3D RTN_THROW)
+>  		err =3D fib6_rule_saddr(net, rule, flags, flp6,
+>  				      res->nh->fib_nh_dev);
+>  	else
+
+[Severity: Medium]
+Does fib6_lookup() still ignore RTN_THROW when no custom FIB rules are
+configured?
+
+fib6_rule_action_alt() is only used when net->ipv6.fib6_has_custom_rules is
+set.  Without custom rules, fib6_lookup() takes the fast path:
+
+net/ipv6/fib6_rules.c:fib6_lookup() {
+	...
+	} else {
+		err =3D fib6_table_lookup(net, net->ipv6.fib6_local_tbl, oif,
+					fl6, res, flags);
+		if (err || res->f6i =3D=3D net->ipv6.fib6_null_entry)
+			err =3D fib6_table_lookup(net, net->ipv6.fib6_main_tbl,
+						oif, fl6, res, flags);
+	}
+
+When a throw route is installed in table local (for example, to exclude a
+subprefix from a broader local prefix), fib6_lookup() stops at
+fib6_local_tbl instead of falling through to fib6_main_tbl, unlike
+fib6_rule_lookup() which checks rt->dst.error !=3D -EAGAIN.
+
+A throw route in fib6_main_tbl also returns 0 with RTN_THROW instead of
+-ESRCH in both this fast path and net/ipv6/ip6_fib.c:fib6_lookup() when
+CONFIG_IPV6_MULTIPLE_TABLES is disabled.  That makes __nft_fib6_eval_type()
+return RTN_THROW instead of RTN_UNREACHABLE whenever no custom rule exists.
+
+Should the fast path fall through to fib6_main_tbl on RTN_THROW, and should
+both it and net/ipv6/ip6_fib.c:fib6_lookup() return -ESRCH when
+fib6_main_tbl matches RTN_THROW?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207203438.4338=
+42-1-mathewkastrama@gmail.com?part=3D1
