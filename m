@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729844;
-	b=SN6cisYbAeExcYQjSo2k+dHEFgPI9/Mrdg9n0E192CJs9B0q3YELV9AL11TUS5/s9+zV
-	 5HMgH3UAgAp9JGCw8Dy9ov+2lGVBX5L/gczi7HjRLb34pRPxJJestEW8j63o5CvbC6Z8O
-	 6/tNMxD7lAwA5vROlL+TxgMo2D20D6LHuJXSiYTLKLqHBzc6ger2G2RukF1o+QIYaXLdY
-	 ytGq6xaTfqsRMo2g44k0Xk2qth9iP+S36IBNUn5ts1G1TyJi7eUMJJGYAdoAPbcSKqj6H
-	 I7tS7Th26EHiQ+GMkSTNuiqSLwPzgXntdq7Lfa2X2cEMr67g8pbLX3TutZArq/Re0yA==
+	t=1796729845;
+	b=MtKCkKrOuBgV3TPYHDUKyfVssBsA/BL1yZyOWb6Q7uJ4FIWcRNCtdj19t2gq1PtjOjtW
+	 uXB7aw3pqgSnOQwDH+IgmOwiv7dCnF6+HIv3defSnbCLnHPVRReAuE7y4264iwQ9CKo8n
+	 fiG0zqjpBToTuB//YOUiT2dIEDCoryPEzAYXwh6QkZPm0YZpOdkM7qblJvt/iNdloSzSI
+	 s3/C3S9iztNEG46/uG+Xd1IIW8sjjfY4ZpiI2Cw/o9HNMMBmkXN3VkAm7utEsXsltpbEn
+	 lfmNlqgQN69Of5ZwOJMqelZe3dT+AMXHCCOIYN+yupJ82gdKw5zFF9hDKkkkWZc/gjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729844;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729845;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=02PZvZ0/WaUSUlXucwlc9UXaBHf1cTZYISd2lWaAVwU=;
-	b=s96pamzmL4vRTMBLPA0iTCSl/EuyZLhr65Yx1O/ucNlGMUtm/muiZ3i28rMbJC4Nvf0y
-	 l+mYsW9Ttt0cpiKee2Mj7is73CZobZqPGQmBCXSc/ZqF2/+Lx2reH48o0a6nH1yJyWPNF
-	 XoPTM0/6Lmes4/MzY8DogksdHmEYEYStDxL5/PHb0akJTBt3eYHPNi4vu9JrkymXKPkqk
-	 8vboY89FxlR2fKuL+AwU0yisuhW3lFyjxfoze5s2Kslb+YJT/5OlyaYa3Sk+c7Vq0HopR
-	 i/wz1Zm5eJpd1WgeSZwz9S/KMxiy6sO+AniBR8lfEnRFC6Ub4a/0bTFvQCvtPJHXfRQ==
+	bh=j79fyU7ZoF6dfSvVwip1DkAu0HwLn+7bFrfkqzzMJgA=;
+	b=Fy7ZSaYp1brSk+nyUbBqqUeJu4ogGD5SHmEflPLlToJuGyIX0VlQolos5UDDE+HSR+5t
+	 S0N+tq2ycRwDpOh+1JndYvKnX2kR3GrcLB2PC3Cdf5CnnO/x7UdhozdGtRil3dKVLcgYv
+	 wk+EUnQPM6euElf1DdGKUWtRH/o8JMZXlNbTN8qgnbAk0RZDfvFMecRp5fBi3CsNppRF6
+	 94ISLRVlW81z5++f1kuUzYsOPNq2L93OlmN/OYVUz6AGx5mKXnN/06CxjNa5V9c7ToBnm
+	 xJl624NVHEGojWS6pIEIZKWnFJ57ejfw369m/LjsVZt4snWpzGwEIfpeq6QPC7BapGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J/h7Q4H+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R0Ue1IAI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA8AD606A31D
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 11:37:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF22606A339
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 11:37:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/h7Q4H+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 740571F00A04;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R0Ue1IAI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08B281F0092B;
 	Tue,  8 Dec 2026 11:37:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796729844;
-	bh=02PZvZ0/WaUSUlXucwlc9UXaBHf1cTZYISd2lWaAVwU=;
+	s=k20260515; t=1796729845;
+	bh=j79fyU7ZoF6dfSvVwip1DkAu0HwLn+7bFrfkqzzMJgA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=J/h7Q4H+jCmypFWxh8r/XAoHO/MmZ4W5EhQN0AjfdbHGYSI8Y2sfMk7645nwDUq6K
-	 XxqU1Bor5U/CEC4t3x5EEAID0rJ9YtCWjORJiteKpNOtM5fn7Jov0fE00wk+19ebPL
-	 uoUqdvElPv8vyL0YllBThcimCTvjwXV8oIicyzSPu+SLSoZN74GDIkW80gWDyIxjfv
-	 5tnVadmBbI83Bp5Ics5M4i22X5XiFST/jsDQ4E+TeMz2jzLFOhenqjnrcXx3ZD+/oa
-	 6Bu5Ha70sP7aZgF0mG2PbunXgNTv6InjRo8QeYxCCjV03CKYCfu3q1KUqxbfog3k4h
-	 2Qdm7s+KN4ydg==
-Message-ID: <sashiko-outbox-256301@kernel.org>
+	b=R0Ue1IAIKfm1oSZ+tJYP0sboqqssD9VJVaoVGoF0VGesiClMoLqrbHoiVhV+NB0+b
+	 QE4E35zNJ4FCn4GiGwnWP5p83tRn72RoT7tfQrco6ikZ7RjoFGOh3Wy0lTAQX1ROsV
+	 XUytu3lGMyRsLMPTImmM1lVfZqXpTvmVakAvXa/lQeqHC217PRAIToc7DlUqpKnH7y
+	 WCF7W8aggbkLrUyp9Y+1Ym+pM3kbXKxry/pHO/OB2Lh7j6tMUkUy8xFeOKBWtUGb6C
+	 dYCIpxNdOMqsrgn2IdZN1trEaA8AO8Dbd4F+H+c54m8mxShlIBl3z3KR8PfNNTwMSR
+	 RC3BiE+VbaoOQ==
+Message-ID: <sashiko-outbox-256302@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3 1/2] net: stmmac: poll RX after the tc block
- callback re-enables NAPI
+Subject: Re: [PATCH net v3 2/2] net: stmmac: retry a failed RX refill from a
+ timer
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Anandu Padinhare" <Anandu.Padinhare@electrifex.com>
 Cc: =?utf-8?b?YnBmQHZnZXIua2VybmVsLm9yZw==?= <bpf@vger.kernel.org>
-In-Reply-To: <MA0PR01MB921759F0A11A1572939FD4CBFD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
+In-Reply-To: <MA0PR01MB9217C91E66D2496FAF4A922BFD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
 References: <MA0PR01MB9217FBE758C5792E5F413750FD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
- <MA0PR01MB921759F0A11A1572939FD4CBFD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
+ <MA0PR01MB9217C91E66D2496FAF4A922BFD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -63,96 +63,59 @@ Precedence: list
 MIME-Version: 1.0
 Date: Tue, 08 Dec 2026 11:37:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] net: stmmac: post-enable tc block poll loop omits tx_napi
-  queues
-- [Medium] net: stmmac: tc block napi_schedule() leaves DMA IRQ unmasked
-  under load
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: stmmac: stmmac_rx_refill_timer() leaves RX DMA IRQ
+  unmasked
 --
 
-commit db3e4bbbd3b8617d6adf0a900c2c3a314bdb6015
+commit f8d29b325b954c9115e8e9c723b90b96354a6926
 Author: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
 
-net: stmmac: poll RX after the tc block callback re-enables NAPI
+net: stmmac: retry a failed RX refill from a timer
 
-This commit schedules a NAPI poll on each RX queue after
-stmmac_setup_tc_block_cb() re-enables the queues, so receive does not stall
-if an RX interrupt was missed or left masked while NAPI was disabled.
+This commit adds a per-channel timer that reschedules RX NAPI when a
+poll leaves few buffers with the DMA after a failed refill, and returns
+the full budget when a poll stopped before dirty_rx and the refill
+succeeds.
 
-Link: https://lore.kernel.org/netdev/179593407568.3146.3078773695061553580@=
-kernel.org/
-Link: https://lore.kernel.org/netdev/179650307649.3148.17022466268731706828=
-@kernel.org/
+Link: https://lore.kernel.org/netdev/20260331195927.3353cc6d@kernel.org/
+Link: https://lore.kernel.org/netdev/20260402174049.0ac088cc@kernel.org/
 
 > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
 net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 39a65e9753ab9..15c6fb5319650 100644
+> index 15c6fb5319650..b9fa2d65dc062 100644
 > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 
 [ ... ]
 
-> @@ -6604,6 +6605,23 @@ static int stmmac_setup_tc_block_cb(enum tc_setup_=
-type type, void *type_data,
->  	}
-> =20
->  	stmmac_enable_all_queues(priv);
+> +static void stmmac_rx_refill_timer(struct timer_list *t)
+> +{
+> +	struct stmmac_channel *ch =3D timer_container_of(ch, t, rx_refill_timer=
+);
 > +
-> +	/* RX interrupts while NAPI was disabled scheduled no poll, and a
-> +	 * full-budget poll may have left the RX interrupt masked. Poll
-> +	 * every RX queue once to catch up and unmask it.
-> +	 */
-> +	local_bh_disable();
-> +	for (queue =3D 0; queue < priv->plat->rx_queues_to_use; queue++) {
-> +		struct stmmac_channel *ch =3D &priv->channel[queue];
-> +
-> +		if (stmmac_xdp_is_enabled(priv) &&
-> +		    test_bit(queue, priv->af_xdp_zc_qps))
-> +			napi_schedule(&ch->rxtx_napi);
-> +		else
-> +			napi_schedule(&ch->rx_napi);
+> +	napi_schedule(&ch->rx_napi);
+> +}
 
 [Severity: Medium]
-Can calling napi_schedule() directly here leave the DMA interrupt unmasked
-while NAPI is polling?
+Does stmmac_rx_refill_timer() leave the RX DMA interrupt unmasked while
+rx_napi is polling?
 
-If the RX DMA interrupt is already unmasked when stmmac_enable_all_queues()
-returns, napi_schedule() sets NAPIF_STATE_SCHED while the hardware interrupt
-stays enabled.  Hardirqs arriving in stmmac_napi_check() then see
-napi_schedule_prep() return false and skip stmmac_disable_dma_irq().
+When stmmac_napi_poll_rx() arms rx_refill_timer and completes NAPI, it
+re-enables the RX DMA interrupt.  Once the timer schedules rx_napi,
+incoming RX interrupts in stmmac_napi_check() fail napi_schedule_prep(),
+skip stmmac_disable_dma_irq(), and set NAPIF_STATE_MISSED.
 
-Under sustained RX traffic, full-budget polls and NAPIF_STATE_MISSED
-reschedules in napi_complete_done() keep the interrupt firing alongside
-NAPI polling until traffic subsides.
+Under sustained traffic during refill recovery, this bypasses NAPI
+interrupt mitigation so RX hard IRQs keep firing while NAPI polls (every
+frame when priv->use_riwt is 0), and NAPIF_STATE_MISSED keeps
+napi_complete_done() rescheduling until a quiet sub-budget poll completes.
 
-Masking the DMA interrupt with stmmac_disable_dma_irq() under ch->lock
-inside napi_schedule_prep() before calling __napi_schedule(), as
-stmmac_tx_timer() does, would preserve NAPI interrupt suppression.
-
-> +	}
-> +	local_bh_enable();
-
-[Severity: High]
-Does this loop leave non-AF_XDP TX queues vulnerable to the same two stalls
-by omitting ch->tx_napi?
-
-__stmmac_disable_all_queues() disables ch->tx_napi for every non-AF_XDP TX
-queue up to tx_queues_to_use while TX DMA, TX interrupts, and txtimer keep
-running.  This loop only iterates rx_queues_to_use and never schedules
-ch->tx_napi.
-
-If a full-budget stmmac_napi_poll_tx() is cut short by napi_disable(), the
-TX DMA interrupt stays masked and stmmac_tx_timer_arm() cancels txtimer
-instead of arming it (or returns early when tx_coal_timer is 0).  TX
-interrupts or txtimer firing while tx_napi is disabled are also dropped.
-
-Completed TX descriptors can then remain unreclaimed and a stopped TX queue
-can hang until stmmac_tx_timeout() resets the adapter.
-
-Iterating up to max(rx_queues_to_use, tx_queues_to_use) and scheduling
-ch->tx_napi for non-AF_XDP TX queues would match stmmac_enable_all_queues().
+Checking napi_schedule_prep(), masking the RX DMA interrupt under ch->lock
+with stmmac_disable_dma_irq(), and calling __napi_schedule() as
+stmmac_tx_timer() does would keep the interrupt masked during the poll.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/MA0PR01MB9217FBE758=
-C5792E5F413750FD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM?part=3D1
+C5792E5F413750FD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM?part=3D2
