@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796760544;
-	b=vhRaoA23G6H+2LoDwyBHtbNxB/xAAY+55sQKslSjJLU23bCGl8ViLtQ6WH8RHUmLGYwC
-	 mX8wVrdGn1X3MG0zH+WWRmaityUkJIY96BUYQR2goF3arVfL8ATMtJ9gkm/qoa0FBUV92
-	 GcZOruQua2PjtPgMneNYb07raf2nkbY1+j6z/ZQqVdD4ulXni64iGic313CY66K6+6piZ
-	 pQfEklRsDzTvVsW22PMU3lAonYdwlD5WXWeVisEKqLl/jby2s5NYNWaJrnpSL1hdsXGhi
-	 SSLTzGcJEPwPv2sWVo3WFhxTGwZO1zdMop4QqewysRvmXLIT0KpR11GdCxocLCoNTHA==
+	t=1796760545;
+	b=QP757xpwkEsNx9f3H7SMt3UpRWYgr/3xOpliv4xQEDqeRq1umKBpyHexkKSwSMp/tTFr
+	 6e+GRdzrdUpgVP++2yKDTM6PH4byUiV11Do4TGUzC2Dm6yxopeUMjaBEIunfA7T7L5NoK
+	 N9Rb++ClmkjOxKFlhnWRW355K6qfb2oNCUt1bZDE5TC8pLN57If+vgcCHyWtohsrIls3n
+	 Z4+BDySmCJZF97J9XVrA0BYWhKHi4lcROOjNxdUVZpMMa4sRKpMn/C+JfbWptwRG9dzhR
+	 EE7EIhBMuNbERS7Et8xQpw2TDZp0+w+Gmo1qLzwYkRgYXmJ2GJD3xbC7MuP0v2Ah6Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796760544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760545;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=iOe5H5wzOzUom2koynsBquXWgvcvDmy99RKuWqf9TlI=;
-	b=Z53JVnBXizpTHLiaEdQ8bLF0YrG6iBukP+Nlm42kq69WlOWbIohob32SfX/vcjg7MjSg
-	 3jsKa+kVhz5uULaUTvp1Q8DA9H0MaFQ2rocLZCBiEb0TxRDdykDxsF1lq3u3NdK9+BQ8p
-	 4hy5jy8Q+Jr66PejPtowISyreWzcG/RdpMyOXBiZTzAP/KVc6bgncc2/GqqmzYD8ac8aK
-	 r++FhcdsVdp5dNyBEK5R6ElYX35iHIjyZ9Y596y6es7ITujkpQ9VNPQqb3lhguXqxA+3J
-	 c1MTQDHC6YGrY0PT7KLv4GU0rob0FqIo2lAFV7lFsih8eoTZbcdS2SvVAOdEUq/6G1A==
+	bh=NtWu8V/cmbyCO9AoXeb5f6y7DL4u6oa2YXGy9awPcCE=;
+	b=jlABvJ86O4J2myfKV1uFpKy4F+F89jNSkA/CJV4Fgj9B4RZHgR1qWUeaGXlZzAt9mnHe
+	 22z4zNfNoBMOZF77awj6Knz91ZOBYL5CSxwaLjmtz5R2migkIJnb+zhgQG+iWAB9si3er
+	 /gN2NqQLwT1GZzz6Rzz8BxMKnBESpgWYSc04PegaldvEO2fzzjIZOeYK3Thl02u+y+52C
+	 e2QzDsoRmEGuKkM6ujXm79wsyx2ORBVGASjHoAUnhD3G+GJvdWAT+8skp62PiEPltlwTy
+	 bAPue65hnWDAmmo/68G0J6StZlqM8anwHppmxu2YrOhf71DdTVQMm34kNnM7ElUD1qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m43cbxm6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXl9CUD8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B057606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3321606A339
 	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 20:09:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m43cbxm6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12AD71F0092B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXl9CUD8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CD841F00A10;
 	Tue,  8 Dec 2026 20:09:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796760544;
-	bh=iOe5H5wzOzUom2koynsBquXWgvcvDmy99RKuWqf9TlI=;
+	bh=NtWu8V/cmbyCO9AoXeb5f6y7DL4u6oa2YXGy9awPcCE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m43cbxm6AmtgpzA81GvH474sgmaXJNOxfJe1+9fN+wbyJwhV7bftfz1V+nHs0ENb9
-	 IkCPLYYpyT3jkalJSXrMvfTk8lOqxkKYHqyuNCy99H3Ofz1ZoUNPqKwZ1ZsTcHNEkF
-	 1YPFmlRlzevkXih3USI9ldzOsbcSlTVaA7K9aIxzB5suXNX7iJcCF86f0uoz3wqwKk
-	 KSGsychxdi5vde9XUUQfZliWil8SayaFmKrA28hxfueu5d4dAj1pz4vg+9J2VBNqU/
-	 Ih8y+4NsbkTG/oEacPRG4nObRrpBpupJZ2NDJWMvAixmBSdyCyVYOFnJix0c4FoMXP
-	 /1M0U3p18fKqw==
-Message-ID: <sashiko-outbox-257389@kernel.org>
+	b=YXl9CUD89JCYHd5LYOXA1vv6Wud3I6JlCceQToFwULq9NmIPNWDwHP/g0G05Q3cD5
+	 wNFqiDs2uEWx9FXzGseXh2sXt40MRFfF8CuQOlMKJ7kn5Vnd99oHgAhMGsWHiDzX7K
+	 jyY4AbdeJq8ME4lSVNs7antWO7kwpMGyKlF7mGE/hzIBevstJHPPeVJD1aRvkd3m0s
+	 JvPp/LZDMLSosYOPUxF9LeOZfNN/OUmdBPD9ufpe+7pbiIG1n8TFdfWACZ1vzxN31P
+	 EJQlgxEBKiRGwqbKwjDT+Qjki3AfYfVS5/wtQY7MnoTAW7m5GsrNEOIsJFaAR0lQkv
+	 j/RjzDPvczpTw==
+Message-ID: <sashiko-outbox-257390@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2 4/8] inet: frag: propagate unreadable flag during
- fragment reassembly
+Subject: Re: [PATCH net v2 5/8] net: skbuff, skmsg, strparser: reject
+ unreadable frags
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Octavian Purdila" <tavip@google.com>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <fa7f6e2bdd27a01981bcb64eb192c489822e02a5.1796673102.git.tavip@google.com>
+In-Reply-To: <3f5c2ab345245e8036dbd071a25c675b940356ca.1796673102.git.tavip@google.com>
 References: <cover.1796673102.git.tavip@google.com>
- <fa7f6e2bdd27a01981bcb64eb192c489822e02a5.1796673102.git.tavip@google.com>
+ <3f5c2ab345245e8036dbd071a25c675b940356ca.1796673102.git.tavip@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,61 +61,106 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 20:09:03 +0000
+Date: Tue, 08 Dec 2026 20:09:04 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] inet: frag: stale head->unreadable on frag_list detach and
-  frags[0]-only check
+- [Medium] net: skb_send_sock_readable() rescans frag_list and nr_frags
+  on every send
 --
 
-commit 2c8fc9bf85f229ffb837d9e05d0dfb42e02334b8
+commit 9fbb4244400305b9aaa134b0334a3d4301b6219a
 Author: Octavian Purdila <tavip@google.com>
 
-inet: frag: propagate unreadable flag during fragment reassembly
+net: skbuff, skmsg, strparser: reject unreadable frags
 
-This commit propagates the unreadable flag from frag_list members onto the
-head skb during IP fragment reassembly and updates
-validate_xmit_unreadable_skb() to check skb_frag_net_iov() and walk
-frag_list.
+This commit rejects skbs with unreadable fragments in __skb_to_sgvec(),
+__skb_send_sock(), sk_psock_skb_ingress_enqueue(), and strp_recv(), and
+propagates skb->unreadable onto head when strp_recv() appends to frag_list.
 
-> diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-> index f330d0a398233..0614d616569d0 100644
-> --- a/net/ipv4/inet_fragment.c
-> +++ b/net/ipv4/inet_fragment.c
+> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+> index 8ac7ad1378a12..0399b93509d3c 100644
+> --- a/net/core/skbuff.c
+> +++ b/net/core/skbuff.c
+> @@ -3341,6 +3341,41 @@ static int sendmsg_unlocked(struct sock *sk, struc=
+t msghdr *msg)
+>  	return sock_sendmsg(sock, msg);
+>  }
+> =20
+> +static bool skb_send_sock_readable(const struct sk_buff *skb, int offset,
+> +				   int len)
+> +{
+> +	const struct sk_buff *head =3D skb;
+> +
+> +	if (likely(skb_frags_readable(skb) && !skb_has_frag_list(skb)))
+> +		return true;
+> +
+> +	while (len > 0) {
+> +		int headlen =3D skb_headlen(skb);
+> +		int pagelen =3D skb_pagelen(skb);
+> +
+> +		if (offset < pagelen) {
+> +			int slen =3D min(len, pagelen - offset);
+> +
+> +			if (offset + slen > headlen &&
+> +			    unlikely(!skb_frags_readable(skb)))
+> +				return false;
+> +			len -=3D slen;
+> +			offset =3D 0;
+> +		} else {
+> +			offset -=3D pagelen;
+> +		}
+> +
+> +		if (skb =3D=3D head)
+> +			skb =3D skb_shinfo(skb)->frag_list;
+> +		else
+> +			skb =3D skb->next;
+> +		if (!skb)
+> +			break;
+> +	}
+> +
+> +	return true;
+> +}
+> +
+>  typedef int (*sendmsg_func)(struct sock *sk, struct msghdr *msg);
+>  static int __skb_send_sock(struct sock *sk, struct sk_buff *skb, int off=
+set,
+>  			   int len, sendmsg_func sendmsg, int flags)
+> @@ -3351,6 +3386,9 @@ static int __skb_send_sock(struct sock *sk, struct =
+sk_buff *skb, int offset,
+>  	unsigned short fragidx;
+>  	int slen, ret;
+> =20
+> +	if (unlikely(!skb_send_sock_readable(skb, offset, len)))
+> +		return -EFAULT;
+> +
+>  do_frag_list:
+> =20
+>  	/* Deal with head data */
 
-[ ... ]
+[Severity: Medium]
+Can skb_send_sock_readable() become a hot-path regression for normal readab=
+le
+frag_list traffic, especially under send-buffer backpressure?
 
-> @@ -710,6 +711,7 @@ void inet_frag_reasm_finish(struct inet_frag_queue *q=
-, struct sk_buff *head,
->  				head->data_len +=3D fp->len;
->  				head->len +=3D fp->len;
->  				head->truesize +=3D fp->truesize;
-> +				head->unreadable |=3D fp->unreadable;
+Because the fast path requires !skb_has_frag_list(skb), every readable
+frag_list skb falls into the loop and calls skb_pagelen() -> __skb_pagelen()
+on each child in [offset, offset + len), touching skb_shinfo() and iterating
+all nr_frags descriptors.
 
-[Severity: High]
-Can setting head->unreadable from frag_list leave a stale unreadable flag
-when frag_list is later detached while head still has readable pages in
-shinfo->frags[]?
+For multi-skb frag_list messages assembled by strp_recv() and redirected via
+sk_psock_backlog() -> skb_send_sock(), each partial write or -EAGAIN retry
+re-scans the entire remaining frag_list tail and pulls cold tail skb_shinfo
+cachelines, instead of stopping at the first send.
 
-During conntrack defrag and refragmentation, ip_fraglist_init() (and
-ip6_fraglist_init() for IPv6) detaches frag_list via skb_frag_list_init()
-without recomputing skb->unreadable.
+On linear skbs, !skb_has_frag_list(skb) also unconditionally loads
+skb_shinfo(skb)->frag_list before checking !skb_is_nonlinear(skb).
 
-If those fragments are then forwarded over a NETMEM_TX_NO_DMA netkit
-device and reassembled with try_coalesce enabled, skb_try_coalesce() sees
-unreadable =3D=3D 1 on both skbs and appends an unreadable net_iov into
-shinfo->frags[1..] behind the readable page at frags[0].
-
-Because skb_devmem_xmit_dev_ok() only inspects shinfo->frags[0], a devmem
-net_iov at frags[1..] then bypasses cross-device TX validation, allowing a
-different NETMEM_TX_DMA NIC to DMA a foreign device's DMA address.
-
-Similarly, ___pskb_trim() drops frag_list without clearing skb->unreadable
-whenever nr_frags > 0, causing a trimmed UDP datagram whose remaining
-payload is entirely in readable pages to fail recvmsg() with -EFAULT in
-__skb_datagram_iter().
+Since strp_recv(), GRO, and IP fragment reassembly already propagate
+skb->unreadable onto head, could the fast path return early when
+skb_frags_readable(skb) is true (or at least skip skb_shinfo() for linear
+ranges and use skb->len for flat frag_list children)?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796673102.gi=
-t.tavip@google.com?part=3D4
+t.tavip@google.com?part=3D5
