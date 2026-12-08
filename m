@@ -1,45 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740146;
-	b=iWGFAXQp3lZQyFTZ652UISldHIyj+hHwEsEvhnBdp7iiet/cBHhbfgdGzuWy/5N9IZHt
-	 EaoHB3oU8bGkepM1oNM1yV1zBDR2PeBqVjKF+uGleNH2uG/+DB9PCODLLo60CXOqiFi/r
-	 Fi9Yw7dnLwPwKAayT5EPz/rpqp30cZUn1uNb7cyMbU6yec3VKXLU1DQeXxrPAERBBL0Ob
-	 ijckNumuXcOVcyRPF2UciRj8W9bpZorPB1mcOfPHZhhHQPNrM8pp4kFEvfoOnwrc2snLU
-	 EvIclUYj1WvCYIFi4FKlGivTgVGsopSQchuaeTluKGKZySXUEcWBj8HMU3juhIIWbYQ==
+	t=1796740638;
+	b=5M0XAv07LHfPOTHzG9nJqsX19hVgwBBIGv2aP24MpPyjfH9hn5W9DyksMFxuqtgiemKy
+	 q9M+C69n8sHTLKxaA8JLCwJXn3AOTERc1nP/K0zkxKuq64Sx49sDOFXZV11pcgkbavuwm
+	 eHwstsekQ5etSP3S0wF6JAbyZCZzBcadEA69gqDKttgaiRD7rb+Dzj5j+NAhfeJyW8dRS
+	 D/GdT3g38joEhjFm/LWTLoHnKuxINvYpYAhuL9UN9qbNMUtOVFN2PgYZ14wTUrhdXgtA9
+	 l7itHp71ZpEFUv7eGz1dq31wLLzDyJRo5diYRNVCK9Xe1uGnr/PVMc+ywd23RevbrBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740146;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=cESyg4f/Fzo7oc5nqksJsftXDTE6iZA87LuLLu1X6G0=;
-	b=VSQWVwiBRGCVvu7Yt5zLbJQ1i93LhLPWzqReJdbvNpjke1QaG+ctNbadrUuxJJhrjVLd
-	 V2vL9pmQoYSO8WIOOSRWKRcqx5QWN/tCkpqLvdq84b9LvZcMDLOE8DSY6x3mDzYTyBtDK
-	 jGLZyP0KjzXDD9yyE3DE93yLZUfLP7X9l8d5MYayrzX2OjYKT8zXQDNnkicQhe4PAnV4O
-	 Kp6cu5MuClaNByvT3Zk7kG5cZAi69Kqa9ySEmOMFQXc8j/7mPs/Un2nIAAqiHe2VO9q1J
-	 Bqt/tvlOL55INGjrcEzqTBBFP1m17XWUsF/hpxnc29XYxrjDICHCF6XS5DUjiO41cSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740638;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=iMcEJxVV27u25t4jJnC7StpjoflIgYxKJGuR34PN3oQ=;
+	b=mePW1FhQBSfpAxNSR+OO67u3Y5QauLV6rj+QkIePJruXnFVCPVspuCIfLo1rMKunXLco
+	 bDcxJh3KKN5qGL7vXwNV+lg3WTA/ohi32PHokU2sMdR08JBllvjWqtjxPOsEfJskEX86i
+	 mQxBycG8ZJjSDvlMcR1tsqYV635UgVin+EFCHr7Iawk/jiTFzX8eHhb+CEJiSz7dmDotc
+	 Z0xZ1ZSCSEpIQFDqqFT8LFMOtYYJQuc2Q9p7RRB1Rn+a5Xnod6KGMWJ4B6nKxLRYukvbq
+	 MZdz4Xn13dkr4rjW3iuwIgUkAQNw/JrhjZZIkXjAkmERSFORsovm7zK5svHIn1VkrmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fAjIsXbo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ze9Fk5Et;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76D24606A32D
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 14:29:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183A2606A32F;
+	Tue,  8 Dec 2026 14:37:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fAjIsXbo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1F921F0092B;
-	Tue,  8 Dec 2026 14:29:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ze9Fk5Et
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 090EB1F00A04;
+	Tue,  8 Dec 2026 14:37:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740146;
-	bh=cESyg4f/Fzo7oc5nqksJsftXDTE6iZA87LuLLu1X6G0=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=fAjIsXboK042glxGLW5xrGWzYvrMLV6pxAIr0PXqQLQ86VjmjdG1cpl3Sb8cFlEcd
-	 6/WMmFxNljJvpINqLoPxK7e5Vs9qUnYyv/9+BLd7qcM75p4SxxleD2B8mLpmItG4/T
-	 pAe7QJIbDqPPgq35S2AMBheGLjPAPyCSD2hhHmSvfdtvMGJmQ6Vizc0trgepo6VCYA
-	 JZq4ZYUWG8vybbif8APF2W7uhYPAuZrbwwkdpxUis3GvFFEhpLv+f66qxLja7ozG17
-	 aDcL9vuVej+QKE/BxIEpdRtZsQWgvZ0oqwvVzcqMGV/ou9g9yKIlee6R2mjC+B65ki
-	 d5mnsR7e3TVhg==
-Content-Type: multipart/mixed; boundary="===============7441209645917554419=="
+	s=k20260515; t=1796740637;
+	bh=iMcEJxVV27u25t4jJnC7StpjoflIgYxKJGuR34PN3oQ=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Ze9Fk5EtEuGUi1EflZPGdOXs4Rqju1cFWDozzcDwNwsv69xmhIW2GLtxBM1lzUnv9
+	 eWY2bD70fssNTBQ2DAeIwUtmKEi3o33A3IFIYhPU/Av+QAibfiHDk2l3emIyWiipeF
+	 mdejJ5X+RX60N7XHg2XHpdEF/blxELX4W1diHNcOkNzdwBJsiZMg8xs7q+VRui7twa
+	 f3rg+gQzKPm1B6k51Pe9GeQJErWMn47hKHpIkep+lERZw6Lwf8ejUlF+IMtFAc8EV3
+	 3FAlOh5Tggc6VY/YgqWvNxKk8uNTgMP+jTav80po3WmhDxsymCvmkCL1YIq2tX3KhM
+	 HVOP24wOq3eXg==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Dragos Tatulea <dtatulea@nvidia.com>, Magnus Karlsson
+ <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Alexander Lobakin
+ <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer
+ <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Andrii
+ Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar
+ Kartikeya Dwivedi <memxor@gmail.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+ <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
+ <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, netdev@vger.kernel.org,
+ bpf@vger.kernel.org
+Cc: Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai
+ <ihor.solodrai@linux.dev>, intel-wired-lan@lists.osuosl.org, =?utf-8?Q?Cl?=
+ =?utf-8?Q?=C3=A9ment?=
+ Lecigne <clecigne@google.com>, Michal Swiatkowski
+ <michal.swiatkowski@linux.intel.com>, Sriram Yagnaraman
+ <sriram.yagnaraman@ericsson.com>, Kurt Kanzenbach <kurt@linutronix.de>,
+ Michal Kubiak <michal.kubiak@intel.com>
+Subject: Re: [PATCH net v5 4/4] xsk: Keep the shared info of zero-copy
+ buffers in kernel memory
+In-Reply-To: <c40201ad-406b-45f6-9177-20fdc3a66f70@nvidia.com>
+References: <20261207103558.3530745-1-bjorn@kernel.org>
+ <20261207103558.3530745-5-bjorn@kernel.org>
+ <c40201ad-406b-45f6-9177-20fdc3a66f70@nvidia.com>
+Date: Tue, 08 Dec 2026 15:37:14 +0100
+Message-ID: <877bhjx2hx.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,74 +81,86 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <00295a2ce5284d4a2981c4b19966bd10f85a1936b4193aecd61dc30f62e71c0f@mail.kernel.org>
-In-Reply-To: <20261208-bpf-relax-get-next-id-v6-3-e021465980af@toke.dk>
-References: <20261208-bpf-relax-get-next-id-v6-3-e021465980af@toke.dk>
-Subject: Re: [PATCH bpf-next v6 3/6] libbpf: Call bpf_object_prepare_token() when setting attach target
-From: bot+bpf-ci@kernel.org
-To: toke@toke.dk,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com
-Cc: bpf@vger.kernel.org,toke@toke.dk,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  8 Dec 2026 14:29:05 +0000 (UTC)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
---===============7441209645917554419==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Dragos Tatulea <dtatulea@nvidia.com> writes:
 
-> libbpf: Call bpf_object_prepare_token() when setting attach target
+> On 07.12.26 11:35, Bj=C3=B6rn T=C3=B6pel wrote:
+>> diff --git a/include/net/xdp.h b/include/net/xdp.h
+>> index 07231adfb5f8..052402766988 100644
+>> --- a/include/net/xdp.h
+>> +++ b/include/net/xdp.h
+>> @@ -178,17 +189,26 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned ch=
+ar *hard_start,
+>>=20=20
+>>  /* Reserve memory area at end-of data area.
+>>   *
+>> - * This macro reserves tailroom in the XDP buffer by limiting the
+>> - * XDP/BPF data access to data_hard_end.  Notice same area (and size)
+>> - * is used for XDP_PASS, when constructing the SKB via build_skb().
+>> + * This reserves tailroom in the XDP buffer by limiting the XDP/BPF data
+>> + * access to data_hard_end.  Notice same area (and size) is used for
+>> + * XDP_PASS, when constructing the SKB via build_skb(). Buffers with
+>> + * %XDP_FLAGS_SINFO_EXT keep the shared info elsewhere and reserve none.
+>>   */
+>> -#define xdp_data_hard_end(xdp)				\
+>> -	((xdp)->data_hard_start + (xdp)->frame_sz -	\
+>> -	 SKB_DATA_ALIGN(sizeof(struct skb_shared_info)))
+>> +static __always_inline void *xdp_data_hard_end(const struct xdp_buff *x=
+dp)
+>> +{
+>> +	u32 tailroom =3D SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
+>> +
+>> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
+>> +		tailroom =3D 0;
+>> +	return xdp->data_hard_start + xdp->frame_sz - tailroom;
+>> +}
+>>=20=20
+>>  static inline struct skb_shared_info *
+>>  xdp_get_shared_info_from_buff(const struct xdp_buff *xdp)
+>>  {
+>> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
+>> +		return READ_ONCE(xdp->rxq)->ext_sinfo;
+> Future improvement suggestion for CONFIG_DEBUG_NET: track the xdp_buf
+> owner in __xdp_buff_add_frag() and check it here against xdp. To catch
+> places that assume that sinfo is not shared. Does it make sense?
 
-TL;DR: This patch likely breaks the selftest
-token/obj_priv_freplace_prog_fail, since set_attach_target() now succeeds with
-a token. The fix comes later in the series. Should it be folded in or
-reordered?
+It does, and sounds useful -- the pool builds one packet at a time, so a
+check like that would catch a user that keeps the shared info of an
+older buffer, right? I'll look at it for net-next.
 
-> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-> --- a/tools/lib/bpf/libbpf.c
-> +++ b/tools/lib/bpf/libbpf.c
+[...]
 
-[ ... ]
+>> diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
+>> index 5ec092f7cb6f..28bdc63551bf 100644
+>> --- a/net/xdp/xsk_buff_pool.c
+>> +++ b/net/xdp/xsk_buff_pool.c
+>> @@ -229,12 +237,7 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
+>>  		segs =3D 1;
+>>  	}
+>>=20=20
+>> -	/* open-code xsk_pool_get_rx_frame_size() as pool->dev is not
+>> -	 * set yet at this point; we are before getting down to driver
+>> -	 */
+>> -	frame_size =3D __xsk_pool_get_rx_frame_size(pool) -
+>> -		     xsk_pool_get_tailroom(mbuf);
+>> -	frame_size =3D ALIGN_DOWN(frame_size, 128);
+>> +	frame_size =3D xsk_pool_get_rx_frame_size(pool);
+>>=20=20
+> I like the cleanup. But is this appropriate for a fix?
 
-> @@ -16092,6 +16097,10 @@ int bpf_program__set_attach_target(struct bpf_program *prog,
->  		return 0;
->  	}
->  
-> +	err = bpf_object_prepare_token(prog->obj);
-> +	if (err)
-> +		return err;
-> +
->  	if (attach_prog_fd) {
->  		btf_id = libbpf_find_prog_btf_id(attach_func_name,
->  						 attach_prog_fd, prog->obj->token_fd);
+Hmm! I can respin with only the move of the shared info, and keep the
+tailroom of multi-buffer pools and the headroom limit as they are.
+Giving the device the whole chunk, and this cleanup, would then go to
+net-next once the fix is in.
 
-With this change the token is created while the object is still in
-OBJ_OPEN.  The selftest token/obj_priv_freplace_prog_fail opens the freplace
-object with opts.bpf_token_path set to the delegated bpffs and then expects
-set_attach_target() to fail:
+Would you prefer that, or is it fine as is?
 
-    err = bpf_program__set_attach_target(fr_skel->progs.new_xdp_prog2,
-                                         tgt_fd, "xdp_prog1");
-    if (ASSERT_ERR(err, "attach fails"))
-            err = 0;
-    else
-            err = -EINVAL;
+> Either way:
+> Acked-by: Dragos Tatulea <dtatulea@nvidia.com>
 
-Now that bpf_object_prepare_token() creates the token here,
-libbpf_find_prog_btf_id() passes it to btf_load_from_kernel(), which sets
-BPF_F_TOKEN_FD for BPF_BTF_GET_FD_BY_ID.  That command is delegated, so
-the call succeeds (as it does in obj_priv_freplace_prog after prepare),
-set_attach_target() returns 0, and ASSERT_ERR fails.
+Thanks!
 
-The test is fixed later in the series by commit 6ec3962d0fc0 ("selftests/bpf:
-Explicitly disable token in token/obj_priv_freplace_prog_fail test"), which
-sets opts.bpf_token_path = "" for the failing variant.
+Bj=C3=B6rn
 
-Should that test change be folded into this commit, or ordered before it, so
-that test_progs -t token passes at every commit in the series?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48078041034
---===============7441209645917554419==--
