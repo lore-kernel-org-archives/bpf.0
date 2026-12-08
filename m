@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701995;
-	b=xOWG+XawyVjUiyyg+4bcg69FBWDgSmKB9VPyoOFzNStScn4aQEGadW9r5SHGVNdhGS/P
-	 hDVHhbYJPkP6TT2nPbCFcoH2nCft7ad3liDscqXJctqNa/10xvhporuiGxODA6Jenzoo6
-	 q40XNNX+9zTNPQcAKfT4dfePcdiAnISIXLfYmoERdXw6b0x6WMchHgQIqcDBsq2B834t9
-	 HgkT4IVHM18HLi5WlUtGzDc8oH3OoHd9K/65//9pRJm8wHn5xyPBTqv9IIXTHrkxZaYjZ
-	 yiUlSPmrmujILblYIcFgU7QbO27yN/u8Pn3seH9l0oqplSc2gIJad74cEdAgQzKHRCA==
+	t=1796702003;
+	b=OCayaUjiLDJGxOmlsW6bxPLfHWm/s5epbEE8TaHneDDsThAO9+lj1qfz8uc1uJXqKM4w
+	 svzvZR8W2Yd21WedIJfRhrqvEanzL+Blj9EAEkwXTVxx8iKBD4aOUxyzVgM11vVW/5c8A
+	 QWDZ44S2zepcU2ITDnrZr0PXoV1YbLf58H60PppMGj5WJFjdwOgLrzr1EH+k5sfqOCD61
+	 YHediIC8tCX6iglo4xX53caz+M4GpxnmERAyU2FdjBs5zSSOz7Uy4PZGTE9LfrgKf+lXG
+	 AM9QA437qCt+sIYcleOaGYFEcStYCa8tLtzBm1I8aaGHdCFVa5NZVfRtXz4UOcNLhjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796702003;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=3gxb5K+hvOrmTXWuNf1d0jBYLKOKsPeQMNW1WS+gIUc=;
-	b=iU5vpDmC+sNbVHwnyfPAm/psBDwoFA30QSJQ9H43MQ53pjRftkaqNS3r82s24wlM0J39
-	 7x1ZBG1TrV5h51njkGQamDrOsKy8hPZ5YdoTMf+UNdHI8h/A+kkjcnp0fF7BqvBNXi/h5
-	 Mwa3g7pewhvsGqG04Z2DsPiA93DVAAS+nVNITs4j0R94fO3PdXHsMBvHWxum6D3SiQ+ET
-	 lwzbPvvX80l1lBOCsILAJy/o76hL2svY/xQDMZ5/hpan+vaxwzYYW+wq8jEMqUdthXiAc
-	 d5tZaEQqFI3WUZCdlJ//z876LmLm3ibm9OjktzUyrQfrr7EdvVP+X1Ql0oOQ/xo2Tyw==
+	bh=PR9ANiz22xtXEaBXX4BRQ3wZDMWTiV0c4emhEhVlTaI=;
+	b=viXH86MhnXzPlDY06F3+2rhYDBna0OL9CL74nblHY4nO8nH2SG44TrmLtfYB20rrboF9
+	 UOqmywlUO4U+Ikcwb9hSwwhw7v6dyXsQU8hVQd9mOoF+eeSXdIKlYHaj+wAK2Qksb/byi
+	 /zj18CcNAW4AS7Ot3uY4rmiMbnn6oqiOIZq9nkLnyHhOL45cl2z8uXQHiUSzSwDLWuMeu
+	 n4UHNkyGAHWCjwgcMnMxCJaZ+haJX4Q5YlX+R4gqzAGQhxWDNSE9t/RAWsgk/glxMaRG0
+	 DufkvtwpjtIHZjrzKiQ1rFa4cdejIYG8S45dAqbtOp8DVWDN4rESl0dg0JG+ZtrueMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=1g4.org;
 	spf=pass smtp.mailfrom=1g4.org;
-	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b="YZZ/mP7D";
-	arc=none smtp.remote-ip=79.135.106.100
-Received: from mail-106100.protonmail.ch (mail-106100.protonmail.ch [79.135.106.100])
+	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b="GC/4JZXq";
+	arc=none smtp.remote-ip=109.224.244.119
+Received: from mail-244119.protonmail.ch (mail-244119.protonmail.ch [109.224.244.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CBA1606A31D;
-	Tue,  8 Dec 2026 03:53:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CBA1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1302606A32F
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 03:53:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1302606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=YZZ/mP7D
+	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=GC/4JZXq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
-	s=protonmail; t=1796701992; x=1796961192;
-	bh=3gxb5K+hvOrmTXWuNf1d0jBYLKOKsPeQMNW1WS+gIUc=;
+	s=protonmail; t=1796702000; x=1796961200;
+	bh=PR9ANiz22xtXEaBXX4BRQ3wZDMWTiV0c4emhEhVlTaI=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=YZZ/mP7DcCgwc0InTJ5Ct/HGWIlnaCXYRgeoGAIK8juS4iFakK+9cuEg8CO4+qbgG
-	 1auSSeCAhmHTYWWGPdAUniWNwQULMRzwNycNWwpKbdkD1c6Jvq1aHWebZV7S70R+FY
-	 bJbnGV3vLgRU6XcABtQhkrf2Z58NaEua5Xl51jJmEn6lqDxgSTCO7ePzfwQSt4tTRP
-	 lJf2ZN+Tic1kAHyWgrXyousTX/fBYvRskCeEFHDVxDrvQpbsQuTZ3Lg/KcRxP0U0MM
-	 IMZnlGEYX+wBmbT8Isu7XBV3Yps+KaVLZ8oOLVr1zXLfEE/KkVXRKmemZZeWFwa6i3
-	 iLhPp/1abV8OA==
-Date: Tue, 08 Dec 2026 03:53:07 +0000
+	b=GC/4JZXq+riEwkbEPSw9xDQ+MTQ1+0pGvnfKdUiNzTeVu8weFB/j4aL99jWk17lE4
+	 GKZF+hzJ+5mnAdVKVyB5AXfniV/JdNQfFvA1F2H4hh87gvWKvGxLVPaX55B+7rqx4t
+	 taQQglCfl+yCu2XETbHX9GW8dawvs6KRiWKdKz+QRdIT1R73SX9ShRlWkWnNIvESfB
+	 WQHMrHZyp7DMI98avz9lytuPDhUBmGCMSwraYZKB0lyf+ihnotDkvJdOuYZWHaVy24
+	 EXM1JDfhMsGSKQLpRtg2uaY4zHvb33qzke1xLOzLnQCOh8/yZZcZ7TiPTAxSQmzv3W
+	 RFiF+P5pdHf2g==
+Date: Tue, 08 Dec 2026 03:53:15 +0000
 To: bpf@vger.kernel.org
 From: Paul Moses <p@1g4.org>
 Cc: netdev@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, edumazet@kernel.org, ncardwell@google.com, Paul Moses <p@1g4.org>
-Subject: [PATCH bpf 1/3] bpf: Snapshot TCP header options before validation
-Message-ID: <20261208035253.665405-2-p@1g4.org>
+Subject: [PATCH bpf 3/3] bpf: Validate TCP option lengths in bpf_tcp_ops_store_hdr_opt()
+Message-ID: <20261208035253.665405-4-p@1g4.org>
 In-Reply-To: <20261208035253.665405-1-p@1g4.org>
 References: <20261208035253.665405-1-p@1g4.org>
 Feedback-ID: 8253658:user:proton
-X-Pm-Message-ID: 3a1c44e141618c1dfcbefd6bd52296566685b22b
+X-Pm-Message-ID: 33787fbe2f08c99c16c3d0fd1233f3c653478d9a
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -67,68 +67,94 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-bpf_store_hdr_opt() reads the kind and length from the caller's buffer
-and checks for a duplicate before copying the option to the TCP header.
-If the buffer changes between the check and the copy, the option in
-the header can differ from the one the helper checked.
+bpf_tcp_ops_store_hdr_opt() looks for the first NOP in the reservation.
+If an option length exceeds the bytes left, op advances past opend.
+The writer then stores opend - op in the unsigned remaining_opt_len.
+If the length byte is missing, the walk stops at the kind byte and
+the writer treats it as free space.
 
-Copy at most MAX_TCP_OPTION_SPACE bytes to the stack and use that copy
-for the checks and the write. Keep the check against the caller's
-buffer length so the helper still returns -EINVAL for a truncated
-option and -ENOSPC for one too large to fit.
+Check the starting offset against the header length and each option
+length against the bytes left. Return -EFAULT for a malformed option
+and -ENOSPC if EOL ends the list. The first NOP still marks the start
+of free space.
 
-Fixes: 0813a841566f ("bpf: tcp: Allow bpf prog to write and parse TCP heade=
-r option")
-Cc: stable@vger.kernel.org
+Fixes: 3bb54768fe3e ("bpf: tcp: Support parse/len/write header option hooks=
+ in bpf_tcp_ops")
 Signed-off-by: Paul Moses <p@1g4.org>
 ---
- net/core/filter.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ net/ipv4/bpf_tcp_ops.c | 51 ++++++++++++++++++++++++++----------------
+ 1 file changed, 32 insertions(+), 19 deletions(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index ea20fd2be65c..d4c5b7715cd2 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -8277,14 +8277,15 @@ int __bpf_sock_ops_store_hdr_opt(struct bpf_sock_op=
-s_kern *bpf_sock,
- =09=09=09=09 const void *from, u32 len, u64 flags)
+diff --git a/net/ipv4/bpf_tcp_ops.c b/net/ipv4/bpf_tcp_ops.c
+index 432ca0783771..c6e0449666dc 100644
+--- a/net/ipv4/bpf_tcp_ops.c
++++ b/net/ipv4/bpf_tcp_ops.c
+@@ -102,32 +102,45 @@ static struct bpf_tcp_ops __bpf_tcp_ops =3D {
+ =09.dequeue_rcvq =3D dequeue_rcvq_stub,
+ };
+=20
++static int bpf_tcp_ops_append_off(const u8 *hdr, u32 off, u32 end)
++{
++=09if (off > end)
++=09=09return -EFAULT;
++
++=09while (off < end && hdr[off] !=3D TCPOPT_NOP) {
++=09=09u8 olen;
++
++=09=09if (hdr[off] =3D=3D TCPOPT_EOL)
++=09=09=09return -ENOSPC;
++=09=09if (end - off < 2)
++=09=09=09return -EFAULT;
++=09=09olen =3D hdr[off + 1];
++=09=09if (olen < 2 || olen > end - off)
++=09=09=09return -EFAULT;
++=09=09off +=3D olen;
++=09}
++
++=09return off;
++}
++
+ BPF_CALL_4(bpf_tcp_ops_store_hdr_opt, void *, ctx, const void *, from,
+ =09   u32, len, u64, flags)
  {
- =09u8 new_kind, new_kind_len, magic_len =3D 0, *opend;
--=09const u8 *op, *new_op, *magic =3D NULL;
-+=09u8 new_op[MAX_TCP_OPTION_SPACE];
-+=09const u8 *op, *magic =3D NULL;
- =09struct sk_buff *skb;
- =09bool eol;
+-=09u64 *args =3D ctx;
+-=09struct sk_buff *skb =3D (void *)(unsigned long)args[1];
+ =09struct bpf_sock_ops_kern sock_ops =3D {};
+-=09u32 opt_off =3D args[5];
+-=09u8 *op, *opend;
++=09struct sk_buff *skb;
++=09u64 *args =3D ctx;
++=09u32 hdr_len;
++=09int off;
 =20
- =09if (len < 2 || flags)
- =09=09return -EINVAL;
+-=09/*
+-=09 * bpf_tcp_ops does not keep track of the end of the written TCP header
+-=09 * options, so search for it every time the helper is called. The free
+-=09 * space is NOP-filled, so a TCPOPT_NOP ends the search rather than bei=
+ng
+-=09 * skipped as in a normal option walk in sockops.
+-=09 */
+-=09op =3D skb->data + opt_off;
+-=09opend =3D skb->data + tcp_hdrlen(skb);
+-=09while (op < opend && *op !=3D TCPOPT_NOP) {
+-=09=09if (*op =3D=3D TCPOPT_EOL || op + 1 >=3D opend || op[1] < 2)
+-=09=09=09break;
+-=09=09op +=3D op[1];
+-=09}
++=09skb =3D (void *)(unsigned long)args[1];
++=09hdr_len =3D tcp_hdrlen(skb);
++=09off =3D bpf_tcp_ops_append_off(skb->data, args[5], hdr_len);
++=09if (off < 0)
++=09=09return off;
 =20
--=09new_op =3D from;
-+=09memcpy(new_op, from, min_t(u32, len, sizeof(new_op)));
- =09new_kind =3D new_op[0];
- =09new_kind_len =3D new_op[1];
+ =09sock_ops.skb =3D skb;
+-=09sock_ops.skb_data_end =3D op;
+-=09sock_ops.remaining_opt_len =3D opend - op;
++=09sock_ops.skb_data_end =3D skb->data + off;
++=09sock_ops.remaining_opt_len =3D hdr_len - off;
 =20
-@@ -8292,7 +8293,8 @@ int __bpf_sock_ops_store_hdr_opt(struct bpf_sock_ops_=
-kern *bpf_sock,
- =09    new_kind =3D=3D TCPOPT_EOL)
- =09=09return -EINVAL;
-=20
--=09if (new_kind_len > bpf_sock->remaining_opt_len)
-+=09if (new_kind_len > sizeof(new_op) ||
-+=09    new_kind_len > bpf_sock->remaining_opt_len)
- =09=09return -ENOSPC;
-=20
- =09/* 253 is another experimental kind */
-@@ -8330,7 +8332,7 @@ int __bpf_sock_ops_store_hdr_opt(struct bpf_sock_ops_=
-kern *bpf_sock,
- =09=09return -ENOSPC;
-=20
- =09/* No duplication found.  Store the header option. */
--=09memcpy(opend, from, new_kind_len);
-+=09memcpy(opend, new_op, new_kind_len);
-=20
- =09bpf_sock->remaining_opt_len -=3D new_kind_len;
- =09bpf_sock->skb_data_end +=3D new_kind_len;
+ =09return __bpf_sock_ops_store_hdr_opt(&sock_ops, from, len, flags);
+ }
 --=20
 2.56.0.lol.gf7de81456940
 
