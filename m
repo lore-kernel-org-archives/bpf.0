@@ -1,65 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743513;
-	b=zYb/BTzakXauovV13f6JwpkzzUXPH4pWbqiai6Y6xbKu0rSYjAoWF2fZdHDjhVwovMgx
-	 kgfVHNhE1n16HwbclNSgvmvMRnia3V0A+G7lfD1+VMPZjWEuT1sKczI4heQICkUUUQSK9
-	 cd94jNYMBi+OwPnHIpvdwcE7wE7T8v/5MmqFCctfaNVE1I99EXHRK0R8I61j6bOTQrcqK
-	 Uo1rdfoWMZYsLFDt94JsuFo9zxZiEU2lQWsCwYpKVLyuE66OJEpzQgIM8sEk1blwDPhI2
-	 HOvr8YwyRA9T0nbjH+wbTpW97MXLlmyL1MXoVR2HSSrm0iHxCcRFDJlQN/8EZZNBj/w==
+	t=1796743576;
+	b=igHCgnIyX7jtKhs5i9cDsJ1+e3K0R1O7s2phyZ+GcnAHVfdl4cOTGxVXjdIwmZEZmGSI
+	 Oi7qK9nJPy+u2b+1+bu8RXjwH0550FodAs5s0lBsOksV+KEXQ8kPBM0fO4OCvCOUx1JBM
+	 bGqI2QZiTvm5dJr8oLUGIuRKs3iKomP1ql1eIxMCotq0Q+rKJdSctHdxqLd16KrN6P+v+
+	 VCZesjROXKRZO4hIDjYGqf8sInjVnXsOAeKmkNEXMyPUtcQf44yDdADiMkQCoQFdWAnY+
+	 fc8AMvLq5KBN6mphJ4s2zSQTF+H4DpyHDtocsZqHwg/RVyZeM7fWFe88VpBxbgFJOtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743513;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=LfS+GmajxgOfUZsVtnBJkqkLVfur7k40RyVT7PZwNAc=;
-	b=KWexamLq+/qoCkm7lhli9b4g30G+/Hq7WH3Gk3yT0/1+YJXIHD2yqIUcKIvPUk+Omxu2
-	 2i9cLzZabUdBMtWjkgZDoDz3bQdTNTILlZbUhdAIdBpxkmOUTpuFoSsWNdlElXy8bwaUW
-	 pG1HJV4TJ3fdELiZ9qeHu5iHrHiPqedU/opNAsNv9dj580AqSNw1mf/qyCdLMKm1YMkUc
-	 QVcD8FNRlU3Vf3pyyYxVfWaDGAl4FwzsqKy7A5rpksVDjV94RAi0vlLUg6eL8oc226Cjy
-	 BfkiAvvOf1aVKtwTdBTHyJY7uJ3vls1I58W5rnmP6tUoXBPq3PckhYtOoFvrgLutTwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743576;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=dx7p5gcOQWf+ea39Ay26vXVH1eOrBo7zt8hQLh6PU1A=;
+	b=buGi7/BHBvDtWbNUk5hcgOGCLb2j3JeDXmC3oxIz0+aP6Ty6qQf3U+lm8OnPLL5FvMsN
+	 SDqnPbWhhpb81EvD6ZyPdctVhvJ8wK7i2agZJCG4ToSnzbJMkJF50S5M+KXIeJ0UV2ISN
+	 uGLLkDmArEvD3tizZfHSYlPFXHvGjlJOUdQijhKtoR/pGYBNmw9KvMXu8xTNOhBuuG3DC
+	 ikoRmNk0NTuPXMybPHrDXv4MOTlH+zKbY8wjPvvg3kFibXrlHbvlwTRwsvt7B2z58AXNo
+	 EjB02haq5zHIBqEsHyTVaR4jo9e/juNRx92cVQQw5qx7k5nLma5OcPwA21ugoh48yKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=EcbIIfcw;
-	arc=none smtp.remote-ip=216.40.44.17
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cn2WC9Jz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E13606A31D;
-	Tue,  8 Dec 2026 15:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17E13606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81977606A335;
+	Tue,  8 Dec 2026 15:26:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=EcbIIfcw
-Received: from omf06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id C046AA8B97;
-	Tue,  8 Dec 2026 15:25:03 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf06.hostedemail.com (Postfix) with ESMTPA id C5D6D20010;
-	Tue,  8 Dec 2026 15:24:58 +0000 (UTC)
-Date: Tue, 8 Dec 2026 10:24:57 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Chris Mason" <mason@kernel.org>
-Cc: mhiramat@kernel.org, petr.pavlu@suse.com,
- linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
- mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
- samitolvanen@google.com, atomlin@atomlin.com, jolsa@kernel.org,
- ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/4] tracing: Reject event references on coming
- modules
-Message-ID: <20261208102457.04ff615f@gandalf.local.home>
-In-Reply-To: <1796742253.1.5864.0@kernel.org>
-References: <20261207201254.15208-1-mason@kernel.org>
-	<20261207201254.15208-4-mason@kernel.org>
-	<20261208085608.51ea3c7f@gandalf.local.home>
-	<1796742253.1.5864.0@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cn2WC9Jz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A4DB1F00936;
+	Tue,  8 Dec 2026 15:26:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796743576;
+	bh=dx7p5gcOQWf+ea39Ay26vXVH1eOrBo7zt8hQLh6PU1A=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Cn2WC9Jz0lYfX7EW2xI1Pi2CqHbd2vOK1wwSBMRbQ+ocU1c5ZBhxrjprnWCgli788
+	 6eqBdX3zs41QYAFjeG8Q3/YGEfujP+zpfUa3yrL5Vt3Z9pfwf4hlyTs11u7L6DLgp+
+	 pRw0Pzmg1uVWiOzmCVyjIjTUAEj3Ufbtq0pH8zt/v+ejS4mVp9XepwFm0pYGTjj9KM
+	 o3/TUfA8e9AG06Ruhxaj678CkLH1nnXzFfCpXJkDSlUbRDalzOxkrIvhHr1RIG8j2i
+	 DIhfAeiv2CQdc5haWEhE54q9apPzexHZlmM02N+8umecWSNPP3Yef3oU0vQkGk5heP
+	 n3Uzq0SNd23zg==
+Message-ID: <bf4b0ccd-4aed-4ba1-8091-95c4d8cfedaf@kernel.org>
+Date: Tue, 8 Dec 2026 16:26:10 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -69,62 +51,122 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v7 0/5] veth: add Byte Queue Limits (BQL) support
+To: Simon Schippers <simon.schippers@tu-dortmund.de>, netdev@vger.kernel.org,
+ =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>
+Cc: kernel-team@cloudflare.com, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Chris Arges <carges@cloudflare.com>, Mike Freemon <mfreemon@cloudflare.com>,
+ =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+ Breno Leitao <leitao@debian.org>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, bpf@vger.kernel.org, fcarli@gmail.com,
+ Tianyi Gao <tianyi@cloudflare.com>
+References: <20260612083530.1650245-1-hawk@kernel.org>
+ <b242abfe-d022-446b-9bdb-79161f6afd3c@tu-dortmund.de>
+Content-Language: en-US
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+In-Reply-To: <b242abfe-d022-446b-9bdb-79161f6afd3c@tu-dortmund.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: h7rmm8wm1sktpbyg3xwc3gc3giusi8g4
-X-Rspamd-Server: rspamout08
-X-Rspamd-Queue-Id: C5D6D20010
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19hncbr8LsdHI1W/YpN65SNgKKml2L+Bcc=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=LfS+GmajxgOfUZsVtnBJkqkLVfur7k40RyVT7PZwNAc=; b=EcbIIfcwhrznW4DHI/6vDiLDnO3TnwK/BEEsOxJadwkUbwNBoaEoGXzfV8SOINp5nPrL9UnSMGRisTzr1AxSsaohnUBqvKPxrHhvnuvRYhVB0frtr8573fYONCIk2PNmYdqBnqdj31/qa7ZfnaxCaAgMCrNBUWzorDvuPY0B6d0=
-X-HE-Tag: 1796743498-978045
-X-HE-Meta: U2FsdGVkX19hr4HfhVJTUrnItM1tu9+rvtiLMQSNMUN2wBySEb1pInD9WaIvUni69BK3WvQZ1YG92sN6wxYjp7C/WhawMT7FYB7qSGhGUK+RkuH1owx3mvOqBDfNrmbkDpnquGd3SMOhrkntEjSk5WJ0h0jsBfM8/FZHUzo8wYeEwcOocSorFSqD1CKjiFzIWCcwhjPRBv6MKid7sa9WlJobe2iFgKVjbi7XzOVGOmtwloOW/PDf9M48QU/jYMIEtQeaybfEvU5aM3cSRJlTxDdim2a2CySMZBC3El4rFjAfl2TCh/mypLG66PcizrY/BIsOtp2GM4GJnnhk+8wjkRdCm8gzzYjlhjPhH47qL0D/1dX9Qh3uOYQV4mc9Z4QhXMRkfndxXd/2QRNa/AaXqQ==
 
-On Tue, 08 Dec 2026 10:19:31 -0500
-"Chris Mason" <mason@kernel.org> wrote:
 
-> On Tue, Dec 8, 2026, at 8:56 AM, Steven Rostedt wrote:
-> > On Mon, 07 Dec 2026 16:42:27 -0500
-> > "Chris Mason" <mason@kernel.org> wrote:
-> >   
-> > > --- a/include/linux/trace_events.h
-> > > +++ b/include/linux/trace_events.h
-> > > @@ -431,7 +431,7 @@ static inline bool trace_event_try_get_ref(struct trace_event_call *call)
-> > >  	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
-> > >  		return trace_event_dyn_try_get_ref(call);
-> > >  	else
-> > > -		return try_module_get(call->module);
-> > > +		return !strong_try_module_get(call->module);
-> > >  }  
-> > 
-> > Hmm, does this break cached events for modules? There's a feature to enable
-> > events within a module when it gets loaded:
-> > 
-> >  ~# cd /sys/kernel/tracing
-> >  ~# echo '*:mod:trace-events-sample' > set_event
-> >  ~# cat set_event
-> > *:*:mod:trace_events_sample
-> >  ~# modprobe trace-events-sample
-> >  ~# cat set_event
-> > sample-trace:foo_bar
-> > sample-trace:foo_bar_with_cond  
-> [ ... ]
+
+On 12/8/26 14:17, Simon Schippers wrote:
+> On 6/12/26 10:35, hawk@kernel.org wrote:
+>> From: Jesper Dangaard Brouer <hawk@kernel.org>
+>>
+>> This series adds BQL (Byte Queue Limits) to the veth driver, reducing
+>> latency by dynamically limiting in-flight packets in the ptr_ring and
+>> moving buffering into the qdisc where AQM algorithms can act on it.
 > 
-> No, those still work.  update_mod_cache() enables the events without
-> calling trace_event_try_get_ref().  With this series applied, your commands
-> give the same output.
+> Hi,
+> 
+> with the recent veth fixes in, I could get back to the BQL series. Here
+> is my current version, so that we don't duplicate work.
+> 
+> The changes since v7:
+>    - Move coalescing from veth into the completion cacheline of struct
+>      dql, with a new completion function, so hardware drivers are
+>      unaffected.
+>    - Read the clock only when the completions cross a step of limit/16
+>      to limit/8, instead of for every packet.
+>    - Use BQL sysfs (byte_queue_limits/coal_usecs) instead of ethtool
+>      tx-usecs, which fits better now that the window is in struct dql.
+>    - Add the missing smp_rmb() before completion. Without it, a weakly
+>      ordered CPU could read a stale num_queued in dql_completed() and
+>      hit its BUG_ON().
+> 
+> I think it is ready. The benchmarks look good, with at most 2.7% less
+> throughput without rules, and I can't think of much to improve further.
 
-In that case.
+Fine that throughput is still good, but the most important results for
+me is the AQM works which allow up to improve latency.  This is also
+part of your results[0] (reproduced below).  The results are really good
+for our production use-case that have a slow consumer (simulated with
+3500 iptables rules) RTT p99 reduced from 13.5 ms to 1.02 ms.
 
-Acked-by: Steven Rostedt <rostedt@goodmis.org>
+                                BASE                V8
+                                RTT avg  RTT p99    RTT avg  RTT p99
+   one 64 byte UDP stream,
+   3500 rules                   13.1 ms  13.5 ms    0.79 ms  1.02 ms
+   pktgen, 1000 rules           3.26 ms  3.72 ms    0.24 ms  0.29 ms
+   pktgen, 100 rules            0.38 ms  0.44 ms    0.19 ms  0.25 ms
+   two UDP streams, 100 rules   0.61 ms  0.69 ms    0.30 ms  0.68 ms
+
+[0] 
+https://github.com/simoschip2000/veth-txq-wake-bench/tree/main/veth-bql#results
+
+> The only idea I have left is to end the NAPI poll early with softirq
+> NAPI. That lowered the latency there, but the patch was too ugly and it
+> can be addressed separately.
+> 
+
+Our latest trick is to change the scheduler priority of the threaded
+NAPI threads.  It has a significant latency improvement to change the
+EEVDF time slice (e.g. 300 usec instead of 2.8ms our default) and this
+can be combined with a negative nice value (e.g. at -10 nice we see
+packet latency gets close to RT policy, but the kthread stays a normal
+policy task). (No kernel changes needed - except Tianyi's changes for
+making it easier to get the PIDs for veth - c6d21717a602 ("veth: link RX
+queues to their NAPI instances") (Author: Tianyi Gao))
+
+
+> I now benchmark with my new veth-txq-wake-bench [1] instead of
+> veth-backpressure-performance-testing. The commands and results for
+> this series are in veth-bql/README.md.
+
+[0]
 
 > 
-> > I need to add a selftest to test this feature.  
-> 
-> It looks like your event-mod.tc already tests it, and it passes with this
-> series.
-> 
+> I added you both as Co-developed-by to patches 1, 3 and 4, as they
+> build on your work up to v7. Is that okay with you? If so, please send
+> me your Signed-off-by.
 
-Heh, I should have checked. I was more competent than I thought I was ;-)
+This is okay with me.
 
--- Steve
+Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
+
+> 
+> How should we continue? Should I post this as v8?
+
+Yes, awesome! It would be awesome if you takeover the BQL patchset and
+post this as V8.  (It was on my todo list for this week, but I've been
+sick since the weekend). It makes sense that you takeover given your
+recent changes to veth (e.g. the __ptr_ring_check_produce() tricks).
+
+I see you have dropped the watchdog changes.  I guess, I will pursue
+those changes myself (in net-next as Willem just asked me to drop the
+net-git tree change for the watchdog).
+
+--Jesper
+
+> 
+> [1] https://github.com/simoschip2000/veth-txq-wake-bench
+> 
+> Thanks,
+> Simon
+
