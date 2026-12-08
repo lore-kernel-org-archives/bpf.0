@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796725324;
-	b=t5dendn2QrRzFzf3/TIIUlA8Vns6LrOPPmtefWyJls0uCC8tkMDRIyZLBM1eEEpR9KcK
-	 zQ1ytsc3d/AiDj0mG4lmDve3hx3SP1VLg+UZ9CTXfxrPrjQkoPQVNuzfJjHNrFTQKBdyJ
-	 ZObSn8FnxtfKMhG4hvQ5mS/6b7+zSkR+TJ4xPHxUngFdtgoHdzvSo8WU5GFoOO+mrBt6C
-	 7FrKFzPgQSAsoepWO3ewceprbjT72abml/IXpVXgtSLhY8uLZUmuCiYOHS3dvEMmmYPBG
-	 /bAqVeu5G85K3U+0F2evFhW3AOhBIPa+0dWmP+2PVMANKsCkK6y2G+4K+JoLifCy9zA==
+	b=XqRlWWrc5HooVEb8IU4nLuiqeagDWJSU+1/Rqa0TPW8CciIWSNURXfIwpt5w5atCPfWc
+	 F0OtBflsGuqInbplvtdoe5ZkMZjin4BOxOHXqNU9w/ZC2w5durgoGQJWCU4Jakmm2YTpL
+	 AMyfSn0bdhH5p7+zRiuyfbWbDTxah3vljtaYoW15wLjYnLQblkMZ4P1GV1sRopzvY1qo+
+	 YB+9yFwJNJK5pWAQRKwQQG8hvJtUqZtbHzo1w95cwDSwL5pRS7qcPL/X+9uk6lPaE5O5t
+	 h+Boz+9bYRsWSyZhkuqeQ8g5vK2nq3l1nCxcH2g0ft3+ZObvWeGCml4Oesr6EItlooQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796725324;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=e7gO2oyKg/bgQMWqMeuguTECfCDco2ZG6sWXe6eK7RY=;
-	b=GdtSXlEve2CDwmSIju3YCzrV5pup3cCFVmTe6LgO0vdctLKn1m1MfdYwbyLWM7OK/Uyo
-	 IuU77YnxhL13ExAUGwm2pD+7/hwCijnlrIh/QhiSAgrw0W03vOzSfuN/yA16biIRymzie
-	 9goAgdIx/4u7pPeN78mBv48tm1z4PvvW4flefzWTs4+ST6nazUr6dbzUOhVM92iaz/W7N
-	 91MDO3xdcZ+A1jUxk96HDSp8hFODmp7p7jLqZ+jbFJWvqVhDx9Qdfn0E7/NZ2wo0R2/QG
-	 XHHlaGotj/kzF+C++ADu+5+aEasAZjqQDSLXyoh7EEPg957BbgxalfBDuxuYQpguftw==
+	bh=h8XdQMZ9li86Mvc8ZNk74/jAOqWF3Ze1O2GOz6XWBWw=;
+	b=5AyOU7u+jugFDTPNB7a4qj4/ilYM6xwICLDtBAkoSLKHnapdDC8sIWKb9saDRdJqYGCH
+	 uI68P2IosPTXaxKi5+51icl5LbFnkCWEJ8akxyWTNw17LptHG2SIkK8TriNaogX8eG0Zo
+	 Je5n0zG8sjL0G704oHuTy30Y+bvLi4BHGl9vVFqD+8xqWA7T38wTn/v2I//fGFkd85HRj
+	 t4zZ2wmh2ELmgLu04/h5bSFLi/2+0e8mDHcKotDa3eHVBf0xBAxQ5hVDbvuea8gu9Lb/M
+	 C0NXVP7uiAb1X/BdHgIG0xvZawuamvnQM1d15Ytogimaw9C84fDu9zyQndtK0rotI3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2OoUz1C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M5pNYy/z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6455606A330
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 10:22:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9545606A31D
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 10:22:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2OoUz1C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8D661F0092B;
-	Tue,  8 Dec 2026 10:22:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5pNYy/z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4572D1F00936;
+	Tue,  8 Dec 2026 10:22:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796725323;
-	bh=e7gO2oyKg/bgQMWqMeuguTECfCDco2ZG6sWXe6eK7RY=;
+	s=k20260515; t=1796725324;
+	bh=h8XdQMZ9li86Mvc8ZNk74/jAOqWF3Ze1O2GOz6XWBWw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A2OoUz1CVtsH3Rnob0LynJcZC4ODV8oaRo7i6+9INLpLdXWW9NFcsQm0c5mfmmMCY
-	 Oocx/r2zspF4D7/giCwT7nhATZDNlsl+osp3J+ozWzldH8Mi/EWcceC6PIlQKLhM0N
-	 9hRJFpiKk/aL7ZvoJoJy4pF0l11qqQPp3YVpdHI2Wn0ovPfLuT+htpB5HGUIddFRkN
-	 mgfhPt9XYbkj8eRviySRt6zJ5hWDQk0j2zP5hYoXDWBG4jOesqQkvSqb6Wr0ZdiWyk
-	 1Gr91jDYcjMUC37+ZFeI0VNvLGYr0TLDQHAGfE/8m5YIkuJ5WQAieXFEktsX4rwPQL
-	 eYP6fmYIucJzg==
-Message-ID: <sashiko-outbox-256174@kernel.org>
+	b=M5pNYy/z/MDJUFAvCJmvQ7Zwrx6AXhJtGXsTqpNOpKk+wvkkQLOQflPyezqeVAPvh
+	 tFSKMShcsxvdqfeif8g/MLhfRY2QmFlzaq4CqMSggFHWvhir8zYIBrT59Jxf7zPtZl
+	 HNYR9c9ASiNVzEK3YJMszfa9a1WLedOTrfQ2JJhMpnr8FvPOrTW4B1Xza912B+Gxk6
+	 BsM2dgKlWKVfifJseLI0/Qn6qTbEyeYgDI/usFzWjnNKt5D6jZNvKz/WoUR12g4ofB
+	 o+bOlV6zP9IhlBf6gPqkpjbzzCXJC0Sxtnvx22X0FYkyhn7Ws74HGsyxDkDs9f9xug
+	 XGEduXl35LXIw==
+Message-ID: <sashiko-outbox-256175@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2 09/10] ice: program multicast magic wake before
- tearing down the main VSI
+Subject: Re: [PATCH net v2 10/10] ice: fix unsigned stat widths
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Petr Oros" <poros@redhat.com>
 Cc: intel-wired-lan@lists.osuosl.org, bpf@vger.kernel.org
-In-Reply-To: <20261207102028.1027184-10-poros@redhat.com>
+In-Reply-To: <20261207102028.1027184-11-poros@redhat.com>
 References: <20261207102028.1027184-1-poros@redhat.com>
- <20261207102028.1027184-10-poros@redhat.com>
+ <20261207102028.1027184-11-poros@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -65,62 +64,57 @@ Date: Tue, 08 Dec 2026 10:22:03 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ice: ice_setup_mc_magic_wake() before ice_unload() races with
-  MAC and WoL
+- [Low] ice: unlocked u64 stat widening risks 32-bit tearing in ice_vsi
 --
 
-commit b7b70997d470305d03eee2b390e1dc110c96347f
+commit ee867f9ea5517ab18dfbc5cec33bb546230584b0
 Author: Petr Oros <poros@redhat.com>
 
-ice: program multicast magic wake before tearing down the main VSI
+ice: fix unsigned stat widths
 
-This commit moves the call to ice_setup_mc_magic_wake() in ice_remove()
-earlier, before devlink teardown, ice_unload(), and ice_deinit(), so the
-main VSI and its netdev are still present when programming multicast
-magic packet wake.
+This commit widens tx_restart, tx_busy, rx_buf_failed, and rx_page_failed in
+struct ice_vsi from u32 to u64 to prevent truncation of 64-bit per-ring
+counter sums.
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethe=
-rnet/intel/ice/ice_main.c
-> index bbc20f362c440..0d5ab4b9768c1 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_main.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-> @@ -5394,6 +5394,8 @@ static void ice_remove(struct pci_dev *pdev)
->  	if (!ice_is_safe_mode(pf))
->  		ice_remove_arfs(pf);
-> =20
-> +	ice_setup_mc_magic_wake(pf);
-> +
->  	devl_lock(priv_to_devlink(pf));
->  	ice_dealloc_all_dynamic_ports(pf);
->  	ice_deinit_devlink(pf);
+> diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/=
+intel/ice/ice.h
+> index 432da05c48c08..a14e290ef27af 100644
+> --- a/drivers/net/ethernet/intel/ice/ice.h
+> +++ b/drivers/net/ethernet/intel/ice/ice.h
+> @@ -345,10 +345,10 @@ struct ice_vsi {
+>  	u64 tx_linearize;
+>  	DECLARE_BITMAP(state, ICE_VSI_STATE_NBITS);
+>  	unsigned int current_netdev_flags;
+> -	u32 tx_restart;
+> -	u32 tx_busy;
+> -	u32 rx_buf_failed;
+> -	u32 rx_page_failed;
+> +	u64 tx_restart;
+> +	u64 tx_busy;
+> +	u64 rx_buf_failed;
+> +	u64 rx_page_failed;
+>  	u16 num_q_vectors;
+>  	/* tell if only dynamic irq allocation is allowed */
+>  	bool irq_dyn_alloc;
 
-[Severity: Medium]
-Can calling ice_setup_mc_magic_wake() before ice_unload() allow
-ice_set_mac_address() to overwrite the firmware WoL flags?
+[Severity: Low]
+Can widening tx_restart, tx_busy, rx_buf_failed, and rx_page_failed to plain
+u64 introduce 64-bit load/store tearing on 32-bit architectures?
 
-During ice_unload() -> ice_unregister_netdev(), NETDEV_UNREGISTER runs
-while ICE_DOWN is still clear.  On a bonded interface with a non-permanent
-MAC, __bond_release_one() restores the permanent MAC via
-ice_set_mac_address().
+CONFIG_ICE does not depend on 64BIT.  Because ICE_VSI_STAT() computes the
+field size with sizeof_field(), __ice_get_ethtool_stats() now reads these
+counters with plain *(u64 *)p loads while ice_update_vsi_ring_stats() writes
+them with plain stores without locking or u64_stats_sync:
 
-Because ICE_DOWN is clear, ice_set_mac_address() sends
-ice_aq_manage_mac_write() with only ICE_AQC_MAN_MAC_UPDATE_LAA_WOL,
-clearing ICE_AQC_MAN_MAC_WR_MC_MAG_EN and
-ICE_AQC_MAN_MAC_WR_WOL_LAA_PFR_KEEP.
+CPU0                                CPU1
+ice_get_stats64()                   __ice_get_ethtool_stats()
+  ice_update_vsi_ring_stats()
+    vsi->tx_restart =3D ...             *(u64 *)p  <-- torn 64-bit load
 
-While vsi->netdev is still registered, ice_setup_mc_magic_wake() also
-reads vsi->netdev->dev_addr without rtnl_lock() or netif_addr_lock_bh(),
-which is a data race with eth_hw_addr_set() in ice_set_mac_address() and
-can read a torn MAC address or lose wake flags to a concurrent MAC change.
-
-Similarly, checking pf->wol_ena before ice_unregister_netdev() while
-ice_set_wake() reads it afterward races with ice_set_wol(), leaving
-firmware wake state out of sync with PFPM_APM and PFPM_WUFC.
-
-Calling ice_setup_mc_magic_wake() after ice_unregister_netdev() completes
-and before ice_decfg_netdev() frees vsi->netdev would avoid both the
-NETDEV_UNREGISTER overwrite and the concurrent netdev and ethtool races.
+On 32-bit systems, a concurrent update during a 2^32 rollover tears across
+the two 32-bit halves and returns a transient bogus ethtool -S value.  Using
+atomic64_t or synchronizing updates and reads would prevent tearing.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207102028.1027=
-184-1-poros@redhat.com?part=3D9
+184-1-poros@redhat.com?part=3D10
