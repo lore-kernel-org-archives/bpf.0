@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726000;
-	b=jnR/Z/Xbz06QdbbcMsrfi9B07Vo46OZpIgDw2D1feIA916WD5+8NrXxKrZ+CZm6eUJNV
-	 HgL+XiTN5Qv0gxqxlgTdkUl9avGvVO9OcYvqvwyYLSSlwztCo5fX0fB5cKXsfnSjfp6Xn
-	 ugv0uuFbM003HN1zMGcf+g4ZtHiTo4yclx+6dEoDG2S757EYaCSk+/UXv+FWu7C+iyxdB
-	 0M9wMQX7ndprvVobI/yLcELsRN10MePwXyfoOLAwMiOB1ANPzneohpNG9utt8YCJZmH5J
-	 8/BsUS1J2GaKfOSSlXMN1F3wrTXLiY3REPq3RdefldxAvSRkBLNoqgsDNFnMEVFWcaw==
+	t=1796726001;
+	b=haDiC9lL0mxRRoFEWM/1HdNoHWcPirN+KrVdWxmCFYQ1irpFbEpNjOrz3kZcDDnidz46
+	 8nKtDzZ7CHe8OM7pKpZ3urk3MQwi3kFh8TTJOpACrNQK7fKp2dOlqTgjwQeARx1FX/e5F
+	 h1VK3g1b/LIpYCJhYXuYZkM0VvQMvLNDU3Jz57sa9Ck0NUt+2VAXSpePMryqLUsR6odgu
+	 ynDIMwK/oQZokCx06tmWfvgb3OAWDYsYXnJwbAOu8UCvVviwbSuYT16WsWlnqFGYK3B0q
+	 k58TbpyHxYPfsLqX6KLkB2yaa5COQ3zL/eS5YSOC9TkagN/Beh8nfjTi+AHWrRl78Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726001;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
 	 X-Msg-Generator:Content-Type:CMS-TYPE:X-CPGSPASS:cpgsPolicy:
 	 X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=05zzlF6eDb4/6CMS3Y5DdrqsxTH5Obh63ULjC3oyeC8=;
-	b=hXe4UZKyO96NU2WPl+yju6QKX1zeHnKwUU4t5lHAYV68W7VHzUHd4F/Oeauxm5HyFd61
-	 r/vdc2artwwSLVCHVgw7j6v5av4s7RceTMVfFyheD/eobJNzL0/ZBqt1e+RcIB0pc3AMr
-	 T4FZTUHh8wL8JFJduPS0oaCGGX/DPaALNCMYPqGApsMIgEh5d37sinYFJWRfc2Vt+V/sx
-	 0aRvoZaS8UwS8IwEC6XAiY1X2iCi+Zl3qhX7hcWs8Osyv33CjwzyZa/qu8H1C7L8qIkBe
-	 q7r7oGlc3uDd6kwJNJaQnaPM1VMdMzbXQQfQtQWDYH4Gwmr3q5ohv2viuWCJL8ecbtw==
+	bh=rV2gbajgk4dnLwAeeKF1YBpKKhkrHo183cxH//Ntq5w=;
+	b=CiR69CPQBEqXnZIj9D1EeaDz5l9MKpjOdncDFa+RFlsGcXOCCauUGLGBlImbh0WYGvlX
+	 +Yqoj8hZ5btRKOcd2tc4HMcO4e4ySV7krEEjgFsq6UxPTGhn7LXL8aT3Isrd/DT0ay/hG
+	 iV+M2BtWo2wp/S+0bA8H6xkFy6xrzdgJdk11zRMDH0y8SW/epzUMQFvB5PUlvgeSqDOZG
+	 P7+Uy5od2utWQh/CZE2y35DlO1nKuARxW9ZFKJx8BxxxGXEnWj9eLmVQsj9bMBeahOYCz
+	 dxMMN4YFRsqlQVyH7f3trxsBZQJQ9ZspXNian6P3vYBRTyUsB6Tmp6vI9J0BItzGGJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=s6tJ1Bbl;
-	arc=none smtp.remote-ip=203.254.224.24
-Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=DJkFoWem;
+	arc=none smtp.remote-ip=203.254.224.25
+Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68663606A333
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 10:33:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68663606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5AC2606A33A
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 10:33:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5AC2606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=s6tJ1Bbl
-Received: from epcas5p3.samsung.com (unknown [182.195.41.41])
-	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261208103317epoutp0136bb80d856c3f3b1a89ffcf32f03c19c~vQMZs6ZfO2778927789epoutp01j
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 10:33:17 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261208103317epoutp0136bb80d856c3f3b1a89ffcf32f03c19c~vQMZs6ZfO2778927789epoutp01j
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=DJkFoWem
+Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261208103312epoutp023cb108d82197278fbd289aaf97d40672~vQMVl_XsK0372303723epoutp02B
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 10:33:12 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261208103312epoutp023cb108d82197278fbd289aaf97d40672~vQMVl_XsK0372303723epoutp02B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796725997;
-	bh=05zzlF6eDb4/6CMS3Y5DdrqsxTH5Obh63ULjC3oyeC8=;
+	s=mail20170921; t=1796725992;
+	bh=rV2gbajgk4dnLwAeeKF1YBpKKhkrHo183cxH//Ntq5w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=s6tJ1BblIWsFwe/y7/Cu6Af4AOHMRU5i0zBvzE4om/x2iDSYFviOPVuzGqk6SNQ4c
-	 +cUvwLJ1JvZqNDvwKLyqyU1MuDHaX5if/f/wSVKn0lHbsvT6ZFxmcP57yZVlxvpgQf
-	 zxp7TptqYkWQvg5XuUGpK68irKrqKDyoq8ORZ35s=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
-	20261208103316epcas5p10f0cdb383059a1212e999e8202141bfb~vQMZC_uZz2130821308epcas5p1t;
-	Tue,  8 Dec 2026 10:33:16 +0000 (GMT)
-Received: from epcas5p2.samsung.com (unknown [182.195.38.88]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jkFfz6L3jz3hhT7; Tue,  8 Dec
-	2026 10:33:15 +0000 (GMT)
+	b=DJkFoWemGgkwstSGGrJYE4VJl4GxsoujxoRYK9FyJDbD5ZZ1rRYLVlqOhEj/d8Hn+
+	 71tjK5MDX2S5dpJHtLWsK5GuboXKmyNTNDNQW9La8/8B2oHH9/8odtPySFbN0gpTgs
+	 D9RQDACIYjmvf7WzgFk5uVF0cP5XkPlJiQdA2fEc=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas5p4.samsung.com (KnoxPortal) with ESMTPS id
+	20261208103312epcas5p4cff164cfae70173c67c0a74fad566129~vQMU_oCVj2452624526epcas5p4e;
+	Tue,  8 Dec 2026 10:33:12 +0000 (GMT)
+Received: from epcas5p2.samsung.com (unknown [182.195.38.93]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jkFfv3sp9z6B9m7; Tue,  8 Dec
+	2026 10:33:11 +0000 (GMT)
 Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261208103315epcas5p170771eca0242954adc65f6b8cb481936~vQMXl6hrC2838528385epcas5p13;
-	Tue,  8 Dec 2026 10:33:15 +0000 (GMT)
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261208103310epcas5p2b75eef0d5f9a482517fcdf7ae4c686fa~vQMTxeVzb1910719107epcas5p2E;
+	Tue,  8 Dec 2026 10:33:10 +0000 (GMT)
 Received: from ws2030076956.sa.corp.samsungelectronics.net (unknown
 	[107.99.235.31]) by epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261208103311epsmtip1e856dc0b8d8a1fe8b92b8a0d83d7c142~vQMUAtybF3042330423epsmtip1I;
-	Tue,  8 Dec 2026 10:33:11 +0000 (GMT)
+	20261208103307epsmtip192bb6e728da31def5c5c7542853cffee~vQMQLmC713054330543epsmtip13;
+	Tue,  8 Dec 2026 10:33:06 +0000 (GMT)
 From: Irlanki Sandeep <irlanki.s@samsung.com>
 To: kuniyu@google.com
 Cc: alexei.starovoitov@gmail.com, ameryhung@gmail.com, andrii@kernel.org,
@@ -72,12 +72,12 @@ Cc: alexei.starovoitov@gmail.com, ameryhung@gmail.com, andrii@kernel.org,
 	r.kumawat@samsung.com, raj.kumars@samsung.com, ramyashree.s@samsung.com,
 	sharmasagarika@google.com, sporeba@google.com, srihari.k@samsung.com,
 	ts413.lee@samsung.com
-Subject: [PATCH bpf-next v11 1/2] bpf: tcp: add ecn_init callback to
- bpf_tcp_ops for per-connection ECN
-Date: Tue,  8 Dec 2026 16:03:55 +0530
-Message-Id: <20261208103356.495507-2-irlanki.s@samsung.com>
+Subject: [PATCH bpf-next v11 0/2] bpf: tcp: add ecn_init callback to
+ bpf_tcp_ops
+Date: Tue,  8 Dec 2026 16:03:54 +0530
+Message-Id: <20261208103356.495507-1-irlanki.s@samsung.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208103356.495507-1-irlanki.s@samsung.com>
+In-Reply-To: <20261127132411.2523201-1-irlanki.s@samsung.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -88,242 +88,116 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261208103315epcas5p170771eca0242954adc65f6b8cb481936
+X-CMS-MailID: 20261208103310epcas5p2b75eef0d5f9a482517fcdf7ae4c686fa
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
 CMS-TYPE: 105P
 X-CPGSPASS: Y
 cpgsPolicy: CPGSC10-065,Y
 X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261208103315epcas5p170771eca0242954adc65f6b8cb481936
+X-CMS-RootMailID: 20261208103310epcas5p2b75eef0d5f9a482517fcdf7ae4c686fa
 References: <20261127132411.2523201-1-irlanki.s@samsung.com>
-	<20261208103356.495507-1-irlanki.s@samsung.com>
-	<CGME20261208103315epcas5p170771eca0242954adc65f6b8cb481936@epcas5p1.samsung.com>
+	<CGME20261208103310epcas5p2b75eef0d5f9a482517fcdf7ae4c686fa@epcas5p2.samsung.com>
 
-TCP ECN and Accurate ECN (AccECN) negotiation are currently decided
-globally by the net.ipv4.tcp_ecn sysctl; the per-route knob
-(RTAX_FEATURE_ECN) can only force-enable classic ECN on a path. This
-lacks the granularity required for per-application and per-connection
-ECN policies in multi-application runtimes such as Android.
+Hi,
 
-ECN/L4S selection is an application-level property, not only a path
-property: on the exact same route, latency-sensitive applications
-(real-time gaming, interactive video/VoIP, low-latency messaging)
-benefit from negotiating AccECN for low-queuing-delay L4S treatment,
-while bulk background transfers or legacy applications in other
-cgroups prefer classic RFC3168 ECN, or no ECN at all where middlebox
-traversal is a concern. On the passive side, a server may further
-want to decide the ECN mode per peer at handshake time. RTAX_FEATURE_ECN
-cannot select AccECN, and it cannot distinguish applications that share
-one route.
+This series adds an 'ecn_init' callback to struct bpf_tcp_ops. A
+cgroup-attached BPF program can use it to choose the ECN mode (off,
+RFC3168, or AccECN) for each connection during the handshake. The
+net.ipv4.tcp_ecn sysctl stays the default: the program sees it through
+bpf_get_retval(), and out-of-range return values fall back to it.
 
-To support this without adding per-socket state to struct tcp_sock or
-resorting to the legacy sock_ops interface, add an 'ecn_init' callback
-to struct bpf_tcp_ops, following the existing timeout_init()/
-rwnd_init() pattern. The ECN mode is only consulted once per handshake,
-so the kernel queries the BPF program via tcp_ecn_init_bpf() when the
-sysctl value is read: before the SYN is built on active open, and on
-passive open only when the incoming SYN requests ECN (AccECN or
-ECE+CWR), where the program sees the listener and the request_sock and
-can thus decide per peer. The sysctl value is passed to the program as
-the default via bpf_get_retval(); an out-of-range return keeps it. With
-syncookies the request_sock is allocated without a listener, so
-sk_to_full_sk() returns NULL in bpf_tcp_ops_call_int() and the program
-is not invoked; the sysctl and route decide as before, which matches
-the ACK path, where cookie_ecn_ok() only knows the sysctl and the
-route. No negotiated-mode state is stored; the decision taken at
-handshake time stands for the connection. The struct_ops program is
-attached per-cgroup, giving the per-application policy point
-(containers, Android app sandboxes).
-
-Document the sysctl precedence in ip-sysctl.rst.
-
-Signed-off-by: Irlanki Sandeep <irlanki.s@samsung.com>
----
 v10 -> v11:
  - Correct the syncookie description in the commit message: the
    request_sock is allocated, but without a listener (BPF CI).
  - Add a comment at the tcp_ecn_create_request() call site explaining
    why syncookies skip the BPF program (BPF CI).
 
- Documentation/networking/ip-sysctl.rst |  8 ++++++++
- include/net/tcp.h                      |  6 ++++++
- include/net/tcp_ecn.h                  | 16 ++++++++++++++--
- net/ipv4/bpf_tcp_ops.c                 | 21 ++++++++++++++++-----
- net/ipv4/tcp_input.c                   | 16 +++++++++++++---
- 5 files changed, 57 insertions(+), 10 deletions(-)
+v9 -> v10:
+ - Split the selftests into a separate patch (2/2).
+ - Skip the ecn_init BPF call in tcp_ecn_create_request() for SYNs that
+   neither request AccECN nor carry ECE+CWR (Kuniyuki Iwashima).
+ - Sort variable declarations in reverse xmas tree order inside
+   tcp_ecn_send_syn() and tcp_ecn_create_request() (Kuniyuki Iwashima).
 
-diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
-index f7af0286341c..265746e72942 100644
---- a/Documentation/networking/ip-sysctl.rst
-+++ b/Documentation/networking/ip-sysctl.rst
-@@ -484,6 +484,14 @@ tcp_ecn - INTEGER
- 	5     AccECN               No ECN
- 	===== ==================== ====================
- 
-+	Note that a BPF program implementing the bpf_tcp_ops 'ecn_init'
-+	struct_ops callback, attached to a cgroup, can override this value
-+	per connection for the sockets of that cgroup. The callback sees
-+	this sysctl value as the default via bpf_get_retval(), and any
-+	return value outside the table above falls back to it. Connections
-+	established via syncookies are not seen by the callback and use the
-+	sysctl and route settings instead.
-+
- 	Default: 2
- 
- tcp_ecn_option - INTEGER
-diff --git a/include/net/tcp.h b/include/net/tcp.h
-index f7624ab9b420..19fd7652b1c1 100644
---- a/include/net/tcp.h
-+++ b/include/net/tcp.h
-@@ -2971,6 +2971,12 @@ struct bpf_tcp_ops {
- 	 */
- 	int (*rwnd_init)(struct sock *sk, struct request_sock *req);
- 
-+	/* Should return the ECN variant to negotiate in this handshake:
-+	 * one of net.ipv4.tcp_ecn values. bpf_get_retval() has the sysctl.
-+	 * @req as in timeout_init().
-+	 */
-+	int (*ecn_init)(struct sock *sk, struct request_sock *req);
-+
- 	/* Called when an active connection becomes established.
- 	 * @skb is the SYNACK that completed the 3WHS, or NULL for a
- 	 * TCP_REPAIR socket (tcp_finish_connect() with no skb).
-diff --git a/include/net/tcp_ecn.h b/include/net/tcp_ecn.h
-index 865d5c5a7718..4d57b4c75846 100644
---- a/include/net/tcp_ecn.h
-+++ b/include/net/tcp_ecn.h
-@@ -32,6 +32,18 @@ enum tcp_accecn_option {
- 	TCP_ACCECN_OPTION_PERSIST = 3,
- };
- 
-+/* Resolve the effective ECN mode: BPF callback or sysctl fallback */
-+static inline u8 tcp_ecn_init_bpf(struct sock *sk)
-+{
-+	u8 tcp_ecn = READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_ecn);
-+	int ret;
-+
-+	ret = bpf_tcp_ops_call_int(ecn_init, tcp_ecn, sk);
-+	if (ret < 0 || ret > TCP_ECN_IN_ACCECN_OUT_NOECN)
-+		return tcp_ecn;
-+	return ret;
-+}
-+
- /* Apply either ECT(0) or ECT(1) based on TCP_CONG_ECT_1_NEGOTIATION flag */
- static inline void INET_ECN_xmit_ect_1_negotiation(struct sock *sk)
- {
-@@ -596,10 +608,10 @@ static inline void tcp_ecn_send_synack(struct sock *sk, struct sk_buff *skb)
- /* Packet ECN state for a SYN.  */
- static inline void tcp_ecn_send_syn(struct sock *sk, struct sk_buff *skb)
- {
--	struct tcp_sock *tp = tcp_sk(sk);
- 	bool bpf_needs_ecn = tcp_bpf_ca_needs_ecn(sk);
-+	u8 tcp_ecn = tcp_ecn_init_bpf(sk);
-+	struct tcp_sock *tp = tcp_sk(sk);
- 	bool use_ecn, use_accecn;
--	u8 tcp_ecn = READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_ecn);
- 
- 	use_accecn = tcp_ecn == TCP_ECN_IN_ACCECN_OUT_ACCECN ||
- 		     tcp_ca_needs_accecn(sk);
-diff --git a/net/ipv4/bpf_tcp_ops.c b/net/ipv4/bpf_tcp_ops.c
-index 2ba73dd6c52c..785517364f0b 100644
---- a/net/ipv4/bpf_tcp_ops.c
-+++ b/net/ipv4/bpf_tcp_ops.c
-@@ -24,6 +24,14 @@ static int rwnd_init_stub(struct sock *sk, struct request_sock *req__nullable)
- 	return ctx->retval;
- }
- 
-+static int ecn_init_stub(struct sock *sk, struct request_sock *req__nullable)
-+{
-+	struct bpf_tramp_run_ctx *ctx =
-+		container_of(current->bpf_ctx, struct bpf_tramp_run_ctx, run_ctx);
-+
-+	return ctx->retval;
-+}
-+
- static void active_established_stub(struct sock *sk, struct sk_buff *skb__nullable)
- {
- }
-@@ -87,6 +95,7 @@ static void dequeue_rcvq_stub(struct sock *sk)
- static struct bpf_tcp_ops __bpf_tcp_ops = {
- 	.timeout_init = timeout_init_stub,
- 	.rwnd_init = rwnd_init_stub,
-+	.ecn_init = ecn_init_stub,
- 	.active_established = active_established_stub,
- 	.passive_established = passive_established_stub,
- 	.rto = rto_stub,
-@@ -202,10 +211,11 @@ BPF_CALL_0(bpf_tcp_ops_get_retval)
- 	struct bpf_tramp_run_ctx *ctx =
- 		container_of(current->bpf_ctx, struct bpf_tramp_run_ctx, run_ctx);
- 
--	/* bpf_get_retval() is only exposed to timeout_init/rwnd_init, which
--	 * always run via bpf_tcp_ops_call_int(). Its run_ctx carries the int
--	 * return value chained across the bpf_tcp_ops attached to the cgroup
--	 * and is this program's saved_run_ctx.
-+	/* bpf_get_retval() is only exposed to timeout_init, rwnd_init and
-+	 * ecn_init, which always run via bpf_tcp_ops_call_int(). Its
-+	 * run_ctx carries the int return value chained across the
-+	 * bpf_tcp_ops attached to the cgroup and is this program's
-+	 * saved_run_ctx.
- 	 */
- 	if (WARN_ON_ONCE(!ctx->saved_run_ctx))
- 		return 0;
-@@ -258,7 +268,8 @@ get_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
- 		return NULL;
- 	case BPF_FUNC_get_retval:
- 		if (moff == offsetof(struct bpf_tcp_ops, timeout_init) ||
--		    moff == offsetof(struct bpf_tcp_ops, rwnd_init))
-+		    moff == offsetof(struct bpf_tcp_ops, rwnd_init) ||
-+		    moff == offsetof(struct bpf_tcp_ops, ecn_init))
- 			return &bpf_tcp_ops_get_retval_proto;
- 		return NULL;
- 	case BPF_FUNC_reserve_hdr_opt:
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 46f5c4fafa8d..3d856f36be45 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -7500,13 +7500,18 @@ static void tcp_ecn_create_request(struct request_sock *req,
- 				   const struct dst_entry *dst)
- {
- 	const struct tcphdr *th = tcp_hdr(skb);
--	const struct net *net = sock_net(listen_sk);
- 	bool th_ecn = th->ece && th->cwr;
- 	bool ect, ecn_ok;
- 	u32 ecn_ok_dst;
-+	u8 tcp_ecn;
-+
-+	if (!tcp_accecn_syn_requested(th) && !th_ecn)
-+		return;
-+
-+	tcp_ecn = tcp_ecn_init_bpf((struct sock *)req);
- 
- 	if (tcp_accecn_syn_requested(th) &&
--	    (READ_ONCE(net->ipv4.sysctl_tcp_ecn) >= 3 ||
-+	    (tcp_ecn >= 3 ||
- 	     tcp_ca_needs_accecn(listen_sk))) {
- 		inet_rsk(req)->ecn_ok = 1;
- 		tcp_rsk(req)->accecn_ok = 1;
-@@ -7520,7 +7525,7 @@ static void tcp_ecn_create_request(struct request_sock *req,
- 
- 	ect = !INET_ECN_is_not_ect(TCP_SKB_CB(skb)->ip_dsfield);
- 	ecn_ok_dst = dst_feature(dst, DST_FEATURE_ECN_MASK);
--	ecn_ok = READ_ONCE(net->ipv4.sysctl_tcp_ecn) || ecn_ok_dst;
-+	ecn_ok = tcp_ecn || ecn_ok_dst;
- 
- 	if (((!ect || th->res1 || th->ae) && ecn_ok) ||
- 	    tcp_ca_needs_ecn(listen_sk) ||
-@@ -7778,6 +7783,11 @@ int tcp_conn_request(struct request_sock_ops *rsk_ops,
- 		isn = st.seq;
- 	}
- 
-+	/* With syncookies the request_sock is allocated without a listener,
-+	 * so sk_to_full_sk() returns NULL in bpf_tcp_ops_call_int() and the
-+	 * ecn_init() program is not invoked. This matches the ACK path,
-+	 * where cookie_ecn_ok() only knows the sysctl and the route.
-+	 */
- 	tcp_ecn_create_request(req, skb, sk, dst);
- 
- 	if (want_cookie) {
+v8 -> v9:
+ - Fix multi-line comment style in
+   selftests/bpf/prog_tests/bpf_tcp_ops_ecn.c (sashiko).
+ - Add copyright headers to both new selftest files.
+ - Update the bpf_get_retval() comment in net/ipv4/bpf_tcp_ops.c to
+   include ecn_init in the list of bpf_get_retval() users (BPF CI).
+
+v7 -> v8:
+ - Respin on top of bpf-next and convert from the legacy sock_ops
+   kfuncs to a bpf_tcp_ops struct_ops callback 'ecn_init' (Alexei
+   Starovoitov).
+ - Drop tp->ecn_mode, TCP_ECN_MODE_UNSPEC, tcp_ecn_mode_eff() and the
+   kfuncs; the prog is queried on demand during the handshake like
+   timeout_init()/rwnd_init(), which also enables per-peer decisions
+   on the passive side (Alexei Starovoitov).
+ - Clarify the per-application motivation (AccECN for latency-sensitive
+   apps vs bulk traffic on the same route) in the commit log (Alexei
+   Starovoitov).
+ - Drop the AccECN option kfunc to focus on ECN mode negotiation;
+   to be discussed separately.
+ - Replace the sockops selftest with a bpf_tcp_ops_ecn struct_ops
+   selftest covering IPv4 and IPv6.
+
+v6 -> v7:
+ - Document BPF_SOCK_OPS_TCP_LISTEN_CB timing window in kernel-doc
+   for both kfuncs: connections arriving before the callback runs
+   will use the sysctl value rather than per-socket overrides.
+ - Add fallback behavior note to commit message.
+ - Remove Suggested-by tag per maintainer guidance.
+
+v5 -> v6:
+ - Reject non-TCP sockets in both kfuncs with sk_is_tcp(). The TX
+   timestamping sockops callbacks run with is_fullsock set for UDP
+   sockets too, so tcp_sk() on them was an out-of-bounds write (sashiko).
+ - Fix selftest and comments: accepted children are cloned from the
+   listener and inherit ecn_mode/ecn_option (sashiko).
+ - Use standard multi-line comment style in the BPF selftests (sashiko).
+ - Document per-socket kfunc override precedence for tcp_ecn and
+   tcp_ecn_option in ip-sysctl.rst.
+ - Reword subject: the TCP_ECN/TCP_ECN_OPTION optnames no longer exist.
+
+v4 -> v5:
+ - Replaced setsockopt implementation with BPF kfuncs.
+ - Placed ecn_mode/ecn_option in the cold section of tcp_sock to avoid
+   polluting hot cachelines (suggested by Eric Dumazet).
+ - Updated Documentation/networking/net_cachelines/tcp_sock.rst.
+ - Removed userspace UAPI and documentation for the sockopt.
+ - Added new selftest for the kfunc implementation.
+
+v3 -> v4:
+ - Define TCP_ECN and TCP_ECN_OPTION in bpf_tracing_net.h to fix
+   BPF selftest compilation failure in progs/setget_sockopt.c (bpf-ci).
+
+v2 -> v3:
+ - Use READ_ONCE() when reading ecn_mode and ecn_option in
+   tcp_ecn_mode_eff() and tcp_accecn_option_eff() to prevent compiler
+   double-fetches (sashiko-bot).
+ - Move cookie_ecn_ok() to include/net/tcp_ecn.h and update syncookies.
+
+v1 -> v2:
+ - Remove unused variable 'net' in tcp_ecn_create_request() reported
+   by kernel test robot.
+
+Irlanki Sandeep (2):
+  bpf: tcp: add ecn_init callback to bpf_tcp_ops for per-connection ECN
+  selftests/bpf: add selftests for bpf_tcp_ops ecn_init
+
+ Documentation/networking/ip-sysctl.rst        |   8 +
+ include/net/tcp.h                             |   6 +
+ include/net/tcp_ecn.h                         |  16 +-
+ net/ipv4/bpf_tcp_ops.c                        |  21 +-
+ net/ipv4/tcp_input.c                          |  16 +-
+ .../bpf/prog_tests/bpf_tcp_ops_ecn.c          | 224 ++++++++++++++++++
+ .../selftests/bpf/progs/bpf_tcp_ops_ecn.c     |  57 +++++
+ 7 files changed, 338 insertions(+), 10 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_ecn.c
+ create mode 100644 tools/testing/selftests/bpf/progs/bpf_tcp_ops_ecn.c
+
 -- 
 2.34.1
 
