@@ -1,101 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796700023;
-	b=t4niAcybibSGPxh96PGZTCSM6+o3U609deLo8qh0NlzWg4HrxfWRXEPLPOKrz+XsyyHq
-	 USwZAMtyla5AqNxSaYhlkyletyCyz1db9qCA2mBv5LbvTx2CLp20pjhtc6zpnJpIZMeyD
-	 CXzLQ4ES9Z9olVeufuB3sdxz5AcNADVC/FdT1TBb+3QWBpCYl1JewOZXr84jGUMFfs5PO
-	 HGdqe/CZkzspiQliUJ/7vdn1nQ6RtofGGn+KRt7h+Cwp2mf2G+3GMcP5tDQgZpaDm+Yxt
-	 gwhUZpCeabW4M+QuP1FrA4BtcloFKbi79ikBHxnRYLC2yHGdRnU8O7w6e06pDyKdPpQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700023;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796700086;
+	b=4jKd3qkQN6E1D21uWM/j+HmhB+QpEEv1tVfo2zbJeOekJSorNf9MnrV6HEzo90ojcHDx
+	 ACqna276PJuHYwWMyJJ3IzEoI4palf1VS4Rmll2twl2rOKm/R5oZO9mOH8SKf4UbebdvU
+	 UBO3z32jdGT1oz69bdccE5RpZvBsQpoYdsbqfI0cwwOJYQbz4UtAlr9ZzDSVVdpEKfVjU
+	 A8rszLL+otZEFC/fV7fWwzi1EmoMI40UC3V8p21b6juGva3VybC50oVO/QJziToywbPSs
+	 dQ4ZJvUB0+c2GPp8V9mbTDlCUOu52eA3LzQi5BcY9MNfBFPrzsGBX0o7x29+ONNQ+JA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796700086;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uZDeMuCysnxWfK/9VKgV8Xc/nxCojuXKT+D5G1vVju0=;
-	b=LshNcgoNiEoeqqa3ktrjDuB4zybY0r7Uvf0+N5POi21TgU1uLSIRWDDtvB72ywdY+7z6
-	 B4xDeTFS6bxxKWGm2kMkJesUEF8QiS2GR9Oh+BO8mhOaCUjGIYc3M/4aBHJ7BrPCbqyY8
-	 MKxkifwzD6NNeCZ8EOKN5UtnK15dYGNkkGcrlu8+oLdvCzJmrT2cxIOTS5iWrkrs/vVdn
-	 731cKFjwNaiFhcXb+MO8x4lXA6WGgVP3ICcDzT3j/hp4GBUnPBqalkZVuh9EfODQJhuSS
-	 HWP9z7EyOuQpOXoYEEhzvOVLQsqXBOdY5kwssB0AMowlsvixG/FKNw27Cq2p7ekCujg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LFycDHyw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=enQ9YtTy6jQzIAiI58WbaLkXvch6OL/DtudPxSILZUA=;
+	b=dtWgjwHq8CwonKYh6noQ8lEgaQUaEnkLp/G+jb0+bN4w+JDQwSGMf+tLIDzn5T4xHVg2
+	 xITCNo3zRJGERuMUhxi2wRATnJ+OWHlB9KAr+fEByXO9zmWWMWWcamVZBGCYImitXeV+r
+	 gtta/71REREnRJPNYUFWT3+u4k00yd/yrqbXjVSBSADGJlbBoTvHQXRMeZIKgrTl5kdPl
+	 WrNKxTWsMZSsKWY9rAwkJMSDC+AcN970kBPix0+2JSvqJ6IuFMpazeLHRre0kznvIFs5w
+	 Bqw7w220XcvWp4+0SJ7LJ15SFVKJuHxWk/VqkzFixwL6dqCQIhcD3klavDEONDLho+w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KCg7tNjF;
+	arc=none smtp.remote-ip=209.85.221.179
+Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0476606A32F
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 03:20:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0476606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF80C606A330
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 03:21:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF80C606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LFycDHyw
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55df91cf1e0so143931cf.0
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 19:20:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796700022; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DjSm+2i5eP4k3vsTMR94IfwNqYtSm2ZNrkHMqjs4VdKAFElSBhQuHpxZhMaLFO3LtQ
-         Bc6bk/5q/NYu/fWZJH8nhUbY3IGb2xv9jXAM/YKcRow7eDz8vGIYYVqpjkwo0gIwT5NG
-         g3h6mJr5BvLYRVBP3C9DcaAkEtNgYU0STG16eT01suaCm80F6Q0SWiAAumINO4xT4jKj
-         5NRaZoDJzQ4hFNyiGQXcHAo5jn1q0BBRpq04elsIJe0+Y/MH9Z1U8nkmogtfDedEOgsy
-         hRxZi5pwkHBfqa9N9N+AFUjNvAn0nqBZjrkBorz+syYSU1B6UnXh61rbmYFDDQIq51+s
-         OPzg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=uZDeMuCysnxWfK/9VKgV8Xc/nxCojuXKT+D5G1vVju0=;
-        fh=lLEaSvJkD4MJGWoF8VVipYIDlFyNTS9wDM1h54mbXWE=;
-        b=mb1xY8M3Dva/ykfiJ5qGRkD1vIrluzzs8SKqlQVirviFnpnS9SfyD0wPZF0ywFTj0y
-         OAqEsY6XGZoEpTXaoBasUcSv+dvt354QI3H5t/4anT4tbeS3YjX17f5sunowZcgH3IPZ
-         PWUWVw5qpJuJGtr8j+NLd1OLjBm2dXckYnBLQUHVWX+GxPNB+VXBsKq3pkuQ1mD9IGoq
-         wRINAlWd/EBU/BsHdhaD8fwc/D/zre3rtda09RgTsU8NWDxdOWj1KZ9y/U/l2KvUGJvY
-         Y2hPVPFT08CYtsIEMCqjt5mXPIAPBhr7mhELVClQtQUJ8AW+ATPmIF7v885OiGXT3IZX
-         4Nxw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KCg7tNjF
+Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5f0207f83a3so331776e0c.0
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 19:21:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796700022; x=1797304822; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796700085; x=1797304885; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=uZDeMuCysnxWfK/9VKgV8Xc/nxCojuXKT+D5G1vVju0=;
-        b=LFycDHywuvWCfEVpOM/AUbi9m8V6YFbTxLa8iu6GlJo8Z3iZSY8Q3Pg5uOMOEBvaDg
-         eff9N5gaDXdfLp9Jks1DIVI2dZ40ck2CdUhGwf7ViXNrf/xH7GneoNvYwQRwtLT6KEPP
-         h+TFcLPEyUCSvOKQxSQ1qWQAc9xmwFdEFEDSDUHiiVGMI6DVGhwNNvDj3lSON6KrCNXK
-         blY3zmmAVK7kR+TwFv29yVXVAbwM63pzaLb3oArNd8eSbqICTkRl1WttIxyR1agSHmfd
-         MEDgiI+P3adaVYOIXPXYXnHK+ctN206xumaDc/z9vCO5C/JjASJ2tIRvAYKNvcqQUUvX
-         dotg==
+        bh=enQ9YtTy6jQzIAiI58WbaLkXvch6OL/DtudPxSILZUA=;
+        b=KCg7tNjFy33MRJGAQ8A8ERtDj4mlcWzBBpmT3+T+kxp0/J2c1whKibEk0GFPI9p76f
+         RtuMMhnrzXEADVFT8i0hesZZwYY7luNodHp3vrTv+UvHdOObuVtD0ZS7PgwRTy1pEOJo
+         eOdu1p0xDdEzdokOby6nEIsN4W7MTY7AxOP/NnZNdycZhRpZqlEkK5VkrlU/2BUvQoEh
+         svoNl4ZMVvj8DiVo87zkdm6FqynQii0XRLAS8O22wNIRcVRZzZVWA1xtKgqR7kZH596H
+         eDcVYBsbmQFyBX+IoxCJDxHsExGzQ4pGBrNDWtDA2O97i63Un3uu67b24IMeisTgoXeN
+         JewA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796700022; x=1797304822;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796700085; x=1797304885;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uZDeMuCysnxWfK/9VKgV8Xc/nxCojuXKT+D5G1vVju0=;
-        b=oohRseXlljPVZs8cu8fYUWzVIbsm0KOJ54Co20aOe6/XmZopbwIfHfhJLKW4ehPKZP
-         FNeg5dZaW5yIRQEKefr18yTygty9YrDSF6+BcR4QBZcjaC6ML/wCyTTP/+n1tAxW0gFT
-         /TcWnAOlcL8hWX0a7JuCCGi7vZ8bRsPbfF9DWiX4l6DM1R83uultjDvNzfXkqMPehQVB
-         C5ShKMN9ysK3amehhzzGEy0h5yAm4R4B2Ls5+21S2CAShb93pLyfccBLpm7FG+Xgoyug
-         L/cY+kXRn9g5PZXpmHZOAh4KllMQAeVGrcr9Dnpbp2py8d+kX7HdNa9Wf4/0CNgSpHnn
-         hp2w==
-X-Forwarded-Encrypted: i=1; AL+hErEaGNZmwsY6mVz4tBnAYsJDLBK+OLCawiGCiNAVP01D892UIWw6mSuwKm4qgsHDv4sJAls=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/aCbyk2kwOHluetZgzNcE7trx8PcGcWJMrBkZK3BxcRvk8O8Mn
-	5tO2C4b0dTxXKJGcSTU9wEJ7Wb0Osg7BRjNBloNzpa9+fJLmbYNA9fLalnMxPpVssEWnEz6Pl/n
-	nk2bzx2oK7MVFmn6fBrMWNG2kePxIb7HzcRSR5ijT
-X-Gm-Gg: AZFdTZf2jrLJDvpbwdxqGrBAANkNqKmHAPTbux4spbAIhr0FNosWJ+K2oGX+9AZaAsb
-	Eq8WEcsQMjS6NSgRq4BDB8OWvitr2goW3eH+1mm0dobs6EIyoyxhJ7DbqcFVcucxPLUbIyvzrPO
-	YZwQbnBDIJINq+6CcLIHYt7rVwFHWAcmytqp8sLbLSjhbh0NcVgatzwBXJ0DVl2BGGxelx6jaSi
-	raXPar7VNyz38KMhEvYlyLJsGmgxMwQ+mQffdL/Ixvl5RHHxrOmF33mzzLONTJRaN0nl8bUvKEO
-	0DeReYWt6zVn3rQdwyOTU4apmdtljJjetrluiywPCtDU9IIYw3WgHc5r9z84vyRHgRvskX/11/A
-	k5ezChUxz/2ot20du7hn6nqhpGPVT0mVekzi5iFvv4K0hiqEQKmUKiejwYD+HjmwRCZEfJZKW6y
-	PZjWpjpKXRi7NP+cZg
-X-Received: by 2002:ac8:7606:0:b0:55e:6ee6:d0da with SMTP id
- d75a77b69052e-55e6ee6dbf0mr442991cf.20.1796700021149; Mon, 07 Dec 2026
- 19:20:21 -0800 (PST)
+        bh=enQ9YtTy6jQzIAiI58WbaLkXvch6OL/DtudPxSILZUA=;
+        b=EjH1joR2CFk2typfvrNxL/8usyVGoh/uMQeJRIyGIkcMMe/tSsuHjGy9mQvUco+DhG
+         4xlsLCjdRudM5lVCRMgQvzrakM9BmIXHNVZ0HghUdd4GSRPjy0k55cnNTlVsGYRiy4O8
+         ZOethNYs7IH3IPeeb2l/sM61NApcU0qVu6y4svYgON3YwFGsi5G/OqfylrGOzTRItLRD
+         Pr9oET91o8x0I3ZyuyVSAhuw+2XS/KNG729rPd2/W0GnqUZwa4HWJnV1+smhAkQz2DSC
+         /LvaK4uhV4luw/SxtDcKhCBKvtMYZzATt7SsUVzbeH5YONdPKT6muIzM5jQkADYKPK7y
+         fmiA==
+X-Forwarded-Encrypted: i=1; AL+hErE1oh0+UR9f25KEFjoSnRCnsEfjQa7daaJcUR0JM0qfkiPrkYXwSco+3RJVeG9aqsfkNqs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJoZt5aaVE6/hxcffL7DSOtIbxg+/5OGRVQjZ6eFCfvLw4/dYe
+	aQ0LlcdkrrbR8ZRORcGPiwvS50UrfLp0bQ3O+xWmLXdIF97pr/hKRQI/
+X-Gm-Gg: AZFdTZczEoYgXwMDfXVETAI27zFOgsgVXBto3LJUnWdv67+cN4J7FrTv400uEdTA3zt
+	dYt+SnjvgRQwypGd4GZn+h0TzL7QlPYsPEnUb1kr2rHn5W1GY9w+GZ/zlsVUQHtihf1znkqiCvg
+	PyDmeKCPtReGxEhv1IL27d/ESU2/Of+Eh7DjmLbF+xKP2OD2IOUzMUCTlkDn2TKFBVnCv0R8B0P
+	7d4y92Vjs+0ivxf5cZIQkMajhiJBgpjnmK2qj3+qjd8KCLfEJpRv/B3xn5AR3MbUVRvUc1ra4y8
+	1AfM3lS6Oc84V8P5e7Hv44GQrIwziqxQXi5ZWDKA9PhxIroHyyETaMB2tnu98yr/DDVZ/7y7Sox
+	0d5QruXc0YcAKeepgPgLAJztqmDsWCXxJsNb4arMjaGpoPO7AxRFN/o8xV7pBHfFwS3HpDMSwfm
+	t6UGYPZtaroXbsveYRjN5tTboWHcK2vVXFg3l8nc/U8GOv7N6CEUwsiqotlzZ1FTX3MaHlrDOB7
+	pnlhyGk8xJKHUqsxfOlRwrZG8ZGcyVnYf4yNZfJMjSwF2euCNevyvvlVkufXKezCZUJMDwH0YwH
+	SBq1lIbd6csKEcx8F5qL5PQGOPwMVKo2SZAWoR87rIEWj2huDCwya1rrgM4cjY3BRpxOB7snUcz
+	/Xmj6E0dU1ArWt29vJkwVullqBdAbOOY6sAkx
+X-Received: by 2002:a05:6122:1796:b0:5ea:c77f:2f2f with SMTP id 71dfb90a1353d-5f047b6b2d3mr979771e0c.4.1796700084476;
+        Mon, 07 Dec 2026 19:21:24 -0800 (PST)
+Received: from [127.0.0.1] (251.204.73.34.bc.googleusercontent.com. [34.73.204.251])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d39fcccsm7506895e0c.6.2026.12.07.19.21.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 19:21:23 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 19:21:20 -0800
+Message-Id: <DNF10UGUPDMO.1SLSOX2TE0UYW@gmail.com>
+Cc: <andrii@kernel.org>, <bpf@vger.kernel.org>, <yatsenko@meta.com>
+Subject: Re: [PATCH] bpf: Mix the seed into 8-byte resizable hashtab keys
+ before folding
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Mykyta Yatsenko" <mykyta.yatsenko5@gmail.com>, "Hao Peng"
+ <flyingpenghao@gmail.com>
+In-Reply-To: <7ffd744b-3cf6-4ebe-a02f-228efb81e1af@gmail.com>
+References: <20261130140332.80373-1-flyingpeng@tencent.com> <DN92K6ZOESRF.3F4B146XQP25R@gmail.com> <CAPm50aKE55mmQ6wmaJVcJxY-e+TK1N9p9CEwFu==aadr-NnKsw@mail.gmail.com> <cd92450a-b149-425e-b4f6-397c1d0479e4@gmail.com> <DNASSOF0GVMD.AAPF3FCZ8AHQ@gmail.com> <CAPm50aK9vG0dzsn4J-LeC5BFt2d5R_Yy=wnwgnwZqpTUaa2ckA@mail.gmail.com> <DNBK9GX56BRZ.16TYM14YSNPSF@gmail.com> <b90f47a7-4547-4656-9b72-be3dbfc1b2dd@gmail.com> <DNCIMB13WU4G.W6ZYJBTTNF5O@gmail.com> <7ffd744b-3cf6-4ebe-a02f-228efb81e1af@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,124 +101,27 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
-In-Reply-To: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Mon, 7 Dec 2026 19:20:09 -0800
-X-Gm-Features: Aa3M54p0JbLqtbuMnfGHzn_r4qdd98eUbfzRG9xaJ32hXhxmpIbkCOVLujt5gGc
-Message-ID: <CAJuCfpFJszXAKgoHiAVRGrfC5A1Gi3f-OqgqSdepgpArX3vqJw@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/2] mm: add try_lock_next_vma() and use it in the BPF
- task_vma iterator
-To: Chuanhua Han <hanchuanhua802@gmail.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Yonghong Song <yonghong.song@linux.dev>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Chuanhua Han <hanchuanhua@xiaomi.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Barry Song <baohua@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 7:40=E2=80=AFPM Chuanhua Han <hanchuanhua802@gmail.c=
-om> wrote:
+On Mon, Dec 07, 2026 at 03:40 AM Mykyta Yatsenko <mykyta.yatsenko5@gmail.com> wrote:
+>> Could you do one more experiment and keep 6 bits of the key instead of 3 ?
+>>
+>> 	u64 x = ((k >> 6) ^ seed) * GOLDEN_RATIO_64;
+>>
+>> 	return (u32)swab64(x) ^ (k & 63);
+>>
+>> Then 64 sequential keys use 8 cache lines in a row
+>> and hopefully hw prefetcher will do its job.
 >
-> From: Chuanhua Han <hanchuanhua@xiaomi.com>
+> Yes, it does better on seq 1M benchmarks:
 >
-> This series adds try_lock_next_vma(), a variant of lock_next_vma()
-> that never falls back to mmap_lock and skips a VMA it cannot lock, and
-> converts the BPF task_vma iterator to it.
->
-> In the discussion of the RFC "mm/mglru: walk page tables under per-VMA
-> locks" [1], Suren suggested a lock_next_vma() variant that does not fall
-> back to mmap_lock [2], and Lorenzo suggested modelling it on the BPF
-> task_vma iterator and naming it try_lock_next_vma() [3]. This replaces
-> the vma_start_read_rcu() helper from that RFC. Suren asked for these two
-> patches on their own [4], to see whether they fit his planned cleanup of
-> the VMA locking APIs. I'm happy to rework or drop them in favour of that
-> work.
->
-> try_lock_next_vma() takes the caller's vma_iterator and an end address,
-> is called under rcu_read_lock() and never drops it, so the iterator
-> stays valid across calls. It locks the VMA the iterator found with
-> vma_start_read() instead of looking it up again from the root. Since
-> vma_start_read() leaves RCU on failure, it takes a nested
-> rcu_read_lock() around it. This relies on commit 44926897b6c2
-> ("mm/vma: drop mm asynchronously in vma_start_read()"), which is in
-> mm-hotfixes-unstable, so this series is based on mm-unstable with that
-> commit applied.
->
-> Once locked, the VMA is checked again. If it was detached, or no longer
-> covers the lowest address of interest, that range is looked up again.
-> If only its end moved, the iterator is moved to the new end. So only a
-> VMA that cannot be locked, or one mapped into a range already searched,
-> is missed. The BPF iterator already skips a VMA it cannot lock, so it
-> keeps that behaviour.
+> keys  max/nr   xor     GR swap (3 bits)   GR swap (6 bits)
+> seq   1K/750   81.98   72.49 (-11.6%)     71.84 (-12.4%)
+> seq   1K/1K    81.47   72.80 (-10.6%)     73.44 (-9.9%)
+> seq   1M/750K  77.00   47.26 (-38.6%)     62.39 (-19.0%)
+> seq   1M/1M    78.07   48.51 (-37.9%)     62.97 (-19.3%)
+> rand  1K/750   66.62   60.84 (-8.7%)      60.27 (-9.5%)
+> rand  1K/1K    65.98   58.28 (-11.7%)     59.31 (-10.1%)
+> rand  1M/750K  20.93   20.27 (-3.2%)      20.49 (-2.1%)
+> rand  1M/1M    17.98   16.41 (-8.7%)      17.10 (-4.9%)
 
-Hi Chuanhua,
-This is very much in line with my planned refactoring but there are a
-couple of changes I want to get in first, which I think should make
-these later changes cleaner. I started the refactoring over the
-weekend and I think they've come out quite nicely. Let me clean them
-up this week and I'll post the first version either late this week or
-early next week. It will include try_lock_next_vma() function which I
-think you will be able to use as is.
-Thanks,
-Suren.
-
->
-> Patch 2 has the numbers. In short, a debugfs microbenchmark of only the
-> lookup and locking, over one-page VMAs (the worst case) on an
-> i7-14700, goes from 68 to 39 ns per VMA at 5023 VMAs (-43%), and
-> -38% to -45% across all sizes, with turbo on or off. Under KVM, a BPF
-> program that walks all VMAs of a task with bpf_for_each(task_vma) gets
-> about 37% faster at 5037 VMAs (504 -> 316 us per pass).
->
-> Testing:
->  - Performance: the microbenchmark in patch 2 was run on bare metal
->    (i7-14700), and the end-to-end BPF benchmark under KVM on x86_64.
->    Both only cover the uncontended case.
->  - Functional, on x86_64 under KVM: the BPF selftests iters/task_vma,
->    bpf_iter/task_vma, task_vma_dead_task and find_vma pass with
->    PROVE_LOCKING and PROVE_RCU, with no splats.
->  - Stress, on x86_64 under KVM: a BPF program walks all VMAs of a task
->    in a loop while 2 or 4 threads split and merge random VMAs with
->    mprotect(). No splats, also with PROVE_LOCKING and PROVE_RCU. The
->    iterator resumes at the end of the VMA it returned last, so if that
->    VMA is merged with a neighbour in between, the next VMA returned
->    overlaps it or even starts before it. This happens without the series
->    too, at a similar rate: with 2000 VMAs and 2 writers, without
->    lockdep, about 1 in 10000 passes with the series and 2 in 10000
->    without it.
->
-> I used an LLM (Claude Opus 5.5) as an assistant throughout this
-> series. I have reviewed all of it, double checked the results, and take
-> full responsibility for it.
->
-> [1] https://lore.kernel.org/linux-mm/20261201131135.2914944-1-hanchuanhua=
-@xiaomi.com/
-> [2] https://lore.kernel.org/linux-mm/CAJuCfpFP_Zno2pN9GkUGJFKpjbe1=3DYRF8=
-Qk5tWLck3uadgKFWA@mail.gmail.com/
-> [3] https://lore.kernel.org/linux-mm/aw_fpcuaRgHvMhpW@gremlin/
-> [4] https://lore.kernel.org/linux-mm/CAJuCfpEWYUfVOYKGzvRJoEsb9ny1SczEg7z=
-kgFRMwHw=3DcEc26w@mail.gmail.com/
->
-> Chuanhua Han (2):
->   mm/mmap_lock: add try_lock_next_vma()
->   bpf: use try_lock_next_vma() in the task_vma iterator
->
->  include/linux/mmap_lock.h |  4 +++
->  kernel/bpf/task_iter.c    | 44 +++------------------------
->  mm/mmap_lock.c            | 62 +++++++++++++++++++++++++++++++++++++++
->  3 files changed, 70 insertions(+), 40 deletions(-)
->
->
-> base-commit: 7d1a16abe4cc5dccd21e3d6262e44433a5885d27
-> prerequisite-patch-id: 5dff458c923da4b2ce990cf4e1f009e7043d88bf
-> --
-> 2.34.1
->
+Nice. I think this is good enough trade off.
