@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796766615;
-	b=c5ljeBwtRsowyUuCnGAHqY2GNyxACj/CsDlYn1TUuzPBa/InVXwfbnoMyRWDlrIgH0kN
-	 sImhIiMZM4NNaDGyaNjB4WZ2412e/p5NJDDlR5vfHMdghBAnwWOw1yKZESPcLcXfnXUzQ
-	 B93S74QiX5KRkleEW2hDs8JCXiOiC7q9OS+z5eQO5LHmskLfgx0fhWt67+uJfBfbspesm
-	 RlSGgs/mcpC8KUF6GJ9cJnEajhr9yxdPkKzRKHjVDF6VDb9BX87y+cXk2i8SozifC3XK8
-	 jEQ1JRlkDrzxmSxEMMQKsM2OnA7yfEdLFRt/OTAv/xU2N9VEAX/Da14rmgIUN6wzQjQ==
+	b=v0w3Fu3JUmb7nQkzKRhm0e9G7CbYz+Yp2gNyW3AFbhaKuovnthGmJcneyTp8Wk74Ujwl
+	 hmBDd5XRR1WwXtbrxZyIN5yPq7pCwwFSEoyIc6bDLDAj8TsW44CkKi6ldvppuyZHsIg23
+	 rj3ZXP17nJxLlxBfJ+MWjiDWxAKgbltspfNUCDPeMhmgO99obNmNWI3qHaGe3SJbdC8Vd
+	 Oz79L4E7fJNMuV4ran3/ShYDKqyRny8+8LAUyQLCF2d1Ue5X4w1FaSv+k8TuyPYqmaSHx
+	 CLFGvRgN5CRbcgi2oOhzvlWB1leFq3U5tSAqkQ3yNra1xElFpF27VO/CavXiiDtuHjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796766615;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wUaQhf7tbI4BeuZlOr1dQehWfqj7CSgVy4Vo5D2ibKc=;
-	b=BOheSonpzeATCdJ/gb+jSMJcjitOyOZGqyyl5Km1bJ3xo8yOPRULU2420XT0Ucv+Wb++
-	 e5eJpvvHFlWO7PwMsY0EYT34rpxF6qnN1h32gosTgGZGFXCSbs84uYbHDzIqqbac42Zo+
-	 3VH5kMHPLH69zg2TfsXXK/xJRIq0xzm+t0uoiGAtl09y1VENMgZJfPxt3nSwx+8Xa7gXC
-	 PFuePM+ft0Q5J3p0sploacVQT2gzGq62obfwWJfqi9wvn7lN5E9FTpsmfncCox5oWWHhe
-	 iC1NitHXTr1XT8B2GBYn/jZ2K9o7ZTreLrkdRzfC5yNRZU0ff6XWMrwLUqHTAIHi8aw==
+	bh=55PcZYeTYP2jakEvzeHfSz3bb1IwE/MJKbFGNs9aAVI=;
+	b=gyhQ5d6fsVr23eEBt/I97yQNN1B5UXo6xDWBOTc2oSYTiUPHqyGlBqNr5RvHtf2ukOk+
+	 LCRSWYaYX0LE2+J3GtZkOqmAnZRp8P4kFboSLNOG9uDh+BaJ8yW5ALCHGM3Bjt9kuKd5q
+	 DFSxE66QP1NAl8Q0R6NWsT/mpQnj+cz48MsvxGVAfa/Fr/4KA1FznTnHk0CZqdIgi1aeS
+	 S+daxhecCikrLFwxfj2CDEDA+G5OGojQPED+PYZQQvRW2+xThWJarCL1Ajpvysiz/YiYp
+	 EkNDY/6G07/SZ9heDRzf/Eo/a/tTI0YKzB8vftLajP+Z/PEsVBo5eRsiF9gB5rBYMfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSuKJzOI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiHPCSSO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BFE2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0F23606A330
 	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 21:50:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSuKJzOI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC26B1F0092B;
-	Tue,  8 Dec 2026 21:50:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiHPCSSO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E86E1F00936;
+	Tue,  8 Dec 2026 21:50:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796766614;
-	bh=wUaQhf7tbI4BeuZlOr1dQehWfqj7CSgVy4Vo5D2ibKc=;
+	s=k20260515; t=1796766615;
+	bh=55PcZYeTYP2jakEvzeHfSz3bb1IwE/MJKbFGNs9aAVI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eSuKJzOIX9GnihciP52x/oXIg6f9zuQs1kWnVGPLJyCQvJfSIB/6KNVoWWgQj/oqe
-	 uUQ8bbxyfVfwlXfPlWsraC7mzzPAY9Gx+uUernUWhluZ5JpnT3Jwfree/Ul6+NRYtp
-	 i55jXemNGz1hScChcENjVHktMxPkPvZga50ULJnMeYk7hfEIUDQMk0T5lIepzZ1Sl7
-	 3GxuenQQL4ahYa0g+HisjidVJCpL5Oq11qDZel5+5lJGEtbsEmYd0nkiHo9vaEaTL9
-	 vtTS0Zk9JMcfqKGLxTp23lhgWI3qVe5v9WmHk1UxpwrUfE/hkRffivUUnfbPeUeL1m
-	 L0RNtV5U2a94g==
-Message-ID: <sashiko-outbox-257556@kernel.org>
+	b=ZiHPCSSOKIJkKde4w6KBcoZJFh4u7FmfeVaybV2AR3AJhJxRPrWWOflMkA50VIHCh
+	 CMDfliRGwA97pidPwd6HdBwVirWNksc6zvZDimuJ6ntS486f6YBxHL3WgR4775Palj
+	 haRRswS7ZEe7KFMiXzfjgyLfsZ/kTQqzxrU1CudXklVLoNdB1evpoVjQmtRvzJ/RTW
+	 2kk/gxYSvK6G5KGQVQW+umRF8fuUW+PhJBj1tuufr2vCp2DxfV7L0ISB4AO+RJTqnY
+	 RDVfU771nzvi7NZ7RhYlx1EZRGvjZVEjexyJVTMP5ahrvIecaW6oyQiJ4ral4epRhB
+	 S+Du4mjZgHApA==
+Message-ID: <sashiko-outbox-257557@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 1/6] e1000e: clean the Tx ring from NAPI in
- MSI-X mode
+Subject: Re: [PATCH net-next v5 2/6] e1000e: disable NAPI when bringing the
+ interface down
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Matteo Croce" <technoboy85@gmail.com>
 Cc: bpf@vger.kernel.org, intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261204204400.87468-2-technoboy85@gmail.com>
+In-Reply-To: <20261204204400.87468-3-technoboy85@gmail.com>
 References: <20261204204400.87468-1-technoboy85@gmail.com>
- <20261204204400.87468-2-technoboy85@gmail.com>
+ <20261204204400.87468-3-technoboy85@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,140 +61,126 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:50:14 +0000
+Date: Tue, 08 Dec 2026 21:50:15 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] e1000e: races in e1000e_poll() and e1000_set_itr() across MSI-X
-  vectors
-- [Medium] e1000e: shared MSI-X NAPI causes cross-CPU bouncing and
-  double polling
-- [Medium] e1000e: dynamic ITR leaves Tx EITR unthrottled and breaks
-  bulk NAPI pacing
+- [High] e1000e: double napi_disable() deadlock in
+  e1000e_pm_runtime_suspend()
+- [High] e1000e: race between e1000_reset_task() and
+  e1000e_pm_runtime_suspend()
+- [Medium] e1000e: double napi_disable() in e1000e_pm_freeze() on
+  suspended device
+- [Medium] e1000e: double napi_disable() deadlock via
+  e1000_set_features()
 --
 
-commit 9a9875e7f038fac7ec2cf9eee02578203a2bbf61
+commit 35f757dd9b3e5ea873ed0f141f614bc01e85609c
 Author: Matteo Croce <technoboy85@gmail.com>
 
-e1000e: clean the Tx ring from NAPI in MSI-X mode
+e1000e: disable NAPI when bringing the interface down
 
-This patch changes the 82574 MSI-X Tx interrupt handler to schedule the
-shared NAPI instance instead of cleaning the Tx ring in hardirq context,
-cleans Tx unconditionally in e1000e_poll(), and re-enables both Rx and Tx
-interrupts when polling finishes.
+This commit moves napi_disable() from e1000e_close() into e1000e_down()
+and adds a matching napi_enable() to e1000e_up() so NAPI is disabled
+whenever the interface is brought down.
 
 > diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/eth=
 ernet/intel/e1000e/netdev.c
-> index 6f85dab5c55c5..996bd6f5fa834 100644
+> index 996bd6f5fa834..4badd502f3ce6 100644
 > --- a/drivers/net/ethernet/intel/e1000e/netdev.c
 > +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-> @@ -1934,18 +1934,17 @@ static irqreturn_t e1000_intr_msix_tx(int __alway=
-s_unused irq, void *data)
->  {
->  	struct net_device *netdev =3D data;
->  	struct e1000_adapter *adapter =3D netdev_priv(netdev);
-> -	struct e1000_hw *hw =3D &adapter->hw;
-> -	struct e1000_ring *tx_ring =3D adapter->tx_ring;
-> -
-> -	adapter->total_tx_bytes =3D 0;
-> -	adapter->total_tx_packets =3D 0;
-> -
-> -	if (!e1000_clean_tx_irq(tx_ring))
-> -		/* Ring was not completely cleaned, so fire another interrupt */
-> -		ew32(ICS, tx_ring->ims_val);
-> =20
-> -	if (!test_bit(__E1000_DOWN, &adapter->state))
-> -		ew32(IMS, adapter->tx_ring->ims_val);
-> +	/* Tx completions are processed in NAPI context, the Tx interrupt is
-> +	 * re-enabled when polling is done.
-> +	 */
-> +	if (napi_schedule_prep(&adapter->napi)) {
-> +		adapter->total_tx_bytes =3D 0;
-> +		adapter->total_tx_packets =3D 0;
-> +		adapter->total_rx_bytes =3D 0;
-> +		adapter->total_rx_packets =3D 0;
-> +		__napi_schedule_irqoff(&adapter->napi);
-> +	}
-> =20
->  	return IRQ_HANDLED;
->  }
-
-[Severity: Medium]
-Can sharing adapter->napi across the separate Rx and Tx MSI-X vectors cause
-cross-CPU NAPI bouncing and redundant double polling under bidirectional
-traffic?
-
-e1000_configure_msix() maps RXQ0 and TXQ0 to separate vectors with per-vect=
-or
-auto-masking, and neither handler masks the sibling vector.  While NAPI is
-polling from one vector, the peer vector can fire, set NAPIF_STATE_MISSED,
-and force napi_complete_done() to schedule a redundant second poll.
-
-Alternating Rx and Tx interrupts also bounce adapter->napi, ring, and GRO
-state across CPUs when the two vectors have different IRQ affinities, and
-prevent Rx and Tx completions from running in parallel.  Using a dedicated
-napi_struct for Tx or combining Rx and Tx on a single MSI-X vector would
-avoid this contention.
-
-[Severity: Medium]
-Does leaving tx_ring->itr_register unthrottled defeat dynamic ITR moderation
-now that Tx interrupts drive adapter->napi?
-
-e1000_configure_msix() programs the Tx EITR once at the initial 20,000 ints=
-/s
-(50 us) rate, while e1000_set_itr() only stages updates for rx_ring and
-e1000_intr_msix_tx() never writes tx_ring->itr_register.
-
-Because e1000_intr_msix_tx() now wakes NAPI and zeroes both Rx and Tx
-counters every 50 us, e1000_update_itr() sees a 5x shorter window than the
-250 us bulk_latency expects.  This trips the bytes < 6000 threshold, pushes
-ITR back to low_latency, and leaves Tx outside non-gigabit or AIM clamping.
 
 [ ... ]
 
-> @@ -2704,7 +2703,8 @@ static int e1000e_poll(struct napi_struct *napi, in=
-t budget)
->  			e1000_set_itr(adapter);
->  		if (!test_bit(__E1000_DOWN, &adapter->state)) {
->  			if (adapter->msix_entries)
-> -				ew32(IMS, adapter->rx_ring->ims_val);
-> +				ew32(IMS, adapter->rx_ring->ims_val |
-> +					  adapter->tx_ring->ims_val);
->  			else
->  				e1000_irq_enable(adapter);
->  		}
+> @@ -4329,7 +4331,7 @@ void e1000e_down(struct e1000_adapter *adapter, boo=
+l reset)
+> =20
+>  	e1000_irq_disable(adapter);
+> =20
+> -	napi_synchronize(&adapter->napi);
+> +	napi_disable(&adapter->napi);
+> =20
+>  	timer_delete_sync(&adapter->watchdog_timer);
+>  	timer_delete_sync(&adapter->phy_info_timer);
 
 [Severity: High]
-Can calling e1000_set_itr() and unmasking both MSI-X causes after
-napi_complete_done() race with the unmasked sibling vector?
+Can calling napi_disable() here deadlock when e1000e_pm_runtime_suspend()
+runs on a detached device?
 
-Because RXQ0 and TXQ0 are auto-masked independently in hardware, once
-napi_complete_done() clears NAPIF_STATE_SCHED, the sibling vector can fire
-before e1000e_poll() finishes updating ITR and writing IMS:
+Unlike napi_synchronize(), a second napi_disable() without an intervening
+napi_enable() spins forever in napi_disable_locked() while holding
+netdev_lock().  When PCIe error recovery fails, e1000e_pm_freeze() detaches
+the netdev and calls e1000e_down() while leaving IFF_UP set, and
+pcie_do_recovery() then drops its runtime PM reference without thawing.
 
-CPU0 (e1000e_poll)                CPU1 (e1000_intr_msix_tx)
-napi_complete_done()
-  clears NAPIF_STATE_SCHED
-                                  napi_schedule_prep(&adapter->napi)
-                                    zeroes adapter->total_{tx,rx}_*
-                                    __napi_schedule_irqoff()
-                                  e1000e_poll() starts
-e1000_set_itr(adapter)            <-- data race on counters and ITR fields
-ew32(IMS, rx_ims | tx_ims)        <-- unmasks IRQs during CPU1 poll
+When runtime PM later suspends the device, e1000e_pm_runtime_suspend()
+checks only netdev->flags & IFF_UP without checking netif_device_present()
+or __E1000_DOWN, so it calls e1000e_down() again and hangs with
+netdev_lock() held.  Any subsequent e1000e_close() calling
+pm_runtime_get_sync() under rtnl_lock() then deadlocks the control plane.
 
-This corrupts ITR state and prematurely re-enables both MSI-X vectors while
-CPU1's NAPI instance is scheduled, polling, or keeping IRQs masked for
-busy-polling or napi_defer_hard_irqs.
+Symmetrically, e1000e_pm_runtime_resume() also lacks a
+netif_device_present() check, so pm_runtime_get_sync() in e1000e_close()
+can call e1000e_up() on a detached device right before e1000e_close() skips
+e1000e_down(), leaving NAPI enabled after the rings are freed.
 
-A second race occurs on Tx-triggered polls: RXQ0 stays unmasked and
-e1000_intr_msix_rx() reads rx_ring->set_itr and rx_ring->itr_val before
-napi_schedule_prep().  Racing with e1000_set_itr() can drop ITR updates or,
-if FLAG2_DISABLE_AIM zeroes rx_ring->itr_val between reads, divide by zero.
+[Severity: High]
+Does moving napi_disable() into e1000e_down() introduce a deadlock when
+e1000_reset_task() races with e1000e_pm_runtime_suspend()?
 
-Using a separate napi_struct per MSI-X vector or combining Rx and Tx onto o=
-ne
-MSI-X vector would close both race windows.
+On link loss with queued Tx descriptors, e1000_watchdog_task() schedules
+both pm_schedule_suspend() and reset_task.  e1000_reset_task() takes no
+runtime PM reference and checks __E1000_DOWN before setting
+__E1000_RESETTING, while e1000e_pm_runtime_suspend() takes no rtnl_lock():
+
+CPU0 (e1000_reset_task)           CPU1 (pm_wq)
+rtnl_lock()
+test_bit(__E1000_DOWN) =3D=3D 0
+e1000e_dump()
+                                  e1000e_pm_runtime_suspend()
+                                    e1000e_down()
+                                      napi_disable()
+e1000e_reinit_locked()
+  e1000e_down()
+    napi_disable()  <-- spins forever
+
+e1000_reset_task() then hangs in napi_disable_locked() holding rtnl_lock()
+and netdev_lock(), wedging the networking control plane.  If runtime
+suspend instead fails and rolls back via e1000e_pm_runtime_resume() during
+e1000e_reinit_locked(), the second napi_enable() hits BUG_ON().
+
+[Severity: Medium]
+Can e1000_io_error_detected() double-disable NAPI if a PCI error hits a
+runtime-suspended interface?
+
+e1000e_pm_runtime_suspend() calls e1000e_down() without detaching the
+netdev, so netif_device_present() and netif_running() both remain true
+while NAPI is already disabled.
+
+Unlike PCIe AER, PowerPC EEH invokes error_detected() without first
+runtime-resuming the device.  e1000e_pm_freeze() then sees a present,
+running netdev without checking __E1000_DOWN and calls e1000e_down() a
+second time, hanging in napi_disable_locked() under rtnl_lock().
+
+[Severity: Medium]
+Can e1000_set_features() also trigger a double napi_disable() deadlock on a
+runtime-suspended interface?
+
+On PCH2+ devices, requesting NETIF_F_RXFCS while MTU > ETH_DATA_LEN leaves
+it set in dev->wanted_features but masked out of dev->features by
+e1000_fix_features().  Lowering MTU back to <=3D ETH_DATA_LEN does not call
+netdev_update_features(), leaving that feature change pending.
+
+If the interface then runtime-suspends (calling e1000e_down() while
+netif_running() stays true), enabling IPv4 forwarding calls
+netif_disable_lro() -> netdev_update_features() -> e1000_set_features()
+without taking a runtime PM reference.
+
+Because e1000_set_features() checks only netif_running(netdev) before
+calling e1000e_reinit_locked(), it invokes e1000e_down() a second time and
+loops forever in napi_disable_locked() while holding rtnl_lock() and
+netdev_lock().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204204400.8746=
-8-1-technoboy85@gmail.com?part=3D1
+8-1-technoboy85@gmail.com?part=3D2
