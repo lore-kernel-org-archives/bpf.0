@@ -1,87 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743062;
-	b=rEptmcxi+V5F22q0nuqd3aXG3ESF4wD9TDbyBZuF/p/IknjmJ8zKHbBW7trokdUjxVnm
-	 nNBi3pHT02p5zd28AeEosojxwBBSHyTgqop/eczwons2KzWOcg9cZ91x1i/nUMP8YQ5WY
-	 HsMG2//m8cAxKX/boUai2RqqeD1kvk+nNrlbBCu7gTCP4esCMjB1EgRI7QyCRd+1NemkI
-	 FkfUqQcxVpMwJ0IVLwKnfSIi2LMbkqq6CSdKaXel3/26rlKK0b58+obUTYrzg+234GjX3
-	 VIs5zr+hwfZ/2zlJgYRnxi+XklEMpvUqhO0eFaTRfH99fKBOeuTgz0rw3TjDHrb7XJg==
+	t=1796743193;
+	b=A1ATtjc98ufBONFFgCbUJ0j71mTFNc8FDtEvbwgRDceaYjZQcvNS9JZUj00N56C8/7HG
+	 PH/tAOM1fGpoVt0qf7o/3dKwBLydp9dvAipnLX7cwSeipRUBF+UVkhQ1RuriD1mLX7hG3
+	 zOE5Pgyy1WKp/3Yg1UYytf058hk5KfDw9tdackZYg8blOfSVtBe2zr1diYb75Pa5YhuzZ
+	 VcfOqirCi+SP8y0OL9Mrah9CeOC+jDZyXUb9miUWDyIHyAsvJha2koknk+Ened6CpZNh8
+	 LZwHFZQQXrt2t2AFeMN+/VApS+ch69pDXW7MJBYlkemC85lLP+UwXyw5qSOaYBclIAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743062;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FUErg1rvzxZA3PY7+rG5uzRzjNb66ORA/uw1gQbidTM=;
-	b=49CjBipn2NmMZwdLbIhkQNOz8H8O9yCGxZP3y/B0Jj4NIea/exM0fPJtUo9p+WWZo1hf
-	 4sMc+Z8bJ7Bz1+Ft0ml7J8NHBfhy87DuiCDbupqg5EonRIDOIJze9WsACv6NkPTPt2zEG
-	 1kLB1Ut5CI5bXMDt160fVqay50XKFQzs4BrofuQxhvJfTTUI5IUVfxgStEhLvdrZAXV3b
-	 elEk+8pPbo7kdPLKm0C1SAxnYNqeDOEjnWBlwZB/6mdGtHHWGBnFFhJCeokaj8BjcLVq6
-	 IB744MwhskKvmwYUoclCydmS30ZRpQpm5K3Wu0vbuiKmqtHnxmawdGkNL2gPThxMaRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743193;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=Vl4ius+7cg932FM8RK8nB4utS/lVjyWBounGHKnZtBM=;
+	b=GyBk13E1Gd6CiUanpp72KgjZyX7iBCjAjj7qvl1AXeJffVIaelEfQ4hUb2rmNlN2GNCk
+	 M3BVv2qgrThzdRKN0oIaMGIPJO5dy/Ynqt8o4tSU0krn3IxYAgUmZTYRVUSkhTCQMe4gS
+	 7Wtj7eFkQziLNY8MRsAzSqtYvrokxDq4+TOxZrLk5+Vy2S4NP28RNPJbuenQouVNuKJbA
+	 ZhLgDjx7guO0B9/y91JEd8yaPwU2pTkSrBoWFC1xnEVB7VZ3jDXrUMZP+wrdo2juDt2Gu
+	 lf5f2m3mfHghDilzgJYGACzAcVlqwyR4qcsr3i9+4eJx++tO7AzO520HwvviOq1UizA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EoVfDopm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB9naeZ4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02238606A330;
-	Tue,  8 Dec 2026 15:17:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79216606A31D;
+	Tue,  8 Dec 2026 15:19:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EoVfDopm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD5031F00936;
-	Tue,  8 Dec 2026 15:17:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB9naeZ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06E201F0092B;
+	Tue,  8 Dec 2026 15:19:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743061;
-	bh=FUErg1rvzxZA3PY7+rG5uzRzjNb66ORA/uw1gQbidTM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EoVfDopmdfSvSgnLdSxKyYkXH3IX/XizbCaFSqvAgHi7SwEQz6CaWQKAQhbf13stI
-	 6qcU6YbQBnP4Dka+Qo8pbyoZNvgOGBnmxvE33OtVRm5KxWeqgkIYUa3NGiIg6JW/yE
-	 9GN0Nct33/w2xC2ah/lBupk7K0pGIH44G8x4bDF7JUAdcwBaP7OZ+4zuK7UP9hHxTK
-	 8iz125nvZ0lA47Ehy0ZNwA1Wl4wkoolEU2WCjeXf7HanvfWi3jlvLxSAoiPywrpI2c
-	 BE9k9OVCl2DwX5mLpUfhi+iSHoANKxXQBGIc9fcGeN3RJcSiJJRUHj0zECv2O+7NsH
-	 nMCG52h7A7M2w==
-Message-ID: <sashiko-outbox-256872@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v12 17/30] runfd: Add RUNFD_GET_NSFD ioctl
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
- Sarai" <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Andy
- Lutomirski" <luto@amacapital.net>, "Arnd Bergmann" <arnd@arndb.de>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>, "Christian
- Brauner" <brauner@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "David
- Hildenbrand" <david@kernel.org>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Eric Biggers" <ebiggers@kernel.org>, "Georgia
- Garcia" <georgia.garcia@canonical.com>, "Giuseppe Scrivano" <giuseppe@scrivano.org>,
- =?utf-8?b?R8O8bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe" <jgg@nvidia.com>, "Jeff
- Layton" <jlayton@kernel.org>, "Jiri Olsa" <jolsa@kernel.org>, "John
- Johansen" <john.johansen@canonical.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josef
- Bacik" <josef@toxicpanda.com>, "Juri Lelli" <juri.lelli@redhat.com>, "Kees
- Cook" <kees@kernel.org>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "KP
- Singh" <kpsingh@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart
- Poettering" <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Matt
- Bobrowski" <matt@bobrowski.net>, "Mel Gorman" <mgorman@suse.de>, "Michal
- Hocko" <mhocko@suse.com>, =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, "Mike
- Rapoport" <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov" <oleg@redhat.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pavel Tikhomirov" <ptikhomirov@virtuozzo.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
- Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261208144501.1176622-18-jarkko@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <20261208144501.1176622-18-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796743193;
+	bh=Vl4ius+7cg932FM8RK8nB4utS/lVjyWBounGHKnZtBM=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=UB9naeZ4wx5wbucjq9a/YEhvxP8nylI2YoQ8KUT1lxil7xlRNOh5CCvGwyrzZ+uJT
+	 aUDqwXRTxZatA98Njkk8H2dzOteH9FAeYFZmXBxFHBiXHaxuNjNOtNh2r8k6GSr+xX
+	 /snoOIACEYAADWBqJ5eFOgoskvCQoSPFBH+cACi13kcjkAA2va1DRxgiswMYSvoF9C
+	 dJ2mgPgiluOulUpx9VHbFm49KNdY1J1WGLHIBfqRcduISL/gf18HVhanc/j+V2XCx1
+	 nd3/J68tVng63WhEhNbHCFvN4FLd+emcVlWAaKsQsXFH0WpotpP8/FICiw45gmwCCF
+	 1xBRtLiq9tlnQ==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 65775780043;
+	Tue,  8 Dec 2026 10:19:52 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 10:19:52 -0500
+X-ME-Sender: <xms:GCAYawDit6pxOIvBQQ2yCqBrhrFsz3Me06l6uA4RBGykkNr2H2UgTg>
+    <xme:GCAYa9UN5hjeHw01Bw7bOd69E7UGdY1ZHpIhUe4ty8B93-L4j6FlClWPqH6nISVKn
+    MFlLojC3FvkiQb_rJEzlOBBEdWAKU9jsb5aB_3oR80Mb5Mll7k8D8E>
+X-ME-Proxy-Cause: dmFkZTEDQzBTaBYeOW3Oyt6Bywgl9WqINkwOoca9URfSqJd9mHcyO0X/lbARk0013VPW86
+    4ckq1MtHeeuBuxYNixWu5+tlYt1dNjYpobt4/KTQ6sCIFETAaVc+psMj4dYjnINsEOH//2
+    I5IPNQVCpk3vZOpCHr5NeqP5XN4Ivl39cxSN0WbxWg5C4NtwzpRKzfNL9K5oBgXkDpy5lw
+    cHfFm2K0LCkBKoHW+On3eTSAt780JPo2CdY2LFaxUmydFgwSy5KdWGT4mlbuhA9UmWDukq
+    XkrYwUtR2igrvYeCyp06Kpj0OqIl6C9zHjRN/u4V7aa4HEtW9mQkaN/9lkPr4+Lfm50VWY
+    UDSy4ocyGU2df22+1Kv6jrFN+bMszUdIffjDsCMlo+sNMFuDRf9BAh3QllmDZ3NzcaO7xp
+    pBHX9kQSVk7zcXTnQj1O/gIp3T/WQbSamgivEjq6PkiW3YaXTKqcMjwEqkiy5MY9wOp4sz
+    x4Bw7igyIonkEgljriwyQZCYfQf9Re/2UFwxQZagjM9idLsqUNbjUu/NVecmcM8QLMAQRH
+    nrWxawNmP8hjwvwdo/PW/Pgp/aWM5banXXPaxq0nBX1wbgI2m5Yy/IrK/HtJeto7oTr8h8
+    8g4uPAeaFeVHmk13kYn6PMcW0aMYN4coTIM5uqo8Nxr/R7hfXkmNdJ770ABQ
+X-ME-Proxy: <xmx:GCAYa1IOED-PCiDm8rtsJP38TP11jKevKyrA1PpiKK2qdwV6_mUwDg>
+    <xmx:GCAYa8nWlJVwKtKHgowvkSloh2OGWzEWTOqf9R3A-IeqjzNj4JvDvA>
+    <xmx:GCAYa8YvlQjGKJBw8920Hbp65E9ZteKmUbj-yWz6-Y5gLHAKeZTxwQ>
+    <xmx:GCAYazhqm8fvyf7jxR4OPtcWzVX4DkpuFBLOSjDqEWikf8PLPubyRQ>
+    <xmx:GCAYayzWhEJrQQ9Tm6oSivdz_NN5o2VJgw4p_diAWAL343-BmV8RLRVL>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 32002F60088; Tue,  8 Dec 2026 10:19:52 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,51 +77,61 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 15:17:38 +0000
+X-ThreadId: AaFrYcZdFvaR
+Date: Tue, 08 Dec 2026 10:19:31 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Steven Rostedt" <rostedt@goodmis.org>
+Cc: mhiramat@kernel.org, petr.pavlu@suse.com,
+ linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
+ mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
+ samitolvanen@google.com, atomlin@atomlin.com, jolsa@kernel.org,
+ ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <1796742253.1.5864.0@kernel.org>
+In-Reply-To: <20261208085608.51ea3c7f@gandalf.local.home>
+References: <20261207201254.15208-1-mason@kernel.org>
+ <20261207201254.15208-4-mason@kernel.org>
+ <20261208085608.51ea3c7f@gandalf.local.home>
+Subject: Re: [PATCH v2 3/4] tracing: Reject event references on coming modules
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] runfd: missing linux/proc_ns.h include breaks build in
-  runfd_get_nsfd()
---
-
-commit 1f9e91c970fe79e1a639ecb574de64a54d054d61
-Author: Jarkko Sakkinen <jarkko@kernel.org>
-
-runfd: Add RUNFD_GET_NSFD ioctl
-
-This commit adds the RUNFD_GET_NSFD ioctl to open an O_CLOEXEC nsfs file
-descriptor for a member namespace of a runfd, exposing open_namespace() in
-include/linux/nsfs.h.
-
-> diff --git a/kernel/runfd.c b/kernel/runfd.c
-> index fae612eab7c0d..36e127fe1a657 100644
-> --- a/kernel/runfd.c
-> +++ b/kernel/runfd.c
-
+On Tue, Dec 8, 2026, at 8:56 AM, Steven Rostedt wrote:
+> On Mon, 07 Dec 2026 16:42:27 -0500
+> "Chris Mason" <mason@kernel.org> wrote:
+> 
+> > --- a/include/linux/trace_events.h
+> > +++ b/include/linux/trace_events.h
+> > @@ -431,7 +431,7 @@ static inline bool trace_event_try_get_ref(struct trace_event_call *call)
+> >  	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
+> >  		return trace_event_dyn_try_get_ref(call);
+> >  	else
+> > -		return try_module_get(call->module);
+> > +		return !strong_try_module_get(call->module);
+> >  }
+> 
+> Hmm, does this break cached events for modules? There's a feature to enable
+> events within a module when it gets loaded:
+> 
+>  ~# cd /sys/kernel/tracing
+>  ~# echo '*:mod:trace-events-sample' > set_event
+>  ~# cat set_event
+> *:*:mod:trace_events_sample
+>  ~# modprobe trace-events-sample
+>  ~# cat set_event
+> sample-trace:foo_bar
+> sample-trace:foo_bar_with_cond
 [ ... ]
 
-> +static long runfd_get_nsfd(struct run *run, unsigned long nstype)
-> +{
+No, those still work.  update_mod_cache() enables the events without
+calling trace_event_try_get_ref().  With this series applied, your commands
+give the same output.
 
-[ ... ]
+> I need to add a selftest to test this feature.
 
-> +	if (!is_current_namespace(ns)) {
-> +		ret =3D security_namespace_use(ns);
-> +		if (ret) {
-> +			ns->ops->put(ns);
-> +			return ret;
-> +		}
-> +	}
+It looks like your event-mod.tc already tests it, and it passes with this
+series.
 
-[Severity: Medium]
-Does this dereference of ns->ops fail to build with CONFIG_RUNFD=3Dy?
-
-struct proc_ns_operations is only forward-declared by the headers included
-in kernel/runfd.c, so ns->ops->put(ns) fails with an incomplete-type error
-and breaks git bisect at this commit.  Moving #include <linux/proc_ns.h>
-here from commit "runfd: Add RUNFD_SHARE_NSFD ioctl" would fix the build.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208144501.1176=
-622-1-jarkko@kernel.org?part=3D17
+-chris
