@@ -1,60 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688944;
-	b=sDD6Y97k1xwGfk0nddwAaIY4jdERwyhnpS/fHgqu7p3n3IMevEwfJWLnUt427ZHQrX+L
-	 9vj8cS+cXFQ63SiAdh6qFnWfslWTV3vbY+iXL+c6EmE+HLUvlz88pQ/dhrqM1PDIAnzYd
-	 QzeeMBZ84y6NEyuMrjrc1dNFP5OlInAisG0mzA4awThoAueT5vOs827yy3FnytcAuDTaW
-	 RxGXG1YYliyNBOz7gNKXsEKJLkMcIFZIp72cZXQOv6RAE1EtGv6P6gLi8iiBfBrnS1jvE
-	 nfGXFOXNYYYOYIhx2g7rEjG9h3CUjMBQ8tPqqrcrLC5fE+8PpGx/75q2d2BMSpWICuQ==
+	t=1796689671;
+	b=fRxXcXBjv0i+82F3eqcISQ7MfARWs0qgMnEx5+/kBOZ2udBerX2br6oug7CjZPAKcDOC
+	 6KwD3ZJsIsdHxAh7y1uO+AnCIzU6nUOAcELUc0qDLqtHEhVR3RpgpFS9p5fCsvnQwg+3v
+	 w+GPJyqyacbTANZ7hqclEKGyAzNbvW3vHDZMwoOUEx4m/8cFr9WZaqk7cVWkRn7tVqlNm
+	 9bGotaLJhffc77O8cHMrphUGpyuRX5zb0P+AqkKbG92jEYZdlSNXku/DESTPt3dLLr2WX
+	 2yjr2NBC4/54w+bykrxXrDras6oNwlA8L3ws4V5XQvKdJdLrWgry6evM67g+pioOmqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688944;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=uZ/J6K3yb/FsX3BHqQ7SOTZuvFv9Qg3S1wXkiOytCRw=;
-	b=udGjikb2sZP/dpH6XfvVGAwFfPQBkWuzW4paxDh1aG0H5a5OmhSfTLizsIEyvqayWaex
-	 3mVrBW4ArxSmgqvVVznQ6wepbMSkYwvnEMvi2zTHFL66IYzdq6aSOQ1pXExrQQO++fSx3
-	 TwSUdTioyAJ0FjbcG/7ZPpPqwifDD2zwS6HjGyZL2kaXdC0CBAMD2I26MvO5NvkxO9H1+
-	 GKgAOECldoWLMyfXA9kRDMSuQVpylVg0S3TblXx8U8ik3zgMWnjAlEU/IABylYzsi4aBi
-	 OovOXemYFB8svasPjoZJCcid8nD/VKTSQVGFgeP6yC282HDAisHeOoF/AaPk2D3YQPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689671;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=52Pz9OCXS5Z+7F7teh26TKgNOiHgnKZQoCepH7aT3v8=;
+	b=jkMUAlkPOluzBY4FjzyyhIbL5/0/74ElnHVNXmuSVTrPkC828o/fZg7msoYyajKY2AAR
+	 K4FhnjhjrT2k3fp+YoJVDEiyRtjqpM662qsb9vBg30pAOheXz2kXQM4RQRxb2nI/YAwMy
+	 1NDdDwlGG6KZpGE+Wo83YqDUxgFl3rq4DN6zTHIAg4yQgfWdlTmuuKs2SSn2/i8EJi/WU
+	 0WMNAHj5/owqPABy8LsH1+iaxm+V5hSJdzmCgrIMREFvVcOg8id04uDuX2yOMCefogErT
+	 Q7QgkTDbyiQw78Oplh3bqqqpwKxby6kclnhV+gxE8m0LNiOujpwsQzc9QijrmId0f8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdA81uN8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hN4q2iST;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42132606A31D;
-	Tue,  8 Dec 2026 00:15:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E83760A2614
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 00:27:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdA81uN8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9064D1F00936;
-	Tue,  8 Dec 2026 00:15:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hN4q2iST
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5AB41F00A2D;
+	Tue,  8 Dec 2026 00:27:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796688944;
-	bh=uZ/J6K3yb/FsX3BHqQ7SOTZuvFv9Qg3S1wXkiOytCRw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DdA81uN8RjXOK+TkL1Z9U8rIwHPRUWubwamePuUCThNKIGVmWPfB70M+FjA3uzbFU
-	 oTUN58Kv60a0YR8c6EzpHUo63CSigueBELaoHDx7PCjtNvjrLqsjByJFA0IojgU94T
-	 9EfCQYF58lQIACvL+M65GACqJ2Qv5jkmfViBOZiaVQdsteztBdZ3OVlPjK6xYuBpte
-	 eq7hva9pM2kmKW8aUfyjPONuDSelfaVRtdvRfeiEI/6nS+Xk+13bE+/2ntWkTjDQDQ
-	 Dm7lTCNfKcPdT1cZik0dz8FSHCK+luqWgRi5k4eTjdPkbn4/5R3RBfxnqyqLZlYE/R
-	 aAtw8111jZ0Kg==
-Message-ID: <sashiko-outbox-255448@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 14/21] exec: drop exec_update_lock after the
- credentials are committed
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>
-Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
- Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
- Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
-In-Reply-To: <20261207-work-exec-update_lock-v2-14-74de97910ece@kernel.org>
-References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
- <20261207-work-exec-update_lock-v2-14-74de97910ece@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 00:15:43 +0000
+	s=k20260515; t=1796689671;
+	bh=52Pz9OCXS5Z+7F7teh26TKgNOiHgnKZQoCepH7aT3v8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hN4q2iSTT1C9JX/3xbzi447lrag3hajAV440s619DJHsfcyR5wpcz0VfSKa03UqwQ
+	 zPNcUHyMQemVuGnfxM3vONghsTZtUpHm6/8oAHuffJoce2Bgz9medqXaNKbRIWIXmG
+	 FrDSEe6DzeTXwSrqwB4aibZffclwzmNYXi3s454TndQcte/56UrdD5Br6elGplngzU
+	 HePqwrvftYKOj98G1VEbQsaaOUWxROfuNbD3GlgHBQX1X59RDv/e8JJJIFe9n1Aasu
+	 /oyiw9s7a1w2drZ+B924lA1N6nFvak/8+hnwxXG4rUw4uZ8WDmiNESi92LoBluD/Aw
+	 9ZIHVGDxa0zBg==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id E998C780069;
+	Mon,  7 Dec 2026 19:27:49 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 19:27:49 -0500
+X-ME-Sender: <xms:BU8Xa9bWbucQemJDlW0_pe-agAfHcyeE_57D64YJpAeXqCII5mwfsw>
+    <xme:BU8Xa_OQDJxy8fypYLOzC4Ki81CWt4dny5KRLUZIesXgE0vV8S7jqq0L5-kqlObiW
+    f6lcg2DrtcpKuXj_-SjSIq8SP2AbHGO4oqDgEIxqoEX8PwtSSP3ols>
+X-ME-Proxy-Cause: dmFkZTGLPm01HCBN0F6rdd8JvhLn4uxFbYkeoE31SnuNIEUZhhHgL3S0165a9XkWi2aMVk
+    8rZXoRi59hzDjBqAbEZtQvitdMe+jEKAwWYVeGNyF/FwDA2TQ3/OAGbbF5v4L6Ta4B/+La
+    MwCCH1+mWd2l2SLejnNzRcnuylRBJfdMeWSj8phGtbKhhZzlMDUe8xNlzQ8NB2xWHkxFVj
+    PudPZKb/4KMw2PMp4/JJKH3mnMay7LVBK0MUr8E7DuF2KOkykBNtdiTuJeb+8FjfeLyiw4
+    emhOw784hD78CngULix2GyDQbpKXpWcz0YLaBxsP4+5SkgTBCTV9vLnkNv9YN6ny/f1olQ
+    kcaPh3lAr8NznXd3U70JmauEKDFTLOd6RX550aY+y7OXqTGlr0SiQVKJclrXGRc4Idz5H1
+    8dIDhnF39qEirjULMSMY24CDiutIT79nC0XY+Y+r46BCwmWAOVqoZ9X8AOXu2b36G7KXTC
+    yJ7HlobErG/guca+DiUFHEwhUcn6CrYr6jkHtti1uO0O968qtKDcxd+9/Ja2mG2mAt5wVg
+    pFTjM9meApAD8V4Ydldry8r2vQmtbpZVCpu8CSHcI72jtBnAMRA+U4sL5SGfz9gtkkyIhj
+    9RtSbSs+gYtjh2qPGztBcbTX7RjpX0bWVg4SADCh79Z+kGbHl7tI/+SwCvQw
+X-ME-Proxy: <xmx:BU8Xa88hNBN1NoFhlKrFklVWw78RxSDZU8KFwXFQ6l1IOcDUzZ42mg>
+    <xmx:BU8Xa6CU2Xqe7LTEWnjM2KXUowBV2CnE-AoasIRCYetufiCgTCwIZw>
+    <xmx:BU8Xa-H_eerxvTWrGCkZtypGUviNthF68uA5R-TUfUko6VAExl00HQ>
+    <xmx:BU8Xa5D7zlCLHvdxDozlxJQdAno1iD9UlcosQVoGR4dzQCG5UJlKsw>
+    <xmx:BU8Xa3e9RSb4IVsEwbN7YjjTWo8uMYhhcdFSDhu3Iw78uTrdaZ3LImGo>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 94C91F6008B; Mon,  7 Dec 2026 19:27:49 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
+From: Chris Mason <mason@kernel.org>
+To: bot+bpf-ci@kernel.org
+Cc: brauner@kernel.org,
+ oleg@redhat.com,
+ ast@kernel.org,
+ daniel@iogearbox.net,
+ andrii@kernel.org,
+ bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ felix.kuehling@amd.com,
+ amd-gfx@lists.freedesktop.org,
+ akpm@linux-foundation.org,
+ peterz@infradead.org,
+ mingo@redhat.com,
+ kees@kernel.org,
+ tj@kernel.org,
+ bsingharora@gmail.com,
+ eddyz87@gmail.com,
+ memxor@gmail.com,
+ yonghong.song@linux.dev,
+ martin.lau@linux.dev,
+ song@kernel.org,
+ jolsa@kernel.org,
+ emil@etsalapatis.com,
+ ihor.solodrai@linux.dev,
+ jason.wessel@windriver.com,
+ danielt@kernel.org,
+ dianders@chromium.org,
+ kgdb-bugreport@lists.sourceforge.net,
+ sched-ext@lists.linux.dev,
+ linux-mm@kvack.org,
+ martin.lau@kernel.org
+Subject: Re: [PATCH v3 2/7] fork: make init_task the parent of idle tasks
+Date: Tue, 08 Dec 2026 00:24:50 -0000
+Message-ID: <1796689489.1.21264.0@kernel.org>
+In-Reply-To: <655043a6853fd574bf7e18e565b09a110b5a1e18559023be48305ce7052c9f87@mail.kernel.org>
+References: <20261207195925.14861-3-mason@kernel.org>
+ <655043a6853fd574bf7e18e565b09a110b5a1e18559023be48305ce7052c9f87@mail.kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -63,108 +114,25 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] exec: early exec_update_lock drop races x86 mm->context.flags
-- [Medium] exec: drop exec_update_lock before setup_new_exec() sets
-  mm->task_size
---
+On Mon, Dec 7, 2026, at 5:29 PM, bot+bpf-ci@kernel.org wrote:
+> b637a328bd4f only added dump_cpu_task() and rcu_dump_cpu_stacks() for RCU
+> stall reports.  It did not touch fork_idle(), idle task parentage or
+> real_parent handling.
+>
+> The problem described is that fork_idle() lets idle tasks inherit the
+> forking thread of PID 1 as real_parent, and that thread is not
+> reparented when it exits.  That predates the RCU commit, and readers such
+> as sched_show_task() or BPF programs are only the victims.
+>
+> Should the tag be dropped, or changed to the commit that made idle tasks
+> children of the forking thread?
 
-commit 732b9813591598624797c50625b3714220f0d40d
-Author: Christian Brauner <brauner@kernel.org>
+The stale pointer is older than git.  It looks like b637a328bd4f is where the
+kernel started to read it: dump_cpu_task() passes idle tasks to
+sched_show_task(), and that prints the pid of their parent.
 
-exec: drop exec_update_lock after the credentials are committed
-
-This commit moves up_write(&me->signal->exec_update_lock) from
-setup_new_exec() up into begin_new_exec(), right after
-perf_event_exit_task(), and updates related comments.
-
-> diff --git a/fs/exec.c b/fs/exec.c
-> index 29c81c39bc3eb..e039313cefee9 100644
-> --- a/fs/exec.c
-> +++ b/fs/exec.c
-
-[ ... ]
-
-> @@ -1340,6 +1342,10 @@ int begin_new_exec(struct linux_binprm * bprm)
->  	 */
->  	if (task_exec_state_get_dumpable(me) !=3D TASK_DUMPABLE_OWNER)
->  		perf_event_exit_task(me);
-> +
-> +	/* The mm, exec state and creds are switched. Let readers back in. */
-> +	up_write(&me->signal->exec_update_lock);
-> +
->  	/*
->  	 * cred_guard_mutex must be held at least to this point to prevent
->  	 * ptrace_attach() from altering our determination of the task's
-
-[Severity: Medium]
-Can dropping exec_update_lock here race with x86 personality setup on
-mm->context.flags?
-
-mm_alloc() zeroes the new mm_struct, leaving mm->context.flags at 0.
-On x86-64, load_elf_binary() calls SET_PERSONALITY2() after
-begin_new_exec() returns, where set_personality_64bit() updates
-mm->context.flags using non-atomic __set_bit() without locking.
-
-CPU0 (execve)                    CPU1 (/proc/pid/maps)
-begin_new_exec()
-  exec_mmap() /* flags =3D=3D 0 */
-  up_write(&exec_update_lock)
-                                 proc_maps_open() -> mm_access()
-                                 m_start() -> get_gate_vma(mm)
-                                   test_bit(MM_CONTEXT_HAS_VSYSCALL,
-                                            &mm->context.flags)
-                                     <-- data race, returns NULL
-load_elf_binary()
-  SET_PERSONALITY2()
-    set_personality_64bit()
-      __set_bit(..., &mm->context.flags)
-
-Once exec_update_lock is released, a concurrent /proc/pid/maps reader
-can acquire the new mm via mm_access() and race with
-set_personality_64bit() in get_gate_vma().  The reader can see
-MM_CONTEXT_HAS_VSYSCALL as 0 and transiently omit the [vsyscall] VMA.
-
-[ ... ]
-
-> @@ -1410,7 +1419,6 @@ void setup_new_exec(struct linux_binprm * bprm)
->  	 * some architectures like powerpc
->  	 */
->  	me->mm->task_size =3D TASK_SIZE;
-> -	up_write(&me->signal->exec_update_lock);
->  	mutex_unlock(&me->signal->cred_guard_mutex);
-
-[Severity: Medium]
-Does moving the unlock out of setup_new_exec() expose mm->task_size as 0
-to concurrent readers?
-
-mm_alloc() zero-initializes mm->task_size, and nothing sets it until
-setup_new_exec() runs this plain store.  With exec_update_lock already
-dropped in begin_new_exec(), a concurrent /proc/pid/pagemap reader can
-pin the new mm via mm_access() before TASK_SIZE is written.
-
-CPU0 (execve)                    CPU1 (/proc/pid/pagemap)
-begin_new_exec()
-  exec_mmap() /* task_size =3D=3D 0 */
-  up_write(&exec_update_lock)
-                                 pagemap_open() -> mm_access()
-                                 pagemap_read()
-                                   end_vaddr =3D mm->task_size;
-                                     <-- data race, sees 0
-setup_new_exec()
-  me->mm->task_size =3D TASK_SIZE;
-
-pagemap_read() reads mm->task_size without locking, creating a data race
-with setup_new_exec().  When it sees 0, it skips the page walk and
-returns a spurious 0-byte read on a live process.
-
-On x86, arch_setup_new_exec() also calls mm_reset_untag_mask() unlocked
-after exec_update_lock is dropped, racing with untagged_addr_remote() in
-pagemap_read() (though init_new_context() already set untag_mask to
--1UL).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
-update_lock-v2-0-74de97910ece@kernel.org?part=3D14
+-chris
