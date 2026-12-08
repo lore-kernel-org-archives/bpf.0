@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796756777;
-	b=ps/YcYesFhkKgYt1y+h3TpxhIBDzI1OjePmD+Qo+A1AVx60jn/qXMY+tw0GZrj89SMDA
-	 7OlEd1xEaXpSy1pTeYH7pyuL1i7TtvSJzr0CsBZCmjfmz54nKNxpYuW4anc+2faT90/3w
-	 NI9WaANR1ztSSgiiEsqXmvGj5pelDR2XHKzJvpAgqj/1esiIk3ibjAjMjIQxtWZSpeNTX
-	 qMVJKPsSLO91vwCqZwt1oHV2Ry5BwF2bDtKkCCxnFOsbZorGmc5bt/6Vwq78ERK5+mRaq
-	 AHG6W8b5y33GhmV2T71fMlfBf0Ys3TuLymLT3lbEh85ZpHFRuWruLFA/QntJEBAr+ew==
+	b=qH26bV7ahQD362AzSOvfk0wwdXmdkR3I8bR7/vmv6hwoG04pcaIG1fkMndTt2e6y1yA4
+	 TDF30WopL6QvcsUxmsL6rRkELIrtOrrM6KEKYcQk2ND252JxfAyze8yg8CiN71PMPFIUC
+	 KPF8chh+0GD3i97GIWHGU9NGGynHWQ4C8JO2GLHJqkT2yfZ4pb+e2wOQvwjaaBrDKNPu5
+	 7+NM/mot5aNGyxRzqCCBWa4Y+FV8NF58PPlU4wQRFAyZJ9bCCQ03Jqwf+7Y07GooD16ot
+	 jn/uiqrH/me2WR0Mep4II5Wi16/Ovvk+2VfDMDGNAut/sETW4xZf8p/YEiDiOG0lPWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796756777;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=BKraP2i8AaxpaX/MobqwCWpfPiLaFTxRdPUV9oj6IKI=;
-	b=Qm83P1Q65NQw2cYPflgSv4MpmDTRP0hpn34c+y8pCP+3FdcpxXcz5yVe7f69IZvfhJ7u
-	 pIZRtlXsNpGDuD2iSpuhx6FdkIf2ESs2RbhFtkxMU5cb0gC/U7UZvko+3sHEGW2g6Yjkv
-	 +NwwKALjNw11vRErtjyCmfXSROtBORnfgM8k7XDFNdmg7HmQRAb2Ydy09gn3uBw6euOEO
-	 4afubg5eeIG1UURTZO5Bzw5YGrlIpCc+61+pjbFI93khFIO0evKZn3WexraMFwz1WSGgE
-	 VUEKMhrT4wt3t4g4wrX+F+xsksM5jHhy34YHah+8GAVKQN/u2CoTehxqRy0Frd8EK9g==
+	bh=xifnkUi5b/pmYwWU4i+SKRXlHIvaUjdDfcrp1xdo6jw=;
+	b=Of/iT/WEKHBLpzaRAk8V5aofP+st79L9XAaLJ9dGF7LcPaCIX39bYF/VMu6Q7/Ih8wke
+	 2tbkVE4JrhejX0pxhylDs5e+8bJn598H0SdR+YLd7zgGpsH9Yp820fasLNULyvjknoyBP
+	 IT45wHARl47DRlPmweM4/YL53xgURAwZUjyr+r5rxjDbYyxbO4Qy7sgFWDKzqTaNi/bxZ
+	 3AUCvP+zask+d8aM4xAmwDsa36xrixLbAT3HGprpeVd1boY+Zp0FXhYbrzR/PIkOR3qon
+	 iVJkmiqHyxdo+pbGPfIk048IizNdx5A7waQPbArOyKlidrpuE4HKNjurmK/wL5R2+/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=tu-dortmund.de;
 	spf=pass smtp.mailfrom=tu-dortmund.de;
-	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=M3+9LDUg;
+	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=j0yHUw9W;
 	arc=none smtp.remote-ip=129.217.128.51
 Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 046C5606A335;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04729606A33A;
 	Tue,  8 Dec 2026 19:06:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 046C5606A335
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04729606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=M3+9LDUg
+	dkim=pass (1024-bit key) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=j0yHUw9W
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
-	s=unimail; t=1796756741;
-	bh=BKraP2i8AaxpaX/MobqwCWpfPiLaFTxRdPUV9oj6IKI=;
+	s=unimail; t=1796756742;
+	bh=xifnkUi5b/pmYwWU4i+SKRXlHIvaUjdDfcrp1xdo6jw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M3+9LDUgLFBEKoaLE42agrZJSpa5w7EEEYGPDA0CnEeU/uMfLD+L+MZdK/6ajRazc
-	 nXRPFG/wKq+yz42Yhy5rg0/paD3j0V8AN0iwgpXe3kqAthZ+j4T85riB16xU963SQ8
-	 W+uPXW1icHXoN9XR3e+/uc8WFVJGJoB8iEbrIKIU=
+	b=j0yHUw9WyKp+cUp/m3Xfq/BQ/N7pKA8Y0JLH9FAgDmZmEpp5+jtyTCYQmGiT3Yske
+	 CnTNg7tDRnnvLmbJYR8mWyFFzoTQZpCLwUbFfpk0/HsYjQRo7U7tvOmUXhucodL3xx
+	 EvsYFuEpjNqvGnvFAJpPyjAPd5QNhebZjNh073Uc=
 Received: from simon-Latitude-5450.fritz.box ([129.217.186.243])
 	(authenticated bits=0)
-	by unimail.uni-dortmund.de (8.19.0.2/8.19.0.2) with ESMTPSA id 6B8J5awm012048
+	by unimail.uni-dortmund.de (8.19.0.2/8.19.0.2) with ESMTPSA id 6B8J5awo012048
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 8 Dec 2026 20:05:40 +0100 (CET)
+	Tue, 8 Dec 2026 20:05:41 +0100 (CET)
 From: Simon Schippers <simon.schippers@tu-dortmund.de>
 To: netdev@vger.kernel.org
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -55,9 +55,9 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
         sdf@fomichev.me, j.koeppeler@tu-berlin.de,
         linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
         bpf@vger.kernel.org, Simon Schippers <simon.schippers@tu-dortmund.de>
-Subject: [PATCH net-next v8 1/4] net: dql: add completion coalescing for software interfaces
-Date: Tue,  8 Dec 2026 20:05:28 +0100
-Message-ID: <20261208190531.72492-2-simon.schippers@tu-dortmund.de>
+Subject: [PATCH net-next v8 2/4] net: add dev->bql flag to allow BQL sysfs for IFF_NO_QUEUE/lltx devices
+Date: Tue,  8 Dec 2026 20:05:29 +0100
+Message-ID: <20261208190531.72492-3-simon.schippers@tu-dortmund.de>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
 References: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
@@ -73,271 +73,85 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Software interfaces like veth or tun have no completion interrupt and
-complete packets one at a time. DQL sizes the limit from how much completes
-per dql_completed() call, so reporting every packet drives the limit down
-to two packets. Add dql_completed_batched(), which batches completions and
-passes them to dql_completed() periodically. dql_completed() is unchanged,
-so hardware drivers are not affected. A queue uses one of the two, not
-both.
+From: Jesper Dangaard Brouer <hawk@kernel.org>
 
-Completions accumulate in coal_pending and are flushed once the per-queue
-window coal_usecs (0 by default, which disables coalescing) has elapsed or
-more than limit are pending. A held-back batch cannot stall the queue, as
-a queue stopped by BQL has more than limit in flight, so its last
-completion always flushes.
+Virtual devices with IFF_NO_QUEUE or lltx are excluded from BQL sysfs
+by netdev_uses_bql(), since they traditionally lack real hardware
+queues. However, some virtual devices like veth implement a real
+ptr_ring FIFO with NAPI processing and benefit from BQL to limit
+in-flight data and reduce latency.
 
-The inline part of dql_completed_batched() runs per object and only adds
-to coal_pending while the batch stays within a step, a power of two
-between limit/16 and limit/8 objects, and within limit. It touches
-coal_step_shift, coal_pending and limit, all in the completion cache
-line, and neither the clock nor jiffies. When the batch crosses a step,
-the out-of-line __dql_completed_batched() reads the clock and flushes if
-the window has elapsed, so the window is noticed up to one step late.
-The step is recomputed after each flush, as the limit only changes
-there. A coarser step was not measurably faster but raised the limit.
+Add a per-device 'bql' bitfield boolean in the priv_flags_slow section
+of struct net_device. When set, it overrides the IFF_NO_QUEUE/lltx
+exclusion and exposes BQL sysfs entries (/sys/class/net/<dev>/queues/
+tx-<n>/byte_queue_limits/). The flag is still gated on CONFIG_BQL.
 
-Without a window the step is 1, so every completion is flushed. With
-stall detection it is 1 as well, and held-back completions update
-last_reap once per jiffy, so a batch held over an idle period does not
-count as a stall. After a gap long enough to count as a stall, the
-completion is flushed instead, so the stall is still detected. With a
-larger step, last_reap would go stale between steps, and a slow trickle
-after a burst, with the limit still high, would count as a stall at every
-step. So stall detection makes completions slower, as each one reads the
-clock.
+This allows drivers that use BQL despite being IFF_NO_QUEUE or lltx to
+opt in to sysfs visibility for monitoring and debugging.
 
-dql_completed() reads num_queued, which consuming the objects does not
-order. __dql_completed_batched() therefore issues an smp_rmb() before a
-flush, pairing with the producer's write barrier after dql_queued(), so
-callers need no barrier per object.
-
-Timestamps are local_clock() in units of 1024 ns, which avoids a division
-and makes the window ~2.4% longer than configured. The 32-bit value wraps
-every ~73 minutes, which unsigned subtraction handles. Cross-CPU clock
-drift can at worst flush a batch early.
-
-The new fields take the place of stall_max and stall_cnt in the
-completion cache line. Both move to the enqueue cache line, which has a
-hole after stall_thrs and 8 free bytes at the end, and are only written
-when a stall is detected. A flush reads stall_thrs from that line, where
-dql_completed() reads num_queued anyway. sizeof(struct dql) is
-unchanged.
-
-Co-developed-by: Jesper Dangaard Brouer <hawk@kernel.org>
 Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
-Co-developed-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
-Signed-off-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
+Tested-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
 Signed-off-by: Simon Schippers <simon.schippers@tu-dortmund.de>
 ---
- include/linux/dynamic_queue_limits.h | 49 ++++++++++++++++--
- lib/dynamic_queue_limits.c           | 77 ++++++++++++++++++++++++++++
- 2 files changed, 123 insertions(+), 3 deletions(-)
+ Documentation/networking/net_cachelines/net_device.rst | 1 +
+ include/linux/netdevice.h                              | 2 ++
+ net/core/net-sysfs.c                                   | 8 +++++++-
+ 3 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/dynamic_queue_limits.h b/include/linux/dynamic_queue_limits.h
-index 808b1a5102e7c..54daf9e6b88cb 100644
---- a/include/linux/dynamic_queue_limits.h
-+++ b/include/linux/dynamic_queue_limits.h
-@@ -25,6 +25,8 @@
-  *      on the object limit and how many objects are already enqueued
-  *    dql_completed - called at completion time to indicate how many objects
-  *      were retired from the queue
-+ *    dql_completed_batched - used instead of dql_completed by queues that
-+ *      retire objects one at a time, batches them for dql_completed
+diff --git a/Documentation/networking/net_cachelines/net_device.rst b/Documentation/networking/net_cachelines/net_device.rst
+index 7620d3fcb8dce..f11a78d95e326 100644
+--- a/Documentation/networking/net_cachelines/net_device.rst
++++ b/Documentation/networking/net_cachelines/net_device.rst
+@@ -170,6 +170,7 @@ unsigned_long:1                     change_proto_down
+ unsigned_long:1                     netns_immutable
+ unsigned_long:1                     fcoe_mtu
+ unsigned_long:1                     xdp_from_upper
++unsigned_long:1                     bql                                                                 netdev_uses_bql(net-sysfs.c)
+ struct list_head                    net_notifier_list
+ struct macsec_ops*                  macsec_ops
+ struct udp_tunnel_nic_info*         udp_tunnel_nic_info
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index 694b6d29f6807..d59ed08e89891 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -2110,6 +2110,7 @@ enum netdev_reg_state {
+  *	@change_proto_down: device supports setting carrier via IFLA_PROTO_DOWN
+  *	@netns_immutable: interface can't change network namespaces
+  *	@fcoe_mtu:	device supports maximum FCoE MTU, 2158 bytes
++ *	@bql:		expose BQL sysfs although the device is IFF_NO_QUEUE or lltx
   *
-  * The dql implementation does not implement any locking for the dql data
-  * structures, the higher layer should provide this.  dql_queued should
-@@ -39,6 +41,7 @@
- #ifdef __KERNEL__
+  *	@net_notifier_list:	List of per-net netdev notifier block
+  *				that follow this device when it is moved
+@@ -2537,6 +2538,7 @@ struct net_device {
+ 	 *	upper and can't be replaced or removed through this device.
+ 	 */
+ 	unsigned long		xdp_from_upper:1;
++	unsigned long		bql:1;
  
- #include <linux/bitops.h>
-+#include <linux/types.h>
- #include <asm/bug.h>
+ 	struct list_head	net_notifier_list;
  
- #define DQL_HIST_LEN		4
-@@ -53,6 +56,10 @@ struct dql {
- 	/* Stall threshold (in jiffies), defined by user */
- 	unsigned short	stall_thrs;
+diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
+index 5c0402389c6d1..33561b46b592c 100644
+--- a/net/core/net-sysfs.c
++++ b/net/core/net-sysfs.c
+@@ -1977,10 +1977,16 @@ static const struct kobj_type netdev_queue_ktype = {
  
-+	/* Reported to user, written only when a stall is detected */
-+	unsigned short	stall_max;		/* Longest stall detected */
-+	unsigned long	stall_cnt;		/* Number of stalls */
-+
- 	unsigned long	history_head;		/* top 58 bits of jiffies */
- 	/* stall entries, a bit per entry */
- 	unsigned long	history[DQL_HIST_LEN];
-@@ -74,16 +81,22 @@ struct dql {
- 	unsigned int	min_limit;		/* Minimum limit */
- 	unsigned int	slack_hold_time;	/* Time to measure slack */
- 
--	/* Longest stall detected, reported to user */
--	unsigned short	stall_max;
-+	/* Completion coalescing, see dql_completed_batched() */
-+	unsigned int	coal_pending;		/* Held-back completions */
-+	unsigned short	coal_step_shift;	/* log2 of window check step */
-+	unsigned short	coal_usecs;		/* Window in us, 0: off */
-+	unsigned int	coal_last_flush;	/* Last flush, in ~us */
-+
- 	unsigned long	last_reap;		/* Last reap (in jiffies) */
--	unsigned long	stall_cnt;		/* Number of stalls */
- };
- 
- /* Set some static maximums */
- #define DQL_MAX_OBJECT (UINT_MAX / 16)
- #define DQL_MAX_LIMIT ((UINT_MAX / 2) - DQL_MAX_OBJECT)
- 
-+/* Maximum coalescing window, bounded by the width of ->coal_usecs */
-+#define DQL_COAL_MAX_USECS		USHRT_MAX
-+
- /* Populate the bitmap to be processed later in dql_check_stall() */
- static inline void dql_queue_stall(struct dql *dql)
+ static bool netdev_uses_bql(const struct net_device *dev)
  {
-@@ -152,6 +165,36 @@ static inline int dql_avail(const struct dql *dql)
- /* Record number of completed objects and recalculate the limit. */
- void dql_completed(struct dql *dql, unsigned int count);
- 
-+bool __dql_completed_batched(struct dql *dql, unsigned int pending);
-+
-+/*
-+ * Record number of completed objects on a queue that completes objects one at
-+ * a time, such as a software queue without a completion interrupt. The objects
-+ * are collected and passed to dql_completed() together once ->coal_usecs has
-+ * elapsed or more than ->limit are pending, so that the limit is not sized from
-+ * a single object.
-+ *
-+ * Returns true if dql_completed() was called.
-+ */
-+static inline bool dql_completed_batched(struct dql *dql, unsigned int count)
-+{
-+	unsigned int shift = READ_ONCE(dql->coal_step_shift);
-+	unsigned int old = dql->coal_pending;
-+	unsigned int pending = old + count;
-+
-+	/* Read the clock in __dql_completed_batched() only once per step of
-+	 * limit/16 to limit/8 objects, to save cycles. More than ->limit
-+	 * pending always goes there and flushes, as the queue may be stopped.
-+	 */
-+	if (likely((old >> shift) == (pending >> shift) &&
-+		   pending <= dql->limit)) {
-+		dql->coal_pending = pending;
++	if (!IS_ENABLED(CONFIG_BQL))
 +		return false;
-+	}
 +
-+	return __dql_completed_batched(dql, pending);
-+}
++	if (dev->bql)
++		return true;
 +
- /* Reset dql state */
- void dql_reset(struct dql *dql);
+ 	if (dev->lltx || (dev->priv_flags & IFF_NO_QUEUE))
+ 		return false;
  
-diff --git a/lib/dynamic_queue_limits.c b/lib/dynamic_queue_limits.c
-index acef6a35ba3dd..78107b4c7866b 100644
---- a/lib/dynamic_queue_limits.c
-+++ b/lib/dynamic_queue_limits.c
-@@ -10,6 +10,7 @@
- #include <linux/dynamic_queue_limits.h>
- #include <linux/compiler.h>
- #include <linux/export.h>
-+#include <linux/sched/clock.h>
- #include <trace/events/napi.h>
- 
- #define POSDIFF(A, B) ((int)((A) - (B)) > 0 ? (A) - (B) : 0)
-@@ -187,6 +188,79 @@ void dql_completed(struct dql *dql, unsigned int count)
- }
- EXPORT_SYMBOL(dql_completed);
- 
-+/* local_clock() is in ns.  Shifting by 10 (dividing by 1024) instead of
-+ * dividing by NSEC_PER_USEC (1000) is close enough for a coalescing window and
-+ * avoids a division, at the cost of a window ~2.4% longer than configured.
-+ */
-+#define DQL_COAL_NS_TO_USECS_SHIFT	10
-+
-+/* Slow path of dql_completed_batched(), for a batch of @pending objects that
-+ * crossed a step of limit/16 to limit/8 objects or holds more than ->limit
-+ * objects
-+ */
-+bool __dql_completed_batched(struct dql *dql, unsigned int pending)
-+{
-+	unsigned int usecs = READ_ONCE(dql->coal_usecs);
-+	unsigned long now_j;
-+	unsigned int now;
-+
-+	if (!usecs)
-+		goto flush;
-+
-+	/* Always flush more than ->limit, as the queue may be stopped */
-+	now = local_clock() >> DQL_COAL_NS_TO_USECS_SHIFT;
-+	if (now - dql->coal_last_flush < usecs && pending <= dql->limit)
-+		goto hold;
-+
-+	dql->coal_last_flush = now;
-+flush:
-+	dql->coal_pending = 0;
-+
-+	/* dql_completed() reads ->num_queued, which is not reached through the
-+	 * completed objects. Pairs with the write barrier with which the
-+	 * producer publishes an object after dql_queued().
-+	 */
-+	smp_rmb();
-+	dql_completed(dql, pending);
-+
-+	/* Check the window once per step of limit/16 to limit/8 objects,
-+	 * which is often enough relative to the limit. Without a window the
-+	 * step is 1, so that every object is flushed. With stall detection it
-+	 * is 1 as well, so that every object takes this slow path and keeps
-+	 * ->last_reap current. Each then reads the clock, so stall detection
-+	 * makes completions slower. Setting stall_thrs, or coal_usecs to 0,
-+	 * in sysfs also sets the shift to 0.
-+	 */
-+	if (usecs && !READ_ONCE(dql->stall_thrs))
-+		WRITE_ONCE(dql->coal_step_shift, fls(dql->limit >> 4));
-+	else
-+		WRITE_ONCE(dql->coal_step_shift, 0);
-+
+-	return IS_ENABLED(CONFIG_BQL);
 +	return true;
-+
-+hold:
-+	/* With stall detection, which sets the shift to 0, keep last_reap
-+	 * current for dql_check_stall(), once per jiffy. After a gap that
-+	 * counts as a stall, flush instead so that it is detected.
-+	 */
-+	now_j = jiffies;
-+	if (!READ_ONCE(dql->coal_step_shift) && dql->last_reap != now_j) {
-+		unsigned short stall_thrs = READ_ONCE(dql->stall_thrs);
-+
-+		if (unlikely(stall_thrs) &&
-+		    time_after_eq(now_j, dql->last_reap + stall_thrs)) {
-+			dql->coal_last_flush = now;
-+			goto flush;
-+		}
-+		dql->last_reap = now_j;
-+	}
-+
-+	dql->coal_pending = pending;
-+
-+	return false;
-+}
-+EXPORT_SYMBOL(__dql_completed_batched);
-+
- void dql_reset(struct dql *dql)
- {
- 	/* Reset all dynamic values */
-@@ -200,6 +274,8 @@ void dql_reset(struct dql *dql)
- 	dql->prev_ovlimit = 0;
- 	dql->lowest_slack = UINT_MAX;
- 	dql->slack_start_time = jiffies;
-+	dql->coal_pending = 0;
-+	dql->coal_step_shift = 0;
- 
- 	dql->last_reap = jiffies;
- 	dql->history_head = jiffies / BITS_PER_LONG;
-@@ -213,6 +289,7 @@ void dql_init(struct dql *dql, unsigned int hold_time)
- 	dql->min_limit = 0;
- 	dql->slack_hold_time = hold_time;
- 	dql->stall_thrs = 0;
-+	dql->coal_usecs = 0;
- 	dql_reset(dql);
  }
- EXPORT_SYMBOL(dql_init);
+ 
+ static int netdev_queue_add_kobject(struct net_device *dev, int index)
 -- 
 2.43.0
 
