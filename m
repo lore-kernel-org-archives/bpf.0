@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734703;
-	b=I3UPs1PSruguB4zGRvq28rpcsmKOrlAClftfL8HT3B4NPGsXOPV0gDv5xj8rTXodbiX9
-	 SA4MTn8Mi1uj77VfWK829/3z2q/qqOjig+wNwlIElYW1EipDFG7ZbI3GKHLmGEoMoARhw
-	 Fw8fsMD89YOlATi7y0rqlWchE/uL04pQR5FJqNpMpzqJ+l/G3Eous8bIuoGa3OHhMbotA
-	 3waF3z2lMm4GJtpe1XKzHW9YJiAL4L/1uOWKN1B3QFKESH45qxl1eD/viXUPaOq0J+WO8
-	 G3Ld72DSFCbrlXFsUpM7jKuLCGzWFOZA+EM23tjJhVmlHlDjISlAXiG6a++9OgXF24g==
+	t=1796734704;
+	b=J9HVwJE/V+5ds5eNgSnggCi3TogyLAyjZVd/ugj7cwvY50VSqSLZS1VYB+bnKnXUNCCN
+	 +oQM7RFuKyVFinh/Tg983LsRrTrg1qjfMNBxF9pZ6Y3HoHzhcxZtp4wbZr1PYWsqm0QOu
+	 Et6hhO4WGCeLymZlDGv4MzVZhdQgF2rsaWDu5hPONqoFW8lRGLV6aKmgpDTtmmMOovCSf
+	 mri9rXd2UA/DHGD7OmmotJQyR5jFFPyHK1+q2eIHouoz7330aAKfdF8X9L94DmYeJEmaJ
+	 PtN47GMuys+1HhvY0u3zhm9hLJwPPCvoIGGggzzTv79EL1zhB9Po+l5iupQUAK1xpKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734704;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=YybqOoaK+KAtJbvsXBdSgqkZtVqoRBr1RVi8xYN1EjA=;
-	b=e10BY5G7uailo2eTaXzdSWKdNP//i3i/HFkQfXmYe+mbi+FWf4RtRvyM2YVGjbtRMKmw
-	 p9OLfs7W62Ury3f2giWDsundW6QA81GyfGHSTKZQpj7Kq0CXFB+8fmfqaQp0HfEoG3sXt
-	 ehP7pb2en3MSy2advAggkw3V2pm+bIherI0IQRpfRdi2L7dQqXrzTNWpWjRxAnOz+irxq
-	 VZkQfK0oKuQ7Mk/jtKzohhYLldO4bhXALjKdnSCv6d9dRiwk36NtU9daIXgq+HevX2fYo
-	 EewM7tEEd44thrg2YpxCj2a7xuasQCiA0S9JPSaBdFS013aaTQO66n2c3yf4DRQHv9w==
+	bh=WEbSNlqfcFk6qewqoXE7CmbmOqt/H7x2aJbKiK1wHm4=;
+	b=ODPlq/vkrfbhyxTsjZkfiVJMgE9g69siARHQoipz5p+EHs2BQgpnuy1NvghPki9WJlve
+	 XKQZXOyXwUpqBUZMX++DAfIZnFOorkdhBSZriNkG5inCr6Q+ZTQpOKc878Eam6FalMLD1
+	 n+bQvQZdK+p/OSF3N928Z3+1Gm35NnqiBRD5xdhWEsGZ17k2zo6TfOfsTQXLF1xqu7Za/
+	 SvzNX3A2iYign9P+Y+LzXsXV4BEdQiKdkmILol4mksnS14myE5CArP18hHFH+IBnVT/iN
+	 QbDEC2nq35I59hLI/NpX1NgJEpinDV4FZVQIdz5oIeGiGNZ0onxcQpqL8oX1kKDAKLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ACBmlj1C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iQd/qcWQ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 442BF606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB0C606A680
 	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 12:58:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ACBmlj1C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E1271F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQd/qcWQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AAB01F00936;
 	Tue,  8 Dec 2026 12:58:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796734703;
-	bh=YybqOoaK+KAtJbvsXBdSgqkZtVqoRBr1RVi8xYN1EjA=;
+	bh=WEbSNlqfcFk6qewqoXE7CmbmOqt/H7x2aJbKiK1wHm4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ACBmlj1CIZSChlE9jRBuBsZGYWQUvKGEyxLYGBAEuFG9SoJlM6y40OFK9ZhMpSTIs
-	 3zY3o/A72UHGyMVYdR2EKh33XYT7zXbftiVMmJtE9AMU+Jl4br0d3OSUTm/KsnvSz7
-	 w4SXMeFyIktNdDKg884F8hcOJ2cROleeVvw4ro+3WtRUyEO8gEOcNIxQDIl2VI9jBS
-	 poeDnrU5w27aerjm/lLnbJaeQ8OS9fdv05PpnXwwX+EmVuQ5+A8gRq/28EAGrTvq+D
-	 22OAyObfz0ME+5dvD4vqtdXP9V/vqkH1gSTfsV4ti9IOoP9PVrt7mMGFoPRFDD8Wle
-	 J58llxKi67p7g==
-Message-ID: <sashiko-outbox-256551@kernel.org>
+	b=iQd/qcWQEpWmPZh1peIPE8MDd4mFQ2q8S+dNHe/Hi7y0+Y50AFMpfia0PME1sJy/S
+	 Vp/JAcItXln8xKq2jKbbke5vGxzNtJ4loLScn3G1XCB4FZhwJrwA9I3zcvRJxJ+yQJ
+	 GiwRODcievRqUcKzb9KPMXNgKYbERrwL6SgweEvFz91QmzO5YJ0bRwsu/2rHCJZ15s
+	 dbWazc5+eKSxTSQqiJcidEsnWEvMKSgvIBfAEPWvViMr4zh67UbKCO38PBXoSSGvIz
+	 KNwM0ATkZQyxDD2cRT3Dlwmrdc47GuozUiIUaqtIhqPtr6E4qvjPwssRwdmxmK+noD
+	 ZQe9MRbE+Oc1A==
+Message-ID: <sashiko-outbox-256553@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v2 07/10] selftests/bpf: Test passing metadata
- to netfilter hook
+Subject: Re: [PATCH net-next v2 09/10] selftests/bpf: Test passing metadata
+ to seg6local End.BPF hook
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jakub Sitnicki" <jakub@cloudflare.com>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261207-bpf-meta-gated-tracepoints-v2-7-2a3082d3420e@cloudflare.com>
+In-Reply-To: <20261207-bpf-meta-gated-tracepoints-v2-9-2a3082d3420e@cloudflare.com>
 References: <20261207-bpf-meta-gated-tracepoints-v2-0-2a3082d3420e@cloudflare.com>
- <20261207-bpf-meta-gated-tracepoints-v2-7-2a3082d3420e@cloudflare.com>
+ <20261207-bpf-meta-gated-tracepoints-v2-9-2a3082d3420e@cloudflare.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,170 +61,133 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 12:58:22 +0000
+Date: Tue, 08 Dec 2026 12:58:23 +0000
 
 Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] selftests/bpf: 32-bit stack overflow via void * key for
-  8-byte meta_map
-- [Medium] bpf: skb_consume_udp() deferred free delays
-  trace_skb_release()
-- [Low] selftests/bpf: test_skb_trace__nf() duplicates
-  test_skb_trace__udp()
-- [Low] selftests/bpf: write_meta() leaks meta_map entry on
-  bpf_trace_skb() error
-- [Low] selftests/bpf: send_loopback_udp() ignores sendto() and
-  recvfrom() errors
+- [Medium] selftests/bpf: wrong netns in bpf_tc_hook_destroy() of
+  seg6local test
+- [Low] selftests/bpf: error paths skip close_netns() in
+  test_skb_trace__seg6local()
+- [Low] selftests/bpf: unguarded close(server_fd) in
+  test_skb_trace__seg6local()
+- [Low] selftests/bpf: multi-line comment style in
+  test_skb_trace__seg6local()
+- [Low] selftests/bpf: hand-rolled netns setup in
+  test_skb_trace__seg6local()
 --
 
-commit fd1be9b7020602cdac6e0ec0cdc4ed8c5217382e
+commit 600062a1f8b45b9c97571383f9160569fb27f6b7
 Author: Jakub Sitnicki <jakub@cloudflare.com>
 
-selftests/bpf: Test passing metadata to netfilter hook
+selftests/bpf: Test passing metadata to seg6local End.BPF hook
 
-This commit adds a TC ingress to netfilter NF_INET_LOCAL_IN cross-hook
-selftest for the skb metadata stash on loopback.
+This commit adds a selftest verifying that stashed skb metadata written at
+TC egress can be read back from a seg6local End.BPF hook across a three
+network namespace topology.
 
 > diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.=
 c b/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
-> index 8669753cf5456..8ec4544586af8 100644
+> index f722f91aaf20a..90811cbe763ff 100644
 > --- a/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
 > +++ b/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
+> @@ -1456,6 +1456,193 @@ static void test_skb_trace__lwt(struct test_xdp_m=
+eta *skel, const char *name,
 
 [ ... ]
 
-> @@ -1274,6 +1275,78 @@ static void test_cgrp_egress_to_kfree_skb(struct t=
-est_xdp_meta *skel)
->  		close(cgroup_fd);
->  }
-> =20
-> +/* Test metadata passing across TC ingress -> netfilter hook */
-> +static void test_skb_trace__nf(struct test_xdp_meta *skel, const char *n=
-ame)
+> +static void test_skb_trace__seg6local(struct test_xdp_meta *skel)
 > +{
 
+[ ... ]
+
+> +	SYS(cleanup_put, "ip netns add seg6_1");
+> +	SYS(cleanup_put, "ip netns add seg6_2");
+> +	SYS(cleanup_put, "ip netns add seg6_3");
+
 [Severity: Low]
-Can test_skb_trace__udp() be reused here instead of duplicating the
-harness?
-
-test_skb_trace__nf() repeats almost the entire body of
-test_skb_trace__udp(), including the name parameter despite having only
-one caller.  Adding a READER_NETFILTER case to enum udp_reader_type and
-only joining the cgroup for READER_CGRP_SKB would avoid duplicating
-this setup and teardown.
+Could this use netns_new() and netns_free() instead of hand-rolling
+ip netns add/del and bringing lo up in each namespace?  Other tests in this
+file (such as test_skb_trace__veth()) use netns_new(), which also enables
+test_progs -m traffic monitoring.
 
 [ ... ]
 
-> +	reset_skb_trace_test_state(skel);
+> +	/* NS2: seg6local End.BPF for fd01::1, then forward to NS3.
+> +	 * Use open_netns so the pinned prog on bpffs is accessible.
+> +	 */
 
-[Severity: Medium]
-Does reset_skb_trace_test_state() (and is_map_empty() below) overflow
-the stack on 32-bit userspace?
-
-meta_map uses a BPF pointer key (__type(key, struct __sk_buff *)), so
-map->key_size is always 8 bytes under the BPF ABI.  Both helpers pass a
-local void *key to bpf_map_get_next_key() and bpf_map_delete_elem():
-
-tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c:reset_skb_tra=
-ce_test_state() {
-	int fd =3D bpf_map__fd(skel->maps.meta_map);
-	void *key;
-
-	while (!bpf_map_get_next_key(fd, NULL, &key))
-		bpf_map_delete_elem(fd, &key);
-}
-
-On 32-bit builds where sizeof(void *) is 4, map_get_next_key() copies
-8 bytes into that 4-byte stack slot and bpf_map_delete_elem() reads
-4 bytes past it.  Using __u64 key in both helpers matches the BPF key
-size across architectures.
+[Severity: Low]
+This isn't a bug, but BPF code uses the multi-line comment style with the
+opening /* on its own line (same for the NS3 and NS1 comments below).
 
 [ ... ]
 
+> +	nstoken =3D open_netns("seg6_1");
+> +	if (!ASSERT_OK_PTR(nstoken, "open seg6_1"))
+> +		goto cleanup_server;
+> +
+> +	tc_hook.ifindex =3D if_nametoindex("veth1");
+> +	if (!ASSERT_GT(tc_hook.ifindex, 0, "ifindex veth1"))
+> +		goto cleanup_nstoken;
+> +
+> +	ret =3D bpf_tc_hook_create(&tc_hook);
+> +	if (!ASSERT_OK(ret, "bpf_tc_hook_create"))
+> +		goto cleanup_nstoken;
+> +
 > +	tc_opts.prog_fd =3D bpf_program__fd(skel->progs.tc_meta_write);
 > +	ret =3D bpf_tc_attach(&tc_hook, &tc_opts);
+> +	if (!ASSERT_OK(ret, "bpf_tc_attach"))
+> +		goto cleanup_tc;
+> +
+> +	client_fd =3D socket(AF_INET6, SOCK_DGRAM, 0);
+> +	if (!ASSERT_GE(client_fd, 0, "socket"))
+> +		goto cleanup_tc;
 
 [Severity: Low]
-Can write_meta() leak an entry in meta_map when bpf_trace_skb() fails?
+Do these error paths leak nstoken and leave the process in seg6_1?
 
-In test_xdp_meta.c, write_meta() inserts into meta_map before calling
-bpf_trace_skb():
-
-tools/testing/selftests/bpf/progs/test_xdp_meta.c:write_meta() {
-	if (bpf_map_update_elem(map, &ctx, &meta_want, BPF_NOEXIST))
-		return;
-	if (bpf_trace_skb(ctx, 0))
-		return;
-	__sync_fetch_and_add(&tracked_count, 1);
-	write_done =3D true;
-}
-
-When bpf_trace_skb() returns -EBUSY on a shared skb (for example under
-packet capture), skb->traced stays 0 and skb_release never fires, so
-skb_free() never deletes the entry and is_map_empty() fails.  If the
-address is later reused by a traced skb, tracked_count also underflows.
-
-Calling bpf_trace_skb() before bpf_map_update_elem(), or deleting the
-entry on error, avoids both problems.
+Jumping to cleanup_tc skips cleanup_nstoken above it, so
+close_netns(nstoken) is never called when bpf_tc_attach() or socket()
+fails.  That leaks struct nstoken and its orig_netns_fd and leaves
+subsequent subtests running inside the deleted seg6_1 namespace.
 
 [ ... ]
 
-> +	if (send_loopback_udp(server_fd))
-> +		goto cleanup_reader;
-
-[Severity: Low]
-Should send_loopback_udp() check the return values of sendto() and
-recvfrom()?
-
-Both calls have their return values discarded and send_loopback_udp()
-sets ret =3D 0 unconditionally, so send or receive failures (or a timeout)
-are silently ignored and test_skb_trace__nf() continues as if UDP
-delivery succeeded.
-
-[ ... ]
-
-> +	/* Wait for all tracked skbs to be freed */
-> +	for (i =3D 0; i < 100 && skel->bss->tracked_count > 0; i++)
-> +		usleep(10000);
-> +	ASSERT_EQ(skel->bss->tracked_count, 0, "tracked_count");
-> +	ASSERT_TRUE(is_map_empty(skel->maps.meta_map), "stash drained");
+> +cleanup_nstoken:
+> +	close_netns(nstoken);
+> +cleanup_client:
+> +	if (client_fd >=3D 0)
+> +		close(client_fd);
+> +cleanup_tc:
+> +	bpf_tc_hook_destroy(&tc_hook);
 
 [Severity: Medium]
-Can cross-CPU deferred freeing in skb_consume_udp() delay
-trace_skb_release() past this 1-second wait?
+Does bpf_tc_hook_destroy(&tc_hook) run in the wrong network namespace here?
 
-The test task is not pinned to a CPU.  If it migrates between sendto()
-and recvfrom(), the non-shared path in skb_consume_udp() calls
-skb_attempt_defer_free() directly without calling
-skb_release_head_state():
+tc_hook.ifindex was resolved for veth1 inside seg6_1, but by the time
+cleanup_tc runs (on the normal path and after cleanup_nstoken),
+close_netns() has already returned the process to the host namespace.
+Calling bpf_tc_hook_destroy() with BPF_TC_EGRESS sends RTM_DELTFILTER with
+prio 0 in the current namespace, which flushes all TC egress filters on
+whichever host interface shares that ifindex (commonly eth0 or a parallel
+test's interface under test_progs -j).
 
-CPU0                              CPU1
-sendto()
-  alloc skb (alloc_cpu =3D 0)
-  tc_meta_write()
-    bpf_trace_skb()
-    tracked_count++
-  udp_queue_rcv_one_skb()
-                                  (task migrates to CPU1)
-                                  recvfrom()
-                                    skb_consume_udp()
-                                      skb_orphan()
-                                      skb_attempt_defer_free()
-                                        llist_add(..., defer_list[0])
-                                        <-- trace_skb_release() not called
-                                  poll tracked_count =3D=3D 0 (1s)
-                                    <-- times out if CPU0 stays idle
+Deleting seg6_1 already tears down veth1 and its TC hook, so
+bpf_tc_hook_destroy() can be dropped or moved inside seg6_1 before
+close_netns().
 
-With defer_count below half of sysctl_skb_defer_max,
-skb_attempt_defer_free() does not kick a purge on CPU0, so
-trace_skb_release() does not fire until CPU0 runs NET_RX_SOFTIRQ.  This
-causes flaky failures here and unbounded map-reaping delays for
-production users of skb_release on cross-CPU socket receive paths.
+> +cleanup_server:
+> +	close(server_fd);
 
-Emitting trace_skb_release() (or skipping deferral for traced skbs) in
-skb_attempt_defer_free(), or before calling it in skb_consume_udp(),
-would keep release notification prompt.
+[Severity: Low]
+Can cleanup_server call close(-1) on early failures?
+
+Error paths before start_server() succeeds jump to cleanup_nstoken and fall
+through to cleanup_server while server_fd is still -1.  Guarding this with
+if (server_fd >=3D 0), as done for client_fd above, avoids the bogus close(=
+).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-bpf-meta-g=
-ated-tracepoints-v2-0-2a3082d3420e@cloudflare.com?part=3D7
+ated-tracepoints-v2-0-2a3082d3420e@cloudflare.com?part=3D9
