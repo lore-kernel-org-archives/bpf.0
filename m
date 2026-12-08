@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796770168;
-	b=AnYk8SyJVh+Mjw5Kmz78N9bCjR1baKJHwXL9ER6VpTQ7a+PYEw75vmGVYGwSAJDVUeJB
-	 4kWXS/ujC9PTXzG7Fw95qqkL6wzSTrZpsCQj7tUC5GEuSo9QTSk+Qb5Agit9xJi1MdxRR
-	 JIOarDX6apduLVBsWNf60R72T8jD4KppVOK7O6u3zC3UUbUhdS6tc7OeeUTGd6e5uHE0j
-	 xQ16mNRIVCkRKSH79LxovuLBPQYM5DMVsgkNi7hXXoaXFPiFR5hVI88qo6uZVmStsfrzG
-	 sdJ0PcH5V1LGH2LX/FTv7QxyQ/SgMc+vtRBHxKQI/FYfBhlMZHhHpDn2F9ZQHenxHQw==
+	t=1796770169;
+	b=wPd6ZWzbpnb7qqPPqtKcvAploPWmG4k/6+TjVE49miZk9Gm1sA06LQW/AFIp47Rqk6kN
+	 aqJJclvPSwn5DAr/TDHMLa4eE9Oiu2vjGElwEe/ADr3y9kL4h/Ao+sKk5TAE+g4Du5YIj
+	 ls86yhLVux6cVGDR7paJ4Serp0r4a2FhR5TAhHpMXvN/JNqBizb8g6i5Ewju03FXqmlNW
+	 kdwNIJhDX26RyGQYIZrEJ1ABgNHO+l5q73nRJOsdpk2P+xHWrq039tqQzv4FVUjjzUpbH
+	 lKPON9qZTILdYvDbzqcenezOnzLE97F3V7xc5a2XsbsrZ4biRsR71dL8N2GigFYWVcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796770168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796770169;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=j3TCLLQc3KxbfHV4HPb7l/R8xPHoZBWrWmN6/kTV7Os=;
-	b=c84FGoGclQ3KXm2p13V91+BnDEUqTzesrikHzDN/58makhEATRZoOKZ7yYsGOXZODrN9
-	 bZApMTvWHWELniRjHEIqkdZ8GVMdUVH+m3z9DLaIxFWknyiC4KsR98zPR1PY9wtSlNZHi
-	 0+J9+2WeqZ85az64ygzEsTBZJTQyNWaUcOKOo1zyUW1Js70dPLpXcon/T8Ec/2Fp0jdCW
-	 IhjM//MB4hn6Z0LCKN9spFRIbt2ijCxG+zaTrC667hCCByYZb64pD3jetSbCOBQe7jeWm
-	 vMgRD8Q18Zc0SR0rB3pfJ8OWB22fxgd2Zp4mkGMFkJGuakZFdmkqYWkSGeswOG7qTzA==
+	bh=fwjbeap9X37X+v9g17P+5+tByC5Yfoov7u98JjRlvKQ=;
+	b=pjOJ91fZWfXfrxWNYBRJPtnzk1C/TklZWxZ/HlBHtj3/n8talStS/ujbCVKZwRcyfLrB
+	 GI91BXpUIV8JaX9yXS2ZpyRVg5n9KhIOabVz2sfhMh7oNm3yTkqwLY2GvHVkhyPoEpwbz
+	 lIOBr6+ZaUJX9hxMUkV5jwZZ8v+o4afH78+AsPtVVnYdbBm05Ajj/GEoVFgUtCXb37lh9
+	 WMaTg/X4Z3+wYsLlimpa5c4I/BFdSnh17sJ/Bc7DCnNSrJAOqc4pm/mAZm8LwfPe9a8l8
+	 yVVZ2P088dDyUFsDsSlF83dmK9Fo3Bsnj8WcVdILE7adgKs/I1EZ6LYPgVVJ5X35HBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HylAZNaL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Za0A3MEw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F2E606A334;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 201D7606A681;
 	Tue,  8 Dec 2026 22:49:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HylAZNaL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14D141F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Za0A3MEw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58D81F00A06;
 	Tue,  8 Dec 2026 22:49:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796770168;
-	bh=j3TCLLQc3KxbfHV4HPb7l/R8xPHoZBWrWmN6/kTV7Os=;
+	bh=fwjbeap9X37X+v9g17P+5+tByC5Yfoov7u98JjRlvKQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HylAZNaLvNwSB06nrp4/9aKqqbKwKR3Ax9NE0sKLXqxhUGPBNXsY6qgFf9VJsL/MQ
-	 H36OWjuFmXRkklA5lD1uwOMOibHZoZFDq650bmxsPvgOVwLElGF42ynwax6WJ+6BR9
-	 rVzaaWocTOU3CRPZKggD4g0s9mYym65OZIpS6ngjcnjYGQwhiXLyfzFi5tmSW8GrjF
-	 KbsG4R0JIDKch0WOlUCvwyQnnRAcKmuhvt/QGtS6u1XPN6VetnxmOY+fvwLW2AjQdK
-	 +arRiEhXqumpoYkpwjrRTCMU7QCvE9LDx62KdU5Fkdu1HQCZy8F09XkmSjMakoKCTy
-	 mmkF8VYd+hI6A==
-Message-ID: <sashiko-outbox-257638@kernel.org>
+	b=Za0A3MEwiPH830i6TaVwXHBq84RhGGpodWNnGEDr0IcXlXQdz6cSBn+PbIcPdXW3N
+	 QtIShsUumaxir5OvY1uAXHnHkVF3rbCiPL28iT8WTkIibzphg5i+CA3F56nxj2qblp
+	 NlQwzjAbCRlgE8OAC7exFpnFTr7MUNeBFB66MJu3vbQg01O2OxVkfyFK2PIjKjzOQi
+	 l48LYOm+nOPNSkAmRVDmPstdaGwQII2kJtUSk24AhnD2KndXJcwG+VZRYTHV16W9z3
+	 dKxT34AkRco1LHpcTlmVZT5ZGobtKTaFNqbrTtnB3Kizrt7qV7epVxueb4uaaI246o
+	 RGXPcASk4/vJA==
+Message-ID: <sashiko-outbox-257640@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v4 07/13] net: drop PSP packets redirected from
- egress to ingress
+Subject: Re: [PATCH net-next v4 09/13] selftests: drv-net: psp: test
+ socket-less associations and the tc psp action
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Todd Freed" <toddfreed@meta.com>
 Cc: linux-rdma@vger.kernel.org, bpf@vger.kernel.org
-In-Reply-To: <20261207224731.1740952-8-toddfreed@meta.com>
+In-Reply-To: <20261207224731.1740952-10-toddfreed@meta.com>
 References: <20261207224731.1740952-1-toddfreed@meta.com>
- <20261207224731.1740952-8-toddfreed@meta.com>
+ <20261207224731.1740952-10-toddfreed@meta.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,103 +61,61 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 22:49:27 +0000
+Date: Tue, 08 Dec 2026 22:49:28 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] netdevsim: nsim_do_psp() fails to clear skb->psp_md across
-  loopback
-- [Low] bpf: non-standard multi-line comment style in __bpf_redirect()
-- [Low] bpf: move PSP redirect check out of __bpf_redirect() into shared
-  helper
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] selftests: drv-net: psp: missing kernel support probes in
+  _require_tc_psp()
 --
 
-commit 941202cec24f3c1006a774dc635b3152a05befee
+commit 6c0fdba694d486e2f7ad4ce720b8858cbb352d1a
 Author: Todd Freed <toddfreed@meta.com>
 
-net: drop PSP packets redirected from egress to ingress
+selftests: drv-net: psp: test socket-less associations and the tc psp action
 
-This commit drops egress packets marked with skb->psp_md when redirected
-to ingress via __bpf_redirect() or tcf_mirred_to_dev(), using
-SKB_DROP_REASON_PSP_OUTPUT.
+This commit adds selftests in psp.py for socket-less PSP associations and
+the tc psp action, along with a BPF tc redirect program and kconfig
+options.
 
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index 88b8604133da1..dec1829412522 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-
-[ ... ]
-
-> @@ -2229,6 +2230,16 @@ static int __bpf_redirect_common(struct sk_buff *s=
-kb, struct net_device *dev,
->  static int __bpf_redirect(struct sk_buff *skb, struct net_device *dev,
->  			  u32 flags)
->  {
-> +	/* A packet given a PSP association by act_psp encap is to be
-> +	 * encrypted by the PSP device's netdev on transmit: don't send it
-> +	 * to ingress
-> +	 */
-
-[Severity: Low]
-This isn't a bug, but BPF code (including net/core/filter.c) uses the
-modern multi-line comment style with the opening /* on its own line.
-
-> +	if (unlikely((flags & BPF_F_INGRESS) && !skb_at_tc_ingress(skb) &&
-> +		     psp_skb_md_marked(skb))) {
-> +		kfree_skb_reason(skb, SKB_DROP_REASON_PSP_OUTPUT);
-> +		return -EINVAL;
-> +	}
-
-[Severity: Low]
-As reported by Daniel Borkmann on v1 [1], should this check move out of
-__bpf_redirect() into bpf_clone_redirect() (after the flags validation)
-and skb_do_redirect(), using a small shared inline helper also called by
-tcf_mirred_to_dev()?
-
-Leaving it here means rejected bpf_clone_redirect() calls on PSP-marked
-egress skbs still run dev_get_by_index_rcu(), skb_clone(), and
-bpf_try_make_head_writable() before dropping the clone, and keeps the
-condition open-coded in two places.
-
-> diff --git a/net/sched/act_mirred.c b/net/sched/act_mirred.c
-> index 657dbc86c31e2..72a436e2a86be 100644
-> --- a/net/sched/act_mirred.c
-> +++ b/net/sched/act_mirred.c
+> diff --git a/tools/testing/selftests/drivers/net/psp.py b/tools/testing/s=
+elftests/drivers/net/psp.py
+> index 67577f722b3b8..82f6c77c49ce3 100755
+> --- a/tools/testing/selftests/drivers/net/psp.py
+> +++ b/tools/testing/selftests/drivers/net/psp.py
 
 [ ... ]
 
-> @@ -285,6 +286,16 @@ static int tcf_mirred_to_dev(struct sk_buff *skb, st=
-ruct tcf_mirred *m,
->  		goto err_cant_do;
->  	}
-> =20
-> +	/* A packet given a PSP association by act_psp encap is to be
-> +	 * encrypted by the PSP device's netdev on transmit: don't send it
-> +	 * to ingress
-> +	 */
-> +	if (unlikely(want_ingress && !at_ingress && psp_skb_md_marked(skb))) {
-> +		if (is_redirect)
-> +			tcf_set_drop_reason(skb, SKB_DROP_REASON_PSP_OUTPUT);
-> +		goto err_cant_do;
-> +	}
+> +def _require_tc_psp(cfg):
+> +    if not hasattr(cfg, 'tc_psp'):
+> +        # tc exits with an error either way, look at what it says. The
+> +        # tests need both the psp action and the flower psp keys.
+> +        try:
+> +            act =3D cmd("tc action add action psp help", fail=3DFalse)
+> +            flt =3D cmd("tc filter add dev lo ingress flower help",
+> +                      fail=3DFalse)
+> +        except FileNotFoundError:
+> +            cfg.tc_psp =3D False
+> +        else:
+> +            cfg.tc_psp =3D ("psp encap" in act.stdout + act.stderr and
+> +                          "psp_spi" in flt.stdout + flt.stderr)
+> +    if not cfg.tc_psp:
+> +        raise KsftSkipEx("tc does not support the psp action and matches=
+")
 
-[Severity: Medium]
-Can packets looped through netdevsim still carry a stale skb->psp_md bit
-and get spuriously dropped here and in __bpf_redirect()?
+[Severity: Low]
+Should _require_tc_psp() also probe kernel support for the tc psp action
+and flower/clsact?  It only checks userspace tc help output, so on a
+kernel with CONFIG_INET_PSP=3Dy and a recent tc binary but without
+CONFIG_NET_ACT_PSP, the tc subtests fail instead of skipping.
 
-Unlike a physical NIC, netdevsim reuses the transmitted skb on peer RX
-(nsim_do_psp() -> nsim_forward_skb() -> __dev_forward_skb()).  Neither
-nsim_do_psp() nor skb_scrub_packet() clears skb->psp_md, so forwarding or
-redirecting it on the peer drops it with SKB_DROP_REASON_PSP_OUTPUT.
+Similarly, data_tc_encap_wrong_dev() fails rather than raising KsftSkipEx
+when CONFIG_DUMMY or CONFIG_NET_ACT_MIRRED is disabled.
 
-The non-decapsulating else branch in nsim_do_psp() also leaves
-skb->decrypted set on the looped skb.  Clearing skb->psp_md (and
-skb->decrypted in that else branch) in nsim_do_psp() would prevent this TX
-state from leaking onto peer RX.
-
-[1] https://lore.kernel.org/r/ea8a18e0-12cc-48e0-903e-325a8ece5a0f@iogearbo=
-x.net
+_tc_encap_to_ingress() also defaults to skip_on_fail=3DFalse, so the mirred
+and tunnel_key tests fail instead of skipping when CONFIG_NET_ACT_MIRRED,
+CONFIG_NET_ACT_TUNNEL_KEY, or CONFIG_NET_ACT_GACT is not enabled.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207224731.1740=
-952-1-toddfreed@meta.com?part=3D7
+952-1-toddfreed@meta.com?part=3D9
