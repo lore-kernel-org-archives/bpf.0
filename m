@@ -1,56 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796695169;
-	b=INeitgecWmnWJ3ZEhnPeajpcb/lgYiT99jbxpkX5qGvCHa0H8fu1pA2AbpmW86HSBa5g
-	 yzobMwmxcrhnuSwsr4SpAe5oSY4dSflrLS26zNS8v81Cy+PrrREY/BGEj0lHcv1NeqUWG
-	 JQsOTdx4AB+pXcm1AU39ylkhaBKpzlCN5d45XRGFLHWtaarbxhSq/EmfGluQeJTzhdE43
-	 XlWJrsA7XdiFeD8n5pjXpPJRZELNkTahEvlcqBiwbmRSqHDYJcf6YkMn6TqsdVDsvJKp8
-	 B3BT6mtCWMf3ACEqcB1jK+YNOZqP5vz4OoVAIUxJYZ/EbeRtL6ds1InQX53psAA6bQw==
+	t=1796695303;
+	b=5JS7vCE/K34hdrR2g8e05Yp+XybjWU9AYumz5fXVuo3RGYgcH779Oq57ZJN58NNyi0qP
+	 bO4OB8EtmrK0c3BG8Q2lBJv7gwQeh5XfGDwC5s7O+5GEfsHnIP7bZx4Wt5RenP6EV7FPV
+	 N3Nl3PPv+qofWXa+1suHNCLS74wYrNNOELq7nO6JppIOUHBZ6Vn25t0dHyryqkttk9lYE
+	 wR6rm8zrrSyawmxn2AHNc3JgZxis2ORY1lIwol6JyI23mzqOywuREW8QyXhAoieo/gBvA
+	 aCQG4wy1HbMjDLI3y+mJF4UiZweUtEQL3WkHUN35nsMz0gwMlYw2HMWlHBBFhzr4Nhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796695169;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vsztzm5QM1Ig8Ens4a20oDInA8Q8XQJGpDAFn7e5e4k=;
-	b=MnIqkAJqVF1T3wDsz1yQP7cxBT2XSxpSfotaV4GOoQI+UdQW4V6MBBB6Iz6gLFnhkACG
-	 AqkpzkW21aIo8rf+wgAZCATbYnudefvUhz0+JTSwZIuiA+/T5CtkZxKZMhmguxjAgU5An
-	 owDrJCFEdkG6WzsDfanlEuMvyS95jgl7QpRYzppIc4fad8MzBfsFJfq1G1PNc5GiohwfA
-	 Xj6y3bwRFHlWJW9/de8tXrEE9hZRMm9KWi7HzdiZJCzjrOCWZabOD5J+AL1y+3tfTCHbt
-	 vFmT51WrPENvAsq3X+gS5tlc6sBAqrCC/kTIRLg14Jk3ItIHz7GSroBrPJBfzTAne8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796695303;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Pq1usGkdXl5gxjt6gciKKh45D20358kEciT9iN6uXeI=;
+	b=aOc3dRW9rjVBNwiFngn0GlR3Hgy3kBfCF9a6hw3K+ub1+JfLzUO7Zitq71CyoMop/lSZ
+	 NybT+bwbiVQr+OHPKO0HHGNsA+j5q59DTTGW0UNv3gH4eIQ3myCXLGxBENKqTGtrqr+b3
+	 uksTkMUbJbrF69m8tZapya18PRoDGeBW24SdbAiT2qNcxwjz2gURUYCbeA+xXvMOg+gDk
+	 DeB5JbiIGGbFnXAjaeueXLJSkRjMG900kSElsDvQhsTb3GKFp1fO6vUHSIYZpzPFWJCSk
+	 11csskJHakRu7jIm3mI5RoipWV61jdvb+W+aweIqXgi0L0ZEx0QqsHjQfrs6En6Znmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvxdsC53;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="SLxJ/Az2";
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F59C606A686;
-	Tue,  8 Dec 2026 01:59:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B97BA606A687
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 02:01:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B97BA606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvxdsC53
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 014411F0092B;
-	Tue,  8 Dec 2026 01:59:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796695169;
-	bh=vsztzm5QM1Ig8Ens4a20oDInA8Q8XQJGpDAFn7e5e4k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CvxdsC538Sf1yWLW7I5shLt+V2EpyaiC4El4nRr5vnNHe4mKv2cBTmjpj7YdZeDEZ
-	 eVT6JOAHvOx545hFIkady3u1IRHRL6Y4wpIejqAx6R6VUFJglS4qJdMCKW0d7EoHWr
-	 eKigwofTu4cY8tnvB5d4guuus8aNUY0Fx2u5iWHPJlTV4TE+c+4pefaSy/3w5GBvvd
-	 7trkM4xNVQhv3z92BsxvvrsqKWr22opZXOBZkoqAKaHfhFyk8M/txpnZtThmlKd8vk
-	 3Tiz7q9uQAhf9aFZNSKHssP7SY9TTuORiS3mCrqrKVfe0KAbb5d0mIRKpuUdA/6VBM
-	 3XUwNF/wUAKZQ==
-Message-ID: <sashiko-outbox-255582@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 11/12] net: bpf_nic: mlx5: Add the queues
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261207205900.4033348-12-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
- <20261207205900.4033348-12-alexei.starovoitov@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SLxJ/Az2
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f26dd2165so1054974885a.3
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 18:01:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796695302; x=1797300102; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Pq1usGkdXl5gxjt6gciKKh45D20358kEciT9iN6uXeI=;
+        b=SLxJ/Az2pDorLxeW/CYqi5lUouv7q+xMCi0Vd63CILAPCxj/MFtdBnaJ+nZythi2tS
+         yhyQukrGgJEc62mThlcGPj5KHBgzc4ygR83eApkFaewxL0caALsrOL8sQ6wC7su4Ku4v
+         D07JyEvBoPIft4xHJE8pPMiU93Z6OEFIa8dq3STpa7NSRyHRfvsS4LkyK8/Z6lqMDePj
+         C+1eOzjZ8lGb5+9XaylMK5V418RYVv+oSnyWkIWgDtUdzHc9JcMNjRzWrNBSyw2Zi5Jv
+         0OCLg4jyK3FB5xNFaq+LKRRwQJEbKyun1pr8R+82SRiz0DlLsJaQeHoPb/NET/DDtoXB
+         zuHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796695302; x=1797300102;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Pq1usGkdXl5gxjt6gciKKh45D20358kEciT9iN6uXeI=;
+        b=BGw1VFm1322Sgr9YVRIXSAB4fBd3xMp6BDo6cUNcMaaLlqwiPRrsBDcyMGlbvT2mln
+         W4Wmyf83PgpWOZkCBGr0BlbbH9Nb6CdVqx7+48HL4eG5lxtz35bPUUO/8tWc6+xZtkPF
+         tF5SfUtXE59Cl7UehLHNMApniDDjCJJPjqwbhjkLETf3kaPZyeDFsnzrF/yqR1J3kH7f
+         LRXAKobBr7PV955efoXL1L+/vegM0z7Yek/uBPeLvXFQSPevTX028uQGzUR+4hu844gU
+         64m+5s3PLgxdcVN033JMMSD33zb9uav8tP9cKqE0PRqwOp25MYTzhb2kmjO3Pi3lteNV
+         Hqxw==
+X-Gm-Message-State: APuU4Z+hJaNyUOr4Eh21trQnZhOtLsoOz3yF7gIwAnEzBonjIbG4lR0a
+	QtbEPGnINt0lALVBXxoyGTRy0imxDJ4Grt6iDWFGp5EH+wAN8cYMicfoLTnTssBOkh4w78wdUwd
+	Y5RF5/8cnHQ==
+X-Received: from qkau25-n1.prod.google.com ([2002:a05:620a:a1d9:10b0:93f:3244:fe19])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:1725:b0:93e:f931:a886
+ with SMTP id af79cd13be357-94a82dfe4a6mr1869963985a.57.1796695301478; Mon, 07
+ Dec 2026 18:01:41 -0800 (PST)
+Date: Mon, 07 Dec 2026 21:01:40 -0500
+In-Reply-To: <b97689c0-d15d-4089-ba64-a7cb5ba3f9f0@tu-dortmund.de>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,72 +76,52 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 01:59:28 +0000
+Mime-Version: 1.0
+References: <20261130094000.2022376-1-hawk@kernel.org> <b97689c0-d15d-4089-ba64-a7cb5ba3f9f0@tu-dortmund.de>
+Message-ID: <willemb.2df9ee67dfb4f@google.com>
+Subject: Re: [PATCH net 0/3] veth: fix lost NAPI wakeup with threaded NAPI
+From: Willem de Bruijn <willemb@google.com>
+To: Simon Schippers <simon.schippers@tu-dortmund.de>, hawk@kernel.org, netdev@vger.kernel.org
+Cc: bpf@vger.kernel.org, mkroemeke@cloudflare.com, matt@readmodwrite.com, 
+	kernel-team@cloudflare.com, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Toshiaki Makita <toshiaki.makita1@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] bpf_nic: mlx5: mlx5_alloc_channels() ignores max_num_eqs_24b
-  and can underflow
---
+Simon Schippers wrote:
+> On 11/30/26 10:39, hawk@kernel.org wrote:
+> > From: Jesper Dangaard Brouer <hawk@kernel.org>
+> > 
+> > On ARM64 servers (Ampere Altra Max) with threaded NAPI, veth TX queues
+> > can stall permanently. The peer rq has rx_notify_masked set while its
+> > NAPI is idle. Producers then skip scheduling NAPI, and nothing drains
+> > the ptr_ring. With a qdisc, the TXQ stays stopped, because of commit
+> > dc82a33297fc ("veth: apply qdisc backpressure on full ptr_ring to
+> > reduce TX drops"). Without a qdisc, veth silently drops all packets for
+> > that queue.
+> > 
+> > The cause is a missing write barrier. __veth_xdp_flush() stores
+> > rx_notify_masked = true, then __napi_schedule() sets
+> > NAPI_STATE_SCHED_THREADED with a relaxed set_bit(). On ARM64 the second
+> > store can become visible first. An awake NAPI kthread on another CPU
+> > then runs a full poll and stores rx_notify_masked = false, and the late
+> > true store lands after it. Commit 68468d8c4cd4 ("veth: fix races around
+> > rq->rx_notify_masked") opened this window, when it moved
+> > napi_schedule_prep() before the store.
+> > 
+> 
+> Nit: Please state in the comments what exactly the smp_wmb() pairs with
+> in napi_complete_done().
+> 
+> FYI: netdev/contest couldn't apply the series, see patchwork.
 
-commit d584d8c6bb406888b2de281db515cac0e0eae23a
-Author: Alexei Starovoitov <ast@kernel.org>
++1 for both.
 
-net: bpf_nic: mlx5: Add the queues
+Please also defer patch 1 to net-next as it is not a fix.
 
-This commit adds the mlx5 bpf_nic data path, including EQ, CQ, RQ, and SQ
-allocation in probe(), hardware queue creation in open(), and the xmit,
-tx_flush, poll, and irq_enable callbacks.
+> For the series:
+> 
+> Reviewed-by: Simon Schippers <simon.schippers@tu-dortmund.de>
 
-> diff --git a/drivers/net/bpf_nic/progs/mlx5.bpf.c b/drivers/net/bpf_nic/p=
-rogs/mlx5.bpf.c
-> index c1d02b29f31f8..704adb6085386 100644
-> --- a/drivers/net/bpf_nic/progs/mlx5.bpf.c
-> +++ b/drivers/net/bpf_nic/progs/mlx5.bpf.c
-> @@ -931,6 +931,733 @@ static int mlx5_function_teardown(struct bpf_nic *n=
-ic)
-
-[ ... ]
-
-> +/* The heap frees nothing, so probe() allocates rings, and open() reuses=
- them */
-> +static int mlx5_alloc_channels(struct bpf_nic *nic, u32 nr)
-> +{
-> +	u32 eqs =3D MLX5_CAP_GEN(mdev, max_num_eqs) ?:
-> +		  BIT(MLX5_CAP_GEN(mdev, log_max_eq));
-> +	int err;
-> +
-> +	nr =3D min(nr, eqs - MLX5_NUM_ASYNC_EQS);
-> +	nr =3D min(nr, BIT(MLX5_CAP_GEN(mdev, log_max_rq)));
-> +	nr =3D min(nr, BIT(MLX5_CAP_GEN(mdev, log_max_sq)));
-> +	mdev->num_channels =3D nr;
-> +
-> +	for (u32 i =3D 0; i < nr; i++) {
-> +		err =3D mlx5_alloc_channel(nic, &mdev->channels[i]);
-> +		if (err)
-> +			return err;
-> +	}
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should mlx5_alloc_channels() check cmd_hca_cap_2.max_num_eqs_24b when
-computing eqs, and guard against eqs < MLX5_NUM_ASYNC_EQS?
-
-On an SR-IOV VF, mlx5_devlink_port_fn_max_io_eqs_set() restricts VF EQs
-via max_num_eqs_24b, and max_num_eqs does not always reflect that limit
-(see 29c6a562bf53 ("net/mlx5: Use max_num_eqs_24b capability if set") and
-mlx5_max_eq_cap_get()).
-
-Without checking max_num_eqs_24b, mdev->num_channels can exceed the
-firmware EQ limit.  mlx5_open_channels() then fails mlx5_create_eq(),
-leaving the interface stuck in a restart loop.
-
-Also, if firmware reports eqs < MLX5_NUM_ASYNC_EQS (such as eqs =3D=3D 1),
-the unsigned subtraction eqs - MLX5_NUM_ASYNC_EQS underflows and leaves
-mdev->num_channels unclamped at hw->max_queues instead of failing probe().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207205900.4033=
-348-1-alexei.starovoitov@gmail.com?part=3D11
