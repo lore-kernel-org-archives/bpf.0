@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756782;
-	b=vFEd67TC7llTm65lM1rk1d1F0J/+OQQu+RxUFfp8Y558BXS+exKq2xdGGHtZmTyIKmWk
-	 74PySKyrBZWoEcN92SkKskyW49rekdZ6dG+FwWEu9S+LZ2RMtJiBice5qA22hxquoKFFJ
-	 hkkLuMK9gYowLjdVb1NILiBSErvb97VIlaaDM2wY+hvhOnluc+Xf2N1mHC5xIjIr4+GDz
-	 XfSjN5K310nD/n+nfOk2sHeGQAQd5fgqMEb92D8VmkOShvCP/MroSimkWnsPZpWC05lPn
-	 hJZWnjBO4JTQ7G59G1tP4ANpyanq32hWcMjgH/cU6uJvVpVvuhiSt+Rgps3eXs+TETQ==
+	t=1796756777;
+	b=ps/YcYesFhkKgYt1y+h3TpxhIBDzI1OjePmD+Qo+A1AVx60jn/qXMY+tw0GZrj89SMDA
+	 7OlEd1xEaXpSy1pTeYH7pyuL1i7TtvSJzr0CsBZCmjfmz54nKNxpYuW4anc+2faT90/3w
+	 NI9WaANR1ztSSgiiEsqXmvGj5pelDR2XHKzJvpAgqj/1esiIk3ibjAjMjIQxtWZSpeNTX
+	 qMVJKPsSLO91vwCqZwt1oHV2Ry5BwF2bDtKkCCxnFOsbZorGmc5bt/6Vwq78ERK5+mRaq
+	 AHG6W8b5y33GhmV2T71fMlfBf0Ys3TuLymLT3lbEh85ZpHFRuWruLFA/QntJEBAr+ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756777;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=vEFWjDnO0dWwbauFCb65h0TBVz/scj9MAXfAw9i6lrU=;
-	b=DWE2OhngCMHgMPjQTVNAl4i+uPyOE1z5KyXz9bZV6pYPkdY51g2dayRpJENdNia7pxBc
-	 P1VY7Su+n7uPnmB4wJYZOQBY5+cde9D9XBD9WB8af86qOvYS70WxGBG3ACXwLO7dgnn1d
-	 4b3Y8mTMOq62Kd1vzcqC+qV/BhtlaUarSWtue+7xNiIpouktVLySDAKNF9Yo+BTMrGnne
-	 s5/nk9NMYkQ+9U3oVdRWLx0dg51kvgKiCtObIPS6iyooOJyFrZQApYhg9eG3zAGR2sNjk
-	 ocBgGUAiW8oLmIozdVTHt/dkytC4LUXRCSxFRPao5yNSJpZXMEbk3tuuaRvbHjgim6Q==
+	bh=BKraP2i8AaxpaX/MobqwCWpfPiLaFTxRdPUV9oj6IKI=;
+	b=Qm83P1Q65NQw2cYPflgSv4MpmDTRP0hpn34c+y8pCP+3FdcpxXcz5yVe7f69IZvfhJ7u
+	 pIZRtlXsNpGDuD2iSpuhx6FdkIf2ESs2RbhFtkxMU5cb0gC/U7UZvko+3sHEGW2g6Yjkv
+	 +NwwKALjNw11vRErtjyCmfXSROtBORnfgM8k7XDFNdmg7HmQRAb2Ydy09gn3uBw6euOEO
+	 4afubg5eeIG1UURTZO5Bzw5YGrlIpCc+61+pjbFI93khFIO0evKZn3WexraMFwz1WSGgE
+	 VUEKMhrT4wt3t4g4wrX+F+xsksM5jHhy34YHah+8GAVKQN/u2CoTehxqRy0Frd8EK9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=tu-dortmund.de;
 	spf=pass smtp.mailfrom=tu-dortmund.de;
-	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=mgLWo8tF;
+	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=M3+9LDUg;
 	arc=none smtp.remote-ip=129.217.128.51
 Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F110606A680;
-	Tue,  8 Dec 2026 19:06:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F110606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 046C5606A335;
+	Tue,  8 Dec 2026 19:06:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 046C5606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=mgLWo8tF
+	dkim=pass (1024-bit key) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=M3+9LDUg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
-	s=unimail; t=1796756740;
-	bh=vEFWjDnO0dWwbauFCb65h0TBVz/scj9MAXfAw9i6lrU=;
-	h=From:To:Cc:Subject:Date;
-	b=mgLWo8tFPUQwe/7zyptFSeMsJd1ftKqqyumHM2UmkAoSURSgRY8i7YijrOS9lYVkx
-	 vRhhUlcrjg7pPLydEw9FMCT7hhxg0UMU1baRABBA1na2Acpu6wWmoNgAZdnvRBQH74
-	 qv2Q1MCT1cAMTUH7ezi6yBrOPkXcbteylQK5s8j8=
+	s=unimail; t=1796756741;
+	bh=BKraP2i8AaxpaX/MobqwCWpfPiLaFTxRdPUV9oj6IKI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=M3+9LDUgLFBEKoaLE42agrZJSpa5w7EEEYGPDA0CnEeU/uMfLD+L+MZdK/6ajRazc
+	 nXRPFG/wKq+yz42Yhy5rg0/paD3j0V8AN0iwgpXe3kqAthZ+j4T85riB16xU963SQ8
+	 W+uPXW1icHXoN9XR3e+/uc8WFVJGJoB8iEbrIKIU=
 Received: from simon-Latitude-5450.fritz.box ([129.217.186.243])
 	(authenticated bits=0)
-	by unimail.uni-dortmund.de (8.19.0.2/8.19.0.2) with ESMTPSA id 6B8J5awk012048
+	by unimail.uni-dortmund.de (8.19.0.2/8.19.0.2) with ESMTPSA id 6B8J5awm012048
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 8 Dec 2026 20:05:36 +0100 (CET)
+	Tue, 8 Dec 2026 20:05:40 +0100 (CET)
 From: Simon Schippers <simon.schippers@tu-dortmund.de>
 To: netdev@vger.kernel.org
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -54,15 +54,13 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
         daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
         sdf@fomichev.me, j.koeppeler@tu-berlin.de,
         linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-        bpf@vger.kernel.org, Simon Schippers <simon.schippers@tu-dortmund.de>,
-        Chris Arges <carges@cloudflare.com>,
-        Mike Freemon <mfreemon@cloudflare.com>,
-        =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-        Breno Leitao <leitao@debian.org>, kernel-team@cloudflare.com
-Subject: [PATCH net-next v8 0/4] veth: add Byte Queue Limits (BQL) support
-Date: Tue,  8 Dec 2026 20:05:27 +0100
-Message-ID: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
+        bpf@vger.kernel.org, Simon Schippers <simon.schippers@tu-dortmund.de>
+Subject: [PATCH net-next v8 1/4] net: dql: add completion coalescing for software interfaces
+Date: Tue,  8 Dec 2026 20:05:28 +0100
+Message-ID: <20261208190531.72492-2-simon.schippers@tu-dortmund.de>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
+References: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -75,206 +73,271 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This series adds BQL (Byte Queue Limits) to the veth driver, reducing
-latency by dynamically limiting in-flight packets in the ptr_ring and
-moving buffering into the qdisc where AQM algorithms can act on it.
+Software interfaces like veth or tun have no completion interrupt and
+complete packets one at a time. DQL sizes the limit from how much completes
+per dql_completed() call, so reporting every packet drives the limit down
+to two packets. Add dql_completed_batched(), which batches completions and
+passes them to dql_completed() periodically. dql_completed() is unchanged,
+so hardware drivers are not affected. A queue uses one of the two, not
+both.
 
-Problem: veth's 256-entry ptr_ring acts as a "dark buffer" invisible to
-the qdisc's AQM. Under load the ring fills, adding up to 256 packets of
-unmanaged latency before the qdisc sees congestion. Mike Freemon
-reported this at Cloudflare and showed that a ptr_ring of 30 entries
-made fq_codel work dramatically better, and Chris Arges wrote the
-reproducer. Jesper Dangaard Brouer wrote versions 1 to 7 of this series.
+Completions accumulate in coal_pending and are flushed once the per-queue
+window coal_usecs (0 by default, which disables coalescing) has elapsed or
+more than limit are pending. A held-back batch cannot stall the queue, as
+a queue stopped by BQL has more than limit in flight, so its last
+completion always flushes.
 
-Solution: BQL stops the queue before the ring fills, pushing excess
-packets into the qdisc where sojourn-based AQM can drop them. veth
-completes packets one at a time, and reporting every packet to DQL
-drives the limit down to two packets. So DQL gets completion coalescing
-for software interfaces: completions are collected for a per-queue
-window (byte_queue_limits/coal_usecs, 100 us by default on veth) before
-they are passed to dql_completed(). dql_completed() is unchanged, so
-hardware drivers are not affected.
+The inline part of dql_completed_batched() runs per object and only adds
+to coal_pending while the batch stays within a step, a power of two
+between limit/16 and limit/8 objects, and within limit. It touches
+coal_step_shift, coal_pending and limit, all in the completion cache
+line, and neither the clock nor jiffies. When the batch crosses a step,
+the out-of-line __dql_completed_batched() reads the clock and flushes if
+the window has elapsed, so the window is noticed up to one step late.
+The step is recomputed after each flush, as the limit only changes
+there. A coarser step was not measurably faster but raised the limit.
 
-Outlook: tun and tap also complete packets one at a time, and BQL for
-them, using the same DQL coalescing, is planned as a follow-up.
+Without a window the step is 1, so every completion is flushed. With
+stall detection it is 1 as well, and held-back completions update
+last_reap once per jiffy, so a batch held over an idle period does not
+count as a stall. After a gap long enough to count as a stall, the
+completion is flushed instead, so the stall is still detected. With a
+larger step, last_reap would go stale between steps, and a slow trickle
+after a burst, with the limit still high, would count as a stall at every
+step. So stall detection makes completions slower, as each one reads the
+clock.
 
-Results with fq_codel and threaded NAPI, in a VM on isolated host CPUs
-at a fixed frequency, over 20 alternating boots per kernel. iptables
-rules in the peer's netns slow down the consumer, and ping measures the
-RTT through the same qdisc:
+dql_completed() reads num_queued, which consuming the objects does not
+order. __dql_completed_batched() therefore issues an smp_rmb() before a
+flush, pairing with the producer's write barrier after dql_queued(), so
+callers need no barrier per object.
 
-                                   unpatched           BQL
-                                   RTT avg  RTT p99    RTT avg  RTT p99
-  one 64 byte UDP stream,
-  3500 rules                       13.1 ms  13.5 ms    0.79 ms  1.02 ms
-  pktgen, 1000 rules               3.26 ms  3.72 ms    0.24 ms  0.29 ms
-  pktgen, 100 rules                0.38 ms  0.44 ms    0.19 ms  0.25 ms
-  two UDP streams, 100 rules       0.61 ms  0.69 ms    0.30 ms  0.68 ms
+Timestamps are local_clock() in units of 1024 ns, which avoids a division
+and makes the window ~2.4% longer than configured. The 32-bit value wraps
+every ~73 minutes, which unsigned subtraction handles. Cross-CPU clock
+drift can at worst flush a batch early.
 
-With rules, pktgen and the two streams lose at most 1.7% throughput.
-Without rules, pktgen loses up to 2.1% packets/s and iperf3 up to 2.7%
-throughput. Patch 4 has the details. The benchmark and the commands for
-these runs are at
-https://github.com/simoschip2000/veth-txq-wake-bench/tree/main/veth-bql
+The new fields take the place of stall_max and stall_cnt in the
+completion cache line. Both move to the enqueue cache line, which has a
+hole after stall_thrs and 8 free bytes at the end, and are only written
+when a stall is detected. A flush reads stall_thrs from that line, where
+dql_completed() reads num_queued anyway. sizeof(struct dql) is
+unchanged.
 
-Patch overview:
-  1. net: dql: add completion coalescing for software interfaces
-  2. net: add dev->bql flag to allow BQL sysfs for IFF_NO_QUEUE/lltx devices
-  3. net: bql: provide support for dql coalescing for software interfaces
-  4. veth: implement Byte Queue Limits (BQL) for latency reduction
-
-Cc: "David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>
-Cc: Jakub Kicinski <kuba@kernel.org>
-Cc: Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>
-Cc: Chris Arges <carges@cloudflare.com>
-Cc: Mike Freemon <mfreemon@cloudflare.com>
-Cc: Toke Høiland-Jørgensen <toke@toke.dk>
-Cc: Jesper Dangaard Brouer <hawk@kernel.org>
-Cc: Jonas Köppeler <j.koeppeler@tu-berlin.de>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: kernel-team@cloudflare.com
-
+Co-developed-by: Jesper Dangaard Brouer <hawk@kernel.org>
+Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
+Co-developed-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
+Signed-off-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
+Signed-off-by: Simon Schippers <simon.schippers@tu-dortmund.de>
 ---
-Changes since V7:
-  - Simon Schippers takes over the series from Jesper.
-  - Move completion coalescing from veth into the completion cache line
-    of struct dql, with the new dql_completed_batched() (patch 1) and
-    netdev_tx_completed_queue_batched() (patch 3), so hardware drivers
-    are unaffected. V7 patch 5 is folded into patch 4.
-  - Read the clock only when the completions cross a step of limit/16
-    to limit/8, instead of for every packet.
-  - Use BQL sysfs (byte_queue_limits/coal_usecs, per queue) instead of
-    ethtool tx-usecs, which fits better now that the window is in
-    struct dql. byte_queue_limits/limit is read-only on such devices.
-  - Add the missing smp_rmb() before completion. Without it, a weakly
-    ordered CPU could read a stale num_queued in dql_completed() and
-    hit its BUG_ON().
-  - Drop the watchdog patches (V7 patches 3 and 4), which Jesper will
-    post separately.
-  - Patch 2: mention lltx in the subject and kdoc, no functional change.
-  - Patch 4: at teardown, report the charges of the drained skbs
-    through netdev_tx_completed_queue_batched().
-  - Patches 1, 3 and 4: add Co-developed-by for Jesper Dangaard Brouer
-    and Jonas Köppeler.
-  - New benchmark results in the cover letter and patch 4.
-  - Rebase onto net-next with the recent veth fixes.
+ include/linux/dynamic_queue_limits.h | 49 ++++++++++++++++--
+ lib/dynamic_queue_limits.c           | 77 ++++++++++++++++++++++++++++
+ 2 files changed, 123 insertions(+), 3 deletions(-)
 
-Prior versions:
-  V7: https://lore.kernel.org/all/20260612083530.1650245-1-hawk@kernel.org/
-  V6: https://lore.kernel.org/all/20260527135418.1166665-1-hawk@kernel.org/
-  V5: https://lore.kernel.org/all/20260505132159.241305-1-hawk@kernel.org/
-  V4: https://lore.kernel.org/all/20260501071633.644353-1-hawk@kernel.org/
-  V3: https://lore.kernel.org/all/20260429172036.1028526-1-hawk@kernel.org/
-  V2: https://lore.kernel.org/all/20260413094442.1376022-1-hawk@kernel.org/
-  V1: https://lore.kernel.org/all/20260324174719.1224337-1-hawk@kernel.org/
-
-Changes since V6:
-  - Patch 2 (teardown): rework veth_napi_del_range() to drain the ptr_ring
-    and balance the peer txq's BQL/DQL by completing the outstanding charges
-    via netdev_tx_completed_queue(), instead of netdev_tx_reset_queue().
-    dql_reset() races with a concurrent producer, whereas completion is the
-    normal single-completer path and is safe once NAPI is gone
-    (synchronize_net()) and the producer has stopped charging BQL (it
-    observes rq->napi == NULL).  Fixes races reported by sashiko.  The
-    peer txq is still woken to clear any leaked DRV_XOFF.
-  - Patch 2: document the lltx/DQL locking model at the BQL charge site --
-    veth is lltx so the stack skips HARD_TX_LOCK; the ring producer_lock is
-    the single-producer lock for dql_queued() (1:1 with the peer txq) and
-    the peer NAPI in veth_xdp_rcv() is the single completer.
-  - Patch 3 (watchdog): add a VETH_WATCHDOG_TIMEOUT_MS #define for the
-    tx_timeout value instead of an inline magic number, and expand the
-    math behind the value (64-packet NAPI budget * 250 ms/pkt = 16 s)
-    in a comment (Paolo).
-  - Patches 2+5: add Co-developed-by for Jonas Koeppeler.
-  - Patch 5 (coalescing): flush when n_bql exceeds dql.limit to handle
-    BQL starvation.  Removes the empty-ring STACK_XOFF check (and its
-    smp_rmb) -- the dql.limit comparison handles it more directly.
-  - Patch 5: at teardown, also complete the coalesced bql_state.n_bql
-    pending from the last NAPI poll, on top of the patch 2 ring drain.
-  - Patch 5: mirror tx_coal_usecs onto the peer in veth_set_coalesce() so
-    a veth pair always coalesces symmetrically; the completion path reads
-    its own device's value.
-  - Patch 5: use WRITE_ONCE/READ_ONCE for tx_coal_usecs (Paolo).
-  - Patch 5: init bql_state before napi_enable() to avoid race (sashiko).
-  - Patch 5: tx-usecs=0 handled as normal path, no special case.
-  - Patch 5: n_bql type changed to uint; explicit if/++ instead of
-    implicit bool-to-int addition.
-  - Patch 5: call veth_bql_maybe_complete() on every iteration for
-    accurate completion intervals with mixed XDP/non-XDP packets.
-  - Patch 5: reject tx-usecs above half the tx_timeout watchdog in
-    veth_set_coalesce() (return -ERANGE) -- the coalescing window delays
-    BQL completions, so an over-large value could trip a false watchdog;
-    half the watchdog leaves a generous margin.
-
-Changes since V5:
-  - Drop patch 1 (OOB txq fix) -- applied to net tree by Paolo as
-    08f566e8f83b, already in net-next.
-  - New patch 5: time-based BQL completion coalescing via ethtool
-    tx-usecs (Simon Schippers).  Resolves the throughput regression
-    Paolo flagged on V5: per-packet completion forced DQL to limit=2,
-    causing cache-line bouncing between producer/consumer CPUs.
-    Coalescing batches completions on a configurable time threshold
-    (default 100 us), letting DQL discover a higher useful limit.
-  - Patch 2: use __ptr_ring_check_produce() instead of open-coded
-    ring-full check (Simon Schippers nit).
-
-Changes since V4:
-  - New patch 1: fix OOB txq access in veth_poll() when veth peers have
-    asymmetric RX/TX queue counts.  XDP redirect can deliver frames to
-    an RX queue index that exceeds the peer's TX queue count, causing
-    an out-of-bounds netdev_get_tx_queue() access.  Found by sashiko-bot.
-  - Patch 3 (veth BQL): wake stopped peer txqs in veth_napi_del_range()
-    to clear DRV_XOFF after NAPI teardown.  A concurrent veth_xmit()
-    can set DRV_XOFF between rcu_assign_pointer(napi, NULL) and
-    synchronize_net(); with NAPI gone, no veth_poll() clears it.
-    Guarded by netif_running() to skip during device close.
-
-Changes since V3:
-  - Drop selftest patch (patch 5 from V3) per maintainer request.
-  - Rebase on latest net-next.
-
-Changes since V2:
-  - Patch 2 (veth BQL): fix syzbot WARNING in veth_napi_del_range():
-    clamp BQL reset loop to peer's real_num_tx_queues.  The loop was
-    iterating dev->real_num_rx_queues but indexing peer's txq[], which
-    goes out of bounds when the peer has fewer TX queues (e.g. veth
-    enslaved to a bond with XDP attached).
-
-Changes since V1:
-  - Patch 1 (dev->bql flag): add kdoc entry for @bql in struct net_device.
-  - Patch 2 (veth BQL): charge fixed VETH_BQL_UNIT (1) per packet instead
-    of skb->len.  veth has no link speed; the ptr_ring is packet-indexed.
-    Byte-based charging lets small packets sneak many entries into the ring.
-    Testing: min-size packet flood causes 3.7x ping RTT degradation with
-    skb->len vs no change with fixed-unit charging.
-  - Patch 3 (tx_timeout watchdog): fix race with peer NAPI: replace
-    netdev_tx_reset_queue() with clear_bit(STACK_XOFF) + netif_tx_wake_queue()
-    to avoid dql_reset() racing with concurrent dql_completed().
-  - Cover letter: update CoDel fix reference to merged commit in net tree.
-
-Jesper Dangaard Brouer (1):
-  net: add dev->bql flag to allow BQL sysfs for IFF_NO_QUEUE/lltx
-    devices
-
-Simon Schippers (3):
-  net: dql: add completion coalescing for software interfaces
-  net: bql: provide support for dql coalescing for software interfaces
-  veth: implement Byte Queue Limits (BQL) for latency reduction
-
- .../ABI/testing/sysfs-class-net-queues        |  20 ++++
- .../networking/net_cachelines/net_device.rst  |   2 +
- drivers/net/veth.c                            | 103 +++++++++++++++---
- include/linux/dynamic_queue_limits.h          |  49 ++++++++-
- include/linux/netdevice.h                     |  64 +++++++++++
- lib/dynamic_queue_limits.c                    |  77 +++++++++++++
- net/core/net-sysfs.c                          |  66 ++++++++++-
- 7 files changed, 360 insertions(+), 21 deletions(-)
-
-
-base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
+diff --git a/include/linux/dynamic_queue_limits.h b/include/linux/dynamic_queue_limits.h
+index 808b1a5102e7c..54daf9e6b88cb 100644
+--- a/include/linux/dynamic_queue_limits.h
++++ b/include/linux/dynamic_queue_limits.h
+@@ -25,6 +25,8 @@
+  *      on the object limit and how many objects are already enqueued
+  *    dql_completed - called at completion time to indicate how many objects
+  *      were retired from the queue
++ *    dql_completed_batched - used instead of dql_completed by queues that
++ *      retire objects one at a time, batches them for dql_completed
+  *
+  * The dql implementation does not implement any locking for the dql data
+  * structures, the higher layer should provide this.  dql_queued should
+@@ -39,6 +41,7 @@
+ #ifdef __KERNEL__
+ 
+ #include <linux/bitops.h>
++#include <linux/types.h>
+ #include <asm/bug.h>
+ 
+ #define DQL_HIST_LEN		4
+@@ -53,6 +56,10 @@ struct dql {
+ 	/* Stall threshold (in jiffies), defined by user */
+ 	unsigned short	stall_thrs;
+ 
++	/* Reported to user, written only when a stall is detected */
++	unsigned short	stall_max;		/* Longest stall detected */
++	unsigned long	stall_cnt;		/* Number of stalls */
++
+ 	unsigned long	history_head;		/* top 58 bits of jiffies */
+ 	/* stall entries, a bit per entry */
+ 	unsigned long	history[DQL_HIST_LEN];
+@@ -74,16 +81,22 @@ struct dql {
+ 	unsigned int	min_limit;		/* Minimum limit */
+ 	unsigned int	slack_hold_time;	/* Time to measure slack */
+ 
+-	/* Longest stall detected, reported to user */
+-	unsigned short	stall_max;
++	/* Completion coalescing, see dql_completed_batched() */
++	unsigned int	coal_pending;		/* Held-back completions */
++	unsigned short	coal_step_shift;	/* log2 of window check step */
++	unsigned short	coal_usecs;		/* Window in us, 0: off */
++	unsigned int	coal_last_flush;	/* Last flush, in ~us */
++
+ 	unsigned long	last_reap;		/* Last reap (in jiffies) */
+-	unsigned long	stall_cnt;		/* Number of stalls */
+ };
+ 
+ /* Set some static maximums */
+ #define DQL_MAX_OBJECT (UINT_MAX / 16)
+ #define DQL_MAX_LIMIT ((UINT_MAX / 2) - DQL_MAX_OBJECT)
+ 
++/* Maximum coalescing window, bounded by the width of ->coal_usecs */
++#define DQL_COAL_MAX_USECS		USHRT_MAX
++
+ /* Populate the bitmap to be processed later in dql_check_stall() */
+ static inline void dql_queue_stall(struct dql *dql)
+ {
+@@ -152,6 +165,36 @@ static inline int dql_avail(const struct dql *dql)
+ /* Record number of completed objects and recalculate the limit. */
+ void dql_completed(struct dql *dql, unsigned int count);
+ 
++bool __dql_completed_batched(struct dql *dql, unsigned int pending);
++
++/*
++ * Record number of completed objects on a queue that completes objects one at
++ * a time, such as a software queue without a completion interrupt. The objects
++ * are collected and passed to dql_completed() together once ->coal_usecs has
++ * elapsed or more than ->limit are pending, so that the limit is not sized from
++ * a single object.
++ *
++ * Returns true if dql_completed() was called.
++ */
++static inline bool dql_completed_batched(struct dql *dql, unsigned int count)
++{
++	unsigned int shift = READ_ONCE(dql->coal_step_shift);
++	unsigned int old = dql->coal_pending;
++	unsigned int pending = old + count;
++
++	/* Read the clock in __dql_completed_batched() only once per step of
++	 * limit/16 to limit/8 objects, to save cycles. More than ->limit
++	 * pending always goes there and flushes, as the queue may be stopped.
++	 */
++	if (likely((old >> shift) == (pending >> shift) &&
++		   pending <= dql->limit)) {
++		dql->coal_pending = pending;
++		return false;
++	}
++
++	return __dql_completed_batched(dql, pending);
++}
++
+ /* Reset dql state */
+ void dql_reset(struct dql *dql);
+ 
+diff --git a/lib/dynamic_queue_limits.c b/lib/dynamic_queue_limits.c
+index acef6a35ba3dd..78107b4c7866b 100644
+--- a/lib/dynamic_queue_limits.c
++++ b/lib/dynamic_queue_limits.c
+@@ -10,6 +10,7 @@
+ #include <linux/dynamic_queue_limits.h>
+ #include <linux/compiler.h>
+ #include <linux/export.h>
++#include <linux/sched/clock.h>
+ #include <trace/events/napi.h>
+ 
+ #define POSDIFF(A, B) ((int)((A) - (B)) > 0 ? (A) - (B) : 0)
+@@ -187,6 +188,79 @@ void dql_completed(struct dql *dql, unsigned int count)
+ }
+ EXPORT_SYMBOL(dql_completed);
+ 
++/* local_clock() is in ns.  Shifting by 10 (dividing by 1024) instead of
++ * dividing by NSEC_PER_USEC (1000) is close enough for a coalescing window and
++ * avoids a division, at the cost of a window ~2.4% longer than configured.
++ */
++#define DQL_COAL_NS_TO_USECS_SHIFT	10
++
++/* Slow path of dql_completed_batched(), for a batch of @pending objects that
++ * crossed a step of limit/16 to limit/8 objects or holds more than ->limit
++ * objects
++ */
++bool __dql_completed_batched(struct dql *dql, unsigned int pending)
++{
++	unsigned int usecs = READ_ONCE(dql->coal_usecs);
++	unsigned long now_j;
++	unsigned int now;
++
++	if (!usecs)
++		goto flush;
++
++	/* Always flush more than ->limit, as the queue may be stopped */
++	now = local_clock() >> DQL_COAL_NS_TO_USECS_SHIFT;
++	if (now - dql->coal_last_flush < usecs && pending <= dql->limit)
++		goto hold;
++
++	dql->coal_last_flush = now;
++flush:
++	dql->coal_pending = 0;
++
++	/* dql_completed() reads ->num_queued, which is not reached through the
++	 * completed objects. Pairs with the write barrier with which the
++	 * producer publishes an object after dql_queued().
++	 */
++	smp_rmb();
++	dql_completed(dql, pending);
++
++	/* Check the window once per step of limit/16 to limit/8 objects,
++	 * which is often enough relative to the limit. Without a window the
++	 * step is 1, so that every object is flushed. With stall detection it
++	 * is 1 as well, so that every object takes this slow path and keeps
++	 * ->last_reap current. Each then reads the clock, so stall detection
++	 * makes completions slower. Setting stall_thrs, or coal_usecs to 0,
++	 * in sysfs also sets the shift to 0.
++	 */
++	if (usecs && !READ_ONCE(dql->stall_thrs))
++		WRITE_ONCE(dql->coal_step_shift, fls(dql->limit >> 4));
++	else
++		WRITE_ONCE(dql->coal_step_shift, 0);
++
++	return true;
++
++hold:
++	/* With stall detection, which sets the shift to 0, keep last_reap
++	 * current for dql_check_stall(), once per jiffy. After a gap that
++	 * counts as a stall, flush instead so that it is detected.
++	 */
++	now_j = jiffies;
++	if (!READ_ONCE(dql->coal_step_shift) && dql->last_reap != now_j) {
++		unsigned short stall_thrs = READ_ONCE(dql->stall_thrs);
++
++		if (unlikely(stall_thrs) &&
++		    time_after_eq(now_j, dql->last_reap + stall_thrs)) {
++			dql->coal_last_flush = now;
++			goto flush;
++		}
++		dql->last_reap = now_j;
++	}
++
++	dql->coal_pending = pending;
++
++	return false;
++}
++EXPORT_SYMBOL(__dql_completed_batched);
++
+ void dql_reset(struct dql *dql)
+ {
+ 	/* Reset all dynamic values */
+@@ -200,6 +274,8 @@ void dql_reset(struct dql *dql)
+ 	dql->prev_ovlimit = 0;
+ 	dql->lowest_slack = UINT_MAX;
+ 	dql->slack_start_time = jiffies;
++	dql->coal_pending = 0;
++	dql->coal_step_shift = 0;
+ 
+ 	dql->last_reap = jiffies;
+ 	dql->history_head = jiffies / BITS_PER_LONG;
+@@ -213,6 +289,7 @@ void dql_init(struct dql *dql, unsigned int hold_time)
+ 	dql->min_limit = 0;
+ 	dql->slack_hold_time = hold_time;
+ 	dql->stall_thrs = 0;
++	dql->coal_usecs = 0;
+ 	dql_reset(dql);
+ }
+ EXPORT_SYMBOL(dql_init);
 -- 
 2.43.0
 
