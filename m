@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766084;
-	b=G4zal6xn/JrsckTK4HQY2Kc7laBpFx/6hNSwlwMUq8aXqg9P2+2WGzF7B7e6EAEydOPW
-	 0ul5iSG3BHLPLFvIuFSE0TPXkoJle5mZZgq2Y85sggocgdFAPqOtuBikit4LB00tXq6us
-	 1CtUIMlLasai7g5ZNmwGW8j87bsHwbyO8RlvHuapb58kJr/9JE3V7/+MoInIU09foeGWP
-	 vtbxxN3onzzfy8F1myXpX5OP1P+aHUx+mwFxqMMD/78DogAkItLOc1NMlcEjvxEHbK/Vf
-	 mhaqvTxLofL6fwoVaoenrPvTDmQCOldEfnWU3rSYPnB77Kb8PVVjZeyPlJ8SiRYeKPA==
+	t=1796766156;
+	b=4RZFewVSOXSFU0Gs8oqpkMmO5XtfO3qp/a1A5kWf1rwf3aGT81MLtmbvyTw+Btf+6hLn
+	 bVz0kvU5re3HosHk2aHaz0GBuv2MuHbP4swc8Z3oEqseWVxBgnySZxKzZ0gBOLFGoiv2C
+	 VN8jnWnzkKOq5D9I2B1fww8qsb4TtRETXxefzZrD4aje/LU5/V9+lr/daH0+dI5WS4M8x
+	 d8fq2CFGPI7n1+378HjSWG2Dw/un53F21J7en0zWy8ReQdgDWwveyc/VQ3qAe643fIw3r
+	 Aw8uI7Tw+J1MDkrSKOiWhccYmBD8y9XOvkbC83vNdmdi5QKoTBtnRp+nw2GQXDTF92g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766084;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766156;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=cwBDpLT0agowKb6z1Eqnm3JtiGvnEQeTGkLxycEGKtU=;
-	b=y72AP/zyaWbZm+NWDOCmCkq/+Gdx1KJDNTN4Ps3fxY+5+NKrwmWlidW2lp+O+sDUPQdH
-	 Pg1OIgYiU69aY+TgNKC5/Cn8y2YWNy5Hx6YaH72zk2y+owdIZXHjgFFtioL+ybr/hd0tc
-	 DdyyfXwABZpHwnHYqT+xjEib4vPL/uZmest2btoxfXpXrWYScm1pUoNlhJ9opREsg94lh
-	 Aasi/xi3z1TDBB3sHpP1Iag0cd2bZ3p9vDYn58+uB5jnXD0QB7mWvLEz85No7ImoyiQj1
-	 CeXdsowVUHxvuS6bLG0yE2sNLxGKE70QKB1f2cncOOSsETChl+EK8YGWm7ohn8qDH7g==
+	bh=H18mS1DrbPUMz9HzwW9t6kbme1RtA4ZSVMwbFvp30sw=;
+	b=qlW5jNBePxaRDNVt13in8+mReE3tqHx/FQP+1wyksSWDhd9phFYEm51akWSPAcCgu9SD
+	 j9hWAngCVugpvIQpogiJxKljKQBcWqRpH8juSG5y+eebUPFFmK6F74+DgwjP3IFWYubgd
+	 PrqfJok4FRc0MBVjX6pis+15/K1RKJZtizZuhbfUPzWoDArClhDemIOIwVO5iV7jgbAyy
+	 VhS88JmlldJw8ro3Fq292uk2FdbXQepbENbHkaViEunNLBl0etni11cBB6BUl+n/oYa0x
+	 Vy7A7pAqUjVY/phdogycHy18zDLScN/0nJP+pv+MnOXeO8zbCluBYd/QIPmPITsNWtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J/1yvqWq";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwcjqPOK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF77D606A31D;
-	Tue,  8 Dec 2026 21:41:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B92606A31D
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 21:42:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/1yvqWq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35DA71F0092B;
-	Tue,  8 Dec 2026 21:41:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwcjqPOK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 697221F0092B;
+	Tue,  8 Dec 2026 21:42:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796766084;
-	bh=cwBDpLT0agowKb6z1Eqnm3JtiGvnEQeTGkLxycEGKtU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=J/1yvqWqoOXPs24MstFyHZBnQcXqv2O5t3k2kwtEWoyszMLjmPzOp+xfay9C03TGq
-	 Z2FlyVw9BDRnPctH9a0esFPvCVIzkb+a0a2lo+VXtKShkuJBjxhbkA2OymnSZ5nYEH
-	 VWwlXOZNlymNwFky5tXK9Bl9ZqcpYggrdNqLXWtc5fMYn2KNLmuVThTZRXy3Kfl6cJ
-	 7CdB70Sryrf61E7VdpcPNasKF6jYAt6gXhfpU7iZntW9Q2Whq2eQh1J6fPsVJfgtHR
-	 sn0LivpTY9ksVpC2BEsRaFtD2BJHO2HZNfo6GYDvGGGMAZhLSZ7eq47ZPqnOVDKouS
-	 S5JL+zphnQSnw==
-Message-ID: <sashiko-outbox-257540@kernel.org>
+	s=k20260515; t=1796766156;
+	bh=H18mS1DrbPUMz9HzwW9t6kbme1RtA4ZSVMwbFvp30sw=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=iwcjqPOKUQw5rWlNqNWVFHonhIx6BAS3dlMiwa0EkD8QdnPyaYfJDmkKv/sM57KSW
+	 BhiK7wCp/hyaU7S+8EwnKNixYx+LkD147pUcHf9U5or1F25jKefvnVAg+1L29Bzckk
+	 jOqBatRfnzs6YUffuhF8eK6xHd8qaV9NgbHGs6EN4PeXY1x8JWcTnG4b/7JRnNl5G9
+	 n6WQoGizRoUC3S3PYNQS6qAbT4ONWr2tWa5IxtrDVazQy0fr/qnTjz1Is0z63Lgkxv
+	 u1oEImbj5YwZE8xgGRYTnJui0ecOMXUmrntr/PzxqDF4FTPWi++LSJgu47fAWqWJac
+	 znbMCyBEzMH0A==
+Message-ID: <sashiko-outbox-257543@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v4 3/7] tsacct: don't read the leader of a
- reaped thread
+Subject: Re: [PATCH bpf-next 5/5] selftests/bpf: Cover BPF map create
+ strategies and manual creation
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Mason" <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, "Rik van Riel" <riel@surriel.com>, amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com, kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org, dianders@chromium.org, sched-ext@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261208195337.14861-4-mason@kernel.org>
-References: <20261208195337.14861-1-mason@kernel.org>
- <20261208195337.14861-4-mason@kernel.org>
+To: "Andrey Grodzovsky" <andrey.grodzovsky@crowdstrike.com>, bpf@vger.kernel.org
+In-Reply-To: <20261208212621.1900721-6-andrey.grodzovsky@crowdstrike.com>
+References: <20261208212621.1900721-1-andrey.grodzovsky@crowdstrike.com>
+ <20261208212621.1900721-6-andrey.grodzovsky@crowdstrike.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,64 +60,89 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:41:22 +0000
+Date: Tue, 08 Dec 2026 21:42:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] tsacct: unmarked RCU read of group_leader in bacct_add_tsk()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] libbpf: bpf_object__pin_maps() leaks auto-pinned MANUAL map
+  on conflict
+- [Low] libbpf: bpf_map__created() stays true after reused map fd close
 --
 
-commit 7d8cdb7c70009185e79e5895fd1ae1fe7e2d8ee5
-Author: Chris Mason <mason@kernel.org>
+commit 7c198796139305369ebeba18e4c906d75d7c4010
+Author: Andrey Grodzovsky <andrey.grodzovsky@crowdstrike.com>
 
-tsacct: don't read the leader of a reaped thread
+selftests/bpf: Cover BPF map create strategies and manual creation
 
-This commit wraps reading tsk->group_leader->start_time in bacct_add_tsk()
-with rcu_read_lock() and falls back to tsk->start_time when pid_alive(tsk)
-is false.
+This commit adds BPF selftests covering map create strategies and manual map
+creation introduced earlier in the series.
 
-> diff --git a/kernel/tsacct.c b/kernel/tsacct.c
-> index 48320684c7c01..d8e941674fb13 100644
-> --- a/kernel/tsacct.c
-> +++ b/kernel/tsacct.c
-> @@ -30,8 +30,10 @@ void bacct_add_tsk(struct user_namespace *user_ns,
+> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+> index 4fc5cbdd5a5b3..db6b789960742 100644
+> --- a/tools/lib/bpf/libbpf.c
+> +++ b/tools/lib/bpf/libbpf.c
+
+[ ... ]
+
+> @@ -5210,22 +5211,64 @@ static int bpf_get_map_info_from_fdinfo(int fd, s=
+truct bpf_map_info *info)
+>  	return 0;
+>  }
 > =20
->  	/* calculate task elapsed time in nsec */
->  	now_ns =3D ktime_get_ns();
-> -	/* store whole group time first */
-> -	delta =3D now_ns - tsk->group_leader->start_time;
-> +	/* store whole group time first, or tsk's own if it's been released */
-> +	rcu_read_lock();
-> +	delta =3D now_ns - (pid_alive(tsk) ? tsk->group_leader : tsk)->start_ti=
-me;
-> +	rcu_read_unlock();
+> -static bool map_is_created(const struct bpf_map *map)
+> +bool bpf_map__created(const struct bpf_map *map)
+>  {
+> -	return map->obj->state >=3D OBJ_PREPARED || map->reused;
+> +	return map->created || map->reused;
+>  }
+
+[Severity: Low]
+Can bpf_map__created() stay true after a reused map's fd is closed?
+
+Error unwind in map_create_impl() and bpf_object__create_maps(), as well as
+bpf_object_unload(), close map->fd with zclose() and clear map->created, but
+leave map->reused set.  If auto-pinning fails on a reused map in
+map_create_impl(), bpf_map__fd() returns -1 while bpf_map__created() is tru=
+e.
+
+Map helpers such as bpf_map__lookup_elem() then pass the !bpf_map__created()
+check in validate_map_op() and issue BPF syscalls on fd -1, failing with
+-EBADF instead of -ENOENT.  Checking map->fd >=3D 0 in bpf_map__created() or
+clearing map->reused when closing map->fd would keep them consistent.
+
+[ ... ]
+
+> @@ -10664,6 +10872,13 @@ int bpf_object__pin_maps(struct bpf_object *obj,=
+ const char *path)
+>  			continue;
+>  		}
+> =20
+> +		/* The caller asks for the map to be pinned, so it has to exist. */
+> +		if (!bpf_map__created(map)) {
+> +			err =3D bpf_map__create(map);
+> +			if (err)
+> +				goto err_unpin_maps;
+> +		}
+> +
+>  		err =3D bpf_map__pin(map, pin_path);
+>  		if (err)
+>  			goto err_unpin_maps;
 
 [Severity: Medium]
-Can this unmarked load of tsk->group_leader race with de_thread()?
+Does this leak a pinned map on bpffs when a manual map already has a
+different pin_path?
 
-fill_stats_for_pid() calls bacct_add_tsk() without tasklist_lock.
-Concurrently, when a non-leader thread calls execve(), de_thread() updates
-tsk->group_leader and leader->group_leader with plain stores under
-write_lock_irq(&tasklist_lock) while pid_alive() is still true for both:
+If an uncreated manual map has map->pin_path set (for example via
+bpf_map__set_pin_path()) and bpf_object__pin_maps() gets a different path,
+bpf_map__create() creates and auto-pins it at map->pin_path in
+map_create_impl(), before bpf_map__pin() fails with -EINVAL on the conflict.
 
-CPU0                                CPU1
-fill_stats_for_pid()                de_thread()
-  ...                                 write_lock_irq(&tasklist_lock)
-  bacct_add_tsk()                     ...
-    rcu_read_lock()
-    pid_alive(tsk) /* true */
-    tsk->group_leader->start_time     tsk->group_leader =3D tsk <-- data ra=
-ce
-
-write_lock_irq(&tasklist_lock) does not exclude rcu_read_lock() readers, so
-this is a data race on a dereferenced pointer.  Without marked accesses, the
-compiler can tear or refetch the pointer before reading ->start_time, and
-weakly ordered architectures lack address-dependency ordering.
-
-Reading tsk->group_leader with READ_ONCE() paired with WRITE_ONCE() in
-de_thread() (or annotating group_leader with __rcu like real_parent) would
-close the race.
+The err_unpin_maps loop starts at bpf_object__prev_map(obj, map) and skips =
+the
+failing map itself, leaving the newly created map pinned on bpffs after
+bpf_object__pin_maps() returns an error and keeping its kernel memory alive
+past bpf_object__close().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208195337.1486=
-1-1-mason@kernel.org?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208212621.1900=
+721-1-andrey.grodzovsky@crowdstrike.com?part=3D5
