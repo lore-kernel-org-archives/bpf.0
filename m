@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766616;
-	b=TvCkZid4KLDIOTLTczRwLtUtIVgVZhuXQahFmOSUB4EHwaH84asWGL8P/2ZM6lQj4jOM
-	 dJbXl1gf/oI+adzoFiGKScXy67jIC0NM71pj+KWsPKCeihC/RMzFmn7G+iqwasRHlrfo3
-	 NWzSZvLhmwZtU+5ZEcytFhEgEbrtObEuD1BHoLSsHVKIE1NxmGk+F/oRMZiWR0nn8ZBVu
-	 v2XGmECt1ytYrBLUOO431C3+H4amTq5HL7uIndyA/YbqQyBFb5Cs0dN3Kjp+RUILtZybV
-	 snK82rfNePj3kyKLFSLimwOSkwfSl9nAE3/T07UEltePbgDLUx6182HQw+rDXlHZq1g==
+	t=1796766617;
+	b=yyJCaQPCWdS5qx9zLGR/fbZLwY5yUH4CHUukiZB4M8wlaKcchEckuWFWvq2gGp3oIa/C
+	 56QBoxdI0GpJKXq79YejVdV1JSkOkUxuraNhxHhHXj/KWViSqVz00FLKmr/5tnTasbDTH
+	 4w4NkI2x9QYEe0u2ExMH+P6S185e+a8GcPrk8Dzs8Xl/v0v/KindOxgXb82OyvrHAa/nF
+	 Mflz/tx++uyUinNd/tR+Bsm5KczkZbg2KPXWdmqJjM8SOHX2p9FedF9nxA7kLgNXULLm2
+	 T9+iRuGpc449SK11vMG43lbRlk2sVBd5wlaFlmY9+aEEzFY0o4bRrBgWD2SA9/BOYRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766617;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/xo8WXZV2HFjkva2N3m593hl+BXI5HNe5Y3udGJKnAQ=;
-	b=2LvzOon7DfO9pCp8oU1Qicl07DcsSjDVuP7VgB55OGvGTTORze7pwcfXna7I6k0uCypJ
-	 2+UDSqHOWvU/5HRRi0wixpf0sVzMVnbtpgDR1P08dhNdOJolQ7c338pLGEZ6W5MLCF/e/
-	 WXkeC0H9/MhbfkoRzzca8t6DmP5c2fw+rbWelTlvGg/OcmZ3PsrMouFmO6n+Cc6LtmQiw
-	 UucjZ7DhpeZOh3cF9nIB7s7cJEQ7S813ftXQpQTm0zrj82wuJ5RlZGR7GRC95g1CpjjY8
-	 d/81LSswgeQpv1ThiLTxxaG2QpqmhDs1s8aFrwS+sQU87GS++NeSJMlxae93TH68Pdw==
+	bh=8NH4589NygXNQ3BgOSfmj6g2+sm+gk494CkS4g67qGE=;
+	b=1lnW5OiO7zT9jtu/1AaUkyUfULhKIsvpPOnhyymAu0iOAA/a2glp/XDGWmyFVxsb1Y+R
+	 VjC88Z+VBkDvUIYp/mgS7G7iXks8g6QPapDRinnZ2+lzjciHdC4d8q7nYsaFsLI07qKQ1
+	 gsM5Ow/icQfc4faP/NDOqUU81Y4qzKVNxlrtrLjwPamdsykWuUnvJ3l26ZmSBnVmrkbIa
+	 1soO5Ghm4DcbG7Pl1b+iVutCu01TODSIiTpzTERful4HvNihYQC8x1/rC4zdejkzOkZZn
+	 YDpjHSTyPgc2Q9ZaDFMH/6jDXjbdhbzr5oiWU5wE0Z3blTImmM/ZfXrLsKaiYkleXoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DtaVGYcN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Txuz6ZlD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E53E606A33A
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 21:50:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 813AD606A330
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 21:50:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DtaVGYcN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 030A01F00936;
-	Tue,  8 Dec 2026 21:50:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Txuz6ZlD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41CD51F0092B;
+	Tue,  8 Dec 2026 21:50:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796766616;
-	bh=/xo8WXZV2HFjkva2N3m593hl+BXI5HNe5Y3udGJKnAQ=;
+	s=k20260515; t=1796766617;
+	bh=8NH4589NygXNQ3BgOSfmj6g2+sm+gk494CkS4g67qGE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DtaVGYcNdwoUdun0av543nReD97NrQTWZw1L0dbg44CWjX03ZCs2c5uMQ6JokQyIl
-	 IHdHWxrdY8bovlTWJg94RQZ/OsWcB3aET6VqyObRkoeLIOZ4UCo4mX7Fg2c5AuUqIZ
-	 f/SdCHDO09MmenqbYSqerMU2AFZ6JmLwBf0qRlLy5gjqzkrtg2yU95t/Io10g0K4OT
-	 OvQB0DIoMmmakOuc3w18gVPEsue4+QY7mGdPxHs0Z9VEh9vq/w1xq6zIOhKLUjKBqS
-	 WmpOjfpDccocstGhxoTy/pF8z5tJmw6q8fPbBxjRuzd7cQrAq0CthrhaRccQ02Acm5
-	 0967pXvbgqa/A==
-Message-ID: <sashiko-outbox-257559@kernel.org>
+	b=Txuz6ZlDNxyJJWdT0hqscxMVYu2+1WpozXpb1+fl1XUppaSJ+G1bA7LC/33IXmU8Q
+	 y7kMzrOao0KZsZ7gPLixG9ish8QbIfxRWLVzhPvZGO4B3ouY3mLwjcpqJ2LPz+0JD8
+	 DE7o3gc+e98LpsXCiQ8mxi/qfPkhnhnSAKKVRAAmqECttz18alsk60Uw54wmdcS0UX
+	 4cKm4H+LbYaOn/hYAI/92lILTGaljdJ43mj97cgNeletcBOVXt5xEdUpyEWoKBljfZ
+	 Jm/lWUtKGAiyYO1X1/sfU/BS83IviS0xnNptADCA21rMZ1DKdK7JjZUSvJ2S8oqy0n
+	 cPBhdoIehIxuQ==
+Message-ID: <sashiko-outbox-257561@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 4/6] e1000e: use libeth for Rx buffer
- management
+Subject: Re: [PATCH net-next v5 6/6] e1000e: add .ndo_xdp_xmit support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Matteo Croce" <technoboy85@gmail.com>
 Cc: bpf@vger.kernel.org, intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261204204400.87468-5-technoboy85@gmail.com>
+In-Reply-To: <20261204204400.87468-7-technoboy85@gmail.com>
 References: <20261204204400.87468-1-technoboy85@gmail.com>
- <20261204204400.87468-5-technoboy85@gmail.com>
+ <20261204204400.87468-7-technoboy85@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,376 +60,290 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:50:15 +0000
+Date: Tue, 08 Dec 2026 21:50:16 +0000
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [High] e1000e: DMA buffer overflow in e1000_rx_fq_create() with
-  NETIF_F_RXALL
-- [High] e1000e: unbounded NAPI loop in e1000_clean_rx_irq() on error
-  frames
-- [High] e1000e: double e1000e_up() leaks page_pool and crashes
-  e1000_clean_rx_ring()
-- [High] e1000e: e1000e_poll() enters page_pool alloc under netpoll with
-  budget 0
-- [Medium] e1000e: e1000e_up() ignores e1000_configure() failure and
-  kills Rx
-- [Medium] e1000e: use-after-free of rx_fqes in e1000e_dump() during
-  e1000e_down()
-- [Low] e1000e: raw kernel pointer logged via %016lX in e1000e_dump()
-- [Low] e1000e: obsolete rx_dma_failed counter never incremented
+- [High] e1000e: multi-frag xdp_frame freed before fragment DMA unmap
+- [High] e1000e: deferred TDT update in e1000_xdp_xmit() triggers BUG_ON
+  on down
+- [High] e1000e: missing carrier check in e1000_xdp_xmit() causes reset
+  loop
+- [Medium] e1000e: e1000_xdp_xmit_frame() omits 17-byte minimum Tx
+  length check
+- [Medium] e1000e: e1000_xdp_tx_buff() omits 17-byte minimum Tx length
+  check
+- [Medium] e1000e: unconditional txq_trans_cond_update() hides Tx hangs
+- [Medium] e1000e: missing write barrier before next_to_use in
+  e1000_xdp_xmit_frame()
+- [Medium] e1000e: e1000_xdp_xmit_frame() does not split buffers by
+  tx_fifo_limit
+- [Medium] e1000e: missing acquire/release ordering on __E1000_DOWN in
+  e1000_xdp_xmit()
+- [Medium] e1000e: missing write barrier before next_to_use in
+  e1000_xdp_xmit_frame()
 --
 
-commit f7c546e4fc046444a26718e8acc0c76f80263db6
+commit f8835d3ab54a3395f0a50fc48e8b39e8213ce948
 Author: Matteo Croce <technoboy85@gmail.com>
 
-e1000e: use libeth for Rx buffer management
+e1000e: add .ndo_xdp_xmit support
 
-This patch replaces the standard and jumbo Rx paths in e1000e with a
-single libeth-based Rx routine backed by a page_pool, removes the
-copybreak module parameter, and programs the hardware for 2 KB Rx
-buffers unconditionally.
+This commit implements .ndo_xdp_xmit for e1000e so the device can be a
+target of XDP_REDIRECT, including multi-buffer frames, sharing the Tx ring
+with the regular transmit path under the Tx queue lock.  It also switches
+e1000e_down() to netif_tx_disable() so Tx ring cleanup waits for concurrent
+.ndo_xdp_xmit calls, and advertises the XDP features via
+libeth_xdp_set_features().
 
 > diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/eth=
 ernet/intel/e1000e/netdev.c
-> index 391ff8f91ab58..155dc8d323489 100644
+> index 9926cd84ce21f..607da8121d42d 100644
 > --- a/drivers/net/ethernet/intel/e1000e/netdev.c
 > +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
 
 [ ... ]
 
-> @@ -348,12 +349,14 @@ static void e1000e_dump(struct e1000_adapter *adapt=
-er)
->  	 *   +------------------------------------------------------+
->  	 *   63       48 47    32 31            20 19               0
->  	 */
-> -	pr_info("RWB[desc]      [cs ipid    mrq] [vt   ln xe  xs] [bi->skb] <--=
- Ext (Write-Back) format\n");
-> +	pr_info("RWB[desc]      [cs ipid    mrq] [vt   ln xe  xs] <-- Ext (Writ=
-e-Back) format\n");
-> =20
->  	for (i =3D 0; i < rx_ring->count; i++) {
-> +		unsigned long netmem =3D 0;
->  		const char *next_desc;
-> =20
-> -		buffer_info =3D &rx_ring->buffer_info[i];
-> +		if (rx_ring->rx_fqes)
-> +			netmem =3D (__force unsigned long)rx_ring->rx_fqes[i].netmem;
->  		rx_desc =3D E1000_RX_DESC_EXT(*rx_ring, i);
->  		u1 =3D (struct my_u1 *)rx_desc;
->  		staterr =3D le32_to_cpu(rx_desc->wb.upper.status_error);
-> @@ -367,27 +370,17 @@ static void e1000e_dump(struct e1000_adapter *adapt=
-er)
-> =20
->  		if (staterr & E1000_RXD_STAT_DD) {
->  			/* Descriptor Done */
-> -			pr_info("%s[0x%03X]     %016llX %016llX ---------------- %p%s\n",
-> +			pr_info("%s[0x%03X]     %016llX %016llX%s\n",
->  				"RWB", i,
->  				(unsigned long long)le64_to_cpu(u1->a),
->  				(unsigned long long)le64_to_cpu(u1->b),
-> -				buffer_info->skb, next_desc);
-> +				next_desc);
->  		} else {
-> -			pr_info("%s[0x%03X]     %016llX %016llX %016llX %p%s\n",
-> +			pr_info("%s[0x%03X]     %016llX %016llX %016lX%s\n",
->  				"R  ", i,
->  				(unsigned long long)le64_to_cpu(u1->a),
->  				(unsigned long long)le64_to_cpu(u1->b),
-> -				(unsigned long long)buffer_info->dma,
-> -				buffer_info->skb, next_desc);
-> +				netmem, next_desc);
-
-[Severity: Low]
-Does printing netmem with %016lX leak raw kernel pointers into dmesg?
-For host-page page_pool buffers, netmem_ref is a raw struct page pointer,
-so casting it to unsigned long bypasses %p pointer hashing.  Printing it
-with %p or logging the DMA address instead avoids exposing raw kernel
-addresses.
+> @@ -6875,6 +6884,138 @@ static int e1000_xdp(struct net_device *netdev, s=
+truct netdev_bpf *xdp)
 
 [ ... ]
 
-> +		addr =3D libeth_rx_alloc(&fq, ntu);
-> +		if (addr =3D=3D DMA_MAPPING_ERROR) {
->  			/* Better luck next round */
->  			adapter->alloc_rx_buff_failed++;
->  			break;
->  		}
-
-[Severity: Low]
-Is adapter->rx_dma_failed now dead code?  With libeth_rx_alloc(), both
-allocation and DMA mapping failures increment alloc_rx_buff_failed, so
-rx_dma_failed in struct e1000_adapter and ethtool -S
-(e1000_gstrings_stats) is never incremented anymore and can be removed.
-
-[ ... ]
-
-> +	while (likely(rs.packets < budget)) {
-> +		union e1000_rx_desc_extended *rx_desc;
-> +		u32 staterr, len;
-> =20
-> -		e1000_rx_hash(netdev, rx_desc->wb.lower.hi_dword.rss, skb);
-> +		rx_desc =3D E1000_RX_DESC_EXT(*rx_ring, ntc);
-> +		staterr =3D le32_to_cpu(rx_desc->wb.upper.status_error);
-> +		if (!(staterr & E1000_RXD_STAT_DD))
-> +			break;
-> =20
-> -		e1000_receive_skb(adapter, netdev, skb, staterr,
-> -				  rx_desc->wb.upper.vlan);
-> +		/* read descriptor and rx buffer after status DD */
-> +		dma_rmb();
+> +	if (unlikely(e1000_desc_unused(tx_ring) < nr_frags + 1))
+> +		return false;
 > +
-> +		len =3D le16_to_cpu(rx_desc->wb.upper.length);
-> +		if (unlikely(strip_fcs) && (staterr & E1000_RXD_STAT_EOP))
-> +			len =3D e1000_rx_strip_fcs(xdp, len);
+> +	first =3D tx_ring->next_to_use;
+> +	i =3D first;
 > +
-> +		libeth_xdp_process_buff(xdp, &rx_ring->rx_fqes[ntc], len);
+> +	for (u32 f =3D 0; f <=3D nr_frags; f++) {
+> +		dma_addr_t dma;
+> +		u32 len;
 > +
-> +		if (unlikely(++ntc =3D=3D rx_ring->count))
-> +			ntc =3D 0;
-> +		cleaned_count++;
+> +		if (!f) {
+> +			len =3D xdpf->len;
+> +			dma =3D dma_map_single(dev, xdpf->data, len,
+> +					     DMA_TO_DEVICE);
+> +		} else {
+> +			const skb_frag_t *frag =3D &sinfo->frags[f - 1];
 > +
-> +		/* errors are only valid for DD + EOP descriptors */
-> +		if ((staterr & E1000_RXD_STAT_EOP) && likely(xdp->data)) {
-> +			if (unlikely((staterr & E1000_RXDEXT_ERR_FRAME_ERR_MASK) &&
-> +				     !(netdev->features & NETIF_F_RXALL)))
-> +				libeth_xdp_return_buff_slow(xdp);
-> +			else
-> +				libeth_xdp_run_pass(xdp, NULL, &adapter->napi,
-> +						    &rs, rx_desc, NULL,
-> +						    e1000_rx_populate_skb);
+> +			len =3D skb_frag_size(frag);
+> +			dma =3D skb_frag_dma_map(dev, frag);
 > +		}
-> =20
-> -next_desc:
->  		rx_desc->wb.upper.status_error &=3D cpu_to_le32(~0xFF);
-> =20
->  		/* return some buffers to hardware, one at a time is too slow */
->  		if (cleaned_count >=3D E1000_RX_BUFFER_WRITE) {
-> -			adapter->alloc_rx_buf(rx_ring, cleaned_count,
-> -					      GFP_ATOMIC);
-> +			e1000_alloc_rx_buffers(rx_ring, cleaned_count);
->  			cleaned_count =3D 0;
->  		}
-> -
-> -		/* use prefetched values */
-> -		rx_desc =3D next_rxd;
-> -		buffer_info =3D next_buffer;
-> -
-> -		staterr =3D le32_to_cpu(rx_desc->wb.upper.status_error);
->  	}
 
-[Severity: High]
-Can e1000_clean_rx_irq() spin indefinitely in NAPI softirq on a stream of
-errored frames?
+[Severity: Medium]
+Can a linear buffer or fragment exceed adapter->tx_fifo_limit here?
 
-The loop only terminates when rs.packets reaches budget or a descriptor
-lacks E1000_RXD_STAT_DD, and rs.packets is only incremented inside
-libeth_xdp_run_pass().  Frames dropped for E1000_RXDEXT_ERR_FRAME_ERR_MASK
-(or empty descriptors after e1000_rx_strip_fcs()) do not advance
-rs.packets, while e1000_alloc_rx_buffers() refills hardware descriptors
-inside the loop every E1000_RX_BUFFER_WRITE descriptors.  Under a steady
-stream of bad frames from the network or a faulty link, hardware keeps
-writing back DD descriptors and the CPU never leaves NAPI, causing RCU
-stalls and soft lockups.  Accounting dropped descriptors against the
-budget or deferring refill until after the loop would bound each poll.
+e1000_xmit_frame() and e1000_tx_map() split buffers into chunks of at most
+adapter->tx_fifo_limit bytes (6048 bytes on ICH9/ICH10 with jumbo frames,
+1952 bytes at default MTU, and capped at 24 KB across all variants).  A
+redirected jumbo frame on ICH9/ICH10, or a frame grown by a devmap egress
+XDP program via bpf_xdp_adjust_tail() after xdp_ok_fwd_dev(), can exceed
+tx_fifo_limit and overrun the Tx FIFO or hang the Tx unit; if a segment
+ever exceeds 65535 bytes, assigning len to u16 buffer_info->length also
+truncates the unmap length and ORs upper bits into lower.data in
+e1000_xdp_tx_desc().
 
-[ ... ]
+Splitting buffers by adapter->tx_fifo_limit and accounting for the
+resulting descriptor count before placing the frame on the ring would match
+the regular Tx path.
 
-> +static int e1000_rx_fq_create(struct e1000_ring *rx_ring)
->  {
->  	struct e1000_adapter *adapter =3D rx_ring->adapter;
->  	struct net_device *netdev =3D adapter->netdev;
-> +	struct libeth_fq fq =3D {
-> +		.count		=3D rx_ring->count,
-> +		.type		=3D LIBETH_FQE_SHORT,
-> +		.truesize	=3D PAGE_SIZE,
-> +		.nid		=3D NUMA_NO_NODE,
-> +	};
-> +	u32 len;
-> +	int err;
-> =20
-> -		e1000_rx_hash(netdev, rx_desc->wb.lower.hi_dword.rss, skb);
-> +	if (netdev->mtu > ETH_DATA_LEN)
-> +		len =3D E1000_RX_BUFFER_LEN;
-> +	else
-> +		len =3D VLAN_ETH_FRAME_LEN + ETH_FCS_LEN;
-> =20
-> -		/* probably a little skewed due to removing CRC */
-> -		total_rx_bytes +=3D skb->len;
-> -		total_rx_packets++;
-> +	/* the smallest buffer able to hold len bytes, up to a page */
-> +	fq.buf_len =3D ALIGN(len, LIBETH_RX_BUF_STRIDE);
+[Severity: Medium]
+Does e1000_xdp_xmit_frame() need to enforce the 17-byte minimum packet
+length required by e1000e hardware?
 
-[Severity: High]
-Can hardware DMA overflow the Rx buffer when NETIF_F_RXALL is enabled at
-standard MTU?
+As documented in commit 6e97c170db38 ("e1000e: Minimum packet size must be
+17 bytes") and enforced by skb_put_padto(skb, 17) in e1000_xmit_frame(),
+hardware with TCTL.PSP set requires at least 17 bytes before hardware
+padding and FCS insertion.  XDP programs can shrink frames down to ETH_HLEN
+(14 bytes) via bpf_xdp_adjust_tail(), which would violate that limit and
+risk corrupted transmissions or Tx hangs.
 
-e1000_setup_rctl() unconditionally programs 2048-byte Rx descriptors
-(E1000_RCTL_SZ_2048) and sets E1000_RCTL_SBP when NETIF_F_RXALL is active,
-which lets the MAC DMA up to 2048 bytes per descriptor even when
-E1000_RCTL_LPE is clear.  Because e1000_rx_fq_create() only checks
-netdev->mtu > ETH_DATA_LEN, it picks fq.buf_len =3D 1536 and
-libeth_rx_page_pool_params() packs two 2048-byte slots per 4 KB page.
-
-With pp->offset headroom (64 or 66 bytes) and skb_shared_info at the end
-of each slot, a 2048-byte DMA write from an oversized Ethernet frame
-overwrites skb_shared_info and spills up to 66 bytes into the neighboring
-slot or past the end of the 4 KB page.  Selecting E1000_RX_BUFFER_LEN when
-netdev->features & NETIF_F_RXALL is set avoids the overflow.
-
-[ ... ]
-
-> +	err =3D __xdp_rxq_info_reg(&rx_ring->xdp_rxq, netdev, 0,
-> +				 adapter->napi.napi_id, fq.truesize);
-> +	if (err)
-> +		goto err_destroy;
-> =20
-> -		/* return some buffers to hardware, one at a time is too slow */
-> -		if (unlikely(cleaned_count >=3D E1000_RX_BUFFER_WRITE)) {
-> -			adapter->alloc_rx_buf(rx_ring, cleaned_count,
-> -					      GFP_ATOMIC);
-> -			cleaned_count =3D 0;
-> -		}
-> +	xdp_rxq_info_attach_page_pool(&rx_ring->xdp_rxq, fq.pp);
-> =20
-> -		/* use prefetched values */
-> -		rx_desc =3D next_rxd;
-> -		buffer_info =3D next_buffer;
-> +	rx_ring->pp =3D fq.pp;
-> +	rx_ring->rx_fqes =3D fq.fqes;
-> +	rx_ring->truesize =3D fq.truesize;
-
-[Severity: High]
-Can a second e1000e_up() without an intervening e1000e_down() leak the
-existing page_pool and trigger a NULL pointer dereference in
-e1000_clean_rx_ring()?
-
-When an open interface has no link, e1000e_pm_runtime_suspend() calls
-e1000e_down() while IFF_UP remains set.  Calling e1000_set_features() (or
-other ethtool callbacks that do not call pm_runtime_get_sync()) while
-RPM_SUSPENDED invokes e1000e_reinit_locked() -> e1000e_up(), creating
-rx_ring->pp and rx_ring->rx_fqes and filling count - 1 descriptors.
-
-When the device later runtime-resumes, e1000e_pm_runtime_resume() sees
-IFF_UP and calls e1000e_up() again: e1000_rx_fq_create() overwrites
-rx_ring->pp and rx_ring->rx_fqes with a fresh zeroed array (leaking the
-old pool, fqes, and mapped pages, and triggering the WARN in
-__xdp_rxq_info_reg()).  Because next_to_use is still count - 1 and
-next_to_clean is 0, e1000_desc_unused() returns 0, leaving the new rx_fqes
-entries zeroed so the next e1000_clean_rx_ring() passes netmem =3D=3D 0 to
-libeth_rx_recycle_slow() -> netmem_get_pp(0) and crashes.
-
-[ ... ]
-
-> +		xdp_rxq_info_detach_mem_model(&rx_ring->xdp_rxq);
-> +		xdp_rxq_info_unreg(&rx_ring->xdp_rxq);
 > +
-> +		libeth_rx_fq_destroy(&fq);
-> +		rx_ring->rx_fqes =3D NULL;
-> +		rx_ring->pp =3D NULL;
->  	}
-
-[Severity: Medium]
-Can e1000_clean_rx_ring() free rx_ring->rx_fqes while e1000e_dump() is
-reading it from print_hang_task?
-
-e1000_print_hw_hang() runs on system_wq without rtnl_lock() and
-e1000e_down() does not call cancel_work_sync(&adapter->print_hang_task).
-Previously e1000_clean_rx_ring() kept rx_ring->buffer_info allocated, but
-libeth_rx_fq_destroy() now kvfrees rx_ring->rx_fqes on every e1000e_down()
-before clearing the pointer:
-
-CPU0                              CPU1
-e1000_print_hw_hang()             e1000e_down()
-  ...                               ...
-  e1000e_dump()                     e1000_clean_rx_ring()
-    if (rx_ring->rx_fqes)             libeth_rx_fq_destroy(&fq)
-                                        kvfree(fq->fqes)
-      rx_ring->rx_fqes[i].netmem  <-- use-after-free
-                                      rx_ring->rx_fqes =3D NULL
-
-With NETIF_MSG_HW and NETIF_MSG_RX_STATUS enabled, a Tx hang racing with
-reset_task or interface reconfiguration can read freed memory in
-e1000e_dump().  Cancelling print_hang_task in e1000e_down() before
-e1000_clean_rx_ring() would prevent the race.
-
-[ ... ]
-
-> @@ -2264,13 +1982,13 @@ static int e1000e_poll(struct napi_struct *napi, =
-int budget)
->  						     napi);
->  	struct e1000_hw *hw =3D &adapter->hw;
->  	struct net_device *poll_dev =3D adapter->netdev;
-> -	int tx_cleaned, work_done =3D 0;
-> +	int tx_cleaned, work_done;
-> =20
->  	adapter =3D netdev_priv(poll_dev);
-> =20
->  	tx_cleaned =3D e1000_clean_tx_irq(adapter->tx_ring);
-> =20
-> -	adapter->clean_rx(adapter->rx_ring, &work_done, budget);
-> +	work_done =3D e1000_clean_rx_irq(adapter->rx_ring, budget);
-> =20
->  	if (!tx_cleaned || work_done =3D=3D budget)
->  		return budget;
+> +		if (dma_mapping_error(dev, dma))
+> +			goto unmap;
+> +
+> +		buffer_info =3D &tx_ring->buffer_info[i];
+> +		buffer_info->type =3D E1000_TX_BUF_XDP_XMIT;
+> +		buffer_info->xdpf =3D f ? NULL : xdpf;
 
 [Severity: High]
-Can e1000e_poll() enter page_pool allocation with IRQs disabled when
-netpoll calls it with budget =3D=3D 0?
+Does storing xdpf on the first buffer free fragment pages before they are
+DMA-unmapped?
 
-netpoll_send_skb() disables local IRQs and calls napi->poll(napi, 0) to
-clean Tx only.  e1000e_poll() still calls e1000_clean_rx_irq(rx_ring, 0),
-which skips the descriptor loop but still calls e1000_alloc_rx_buffers()
-when e1000_desc_unused(rx_ring) is non-zero.
+e1000_clean_tx_irq() walks descriptors forward from first to last, calling
+e1000_put_txbuf() on each slot.  On the first descriptor, e1000_put_txbuf()
+calls xdp_return_frame(buffer_info->xdpf), which immediately returns all
+fragment pages in sinfo->frags[] to their page_pool or allocator while
+subsequent descriptors still hold active DMA_TO_DEVICE mappings and have
+not yet called dma_unmap_page().
 
-Because libeth_rx_fq_create() enables PP_FLAG_DMA_MAP, slow-path
-allocation in libeth_rx_alloc() reaches page_pool_register_dma_index(),
-which uses BH-only locking (xa_alloc_bh() / xa_alloc()) on
-pool->dma_mapped.xa_lock.  From process context with IRQs disabled this
-triggers WARN_ON_ONCE(in_irq() || irqs_disabled()) in
-__local_bh_enable_ip(), and from hardirq netconsole it can self-deadlock:
-
-__page_pool_unmap_netmem_dma()
-  xa_cmpxchg_bh(&pool->dma_mapped, ...)
-  <hardirq>
-    netpoll_send_skb()
-      ...
-        e1000e_poll(napi, 0)
-          e1000_clean_rx_irq(rx_ring, 0)
-            e1000_alloc_rx_buffers()
-              ...
-                page_pool_register_dma_index()
-                  xa_alloc_bh(&pool->dma_mapped, ...)  <-- deadlock
-
-Skipping e1000_clean_rx_irq() when budget =3D=3D 0 avoids touching page_pool
-under netpoll.
+Storing xdpf on buffer_info[last] (like skb in e1000_tx_map()) fixes
+e1000_clean_tx_irq(); e1000_clean_tx_ring() also iterates from index 0 to
+count - 1, so it would still need to unmap before freeing for wrapped
+multi-frag frames.
 
 [ ... ]
 
-> @@ -3783,7 +3485,8 @@ static void e1000e_trigger_lsc(struct e1000_adapter=
- *adapter)
->  void e1000e_up(struct e1000_adapter *adapter)
->  {
->  	/* hardware has been reset, we need to reload some things */
-> -	e1000_configure(adapter);
-> +	if (e1000_configure(adapter))
-> +		e_err("Unable to allocate the Rx buffers\n");
-> =20
->  	clear_bit(__E1000_DOWN, &adapter->state);
+> +		e1000_xdp_tx_desc(tx_ring, i, dma, len, f =3D=3D nr_frags);
 
 [Severity: Medium]
-If e1000_configure() fails in e1000e_up(), does the interface stay up
-with Rx permanently broken?
+Does e1000_xdp_tx_buff() (added earlier in this series by commit
+"e1000e: add XDP support") have the same missing 17-byte minimum length
+check before calling e1000_xdp_tx_desc()?
 
-e1000_configure() now allocates the page_pool, rx_fqes, and xdp_rxq
-after enabling hardware Rx.  When e1000_rx_fq_create() fails (for
-example on -ENOMEM during e1000_change_mtu() or e1000_set_ringparam()),
-e1000e_up() logs the error but still clears __E1000_DOWN, enables NAPI
-and IRQs, and callers return 0 to userspace.  Because rx_ring->rx_fqes
-remains NULL, e1000_alloc_rx_buffers() returns early on every poll and
-nothing ever retries e1000_rx_fq_create(), leaving Rx wedged until an
-administrative down/up cycle.
+An attached XDP program can shrink a received packet to 14-16 bytes with
+bpf_xdp_adjust_tail() and return XDP_TX, submitting a sub-17-byte frame to
+hardware with TCTL.PSP enabled.
+
+[ ... ]
+
+> +	/* the frame is completed when its last descriptor is done */
+> +	tx_ring->buffer_info[first].next_to_watch =3D last;
+> +	tx_ring->buffer_info[last].segs =3D 1;
+> +	tx_ring->buffer_info[last].bytecount =3D xdp_get_frame_len(xdpf);
+> +
+> +	tx_ring->next_to_use =3D i;
+
+[Severity: Medium]
+Is a write barrier missing before publishing tx_ring->next_to_use?
+
+Unlike e1000_tx_queue(), which runs wmb() before updating next_to_use,
+e1000_xdp_xmit_frame() updates next_to_use directly while
+e1000_clean_tx_irq() can run locklessly on another CPU.  On weakly-ordered
+architectures, e1000_clean_tx_irq() can observe the new next_to_use before
+buffer_info[first].next_to_watch and buffer_info[last] metadata are
+visible, reading a stale next_to_watch from a previous ring wraparound and
+misaccounting Tx packets/bytes or BQL state.
+
+[ ... ]
+
+> +	/* e1000e_down() takes the lock after setting the flag, so the Tx ring
+> +	 * can't be cleaned while the frames are being placed on it
+> +	 */
+> +	if (unlikely(test_bit(__E1000_DOWN, &adapter->state))) {
+> +		__netif_tx_unlock(nq);
+> +		return -ENETDOWN;
+> +	}
+
+[Severity: High]
+Should this also check netif_carrier_ok(netdev)?
+
+e1000_configure_tx() leaves E1000_TCTL_EN disabled until
+e1000_watchdog_task() brings the link up, and both e1000e_open() and
+e1000e_up() clear __E1000_DOWN while carrier is still off.  If redirected
+XDP traffic queues frames before link comes up (or after link drops),
+e1000_watchdog_task() sees !netif_carrier_ok(netdev) with descriptors on
+tx_ring, sets FLAG_RESTART_NOW, and schedules adapter->reset_task in a
+continuous reset loop, repeatedly holding rtnl_lock() and preventing link
+recovery.
+
+[Severity: Medium]
+Can weakly-ordered CPUs reorder loads of tx_ring fields ahead of
+test_bit(__E1000_DOWN, &adapter->state) when e1000_set_ringparam() resizes
+the ring?
+
+CPU0                                  CPU1
+e1000_set_ringparam()
+  e1000e_down()
+  e1000e_free_tx_resources()
+  memcpy(adapter->tx_ring, ...)
+  e1000e_up()
+    clear_bit(__E1000_DOWN, ...)
+                                      e1000_xdp_xmit()
+                                        __netif_tx_lock(nq, ...)
+                                        test_bit(__E1000_DOWN, ...)
+                                        e1000_xdp_xmit_frame()
+                                          read tx_ring->buffer_info
+                                            <-- stale NULL or freed pointer
+
+e1000_set_ringparam() replaces adapter->tx_ring while IFF_UP remains set
+and without taking nq->_xmit_lock, and e1000e_up() / e1000e_open() clear
+__E1000_DOWN with an unordered clear_bit().  Because a control dependency
+does not order loads, a weakly-ordered CPU can speculatively load a stale
+buffer_info, desc, or count before seeing __E1000_DOWN cleared.  Pairing
+clear_bit_unlock() in e1000e_up()/e1000e_open() with test_bit_acquire()
+here (or clearing __E1000_DOWN under nq->_xmit_lock) would close the race.
+
+> +
+> +	txq_trans_cond_update(nq);
+> +
+> +	while (nxmit < n && e1000_xdp_xmit_frame(tx_ring, frames[nxmit]))
+> +		nxmit++;
+
+[Severity: Medium]
+Does calling txq_trans_cond_update(nq) unconditionally mask Tx hangs?
+
+When a hardware Tx hang occurs, e1000_print_hw_hang() only stops the queue
+and relies on dev_watchdog() timing out nq->trans_start to trigger
+e1000_tx_timeout() -> reset_task.  If the Tx ring is hung and full,
+e1000_xdp_xmit_frame() returns false (nxmit =3D=3D 0), yet every incoming
+redirect still refreshes trans_start and prevents recovery.  Updating
+trans_start only when nxmit > 0 avoids suppressing dev_watchdog().
+
+[Severity: Medium]
+In this batching loop, can advancing tx_ring->next_to_use without paired
+acquire/release ordering cause e1000_clean_tx_irq() to clean across an
+intervening SKB and leak BQL inflight bytes?
+
+CPU0                                  CPU1
+e1000_xdp_xmit()
+  e1000_xdp_xmit_frame() [slot 10]
+    buffer_info[10].next_to_watch =3D 10
+    tx_ring->next_to_use =3D 11
+                                      e1000_clean_tx_irq()
+                                        if (i =3D=3D tx_ring->next_to_use)
+                                        eop =3D buffer_info[10].next_to_wat=
+ch
+                                          <-- sees stale eop =3D 12
+  [slot 11 SKB, slot 12 queued, TDT]
+                                        while (eop_desc->upper & DD)
+                                          cleans slots 10..12 as one frame
+                                          <-- SKB freed without BQL update
+
+e1000_put_txbuf() does not clear buffer_info->next_to_watch, and
+e1000_clean_tx_irq() checks tx_ring->next_to_use and loads
+buffer_info[i].next_to_watch without a paired smp_load_acquire() /
+smp_rmb().  If a stale next_to_watch spans across a subsequent SKB from
+e1000_xmit_frame(), e1000_clean_tx_irq() frees the SKB without accounting
+its bytes in netdev_completed_queue(), permanently leaking BQL inflight
+bytes.  Pairing smp_store_release() on tx_ring->next_to_use with
+smp_load_acquire() in e1000_clean_tx_irq() (or clearing next_to_watch on
+reclaim) would prevent cross-frame cleaning.
+
+> +
+> +	if (flags & XDP_XMIT_FLUSH)
+> +		e1000_xdp_ring_update_tail(tx_ring);
+> +
+> +	__netif_tx_unlock(nq);
+
+[Severity: High]
+Can skipping e1000_xdp_ring_update_tail() when XDP_XMIT_FLUSH is not set
+trigger BUG_ON(tdt !=3D tx_ring->next_to_use) in e1000_flush_tx_ring()?
+
+CPU0                                  CPU1
+bq_enqueue() [count =3D=3D 16]
+  e1000_xdp_xmit(..., flags=3D0)
+    next_to_use advances
+    [TDT(0) not updated]
+    __netif_tx_unlock(nq)
+                                      e1000e_down()
+                                        set_bit(__E1000_DOWN, ...)
+                                        netif_tx_disable(netdev)
+                                        ...
+                                        e1000_flush_tx_ring()
+                                          tdt =3D er32(TDT(0))
+                                          BUG_ON(tdt !=3D next_to_use)
+                                            <-- kernel panic
+
+bq_enqueue() calls .ndo_xdp_xmit with flags =3D=3D 0 at DEV_MAP_BULK_SIZE a=
+nd
+defers XDP_XMIT_FLUSH until __dev_flush() at the end of the ingress NAPI
+poll (and a devmap egress program can drop the trailing batch so the flush
+never arrives).  Once e1000e_down() sets __E1000_DOWN, any later
+XDP_XMIT_FLUSH returns -ENETDOWN without updating TDT(0), so PCH SPT and
+newer (I219+) devices panic in e1000_flush_tx_ring() during down, reset, or
+suspend.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204204400.8746=
-8-1-technoboy85@gmail.com?part=3D4
+8-1-technoboy85@gmail.com?part=3D6
