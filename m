@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739350;
-	b=BUixhIOF9rUhxtdOqd8ihcPn14WviBh0iyldFpzMLn2AFtQgxGtAfgWdP7EA5y/kMeFS
-	 wHbVvlH0nDNZldpHxs8C5/bcdyEQPEMW+vUftgoTsINR4czNtCQDECGhgWofuDQaIpf/N
-	 DwU3zvvepjN70WPkZv+bgohby0Mld4tJ7YkDmp+5JskNvtOdLs7tiKQ4I4TrdQnsOJ+DE
-	 I0qyExqy1QLNoUfsQVvhgwhaQWabogQdphYQFs9mnX57Cf6ADZchWatvumVr/cvazrv0k
-	 u+UNnE52Vlp4TtFEsj+VM8BGNcMdBO7ASyo6UsqqkLO7Ei7/ziQT7DE+jk41uCFHXrw==
+	t=1796739416;
+	b=gSUYLIEm3uH12YO2EYOF2Kp8FbQ4vM3Pc5hFCA5z1i9iOhHYx/eN0wiccmSS364MCsxl
+	 PrF0Et4xO/K+pMkiCuWga31GP6Z8JRixCCpf0N/jKG7VlGm8aT4FzfET/FmW+BOCqb+jg
+	 9fi0BfN7EXp9llO1dR40z2fVY9YDDANl8ypYr7+HYaq41uwA8OW1bP2I0/S395ln411/m
+	 PAjw150vIGMy1dTUz2jpTy++JQ9RCZcDGlwU5nGbF2694RtPQubTmW+ktuWMRTSwtC9n9
+	 eEoezOtflOgnS4IucUH4IkzWAdoAkvyp25TAczwm6aWY/P+WWuZFJXv5mzrYE2K0OpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739416;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EZroK6zct/XwO9TCBfWFi3xFug07EW4lMdETefixOpY=;
-	b=VjBZI7Y9xqGlNaUDuxccZjsZSOBGgXbzQi60N6K6dlYsaia3i2jjpmHkNrjseVpj5PvX
-	 Foc9HafcOgOCCYChLhY3ZF2ix+KQWz8ONHKCjnMjGgCA9/uXkKg0G/gIgqkokjKiX1zHW
-	 SJK0n/QnB/2CLVQ4iep2Egdtr3jw0fQXE0PVL2FZiIE/3Ipw2PQRm+MMVH6ZVruV1w5lg
-	 vbqtJwqAW827VkJ1gRSGskgz+7uE2dhaqCm6ebY7++WUIiriJGY19AtWBZPqmsLrae5vN
-	 Jj+3fPVcXEHKFzO/Fsylj70yRkn89IgX1bHoRn+MmVgs3FANqjQyyNHKkpXrwtR+8kA==
+	bh=/IBwb2hrGs/JSKmrf6i9apaDcyLFgEXK+4jTGEhWheE=;
+	b=sspN8hunplIraRPE3Hc4Pg6mRdmJN4KRLxyUyUIJGQVBBpcLFF0AfSHGuxKhHgpNuvVh
+	 GGhWN+4xIOlFxqNvGB0bUIAXgWJFZObY4DuWdmDgLFzgUBCNPH1yQKQaV75A7D8otS4Zy
+	 2AOxxe/yWFvLcbCwQILooZYrVzaHSktQsLMe22/wHhcVQLMDPwILyFCOBD2uSTmFjB6+c
+	 nPIDVbpy7+ZBO6o12tTzNMB9IixNE1A+KlWAIdZB6mY3HTbFnvcnymGyBGCGHSjAkDptl
+	 S4BLjn9hSDtGvi0h6Iv3qmhu0F9jMEmRWXACsBDb7bjsUUG9sTQMj9zAeVzY0/0EIdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYgIpadM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T92owvdJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18140606A68F
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 14:15:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E84E4606A687
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 14:16:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYgIpadM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D74061F0092B;
-	Tue,  8 Dec 2026 14:15:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T92owvdJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B8571F0092B;
+	Tue,  8 Dec 2026 14:16:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796739350;
-	bh=EZroK6zct/XwO9TCBfWFi3xFug07EW4lMdETefixOpY=;
+	s=k20260515; t=1796739415;
+	bh=/IBwb2hrGs/JSKmrf6i9apaDcyLFgEXK+4jTGEhWheE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JYgIpadMlOJtOHBgjAhQjrId25wfKgDx0wDNlLJKW6CwDPwXQNf7AEKMuUQej7BTr
-	 bHmZwX1MnL+ZiR/aN7PA+3Jot3eyt07MWQ3DarZwFL0oIn/TQOXl1ah9PayUBqwDdU
-	 6VV1Ao9S8PXvEl0PwoN0YcHi05xJpbX0Rdx0jxvW4TjC1QbOX3OdxU9YXzTQNNTrPC
-	 sYVAfa+jMhoqZi0A2/rAI1b4MKlEsI/909TFu3k6gJ1wNTTF+0yLV8haugDSPCmcnf
-	 YVGA6eQaFqv7LThSlgCMVLn3QpoBLuGZ9doDNmlT4usHt7TbICJS0PfobokExBIrxe
-	 0IsqqT2sN4uNw==
-Message-ID: <sashiko-outbox-256718@kernel.org>
+	b=T92owvdJEGjrMlDIkfWylwrXTX4A+TnENHa+k1ICaoLnCXYkbdaHFhvAkP6NyueZM
+	 bJUpm5nH98UM4yXxqOjfrSIkxZNv53Vw/UfdOoAEUG6YqCgV8GLFGdqwQsbzP//ejA
+	 qVyHFkWseuFU0Z0GysCfGo9S3tk2s3nuUlCFCKkPJCV0jIJxrYdpfphYbwrbXrshdC
+	 J/+tT8TdaI3gHp2xpqT7DJ6uF3C2VShTrUE5s4fJRyTY9MXPhza85kjH0aaIv0/hX5
+	 d2JJsXhGYYyTDNtgBk4VregK/Y5UhbRkcKFUVmSe/o9kbZk4gXDoqaHjN37Uj/2Q0J
+	 eG413mCzVokSw==
+Message-ID: <sashiko-outbox-256719@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 3/6] libbpf: Call bpf_object_prepare_token()
- when setting attach target
+Subject: Re: [PATCH bpf-next v6 6/6] selftests/bpf: Add test for attaching
+ fentry to a module with bpf_token
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@toke.dk>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261208-bpf-relax-get-next-id-v6-3-e021465980af@toke.dk>
+In-Reply-To: <20261208-bpf-relax-get-next-id-v6-6-e021465980af@toke.dk>
 References: <20261208-bpf-relax-get-next-id-v6-0-e021465980af@toke.dk>
- <20261208-bpf-relax-get-next-id-v6-3-e021465980af@toke.dk>
+ <20261208-bpf-relax-get-next-id-v6-6-e021465980af@toke.dk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,87 +61,59 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 14:15:49 +0000
+Date: Tue, 08 Dec 2026 14:16:55 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] libbpf: missing libbpf_err() wrapper in
-  bpf_program__set_attach_target()
-- [Low] libbpf: prepare token before arg check in
-  bpf_program__set_attach_target()
-- [Low] libbpf: bpf_object_prepare_token() does not cache negative token
-  probe
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests/bpf: missing env.has_testmod skip check in
+  serial_test_token()
 --
 
-commit 3f3dbae0999dc448b8664c2c8712bdcab55e35a7
+commit 1752fc092c49e2a303ebe13a72b45c8953d4c993
 Author: Toke H=C3=B8iland-J=C3=B8rgensen <toke@toke.dk>
 
-libbpf: Call bpf_object_prepare_token() when setting attach target
+selftests/bpf: Add test for attaching fentry to a module with bpf_token
 
-This commit makes bpf_object_prepare_token() skip re-creating a token when
-obj->token_fd is already set, invokes it from
-bpf_program__set_attach_target(), and clears any acquired token fd in
-bpf_object__gen_loader().
+This commit adds the obj_priv_fentry_module subtest to serial_test_token()
+and a companion BPF program that attaches fentry to
+bpf_testmod_test_read() using a BPF token.
 
-> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-> index 4fc5cbdd5a5b3..7f300bf10661c 100644
-> --- a/tools/lib/bpf/libbpf.c
-> +++ b/tools/lib/bpf/libbpf.c
-> @@ -5335,7 +5335,7 @@ static int bpf_object_prepare_token(struct bpf_obje=
-ct *obj)
->  	bool mandatory;
->  	enum libbpf_print_level level;
-> =20
-> -	if (obj->gen_loader)
-> +	if (obj->token_fd || obj->gen_loader)
->  		return 0;
-> =20
->  	/* token is explicitly prevented */
-
-[Severity: Low]
-Does this still repeat the token probe when no BPF token is available?
-
-When obj->token_path is NULL and /sys/fs/bpf has no token delegation,
-bpf_object_prepare_token() returns 0 with obj->token_fd still 0.  Each
-bpf_program__set_attach_target() call and the later bpf_object_prepare()
-then re-run open(), bpf_token_create(), close(), and the debug log.
-
-Tracking a boolean on struct bpf_object (similar to btf_modules_loaded)
-would cache the negative probe.
+> diff --git a/tools/testing/selftests/bpf/prog_tests/token.c b/tools/testi=
+ng/selftests/bpf/prog_tests/token.c
+> index 6499db1704bb0..b16b9b4d3d456 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/token.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/token.c
 
 [ ... ]
 
-> @@ -16092,6 +16097,10 @@ int bpf_program__set_attach_target(struct bpf_pr=
-ogram *prog,
->  		return 0;
+> @@ -1195,6 +1224,14 @@ void serial_test_token(void)
+>  		};
+>  		subtest_userns(&opts, userns_obj_priv_freplace_prog_fail);
 >  	}
-> =20
-> +	err =3D bpf_object_prepare_token(prog->obj);
-> +	if (err)
-> +		return err;
-> +
->  	if (attach_prog_fd) {
->  		btf_id =3D libbpf_find_prog_btf_id(attach_func_name,
->  						 attach_prog_fd, prog->obj->token_fd);
+> +	if (test__start_subtest("obj_priv_fentry_module")) {
+> +		struct bpffs_opts opts =3D {
+> +			.cmds =3D bit(BPF_BTF_LOAD) | bit(BPF_PROG_LOAD) | bit(BPF_BTF_GET_FD=
+_BY_ID) | bit(BPF_BTF_GET_NEXT_ID),
+> +			.progs =3D bit(BPF_PROG_TYPE_TRACING),
+> +			.attachs =3D ~0ULL,
+> +		};
+> +		subtest_userns(&opts, userns_obj_priv_fentry_module);
+> +	}
 
 [Severity: Medium]
-Should this return libbpf_err(err) instead of raw err?
+Should this subtest check env.has_testmod and call test__skip() before
+calling subtest_userns()?
 
-bpf_program__set_attach_target() is a public LIBBPF_API entry point, and
-bpf_object_prepare_token() calls __pr() and close() on its failure paths
-(such as failing to open a mandatory bpf_token_path), which can clobber
-errno for callers that inspect it.
+priv_module.c attaches fentry to bpf_testmod_test_read, which requires
+bpf_testmod.ko.  When load_bpf_testmod() fails (for example, with
+CONFIG_MODULES=3Dn), env.has_testmod is false and priv_module__load() fails
+instead of skipping, breaking the token selftest suite.
 
-[Severity: Low]
-Can bpf_object_prepare_token() be moved after the !attach_func_name check
-for attach_prog_fd =3D=3D 0?
-
-With attach_prog_fd =3D=3D 0 and attach_func_name =3D=3D NULL, this now ope=
-ns the
-token and allocates obj->feat_cache before the else branch rejects the
-call with -EINVAL, or returns a token error instead of -EINVAL if a
-mandatory token path fails.
+Because subtest_userns() forks a child process and test__skip() updates
+env.subtest_state in the caller's address space, the env.has_testmod
+check, skip message, and test__skip() call need to happen in
+serial_test_token() before subtest_userns().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-bpf-relax-=
-get-next-id-v6-0-e021465980af@toke.dk?part=3D3
+get-next-id-v6-0-e021465980af@toke.dk?part=3D6
