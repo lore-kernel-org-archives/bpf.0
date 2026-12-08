@@ -1,103 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796696619;
-	b=j77xmHvF4YqS73hs6rn41hFHO7oAo/Z45FvUeEeEkI4elTCzhvsfnsxV5YOBPHfZyA7N
-	 x3EUVtig5yo64I/RbvbKMITRV3aQOmd8jTeYkerV3yiOtQlag0A/t+KMo8J7MWFrHk9nS
-	 IyONm3UMCiOnKeZgmnhyPVPVXAotXrT9Ob+V5iBCg1FHC3lRDCmfzvRap8Do9Uu5RqqIW
-	 /55r3fqspG/W0YsIdsiqO+OBJmnz6FDpLglWZRR1E6vUhPh6rvHHC+ocZyG2NdNu9604f
-	 orq+kCAvulgBbPiqhg8eUrC7mLDAsIO731G3EebOnMGu/ngTy4Rd/eslrbeGqeyfM/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696619;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796697579;
+	b=jb7zuCcQMfTY85GWnomLff35Vf9nPU4tc0Z/eG1Zm9xrdRvnVw4WINE7iMK1Myad1CZA
+	 RuLriamLVyhgSCsGW7NEJ/LoqnoYv1xMeIMSGWqKCyvIxEx3GDlY6N0S27gZNIOxWcdKJ
+	 NI8POzSXmDCrsxiipRv2Cs0/gLbXH2e1fI3eqGhoADRpqib7oVLn6Y5icTIEO+MovJXp7
+	 xZFYYKPX1jiokXVTQn9P03gYAZu+pgEFd8VD8vqD6+vLHDvDKY6dtuKcdlSSicLei5QSH
+	 kdfVOz2ZvH+4tSaXDbyA+icucHOF8ROdyYa68Sa8ylZbe4HE5TTURS/gbOu3wYYFm3A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697579;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:Received:In-Reply-To:References:From:
-	 Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=rq8JP1qDES7j1BN0Xazv+ggQsaylktX1FR9oNujX4DY=;
-	b=0ozRZ4aaVCvjuQhPnQrWD79qU8GCuxlVbZRDc/v77spPq5gCnYFAI0Glzd8qiOn4sWNj
-	 Ji50aO/Iss+gjrh2exYoWB2zqv41XWVbyk0HzFAoxnwOA41a2etKLjG+y8CryCrP/ziL4
-	 X3ZDv8M5QEbuDmElO5V38sBlagDWssH8ZBDTsXv9MAhygWIIQSg/dWGl0ZwNZup6NFG2M
-	 MTAb6LqH7ENAnWnhU/sisNfArvQhZuxsbdZM8xRfmi8tsQ0IhLg4DR0jw6fw9JaQw0v0a
-	 VyPRFv/KwFi81BzIX+G46axiKeK4jri7CXtGhPlqIbzQmDWd31jW8vitaGOqkWCyTHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
+	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=InF6ZB4gHpgdI5RaL2MJuxhEtOEa0Nls1SYEr2VJNi4=;
+	b=ayBHK1MG7RzCyWGskTRJK+/kmAWtZVRPxMXElvHZqW6ru/WgB02Gw9JurG87kfuctR7S
+	 3VKSCa7TrRWTGr0LnPNlQCQyLFUX+CD3YxmcgJ6/whGIHQDU0P/1j2VE63AGMCdNQ6LXa
+	 wXN8acw/C0LiLxIIVMw01cFNL4Hzqq0cgVVfT/A2IQvNl9Y0Pi3hgRM7zwzP22xoJATsr
+	 /QxUDXCqlBl5JCAXrIcdybZdP6Ytn9jG4XxWLmuDY/sso+5n29Szc5keQQ8dqUF+++I9d
+	 7Ds3L79a8b+GY7Yh5tAhom7hJVNKqipvR8jvreYb+826ehNPLEYy6p1O/dXXH6vu5ig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLPqjT+L;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EgQRU1dy;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91897606A330
-	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 02:23:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91897606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B839D606A33A
+	for <bpf@vger.kernel.org>; Tue,  8 Dec 2026 02:39:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B839D606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLPqjT+L
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-5361e313e63so44422501cf.3
-        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 18:23:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796696618; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dct1QQfLRW6/MsaHwrsmW0vkHKR7+Az3JwillQf7IebW59LbE6tAC60Kpu0Iy+Nslk
-         dWIXWyJ5el1P18Gw0LQ4DxwuPfE+JeCE9kDm8In6HtW+mG863G8Ylf6B27mjIrtg38Sh
-         RHiioH9ANIuktFGWeY+dYQ1xEEh5MAciUBd6l23Pzem7e36CvWSQ55YWoFQwCDiuxBWB
-         j6+r5iBus0L41Hei9joKksf+4AULCM+dtlnBYu29+bvXsZjzgLWgdCyspCh/8EufLBPN
-         XGtDKO6j17z/Fo+rQT9gp7XTBe3AE3l3KnaZs12P6X75mYtwXPEpLAO1Kim/xXC6TctQ
-         1aew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=rq8JP1qDES7j1BN0Xazv+ggQsaylktX1FR9oNujX4DY=;
-        fh=2EoRG7THb6xOTWGKvNxXce8pWE/+ur770EvDrEjOZgU=;
-        b=RipLhIBPwpsNXF65ktuUfi0yp5ijAflJ44oFjY/WbF12eRzJfdu5fB+KvEK5gsGuxl
-         Awbj2xF4tU/Di/AsSq36CPohAhXwBlrxrMaxan6ig7O3X4AViQghRGsbf9oozZHTAZPX
-         3ZbhMH7MvYsmYZk40NXsl2FduoI5B1/uvafWo0pihAboLWQHe6UnWQjuvcI49jiweCIg
-         c2aYArwwJKnN4WZJSkHMk63KWz9jaGUHxAF11SRz61kT8El0IbZqALbLv2+qFoffz4ue
-         XaCsAgh54KLy+7J1iBnPUBl7rdu4uxPVA9w82EbNe0JzWHCiAv9VgFibOXseKvWPdFuz
-         cIeg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EgQRU1dy
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f01f296937so29572325ad.3
+        for <bpf@vger.kernel.org>; Mon, 07 Dec 2026 18:39:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796696618; x=1797301418; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=rq8JP1qDES7j1BN0Xazv+ggQsaylktX1FR9oNujX4DY=;
-        b=LLPqjT+LhSnpkhq5LqUKlBCiWXOtIqvw+v1RZbpvGwQrwhGr9OJfEKw2/KqB9onEEI
-         tJ53Wfyu0nWUutGFD/LF43SpmT75MrWH5beOwg3zsh7Wq8czudwgX44QbtHxRhdBRfk+
-         tk9wD+8D6Fr2C/HhAun290QpUMDS5qtP1vCzbq2nZyWF0WIqG1gbbr/UlccBTT2JHJg8
-         SCchjYXsaqUHKlCofnVpB7qoLjEoirNtfDosYQyaARNZoG80WS1V5yAV7ztxW9Gwk6lZ
-         B5Xelh0usWJMkYBcVaaF06MJplKzcf1D/7eAThhz1Z4C9YGoiCYBwOh4UkLHle1ZazxM
-         cxtQ==
+        d=gmail.com; s=20260707; t=1796697578; x=1797302378; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=InF6ZB4gHpgdI5RaL2MJuxhEtOEa0Nls1SYEr2VJNi4=;
+        b=EgQRU1dyXmgD0z4398LTRoO0i0HJT14gsrNqfZGDZTpuRZ41bCGbGnJbByNb+KfkvB
+         F8zOKllQvsUNxRRYz86ye8R3ePHbY7GoaoL+Dgo/QnRQgnc8oCrM7S0utG24p3dvFnAz
+         zb3Vi4nSRhYtU1ic0r9chgPRCYSLC+iK9n/FOsuUonfqwT6rVjB2/26ndMX3V9DyxJwA
+         XSjdBR37pW3mTNt0YDmA7evElGV2SuVDHMSNeufKsuoKjU/+7KBz/3Ndve1w+vPw1g6e
+         bU8q1R9VlvcX7h3nNZK2AcQxncu88M25ep8/UiN8ZSlMGjyKyoQxAu1TnEkZ498Oj7KW
+         TOiA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796696618; x=1797301418;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=rq8JP1qDES7j1BN0Xazv+ggQsaylktX1FR9oNujX4DY=;
-        b=UM/XJz7a3Wedmjm9TFmksgahBDHawPFzMH6Ss3Um1lkZuYedEVK89IJM9u8LPA6Frw
-         Fi9hk11DhTXkHFmzNxN3cDx+LkCzESkL+IQRIKDU3uxkPx8+AF8Ayul1Wo9DjEtat/VC
-         JWjVMzonHHb++IRdWntNZg1WStJxPHzOI4OoappvwtI1Y0tHo+U+WFsWNwtEWcD5LozR
-         05fSZ95LVCt5ioSutQ/QfQ1TOwmQmkbEcaZMo/YWqqMy/SMZeSiVtU/V2VKgyXVW4pVj
-         vssuqLufyOZ29f3ibQGWVy2FoZVGs/9f3BVZTNxGff6HruZf3TyliLxdIsRg3DeiNSqe
-         Om5g==
-X-Forwarded-Encrypted: i=1; AL+hErHo0U2fUBl4hlua2SYv+LLJqZ5RAX1wHO9NmWrjyqctKgAkzrboI+myqvwf0TJfKIx4OP8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9HFXNKqBRRMQmfw6PG+UqZ4UTgpUuOhYzoHS/je4cDzloE8aoq
-	9UyZ+h4tiG1OiURJrBpbs2UXheiUy0dxU+o1WzZgh8F96L7pAc/NT+CIPRJiJEPZg9MTus0EY7R
-	Ilca0Jcw6rAy0CdaDPLS2OBH5YkVY/+k=
-X-Gm-Gg: AZFdTZcbngnv8CnXNsW0IGEUSM4x39fp3atMBIX28J4izevdJeZ6tQs6NvzKY4S9rCU
-	IsdlZwW5dJdsb1Hff26iU+ogN/Fnr5p/jHGbp/w47bG9YpMLNe5+G5ni6YG90dhuWQuJzOdCDJ0
-	NXVdugfytuP9kDc1YNgexjj2TFNK0dZoqbFpxdaTyk9F12NtNsvK3rT2smjVihSbO+yrMh0h9VK
-	2giJkhFuY5zxkabTcuzxfFn60kq352yLOFSPxucivRt1j6YOaqzqpnYj+S9bsP3cCUZjWCHCeRf
-	7DXdV5HTYOpFTA3Q+3jclcqlJ73Rsj0M02/q2DYfN+O/R2bvqfBzh6UiCsDNjx/b9q+vl9jGl2n
-	YlooBDeOleUaQZwYMAGjnpB3ZLbpUrPNOHh7X3YWU540gfDGtJ5VShm/0En4=
-X-Received: by 2002:ac8:6110:0:b0:535:20cf:96a5 with SMTP id
- d75a77b69052e-55e385a4137mr188586551cf.7.1796696618587; Mon, 07 Dec 2026
- 18:23:38 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 7 Dec 2026 18:23:38 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 7 Dec 2026 18:22:45 -0800
+        d=1e100.net; s=20260707; t=1796697578; x=1797302378;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=InF6ZB4gHpgdI5RaL2MJuxhEtOEa0Nls1SYEr2VJNi4=;
+        b=uixC8NJiu7hGK7V1IXBcnU+JVpYCniV3bl4ejoeF8Uwk9/F2KJeDBIBc9pbs8jZbq9
+         zpEkS+LvnW2AztS/RZRElLoQ+WrT/qMuDin5UvJMzOI0ZR+Be1T9qPd7EJXQwRnUxIlI
+         LwXx3ZnDGLXhFYA9vxOlTYE9tyO0lCcxGuT1POrJqMEaf5ZiG908olgA98f0jpAaS/3w
+         vAJ8v85eWQAdHY2Djzoxn0lVYYi44R7vrgah/kVvQkKaJDrGi47KQxlOjpwBBFjxzOw4
+         ICeDYgIaBw6VEQ7osnFpCT3F9+d2TlRIqm9B68/i9Y1PxbFmnN+StMeoKynye6MSEev2
+         P0nQ==
+X-Gm-Message-State: AB4q+uEhtfCjHBTS89v9bgg54md3LALauxk3SYzjyIEvkSMKmgd7khDL
+	un7f+ydhiehcsty9rh+B2QyL93kh8CFB9R2eoRcUW8knxOJ0S5jqlK7a
+X-Gm-Gg: AZFdTZe5nxfSazK2cROJgP661VIv8TfqitqN4d3BkpZHVAqGpzmr87DhUmW4gOuLcLl
+	Rz+Sa8QUeYSlOzIErqE5+v2ps8185tw76Ed2UrkyH6mYdqQJ7GmLnGJqLN2WuVBv3b45yFeSZEP
+	T2MEfJtlwR9P2nVS9ma9rXy6jokjLIXnSSb+fZNozNwuxCA0apnc9EBDrXhITpcbvZEsvBb/0cL
+	SehFJqh1Lsr/eXMsEsSCZD61r0e6MrCQcL0DB8ZA/gLcZ9ffTjoYYpgI4JPB0g9MmzdjjMcJ/Qz
+	yNBZXRueCASrXbM1iKN1MJ6X18TGd8IT726Jb36n30jPxV/3s78qDegOh9UNU+BsYgSf7nWixCR
+	7IgFIUd6Nr8B0/RtTV51A57J9pNMLioGAzf2cKwWuyG6k0vLzOl2Z+w11Mlwyv2Q8VqFIyEdOPM
+	mennhNn4+261zY8H5ZeOmN/ygqfDl+yj2so3AD+vn70eOWq8dej27+S2ReeUWDvL9MGB5jMOPXg
+	BYdJjBw9ovm2/xbduNk/NqChitv858xXjApNw8K+l1224WPrD303Ih28QY6KlbknwZ/TW859tK+
+	Pw/6Ig3Wr7nojv9SqzrEqkcGxNIN9il9AjmLwrR6HOd7wlujZP2tNPWlGZp0VjhUPuvi7669jmR
+	7qhL82ygFWKa+llQOm29ffqaH6beIB1opv7c=
+X-Received: by 2002:a17:90b:590f:b0:3b1:21d9:4c3d with SMTP id 98e67ed59e1d1-3b5e06846a0mr11252156a91.39.1796697577991;
+        Mon, 07 Dec 2026 18:39:37 -0800 (PST)
+Received: from localhost ([153.61.198.243])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bcfca88sm1772838a91.3.2026.12.07.18.39.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 18:39:37 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 02:39:36 +0000
+Message-Id: <DNF04W61TCGH.P1DUPLYG91Y9@gmail.com>
+Cc: <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
+ <linux-pci@vger.kernel.org>, <iommu@lists.linux.dev>,
+ <torvalds@linux-foundation.org>, <kuba@kernel.org>, <bhelgaas@google.com>,
+ <robin.murphy@arm.com>, <saeedm@nvidia.com>, <leonro@nvidia.com>,
+ <tariqt@nvidia.com>, <mbloch@nvidia.com>
+Subject: Re: [PATCH bpf-next 04/12] net: bpf_nic: Add the PCI driver
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Greg KH" <gregkh@linuxfoundation.org>
+In-Reply-To: <2026120844-marlin-abroad-828f@gregkh>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <20261207205900.4033348-5-alexei.starovoitov@gmail.com> <2026120844-marlin-abroad-828f@gregkh>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -107,39 +102,54 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 7 Dec 2026 18:20:56 -0800
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 7 Dec 2026 18:20:37 -0800
-In-Reply-To: <CANgfPd_m5XYR+sM4TMEioqHjGqKafH-84UMuf0yf-LovYf+KQw@mail.gmail.com>
-References: <20261202210415.517651-1-bgardon@google.com> <DNAPERZSY84G.2RL1GJAU48RG9@gmail.com>
- <CANgfPd9sWf=mGENbBR=UQ8QhDYrR4Th2msezS3g0sL04O0mRng@mail.gmail.com>
- <DNBMLKXS06SC.77S9LNUVAOAP@gmail.com> <179655145461.76477.1081548912221408111@gmail.com>
- <CANgfPd_m5XYR+sM4TMEioqHjGqKafH-84UMuf0yf-LovYf+KQw@mail.gmail.com>
-From: Lian Wang <lianux.mm@gmail.com>
-Date: Mon, 7 Dec 2026 18:23:38 -0800
-X-Gm-Features: Aa3M54q-NmvMGaOgt5X75S1j86f16FbZs1wLLZkqlZ_RAxMD4pGjuoNvf3Ho9T4
-Message-ID: <CAD1ZK4bAKtbzHf48-DAYHSMB6so8nXb1YuwxpEw58ONLy66S7A@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v4 00/17] mm: BPF OOM
-To: Ben Gardon <bgardon@google.com>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-Hi Ben,
+On Mon, Dec 07, 2026 at 04:01 PM Greg KH <gregkh@linuxfoundation.org> wrote:
+>> Add the PCI driver. It owns BAR 0 and the MSI-X vectors. It has no table
+>> of devices, and binds through driver_override.
+>
+> Ugh, really?  We are trying to get rid of driver_override and want to
+> taint when that happens.  Please use a real pci device table, that way
+> you get all the proper functionality of autoloading and the like.
 
-> Thank you for the interest. I will include a free memory watermark
-> policy in the next version of the series.
+I cut autoloading out of v1 to minimize the diff.
+I didn't realize driver_override is frowned upon.
+Will drop and use real pci table.
 
-Thanks for picking this up. I'd like to work with you on the design and
-implementation of the watermark policy as the series evolves. One part
-I can take on is how to keep a proactive OOM within the chosen batch
-cgroup if the selected task exits or moves. If that fits what you have
-in mind, I can sketch an approach on the list and work with you on the
-follow-up patches.
+Say, vmlinux ships with two drivers: mlx5_core and bpf-mlx5.
+The question is which driver takes the card.
+xe and i915 had the same problem, so I'm thinking to do what xe did:
 
-I can also write a selftest for those cases and try the policy with our
-mix of batch and latency-sensitive workloads.
+  bpf_nic.force_probe=0000:01:00.0       this PCI function
+  bpf_nic.force_probe=pci:15b3:a2dc      all devices with this ID
+  bpf_nic.force_probe=*                  all devices in the table
 
-Thanks,
-Lian Wang
+It can be a comma separated list with kconfig default.
+bpf_nic_probe() will be built into vmlinux and gets to probe the device first:
+- if bpf_nic.force_probe -> load bpf_prog
+- else -> ENODEV, mlx5_core takes the device
+
+By default the list is empty and mlx5_core takes all devices.
+
+> Otherwise you are attempting to do all of that in userspace and that's
+> only going to cause problems in the long term (i.e. look at the mess
+> that dpdk and virtio does with overrides...)
+
+I don't quite get the dpdk concern. People used it forever and
+will keep using it. The only way linux can compete is to be better:
+more flexible, faster, etc.
+
+I doubt bpf-nic will eat dpdk's lunch. There will be user space networking
+anyway, but it will make it a lot less appealing.
+The key advantage of dpdk is NIC in userpsace, so it doesn't crash the kernel.
+That's what bpf_nic is aiming at: safe(r) NIC drivers.
+They will be built into vmlinux as light skeleton,
+so users get them out of the box and enable with bpf_nic.force_probe.
+
+But the bugs will be found and we need to fix them in minutes without
+affecting user space (1 second to replace the bpf_nic is imo amazing
+result). This bpf_nic_mlx5 user space binary will do BPF_LINK_UPDATE
+to replace bpf progs and won't touch PCI.
+
+dpdk folks might be able to do such 'live NIC upgrade' too one day,
+but they don't have it today and that's where good-ol-linux takes the edge.
+
