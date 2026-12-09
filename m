@@ -1,57 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843194;
-	b=frWkJQt2zoglv767ORt5PM/6dqW7KcdSBNLiIaJ4ju2BQ5a4fG+D+AQqxTeVOmkmC/e0
-	 SmGsWq9qZ1K6+LxptTOiTfSx60sBhDlMEz8fWdQhJScsWPHKF+5xal1XcjxSr2hEqt3dU
-	 bpWF76sUal1mL+aoHacSx9HVPTKnwXV+8n5b7E1E90qRvdcdsdPFZvAgIt0Bnv7tCtj5g
-	 d3NGJ/4iYY+Be9QUt57epL91xmgrOi1ZYoBTi2UZNZKrMT/A2R0Sz9SE9UCFrh20M5xIu
-	 B5BlIxFNbsFdU02urluLK6T6ao1WQM0hWCS9LqlHJHZVrdgNITAmS+E4UsJgMxGylxA==
+	t=1796843227;
+	b=ZYU9Cb/aW00HQopCrOoz4VdL14KCvChLBUpqfRx8C8qZHpZjcM4N4eeFuAWlwSrt8nz/
+	 eMstt6BDQb7frUtVOS9SKZbhB15bTtBVlIfjaD0YPqNzCgZHEqGG+Sv68saucT6Hal06L
+	 16SZQKjg3eAKvrnFryR9i94b+IgKXBD8cZZKbMzgmwDAZf9KCgIKZNAS1I0PIC4ZZj+jG
+	 WVqWKNB0R5WpmYLQk+IVhGV1aA+TbqXl6CkAWVpsZfkvqKPiKVMRJYj46h9GVkiAgrlra
+	 JSy4Bdglrt//dOlrGdZJZU4WrNkUMCFkeklrY6f/I7l0910MZFQRkBVfm6YifD0Ds5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843194;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DaTHjiUcjQwU5GilfHolpHhsjIen6AHyTMzWVCqfW0s=;
-	b=w0dL5HWwNv/UxSuoaGs2fLIWnUN+sUJVnN9VOTDziQVLZBknVvtLBlhQh8sGvCizZ4hb
-	 TSYcRcMWPh+NLVE4Mp19va2p/LHaMmWTiy4BJgfTgErjGCD8iqnuyk3XByykHfb2vyZ+I
-	 o9Gwc6s2i3M/fUvqMjJEbUdOaLcjKLjGd4+2m9+xXL9XuvEDz0+JqfnR0E7fKkYBsz57U
-	 CpqB3Wssim1V2EZlLMOEYPa+lKgbFjerWm7NjnauEmgC46mNPozmFAnWfZTtL19gJg9dJ
-	 nIws1bfP1M87VjhdRTFKZE9yj4tqQJ8DM9t37V2S7UDMNTaAp/FFAvD4IJj4JG9y99A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843227;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=Uh6CXz4B9NgPQ9YhXOzc4HJUy6VaU+Ex5iIpwEZRdg4=;
+	b=IjdF3g6ETSmt6nreRIBuJc6iJTJusS2ckajDcvUl1scp/gj6XCyWag6eZY1HvAKs3XYL
+	 5+hEwRTzmVfiH2Q5DfKjM8jMxenOoLg5Ivoip3sVYsbJWw3Js3ytXFds8DZY8dmPT+BVR
+	 I57ZOyItG0dFfLVKL6U3VeTH8xmLYH98IPU6UwdaXZMqbjD1KoM+8FSlPClo/oJyNTnMH
+	 tvvEEtXHkHZxspJ4HfehOkSRD2PvkMOD8woXDcyGIbZQ/fxeKLiZl8TdJJ1naxvi/ZDhQ
+	 fwuWFrhpp9ec4ALWwzdwuETyMOWscmB9uZVpeZysaRqjBjYGp05RcKc+d9UsmfBiXVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3oir7Hy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kn0eFv1G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 973E4606A31A
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 19:06:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A311606A327
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 19:07:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3oir7Hy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEE2F1F0092B;
-	Wed,  9 Dec 2026 19:06:33 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kn0eFv1G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B2B11F00A06;
+	Wed,  9 Dec 2026 19:07:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843194;
-	bh=DaTHjiUcjQwU5GilfHolpHhsjIen6AHyTMzWVCqfW0s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O3oir7HyaC0h8d/la0DZEkwqNJI/MYSRvzz+PPdRQSROV/M7Zintsf/0OetP0D0gA
-	 KM2zPBAVDXh9f478bZXxqijEf6iUMbsf3idgEme5WBZzmpwOBihktG9j090c6otJVw
-	 1a4ro8Mh2FxyOPi5+6ABYm2AqjK19pKVKQlJCgkYCQXSBVnXgnXpIA3dyjH01jfz19
-	 JYPju2DxA1v2R60Sml78JZE4aMDakyyciE/nkykkur+Dp+BzWt1BpaqAjCPAO8biQs
-	 fysia9Uxlr89IPmPiUiEKAQn76pSF1LsO7w2vreYYDyvG1HIjvzoy5nZ0Wy39JWjMk
-	 9nPhGiQnvkWYw==
-Message-ID: <sashiko-outbox-259422@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v8 1/4] net: dql: add completion coalescing for
- software interfaces
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Simon Schippers" <simon.schippers@tu-dortmund.de>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261208190531.72492-2-simon.schippers@tu-dortmund.de>
-References: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
- <20261208190531.72492-2-simon.schippers@tu-dortmund.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796843226;
+	bh=Uh6CXz4B9NgPQ9YhXOzc4HJUy6VaU+Ex5iIpwEZRdg4=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=Kn0eFv1G4Gx2quAkMzEjAgAhc/kmtwZTGvGoylOGYHG2UV/r8CX5GzULiwQ1FbMhe
+	 BM2g3RYWPInXorxpOODRWuYwQ81Chnn7JwGYWtt8fpbkTGoImZQWZZkcwVQhBm7H8u
+	 ytv3HFXi20oUaESUQdmdv5j2adep4MNVfFCR6sEivjgu5DeE1FY2wr8vDVjih0jh7Y
+	 a0wLVBQGDrsXQ6nDL88DOc6CuD5MUYUK/644tkbWmpUpGB15qLti3wKgggIe7frO8e
+	 OtSs2AAD9pbEYA5OqD/nZYqk3JSWWX4yiQHfsjtSf5nnWLK/0tUY4igKWHGYfvkwEn
+	 OMWIecCZFyogQ==
+Content-Type: multipart/mixed; boundary="===============3112295848626250353=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,135 +49,81 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:06:33 +0000
+Message-Id: <45db8aea6a5cb47e13a4c0403425de43c68b1c3b700d722ee6412e1405357a38@mail.kernel.org>
+In-Reply-To: <20261209182601.2492487-2-deparker@redhat.com>
+References: <20261209182601.2492487-2-deparker@redhat.com>
+Subject: Re: [RFC PATCH bpf-next 1/2] bpf: Add kfunc to read user floating-point registers
+From: bot+bpf-ci@kernel.org
+To: deparker@redhat.com,bpf@vger.kernel.org
+Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,song@kernel.org,jolsa@kernel.org,oleg@redhat.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed,  9 Dec 2026 19:07:06 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] net: dql: race in __dql_completed_batched() clobbers
-  coal_step_shift reset
-- [Medium] net: dql: lost-update race on coal_step_shift in
-  __dql_completed_batched()
---
+--===============3112295848626250353==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 5ea6674d121a3b4798f77b898197b655930f9b91
-Author: Simon Schippers <simon.schippers@tu-dortmund.de>
+> bpf: Add kfunc to read user floating-point registers
 
-net: dql: add completion coalescing for software interfaces
+TL;DR: On arm64, bpf_get_user_fpregs() may call the FP regset getter on
+current with IRQs enabled, without holding the FPSIMD context. This could race
+with softirq NEON use, likely a benign data race.
 
-This commit adds dql_completed_batched() to batch per-packet completions
-for software interfaces before passing them to dql_completed(), and
-rearranges struct dql to place the new coalescing fields in the completion
-cache line.
-
-> diff --git a/lib/dynamic_queue_limits.c b/lib/dynamic_queue_limits.c
-> index acef6a35ba3dd..78107b4c7866b 100644
-> --- a/lib/dynamic_queue_limits.c
-> +++ b/lib/dynamic_queue_limits.c
-
-[ ... ]
-
-> @@ -187,6 +188,79 @@ void dql_completed(struct dql *dql, unsigned int cou=
-nt)
+> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+> --- a/kernel/trace/bpf_trace.c
+> +++ b/kernel/trace/bpf_trace.c
 
 [ ... ]
 
-> +bool __dql_completed_batched(struct dql *dql, unsigned int pending)
+> +/* Read part of current's NT_PRFPREG regset, as PTRACE_GETREGSET would. */
+> +static int read_user_fpregs(void *dst, u32 size, u32 offset)
 > +{
-> +	unsigned int usecs =3D READ_ONCE(dql->coal_usecs);
-> +	unsigned long now_j;
-> +	unsigned int now;
+
+[ ... ]
+
+> +	if (end < offset || end > sizeof(fp) || end > regset->n * regset->size)
+> +		return -EINVAL;
 > +
-> +	if (!usecs)
-> +		goto flush;
-> +
-> +	/* Always flush more than ->limit, as the queue may be stopped */
-> +	now =3D local_clock() >> DQL_COAL_NS_TO_USECS_SHIFT;
-> +	if (now - dql->coal_last_flush < usecs && pending <=3D dql->limit)
-> +		goto hold;
-> +
-> +	dql->coal_last_flush =3D now;
-> +flush:
-> +	dql->coal_pending =3D 0;
-> +
-> +	/* dql_completed() reads ->num_queued, which is not reached through the
-> +	 * completed objects. Pairs with the write barrier with which the
-> +	 * producer publishes an object after dql_queued().
-> +	 */
-> +	smp_rmb();
-> +	dql_completed(dql, pending);
-> +
-> +	/* Check the window once per step of limit/16 to limit/8 objects,
-> +	 * which is often enough relative to the limit. Without a window the
-> +	 * step is 1, so that every object is flushed. With stall detection it
-> +	 * is 1 as well, so that every object takes this slow path and keeps
-> +	 * ->last_reap current. Each then reads the clock, so stall detection
-> +	 * makes completions slower. Setting stall_thrs, or coal_usecs to 0,
-> +	 * in sysfs also sets the shift to 0.
-> +	 */
-> +	if (usecs && !READ_ONCE(dql->stall_thrs))
-> +		WRITE_ONCE(dql->coal_step_shift, fls(dql->limit >> 4));
-> +	else
-> +		WRITE_ONCE(dql->coal_step_shift, 0);
+> +	ret = regset_get(current, regset, end, &fp);
 
-[Severity: Medium]
-Can this overwrite a concurrent coal_step_shift reset from sysfs?
+On arm64, the NT_PRFPREG getter called here may write current's saved FP
+state without holding the FPSIMD context.  Is that safe with IRQs enabled?
 
-usecs is loaded once at entry before local_clock() and dql_completed(),
-and even with a fresh read there is no ordering between checking
-coal_usecs/stall_thrs and storing coal_step_shift:
+The call chain is:
 
-CPU0 (completion)                 CPU1 (sysfs)
-__dql_completed_batched()
-  usecs =3D READ_ONCE(coal_usecs)
-  ...
-  dql_completed(dql, pending)
-                                  bql_set_coal_usecs(0)
-                                    WRITE_ONCE(coal_usecs, 0)
-                                    WRITE_ONCE(coal_step_shift, 0)
-  if (usecs && !stall_thrs)
-    WRITE_ONCE(coal_step_shift,
-               fls(limit >> 4))   <-- clobbers reset
+bpf_get_user_fpregs()
+  read_user_fpregs()
+    regset_get(current, ...)
+      fpr_get()
 
-With coal_step_shift left non-zero after disabling coalescing, the inline
-fast path in dql_completed_batched() keeps holding completions in
-coal_pending (leaving inflight inflated) until a step boundary is crossed.
+and fpr_get() does:
 
-Writing coal_step_shift first, issuing smp_mb(), and re-reading coal_usecs
-and stall_thrs to clear coal_step_shift if needed (paired with smp_mb() in
-the sysfs setters) would close the window.
+    if (target == current)
+        fpsimd_preserve_current_state();
+    return __fpr_get(target, regset, to);
 
-> +	return true;
-> +
-> +hold:
-> +	/* With stall detection, which sets the shift to 0, keep last_reap
-> +	 * current for dql_check_stall(), once per jiffy. After a gap that
-> +	 * counts as a stall, flush instead so that it is detected.
-> +	 */
-> +	now_j =3D jiffies;
-> +	if (!READ_ONCE(dql->coal_step_shift) && dql->last_reap !=3D now_j) {
-> +		unsigned short stall_thrs =3D READ_ONCE(dql->stall_thrs);
-> +
-> +		if (unlikely(stall_thrs) &&
-> +		    time_after_eq(now_j, dql->last_reap + stall_thrs)) {
-> +			dql->coal_last_flush =3D now;
-> +			goto flush;
-> +		}
-> +		dql->last_reap =3D now_j;
-> +	}
+fpsimd_preserve_current_state() releases the context before returning, and
+leaves TIF_FOREIGN_FPSTATE clear.  __fpr_get() then calls
+fpsimd_sync_from_effective_state(), which for FP_STATE_SVE ends up in
+sve_to_fpsimd(current).  That writes current->thread.uw.fpsimd_state.vregs[]
+with no context held, while the comment on sve_to_fpsimd() says the caller
+must own the CPU FPSIMD context when the task is current.
 
-[Severity: Medium]
-Does gating this block on !READ_ONCE(dql->coal_step_shift) break stall
-tracking when bql_set_stall_thrs() loses the coal_step_shift race above?
+bpf_get_user_fpregs() returns -EAGAIN for irqs_disabled(), so this getter
+always runs with IRQs on.  A softirq kernel_neon_begin() can then run
+fpsimd_save_user_state() concurrently.  The arm64 rules treat "with IRQs
+disabled" as the safe case, which is exactly the case this kfunc rejects.
 
-If bql_set_stall_thrs() sets a non-zero stall_thrs and clears
-coal_step_shift between the stall_thrs read and coal_step_shift store in
-__dql_completed_batched(), coal_step_shift remains non-zero.
+The likely effect is a benign data race, since both writers store the same
+user register values, and the core dump path already reaches the same
+getter on current.  Should the kfunc satisfy the getter's precondition on
+arm64, for example by not rejecting IRQs-off there, or by flushing the
+state first?
 
-dql_completed_batched() then stays on the inline fast path for up to
-(1 << coal_step_shift) - 1 completions, and even slow-path holds skip both
-updating last_reap and flushing on a stall gap, allowing last_reap to go
-stale and causing spurious stall reports in dql_check_stall().
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208190531.7249=
-2-1-simon.schippers@tu-dortmund.de?part=3D1
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48376393030
+--===============3112295848626250353==--
