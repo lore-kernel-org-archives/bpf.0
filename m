@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842182;
-	b=E32u1P/NdQuXBc3M4ZlEU2sd9Vm8zUa4QFiWPjTca0DhVuDu2+x3XTAxcfpRFEMERVsf
-	 IXjUnGFe433OMcIMnvJv5gxuFZeZo/zoBQQWvDDS3kR7hjmvKT7iVqt6D+GKmhqkFnkby
-	 +dCCx9P6E+0yRFencKEVyNLwkd3ygsx2ubCmP5n3AW+YEovGiSWoW4/oQjFMtgYSRroRL
-	 h1IN/Ns6xtYfdrg9G9wNQVCMZsodzcKzFMKkN3hOcs7/8OF853w2NzvI/dAn0Y3NrnA/O
-	 4RtqyNq/93z9C2O1H+Nl7d2v6pQNof4NvIc5UJreLOOL3Al92EHvUWbBd9kVJRMFVvg==
+	t=1796842188;
+	b=QlWSf1GBYBJSm2JmQaAjQqhynltwZ9aDCZGYWa+hQrA7YViU+otz1r9vM4UdyY3mfJs8
+	 qi9CtLSHgmR8KwIi4IwRsGSqHoyEagKXuo23pzIw0GqVJTMWQK5Wk/2zaVI8KwQXC1Xv+
+	 qUyAhFKrfx0VgikFrwaZN+TmfP4ZIbDqpkGBxfRH0xCcUlBJdooIwfjLmbcdiJdWc6P0R
+	 NPFkG9tw+c1X3eXg/bBpn/7Rxch+zyHIV1JzHx1VK5l+r/qG0/afMaQj9wWe0NkPATohG
+	 jXLS/GU7AtzGQNrwsmIO20X2dFkGmDDhEuI9fe9R/1fygg5OJ9psbaXVAt6rkLgwYCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842182;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842188;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cogvbXjFx0reFdLlgaspgIFo9WW8if49h5kV4TJ7fUk=;
-	b=jMmjmwoM/szsO9BINGgOdJSVI7JbjDUaSFWz+NdRtac7aGu8Cs3q29oXV8x7GtBolQh+
-	 0rHoJveDXfBaxIzjDdOR73+dQKMueLfoR27Pqt8nsrIFfIJr/f7MT08NLTaum1j3/sDJu
-	 ZPGWklGpowbkMu4Yi6pxY7J1Y0a7FDVGeQJ39LUo6JtGYhTBHpD11DXmV+ZEmUp3VCljX
-	 QG+hElS4xPxyniGcr6wqdl4xsRsQTGnY4M1nVqo0BXD+IGsHUa0a9gxRwfd7X5L2uNlDy
-	 eVmrYQz+6dysHop70OEIZgD10ezLPpWWkYs0jO1ch7jk+D9bKkPP/VnZSEnBGm2DrEA==
+	bh=6mXfxobgBVj8s2yPITPaCnFhnr08GAqZvOWUH2vfURY=;
+	b=ZZOBIE5IIZ1m1+4jpchFFFSWelsTvGRczMmg1ZiWNqPP2Ez/Zb5JJ31HRzsyxy3Rf9od
+	 1u1JiTj3DcyXO0QnD4NVvjyEML4Yn479FF+fOSvCP1GiBJVxKmZDxKBRNM/ow6zjHMMcQ
+	 YGOKUhtMEG1uknp5Y5RN4lpLwz7eeuYwOUYxwCWJdmTYi4wOGc3bKK6/ixKPG+C3UZhgC
+	 rkWpeViZYDXuEW5/T55l+Zg5GT6bjepYejJLL+8s3WN3ps2v6c+EFFSIYcO1MX2L7G/e/
+	 k2MEPaJIW83chgxL5eUmPLavh5siL2mEg6CqDi7HwA63kG8hjPb4C9/erLAx10Ko68Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U8g0nWNP;
-	arc=none smtp.remote-ip=91.218.175.19
-Received: from mta0.migadu.com (out-19.mta0.migadu.com [91.218.175.19])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Qt7t5k7K;
+	arc=none smtp.remote-ip=91.218.175.25
+Received: from mta0.migadu.com (out-25.mta0.migadu.com [91.218.175.25])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE587606A31A
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 18:49:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE587606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F0F606A325
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 18:49:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9F0F606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U8g0nWNP
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Qt7t5k7K
 X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Ad8V78Ooyph5O6RsOJhPRxnssx20dxiqtuSd9WbUsIQ=;
+DKIM-Signature: a=rsa-sha256; bh=S+C7TNNNYv3CS43AQI3Da2AdZ4mgS0GYMxmDKt+o2a4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796842178; v=1; x=1797446978;
- b=U8g0nWNPlywXcuVRzgoBSf89r0vtkAuEBp2VFreQYlUpSgvtWMAG4CH5Y8QcsoOq61cgE6QF
- b8pjwP8y7WIk34tbQ26LeMStT2hC6JJw+38XAZJxnXM6r6TFZkThWSqGIhcxnadcNQNZRGVkadg
- OC5XdXV09U6JudOBjFy7G7ZE=
+ t=1796842185; v=1; x=1797446985;
+ b=Qt7t5k7Kte2HjrWcLdEUlwwE4UM8nC/6AHt/lvnYxT34rjyWERaoOOqI7eSLfp2+WZ5cTv0j
+ 1nGzrxAywvc97tYJncoVZQfFfwDKJvaa02ZPt4FCpbOXWXXN8igeKlIpL4YRavjJdkfBwKibK9a
+ BUI1LppUBSbgVN59Pm7+Sss8=
 X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c5d211568aae2153;
-	Wed, 09 Dec 2026 18:49:38 +0000
-X-Mizu-Trace-ID: c5d211568aae2153
+Received: by smtp.migadu.com with ESMTPS id 4da7bfa0cc2dbcc2;
+	Wed, 09 Dec 2026 18:49:45 +0000
+X-Mizu-Trace-ID: 4da7bfa0cc2dbcc2
 X-Migadu-Flow: FLOW_OUT
 From: Vineet Gupta <vineet.gupta@linux.dev>
 To: bpf@vger.kernel.org
@@ -68,9 +68,9 @@ Cc: Vineet Gupta <vineet.gupta@linux.dev>,
 	sched-ext@lists.linux.dev,
 	"Jose E . Marchesi" <jose.marchesi@oracle.com>,
 	David Faust <david.faust@oracle.com>
-Subject: [PATCH bpf-next 1/3] bpftool, selftests/bpf: Use GCC's __arena keyword for the BPF arena
-Date: Wed,  9 Dec 2026 10:49:12 -0800
-Message-ID: <20261209184915.3323180-2-vineet.gupta@linux.dev>
+Subject: [PATCH bpf-next 2/3] sched_ext: Use GCC's __arena keyword for the BPF arena
+Date: Wed,  9 Dec 2026 10:49:13 -0800
+Message-ID: <20261209184915.3323180-3-vineet.gupta@linux.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209184915.3323180-1-vineet.gupta@linux.dev>
 References: <20261209184915.3323180-1-vineet.gupta@linux.dev>
@@ -87,229 +87,40 @@ Content-Transfer-Encoding: 8bit
 
 GCC spells the BPF arena address space as the keyword __arena, and
 defines __BPF_FEATURE_ARENA in place of clang's
-__BPF_FEATURE_ADDR_SPACE_CAST, and ignores
-__attribute__((address_space(1))).
+__BPF_FEATURE_ADDR_SPACE_CAST.
 
-Introduce GCC support in libarena and bpf_testmod.h as the keyword
-plus the "arena" type tag (a macro is not expanded inside its own
-definition, so it works).
-
-__arena_global is __arena too, and GCC places arena globals in
-.addr_space.1 itself. Unlike clang's __arena_global, which is the
-address_space(1) attribute alone, it also carries the tag, because
-the bare keyword cannot be spelled once __arena is a macro.
-The verifier ignores the tag on a global.
-
-bpftool changes in the same patch. vmlinux.h declares the arena kfuncs
-with the address_space(1) attribute, and under GCC these declarations
-conflict with the libarena ones:
-
-  libarena/include/bpf_arena_common.h:59:15: error: conflicting types for 'bpf_arena_alloc_pages'; have '__arena void *(void *, __arena void *, __u32,  int,  __u64)'
-
-So render the kfunc attribute as __bpf_arena too, which makes the
-documented __bpf_arena override cover the kfuncs as well, and give
-__bpf_arena the keyword under GCC. The strict ISO C modes keep the
-attribute, because GCC turns the keyword off there. Under clang the
-kfunc pointers gain the "arena" type tag, which libbpf skips when it
-matches kfuncs.
+Introduce GCC support in sched_ext by defining __arena to itself, unless
+it is already defined, which keeps the keyword. __arena_global is the
+keyword too, because GCC places arena objects in .addr_space.1 itself.
 
 Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
 ---
- .../bpf/bpftool/Documentation/bpftool-btf.rst  | 11 ++++++++---
- tools/bpf/bpftool/btf.c                        | 18 +++++++++++++++---
- .../bpf/bpftool_btf_dump_sorted.expected       |  5 +++++
- .../bpf/bpftool_btf_dump_unsorted.expected     |  5 +++++
- .../bpf/libarena/include/bpf_arena_common.h    | 12 ++++++++++++
- .../bpf/libarena/include/bpf_arena_spin_lock.h |  3 ++-
- .../bpf/libarena/include/libarena/common.h     |  2 +-
- .../bpf/prog_tests/bpftool_btf_dump.c          |  6 +++---
- .../selftests/bpf/test_kmods/bpf_testmod.h     |  2 ++
- 9 files changed, 53 insertions(+), 11 deletions(-)
+ tools/sched_ext/include/scx/bpf_arena_common.bpf.h | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/tools/bpf/bpftool/Documentation/bpftool-btf.rst b/tools/bpf/bpftool/Documentation/bpftool-btf.rst
-index 9fe035b80103..b9a752ca3790 100644
---- a/tools/bpf/bpftool/Documentation/bpftool-btf.rst
-+++ b/tools/bpf/bpftool/Documentation/bpftool-btf.rst
-@@ -123,11 +123,16 @@ a type marked ``__bpf_static_offset``, including through ``bpf_core_field_*``
- and the CO-RE bitfield helpers. Compile with ``-D__bpf_static_offset=`` to
- use these helpers with an affected compiler.
- 
--Pointers carrying the ``arena`` type tag in kernel BTF are rendered with
-+Pointers carrying the ``arena`` type tag in kernel BTF, and kfunc pointers
-+carrying the ``address_space(1)`` attribute, are rendered with
- ``__bpf_arena``. This macro expands to
- ``__attribute__((address_space(1))) __attribute__((btf_type_tag("arena")))``,
--so programs can use the pointers without explicit casts. Define
--``__bpf_arena`` before including the header to override it.
-+so programs can use the pointers without explicit casts. GCC, which
-+defines ``__BPF_FEATURE_ARENA`` instead of ``__BPF_FEATURE_ADDR_SPACE_CAST``,
-+gets its ``__arena`` keyword in place of the ``address_space`` attribute,
-+except in the strict ISO C modes, where GCC turns the keyword off. Define
-+``__bpf_arena`` before including the header to override it, for the kfunc
-+prototypes too.
- 
- EXAMPLES
- ========
-diff --git a/tools/bpf/bpftool/btf.c b/tools/bpf/bpftool/btf.c
-index c51c2efde3ed..71e8043c1ffc 100644
---- a/tools/bpf/bpftool/btf.c
-+++ b/tools/bpf/bpftool/btf.c
-@@ -1108,9 +1108,10 @@ static int btf_c_annotate_type_tags(struct btf *btf)
- 		if (!btf_is_type_tag(t))
- 			continue;
- 		name = btf__name_by_offset(btf, t->name_off);
--		if (btf_kflag(t) && !strcmp(name, "address_space(1)"))
--			/* the arena attribute in older kernel BTF */
--			attr = "__attribute__((address_space(1)))";
-+		if (btf_kflag(t) && (!strcmp(name, "address_space(1)") ||
-+				     !strcmp(name, "__attribute__((address_space(1)))")))
-+			/* the arena attribute of kfuncs, older and current spelling */
-+			attr = "__bpf_arena";
- 		else if (!btf_kflag(t) && !strcmp(name, "arena"))
- 			/* __arena in include/linux/bpf_compiler_types.h */
- 			attr = "__bpf_arena";
-@@ -1269,8 +1270,19 @@ static int dump_btf_c(struct btf *btf,
- 	printf("#define __bpf_static_offset\n");
- 	printf("#endif\n");
- 	printf("#endif\n\n");
-+	/*
-+	 * clang defines __BPF_FEATURE_ADDR_SPACE_CAST and takes the
-+	 * address_space(1) attribute. GCC defines __BPF_FEATURE_ARENA and
-+	 * takes the __arena keyword, which the strict ISO C modes turn off
-+	 * while the macro stays defined. Every other case keeps the attribute.
-+	 */
- 	printf("#ifndef __bpf_arena\n");
-+	printf("#if defined(__BPF_FEATURE_ADDR_SPACE_CAST) || \\\n");
-+	printf("    !defined(__BPF_FEATURE_ARENA) || defined(__STRICT_ANSI__)\n");
- 	printf("#define __bpf_arena __attribute__((address_space(1))) __attribute__((btf_type_tag(\"arena\")))\n");
-+	printf("#else\n");
-+	printf("#define __bpf_arena __arena __attribute__((btf_type_tag(\"arena\")))\n");
-+	printf("#endif\n");
- 	printf("#endif\n\n");
- 	printf("#ifndef __ksym\n");
- 	printf("#define __ksym __attribute__((section(\".ksyms\")))\n");
-diff --git a/tools/testing/selftests/bpf/bpftool_btf_dump_sorted.expected b/tools/testing/selftests/bpf/bpftool_btf_dump_sorted.expected
-index 2370a60ca7c5..4ce120bed113 100644
---- a/tools/testing/selftests/bpf/bpftool_btf_dump_sorted.expected
-+++ b/tools/testing/selftests/bpf/bpftool_btf_dump_sorted.expected
-@@ -18,7 +18,12 @@
- #endif
- 
- #ifndef __bpf_arena
-+#if defined(__BPF_FEATURE_ADDR_SPACE_CAST) || \
-+    !defined(__BPF_FEATURE_ARENA) || defined(__STRICT_ANSI__)
- #define __bpf_arena __attribute__((address_space(1))) __attribute__((btf_type_tag("arena")))
-+#else
-+#define __bpf_arena __arena __attribute__((btf_type_tag("arena")))
-+#endif
- #endif
- 
- #ifndef __ksym
-diff --git a/tools/testing/selftests/bpf/bpftool_btf_dump_unsorted.expected b/tools/testing/selftests/bpf/bpftool_btf_dump_unsorted.expected
-index 540a073c410f..ee54266febd0 100644
---- a/tools/testing/selftests/bpf/bpftool_btf_dump_unsorted.expected
-+++ b/tools/testing/selftests/bpf/bpftool_btf_dump_unsorted.expected
-@@ -18,7 +18,12 @@
- #endif
- 
- #ifndef __bpf_arena
-+#if defined(__BPF_FEATURE_ADDR_SPACE_CAST) || \
-+    !defined(__BPF_FEATURE_ARENA) || defined(__STRICT_ANSI__)
- #define __bpf_arena __attribute__((address_space(1))) __attribute__((btf_type_tag("arena")))
-+#else
-+#define __bpf_arena __arena __attribute__((btf_type_tag("arena")))
-+#endif
- #endif
- 
- #ifndef __ksym
-diff --git a/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h b/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h
-index 0eba52961405..0886cb9dad2f 100644
---- a/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h
-+++ b/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h
-@@ -37,6 +37,18 @@
+diff --git a/tools/sched_ext/include/scx/bpf_arena_common.bpf.h b/tools/sched_ext/include/scx/bpf_arena_common.bpf.h
+index 2043d66940ea..51f16ff02958 100644
+--- a/tools/sched_ext/include/scx/bpf_arena_common.bpf.h
++++ b/tools/sched_ext/include/scx/bpf_arena_common.bpf.h
+@@ -21,6 +21,18 @@
  #define __arena_global __attribute__((address_space(1)))
  #define cast_kern(ptr) /* nop for bpf prog. emitted by LLVM */
  #define cast_user(ptr) /* nop for bpf prog. emitted by LLVM */
 +#elif defined(__BPF_FEATURE_ARENA) && !defined(BPF_ARENA_FORCE_ASM)
 +/*
 + * GCC spells the arena address space as the keyword __arena, and places
-+ * arena globals in .addr_space.1 itself. A macro is not expanded inside
-+ * its own definition, so __arena stays the keyword, plus the tag. The
-+ * bare keyword cannot be spelled after this, so __arena_global carries
-+ * the tag too. The verifier reads the tag only on pointers.
++ * arena globals in .addr_space.1 itself. Defining __arena to itself keeps
++ * the keyword, and makes the #ifndef __arena fallbacks elsewhere skip.
 + */
-+#define __arena __arena __attribute__((btf_type_tag("arena")))
++#ifndef __arena
++#define __arena __arena
++#endif
 +#define __arena_global __arena
 +#define cast_kern(ptr) /* nop for bpf prog. emitted by GCC */
 +#define cast_user(ptr) /* nop for bpf prog. emitted by GCC */
  #else
- #define __arena __attribute__((btf_type_tag("arena")))
- #define __arena_global SEC(".addr_space.1")
-diff --git a/tools/testing/selftests/bpf/libarena/include/bpf_arena_spin_lock.h b/tools/testing/selftests/bpf/libarena/include/bpf_arena_spin_lock.h
-index 8422c0939c83..c52c3a7337d3 100644
---- a/tools/testing/selftests/bpf/libarena/include/bpf_arena_spin_lock.h
-+++ b/tools/testing/selftests/bpf/libarena/include/bpf_arena_spin_lock.h
-@@ -10,7 +10,8 @@
- #define arch_mcs_spin_lock_contended_label(l, label) smp_cond_load_acquire_label(l, VAL, label)
- #define arch_mcs_spin_unlock_contended(l) smp_store_release((l), 1)
  
--#if defined(ENABLE_ATOMICS_TESTS) && defined(__BPF_FEATURE_ADDR_SPACE_CAST)
-+#if defined(ENABLE_ATOMICS_TESTS) &&				\
-+	(defined(__BPF_FEATURE_ADDR_SPACE_CAST) || defined(__BPF_FEATURE_ARENA))
- 
- #define EBUSY 16
- #define EOPNOTSUPP 95
-diff --git a/tools/testing/selftests/bpf/libarena/include/libarena/common.h b/tools/testing/selftests/bpf/libarena/include/libarena/common.h
-index 62a49dcf31d6..cc8f46aae2bb 100644
---- a/tools/testing/selftests/bpf/libarena/include/libarena/common.h
-+++ b/tools/testing/selftests/bpf/libarena/include/libarena/common.h
-@@ -11,7 +11,7 @@
- 
- #include <asm-generic/errno.h>
- 
--#ifndef __BPF_FEATURE_ADDR_SPACE_CAST
-+#if !defined(__BPF_FEATURE_ADDR_SPACE_CAST) && !defined(__BPF_FEATURE_ARENA)
- #error "Arena allocators require bpf_addr_space_cast feature"
- #endif
- 
-diff --git a/tools/testing/selftests/bpf/prog_tests/bpftool_btf_dump.c b/tools/testing/selftests/bpf/prog_tests/bpftool_btf_dump.c
-index ce37aee5f288..3600e7eff992 100644
---- a/tools/testing/selftests/bpf/prog_tests/bpftool_btf_dump.c
-+++ b/tools/testing/selftests/bpf/prog_tests/bpftool_btf_dump.c
-@@ -385,7 +385,7 @@ static void test_legacy_arena(const char *btf_path)
- 	if (!dump)
- 		return;
- 
--	ASSERT_HAS_SUBSTR(dump, "int __attribute__((address_space(1))) *arena(void)",
-+	ASSERT_HAS_SUBSTR(dump, "int __bpf_arena *arena(void)",
- 			  "arena_kfunc");
- 	free(dump);
- }
-@@ -406,9 +406,9 @@ static void test_legacy_arena_split(const char *base_path)
- 	if (!dump)
- 		goto out;
- 
--	ASSERT_HAS_SUBSTR(dump, "int __attribute__((address_space(1))) *arena(void)",
-+	ASSERT_HAS_SUBSTR(dump, "int __bpf_arena *arena(void)",
- 			  "base_arena_kfunc");
--	ASSERT_HAS_SUBSTR(dump, "int __attribute__((address_space(1))) *arena_mod(void)",
-+	ASSERT_HAS_SUBSTR(dump, "int __bpf_arena *arena_mod(void)",
- 			  "split_arena_kfunc");
- 	free(dump);
- out:
-diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h
-index aef780261ef4..5f836e857371 100644
---- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h
-+++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h
-@@ -131,6 +131,8 @@ struct bpf_testmod_arena_pair {
- #if defined(__BPF__) && !defined(__arena)
- #if defined(__BPF_FEATURE_ADDR_SPACE_CAST) && !defined(BPF_ARENA_FORCE_ASM)
- #define __arena __attribute__((address_space(1))) __attribute__((btf_type_tag("arena")))
-+#elif defined(__BPF_FEATURE_ARENA) && !defined(BPF_ARENA_FORCE_ASM)
-+#define __arena __arena __attribute__((btf_type_tag("arena")))
- #else
- #define __arena __attribute__((btf_type_tag("arena")))
- #endif
+ /* emit instruction:
 -- 
 2.53.1-Meta
 
