@@ -1,68 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842858;
-	b=X6RiaSrj3yVamhczfsml1mUn3ebPK143Vy4y+1EZ4GWQOfIneZggA2uUsEOBw4XwoG0g
-	 RlLMz5QiElMvjyJkDs/WJrZh2YhF4eE/Xx+iOXlt28Wr2xm9btqQwKxe7D15r0Be60m2M
-	 KRygZh3IP+4txq04odFfz1LkiMUCUlNRolX0M4i7EPnt8luwKcw2iYOIo93E5r+RSrNbR
-	 U0mqYDRpKbWE96gcDwzeEz8nt2UXgI3xDokQ1OqoJjFTdn7jAaw7+bpW7f+RnzN2vR14V
-	 DnukniZ55Jg3WeI6kR/AotalvoV28DrDA7p6TxEHh8wdYOLRHMRS2QtyzuFJ34rdudg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842858;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=EZVWNdoy66U/OUux+O4Zxnzl9UyvfWx+xBToxMRdLjY=;
-	b=jL3oxOLIpk3dyzyU2qZfI9faqCGbmQYrr4skFnukXicXEnmNOr1EdJUBO6bBY9GgJaFN
-	 tgNZxMtiVOJ/wcUDZE9+ibkv6w+EU+SB5vrCJRM5scnVGbu3j1B25ooFk8kVXtnkkL//c
-	 +B6PQe/f4ocF1wksmyPs1sL05rlRlVTWbhnFgEC3lCpr2M3a/ezUehzDKnE5xc/7lBlds
-	 gQi6XwFnSo4bQeRUYwZYlpFKLgN5IsSQoJTDVvvHrZdHiJAxTDm9ezqoe/kkkVFLaUNRJ
-	 5ck4w9/byvSZQGnBL7K8qXUtwUCv95sIl4yUX5Wjw++PUwGwbjLXaVk+20L3waWuCgA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E24m3Yj4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796842868;
+	b=KVsvwKdJokvDtN2B+GhlNI0OHH+c3W6OJb9PkrpFmdx4IIsWDplQqEf9gNKIPOyo8F1Z
+	 WAEX1r9LG6cP1cpJHljSdwM7WP1SUWdQaBseoE6X5t78wShQcSRt8WZNR3pogBfiUtvmD
+	 gOy676iHw+RG2UPwQxF1TVfQqBZ4HmnfIDVwestAcp/dVcF9sYCsvx3f+XS1a+TiqR6LI
+	 crOneW6UufJR/HHOO0HGEPDDNMlLgXoEU5/M2NK8U1Hg6rjpazelg57pIvHgytQwyFpok
+	 /lU5h1hvpnTrAIdTrZeqP//JqBtFZhQ7xFAGBL3IQq1JXwqlH4BgeaAIeXVzcqviXEA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842868;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=r4WL4i66D2ezVbXmyE9kWsCWlykovm6Tb5Z5gZfLlQ0=;
+	b=1OMkrEN69SySnpQNaHqrc+HjwAU0UOtMnH8D9MmiGuuXSmlcHyHoJk77NpGZDQZrOLgw
+	 aoRFhxL3+mZjegdtVDiXcDPAldIT4mQLgfq84fOF8hqCfddTBZfUNNuLrh8HE4LZIFNWz
+	 FK+t7DxOudMCuZd3SlzBWXOZDd0YGhot1pBy66fXkUvAL8tbxpjbD4PjozPwBPNlT1hid
+	 b4crzwfmGZyyYPsLQIickg7sTjO2iLcSDzNQ4/OgZUbwqf6uIZt60nuS5/HfhnDFIyJgg
+	 v/yVg7e8QpgKKMwBDeHAbPcMRi+El/cjzJZDzcqV38sZhFv76GIKjTF7U8AF0bMbA2w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=galois.com;
+	spf=pass smtp.mailfrom=galois.com;
+	dkim=pass header.d=galois.com header.i=@galois.com header.a=rsa-sha256 header.s=google header.b=dX7OUuRm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4177D606A32D
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 19:00:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D91C4606A31D
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 19:01:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D91C4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=galois.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=galois.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E24m3Yj4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C07711F00A12;
-	Wed,  9 Dec 2026 19:00:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842858;
-	bh=EZVWNdoy66U/OUux+O4Zxnzl9UyvfWx+xBToxMRdLjY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E24m3Yj4qjXELEe/APFoU8DJo5nrCAaE0Cpz27Hrr+/ODF6p8OUqLt0u2mqlF862l
-	 RG9P6QSozkFs3iMQCttJ13D4BU873fEYsSaKgJoeow56vHSu/BDREc0sMgg1lgs7AR
-	 BZxV3jgOu7uqGoSpVN8j+4pippBjRR3JcYo2yJjYNg3Djz6bbZUYq6WqOHePHNORxr
-	 JCsPGM0wsVGUUY6QZQmF1jHt2uq+7nxlQy/miQBoPW86V97xj6bPhRvLvPLNuYs1sM
-	 Fgm6GIELO3CNbVErru/auRhY3ZNjuln1Tku3QEOiMOJZNoViZHjF/k1tWL/tUJE6m7
-	 kwaNH8lUwvlGA==
-Message-ID: <sashiko-outbox-259413@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v5 09/13] bpf, preload: add systemd-oomd style
- BPF OOM policy source
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
- Hocko" <mhocko@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Tejun Heo" <tj@kernel.org>
-Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song
- Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
- Olsa" <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "David Rientjes" <rientjes@google.com>, "Suren
- Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
- Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou" <zhouchuyi@bytedance.com>, "Yafang
- Shao" <laoar.shao@gmail.com>, "Lian Wang" <lianux.mm@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <20261209183232.2129429-10-bgardon@google.com>
-References: <20261209183232.2129429-1-bgardon@google.com>
- <20261209183232.2129429-10-bgardon@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=galois.com header.i=@galois.com header.a=rsa-sha256 header.s=google header.b=dX7OUuRm
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3874cf7625cso1718655eec.0
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 11:01:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796842867; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nMZ9IfFl9JGx7mjZ9Fa/KSHzFJEAkPyghtxZHUc73QM/XwOF4RR8AcVde8usOrFwNt
+         cbqeS5ojbJhyXtyDf1H1McdjnwRRQxX4pTjAE0E2rjOl2jlr2hg0xT4uwHhlN31v+375
+         mpwsGSeLgPOrRXeOvGFOS4gG1Zhd5LEtp5us0Cb29FbmAypoASxTKHo6qZprDwARmdbD
+         BqbBazDMBolUf2fpn9xrm6GFj6xmRvr4fSGwqEguTeVVAGevTiItjv0uRAAukw1/fKEK
+         b/B8rBQ8GD2AOofsCYNwz8XuByRH85xxsgInI5lie3PYYbJOV2d6bdstevtShIzHeQSz
+         VtDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=r4WL4i66D2ezVbXmyE9kWsCWlykovm6Tb5Z5gZfLlQ0=;
+        fh=nA4GeJLaAa/c5TDyeAsJdKyQTipIqGftkpGkjru1Klo=;
+        b=dWfRoqgF4YwVKNN0OoPbDRe+eJvIo7RGXfZOARcNPSbrjOfPHxCNzgb6hIfebQlQOw
+         v/G4RC9g2HlEpGWSqkfJr32jlXc3vLnwlbyre9E6c7VGwWRUup07KU4/t84qy3Hva108
+         V745ebHpjTyoeFFqPTGIsTeHSt57qFA9sw1PkVMkfrkXNfK6fVUJ8SiYC86m9DNGQu+m
+         xcV3qW52b72rePpP0fFgexV8JwuWkvjWzlew1nEEaejfin33wVoVj2glunkST34/mSBa
+         8rQinNMNlayICmcjfFvL494KDrPKPJuc5I10GsxlmRlXHs1avpibAXBxayiD69mqLjuM
+         JMog==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=galois.com; s=google; t=1796842867; x=1797447667; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r4WL4i66D2ezVbXmyE9kWsCWlykovm6Tb5Z5gZfLlQ0=;
+        b=dX7OUuRmmStkeoNvMC5QEMou2kYDk2DHS+vy5dXtVeIuQC3mbjePtRYEInJTQNP8X9
+         3v/LTsW7NnlrX4wLsOuWPGCU3kM3a4AxpzLQM0e2RIcCU7BY+jecSlB5GAm4xm5G2SRv
+         9pVFsCSREkuMGY3FmxKPY+qwNLSCb8T4YTrB69ACjXtpJEl5+F6PceOfSWwUvG/5zGnU
+         yXFEadLCt6xVp7LWt/g79gVITLormg3B1lav1+X9UXMiLVoouHoiH0U6JlCjXzv2WsTQ
+         s7NLBH6+e2fDluYsL917GR+QFWPLUq25V2Z6EatnikQO3X/qsiuRIoVf0sfz/orHhq7y
+         ncEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796842867; x=1797447667;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=r4WL4i66D2ezVbXmyE9kWsCWlykovm6Tb5Z5gZfLlQ0=;
+        b=IKcSkKWhox37bq1qAaAQMyewO8Tzc1eDbVpNFyx+EBL+TgIqdU2CTzXRPNMlJuejsu
+         3oHE2gopL0GRuKddqg9Nc3lyYiTU8QGclJRZbmmhNTiiLODvrYFl31naxIaFFKEGrnhA
+         v5Nl1RemJO1mX7EEn31V1djhBOIV5VwelQS+uqAqsJhdvN97+jJfDj7GRIo+xLyFjF6G
+         43cfC9F6fBCz2MtyUDMhhR+7yxIjS6LD4vscgnZa5SRVbU+eIB0pHo8Wph/2X4T/eIlF
+         Oz5A2Wl1VyLHJKshi4iMzhkVgVmT1qj7a9ug+RobLJIMdIzDpGCtORWgqHGVN84P9lPf
+         62DA==
+X-Gm-Message-State: AB4q+uGXjiSmv/ABakztfT70rj7DVQguxfDYA5juqwDM/DdYkWh+21HZ
+	+QdIV81/vdj9oOxyvRW9E2PC9/AEOo5mChcXqrlB5EEAtnwFvMgckZDFeAtdOQOgVIn3xqQnW0C
+	aTDmcEnPDHpuF/ORv1cGerMafiJM+nE0HTCVohQPVhA==
+X-Gm-Gg: AZFdTZcUJUlVSYR44dJ3N7lp3nhD/H9RfKOxCjiSyXiyhaFnqQVQlbRMs36oIG5kylI
+	iiAv+fGKXOpNBjCvf+lZGhLDqbnI8QGacdHAsRJO3Se2gFLpO3PpLOHAFUiD1cwtkBfm+S4DZt2
+	j5yUnlhwICWoSNRkIKu7VCmO6dZMyQBnwXktCXM+ycjdGtwGxnKnDpdI66LrPIpcb56eqno8+6m
+	pjZouiAqOy0rQFElBYzvoOwQlGgHyiAhYMn5MujEMgf0iqUxXLNmXi3v8aah+HBWisRM+MHrPhg
+	04frim6zKXOn5yIYyCX9fZDAkpiFafq1jSBSFitJeWSPbFm5SNt6DK594OMRbGBLpdLGgu2+giV
+	QdRziyo44zCT+3a+goQwv8no8bt6YiB9UMhl5NSa7HxZet+rEA9C5newoUnCKBImLqsNFHnICR1
+	5D7LDr/fRHioBzAC9aspXDBQs/HHM3JwrNsfpLqMw2MQ5OK/3jlNourbsRT7IEPN8S/IwVca4aF
+	736BP9BrzukBeOxfyzZaF/NVtfN7fdUWtAklfj+nj+d6g5S8rGfRWI1nzBIY5WoOB5/ajaQSaKJ
+	SLcMR9e4y/lAfHtCjY5g9JraB4WKp0IpiLWou/HSxudSMjxQCtv0qWJVFWxyMcxP9fcyj21Gl+M
+	ScKbwwboagY8JD4VD5xP9
+X-Received: by 2002:a05:7300:a59a:b0:386:c4bd:7ff0 with SMTP id
+ 5a478bee46e88-389bc54ff26mr4230175eec.13.1796842866671; Wed, 09 Dec 2026
+ 11:01:06 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -72,319 +106,107 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:00:56 +0000
+References: <CAJgWQApi88Ad7cPOFLLFgCc9pk0CURQ8K5KFpxHGZeujn-x7qg@mail.gmail.com>
+In-Reply-To: <CAJgWQApi88Ad7cPOFLLFgCc9pk0CURQ8K5KFpxHGZeujn-x7qg@mail.gmail.com>
+From: Langston Barrett <langston@galois.com>
+Date: Wed, 9 Dec 2026 14:00:54 -0500
+X-Gm-Features: Aa3M54r14oW0FjdaAE-p1LJd8ap0Ef0Ly8Zq_1YbYDmIuWVA56Dof2q_trFEcqA
+Message-ID: <CAJgWQAoKc=wUghUkbzJvNQs+voLH-MgsUqzDmtyG+FQeUpkeMw@mail.gmail.com>
+Subject: Re: bpf: tail call in interpreter results in OOB stack write
+To: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com
+Cc: bpf@vger.kernel.org
+Content-Type: multipart/mixed; boundary="000000000000c9af9c0662381403"
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] bpf: oomd_out_of_memory() checks cgrp->nr_descendants instead
-  of css_pos
-- [High] bpf: oomd_out_of_memory() ignores NUMA and cpuset OOM
-  constraints
-- [High] bpf: task_eligible() skips multithreaded processes with exited
-  leaders
-- [High] bpf: mem_cgroup_has_oom_target() misses exiting OOM victims
-  during exit_mm()
-- [Medium] bpf: oom_mm_is_active() ignores BPF_CORE_READ_INTO() errors
-  and fails open
-- [Medium] bpf: memory.oom.group candidates ignore descendant
-  OOMD_PREFERENCE_OMIT
-- [Medium] bpf: in-place oomd_decisions writes race readers and leave
-  stale terminate_ret
-- [Medium] bpf: oomd_pgscan_delta() inflates scores after 4096-entry LRU
-  eviction
-- [Medium] bpf: quadratic subtree rescans in oomd_out_of_memory() under
-  oom_lock
-- [Medium] bpf: unfiltered dying and empty memcg walks cause
-  css_set_lock storms
-- [Low] bpf: oomd_effective_preference() drops policies deeper than 16
-  levels
---
+--000000000000c9af9c0662381403
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-commit 6ea7f5e089c63f08d3d5885957bf4d8f95422b68
-Author: Ben Gardon <bgardon@google.com>
+Apologies for the malformed patch, here's an updated version that
+addresses the feedback from Sashiko.
 
-bpf, preload: add systemd-oomd style BPF OOM policy source
+On Wed, Dec 9, 2026 at 12:05=E2=80=AFPM Langston Barrett <langston@galois.c=
+om> wrote:
+>
+> Hi there -
+>
+> This bug was discovered by an LLM, but this email is written by a
+> human. Following the security bug reporting guidelines, I'm treating
+> this as public. I have a reproducer available upon request.
+>
+> Line numbers are relative to b83b037f934ea2bca81cc159e11e6814bb435ac7
+> in torvalds/linux on GitHub.
+>
+> When an eBPF program performs a call, it must reserve sufficient stack
+> space for the callee. For dynamic tail calls, the kernel can't know
+> how much stack space is sufficient ahead of time. From fixups.c:
+>
+> > If we tail call into other programs, we cannot make any assumptions sin=
+ce they can be replaced dynamically during runtime in the program array.
+>
+> Thus, at fixups.c:2272 in `bpf_do_misc_fixups`, the verifier
+> conservatively sets `prog->aux->stack_depth =3D MAX_BPF_STACK`. However,
+> at 2782, the stack depth is reset to `subprogs[0].stack_depth`, which
+> may be smaller. This smaller size is used in
+> `bpf_prog_select_interpreter` at core.c:2645. This becomes the size of
+> an allocation made on the *kernel's own* stack to hold the eBPF stack,
+> so a normal eBPF stack write becomes an OOB kernel stack write.
+>
+> Here's a snippet of the KASAN report:
+>
+> BUG: KASAN: stack-out-of-bounds in ___bpf_prog_run+0x150c/0x39f0
+> Write of size 8 at addr [...] by task loader/35
+>
+> The repro requires loading eBPF programs, which generally only an
+> administrator can do. However, if eBPF programs of the right shape are
+> loaded and attached to a listening socket as a socket filter, I
+> believe that the bug may be triggered remotely over the network. It
+> requires CONFIG_BPF_SYSCALL=3Dy, CONFIG_BPF_JIT_ALWAYS_ON=3Dn, and
+> net.core.bpf_jit_enable=3D0 to hit the interpreter path instead of the
+> JIT.
+>
+> I've attached:
+>
+> - A snippet of a log from a run of the reproducer against
+> 4df3737acb8f5e3a8728d9669edfa0f738f7c05c (after 7.4.0-rc5) in QEMU,
+> full log available on request
+> - A simplistic candidate patch
+>
+> It appears that this bug was introduced in v6.9-rc1 in
+> 011832b97b311bb9e3c27945bc0d1089a14209c9.
+>
+> Please let me know if there's any additional information I can
+> provide, or how I can improve my bug reports in the future. Thank you
+> for your hard work as maintainers!
+>
+> - Langston
 
-This commit adds a standalone systemd-oomd style BPF OOM policy under
-kernel/bpf/preload/oom/reactive-systemd-oomd/ that ranks leaf and
-memory.oom.group cgroups by pgscan delta with memory.current as a
-tie-breaker, honoring optional per-cgroup OMIT and AVOID preferences.
+--000000000000c9af9c0662381403
+Content-Type: application/octet-stream; name="tailcall-stack-depth.patch"
+Content-Disposition: attachment; filename="tailcall-stack-depth.patch"
+Content-Transfer-Encoding: base64
+Content-ID: <f_mxghssz30>
+X-Attachment-Id: f_mxghssz30
 
-> diff --git a/kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.bpf.c b/ke=
-rnel/bpf/preload/oom/reactive-systemd-oomd/oomd.bpf.c
-> new file mode 100644
-> index 0000000000000..c89d7560886d2
-> --- /dev/null
-> +++ b/kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.bpf.c
-> @@ -0,0 +1,555 @@
-
-[ ... ]
-
-> +static bool oom_mm_is_active(struct mm_struct *mm)
-> +{
-> +	unsigned long flags =3D 0;
-> +
-> +	if (!mm)
-> +		return false;
-> +
-> +	BPF_CORE_READ_INTO(&flags, mm, flags.__mm_flags[0]);
-> +	return !(flags & (1UL << MMF_OOM_SKIP));
-> +}
-
-[Severity: Medium]
-Can oom_mm_is_active() fail open when BPF_CORE_READ_INTO() returns an error?
-
-task_eligible() reads task->mm without holding task_lock(), and mm_cachep
-does not use SLAB_TYPESAFE_BY_RCU, so an exiting task can concurrently free
-its mm_struct via exit_mm() -> __mmdrop() while oom_mm_is_active() probes
-it.  If bpf_probe_read_kernel() faults, flags stays 0 and the negated
-MMF_OOM_SKIP check returns true, treating a dying task as eligible or
-causing oomd_out_of_memory() to back off without killing a victim.
-Returning false when BPF_CORE_READ_INTO() fails avoids failing open.
-
-> +
-> +static __u8 oomd_effective_preference(struct cgroup_subsys_state *css,
-> +				      struct cgroup_subsys_state *root_css)
-> +{
-> +	__u8 pref =3D OOMD_PREFERENCE_NONE;
-> +	struct cgroup_subsys_state *cur =3D css;
-> +	int i;
-> +
-> +	for (i =3D 0; i < OOMD_MAX_ANCESTOR_DEPTH && cur; i++) {
-
-[Severity: Low]
-Does capping the ancestor walk at OOMD_MAX_ANCESTOR_DEPTH silently drop
-inherited OMIT and AVOID policies in deeper cgroup hierarchies?
-
-Default cgroup v2 nesting depth is unbounded (INT_MAX), so cgroups nested 16
-or more levels below an ancestor with an oomd_policies entry are treated as
-OOMD_PREFERENCE_NONE and can be OOM-killed.  Using bpf_for_each(css, ...)
-with BPF_CGROUP_ITER_ANCESTORS_UP handles arbitrary cgroup depths.
-
-[ ... ]
-
-> +	/* Skip tasks without a live address space or already reaped (MMF_OOM_S=
-KIP). */
-> +	mm =3D BPF_CORE_READ(task, mm);
-> +	if (!oom_mm_is_active(mm))
-> +		return false;
-
-[Severity: High]
-Does checking only task->mm on tasks yielded by CSS_TASK_ITER_PROCS skip
-multithreaded processes whose thread-group leader has exited?
-
-Both mem_cgroup_has_eligible_task() and oomd_terminate_memcg() iterate with
-CSS_TASK_ITER_PROCS, which skips non-leader threads and keeps yielding a
-zombie leader while worker threads remain alive.  Once the leader calls
-exit_mm(), its task->mm is NULL even though sibling threads still hold an
-active mm, so task_eligible() rejects it and the cgroup is skipped as
-ineligible.
-
-An unprivileged process can trigger this with pthread_create() followed by
-pthread_exit() from main, forcing unrelated cgroups to be OOM-killed
-instead.  Iterating live threads with flags 0 (relying on the existing tgid
-deduplication in oomd_terminate_memcg()) avoids missing these processes.
-
-[ ... ]
-
-> +/* Return true if any task in memcg (or its descendants) is already exit=
-ing via OOM. */
-> +static bool mem_cgroup_has_oom_target(struct mem_cgroup *memcg)
-> +{
-> +	struct cgroup_subsys_state *pos;
-> +	struct task_struct *task;
-> +	bool has_target =3D false;
-> +
-> +	bpf_for_each(css, pos, &memcg->css, BPF_CGROUP_ITER_DESCENDANTS_PRE) {
-> +		struct mem_cgroup *m =3D bpf_get_mem_cgroup(pos);
-> +
-> +		if (!m)
-> +			continue;
-> +		bpf_for_each(css_task, task, &m->css, CSS_TASK_ITER_PROCS) {
-> +			if (oom_mm_is_active(BPF_CORE_READ(task, signal, oom_mm))) {
-> +				has_target =3D true;
-> +				break;
-> +			}
-> +		}
-
-[Severity: High]
-Will mem_cgroup_has_oom_target() miss an exiting OOM victim while it is
-tearing down its address space in exit_mm()?
-
-In do_exit(), exit_signals() sets PF_EXITING and drops signal->live to zero
-well before exit_mm() frees pages and sets MMF_OOM_SKIP.  Without
-CSS_TASK_ITER_WITH_DEAD, css_task_iter_advance() skips tasks with
-PF_EXITING and signal->live =3D=3D 0, so concurrent OOM invocations fail to=
- back
-off, overwrite oomd_decisions, and prematurely kill additional cgroups.
-
-mem_cgroup_scan_tasks() passes CSS_TASK_ITER_PROCS |
-CSS_TASK_ITER_WITH_DEAD for this reason; bpf_iter_css_task_new() currently
-rejects CSS_TASK_ITER_WITH_DEAD with -EINVAL and would also need to allow
-it.
-
-[ ... ]
-
-> +static __u64 oomd_pgscan_delta(__u64 cgid, __u64 pgscan)
-> +{
-> +	__u64 *last =3D bpf_map_lookup_elem(&oomd_pgscan_state, &cgid);
-> +	__u64 delta =3D pgscan;
-> +
-> +	if (last) {
-> +		if (pgscan >=3D *last)
-> +			delta =3D pgscan - *last;
-> +		*last =3D pgscan;
-> +	} else {
-> +		bpf_map_update_elem(&oomd_pgscan_state, &cgid, &pgscan, BPF_ANY);
-> +	}
-> +
-> +	return delta;
-> +}
-
-[Severity: Medium]
-Can eviction from the 4096-entry oomd_pgscan_state LRU map inflate pgscan
-deltas for long-lived cgroups?
-
-When more than 4096 candidate cgroups exist (or an unprivileged delegated
-subtree creates them), evicting an older cgroup causes its next lookup to
-miss and fall back to its entire cumulative lifetime pgscan as delta.  That
-biases OOM selection toward innocent long-lived cgroups ahead of newly
-created memory hogs whose incremental delta is smaller.
-
-[ ... ]
-
-> +	if (root_memcg)
-> +		root_memcg =3D bpf_get_mem_cgroup(&root_memcg->css);
-> +	else
-> +		root_memcg =3D bpf_get_root_mem_cgroup();
-
-[Severity: High]
-Shouldn't oomd_out_of_memory() check oc->constraint before selecting victims
-on global OOMs?
-
-out_of_memory() invokes bpf_handle_oom() for global OOMs constrained by
-CONSTRAINT_CPUSET or CONSTRAINT_MEMORY_POLICY, where the in-kernel selector
-filters tasks with oom_cpuset_eligible().  Neither oomd_out_of_memory() nor
-bpf_oom_kill_process() checks node eligibility, so a constrained OOM on one
-NUMA node (for instance via MPOL_BIND) can repeatedly kill unrelated cgroups
-on healthy nodes while freeing no memory on the constrained node.
-
-Returning 0 when oc->constraint is CONSTRAINT_CPUSET or
-CONSTRAINT_MEMORY_POLICY falls back safely to the kernel OOM selector.
-
-[ ... ]
-
-> +	decision =3D bpf_map_lookup_elem(&oomd_decisions, &zero);
-> +	if (decision)
-> +		__builtin_memset(decision, 0, sizeof(*decision));
-> +
-> +	bpf_mem_cgroup_flush_stats(root_memcg);
-
-[Severity: Medium]
-Can updating oomd_decisions in place expose transient or inconsistent state
-to userspace readers?
-
-Zeroing the live array element before sleeping in
-bpf_mem_cgroup_flush_stats() and overwriting target_cgid on every
-intermediate candidate lets concurrent BPF_MAP_LOOKUP_ELEM readers observe
-all-zero, partial, or non-winning records.  Separately, in
-oomd_terminate_memcg(), if an earlier retry writes a negative errno to
-decision->terminate_ret and a later retry backs off on an active
-signal->oom_mm, terminated_pid is set without resetting terminate_ret to 0.
-
-Building the decision in a local struct on the stack (resetting
-terminate_ret to 0 on retry backoff) and writing it to the map once at
-completion avoids both issues.
-
-> +
-> +	bpf_rcu_read_lock();
-> +	bpf_for_each(css, css_pos, &root_memcg->css,
-> +		     BPF_CGROUP_ITER_DESCENDANTS_POST) {
-> +		struct cgroup *cgrp =3D BPF_CORE_READ(css_pos, cgroup);
-> +		bool is_leaf, is_oom_group;
-> +
-> +		/* A cgroup is a live leaf when it has no live descendants. */
-> +		is_leaf =3D BPF_CORE_READ(cgrp, nr_descendants) =3D=3D 0;
-
-[Severity: High]
-Should leaf detection check css_pos->nr_descendants instead of
-cgrp->nr_descendants?
-
-struct cgroup::nr_descendants counts every child cgroup regardless of
-enabled controllers, whereas this loop only visits memory-controller CSSes.
-A memory leaf cgroup with memory.oom.group disabled and any threaded or
-non-memory child (such as a cpu/pids-only child or an unprivileged mkdir()
-in a delegated subtree) has cgrp->nr_descendants > 0, so it is skipped while
-its children have no memory CSS to visit.  All tasks in that memcg become
-invisible to the policy, forcing unrelated cgroups to be OOM-killed instead.
-
-> +
-> +		memcg =3D bpf_get_mem_cgroup(css_pos);
-> +		if (!memcg)
-> +			continue;
-
-[Severity: Medium]
-Can unfiltered walks over dying and empty memcgs cause css_set_lock
-contention storms on OOM?
-
-Dying memcgs pinned by lingering page cache or slab stay on parent->children
-until their final reference drops, and bpf_get_mem_cgroup() uses
-css_tryget() rather than css_tryget_online(), so it returns non-NULL for
-them.  Both mem_cgroup_has_oom_target() and oomd_out_of_memory() then open
-css_task iterators (allocating from bpf_global_ma and taking the global
-IRQ-disabling css_set_lock) on every dying, empty, and non-leaf memcg inside
-unbroken bpf_rcu_read_lock() sections under oom_lock, while also inflating
-skipped_ineligible and skipped_omit.
-
-Filtering on CSS_ONLINE and css->nr_populated_csets / nr_populated_children
-avoids touching css_set_lock for these cgroups.
-
-> +
-> +		is_oom_group =3D BPF_CORE_READ(memcg, oom_group);
-> +		if (!is_leaf && !is_oom_group) {
-> +			bpf_put_mem_cgroup(memcg);
-> +			continue;
-> +		}
-> +
-> +		cgid =3D cgroup_id(cgrp);
-> +		preference =3D oomd_effective_preference(css_pos, &root_memcg->css);
-
-[Severity: Medium]
-Can a non-leaf memory.oom.group candidate bypass OOMD_PREFERENCE_OMIT on one
-of its descendants?
-
-oomd_effective_preference() only walks upward toward root_css, and neither
-mem_cgroup_has_eligible_task() nor oomd_terminate_memcg() checks
-oomd_policies when descending into children.  If a parent has
-memory.oom.group enabled and a child is marked OOMD_PREFERENCE_OMIT, the
-parent can still be scored using the child's hierarchical usage and
-selected, causing oom_kill_process() to recursively kill every task in the
-subtree including the protected child.
-
-[ ... ]
-
-> +		if (!mem_cgroup_has_eligible_task(memcg)) {
-> +			if (decision)
-> +				decision->skipped_ineligible++;
-> +			bpf_put_mem_cgroup(memcg);
-> +			continue;
-> +		}
-
-[Severity: Medium]
-Does calling mem_cgroup_has_eligible_task() inside the post-order walk cause
-quadratic subtree rescans under oom_lock?
-
-For every leaf and memory.oom.group candidate,
-mem_cgroup_has_eligible_task() launches a fresh pre-order walk over the
-entire subtree and opens a css_task iterator on each descendant, repeatedly
-allocating from bpf_global_ma and taking global css_set_lock inside a single
-bpf_rcu_read_lock() section.  In hierarchies with nested memory.oom.group
-cgroups, this scales quadratically, stalling oom_lock and extending RCU
-critical sections.
-
-Because the outer walk is already post-order, descendant eligibility could
-be propagated bottom-up in a single pass instead of re-walking subtrees.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209183232.2129=
-429-1-bgardon@google.com?part=3D9
+RnJvbSAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBMYW5nc3RvbiBCYXJyZXR0IDxsYW5nc3Rvbi5iYXJyZXR0QGdt
+YWlsLmNvbT4KRGF0ZTogV2VkLCA5IERlYyAyMDI2IDE4OjM4OjA0ICswMDAwClN1YmplY3Q6IFtQ
+QVRDSCB2Ml0gYnBmOiBQcmVzZXJ2ZSBpbnRlcnByZXRlciBzdGFjayBkZXB0aCBmb3IgdGFpbCBj
+YWxscwoKVGhlIGludGVycHJldGVyIHJ1bnMgYSB0YWlsLWNhbGwgdGFyZ2V0IG9uIHRoZSBjYWxs
+ZXIncyBzdGFjay4gVGhlCnZlcmlmaWVyIHJlc2VydmVzIE1BWF9CUEZfU1RBQ0sgZm9yIGEgdGFp
+bCBjYWxsZXIsIGJ1dCBhIGxhdGVyIGFzc2lnbm1lbnQKb3ZlcndyaXRlcyB0aGF0LgoKS2VlcCB0
+aGUgbGFyZ2VyIGRlcHRoIHdoZW4gZmluYWxpemluZyB0aGUgbWFpbiBwcm9ncmFtJ3Mgc3RhY2sg
+ZGVwdGguCgpGaXhlczogMDExODMyYjk3YjMxICgiYnBmOiBJbnRyb2R1Y2UgbWF5X2dvdG8gaW5z
+dHJ1Y3Rpb24iKQpTaWduZWQtb2ZmLWJ5OiBMYW5nc3RvbiBCYXJyZXR0IDxsYW5nc3Rvbi5iYXJy
+ZXR0QGdtYWlsLmNvbT4KLS0tCiBrZXJuZWwvYnBmL2ZpeHVwcy5jIHwgMyArKy0KIDEgZmlsZSBj
+aGFuZ2VkLCAyIGluc2VydGlvbnMoKyksIDEgZGVsZXRpb24oLSkKCmRpZmYgLS1naXQgYS9rZXJu
+ZWwvYnBmL2ZpeHVwcy5jIGIva2VybmVsL2JwZi9maXh1cHMuYwotLS0gYS9rZXJuZWwvYnBmL2Zp
+eHVwcy5jCisrKyBiL2tlcm5lbC9icGYvZml4dXBzLmMKQEAgLTI3NjUsNyArMjc2NSw4IEBAIGlu
+dCBicGZfZG9fbWlzY19maXh1cHMoc3RydWN0IGJwZl92ZXJpZmllcl9lbnYgKmVudikKIAkJaW5z
+bisrOwogCX0KIAotCWVudi0+cHJvZy0+YXV4LT5zdGFja19kZXB0aCA9IHN1YnByb2dzWzBdLnN0
+YWNrX2RlcHRoOworCWVudi0+cHJvZy0+YXV4LT5zdGFja19kZXB0aCA9IG1heF90KHUzMiwgZW52
+LT5wcm9nLT5hdXgtPnN0YWNrX2RlcHRoLAorCQkJCQkgICAgc3VicHJvZ3NbMF0uc3RhY2tfZGVw
+dGgpOwogCWZvciAoaSA9IDA7IGkgPCBlbnYtPnN1YnByb2dfY250OyBpKyspIHsKIAkJaW50IHN1
+YnByb2dfc3RhcnQgPSBzdWJwcm9nc1tpXS5zdGFydDsKIAkJaW50IHN0YWNrX3Nsb3RzID0gc3Vi
+cHJvZ3NbaV0uc3RhY2tfZXh0cmEgLyA4Owo=
+--000000000000c9af9c0662381403--
