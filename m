@@ -1,45 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796812138;
-	b=M0NCgid6WibqsEa2R/XdJ/FzfHEKEyksGBZvYQrSuTZ77VW/Hy/4vVm3otQsDYkNh+bW
-	 n01WJwRXRpM54Nw92SwwPfALcj7WMoQT9/sBOilrRoerifhOHeW2+TsguE5nHmhPNAsKc
-	 rFWY3yl6kgiNTgK0MCRadj8OAp4Z6WQBAR2Ufi7mzaehqrc2LG33TlxUuJb/cZTsjV8Ji
-	 fKRoMZuNzRjjqqqg40Q9LoHPTMOxTnNhYRPP4jRrI9uwSHFLt0an0cxQeFeWiM4CDRPF1
-	 HLFqLPEs3gPyGVxIk39x19BSJipHJnLHzvL9tEmAxjxRQ65vV48NFTPXg1DsjAqUJLg==
+	t=1796812335;
+	b=aGkE3VpTcD3n5T/sYV2UMvHfDOxEjc887riLFJqXgiUSuDS/lepZ46iedhv9RRe8py36
+	 NHVriUcGY9yebox8f9QcqAZld5Wm/zoAQK4Ss3+2Fg6NqPVIW1Y1JTe7HSQn9aXjIZNMF
+	 CHTHXHDlb9Qp6EN5vbK9OTNHoHDnF7qC2U76ZXQmH2lrXIBu0nC2J+ntKWv6NdHTxYFJ1
+	 vBo55DtH2o456P/jcHpM5B5x8cusphfTC8g0M0q34DN5FJuk0yGblCCdj4iPQCn7pckTl
+	 9n/xV75ZZmaP6m2Ddx7Nd4LGX+gO6BIhkNNMxvHYTNb2wIddygUMijrU/vxiXiTYAeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812138;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=JRBkQmWBn60cJOZrEdVwMv2LreU1VemoC1xCSM+hUs8=;
-	b=k1EbxmvagrzUJ03IcUCos9eIlVBN5UzjndE4WmpYsOvw/s6Xmct5AIO6TLl/VgW5bL2k
-	 fFKCiViHKFdYvr58dT2qWgmWHpNm6tQMl9a7VcF5xGIRQHwmGAVQr8Eajl19eGnebdMia
-	 vNNchAZJBansSPHDRvapFdokOncknl0vLMITKjBXIreThXMPgpXlm1IzRgZLXV+6yXy7H
-	 A2czSq7h8keaTHVNowzdXeYO9IJ14nKapUfi4WWA47wKTvcOC5KXGcoEOzcXRgwTlR3xC
-	 aGRiaYy8Ac+039wH5qF1D1bkG+LEh0dUe2Vx8P4kGAj32e9B6ZxYqEJOi2Lpu9/FQtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812335;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oOoixRKX9W9JF17RCUKhm5zp2/CrrFkgnqdyvaoKEiQ=;
+	b=L06m6Zs1hi0wHMbDhh8IfrQgfPc4j+1nkx7lPlZ3XYXJV58oPTl2KxvcdmMzh+M7g+lW
+	 pmLzDM726kQg7WvB/EOr9ixaGpcWHZ85+IhkANhJW5ny0be3QeYUs6dqmmMl14RYv46WG
+	 vOZ8Q0bqypiF85B0NBiz+lKao2UlP8VJte6JosUNXWSANE4Wey6MnYsQ+dbz5lnZ5BWnP
+	 rqbU60F2Vg7FMei6D/mlmlja06JjnlRjRcUGfGMMmZlnxytlbPH06/pfU2x2AIBAdfH1G
+	 0XU1hbim9mW+dCYVX0NRNr9A/bnLs6Y8KJ5M0QRdfhYYcRmTSZm3Ln6wrqXfs3ABBFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=em7E7Lii;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=pumputis.org;
+	spf=pass smtp.mailfrom=pumputis.org;
+	dkim=pass header.d=pumputis.org header.i=@pumputis.org header.a=rsa-sha256 header.s=fm1 header.b=JwCsK0oW;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AOPH6luK;
+	arc=none smtp.remote-ip=202.12.124.151
+Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451C8606A31D;
-	Wed,  9 Dec 2026 10:28:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647A7606A31D
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 10:32:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 647A7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pumputis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pumputis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=em7E7Lii
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 887061F0092B;
-	Wed,  9 Dec 2026 10:28:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796812138;
-	bh=JRBkQmWBn60cJOZrEdVwMv2LreU1VemoC1xCSM+hUs8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=em7E7LiiI1COYb2ZcD1e1qXZ3Hp+cHAt5q6Gwt9YnQNMLXU95BEJVPu441JA/DE8h
-	 a8GHQEv25g15P/EyGXThNbAF/uTJPWw19b37uiDhtCgjdvxbIQDzDBXLb2RoLiC3+S
-	 7hZgbBpmMEUhyK6hR3OQU6YTx/MhZsi6KLa0Hx97ZfxvUt3t/BA4N31p65ZX+Dg1OS
-	 rSpiSLExH0hPIPUPfWvu+SlhCZcqE0Q5yzpd6JcSSRXbHfVlfUw1Z2FitxsLlCcQ4A
-	 bZgwwqrhIFNnV8UWlrXfZ2aMyPsMn6q5YmLw1x0RsYcjTPgu64BIPPOzKgAZxv23aQ
-	 zutMerdrbtSDg==
-Content-Type: multipart/mixed; boundary="===============2406233966518071368=="
+	dkim=pass (2048-bit key, unprotected) header.d=pumputis.org header.i=@pumputis.org header.a=rsa-sha256 header.s=fm1 header.b=JwCsK0oW;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AOPH6luK
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.stl.internal (Postfix) with ESMTP id 5C9691D000E3
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 05:32:13 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-10.internal (MEProxy); Wed, 09 Dec 2026 05:32:13 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pumputis.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm1; t=1796812333; x=1796898733; bh=oOoixRKX9W9JF17RCUKhm
+	5zp2/CrrFkgnqdyvaoKEiQ=; b=JwCsK0oWUtiFF8A8HvYPwFAoHotVhIHYNxnZT
+	hVnCHJWbGjd70i0KqRUZMTa42IsAraBNlDkCx64qiuxk3U5kgVlgwOTe9OKD1NTp
+	hlc5k8HjQmQ/Pk8awElX1YHu18qZD5JdU0Fd1lCl69uPvvPHY02ck46ayR7nnmNY
+	Ce+Vx9itmDYKf6ZKGEzlaL14w2AU6OU8y3r6ZzQwloCPtw4IdDM0idKuncPYD+au
+	z9uG7Sn4pjJqyK8WqtdVNxwtd2EV1UMEqGPQjV38a9jjfmiz/UWaEBgpnQRiuRD+
+	0h07xQsWFOrx8RGJ41WWrxE0yhNt9A6b9w3MLTQRy/WrrLXrg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796812333; x=1796898733; bh=oOoixRKX9W9JF17RCUKhm5zp2/CrrFkgnqd
+	yvaoKEiQ=; b=AOPH6luKgtuh30AWDpRj1rOrejoGeOrQw1uIolJwF3RAH8vnZD5
+	Ud95o6X7IaFA5JQCLHIwvY9p4Ovii3HOV49uc/8E1NO7aI7NeXJENo06Mm+d5t7Y
+	SEnehmpZ87Ct+Ff2VL1p330raYRj3F6GF2XLmH1xWKOHEUUnOCtr4udKK01+jyZH
+	B5fIcje2ylv7svP2UJdw+SygK8Y6RixGKUsQm2qVpkHop3NEvskeP3p0rx941cAE
+	LgeBVEdLYztnPl/7Q56eewoczfVU8WwrdTCxMc1og9+Dnu22uqAJUfRrCgyz1fCy
+	a2kXHFbz+hBY4bFtl1UOzW/6fifNV1FP6Eg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pumputis.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796812333; d=pumputis.org;
+	mf=PG1hcnR5bmFzQHB1bXB1dGlzLm9yZz4=;
+	rt=PGJwZkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:v59uvT7yFydxsGB94I6F3S7FgwI+GqVs8RE7qCbhLjG/kkH
+	t3bcKuEOxCf2Nia/9yTETCcGea3zOk7oKjlMmlWz+I3mfu5ap3djrkTHPNIk6gNK
+	vesbqWxxXF1dVQw23mIqq/Yyas3aNmOPmpgswR07GKAiz+A4Rs5S2meXiRQs7PSK
+	gdSyGFz8xbe9KGEeNmoLuvsqy7n4PHHsf6GXE2ZxoInlEEgi2BqrQqmAxL4NmI0X
+	UnME7ygwUYXU1LO+fM/d3MLjNXoLwD2yx1qUcxAwoMPY4GAOrkng5z4RTZpgTXTp
+	FqjYOilXKW8NOzq+9JSKOhzbd2ENdvw51rvEhiQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:lRQk6AunFRnwiTmo4a6ot8o0saopzuuZ4TBP9HLWBXM=:ZxSnAdoSwJXAIlJ7iwY2IFvbeVTfHrLgtBypUZlOc9U=;
+X-ME-Sender: <xms:LC4Za2wgCCSF1HcS6_CLqGDvy0zdpA5bzJa6qEnk6LmUfIXXdT1oYQ>
+    <xme:LC4Za-FAWO2aN0OeWHj6l_JS0Nuxc500m3rMLzmVMDhOTosZON0jrHnwQEVXm-iS9
+    ldcSFxJLYa8zICs3meJaEX7U_IkWn8msrBtTEboOsjc5yUbk-k8_urY>
+X-ME-Received: <xmr:LC4Zazv_mg4ChC5qM3afkl5r3t_0UzprnoXXT0AXn4Mdkiuc_k4oh36yT5FbgpCNoo1QfDkYQJM>
+X-ME-Proxy-Cause: dmFkZTGs3nJgMt+jfmzuL556HYjLK/RyuX9cJdtwixMe0IH60O55Go0ZZUl5Wwjdiz6tRR
+    cL9c/O6vte6NzlsKnMl8G6nFiKYoMyoJRGcgCxcStg8BCnDZrwkVxm4uMH16095WpMcxRt
+    KFlLJId2nwR70FzXPCKQgKf5OFW6wKNb0pNPbviZ98rzdskfPUh5usr86CNeY4mtL5nzfC
+    fpArBpV1kKY9icprOVZR+i7u/m5snEglqcjpYwIuyHwGHMeZkrsiuL/9dAhThHGflOhhHn
+    QjoTyTP+U9TLBo+8bJegOu0WykD3vnh4ytfT640lx2zLxHvjUWJ/Fg9zW2C2AqDDEZ57NM
+    GxmogIviAXEiTFdqPL+yV6zme4lEDs4atodkgB9ApS9jHx15OcjuX6yPNOFAj2Hrv8wyD1
+    ZzN3BvLN1buZOJwNWYr3sd8oxjZaB/sR0phcjt+hsGjxOe1eHsZjD0t4d8WyTLDNTzEK8b
+    JazQp2oaJQpVh5cBUHLEJmqPevmj2QbUkSvtKS+moQvCJ0TF8g5JptZH7rqjq5ik9j3kWp
+    tzFFAecSldCz3noc/EG05yu+/9uJA9Ygkn4eSzEiG9Hc6Yliz2yVILn16eETuWezOOjioG
+    MQb0Gz9bUSMYdvqB8TNE3CGcje3QdZDZt8pyxGB6OLcDAmGRq0TTEVeV3RlQ
+X-ME-Proxy: <xmx:LC4Za2DrXyBBIbqNaGACI0t8f3V7mc5h-UXjks89XE4VICm5_wsntg>
+    <xmx:LC4Za2AOWnlI9g7ASiLfi1OdlekeqvQzxFD6Jw7DZYUYaaTa5vjX4g>
+    <xmx:LC4Za4owwT_kRXNhGknZrsZClUp80vGmK4i_bGpFom0OLZk7EknNSg>
+    <xmx:LC4Za5G0ruv1MRYfYXPVBXBFyujM0pMmGO8mrA8Xi3qwLyzzkX0pvQ>
+    <xmx:LS4Za13JcMpeKGMQ01zW5aaYQTsFUUW5fqb8DZFUb5UaztvqIbAfSfIP>
+Feedback-ID: i1781490e:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 9 Dec 2026 05:32:10 -0500 (EST)
+From: Martynas Pumputis <martynas@pumputis.org>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	martin.lau@linux.dev,
+	eddyz87@gmail.com,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	john.fastabend@gmail.com,
+	memxor@gmail.com,
+	jolsa@kernel.org,
+	Martynas Pumputis <martynas@pumputis.org>
+Subject: [PATCH bpf-next 0/4] bpf: Allow syscall progs to find and open BPF programs
+Date: Wed,  9 Dec 2026 11:31:29 +0100
+Message-ID: <20261209103133.599935-1-martynas@pumputis.org>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,107 +130,43 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <ca1add41a24cfc38e56d466c9cc31887a306727bfe80607325976ca07eb56a89@mail.kernel.org>
-In-Reply-To: <20261209094532.72177-1-jiayuan.chen@linux.dev>
-References: <20261209094532.72177-1-jiayuan.chen@linux.dev>
-Subject: Re: [PATCH bpf v2] bpf, sockmap: Disable the stream parser
-From: bot+bpf-ci@kernel.org
-To: jiayuan.chen@linux.dev,bpf@vger.kernel.org
-Cc: jiayuan.chen@linux.dev,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com,willemb@google.com,horms@kernel.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,shuah@kernel.org,jakub@cloudflare.com,rhkrqnwk98@gmail.com,mhal@rbox.co,mattia.meleleo@coralogix.com,kuniyu@google.com,linux-kernel@vger.kernel.org,netdev@vger.kernel.org,linux-kselftest@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed,  9 Dec 2026 10:28:57 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
 
---===============2406233966518071368==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+A signed loader that runs as a syscall program cannot pick its
+fentry/fexit targets itself - it can neither enumerate programs nor open
+one by ID.
 
-> bpf, sockmap: Disable the stream parser
+The use case is pwru [1] under shirudo [2], which runs pwru's tracing as
+a signed loader on the target. To follow skbs through BPF programs as
+well, e.g. a Cilium datapath, the loader has to find the programs that
+handle skbs and load pwru's fentry against each of their functions. That
+needs an iterator over programs and an fd for attach_prog_fd.
 
-TL;DR: Nits only: after removing the stream parser tests, leftover dead
-selftest code remains (strp parameter, prog_stream_parser/parser_map,
-skb_use_parser, txmsg_omit_skb_parser). Could it be dropped too?
+Patch 1 allows BPF_PROG_GET_FD_BY_ID through bpf_sys_bpf(). Patch 3 adds
+an open-coded iterator over programs, bpf_iter_bpf_prog_{new,next,destroy}(),
+for syscall programs only.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-> --- a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
+[1] https://github.com/cilium/pwru
+[2] https://github.com/shirudo-dev/shirudo
 
-[ ... ]
+Martynas Pumputis (4):
+  bpf: Allow BPF_PROG_GET_FD_BY_ID from syscall progs
+  selftests/bpf: Test BPF_PROG_GET_FD_BY_ID from a syscall prog
+  bpf: Add open-coded iterator over BPF progs
+  selftests/bpf: Test the BPF program iterator
 
-> @@ -1432,8 +1430,6 @@ void test_sockmap_basic(void)
->  		test_sockmap_zc();
->  	if (test__start_subtest("sockmap recover"))
->  		test_sockmap_copied_seq(false);
-> -	if (test__start_subtest("sockmap recover with strp"))
-> -		test_sockmap_copied_seq(true);
+ kernel/bpf/prog_iter.c                        |  94 ++++++++++++++-
+ kernel/bpf/syscall.c                          |   1 +
+ .../testing/selftests/bpf/bpf_experimental.h  |   5 +
+ .../testing/selftests/bpf/prog_tests/iters.c  |  82 +++++++++++++
+ .../selftests/bpf/prog_tests/syscall.c        |  44 +++++++
+ .../selftests/bpf/progs/iters_bpf_prog.c      | 109 ++++++++++++++++++
+ .../bpf/progs/iters_bpf_prog_failure.c        |  82 +++++++++++++
+ tools/testing/selftests/bpf/progs/syscall.c   |  16 +++
+ 8 files changed, 432 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/bpf/progs/iters_bpf_prog.c
+ create mode 100644 tools/testing/selftests/bpf/progs/iters_bpf_prog_failure.c
 
-This isn't a bug, but now that the "sockmap recover with strp" subtest is
-gone, test_sockmap_copied_seq() is only called with strp set to false.
+-- 
+2.43.0
 
-Could the strp parameter and the 'if (strp)' block that attaches
-prog_skb_verdict_ingress_strp as BPF_SK_SKB_STREAM_PARSER be dropped as
-well, or are they meant to stay until the bpf-next removal?
-
->  	if (test__start_subtest("sockmap tcp multi channels"))
->  		test_sockmap_multi_channels(SOCK_STREAM);
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c b/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c
-> --- a/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c
-
-[ ... ]
-
-> @@ -727,24 +727,18 @@ static void test_skb_redir_to_connected(struct test_sockmap_listen *skel,
->  					int sotype)
->  {
->  	int verdict = bpf_program__fd(skel->progs.prog_stream_verdict);
-> -	int parser = bpf_program__fd(skel->progs.prog_stream_parser);
->  	int verdict_map = bpf_map__fd(skel->maps.verdict_map);
-
-This isn't a bug, but this removes the last users of
-skel->progs.prog_stream_parser and skel->maps.parser_map in
-prog_tests/sockmap_listen.c.
-
-Are prog_stream_parser and parser_map in progs/test_sockmap_listen.c still
-needed, or could they be removed along with their last users?
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/bpf/test_sockmap.c b/tools/testing/selftests/bpf/test_sockmap.c
-> --- a/tools/testing/selftests/bpf/test_sockmap.c
-> +++ b/tools/testing/selftests/bpf/test_sockmap.c
-> @@ -950,16 +950,6 @@ static int run_options(struct sockmap_options *options, int cg_fd,  int test)
->  		goto run;
->  
->  	/* Attach programs to sockmap */
-> -	if (!txmsg_omit_skb_parser) {
-> -		links[0] = bpf_program__attach_sockmap(progs[0], map_fd[0]);
-> -		if (!links[0]) {
-> -			fprintf(stderr,
-> -				"ERROR: bpf_program__attach_sockmap (sockmap %i->%i): (%s)\n",
-> -				bpf_program__fd(progs[0]), map_fd[0], strerror(errno));
-> -			return -1;
-> -		}
-> -	}
-> -
-
-This isn't a bug, but txmsg_omit_skb_parser is now never read, and its
---txmsg_omit_skb_parser option is still accepted and does nothing.
-
-Similarly, test_txmsg_ingress_parser() and test_txmsg_ingress_parser2() were
-the only writers of skb_use_parser and opt->check_recved_len, so the
-'if (skb_use_parser)' block in run_options() and the check_recved_len
-branches in msg_loop() can no longer execute.
-
-Could skb_use_parser, txmsg_omit_skb_parser (and its option),
-check_recved_len and those blocks be dropped along with the parser cases,
-or are they intentionally kept until the bpf-next removal?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48277357836
---===============2406233966518071368==--
