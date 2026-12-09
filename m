@@ -1,101 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796785242;
-	b=3dLRCwb6XJ/uTIEaQ5ukBXNJ0+Nx5eOov3B7uy/gxp80NsWxryAGAna7d5mSfEUCiYrP
-	 rkW5qqNd/THz5ChMshpx3yfOr+Y+sVHUso94vR2NKPlrJFUjA7WIrnOq+aA8c/ooLqMDd
-	 7i1JIQJnBOARWUg9qchrXQ/CyQb8OC2c5Jh67/NiMJDxJl3SAa4agIEuf5xqb40INk9+8
-	 uUIjyFMzhxb6DfYO6mLCI0FvyVZL20npn9FdJWPQiGJQGOJNbj5sXzbDgWYqzo+e8G6K5
-	 0HOSz/AU5KpW7F6TwSpM4MpD3xNKMxuqiDOFo3PS95yjHxzncpWOkxWWjIsdvBF4mSg==
+	t=1796785626;
+	b=V5q/SvIYhI6Kkcch2QRLIKQLr2Z/E1CbJRF3YQR31xTQVTyEK3u8RYedQl1t5Yi++J+z
+	 oGbqMnMzgXHn+961/pjHtSWjYWDPBPk2P3qqC2l6/yn3EE3WV3CiYYXt5jKoJT6Fn7aMO
+	 7jVjcuo7vhPoBN+SAcOaOpnQulilSd5eDOTjlaLdMWQsOPShu1BoubOrun48lFPJVCLld
+	 rt4UfInKOUSQACJHubcsOWCDhnJ99YacSX3KPmMDMnr4ygvg/Dp5AimOYrz4HCT7GDpzK
+	 JeLqT0SrrCMF34MnLMMQw5Qu/933mRh5ceB/xqJ1f0vLW92PpKXz2o4jpTrZdABAV0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796785626;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=VfVmMfyIYGM7DUEELa33BSqOnNebZ1bMx7Zm7XziZYI=;
-	b=tHjWmqLhrt2u9KR2xc3IDId5RE8PtcFrR5J7dyvwTlQBu6wkN9eY8B/SiKAq8217dkKz
-	 EJYvH9PR9eldupkYbPYvtS+2pbVlxSUrxWHoXuxgyoL84UI1gBgudkyKpW7ZV63r074DM
-	 CytdT6YT79lsYvDlRBrOKFI6lPmAWv/jNJXZxAc7nESdk1dto6hve7HfGLstL9/LdABld
-	 LuY3rsWFg78vVjMpSEuw7a2qs81GZt3HMETreHDpqiahk5NhXIDjhVzaYCe/a2C1JgR2m
-	 9cglZ+H0QPVCpJuWxjJbEeFZ+OKEH83T65r6/pC+Z3k+NBsB/PHmrRFuztY6HofmBtQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=iehq5W1IUIzbJM8FTHJ10lwVUoHN4YCT1ae2zCuqGrI=;
+	b=FnkWWn+JVm3WbVlkw7sruLV6MhU4VG2OmxSn0dNetGaLXdCQStq84neHN/CeM0yBUQCQ
+	 7ZRk3rM0NtVImktlaXFX9oFVtzPcFZ4v6/igO0/Cs0LSmHHpTxb7chDd1D6pcB7rrG+s7
+	 hE6uGz9BD/msuRjqAu4AAdOm1NkcbeeHAR3JxmoMo7+MrDUUdEPM5f7mr1dEgF5DzUKGn
+	 CVLAIALfXUWyf73FE8i0pjGCyGqvcgjleallFTuMsjiQ0acK9yBcSB4QadxjyyMDP8GTt
+	 gS/gq1EwJ8VvfbDw55pgg/ANP/4uHVAzJRnCnRRAXpfNexFEAcgv0NSNV9/fWWuUc/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rP3HdoHP;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tavip.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oqEr2dMX;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDFB606A333
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 03:00:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEDFB606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D3E606A320
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 03:07:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72D3E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tavip.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rP3HdoHP
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b68e59ab33so308258b3a.2
-        for <bpf@vger.kernel.org>; Tue, 08 Dec 2026 19:00:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oqEr2dMX
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f17334f36fso4495625ad.3
+        for <bpf@vger.kernel.org>; Tue, 08 Dec 2026 19:07:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796785241; x=1797390041; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VfVmMfyIYGM7DUEELa33BSqOnNebZ1bMx7Zm7XziZYI=;
-        b=rP3HdoHPqra0AbonJ+lv1/Ktp8oTNrqx+cC0odQxYjmXR3k+kuAvXvfv0Rab4rk/r8
-         qcchEjk5eWsvD8XtLZQyEszCVvMZ9wt0Cfjy5nijhglNk8EhCOxhBCxJQaS7FN5xVTwm
-         0ZSst4MCvIVFG/bWxcMuewVYcBigPlVHj+tVj73xmQPDFP1bkmy9Rl8R8nhIR2vhFXBM
-         aheHGra2juxwzy/SUgMcPVDciQuIdcFZOgXZuXBGTAlQtjI25CDOCKjrMQCZtRl2xSWH
-         jYkPqKoGsdKzIjJbvK9c1Ti5qDTRbBchIIeRjm0bTSRbU2xCYlvHydTMaJFgblQBvVMV
-         742A==
+        d=google.com; s=20260707; t=1796785625; x=1797390425; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iehq5W1IUIzbJM8FTHJ10lwVUoHN4YCT1ae2zCuqGrI=;
+        b=oqEr2dMX21SweKa1QQBM1DpSmVvWZJuK1Cq1zWRS/reWKydiebTQ0piwFDCDhsk+hW
+         4uRys07Yh8fQWubpvnqEtM1K1ItevuZYEvaz9rdESNybelB7RM8RaXtjo2iCa7S8M+ro
+         0D0zYWNBRiwYKZvgyzn0xIfYlzeT0Thr1hhE2yQiqlXdZyv6r9pYg0E3upSit05qKIKp
+         t/s0rzjK/2mZ7yRB26ia30dshIxqqQLVr+VoJtcdtbyHIPBGOgGUaEKRwQX7J935p2tk
+         b3Cb+JjkHZj3d5ndjqw1MR+mw7Cb7gg/0In6OgnOy8YvqzSPqlaL8JGOprNVHeKEk0Y0
+         ZNow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796785241; x=1797390041;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1796785625; x=1797390425;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VfVmMfyIYGM7DUEELa33BSqOnNebZ1bMx7Zm7XziZYI=;
-        b=yBup71oXuwHT4Oyo3sIboaqKKyrtX4d9SR/a0vAenqKbp8wvhcYkiC7fUbK/NYG/f6
-         mAqPXarI7kDijz92Se8DSyL+h4OtQQgsenXKbg44guLg3ZmG85EUgKfZSiocSopDiUqI
-         MF7uGxweqqOP0NAr1vbk/aXtjoFwtNygDcEuVH5hVOFEsiZB8R01XYYF+WFvs3k3TCgG
-         HH7bLSdHsycGjMTqMCyPg98f3iYzUurTtkzgz6T6PpS0AjAGtwAgJSVl9uV3H3PwVot4
-         +LAPFPAU2ZS3Nff7kLmtYdFYUnEEr9vw+mjn5Kg1WAI8BpDLO2+iznxxppRKiYoH7lz0
-         pe+g==
-X-Forwarded-Encrypted: i=1; AL+hErEYbxRzoz+hl2XpqRaGIIokU40HBnOfHFg1PizG1c8xg5TN+jvneE5il6cpVuD8AUUlr0M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFvn6Yc/GMKFlRVQvxzRDmkCMrRNySOr/7gIyD0wO98irQq0Kr
-	wimykZMxkG2woba4NEvvgpKFNRdOYgKqIIzWICngURMSKOaHardnuHx9
-X-Gm-Gg: AZFdTZdsGlhEJMac+cTsF2b9tO0LZaNslu8hV9sgqA3wtobFJSsCf9oYaMlh8MutqQk
-	f/Iw8Y1VnQv/W++m3KkvpEQnNqibmR5pWN3w2hcap2B1NNIpHg5b5a1Z+xiwC/8YKI8ri6nhA6b
-	Pa8wbrR0b7BZC8gqM/SxyIfbxUo2nuB8Hpdv5PkFePtKWJKfx9E68Zd/UcOdlrkuiTaBZe0zQdy
-	be5AgSikUFOLvyRY3sypNw/SxQr4s5Rkua2FgtfFj+sQV16+M4H3AAgi9MwPWQSPzLpl0ZXtjs5
-	FWm57WppQcmYm7jV7aAvlGgFhaBRoIaKGGhgOYjLJa7d0Zr0+uepaqUXq01f/2/fzEeNWuwJc5/
-	Iw3ei6HB/YQ524t8ml9sdzFi/sTOLsI8+EpdSIQ9neOF6WQqcPUEOQ6UkDwmAXp1+ydOc8y21BF
-	KBs9CijAFV6kpGaoJva0E1BK7BoiZmxOydU5usNIYCH3QLXFFomNiQhUKjlVtcvTAhcC50y2RV+
-	dPmw8+QBzgi5560D7OkfMqZnGIVUiqW6JtdQWqhRmNrCwKldk8sgY+prw+oyxoaMkUEkqtFQ3xM
-	2pLCcVe5wFaGGvgT72htB/x+xCXPxBpiINBG9fFGm1r1ZDxtRKizVUPx5H6KqtzLPytBPtI0x02
-	5uZhd5L2+VxJiBz+C2XTxovAKUjvoX9zbi0k=
-X-Received: by 2002:a17:90b:4e86:b0:3ac:9669:846b with SMTP id 98e67ed59e1d1-3b86f102448mr1904254a91.9.1796785241165;
-        Tue, 08 Dec 2026 19:00:41 -0800 (PST)
-Received: from localhost ([153.61.198.240])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b870ade415sm1567752a91.14.2026.12.08.19.00.40
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 19:00:40 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 03:00:39 +0000
-Message-Id: <DNFV7JXCPQX2.IE0R6Y7R9XJ8@gmail.com>
-Subject: Re: [PATCH bpf-next 11/12] net: bpf_nic: mlx5: Add the queues
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Alice Mikityanska" <alice.kernel@fastmail.im>, <bpf@vger.kernel.org>,
- "Tariq Toukan" <tariqt@nvidia.com>, "Gal Pressman" <gal@nvidia.com>,
- <dtatulea@nvidia.com>, <noren@nvidia.com>
-Cc: <netdev@vger.kernel.org>, <linux-pci@vger.kernel.org>,
- <iommu@lists.linux.dev>, <torvalds@linux-foundation.org>,
- <gregkh@linuxfoundation.org>, "Jakub Kicinski" <kuba@kernel.org>,
- <bhelgaas@google.com>, <robin.murphy@arm.com>, "Saeed Mahameed"
- <saeedm@nvidia.com>, <leonro@nvidia.com>, "Mark Bloch" <mbloch@nvidia.com>
-In-Reply-To: <79f32e58-fcd2-4374-bda0-57f0df14c261@app.fastmail.com>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <20261207205900.4033348-12-alexei.starovoitov@gmail.com> <79f32e58-fcd2-4374-bda0-57f0df14c261@app.fastmail.com>
-Content-Transfer-Encoding: 8bit
+        bh=iehq5W1IUIzbJM8FTHJ10lwVUoHN4YCT1ae2zCuqGrI=;
+        b=lpJTPbu+ypzBa6ucIVngUfp+HOfDaCaf4yI1anIK/fDxcFE0dbi7n0bRqCTE/H74zf
+         zxweiSCvxArH2YrVQWcTW6EyVmArOiALk8Kx2yqYqwtTZFy1NSlKujYnYlYdJSYj2JO1
+         unaw03RVWK8EPYwGVqZJteN0BSEIpS2/TrIDrmBud/rhW9peA906k+WOn0to9P1DaAGL
+         J6q0T8mfbmV4kF70S/kcm+CUxBV4Vk4p8M0voslRZ55IR2VG3eXaGWGKOAVrvWLHKfBa
+         kYWalTjN9rUB93yImlXyV6j71WDnUipIHtK3ivi6rho417fklbL8sVO+23p9yTZY35JU
+         4Pjg==
+X-Forwarded-Encrypted: i=1; AL+hErH/auZbVlA+PR0zvL7MbIpVU7FkKTZR+NvblQXZ3YZX/Xv6w0q9YbNfj+IT1stV2xH0ZJg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBEsb/7it7y+2FNGTaY9Us8ZkZ+IAMPD5YfvN0f9+AjbbadhfY
+	N+XHNMaJV45WmCtDYOP2NE2b0xtsvZQfGSxlawc4BUSN/OODSSFyAfAJ+u5N1Imzt/PpBhr12nU
+	jLg==
+X-Received: from plfp11.prod.google.com ([2002:a17:902:e74b:b0:2e4:afb6:7889])
+ (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:1a24:b0:2f0:53cd:8789
+ with SMTP id d9443c01a7336-2f42c42752bmr11905695ad.21.1796785624403; Tue, 08
+ Dec 2026 19:07:04 -0800 (PST)
+Date: Wed,  9 Dec 2026 03:06:55 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,48 +75,170 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <cover.1796769075.git.tavip@google.com>
+Subject: [PATCH net v3 0/8] net: fix unreadable net_iov skb handling across
+ networking paths
+From: Octavian Purdila <tavip@google.com>
+To: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+Cc: Mina Almasry <almasrymina@google.com>, Narcisa Vasile <narcisav.kernel@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Kaiyuan Zhang <kaiyuanz@google.com>, David Ahern <dsahern@kernel.org>, 
+	Ido Schimmel <idosch@nvidia.com>, John Fastabend <john.fastabend@gmail.com>, 
+	Jakub Sitnicki <jakub@cloudflare.com>, Jiayuan Chen <jiayuan.chen@linux.dev>, 
+	Sabrina Dubroca <sd@queasysnail.net>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 08, 2026 at 03:10 AM Alice Mikityanska <alice.kernel@fastmail.im> wrote:
-> I see that the error handling in this implementation is different from
-> the mainline driver: instead of tearing down partially open resources
-> and reverting the "open channels transaction" to the previous set of
-> channels, this driver just bails out (and then the BPF-NIC
-> infrastructure resets the NIC?). That's an interesting idea, so...
+Device-memory TCP and io_uring zcrx bind RX queues to page_pool memory
+providers whose net_iov fragments cannot be mapped or read by the CPU.
+While standard TCP devmem traffic uses flow steering onto isolated RX
+queues, several networking paths either propagate stale skb metadata,
+mix readable and unreadable fragments across frag_list without
+propagating skb->unreadable, or attempt to map or copy payload fragments
+on the CPU when unexpected protocol traffic or socket options interact
+with unreadable skbs:
 
-I made it minimal, so the patch series are readable.
-It can be anything.
+1. GRO pull failure, reuse, and readability parity (patches 1-3):
+   napi_frags_skb() calls napi_reuse_skb() while fragments remain
+   attached on Ethernet header pull failure and napi_gro_frags()
+   dereferences the resulting NULL skb; napi_reuse_skb() leaves stale
+   skb->unreadable and skb->pp_recycle state on cached napi->skb heads;
+   and skb_gro_receive() / skb_gro_receive_list() do not reject merging
+   skbs with mismatched readability.
 
-> Ccing more Mellanox folks to open a discussion of pros and cons of each
-> approach (maybe the simpler one is worth adopting in the classic driver
-> to reduce the bug surface? maybe the simpler one becomes not viable when
-> there are more features in the BPF driver?).
+2. IP fragment reassembly and devmem TX validation (patch 4):
+   inet_frag_reasm_finish() chains unreadable fragments onto a readable
+   head's frag_list without propagating head->unreadable, and
+   inet_frag_reasm_prepare() omits clone->unreadable on the wrapper skb.
+   Propagating head->unreadable also requires recomputing
+   skb->unreadable on frag_list detach/trim/carve (ip_fraglist_init(),
+   ip6_fraglist_init(), ___pskb_trim(), pskb_carve_inside_nonlinear())
+   and validating all shinfo->frags[] and unreadable frag_list members
+   in validate_xmit_unreadable_skb().
 
-networking folks for long time has this philosophy that
-change that fails to apply should cleanly restore the state and keep
-things working. I recall few debates from the past where some
-people argued strongly that it's impossible or very hard to do
-while the other side put the foot down and demanded transactional semantics.
-I don't think it has to be such a hard line.
-Imo the simpler the better.
-For C-based NIC the cost of reset is bad, since netdev goes away,
-so I can see an argument toward recovery.
-For bpf NIC netdev stays, so simplicity wins. imo
+3. Generic skb helpers, skmsg, strparser, and kTLS (patches 5-6):
+   __skb_to_sgvec() and __skb_send_sock() assume CPU-readable paged
+   frags; sk_psock_skb_ingress_enqueue() and strp_recv() livelock on
+   permanent unreadable-frag failures (and strp_recv() drops
+   head->unreadable across frag_list appends); and tls_strp ignores
+   skb_copy_bits() errors in WARN_ON_ONCE(), advancing lengths over
+   uninitialized pages.
 
-> with the guarantee that the traffic will resume. How would it work with
-> this simplified init sequence? Does, for example, the admin's attempt to
-> change MTU to an unsupported value cause a full driver reset?
+Patches 7-8 add KUnit regression tests in net_test covering GRO pull
+failure, napi_reuse_skb() (both regular and page_pool-backed heads), GRO
+readability mismatch, IPv4 defrag, frag_list detach/trim/carve,
+validate_xmit_skb_list(), skb_to_sgvec(), skb_send_sock_locked(), and
+strparser, verifying page_pool and dmabuf binding reference counts
+remain balanced.
 
-No. The core refuses an MTU above max_mtu and doesn't call the driver.
-There is a reset only if the card refuses a smaller one. dev->mtu doesn't
-change then, so the driver starts again with the old MTU.
+Verified with net_core KUnit tests in QEMU (32/32 pass).
 
-> Would the heavier implementation of the classic driver survive within
-> the BPF complexity limits? How many features (hardware offloads,
-> different RQ modes, XDP, etc.) from the classic driver can be added to
-> the BPF driver before it stops passing the verifier?
+Tooling disclosure:
+An LLM coding assistant was used during code inspection and drafting the
+fixes and KUnit tests. All patches were reviewed, edited, built, and
+tested by the author.
 
-The verifier was rewritten twice in the last couple months
-Most of the limits are gone, including old dreaded 1M insn complexity limit.
-I experimented with 250k lines of BPF C that JITs into ~1Mbyte of x86.
-You can write pretty much anything you want with bpf arenas.
+Changes since v2:
+https://lore.kernel.org/r/cover.1796673102.git.tavip@google.com
+
+- Patches 1, 3, 6: Carried Reviewed-by from Narcisa Vasile (unchanged).
+- Patch 2: Simplify the napi_reuse_skb() head guard to
+  skb->pfmemalloc || skb->head_frag, since napi_get_frags() always
+  allocates slab-backed heads (enforced by napi_get_frags_check()) and
+  skb_free_head() only page_pool-recycles when skb->head_frag is set
+  (Sashiko).
+- Patch 4: Add skb_recompute_unreadable() and call it on frag_list
+  detach in ip_fraglist_init() / ip6_fraglist_init(), after trimming in
+  ___pskb_trim(), and after carving in pskb_carve_inside_nonlinear() so
+  stale skb->unreadable does not remain on readable skbs; compute
+  clone->unreadable from clone's frag_list in inet_frag_reasm_prepare();
+  and validate all shinfo->frags[] (not just frags[0]) in
+  skb_devmem_xmit_dev_ok() (Sashiko). Drop Reviewed-by due to code
+  changes.
+- Patch 5: Simplify skb_send_sock_readable() fast path to check only
+  skb_frags_readable(skb), avoiding skb_shinfo loads on linear skbs and
+  frag_list rescans on readable frag_list sends (Sashiko). Drop
+  Reviewed-by due to code change.
+- Patch 7: Guard skb_gro_receive_list() return values in
+  netmem_unreadable_test_gro_mismatch() against creating a frag_list
+  cycle / double-free if a regression occurs (Sashiko).
+- Patch 8: Wrap line >80 columns flagged by checkpatch; skip IPv4 defrag
+  tests if net.ipv4.ipfrag_time < HZ, flush and lock the socket before
+  asserting strparser test state, and set head->unreadable on the
+  synthetic frag_list test skb (Sashiko); add KUnit coverage for
+  ip_fraglist_init(), pskb_trim(), pskb_extract(), and frags[1] devmem
+  TX validation.
+
+Changes since v1:
+https://lore.kernel.org/r/cover.1796329894.git.tavip@google.com
+
+- Patch 1: Carried Reviewed-by from Mina Almasry (unchanged).
+- Patch 2: Avoid reusing skbs whose linear head itself is a page_pool
+  page (e.g. tun IFF_NAPI_FRAGS + generic XDP skb_pp_cow_data()) so
+  clearing pp_recycle cannot free a page_pool head through the buddy
+  allocator; drop Reviewed-by due to code change.
+- Patch 3 (new): Reject GRO merges across mismatched readability in
+  skb_gro_receive() and skb_gro_receive_list() (suggested by Mina
+  Almasry).
+- Patch 4: Instead of rejecting mixed-readability IP fragments (which
+  could drop datagrams for io_uring zcrx consumers), propagate
+  fp->unreadable onto head->unreadable when chaining onto frag_list in
+  inet_frag_reasm_finish(), copy head->unreadable onto clone in
+  inet_frag_reasm_prepare(), and update validate_xmit_unreadable_skb()
+  to handle readable frags[0] plus unreadable frag_list members.
+- Patch 5: Pre-validate the requested [offset, offset + len) range in
+  __skb_send_sock() before sending linear head bytes so partial prefixes
+  are not transmitted and -EFAULT is not masked; drop the upfront
+  !skb_frags_readable() checks in sk_psock_verdict_apply() and at
+  strp_recv() entry, guarding instead the cold skb_linearize() and
+  !pskb_pull() failure paths and propagating head->unreadable when
+  strp_recv() appends to frag_list.
+- Patch 6: Handle skb_copy_bits() errors generically across tls_strp
+  via ERR_PTR propagation and strp abort (with no explicit
+  !skb_frags_readable() checks in TLS), and clear skb->unreadable on the
+  freshly allocated readable copy in tls_strp_skb_copy().
+- Dropped v1 patch 6 (TCP-MD5 / TCP-AO) and v1 patches 9-10 (devmem.py
+  selftests for kTLS and TCP-MD5/AO) to revisit separately per review.
+- Dropped the obsolete Assisted-by: LLM commit trailers in favor of the
+  tooling disclosure in this cover letter.
+- Patches 7-8: Verify pointer equality on napi_reuse_skb() reuse, add
+  tests for page_pool-backed head_frag non-reuse, GRO readability
+  mismatch, mixed-readability IPv4 defrag + validate_xmit_skb_list(),
+  spanning skb_send_sock_locked() with zero bytes sent, and strparser
+  frag_list propagation / mid-message pull failure; synchronously kill
+  and drain fragment queues on error paths; use kunit_skip() when
+  CONFIG_STREAM_PARSER is not reachable.
+
+Octavian Purdila (8):
+  net: gro: free skb on napi_frags_skb() header pull failure
+  net: gro: reset unreadable and pp_recycle in napi_reuse_skb
+  net: gro: do not merge skbs with mismatched readability
+  inet: frag: propagate unreadable flag during fragment reassembly
+  net: skbuff, skmsg, strparser: reject unreadable frags
+  tls: handle skb_copy_bits() errors in tls_strp
+  net: kunit: test unreadable net_iov GRO handling
+  net: kunit: test unreadable net_iov defrag and skb helpers
+
+ include/linux/skbuff.h    |   21 +
+ net/core/dev.c            |   40 +-
+ net/core/gro.c            |   18 +-
+ net/core/net_test.c       | 1001 ++++++++++++++++++++++++++++++++++++-
+ net/core/skbuff.c         |   49 +-
+ net/core/skmsg.c          |   18 +-
+ net/ipv4/inet_fragment.c  |    7 +
+ net/ipv4/ip_output.c      |    1 +
+ net/ipv6/ip6_output.c     |    1 +
+ net/strparser/strparser.c |    6 +
+ net/tls/tls_strp.c        |   64 ++-
+ net/tls/tls_sw.c          |    9 +-
+ 12 files changed, 1184 insertions(+), 51 deletions(-)
+
+
+base-commit: 06fe740f7becfac128bb83c66326184e2c5ffa93
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
