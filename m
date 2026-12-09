@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841183;
-	b=1FAvmF0gARO8Ocl/pjVQYEZm77nT1P7z8kNl+lX94TPj6rr72JynwWx8/7aScitn0W/a
-	 3SJm1vxAX6yaWHiYIxqYbKaPZWeCm6vxPlBi2lFOQTHfaS8Tq1CpC6C7738rK/BcF9Vx1
-	 mw8ZmhDKXkf6wgFzNbqehBCiQo/IUwNg/JaEV2vKLXzK3vZGalCnPVLBV12nSRbs1QI5R
-	 dG+B/nHe0k1sV2ZCkclj+zJxjJpR6LIUiN/nwVxdyUf+5g0anVUKcjeIhauC65qfgqoVx
-	 O03N/vjtoYg7n+KG0uYuhxJXv7yM91XXSoFmh8qWwF1WdWGQ0B/OUNz/HD09rxRGJgA==
+	t=1796841184;
+	b=BcKOH9bl+yZyWgNOou74CQ7XBlna5KK+/6khxW85yWrGeOBsEYC2rrn3LwlLhnf7DEzI
+	 IxMGy8kQUTO+nSpKyCnN8EdTDckBOa8jwQ5o1tUQk6QM/nmt/e/8ohjCFnP9wtak2mGCf
+	 eICbvGZZ29EbSpE83sfCvCjqJS/IXDwtsaW9OIMA/VdzX997byGV+HRJhtWRgWpPcu6D7
+	 WjXhCV5wQGixnVNLs2ghAf2Gs0jewPqvoPBJ6RY+5WJWQswmthpZbH+Zad0FtTUBTu4+4
+	 gZCZkHYU0aNnhnfpkGjaPUgI5cNR4Yw4D2s+PHEAOsQHqAP5EQOoDp4Mnop+Pq05D0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841184;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=/4q4j3k7ASbN/mQ+pfolvBJr+QnmS/AOTF2GJqPpFQQ=;
-	b=xshLVg68r6s1rS7FvZYBqqPazzbo8dNxJpfCSlq1qGF08vbi/Ib53PErWNqZ+1z1dnod
-	 Sj1nAQqzn/OZymBirR5oPtP5IsaYoCYgpoiidTJqCpPZn67F/nj0FZSEkX1OGUktV2QYq
-	 bMz786TyumI/Ztw6jR9pguWGAlyTY0Xu7BXilz/D1zz59uIvTt306KkmnZ5havCGsxfEc
-	 lbTmyyyhQbD6GtaA0DNmzIBmjfwky2TIMwLxw6QPjPf0wQjs1HNAuOuqpxDTHLBr5w7jA
-	 Dl6+v9EnuZgg62zlvINQUH4FkjY/7+brKOXn6pRCNvgYBjPMIFdJ15I/QHxCcC12tVQ==
+	bh=QaVQAm/GrgXlBQPdAT0/W2++t67PJ1VA1aPGpmWeKhA=;
+	b=1GAz/X7yZNX4w1+/ldCOM/X0BqhOSvm8+DHwrlJIDzXUj8jgLDVWzjW1AVePUs62m5Ql
+	 kAE6PEe5pG+p60v3A97Qas8tibIUXiJXO10a3xOza5B4Az16axpe3FxxVYL0BYwz1ipXb
+	 9N7A5pG/0YDut+MoNEkfy25wJ2cVCc6EnIo0Y8dCUZYYBeAHOU4mdrZkV5zEfr8Rg3pJa
+	 SU7GNb/SO7+8G5Ap4CCqlHHZWcFV+JgKFZwlFeBCmwQOerD4xMf/E9XjVGZS7DUREqLZo
+	 76h8dAmy5/4vxZPFwB33F2aYxJV2K+YCeSa7gO70ECnlmKqTiqQEHNBGuAYr3479aMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=phWPnUZ8;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=loVKrNq3;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AE7606A698
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 18:33:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15AE7606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D340606A6B9
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 18:33:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D340606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=phWPnUZ8
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-57eec0f63e8so1139755b6e.2
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 10:33:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=loVKrNq3
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4fb73e868aaso1420852b6e.0
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 10:33:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796841182; x=1797445982; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796841183; x=1797445983; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/4q4j3k7ASbN/mQ+pfolvBJr+QnmS/AOTF2GJqPpFQQ=;
-        b=phWPnUZ85fHFhviaxtF9jo5pciSrsz2MEB0prK7GgCsoOyoje/DCeITN5sEJeOUOoA
-         KuL0p8SP6E+dKAdlCBoWIXQfoV49e9eTfhMZaylON3n71MiEb7kDsJfi/hPsGkacsbRv
-         wgpDCEmaMC6ImDwuhxGNKmrm519ZyVrXcXDDSJXilWrY/83/P5DQn5QwxPKY1NXVWxNA
-         7v4r/98U3ErevtwI9aCfKNTZueRIEDsypLx0Zjzk9/yzW5SH/jSxB/wxI+M8n3Z1YuQe
-         pwIsHrggtY4Ff2UkMo2WOzLDjKICKgrDWTARqVIS1uO6LU+kn2AhP6/xHlzTJFRjLoo5
-         Gu4Q==
+        bh=QaVQAm/GrgXlBQPdAT0/W2++t67PJ1VA1aPGpmWeKhA=;
+        b=loVKrNq3NJQJYgSJ7RPHGHdQqaXKk/E7UHV1RU7iFVaSKn1gP058HysYSSPrSTPN0C
+         fI7fOseWoXCYHgBQhsbak1iOFX2rzj2HpGdll/xQIjkRufhnu63BchEeraPZDn7JRlLd
+         4EPMqnXOdZg3HeYAQQapcBrK7EBeZ9FF9z0WhzWrqlbK8YoJx+6g56EvC3wJa1J0Mpl4
+         4xazleYsuk/enCjfPrDb+C8OJXS76wMn/HIYyRS5j2rosVG6KaNpjC9RvOS8Cy3ytQRc
+         XCwlxCbLcK8SEdbhAE4lAwOzR/KRd5Li9/JriOmJIuRiqPp3efvFL4tkUQsI/9ANsinf
+         pjbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841182; x=1797445982;
+        d=1e100.net; s=20260707; t=1796841183; x=1797445983;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/4q4j3k7ASbN/mQ+pfolvBJr+QnmS/AOTF2GJqPpFQQ=;
-        b=oWH4kVoO4hyvkrLw0Q5VVHZs2nb8VXrlTtn8WGftcrbzFOw5fa4hduFI6aRNTEAtrI
-         3c6d7HYXmYOEiFdYZ3mU+qXr8iFONDWEYfWE0EN0/+GvHmE1YqWg2H3zEZ3iPcfBhBey
-         AAgGfvKzFrljfMb/YHV+PSTHMnTl5wQZyo9QVxp9JCOuff91wyw6KuSRDSdesyg34U8O
-         FFQtsgaagRsbmenKH3t+w5M2BNDIMssZYkByPqFL8le+wG14EGWB33xOM/zlWSH9O1Cn
-         +zOko+LG4Iunt3KwP88gk+wbTl9FNdX+Js76LCFzPXGG3KbXixhGS6yUb+VWa+zwWFhr
-         1Y/g==
-X-Forwarded-Encrypted: i=1; AL+hErEN+eCL+E1ZxN7pT7ZeJviZHUReGqUBJafhXjB3MCpjOwKm5qEpyJUvxWj9WCyDQDJOvhE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9c5f4JkrR4bSukVFg3IMkx8IzyDfujz5wk/2rSc1sPBN7P8GJ+
-	DNrWPNb0ptHA7/9313Ehk88Vbjkk/A+V5kW1CdQFwl73FtIjYVALS+Py2lDL7zFxZALptAtaP5N
-	Nvp86fdk2wg==
-X-Received: from ilbep2-n2.prod.google.com ([2002:a05:6e02:2a02:20b0:524:772:9afe])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1819:b0:57e:c959:7910
- with SMTP id 5614622812f47-57f93d61343mr2874508b6e.13.1796841181730; Wed, 09
- Dec 2026 10:33:01 -0800 (PST)
-Date: Wed,  9 Dec 2026 10:32:21 -0800
+        bh=QaVQAm/GrgXlBQPdAT0/W2++t67PJ1VA1aPGpmWeKhA=;
+        b=gsrsj4gHchdpIeAIAbyo0Rl6PBdVBfPv0ICHv0xHRuZZHvf+YbT3f3X+zPB49YuABz
+         Sq7PsO0MJvn9z3qtNTo0b2Y8PpTXc3yfEF+X2z2dkxByrVG6ctxnZ9fsoVcA0501LM0N
+         BpOHBRYDrDK0lXoybpyQLNv+RFWXQCycMBUCFzOMhlt5f9h6MlLADzaNtEZKQ0SUYeQ6
+         VugzrZt1FOQGzrsJdbY7J3S6Z84PX7jnx4hzdwrNRCM841wPrS649l8a+8Xhn1H54z4H
+         uce88q+i9/6+2OGK5yJU/dYeMwRPFob3iH0sV0XqL84OTXfRte3bnUKdV8eKGlIz0Cg1
+         Xa+Q==
+X-Forwarded-Encrypted: i=1; AL+hErFwY4Lg6ogtVUiWW2dHj1uK5KyuaMrhBM67VwNlVUH4MyTKJbyMJtChPiAfxXsRkcsNjI4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uErrjVEULs/B+Hag5d1cxGuFzh/bh5rhm+29sKSv4R9PRvhnWoI
+	pjOKlqwoqCsN+8jPAoJScErghUmq0Tve+x2jKrSK8BUMM9gdC1WEbiLj7z4QHfjQFWAUbkZFgjU
+	5xerO8+7XUA==
+X-Received: from ilbdx13-n2.prod.google.com ([2002:a05:6e02:420d:20b0:522:f1fe:e456])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:191e:b0:572:82c4:55b5
+ with SMTP id 5614622812f47-57f93e8ce86mr3021889b6e.33.1796841182875; Wed, 09
+ Dec 2026 10:33:02 -0800 (PST)
+Date: Wed,  9 Dec 2026 10:32:22 -0800
 In-Reply-To: <20261209183232.2129429-1-bgardon@google.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261209183232.2129429-1-bgardon@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209183232.2129429-3-bgardon@google.com>
-Subject: [PATCH bpf-next v5 02/13] bpf: fix -Wunused-value warning in
- register_bpf_struct_ops() stub
+Message-ID: <20261209183232.2129429-4-bgardon@google.com>
+Subject: [PATCH bpf-next v5 03/13] bpf: add is_kfunc_allowed() hook to struct bpf_verifier_ops
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -98,42 +97,84 @@ Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
 	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
 	Yafang Shao <laoar.shao@gmail.com>, Lian Wang <lianux.mm@gmail.com>, benbwgardon@gmail.com, 
 	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>, 
-	kernel test robot <lkp@intel.com>
+	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-When CONFIG_BPF_JIT is disabled, the register_bpf_struct_ops() stub
-macro casts st_ops to (void *) instead of (void), causing GCC to emit
--Wunused-value ("statement with no effect") under W=1 when a built-in
-caller invokes register_bpf_struct_ops() on a !CONFIG_BPF_JIT config
-(such as nios2-allmodconfig).
+Add an optional is_kfunc_allowed() callback to struct bpf_verifier_ops
+and invoke it from bpf_fetch_kfunc_arg_meta() after standard BTF kfunc
+checks pass.
 
-Cast to (void) to silence the warning.
+For sleepable programs, mark dual-mode sleepable kfuncs
+(bpf_dynptr_from_file, bpf_arena_alloc_pages, bpf_arena_free_pages)
+with KF_SLEEPABLE in the flags passed to the callback so verifier ops
+implementations restricting sleepable kfuncs cannot be bypassed by
+dual-mode kfuncs.
 
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261203132803.GZKi3lWU-lkp@intel.com/
+This lets struct_ops program types with restrictive locking contexts
+(such as bpf_oom_ops running under oom_lock with page faults disabled)
+enforce an explicit sleepable kfunc allowlist.
+
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
-v4 -> v5:
-- New prep patch fixing W=1 -Wunused-value warning on !CONFIG_BPF_JIT
-  configs such as nios2-allmodconfig (kernel test robot).
----
- include/linux/bpf.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ include/linux/bpf.h   |  3 +++
+ kernel/bpf/verifier.c | 23 +++++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
 
 diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 96e249bd00fb..b0efd2d4b3ea 100644
+index b0efd2d4b3ea..496cdf356c53 100644
 --- a/include/linux/bpf.h
 +++ b/include/linux/bpf.h
-@@ -2493,7 +2493,7 @@ int bpf_struct_ops_desc_init(struct bpf_struct_ops_desc *st_ops_desc,
- void bpf_map_struct_ops_info_fill(struct bpf_map_info *info, struct bpf_map *map);
- void bpf_struct_ops_desc_release(struct bpf_struct_ops_desc *st_ops_desc);
- #else
--#define register_bpf_struct_ops(st_ops, type) ({ (void *)(st_ops); 0; })
-+#define register_bpf_struct_ops(st_ops, type) ({ (void)(st_ops); 0; })
- static inline bool bpf_try_module_get(const void *data, struct module *owner)
- {
- 	return try_module_get(owner);
+@@ -1255,6 +1255,9 @@ struct bpf_verifier_ops {
+ 	int (*btf_struct_access)(struct bpf_verifier_log *log,
+ 				 const struct bpf_reg_state *reg,
+ 				 int off, int size);
++	bool (*is_kfunc_allowed)(const struct bpf_prog *prog,
++				 const struct btf *btf, u32 kfunc_id,
++				 u32 kfunc_flags);
+ };
+ 
+ struct bpf_prog_offload_ops {
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 6e7c5a7b2018..7632f017573f 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -15929,6 +15929,16 @@ static bool check_css_task_iter_allowlist(struct bpf_verifier_env *env)
+ 	}
+ }
+ 
++static bool is_kfunc_dual_mode_sleepable(const struct btf *btf, u32 kfunc_id)
++{
++	if (btf_is_module(btf))
++		return false;
++
++	return kfunc_id == special_kfunc_list[KF_bpf_dynptr_from_file] ||
++	       kfunc_id == special_kfunc_list[KF_bpf_arena_alloc_pages] ||
++	       kfunc_id == special_kfunc_list[KF_bpf_arena_free_pages];
++}
++
+ int bpf_fetch_kfunc_arg_meta(struct bpf_verifier_env *env,
+ 			     s32 func_id,
+ 			     s16 offset,
+@@ -15951,6 +15961,19 @@ int bpf_fetch_kfunc_arg_meta(struct bpf_verifier_env *env,
+ 	if (!kfunc.flags || !btf_kfunc_is_allowed(kfunc.btf, kfunc.id, env->prog))
+ 		return -EACCES;
+ 
++	if (env->ops->is_kfunc_allowed) {
++		u32 flags = *kfunc.flags;
++
++		if ((env->prog->sleepable ||
++		     (env->cur_state && in_sleepable(env))) &&
++		    is_kfunc_dual_mode_sleepable(kfunc.btf, kfunc.id))
++			flags |= KF_SLEEPABLE;
++
++		if (!env->ops->is_kfunc_allowed(env->prog, kfunc.btf, kfunc.id,
++						flags))
++			return -EACCES;
++	}
++
+ 	meta->kfunc_flags = *kfunc.flags;
+ 
+ 	/* Only support release referenced argument passed by register */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
