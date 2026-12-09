@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841187;
-	b=3EDruRP70wLmhtyQYwJLVzbb9eIqUMYtGDILZFhA+NeO9+8SRnGZYVJOCapSyhkwNotf
-	 FJv/O2YNZH/14MWT1RfJ4bhn24EqOGbiZQcgJX7btwO0cN7s6QQCqhs2RbP1I1EsP2g4A
-	 jxqbJB/Hrr/8K+RiO/8YYJmsPMEmVDzD2zduBBnawUZVtIH6Rwvv58ithJ/eYsVWbv/hb
-	 jWi3nTybOOkINx87miySl6/4Y9MhvEfBpBBMqqK+Pfntx8MUqhpLqzQOjK05Hrh4X4t3P
-	 G1KSWv2YfFWcHm7xLxi48pPTElzlSne0bH1OZs1Nj9+k8KHDpDbBl8FZQvhikDk8qtg==
+	t=1796841188;
+	b=jSLXEgUM+IA9eVMvvzsAw3lGtLcoEQ3bDBVkdkwqQluEBOHTG1bUDnz0zCH3zXdNilap
+	 a6uLecjU0FoRrnjkRmXbltvGDciEQoywMWxhPyABby7v5IjcAH2CxSK2v4VmN1EtWY9Hr
+	 cQqOqTcFMmcyXpCP7gVbmkPWU6fVOvQwcWT/3gE8YCRrAWwqxv4Uf8NJIA7QmzUsgiMW8
+	 5iZuajnRZ09NzMYY/nglU+2lMfnRnzNvXWEG/ivAclU3WYVqaghE6ca7AYd88p7FkR9LV
+	 m4oFX/tmgL2ZYCPM+/yNKmPUtqmkKxmnPIUPjnVFTHV2W6iT7XTrMU8EkS50Z/vDHDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841188;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=xMlhkVnxkq6iwrjh3T2jnvogbe9npgKcGH46tu2xMus=;
-	b=joEvEBIpH5mGRIWHzQRxjYanWonjiEox22z3gSWdZlhdQSZbwTcTQmnL6nOATHou2wOV
-	 9TUXGzbPU8IUNiEDETgsb8B/UoPlFXIjU/4aqGx+e1E2825RNZxEP9V/OPP7K5AmSJ6k3
-	 OjFMxKdUpiq/Z/nl+MRY2WZiGFC9Ej5eKS3L8cZm5CBBNv+Jyq3RcWszeHs04FUvprVY2
-	 sQTp+X3Mc07ALLz1J655FjvFOfJjdFsaxkKKMr8gHS2tY2YTHyG0PXNEI2Xolw4iRmI2t
-	 Uikx873x9j+50pMPonMeB4BXOFXuU9oELmQEQIDMWONQ9oCy3jdP5vcWXHRmgQy0JmA==
+	bh=qj0sjPxyPZ8uPryvM/Du6L0Uxg1KdQszSsK5PqNutNE=;
+	b=lO722ppqt2D5WZsz9q/vhhUj+QdpBVgSTmTdK8YkPVjqL7ABOj63xofLqnCCZFW3y/YK
+	 E9Nfcbd0jYonn/O5E0xHqBmoA0LgOTESyQjKQJqSWvciHzmZEdigAnURf2FVk5ke4tIBR
+	 33SIg2Cyz3B2M769Qg16IbzsTbHQr7FIF5OIBcW5nWkv4dyU6A7+nW4lZVkydfh2v24zP
+	 Akeg1L9/cUvdD9g7le3Vp7KrSn0sbMCQ8cE5KjSnwO5Ccx72RwsI8V9Oj55MePF5YcB5f
+	 +Iw3IDe/gInzmlWj8aTc3L/2IhoD9+cA/cnaoMb3MeHg2Gth/fr8FrNg9s9VWyJrqHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mYXmO9Bj;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QSDSsmQL;
 	arc=none smtp.remote-ip=209.85.167.200
 Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDAC606A6A1
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 18:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCDAC606A6A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2578606A6AC
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 18:33:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2578606A6AC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mYXmO9Bj
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4e937c5bd4fso1070699b6e.2
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 10:33:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QSDSsmQL
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4c55ba309c2so1199368b6e.1
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 10:33:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796841186; x=1797445986; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796841187; x=1797445987; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xMlhkVnxkq6iwrjh3T2jnvogbe9npgKcGH46tu2xMus=;
-        b=mYXmO9BjZZijTm37MFs5TRWdq0lnA1jyuwQFKgEKu/57Uf7oowTnbkI3j4xI6Jwnvl
-         jG8rqVtWWss9Escm3nQPJm3Qc4mq2LbBLIIPnGjD5Eu6A/1ZK6SM6VsFtWz/6KRA7jJ/
-         DNxNQSl3v5bWxUB5uoyNbdDaITefUz825CFACI9uSRX7WP2yDfqFTwzTYr4CWJB41d7o
-         ydPXiWGLKoD49/zEJ2orLLSGJYiUB/wt/DlNLaPI2sHm64lLGAxeQWbXK6oD602BolLT
-         FYA95uodqjICRAHHaAvKZegZpQCm1NWgolMLjqxzNTO+xT6B6KpGrf0tpOpOjSDs9yEO
-         kSew==
+        bh=qj0sjPxyPZ8uPryvM/Du6L0Uxg1KdQszSsK5PqNutNE=;
+        b=QSDSsmQLE5JI1QnTW3xkJ6sXrucdGb9D6SJdZhHbK41vs1zl1JH6JmbQBLQ7OKMz9B
+         wlJp2p7giWcgviezRBxQq+jiTFPd4fV6enAodxIJeZ0DwZeOAi1G7MxVYLT7z77Km6ux
+         YtJpjfewp1vK4ej3yjj7MKjjHJPOP9sMsfxvoZZHnOxZSghCZAMLdY71XsljkKbE0uCw
+         7uov/d7dxUg2jp8h4PAQ7OW/w9PEyo+0Yro807fhuupY1No//VEMbx4ap8nqgjbhtt6u
+         ZccXSXCpgtXw/TWFo202FGV5rnqvvpMu9ahEjHBUB50OSfr785PEqvdL5zNw9+p6/VUb
+         Yung==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841186; x=1797445986;
+        d=1e100.net; s=20260707; t=1796841187; x=1797445987;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xMlhkVnxkq6iwrjh3T2jnvogbe9npgKcGH46tu2xMus=;
-        b=JbnYeqXJOeZNSKw5gtG4eHzP8SNp6da+lmjLVei2LyO9AGm9Rl85QyfKFOZPNhNd/E
-         a9W28T5xa7YGTb7x3ptvz2paPsY87D4bFSNu5esgmHfFeLZOy+rxlWPMRaqQTHovLlIN
-         XqiCNDLHVcOU2GuCz66PCs1yxeg52xjVmE3EPUMVmuz5ivZkYqFcciu0Scbpp1QGClRr
-         KVgje2fU2iBgBAwgJcgAo5luCW/Py+j13BFC+Y3Nz9od5Ar2YPuXHqoApvTTTP2Up60j
-         +QTJ/EfJV3Yb+Y46ZdFM2/UxagwN6Vn19xK7dxuhCyvLzG/2f2dsJXdwFhAhrg8LGsea
-         aPTw==
-X-Forwarded-Encrypted: i=1; AL+hErHAWZhuZ7SbX3mjiiCh+pdvxjU2vyPOc4AlPO1/6ISfkfFoX7YxD7dmyoefvvC8oB1HcfY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELXhFjhBwi++q9BsPCMoRUNLkDSe96FGVRa4m+Zw8XI+5VFS1+
-	nOdUs9ujOPtzVjvHS9zWVbd5MOMdRmUEVPyh+cZ4OtB3AXtQBiTozi3i940PLzcFcrxK15FLAfp
-	z24kj7Fa8dA==
-X-Received: from iofm6-n1.prod.google.com ([2002:a05:6602:83c6:10b0:9ea:45a0:994])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:bcd:b0:57f:870e:faf4
- with SMTP id 5614622812f47-57f93faad2dmr2909166b6e.64.1796841185485; Wed, 09
- Dec 2026 10:33:05 -0800 (PST)
-Date: Wed,  9 Dec 2026 10:32:24 -0800
+        bh=qj0sjPxyPZ8uPryvM/Du6L0Uxg1KdQszSsK5PqNutNE=;
+        b=qDO8sm0+IlDQ5sTq8qNGxeGw+kwkC8F9iO54s3JciMB0dFLnWOjwFRJpsOzn71kjH+
+         0vhuqNRuDKfBNqBfzmxaxBIPSm7Gp56Y4ZKxth9TM1NDxacdxjW65gmEfHTwD5IE4O09
+         c1OFu1AF5pXgdujtGadLBpn4e8sB3XbtLzxFrO3NBEGy2sFysUY0fBZkjKt+vgety/ak
+         DrT0uKsPav9e71M1C1qUmtR0hnMcOfqa68olD/TiqbbYcBjJU+Qf7waH8f4gDScIJmP8
+         f6Li1qz/TTXFngWwUXL8NFzzHW3QzdVRKLVlVUX2H0GksO2fu2ngrd8sgPhirVYt1+ZI
+         kF5A==
+X-Forwarded-Encrypted: i=1; AL+hErFUlWZi9dOOxxlrqBdxwz5JNPba5JCilHhu3Q+F4D2G87ngGfkjRR8NZUB/n2UKWIfdl6E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pUrh0kIbQN1mn6LMpBLA6u5fZA6V0oVwTDkTedn9szp7agvFo
+	mrKez7CqFAGgLaTCPzldE20kvXlTQg7WzPGn7G3KQfz49vbA+9JT4LuSjUSW9+Y8c1J7iLTKBey
+	rb+QjPghirg==
+X-Received: from ila3-n1.prod.google.com ([2002:a05:6e02:5203:10b0:527:6c83:1a6d])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1a1b:b0:532:4867:8916
+ with SMTP id 5614622812f47-57f93b48d71mr2990669b6e.4.1796841186597; Wed, 09
+ Dec 2026 10:33:06 -0800 (PST)
+Date: Wed,  9 Dec 2026 10:32:25 -0800
 In-Reply-To: <20261209183232.2129429-1-bgardon@google.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261209183232.2129429-1-bgardon@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209183232.2129429-6-bgardon@google.com>
-Subject: [PATCH bpf-next v5 05/13] mm, bpf: introduce bpf_oom_kill_process()
- BPF kfunc
+Message-ID: <20261209183232.2129429-7-bgardon@google.com>
+Subject: [PATCH bpf-next v5 06/13] selftests/bpf: Add BPF OOM struct ops test
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -103,208 +102,575 @@ Content-Type: text/plain; charset="UTF-8"
 
 From: Roman Gushchin <roman.gushchin@linux.dev>
 
-Introduce bpf_oom_kill_process() for bpf_oom_ops programs to terminate a chosen
-process through oom_kill_process(), preserving the existing path used by the
-kernel OOM implementation.
+Implement a kselftest for the OOM handling functionality.
 
-Init/kernel threads (unkillable), tasks protected with OOM_SCORE_ADJ_MIN, tasks
-with no live mm or MMF_OOM_SKIP set, and tasks outside oc->memcg's hierarchy
-during a memcg-scoped OOM are rejected in the kernel.
+This BPF OOM policy terminates all tasks belonging to the largest leaf
+cgroup (excluding page cache) that contains no exempt tasks
+(oom_score_adj set to -1000).
+
+The test:
+1. builds a hierarchy of memory cgroups
+2. pre-allocates baseline memory, below memory.max
+3. triggers an OOM from the largest eligible leaf
+4. verifies that the expected process is selected and terminated with SIGKILL
+5. checks the chosen memcg's memory.events oom_kill counter to validate
+
+Attaching the same policy to both the subtree root (where it returns 0)
+and the root cgroup verifies hierarchical delegation.
 
 Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
 Co-developed-by: Ben Gardon <bgardon@google.com>
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
-v4 -> v5:
-- Add bpf_oom_kill_process to bpf_oom_sleepable_kfuncs.
-- Reject in_vfork(p) tasks under task_lock(p) with -EBUSY (matching
-  oom_badness()) so killing a vfork child cannot bypass a parent's
-  OOM_SCORE_ADJ_MIN protection.
-
 v3 -> v4:
-- Guard BPF OOM kfunc block with CONFIG_CGROUP_BPF && CONFIG_MEMCG so
-  !CONFIG_MEMCG builds do not fail resolve_btfids.
-- Use find_lock_task_mm() and reject tasks with no live mm or
-  MMF_OOM_SKIP set (-ESRCH) in addition to oom_unkillable_task() and
-  OOM_SCORE_ADJ_MIN checks.
-- Add mem_cgroup_task_in_hierarchy() and reject tasks outside oc->memcg
-  with -EINVAL during memcg-scoped OOMs.
-- Fix bpf_oom_kfunc_filter() to check btf_id_set8_contains() and use
-  default-deny so BPF_PROG_TYPE_EXT (freplace) on non-OOM struct_ops
-  cannot bypass the filter.
+- Adopted bpf_map__attach_cgroup_opts() and CO-RE task->signal->oom_mm.
+- Replaced cgroup freezing with pipes to synchronize with workers so
+  multi-CPU runs cannot flake.
+- Renamed to serial_test_oom() to avoid root-cgroup collisions under
+  test_progs -j.
+- Scanned the full subtree for in-flight oom_mm, passed acquired task
+  reference to bpf_oom_kill_process(), and checked its return value.
 
-v3: https://lore.kernel.org/all/20260127024421.494929-9-roman.gushchin@linux.dev/
+v3: https://lore.kernel.org/all/20260127024421.494929-13-roman.gushchin@linux.dev/
 ---
- include/linux/memcontrol.h |  20 +++++++
- mm/bpf_oom.c               |   1 +
- mm/oom_kill.c              | 107 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 128 insertions(+)
+ .../selftests/bpf/prog_tests/memory_holder.h  | 158 +++++++++++++
+ .../selftests/bpf/prog_tests/test_oom.c       | 222 ++++++++++++++++++
+ tools/testing/selftests/bpf/progs/test_oom.c  | 132 +++++++++++
+ 3 files changed, 512 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/memory_holder.h
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/test_oom.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom.c
 
-diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index 69e1bcc67c58..bc30d7baecd7 100644
---- a/include/linux/memcontrol.h
-+++ b/include/linux/memcontrol.h
-@@ -892,6 +892,20 @@ static inline bool mem_cgroup_is_descendant(const struct mem_cgroup *memcg,
- 	return cgroup_is_descendant(memcg->css.cgroup, root->css.cgroup);
- }
- 
-+static inline bool mem_cgroup_task_in_hierarchy(struct task_struct *task,
-+						const struct mem_cgroup *origin)
-+{
-+	struct mem_cgroup *memcg;
-+	bool ret = false;
+diff --git a/tools/testing/selftests/bpf/prog_tests/memory_holder.h b/tools/testing/selftests/bpf/prog_tests/memory_holder.h
+new file mode 100644
+index 000000000000..34b408da3958
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/memory_holder.h
+@@ -0,0 +1,158 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef __MEMORY_HOLDER_H
++#define __MEMORY_HOLDER_H
 +
-+	rcu_read_lock();
-+	memcg = mem_cgroup_from_task(task);
-+	if (memcg)
-+		ret = mem_cgroup_is_descendant(memcg, origin);
-+	rcu_read_unlock();
++#include <errno.h>
++#include <fcntl.h>
++#include <signal.h>
++#include <stdbool.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/wait.h>
++#include <unistd.h>
++
++
++struct memory_holder {
++	pid_t pid;
++	int start_fd;
++	int done_fd;
++};
++
++static inline void memory_holder_init(struct memory_holder *w)
++{
++	w->pid = -1;
++	w->start_fd = -1;
++	w->done_fd = -1;
++}
++
++static inline void memory_holder_cleanup(struct memory_holder *w)
++{
++	if (w->start_fd >= 0) {
++		close(w->start_fd);
++		w->start_fd = -1;
++	}
++	if (w->done_fd >= 0) {
++		close(w->done_fd);
++		w->done_fd = -1;
++	}
++	if (w->pid > 0) {
++		kill(w->pid, SIGKILL);
++		waitpid(w->pid, NULL, 0);
++		w->pid = -1;
++	}
++}
++
++/*
++ * Fork a child that sets /proc/self/oom_score_adj, waits for a byte on
++ * start_fd (after the parent places it into a cgroup), faults in @target
++ * bytes of anonymous memory (in @chunk-byte chunks if @chunk > 0), writes a
++ * byte to done_fd, and either exits (if @exit_after_alloc is true) or sleeps
++ * until killed.
++ */
++static inline int memory_holder_spawn(struct memory_holder *w, size_t target,
++				   size_t chunk, int oom_score_adj,
++				   bool exit_after_alloc)
++{
++	int start_pipe[2] = { -1, -1 };
++	int done_pipe[2] = { -1, -1 };
++	int ret = 0;
++	pid_t pid;
++	char c;
++
++	memory_holder_init(w);
++
++	if (pipe(start_pipe) < 0)
++		return -errno;
++	if (pipe(done_pipe) < 0) {
++		ret = -errno;
++		goto err_pipes;
++	}
++
++	pid = fork();
++	if (pid < 0) {
++		ret = -errno;
++		goto err_pipes;
++	}
++
++	if (pid > 0) {
++		w->pid = pid;
++		w->start_fd = start_pipe[1];
++		w->done_fd = done_pipe[0];
++		close(start_pipe[0]);
++		close(done_pipe[1]);
++		return 0;
++	}
++
++	close(start_pipe[1]);
++	close(done_pipe[0]);
++
++	{
++		char buf[8];
++		int fd = open("/proc/self/oom_score_adj", O_WRONLY);
++
++		if (fd < 0)
++			_exit(1);
++		snprintf(buf, sizeof(buf), "%d", oom_score_adj);
++		if (write(fd, buf, strlen(buf)) < 0)
++			_exit(1);
++		close(fd);
++	}
++
++	/* Wait for parent to place us in the target cgroup and release us */
++	if (read(start_pipe[0], &c, 1) != 1)
++		_exit(1);
++	close(start_pipe[0]);
++
++	if (target) {
++		size_t step = chunk ?: target;
++		size_t done = 0;
++
++		while (done < target) {
++			size_t sz = target - done < step ? target - done : step;
++			char *ptr = malloc(sz);
++
++			if (!ptr)
++				_exit(ENOMEM);
++			memset(ptr, 'a', sz);
++			/* Prevent -O2 dead-store elimination before _exit() */
++			asm volatile("" : : "r"(ptr) : "memory");
++			done += sz;
++		}
++	}
++
++	if (write(done_pipe[1], "d", 1) != 1)
++		_exit(1);
++	close(done_pipe[1]);
++
++	if (exit_after_alloc)
++		_exit(0);
++
++	for (;;)
++		sleep(1000);
++
++err_pipes:
++	if (start_pipe[0] >= 0)
++		close(start_pipe[0]);
++	if (start_pipe[1] >= 0)
++		close(start_pipe[1]);
++	if (done_pipe[0] >= 0)
++		close(done_pipe[0]);
++	if (done_pipe[1] >= 0)
++		close(done_pipe[1]);
 +	return ret;
 +}
 +
- static inline bool mm_match_cgroup(struct mm_struct *mm,
- 				   const struct mem_cgroup *memcg)
- {
-@@ -1513,6 +1527,12 @@ static inline u64 cgroup_id_from_mm(struct mm_struct *mm)
- 
- static inline void mem_cgroup_flush_workqueue(void) { }
- 
-+static inline bool mem_cgroup_task_in_hierarchy(struct task_struct *task,
-+						const struct mem_cgroup *origin)
++static inline int memory_holder_start(struct memory_holder *w)
 +{
-+	return true;
++	return write(w->start_fd, "g", 1) == 1 ? 0 : -EIO;
 +}
 +
- static inline int mem_cgroup_init(void) { return 0; }
- #endif /* CONFIG_MEMCG */
- 
-diff --git a/mm/bpf_oom.c b/mm/bpf_oom.c
-index 94601dedc7b2..b935e7b3aae9 100644
---- a/mm/bpf_oom.c
-+++ b/mm/bpf_oom.c
-@@ -127,6 +127,7 @@ static bool bpf_oom_ops_is_valid_access(int off, int size,
-  */
- BTF_SET_START(bpf_oom_sleepable_kfuncs)
- BTF_ID(func, bpf_mem_cgroup_flush_stats)
-+BTF_ID(func, bpf_oom_kill_process)
- BTF_SET_END(bpf_oom_sleepable_kfuncs)
- 
- static bool bpf_oom_is_kfunc_allowed(const struct bpf_prog *prog,
-diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-index fa9088c965b6..3d1d11a690b1 100644
---- a/mm/oom_kill.c
-+++ b/mm/oom_kill.c
-@@ -1258,3 +1258,110 @@ SYSCALL_DEFINE2(process_mrelease, int, pidfd, unsigned int, flags)
- 	return -ENOSYS;
- #endif /* CONFIG_MMU */
- }
-+
-+#if defined(CONFIG_CGROUP_BPF) && defined(CONFIG_MEMCG)
-+
-+__bpf_kfunc_start_defs();
-+/**
-+ * bpf_oom_kill_process() - Terminate a process via the kernel OOM handler
-+ * @oc: pointer to oom_control structure describing the OOM context
-+ * @task: task to be terminated
-+ * @message__str: reason string logged in the OOM report
-+ *
-+ * Terminate @task using the kernel OOM machinery: emit the OOM report,
-+ * update memcg OOM events, trigger asynchronous OOM memory reclamation,
-+ * and honor memory.oom.group recursive behavior.
-+ *
-+ * Kernel-enforced safety constraints:
-+ * - Tasks exempt via oom_unkillable_task() (init and kernel threads) are
-+ *   rejected with -EPERM.
-+ * - Tasks with oom_score_adj == OOM_SCORE_ADJ_MIN (-1000), or tasks
-+ *   outside @oc->memcg's subtree during a memcg-scoped OOM, are rejected
-+ *   with -EINVAL.
-+ * - Tasks with no live mm or with MMF_OOM_SKIP set return -ESRCH.
-+ *
-+ * Return: 0 on success, or a negative errno on failure.
-+ */
-+__bpf_kfunc int bpf_oom_kill_process(struct oom_control *oc,
-+				     struct task_struct *task,
-+				     const char *message__str)
++static inline int memory_holder_wait_ready(struct memory_holder *w)
 +{
-+	struct task_struct *p;
++	char c;
 +
-+	if (oom_unkillable_task(task))
-+		return -EPERM;
++	return read(w->done_fd, &c, 1) == 1 ? 0 : -EIO;
++}
 +
-+	if (oc->memcg && !mem_cgroup_task_in_hierarchy(task, oc->memcg))
-+		return -EINVAL;
++#endif /* __MEMORY_HOLDER_H */
+diff --git a/tools/testing/selftests/bpf/prog_tests/test_oom.c b/tools/testing/selftests/bpf/prog_tests/test_oom.c
+new file mode 100644
+index 000000000000..6b44ba4a234d
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/test_oom.c
+@@ -0,0 +1,222 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include <sys/wait.h>
++#include <test_progs.h>
++#include <bpf/bpf.h>
++#include <bpf/btf.h>
 +
-+	p = find_lock_task_mm(task);
-+	if (!p)
-+		return -ESRCH;
++#include "cgroup_helpers.h"
++#include "memory_holder.h"
 +
-+	if (p->signal->oom_score_adj == OOM_SCORE_ADJ_MIN) {
-+		task_unlock(p);
-+		return -EINVAL;
++#define MB (1024UL * 1024UL)
++#include "test_oom.skel.h"
++
++#define OOM_SCORE_ADJ_MIN	(-1000)
++#define OOM_SCORE_ADJ_MAX	1000
++
++struct cgroup_desc {
++	const char *path;
++	int fd;
++	struct memory_holder worker;
++	size_t target;
++	size_t max;
++	int oom_score_adj;
++	bool expect_terminated;
++};
++
++/*
++ * Baseline workers (cg1 10 MB + cg2 35 MB + cg5 10 MB = 55 MB) allocate first
++ * and wait under the 80 MB limit. Then cg4 (35 MB) allocates and crosses 80 MB
++ * at ~25 MB, triggering a single deterministic OOM where cg2 (35 MB) is exempt
++ * via OOM_SCORE_ADJ_MIN and cg4 (~25 MB) is the largest eligible leaf.
++ */
++static struct cgroup_desc cgroups[] = {
++	{ .path = "/oom_test", .max = 80 * MB },
++	{ .path = "/oom_test/cg1", .target = 10 * MB,
++	  .oom_score_adj = OOM_SCORE_ADJ_MAX },
++	{ .path = "/oom_test/cg2", .target = 35 * MB,
++	  .oom_score_adj = OOM_SCORE_ADJ_MIN },
++	{ .path = "/oom_test/cg3" },
++	{ .path = "/oom_test/cg3/cg4", .target = 35 * MB,
++	  .expect_terminated = true },
++	{ .path = "/oom_test/cg3/cg5", .target = 10 * MB },
++};
++
++static void reset_cgroups(void)
++{
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(cgroups); i++) {
++		cgroups[i].fd = -1;
++		memory_holder_init(&cgroups[i].worker);
++	}
++}
++
++static void cleanup_workers(void)
++{
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(cgroups); i++) {
++		memory_holder_cleanup(&cgroups[i].worker);
++		if (cgroups[i].fd >= 0) {
++			close(cgroups[i].fd);
++			cgroups[i].fd = -1;
++		}
++	}
++}
++
++static int setup_environment(void)
++{
++	int i, err;
++
++	reset_cgroups();
++
++	err = setup_cgroup_environment();
++	if (!ASSERT_OK(err, "setup_cgroup_environment"))
++		return -1;
++
++	for (i = 0; i < ARRAY_SIZE(cgroups); i++) {
++		char buf[64];
++
++		cgroups[i].fd = create_and_get_cgroup(cgroups[i].path);
++		if (!ASSERT_GE(cgroups[i].fd, 0, "create_and_get_cgroup"))
++			return -1;
++
++		if (cgroups[i].target == 0) {
++			err = write_cgroup_file(cgroups[i].path,
++						"cgroup.subtree_control",
++						"+memory");
++			if (!ASSERT_OK(err, "enable memory controller"))
++				return -1;
++		}
++
++		if (cgroups[i].max) {
++			snprintf(buf, sizeof(buf), "%zu", cgroups[i].max);
++			err = write_cgroup_file(cgroups[i].path, "memory.max",
++						buf);
++			if (!ASSERT_OK(err, "set memory.max"))
++				return -1;
++			write_cgroup_file(cgroups[i].path, "memory.swap.max",
++					  "0");
++		}
++
++		if (cgroups[i].target) {
++			err = memory_holder_spawn(&cgroups[i].worker,
++					       cgroups[i].target, 0,
++					       cgroups[i].oom_score_adj,
++					       cgroups[i].expect_terminated);
++			if (!ASSERT_OK(err, "spawn worker"))
++				return -1;
++
++			snprintf(buf, sizeof(buf), "%d", cgroups[i].worker.pid);
++			err = write_cgroup_file(cgroups[i].path, "cgroup.procs",
++						buf);
++			if (!ASSERT_OK(err, "put child into cgroup"))
++				return -1;
++		}
 +	}
 +
-+	if (mm_flags_test(MMF_OOM_SKIP, p->mm)) {
-+		task_unlock(p);
-+		return -ESRCH;
++	/* Pre-allocate all non-trigger baseline workers under memory.max */
++	for (i = 0; i < ARRAY_SIZE(cgroups); i++) {
++		if (!cgroups[i].target || cgroups[i].expect_terminated)
++			continue;
++
++		if (!ASSERT_OK(memory_holder_start(&cgroups[i].worker),
++			       "start baseline worker"))
++			return -1;
++		if (!ASSERT_OK(memory_holder_wait_ready(&cgroups[i].worker),
++			       "wait baseline worker"))
++			return -1;
 +	}
-+
-+	if (in_vfork(p)) {
-+		task_unlock(p);
-+		return -EBUSY;
-+	}
-+
-+	/* paired with put_task_struct() in oom_kill_process() */
-+	get_task_struct(p);
-+	task_unlock(p);
-+
-+	oc->chosen = p;
-+	oom_kill_process(oc, message__str);
-+	oc->chosen = NULL;
 +
 +	return 0;
 +}
 +
-+__bpf_kfunc_end_defs();
-+
-+BTF_KFUNCS_START(bpf_oom_kfuncs)
-+BTF_ID_FLAGS(func, bpf_oom_kill_process, KF_SLEEPABLE)
-+BTF_KFUNCS_END(bpf_oom_kfuncs)
-+
-+BTF_ID_LIST_SINGLE(bpf_oom_ops_ids, struct, bpf_oom_ops)
-+
-+static int bpf_oom_kfunc_filter(const struct bpf_prog *prog, u32 kfunc_id)
++/*
++ * Serialized because this test attaches a BPF OOM policy to the root cgroup
++ * and triggers real memcg OOMs, which would collide with other OOM tests
++ * running in parallel under test_progs -j.
++ */
++void serial_test_oom(void)
 +{
-+	if (!btf_id_set8_contains(&bpf_oom_kfuncs, kfunc_id))
-+		return 0;
++	LIBBPF_OPTS(bpf_cgroup_opts, opts);
++	struct bpf_link *cgroup_link = NULL, *root_link = NULL;
++	struct test_oom *skel = NULL;
++	int root_cg_fd = -1, status = 0, i;
++	char buf[4096] = {};
 +
-+	if (prog->type == BPF_PROG_TYPE_STRUCT_OPS &&
-+	    bpf_oom_ops_ids[0] &&
-+	    prog->aux->attach_btf_id == bpf_oom_ops_ids[0])
-+		return 0;
++	if (setup_environment())
++		goto cleanup;
 +
-+	return -EACCES;
++	skel = test_oom__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
++		goto cleanup;
++
++	/*
++	 * Attach to both /oom_test (which returns 0) and root (which handles
++	 * the OOM) to exercise hierarchical delegation.
++	 */
++	cgroup_link = bpf_map__attach_cgroup_opts(skel->maps.test_bpf_oom,
++						  cgroups[0].fd, &opts);
++	if (!ASSERT_OK_PTR(cgroup_link, "attach_oom_cgroup"))
++		goto cleanup;
++
++	root_cg_fd = get_root_cgroup();
++	if (!ASSERT_GE(root_cg_fd, 0, "get_root_cgroup"))
++		goto cleanup;
++
++	root_link = bpf_map__attach_cgroup_opts(skel->maps.test_bpf_oom,
++						root_cg_fd, &opts);
++	if (!ASSERT_OK_PTR(root_link, "attach_oom_root"))
++		goto cleanup;
++
++	/* Release the trigger worker (cg4) to cross memory.max */
++	for (i = 0; i < ARRAY_SIZE(cgroups); i++) {
++		if (!cgroups[i].expect_terminated)
++			continue;
++
++		if (!ASSERT_OK(memory_holder_start(&cgroups[i].worker),
++			       "start trigger worker"))
++			goto cleanup;
++
++		if (!ASSERT_EQ(waitpid(cgroups[i].worker.pid, &status, 0),
++			       cgroups[i].worker.pid, "waitpid trigger"))
++			goto cleanup;
++		cgroups[i].worker.pid = -1;
++
++		if (!ASSERT_TRUE(WIFSIGNALED(status) &&
++				 WTERMSIG(status) == SIGKILL,
++				 "expected process was terminated"))
++			goto cleanup;
++
++		if (!ASSERT_OK(read_cgroup_file(cgroups[i].path,
++						"memory.events",
++						buf, sizeof(buf)),
++			       "read memory.events"))
++			goto cleanup;
++
++		if (!ASSERT_OK_PTR(strstr(buf, "oom_kill 1"),
++				   "oom_kill count check"))
++			goto cleanup;
++	}
++
++	/* Verify all other baseline workers survived */
++	for (i = 0; i < ARRAY_SIZE(cgroups); i++) {
++		if (cgroups[i].worker.pid > 0) {
++			pid_t w = waitpid(cgroups[i].worker.pid, &status,
++					  WNOHANG);
++
++			if (w == cgroups[i].worker.pid)
++				cgroups[i].worker.pid = -1;
++			ASSERT_EQ(w, 0, "non-target worker survived");
++		}
++	}
++
++cleanup:
++	bpf_link__destroy(root_link);
++	bpf_link__destroy(cgroup_link);
++	if (root_cg_fd >= 0)
++		close(root_cg_fd);
++	cleanup_workers();
++	cleanup_cgroup_environment();
++	test_oom__destroy(skel);
++}
+diff --git a/tools/testing/selftests/bpf/progs/test_oom.c b/tools/testing/selftests/bpf/progs/test_oom.c
+new file mode 100644
+index 000000000000..a752d332f8b7
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/test_oom.c
+@@ -0,0 +1,132 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Example BPF OOM policy for selftests (not intended for production use).
++ *
++ * Exercises bpf_oom_ops attachment, hierarchical delegation (returning 0 on
++ * the subtree root and handling on root), and bpf_oom_kill_process() by
++ * terminating all tasks in the largest eligible leaf cgroup (similar to
++ * memory.oom.group semantics).
++ */
++#include "vmlinux.h"
++#include <bpf/bpf_core_read.h>
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++
++char _license[] SEC("license") = "GPL";
++
++#define OOM_SCORE_ADJ_MIN	(-1000)
++
++static bool mem_cgroup_has_oom_victim(struct mem_cgroup *memcg)
++{
++	struct task_struct *task;
++
++	bpf_for_each(css_task, task, &memcg->css, CSS_TASK_ITER_PROCS)
++		if (BPF_CORE_READ(task, signal, oom_mm))
++			return true;
++
++	return false;
 +}
 +
-+static const struct btf_kfunc_id_set bpf_oom_kfunc_set = {
-+	.owner		= THIS_MODULE,
-+	.set		= &bpf_oom_kfuncs,
-+	.filter		= bpf_oom_kfunc_filter,
++static bool mem_cgroup_killable(struct mem_cgroup *memcg)
++{
++	struct task_struct *task;
++
++	bpf_for_each(css_task, task, &memcg->css, CSS_TASK_ITER_PROCS)
++		if (task->signal->oom_score_adj == OOM_SCORE_ADJ_MIN)
++			return false;
++
++	return true;
++}
++
++/*
++ * Find the largest leaf cgroup (ignoring page cache) without exempt tasks
++ * and terminate all belonging tasks.
++ */
++SEC("struct_ops.s/handle_out_of_memory")
++int BPF_PROG(test_out_of_memory, struct oom_control *oc, struct cgroup *cgrp)
++{
++	struct task_struct *task;
++	struct mem_cgroup *root_memcg = oc->memcg;
++	struct mem_cgroup *memcg, *chosen = NULL;
++	struct cgroup_subsys_state *css_pos, *css;
++	unsigned long usage, max_usage = 0;
++	unsigned long pagecache = 0;
++	int ret = 0;
++
++	if (root_memcg)
++		root_memcg = bpf_get_mem_cgroup(&root_memcg->css);
++	else
++		root_memcg = bpf_get_root_mem_cgroup();
++
++	if (!root_memcg)
++		return 0;
++
++	css = &root_memcg->css;
++	if (css && css->cgroup == cgrp)
++		goto exit;
++
++	bpf_rcu_read_lock();
++	bpf_for_each(css, css_pos, &root_memcg->css, BPF_CGROUP_ITER_DESCENDANTS_POST) {
++		if (css_pos->cgroup->nr_descendants + css_pos->cgroup->nr_dying_descendants)
++			continue;
++
++		memcg = bpf_get_mem_cgroup(css_pos);
++		if (!memcg)
++			continue;
++
++		/*
++		 * If any task in the subtree is already exiting due to OOM,
++		 * back off and let it release memory.
++		 */
++		if (mem_cgroup_has_oom_victim(memcg)) {
++			bpf_put_mem_cgroup(memcg);
++			ret = 1;
++			break;
++		}
++
++		usage = bpf_mem_cgroup_usage(memcg);
++		pagecache = bpf_mem_cgroup_page_state(memcg, NR_FILE_PAGES);
++
++		if (usage > pagecache)
++			usage -= pagecache;
++		else
++			usage = 0;
++
++		if (usage > max_usage && mem_cgroup_killable(memcg)) {
++			max_usage = usage;
++			if (chosen)
++				bpf_put_mem_cgroup(chosen);
++			chosen = bpf_get_mem_cgroup(&memcg->css);
++		}
++
++		bpf_put_mem_cgroup(memcg);
++	}
++	bpf_rcu_read_unlock();
++
++	if (ret || !chosen)
++		goto put_chosen;
++
++	bpf_for_each(css_task, task, &chosen->css, CSS_TASK_ITER_PROCS) {
++		struct task_struct *t = bpf_task_acquire(task);
++
++		if (t) {
++			if (!bpf_oom_kill_process(oc, t, "bpf oom test"))
++				ret = 1;
++			bpf_task_release(t);
++		}
++	}
++
++put_chosen:
++	if (chosen)
++		bpf_put_mem_cgroup(chosen);
++exit:
++	bpf_put_mem_cgroup(root_memcg);
++
++	return ret;
++}
++
++SEC(".struct_ops.link")
++struct bpf_oom_ops test_bpf_oom = {
++	.name = "bpf_test_policy",
++	.handle_out_of_memory = (void *)test_out_of_memory,
 +};
-+
-+static int __init bpf_oom_init(void)
-+{
-+	int err;
-+
-+	err = register_btf_kfunc_id_set(BPF_PROG_TYPE_STRUCT_OPS,
-+					&bpf_oom_kfunc_set);
-+	if (err)
-+		pr_warn("error while registering bpf oom kfuncs: %d\n", err);
-+
-+	return err;
-+}
-+late_initcall(bpf_oom_init);
-+
-+#endif /* CONFIG_CGROUP_BPF && CONFIG_MEMCG */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
