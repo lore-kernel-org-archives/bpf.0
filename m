@@ -1,92 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796857092;
-	b=htVo0pVwEac1mXVG5Y4yt8cUrn7d0gnwr0Fqn1QZNI2/vWFKE/6D0wOGdu139qszz724
-	 OFFpIL2e6gqnQgZ1j4VyyA22mu9whg5vWgr1GEh0Rq9V/36Sw7BslOBWFJrSizk11PC8b
-	 miXnXE53Nyj5nohLXnuvWqObnES8uH2jF4C0MjW/ZBDMpGQOX2+gV0sEHZW3+UEKaSKdp
-	 lYh/MktfXpeGGOifb0OQmtiwvFQYnwBmzJbe5CTSNcCaZMGhsJ9/roXa4HzayQYOKe0FU
-	 gjcOH2HHcbs/0KsTOsVie0bL9eEYp6MimS+3jLLGtxzoRP7A+NvB+ocgAfYzJ4iq0rg==
+	t=1796857098;
+	b=djUM4T4xOV5urUAJWoVDtjP6MD9RZmE9+JLwaTEmQzvxmf0c73Oupc2z2GSCTVNuw9I3
+	 7mwTrfHDZ+j7AMX7RfO7YnkDYSppF44DKb2kNuyJGteuAWj/upWyu/mZs+HfgXnBFJmq/
+	 B4LRwkjRFsBKG8iW/IP0fzzR4FPpu2KRADZgvYMPpjGmiuFgJ6KVCB6l6QySyU4s9t+RB
+	 6AENYPOakKPYqyanRJLlhJ3RRfq88d6Dkqyx6/Xw+ZQIu6redYHXh7aMO7l33NNabxTth
+	 X8sIXurySuenb6ObL6aWnozCOqsRvjUL0cVOgTJgBwGbYvKaN/+T65+nIizuu7MYsQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796857092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796857098;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=jBqphCTALbREq1jbe76+3eZbCYzHO6gXPrHrTaq37e4=;
-	b=3PhPg4n27CzZw24whSaCRiILTy+Z6xXsYclGGexfkKYIaihdrH19YBWXjAOM5CFdccw7
-	 JEeqQLT+TBCLQ2r7TARoBwN1322CDZ03D8PwCRgIxgx1Q1OiCMriCT32Fw+BWpZewS1Ai
-	 PGFgpleoMa9Fj7gKEzOOnZrH+6WJ56yu0v/tjXJq8J2njgZhvdosjWQvoBhO9Q2tas+dQ
-	 TFnSAhcvs5q5CjZcx2ZHI2Fni/P5UzD2VS2M+r4yn5wmVEqZ6yoe0WsGM4K4LOv7tfAaQ
-	 4VqSbtJZuGC/HsaKYfOfY21D7J+HzfQsp1b5R1RDaDQ+il6ol66iepXpX1N0Lof78aA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Axaaw3RFImTb7FkpySppz4K3yK8IDZFIXGVr9pRinFQ=;
+	b=nQ2Kb8EeYfa8FL//uvHSmtFkMPRiGl96ezyUI+C/L/hwNaH8OvVkezvOS0sqLYDQ/XJM
+	 hE2FzWZsqRv0lzi4ZPgXnqUSXgcJTf1YkWxerV5ynWHV2j21reAtSG36UWm5tnJN2n+6s
+	 2/gQjcEiRqXl43wP7oc1gWbUZ/rQEUC/IgkwEzjOqXQaaPcWF7DIgHMuBQefDWP8cDzIV
+	 p88SHlH/tLiMtHvmpNzXokZk7a/IkRdZtnyLatAyIblSH564hZWm4BhyKCyNnHd1SVtS6
+	 GDFE+K7/T3LP0QIQ2gjKMYJXTJYGPnFOUXe9ydnjueTg7EtimMsLxYc2ArAQBjpzCrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHQU3SEo;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IM0XkBBs;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C30FA606A31D
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 22:58:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C30FA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74AA606A339
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 22:58:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B74AA606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHQU3SEo
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e18dfa8957so1234713b3a.3
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 14:58:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IM0XkBBs
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2efddf749e5so1461025ad.1
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 14:58:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796857091; x=1797461891; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jBqphCTALbREq1jbe76+3eZbCYzHO6gXPrHrTaq37e4=;
-        b=LHQU3SEoXMd3RlA/AhqnkgMplZnMFLfRiSrwdGKTmO1S5q3sFUHDXkQPTtcgmQ5cqu
-         8axcBXichVrE2kT1Bv16G1GCWoS2oMl2CLQ34lTd3pyE2+Nbu9+O1N8JUilGHOJJ0J4Q
-         nqoyAF4kznsbjxHlrBf9LQpP7hgMJM+qevpeu34UoHDhBQUPtrHcb1Aw1AFKnqAVqsae
-         CVWo+OULGx6CfRo0j+uirnEpmF5fi3sQp4RNzteEIUSQ0n9q5hku/B4NJdWju6w5mF+a
-         L2BJLgIbYfnQnkqxLN8VADqV67MOujz9FCkMQZDOiQnLbb116/UnUgf1vOWRnSCjI5NM
-         80rg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796857091; x=1797461891;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796857097; x=1797461897; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jBqphCTALbREq1jbe76+3eZbCYzHO6gXPrHrTaq37e4=;
-        b=X5rMg4TG85SzFXU3GnkW2lA06UvvB/mBQsc88KBfqIWiJ1MNVgDklJQ7MSBYG5eCbN
-         AsvPh3ae574D3PpO1Uh2n84NK0OyX/ktXXmOYxemf83If9E5c3SGP3gJm6DT2qXOA/24
-         97e4psMoictvG1EpqcZl2gs0gHhF9dQHbNRhnY3FDp42PRotysSNm8Jlom2vACohsH8B
-         XDBNdgswR4Hb85qquepXstpyEeyDr8dpMGqPMCLFELJ7cskYJl3Srl2uU82tiDEYk5OQ
-         f+dnRbKodsKocaHcHeMERnyLQO4hO7VPmW/plv/OdSE6kR1L6EGnwO7f/aG0TObDMKaD
-         Om7A==
-X-Gm-Message-State: AB4q+uH2l5OQX1zaNlOKXHm96N++vHghihavQp0bCJKjoYB+XS5LAE+M
-	MNXADONDv5Em91ND5IvKXoPhrj6n1dZQRKeagq9pm95W8DCDZfwowRgi4F/0cA==
-X-Gm-Gg: AZFdTZdHbU+ZHJCvS6SDQZ0r70CWWnjnJMxW/ctAXKPijCa9Lfn6/SXq34UQPcZ6/ZZ
-	oGW5WvAy63KH+EvkDCf2WZ0gJF6CKcSO5SKbhGIlSFPxrWtYdGF91n3RhmGk1rDTE4Ffj8FL5hl
-	apmNjD/vlprXZJBy7uyDc7tXm7S2IB3uAaYev/punOTyHMVF1ke8BGXYy4ptu7Ixxrq4ogmW4wf
-	UbrFtODVYkffqI4Nmn8/fz8jsVp/L5fDP2GPL2ni8Vv+NuFA1xFq+M2PZl+l2DvpfzqofPtldMd
-	G5gg4jpsmZqBOYOGcI0PFG9cfcdJD+DdtSWtiuecO0Tqoi9gWyRgJsgbSBWtTrNLHmVSVNgbxj/
-	qk73tNWOqINLi46k6F08zQYXm9U3qd+/N1yBlgma5IE+zoRtxA/BsWjZ60IjRGDfhQ5qL8wEYuF
-	ebUwFAoWWLVxn6dpwEL+gzramHARDTlLCZC6bteAuG+45e3aBidF86YJIxa+lIW3H9H/J6lyHMU
-	5w9IS0zuudaswvDPW5Yczd2N9+5+IRWfAOHSw7NQsSMStT8ozIYN+a2FIg3W1ePXfQ9gLF/vdwl
-	eCkg3w7qvdtQT32B7PQdWR97jdthBoS2Om/dt7RWPsy2cETrxoabC1JzcC8jvbIOUutMAHYhSNO
-	y86ItSD4dUcGaHFQ02WW+KRIyWtrl4f3kWaUz+yiobNg5oBc5RViyKCKPtwTkjIHBTbOx4Qcz+Q
+        bh=Axaaw3RFImTb7FkpySppz4K3yK8IDZFIXGVr9pRinFQ=;
+        b=IM0XkBBsjvBw1HGsy0y3S2akASgT2nOSp3j9WBkT8UCmSuft/ns67Pj8WNSH4cBb80
+         RUG3Zrn1xlbhNbbCcMKLHV3ec9NRHo6L7U3gMLdQyJM/QVQfA8lGxvegtkn5U/NlOLoz
+         Jj/G3RI6MTlCkzOic74u5/OBRJCVRdMu5rNeO8NARKeEC0873Ud0698AwXb8r0B0tjm0
+         Qwys38iSb/4qtWD1krhLQdlSe5byd7TWCsREF4VW9sQLFrCX1O1csVxYoK60ky8Gt3a4
+         a7D+4Jb0u0n0hcx3snpdsTMXp5/upxM4qe5qud7Jy2UsqDCESQrSfhR0fJYWCiEdu2os
+         vcRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796857097; x=1797461897;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Axaaw3RFImTb7FkpySppz4K3yK8IDZFIXGVr9pRinFQ=;
+        b=0nf6jDqm0agMGGJ5e9tCi5zazJXoU2mrK1+tRXRE0T8s9T1jag0J65TopKkiQ/YMFS
+         i2NlcJZ+cr1uJ/i2se2/PP+oUqdn7laH96tEPLA4BI4lwnV0AXQBNfOg+LWu/7bzLomM
+         wE9QOwQUSvTfr2I2QWtfk2YvcBoA0V9qhxE02tLrqHUP8FlsGyjp9WY021FdTvxNKSqP
+         Po6Z3V8DNmXXO+JOlSNlStiYzaASXzJKHpAiXvsjhBbE7ijbkAYnr8aLvyDxOeaNIYhc
+         nkohz74xeQBRrZUA8P0q0OtxqVBsun1vYvJLlonrEfyXI0rv66B7aHnoEgmX+8vt+RUq
+         HMiw==
+X-Gm-Message-State: AB4q+uH6psQ1i+ijiRpVKBAS1/KZS3IhDKFSxeJkewT7M0q+LYg3u2PM
+	VsLDMvocOYj829hQ1+9yQjl/mEJOMtN5uJSONnBB3WUmX54YPWzXCM/79tiUbA==
+X-Gm-Gg: AZFdTZe9TL2jnx4V6i4CdjnfLJi4zKxazkytVLtz2YGhpuVp4dZm4zUYz6cLzr16R9Y
+	vaNGoW27X9QkfikAhNI/Z+LfA+tzA/dLpAXxyQEoE9LZK/NIXtVhw1OCuUAAR0QNf8+BFTfWKWr
+	O+ywcn6pU5atANJ8Ynj7MBl3Tsjk4UMYb5ZFU4ShU3qtlLCmUTeExu/HDICTxoThJzjcw+T8lBK
+	0DqqrWajEtd2B+5hhhfWxMF6pvddH+J8uq3RTrNfe6ETA87YjpFORiPmEiUCUck6vzk0IcpdHPx
+	PWkft41WyXMbmAcQxqSYKcgm49R/BHwFJUe77HJyrvG54HImyMWqMwsdSwzk1PkL+BmLdBRA3a5
+	Ci2bwYwIZElEtb0tQURyQ/SYA/xnnAQ1HRfWtIXAGyTee7FrvVG9CWxU8MX60RwoWwcMuiSkqdg
+	pk/Q3zNnWSBrcUlSB+PABKkZz5YkjTYp55m6HcWERASKBPQIGprvprrtbwHP+tWBA6WNXxHq1fQ
+	C/vznB/OOJqN+2oqTMw3Xt6DQNbfMrXpwwU7eO3DVH/ae33sH5hr1G2w8Y0nflnmlRkkijWozKO
+	Nvtuz4qmNGlh6IcbXB79MUJS0YeWsZ6DU9xK1uKQiENStNqlQDhpDazvPIJ4FlHHBWkRv/OAgS/
+	RrEQwDQ5Lq+mDTI2Cnxajmadmtgt8wA2hk853vIOfnZHuIU04VPA7TQpoyOFsYbN0EQ/wQ9NyWQ
 	==
-X-Received: by 2002:a17:90b:1345:b0:3b3:bf8f:9cce with SMTP id 98e67ed59e1d1-3b86f508956mr4202586a91.35.1796857090923;
-        Wed, 09 Dec 2026 14:58:10 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.247])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a0200cb6sm479901a91.1.2026.12.09.14.58.10
+X-Received: by 2002:a17:903:354b:b0:2e9:528c:b9ea with SMTP id d9443c01a7336-2f45733c81bmr6678555ad.11.1796857096772;
+        Wed, 09 Dec 2026 14:58:16 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.248])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c5eb3sm25608595ad.36.2026.12.09.14.58.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:58:10 -0800 (PST)
+        Wed, 09 Dec 2026 14:58:16 -0800 (PST)
 From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 To: bpf@vger.kernel.org
 Cc: daniel@iogearbox.net,
 	andrii@kernel.org,
 	eddyz87@gmail.com,
 	memxor@gmail.com
-Subject: [PATCH bpf-next v2 0/5] bpf: Call struct_ops programs without trampolines
-Date: Wed,  9 Dec 2026 22:58:02 +0000
-Message-ID: <20261209225807.3515667-1-alexei.starovoitov@gmail.com>
+Subject: [PATCH bpf-next v2 1/5] bpf: Factor out the state of a register loaded from ctx
+Date: Wed,  9 Dec 2026 22:58:03 +0000
+Message-ID: <20261209225807.3515667-2-alexei.starovoitov@gmail.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261209225807.3515667-1-alexei.starovoitov@gmail.com>
+References: <20261209225807.3515667-1-alexei.starovoitov@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -100,80 +104,86 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-A struct_ops program gets its arguments in an array, since a BPF function
-had five arguments at most. Hence BPF_PROG(), a cast that hides type errors,
-and a trampoline in each call. Now functions can have more arguments, and
-on x86-64 and arm64 these are where C code passes them. So let a struct_ops
-member point straight at the program:
-
-  before                                   after
-
-  SEC("struct_ops")                        SEC("struct_ops")
-  int BPF_PROG(foo_poll, struct foo *foo)  int foo_poll(struct foo *foo)
-
-  .poll = (void *)foo_poll,                .poll = foo_poll,
-
-  indirect call -> trampoline -> program   indirect or static call -> program
-
-A subsystem opts in with a flag in struct bpf_struct_ops. Then its callers
-do what is left of the trampoline:
-
-  start = bpf_struct_ops_enter(&run_ctx);
-  ret = ops->poll(foo);
-  bpf_struct_ops_exit(ops->poll, start, &run_ctx);
-
-The cost of one call of an empty function in ns, with statistics disabled,
-on PREEMPT_RCU, when the caller holds RCU or has BH disabled:
-
-                                              Zen 5   Neoverse V2
-
-  before:  ops->poll() -> trampoline -> prog   10.0          10.9
-  after:   enter, ops->poll() -> prog, exit     6.9           3.7
-  after:   enter, static_call() -> prog, exit   1.6           3.8 *
-
-  for comparison: ops->poll() -> C function     4.3           1.1
-
-  * on arm64 a static call is an indirect call
-
-  1-2  verifier: types of the arguments come from the member
-  3    JITs: CFI hash of the member
-  4    the pointer, enter and exit
-  5    selftests
-
-The uapi and libbpf do not change. The first user will be bpf_nic, whose
-next version is based on this.
-
-v1 -> v2:
-- rebase on top of "bpf: Make calls of subprogs cheaper on x86 and arm64"
-- check members for NULL in bpf_testmod (Sashiko)
-
-v1: https://lore.kernel.org/bpf/20261209044212.1251242-1-alexei.starovoitov@gmail.com/
+The next patch gives a program arguments in registers. Their types are
+those of loads from ctx, so let both use one function.
 
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+---
+ kernel/bpf/verifier.c | 56 +++++++++++++++++++++----------------------
+ 1 file changed, 28 insertions(+), 28 deletions(-)
 
-Alexei Starovoitov (5):
-  bpf: Factor out the state of a register loaded from ctx
-  bpf: Let struct_ops programs take arguments
-  bpf, x86, arm64: Emit the CFI hash of a struct_ops member
-  bpf: Call struct_ops programs without trampolines
-  selftests/bpf: Test struct_ops programs that are called directly
-
- arch/arm64/net/bpf_jit_comp.c                 |   8 +-
- arch/x86/net/bpf_jit_comp.c                   |  22 ++-
- include/linux/bpf.h                           |  19 +++
- include/linux/filter.h                        |  32 ++++
- kernel/bpf/bpf_struct_ops.c                   |   6 +
- kernel/bpf/core.c                             |  27 ++++
- kernel/bpf/fixups.c                           |  85 +++++++++--
- kernel/bpf/trampoline.c                       |  38 ++++-
- kernel/bpf/verifier.c                         | 140 +++++++++++++-----
- .../bpf/prog_tests/struct_ops_direct.c        |  38 +++++
- .../selftests/bpf/progs/struct_ops_direct.c   |  38 +++++
- .../bpf/progs/struct_ops_direct_fail.c        |  19 +++
- .../selftests/bpf/test_kmods/bpf_testmod.c    |  73 +++++++++
- .../selftests/bpf/test_kmods/bpf_testmod.h    |   6 +
- 14 files changed, 493 insertions(+), 58 deletions(-)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/struct_ops_direct.c
- create mode 100644 tools/testing/selftests/bpf/progs/struct_ops_direct.c
- create mode 100644 tools/testing/selftests/bpf/progs/struct_ops_direct_fail.c
-
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index e49382e654e0..7aaa40917ede 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -5411,6 +5411,27 @@ static int __check_ctx_access(struct bpf_verifier_env *env, int insn_idx, int of
+ 	return -EACCES;
+ }
+ 
++/* @reg gets the value that @info describes. A pointer has no offset. */
++static void mark_ctx_reg(struct bpf_verifier_env *env, struct bpf_reg_state *reg,
++			 const struct bpf_insn_access_aux *info)
++{
++	if (info->reg_type == SCALAR_VALUE) {
++		bpf_mark_reg_unknown(reg);
++		return;
++	}
++	__mark_reg_known_zero(reg);
++	if (base_type(info->reg_type) == PTR_TO_BTF_ID) {
++		reg->btf = info->btf;
++		reg->btf_id = info->btf_id;
++		reg->id = ctx_arg_ref_id(env->cur_state, info->ref_arg);
++	} else if (base_type(info->reg_type) == PTR_TO_MEM) {
++		reg->mem_size = info->mem_size;
++	}
++	if (type_may_be_null(info->reg_type) && !reg->id)
++		reg->id = bpf_new_id(env);
++	reg->type = info->reg_type;
++}
++
+ static int check_ctx_access(struct bpf_verifier_env *env, int insn_idx, struct bpf_reg_state *reg, argno_t argno,
+ 			    int off, int access_size, enum bpf_access_type t,
+ 			    struct bpf_insn_access_aux *info)
+@@ -7899,35 +7920,14 @@ static int check_mem_access(struct bpf_verifier_env *env, int insn_idx, struct b
+ 
+ 		err = check_ctx_access(env, insn_idx, reg, argno, off, size, t, &info);
+ 		if (!err && t == BPF_READ && value_regno >= 0) {
+-			/* ctx access returns either a scalar, or a
+-			 * PTR_TO_PACKET[_META,_END]. In the latter
+-			 * case, we know the offset is zero.
+-			 */
+-			if (info.reg_type == SCALAR_VALUE) {
+-				if (info.is_retval && get_func_retval_range(env->prog, &range)) {
+-					mark_reg_unknown(env, regs, value_regno);
+-					err = __mark_reg_s32_range(env, regs, value_regno,
+-								   range.minval, range.maxval);
+-					if (err)
+-						return err;
+-				} else {
+-					mark_reg_unknown(env, regs, value_regno);
+-				}
+-			} else {
+-				mark_reg_known_zero(env, regs,
+-						    value_regno);
+-				if (base_type(info.reg_type) == PTR_TO_BTF_ID) {
+-					regs[value_regno].btf = info.btf;
+-					regs[value_regno].btf_id = info.btf_id;
+-					regs[value_regno].id =
+-						ctx_arg_ref_id(env->cur_state, info.ref_arg);
+-				} else if (base_type(info.reg_type) == PTR_TO_MEM) {
+-					regs[value_regno].mem_size = info.mem_size;
+-				}
+-				if (type_may_be_null(info.reg_type) && !regs[value_regno].id)
+-					regs[value_regno].id = bpf_new_id(env);
++			mark_ctx_reg(env, &regs[value_regno], &info);
++			if (info.reg_type == SCALAR_VALUE && info.is_retval &&
++			    get_func_retval_range(env->prog, &range)) {
++				err = __mark_reg_s32_range(env, regs, value_regno,
++							   range.minval, range.maxval);
++				if (err)
++					return err;
+ 			}
+-			regs[value_regno].type = info.reg_type;
+ 		}
+ 
+ 	} else if (reg->type == PTR_TO_STACK) {
