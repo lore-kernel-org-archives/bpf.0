@@ -1,74 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796857033;
-	b=FlAOpbQGOkSimx7jo1VRR4vtDWG5NKisiOTgl/hrjfjmHhsV5gIT0RsrhxhX7WkZjbUj
-	 npj7ndx+abcq1HcJcfOhi0zinHpBQgLoYhNfc2tExE5JqF4vBCIuMoPqGM1ZFhwnLEpXN
-	 /ftlKy6dO0h9sgaS6qwYpJQznl3bZC6vG+9WellE+Yq8IBITQQBxArGjMCqcnIOYpyLVk
-	 jkvrOp+iJWFUbzTxjCoIIip4F2YPduDsV2voqWTPn8F+M4qhH+XSNFEq1mce/9Bl+f2TM
-	 H3bgnUldIIfjFQYs9CR+c7/HJ1KwIUkSy1Tn7oRbOD1X7OGeCjW37u/0ucoF9iM9cXg==
+	t=1796857092;
+	b=htVo0pVwEac1mXVG5Y4yt8cUrn7d0gnwr0Fqn1QZNI2/vWFKE/6D0wOGdu139qszz724
+	 OFFpIL2e6gqnQgZ1j4VyyA22mu9whg5vWgr1GEh0Rq9V/36Sw7BslOBWFJrSizk11PC8b
+	 miXnXE53Nyj5nohLXnuvWqObnES8uH2jF4C0MjW/ZBDMpGQOX2+gV0sEHZW3+UEKaSKdp
+	 lYh/MktfXpeGGOifb0OQmtiwvFQYnwBmzJbe5CTSNcCaZMGhsJ9/roXa4HzayQYOKe0FU
+	 gjcOH2HHcbs/0KsTOsVie0bL9eEYp6MimS+3jLLGtxzoRP7A+NvB+ocgAfYzJ4iq0rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796857033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796857092;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=YFtnr1y/Q1irtIi7F3JBDJj2UyL1pbBiUjyADrNhRgo=;
-	b=lZ2mQtOyS/In3Wu1talquGsobMXngPHfNDbr3LSMv46hq5lTj+Cq+AwMbI0ndT/vmK/4
-	 X78xlxIsInkr/DikRoxll7IVLUNSRWTxvc/VECSTSWgsU5y0qbv3rdz+Ny0mNp8ikClrI
-	 MlroWQVwFuEVIzPPOClxbvB+8rgK6koyTfT4Qqr1kLrT/PA0IvxCHCDDAMi5GqfWqeZuC
-	 VsAm/YA//zKM3asqyZQsSrQdHG9iyfyxMt2BSudvaZ5eGCYesyVnUT3/H+J1s8kW0Ni8e
-	 BYLTbcxg8kmfTJmAsqi4Zt3iZf+UakK2271YvhgChZmUfOP4poVTx4Y4KTnJJ/P7NDw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=jBqphCTALbREq1jbe76+3eZbCYzHO6gXPrHrTaq37e4=;
+	b=3PhPg4n27CzZw24whSaCRiILTy+Z6xXsYclGGexfkKYIaihdrH19YBWXjAOM5CFdccw7
+	 JEeqQLT+TBCLQ2r7TARoBwN1322CDZ03D8PwCRgIxgx1Q1OiCMriCT32Fw+BWpZewS1Ai
+	 PGFgpleoMa9Fj7gKEzOOnZrH+6WJ56yu0v/tjXJq8J2njgZhvdosjWQvoBhO9Q2tas+dQ
+	 TFnSAhcvs5q5CjZcx2ZHI2Fni/P5UzD2VS2M+r4yn5wmVEqZ6yoe0WsGM4K4LOv7tfAaQ
+	 4VqSbtJZuGC/HsaKYfOfY21D7J+HzfQsp1b5R1RDaDQ+il6ol66iepXpX1N0Lof78aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q7Xy54gV;
-	arc=none smtp.remote-ip=209.85.222.199
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHQU3SEo;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E80D606A331
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 22:57:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E80D606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C30FA606A31D
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 22:58:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C30FA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q7Xy54gV
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93909014c85so346644485a.0
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 14:57:13 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHQU3SEo
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e18dfa8957so1234713b3a.3
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 14:58:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796857032; x=1797461832; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YFtnr1y/Q1irtIi7F3JBDJj2UyL1pbBiUjyADrNhRgo=;
-        b=Q7Xy54gVtTvWFTYwOiVzEmauKOihOnIM8hO8EQtw468jrnVmgbiybqCujpC0M7SZqO
-         SE8soJWHz0U6jIFgJVA9vy8EsS9ZSsumEwa0Ur3lyRuQvUTsaOA7AAVFtI0//CYaAiNr
-         d6fbdiQAQjLf4Z07DIetycHm6KUwf8ZQSI7DtT6MPErubB7h/jQed52s6aNhRmqUiRVF
-         pr/9Kp+2kmOMSVv2YD4mXfUhVvvtQidkjipZTMzUEdQRZJM3g4DeVUenkyCAsIgflaYq
-         XCLWn71G7BnRKzu4dLmBpCCEdVxsHbDnD8dUYAcc1kxTo4Kej0u0M6o6EPpuEpfhC2DH
-         PmzA==
+        d=gmail.com; s=20260707; t=1796857091; x=1797461891; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jBqphCTALbREq1jbe76+3eZbCYzHO6gXPrHrTaq37e4=;
+        b=LHQU3SEoXMd3RlA/AhqnkgMplZnMFLfRiSrwdGKTmO1S5q3sFUHDXkQPTtcgmQ5cqu
+         8axcBXichVrE2kT1Bv16G1GCWoS2oMl2CLQ34lTd3pyE2+Nbu9+O1N8JUilGHOJJ0J4Q
+         nqoyAF4kznsbjxHlrBf9LQpP7hgMJM+qevpeu34UoHDhBQUPtrHcb1Aw1AFKnqAVqsae
+         CVWo+OULGx6CfRo0j+uirnEpmF5fi3sQp4RNzteEIUSQ0n9q5hku/B4NJdWju6w5mF+a
+         L2BJLgIbYfnQnkqxLN8VADqV67MOujz9FCkMQZDOiQnLbb116/UnUgf1vOWRnSCjI5NM
+         80rg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796857032; x=1797461832;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796857091; x=1797461891;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YFtnr1y/Q1irtIi7F3JBDJj2UyL1pbBiUjyADrNhRgo=;
-        b=rRVQe3ZzLPCCIXC49U9XEHbZtDLXxu4guTKzWEzcxulvFB2q444MuQfa9iRsGEBudq
-         oApuomOIX7ZlSs7ZWEcwGosfWhoz6ggGdm5T9v21z7XEsePFRTcnVkXdfoxVmhTfF3mF
-         Z40FgQ8WY0GscpJrUyTQqP2y+FzJ8oZKKNrOE2i6t0HdDacI2qBcAoamGDKTmhgj1Tcf
-         5EHqOZ7V3EsLx0F/UqgVLnFKQfyZC4mrziGrNf5t6zEU7dvjdjzmZfRkWIt1NwzF/f5p
-         8vmB1yKYr/7PYK7OTqG7E8p+MaeedskB3Xk9F7NfVPsdKpYuujXDpwRxA+cqG2k4VaHL
-         CnaQ==
-X-Forwarded-Encrypted: i=1; AL+hErFCdBhw3175I9zg6/XaagLN28oquMLQzG8DbTg60/tyZzXJxwOCV4psYyBxwvuFqiOvIc4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/X3PnTxfuHZyYYPgVvtVLkCS/R+ZOoQ6bKdmLn+zudpdwvpjs
-	/+mJp/VIyu9alB3nh0DqL/qRn5hAbz8Sp0OhXY+ZkzH22fH8yb+hSEcuG6haOjfsCyKR4hQh8qy
-	7zIY4Dxmg4A==
-X-Received: from qkaq11.prod.google.com ([2002:a05:620a:aa0b:b0:93f:37b4:3bb3])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:40c9:b0:949:5db7:b328
- with SMTP id af79cd13be357-94ac2f41c6cmr777353585a.32.1796857031818; Wed, 09
- Dec 2026 14:57:11 -0800 (PST)
-Date: Wed, 09 Dec 2026 17:57:11 -0500
-In-Reply-To: <axmrkbkP/RFd83Xq@devvm71050.cco0.facebook.com>
+        bh=jBqphCTALbREq1jbe76+3eZbCYzHO6gXPrHrTaq37e4=;
+        b=X5rMg4TG85SzFXU3GnkW2lA06UvvB/mBQsc88KBfqIWiJ1MNVgDklJQ7MSBYG5eCbN
+         AsvPh3ae574D3PpO1Uh2n84NK0OyX/ktXXmOYxemf83If9E5c3SGP3gJm6DT2qXOA/24
+         97e4psMoictvG1EpqcZl2gs0gHhF9dQHbNRhnY3FDp42PRotysSNm8Jlom2vACohsH8B
+         XDBNdgswR4Hb85qquepXstpyEeyDr8dpMGqPMCLFELJ7cskYJl3Srl2uU82tiDEYk5OQ
+         f+dnRbKodsKocaHcHeMERnyLQO4hO7VPmW/plv/OdSE6kR1L6EGnwO7f/aG0TObDMKaD
+         Om7A==
+X-Gm-Message-State: AB4q+uH2l5OQX1zaNlOKXHm96N++vHghihavQp0bCJKjoYB+XS5LAE+M
+	MNXADONDv5Em91ND5IvKXoPhrj6n1dZQRKeagq9pm95W8DCDZfwowRgi4F/0cA==
+X-Gm-Gg: AZFdTZdHbU+ZHJCvS6SDQZ0r70CWWnjnJMxW/ctAXKPijCa9Lfn6/SXq34UQPcZ6/ZZ
+	oGW5WvAy63KH+EvkDCf2WZ0gJF6CKcSO5SKbhGIlSFPxrWtYdGF91n3RhmGk1rDTE4Ffj8FL5hl
+	apmNjD/vlprXZJBy7uyDc7tXm7S2IB3uAaYev/punOTyHMVF1ke8BGXYy4ptu7Ixxrq4ogmW4wf
+	UbrFtODVYkffqI4Nmn8/fz8jsVp/L5fDP2GPL2ni8Vv+NuFA1xFq+M2PZl+l2DvpfzqofPtldMd
+	G5gg4jpsmZqBOYOGcI0PFG9cfcdJD+DdtSWtiuecO0Tqoi9gWyRgJsgbSBWtTrNLHmVSVNgbxj/
+	qk73tNWOqINLi46k6F08zQYXm9U3qd+/N1yBlgma5IE+zoRtxA/BsWjZ60IjRGDfhQ5qL8wEYuF
+	ebUwFAoWWLVxn6dpwEL+gzramHARDTlLCZC6bteAuG+45e3aBidF86YJIxa+lIW3H9H/J6lyHMU
+	5w9IS0zuudaswvDPW5Yczd2N9+5+IRWfAOHSw7NQsSMStT8ozIYN+a2FIg3W1ePXfQ9gLF/vdwl
+	eCkg3w7qvdtQT32B7PQdWR97jdthBoS2Om/dt7RWPsy2cETrxoabC1JzcC8jvbIOUutMAHYhSNO
+	y86ItSD4dUcGaHFQ02WW+KRIyWtrl4f3kWaUz+yiobNg5oBc5RViyKCKPtwTkjIHBTbOx4Qcz+Q
+	==
+X-Received: by 2002:a17:90b:1345:b0:3b3:bf8f:9cce with SMTP id 98e67ed59e1d1-3b86f508956mr4202586a91.35.1796857090923;
+        Wed, 09 Dec 2026 14:58:10 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.247])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a0200cb6sm479901a91.1.2026.12.09.14.58.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 14:58:10 -0800 (PST)
+From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+To: bpf@vger.kernel.org
+Cc: daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com
+Subject: [PATCH bpf-next v2 0/5] bpf: Call struct_ops programs without trampolines
+Date: Wed,  9 Dec 2026 22:58:02 +0000
+Message-ID: <20261209225807.3515667-1-alexei.starovoitov@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -77,97 +95,85 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207224731.1740952-1-toddfreed@meta.com> <willemb.1e312eb5c5e68@google.com>
- <axmrkbkP/RFd83Xq@devvm71050.cco0.facebook.com>
-Message-ID: <willemb.1126864f9738b@google.com>
-Subject: Re: [PATCH net-next v4 00/13] psp: introduce socket-less associations
-From: Willem de Bruijn <willemb@google.com>
-To: Todd Freed <toddfreed@meta.com>, Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "=?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=" <bjorn@kernel.org>, 
-	Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>, 
-	Daniel Zahka <daniel.zahka@gmail.com>, Donald Hunter <donald.hunter@gmail.com>, 
-	Dragos Tatulea <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
-	Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org, 
-	Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>, 
-	Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>, 
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org, 
-	"=?UTF-8?B?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?=" <ast@fiberby.net>, Qingfang Deng <qingfang.deng@linux.dev>, 
-	"=?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?=" <toke@redhat.com>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>, 
-	"=?UTF-8?B?Sm9uYXMgS8O2cHBlbGVy?=" <j.koeppeler@tu-berlin.de>, Hangbin Liu <hangbin.liu@linux.dev>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Alexandre Cassen <acassen@corp.free.fr>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Todd Freed wrote:
-> On Tue, Dec 08, 2026 at 19:50, Willem de Bruijn wrote:
-> > In general, tc offload mirrors a software path so software and hardware
-> > behave the same way (e.g., for exception packets and netdevsim testing).
-> > This series adds a fair bit of core stack support to handle egress
-> > transport mode in software, yet the planned switchdev modes (ingress
-> > encap and tunnel mode) would be offload-only. Is the sw path here
-> > expected to be actually exercised, or just for testing / tc rules.
-> 
-> The deployment I am building for is with switchdev mode, and tunnel mode
-> rules in hardware, with skip_sw encap rules on the representors. The
-> follow-up adds offload support only for that setup. So, the sw egress
-> path here would be for testing only.
-> 
-> > On ingress encap specifically: in switchdev, a VM's transmit arrives on
-> > its representor's ingress, so the tx rule is encap on ingress followed
-> > by mirred egress redirect to the uplink. Patch 6 notes that software
-> > drops encap on ingress because IP routing would overwrite the dst
-> > carrying the PSP association, but mirred redirect bypasses IP routing
-> > (similar to act_tunnel_key set + mirred redirect). Could software allow
-> > ingress encap for that redirected path, and only drop if a packet
-> > continues past tc ingress into the local stack, rather than making
-> > ingress encap offload-only? (which also breaks the sw/hw parity which
-> > questions the reason for implementing sw egress support).
-> 
-> Yes. I had blocked encap on ingress in sw to avoid packets marked
-> skb->decrypted reaching the local stack. With the tunnel device that
-> will be substantially easier, since skb->decrypted is not set until the
-> tunnel device transmits to the psp device.
-> 
-> > On tunnel mode: skipping a virtual netdev makes sense for transport mode
-> > only. Once tunnel mode is added, though, there may be outer headers,
-> > routing and neighbor lookups, fragmentation, and MTU to handle (unless
-> > always fully end-to-end). Other protocols (like vxlan or geneve) pair a
-> > tunnel netdev with tc for this rather than doing tunnel encap in an
-> > offload-only tc action. How do you see tunnel mode fitting into this tc
-> > action, and would it make sense to work that out before settling on the
-> > uAPI?
-> 
-> I had tunnel mode as offload only, with the routing and neighbor work done in
-> the driver when the rule was installed. I agree that the tunnel netdev
-> simplifies these areas.
-> 
-> Ok, given the above, I am thinking about restructuring as follows,
-> 
->  * Drop act_psp transport mode. There will only be tunnel mode.
->  * Add a PSP tunnel netdev (ip link add DEV type psp), collect_md like vxlan or
->    geneve in external mode. It builds the outer header, and routes the
->    packet. Decap rules go on its ingress.
->  * The psp encap action becomes like tunnel_key set. It attaches the
->    association and outer addresses, and packets are then redirected to
->    the tunnel device.
->  * This gives tunnel mode a software path, which the offload mirrors
-> 
-> This series would add socket-less associations, the tc psp action, and
-> the software path (including encap on ingress). The following series
-> would add mlx5 offload, as before.
+From: Alexei Starovoitov <ast@kernel.org>
 
-Great. Since PSP is hardware only, if software mode is never actually
-intended to be run, not sure it would be worth a lot of extra complexity
-in the kernel path.
+A struct_ops program gets its arguments in an array, since a BPF function
+had five arguments at most. Hence BPF_PROG(), a cast that hides type errors,
+and a trampoline in each call. Now functions can have more arguments, and
+on x86-64 and arm64 these are where C code passes them. So let a struct_ops
+member point straight at the program:
+
+  before                                   after
+
+  SEC("struct_ops")                        SEC("struct_ops")
+  int BPF_PROG(foo_poll, struct foo *foo)  int foo_poll(struct foo *foo)
+
+  .poll = (void *)foo_poll,                .poll = foo_poll,
+
+  indirect call -> trampoline -> program   indirect or static call -> program
+
+A subsystem opts in with a flag in struct bpf_struct_ops. Then its callers
+do what is left of the trampoline:
+
+  start = bpf_struct_ops_enter(&run_ctx);
+  ret = ops->poll(foo);
+  bpf_struct_ops_exit(ops->poll, start, &run_ctx);
+
+The cost of one call of an empty function in ns, with statistics disabled,
+on PREEMPT_RCU, when the caller holds RCU or has BH disabled:
+
+                                              Zen 5   Neoverse V2
+
+  before:  ops->poll() -> trampoline -> prog   10.0          10.9
+  after:   enter, ops->poll() -> prog, exit     6.9           3.7
+  after:   enter, static_call() -> prog, exit   1.6           3.8 *
+
+  for comparison: ops->poll() -> C function     4.3           1.1
+
+  * on arm64 a static call is an indirect call
+
+  1-2  verifier: types of the arguments come from the member
+  3    JITs: CFI hash of the member
+  4    the pointer, enter and exit
+  5    selftests
+
+The uapi and libbpf do not change. The first user will be bpf_nic, whose
+next version is based on this.
+
+v1 -> v2:
+- rebase on top of "bpf: Make calls of subprogs cheaper on x86 and arm64"
+- check members for NULL in bpf_testmod (Sashiko)
+
+v1: https://lore.kernel.org/bpf/20261209044212.1251242-1-alexei.starovoitov@gmail.com/
+
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+
+Alexei Starovoitov (5):
+  bpf: Factor out the state of a register loaded from ctx
+  bpf: Let struct_ops programs take arguments
+  bpf, x86, arm64: Emit the CFI hash of a struct_ops member
+  bpf: Call struct_ops programs without trampolines
+  selftests/bpf: Test struct_ops programs that are called directly
+
+ arch/arm64/net/bpf_jit_comp.c                 |   8 +-
+ arch/x86/net/bpf_jit_comp.c                   |  22 ++-
+ include/linux/bpf.h                           |  19 +++
+ include/linux/filter.h                        |  32 ++++
+ kernel/bpf/bpf_struct_ops.c                   |   6 +
+ kernel/bpf/core.c                             |  27 ++++
+ kernel/bpf/fixups.c                           |  85 +++++++++--
+ kernel/bpf/trampoline.c                       |  38 ++++-
+ kernel/bpf/verifier.c                         | 140 +++++++++++++-----
+ .../bpf/prog_tests/struct_ops_direct.c        |  38 +++++
+ .../selftests/bpf/progs/struct_ops_direct.c   |  38 +++++
+ .../bpf/progs/struct_ops_direct_fail.c        |  19 +++
+ .../selftests/bpf/test_kmods/bpf_testmod.c    |  73 +++++++++
+ .../selftests/bpf/test_kmods/bpf_testmod.h    |   6 +
+ 14 files changed, 493 insertions(+), 58 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/struct_ops_direct.c
+ create mode 100644 tools/testing/selftests/bpf/progs/struct_ops_direct.c
+ create mode 100644 tools/testing/selftests/bpf/progs/struct_ops_direct_fail.c
+
