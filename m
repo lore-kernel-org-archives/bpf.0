@@ -1,69 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796855412;
-	b=evkm2bjOvuQ+A7w7PMkN4nMnPZBWR00DwmlvtYeHyvGUQ1zLwHJvlkX/PEFUHmKnZh68
-	 HcW58F/qmD+giD/Lxx8rOCRNTP9gPIQt2hB6/pnDK4OVlg+d4McI2UzBDaectdUgSqWRB
-	 RxobP/Bq8Jsn6LCquOEB2Xyu5hzPpZO91ekFdIcWEfYX3zFfyDf1vPXaBihkiBtwAbCfz
-	 U0HMlVwvyhJZ7eBaYpD647iBxl8nQOWs5fQXfRQ3oJuQm1RvTFgIjnI53GiMo0Nyei0YR
-	 jk9kl5uGcbnLVDJJr5iaLoI6jux5UuDBeFX+0IaSXP3p1FFDbCJPc3P0oTa6qVMy94w==
+	t=1796855865;
+	b=QP86u4miQHjUvqq8Ra6g+RC6tY3uv6avqYhx9LtLd/+Sb5MLBNS2bi7ovzUuiQZc/XhX
+	 7SfY4n0K5Dbl8DE9olPWWSmwO8CFS0u5uC6C2l04D1Jr+V2jxDInXwHu5ZT1FqOz+6adB
+	 gq46tW4HuQo09RZfLkaDE+uPH6K5qqbv+gbKe04K+O0AW1mGuNQBYtPlGMGYbcI6g4dRr
+	 bv/O2GJF7huMivQzDlziyr6TGfruOgBfGagcXwt6/yaF2ywOm/vYxtxrS462hBWTKkvnU
+	 YK3XOOD3WbbRscLjKI18MO5CX5dWLRQyzEB2g6b+DYp4UCK2yog5cJzfnqFGc02oTKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796855412;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ty1cUJrFyDmZTJf2yjjakmXFdNinp6z8OVaUCpfg2mU=;
-	b=j5j9SqdMZoms6lcIcbv1QzcgHLe7nQdDTKeFFwRWVch886qj9Gvnl5H8BkcSueJXIb1I
-	 AUiAYMLeBurmNVKeAHxDupprWIyDjbHQYL+Gl7phtz+JwSrvUe7OA+Pw7zMpoIoCZmShA
-	 6ZkGaulseuyeuvxg81wCb/a7WSgg5Vx1NS68ST886Pmeqri2vRCkC/57yppHvyowbeDyz
-	 4+S3upx4naJlFE/s7E/5dZdp86b/XH0KrzEdkKuk52aM5Eiv2MlBFp2lTsEbYnPpFOQtN
-	 APWLKyuwpKQcNuXyr6Ex3j6P/4f8S+HeOtCFh9ydKN0ztb5HxPgiYySHMv7DH72QRqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796855865;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=zyr++dxUEiPizlpzwrnBan5NOFdHSKjVQIQaPRtfKnM=;
+	b=xQvw8O2fpZQyzGtqnttPq04W/er0P3fVol8mBdqgar8tVTdH+ZoaJU2HE9eOGj+6Hw4w
+	 QnIGXJ13Cpoa7QB6KjDH9CfzkrF6vRewKl/P5N81jv90KnFFKdzQJrJWLdCo0oYAV7sRk
+	 phGi3d/weRdq1O9I3nD8Xgt1Ne5IOBMM7RxuoNG9gQiPK7TTYFlLMNq+tPYrGq7KdODFK
+	 Jx1Tr4he7erCqOi+8phOIdaHayNADQu01M5AT+ozYZp55Bbu1VWG9524uP9oCDIZ+rKaE
+	 jxH2Fn6kQ4uUR+kKAHr4w5j3zS2+RmnTCg6nMrqD7hC9hhPgtmPtEsiaAtMDZ5pIsUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQRz95Qu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="glOCu/wA";
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD619606A327;
-	Wed,  9 Dec 2026 22:30:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E2A606A31D
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 22:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E2A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQRz95Qu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 844D51F00936;
-	Wed,  9 Dec 2026 22:30:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796855412;
-	bh=Ty1cUJrFyDmZTJf2yjjakmXFdNinp6z8OVaUCpfg2mU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fQRz95Qu/+nkkhPcTMxj8sfNryRC1RfXrkxrVfs7M10ZFHwsaVocIlQ2eRJ4kHwuy
-	 qAodTRfP3+fH1Qp7XyHsL6gx4JDglolDckGdP1nPEpwQy4VsdVK+e11HLfxRBWaMQU
-	 N2Sm5FXYwxzXOmCFjMBYTAPde3MhJJ1sIknS/guxTsfdJIcd0ZlVS8c0NxmD3VW2oa
-	 YwYd/yzHC7oOiZpDXVoYA55vs8bl2Z95/KLw/ShuxOPApxNpRqC3K6R8wXrFGq+dTQ
-	 fVc+bvoDyqQJo05e9Fli2UUQ8naGH/gUzUaUXG/rqPMHvdXfwW/+qnaVNNgaj+SCKp
-	 ngJSLs7UbGlkQ==
-Subject: Re: [PATCH net v6 4/4] xsk: Keep the shared info of zero-copy buffers
- in kernel memory
-From: netdev-bot+sashiko@kernel.org
-To: bjorn@kernel.org
-Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
- aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, andrew+netdev@lunn.ch,
- anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- netdev@vger.kernel.org, bpf@vger.kernel.org, horms@kernel.org,
- sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, intel-wired-lan@lists.osuosl.org,
- clecigne@google.com, michal.swiatkowski@linux.intel.com,
- sriram.yagnaraman@ericsson.com, kurt@linutronix.de, michal.kubiak@intel.com,
- dtatulea@nvidia.com
-Date: Wed, 09 Dec 2026 22:30:10 +0000
-Message-ID: <179685541005.3148.1714060539827476595@kernel.org>
-In-Reply-To: <20261209065904.1420738-5-bjorn@kernel.org>
-References: <20261209065904.1420738-5-bjorn@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=glOCu/wA
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386c3309469so2553335eec.0
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 14:37:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796855863; x=1797460663; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zyr++dxUEiPizlpzwrnBan5NOFdHSKjVQIQaPRtfKnM=;
+        b=glOCu/wArQHa7uHwSofbLTOZNRsxhSicjd2wjcHbZ55h0lumjGDVWTF4+QVeGbX13F
+         kjCsMqvKYihwasNR4COknEt7ROftaQ7aRP8M7FrjjZP9CkZE84XJfjXPVG3bPwLcbLPo
+         6hYOdke6P78iPzDsywZ63N0Z4nuQ0PzhAHVHf/mqziFfubU1j85uVpVfEjRNrSJtELGa
+         BHRDAHB7vB2xqLZUn6vnexC83IBtCMd7ExDhV70SmGK6Gk8JwCQaak8+YjvRXBaLj779
+         +vPK6a3eVrEDIxUv4nMlOnN+9gNJnqzhh3coDreHyc03b5phkRRO/UvxOCjh2+tzzRny
+         LBvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796855863; x=1797460663;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zyr++dxUEiPizlpzwrnBan5NOFdHSKjVQIQaPRtfKnM=;
+        b=Hgui4tSKs1yuPdBGoZx2EFWkUWbKzMQZF0wq/8mEAChCTDs951Gart+H1JXAESLYU3
+         6IaeRJ2mtQGcfA4ZPsGDCIDZETuhFU/9Uc5gAHQDQPg7k4NZThJYyQgehY5r8hH9VPgN
+         L5ft3dU3vixs6+gF/kKcZeo1A8iZLSZvhFTCly9BN5TQYE6VbHiECUbBgnIFR6u41trU
+         26AQ6pBHMPdl0+L9wpm7jTwc6FNdkrRQfPMJpzzoXtezHgT3540sQzD0d94wdxkhbFyO
+         /YlFZwGpEdSotcF7kieVEID2pXwa06D/i/zXfFizGWHDvjFiH+6e1Jl7rtnAWQM2xUu4
+         HIiw==
+X-Forwarded-Encrypted: i=1; AL+hErEnaKU4bWtOys7E3PJWkCxJOmxUChbn341JRnRt0YW/aARwJ8pWEUzebxpk9IzJ+4pw2nQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pel4QKp1xqjOYAqYDkeIO+6D69tceEvZMTXAY4JR4zaTv9PQL
+	+kT2aTQN5FJqu30HXQrAXbWDs/lllbbarBSPYGcTklJv46Z4ueA4RThui53YD+xKmnrpi3igoDL
+	RGlzccg==
+X-Received: from dldyr19-n1.prod.google.com ([2002:a05:701b:4513:10b0:1b5:22d1:1ece])
+ (user=weihsu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:42cf:20b0:1a8:4997:65f6
+ with SMTP id a92af1059eb24-1b5fe890c48mr3405658c88.20.1796855863049; Wed, 09
+ Dec 2026 14:37:43 -0800 (PST)
+Date: Wed,  9 Dec 2026 22:37:40 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -72,137 +75,66 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209223740.3960875-1-weihsu@google.com>
+Subject: [PATCH bpf-next] bpf, btf: allow pointer-sized ctx loads for bpf_iter
+ on 32-bit kernels
+From: Wei-chung Hsu <weihsu@google.com>
+To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, weihsu@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+BPF iterator context structs (struct bpf_iter__*) wrap pointer fields with
+__bpf_md_ptr(), an 8-byte-aligned union placing the native pointer at
+offset 0. When a 64-bit CO-RE BPF iterator program is relocated against a
+32-bit kernel's vmlinux BTF (ptr_sz == 4), libbpf rewrites context pointer
+loads from 8 bytes (BPF_DW) to 4 bytes (BPF_W).
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+btf_ctx_access() currently rejects any pointer-argument load whose size is
+not sizeof(u64), failing with "func 'bpf_iter_dmabuf' size 4 must be 8" on
+32-bit kernels even though btf_struct_walk() already validates against
+btf->ptr_sz and BPF_LDX_MEM(BPF_W) zero-extends cleanly into the 64-bit
+BPF register.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Permit sizeof(void *) non-sign-extending loads for BPF_TRACE_ITER pointer
+arguments in btf_ctx_access(), leaving 64-bit kernels and all non-iterator
+program types unchanged.
 
-- [Medium] This patch makes every XSk buffer resolve
-  xdp_get_shared_info_from_buff() to one skb_shared_info per pool…
+Verified on 32-bit ARM (armv7l) running both iter/dmabuf and iter/bpf_map
+BPF iterator programs.
 
---
+Signed-off-by: Wei-chung Hsu <weihsu@google.com>
+---
+ kernel/bpf/btf.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-xsk: Keep the shared info of zero-copy buffers in kernel memory
-
-The skb_shared_info of zero-copy XSk buffers used to live in the UMEM
-tailroom, which userspace can write. This commit moves it into a single
-sinfo embedded in the xsk_buff_pool. Every XSk buffer now carries a new
-XDP_FLAGS_SINFO_EXT flag, and for those buffers
-xdp_get_shared_info_from_buff() returns rxq->ext_sinfo.
-
-> diff --git a/include/net/xdp.h b/include/net/xdp.h
-> index 07231adfb5f82..d0269a995b16e 100644
-> --- a/include/net/xdp.h
-> +++ b/include/net/xdp.h
-
-[ ... ]
-
-> @@ -81,6 +85,12 @@ enum xdp_buff_flags {
->  	 * XDP program is not attached.
->  	 */
->  	XDP_FLAGS_FRAGS_UNREADABLE	= BIT(2),
-> +	/* The shared info lives in &xdp_rxq_info.ext_sinfo, not at the end of
-> +	 * the frame, as userspace may write the frame. The pool builds one
-> +	 * such buffer at a time, so a consumer that uses the shared info
-> +	 * later must copy what it needs.
-> +	 */
-> +	XDP_FLAGS_SINFO_EXT		= BIT(3),
->  };
->  
->  struct xdp_buff {
-> @@ -189,6 +199,9 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
->  static inline struct skb_shared_info *
->  xdp_get_shared_info_from_buff(const struct xdp_buff *xdp)
->  {
-> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
-> +		return READ_ONCE(xdp->rxq)->ext_sinfo;
-> +
->  	return (struct skb_shared_info *)xdp_data_hard_end(xdp);
->  }
-
-[Severity: Medium]
-Does the "one multi-buffer packet at a time" premise hold for libeth XSk
-XDP_TX? In one path a head buffer seems to keep XDP_FLAGS_HAS_FRAGS after
-its packet is done. It is then freed later, while the pool is building a
-different packet.
-
-In libeth_xsk_tx_queue_bulk(), only the !xdp exit clears the frags flag
-on the head:
-
-include/net/libeth/xsk.h:libeth_xsk_tx_queue_bulk() {
-    ...
-		if (!xdp) {
-			...
-			xdp_buff_clear_frags_flag(&head->base);
-			break;
-		}
-
-		if (unlikely(bq->count == LIBETH_XDP_TX_BULK) &&
-		    unlikely(!flush_bulk(bq, LIBETH_XDP_TX_XSK))) {
-			ret = false;
-			break;
-		}
-    ...
-}
-
-If the XDPSQ fills up partway through a frame, the flush-failure exit
-leaves HAS_FRAGS set on the head. At that point the head is either still
-in the bulk or already on the XDPSQ ring from an earlier partial flush.
-A partial flush is possible because __libeth_xdp_tx_flush_bulk() returns
-true as long as anything was sent.
-
-That head is freed later in one of two ways:
-
-- libeth_xsk_tx_return_bulk(), when idpf_xsk_finalize_rx() flushes with
-  LIBETH_XDP_TX_DROP.
-- Its LIBETH_SQE_XSK_TX completion, through
-  idpf_xsk_tx_prep()->idpf_xsksq_complete() or the XDPSQ timer.
-
-Both end in libeth_xsk_buff_free_slow()->xsk_buff_free(), which does:
-
-include/net/xdp_sock_drv.h:xsk_buff_free() {
-    ...
-	if (likely(!xdp_buff_has_frags(xdp)))
-		goto out;
-    ...
-	xdp_get_shared_info_from_buff(xdp)->nr_frags = 0;
-    ...
-}
-
-Before this patch, that write landed in the stale head's own tailroom.
-With XDP_FLAGS_SINFO_EXT it now lands in pool->sinfo.
-
-In idpf_xsk_clean_rx(), idpf_xsk_finalize_rx() can run while xdp (later
-stored as rxq->xsk) is a partial multi-buffer packet whose state is in
-pool->sinfo. Would this zero that packet's nr_frags and leave
-xdp_frags_size and xdp_frags_truesize unchanged?
-
-If so, the next __xdp_buff_add_frag() on that head sees HAS_FRAGS with
-nr_frags == 0. It overwrites frags[0] and keeps adding to the old
-xdp_frags_size.
-
-On XDP_PASS, xdp_copy_frags_from_zc() copies only nr_frags frags but
-passes xinfo->xdp_frags_size to xdp_update_skb_frags_info(). The skb's
-len and data_len would then claim more bytes than its frags hold.
-
-The new comment says "a consumer that uses the shared info later must
-copy what it needs". A deferred xsk_buff_free() is such a later consumer,
-and it writes to the shared info. The earlier patch in this series,
-"libeth: xsk: Count each XDP_TX buffer on its own", appears to change
-only the stats accounting.
-
-The same path was already broken before this patch. The stale head's
-xsk_buff_free() also releases whatever is on pool->xskb_list, including
-the frags of the in-progress packet. This patch adds the cross-packet
-nr_frags corruption on top of that.
-
+diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+index a57e303a2..f5928467b 100644
+--- a/kernel/bpf/btf.c
++++ b/kernel/bpf/btf.c
+@@ -7010,7 +7010,16 @@ bool btf_ctx_access(int off, int size, enum bpf_access_type type,
+ 		return false;
+ 	}
+ 
+-	if (size != sizeof(u64)) {
++	/*
++	 * On 32-bit kernels, BPF iter context structs wrap pointers with
++	 * __bpf_md_ptr() (8-byte aligned union with the native pointer at
++	 * offset 0). CO-RE relocates loads of those fields from 8 bytes to
++	 * sizeof(void *), which zero-extends cleanly into the 64-bit BPF
++	 * register as long as it is not a sign-extending load.
++	 */
++	if (size != sizeof(u64) &&
++	    !(prog->expected_attach_type == BPF_TRACE_ITER &&
++	      size == sizeof(void *) && !info->is_ldsx)) {
+ 		bpf_log(log, "func '%s' size %d must be 8\n",
+ 			tname, size);
+ 		return false;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209065904.1420738-1-bjorn%40kernel.org
+2.47.0
