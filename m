@@ -1,76 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796788066;
-	b=MpOjMgUJwKIbNdIoF7rlGN916rZeEf3AvhX0tYuX+7Pq83Po0uxp0KL+an15aRDq1ck3
-	 3xEMrO081FxPe079ON+QU0ktWnSJxiIhJlnbjd5uVA6s0uswWxhTfT/z5/KLm5uVbl566
-	 rpbApMzRIx47cmiPVgabGzP+rb3RkMqWQfGefTeGH23xhRxLi2GOsx2oofnVkQ5jVHb6V
-	 AB/H67njD/Jd+Ln9+Pd1H+tn6JN+DHEEqByPbOlFBs/ayHMg5DXhQYUDXkLYmvWlbvRPr
-	 bdxazN2YqfFSiXHcfT1C/AoVskyijWxxJs+Xy6XDPfZPjTjjOp9Rys/tzJWbTj+WvMA==
+	t=1796790071;
+	b=RY7OBK6SlBg0PypfV9MiYNbeDEPwXzJN7yIfYVIROjnASTXoRZwa2p7wAu2xBSw6Iq2k
+	 WFRp6La75O/pVEVRDq/qKcEUKlmCcHE59U8thN87XBi1GAhHtzFtv+bGLu6G0h162M4X2
+	 qaelq9VDegT6ZJR6Tji+7pTh/sBUn3HYVob0U8TGhvCFurRilhH9jE2Fxswt/GU51nvV9
+	 3js6m/ipsLcCumxaKQD+uR6fSy4HB9HGkpjQaAlGrwtpwQtQ0ESHtfpoAkR59ZzD/kcQo
+	 supGCdHY5LFdYGrHPd3v1Z6RooAHaKUrvonqKVF4m5aiOS61wdO+lBIKhfN9yVRZ54Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796788066;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=O1Ch9SSfte2giuoxGt6xZeRH9EkOIr14nQfQoA8Yve4=;
-	b=tyxmOJuvCA6SRDV3AVlPLkWgOjxJc+uZw8QrFhLh9qRT5D3N25EE0N4PaCpkrGYMCmDz
-	 IsHZupAwQ+q2MbaANF0JVjGBt3eoxCdifekOArIlVsj3/lrI1kDVElV6R294osiDm565j
-	 uIZsmR1Owiqrhjn7RYiUVklT2imH4CxdHVErBPtA6SIP2u76mMMSU05gCWiLHe8zspriQ
-	 pOnMThknMTOLe6YoccSkjRNxpNnoRWXPf7KWBYk+E0oHtjrEG4aLRPsfMi7m6fH+DKHg4
-	 cYzdyQtX5+gf9LUbAVERFbYy3H/OohBJ1wXN7rn/7v5J57z3VnJNDuAiCC0PsAip7Mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796790071;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Be3fMqztwXO360nLlwjmZ4AQ2D1ARHqVCFU4JV+jUvo=;
+	b=fsByxTX1Q6fNLocvvt7nQhiucjMn69i5k7OnmhvcVJ9kCmF/GV3pm8spVkiBI/Bn8zW3
+	 5YpT36OKLwCsvEu/GxnBSUuEmZh4iJxwQvIpB/zJH6gUD+iEp14mw69OgtjegJmrmINCG
+	 Ni3LZN5b5r4Y0yHBTw2bLlyslepr/4PYxO+sHv99cTvvgcS+UZquHVwBkehWHjsFvdJOR
+	 FlNHqURBVri8D5RssrWFhRHdI0AOm1VpmP9LwOETzBiilUIY8+H1fOuvpZ8x9ZPNtOLpc
+	 wSRiEdXkpzSVvesfbSwm8E6ptEnCvcn6d9+vYCbSetWAChK+EAmhYhJEd0FeWFXX5WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LwvbzozV;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=b+ZYLV8z;
+	arc=none smtp.remote-ip=91.218.175.246
+Received: from mta0.migadu.com (out-246.mta0.migadu.com [91.218.175.246])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE12B606A320
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 03:47:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE12B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2586606A31D
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 04:21:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2586606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LwvbzozV
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-949b0d322fbso45137985a.3
-        for <bpf@vger.kernel.org>; Tue, 08 Dec 2026 19:47:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796788065; x=1797392865; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=O1Ch9SSfte2giuoxGt6xZeRH9EkOIr14nQfQoA8Yve4=;
-        b=LwvbzozVpOTvWpWNsDcgpoX9zbPqcZHCvzh4plyIAMkY0Gu01yTbhxVvi7s8CElXiK
-         LilevwesNQ9mbDie7IxXjgLtl1Lz4o4+ZAqMWEqNGFRo5d+i/Op80OEbZOMdMxkzfwst
-         /lcqmiZNb0cQnEVzIPbzDv4RyEOjEfVYo9ZPVGikvN6TY95A3WDM7qtNVemzrihYdqIe
-         sN2G0Sb+CdrVikzq0Izm9tEIBIpXfKV3xOubHaRWGQ2NuHGooqvJayCzCQWcsQrhmPIl
-         cZSPrZPujzs7CNlxyIppXoYOsWGuOAEMuYapN2LBWXVzjQCsauF6KZwKhTPj156sf7U5
-         zfaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796788065; x=1797392865;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O1Ch9SSfte2giuoxGt6xZeRH9EkOIr14nQfQoA8Yve4=;
-        b=o3yoaw4/Q5KS2k2vhnTzv81CFiWRQKBIt3UbcXDBI0ev+4YOxsV3efWydEaXlkgCed
-         9b1SIDTapGPMK9tNLIPY7t+bbBTVQXlKHLSVT/b3E/bRljyhKOETYQqKk4uIVbgE5z+h
-         GGJMyhxXO/wyImF16BZzpfKyeOnH7lXRsGeOZBwTu0JQk5AHttyrE2pxI6TfhhLVjuIy
-         Ctu9RIMswNCqZlJz5TCZpB8dv29U3s89HFVztXMnyz3r4Ntc6tl2WEQroiqLkUeoGht0
-         K1E+cBpMgYasgcRP7eXB5hR3Cgjrs0leSQivrdJEpMCmRMfTODEVIkfS2G3Z8w2KqEST
-         1oXg==
-X-Forwarded-Encrypted: i=1; AL+hErHTefnj1Sx1Ip6roYIPoEfAkQ/beP5G6/5nr+Dvtfpll+j9qCr4k5yHWJBhoxzN5EfzY7I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8NUMfdfejTNpDMwJVgqTjvrwjWERlQDkRZBqinBHDhrbPBEEoL
-	y4PGMC2VI1f2uHwZRbzr8/B+MY1ZusT0B/yEHXVlThO2nr/zrxqqQChHeE+dPK5+6XH7UsDl1wM
-	XQm3XFm9e0w==
-X-Received: from qknvq9.prod.google.com ([2002:a05:620a:5589:b0:945:c8a5:4543])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:280c:b0:94a:7665:6eac
- with SMTP id af79cd13be357-94ac2e889edmr291587785a.52.1796788064726; Tue, 08
- Dec 2026 19:47:44 -0800 (PST)
-Date: Tue, 08 Dec 2026 22:47:44 -0500
-In-Reply-To: <20261130125658.20292-1-chia-yu.chang@nokia-bell-labs.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=b+ZYLV8z
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7eAKWsBPR7mErhBtKivU6DHmXvS+bVca5MNkAYMVrJw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796790063; v=1; x=1797394863;
+ b=b+ZYLV8zLCBsQhaMXVKC1achztxgj/Cpjx0NGBqRpBoHM7aKbqSN8I+sJZz0qqfSO5O+SX9F
+ lKTiWxTlBeAgsS2yNLkUuu33zUR9Eb2kUuUFyd5I9ktIcf36ZIAkF7NDtUJbfyM81ZNsafNVLpJ
+ VQd3f6Vg3uLBUvNg1uchgdG4=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e46513e83d5ce964;
+	Wed, 09 Dec 2026 04:21:03 +0000
+X-Mizu-Trace-ID: e46513e83d5ce964
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <21a583c3-2c82-456f-88a1-96b890ec8ef7@linux.dev>
+Date: Tue, 8 Dec 2026 20:20:56 -0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -79,76 +57,38 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130125658.20292-1-chia-yu.chang@nokia-bell-labs.com>
-Message-ID: <willemb.b3adf29f006d@google.com>
-Subject: Re: [PATCH net-next v5 0/4] TCP Prague preparation series
-From: Willem de Bruijn <willemb@google.com>
-To: chia-yu.chang@nokia-bell-labs.com, emil@etsalapatis.com, 
-	martin.lau@kernel.org, ast@kernel.org, kafai.wan@linux.dev, 
-	bpf@vger.kernel.org, willemb@google.com, horms@kernel.org, 
-	linux-kernel@vger.kernel.org, kuba@kernel.org, netdev@vger.kernel.org, 
-	pabeni@redhat.com, davem@davemloft.net, edumazet@kernel.org, 
-	kuniyu@google.com, ij@kernel.org, ncardwell@google.com, koen0607@gmail.com, 
-	g.white@cablelabs.com, ingemar.s.johansson@ericsson.com, 
-	mirja.kuehlewind@ericsson.com, cheshire@apple.com, rs.ietf@gmx.at, 
-	Jason_Livingood@comcast.com, vidhi_goel@apple.com, Mike_Rudolph@comcast.com, 
-	Jeff_Howe@comcast.com, srichard@netapp.com
-Cc: Chia-Yu Chang <chia-yu.chang@nokia-bell-labs.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 0/9] uprobes: Don't stall fork() when mmap_lock
+ is busy
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, oleg@redhat.com, peterz@infradead.org,
+ mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
+ liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org,
+ jannh@google.com, hughd@google.com, kees@kernel.org, mingo@redhat.com,
+ tglx@kernel.org, x86@kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-mm@kvack.org, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Martin Kelly <martin.kelly@crowdstrike.com>,
+ Andrey Grodzovsky <andrey.grodzovsky@crowdstrike.com>
+References: <20261022015712.1297331-1-alexei.starovoitov@gmail.com>
+ <2c336bb5-b497-4b1c-8ed3-1e1847fd5fc6@linux.dev>
+ <DNF2HH0FVIQL.1IAYICOMTTJ5R@gmail.com>
+ <71356bbd-62fa-4bb5-a8ae-9f311f92317b@linux.dev> <axfUOhvGOyDMDWlW@gremlin>
+Content-Language: en-US
+From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
+In-Reply-To: <axfUOhvGOyDMDWlW@gremlin>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-chia-yu.chang@ wrote:
-> From: Chia-Yu Chang <chia-yu.chang@nokia-bell-labs.com>
->=20
-> Hello,
->=20
-> Please find v5 of the TCP Prague preparation series. TCP Prague will
-> be submitted as a follow-up series.
->=20
-> This series includes:
-> (1) Export CE information in rate_sample through acked_sacked_ce;
-> (2) Rename the ECN transmit helper to better reflect its behavior;
-> (3) Add TCP_ECN_SEND_ECT_1 to allow congestion control modules to select
->     ECT(1) after ECN negotiation;
-> (4) Add an MSS ceiling callback to allow congestion control modules to
->     limit tp->mss_cache.
->=20
-> Changes since v4:
-> - Rebased onto the latest net-next tree
-> - Clarified acked_sacked_ce semantics for AccECN and RFC3168 ECN
-> - Added detailed documentation for ECN transmit helpers
-> - Clear TCP_ECN_SEND_ECT_1 when switching congestion control modules
-> - Move mss_ceiling() handling to tcp_sync_mss()
-> - Document mss_ceiling() semantics and add reference material
-> - Add BPF support for mss_ceiling()
->=20
-> Please refer to the changelog in individual patches for further details.
->=20
-> Best regards,
-> Chia-Yu
->=20
-> ---
-> Chia-Yu Chang (3):
->   tcp: rename ECN transmit helper function
->   tcp: add TCP_ECN_SEND_ECT_1 flag for congestion control
->   tcp: add MSS ceiling callback for congestion control
->=20
-> Ilpo J=C3=A4rvinen (1):
->   tcp: export CE count in rate_sample
->=20
->  include/net/tcp.h     | 15 ++++++++++++++
->  include/net/tcp_ecn.h | 47 +++++++++++++++++++++++++++++++++++++++----
->  net/ipv4/bpf_tcp_ca.c |  7 +++++++
->  net/ipv4/tcp_cong.c   | 16 ++++++++++++---
->  net/ipv4/tcp_input.c  | 36 +++++++++++++++------------------
->  net/ipv4/tcp_output.c | 29 +++++++++++++++++++++++++-
->  6 files changed, 122 insertions(+), 28 deletions(-)
->=20
-> --=20
-> 2.34.1
->=20
-
-Please respond to the medium and higher sashiko findings
-
-
+On 12/8/26 1:56 AM, Lorenzo Stoakes (ARM) wrote:
+> On Mon, Dec 07, 2026 at 10:34:31PM -0800, JP Kobryn (CrowdStrike) wrote:
+>> Sounds good. I'll pick this up.
+> 
+> Please make sure to address the unaddressed feedback from mm people when you do
+> though, thanks.
+> 
+> In general the mm bits don't look to be the right approach for this problem.
+> 
+Ack. I've been taking the mm feedback into account as I iterate on this.
