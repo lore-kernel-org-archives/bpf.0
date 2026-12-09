@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796814204;
-	b=dU9jqoaaxSaJ7seF+uh/J4lRWZw75oyKt8W/wp2LudxKu+mrK43d7cc/u93H8JMzIbVS
-	 Hr7WFhpVGsihCKFUD0f2jeQN+dg+dkw75bHRakC3t2zDXH0+A2UhxJUMhs8g5JP7K+IKf
-	 cDn+ixB3rz1uKBXMeOKB9Kv8UyyC6ythxn9NRSvK5KrSFNvJjTsNCtEuP7uEM+IlIgbCs
-	 nDqRaAM8WHBCrNMvUO786Sn5ZhAf/6TgMe91BNNnwbzi+zV0vgVZqUsbjH/d4o8bvWntA
-	 tGVjwkLYv5nuPl1bplOdU4ucS3/nJASLW5p4ugTGPJkVnBXQ2ztFX+swB6hd2Td+OPw==
+	t=1796814210;
+	b=HyVmRl/05HU7JdTEtEaQ1PxLArIansO09MeeJ4wiVoHOcLYbh1k2PR0qAtBx5TnAJQ/v
+	 MNZPi7iWew2P1PW8meXTIYHLZZ4LwsCc+Dl0zE4mywhW2973bpcnm1xgw7cYKjCPYrspI
+	 cOydXuB2ex27i137cvA2hcCaGRZpmCpe9V7U2JxuIuz/HWCi/PX7V2fOlGVLJZYf4JvOU
+	 1H+P8voiEpq+MuuYjqVY4XDzVhsNBMIC1ybrXx47UpkRF6/FlRqRxXauc7a8NymmEZk+z
+	 ywbiQKNuH1OIZWF930XEkWOJuURBqQuQ1JLYDhEisTrlH6oLSX7XCwDHA+1+N2TFm0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814204;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=kkve26vELYKsxOf0v7jva/1G8AgnnNI+VFVXAB+cFIA=;
-	b=f31NTiIId108XoCEUkfEODLU8raXbDf7mxDi5m0uWibw3+eUH3TOOHJIecyo8lW3SZnA
-	 ZtjhI4STnNMJkNhlI3o1M34TeRwQg4s6x3KuUFGZJMTSi8iE5FO5jQ8Su464YSf9UHlYL
-	 BRMtYea4bwppFiomuBT1drbLdcz6h0hqswfiTrgnJvlFTtcmYwAPoz2GO59Po1NwhGBAk
-	 9DVlhO/BD8uVj/HbubAPLv/8NAt/BGMfPftN3dq+DOvllSxNJse/BcwFchI6f8FRaA7IU
-	 qE45ZKxqwf5B9cogbM9sjzullrS9UWhXA6Dp1QKal5VZfn1URIrKNuhorOwcoWJ33TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814210;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=QsZmiLmqbKZv/7J8o9J+qnsE9c0xaIC0xoALyJ2gsNE=;
+	b=Knc9glMT2r2uCLHUvjjwUxAdA8i2FM/92PrrE9dMO46Xkkm3c6tQgYL3rcOgkmjaAnpo
+	 JTZO9FIaCz8rf/8H6KowqMp0fZw6Hg2lR5K8sG3nrs/IZXnon+A/gk7E6Ms4Vo95tJ6aO
+	 6XXHXg6ue546owdr9t1D5AGVkweYk2HemBi5tOPVCTSZtEottTstfLTPKaab2a7unJgMA
+	 EknddwH/adRZxMmJ4EkKePVwVm2kuG40XiCNDw7bfNDJXJs9AIWWOduqlcE845kIhmkc6
+	 9+1Q5JadYVmVehQ+znUTsWFmoHkuXFN5nhkhG/xZuFMF/VSm69oFfrkT5NorFizMhlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZheD6Ws;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bfL0Cca4;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52669606A32D
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 11:03:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52669606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B98606A33A
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 11:03:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90B98606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZheD6Ws
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso5041115e9.0
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 03:03:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796814203; x=1797419003; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kkve26vELYKsxOf0v7jva/1G8AgnnNI+VFVXAB+cFIA=;
-        b=MZheD6Wsoy+mK9YNSJ6HL7qlKbpwpRP8GR+HCukD0X3AXthmAwjW3L8WLH46ORX/nP
-         fN0ohLr5QGCJpss0g2VKz7Q+623wuj6nDNwJq+p7DOCDyB5Rzogj3ldGsqeVj9OMm1D4
-         bwoAJe5c430KTrcgSefOvcXx1deU48x3lEqeNKjy9alq/DSQNOtGPeAXZGqMoLFDG06K
-         L68KZcXsy7m5D8NLclzsfvPxJAL2brQKXcOeB/Z0iAfxyrwaGGPOjV6VPuppeEb79xv/
-         KEwQNMxeRDcFjskwLlNlwrFj16xwW4gl8KgPBXAbFQrXXFRrpI7iFX/unCKLCFllicbi
-         moUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796814203; x=1797419003;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kkve26vELYKsxOf0v7jva/1G8AgnnNI+VFVXAB+cFIA=;
-        b=i3ZqLooi9glJY/8y6vI/j5lLqYVNOvMXdZB7IcN0UiutPus5JWi1Sb8rQs5NM5RZX3
-         rwDKUGStMdYKJJg1QatTvSm7DIQSF9Cx2VDvSG1xkObr1fbTOVIOFrh1rt9GwOT0XgAb
-         IF6hpyCvs/MiIP+T73XqyzDFKbFR9giq7r7Ae9bpaoLE7W4wo9ztGXfhKbWm4Jai04zJ
-         QZo2b+exLxT+ov4H8NjsOC3pRi/vYyu/9xwf5EXalFCJ7oMcF1vAhAfd2LuIjAz5KDxh
-         n2x98lHALM/PJU43/RBomrrSI3dS+7JOwYBhL5vTLSXiZbogBIZ3IxArGVZMikouhf8l
-         etvQ==
-X-Forwarded-Encrypted: i=1; AL+hErHCr0uo1XWt2y+aG9tkGEfS43tp5vfZ0TpLHxXMLozQcQM2P1mrb6F6moVv08nQe0/84T0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/RFNvSVpsVP1HSOVCVxFuFGvjuL2UE/DXn4ZzQUQpnjzl8TTDE
-	EMqWMuA4mS2RHfEZkWKt9RjzdCz+GtQVP5Oss9xE2lP9vNtQMeO37tNi
-X-Gm-Gg: AZFdTZeEXYQBAH6dn6R7ttKXLWNTZASVvqGeSXvk5p0COBjTZd7Lrz3olmi9ni1Exie
-	TD8P3k9qhbEvgyQeAlywbe4RCN1Uia8M6srDt/zQqYfZcf9npQ3J7G0Qs8p1HTwuW+haPSyewcr
-	e7+jiX3Vu0GpPFWw8dXtmXMsmomc6fkHbmMOfgkfjYuOkBNgU7pHya4CXzUo9P3OJ6vdq9ol+zI
-	JCccyCDaZ0O65ys+YKOC4zpbdbcRnMf21zjdjWoMNhy1Yf2GEe70a4a9gUAVQs9zimti0O/Cs2R
-	9ET6x0SGT2zgXk9dOGZnLBzlHHu28sBjVlYQSz2qqU0v5zupr3dzwyMFIdJQkejj2pzMJ7RRnO2
-	VlIcxGXicGffw3X8S72GnBxBTegymZUCRxNYcVE+YdTqamXW4vi/5G3hVgU/D46t3GFnOqUcNfA
-	wAOoBmh4mBsn8JU7wHCotBWYFmjD7tvYYtC/pvSawKs1OYLuzPTUnEvXhMwpN7fzuhD5eSPmVWU
-	7oLxgw0vRYisaE6zmBRplJ3W+Yp2Z+DOYw+PxJStskoI8k4qcC8fGRVQpeOL+DLwJ5SWVW/NLbf
-	8lUIt4ktFH3COSeMxxCU4I8+4t7B0jl51OaRd0YnP+YxjHuoU31/fgfmCLLzDnWE
-X-Received: by 2002:a05:600c:4f0c:b0:4a2:a6e:80f5 with SMTP id 5b1f17b1804b1-4bc0ed14ab0mr53938515e9.11.1796814202471;
-        Wed, 09 Dec 2026 03:03:22 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f1768ddsm31660955e9.3.2026.12.09.03.03.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:03:22 -0800 (PST)
-Date: Wed, 9 Dec 2026 11:03:20 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Simon Schippers <simon.schippers@tu-dortmund.de>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org,
- akpm@linux-foundation.org, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
- j.koeppeler@tu-berlin.de, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, bpf@vger.kernel.org
-Subject: Re: [PATCH net-next v8 4/4] veth: implement Byte Queue Limits (BQL)
- for latency reduction
-Message-ID: <20261209110320.09c32dce@pumpkin>
-In-Reply-To: <20261208190531.72492-5-simon.schippers@tu-dortmund.de>
-References: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
-	<20261208190531.72492-5-simon.schippers@tu-dortmund.de>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bfL0Cca4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796814209;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=QsZmiLmqbKZv/7J8o9J+qnsE9c0xaIC0xoALyJ2gsNE=;
+	b=bfL0Cca4plUyd3hpkG14c/uEBDV6dVzEl0fiK12ftK+TOI/ZW8UyZYwp10nnrQT9poY+6M
+	Nerm52CRoc6yo7Q7AA8Z0fNyKACrhM7Lq+KwLtL1hQVLmQfvK49ZNC/x1iSdLBv2u5vkD4
+	4wGlHmFmWJskQ429QA4q4/F+RXvj+Pc=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-96-vofIqwlfPNuVSgAjj7Vl6A-1; Wed,
+ 9 Dec 2026 11:03:23 +0000
+X-MC-Unique: vofIqwlfPNuVSgAjj7Vl6A-1
+X-Mimecast-MFC-AGG-ID: vofIqwlfPNuVSgAjj7Vl6A_1796814200
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1F7DD1831375;
+	Wed,  9 Dec 2026 11:03:20 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4253019560AB;
+	Wed,  9 Dec 2026 11:03:13 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	aleksander.lobakin@intel.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	henry.w.tieman@intel.com,
+	anirudh.venkataramanan@intel.com,
+	michal.swiatkowski@linux.intel.com,
+	jbrandeb@kernel.org,
+	preethi.banala@intel.com,
+	kiran.patil@intel.com,
+	dan.nowlin@intel.com,
+	stephen@networkplumber.org,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	alexander.nowlin@intel.com,
+	aleksandr.loktionov@intel.com,
+	ivecera@redhat.com
+Subject: Re: [PATCH net v2 07/10] ice: take the switch rule AQ error from the response descriptor
+Date: Wed,  9 Dec 2026 12:02:42 +0100
+Message-ID: <20261209110246.1130521-4-poros@redhat.com>
+In-Reply-To: <179676856339.3148.1381572734609643423@kernel.org>
+References: <20261207102028.1027184-8-poros@redhat.com> <179676856339.3148.1381572734609643423@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -106,28 +104,29 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-On Tue,  8 Dec 2026 20:05:31 +0100
-Simon Schippers <simon.schippers@tu-dortmund.de> wrote:
+On Tue, 08 Dec 2026 22:22:43 +0000, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: High]
+> With this change, a firmware ENOSPC now reliably reaches the overflow
+> branch in ice_vsi_sync_fltr(). Does that branch actually put the VSI into
+> promiscuous mode?
 
-> Since commit dc82a33297fc ("veth: apply qdisc backpressure on full
-> ptr_ring to reduce TX drops") a qdisc on veth gets backpressure, but only
-> once the 256-entry ptr_ring is full. Until then the ring is a dark buffer
-> in front of the qdisc. Add BQL so the qdisc gets feedback much earlier.
-> 
-> BQL charges one unit per packet instead of skb->len, as veth takes about
-> the same time per packet regardless of its size. On veth, the limit,
-> limit_min, limit_max and inflight files in byte_queue_limits therefore
-> count packets.
+No. It did not when the branch was added in e94d44786693 either,
+promisc_forced_on leads into a block that only looks at IFF_PROMISC.
+With the table full on E810 the netdev stays without IFF_PROMISC and a
+frame to an address that was never added is not received, on the parent
+kernel and with the series alike. This patch only stops
+ice_aq_sw_rules() and the overflow check from reading sq_last_status
+after the fact. The i40e overflow handling is left out of the series on
+purpose. As the cover letter says, a full switch table on E810 leaves no
+room for the promiscuous rule either.
 
-Why is that any different from making the 256 entry ring smaller?
+> [Severity: High]
+> This isn't a bug introduced by this patch, but it is on the MAC add path
+> whose return code ice_vsi_sync_fltr() now depends on.
 
-Isn't it also likely that the packets will end up on a physical network?
-In which case it probably makes sense to count the bytes.
+Agreed that it predates the patch. I will look at the locking in
+ice_add_rule_internal() separately.
 
-If the BQL limit is configurable, then counting bytes would make it
-have a similar range to other interfaces.
-
-David
