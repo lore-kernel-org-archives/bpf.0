@@ -1,100 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796814202;
-	b=siJv5uoe9iuNddyenvANABoA9m+3tGQR1Wrl/oIgyNvnsu+YwvLMT8h8aZ16q7k4yhAW
-	 ovNoa0g2Dk1NydBHrniVOkf3TnL01Gujwlquq8nhFbLbydTwEb5wGFr/+XXBsQAr2TzeX
-	 QYW8mqElyK9DioR0IjlMTKzFq8sggEpRkVBOAHBSuOJ/kT9Ggv6do6f76tcZNFQaNVrNf
-	 +AUrA9zAZtnFVQZ9MtQvp6weohbS0OU0qJBXfJOWKVx0R1b02Sl4m6cKruhsCtyPETZ1C
-	 TrHwc3YxJeL3m6NERaxMzdTb7yvpzupQBaKrzBrjFi/BU5TxIVRUkyfrT+936fN5xKg==
+	t=1796814204;
+	b=dU9jqoaaxSaJ7seF+uh/J4lRWZw75oyKt8W/wp2LudxKu+mrK43d7cc/u93H8JMzIbVS
+	 Hr7WFhpVGsihCKFUD0f2jeQN+dg+dkw75bHRakC3t2zDXH0+A2UhxJUMhs8g5JP7K+IKf
+	 cDn+ixB3rz1uKBXMeOKB9Kv8UyyC6ythxn9NRSvK5KrSFNvJjTsNCtEuP7uEM+IlIgbCs
+	 nDqRaAM8WHBCrNMvUO786Sn5ZhAf/6TgMe91BNNnwbzi+zV0vgVZqUsbjH/d4o8bvWntA
+	 tGVjwkLYv5nuPl1bplOdU4ucS3/nJASLW5p4ugTGPJkVnBXQ2ztFX+swB6hd2Td+OPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814202;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=eihUeYAb/XooLTjNDfaKLPjTdLMk9O+8QltpdfMlMRQ=;
-	b=1WIq2KQS/nvXm0SYpdPV3or5C9WSPIyuF8MfCqpO3OfISRHlU/aHvcmLVIIwOI2djPip
-	 EKPq4O2TYjfiis3o765We+ojxvcU/DwCvVz9lflfr14OsUDvAa/CsNXBC+dsBoJ/e5nC4
-	 8TaPLkoEATe+we7xK6y45OCBb8pM7vTGubHgZtuqDFpGeZOHgbIU46fWxIUL/V4kagAO4
-	 SMmbCa44W0Yl4iIxqJ/5XH303vyLuXSjs+dRVLzmFL/ud6hgzpn1IEqti9fcaL7IfPW6P
-	 0VGSEAy2KIo3iPLSfOeLkaf/Ai3cLxS4dlLq1QYfGa3a1H/ydp2BlfvUHh8Iw5MJJog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814204;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=kkve26vELYKsxOf0v7jva/1G8AgnnNI+VFVXAB+cFIA=;
+	b=f31NTiIId108XoCEUkfEODLU8raXbDf7mxDi5m0uWibw3+eUH3TOOHJIecyo8lW3SZnA
+	 ZtjhI4STnNMJkNhlI3o1M34TeRwQg4s6x3KuUFGZJMTSi8iE5FO5jQ8Su464YSf9UHlYL
+	 BRMtYea4bwppFiomuBT1drbLdcz6h0hqswfiTrgnJvlFTtcmYwAPoz2GO59Po1NwhGBAk
+	 9DVlhO/BD8uVj/HbubAPLv/8NAt/BGMfPftN3dq+DOvllSxNJse/BcwFchI6f8FRaA7IU
+	 qE45ZKxqwf5B9cogbM9sjzullrS9UWhXA6Dp1QKal5VZfn1URIrKNuhorOwcoWJ33TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=emQCnhy1;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZheD6Ws;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9395E606A330
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 11:03:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9395E606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52669606A32D
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 11:03:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52669606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=emQCnhy1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796814201;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=eihUeYAb/XooLTjNDfaKLPjTdLMk9O+8QltpdfMlMRQ=;
-	b=emQCnhy1sEzx009C6hpdO8CbXeupnivWYm2J1SI2LW79iTKSd/QR1SrdRBZy0s42eld9DE
-	DHnyK1QEKERE+Q/JWOkD/3AW87rKZKj8ikny2vRlPmZdKbK2ruiwkcEPX2hgBhHVDLJcJt
-	xAmM7LwUbQrrMcZYTuOhIjA6DnYByG4=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-654-bQGRFDKaM5mjO5PNvyw_4Q-1; Wed,
- 9 Dec 2026 11:03:16 +0000
-X-MC-Unique: bQGRFDKaM5mjO5PNvyw_4Q-1
-X-Mimecast-MFC-AGG-ID: bQGRFDKaM5mjO5PNvyw_4Q_1796814193
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D5F271913F23;
-	Wed,  9 Dec 2026 11:03:12 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 027B119560B0;
-	Wed,  9 Dec 2026 11:03:05 +0000 (UTC)
-From: Petr Oros <poros@redhat.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org,
-	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	aleksander.lobakin@intel.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	henry.w.tieman@intel.com,
-	anirudh.venkataramanan@intel.com,
-	michal.swiatkowski@linux.intel.com,
-	jbrandeb@kernel.org,
-	preethi.banala@intel.com,
-	kiran.patil@intel.com,
-	dan.nowlin@intel.com,
-	stephen@networkplumber.org,
-	intel-wired-lan@lists.osuosl.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	alexander.nowlin@intel.com,
-	aleksandr.loktionov@intel.com,
-	ivecera@redhat.com
-Subject: Re: [PATCH net v2 04/10] ice: restore the default XPS map after a netdev TC change
-Date: Wed,  9 Dec 2026 12:02:41 +0100
-Message-ID: <20261209110246.1130521-3-poros@redhat.com>
-In-Reply-To: <179676856117.3148.11295217091039416316@kernel.org>
-References: <20261207102028.1027184-5-poros@redhat.com> <179676856117.3148.11295217091039416316@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZheD6Ws
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso5041115e9.0
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 03:03:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796814203; x=1797419003; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kkve26vELYKsxOf0v7jva/1G8AgnnNI+VFVXAB+cFIA=;
+        b=MZheD6Wsoy+mK9YNSJ6HL7qlKbpwpRP8GR+HCukD0X3AXthmAwjW3L8WLH46ORX/nP
+         fN0ohLr5QGCJpss0g2VKz7Q+623wuj6nDNwJq+p7DOCDyB5Rzogj3ldGsqeVj9OMm1D4
+         bwoAJe5c430KTrcgSefOvcXx1deU48x3lEqeNKjy9alq/DSQNOtGPeAXZGqMoLFDG06K
+         L68KZcXsy7m5D8NLclzsfvPxJAL2brQKXcOeB/Z0iAfxyrwaGGPOjV6VPuppeEb79xv/
+         KEwQNMxeRDcFjskwLlNlwrFj16xwW4gl8KgPBXAbFQrXXFRrpI7iFX/unCKLCFllicbi
+         moUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796814203; x=1797419003;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kkve26vELYKsxOf0v7jva/1G8AgnnNI+VFVXAB+cFIA=;
+        b=i3ZqLooi9glJY/8y6vI/j5lLqYVNOvMXdZB7IcN0UiutPus5JWi1Sb8rQs5NM5RZX3
+         rwDKUGStMdYKJJg1QatTvSm7DIQSF9Cx2VDvSG1xkObr1fbTOVIOFrh1rt9GwOT0XgAb
+         IF6hpyCvs/MiIP+T73XqyzDFKbFR9giq7r7Ae9bpaoLE7W4wo9ztGXfhKbWm4Jai04zJ
+         QZo2b+exLxT+ov4H8NjsOC3pRi/vYyu/9xwf5EXalFCJ7oMcF1vAhAfd2LuIjAz5KDxh
+         n2x98lHALM/PJU43/RBomrrSI3dS+7JOwYBhL5vTLSXiZbogBIZ3IxArGVZMikouhf8l
+         etvQ==
+X-Forwarded-Encrypted: i=1; AL+hErHCr0uo1XWt2y+aG9tkGEfS43tp5vfZ0TpLHxXMLozQcQM2P1mrb6F6moVv08nQe0/84T0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/RFNvSVpsVP1HSOVCVxFuFGvjuL2UE/DXn4ZzQUQpnjzl8TTDE
+	EMqWMuA4mS2RHfEZkWKt9RjzdCz+GtQVP5Oss9xE2lP9vNtQMeO37tNi
+X-Gm-Gg: AZFdTZeEXYQBAH6dn6R7ttKXLWNTZASVvqGeSXvk5p0COBjTZd7Lrz3olmi9ni1Exie
+	TD8P3k9qhbEvgyQeAlywbe4RCN1Uia8M6srDt/zQqYfZcf9npQ3J7G0Qs8p1HTwuW+haPSyewcr
+	e7+jiX3Vu0GpPFWw8dXtmXMsmomc6fkHbmMOfgkfjYuOkBNgU7pHya4CXzUo9P3OJ6vdq9ol+zI
+	JCccyCDaZ0O65ys+YKOC4zpbdbcRnMf21zjdjWoMNhy1Yf2GEe70a4a9gUAVQs9zimti0O/Cs2R
+	9ET6x0SGT2zgXk9dOGZnLBzlHHu28sBjVlYQSz2qqU0v5zupr3dzwyMFIdJQkejj2pzMJ7RRnO2
+	VlIcxGXicGffw3X8S72GnBxBTegymZUCRxNYcVE+YdTqamXW4vi/5G3hVgU/D46t3GFnOqUcNfA
+	wAOoBmh4mBsn8JU7wHCotBWYFmjD7tvYYtC/pvSawKs1OYLuzPTUnEvXhMwpN7fzuhD5eSPmVWU
+	7oLxgw0vRYisaE6zmBRplJ3W+Yp2Z+DOYw+PxJStskoI8k4qcC8fGRVQpeOL+DLwJ5SWVW/NLbf
+	8lUIt4ktFH3COSeMxxCU4I8+4t7B0jl51OaRd0YnP+YxjHuoU31/fgfmCLLzDnWE
+X-Received: by 2002:a05:600c:4f0c:b0:4a2:a6e:80f5 with SMTP id 5b1f17b1804b1-4bc0ed14ab0mr53938515e9.11.1796814202471;
+        Wed, 09 Dec 2026 03:03:22 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f1768ddsm31660955e9.3.2026.12.09.03.03.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 03:03:22 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:03:20 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Simon Schippers <simon.schippers@tu-dortmund.de>
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org,
+ akpm@linux-foundation.org, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
+ j.koeppeler@tu-berlin.de, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [PATCH net-next v8 4/4] veth: implement Byte Queue Limits (BQL)
+ for latency reduction
+Message-ID: <20261209110320.09c32dce@pumpkin>
+In-Reply-To: <20261208190531.72492-5-simon.schippers@tu-dortmund.de>
+References: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
+	<20261208190531.72492-5-simon.schippers@tu-dortmund.de>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,23 +106,28 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, 08 Dec 2026 22:22:41 +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: High]
-> Clearing the bit only helps if a Tx queue config runs afterwards. Is there
-> still a path where ice_vsi_cfg_tc() resets the netdev TCs on a VSI that is
-> already open, so the XPS map ends up empty anyway?
+On Tue,  8 Dec 2026 20:05:31 +0100
+Simon Schippers <simon.schippers@tu-dortmund.de> wrote:
 
-Yes, ice_rebuild_channels() after a PF reset with ADQ active resets the
-netdev TCs on an open VSI. On E810 the map is empty after such a reset
-with the series and comes back with the next down and up. Without the
-patch it is empty after every open, so that path is no worse off than
-before. The patch fixes the open path.
+> Since commit dc82a33297fc ("veth: apply qdisc backpressure on full
+> ptr_ring to reduce TX drops") a qdisc on veth gets backpressure, but only
+> once the 256-entry ptr_ring is full. Until then the ring is a dark buffer
+> in front of the qdisc. Add BQL so the qdisc gets feedback much earlier.
+> 
+> BQL charges one unit per packet instead of skb->len, as veth takes about
+> the same time per packet regardless of its size. On veth, the limit,
+> limit_min, limit_max and inflight files in byte_queue_limits therefore
+> count packets.
 
-> Would it make sense to reprogram XPS after the netdev TC reset when the VSI
-> is already open, rather than relying on a later Tx queue config?
+Why is that any different from making the 256 entry ring smaller?
 
-That is the fix for the ADQ rebuild. I will send it as a follow-up.
+Isn't it also likely that the packets will end up on a physical network?
+In which case it probably makes sense to count the bytes.
 
+If the BQL limit is configurable, then counting bytes would make it
+have a similar range to other interfaces.
+
+David
