@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796813036;
-	b=ucGDScjghXo46LjnwozKpz5fIf5PC122yf+L5brOxJgFSQI1v2cZh+n6r7kzKxPOh4UK
-	 6GlqP3kDkehsaEK8C6ztfervcERXTyxzRsESEbZ7P92TJbNns8OaJ/Y+SYB/0RmVH33Gp
-	 4oOLKQTzFjZ0Gvgc9bcHSDyjB2RJc28J6WxpYnLsCL8dKdaWWwSRQN8BnOQuLNsakLSxP
-	 PpIk+rjwHjf0J4UgOi1tf4yI7kFFV90x66zo68XGtXJUgHhxzA9xG9Z47jeWw8sMIEvqD
-	 vLri8J/ylOo9PDBnYXCZceaLrqVRmMweEyCdyOjRAm5ysKPI3c+2B5nMkAr3KMhy+0Q==
+	t=1796813603;
+	b=xUiqPPBCGleNQhIpfkGsar1gpIYCYsu1ki8u6H59zje+Rpgxa3Yt7/ltmLn5RdPUXLXI
+	 wbAsUNNIXjU9L4zGpiNnEHzQvUHLdtFEd8Sf8h8gLFss8ONE8ULErWSze2COqPDDefUmY
+	 fD4IprYojX5G0E8sUMLNqlZIYEJ8L9vJ3z4d5TDTGWCEi/64pXL6G17MoELwxUpVbziO7
+	 q5eNdTKy1r16FdGdhB1zbfg8SArQZlAjxjw21564MDkMH8Odu2IGMqiVTGWlVw/pwecMW
+	 myuMe+fkyGOOvZROIvXxKe4ZA6wlAVlVFqt1ZWsF9/EaneWgBH4YPPmqFi8rQeO4UEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796813036;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=y1nuxEjUxkYlFa1ltHMafuS8t+1k1vc4sSti1Llzk4g=;
-	b=GeGDZxUZ4yQ8GgL7dKd1ddhp891oo+HdnPypxCVbwm6J7kAwqQnD3obHqIa2xn43pTai
-	 OZWfvJnQTA2bxrdmmnFpga3mHohsuycZgRrnUzwOS+USK4u3GxO1poPcLdvUfe9JCHlXl
-	 jcTs/zccKWqzxfjkyfb+Y6vzeqrIRO5xTa1sDAqugbMSRq6qiqQ4yzrmx85Og20sCM0zG
-	 HWRpXdpUbYmvrsXLd+sMO6caUQktwdwkz4kDyYS9kj3mYt5CstXXwz7t0tjdQ7GHtJELp
-	 HQCn/IVrDk7iFNRMz9rJ50OAQ9uDSlMK5VJlcswtAR9RpqE/28FcXkNYQugBmUJ0jcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796813603;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=E04j7Mwyf6+rWozZHk2MNlLpHd61tkG29RfE0lOic74=;
+	b=xQxme/4gTjQeizMf+BkPp5nr7biVSfaWdIMSDTTobPIvtkwWHja2YdEa2BdDAErT0cjw
+	 FxDO94FNZeahynFg4FffhTr6NF0PJM832CiMF5/rD9w0bApIBXmhTmLJRtAV4YDjV96Xc
+	 F2b/qAvYm2CTWq0DRpZR7g9lsQb7NYAhUKtydJ+/dQbia/MSRBhVO7rWOB72pheDtfcpq
+	 QfWMDV4dOV7qdsektgrMCA5e4YIDCK2vk2FaXDRwUltdJ4RuiWVlyeEeUsTuPVPfXtFg4
+	 k6NMr9h6js1SdSQUmkSNeQX2E172x/P4jeCHxUGytsvySF0i37q+HwGi/R9c432ZD6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EF0ugmCR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gkwKmrUm;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27AA5606A330
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 10:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E51606A31D
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 10:53:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99E51606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EF0ugmCR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBBEC1F0092B;
-	Wed,  9 Dec 2026 10:43:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796813035;
-	bh=y1nuxEjUxkYlFa1ltHMafuS8t+1k1vc4sSti1Llzk4g=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=EF0ugmCRq1blBzzpjhms4DF6CoAu84mn5SrBQjr+HPBwEfUldEUQ5GGZxq2fxr3BM
-	 YpYTehRul4mJNKZQsJxFCg/kmAce0EKXGhb2EqssDTFRXAG9KaRiS82C55evRqO4JL
-	 5NqFQ2sZXufWFLcRWQb3C+1H2SMjZ4j2JLei2QR3QFzSz3FqfhjroJj2ZPQ+VZ9pn9
-	 FCS6ztf9p7IdwuK32Xd7M2BjkFQXEh9nFhvtGfHIqBfbsBp7Kk+DiUvlXpsH6nJ5s5
-	 M948PgTuk93FRUCRkXroYhC82LU/jmXq6dI0/gVW9Y0jR/sWVHf+ZDkvRmlJ/8L2mt
-	 I6qGXI2S77Swg==
-Message-ID: <sashiko-outbox-258538@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 4/4] selftests/bpf: Test the BPF program
- iterator
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Martynas Pumputis" <martynas@pumputis.org>, bpf@vger.kernel.org
-In-Reply-To: <20261209103133.599935-5-martynas@pumputis.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gkwKmrUm
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so3174225e9.1
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 02:53:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796813601; x=1797418401; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=E04j7Mwyf6+rWozZHk2MNlLpHd61tkG29RfE0lOic74=;
+        b=gkwKmrUmZA803w+e2PMqmCmdISkQVQuFbJqd8KzEn+b73V29pF0z4KQlP6xWbIdxCx
+         FLg8OGSsJgF7XOyh4e45k/VA6xxmSbX6s/YF6l8yfdBzxYCIpXDgqTbyOKWFU3GBPe3s
+         Tm2y/rTgcTJA35WZvWizpsU5QCestl1a2A+tNEehUpPu5gK+rrM8rJkNuy0S2j/DPt5g
+         6KmZOiQOqBPe2vSUsE0DU/TQMGgCP+reHrQCjVpv9yNUEepzOZpC90CDq0ML+xIip93C
+         yfZvkFiCBMTr5ehOjezi7eIxEhfNH6C3PfeD9uHJ1ug+7NDbCPAUrk74pDpMw7qAF189
+         +lQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796813601; x=1797418401;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=E04j7Mwyf6+rWozZHk2MNlLpHd61tkG29RfE0lOic74=;
+        b=xJNXiSWSU2NLLbvJ7v2fV5Ps9Xq6wMvOmuKQdEwzckIoLFCKRatXPeEzi+ploIB4fa
+         2sbaLe62QRDq0B23AOu1GCmlQFAsy/IuptQHGFdYbNYYb2+Ruaw5Bu0IHpj9ycNlFO0S
+         PQQTC7l1Fw7sgSkCm6j3LKr/21DccfItnQTm186ylSRl4GltSB/jRBui5DzTw5WI+tbP
+         3fao7dcqd/qMgwoOCXP826O3xHmrn5HNOtEgd3McxzhzhAUC/1AVPE6Ksc8/cHbZck+d
+         /obakH53GELPZP5Mqrc5G6XA3rtqEe1R6XciUjDPLNPPsdkJcNeXw+U+OTF9FumuOweE
+         u4tQ==
+X-Gm-Message-State: APuU4Z9/tcNLmH8iozsVN8lRpLRxrW34RmZuyrznOZERzaE/DiQbswPd
+	hApRw8VWdxJC8H1uDgTJtBc/Sm/DMXDVaE1oNfxiaDD9GXfKSw7LN0ze
+X-Gm-Gg: AZFdTZc+ZcMH4j/8Y/DxiEdYIvThQtKe9112hcKRL2QhF59Z78P5aaoLMc61Mu3kBNQ
+	1bJfVLjQ+BMvgvewmuTrOvIj3vNvGFbVtQ3VGO5oCmkplXcQCtdlJ7EJhneZCZR8sOVKf243/39
+	GbXYk46CrmotVMpfQH6BLejXSpfJbuzHA5DsHhWQv45qFLrSAwua/XRXJVGJJVJEQSCFsD3MmIN
+	zNDG1+T0AoclySqHBLoF30gPjC+U210aUFjYlAcC052Acn7EXLd3a+MoGFEOS61mnfTfO5zVPjs
+	uahODFh7bEymGtYER9EVK9MpSh1iAXOaVHL7Lam3bdemoA0vLwTS+Kpz3GvOcXjXOOjP3IT+fQ5
+	NMGzHE0xwnuleKiGFi1Nfs5cYH7Y8uQU7q3zmdpWNK4bUj0iy4POk85m60k5U71hYKIutAU1h/8
+	H5QaJfAtsuqYPSl/wMgXJsiYshfKzNEBye4J1OYaD8BnGFRQ/odbHb5wlzwWMq6OBFzqhas1Enc
+	SA+QVWyna1EwWgYotAt9ESleFR976gPORG6Jf+EIVibcqwDOjDF2NWXGH54Tp4ieiys88aMpa5G
+	p9m5rElkovr20fMkmzvxz8cdWfksWKGpyZEh
+X-Received: by 2002:a05:600c:5246:b0:4bc:696:ee68 with SMTP id 5b1f17b1804b1-4bc0ed1251amr49411955e9.7.1796813600834;
+        Wed, 09 Dec 2026 02:53:20 -0800 (PST)
+Received: from mail.gmail.com ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d99d2dsm28620605e9.8.2026.12.09.02.53.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 02:53:20 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:05:10 +0000
+From: Anton Protopopov <a.s.protopopov@gmail.com>
+To: Martynas Pumputis <martynas@pumputis.org>
+Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, martin.lau@linux.dev, eddyz87@gmail.com,
+	song@kernel.org, yonghong.song@linux.dev, john.fastabend@gmail.com,
+	memxor@gmail.com, jolsa@kernel.org
+Subject: Re: [PATCH bpf-next 1/4] bpf: Allow BPF_PROG_GET_FD_BY_ID from
+ syscall progs
+Message-ID: <axk15hMK0uuIp2sv@mail.gmail.com>
 References: <20261209103133.599935-1-martynas@pumputis.org>
- <20261209103133.599935-5-martynas@pumputis.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <20261209103133.599935-2-martynas@pumputis.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,86 +99,35 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 10:43:55 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209103133.599935-2-martynas@pumputis.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/bpf: non-atomic 64-bit store to async_result in
-  walk_in_wq()
---
+On 26/12/09 11:31AM, Martynas Pumputis wrote:
+> A syscall program can open a map by ID through bpf_sys_bpf(), but not a
+> program. A signed loader that finds the programs to attach to on its
+> own, needs a program fd to pass as attach_prog_fd when it loads a fentry
+> or fexit against one.
+> 
+> Signed-off-by: Martynas Pumputis <martynas@pumputis.org>
+> ---
+>  kernel/bpf/syscall.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+> index b9cd3d50dee5..658b922cdf23 100644
+> --- a/kernel/bpf/syscall.c
+> +++ b/kernel/bpf/syscall.c
+> @@ -6931,6 +6931,7 @@ BPF_CALL_3(bpf_sys_bpf, int, cmd, union bpf_attr *, attr, u32, attr_size)
+>  	case BPF_MAP_UPDATE_ELEM:
+>  	case BPF_MAP_FREEZE:
+>  	case BPF_MAP_GET_FD_BY_ID:
+> +	case BPF_PROG_GET_FD_BY_ID:
+>  	case BPF_BTF_LOAD:
+>  	case BPF_LINK_CREATE:
+>  	case BPF_RAW_TRACEPOINT_OPEN:
+> -- 
+> 2.43.0
+> 
 
-commit a32cca4729d786a89dcbf74096a2f58a253fe500
-Author: Martynas Pumputis <martynas@pumputis.org>
-
-selftests/bpf: Test the BPF program iterator
-
-This commit adds BPF selftests for the BPF program iterator, covering
-program traversal, calling bpf_sys_bpf() during iteration, capability
-checks, bpf_wq callbacks, and verifier failure cases.
-
-> diff --git a/tools/testing/selftests/bpf/progs/iters_bpf_prog.c b/tools/t=
-esting/selftests/bpf/progs/iters_bpf_prog.c
-> new file mode 100644
-> index 0000000000000..4aba0440f4656
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/progs/iters_bpf_prog.c
-> @@ -0,0 +1,109 @@
-
-[ ... ]
-
-> +/*
-> + * The callback publishes new()'s return value in the low 32 bits and the
-> + * number of programs walked in the high 32 bits with a single store, so
-> + * userspace needs no ordering between two variables. A release store is
-> + * not available with -mcpu=3Dv2. ~0 means the callback has not run yet.
-> + */
-> +__u64 async_result =3D ~0ULL;
-> +
-> +static int walk_in_wq(void *map, int *key, void *value)
-> +{
-> +	struct bpf_iter_bpf_prog it;
-> +	__u32 nr =3D 0;
-> +	int ret;
-> +
-> +	ret =3D bpf_iter_bpf_prog_new(&it);
-> +	while (bpf_iter_bpf_prog_next(&it))
-> +		nr++;
-> +	bpf_iter_bpf_prog_destroy(&it);
-> +	async_result =3D (__u64)nr << 32 | (__u32)ret;
-> +	return 0;
-> +}
-
-[Severity: Low]
-Can this plain 64-bit store to async_result tear against the concurrent
-__atomic_load_n() in subtest_bpf_prog_iters()?
-
-Because async_result is neither volatile nor written atomically, the
-compiler is allowed to split the 64-bit assignment of two 32-bit values
-into two 32-bit stores.  Even with a single BPF_DW store in BPF bytecode,
-32-bit BPF JITs such as emit_str_r() in arch/arm/net/bpf_jit_32.c lower
-BPF_DW into two 32-bit stores.
-
-Because the ~0ULL sentinel has 0xffffffff in its low 32 bits, which
-matches (__u32)-EPERM, a torn store where the upper 32 bits become visible
-first produces a false pass if bpf_iter_bpf_prog_new() returns an
-unexpected value with nr =3D=3D 0:
-
-kworker (walk_in_wq)              userspace (subtest_bpf_prog_iters)
-async_result =3D (0ULL << 32) | ret
-  store high 32 bits (0)
-                                  __atomic_load_n(&async_result, ...)
-                                    reads 0x00000000ffffffffULL
-                                    !=3D ~0ULL, exits poll loop
-                                    (int)(__u32)res =3D=3D -EPERM <-- false=
- pass
-  store low 32 bits (ret)
-
-In the opposite order, userspace observes a torn upper half (0xffffffff).
-Writing with __atomic_store_n(&async_result, ..., __ATOMIC_RELAXED) or
-WRITE_ONCE() prevents compiler store-splitting while remaining compatible
-with -mcpu=3Dv2, and publishing a 32-bit value or using a sentinel that does
-not collide with -EPERM avoids 64-bit tearing on 32-bit JITs as well.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209103133.5999=
-35-1-martynas@pumputis.org?part=3D4
+Reviewed-by: Anton Protopopov <a.s.protopopov@gmail.com>
