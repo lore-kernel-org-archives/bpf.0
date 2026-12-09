@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828022;
-	b=CF/ry7fXybhNKOVRKTcsaG4SxorovANvSxG7zWo8iKDTMDN7hXs9gB1qDcMS/FD8vEe2
-	 vP4j9XvI8ZV87LqOQ/GlYiGQmvqq9/k2sZSY+5TWSL+dYHHq8PQaLb/xKxGERnLH8LQYH
-	 zMmGo6dNS2XSZiHKYhoUGRraKh6AiQflLKmjH1KHw5zUOZ2OmR8663+YHR5sEYV1cwIcV
-	 UbWcXhK7neeeNTl7NRDzrE/GPj4EgdFaSPyloBekvDqjJ8lnH3MA383P8upOyqfz/jwE7
-	 uP70VVJf1OiYtmNFJYvFH4h0AuUbfZUu8yLWddJZOEf8n+ZrtaWqTGUNwtmw1N8DHDg==
+	t=1796828032;
+	b=iwUvE4qMkXI06wPFwXbQiC6gjnWMETwKOgW18jB0JKJqueuTKMwyyu88eTR4BGuXFRl4
+	 CTGpKhai+GSDk3qq1NQKuRQUuKI9sem3cZl3Dhvpv1w3eeFCreAxntI+/iLVkzLQn/QOn
+	 Dm258e9jRnax1UVn+gxpPi1uIcV1H7Ym6yJAPS0FxO8nbSClxNIwBnC2ZO3CjlkASTd+l
+	 6PlCo8RsVp0pQEUp4GOayKdkj+koIoIeDO/P1yczx24oGBN6EOA+bJgpVXhRnmGMpA/8C
+	 rraVrwNuChO2YIqX73V2QpfyPfw+cVoqCjM/WmgBB5OYWmnvKGQ+vtoQw9xRgqJ8t3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828032;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=JYHJjZi8LIN+3Escolfnnx90Z71tmb5NMTEX4gQEuL4=;
-	b=MONKqde/WJ9BuYYJHgwYBJ3UTRZcWBteO8uxx3KAkLZXCrSQFLeewtQtGyqGTmDnqL3Z
-	 nRvPePCKPdJaWDZDSG8B41DZaZrb1/xfZuMuKiVs3rxznMLaJ/I6ukXpV5jmDEg8HopVe
-	 w5E8utWagutB6Ej/lf7P4yWm5bCZAviWYfFkNSnT6g6x4M/abOoclpgDJ60OJujf+6I6h
-	 hcXbqlZUzBgq2TTlZUzyqgrvP9qdik9zzQR5VnL8xNnnfHrM06LOq5Ln2HbdNUq4jRGS7
-	 +2e2j4tHz9NtUXSss6+m1d8kGitpmv9+e+fxZ00k5yamhqQfjobZGakRasYstaZ+B6w==
+	bh=BKFL2lMmBjcPCbCYcZBYsT8jPQ5xExHyYLIC8OKXBeY=;
+	b=4uAQoOJ6n3gnPXNcdD6xYL6+rZMqm/4Xc7HKa2vpFssF+pqPeATQGAS4VXj9T6n12Ev7
+	 iZE22mpcPtea3W7L+AYtXaFdCF9/mgxWR+WixrZwMlLb5amAXESc+H7exVjTZwHYiKpqe
+	 pY/icwEyNAsiGQrs29Kd1LQtnDGXLcxPuefxp0o3Jcn7fVZ97FlHgmatLF+SOtzb0hK5o
+	 JKjYlzfwscK20cyCYdh/jGvyTPoS6Ny8h0dUV5cmmLeJzPMTEJu2SsQiWKKJT12c5EWUV
+	 ZgxjsZyek0E42f/4PtFrNM2AYUxqG+zgaYA93eoyUP0FjX/8aUlRcsMKqWhsNW4xtRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vr7pgiDC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d31hRmIx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D255606AB8C;
-	Wed,  9 Dec 2026 14:53:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B5D960A5BCE;
+	Wed,  9 Dec 2026 14:53:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vr7pgiDC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 379661F00A1F;
-	Wed,  9 Dec 2026 14:53:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d31hRmIx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 317E41F00936;
+	Wed,  9 Dec 2026 14:53:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796828022;
-	bh=JYHJjZi8LIN+3Escolfnnx90Z71tmb5NMTEX4gQEuL4=;
+	s=k20260515; t=1796828032;
+	bh=BKFL2lMmBjcPCbCYcZBYsT8jPQ5xExHyYLIC8OKXBeY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Vr7pgiDCr8GZ/JBfr4KSdwNgop2yH22DMfkkM3Ba7afNeBx80EvYyE4xZEiqC/+pw
-	 rPZeJWow3OFInw4QInaAXxQmP4PJJ7Y3Hwpk46PypywaEEruPHX94D1SC5I/qZ8X8h
-	 t27jkkivEzNw6WCHRSNbIDw35PgyFcNgpKMOlARIL5dgNmiy0HxRDjki0/Lc71o2pF
-	 WQHr4fFdCscBEWECZ7H/bGOHSbbSchQb3RohdZFWHQSokWG/SYpKvIrOyXhzZYRW8c
-	 34xobNMwqM3wUIuqnAmw/SLD7qEo0rYWTmr3lS+3brxoEc2kGjaKzwknJuPxr2zgVZ
-	 BC1QUGUdT9Yyw==
+	b=d31hRmIx40nlPJfd0D/kJT8FQtugamooakvsveju68wAMwt+InCtyDI9VeHRgYLV0
+	 WytbOMLUr2n5opqX7CZ9Hf99x+iih7BSfi+J7oafldiv1QMD1RZXmTj9pkE29LI0H5
+	 C7A5mD61GOAjpZkMvwGcqxoPSfkoR36Voan69nPndfOtZzQwVCZlbpZcEeOVAUJgIZ
+	 CX3sNYBE/ex3T5lo8R8HmaKavItMqYnoB8Um/gR1O5z0WWmRB5sCCdWboBgbxGYNSs
+	 8+cStkttaLWvMBecUJ5MLpNKTPQHTKCNAWT+opPBVZCBPkb9vxEBfo5PfxVsROC0rW
+	 trr+EK5BJvp8Q==
 From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:51:57 +0100
-Subject: [PATCH RFC v3 14/26] exec: drop exec_update_lock after the
- credentials are committed
+Date: Wed, 09 Dec 2026 15:52:00 +0100
+Subject: [PATCH RFC v3 17/26] selinux: detach the controlling terminal
+ without exec_update_lock held
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-14-c581732d7247@kernel.org>
+Message-Id: <20261209-work-exec-update_lock-v3-17-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -68,188 +68,97 @@ Cc: Jann Horn <jannh@google.com>,
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6549; i=brauner@kernel.org;
- h=from:subject:message-id; bh=9UPzqSZBzYgcY7kuDXa6Rz3+nYOZQzbCpIikLr3pOZY=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWspbtywRbLfT1sAiXFkg1aRaklgGHESyDhbz
- HnQXO3nXZuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrKQAKCRCOsFbVPuyx
- LXr7EADEunBaberNgJXXgLc6ABZIvEJsm/59JaSEMtRJ0D4xnjbHkZC1ZSd368auOHjKaNPo3Ye
- VEFgS6N9EF4xKo0t95Y705LqvDwxTRha7yex3SaQgS2lA/euVS6jhKXC0YRh80XNrxWyWpJtJR3
- GstGu16I3FIlzXysJOWy3Tbmzrqd9Yb1szAM/D3e8WLTYpshRRXQm8yk0CnYUFz4pb7Hpx88XjB
- 7lAFPahcojF6CQWNwq2MuBzsq7+1HOEAdDqQaTCUrpSRFlTXjIPjXD4DlkeLW2AIU2x+wEktOeQ
- gYP/z3DAtOzVVd7/XAwVOsRSLyh+p43xWD0pX4ow+JClLQc5ZstQouymGCuWFocsObU9KbOyS31
- kuSRpMhoP6NMGPXp26ezD8ocExJsuZTwgmmJVNReUtVqVis1TC6ufNah9M5AlWJX3TQEvNysIIs
- aMt4AvtPX4yxuTFnk0yZyskrYetgFJX5zNMIUU5lDbxlCPCdIdgMXq+5zT5oC3jIgG5wGBnm0rI
- 1jcNyPsHysddFdaNcuVptStoJVxZ1Y2NctN35LnkZv333ypfCn76F56TSyKAn4GyK6bdAJwDscC
- /6jhirI9UpuQVzdLAQXoZ2w/PLnSj6io4px4VghZX6nosVIicOCFdFke3OUXZMTMDkNv1Jx3MYA
- E8xCN5iwecvvBlQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3081; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=2/dIIxwMSdteINw+LuFbBX0lbWUzdG0NIQKAEerfK0Y=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsua1QGJABbkmUujkcp2oVu6sd8kDls/f0ry
+ +vYeN4PE6SJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrLgAKCRCOsFbVPuyx
+ LWjZD/9qCB3yuzFWeS43g4bNx+WCpG8/XvaBuuRMQwTodrzHCympIR+7b1TVfgz90jGoLmS61nQ
+ 6diHhI0c+ZFDnZSVY4zTghXdXDZnsVO3eQaU3OseLwXHPOjn9cncKgS10xD2lB2fDw9MZlpk46R
+ sJDH9EM81sdpo4+dfx0F7vBfdNP01BxoJZUVoGfLhqmHfIaSLTqmtv8nflga3YyzMwpnb14srk9
+ 72SnPXl5bQQQOx9moCKRK1BGwccZ+Gf/MiQ1eynZ8g2H+EL22qreOpsfO0YbGd90JYAXuYbT2Zu
+ Fs+pPqb/+J/H/rb3qQKbMjzHDDZKXy8n6ufBMwWxnhS40e53o7+c69kVPHNlVaTuUml1Ev0kTLt
+ emmf9+lXF58W3P60YsrKyw+EzIxS3AQ04ekkt82fENFZNIzxYMonVZioh6lc4Rmfn5behPnsonZ
+ RvveI9Fh3hcRsTnPLe4eyshp8gzz6XcdwGmqAHv7AIyuoDD7DwONj87e5xSLMS2niSHH/kPmGqy
+ g3Mm2ZYYCPb78U6wogREPDv55iFTbSCuhiBvS6OJIqkEIqJntiakUTCbR4p+2CVYqOc91PpM308
+ KGI2Fzfs6Xfkv0bfnvq4obIMH1gUzTAIBbMkxQ0LgwBOdzLE/kjK3yuhXRF2XtVGtu31kYke+uP
+ ZnqAoaTvmgJgxHg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-exec_update_lock makes sure that nobody who takes it can see the new mm
-together with the old credentials. It is taken in exec_mmap() and
-currently held until setup_new_exec().
+If the new SID may not use the controlling terminal
+selinux_bprm_committing_creds() takes it away with no_tty(). That runs
+with exec_update_lock held and for a session leader no_tty() takes
+tty_lock() which can be held for a long time.
 
-When it was added in commit eea9673250db ("exec: Add exec_update_mutex
-to replace cred_guard_mutex") it was dropped at the end of
-install_exec_creds(), right after the new credentials were committed and
-the LSMs had been told about it. Back then the personality and the mmap
-layout were set up before the credentials were committed. They only
-ended up between commit_creds() and the unlock when commit df9e4d2c4a53
-("exec: Move most of setup_new_exec into flush_old_exec") moved the
-credential commit into flush_old_exec() and left the unlock in
-setup_new_exec().
+Use no_tty_hangup() there. It sends SIGHUP and SIGCONT to the foreground
+process group at the same place and with the same credentials as before
+and it doesn't sleep. Record in bprm->tty_detach that the terminal still
+has to be detached and do that with no_tty_detach() from
+selinux_bprm_committed_creds() which is called after exec_update_lock
+has been dropped.
 
-Once the mm, the exec state and the credentials are switched and
-perf_event_exit_task() has run every reader is checked against the new
-credentials. But we still do a bunch of work with exec_update_lock held:
-
-- security_bprm_committed_creds() which is a sleepable hook for bpf lsm
-  programs
-
-- installing the execfd which may have to grow the file descriptor table
-
-- the binfmt setting the personality
-
-- arch_pick_mmap_layout() and arch_setup_new_exec()
-
-So drop it right after perf_event_exit_task(). The LSM hooks don't move
-relative to commit_creds() and cred_guard_mutex is still held until
-setup_new_exec() so nothing changes for ptrace.
-
-Note that a reader can now get at the new mm before the binfmt has set
-the personality and setup_new_exec() has set mm->task_size. Until then
-a read of /proc/<pid>/pagemap returns nothing and on x86
-/proc/<pid>/maps doesn't show [vsyscall]. The mm is still being set up
-at that point either way as the binary is only mapped afterwards.
-
-While at it, fix the comments that still point to setup_new_exec(). It's
-begin_new_exec() that commits the new credentials, changes whether the
-task is dumpable and calls perf_event_exit_task().
+So the terminal is now detached right after the new credentials have
+been committed instead of right before. The task can't use it in
+between as it doesn't return to userspace.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/exec.c            | 39 ++++++++++++++++++++++++---------------
- kernel/events/core.c |  2 +-
- 2 files changed, 25 insertions(+), 16 deletions(-)
+ security/selinux/hooks.c | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-diff --git a/fs/exec.c b/fs/exec.c
-index 767ba093f649..4c8cc99f9097 100644
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -837,8 +837,10 @@ EXPORT_SYMBOL(read_code);
- /*
-  * Maps the mm_struct mm into the current task struct.
-  * On success, this function returns with exec_update_lock
-- * held for writing. The replaced address space is stashed in
-- * bprm->old_mm for setup_new_exec() to release outside the lock.
-+ * held for writing. begin_new_exec() drops it once the new
-+ * credentials are committed. The replaced address space is
-+ * stashed in bprm->old_mm for setup_new_exec() to release
-+ * outside the exec locks.
-  */
- static int exec_mmap(struct linux_binprm *bprm,
- 		     struct task_exec_state *new_state)
-@@ -1193,8 +1195,8 @@ int begin_new_exec(struct linux_binprm * bprm)
- 
- 	/*
- 	 * We have to apply CLOEXEC before we change whether the process is
--	 * dumpable (in setup_new_exec) to avoid a race with a process in userspace
--	 * trying to access the should-be-closed file descriptors of a process
-+	 * dumpable to avoid a race with a process in userspace trying to
-+	 * access the should-be-closed file descriptors of a process
- 	 * undergoing exec(2).
- 	 *
- 	 * This can block on filesystem ->flush() and ->release() handlers,
-@@ -1272,7 +1274,7 @@ int begin_new_exec(struct linux_binprm * bprm)
- 
- 	retval = exec_task_namespaces();
- 	if (retval)
--		goto out_unlock;
-+		goto out_unlock_exec_update;
- 
- 	me->flags &= ~(PF_RANDOMIZE | PF_FORKNOEXEC |
- 					PF_NOFREEZE | PF_NO_SETAFFINITY);
-@@ -1322,7 +1324,7 @@ int begin_new_exec(struct linux_binprm * bprm)
- 
- 	retval = set_cred_ucounts(bprm->cred);
- 	if (retval < 0)
--		goto out_unlock;
-+		goto out_unlock_exec_update;
- 
- 	/*
- 	 * install the new credentials for this executable
-@@ -1340,6 +1342,10 @@ int begin_new_exec(struct linux_binprm * bprm)
- 	 */
- 	if (task_exec_state_get_dumpable(me) != TASK_DUMPABLE_OWNER)
- 		perf_event_exit_task(me);
-+
-+	/* The mm, exec state and creds are switched. Let readers back in. */
-+	up_write(&me->signal->exec_update_lock);
-+
- 	/*
- 	 * cred_guard_mutex must be held at least to this point to prevent
- 	 * ptrace_attach() from altering our determination of the task's
-@@ -1358,17 +1364,20 @@ int begin_new_exec(struct linux_binprm * bprm)
- 		if (retval < 0) {
- 			/* The reference was not consumed. */
- 			fput(executable);
--			goto out_unlock;
-+			goto out_unlock_cred_guard;
- 		}
- 		bprm->execfd = retval;
- 	}
- 	return 0;
- 
--out_unlock:
--	up_write(&me->signal->exec_update_lock);
--	if (!bprm->cred)
--		mutex_unlock(&me->signal->cred_guard_mutex);
-+out_unlock_cred_guard:
-+	/* free_bprm() only unlocks cred_guard_mutex if bprm->cred is set. */
-+	mutex_unlock(&me->signal->cred_guard_mutex);
-+	return retval;
- 
-+out_unlock_exec_update:
-+	/* bprm->cred is still set so free_bprm() unlocks cred_guard_mutex. */
-+	up_write(&me->signal->exec_update_lock);
- out:
- 	return retval;
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 77af01716d51..e820695b6684 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -2480,8 +2480,11 @@ static int match_file(const void *p, struct file *file, unsigned fd)
+ 	return file_has_perm(p, file, file_to_av(file)) ? fd + 1 : 0;
  }
-@@ -1410,7 +1419,6 @@ void setup_new_exec(struct linux_binprm * bprm)
- 	 * some architectures like powerpc
+ 
+-/* Reset the controlling tty if the new task SID isn't authorized to use it. */
+-static void flush_unauthorized_tty(const struct cred *cred)
++/*
++ * Reset the controlling tty if the new task SID isn't authorized to use it.
++ * This only hangs up. Returns true if the tty still has to be detached.
++ */
++static bool flush_unauthorized_tty(const struct cred *cred)
+ {
+ 	struct tty_struct *tty;
+ 	struct file *file;
+@@ -2509,7 +2512,8 @@ static void flush_unauthorized_tty(const struct cred *cred)
+ 	}
+ 	/* Reset controlling tty. */
+ 	if (drop_tty)
+-		no_tty();
++		return no_tty_hangup();
++	return false;
+ }
+ 
+ /* Derived from fs/exec.c:flush_old_files. */
+@@ -2568,9 +2572,11 @@ static void selinux_bprm_committing_creds(struct linux_binprm *bprm)
+ 	 * A session leader that loses its controlling tty hangs up its
+ 	 * foreground process group and so itself. That has to happen after
+ 	 * the signal handlers have been reset so the tty isn't revalidated
+-	 * together with the inherited files.
++	 * together with the inherited files. Detaching the tty takes tty_lock()
++	 * so that is left to selinux_bprm_committed_creds().
  	 */
- 	me->mm->task_size = TASK_SIZE;
--	up_write(&me->signal->exec_update_lock);
- 	mutex_unlock(&me->signal->cred_guard_mutex);
+-	flush_unauthorized_tty(bprm->cred);
++	if (flush_unauthorized_tty(bprm->cred))
++		bprm->tty_detach = 1;
  
- 	/* The exec locks are dropped: release the old address space now. */
-@@ -1433,9 +1441,10 @@ EXPORT_SYMBOL(finalize_exec);
+ 	/* Always clear parent death signal on SID transitions. */
+ 	current->pdeath_signal = 0;
+@@ -2644,6 +2650,10 @@ static void selinux_bprm_committed_creds(const struct linux_binprm *bprm)
+ 	read_lock(&tasklist_lock);
+ 	__wake_up_parent(current, unrcu_pointer(current->real_parent));
+ 	read_unlock(&tasklist_lock);
++
++	/* exec_update_lock isn't held anymore so this may take tty_lock(). */
++	if (bprm->tty_detach)
++		no_tty_detach();
+ }
  
- /*
-  * Prepare credentials and lock ->cred_guard_mutex.
-- * setup_new_exec() commits the new creds and drops the lock.
-- * Or, if exec fails before, free_bprm() should release ->cred
-- * and unlock.
-+ * begin_new_exec() commits the new creds and setup_new_exec()
-+ * drops the lock. If exec fails before the creds are committed
-+ * free_bprm() releases ->cred and unlocks. If it fails after
-+ * that begin_new_exec() unlocks.
-  */
- static int prepare_bprm_creds(struct linux_binprm *bprm)
- {
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index e98c32a96f8d..aebcb5be199b 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -14918,7 +14918,7 @@ static void perf_event_exit_task_context(struct task_struct *task, bool exit)
-  * When a task exits, feed back event values to parent events.
-  *
-  * Can be called with exec_update_lock held when called from
-- * setup_new_exec().
-+ * begin_new_exec().
-  */
- void perf_event_exit_task(struct task_struct *task)
- {
+ /* superblock security operations */
 
 -- 
 2.53.0
