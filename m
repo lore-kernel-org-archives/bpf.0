@@ -1,103 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796804602;
-	b=DYtIqV5i54J0+bX0AF/LVea5DGcAMGz7VIYThjusrMUHH0uQeV/18zu/lSOlrJ0it++O
-	 yufR39Ckpt1JpI4A+3V9iCB7O8i0DkpQh6tTWKeVbYLX+mcj/xMGCSw+4e0MILJNRjhAf
-	 BItvRuyhj3/cyepxof11Qyg/PJfEX6FymQYZc9UwoVpnJDsJ540aTlX50HqaQHxPS33A8
-	 EKhbubxFUodAcwTaxNqk+ljC4PKboC74niSt+d21z+v504gRLZJae8m0McEi/zqJWXZDZ
-	 Ej9v2u0Pc1RgyrSUArV48aF4A4asQL1jlPtXAEX+QzqIxxLqiAuHKAqtPltE5e2PrYQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804602;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796805665;
+	b=c1tA8bB0cUePPVQJXDPgm68G/gNqKBvidOl+Fy+nl5bKflCnFbQragFwyerp5gFZ64ij
+	 wmeB+m0mJATx0EXYumgarRGTe2uLEqurDVbliRlnNRXlZRdakRbyMvEgmBnhswGCU7uH6
+	 8af9Y73MBZMfxX4zEeWZ5Bs42pnp3qL9vd1QM/XmS+tuvCTpIZIkwJP0tKNcDHZEl0lP5
+	 lWmPMTQbKRkwuu8EpfKh7Yq0dm13BITLhiL2G5Yng6U7IKdCPDR8GXg/0IbxF/n7emqcx
+	 i1sgNeHO8ND4zWPcehsVwE7k/O3JZ5nuVgAPuZMMxfTd9u4zMUjCwY2mfC/p5Glugnw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805665;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:Received:In-Reply-To:References:From:
-	 Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=g/9RMDqDWX9+OMT6q61BrVx8oyCRs0tI3KhF5pYIVbo=;
-	b=mhWaaKAOMCW1Cx/FPU/jx2WJQUAAPuNGqE4cdFz+IyFNlX1vKyL+FD0vCHSNtJStObGO
-	 7iXKG4r+gTsPIgk3Y3wJs7jXdHNh/i30I9RvRUJxBs8ayWvHxl3cEOYQLNe0w9/9nVnzx
-	 VK7lYcAy2VD5IyUoD2GOGH3KxkuqLgwn0beeViARNbHN/Ia4DLeqgtczT4uLDnBItf8dx
-	 5jqAG34STehfLVtqBKlDyFFeEEGOH8/eGWgW0+WHPTs7rL7nYagdBSDCn6gSzOYpqfOZG
-	 JIRGMMXxuNVnRsGqQ+gdms5MIvTQB46GfH6KNzuBC8VMhe+4I96dPo1q8Dz+bszz4zw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jAIMSulm4y278v9urGG9gl3rFXdYiIuqTunDJGAKea4=;
+	b=f7PGHZwZ2Y5rGu7VgiByAoriQibu3rCM5wtNdbhJi40xX2z1xNvk+YBozq0lR+67ywZc
+	 gi1Bt5o3H1lXwb0imfxUR3khsNEDz92OdTFEVAUqBTGFwJU+57XyPN4U41J5CaWRAMP5b
+	 Zxlobs/FMA8XxrYQb0AFRaIf1UHEk7S9gJiV6inksQg3iPlNcm7RKoCYEDOeihA5kyndh
+	 48yY+2bNKe/02AkyUh+s3Vl7y4fyRM7x9aTwGcx1Uc4D0Ud9L7FShDllugm0atH+bPuea
+	 CKXPtRJl/VeCZDgx6VT6lqFSYMq7oQw+5ss1HCA9fHzMP8PW/5vJRmOmpGuy1+ctOUQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zkGtxL/R";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.42
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cq4ncyej;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D08606A339
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 08:23:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54D08606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F36F606A31D
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 08:41:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F36F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zkGtxL/R
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-921d1820958so20872456d6.1
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 00:23:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796804601; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Kv9dX01EnvidJ4uoXOv/CRuE5GI/e+G5dGVyUu4E6el61KPYVNvuHIsRxvHl5l6MmJ
-         SAQhT+ismpLPjWA1SmVyqCp7xSn3BWcYGY0hE5FQ8YBdK/rYY4r31oEhoGIb9FqVN4uH
-         MqK1MYphebsBQpP2ObzRM+PfLpK7dQQZBqBPxI5+REOFpRFBz3dHu6iVxYmNXrwN+0ln
-         fHhROOGyhuXry9h76RbrL+edRs0fkvbLgMdPsEHXuJd0hVKRIAPZlVMG5BngopBJNqKG
-         0FtQ/v1Na8O6J6Ag5xLxOzJcrewgTxJQWbKNyaO3e4c+ODph+cxE11kbrq3y9fw8wguN
-         0cqg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=g/9RMDqDWX9+OMT6q61BrVx8oyCRs0tI3KhF5pYIVbo=;
-        fh=8biOvDALflCGVgze3/aaptk7iMLilN8uXst/WNJze/A=;
-        b=VveNg614axpM8OYyu9pCCPCfVfxmBl4qS18k9ptYfNLMf3WJyLRHyIhZQYEljGst+i
-         6Vo9toU0t0mp4+H/gmoOzteSUJsZKWH9CrOIojv16y+TfwfwODkFBU/9+EOZUmag/oW0
-         1COwimZ2LjugS9jvKHsXfnpTFDWeZgrFqm9NhbxTlFxzuR3jSnvaTtDPGznvpFx3ufW5
-         em6dDEjIjJzVzLP9osDqOEGjPpUP8SuOQf8bkQu0ibvbCtKF62BWJDEPOdvWpvuRp2OP
-         FD2YV8cHOFSCUqVp4DAG9Gvc2zsA710TmD7R7iTtt9nynlMqOSt9/uKjhHRqqCc0gTVF
-         5/xQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cq4ncyej
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso438281a91.2
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 00:41:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796804601; x=1797409401; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=g/9RMDqDWX9+OMT6q61BrVx8oyCRs0tI3KhF5pYIVbo=;
-        b=zkGtxL/REtrhEvTwm3NfdBJGbYLfnkvx6uLDMAyaftElguMP05AOo+ZxgZKSp5/Qtt
-         igZvpgSO1dYWNH86VH/8G9q0qhPpvqr68DzR7lcbRZ6hUdk20NjQEOsosuQqq8wLPJ1f
-         ILq7Q2rWj1wqu1gB8D8Lth7pm7dWWSyroDs7CdIJU3wyp1TL7c0dTyFfd4vkXUja6m+g
-         I+wlnd9rVCJN9+0Ecd5ydnSdw7PXbTNktnELWy0S0rGicTfS9CWDbKAYFEVV+WYzxSHf
-         kUJXVOvqeRl3VDeAvjatowg+sCUjsRILsJapq27FkFmp+gKq3b3n5pEFeZwrg7gtyqSu
-         hixg==
+        d=gmail.com; s=20260707; t=1796805665; x=1797410465; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jAIMSulm4y278v9urGG9gl3rFXdYiIuqTunDJGAKea4=;
+        b=cq4ncyejNGWMDeDCt1ROSf/s4ZhiOn3Ei5tZLQqerapWa4BkeUkKnOwCHItxJ8q6fr
+         iO7OmQse4F0uMdjkGWGDv9/FugwIm3hbf5fKmT5IOOL0rZMODTbSs5Nm9OIwfJyqMBGe
+         yox6zxbpWqNY7QRQlK6tg9XEbngqG7szDSoNg2WaYLQlWXrLbc9pgURwKIkVO2rXomTd
+         9Pwjipy3k/XMDlIEcNWUj1rFBjQXPShe/33BLCVY/zkqG7rUK0xF10U/5ZDH7j+zA8uV
+         0Jbn2oKXTqFSXy3gvivxAC+7U3RgeKM9bLMtluMeWGCImby+4iW6cJyn9v4P79Tc5xrL
+         opYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796804601; x=1797409401;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=g/9RMDqDWX9+OMT6q61BrVx8oyCRs0tI3KhF5pYIVbo=;
-        b=uSGsLuoMnf8fmN3pkV9D8lldCax6aRvd+TPEyI4/G1SYfAtKwlFyNwAdrjbR2XOMox
-         Y/c7yMB3M57LMzUanAKw4fdPuQFB1Vijs7V4sPUjLTUqtvVn4fD2wgoUx5wojDDuiUj0
-         /w2aVi8M4rGvyr4DV8PjHcDVonwJSGciDwTjQ76+3x2p33RTW19jqW+m/+BKGG9jMrYY
-         iivJyKKfuFSb6zVtTMsXBSLZseXMD0431T6DB+29QA53SyE+kXSqcqVQKoZxwFuT+NhR
-         PTyrUhu0BsZwOZ8PKTd1lZB2qMnneaO2LumABMN6DwiVal/9NS9GzRIxlJzRWPxsrKx/
-         d5dg==
-X-Forwarded-Encrypted: i=1; AL+hErGX/2KFedhCaMIFcNOjfj4Vj3oI1XAKgTFB+GLD0MASjL8FXIj9oD8Uq564hkYiHPM4y0c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFe3e9e+nfK9n9OQupxAJmUA8CsiwFEdDxCEoIokQ+arA+vrfMo
-	teWi3FVNRKu9f4YMwWiQa5iNmVT4yc6+45iTJSlfz5hU3DSJQ/VGrQCyEXSXtX9TQ0tlnL026J0
-	MiRCsgQje9t76i2PxbtVMviZSugRJB2s=
-X-Gm-Gg: AZFdTZfNIz5ewm6QOByjrlomflz5n18ApCO5eT8gf0Pz7wl5n+5+P57lX8AKYSnRBr2
-	4UhLOxBUOGG8PKhNlFPx/423G8uybKwrhsq9cYUyamIi13Wmsn8CO0gh1x/OSAXQknP8kZeFqZH
-	neaXt1QawhFs4bn4e/h2FKGKzx5dh6eyXZqhT9mkO6UgkFUERdFuVaNmlfV+ZN0QaEWEHPZVdub
-	jGOXk2FNwE/pD5w+DxVY3Tp9YQWx4CDwPOpnE743t+hTUinLj6Qff6yIfURTnw7e+qTtpEaeJ0z
-	OXzs7cp/aeJaFRbp2BKO+HgGXWdGacTo3GngiILP3XDR3vsL3ZRNkgxY5DsfrxsG7qjrwRR4g0W
-	AZtuo1HDC8UgCCXqvZIXxV3zS1lMOoC0D8PMU
-X-Received: by 2002:a05:6214:5c47:b0:921:8254:7a84 with SMTP id
- 6a1803df08f44-923b49f4eebmr66080916d6.23.1796804601240; Wed, 09 Dec 2026
- 00:23:21 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 9 Dec 2026 08:23:20 +0000
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 9 Dec 2026 03:21:55 -0500
+        d=1e100.net; s=20260707; t=1796805665; x=1797410465;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jAIMSulm4y278v9urGG9gl3rFXdYiIuqTunDJGAKea4=;
+        b=hVEa2GsQ2ku9dY6mTOVPpwjjyO6HMFRNWFwUNptGG5y6QAu8xRVusF7MaQlxBNyM8c
+         VPmW5hJQ6/G9lHFVafxQC40Pjt4+Rt7MsgXIXHLd/zwNXfzXetuyqBTQkJVhfu3CWMKE
+         rHKH2s3eIapgBZZpsIqKOTP0nCcje+JjWwXzLJn6WArEmSXM11r0MDWSs0+XKihwWAKb
+         ZIavQ+CM/uv6X4KZQILn2n31ZHKllOdunrGjqiHhXNwXgkpHHJ0HaistLFE+bgUFpbPY
+         Eh4IpmqYk1fNEmLl25hSMyMW4eOpV3qSw4/Ea1IaEuO31rnOHDhdy24xkMlu7YsH7GLw
+         AqiA==
+X-Forwarded-Encrypted: i=1; AL+hErH+7GW0LhMqV4BYszJ/JeMsY/lf8gr0JgzqA2ffkrESL3HTTgugkhWmA4g2zeo+n0LqvFw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHsBOGjRerwFQSvFRaqpkol2pDuIYfPR67e4hIKy5P9DO4wgb0+
+	DXGeyvqW7I7RqbT0RxWoneoFJSlhWxFgu8tsQKE/CtHwfqFwiXrrkU9lsCidzV+o90k=
+X-Gm-Gg: AZFdTZeAtTRt8EK/FqhCwGmiRMp6dg6x919fZSdhw6RiH1gqwUWVRNOnzSg5LjqiAyd
+	ZTKRxx6h26t7M3b60eAUnK+4Jt0Qr2CZ0sargzBVdvTX8a5uncuz20JBcdNBK2One/KMcbWels+
+	4m03zpyBM5yECeCzb0zDp4ZREGaTbTVLjpjT2IKTwgIwtBb39jB5oDwK+/AOMQ8qX5UZLTqBtSN
+	TqYlnSKW6qARm/k7408ohtEprt6tin0RnTXdxN90peoEQRcrP+GWvLX32+4bTulN00rQ4Yrc7Y+
+	HnPww899fUn/4PoosCcLVjO7unYRiMVByGNuiysoLQG2qEMmtkMgIrJe4pYGcY7oInq3P19z4uf
+	Hs/U/I7bbaaRTWGuqpvzTsgM8whAfvfOWBNEPUQsV85e5Bf61cSaKcMhKfjZ21ZEDUvPGqL/x4g
+	rml1zUtDB7fsHkFczA6Xht8d3w2/d0CCgicZt6OAf94IvX39x6UDZppNZKc3TuqdgWJDfeNi2Wb
+	JXE1kLvUro+GbPM8JQoZR8ZKWSwc2S5vgIvhtfKfZKWZ0Q8RL4wrXT862rJLxT+MhKVq+0B+5EB
+	esXxZmX1av+ycnLMWRNlX8eaLfG1RSrGlUWHrTan9JjnTt5LophJ7lH2tjkn9cAlCpdYVMgjaj+
+	Vo7r0YbW5/GcxSn/W
+X-Received: by 2002:a17:90b:57cf:b0:3b4:10c3:c1b6 with SMTP id 98e67ed59e1d1-3b86f38ca4amr2434834a91.25.1796805664747;
+        Wed, 09 Dec 2026 00:41:04 -0800 (PST)
+Received: from secrnd-cstp.tailb7f510.ts.net ([125.131.91.97])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8907442e7sm159088a91.5.2026.12.09.00.41.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 00:41:04 -0800 (PST)
+From: Sanghyun Park <sanghyun.park.cnu@gmail.com>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	bpf@vger.kernel.org
+Cc: Sanghyun Park <sanghyun.park.cnu@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	"David S. Miller" <davem@davemloft.net>,
+	Cong Wang <cong.wang@bytedance.com>,
+	Qitao Xu <qitao.xu@bytedance.com>
+Subject: [PATCH bpf-next] bpf: Do not trust the skb of tp_btf/qdisc_enqueue
+Date: Wed,  9 Dec 2026 17:40:01 +0900
+Message-ID: <20261209084001.4075815-2-sanghyun.park.cnu@gmail.com>
+X-Mailer: git-send-email 2.48.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -107,51 +108,43 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Wed, 9 Dec 2026 00:19:23 -0800
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Wed, 9 Dec 2026 03:19:14 -0500
-In-Reply-To: <CANgfPd-DjaKf+RQ76GNi6WfiuY=2n_DryM=ohXXPyPQuW9by4A@mail.gmail.com>
-References: <20261202210415.517651-1-bgardon@google.com> <DNAPERZSY84G.2RL1GJAU48RG9@gmail.com>
- <CANgfPd9sWf=mGENbBR=UQ8QhDYrR4Th2msezS3g0sL04O0mRng@mail.gmail.com>
- <DNBMLKXS06SC.77S9LNUVAOAP@gmail.com> <179655145461.76477.1081548912221408111@gmail.com>
- <CANgfPd_m5XYR+sM4TMEioqHjGqKafH-84UMuf0yf-LovYf+KQw@mail.gmail.com>
- <CAD1ZK4bAKtbzHf48-DAYHSMB6so8nXb1YuwxpEw58ONLy66S7A@mail.gmail.com> <CANgfPd-DjaKf+RQ76GNi6WfiuY=2n_DryM=ohXXPyPQuW9by4A@mail.gmail.com>
-From: Lian Wang <lianux.mm@gmail.com>
-Date: Wed, 9 Dec 2026 08:23:20 +0000
-X-Gm-Features: Aa3M54qVmbytX6ZZwlvbBgOju6TBQTZFtlJsoc3jeAovXdkxx_j1h3F-tdrMW-8
-Message-ID: <CAD1ZK4a7gun4xBRWJxZzy+AenygODivfJ4kb8_=V6rpnr9bPBQ@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v4 00/17] mm: BPF OOM
-To: Ben Gardon <bgardon@google.com>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Ben,
+A qdisc enqueue callback takes ownership of the skb. It may consume the
+original skb and still return NET_XMIT_SUCCESS. dev_qdisc_enqueue() then
+passes the same pointer to the qdisc_enqueue tracepoint.
 
-> That would give us a minimal base from which to collaborate, and then
-> we can add:
+CAKE does this when it splits a GSO packet, and a BPF qdisc can free the
+skb before returning success. tp_btf/qdisc_enqueue exposes the pointer as
+trusted, so a tracing program can pass the freed skb to
+bpf_dynptr_from_skb(), which reads skb->len.
 
-Thanks for laying this out. The watermark check, cgroup allowlist and
-PID-based OOM handler make sense to me as a starting point. We'd be
-happy to help review and test all three as the next revision comes
-together.
+Mark the skb argument as untrusted. The verifier then blocks calls that
+need a trusted skb, turns direct field reads into probed loads, and marks
+pointers read from the skb untrusted. This relies on the raw_tp_null_args
+0x4 (untrusted) bit added by commit 2c517088d2ef ("bpf: Do not trust the
+neighbour of tp_btf/neigh_create"). On trees without that commit, the
+verifier does not act on the 0x4 bit, so the skb stays trusted and the
+backport must include the same handling.
 
-We'd also like to work with you on the follow-up patches. For victim
-selection, we can use our mix of batch and latency-sensitive jobs to
-try out policies based on memory use, oom_score_adj, age and NUMA
-locality. We can also help implement and test batched kills to get back
-above the watermark, a better estimate of free memory than NR_FREE_PAGES,
-and a polling interval that adapts to memory pressure.
+Fixes: 70713dddf3d2 ("net_sched: introduce tracepoint trace_qdisc_enqueue()")
+Signed-off-by: Sanghyun Park <sanghyun.park.cnu@gmail.com>
+---
+ kernel/bpf/btf.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-> 5. The constraint you mentioned about keeping the OOM within a selected cgroup
-> 6. The test you offered
+diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+index 3597ba1b55943..bdd2596b1f5dd 100644
+--- a/kernel/bpf/btf.c
++++ b/kernel/bpf/btf.c
+@@ -7372,6 +7372,7 @@ static const struct bpf_raw_tp_null_args raw_tp_null_args[] = {
+ 	{ "device_pm_callback_start", 0x10 },
+ 	/* qdisc */
+ 	{ "qdisc_dequeue", 0x1000 },
++	{ "qdisc_enqueue", 0x400 },
+ 	/* rxrpc */
+ 	{ "rxrpc_recvdata", 0x1 },
+ 	{ "rxrpc_resend", 0x10 },
+-- 
+2.48.1
 
-I'll start on these two this weekend, using your v4 series as the base.
-I'll prototype the cgroup constraint and write a selftest that checks
-the sibling's tasks survive if the selected batch task exits or moves
-into that sibling before the OOM is handled. I'll share the code and
-test results here so we can work through the details together.
-
-Thanks,
-Lian Wang
