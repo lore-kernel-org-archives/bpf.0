@@ -1,102 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796851654;
-	b=YQ0RnZPKPj5mhOnSSRLQYZRHU3gTnpNSFIxwR2E4/v3valzXLMxKP8m35IkbqVVgF6+L
-	 GnLpIkH3mv/a77r1yzxBeH1umMUvye1tgTybFxLRIGbXLQPRzi3XDtyz4fI2Jc3ApbKM6
-	 KjrBLe1Zvtg2+IRNQGNyVVM/pdeUfgYPxtE/zPbaY9+qHNX5C+8y1Sq5VtPb44MdVRDBO
-	 yOzv3ptsLQtxmu8HniiJU6xl3b5P8/kO4dC1asUJxeu9Y2sYXQaJ5a3RP17veKQOmtT2w
-	 SgXXf1awfCe6FcZkMWPjbOvqo+a5KAaFkqhef06g5A3RiKctHMsgEsav8BbbQD0tvEg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851654;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796852574;
+	b=5H0Xx5MWJU14A1zz6Fa5aIr6/gTY4p1sixjJTgdgIsxmZtfWkiZER8lreciJR39VNwNs
+	 BfOInZX0FeWlZtY/fz53yxvzZhvpZ5BVOa4xe3mU36UWr8u00MfnNcFSIcSK0MBx4cRip
+	 Huo3iKO4E4cTikNiW0ftgBHzfO2x/nrbRsrCfgoPGu8CgXjqbl+wzlPKNojrea3TyaOxD
+	 t4IHYXwHwMEMj4aELwU0JBxov6Dxcv+43gnmH4ZQWTp6iZDp6SH/8VumQcGTanQErK0Zd
+	 zssDpleH8WaLggJi4L6gdkquVWI7iaHbqRfw43eETu3NDZzEcTHiX2itr4r0qUBzHPA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852574;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8GKgI5geKtXQGpVUkIK5q/SwRc/UpkXdQc5UreKRbU0=;
-	b=A+s0VBj9XT2MnDDMnOtX8J95Na1dxNZtai05TgURJf8PPj6xLKKFnyNmRGHv82tgwKqv
-	 krsrezNxMWESISm4p3GWwG61FnVkNyTR/2hplMP24R51lvFLa+poyfCTtf8n3U2+2FSAe
-	 lcwjJbENVNMFaIXMfetC1hqk+bTmoW1P40dGVi4vWrm1O5T/xkkaa5qCltiOcAGRD0LXW
-	 3sRdQCyVbBio165D7mXin6pOcn3qA+ntfsGflqUJ1VF32zlHrXu3rSF6mt+mSkEn+v6Jl
-	 AF2H/9hG3T+lh5N2uCyI6dR+XewQZJ7CgeyJgzMrgasN3lnCTMG2OfXWqkk+/0mlkRA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=awo68d23;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=6aggAgGqmVJ0uuuH6dodQv494QUDqWfT/UNfqZjNX5g=;
+	b=x0IlO7Jpxutt+C6exHocOkfGtS9a/mbWFQsrf/VjIIC3cL+zTwpfmqIawp9oMvlQhd7z
+	 SgXlCHXZSC3qSqs2agKDmBTxABWTta6T606k1UAcs1pwqk74WXEVndfbfgnEupnn215VO
+	 mVFk2JBAs6bPaGbZc3Gv8Di7RjZKoDWCGPggoEl6Dn54Y09TOlZSWQw4CkEqYee3u4i5Z
+	 VtBepLvyrdqw/aupolVjA/imIM105+NBvWTdkFgE5cF+L8FIJYnxxaxTz+YT78pknoRvs
+	 1SfKEzn24+VS6ZqWgPhFF2GaUyyO+DxT0MhCHvQJ7P86Fe/HxQJ2rL+ZVWtfZbqVKiw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=dama.to;
+	spf=none smtp.mailfrom=dama.to;
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=dcy0O6W2;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3EFB606A32E
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 21:27:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3EFB606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F77606A31D
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 21:42:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0F77606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=awo68d23
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c5545be0390so207178266b.2
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 13:27:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796851652; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bhUY10g63QyAdeVRinUtcj0RV1h5SRYqCGXfpwcaAH3BNs5G9LymJQpFaYXp8TIqWW
-         SdcBWv/6xXfuQLKNqC/+VUGvEaqjxAOwa7lJvoDFH7zDLYxfGFZn4OOUMbIahOSL1ISm
-         zpNl4L0xk1X12MixIzE7LHXOsS2s0otk1eizpTEFN8okrPFB133izhvgRKyr/9B9zf4q
-         S+2Pt4EYDrGVnue+oboDVjnyyNWs9vhj7uk5BHrHmReIhWQJIfNFTHDXSWVqBS2XdeSw
-         soTuvcKViGS20L/OLho7WDOKwNiImWVDwsj1X4L4iI5u6jA54HbnPza6MYBfz548+EcQ
-         DeBg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=8GKgI5geKtXQGpVUkIK5q/SwRc/UpkXdQc5UreKRbU0=;
-        fh=xasvUpqZ8wjskMdilM1L77mPzLOE/QQ7EaLASfX4VN8=;
-        b=BWd2wOepv3qsN+Koy4/AM/wzlDHMNSrxBJlrhWOQkYMv/DcStn/8J/M6k4jlD9SPTR
-         bewENb+ZDPCKpyD8OyOQSrStB6VzcWxCZA+wK+cLh+iuGXqv13W5FO0SXvxewTae07Ms
-         YIAABU0FofwnnOfs2OXjDb2BkDEpkEIFLxdL9cfGExBXoN7v5pu78Sb0FvZ91qrmHD41
-         ikIRkpsRtLyo5uH+IgisEnOO8Md8IUzW8qeAK6Ve5QpwQEZb+tRSAjNE+qLLf4ouT+T7
-         B4bFEdzd6Gw9PFLF9moaSdSBpsB0sqAExVmHN4OViF/c2YYxdUIV0uNzWtCcNJFDJgwx
-         xnrA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=dcy0O6W2
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e2e3488d66so762438b3a.2
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 13:42:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796851652; x=1797456452; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796852573; x=1797457373; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=8GKgI5geKtXQGpVUkIK5q/SwRc/UpkXdQc5UreKRbU0=;
-        b=awo68d23DioApyIzeQQKANPAroLQbXfinc0z9Ws5mpQw6aZCYHcaurRu/x37LNRdIz
-         0/+ydaRR0amLzgs3c0fe8AT3sp10+1nXTqotbh3Z1GBmVJpcqHCnQkkRHN1uxNflbkUy
-         HJGejxYH6C5PB/KuNcRygFXLGCxWF7U2LopQM8VirGOua4yW3H0YPdRsDc9kX920pe7T
-         +/VyjCT0JBFJlc0Lh26MS89kYaeljlCJZP0nRERtfb3ddd/gdgETrDRfVLFPyyYOpxdv
-         lmaYWYyhLN7Lsr6pEQyKWG8zhvQxY7qFw40hdZJItXYZ+YEX3rtNjo1cqHjjkbUJW85t
-         VD2w==
+        bh=6aggAgGqmVJ0uuuH6dodQv494QUDqWfT/UNfqZjNX5g=;
+        b=dcy0O6W2jx5vxyZbnqQZCSKREFWajtI0esiNgXTSAPmXeINgDYQb5bMjoBnUHp2Vig
+         H4a4NInPbz+2CuH3mfEVMqpZ7i9OARLkiVnj7m9RSbhmLLPqSB3OIAcNn5SGs+Ipysfz
+         s54xzVnhWQjfRQ9Eua3HkyTIwxQCpXpFcQGjltwpNUKI+iLUc/V2mgJ4yD1ZMOqIankv
+         HL95bOsfRmg48tY8uDvCLFmyeLOgeHVfZYGZYUmgAJl5234hE+YPQ4tk2ogK4bKhS/R6
+         myBOQfCuxAHlPjwtJwrqyzzkBwHB+CKnhkk0ADHYGmef4RsHbVarO5HPFfHalqCvMkgm
+         9c2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796851652; x=1797456452;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796852573; x=1797457373;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8GKgI5geKtXQGpVUkIK5q/SwRc/UpkXdQc5UreKRbU0=;
-        b=2CPS1lPVEky+jF2CUYispE88FAZ+RFTpKGCuFlTdcGWNEMZpr0v3BcFIptwwIxh3/e
-         bNfFj+rJtzHGO9hYLv57XfAUINC5/jd8k1jpmtNsvkl8MvT1vegqyCvEMsorfqfH1qVn
-         R/wyXoslLcO7aSy2/4zie4BEhaApIDBbN1O3XjSx/0uk/o5DV7d6G04VTuUjJ8K84iml
-         Y9D+L+dREbn1qCHX7chPwRlqpLxqu29TIQWH0uzyRLJ9uw8wgRHaYiRHCI4SK4Ffal7l
-         i6BtXeKEl5r0XxK5GBWMkJ4A1G/LRGGJnv2w+EzIwxkx52Xxd76jL2Lt2fS2zrfJJ9No
-         LfHQ==
-X-Forwarded-Encrypted: i=1; AL+hErEFDXozAsE1Juft1Hqed7asj0iYDW+tfm9kSZe/hvHXarKJodGovIPe/bepmPFKNRN99l0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91F9NGORfY9w271+S/PnwMm3x6nh/SnM/8Nv/OIxeJHbDVDa08
-	akxvQx0UbjbibW3jjZPwG90iR/KDsN/p6KcfYlzjiPTXN8nEWsih1Zrt8fB4aKn4pT9WFe7RAwI
-	N/B9aysUIOdsOZuEszG/F3rAiotQqYkhxDTdnxc/U
-X-Gm-Gg: AZFdTZdpQpd59ICIrNayG67H3Kq1c95ZCzOyVCOF1dlcLJTOigNB3I8OKlPJOMCfl48
-	kvMvJf3JQC6eZ2wCNAatOgF6/qaL+boQWQ1Sb13/MSoGrM5zGFtenYz1e+iNO5EmlSitUtdkzJq
-	SgRO9XTMj8X+i/zLe1Zgnynehhedg6igt4/bKH3K6Of9pYzb/L/G1yfkFrU5nwVHxcJ4dlWyPOS
-	hLAmuOEjbkJa8BMwEEyH8KG08Ol36wDpBbV3oMgY9MZw3p9T9VDhjZQuooDkP66MNemCzhbUd0c
-	6G5XKGvUvboKOeS+D+FujZvTEzpDLRzeUBvbNQpYKb3nhTo9sAvHQsFqujmWS9rxajJx5pVQNRz
-	2vjfOO6XCcRkK+9SKoc8lwIESGgpht/f/J9qigSFRp2UqVek3t2WbK25iJZAqoigA0tA56qDGKN
-	nqHKR8wkxeELp75wOdW/EeUNXFAR7zNi7m/LzX/A6eQdfB3tqnh7+7AuYjbQsm6HP3UtmHWBijV
-	ztZqrCkxN+SVjwt7Hd7SG/b6mOqyIGW5wDSVeebqxQNWmmFriwN
-X-Received: by 2002:a17:906:ee8a:b0:c50:95a4:d2d9 with SMTP id
- a640c23a62f3a-c5596706b9bmr321341666b.49.1796851651546; Wed, 09 Dec 2026
- 13:27:31 -0800 (PST)
+        bh=6aggAgGqmVJ0uuuH6dodQv494QUDqWfT/UNfqZjNX5g=;
+        b=kconQVTKu8zWT1Jk+JCIa4RK/ojEBsgqSikHrKFm3VMY1830Jd93oD8UJZFNJBUloo
+         uzBta5TYYGvcL7IDLhT6uuJspr4WghPK3kKnDdjiF/eNnddqWw21IwjpCXOwSGFFLYBb
+         kxEMdJqOWEM+MmZG3Z8wClEHsWcVVZswuvy+E5oH1oESypXoBJTqH7RxzNz37NVSPir2
+         ywkdmyH4WJ1acjfYaFXHLNIQuRM+4LkP4bZk642ZulobOPOhb0kTYracDcJPbMGeAQKL
+         ANt5eHlKtgSlLr16GW+0U5FH1DjNQ8oK7o1LB+jNZjgMgxQARqMFsBM4pvUrokCMUrJ+
+         n9yA==
+X-Forwarded-Encrypted: i=1; AL+hErFoBtx5QtL3oN5L3kQcJuRQj+4ETuzFgs1Ngea3NY8lltSmDFMx4nkDP8yu+6H3iBN/5yA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEU/GaxaHlxrrRhDP86rGQim9HEjOoggmB2/sl1/D2O8wCT1FDG
+	IDsbdIQZAc//BvdeTC5gzBchcQ+GGFhtlFWc2InmAWoxNRdIqQCVn/ERrRGvmrdxDUQ=
+X-Gm-Gg: AZFdTZcqLN6IWK5YOQ7H2pts4IMP7dTQ4VNZabYn8BmYjykRZMet1T49QUDlY+SPpNK
+	sTwivzE6vqSOTAIimHHWeRq2K2OO+1DcavRVCry/up1nPbENl4V+hJbs1Nes/w5LSdNxI6bgn8t
+	68XblPoLJgtOYP/rMBbWt3xTIKcLBnl6Tl4+HXsNtxGjeXxqd0i4lWeSDICNeZsNsKc4X4yvmSD
+	1HFXUI8cLS1HSutDnQEHB5GuqCCjOI2bjwJg7Gwwe/AUmzdhwYafY9ZNmmHOngInLoFSX8c207G
+	TbTArtpUTyD/rgWSKVMJbz1rsuTvXu42a3acamWcWMiNkNVg+g3MDw2ZfKQPOQBE4O6JiUHUFBW
+	3YrPNtSjEMuNYopqpoFy5c2Q88KSVW0kYycqxSuo8Uq/jtUpbGeLU6C+wGlsHYBProqQPRxgQLh
+	lX6muju7bWjDSC/emRB3A8LhFrXFYwhKr2B6JvXqvuycc3cYCgVO0T/XqvyreZ3CQDBJbAnP2L0
+	cyMckVwjNkifvWOw6YQamA6FsK5yiyRQefxNvwavfzDpMu1uwwVzg0pKYQ/+zeTU2TMgaEsQBJs
+	2hrZuIYrr8u5FyH1ty6q+UWMjQeG0+EIRd4Ac4Wa6Q==
+X-Received: by 2002:a05:6a00:2d94:b0:8e2:a121:fe31 with SMTP id d2e1a72fcca58-8e4fb5be816mr4396058b3a.7.1796852572901;
+        Wed, 09 Dec 2026 13:42:52 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:5e::])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fb1d3ad2sm2466305b3a.15.2026.12.09.13.42.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 13:42:52 -0800 (PST)
+Date: Wed, 9 Dec 2026 13:42:51 -0800
+From: Joe Damato <joe@dama.to>
+To: Antonio Quartulli <antonio@mandelbit.com>
+Cc: netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
+	mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com,
+	cratiu@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+	john.fastabend@gmail.com, sdf@fomichev.me,
+	linux-rdma@vger.kernel.org, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org, bjorn@kernel.org
+Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides
+ ahead in the linear MPWQE path
+Message-ID: <axnLW8wP1VYcqxLT@devvm20253.cco0.facebook.com>
+References: <20261104195241.1883539-1-antonio@mandelbit.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -106,47 +103,91 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209163830.476066-4-jthoughton@google.com>
- <bebae30ad1c86873b94ff81f011ae4da1a01773077e26f3f6c1389be73d16dac@mail.kernel.org>
- <CADrL8HXptMk8uP4CBD2fjOuMXxNxQBx0+9vQ_WuUC1X=UkaAuw@mail.gmail.com> <DNGI0HTHQOYH.126408EK6MJP9@gmail.com>
-In-Reply-To: <DNGI0HTHQOYH.126408EK6MJP9@gmail.com>
-From: James Houghton <jthoughton@google.com>
-Date: Wed, 9 Dec 2026 16:26:54 -0500
-X-Gm-Features: Aa3M54qiLkTTC_9kb1WwB_oOUDxHOLXcV6ADhg42TOZY_4Qzc67bGggvyeKPowo
-Message-ID: <CADrL8HXs11TPmjPMoACAgwJ4x=3fFQF6fxJ7ZZJH5+Hke2jLXg@mail.gmail.com>
-Subject: Re: [PATCH v3 3/9] bpf: Fail sleepable user copy helpers when
- current->mm is NULL
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bot+bpf-ci@kernel.org, akpm@linux-foundation.org, viro@zeniv.linux.org.uk, 
-	arnd@arndb.de, seanjc@google.com, pbonzini@redhat.com, jmattson@google.com, 
-	axboe@kernel.dk, chleroy@kernel.org, david.laight.linux@gmail.com, 
-	david@kernel.org, chris@zankel.net, jcmvbkbc@gmail.com, dinguyen@kernel.org, 
-	schuster.simon@siemens-energy.com, dsterba@suse.com, daniel@iogearbox.net, 
-	andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, kpsingh@kernel.org, 
-	matt@bobrowski.net, peterz@infradead.org, mingo@redhat.com, acme@kernel.org, 
-	namhyung@kernel.org, rostedt@goodmis.org, mhiramat@kernel.org, 
-	linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org, 
-	stable@vger.kernel.org, martin.lau@kernel.org, yonghong.song@linux.dev, 
-	mason@kernel.org, ihor.solodrai@linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261104195241.1883539-1-antonio@mandelbit.com>
 
-On Wed, Dec 9, 2026 at 3:52=E2=80=AFPM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
->
-> On Wed, Dec 09, 2026 at 11:02 AM James Houghton <jthoughton@google.com> w=
-rote:
-> > Thanks, yeah this is a good catch. I'm not sure if changing the return
-> > value in this edge case is a genuine problem, but I'll add `size =3D=3D=
- 0`
-> > checks (two of them) in v4 anyway, unless someone tells me not to.
->
-> Pls stop acting over every bot comment :(
-> -EFAULT is fine.
+On Wed, Nov 04, 2026 at 08:52:41PM +0100, Antonio Quartulli wrote:
+> Without cache injection (DDIO/SDCI), the first accesses to a received
+> packet's headers and skb_shared_info are DRAM misses, and the
+> net_prefetch() in mlx5e_skb_from_cqe_mpwrq_linear() is too late to hide
+> them. This caps the packet rate of a queue.
+> 
+> In the linear striding RQ path a packet takes one stride and the device
+> fills the strides in order, so the packet MLX5E_RX_PREFETCH_DIST (4)
+> strides ahead is known without its CQE: prefetch its headers and page,
+> and the line its skb_shared_info will use if it has the length of the
+> current packet, as in bulk flows. That line matters when every packet
+> becomes its own skb: TCP inside an ovpn UDP tunnel gains 34% with it and
+> 4% without.
+> 
+> AMD Ryzen 9 9950X, ConnectX-5 Ex, one RX queue on a dedicated CPU,
+> MTU 1500, mean of 3 runs:
+> 
+>                                    before       after
+>   UDP 512B flood, pktgen         2.52 Mpps    3.44 Mpps   +36%
+>   TCP, 1 stream                  44.6 Gb/s    48.0 Gb/s    +8%
+>     NAPI CPU cycles/packet            1334          715   -46%
+>   XDP_DROP reading the packet,
+>     NAPI CPU cycles/packet             409          280   -32%
+>   XDP_TX, NAPI CPU cycles/packet       829          554   -33%
+> 
+> With the change, the XDP packet rates were limited by the sender, so
+> cycles per packet are compared.
+> 
+> Suggested-by: Alexei Starovoitov <ast@kernel.org>
+> Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
 
-Okay, I'll keep it as it was, thanks Alexei. I figured this Sashiko
-feedback was pretty unimportant, heh... I'll try not to be overly
-accepting of its suggestions.
+Here is the CX-7 data I mentioned along with a very surprising finding about
+clang and prefetch instructions on x86 that I suggest everyone takes a look
+at, below. In short, clang generated kernels compile out prefetch instructions
+so no prefetches happen in networking, including the ones added by
+this patch on clang built x86_64 kernels (!!!!!!!).
+
+Xeon Gold 6548N (Emerald Rapids, DDIO on), ConnectX-7 at 200G, 24
+queues, one per core, MTU 1756, striding RQ, IOMMU passthrough.
+
+The workload is a chain of XDP programs (filtering and L4 load balancing),
+about 5.3k instructions per packet, XDP_TX only, 678B average packets
+from a traffic generator.
+
+18 Mpps (97 Gb/s), no drops either way:
+
+                             before     after
+  softirq, % of 24 cores       38.4      34.8
+  cycles/packet                2046      1752   -14%
+  instructions/packet          5247      5281
+  IPC                          2.57      3.02
+  L3 misses/packet             0.57      0.33   -41%
+
+36 Mpps (194 Gb/s, line rate):
+
+                             before     after
+  softirq, % of 24 cores       99.5      84.4
+  dropped, no RX buffer   2.29 Mpps        ~0
+  cycles/packet                2327      2052   -12%
+  IPC                          2.11      2.58
+
+In a profile at 36 Mpps, the first touch of the packet
+(mlx5e_xdp_handle() and the first BPF program) goes from 49% of the L3
+misses to 3%.
+
+With rx_cqe_compress on, the gain is the same (-12% cycles/packet at 36
+Mpps), and compression itself made no difference here.
+
+On the prefetch piece above:
+
+on x86-64, prefetch() is __builtin_prefetch(), and clang drops it under the
+kernel's -mno-sse, while gcc emits prefetcht0. In a clang build, the
+look-ahead prefetches in this patch (and the existing net_prefetch() calls in
+mlx5) compile to nothing; in my first test kernel the patch did nothing.
+
+The numbers above include Martin's x86 fix below as the baseline (before) with
+this patch applied on top of that (after) [1].
+
+I plan to followup on the thread below to see if Martin's patch can be merged
+because it's impact, even on its own, is significant.
+
+[1] https://lore.kernel.org/all/20261103060658.696994-1-martin.ankerl@gmail.com/
+
+Tested-by: Joe Damato <joe@dama.to>
