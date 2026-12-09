@@ -1,54 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796859683;
-	b=xM69hgOLBvaUn7AqmWggoKEhJgUJg9A2+i6Z0k6oV92xZ/4bg0c4CRvwMxOWzjiESmE8
-	 OtdR06OKhCruSl1Ws4XmolEuRGDuFD6e+ctKoyqWdwI481d8CChhrrgQGzzNOPln5lweo
-	 eWGKp30QNMLyZbun8OuSkemVR3/aujwtkQRDhzKTbhDPhukHv+aMNVUs/zZZGfWBvLLpN
-	 eUtuBAd3Xdlz2AAyJvvyyXSp0BbymdJ8mnTah/K0SOSBQqTdcmr22pHGqj50XyqItQOEc
-	 kEXZIB6k9N1rTi5358ghRk8xy5/TZvaFmlxs+Ee91vJUcJM9YuLQbC6KWEZoOVAan4w==
+	t=1796859718;
+	b=LP7RH33Uy8V7tx/ETqCCmMfK65x9tYOYNPOydwnl33Mvg7mQejm7QzN/YQ9baPaWG3eD
+	 tEKPZQ7QRac2sIzwNRi4HXAwwjUgI+vES3nPQvkM8myJoFkzzPkt9ph7gMpeaBDpW4wYC
+	 DYHKKUqBJbV7F7W4bzh5JRFHU8OU8IfujWcWiPHyW2AOuLZjqTG7fbr0uhpdsjVRpq01K
+	 UuIPyBZdGf0vEDekmpovPOqS3Tgck+flzhXDJ2u8g/uBDutbDlhLK2Q1vC1PB0VMqFwb8
+	 /Az41HeboPNNEADbaBAoV8Hoxb4vCpEvHKyWpDtXHpaJ2xAYkVwFvkQPpBSf1mYUDoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796859683;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=uZKMoGVj5MMxTI0IFIG9Kmusjux5XNEqqoM0Z4nelHQ=;
-	b=IRlBF/lpOPs6UF2CFZUNghEALhOhyA2amxrDUkXjIyQi5GFvgbbGMLryuR45Lv7BZbTs
-	 IDyKbMIbJOXUanhoThGytHRERlGZX5BHr4PKWmIIjYndOHq4ucmKSw2KHGVxakqdvSS0j
-	 TGrSPgjB202TDVemJ55sNzwIpx96sQVEUb9Az3IkiFTQJikzE42SV9w0B0TNtEHutYGPp
-	 zY8MIn4VaItdYcDDwImlwGDdII6FhAmOAsIwQmHW9mr6CJJgPFPRPPG8Pdjy7g2eLHoxO
-	 ThF2rf4DpEKB4LLrwAzVvFVDNdlHHBPqAPWR2BY5Nc8mPMdC+Uo+sNDNa1FMXywBglg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859718;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=pQKrDtsdbyGpNCCDhbABF2iDVHTs2R97GYIBjkKyCdA=;
+	b=mGlboR4hulpMNPr3SlSWqAZ8hz9sC9/gbnv5u7+RdzlKuWyR8zbBDsrkqAbX/BJ2MJcP
+	 voMyVjn28klnr/sX/nuDbZYZwHEv/T/bmrzX9EEZWKelX+O9EZmH94OWDocwiP+KJO5tq
+	 8i1cpYEMwG56crkjzydm64rEcS6XGoARde6TAb5iZ0awrO0zHYxL7DEPQvaZHa448zRe+
+	 JhSVJ+/FQr73QlexsMehpQJX6WSVD+JDWsbJfK2sq/akAmxpeKNRxsQ3qbSEpJrhKwQ6f
+	 hnVNzWkej5vq1MyPUgBccIzMlgtniOnkJTkSpkgrsMFwLUXY3xKyujpdm8hr600oMYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QILa45hi;
-	arc=none smtp.remote-ip=91.218.175.228
-Received: from mta0.migadu.com (out-228.mta0.migadu.com [91.218.175.228])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ix7qAT72;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BCD606A32F
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 23:41:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56BCD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54044606A31D;
+	Wed,  9 Dec 2026 23:41:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QILa45hi
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=C2rt+JiryfKKDLtCkkOOrhHtvU5Zsq0hn0/W5GGPtA8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796859680; v=1; x=1797464480;
- b=QILa45hig5Qht+sICV1rm35PrFvrynxv1BAfzO99LdkYaU7Q96sCKVWYv5c74w43crVw01Ba
- raw5zm1iTYl9D4Ay0TFxTUmiefyYLymtPLPWCFUdXCWMOHhMQY0sskSxkdxoX08WSZubgUoTQgi
- WC43El9vfJvYCbPga6f+yyww=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 69e181c7f2070f98;
-	Wed, 09 Dec 2026 23:41:19 +0000
-X-Mizu-Trace-ID: 69e181c7f2070f98
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <752bb502-8377-462a-b6d0-5d2bd4a485bd@linux.dev>
-Date: Wed, 9 Dec 2026 15:41:16 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ix7qAT72
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 839271F00A07;
+	Wed,  9 Dec 2026 23:41:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796859717;
+	bh=pQKrDtsdbyGpNCCDhbABF2iDVHTs2R97GYIBjkKyCdA=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=ix7qAT72AffyvuFwgQ2O2a43kp03G7XrbuYJfPohu4sEsZrl7EvhWTRh2p++lyr4L
+	 xNL3PhdY2HW1TKHh+LsGgbKarT8EuNtkfcDrSRxC2kiqd+kd19YTPOSyJfiShWJu8Y
+	 7KfXq2Qk/nRr5+gMqdcoWSRP0kZqNrFre7brfxzRRXE95T32c9saNCP70JeBWJFE3y
+	 nEEeTOmAl1DW+emIqADOQ6kju4FAETEtoocOV18azcFHEhS8mDr8udoBY+jnv1Enx1
+	 OmUDb4f3k+i9rC7PBcJgjt6ZcNjFkCMXGdwHTp/JIPGrNP4M8XOJFOBWKfm+p4AHNp
+	 JW1Hak4JELcvQ==
+Content-Type: multipart/mixed; boundary="===============6897185756730243761=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,88 +49,79 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v3 1/2] libbpf: Poison an ALU relocation whose
- value does not fit in the imm
-To: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Cc: Eduard Zingerman <eddyz87@gmail.com>, bpf@vger.kernel.org,
- Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, kernel-team@fb.com,
- Alexei Starovoitov <alexei.starovoitov@gmail.com>
-References: <20261207185912.26513-1-yonghong.song@linux.dev>
- <20261207185929.26595-1-yonghong.song@linux.dev>
- <6c0c25059c67332a1ec89f6423ef76b1bb31c5ee.camel@gmail.com>
- <073ddccc-94fd-47a1-84ad-ae859bfb4463@linux.dev>
- <CAEf4BzZHKr9fT9XZms0TXq-jEHLfhifNDQfj4FvVOxEF21jpog@mail.gmail.com>
-Content-Language: en-GB
-From: Yonghong Song <yonghong.song@linux.dev>
-In-Reply-To: <CAEf4BzZHKr9fT9XZms0TXq-jEHLfhifNDQfj4FvVOxEF21jpog@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Message-Id: <3f1b05e2bc2a24575909b5671deafc2545ce8c8569e9340c1045ed9652a460d6@mail.kernel.org>
+In-Reply-To: <20261209230556.3989384-1-weihsu@google.com>
+References: <20261209230556.3989384-1-weihsu@google.com>
+Subject: Re: [PATCH bpf v2] bpf, btf: allow pointer-sized ctx loads for bpf_iter on 32-bit kernels
+From: bot+bpf-ci@kernel.org
+To: weihsu@google.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com
+Cc: martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,bpf@vger.kernel.org,linux-kernel@vger.kernel.org,weihsu@google.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed,  9 Dec 2026 23:41:57 +0000 (UTC)
 
+--===============6897185756730243761==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
+> bpf, btf: allow pointer-sized ctx loads for bpf_iter on 32-bit kernels
 
-On 12/9/26 3:02 PM, Andrii Nakryiko wrote:
-> On Mon, Dec 7, 2026 at 6:11 PM Yonghong Song <yonghong.song@linux.dev> wrote:
->>
->>
->> On 12/7/26 4:09 PM, Eduard Zingerman wrote:
->>> On Mon, 2026-12-07 at 10:59 -0800, Yonghong Song wrote:
->>>
->>> Hi Yonghong,
->>>
->>> ...
->>>
->>>> diff --git a/tools/lib/bpf/relo_core.c b/tools/lib/bpf/relo_core.c
->>>> index b54227faf670..b2c863294d56 100644
->>>> --- a/tools/lib/bpf/relo_core.c
->>>> +++ b/tools/lib/bpf/relo_core.c
->>>> @@ -1031,6 +1031,20 @@ static int insn_bytes_to_bpf_size(__u32 sz)
->>>>       }
->>>>    }
->>>>
->>>> +/*
->>>> + * ALU zero-extends imm, ALU64 sign-extends it. BTF before v6.0 has no sign of
->>> I don't think we care about the kernels older than v6.0.
->>> Especially given that this is a safety net feature.
->> This change requires llvm24, but it can still apply to older than
->> v6.0 kernel with llvm24. See https://github.com/libbpf/libbpf/blob/master/README.md.
->>
->>>> + * an enum, so accept both forms when bit 31 of the local value is set.
->>>> + */
->>>> +static bool insn_imm_fits(const struct bpf_insn *insn, __u64 val)
->>>> +{
->>>> +    bool zext = val == (__u32)val;
->>>> +    bool sext = (__s64)val == (__s32)val;
->>>> +
->>>> +    if (insn->imm < 0)
->>>> +            return zext || sext;
->>> Could you please elaborate a bit on why exact `insn->imm` value
->>> matters at all?
->> The exact value indeed does not matter. The only care is
->> whether bit 31 is set or not, and this tries to accommodate
->> pre v6.0 kernels.
->>
->> If we only allow >= v6.0 kernel, then this can be simplified.
-> with this pre-6.0 workaround we can trigger a false warning about
-> value being out of range, so I think I'd rather not have the
-> workaround and assume the value fits (and yes, 6.0 is pretty old and
-> there is not many enums that would trigger this, so it's low risk,
-> IMO)
+TL;DR: Commit message only: it says btf_struct_walk() validates against
+btf->ptr_sz, but the kernel's struct btf has no such field (that is libbpf's);
+suggests saying sizeof(void *) instead.
+
+>     bpf, btf: allow pointer-sized ctx loads for bpf_iter on 32-bit kernels
 >
+>     BPF iterator context structs (struct bpf_iter__*) wrap pointer fields with
+>     __bpf_md_ptr(), an 8-byte-aligned union placing the native pointer at
+>     offset 0. When a 64-bit CO-RE BPF iterator program is relocated against a
+>     32-bit kernel's vmlinux BTF (ptr_sz == 4), libbpf rewrites context pointer
+>     loads from 8 bytes (BPF_DW) to 4 bytes (BPF_W).
 >
-> let's drop the imm < 0 check, fix the selftests and this should be ready to go
-
-Okay, will do.
-
+>     btf_ctx_access() currently rejects any pointer-argument load whose size is
+>     not sizeof(u64), failing with "func 'bpf_iter_dmabuf' size 4 must be 8" on
+>     32-bit kernels even though btf_struct_walk() already validates against
+>     btf->ptr_sz and BPF_LDX_MEM(BPF_W) zero-extends cleanly into the 64-bit
+>     BPF register.
 >
-> pw-bot: cr
+>     Permit sizeof(void *) non-sign-extending loads for BPF_PROG_TYPE_TRACING /
+>     BPF_TRACE_ITER pointer arguments in btf_ctx_access(), leaving 64-bit
+>     kernels, BPF_PROG_TYPE_STRUCT_OPS, and all non-iterator program types
+>     unchanged.
 >
->>>> +    return BPF_CLASS(insn->code) == BPF_ALU ? zext : sext;
->>>> +}
->>>> +
->>>>    /*
->>>>     * Patch relocatable BPF instruction.
->>>>     *
->>> ...
+>     Verified on 32-bit ARM (armv7l) running both iter/dmabuf and iter/bpf_map
+>     BPF iterator programs.
+>
+>     Fixes: 659b9ba7cb2d ("bpf: Check size for BTF-based ctx access of pointer members")
+>     Signed-off-by: Wei-chung Hsu <weihsu@google.com>
 
+The commit message says btf_struct_walk() "already validates against
+btf->ptr_sz".  Is that the right field?
+
+The kernel's struct btf has no ptr_sz member; that is a libbpf field.
+btf_struct_walk() compares the access size against msize, which comes
+from __btf_resolve_size() and uses the kernel's compile-time pointer
+size:
+
+    case BTF_KIND_PTR:
+        size = sizeof(void *);
+        goto resolved;
+
+and then:
+
+    if (msize != size || off != moff) {
+        bpf_log(log, "cannot access ptr member %s with moff %u in struct %s with off %u size %u\n", ...);
+
+The point of the message holds, since struct-member pointer loads are
+already checked against the native pointer size.
+
+Could the message say sizeof(void *) (the native pointer size) instead
+of btf->ptr_sz, so a reader does not look for a field the kernel does
+not have?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48429518180
+--===============6897185756730243761==--
