@@ -1,54 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796790071;
-	b=RY7OBK6SlBg0PypfV9MiYNbeDEPwXzJN7yIfYVIROjnASTXoRZwa2p7wAu2xBSw6Iq2k
-	 WFRp6La75O/pVEVRDq/qKcEUKlmCcHE59U8thN87XBi1GAhHtzFtv+bGLu6G0h162M4X2
-	 qaelq9VDegT6ZJR6Tji+7pTh/sBUn3HYVob0U8TGhvCFurRilhH9jE2Fxswt/GU51nvV9
-	 3js6m/ipsLcCumxaKQD+uR6fSy4HB9HGkpjQaAlGrwtpwQtQ0ESHtfpoAkR59ZzD/kcQo
-	 supGCdHY5LFdYGrHPd3v1Z6RooAHaKUrvonqKVF4m5aiOS61wdO+lBIKhfN9yVRZ54Q==
+	t=1796791336;
+	b=mAFGgDxXsRPWdfpohYlvnK00irvQGbFfy/b82+6k5DWydRtu3ZCBL6cR6wNKMapoZ7Cv
+	 Fkale+9dbRFqV9gvDvwb9USA6bf2dGc+o4ElSBR7sFyMzW3hZCB5eU4+1Y0wNLooHJk8C
+	 HUvRYRqRZrjpoF+HTWJIpiZRL+6ZUpO+O+kO+iM7RvO1SnAc+lEGaAFqO1rn3gIKuy5tv
+	 CaRGiircf4BjaE8kvuvCMkEJtyItBMwGu5YWIN1n/203dprZKmTnWiTuDpve9h1xQJY8x
+	 MECP3UpHeDz8niPRRCDbl3KM1KrbDi+8ICRRrYdmsj138Zz5vDTAArQWfN/PuXwzh1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796790071;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Be3fMqztwXO360nLlwjmZ4AQ2D1ARHqVCFU4JV+jUvo=;
-	b=fsByxTX1Q6fNLocvvt7nQhiucjMn69i5k7OnmhvcVJ9kCmF/GV3pm8spVkiBI/Bn8zW3
-	 5YpT36OKLwCsvEu/GxnBSUuEmZh4iJxwQvIpB/zJH6gUD+iEp14mw69OgtjegJmrmINCG
-	 Ni3LZN5b5r4Y0yHBTw2bLlyslepr/4PYxO+sHv99cTvvgcS+UZquHVwBkehWHjsFvdJOR
-	 FlNHqURBVri8D5RssrWFhRHdI0AOm1VpmP9LwOETzBiilUIY8+H1fOuvpZ8x9ZPNtOLpc
-	 wSRiEdXkpzSVvesfbSwm8E6ptEnCvcn6d9+vYCbSetWAChK+EAmhYhJEd0FeWFXX5WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796791336;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=kw1ZCRpPNj46GBqEvXT5bhkamh+DDGcUHo4v7CAfAF4=;
+	b=KGh7q3dEXb68REH31sWSbYFwtX6qPvb0grwFixgRhsrbXjwKVQO/KUtDTkjbS6tWU3jd
+	 lyIPO1klDHlc944XLOzfujXCPqqEr8Qsa0+TXEf5h/IHShUUMcg8h+rfu9qgRpUG/us81
+	 OveeJCNhs3hAcm8CvnXR9KZms1rXFD3g2S9ENo6dRajnKyhfG8WQw1dtIwkBGEa5NmGSM
+	 TMjN8WkVSMqQ3lyzb+BqdClQpMXJAgUQkHgWu578tnDf+y8d0LY5d50BZnMVtqtq7PNTL
+	 toYBJoe3+Pme9zny8ADQbZymJkjl1qvSdGyPKsmQ94g+AQaL9PN2/+CCC/rzTtT/gYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=b+ZYLV8z;
-	arc=none smtp.remote-ip=91.218.175.246
-Received: from mta0.migadu.com (out-246.mta0.migadu.com [91.218.175.246])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OSH1Hh3t;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2586606A31D
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 04:21:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2586606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99097606A33C
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 04:42:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99097606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=b+ZYLV8z
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7eAKWsBPR7mErhBtKivU6DHmXvS+bVca5MNkAYMVrJw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796790063; v=1; x=1797394863;
- b=b+ZYLV8zLCBsQhaMXVKC1achztxgj/Cpjx0NGBqRpBoHM7aKbqSN8I+sJZz0qqfSO5O+SX9F
- lKTiWxTlBeAgsS2yNLkUuu33zUR9Eb2kUuUFyd5I9ktIcf36ZIAkF7NDtUJbfyM81ZNsafNVLpJ
- VQd3f6Vg3uLBUvNg1uchgdG4=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e46513e83d5ce964;
-	Wed, 09 Dec 2026 04:21:03 +0000
-X-Mizu-Trace-ID: e46513e83d5ce964
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <21a583c3-2c82-456f-88a1-96b890ec8ef7@linux.dev>
-Date: Tue, 8 Dec 2026 20:20:56 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OSH1Hh3t
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so400536a91.1
+        for <bpf@vger.kernel.org>; Tue, 08 Dec 2026 20:42:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796791335; x=1797396135; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kw1ZCRpPNj46GBqEvXT5bhkamh+DDGcUHo4v7CAfAF4=;
+        b=OSH1Hh3tyvbkxIEDeVU2HO9mUSkIB/Ke26A3JPa+FoqC4MyP0HcGiYcxwl0SI6lmX4
+         7B722LXkMZyeFB85W5bILgxdWnvsHm8FqIwwo0E4TbxPqIFo+M//1f4ICW34bW5aupYu
+         ZIu2lqjZJYhwMG3rsZ8rynCo21qvYgD/8yWrRgEYRU8nfrtK0tHzGT3U6SkMJqdY/CqJ
+         YMZRZNp2178S6ycdDW3igozoIyiKDvoWQld68XghfBg8RJXQq1jf3vmCr1LfTW+kRXkp
+         24CsF1JcPUDaCOnSpCm0PIZV/BtbEQXIKFjPBUccYTWfWWa6X4aLPBHO9ErqKZEcu0kg
+         A4vQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796791335; x=1797396135;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kw1ZCRpPNj46GBqEvXT5bhkamh+DDGcUHo4v7CAfAF4=;
+        b=ktLqO8dGR+PKeTljcn/FhJpChjZzsmgSxfo/j+rr/ziWJK9FPxlD86hMSOJJXTIQix
+         /C/x3fsqQ+qsmiH0Xev8UMecrDnzZnwTmcqS08djzKUH08T0+ZrNbaM3mcOQb+kQtrlp
+         BUsiRJzdGOLx16uHQXFk6W6MSi/hqUNe7SVsIEbvmG39y3Vrcko0MRPhPpjLW2kJSDfk
+         FhUAbe69P9gNWh09cPjqxNTYtM3VpuhhdDlzDRgSs37UIYWsovDYqY1dDsAPpBF8XvSq
+         HAKcJKItbGNxqbtHtjq3ws/OQaxoB3uUOXorPrdow+kdUgaTsQDqILj5P82fMdhDWMqi
+         Yh/g==
+X-Gm-Message-State: AB4q+uHyQODtXFEq0HUs4OWq+ouYsQljWHUy2Ka150UMDYl8SIoGCk8E
+	llIewPeKvKFvRNTTSvaZmthiPxQGxqqVu6hoBGxIkRM/uTfIOn7pBvvJxpUxdw==
+X-Gm-Gg: AZFdTZewXya9aYJewjfbbS9ZfN0XAemXxdtNfD2XCUgeQ2Af1apttlSR3o3qQJQhpax
+	SF230k/DyLTVGOrHcC9tG7iDoq85Z96us7OyrY+DzEMkTIINKrNu1R0c7P4tHtz26go4wiplg1n
+	MGgz5HqkfKyHDN8INbozsGmiI3pDYmVPyEqdXzNC/LcToQLVjEy1BkaoLJsf+UohnLQX4BN69er
+	9/zMJG6CaNocLUThbTztxi0AYOlP4fuGJPkq+KEx/HXkSscky7rFqpGwMYBc1Ya5ahrKql6qRbp
+	yMN5V6veFJBQ2RsLihYYvYWa8zl83xNWsxQ+XFsFkQiWy29G1SDSZwqSdGR8niTtTOaILozoe94
+	Ydnueju3WJhptPuVwSDlWSBZL8B2pAMndb6wdMjxncMkkCvhOXSgIoACXYHwsp525wIwPVNJFpU
+	0xfy/bs3ZCvnT6NuPkbpn/z52yclAg/l28Z77vj7aIS1MsbdceYezlZvGyTBSWRfy474a1nwN3f
+	1VPZ8R7OvujjCSWBL1vl4Ee8WKQtQbPe5C+oDmc/W/50+aoVQqtzDBa32F2UBZ1gX+gpdRSp867
+	OZERRx2tdHe7ME5Fp4t4PdcQNCyC4W/yI+LaW038qHHXSupZ0Uu0mur/W4P2cp0Gb3Aw2YlkyrI
+	9TCXucCGxliANkD6LtFG1NqFdZzeVH52Bel64thzzJahyK07RicHLgTDneqezmjzVYdjjWY/vTM
+	g=
+X-Received: by 2002:a17:90b:2d4f:b0:3ad:ce24:acfa with SMTP id 98e67ed59e1d1-3b86f361d9dmr2091239a91.20.1796791334777;
+        Tue, 08 Dec 2026 20:42:14 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.252])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884c7a8efsm200894a91.10.2026.12.08.20.42.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 20:42:14 -0800 (PST)
+From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+To: bpf@vger.kernel.org
+Cc: daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com
+Subject: [PATCH bpf-next 0/5] bpf: Call struct_ops programs without trampolines
+Date: Wed,  9 Dec 2026 04:42:07 +0000
+Message-ID: <20261209044212.1251242-1-alexei.starovoitov@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,37 +96,78 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 0/9] uprobes: Don't stall fork() when mmap_lock
- is busy
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, oleg@redhat.com, peterz@infradead.org,
- mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
- liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org,
- jannh@google.com, hughd@google.com, kees@kernel.org, mingo@redhat.com,
- tglx@kernel.org, x86@kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-mm@kvack.org, linux-perf-users@vger.kernel.org,
- linux-kernel@vger.kernel.org, Martin Kelly <martin.kelly@crowdstrike.com>,
- Andrey Grodzovsky <andrey.grodzovsky@crowdstrike.com>
-References: <20261022015712.1297331-1-alexei.starovoitov@gmail.com>
- <2c336bb5-b497-4b1c-8ed3-1e1847fd5fc6@linux.dev>
- <DNF2HH0FVIQL.1IAYICOMTTJ5R@gmail.com>
- <71356bbd-62fa-4bb5-a8ae-9f311f92317b@linux.dev> <axfUOhvGOyDMDWlW@gremlin>
-Content-Language: en-US
-From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-In-Reply-To: <axfUOhvGOyDMDWlW@gremlin>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/8/26 1:56 AM, Lorenzo Stoakes (ARM) wrote:
-> On Mon, Dec 07, 2026 at 10:34:31PM -0800, JP Kobryn (CrowdStrike) wrote:
->> Sounds good. I'll pick this up.
-> 
-> Please make sure to address the unaddressed feedback from mm people when you do
-> though, thanks.
-> 
-> In general the mm bits don't look to be the right approach for this problem.
-> 
-Ack. I've been taking the mm feedback into account as I iterate on this.
+From: Alexei Starovoitov <ast@kernel.org>
+
+A struct_ops program gets its arguments in an array, since a BPF function
+had five arguments at most. Hence BPF_PROG(), a cast that hides type errors,
+and a trampoline in each call. Now functions can have more arguments, and
+on x86-64 and arm64 these are where C code passes them. So let a struct_ops
+member point straight at the program:
+
+  before                                   after
+
+  SEC("struct_ops")                        SEC("struct_ops")
+  int BPF_PROG(foo_poll, struct foo *foo)  int foo_poll(struct foo *foo)
+
+  .poll = (void *)foo_poll,                .poll = foo_poll,
+
+  indirect call -> trampoline -> program   indirect or static call -> program
+
+A subsystem opts in with a flag in struct bpf_struct_ops. Then its callers
+do what is left of the trampoline:
+
+  start = bpf_struct_ops_enter(&run_ctx);
+  ret = ops->poll(foo);
+  bpf_struct_ops_exit(ops->poll, start, &run_ctx);
+
+The cost of one call of an empty function in ns, with statistics disabled,
+on PREEMPT_RCU, when the caller holds RCU or has BH disabled:
+
+                                              Zen 5   Neoverse V2
+
+  before:  ops->poll() -> trampoline -> prog   10.0          10.9
+  after:   enter, ops->poll() -> prog, exit     6.9           3.7
+  after:   enter, static_call() -> prog, exit   1.6           3.8 *
+
+  for comparison: ops->poll() -> C function     4.3           1.1
+
+  * on arm64 a static call is an indirect call
+
+  1-2  verifier: types of the arguments come from the member
+  3    JITs: CFI hash of the member
+  4    the pointer, enter and exit
+  5    selftests
+
+The uapi and libbpf do not change. The first user will be bpf_nic, whose
+next version is based on this.
+
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+
+Alexei Starovoitov (5):
+  bpf: Factor out the state of a register loaded from ctx
+  bpf: Let struct_ops programs take arguments
+  bpf, x86, arm64: Emit the CFI hash of a struct_ops member
+  bpf: Call struct_ops programs without trampolines
+  selftests/bpf: Test struct_ops programs that are called directly
+
+ arch/arm64/net/bpf_jit_comp.c                 |  11 +-
+ arch/x86/net/bpf_jit_comp.c                   |  22 ++-
+ include/linux/bpf.h                           |  19 +++
+ include/linux/filter.h                        |  32 ++++
+ kernel/bpf/bpf_struct_ops.c                   |   6 +
+ kernel/bpf/core.c                             |  27 ++++
+ kernel/bpf/fixups.c                           |  85 +++++++++--
+ kernel/bpf/trampoline.c                       |  38 ++++-
+ kernel/bpf/verifier.c                         | 140 +++++++++++++-----
+ .../bpf/prog_tests/struct_ops_direct.c        |  38 +++++
+ .../selftests/bpf/progs/struct_ops_direct.c   |  38 +++++
+ .../bpf/progs/struct_ops_direct_fail.c        |  19 +++
+ .../selftests/bpf/test_kmods/bpf_testmod.c    |  71 +++++++++
+ .../selftests/bpf/test_kmods/bpf_testmod.h    |   6 +
+ 14 files changed, 493 insertions(+), 59 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/struct_ops_direct.c
+ create mode 100644 tools/testing/selftests/bpf/progs/struct_ops_direct.c
+ create mode 100644 tools/testing/selftests/bpf/progs/struct_ops_direct_fail.c
+
