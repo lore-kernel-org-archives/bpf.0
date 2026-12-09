@@ -1,63 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796783743;
-	b=m7JgUOB9wohNvg7DUi4WvKAf4t4ei6JWU2+OSS46fgHf8UlLxXgL1whlSV/fZ+RqPlFa
-	 RVOcJukcHqLk7VLUz0/pK55traGFhaJ/JNc0ojnNJ1zxlzu6bHG2MJZvn6C2PhrdPMQAb
-	 lOX8vUH4E8xQV+hIU1TvG1/HXsoUTwIaJKGznZtmzkrxprg5gtHfjQjA/HlrkdrP1JSID
-	 vrkFLj3RqD5xM57/FvvIUr21+RI8QCVi2xMgUXFN9BN16q0yuSqGzAklkuhrGlD3S+ww6
-	 iKpjpvwcxD/Eg6mtHsyAmbZEqg30L6CQVQ0T/6R64HGWmyHVnczYGN6xLULNnlxCJyA==
+	t=1796784581;
+	b=DUhWXi5/4CTIDt0eFvzzSJl6N9Tt/1EF4kQdel2s8dwKTQ734TfxYe6MG7t7K6mnJZ94
+	 Bjua3zatE26mFsiydy6OASjfGqEZ4fyxrbmls3RkPoegS6zhRDhKzyHgsfxR52XEJcvz8
+	 aVci0EYmF3tW1cdXJnr4oozN5n+9tM/9lsDx8/ly64NdfPPvvKmL+EmigDiygns0W+WBr
+	 1+5XeCKSg6XiPwvNOSE2x4eVAJfUhEccA8mupp4urAgcKK1kEqjtImE1rHYnDOaW/q2Jw
+	 pNAi8c1XKwHZ2z9OItIrWX3l0lsssvxTUf7u2Bi7SSdqedhs5dDH32Q1E2AFoz2fBsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796783743;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=8kTy+ba59/2vxB6pLTZJkCG6HSJgFhBxUM6/fdnv42g=;
-	b=BnA9z1gWOVxxh3iKSUJLs/clw7B2JPNbblvXfy2d4uUCiRUnByMr967g8vYGdRCqoRjU
-	 t4RuD5LWntWecCJeNzjD15IFVz4lXlSALfIHuhEyuukoUCaAi96VnV0PaSo/JN95gPjmZ
-	 4BcofhJeSswY7eW3sL4Sh7BZeJu83I+0eUbb6gbyJFYmpm4wAsZOIu/loEBEvNcuRFPzc
-	 WP0pCQ4DevSti8iPQNgFPWo/aJXBbXfsanlurj9uuXR2bkQDsAHQGOD5VTY2yPGElt+QK
-	 pQ2nU8b9XpTjlieNFVOg6MjQ53jBhzWvyGQ3hz/8qgVzLgi6lmsGgAGpWAL8FIHESVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784581;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bjolXAFPicVLyLEAdoEJmzAJg0oS46eCnduV6CNLeZ0=;
+	b=ehooxiqZ0Ih6hCN/+DsDn6+CsnDHFi8FwAa+JubdZNKkO+cOAD3tFCetBV6uxt2EMR+7
+	 Ku3WZwpDmNXKpnd2rZTeMidMCT+rMJu8Z0itZu1OAZBpnf5EP5iLOI98J1bUMdJHH4dnv
+	 RroNFNclAUI4J/Un9eFcuxNPKa3QIRGWXIt1F9R1cNq3cFFMbK1Fbh+pdDU/uvEW4nE+3
+	 RG4aGePkHbT/WEn5LyIISUJ2JdBEF3OKP6H9SOsb8n5mOqT3E1RUspF7w7wNCINNTiQsc
+	 XKwVDFTX4HfmOEuAENaEStncN/G0cZ/MxfbF/TYay0GjWnCWTgXcQpD2achh8vFNQ1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LTXYD1aB;
-	arc=none smtp.remote-ip=95.215.58.100
-Received: from mta1.migadu.com (out-100.mta1.migadu.com [95.215.58.100])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7Hg1eyZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DDA4606A320
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 02:35:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DDA4606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F8C606A31D;
+	Wed,  9 Dec 2026 02:49:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LTXYD1aB
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Wymelf4Q7YH9OHUB/4jUKXCeS78sL6P8Gyp9OAOwoXc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796783740; v=1; x=1797388540;
- b=LTXYD1aBElBse7D1qpCZ1SsyfDOaet+/w/NUT4hHk1J7eqRR0rvxNNvvdgznERP3k5xSImoC
- F++aDCpR/Xhj9eL08/cABSW8S6x0WF2WCwslXszroAFyQehNnm525YaFQilPqCKkpz4xXZ9Ydkc
- I8Ni7QacC0lrnobOHEptTyZ8=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 99f660a5ba86d253;
-	Wed, 09 Dec 2026 02:35:40 +0000
-X-Mizu-Trace-ID: 99f660a5ba86d253
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: chenhuacai@kernel.org,
-	yangtiezhu@loongson.cn
-Cc: hengqi.chen@gmail.com,
-	guodongtai@kylinos.cn,
-	bpf@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH] LoongArch: BPF: Support unwind_goto and unwind_exit
-Date: Tue,  8 Dec 2026 18:35:19 -0800
-Message-ID: <20261209023520.17347-1-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7Hg1eyZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E8F51F0092B;
+	Wed,  9 Dec 2026 02:49:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796784580;
+	bh=bjolXAFPicVLyLEAdoEJmzAJg0oS46eCnduV6CNLeZ0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=T7Hg1eyZcFtuk5SiMl4VokjquLtBBxsxVCQdXcmaVEKVmRkZ0tXsOj4T/eS8osh6e
+	 PyA000jNm45Q3Bx2DVrfZkMQilHSVuxS4Q+f3BCPcDQ19gk/4sWYVCyc5Hmeii5uah
+	 t8bFuE1s1a10InmGPhB0Wu6qBIpED+BBQZrxglz0OmjLlkb21Z2qBHwOzSjKs9JFBZ
+	 W7wz4wewZ7sDo32Kukhh5UodalYysESuQk5kmjjoT/+JviOOA1GAa07XmgPla/X5v7
+	 Ei1t9ps7dbdGhknU2hX91OimyYZoYtsCfta7WzIr/nxbZlbCee4XwPT54sjQfjQmr2
+	 LZ1uiR/6lrX+Q==
+Date: Tue, 8 Dec 2026 18:49:37 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+	samitolvanen@google.com, atomlin@atomlin.com,
+	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
+	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
+	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 09/20] digest_cache: Allow registration of digest list
+ parsers
+Message-ID: <20261209024937.GA2380@sol>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-7-roberto.sassu@huaweicloud.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -67,184 +76,26 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207145329.405000-7-roberto.sassu@huaweicloud.com>
 
-From: George Guo <guodongtai@kylinos.cn>
+On Mon, Dec 07, 2026 at 03:53:11PM +0100, Roberto Sassu wrote:
+> +/**
+> + * load_parser - Load kernel module containing a parser
+> + * @name: Name of the parser to load
+> + * @name_len: Length of @name
+> + *
+> + * This function opens a kernel module file in
+> + * /lib/modules/<kernel release>/kernel/fs/digest_cache/parsers (tries both
+> + * with the compress suffix and without), and executes ksys_finit_module() to
+> + * load the kernel module. After kernel module initialization, the parser
+> + * should be found in the linked list of parsers.
+> + *
+> + * Return: Zero if kernel module is loaded, a negative value otherwise.
+> + */
+> +static int load_parser(const char *name, size_t name_len)
 
-In order to implement JIT support for the instructions unwind_goto
-(BPF_JMP | BPF_JCOND, src_reg BPF_UNWIND_GOTO) and unwind_exit
-(BPF_JMP | BPF_EXIT, src_reg BPF_UNWIND_EXIT), add them as below.
+Why does the kernel have any business loading a module this way?
 
-unwind_goto follows the call of a subprog. It emits no code, only an
-extable entry with the key at ret_addr - 1, where ret_addr is the
-return address of the call, and the fixup that is the offset of the
-pad from ret_addr. No instruction starts at the key, so a fault never
-hits the entry.
-
-unwind_exit of a subprog loads the return address from the ra slot of
-the frame at fp - 8, calls bpf_unwind_target() to look up the pad from
-it, writes the pad back into the slot and goes to the epilogue, which
-returns to the pad. r0 and r2 are returned, so a5 and a1 are saved
-around the call. When the kernel called the frame, there is no entry,
-and the frame returns like exit.
-
-This is similar to commit fc85015a5e86 ("bpf, arm64: Support
-unwind_goto and unwind_exit") and commit cff94a3d78d8 ("bpf, x86:
-Support unwind_goto and unwind_exit").
-
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
-Not tested yet, just RFC.
-
-This is based on loongarch-next, which has the first version of
-unwind_goto and unwind_exit. bpf-next has extended them since then
-(cancel_goto and cancel_exit, landings after helper calls, faults in
-arena going to a landing pad), and bpf_throw() is built on them after
-commit 0af9879da4c0 ("bpf: Remove the stack walk of bpf_throw()").
-I will post the LoongArch support for those on top of this once the
-trees converge.
-
-The patch also applies on top of the v4 series "LoongArch: BPF: Add
-private stack, exceptions, large stack and arena support":
-https://lore.kernel.org/loongarch/20261201095106.468000-1-dongtai.guo@linux.dev/
-
- arch/loongarch/net/bpf_jit.c | 98 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 98 insertions(+)
-
-diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
-index 906f34f420f1..331c24cf050f 100644
---- a/arch/loongarch/net/bpf_jit.c
-+++ b/arch/loongarch/net/bpf_jit.c
-@@ -4,6 +4,7 @@
-  *
-  * Copyright (C) 2022 Loongson Technology Corporation Limited
-  */
-+#include <linux/extable.h>
- #include <linux/memory.h>
- #include <asm/asm-offsets.h>
- #include "bpf_jit.h"
-@@ -270,6 +271,11 @@ bool bpf_jit_supports_far_kfunc_call(void)
- 	return true;
- }
- 
-+bool bpf_jit_supports_unwind(void)
-+{
-+	return true;
-+}
-+
- static int emit_bpf_tail_call(struct jit_ctx *ctx, int insn)
- {
- 	int off, jmp_offset;
-@@ -683,6 +689,85 @@ static int add_exception_handler(const struct bpf_insn *insn,
- 	return 0;
- }
- 
-+/*
-+ * There is no branch for unwind_goto, only an extable entry
-+ *   { .insn = ret_addr - 1, .fixup = pad - ret_addr }
-+ * where ret_addr is the return address of the call in front of it, and
-+ * unwind_exit returns to ret_addr + fixup.
-+ * ret_addr - 1, because what follows the call can have an entry of its own.
-+ * No instruction starts there, so a fault cannot hit the entry.
-+ * The call of a subprog is in front of unwind_goto, and nothing follows its
-+ * jirl: r0 is a5 in the subprog too, and its epilogue leaves a5 as it is.
-+ */
-+static int add_unwind_exentry(struct jit_ctx *ctx, int pad)
-+{
-+	int ret_addr = ctx->idx;
-+	struct exception_table_entry *ex;
-+	off_t ins_offset;
-+
-+	if (!ctx->image || !ctx->ro_image)
-+		return 0;
-+
-+	if (!ctx->prog->aux->extable ||
-+	    WARN_ON_ONCE(ctx->num_exentries >= ctx->prog->aux->num_exentries))
-+		return -EINVAL;
-+
-+	ex = &ctx->prog->aux->extable[ctx->num_exentries];
-+	ins_offset = (long)&ctx->ro_image[ret_addr] - 1 - (long)&ex->insn;
-+	if (WARN_ON_ONCE(ins_offset >= 0 || ins_offset < INT_MIN))
-+		return -ERANGE;
-+
-+	/* Switch ex to rw buffer for writing */
-+	ex = (void *)ctx->image + ((void *)ex - (void *)ctx->ro_image);
-+	ex->insn = ins_offset;
-+	ex->fixup = (ctx->offset[pad] - ret_addr) * LOONGARCH_INSN_SIZE;
-+	ex->type = EX_TYPE_BPF;
-+
-+	ctx->num_exentries++;
-+
-+	return 0;
-+}
-+
-+static u64 bpf_unwind_target(u64 ret_addr)
-+{
-+	const struct exception_table_entry *e = search_bpf_extables(ret_addr - 1);
-+
-+	/*
-+	 * The verifier made sure that unwind_goto follows a call in a prog. When
-+	 * the kernel called an async callback, it's exit.
-+	 */
-+	return e ? ret_addr + e->fixup : ret_addr;
-+}
-+
-+/*
-+ * unwind_exit: return to the pad. The return address is in the ra slot of
-+ * the frame at fp - 8. Replace it with what bpf_unwind_target() returns, and
-+ * the epilogue returns to the pad. r0 and r2 are returned, so a5 and a1 are
-+ * saved around the call.
-+ */
-+static int emit_unwind_exit(struct jit_ctx *ctx, bool is_last)
-+{
-+	const u8 r0 = regmap[BPF_REG_0];
-+	const u8 r2 = regmap[BPF_REG_2];
-+
-+	emit_insn(ctx, addid, LOONGARCH_GPR_SP, LOONGARCH_GPR_SP, -16);
-+	emit_insn(ctx, std, r0, LOONGARCH_GPR_SP, 0);
-+	emit_insn(ctx, std, r2, LOONGARCH_GPR_SP, 8);
-+	emit_insn(ctx, ldd, LOONGARCH_GPR_A0, LOONGARCH_GPR_FP, -8);
-+	move_addr(ctx, LOONGARCH_GPR_T1, (u64)bpf_unwind_target);
-+	emit_insn(ctx, jirl, LOONGARCH_GPR_RA, LOONGARCH_GPR_T1, 0);
-+	emit_insn(ctx, std, LOONGARCH_GPR_A0, LOONGARCH_GPR_FP, -8);
-+	emit_insn(ctx, ldd, r0, LOONGARCH_GPR_SP, 0);
-+	emit_insn(ctx, ldd, r2, LOONGARCH_GPR_SP, 8);
-+	emit_insn(ctx, addid, LOONGARCH_GPR_SP, LOONGARCH_GPR_SP, 16);
-+
-+	/* The epilogue follows the last insn */
-+	if (is_last)
-+		return 0;
-+
-+	return emit_uncond_jmp(ctx, epilogue_offset(ctx));
-+}
-+
- static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool extra_pass)
- {
- 	u8 tm = -1;
-@@ -1257,8 +1342,21 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool ext
- 			return -EINVAL;
- 		break;
- 
-+	/* unwind_goto, the verifier expanded may_goto */
-+	case BPF_JMP | BPF_JCOND:
-+		ret = add_unwind_exentry(ctx, i + 1 + off);
-+		if (ret)
-+			return ret;
-+		break;
-+
- 	/* function return */
- 	case BPF_JMP | BPF_EXIT:
-+		if (bpf_is_unwind_exit(insn) && bpf_prog_can_unwind(ctx->prog)) {
-+			if (emit_unwind_exit(ctx, i == ctx->prog->len - 1) < 0)
-+				goto toofar;
-+			break;
-+		}
-+
- 		if (i == ctx->prog->len - 1)
- 			break;
- 
-
-base-commit: 79ec987b8ef1316970d9d9938b35beaf6f4e1cd8
--- 
-2.53.0
-
+- Eric
