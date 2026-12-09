@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796840778;
-	b=cuPlc//gBX902J3Qum4DcsV2JxKpywtVj0OfY1ZeHmbLA+yZ/EllMIzVwuaDhk4wuOER
-	 tOyT5DmV7wG7jBaqpGGVXzgpekSNL0MPwkSN0WijnErAxya+no+ofWlUiY4evJWBeh5XU
-	 /L48/qnrbbu2oJWh7lxt0DUIYIV35jLdahV9+xcLpGORURX9mLi4C0VrL2CWs4SlMtato
-	 BHVU8brSyO1/ZcNonb3b9V5rEiH05G16fKodUDAeDngYQncpUgvJ9juC64abf17OKfMrt
-	 +jGtA0/E2Sbvj88/UomygAHwnm1CrWGHrE4zbjV8lgV6smNraZ1mc6VzBktt8YmVBAQ==
+	t=1796840782;
+	b=1a2h6txWkZQ4OeRlj7MkbUv0h0uYdHYYm8T218gMrHumRiKIBVFxrj4vXscH/1H9Y9mR
+	 dfFio7R/AOZqZTf48SlFJDltkyqIQFAsd77lTlBkkUOpooMuFFecBHO21bvOHaetBq87n
+	 FKMSgxsXignzjqpJUoApsg8fEy+3iLE7fHjuWNRCe0tmn7WavVUWRIRS6o5XnSuZBfjQv
+	 l9NvYPa4esviMH6f3oaQuspnr6ibbEQC3yMB1lk9jrHL0lYi+tdIv9ZEtw1hpiOxqfQLx
+	 OYWtkAYniH9ZwWcKjjiKLlHBCycu48xFV2nUm7pIgFXZUU2OzLu1X5TeJlfn/zmOY+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840782;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=utlN9IUzB/mwwU7ySikYvHzODqk6ErTFvbWEzqmYP2o=;
-	b=ZFml0aENgvLuXt8FsSDZRt3GDuq5ia1hnBRlX0FTcuc3pTPnA8hwIzinqcf/4y2yE8CC
-	 S3pxMdXDbMeE3CLl6z9lo7os5GhMTh9FsLLg30hOFypDapNsxcVh3NbRoSPzqHbIDVtLo
-	 UaAsmXFHY+LbGrikMRgZY+X9N1+4aX5uh9oStX3GnNFXrlEOQaijBRiEpbj4TDSDPnoIY
-	 MEWxfwdP1FLCUJd9NROilIJ4vhHURXS1BwfHKrLNZ2fXNZVLFg9xbfugh1IA9coCNvwIO
-	 EQwwFpT9B3DYIm1WrxKzzoO36x+wIk7jg5Y6s7sJ12gzfeaERPrhb8eHfy/NCIMTabg==
+	bh=sM2n+byXcKo8DPCFzlVKAk2ptxOlz9fKuZhirTK/qUw=;
+	b=hE6vxQMZJRnx0AnUxmfN7gUXgACUOJLzp1RvB0+mrc341sBeVTbQZlKl+YAm9ufxU5b5
+	 hI398qYKaBkwTMCWBs06aHnIR3bPH2LgGuIFuFnhNas1QxW2Ju3agBQNMirrkGlhwwejk
+	 3ydf81zwcAvl7UedmhbbZSw9MgTVQXBGoOfAlSjd3OwEX3Wi/hEA8519RwAsLyjMomqWV
+	 Ve4N+hxO9k0BhHdQwHm/+EZPRC9oLwuWBnuZCy4IynFxBsvpB+7reKhDrCvlxZ1smVPoI
+	 Nf0dkvPenhTg/kxpI6fUXnFQFhfR/O4iqpiyhNPcIstXQkHLZWu2Z+RXEVeFz9f/Rhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DnoGnd4J;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FUydKKKQ;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E83B0606A31A
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 18:26:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E83B0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8806F606A31A
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 18:26:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8806F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DnoGnd4J
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FUydKKKQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796840778;
+	s=mimecast20190719; t=1796840781;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=utlN9IUzB/mwwU7ySikYvHzODqk6ErTFvbWEzqmYP2o=;
-	b=DnoGnd4JZ7NitSTinVZ+1vHU/U5SMh8XAMHQ8v8JcOTMbecLaG1abzIguT9u4A5yI5iTyN
-	imzlECf63YC7SuEJuAqs/+13V0YxeCojNmkIgXEmcxz7ZcFKqdoewCLYqqpSYnS+4VOIPP
-	XaRGXnb+FAKUm/jvCw4+OK8MAWSg4iU=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	bh=sM2n+byXcKo8DPCFzlVKAk2ptxOlz9fKuZhirTK/qUw=;
+	b=FUydKKKQQknpU/i3+EeMbbts0StvbkB8uK433vFRN3H4I8kRFl170YLi8sbZqSTQjmJ6aS
+	Hbg8mCoaGfq+rQzdtIWKdRd3nMwJ41u647wNIASuAg95JFebyfWnVP75SjmqAFFdlhWhiH
+	+3ADYodOjzQn123++5SIZ5MubKtI+kY=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-270-TR78D_T7MA2OyjYc9sroVQ-1; Wed,
- 9 Dec 2026 18:26:11 +0000
-X-MC-Unique: TR78D_T7MA2OyjYc9sroVQ-1
-X-Mimecast-MFC-AGG-ID: TR78D_T7MA2OyjYc9sroVQ_1796840770
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-163-YmTCC1ixNEmlHWsDIEjQzw-1; Wed,
+ 9 Dec 2026 18:26:13 +0000
+X-MC-Unique: YmTCC1ixNEmlHWsDIEjQzw-1
+X-Mimecast-MFC-AGG-ID: YmTCC1ixNEmlHWsDIEjQzw_1796840772
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CE039190906F;
-	Wed,  9 Dec 2026 18:26:09 +0000 (UTC)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 29B3A1845529;
+	Wed,  9 Dec 2026 18:26:12 +0000 (UTC)
 Received: from deparker-thinkpadp1gen2.rmtusca.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id A14681800865;
-	Wed,  9 Dec 2026 18:26:07 +0000 (UTC)
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 389C61800669;
+	Wed,  9 Dec 2026 18:26:10 +0000 (UTC)
 From: Derek Parker <deparker@redhat.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -70,9 +70,9 @@ Cc: ast@kernel.org,
 	song@kernel.org,
 	jolsa@kernel.org,
 	oleg@redhat.com
-Subject: [RFC PATCH bpf-next 1/2] bpf: Add kfunc to read user floating-point registers
-Date: Wed,  9 Dec 2026 10:26:00 -0800
-Message-ID: <20261209182601.2492487-2-deparker@redhat.com>
+Subject: [RFC PATCH bpf-next 2/2] selftests/bpf: Test reading user floating-point registers
+Date: Wed,  9 Dec 2026 10:26:01 -0800
+Message-ID: <20261209182601.2492487-3-deparker@redhat.com>
 In-Reply-To: <20261209182601.2492487-1-deparker@redhat.com>
 References: <20261209182601.2492487-1-deparker@redhat.com>
 X-Mailing-List: bpf@vger.kernel.org
@@ -87,241 +87,275 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-A uprobe gets the general-purpose registers in pt_regs, but a
-floating-point argument or return value is often only in a register:
-the x86-64 SysV and Go register ABIs pass them in XMM registers, and
-optimized code may never spill them to the stack. Add
-bpf_get_user_fpregs() so a uprobe can read them.
+On x86-64 and arm64, read the registers of all eight floating-point
+arguments in one call at uprobe entry, and the return value register at
+return. Both architectures pass them in the low half of 16-byte
+registers: XMM0-XMM7, in struct fxregs_state, and V0-V7, in struct
+user_fpsimd_state. Check that a range past the end of the register set,
+or one whose end wraps around, gives -EINVAL.
 
-The kfunc copies a byte range of the current task's NT_PRFPREG regset,
-in the layout PTRACE_GETREGSET returns. On x86-64 that is struct
-fxregs_state, so XMMn is at offsetof(struct fxregs_state, xmm_space) +
-16 * n. Look the regset up with ptrace's find_regset(), made non-static
-for this, and copy it with regset_get() into an elf_fpregset_t on the
-stack, as binfmt_elf_fdpic does for core dumps. The regset getters save
-the current task's live registers first. A range outside the regset, or
-a getter that writes less than requested, gives -EINVAL.
+On every architecture, check that the kfunc returns -EOPNOTSUPP and
+zeroes the destination in a kprobe and a kprobe.multi probe on the
+getpgid syscall from the test thread, and returns -EAGAIN in a uprobe
+with interrupts disabled.
 
-Uprobes and kprobes both load as KPROBE programs, so check the program's
-context instead: a uprobe gets task_pt_regs(current), the registers
-saved on entry from user space, and a kernel probe gets some other
-frame and -EOPNOTSUPP. user_mode() isn't enough, as riscv's kprobe.multi
-builds partial registers with a zero status field. The verifier only
-accepts the unmodified context pointer, so a program can't fake it.
-
-Declare the context as void *, as the session kfuncs do: the KPROBE
-context type, bpf_user_pt_regs_t, isn't the struct pt_regs that
-BPF_UPROBE() provides on arm64, s390 and riscv. Like them, add the
-kfunc to special_kfunc_list so the verifier treats it as the context.
-
-The FP regset getters may use local_bh_disable(), which needs
-interrupts on, so return -EAGAIN in a uprobe that disabled them with
-bpf_local_irq_save().
-
-Return 0 on success, and zero the destination on error as
-bpf_probe_read_kernel() does. KF_PERFMON marks the kfunc as exposing
-user register contents.
+In the verifier, check that dst__sz is bounded by the destination, that
+a non-context first argument is rejected, and that other program types
+can't call the kfunc.
 
 Signed-off-by: Derek Parker <deparker@redhat.com>
 ---
- Documentation/bpf/kfuncs.rst | 11 +++++
- include/linux/regset.h       |  3 ++
- kernel/bpf/verifier.c        |  9 +++-
- kernel/ptrace.c              |  2 +-
- kernel/trace/bpf_trace.c     | 80 ++++++++++++++++++++++++++++++++++++
- 5 files changed, 103 insertions(+), 2 deletions(-)
+ .../bpf/prog_tests/uprobe_user_fpregs.c       | 73 +++++++++++++++
+ .../selftests/bpf/prog_tests/verifier.c       |  2 +
+ .../selftests/bpf/progs/uprobe_user_fpregs.c  | 90 +++++++++++++++++++
+ .../bpf/progs/verifier_user_fpregs.c          | 41 +++++++++
+ 4 files changed, 206 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/uprobe_user_fpregs.c
+ create mode 100644 tools/testing/selftests/bpf/progs/uprobe_user_fpregs.c
+ create mode 100644 tools/testing/selftests/bpf/progs/verifier_user_fpregs.c
 
-diff --git a/Documentation/bpf/kfuncs.rst b/Documentation/bpf/kfuncs.rst
-index ab29552cddd7..09a5a76a22b1 100644
---- a/Documentation/bpf/kfuncs.rst
-+++ b/Documentation/bpf/kfuncs.rst
-@@ -995,3 +995,14 @@ mapping performed by these kfuncs.
- 
- .. kernel-doc:: kernel/bpf/helpers.c
-    :identifiers: bpf_copy_to_user bpf_user_anon_mmap bpf_user_munmap
+diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_user_fpregs.c b/tools/testing/selftests/bpf/prog_tests/uprobe_user_fpregs.c
+new file mode 100644
+index 000000000000..0a260bfa1580
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/uprobe_user_fpregs.c
+@@ -0,0 +1,73 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <test_progs.h>
++#include "uprobe_user_fpregs.skel.h"
 +
-+4.5 User floating-point register kfuncs
-+---------------------------------------
-+
-+``bpf_get_user_fpregs()`` lets a uprobe read floating-point arguments and
-+return values held in registers. It copies bytes from the current
-+task's floating-point registers, laid out as ``PTRACE_GETREGSET`` returns them
-+for ``NT_PRFPREG``. Kernel probes get ``-EOPNOTSUPP``.
-+
-+.. kernel-doc:: kernel/trace/bpf_trace.c
-+   :identifiers: bpf_get_user_fpregs
-diff --git a/include/linux/regset.h b/include/linux/regset.h
-index ad1ca6fe04f4..8a77d38dd130 100644
---- a/include/linux/regset.h
-+++ b/include/linux/regset.h
-@@ -307,6 +307,9 @@ static inline void user_regset_copyin_ignore(unsigned int *pos,
- 	}
- }
- 
-+extern const struct user_regset *
-+find_regset(const struct user_regset_view *view, unsigned int type);
-+
- extern int regset_get(struct task_struct *target,
- 		      const struct user_regset *regset,
- 		      unsigned int size, void *data);
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index e49382e654e0..fdecaf694fb3 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -14894,6 +14894,7 @@ enum special_kfunc_type {
- 	KF_bpf_arena_free_pages,
- 	KF_bpf_session_is_return,
- 	KF_bpf_stream_print_stack,
-+	KF_bpf_get_user_fpregs,
- };
- 
- BTF_ID_LIST(special_kfunc_list)
-@@ -14996,6 +14997,11 @@ BTF_ID(func, bpf_session_is_return)
- BTF_ID_UNUSED
- #endif
- BTF_ID(func, bpf_stream_print_stack)
-+#ifdef CONFIG_BPF_EVENTS
-+BTF_ID(func, bpf_get_user_fpregs)
-+#else
-+BTF_ID_UNUSED
-+#endif
- 
- /* The kfunc can call bpf_may_goto_clear_cnt() */
- bool bpf_kfunc_may_dump_stack(const struct bpf_insn *insn)
-@@ -15262,7 +15268,8 @@ get_kfunc_arg_type(struct bpf_verifier_env *env, struct bpf_call_arg_meta *meta,
- 	 */
- 	if (is_kfunc_call(meta, special_kfunc_list[KF_bpf_cast_to_kern_ctx]) ||
- 	    is_kfunc_call(meta, special_kfunc_list[KF_bpf_session_is_return]) ||
--	    is_kfunc_call(meta, special_kfunc_list[KF_bpf_session_cookie]))
-+	    is_kfunc_call(meta, special_kfunc_list[KF_bpf_session_cookie]) ||
-+	    (is_kfunc_call(meta, special_kfunc_list[KF_bpf_get_user_fpregs]) && arg == 0))
- 		arg_type = ARG_PTR_TO_CTX;
- 	else if (btf_is_prog_ctx_type(&env->log, meta->btf, t, resolve_prog_type(env->prog), arg))
- 		arg_type = ARG_PTR_TO_CTX;
-diff --git a/kernel/ptrace.c b/kernel/ptrace.c
-index 3f2fe68ccb14..311dd46d50ed 100644
---- a/kernel/ptrace.c
-+++ b/kernel/ptrace.c
-@@ -896,7 +896,7 @@ static int ptrace_resume(struct task_struct *child, long request,
- 
- #ifdef CONFIG_HAVE_ARCH_TRACEHOOK
- 
--static const struct user_regset *
-+const struct user_regset *
- find_regset(const struct user_regset_view *view, unsigned int type)
- {
- 	const struct user_regset *regset;
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 2031c3727320..1af6eb1ae803 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -24,6 +24,7 @@
- #include <linux/key.h>
- #include <linux/namei.h>
- #include <linux/file.h>
-+#include <linux/regset.h>
- 
- #include <net/bpf_sk_storage.h>
- 
-@@ -3459,6 +3460,75 @@ __bpf_kfunc __u64 *bpf_session_cookie(void *ctx)
- 	return session_ctx->data;
- }
- 
-+/* Read part of current's NT_PRFPREG regset, as PTRACE_GETREGSET would. */
-+static int read_user_fpregs(void *dst, u32 size, u32 offset)
++/* __weak stops inlining and constant propagation into the arguments. */
++__weak double user_fpregs_trigger_fp8(double a, double b, double c, double d,
++				      double e, double f, double g, double h)
 +{
-+	const struct user_regset *regset;
-+	elf_fpregset_t fp;
-+	u32 end = offset + size;
-+	int ret;
++	return a + b + c + d + e + f + g + h;
++}
 +
-+	if (!IS_ENABLED(CONFIG_HAVE_ARCH_TRACEHOOK))
-+		return -EOPNOTSUPP;
++static void subtest_uprobe(struct uprobe_user_fpregs *skel)
++{
++#if defined(__x86_64__) || defined(__aarch64__)
++	static const double in[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
++	double sum;
++	int i;
 +
-+	regset = find_regset(task_user_regset_view(current), NT_PRFPREG);
-+	if (!regset)
-+		return -EOPNOTSUPP;
-+	if (end < offset || end > sizeof(fp) || end > regset->n * regset->size)
-+		return -EINVAL;
++	sum = user_fpregs_trigger_fp8(in[0], in[1], in[2], in[3],
++				      in[4], in[5], in[6], in[7]);
++	ASSERT_EQ(skel->bss->args_rc, 0, "args_rc");
++	/* Each argument is in the low half of its 16-byte register. */
++	for (i = 0; i < ARRAY_SIZE(in); i++)
++		ASSERT_MEMEQ(&skel->bss->args[2 * i], &in[i], sizeof(in[i]), "arg");
++	ASSERT_EQ(skel->bss->ret_rc, 0, "ret_rc");
++	ASSERT_MEMEQ(&skel->bss->ret_val, &sum, sizeof(sum), "ret_val");
++	ASSERT_EQ(skel->bss->past_end_rc, -EINVAL, "past_end_rc");
++	ASSERT_EQ(skel->bss->wrap_rc, -EINVAL, "wrap_rc");
++#else
++	test__skip();
++#endif
++}
 +
-+	ret = regset_get(current, regset, end, &fp);
-+	if (ret < 0)
-+		return ret;
-+	/* Don't copy out stack bytes the getter didn't write. */
-+	if ((u32)ret < end)
-+		return -EINVAL;
-+	memcpy(dst, (void *)&fp + offset, size);
++/* With interrupts disabled, the kfunc must not call the FP regset getters. */
++static void subtest_irqs_disabled(struct uprobe_user_fpregs *skel)
++{
++	skel->bss->irq_rc = 0;
++	user_fpregs_trigger_fp8(1, 2, 3, 4, 5, 6, 7, 8);
++	ASSERT_EQ(skel->bss->irq_rc, -EAGAIN, "irq_rc");
++}
++
++/* Kernel probes must not read user registers; the destination is zeroed. */
++static void subtest_kprobe_refused(struct uprobe_user_fpregs *skel)
++{
++	syscall(__NR_getpgid, 0);
++	ASSERT_EQ(skel->bss->kprobe_rc, -EOPNOTSUPP, "kprobe_rc");
++	ASSERT_EQ(skel->bss->kprobe_val, 0, "kprobe_val");
++	ASSERT_EQ(skel->bss->kmulti_rc, -EOPNOTSUPP, "kmulti_rc");
++	ASSERT_EQ(skel->bss->kmulti_val, 0, "kmulti_val");
++}
++
++void test_uprobe_user_fpregs(void)
++{
++	struct uprobe_user_fpregs *skel;
++
++	skel = uprobe_user_fpregs__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
++		return;
++
++	skel->bss->tid = sys_gettid();
++	if (!ASSERT_OK(uprobe_user_fpregs__attach(skel), "attach"))
++		goto cleanup;
++
++	if (test__start_subtest("uprobe"))
++		subtest_uprobe(skel);
++	if (test__start_subtest("irqs_disabled"))
++		subtest_irqs_disabled(skel);
++	if (test__start_subtest("kprobe_refused"))
++		subtest_kprobe_refused(skel);
++
++cleanup:
++	uprobe_user_fpregs__destroy(skel);
++}
+diff --git a/tools/testing/selftests/bpf/prog_tests/verifier.c b/tools/testing/selftests/bpf/prog_tests/verifier.c
+index f6bc573886b4..b0a380b860b8 100644
+--- a/tools/testing/selftests/bpf/prog_tests/verifier.c
++++ b/tools/testing/selftests/bpf/prog_tests/verifier.c
+@@ -156,6 +156,7 @@
+ #include "verifier_unwind.skel.h"
+ #include "verifier_unpriv_perf.skel.h"
+ #include "verifier_uprobe_write_ctx.skel.h"
++#include "verifier_user_fpregs.skel.h"
+ #include "verifier_value_adj_spill.skel.h"
+ #include "verifier_value.skel.h"
+ #include "verifier_value_illegal_alu.skel.h"
+@@ -385,6 +386,7 @@ void test_verifier_unpriv(void)               { RUN(verifier_unpriv); }
+ void test_verifier_unwind(void)               { RUN(verifier_unwind); }
+ void test_verifier_unpriv_perf(void)          { RUN(verifier_unpriv_perf); }
+ void test_verifier_uprobe_write_ctx(void)     { RUN(verifier_uprobe_write_ctx); }
++void test_verifier_user_fpregs(void)          { RUN(verifier_user_fpregs); }
+ void test_verifier_value_adj_spill(void)      { RUN(verifier_value_adj_spill); }
+ void test_verifier_value(void)                { RUN(verifier_value); }
+ void test_verifier_value_illegal_alu(void)    { RUN(verifier_value_illegal_alu); }
+diff --git a/tools/testing/selftests/bpf/progs/uprobe_user_fpregs.c b/tools/testing/selftests/bpf/progs/uprobe_user_fpregs.c
+new file mode 100644
+index 000000000000..7b910bbb751f
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/uprobe_user_fpregs.c
+@@ -0,0 +1,90 @@
++// SPDX-License-Identifier: GPL-2.0
++#include "vmlinux.h"
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++#include "bpf_misc.h"
++
++char _license[] SEC("license") = "GPL";
++
++/*
++ * Where NT_PRFPREG keeps the 16-byte register of the nth FP argument, for the
++ * architectures the uprobe subtest runs on.
++ */
++#if defined(__TARGET_ARCH_x86)
++#define FP_ARG_OFFSET(n) (offsetof(struct fxregs_state, xmm_space) + 16 * (n))
++#define FPREGS_SIZE	sizeof(struct fxregs_state)
++#elif defined(__TARGET_ARCH_arm64)
++#define FP_ARG_OFFSET(n) (offsetof(struct user_fpsimd_state, vregs) + 16 * (n))
++#define FPREGS_SIZE	sizeof(struct user_fpsimd_state)
++#else
++#define FP_ARG_OFFSET(n) 0
++#define FPREGS_SIZE	0
++#endif
++
++int tid;
++
++__u64 args[16];		/* the 16-byte registers of the first 8 FP arguments */
++int args_rc;
++int past_end_rc;
++int wrap_rc;
++
++SEC("uprobe//proc/self/exe:user_fpregs_trigger_fp8")
++int BPF_UPROBE(handle_entry)
++{
++	__u64 buf[2];
++
++	args_rc = bpf_get_user_fpregs(ctx, args, sizeof(args), FP_ARG_OFFSET(0));
++	past_end_rc = bpf_get_user_fpregs(ctx, buf, sizeof(buf), FPREGS_SIZE - 8);
++	wrap_rc = bpf_get_user_fpregs(ctx, buf, sizeof(buf), 0xfffffff8);
 +	return 0;
 +}
 +
-+/**
-+ * bpf_get_user_fpregs - Read the current task's user floating-point registers
-+ * @ctx: the program's context
-+ * @dst__uninit: destination buffer; its previous contents are not read
-+ * @dst__sz: number of bytes to read
-+ * @offset: byte offset into the register set
-+ *
-+ * Copy part of the current task's floating-point register set, in the
-+ * layout PTRACE_GETREGSET returns for NT_PRFPREG. A uprobe can use this
-+ * to read floating-point arguments and return values.
-+ *
-+ * Only works in a uprobe, where @ctx is the current task's user register
-+ * frame, and with interrupts enabled. On error, @dst__uninit is zeroed.
-+ *
-+ * Return: 0 on success, -EINVAL if the range is outside the register set,
-+ * -EOPNOTSUPP for a kernel probe or if the architecture has no FP register
-+ * set, -EAGAIN with interrupts disabled, or another negative error from the
-+ * architecture's register set getter.
-+ */
-+__bpf_kfunc int bpf_get_user_fpregs(void *ctx, void *dst__uninit, u32 dst__sz,
-+				    u32 offset)
-+{
-+	struct pt_regs *regs = ctx;
-+	int ret;
++__u64 ret_val;
++int ret_rc;
 +
-+	/*
-+	 * A uprobe gets the registers saved when current entered the kernel
-+	 * from user space; kernel probes get other register frames. FP regset
-+	 * getters may use local_bh_disable(), which needs IRQs on. Check the
-+	 * context first: kernel probes often run with IRQs off.
-+	 */
-+	if (regs != task_pt_regs(current))
-+		ret = -EOPNOTSUPP;
-+	else if (irqs_disabled())
-+		ret = -EAGAIN;
-+	else
-+		ret = read_user_fpregs(dst__uninit, dst__sz, offset);
-+	if (ret)
-+		memset(dst__uninit, 0, dst__sz);
-+	return ret;
++SEC("uretprobe//proc/self/exe:user_fpregs_trigger_fp8")
++int BPF_URETPROBE(handle_return)
++{
++	ret_rc = bpf_get_user_fpregs(ctx, &ret_val, sizeof(ret_val), FP_ARG_OFFSET(0));
++	return 0;
 +}
 +
- __bpf_kfunc_end_defs();
- 
- BTF_KFUNCS_START(session_kfunc_set_ids)
-@@ -3483,12 +3553,22 @@ static const struct btf_kfunc_id_set bpf_session_kfunc_set = {
- 	.filter = bpf_session_filter,
- };
- 
-+BTF_KFUNCS_START(user_fpregs_kfunc_set_ids)
-+BTF_ID_FLAGS(func, bpf_get_user_fpregs, KF_PERFMON)
-+BTF_KFUNCS_END(user_fpregs_kfunc_set_ids)
++int irq_rc;
 +
-+static const struct btf_kfunc_id_set bpf_user_fpregs_kfunc_set = {
-+	.owner = THIS_MODULE,
-+	.set = &user_fpregs_kfunc_set_ids,
-+};
++SEC("uprobe//proc/self/exe:user_fpregs_trigger_fp8")
++int BPF_UPROBE(handle_irqs_off)
++{
++	unsigned long flags;
++	__u64 v;
 +
- static int __init bpf_trace_kfuncs_init(void)
- {
- 	int err = 0;
- 
- 	err = err ?: register_btf_kfunc_id_set(BPF_PROG_TYPE_KPROBE, &bpf_session_kfunc_set);
- 	err = err ?: register_btf_kfunc_id_set(BPF_PROG_TYPE_TRACING, &bpf_session_kfunc_set);
-+	err = err ?: register_btf_kfunc_id_set(BPF_PROG_TYPE_KPROBE, &bpf_user_fpregs_kfunc_set);
- 
- 	return err;
- }
++	bpf_local_irq_save(&flags);
++	irq_rc = bpf_get_user_fpregs(ctx, &v, sizeof(v), 0);
++	bpf_local_irq_restore(&flags);
++	return 0;
++}
++
++int kprobe_rc;
++__u64 kprobe_val;
++
++SEC("kprobe/" SYS_PREFIX "sys_getpgid")
++int kernel_probe(struct pt_regs *ctx)
++{
++	if ((__u32)bpf_get_current_pid_tgid() != tid)
++		return 0;
++	kprobe_val = 42;
++	kprobe_rc = bpf_get_user_fpregs(ctx, &kprobe_val, sizeof(kprobe_val), 0);
++	return 0;
++}
++
++int kmulti_rc;
++__u64 kmulti_val;
++
++SEC("kprobe.multi/" SYS_PREFIX "sys_getpgid")
++int kernel_multi_probe(struct pt_regs *ctx)
++{
++	if ((__u32)bpf_get_current_pid_tgid() != tid)
++		return 0;
++	kmulti_val = 42;
++	kmulti_rc = bpf_get_user_fpregs(ctx, &kmulti_val, sizeof(kmulti_val), 0);
++	return 0;
++}
+diff --git a/tools/testing/selftests/bpf/progs/verifier_user_fpregs.c b/tools/testing/selftests/bpf/progs/verifier_user_fpregs.c
+new file mode 100644
+index 000000000000..82744190ee3e
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/verifier_user_fpregs.c
+@@ -0,0 +1,41 @@
++// SPDX-License-Identifier: GPL-2.0
++#include "vmlinux.h"
++#include <bpf/bpf_helpers.h>
++#include "bpf_misc.h"
++
++SEC("uprobe")
++__description("bpf_get_user_fpregs: dst__sz past the end of the stack is rejected")
++__failure __msg("R2 and R3 memory, len pair leads to invalid memory access")
++int user_fpregs_overflow(void *ctx)
++{
++	__u64 v = 0;
++
++	/* 16 bytes into an 8-byte stack variable */
++	bpf_get_user_fpregs(ctx, &v, 16, 0);
++	return 0;
++}
++
++SEC("uprobe")
++__description("bpf_get_user_fpregs: a non-context pointer is rejected")
++__failure __msg("R1 type=fp expected=ctx")
++int user_fpregs_fake_ctx(void *ctx)
++{
++	__u64 regs[32] = {};
++	__u64 v = 0;
++
++	bpf_get_user_fpregs((void *)regs, &v, sizeof(v), 0);
++	return 0;
++}
++
++SEC("tc")
++__description("bpf_get_user_fpregs: not available to non-kprobe program types")
++__failure __msg("calling kernel function bpf_get_user_fpregs is not allowed")
++int user_fpregs_wrong_prog_type(void *ctx)
++{
++	__u64 v = 0;
++
++	bpf_get_user_fpregs(ctx, &v, sizeof(v), 0);
++	return 0;
++}
++
++char _license[] SEC("license") = "GPL";
 -- 
 2.56.1
 
