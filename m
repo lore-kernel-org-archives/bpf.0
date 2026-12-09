@@ -1,80 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796840782;
-	b=1a2h6txWkZQ4OeRlj7MkbUv0h0uYdHYYm8T218gMrHumRiKIBVFxrj4vXscH/1H9Y9mR
-	 dfFio7R/AOZqZTf48SlFJDltkyqIQFAsd77lTlBkkUOpooMuFFecBHO21bvOHaetBq87n
-	 FKMSgxsXignzjqpJUoApsg8fEy+3iLE7fHjuWNRCe0tmn7WavVUWRIRS6o5XnSuZBfjQv
-	 l9NvYPa4esviMH6f3oaQuspnr6ibbEQC3yMB1lk9jrHL0lYi+tdIv9ZEtw1hpiOxqfQLx
-	 OYWtkAYniH9ZwWcKjjiKLlHBCycu48xFV2nUm7pIgFXZUU2OzLu1X5TeJlfn/zmOY+w==
+	t=1796841181;
+	b=SeMEPH6aC+QnY2tq5W0cm8yS0buMW3NVWILUFkoLvpK+adDdx//Lb0Ip/+zZI0lVXu+Y
+	 xguNJp8Kl7wdMvEoAQLQLmMurXv6yNzNMZYyPOcYwe4BdZasc29ijuXgdKMunUl/jYGAA
+	 LnLuE93LP1EauWUDX3mlBWiLPsrr2KCxmneP6OtR+XT5GpDTlbwD9dX7i9hS5eQE+X2AV
+	 opwEw0tNn0JGYxEqiu8400fVutrvcqCS8yMJqavKZ2rsrD8oiCCPjdYigB480YQ3BowmZ
+	 rta03nD+LSsCcxcYpny+DWCtR37DZWsknj7rAbsUTgVtKOZRofONSuQv4uv7splgzhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840782;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=sM2n+byXcKo8DPCFzlVKAk2ptxOlz9fKuZhirTK/qUw=;
-	b=hE6vxQMZJRnx0AnUxmfN7gUXgACUOJLzp1RvB0+mrc341sBeVTbQZlKl+YAm9ufxU5b5
-	 hI398qYKaBkwTMCWBs06aHnIR3bPH2LgGuIFuFnhNas1QxW2Ju3agBQNMirrkGlhwwejk
-	 3ydf81zwcAvl7UedmhbbZSw9MgTVQXBGoOfAlSjd3OwEX3Wi/hEA8519RwAsLyjMomqWV
-	 Ve4N+hxO9k0BhHdQwHm/+EZPRC9oLwuWBnuZCy4IynFxBsvpB+7reKhDrCvlxZ1smVPoI
-	 Nf0dkvPenhTg/kxpI6fUXnFQFhfR/O4iqpiyhNPcIstXQkHLZWu2Z+RXEVeFz9f/Rhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841181;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=WhRT6zF0vjvfnzoRCQAhKmAmQ3ZkEFOnzKDeEhQfj0A=;
+	b=y11ZFnjMNn2jepJy4vf0B7lNSkhiSG1cF2V7VflHKGpXON9RGNTIqMtv6pcOfGbNqCEU
+	 N40kMXoTTTVZxrv/1uaHegQDZSAyVn3WtLkR0IewUCW+TA+vrTiIci7bmXRh3LihrMVYy
+	 RuiIimahnKBb+MozPJm1Q7hfOYVkuMhkgxHggdGc3KefLQF9b6b0JPyOOalUpe9MSe0YE
+	 9tb6eECxUHGBZg+nA7Ow2JlnVOsaAkVWAnEXxlJVEfPOrpOvpmQhUc/8pMKXpH1eTBHVO
+	 6edO73nc0nZXteGxm9m1F+bmVR3yAyjN10GpyflgvLhIcbXZtpeP3/F/5GHIpHKedrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FUydKKKQ;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kwTyCuxX;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8806F606A31A
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 18:26:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8806F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3374606A323
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 18:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3374606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FUydKKKQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796840781;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sM2n+byXcKo8DPCFzlVKAk2ptxOlz9fKuZhirTK/qUw=;
-	b=FUydKKKQQknpU/i3+EeMbbts0StvbkB8uK433vFRN3H4I8kRFl170YLi8sbZqSTQjmJ6aS
-	Hbg8mCoaGfq+rQzdtIWKdRd3nMwJ41u647wNIASuAg95JFebyfWnVP75SjmqAFFdlhWhiH
-	+3ADYodOjzQn123++5SIZ5MubKtI+kY=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-163-YmTCC1ixNEmlHWsDIEjQzw-1; Wed,
- 9 Dec 2026 18:26:13 +0000
-X-MC-Unique: YmTCC1ixNEmlHWsDIEjQzw-1
-X-Mimecast-MFC-AGG-ID: YmTCC1ixNEmlHWsDIEjQzw_1796840772
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 29B3A1845529;
-	Wed,  9 Dec 2026 18:26:12 +0000 (UTC)
-Received: from deparker-thinkpadp1gen2.rmtusca.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 389C61800669;
-	Wed,  9 Dec 2026 18:26:10 +0000 (UTC)
-From: Derek Parker <deparker@redhat.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	song@kernel.org,
-	jolsa@kernel.org,
-	oleg@redhat.com
-Subject: [RFC PATCH bpf-next 2/2] selftests/bpf: Test reading user floating-point registers
-Date: Wed,  9 Dec 2026 10:26:01 -0800
-Message-ID: <20261209182601.2492487-3-deparker@redhat.com>
-In-Reply-To: <20261209182601.2492487-1-deparker@redhat.com>
-References: <20261209182601.2492487-1-deparker@redhat.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kwTyCuxX
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-574f8578e48so1287548b6e.2
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 10:33:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796841180; x=1797445980; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WhRT6zF0vjvfnzoRCQAhKmAmQ3ZkEFOnzKDeEhQfj0A=;
+        b=kwTyCuxXxs+a/h0AVr7+XmqbJsChMKR/+iQZZLrNShqfKdTB7Q6PBIFAwZBzfwexsz
+         fidntAXFf3bZZ22P5FIs82meFP/1wWAFzSl/4tUO7inGcXVJUHApFhIk04lAmqrzHpD8
+         mI7oqstxmsymFl9vil54+zeT0BG6kAecnttrrqGEEhY9tYVKcmA98tkTznGVHnI1FVVM
+         rOCbqrmiHxnc02okR4HKrL0/M00VpDdZtqnpEsW5YYU3v0c8j7aEuFuZl3715ky27Tlm
+         +ZUGroX1h76p4XDTOBijx8uiya3yfTnjd8aVdXqDctF6hnzwYiXHCxzhVSlS3QGPiZ4M
+         UTjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796841180; x=1797445980;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WhRT6zF0vjvfnzoRCQAhKmAmQ3ZkEFOnzKDeEhQfj0A=;
+        b=lT5lcTeOXJ93cdUQYMCM+m9uhx+f39OJ+3f4dYPT9+OeI2K0f72M2y+Nwc5bCgeLx1
+         ylPpVpeD6AwWzdYkIN4Llgv4VPrgWiWvgDzSW9la0UsbvJW1vR6CU12yrhlg/s8lfxCa
+         BtmW53o8kXhZdix+/f+ZbqkLx3wiT/is2GQ2k5OXmcqwBlu/UyH3525FrmxCYS01p51c
+         h9D5bJS/yhnyo3KAwIU59JqGUviDYcAUML+4cEDeab2JO1qewSWo+wLaqRTZ2LMPS66Y
+         tUxPa2RnKGsI+ol9HxPEd4I18lJhMhVJi5JQYgDgvUQMn4AF3Sbg+AnnmV6FCsF99hzE
+         0fkA==
+X-Forwarded-Encrypted: i=1; AL+hErE7lqsZ4vBA7XLN2xSHYgjLnsmm4bF+KBZ4RgQ3MUmxnpLO46WGtG4HzhWMo5hV3+8v3LI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8iPqAA+6WYRXTNJNwKfuHyEHZ3uxy8jaZLbbb4lcrmbzvvY39a
+	OUMJEMeVB3gukwUIDtzXlBo5bMAfdknhMhtC4zMURqeoks6ussHczY1AYqYsm6dPL0cu+cJPuGu
+	KFRcw5rc/Lw==
+X-Received: from ilbdx6-n2.prod.google.com ([2002:a05:6e02:4206:20b0:54f:8d15:4dbc])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4fd2:b0:573:b907:d551
+ with SMTP id 5614622812f47-57f93b485f8mr2919296b6e.6.1796841179347; Wed, 09
+ Dec 2026 10:32:59 -0800 (PST)
+Date: Wed,  9 Dec 2026 10:32:19 -0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -83,279 +75,338 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209183232.2129429-1-bgardon@google.com>
+Subject: [PATCH bpf-next v5 00/13] mm: BPF OOM
+From: Ben Gardon <bgardon@google.com>
+To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Tejun Heo <tj@kernel.org>
+Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
+	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
+	Yafang Shao <laoar.shao@gmail.com>, Lian Wang <lianux.mm@gmail.com>, benbwgardon@gmail.com, 
+	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On x86-64 and arm64, read the registers of all eight floating-point
-arguments in one call at uprobe entry, and the return value register at
-return. Both architectures pass them in the low half of 16-byte
-registers: XMM0-XMM7, in struct fxregs_state, and V0-V7, in struct
-user_fpsimd_state. Check that a range past the end of the register set,
-or one whose end wraps around, gives -EINVAL.
+This series adds support for reactive BPF OOM handling, and a
+built-in systemd-oomd style policy.
 
-On every architecture, check that the kfunc returns -EOPNOTSUPP and
-zeroes the destination in a kprobe and a kprobe.multi probe on the
-getpgid syscall from the test thread, and returns -EAGAIN in a uprobe
-with interrupts disabled.
+Note: To keep this series manageable, I split off the proactive OOM
+pieces:
+ - bpf_mem_cgroup_raise_max()
+ - bpf_out_of_memory()
+ - PSI tracepoint integration
+ - Proactive free memory threshold policy
+into a separate follow-up series. This series covers only the
+BPF OOM struct ops foundation and a built-in reactive policy.
 
-In the verifier, check that dst__sz is bounded by the destination, that
-a non-context first argument is rejected, and that other program types
-can't call the kfunc.
+Motivation
+----------
 
-Signed-off-by: Derek Parker <deparker@redhat.com>
+OOM handling must strike a balance between reliability, so as not to get
+stuck, and flexibility, so it handles specific workloads well.
+
+The in-kernel OOM killer does not make good enough decisions to be
+relied on when hosts are intentionally overcommitted. Shakeel put it
+well in his reply to the v4 cover letter:
+
+  "The current kernel OOM killer is conservative by design. It acts only
+  when reclaim fails, and then it only knows processes, not workloads.
+  This can keep the system in an unusable state for hours and may kill a
+  random process of a potentially higher-priority workload."
+
+To work around that, many (Meta, Android, Google, etc.) have moved to
+userspace OOM daemons such as oomd [3], systemd-oomd [4], and lmkd,
+which better understand workloads and cgroup hierarchies. However, under
+the very conditions they are meant to protect against, userspace daemons
+stall. Again, from Shakeel:
+
+  "With the push for aggressive overcommit, they are reaching a breaking
+  point. At Meta, we see oomd stuck in memory reclaim in syscalls and
+  heap allocations, and stuck behind global locks like cgroup_mutex and
+  kernfs_rwsem. It gets stuck exactly when it is needed. Today we need a
+  reliable OOM killer with the same flexibility and high-level knowledge
+  as userspace OOM killers."
+
+Moving OOM policy to BPF stops the OOM handler from getting stuck and
+makes it easier to enlighten. Past attempts to add more OOM heuristics
+to the kernel [1][2] showed that victim selection depends heavily on
+workload mix, NUMA topology, and cgroup hierarchy layout. In other
+words, there's no one-size-fits-all solution. Exposing a cgroup
+struct_ops interface (CGROUP_OOM_OPS / struct bpf_oom_ops) creates
+flexibility while keeping the existing kernel OOM killer as a simple,
+reliable fallback.
+
+This series, part 1 in a larger effort, delivers BPF for reactive OOMs
+and lays the foundation for proactive OOM handling.
+
+To make BPF OOM immediately usable without requiring clang or kernel
+sources on target machines, patches 8-12 provide a built-in
+systemd-oomd style policy compiled as an lskel. It is disabled and
+unloaded by default, can be enabled at boot via
+bpf_preload_oomd.enabled=1 or at runtime via
+/sys/module/bpf_preload_oomd/parameters/enabled, and can always be
+overridden by user-loaded bpf_oom_ops policies.
+
+Series Overview
+---------------
+
+- Patches 1-3: BPF preparation
+  - Mark struct oom_control::memcg as TRUSTED_OR_NULL
+  - Fix a -Wunused-value warning in the !CONFIG_BPF_SYSCALL
+    register_bpf_struct_ops() stub
+  - Add an is_kfunc_allowed() verifier hook for struct_ops programs
+- Patches 4-7: Core reactive BPF OOM infrastructure
+  - CGROUP_OOM_OPS struct_ops
+  - bpf_oom_kill_process() kfunc
+  - Cgroup hierarchy handling selftest
+  - Verifier negative tests
+- Patches 8-12: Built-in systemd-oomd style BPF OOM policy
+  - Kernel-internal cgroup struct_ops attach helper
+  - Standalone policy source under
+    kernel/bpf/preload/oom/reactive-systemd-oomd/
+  - Generated little/big endian lskel headers
+  - Lazy-loaded bpf_preload_oomd loader with bpffs map pinning
+  - User/built-in selftests
+- Patch 13: Documentation/bpf/bpf_oom.rst.
+
+Base Tree, Testing & Tooling
+----------------------------
+
+This series is based on bpf-next/master (commit c846c98451b9), which
+provides struct_ops support in light skeletons (commit 466ae6570ce8).
+
+Testing:
+- Built with LLVM=1, CONFIG_WERROR=y, CONFIG_PROVE_LOCKING=y, and
+  CONFIG_DEBUG_ATOMIC_SLEEP=y.
+- Ran BPF OOM selftests in virtme-ng (--cpus 4, --memory 4G) via
+  test_progs -t oom across oom, oomd (user_oomd and builtin_oomd), and
+  oom_neg (3 verifier rejection subtests) with zero lockdep,
+  atomic-sleep, or kernel warnings.
+
+Gemini was used to help implement the built-in lskel policy loader,
+split the proactive series, address v4 review feedback, run
+pre-submission reviews, and draft this cover letter and v5 changelog.
+Everything has been reviewed and verified by hand.
+
+[1]: https://lwn.net/ml/linux-kernel/20230810081319.65668-1-zhouchuyi@bytedance.com/
+[2]: https://lore.kernel.org/lkml/20171130152824.1591-1-guro@fb.com/
+[3]: https://github.com/facebookincubator/oomd
+[4]: https://www.freedesktop.org/software/systemd/man/latest/systemd-oomd.service.html
+[5]: https://lore.kernel.org/all/20260917200542.3689605-1-ameryhung@gmail.com/
+
 ---
- .../bpf/prog_tests/uprobe_user_fpregs.c       | 73 +++++++++++++++
- .../selftests/bpf/prog_tests/verifier.c       |  2 +
- .../selftests/bpf/progs/uprobe_user_fpregs.c  | 90 +++++++++++++++++++
- .../bpf/progs/verifier_user_fpregs.c          | 41 +++++++++
- 4 files changed, 206 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/uprobe_user_fpregs.c
- create mode 100644 tools/testing/selftests/bpf/progs/uprobe_user_fpregs.c
- create mode 100644 tools/testing/selftests/bpf/progs/verifier_user_fpregs.c
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_user_fpregs.c b/tools/testing/selftests/bpf/prog_tests/uprobe_user_fpregs.c
-new file mode 100644
-index 000000000000..0a260bfa1580
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/uprobe_user_fpregs.c
-@@ -0,0 +1,73 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <test_progs.h>
-+#include "uprobe_user_fpregs.skel.h"
-+
-+/* __weak stops inlining and constant propagation into the arguments. */
-+__weak double user_fpregs_trigger_fp8(double a, double b, double c, double d,
-+				      double e, double f, double g, double h)
-+{
-+	return a + b + c + d + e + f + g + h;
-+}
-+
-+static void subtest_uprobe(struct uprobe_user_fpregs *skel)
-+{
-+#if defined(__x86_64__) || defined(__aarch64__)
-+	static const double in[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
-+	double sum;
-+	int i;
-+
-+	sum = user_fpregs_trigger_fp8(in[0], in[1], in[2], in[3],
-+				      in[4], in[5], in[6], in[7]);
-+	ASSERT_EQ(skel->bss->args_rc, 0, "args_rc");
-+	/* Each argument is in the low half of its 16-byte register. */
-+	for (i = 0; i < ARRAY_SIZE(in); i++)
-+		ASSERT_MEMEQ(&skel->bss->args[2 * i], &in[i], sizeof(in[i]), "arg");
-+	ASSERT_EQ(skel->bss->ret_rc, 0, "ret_rc");
-+	ASSERT_MEMEQ(&skel->bss->ret_val, &sum, sizeof(sum), "ret_val");
-+	ASSERT_EQ(skel->bss->past_end_rc, -EINVAL, "past_end_rc");
-+	ASSERT_EQ(skel->bss->wrap_rc, -EINVAL, "wrap_rc");
-+#else
-+	test__skip();
-+#endif
-+}
-+
-+/* With interrupts disabled, the kfunc must not call the FP regset getters. */
-+static void subtest_irqs_disabled(struct uprobe_user_fpregs *skel)
-+{
-+	skel->bss->irq_rc = 0;
-+	user_fpregs_trigger_fp8(1, 2, 3, 4, 5, 6, 7, 8);
-+	ASSERT_EQ(skel->bss->irq_rc, -EAGAIN, "irq_rc");
-+}
-+
-+/* Kernel probes must not read user registers; the destination is zeroed. */
-+static void subtest_kprobe_refused(struct uprobe_user_fpregs *skel)
-+{
-+	syscall(__NR_getpgid, 0);
-+	ASSERT_EQ(skel->bss->kprobe_rc, -EOPNOTSUPP, "kprobe_rc");
-+	ASSERT_EQ(skel->bss->kprobe_val, 0, "kprobe_val");
-+	ASSERT_EQ(skel->bss->kmulti_rc, -EOPNOTSUPP, "kmulti_rc");
-+	ASSERT_EQ(skel->bss->kmulti_val, 0, "kmulti_val");
-+}
-+
-+void test_uprobe_user_fpregs(void)
-+{
-+	struct uprobe_user_fpregs *skel;
-+
-+	skel = uprobe_user_fpregs__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+
-+	skel->bss->tid = sys_gettid();
-+	if (!ASSERT_OK(uprobe_user_fpregs__attach(skel), "attach"))
-+		goto cleanup;
-+
-+	if (test__start_subtest("uprobe"))
-+		subtest_uprobe(skel);
-+	if (test__start_subtest("irqs_disabled"))
-+		subtest_irqs_disabled(skel);
-+	if (test__start_subtest("kprobe_refused"))
-+		subtest_kprobe_refused(skel);
-+
-+cleanup:
-+	uprobe_user_fpregs__destroy(skel);
-+}
-diff --git a/tools/testing/selftests/bpf/prog_tests/verifier.c b/tools/testing/selftests/bpf/prog_tests/verifier.c
-index f6bc573886b4..b0a380b860b8 100644
---- a/tools/testing/selftests/bpf/prog_tests/verifier.c
-+++ b/tools/testing/selftests/bpf/prog_tests/verifier.c
-@@ -156,6 +156,7 @@
- #include "verifier_unwind.skel.h"
- #include "verifier_unpriv_perf.skel.h"
- #include "verifier_uprobe_write_ctx.skel.h"
-+#include "verifier_user_fpregs.skel.h"
- #include "verifier_value_adj_spill.skel.h"
- #include "verifier_value.skel.h"
- #include "verifier_value_illegal_alu.skel.h"
-@@ -385,6 +386,7 @@ void test_verifier_unpriv(void)               { RUN(verifier_unpriv); }
- void test_verifier_unwind(void)               { RUN(verifier_unwind); }
- void test_verifier_unpriv_perf(void)          { RUN(verifier_unpriv_perf); }
- void test_verifier_uprobe_write_ctx(void)     { RUN(verifier_uprobe_write_ctx); }
-+void test_verifier_user_fpregs(void)          { RUN(verifier_user_fpregs); }
- void test_verifier_value_adj_spill(void)      { RUN(verifier_value_adj_spill); }
- void test_verifier_value(void)                { RUN(verifier_value); }
- void test_verifier_value_illegal_alu(void)    { RUN(verifier_value_illegal_alu); }
-diff --git a/tools/testing/selftests/bpf/progs/uprobe_user_fpregs.c b/tools/testing/selftests/bpf/progs/uprobe_user_fpregs.c
-new file mode 100644
-index 000000000000..7b910bbb751f
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/uprobe_user_fpregs.c
-@@ -0,0 +1,90 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+#include "bpf_misc.h"
-+
-+char _license[] SEC("license") = "GPL";
-+
-+/*
-+ * Where NT_PRFPREG keeps the 16-byte register of the nth FP argument, for the
-+ * architectures the uprobe subtest runs on.
-+ */
-+#if defined(__TARGET_ARCH_x86)
-+#define FP_ARG_OFFSET(n) (offsetof(struct fxregs_state, xmm_space) + 16 * (n))
-+#define FPREGS_SIZE	sizeof(struct fxregs_state)
-+#elif defined(__TARGET_ARCH_arm64)
-+#define FP_ARG_OFFSET(n) (offsetof(struct user_fpsimd_state, vregs) + 16 * (n))
-+#define FPREGS_SIZE	sizeof(struct user_fpsimd_state)
-+#else
-+#define FP_ARG_OFFSET(n) 0
-+#define FPREGS_SIZE	0
-+#endif
-+
-+int tid;
-+
-+__u64 args[16];		/* the 16-byte registers of the first 8 FP arguments */
-+int args_rc;
-+int past_end_rc;
-+int wrap_rc;
-+
-+SEC("uprobe//proc/self/exe:user_fpregs_trigger_fp8")
-+int BPF_UPROBE(handle_entry)
-+{
-+	__u64 buf[2];
-+
-+	args_rc = bpf_get_user_fpregs(ctx, args, sizeof(args), FP_ARG_OFFSET(0));
-+	past_end_rc = bpf_get_user_fpregs(ctx, buf, sizeof(buf), FPREGS_SIZE - 8);
-+	wrap_rc = bpf_get_user_fpregs(ctx, buf, sizeof(buf), 0xfffffff8);
-+	return 0;
-+}
-+
-+__u64 ret_val;
-+int ret_rc;
-+
-+SEC("uretprobe//proc/self/exe:user_fpregs_trigger_fp8")
-+int BPF_URETPROBE(handle_return)
-+{
-+	ret_rc = bpf_get_user_fpregs(ctx, &ret_val, sizeof(ret_val), FP_ARG_OFFSET(0));
-+	return 0;
-+}
-+
-+int irq_rc;
-+
-+SEC("uprobe//proc/self/exe:user_fpregs_trigger_fp8")
-+int BPF_UPROBE(handle_irqs_off)
-+{
-+	unsigned long flags;
-+	__u64 v;
-+
-+	bpf_local_irq_save(&flags);
-+	irq_rc = bpf_get_user_fpregs(ctx, &v, sizeof(v), 0);
-+	bpf_local_irq_restore(&flags);
-+	return 0;
-+}
-+
-+int kprobe_rc;
-+__u64 kprobe_val;
-+
-+SEC("kprobe/" SYS_PREFIX "sys_getpgid")
-+int kernel_probe(struct pt_regs *ctx)
-+{
-+	if ((__u32)bpf_get_current_pid_tgid() != tid)
-+		return 0;
-+	kprobe_val = 42;
-+	kprobe_rc = bpf_get_user_fpregs(ctx, &kprobe_val, sizeof(kprobe_val), 0);
-+	return 0;
-+}
-+
-+int kmulti_rc;
-+__u64 kmulti_val;
-+
-+SEC("kprobe.multi/" SYS_PREFIX "sys_getpgid")
-+int kernel_multi_probe(struct pt_regs *ctx)
-+{
-+	if ((__u32)bpf_get_current_pid_tgid() != tid)
-+		return 0;
-+	kmulti_val = 42;
-+	kmulti_rc = bpf_get_user_fpregs(ctx, &kmulti_val, sizeof(kmulti_val), 0);
-+	return 0;
-+}
-diff --git a/tools/testing/selftests/bpf/progs/verifier_user_fpregs.c b/tools/testing/selftests/bpf/progs/verifier_user_fpregs.c
-new file mode 100644
-index 000000000000..82744190ee3e
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/verifier_user_fpregs.c
-@@ -0,0 +1,41 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+#include "bpf_misc.h"
-+
-+SEC("uprobe")
-+__description("bpf_get_user_fpregs: dst__sz past the end of the stack is rejected")
-+__failure __msg("R2 and R3 memory, len pair leads to invalid memory access")
-+int user_fpregs_overflow(void *ctx)
-+{
-+	__u64 v = 0;
-+
-+	/* 16 bytes into an 8-byte stack variable */
-+	bpf_get_user_fpregs(ctx, &v, 16, 0);
-+	return 0;
-+}
-+
-+SEC("uprobe")
-+__description("bpf_get_user_fpregs: a non-context pointer is rejected")
-+__failure __msg("R1 type=fp expected=ctx")
-+int user_fpregs_fake_ctx(void *ctx)
-+{
-+	__u64 regs[32] = {};
-+	__u64 v = 0;
-+
-+	bpf_get_user_fpregs((void *)regs, &v, sizeof(v), 0);
-+	return 0;
-+}
-+
-+SEC("tc")
-+__description("bpf_get_user_fpregs: not available to non-kprobe program types")
-+__failure __msg("calling kernel function bpf_get_user_fpregs is not allowed")
-+int user_fpregs_wrong_prog_type(void *ctx)
-+{
-+	__u64 v = 0;
-+
-+	bpf_get_user_fpregs(ctx, &v, sizeof(v), 0);
-+	return 0;
-+}
-+
-+char _license[] SEC("license") = "GPL";
+Changelog
+---------
+
+v5:
+  1) Split off proactive OOM patches (bpf_mem_cgroup_raise_max(),
+     bpf_out_of_memory(), PSI tracepoint integration, and proactive free
+     memory threshold policy) into a separate follow-up series to make
+     this reactive series smaller and easier to review.
+  2) Added a built-in systemd-oomd style BPF OOM policy under
+     kernel/bpf/preload/oom/reactive-systemd-oomd/ using precompiled
+     light skeletons, with a lazy-loaded bpf_preload_oomd loader
+     (disabled/unloaded by default; enabled via
+     bpf_preload_oomd.enabled=1 or sysfs) and bpffs map pinning (Alexei
+     Starovoitov).
+  3) Extracted cgroup_bpf_struct_ops_attach_cgroup() so built-in cgroup
+     struct_ops policies can attach to the root cgroup without
+     overloading target_fd == 0 in UAPI.
+  4) Added is_kfunc_allowed() hook to struct bpf_verifier_ops (split
+     into a standalone prep patch) and rejected sleepable/dual-mode
+     kfuncs in non-sleepable bpf_oom_ops callbacks, with dedicated
+     verifier negative tests.
+  5) Fixed -Wunused-value warning in the !CONFIG_BPF_SYSCALL
+     register_bpf_struct_ops() stub.
+  6) Deduplicated test_oomd.c to include
+     kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.bpf.c directly
+     and added the builtin_oomd selftest subtest.
+  v4: https://lore.kernel.org/all/20261202210415.517651-1-bgardon@google.com/
+
+v4:
+  1) Taken over from Roman Gushchin by Ben Gardon.
+  2) Rebased on top of cgroup struct_ops attachment infrastructure.
+     (commit 369d9dcd8fb8, Martin KaFai Lau, Amery Hung [5]) Dropped custom
+     cgroup struct_ops link patches, adopted CGROUP_OOM_OPS.
+  3) Dropped mem_cgroup_get_from_ino() and read_cgroup_file() selftest
+     helper patches (both merged upstream via Shakeel Butt and Jiayuan
+     Chen), and split the standalone libbpf -ENOMEM bugfix out to target
+     the bpf tree separately.
+  4) Dropped bpf_task_is_oom_victim() kfunc in favor of reading
+     task->signal->oom_mm directly (Matt Bobrowski, Alexei
+     Starovoitov, Michal Hocko).
+  5) Dropped oc->bpf_memory_freed dual-reporting check so handlers can
+     return > 0 to back off while a previously selected task exits
+     (Michal Hocko); treat only positive return values as handled so
+     negative errnos delegate cleanly.
+  6) Bypassed bpf_handle_oom() on SysRq-triggered OOMs (is_sysrq_oom(oc))
+     so SysRq-f remains an unconditional failsafe (Michal Hocko).
+  7) Hardened bpf_oom_ops: added .validate requiring
+     handle_out_of_memory, validated ops->name with bpf_obj_name_cpy(),
+     switched bpf_oom_func_proto() from tracing_prog_func_proto() to
+     curated bpf_base_func_proto(), walked offline cgroups up to the
+     nearest online ancestor, added lockdep_assert_held(&oom_lock), and
+     encapsulated sleepable RCU Tasks Trace helpers in
+     include/linux/bpf-cgroup.h.
+  8) Hardened bpf_oom_kill_process(): switched to find_lock_task_mm()
+     with MMF_OOM_SKIP and OOM_SCORE_ADJ_MIN checks under task_lock(),
+     enforced oc->memcg hierarchy containment via
+     mem_cgroup_task_in_hierarchy(), and fixed
+     bpf_oom_kfunc_filter() to check set membership with default-deny
+     (Martin KaFai Lau).
+  9) Hardened bpf_out_of_memory(): registered directly on
+     BPF_PROG_TYPE_SYSCALL and BPF_PROG_TYPE_TRACING (restricted to
+     BPF_TRACE_RAW_TP on btf_trace_psi_avgs_work_tp under
+     CONFIG_PSI && CONFIG_BPF_EVENTS), moved BPF_OOM_FLAGS_ALL outside
+     enum bpf_oom_flags, added oc->bpf_declared to prevent panic() and
+     sysctl_oom_kill_allocating_task, clamped oc->totalpages in
+     constrained_alloc(), normalized root_mem_cgroup to NULL, rejected
+     dying memcgs, and accounted MEMCG_OOM.
+  10) Switched psi_avgs_work from TRACE_EVENT() to bare DECLARE_TRACE()
+      (psi_avgs_work_tp) to avoid exporting a pointer-only tracefs ABI,
+      added include/trace/events/psi.h to MAINTAINERS, and guarded
+      psi_group::cgroup_id with CONFIG_CGROUPS.
+  11) Generalized selftests for parallel/multi-CPU execution (serial_test_*,
+      pipe-synchronized pre-allocation without cgroup freezing, SIGKILL
+      and runtime PSI checks).
+  12) Added systemd-oomd style BPF OOM policy selftest (Alexei
+      Starovoitov, Roman Gushchin).
+  13) Added bpf_oom_proactive_kill() for proactive OOM prevention without
+      select_bad_process() fallback or dump_header() noise, with selftest
+      and negative/verifier kfunc tests.
+  14) Added bpf_mem_cgroup_raise_max() kfunc in mm/bpf_memcontrol.c for
+      non-destructive memcg limit expansion during OOM (Michal Hocko),
+      with cgroup v2 and v1 support and selftest.
+  15) Added Documentation/bpf/bpf_oom.rst (Michal Hocko, Matt Bobrowski,
+      Hao Ge).
+  v3: https://lore.kernel.org/all/20260127024421.494929-1-roman.gushchin@linux.dev/
+
+v3:
+  1) Replaced bpf_psi struct ops with a tracepoint in psi_avgs_work() (Tejun H.)
+  2) Updated bpf_oom struct ops:
+     - removed bpf_oom_ctx, passing bpf_struct_ops_link instead (by Alexei S.)
+     - removed handle_cgroup_offline callback.
+  3) Updated kfuncs:
+     - bpf_out_of_memory() dropped constraint_text argument (by Michal H.)
+     - bpf_oom_kill_process() added check for OOM_SCORE_ADJ_MIN.
+  4) Libbpf: updated bpf_map__attach_struct_ops_opts to use target_fd. (by Alexei S.)
+  v2: https://lore.kernel.org/all/20251027231727.472628-1-roman.gushchin@linux.dev/
+
+v2:
+  1) A single bpf_oom can be attached system-wide and a single bpf_oom per memcg.
+     (by Alexei Starovoitov)
+  2) Initial support for attaching struct ops to cgroups (Martin KaFai Lau,
+     Andrii Nakryiko and others)
+  3) bpf memcontrol kfuncs enhancements and tests (co-developed by JP Kobryn)
+  4) Many small-ish fixes and cleanups (suggested by Andrew Morton, Suren Baghdasaryan,
+     Andrii Nakryiko and Kumar Kartikeya Dwivedi)
+  5) bpf_out_of_memory() is taking u64 flags instead of bool wait_on_oom_lock
+     (suggested by Kumar Kartikeya Dwivedi)
+  6) bpf_get_mem_cgroup() got KF_RCU flag (suggested by Kumar Kartikeya Dwivedi)
+  7) cgroup online and offline callbacks for bpf_psi, cgroup offline for bpf_oom
+  v1: https://lore.kernel.org/all/20250818170136.209169-1-roman.gushchin@linux.dev/
+
+v1:
+  1) Both OOM and PSI parts are now implemented using bpf struct ops,
+     providing a path for future extensions (suggested by Kumar Kartikeya Dwivedi,
+     Song Liu and Matt Bobrowski)
+  2) It's possible to create PSI triggers from BPF, no need for an additional
+     userspace agent. (suggested by Suren Baghdasaryan)
+     Also there is now a callback for the cgroup release event.
+  3) Added an ability to block on oom_lock instead of bailing out (suggested by Michal Hocko)
+  4) Added bpf_task_is_oom_victim (suggested by Michal Hocko)
+  5) PSI callbacks are scheduled using a separate workqueue (suggested by Suren Baghdasaryan)
+
+RFC:
+  https://lwn.net/ml/all/20250428033617.3797686-1-roman.gushchin@linux.dev/
+
+Ben Gardon (8):
+  bpf: fix -Wunused-value warning in register_bpf_struct_ops() stub
+  bpf: add is_kfunc_allowed() hook to struct bpf_verifier_ops
+  selftests/bpf: Add verifier negative tests for BPF OOM ops
+  bpf, cgroup: add kernel-internal cgroup struct_ops attach helper
+  bpf, preload: add systemd-oomd style BPF OOM policy source
+  bpf, preload: add generated lskel headers for BPF OOM policy
+  bpf, preload: add bpf_preload_oomd loader and bpffs pinning
+  Documentation/bpf: Document BPF OOM handling and kfuncs
+
+Roman Gushchin (5):
+  bpf: mark struct oom_control's memcg field as TRUSTED_OR_NULL
+  mm, bpf: introduce BPF OOM struct ops
+  mm, bpf: introduce bpf_oom_kill_process() BPF kfunc
+  selftests/bpf: Add BPF OOM struct ops test
+  selftests/bpf: Add systemd-oomd style OOM policy test
+
+ Documentation/bpf/bpf_oom.rst                 |  117 ++
+ Documentation/bpf/index.rst                   |    1 +
+ MAINTAINERS                                   |    3 +
+ include/linux/bpf-cgroup-defs.h               |    1 +
+ include/linux/bpf-cgroup.h                    |   25 +-
+ include/linux/bpf.h                           |    6 +-
+ include/linux/bpf_oom.h                       |   44 +
+ include/linux/memcontrol.h                    |   20 +
+ include/linux/oom.h                           |   17 +
+ kernel/bpf/cgroup.c                           |  148 +-
+ kernel/bpf/inode.c                            |   61 +-
+ kernel/bpf/preload/Kconfig                    |   13 +
+ kernel/bpf/preload/Makefile                   |    4 +
+ kernel/bpf/preload/bpf_preload.h              |   16 +
+ .../bpf_preload_reactive_systemd_oomd.c       |  244 ++++
+ .../oom/reactive-systemd-oomd/.gitignore      |    1 +
+ .../oom/reactive-systemd-oomd/Makefile        |   67 +
+ .../preload/oom/reactive-systemd-oomd/README  |    5 +
+ .../oom/reactive-systemd-oomd/oomd.bpf.c      |  555 +++++++
+ .../preload/oom/reactive-systemd-oomd/oomd.h  |   30 +
+ .../oomd.lskel-big-endian.h                   | 1289 ++++++++++++++++
+ .../oomd.lskel-little-endian.h                | 1290 +++++++++++++++++
+ kernel/bpf/verifier.c                         |   28 +
+ mm/Makefile                                   |    3 +
+ mm/bpf_oom.c                                  |  214 +++
+ mm/oom_kill.c                                 |  117 ++
+ tools/testing/selftests/bpf/Makefile.skel     |    3 +
+ tools/testing/selftests/bpf/config            |    2 +
+ .../selftests/bpf/prog_tests/memory_holder.h  |  158 ++
+ .../selftests/bpf/prog_tests/test_oom.c       |  222 +++
+ .../selftests/bpf/prog_tests/test_oom_neg.c   |   12 +
+ .../selftests/bpf/prog_tests/test_oomd.c      |  408 ++++++
+ tools/testing/selftests/bpf/progs/test_oom.c  |  132 ++
+ .../bpf/progs/test_oom_fail_ops_dual_mode.c   |   23 +
+ .../bpf/progs/test_oom_fail_ops_sleepable.c   |   24 +
+ .../bpf/progs/test_oom_fail_syscall.c         |   15 +
+ tools/testing/selftests/bpf/progs/test_oomd.c |    2 +
+ 37 files changed, 5268 insertions(+), 52 deletions(-)
+ create mode 100644 Documentation/bpf/bpf_oom.rst
+ create mode 100644 include/linux/bpf_oom.h
+ create mode 100644 kernel/bpf/preload/bpf_preload_reactive_systemd_oomd.c
+ create mode 100644 kernel/bpf/preload/oom/reactive-systemd-oomd/.gitignore
+ create mode 100644 kernel/bpf/preload/oom/reactive-systemd-oomd/Makefile
+ create mode 100644 kernel/bpf/preload/oom/reactive-systemd-oomd/README
+ create mode 100644 kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.bpf.c
+ create mode 100644 kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.h
+ create mode 100644 kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.lskel-big-endian.h
+ create mode 100644 kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.lskel-little-endian.h
+ create mode 100644 mm/bpf_oom.c
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/memory_holder.h
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/test_oom.c
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/test_oomd.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oomd.c
+
+
+base-commit: c846c98451b96c2e3f0e7f792f7b3424b3b03479
 -- 
-2.56.1
-
+2.56.1.987.g2ec0ab4260-goog
