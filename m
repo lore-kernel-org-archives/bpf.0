@@ -1,67 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796797464;
-	b=qFsvm+R9GilQBJDKGyjVWEFDXNOcHfF4acBBVKC5daN+7Y7GDGKtOydRgU9qKrAhKc6P
-	 HVx+98vcOlvp1504Y5mQPDdiz0YVyix2eDXB3hh0/oxnVltzZ86832EMMfBmQj8sXGCK6
-	 SKMVwG4zxzdFbhcvvFD+AKDtitvt+129JCfzR9TIYbbGF9c8824z6Jvw0E6TTyGOktMu9
-	 GjO0bNQZIfpmW9LIQsbBydAns0r6g1dWXcqlFOFIk2dOtNCsILvIpVd3/27yx/75Ui2y7
-	 w+6IlvRY9/SiBeIUdiSyB/kS4SHicpdMlYMsN/llXv9we513UgeHlRJ6UbRnPwpK6VA==
+	t=1796798934;
+	b=ZwD27MPmfQcZrnlYaXjilQxxVBXGrnWuQTfGfj5BIfaU5iJ8xkMVeE/027pDkjLFJ6Qf
+	 V2JHTne9NgXnPwxg7gzbZPlWxCI7P1LT9oQVnznKtwa36ry/u0CvddzlVEwoWnsNSELl9
+	 0pcQgQX9O31wvb3SrElJEQxRWn8tE+QUw6KycqXyrF5l0ajmDFZgfGP3qgn0mPutB8MEi
+	 38jOvEk0Ndp1ydg8rDXDcbid1WrU3Bx43V8OG5+oE4lYB3LjQH7HSCq7lScB7imMcxG9k
+	 UVmpwyf83tu6Mpzd4d5mFE//Tzgbz4Oq4JhbZgibIYZdpqCgDzqoCuAq8eF/KSXUxTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796797464;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vWROA82h6SWfPKyI6b5fLl0/DSbN6PXR8Med7udAK3Y=;
-	b=u+TGfPZzBY5ITxkB60zNeAfxJGow1P+oJ3f+JCyG6vsH3y4Wukq12BEl50HhjBL9qici
-	 IR1YbhJ2OVPDBE7IXNWYPcNVCmuAF9LtrTnpk315CvcFGI0ec2Ws03T4kHAN5YqnrnHWl
-	 DGxgl+giUHxIvM20j/bcyxYAn3gs1tJSHYKKkphg2Zcz57F8K5BE7ew6dM/e8j1BMCoQD
-	 Jl/G59qEE1dHvKF6SGe4FTDoFU0eNKH4a/xmaJsU/nB+3TkdJ6WKTU9oBT7BGXLJcPsYo
-	 4Bg9ZwMTihyYKvhSuLcAYqxadCiFLJUZ/B31yCFRWt4vsmY9Yucxz+a214j3QBxGc+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798934;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JTvX/6m9UAFDYkYi24bGRlU3I9Xua0ym5GCbGJ+RvSM=;
+	b=yLEsGDAYDBPEl6NKbl2UBPfWF5KTO7dlEyA/W+O6AT8Qvd+6M7UYO11uM8Y9LrxJlD9A
+	 0bw90PgYhjzury3SEdjcqcMPhI+brHYb2Qku7+JjKY0UBennlakQlnvmGL6y0f7wLerFH
+	 vnWqJbOMEPa0hgLX2Q8LbWLVzfIsTpa4h1R6xNdzm5OHD+IL+VSgw1SsMxDs/vOzam8Tr
+	 xgre9dZk0MfCQseUmp+eiwatbbLmPeA2wCrSsX9hnU43WvcPn5pahuGb+xLdNENIO1U05
+	 xC08+L6iLVeI+gcrVhi5NCjgsV3YQXhRAjag+V2EFvY/89B76yOaRa8Sxh+Q1/Z0C+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOeKoDYl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7RuI+N+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81830606A335;
-	Wed,  9 Dec 2026 06:24:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D4C7606A32D;
+	Wed,  9 Dec 2026 06:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOeKoDYl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C711A1F0092B;
-	Wed,  9 Dec 2026 06:24:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7RuI+N+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FED71F00936;
+	Wed,  9 Dec 2026 06:48:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796797464;
-	bh=vWROA82h6SWfPKyI6b5fLl0/DSbN6PXR8Med7udAK3Y=;
-	h=From:To:Cc:Subject:Date;
-	b=OOeKoDYl4btp59IfEENXFi+6vNQQudUDAoIxwupnTuPgZm5QjZ1RW8RP/QI83uM2E
-	 FkdejVPATn9SrZk1Ilu5thC1hsXspqkSGPatKMVQgDMPpSCcGZzM+9FW0WYw/2bEgw
-	 fjESvA1Z1tEh8S5XeYMAt/+AgKBj9HF710iaFBQQISt52aylDCNlO6b13GrKd0zf7+
-	 R7lLoVfURf2PIv7D/M7J2qIem5ZIuCQYvfbUGErKLerDBBG6OZwrrCxJjiMjXEfvj/
-	 1X3OGEda3+EeCXbENjr5lx/qarIvV5plWm+bDEalso5lxF4yFfSoKw9KB+wwPKETKj
-	 X2St0hG8uPFUg==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Simon Horman <horms@kernel.org>,
-	Jonathan Lemon <jonathan.lemon@gmail.com>,
-	Jason Xing <kerneljasonxing@gmail.com>
-Subject: [PATCH net v2] xsk: Annotate the lockless accesses of cached_need_wakeup
-Date: Wed,  9 Dec 2026 07:24:14 +0100
-Message-ID: <20261209062415.1395606-1-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	s=k20260515; t=1796798933;
+	bh=JTvX/6m9UAFDYkYi24bGRlU3I9Xua0ym5GCbGJ+RvSM=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=M7RuI+N+0Sxu3Kj1N6eH3+Ibd3NKMTjPwC8m5Q/+jnWkIQxUre/WbJfQxvDC2hqjC
+	 HLI/M6U1zXZn+yhb2DB+abOSe/JA8iYC1v5DIoFbD9Bb/Hk6+SwaZyRWu+CrR5cdWk
+	 xSZsm+f2eN+t635xubD8i1kDvJ1w4bDIDWZ0GgaKnbx1zPHvO4oJrMynqEQ1OKJERY
+	 0ptNqOPIHqraq55fCic7GYNrTxVlPdStm4gXRPpBvCbbQiAKL1IiqIZOijErWREKt4
+	 AR0Muat9tl1g2fB5AJEAFw5K8fpvihWBNZtz86JQRWXB335TDL8zhsvoXFX45OyQAn
+	 wtK3aodSfwaQA==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, sdf@fomichev.me,
+ horms@kernel.org, jonathan.lemon@gmail.com
+Subject: Re: [PATCH net] xsk: Annotate the lockless accesses of
+ cached_need_wakeup
+In-Reply-To: <179674903763.3148.13566808327437959843@kernel.org>
+References: <20261207160128.3797634-1-bjorn@kernel.org>
+ <179674903763.3148.13566808327437959843@kernel.org>
+Date: Wed, 09 Dec 2026 07:48:51 +0100
+Message-ID: <87mrqfx830.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -71,198 +63,155 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Drivers set and clear the need_wakeup flags of a buffer pool from
-their NAPI, while sendmsg, recvmsg and poll read them without a lock.
-Currently, the RX and TX flags share one byte, and all accesses are
-plain. RX and TX may run in different NAPIs, as on igb with separate
-RX and TX vectors. Then the helpers of one direction read the byte
-while the other changes it, and two updates at once could lose one.
+netdev-bot+sashiko@kernel.org writes:
 
-KCSAN reports the race with igb in zero-copy mode:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 (1) =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>
+> - [High] The patch assumes cached_need_wakeup has one writer at a time.
+>
+> Pre-existing issues:
+> - [Medium] In xsk_set_rx_need_wakeup() and xsk_set_tx_need_wakeup(), the
+>   user-visible ring flag (fq->ring->flags or xs->tx->ring->flags |=3D=E2=
+=80=A6
+>
+> --
+>
+> xsk: Annotate the lockless accesses of cached_need_wakeup
+>
+> This patch changes the stores to pool->cached_need_wakeup in the set and
+> clear need_wakeup helpers to WRITE_ONCE(). The readers in __xsk_sendmsg(),
+> __xsk_recvmsg() and xsk_poll() now use READ_ONCE(), and xsk_poll() reads
+> the value only once. It targets a KCSAN data-race report between igb's
+> NAPI and xsk_poll().
+>
+>> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+>> index 48a835e535188..df195d31e11ff 100644
+>> --- a/net/xdp/xsk.c
+>> +++ b/net/xdp/xsk.c
+>> @@ -54,7 +54,8 @@ void xsk_set_rx_need_wakeup(struct xsk_buff_pool *pool)
+>>  		return;
+>>=20=20
+>>  	pool->fq->ring->flags |=3D XDP_RING_NEED_WAKEUP;
+>> -	pool->cached_need_wakeup |=3D XDP_WAKEUP_RX;
+>> +	WRITE_ONCE(pool->cached_need_wakeup,
+>> +		   pool->cached_need_wakeup | XDP_WAKEUP_RX);
+>>  }
+>>  EXPORT_SYMBOL(xsk_set_rx_need_wakeup);
+>
+> [Severity: Medium]
+> This is a pre-existing issue and was not introduced by this patch, but
+> is there an ordering problem between these two stores?
 
-  BUG: KCSAN: data-race in xsk_clear_rx_need_wakeup / xsk_poll
+[...]
 
-  read-write to 0xffff0000ca569ba5 of 1 bytes by interrupt on cpu 0:
-   xsk_clear_rx_need_wakeup+0x6c/0x90
-   igb_clean_rx_irq_zc+0xac0/0xb28
-   igb_poll+0x7ac/0x20c8
-   __napi_poll+0x64/0x218
-   net_rx_action+0x2c4/0x670
+Thanks. The ring flag is set before the cached state, which predates
+this patch, and v2 leaves that as it is. I'll look at the wakeup
+handshake separately.
 
-  read to 0xffff0000ca569ba5 of 1 bytes by task 328 on cpu 2:
-   xsk_poll+0x14c/0x2e8
-   sock_poll+0x158/0x180
-   do_sys_poll+0x520/0x8a8
+>
+> In xsk_set_rx_need_wakeup() and xsk_set_tx_need_wakeup(), the ring
+> flag that user space sees is stored before cached_need_wakeup. Nothing
+> like smp_wmb() orders the two stores:
+>
+>     pool->fq->ring->flags |=3D XDP_RING_NEED_WAKEUP;
+>     WRITE_ONCE(pool->cached_need_wakeup, ...);
+>
+> On weakly ordered CPUs such as arm64, where the KCSAN report was taken,
+> can another CPU see XDP_RING_NEED_WAKEUP in the ring before it sees the
+> cached bit?
+>
+> If so, an application could see NEED_WAKEUP and enter sendmsg(),
+> recvmsg() or poll(). It would then read a stale cached_need_wakeup
+> without the bit and return without calling xsk_wakeup() or
+> xsk_generic_xmit().
+>
+> Would storing the cached bit first, then smp_wmb(), then the ring flag
+> close this? The commit message covers compiler tearing and repeated
+> loads, so this may be outside the scope of this patch.
+>
+>> @@ -71,7 +72,8 @@ void xsk_set_tx_need_wakeup(struct xsk_buff_pool *pool)
+>>  	}
+>>  	rcu_read_unlock();
+>>=20=20
+>> -	pool->cached_need_wakeup |=3D XDP_WAKEUP_TX;
+>> +	WRITE_ONCE(pool->cached_need_wakeup,
+>> +		   pool->cached_need_wakeup | XDP_WAKEUP_TX);
+>>  }
+>>  EXPORT_SYMBOL(xsk_set_tx_need_wakeup);
+>
+> [Severity: High]
+> Does cached_need_wakeup really have only one writer at a time?
 
-  value changed: 0x03 -> 0x02
+[...]
 
-Keep each direction in a field of its own, with a single writer, and
-access the fields with READ_ONCE() and WRITE_ONCE(). Poll reads each
-field once. The TX flag still starts set at bind, also in copy mode
-and for drivers that never clear it. The ring flags are still set
-before the cached flags, as before.
+>
+> The commit message says "Drivers set and clear the need_wakeup flags of
+> a buffer pool from their NAPI". However, the early-return test and the
+> load that feeds WRITE_ONCE() are still plain. That makes each helper a
+> non-atomic read-modify-write of the same u8.
+>
+> On igb, IGB_FLAG_QUEUE_PAIRS can be clear. That is always the case on
+> i211, and on other MACs when rss_queues <=3D max_rss_queues/2. Then
+> igb_alloc_q_vectors() creates separate RX-only and TX-only q_vectors,
+> each with its own NAPI:
+>
+> igb_clean_rx_irq_zc()
+>     xsk_set_rx_need_wakeup(xsk_pool) or xsk_clear_rx_need_wakeup(xsk_pool)
+>
+> igb_clean_tx_irq()
+>     xsk_set_tx_need_wakeup(xsk_pool)
+>
+> virtio_net looks similar. The same pool is installed in rq->xsk_pool and
+> sq->xsk_pool. The rx NAPI goes through virtnet_add_recvbuf_xsk() and the
+> tx NAPI goes through virtnet_xsk_xmit().
+>
+> Can one update be lost when these two NAPIs run at the same time on
+> different CPUs?
+>
+> CPU0 (RX NAPI)                       CPU1 (TX NAPI)
+> xsk_set_rx_need_wakeup()             xsk_set_tx_need_wakeup()
+>   load cached_need_wakeup (0x00)       load cached_need_wakeup (0x00)
+>   WRITE_ONCE(..., 0x01)
+>                                        WRITE_ONCE(..., 0x02)
+>
+> The RX bit is now gone, but fq->ring->flags still has
+> XDP_RING_NEED_WAKEUP. When user space then calls recvmsg() or poll():
+>
+>   __xsk_recvmsg() sees no RX bit and returns 0
+>   xsk_poll() calls xsk_wakeup(xs, XDP_WAKEUP_TX)
+>     igb_xsk_wakeup() kicks only the TX q_vector
+>
+> After that, xsk_clear_rx_need_wakeup() returns early, so the ring flag
+> is never cleared.
+>
+> Would the RX queue then stall until something unrelated schedules the
+> NAPI? On igb that would be the watchdog's EICS kick, and virtio_net does
+> not seem to have an equivalent. A lost TX bit would stall sendmsg() in
+> the same way.
+>
+> The plain loads in the writers also still race with the other NAPI's
+> WRITE_ONCE(). For example, KCSAN could still report
+> xsk_set_rx_need_wakeup() against xsk_set_tx_need_wakeup(), even though
+> the subject says the lockless accesses are annotated.
+>
+> Would atomic bitops on cached_need_wakeup, separate per-direction
+> fields, or a lock be needed here instead of more READ_ONCE() and
+> WRITE_ONCE()?
 
-Found with KCSAN on igb in QEMU, with a zero-copy socket whose FILL
-ring runs dry. Without this patch, a run gives 103 reports, or 257
-with RX and TX vectors on different CPUs. An AI review of v1 found the
-plain reads it left, which still give 3 reports there. With this patch
-there are none, and the AF_XDP selftests on igb and veth are
-unchanged. Not tested on hardware.
+Sent a v2:
+https://lore.kernel.org/netdev/20261209062415.1395606-1-bjorn@kernel.org/
 
-Fixes: 77cd0d7b3f25 ("xsk: add support for need_wakeup flag in AF_XDP rings")
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
----
-Changes in v2:
-- Keep RX and TX in separate fields, so that the helpers of one
-  direction do not read or write the other's, and no update can be
-  lost. Read them with READ_ONCE() in the helpers too (Sashiko).
-- Say how the race was found and how the patch was tested.
-- v1: https://lore.kernel.org/netdev/20261207160128.3797634-1-bjorn@kernel.org/
-
- include/net/xsk_buff_pool.h |  3 ++-
- net/xdp/xsk.c               | 27 +++++++++++++++------------
- net/xdp/xsk_buff_pool.c     |  2 +-
- 3 files changed, 18 insertions(+), 14 deletions(-)
-
-diff --git a/include/net/xsk_buff_pool.h b/include/net/xsk_buff_pool.h
-index 02e89350faf9..cc2bb8aaff45 100644
---- a/include/net/xsk_buff_pool.h
-+++ b/include/net/xsk_buff_pool.h
-@@ -85,7 +85,8 @@ struct xsk_buff_pool {
- 	u32 tx_zc_pending_descs;
- 	u32 xdp_zc_max_segs;
- 	u8 tx_metadata_len; /* inherited from umem */
--	u8 cached_need_wakeup;
-+	u8 cached_rx_need_wakeup;
-+	u8 cached_tx_need_wakeup;
- 	bool uses_need_wakeup;
- 	bool unaligned;
- 	bool tx_sw_csum;
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index c01e7087020f..0318e02e8e0c 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -56,11 +56,11 @@ static struct kmem_cache *xsk_tx_generic_cache;
- 
- void xsk_set_rx_need_wakeup(struct xsk_buff_pool *pool)
- {
--	if (pool->cached_need_wakeup & XDP_WAKEUP_RX)
-+	if (READ_ONCE(pool->cached_rx_need_wakeup))
- 		return;
- 
- 	pool->fq->ring->flags |= XDP_RING_NEED_WAKEUP;
--	pool->cached_need_wakeup |= XDP_WAKEUP_RX;
-+	WRITE_ONCE(pool->cached_rx_need_wakeup, XDP_WAKEUP_RX);
- }
- EXPORT_SYMBOL(xsk_set_rx_need_wakeup);
- 
-@@ -68,7 +68,7 @@ void xsk_set_tx_need_wakeup(struct xsk_buff_pool *pool)
- {
- 	struct xdp_sock *xs;
- 
--	if (pool->cached_need_wakeup & XDP_WAKEUP_TX)
-+	if (READ_ONCE(pool->cached_tx_need_wakeup))
- 		return;
- 
- 	rcu_read_lock();
-@@ -77,17 +77,17 @@ void xsk_set_tx_need_wakeup(struct xsk_buff_pool *pool)
- 	}
- 	rcu_read_unlock();
- 
--	pool->cached_need_wakeup |= XDP_WAKEUP_TX;
-+	WRITE_ONCE(pool->cached_tx_need_wakeup, XDP_WAKEUP_TX);
- }
- EXPORT_SYMBOL(xsk_set_tx_need_wakeup);
- 
- void xsk_clear_rx_need_wakeup(struct xsk_buff_pool *pool)
- {
--	if (!(pool->cached_need_wakeup & XDP_WAKEUP_RX))
-+	if (!READ_ONCE(pool->cached_rx_need_wakeup))
- 		return;
- 
- 	pool->fq->ring->flags &= ~XDP_RING_NEED_WAKEUP;
--	pool->cached_need_wakeup &= ~XDP_WAKEUP_RX;
-+	WRITE_ONCE(pool->cached_rx_need_wakeup, 0);
- }
- EXPORT_SYMBOL(xsk_clear_rx_need_wakeup);
- 
-@@ -95,7 +95,7 @@ void xsk_clear_tx_need_wakeup(struct xsk_buff_pool *pool)
- {
- 	struct xdp_sock *xs;
- 
--	if (!(pool->cached_need_wakeup & XDP_WAKEUP_TX))
-+	if (!READ_ONCE(pool->cached_tx_need_wakeup))
- 		return;
- 
- 	rcu_read_lock();
-@@ -104,7 +104,7 @@ void xsk_clear_tx_need_wakeup(struct xsk_buff_pool *pool)
- 	}
- 	rcu_read_unlock();
- 
--	pool->cached_need_wakeup &= ~XDP_WAKEUP_TX;
-+	WRITE_ONCE(pool->cached_tx_need_wakeup, 0);
- }
- EXPORT_SYMBOL(xsk_clear_tx_need_wakeup);
- 
-@@ -1449,7 +1449,7 @@ static int __xsk_sendmsg(struct socket *sock, struct msghdr *m, size_t total_len
- 		return 0;
- 
- 	pool = xs->pool;
--	if (pool->cached_need_wakeup & XDP_WAKEUP_TX) {
-+	if (READ_ONCE(pool->cached_tx_need_wakeup)) {
- 		if (xs->zc)
- 			return xsk_wakeup(xs, XDP_WAKEUP_TX);
- 		return xsk_generic_xmit(sk);
-@@ -1489,7 +1489,7 @@ static int __xsk_recvmsg(struct socket *sock, struct msghdr *m, size_t len, int
- 	if (xsk_no_wakeup(sk))
- 		return 0;
- 
--	if (xs->pool->cached_need_wakeup & XDP_WAKEUP_RX && xs->zc)
-+	if (READ_ONCE(xs->pool->cached_rx_need_wakeup) && xs->zc)
- 		return xsk_wakeup(xs, XDP_WAKEUP_RX);
- 	return 0;
- }
-@@ -1512,6 +1512,7 @@ static __poll_t xsk_poll(struct file *file, struct socket *sock,
- 	struct sock *sk = sock->sk;
- 	struct xdp_sock *xs = xdp_sk(sk);
- 	struct xsk_buff_pool *pool;
-+	u8 need_wakeup;
- 
- 	sock_poll_wait(file, sock, wait);
- 
-@@ -1520,10 +1521,12 @@ static __poll_t xsk_poll(struct file *file, struct socket *sock,
- 		goto out;
- 
- 	pool = xs->pool;
-+	need_wakeup = READ_ONCE(pool->cached_rx_need_wakeup) |
-+		      READ_ONCE(pool->cached_tx_need_wakeup);
- 
--	if (pool->cached_need_wakeup) {
-+	if (need_wakeup) {
- 		if (xs->zc)
--			xsk_wakeup(xs, pool->cached_need_wakeup);
-+			xsk_wakeup(xs, need_wakeup);
- 		else if (xs->tx)
- 			/* Poll needs to drive Tx also in copy mode */
- 			xsk_generic_xmit(sk);
-diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
-index 5ec092f7cb6f..2e8e8891b0f9 100644
---- a/net/xdp/xsk_buff_pool.c
-+++ b/net/xdp/xsk_buff_pool.c
-@@ -202,7 +202,7 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
- 	 * for supporting drivers that do not implement this
- 	 * feature. They will always have to call sendto() or poll().
- 	 */
--	pool->cached_need_wakeup = XDP_WAKEUP_TX;
-+	pool->cached_tx_need_wakeup = XDP_WAKEUP_TX;
- 
- 	dev_hold(netdev);
- 	/*
-
-base-commit: 8a1263432522e04e3e56b2af6925cae8ab271566
--- 
-2.56.1
+pw-bot: cr
 
