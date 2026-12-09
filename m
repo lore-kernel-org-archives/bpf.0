@@ -1,49 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.8.126
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811212;
-	b=F22Xt2u/0KMBD4RgTI1RFjfCChs2VT63/75g/UeFqnzl1yTTXGFmOwznoj21ZwOI8D2o
-	 CaSH7HBTg+q/ZVsVMuACXUym2MBdMDMoIetp5dCd961zVpyK0k3HeNnxEBclONbdMjjaw
-	 gpqV0LvbwlMl2OXQrOaBn8wp2E0MFxaGY2p/ep7b0LS/HA7W4EcDOM/a0n2VgbHPvFCWu
-	 empoUgP9BvFYugBWZ4es8Oc9hlhvJ7HhpamFYZHsPixcNNQpkog5phbKkqyf7y3EsRSLg
-	 TU+djHI72qp2h8ivJVHVa2tt6qP4FeidbGGeBxoZdEENPRzok8M8jQkAHkGbA7ytXOA==
+	t=1796812138;
+	b=M0NCgid6WibqsEa2R/XdJ/FzfHEKEyksGBZvYQrSuTZ77VW/Hy/4vVm3otQsDYkNh+bW
+	 n01WJwRXRpM54Nw92SwwPfALcj7WMoQT9/sBOilrRoerifhOHeW2+TsguE5nHmhPNAsKc
+	 rFWY3yl6kgiNTgK0MCRadj8OAp4Z6WQBAR2Ufi7mzaehqrc2LG33TlxUuJb/cZTsjV8Ji
+	 fKRoMZuNzRjjqqqg40Q9LoHPTMOxTnNhYRPP4jRrI9uwSHFLt0an0cxQeFeWiM4CDRPF1
+	 HLFqLPEs3gPyGVxIk39x19BSJipHJnLHzvL9tEmAxjxRQ65vV48NFTPXg1DsjAqUJLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811212;
-	h=DMARC-Filter:DKIM-Signature:From:To:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID:
-	 X-SES-Outgoing;
-	bh=xxmdnTTCGJO1XwGvcTnc2xgYLIwefjYHdBDiy5m3kuM=;
-	b=jVl2Jl8A1mu74cgh1nCInTxFHRwMHCnkFuxG3KfHIEaoAZivLLIeyr/kOU+Jq3Hz7bhP
-	 H9J79jR5ElEoBIouoT+ltm98IuBw3m1lfYlDH7MNvOSBwYHZnPbAWj5NVL0oHfZpo0cE/
-	 QN3pA8CoRrJUHf57aNzrqxwzssB4x792IWn5/PQMqthHcgdjrd4iBr/aJhZxR2Rlf9Rwa
-	 IdwdA/nUi4XIh5JHFdP1NN+/gTgi79hk3ny74qFU0lqxyyNscT/iemjIEcilS4TVECmU9
-	 SY2GTKtiDxmwMHjyy/rmOBtGZbBlxAqFBBq400cBbVSLAF80mzLJWkIKjAD8ll896sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812138;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=JRBkQmWBn60cJOZrEdVwMv2LreU1VemoC1xCSM+hUs8=;
+	b=k1EbxmvagrzUJ03IcUCos9eIlVBN5UzjndE4WmpYsOvw/s6Xmct5AIO6TLl/VgW5bL2k
+	 fFKCiViHKFdYvr58dT2qWgmWHpNm6tQMl9a7VcF5xGIRQHwmGAVQr8Eajl19eGnebdMia
+	 vNNchAZJBansSPHDRvapFdokOncknl0vLMITKjBXIreThXMPgpXlm1IzRgZLXV+6yXy7H
+	 A2czSq7h8keaTHVNowzdXeYO9IJ14nKapUfi4WWA47wKTvcOC5KXGcoEOzcXRgwTlR3xC
+	 aGRiaYy8Ac+039wH5qF1D1bkG+LEh0dUe2Vx8P4kGAj32e9B6ZxYqEJOi2Lpu9/FQtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mslogicmx.net;
-	spf=pass smtp.mailfrom=amazonses.com;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=kXNraPfz;
-	arc=none smtp.remote-ip=54.240.8.126
-Received: from a8-126.smtp-out.amazonses.com (a8-126.smtp-out.amazonses.com [54.240.8.126])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=em7E7Lii;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 848C7606A31D
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 10:13:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 848C7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mslogicmx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451C8606A31D;
+	Wed,  9 Dec 2026 10:28:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=kXNraPfz
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796811212;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=xxmdnTTCGJO1XwGvcTnc2xgYLIwefjYHdBDiy5m3kuM=;
-	b=kXNraPfz77ZLLAJ6ZoT9E3tp0r9nf+/9A2mvKIb+FudlHFwtqWDa9Sd6e+5GyfhG
-	23gDZVLLWWiEmpS3cJrng1y5V4fI6SBQbwb8rl+ZpAhf99lW3t7124e4HTCJLJZ9+4f
-	urX7kul2VHWXi+efhhq3Rx5i2oA/I1C/xlDL9HQM=
-From: Customer Billing <support@mslogicmx.net>
-To: bpf@vger.kernel.org
-Subject: =?UTF-8?Q?About_your_AWS_account_(?=
- =?UTF-8?Q?suspension_12_December)=E2=80=8B=E2=80=8B?=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=em7E7Lii
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 887061F0092B;
+	Wed,  9 Dec 2026 10:28:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796812138;
+	bh=JRBkQmWBn60cJOZrEdVwMv2LreU1VemoC1xCSM+hUs8=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=em7E7LiiI1COYb2ZcD1e1qXZ3Hp+cHAt5q6Gwt9YnQNMLXU95BEJVPu441JA/DE8h
+	 a8GHQEv25g15P/EyGXThNbAF/uTJPWw19b37uiDhtCgjdvxbIQDzDBXLb2RoLiC3+S
+	 7hZgbBpmMEUhyK6hR3OQU6YTx/MhZsi6KLa0Hx97ZfxvUt3t/BA4N31p65ZX+Dg1OS
+	 rSpiSLExH0hPIPUPfWvu+SlhCZcqE0Q5yzpd6JcSSRXbHfVlfUw1Z2FitxsLlCcQ4A
+	 bZgwwqrhIFNnV8UWlrXfZ2aMyPsMn6q5YmLw1x0RsYcjTPgu64BIPPOzKgAZxv23aQ
+	 zutMerdrbtSDg==
+Content-Type: multipart/mixed; boundary="===============2406233966518071368=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -53,22 +49,107 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010001a25a4b45aa-a155ca9a-04e0-4f29-a212-7317479d17f6-000000@email.amazonses.com>
-Date: Wed, 9 Dec 2026 10:13:32 +0000
-Feedback-ID: ::1.us-east-1.n+24UPVcaYZJiGnc8Dt+DsYB4MesNF1Vay6PuGlAPgo=:AmazonSES
-X-SES-Outgoing: 2026.12.09-54.240.8.126
+Message-Id: <ca1add41a24cfc38e56d466c9cc31887a306727bfe80607325976ca07eb56a89@mail.kernel.org>
+In-Reply-To: <20261209094532.72177-1-jiayuan.chen@linux.dev>
+References: <20261209094532.72177-1-jiayuan.chen@linux.dev>
+Subject: Re: [PATCH bpf v2] bpf, sockmap: Disable the stream parser
+From: bot+bpf-ci@kernel.org
+To: jiayuan.chen@linux.dev,bpf@vger.kernel.org
+Cc: jiayuan.chen@linux.dev,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com,willemb@google.com,horms@kernel.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,shuah@kernel.org,jakub@cloudflare.com,rhkrqnwk98@gmail.com,mhal@rbox.co,mattia.meleleo@coralogix.com,kuniyu@google.com,linux-kernel@vger.kernel.org,netdev@vger.kernel.org,linux-kselftest@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed,  9 Dec 2026 10:28:57 +0000 (UTC)
 
-Hello,
+--===============2406233966518071368==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-We need to let you know that your AWS account will be suspended on 12 Decem=
-ber 2026 because a recent payment did not go through.
+> bpf, sockmap: Disable the stream parser
 
-Please sign in to your AWS console to settle the balance:
+TL;DR: Nits only: after removing the stream parser tests, leftover dead
+selftest code remains (strp parameter, prog_stream_parser/parser_map,
+skb_use_parser, txmsg_omit_skb_parser). Could it be dropped too?
 
-https://us-east-2-final-notice-0ffd.s3.us-east-2.amazonaws.com/account/fina=
-l.html?ref=3Dbilling&utm_medium=3Daccount-notice
+> diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
+> --- a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
 
-Kind regards,
-Customer Billing Team=E2=80=8C=E2=80=8D
+[ ... ]
+
+> @@ -1432,8 +1430,6 @@ void test_sockmap_basic(void)
+>  		test_sockmap_zc();
+>  	if (test__start_subtest("sockmap recover"))
+>  		test_sockmap_copied_seq(false);
+> -	if (test__start_subtest("sockmap recover with strp"))
+> -		test_sockmap_copied_seq(true);
+
+This isn't a bug, but now that the "sockmap recover with strp" subtest is
+gone, test_sockmap_copied_seq() is only called with strp set to false.
+
+Could the strp parameter and the 'if (strp)' block that attaches
+prog_skb_verdict_ingress_strp as BPF_SK_SKB_STREAM_PARSER be dropped as
+well, or are they meant to stay until the bpf-next removal?
+
+>  	if (test__start_subtest("sockmap tcp multi channels"))
+>  		test_sockmap_multi_channels(SOCK_STREAM);
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c b/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c
+> --- a/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c
+
+[ ... ]
+
+> @@ -727,24 +727,18 @@ static void test_skb_redir_to_connected(struct test_sockmap_listen *skel,
+>  					int sotype)
+>  {
+>  	int verdict = bpf_program__fd(skel->progs.prog_stream_verdict);
+> -	int parser = bpf_program__fd(skel->progs.prog_stream_parser);
+>  	int verdict_map = bpf_map__fd(skel->maps.verdict_map);
+
+This isn't a bug, but this removes the last users of
+skel->progs.prog_stream_parser and skel->maps.parser_map in
+prog_tests/sockmap_listen.c.
+
+Are prog_stream_parser and parser_map in progs/test_sockmap_listen.c still
+needed, or could they be removed along with their last users?
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/bpf/test_sockmap.c b/tools/testing/selftests/bpf/test_sockmap.c
+> --- a/tools/testing/selftests/bpf/test_sockmap.c
+> +++ b/tools/testing/selftests/bpf/test_sockmap.c
+> @@ -950,16 +950,6 @@ static int run_options(struct sockmap_options *options, int cg_fd,  int test)
+>  		goto run;
+>  
+>  	/* Attach programs to sockmap */
+> -	if (!txmsg_omit_skb_parser) {
+> -		links[0] = bpf_program__attach_sockmap(progs[0], map_fd[0]);
+> -		if (!links[0]) {
+> -			fprintf(stderr,
+> -				"ERROR: bpf_program__attach_sockmap (sockmap %i->%i): (%s)\n",
+> -				bpf_program__fd(progs[0]), map_fd[0], strerror(errno));
+> -			return -1;
+> -		}
+> -	}
+> -
+
+This isn't a bug, but txmsg_omit_skb_parser is now never read, and its
+--txmsg_omit_skb_parser option is still accepted and does nothing.
+
+Similarly, test_txmsg_ingress_parser() and test_txmsg_ingress_parser2() were
+the only writers of skb_use_parser and opt->check_recved_len, so the
+'if (skb_use_parser)' block in run_options() and the check_recved_len
+branches in msg_loop() can no longer execute.
+
+Could skb_use_parser, txmsg_omit_skb_parser (and its option),
+check_recved_len and those blocks be dropped along with the parser cases,
+or are they intentionally kept until the bpf-next removal?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48277357836
+--===============2406233966518071368==--
