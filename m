@@ -1,55 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842839;
-	b=qdpKDAz51vMUoyUT+G1tSnOJFdIBiCxYLLeAltm3p1oO7z4k9J3fuzmlw4AOy/jL/Tza
-	 I6MsI9FlxraVZzJjfvZEqw8I6hInH2xZi618IInpzBCYHBBCAg/Kg4Mr8gAAGtxQIxhAa
-	 GYJBo9lD3mGjeJKRIKWzjptsn9TOqyUrZ2ecs4Qzsvtj5AHyCAlK0i10nhRoD2kUSPL8D
-	 Rurcp7e9ClgMzw4Si76geQRK5DbSK6P0TXAX1biHGR06aOpsZk/qEz9tDNy6/ubATxRpC
-	 rygK2mLQKkVNxaLpBowJdVB5GFrRR7g+NT0/zR9M/fLjSfs7axFyRk/kzM1dsQZvEtw==
+	t=1796842858;
+	b=X6RiaSrj3yVamhczfsml1mUn3ebPK143Vy4y+1EZ4GWQOfIneZggA2uUsEOBw4XwoG0g
+	 RlLMz5QiElMvjyJkDs/WJrZh2YhF4eE/Xx+iOXlt28Wr2xm9btqQwKxe7D15r0Be60m2M
+	 KRygZh3IP+4txq04odFfz1LkiMUCUlNRolX0M4i7EPnt8luwKcw2iYOIo93E5r+RSrNbR
+	 U0mqYDRpKbWE96gcDwzeEz8nt2UXgI3xDokQ1OqoJjFTdn7jAaw7+bpW7f+RnzN2vR14V
+	 DnukniZ55Jg3WeI6kR/AotalvoV28DrDA7p6TxEHh8wdYOLRHMRS2QtyzuFJ34rdudg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842858;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=DB5jClyp2GT9eFf3hdyp8eSxce4z6vZaURZ+iYVPXiw=;
-	b=JO2mBuUVGmL3MZvH7WvILSOu1D8AtzWjtKCXaxqDYQkTkPqe8xAwubPw+cnKzsQbLP5h
-	 JTHjYCBWFU0wlb5oUWS3w22d8gloUKaIlQFVH7Pn5hbviiS1nTsMQ7y6e6wb5MODSMFFF
-	 cxCqnzOKnn/LPeYWQNI+yOQaJMP8ykf1z6apGTKQmtePI9Lmkalu7MEQiy1BAo0HvAsgy
-	 c5QDQ9l6ug/ETydP8Sdntkg3GzPQxC0JwRhR+ianm2g/PuSEJkO1M3JlJ6XuqPFzF/3+u
-	 /3HqLRih58fHN9qKlmrXE8l88DMXjOUcNoUC9Jrpfu41D+gk/lj/UEV3BrqJQ0ROhpw==
+	bh=EZVWNdoy66U/OUux+O4Zxnzl9UyvfWx+xBToxMRdLjY=;
+	b=jL3oxOLIpk3dyzyU2qZfI9faqCGbmQYrr4skFnukXicXEnmNOr1EdJUBO6bBY9GgJaFN
+	 tgNZxMtiVOJ/wcUDZE9+ibkv6w+EU+SB5vrCJRM5scnVGbu3j1B25ooFk8kVXtnkkL//c
+	 +B6PQe/f4ocF1wksmyPs1sL05rlRlVTWbhnFgEC3lCpr2M3a/ezUehzDKnE5xc/7lBlds
+	 gQi6XwFnSo4bQeRUYwZYlpFKLgN5IsSQoJTDVvvHrZdHiJAxTDm9ezqoe/kkkVFLaUNRJ
+	 5ck4w9/byvSZQGnBL7K8qXUtwUCv95sIl4yUX5Wjw++PUwGwbjLXaVk+20L3waWuCgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtScOm6i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E24m3Yj4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D00606A323;
-	Wed,  9 Dec 2026 19:00:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4177D606A32D
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 19:00:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtScOm6i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF8A11F0092B;
-	Wed,  9 Dec 2026 19:00:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E24m3Yj4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C07711F00A12;
+	Wed,  9 Dec 2026 19:00:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842838;
-	bh=DB5jClyp2GT9eFf3hdyp8eSxce4z6vZaURZ+iYVPXiw=;
+	s=k20260515; t=1796842858;
+	bh=EZVWNdoy66U/OUux+O4Zxnzl9UyvfWx+xBToxMRdLjY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XtScOm6iJJcYUjfxlssSWQzlq0hcBRLYufzD0hEm9l7cHzn0QMmb2aVkhn3NV9PML
-	 7KbryLEQWBHTFfY7rCICLle2jSAqKb+jM9eukPojgFripucn5oobGaFlx56F/rC/N9
-	 bly/fc9BIb0YbuoaIDs4VrztHM7sJy1Nj1ahEsXAqkIWxsdphQEK6MhLtMyflZHoOA
-	 P0VY664lI9VbHKf1uLZZiw8YlMRSaBm8M9Rfr0wD0qZPLDDPQgrTto6QDI8CDuRIEq
-	 zbHR+RcxJ5XADsRymmSyV2O44SNXZfYrZsBXPg0LbWEfmLJ8r3WUSa35bepZaqCTZ3
-	 xf2OOJ5pNVxig==
-Message-ID: <sashiko-outbox-259412@kernel.org>
+	b=E24m3Yj4qjXELEe/APFoU8DJo5nrCAaE0Cpz27Hrr+/ODF6p8OUqLt0u2mqlF862l
+	 RG9P6QSozkFs3iMQCttJ13D4BU873fEYsSaKgJoeow56vHSu/BDREc0sMgg1lgs7AR
+	 BZxV3jgOu7uqGoSpVN8j+4pippBjRR3JcYo2yJjYNg3Djz6bbZUYq6WqOHePHNORxr
+	 JCsPGM0wsVGUUY6QZQmF1jHt2uq+7nxlQy/miQBoPW86V97xj6bPhRvLvPLNuYs1sM
+	 Fgm6GIELO3CNbVErru/auRhY3ZNjuln1Tku3QEOiMOJZNoViZHjF/k1tWL/tUJE6m7
+	 kwaNH8lUwvlGA==
+Message-ID: <sashiko-outbox-259413@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 3/3] selftests/bpf: Run the arena tests with
- GCC's __arena keyword
+Subject: Re: [PATCH bpf-next v5 09/13] bpf, preload: add systemd-oomd style
+ BPF OOM policy source
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vineet Gupta" <vineet.gupta@linux.dev>, bpf@vger.kernel.org
-Cc: sched-ext@lists.linux.dev
-In-Reply-To: <20261209184915.3323180-4-vineet.gupta@linux.dev>
-References: <20261209184915.3323180-1-vineet.gupta@linux.dev>
- <20261209184915.3323180-4-vineet.gupta@linux.dev>
+To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
+ Hocko" <mhocko@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Roman
+ Gushchin" <roman.gushchin@linux.dev>, "Tejun Heo" <tj@kernel.org>
+Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song
+ Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
+ Olsa" <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "David Rientjes" <rientjes@google.com>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
+ Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou" <zhouchuyi@bytedance.com>, "Yafang
+ Shao" <laoar.shao@gmail.com>, "Lian Wang" <lianux.mm@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
+In-Reply-To: <20261209183232.2129429-10-bgardon@google.com>
+References: <20261209183232.2129429-1-bgardon@google.com>
+ <20261209183232.2129429-10-bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,125 +72,319 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:00:38 +0000
+Date: Wed, 09 Dec 2026 19:00:56 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [Medium] selftests/bpf: hex operands in arena_address() break GNU
-  binutils < 2.47
-- [Medium] selftests/bpf: clang-only variable guards break GCC
-  arena_atomics tests
-- [Medium] selftests/bpf: clang-only atomic builtins break GCC
-  arena_atomics build
+- [High] bpf: oomd_out_of_memory() checks cgrp->nr_descendants instead
+  of css_pos
+- [High] bpf: oomd_out_of_memory() ignores NUMA and cpuset OOM
+  constraints
+- [High] bpf: task_eligible() skips multithreaded processes with exited
+  leaders
+- [High] bpf: mem_cgroup_has_oom_target() misses exiting OOM victims
+  during exit_mm()
+- [Medium] bpf: oom_mm_is_active() ignores BPF_CORE_READ_INTO() errors
+  and fails open
+- [Medium] bpf: memory.oom.group candidates ignore descendant
+  OOMD_PREFERENCE_OMIT
+- [Medium] bpf: in-place oomd_decisions writes race readers and leave
+  stale terminate_ret
+- [Medium] bpf: oomd_pgscan_delta() inflates scores after 4096-entry LRU
+  eviction
+- [Medium] bpf: quadratic subtree rescans in oomd_out_of_memory() under
+  oom_lock
+- [Medium] bpf: unfiltered dying and empty memcg walks cause
+  css_set_lock storms
+- [Low] bpf: oomd_effective_preference() drops policies deeper than 16
+  levels
 --
 
-commit a82df7d1e6df3cced5c426c40ffdc4d7dd837a43
-Author: Vineet Gupta <vineet.gupta@linux.dev>
+commit 6ea7f5e089c63f08d3d5885957bf4d8f95422b68
+Author: Ben Gardon <bgardon@google.com>
 
-selftests/bpf: Run the arena tests with GCC's __arena keyword
+bpf, preload: add systemd-oomd style BPF OOM policy source
 
-This commit updates the remaining arena selftests and __skip_without_arena
-to also accept GCC's __BPF_FEATURE_ARENA macro alongside clang's
-__BPF_FEATURE_ADDR_SPACE_CAST so the tests build and run under GCC.
+This commit adds a standalone systemd-oomd style BPF OOM policy under
+kernel/bpf/preload/oom/reactive-systemd-oomd/ that ranks leaf and
+memory.oom.group cgroups by pgscan delta with memory.current as a
+tie-breaker, honoring optional per-cgroup OMIT and AVOID preferences.
 
-> diff --git a/tools/testing/selftests/bpf/progs/arena_atomics.c b/tools/te=
-sting/selftests/bpf/progs/arena_atomics.c
-> index 869742da15241..e06dcdd576faf 100644
-> --- a/tools/testing/selftests/bpf/progs/arena_atomics.c
-> +++ b/tools/testing/selftests/bpf/progs/arena_atomics.c
-> @@ -21,14 +21,15 @@ struct {
->  #endif
->  } arena SEC(".maps");
-> =20
-> -#if defined(ENABLE_ATOMICS_TESTS) && defined(__BPF_FEATURE_ADDR_SPACE_CA=
-ST)
-> +#if defined(ENABLE_ATOMICS_TESTS) &&				\
-> +	(defined(__BPF_FEATURE_ADDR_SPACE_CAST) || defined(__BPF_FEATURE_ARENA))
->  bool skip_all_tests __attribute((__section__(".data"))) =3D false;
->  #else
->  bool skip_all_tests =3D true;
->  #endif
-
-[Severity: Medium]
-Can arena_atomics.c compile with GCC when ENABLE_ATOMICS_TESTS is defined?
-
-and(), or(), and xor() call clang's __c11_atomic_fetch_and(),
-__c11_atomic_fetch_or(), and __c11_atomic_fetch_xor() builtins inside
-#ifdef ENABLE_ATOMICS_TESTS blocks, which GCC does not implement, so
-building with bpf-gcc and -DENABLE_ATOMICS_TESTS fails under -Werror.
-Since stdatomic.h is already included, switching those calls to standard
-C11 atomic_fetch_{and,or,xor}_explicit() would work on both compilers.
-
-> =20
-> -#if defined(ENABLE_ATOMICS_TESTS) &&		  \
-> -	defined(__BPF_FEATURE_ADDR_SPACE_CAST) && \
-> +#if defined(ENABLE_ATOMICS_TESTS) && \
-> +	(defined(__BPF_FEATURE_ADDR_SPACE_CAST) || defined(__BPF_FEATURE_ARENA)=
-) && \
->  	(defined(__TARGET_ARCH_arm64) || \
->  	 defined(__TARGET_ARCH_x86) || \
->  	 (defined(__TARGET_ARCH_riscv) && __riscv_xlen =3D=3D 64) || \
-
-[Severity: Medium]
-Will test_load_acquire() and test_store_release() pass under GCC while
-their arena globals are still guarded by #if __clang_major__ >=3D 18?
-
-Under GCC, __clang_major__ evaluates to 0, so both #else fallback blocks
-are compiled:
-
-tools/testing/selftests/bpf/progs/arena_atomics.c {
-	#if __clang_major__ >=3D 18
-	__u8 __arena_global load_acquire8_value =3D 0x12;
-	...
-	#else
-	__u64 __arena_global load_acquire8_value;
-	...
-	#endif
-}
-
-That leaves load_acquire{8,16,32,64}_value zero-initialized, failing all
-four ASSERT_EQ checks in test_load_acquire() on every architecture.  Both
-fallbacks also declare the 8-, 16-, and 32-bit globals as __u64, which
-breaks sub-64-bit offset-0 stores in test_store_release() on big-endian
-s390.  Guarding those declarations with !defined(__clang__) ||
-__clang_major__ >=3D 18 would keep the clang-17 workaround without breaking
-GCC.
+> diff --git a/kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.bpf.c b/ke=
+rnel/bpf/preload/oom/reactive-systemd-oomd/oomd.bpf.c
+> new file mode 100644
+> index 0000000000000..c89d7560886d2
+> --- /dev/null
+> +++ b/kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.bpf.c
+> @@ -0,0 +1,555 @@
 
 [ ... ]
 
-> diff --git a/tools/testing/selftests/bpf/progs/verifier_loop_need.c b/too=
-ls/testing/selftests/bpf/progs/verifier_loop_need.c
-> index b871dc8fd5171..1db22a6584abb 100644
-> --- a/tools/testing/selftests/bpf/progs/verifier_loop_need.c
-> +++ b/tools/testing/selftests/bpf/progs/verifier_loop_need.c
-> @@ -188,7 +188,7 @@ __naked void constant_argument(void)
->  	     "if r0 =3D=3D 0 goto +3; r1 =3D r0; r2 =3D 0; call %[bpf_ringbuf_d=
-iscard];");
->  }
-> =20
-> -#ifdef __BPF_FEATURE_ADDR_SPACE_CAST
-> +#if defined(__BPF_FEATURE_ADDR_SPACE_CAST) || defined(__BPF_FEATURE_AREN=
-A)
->  /* Nothing checks where a pointer to arena points to */
->  OK("an address in arena is not followed")
->  NOT_WALKED
+> +static bool oom_mm_is_active(struct mm_struct *mm)
+> +{
+> +	unsigned long flags =3D 0;
+> +
+> +	if (!mm)
+> +		return false;
+> +
+> +	BPF_CORE_READ_INTO(&flags, mm, flags.__mm_flags[0]);
+> +	return !(flags & (1UL << MMF_OOM_SKIP));
+> +}
 
 [Severity: Medium]
-Does arena_address() still fail to assemble with GNU binutils older than
-2.47 because it spells the address-space operands in hexadecimal?
+Can oom_mm_is_active() fail open when BPF_CORE_READ_INTO() returns an error?
 
-tools/testing/selftests/bpf/progs/verifier_loop_need.c:arena_address() {
-	...
-"1:	r1 =3D addr_space_cast(r6, 0x0, 0x1);"
-	...
-}
+task_eligible() reads task->mm without holding task_lock(), and mm_cachep
+does not use SLAB_TYPESAFE_BY_RCU, so an exiting task can concurrently free
+its mm_struct via exit_mm() -> __mmdrop() while oom_mm_is_active() probes
+it.  If bpf_probe_read_kernel() faults, flags stays 0 and the negated
+MMF_OOM_SKIP check returns true, treating a dying task as eligible or
+causing oomd_out_of_memory() to back off without killing a victim.
+Returning false when BPF_CORE_READ_INTO() fails avoids failing open.
 
-As noted in commit 0a2eb9a7fa34 ("selftests/bpf: Spell the addr_space_cast
-address spaces in decimal"), GNU binutils before 2.47 rejects hex operands
-on addr_space_cast even though it supports the mnemonic (so GCC still
-defines __BPF_FEATURE_ARENA).  Spelling them as (r6, 0, 1) matches the
-other arena selftests.
+> +
+> +static __u8 oomd_effective_preference(struct cgroup_subsys_state *css,
+> +				      struct cgroup_subsys_state *root_css)
+> +{
+> +	__u8 pref =3D OOMD_PREFERENCE_NONE;
+> +	struct cgroup_subsys_state *cur =3D css;
+> +	int i;
+> +
+> +	for (i =3D 0; i < OOMD_MAX_ANCESTOR_DEPTH && cur; i++) {
+
+[Severity: Low]
+Does capping the ancestor walk at OOMD_MAX_ANCESTOR_DEPTH silently drop
+inherited OMIT and AVOID policies in deeper cgroup hierarchies?
+
+Default cgroup v2 nesting depth is unbounded (INT_MAX), so cgroups nested 16
+or more levels below an ancestor with an oomd_policies entry are treated as
+OOMD_PREFERENCE_NONE and can be OOM-killed.  Using bpf_for_each(css, ...)
+with BPF_CGROUP_ITER_ANCESTORS_UP handles arbitrary cgroup depths.
+
+[ ... ]
+
+> +	/* Skip tasks without a live address space or already reaped (MMF_OOM_S=
+KIP). */
+> +	mm =3D BPF_CORE_READ(task, mm);
+> +	if (!oom_mm_is_active(mm))
+> +		return false;
+
+[Severity: High]
+Does checking only task->mm on tasks yielded by CSS_TASK_ITER_PROCS skip
+multithreaded processes whose thread-group leader has exited?
+
+Both mem_cgroup_has_eligible_task() and oomd_terminate_memcg() iterate with
+CSS_TASK_ITER_PROCS, which skips non-leader threads and keeps yielding a
+zombie leader while worker threads remain alive.  Once the leader calls
+exit_mm(), its task->mm is NULL even though sibling threads still hold an
+active mm, so task_eligible() rejects it and the cgroup is skipped as
+ineligible.
+
+An unprivileged process can trigger this with pthread_create() followed by
+pthread_exit() from main, forcing unrelated cgroups to be OOM-killed
+instead.  Iterating live threads with flags 0 (relying on the existing tgid
+deduplication in oomd_terminate_memcg()) avoids missing these processes.
+
+[ ... ]
+
+> +/* Return true if any task in memcg (or its descendants) is already exit=
+ing via OOM. */
+> +static bool mem_cgroup_has_oom_target(struct mem_cgroup *memcg)
+> +{
+> +	struct cgroup_subsys_state *pos;
+> +	struct task_struct *task;
+> +	bool has_target =3D false;
+> +
+> +	bpf_for_each(css, pos, &memcg->css, BPF_CGROUP_ITER_DESCENDANTS_PRE) {
+> +		struct mem_cgroup *m =3D bpf_get_mem_cgroup(pos);
+> +
+> +		if (!m)
+> +			continue;
+> +		bpf_for_each(css_task, task, &m->css, CSS_TASK_ITER_PROCS) {
+> +			if (oom_mm_is_active(BPF_CORE_READ(task, signal, oom_mm))) {
+> +				has_target =3D true;
+> +				break;
+> +			}
+> +		}
+
+[Severity: High]
+Will mem_cgroup_has_oom_target() miss an exiting OOM victim while it is
+tearing down its address space in exit_mm()?
+
+In do_exit(), exit_signals() sets PF_EXITING and drops signal->live to zero
+well before exit_mm() frees pages and sets MMF_OOM_SKIP.  Without
+CSS_TASK_ITER_WITH_DEAD, css_task_iter_advance() skips tasks with
+PF_EXITING and signal->live =3D=3D 0, so concurrent OOM invocations fail to=
+ back
+off, overwrite oomd_decisions, and prematurely kill additional cgroups.
+
+mem_cgroup_scan_tasks() passes CSS_TASK_ITER_PROCS |
+CSS_TASK_ITER_WITH_DEAD for this reason; bpf_iter_css_task_new() currently
+rejects CSS_TASK_ITER_WITH_DEAD with -EINVAL and would also need to allow
+it.
+
+[ ... ]
+
+> +static __u64 oomd_pgscan_delta(__u64 cgid, __u64 pgscan)
+> +{
+> +	__u64 *last =3D bpf_map_lookup_elem(&oomd_pgscan_state, &cgid);
+> +	__u64 delta =3D pgscan;
+> +
+> +	if (last) {
+> +		if (pgscan >=3D *last)
+> +			delta =3D pgscan - *last;
+> +		*last =3D pgscan;
+> +	} else {
+> +		bpf_map_update_elem(&oomd_pgscan_state, &cgid, &pgscan, BPF_ANY);
+> +	}
+> +
+> +	return delta;
+> +}
+
+[Severity: Medium]
+Can eviction from the 4096-entry oomd_pgscan_state LRU map inflate pgscan
+deltas for long-lived cgroups?
+
+When more than 4096 candidate cgroups exist (or an unprivileged delegated
+subtree creates them), evicting an older cgroup causes its next lookup to
+miss and fall back to its entire cumulative lifetime pgscan as delta.  That
+biases OOM selection toward innocent long-lived cgroups ahead of newly
+created memory hogs whose incremental delta is smaller.
+
+[ ... ]
+
+> +	if (root_memcg)
+> +		root_memcg =3D bpf_get_mem_cgroup(&root_memcg->css);
+> +	else
+> +		root_memcg =3D bpf_get_root_mem_cgroup();
+
+[Severity: High]
+Shouldn't oomd_out_of_memory() check oc->constraint before selecting victims
+on global OOMs?
+
+out_of_memory() invokes bpf_handle_oom() for global OOMs constrained by
+CONSTRAINT_CPUSET or CONSTRAINT_MEMORY_POLICY, where the in-kernel selector
+filters tasks with oom_cpuset_eligible().  Neither oomd_out_of_memory() nor
+bpf_oom_kill_process() checks node eligibility, so a constrained OOM on one
+NUMA node (for instance via MPOL_BIND) can repeatedly kill unrelated cgroups
+on healthy nodes while freeing no memory on the constrained node.
+
+Returning 0 when oc->constraint is CONSTRAINT_CPUSET or
+CONSTRAINT_MEMORY_POLICY falls back safely to the kernel OOM selector.
+
+[ ... ]
+
+> +	decision =3D bpf_map_lookup_elem(&oomd_decisions, &zero);
+> +	if (decision)
+> +		__builtin_memset(decision, 0, sizeof(*decision));
+> +
+> +	bpf_mem_cgroup_flush_stats(root_memcg);
+
+[Severity: Medium]
+Can updating oomd_decisions in place expose transient or inconsistent state
+to userspace readers?
+
+Zeroing the live array element before sleeping in
+bpf_mem_cgroup_flush_stats() and overwriting target_cgid on every
+intermediate candidate lets concurrent BPF_MAP_LOOKUP_ELEM readers observe
+all-zero, partial, or non-winning records.  Separately, in
+oomd_terminate_memcg(), if an earlier retry writes a negative errno to
+decision->terminate_ret and a later retry backs off on an active
+signal->oom_mm, terminated_pid is set without resetting terminate_ret to 0.
+
+Building the decision in a local struct on the stack (resetting
+terminate_ret to 0 on retry backoff) and writing it to the map once at
+completion avoids both issues.
+
+> +
+> +	bpf_rcu_read_lock();
+> +	bpf_for_each(css, css_pos, &root_memcg->css,
+> +		     BPF_CGROUP_ITER_DESCENDANTS_POST) {
+> +		struct cgroup *cgrp =3D BPF_CORE_READ(css_pos, cgroup);
+> +		bool is_leaf, is_oom_group;
+> +
+> +		/* A cgroup is a live leaf when it has no live descendants. */
+> +		is_leaf =3D BPF_CORE_READ(cgrp, nr_descendants) =3D=3D 0;
+
+[Severity: High]
+Should leaf detection check css_pos->nr_descendants instead of
+cgrp->nr_descendants?
+
+struct cgroup::nr_descendants counts every child cgroup regardless of
+enabled controllers, whereas this loop only visits memory-controller CSSes.
+A memory leaf cgroup with memory.oom.group disabled and any threaded or
+non-memory child (such as a cpu/pids-only child or an unprivileged mkdir()
+in a delegated subtree) has cgrp->nr_descendants > 0, so it is skipped while
+its children have no memory CSS to visit.  All tasks in that memcg become
+invisible to the policy, forcing unrelated cgroups to be OOM-killed instead.
+
+> +
+> +		memcg =3D bpf_get_mem_cgroup(css_pos);
+> +		if (!memcg)
+> +			continue;
+
+[Severity: Medium]
+Can unfiltered walks over dying and empty memcgs cause css_set_lock
+contention storms on OOM?
+
+Dying memcgs pinned by lingering page cache or slab stay on parent->children
+until their final reference drops, and bpf_get_mem_cgroup() uses
+css_tryget() rather than css_tryget_online(), so it returns non-NULL for
+them.  Both mem_cgroup_has_oom_target() and oomd_out_of_memory() then open
+css_task iterators (allocating from bpf_global_ma and taking the global
+IRQ-disabling css_set_lock) on every dying, empty, and non-leaf memcg inside
+unbroken bpf_rcu_read_lock() sections under oom_lock, while also inflating
+skipped_ineligible and skipped_omit.
+
+Filtering on CSS_ONLINE and css->nr_populated_csets / nr_populated_children
+avoids touching css_set_lock for these cgroups.
+
+> +
+> +		is_oom_group =3D BPF_CORE_READ(memcg, oom_group);
+> +		if (!is_leaf && !is_oom_group) {
+> +			bpf_put_mem_cgroup(memcg);
+> +			continue;
+> +		}
+> +
+> +		cgid =3D cgroup_id(cgrp);
+> +		preference =3D oomd_effective_preference(css_pos, &root_memcg->css);
+
+[Severity: Medium]
+Can a non-leaf memory.oom.group candidate bypass OOMD_PREFERENCE_OMIT on one
+of its descendants?
+
+oomd_effective_preference() only walks upward toward root_css, and neither
+mem_cgroup_has_eligible_task() nor oomd_terminate_memcg() checks
+oomd_policies when descending into children.  If a parent has
+memory.oom.group enabled and a child is marked OOMD_PREFERENCE_OMIT, the
+parent can still be scored using the child's hierarchical usage and
+selected, causing oom_kill_process() to recursively kill every task in the
+subtree including the protected child.
+
+[ ... ]
+
+> +		if (!mem_cgroup_has_eligible_task(memcg)) {
+> +			if (decision)
+> +				decision->skipped_ineligible++;
+> +			bpf_put_mem_cgroup(memcg);
+> +			continue;
+> +		}
+
+[Severity: Medium]
+Does calling mem_cgroup_has_eligible_task() inside the post-order walk cause
+quadratic subtree rescans under oom_lock?
+
+For every leaf and memory.oom.group candidate,
+mem_cgroup_has_eligible_task() launches a fresh pre-order walk over the
+entire subtree and opens a css_task iterator on each descendant, repeatedly
+allocating from bpf_global_ma and taking global css_set_lock inside a single
+bpf_rcu_read_lock() section.  In hierarchies with nested memory.oom.group
+cgroups, this scales quadratically, stalling oom_lock and extending RCU
+critical sections.
+
+Because the outer walk is already post-order, descendant eligibility could
+be propagated bottom-up in a single pass instead of re-walking subtrees.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209184915.3323=
-180-1-vineet.gupta@linux.dev?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209183232.2129=
+429-1-bgardon@google.com?part=3D9
