@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796791353;
-	b=sgnWBOzaLPoFaB2HHuPpF/m5q90Jmb0XCuxFtKZnHdDmKZIwmHlMLFiOOR8zvOYrk7fl
-	 J+s8v1ewdqty+b4QxgV5k2V+bFgCIJ4npUHTivrJ8K340GykJDzGufzke/gA165B1JNG0
-	 pcKNpDucLlcjSRV9YXXpXZy1oGT+R9J4ntHqMcPjouvpxSVgrrcHh4kE20TZ2N94zF39/
-	 IyC/W5Zeu8gU/zSJTIlQf0I9USZlMxDHoRQIjCMMX+4p7RHxJ5Eq7mFyPQ/L4UoiKwESQ
-	 iKMU48FBocmkGJmL2zIOVspg5eKWL51U5Vhxn6zElb2N0QuwVAGvZ/1Jc0b7otWo+tA==
+	t=1796791359;
+	b=MsK3rOt+4k7vXIrXoy3wH+Y9hPxoKVd5sBDDMyXwexCRQp9Hs1T1XQuZ7AUkKHaqIWGd
+	 ff3w67+f2Qhnyostv/CxAJaUXzd/sIlSeHWRcBGqWebj+GikOLifHEVNkytauxmfsFj15
+	 8Qme1FXPJiXusA4Rg/5bR0l9STXCmZHx6UFR1rGkTsdEYH20tCWdxFMFEs0L64tXzkmKJ
+	 8uBWFbIN/PoylMzksfLBDrN70XKt7eaF2bTTQSAC8xe5I4+6/ybRNmqUJOBG2wd5sYMpJ
+	 WsODj+blONIdIC2Trk+/CpMfmoNyemD8iNO2hxBuhlEhssSZ3iyyV1Yv8hRlFlU0Jvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796791353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796791359;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=YSNcyGSHXg1es5HTBrvQ8QfY64cCL5QfOqjskZy2gr4=;
-	b=vrRYCs3yFTN0ODJP8ygdhXktpWUI/SR+Db/eLBMJdZ9hM5braRuK9qSOwxQqGklfi9d3
-	 7L6WlxGXoqlgpB6t+YgkY4qEc9I/MFBKcSEGIy7jU6786qqKaMpvZpD+PEVqZM5r45V4A
-	 BPyXRcEe5foYm4HTU9IzNmkWrclfNk3CXD6XesdwTAnvi8dAB5rQm3tQ628P5/LRNMYts
-	 BjSqMv3rwlX+YBeUmWb30gnohsj1oVSRTGNCAgKOkquPOBsrHyhu1c5nk2wqdGrZGkXX3
-	 3dlbgUuSg9u6S35VAeHbxZ/ILuVcOQ3Ylv2Jcms0VFeViQSS2CCzgxl2M3VPKZkN7lw==
+	bh=SAP2EoZ2iRSCHVWUHYHHt4Mbpl+OOosRMgnA+A1KT8A=;
+	b=Ae55/NjWAxfkPogK3tZBTfV7049TCztEuBJi067OsUEELaF8XSmDZEQQuzcULHEQzNnD
+	 a9GPWl+ESPqgooO8c/sD758hMnNblPn5rPuOsaoI2WefI0yCpgI/+A4sjonW2l3UWMg1b
+	 w1SGUZXCGaaVJdpcQHjPVz3juWiAcTHCcHx4Dtq3t9GSVniSuHcNrrgAIvJ/slYZ2PqUN
+	 VSXfUuLmFS9yygrvBtdqFSeMNsAp9HkskXXvEOqQPuYndojlk2vVRbTNOfWdCDwvk/SG9
+	 GyMN+1mx8l2I059emmXdqmq1GFC7gjotwPIMfz9L2BDc7EPmYCcWoylVYKj4ORBjhZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0mXHQOoE;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IBZiDAZY;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 666BB606A320
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 04:42:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 666BB606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F495606A31D
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 04:42:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F495606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0mXHQOoE
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f037bc348dso4425255ad.0
-        for <bpf@vger.kernel.org>; Tue, 08 Dec 2026 20:42:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IBZiDAZY
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2efe591a1f6so2029325ad.2
+        for <bpf@vger.kernel.org>; Tue, 08 Dec 2026 20:42:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796791353; x=1797396153; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796791358; x=1797396158; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YSNcyGSHXg1es5HTBrvQ8QfY64cCL5QfOqjskZy2gr4=;
-        b=0mXHQOoEm5T1pZxevWrg/FJzVIremYbqAhdOvVIGruGejcZDFqmud+aCYk1A8l190C
-         2Wsq5vE82Z8tpKaoLDJoKuidDDUEQiKK3JyezqugeK+11w0efOP42K8jKP8nHZfwwtSY
-         i0Ukrge1jEu8iodXFjMnunQGdZbw58nUCgKhl4ciruxfIoNOHLs3E4Zszpt3aumNoafX
-         OxKmcl6iKPfQsRgkGPfHOMdowFMX0AEEV0A8jBc2PDQmiNyWwWIqD2Wh8lwEOv6GNBxE
-         s9T65macQj1IxG4guYm3nBbEQvdj32xDbWzxgpuYY4UCKZfZeXwFxGPLgaSP3ilnxuau
-         bJYQ==
+        bh=SAP2EoZ2iRSCHVWUHYHHt4Mbpl+OOosRMgnA+A1KT8A=;
+        b=IBZiDAZYuWJLwdIVlLqfphvTwyOwL3NcBpuAc/I0ZP49fQh5wqCBKUy6ndTMWnnESH
+         0maZ4Kok0vIuSef6XKLDv97BFI20rRUOX8r92DkzTlHryYIJh/xbQxnIyJKql0c5qVMl
+         7jM/zWog7VqhfKBgj5E2JGjWbW+96AH5Krzr9HRxHRJd6+0o1X9CE7zCHA9L6D5fotdX
+         25nzlJfX9lnhCpqVl2wseB4Q3tMwp+9UYBcU64ZXyuZmbBvHwhgM8RzrIZSKUpvUx6y0
+         Jyiv+4ujNOBp8eKXOwnUkmaOlxBVzl/PD2tAgIhfJiyExzE9CBMjB2HdHilo3rYSUr6M
+         L/oA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796791353; x=1797396153;
+        d=1e100.net; s=20260707; t=1796791358; x=1797396158;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YSNcyGSHXg1es5HTBrvQ8QfY64cCL5QfOqjskZy2gr4=;
-        b=1TGyjUnnTYca8mLpZvrWgkYxyBWNmMXSSawSxcjqt0cqEjQTqEPRur1odCb33Q61rL
-         hw1XR09NZWKy9SLrC98tDoo/PGqf3fkrTT0ZONwvZw5igNiuufQ/VOEJ0u9hB5aZn4kn
-         ssd8qzkmBm4beBDuGvIabqoA/pz4u/rY3LGqw+qtuiFCciW6aglF3N3uXUqY1crJe1WE
-         NQ4emO98XqxoBu0uvPn4mvvATB4Z6M4MS6vqo9cwIOQSMZjVL2cua8eN0zrAVvbl+rSO
-         XLTNshas/ltCDSMB/Y2F4VsCOCooIWXmGGHe3tHAjFUPBQPnF2GG2cDO0JgMiIHAYWsy
-         eCew==
-X-Gm-Message-State: AB4q+uFCDdFTVWwc0VEf1ZizOPW7QmBdY7zgxLVmJjd0hIhbNZ++xzDx
-	kw7lPDmQ+PiOH7V5rrM+FInqiFpPEWZvn7jR8vQo89N90HIIYjEvo+6lQnQmrA==
-X-Gm-Gg: AZFdTZfz24arJYjY8gNjh4eC3QzVSl1N5U62AZ2FpgzzCUISwMwRw26VnjMB+VS90R/
-	0T4AUFiwLT1memCViwVlSv+yUYZwKX8lY73y1N8NwfErLHy1wb2UqKlN+mYfwpqkwdN1NyXAgZv
-	FpFHHJCqRNwHF2QX//lzoUMwwvmgPp1Z8diHmmrKK4rKRjK/D8QKJN6dCkFJdtzhvdYwrM5ehQi
-	hC+e0xMMr2Skd7NHAIOiMsZsJVEDHxsBdHD+TuYUb9U+g8KMk4K4DNhe85J1wWHA8CTotxHX8rA
-	IaIVLMwBRpSK5u9cdTynSiu78Ef7bfD2t/4y8W5wVSWGo4IKNwWf8Ayv2RiA4yv4VTvZwK5i5Pg
-	YAN01iexi+TaJELzzVhP+LdYVV9ztoZX+sWvGGEKO5pKLnFeYcrALhiKssF7aBGmXOnxi4Os0Xb
-	22fDtURb/Qq74V9QvYUglXHwSLciP3zYNFtCBsLeF/PXg0p2OufgusqQCDFwfRUZXSR2rDgPUNe
-	Nt8rMzQbL1qalotSmjYwGwa+EQYyheFBUfQjt3cN3SiavEHJf01WOt8/xXCr0FFkY1NtJlkU4Vx
-	aMQ8Fm2LVvbYuhMbgXM8arigWgH6FkjLyJIJB5kv+j6iv3PfVMPShZedVgKQ6GyeFLV/XNeGnXM
-	bF4k4aZ16IQH4/V/Zc+FMwQwtcHbylHokzxdL0VDuhV3lCZxhVJQbsUpNDNGURdc8Jfihg+QO7w
+        bh=SAP2EoZ2iRSCHVWUHYHHt4Mbpl+OOosRMgnA+A1KT8A=;
+        b=HnivlNKW4P/nKdmvOY2YZHovQiHj74byMFx0TQclg0brEeY22mkLKZ/3zr+Ohnd1rN
+         Ajsx4qPp53Dwav79NRUgBtih3SxL5zWThB3FPEMe9sZw4ivnsZLIvGMHUspU/Hxk2JSr
+         CTeCYJI9EGsSAy+TkCBnLpPAPCA4NnETvP5rWKTGQxQHcrnOsTBdKTHTwno4jPvfu3yH
+         w5dbNGVFNQSn4CIcC6sh0xsaDkUWqOevjQL7R+1cvyPB5y1FBv+ISfc2U5KRhqcBlX+t
+         g2hcKgRyx8zyoiD3uzvAanmObbk40VxukVimNFKBJ6DOBUgvwXm5TqPTLWiXNsBlGIih
+         DXfg==
+X-Gm-Message-State: AB4q+uFXxcg4acgTLHcpUUWD4MCaxMYg2IoCJ5Da4ZYpugWx8WzE9mwA
+	5L3HIrBKX4GzuXKPo64qGxrZ2rCcbI/KShxihgzEigflupn2vNtVRRyVTKiBsw==
+X-Gm-Gg: AZFdTZe4y0gZQLOpafo7P/V888zxFtamixeCmpllGzj9RMVqBY5C9502EphsOfXX1mS
+	9xuehFoRNE7xsOpf6aYgntR603wIv/Hi5HpPD8C0gEvry52pvvEDlaJJ1doH4vBieCQCf0UGmzl
+	sWatjGzoRrRI+PzG8O4L0xlZGkVH0fmMLBO1cudzPrfdg4Pxb7riuaDpi97Sn+Q2rqqdtX++QRr
+	JdufBHtRD0Lab7OMbtMLWuOx5efEoQ1gPfgdqzjqEOkXC2NFwfFfgJlPNA2ZAGIyDwvybEwddjS
+	JCuH+bY0XFWPCtchuermpZuFGuy8JcdTT64i9lBsH9kjhHh/vIlysx74bGTQuCol71LvOZriZA6
+	7sO0N1HLwWgORz5jFCO4KX2eiog/z/npIopyjCju0vZO5p3MLCSvxLieD9AgC1+9rJv9QfiamRM
+	bBwngGgmMn5RpqgZu89xqpJ2z2mLioUDNOWp7FO9yE76uySCF4D04ssHurRKgB4LWp0G3KyQ68v
+	gdNnckWOf8kr8H0Ra+VzYSO99Glryxcth3X7XK28cfM9B5hP5N/hlnlpPxWnJvtCHz3HhjHFSSt
+	m6QKw9wykGp7Zh114yzFgYnzOM5STdlTkoORmaql9H4Jlk8Y1SuouNBwGN7LfEUapW34EQeOE64
+	W9BaIq2BQIg0lZcljm5p3XhKKjXD3eJ0VzUpPhRti6VAGChC++EOHFsYKLC3BZAoUNC3Af77OZg
 	==
-X-Received: by 2002:a17:903:1aed:b0:2f1:950d:f7df with SMTP id d9443c01a7336-2f42c34aafemr16911715ad.1.1796791352400;
-        Tue, 08 Dec 2026 20:42:32 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.240])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3dce66sm7092595ad.44.2026.12.08.20.42.31
+X-Received: by 2002:a17:902:e542:b0:2f1:9d4e:15f5 with SMTP id d9443c01a7336-2f42c58663emr16499185ad.42.1796791358161;
+        Tue, 08 Dec 2026 20:42:38 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.241])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b585bsm6963825ad.22.2026.12.08.20.42.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 20:42:32 -0800 (PST)
+        Tue, 08 Dec 2026 20:42:37 -0800 (PST)
 From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 To: bpf@vger.kernel.org
 Cc: daniel@iogearbox.net,
 	andrii@kernel.org,
 	eddyz87@gmail.com,
 	memxor@gmail.com
-Subject: [PATCH bpf-next 3/5] bpf, x86, arm64: Emit the CFI hash of a struct_ops member
-Date: Wed,  9 Dec 2026 04:42:10 +0000
-Message-ID: <20261209044212.1251242-4-alexei.starovoitov@gmail.com>
+Subject: [PATCH bpf-next 4/5] bpf: Call struct_ops programs without trampolines
+Date: Wed,  9 Dec 2026 04:42:11 +0000
+Message-ID: <20261209044212.1251242-5-alexei.starovoitov@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261209044212.1251242-1-alexei.starovoitov@gmail.com>
 References: <20261209044212.1251242-1-alexei.starovoitov@gmail.com>
@@ -104,156 +104,192 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-A program that takes the arguments of a struct_ops member is going to be
-called through a pointer that has the type of the member. Emit the hash of
-that type in front of the program, like trampolines do.
+A call of a struct_ops program through a trampoline costs two to ten times as
+much as a call of a C function. That is a lot for a subsystem that calls
+programs for each packet. The first user will be bpf_nic.
 
-With FineIBT+BHI the preamble also depends on the number of arguments. The
-stub does not have it: clang counts only the arguments that a function uses,
-and stubs are empty. Take the number from the function model.
+The cost of one call of an empty function in ns, with statistics disabled,
+on PREEMPT_RCU, when the caller holds RCU or has BH disabled:
+
+                                              Zen 5   Neoverse V2
+
+  before:  ops->poll() -> trampoline -> prog   10.0          10.9
+  after:   enter, ops->poll() -> prog, exit     6.9           3.7
+  after:   enter, static_call() -> prog, exit   1.6           3.8 *
+
+  for comparison: ops->poll() -> C function     4.3           1.1
+
+  * on arm64 a static call is an indirect call
+
+The programs of a struct_ops with the direct_call flag are C functions of
+the right type. So point the members at the programs. A call of a member is
+an indirect call, and a subsystem can also make it a static call:
+
+  static_call_update(foo_poll, ops->poll);
+
+A trampoline takes RCU, disables migration, sets current->bpf_ctx and
+collects statistics. Callers often run in softirq and have done the first
+two already. Let them do the rest inline:
+
+  start = bpf_struct_ops_enter(&run_ctx);
+  ret = ops->poll(foo, &poll);
+  bpf_struct_ops_exit(ops->poll, start, &run_ctx);
+
+With a static call the first argument of exit is static_call_query(foo_poll).
+If statistics are enabled, exit finds the program by that address.
+
+Debug kernels warn if a caller does not hold RCU or can migrate. There is
+another pair for sleepable programs, which does all of it.
 
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 ---
- arch/arm64/net/bpf_jit_comp.c | 11 +++++++----
- arch/x86/net/bpf_jit_comp.c   | 22 ++++++++++++++++++----
- include/linux/bpf.h           |  1 +
- kernel/bpf/core.c             | 11 +++++++++++
- 4 files changed, 37 insertions(+), 8 deletions(-)
+ include/linux/bpf.h         |  4 ++++
+ include/linux/filter.h      | 31 ++++++++++++++++++++++++++++++
+ kernel/bpf/bpf_struct_ops.c |  6 ++++++
+ kernel/bpf/trampoline.c     | 38 ++++++++++++++++++++++++++++++++++---
+ 4 files changed, 76 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
-index 3ac287580d22..3a8b0638f6b4 100644
---- a/arch/arm64/net/bpf_jit_comp.c
-+++ b/arch/arm64/net/bpf_jit_comp.c
-@@ -927,7 +927,7 @@ static void emit_percpu_ptr(const u8 dst_reg, void __percpu *ptr,
- /* Tail call offset to jump into */
- #define PROLOGUE_OFFSET (BTI_INSNS + 2 + PAC_INSNS + 4)
- 
--static int build_prologue(struct jit_ctx *ctx, bool ebpf_from_cbpf)
-+static int build_prologue(struct jit_ctx *ctx, bool ebpf_from_cbpf, void *cfi_stub)
- {
- 	const struct bpf_prog *prog = ctx->prog;
- 	const bool is_main_prog = !bpf_is_subprog(prog);
-@@ -967,7 +967,10 @@ static int build_prologue(struct jit_ctx *ctx, bool ebpf_from_cbpf)
- 	 * (above the saved FP/LR pair pushed in the callee prologue).
- 	 */
- 
--	emit_kcfi(is_main_prog ? cfi_bpf_hash : cfi_bpf_subprog_hash, ctx);
-+	if (cfi_stub)
-+		emit_kcfi(cfi_get_func_hash(cfi_stub), ctx);
-+	else
-+		emit_kcfi(is_main_prog ? cfi_bpf_hash : cfi_bpf_subprog_hash, ctx);
- 	const int idx0 = ctx->idx;
- 
- 	/* bpf function may be invoked by 3 instruction types:
-@@ -3081,7 +3084,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 	 * BPF line info needs ctx->offset[i] to be the offset of
- 	 * instruction[i] in jited image, so build prologue first.
- 	 */
--	if (build_prologue(&ctx, was_classic))
-+	if (build_prologue(&ctx, was_classic, bpf_prog_cfi_stub(env, prog)))
- 		goto out_off;
- 
- 	if (build_body(env, &ctx, extra_pass))
-@@ -3128,7 +3131,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 	ctx.landing_idx = 0;
- 	ctx.write = true;
- 
--	build_prologue(&ctx, was_classic);
-+	build_prologue(&ctx, was_classic, bpf_prog_cfi_stub(env, prog));
- 
- 	/* Record exentry_idx and body_idx before first build_body */
- 	exentry_idx = ctx.exentry_idx;
-diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
-index 34d6fe93d78d..b591a417996e 100644
---- a/arch/x86/net/bpf_jit_comp.c
-+++ b/arch/x86/net/bpf_jit_comp.c
-@@ -536,11 +536,13 @@ static void emit_prologue_tail_call(u8 **pprog, bool is_subprog)
-  * while jumping to another program
-  */
- static void emit_prologue(u8 **pprog, u8 *ip, u32 stack_depth, bool ebpf_from_cbpf,
--			  bool tail_call_reachable, bool is_subprog)
-+			  bool tail_call_reachable, bool is_subprog, void *cfi_stub, int arity)
- {
- 	u8 *prog = *pprog;
- 
--	if (is_subprog) {
-+	if (cfi_stub) {
-+		emit_cfi(&prog, ip, cfi_get_func_hash(cfi_stub), arity);
-+	} else if (is_subprog) {
- 		emit_cfi(&prog, ip, cfi_bpf_subprog_hash, 5);
- 	} else {
- 		emit_cfi(&prog, ip, cfi_bpf_hash, 1);
-@@ -2216,6 +2218,14 @@ static const struct bpf_jit_arg_abi x86_arg_abi = {
- 	.even_stack_align	= true,
- };
- 
-+/* The index in __bhi_args[]. The last one is for arguments on the stack. */
-+static int x86_arity(const struct btf_func_model *fm)
-+{
-+	u8 pos_of_slot[MAX_BPF_FUNC_ARG_SLOTS];
-+
-+	return min(bpf_jit_place_args(&x86_arg_abi, fm, pos_of_slot), 7);
-+}
-+
- static const u8 x86_arg_reg[] = {
- 	BPF_REG_1, BPF_REG_2, BPF_REG_3, BPF_REG_4, BPF_REG_5, X86_REG_R9,
- };
-@@ -2691,8 +2701,9 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 	u16 out_stack_arg_cnt, outgoing_rsp;
- 	u64 arena_vm_start = 0, user_vm_start = 0;
- 	void __percpu *priv_stack_ptr;
--	int i, excnt = 0;
-+	int i, excnt = 0, arity = 0;
- 	int ilen, moved, proglen = 0;
-+	void *cfi_stub;
- 	u8 *ip, *prog = temp;
- 	u32 stack_depth;
- 	/* R11 has the state of may_goto, so R10 is the temporary where one is enough */
-@@ -2774,9 +2785,12 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 
- 	detect_reg_usage(insn, insn_cnt, callee_regs_used);
- 
-+	cfi_stub = bpf_prog_cfi_stub(env, bpf_prog);
-+	if (cfi_stub)
-+		arity = x86_arity(bpf_prog_args(bpf_subprog_main_prog(env, bpf_prog->aux->func_idx)));
- 	emit_prologue(&prog, image, stack_depth,
- 		      bpf_prog_was_classic(bpf_prog), tail_call_reachable,
--		      bpf_is_subprog(bpf_prog));
-+		      bpf_is_subprog(bpf_prog), cfi_stub, arity);
- 
- 	bpf_prog->aux->ksym.fp_start = prog - temp - cfi_get_offset();
- 	bpf_prog->aux->ksym.fp_end = U32_MAX;
 diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index f4e74e3483a5..20aea13ebbc2 100644
+index 20aea13ebbc2..7cb38336ef00 100644
 --- a/include/linux/bpf.h
 +++ b/include/linux/bpf.h
-@@ -1739,6 +1739,7 @@ bool bpf_insn_fault_unwinds(const struct bpf_verifier_env *env, const struct bpf
- 			    int insn_idx);
- int bpf_prog_fault_pad(const struct bpf_verifier_env *env, const struct bpf_prog *prog);
- u16 bpf_out_stack_arg_cnt(const struct bpf_verifier_env *env, const struct bpf_prog *prog);
-+void *bpf_prog_cfi_stub(struct bpf_verifier_env *env, const struct bpf_prog *prog);
- #else
- static inline int bpf_trampoline_link_prog(struct bpf_tramp_node *node,
- 					   struct bpf_trampoline *tr,
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 966e14f6e2f7..ed154d86a0fe 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -2043,6 +2043,17 @@ u16 bpf_out_stack_arg_cnt(const struct bpf_verifier_env *env, const struct bpf_p
- 	sub = &env->subprog_info[prog->aux->func_idx];
- 	return sub->stack_arg_cnt - bpf_in_stack_arg_cnt(sub);
- }
-+
-+/* The function that has the type of main prog @prog. NULL if all progs have that type. */
-+void *bpf_prog_cfi_stub(struct bpf_verifier_env *env, const struct bpf_prog *prog)
-+{
-+	const struct bpf_prog_aux *aux;
-+
-+	if (!env || bpf_is_subprog(prog) || !bpf_prog_has_args(env->prog))
-+		return NULL;
-+	aux = bpf_subprog_main_prog(env, prog->aux->func_idx)->aux;
-+	return *(void **)(aux->st_ops->cfi_stubs + aux->attach_st_ops_member_off);
-+}
- #endif /* CONFIG_BPF_JIT */
+@@ -2369,6 +2369,10 @@ struct btf_member;
+  *                          struct_ops map always waits for both.
+  * @direct_call: Set to true if the members are called without trampolines. The
+  *		 programs are C functions with the arguments of the members.
++ *		 Each call of a member is between bpf_struct_ops_enter() and
++ *		 bpf_struct_ops_exit(), or between the functions for sleepable
++ *		 programs. The latter are not enough for programs that are not
++ *		 sleepable, so @check_member has to refuse these.
+  */
+ struct bpf_struct_ops {
+ 	const struct bpf_verifier_ops *verifier_ops;
+diff --git a/include/linux/filter.h b/include/linux/filter.h
+index 48cf3471c27b..ad5da045c965 100644
+--- a/include/linux/filter.h
++++ b/include/linux/filter.h
+@@ -908,6 +908,37 @@ struct sk_filter {
  
- /* Base function for offset calculation. Needs to go into .text section,
+ DECLARE_STATIC_KEY_FALSE(bpf_stats_enabled_key);
+ 
++void bpf_struct_ops_update_stats(const void *func, u64 start);
++u64 bpf_struct_ops_enter_sleepable(struct bpf_run_ctx *run_ctx);
++void bpf_struct_ops_exit_sleepable(const void *func, u64 start, struct bpf_run_ctx *run_ctx);
++
++/*
++ * What the kernel does around a call of a program when bpf_struct_ops::direct_call is set:
++ *
++ *	start = bpf_struct_ops_enter(&run_ctx);
++ *	ret = ops->member(args);
++ *	bpf_struct_ops_exit(ops->member, start, &run_ctx);
++ *
++ * The caller is in an RCU read-side critical section, or has BH or interrupts disabled, and
++ * can't migrate. Nothing but the call belongs in between: setsockopt() doesn't lock the
++ * socket there.
++ */
++static __always_inline u64 bpf_struct_ops_enter(struct bpf_run_ctx *run_ctx)
++{
++	RCU_LOCKDEP_WARN(!bpf_rcu_lock_held(), "BPF program is called without RCU protection");
++	cant_migrate();
++	bpf_set_run_ctx(run_ctx);
++	return static_branch_unlikely(&bpf_stats_enabled_key) ? sched_clock() : 0;
++}
++
++static __always_inline void bpf_struct_ops_exit(const void *func, u64 start,
++						struct bpf_run_ctx *run_ctx)
++{
++	bpf_reset_run_ctx(run_ctx->saved_run_ctx);
++	if (static_branch_unlikely(&bpf_stats_enabled_key))
++		bpf_struct_ops_update_stats(func, start);
++}
++
+ extern struct mutex nf_conn_btf_access_lock;
+ extern int (*nfct_btf_struct_access)(struct bpf_verifier_log *log,
+ 				     const struct bpf_reg_state *reg,
+diff --git a/kernel/bpf/bpf_struct_ops.c b/kernel/bpf/bpf_struct_ops.c
+index 6ac596c156c2..fa97cadb1d0a 100644
+--- a/kernel/bpf/bpf_struct_ops.c
++++ b/kernel/bpf/bpf_struct_ops.c
+@@ -1086,6 +1086,12 @@ static long __bpf_struct_ops_map_update_elem(struct bpf_map *map, void *key,
+ 		else
+ 			bpf_prog_assoc_struct_ops(prog, &st_map->map);
+ 
++		if (st_ops->direct_call) {
++			*(void **)(kdata + moff) = prog->bpf_func;
++			*(unsigned long *)(udata + moff) = prog->aux->id;
++			continue;
++		}
++
+ 		ksym = kzalloc_obj(*ksym, GFP_USER);
+ 		if (!ksym) {
+ 			err = -ENOMEM;
+diff --git a/kernel/bpf/trampoline.c b/kernel/bpf/trampoline.c
+index 619297eae8c1..ad78686ba721 100644
+--- a/kernel/bpf/trampoline.c
++++ b/kernel/bpf/trampoline.c
+@@ -1350,7 +1350,7 @@ static u64 notrace __bpf_prog_enter_recur(struct bpf_prog *prog, struct bpf_tram
+ 	return bpf_prog_start_time();
+ }
+ 
+-static void notrace __update_prog_stats(struct bpf_prog *prog, u64 start)
++static void notrace __update_prog_stats(struct bpf_prog *prog, u64 start, u64 end)
+ {
+ 	struct bpf_prog_stats *stats;
+ 	unsigned long flags;
+@@ -1363,7 +1363,7 @@ static void notrace __update_prog_stats(struct bpf_prog *prog, u64 start)
+ 	if (start <= NO_START_TIME)
+ 		return;
+ 
+-	duration = sched_clock() - start;
++	duration = end - start;
+ 	stats = this_cpu_ptr(prog->stats);
+ 	flags = u64_stats_update_begin_irqsave(&stats->syncp);
+ 	u64_stats_inc(&stats->cnt);
+@@ -1375,7 +1375,7 @@ static __always_inline void notrace update_prog_stats(struct bpf_prog *prog,
+ 						      u64 start)
+ {
+ 	if (static_branch_unlikely(&bpf_stats_enabled_key))
+-		__update_prog_stats(prog, start);
++		__update_prog_stats(prog, start, sched_clock());
+ }
+ 
+ static void notrace __bpf_prog_exit_recur(struct bpf_prog *prog, u64 start,
+@@ -1479,6 +1479,38 @@ static void notrace __bpf_prog_exit(struct bpf_prog *prog, u64 start,
+ 	rcu_read_unlock_migrate();
+ }
+ 
++void bpf_struct_ops_update_stats(const void *func, u64 start)
++{
++	u64 end = sched_clock();
++	struct bpf_prog *prog;
++
++	guard(rcu)();
++	/* With FineIBT the first byte also belongs to aux->ksym_prefix */
++	prog = bpf_prog_ksym_find((unsigned long)func + 1);
++	if (prog)
++		__update_prog_stats(READ_ONCE(prog->aux->entry) ?: prog->aux->main_prog_aux->prog,
++				    start, end);
++}
++EXPORT_SYMBOL_GPL(bpf_struct_ops_update_stats);
++
++/* The same without a trampoline, see bpf_struct_ops_enter() */
++u64 bpf_struct_ops_enter_sleepable(struct bpf_run_ctx *run_ctx)
++{
++	rcu_read_lock_trace();
++	migrate_disable();
++	might_fault();
++	return bpf_struct_ops_enter(run_ctx);
++}
++EXPORT_SYMBOL_GPL(bpf_struct_ops_enter_sleepable);
++
++void bpf_struct_ops_exit_sleepable(const void *func, u64 start, struct bpf_run_ctx *run_ctx)
++{
++	bpf_struct_ops_exit(func, start, run_ctx);
++	migrate_enable();
++	rcu_read_unlock_trace();
++}
++EXPORT_SYMBOL_GPL(bpf_struct_ops_exit_sleepable);
++
+ void notrace __bpf_tramp_enter(struct bpf_tramp_image *tr)
+ {
+ 	percpu_ref_get(&tr->pcref);
