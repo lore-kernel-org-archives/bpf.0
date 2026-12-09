@@ -1,79 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796855251;
-	b=OdTa34nFEF5iSf0EjQ3IPiAQoCF5V/xiCqpupkZFrnsLK8WwkPjtCt0hY/HaZOxLYF0O
-	 dGVnWBXpYDn15InLsiliphQhxDvN9xwCoUEF9b4FGLvFwM8ZdmQBmrxwBzg1FusLWv9VD
-	 wvJCnH9lbyLycD0ZCIXZbWg7hxaz2La4sqmShzpx4W4mJJ2h6Uw0r4imkx+jn/CVTbXz9
-	 TjWQlfcN1TyGUwpR9aMzLUKSLnidXnYpSLO6qww+qTlJjmotz8tHdVahW7rUPJWCiDqwc
-	 VS8CCM9KdQGMsOg41rClSZvg1PTJKM79BiYmx2N5+UEFWEVbQH87PTw99VzHr9i/Zkw==
+	t=1796855412;
+	b=evkm2bjOvuQ+A7w7PMkN4nMnPZBWR00DwmlvtYeHyvGUQ1zLwHJvlkX/PEFUHmKnZh68
+	 HcW58F/qmD+giD/Lxx8rOCRNTP9gPIQt2hB6/pnDK4OVlg+d4McI2UzBDaectdUgSqWRB
+	 RxobP/Bq8Jsn6LCquOEB2Xyu5hzPpZO91ekFdIcWEfYX3zFfyDf1vPXaBihkiBtwAbCfz
+	 U0HMlVwvyhJZ7eBaYpD647iBxl8nQOWs5fQXfRQ3oJuQm1RvTFgIjnI53GiMo0Nyei0YR
+	 jk9kl5uGcbnLVDJJr5iaLoI6jux5UuDBeFX+0IaSXP3p1FFDbCJPc3P0oTa6qVMy94w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796855251;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ntZvCbgv2HD7AlJAQLtFd/WmOcIvJVSy5vC0oKIKxm4=;
-	b=zIuT7DqWiERjMfcNhn0JLL6hTUPm5arDUeNsQx6WIk8OiI6/pKs99U3aJ3Ku/2g0x9Zy
-	 obIhOikjRYutqU4IC59agbT6Koaman6VChpYP7B0toMMDk+bgKV43Py6o6SRXtTWwEV7P
-	 yidAkyfl4kwqCgwagYJrAxOnb2izYhk2RNqZzH/XfRrEfPDPg3wkctAsvtgK2ybBixYw+
-	 Ns7s675a9rOMY07UyVSOoPZSMb1q0MLiH4zOFW/qlrpFsaI2ais/WaIjcLZVyurHtgTyA
-	 QRWIo6iVs1+RRzdyOKRzX7A/2X00KEnXPr/WsSpoWk0eg7mY18cGYho/RlSJ27wpnyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796855412;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ty1cUJrFyDmZTJf2yjjakmXFdNinp6z8OVaUCpfg2mU=;
+	b=j5j9SqdMZoms6lcIcbv1QzcgHLe7nQdDTKeFFwRWVch886qj9Gvnl5H8BkcSueJXIb1I
+	 AUiAYMLeBurmNVKeAHxDupprWIyDjbHQYL+Gl7phtz+JwSrvUe7OA+Pw7zMpoIoCZmShA
+	 6ZkGaulseuyeuvxg81wCb/a7WSgg5Vx1NS68ST886Pmeqri2vRCkC/57yppHvyowbeDyz
+	 4+S3upx4naJlFE/s7E/5dZdp86b/XH0KrzEdkKuk52aM5Eiv2MlBFp2lTsEbYnPpFOQtN
+	 APWLKyuwpKQcNuXyr6Ex3j6P/4f8S+HeOtCFh9ydKN0ztb5HxPgiYySHMv7DH72QRqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NOe8m+x5;
-	arc=none smtp.remote-ip=91.218.175.251
-Received: from mta0.migadu.com (out-251.mta0.migadu.com [91.218.175.251])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQRz95Qu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C252B606A31A
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 22:27:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C252B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD619606A327;
+	Wed,  9 Dec 2026 22:30:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NOe8m+x5
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=L5EO/heXNpqLR5jGk4uD5QqdRKx9nydiJRS22Bpto70=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796855248; v=1; x=1797460048;
- b=NOe8m+x5zMC9QX6FN4fpFpyaDwwJ/HkHCyQmOE8LAeVktSsxmOL+rp3JQz7lk47BzEAbS+5t
- G/uIRz65S10lHlT2TzBsiY2c8LyaHm2TqY6H0rwlNNr9i2Ei2wigCOUXXbNGiUSpc2J/04W5iPR
- wQdM8u2qUbAddYr3Xzjnb67o=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c171ff23af66a8c9;
-	Wed, 09 Dec 2026 22:27:28 +0000
-X-Mizu-Trace-ID: c171ff23af66a8c9
-X-Migadu-Flow: FLOW_OUT
-From: Vineet Gupta <vineet.gupta@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Vineet Gupta <vineet.gupta@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Quentin Monnet <qmo@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	sched-ext@lists.linux.dev,
-	"Jose E . Marchesi" <jose.marchesi@oracle.com>,
-	David Faust <david.faust@oracle.com>
-Subject: [PATCH bpf-next v2 3/3] selftests/bpf: Run the arena tests with GCC's __arena keyword
-Date: Wed,  9 Dec 2026 14:26:26 -0800
-Message-ID: <20261209222629.36046-4-vineet.gupta@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209222629.36046-1-vineet.gupta@linux.dev>
-References: <20261209222629.36046-1-vineet.gupta@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQRz95Qu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 844D51F00936;
+	Wed,  9 Dec 2026 22:30:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796855412;
+	bh=Ty1cUJrFyDmZTJf2yjjakmXFdNinp6z8OVaUCpfg2mU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fQRz95Qu/+nkkhPcTMxj8sfNryRC1RfXrkxrVfs7M10ZFHwsaVocIlQ2eRJ4kHwuy
+	 qAodTRfP3+fH1Qp7XyHsL6gx4JDglolDckGdP1nPEpwQy4VsdVK+e11HLfxRBWaMQU
+	 N2Sm5FXYwxzXOmCFjMBYTAPde3MhJJ1sIknS/guxTsfdJIcd0ZlVS8c0NxmD3VW2oa
+	 YwYd/yzHC7oOiZpDXVoYA55vs8bl2Z95/KLw/ShuxOPApxNpRqC3K6R8wXrFGq+dTQ
+	 fVc+bvoDyqQJo05e9Fli2UUQ8naGH/gUzUaUXG/rqPMHvdXfwW/+qnaVNNgaj+SCKp
+	 ngJSLs7UbGlkQ==
+Subject: Re: [PATCH net v6 4/4] xsk: Keep the shared info of zero-copy buffers
+ in kernel memory
+From: netdev-bot+sashiko@kernel.org
+To: bjorn@kernel.org
+Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
+ aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, andrew+netdev@lunn.ch,
+ anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, horms@kernel.org,
+ sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, intel-wired-lan@lists.osuosl.org,
+ clecigne@google.com, michal.swiatkowski@linux.intel.com,
+ sriram.yagnaraman@ericsson.com, kurt@linutronix.de, michal.kubiak@intel.com,
+ dtatulea@nvidia.com
+Date: Wed, 09 Dec 2026 22:30:10 +0000
+Message-ID: <179685541005.3148.1714060539827476595@kernel.org>
+In-Reply-To: <20261209065904.1420738-5-bjorn@kernel.org>
+References: <20261209065904.1420738-5-bjorn@kernel.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -83,61 +73,136 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-__skip_without_arena and verifier_loop_need do not include the libarena
-header, and check only for clang's __BPF_FEATURE_ADDR_SPACE_CAST. So
-under GCC the arena tests report SKIP, and the arena test of
-verifier_loop_need is compiled out.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Also accept __BPF_FEATURE_ARENA. GCC defines it only if its assembler
-supports addr_space_cast, which no released binutils does, so
-verifier_loop_need keeps the check. Spell its address spaces in
-decimal, as the other arena tests do, because older GNU as rejects hex
-there.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
----
- tools/testing/selftests/bpf/progs/bpf_misc.h           | 2 +-
- tools/testing/selftests/bpf/progs/verifier_loop_need.c | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/tools/testing/selftests/bpf/progs/bpf_misc.h b/tools/testing/selftests/bpf/progs/bpf_misc.h
-index ab9ded6297f2..e0f7623fa486 100644
---- a/tools/testing/selftests/bpf/progs/bpf_misc.h
-+++ b/tools/testing/selftests/bpf/progs/bpf_misc.h
-@@ -166,7 +166,7 @@
- #define __success		__test_tag("test_expect_success")
- #define __description(desc)	__test_tag("test_description=" desc)
- #define __skip(reason)		__test_tag("test_skip=" reason)
--#ifdef __BPF_FEATURE_ADDR_SPACE_CAST
-+#if defined(__BPF_FEATURE_ADDR_SPACE_CAST) || defined(__BPF_FEATURE_ARENA)
- #define __skip_without_arena
- #else
- #define __skip_without_arena	__skip("compiler does not support the arena address space")
-diff --git a/tools/testing/selftests/bpf/progs/verifier_loop_need.c b/tools/testing/selftests/bpf/progs/verifier_loop_need.c
-index b871dc8fd517..9f44e24255f4 100644
---- a/tools/testing/selftests/bpf/progs/verifier_loop_need.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_loop_need.c
-@@ -188,7 +188,7 @@ __naked void constant_argument(void)
- 	     "if r0 == 0 goto +3; r1 = r0; r2 = 0; call %[bpf_ringbuf_discard];");
- }
- 
--#ifdef __BPF_FEATURE_ADDR_SPACE_CAST
-+#if defined(__BPF_FEATURE_ADDR_SPACE_CAST) || defined(__BPF_FEATURE_ARENA)
- /* Nothing checks where a pointer to arena points to */
- OK("an address in arena is not followed")
- NOT_WALKED
-@@ -198,7 +198,7 @@ __naked void arena_address(void)
- 	"r1 = %[arena] ll;"
- 	"r6 = 1;"
- 	"r7 = 0;"
--"1:	r1 = addr_space_cast(r6, 0x0, 0x1);"
-+"1:	r1 = addr_space_cast(r6, 0, 1);"
- 	"r0 = *(u64 *)(r1 + 0);"
- 	"r6 *= 3;"
- 	"r7 += 1;"
+- [Medium] This patch makes every XSk buffer resolve
+  xdp_get_shared_info_from_buff() to one skb_shared_info per pool…
+
+--
+
+xsk: Keep the shared info of zero-copy buffers in kernel memory
+
+The skb_shared_info of zero-copy XSk buffers used to live in the UMEM
+tailroom, which userspace can write. This commit moves it into a single
+sinfo embedded in the xsk_buff_pool. Every XSk buffer now carries a new
+XDP_FLAGS_SINFO_EXT flag, and for those buffers
+xdp_get_shared_info_from_buff() returns rxq->ext_sinfo.
+
+> diff --git a/include/net/xdp.h b/include/net/xdp.h
+> index 07231adfb5f82..d0269a995b16e 100644
+> --- a/include/net/xdp.h
+> +++ b/include/net/xdp.h
+
+[ ... ]
+
+> @@ -81,6 +85,12 @@ enum xdp_buff_flags {
+>  	 * XDP program is not attached.
+>  	 */
+>  	XDP_FLAGS_FRAGS_UNREADABLE	= BIT(2),
+> +	/* The shared info lives in &xdp_rxq_info.ext_sinfo, not at the end of
+> +	 * the frame, as userspace may write the frame. The pool builds one
+> +	 * such buffer at a time, so a consumer that uses the shared info
+> +	 * later must copy what it needs.
+> +	 */
+> +	XDP_FLAGS_SINFO_EXT		= BIT(3),
+>  };
+>  
+>  struct xdp_buff {
+> @@ -189,6 +199,9 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
+>  static inline struct skb_shared_info *
+>  xdp_get_shared_info_from_buff(const struct xdp_buff *xdp)
+>  {
+> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
+> +		return READ_ONCE(xdp->rxq)->ext_sinfo;
+> +
+>  	return (struct skb_shared_info *)xdp_data_hard_end(xdp);
+>  }
+
+[Severity: Medium]
+Does the "one multi-buffer packet at a time" premise hold for libeth XSk
+XDP_TX? In one path a head buffer seems to keep XDP_FLAGS_HAS_FRAGS after
+its packet is done. It is then freed later, while the pool is building a
+different packet.
+
+In libeth_xsk_tx_queue_bulk(), only the !xdp exit clears the frags flag
+on the head:
+
+include/net/libeth/xsk.h:libeth_xsk_tx_queue_bulk() {
+    ...
+		if (!xdp) {
+			...
+			xdp_buff_clear_frags_flag(&head->base);
+			break;
+		}
+
+		if (unlikely(bq->count == LIBETH_XDP_TX_BULK) &&
+		    unlikely(!flush_bulk(bq, LIBETH_XDP_TX_XSK))) {
+			ret = false;
+			break;
+		}
+    ...
+}
+
+If the XDPSQ fills up partway through a frame, the flush-failure exit
+leaves HAS_FRAGS set on the head. At that point the head is either still
+in the bulk or already on the XDPSQ ring from an earlier partial flush.
+A partial flush is possible because __libeth_xdp_tx_flush_bulk() returns
+true as long as anything was sent.
+
+That head is freed later in one of two ways:
+
+- libeth_xsk_tx_return_bulk(), when idpf_xsk_finalize_rx() flushes with
+  LIBETH_XDP_TX_DROP.
+- Its LIBETH_SQE_XSK_TX completion, through
+  idpf_xsk_tx_prep()->idpf_xsksq_complete() or the XDPSQ timer.
+
+Both end in libeth_xsk_buff_free_slow()->xsk_buff_free(), which does:
+
+include/net/xdp_sock_drv.h:xsk_buff_free() {
+    ...
+	if (likely(!xdp_buff_has_frags(xdp)))
+		goto out;
+    ...
+	xdp_get_shared_info_from_buff(xdp)->nr_frags = 0;
+    ...
+}
+
+Before this patch, that write landed in the stale head's own tailroom.
+With XDP_FLAGS_SINFO_EXT it now lands in pool->sinfo.
+
+In idpf_xsk_clean_rx(), idpf_xsk_finalize_rx() can run while xdp (later
+stored as rxq->xsk) is a partial multi-buffer packet whose state is in
+pool->sinfo. Would this zero that packet's nr_frags and leave
+xdp_frags_size and xdp_frags_truesize unchanged?
+
+If so, the next __xdp_buff_add_frag() on that head sees HAS_FRAGS with
+nr_frags == 0. It overwrites frags[0] and keeps adding to the old
+xdp_frags_size.
+
+On XDP_PASS, xdp_copy_frags_from_zc() copies only nr_frags frags but
+passes xinfo->xdp_frags_size to xdp_update_skb_frags_info(). The skb's
+len and data_len would then claim more bytes than its frags hold.
+
+The new comment says "a consumer that uses the shared info later must
+copy what it needs". A deferred xsk_buff_free() is such a later consumer,
+and it writes to the shared info. The earlier patch in this series,
+"libeth: xsk: Count each XDP_TX buffer on its own", appears to change
+only the stats accounting.
+
+The same path was already broken before this patch. The stale head's
+xsk_buff_free() also releases whatever is on pool->xskb_list, including
+the frags of the in-progress packet. This patch adds the cross-packet
+nr_frags corruption on top of that.
+
 -- 
-2.53.1-Meta
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209065904.1420738-1-bjorn%40kernel.org
