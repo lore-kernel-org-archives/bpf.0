@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796859681;
-	b=Be8JaqEl9PHi/2HxqvpbUqqnrxW/4+L24Ylk8GwoZZJYSNxUDxnTgKN+2SMgKarkRyBK
-	 J7/PYfH3AvJywCGUPF387SW57CUZm7IwV7VTFMzIXZniT/dGQx+ZpPeMYX5hY5+Xu7gmX
-	 wLGJj0FFrBr+/sh0BEYVOWcI87RPKUgGSVq/N8F9f+ASpwCHBkB/MhWe7b9tM7984DYS7
-	 jHxi90sg1mVXAhEWCpq1GrpJS9FC2ics2HznBvlzu6wRjE0EHgqKo+mvT+ggieyyOUkdU
-	 2i3YeajwwRiMQJcyJ7RB2FX26b4IJw2x5bmXvHkX3Ai3cszpW3n2XTexlVcMOgP3OuA==
+	t=1796859683;
+	b=xM69hgOLBvaUn7AqmWggoKEhJgUJg9A2+i6Z0k6oV92xZ/4bg0c4CRvwMxOWzjiESmE8
+	 OtdR06OKhCruSl1Ws4XmolEuRGDuFD6e+ctKoyqWdwI481d8CChhrrgQGzzNOPln5lweo
+	 eWGKp30QNMLyZbun8OuSkemVR3/aujwtkQRDhzKTbhDPhukHv+aMNVUs/zZZGfWBvLLpN
+	 eUtuBAd3Xdlz2AAyJvvyyXSp0BbymdJ8mnTah/K0SOSBQqTdcmr22pHGqj50XyqItQOEc
+	 kEXZIB6k9N1rTi5358ghRk8xy5/TZvaFmlxs+Ee91vJUcJM9YuLQbC6KWEZoOVAan4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796859681;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rUGc5yc30yevL7Rxx0RLXBelyVSiDndk8uu8hJTQExY=;
-	b=OAt/Q7Vz+hrW9yB7V+lw8aNXq2Mtq3tg6HYZ4aHG8mDMfaYCjwl/O5S9FTkpyBc9wW4q
-	 XnG4p6tZVU/yFNldXRpH5yM3KnwJ31zMM5ddFik7tpYEBzrgtee5ZBI0aot6tFES1LDbb
-	 qgHKSw4sme9k8noTXufMlVKbFnDvWGUhRGf8RM2OAtKa/elmMhsQiEB4ODJNXTGKeE9cE
-	 sbefu8/as5Id88LwQInhRGlK6SwIJsdyJMw74SxcicPGlqxWOT0dag4pn6z/qg5CI44XV
-	 irsr+c7n0X0ILc/XB0436SdspflEPn7zMk6MrOLVlkkB8toy29+77nxPADi24+KJylA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859683;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=uZKMoGVj5MMxTI0IFIG9Kmusjux5XNEqqoM0Z4nelHQ=;
+	b=IRlBF/lpOPs6UF2CFZUNghEALhOhyA2amxrDUkXjIyQi5GFvgbbGMLryuR45Lv7BZbTs
+	 IDyKbMIbJOXUanhoThGytHRERlGZX5BHr4PKWmIIjYndOHq4ucmKSw2KHGVxakqdvSS0j
+	 TGrSPgjB202TDVemJ55sNzwIpx96sQVEUb9Az3IkiFTQJikzE42SV9w0B0TNtEHutYGPp
+	 zY8MIn4VaItdYcDDwImlwGDdII6FhAmOAsIwQmHW9mr6CJJgPFPRPPG8Pdjy7g2eLHoxO
+	 ThF2rf4DpEKB4LLrwAzVvFVDNdlHHBPqAPWR2BY5Nc8mPMdC+Uo+sNDNa1FMXywBglg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=VMd5Vtxv;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QILa45hi;
+	arc=none smtp.remote-ip=91.218.175.228
+Received: from mta0.migadu.com (out-228.mta0.migadu.com [91.218.175.228])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF03B606A31D
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 23:41:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF03B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BCD606A32F
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 23:41:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56BCD606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=VMd5Vtxv
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3874cf7625cso48649eec.0
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 15:41:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796859680; x=1797464480; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rUGc5yc30yevL7Rxx0RLXBelyVSiDndk8uu8hJTQExY=;
-        b=VMd5VtxvY7Iu0P8+RDn1ry4v4edflMUJpjuuxedoIEhcwawjpPZmLbqeEmdtYbQKZq
-         6xiJZiU9W18lD3KED1FpHK/gPvIgeYRFsSOUBh0RiL63axHP6s87a91V1k2VJb2nnXjT
-         2Q1PIKSZMvv563Jkdbd3P6ULGbHLHsLVSoofwjTqTflmHhGR4GZsTfkauFYVOVBcET8L
-         VwuI+GXV5V9+Tt7FYXqvqzZNZWS75MND2B9bEjrMnE7kdFGGb+ZyHTaFxVXvV3pocAsa
-         vu6XZJ8C/XhzlNUWVQ9chIHOrvp83Si9OyoN2msgSf/LSSh1d5PmX6W2z93owCRW01g6
-         Djlw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796859680; x=1797464480;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rUGc5yc30yevL7Rxx0RLXBelyVSiDndk8uu8hJTQExY=;
-        b=cTGfIthciski66TBuS9Bb+Twvpi5cDDW9xEjFlQmc1tZj1nL4dJP0xXxLj86Mc4f2L
-         kvJSDetHkioI9OLOb5h2tWnWRTuQcb9Gt2n8FL8mQxLkFJql+cxWPjdZTSZdNE+HITw0
-         2bO02jYG7BemauOtG9hETO7bZJsHZTeAIAD0ICpQdipoFqD0opbWTCls9Srt6mzpAXK8
-         uUCKul+OQFvqL2/EjyWMHMTC1tIG/MmGfX5y1giBwzTKGkHgmwJt476mAK4I1VdBgukY
-         GVOgOYcnJCxSNSyqMKqr8ok766L9rS1O+kHRa+tqv9Hi/Coko4isNnMIIBMBAzgw1jqY
-         MmuA==
-X-Forwarded-Encrypted: i=1; AL+hErHb8N7RS8UCcG1ksfmz4FOjM26817l/EIZS71pKW7vaXoeyxM04Am0yjkbHn9NO9qqI7co=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF488LNNeeV1tEUEjLPGU70+2LeJxTikG/dtFQnqGeb+8i6GRHg
-	kQD8xfXBKd1WMIxrS9gr4V5fGW4ZZCJ0zcdQsliG8wYEEX5if4YdHfmMobH4ifl5aao=
-X-Gm-Gg: AZFdTZekui++NDOc5N5kyvomMhCjg2I5yYDiEy1ZYkJ2yYBgQzL1dkh+S7DdBfqVEXF
-	Nr67ZSI7YVnffpRiuYcbX0f4x03GPzksOe3dh/QPwFGBtGm9NfpYuB7Flb2ULmWnUABQaUXI2UB
-	VFYG01NWF8SJHPKANMkn4KF/L8perihK/Q1icfVSZdy0UJmaoCmfcajCtzGNlquLMHLjgbMyaql
-	xipVAWQsumplY5V2bFGqsbaY5lWf/ZnEoJGu9vFZ2Dpee/SJ3UnSg+eRqoGVjQAXE4fdUbD+Y/A
-	mutahznbkB7B03grxlGK4cWs1x03vkoJ1w/D+rRMQUb6KxFsYxb1JgYp02y9btijFkjOVGYn80x
-	USlnCQ8YOQ27MO1zCWjYT+d9RuLsDwZ2SBUGiSrTQpTXFp9Y/ucaNgo4emO+mhqeWHNJe4cTRR1
-	9rN7YJZKNT8lj9jk71pdEKlrMKM1pA5UhNqElFt5vhSSv6755cx850NhPzQq2VwSwR+Yly0EHK0
-	9SPPDIiwx3FIrj3zcDBE6pD3ixPaA68jCMAwv1fW/lNiprL/yoIgbE1UqAjbZ9zDBaPwbQYsrF4
-	c+jWOwavPjiciXmRfzeqalc5clMoMUxbHb4ThEuFrY/p+WhviR2jD91djIMkqbQVRZZSiYbxo57
-	pI88o6LqnL1qQmwq277vXMvGsHka66Grp73YIFjPgvrug0ykdGlTipFYBGnBQmZaauwsg
-X-Received: by 2002:a05:7300:e9d4:20b0:378:1191:43ca with SMTP id 5a478bee46e88-389bc57608fmr4346970eec.18.1796859679884;
-        Wed, 09 Dec 2026 15:41:19 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc8e83sm10962075eec.26.2026.12.09.15.41.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 15:41:19 -0800 (PST)
-Message-ID: <754ec879-0228-46c5-8206-3b25ba81bd22@kernel.dk>
-Date: Wed, 9 Dec 2026 16:41:18 -0700
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QILa45hi
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=C2rt+JiryfKKDLtCkkOOrhHtvU5Zsq0hn0/W5GGPtA8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796859680; v=1; x=1797464480;
+ b=QILa45hig5Qht+sICV1rm35PrFvrynxv1BAfzO99LdkYaU7Q96sCKVWYv5c74w43crVw01Ba
+ raw5zm1iTYl9D4Ay0TFxTUmiefyYLymtPLPWCFUdXCWMOHhMQY0sskSxkdxoX08WSZubgUoTQgi
+ WC43El9vfJvYCbPga6f+yyww=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 69e181c7f2070f98;
+	Wed, 09 Dec 2026 23:41:19 +0000
+X-Mizu-Trace-ID: 69e181c7f2070f98
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <752bb502-8377-462a-b6d0-5d2bd4a485bd@linux.dev>
+Date: Wed, 9 Dec 2026 15:41:16 -0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -94,72 +59,87 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] io_uring/bpf-ops: closing a stale BPF_F_LINK link
- unregisters a newer ring's struct_ops
-To: Phong For Work <phongforwork06@gmail.com>
-Cc: io-uring@vger.kernel.org, bpf@vger.kernel.org, asml.silence@gmail.com,
- ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com
-References: <CAD_UzBPaRF_BDH9QPP_FoXjyXr-48Rm8cY93GHsccCAqiKN7Xw@mail.gmail.com>
- <1f87249c-dae8-4536-bbfd-8030adbeb52e@kernel.dk>
- <CAD_UzBOJ6oGRdmbMkspP7vTNaa53Tf1rxkO+9OXFyeKOPpteuA@mail.gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <CAD_UzBOJ6oGRdmbMkspP7vTNaa53Tf1rxkO+9OXFyeKOPpteuA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH bpf-next v3 1/2] libbpf: Poison an ALU relocation whose
+ value does not fit in the imm
+To: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Cc: Eduard Zingerman <eddyz87@gmail.com>, bpf@vger.kernel.org,
+ Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, kernel-team@fb.com,
+ Alexei Starovoitov <alexei.starovoitov@gmail.com>
+References: <20261207185912.26513-1-yonghong.song@linux.dev>
+ <20261207185929.26595-1-yonghong.song@linux.dev>
+ <6c0c25059c67332a1ec89f6423ef76b1bb31c5ee.camel@gmail.com>
+ <073ddccc-94fd-47a1-84ad-ae859bfb4463@linux.dev>
+ <CAEf4BzZHKr9fT9XZms0TXq-jEHLfhifNDQfj4FvVOxEF21jpog@mail.gmail.com>
+Content-Language: en-GB
+From: Yonghong Song <yonghong.song@linux.dev>
+In-Reply-To: <CAEf4BzZHKr9fT9XZms0TXq-jEHLfhifNDQfj4FvVOxEF21jpog@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 12/9/26 4:32 PM, Phong For Work wrote:
-> Hi Jens,
-> 
-> Thanks - tested your diff.  Applied it verbatim on top of v7.3.8 (the hunks
-> applied with offsets because 7.3.8 predates the .validate change), built a
-> kernel with CONFIG_IO_URING_BPF_OPS=y / CONFIG_DEBUG_INFO_BTF=y, and ran the
-> reproducer (plain-text C source inline below, no binary attachment).
-> 
-> Before the patch (pristine 7.3.8):
-> 
->   [+] L1 installed map1 on ring A (fd 200)
->   [*] link M2 while ring A busy: -1 (Device or resource busy)
->   [+] L2 installed map1 on ring B (fd 200 reused)
->   [*] link M2 while ring B busy: -1 (Device or resource busy)
->   [*] closed old link L1
->   [+] link M2 after closing L1: success (fd=8)
-> 
->   ===== RESULT =====
->   VULNERABLE: closing stale link L1 ejected ring B (map1 registration
-> made by L2);
->   ring B was free for map2 afterwards.
-> 
-> After your patch:
-> 
->   [*] BTF: io_uring_bpf_ops=111141, value_type=83925 (size=128)
->   [*] layout: data_off=64 loop_step=0 ring_fd=8
->   [*] reusable ring_fd = 200
->   [+] L1 installed map1 on ring A (fd 200)
->   [*] link M2 while ring A busy: -1 (Device or resource busy)
->   [+] L2 installed map1 on ring B (fd 200 reused)
->   [*] link M2 while ring B busy: -1 (Device or resource busy)
->   [*] closed old link L1
->   [-] link M2 after closing L1: Device or resource busy
-> 
->   ===== RESULT =====
->   NOT VULNERABLE: closing stale link L1 did not eject ring B;
->   link_create(M2) correctly stayed -EBUSY.
-> 
-> The added ops->link field does not change the struct_ops map value layout
-> here (common at 0, data at 64, size 128, loop_step@0, ring_fd@8), so
-> userspace BTF-based setup is unaffected.
-> 
-> Please feel free to add, for the final commit:
-> 
-> Tested-by: Tuan Phong <phongforwork06@gmail.com>
 
-Great, thanks for testing!
 
-> -------- reproducer: f10_bpf_link_owner.c (plain text) --------
+On 12/9/26 3:02 PM, Andrii Nakryiko wrote:
+> On Mon, Dec 7, 2026 at 6:11 PM Yonghong Song <yonghong.song@linux.dev> wrote:
+>>
+>>
+>> On 12/7/26 4:09 PM, Eduard Zingerman wrote:
+>>> On Mon, 2026-12-07 at 10:59 -0800, Yonghong Song wrote:
+>>>
+>>> Hi Yonghong,
+>>>
+>>> ...
+>>>
+>>>> diff --git a/tools/lib/bpf/relo_core.c b/tools/lib/bpf/relo_core.c
+>>>> index b54227faf670..b2c863294d56 100644
+>>>> --- a/tools/lib/bpf/relo_core.c
+>>>> +++ b/tools/lib/bpf/relo_core.c
+>>>> @@ -1031,6 +1031,20 @@ static int insn_bytes_to_bpf_size(__u32 sz)
+>>>>       }
+>>>>    }
+>>>>
+>>>> +/*
+>>>> + * ALU zero-extends imm, ALU64 sign-extends it. BTF before v6.0 has no sign of
+>>> I don't think we care about the kernels older than v6.0.
+>>> Especially given that this is a safety net feature.
+>> This change requires llvm24, but it can still apply to older than
+>> v6.0 kernel with llvm24. See https://github.com/libbpf/libbpf/blob/master/README.md.
+>>
+>>>> + * an enum, so accept both forms when bit 31 of the local value is set.
+>>>> + */
+>>>> +static bool insn_imm_fits(const struct bpf_insn *insn, __u64 val)
+>>>> +{
+>>>> +    bool zext = val == (__u32)val;
+>>>> +    bool sext = (__s64)val == (__s32)val;
+>>>> +
+>>>> +    if (insn->imm < 0)
+>>>> +            return zext || sext;
+>>> Could you please elaborate a bit on why exact `insn->imm` value
+>>> matters at all?
+>> The exact value indeed does not matter. The only care is
+>> whether bit 31 is set or not, and this tries to accommodate
+>> pre v6.0 kernels.
+>>
+>> If we only allow >= v6.0 kernel, then this can be simplified.
+> with this pre-6.0 workaround we can trigger a false warning about
+> value being out of range, so I think I'd rather not have the
+> workaround and assume the value fits (and yes, 6.0 is pretty old and
+> there is not many enums that would trigger this, so it's low risk,
+> IMO)
+>
+>
+> let's drop the imm < 0 check, fix the selftests and this should be ready to go
 
-Want to turn that into a liburing test case? If not, I can do that.
+Okay, will do.
 
--- 
-Jens Axboe
+>
+> pw-bot: cr
+>
+>>>> +    return BPF_CLASS(insn->code) == BPF_ALU ? zext : sext;
+>>>> +}
+>>>> +
+>>>>    /*
+>>>>     * Patch relocatable BPF instruction.
+>>>>     *
+>>> ...
+
