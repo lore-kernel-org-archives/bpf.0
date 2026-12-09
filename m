@@ -1,103 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.145.95.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849910;
-	b=NzO0ITTRGxrjWC9OP1MwWUMqFzMzTv5XhImGpf3FjOkEc3HhPw0KmGOEp5OWANwpBApj
-	 k4kunKNlS53vw8cql6ykgrl5O7uMGDt6eSrRniDLcxUd2Mx39ZxlA2765zPhKsU1kS/hh
-	 SDqBz6q7LHHl0nBX4jrGeFhHnayH0HeCt1AMAuF6ZvmaDpIt1pjaCJBt/Us/VG2TmnDWK
-	 kM2citBxHoyOAnpXqoS13pGbippLbRJvtJO/Prdy+ZUCw5tdxMLtW4JOySVswSlKUcuc+
-	 qypKW6hbgBUml+rDQ9rDX3JWFuB/ViFW3HgYf4ROrWyXgZAIOo1Rc2nK7ZznJpOsLKQ==
+	t=1796850216;
+	b=K1GECS+QboTuDvTFswx2k7axTCKK+OpOLxnbtY/5cIpquFeBD2esHdyTVvwvG8vTsC+c
+	 0bcAl5AxybcA1ZOCcfr/S87hIG29fDpga7YmOCuvFikESuMuM1jWwbswaTkFm6LApO6iS
+	 ndp/xNB7tskavHHgpSqrByiXFBtMzlida+8hwLWBGdAFGSrlNhR5PPff9ejluBD9eiTmL
+	 ty/84sKSOVkCWgzeuds4GVkDw2B0qd/7vQAFPjAFi7D/lk4+r4ljh/7UQiaN7oGSZse1J
+	 or1i5iognH8DYg6yYXQrLLJt7NyL17/b9bpGrkgBO/B3f49sZwIscUpbs+s9VTK3zZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849910;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=orejW7oB1Po+j0QnFsKNiScz0i6/lpoRApPRWqsi/RM=;
-	b=XUl9zNQM5FlCWWYbo5Z1RcDr88QVMeRxNJxXyvc9aCQ0NQXn8kUEW2sJPouAxUXepMvv
-	 tIDrUiXfva2dfMUZDlWCHl0pq0lHRwY3aldLsoWvvN8F28EVQS2qUQaW1ny7sJ6NBtren
-	 8MpH9GD+bGgyNuLX689gnpzOtxj60a6tSLJFcMGwHtH5w4RhuQ4TsEANf3B4drVmo96WP
-	 Qa64TGbap5Gdyjs26AgDInop2P3iidzMrhiv0slE6kqy0/xuVPSiLTZfA4by+xa/ge/MC
-	 nZeQCyrxMgRhWRrbqUGRtco0B/KPFg5jioo6G/SPEvz62brHbQX93Zxd6+4sl3c7oIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850216;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:CC:Subject:In-Reply-To:
+	 References:X-Clacks-Overhead:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tS0ngSd/l6npIlXS0u80YIo+FK4AePvN/THcwuU3TXg=;
+	b=SBXGIsFDTA9Vmb/TmUa7Vxx+UmrIOXCrIOqofnWC2Jj5DZYRXs0qwVanaBMKCNFUkXPL
+	 VRjNFF+zrE0yVGR2FY7klA2V6WgwSDN7DNCk5aq9ZKKpUPBcXB+EYS/ZxcusvuhYwwQbW
+	 jqwwIeDA+5xR4AMO11LzjD5X/h8+aIgOGRCbAaE5rfH3BOZYgozd4+8epzCeyYVMLy8m0
+	 aPKcMjQjEXDYyE/O+KzsMbLr5WR6+FvpOC+sO0oRY8CXkAj0UlySIa3ir6RIaf79hXhDB
+	 jwLUHkUDnO36Omz3Z63Vu20MMz9oGQ7wMs0nVrZK2T37Huy8vqG0mL7OnUvP3fQDEpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LM85Sp5K;
-	arc=none smtp.remote-ip=209.85.222.52
-Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com [209.85.222.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=toke.dk;
+	spf=pass smtp.mailfrom=toke.dk;
+	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=AYyEcUXa;
+	arc=none smtp.remote-ip=45.145.95.4
+Received: from mail.toke.dk (mail.toke.dk [45.145.95.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B76E606A31A
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 20:58:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B76E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2204A606A31A
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 21:03:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2204A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=toke.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toke.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LM85Sp5K
-Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-99e81f5ec91so862079241.2
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 12:58:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796849909; x=1797454709; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=orejW7oB1Po+j0QnFsKNiScz0i6/lpoRApPRWqsi/RM=;
-        b=LM85Sp5K1koEItHdd9R8uskICUz+YZhG/cmIEljGU37jUkQmM944x+i4lfjdIGZ5Q0
-         noncnatZOfMPkYNMDGdsoZho922xt4N52mB6PIaktu02YkFf7S8zkFI4Oiom7r0831BZ
-         KGH0jkMTsxnjEHg8HPEzJ7/IQHkqQAc8CaSWs1NHyJgcTLldr118bQmHpRj5RxsF/Wur
-         J3wQVQYELi2umTaROofEXVY4kr++TmNiHKbklB1bolhjzI1QYWqfJ6Ft1WICM1S56IA0
-         0AewrL3yqnb7sasnU1PGDaMiPWntzUhWHC9cHtK+pv5hNk1l1R1ClonTrikzUlHvzncL
-         gKUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849909; x=1797454709;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=orejW7oB1Po+j0QnFsKNiScz0i6/lpoRApPRWqsi/RM=;
-        b=qL/OJc7aL0XejNSKiWKxtT/lyBlbZyhHU19R7rw6/XBzRNn/t2q2IUr13bOkuGZMVt
-         dw42z0mMmLYpw+QyoKZtJYy2iXUyRZXy1XgVxsfrn4z87D8SDj2rnnOlpIPWHAK4bfXO
-         FRf8q/p3Q92I+IcmKH7w7c5eK5Y9HObQm/RPDT6De77qTAyllRzhQ0SfF2gxdrI8Ps56
-         lc+PAC7tSywverBqnl715gH8Mouyrr8zZzuGofzQ1Bo5XzTEbiGFNAf24aRBmhPkDksj
-         NSfnI76wnCuAqDSw5nwf0grksA1Xa072ojY8dT80NNLsKo24DQKE05bhRQEwal+7fRMQ
-         iZFQ==
-X-Forwarded-Encrypted: i=1; AL+hErFq2Px6kqrhC1t8JyvmWXX5/Jn7dxSnNIaJqGJxSzdq1PeUJYtgDEXPrnV7svsMsC3r5w4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFq2CXZqDV3rEsyJMOguTyaP0wkGluAA6egrjGzxzV/FAFTMpnt
-	I4l7ZKsFk1YA3HIxcJBv7nkVoY1nry9JfOozuhSDUpYHQiJfNGUiquVP
-X-Gm-Gg: AZFdTZdp+dH4+16f4bd3gcevOkFmwKrnit2ve8RDIiJVIZV22dljokpmwmDGKE6l1vZ
-	ZwbOStvb/nWUtL3UWSmwmT5T4ncWrq98CLflvfBuTVRsj5d6AVz92d3c63fy3DZccbk5k5dxSjO
-	vfY2cYi7k2RvOODXVvSiKmhkOelgKJe7I4v/S3Rm5il32RhYs7dVCfyXPnLud5LkyG3um44ynDM
-	zeGqIThjmrFGPThWMK6UC6Dplen0VrMNLEpr/ZNxhUMJO4VhTFQVHQJSSqthNXWlU/Nqh6dspXi
-	9AOqSjyWJQygSL2bn4s0653HSRellvbubKzqzlOGBlv5evcc1jZFUU8x2D16U6jlAYyHBrVCrFz
-	nBChgAAOlAkOWXwhUHwGHq9KEImYQ7mvM3MmVl+HuvoBYw8FyWDSMljt+fMGSHz7kmENDVeSpxN
-	k++Ez7P6ncMFSLdwmjOpLnpoPGLLhBhUk3kyq3uwbI9nvDLnFpnv6kscMTByHvJeDfLb8zMXGb7
-	5K6xc0BBMUtzgV0/UxJxDdoFQXH2IjYiRMGYwOZFOpPEuWhCZPOGiuw9VbyuU6DLW6mRMHDwtfm
-	tX8Sy0zQ+EiIJ3BKbPvmLesDKhlIUnlOWTraDYUEDECq1k+9vHqJi6XT8G845KnNIK5IYI6YegA
-	km6ydk4MxBlpVV/hYfSmCOfwoHp+Kx0Y3y2lCET3K/vZVpoO6JecFlKg=
-X-Received: by 2002:a05:6102:290f:b0:7c3:1395:a090 with SMTP id ada2fe7eead31-7db48f3fbedmr1892268137.6.1796849908729;
-        Wed, 09 Dec 2026 12:58:28 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db484bc0ebsm1373840137.5.2026.12.09.12.58.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:58:28 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 12:58:25 -0800
-Message-Id: <DNGI4R53FFM2.1BMZJM7HYMONU@gmail.com>
-Subject: Re: [PATCH bpf-next] bpf: Do not trust the skb of
- tp_btf/qdisc_enqueue
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Sanghyun Park" <sanghyun.park.cnu@gmail.com>, "Daniel Borkmann"
- <daniel@iogearbox.net>, <bpf@vger.kernel.org>
-Cc: "Andrii Nakryiko" <andrii@kernel.org>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Martin
- KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "David S. Miller" <davem@davemloft.net>, "Cong
- Wang" <cong.wang@bytedance.com>, "Qitao Xu" <qitao.xu@bytedance.com>
-In-Reply-To: <20261209084001.4075815-2-sanghyun.park.cnu@gmail.com>
-References: <20261209084001.4075815-2-sanghyun.park.cnu@gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=AYyEcUXa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
+	t=1796850206; bh=FTC2PFCo29ZzMGiXg9h6c0MXZF8Y3xAUz86/SfPXeYo=;
+	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
+	b=AYyEcUXaxM9xV+3Uu7l9B+fIucxK8/3I6CcxgLLq34K2Z9xex6sVyCwc/V2N4R6Dr
+	 ygmHxW6QrTPyukczZkkUDb3KkW8S+UoAdjWuarf7bfxn/74RNCnnKGrZoyaWUcKnbf
+	 u8eLnpl3G5uDXllCfSW3P5AlDW7L3bZo6uZEELtzpl5kpDpIuGyk3oyu2FR5ATrpLR
+	 /gV3PiK2v5G3SccUUgDLc1oNnKyrA7oWaPy92IGRp7Wo2EqQXM6qnzGr0+YpjQqk5e
+	 I4a1Wu9g1rh28hRcXXEcOsGyCAXfjeIx8bGXkwjMQM4YUuZ/PnalAAvGiJlC+oXjnW
+	 EJL39s2IJxXYA==
+Date: Wed, 09 Dec 2026 22:03:26 +0100
+From: =?ISO-8859-1?Q?Toke_H=F8iland-J=F8rgensen?= <toke@toke.dk>
+To: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+CC: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ John Fastabend <john.fastabend@gmail.com>, bpf@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_bpf-next_v5_4/6=5D_libbpf=3A_Pass_in?=
+ =?US-ASCII?Q?_token=5Ffd_when_iterating_kernel_BTF_objects?=
+In-Reply-To: <CAEf4Bza9HJDr4HBDU2FKLqmWRQcPh8-V5RSNPn1f+vZhBhuwKA@mail.gmail.com>
+References: <20261130-bpf-relax-get-next-id-v5-0-0a5507bc4d6e@toke.dk> <20261130-bpf-relax-get-next-id-v5-4-0a5507bc4d6e@toke.dk> <CAEf4BzbWe3=JUd2+ykuDuUHmMynGRPfegsWdMc4tH+oDS8J8bA@mail.gmail.com> <874icot11e.fsf@toke.dk> <CAEf4Bza9HJDr4HBDU2FKLqmWRQcPh8-V5RSNPn1f+vZhBhuwKA@mail.gmail.com>
+X-Clacks-Overhead: GNU Terry Pratchett
+Message-ID: <1CCCFF5D-F213-400C-911D-E407FE2F0388@toke.dk>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -107,39 +68,91 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 12:40 AM Sanghyun Park <sanghyun.park.cnu@gmail.com> wrote:
-> A qdisc enqueue callback takes ownership of the skb. It may consume the
-> original skb and still return NET_XMIT_SUCCESS. dev_qdisc_enqueue() then
-> passes the same pointer to the qdisc_enqueue tracepoint.
 
-Pls fix other tracepoints and the comment in one patch.
 
-diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-index 3597ba1..11ba6ae 100644
---- a/kernel/bpf/btf.c
-+++ b/kernel/bpf/btf.c
-@@ -7501,6 +7501,12 @@ static const struct bpf_raw_tp_null_args raw_tp_null_args[] = {
- 	{ "neigh_update", 0x10 },
- 	/* snd_firewire_lib */
- 	{ "amdtp_packet", 0x100 },
-+	/* These fire after a callback that can free the argument */
-+	{ "qdisc_enqueue", 0x400 },
-+	{ "net_dev_xmit", 0x4 },
-+	{ "workqueue_execute_end", 0x4 },
-+	{ "timer_expire_exit", 0x4 },
-+	{ "hrtimer_expire_exit", 0x4 },
- };
- 
- u64 btf_raw_tp_null_mask(const struct bpf_prog *prog)
-@@ -7714,7 +7720,7 @@ bool btf_ctx_access(int off, int size, enum bpf_access_type type,
- 			/* Is the current arg IS_ERR? */
- 			if (raw_tp_null_args[i].mask & (0x2ULL << (arg * 4)))
- 				ptr_err_raw_tp = true;
--			/* It can be NULL, and programs that do not check it have to load */
-+			/* It can be NULL or freed, and programs that read it have to load */
- 			if (raw_tp_null_args[i].mask & (0x4ULL << (arg * 4)))
- 				info->reg_type = PTR_TO_BTF_ID | PTR_UNTRUSTED;
- 			break;
+On 9 December 2026 19=2E47=2E08 CET, Andrii Nakryiko <andrii=2Enakryiko@gm=
+ail=2Ecom> wrote:
+>On Tue, Dec 8, 2026 at 4:22=E2=80=AFAM Toke H=C3=B8iland-J=C3=B8rgensen <=
+toke@toke=2Edk> wrote:
+>>
+>> Andrii Nakryiko <andrii=2Enakryiko@gmail=2Ecom> writes:
+>>
+>> > On Mon, Nov 30, 2026 at 3:58=E2=80=AFAM Toke H=C3=B8iland-J=C3=B8rgen=
+sen <toke@toke=2Edk> wrote:
+>> >>
+>> >> When loading module BTF, libbpf will iterate through the available B=
+TF
+>> >> IDs in the kernel and try to load them=2E This fails inside a user
+>> >> namespace because of missing permissions=2E The kernel now supports
+>> >> passing in a bpf_token to BPF_BTF_GET_NEXT_ID, so amend the iteratio=
+n to
+>> >> pass in a token if it exists=2E
+>> >>
+>> >> Passing in the token doesn't work on older kernels, so if we get an
+>> >> EINVAL back when trying to iterate, we treat this as a permission er=
+ror
+>> >> and abort with a success return code, the same as on an EPERM return=
+=2E
+>> >>
+>> >> Signed-off-by: Toke H=C3=B8iland-J=C3=B8rgensen <toke@toke=2Edk>
+>> >> ---
+>> >>  tools/lib/bpf/libbpf=2Ec | 13 ++++++++++---
+>> >>  1 file changed, 10 insertions(+), 3 deletions(-)
+>> >>
+>> >> diff --git a/tools/lib/bpf/libbpf=2Ec b/tools/lib/bpf/libbpf=2Ec
+>> >> index 3967572ed75c=2E=2Eb2cadb23dced 100644
+>> >> --- a/tools/lib/bpf/libbpf=2Ec
+>> >> +++ b/tools/lib/bpf/libbpf=2Ec
+>> >> @@ -6017,6 +6017,9 @@ static bool is_btf_mod_allowed(const struct bp=
+f_object *obj, const char *name)
+>> >>
+>> >>  static int load_module_btfs(struct bpf_object *obj)
+>> >>  {
+>> >> +       DECLARE_LIBBPF_OPTS(bpf_get_fd_by_id_opts, opts,
+>> >
+>> > use short LIBBPF_OPTS() macro please
+>> >
+>> >> +                           =2Eopen_flags =3D obj->token_fd ? BPF_F_=
+TOKEN_FD : 0,
+>> >> +                           =2Etoken_fd =3D obj->token_fd);
+>> >>         struct bpf_btf_info info;
+>> >>         struct module_btf *mod_btf;
+>> >>         struct btf *btf;
+>> >> @@ -6041,10 +6044,10 @@ static int load_module_btfs(struct bpf_objec=
+t *obj)
+>> >>                 return 0;
+>> >>
+>> >>         while (true) {
+>> >> -               err =3D bpf_btf_get_next_id(id, &id);
+>> >> +               err =3D bpf_btf_get_next_id_opts(id, &id, &opts);
+>> >>                 if (err && errno =3D=3D ENOENT)
+>> >>                         return 0;
+>> >> -               if (err && errno =3D=3D EPERM) {
+>> >> +               if (err && (errno =3D=3D EPERM || (errno =3D=3D EINV=
+AL && opts=2Etoken_fd))) {
+>> >
+>> > nit: obj->token_fd, why go through opts, but also let's make this a
+>> > separate `if (err && errno =3D=3D EINVAL && obj->token_fd)` check
+>> >
+>> > and hm, it feels like we should unset token_fd if we get EINVAL
+>> > (kernel doesn't support token fd for GET_NEXT_ID) and retry again=2E
+>> > I=2Ee=2E, we should get -EPERM to exit early anyways=2E
+>>
+>> I had that in v3, but removed it at Alexei's suggestion[0]=2E The logic
+>> being that if we have a token we are inside a userns, in which case the
+>> check will fail with EPERM if we retry anyway=2E So why bother? Which I
+>> think is correct?
+>
+>"token only inside a userns" is a current restriction, it can
+>eventually be lifted, why depend on such details?
 
-pw-bot: cr
+
+But any future kernel version that does lift that will also=20
+understand the token and so never hit the EINVAL branch? So
+still not much use retrying here AFAICT?
+
+-Toke
