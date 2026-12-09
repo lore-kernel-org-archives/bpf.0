@@ -1,54 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816450;
-	b=M9hT59TWJOvwaXQYexRpApaIt0fWwYrYh19ipDgMRi320G0enfaUjIaKZM7zP51z4agl
-	 Hr0X1KJKQvEhG82SOuupZ9x5Rbpbad4g8YyIIAntWPAMSg1hk5Jw/9wT85r8eeseoXWe6
-	 5cE4Dx6D7gHL82cEuhmi+DxQlVtQFrFj2a8P8YdQsNg9YwQkutyysFWoVlHaipX+MzjQD
-	 qxvqVujzgCATijLDYr+uvC5tTOTcDvf1PiWF4ah50qv0/wElQZ6zr6Rxq+PcW/HbFJ4uz
-	 8hQ454LrHJjbqnAp8DE4egn5P/PnsSeFS/Nr2TpYbqkruGjJqmie4/b/YC+8BvxUxng==
+	t=1796816597;
+	b=3vUhu2JQP6vsLV9/I2T7Z0krKFrtVvjVFHrQOTAnr1Cv+oUEnOLKqs28k86IZamFocCT
+	 T/az1bQX8uKL/BgZ1JrDgvQ15iDd/QYt7OViii7w+WsZh8/WAXTdMPl1PBRC3B9C6Ne4g
+	 gkz+ZB5HJ21m5SPx6gb/4tp1MrHBjVKkCYbg4HEwwIb2bOrBLHzGIox27rsZ849czDyDC
+	 9MKtqMNYpe9DYN6S6JN+I5cBdyIbdxbDHJqygK0x3T7tqhPQIZuGrn2zoLLgfm6P88UoQ
+	 be+nswKD//4q6XhsUM/Z3hOblLgEOXjSbcox4d0XK7sPTw5DqIsoggpEvqGL34ZjYxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816450;
-	h=Received:DKIM-Signature:From:To:Subject:In-Reply-To:References:Date:
-	 Message-ID:MIME-Version:Content-Type;
-	bh=d2vt4CMPc445dR9cTnRB72vQC1TXHhufFFFmNYkeagk=;
-	b=s/ZV/XLMxRv9nEM4ieQ0aOrn3EktY1kV+bc6WK2Sybw5WL1FMiP12ZVkbhDpptDGjDlL
-	 H0IARV3LcokEuhGFaXdnbCYr2SpWwddw3u5BWo+G8YhG4urb8bbg/T7jJx+YYGQ6BF+Ma
-	 pil194f++4JC/U51TpUuHtmHz9iVeQgdYWg2COj2H3MjYqwUT2NnRPkeckwAK6iCQCj5V
-	 ZNyKuddvW2HSI4WTkdB3G1cIbuC0n0Jm+xeQDTAsNw6Skg8ZujAKoHmv/CAcvtIdrcTM3
-	 BlpehebQjLfKcO9HecRoj5JMXltYHAweuZlTWeBoGqSGE92zPpkA6xE3r4EhyOsKvFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816597;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=i+lAwW0Vm/pnFZtBLIYfjYxHFMd9Jpap2ZsyFaLVzKQ=;
+	b=MAjcCwOYvokVLuNG5iDLPAAGU0mbjA0bAVsSptX+5e4aJrW+WW5ocDk8dbj5OoqZvM5h
+	 XSViEnLemienolNu1eMAD7B79vIEPa+4dlqrgIVPlhVccWnGZFAe57/H7GrHbyI9j9zlA
+	 585Y7Tj7pY5hdy3BWQkM/hWfubh8oJD7yl8eLWIRXjKk5hXYwbVFgtK1mY3+KTtThJu7+
+	 CsK81gq7XM0K7yducBvewk0bKtHnqb4X/q1cZcVQHzisGt70jTh6RxqZyyJTMRru+htce
+	 PGWl+8MZiqKhKGyNmqkvk29aaVsAC1AJd3ikQ7D7UTkX7LU30UClZvzV/cTftki9QFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzcXQIxI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9zCdctA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05AC5606A31D;
-	Wed,  9 Dec 2026 11:40:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44062606A32D;
+	Wed,  9 Dec 2026 11:43:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzcXQIxI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D3C91F00A04;
-	Wed,  9 Dec 2026 11:40:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9zCdctA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 800C81F0092B;
+	Wed,  9 Dec 2026 11:43:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796816449;
-	bh=d2vt4CMPc445dR9cTnRB72vQC1TXHhufFFFmNYkeagk=;
-	h=From:To:Subject:In-Reply-To:References:Date;
-	b=bzcXQIxIpPGi655C9oedBz0kZsqiZVYvmvz2mGIyYLvN0ImqQmxoYdUsN6U+ywoAK
-	 Q7dOhnEdfQ2/gpMTM7FtnivV/1gcJ4g/EIJNXO7Bg6W+5EeYsg3kXFClMlnFmauCGZ
-	 s9yjQpDoXiVM0t6YCYiYxiR5PiwmLno9uMEYaW8jqAnfIN9sl4jsAJOH3aLofvMjyV
-	 7WALkzVF9ahVEvRn5N+yTM4YY5NO3rd7GqOJJBybnyD/RwPOyhRTzQmwwYz3Cm2Rxh
-	 +cHyfdSZsApM3tWfeI9Bzh8XYvsli2LEd6ICZaFPtA6lLsHi//t0+SgrllDZc56Tui
-	 EasVsmNXtk21g==
+	s=k20260515; t=1796816597;
+	bh=i+lAwW0Vm/pnFZtBLIYfjYxHFMd9Jpap2ZsyFaLVzKQ=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=c9zCdctAI/T46eF0T86ZIGvNvuyVGs3Fm028AFFi0IOckPp8Tkr0sWCLzOXpEFX4i
+	 ze/4wOlWc4X7VbG1P6r9NohnZuwczNA7kTXE0KtCVrUnswdNA1jRfcxndD4u9finzS
+	 oLdIzoDOTvicFBtidw5JxNnoBWmUIowc3TymQqItKA2UKIEuCPY7tXbS2Rg+AZkEqr
+	 Pz4p01qadO5GyPgyiuUU9DCx5i7lGGebpnnO7B/hUhW1Qo3JizBn46WbaAq5f/9eFl
+	 uShDWWoFJ0H++ry+lgigj3700U6XlC98a/AEBWpl8tRJHtJCoRERZRKRC02nqsq7cJ
+	 ll4frcxYpS8xQ==
 From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+To: netdev-bot+sashiko@kernel.org
+Cc: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, sdf@fomichev.me, michal.swiatkowski@linux.intel.com,
+ ajit.khaparde@broadcom.com, somnath.kotur@broadcom.com, dw@davidwei.uk,
+ horms@kernel.org, gospo@broadcom.com
 Subject: Re: [PATCH net 3/3] bnxt_en: Return XDP_TX fragments when freeing a
  TX ring
-In-Reply-To: <sashiko-outbox-257050@kernel.org>
-References: <20261207163704.3826223-1-bjorn@kernel.org>
- <20261207163704.3826223-4-bjorn@kernel.org>
- <sashiko-outbox-257050@kernel.org>
-Date: Wed, 09 Dec 2026 12:40:46 +0100
-Message-ID: <878q1yy94x.fsf@all.your.base.are.belong.to.us>
+In-Reply-To: <179674845216.3148.13385347588182111157@kernel.org>
+References: <20261207163704.3826223-4-bjorn@kernel.org>
+ <179674845216.3148.13385347588182111157@kernel.org>
+Date: Wed, 09 Dec 2026 12:43:14 +0100
+Message-ID: <8733s6y90t.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,17 +66,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-sashiko-bot@kernel.org writes:
+netdev-bot+sashiko@kernel.org writes:
 
-> [Severity: High]
-> Can synchronize_net() really stop NAPI from racing with
-> bnxt_free_one_tx_ring_skbs() and bnxt_clear_one_cp_ring() while
-> bnapi->napi is still enabled?
+> [Severity: Low]
+>
+> Does this Fixes: tag point at the right commit?
 
-No, you're right.
+ No. The leak is on the TPH restart path, so I'll use fe96d717d38e.
 
 > [Severity: Medium]
-> Does adding synchronize_net() inside the bnxt_for_each_napi_tx() loop
-> unnecessarily extend the RX blackout during TPH queue restarts?
+>
+> Can NAPI still touch txr->tx_buf_ring while bnxt_free_one_tx_ring_skbs()
+> walks it here?
 
-Yes, and I'll rework this.
+Yes. synchronize_net() waits only for a poll that is already running,
+and the skb walk had the same race before this patch.
+
+The TX ring free has to stay before napi_disable_locked(), as the NAPI
+handles its completion...
+
+
+pw-bot: cr
