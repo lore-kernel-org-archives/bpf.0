@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827988;
-	b=boyyOGL1x2EMWV43RjV+WkwgSoXW1iUqc+JHTW+zzUtZI03WGcINuHXu/32emp9Z7cqn
-	 CTddRC/QA/Fynu6XrJxRSkK2zNCyrqjURKPuzUbRoRTNkyCc8s393g1yeqbvChhRQ8IHd
-	 5+1D0vYoTAcABmi8kXHOjEx6TP6GtOJw8akv0SCH3BfoBo5p+wXHdjZQTPjSQNIHnXEGH
-	 2QQB8fZrhKZUX5z/po4c9S2j4i66hCOOa5oxxj4bLO1bJZrwjU56qCZBRdFz8aVzKn1r1
-	 Ts7AfA20ojfc1PZHezgmNYfdMnEjox8DwV3Yy8kWTQ6ze6K8niIOyX1VXeANf6Hrpag==
+	t=1796827995;
+	b=W/FD9NUfn+Zo1/OvGlxXmVljPkUgg2jFoRkJFbhFAOBnwTwjSu30dzHiAyip+qNkafbk
+	 FV5vPmfQWm2egOMm+sayg+VGxFiij6eXWo4ibdwWNL9/4Kg0Yr2wWuYTA0XNlHvWyXV1I
+	 iV4d0S4AbLwd5S2Njxmu/q9PGYnvO7NcDqyL/ejMHeAJCwgSjberUhHsy6TUewfV0Dap8
+	 tl/WMZRq2w3mvYYeJ6AwQHK0RAqm7Hur1M6DFTYJU0dCcQ1sqb7aHAGv1klKsqeuoX6fL
+	 Om34hj1l4hbS4QZteqM3Y5wN95PII/ddtc9PY828Tw/137YZDyUE3kAovHwUUMoPPhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827995;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mEl1kMi+Eyj28Q4lzPi26Ax7ikgQPWPG+xySdtoBKe4=;
-	b=CElW6vkeLJoOdisWOVhg13tgE9axIwYqjaeCzOB0/uyJfgwh0eSKW/aMj9LshzIZmg2n
-	 +f+0kWAh0i95xyYiJ7RjNzDTm5gX32ddAnbvKthI/C3V6KwUuTptFtWVLfkLn4WNM3ncc
-	 FcitThcAC0cyTXQT3u1Au/UmLRYEazk1mqnii/gJtZeC69hCEw1sDjFez65+EpG5eCBH6
-	 3gHDudhisdJoFC2I9Hn1mdtDTTpzaSyMuz4IhPPERhn0jxOht1kN4zghMpjTgIoPc0HvN
-	 v+PoKIQjpCEw+knf1PpV5GAucvlo3fza9B0G4iylxo90o7fQqweILH/aOD3XSNUNO8w==
+	bh=ieGSt4A4SYT8kL4IR3gIAwfbbsk8LW30xZx8/OIRdRM=;
+	b=uof308aUtmI5kc/yUQ46q5Y6e3QSyWw0+EBIvT3zkGbpYkzo1NFv8zG493u5HAGb9kOH
+	 W3V6fkLo00U4k9wcBKjNi/yic1D/fYecNu6/RW2+MIrCeaMac7FbNTPejUKIn3hv57Hbk
+	 Zk5DUdEPV9qQOcQi1K0WiaKGxwK24Djgu/yOnViTWzTqIGxu9RBktj/5zCDJbvFOZqpro
+	 ydFeMnfuExnJTnEGDQSAhwWvcgXLMbNfDH272IXdnKXhdLXD+USt0rp9H5UQKtSFJylZs
+	 iTXQkh7FB65Ttx1ogFMn9zDCSOMdAaCSgsezc4tujvAqUUB66ekmuBC9bbkGlT3Qbog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jw23gUzM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIfptwld;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0863E60A2603;
-	Wed,  9 Dec 2026 14:53:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 399A060A6F4E;
+	Wed,  9 Dec 2026 14:53:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jw23gUzM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 879ED1F00A20;
-	Wed,  9 Dec 2026 14:53:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIfptwld
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8905F1F00A06;
+	Wed,  9 Dec 2026 14:53:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796827987;
-	bh=mEl1kMi+Eyj28Q4lzPi26Ax7ikgQPWPG+xySdtoBKe4=;
+	s=k20260515; t=1796827994;
+	bh=ieGSt4A4SYT8kL4IR3gIAwfbbsk8LW30xZx8/OIRdRM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=jw23gUzMLs6I6D/sT5Q6PWgaQOaTim+8Dw6OwvqToDLiaLVPcVqRbdMfWnBPDjYwU
-	 XZ9tizJQpLl4ud8A3E2rZhFpSXF6J5Mw8FZFBAq169zYH70+X98z0qiADwqlu9tKkI
-	 pdpOah4lZn71sgjpTaJpghxJ9bo7a/xMgul+tnm1FiU6Tuk57XU5qXyfB3Yob80nQx
-	 EZuFhFDkJ2kAMKCYSVGZ29m1xOV+nQJbd2aQ//jhQhoK5bJObPh4dHnXzW3sr0U9GQ
-	 bHZZcxdOlQn1PeGajJhU2jJKso6JVU5pvRgzK28b//OzS+HIwXFSARHncXYEuOUX+4
-	 kR6ODvPoPMflw==
+	b=IIfptwldWzM51pdx2Q+nppp435koh2Nz2J/VnYPXraqi0otNhC725PCzJzZWruIxw
+	 q8BCLA2nSN9Filn2q4BEjbL0pv1YaAbiPmEVxuXb8y8aHGgEvlxQtQaXBkqhf7TJpi
+	 T5eP4kRBJBNuAIXf1F2CtO4hzrrLkdGEA18+R9MkDhncQh9R3SOXbxzrZ8sYQpoeov
+	 4ClJ7b0pdNimqmcK0LCpXpu7PrFRHTxpF/ciRjFXcmtjASnsKzJ9oh27Wpb53UHUn4
+	 u0gk7Hf7dBW/WAPMdg77j1NGEBHdKZlT8B/7siv6oecNPNgb0ixtBOkwHaClvaldWw
+	 lYgl74zZe2G+w==
 From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:51:47 +0100
-Subject: [PATCH RFC v3 04/26] perf: look up address filter files without
- ctx->mutex held
+Date: Wed, 09 Dec 2026 15:51:49 +0100
+Subject: [PATCH RFC v3 06/26] selinux: close inherited files that can't be
+ replaced
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-4-c581732d7247@kernel.org>
+Message-Id: <20261209-work-exec-update_lock-v3-6-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -66,426 +66,73 @@ Cc: Jann Horn <jannh@google.com>,
  selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
  linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org, 
+ "Serge Hallyn (AMD)" <sergeh@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=13746; i=brauner@kernel.org;
- h=from:subject:message-id; bh=HfDkkTzOqq7DXl2CNJPAA9FBNGx25qI12KwHaY7csZ0=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsZp5A7KVDKnc3ZcOIZixPIKoBFUIw8TfmLk
- afIJiD8bSOJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrGQAKCRCOsFbVPuyx
- LTKJD/0Z0to/5JbN3THxDbEFrL5g328i9YtBs1mrOddpOHD9U/xXXTYjLiikR8NLs2F3SdRfqOn
- 3I5sn3FG1Snpduhmz9fBGLwdjT96IXV7VLjxTo3u5a1HkPdb2js6jCmNB4PpnV0vOHDv0ae1fk/
- jAf+nA7BHFipH56lErdoyow+eemHDQS/WFyiYbBXK0DffkAyjXoMVnN5druEOPpbgtr0AWmu/0J
- GJpTV9V5KXb5QKjJM4pr5I0cInsx/rwrXhdJUd19inWEpk4rv6lZ5r2lk2ia2vktuxYIj4tETxv
- ZdkI2LtRrq/cJEt6uPoUY865s8zYCVfGnmMBVZENEWqQW59BeT8rS8rIeYzek5bG3m32PpxS713
- un7tHBQbO4Q4+abfqmsTlUVxmVCOlJI+ZIsx0lnTCFwcr1c2iB94PVTFYlt0aP20W7SUMUE1cPs
- OfpE1F2g2NvFnSi8KnUiDm6uB+nPlCtxv1rpkzpZU495f4ena3VZnPzpr32UfGunhvLbb5FiNnc
- lKO0BEAeZgXqN0vfnLtE4TaO1Tx+oqz9C/+nLnG3iHueS2yfJECoBQIK2Htvqa++7uLqliGcxGl
- eaLdsKcahu1byK1lYzEvsc8LuWmz8yWsZNoDGf10hpsgXv/CNOtcgwKUnMG2RNh0T+bA7K69LUt
- nX2SJ6OK76oKaAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1934; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=Ti7W5OTtHH6ud/ktLrd+rizsrYKY3OnDyDw6uy8LnL4=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWscm5qEBObsBrorqqxPwbfMF0Ocjv0bzxRVf
+ pKbQapb3dSJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrHAAKCRCOsFbVPuyx
+ LT9cEACo8SK5msvXJXnY6Vf/YSbtscmxQl5Z/bmPTJbXfRsSKlW6YqbOZmi24iXDHB0H08pnIck
+ hugRPZ9H3+vJVBG5xSvYEvMTmWFqhhhj1bcITrhxn1qtroerVuX5EwOQiFp9ee/xm7z8ycbaSvV
+ zf2ILzAeZgKkkSlDHEK7xyDGRoFXSopB+bcgd38zJ/p0ocok+IrWuCeJHs6yF5vE/so9CK81pRN
+ Rs5Z6XBu1dk8RLcg9rr1W4K+eN5Tp9694XwrddOYvXxmKrFW4y+or5NdU6jfvo6sAGLPsslxSQp
+ ZQpwZzVT4x7ZAC1ON+BAq2f7YEhnx4nyTgLLGrlrJ/2e489MZIAWX9a7zG717LDGWE//1/xoOgs
+ gsCqd6dmenXZ0iDkEcJ9rGE9y2DFRZ6NfTNqcQni2RQ7mE2rNAcH7ht/jbjJWHaCXM9Wz8tHnSG
+ MmA0nJIcldCm4JjeaMWDBBn2jAH7d4fZER3hg96uXNUI3W5rzAqDGwvPKbsHYpef+vDxOtBAliq
+ f5jdxEBwRq7WL0y6inVeEEHMQWFSLxQyC1wjxpW27rV7+muEX9ijTX2S7E90Jf40VWux44NdLaQ
+ q7k0LHVSoW51/CyZabr+7dSEswecLvNNxg3Z8+6+vKLuXSzIIo2CKd9uk8VoTE9rjbDWUGW1IrP
+ 43Qs3tHpWmWX63Q==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-From: Peter Zijlstra <peterz@infradead.org>
+When an exec transitions to a new SID flush_unauthorized_files()
+replaces the inherited files the new SID isn't allowed to use with the
+null device. It uses replace_fd() for that and ignores the return value.
 
-Christian Brauner <brauner@kernel.org> says:
+replace_fd() refuses a file descriptor at or above RLIMIT_NOFILE. And a
+task can lower its own soft limit as it likes. So a task that sets
+RLIMIT_NOFILE to the number of a file descriptor right before the exec
+keeps that file open in the new image:
 
-Peter posted this as a diff without a commit message (cf. [1]). So the
-commit message is mine. What I changed in his diff is listed at the end.
+	fd = open(path, O_RDONLY);	/* 3 */
+	getrlimit(RLIMIT_NOFILE, &rl);
+	rl.rlim_cur = fd;
+	setrlimit(RLIMIT_NOFILE, &rl);
+	execve(...);
 
-PERF_EVENT_IOC_SET_FILTER parses the address filters with the mutex of
-the event's context held. A filter can name a file and the parser looks
-that file up with kern_path(). So the mutex is held for as long as the
-lookup takes and on a FUSE filesystem it's the caller who decides how
-long that is.
+The new SID still can't read from the file as that is checked again on
+every use. But it holds on to the file and what isn't checked on use
+like lseek() works.
 
-perf_event_exec() takes that mutex with exec_update_lock held. So an
-exec of the task the event counts for hangs past the point of no return
-until the lookup is done and can't be killed. And everyone who needs the
-exec_update_lock of the task waits with it.
+Before commit ee97cd872d08 ("switch flush_unauthorized_files() to
+replace_fd()") the file was closed first and stayed closed if its file
+descriptor couldn't be allocated again. So close the file if it can't be
+replaced.
 
-It gets worse. Since commit 6255da28d4bb ("proc: protect
-ptrace_may_access() with exec_update_lock (FD links)") looking up
-/proc/<pid>/exe takes the exec_update_lock of the task. So with such a
-file in a filter the ioctl takes the two locks the other way round:
-
-  WARNING: possible circular locking dependency detected
-  ------------------------------------------------------
-  perf-addr-filte/113 is trying to acquire lock:
-  (&sig->exec_update_lock){++++}-{4:4}, at: call_proc_get_link+0x4f/0x110
-
-  but task is already holding lock:
-  (&ctx->mutex){+.+.}-{4:4}, at: perf_event_ctx_lock_nested+0xb2/0x200
-
-         CPU0                    CPU1
-         ----                    ----
-    lock(&ctx->mutex);
-                                 lock(&sig->exec_update_lock);
-                                 lock(&ctx->mutex);
-    rlock(&sig->exec_update_lock);
-
-and an exec of the task deadlocks with it:
-
-  task:exec-task       state:D pid:114
-  Call Trace:
-   __schedule+0x53e/0x13f0
-   schedule+0x36/0x100
-   schedule_preempt_disabled+0x11/0x20
-   __mutex_lock+0x7bf/0x11f0
-   perf_event_exec+0xb9/0x640
-   begin_new_exec+0x622/0xf90
-   load_elf_binary+0x12a/0x1990
-   bprm_execve+0x39d/0x870
-   do_execveat_common.isra.0+0x165/0x180
-   __x64_sys_execve+0x38/0x50
-   do_syscall_64+0x110/0x600
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-  task:paf-setter      state:D pid:116
-  Call Trace:
-   __schedule+0x53e/0x13f0
-   schedule+0x36/0x100
-   schedule_preempt_disabled+0x11/0x20
-   rwsem_down_read_slowpath+0x186/0x5f0
-   down_read_killable+0x78/0x1b0
-   call_proc_get_link+0x4f/0x110
-   proc_pid_get_link+0x3c/0x70
-   pick_link+0x52b/0x640
-   step_into_slowpath+0x16a/0x3a0
-   path_lookupat+0x169/0x2e0
-   filename_lookup+0x124/0x230
-   kern_path+0x2c/0x50
-   _perf_ioctl+0xbd9/0xea0
-   perf_ioctl+0x50/0x90
-   __x64_sys_ioctl+0xb4/0x100
-   do_syscall_64+0x110/0x600
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Note that the filter never contains a procfs file. kern_path() follows
-/proc/<pid>/exe to the binary and the parser wants a regular file. IOW,
-procfs is only walked through and exec_update_lock is taken in the
-middle of that walk.
-
-The parser doesn't need the mutex. So parse the filters in perf_ioctl()
-before the mutex is taken and only validate and install them with the
-mutex held. The filter of a tracepoint doesn't need the mutex either. So
-set it from there as well instead of dropping the mutex for it in the
-middle of the ioctl.
-
-The parser bumped the event's count of file based filters as it went
-along and looked at event->ctx->task. Count the file based filters when
-the new filters are installed and test PERF_ATTACH_TASK instead.
-
-This also makes the count exact. It was only ever reset when a set of
-filters was refused. So once an event had a file based filter every
-later set took the mmap lock of the task and for a task without an mm
-the new ranges were never written.
-
-I fixed five things in Peter's diff:
-
-- perf_event_set_filter() checks has_addr_filter() again before it
-  calls ->addr_filters_validate(). Only intel_pt and coresight have that
-  method so every other event ended up calling a NULL pointer.
-
-- perf_addr_filters_splice() uses list_splice_init(). perf_ioctl() frees
-  what is left on its list after the ioctl and with list_splice() that
-  was the filters that had just been installed.
-
-- perf_event_is_tracing() is only declared with CONFIG_EVENT_TRACING.
-
-- perf_ioctl() reads event->attach_state with READ_ONCE().
-  perf_event_itrace_started() updates it without ctx->mutex.
-
-- perf_ioctl() only parses the filters of an event that has address
-  filters. Every other event ended up with an error from the parser or
-  from the lookup instead of EINVAL.
-
-I also rebased it on top of commit 037a68742191 ("perf/core: Check
-perf_allow_kernel() in PERF_EVENT_IOC_SET_FILTER") and carried the check
-over to where the filter of a tracepoint is set now.
-
-[1]: https://lore.kernel.org/r/20261127091852.GD83911@noisy.programming.kicks-ass.net
-
-Fixes: 6255da28d4bb ("proc: protect ptrace_may_access() with exec_update_lock (FD links)")
+Fixes: ee97cd872d08 ("switch flush_unauthorized_files() to replace_fd()")
 Cc: stable@vger.kernel.org
-Suggested-by: Christian Brauner (Amutable) <brauner@kernel.org>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Co-developed-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- kernel/events/core.c | 157 +++++++++++++++++++++++++++------------------------
- 1 file changed, 83 insertions(+), 74 deletions(-)
+ security/selinux/hooks.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 45b160eef6f6..319bd0aed7d6 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -6643,16 +6643,24 @@ static inline bool is_perf_file(struct fd f)
- 
- static int perf_event_set_output(struct perf_event *event,
- 				 struct perf_event *output_event);
--static int perf_event_set_filter(struct perf_event *event, void __user *arg);
-+static int perf_event_set_filter(struct perf_event *event, struct list_head *filters);
- static int perf_copy_attr(struct perf_event_attr __user *uattr,
- 			  struct perf_event_attr *attr);
- static int __perf_event_set_bpf_prog(struct perf_event *event,
- 				     struct bpf_prog *prog,
- 				     u64 bpf_cookie);
- 
--static long _perf_ioctl(struct perf_event *event, unsigned int cmd, unsigned long arg)
-+struct perf_ioctl_ctx {
-+	unsigned int cmd;
-+	unsigned long arg;
-+	struct list_head filters;
-+};
-+
-+static long _perf_ioctl(struct perf_event *event, struct perf_ioctl_ctx *ctx)
- {
- 	void (*func)(struct perf_event *);
-+	unsigned long arg = ctx->arg;
-+	unsigned int cmd = ctx->cmd;
- 	u32 flags = arg;
- 
- 	if (event->state <= PERF_EVENT_STATE_REVOKED)
-@@ -6703,7 +6711,7 @@ static long _perf_ioctl(struct perf_event *event, unsigned int cmd, unsigned lon
- 	}
- 
- 	case PERF_EVENT_IOC_SET_FILTER:
--		return perf_event_set_filter(event, (void __user *)arg);
-+		return perf_event_set_filter(event, &ctx->filters);
- 
- 	case PERF_EVENT_IOC_SET_BPF:
- 	{
-@@ -6762,10 +6770,23 @@ static long _perf_ioctl(struct perf_event *event, unsigned int cmd, unsigned lon
- 	return 0;
- }
- 
-+#ifdef CONFIG_EVENT_TRACING
-+static inline bool perf_event_is_tracing(struct perf_event *event);
-+#endif
-+static void free_filters_list(struct list_head *filters);
-+static int
-+perf_event_parse_addr_filter(int event_node, bool event_task, char *fstr,
-+			     struct list_head *filters);
-+
- static long perf_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- {
- 	struct perf_event *event = file->private_data;
- 	struct perf_event_context *ctx;
-+	struct perf_ioctl_ctx ic = {
-+		.cmd = cmd,
-+		.arg = arg,
-+		.filters = LIST_HEAD_INIT(ic.filters),
-+	};
- 	long ret;
- 
- 	/* Treat ioctl like writes as it is likely a mutating operation. */
-@@ -6773,10 +6794,45 @@ static long perf_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 	if (ret)
- 		return ret;
- 
-+	if (cmd == PERF_EVENT_IOC_SET_FILTER) {
-+		int cpu = READ_ONCE(event->cpu);
-+		int node = cpu == -1 ? NUMA_NO_NODE : cpu_to_node(cpu);
-+		bool task = READ_ONCE(event->attach_state) & PERF_ATTACH_TASK;
-+		char *filter_str __free(kfree) =
-+			strndup_user((void __user *)arg, PAGE_SIZE);
-+
-+		if (IS_ERR(filter_str))
-+			return PTR_ERR(filter_str);
-+
-+#ifdef CONFIG_EVENT_TRACING
-+		if (perf_event_is_tracing(event)) {
-+			ret = perf_allow_kernel();
-+			if (ret)
-+				return ret;
-+
-+			return ftrace_profile_set_filter(event, event->attr.config,
-+							filter_str);
-+		}
-+#endif
-+		/*
-+		 * The ranges are allocated when the pmu has address filters
-+		 * and stay until the event is freed.
-+		 */
-+		if (!event->addr_filter_ranges)
-+			return -EINVAL;
-+
-+		ret = perf_event_parse_addr_filter(node, task, filter_str,
-+						   &ic.filters);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	ctx = perf_event_ctx_lock(event);
--	ret = _perf_ioctl(event, cmd, arg);
-+	ret = _perf_ioctl(event, &ic);
- 	perf_event_ctx_unlock(event, ctx);
- 
-+	free_filters_list(&ic.filters);
-+
- 	return ret;
- }
- 
-@@ -12008,9 +12064,8 @@ void perf_bp_event(struct perf_event *bp, void *data)
-  * Allocate a new address filter
-  */
- static struct perf_addr_filter *
--perf_addr_filter_new(struct perf_event *event, struct list_head *filters)
-+perf_addr_filter_new(int node, struct list_head *filters)
- {
--	int node = cpu_to_node(event->cpu == -1 ? 0 : event->cpu);
- 	struct perf_addr_filter *filter;
- 
- 	filter = kzalloc_node(sizeof(*filter), GFP_KERNEL, node);
-@@ -12053,8 +12108,17 @@ static void perf_addr_filters_splice(struct perf_event *event,
- 	raw_spin_lock_irqsave(&event->addr_filters.lock, flags);
- 
- 	list_splice_init(&event->addr_filters.list, &list);
--	if (head)
--		list_splice(head, &event->addr_filters.list);
-+	event->addr_filters.nr_file_filters = 0;
-+
-+	if (head) {
-+		struct perf_addr_filter *filter;
-+
-+		list_splice_init(head, &event->addr_filters.list);
-+		list_for_each_entry(filter, &event->addr_filters.list, entry) {
-+			if (filter->path.dentry)
-+				event->addr_filters.nr_file_filters++;
-+		}
-+	}
- 
- 	raw_spin_unlock_irqrestore(&event->addr_filters.lock, flags);
- 
-@@ -12204,7 +12268,7 @@ static const match_table_t if_tokens = {
-  * Address filter string parser
-  */
- static int
--perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
-+perf_event_parse_addr_filter(int event_node, bool event_task, char *fstr,
- 			     struct list_head *filters)
- {
- 	struct perf_addr_filter *filter = NULL;
-@@ -12231,7 +12295,7 @@ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
- 
- 		/* filter definition begins */
- 		if (state == IF_STATE_ACTION) {
--			filter = perf_addr_filter_new(event, filters);
-+			filter = perf_addr_filter_new(event_node, filters);
- 			if (!filter)
- 				goto fail;
- 		}
-@@ -12317,7 +12381,7 @@ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
- 				 * different processes.
- 				 */
- 				ret = -EOPNOTSUPP;
--				if (!event->ctx->task)
-+				if (!event_task)
- 					goto fail;
- 
- 				/* look up the path and grab its inode */
-@@ -12328,11 +12392,8 @@ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
- 
- 				ret = -EINVAL;
- 				if (!filter->path.dentry ||
--				    !S_ISREG(d_inode(filter->path.dentry)
--					     ->i_mode))
-+				    !S_ISREG(d_inode(filter->path.dentry)->i_mode))
- 					goto fail;
--
--				event->addr_filters.nr_file_filters++;
- 			}
- 
- 			/* ready to consume more filters */
-@@ -12361,9 +12422,8 @@ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
- }
- 
- static int
--perf_event_set_addr_filter(struct perf_event *event, char *filter_str)
-+perf_event_set_filter(struct perf_event *event, struct list_head *filters)
- {
--	LIST_HEAD(filters);
- 	int ret;
- 
- 	/*
-@@ -12375,71 +12435,20 @@ perf_event_set_addr_filter(struct perf_event *event, char *filter_str)
- 	if (WARN_ON_ONCE(event->parent))
- 		return -EINVAL;
- 
--	ret = perf_event_parse_addr_filter(event, filter_str, &filters);
--	if (ret)
--		goto fail_clear_files;
-+	if (!has_addr_filter(event))
-+		return -EINVAL;
- 
--	ret = event->pmu->addr_filters_validate(&filters);
-+	ret = event->pmu->addr_filters_validate(filters);
- 	if (ret)
--		goto fail_free_filters;
-+		return ret;
- 
- 	/* remove existing filters, if any */
--	perf_addr_filters_splice(event, &filters);
-+	perf_addr_filters_splice(event, filters);
- 
- 	/* install new filters */
- 	perf_event_for_each_child(event, perf_event_addr_filters_apply);
- 
--	return ret;
--
--fail_free_filters:
--	free_filters_list(&filters);
--
--fail_clear_files:
--	event->addr_filters.nr_file_filters = 0;
--
--	return ret;
--}
--
--static int perf_event_set_filter(struct perf_event *event, void __user *arg)
--{
--	int ret = -EINVAL;
--	char *filter_str;
--
--	filter_str = strndup_user(arg, PAGE_SIZE);
--	if (IS_ERR(filter_str))
--		return PTR_ERR(filter_str);
--
--#ifdef CONFIG_EVENT_TRACING
--	if (perf_event_is_tracing(event)) {
--		ret = perf_allow_kernel();
--		if (!ret) {
--			struct perf_event_context *ctx = event->ctx;
--
--			/*
--			 * Beware, here be dragons!!
--			 *
--			 * the tracepoint muck will deadlock against ctx->mutex,
--			 * but the tracepoint stuff does not actually need it.
--			 * So temporarily drop ctx->mutex. As per
--			 * perf_event_ctx_lock() we already have a reference on
--			 * ctx.
--			 *
--			 * This can result in event getting moved to a different
--			 * ctx, but that does not affect the tracepoint state.
--			 */
--			mutex_unlock(&ctx->mutex);
--			ret = ftrace_profile_set_filter(event,
--							event->attr.config,
--							filter_str);
--			mutex_lock(&ctx->mutex);
--		}
--	} else
--#endif
--	if (has_addr_filter(event))
--		ret = perf_event_set_addr_filter(event, filter_str);
--
--	kfree(filter_str);
--	return ret;
-+	return 0;
- }
- 
- /*
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 5f6a81868341..ebad9760038b 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -2523,7 +2523,9 @@ static inline void flush_unauthorized_files(const struct cred *cred,
+ 		devnull = NULL;
+ 	/* replace all the matching ones with this */
+ 	do {
+-		replace_fd(n - 1, devnull, 0);
++		/* replace_fd() fails for an fd at or above RLIMIT_NOFILE. */
++		if (replace_fd(n - 1, devnull, 0) < 0)
++			close_fd(n - 1);
+ 	} while ((n = iterate_fd(files, n, match_file, cred)) != 0);
+ 	if (devnull)
+ 		fput(devnull);
 
 -- 
 2.53.0
