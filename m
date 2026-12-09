@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796850418;
-	b=mF+xHkJYzNQBP8PAHDz+yiPKQMg7hO3iaI7h1YuzvhKNDX/8uCDTlY9Cr2FlQmxnecjz
-	 /6dtEUWVKHfTMWL9R/yoYD7fCWt0CsfZdWZLHaa1Hqdz6SvNx1zfFX8g8tiXkhR8HQL+9
-	 fGQidzbsDIVKO7KLhwx0TFuSH4EPlz6Kmi7YAvD+AdDIE4auUPscNCuViSxnr4FTlpCtI
-	 NFpq66BrO7k5kvCoDm1/vHYUvwnkiYk2wv5z8+UzXPiJJkD5wJneY5moq5zy4PAcaulY+
-	 dOaLiZ0Pd2yTnREi0zYw0ecRmIcDjiePEUKVXpHpMilWXGs/AA5VFx6AWQrAt713D5Q==
+	b=A7IDPooynIDGA1ttk7BMFsaNnV3OHM5lqEjQIOEBBH75MBHTV//ZEFOuW8ge+pJb94Jt
+	 YQgxGzP5cx6363Y2ai+PikSyWoFklWGxw2cVTLnM82vwHpm2GR1LblZ/NuEQEfaf7q77Z
+	 wX4uVMXHHpzY89D0T4l80Y7ELJb/l1K1V39sPYci07PTs50EM3RtK2o43jwD5Shqdf6md
+	 eD9+/QLj3lG5wVXSWWrHJxxLKZknnMNMSHYDa+HYFMeW3krgEz68fHra80zMGfRw6vcjy
+	 i6H1Vf0u3V33SrB0DeUKkJ4JhVu78oXH2+kLSU/7tl8jeap7xzKS46Jr718Mg1JN4+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796850418;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=d58y1IGSzP+2ysWGhEbuKWcKz4U7eeFSJ1Gv7xMx5/M=;
-	b=xLnFjD51DI0mz/93toGnEAP8dZy0ah9aqmCz9eTF53ggFwBU+yQY3ObcihNxk1VZdMmg
-	 Ya6gO2hBQnTkH+/8CtYgvG6qLqzifvoczKL1Ba/Gvihxnd57PNfXkr74A+XlGBgfTS3WL
-	 ZnssEtBj1Ay+VAlDzCZ14pZ1meXC4wfQQuIxSjraO/jnTZ3bdoPlSx82eCpZABglrrEzX
-	 5pV+Mjjgyf8VlGDnLeq4tVZ0toLr2+qLBfLfxP1R1FStTjylNPhh5UxuHCkDBJ58XxQq/
-	 Ja9V+2BMr6CyjlefOXAnkUIXyuJes081AUQWpImK7YLtcTfxcgvT1xg2vBQwUY7iK+A==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vOTHhWLKF8ZGYxSWb33+VD1sfC57cpNhGIVC5+Qv7to=;
+	b=48TxBoGgEWtVlXWqugtkUVUgOs2cXa4wLm3qSMhaY6zW3Cbm5rLhqjbVczcqfYhvh8Qm
+	 xJwLBlvQjRBbHTw/6EPpc6/D+N2Oy+yTSgWOvLLvETi+LZROY997sxENO1v1YS22GslVz
+	 Vu9wWv5766XrwaJnFT9BoSyNjctKJkpx5H+30V4VecRtEaItmFDarTQVqqUImQe88hjLf
+	 ug+M8oMI7sGzaC0Y1PtSFw8mHP1qrqY7u9KfVmVnXJu1CfiZk/Tak760+9rK3AabhbLZy
+	 nbrw5/1M+n8zMh+d3PlYD8wSsXIP0AGNORB86lHwAEXJGkMFuvAR5JqdyplMGl9ecEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=etsalapatis.com;
 	spf=pass smtp.mailfrom=etsalapatis.com;
-	dkim=pass header.d=etsalapatis.com header.i=@etsalapatis.com header.a=rsa-sha256 header.s=google header.b=tJfLmKD6;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	dkim=pass header.d=etsalapatis.com header.i=@etsalapatis.com header.a=rsa-sha256 header.s=google header.b=ZaUXKJdX;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F201606A31A
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 21:06:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F201606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F1F3606A325
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 21:06:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F1F3606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=etsalapatis.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=etsalapatis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=etsalapatis.com header.i=@etsalapatis.com header.a=rsa-sha256 header.s=google header.b=tJfLmKD6
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so622241a12.0
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 13:06:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=etsalapatis.com header.i=@etsalapatis.com header.a=rsa-sha256 header.s=google header.b=ZaUXKJdX
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce16016c6faso794514a12.0
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 13:06:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=etsalapatis.com; s=google; t=1796850417; x=1797455217; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=d58y1IGSzP+2ysWGhEbuKWcKz4U7eeFSJ1Gv7xMx5/M=;
-        b=tJfLmKD6QRdqVLr2AH0ji1N5pw12SwIA5jSW2FmsLX9/dHGGbPekL0V5yvcAiB/6yW
-         2pizM/CoeVOXQRUMhsQRaoqB9FhpRYkjstbE+P4VfKC95Zsegwjk8b29y1bYt0uWLs5Y
-         QTPkl2CTXRerHZ9Nmu8cSOMYDn6OWNtUD5nthEV+psnU+dCKk3cA8tixHzqxmOafugOD
-         xbpfw59ZsTG0Jowpr7MIrXZP7JI46fFY8mNta6/YTR3R2fjF7R8Fk5jDyxxdRt/S9HFZ
-         Up4xyjf4D9/c/L6f1CGlwsYoqPe4a4lX/1cc4uv9JmiHbNs1aIkXTb6slk3PRrVyCFVb
-         LYrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796850417; x=1797455217;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=etsalapatis.com; s=google; t=1796850418; x=1797455218; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=d58y1IGSzP+2ysWGhEbuKWcKz4U7eeFSJ1Gv7xMx5/M=;
-        b=wDerSHx6b7M140VdjyHVIqiLwqV4K958JU9zDF64/qWOIGlUfFAUf/eoxVuX8qOIPj
-         Ljxf00EaIdTeJ9gOltbPFYTbf8Tu/m+QsUI3eMGrSxdRQl5X8VdE5kKOcjgVzkzKZr7h
-         2pzQ4KIxbrp/YwuiOI0EQiixfij32TRC/OZCeualW3pUJ16iIjy2OYt+aNAsvn1AInL6
-         bekYsdhW3RV++jqBrOse/gPugLZLzHLnaxII8oIM548OOdLz8GId2gwHUIb703nx5C6W
-         GVNmER0QP0tIaGOxb7S2hPg4DD6NVQRwK7PC+KlFdH/9ukyiv5ja3X26wrnvs6VQ98I6
-         3J4Q==
-X-Gm-Message-State: AB4q+uEXO79rUMxKmZD4bpGSIoY2I/5VTrEWpKP+f8EI6YyAPHjVFaqX
-	2l5ojmXWbmqFqFDbG7t9NEGizuYWeuVAukVrHGjp7wgMqXR1ljMzdVziEWdB+IrdwCGrZVP71bZ
-	EFR/h2d4=
-X-Gm-Gg: AZFdTZefQxeGM1dsjGG/6NG+g3d8TM7NawgNafMnUkV5LmBclI81svN8ULi8a3QDVxH
-	vvr/wI5wMSAOW4peA93ltqq9FxYVwyEjGQNW2dedhkLRZy/V+1oBhFnn5TtMl6DYUUDXdWd+2ID
-	vprR9dyrSgs5vwn55TvVhTzwf3fDDG7KB/0uicx+v0tTjjhnFEXrxYBZfr94xm+619pFSYcU3gQ
-	uycDGQyLFXzNJOe63wGAxjqVvk6PhyvQ+TXjgqHcneKaqD/8CUkAh/ZzxNbKFFr4cdyxPFKAePB
-	6iGn3RXyYIcFjYkd5sy2H0wI3ydRoLfQj6P0By13k3yjg6ImQa1Rv+ZrpW6vjUyuAYdznxtkZYi
-	+ESdUbNWmicRl0mmDBioA3HTsffwl+XWmPn0HH3kFYFEpsGTZxF2mFlC2ApJm/LHxy9Xd45nZKy
-	dX9SRqKfCcv19Qe7z6Kk87WdvNjkB71EytfWTAXtY7kgKRtY6k85HrmZpE0Yah16dgVXToKHFDF
-	zrK0NnMTjqWR7lPFzFAjAO+sPpuEUHLC6UX6PtWOOoC5dGdII+7G5Z4jh36+zrmEk5P0LuaQRrA
-	tEUGoVFRLE/z/AeR0F2wgWe2AM9eosRB1ZdXquFoSL6sh9F0Bch1SJ5MwsPiWN4GBnH1LxH++Ho
-	MowLBVSIm66lnKIbU47Sn9G32f0Q=
-X-Received: by 2002:a17:90b:4b83:b0:3b3:b36e:8c40 with SMTP id 98e67ed59e1d1-3b86f38ca92mr4207754a91.62.1796850416885;
-        Wed, 09 Dec 2026 13:06:56 -0800 (PST)
+        bh=vOTHhWLKF8ZGYxSWb33+VD1sfC57cpNhGIVC5+Qv7to=;
+        b=ZaUXKJdXAEBaT+NJkFdvjBuQIHMmtxq+soJKFaX+PmLUtOzQRl70dw6B6yj0G8q7k+
+         Tqq4IREQ2aAuOnzK/ReLOH09DtIORlEh0MCBSJtPf2VAWH1r98fdaceLXwM8gWW+zfsx
+         vV6yoHsuHy/BrN772Z5Nb4FNgEyvMURkklZ/BgDuazPx0n+xpYv4npBOGkDy0JPThhyM
+         SMN6KGErgMbDOGyfXjsExLAvK8/qWlmOQCpphvSthR8UDpA+adg1HCWoAA/p/ViXpKQK
+         BJPpb7duA3aSkJyTJasl3VX4PSdvAORFgNbUETNHGZzhWp4gfHdZnnMK/750IqcDnXMa
+         TVGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796850418; x=1797455218;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vOTHhWLKF8ZGYxSWb33+VD1sfC57cpNhGIVC5+Qv7to=;
+        b=EsMDw1HI1P1yTszQBu4bDGt5TszCxnUhjdlh/nMcl5eeSfBZY+FucgLHNZPbvuxEXT
+         +fTqYkMEEdMtyK2LdP1Kzr/kc2WK5qOqr7ia1rkcLpHCbu/6r60nK8rviR5k6oSGZvNC
+         4wHCzQhotbEilv6WauBCKbtN84ckbkyTv7921Apv7mCaRlKdvfkCYYxyGQWi9N4oAXar
+         j+WAULChxntenXTAhUxnm9VJxQrXrLp7cTyFsVKUcEUY0vB0WY7/eKeSitgX4VDhqMQI
+         SUEuEBYBculRKAtieKI1JI2OlYmXC9p6rgGOiBSlwsc5D6zaz4olS94+meb/vCMf7uMb
+         ANjw==
+X-Gm-Message-State: AB4q+uGBP3hWE1JfzEix2VM4gh5deT4dL3wg9MYKe1Sna/NMYIaeXk9g
+	b+a6vVy3jxVpywfk6bCekA7ozuBtHeJ0qnCTBPDzfT2OQqnhxeS8smzFJ0W00D4W0mm5rLRIX03
+	hTvCuT6Y=
+X-Gm-Gg: AZFdTZdm3M2TQuIr7RhCnkVSyer0eaBreYJ1Yk7UrZwdLKUQg80OplgLCnTiaPRJ9/j
+	hvG0Fa+HeBtMirIyADBXbP0uaUABMXvg8Tf03amkyX3eZluCpnHsLAWTiAdCyTAb8IkAXkE5smE
+	YH64lLsSWg9hQIiQJzx2EIqGa/Cq1/e99tiwAgEeaDDgq0dA6QGXU0DxlUhc9wwps2RqzMv7Bk6
+	+vI1fizcxZlFVVdTnypzH4SjVi6K8bRPLqx7c0rsN2ENcr4dBByiFKR5nvOEvdeQ6sBgbfCIlQ5
+	RKCL/IWr62Xzi+duZzIcvuO7AghMyhYxvkmZ0WUxzC/x1KANr8ubCDnw+x0JmYES7Jor+nGMfUd
+	UFaiWep+i0OMeYgvSgB8FdIe8c8LOvnQeZB4iR/5opoVHamu6Rj0Lxs7M9GJJCyt7br7jy+n9bL
+	22pscz+xIZdr3KJKhtF2/OgbSvODQgcyx3Ah2DJW8yA3UrJ8G91/czUzKsc06q25ZWQeEnCySAt
+	7op81DXVzTpqfbvy8q9B200zoCnPqgcJZi34Q9v8xKAmkQcJq3GLhtLk3hJirc2xoyv8fl0JSpA
+	TnWhn08MOopwbmWo8iKOGFXsfGcWkHe0zwrg9N8gvjzWKsJwjgxlldG7DFQszHMoFb2NFfx8t+l
+	ioJ0dkvi0CQHt8inlHyr+9sOcMoU=
+X-Received: by 2002:a17:90b:5188:b0:3a4:b0f3:6597 with SMTP id 98e67ed59e1d1-3b86f08fbbcmr4446249a91.0.1796850417720;
+        Wed, 09 Dec 2026 13:06:57 -0800 (PST)
 Received: from alpine05.ht.home (107-190-31-93.cpe.teksavvy.com. [107.190.31.93])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a05289f6sm173105a91.3.2026.12.09.13.06.56
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a05289f6sm173105a91.3.2026.12.09.13.06.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 13:06:56 -0800 (PST)
+        Wed, 09 Dec 2026 13:06:57 -0800 (PST)
 From: Emil Tsalapatis <emil@etsalapatis.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -87,10 +89,12 @@ Cc: ast@kernel.org,
 	peterz@infradead.org,
 	linux-kernel@vger.kernel.org,
 	Emil Tsalapatis <emil@etsalapatis.com>
-Subject: [PATCH bpf-next 0/2] kallsyms: Speed up BPF kallsyms dumps
-Date: Wed,  9 Dec 2026 21:06:51 +0000
-Message-ID: <20261209210653.7460-1-emil@etsalapatis.com>
+Subject: [PATCH bpf-next 1/2] rbtree_latch: Add lower-bound lookup
+Date: Wed,  9 Dec 2026 21:06:52 +0000
+Message-ID: <20261209210653.7460-2-emil@etsalapatis.com>
 X-Mailer: git-send-email 2.54.1
+In-Reply-To: <20261209210653.7460-1-emil@etsalapatis.com>
+References: <20261209210653.7460-1-emil@etsalapatis.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -102,34 +106,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Dumping all BPF symbols during a kallsym dump is quadratic on the
-number of BPF symbols currently generated by the JIT. For machines
-with a large numbers of loaded BPF programs, this leads to long
-kallsyms read times.
+Key-ordered enumeration needs to find the next node even when the
+search key falls in a gap.
 
-Modify the traversal of BPF JIT symbols to be O(nlogn). The dump
-time is currently quadratic because we linearly scan existing symbol
-IDs on every iteration, one scan per symbol. Replace the scan with
-a lookup on the already existing symbol tree (ordered by symbol
-address). On each iteration do a lookup in the tree to find the
-next smallest available address instead.
-
-On a VM, this patch cuts down the time to iterate over 10K symbols
-from 378ms to 9ms. Iterating over 50K BPF symbols goes from 22s to
-28ms.
+Add latch_tree_find_ge() to find the smallest key at or above the
+requested key using the existing latch retry protocol.
 
 Signed-off-by: Emil Tsalapatis <emil@etsalapatis.com>
+---
+ include/linux/rbtree_latch.h | 43 ++++++++++++++++++++++++++++++------
+ 1 file changed, 36 insertions(+), 7 deletions(-)
 
-Emil Tsalapatis (2):
-  rbtree_latch: Add lower-bound lookup
-  bpf: Speed up kallsyms dumps
-
- include/linux/filter.h       | 20 ++++++++++---
- include/linux/rbtree_latch.h | 43 +++++++++++++++++++++++-----
- kernel/bpf/core.c            | 55 ++++++++++++++++++++++++++++--------
- kernel/kallsyms.c            |  9 +++---
- 4 files changed, 101 insertions(+), 26 deletions(-)
-
+diff --git a/include/linux/rbtree_latch.h b/include/linux/rbtree_latch.h
+index b55a3a01bc8a..fcc48776a5a9 100644
+--- a/include/linux/rbtree_latch.h
++++ b/include/linux/rbtree_latch.h
+@@ -104,25 +104,28 @@ __lt_erase(struct latch_tree_node *ltn, struct latch_tree_root *ltr, int idx)
+ 
+ static __always_inline struct latch_tree_node *
+ __lt_find(void *key, struct latch_tree_root *ltr, int idx,
+-	  int (*comp)(void *key, struct latch_tree_node *node))
++	  int (*comp)(void *key, struct latch_tree_node *node), bool lower_bound)
+ {
+ 	struct rb_node *node = rcu_dereference_raw(ltr->tree[idx].rb_node);
+-	struct latch_tree_node *ltn;
++	struct latch_tree_node *ltn, *best = NULL;
+ 	int c;
+ 
+ 	while (node) {
+ 		ltn = __lt_from_rb(node, idx);
+ 		c = comp(key, ltn);
+ 
+-		if (c < 0)
++		if (c < 0) {
++			if (lower_bound)
++				best = ltn;
+ 			node = rcu_dereference_raw(node->rb_left);
+-		else if (c > 0)
++		} else if (c > 0) {
+ 			node = rcu_dereference_raw(node->rb_right);
+-		else
++		} else {
+ 			return ltn;
++		}
+ 	}
+ 
+-	return NULL;
++	return best;
+ }
+ 
+ /**
+@@ -207,7 +210,33 @@ latch_tree_find(void *key, struct latch_tree_root *root,
+ 
+ 	do {
+ 		seq = read_seqcount_latch(&root->seq);
+-		node = __lt_find(key, root, seq & 1, ops->comp);
++		node = __lt_find(key, root, seq & 1, ops->comp, false);
++	} while (read_seqcount_latch_retry(&root->seq, seq));
++
++	return node;
++}
++
++/**
++ * latch_tree_find_ge() - find the first node at or after @key
++ * @key: lower bound for the search
++ * @root: trees to search
++ * @ops: operators defining the node order
++ *
++ * The caller must hold the appropriate RCU read lock.
++ *
++ * Return: The first exact match on the search path. If @key is absent,
++ * return the first greater node in tree order, or NULL if there is none.
++ */
++static __always_inline struct latch_tree_node *
++latch_tree_find_ge(void *key, struct latch_tree_root *root,
++		   const struct latch_tree_ops *ops)
++{
++	struct latch_tree_node *node;
++	unsigned int seq;
++
++	do {
++		seq = read_seqcount_latch(&root->seq);
++		node = __lt_find(key, root, seq & 1, ops->comp, true);
+ 	} while (read_seqcount_latch_retry(&root->seq, seq));
+ 
+ 	return node;
 -- 
 2.54.1
 
