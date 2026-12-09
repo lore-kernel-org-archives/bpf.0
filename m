@@ -1,45 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836655;
-	b=OJ1aiz0KYrdhSrI6Fvg1HOJFjrs0PHBQcsIvnEZMV15aoxJOutBgUth/9p3zuDgr5i6r
-	 weGrNi4ptd2ddP1sTOotMjCi5rXLoo0Qi/oEdpKqHtDOHT3ztvOD18Yt8ucp4W64vHKNA
-	 8VnBHAimVVEqjjUDuLD16CB05NyGsThFbIeW+tW+pw+2QbLNzpeAuOLCUgs7okzOLmCw4
-	 SJI9W8WivH62dJV7o69riuEnjxstu1aoyVhVBH6QN6YTrdq9E3yQLhOrTv+ZgqUltzuVP
-	 RAhiurOvLzWy3JniTIj58REvRpq2EujHXgnLHVgTCubpTao+s1gK/EPSbxUd7lqvSFQ==
+	t=1796836846;
+	b=bxcPe3AzthyjR9ayo4o6Q/E0itYu1a/vphSIdWajFRFI8g9XgkeVaoLCBM6g6Yfb/O/r
+	 rTCmK40dQQDE3Xa8+o0iS/+lfEeXX/ouTNQ4pBgoJWCdN2cLdi3oidJMBYYKcxp2iov7h
+	 mgysJiPB5wHFzp8j4CARj3JgjHCOQJZGe9EwfYMzuVq8AfMbLro/T7pKrJUG0La4Kd3rX
+	 bOAycGc9LxNl7qbjW0JZc6fmggBCJMJzSMVi303dVe+JwY0rmrsmTQX2IKJ9gDkTZ67b5
+	 /KI2BmY2TO9dTsdipr7n2D70JrtumTmylW/TbXPCilIVYa/ZHHXKrOMlqcTy9wNhunQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836655;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=6IHCdjTs7Rx8nFuqDnxt9BvDlmyETU0RW+MMLaAuaFQ=;
-	b=d3z9FytpdMeNoHEAZ4FT4T1FIA5h6XBSKz5LIc1+zxMjJXCcuSeXB3ndXFVuJhxBcAHz
-	 YG5EtI2rpAiZ6CvHZV+WQd5tEHQDlPMAxti4ygLKEBz2XDlO3uHooQXuDhQ0fEtpQg6Vs
-	 F3Mxrm9W6kbypnX6mnMOepuKQ3q/xslGJiX9AHaIrPGpJkRyEsCboMcYVB7cM5JbNDd+p
-	 wJ53/BMD6VHX1yCNF1RpKzAcTgZExDSutRKOjifY+JCD6GUwLVrmFfw1jdGXR/ute0Xwx
-	 HaUJaKdVvfToADvhnsf7S0iorXOjoFLHSGQfbvGR0AXmnoU4AvYvGVR4ksVtusSJZVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836846;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=w1tnW+HPhjrxNC/0+aPd8+wnwpCVFC8LxpkNZWkNcJE=;
+	b=zkFmpOWK5sVLqDcMju6s4Cx0J1NBhCIlPDQRwoMejbFsiI8/C4o4OdTfej64EgvoWmJu
+	 3pL+BpVbt3eKbN6AzpYAt8Y3gKpxtQMHll6nIWlK8PrjaBOFl7d7vsAQ6xK9Zb6syT8oG
+	 G7KgBkaRXoS4vWbhNCFRpFTcDg6CcUxbGHMI7hmgBxPGigUFrmF81OW+adBeEwgaSfdzq
+	 9tWfUytlXQf929NhSZFRsoeMJevHNDN37Dmb/P2CBbLOGGLLV9HJ0oAO7ZJNonEqTsvqj
+	 FN+tjcse3wTJ4Id9I4MzwkdrEBV+6H4iPnORkiWDke76y77JheiBEOdtXl/AEmKFFzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQMm0KNc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UkHe9/c0";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B41606A31D;
-	Wed,  9 Dec 2026 17:17:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B042606A32D
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 17:20:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQMm0KNc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8423B1F00A04;
-	Wed,  9 Dec 2026 17:17:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UkHe9/c0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418651F0092B;
+	Wed,  9 Dec 2026 17:20:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836655;
-	bh=6IHCdjTs7Rx8nFuqDnxt9BvDlmyETU0RW+MMLaAuaFQ=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=YQMm0KNc+uvH5FvkqCCaE3bJeqznxph5+9PIlrzmWcOYhtKQqVta9XCji3jMi4dFD
-	 YcFgYwvvVg8XTIt5KYXUoH//Eepel2JmTLc5iWpoLmJnFxADX9YtWya7niXXzVap8Q
-	 bNQDGDkL1UX/9LMK85LdstXq1lucw8sedf20DO9LM9rwm0mOvWClBPxqsF7MKFZgny
-	 /D7zKlrHfzp0WAEXkFhPh+OqZWJDY31lv3LQEl2HiyH/kZC7bI5oOR+kzo3mPQJT3g
-	 aSIFjXC/gkWh4R68AxmRbl+Z4+zGtsiJvmhaKZvpZG/kqzZUCzR9JoCZ5VmL2Fp5Mq
-	 N+wZlbuQn9ZNg==
-Content-Type: multipart/mixed; boundary="===============0761648592483735517=="
+	s=k20260515; t=1796836845;
+	bh=w1tnW+HPhjrxNC/0+aPd8+wnwpCVFC8LxpkNZWkNcJE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UkHe9/c0/EyuHdaqghcuMR6/YxSdumWRDSiwxSGNaCTmCZUHb0HRMYCa+U6sFpstE
+	 Sh8PjtAavrWo7zkbH6ENcMQLK9l//WOE+Xmsil5Cpx1vUO02SRhZ6jAklpE9NE7Qqs
+	 lrxofKKweOl2viSBWYdMflkTtGYR3J0Iew4a90ReWNrzbMZ7YUzpMteJZ/ykt2SbiZ
+	 SG4iOeO95sDJPoVezMBpEjWw4L2iLPRcyGF4+0UuBFnuNTiF4XtQ2btlFR3ekFCzM0
+	 dCt9KeAIlKG1XoTextzbfuCKvvmRqjvvlQUm6CfVxsRRAazpxpJL78+XC/+JnADHjL
+	 UbV0THPgshGhQ==
+Message-ID: <sashiko-outbox-259265@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: bpf: tail call in interpreter results in OOB stack write
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Langston Barrett" <langston@galois.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <CAJgWQApi88Ad7cPOFLLFgCc9pk0CURQ8K5KFpxHGZeujn-x7qg@mail.gmail.com>
+References: <CAJgWQApi88Ad7cPOFLLFgCc9pk0CURQ8K5KFpxHGZeujn-x7qg@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,94 +59,84 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <bebae30ad1c86873b94ff81f011ae4da1a01773077e26f3f6c1389be73d16dac@mail.kernel.org>
-In-Reply-To: <20261209163830.476066-4-jthoughton@google.com>
-References: <20261209163830.476066-4-jthoughton@google.com>
-Subject: Re: [PATCH v3 3/9] bpf: Fail sleepable user copy helpers when current->mm is NULL
-From: bot+bpf-ci@kernel.org
-To: jthoughton@google.com,akpm@linux-foundation.org,viro@zeniv.linux.org.uk,arnd@arndb.de
-Cc: seanjc@google.com,pbonzini@redhat.com,jmattson@google.com,axboe@kernel.dk,chleroy@kernel.org,david.laight.linux@gmail.com,david@kernel.org,chris@zankel.net,jcmvbkbc@gmail.com,dinguyen@kernel.org,schuster.simon@siemens-energy.com,dsterba@suse.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,kpsingh@kernel.org,matt@bobrowski.net,peterz@infradead.org,mingo@redhat.com,acme@kernel.org,namhyung@kernel.org,rostedt@goodmis.org,mhiramat@kernel.org,linux-mm@kvack.org,linux-fsdevel@vger.kernel.org,linux-block@vger.kernel.org,linux-btrfs@vger.kernel.org,bpf@vger.kernel.org,linux-trace-kernel@vger.kernel.org,linux-perf-users@vger.kernel.org,linux-kernel@vger.kernel.org,kvm@vger.kernel.org,io-uring@vger.kernel.org,jthoughton@google.com,stable@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed,  9 Dec 2026 17:17:34 +0000 (UTC)
+Date: Wed, 09 Dec 2026 17:20:44 +0000
 
---===============0761648592483735517==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] bpf: commit message is missing mandatory Signed-off-by trailer
+- [Low] bpf: commit message is missing Fixes trailer for commit
+  011832b97b31
+--
 
-> bpf: Fail sleepable user copy helpers when current->mm is NULL
+commit 0384c412ad17cb4320ad18f92ad0ad76b338a38c
+Author: Langston Barrett <langston@galois.com>
 
-TL;DR: Behaviour question: with current->mm NULL, bpf_copy_from_user() and the
-dynptr variant may now return -EFAULT for zero-length copies instead of 0,
-unlike the _str and task variants. Not memory unsafety, but the patch is Cc:
-stable.
+> bpf: tail call in interpreter results in OOB stack write
+>
+> Hi there -
+>
+> This bug was discovered by an LLM, but this email is written by a
+> human. Following the security bug reporting guidelines, I'm treating
+> this as public. I have a reproducer available upon request.
+>
+> Line numbers are relative to b83b037f934ea2bca81cc159e11e6814bb435ac7
+> in torvalds/linux on GitHub.
+>
+> When an eBPF program performs a call, it must reserve sufficient stack
+> space for the callee. For dynamic tail calls, the kernel can't know
+> how much stack space is sufficient ahead of time. From fixups.c:
+>
+> > If we tail call into other programs, we cannot make any assumptions sin=
+ce they can be replaced dynamically during runtime in the program array.
+>
+> Thus, at fixups.c:2272 in `bpf_do_misc_fixups`, the verifier
+> conservatively sets `prog->aux->stack_depth =3D MAX_BPF_STACK`. However,
+> at 2782, the stack depth is reset to `subprogs[0].stack_depth`, which
+> may be smaller. This smaller size is used in
+> `bpf_prog_select_interpreter` at core.c:2645. This becomes the size of
+> an allocation made on the *kernel's own* stack to hold the eBPF stack,
+> so a normal eBPF stack write becomes an OOB kernel stack write.
+>
+> Here's a snippet of the KASAN report:
+>
+> BUG: KASAN: stack-out-of-bounds in ___bpf_prog_run+0x150c/0x39f0
+> Write of size 8 at addr [...] by task loader/35
+>
+> The repro requires loading eBPF programs, which generally only an
+> administrator can do. However, if eBPF programs of the right shape are
+> loaded and attached to a listening socket as a socket filter, I
+> believe that the bug may be triggered remotely over the network. It
+> requires CONFIG_BPF_SYSCALL=3Dy, CONFIG_BPF_JIT_ALWAYS_ON=3Dn, and
+> net.core.bpf_jit_enable=3D0 to hit the interpreter path instead of the
+> JIT.
+>
+> I've attached:
+>
+> - A snippet of a log from a run of the reproducer against
+> 4df3737acb8f5e3a8728d9669edfa0f738f7c05c (after 7.4.0-rc5) in QEMU,
+> full log available on request
+> - A simplistic candidate patch
+>
+> It appears that this bug was introduced in v6.9-rc1 in
+> 011832b97b311bb9e3c27945bc0d1089a14209c9.
+>
+> Please let me know if there's any additional information I can
+> provide, or how I can improve my bug reports in the future. Thank you
+> for your hard work as maintainers!
+>
+> - Langston
 
-> diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-> --- a/kernel/bpf/helpers.c
-> +++ b/kernel/bpf/helpers.c
+[Severity: High]
+This patch is missing a Signed-off-by trailer, which is required for
+merging into the kernel tree.
 
-[ ... ]
+[Severity: Low]
+This fixes a kernel stack out-of-bounds write regression introduced by
+011832b97b31 ("bpf: Introduce may_goto instruction").  Should this
+include a Fixes trailer?
 
-> @@ -664,7 +664,11 @@ const struct bpf_func_proto bpf_event_output_data_proto =  {
->  BPF_CALL_3(bpf_copy_from_user, void *, dst, u32, size,
->  	   const void __user *, user_ptr)
->  {
-> -	int ret = copy_from_user(dst, user_ptr, size);
-> +	int ret = -EFAULT;
-> +
-> +	/* Sleepable programs may run without an mm, e.g. on kernel threads. */
-> +	if (likely(current->mm))
-> +		ret = copy_from_user(dst, user_ptr, size);
->  
->  	if (unlikely(ret)) {
->  		memset(dst, 0, size);
+  Fixes: 011832b97b31 ("bpf: Introduce may_goto instruction")
 
-Does this change the result of a zero-length copy when current->mm is NULL?
-
-bpf_copy_from_user_proto declares the size argument as ARG_MEM_SIZE_OR_ZERO,
-so the verifier accepts size == 0.  Before this patch, a call such as
-bpf_copy_from_user(dst, 0, ptr) from a bpf_wq callback running in a kworker
-reached copy_from_user(dst, ptr, 0), which returns 0.  Now ret stays
--EFAULT and the helper returns -EFAULT.
-
-The dynptr path behaves the same way:
-
-kernel/trace/bpf_trace.c:copy_user_data_sleepable() {
-    if (!tsk) { /* Read from the current task */
-        if (unlikely(!current->mm))
-            return -EFAULT;
-    ...
-}
-
-so bpf_copy_from_user_dynptr(dptr, off, 0, ptr) now returns -EFAULT without
-an mm, even though bpf_dynptr_slice_rdwr(dptr, off, NULL, 0) hands back a
-slice and the copy size is 0.
-
-The zero-length result now depends on which variant is called:
-
-- bpf_copy_from_user_str() checks "if (unlikely(!dst__sz)) return 0;"
-  before the new mm check.
-- copy_user_str_sleepable() checks "if (unlikely(size == 0)) return 0;"
-  before its new branch.
-- bpf_copy_from_user_task() returns 0 for !size before it looks at the mm.
-- The tsk branch of copy_user_data_sleepable() returns 0 for size 0
-  without an mm, because access_process_vm() returns 0, which equals
-  size.
-
-This is an edge-case change in the return value, not memory unsafety, but
-the patch is Cc: stable.  Would it make sense to do the size == 0 early
-return before the mm check in these two places?  That would keep the old
-result for them, and it would also avoid the warning that the later uaccess
-patch in this series would trigger if a zero-length copy reached
-copy_from_user() without an mm:
-
-ba06d4e01a1a ("uaccess: Refuse and warn on user copies when current->mm is NULL")
-
-No later commit in the range 322f85d41002..1efb8e5831e0 changes this.
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48354561412
---===============0761648592483735517==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/CAJgWQApi88Ad7cPOFL=
+LFgCc9pk0CURQ8K5KFpxHGZeujn-x7qg@mail.gmail.com?part=3D1
