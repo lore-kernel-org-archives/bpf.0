@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841197;
-	b=UYpDvy/SLxXMkkscVlomZr+QJue1IttMzXpa9rYgdvU9BLI9tQ2qjikwj6Ac6DdK79RQ
-	 ybFCpcFYzDJvhnv69ak4kkvSHuFQBhoyuC+e8/X7+2cDFa7/MMr9TB5RZG+l/86TlPCqC
-	 kDAqORp4j2mCa5mGenYglNzOYRS9Uuz4X3g0yWiBI6f9NBbEEyZF1RYP4pc4OK/m2/qtZ
-	 iG22qTZSTFet8aNKWplQKYOcxGzoFTLU4ASt+1rL1IePJGxZHNFQ7wXqj50lZNKt7HA5O
-	 ZXITMz5xTjT6uOmq+Z347jvHDI8N/qOfprKF78uDKueVtv6iaTyjQ+PRjALBH8rQlnA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841197;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796841416;
+	b=09sQ0ExQ56t4bis75iszeVJ4vlg9nrLTUmHHFRRhmW5zlF1xY5VKpOfrEBOcVgplWHj2
+	 ZpC+0jvkMpOTEzIfrvFo13RJj4r3vh1uPoMeaYnqhPpn0TxGP4NNNtdKrcq6bP1dARMd+
+	 UD9qblHG9DiHIng+UFgPXg8CNYMMgDMABf5iYwHwciHZFDcZW26uLE1LTyfLYmC4/B1kn
+	 TqR66W24DU8zp75D/zZPre6b913cXeeLelmxMLFZyCxBgdyNGax8HWcQ+Fv0Wqsb/EtMp
+	 /t+/Tyyd+f4yuwI6GTd6YbubV2PZg1TRy4OEpu+8oIJuVymvcKYAVvvsh22beSgvIcg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841416;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=d9hjp5p1OuEf3eqD/n2pkQC4MccH8t5JG70noMhGdyU=;
-	b=jrzVL7VsgcmAk1MWyiQAtVEYr84oA9JcbWJdNd5yk3Hao8azFynuLGfBUnR7GHUlZH3C
-	 UjyRQP0Ir4qA+w3lfLlbQlMAT4cFVgF5oNbAl+vlkULJKVnNt/TC+/zI7k2+dkmHGt+ZI
-	 uZOBG39IAa5BVypOauLimTbpArA82jC1B5690hYLHifyP4x19U2Z6sfw/GXC9XfBm6X9u
-	 Pjd8sCraYvLv5zXupX1QZ4BaBPwYTRr7oW5niFPoxjRVn0wJfjkJ88DqJlFD6ZmA09DO1
-	 1wAT1RLNaUYGyOrSQ4AQg7S4JVIUBzTF7/ID5JiBnIxUmbWY2rAJIvkS795NVPo4Vwg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mn1EUS61;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Rm9cXYkaCOU5Z1CGqm9R9EvWFLXaHmnwwXAnxNyN34A=;
+	b=un1JEthjFwhyO64MLaRENGkcTQVDRW39LQ2a2kTsP695uLJ87Gs21bdAf4JmBuGzSHtR
+	 FXWviTShYP3lSlIV8WouXSXHGFhMLV5uIO1qsUUmJR6248meBlAssdf0W+AviFvRU3zno
+	 iYMt/wjimDk9WncLa+REWLC3mn4H7mgSR0X3BGJ0qr2LUWcFv2tasnvNrN8vMvCPsIXER
+	 8G5/Y4ET8VltRyu4bGUHjCNjHPJYO+uhc9YMQ6bieTjwkIES5uKQn3QRu6A8btU+Pvr1A
+	 azNE5MjAUPs6Nl8f13w6BVSXv4IPWuYNow8jP2cmPjjYETeUa1/4zyUk83f8J2BpyXg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gyi/z1xa";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F4760A5BE7
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 18:33:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78F4760A5BE7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49425606A31A
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 18:36:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49425606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mn1EUS61
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4ab4f652f9bso890260b6e.0
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 10:33:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gyi/z1xa
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so8902475e9.3
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 10:36:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796841415; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Q0J+sgS79KYvOblmSej0oqU4znGLxSlUptrVubPlEqkUP7MFj8u4+FSyfEp42k+cAe
+         ML7QRarlThDBt44tNutPR1R+mPGJo/AVymD3ZHLHK7yy3HYxsOquWVInNKgFH711UqdW
+         weL9Ge5J30Hsy27YPUglPsjnYOXHGSQA6k7JmxOJhwFbXivzLGiz9lb8b/mgDbXdUQXs
+         D81I+RS80vEKknUAuRCctdY7drMmRmzOW0IRIIB7YMemEgfnM4jeHwlLLbzeYjSZo6e+
+         iT9EOxjfUQmBbIQki4O0tePNQh3xMzbdX9adzWN1AIu1BCrRq5OMHh1bbVSbkr6qIHV/
+         Sxhg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Rm9cXYkaCOU5Z1CGqm9R9EvWFLXaHmnwwXAnxNyN34A=;
+        fh=PebJKIeil1JmAcg1Okv63OQDhTgV5UMG7yX5zGPXh8M=;
+        b=ibVrScbobL7705YmvYfW8QXKtfXT74FsdC7avcL5iOyOSy5/FuOzCQiaBqvzcnE6pT
+         pdlo4aiMJTSuyMwF57a3fDMsv/WLGH8FgUnrixmR17C+nGEgSI+DaaI4c1sjlmC5+bXg
+         xb1CEkQBRtjOa1flZ9MQd1QcpHCM1y+wRdGczJaXXT0o1Y2BnDBQgiKw6f46RjnNBnNc
+         pqA9tU8OHOjv/irYVNiMei+hHaluRDmEui3xN1meuklx9NZG8VeEFJEl2gdVpCIbJa1S
+         dcARgN5HuVuPv15rKEV+4mkDz4wvLLpqKGxU96bjwKIayCTsztl+ieHYHJaB90hhqXxH
+         VBQg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796841195; x=1797445995; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d9hjp5p1OuEf3eqD/n2pkQC4MccH8t5JG70noMhGdyU=;
-        b=mn1EUS61+Zs1MhsW4buOqXGjwXlzAByJXlmMgtGt42QtsNdR9BnMJgmi6HgLeg9OQG
-         qYC37SalUMr2uUYx1e5rzyL/UANaxe48g/zP3wKxLgvclccMbGfjSmceqjRWQD51gELx
-         EI5e3gpoaZPyD2OV/GJDGAfaBL5KmgalhJwwnrq4AAmNyc2NiI8/RR2xqW0jpDtliGvm
-         YLUE4mRTl0thaiQFdxJ4vnO2QqQhx/EJz8icmy/9WYG24/XUl0kcEZewTasYhHRpK7fu
-         r8e+rsGjnfbubV6NtOaZiKLHnfPvoqYazQkBOPgNLl+l64sg8/jMsoEYD4ZWBCXE8vnQ
-         qPAA==
+        d=gmail.com; s=20260707; t=1796841415; x=1797446215; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Rm9cXYkaCOU5Z1CGqm9R9EvWFLXaHmnwwXAnxNyN34A=;
+        b=gyi/z1xaRWaNWdlZuVsqaVnfv0ot1MyBeMleJg5B/5wpO/RJcL5pvwQ8aRJwZ1qkxH
+         ejDHi5C4B40zsYlgwrqjH2p4JBm7+qDeb2v9TOgRYAmlYflK09RYjRVBjmZdBhA7DIWc
+         OihiyYAd/bwMLQ+JG+vs9EhIIauDIa/Kf8NramO0FDaAvr2zeIoKNTd2ixLbg3VGX/15
+         R3TW56mciPmhGSEp2hbtMNcbZ4TtU2PbBuhONmqsHy7Cxdi0Vm3/I81IsLBP/kcFX+6C
+         1XVJjznmTq/ZJgR/ER0iE++3mtoc1/J2p+FDc5TO/stb/vo1qV6zFrcWD8IWEglhGJv6
+         96rA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841195; x=1797445995;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=d9hjp5p1OuEf3eqD/n2pkQC4MccH8t5JG70noMhGdyU=;
-        b=j/AsMjXRxk5jbJ8lZFkRF3CLNnfGN1qvY7aDHIRhhVI8UR+FjHiilAhbp6Fhy2gY3N
-         cwzXKh5QQU6DeQDeX/6dZpnG5ifG9KhSZbk/e/4Vbn2V3dAjBj0O5Lrd8CucKd8YGrXt
-         7zhZ1JibpfonBUSqbRxpMEuhT8lY28WkUmHbC8y43QAGW28kBIxuit7WBhA4A68Oc02r
-         zndY6jUSpU5mnmX5iRBHEfe8LlA5BpHu1ArCCXaHcbVgHId6BSGrYkDuMfz1RxVkry+o
-         iy5zwHuEXsh0P3h4K7vWDpw303w6awYcfo6nDegcOPkBQRxPCR01l6cfBma7pGf3NAcY
-         VuEw==
-X-Forwarded-Encrypted: i=1; AL+hErHrBn9xA9fOynqy+f1h3V3/lrLnqXPBhxB/D5EAN29wSuWhs8SxAcTfp+dKDAAyjNScWPQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxgJ07u+VVPDpRQtd5CvuUqPeVLp36k4TjeMVbd7ybJrHQjG1n
-	5Wq7pxiWL65MY/60418aECIDIF8iCiI9p288f9c2ULw7dFqBVKyPorcqbDNxMnvftg+jRES0YLF
-	Y6T3xsEH7Jg==
-X-Received: from jagd19-n1.prod.google.com ([2002:a05:6639:13:10b0:624:431a:23ce])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4fde:b0:568:2816:33bc
- with SMTP id 5614622812f47-57f93eacf38mr3165356b6e.66.1796841195115; Wed, 09
- Dec 2026 10:33:15 -0800 (PST)
-Date: Wed,  9 Dec 2026 10:32:32 -0800
-In-Reply-To: <20261209183232.2129429-1-bgardon@google.com>
+        d=1e100.net; s=20260707; t=1796841415; x=1797446215;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Rm9cXYkaCOU5Z1CGqm9R9EvWFLXaHmnwwXAnxNyN34A=;
+        b=QFioTcV8r1AilZ8kLoJqVvUn7DAJVgEndl4iQ1OMvMOkf7JsQiVk3SUG0X3r+pGfmv
+         sglRM6vzzvSWwm/wxiZVhmbl6wd4ExZRsSEuGrM/JrIo2rXXYLXSp+JYKmY6hx2EPVKn
+         KcBgQuznW0VVHwEfHMJW5gH7Cvf55AxOETWz6H1lycUINAaNRU1K5iTdy0vi0U7DQogT
+         lZAQWH6s+zZaUJ6HuoXYXAb9/q4vYfyki0ngQWujde/CGUCNpnpmjojSLO/D+rS2h7Qj
+         QmoI/tIMIL3+DJc8VaUXi28Y5tgs6FHPnNdNIxFRiUiR/qgoVGYKLT+98Pd6aWxrBwyo
+         k0aw==
+X-Gm-Message-State: APuU4Z+zj1pPGbCpojjA7tFHst4fi9FYfZ5jAsLqY8J3WpksXHSu5ycr
+	7wEcMmij5vNa3LPK3GEZcFYLV8JRdZnmwErdPiwFFqZAQ6CoBJYwznlmL2qI0S5G8xvkB+7Kt9k
+	mQTCIxkGiV2s0wRghQNBGfRTP8pAG3Ao=
+X-Gm-Gg: AZFdTZf+zPc9bsF5cOZw35fzUh3SmR00Gbsg9m1qDgB/szSU5gSzkqXHZfBmrZTkh1O
+	zaQELaPGHtLS5fPHEGaC+g81niH/oU6kYuNPUUZOqTf7Sy/52tnA5pDR1pucsbeCqfH+8GRDNBR
+	p/JyFzK1aGL1QNWCqoLvyFIicBtTL+8cVPZt7Jm+nCey4kCnDJsTDUuJAhYnjwv9qBRRKdht5Q4
+	BQhIzbwTENB7k/AyrKd7xqQAFFRaIhe5ul/SZyD2wCe52pK/6RXoq/evU5nnpQxrb2hb/bJTixQ
+	IQIw9ZkSLGIRE/7e8Vrcr8k4T4j9ZZfPWgIuX57JcuHMqf+7CPEs1jq7XwLqUjL96rQlivHzxGq
+	IaUL8rYjUahQZwyz/r+N7gLDkhm/ZC+0jUHRxDiUoqHf6Ayvxcm4vp0Js/iGdxVGODwfkNO2g4o
+	VA3MGxbqc5uzOJDe3fYA==
+X-Received: by 2002:a05:600c:a309:b0:4bb:a9f7:681 with SMTP id
+ 5b1f17b1804b1-4bc0ecc7b29mr57204745e9.3.1796841414453; Wed, 09 Dec 2026
+ 10:36:54 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -78,189 +103,47 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209183232.2129429-1-bgardon@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209183232.2129429-14-bgardon@google.com>
-Subject: [PATCH bpf-next v5 13/13] Documentation/bpf: Document BPF OOM
- handling and kfuncs
-From: Ben Gardon <bgardon@google.com>
-To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Tejun Heo <tj@kernel.org>
-Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
-	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
-	Yafang Shao <laoar.shao@gmail.com>, Lian Wang <lianux.mm@gmail.com>, benbwgardon@gmail.com, 
-	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
+MIME-Version: 1.0
+References: <20261204065906.1256-1-denghaowen59@gmail.com> <20261204065906.1256-2-denghaowen59@gmail.com>
+ <CAEf4BzaYgGrBnLxRGnjeCK-gEUb7X1Tg8NpHpB4=9P+SrUSUrw@mail.gmail.com> <CAH8Ge91mRo-jSJ4LEg4vs_UwPiwVUX4vQWk2xhizSHpbt8pP+Q@mail.gmail.com>
+In-Reply-To: <CAH8Ge91mRo-jSJ4LEg4vs_UwPiwVUX4vQWk2xhizSHpbt8pP+Q@mail.gmail.com>
+From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Date: Wed, 9 Dec 2026 10:36:42 -0800
+X-Gm-Features: Aa3M54oEBluuhkVjrpsrJhzIvxjV2-6RoYyPXktXvNVLAGE2owtwT9jJgG8XcMk
+Message-ID: <CAEf4BzYqC6rbvtqn5HDsHM5mk-GAB+y2E75BKU6rxDeJhPSCUg@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v2 1/2] libbpf: Fix integer matching in CO-RE relocations
+To: emerard <denghaowen59@gmail.com>
+Cc: bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, ast@kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, 
+	martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, 
+	jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, 
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	deso@posteo.net
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Document reactive BPF OOM policy attachment, execution semantics,
-kfuncs, and the built-in CONFIG_BPF_PRELOAD_OOMD policy in
-Documentation/bpf/bpf_oom.rst, link it into Documentation/bpf/index.rst,
-and add it to the BPF OOM entry in MAINTAINERS.
+On Sat, Dec 5, 2026 at 1:38=E2=80=AFAM emerard <denghaowen59@gmail.com> wro=
+te:
+>
+> On Fri, Dec 4, 2026, Andrii Nakryiko wrote:
+> > should we just special-case "char" or "* char" explicitly?
+>
+> I checked v2 with both BTF signedness values for plain char. It
+> matches signed char when plain char is encoded as signed, and
+> unsigned char when plain char is encoded as unsigned. So the match
+> can change with the compiler's plain-char setting.
+>
+> I'd move integer matching before the common name check. For the
+> exception, I'd special-case plain char only: if either BTF name is
+> "char", require both names to be "char" and the sizes to match,
+> regardless of signedness. Other integers would still match by size
+> and signedness. That keeps the bool/u8 and long/long long cases.
+>
 
-Signed-off-by: Ben Gardon <bgardon@google.com>
----
- Documentation/bpf/bpf_oom.rst | 117 ++++++++++++++++++++++++++++++++++
- Documentation/bpf/index.rst   |   1 +
- MAINTAINERS                   |   1 +
- 3 files changed, 119 insertions(+)
- create mode 100644 Documentation/bpf/bpf_oom.rst
+I think it makes sense
 
-diff --git a/Documentation/bpf/bpf_oom.rst b/Documentation/bpf/bpf_oom.rst
-new file mode 100644
-index 000000000000..a4a5ac0f05ef
---- /dev/null
-+++ b/Documentation/bpf/bpf_oom.rst
-@@ -0,0 +1,117 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+================
-+BPF OOM Handling
-+================
-+
-+Overview
-+========
-+
-+Linux supports customizing out-of-memory (OOM) handling with BPF via
-+``struct bpf_oom_ops`` (cgroup-attached ``struct_ops``) invoked by
-+``out_of_memory()`` before the kernel's OOM selector. Policies can choose
-+one or more tasks to terminate or back off while an existing OOM target
-+exits.
-+
-+BPF OOM handling requires ``CONFIG_CGROUP_BPF=y`` and ``CONFIG_MEMCG=y``.
-+
-+Attachment and Execution Order
-+==============================
-+
-+A reactive policy defines a ``struct bpf_oom_ops`` map with
-+``SEC(".struct_ops.link")`` and attaches it to a cgroup v2 directory via
-+``bpf_map__attach_cgroup_opts()``.
-+
-+- Attaching to the root cgroup covers system-wide OOMs as well as
-+  fallback from descendant memory cgroups.
-+- Effective handlers run from the OOMing memory cgroup upward toward the
-+  root by default, unless an ancestor attaches with ``BPF_F_PREORDER``.
-+- Multiple links on the same cgroup are allowed; relative ordering
-+  uses ``BPF_F_BEFORE`` / ``BPF_F_AFTER`` with ``BPF_F_LINK`` (and
-+  ``BPF_F_ID`` when specifying ``relative_id``). Do not pass
-+  ``BPF_F_ALLOW_MULTI`` (rejected with ``-EINVAL``).
-+- Handlers are invoked with ``oom_lock`` held and page faults disabled.
-+  Sleepable kfuncs (including dual-mode sleepable kfuncs) are restricted
-+  via ``is_kfunc_allowed`` to an explicit OOM-safe allowlist
-+  (``bpf_mem_cgroup_flush_stats()`` and ``bpf_oom_kill_process()``) to
-+  prevent deadlocks on ``mmap_lock`` or ``oom_lock``.
-+- Returning a positive value signals that the OOM event has been
-+  handled and stops traversal. Returning ``<= 0`` delegates to the
-+  next effective handler and ultimately to the in-kernel OOM handler.
-+- ``SysRq-f`` (``is_sysrq_oom(oc)``) always bypasses BPF handlers.
-+
-+Struct Ops Interface
-+====================
-+
-+``struct bpf_oom_ops`` (``include/linux/bpf_oom.h``):
-+
-+.. code-block:: c
-+
-+    struct bpf_oom_ops {
-+        int (*handle_out_of_memory)(struct oom_control *oc,
-+                                    struct cgroup *cgrp);
-+        char name[BPF_OOM_NAME_MAX_LEN];
-+    };
-+
-+- ``handle_out_of_memory(oc, cgrp)``: Sleepable callback
-+  (``SEC("struct_ops.s/handle_out_of_memory")``). ``oc`` is a read-only
-+  ``struct oom_control *`` whose ``oc->memcg`` field is verified as
-+  ``TRUSTED_OR_NULL`` (``NULL`` for global OOMs, trusted pointer for
-+  memcg OOMs). ``cgrp`` is the cgroup where this policy instance is
-+  attached. ``handle_out_of_memory`` is required and validated when the
-+  ``struct_ops`` map is updated/attached.
-+- ``name``: Policy name logged in OOM reports (validated via
-+  ``bpf_obj_name_cpy()``; defaults to ``"bpf_defined_policy"`` if empty).
-+
-+BPF Kfuncs
-+==========
-+
-+Kfuncs for ``struct bpf_oom_ops``
-+---------------------------------
-+
-+``int bpf_oom_kill_process(struct oom_control *oc, struct task_struct *task, const char *message__str)``
-+  Sleepable kfunc (restricted via default-deny filter to ``bpf_oom_ops``)
-+  that terminates ``task`` through ``oom_kill_process()``, preserving OOM
-+  logging, memcg ``memory.events`` accounting, asynchronous OOM memory
-+  reclamation, and ``memory.oom.group`` recursive behavior.
-+
-+  Kernel-enforced constraints:
-+
-+  - Returns ``-EPERM`` for tasks exempt via ``oom_unkillable_task()`` (such
-+    as ``init`` and kernel threads).
-+  - Returns ``-EINVAL`` if ``task->signal->oom_score_adj == OOM_SCORE_ADJ_MIN``
-+    (``-1000``), or if ``oc->memcg`` is non-NULL and ``task`` is outside
-+    ``oc->memcg``'s hierarchy.
-+  - Returns ``-ESRCH`` if ``task`` has no live ``mm`` or already has
-+    ``MMF_OOM_SKIP`` set.
-+  - Returns ``-EBUSY`` if ``task`` is in ``vfork()`` (``in_vfork()``).
-+
-+Memory Cgroup Kfuncs
-+--------------------
-+
-+Handlers commonly pair the above with the kfuncs in ``mm/bpf_memcontrol.c``:
-+``bpf_get_root_mem_cgroup()``, ``bpf_get_mem_cgroup()``,
-+``bpf_put_mem_cgroup()``, ``bpf_mem_cgroup_usage()``,
-+``bpf_mem_cgroup_page_state()``, ``bpf_mem_cgroup_vm_events()``,
-+``bpf_mem_cgroup_memory_events()``, and ``bpf_mem_cgroup_flush_stats()``.
-+
-+To check whether a task is already exiting due to OOM, read
-+``BPF_CORE_READ(task, signal, oom_mm) != NULL`` directly via CO-RE.
-+
-+Built-in Policy (``CONFIG_BPF_PRELOAD_OOMD``)
-+=============================================
-+
-+A precompiled (light skeleton) ``systemd-oomd``-style BPF OOM policy is
-+available under ``kernel/bpf/preload/oom/reactive-systemd-oomd/`` via
-+``CONFIG_BPF_PRELOAD_OOMD`` (``tristate`` under ``BPF_PRELOAD``):
-+
-+- Enable at boot with ``bpf_preload_oomd.enabled=1`` or at runtime via
-+  ``/sys/module/bpf_preload_oomd/parameters/enabled``.
-+- Pins ``oomd_policies`` (optional per-cgroup ``OMIT``/``AVOID``
-+  preferences) and ``oomd_decisions`` (last OOM decision) in ``bpffs``
-+  when mounted. With an empty ``oomd_policies`` map, it ranks leaf and
-+  ``memory.oom.group`` cgroups by ``pgscan`` delta with ``memory.current``
-+  as a tie-breaker.
-+- Any user-loaded ``bpf_oom_ops`` policy attached to a descendant cgroup
-+  or to the root cgroup with ``BPF_F_PREORDER`` runs ahead of the built-in
-+  policy.
-diff --git a/Documentation/bpf/index.rst b/Documentation/bpf/index.rst
-index 638a00d42bc2..f226cfc41dc7 100644
---- a/Documentation/bpf/index.rst
-+++ b/Documentation/bpf/index.rst
-@@ -22,6 +22,7 @@ that goes into great technical depth about the BPF Architecture.
-    kfuncs
-    cpumasks
-    fs_kfuncs
-+   bpf_oom
-    programs
-    maps
-    bpf_prog_run
-diff --git a/MAINTAINERS b/MAINTAINERS
-index d4ef52c5594b..d363c490604b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -5177,6 +5177,7 @@ M:	Shakeel Butt <shakeel.butt@linux.dev>
- L:	bpf@vger.kernel.org
- L:	linux-mm@kvack.org
- S:	Maintained
-+F:	Documentation/bpf/bpf_oom.rst
- F:	include/linux/bpf_oom.h
- F:	mm/bpf_memcontrol.c
- F:	mm/bpf_oom.c
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+> Does that match what you and Alexei had in mind? I can add tests
+> for the mixed char cases in v3.
+>
+> Thanks,
+> Haowen
