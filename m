@@ -1,106 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835216;
-	b=p7rtBIOvEG/MS1z1RPxuzxPzSfj9alZYbhw/Dvs5Tq04GSBu0K1KdszromT/WB5i5DtL
-	 33JymVLBc2J3FNPZDhBww4puamlQ6IQYdvg8ogvfhJqEWOgZB5RK1U9LnvtkvLBsU84EI
-	 qhArQE8QX0XOsmPdFdUp9sw9HL+s2sZYuGc1rzuKqIV655bA/4FEqk7ZnO3s2xrBVJ0fi
-	 DyRFoEtLtrCiR0m4l3aP0aR4uf+KvPz2n1fe6AVHc7xwNk1Yxi8nwm0TD0PCNkJUcdwv8
-	 pyC9MxfcL0F4GB7dpYamaFzlUr7Wra1GFAGfyJiG+sfhUlXXDxLvcdcnQS7wB3HDH7g==
+	t=1796835270;
+	b=DdNH4JmlXCRdggg30tRMUH8ZNr8YDWNLsyTTw0tenKtb1ZocBwHaEEjl9hhQ1Z+CXbKi
+	 xRaJFVytrnoD2WbShWekJXVbyjQRfKlY5ULTjk1DO4OezKD1JJch7ZpG6aX9AIzRwtsM6
+	 kpHDi4TSyexg+45pMn7+4ACQ8wjv0zkbYLHezWbszcjLiWIpC1lLcdH4hv0DExT+3d8q0
+	 tMsmkZ3g9a9MCRN5KNVaZpT5IWZUxGunoI9teKswKfjhE4/pNqdf2wPi8HpeYNS2Nrb2M
+	 /mfYjKEpTDWilQsKkO9DaAaKkLPh7zrHkBhqOCR2iHd1eam72jjCZFENiibR9f2QR2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835216;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=U962Cyt7jkC7JCdXCFCaMLmPTsuaJQXqVr68vm4aiMc=;
-	b=ETjgbovpuxAWP3vHY7ifOrQQRnUjsaxgQo+cS9berpg4kfdGX4/cmNR2CSUXG6GeWLjB
-	 tjSwYf4/wk93r0gPjmfr6qN+tPnsH2n5xE+8RVu86M28oDR+un1frUHShUzbTbRY2fP3S
-	 +pFHyHpJO58fww2Kvp13z9zP6lDSmWrByLrCmO/KDbO7pg4T/cYOf0iJpwEdCY0W4RPFb
-	 kPubRHgUACSy9bGsQQXCMVbJd828d5IzGyHeF6GPpoE8sPvyexCZp5nY8zq9px/iBKUpy
-	 ohbmlJhnzeJanP4w6PfTJuu3gsQl0q9a1lZAFhXrBkr9K5lw1ocibny/lXke5h8TcnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835270;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=d3LTvYt6vWtRRuGSA60XLQOj1VcDzAxGlSPdDA3hRdQ=;
+	b=Xaeih5jnBGujFvG/DIBF5bStj06ThGNFe9NggZslOISdYDK65hagB8eUMhwcBciMBuaB
+	 D7hsPWZ2Whv5+axkGOXcDix9FMxpeSeYK7odxdSLuZetZQFs53vA32r8K38sRW/UJ02RM
+	 cqRhHTkz6bwzC3JeXsZ7UW8huBpVniOUlNIq1+5TizVInxp7S6nU3/vr01j4KbaG+LY73
+	 eXeAqawKL1kVrHAmA3Cdczu9PQJhT++F5u5NtKfD6uvRAwM3dwo120vWQKgS99cOQduqZ
+	 VFG4ZLU6W7xa44J5tCIcJcNj0Mb3cJCPVeIPEyY550+MoWocxZa4uQKLvqCcDQYoJhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t6s7oQ2K;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gst66xnp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B3A606A688
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 16:53:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6B3A606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA0D606A31D;
+	Wed,  9 Dec 2026 16:54:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t6s7oQ2K
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1a3c08d6928so1613592c88.0
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 08:53:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796835215; x=1797440015; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=U962Cyt7jkC7JCdXCFCaMLmPTsuaJQXqVr68vm4aiMc=;
-        b=t6s7oQ2Ku0zk9JnVh3jSNFzEfM3sNtAz9W0Yeg2rf41bfopJfIk0s+o/fcfAl3zrlE
-         +vj9rGp1XWlxfJ9AH3JMc5MQHuei4rC3ibnSFxroq8zkW4bbRLQOUA1Em/jDYX45YRgq
-         rGUZ2I3wqTFHSrOA6ofmv0yo/dX2wAxBhphP7PnzuJ/DLvgBUWOfoTqb6L8zhs9MsraE
-         4gPsr6h/eB5wm+ggVANdV3Ml8V6daI1lG62PPYlcnesISHXCi6qkVkTap0+Jvidx4AN2
-         VggbWMLolxJ3D5vEzOgNMjA6wTi30K/AeGCZlJDIZPdNJiF3b5q4/Tq4z3a9l+Ka12/4
-         2SGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796835215; x=1797440015;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=U962Cyt7jkC7JCdXCFCaMLmPTsuaJQXqVr68vm4aiMc=;
-        b=TfKi0yu8n6s0sKVlwcXlrabR9NiZ47G23hy/FeimmlAGSVD1kaCZ6Ia0/YvtISewc/
-         kz88S0tG3wr8zPKsa6dFuIzThEdQp/coGsLjFsQ732UsITBIem/r+NruDD4TOOReVfoe
-         UZSktO7lez2smMR/kdlyrqxArGSQo5NgiQ8DoHdVooqUu9lCAQD3wcsgz71qSbr/INja
-         3UzdO41+lFkUvXwf1jk6DtBzbZL78rsH8++eYrS0eJmJvVZPIQ9GSQMj5YPOk+Vt1bxp
-         sYta4kbB7a+g2kqMxNuIOAomm0Ay/Q7Z9+/1Buxlt96P5P4KjjV4GMr4I8gAxXMCHUsI
-         CiqA==
-X-Forwarded-Encrypted: i=1; AL+hErH7+InAJvV14aT7O4RL7Bk6DET2IFy6pZC/1fzUx6uP988DeplZsW2WO/7SauHqFTVsq/Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lQbA2Z6C242lSWL1dEKnNt7TAlCPVps3wtZ3eAkW/5Y2zhuao
-	nEpWdOEBDtxIrDzbz+AVpaC9sXq+jyHElqU9DDagAEbDnE8GaA2QLkg+
-X-Gm-Gg: AZFdTZd2IRMY6Y3GYfDqtrdcEHUaV5jZsY/aHXoQHfdLcbb9nElXYjQ09RO/s2iBvu5
-	b7aIqQmAg+ti4mhTE5bk4UgNrQvf+A40G3OetuCrBO3TFjp6JbYapUxWGbDBxO2Ht9y3+upOvKU
-	rIpcgY4UWOJ3XNezCO9vhRallXPuBNdzB0LDrw3wAqhMhPPpQL1kSmhvQSAVSmtECaYpF0D72DT
-	vEJci4KLMmEdTkM4PHRMi4J25i851q/n6yg8fx0P2lxcz6Dm1bciU6I8BoNricb0RbVNGTIZx4s
-	pifKPZdaghQLGYFn2QmanLVWjFbkiGqu5Vn2YqUtE5Xe+p8gT1/1ab8VDX12gWmdRnlgdvNbD6w
-	RyUV9R0E3M8YfbXv+Q6lzB6BTPr687JQpUtk3eBXc4CtTtDuz0niP3o0kvvSu4BcKFLDljBAM2L
-	lDPBuh1pIgcxZlWYK4fX2KuOg/6ECy35l4ZTh8dddbtWzD20ezCd4kQYY4WLjqKi2f6/H4D90gN
-	sXyx1EhbaXi/Sv0mSRT2E5jF+dH9hColyNY9qxKPsrF4nq00m5ZJw1D4cN65sZ7A7bUPSjKx88w
-	04+6A89G4zk5C2v2D4M36kYyvKJsC9ckwZXh5Gd53DyZ7PMmjNE5de5stkG58drXaixdNcHLjgT
-	qWP8m2thcSWCseOL4Sqh6GCn3XGpz+7jt
-X-Received: by 2002:a05:701a:8148:20b0:151:2e62:fe6d with SMTP id a92af1059eb24-1b5fe844150mr2441659c88.22.1796835214729;
-        Wed, 09 Dec 2026 08:53:34 -0800 (PST)
-Received: from ?IPv6:2a03:83e0:115c:1:1711:43ff:7032:1957? ([2620:10d:c090:500::4:f067])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6581e9sm8871226c88.4.2026.12.09.08.53.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 08:53:34 -0800 (PST)
-Message-ID: <040361ba259c6910bcb6c5d598e88bfd7433d874.camel@gmail.com>
-Subject: Re: [PATCH bpf-next v3 3/6] libbpf: Resolve kfunc variants by
- prototype
-From: Eduard Zingerman <eddyz87@gmail.com>
-To: Ihor Solodrai <ihor.solodrai@linux.dev>, Alexei Starovoitov
- <ast@kernel.org>,  Andrii Nakryiko <andrii@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Kumar Kartikeya Dwivedi	 <memxor@gmail.com>
-Cc: Alan Maguire <alan.maguire@oracle.com>, Emil Tsalapatis	
- <emil@etsalapatis.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu
- <song@kernel.org>,  Tejun Heo <tj@kernel.org>, Yonghong Song
- <yonghong.song@linux.dev>, bpf@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev
-Date: Wed, 09 Dec 2026 09:53:32 -0700
-In-Reply-To: <fe08250b-fd33-4bca-91de-f5307da63e01@linux.dev>
-References: <20261124224811.16134-1-ihor.solodrai@linux.dev>
-	 <20261124224811.16134-4-ihor.solodrai@linux.dev>
-	 <a5ece3a1e01d2557b4b39fc89670df677e4f3b0f.camel@gmail.com>
-	 <fe08250b-fd33-4bca-91de-f5307da63e01@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gst66xnp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EE781F0092B;
+	Wed,  9 Dec 2026 16:54:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796835269;
+	bh=d3LTvYt6vWtRRuGSA60XLQOj1VcDzAxGlSPdDA3hRdQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gst66xnpICLpfvfLjurNXl7Pk5Wj29nQfXtEHkOd2/I/cNiw0skls0E0r1xW5R3HX
+	 8BDQBiObsy2dRmeJozBdcTXBeReIV7NNleJRjSFvT5YCmtNVv7iq1ebVz0UkwXjGuT
+	 g53WsLnMU2B8nbOy+0n0xwWpOIq4Lv2AQNtoYUPkR7bDXlV+5jHl1ktW9/nQgqu44Z
+	 uBLtwQFcXHhyU+uApacKWST1oHf/cAlYIhaPvJd9v3wYjq0qx8dv9dUE6SBeJgkpUp
+	 AsXofr0vpSjtO0ueKVja3WZiXBx8cA7yHhqSXqGMKRK3ITsUXw7WGWYO02lzqnUzuS
+	 5+zaWODCEalcA==
+Message-ID: <sashiko-outbox-259200@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 8/9] uaccess: Refuse and warn on more user accesses
+ without an mm
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Houghton" <jthoughton@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Arnd Bergmann" <arnd@arndb.de>
+Cc: "Sean Christopherson" <seanjc@google.com>, "Paolo Bonzini" <pbonzini@redhat.com>, "Jim
+ Mattson" <jmattson@google.com>, "Jens Axboe" <axboe@kernel.dk>,
+ =?utf-8?b?Q2hyaXN0b3BoZSBMZXJveSAoQ1MgR1JPVVAp?= <chleroy@kernel.org>, "David
+ Laight" <david.laight.linux@gmail.com>, "David Hildenbrand" <david@kernel.org>, "Chris
+ Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>, "Dinh
+ Nguyen" <dinguyen@kernel.org>, "Simon Schuster" <schuster.simon@siemens-energy.com>, "David
+ Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "KP
+ Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Steven
+ Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, dsterba@suse.cz
+In-Reply-To: <20261209163830.476066-9-jthoughton@google.com>
+References: <20261209163830.476066-1-jthoughton@google.com>
+ <20261209163830.476066-9-jthoughton@google.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -110,36 +74,85 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Wed, 09 Dec 2026 16:54:27 +0000
 
-On Thu, 2026-12-03 at 21:51 -0700, Ihor Solodrai wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] uaccess: missing uaccess_without_mm() in iov_iter csum user copy
+  helpers
+--
 
-...
+commit 8fcfcc51ba3a57d7c9ce7ad32ca5fdb886abcd66
+Author: James Houghton <jthoughton@google.com>
 
->                                           kfuncs  objects  kernels
->    kernel types before v6.11                  15       43  v6.1-v6.10
->      BPF selftests                            15       39
->      bpfjailer, libbpf-rs, bpf-tutorial        5        4
->    stacked ___v2___compat names                3       46  v7.2, bpf-next
->      tools/ and selftests/sched_ext            2       28
->      scx repo                                  3       18
->    bpf_cpumask_populate()                      1        3  v6.18, v7.2
->      BPF selftests                             1        3
+uaccess: Refuse and warn on more user accesses without an mm
 
-Selftests are irrelevant in this context, the question is about
-programs in a wild. With selftests filtered out:
+This commit adds uaccess_without_mm() checks to strnlen_user(),
+check_zeroed_user(), and four iov_iter user copy helpers in lib/iov_iter.c
+so they warn and fail when current->mm is NULL.
 
-                                           kfuncs  objects  kernels
-    kernel types before v6.11                   5        4  v6.1-v6.10
-      bpfjailer, libbpf-rs, bpf-tutorial        5        4
-    stacked ___v2___compat names                3       46  v7.2, bpf-next
-      tools/ and selftests/sched_ext            2       28
-      scx repo                                  3       18
+> diff --git a/lib/iov_iter.c b/lib/iov_iter.c
+> index 61055cce3f421..1738abf9a6131 100644
+> --- a/lib/iov_iter.c
+> +++ b/lib/iov_iter.c
+> @@ -204,6 +204,8 @@ static __always_inline
+>  size_t copy_to_user_iter_mc(void __user *iter_to, size_t progress,
+>  			    size_t len, void *from, void *priv2)
+>  {
+> +	if (uaccess_without_mm())
+> +		return len;
+>  	if (access_ok(iter_to, len)) {
+>  		from +=3D progress;
+>  		instrument_copy_to_user(iter_to, from, len);
+> @@ -277,6 +279,8 @@ static __always_inline
+>  size_t copy_from_user_iter_nocache(void __user *iter_from, size_t progre=
+ss,
+>  				   size_t len, void *to, void *priv2)
+>  {
+> +	if (uaccess_without_mm())
+> +		return len;
+>  	return copy_from_user_inatomic_nontemporal(to + progress, iter_from, le=
+n);
+>  }
+> =20
+> @@ -296,6 +300,8 @@ static __always_inline
+>  size_t copy_from_user_iter_flushcache(void __user *iter_from, size_t pro=
+gress,
+>  				      size_t len, void *to, void *priv2)
+>  {
+> +	if (uaccess_without_mm())
+> +		return len;
+>  	return copy_from_user_flushcache(to + progress, iter_from, len);
+>  }
+> =20
+> @@ -451,6 +457,8 @@ static __always_inline
+>  size_t zero_to_user_iter(void __user *iter_to, size_t progress,
+>  			 size_t len, void *priv, void *priv2)
+>  {
+> +	if (uaccess_without_mm())
+> +		return len;
+>  	return clear_user(iter_to, len);
+>  }
+> =20
 
-6.11 was released two years ago. We can follow-up with bpfjailer
-internally, I don't think there are many external users.
-The scx breakage was agreed upon with scx folks.
+[Severity: Low]
+Should copy_to_user_iter_csum() in net/core/datagram.c and
+copy_from_user_iter_csum() in net/core/skbuff.c also check
+uaccess_without_mm()?
 
-My preference would be to avoid accumulating name resolution rules if
-that can be avoided.
+Those two callbacks are the remaining iov_iter user step functions that call
+arch-specific helpers (csum_and_copy_{to,from}_user()).  On architectures
+such as x86, those helpers call user_access_begin() directly, bypassing
+copy_{to,from}_user() and uaccess_without_mm().
 
-Alexei, Andrii, what do you think about statistics above?
+As a result, passing a user-backed iov_iter to csum_and_copy_to_iter() or
+csum_and_copy_from_iter_full() with a NULL current->mm will neither warn nor
+refuse the access on those architectures, unlike architectures using the
+generic fallback in include/net/checksum.h.
+
+Adding an early if (uaccess_without_mm()) return len; to both helpers would
+make the coverage consistent across architectures.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209163830.4760=
+66-1-jthoughton@google.com?part=3D8
