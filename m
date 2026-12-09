@@ -1,45 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844412;
-	b=XOi2odmwzJnuopio+gLKVMZeGqVQXIQdOamkbkvCdPeykBZ5bh/1P8AXPpBS9cvE06VB
-	 0un+JJjKrFTZF8x37LaGfrjmTeZF45cf6VukMasdX1CoVTXlZZw1Ruh6IlxSIliyXVaVy
-	 CzCAkJkUQZ02w6pLTEzWRxeVNaedIjouEfNiWwK5DRXcDUU1As+HIoGqXlmUIhNGpRbbA
-	 6yvWOMHV5teclQ44lJ8L4meCLioMAdvzYkx3W1iinTfMdS5UDdtYyJYHdDYcPEwJFPA/c
-	 gIPJnA3+kdS8zHas7UsmdFRhkCMH4gLRVJ0PC3pSVIFZrA1jqloevHdbqJO7FXPZkUA==
+	t=1796844535;
+	b=tzKaTh91LGyAP+MPF4C0SHM31czKCvs7oBEO0mViDYcMZGM9qAxsW5cy2uHQfjeydl2L
+	 W7k/SuTyK4HAQjzRCbtZCk6Iu0nhK5sLM+xkvDwj8Eb25AVIovaBLb1hw3cjCfpte2QBj
+	 0dHTLVJNIdKDVqRmArgYGCYmxE4RUpW1dcjy29djkTK5h8GlmLLagKFBjVi4tiAr2juRr
+	 g+Eyoz8W4+lyTI1vgJCSuyfdQyZdyNCyAqoQW9LCC1wwQvaXscog5ujMbL7s6u8xgaJKM
+	 erYIBVRtoz4mWyKor4H3mJFjBz+e0unwqLfkMVQ97tSn+LWVuC10rxk2hOV2x5YaSPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844412;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=tjWCkaDGE43ug9V+BD5nB3ppkWaL2A0wyHglZ2TCpOE=;
-	b=Iq/Jxs2v1TBgp8Yt0hmL0E4TOsp1iYxM71DDin6qhZ/vBsjvMACsWKEJ5qKgL+8p6gE+
-	 69QNxTc43JYpziNg9mhfUv84ACggPSaZAOCJmW8n+xYgVmPbQbmb/besa47GBpYoRQ3Bj
-	 /K6gcYnomndb0p8O9vlVG2QEJXs/N/cxWsJIk2AmOd18X56l2EPEG4aODuhiGVZO2JEl6
-	 g87doESYwIMQRtqVehaHxT+ZD/xwEwwz+SnM1lGOu0syRuJJ5u/6DNuhPSrsXyKkzdYMF
-	 B3DChYGu2JzoHMrCfiVr2ZTT9/4BsLQYuyHBK04gqcshLBc2ClNx+NDNwE/S5VRuX7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844535;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=MoCXg+VCRmERQxaVbpfG+W4fZzing3AlEORtbGG/Vno=;
+	b=435rr8VmpCAsXacgnKvc0GUkjsgsbOyN0VDgK8Qp8N4cpE47kIEfEwZ2cqQds9T/0Ngc
+	 QQ4eIuZd5ZVLVeOnh6yKr593Tp6wpa9cdCYmz9Hs6IEs61nvLH3VWbR0Q62SVy6gWUUQy
+	 6mBJDpyWzg2qX8aRM2RxWJkX3RgSx3pJh/UoTU68txH6rLNoyr6J+ivOvq2Z506V/go7f
+	 dWguw/jewv0D/TRoj5qlmecaUk4nn8Wiy+ri/jGB2tr4zyniMhLFwP0V0zftdmmEmgvRO
+	 XkAS4usKxa+W+mLQfh6enKTkssz4p7JY8Ex/Rc4H+9KflHHnYCZz0+bghB1aZlW/EwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cv8czTqG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WaJLr7WW;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C3EF606A31A;
-	Wed,  9 Dec 2026 19:26:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81967606A325;
+	Wed,  9 Dec 2026 19:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81967606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cv8czTqG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DB291F00A11;
-	Wed,  9 Dec 2026 19:26:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844412;
-	bh=tjWCkaDGE43ug9V+BD5nB3ppkWaL2A0wyHglZ2TCpOE=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=cv8czTqGB1ne5dGwDSy3fAPQig/WqCrAtMPehQ5xpk1tic7BNy16lU1jJvvoTJMt1
-	 uF2q76+gwusthFUQBa7rhnaEpCABBcikk0kmRdS71IsU4vqvMnhoBRgl2/kNXQ7TrO
-	 L1XNNWjJTQ8ouvhYNlNaFQX9d6GQ/jKVuR46M/XoLMg0VKJE3077M+SnkcvE+loVvH
-	 K4ngiVph8Hcz5EXmZiux8YwuHgvD9dgJxLlplV9x7MWUiMBTvCy2fwzMEpcdNDD8ne
-	 IqJJUZSTG1SGtR/TjgCN7HzAoeHXsyo/17UzxguPWAnrvyRXnoHZWKYdzyKv2hjfwp
-	 HUlkON8JeXs5g==
-Content-Type: multipart/mixed; boundary="===============8999326515677373374=="
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WaJLr7WW
+Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9J1OAn1664261;
+	Wed, 9 Dec 2026 11:27:15 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=MoCXg+VCRmE
+	RQxaVbpfG+W4fZzing3AlEORtbGG/Vno=; b=WaJLr7WWuMAk5yndRLdc9wzacMH
+	b02aam7A5oNFOud3L372UDA4hVdtLhUgnCAWq1kLtrApSYS7mVzHLbTZ1xRSA225
+	Ne4JzHa/phSOL3ZvavkXw2GyuR5dKbDz1ZTBID4KUA2horX7GG11jnB4G/Brjdpg
+	S1vtgHqoSFHk6E73ZcaJDYMVQGZAwNN9mqEnSuMzcUHKM8OWZbqoWp7BGBP6B2X3
+	RDQsKn1wHu2gyls3IzKrKUcIgPKICpsmKFYSfFKRFfO2Me6tszwPhfj66PoAgtnn
+	/SiVYOpGtlcnhWYmDqsItXjsLPeUEy1ouoO5IZxj1Iy/oKVAg/sBXnPULUA==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jent1237f-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Wed, 09 Dec 2026 11:27:15 -0800 (PST)
+Received: from localhost (2620:10d:c085:208::f) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Wed, 9 Dec
+ 2026 19:27:14 +0000
+Date: Wed, 9 Dec 2026 11:27:13 -0800
+From: Todd Freed <toddfreed@meta.com>
+To: Willem de Bruijn <willemb@google.com>
+CC: <netdev@vger.kernel.org>, "David S. Miller" <davem@davemloft.net>,
+        Andrew
+ Lunn <andrew+netdev@lunn.ch>,
+        =?utf-8?B?QmrDtnJuIFTDtnBlbA==?=
+	<bjorn@kernel.org>,
+        Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu
+	<cratiu@nvidia.com>,
+        Daniel Zahka <daniel.zahka@gmail.com>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Dragos Tatulea <dtatulea@nvidia.com>,
+        Eric Dumazet
+	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Jamal Hadi Salim
+	<jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+        Leon Romanovsky
+	<leon@kernel.org>, <linux-doc@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <linux-rdma@vger.kernel.org>, Mark Bloch <mbloch@nvidia.com>,
+        Paolo Abeni
+	<pabeni@redhat.com>,
+        Pedro Tammela <pctammela@mojatatu.com>,
+        Saeed Mahameed
+	<saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
+        Tariq Toukan
+	<tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
+        Willem de Bruijn
+	<willemdebruijn.kernel@gmail.com>,
+        Kuniyuki Iwashima <kuniyu@google.com>, <bpf@vger.kernel.org>,
+        =?utf-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?=
+	<ast@fiberby.net>,
+        Qingfang Deng <qingfang.deng@linux.dev>,
+        Toke
+ =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+        Shuah Khan
+	<skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Matthieu
+ Baerts <matttbe@kernel.org>,
+        David Ahern <dsahern@kernel.org>,
+        Jonas
+ =?utf-8?B?S8O2cHBlbGVy?= <j.koeppeler@tu-berlin.de>,
+        Hangbin Liu
+	<hangbin.liu@linux.dev>,
+        Alexei Starovoitov <ast@kernel.org>,
+        Daniel Borkmann
+	<daniel@iogearbox.net>,
+        Andrii Nakryiko <andrii@kernel.org>,
+        Eduard Zingerman
+	<eddyz87@gmail.com>,
+        Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+        Martin KaFai
+ Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+        Yonghong Song
+	<yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+        Emil Tsalapatis
+	<emil@etsalapatis.com>,
+        Ihor Solodrai <ihor.solodrai@linux.dev>,
+        John
+ Fastabend <john.fastabend@gmail.com>,
+        Stanislav Fomichev <sdf@fomichev.me>,
+        Alexandre Cassen <acassen@corp.free.fr>
+Subject: Re: [PATCH net-next v4 00/13] psp: introduce socket-less associations
+Message-ID: <axmrkbkP/RFd83Xq@devvm71050.cco0.facebook.com>
+References: <20261207224731.1740952-1-toddfreed@meta.com>
+ <willemb.1e312eb5c5e68@google.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,89 +136,86 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <1e37a01a7f824cf130efb3520ac018c56929f5fd6c9c54c96ec52970b812d30d@mail.kernel.org>
-In-Reply-To: <20261209184915.3323180-3-vineet.gupta@linux.dev>
-References: <20261209184915.3323180-3-vineet.gupta@linux.dev>
-Subject: Re: [PATCH bpf-next 2/3] sched_ext: Use GCC's __arena keyword for the BPF arena
-From: bot+bpf-ci@kernel.org
-To: vineet.gupta@linux.dev,bpf@vger.kernel.org
-Cc: vineet.gupta@linux.dev,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,martin.lau@linux.dev,eddyz87@gmail.com,memxor@gmail.com,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,qmo@kernel.org,tj@kernel.org,void@manifault.com,arighi@nvidia.com,changwoo@igalia.com,sched-ext@lists.linux.dev,jose.marchesi@oracle.com,david.faust@oracle.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed,  9 Dec 2026 19:26:51 +0000 (UTC)
-
---===============8999326515677373374==
 Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+In-Reply-To: <willemb.1e312eb5c5e68@google.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX+o6h8Z7BWX8T
+ zjOKSeDBpJYmtu8fD/yLX45Tb3XySt+uycgJrvGKxZQikkd98QpxSyjyg2ytjpLAXQyyaEUWr4m
+ DlyXLz748SmFtZmS6qkrlN+7ZEgIfm+2bRxPkd2y0ADr/Kf4H7xLxFyXHpyMZAM5xAFHzXmS6p7
+ KuCvv7wF8xcovjPc7/GN80y66O3ZU0wImO0Ihv+hinQoST8XCJgJSlhB3QfqLNynBcbGN+g4lxW
+ pmsYeQj4U2geNQ/T9tExJWa3DYYxNreW3rA5Mh9XWL2W/suZPwCqSeGPYCnQkFHBZO/9oRxbeG1
+ SAlL0BQ23PNDpVtOU7dITHPo2Q4GvvXzMOj9UFj4v+Hb0e0HKnWd2CnHxfNxKfRwUXfR4JXK8uT
+ YcbMBTfB7GIjwrw0JGbvzSspSaRsw7cT0iU9vFgNFWmpEAP/y33WYWfyfbEx35MwQmAe3UsXpGs
+ ziMDHDTQdMgpTbTg8VA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX1wk/PaXIuHoD
+ AyaXbikhNZ9K9jE3ahf/0m+0hhTiXdu5yuycNVwo9IaFxK7t0NrD4vXejePshwJjxcNHRi+Nec3
+ 0FRPXee166oshy4I7FFfwRbJWyxZsHA=
+X-Proofpoint-ORIG-GUID: SFKLEkQEFyHN9vkcTbLTrwRP51qVfe97
+X-Proofpoint-GUID: SFKLEkQEFyHN9vkcTbLTrwRP51qVfe97
+X-Authority-Analysis: v=2.4 cv=Eb9d0/mC c=1 sm=1 tr=0 ts=6b19ab93 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22 a=VPQWRKBjVaYbyqFC_ngA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-> sched_ext: Use GCC's __arena keyword for the BPF arena
+On Tue, Dec 08, 2026 at 19:50, Willem de Bruijn wrote:
+> In general, tc offload mirrors a software path so software and hardware
+> behave the same way (e.g., for exception packets and netdevsim testing).
+> This series adds a fair bit of core stack support to handle egress
+> transport mode in software, yet the planned switchdev modes (ingress
+> encap and tunnel mode) would be offload-only. Is the sw path here
+> expected to be actually exercised, or just for testing / tc rules.
 
-TL;DR:
-- New GCC branch lacks the !__STRICT_ANSI__ check, so with -std=c11 it may
-  leave __arena as a non-keyword and break arena users
-- Comment about skipping #ifndef __arena fallbacks looks inaccurate;
-  __arena_global defined as __arena may end up empty
+The deployment I am building for is with switchdev mode, and tunnel mode
+rules in hardware, with skip_sw encap rules on the representors. The
+follow-up adds offload support only for that setup. So, the sw egress
+path here would be for testing only.
 
-> diff --git a/tools/sched_ext/include/scx/bpf_arena_common.bpf.h b/tools/sched_ext/include/scx/bpf_arena_common.bpf.h
-> index 2043d66940ea..51f16ff02958 100644
-> --- a/tools/sched_ext/include/scx/bpf_arena_common.bpf.h
-> +++ b/tools/sched_ext/include/scx/bpf_arena_common.bpf.h
-> @@ -21,6 +21,18 @@
->  #define __arena_global __attribute__((address_space(1)))
->  #define cast_kern(ptr) /* nop for bpf prog. emitted by LLVM */
->  #define cast_user(ptr) /* nop for bpf prog. emitted by LLVM */
-> +#elif defined(__BPF_FEATURE_ARENA) && !defined(BPF_ARENA_FORCE_ASM)
+> On ingress encap specifically: in switchdev, a VM's transmit arrives on
+> its representor's ingress, so the tx rule is encap on ingress followed
+> by mirred egress redirect to the uplink. Patch 6 notes that software
+> drops encap on ingress because IP routing would overwrite the dst
+> carrying the PSP association, but mirred redirect bypasses IP routing
+> (similar to act_tunnel_key set + mirred redirect). Could software allow
+> ingress encap for that redirected path, and only drop if a packet
+> continues past tc ingress into the local stack, rather than making
+> ingress encap offload-only? (which also breaks the sw/hw parity which
+> questions the reason for implementing sw egress support).
 
-The bpftool change in this series tests !defined(__STRICT_ANSI__) before
-emitting the keyword form, because GCC defines __BPF_FEATURE_ARENA but
-disables the __arena keyword in strict ISO C modes such as -std=c11.
+Yes. I had blocked encap on ingress in sw to avoid packets marked
+skb->decrypted reaching the local stack. With the tunnel device that
+will be substantially easier, since skb->decrypted is not set until the
+tunnel device transmits to the psp device.
 
-This branch has no such check.  With GCC -std=c11, would it be taken, with
-"#define __arena __arena" then leaving an identifier that is not a
-keyword?  That would break every "void __arena *" use in this header and
-the __arena_global users such as scx_qmap.bpf.c.
+> On tunnel mode: skipping a virtual netdev makes sense for transport mode
+> only. Once tunnel mode is added, though, there may be outer headers,
+> routing and neighbor lookups, fragmentation, and MTU to handle (unless
+> always fully end-to-end). Other protocols (like vxlan or geneve) pair a
+> tunnel netdev with tc for this rather than doing tunnel encap in an
+> offload-only tc action. How do you see tunnel mode fitting into this tc
+> action, and would it make sense to work that out before settling on the
+> uAPI?
 
-Should this be:
+I had tunnel mode as offload only, with the routing and neighbor work done in
+the driver when the rule was installed. I agree that the tunnel netdev
+simplifies these areas.
 
-#elif defined(__BPF_FEATURE_ARENA) && !defined(__STRICT_ANSI__) && !defined(BPF_ARENA_FORCE_ASM)
+Ok, given the above, I am thinking about restructuring as follows,
 
-to match bpftool?
+ * Drop act_psp transport mode. There will only be tunnel mode.
+ * Add a PSP tunnel netdev (ip link add DEV type psp), collect_md like vxlan or
+   geneve in external mode. It builds the outer header, and routes the
+   packet. Decap rules go on its ingress.
+ * The psp encap action becomes like tunnel_key set. It attaches the
+   association and outer addresses, and packets are then redirected to
+   the tunnel device.
+ * This gives tunnel mode a software path, which the offload mirrors
 
-> +/*
-> + * GCC spells the arena address space as the keyword __arena, and places
-> + * arena globals in .addr_space.1 itself. Defining __arena to itself keeps
-> + * the keyword, and makes the #ifndef __arena fallbacks elsewhere skip.
-> + */
-> +#ifndef __arena
-> +#define __arena __arena
-> +#endif
-> +#define __arena_global __arena
+This series would add socket-less associations, the tc psp action, and
+the software path (including encap on ingress). The following series
+would add mlx5 offload, as before.
 
-Is the claim that this "makes the #ifndef __arena fallbacks elsewhere skip"
-accurate?  The only "#ifndef __arena" in sched_ext is the clang branch of
-this same file, which is mutually exclusive with this one.
-
-bpf_testmod.h has another fallback, but it is not co-included with the scx
-headers.  If it were, skipping it would drop the btf_type_tag("arena") that
-header adds.  libarena/include/bpf_arena_common.h defines __arena
-unconditionally, so including it after this header would be a macro
-redefinition rather than a skip.
-
-Also, since __arena_global is defined as __arena, would an earlier empty or
-different definition of __arena (honoured by the #ifndef) silently make
-__arena_global empty, so that arena globals are no longer placed in
-.addr_space.1?  The clang branch keeps __arena_global independent of
-__arena.  Could __arena_global be defined as the bare keyword instead?
-
-> +#define cast_kern(ptr) /* nop for bpf prog. emitted by GCC */
-> +#define cast_user(ptr) /* nop for bpf prog. emitted by GCC */
->  #else
->  
->  /* emit instruction: 
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48381327569
---===============8999326515677373374==--
+-Todd
