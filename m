@@ -1,52 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817916;
-	b=19SRfqTwn54ox59aPitvT5wZ3KZuZFfaE5tVZ6lJMH275b+J8hkLBombUj607aAWXWSa
-	 VXvHmtq37GCkhz5WzgbyMJvS43X3BQkw6xs0v+F+TynOynsC4uAM4ZFOX5+bqFINaD5q7
-	 tnVYcSg1er+k/eTL5ugKzPlz9F19bzEltjq1YiSzFMG9qq9jbOkyw6UCqlKDjmp8DsyYj
-	 Bt0jxphaL5H222eoVIwK3Bm9JWcWHWopMRQinmud1GaIQmaCDtkfVmiqH9DSungQY1G8b
-	 KK+o6vpXIrKqpr7hLsxvQV8EDZAdKt8epPfNFpbHGzlQH6dRsWmKITMEF9Um0WRj2UQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817916;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=dP45J8HqN5YK9j4cmCpXKH9cpeTbjqvr67TOhsvDDcc=;
-	b=t5Zy001SmC+SujEbFZgcam/A0DBCAGmwl+x/ZA5cWlqWZNFBAUxMa7Hy7YUeQ3BTnuXq
-	 vBl6mkpCw/kDh+kz7o90cWA3xJtJxLN+37PHOgXHTkwTZ+H7uN6AE2FdLXG9Glv441iS7
-	 xftAcNWs8ogUhuowoZ21D+en3ydzxgMhgXHHXuxCodZmmwz/+23Js1cMRFD9F+aPic1V/
-	 TqjUKMVkl1yCUm5FcQG7NTGHwWGgHHhUDc7v8i/tfgIcbUSEwvmuL4CCz9G4BluVx2sEy
-	 NmPWB74tGfXbPb84k2qUpPN5/ok1Fn2LFew/IaRSxSoLlgfFgbWMIbxwwSi6QK89cZw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tu-dortmund.de;
-	spf=pass smtp.mailfrom=tu-dortmund.de;
-	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=VxWHOtuD;
-	arc=none smtp.remote-ip=129.217.128.51
-Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796819044;
+	b=P6pyM8Hey6E9V+OcKRvj2WKNbAyYMrvMc3AxnAyLtFqAbmYJ//G0ep8WGJzqYpkkwTs1
+	 feORxQHbphHGq5zMlFzTnGa1qddrWKkDFVG4PKBvkNjdfJnD4srG+EyoKiSw3pIndk1h2
+	 5GKe7QNUf7KiIhp4XIRzvd+z77aO83jRtpAUrUpH8n0eD0OCJ66nk/P4B4Sy1zW1PmgnN
+	 dkkQ1OvzBbQ/ZA6/ndJlCQ+3QqDc8+qU1XPQoke92+CQCIsBqmsWypLV64wc/AD+gk8dh
+	 v9zhXniRqP6E7+baCkYtIGl0VmWGpFwslgFOTPq+ZPnhnXblWTZVdF1kmPatPudrXOA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819044;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=KWCnAeDcL23iXNOFJ/OmETF6Mk4VVEEfLL5KuF9IZYk=;
+	b=ifI/0xfsnMWH2rYOeftr4zcjigrgx3yRv8naZRWxYNyssnbwBhRZWMJe8PKC9i8Y5YM7
+	 b1gnoCFQMvkKai2qCiAPbeBGDmSL9Yg4/AI5cZurgnj59B7btx03HDCzFkpI+Wc1zqaNA
+	 +WT5PVVOstzRBsQh9NWmraHf1ui8K1/ZiWX5UfVi7QD8kZ6uw0ca3pIsvrBk/oT9xULxi
+	 FSvlfmHRPDQYNCRuIGJT+JWiez/palNUXmKiWT8Zpj9o9QNWEUKzIkMdUWskyce0tWQ7L
+	 x9vsDpge/ZYBuQ+kTY4MsRC82D+Xu63kpdM+vKcFsgqrP17sf6Gl8NCClSFcV5Cijug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5Dy3hcL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8A18606A335;
+	Wed,  9 Dec 2026 12:24:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5Dy3hcL
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796819044;
+	b=y+GQEoyIueTZ+4ljMPuaszzfoqyuJzrDlPz9S4mN3GuVpZLNmvoXPBmyoVMgcuJkVYDS
+	 DhSTZmSFj0zX41s75osi3NEE+eeo8ivSzlZQhN732UpHb4KZkrn0tk/ucBdU+iBRuleJf
+	 t6xDEGsRodOwoC47w+3DTbcMRgRxofmiNYKB6sxI7+ii06VjsOXB2l0a3NOK/9XpZh9Ax
+	 NXNeJuC/a3vPHW9fOYoxYw4NdU7/Xv+o19VlmO79XEWaiiFXNwqtwjLXh+Jv6KLOF+Dck
+	 h6n8nYMtSrhoGfUc5lUQ/y1Rfv8y5MebyCD9VHgnOhKsREfCCiSFhWqQNuu6kY7a2Jw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796819044;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=KWCnAeDcL23iXNOFJ/OmETF6Mk4VVEEfLL5KuF9IZYk=;
+	b=HpVd1djVN4/DG/82UjOaZ8e1IiT31MqJ4Jksbpk3PqFzTi45DNj3jSgduZtZiwrgYU1T
+	 dzK2rdrYcb7/78it2y+r9Vrq881OwwO0fKbUygSgekrpvBqnlGbM32DIjWt+ThzvxnVyS
+	 LR6smPmPY7v5JgYymStRHThgFf+Fl8ZyfMDPJuKUh7wVp6Llt7yAGTL43ky5DAbvpmPH2
+	 w+mORB+jw+49CDZ6nReEOY7AytHyPMx1ISCIVUfQ/PrUOmWmQo5k2EfAQ3YaSNncYbOtc
+	 bxNZYcyuZEHVjtUMlVd9WcokBgoOrhp6jZ84QVwzwUQWxP8ECnHAcQuMpQHH9QO7FVA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 783E8606A32F;
-	Wed,  9 Dec 2026 12:05:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 783E8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=VxWHOtuD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
-	s=unimail; t=1796817882;
-	bh=dP45J8HqN5YK9j4cmCpXKH9cpeTbjqvr67TOhsvDDcc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VxWHOtuD5ZVOsF3ceEgiX1DmJPr/4MprIlqoFW0NNqt/CbRwZ5o9Lpw9EAWkzoitU
-	 vb9+tZ5TIsxTiqR/GF4O4GPzBKvqnsmgKtxNUG4E92bIIDpNLQsUCnHd2v09iKfuvy
-	 towV+JN4vUVVRpnrAyZBmigzK73A0d2s2UDy41Z0=
-Received: from [129.217.186.116] ([129.217.186.116])
-	(authenticated bits=0)
-	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6B9C4duM019950
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 9 Dec 2026 13:04:39 +0100 (CET)
-Message-ID: <c9b2b22c-3f2e-4b27-a9e7-cd179e335c6a@tu-dortmund.de>
-Date: Wed, 9 Dec 2026 13:04:39 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 7F3771F0092B;
+	Wed,  9 Dec 2026 12:24:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796819044;
+	bh=KWCnAeDcL23iXNOFJ/OmETF6Mk4VVEEfLL5KuF9IZYk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=f5Dy3hcLPx9kIqEt/2WQTFfi+Fe9ekNn1tkNOd8MfWREUylVgiYFTL22myTfZIQrd
+	 kp119r1vgVOSQAj11obf+aISH0j4pkYt+MnC5JwpaxKgFJjxZAlTfgJWkmd2sGAw6C
+	 71+nijjEcaKaeAIWVD0ZxspXWG1hdr1klKZ382ktfcrrgTiCNH5BrM+4kA6QU0EqkY
+	 Ani08LMh71q4opP+UP2/Wcb9dUlW0cerFUhQrqeDIK+m1aLVY2Fc00iCOND9j3RB5b
+	 mIM5KiknS/oK0QLr2ALqlE9Lo/JnUAN9NaplkBt+8Ld6nRFRpINwoE8qt78UwEo8GL
+	 eR6cHs5jF0yCQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C48A8518F0;
+	Wed,  9 Dec 2026 12:24:02 +0000 (UTC)
+From: =?utf-8?q?Geyslan_Greg=C3=B3rio_via_B4_Relay?= <devnull+gg.condado.dev@kernel.org>
+Subject: [PATCH bpf-next v3 0/3] libbpf: Load objects with weak typed ksyms
+ on kernels without BTF
+Date: Wed, 09 Dec 2026 09:24:00 -0300
+Message-Id: <20261209-libbpf-weak-typed-ksyms-no-vmlinux-btf-v3-0-a2edc9dd0560@condado.dev>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -56,87 +84,139 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v8 4/4] veth: implement Byte Queue Limits (BQL)
- for latency reduction
-To: =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
-        David Laight <david.laight.linux@gmail.com>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
-        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-        willemb@google.com, horms@kernel.org, corbet@lwn.net,
-        skhan@linuxfoundation.org, rdunlap@infradead.org,
-        akpm@linux-foundation.org, ast@kernel.org, daniel@iogearbox.net,
-        hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
-        linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-        bpf@vger.kernel.org
-References: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
- <20261208190531.72492-5-simon.schippers@tu-dortmund.de>
- <20261209110320.09c32dce@pumpkin>
- <f4abec4b-e30d-4316-9bb5-77b3d3ae15d2@tu-berlin.de>
-Content-Language: en-US
-From: Simon Schippers <simon.schippers@tu-dortmund.de>
-In-Reply-To: <f4abec4b-e30d-4316-9bb5-77b3d3ae15d2@tu-berlin.de>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/5XOzU7FIBCG4Vshs+5o4fzQduV9GBf8DJacU2gAs
+ c1J7920iYnudD2Z53sfkCl5yjCwBySqPvsYYGCnhoEZVXgn9BYGBqIVVy7aC9691rPDT1I3LOt
+ MFm95nTKGiHW6+/CxoC4ONe9dZy6q60UHDYM5kfPLMfQKOxBoKfDWMNAqE+qkghn3oe/b86Ryo
+ bT/jj6XmNajsfJD+G9O5diilMZcz8JJe9YvJgarbHyyVI+MKn7C8s+wwBZ7oUiSOpHl6je8bds
+ XGiyDUWMBAAA=
+X-Change-ID: 20261205-libbpf-weak-typed-ksyms-no-vmlinux-btf-b19f8c5a8928
+To: bpf@vger.kernel.org
+Cc: Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, Samuel Wu <wusamuel@google.com>, 
+ Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, tweek@google.com, 
+ =?utf-8?q?Geyslan_Greg=C3=B3rio?= <gg@condado.dev>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796819042; l=5007;
+ i=gg@condado.dev; s=20261205; h=from:subject:message-id;
+ bh=dM2zS0zgoVT5mpTY6HiY+8uQRsm5uC3Sx+VSCwkH5uY=;
+ b=XGHIXuWuWpkZu75dmJt5wkhc3UTWdVtJKPGGrw7qOgW2JZh9UYT/aDdKmlHEzSLIZrvkGngn8
+ Zgl0wTQoUu4AVkJmehK2wz0H7GGlOuQrYAK/82HGNvr5bo8aPsP+u2c
+X-Developer-Key: i=gg@condado.dev; a=ed25519;
+ pk=iqdtnNU73f31AFToNb/1HhaWgNZlFWKaIzcm7iTVwI4=
+X-Endpoint-Received: by B4 Relay for gg@condado.dev/20261205 with
+ auth_id=1757
+X-Original-From: =?utf-8?q?Geyslan_Greg=C3=B3rio?= <gg@condado.dev>
+Reply-To: gg@condado.dev
 
-On 12/9/26 12:59, Jonas Köppeler wrote:
-> On 12/9/26 12:03 PM, David Laight wrote:
->> On Tue,  8 Dec 2026 20:05:31 +0100
->> Simon Schippers <simon.schippers@tu-dortmund.de> wrote:
->>
->>> Since commit dc82a33297fc ("veth: apply qdisc backpressure on full
->>> ptr_ring to reduce TX drops") a qdisc on veth gets backpressure, but only
->>> once the 256-entry ptr_ring is full. Until then the ring is a dark buffer
->>> in front of the qdisc. Add BQL so the qdisc gets feedback much earlier.
->>>
->>> BQL charges one unit per packet instead of skb->len, as veth takes about
->>> the same time per packet regardless of its size. On veth, the limit,
->>> limit_min, limit_max and inflight files in byte_queue_limits therefore
->>> count packets.
->>
->> Why is that any different from making the 256 entry ring smaller?
-> Hi David,
-> No single ring size fits all cases. If the receiving NAPI poll is fast
-> relative to the sender, a small ring fills up before the next poll
-> drains it, the qdisc gets stopped, which costs throughput. If the
-> receiver is slower, a large ring (256 entries) only adds latency. BQL
-> adapts the limit to the drain rate it actually observes, so it covers
-> both cases. I can follow up with measurements.
+A program can declare a kfunc __weak, test it with bpf_ksym_exists() and
+call it only where it exists. On a kernel built without
+CONFIG_DEBUG_INFO_BTF this fails: any typed ksym makes libbpf load
+vmlinux BTF, and the object load fails with -ESRCH even when every
+typed ksym is weak. We hit this with bpf_preempt_disable() and
+bpf_preempt_enable(), declared weak in a tracing program that also runs
+on Ubuntu 20.04 kernels older than 5.4.0-92, which have no BTF.
 
-In addition to Jonas answer: you cannot really predict the required
-queue size beforehand. It depends on the CPU load, the CPU scheduler,
-the traffic, the number of iptables rules... So queues are typically
-sized large for maximum throughput, which results in bufferbloat.
+Patch 1 stops kallsyms_cb() from resolving typed ksyms. Without it, a
+weak typed variable that kernel BTF lacks is relocated with BTF id 0
+when the object also has a typeless ksym, and the verifier rejects the
+program. Patch 2 would run into that on every kernel without BTF.
 
->>
->> Isn't it also likely that the packets will end up on a physical network?
->> In which case it probably makes sense to count the bytes.
-> The consumer of the ring is the peer's receive path, which runs the
-> network stack, and its cost is mostly per packet, not per byte. If the
+Patch 2 has bpf_object__resolve_externs() load vmlinux BTF before it
+resolves the typed ksyms, and leave them unresolved when there is none.
+It still rejects an unresolved strong one.
 
-I agree with Jonas. In our case, the main bottleneck of the consumer is
-the iptables rules it runs per packet.
+Patch 3 adds a ksyms_btf subtest. The test kernel has BTF, so a child
+hides /sys/kernel/btf in its own mount namespace.
 
-Thanks!
+How this series was made: I wrote it with Claude Code, an LLM coding
+agent. From my instructions it traced the failure, wrote the patches
+and this letter, searched the bpf archive for earlier discussion, and
+built and ran the tests below. I reviewed the code, the tests and the
+results, and I answer for all of it.
 
-> packets eventually hit a physical NIC, that NIC has its own ring with
-> byte-based BQL in place (hopefully :) ). I think the case you are
-> hinting at is an XDP program on the peer redirecting to a physical NIC. But this is the lack of BQL support for XDP. Or do you have another scenario in mind?
-> 
-> Counting bytes would let the packet sizes, which say little about the
-> latency added in the network stack, control the queue size. If all
-> packets have the same size this makes no difference. If the sizes vary,
-> a byte limit maps to a very different number of packets, and BQL (or
-> here, more accurately, a packet queue limit) performs suboptimally.
-> We measured this on an earlier version of the series [0].
-> 
-> Best,
-> Jonas
-> 
-> [0] https://lore.kernel.org/netdev/7d404bd3-4444-464e-8831-c8304ecf5b40@tu-berlin.de/
->>
->> If the BQL limit is configurable, then counting bytes would make it
->> have a similar range to other interfaces.
->>
->> David
-> 
+Tested on x86_64 with the selftests config, in QEMU with the BPF CI
+root filesystem, with libbpf of bpf-next ("base") and with the series:
+
+1. A kernel built without CONFIG_DEBUG_INFO_BTF and a small loader:
+
+   object                               base     series
+   the object of patch 3                -ESRCH   loads, ksyms absent
+   weak typed ksyms and CO-RE,          -ESRCH   loads, ksyms absent,
+     btf_custom_path from pahole                 CO-RE read correct
+   the same, no btf_custom_path         -ESRCH   -ESRCH
+   weak and strong typed ksyms          -ESRCH   -ESRCH
+   strong typed ksyms (test_ksyms_btf)  -ESRCH   -ESRCH
+   weak kfunc called without a guard    -ESRCH   verifier rejects it
+   the example of patch 1               -ESRCH   loads
+
+   "Error loading vmlinux BTF: -ESRCH" is printed in every case. For
+   the unguarded call the log reads "kfunc 'bpf_rcu_read_lock' is
+   referenced but wasn't resolved".
+
+2. The same kernel built with BTF. Every object loads with both and
+   its ksyms resolve, except the example of patch 1, which base
+   rejects ("pseudo btf_id 0 in ldimm64 isn't KIND_VAR or
+   KIND_FUNC"). With /sys/kernel/btf hidden, the object of patch 3
+   behaves as on the kernel without BTF. With a garbage, an empty or an
+   unreadable /sys/kernel/btf/vmlinux, it fails to load with the same
+   error as on base (-4001, -EIO, -EACCES).
+
+3. "./test_progs -d @DENYLIST" on the kernel with BTF, linked
+   statically, with the series and with the same tests on base:
+
+     series:  Summary: 894/9278 PASSED, 169 SKIPPED, 4/8 FAILED
+     base:    Summary: 893/9276 PASSED, 170 SKIPPED, 5/9 FAILED
+
+The new subtest fails with base and passes with the series.
+   build_id/raw-tp-nofault-paged-out was skipped in the base run and
+   passed in the other. attach_probe/uprobe-lib, file_reader,
+   uprobe_autoattach and three verifier_passes fixups subtests fail in
+   both runs.
+
+---
+Changes in v3:
+- Patch 2: load vmlinux BTF in bpf_object__resolve_externs() instead of
+  bpf_object__resolve_ksyms_btf_id(). A BTF load error other than
+  -ESRCH now reaches bpf_object__load() unchanged instead of becoming
+  -EINVAL. (sashiko, bpf-ci)
+- Patch 3: print why the subtest skips. (sashiko)
+- Link to v2: https://lore.kernel.org/r/20261207-libbpf-weak-typed-ksyms-no-vmlinux-btf-v2-0-92ae7ea3ed1a@condado.dev
+
+Changes in v2:
+- Patch 2: load vmlinux BTF in bpf_object__resolve_ksyms_btf_id() and
+  treat -ESRCH there as no BTF, instead of the enum in
+  obj_needs_vmlinux_btf(). The "Error loading vmlinux BTF" warning
+  stays. (Alexei)
+- Patch 3: one object without CO-RE and one subtest. (Alexei)
+  A missing /sys/kernel/btf no longer fails the subtest. (sashiko)
+- Kernel style for multi-line comments. (Alexei, sashiko)
+- Link to v1: https://lore.kernel.org/r/20261205-libbpf-weak-typed-ksyms-no-vmlinux-btf-v1-0-77cc642f7d4b@condado.dev
+
+---
+Geyslan Gregório (3):
+      libbpf: Do not resolve typed ksyms through kallsyms
+      libbpf: Load objects with weak typed ksyms on kernels without BTF
+      selftests/bpf: Test weak typed ksyms without vmlinux BTF
+
+ tools/lib/bpf/libbpf.c                             | 28 +++++----
+ tools/testing/selftests/bpf/prog_tests/ksyms_btf.c | 67 ++++++++++++++++++++++
+ .../selftests/bpf/progs/test_ksyms_weak_no_btf.c   | 33 +++++++++++
+ 3 files changed, 113 insertions(+), 15 deletions(-)
+---
+base-commit: 653033585181fecef93476a030e8b6a4abad65cc
+change-id: 20261205-libbpf-weak-typed-ksyms-no-vmlinux-btf-b19f8c5a8928
+
+Best regards,
+-- 
+Geyslan Gregório <gg@condado.dev>
+
+
