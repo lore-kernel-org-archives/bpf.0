@@ -1,114 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854596;
-	b=w4NkhESEv76ZnqY1jr4qmkRi13lFnoFBySi+iB5TujfVDAipv+ULTgzxeQiTgdDN/OZv
-	 IbR+zCZfcH8WKMapm2jyUIAKRdX6G0V1pbivYsED7SgnRD3teonAEoSJOub7tgDYTjp5a
-	 jsM66b/HJmt76/TFAO4jMFNzk83eA/PzHOB9O+a95viwnnHzyQCH2LjbFFmXkaDeTplJl
-	 JF2Zz9mLfFL6bbUMzeYG1X+bxRaXHWXi8qYHpUGMaxVX77mQUix26TPELpaEgc8egrXoA
-	 glMlTbxwBVEj+6fylPgqaw/zYRmXcERAPQZRH4Y/6IhWDTdwPQQrmiHqCMM2LuxSTnw==
+	t=1796855052;
+	b=sP9+c6hkP6G1kyd8Fg8IdgO+daqnBXVxdZFpzkbZp9g3dZ+5veL+VyK4EtAZoJMYCjt1
+	 yPGbKTQ/GCV9ZR0oQyYzN3uoQkkeLXXrvkQJ4con0B5VlFMUoBOSCrXVxZEZQj/dTy7w2
+	 DBwwYItU27JRkjxI6fft2IN6bMw6RshAlAv4hrUEPBZn3cQijkS2U/HnxaT026PY05t3c
+	 vAxqEvjxsjtyHiaR093gB5FYWlyebJ7B7lMfEkloeTGTkaPEH4VycY6Bqy40QN2Rfywdc
+	 +ppEqdGTwdEn4YfvUFkloCCWV6moNxWsiuqCkwm5VDoGyAU6Cc716KMfM/HLBn42Srw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854596;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Content-Type:Content-Transfer-Encoding:MIME-Version:From:To:
-	 Cc:Subject:In-reply-to:References:Date:Message-id:Reply-To;
-	bh=HBmsGxEmWLknPbIXM2XtlCYZRHwwl2x3IxpZ50u4Jl8=;
-	b=TC+U3eHKK1RMz/6ZPARwdjv3PpezCY4LZcWtAM3xXCxQdQe52akVvbqCMRe+I01giKEv
-	 T+j1bmPQcg1cxR8cJdt+MQgXj/fI7sKwybwF/bpR7RzbnQXSKcKXDXwiULRhs7JSxbhrN
-	 hU3jsqbCsVc3EKd2aBm2jzrvp0hWAHkAuMjJjhy0tYPjmaIlJ7IIz678woNPhqyRjo56G
-	 KuvYo3r5ev+xDT1ESi16vJMWi1eJwzIqAUjBNSd+wucdJAapZvbRpl58rQu2Ao2J1SOOI
-	 DArfP933EnrhWMFE2/Wl9GKTOwCjsvKcZnT4SwkmvvyQDrzZQWKf2zZdrfjyNiW4r3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796855052;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=v8AaStusg1i9eGp1EAcLSextn8EBrfnGe8gp4JU/rDY=;
+	b=YhyLCFHegGW+hcUrp9KYQq+3FF3YSdl670YsxUCIsX1+xDeikUbZN8RQvnKtJKRWyLbS
+	 G5XxlICiOpkuJeKI8S1swnkGZtiCpNEeSYfpuXABQHWFgJZqz3I5R5skpUiW9SBB8baCG
+	 pBldFCbOdgzNBKcfstYfrugIcNcYA3GRFiERm+jCheH4XI63H65uffpmwqQAyRt5wFkcD
+	 qGHMzoqprY8QV5y73wDpghISlmUZJArlRGEi1AJ0u+FqwB70Z6knxSYrVDvSKAAf1boR9
+	 Y1oe/F/jziZJ9oSwQSuoNEV83ovbCLsnN8a4zMr0Jh3eFRkEWgIPwDQQ5yZjDUoqc6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ownmail.net;
-	spf=pass smtp.mailfrom=ownmail.net;
-	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm1 header.b=e9r55KTG;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2WOovKOa;
-	arc=none smtp.remote-ip=103.168.172.138
-Received: from flow-a3-smtp.messagingengine.com (flow-a3-smtp.messagingengine.com [103.168.172.138])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a1VGxFEN;
+	arc=none smtp.remote-ip=95.215.58.125
+Received: from mta1.migadu.com (out-125.mta1.migadu.com [95.215.58.125])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A1B606A31D
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 22:16:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57A1B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ownmail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ownmail.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927C7606A31D
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 22:24:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 927C7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm1 header.b=e9r55KTG;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2WOovKOa
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailflow.phl.internal (Postfix) with ESMTP id 5FABF1381B7C
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 17:16:34 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Wed, 09 Dec 2026 17:16:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:reply-to:subject:subject:to:to; s=fm1; t=
-	1796854594; x=1796861794; bh=HBmsGxEmWLknPbIXM2XtlCYZRHwwl2x3Ixp
-	Z50u4Jl8=; b=e9r55KTGIrLtOnkseZS1lF7f4jVg5mECy1z0DYxaFIeV3p83946
-	BiP/iJRDfU5y2jINIZACK7x9Ta1dJetLKMTUoIbe5IzR3qme2O4bVmkV6H/t8XrC
-	QMjnRLKkpNzelzToPMtaucYRxprd3prj48oVu2ml1U9xj85v5GTsOC90eYWShPKl
-	4fc0QHtfa2Ch2gS+F4RfR8k81kWsw+IXvSG2ldEMRma05DwZ2cAMr1eUgTFSqHq3
-	8M8u1CkMB3XmwjmM5N7lWbnjVa0gVOBCBK5cnbcImV0zXtrTyHldL5DBW7pqgSdZ
-	q08blde9pk2Pn7x7s1WU90cVo5LxAlS4Xlw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796854594; x=
-	1796861794; bh=HBmsGxEmWLknPbIXM2XtlCYZRHwwl2x3IxpZ50u4Jl8=; b=2
-	WOovKOaHu5NF5vCvIlUv9HAD0hqpLIUHmFepwwDOxnhI63tIm23JBBvbBUrImiSA
-	+nSwQdJMcrfivxM3++S+GTEZ85QZMjoc6/YaD2en1iMPflPn2Y7HfM9Ko+pRY45J
-	OsCvYgxDMksKqQAmYT96fzOoKzpV4Slsd+c3gUd2nlqQ6omQkNnF6tpOpwV+dM+O
-	DiVGTps3Q3zXrN/JK7QPIM6D1IBX1sJ+eENAkGk14gu0Rkv3IFjW3mD/iZVyXQWn
-	LJ7tRMQg0TOAXBT07eSD62xgCrXgOnSL+7GGVGZh134MvBVnssZzJXIKRIwwuYaD
-	5UEPMIZqCtH+5QfOBxNZA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ownmail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796854594; d=ownmail.net;
-	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
-	rt=PGJwZkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:B1Yq3RkrArlgXRJLyg67USHLWrl8FL07Jg9fITGT3ioVHoF
-	9MdA41MJWuA44/byFhnBOzhxc30Rp/grWsuWseWF1iQaqFKAjg03341GNo6uEMwt
-	Tg0UdHoXGptzkhJauvRCIdD/MUWHZRWC22hOPf94c3lbXR+n8KjnmLjDSIZzZGGb
-	ix5TrReXIC7JavdCjf4/xW+22ZcpA542iklAewVCB/r7FqEkeVfxDRRzpzkUMv2Y
-	H/hFBU0rJofx9FM01PCh0hG9Iln4CdXkJ6ygZyXHOxSaNWkPNogYlD/5vnFnrkbv
-	319dH0Z8onLiwwrE/p3g55PLnECq5UBinBvKGIw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,reply-to,
-	subject,to;
-Message-Instance: m=1; h=sha256:gdL6WHUBbGRL0/NBV9r8wS54ojbsPnwjVhxAEYF4BY8=:naHTVnz9Ous1mVO2HQqolfiz+q17EnAJDSBpsSUnXw4=;
-X-ME-Sender: <xms:QdMZa7Bb3OXUlDTo3u0JbvyG59SeEvdRdI2JUwpvBPjarqGZf18fcg>
-    <xme:QdMZa9P5FQwz_-NMpFM91GqvgKfou78gH30m3v-7-wiB1vNLaRJfwx4xe3xNytLRi
-    6WeQsA9izW1NXwgtrTlrCUjvZ9Yzz_qS52KuUXfrZrHiG2O4w>
-X-ME-Received: <xmr:QdMZaxRKm8i_xMooAe_CElvsthhkGUFTCkv9E1cctImIFGLfy30-bx82aSby_NUVbRvxxKye9aIKvTQIeEhoNzdt-4OLrBI>
-X-ME-Proxy-Cause: dmFkZTF41h24i2BOGdtlOC16N44oz0xKfLkGenUldsHeXmACdP1nAEy7QNpbe7O3XAHbAF
-    4IQh/AY6Fh+o2eK+69Jqeej3CZ3t+kI8Gb5D/dCL9nKhPj+Ho2b525qdzdb1mG5o8la+Ua
-    NZxlhlfp9CqQt8K3FBYOo4qdLNks98VYpgyNl6OythSdPFSzJjuIMLVnQGaAgXEZ7sC+yS
-    0lInofFf5lzBUVzM5z9q9XdHNLt/Aocyg50wUVdN7k9VvUkBJOsAzLf4L/cf6iIGwUHXYK
-    bn7QtgPiwmM62xo7GDFNdH8E8ww0QqCE/UO6k2BHKoE+zXO0f1IYL4HKvZxsepXcT1LGlV
-    1d6pjR65nvpoelbv6XiXOta8BljoBtJTnWDuEulPvMLzz4AZ4fcNBwHFiyRUB+lGCcW5H/
-    ALNIhDSsaYYkh+01Tk/1hxgv+fU9KlLegJ2A8/EGis8nFBbsCPqcHATevq2ETAGfi50Z9F
-    dBzA+zkI0wkiiFZA9Mw88NI6w70aMPRmeFrbMe65t8qVmEBfs/K/SgBiSOSSRg8uhid5ni
-    EMmJn81z18gbT4Nn0eaYgSLSAX5Rr/3pr5676xnOFPuH5xyFLp6ai6AE4Cn/T/cQ15ozdT
-    x0BbtjBTJE3S2b0JeGtRrIPXffxrJD8GR4dMjHr10k98KYjVWPflBxXvsODA
-X-ME-Proxy: <xmx:QdMZa-vJRl87jDJY6VJYa2BYRetHWNowJ-KMVdweTv4yJUfHaNKfoQ>
-    <xmx:QdMZa_Va7mGGLcZDK_53F21zlTTnpY5CDfwqcUyiWJUQPJoTMOtyBQ>
-    <xmx:QdMZaynp7Jk9zdReHjc-1SOByYaYXZ_-D5fLAD6vZyqOn4MS6ehXRQ>
-    <xmx:QdMZayBv7rGkK0I7Izweop1KM6pd8rpdnUews5XTi3j9i4bFmvPXsQ>
-    <xmx:QtMZa6GrJyqSoyQJQi0rh8ij4ZoRKYVviUbEjjKfM9N_EnshcXo5UmgO>
-Feedback-ID: i9d664b8f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 17:16:27 -0500 (EST)
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a1VGxFEN
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=pA/8HVBmGSymZruQiFKD7PS82+E7ORVI9YsZjd3nCKM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796855048; v=1; x=1797459848;
+ b=a1VGxFENgbEtjCgZcB8QQAeGzDD7b7so0QU/1GeVm2LZGc2I5kFrRK7t62W6kF+QIFoIRkCb
+ fClKg1lV2MjvKOa5TUnwN779p5EVovYgD4twFpatQRx+TMXdlvLrAgZYqHiPIeXLq8F8B6JEdur
+ ohJc903BwZzZxXtflWVoSpRo=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c4ee4322aa04eee7;
+	Wed, 09 Dec 2026 22:24:07 +0000
+X-Mizu-Trace-ID: c4ee4322aa04eee7
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <e2e82b2e-96ba-4d0f-9c89-ac3405034d9a@linux.dev>
+Date: Wed, 9 Dec 2026 14:23:53 -0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -118,72 +58,103 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: NeilBrown <neilb@ownmail.net>
-To: "Herbert Xu" <herbert@gondor.apana.org.au>
-Cc: mt4022@columbia.edu, "Alexei Starovoitov" <ast@kernel.org>,
- "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>, "Mykyta Yatsenko" <yatsenko@meta.com>,
- "Andrew Morton" <akpm@linux-foundation.org>, "Shuah Khan" <shuah@kernel.org>,
- "Thomas Graf" <tgraf@suug.ch>, "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
- "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
- "Emil Tsalapatis" <emil@etsalapatis.com>,
- "Ihor Solodrai" <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
- linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, tz2294@columbia.edu,
- "David S. Miller" <davem@davemloft.net>
-Subject: Re: [PATCH bpf v2 2/4] rhashtable: Don't retry trylock_irqsoff
- lookups with IRQs disabled
-In-reply-to: <axka6jsj0el_pMLF@gondor.apana.org.au>
-References: <20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu>
-  <20261122-bpf-rhtab-irqs-disabled-v2-2-207aedcc2215@columbia.edu>
-  <axjtnx02H2-ZAZ_6@gondor.apana.org.au>
-  <axkYSTrGDgppjQvU@gondor.apana.org.au>
-  <axka6jsj0el_pMLF@gondor.apana.org.au>
-Date: Thu, 10 Dec 2026 09:16:24 +1100
-Message-id: <179685458474.34864.12946282341720380272@noble.neil.brown.name>
-Reply-To: NeilBrown <neil@brown.name>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 0/3] bpf: Use GCC's __arena keyword for the BPF
+ arena
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>, Quentin Monnet <qmo@kernel.org>,
+ Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
+ Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>,
+ sched-ext@lists.linux.dev, "Jose E . Marchesi" <jose.marchesi@oracle.com>,
+ David Faust <david.faust@oracle.com>
+References: <20261209184915.3323180-1-vineet.gupta@linux.dev>
+ <DNGHXNP2Y2HQ.26UHY4C7W53OC@gmail.com>
+From: Vineet Gupta <vineet.gupta@linux.dev>
+Content-Language: en-US
+In-Reply-To: <DNGHXNP2Y2HQ.26UHY4C7W53OC@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, 09 Dec 2026, Herbert Xu wrote:
-> On Wed, Dec 09, 2026 at 04:58:49PM +0800, Herbert Xu wrote:
-> >
-> > Question for Neil:
-> >=20
-> > Did this stuff actually end up getting used in the kernel? IOW do
-> > we have a concrete rhashtable user that moves entries from one table
-> > to another without going through an RCU grace period?
->=20
-> https://lore.kernel.org/all/874lh0t1ls.fsf@notabene.neil.brown.name/
+On 12/9/26 12:49 PM, Alexei Starovoitov wrote:
+> On Wed, Dec 09, 2026 at 10:49 AM Vineet Gupta <vineet.gupta@linux.dev> wrote:
+>>   23 files changed, 110 insertions(+), 45 deletions(-)
+> Instead of touching every test, let's handle it the headers:
 
-Well that is interesting....
-Partly because
-Commit: 82208d0d54ab ("rhashtable: detect when object movement between tables=
- might have invalidated a lookup")
-
-says that the rhashtables functionality doesn't support
-SLAB_TYPESAFE_BY_RCU functionality.
+Yes good idea, although there's a corner case or two, see below...
 
 
->=20
-> So it looks like it was initially planned for lustre.  Well lustre
-> still isn't in mainline.  So unless we have an actual user of this
-> feature, I'd like to remove it.
->=20
-> Any objections?
+> diff --git a/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h b/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h
+> index 0eba529..67c99e1 100644
+> --- a/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h
+> +++ b/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h
+> @@ -44,6 +44,11 @@
+>   #define cast_user(ptr) bpf_addr_space_cast(ptr, 1, 0)
+>   #endif
+>   
+> +/* Once __arena is defined, GCC and clang are the same to the progs. */
+> +#ifdef __BPF_FEATURE_ARENA
+> +#define __BPF_FEATURE_ADDR_SPACE_CAST 1
+> +#endif
+> +
+>   void __arena* bpf_arena_alloc_pages(void *map, void __arena *addr, __u32 page_cnt,
+>   				    int node_id, __u64 flags) __ksym __weak;
+>   int bpf_arena_reserve_pages(void *map, void __arena *addr, __u32 page_cnt) __ksym __weak;
+> diff --git a/tools/testing/selftests/bpf/progs/bpf_misc.h b/tools/testing/selftests/bpf/progs/bpf_misc.h
+> index ab9ded6..e0f7623 100644
+> --- a/tools/testing/selftests/bpf/progs/bpf_misc.h
+> +++ b/tools/testing/selftests/bpf/progs/bpf_misc.h
+> @@ -166,7 +166,7 @@
+>   #define __success		__test_tag("test_expect_success")
+>   #define __description(desc)	__test_tag("test_description=" desc)
+>   #define __skip(reason)		__test_tag("test_skip=" reason)
+> -#ifdef __BPF_FEATURE_ADDR_SPACE_CAST
+> +#if defined(__BPF_FEATURE_ADDR_SPACE_CAST) || defined(__BPF_FEATURE_ARENA)
+>   #define __skip_without_arena
+>   #else
+>   #define __skip_without_arena	__skip("compiler does not support the arena address space")
+> diff --git a/tools/testing/selftests/bpf/progs/verifier_loop_need.c b/tools/testing/selftests/bpf/progs/verifier_loop_need.c
+> index b871dc8..a9e36f8 100644
+> --- a/tools/testing/selftests/bpf/progs/verifier_loop_need.c
+> +++ b/tools/testing/selftests/bpf/progs/verifier_loop_need.c
+> @@ -188,7 +188,6 @@ __naked void constant_argument(void)
+>   	     "if r0 == 0 goto +3; r1 = r0; r2 = 0; call %[bpf_ringbuf_discard];");
+>   }
+>   
+> -#ifdef __BPF_FEATURE_ADDR_SPACE_CAST
 
-No objections.  Checking for actual users would need a bit of care but
-probably isn't too hard.
++#if defined(__BPF_FEATURE_ADDR_SPACE_CAST) || defined(__BPF_FEATURE_ARENA)
 
-Thanks,
-NeilBrown
+because older GNU assembler will fail here.
+But agree with the direction. I'll send a v2.
 
+Thx,
+-Vineet
 
->=20
-> Thanks,
-> --=20
-> Email: Herbert Xu <herbert@gondor.apana.org.au>
-> Home Page: http://gondor.apana.org.au/~herbert/
-> PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
->=20
+>   /* Nothing checks where a pointer to arena points to */
+>   OK("an address in arena is not followed")
+>   NOT_WALKED
+> @@ -198,7 +197,7 @@ __naked void arena_address(void)
+>   	"r1 = %[arena] ll;"
+>   	"r6 = 1;"
+>   	"r7 = 0;"
+> -"1:	r1 = addr_space_cast(r6, 0x0, 0x1);"
+> +"1:	r1 = addr_space_cast(r6, 0, 1);"
+>   	"r0 = *(u64 *)(r1 + 0);"
+>   	"r6 *= 3;"
+>   	"r7 += 1;"
+> @@ -207,7 +206,6 @@ __naked void arena_address(void)
+>   	"exit;"
+>   	:: __imm_addr(arena) : __clobber_all);
+>   }
+> -#endif
+>   
+>   /*
+>    *	p = NULL; for (i = 0; i < 3; i++) { if (have) n += *p; p = &val; have = 1; }
+>
+> pw-bot: cr
 
