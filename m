@@ -1,58 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796785728;
-	b=TQGYOVULWat1cqudJQaYRvYX2O8BIFRrOGfebbZ3B+Q56rdqIP8nzpBG7QTDyWcpX/an
-	 A8NdUQvtz11eozAINrfW4ZnDvVvXqAbW6qQhCJnctX2N3pDQgBxRdY7e0PQKFqDbTWwsD
-	 sQu+Ze+6C50u7ZZ5Qn6XpRPCSle9LyBElJF/dze6JppwW1uFrokw2Zrms4f0aFzqVjV/N
-	 KViX+nemQWfFRHLKxQFaMQkHFy9SDtOwij1rYG70d/egWGn9JMq/0r+kax4es7UKd6YSK
-	 z3VMhOMe/k64quAkXHh0Noc1zqmIacuPk7KAfpZLFsqJXEE5xJZ/dtSxtgl5s0q6hkA==
+	t=1796785747;
+	b=pAP7sXIPLI0hFzl1RFQCnFloNZvePwSSstKQLs9RT7bbdRkzJpfX/2NiYHI4B5J9Qii4
+	 7FhTenChNHc2ZJKjHyebY1YodGJ0hd3qM2yN8F4PrfSbZsz9S2+0TmTZ9/kh3+elDDsGF
+	 Bmnwk+Pas7KkOa72GAetm5ydeDYRqWJryEXeAkdrwlvnDPIeA5VVGNdWHrScw3+CB6rAL
+	 vS7c3kJj+aumK9OnPcZ9mRKsVZC5fjUX0kmt5MgT3lEHL72p3sDj7KwkIBpGKXs3ksXk3
+	 DhP0s6EfB2N3duqdLHTbgvZCdBCK/eZvCvklsrzQ4FLCTS0E7ecY0BslVtKj2Fd0xQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785728;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Subject:To:Cc:References:
-	 From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3RZC0AJzMOzSST8v8P3u/w/8H0sayWhCCjtBWuPfSH4=;
-	b=I145ykbOSyc9RrIlv38ZCH2GkkvKQ8mkoCXLuR9YLz1uBwvZrzlAUQb58ErrUPDPIJWG
-	 oT5Gf2jyPbb+YhawtnQL2xd2F+3/pJHHdIYM2lggEwp7pz1hEAq1eyE11xwt8Wx3uXVQq
-	 Jmnus0uMnC3Rm9Kh9Uyl6MARa/kiqeGcJZ+aqKpxl+MPC9X196G0Qb0e4n/6WenvXBV7b
-	 l5zXK8TwT2GL8/PxvPPTtDJv9EGTL9IE38Z/ErWVqUiNF+kLL132B9ULMrArSAGE1ev/K
-	 mIQkx19EjvHTTV0Nfb8XK4LsB8J+NP61l/LeFy5eqblMVawyecxIfyF85k9ML9A5ULA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796785747;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DaVGxmqCBUQp82fembTkxPH/AbpcpjC7BYi4anIck3Q=;
+	b=WOY51dUSn7cF/J6git6siJupXvZtvdQS0qRyelq1DChwMVmj+zmMGoifF7vX0w8iAq0G
+	 43h9mjkM4z8z9Q4eLoSGQQQ7skqYHzrU3drFauIsUEFkU2fxeU8Zto0Za86ZWiM448xWP
+	 vgg5D6NuoNPAdj4CHmkaHrPulisU48XzwjHcRiOgCQgiTGmSjsaszbpz5WurDgFmTcRHn
+	 8ZwWv+0A91g765asGUK4yTkQbbhRmHYqGfdD3yA4a/OVSg2giSNp3XR7TmnMtD24CIpdD
+	 6JtetIj/hXKd1JAs9uidToyMsRzWF5v1V6Md3nB7I6U8NUXyTPs88zpIHCq+qbN5odw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=open-hieco.net;
-	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.100
-Received: from out28-100.mail.aliyun.com (out28-100.mail.aliyun.com [115.124.28.100])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d06sqYK4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F15FF606A31D;
-	Wed,  9 Dec 2026 03:08:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F15FF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0406858-0.00281757-0.956497;FP=10205750527653332211|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kJb0nMF_1796785712;
-Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kJb0nMF_1796785712 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 11:08:34 +0800
-Subject: Re: [PATCH v4 03/31] bpf: Make bpf_spin_lock helpers __always_inline
-To: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
- live-patching@vger.kernel.org
-Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
- peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com,
- kernel-team@meta.com, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- bpf@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
- x86@kernel.org, Juergen Gross <jgross@suse.com>
-References: <20261208212023.2149318-1-song@kernel.org>
- <20261208212023.2149318-4-song@kernel.org>
-From: Li kunyu <likunyu@open-hieco.net>
-Message-ID: <5d11728a-c1cd-70e4-399c-580fe8a08a95@open-hieco.net>
-Date: Wed, 9 Dec 2026 11:08:39 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
- Thunderbird/78.14.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DABFF606A31D;
+	Wed,  9 Dec 2026 03:09:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d06sqYK4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EE81F0092B;
+	Wed,  9 Dec 2026 03:09:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796785747;
+	bh=DaVGxmqCBUQp82fembTkxPH/AbpcpjC7BYi4anIck3Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=d06sqYK4w/mIDCN8l8fZ+nR5PWbsCYS1VTs+Fl1hdRUC0wFs90ks4JkWlcdPhEFb4
+	 jZfb+8383X4lShfBKB2wnHeH0glwzJMkg/0NoXhn/zZLzh3bu8HhKRDxzkZFG3dsGJ
+	 lMCxn5326HdXQx5YwauOywqWQloCmLHbuYQFIM18/Y+TS8H2r1OJqB7YXlVUDxr3Et
+	 HQAgRE0cWl5JSnHTFjko55v1UmD3THtySVRdlCUdgAe5cZy8TyJIGz9nzuF8EAYwZL
+	 skggm+Ma+uS87NJFUXM0cB1d5RHMWZHrvncSvq558AT03+3OqjT2dk5pRkgyCABvOy
+	 UclyWkMMapAVw==
+Date: Tue, 8 Dec 2026 19:09:04 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+	samitolvanen@google.com, atomlin@atomlin.com,
+	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
+	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
+	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+Message-ID: <20261209030904.GC2380@sol>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,127 +73,29 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261208212023.2149318-4-song@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
 
+On Mon, Dec 07, 2026 at 03:45:40PM +0100, Roberto Sassu wrote:
+> Digest lists are retrieved from the default path, a file or a
+> directory set at build time and changeable at run time through sysfs.
 
+From what I understand from looking at the actual users of this API in
+your git repo (which were not sent out for some reason), this feature
+opens the file /etc/digest_lists at runtime through LSM hooks for file
+operations (e.g., bprm_check, file_mmap).
 
-On 2026/12/9 5:19, Song Liu wrote:
-> Commit 178c54666f9c ("bpf: Mark bpf_spin_{lock,unlock}() helpers with
-> notrace correctly") made bpf_spin_lock() and bpf_spin_unlock()
-> untraceable, so that an fentry program that also takes the lock cannot
-> deadlock. These helpers call the static inline functions
-> __bpf_spin_lock_irqsave(), __bpf_spin_unlock_irqrestore(),
-> __bpf_spin_lock() and __bpf_spin_unlock(). __bpf_spin_unlock() releases
-> the lock with queued_spin_unlock(), which is a plain inline function on
-> x86 with CONFIG_PARAVIRT_SPINLOCKS. The generic version is
-> __always_inline. __bpf_spin_unlock_irqrestore(), __bpf_spin_unlock()
-> and queued_spin_unlock() run with the lock held, so an fentry program
-> attached to an out-of-line copy of one of them can hit the same
-> deadlock. These copies are untraced today only because inline implies
-> notrace.
-> 
-> Make all of these helpers __always_inline, which implies notrace, so
-> that they stay untraced. Later patches in this series do the same for
-> the arm64, powerpc and loongarch atomic helpers that the lock uses.
-> This does not cover the out-of-line functions that the lock can call,
-> such as the queued spinlock slow path, which are traceable today. No
-> functional change.
+This seems like a very bad design choice that will cause a huge number
+of problems.
 
-Reviewed-by: Li kunyu <likunyu@open-hieco.net>
+If this feature is really needed it should work via a "push" model
+instead, where userspace explicitly loads this data ahead of time via a
+UAPI for that purpose.  That's how everything else works.
 
-> Cc: Alexei Starovoitov <ast@kernel.org>
-> Cc: Daniel Borkmann <daniel@iogearbox.net>
-> Cc: Andrii Nakryiko <andrii@kernel.org>
-> Cc: bpf@vger.kernel.org
-> Cc: Thomas Gleixner <tglx@kernel.org>
-> Cc: Ingo Molnar <mingo@redhat.com>
-> Cc: Borislav Petkov <bp@alien8.de>
-> Cc: Dave Hansen <dave.hansen@linux.intel.com>
-> Cc: "H. Peter Anvin" <hpa@zytor.com>
-> Cc: x86@kernel.org
-> Cc: Juergen Gross <jgross@suse.com>
-> Assisted-by: Claude:claude-opus-5
-> Signed-off-by: Song Liu <song@kernel.org>
-> ---
->  arch/x86/include/asm/paravirt-spinlock.h |  2 +-
->  kernel/bpf/helpers.c                     | 12 ++++++------
->  2 files changed, 7 insertions(+), 7 deletions(-)
-> 
-> diff --git a/arch/x86/include/asm/paravirt-spinlock.h b/arch/x86/include/asm/paravirt-spinlock.h
-> index 302bc2ba3a75..334d7f727f56 100644
-> --- a/arch/x86/include/asm/paravirt-spinlock.h
-> +++ b/arch/x86/include/asm/paravirt-spinlock.h
-> @@ -71,7 +71,7 @@ static inline void queued_spin_lock_slowpath(struct qspinlock *lock, u32 val)
->  	pv_queued_spin_lock_slowpath(lock, val);
->  }
->  
-> -static inline void queued_spin_unlock(struct qspinlock *lock)
-> +static __always_inline void queued_spin_unlock(struct qspinlock *lock)
->  {
->  	kcsan_release();
->  	pv_queued_spin_unlock(lock);
-> diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-> index 0f4a70968240..f8dcc37938e0 100644
-> --- a/kernel/bpf/helpers.c
-> +++ b/kernel/bpf/helpers.c
-> @@ -284,7 +284,7 @@ const struct bpf_func_proto bpf_get_current_comm_proto = {
->  
->  #if defined(CONFIG_QUEUED_SPINLOCKS) || defined(CONFIG_BPF_ARCH_SPINLOCK)
->  
-> -static inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
-> +static __always_inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
->  {
->  	arch_spinlock_t *l = (void *)lock;
->  	union {
-> @@ -299,7 +299,7 @@ static inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
->  	arch_spin_lock(l);
->  }
->  
-> -static inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
-> +static __always_inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
->  {
->  	arch_spinlock_t *l = (void *)lock;
->  
-> @@ -309,7 +309,7 @@ static inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
->  
->  #else
->  
-> -static inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
-> +static __always_inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
->  {
->  	atomic_t *l = (void *)lock;
->  
-> @@ -319,7 +319,7 @@ static inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
->  	} while (atomic_xchg(l, 1));
->  }
->  
-> -static inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
-> +static __always_inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
->  {
->  	atomic_t *l = (void *)lock;
->  
-> @@ -330,7 +330,7 @@ static inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
->  
->  static DEFINE_PER_CPU(unsigned long, irqsave_flags);
->  
-> -static inline void __bpf_spin_lock_irqsave(struct bpf_spin_lock *lock)
-> +static __always_inline void __bpf_spin_lock_irqsave(struct bpf_spin_lock *lock)
->  {
->  	unsigned long flags;
->  
-> @@ -353,7 +353,7 @@ const struct bpf_func_proto bpf_spin_lock_proto = {
->  	.arg1_btf_id    = BPF_PTR_POISON,
->  };
->  
-> -static inline void __bpf_spin_unlock_irqrestore(struct bpf_spin_lock *lock)
-> +static __always_inline void __bpf_spin_unlock_irqrestore(struct bpf_spin_lock *lock)
->  {
->  	unsigned long flags;
->  
-> 
+The concept of dynamically loading "parsers" via a custom in-kernel
+re-implementation of modprobe also seems broken.  If they are so
+critical that they are needed for the real modprobe to work, then they
+should just be built into the kernel.
 
--- 
-thanks,
-kunyu
+- Eric
