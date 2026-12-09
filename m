@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809244;
-	b=YvecPuvkhe9t2QKb1uAjh88lIOX2l1DQq6kNwAQBOG5fvk3JQTn3n5FP+HZ9aZDfFfBM
-	 rW4jVdjGEZ1o1x8eax69GwkXB4sIcXgPrSfD01iyMaFTio5/agOTq1zPQkN0pNwCkfZQc
-	 TS9Kj/fvzuBNoycgxQlTvNMhRkvzMK5bQVne/qRe68OrfzhGXSH4oSpPsnTsQf8Yp7npv
-	 R2YpJdcuXY5X1jYOTFi0HLOIxnGNdqca4yHGXRYmrIrRojGCk7ZU/idmZydR6O5Fz4Qex
-	 cwV3u6od9xPBgl4zKzO9Vo58XHZfVOpVnsILRpgc60Rrkvc3F/PMX2i6P+U7DPeIhNA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809244;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hB0btUjVB49R2jrWazBUb1mHQ76fnDdnH/ZM1c3hRUQ=;
-	b=K68HB6ZOSiQxkutMY2ugOhZr54p6cExLPwh7N5QGi9aNF6BIkeR6zC1vdADJyCAJh+ST
-	 QsglcCojO6I46vAraEbnLB1unmPd8ihheHzAQlKiV+4gPE7t440CXP8+Cbq/WFD3fL0UA
-	 DI62u3ZCaYXAuZo7PFzWOulauM+/YVcRaIB3GUjMBiPhPAKKuAqN2yChc9A7HEM7U3J9Y
-	 22k1NG7A1JhHw+eM1xfUXnBX/Wk38CNnvikkBPvs/P6RiJZeuDV7WzZ4BNY19U5/Ly7ns
-	 W5nfwNsgjKRNzNfiHazyTIxFzmAZnJfN2CbYL2BNnvj3IqwSlZFY78NYkC1KXyNuRow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iHVQavwv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796809377;
+	b=JGvxHUInEUHPhtPqrdICwSNwg27hcmy/QYiG+6783dwX+xC45Rdd8YwnZFvPFDc7bwW0
+	 pQi3EZCgeksUs8lwk7v5UfmUN1lu/wmIW3hCsbLZhEXl+90lInCvvvuuWlWQN0C1KkyeV
+	 FdwQJ4F3Q1wLt078wKuseiN5w80CKV5HbbODczaFLPQowZ4euZ/Tj/EE6Tya0B/BHoFhU
+	 9z0s0hafOqeLe98zDkuIBtJS+L+9Vt8zQ1OfyQx15YwYGrer85RfimLH/As1g5t9flo80
+	 R3KXz97kOkG/LaxWFjQwb+E6LSYdo7VUgZLZ6sG89HZCJiSa5PZtnTVnxPoHbzSCwGw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809377;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=3R09hEwS9QoXwN3WOah2qKqoJF1MTxT0Mb8OXp8ZJqw=;
+	b=34P65ssdV3DjWIGK0PvphpG2j8HeRxLIM8Ma1MW+cWbuHHuJTpt9viYYLDJ3rI9OiZg1
+	 20htpUI/fEdweiZN4FFqNc0MKSgqMQIT9VtAbIHativcr6s/qfB9BRUFOphuExyBZ83JW
+	 GWH0N8W+Io2rNBLaJPUPLTebEppPbHTcViPswq0UZj5v9Rn3NBL6U0Q48sBQBELXh2xBh
+	 xCLbg9RBHMwOdOeyQSAE66e9ehNqoPgGpjTd6mFlus3ZsW5RjwMtcvwH9KlMIVMLXwNyK
+	 kifJ/I4pW0AokJwV75cJjo6Nc47VCk+ClFSRJfMk9YASMCOed9VaWWE0orAT8Zkhqtw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HYTe529z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DA4D606A32F
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 09:40:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFA6606A32D
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 09:42:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DFA6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iHVQavwv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DEC31F0092B;
-	Wed,  9 Dec 2026 09:40:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796809243;
-	bh=hB0btUjVB49R2jrWazBUb1mHQ76fnDdnH/ZM1c3hRUQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iHVQavwv46r1zS/GS4skqEjGWTmUUK7Npkx9tZJwz1wF5mYds89FA5qTa1tbfXd+g
-	 2cLv8YFvUcI9DzJ7fBeiw4r8iPQ6BmdwCRQZbgcCI7ukiHCCaoNAyLod9E0D7yX0hq
-	 UkRKmi6Dcd91bQUvtECP95PV55qtAxBCbjuVA538azH1GaLFqBafH1HajFZslMFPlr
-	 vW7yt9W0JeEIJj1PYQoO8qyotw9UtsPSWztn2k+cgGruUsDOuPN70hoXGlKk3jE9Tq
-	 CkITEASTssTx4iLM72tgdGVN4H8FxEkMAaZfTy9H7s/A8Q2yEcya9DXznHLAPCjNCj
-	 +/gYKA6C+QEGw==
-Message-ID: <sashiko-outbox-258417@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] selftests/bpf: Test empty UDP datagram through
- sockmap
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Feng Yang" <yangfeng59949@163.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261209093013.813650-4-yangfeng59949@163.com>
-References: <20261209093013.813650-1-yangfeng59949@163.com>
- <20261209093013.813650-4-yangfeng59949@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HYTe529z
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f04f61282dso4090635ad.1
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 01:42:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796809377; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IJlBHTNg5vCEzfzkWwgI9biyzuM2LajtllPIsXdjjAqGqG6Rg1Axk2CFUXPV116kri
+         ngZOWMBA0P7iepsd+Zp9n6WTL8doaeg7qA9EPPSX8GhBXokFvJffSHIcbIkqad9nev1a
+         BudCgz7wUztOIRCB+W8UWkLLeX8kR+4w81RwVZY+OOoB81dVTfKbaolAcCX0Fhl1jIOB
+         EapqLMOyWUXUjOZCcMIYE6TL5YToD+odmRwGvmUelz6KqcPfdwxqW0fKgSyj1Zk9BKxG
+         CBLTVgXlFhrkW/lMKPWFlAsRx2H8yiTT1aafDS1wtA3JFGu6zFlB3XTKZal9ln0BGao5
+         3yQQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=3R09hEwS9QoXwN3WOah2qKqoJF1MTxT0Mb8OXp8ZJqw=;
+        fh=EfElxo8R6BKQxv78U2Hv9zx2IwnW8keV5BQ/EPukksc=;
+        b=b1aaQ0+GOjc3OSm6P76zVeLUyHReR58TLJFVNUj9efKLY4AAftAkApW2QfwMeA/Zja
+         SO+KUbtzAHoZhwmjHAFqTZ0FjvF+hQguegITAfZogoSXMT1rFCM50MEI8VvGGp7fUSjl
+         me7tLSCpdxrU/q39kTyv2hw3ParYw+FHMAlts4F2dDKX0i2QJERjKZpoxk810RPYrRze
+         1Ir/R9c8S2GcKc84hEXzRqMiUy+b0DkaLq+jXwDOornVs0bGu9+JdHjpZjEVZNBiG2fy
+         iXnqrIKwKS2OXLomoVloLDvkZZnY/o6TXZIoITWIWs6B4VytpGtBA3HjWSyItarlxi3k
+         yzSw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796809377; x=1797414177; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3R09hEwS9QoXwN3WOah2qKqoJF1MTxT0Mb8OXp8ZJqw=;
+        b=HYTe529zViAcKfhFdFGNVXrAFYmScJAKgv5mhZkwk8VGnPxEG2ON223AuG2O39HWTC
+         oJ3SJIwcK5RhSFBUKB0AZuInTOgxX1Ynosn7qiZFdXaD+Q22JC+6bUru0RC2DvuiXZV+
+         Vk0WuEriUUwksNeMn7xoohn/P+NMLxQukCq2lNBumh2oA+pINzMH6yK+RSisCBh51RFy
+         Z9uvr+ApsdFSzrcfKrsp3ips/sjt9GCvJ2sakgCdF+6rHZt6rN4Q7P5DGUjVjKdOPI/l
+         8FrqU6l14hucApGU03MRf3kd4y0t6JmUsjwwbVT6ND95MBT7G7rVooWmUzPdyUbWq8/G
+         GUhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796809377; x=1797414177;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3R09hEwS9QoXwN3WOah2qKqoJF1MTxT0Mb8OXp8ZJqw=;
+        b=tQxztLeqq1xq3FwzOPpVSk/DdPqJgPcKWt27vvhhT365CsL6eU9rglFQ1BO9Lqi/LG
+         V/tpRKy9USAfIXK+8kS0XCmIQyhz1lL3/NuLgXd14FTxTbhNWJK9+C/XOiriDpT0fICX
+         CZjTYbYlbXjQJ17MRe6sKW8ILCyYZsE9WvjOKeDM1wF9lDaZqtYSF/oYs3QnaBzyEYS8
+         LNPOetr6BulMfBtt9Cjlfm4OepSLN5o+MgqT9sfqOW/dSKFvu/KnJ5PiLP0ROB0DVopp
+         l+Q9PUup9fXO7X5MGpTMDXGxUlgBlR6I4qaS538+5UE/RhJEtUvZGHvU64qprCbV/Me1
+         anJg==
+X-Forwarded-Encrypted: i=1; AL+hErGLKTkoKi+E8j+nnfiICcGA9jpuyfaXxoH7p1Dv7DqixD4XAy1aoT9hq0rxJOMOjRaRZFk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXcqv6e7U2lSj3sGtSZVkzB8rGdwm637MVhDAS7rXaM6DD/JR4
+	gCpUb5Xqm9Or04D/fqkYzGPTVW2JtTSiVaxG6xDlkcPlqkLI9emH7F9OiPHUDoZ6p1sCsy8OoOv
+	+/QhnRFXp0xdKv+5ECx/8bLz+lcVnBDc=
+X-Gm-Gg: AZFdTZf5y6Ksh3oxFM/+Yxqr0YVv7Q5lG6LwTC8dlRJ/HjKvs+uwKJImaYe07iq8UJM
+	t+H02axnHJToBXxWAnlFKqD+Koa8g6hFdVQyhy+mbh/ZJHUDENLGOi3qDzECb4W1oI0LNlkcMCj
+	v+DFkeElacNfNgeK21foP2rW2wI/rgUS7Py8Tm3GKvTOcJMcH15+Sab+K1ltBmjXPVWy/RNrlx8
+	WY7eWK89u4CRXIHYJCyi+bRcDOoQF287bprHglnAKuKBgaPxAgSr/sFUDvuOXyTc8O8j72y1upn
+	ZF6RycZDswzabert0XPE5PCIcS/vWxrKDN6QPHSQrIGta/xxUemDaJW4ViTFcCpYFSJzaQNmxnU
+	u9ciZlYkRrzgE6CS01SekekhuUI8xYpJNgQxDOq8=
+X-Received: by 2002:a17:903:4410:b0:2e9:5714:6079 with SMTP id
+ d9443c01a7336-2f42c43a86bmr23942115ad.31.1796809376733; Wed, 09 Dec 2026
+ 01:42:56 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,71 +103,117 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 09:40:43 +0000
+References: <20261209090933.58563-1-kerneljasonxing@gmail.com>
+In-Reply-To: <20261209090933.58563-1-kerneljasonxing@gmail.com>
+From: Magnus Karlsson <magnus.karlsson@gmail.com>
+Date: Wed, 9 Dec 2026 10:42:43 +0100
+X-Gm-Features: Aa3M54oJeIiH73zQwb_NoyyitDFY-uNjN-o1hwN1VrtLaBpObS1eukxMZpLhhLY
+Message-ID: <CAJ8uoz1iSK5EWRr5+0d-bm2nB+ZwLz2yJmw8eiiq92ryw-ts8Q@mail.gmail.com>
+Subject: Re: [PATCH net-next 0/8] xsk: reorganize struct xsk_buff_pool
+To: Jason Xing <kerneljasonxing@gmail.com>
+Cc: willemb@google.com, magnus.karlsson@intel.com, 
+	maciej.fijalkowski@intel.com, sdf@fomichev.me, bjorn@kernel.org, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	horms@kernel.org, netdev@vger.kernel.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/bpf: double close in
-  test_sockmap_udp_empty_datagram_redir()
---
+On Wed, 9 Dec 2026 at 10:09, Jason Xing <kerneljasonxing@gmail.com> wrote:
+>
+> struct xsk_buff_pool is shared by the application thread calling
+> sendmsg()/recvmsg() and the NAPI thread doing the Tx completion and Rx
+> processing, but its members are laid out in the order they were added.
+> As a result, read-mostly geometry fields that every packet needs sit
+> on the same cache line as fields that the other CPU writes.
+>
+> The worst case is cq_prod_lock. In copy mode the skb destructor on the
+> NAPI CPU takes it for every completed packet, while the sending CPU
+> reads unaligned, tx_sw_csum, tx_metadata_len and addrs from the same
+> 64 bytes in xp_raw_get_data() and __xsk_generic_xmit().
+>
+> perf c2c on net-next shows this line as the hottest shared line of
+> the whole xdpsock txonly -S run:
+>
+>   cache line            : xsk_buff_pool bytes 256-319
+>   local HITM            : 2476 (15.9% of all local HITM)
+>   loads (sending CPU)   : +0x27 unaligned     69.2%
+>                           +0x28 tx_sw_csum    28.0%
+>                           +0x24 tx_metadata_len, +0x25 cached_need_wakeup,
+>                           +0x30 addrs, +0x08 chunk_size   <3%
+>   stores (NAPI CPU)     : +0x38 cq_prod_lock, _raw_spin_lock_irqsave 99.99%
+>
+> With the application thread on the other NUMA node the same line shows
+> 1394 remote HITM at roughly 380 cycles each.
+>
+> After the series the pool no longer appears in the perf c2c HITM table
+> in either mode: the cq_prod_lock line is only touched by the NAPI CPU
+> and the read-mostly lines are only read.
+>
+> This series is derived from the previous work[1] that was discovered
+> when implementing batch xmit. The whole idea was originally from tcp[2]
+> which is beneficial for different workloads.
+>
+> [1]: https://lore.kernel.org/all/20260415082654.21026-13-kerneljasonxing@gmail.com/
+> [2]: commit d5fed5addb2b ("tcp: reorganize tcp_sock fast path variables")
+>
+> Benchmark
+> ---------
+>
+>   Host      : 2 x Xeon Gold 6330 (Ice Lake), 2 NUMA nodes
+>   NIC       : ConnectX-6 (mlx5), 100G, rx/tx ring 4096, queue 0
+>   Workload  : xdpsock -i $IF -t {-S|-z} -s 64 -q 0, 5 s per round,
+>               10 rounds, mean pps over the 10 rounds
+>
+>   copy mode (-S), application on cpu2 (remote NUMA node 0)
+>     before : 1189320 pps
+>     after  : 1265621 pps
+>     delta  : +6.4%
+>
+>   copy mode (-S), application on cpu30 (same NUMA node as NAPI)
+>     before : 2263538 pps
+>     after  : 2289144 pps
+>     delta  : +1.1%
+>
+>   zero-copy (-z), application on cpu2 (remote NUMA node 0)
+>     before : 16.82 M pps
+>     after  : 17.50 M pps
+>     delta  : +4.0%
+>
+>   zero-copy (-z), application on cpu30 (same NUMA node as NAPI)
+>     before : 19.99 M pps
+>     after  : 20.38 M pps
+>     delta  : +2.0%
 
-commit 9a0782423ac03c8b2c15f4e18b7b99b1b3e36b7a
-Author: Feng Yang <yangfeng@kylinos.cn>
+Thanks for working on this Jason. Yes, this separation might have been
+correct at some point, but it sure is not today. So good that you
+clean it up.
 
-selftests/bpf: Test empty UDP datagram through sockmap
+One question though: what would the performance be if you used
+__cacheline_group_begin_aligned() everywhere? If it does not matter,
+then it is better to keep it like you suggested and save some memory.
 
-This commit adds two BPF selftests in sockmap_basic.c covering empty UDP
-datagrams through a sockmap on ingress and on egress with redirect, along
-with a verdict program in test_sockmap_pass_prog.c.
+For the series:
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c b/too=
-ls/testing/selftests/bpf/prog_tests/sockmap_basic.c
-> index 1fef6ec2ba7ae..14fdf92d28ae9 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-> @@ -1325,6 +1325,132 @@ static void test_sockmap_multi_channels(int sotyp=
-e)
+Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
 
-[ ... ]
-
-> +static void test_sockmap_udp_empty_datagram_redir(void)
-> +{
-> +	int map, err, sent, recvd, zero =3D 0, one =3D 1;
-> +	int c0 =3D -1, c1 =3D -1, p0 =3D -1, p1 =3D -1;
-> +	struct test_sockmap_pass_prog *skel =3D NULL;
-> +	char buf[8] =3D "01234567", rcv[8];
-> +
-> +	skel =3D test_sockmap_pass_prog__open_and_load();
-> +	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-> +		return;
-> +
-> +	err =3D create_socket_pairs(AF_INET, SOCK_DGRAM | SOCK_NONBLOCK,
-> +				  &c0, &c1, &p0, &p1);
-> +	if (!ASSERT_OK(err, "create_socket_pairs()"))
-> +		goto end;
-
-[ ... ]
-
-> +end:
-> +	if (c0 >=3D 0)
-> +		close(c0);
-> +	if (c1 >=3D 0)
-> +		close(c1);
-> +	if (p0 >=3D 0)
-> +		close(p0);
-> +	if (p1 >=3D 0)
-> +		close(p1);
-> +	test_sockmap_pass_prog__destroy(skel);
-> +}
-
-[Severity: Low]
-Can this double-close c0 and p0 when create_socket_pairs() fails?
-
-If the second create_pair() call inside create_socket_pairs() fails, it
-closes *c0 and *p0 without resetting them to -1, so jumping to end calls
-close() on both descriptors a second time.  Jumping past the close()
-calls on create_socket_pairs() failure would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209093013.8136=
-50-1-yangfeng59949@163.com?part=3D3
+> Jason Xing (8):
+>   xsk: drop unused control buffer fill helpers
+>   xsk: group control path only members of xsk_buff_pool together
+>   xsk: group the read-mostly members shared by Tx and Rx in
+>     xsk_buff_pool
+>   xsk: group the Tx read-mostly members of xsk_buff_pool
+>   xsk: group the Rx read-mostly members of xsk_buff_pool
+>   xsk: group the members of xsk_buff_pool written by the zero-copy NAPI
+>     threads
+>   xsk: put cq_prod_lock of xsk_buff_pool on its own cacheline
+>   xsk: group the Rx read-write members of xsk_buff_pool
+>
+>  include/net/xdp_sock_drv.h  | 17 ---------
+>  include/net/xsk_buff_pool.h | 70 +++++++++++++++++++++++--------------
+>  net/xdp/xsk.c               | 50 ++++++++++++++++++++++++++
+>  net/xdp/xsk_buff_pool.c     | 12 -------
+>  4 files changed, 94 insertions(+), 55 deletions(-)
+>
+> --
+> 2.43.7
+>
+>
