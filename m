@@ -1,56 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793037;
-	b=XVQinEljTLz4gzz3biWs9eF/qckznkS28qwZGtps/dg4+chnM0F3jkasCmcGzdSzfUrk
-	 q7XZ42lTZId4EcdYCDPG24y8o2W2nJLaQiT/9h0M6PMr0h20Z8uICSoWGjvadbLpLENEm
-	 jhztFOBk37IGFnuOTeDm4JyNF4AzssJ+d5BX2a+A7e9Lx2PzHLjsKgK2ypmdS3HAzyoYy
-	 +RTk1P9yxqn5NE8mMNdR4SoIrA8J3JmdfBZnLAPw/miXuhK+gdlLQ+Pkjxa9GC/++Ur4y
-	 OMqXphHA5Gz79sWkBFJjebfO98DH0jzjtj5lCJdmvSdX6N1+veCFPmH51FIdBpBGd3Q==
+	t=1796793648;
+	b=n5lRuot7z6u7P9osF0UboUnGVFTPm4XrVVCI6XudUn9+d4hJvaUG2X0sCHCWiaHMZ7tp
+	 jzwCtoRM3tpoCncphom+3aaxJU39MfyXoktl9Oi2B0A/N7MJAl9QkYd/4kEvPn8L3JGhV
+	 Bz9O/kjRS4lZtW8AaI0IwsqadTNSuv1QXTWZSusGzHJi6c1F9EGOdg3Fjc48D7fc22ReA
+	 Eb6aopFNj3gyJ5nhkoNADmXziC6x6PIGoa7zKHF/UY3VH/h6FvzKmOeoOCoxtheDJOpfZ
+	 3fPr5HMO9WGVutYhzY9Y9zqtEFRdgqU0KhRkHMe9e4ze970katF2ISMJIzmK503DhPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793037;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1BPM8JYTlBNoeUO6JEA4io10A9v1PikBKVBC5wgaPIY=;
-	b=jstllaLp+4p0BDpOkv7r3ZXgIuKCGJz8FkVhcuy4qK8KpSkLvwYjWaTjAzEVWSV1FaHs
-	 BtYVcubmgUU9JMe7v3yZd/Jy53WzBUlX9WOpyQdj6mi1xd+UxGELCqv7lOl3d0yZaJo6h
-	 PXK0AQEMZ8Tz45QeST3DgoTi/yk1HZd+C3xCoooCwc0u5trqDf834kAQy2RkGvHaHYnlM
-	 ZIIWCTN7y5IoWHUok1+fQpuGROuBASLyHCDUIFjOb/Ok4uMqVZYujTXNgA6ibi1oE5Qos
-	 K9PxqcVrrqXmLoylOldCVAdd8KQ9zKDQ4LPsUr7WaacEHAUX49bxL4aqg1mbwR+9kvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793648;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=plpiG0sVcmHo0BMsuK66U3d1H/VRKKeKF5vKSdFKdDg=;
+	b=lOMR0DtFIyYxWYjhtMHOLX2bzb/kgF8Ew0itUcpsQt3iZsKV2mgokEi6pjNzFU7Au4ka
+	 B+3/64CTGDYUyYb3cF8Q4nQBXeF8wUYJBPN6aY1h4LCnUvtDNqKrnYduscgSwkaEAAozP
+	 niGaprB9YJUWxdNy1oxiAn2/izDhHCATjf70nGG/7860DzTPoO3j9wCy3Om967HJJdj+p
+	 MNtZWMoQU2FyT4Pbb3uDmmb5BAuYoeukCjJ18KYHOGmU0U3jR6SHZz34+UyfRYlRnscwo
+	 jCxusdrzZA+ZoUKnCDMQAHjK09sGB+HfCJnFsz+Krr5BEP/NT1cFeE6ogMCNxnMDw+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TloKoLXX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iHSFGziY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B802F606A69A
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 05:10:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 502E8606A333;
+	Wed,  9 Dec 2026 05:20:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TloKoLXX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44CAA1F00A18;
-	Wed,  9 Dec 2026 05:10:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iHSFGziY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06A01F00936;
+	Wed,  9 Dec 2026 05:20:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793037;
-	bh=1BPM8JYTlBNoeUO6JEA4io10A9v1PikBKVBC5wgaPIY=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=TloKoLXXF9vYBr+T1t6QUCcQWwkyzVfw8dSSfNGqnmgldClw8WC6KnxN+tgHyKZr7
-	 4Y+wjamRY+syWw9vK2x496SsGmY6AGGtwz2445Ed1H4TH/HF7FShqCh1cAuoO/30bl
-	 YFS53SEhEo1xoyfZGaC5AB18gnVg/HHDGzeF44+DlAFFSpdYqK6y3pHgTGhHjwmTy3
-	 CtMu9kIndxaP5RbLHZLfi8ez8gPCzpBTa06p2rh4aLLv1crwkWa2gcdW8NFqVl6oQC
-	 K+mOLSGbvgKka10S9ZwASaVfw3ildt9MReS+RrW4ZsroOpqV1Iinq3ezXa4KY9Hy60
-	 pyKaSqxrIz52w==
-Message-ID: <sashiko-outbox-258059@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 4/5] bpf: Call struct_ops programs without
- trampolines
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261209044212.1251242-5-alexei.starovoitov@gmail.com>
-References: <20261209044212.1251242-1-alexei.starovoitov@gmail.com>
- <20261209044212.1251242-5-alexei.starovoitov@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796793647;
+	bh=plpiG0sVcmHo0BMsuK66U3d1H/VRKKeKF5vKSdFKdDg=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=iHSFGziY+LXgixBlUlYSE8yJ0bHSlNMgaW5XCe685Nxmzr0gB2YtYMgjK9KbK146R
+	 xuWCetPbxx1gNISxT/9O5C+DcTp2YvYVg4uSHo8nfDIQ6A5MPo4LwCmD5ffKmtb0Qk
+	 5RMRQHimGnmdqWL3iIC5QvkCrL9vLVamac5O+mYpCzqCuRNTMGUufcDNi8+UYxchFD
+	 RY+4B526oDcEln086ZpYBYLXFXaZwxBMdSyKCIwgyO88scASzyO2r1xyJE5ldmYSxG
+	 sLDVl1XNoT7Xmk8Khy0qkgZcSf4dPBi3r6FBVPbMUOaen1IWvhC7w209Y3nd/5CeHb
+	 uVGyCR8sQUcLQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3D603808236;
+	Wed,  9 Dec 2026 05:20:47 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,81 +53,48 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 05:10:36 +0000
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v2] eth: fbnic: Support XDP redirect
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179679364639.1636849.477268778823454285.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 05:20:46 +0000
+References: <20261203180924.3862144-1-bjorn@kernel.org>
+In-Reply-To: <20261203180924.3862144-1-bjorn@kernel.org>
+To: =?utf-8?b?QmrDtnJuIFTDtnBlbCA8Ympvcm5Aa2VybmVsLm9yZz4=?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: alexanderduyck@fb.com, kuba@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ willemb@google.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
+ kernel-team@meta.com, sdf@fomichev.me, horms@kernel.org,
+ dimitri.daskalakis1@gmail.com, bobbyeshleman@meta.com,
+ daniel.zahka@gmail.com, mike.marciniszyn@gmail.com, hmohsin@meta.com,
+ leitao@debian.org
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] bpf: missing Kconfig guards and stubs for direct-call
-  struct_ops helpers
-- [Low] bpf: inline bpf_struct_ops_exit() forces volatile
-  static_call_query() load
---
+Hello:
 
-commit 1107a73a54b95fb200cab673de52c05efdf0b7ea
-Author: Alexei Starovoitov <ast@kernel.org>
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-bpf: Call struct_ops programs without trampolines
+On Thu,  3 Dec 2026 19:09:21 +0100 you wrote:
+> fbnic treats XDP_REDIRECT as an invalid action: it warns and drops the
+> packet, so programs on fbnic cannot redirect to devmap, cpumap or
+> AF_XDP sockets.
+> 
+> Support the verdict and advertise NETDEV_XDP_ACT_REDIRECT. The buffers
+> of a redirected packet go to the target, and a failed redirect drops
+> the packet as XDP_ABORTED does. Each RX queue flushes its redirects
+> once per poll.
+> 
+> [...]
 
-This commit adds direct-call support for bpf_struct_ops programs, pointing
-struct_ops members directly at prog->bpf_func and introducing
-bpf_struct_ops_enter()/bpf_struct_ops_exit() helpers for callers to run
-them without trampolines.
+Here is the summary with links:
+  - [net-next,v2] eth: fbnic: Support XDP redirect
+    https://git.kernel.org/netdev/net-next/c/2272edc1d2b6
 
-> diff --git a/include/linux/filter.h b/include/linux/filter.h
-> index 48cf3471c27b3..ad5da045c9652 100644
-> --- a/include/linux/filter.h
-> +++ b/include/linux/filter.h
-> @@ -908,6 +908,37 @@ struct sk_filter {
-> =20
->  DECLARE_STATIC_KEY_FALSE(bpf_stats_enabled_key);
-> =20
-> +void bpf_struct_ops_update_stats(const void *func, u64 start);
-> +u64 bpf_struct_ops_enter_sleepable(struct bpf_run_ctx *run_ctx);
-> +void bpf_struct_ops_exit_sleepable(const void *func, u64 start, struct b=
-pf_run_ctx *run_ctx);
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-[Severity: Medium]
-Should these declarations and the inline helpers below be guarded by
-CONFIG_BPF_JIT and CONFIG_BPF_SYSCALL with no-op stubs in the #else
-branch?
 
-kernel/bpf/Makefile builds trampoline.o only when CONFIG_BPF_JIT=3Dy, so
-callers of bpf_struct_ops_exit() or the sleepable helpers fail to link
-when CONFIG_BPF_JIT=3Dn, since static_branch_unlikely() does not drop the
-reference to bpf_struct_ops_update_stats().
-
-When CONFIG_BPF_JIT=3Dy with CONFIG_BPF_SYSCALL=3Dn and
-CONFIG_TASKS_TRACE_RCU=3Dn, trampoline.o still exports the sleepable
-helpers, where rcu_read_lock_trace() and rcu_read_unlock_trace() expand
-to BUG() in include/linux/rcupdate_trace.h.
-
-Guarding both the header and trampoline.c definitions with CONFIG_BPF_JIT
-&& CONFIG_BPF_SYSCALL matches the existing struct_ops APIs in
-include/linux/bpf.h.
-
-[ ... ]
-
-> +static __always_inline void bpf_struct_ops_exit(const void *func, u64 st=
-art,
-> +						struct bpf_run_ctx *run_ctx)
-> +{
-> +	bpf_reset_run_ctx(run_ctx->saved_run_ctx);
-> +	if (static_branch_unlikely(&bpf_stats_enabled_key))
-> +		bpf_struct_ops_update_stats(func, start);
-> +}
-
-[Severity: Low]
-Does defining bpf_struct_ops_exit() as an inline function force an
-unconditional volatile load when callers pass static_call_query()?
-
-static_call_query(name) expands to READ_ONCE(STATIC_CALL_KEY(name).func).
-Because C evaluates function arguments before entering the body, the
-compiler cannot sink that volatile load into the static_branch_unlikely()
-branch, adding a cacheline load on the fast path with stats disabled.
-
-Making bpf_struct_ops_exit() a macro that evaluates func only inside the
-static_branch_unlikely() block avoids the load when stats are off.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209044212.1251=
-242-1-alexei.starovoitov@gmail.com?part=3D4
