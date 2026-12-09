@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827991;
-	b=bD/rJ+IofYIyxIx0XQRP3cskgieeuxgWEtkEdi7p/FCBu80SlPq1Y1yqRw6bjdE7BIR7
-	 CnpDqed1OezlMn96WZmZXHrtlrnK16BnJE5EXN/zmnuHtA/HjjhZ36kOt7FGZbx7hhwSU
-	 V3yP0yKNEtZZxU6RoV08pnjj315ybj4x9RvBPAJbPmxDWg+AWmyBwrnvEqx7hd94p3VVa
-	 h07bgDywNNFqN5YZ5j6+Af/gSjSsqf9gBUP/n8IpSDnMJWwEw/rfPJfteIhodCNdKI9oO
-	 IiDe3YTUIDbZ3OczqsbhlBAOUjExMYCkoBwEWWqbCZkoatRJNRCyidlz/GrU483a5qQ==
+	t=1796827998;
+	b=5bNVfUGoReHouZNs+BoE10Io0Vz4VfgpOz7g1ihyQKqUUA2Fh8Lw4qDi9qEcAUaM93VR
+	 SDmdNJEIkdbF/j6HjW6ahe59sG3l5PpXsVhqhX2gUw616PdzfQs8ot3UqReaTWEnDo5BP
+	 LrielJokR4Qhla0Qd4jOMzpMjc5bL5R2PqXC382yfIT5yvYbdMlyS3MPCMhLHvfL+PdkP
+	 csJWAXaApQguAoQr6/JuJQiet3KJqpbYTCY4qx6g9lB98mFuFYa5Zlm2Wa3wwTWbAqYHk
+	 vTTrV18bw8pSxjXcCkARA1dLgIbCUmqaLbrwm/qKH1RBXhv4bPTKkM6QlHtaSSzQlEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827998;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=gQFTDlU1m2AU+vU1kheM09MCRej7LoUWokzqpTSdDXo=;
-	b=VzRkaDs21KXEf4hQS7VlaSJcfuuZSStgkdEixWhdD8KVNh8vr61PYlnYQ5jxavhrMwgE
-	 uvVUpLYM2BqwMVhH765kzJOcf79cHFt/D2ewxHX+rzpPw9WUskEJSHXunnIa2FXbC/be+
-	 axb5mYtHdwcPS+vhkp7cPhDuXbWLaddkte07TFR9oTyvIUnQEFSMw6VIRqBF7UUXWh+YH
-	 8XuU/VNhMKt6EO+KV70fpNGVl4jLmDo5RhmrICU7CcbkuX1eKQOj1Kju3cQZf91DAhmMB
-	 T0kFDirA2tI6r5OW4hSZGe1tJzw+4M78ErlLR8b/+0L7ogroYJ4YJqGnarsRYDMpX0A==
+	bh=DMm8TAfXhgn+li/L8rikTWiI0lZOOOggXlEgb0n24T0=;
+	b=rLHQFY7GMLmFaW8OXyUrTjbfChhE9y3DTEld864lfZ0qktL6Y8bYtb2+CrGTbcguaKyN
+	 wIwXZAGV0FoIjIxAslzlZw04RwEQR/xSlkFoR+gq6x2mWpqXZGtncE7YsaUsL7wX7nsQ6
+	 FAAnSHsTMfB02Rs9/TWbDMOnIziAWo6nq0ITIt7U7E5TiEi6aiWR9HGP2VOr7MK4qnAAu
+	 5hHJvh+J6qErBRSrvVn0zwFOuFsnd4tJS/y0m9RHfe4Ic6eSWgsK3jWViS7buqw6tSBSX
+	 oyQ374dezssLrrl9pZlU5bJOX44/2gUQr/8yAx8gw20p09bUqss1Kb21FEiXxggNX1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Giqs4APg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khLSquFJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A17606A699;
-	Wed,  9 Dec 2026 14:53:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A75AE606A33B;
+	Wed,  9 Dec 2026 14:53:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Giqs4APg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1000C1F00A1B;
-	Wed,  9 Dec 2026 14:53:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khLSquFJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CB311F00A07;
+	Wed,  9 Dec 2026 14:53:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796827991;
-	bh=gQFTDlU1m2AU+vU1kheM09MCRej7LoUWokzqpTSdDXo=;
+	s=k20260515; t=1796827998;
+	bh=DMm8TAfXhgn+li/L8rikTWiI0lZOOOggXlEgb0n24T0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Giqs4APgcXR4XIU1hvaC7RQIhcP9x44DjTMxhuIf4WHz5U1dITaBYRWHlfmKQuU41
-	 OeQ+ehDNKZyEr8DA+vuY2pLniy6IOn1aHe7wwu+oazJ8/5L3yjCQNBvVOTTOTeAUYf
-	 iyqKtzri7Uq7WKfFpck/O/bFifuakRIiIz4UvwBPZPsEJiC81PG1PZJt4Wz4f4mLks
-	 5d6LTp8B3JHX+MhaIL4/dqrbOuJSn7xO1E+H06WY7eUFPy6tqPkbWr2+1vqE0MPu71
-	 k/uEBqmkCsWgO8YnjTt9hbMohaR1T9z314yS6q9Lqcucr8sPYI5lyL4ythnWRnwDwJ
-	 Z3EDMFmwD8cZQ==
+	b=khLSquFJiVWr3w5jW9wEGJCg4zm3NPk2GrChI4vC9+PIwEXhgaJu/ukhPpSZrBXMt
+	 CR6/wJi9qscb6TrorGunnuOmlReW3GiWUU6lHcCNJlHVpdw25xqsS6Pgd2HEeY6apR
+	 B4t4rdx92FUaTbpZC1MJAru/9FWL1tLHWZ9bpFe1iQ085rI6nj/70EkuXgrXVFqdjL
+	 5eU1WytJGZDL26DO2iBd+o+c8NXxGQDoKqxebPJoaXQbWqbALR99VC2T3JypQpYG6d
+	 /iaeF0KhOy0riOluKvE7rjUwlgkBm+0+407rdpn5YaIlWKpvv49Dt8y138lWm7e03g
+	 eTlhWLAVwNb4g==
 From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:51:48 +0100
-Subject: [PATCH RFC v3 05/26] perf: copy ioctl arguments without ctx->mutex
- held
+Date: Wed, 09 Dec 2026 15:51:50 +0100
+Subject: [PATCH RFC v3 07/26] exec: move unshare_sighand() before
+ exec_mmap()
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-5-c581732d7247@kernel.org>
+Message-Id: <20261209-work-exec-update_lock-v3-7-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -68,171 +68,84 @@ Cc: Jann Horn <jannh@google.com>,
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4760; i=brauner@kernel.org;
- h=from:subject:message-id; bh=s9AUn9ZMsPhVy4Zli/JVtrTfjnci8XUq5U+zQsMgKWE=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsaeZ0hFxHdvsf6oI8SvGFzThiZeFwBhGdcs
- NGCvNuGXz+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrGgAKCRCOsFbVPuyx
- LY9aD/992T34V/d/zEXKe864wMeSxSFJjv3EC3nEXbWIYRh2UMVO1xoQ9ykYZV+DZR9DxJltUVJ
- 45+E259YMW+7ZNivHbvnsyVoiELU5SJ1tC4FZRa0dZPz6sm1U9V9HrxN+P4e9i06tRcWti43TXw
- zFInwQCFWY7desd4sRNNR1flu0McDjA2b7VB84Q1nU10KIhjrrT54AZx013ac+uMSGaIUKIxeCP
- RMu7CNrYRVe1vNv14xesLvf8bEdw+/497hyoRis3esJhC5xNNPNaccP9BAlLqDbui3dKsFxMaBl
- CvMMELHGtnHvTOvFUBJUGtfl70iDr33QVIMG+xSR0vxhRGCBDXC3SpEl7X0QuozHEENRR4IMl8e
- sHh2AuHmxL4xoRAISP1NzXrv7vou9Bl0o8Hxkvv54/CzsWMJD7eNWlusFKje+YXPPpv3CrShxe/
- TB3kE9ZWw0/detaiX4pUeZkgIZaTleTGH9qdU3DE8OS6Edr1ePuyXo6PqxVRrjzNiTmkuIS0/FP
- uLMeqEu8uFv0tyMznfPNVLF4pkDSYPvrh2bLaQR+UwWztLR3byRej5cHsHELKe4cpPDQwVGYLqV
- 5rznpRa8wgwMM9mePSTutIYwxo16ri1ERJmI+8Ox6gEooycJiCdyzem8n97WkMn9Ms+hey9PAeY
- yl/SpezPPl2hzmQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2204; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=pWVPxAwAMw0YvkeIRqynkrF5yt3eHd+5CejAQJ+duu8=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWseajr/ypMmUTFfubYuIrngKkdgQ9VxXk8ll
+ naP5mWB+5qJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrHgAKCRCOsFbVPuyx
+ LSaiEACTxZQdJ5u6TyK0l+efIVTeOZUQYxA7VvU6ukXodMzwJb/qXMul37XGaSmgWOJgKNX2Kwn
+ 7HEFuA6/GgZS/qWf1WKypR/I7E2rzY7g3z7LUR+ynMIeEmM5fKEy1ZWba9LpDA8B28dTipxN4ga
+ r/5S9UCe5R4hryzpetY1Fzkn1bIYg14Zr1BQGeUMexQRXyxA3nNFsKcYMhHhfA0HBsvn2WOJ7yV
+ hk04MzX4Fdrq6lOFvrXCyubOyWaSB3DFD6Itb4CmNessChbtyGF6uv8BulEb0tH3M0WhimkF6yM
+ g8xyaZbIWHCb/RzsriF8EUKmKaAw7Co6MDxbH4V6vH3H+Q+Ml9XBBJuFtWjJptU8lTO3dzZqTZR
+ 1rW8OmY0mtT5PZ9DDoaXfPlZs7CpScCaQTSAtLkGTU8xdg/FJXNo9ehXV0UN/+M3NKb3SCLgUR8
+ XV2epRoghBiAZbmaSrTdOfJty2niw+CiDmOb43PSjM3D1qsSvAVYL0Jp5IrbjvcGWzYiujYK0EF
+ IcQ6uXuPtHF9SzVuY+pYzSDI2MtJoEsuRlVwIUbb8vyPUK4wuMwiWaTaGJkl4NJzuAKEtVXvP7o
+ YpsCgQZgICP7sMStKEAtITKJFIxhlRzUM3sgFkGF2OncuX3D67f50GzKU7LapMIYkxqCgB7YB02
+ Wc/fDD2VqB75wxg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-perf_ioctl() calls _perf_ioctl() with the mutex of the event's context
-held and a number of commands access userspace from there:
+A task that called vfork() sleeps until the child has released the mm.
+During exec that happens in exec_mmap(). A child that was created with
+CLONE_SIGHAND shares its signal table with the parent and
+unshare_sighand() only gives it a private one after exec_mmap(). So the
+parent runs again while the child is still on the table they share. If
+the parent ignores a signal right after vfork() returned the new image
+can end up ignoring it as well.
 
-- PERF_EVENT_IOC_PERIOD copies the period from userspace.
+It used to be the other way around. Commit ccf0fa6be026 ("exec: Move
+exec_mmap right after de_thread in flush_old_exec") moved exec_mmap() in
+front of it for two reasons. bprm->mm was to tell whether exec is past
+the point of no return and everything that can wait for userspace
+indefinitely was to sit in front of the lock that became
+exec_update_lock.
 
-- PERF_EVENT_IOC_ID copies the id to userspace.
+Move it back to where it used to be, right after de_thread() and the
+posix timer cleanup. Nothing in between relies on the signal table still
+being shared. With that the table is private before the parent is woken
+up. And the new table isn't allocated with exec_update_lock held
+anymore.
 
-- PERF_EVENT_IOC_QUERY_BPF copies the query from userspace and the ids
-  of the programs back.
-
-- PERF_EVENT_IOC_MODIFY_ATTRIBUTES copies the attributes from userspace.
-
-This is the same problem as for read(). If one of them faults the mutex
-is held for as long as the fault takes and an exec of the task the event
-counts for hangs with exec_update_lock held:
-
-  locks held by perf-ioctl/217:
-   #0: (&ctx->mutex){+.+.}-{4:4}, at: perf_event_ctx_lock_nested+0x18f/0x360
-  locks held by exec-task/216:
-   #0: (&sig->cred_guard_mutex){+.+.}-{4:4}, at: bprm_execve+0xb7/0x1400
-   #1: (&sig->exec_update_lock){++++}-{4:4}, at: begin_new_exec+0xa4b/0x2df0
-   #2: (&ctx->mutex){+.+.}-{4:4}, at: perf_event_exec+0x17e/0xe40
-  locks held by stat-reader/218:
-   #0: (&p->lock){+.+.}-{4:4}, at: seq_read_iter+0xc5/0x1280
-   #1: (&sig->exec_update_lock){++++}-{4:4}, at: do_task_stat+0x13b/0x2870
-
-Copy what comes from userspace before the mutex is taken and what goes
-to userspace after it has been dropped.
-
-PERF_EVENT_IOC_QUERY_BPF doesn't need the mutex. The programs of a
-tracepoint are protected by bpf_event_mutex. So call
-perf_event_query_prog_array() before the mutex is taken.
-
-Fixes: 2e498d0a74e5 ("perf: Add support for event removal on exec")
+Fixes: ccf0fa6be026 ("exec: Move exec_mmap right after de_thread in flush_old_exec")
 Cc: stable@vger.kernel.org
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- kernel/events/core.c | 62 +++++++++++++++++++++++++++++++---------------------
- 1 file changed, 37 insertions(+), 25 deletions(-)
+ fs/exec.c | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 319bd0aed7d6..e98c32a96f8d 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -6650,10 +6650,16 @@ static int __perf_event_set_bpf_prog(struct perf_event *event,
- 				     struct bpf_prog *prog,
- 				     u64 bpf_cookie);
- 
-+/*
-+ * What perf_ioctl() gathers before it takes ctx->mutex and what it copies
-+ * back once it dropped it.
-+ */
- struct perf_ioctl_ctx {
- 	unsigned int cmd;
- 	unsigned long arg;
- 	struct list_head filters;
-+	u64 value;
-+	struct perf_event_attr attr;
- };
- 
- static long _perf_ioctl(struct perf_event *event, struct perf_ioctl_ctx *ctx)
-@@ -6681,22 +6687,11 @@ static long _perf_ioctl(struct perf_event *event, struct perf_ioctl_ctx *ctx)
- 		return _perf_event_refresh(event, arg);
- 
- 	case PERF_EVENT_IOC_PERIOD:
--	{
--		u64 value;
-+		return _perf_event_period(event, ctx->value);
- 
--		if (copy_from_user(&value, (u64 __user *)arg, sizeof(value)))
--			return -EFAULT;
--
--		return _perf_event_period(event, value);
--	}
- 	case PERF_EVENT_IOC_ID:
--	{
--		u64 id = primary_event_id(event);
--
--		if (copy_to_user((void __user *)arg, &id, sizeof(id)))
--			return -EFAULT;
-+		ctx->value = primary_event_id(event);
- 		return 0;
--	}
- 
- 	case PERF_EVENT_IOC_SET_OUTPUT:
- 	{
-@@ -6745,19 +6740,9 @@ static long _perf_ioctl(struct perf_event *event, struct perf_ioctl_ctx *ctx)
- 		return 0;
- 	}
- 
--	case PERF_EVENT_IOC_QUERY_BPF:
--		return perf_event_query_prog_array(event, (void __user *)arg);
--
--	case PERF_EVENT_IOC_MODIFY_ATTRIBUTES: {
--		struct perf_event_attr new_attr;
--		int err = perf_copy_attr((struct perf_event_attr __user *)arg,
--					 &new_attr);
--
--		if (err)
--			return err;
-+	case PERF_EVENT_IOC_MODIFY_ATTRIBUTES:
-+		return perf_event_modify_attr(event, &ctx->attr);
- 
--		return perf_event_modify_attr(event,  &new_attr);
--	}
- 	default:
- 		return -ENOTTY;
- 	}
-@@ -6827,12 +6812,39 @@ static long perf_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 			return ret;
- 	}
+diff --git a/fs/exec.c b/fs/exec.c
+index 8d2b14e1d455..87b78fce609d 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -1171,6 +1171,14 @@ int begin_new_exec(struct linux_binprm * bprm)
+ 	 */
+ 	posixtimer_exec();
  
 +	/*
-+	 * A copy from or to userspace can sleep in a page fault. Don't hold
-+	 * ctx->mutex for it.
++	 * Make the signal table private before a vfork() parent that shares
++	 * it is woken up.
 +	 */
-+	switch (cmd) {
-+	case PERF_EVENT_IOC_PERIOD:
-+		if (copy_from_user(&ic.value, (u64 __user *)arg,
-+				   sizeof(ic.value)))
-+			return -EFAULT;
-+		break;
++	retval = unshare_sighand(me);
++	if (retval)
++		goto out;
 +
-+	case PERF_EVENT_IOC_QUERY_BPF:
-+		/* Looks at the tracepoint's programs under bpf_event_mutex. */
-+		return perf_event_query_prog_array(event, (void __user *)arg);
-+
-+	case PERF_EVENT_IOC_MODIFY_ATTRIBUTES:
-+		ret = perf_copy_attr((struct perf_event_attr __user *)arg,
-+				     &ic.attr);
-+		if (ret)
-+			return ret;
-+		break;
-+	}
-+
- 	ctx = perf_event_ctx_lock(event);
- 	ret = _perf_ioctl(event, &ic);
- 	perf_event_ctx_unlock(event, ctx);
+ 	/* see the comment in check_unsafe_exec() */
+ 	current->fs->in_exec = 0;
  
- 	free_filters_list(&ic.filters);
+@@ -1223,13 +1231,6 @@ int begin_new_exec(struct linux_binprm * bprm)
+ 	if (retval)
+ 		goto out_unlock;
  
-+	if (!ret && cmd == PERF_EVENT_IOC_ID &&
-+	    copy_to_user((void __user *)arg, &ic.value, sizeof(ic.value)))
-+		return -EFAULT;
-+
- 	return ret;
- }
- 
+-	/*
+-	 * Make the signal table private.
+-	 */
+-	retval = unshare_sighand(me);
+-	if (retval)
+-		goto out_unlock;
+-
+ 	me->flags &= ~(PF_RANDOMIZE | PF_FORKNOEXEC |
+ 					PF_NOFREEZE | PF_NO_SETAFFINITY);
+ 	flush_thread();
 
 -- 
 2.53.0
