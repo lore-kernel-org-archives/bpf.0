@@ -1,68 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.235
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842163;
-	b=M4ULWnEa4ojpFwol+LVxNRuvtH4zXBpy7zA/LL8PNWX7nM8FB82bttxLci21qcOZNUQm
-	 QNJJvP3T3w7V39assMNq3h0vxP7o/ksPQGZCgbjCAwnWfoPJJ+/qYsxFQ5JxnKev33VBn
-	 YXBXwoAvlK73tJG1Ip8fjbtUmXTa/z4N65HP9HapW2s5dZ+zvyPIc86neIN8w0KTvg20J
-	 bmsIuRvx60sBol30IykjBKyCuR3odAuD8VlUeTD4GsxDHIBFYkJxCmISjThEjbG7dqCt+
-	 YP+m1XkYW6CP0F+Q6N5qwrMJAz6gqanN4U3V8DHt3+KycqWkPgqPTVKIm+LZO2qn0iw==
+	t=1796842173;
+	b=X9KGeMTLssh/h7KFtZbR+2bHYNulgyCZwtlDDSuNNjYP2cGvg/blHLeJZRBoxYTcv9KC
+	 fir7S3UBJ8Tl31zjyYDYF8uxk0gJJ7vUI4+DDxF/dZXxbBqVsGQnl3C3tK6tWC3dbpMcm
+	 wR1kZA7Ud98dQlwDWncgCJpSP1+wQSDilLi1KjBxvMd3UtgIQDjxo5KlcO1xn/RLojP4E
+	 8QZ6QAvBugAPFcGByQEd75UOMpiJqPNsbODUvGocrkFP2A+73AzK/b38K4o6lT6fulifB
+	 RsxdGKQ9BrJbna5YPw0YuWBS8OSxv+ow4FFRrtiVkR/qMbZNXp+1Q8s5ogzbro5pdeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842163;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IQ+QZt//H6TZu3RovIe5cQdoMeCt4QKFuG0K0HLZLoI=;
-	b=dbMFhD4lF40qQ603wzL7zmVQTTrsdkw78rRspM1OcOJAM1xUs28hAZs7GqrgYy83O8Yu
-	 GIBml9JJt+lT5gcgYWGzoLH6IkjQRIJCwPUstcPGDDsp+Yb1UmtaFZr9FEruFSR8WyCE6
-	 o3d5rJjUdK075kLbzs6Y7p6jwg0GkkfHxhhYwxGIWDj7C7lUm1NiP1gcX889iBEWTYyiH
-	 HPMCLroIomjLkZGJGOeXGrc4H27c2z7Bdx4dbD9zUdY4wXp8+bDeQOHhb0HhWMOtH4IHr
-	 rLB8j7h41D2s2JGsri672G4USF83Hq7vwJ/Ig1SYjuzzBscQcf8e5x4YUofEYmV0BUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842173;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=aMom8jGmWYJtQCAdZDacYt+/sTGw0/HSvA7oQbx8jFE=;
+	b=VVybdpu2d5Nq2rpCWxutu2jc2szYCsm03bFGtNx7MN4KyIdNh5qNSxmP9ll5UeXkXCWR
+	 9kfcMiZR35r6JdnQqMzt3nFe9kTtq1/aGgH1OsYvdEUrwqsg24b27e57JFB+24VywAR8U
+	 66dDhrjyf5x69WCO205okgrnIQujY31XaQgEV6vmO6PpU9/SIFtF2vBSUmXLn60mDSQ9V
+	 rjWqhtaR+vbCl6G4mB+GfwzZVP/OFadTJuaaGY6dHsmZVQIaWDy3wnOsx9AsA1m2DTuw2
+	 Z4AQh9TaRDpUgyVodohyUIXGEPPolojijt2zqJclNQKGlX42bLvl2z9wLqHDLraTEjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S18EFTn6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rJtZCxES;
+	arc=none smtp.remote-ip=95.215.58.235
+Received: from mta1.migadu.com (out-235.mta1.migadu.com [95.215.58.235])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B56606A31A
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 18:49:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD86606A323
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 18:49:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CD86606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S18EFTn6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D74DD1F0092B;
-	Wed,  9 Dec 2026 18:49:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842163;
-	bh=IQ+QZt//H6TZu3RovIe5cQdoMeCt4QKFuG0K0HLZLoI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=S18EFTn6pSlLfq966VCdfN2X8e1WXLn7z4fMBCaj2YvUr1XfjJIunIjzrWfEGb2ra
-	 725bBUuwBzqyrVx11DvHY5hjwvJLZ0k5tQUu0nP695zeB+yuZ5tQtF8Ckr22zTfdRZ
-	 CdSYk0O51ZbBUmqlk95BMA21SxfC2wBws6NKaPCKeEVBAwE0myheCzBQ9qUL1gJ2BP
-	 ylxRNmvOsn24VupH2W6A2sphhiyicruR2azgOmTR/riCQW+FunoN7ibZxtsYXDBJtt
-	 rpY7TQU8dBL9u/KCmVi0Et/DS5I29HUpjoR0dANb15MyOF0XkRF6uDFOHsxqU4/iMR
-	 UXmXAEL9N6DFw==
-Message-ID: <sashiko-outbox-259387@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v5 05/13] mm, bpf: introduce
- bpf_oom_kill_process() BPF kfunc
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
- Hocko" <mhocko@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Tejun Heo" <tj@kernel.org>
-Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song
- Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
- Olsa" <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "David Rientjes" <rientjes@google.com>, "Suren
- Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
- Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou" <zhouchuyi@bytedance.com>, "Yafang
- Shao" <laoar.shao@gmail.com>, "Lian Wang" <lianux.mm@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <20261209183232.2129429-6-bgardon@google.com>
-References: <20261209183232.2129429-1-bgardon@google.com>
- <20261209183232.2129429-6-bgardon@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rJtZCxES
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=6GusaR7Jg62IE0PAb26s6Pcw3BmOALlivSoeQJ5tDrk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796842170; v=1; x=1797446970;
+ b=rJtZCxESTmA7LMqRFsBabuhdTb9UK8qOkhBmXGRi7th0/FNwefoxXfi6Nu1GiXXD9vMEIpbh
+ G3mTOm6JLaFGfbanajA7fY7vopAHLLvSWBxYrMWgGaIYqab80V6FTiKgHSRAE9BIHWs5tmteAZX
+ kjh+gG/nHZz885btsAR+ll64=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c5dd5d2a411ab6ee;
+	Wed, 09 Dec 2026 18:49:30 +0000
+X-Mizu-Trace-ID: c5dd5d2a411ab6ee
+X-Migadu-Flow: FLOW_OUT
+From: Vineet Gupta <vineet.gupta@linux.dev>
+To: bpf@vger.kernel.org
+Cc: Vineet Gupta <vineet.gupta@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Quentin Monnet <qmo@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	sched-ext@lists.linux.dev,
+	"Jose E . Marchesi" <jose.marchesi@oracle.com>,
+	David Faust <david.faust@oracle.com>
+Subject: [PATCH bpf-next 0/3] bpf: Use GCC's __arena keyword for the BPF arena
+Date: Wed,  9 Dec 2026 10:49:11 -0800
+Message-ID: <20261209184915.3323180-1-vineet.gupta@linux.dev>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -72,56 +80,135 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 18:49:21 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm, bpf: bpf_oom_kill_process() omits in_vfork() -EBUSY from
-  kernel-doc
---
+GCC as of 2026-11-30 supports BPF arena, with commit f5701b9ae408
+("bpf: support the arena address space [PR124974]") for GCC 17.
+It supports this via the keyword based named address spaces vs.
+clang's __attribute__((address_space(1))). To distinguish between
+the two it advertises __BPF_FEATURE_ARENA vs. clang's
+__BPF_FEATURE_ADDR_SPACE_CAST.
 
-commit 151a00eab179dcb6a720926b3db3aa1e09389f86
-Author: Roman Gushchin <roman.gushchin@linux.dev>
+This series adapts bpf to GCC:
+ - 1/3 defines __arena as the keyword in various places (libarena,
+   bpf_testmod.h, bpftool)
+ - 2/3 does the same in sched_ext
+ - 3/3 uses GCC's __BPF_FEATURE_ARENA in tests besides clang varaint.
 
-mm, bpf: introduce bpf_oom_kill_process() BPF kfunc
+Tested on bpf-next a1cee05b9e57.
 
-This commit introduces the bpf_oom_kill_process() kfunc for bpf_oom_ops
-programs to terminate a selected process through oom_kill_process() while
-enforcing kernel safety checks.
+ - No change for clang 24 runs (In BTF, an arena kfunc pointer from
+   vmlinux.h now has the "arena" type tag.)
 
-> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-> index fa9088c965b63..3d1d11a690b16 100644
-> --- a/mm/oom_kill.c
-> +++ b/mm/oom_kill.c
-> @@ -1258,3 +1258,110 @@ SYSCALL_DEFINE2(process_mrelease, int, pidfd, uns=
-igned int, flags)
+ - GCC, test_progs-bpf_gcc. A/B testing against a compiler lacking __arena
+   support.
 
-[ ... ]
+  before: Summary: 828/8077 PASSED, 842 SKIPPED, 69/282 FAILED
+  after:  Summary: 825/8100 PASSED, 813 SKIPPED, 72/289 FAILED
 
-> + * Kernel-enforced safety constraints:
-> + * - Tasks exempt via oom_unkillable_task() (init and kernel threads) are
-> + *   rejected with -EPERM.
-> + * - Tasks with oom_score_adj =3D=3D OOM_SCORE_ADJ_MIN (-1000), or tasks
-> + *   outside @oc->memcg's subtree during a memcg-scoped OOM, are rejected
-> + *   with -EINVAL.
-> + * - Tasks with no live mm or with MMF_OOM_SKIP set return -ESRCH.
-> + *
-> + * Return: 0 on success, or a negative errno on failure.
-> + */
+Verdict changes, before -> after:
 
-[ ... ]
+  arena_data_ptrs/ptrs_and_bss               SKIP -> OK
+  arena_kfunc/arena_arg_forms                SKIP -> OK
+  arena_kfunc/arena_arg_mixed                SKIP -> OK
+  arena_kfunc/arena_arg_subprog              SKIP -> OK
+  arena_kfunc/arena_args5                    SKIP -> OK
+  arena_kfunc_jit/arena_arg_jit_args5        SKIP -> OK
+  arena_list                                 SKIP -> FAIL
+  arena_list/arena_list_1                    SKIP -> FAIL
+  arena_list/arena_list_1000                 SKIP -> FAIL
+  arena_list/arena_list_1000_nonsleepable    SKIP -> FAIL
+  arena_list/arena_list_1_nonsleepable       SKIP -> FAIL
+  arena_race                                 SKIP -> OK
+  arena_race/fault_free_realloc              SKIP -> OK
+  arena_race/realloc_during_deferred_free    SKIP -> OK
+  arena_race/realloc_during_free             SKIP -> OK
+  arena_strsearch                            FAIL -> OK
+  arena_strsearch/arena_strsearch            FAIL -> OK
+  linked_externs/skel_arena                  SKIP -> OK
+  plain_c_arena_htab                         OK -> FAIL
+  plain_c_arena_htab/arena_htab_llvm         OK -> FAIL
+  plain_c_arena_list                         OK -> FAIL
+  plain_c_arena_list/arena_list_add          OK -> FAIL
+  plain_c_arena_list/run                     SKIP -> FAIL
+  plain_c_arena_strsearch                    SKIP -> OK
+  plain_c_arena_strsearch/arena_strsearch    SKIP -> OK
+  plain_c_verifier_arena_large               SKIP -> OK
+  plain_c_verifier_arena_large/big_alloc2    SKIP -> OK
+  verifier_arena                             OK -> FAIL
+  verifier_arena/basic_alloc1                SKIP -> OK
+  verifier_arena/basic_alloc1_nosleep        SKIP -> OK
+  verifier_arena/basic_alloc2                SKIP -> OK
+  verifier_arena/basic_alloc2_nosleep        SKIP -> OK
+  verifier_arena/check_arena_arg_ret         SKIP -> FAIL
+  verifier_arena_globals1                    SKIP -> OK
+  verifier_arena_globals1/check_relocation   SKIP -> OK
+  verifier_arena_globals1/check_reserve1     SKIP -> OK
+  verifier_arena_globals2                    SKIP -> OK
+  verifier_arena_globals2/check_reserve2     SKIP -> OK
+  verifier_arena_large/big_alloc1            SKIP -> OK
+  verifier_arena_large/big_alloc2            SKIP -> OK
+  verifier_arena_large/big_alloc3            SKIP -> OK
+  verifier_arena_large/big_alloc4            SKIP -> OK
 
-> +	if (in_vfork(p)) {
-> +		task_unlock(p);
-> +		return -EBUSY;
-> +	}
+verifier_loop_need/"need: an address in arena is not followed" is
+compiled out before, and passes after.
 
-[Severity: Low]
-Should the bpf_oom_kill_process() kernel-doc constraint list (and the
-commit message) also mention that in_vfork() tasks are rejected with
--EBUSY?  All the other safety checks and return codes are listed there, so
-callers reading the kernel-doc will miss the -EBUSY case.
+24 arena subtests now pass. 23 of them were SKIP. arena_strsearch was
+FAIL, because its string was a generic pointer. 8 subtests now fail.
+Two of them, plain_c_arena_htab/arena_htab_llvm and
+plain_c_arena_list/arena_list_add, passed before only because their
+bodies are compiled out without an arena feature macro. All 8 failures
+are GCC bugs:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209183232.2129=
-429-1-bgardon@google.com?part=3D5
+- arena_list (4), plain_c_arena_list (2) and plain_c_arena_htab (1):
+  GCC converts a null pointer to the arena without addr_space_cast, so
+  the NULL path stores through a scalar:
+
+    53: (7b) *(u64 *)(r5 +16) = r9
+    R5 invalid mem access 'scalar'
+
+- verifier_arena/check_arena_arg_ret (1): GCC drops the type tag on the
+  return type of a function:
+
+    Global function check_arena_arg_global() has unsupported return type. Only void, scalar, arena pointer, or a struct/union of scalars and arena pointers up to 16 bytes is supported.
+
+The fixes for both go to GCC.
+
+arena_htab, run on its own, passes before and after under clang. Under
+GCC, arena_htab/arena_htab_llvm goes from SKIP to FAIL with the same
+null pointer bug, and arena_htab/arena_htab_asm fails before and after.
+
+Vineet Gupta (3):
+  bpftool, selftests/bpf: Use GCC's __arena keyword for the BPF arena
+  sched_ext: Use GCC's __arena keyword for the BPF arena
+  selftests/bpf: Run the arena tests with GCC's __arena keyword
+
+ .../bpf/bpftool/Documentation/bpftool-btf.rst | 11 ++++++---
+ tools/bpf/bpftool/btf.c                       | 18 ++++++++++++---
+ .../include/scx/bpf_arena_common.bpf.h        | 12 ++++++++++
+ .../bpf/bpftool_btf_dump_sorted.expected      |  5 ++++
+ .../bpf/bpftool_btf_dump_unsorted.expected    |  5 ++++
+ .../bpf/libarena/include/bpf_arena_common.h   | 12 ++++++++++
+ .../libarena/include/bpf_arena_spin_lock.h    |  3 ++-
+ .../bpf/libarena/include/libarena/common.h    |  2 +-
+ .../bpf/prog_tests/bpftool_btf_dump.c         |  6 ++---
+ .../selftests/bpf/progs/arena_atomics.c       | 23 +++++++++++--------
+ .../selftests/bpf/progs/arena_data_ptrs.c     |  2 +-
+ .../testing/selftests/bpf/progs/arena_htab.c  |  3 ++-
+ .../testing/selftests/bpf/progs/arena_kfunc.c |  2 +-
+ .../testing/selftests/bpf/progs/arena_list.c  |  6 ++---
+ .../testing/selftests/bpf/progs/arena_race.c  | 12 ++++++----
+ .../selftests/bpf/progs/arena_spin_lock.c     |  6 +++--
+ tools/testing/selftests/bpf/progs/bpf_misc.h  |  2 +-
+ .../selftests/bpf/progs/linked_arena1.c       | 10 ++++----
+ .../selftests/bpf/progs/linked_arena2.c       |  2 +-
+ .../selftests/bpf/progs/plain_c_arena_htab.c  |  3 ++-
+ .../selftests/bpf/progs/plain_c_arena_list.c  |  6 ++---
+ .../selftests/bpf/progs/verifier_loop_need.c  |  2 +-
+ .../selftests/bpf/test_kmods/bpf_testmod.h    |  2 ++
+ 23 files changed, 110 insertions(+), 45 deletions(-)
+
+-- 
+2.53.1-Meta
+
