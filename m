@@ -1,121 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.60
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796833792;
-	b=qDlfzqKWJRYmQehvLEeFzoxKeCxrtSKeh+ZnLZt/uYZbciZuAFeRovi+bjpjC/EtumJB
-	 7Tfn6XOo9u7oMS/Znyefmc3ewHJo1XVya+E04pV+7XdSnSv8Tast06SrNZQjk9cf8TnVQ
-	 2gxGkPsKTkbkTMdjoKUcYtt+8wEW3ESTFyKv/3VtSzWcur+8dkj68eKjYbt+hUvqit7t1
-	 Jn0rePM6zG+9cK8mtZuYcuZrnwhzHsk6cjf0qPsLHGTXSOf9qfnf8zZC4ozHmKdtcWvJ+
-	 iPNdxb57c7c+sW4g1F+EaM9nnFdQryWlfgVnKrdjzxi5rfNu/3GmIHdetlEUttilD9A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833792;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=w/zZoHtW2LQMCwP8X700waY8uXQBnaAzW56L4jomc60=;
-	b=s8FbE+d+8tuGayp1iJwiB1PoevGJtweSrzHy+sQlIIWJmldwdL5kQfHgZXf7D2fL0qKi
-	 hZCrs89Xe6i0NOHRKADHE9+SXDafDMNJZpmE8DLMnTfRDQ9Zp3BPykMWJtqmlZdvy8au9
-	 jA5eCkz7OptaW3gxTxsYwlQgU0OAf/H/3G/zdeH4+e1U0+EOTAcBGGAWGyqGo//elgdTi
-	 ogeIwvMXmVFMIEitTHHhA9yKanL11mYFGIu9qdULTHVEjkKV9DFXzE2XH/p762ZrL3F0U
-	 PCHIvzueQZ5Mnn5lT0/A0ifSCJxr9lnqnHm6Q604eRRxN11P/7pWKu+EtCAO0yYWBuw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OEgXflCw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.60
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012060.outbound.protection.outlook.com [40.107.209.60])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796834314;
+	b=SK5CV18epLpvzZri3QmhBj5gYH/bxbg8Bkgv8Rat2yCbBkyso0lPqaW21Gko4oYwCxNc
+	 5r/KhaQFsJ8rtMYPvz7ZBTdH3X3SQod1527gjAQCrJgWSJx1jDaTLu/6j3UDxSAlLuD+y
+	 tpounOw6xKtYupcfYNQ8rN25mW1UmNVuz0I9Mii1RSu6OfbZhyO28Fq3ujLmr0k8BpfVo
+	 P6lxvjw6otufcfHvLOu1Y7fEKstFqZ1GothmEf++tHdWKr8Yic3Kd3uMSiFEFH6hXPkNj
+	 dWFC0/JOFa7urYeaBYo4RY+cl+ycthBU3aMZPal+/+PPNQK+c6aBUp/cUpGzOmDulVQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834314;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=YdQXulFWtnsJbfoKg+HZUS6+JYhV5JVs3NWnDbkWoDI=;
+	b=IyJtff34vgkseKmjkRKWZKKzbP4shtWckRQNSRUA1snqxozLhKW43aDn5PkcpsyUNHQB
+	 QCXzP3BEiHJYNhBeXTGMaSBUIOE6FRNdqGAHh5Em1CirgBXO3uyYG5k36bP2X2foE+XxF
+	 HhzAgsfB8CwocKEeNhsQeRIS28EMCI+d9EcwwTyg8UPwiR1jFrGY7CEleW5SpCPQIOMiU
+	 qmo11jKLmAOAND3ywZ+S02n9HoFXqAHhBUzl865+YjxPpj9eGQnRkJjXZvBGoA5fsfOSg
+	 SwZtRGS7VOCuHNa6Dk2Oy9N14HFR2RH4WFlpQ9dmNWaZOWhAWXdlkqalGBZsuvvU6ow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FDt+xNws;
+	arc=none smtp.remote-ip=209.85.210.200
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A96F606A31D;
-	Wed,  9 Dec 2026 16:29:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A96F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74FC8606A330
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 16:38:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74FC8606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OEgXflCw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XfxMqSK4n4zCJSJ/39qqDODqqsIXgD+C78pZKNnZWIhAfW1kx0q0oTmfX0lNoA7GyTQKriIY/mEH6tqEMUlOyhoQlwHUcBWgyCd3V/NiiIEBU835HmUip0iD5jZe+J2VbOEYNWjMunSGuICckqODdcfP4oOi6IgARX8Fbjm9zTI0Vz5O1AKWBrSSAlVTnlvnKaKqRcPz6qXawWUHOLGmlf1aBMikJbg4lMxtZAg2ewS5hfXvJiAVptMK+qMUax73MLBMxmRK5eT5sO8ZB5f/0AniCma/hdl9oyWixfahplJvtwHbYCOC7Qz5pO1TKDE1F0IBD1QpqVJaqdGbTuClxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=w/zZoHtW2LQMCwP8X700waY8uXQBnaAzW56L4jomc60=;
- b=tiWz88VGUfTCwbKuu+qPPDMrL7maFZR2v/sAU8eXpBvKoA6tFvM2tWOVfJvBCk9qOXu2PINtZYvvk0FbwBmjt9CQVSxpLVqRcOJTz7TzA7aGq1FzdJRMqE+GCcofcvMQL1vLBxLqrmWgrXNL5815yYQV9ONeiGDdUjWiekPiG+NUz6M0QUKB/MQWOelLfe2Eh1CrFiN45HhF1TOONtDpnR992MzqMjmM7WL8xWay/0U6kyfg6DkpQb5T37ujEncdthp7Jhb8IJzywbwR2lk1HJvwJs0RIjnm5nIzRC8hIGQxBl3uA9GH+Ej8M17E+Zmc7EGL/5KiEAq59qPVc72H7g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=w/zZoHtW2LQMCwP8X700waY8uXQBnaAzW56L4jomc60=;
- b=OEgXflCwiWH5Z1YzHpqViihdTD+8ptAFAUw614JVJHhPDaccB6VhtOzW9Cpp5C6SLfgtD5tFClH4WuPMyP/tJcqDHeWYYhqq5BsP5l+trujo+QeQmmU7GqhUyWVRa67sko7EnCuikbA1/VZPjNlh6pyuEp1+AGzaylNH24wj0DqrXZ+TVhMABw3wL23Ka42b4++7sz52rRpUgokwdLVH8cxKko6Ozyv6b6fRBVthRaqrCLbbri2nqAZaXOBwzZAVqUWhWDnVtpieP2QuMvStnncgpewExoIgzgZSZscu2NxcaUZhNFq4e9YgXEH0wKtcpTV+Rs2nFd0bvvrHRbvXRQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHAPR12MB999248.namprd12.prod.outlook.com
- (2603:10b6:610:2ff::22) by SJ0PR12MB6782.namprd12.prod.outlook.com
- (2603:10b6:a03:44d::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 16:29:46 +0000
-Received: from CHAPR12MB999248.namprd12.prod.outlook.com
- ([fe80::4972:8062:d74e:b205]) by CHAPR12MB999248.namprd12.prod.outlook.com
- ([fe80::4972:8062:d74e:b205%5]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 16:29:44 +0000
-Message-ID: <e930eb81-f215-4ab4-ad3e-8ae1c67a66b2@nvidia.com>
-Date: Wed, 9 Dec 2026 17:29:30 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 13/15] net/mlx5e: Test for XDP-only pages per
- RQ
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Magnus Karlsson <magnus.karlsson@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Donald Hunter <donald.hunter@gmail.com>,
- Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, Shuah Khan <shuah@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org, bpf@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei <dw@davidwei.uk>,
- Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org,
- kernel-team@meta.com, "Mike Marciniszyn (Meta)"
- <mike.marciniszyn@gmail.com>, linux-rdma@vger.kernel.org,
- linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
-References: <20261204162723.755897-1-bjorn@kernel.org>
- <20261204162723.755897-14-bjorn@kernel.org>
-Content-Language: en-US
-From: Dragos Tatulea <dtatulea@nvidia.com>
-In-Reply-To: <20261204162723.755897-14-bjorn@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR3P281CA0104.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:a1::20) To CHAPR12MB999248.namprd12.prod.outlook.com
- (2603:10b6:610:2ff::22)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FDt+xNws
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e2c860dbd2so4347b3a.1
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 08:38:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796834313; x=1797439113; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YdQXulFWtnsJbfoKg+HZUS6+JYhV5JVs3NWnDbkWoDI=;
+        b=FDt+xNwsTQs21/8r0jHM+AVdVeV0dDsfBa5s6/6iOakDUsw8YtgoxZH1VT4w2eoN+f
+         dvwdWchfbaGClCLh7Ih71qI9ZajPfdCg7v2zBvkKI6eu45DUfbm4NRyoiMa1T5zdxJt4
+         uPLMJVMxHFvDlx0qXDIBSf+pa55HNGVpnIZGa+TmMzjlaWskAFeXt4YrXDyOKa0K4pf9
+         NT/7cyUVwFRUYKONGbWqtwhLNQDmTGAaCSqUx4aK8RucabHS5OF1AgWJwmXxGY+aCqBm
+         BsPugQSJjWkq8NDFrqGB5DVgQxRQ+2io7kyGncRZ1FV/gsul84R8zHyBDZdi7GakOWqF
+         XA5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796834313; x=1797439113;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YdQXulFWtnsJbfoKg+HZUS6+JYhV5JVs3NWnDbkWoDI=;
+        b=LfA0OzNOJunYj8PyEazvZn+L6zmXtozsQiAR/cuemEyO9RxYHzfd0urLWVS4mjy8MR
+         rQbfTnLDsX7SZiqhgts8wLmdFIwMp3olV47O+e27hS4eIm78jTYeLEe7Q5Jcotu2IbFW
+         Iij3MiypbIEGFScG/P7QYPSN54Qgjn0BFVgUbh0KrdphYCWs/RDWHMLJwVzyXu6nqK4M
+         q2rOQS1tpW/MC9JHYMM1ON6nhh5Y+fz9lmnOowzJHrMa5YZ+1zVomBCsl39xrFkWcymJ
+         3WpHmus4IwZL1J5s6iUD4+5YZL075RrewhxRvsClkLcF6aiVzGoBXSw2jsjtSf2AUhdX
+         Inkg==
+X-Forwarded-Encrypted: i=1; AL+hErE/dgC6oVK5qoNlwwES04rRdIj2Gs8sf2jsyqiK7nJijvN8MBtiR/QXrG99INpcwJKOm9I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFF83k0ZHBuHRvG5n8fRFE1HObHXVIIBdZWkI5Q1iZKtzqe0k3K
+	xxoUb3uOGeMcm4A/8Y5M4KJTTGjKt9GB8lYknPLxsNL20JHzor6xXn9RPmlu9vV5DQtdWpXFJYd
+	1Akkiw3jWRekbtZgRX6f5yg==
+X-Received: from pjeq23.prod.google.com ([2002:a17:90a:657:b0:3b8:4a7b:e778])
+ (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:3a4f:b0:3a8:786a:cfed with SMTP id 98e67ed59e1d1-3b89d046060mr7854a91.37.1796834312451;
+ Wed, 09 Dec 2026 08:38:32 -0800 (PST)
+Date: Wed,  9 Dec 2026 16:38:20 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -124,115 +75,282 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHAPR12MB999248:EE_|SJ0PR12MB6782:EE_
-X-MS-Office365-Filtering-Correlation-Id: 07bd41df-8300-419f-8d99-08df5611a1cb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|22082099003|921020|261102123227099003|18002099003|261028144727099003|10067099003|261022075727099003|56012099006|261026140227099003|261022105027099003|261009223027099003|261021121427099003|4143699003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	+XFPqAOX8BJu/39Q7UtHlzq8S8nLLkgnURYybqvcR0fIpx0+ayQGDlF9fpWFmxceKOUogoJ9RQGTjdjlcmODXxd6CYWYvkDx+V/lDXBokqbPhlTgZcbv3V2m1i8d7Gu9WlcOgfq2Nsz6ZzraZ3TnK8i5v9hpDRiJBPndRusVs+1lfs3jG/0v33YTg4iCuOWuyumtzXXpnDxLywlmIzKs8xvFloTkzptRhqki/uiuJzc91ZjAN5DoTfeBuUhyIehERkFdSeOBcPblm2nAEXpsVrJPuIYGKtOQ3f20Xy04GzJpLL5HUauMJiBTCuNGFGRr1jXeoxJ1xUMgVlUa+m2a9BlL90qD0+Qs5Z8ScgMjjSTfT/dd6oRe9MI9nSdAD1Trauk9tAMHk2NlamdZjix/c+nOBlB9JcYMcoBbf1w2UmoHRh7xE2/homnjW7bAiwCWEFgvVmMWMvrBwsEEW2tGIQbD37H3NecKrs474VZ0jcry1zwyL18slTXO3WnrDT5BBKdJQ0vYbfnJxSIqceEay0d/mA9hLXM8Mm96GoB4wOo1d+vQ5+YiUt/J0TEn+6eKt9ovm2E90/KgWyk/jH6fz2yZaMirGXKQuhkgcZs9LOrjQhXMDgBD6tvgyYtgrLj4fSLPtZsXIUtxWQ1cAJ5vu16CKzbEW3/FoPSpT71G6U3iLR0KbcHy8sTRUl0uiNPJEKgqMdEuZv9Ir5deg0JWkg==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999248.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(22082099003)(921020)(261102123227099003)(18002099003)(261028144727099003)(10067099003)(261022075727099003)(56012099006)(261026140227099003)(261022105027099003)(261009223027099003)(261021121427099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bjJVTTBxdThMK2xadFEyQXFMdjhCTHBCVVltcTNtV0pzd25UZVJrcU9rb0NJ?=
- =?utf-8?B?YVc1VXhxdkZ3SWVzS3VseXA4L2VpekpWTVVFRmUvMi8vRUxIYllCTEJNZG9D?=
- =?utf-8?B?b3VlZXk5cVBCaWpLbGhyR2c1aDRhUk9BNXZZbzJFNTEvRXBPVW9kRWlHY0Ew?=
- =?utf-8?B?b0svRXBqNzlTVzhEdHhOaWVUaE1zNkFVQk0yd3p1ZDhLcG1sQldpdkhwdWNx?=
- =?utf-8?B?NGMzLzZwSFNkVTNTMXQ4KzNZd2htQkJyQzdOd1ZnbEdUK1JuUmdrUXFJRVlO?=
- =?utf-8?B?V3NvMkZUK3pVL3hscFI2WWlwUjdMbGkxSytsWTZ1eWhLT0NOVmNYSzdMZ3Bj?=
- =?utf-8?B?SHkxNkkrL1AxWGlqd3pmUUxpdGFyeXFFMlg1SnVlbG92VVJ4SXI3MjQ0Q1pi?=
- =?utf-8?B?NXhSQTN2cmdzamZrZmhBWE9reU1uWkczaWlZRTY4emRLWk9lZTJ4SlM4cGVS?=
- =?utf-8?B?THByWXNEOENEVXpqK0lBNSt3WExMNnR2ZGlYR1JybmRGRW9RazVGbWpiWWhp?=
- =?utf-8?B?OHpIZmVVQW9TdFROUC81SDZBZlNCS2FpSTdlSGovd0FzZ3k4NkZ5VHVhREpO?=
- =?utf-8?B?T2RrZWY2R0hpU1JTaVJDYnFyRXYybDBLT0dBZ1U4SkdoOU1WYjkrVS9JR3BU?=
- =?utf-8?B?b1VUU01xTDM4UTg2aG9Sa3dYekZPbUFaeUtSbXBJbmExTXBIaXlwcVNSS0t2?=
- =?utf-8?B?NWJWSlN1Vkl2Q3YvM3RmSEd4YUowZkoyOTIzWWlsbVIyVzlOZFpJbVo2MFVl?=
- =?utf-8?B?SUxRRU43QW1Ta1BJNWV1Q3ByQlZnVWc2RzlBQ3lwSVlxOXVXSmpvUTU4SDdq?=
- =?utf-8?B?czBTL2srajhoRE4xVkhWRlpUbVY2M29GY3MxMkFxTk1rQTNLL2xHRVo4SStq?=
- =?utf-8?B?MjByZzAyNEQrYm9HTzZPRDByaGJEMklLOTlLMVA1amNnOGwybFdITVRiMnRM?=
- =?utf-8?B?UEplbDQrYytxWDJORkpIWXIwWS8zU0ppUFNvaVBydWhCZ1hKamZMdWRSUDZx?=
- =?utf-8?B?eWNPOVA1czhnc0szeUU4N2VZMWpkTkpTRmRkZXJ5Sk12TVRranJuMldtWWZ3?=
- =?utf-8?B?bkcrc0hTbWNGcTFQWkY5eVFvb2p6NmZ6NE52L2NpdmJjbTA0Mm04RldaOUtE?=
- =?utf-8?B?bG5haW9MN3R6MGxXNHloUFM5V09IcElrZGhmV3M2WVVyNXNJQ3RhZEFGMTNo?=
- =?utf-8?B?SHBKazhLTVJjaUVIL0lEb0h3TEFxNTY1cmhvKzBXSGo3T0xtRjJlaVpOeVJK?=
- =?utf-8?B?WGU1TElXalJEOGdVMWhlV3FJN3RzdVNpMFRYWFBnWDZXVzFxb0hzbGFrVXd4?=
- =?utf-8?B?eW9OSzFVNWJaUXZIOEtVUFI0V1ZiWms5aWpSVmxDMG9HTDZlNVRLUFBWaVk5?=
- =?utf-8?B?Qll3TWsyZWhwYTJXYThVQmNKbmpTeVkrbnJwRVQ5RWJJY0N4U0dDRnFGT3h6?=
- =?utf-8?B?WlFvaGtmRmFDUzJTWUlPS3NXTXNUbERGdDJmaWJpZGh2b2kxUlRTa3hQcnJk?=
- =?utf-8?B?UkRqdWJWaXJpU2M3TDNoS1Y0aVZBK3FoU2tDVkFSSGxNVWZlYU1MRjh4aG9s?=
- =?utf-8?B?YVMyUVhMU201MXVFUWl2ZEtZOEhKNnpNUFhsOUVyUTlmQ1IvMGtFRGR5QXhC?=
- =?utf-8?B?VG96b25TbXdzamU5eTlNL3MrZFBZTnVMQithcEZZaTJPNGRJMHlraXY5dEdR?=
- =?utf-8?B?dVhFNlJ4WTNmZDR4T0oraXJFenFnaUlhNVhSY3htSExwR1l4dEpvT3RmdWZV?=
- =?utf-8?B?dEc4Ny9uamNNU3BkTG1YTlhIMlh6Q2kzUFIyUEZnQ3dNQTczZGNzR3V2TjZI?=
- =?utf-8?B?TG83L0dnV2NjQ3RCcUwycGFwQnJRMWJ4ZktmN2pCV2RCcndhUlRkckxiYmxF?=
- =?utf-8?B?OUUrSFppSGNDL1Ywcy9BOUJFUVN5bUFyMnJPYlNUUGdUaFYvY251bFZoQTdy?=
- =?utf-8?B?c3FIS1NreFluRlJhb20zUGZha2NrYmJvMnFRR3ZFdEpyTGx4TFlJRys1R3Yr?=
- =?utf-8?B?ZTM4eUxnV09EK1NvSTZ2dDVCYXRVWjNhWERuWExZRURLTGxOVVBJY01iL1RM?=
- =?utf-8?B?SU43cTU0eVlhQlBvM2JLWHdmQzIrSkthcGpkanhnT0dwdFJHbE5xUVU3eWhS?=
- =?utf-8?B?K1ZwdDI2YXdxUk4zUmVhWUE5T3hlMXRLSGtvRlFMMGtTaVZrQmNEdWhPYzA4?=
- =?utf-8?B?ZS9RSHo2dE1HdncyR1EvWS81dkZyUkpZRURmMXc1ZWlQZEhZcVhYWk92Qllm?=
- =?utf-8?B?eDQ2bGxJNi9jUXFHQWNtN0hITzlGUENlclhudHUyMU1QbWRVNmp5TEZGWnZ2?=
- =?utf-8?B?OEMwZjNLM0FZdFB2U3Jwb1BoZDJRS3U3QjJsdmQ0Vi9SZi9RT1Nndz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 07bd41df-8300-419f-8d99-08df5611a1cb
-X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999248.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:29:44.0822
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: WIVstkS5+XXE1T2X2LPiHT7zoR27rdJ4jNipz8hHyq7LHmApj9Dz2fV2oOiQffTwz9tAIB7hQ4rDJsbwvKPblw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6782
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209163830.476066-1-jthoughton@google.com>
+Subject: [PATCH v3 0/9] uaccess: Refuse and warn on user accesses when
+ current->mm is NULL
+From: James Houghton <jthoughton@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>
+Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Laight <david.laight.linux@gmail.com>, 
+	David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
+	Dinh Nguyen <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>, 
+	David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
+	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org, 
+	James Houghton <jthoughton@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 04.12.26 17:27, Björn Töpel wrote:
-> Before this patch, the linear striding RQ handler tested every page
-> for a net_iov, to skip the prefetches of XDP-only pages and to release
-> them after their last stride. RQs of system pages never get a net_iov,
-> yet the test, and the values it keeps live across the program call,
-> cost native XDP 7 instructions per packet on every RQ.
-> 
-> An RQ gets an XDP-only provider only through a queue restart, which
-> allocates new RQs, so whether an RQ receives into net_iovs is fixed
-> when its page pool is created. Make the choice once per RQ. Build the
-> linear handler in two variants and give an RQ the XDP-only one when
-> its pool has such a provider. RQs of system pages then run the code
-> they ran before XDP-only providers existed, and provider RQs skip the
-> test as well.
-> 
-> Binding or unbinding a provider restarts the queue and so picks the
-> handler again. Swapping the program keeps the RQs, and a provider
-> needs a program throughout.
-> 
-> Signed-off-by: Björn Töpel <bjorn@kernel.org>
-> ---
-> [...]
->  static struct sk_buff *
->  mlx5e_skb_from_cqe_shampo(struct mlx5e_rq *rq, struct mlx5e_mpw_info *wi,
->  			  struct mlx5_cqe64 *cqe, u16 header_index)
-> @@ -2398,10 +2437,11 @@ static void mlx5e_handle_rx_cqe_mpwrq(struct mlx5e_rq *rq, struct mlx5_cqe64 *cq
->  
->  	cqe_bcnt = mpwrq_get_cqe_byte_cnt(cqe);
->  
-> -	skb = INDIRECT_CALL_3(rq->mpwqe.skb_from_cqe_mpwrq,
-> +	skb = INDIRECT_CALL_4(rq->mpwqe.skb_from_cqe_mpwrq,
->  			      mlx5e_skb_from_cqe_mpwrq_linear,
->  			      mlx5e_skb_from_cqe_mpwrq_nonlinear,
->  			      mlx5e_xsk_skb_from_cqe_mpwrq_linear,
-> +			      mlx5e_skb_from_cqe_mpwrq_linear_xo,
->  			      rq, wi, cqe, cqe_bcnt, head_offset,
->  			      page_idx);
->  	if (!skb)
-Is this really worth it? You are trading code size + retpoline overhead
-for normal code paths for a small optimization.
+Hi everyone,
 
-If you really want the optimization, a helper with static_unlikely
-would seem better...
+This series comes out of a set of bugs that were found in KVM where the
+kernel can sometimes write to a random process's user memory[1]. Sean's
+KVM fixes for those have since been merged, e.g. commit 2520694e6048
+("KVM: Reject user accesses to guest memory if current->mm != kvm->mm").
+They are still required with this series, as they also handle the case
+where the VM is destroyed from another process, which this series can't
+detect.
+
+We hit one of the KVM bugs in production, and it was challenging to
+debug. This series makes such bugs, where the kernel is doing uaccess
+without an mm, much more obvious.
+
+The beginning of this series includes fixes for similar bugs found
+through static analysis with Claude Opus 5.5.
+
+v3 changes where the check lives back to how v1 had it.
+
+ - The check is back in the user copy helpers (copy_{to,from}_user(),
+   the unchecked __copy_*_user*() accessors, the iov_iter copies,
+   strncpy_from_user() and so on), which do a whole copy anyway. That's
+   where the KVM bugs were.
+
+ - The user nofault helpers (copy_{from,to}_user_nofault(),
+   strncpy_from_user_nofault() and strnlen_user_nofault()) will fail
+   without an mm, but they won't WARN.
+
+The access_ok() and masked user access checks from v2 (originally
+suggested by Arnd[2]) have been dropped: they add overhead to hot paths
+like get_user() and break branchless masked access (Christophe, David
+Laight), and some callers (e.g. drivers/perf/arm_brbe.c) legitimately
+use access_ok() purely as an address-range check without an mm.
+
+== Introduction ==
+
+Accessing user memory from a task that has no mm is always a bug. This
+can happen from a kernel thread that is not using kthread_use_mm(), or
+from a task that has already gone through exit_mm(), e.g. when the last
+reference to a file is dropped at exit and its release handler runs
+from exit_task_work(). For example, KVM's nVMX code could write to guest
+memory while a vCPU was being freed during VM destruction[1], and other
+drivers may have similar bugs.
+
+Such an access does not reliably fail. The user portion of the address
+space belongs to whatever mm happens to be lazily loaded, if any. If
+the access faults, the fault handler refuses to handle it and the copy
+fails, but if the page is already mapped, the access silently reads or
+writes another task's memory.
+
+== Fixes ==
+
+Patches 1-5 fix or prepare places that would access user memory without
+an mm, or that would otherwise trigger the new warning:
+
+ - Patch 1 makes xtensa and nios2 implement 8-byte __get_user() and
+   __put_user() with raw_copy_{from,to}_user(), so that the generic
+   kernel nofault accessors, which use them on kernel addresses, don't
+   hit the new check.
+
+ - Patch 2 fixes btrfs's io_uring encoded read completion, which copies
+   to the submitter's user memory even when io_uring runs it canceled
+   from a kworker, e.g. after the submitter exited. (The equivalent
+   scsi_bsg fix from v1 has been merged.)
+
+ - Patch 3 makes the sleepable BPF user copy helpers fail when
+   current->mm is NULL, e.g. for bpf_wq callbacks or lsm.s programs
+   running from kernel threads or exiting tasks.
+
+ - Patches 4 and 5 make stack_trace_save_user() (ftrace's
+   userstacktrace option) and get_perf_callchain() (bpf_get_task_stack()
+   on the current task) use is_user_task(), so that they don't unwind
+   the user stack of PID 1 before exec, usermode helpers before exec,
+   or tasks that have gone through exit_mm().
+
+== The New WARN ==
+
+The rest of the series makes user accesses WARN_ON_ONCE() and refuse the
+access when current->mm is NULL, except through the user nofault
+helpers:
+
+ - Patch 6 makes the user nofault helpers fail quietly when current->mm
+   is NULL, before they call into the uaccess helpers. Many of their
+   callers, e.g. BPF's probe_read_user*() and bprintf helpers, probe
+   events, event filters, synthetic events and powerpc's BHRB decoding,
+   can run in any context, where a missing mm isn't a kernel bug. The
+   few callers that always run with an mm (e.g. btrfs's tree search
+   ioctl, or reading the PC after an exception taken from user mode)
+   lose the warning, but can't realistically see a NULL mm.
+
+ - Patch 7 adds the check where the user copy helpers already call
+   should_fail_usercopy(): copy_{to,from}_user() on all architectures,
+   including with masked user access, the unchecked
+   __copy_{to,from}_user() and __copy_to_user_inatomic(), the
+   user-backed iov_iter copies and strncpy_from_user(). It also adds it
+   to __copy_from_user_inatomic(). The unchecked accessors rely on an
+   access_ok() done beforehand, possibly from a different context, which
+   is the path KVM's guest memory accessors took. I'm preparing a
+   separate series that removes these accessors, as Arnd suggested; I've
+   uploaded a draft here[3].
+
+ - Patch 8 adds the check to strnlen_user(), check_zeroed_user() and
+   the iov_iter routines that call into architecture-specific copy
+   helpers.
+
+ - Patch 9 moves the WARN_ON_ONCE() out of line into a single __cold
+   helper, uaccess_warn_without_mm(), while keeping the current->mm
+   check inline. On architectures that inline user copies, this saves
+   44 KB on arm, 19 KB on s390, 16 KB on arm64 and 7 KB on loongarch
+   (and costs +25 B on x86_64). Full numbers are in patch 9; with it,
+   the series grows vmlinux by +919 B (+0.002%) on x86_64 (defconfig +
+   KVM) and +24,601 B (+0.057%) on arm64 (defconfig).
+
+What's not covered: paths implemented entirely by architectures, e.g.
+get_user(), put_user(), clear_user(), and direct users of
+user_access_begin() or masked/scoped user access.
+
+The check also cannot catch a valid mm that isn't the one the caller
+expects, e.g. when a file's release or ioctl handlers run in a
+different process than the one that created it. Code that keeps user
+addresses belonging to a specific mm still has to compare current->mm
+against that mm itself, as KVM now does[1].
+
+== Performance ==
+
+I measured the overhead of the new check with syscall microbenchmarks on
+a two-socket Haswell server (Xeon E5-2696 v3, PTI enabled). I compared
+v7.4-rc5 with and without v2 of this series, which checked in
+access_ok() and the masked paths unconditionally. v3 checks strictly
+less.
+Each benchmark runs in a tight loop pinned to one CPU, 10 times. The
+numbers are the median kernel-mode cycles and instructions per
+operation, from perf stat -e cycles:k,instructions:k:
+
+                                  v7.4-rc5            + v2
+  benchmark                     cycles  insns    cycles    insns
+  getppid() (no user access)      1293    266     -0.9%       +0
+  read(/dev/zero, 1B)             1434    501     -1.0%       +5
+  read(/dev/zero, 64B)            1442    509     -1.4%       +5
+  pipe write + read, 8B           3165   1627     -1.2%       +8
+  fstat()                         1547    705     +1.7%       +3
+  uname()                         1439    484     +0.6%       +3
+  getrusage()                     1928   1283     -0.5%       +3
+  rt_sigaction()                  1348    492     +0.7%       +7
+  poll(), 64 fds                  6816   8000     +1.1%      +11
+  readv(/dev/zero), 16 x 8B       1913   1921     +1.7%     +100
+  signal delivery + sigreturn     7038   4329     -0.2%      +21
+  pipe ping-pong, 2 tasks/CPU    14634  12985     -0.2%      +19
+
+The check adds about 3-5 instructions per user access (loading
+current->mm, testing it and a branch that isn't taken), so the
+readv() case, which makes 16+ small user accesses, adds about 100. I
+couldn't measure any change in cycles: the deltas range from -1.4% to
++1.7%, with no consistent sign, and are within the run-to-run spread
+(0.3-5%). Wall time didn't change measurably either.
+
+For comparison, I also measured making the x86 lazy TLB mode eager,
+i.e. making enter_lazy_tlb() switch to init_mm, so that a task without
+an mm couldn't reach any user mapping at all. I tested it with and
+without an exception for the idle task, and counted system-wide so
+that work done in the idle task and in kernel threads is included:
+
+                                  v7.4-rc5        eager       eager,
+  benchmark                     cycles  insns                idle lazy
+  pipe ping-pong, 2 CPUs         28814  18794    +5.8%/+408   0.0%/+26
+  1us nanosleep() loop           13775   8616   +10.0%/+244   +3.5%/+51
+
+Each time a CPU goes idle and wakes up, the eager switch costs about
+200 instructions and 900-1400 cycles, even though with PTI the CR3
+write on kernel entry is already paid. Keeping the idle task lazy
+recovers almost all of that. Switching to and from a kworker costs a
+similar amount per switch, but that was too small to resolve with a
+schedule_on_each_cpu() benchmark (under 1% of the ~180k cycles per
+operation). Without PTI, the eager switch would cost relatively more.
+
+== Testing ==
+
+Build-tested on x86_64 (defconfig + KVM, defconfig without
+IA32_EMULATION, and allnoconfig), i386 (defconfig), arm64 (defconfig and
+allnoconfig), riscv (defconfig), powerpc (ppc64_defconfig with KVM HV),
+arm (multi_v7_defconfig), s390 (defconfig) and loongarch (defconfig).
+
+As in v1, I have a reproducer only for the bug that patch 3 fixes: a
+bpf_wq callback calling bpf_copy_from_user(), which triggers the new
+warning without the patch, and fails with -EFAULT with it. I ran it on
+v1; the code in patch 3 hasn't changed since. The other fixes are only
+build-tested. Let me know if you'd like to see reproducers for them.
+
+I fuzzed v2 with syzkaller on x86_64 (syzbot's upstream KASAN config,
+nested VMX enabled) for about 11 days in total, before and after
+rebasing onto v7.4-rc5 (over 80 million programs). syzkaller didn't
+trigger the new warning, i.e. it didn't find any other path that
+accesses user memory without an mm, despite the check being in
+access_ok(). v3 checks a subset of the paths v2 checked, with the
+nofault callers' mm checks moved into the nofault helpers themselves.
+
+== Changes in v3 ==
+
+ - Make the user nofault helpers fail quietly without an mm again, as in
+   v1, instead of checking for an mm in their callers that can run in
+   any context (Alexei, Arnd, Steve).
+ - Move the check back to the user copy helpers (as in v1, except
+   __scoped_user_access_begin() is no longer checked), rather than in
+   access_ok() and the masked user access paths. Checking in access_ok()
+   impacts hot paths and breaks branchless masked access (Christophe,
+   David Laight), and some callers (e.g. drivers/perf/arm_brbe.c)
+   legitimately use access_ok() as a pure range check without an mm.
+ - Pick up some Reviewed-bys from Arnd (thank you!).
+ - Add Cc: stable@vger.kernel.org to patches 2 (btrfs) and 3 (BPF).
+ - Bring back the out-of-line warning patch from v1 (patch 9), which
+   saves 7-44 KB on architectures that inline user copies (arm, arm64,
+   s390, loongarch).
+
+v2: https://lore.kernel.org/linux-mm/20261202023920.595207-1-jthoughton@google.com/
+v1: https://lore.kernel.org/linux-mm/20261026215226.3713941-1-jthoughton@google.com/
+
+Please let me know what you think. Thank you!
+
+[1] https://lore.kernel.org/kvm/20261001202234.3794060-1-seanjc@google.com
+[2] https://lore.kernel.org/lkml/32fad21b-5bad-4640-97df-ef0f638cd9e9@app.fastmail.com/
+[3] https://github.com/48ca/linux/tree/no-unchecked-uaccess
+
+James Houghton (9):
+  xtensa, nios2: Don't use __copy_{from,to}_user() in __{get,put}_user()
+  btrfs: Don't copy encoded read data to user memory when canceled
+  bpf: Fail sleepable user copy helpers when current->mm is NULL
+  stacktrace: Don't unwind the user stack without an mm
+  perf/core: Don't unwind the user stack without an mm
+  uaccess: Fail user nofault helpers quietly when current->mm is NULL
+  uaccess: Refuse and warn on user copies when current->mm is NULL
+  uaccess: Refuse and warn on more user accesses without an mm
+  uaccess: Move the NULL mm warning out of line
+
+ arch/nios2/include/asm/uaccess.h  |  2 +-
+ arch/xtensa/include/asm/uaccess.h |  4 +--
+ fs/btrfs/ioctl.c                  | 10 +++++++
+ include/linux/uaccess.h           | 47 +++++++++++++++++++++++++++----
+ kernel/bpf/helpers.c              | 11 ++++++--
+ kernel/events/callchain.c         | 12 +++++---
+ kernel/stacktrace.c               |  8 ++++--
+ kernel/trace/bpf_trace.c          |  4 +++
+ lib/iov_iter.c                    | 12 ++++++--
+ lib/strncpy_from_user.c           |  2 +-
+ lib/strnlen_user.c                |  3 ++
+ lib/usercopy.c                    |  9 ++++++
+ mm/maccess.c                      | 35 +++++++++++++++++++++++
+ 13 files changed, 140 insertions(+), 19 deletions(-)
 
 
-Thanks,
-Dragos
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
