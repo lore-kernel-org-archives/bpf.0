@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807407;
-	b=s3YN95SfBqlD7gRBEYSFdcAv5bv7YKCnrEqS0mdI0FkJ1SOmHGVbQuazs560FvDg16ec
-	 VGARXWp0jFg1Dmk9QwuZTpDSTL7JEu/qSnThff8JupMZp6NKO1WT2EFhsm0ecTOJwLI9c
-	 j4JzA7nEY0SdSFZYU3wO3cMmaNevxth2UTsFohjqzoUmeol0QxsTFRiSIfFgeZnwOuLs+
-	 zGkT6KnE8jy/9kN5VNDl44AeN4p85zJG430cilZDUb+FNPU/yFuyNb12Qytewl3u+1R8V
-	 14m1XusL2kmkWgqPP9MBk8prJvkJd0NIHk+WlIlNvJQ167sxpDIJop1E16+rYcckE8Q==
+	t=1796807411;
+	b=HyPJX7d2vvzMT/gIL3tx4hc8ytvD5r8SF/pJMNTlV/pXRZY5ykgpyXY0oxFphAp+opnr
+	 i8m/l8Mt9hzubChfXpMB04Goi77Kmiq/P/WpXPiekCW2yU1mp7RiIzo+iKey6xAUywvcn
+	 UHaFmXt+/eqcPoO+pjl1JdYtXE4PZ2Ie5Ax+Ki6yA0168FZiRFWqjWv15o58EyvDmEPx/
+	 x6EiLdHrpnUrLrqzC+3R1z742/GlCzSgQzipUi6izoZnjTQQMydwfy3QVfMoVurZ1ZzpN
+	 eEchxr3cGCcNNfWfXjBLzS1Fa3pyju1qkdragYFm2T+xZqBSg+xvFFGlIzsyBvyg/WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807411;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AeRdhhb+F2KWZM8WGWoJ9U/aBLG55KVkgeyvHOQQw/E=;
-	b=RL0PbJj8O8u54mfo/tsci4BWJfwKQQJb5T16fAwuPnZW8icEgZSfl2ItO8jXTVas4Otu
-	 yXCFkT5ZnQLw50CyDaMV8I80QG0GdJYDOEVaEzN9tr4ZKsg7ghGPeWNElgR0RpW9VzbKl
-	 /tuDnCjnY9RW1xf+s0yS6dV3IWLF5GO2pxoKqiZYbwtyek3E2dKy7DWI3ETfy4EwsI+ID
-	 QWVANInxDF7fI7f0UekGMjfV4/RSJDlvHZ7klpCQHG/l9l3knElMns5o4bqv/zsrzkOky
-	 O1KxuXyYaShMJlQ8CDPWNfzDBbAYEJLDXWf/O0KPonL3FoVxn4R3Cag4gWvkJzOoOdg==
+	bh=JeT39qFxSpTcfW3CUoxscmlWIOQj9UTNe79Semjddcc=;
+	b=ajclUukkiT2EhWHAtG02T+XTLVY6f73U0RY2L9AWAMhq7Gku6mNyAWYncIGjWH0M41qG
+	 PdHDpg0/uQenqXQ8eyH5bg5q66tqw2kyJFwdcXdgMlaHBnFa+OvLM59aP8USDZAd3hVyn
+	 qX8mUeTQXIZQMcXBebeORSpiiU7R71SnpEcBNLZUxcaoYWgCBByGQhneaDK+gSqk0vw//
+	 VDM4S+U60Zzcl/rEGH1A2Ltg4pEfjQIFZi6ELcmOqxxj8m6lyNbDAoG2KV3oapwMZL0z2
+	 0R+1kO6M46nsbIlLQIVEDGwKKDvJRh6jfHslhyRun5S7xAfLBHu71Y0ztFoKTrR3Rxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WHhzcBVt;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0aUfwwX6;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB36606A31D
-	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 09:10:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FB36606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC1E606A32D
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 09:10:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDC1E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WHhzcBVt
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3874cf7625cso944437eec.0
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 01:10:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0aUfwwX6
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5ffcf160dso398491c88.1
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 01:10:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796807406; x=1797412206; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796807410; x=1797412210; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AeRdhhb+F2KWZM8WGWoJ9U/aBLG55KVkgeyvHOQQw/E=;
-        b=WHhzcBVtPRTFTxMhbJhLFkZqdjtKchV4XdgG3TCx7fY14QZX4QISRlsjlduod0tTr4
-         LXh6P9aZtwB7ndeqj6lfZJ05bQ5KT6dZlP9JvoZPNcQqYlI6MOXH4F/Dl2H6q1Xb91Kf
-         na6et2dOcmtkMKhXM2C6NjwobMoPd8CbeY/o+bipGnyfXJYhmQEmZjg4Ea0oj8XMfhf6
-         H2kz9y/lKLBf7uHHc5N3s2B0pOydh5GiUm1Xziw1kKnn823lJdGE3EUTKY+vOORSldFL
-         9TmVnaqswDCMEZvr3t1fsN8IZuWRTem0MiLilvUBqDCb5ZawX/eN627uSj9jKtfEiDfY
-         4dRQ==
+        bh=JeT39qFxSpTcfW3CUoxscmlWIOQj9UTNe79Semjddcc=;
+        b=0aUfwwX655yEClcdLZFf+M+EcIapQc4gAk4yVMBLNyC5y3NW8ce0Mh30/uhshD6tO1
+         NVO03Jf5I6Hd2immhIJXa/ImORMiRkR3/oFI/QPGE6A5koQjUjF0uyxBARTDeHv1cp2Q
+         24jq+8JzK7daxLx+dm5UWvX7y/5KFD0xbcRpJSjr3xLkARpB1VssN7Y4J6tLGa0hobkf
+         L2qdGnymLwrp3/jrTs+pF+xLJZYjRnzVXFLC7b5o6pW+KqXiGwKihbDuohewuV+w7+8y
+         tIJLmAi0pdnfSE1yl+/UbMogaRUex9XKgwnU7OdtGy7dc09WZ6gJUaqzMFPVc5KNydz4
+         kn/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796807406; x=1797412206;
+        d=1e100.net; s=20260707; t=1796807410; x=1797412210;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AeRdhhb+F2KWZM8WGWoJ9U/aBLG55KVkgeyvHOQQw/E=;
-        b=ENlNWOMTF/jUylDDf6IzFMY5zphTEcememK9ePSPF2YOxeRBpEOexiPqskipGLVIfG
-         MQ9Y+0XIutoWPDps/BuOMbmC6PAG9vk1QwmJohjXXLJy9lVJDPgKz6Sy6rpFmQiy9/fe
-         qLQPJYYLW8BzrM3S2cUt9xo9GbpK13wPULOy0ji910/V69lEiUkhPPIChuK5EBar1N9+
-         wB0fIlXTTaWQ4LQI/ev9BW0Tu+cK18D1nE1JdrmaEWP2HndewH0lYMJz8h211R7VCNBg
-         lrXDq9FoQdhbG6iN0Tna5hqbnkjCH0Wl40zMyySOS3oP4ncyI3Ewzn2daLvGT5uQGXOx
-         yQpg==
-X-Forwarded-Encrypted: i=1; AL+hErHmcddOHQV6yWT3NvaOBIVGPYg5cvZWfeQ9NdFBWUFuJyM0rRo7tyfEFq8AUMbe0k66a3E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgU/dqlH9YwLAoVjFaN+LJnoaYEsrjBY5YnNdK6zqSCk7/zHup
-	xBxIoV8b/Erhx9y25biCU2Gwlw6JB5j2+OC4iUx9e7r53JFU6ybdpjMU
-X-Gm-Gg: AZFdTZdqDnEzc9Lq56TeLI5WFU2hKEATzKO5DEVLhoETSpxNZuvvxcJjBxn9dJWoP60
-	lWiynFdOqYxowaeHA52gFAYPNcSrB7vSZm+Uid/aD0zcWwIXisYodcLYDxf3x03oRZv2z42xMdY
-	s9dppPk4L8K0lsmMxIDyZtn3ftt1XWBE2E17QF73XQXSw6zkEbHIQML091rHvzgEWZd0yr98n0G
-	uegcBX6rxBuZoE3zKBqPfr/RztNOYaYvCuSTFVHcFeJJyBnOCj0yA1dZhPAkyjhI7dVmi8+i8Pb
-	wNfe/znElk3FD7GglCWarJpr9Eqk3zGWJx+6epKnRochwvzUwZ6w4g5RItGuAjSRkSMKjdYOJMN
-	/G6G0Rk+/zvLTMH1FY9K/IvmJSVa9aPsQ0spjfG7GpTghJh3I3GIu9VinujjJQlb73tWC0g78Mi
-	v5SdyDaa2L/D8Wby2hiPXEGY+nd4iYZjLtTwDZAd+v+TgOPArvO9VALB8X8jXX3Z8rm+bk8d8LZ
-	VCvsAA4aliZzHM4iJIzCwmQuegB4S5D0DICY/cE3zPvmXM4OKd7V9f5q2eS0HGQOwyy12lGVwQC
-	oZTyzcGRNF3X5hM9pMM6ytSqGRUKn5S+1BAxSS8FmfOpVq0EatT0utfcBcp6v2D4M/mfaIarhuw
-	+KzOvy3gcEh5ALN0KF55u0+j5OLRZOaB/Vy84XWy14Egd9ls1J6RSFvcin4PoHC14XDiOXWhPfw
-	==
-X-Received: by 2002:a05:7300:8416:b0:387:490c:a366 with SMTP id 5a478bee46e88-389bc5edb7fmr2125864eec.41.1796807406313;
-        Wed, 09 Dec 2026 01:10:06 -0800 (PST)
+        bh=JeT39qFxSpTcfW3CUoxscmlWIOQj9UTNe79Semjddcc=;
+        b=NuPu4i6tih7aVMSu22eKMXkQqXfQ34tWtJaRzgEzGz00mZAJ1MUs+jkF3zxlXgCqpz
+         LI5o2jxgsssDHn28QCrptRTz8JAIl/GhqLO3wzGytcvOh7gC0rwK37am33m4ZT2J/MR0
+         4P1lM8OcgSyRcOuok3RwDGnVrqSdXfs4EV8DIEFY1HdeW/BI47N5W4tyG1F0wyLCqdK2
+         iw8PfWI2r1pFXKyfH0LjseWHZP17ple7lFCPN6QIvtXYd763f0lfLMpMit+kYgQclLaB
+         b03Tfp7+UgwE4C8HANfS5msksN+wsebIf+rCCjC1raC0mYRzyKfAtJnOgN5enCcnKSOk
+         IKoQ==
+X-Forwarded-Encrypted: i=1; AL+hErFBVlPO6XW4uz5SZ2FjcLRtS5SG6KphayzHB1UlBq8NzpLpc2bJ2w0o7m/A1yzMwaqZ7Ts=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ZHwtPae9n26NnQzNWWpgOQoWcaZvr3RB2ZrZwvNgNR+3oIt6f
+	cZLosRETRwKpe/WRjmrxy9P3dXegIERH/G+5AjGXOR2pt6Qis1A778VE
+X-Gm-Gg: AZFdTZecFfkjNYOrUAODDYLLi+3rCXC6sHWBL3hinMB8lf6eAW4a+N0D87CJ9AAtMpY
+	70HwNol5hSNgSGdeIPhhh5kggVQKvfUOvS9SSuaAvfceCMENIwVJk8SOQGsdlxs3Ye5/FTTzeoa
+	8ggJug/UgaJPB2IvnIu75zEO6Gh2DcWPYpZhHAnH5iUMZYO1dM6E/GOwh1O5qJIpHqgSxSXQ7dO
+	5H5PCkgFq/fCfjjS8UPvNKm0XRGgN/5m4gh6WnChVx+5KQ6dHFzsEiIJ9oRZKkCa42qVOPvCRVF
+	7oqSvehEC4ho1qnhdY58ruq3kUBsOrexY5+3dmbvtsvjWSvfFvwUlUXbwy2JDWmibIPqI+wegCJ
+	gFh3OuTRkv5qM6xYF7aZN7lOAEYU8xpWFC+WRF/VC5zfNJ1ZqOWN/yuFmTRFI1uokVZY+Yx/Mfx
+	zcwQS8IKYfM8akjUWQrH9rzRbhCMlwfsLyVZoYvrN+Yo1v6PRw9dNH5rgcb9AiOUXMAleSpM2Ez
+	GIBIzh69syUqhwr5ykpX3bUN5SqY9ROj92jC1zfZDfvkYZYjQZhBKklHLLTe3H5r9ARIEPnnfiN
+	Y5PZrfEi+69lJBC/fZZNX64qr7tsBsPbKpjc/ERn+qvWFXiT7Cq0AS+nR/f1AKLZWiUTEFKZeH7
+	obDaq3/lExYWwRxHKMxj2UNoLfBH5HOlMxSV+dSPeKqeaj3szJIRrDqRe2+QL1a7cX9jagw2/2z
+	w+Y9sLgResYZ1ZTev8ar4=
+X-Received: by 2002:a05:701b:250e:b0:1b5:c931:c2e with SMTP id a92af1059eb24-1b5fe82cf48mr1671752c88.17.1796807409997;
+        Wed, 09 Dec 2026 01:10:09 -0800 (PST)
 Received: from localhost.localdomain ([38.114.108.154])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befe690csm5812060eec.28.2026.12.09.01.10.02
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befe690csm5812060eec.28.2026.12.09.01.10.06
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 01:10:05 -0800 (PST)
+        Wed, 09 Dec 2026 01:10:09 -0800 (PST)
 From: Jason Xing <kerneljasonxing@gmail.com>
 To: willemb@google.com,
 	magnus.karlsson@intel.com,
@@ -94,9 +94,9 @@ To: willemb@google.com,
 Cc: netdev@vger.kernel.org,
 	bpf@vger.kernel.org,
 	Jason Xing <kerneljasonxing@gmail.com>
-Subject: [PATCH net-next 6/8] xsk: group the members of xsk_buff_pool written by the zero-copy NAPI threads
-Date: Wed,  9 Dec 2026 17:09:31 +0800
-Message-ID: <20261209090933.58563-7-kerneljasonxing@gmail.com>
+Subject: [PATCH net-next 7/8] xsk: put cq_prod_lock of xsk_buff_pool on its own cacheline
+Date: Wed,  9 Dec 2026 17:09:32 +0800
+Message-ID: <20261209090933.58563-8-kerneljasonxing@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261209090933.58563-1-kerneljasonxing@gmail.com>
 References: <20261209090933.58563-1-kerneljasonxing@gmail.com>
@@ -111,76 +111,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In zero-copy mode the NAPI threads write three members of the pool:
-the Tx NAPI thread updates reclaim_descs and tx_zc_pending_descs in
-xsk_tx_commit_batch() and xsk_tx_completed(), and both the Rx and the
-Tx NAPI thread flip cached_need_wakeup through
-xsk_{set,clear}_{rx,tx}_need_wakeup() at the end of every poll.
+In copy mode the skb destructor takes cq_prod_lock for every completed
+packet.  Which CPU runs it is up to the driver: drivers that
+skb_orphan() in ndo_start_xmit(), such as tun, loopback and virtio_net
+without napi_tx, run it right in the sendmsg() thread; virtio_net with
+napi_tx runs it from the sq NAPI or from virtnet_poll_cleantx() in the
+rq NAPI; veth runs it when the peer consumes the skb, in a softirq
+scheduled on the sending CPU. In none of these cases is it tied to
+the Rx softirq of the bound queue.
 
-The group is called txrx rather than tx because of cached_need_wakeup:
-on drivers with separate Rx and Tx NAPI instances, such as virtio_net,
-the Rx poll dirties this line while the Tx poll reads reclaim_descs
-from it.  The application also reads cached_need_wakeup from
-sendmsg(), recvmsg() and poll().
+The Rx softirq takes rx_lock and updates the free list for every
+received packet, so the two must not share a line.  Nor can
+cq_prod_lock join the zero-copy NAPI writers, next to
+cached_need_wakeup which sendmsg() reads on every call.
 
-Move them into a xsk_pool_write_txrx group on their own cacheline.
-
-The group uses the _aligned() markers so that its end is padded and
-the Rx members that follow start on a fresh line.
+Give it a ____cacheline_aligned_in_smp line of its own.  It is not
+made a group: there is nothing to group it with and no size to assert.
 
 Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
 ---
- include/net/xsk_buff_pool.h | 10 +++++++---
- net/xdp/xsk.c               |  8 ++++++++
- 2 files changed, 15 insertions(+), 3 deletions(-)
+ include/net/xsk_buff_pool.h | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/include/net/xsk_buff_pool.h b/include/net/xsk_buff_pool.h
-index 614e357ea670..a05ee71edb5d 100644
+index a05ee71edb5d..5e0dd5992209 100644
 --- a/include/net/xsk_buff_pool.h
 +++ b/include/net/xsk_buff_pool.h
-@@ -92,6 +92,13 @@ struct xsk_buff_pool {
- 	u32 frame_len;
- 	__cacheline_group_end(xsk_pool_read_rx);
+@@ -99,6 +99,12 @@ struct xsk_buff_pool {
+ 	u8 cached_need_wakeup;
+ 	__cacheline_group_end_aligned(xsk_pool_write_txrx);
  
-+	/* TXRX read-write hotpath cache line */
-+	__cacheline_group_begin_aligned(xsk_pool_write_txrx);
-+	u32 reclaim_descs;
-+	u32 tx_zc_pending_descs;
-+	u8 cached_need_wakeup;
-+	__cacheline_group_end_aligned(xsk_pool_write_txrx);
++	/* Mutual exclusion of the completion ring in the SKB mode.
++	 * Protect: NAPI TX thread and sendmsg error paths in the SKB
++	 * destructor callback.
++	 */
++	spinlock_t cq_prod_lock ____cacheline_aligned_in_smp;
 +
  	/* Members written on the data path. */
  	/* Protects generic receive in shared and non-shared umem mode. */
  	spinlock_t rx_lock ____cacheline_aligned_in_smp;
-@@ -99,9 +106,6 @@ struct xsk_buff_pool {
+@@ -106,11 +112,6 @@ struct xsk_buff_pool {
  	struct list_head xskb_list;
  	u32 free_list_cnt;
  	u32 free_heads_cnt;
--	u32 reclaim_descs;
--	u32 tx_zc_pending_descs;
--	u8 cached_need_wakeup;
- 	/* Mutual exclusion of the completion ring in the SKB mode.
- 	 * Protect: NAPI TX thread and sendmsg error paths in the SKB
- 	 * destructor callback.
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index d942c9fb901c..5d67824d63b4 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -2291,6 +2291,14 @@ static void __init xsk_struct_check(void)
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct xsk_buff_pool, xsk_pool_read_rx, chunk_shift);
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct xsk_buff_pool, xsk_pool_read_rx, frame_len);
- 	CACHELINE_ASSERT_GROUP_SIZE(struct xsk_buff_pool, xsk_pool_read_rx, 36);
-+
-+	/* TXRX read-write hotpath cache line */
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct xsk_buff_pool, xsk_pool_write_txrx, reclaim_descs);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct xsk_buff_pool, xsk_pool_write_txrx,
-+				      tx_zc_pending_descs);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct xsk_buff_pool, xsk_pool_write_txrx,
-+				      cached_need_wakeup);
-+	CACHELINE_ASSERT_GROUP_SIZE(struct xsk_buff_pool, xsk_pool_write_txrx, 16);
- }
+-	/* Mutual exclusion of the completion ring in the SKB mode.
+-	 * Protect: NAPI TX thread and sendmsg error paths in the SKB
+-	 * destructor callback.
+-	 */
+-	spinlock_t cq_prod_lock;
+ 	struct xdp_buff_xsk *free_heads[];
+ };
  
- static int __init xsk_init(void)
 -- 
 2.43.7
 
