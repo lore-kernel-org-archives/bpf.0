@@ -1,114 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796780584;
-	b=xV9moC1DNw44TBX5ZS08rJk5vcbPnC8KwXY7WcSpZOpaROOefOrhjeriOA0WV4LVeayG
-	 pKoZUS+b9AWY2ysAZZLwQlFYQK0OJsJKuzxkbYPTFf+Us3AuyKImjm5ebakvFLQIQHKXN
-	 fZzO08wXkhAEPoJyXelHybwZWx5Y0mByjY0zFNIZxlrh2ICftEsrIAUlyHUf6WSnFK7I+
-	 05FLmhz880cy6sQ7qXPRt3X2VJRvoIV0fKQaXAOO+AipLxzQaPy4GIZWPzahq+YfP1uBf
-	 h9LN/K6Abbu0AAug23/LA7Pjxcze0lrQYMmAoYRvM76qpYnRQRE0xgF/Kze52oewgKg==
+	t=1796781585;
+	b=NwoqNWnvTEimoyD3PURZMH+kCIGveRcdtZM+DA5TzLHrVos7TFUyaSWN3YotVkRhT5zk
+	 VrjyEDBWAgWcx37a8B47gzszyJ3OLRIb2T6SmxbdQ+eltyqE6IHMUmERQmk9n9Jt5ZFj/
+	 nS1zG+gFI/IKHM9lksEUc2otNU588vPDyKGIsw4PbK2vPTZ7OmHvTiCtltULJjH62M1n4
+	 vd8P3nmTRQ+KwLk0jJOly3tjOwZXM7sbkp2VaWgZy1iSpNBv1gEAdms49pf/EDN39dVXD
+	 4PPthfTqqfVBM9iTeAUkq6/w8UnIpU6a5JUl9HJ7pG3bqI5h8RvTiLsp9xypN3oKXdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796780584;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aQKQfSsHlV90Z7WanqDHlPzqZfm5ZDyP2JrI8Lf6xcQ=;
-	b=ULcL8jedhaOiEUs2yBpy4v2c58+SOpVXXXzpq/Cx6o14SMeEFg++YI810zmnuElavp99
-	 p6H0r6CDz+DDBS6nbkzgd0KXd0sMVCNm1GW9wl1PLJDETKkgwdu5a1NU42180WxXu9U0C
-	 gZzoQ/+JxCkGuSGtPy6KGn/UAaU8Qr2o0E9XlFeHm+U6hlMdjkbCfNUGN+VQI8v4iUk+h
-	 MX+ruLUsQ/ZvPjj2KqPXR2Wj5i0C3rvs8YRxmNC0ydsydVwe5jT7KmvSxDLM+26GfXjj1
-	 h4Mk0kDiTngHZn++07EYWXPg5YOjNkFp7hvXjv+svGmj+N0wPRxI61n5Hqi31QqgZRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796781585;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:
+	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=oykhmLmbIPGADS3Zn50GP243306699vfJDQlk8xShW4=;
+	b=JoDXgpCHYL4m5M5gzmzMeUwdUytML8henVELpVTyW2iKtI1FgGvODhYulOrlUwjtA0AU
+	 Bzuc2toyKzN5LZrl0ecHAk6NfECmhrLrDkWTkJlXZ3JFdX6EzX7ZiNWHY7fhe/kqp81g9
+	 gh/elkGTOGiXYOOxpaYpqVKKnc19IG/rzqXtXYCW1wCba5VM1H/JCb5iA4PqXW589kROd
+	 Kg2Ob2Acowmb/XIGzTNsSdGN1vAMnuAI9akIdn4eKqLjgSV+tkYDZVv1wCQDWSNl7d7kW
+	 0VKNN0h5sqQxeb2aQQLArXB5FQCNXljljwzw+0dLSJk4xGLuTPzKiOU2Bfpb7TlQKGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgFRZ+TN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZQApFFEJ;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=k2lOtc2b;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3D164606A31D;
-	Wed,  9 Dec 2026 01:43:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38250606A6A9
+	for <bpf@vger.kernel.org>; Wed,  9 Dec 2026 01:59:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38250606A6A9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgFRZ+TN
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0ECBD1F0092B;
-	Wed,  9 Dec 2026 01:43:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796780583;
-	bh=aQKQfSsHlV90Z7WanqDHlPzqZfm5ZDyP2JrI8Lf6xcQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CgFRZ+TN3hDJC7tiuPPzD7lb3tym/DWgZpe8EKqN03S2eWblpcG+ujOVOD1IUSCgr
-	 FYhWrU8lQOWJs7cbJ9ZA8eUNziC28QOxuf61tpnVDIQSvdDGv1hiTPxNb9FT7uukIX
-	 /qdjUy8uPAviTai76vpNtPL4SmiOo+Rd/6KkKIzkutG5kaVwdFCFlQodxFVgoWQatJ
-	 4TdC5wRdU/fpFQeKuFSs+1vUhUVtPhTMEXRBH57ALu8UrznGOYkorIsrvJcsYtU27F
-	 D+mAEgbK7hx7TXpFuK+cd7mcbh0EK0DUVzZBrKAB3JuLKfqIMuEMSSxH0LC42JPMWW
-	 94Hf7tTVkcz6A==
-Date: Wed, 9 Dec 2026 03:43:00 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axiyJGxQSObSNuj7@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <axirN3FwHMSZ1AYN@kernel.org>
- <axit_jH7TaDSkzkE@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZQApFFEJ;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=k2lOtc2b
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796781584;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=oykhmLmbIPGADS3Zn50GP243306699vfJDQlk8xShW4=;
+	b=ZQApFFEJq6lVO1EoyeGxrSMMyLo2nI7yiOTmArXghqa9fkwxw9ncD5oF8KqoKk/lBZdZG4
+	J8ElUmtQj7aEpGaAeB4f2T1bfD6N06mqkfEdLsx0zXE3KbtgW6l/SrN7moWHHGPcf3vHtT
+	eGSrl+tL5nkdURdQUhKmi7E4g4LYDr0=
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
+ [74.125.82.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-477-orHIqRgIO9anrt4oeTqQCA-1; Wed, 9 Dec 2026 01:59:42 +0000
+X-MC-Unique: orHIqRgIO9anrt4oeTqQCA-1
+X-Mimecast-MFC-AGG-ID: orHIqRgIO9anrt4oeTqQCA_1796781581
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38751f8cc15so1155247eec.1
+        for <bpf@vger.kernel.org>; Tue, 08 Dec 2026 17:59:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796781581; x=1797386381; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oykhmLmbIPGADS3Zn50GP243306699vfJDQlk8xShW4=;
+        b=k2lOtc2bpRiXivBEIbgXSj8xQpOAFikIHKkWaLO2eVUcf3RSxJIa69S4XMdo095qo/
+         sM2E8SX5+fN4tdRTMJ4gtSnJCJqNpVDE1eC3FNrYgf3OT7b8WLMg8F0ttM0PmPl5HpI6
+         W/HtK91mnqM5FA+5dsxT03BoVK/IOFTREBTdJdTOyFxE2KOwylpg8wSw+LulHWNWb6uw
+         /6XrFQjOD8Kd/I0zKme792Y+N3HLTdJjaZfs8wK3UthMg0ls5O7kXXnGVRIu3G9Ixjpd
+         yanyU/Keo0oxhajRQP6V/9vZSj+lYWDL7SgD5pqHLSiHeL3m0o/B7WbiSJ2/vs2UOduo
+         GP6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796781581; x=1797386381;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oykhmLmbIPGADS3Zn50GP243306699vfJDQlk8xShW4=;
+        b=DeI0t+iikp2fKNZoaxRtryCmtxT+upQKmH7d5xuQv87e1cD0oclhOSiAVMIcgb650x
+         r2zl8YYGECrpG8QLp1rxIwJkO+EjYXZXUkB6xTN7WCpW8YfyCX2iY7tlSIJee+APN4+5
+         hMipfSt8rjbJ5afAWmdKu+NT7wtQH/PCHyJyjaNJP0/gB2eAbDmfikML8R2ooijc/0QH
+         2bI9l1/O8Jw7cPLoDpO0hWCFceQneoSjZQZ9Pj6ZADwJo/jH3F9Stri73XbIvFnhlCoR
+         4wTm6kHMF1vdsb+N8fiJ22rzFQdo4hP0V+9n3OTOrUrauZN8LOpRBfsblODVBpbK6/6l
+         p7SQ==
+X-Gm-Message-State: AB4q+uFWr0bV13DQk4LOmfWe9+TZIWv4mYjAbCLjjiSc3akQHr8j1pkc
+	ZG6+L4DYR8nI0nnhVlNzaw4vh71Y2Fp4UuGov9SEBXBSXxzG/AcmC3wq/4qNcckxKATvYoJOeEB
+	X2MJv3KM50mEOYYku2D7wRwlfkYZScPtsbjoEY4HwK1XlM3ePrwianw==
+X-Gm-Gg: AZFdTZc5TuSHPFzGGMymatgVmTDthNjg9uwxIm05r9E0LrOOYaeui890wT8h3VDxcc6
+	EPM0yheL/bEUg9HVezq/jlhDZtQRAZ4d7Yl69fgkPIBw0AjRGTDxyf/LOyKZgo5hvdu0A5FSnMG
+	w06dG46r26kA2uLIzM2jHBZqZhYi1r5ZWl5MNIQnDCZaBl8bGzxquO6f78+nZfWc70sJyh7DdWx
+	fEKDRQKYFEhOU/LWZ5KZui1D4xZjcmXHnaeH1lpHBoOHjY5mRNL4OvzvAt7qlmw2TUfEhVOpcla
+	Ni9dTzFPfRKipjOMbkqleuvqmqgqO9/BoaG1ZVLoeQ7P5lxMSfLiA0ztjlgKNgNuSGyt9rN4KHW
+	2eB8dqIygP+PVv4d2Mp+oSmb+i43H/2on6pcN/raIppGSS+088f7dUr3lJ69k5778rjP8f2obRD
+	H7+9EfWQ==
+X-Received: by 2002:a05:693c:2204:20b0:387:4a26:f4d1 with SMTP id 5a478bee46e88-389bc5929aamr1257061eec.41.1796781580956;
+        Tue, 08 Dec 2026 17:59:40 -0800 (PST)
+X-Received: by 2002:a05:693c:2204:20b0:387:4a26:f4d1 with SMTP id 5a478bee46e88-389bc5929aamr1257030eec.41.1796781580275;
+        Tue, 08 Dec 2026 17:59:40 -0800 (PST)
+Received: from smtpclient.apple ([2600:1010:b06f:aa92:a556:6ff2:2517:6f38])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befa229dsm2482235eec.17.2026.12.08.17.59.38
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 08 Dec 2026 17:59:39 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -117,71 +108,164 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axit_jH7TaDSkzkE@kernel.org>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.100.1.1.12\))
+Subject: Re: [RFC PATCH bpf-next 2/5] x86/fpu: Implement user SIMD register
+ access
+From: Derek Parker <deparker@redhat.com>
+In-Reply-To: <976d3d02-f650-48e3-ac15-79f15cb8bb8c@intel.com>
+Date: Tue, 8 Dec 2026 17:59:26 -0800
+Cc: bpf@vger.kernel.org,
+ ast@kernel.org,
+ daniel@iogearbox.net,
+ andrii@kernel.org,
+ eddyz87@gmail.com,
+ memxor@gmail.com,
+ tglx@kernel.org,
+ mingo@redhat.com,
+ bp@alien8.de,
+ dave.hansen@linux.intel.com,
+ x86@kernel.org,
+ mhiramat@kernel.org,
+ oleg@redhat.com,
+ peterz@infradead.org,
+ rostedt@goodmis.org,
+ linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <0C0F079D-5C75-4817-930C-FFB061A35426@redhat.com>
+References: <20261208213000.2441599-1-deparker@redhat.com>
+ <20261208213000.2441599-3-deparker@redhat.com>
+ <976d3d02-f650-48e3-ac15-79f15cb8bb8c@intel.com>
+To: Dave Hansen <dave.hansen@intel.com>
+X-Mailer: Apple Mail (2.3901.100.1.1.12)
 
-On Wed, Dec 09, 2026 at 03:25:22AM +0200, Jarkko Sakkinen wrote:
-> On Wed, Dec 09, 2026 at 03:13:31AM +0200, Jarkko Sakkinen wrote:
-> > On Tue, Dec 08, 2026 at 04:44:30PM +0200, Jarkko Sakkinen wrote:
-> > > This is an outcome of my own analysis, which I'm quite happy about after
-> > > all this, as I could understand the role of Cells finaly, and harmonize
-> > > the architecture accordingly. My personal take is that the sum is better
-> > > than its parts.
-> > > 
-> > > This is a pretty good ending for this season. I think, despite the mayhem,
-> > > it was good that I took this to the end up to this point. I would never
-> > > have been able to understand Cells as well as I do now, and get is
-> > > value, if I had not gone through the rabbit hole. I'll just leave it
-> > > there.
-> > > 
-> > > Hope this provides some insight, regardless of standing point on this
-> > > matter. The definition of Cells can be freely corrected as I just wrote
-> > > down my informal understanding of it.
-> > > 
-> > > Thank you.
-> > 
-> > I can promise to provide 8 month window for as critical issues as this.
-> > This was the max wait-window.
-> > 
-> > To have longer windows I would have to stop thinking or reading about
-> > anything. For me this was more like a frustrating itch than anything
-> > else.
-> > 
-> > I would assume that it is very common sense to think kernel having two
-> > tracks for process containment:
-> > 
-> > 1. A faster track to provide tools that are considered but do not
-> >    require anything massive for kernel that it already dos not have.
-> > 2. A slower track focused on making the management of containers better
-> >    and more secure. The faster track should aim not to cause any
-> >    bottelenecks over here.
-> > 
-> > Just with vim, patching Chromium sandbox took me 15 minutes, and last
-> > time I've looked Chromium's source code was 2011. Trace derived
-> > sequence diagrams for anything I put this on hard to not get in
-> > balance. They look boringly same.
-> > 
-> > This tells me that give it to bot and they can mass patch like hell.
-> 
-> Try it with an agent harness. If you do use my tree over patch set for
-> up to date version, which is just bug fixes because uAPI is good.
 
-Cells is neither enforced to use this. My Cells example was to
-only so what is imaginable rather than what I think it should
-be.
+> On Dec 8, 2026, at 3:24=E2=80=AFPM, Dave Hansen =
+<dave.hansen@intel.com> wrote:
+>=20
+> On 12/8/26 13:29, Derek Parker wrote:
+>> On x86-64, register numbers 0-15 select XMM0-XMM15. Copy the low 8 or
+>> 16 bytes even if the task uses AVX or AVX-512. The upper YMM/ZMM bits
+>> are not returned. Return -EINVAL for register numbers outside 0-15 or
+>> any other length, including 32 and 64 bytes.
+>>=20
+>> Read from the task's fpstate. Save live registers first, without =
+setting
+>> TIF_NEED_FPU_LOAD. Sampling should not force a restore on return to
+>> user space. Return zeroes for an SSE component in XSAVE init state.
+>>=20
+>> Check for an active fpregs_lock() section before taking the lock. On
+>> KVM guest exit the fpstate pointer can already refer to the task =
+while
+>> the hardware still holds guest registers. Checking ownership under =
+the
+>> lock alone would miss that case. Once locked, reject kernel FPU use
+>> and guest fpstate before copying the register.
+> XSAVE and the FPU code is ... not nice. We're going to need
+> substantially more motivation than that to justify something poking =
+this
+> deeply into its core.
+>=20
+>> +static bool fpregs_lock_active(void)
+>> +{
+>> +	if (IS_ENABLED(CONFIG_PREEMPT_RT))
+>> +		return preempt_count() & PREEMPT_MASK;
+>> +	return softirq_count();
+>> +}
+>=20
+> This just seems like pure voodoo. I don't even know what to say. This
+> might actually _work_ implementation wise, but it seems like the most
+> fragile of fragile hacks.
+>=20
+>> +/*
+>> + * Read 8 or 16 bytes of one of the current task's user XMM =
+registers.
+>> + *
+>> + * Save live user registers to fpstate as fpu_sync_fpstate() does, =
+without
+>> + * changing TIF_NEED_FPU_LOAD or forcing a restore on return to user =
+space.
+>> + *
+>> + * A kprobe can run in the middle of an FPU state change. For =
+example, on
+>> + * guest exit fpu_swap_kvm_fpstate() switches the fpstate pointer =
+back to
+>> + * the task before restoring its registers. Reject nested =
+fpregs_lock()
+>> + * sections before taking a snapshot. Under the lock, =
+kernel_fpu_allowed
+>> + * and is_guest tell us whether the kernel or a guest owns the =
+registers.
+>> + */
+>> +int arch_read_user_simd_reg(u32 regno, void *dst, u32 len)
+>> +{
+>> +	struct fpstate *fps;
+>> +	struct fpu *fpu;
+>> +	void *xmm;
+>> +	int ret =3D len;
+>> +
+>> +	if (regno >=3D 16 || (len !=3D 8 && len !=3D 16))
+>> +		return -EINVAL;
+>> +
+>> +	if (current->flags & (PF_KTHREAD | PF_USER_WORKER))
+>> +		return -EAGAIN;
+>> +
+>> +	if (fpregs_lock_active())
+>> +		return -EAGAIN;
+>> +
+>> +	fpu =3D x86_task_fpu(current);
+>> +
+>> +	fpregs_lock();
+>> +
+>> +	fps =3D fpu->fpstate;
+>> +	if (!this_cpu_read(kernel_fpu_allowed) || fps->is_guest) {
+>> +		ret =3D -EAGAIN;
+>> +		goto out_unlock;
+>> +	}
+>> +
+>> +	if (!test_thread_flag(TIF_NEED_FPU_LOAD))
+>> +		save_fpregs_to_fpstate(fpu);
+>> +
+>> +	if (use_xsave()) {
+>> +		/* An absent init-state SSE component represents all =
+zeroes. */
+>> +		xmm =3D get_xsave_addr(&fps->regs.xsave, XFEATURE_SSE);
+>> +		if (!xmm) {
+>> +			memset(dst, 0, len);
+>> +			goto out_unlock;
+>> +		}
+>> +	} else {
+>> +		xmm =3D &fps->regs.fxsave.xmm_space[0];
+>> +	}
+>> +
+>> +	memcpy(dst, xmm + regno * 16, len);
+>> +
+>> +out_unlock:
+>> +	fpregs_unlock();
+>> +	return ret;
+>> +}
+>> +#endif /* CONFIG_HAVE_USER_SIMD_REG_ACCESS */
+>=20
+> Could you talk a little bit about the decisions you made to implement
+> this with so many low-level pieces of the FPU infrastructure? Are =
+there
+> no other similar users? Was there no code to refactor that can has a
+> similar role but can be reused for this task?
+>=20
+> Can we make this feature XSAVE-only?
+>=20
 
-There are two possible futures here:
+Hi Dave,
 
-A. Cells would use runs.
-B. Calls would not use runs.
+Apologies, this series shouldn't have seen the light of day as-is. I
+have a significantly cleaner (and saner) implementation that uses
+regset_get() instead of all of these FPU changes, which turn out to be
+unnecessary. Since this series is already out, I'll send the corrected
+one as v2.
 
-In the future B, it would be quite likely that Cells ought to be
-for more data center centric use cases and fbrun() at the other
-end. Nothing wrong in that.
+Sorry for the mistake, and huge thanks for the quick review, which let
+me catch and correct this.
 
-Cells is not designed for what fbrun() is good at, and that goes
-in the both ways.
+Derek
 
-Br, Jarkko
