@@ -1,60 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941450;
-	b=cm58VJOwVEvn82YjsdMe9RopeFa+wnAhZ6FiJUwpnQZmH99tqsZutHpN14JZRNm0/EeQ
-	 +2sWF5/IZNasczU0pDOBuR3YDRD94R9W6TUw+QWoamSirtXdeWL6PconZW6B4Czpoe87k
-	 66xG7QS5ZTpzZjB1QknUu/xBBeJJRne4PKy8JCg3ik956yk9YFM54BVO0UF+yNNfalwwZ
-	 2fY8bTBoRyOvcgt1CSuV1YuFZJ5OFCoXw3R5RbIXKC8H/4j4W2SEsae6tl5Um1RQTXMO1
-	 eEwyxlu5v9jcLcCVaBl4yklNgwM+omQyU+k1txe1TmFwHztZ4qBcKjlK0W87mZRz5xQ==
+	t=1796941811;
+	b=a1FGd/aqU6LtH6VqHt5hs5Ws6BeV/XEXkNoDlDuR0tm7uxSwvtqCrrJe1hFXPxtkGbwx
+	 IeeSjhzaG/sFRBqTva6X6rI0pG6aOtZWFKNiLvc4iqc70wxggyOXXe027ULsKHlGW41bh
+	 P6kDROmShzOA6ElD1rOg3Hbyplk7Av9mhQLnMuWtSMhcIpW2B2bpklFEo3ZQ4Q3ov6HtC
+	 ZaxnhXk2Fa+t6hPvgtPGaMiqP489a2RKhgdwOa3Z7UwtjoUz2+k5Fv46lz5k2wquGS+CD
+	 Hcol1NkFqZ70XZgqWKEPJ0x/zEyZ3vhEktb1bVuSRYjKzaVHmZ8y1o0tN6aZK3crZXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941450;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qb/3ECZLdVs2LDO+ZPBaft48YXO0uD9Nhq03lSbVfKw=;
-	b=Q5H6j84C0sgse8GdXWMQaMZGyWZ0i3bl7kGpLWMYRgi87eO/w/eqJmu3bKx3ENQF6Mph
-	 G4r5Bfb5sN2HT4YgQqQqkQeZoUyVLjVrOD3X7S1CF/ysyim50tawek/YbZQivl9hiOCCI
-	 fglZDWkgmYoB2QRyeTRkDvCrD92TvIunEl82X1dB9hD2UlaOk78Z1iOrvS+uq0nMxSm/7
-	 ziOr249r4sEu76Gix2NXoAuPK4u3kjU462riKgD08xKpb04v94ofqk4e1nSnkMUWw3Vjg
-	 UARxGOnpk1hYrsNQkfppEDxnWw0YZYUThZL9yZO/I/jcxPT05yxLFZF/Yuvw3pzOv3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941811;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Scanned-By;
+	bh=pHN1QMTBwpp29e1E3MsUWe/26hWJFS/iRAzgptSjkzw=;
+	b=uVbcjvFQ927FuoZOxTUCBXoewsUlcZoJoy4aHEpSJIpi2meVP+EiE7MkwzBJ7vjp8Yuz
+	 CBYyIpjhonaG6CuAV7qDylelR2ThAQE8prjxB8pizz+lsNdNT7YK8US4tAZN9FOLyWFnQ
+	 oR+4kp2sBEG4Wsgghe0x+iB+GwNVvUkDlLSF90WXHeDPDaP5PDlYyzfG0LV5W63rpewLI
+	 jTBBiW1hjwu70jfJhCjATSKop3l8erB0nD5sy23kgKVq4CrmfvLb3N4Y71DCgd4oh3Bff
+	 ZgsVhMwPvkFdcoyVBtOJlWoRLG/WzWrVtIVupN7F+jo9fRqAXq57o4MoZB0k3y5twwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hovr+y06;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DlPUjTgP;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 659D4606A31D;
-	Thu, 10 Dec 2026 22:24:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C481606A331
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 22:30:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C481606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hovr+y06
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CFD81F00A12;
-	Thu, 10 Dec 2026 22:24:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941450;
-	bh=qb/3ECZLdVs2LDO+ZPBaft48YXO0uD9Nhq03lSbVfKw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hovr+y069gC1QoAtuPtyRrkwwwIqhpLe/lYrORkVgcBY3U6dDoCmMANPJkg7zxfLH
-	 VzutQ99u7uTanB5J8ryK8y1NBw+PXpoe3xA0uFPj6P705P9NJVMfEO48bgIALk20A7
-	 72GTL0OcfzNjtdLW/cw64xL64XFAH6tBDGVmkUH9kWcZhgFQXzxpg9lFGELvCAhF/p
-	 GBtRhdXMTcF+epy+tWnueUxFA+1RJ1+AEo1glyFOYwJN3LGGnxzDo5wMutnvQRyWSv
-	 R4/Q+fN5FSORkK5e+IpbIe/pFwc42sQOyNt540yFp+NDFNKQL/lUCqQi1hBdPk6npW
-	 AMG+AEWkwQ3iQ==
-Date: Thu, 10 Dec 2026 23:24:04 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Naohiro Aota <Naohiro.Aota@wdc.com>, 
-	Alexei Starovoitov <alexei.starovoitov@gmail.com>, Christoph Hellwig <hch@lst.de>
-Cc: viro@zeniv.linux.org.uk, cem@kernel.org, djwong@kernel.org, 
-	dgc@kernel.org, jack@suse.cz, linux-xfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dlemoal@kernel.org, Hans Holmberg <hans.holmberg@wdc.com>, 
-	Anuj Gupta <anuj20.g@samsung.com>, Kanchan Joshi <joshi.k@samsung.com>
-Subject: Re: [PATCH 0/6] xfs: BPF data placement policy for zoned file systems
-Message-ID: <20261210-punsch-rachsucht-einrad-efa033172d4e@brauner>
-References: <20261201043452.3866039-1-naohiro.aota@wdc.com>
- <DN94O5A0VHG4.20DQ0YGD1VAAA@gmail.com>
- <20261201091528.GA27736@lst.de>
- <DNCJC6S59TD6.1BZ9YS02I339A@gmail.com>
- <DNG0WZRXUVY8.1UOSXEN8JZ059@wdc.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DlPUjTgP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796941809;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pHN1QMTBwpp29e1E3MsUWe/26hWJFS/iRAzgptSjkzw=;
+	b=DlPUjTgPeN4TGQ4GDohnDzXppkEVIKAiZxDvpwvtsuIigs+0D2UVGm088XjwlBTNq91DHs
+	VAUUPDHYX2/+kr9jeNJkA+nQOMvTEfqpX9lgoX7ivAVVdMK/VYNklYnj87/qzlHyEUibCO
+	jCCNyWlKUuXw/WhEJjdDPPzBYg+l+9k=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-396-1kQzNPddMlC8fTFZKD6N0w-1; Thu,
+ 10 Dec 2026 22:30:04 +0000
+X-MC-Unique: 1kQzNPddMlC8fTFZKD6N0w-1
+X-Mimecast-MFC-AGG-ID: 1kQzNPddMlC8fTFZKD6N0w_1796941803
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 02D841956042;
+	Thu, 10 Dec 2026 22:30:03 +0000 (UTC)
+Received: from redhat.com (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A50E6410;
+	Thu, 10 Dec 2026 22:30:01 +0000 (UTC)
+Date: Thu, 10 Dec 2026 17:29:59 -0500
+From: Joe Lawrence <joe.lawrence@redhat.com>
+To: live-patching@vger.kernel.org, bpf@vger.kernel.org, jpoimboe@kernel.org
+Cc: Seke Kazuru <kazuruuni@gmail.com>, mbenes@kernel.org, pmladek@suse.com,
+	song@kernel.org, peterz@infradead.org
+Subject: Re: [PATCH] objtool/klp: Add test for computed-goto jump tables
+Message-ID: <axsn54AB-b0064ap@redhat.com>
+References: <aw3hwnJKWXXF8KUE@redhat.com>
+ <20261201151430.1712-1-kazuruuni@gmail.com>
+ <sashiko-outbox-243568@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,55 +78,87 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DNG0WZRXUVY8.1UOSXEN8JZ059@wdc.com>
+In-Reply-To: <sashiko-outbox-243568@kernel.org>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-On Wed, Dec 09, 2026 at 04:28:58PM +0900, Naohiro Aota wrote:
-> Thanks for the patch. Setting the hint with a kfunc is simpler than
-> returning a placement struct from an op, and more in line with how BPF
-> does things. It also needs no new struct_ops and no filesystem-specific
-> code. That looks like the better way to set the result.
-
-Agreed. A kfunc that does what fcntl(F_SET_RW_HINT) does is fine.
-
-> It works fine for a single policy, but it is monolithic. A system is
-> often shared, e.g. a database on one project and HDFS on another, and
-> each comes with its own policy, written and loaded independently. Or
-> users run applications on separate filesystems, and each user installs
-> and removes a policy for their application as it starts and stops. With
-> a single lsm/file_open program, something has to merge them into one big
-> program.
-
-What? Multiple lsm/file_open programs can be attached at the same
-time through their own bpf_link. So multiple users attache teir own
-program with their own map. The program checks whether the file is one of
-its own by whatever appropriate identifier they needand only then sets the
-hint. When the party goes away it drops its link and the program and
-its map go with it. No dispatcher, no shared prog array, no shared map.
-
-I very much agree with Christoph's objection to a shared map with an implicit
-ABI.
-
->  - A policy is attached to a directory through a bpf_link, like
->    struct_ops can now be attached to a cgroup, and applies to the
->    sub-tree below it; attaching to the root covers the whole filesystem.
->    A project ID could be a target as well.
+On Tue, Dec 01, 2026 at 03:22:51PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] objtool/klp: test-computed-goto-table.sh fails due to
+>   correlated jump tables
+> --
 > 
->  - At open, the program attached to the file's project ID or to the
->    nearest directory above it runs.
+> commit 97b09a5c42cefb33596dc72561fccb7f73672b2a
+> Author: Seke Kazuru <kazuruuni@gmail.com>
 > 
-> Does that sound like a reasonable direction? And any thoughts from the
-> VFS side on attaching to a directory or a filesystem like this?
+> objtool/klp: Add test for computed-goto jump tables
+> 
+> This commit adds a livepatch diff test and fixture covering static local
+> computed-goto jump tables when label offsets move or remain unchanged.
+> 
+> Link: https://lore.kernel.org/live-patching/CAJATrkz6CgsaAFjeGT_1TuUTxrpVYEo=9rGuobnhpU-LPxv_dA@mail.gmail.com/
+> 
+> > diff --git a/tools/objtool/tests/generic/test-computed-goto-table.sh b/tools/objtool/tests/generic/test-computed-goto-table.sh
+> > new file mode 100755
+> > index 0000000000000..46789654c9910
+> > --- /dev/null
+> > +++ b/tools/objtool/tests/generic/test-computed-goto-table.sh
+> > @@ -0,0 +1,137 @@
+> 
+> [ ... ]
+> 
+> > +	run_diff
+> > +
+> > +	assert_patched interp
+> > +	assert_not_patched other
+> > +
+> > +	# The table is the patch's own copy, pointing into the new interp
+> > +	# (klp diff names it by the function symbol, interp + <offset>).
+> > +	assert_no_klp_sym "$table"
+> > +	assert_symbol "$table"
+> 
+> [ ... ]
+> 
+> > +# Labels move: rejected as "changed data" today.  Unconditional, so the test
+> > +# can never skip as a whole.
+> > +check
+> > +check -DANNOTATE
+> > +
+> > +# Labels stay: the silent case.  Built last, since a compiler which moves a
+> > +# label anyway can only skip it.
+> > +check -DSAME_SIZE
+> > +check -DANNOTATE -DSAME_SIZE
+> > +
+> > +# The same in a module: the state it shares is the module's.
+> > +MODULE=klp_test_mod check -DANNOTATE -DSAME_SIZE
+> > +
+> > +pass "computed-goto table carried with its function, whether or not its labels move"
+> 
+> [Severity: Medium]
+> Should test-computed-goto-table.sh use xfail or be paired with the
+> corresponding tools/objtool/klp-diff.c fix so it does not break the
+> objtool test suite?
+> 
+> Without a change in dont_correlate() / is_uncorrelated_static_local() to
+> leave static local computed-goto jump tables uncorrelated, correlate_symbols()
+> pairs orig.o's and patched.o's jumptable symbols.  In the segments where
+> labels move, mark_changed_functions() rejects the table with "changed
+> data", causing run_diff to fail; in the -DSAME_SIZE segments, klp diff
+> emits a .klp.sym reference to the original kernel's table, causing
+> assert_no_klp_sym "$table" to fail.  As a result, running
+> "make -C tools/objtool tests" fails unconditionally on every run.
+> 
 
-Yeah, no. There's no subtree concept in the VFS and that's on purpose.
+Right.  Let's not fiddle with w/XFAIL when we can just tack it to the
+end of the patch(set) that solves $SUBJECT.
 
-fanotify only has inode, mount and filesystem marks for the same
-reasons. Renames move files between subtrees, hardlinks put the same
-inode below multiple directories, bind mounts make the same directory
-reachable in multiple places, and finding the nearest directory with a
-policy attached means walking ->d_parent on every open. This is a
-nightmare and I don't want to expose these details. This is very very
-hairy stuff with great potential for complete clusterfuckiness.
+Josh -- what do you think of the original problem and Seke's proposed
+solutions [1].
 
--- 
+[1] https://lore.kernel.org/live-patching/CAJATrkz6CgsaAFjeGT_1TuUTxrpVYEo=9rGuobnhpU-LPxv_dA@mail.gmail.com/
+
+--
+Joe
+
