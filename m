@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796878163;
-	b=oH0v8VZEWLchHqvIq9BRd/VW2uYDFeMvOCJJRBa9XAjy2N0AgT90xrkKZvP9WKzqk/r3
-	 sdvwixHpeEp8JRCyG2Y1nA6sZJHY06LNiTaygxJyrDAC1IPnSEByg8T+2f1+ZqUBCByoY
-	 Zyz4UUB032RVuIRFZ/9kZUcnAPOIpH1YdhUXX3W3o+IIx3OCvy9qzkBlqTWhBYfY280wV
-	 Wm80p8DEiQ/cMEfaA7TlGgEUGiMV67X1mMb6eZZoTD9EJdBg1WIaJzNFCMFHyau6PNWB2
-	 6OBEy1NcgyGHRskCm8Bu4uqWxFLXjiGqULxYqLRZ4FrU+I47aRveLxx0EftIozGilTA==
+	t=1796880030;
+	b=IjXqmfr96m8PygSiPa744ixNSujATARz0jDCHPGjFYYjLQqK/rwSDYxDm1Z9lc7YGPAa
+	 Z0+rlLhxOeLughc5YwV+WcMWfd6WZvRg3UetRbh2f9Ge0v6sG+tKymVNowWl+BAa3iSXQ
+	 TjCYMEjY51h4pA1lkJeXc4//u8BV8KW/0wfK9Mt7Lt3ZfdriU8RS2rCxY1sZsxjve2bHE
+	 ARalvF0Xd3oSMh7XIw5Y9VuLXWh+/U91o+TuYcl00SIqovBkR08+4qAdXOkV3QFuxgF+Y
+	 57FaUnz2KZJBps3RmdDmBR9S2Ff9zWl3+0w39FgSLFHUfKj7uhnrl+wj+17SmV9H0mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796878163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796880030;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=VbOq3aq8ncxfd/JElw9S3S/JdXVJVJYfwU5U9Abz8xI=;
-	b=KIebd/lygzJfdwulEssHS8b21PE/FR9A7FNEKe5ZMfITGYLANVtouaTpBFHfV6jhOoCp
-	 PUqNXiWdHxsiz2qqJOQoWqAFdWFhJU7m920Nj3g28e0xlKo9j09nonx+s1R9t8D1+d0jU
-	 H7IrjeQtqfyRUgPlggLBF5sIQuqdL1vzMLY+SCcrHJ9zuTQQlctokR9I0ZHggh141LgFL
-	 2lQPj7hVEiSI3GK9nxPB1r8REAPffI5z8s9eG7j3VvIZexskr1MYsYSwaw+Rrm5t+Awcr
-	 X/O7KGKim+bVSydryZ8Comtbrrr+rtzCW5cPKAkrwO0KLki6SiZvXdG7Wa8zNI8zWCw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xzJFFZr0bINzmM7MpdDfT1clP3Rhkf7ObAy8zLWH6v4=;
+	b=GXFM3+X3f2T9kex7m46d/14yH2PZXHHms0XNY4WBph8FHuYRI2LsMHU2cc4P6NCelbmI
+	 9/w06P9Vq272igblz/Gx/38ub4C9DfL1E4iB6/7q2kh67QdhD9hAGvZ8/4raIc08GGrWQ
+	 97JEj2h1y9PrJQoZAci2tVL2YLE/a5PRKd7fPiAsEX8KwordiAlUN6GIGXz+/yhsdsr+w
+	 1UoedYmywLvyUGdhae1TdS1cTPoTL4+Jx4ViNCgQbUOyE22pOejLlf3YMiEGuNB4FMskG
+	 OtvJWJJdHStcyzJSIBWG1wXA9lDFlyEPJDjMmpHvCo9PkMG5cTEo1YX/ui880GIdLbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lu7E+Mq6;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NnuYzOiz;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6125F606A327
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 04:49:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6125F606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFAF4606A31A
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 05:20:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFAF4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lu7E+Mq6
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f02f04a426so15550335ad.1
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 20:49:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NnuYzOiz
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so127860f8f.3
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 21:20:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796878163; x=1797482963; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VbOq3aq8ncxfd/JElw9S3S/JdXVJVJYfwU5U9Abz8xI=;
-        b=lu7E+Mq6iqEVE/tdQHCx7MuyT5xrQBqdGki5je0ADiFdLTjQe+iaUG6Ph1/s4prDs5
-         5x02pSLWVX2J1V3Cgm++wXLS5CkPw9UXHk+kv9gge+KGNgpJ40KpyKdsXAF1AdIWOzEJ
-         JmFRjenpgaXjVSRPJX079Dxa2Yq62M84t2TlJBb52ZL9wRZjQvuNCAQ3x87QTGVp+EMV
-         GW490n8VjEtb+yU95FIq/uR9GFeRQ7ulKqqVXcJONB9MDVT5qJIH+3P4J3DlCWeUPDmT
-         04jO2fS3QOJ9+Id4GTdjqIWhMOP5T07DeN1jo6lFA+zvdkIz0CEpcrZX2XFel/+sfIAG
-         cFVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796878163; x=1797482963;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796880028; x=1797484828; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VbOq3aq8ncxfd/JElw9S3S/JdXVJVJYfwU5U9Abz8xI=;
-        b=xd2ofWxSCh6wyCGZcJ+diSGzcYGVJ4vBncoC4XyCt0MVli5FfCcI77jstReEUfa6yo
-         3wJTqgJxrCPtOPNzPqobXL2hZ1VlWqWlENOXzpP9KEwZ4tQLW41d2UtTJn63UvgzXHwI
-         slsU0jSptyHNiRKwHtdsBJjbLocos87uWj/bdP2t5tG9VsACKcsnoHr6p6d8nXs0o7xI
-         LX+30Caa9JhllSa5M/JlBl1tHvibjezWTJ8gDt9zoYq0UEdkcdKRLxl9UoUtYXO3puYf
-         yaXMwYODP3/rT3CYIlcG8zLMgiJ/FxzDdbL717LyVubTbFxgQg6JYQQpoDd/P7sApX6W
-         s/iw==
-X-Forwarded-Encrypted: i=1; AL+hErGJiLn89+Q8nV8U+VaXO6BPQ6GcpcOgtv+BdXMinE/PtCUZIEwZ7fmA6KWCdiXWiOzHbCA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uER519h9UawGYeQGdZ5JMLVwaTBZpYULsOQyAYbctmRT/G3hL1V
-	In61ur2CfWyCc0xXcxEKK+/PGryOihz+TnYaLGHd60Un2+b1tgyVb2fB
-X-Gm-Gg: AZFdTZdBj0/6qWBhZOMQWbKyR9Nak/GJwEroa0oHCTJrs+mMubR7hjRl/rZcPQrPmzJ
-	C11NSBiS/C+uMyQkeJ3Aew2+DsbUlhuCRCBBl2GASz5TdzaX7/tQOEX+F0YEqISy+goya36tD6n
-	tGgzLAp84D5Psfun5h80OwzAMh43xNlGghDlGwXql0wAAYxIZL75SZ+2boMY/hakhuedAtbSxaB
-	z+bnh0U+XjtYzmNfVitsUSlv3YiiJbdjs9diXAXLR/gVLBzcygZ3TRfI5IVucyGHZsv+8QMbKU+
-	hZo5vGqc2EperSJq5I35aL4eByZ15kD8oqeri3b0vN3wYK21jO80k8Jy2rDaUqLxeuyeRWp6n22
-	luHf8SAUbe6oIaxnBafyrnpWLgqWkIshNATRaWDyTJsEnRtDsCxRuCN5ZXjgvo8NdCJZiRWqBxB
-	cLwEGSQEfGgO49ROXgbPIIoLIXWTPLWo/SYNeGGTOmMY9N0DKPmlz0wnrZ3gQjjbqnOHxNDFQRl
-	zQwZexJfD0Ql7k7SMnmx85bJnIC61wZnKMTPJ4HGvnJg8Js7ttFEGrotyucoT2OGVnIqblTWwPD
-	q93IsGf/5/XqwM1hiTHkEY25bFep+0/C77qFMMELQzi2HBs5OwrDbDGsE5Au3Zgp/j3oqiUX5/D
-	gXZr/6aYdGm23LhyUDzER7fmXDOF/f3az0Q==
-X-Received: by 2002:a17:902:c405:b0:2e2:c283:354f with SMTP id d9443c01a7336-2f42c53fb80mr50789435ad.28.1796878162476;
-        Wed, 09 Dec 2026 20:49:22 -0800 (PST)
-Received: from localhost ([153.61.198.250])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f7c65sm30221105ad.67.2026.12.09.20.49.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 20:49:22 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 04:49:21 +0000
-Message-Id: <DNGS5BHFVOCI.3MUJ9QDFC4NVE@gmail.com>
-Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Martin
- KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "David Rientjes" <rientjes@google.com>, "Suren
- Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
- Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou"
- <zhouchuyi@bytedance.com>, "Yafang Shao" <laoar.shao@gmail.com>, "Lian
- Wang" <lianux.mm@gmail.com>, <benbwgardon@gmail.com>,
- <bpf@vger.kernel.org>, <linux-mm@kvack.org>, <cgroups@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v5 00/13] mm: BPF OOM
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Ben Gardon" <bgardon@google.com>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Johannes Weiner"
- <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "Shakeel Butt"
- <shakeel.butt@linux.dev>, "Roman Gushchin" <roman.gushchin@linux.dev>,
- "Tejun Heo" <tj@kernel.org>
-In-Reply-To: <20261209183232.2129429-1-bgardon@google.com>
-References: <20261209183232.2129429-1-bgardon@google.com>
-Content-Transfer-Encoding: 8bit
+        bh=xzJFFZr0bINzmM7MpdDfT1clP3Rhkf7ObAy8zLWH6v4=;
+        b=NnuYzOizrQFURhMAxzSB37HhledyFSjWLZuOEqbaD/7jMUtbDhPOO2eFdKJBfwMW0N
+         gfYgoer17cV60LVmPJ+2iguHEPcTcpymszbzKgVE/rfwTeEiJxYRwKyGKaHOB7z8ITkD
+         1B9QxAcv6cVXZuExe++a0ZoK88tMktZwP26cwxlb/RBkg1sfsxQjp5bct3VAfk0EAzrR
+         BvRqajPxbIWmeBflO7KMaB0CjvyP5P+tC6h0UUn4OMoT8uj9BPV9HRwSu7QCtOxkI37y
+         HlZ4IZBqsNpSBigVjlO4Os+1ssXkBV4vxmkcnWz4gHWa6FqXiRR624sDUDFqBX4qDhwL
+         RNSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796880028; x=1797484828;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xzJFFZr0bINzmM7MpdDfT1clP3Rhkf7ObAy8zLWH6v4=;
+        b=mch/n3Pakma3Rh5fVSeC1PNqWvyEAA7HEuabFDEOLHo9q8ntsVzoE3yFwti7CxU1s+
+         IaJl5Up3javcXeWmBpXmI9XIgpEl98kxLoIZO+O9YzRfLZBQ2ruN7Im8AfCNeE+1g4fN
+         PPz6ec/C0FiYzIDE9D3pCab9Mnq98oP/jGb9O9FkqEjbrS/ni8+EZffyn1HpiMk5cV7A
+         8iwUFz/hDXlvIjRh1B7HKsj7PiaidY8Ux4JJjNgHWX0bXa7B5FttpAlw4O4bKLofqcSI
+         k2c0+rXVL380izPtESUL1LKY2hZlYFb57BMzRJ3sAiJLvs95HTvwaW12/Jg3fuav1Btx
+         o/hw==
+X-Gm-Message-State: AB4q+uH5ESpwbeqepGzmPcAE2tha9OonOQXrtJaCHBt3ITAmkreJs0be
+	oypviBaANLv5OlkcvIegzeZKe3yWMCd4PbfIRXyWUXrO0k8111hUi5tRyDk0kY5ffCihoZqG
+X-Gm-Gg: AZFdTZcaNiL6R/H/+rpYGj1Bavixcotr6yo905OBR48DZL74zC1q7SwnaCc7nsVbvNw
+	is0J/9Oqu9WxY25GktZJzWa9OfdhWO8/1LBo8IcyWwwOSUwBQmdEZ360u9vIdNSLUNFPudlea2a
+	mx48MlUBSVz3MIv7uChmtHRqNYo4/9mAkUWvgny0buMLUWGVE0R4kUrA6JumPBxc7zcxRzk2FCb
+	ltuF6zwrxWKnPVEIvQI7QQA894DhjbMReu3mD70OBNKxKSJlQuLnQSZOeW9g+cv2LnjTc/oZP5f
+	PGR5kQMnOiX5sRtbv8bjW07dgm86sfQN3LEjFcXI/3ipTZ1HZr1QNBwldWoELQJJPYIp9dmtb0t
+	0jXr4li3ktjor7z1Q0vyByXk4/DLFxnQ7RzXQsK4Yedn+dPU7Tz8/rjFSCIRNADBXbf6QOb+Cws
+	zVYQnIB07mmZzqtqwdNNKJOka6cJeIXlBbRXlj9NLXKcCHT8wwnP6JGqynku16kiLryyLsofwef
+	yjDcFcbpbOLeXsVTZNYIVVxsIXxvZHWtZ52SHJU7QQ8zSy9JjT/pbAwanpy5NNjBgQcZib7Mn6X
+	i0zRbzRwIqHP1nL7K2JXU4BpGm8KnEWsFTazEyuxpqGdIPUkTgcfHXL+dcMbwX7UVjbS
+X-Received: by 2002:a5d:6e12:0:b0:4a7:45a2:ec26 with SMTP id ffacd0b85a97d-4e045d5d726mr7099171f8f.16.1796880028010;
+        Wed, 09 Dec 2026 21:20:28 -0800 (PST)
+Received: from 164-37-236-41.. ([164.37.236.41])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a338d12sm10562283f8f.56.2026.12.09.21.20.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 21:20:26 -0800 (PST)
+From: =?UTF-8?q?Mehmet=20R=C4=B1fat=20=C3=96zkal?= <mehmetozkal12@gmail.com>
+To: bpf@vger.kernel.org
+Cc: andrii@kernel.org,
+	eddyz87@gmail.com,
+	ihor.solodrai@linux.dev,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf-next 0/4] libbpf: Harden BTF parsing and btf_dump against invalid BTF
+Date: Thu, 10 Dec 2026 08:20:11 +0300
+Message-ID: <20261210052021.119122-1-mehmetozkal12@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -115,140 +105,51 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 10:32 AM Ben Gardon <bgardon@google.com> wrote:
-> To make BPF OOM immediately usable without requiring clang or kernel
-> sources on target machines, patches 8-12 provide a built-in
-> systemd-oomd style policy compiled as an lskel. It is disabled and
-> unloaded by default, can be enabled at boot via
-> bpf_preload_oomd.enabled=1 or at runtime via
-> /sys/module/bpf_preload_oomd/parameters/enabled, and can always be
-> overridden by user-loaded bpf_oom_ops policies.
+Running "bpftool btf dump file X format c" on crafted BTF files found
+three ways in which BTF that btf__parse() accepts crashes libbpf or
+bpftool:
 
-Thanks. It's getting there,
-but it's not quite out-of-the-box experience I was talking about.
+1. A FUNC_PROTO return type ID past the end of the BTF is not
+   validated; btf_dump then reads out of bounds.
+2. A member whose type has no alignment (an INT of size 0) after a gap
+   makes btf_dump_emit_bit_padding() divide by zero.
+3. A reference chain that comes back to itself, e.g. a PTR to itself,
+   makes btf_dump and bpftool recurse until the stack overflows.
 
-To protect one service from the OOM killer the admin has to:
+Patches 1 and 3 reject such BTF in btf_sanity_check(), patch 2 makes
+btf_dump survive a zero alignment, and patch 4 adds a test for all
+three. Patch 4 only needs libbpf, no BPF program or kernel support.
 
-  1. build with BPF_PRELOAD=y and BPF_PRELOAD_OOMD=y
-  2. echo 1 > /sys/module/bpf_preload_oomd/parameters/enabled
-  3. mount one more bpffs. populate_bpffs() pins the maps at mount time
-     only, and /sys/fs/bpf is mounted before step 2.
-  4. find the id of the cgroup and write it into oomd_policies
-  5. do step 4 again after a restart of the service.
-     The new cgroup has a new id.
+Only crafted BTF triggers these; BTF produced by pahole or the kernel
+does not. All BTF on the test machine still loads and dumps with the
+series: the vmlinux BTF and all 97 module BTFs.
 
-quite cumbersome.
+Testing: each crash reproduced with an ASan/UBSan build of bpftool on
+the base below and is gone with the series. The new test was built
+against that libbpf with gcc and clang -Wall -Werror and run outside
+test_progs with a small driver: without patches 1-3 the first two
+subtests fail and the third dies with SIGFPE; with them, all pass.
 
-Steps 2-5 can go away.
+The series was written with the help of Claude Code, an AI coding
+assistant. I reviewed the code and the tests.
 
-For example
+Mehmet Rıfat Özkal (4):
+  libbpf: Validate the return type of FUNC_PROTO
+  libbpf: Don't divide by a zero alignment in btf_dump
+  libbpf: Reject BTF with reference loops
+  selftests/bpf: Test libbpf on invalid BTF
 
-iirc systemd keeps ManagedOOMPreference= in the user.oomd_omit and
-user.oomd_avoid xattrs of the cgroup, so bpf_cgroup_read_xattr()
-can read them and do its thing.
+ tools/lib/bpf/btf.c                           |  73 +++++++++-
+ tools/lib/bpf/btf_dump.c                      |   4 +
+ .../selftests/bpf/prog_tests/btf_invalid.c    | 136 ++++++++++++++++++
+ 3 files changed, 212 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/btf_invalid.c
 
-The unit files that people have today will start to work.
 
-Here is what to aim for:
+base-commit: b44c1fbc3808f72bebf59bad1cc1a00594b7d715
+-- 
+2.43.0
 
-  the user wants to         the user does
-  ------------------------  ------------------------------------------
-  see the policy            bpftool link
-  turn it off               BPF_LINK_DETACH, or the boot param
-  load a different policy   BPF_LINK_UPDATE to another bpf_oom_ops map
-
-Whether to default bpf-oom on/off at boot time is arguable,
-but if people selected BPF_PRELOAD_OOMD=y, I think default=on is expected
-and bpf_preload_oomd.enabled=0 will turn it off.
-
-Also pls rebase
-
-diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
-index e4e680d..ecb5698 100644
---- a/kernel/bpf/cgroup.c
-+++ b/kernel/bpf/cgroup.c
-@@ -3265,7 +3265,11 @@ int cgroup_bpf_struct_ops_attach(struct bpf_map *map, const union bpf_attr *attr
- 		return err;
- 	}
-
--	cgrp = cgroup_get_from_fd(attr->link_create.target_fd);
-+	/* No target_fd: the root of the cgroup namespace of the caller */
-+	if (attr->link_create.target_fd)
-+		cgrp = cgroup_get_from_fd(attr->link_create.target_fd);
-+	else
-+		cgrp = cgroup_get_from_path("/");
- 	if (IS_ERR(cgrp)) {
- 		err = PTR_ERR(cgrp);
- 		goto cleanup;
-diff --git a/kernel/bpf/preload/Kconfig b/kernel/bpf/preload/Kconfig
-index aef7b0b..f7b4fe5 100644
---- a/kernel/bpf/preload/Kconfig
-+++ b/kernel/bpf/preload/Kconfig
-@@ -18,4 +18,11 @@ config BPF_PRELOAD_UMD
- 	help
- 	  This builds bpf_preload kernel module with embedded BPF programs for
- 	  introspection in bpffs.
-+
-+config BPF_PRELOAD_OOMD
-+	bool "Built-in systemd-oomd style BPF OOM policy"
-+	depends on CGROUP_BPF && MEMCG && BPF_JIT && BPF_LSM && DEBUG_INFO_BTF
-+	help
-+	  Attach a systemd-oomd style BPF OOM policy to the root cgroup at boot.
-+	  bpf_preload_oomd.enabled=0 on the kernel command line turns it off.
- endif
-
-diff --git a/kernel/bpf/preload/bpf_preload_oomd.c b/kernel/bpf/preload/bpf_preload_oomd.c
-new file mode 100644
-index 0000000..ab78684
---- /dev/null
-+++ b/kernel/bpf/preload/bpf_preload_oomd.c
-@@ -0,0 +1,46 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-+#include <linux/init.h>
-+#include <linux/module.h>
-+#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-+#include "oom/reactive-systemd-oomd/oomd.lskel-little-endian.h"
-+#else
-+#include "oom/reactive-systemd-oomd/oomd.lskel-big-endian.h"
-+#endif
-+
-+static bool enabled = true;
-+module_param(enabled, bool, 0444);
-+
-+static int __init load(void)
-+{
-+	struct oomd_bpf *skel;
-+	int err;
-+
-+	if (!enabled)
-+		return 0;
-+
-+	skel = oomd_bpf__open_and_load();
-+	if (!skel) {
-+		err = -ENOMEM;
-+		goto out;
-+	}
-+	/* bpftool generates it with target_fd == 0 */
-+	err = oomd_bpf__attach(skel);
-+	if (err)
-+		goto out;
-+	/*
-+	 * This reference keeps the policy attached. The link has an ID. The user
-+	 * sees it, detaches it or updates it to another bpf_oom_ops map.
-+	 */
-+	err = PTR_ERR_OR_ZERO(bpf_link_get_from_fd(skel->links.bpf_oomd_ops_fd));
-+	/* The fd can be 0 this early and skel_closenz() skips 0, see bpf_preload_kern.c */
-+	close_fd(skel->links.bpf_oomd_ops_fd);
-+	skel->links.bpf_oomd_ops_fd = 0;
-+out:
-+	oomd_bpf__destroy(skel);
-+	if (err)
-+		pr_warn("failed to attach the OOM policy: %d\n", err);
-+	enabled = !err;
-+	return err;
-+}
-+late_initcall_sync(load);
-
-pw-bot: cr
