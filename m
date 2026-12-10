@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916858;
-	b=y43toCv4g9dE7Oc09aw0jPMJzQk4bBD6WgiGnyGvTr7CQHii+4yTLp5Rh2umAET0ljM3
-	 t0SqdwlaPjiOIFxpoElxBfk3De9DczP+7K2OIaKKscAuGWUymK52gFt6zOxCs3JaK4Ryo
-	 PwrUbSa69MECt7ZSLNQhC/yW6UzP05OYe1eKSOaGYeKkaN1T69m5UUC4nUgI6eo563K0u
-	 IULOrxyS4wF4TWS4syQpM5+YLYml9OnFWo5vlEBHB22beUrwAloVWL9i4zReK5FUQQWme
-	 TS0bfFcRQuEK7k6AXz1xTmMYp5iod0M4RCfhSegaIcT2AGDXYdpzb77G3V+IQRtypKw==
+	t=1796916855;
+	b=nxNp7EosLXi1Bjb5JdVOffOjykqkNtstmKhgi5XC0BVzVWZZucdgb2/TFK9SjdJXFmyr
+	 Pm9Zxp7TMWVmbVCngywoKib1XaBtBa/RjahZgJNSDA63HiMBpNamGwufqQREqwKAYEigb
+	 ijnONToX3idcR7t5rl7a48WKpbHba1PGlzjXDF0EBU0KuVaHW2GDuYrsgZYKFoD87BuPq
+	 xMAHH0eWD79Y5xwPu9phduzvQvhQyZe0xD85WEjJkQqfLtKkiEn0NMkwjBJVx91QnFqQC
+	 IQl0ON/gc/N553zTe4GGv+lASDx2gvWtItvXncCTa2ywA6HB8i43firh5W880bgHHPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916855;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=KDH9hI4RjL7DqpwTO7qNPtdQp9jX3VUkOV+kIqmgocU=;
-	b=IqqJ4aZPnaUD3vVZ1a0yDoGkwDFdwNHylqcLxde8Ad60/rEJDwBHIM+V3F+k8qURsWe4
-	 AvzR6rw1tDO1f+hSBGT7RztLxeW//3WCMOh3hssJHjMjCmNi0rLhTTSawEk3UgY22dFDl
-	 +8gOhq8e+GcuIhtmNk4iNz05SXRQcrWyn2laQM2t/2Etu3jgUScgwfSF95ht22J2Fs2d3
-	 PuZAdqjuNJfiwKDyW944MI958En/BgN/Xi5SJp0gnLgyWaeXFh8saA5t3xnadFJmafClx
-	 J0l0IoQd+LsKpFOE0nBji0qI6udwzKcHUAxrOZBB5ZJ7iGpiQVG1qmcdaPl3SSAjYtg==
+	bh=TFTmR8HLdOFwtdY7PvhYhyFPjs/+GBtPE2+CLybOwFQ=;
+	b=0HYbxcHoYIO04S2GF9zAxyGDzkME94LBz5rtRDU8UAnScM6Qft0rcBYw/6Nzl62pOc+2
+	 a1cyid/uWOWHzU4MsR29nGqt7BpNhsPTCGjYlDwOiWrHzXZQbAk3nopLh05SzRq9iwjes
+	 brm2JkwjeCJsbfvrvRRlDYVEKuKXw3J6h/PTHOlu5bqzKoK/bA+NireXILLO59SPnvhN7
+	 Wb9EhrpBKPPEY8iUO9FwX2rbeWgrIh82SDDTdfkwLvBzWfMUxEiKIFIg3clUz1J1bOSVV
+	 uLx3Zm7JiyLIKZW00sTyweLirQerUPZCwvtRM+BYkjOyuL53RJmFdBBgCFY+hHDuesQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=BoSW27TL;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=PkxFqsTD;
+	arc=none smtp.remote-ip=195.10.208.61
+Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98FE160A2607;
-	Thu, 10 Dec 2026 15:34:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98FE160A2607
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A45A8606A32F;
+	Thu, 10 Dec 2026 15:34:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A45A8606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=BoSW27TL
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=PkxFqsTD
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jlcFD73bCzKmcs;
-	Thu, 10 Dec 2026 16:34:08 +0100 (CET)
+	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jlcF909nvzLlTh;
+	Thu, 10 Dec 2026 16:34:05 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796916849;
+	s=MBO0001; t=1796916845;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=KDH9hI4RjL7DqpwTO7qNPtdQp9jX3VUkOV+kIqmgocU=;
-	b=BoSW27TLtMXhS4/6QhfwshKGYMFapUBUp89MUeI7GMLvmmOiPFJgIV+gY86QJc1K1zNZxJ
-	V/6q3bggU1+IxmADyJhcj3PlcuKlyV0Jn/psW/lqCEeKaTwZPkulb0kCUZF0fM1M25LDmy
-	RpxfKIV7FMjoWkhmj5pGnCuk0sTRSURmaCEj3dqd0kc7l+kyC1fBhp7b2LWPGRCqVLHyso
-	dy1wV2iAhhCt644ytNWtcyZammInm4P4OroylO6WNCoCLYkj9ReluPxQDF328OSY23d3xZ
-	Di5OFmqjPlPdM9TkUPK4jzC1BIONICdIaYDXcUhrshgyxd/yjOoFO2NUq6FrfQ==
+	bh=TFTmR8HLdOFwtdY7PvhYhyFPjs/+GBtPE2+CLybOwFQ=;
+	b=PkxFqsTDeqAzU268X8D70bmyKdeMV9Wass9CYEKNLrD+WwDN7kzCQqloJJpB4tH7kDdhG/
+	p43Na2XuS5KGEqdZ13/2pfoc6IT/AA3PXG2kqBJ+K9P5ox3vDPbBKVChPQAjWXG91N63mz
+	TIat6o9zTh2iT679W6ir2LTz285lbsWEzKV5qbd/lmAZYayE6irPskkeUU/0i0ZwbeQMxZ
+	R5OejVhCx4N28GfcrtFxGis4hKqCYTI2RD8Z7ER4Ga9nzhFJckPqCKQTcDGZflmSB+zUNF
+	5Yk5/M91TPykVJQsGUX3GGc+MJjSP4ZOAlw4eatLMZcJtcYl6ZjT4jScBs2weQ==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -82,12 +82,12 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH net v7 6/7] igb: resume the device before changing XDP or XSK settings
-Date: Thu, 10 Dec 2026 16:33:54 +0100
-Message-ID: <20261210153355.1911412-6-antonio@mandelbit.com>
+Subject: Re: [PATCH net v7 3/7] igb: fix RTNL assertion when resuming from runtime suspend
+Date: Thu, 10 Dec 2026 16:33:51 +0100
+Message-ID: <20261210153355.1911412-3-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179625985576.3146.4302216571406577976@kernel.org>
-References: <20261202002317.3140591-7-antonio@mandelbit.com> <179625985576.3146.4302216571406577976@kernel.org>
+In-Reply-To: <179625985176.3146.14979962176226526203@kernel.org>
+References: <20261202002317.3140591-4-antonio@mandelbit.com> <179625985176.3146.14979962176226526203@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -98,36 +98,22 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jlcFD73bCzKmcs
+X-Rspamd-Queue-Id: 4jlcF909nvzLlTh
 
-> Can this netif_device_present() check race with PCI error recovery? The
-> PCI error handlers change the present bit outside RTNL:
+> This isn't a bug introduced by this patch, but the commit message relies
+> on the MSI-X to MSI fallback in igb_request_irq(). Is that fallback safe
+> for the hardware queues that igb_configure() has already enabled?
 
-v8 leaves PCI error recovery as it was: igb_xdp_setup() only updates the
-software state when the rings have no resources, i.e. after a failed
-resume. PCI error recovery keeps them, and isn't changed by this patch
-anymore.
+Pre-existing and not related to runtime PM; it will be fixed
+separately.
 
-> Can this software-only path leave the Rx rings with the wrong
-> rx_buffer_info layout?
+> Does this fully cover the RTNL assertion on runtime resume? A few lines
 
-Right, that's the same case: fixed in v8 by not taking that path during
-PCI error recovery.
+Merged with "igb: link queues to NAPIs under RTNL after runtime resume"
+in v8.
 
-> igb_xdp() now calls pm_runtime_get_sync() first. With that, can this
-> check refuse a valid attach on a down interface?
+> This isn't a bug introduced by this patch, but this check uses >=, while
+> igb_save_cbs_params() and igb_save_txtime_params() use >:
 
-Reproduced. In v8, rings without resources are checked against the
-largest buffer they can get once configured, so the attach works, and an
-MTU too large for any buffer is still refused.
-
-> Is "find the device down" accurate here?
-
-Fixed in v8.
-
-> Does the rx_ring->desc check cover PCI error recovery?
-
-No, PCI error recovery is pre-existing and out of scope here; it will be
-fixed separately with the other XSK queue issues.
-
-pw-bot: cr
+Right, pre-existing and not related to runtime PM; I'll send a separate
+fix for igb_save_cbs_params() and igb_save_txtime_params().
