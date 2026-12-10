@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934650;
-	b=upLXQbpBSeCGHrn/wnv8fMvsEYnDwM+WIlP/kdU/q4Yi/cYAfDG9BOEra+60ik63TYJ1
-	 XOJ9pXgzffiKWnIzdDV6cKihceB0m0gdDUgY+oGg9ln6Ty3z+H6BC4B576og7mnrDv1Rv
-	 JQQVHtmVRGiiSXpjIB5QEXu8DXWti3E5QmY8flFC4hll0rUZRLYtBBMCBBq6UDOnANzZV
-	 osnHHHLLdEFE+r5uE6swpPAksmZf0WyY+f7fxhzE3D1pRx10BMnMryReccM1/Cz9tNm/4
-	 Jt+tEsj/RdPxqzSrW2X86q1WFTqBgTHvdi1Zx6h4i9oyS3MOuqKqFq+Z39N0fEv1NRw==
+	t=1796934657;
+	b=43ZmwsoEnIfRKFfSblJ4Eg5C5aa2axMQS7b9nlH+ZT4MEYBmtZyUG89lHp36OplKnps9
+	 MxUDOaJRUj8mhR3DlPxIhVGJP9Q1nIbRN1aske/KA/5M7g9+kURqcA39YbTEp44G5pXtF
+	 S9Ah4F6jmqjjsb7ebf2+/Ogg5cmXEAbRI20yE7nlMrIMUqQqPTzEFUbsZPq7OKKvf6JxD
+	 Rle2mGFAw6Q308PwN3s8zf/u9OzUoeA2+32v1yXOcwXpmpDbZbIx8mUvk/Iu5HCwGM3LM
+	 4q+JYfvHDF+lFinm+phRIQnnbus+7A3cB8aRJpPf6BdWR81Ufld0sGeepP0BbfqC3Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934650;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934657;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bzvmK/GKs4vcz0lNVe5PRfclGAmFOj29S62MpVI9RF8=;
-	b=X1MtPnGzshfrqk07+y8m2TNtJ7m4FOWCPNUlmHR93gakhsf+IhV93u+EehRIqigc7o/h
-	 C5ZFBxurUCIsULuIOM85MkfzCSBg5qrmgl317VKzPVTqxYY04jkD79k4psdEOJi+qUxa2
-	 xCfmT+FSdRIwIQ7zP+YBOWfiOgWaVOBYszgTAVawUkd1/XYWiNS6e2OFs80lmzD0nNa7Z
-	 ev0cBEvMUC4SErZGrN8GomYYYr5JwVYCEo+PkmZHUvO8oGl5zq+ke/IdnNoy9KFWYiTLG
-	 0nE7O7rEH/hJ3Aad3iXH6Cv/HCmpppUOHi5tTZo3z56Z0JIo/Tm7x8Kdw23dF8mtwPQ==
+	bh=qTu4Agk0N8qTMjRBpfcvzy1QK1e3gh6nVPMSJPllZo8=;
+	b=OksmyegnFPvxgdW33xyUimUAVJFNhB1ibP8e7EfDXQhy5WHWfafUPIS3PgUvLsXpAa/s
+	 215jbFDM8jJwTw1qD2PEidmBSri+R4U/s2TzVpqRmRAb4bMkcCBT4GR/aM10sLByFTl4V
+	 q4g78X2jA9P0+O6k9hVMB38igmcqE8BZCNpXvMh0/VUvW/qAZWFRzHfOfC0oU3axykoQU
+	 JcQSbV9jLOMp/kwW8ppLFuOv9Wo5pmd8hMPs/RxQCxbvtug7lHh1GMT6X/zjzuWWJY/7M
+	 KmxqsrcWRVWrBv5JBzp6BX8g8V0Q+xzaiIW0WqphamNz99GZNKsMfyhb3nr7IfWg/uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cloudflare.com;
 	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=KfDDm8Vd;
-	arc=none smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=W8ck8nuY;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DDA7606A329
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 20:30:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DDA7606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B71C606A329
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 20:30:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B71C606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=KfDDm8Vd
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b8a1f59d5eso130026a12.3
-        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 12:30:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=W8ck8nuY
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so158637a12.3
+        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 12:30:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796934649; x=1797539449; darn=vger.kernel.org;
+        d=cloudflare.com; s=google09082023; t=1796934654; x=1797539454; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bzvmK/GKs4vcz0lNVe5PRfclGAmFOj29S62MpVI9RF8=;
-        b=KfDDm8VdOS9AKCaJ+P4vxyEy5JUkKnWQY1KJfLbDpQdd6/qAwzSbDtAobtY+KzRCIw
-         u2N/KyD1XCps5DCXrxh5ICwd+Sb17677fA6pUI1Ns5JYnoQOgW3nc3MK2Y+9i/TUXooo
-         e/EV92wPc02FqehkT5hfH0zZrIByNLxUQaZ9JYqlrStDWImC3MsAVR4n9zV/w1jeiKVr
-         ZzTfKXs0aGLDcG4KQTO8wO2vVfc/Hf5sodGzD4cZGx5haof89CCqByACu+VpGnM74nPV
-         h52UQzQVfVCEH8eu6R4fMLt5EGMbWAqGiLobj/P+TUUEw5uHQxOdnMPRl/1R3iacM9WD
-         RiIQ==
+        bh=qTu4Agk0N8qTMjRBpfcvzy1QK1e3gh6nVPMSJPllZo8=;
+        b=W8ck8nuYljAla94vvbQzOXYJtSC8LXBC8OiWvN+nkPrB8okYl+KOODQxIZxhdrsGIV
+         L7GdfNUMRLoQLaSf8owb0dT5Q4P/c9BuhSpLaYORfLODrLdzYdXoTK6how0qr434VcaK
+         7MEYf4LRGH+T4wyygQxzYJxY8c730fPJVd43pJGVnEz2+wEfpU2XyW5UFqPCUO1sD4ql
+         J16c7vUw0ZQrTT7UhMkeZR268XqT+xYGAaR7XG8NonPZCCdT/deDgI7HoCtyusrlsF7W
+         YxSwWHihzcQbBqd3rOA0c5DaTsg++qyTBBUZB/TCWuuenVu9Hnn0FwVftYqUdRySLGUh
+         rfOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796934649; x=1797539449;
+        d=1e100.net; s=20260707; t=1796934654; x=1797539454;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bzvmK/GKs4vcz0lNVe5PRfclGAmFOj29S62MpVI9RF8=;
-        b=kscFuuZq1ydNBs5LCO3jh/+NYgvz2/N1545VMuDF/zmgj0m4b7rNxf5Hoi/GBktTcU
-         Wvqm+oSleeF0WGvAIM2FEuaB4rcYQPF/kml0GebEM2YHrd11MYDhlSI1HGFfYkGzm0dw
-         DEXInanx/7UkgloEnXxrXQSSEHsCsWoVMzgTGYv07vPtfugvb+IBjkBaaQbf8YFKRm38
-         3PD0DbXIKkrNXa1C14xf0FDoaVy1PsaypDtxBjRe7kd//AGThgGNUj5eXFIkoYWG0FN/
-         XLMMI2+QT4L/VvpNUfl17UrrM9llUrPOyH9lDkDvxpLgc+Ked8nYNPHIXd1oLFje0W6C
-         Ui2g==
-X-Forwarded-Encrypted: i=1; AL+hErEY4vhDCV9ZpRijh8rdBJlEUZq8dlXcXcx0+6Ohn0EKYqvYcbT4+PpD8G3UqDGMLws9SZU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2D2DIDFnZfa1iA98A8bfu15uIo7QHJRa/82/ClEa3CKLUNiul
-	PNeTDGVCOuE3oHPMj9XZzydYWtZQapUpBKRSAugBEbFk3HihKJO8ZS0N7h2M3KJ4bg8=
-X-Gm-Gg: AZFdTZdAT5k/hvFm8SVOtZjI2iQdWqIAXRc2xFLVW+v9DUuxy7QQSNiETMF9JGw8iap
-	xSH+Ri59195hXtf73jCccS87M2BD3j6mSLLM8GedGCey2PCa5xOaktSu1fdeK8HQYMa8Yv4frud
-	BXZMHoHn91RLczx/Zjyx004fapYUqVfbmG+berZjMrMfGV3zWzq7tuHwN/XAydsUTjuTRbROurw
-	Fn1RwaKsjDt6KHTTDOI3+N5JLlfuxvG5dVdVNnexNUGhON/UqQ4G15FPEfVJ8EX8ThqK5q2q2dj
-	2imGV14hswgzFEHYVjzSTrKa/qOrbMJTs6J510bl6ro79L9Lb2cdEofgjDlQWeYfatnUKlOVhIG
-	DTRIZEvC62T8p3LUb07rUDW5++oyY+DPuewxZhYaqKSi+slZKNbdbisiAdW5MgsINq43rUNlpS9
-	lDpk4pyR/aRmNH9aPl15n84LQS7fXihjRb+/v+AHFUQDQKBpOV+s9Jwn7XZuVdhEMUrf2R2mTOP
-	lEFxKW334W8Dqav2qvOCTlbdJs8XgIsIRefxX54sJY0jDuU7bD3xTLZrqI85OiyOaEAuTQacXXQ
-	uBxhFVyBpoCyzPFGzK80dwcr90TB9DNSsRSELwPqSa+sWdg=
-X-Received: by 2002:a05:6402:2807:b0:6ba:d1e3:17a9 with SMTP id 4fb4d7f45d1cf-6c16be0c614mr308066a12.22.1796934648675;
-        Thu, 10 Dec 2026 12:30:48 -0800 (PST)
+        bh=qTu4Agk0N8qTMjRBpfcvzy1QK1e3gh6nVPMSJPllZo8=;
+        b=uljxeFro2NM+ITZha5AGJXFPycgSsZoApGcVIlxujLHkptwzTkXx6tNZL3kZqB9DLY
+         UI/BAD1KhjWBNuBcjNXkEPtA5Dcc34ousXiORa0OrJzGNUo1GrZJNdizYLFfCccQabXC
+         L0gEUK4wmH8CcWzQfcIM/5W5NMSbnhfYy7H1Wmm+JnLNX6VR44Lv1q0249NbuBhbWjEd
+         ggBb9dGU1DBx+ZCwcQfgeXrcKivhGLQaL3K82WIAY2+BiEuKatNjhb64yAZuwIdGz6A9
+         VY5j86QzOBZL9q6NjBbhZAQkHhiR8uF6yrQeFQGFMBKj6DySN2octoDtdy6ozgRpQtP4
+         jR5A==
+X-Forwarded-Encrypted: i=1; AL+hErEDoPEDEZaQ13f0N2yw1hJt9sbc1yaSsMlBZmtuC9IewDzfvniYiO2JiWzy0aO/rG+QZSA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFD9dH7KEkUNSGfRuTD1kHmzSQ9p7bNrZsdiufXb6amz7hNYYjr
+	eCJbCC35H+H5fmWPZeCP/D5rIlOiCdR1MZkU2YvVUb6uqsREMx8i9zJ2SX4wADg3HmU=
+X-Gm-Gg: AZFdTZe+6MXxIZ8/iKCIgDoEBzLzpjN/0h4+P4UbsCRs90wd245XAQVy1OrSJcwEOV5
+	kEgtkqnZ7Od153ZDnHlsVXBpGkeich+zys0na8DtFSSPnGAQEYVmqxJzX3HaT6lV8KflwtYFnDR
+	OdOF8Rk/obllC19GUBfUZfKXtoOSx063vgsGglcaezPoz+9wXcNYvpF3mz9+Z/pH7V9OSvjxQmy
+	HPEGiTBoOdpr+HdMyAZwQscK46Zed/qxb13zqB7t2wDmBO69y8EiwzOeuwLsXPBO3zpuF95ihV8
+	J37XTkQcR0Zazw07gEjz83WCe57UQ6z5efGaalH9qR5qKBIJH6MPni8bLAxiIMrzttgNhK9M7R8
+	bn1JW8o4XEavaTNmy8m1OsbIVm60EZVIHI9HEI81u74ZmF/SWtJ+ELK+EPtci6q0Sxl5jZ5HTEI
+	lbYQYq/vFmgAcf0kS2nCB6ApVyfelfX0MxkmF3X+7CLI0593KsTJzVA6UBOOPi1htXoLC+NI8xg
+	FIbcs45ENzfzIOaxB0vc+C0xQJ+9HJVQqPVEXWAiHg5uEJ+n7x8YmXU93IAAaf2BQs6yBEepO5I
+	MZTLVbVKt8QLwcJiCbj7/ZiEZvrktCzcUnrvT1X0h7LqaFg=
+X-Received: by 2002:a05:6402:a0c7:b0:6ba:649a:62e0 with SMTP id 4fb4d7f45d1cf-6c16c6c50b4mr292489a12.28.1796934653085;
+        Thu, 10 Dec 2026 12:30:53 -0800 (PST)
 Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:2])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5591sm155984a12.2.2026.12.10.12.30.44
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5591sm155984a12.2.2026.12.10.12.30.48
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 12:30:47 -0800 (PST)
+        Thu, 10 Dec 2026 12:30:51 -0800 (PST)
 From: Tianyi Gao <tianyi@cloudflare.com>
 To: netdev@vger.kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -150,9 +150,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Jeff Layton <jlayton@kernel.org>,
 	Tianyi Gao <tianyi.gao@linux.dev>,
 	Tianyi Gao <tianyi@cloudflare.com>
-Subject: [PATCH net-next v4 06/13] bpf, tcx: Set tx_extra_headroom from a decl tag on egress programs
-Date: Thu, 10 Dec 2026 20:30:09 +0000
-Message-ID: <9caa82147903cad8fc443d620bd8810675fabc6a.1796916434.git.tianyi@cloudflare.com>
+Subject: [PATCH net-next v4 07/13] libbpf: Add __tx_extra_headroom() macro
+Date: Thu, 10 Dec 2026 20:30:10 +0000
+Message-ID: <634b8c2dc142d585b868f8b96ec5aa803899ce10.1796916434.git.tianyi@cloudflare.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1796916434.git.tianyi@cloudflare.com>
 References: <cover.1796916434.git.tianyi@cloudflare.com>
@@ -167,254 +167,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A program at TC egress can push headers, for example to encapsulate a
-packet. A locally generated UDP, raw or AF_PACKET packet gets only
-LL_RESERVED_SPACE() of headroom, so bpf_skb_adjust_room() reallocates
-every such packet.
-
-The kernel cannot know how many bytes a program pushes, so the program
-declares it with a BTF decl tag on its main function:
+Add a __tx_extra_headroom() macro for the "tx_extra_headroom:<bytes>"
+decl tag, so that a program at tcx egress can declare its headroom like
+this:
 
 	SEC("tcx/egress")
-	__attribute__((btf_decl_tag("tx_extra_headroom:64")))
+	__tx_extra_headroom(64)
 	int prog(struct __sk_buff *skb)
 
-The verifier parses the tag at load, as it does for
-"exception_callback:". It rejects a tag that does not parse or is above
-NETDEV_TX_EXTRA_HEADROOM_MAX (512 bytes). The verifier stores the value
-in struct bpf_prog_aux, in a hole after freplace_link_cnt, so the struct
-does not grow.
+The argument goes into the tag as written, so it must be a decimal
+number. Name the macro in netdevices.rst.
 
-The egress programs of a device run one after another, so their pushes
-add up. On each attach, detach or replace, tcx adds up the tags under
-RTNL and rounds the sum up to 4 bytes. tx_extra_headroom also holds
-other values, such as the veth attribute of a later patch. So tcx limits
-the sum to NETDEV_TX_EXTRA_HEADROOM_MAX minus those values.
-
-tcx keeps the result in struct tcx_entry, in a hole after miniq_active,
-so the struct does not grow. It replaces the old result in
-tx_extra_headroom with the new one, instead of recalculating
-tx_extra_headroom.
-
-Tags on ingress programs, tail call targets and freplace programs are
-ignored, like "exception_callback:" on subprogs. An ingress program does
-not see transmitted packets. The other two are never attached at tcx,
-and the tag of the attached program covers the whole chain.
-
-Only tcx is supported. A cls_bpf filter is attached to a tc block, which
-can be shared by several devices.
-
-Suggested-by: Dragos Tatulea <dtatulea@nvidia.com>
 Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
 ---
 v4:
-- Add the tags to tx_extra_headroom and subtract the value added before,
-  instead of recalculating tx_extra_headroom (Willem).
-- Document that AF_XDP and AF_PACKET with PACKET_QDISC_BYPASS skip
-  TC egress.
-
-v3:
-- Document the -EEXIST failure for two tags (Sashiko).
-- Name the packets that get only LL_RESERVED_SPACE() of headroom
-  (Sashiko).
-
-v2:
-- New patch, replaces IFLA_TX_EXTRA_HEADROOM for the TC egress case
-  (Dragos, Willem, Stephen).
+- New patch.
 ---
- Documentation/networking/netdevices.rst | 26 +++++++++++++++++++
- include/linux/bpf.h                     |  1 +
- include/net/tcx.h                       |  1 +
- kernel/bpf/tcx.c                        | 27 ++++++++++++++++++++
- kernel/bpf/verifier.c                   | 34 +++++++++++++++++++++++++
- 5 files changed, 89 insertions(+)
+ Documentation/networking/netdevices.rst | 2 ++
+ tools/lib/bpf/bpf_helpers.h             | 2 ++
+ 2 files changed, 4 insertions(+)
 
 diff --git a/Documentation/networking/netdevices.rst b/Documentation/networking/netdevices.rst
-index ce4212812822..c44e380b7e1b 100644
+index c44e380b7e1b..2c886d5d4393 100644
 --- a/Documentation/networking/netdevices.rst
 +++ b/Documentation/networking/netdevices.rst
-@@ -469,6 +469,32 @@ allocation uses the new value. Together with ``tx_extra_headroom``, this
- part is at most 512 bytes. Native XDP on veth still copies locally
- generated packets, because their head is not a page fragment.
+@@ -490,6 +490,8 @@ main function. The value is a decimal number of bytes:
+   __attribute__((btf_decl_tag("tx_extra_headroom:64")))
+   int prog(struct __sk_buff *skb)
  
-+The kernel sets ``tx_extra_headroom`` of a device to the sum of these
-+values, each rounded up to a multiple of 4 bytes:
++libbpf provides ``__tx_extra_headroom(64)`` for this tag.
 +
-+* the headroom that each program at tcx egress of the device declares,
-+  added up
-+
-+The headroom of the tcx programs is limited so that the sum stays at
-+most 512 bytes.
-+
-+AF_XDP and AF_PACKET with ``PACKET_QDISC_BYPASS`` skip TC egress, so their
-+packets do not use the headroom of the tcx programs.
-+
-+A program at tcx egress declares its headroom with a BTF decl tag on its
-+main function. The value is a decimal number of bytes:
-+
-+.. code-block:: c
-+
-+  SEC("tcx/egress")
-+  __attribute__((btf_decl_tag("tx_extra_headroom:64")))
-+  int prog(struct __sk_buff *skb)
-+
-+The tag of the attached program covers the whole tail call chain. Tags on
-+tail call targets, freplace programs and programs at tcx ingress are
-+ignored. Loading a program whose tag is above 512 or does not parse fails
-+with ``-EINVAL``. Loading a program with two tags fails with ``-EEXIST``.
-+
- NETDEV_INTERNAL symbol namespace
- ================================
+ The tag of the attached program covers the whole tail call chain. Tags on
+ tail call targets, freplace programs and programs at tcx ingress are
+ ignored. Loading a program whose tag is above 512 or does not parse fails
+diff --git a/tools/lib/bpf/bpf_helpers.h b/tools/lib/bpf/bpf_helpers.h
+index 9d160b5b9c0e..c31a8837ac5e 100644
+--- a/tools/lib/bpf/bpf_helpers.h
++++ b/tools/lib/bpf/bpf_helpers.h
+@@ -217,6 +217,8 @@ enum libbpf_tristate {
+ #define __arg_trusted __attribute((btf_decl_tag("arg:trusted")))
+ #define __arg_untrusted __attribute((btf_decl_tag("arg:untrusted")))
+ #define __arg_arena __attribute((btf_decl_tag("arg:arena")))
++#define __tx_extra_headroom(bytes) \
++	__attribute__((btf_decl_tag("tx_extra_headroom:" #bytes)))
  
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index a6976776e90b..eeb2f1a76ae6 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -1965,6 +1965,7 @@ struct bpf_prog_aux {
- 	u64 (*bpf_exception_cb)(u64 cookie, u64 sp, u64 bp, u64, u64);
- 	u16 stack_arg_sp_adjust;
- 	u16 freplace_link_cnt; /* counts freplace links extending this prog */
-+	u16 tx_extra_headroom; /* from the "tx_extra_headroom:" decl tag */
- #ifdef CONFIG_SECURITY
- 	void *security;
- #endif
-diff --git a/include/net/tcx.h b/include/net/tcx.h
-index 23a61af13547..192ebcb474e4 100644
---- a/include/net/tcx.h
-+++ b/include/net/tcx.h
-@@ -14,6 +14,7 @@ struct tcx_entry {
- 	struct mini_Qdisc __rcu *miniq;
- 	struct bpf_mprog_bundle bundle;
- 	u32 miniq_active;
-+	u8 tx_extra_headroom;
- 	struct rcu_head rcu;
- };
- 
-diff --git a/kernel/bpf/tcx.c b/kernel/bpf/tcx.c
-index 02db0113b8e7..750dc4a00b24 100644
---- a/kernel/bpf/tcx.c
-+++ b/kernel/bpf/tcx.c
-@@ -7,6 +7,28 @@
- 
- #include <net/tcx.h>
- 
-+static void tcx_set_tx_extra_headroom(struct net_device *dev,
-+				      struct bpf_mprog_entry *entry,
-+				      struct bpf_mprog_entry *entry_new,
-+				      bool ingress)
-+{
-+	struct tcx_entry *tcx = tcx_entry(entry);
-+	unsigned int base = dev->tx_extra_headroom - tcx->tx_extra_headroom;
-+	unsigned int headroom = 0;
-+	struct bpf_mprog_fp *fp;
-+	struct bpf_prog *prog;
-+
-+	if (ingress)
-+		return;
-+	if (entry_new)
-+		bpf_mprog_foreach_prog(entry_new, fp, prog)
-+			headroom += prog->aux->tx_extra_headroom;
-+	headroom = min(DIV_ROUND_UP(headroom, 4),
-+		       NETDEV_TX_EXTRA_HEADROOM_MAX / 4 - base);
-+	tcx->tx_extra_headroom = headroom;
-+	WRITE_ONCE(dev->tx_extra_headroom, base + headroom);
-+}
-+
- int tcx_prog_attach(const union bpf_attr *attr, struct bpf_prog *prog)
- {
- 	bool created, ingress = attr->attach_type == BPF_TCX_INGRESS;
-@@ -46,6 +68,7 @@ int tcx_prog_attach(const union bpf_attr *attr, struct bpf_prog *prog)
- 			tcx_skeys_inc(ingress);
- 		}
- 		bpf_mprog_commit(entry);
-+		tcx_set_tx_extra_headroom(dev, entry, entry_new, ingress);
- 	} else if (created) {
- 		tcx_entry_free(entry);
- 	}
-@@ -84,6 +107,7 @@ int tcx_prog_detach(const union bpf_attr *attr, struct bpf_prog *prog)
- 		tcx_entry_sync();
- 		tcx_skeys_dec(ingress);
- 		bpf_mprog_commit(entry);
-+		tcx_set_tx_extra_headroom(dev, entry, entry_new, ingress);
- 		if (!entry_new)
- 			tcx_entry_free(entry);
- 	}
-@@ -160,6 +184,7 @@ static int tcx_link_prog_attach(struct bpf_link *link, u32 flags, u32 id_or_fd,
- 			tcx_skeys_inc(ingress);
- 		}
- 		bpf_mprog_commit(entry);
-+		tcx_set_tx_extra_headroom(dev, entry, entry_new, ingress);
- 	} else if (created) {
- 		tcx_entry_free(entry);
- 	}
-@@ -191,6 +216,7 @@ static void tcx_link_release(struct bpf_link *link)
- 		tcx_entry_sync();
- 		tcx_skeys_dec(ingress);
- 		bpf_mprog_commit(entry);
-+		tcx_set_tx_extra_headroom(dev, entry, entry_new, ingress);
- 		if (!entry_new)
- 			tcx_entry_free(entry);
- 		tcx->dev = NULL;
-@@ -237,6 +263,7 @@ static int tcx_link_update(struct bpf_link *link, struct bpf_prog *nprog,
- 		oprog = xchg(&link->prog, nprog);
- 		bpf_prog_put(oprog);
- 		bpf_mprog_commit(entry);
-+		tcx_set_tx_extra_headroom(dev, entry, entry_new, ingress);
- 	}
- out:
- 	rtnl_unlock();
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 85fec1f38927..44cf8cf1fd28 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -2684,6 +2684,36 @@ static int add_subprog(struct bpf_verifier_env *env, int off)
- 	return i;
- }
- 
-+static int bpf_find_tx_extra_headroom(struct bpf_verifier_env *env)
-+{
-+	struct bpf_prog_aux *aux = env->prog->aux;
-+	const struct btf_type *t;
-+	const char *value;
-+	u16 headroom;
-+	int ret;
-+
-+	if (!aux->func_info_cnt)
-+		return 0;
-+	t = btf_type_by_id(aux->btf, aux->func_info[0].type_id);
-+	value = btf_find_decl_tag_value(aux->btf, t, -1, "tx_extra_headroom:");
-+	if (IS_ERR(value)) {
-+		ret = PTR_ERR(value);
-+		if (ret == -ENOENT)
-+			ret = 0;
-+		else if (ret == -EEXIST)
-+			verbose(env,
-+				"multiple tx_extra_headroom tags for main subprog\n");
-+		return ret;
-+	}
-+	if (!isdigit(*value) || kstrtou16(value, 10, &headroom) ||
-+	    headroom > NETDEV_TX_EXTRA_HEADROOM_MAX) {
-+		verbose(env, "invalid tx_extra_headroom tag '%s'\n", value);
-+		return -EINVAL;
-+	}
-+	aux->tx_extra_headroom = headroom;
-+	return 0;
-+}
-+
- static int bpf_find_exception_callback_insn_off(struct bpf_verifier_env *env)
- {
- 	struct bpf_prog_aux *aux = env->prog->aux;
-@@ -3265,6 +3295,10 @@ static int add_subprogs(struct bpf_verifier_env *env)
- 		}
- 	}
- 
-+	ret = bpf_find_tx_extra_headroom(env);
-+	if (ret < 0)
-+		return ret;
-+
- 	ret = bpf_find_exception_callback_insn_off(env);
- 	if (ret < 0)
- 		return ret;
+ #ifndef ___bpf_concat
+ #define ___bpf_concat(a, b) a ## b
 -- 
 2.56.0
 
