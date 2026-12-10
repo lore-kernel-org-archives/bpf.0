@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796911675;
-	b=rlqExbXA3y/zrT17BbJzNddJhazdDZN06bD6GuaDZrSKkcpvdUJmjRjylOAh69k3pW4o
-	 Hv8EMrZXR3y8P3zzcaWhfGBmhl7dBIkBUPbEoMZN2nfCgYgVoeVaIF8cvWO7BseUmTfqh
-	 sQGkk0q2QyYhF+Xbsi72WJSZbx6/qGr0Mria3N0FM67k/1J0E+qsZz7MsO5J4gfLgDguL
-	 8UA0OobKJ6/4FlHGKqJYbc0ko9AsqC0n/zU290y08heF3EeKoIhYZszLZxnJNbbTb1OZO
-	 3u/8SBXv1oKa7dtAlCmnBiK9eJv+JfBmvf39Ru4dDiSF3wB/cAkOyGqMNNeykEwHH/Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911675;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ZCr3agCCzRdE3qXQqEHETkhUb0oEg7UxMIw2tzOw9e8=;
-	b=Ip88aF7Dyc/SxIE4gvJpBaZWYR2xKPHEpt00FuNdMNQ0xoE7xxvC8dWB46BYeU2jriHL
-	 9ILrZYbPWjUmWy+1Oml6d9lizEWlipCok1cXMLM8bKSZtxZGl30NzSfbOZb2d0U4ehoi6
-	 IolgjoNpZDluwIqAU1GMEgIP5CiHUFRdbX4ooQAkPfhUbVP+4ZZFGJHEOVNsW6+DdGzsh
-	 NZzVqF5esgpFxDYBabw9p6Bu3O1F6m/aSzY4I2gwaVKkDMUiymWRUzQxEmvTVxWR5AziO
-	 j2TBP+7XLzNpuvy5+nLOC8U5jeV1s1sFCLBU6xFlU+WLbSrdrXzsYp2LQtqdWxoI7RA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="vco/KLV3";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796912463;
+	b=YYDawg7qiEk68uxreODvFamyPJqcFnDmc8ZIaqvNOp2otVxl3E+wdqf+WyL/cIDmeXwP
+	 n9tsmGE90fNnNVtrRU0Fy5K+iIizL+Jj+wxRPNQkcXqFB4bbOHutRU3ZY8xGSVfjU2Sx3
+	 DQOtqK3+ozky+J+c62Z+bsXg/W+sGd4dG6FsNVAvBa18omIEOaYgLMAZsQP8em/BjLy1o
+	 ch1Lt2BCfE6pOvO1Y5cFhQ6LbjrlQoJEeAW9mWL3mydyOKhqmL9pns2bxq0VzCEfJME1r
+	 oVxkBwaaVKEp3oseJbmx2G0BNsQOednDQRfvRyGmPF8qLyKf9eCtaJ81Hsq01KiECCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912463;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=NVdyj3lLDZ8B/2KQtjRmltVU/8E6TgY9ep/GDZZDfYA=;
+	b=fFzwu50ZOY45y8oHfhd50d+L7V6621ptYARX7c/r1FF2RSU38cTv/deGIu8CLdhbY7yW
+	 EusbsrrMTKDPF/craPE+WmRX9MvPpg3nRW4yhWrF0MEad4BrLW8vNXzMlVZaqTxCjHeFW
+	 KcwsC9GheqqGQJMcoLp6ag8G0S/sOF5I6dyPix6HSvsnROQNihbAvualzz8nLqBbrj4oM
+	 2eo5Fi4LQ73zSu8CNAOTPpFLKAOm5LjIxcExdFlYrbulbmaqRSn3V9e9ARdk1W88QRF8y
+	 ScxAvRnTbSKF71zCTLnankIBqjmQO5AGj4NQ2+fVDMcpObIh1IhJUVFWriJmdheWKyw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUoNhmRz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685A9606A31D
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 14:07:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 685A9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67AFB606A31A
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 14:21:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vco/KLV3
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b51389f58cso6822117b3.3
-        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 06:07:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796911674; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ohBA6kB8YfJq3xuMVnfTbbcmjUgpEC2JQvtdjzmAtEw6Epn1yxMalZe78lTysRNXdG
-         ubm4aSyC8fFaqV9iq3UXMHhQLzPgZ0mfjh/oK86xVeZQgli+FPQn7r+/GJP4aBe1oZqS
-         W8hhaSAoVds/pDQrekGpPdKIopVLsFW4mYZcmNmup4Db0vRzrLAAk3cXo2VRiCGL3ZM/
-         SJHKCcl/H1YCMAHxoBppTWjbFXRA6gIq8ERren91U2L4OESSvMlu5WKGhCYUHaMiHxcc
-         WvM86YJ0jX1kqkxwqcBPM5t0YuuBtMBnf4TFP3pfyGuXPl+N91tbr+kb29E7CDFEt4QH
-         g12A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ZCr3agCCzRdE3qXQqEHETkhUb0oEg7UxMIw2tzOw9e8=;
-        fh=a94dmBMFmHLqTh+0MXa5/T2snZNY5XIrdS8mZtShw7Y=;
-        b=cuQbIVlSWFVc+idZaJA+vT0fZ0Fi0zDkoKUqy1qxklX/SeQVnx0aSHVC3hvHBAhqU+
-         Opn/N5T0aUgur59yAYMdVshKd8cqWMFjpIJLdO1cSc2YukXrrOSDWJbM9GVR2nmHPpvj
-         e4axWCUGGxgwRa5c09dfBdYKpy4gB6FUQBIMYKKCOsrRvWQyifdv6k1t72x9jYTL/P2c
-         0EKDFqrdmibHlZhBByLmZBnBidCwcOZlH0wP+DJEUAvEvHfy3cm7pK3UDG8vaDylLWgO
-         MmUbfySCVBoXtY8m0IL58c9uHEHQ0QimuQDJ94qtt+loAaBHudxu7+ksA8B3bjlxKAbA
-         HXyQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796911674; x=1797516474; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZCr3agCCzRdE3qXQqEHETkhUb0oEg7UxMIw2tzOw9e8=;
-        b=vco/KLV3zWJiRK6h2SJeGC+FVa/liriJILuKFLfMAjYUXtLGpKjglQ8CAC8Y5oML4A
-         cLufWgXgaFrtZrSaKBh244II/g3tVeV6Y7hTwINuit+CDiCCC/IcXRFOMC95QgWmNAkX
-         thpykcvBQ6zYL9Ct78CjzlW37SaEXpkLh/r8my2ZnNYZ+S6Oxq7M/hNa9nulWdGAceKu
-         iEw+k8/4YI4d5Smk982/MTH371cTLiV3JdEmRwGt19s2E27TDTE8IHFLfZDUxMSMDCW1
-         gfIGczcMsM/KXgNqNtrEYrQxf0ImR+zDs7geb7VJCYfVPDuvvQc92q99kp5IWmYPqc+R
-         U2Hg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796911674; x=1797516474;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZCr3agCCzRdE3qXQqEHETkhUb0oEg7UxMIw2tzOw9e8=;
-        b=bJ0Y/zEeu7D6fUQjY1hQuhDKidxAQ0oUqFqCirQlNQk/8MpE2S9msnGBM2peQmFSd0
-         ZQF1lDLSaM+Kz0+5s4ShjOLJEWFmA8jzYeYR+J90/Vuu9j1AIUacOLuhcVzGiMXKFWFv
-         5xibCGtY3MiUSqKbTeQLA3qlZR7QK3+XaEqdJ4val2fByg2h51WLrOgQjEqnn+zMeFn7
-         k4O1RMV7LBnL5n6xYzEoZfHX4pnNT/fs9OXig/ghRAEQBsg+Eq0Dvoupjqe8UAVzw0Ie
-         dyYgSeYv01dmdknHjnkJ/FWuzpWIAsnIUBMGsGrftXTAqAzCSXqT4Z5ptHvBmWfAdWXj
-         bgOg==
-X-Forwarded-Encrypted: i=1; AL+hErGPV0fJrVo9F9NCVu89fXw5Yxmd9aXVpb9Ed9Bb8mrKtNNYyfZsHWQllCJAVXE4gJtf59I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ldaLSVrOBapVd81tOsWYm3v/6haleMlG6SgZ5mp9+MrPbjWEI
-	du3TuE5z9EFWpxZoRByV52vDteEqXBFhFl8V6GvykZ4O68Fkm6kcjX6ffG55p73Gt22X/3eqLm5
-	2DUQsqY5HTQLyoH7CFW9nPXbdWvYQI6M=
-X-Gm-Gg: AZFdTZc2vUnAAQ3rSQKsxdsUDx/UQgy5SvWuW3AaC/w1Cd0Qk5Ph4bv7Kk1Ojv4FMJO
-	gLOlkkam7Xiyd2mKSbszchROsmTmlj+g4U5J6iNqKKhNc47nb0KOVP0noOLJfeh9jjuJ9tfPqVa
-	m3zGJsUKXMr3Ev6a622YQNq4HWm/5hqsQMk0OcqU1HYMOFZi6KktVZnjELFCoRsCdo6+L+Shb1m
-	QrB1R4GhiLaDXtz/r8IC7rJNzCrQ3iNUbjBv/AvAdfUvB6VhhKgDlhg29CNeAv2QpNjUe+KDz/X
-	YBhn3QYIT0pZ1V3NHwAMnvpXw+y1wPY8gzuQIuG3voXlvaGFYmZhd5sXT9uHfSHA+P0fLV0j/cH
-	GGTzsfn73WPezKlZkdtbU+9EbUmJin0QqOz5sog==
-X-Received: by 2002:a05:690c:e3c2:b0:8b3:90df:6264 with SMTP id
- 00721157ae682-8b7358e7859mr26820457b3.1.1796911674391; Thu, 10 Dec 2026
- 06:07:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUoNhmRz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E5C1F00936;
+	Thu, 10 Dec 2026 14:21:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796912463;
+	bh=NVdyj3lLDZ8B/2KQtjRmltVU/8E6TgY9ep/GDZZDfYA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GUoNhmRzk7o5fIyvd/aQtLxdoZo5+IOj5pafe0jOc9rYob3Dl8VY+jIkWkqq2QIGq
+	 eCO/WMDuB9UUIlHJoWJEdj8TmaUZWocYZevqPAhw9CcxJfbz5Omk0p5Zr9pCwG53uI
+	 GQ2Ufjer4iUArWU0ZZp3ip7UpyXZviP6eyB3/Furf/dST69woarwAxLlrPUZr0rR0y
+	 2ccJNFcmn8HV8m0sxcMwPP/SDHQmEMF44I47Hrw7QJkNVDMfTZI9ib/+K8F4bwZo1S
+	 iYAtuwgB9PEtA2Kty48hWLGL7RHBLj7yX3j2pDWiXHfFIz6vK12ZH4oxzt/NnhaPeT
+	 MZIG1QxDjGpwQ==
+Message-ID: <sashiko-outbox-261260@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH vfs.bpf 1/3] bpf: Let sleepable LSM programs read xattrs
+ on more hooks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anton Protopopov" <a.s.protopopov@gmail.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261210140734.994655-2-a.s.protopopov@gmail.com>
+References: <20261210140734.994655-1-a.s.protopopov@gmail.com>
+ <20261210140734.994655-2-a.s.protopopov@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,84 +61,245 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205143944.45754-1-parri.andrea@gmail.com> <20261210-gefertigt-teleobjektiv-tendieren-cf52429a26e7@brauner>
-In-Reply-To: <20261210-gefertigt-teleobjektiv-tendieren-cf52429a26e7@brauner>
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-Date: Thu, 10 Dec 2026 15:07:43 +0100
-X-Gm-Features: Aa3M54py5V7Dx5Cv4pm7JncY_ANiUyU_fY0Guh9w6eS9ybDVyvggannDckmHXdg
-Message-ID: <CAGn_itz6nf_LK=5PXADYESs0VqVfj9ObWQC9tNQSjsNfiB5-Ew@mail.gmail.com>
-Subject: Re: [BUG] bpf: fs/xattr: bpf_set_dentry_xattr() hangs on path_link
- and on inode_getxattr from nfsd
-To: Christian Brauner <brauner@kernel.org>
-Cc: Andrea Parri <parri.andrea@gmail.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Jan Kara <jack@suse.cz>, Martin KaFai Lau <martin.lau@linux.dev>, 
-	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, linux-fsdevel@vger.kernel.org, 
-	bpf@vger.kernel.org, linux-nfs@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 10 Dec 2026 14:21:02 +0000
 
-On Thu, Dec 10, 2026 at 2:35=E2=80=AFPM Christian Brauner <brauner@kernel.o=
-rg> wrote:
->
-> On Sat, Dec 05, 2026 at 03:39:43PM +0100, Andrea Parri wrote:
-> > On 7.4-rc5 and next-20261204 (x86_64), a sleepable BPF LSM program that
-> > calls bpf_set_dentry_xattr() hangs the calling task in the two cases
-> > below.
->
-> Yes, that's a known problem. I've been describing that at LSFMM, at LPC
-> and on the list multiple times now. We need a generic bpf solution for
-> this to annotate locking contexts meaningfully.
->
-> LSM hooks are called from all kinds of contexts. Whether the inode is
-> locked when a hook runs isn't a property of the hook. It depends on the
-> caller:
->
-> * nfsd calls vfs_getxattr() with the inode lock held shared
-> * getxattr(2) calls it without
-> * in path_link the source can be the very directory that filename_create(=
-) just locked
-> * vfs_link() never locks a directory source because it fails with EPERM b=
-efore that
->
-> So with a BPF program like this loaded an unprivileged user gets an
-> unkillable task that holds the inode lock of a directory forever with a
-> single link() call.
->
-> I warned about this.
->
-> IOW, any kfunc that takes the inode lock from a hook has to know the
-> locking context of every caller of that hook. A static list that
-> guesses it based on the hook can't do that.
->
-> d_inode_locked_hooks was already wrong in the other direction which is
-> what 35d442ed1f86 ("bpf: fs/xattr: don't assume the inode is locked in
-> path_unlink/path_rmdir") fixed. Fixing up the list for these two cases
-> just means the next report will be about the next hook.
->
-> I repeat: We need a proper solution for this.
->
-> These are kfuncs so we're free to restrict them!
->
-> bpf_set_dentry_xattr() and bpf_remove_dentry_xattr() should only be
-> callable from an explicit list of hooks where the VFS guarantees the
-> locking on every path the same way bpf_fs_kfuncs_filter() already does
-> it for bpf_inode_init_xattr().
->
-> Everything else gets rejected at load time.
->
-> Song, or someone else on the BPF side, can you please take care of this?
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] bpf: eCryptfs xattr reads deadlock on newly sleepable LSM hooks
+- [High] bpf: overlayfs xattr reads bypass read_only_lsm_hooks via
+  inode_getxattr
+- [High] bpf: read-only LSM hooks leave bpf_copy_from_user*() unfiltered
+- [Medium] bpf: bpf_fs_kfuncs_filter() breaks non-sleepable LSM async
+  callbacks
+- [Low] bpf: bpf_lsm_func_proto() needlessly blocks non-sleepable
+  bpf_get_stack()
+--
 
-Daniel and I will take a look, as we need some new hooks for shirudo,
-and we will need bpf_set_dentry_xattr at some point soon.
+commit 6a5ec40a6421b0ab29c5a86426c7d0e37a177598
+Author: Anton Protopopov <a.s.protopopov@gmail.com>
 
-(Related, I've just sent [1] which, hopefully, avoids locking from new
-hooks we add by rejecting non-read-only kfuncs from them.)
+bpf: Let sleepable LSM programs read xattrs on more hooks
 
-  [1] https://lore.kernel.org/linux-fsdevel/20261210140734.994655-1-a.s.pro=
-topopov@gmail.com/T/#t
+This commit adds six inode LSM hooks to sleepable_lsm_hooks so sleepable
+LSM programs can read xattrs on them, and introduces read_only_lsm_hooks
+to block locking filesystem kfuncs, IMA hash helpers, file dynptrs, and
+stack helpers on those hooks.
+
+> diff --git a/fs/bpf_fs_kfuncs.c b/fs/bpf_fs_kfuncs.c
+> index 35ccd98a4de64..7f2bd909ddc50 100644
+> --- a/fs/bpf_fs_kfuncs.c
+> +++ b/fs/bpf_fs_kfuncs.c
+
+[ ... ]
+
+> @@ -539,8 +546,12 @@ static int bpf_fs_kfuncs_filter(const struct bpf_pro=
+g *prog, u32 kfunc_id)
+>  			return -EACCES;
+>  		return 0;
+>  	}
+> -	if (prog->type =3D=3D BPF_PROG_TYPE_LSM)
+> +	if (prog->type =3D=3D BPF_PROG_TYPE_LSM) {
+> +		if (btf_id_set_contains(&bpf_fs_kfunc_locking_ids, kfunc_id) &&
+> +		    bpf_lsm_is_read_only_hook(prog))
+> +			return -EACCES;
+>  		return 0;
+> +	}
+
+[Severity: Medium]
+Should this check prog->sleepable like common_kfunc_filter() and
+bpf_lsm_func_proto() do?
+
+All three kfuncs in bpf_fs_kfunc_locking_ids are KF_SLEEPABLE, so a
+non-sleepable LSM program cannot call them synchronously in the hook body,
+but it can call them from an async bpf_wq or bpf_task_work callback that
+runs outside the LSM hook without holding the caller's locks.  Omitting
+prog->sleepable causes a verifier regression (-EACCES) for previously
+accepted non-sleepable LSM programs on these six hooks that offload calls
+such as bpf_real_data_inode() to async callbacks.
+
+[ ... ]
+
+> diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+> index f58dce888ff4a..9e92fa6b342af 100644
+> --- a/kernel/bpf/bpf_lsm.c
+> +++ b/kernel/bpf/bpf_lsm.c
+
+[ ... ]
+
+> @@ -300,6 +301,11 @@ bpf_lsm_func_proto(enum bpf_func_id func_id, const s=
+truct bpf_prog *prog)
+>  			return &bpf_unlocked_sk_getsockopt_proto;
+>  		return NULL;
+>  #endif
+> +	case BPF_FUNC_get_stack:
+> +	case BPF_FUNC_get_task_stack:
+> +		if (prog->sleepable && bpf_lsm_is_read_only_hook(prog))
+> +			return NULL;
+> +		fallthrough;
+>  	default:
+>  		return tracing_prog_func_proto(func_id, prog);
+>  	}
+
+[Severity: Low]
+Does BPF_FUNC_get_stack need to be blocked here?
+
+Unlike BPF_FUNC_get_task_stack, LSM programs do not use a sleepable
+bpf_get_stack() variant: tracing_prog_func_proto() ->
+raw_tp_prog_func_proto() always returns bpf_get_stack_proto_raw_tp, which
+calls __bpf_get_stack(..., false /* !may_fault */).  It never sleeps,
+never calls __kernel_read(), and never takes an inode lock, so dropping
+case BPF_FUNC_get_stack: and updating the commit message and comment to
+refer only to bpf_get_task_stack() would avoid needlessly rejecting
+bpf_get_stack() on these hooks.
+
+[ ... ]
+
+> @@ -333,18 +339,24 @@ BTF_ID(func, bpf_lsm_file_open)
+>  BTF_ID(func, bpf_lsm_file_post_open)
+>  BTF_ID(func, bpf_lsm_file_receive)
+> =20
+> +BTF_ID(func, bpf_lsm_inode_copy_up)
+>  BTF_ID(func, bpf_lsm_inode_create)
+> +BTF_ID(func, bpf_lsm_inode_file_setattr)
+>  BTF_ID(func, bpf_lsm_inode_free_security)
+>  BTF_ID(func, bpf_lsm_inode_getattr)
+>  BTF_ID(func, bpf_lsm_inode_getxattr)
+> +BTF_ID(func, bpf_lsm_inode_link)
+> +BTF_ID(func, bpf_lsm_inode_mkdir)
+>  BTF_ID(func, bpf_lsm_inode_mknod)
+>  BTF_ID(func, bpf_lsm_inode_need_killpriv)
+>  BTF_ID(func, bpf_lsm_inode_post_setxattr)
+>  BTF_ID(func, bpf_lsm_inode_post_removexattr)
+>  BTF_ID(func, bpf_lsm_inode_readlink)
+> +BTF_ID(func, bpf_lsm_inode_remove_acl)
+>  BTF_ID(func, bpf_lsm_inode_removexattr)
+>  BTF_ID(func, bpf_lsm_inode_rename)
+>  BTF_ID(func, bpf_lsm_inode_rmdir)
+> +BTF_ID(func, bpf_lsm_inode_set_acl)
+>  BTF_ID(func, bpf_lsm_inode_setattr)
+>  BTF_ID(func, bpf_lsm_inode_setxattr)
+>  BTF_ID(func, bpf_lsm_inode_symlink)
+
+[Severity: High]
+Can reading an xattr via bpf_get_file_xattr() or bpf_get_dentry_xattr() on
+these hooks self-deadlock on eCryptfs?
+
+On eCryptfs, __vfs_getxattr() dispatches through ecryptfs_xattr_get() ->
+ecryptfs_getxattr_lower(), which unconditionally acquires exclusive
+inode_lock(lower_inode).  When updating an ACL or fileattr on an eCryptfs
+file (for example, when a sleepable LSM program inspects the calling
+binary's label via bpf_get_task_exe_file(current) and
+bpf_get_file_xattr()), lower_inode->i_rwsem is already held exclusively:
+
+ecryptfs_set_acl()
+  vfs_set_acl(&nop_mnt_idmap, lower_dentry, ...)
+    inode_lock(lower_inode)
+    security_inode_set_acl()
+      bpf_lsm_inode_set_acl()
+        bpf_get_file_xattr()
+          __vfs_getxattr()
+            ecryptfs_getxattr_lower()
+              inode_lock(lower_inode)  <-- self-deadlock
+
+This permanently hangs the task in TASK_UNINTERRUPTIBLE state while
+holding exclusive inode locks on both the eCryptfs inode and its lower
+inode (and two threads locking different lower inodes while reading each
+other's eCryptfs xattrs can also ABBA-deadlock).
+
+[ ... ]
+
+> +BTF_SET_START(read_only_lsm_hooks)
+> +BTF_ID(func, bpf_lsm_inode_copy_up)
+> +BTF_ID(func, bpf_lsm_inode_file_setattr)
+> +BTF_ID(func, bpf_lsm_inode_link)
+> +BTF_ID(func, bpf_lsm_inode_mkdir)
+> +BTF_ID(func, bpf_lsm_inode_remove_acl)
+> +BTF_ID(func, bpf_lsm_inode_set_acl)
+> +BTF_SET_END(read_only_lsm_hooks)
+
+[Severity: High]
+Can overlayfs xattr reads bypass read_only_lsm_hooks by re-entering
+bpf_lsm_inode_getxattr?
+
+When a program on one of these hooks calls bpf_get_dentry_xattr() or
+bpf_get_file_xattr() on an overlayfs dentry or file (always the case for
+inode_copy_up), __vfs_getxattr() reaches ovl_xattr_get(), which calls
+vfs_getxattr() rather than __vfs_getxattr().  That synchronously invokes
+security_inode_getxattr() while the outer hook's locks (OVL_I(inode)->lock,
+inode->i_rwsem, or IMA iint->mutex) are still held:
+
+ovl_copy_up_start()
+  mutex_lock(&OVL_I(inode)->lock)
+  security_inode_copy_up()
+    bpf_lsm_inode_copy_up()
+      bpf_get_dentry_xattr()
+        ovl_xattr_get()
+          vfs_getxattr()
+            security_inode_getxattr()
+              bpf_lsm_inode_getxattr()  <-- not in read_only_lsm_hooks
+                bpf_real_data_inode()   <-- self-deadlock on ovl lock
+
+Because bpf_prog_check_recur() returns false for BPF_PROG_TYPE_LSM and
+bpf_lsm_inode_getxattr is in sleepable_lsm_hooks but not in
+read_only_lsm_hooks, a sleepable program on inode_getxattr can call the
+blocked setters, bpf_real_data_inode(), or IMA hash helpers and
+self-deadlock on the outer hook's locks.
+
+[ ... ]
+
+> diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+> index 58e357302850e..3b0e1f9208d78 100644
+> --- a/kernel/bpf/helpers.c
+> +++ b/kernel/bpf/helpers.c
+
+[ ... ]
+
+> @@ -5247,9 +5248,20 @@ BTF_ID_FLAGS(func, bpf_dynptr_file_discard, KF_REL=
+EASE)
+>  BTF_ID_FLAGS(func, bpf_timer_cancel_async)
+>  BTF_KFUNCS_END(common_btf_ids)
+> =20
+> +BTF_ID_LIST_SINGLE(bpf_dynptr_from_file_ids, func, bpf_dynptr_from_file)
+> +
+> +static int common_kfunc_filter(const struct bpf_prog *prog, u32 kfunc_id)
+> +{
+> +	if (kfunc_id =3D=3D bpf_dynptr_from_file_ids[0] && prog->sleepable &&
+> +	    bpf_lsm_is_read_only_hook(prog))
+> +		return -EACCES;
+> +	return 0;
+> +}
+
+[Severity: High]
+Can the unfiltered sleepable bpf_copy_from_user*() kfuncs and helpers
+still deadlock on lower_inode->i_rwsem from read_only_lsm_hooks?
+
+common_kfunc_filter() blocks only bpf_dynptr_from_file(), leaving all
+eight KF_SLEEPABLE bpf_copy_from_user*() kfuncs in common_btf_ids allowed,
+and bpf_lsm_func_proto() likewise leaves BPF_FUNC_copy_from_user and
+BPF_FUNC_copy_from_user_task allowed on sleepable read_only_lsm_hooks.
+When a program on inode_set_acl, inode_remove_acl, or inode_file_setattr
+faults on a non-resident page of an eCryptfs mapping backed by XFS (or
+OrangeFS), the page fault reads the lower file via kernel_read() and
+self-deadlocks on lower_inode->i_rwsem:
+
+ecryptfs_set_acl()
+  vfs_set_acl(&nop_mnt_idmap, lower_dentry, ...)
+    inode_lock(lower_inode)
+    security_inode_set_acl()
+      bpf_lsm_inode_set_acl()
+        bpf_copy_from_user*()
+          filemap_fault()
+            ecryptfs_read_folio()
+              ecryptfs_read_lower()
+                kernel_read(lower_file, ...)
+                  xfs_file_buffered_read()
+                    xfs_ilock_iocb(..., XFS_IOLOCK_SHARED)  <-- deadlock
+
+Faulting on a FUSE mapping or userfaultfd inside bpf_copy_from_user*()
+while holding exclusive inode_lock(), OVL_I(inode)->lock, or IMA
+iint->mutex also lets userspace indefinitely stall or ABBA-deadlock those
+locks.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210140734.9946=
+55-1-a.s.protopopov@gmail.com?part=3D1
