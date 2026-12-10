@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916855;
-	b=nxNp7EosLXi1Bjb5JdVOffOjykqkNtstmKhgi5XC0BVzVWZZucdgb2/TFK9SjdJXFmyr
-	 Pm9Zxp7TMWVmbVCngywoKib1XaBtBa/RjahZgJNSDA63HiMBpNamGwufqQREqwKAYEigb
-	 ijnONToX3idcR7t5rl7a48WKpbHba1PGlzjXDF0EBU0KuVaHW2GDuYrsgZYKFoD87BuPq
-	 xMAHH0eWD79Y5xwPu9phduzvQvhQyZe0xD85WEjJkQqfLtKkiEn0NMkwjBJVx91QnFqQC
-	 IQl0ON/gc/N553zTe4GGv+lASDx2gvWtItvXncCTa2ywA6HB8i43firh5W880bgHHPQ==
+	t=1796916899;
+	b=om/38e2FUYDTOskhwl7N3Q57vVs7HFsSDKuB0AospW1g3J0i+mQOUS/9Y4syyG+SKjkK
+	 T1sS1HSR0yef9TqvkGHrTfIuPcTJog5vxyM6+JbdKjeSwguE3KMXw3d1RZD/xHg1hqkJ8
+	 9fVai0cpDlfNmjkd6SDDyPLpS6uvpv9JgRREU85BCLvqCEoL5WiA2vK2IH1sPO1cm9Wfn
+	 vbQaXVFxYTWOcWgbJpAASPhjtyUvicuqvW8j8G+g6sYPvPfsxVAUAOlP7kjWyrLceXRZp
+	 JuqgSGtlTtF5GM1uJXMygP2Nt2mn7NFmp2GuK4jk26Uio6uOxheK258iQZln9OmgeHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916855;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916899;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=TFTmR8HLdOFwtdY7PvhYhyFPjs/+GBtPE2+CLybOwFQ=;
-	b=0HYbxcHoYIO04S2GF9zAxyGDzkME94LBz5rtRDU8UAnScM6Qft0rcBYw/6Nzl62pOc+2
-	 a1cyid/uWOWHzU4MsR29nGqt7BpNhsPTCGjYlDwOiWrHzXZQbAk3nopLh05SzRq9iwjes
-	 brm2JkwjeCJsbfvrvRRlDYVEKuKXw3J6h/PTHOlu5bqzKoK/bA+NireXILLO59SPnvhN7
-	 Wb9EhrpBKPPEY8iUO9FwX2rbeWgrIh82SDDTdfkwLvBzWfMUxEiKIFIg3clUz1J1bOSVV
-	 uLx3Zm7JiyLIKZW00sTyweLirQerUPZCwvtRM+BYkjOyuL53RJmFdBBgCFY+hHDuesQ==
+	bh=SfT8nzJB17oqjajVhYlJqkwOcs20bz4dLCzJRYm0IO0=;
+	b=4pFqUECMOcPKP3slEadC1JGgl03C3b58oQWU8O9CpJs1b0bj8bgDj+l/BpudhpJwh2cW
+	 eUGhU/3g/Q9j7Aqc3DgWimz01vWXNQDYcnmdHd2NJrqearDFvzZWEXEyfvUx/BACPxi6Y
+	 7mxZ8+xjHhOnCmUOv/l7djqp+5CXtYEQAqnUXg29Mzd8M6H8Ct+TNMuIj4fYkAnB60RF2
+	 MZ5hx1LSRpjB8005GTjSPgo0F2aJAzxn7rztJraczXg1qAdEwnJA78kDJ90HsCyyNPj8k
+	 sd7lSRrcX8hT4Ekio6/BFMW34qxkpljSvgolTLH7OSEG6Go2IiVzuV43uc86IvECRaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=PkxFqsTD;
-	arc=none smtp.remote-ip=195.10.208.61
-Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=NJpU2AsX;
+	arc=none smtp.remote-ip=195.10.208.50
+Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A45A8606A32F;
-	Thu, 10 Dec 2026 15:34:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A45A8606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A081606A31D;
+	Thu, 10 Dec 2026 15:34:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A081606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=PkxFqsTD
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=NJpU2AsX
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jlcF909nvzLlTh;
-	Thu, 10 Dec 2026 16:34:05 +0100 (CET)
+	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jlcG73X3Xz9s1x;
+	Thu, 10 Dec 2026 16:34:55 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796916845;
+	s=MBO0001; t=1796916895;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=TFTmR8HLdOFwtdY7PvhYhyFPjs/+GBtPE2+CLybOwFQ=;
-	b=PkxFqsTDeqAzU268X8D70bmyKdeMV9Wass9CYEKNLrD+WwDN7kzCQqloJJpB4tH7kDdhG/
-	p43Na2XuS5KGEqdZ13/2pfoc6IT/AA3PXG2kqBJ+K9P5ox3vDPbBKVChPQAjWXG91N63mz
-	TIat6o9zTh2iT679W6ir2LTz285lbsWEzKV5qbd/lmAZYayE6irPskkeUU/0i0ZwbeQMxZ
-	R5OejVhCx4N28GfcrtFxGis4hKqCYTI2RD8Z7ER4Ga9nzhFJckPqCKQTcDGZflmSB+zUNF
-	5Yk5/M91TPykVJQsGUX3GGc+MJjSP4ZOAlw4eatLMZcJtcYl6ZjT4jScBs2weQ==
+	bh=SfT8nzJB17oqjajVhYlJqkwOcs20bz4dLCzJRYm0IO0=;
+	b=NJpU2AsX4XaoAv93xjGMke9oXk6QVE3ClYVjn4ozmMXllX1aLBTRoWjLN3OzcB9CFdSDbA
+	wgy/TLk+fnsPdCIjxuUoCnS6Hb7BuucDHhpLERvjzZ1bs6RPobbvowcMOz/YKSUJ/YoVRt
+	SsOdUx9/afLsprKVXPb/B+EjF9Ni2FA0jK1JMFBlLXDcHnXcgPxK6xtuJ6shKVngSYTBqS
+	m+YoNJg10uXq0uFUbwnNCALuDCriUFboV3ykH/IXVUqX64A7pEab4Fpba4BGXZZcUCZaF4
+	2Vz4ASMIwLLnFAP82KDZWoYks3/caTxvWYlKqZBWNN+cQ9YL/l/9dEpJzQt1EQ==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
 From: Antonio Quartulli <antonio@mandelbit.com>
 To: intel-wired-lan@lists.osuosl.org
 Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	janislacis06@gmail.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	sriram.yagnaraman@ericsson.com,
-	kurt@linutronix.de,
-	maciej.fijalkowski@intel.com,
-	hkallweit1@gmail.com,
-	joe@dama.to,
-	rafael@kernel.org,
-	sven.auhagen@voleatech.de,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Joe Damato <joe@dama.to>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Auhagen <sven.auhagen@voleatech.de>,
 	netdev@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH net v7 3/7] igb: fix RTNL assertion when resuming from runtime suspend
-Date: Thu, 10 Dec 2026 16:33:51 +0100
-Message-ID: <20261210153355.1911412-3-antonio@mandelbit.com>
+Subject: [PATCH net v8 1/6] igb: don't wait for RTNL when runtime suspending
+Date: Thu, 10 Dec 2026 16:34:43 +0100
+Message-ID: <20261210153450.1913294-2-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179625985176.3146.14979962176226526203@kernel.org>
-References: <20261202002317.3140591-4-antonio@mandelbit.com> <179625985176.3146.14979962176226526203@kernel.org>
+In-Reply-To: <20261210153450.1913294-1-antonio@mandelbit.com>
+References: <20261210153450.1913294-1-antonio@mandelbit.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -98,22 +98,112 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jlcF909nvzLlTh
+X-Rspamd-Queue-Id: 4jlcG73X3Xz9s1x
 
-> This isn't a bug introduced by this patch, but the commit message relies
-> on the MSI-X to MSI fallback in igb_request_irq(). Is that fallback safe
-> for the hardware queues that igb_configure() has already enabled?
+The PM core marks the device as suspending before calling
+igb_runtime_suspend(), which takes RTNL. An RTNL holder that resumes the
+device meanwhile, e.g. ethtool, igb_open() or igb_close(), waits for the
+suspend to end, and the suspend waits for RTNL: both hang, with RTNL
+taken.
 
-Pre-existing and not related to runtime PM; it will be fixed
-separately.
+The suspend still needs RTNL, as it closes the interface and frees the
+queues. When runtime suspending, only try to take it, and return -EBUSY
+if it's taken, which keeps the device active. Retry from a work item:
+resuming and releasing the device schedules a new suspend if the link
+is still down.
 
-> Does this fully cover the RTNL assertion on runtime resume? A few lines
+Fixes: 9474933caf21 ("igb: close/suspend race in netif_device_detach")
+Cc: stable@vger.kernel.org
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+---
+v8: move the new work item to the bottom of struct igb_adapter (Sashiko)
+v7: no changes
+v6: new patch (Sashiko)
 
-Merged with "igb: link queues to NAPIs under RTNL after runtime resume"
-in v8.
+ drivers/net/ethernet/intel/igb/igb.h      |  2 ++
+ drivers/net/ethernet/intel/igb/igb_main.c | 28 ++++++++++++++++++++++-
+ 2 files changed, 29 insertions(+), 1 deletion(-)
 
-> This isn't a bug introduced by this patch, but this check uses >=, while
-> igb_save_cbs_params() and igb_save_txtime_params() use >:
+diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
+index 8c9b020..55c542f 100644
+--- a/drivers/net/ethernet/intel/igb/igb.h
++++ b/drivers/net/ethernet/intel/igb/igb.h
+@@ -676,6 +676,8 @@ struct igb_adapter {
+ 	struct vf_mac_filter *vf_mac_list;
+ 	/* lock for VF resources */
+ 	spinlock_t vfs_lock;
++
++	struct work_struct rpm_retry_task;
+ };
+ 
+ /* flags controlling PTP/1588 function */
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index d4a897a..fffcb31 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -119,6 +119,7 @@ static void igb_set_rx_mode(struct net_device *);
+ static void igb_update_phy_info(struct timer_list *);
+ static void igb_watchdog(struct timer_list *);
+ static void igb_watchdog_task(struct work_struct *);
++static void igb_rpm_retry_task(struct work_struct *);
+ static netdev_tx_t igb_xmit_frame(struct sk_buff *skb, struct net_device *);
+ static void igb_get_stats64(struct net_device *dev,
+ 			    struct rtnl_link_stats64 *stats);
+@@ -3426,6 +3427,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 
+ 	INIT_WORK(&adapter->reset_task, igb_reset_task);
+ 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
++	INIT_WORK(&adapter->rpm_retry_task, igb_rpm_retry_task);
+ 
+ 	/* Initialize link properties that are user-changeable */
+ 	adapter->fc_autoneg = true;
+@@ -3889,6 +3891,7 @@ static void igb_remove(struct pci_dev *pdev)
+ 
+ 	cancel_work_sync(&adapter->reset_task);
+ 	cancel_work_sync(&adapter->watchdog_task);
++	cancel_work_sync(&adapter->rpm_retry_task);
+ 
+ #ifdef CONFIG_IGB_DCA
+ 	if (adapter->flags & IGB_FLAG_DCA_ENABLED) {
+@@ -9501,7 +9504,18 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+ 	u32 wufc = runtime ? E1000_WUFC_LNKC : adapter->wol;
+ 	bool wake;
+ 
+-	rtnl_lock();
++	/* The PM core marks the device as suspending before a runtime
++	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
++	 * waits for the suspend to end: waiting for RTNL here would deadlock.
++	 * Only try to take it: -EBUSY keeps the device active, and
++	 * igb_rpm_retry_task() schedules a new suspend.
++	 */
++	if (!runtime) {
++		rtnl_lock();
++	} else if (!rtnl_trylock()) {
++		schedule_work(&adapter->rpm_retry_task);
++		return -EBUSY;
++	}
+ 	netif_device_detach(netdev);
+ 
+ 	if (netif_running(netdev))
+@@ -9666,6 +9680,18 @@ static int igb_runtime_idle(struct device *dev)
+ 	return -EBUSY;
+ }
+ 
++/* Resuming and releasing the device runs igb_runtime_idle(), which schedules
++ * a new suspend if the link is still down
++ */
++static void igb_rpm_retry_task(struct work_struct *work)
++{
++	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
++						   rpm_retry_task);
++
++	pm_runtime_get_sync(&adapter->pdev->dev);
++	pm_runtime_put(&adapter->pdev->dev);
++}
++
+ static int igb_runtime_suspend(struct device *dev)
+ {
+ 	return __igb_shutdown(to_pci_dev(dev), NULL, 1);
+-- 
+2.56.1
 
-Right, pre-existing and not related to runtime PM; I'll send a separate
-fix for igb_save_cbs_params() and igb_save_txtime_params().
