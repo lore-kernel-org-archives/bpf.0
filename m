@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926613;
-	b=GmTNlUD/xwXZXYeHRsvPR2bDNYRrWbzT5Axe71peNSFFk3h4nQwy+FNvBfiYt5UsfZtB
-	 0TCI3fJckEsc+RadM2a3s/Yko0/NAn44XzrfEtpNrwyUdYgwGr+9JdGWgz9WswRb3IRm0
-	 M/RLpUNxuL0x32XzRADl0obATEvwEejuXRYhge3nuSwACfRgBIvhW7eHzbgX2kIjz0uKm
-	 jIVPIcDx+E0VcL/YUjlBqtrUrYmoEFTsMhIKx6782mcaf/If5xa2Tj3M8NfyQKK5nMlOJ
-	 bPCmcbpzi1hzPiXIUj5qfuRbx4uKhggyRl8cFFJU0jWKghI7yG28xgBsDNlsM1ZoHdQ==
+	t=1796926628;
+	b=ldyrG91Z1Hfv22dkOzI0smEkGYcUkalr6FJIYwz98447xiu2K/CsuvT2dz4n30+o+Zlx
+	 DfYr78st3kWRi7sAiayr8PrVhWptzEt7ltm8VD5UGLLvYKujH36l7sh7dOUpkEwUpvVBi
+	 4igkXBoJNjnlB0OrKhS3Z199BQbOnhcQqwYV80xMeLAYL2g3dw+6zVxAGja4f8nqDo5ND
+	 64aTfg6aWJmn5BqqIX0KnvoEW1zFxpcMfoqVd2hfee1AYIWKOvQt/P5e78KP1A5WQOfaA
+	 S5goT+SnGOjHT4SBa+PrPoBzgsaaC/T0RRMiIWJqTt2WshaNG77OFKpCOBYkzUXTEYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926628;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NZBLuLncm+eaf6Ahh0id/pXZULawO8q2eIxOP4WEdDk=;
-	b=yAskndYY+uql/cnHmgEqR/E2LnxNaJdOvCdSMHIORWENDKlZj4ZzpxigxYV7/IzMFa3E
-	 OQxrpmyXceLmenPF8vGqZrwL4dK20mL0WDJwLHnGCldQYyiBYJR/Yl7BU2yPOL7dK3Mqg
-	 KmUq+0RC0eB+LnZCW+3UhyB4wwJs3/EA2V2Sqh+Eo2/KU/SgDdbSqh1P4YBvW2g9bIii6
-	 ehabTismULpDAemZwTDJHkg+Z7Y8+DS3Xhn7U2aRyr9xGJtKPoXBXkLYF5wYfSB7nKabz
-	 SPIQ7b6hmkBAl3q1Jk7nnklNKAdmKl1HcN55U8OTQ/n9ElZS0v6xsUAFbbUPIYcvmoA==
+	bh=9/wUiL+9kNLVbQBf6+rZ3hB2lgjRDTNKViogEo4r+OQ=;
+	b=5WQIfC1BB8hwdZMhK/yjIxuZD6xWFbrwI5Ib5ZKeRbAiz3QNrZecP8kTzpK5aPQU+7L2
+	 wPeqOGMVViwzYbP/ZcHtZ7Z1VEqh824r1a1BPCjHSN9JNairNAPhphvu1H3ioau1OxPbg
+	 3/yvGDiIHWmS6rfd7egwEkZqhdY1S84bxJhqF4Axiz7FTlezhrgorj8z/hw0gdBFnsVoz
+	 3wISlvIsXFqN9GyVjScc1fz3AoUgo5t6WgNckuGWUbncBP/I35UvycrRNVMblzyeJtzrm
+	 LjSIewSMC1OvtkAE9BOGX5gXqk+8+Vmke3fr68f8CVPC9O2irAnuDR72Ks78JFZ1OkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kSjMF95Z;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NsBKyEl5;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9F5606A685
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 18:16:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD9F5606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11130606A68E
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 18:17:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11130606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kSjMF95Z
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so431652b3a.2
-        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 10:16:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NsBKyEl5
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so58569a91.1
+        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 10:17:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796926611; x=1797531411; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796926620; x=1797531420; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NZBLuLncm+eaf6Ahh0id/pXZULawO8q2eIxOP4WEdDk=;
-        b=kSjMF95ZhI2u/l9tmKGvtQH/boNQbV/NBwg5M2RcMXZJKbi7riDbXLW/abCEYfpyCw
-         XF/ZWMcgHWLwgTV5n8HEqhZubItK4h2E/ckON5scwrHe0H63AtMrD3eXTyxU+v1uyVyp
-         0EDx558V3cnqAezjxvP7i4VRfUKEYC7hYidprJPaZlDdlK3t8cLHjB7KKDsgh7Wlt7nk
-         wOck5RS2aTPlTDabaTONqsYD54IR1Z0X352sDiHl+tmX83ubnSFuVeIm9pG+6keGYump
-         fNrpmCfLWMqkjYYmt273HrmTGSZqUk6QtpitKvQd54snGJzuDcqJ+mfVr5vQKk+fN9z3
-         sJzA==
+        bh=9/wUiL+9kNLVbQBf6+rZ3hB2lgjRDTNKViogEo4r+OQ=;
+        b=NsBKyEl5QBStzoXZJe5ClqvkuFbJ4FDKH42sOc679oOtYD6HGaNUD6ROwlcJHHVlPq
+         2BDR+ecyj4mgDAOOtGCIAOLmNMHXsLGiMG+VA6FrMSyeq2mmO9gzTwn5bdmojieeZ9wY
+         39aBqv6Wpgyq1ZQc0EMhYI/u9J1UKoI9+L8ikxdqk8MizmizrkKO9u9bd1LuXlGqnOqE
+         bi52OXJ9wt8f9K4zvpS5uxT5VNN9/0OMIPxo1RzgS8ePQpT2p1RKH7LeMgNtLuSbGWcB
+         VQbtZh34E3tfyFTfo9Nqs/UST9tetJwPG1ZAFqpdHicAYtChwhS6zyiyfaJ3XBebC8oW
+         rFGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796926611; x=1797531411;
+        d=1e100.net; s=20260707; t=1796926620; x=1797531420;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NZBLuLncm+eaf6Ahh0id/pXZULawO8q2eIxOP4WEdDk=;
-        b=eSEu7ENeTkONdG2Fa+9YFOEbAs9fAiKJ7WwMAvgbn1a/OZoRaECCCQ6TAHAhHBZH41
-         v29a6rJKFjk9J6LKG5j0rh2QIgGQw+t3pEbbKi0GlDv8UmB1iTe9/EICJToo0KJV5wn7
-         9hcZBBzQmBAh/ORR7y3vx7FwnPGILWcrpG1WpU35uTIvN4lb5QCMThLNyBQwoTIMkQYH
-         onccOjdb4vdWgirk6gtF68LCNqVbeQOCYfXIPhOqpFIKwS8yc0lMiLqjEnzKoBT9EJvX
-         QZKUXBGxoWRSRq5D94dfkD49clv9VM48pyT5SIJeXd4xXQZS9iDdfGUF9WWkWlpKpui1
-         NHlw==
-X-Forwarded-Encrypted: i=1; AL+hErFm4IjqicPqAg0/JHzxKGvTkRxD8rajqMPJVB0MHBpoptSjdmcT/sQU6iIq9xB4InMIkjg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWsev4i6u6pnP+aTqsRatr7lRAjDXgPspnHpN1RJ4hZCp/PzQ+
-	RncOHZmIR1lOaoEDY/l9PgXXj5xyFz6Ro+knDxdI/moFdqi/oAW7Gb9i
-X-Gm-Gg: AZFdTZdo0D1nb9aVkRZcj3DJSM3kRWb/LIrvyZLBkaWOvbGAETzFhNQ7N5cG7LoY6xV
-	pf0OT/Ertex4etM/TVPMwkwdeft/xgrGx33vB3Dxxu/LyfvoEDDMqDmmmZhAp9xsSEGIHtJty/o
-	q+aExfasc4Ofi6ViGWdr0kRgI+rQ0Txrmb4bHb/bqYvWUYdkJUb259bHQBK/3qTQHJ12wsKXC9t
-	OiHJiEPgRlnkECCTBXU6gmUoSZDyRtzjjEEDVGlQMPegC5cRNjCDDOipZxHocORsTnsIFwZiFjN
-	dR3XkJw0pW0RG0M+l7aYxlVR5WzFCKp9MMWGmWfzN5BFRxjYb78s77wG/qt8ZgFtYcaXp1NSSjt
-	IM2323iLZA8l7rD8aj/FOoE4ZLuSmJGubKb1yLylghDslJCpU9qyS3+Iu67ZIxk+Ez4xJ4N8bju
-	LBQLNI/vwkYYgJNuSEHXVJ5yeuANJbF/3jUOXQ+iQG/vqs589ajiqj0UhHBERELeuPbQT6e6wJ4
-	MrSJDWHF0UnAG6VUyk5p0eObwJDl2ad20qYEg50l0kStLcF2yW/vyPjL5Xse3a6nJE2mkhz7s7O
-	L1I5CLVymQLbC3edA1fxT8+bLxFkkKoqwslwbe7K3/YkYKM6xxkEdj+c1t0OeDHh1/vhBmW8yw5
-	5ZcKue4+Lp3xwKE1Hw9sgeupT+ej6dKB3d3qhO4BqCjHbKYsLBcmBdHKrKpmI1WvCis3JeEkAsw
+        bh=9/wUiL+9kNLVbQBf6+rZ3hB2lgjRDTNKViogEo4r+OQ=;
+        b=WbwRhX3l37n3Ays600MmQtDtfXhzHKJLCiuJSfYkKE63cYYasddQW3nH84hlUz17gW
+         8n8RboHq40miFv8aeET8KxV5FMcGI1lENMp2iUjP3PNTX3/P+8o1+nq2Og7hO8qUDT/Z
+         wTg+rqOPrZfd//fpEQRBQCnr7CXuzDFg7eciaEUEqSh1DqnwoeUR/XinA1xSvF0n+JbK
+         zS3hQYc0czPOlrvvVzm8W3t3zdEDyzbg0blIwOtBZDoTrrb9YBlLDDujb+Wyy/puhvU7
+         9s4Z840PG1hgbI5o/oCtmmkkUyZQJBIhvML1xRduL8vFS/uuu9wEe55dALK6gzcS1kjR
+         rWiQ==
+X-Forwarded-Encrypted: i=1; AL+hErHy+cMZwBQiKrt0kYZhOolbjbAQl3F8hfY21jgZRiMTbqQO9aBIvTSJ+ZuLOyBmqDZKl30=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3Hz3/GCT3cRxCoEAZ4KciHfnwoFOZ41tJTTV+LcNWNcvAqcao
+	gYsz03u/yM2Ti6xJiiSe9kQjGVOT2xAN5o6Y8FHOGKcitf98V2XXwvlX
+X-Gm-Gg: AZFdTZehc4qI0kQ8XKjSjIGfpeb+F4leM2MgQViCuPhn9E9HkhoDMmETbT5PdRWVv36
+	i8THYXvL+f0NedqURDypFSgBYn+WDPfdCxk8FlRPgyOXZM8TPd81HMOA+kFCO6Usj3Hd07yiU1n
+	85ayY/SnuQjKL48W+KF/KycCPJg4ggwVexldtVzZkJEIHGzZnMDbnZgeaJJYHYySkgiNraVugPw
+	C9PueyWoD/ouzD/ql3LG+oeLC9dvgREgacAhikbMuFMdlQNy4BkpL44WPKehkLkDJCKUfqb/ilZ
+	WcFnI83rTbWRqioeo6FeJU/hnSzGgdFKzWrZW5HhnUJgiDdc5QpWoWRuAvkNx294m8IWZzagomc
+	cvdGXPyLlpk68FuW1PpMF0NVbTrHj+atLFzoFyVDCVbwYzRFJdNJy0wh4lHhmFEoZWO8UG8YRuW
+	oyK9wRlM7ltHRo1yYUxenBGAGQ2YPZXyzGFPo5RSWWAkbnf0WWXe/6M2ymuZrLKy5MVe9Ipqlg6
+	eCOo/4b57Eq/JHK/7xDCwgjmj0RkbUBEqBm8n3EZDoiUlcNnqrLNr4/I2S28yyXWB7Rql38aQni
+	wvByAK4O24PdVKfIeKLWQPJzKpcF00bVnT2HRJl8JxhyutQ5P8vVUJmKTc/QFO6YTu92Lo6pww3
+	IcmXhlktpXAn10ZWxNBTmbVlxOlljDRolfZzsh2FCPeGNKuPUudiA4QkW3AUpv+fXtCbCOtKFzQ
 	==
-X-Received: by 2002:a05:6a00:2990:b0:8e1:d518:a2d6 with SMTP id d2e1a72fcca58-8e7c3fb2d8dmr410473b3a.7.1796926611185;
-        Thu, 10 Dec 2026 10:16:51 -0800 (PST)
+X-Received: by 2002:a17:90b:33cb:b0:3b7:d30f:9ca with SMTP id 98e67ed59e1d1-3b89d1bb8eamr2810878a91.20.1796926620380;
+        Thu, 10 Dec 2026 10:17:00 -0800 (PST)
 Received: from NV-9MNJ414.tailae2068.ts.net (2001-b011-2019-b2f0-1113-6111-8582-7f9b.dynamic-ip6.hinet.net. [2001:b011:2019:b2f0:1113:6111:8582:7f9b])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc95fe64sm4357915b3a.51.2026.12.10.10.16.44
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc95fe64sm4357915b3a.51.2026.12.10.10.16.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 10:16:50 -0800 (PST)
+        Thu, 10 Dec 2026 10:16:59 -0800 (PST)
 From: Yiwei Lin <s921975628@gmail.com>
 To: Steven Rostedt <rostedt@goodmis.org>,
 	Masami Hiramatsu <mhiramat@kernel.org>
@@ -110,9 +110,9 @@ Cc: Mark Rutland <mark.rutland@arm.com>,
 	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yiwei Lin <s921975628@gmail.com>
-Subject: [PATCH v2 2/3] tracing: Skip CALLER_ADDR1 for untraced irq toggles
-Date: Fri, 11 Dec 2026 02:16:24 +0800
-Message-Id: <20261210181625.434538-3-s921975628@gmail.com>
+Subject: [PATCH v2 3/3] tracing: Skip get_lock_parent_ip() for untraced preempt toggles
+Date: Fri, 11 Dec 2026 02:16:25 +0800
+Message-Id: <20261210181625.434538-4-s921975628@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210181625.434538-1-s921975628@gmail.com>
 References: <20261210181625.434538-1-s921975628@gmail.com>
@@ -127,204 +127,166 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-trace_hardirqs_on/off() pass CALLER_ADDR1 to the irq_enable/irq_disable
-tracepoint and the irqsoff tracer on every IRQ toggle, even when neither
-is enabled. On arm64 CALLER_ADDR1 is return_address(), a stack walk.
+The preempt toggle paths in kernel/sched/core.c and kernel/softirq.c call
+get_lock_parent_ip() for trace_preempt_on/off() on every toggle, even when
+nothing consumes it. It may walk the stack up to CALLER_ADDR2.
 
-Evaluate it only when a consumer needs it:
-- irqs off: the tracepoint is enabled or the irqsoff tracer is running;
-- irqs on: the tracepoint is enabled or this CPU has an open irqsoff
-  section, which stop_critical_timing() must still close.
-
-To tell irqsoff from preemptoff, tracer_enabled now holds the tracer type
-mask instead of 1. On ARCH_WANTS_NO_INSTR the tracepoint check keeps the
-lockdep rcu_is_watching() check.
+Skip it unless trace_preempt_on/off_active() reports a consumer, with the
+same rules as for irq toggles. CONFIG_DEBUG_PREEMPT still computes the ip
+for current->preempt_disable_ip.
 
 Signed-off-by: Yiwei Lin <s921975628@gmail.com>
 ---
+ include/linux/ftrace.h          |  8 ++++++--
+ kernel/sched/core.c             |  8 ++++++--
+ kernel/softirq.c                | 11 ++++++++---
  kernel/trace/trace.h            |  4 ++++
- kernel/trace/trace_irqsoff.c    | 26 ++++++++++++++++-------
- kernel/trace/trace_preemptirq.c | 37 ++++++++++++++++++++++++++-------
- 3 files changed, 52 insertions(+), 15 deletions(-)
+ kernel/trace/trace_irqsoff.c    | 10 ++++++++++
+ kernel/trace/trace_preemptirq.c | 15 +++++++++++++++
+ 6 files changed, 49 insertions(+), 7 deletions(-)
 
+diff --git a/include/linux/ftrace.h b/include/linux/ftrace.h
+index bdb6ee6bc3b9e..34f4568e64fca 100644
+--- a/include/linux/ftrace.h
++++ b/include/linux/ftrace.h
+@@ -1187,9 +1187,13 @@ static __always_inline unsigned long get_lock_parent_ip(void)
+ }
+ 
+ #ifdef CONFIG_TRACE_PREEMPT_TOGGLE
+-  extern void trace_preempt_on(unsigned long a0, unsigned long a1);
+-  extern void trace_preempt_off(unsigned long a0, unsigned long a1);
++extern bool trace_preempt_on_active(void);
++extern bool trace_preempt_off_active(void);
++extern void trace_preempt_on(unsigned long a0, unsigned long a1);
++extern void trace_preempt_off(unsigned long a0, unsigned long a1);
+ #else
++# define trace_preempt_on_active() false
++# define trace_preempt_off_active() false
+ /*
+  * Use defines instead of static inlines because some arches will make code out
+  * of the CALLER_ADDR, when we really want these to be a real nop.
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 8f5e15af3c4e1..98374908705a9 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -6063,7 +6063,11 @@ static inline void sched_tick_stop(int cpu) { }
+ static inline void preempt_latency_start(int val)
+ {
+ 	if (preempt_count() == val) {
+-		unsigned long ip = get_lock_parent_ip();
++		unsigned long ip;
++
++		if (!IS_ENABLED(CONFIG_DEBUG_PREEMPT) && !trace_preempt_off_active())
++			return;
++		ip = get_lock_parent_ip();
+ #ifdef CONFIG_DEBUG_PREEMPT
+ 		current->preempt_disable_ip = ip;
+ #endif
+@@ -6104,7 +6108,7 @@ NOKPROBE_SYMBOL(preempt_count_add);
+  */
+ static inline void preempt_latency_stop(int val)
+ {
+-	if (preempt_count() == val)
++	if (preempt_count() == val && trace_preempt_on_active())
+ 		trace_preempt_on(CALLER_ADDR0, get_lock_parent_ip());
+ }
+ 
+diff --git a/kernel/softirq.c b/kernel/softirq.c
+index 7fc2200392cdf..f4f61505c70aa 100644
+--- a/kernel/softirq.c
++++ b/kernel/softirq.c
+@@ -414,10 +414,15 @@ void __local_bh_disable_ip(unsigned long ip, unsigned int cnt)
+ 	raw_local_irq_restore(flags);
+ 
+ 	if (preempt_count() == cnt) {
++		unsigned long parent_ip;
++
++		if (!IS_ENABLED(CONFIG_DEBUG_PREEMPT) && !trace_preempt_off_active())
++			return;
++		parent_ip = get_lock_parent_ip();
+ #ifdef CONFIG_DEBUG_PREEMPT
+-		current->preempt_disable_ip = get_lock_parent_ip();
++		current->preempt_disable_ip = parent_ip;
+ #endif
+-		trace_preempt_off(CALLER_ADDR0, get_lock_parent_ip());
++		trace_preempt_off(CALLER_ADDR0, parent_ip);
+ 	}
+ }
+ EXPORT_SYMBOL(__local_bh_disable_ip);
+@@ -427,7 +432,7 @@ static void __local_bh_enable(unsigned int cnt)
+ {
+ 	lockdep_assert_irqs_disabled();
+ 
+-	if (preempt_count() == cnt)
++	if (preempt_count() == cnt && trace_preempt_on_active())
+ 		trace_preempt_on(CALLER_ADDR0, get_lock_parent_ip());
+ 
+ 	if (softirq_count() == (cnt & SOFTIRQ_MASK))
 diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-index 32997b58a8a0a..77c8ab0508933 100644
+index 77c8ab0508933..ded1ac37db6b6 100644
 --- a/kernel/trace/trace.h
 +++ b/kernel/trace/trace.h
-@@ -2371,9 +2371,13 @@ static inline void tracer_preempt_on(unsigned long a0, unsigned long a1) { }
+@@ -2364,9 +2364,13 @@ static inline int register_snapshot_cmd(void) { return 0; }
+ #endif /* CONFIG_TRACER_SNAPSHOT */
+ 
+ #ifdef CONFIG_PREEMPT_TRACER
++bool tracer_preempt_on_active(void);
++bool tracer_preempt_off_active(void);
+ void tracer_preempt_on(unsigned long a0, unsigned long a1);
+ void tracer_preempt_off(unsigned long a0, unsigned long a1);
+ #else
++static inline bool tracer_preempt_on_active(void) { return false; }
++static inline bool tracer_preempt_off_active(void) { return false; }
+ static inline void tracer_preempt_on(unsigned long a0, unsigned long a1) { }
  static inline void tracer_preempt_off(unsigned long a0, unsigned long a1) { }
  #endif
- #ifdef CONFIG_IRQSOFF_TRACER
-+bool tracer_hardirqs_on_active(void);
-+bool tracer_hardirqs_off_active(void);
- void tracer_hardirqs_on(unsigned long a0, unsigned long a1);
- void tracer_hardirqs_off(unsigned long a0, unsigned long a1);
- #else
-+static inline bool tracer_hardirqs_on_active(void) { return false; }
-+static inline bool tracer_hardirqs_off_active(void) { return false; }
- static inline void tracer_hardirqs_on(unsigned long a0, unsigned long a1) { }
- static inline void tracer_hardirqs_off(unsigned long a0, unsigned long a1) { }
- #endif
 diff --git a/kernel/trace/trace_irqsoff.c b/kernel/trace/trace_irqsoff.c
-index 17673905907c0..4b81ababfec62 100644
+index 4b81ababfec62..1bc26b3d744c8 100644
 --- a/kernel/trace/trace_irqsoff.c
 +++ b/kernel/trace/trace_irqsoff.c
-@@ -396,7 +396,7 @@ start_critical_timing(unsigned long ip, unsigned long parent_ip)
- 	struct trace_array_cpu *data;
- 	long disabled;
- 
--	if (!tracer_enabled || !tracing_is_enabled())
-+	if (!READ_ONCE(tracer_enabled) || !tracing_is_enabled())
- 		return;
- 
- 	cpu = raw_smp_processor_id();
-@@ -440,7 +440,7 @@ stop_critical_timing(unsigned long ip, unsigned long parent_ip)
- 	else
- 		return;
- 
--	if (!tracer_enabled || !tracing_is_enabled())
-+	if (!READ_ONCE(tracer_enabled) || !tracing_is_enabled())
- 		return;
- 
- 	data = per_cpu_ptr(tr->array_buffer.data, cpu);
-@@ -558,16 +558,16 @@ static int start_irqsoff_tracer(struct trace_array *tr, int graph)
- 	ret = register_irqsoff_function(tr, graph, 0);
- 
- 	if (!ret && tracing_is_enabled())
--		tracer_enabled = 1;
-+		WRITE_ONCE(tracer_enabled, trace_type);
- 	else
--		tracer_enabled = 0;
-+		WRITE_ONCE(tracer_enabled, 0);
- 
- 	return ret;
+@@ -705,6 +705,16 @@ void tracer_preempt_off(unsigned long a0, unsigned long a1)
+ 		start_critical_timing(a0, a1);
  }
  
- static void stop_irqsoff_tracer(struct trace_array *tr, int graph)
- {
--	tracer_enabled = 0;
-+	WRITE_ONCE(tracer_enabled, 0);
- 
- 	unregister_irqsoff_function(tr, graph);
- }
-@@ -621,12 +621,12 @@ static void __irqsoff_tracer_reset(struct trace_array *tr)
- 
- static void irqsoff_tracer_start(struct trace_array *tr)
- {
--	tracer_enabled = 1;
-+	WRITE_ONCE(tracer_enabled, trace_type);
- }
- 
- static void irqsoff_tracer_stop(struct trace_array *tr)
- {
--	tracer_enabled = 0;
-+	WRITE_ONCE(tracer_enabled, 0);
- }
- 
- #ifdef CONFIG_IRQSOFF_TRACER
-@@ -647,6 +647,18 @@ void tracer_hardirqs_off(unsigned long a0, unsigned long a1)
- }
- NOKPROBE_SYMBOL(tracer_hardirqs_off);
- 
-+bool tracer_hardirqs_on_active(void)
++bool tracer_preempt_on_active(void)
 +{
 +	return this_cpu_read(tracing_cpu);
 +}
-+NOKPROBE_SYMBOL(tracer_hardirqs_on_active);
 +
-+bool tracer_hardirqs_off_active(void)
++bool tracer_preempt_off_active(void)
 +{
-+	return READ_ONCE(tracer_enabled) & TRACER_IRQS_OFF;
++	return READ_ONCE(tracer_enabled) & TRACER_PREEMPT_OFF;
 +}
-+NOKPROBE_SYMBOL(tracer_hardirqs_off_active);
 +
- static int irqsoff_tracer_init(struct trace_array *tr)
+ static int preemptoff_tracer_init(struct trace_array *tr)
  {
- 	trace_type = TRACER_IRQS_OFF;
+ 	trace_type = TRACER_PREEMPT_OFF;
 diff --git a/kernel/trace/trace_preemptirq.c b/kernel/trace/trace_preemptirq.c
-index b63e3558948f7..8bd51fd4ae511 100644
+index 8bd51fd4ae511..009ff0622bf98 100644
 --- a/kernel/trace/trace_preemptirq.c
 +++ b/kernel/trace/trace_preemptirq.c
-@@ -27,7 +27,9 @@
-  */
- #ifdef CONFIG_ARCH_WANTS_NO_INSTR
- #define trace(point, args)	trace_##point(args)
-+#define tp_enabled(point)	trace_##point##_enabled()
- #else
-+#define tp_enabled(point)	__trace_##point##_enabled()
- #define trace(point, args)					\
- 	do {							\
- 		if (__trace_##point##_enabled()) {		\
-@@ -47,6 +49,9 @@
- #endif
+@@ -136,6 +136,21 @@ NOKPROBE_SYMBOL(trace_hardirqs_off);
  
- #ifdef CONFIG_TRACE_IRQFLAGS
-+#define irq_toggle_traced(point, tracer)	\
-+	(tp_enabled(point) || tracer##_active())
+ #ifdef CONFIG_TRACE_PREEMPT_TOGGLE
+ 
++/*
++ * Whether trace_preempt_on/off() has a consumer, so callers can skip computing
++ * its arguments (get_lock_parent_ip() may walk the stack). The "on" side also
++ * covers a preemptoff section this CPU started, which must still be closed.
++ */
++bool trace_preempt_on_active(void)
++{
++	return tp_enabled(preempt_enable) || tracer_preempt_on_active();
++}
 +
- /* Per-cpu variable to prevent redundant calls when IRQs already off */
- static DEFINE_PER_CPU(int, tracing_irq_cpu);
- 
-@@ -59,8 +64,12 @@ static DEFINE_PER_CPU(int, tracing_irq_cpu);
- void trace_hardirqs_on_prepare(void)
++bool trace_preempt_off_active(void)
++{
++	return tp_enabled(preempt_disable) || tracer_preempt_off_active();
++}
++
+ void trace_preempt_on(unsigned long a0, unsigned long a1)
  {
- 	if (this_cpu_read(tracing_irq_cpu)) {
--		trace(irq_enable, TP_ARGS(CALLER_ADDR0, CALLER_ADDR1));
--		tracer_hardirqs_on(CALLER_ADDR0, CALLER_ADDR1);
-+		if (irq_toggle_traced(irq_enable, tracer_hardirqs_on)) {
-+			unsigned long a1 = CALLER_ADDR1;
-+
-+			trace(irq_enable, TP_ARGS(CALLER_ADDR0, a1));
-+			tracer_hardirqs_on(CALLER_ADDR0, a1);
-+		}
- 		this_cpu_write(tracing_irq_cpu, 0);
- 	}
- }
-@@ -70,8 +79,12 @@ NOKPROBE_SYMBOL(trace_hardirqs_on_prepare);
- void trace_hardirqs_on(void)
- {
- 	if (this_cpu_read(tracing_irq_cpu)) {
--		trace(irq_enable, TP_ARGS(CALLER_ADDR0, CALLER_ADDR1));
--		tracer_hardirqs_on(CALLER_ADDR0, CALLER_ADDR1);
-+		if (irq_toggle_traced(irq_enable, tracer_hardirqs_on)) {
-+			unsigned long a1 = CALLER_ADDR1;
-+
-+			trace(irq_enable, TP_ARGS(CALLER_ADDR0, a1));
-+			tracer_hardirqs_on(CALLER_ADDR0, a1);
-+		}
- 		this_cpu_write(tracing_irq_cpu, 0);
- 	}
- 
-@@ -91,8 +104,12 @@ void trace_hardirqs_off_finish(void)
- {
- 	if (!this_cpu_read(tracing_irq_cpu)) {
- 		this_cpu_write(tracing_irq_cpu, 1);
--		tracer_hardirqs_off(CALLER_ADDR0, CALLER_ADDR1);
--		trace(irq_disable, TP_ARGS(CALLER_ADDR0, CALLER_ADDR1));
-+		if (irq_toggle_traced(irq_disable, tracer_hardirqs_off)) {
-+			unsigned long a1 = CALLER_ADDR1;
-+
-+			tracer_hardirqs_off(CALLER_ADDR0, a1);
-+			trace(irq_disable, TP_ARGS(CALLER_ADDR0, a1));
-+		}
- 	}
- 
- }
-@@ -105,8 +122,12 @@ void trace_hardirqs_off(void)
- 
- 	if (!this_cpu_read(tracing_irq_cpu)) {
- 		this_cpu_write(tracing_irq_cpu, 1);
--		tracer_hardirqs_off(CALLER_ADDR0, CALLER_ADDR1);
--		trace(irq_disable, TP_ARGS(CALLER_ADDR0, CALLER_ADDR1));
-+		if (irq_toggle_traced(irq_disable, tracer_hardirqs_off)) {
-+			unsigned long a1 = CALLER_ADDR1;
-+
-+			tracer_hardirqs_off(CALLER_ADDR0, a1);
-+			trace(irq_disable, TP_ARGS(CALLER_ADDR0, a1));
-+		}
- 	}
- }
- EXPORT_SYMBOL(trace_hardirqs_off);
+ 	trace(preempt_enable, TP_ARGS(a0, a1));
 -- 
 2.34.1
 
