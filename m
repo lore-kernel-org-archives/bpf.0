@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916847;
-	b=zLbp0a7JoJ3soj4EZi33r26RoF7wByuF5B/NBRUezEttmWVWQYCwtfuljGF/g00i7TbW
-	 CxPkQ30Tq1HI2fa3cziYeTiGPFeeGCaxJ1UJ2m+nUulerqn1e4gRZzRxJsIcMvAbItbj7
-	 mC8fags/rmMvQ0UkD1tt4IkCSLgQLeRnt8Qa8mzSZt5uu2dM7kWVmGFGhEKLhmowX5qe1
-	 Y4EBS/frT5O4YoGmKsm4BQ0DCfCcfzttMq637O4GFGTWx+ZoZGS7ZOpP7RB+fHcWh4mQr
-	 cQ8UHvvaHk8/x0QFs0QN98tXm81OtDFvuF9dsK7tSnm4Yg4kNCbByflqHyukEJ9enzg==
+	t=1796916856;
+	b=suB+DTi5sPpxr7szU0Ephyke8fYbsWGiThOf/t6+fKHKhbFuUEvC6bG5eudK/HDIvKpD
+	 XqicDxpsukSJ1etEU+jm1xVtdbXrlOl7vtG0IJewlJQX5fhoD03AwqP+RGHvrYz0ncQoP
+	 m9bRPTt+CZ6/P7w1wVM7r0glKupgwPIyozEYgiFsELLoZI/eshERU0veQ9CVDmXMRKykn
+	 iRp0F8d4Bm27O6kR52yar2nEyvzRUmLdXNo2MIWuUkoF679XpcNcySpY914qIN+HSS1sr
+	 t6TZbntdgAtSJiCplDDvNgn4KL9irGsWFAMc7TOi2rQszVyQZCspOyiCZqhB4jzj8yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916856;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=nH4kln9QVkNAHlZNmQotmyyLBcTJs+e1l2uJi/lZca0=;
-	b=mesqxXeOtDp4acNsceebpoINJzZcn0eEUglWwN/bPDtHiDJXzvRmKaUsrhBd4NZf8nsj
-	 utq1JHLr9eIjzl6CpwiXfCVt0QmTGGkAg1v6FwH/0m2BnBP2GiBFfVnC6bq7jO+fbK18D
-	 LWLNVbq+irJeI4+j3szf3kPUBgaCnrgbBx+i2kRfIS3D0os3YthANh1yj1XWRo8EhRpsi
-	 2MWv/Hhz2wFlh9vEX+Uw21vGbvmG/1IrpTN24j0hTWaVLKDv+EBifKtoQ1SfVOpiq7sJg
-	 pkpce55mzhqF6aX2yHasd+5Lb3MpDgr1Z+MCnMcpZKbELER5XexBxkiS4/RHnDxNFNA==
+	bh=7thbcf4pN+UyGsOC1SXN969j+FfuKBMLBY/0WAtik2M=;
+	b=Jg8pZ5LCHJe53QgaFaaDL1Qy6kgxDc/Melzm256T4VR3aBPNOLn/Zcy0tm269XTtc/gD
+	 qUQZmRnUpJP68zHnfn+1Ma9dKPoOaMn/NWtWVaQA/We24ZypRdp6gWJDsrcTDS60K/pHn
+	 rIlaFUfQ3cO0OSkfEuSk0sJIPIBV9wgmA1z+HTr1CW3lEAMxDoFP8QyMq8kkcE8/ThhCq
+	 J6U4r81MZTCSPxonH176s3wLr4iZx0AczupLOpFEogx71qaAkabOfiOR2TuyQ1skSDdWU
+	 rS2SPTLwbR9NYo+eI5DCf2K+mUlhz963dOck13ExKwssBZSTcXFos8cwtDjKHIM5rDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="lEj/pvVe";
-	arc=none smtp.remote-ip=195.10.208.40
-Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=jIpjtgck;
+	arc=none smtp.remote-ip=195.10.208.50
+Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89614606A32F;
-	Thu, 10 Dec 2026 15:34:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89614606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B4B606A680;
+	Thu, 10 Dec 2026 15:34:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83B4B606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lEj/pvVe
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=jIpjtgck
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jlcF54nV5zFpYN;
-	Thu, 10 Dec 2026 16:34:01 +0100 (CET)
+	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jlcFB5FQdz9s1g;
+	Thu, 10 Dec 2026 16:34:06 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796916841;
+	s=MBO0001; t=1796916846;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=nH4kln9QVkNAHlZNmQotmyyLBcTJs+e1l2uJi/lZca0=;
-	b=lEj/pvVekxR8fm8adpzE7WC9yM370TEPjE0E0QJBUZORm7KXmLzOl3FRPsJmS8nqE52sVT
-	AP8yB/X//Oh0Mq/CKJnP1Fge2KnA5h3q5az8Oj/OioPh4Pa92Gki7oCWwqt7l6aOoQeZW7
-	R/mK/T8qSQUpxtso/7Q/DVLPRc+aNvvf5y1S0y2FZQTjJDwtm7L4E5FvnqJl7AS0RJJIxw
-	Va8hYCIvwHeguoQeSFZsaf/ePrJA1/S5cqlvqeg5QGW7Ij05PyBDS/xz2ZEnvsaeZcpN+Y
-	wxB+FmOA8HDcNWTPscPUAoGwzMGmpLdUfVHlIjrXgbiuBOxqoEpanobSwXXpfQ==
+	bh=7thbcf4pN+UyGsOC1SXN969j+FfuKBMLBY/0WAtik2M=;
+	b=jIpjtgckvbTzfW9LcvQ3aoKnYbZX84CkBLdwr6Fwy23XZYtU2tr6lhHfrsVLJON5Q5w3jD
+	Rkmpvs2OZr886c2TtP+gVKV4y1Mg6r9L0ffH4UzAMtQJWkXUUDBULcHLMYQJqUfZ8mch0l
+	27C7fv1Z33eOoXP3LiBCqLRJuQOZ2DCr6PlKTizYLRWS/AC8p1/yTt7IUP0sZTgl92R9Wv
+	R6h1aKbdbTaRK5neDlZ5yk+pFN67yaYBw5A7UCXsjmvN1CVZse3J/2vqTHwjsQsXYdhMBg
+	gJi2/X51K0c9ygC7MYex3XlL4cMfJYKRW4O79BN3z2oLN15sn3ehXj9xQQ3vUg==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -82,12 +82,12 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH net v7 1/7] igb: don't wait for RTNL when runtime suspending
-Date: Thu, 10 Dec 2026 16:33:49 +0100
-Message-ID: <20261210153355.1911412-1-antonio@mandelbit.com>
+Subject: Re: [PATCH net v7 4/7] igb: keep the stack's Rx queues that still have an XSK pool
+Date: Thu, 10 Dec 2026 16:33:52 +0100
+Message-ID: <20261210153355.1911412-4-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179625984756.3146.12429470298021311101@kernel.org>
-References: <20261202002317.3140591-2-antonio@mandelbit.com> <179625984756.3146.12429470298021311101@kernel.org>
+In-Reply-To: <179625985367.3146.3321880417480115004@kernel.org>
+References: <20261202002317.3140591-5-antonio@mandelbit.com> <179625985367.3146.3321880417480115004@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -98,14 +98,8 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jlcF54nV5zFpYN
+X-Rspamd-Queue-Id: 4jlcFB5FQdz9s1g
 
-> This isn't a bug, but struct igb_adapter has this comment further down:
+> This isn't a bug, but should the comment above this call be updated too?
 
-Moved to the bottom in v8, with the other work item.
-
-> This is a pre-existing issue in a sibling driver, not something
-> introduced by this patch. Does igc have the same RTNL vs RPM_SUSPENDING
-
-Yes, igc's fixes will be sent separately, once they have been tested on
-igc hardware.
+Updated in v8.
