@@ -1,93 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916906;
-	b=opQKrtzV0mfTvD9Hqnck8TDyVWFuseDdjnlnt6oVh23SL72hdiD+ZGxK1LH2rpGjZEcm
-	 lVFlNTCEArwx++fBqW0ozwzhrSoO/xPXDx5K1zl2HrELO+jvkipIU9t4vCu0GFxOwNvG+
-	 P5E0DD1DoZTSCQ308oFeJ3Z5GC8Q34XZQqlBtGT817FFGAD8PcdVQV6ONiunfQlhQXa0D
-	 g68R3+kixmK6b1575S7UXnDNNJiBp3SUzXq/aTe99jmXcF795hN+IggyCT8TCP7U52ZWR
-	 Mf6wq0AiTOgXdm8aolJVLA0A0elE55yYrof4ZGmbQN/CCpTo4gVG1TavgkDrJ3kdPoQ==
+	t=1796916913;
+	b=Z7pEv/VP7L0ERjIF4fMk+5SGSKgGNHTtlFISy2K11d5VVtkwQKmn5q2yfBFsXt4AXgsr
+	 I2jEtjzDSew9h4yckZgWzB3371dzFeyHVeKt+2OmJEqZCfkrtQOG4R+MFesCiKb8v7TqA
+	 4TTSAdPXVb3bmgqDDaNXK7BqXDOrOc8nRd7AWcv0Ba+jqnHjJQ8tfM3epkYHALPYSuLqt
+	 uowxHsMgunVaSQnIjHKP+z0+x8R1KkrJw1QuzKy/Zm2IIK+UhiX9q9OxJn9AtoUoQfPf4
+	 EIfUzN4uIYGUm9nAiocppvXOoWpbK1XnT5tRm7yU67Wv9XnFuVOyS2nuReI93mIoVqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916906;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=82Wjz0EKDSBVdtX+H4IQi5X+NjligrUiHxYR9cFyt9g=;
-	b=1naRRQzoKFTZMWL0QomRsE4sBzW3pRrnRlvytc4kXIn3wF3VAmBJdpspJ+q63UoW6E3O
-	 91FY/gMnWk5v6BxmSorWEgkHEoqZag4BDYT/U9PidhPMOUHq5oi53Lksojw8VKCwTyZ0g
-	 ZtZtTP7KigABYOz21A0lo/GNUQdBBEwqIXas46kZaoXHa8ldoWHPLIpC/rN7KsaKoaSKc
-	 Z9Hu1XzaIBoGv/qip+WhIhlp4a1/afhwh2Uq68mHQ12bh2F3wzjU2s2xcxIL+x+uaUBc1
-	 J08CeodHlTxmCqWxgYvmq7Ybk11Q27Z37Evx4Jq8NQ76ar2dn7trP73FeZzwmpIWVHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916913;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=agra6w7AkPdXtGymggbntNNKax7kir3WQ+rATV7oQpI=;
+	b=USKUJc7hR43yxWguxAxiJdzQA83oJnzJDWIRgrbfbFdqN9AmNXgM507JDIp2bVznB/Ce
+	 fNaH7mr2TowmHfakUKseDs+3rl0fIvE8FyrCBB7wAg1ivQtnaf3619ju3DCXnz0ZS0qd/
+	 yHUD030HTnXYwBcnjZ51OmHNsxuQS5k0fQjVBODxwUTX7NRWGLoHXlfE5qqyhSXnYv2F9
+	 nH2KKDr0dQCJr8StvVbjESJhxQvOHsxOuYA2Lw0M5h31Gm9zuOwB82sGo/hVFrLsK7iZv
+	 xlEQOXu7u79d8Y0BEYWlBgBC1LID0jmRquv36ZwL2N6yWoD2h3q9yQpV9cTpcG35u0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="y/hg2lVU";
-	arc=none smtp.remote-ip=195.10.208.52
-Received: from mout-b-203.mailbox.org (mout-b-203.mailbox.org [195.10.208.52])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BiR7daWW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A263606A329;
-	Thu, 10 Dec 2026 15:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A263606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C82BA606A69A;
+	Thu, 10 Dec 2026 15:35:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=y/hg2lVU
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA512)
-	(No client certificate requested)
-	by mout-b-203.mailbox.org (Postfix) with ESMTPS id 4jlcGF6vtvzLmBt;
-	Thu, 10 Dec 2026 16:35:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796916902;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=82Wjz0EKDSBVdtX+H4IQi5X+NjligrUiHxYR9cFyt9g=;
-	b=y/hg2lVUBDIyruAkSCKp1qarFkbpFwwDu6KyebXDUWmq6X5SGs64sypGe9x53ibWZjqjsM
-	0J3Jaenw7gyImB6ENh2DvBRaRUf7AzhRn4H3Vq+T6YRkuym47ibcRJevn350D+VKtkMinP
-	2HqkNfiy0VUU/aKLOrmGIaPeLdHm3YxwT4D3xJ98Qp3OgpJlhufEWuYSsWbg2w5UB7ov7E
-	TqcK6FW6Hd7vLzx9TDjrlN9CqO6RjVAEMo8Sl80CAYlBhvNcDBPbN6YI2cNiTDB+Tvnvi2
-	u9a/7rYWHP5PXDUuooXggq+HHnULoFfN7uYu4MYSQKLitfDZBeZJp+sYkh77aQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Janis Edvarts Lacis <janislacis06@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Joe Damato <joe@dama.to>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sven Auhagen <sven.auhagen@voleatech.de>,
-	netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BiR7daWW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B759D1F00A07;
+	Thu, 10 Dec 2026 15:35:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796916913;
+	bh=agra6w7AkPdXtGymggbntNNKax7kir3WQ+rATV7oQpI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=BiR7daWWUu3E+u+7eh2mu4emIDHfy0dkrbZmsZbSs/iffnyl+x39Km/F46wI1is+X
+	 mCWa5DTqZwdYVZoylqBpmPJGklhCV7U8rNn76q8ChqOG2HUGCeCWiq9RSmDMUHsx0D
+	 stbPQj3A9lE/oy0WOQqduQIOf4hh73SNhTUqBrNU=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	James Clark <james.clark@arm.com>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Alexandre Ghiti <alexghiti@rivosinc.com>,
+	Andrew Jones <ajones@ventanamicro.com>,
+	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
+	Athira Jajeev <atrajeev@linux.vnet.ibm.com>,
+	Atish Patra <atishp@rivosinc.com>,
+	Changbin Du <changbin.du@huawei.com>,
+	Darren Hart <dvhart@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Garry <john.g.garry@oracle.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Kajol Jain <kjain@linux.ibm.com>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Leo Yan <leo.yan@linaro.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mike Leach <mike.leach@linaro.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Paran Lee <p4ranlee@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ravi Bangoria <ravi.bangoria@amd.com>,
+	Sandipan Das <sandipan.das@amd.com>,
+	Sean Christopherson <seanjc@google.com>,
+	"Steinar H. Gunderson" <sesse@google.com>,
+	Suzuki Poulouse <suzuki.poulose@arm.com>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Will Deacon <will@kernel.org>,
+	Yang Jihong <yangjihong1@huawei.com>,
+	Yang Li <yang.lee@linux.alibaba.com>,
+	Yanteng Si <siyanteng@loongson.cn>,
 	bpf@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v8 5/6] igb: resume the device before changing XDP or XSK settings
-Date: Thu, 10 Dec 2026 16:34:47 +0100
-Message-ID: <20261210153450.1913294-6-antonio@mandelbit.com>
+	coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 044/443] libperf cpumap: Add for_each_cpu() that skips the "any CPU" case
+Date: Thu, 10 Dec 2026 14:34:07 +0100
+Message-ID: <20261210134020.989792309@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210153450.1913294-1-antonio@mandelbit.com>
-References: <20261210153450.1913294-1-antonio@mandelbit.com>
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -97,195 +101,103 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jlcGF6vtvzLmBt
 
-igb_xdp() can run while the device is runtime suspended or resuming,
-and __igb_resume() rebuilds the queue counts and the rings without
-RTNL. igb_xdp_setup() and igb_xsk_pool_setup() can then see a queue
-count whose rings don't exist yet (NULL dereference), or a NAPI that
-isn't enabled yet (napi_disable() never returns). Changing the XDP
-program of a runtime suspended device also opened it twice.
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-Resume the device for the duration of igb_xdp(), as ethtool does. If
-resuming fails, the rings don't exist, or have no resources and their
-NAPIs were never enabled: don't touch them when disabling an XSK pool,
-and refuse to enable one. igb_close() doesn't close the device then, as
-it's detached: only update the software state when changing the XDP
-program.
+------------------
 
-Rings that a resume allocated while the interface is down aren't
-configured yet, so they don't know their Rx buffer size, and removing a
-program, or adding one with an MTU that needs 3K buffers, failed. Check
-the frame size only when adding or replacing a program, and for any ring
-without resources against the largest buffer it can get, also when
-changing the MTU.
+From: Ian Rogers <irogers@google.com>
 
-PCI error recovery, which also detaches the device, isn't changed.
+[ Upstream commit 5805c82513c444333efb086017be8d666336858a ]
 
-Tested with the 82576 emulated by QEMU by closing a zero-copy AF_XDP
-socket and attaching an XDP program while the device is runtime
-suspended; the latter no longer warns in __netif_napi_del_locked()
-because of the double open. Also, with a test hook making the open fail
-on resume, by closing a socket and changing the XDP program after a
-failed resume, and by removing and adding a program that needs 3K
-buffers while the interface is down and runtime suspended. The races
-themselves weren't reproduced.
+When iterating CPUs in a CPU map it is often desirable to skip the "any
+CPU" (aka dummy) case. Add a helper for this and use in builtin-record.
 
-Fixes: 9cbc948b5a20 ("igb: add XDP support")
-Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+Reviewed-by: James Clark <james.clark@arm.com>
+Signed-off-by: Ian Rogers <irogers@google.com>
+Cc: Adrian Hunter <adrian.hunter@intel.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Alexandre Ghiti <alexghiti@rivosinc.com>
+Cc: Andrew Jones <ajones@ventanamicro.com>
+Cc: André Almeida <andrealmeid@igalia.com>
+Cc: Athira Jajeev <atrajeev@linux.vnet.ibm.com>
+Cc: Atish Patra <atishp@rivosinc.com>
+Cc: Changbin Du <changbin.du@huawei.com>
+Cc: Darren Hart <dvhart@infradead.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Huacai Chen <chenhuacai@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: John Garry <john.g.garry@oracle.com>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: Kajol Jain <kjain@linux.ibm.com>
+Cc: Kan Liang <kan.liang@linux.intel.com>
+Cc: Leo Yan <leo.yan@linaro.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Mike Leach <mike.leach@linaro.org>
+Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Paran Lee <p4ranlee@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Ravi Bangoria <ravi.bangoria@amd.com>
+Cc: Sandipan Das <sandipan.das@amd.com>
+Cc: Sean Christopherson <seanjc@google.com>
+Cc: Steinar H. Gunderson <sesse@google.com>
+Cc: Suzuki Poulouse <suzuki.poulose@arm.com>
+Cc: Thomas Gleixner <tglx@linutronix.de>
+Cc: Will Deacon <will@kernel.org>
+Cc: Yang Jihong <yangjihong1@huawei.com>
+Cc: Yang Li <yang.lee@linux.alibaba.com>
+Cc: Yanteng Si <siyanteng@loongson.cn>
+Cc: bpf@vger.kernel.org
+Cc: coresight@lists.linaro.org
+Cc: linux-arm-kernel@lists.infradead.org
+Link: https://lore.kernel.org/r/20231129060211.1890454-6-irogers@google.com
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Stable-dep-of: 82b4a28e7588 ("perf record: Reject CPU indices equal to the mask size")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-v8: only update the software state after a failed resume (rings
-without resources), and leave PCI error recovery as it was, as v7
-replaced its double open with an out-of-bounds write (Sashiko); check
-rings without resources against the largest buffer they can get, also
-when changing the MTU, as v7 refused an MTU that needs 3K buffers
-(Sashiko); fix a comment in igb_xdp() (Sashiko)
-v7: igb_xdp_setup(): only update the software state on a detached device
-(failed resume, PCI error recovery), and only check the Rx buffer size
-when adding or replacing a program (Sashiko)
-v6: handle a failed resume: skip rings without resources, refuse to
-enable a pool or add an XDP program, and only update the software state
-when removing or replacing one (Sashiko); dropped Janis's Reviewed-by
-v5: new patch (Sashiko)
+ tools/lib/perf/include/perf/cpumap.h | 6 ++++++
+ tools/perf/builtin-record.c          | 4 +---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
- drivers/net/ethernet/intel/igb/igb_main.c | 58 +++++++++++++++++++----
- drivers/net/ethernet/intel/igb/igb_xsk.c  |  8 +++-
- 2 files changed, 55 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 94c8b83..6e96461 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -2888,6 +2888,16 @@ static int igb_setup_tc(struct net_device *dev, enum tc_setup_type type,
- 	}
- }
+diff --git a/tools/lib/perf/include/perf/cpumap.h b/tools/lib/perf/include/perf/cpumap.h
+index 03aceb72a783c..60c4e05470102 100644
+--- a/tools/lib/perf/include/perf/cpumap.h
++++ b/tools/lib/perf/include/perf/cpumap.h
+@@ -31,6 +31,12 @@ LIBPERF_API bool perf_cpu_map__has(const struct perf_cpu_map *map, struct perf_c
+ 	     (idx) < perf_cpu_map__nr(cpus);			\
+ 	     (idx)++, (cpu) = perf_cpu_map__cpu(cpus, idx))
  
-+/* The largest Rx buffer that igb_set_rx_buffer_len() can choose */
-+static unsigned int igb_rx_max_bufsz(struct igb_adapter *adapter)
-+{
-+#if (PAGE_SIZE < 8192)
-+	if (!(adapter->flags & IGB_FLAG_RX_LEGACY))
-+		return IGB_RXBUFFER_3072;
-+#endif
-+	return IGB_RXBUFFER_2048;
-+}
++#define perf_cpu_map__for_each_cpu_skip_any(_cpu, idx, cpus)	\
++	for ((idx) = 0, (_cpu) = perf_cpu_map__cpu(cpus, idx);	\
++	     (idx) < perf_cpu_map__nr(cpus);			\
++	     (idx)++, (_cpu) = perf_cpu_map__cpu(cpus, idx))	\
++		if ((_cpu).cpu != -1)
 +
- static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
- {
- 	int i, frame_size = dev->mtu + IGB_ETH_PKT_HDR_PAD;
-@@ -2896,15 +2906,29 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
- 	bool running = netif_running(dev);
- 	bool need_reset;
+ #define perf_cpu_map__for_each_idx(idx, cpus)				\
+ 	for ((idx) = 0; (idx) < perf_cpu_map__nr(cpus); (idx)++)
  
--	/* verify igb ring attributes are sufficient for XDP */
--	for (i = 0; i < adapter->num_rx_queues; i++) {
-+	/* After a failed resume the device is detached and its rings have no
-+	 * resources, and igb_close() wouldn't close it: only update the
-+	 * software state
-+	 */
-+	if (running && !netif_device_present(dev) &&
-+	    (!adapter->num_rx_queues || !adapter->rx_ring[0]->desc))
-+		running = false;
-+
-+	/* verify igb ring attributes are sufficient for XDP when adding or
-+	 * replacing a program. Rings without resources, e.g. allocated by a
-+	 * resume while the device is down, aren't configured yet: they get
-+	 * large buffers if needed then.
-+	 */
-+	for (i = 0; prog && i < adapter->num_rx_queues; i++) {
- 		struct igb_ring *ring = adapter->rx_ring[i];
-+		unsigned int bufsz = ring->desc ? igb_rx_bufsz(ring) :
-+						  igb_rx_max_bufsz(adapter);
+diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
+index fa2a066005ad0..eac672d02e94b 100644
+--- a/tools/perf/builtin-record.c
++++ b/tools/perf/builtin-record.c
+@@ -3545,9 +3545,7 @@ static int record__mmap_cpu_mask_init(struct mmap_cpu_mask *mask, struct perf_cp
+ 	if (cpu_map__is_dummy(cpus))
+ 		return 0;
  
--		if (frame_size > igb_rx_bufsz(ring)) {
-+		if (frame_size > bufsz) {
- 			NL_SET_ERR_MSG_MOD(bpf->extack,
- 					   "The RX buffer size is too small for the frame size");
- 			netdev_warn(dev, "XDP RX buffer size %d is too small for the frame size %d\n",
--				    igb_rx_bufsz(ring), frame_size);
-+				    bufsz, frame_size);
- 			return -EINVAL;
- 		}
- 	}
-@@ -2943,16 +2967,30 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
- static int igb_xdp(struct net_device *dev, struct netdev_bpf *xdp)
- {
- 	struct igb_adapter *adapter = netdev_priv(dev);
-+	int err;
-+
-+	/* The rings only exist while the device is resumed, and resuming
-+	 * rebuilds them without RTNL. If resuming fails, the device stays
-+	 * detached, with rings that have no resources: igb_xdp_setup() and
-+	 * igb_xsk_pool_setup() check for that.
-+	 */
-+	pm_runtime_get_sync(&adapter->pdev->dev);
- 
- 	switch (xdp->command) {
- 	case XDP_SETUP_PROG:
--		return igb_xdp_setup(dev, xdp);
-+		err = igb_xdp_setup(dev, xdp);
-+		break;
- 	case XDP_SETUP_XSK_POOL:
--		return igb_xsk_pool_setup(adapter, xdp->xsk.pool,
--					  xdp->xsk.queue_id);
-+		err = igb_xsk_pool_setup(adapter, xdp->xsk.pool,
-+					 xdp->xsk.queue_id);
-+		break;
- 	default:
--		return -EINVAL;
-+		err = -EINVAL;
- 	}
-+
-+	pm_runtime_put(&adapter->pdev->dev);
-+
-+	return err;
- }
- 
- int igb_xdp_xmit_back(struct igb_adapter *adapter, struct xdp_buff *xdp)
-@@ -6780,8 +6818,10 @@ static int igb_change_mtu(struct net_device *netdev, int new_mtu)
- 
- 		for (i = 0; i < adapter->num_rx_queues; i++) {
- 			struct igb_ring *ring = adapter->rx_ring[i];
-+			unsigned int bufsz = ring->desc ? igb_rx_bufsz(ring) :
-+							  igb_rx_max_bufsz(adapter);
- 
--			if (max_frame > igb_rx_bufsz(ring)) {
-+			if (max_frame > bufsz) {
- 				netdev_warn(adapter->netdev,
- 					    "Requested MTU size is not supported with XDP. Max frame size is %d\n",
- 					    max_frame);
-diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
-index b6234e3..e70f818 100644
---- a/drivers/net/ethernet/intel/igb/igb_xsk.c
-+++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
-@@ -120,6 +120,10 @@ static int igb_xsk_pool_enable(struct igb_adapter *adapter,
- 	    qid >= netdev->real_num_tx_queues)
- 		return -EINVAL;
- 
-+	/* After a failed resume the rings have no resources */
-+	if (netif_running(netdev) && !adapter->rx_ring[qid]->desc)
-+		return -ENODEV;
-+
- 	err = xsk_pool_dma_map(pool, &adapter->pdev->dev, IGB_RX_DMA_ATTR);
- 	if (err)
- 		return err;
-@@ -160,11 +164,11 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
- 	rx_ring = adapter->rx_ring[qid];
- 	/* The stack can know more queues than the device has, e.g. while
- 	 * runtime suspended, which frees the rings: skip the rings it
--	 * doesn't have.
-+	 * doesn't have, or that have no resources after a failed resume.
- 	 */
- 	if_running = netif_running(adapter->netdev) &&
- 		     igb_xdp_is_enabled(adapter) &&
--		     qid < adapter->num_rx_queues;
-+		     qid < adapter->num_rx_queues && rx_ring->desc;
- 	if (if_running)
- 		igb_txrx_ring_disable(adapter, qid);
- 
+-	perf_cpu_map__for_each_cpu(cpu, idx, cpus) {
+-		if (cpu.cpu == -1)
+-			continue;
++	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
+ 		/* Return ENODEV is input cpu is greater than max cpu */
+ 		if ((unsigned long)cpu.cpu > mask->nbits)
+ 			return -ENODEV;
 -- 
-2.56.1
+2.53.0
+
+
 
