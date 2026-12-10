@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944187;
-	b=zpBUAalVZnjXKfAcWFXT5GoNdYQbOHBjSOLPmxr+6JFj17XdXMneUW+HmU9rbJsHt1Qk
-	 0TGL/QBx3ZOXzFjo7skxLHPICQZcX9/y+ojKJ5c4Idv3xrP1Qt/L9d7C+tN+uvSQZ348N
-	 Idp/ms3VJtE9zWWanlGzb8uK0c4Dc4gGW+tFIjcWjEbY2RkNaFng70yZBA4h8+VXTLykV
-	 zvqc4toBLYlifjtEPPPHr4ox4X3s1XQbqR/7bhBmuxs42Obh53qO9dXMrtb0q8sV3YI5Q
-	 jDtFkstMqIyw//a4o/VvkMmMIuQW0OT9KAxk2Ku7i/LBmLjDFLSTOnvF+HODVWmf43Q==
+	t=1796944189;
+	b=04H/E02F8LrfNhTd7Teeu26O3MZxq8jT8vfXcwzTzGJuCO3DqVkQR1V1k4tvj4U1Ysvs
+	 5m33wmPYRbjkQ4AflIl8rzj2/b2DlHAcvrlMrNG8imKMQzY+CIPpLpZ8HPo3BnDfMhfeG
+	 w1nPWaR5DaF0AQ2tsJm6ByDP4q0jYjSd1QPNItNZ1CpMi8URIaUxLj3E61B5HWcDNPcpp
+	 CO8VwDUPRcG+92aUzoT6usCiuNyf+i4N5Q328m+qPQIgbxuICiHN58tj72HY9LstgDc3y
+	 kco4b93xqkBz066utD63NsNANTrrQxQNtA4qFFtgw/r9BIKLAcqYHX9WEzrA/gQyYUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796944189;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=OVpbtbOOgHT32AdHFR4KJ/LzsFBvmjTf0n1lyz0ukqQ=;
-	b=Y4WgxKQDVAiv4gfNY1RVo6yaUFlNH46q2ipowpaPPVa47wb1efFQOY161HPD+EgmpTjl
-	 yRk2yOfT71XmnMw2xfax2L4Jva9HG/lXihRMv2cgitOFw/RN4FuGW+LOeztf2VJp0t8er
-	 mkpZFegho+NKfy4E3iJuvWoQBhQDYw1vQfKcu/Z9mvFKwf0g+3nLYZTodQZZue2SZuxvr
-	 Dzs2rm/NqOAu8laVO9UsCKGC7VuK/ptaGN0/xdoJ4gxIGy2z85AtIwIW5gs8LbDPQbhOn
-	 Q4WfuOR/sjgYC8m3u3FVdX/DvimIb9NAxduT/zkuus+01XSD5bghMSmjX5rb7qGSLmA==
+	bh=8mhUOdBmBn3ZACMf2+fn7Wmnj0qDJplf5unzPyMCxXg=;
+	b=P4KHAxWh/l69I7e3il0PXdMqUimK08RyIGLWpMSXWsiU6hEOe9tJYjNYZJyuQ5GEiFBA
+	 Lzm7tBUMgBUNSFjgZBYlUQHnoZ/6IeAjHXdVDBQqOuYlHBIyum0ZGFqS9zr6+SPZOj85u
+	 htLWbtWjhXBQifxz/EzbqZ/kqBtzq86NEpuhbj88ckx+w3E6/iebnIQasOZDTx1qzD3Qk
+	 YgZsKjfCzdhtaNo5buTtYyR7AoY/mG4NsnUhg+dArj9aUi+IzUZB0VYtn+Ri9zuK9rDrW
+	 NcaaZGJPrlUdLA1qITUnBuGL/iUGhNGE598eHAMVJTasQ/Qas+XzAFisopjsGEIkB9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaYFMs6M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+inaeEt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDEF3606A325;
-	Thu, 10 Dec 2026 23:09:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A11606A339;
+	Thu, 10 Dec 2026 23:09:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaYFMs6M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F94D1F0092B;
-	Thu, 10 Dec 2026 23:09:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+inaeEt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C75F1F0092B;
+	Thu, 10 Dec 2026 23:09:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944186;
-	bh=OVpbtbOOgHT32AdHFR4KJ/LzsFBvmjTf0n1lyz0ukqQ=;
+	s=k20260515; t=1796944188;
+	bh=8mhUOdBmBn3ZACMf2+fn7Wmnj0qDJplf5unzPyMCxXg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UaYFMs6Mvs1WZl7dGHgmhcMVXR9W3IsodGMt9qDQFMvnwXjye+qd2bfjlalvoqveS
-	 T7YcWwVF++RhmzenLVyZpV+E3woSl0fp/Nrt470XLBYFCPTOalB2sAF9VNL8cj6YPv
-	 AWqaIpuoGhQmrqs49tEHTgcGE0oBB/c6smkonGMZkiU7azSIRUedPjJ7dlsFbIl54/
-	 0w+srIjUuF71DzeYsMRiRwuwJVUFkK9ysFQRIs4wV3VEEDODYZQMKmlpFs7l1tkI8S
-	 nRVZs20P6sCMCUWoAZw1xZ2Kwxwcfq9ofQKDwYQGyjXnyu/CXqxDC4weYNxjoonyrZ
-	 fCquu3Wz5dkMw==
-Subject:
- Re: [PATCH net v2 7/8] net: kunit: test unreadable net_iov GRO handling
+	b=O+inaeEtO9LA2yV1ETLnkT9ooyZpdPym4uKPfhwB2rtcWnlSU/tgoyb3sE59z1Xjk
+	 3dIl6pW/Ex7MCMo4EkX0QyV7P8M8KIlcCl3haaI5iH/UejMvJjek5s6Gg1c3PMilz4
+	 gYwHxUO6ITNwjE0ZYepR8RqBUwtNZN/XbJ0BFBL+Lj6uyEBrQSXGvorlDlt5BUn/mj
+	 XoZ6PVqHJrtNPqzX5gBZVprtsBkqlzifKyRag3KpONThTQX3vEdzUOAmWGI4ahN2IT
+	 ivxVG7swapmZdW6eMq5IsetcxH3JzYVDbEHGR3WCnbdCBqqJ33uWe4ohfFB+YehyJY
+	 MTVodAmUKCL3w==
+Subject: Re: [PATCH net v2 8/8] net: kunit: test unreadable net_iov defrag and
+ skb helpers
 From: netdev-bot+sashiko@kernel.org
 To: tavip@google.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -51,10 +51,10 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  jakub@cloudflare.com, jiayuan.chen@linux.dev, sd@queasysnail.net,
  ilias.apalodimas@linaro.org, hawk@kernel.org, herbert@gondor.apana.org.au,
  ecree.xilinx@gmail.com, bpf@vger.kernel.org
-Date: Thu, 10 Dec 2026 23:09:44 +0000
-Message-ID: <179694418484.3148.12433686337820113459@kernel.org>
-In-Reply-To: <8490002f235fae489d098db7349f50e683cd6d22.1796673102.git.tavip@google.com>
-References: <8490002f235fae489d098db7349f50e683cd6d22.1796673102.git.tavip@google.com>
+Date: Thu, 10 Dec 2026 23:09:46 +0000
+Message-ID: <179694418674.3148.7903674298165881241@kernel.org>
+In-Reply-To: <084977afaa886f5093df34b3e4eb319710f691a9.1796673102.git.tavip@google.com>
+References: <084977afaa886f5093df34b3e4eb319710f691a9.1796673102.git.tavip@google.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,403 +74,125 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] net: frag_list cycle and UAF in
-  netmem_unreadable_test_gro_mismatch()
+- [Low] The commit message says "All tests verify balanced page_pool and
+  devmem binding reference counts", but…
+- [Low] Two of the new regression tests check that head->unreadable was
+  propagated using only non-fatal KUNIT_EXPECT_* macros, then call…
 
 --
 
+net: kunit: test unreadable net_iov defrag and skb helpers
+
+This adds KUnit tests to net_test that cover IPv4 fragment reassembly
+with mixed and uniformly unreadable net_iov fragments. They also cover
+skb_to_sgvec() and skb_send_sock_locked() over unreadable ranges, and
+strparser handling of unreadable skbs.
+
 > diff --git a/net/core/net_test.c b/net/core/net_test.c
+> index eca578dcfa90d..9540134f3f4c1 100644
 > --- a/net/core/net_test.c
 > +++ b/net/core/net_test.c
-> @@ -1720,6 +1724,354 @@ static void netmem_ref_test_tcp_devmem_recv(struct kunit *test)
->  	page_pool_destroy(pool);
->  	percpu_ref_exit(&binding.ref);
->  }
-> +
-> +struct netmem_unreadable_env {
-> +	struct net_devmem_dmabuf_binding binding;
-> +	struct page_pool *pool;
-> +	struct net_iov niov;
-> +	netmem_ref niov_nm;
-> +	long base_ref;
-> +};
-> +
-> +static void netmem_unreadable_env_cleanup(struct netmem_unreadable_env *env)
+
+[ ... ]
+
+> +static void netmem_unreadable_test_ip_defrag(struct kunit *test)
 > +{
-> +	netmem_clear_pp_magic(env->niov_nm);
-> +	netmem_set_pp(env->niov_nm, NULL);
-> +	page_pool_destroy(env->pool);
-> +	percpu_ref_exit(&env->binding.ref);
-> +}
-> +
-> +KUNIT_DEFINE_ACTION_WRAPPER(netmem_unreadable_env_cleanup_action,
-> +			    netmem_unreadable_env_cleanup,
-> +			    struct netmem_unreadable_env *);
-> +
-> +static struct netmem_unreadable_env *
-> +netmem_unreadable_env_init(struct kunit *test)
-> +{
-> +	struct page_pool_params pp_params = {
-> +		.order = 0,
-> +		.pool_size = 8,
-> +		.nid = NUMA_NO_NODE,
-> +	};
-> +	struct netmem_unreadable_env *env;
-> +	int ret;
-> +
-> +	env = kunit_kzalloc(test, sizeof(*env), GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_NULL(test, env);
-> +
-> +	ret = percpu_ref_init(&env->binding.ref, dummy_percpu_ref_release,
-> +			      PERCPU_REF_INIT_ATOMIC, GFP_KERNEL);
-> +	KUNIT_ASSERT_EQ(test, ret, 0);
-> +
-> +	env->pool = page_pool_create(&pp_params);
-> +	if (IS_ERR(env->pool)) {
-> +		percpu_ref_exit(&env->binding.ref);
-> +		KUNIT_ASSERT_FALSE(test, IS_ERR(env->pool));
-> +	}
-> +
-> +	env->binding.area.niovs = &env->niov;
-> +	net_iov_init(&env->niov, &env->binding.area, NET_IOV_DMABUF);
-> +	env->niov_nm = net_iov_to_netmem(&env->niov);
-> +	netmem_set_pp(env->niov_nm, env->pool);
-> +	netmem_or_pp_magic(env->niov_nm, PP_SIGNATURE);
-> +	atomic_long_set(&env->niov.desc.pp_ref_count, 2);
-> +	env->base_ref = atomic_long_read(&env->binding.ref.data->count);
-> +
-> +	ret = kunit_add_action_or_reset(test,
-> +					netmem_unreadable_env_cleanup_action,
-> +					env);
-> +	KUNIT_ASSERT_EQ(test, ret, 0);
-> +
-> +	return env;
-> +}
-> +
-> +static void netmem_unreadable_add_frag(struct sk_buff *skb,
-> +				       struct netmem_unreadable_env *env,
-> +				       u32 off, u32 len)
-> +{
-> +	skb->pp_recycle = 1;
-> +	skb_add_rx_frag_netmem(skb, 0, env->niov_nm, off, len, PAGE_SIZE);
-> +	napi_pp_get_page(env->niov_nm);
-> +}
-> +
-> +static void netmem_unreadable_env_check(struct kunit *test,
-> +					struct netmem_unreadable_env *env)
-> +{
-> +	KUNIT_EXPECT_EQ(test, atomic_long_read(&env->niov.desc.pp_ref_count),
-> +			2L);
-> +	KUNIT_EXPECT_EQ(test, atomic_long_read(&env->binding.ref.data->count),
-> +			env->base_ref);
-> +}
-> +
-> +struct gro_test_napi_ctx {
-> +	struct net_device *dev;
-> +	struct napi_struct napi;
-> +};
-> +
-> +static int dummy_napi_poll(struct napi_struct *napi, int budget)
-> +{
-> +	return 0;
-> +}
-> +
-> +static void gro_test_napi_cleanup(struct gro_test_napi_ctx *ctx)
-> +{
-> +	netdev_lock(ctx->dev);
-> +	__netif_napi_del_locked(&ctx->napi);
-> +	netdev_unlock(ctx->dev);
-> +	free_netdev(ctx->dev);
-> +}
-> +
-> +KUNIT_DEFINE_ACTION_WRAPPER(gro_test_napi_cleanup_action,
-> +			    gro_test_napi_cleanup,
-> +			    struct gro_test_napi_ctx *);
-> +
-> +static struct gro_test_napi_ctx *alloc_gro_test_napi(struct kunit *test)
-> +{
-> +	struct gro_test_napi_ctx *ctx;
-> +	int ret;
-> +
-> +	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_NULL(test, ctx);
-> +
-> +	ctx->dev = alloc_etherdev(0);
-> +	KUNIT_ASSERT_NOT_NULL(test, ctx->dev);
-> +	ctx->dev->features |= NETIF_F_GRO;
-> +	netif_napi_add_weight(ctx->dev, &ctx->napi, dummy_napi_poll, 64);
-> +
-> +	ret = kunit_add_action_or_reset(test, gro_test_napi_cleanup_action,
-> +					ctx);
-> +	KUNIT_ASSERT_EQ(test, ret, 0);
-> +
-> +	return ctx;
-> +}
-> +
-> +static void fill_tcp4_headers(struct sk_buff *skb, __be32 saddr, __be32 daddr,
-> +			      __be16 sport, __be16 dport, u32 seq, u32 ack_seq,
-> +			      unsigned int payload_len)
-> +{
-> +	struct ethhdr *eth;
-> +	struct tcphdr *th;
-> +	struct iphdr *iph;
-> +
-> +	skb_reset_mac_header(skb);
-> +	eth = skb_put_zero(skb, sizeof(*eth));
-> +	eth->h_proto = htons(ETH_P_IP);
-> +
-> +	skb_set_network_header(skb, skb->len);
-> +	iph = skb_put_zero(skb, sizeof(*iph));
-> +	iph->version = 4;
-> +	iph->ihl = 5;
-> +	iph->ttl = 64;
-> +	iph->protocol = IPPROTO_TCP;
-> +	iph->saddr = saddr;
-> +	iph->daddr = daddr;
-> +	iph->tot_len = htons(sizeof(*iph) + sizeof(*th) + payload_len);
-> +	ip_send_check(iph);
-> +
-> +	skb_set_transport_header(skb, skb->len);
-> +	th = skb_put_zero(skb, sizeof(*th));
-> +	th->source = sport;
-> +	th->dest = dport;
-> +	th->seq = htonl(seq);
-> +	th->ack_seq = htonl(ack_seq);
-> +	th->doff = sizeof(*th) / 4;
-> +	th->ack = 1;
-> +	th->window = htons(65535);
-> +
-> +	skb->protocol = htons(ETH_P_IP);
-> +	skb->ip_summed = CHECKSUM_UNNECESSARY;
-> +}
-> +
-> +static void netmem_unreadable_test_napi_pull_fail(struct kunit *test)
-> +{
+> +	static const struct net_device_ops dummy_ops = {};
 > +	struct netmem_unreadable_env *env = netmem_unreadable_env_init(test);
-> +	struct gro_test_napi_ctx *ctx = alloc_gro_test_napi(test);
-> +	struct napi_struct *napi = &ctx->napi;
-> +	gro_result_t ret = GRO_NORMAL;
-> +	bool has_cached = true;
-> +	struct sk_buff *skb;
-> +
-> +	/* Attach only an unreadable net_iov without linear ETH_HLEN so
-> +	 * napi_frags_skb() fails header pull: verify napi_gro_frags() returns
-> +	 * GRO_CONSUMED without crashing, caching a dirty skb, or leaking the
-> +	 * net_iov reference. napi_get_frags() and napi_gro_frags() require
-> +	 * BH-disabled NAPI context.
-> +	 */
-> +	local_bh_disable();
-> +	skb = napi_get_frags(napi);
-> +	if (skb) {
-> +		netmem_unreadable_add_frag(skb, env, 0, 64);
-> +		ret = napi_gro_frags(napi);
-> +		has_cached = !!napi->skb;
-> +	}
-> +	local_bh_enable();
-> +
-> +	KUNIT_ASSERT_NOT_NULL(test, skb);
-> +	KUNIT_EXPECT_EQ(test, ret, GRO_CONSUMED);
-> +	KUNIT_EXPECT_FALSE(test, has_cached);
-> +
-> +	kunit_release_action(test, gro_test_napi_cleanup_action, ctx);
-> +	netmem_unreadable_env_check(test, env);
-> +}
-> +
-> +static void netmem_unreadable_test_napi_reuse(struct kunit *test)
-> +{
-> +	struct netmem_unreadable_env *env = netmem_unreadable_env_init(test);
-> +	struct gro_test_napi_ctx *ctx = alloc_gro_test_napi(test);
-> +	struct napi_struct *napi = &ctx->napi;
-> +	gro_result_t ret1 = GRO_NORMAL, ret2 = GRO_NORMAL, ret3 = GRO_NORMAL;
-> +	struct sk_buff *skb, *skb2 = NULL, *cached = NULL, *pp_cached = NULL;
-> +	bool readable = false, pp_recycle = true;
-> +	struct page *head_page;
-> +	long base_pp_ref;
-> +	int base_ref;
-> +
-> +	/* Merge two unreadable pp_recycle segments via napi_gro_frags() so
-> +	 * napi_reuse_skb() caches the second skb on napi->skb, then verify
-> +	 * the same skb is returned by napi_get_frags() with unreadable and
-> +	 * pp_recycle cleared. napi_get_frags() and napi_gro_frags() require
-> +	 * BH-disabled context.
-> +	 */
-> +	local_bh_disable();
-> +	skb = napi_get_frags(napi);
-> +	if (!skb)
-> +		goto out_bh;
-> +	fill_tcp4_headers(skb, htonl(0xc0000201), htonl(0xc0000202),
-> +			  htons(10000), htons(20000), 1000, 1, 64);
-> +	netmem_unreadable_add_frag(skb, env, 0, 64);
-> +	ret1 = napi_gro_frags(napi);
-> +
-> +	skb2 = napi_get_frags(napi);
-> +	skb = skb2;
-> +	if (!skb2)
-> +		goto out_bh;
-> +	fill_tcp4_headers(skb2, htonl(0xc0000201), htonl(0xc0000202),
-> +			  htons(10000), htons(20000), 1064, 1, 64);
-> +	netmem_unreadable_add_frag(skb2, env, 64, 64);
-> +	ret2 = napi_gro_frags(napi);
-> +	cached = napi->skb;
-> +
-> +	skb = napi_get_frags(napi);
-> +	if (skb) {
-> +		readable = skb_frags_readable(skb);
-> +		pp_recycle = skb->pp_recycle;
-> +		napi_free_frags(napi);
-> +	}
-> +out_bh:
-> +	local_bh_enable();
-> +
-> +	KUNIT_ASSERT_NOT_NULL(test, skb2);
-> +	KUNIT_ASSERT_NOT_NULL(test, skb);
-> +	KUNIT_EXPECT_EQ(test, ret1, GRO_HELD);
-> +	KUNIT_EXPECT_EQ(test, ret2, GRO_MERGED_FREE);
-> +	KUNIT_EXPECT_PTR_EQ(test, cached, skb2);
-> +	KUNIT_EXPECT_PTR_EQ(test, skb, skb2);
-> +	KUNIT_EXPECT_TRUE(test, readable);
-> +	KUNIT_EXPECT_FALSE(test, pp_recycle);
-> +
-> +	/* An skb whose linear head itself comes from a page_pool page (for
-> +	 * example via generic XDP skb_pp_cow_data()) must not be reused with
-> +	 * pp_recycle cleared; napi_reuse_skb() must recycle it immediately.
-> +	 */
-> +	head_page = page_pool_dev_alloc_pages(env->pool);
-> +	KUNIT_ASSERT_NOT_NULL(test, head_page);
-> +	base_ref = page_ref_count(head_page);
-> +	base_pp_ref = atomic_long_read(&head_page->pp_ref_count);
-> +
-> +	skb = build_skb(page_address(head_page), PAGE_SIZE);
-> +	if (!skb) {
-> +		page_pool_put_full_page(env->pool, head_page, false);
-> +		KUNIT_ASSERT_NOT_NULL(test, skb);
-> +	}
-> +	skb->dev = ctx->dev;
-> +	skb->pp_recycle = 1;
-> +	page_pool_ref_page(head_page);
-> +	fill_tcp4_headers(skb, htonl(0xc0000201), htonl(0xc0000202),
-> +			  htons(10000), htons(20000), 1128, 1, 64);
-> +	netmem_unreadable_add_frag(skb, env, 128, 64);
-> +
-> +	local_bh_disable();
-> +	napi->skb = skb;
-> +	ret3 = napi_gro_frags(napi);
-> +	pp_cached = napi->skb;
-> +	local_bh_enable();
-> +
-> +	KUNIT_EXPECT_EQ(test, ret3, GRO_MERGED_FREE);
-> +	KUNIT_EXPECT_NULL(test, pp_cached);
-> +
-> +	kunit_release_action(test, gro_test_napi_cleanup_action, ctx);
-> +	KUNIT_EXPECT_EQ(test, atomic_long_read(&head_page->pp_ref_count),
-> +			base_pp_ref);
-> +	KUNIT_EXPECT_EQ(test, page_ref_count(head_page), base_ref);
-> +	page_pool_put_full_page(env->pool, head_page, false);
-> +
-> +	netmem_unreadable_env_check(test, env);
-> +}
-> +
-> +static void netmem_unreadable_test_gro_mismatch(struct kunit *test)
-> +{
-> +	struct netmem_unreadable_env *env = netmem_unreadable_env_init(test);
-> +	struct gro_test_napi_ctx *ctx = alloc_gro_test_napi(test);
-> +	struct sk_buff *readable, *unreadable;
+> +	struct sk_buff *frag1, *frag2, *child, *res;
+> +	struct net_device *tx_dev;
 > +	struct page *page;
+> +	bool again = false;
+> +	u8 buf[16];
 > +
+> +	/* 1. Readable page_pool first fragment + unreadable net_iov second
+> +	 * fragment: reassembly must succeed, keep the unreadable fragment on
+> +	 * frag_list rather than coalescing into head->frags[], propagate
+> +	 * head->unreadable, refuse pskb_may_pull()/skb_copy_bits(), and
+> +	 * validate frag_list devmem bindings in validate_xmit_skb_list().
+> +	 */
 > +	page = page_pool_dev_alloc_pages(env->pool);
 > +	KUNIT_ASSERT_NOT_NULL(test, page);
-> +
-> +	readable = alloc_skb(128, GFP_KERNEL);
-> +	unreadable = alloc_skb(128, GFP_KERNEL);
-> +	if (!readable || !unreadable) {
-> +		consume_skb(readable);
-> +		consume_skb(unreadable);
-> +		page_pool_put_full_page(env->pool, page, false);
-> +		KUNIT_FAIL_AND_ABORT(test, "failed to allocate GRO test skbs");
-> +	}
-> +
-> +	readable->dev = ctx->dev;
-> +	fill_tcp4_headers(readable, htonl(0xc0000201), htonl(0xc0000202),
-> +			  htons(10000), htons(20000), 1000, 1, 64);
-> +	readable->pp_recycle = 1;
-> +	skb_add_rx_frag_netmem(readable, 0, page_to_netmem(page), 0, 64,
-> +			       PAGE_SIZE);
-> +	memset(NAPI_GRO_CB(readable), 0, sizeof(*NAPI_GRO_CB(readable)));
-> +	NAPI_GRO_CB(readable)->data_offset = skb_headlen(readable);
-> +	NAPI_GRO_CB(readable)->last = readable;
-> +	NAPI_GRO_CB(readable)->count = 1;
-> +
-> +	unreadable->dev = ctx->dev;
-> +	fill_tcp4_headers(unreadable, htonl(0xc0000201), htonl(0xc0000202),
-> +			  htons(10000), htons(20000), 1064, 1, 64);
-> +	netmem_unreadable_add_frag(unreadable, env, 0, 64);
-> +	memset(NAPI_GRO_CB(unreadable), 0, sizeof(*NAPI_GRO_CB(unreadable)));
-> +	NAPI_GRO_CB(unreadable)->data_offset = skb_headlen(unreadable);
-> +	NAPI_GRO_CB(unreadable)->last = unreadable;
-> +	NAPI_GRO_CB(unreadable)->count = 1;
-> +
-> +	/* Both skbs share pp_recycle == 1; GRO must still reject merging
-> +	 * across mismatched readability in both directions and paths.
-> +	 */
-> +	KUNIT_EXPECT_EQ(test, skb_gro_receive(readable, unreadable),
-> +			-ETOOMANYREFS);
-> +	KUNIT_EXPECT_EQ(test, skb_gro_receive(unreadable, readable),
-> +			-ETOOMANYREFS);
-> +	KUNIT_EXPECT_EQ(test, skb_gro_receive_list(readable, unreadable),
-> +			-ETOOMANYREFS);
-> +	KUNIT_EXPECT_EQ(test, skb_gro_receive_list(unreadable, readable),
-> +			-ETOOMANYREFS);
-> +
-> +	KUNIT_EXPECT_TRUE(test, skb_frags_readable(readable));
-> +	KUNIT_EXPECT_FALSE(test, skb_frags_readable(unreadable));
-> +	KUNIT_EXPECT_EQ(test, skb_shinfo(readable)->nr_frags, 1);
-> +	KUNIT_EXPECT_EQ(test, skb_shinfo(unreadable)->nr_frags, 1);
-> +	KUNIT_EXPECT_FALSE(test, skb_has_frag_list(readable));
-> +	KUNIT_EXPECT_FALSE(test, skb_has_frag_list(unreadable));
-> +
-> +	consume_skb(readable);
-> +	consume_skb(unreadable);
-> +
-> +	kunit_release_action(test, gro_test_napi_cleanup_action, ctx);
-> +	netmem_unreadable_env_check(test, env);
-> +}
->  #endif
->  #endif
->  
 
 [Severity: Low]
-This test exists to catch a regression of the readability check in
-skb_gro_receive_list(). If that check does regress, the failure path
-here is not safe.
+The commit message says:
 
-When skb_gro_receive_list(readable, unreadable) returns 0, it puts
-unreadable on skb_shinfo(readable)->frag_list, and readable now owns
-it. KUNIT_EXPECT_EQ() does not abort, so the reverse call
-skb_gro_receive_list(unreadable, readable) then sets
-skb_shinfo(unreadable)->frag_list = readable. That leaves a frag_list
-cycle.
+    All tests verify balanced page_pool and devmem binding reference counts,
 
-Even if only the first direction is broken, consume_skb(readable)
-frees unreadable through skb_release_data() and
-kfree_skb_list_reason(). The following consume_skb(unreadable) is
-then a use-after-free and double free. With the cycle, freeing
-readable also recurses back into itself and underflows
-readable->users.
+Does that hold for this page? Its pp_ref_count is never recorded or
+compared after reassembly, the validate_xmit_skb_list() drop, or the
+frees.
 
-So on a broken kernel the KUnit run crashes instead of reporting a
-clean test failure. That hurts when bisecting, or when running the
-test against a tree without the fix.
+The only check at the end of the test is netmem_unreadable_env_check().
+It looks at the net_iov and binding counts only:
 
-Could the skb_gro_receive_list() checks use KUNIT_ASSERT_EQ()?
-Alternatively, the test could check the return value and skip the
-reverse call and the second consume_skb() when a merge unexpectedly
-succeeds. Using a separate skb pair for each direction would also
-work.
+	KUNIT_EXPECT_EQ(test, atomic_long_read(&env->niov.desc.pp_ref_count),
+			2L);
+	KUNIT_EXPECT_EQ(test, atomic_long_read(&env->binding.ref.data->count),
+			env->base_ref);
 
-The skb_gro_receive() calls just above might deserve the same
-treatment. A successful merge there moves the frags from one skb to
-the other, so the later nr_frags checks and the frees would run on
-mangled state.
+The page_pool_destroy() in the env cleanup only defers and warns about
+pages still in flight. It does not fail the test case.
+
+A leak or double put of this page could happen through skb_morph() in
+inet_frag_reasm_prepare(), the frag_list chaining in
+inet_frag_reasm_finish(), or the drop in validate_xmit_skb_list(). In
+each case the test would still pass.
+
+Could the test save a base pp_ref_count for the page after allocation and
+compare it after consume_skb(), as other tests in net_test.c already do
+with base_pp_ref? The alternative is to narrow the claim in the commit
+message.
+
+> +	frag1 = alloc_ipv4_frag_skb(0x4242, IP_MF);
+> +	frag2 = alloc_ipv4_frag_skb(0x4242, 16 >> 3);
+
+[ ... ]
+
+> +	res = run_ipv4_defrag_pair(test, 0x4242, frag1, frag2);
+> +	KUNIT_EXPECT_FALSE(test, skb_frags_readable(res));
+> +	KUNIT_EXPECT_TRUE(test, skb_has_frag_list(res));
+> +	KUNIT_EXPECT_EQ(test, res->len, sizeof(struct iphdr) + 32);
+> +	KUNIT_EXPECT_FALSE(test, pskb_may_pull(res, res->len));
+
+[Severity: Low]
+Suppose the head->unreadable propagation that this test checks regresses.
+Would this pskb_may_pull() then hit BUG() instead of failing cleanly in
+KUnit?
+
+The readability check above is a non-fatal KUNIT_EXPECT_FALSE(). At this
+point res has 20 linear bytes, a readable page_pool frag, and the
+unreadable net_iov skb on frag_list. The only thing that makes
+pskb_may_pull() safe is this line in inet_frag_reasm_finish():
+
+    head->unreadable |= fp->unreadable;
+
+If that flag stayed clear, __pskb_pull_tail() would pass its
+skb_frags_readable() check and reach:
+
+    BUG_ON(skb_copy_bits(skb, skb_headlen(skb),
+                         skb_tail_pointer(skb), delta));
+
+skb_copy_bits() returns -EFAULT when it reaches the unreadable frag_list
+child.
+
+Case 2 follows the same pattern and relies on skb_morph() copying
+unreadable through __copy_skb_header().
+
+dummy_strp_rcv() calls it with no guard at all:
+
+    ctx->rcv_pull_ok = pskb_may_pull(skb, skb->len);
+
+Its only protection is head->unreadable |= skb->unreadable in
+__strp_recv(). This runs inside strp_data_ready() with BH disabled and
+bh_lock_sock() held. A BUG there would leave the socket spinlock held,
+and the strp_done()->lock_sock() call in cleanup would then hang.
+
+The propagation is present in the current tree, so nothing fails today.
+Would KUNIT_ASSERT_FALSE(), or an explicit skb_frags_readable() check
+before each pskb_may_pull(), be safer in these places?
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796673102.git.tavip%40google.com
