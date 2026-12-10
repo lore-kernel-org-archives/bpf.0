@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934663;
-	b=ZUEDC67lPBVhMJrOND89jXaGPV7ftlMeeVsFIKVtipCAySDNOVqD0Xw8lOhw0FhdUlET
-	 XTQtM8HpWbmJq429+5K3Y9WJWP3/P6LHeAjdH3UsiEFXXGURPoEWexypQKYwo0874CAdV
-	 tD47M64sjrQM4E8bic4ucsRnvlh5k99vdD73Z6V+PwJxxGF1IF6py84qu/f/lsgz2w8xs
-	 m2p+F3995v2QKZfqY48tZ+GgfdGK/9Qz2MHRCl4Jwt9vL+kBbbwxwr6SbfH0MFDuH8b6/
-	 fF/2NTQ2WFH8rJHSoF3J9dq2YBcaga4mrPPdsbUl/eT4+MozE3wWBzeKszG2As8EgFw==
+	t=1796934665;
+	b=AWHJx0hKyXym3vnyeQnbqFZPA+oUqgD7bncKaLrVFzH2gYAzUeeCLdjSaWilOi2rWiWn
+	 +hq/9wgKH2gN8022pw/XFfaQaGwZ5PFjNlUSbfDLN13yJOmTdgTcC/O0L3wtPY/lYS8uc
+	 ExpvBWYWTgHAaxqL/AwaH6u4/b9yhurhk9JnC5F1WM2mgNYiYCYm5pCF42IAJcb75QssV
+	 f5Uzh+aSOv9/88FKM8uIYn40UNwdovzM0/+B5g4shIz3zXe/YoD4M5DUSCUctXb2sS/qx
+	 lH5l0EKui9eRFroXlh3e4WG2CLbAinWBwV/o63zGVvsGXio+qAfgS2QAYvOEPTQ+AHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934665;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TPg4A8i3F+ZZgikuxq+SMrdPpj5Q11s0Qj4ZfG2nJow=;
-	b=CJVhoOZ4dMMSl56MJ+/mu4b6PlMeuvm4K0TJn7HNu+dv4SY/phTFRcvchN/bNndEmeSs
-	 qADFngRUs+ublgOMONzZOrK60debZCyG4SmLZhkdl/Lt2sl50C/myaOLoSW7MtyK5WYVu
-	 62ya85Q81CVY/HQ+gsJiXnWjpbYehp/s1iWgW9eBR6LVncdnI0JqbW3CHH4WoHqgQZayQ
-	 uZWtrThHDD/tKBAkXSbWZwBY5B+/YJ6XrxEiikyIoOY/eQWBVbNEStcPb5VwfaWYYSZ9C
-	 JStn0RJ6uUvybJTWseY60HYX59od9LfbQPU/+c7FVp01FP6gYxFouhu0iXwtgC+iR/A==
+	bh=3oe+5I1KbEeirwUA+bl2ctaA2R+3F4aOEEgsaNQrCZQ=;
+	b=sq0iLgLFZ0T9dtCJ2DBfSfRS3zFdfzDB65n2L5vjRw4D/plXzYaJG4m3MYMx+oyyKWEw
+	 X4ZHRG85jMBek36v3+RKKpCHGvQxFUrCM9Z8zKlQX84ndwiRdTBP9rRZCiLyu8fpUFACO
+	 wwUrbLPbIa4n/WYit245nunUEVQwYJKRzmeZIInaI22CWXuZ95D/tiH6APzvkfQqBGFm0
+	 OVIcQgJ+x9QU/e4UKfyiy3yEzkmg4jVBTzHJYSVBKPMGAw0PjcgSIBs2+gmehjC7d+wWk
+	 C+KFMIpjOuKCNcm6HCyaxHbIu7WkIxSfW5Nj00jFXuW2O+l80HUjk+93e4xkjcUvVBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cloudflare.com;
 	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=cqAvXbTd;
-	arc=none smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=EJuqlnFR;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4EEE606A31A
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 20:31:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4EEE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A8CA606A335
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 20:31:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A8CA606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=cqAvXbTd
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6ae305e3bd9so227833a12.0
-        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 12:31:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=EJuqlnFR
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so151857a12.3
+        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 12:31:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796934661; x=1797539461; darn=vger.kernel.org;
+        d=cloudflare.com; s=google09082023; t=1796934664; x=1797539464; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TPg4A8i3F+ZZgikuxq+SMrdPpj5Q11s0Qj4ZfG2nJow=;
-        b=cqAvXbTdMSkTpXuzZG9iB5uBvbNeCf7uIpkDmqvQwR8VJ0C8lDUpv1bKL5DdWdpvDb
-         p/nnltnMHCxhLz6/4gPBycsojcyOYl6j0fa52Gz141unEHMdcooAsfxBw2ox1sGY9dwM
-         9zoTxIvXf3ehXhu5+oe+3/PY+uqgD6vykBmi8ZrcpClNhxZu2Wkt7y12DYgEiYw1pfsa
-         tPoSp6gIwcZU65ZZgfJR23vLtmzR1d0SB6otHMeCJWHxd9n3R3SWnJlYMOjzhZm1YN4r
-         RmoQ8vyRuzyouu7zwquQvrQteNJd0kYpiPka+nI/NkEC0+NB1yE9VxFqRVsGWbdABKj9
-         Bo/w==
+        bh=3oe+5I1KbEeirwUA+bl2ctaA2R+3F4aOEEgsaNQrCZQ=;
+        b=EJuqlnFRQosaIiqYZzr0xYhqZ9ZUwGsha4Ylc3Ke14sxSbegVmgfzuVqnBSYv2BL+V
+         EOXAF9a0v9+f3OHNr22Wv82RdbUtSNhQlHEti+puRtM3lCqaeqsTwBpdjPhydO2M9Wca
+         CtAjLzCH4ZO+GYqmuNc/XMYbkh1R5SfcuFP7dTF8hzdMQ7+vzG/Jz6fzz46co0MdjtQo
+         111r41nqjN6KDBCGuIBOKsjNNx9DXprSE1bEmZDW0VwPS1dkA6yuivbyNUZtWJI/1zjk
+         hrxQMFP1ajojhJzqms6FVf/rEVjFdAA1iObWrBrIlYfaMulVHpcly16JbpTmL5yaNB4C
+         avqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796934661; x=1797539461;
+        d=1e100.net; s=20260707; t=1796934664; x=1797539464;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TPg4A8i3F+ZZgikuxq+SMrdPpj5Q11s0Qj4ZfG2nJow=;
-        b=bru6BxOhfMky/L/QYuThhHos8rcC50suwe1Mr310Vu56QLtwsvv+a6wHZgRbavuLB/
-         oy2rYbfTM7amRmP16FckJSYFi40xRQtzlo8B69mYiYklQxJU1+wEueA+DgkM3u8j2KtG
-         FKW4kshKAzwCeLU9kmEVat1CyH2vITnfl16lFxwLY5Ui+frm8cR2Fr9T1nZDVnWXna3+
-         WAcDmEl3CYKjYCxtVRbSRzdyYqtDJDA+u+gU8KE6vwmeCKWv1HmNVc2iDFmTq3AK+zSh
-         MUEJfDuFkLL7wQQCgfNflEpfHvLpt3PPQnzIQR0VUZavc+hHg4mT2KIrq/bvGlF5/miP
-         KYZw==
-X-Forwarded-Encrypted: i=1; AL+hErFb5O+nph0kQ3Qk6poUK0k8akTMl0c5LeYxgi4DIrsXcFw9qyw8lKGDtOq02Y/aG7NON/Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEh1lmZMWy+u3YdrC2HN9lbxuHnh7F9IzBwz+qIpn88rrxb32Nz
-	LMNDrDJPdOk2e49L3WCW71rbrPkRzB87YC9rWpW78M3y9fIFYq+tQ4dc3uZkvpJMhmM=
-X-Gm-Gg: AZFdTZdVyu8qIaqGQGUibOU8zK6sCN6JpAt5o9ewI85WFjxgcmaiJDP3Gj1inujpc+v
-	wQU/bKAXzJQtqw+EiVlyv/0fSkhK7lKDsz4wccdXobhhZcwackrxTe3hx5ZaLkK3sCDFFwv3d/E
-	zZ8GBGqPbr3SsfCxKyDT0mQnHBR9Ku8Va++S7xx0f0lTWyIS3Vov/cbQJGf7XAk99G0UBAkvRlq
-	bSTqTK/0wS7tB+fvPHO07OEBdtheOJJwv2Aqgc3m1Z7hQuEYmOePxCrbQU0actQahGqor5sCYQG
-	XipkwKlvUYVz6bgs7UBkMR+thZAiXqVYOzp60AEpumdsMM2jHjBVq97tktOHRqvR0hmZYBDht1K
-	j4gnMooOtsqVR4ONe2ce65XZsf8DsniTn9d6sdvIbp//QVt+fwY7iyFgbidRcjHEdM6opLYEtVq
-	jS7NTyYAXN/KS5t24blzAFDdveot0CmVvcQwhJ00qNaQ1qSpcIG4FTFV34DA4ISUj7sJOKLpv1w
-	EcV5XWlEIpe9PHxo+cAZL9FDdmnkAbunKJmLqjOzGVl567MEhir9Ow7M60tyouFP7H9xSKjAWfC
-	jftd+R+niVdXKhhC/b2Fse5bqJMAwNjVJLMbMeYpdPTGZJs=
-X-Received: by 2002:a05:6402:3258:20b0:6bc:d91e:19fc with SMTP id 4fb4d7f45d1cf-6c16c8b59f2mr271465a12.7.1796934661342;
-        Thu, 10 Dec 2026 12:31:01 -0800 (PST)
+        bh=3oe+5I1KbEeirwUA+bl2ctaA2R+3F4aOEEgsaNQrCZQ=;
+        b=xKXl7VsNQxwVuRGuRedxIV1dPhhsTQwN7j0nP10S4yEw7Epe5Xy9+/v5wm1dkdzp/R
+         MMpsKCtaFm7HB3qk8GON8UhWg3dfB6XjXTI1mdtE5dkNrVGlmmXb5p/lg3gRkE8pZCK7
+         Fe/5FaqkPISxlXVTVsuLV4gMRrQBhgjh/CQZqhY1XLwUyqJL4UDGvm0D75mvEE8Nfiou
+         b4c1dBweLGIQobrfVW5xMpvLxtmbgufQBHLMbExO8jxRluCczIunPpQIh6OBqdERg/xi
+         eKFf6D74IlzuziN0af7fCZZLVzfTTxJubHfjFty6V+mgtgdtTjcxcMcVCsCROYTZvT/T
+         15Ow==
+X-Forwarded-Encrypted: i=1; AL+hErFgBya3YS6SJJdCMCrZEc8NFDXyAEeeZ585oDkTc3ubmhuCJrCeW1Mm78+KEQrpEZuucsI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNZ/GFoiJVpWgLC5cMxQ0aE+oZIVCWYP9x630koYvPK7bHSPZz
+	QGfy1g7bjiKxAENDFRBhRz75Z3Wtc8aOIDDNhj7gtR7C9Mq5idQdPDn+NnM/yB1BERc=
+X-Gm-Gg: AZFdTZdQ3EM8VVRLmM1vzuGiIopUoIlfCdLrasPyjmxhW7PlA9rG7RMpS/gr4DnD08o
+	sAACUtPgt/ruhhiA8p32Yl/BxVfwU5ndGYvhx0u2xCoi7cogz2JasMklcD5xmKL84Z/CGhyZ7j7
+	DVgm6R8oXtEMVAfs6/cLmBYhb1m8HmA2SMsNpGnpDgltjwLHTJ5LXMbs6NOxBGoPvczAGdWUWYa
+	X6OMwzQ/Jso3+MFKU5T29HbD4C2k2Eac5XhxAuJq8rLvuIqNsQFU7T686/8j/bbW15dcww1cIH8
+	4CG1fog9i2HaCtTPKW4iyxb5ugW3Yks2qfK38DxbbUCbFGMRMSliMyliI7PjjuiNysdeoCw4r1d
+	K52d5U9EvLqcWvw3tzjfCb1xVPWBTjFdO+1iftfd8iLSorN2xmSB2UEH0P+tIB+5ep+KFCxFrF0
+	+9Avo+gytIOob9kkAhcCb+5fkX0+qjBBIuKe8NFad6qWnUfN7F5EWsD1R/69ELRTMB7LHPVFuxl
+	2faXLW0zKYtW5XwPaR3EnSKJPs2mZAMCpUBFwkRoDHq3Y9wL8/Uu7EkgTjkbkTfvZ0P12a+0nbY
+	Uh1fuueZfmaoBNMRVGFAcUOfawR1rflntJKB+bsktrlNFYA=
+X-Received: by 2002:a05:6402:13d3:b0:6bc:df72:a55a with SMTP id 4fb4d7f45d1cf-6c16ed9866amr302050a12.42.1796934663869;
+        Thu, 10 Dec 2026 12:31:03 -0800 (PST)
 Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:2])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5591sm155984a12.2.2026.12.10.12.30.57
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5591sm155984a12.2.2026.12.10.12.31.01
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 12:31:00 -0800 (PST)
+        Thu, 10 Dec 2026 12:31:03 -0800 (PST)
 From: Tianyi Gao <tianyi@cloudflare.com>
 To: netdev@vger.kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -150,9 +150,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Jeff Layton <jlayton@kernel.org>,
 	Tianyi Gao <tianyi.gao@linux.dev>,
 	Tianyi Gao <tianyi@cloudflare.com>
-Subject: [PATCH net-next v4 09/13] selftests: net: tx_extra_headroom: test a push at TC egress
-Date: Thu, 10 Dec 2026 20:30:12 +0000
-Message-ID: <dd3737a673e88a8fa0a6bb6aa48193825165d36e.1796916434.git.tianyi@cloudflare.com>
+Subject: [PATCH net-next v4 10/13] veth: add VETH_INFO_TX_EXTRA_HEADROOM
+Date: Thu, 10 Dec 2026 20:30:13 +0000
+Message-ID: <9d915100ffdd2dd6b5eebdedb1d4ba03382d8c7a.1796916434.git.tianyi@cloudflare.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1796916434.git.tianyi@cloudflare.com>
 References: <cover.1796916434.git.tianyi@cloudflare.com>
@@ -167,270 +167,178 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add test cases for the "tx_extra_headroom:<bytes>" decl tag on tcx
-egress programs.
+Packets that a namespace sends through a veth pair can be encapsulated
+on another device, for example by a program at TC egress of the host
+uplink. The veth device cannot see this, so the packets are reallocated
+on the uplink.
 
-The new programs in tx_extra_headroom.bpf.c push 20 or 102 bytes after
-the MAC header with bpf_skb_adjust_room() and record whether skb->head
-changed. A new skb->head means that pskb_expand_head() reallocated the
-packet. The record program of the test runs first and records
-tx_extra_headroom. The cases check that:
+Add VETH_INFO_TX_EXTRA_HEADROOM, so that the CNI plugin can set the
+headroom for both devices when it creates the pair. It cannot be changed
+later, like IFLA_NETKIT_HEADROOM.
 
-- a push without a tag reallocates and a push with a tag of 20 does not;
-- tx_extra_headroom is 20 with the tagged program and 0 after it is
-  detached;
-- with XDP on the peer, tx_extra_headroom is 20 and xdp_headroom is
-  256, and at least 256 bytes are left after the push;
-- with tags of 20 and 102, tx_extra_headroom is 124, the sum rounded up
-  to 4 bytes, and neither push reallocates;
-- with tags of 512 and 20, tx_extra_headroom is 512 and not 532, and
-  XDP on the peer adds nothing above the limit.
+Write the value to tx_extra_headroom of both devices before they are
+registered, so no program at tcx egress is attached yet. Also keep it in
+struct veth_priv to report it. The value is rounded up to the 4-byte
+unit of tx_extra_headroom, and the rounded value is reported.
 
-The previous patch tests the tags that the verifier rejects.
+IFLA_NETKIT_HEADROOM, added by commit b9ed315d3c4c ("netkit: Allow for
+configuring needed_{head,tail}room"), sets needed_headroom of a netkit
+device. VETH_INFO_TX_EXTRA_HEADROOM sets tx_extra_headroom instead, so
+it does not change the headroom of TCP or forwarded packets. It is a
+uint and not a u16, as commit 374d345d9b5e ("netlink: add
+variable-length / auto integers") recommends.
 
 Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
 ---
-The push program follows
-tools/testing/selftests/bpf/progs/test_dst_clear.c.
-
-Replacing a program with BPF_F_REPLACE or BPF_LINK_UPDATE is not
-tested, because bpftool cannot do either.
+The iproute2 patch for VETH_INFO_TX_EXTRA_HEADROOM will be posted after
+this series is accepted.
 
 v4:
-- Check xdp_headroom separately from tx_extra_headroom. Expect the sum
-  of the tags rounded up to 4 bytes. Check the limit with two tags, and
-  that XDP on the peer adds nothing above it.
-- Use __tx_extra_headroom().
+- Write the value to tx_extra_headroom, and drop
+  ndo_get_tx_extra_headroom (Willem). The patch no longer changes core
+  code.
+- Keep the value in struct veth_priv as a byte in units of 4 bytes
+  (Willem).
 
 v2:
-- Built from v1 5/8. Attach with tcx and declare the headroom with
-  a decl tag, instead of a tc filter and IFLA_TX_EXTRA_HEADROOM.
-- Add the detach, peer XDP, two program and maximum cases.
+- New patch, replaces IFLA_TX_EXTRA_HEADROOM for headers pushed on
+  another device (Willem, Stephen).
 ---
- .../selftests/net/tx_extra_headroom.bpf.c     |  58 +++++++++-
- .../selftests/net/tx_extra_headroom.py        | 100 +++++++++++++++++-
- 2 files changed, 155 insertions(+), 3 deletions(-)
+ Documentation/networking/netdevices.rst |  6 ++++
+ drivers/net/veth.c                      | 38 +++++++++++++++++++++++++
+ include/uapi/linux/veth.h               |  1 +
+ 3 files changed, 45 insertions(+)
 
-diff --git a/tools/testing/selftests/net/tx_extra_headroom.bpf.c b/tools/testing/selftests/net/tx_extra_headroom.bpf.c
-index b988f9300d9b..d04f4fad7de8 100644
---- a/tools/testing/selftests/net/tx_extra_headroom.bpf.c
-+++ b/tools/testing/selftests/net/tx_extra_headroom.bpf.c
-@@ -1,5 +1,4 @@
- // SPDX-License-Identifier: GPL-2.0
--/* Record the headroom fields of a test packet. */
- #include <stdbool.h>
- #include <linux/bpf.h>
- #include <linux/if_ether.h>
-@@ -12,6 +11,9 @@
- #include <bpf/bpf_helpers.h>
+diff --git a/Documentation/networking/netdevices.rst b/Documentation/networking/netdevices.rst
+index 2c886d5d4393..add02b23cce8 100644
+--- a/Documentation/networking/netdevices.rst
++++ b/Documentation/networking/netdevices.rst
+@@ -474,6 +474,7 @@ values, each rounded up to a multiple of 4 bytes:
  
- #define UDP_TEST_PORT 9999
-+#define PUSH_LEN 20
-+#define PUSH_LONG_LEN 102
-+#define PUSH_MARK 0x1d
+ * the headroom that each program at tcx egress of the device declares,
+   added up
++* ``VETH_INFO_TX_EXTRA_HEADROOM`` of a veth device
  
- struct net_device {
- 	unsigned short needed_headroom;
-@@ -34,6 +36,8 @@ __u32 tx_extra_headroom;
- __u32 xdp_headroom;
- bool pp_recycle;
- __u32 headroom;
-+__u32 pushes;
-+bool reallocated;
+ The headroom of the tcx programs is limited so that the sum stays at
+ most 512 bytes.
+@@ -497,6 +498,11 @@ tail call targets, freplace programs and programs at tcx ingress are
+ ignored. Loading a program whose tag is above 512 or does not parse fails
+ with ``-EINVAL``. Loading a program with two tags fails with ``-EEXIST``.
  
- static bool is_test_packet(struct __sk_buff *skb)
- {
-@@ -86,4 +90,56 @@ int record(struct __sk_buff *skb)
- 	return TCX_NEXT;
++``VETH_INFO_TX_EXTRA_HEADROOM`` is for headers that are pushed on another
++device, for example at TC egress of the uplink. It is set for both
++devices of a veth pair when the pair is created. The kernel reports the
++value rounded up to a multiple of 4 bytes.
++
+ NETDEV_INTERNAL symbol namespace
+ ================================
+ 
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index 911da9893e82..627e948528e1 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -82,6 +82,7 @@ struct veth_priv {
+ 	struct bpf_prog		*_xdp_prog;
+ 	struct veth_rq		*rq;
+ 	unsigned int		requested_headroom;
++	u8			tx_extra_headroom; /* in units of 4 bytes */
+ 	netdevice_tracker	peer_tracker;
+ };
+ 
+@@ -1836,6 +1837,7 @@ static int veth_newlink(struct net_device *dev,
+ 	struct net *peer_net = rtnl_newlink_peer_net(params);
+ 	struct nlattr **data = params->data;
+ 	struct nlattr **tb = params->tb;
++	u8 tx_extra_headroom = 0;
+ 	int err;
+ 	struct net_device *peer;
+ 	struct veth_priv *priv;
+@@ -1858,6 +1860,12 @@ static int veth_newlink(struct net_device *dev,
+ 		tbp = tb;
+ 	}
+ 
++	if (data && data[VETH_INFO_TX_EXTRA_HEADROOM]) {
++		u32 headroom = nla_get_uint(data[VETH_INFO_TX_EXTRA_HEADROOM]);
++
++		tx_extra_headroom = DIV_ROUND_UP(headroom, 4);
++	}
++
+ 	if (ifmp && tbp[IFLA_IFNAME]) {
+ 		nla_strscpy(ifname, tbp[IFLA_IFNAME], IFNAMSIZ);
+ 		name_assign_type = NET_NAME_USER;
+@@ -1879,6 +1887,10 @@ static int veth_newlink(struct net_device *dev,
+ 
+ 	netif_inherit_tso_max(peer, dev);
+ 
++	priv = netdev_priv(peer);
++	priv->tx_extra_headroom = tx_extra_headroom;
++	peer->tx_extra_headroom = tx_extra_headroom;
++
+ 	err = veth_init_queues(peer, tbp);
+ 	if (err)
+ 		goto err_register_peer;
+@@ -1912,6 +1924,10 @@ static int veth_newlink(struct net_device *dev,
+ 	else
+ 		snprintf(dev->name, IFNAMSIZ, DRV_NAME "%%d");
+ 
++	priv = netdev_priv(dev);
++	priv->tx_extra_headroom = tx_extra_headroom;
++	dev->tx_extra_headroom = tx_extra_headroom;
++
+ 	err = veth_init_queues(dev, tb);
+ 	if (err)
+ 		goto err_register_dev;
+@@ -1976,9 +1992,29 @@ static void veth_dellink(struct net_device *dev, struct list_head *head)
  }
  
-+static int push(struct __sk_buff *skb, int len)
+ static const struct nla_policy veth_policy[VETH_INFO_MAX + 1] = {
++	[VETH_INFO_UNSPEC]	= { .strict_start_type =
++				  VETH_INFO_TX_EXTRA_HEADROOM },
+ 	[VETH_INFO_PEER]	= { .len = sizeof(struct ifinfomsg) },
++	[VETH_INFO_TX_EXTRA_HEADROOM] =
++		NLA_POLICY_MAX(NLA_UINT, NETDEV_TX_EXTRA_HEADROOM_MAX),
+ };
+ 
++static size_t veth_get_size(const struct net_device *dev)
 +{
-+	struct sk_buff *kskb;
-+	unsigned char *head;
-+	int ret;
-+
-+	if (skb->mark != PUSH_MARK && !is_test_packet(skb))
-+		return TCX_NEXT;
-+
-+	kskb = bpf_cast_to_kern_ctx(skb);
-+	headroom = kskb->data - kskb->head;
-+
-+	/* pskb_expand_head() always allocates a new skb->head. */
-+	head = kskb->head;
-+	ret = bpf_skb_adjust_room(skb, len, BPF_ADJ_ROOM_MAC, 0);
-+	if (kskb->head != head)
-+		reallocated = true;
-+	if (!ret)
-+		pushes++;
-+
-+	/* The next program cannot parse the packet after the push. */
-+	skb->mark = PUSH_MARK;
-+	return TCX_NEXT;
++	return nla_total_size(sizeof(u64)); /* VETH_INFO_TX_EXTRA_HEADROOM */
 +}
 +
-+SEC("tcx/egress")
-+int push_untagged(struct __sk_buff *skb)
++static int veth_fill_info(struct sk_buff *skb, const struct net_device *dev)
 +{
-+	return push(skb, PUSH_LEN);
++	const struct veth_priv *priv = netdev_priv(dev);
++
++	if (nla_put_uint(skb, VETH_INFO_TX_EXTRA_HEADROOM,
++			 priv->tx_extra_headroom * 4))
++		return -EMSGSIZE;
++
++	return 0;
 +}
 +
-+SEC("tcx/egress")
-+__tx_extra_headroom(20)
-+int push_tagged(struct __sk_buff *skb)
-+{
-+	return push(skb, PUSH_LEN);
-+}
-+
-+SEC("tcx/egress")
-+__tx_extra_headroom(102)
-+int push_tagged_long(struct __sk_buff *skb)
-+{
-+	return push(skb, PUSH_LONG_LEN);
-+}
-+
-+SEC("tcx/egress")
-+__tx_extra_headroom(512)
-+int tag_max(struct __sk_buff *skb)
-+{
-+	return TCX_NEXT;
-+}
-+
- char _license[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/net/tx_extra_headroom.py b/tools/testing/selftests/net/tx_extra_headroom.py
-index b8e7304bf933..3974cea5ee6f 100755
---- a/tools/testing/selftests/net/tx_extra_headroom.py
-+++ b/tools/testing/selftests/net/tx_extra_headroom.py
-@@ -7,7 +7,7 @@ import socket
- import struct
- from pathlib import Path
+ static struct net *veth_get_link_net(const struct net_device *dev)
+ {
+ 	struct veth_priv *priv = netdev_priv(dev);
+@@ -2007,6 +2043,8 @@ static struct rtnl_link_ops veth_link_ops = {
+ 	.policy		= veth_policy,
+ 	.peer_type	= VETH_INFO_PEER,
+ 	.maxtype	= VETH_INFO_MAX,
++	.get_size	= veth_get_size,
++	.fill_info	= veth_fill_info,
+ 	.get_link_net	= veth_get_link_net,
+ 	.get_num_tx_queues	= veth_get_num_queues,
+ 	.get_num_rx_queues	= veth_get_num_queues,
+diff --git a/include/uapi/linux/veth.h b/include/uapi/linux/veth.h
+index 52b58e587e23..04cb408e5b3a 100644
+--- a/include/uapi/linux/veth.h
++++ b/include/uapi/linux/veth.h
+@@ -5,6 +5,7 @@
+ enum {
+ 	VETH_INFO_UNSPEC,
+ 	VETH_INFO_PEER,
++	VETH_INFO_TX_EXTRA_HEADROOM,
  
--from lib.py import ksft_run, ksft_exit, ksft_eq, ksft_gt
-+from lib.py import ksft_run, ksft_exit, ksft_eq, ksft_ge, ksft_gt
- from lib.py import KsftSkipEx, KsftFailEx
- from lib.py import ksft_busy_wait, ksft_variants, KsftNamedVariant
- from lib.py import cmd, defer, ip, bpftool, bpf_prog_map_ids
-@@ -18,8 +18,11 @@ XDP_OBJ = Path(__file__).parent / "lib/xdp_dummy.bpf.o"
- XDP_HELPER = Path(__file__).parent / "lib/xdp_helper"
- PIN_DIR = Path("/sys/fs/bpf/tx_extra_headroom")
- PORT = 9999  # UDP_TEST_PORT in tx_extra_headroom.bpf.c
-+PUSH_LEN = 20  # PUSH_LEN in tx_extra_headroom.bpf.c
-+PUSH_LONG_LEN = 102  # PUSH_LONG_LEN in tx_extra_headroom.bpf.c
- ETH_P_ALL = 0x0003
- XDP_PACKET_HEADROOM = 256
-+TX_EXTRA_HEADROOM_MAX = 512  # NETDEV_TX_EXTRA_HEADROOM_MAX
- 
- 
- def _setup_addrs(peer_ns, dev, peer):
-@@ -270,6 +273,94 @@ def test_bridge_vxlan() -> None:
-     ksft_eq(bss["headroom"], headroom)
- 
- 
-+@ksft_variants([
-+    KsftNamedVariant("untagged", "push_untagged", 0, True),
-+    KsftNamedVariant("tagged", "push_tagged", PUSH_LEN, False),
-+])
-+def test_push(prog, tx_extra_headroom, reallocated) -> None:
-+    """Check that the tag of a tcx program avoids a reallocation."""
-+    with NetNS() as send_ns, NetNS() as peer_ns, NetNSEnter(str(send_ns)):
-+        _setup_veth(peer_ns)
-+        map_id = _load_progs()
-+        _attach_tcx("veth0", "egress", "record")
-+        _attach_tcx("veth0", "egress", prog)
-+        _send_udp4()
-+        bss = _read_bss(map_id)
-+
-+    ksft_eq(bss["pushes"], 1)
-+    ksft_eq(bss["tx_extra_headroom"], tx_extra_headroom)
-+    ksft_eq(bss["reallocated"], reallocated)
-+
-+
-+def test_push_detach() -> None:
-+    """Check that detaching the tagged program clears tx_extra_headroom."""
-+    with NetNS() as send_ns, NetNS() as peer_ns, NetNSEnter(str(send_ns)):
-+        _setup_veth(peer_ns)
-+        map_id = _load_progs()
-+        _attach_tcx("veth0", "egress", "record")
-+        _attach_tcx("veth0", "egress", "push_tagged")
-+        _send_udp4()
-+        ksft_eq(_read_bss(map_id)["tx_extra_headroom"], PUSH_LEN)
-+        # Without a program argument, bpftool detaches the last program.
-+        bpftool("net detach tcx_egress dev veth0")
-+        _send_udp4()
-+        ksft_eq(_read_bss(map_id)["tx_extra_headroom"], 0)
-+
-+
-+def test_push_peer_xdp() -> None:
-+    """Check that the tag and XDP on the peer add up."""
-+    with NetNS() as send_ns, NetNS() as peer_ns, NetNSEnter(str(send_ns)):
-+        _setup_veth(peer_ns)
-+        map_id = _load_progs()
-+        _attach_tcx("veth0", "egress", "record")
-+        _attach_tcx("veth0", "egress", "push_tagged")
-+        _attach_xdp(peer_ns)
-+        _send_udp4()
-+        bss = _read_bss(map_id)
-+
-+    ksft_eq(bss["pushes"], 1)
-+    ksft_eq(bss["tx_extra_headroom"], PUSH_LEN)
-+    ksft_eq(bss["xdp_headroom"], XDP_PACKET_HEADROOM)
-+    ksft_ge(bss["headroom"] - PUSH_LEN, XDP_PACKET_HEADROOM,
-+            "headroom left for XDP after the push")
-+
-+
-+def test_push_two_progs() -> None:
-+    """Check that the tags of two tcx programs add up, rounded up to 4."""
-+    with NetNS() as send_ns, NetNS() as peer_ns, NetNSEnter(str(send_ns)):
-+        _setup_veth(peer_ns)
-+        map_id = _load_progs()
-+        _attach_tcx("veth0", "egress", "record")
-+        _attach_tcx("veth0", "egress", "push_tagged")
-+        _attach_tcx("veth0", "egress", "push_tagged_long")
-+        _send_udp4()
-+        bss = _read_bss(map_id)
-+
-+    ksft_eq(bss["pushes"], 2)
-+    ksft_eq(bss["tx_extra_headroom"], (PUSH_LEN + PUSH_LONG_LEN + 3) // 4 * 4)
-+    ksft_eq(bss["reallocated"], False, "a push reallocated the head")
-+
-+
-+def test_tag_max() -> None:
-+    """Check that the maximum tag is accepted and that the sum is limited."""
-+    with NetNS() as send_ns, NetNS() as peer_ns, NetNSEnter(str(send_ns)):
-+        _setup_veth(peer_ns)
-+        map_id = _load_progs()
-+        _attach_tcx("veth0", "egress", "record")
-+        _attach_tcx("veth0", "egress", "tag_max")
-+        _attach_tcx("veth0", "egress", "push_tagged")
-+        _send_udp4()
-+        bss = _read_bss(map_id)
-+        _attach_xdp(peer_ns)
-+        _send_udp4()
-+        bss_xdp = _read_bss(map_id)
-+
-+    ksft_eq(bss["tx_extra_headroom"], TX_EXTRA_HEADROOM_MAX)
-+    ksft_eq(bss_xdp["xdp_headroom"], XDP_PACKET_HEADROOM)
-+    # The limit also covers the headroom for XDP on the peer.
-+    ksft_eq(bss_xdp["headroom"], bss["headroom"])
-+
-+
- def main() -> None:
-     """Run all test cases."""
-     if "/sys/fs/bpf type bpf" not in cmd("mount").stdout:
-@@ -279,7 +370,12 @@ def main() -> None:
-               test_peer_xdp_netkit,
-               test_detach,
-               test_bond,
--              test_bridge_vxlan])
-+              test_bridge_vxlan,
-+              test_push,
-+              test_push_detach,
-+              test_push_peer_xdp,
-+              test_push_two_progs,
-+              test_tag_max])
-     ksft_exit()
- 
- 
+ 	__VETH_INFO_MAX
+ #define VETH_INFO_MAX	(__VETH_INFO_MAX - 1)
 -- 
 2.56.0
 
