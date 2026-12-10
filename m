@@ -1,57 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893826;
-	b=4AJ9eztwHZx4jOLmbt9XXq7xagdWgwYV6FJF4HYeEHGqM0aARdoLIl3kjqI7xmZivF9M
-	 pHUGqt/ARnuzrB+IXi+6+gSfwAuZSazAjM305QgVv7D+INESGZuS0CUoBCjMIFd7jeemR
-	 M2TfE4M2OYGdRw4R2CKhFlx8HTe5/dSnMHPW+yhtQLa4UvRxFC18uBf1ekd+ULGwlvq8h
-	 5Boegb6Merad3vnmhotMrAct4MFAFNCeNfyGzNHI1BSIumk3FuQ/EK7RUIN5oI5p5qdEa
-	 vHj0Z4Nqak1/8v8Mgtjmg0YmOOanbSdrD1qZHKRpcbhEg6tGc9gf+PBFVBfE84/L72w==
+	t=1796894291;
+	b=UgMRLFNwSHIMdP7UMc7e29UhOWWfjf7Nl6iYBI/OJ2cXz8dCCKjyqbPcRuat5Mp029FH
+	 AwY/pKfYldNZnohTtJeJntR8gqPV2MZv28HpujxEadr1Z4aiab7tnggekb6J/wJCYAhKt
+	 qrsG7ZFBprsukyKgbrqu3sfC5Ln1RaWmde1Luf7FnbrQmPCFsQvTIAGLu6K0a2Vo7IprW
+	 E3YJVtA8F2SP4x4PT2aOm+MEWxhLdADb20JK9Mt9cBDsqX0ZIuapMZlcCjAnhc7fq9CGD
+	 NHXxpjXqCnn/Qyg6zTnGFngN4pUWrxLnWq7befh+D/DymnXrLeHOAkkxFdLoPsUEx5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893826;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WjjnkOpzBycbO82m3fv+Umh1rVktaqkWH4Ywk8BA6Uk=;
-	b=VRX5Z9flqYD9GI44h0ymb/YbM2mhOX+Vx43mJEZfl5pGUjz1pdo44t+10oUjmbUIzL1U
-	 KIsLpWPPElcq11Dckat4xRNfNWVdl+m7dOhhEWH4JjAGhlOPXkiVeI11IBZx4YQeKT18a
-	 CeAfdiE05PdCMcYH1+YFLAZ2OsfC6zgOnRGdVp/Dq8KN/wQqdw7BJgWbBJuGBgehDKMeI
-	 jtbWqZtvj/EtdvIVE0rvsXfM0YT2ko3eLLJoh85VKzOGPXs7lE9upFD6xB6rneqfovzFY
-	 ya1GTWfId/jCOEWNXNiE3GvGUnPcU5W8Z1czZlIkCZMoE93vYPA8jgiFN9a6AhXKPKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894291;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=eV60kEuBJzfiR5aO/ipU6xk9Y+K6HBaxWGzSdEtfQbg=;
+	b=YcCsVIUCHAdQW+1mRp3fLBgftt6pjdQdavPjcuGqOTciXg9iCY0QyiQ/zX9BbXn5cnga
+	 KMJMU+TgXbAtyMVg05/7D9DDO9m2fsfhG8uoLEcNcJxhtyRdkvOPGcNxyIlbqHusOUbhz
+	 mbcrhVGOHtnt3tzhmkHO7WlGh0lPnVYiry2PV5U/pY/MVbDd2yzp9H+wlNnJBNjdTDyVg
+	 ovUiSx0gTqWz1zRXKOoQiSHN39PWIM6+BGVWeL6sdizj4ikg6lUQGV1zs9aIx6CHBkCOx
+	 6qAUezpUW24YNlX9zadnJTAcmZt78r7lRf5/s8pkMrI5xLZsZcDNdHs5YE4s/Tb8j6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P8Kn3JsV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNbHa5x7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA1C606A31A
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 09:10:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD06606A31A;
+	Thu, 10 Dec 2026 09:18:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P8Kn3JsV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B0771F0092B;
-	Thu, 10 Dec 2026 09:10:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNbHa5x7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1B7C1F0092B;
+	Thu, 10 Dec 2026 09:18:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796893826;
-	bh=WjjnkOpzBycbO82m3fv+Umh1rVktaqkWH4Ywk8BA6Uk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P8Kn3JsVMG+ZOQi9wVoXGkeqILxIAN4JgCKFDeoy+ldo/rONoOggjS0GUgTVf9uU6
-	 bNxkuVavtMCOAWDY3/fkNZokwH1eqg5W8m4MpWvJsCMdtr6pj15mN5g4ZgNip6kszW
-	 0Vs2ghe027kgQY7TUeGYoMXSTAUrjVU+NpO3G81dtoD3cb/wa5a0qz9T83GXZ7/C45
-	 B0+55Gd8mjbtGOUTt9SgXxgsXb7bpVp/jm2veWlZaIe6GGipZ4MumPJ5WmD12eCPu4
-	 B3+cYRXKbFJi7v2rAGTXqHespMcnzNhuf3ST1wrJRUsIh1S+vgF7uPhglOCveVi9ms
-	 75Ue2jcF/iqOw==
-Message-ID: <sashiko-outbox-260626@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 2/8] xsk: group control path only members of
- xsk_buff_pool together
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jason Xing" <kerneljasonxing@gmail.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261209090933.58563-3-kerneljasonxing@gmail.com>
-References: <20261209090933.58563-1-kerneljasonxing@gmail.com>
- <20261209090933.58563-3-kerneljasonxing@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796894291;
+	bh=eV60kEuBJzfiR5aO/ipU6xk9Y+K6HBaxWGzSdEtfQbg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZNbHa5x7UZ/87H5lRWJ7Xg5nTDTCt3KGPbnL/+bU5h2ISjH4zpXFCiUILnnxQ4J/x
+	 IGGxJXPLEmXNzRfWM/kH7m84UGtvpprWsZGSHCgiqnW4qhy3cjuBSHVXTrSPNbS2Wx
+	 p62WJHR4iFMMvU+xnu1LdxbTf1Ejxgc67cQHULOoLxHiM00NfLMHk4WyNIKbCNGgeE
+	 xsn3xezM9q8f4OhbRsEh0mwviHI2F/H3vrSWEtYf+si+2oaxlyk0AFQP2rUi0cflg6
+	 Uvw8SOh/L9cuHb235VdcLiYEwbgMtrdtE5ta5MD8GSjlT4eCVq0qSSVlqkzg2l2IiH
+	 /XNtIIMwr5Jrw==
+Date: Thu, 10 Dec 2026 09:18:03 +0000
+From: Lee Jones <lee@kernel.org>
+To: Peter Korsgaard <peter@korsgaard.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+	Filipe =?iso-8859-1?Q?La=EDns?= <lains@riseup.net>,
+	Bastien Nocera <hadess@hadess.net>,
+	Ping Cheng <ping.cheng@wacom.com>,
+	Jason Gerecke <jason.gerecke@wacom.com>,
+	Viresh Kumar <vireshk@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Alex Elder <elder@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Kwok Kin Ming <kenkinming2002@gmail.com>,
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-usb@vger.kernel.org, greybus-dev@lists.linaro.org,
+	linux-staging@lists.linux.dev, bpf@vger.kernel.org,
+	stable@vger.kernel.org, Jiri Kosina <jkosina@suse.com>
+Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
+Message-ID: <20261210091803.GX12361@kernel.org>
+References: <20260601083642.908433-1-lee@kernel.org>
+ <20260601083642.908433-3-lee@kernel.org>
+ <877bhhy1tg.fsf@dell.be.48ers.dk>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,34 +71,61 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:10:25 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <877bhhy1tg.fsf@dell.be.48ers.dk>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] xsk: commit message misattributes xskb_list updates to
-  xp_alloc()/xp_free()
---
+On Thu, 10 Dec 2026, Peter Korsgaard wrote:
 
-commit 9d3c65cea5e9bde7d22d53f2e1df491de3819440
-Author: Jason Xing <kerneljasonxing@gmail.com>
+> >>>>> "Lee" == Lee Jones <lee@kernel.org> writes:
+> 
+>  > From: Benjamin Tissoires <bentiss@kernel.org>
+>  > [ Upstream commit 206342541fc887ae919774a43942dc883161fece ]
+> 
+>  > hid_input_report() is used in too many places to have a commit that
+>  > doesn't cross subsystem borders. Instead of changing the API, introduce
+>  > a new one when things matters in the transport layers:
+>  > - usbhid
+>  > - i2chid
+> 
+>  > This effectively revert to the old behavior for those two transport
+>  > layers.
+> 
+>  > Fixes: 0a3fe972a7cb ("HID: core: Mitigate potential OOB by removing
+>  > bogus memset()")
+>  > Cc: stable@vger.kernel.org
+>  > Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
+>  > Signed-off-by: Jiri Kosina <jkosina@suse.com>
+>  > Signed-off-by: Sasha Levin <sashal@kernel.org>
+>  > (cherry picked from commit 301338b8edadc67a42b1c86add975091e66768d9)
+>  > Signed-off-by: Lee Jones <lee@kernel.org>
+> 
+> What happened to this? I do not see it in linux-6.12.y yet, and without
+> this USB HID devices sending reports shorter than their report
+> descriptors are broken since commit 0a3fe972a7 ("HID: core: Mitigate
+> potential OOB by removing bogus memset()") was backported (in v6.12.114).
+> 
+> Same for linux-6.6.y since v6.6.160.
 
-xsk: group control path only members of xsk_buff_pool together
+How are you looking?  I see it everywhere.
 
-This commit moves dma_pages_cnt into the control-path section of struct
-xsk_buff_pool and moves six data-path members out of it into the
-data-path section.
+stable/linux-5.10.y:
+abfa3cf28939 HID: core: introduce hid_safe_input_report()
 
-> 5-6. free_list && xskb_list: both updated per buffer by
-> xp_alloc()/xp_free()
+stable/linux-5.15.y:
+5c52dd431609 HID: core: introduce hid_safe_input_report()
 
-[Severity: Low]
-Is the commit message accurate about how xskb_list is updated?
+stable/linux-6.1.y:
+13d6e8c6211d HID: core: introduce hid_safe_input_report()
 
-xp_alloc() and xp_free() only touch pool->free_list.  pool->xskb_list is
-instead used on the multi-buffer zero-copy RX path (for example in
-xsk_buff_add_frag(), xsk_buff_free() for fragmented buffers, and
-xsk_rcv_zc()).
+stable/linux-6.6.y:
+b9d2deecddae HID: core: introduce hid_safe_input_report()
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209090933.5856=
-3-1-kerneljasonxing@gmail.com?part=3D2
+stable/linux-6.12.y:
+a9527c32cc9d HID: core: introduce hid_safe_input_report()
+
+stable/linux-6.18.y:
+301338b8edad HID: core: introduce hid_safe_input_report()
+
+-- 
+Lee Jones
