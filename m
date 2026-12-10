@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796873881;
-	b=WNuUXNnpL3sagXhZf3Alp41LUUM9WZ7DRzLQFOAIyrO4iCQaPaqM88W1aHKV0PLfUvDY
-	 PDLGxG0W+C5rgbMXZmQzYffAJZCDDx2to1WeA2GfUCB1S/VTYuPqRIKz5htuPuP4cKDsc
-	 BQxjDnISMctRGAYDLRDY5oCcMr3eCS1djn7XqkDnTyquLSAULTXCs3pIGVQoJUnXkJdXe
-	 ha3f6S1hPhotgJWguB1i4QbQ/G3v6W88BU3sw3/1QO1oCGK+KvEvnRqNKTKs1g97iu9vy
-	 cFbGiLtIGnSt5KnFP7zGoCfSq4ppt4Q4b8IclyXK/k6AjR2UuWHAhqKHMtIdeqm8b0g==
+	t=1796874006;
+	b=unI/jYzZ1JJ7wqx7Cj2IImCXYcyoLvzhtlIEl8Tdq5N2Q4pWqC0tWrRiDQscWhFgpj7/
+	 AzPLc4qIo3hqhsSxTdSPRJRUZxbWVWwucbIl6JeEPpgcXAqkFM0W6mKieM2XrFnVZsiBx
+	 Wb2g11uyYWX1MmnaRXLaTBzY7fkms9EQOce6pc2uFc4znupBjtJ63ILAjoJjYaKrEjbXJ
+	 fUrZaxpdb47dC6KC3uelh+t1HwOSaD/texv1SXvz2FqNAB3qqLVGFpUTspUKLOhFjyMM6
+	 7bxkbASKxoMhr9BZMMB8a/IwZHmwX+4oRyxAgCfgUBHPpXWVHb9WxM01trIcYYPhy9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796873881;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/ysAt+XAr3uu/vSKEzioDD7uCzVtwfuZzTsWuoQ34Gs=;
-	b=Heq/z09Zc8lhZDIQB3xHrD52mHNKhkMbuXNeJmRm6wKKyykTJ/mTZ5JoY2vFUiMZp0Zq
-	 TH7bImhBABWNuwpx9McIGSAWBU5/a2LZBgJrhFDBaSynQeqwlKAD5W+xeegfYCfG/iPro
-	 PvMulNCSHZiXZb04wg1qCE+O/AlUaDERHxLMZAJEfbdKOVUb/Uyw4EavnScB6S9SNrXG/
-	 QQ/BX26bdH2adJ2B+3ynRU+kESl3zouEphJdckTvhT/pspGzzB0tUP1qgBv3VtbiH4ddn
-	 BR8OzwaqJkzz9v/f7j/Hlmd3SDlPI0C/9viRbju28kOftndv7qjdz0B884fQzWdXi5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796874006;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=GqrfYFBgeVfABcftnRNcc2C2yz7DSni+7lHLkhFaCos=;
+	b=pawjEDKjZ+K3RdYyCXKe3ftG0VkMBONCh5M1CNhlXeVOl7nGZ07OQQAVouxqD9W+eycC
+	 7rEk/F84DJwTXjHn7/Sj7xXmxu6FVbYbv3wKt1jK339NNE2VP8XKaY+I/CeNogWAm2ZuA
+	 ZBggC7kDoqRp2wAHHKWfNnZA5DOo37KViKweHBVeOOvHzV2R6Uwg+Ufg+CCJq+rvqLrOc
+	 kK1Npg9Wg98ZpTJT0X/Am3BoyfMtSZrh9s9R1kQhC/d6zpsRE2qAJcO0UqucnNHSv0yGI
+	 3ZtV1U0+HceQim3qmaMYQVYHrmmDNFcgY6Sgdbq+giAbNuNY5MdeZZInPadTmi7VTMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Rcbck5+j;
-	arc=none smtp.remote-ip=91.218.175.251
-Received: from mta0.migadu.com (out-251.mta0.migadu.com [91.218.175.251])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfCp8+aP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF747606A33E
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 03:37:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF747606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9131C606A31A
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 03:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Rcbck5+j
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Y2sL09v669PidI1uxgoWinHl7AZcB8uvDzC/+RGx4lo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796873877; v=1; x=1797478677;
- b=Rcbck5+jCJ/2AaGN120gK6RyLDe28Q2Kqes0Br9eXT4NHrCk4xKdiFR7FYP3ltcJaWsFaz7d
- CQVxHY/eU1/+2LukCaHwiG7nGx0gjKN0HWQ/qdtdfKILDjIliE3UTujLCq4gkkjHa16IgqJGkgw
- 9LnNHrJk2Hpqv0aM91yJMrtU=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d7afabcae18f6bce;
-	Thu, 10 Dec 2026 03:37:57 +0000
-X-Mizu-Trace-ID: d7afabcae18f6bce
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <5380d2d3-c428-44b7-be70-520b72199553@linux.dev>
-Date: Wed, 9 Dec 2026 19:37:52 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfCp8+aP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 259901F0092B;
+	Thu, 10 Dec 2026 03:40:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796874006;
+	bh=GqrfYFBgeVfABcftnRNcc2C2yz7DSni+7lHLkhFaCos=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=AfCp8+aPfTsLU9rwnTBARYN65V5B1o6urV6cmBZPTWl3j5H1bsra8viZ2uCAMHIdu
+	 fpdNMdzjP64N9B5ydPmVrb3Mgr36tRat/3z5acnsP2L6tLieapD4+bUqnsmMfeNo98
+	 Yl8I3VoyFZt3rZj0Xe/cgWMm5szn194do6+JrHaHyYmJVQK+FnnK4docbX44TEebxo
+	 mZNsrDKY1hU3m4JVT9bemLpNMP2M3EmCzGFedCYo0Px2yXpRs/b1ov21WMGtA2qrfU
+	 ESaV5x29UMatf/BC3Pp4OumfVlYAUa/YqRFDnVsBc7X2MI1rp2MqWZNiLNNyOCNJCE
+	 X0uGs9MrTCHTA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB10380AADD;
+	Thu, 10 Dec 2026 03:40:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,51 +53,45 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 2/3] sched_ext: Use GCC's __arena keyword for
- the BPF arena
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau
- <martin.lau@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>, Quentin Monnet <qmo@kernel.org>,
- Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
- Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>,
- sched-ext@lists.linux.dev, "Jose E . Marchesi" <jose.marchesi@oracle.com>,
- David Faust <david.faust@oracle.com>
-References: <20261209222629.36046-1-vineet.gupta@linux.dev>
- <20261209222629.36046-3-vineet.gupta@linux.dev>
- <DNGPIED00U1D.RS3R2EGEE4H5@gmail.com>
-From: Vineet Gupta <vineet.gupta@linux.dev>
-Content-Language: en-US
-In-Reply-To: <DNGPIED00U1D.RS3R2EGEE4H5@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH bpf-next] bpftool: Fix exit code of "link show" for a
+ single
+ link
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179687400491.2806209.7947692790536639720.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 03:40:04 +0000
+References: <20261209022931.120309-1-jiayuan.chen@linux.dev>
+In-Reply-To: <20261209022931.120309-1-jiayuan.chen@linux.dev>
+To: Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: qmo@kernel.org, bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
+ song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, laoar.shao@gmail.com
 
-On 12/9/26 6:45 PM, Alexei Starovoitov wrote:
-> On Wed, Dec 09, 2026 at 02:26 PM Vineet Gupta <vineet.gupta@linux.dev> wrote:
->> -#if defined(__BPF_FEATURE_ADDR_SPACE_CAST) && !defined(BPF_ARENA_FORCE_ASM)
->> +#if defined(__BPF_FEATURE_ARENA) && !defined(BPF_ARENA_FORCE_ASM)
-> This will conflict with sched_ext/for-7.5.
-> Tejun changed the same line in commit 0a5e9cf2525f
-> ("sched_ext: Sync common and compat headers from the scx repo").
->
-> Can gcc compile sched-ext?
-> Is it a prep patch?
+Hello:
 
-This series is not fixing sched-ext : that is its own set of GCC and 
-verifier changes including the same header which exists there too.
-So I guess we can drop sched-ext change here and it will be synced back 
-up when GCC chnages start landing the sched-ext repo?
+This patch was applied to bpf/bpf-next.git (master)
+by Alexei Starovoitov <ast@kernel.org>:
 
-Making sched-ext work is a whole different set of can of worms: several 
-GCC generic passes hit. I have it mostly working and loading but needs 
-to be productized obviously - the main prereq arena stuff is still 
-trickling in as you might have seen.
+On Wed,  9 Dec 2026 10:29:30 +0800 you wrote:
+> "bpftool link show id N" and "bpftool link show pinned PATH" print the
+> link fine but exit with 255:
+> 
+>   # bpftool link show id 1
+>   1: struct_ops  map 4
+>   # echo $?
+>   255
+> 
+> [...]
 
-Thx,
--Vineet
+Here is the summary with links:
+  - [bpf-next] bpftool: Fix exit code of "link show" for a single link
+    https://git.kernel.org/bpf/bpf-next/c/a620ef9a67fa
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
