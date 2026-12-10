@@ -1,100 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.40
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796923341;
-	b=3uLZnjDAG8fEG7IZhKf8zWK5AdYy2ks4K6Lm6hUadYQvnMQIn3a1ntYHiqvm5BwRjzZZ
-	 gj+q/THv7a1e+bGxswIY1ETWYPAa/ma3jdYwgOMsWTVXfgfUU58AUDKN1Vz+XbHhMQJdV
-	 RrWZlqgZYwhc0X1mu1oVQgGgIoeDqGgchga2BMbkIatcPQ7DW0zJqxuVQisO4SHpYyB+y
-	 AinMLnHIWc2YdqQ6GB6ZoGRGjpre60TusXC58qAArp9oNrKdwUaIIqtAYyg1q2/5+gXZY
-	 ZxrruD3V83RqF9YMf/5M/WeJL2a3q73pf7Ybnq1vSTZCBpaOq0XB+twjbeJqNlTAXDg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923341;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=8JTJfN/1J7SYSh++3qKLOe6gdmK2Tu1SMMY+nA8nOxM=;
-	b=WhFDwEkGRqpMZiIjYRiwPVlT3hlxNI1UXzLNgPgBftBV1HKZkkazYbs3syZBovOSSqfu
-	 hYVbvGeDtE/eKx3RSlq0JhwiDiVCMmI4QTsSGqRz7F1VwPtUli4+yL+syWoxW/Wbe7n/F
-	 3IOomJcFXfgryAJZyBLFU1PUvutH9As+zuXS1OFmI/jq0/TGCmb5TqJgJncGzxvP9qvXt
-	 qE0SZiVN9V88E6GMXkOG+aj8Jh9SwiPxsPSjiskFcO+efCJuXpwTclmsJQmCocLZuOseW
-	 mv6IOcrunDiRXxd2Fej8QsYGy2vi/JLJq99Vi96Fe2Emg/JcLeJcnqpXGtU1mlud/qQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TBwag0Ay;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.40
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010040.outbound.protection.outlook.com [52.101.193.40])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796925911;
+	b=ZzuWZnXW/1pfj0PLaZL/oXsL2BA/yJ355EDS/Q2idDbsF/TgDhllW9r7xbpeFtELTzPM
+	 2+h6W7k0BS17Y/orErG6cW1m/IsaA0jTaG/R84cbiQAghz+fWVHB/DuYurEFtYPpv94r/
+	 2FXXiZ9EEnAjlBLziN2TF8uKs6xcwpLVJ7Q2K43SPwFlRfUAaXq3WBknGSEY8vb/eVXdz
+	 2m0RPpmBcBMzWpy9TYyY8uguLfbFIsbB42MqUlSDOXLGD+QV7jhsZ0dACnQWhFVR/IqyT
+	 gbjDQkVyDNjXB23LVrJRHdqz4zNDNSVU7jdQMtXzbwKgDerMM5CiPn+qpBk91VZLdOw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925911;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/tqbciSAKHmNpoMNNiQYwDB1q+7P5X6D+36gyibssZM=;
+	b=5dmsh1LiR5dEqHqeDnU2x2rtUz1RqSFlkDrE0I8OhnTShnLHS3tFxHLPXVL8nS1LAKGf
+	 QaR1Ey4IK80ZUIzq8Syvg7t7xRcHCgltFzKEmzzXVmOWh8/jUGiPeUS3U3hpGN8gazXiF
+	 xWTUYwe7eQISkA/V8Jq+cXkZqFDaus7mNa6BbdiYvK3bDy25sH26vCog8PO3MEvhjp5rW
+	 xmsL6zxRc5gkzw5Wecn6FMpXHxvyDeVydWJtXLHBJrJe6pHuKhUEkgDH1qFck/uZUDRS7
+	 F28WkzTQ73evsLx/rw3yluldTZgAS6KAbZP+oMhpt9EgqNal/NuOxUpRFldF44deNnw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JkrpTjP0;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B2D606A31A
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 17:22:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34B2D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 573B3606A68B;
+	Thu, 10 Dec 2026 18:05:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 573B3606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TBwag0Ay
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bRZMtkYNYLj7rp0NL6jLwBanedcTRknGImmYsMweNpBUp8XJay6cn82m6hC2kGfzHXoRlaL2ICbmszvvfKAWoqv4rODLJ9UYSXRFi31cKyHFPhiACJcguxMZ9Ij/dwEfPVmG4I7T0xf4DE3MM2l3qHj0Ha62oIl9CLjYtwhtC+NVFEE2yCfTZYUUG/lmG5bw6ZoJnqHA8+evwT2zDrR6uZ86rFI9WG7G7YEagVB7g2vnMOEN7+l4xLv0sYyF7gMwo8yXA9+gdjf/dkVDUObhrN6MqB67aDXScJ8M7rfSAw3hl77c/zp8JXKDLkhHzJuOr8bunxsi14ejOenhBf93aQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8JTJfN/1J7SYSh++3qKLOe6gdmK2Tu1SMMY+nA8nOxM=;
- b=K6XXLs33ERA5EBssoiPbNo4mySCH4ToxxZErxFz8YTxIe1fm2ITl9q43dB7x/ME1cxhh+Q4UjA2JcIabzVUjxYPzM7QzX5SKJaoks6KDdi4M03cGJn+Ee8a9BdjF6++NSjfPH+jFzzl1919ssgsegyG8IR//M25K/jf5DZrDFGBnBnjhe/39xZSF6ZPsBy3mK1ZrIkxcboter0SpHj+DtXJdthqt2LvWchWDgonBv8/5VqWCw/Ctq2HXyM4Nkzp79n21D0WnRAaT/ks+lNWEmaq9il7QbNdyEJyT4bNcESbcCgr6KvUyPngrnR88NQAEvD1Nc6H1sNtBwsohesV6+Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=163.com smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8JTJfN/1J7SYSh++3qKLOe6gdmK2Tu1SMMY+nA8nOxM=;
- b=TBwag0AyQqs1B1pCMmlV2h9crpRniGyV3/Q9ibU5Ofz9WIzk2l2a1azJYpLfdclwqdXRBX7dMeApLPbIkcXM8n4w3WUh5JI9hCD+P+2VQU6sXu/CWB4UVcrI01gSj2N9dIZQwcrZt7JKSC/I6uaTf9UpUuZbIFDfug2ilwuXaKzk1zgKxDM27zzQKK/IGBkbfqZqZmsYX/bpWWuvJeP1TI7gWYF7GAftB8JwH+WGy+HFs9C4vomOp+KXi865Pvh3Ue/JeXEIcUBbTM4bgHL3u0JMm6PDAYF/2UGz+kWTn/6Io8AZYN1OaF4AItWAH7E/Fs14u8vYmvEAN2z2YmTf4Q==
-Received: from PH7P220CA0151.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:33b::11)
- by EA3PR12MB326050.namprd12.prod.outlook.com (2603:10b6:303:309::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Thu, 10 Dec
- 2026 17:22:17 +0000
-Received: from BY1PEPF0001AE18.namprd04.prod.outlook.com
- (2603:10b6:510:33b:cafe::47) by PH7P220CA0151.outlook.office365.com
- (2603:10b6:510:33b::11) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
- 10 Dec 2026 17:22:16 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- BY1PEPF0001AE18.mail.protection.outlook.com (10.167.242.100) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 17:22:16 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 09:21:52 -0800
-Received: from [10.221.144.112] (10.126.231.37) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 09:21:49 -0800
-Message-ID: <403b7667-3faa-42b3-98a6-3e5d08333e67@nvidia.com>
-Date: Thu, 10 Dec 2026 18:21:47 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JkrpTjP0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796925911; x=1828461911;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=/tqbciSAKHmNpoMNNiQYwDB1q+7P5X6D+36gyibssZM=;
+  b=JkrpTjP0tjQ/jfTsWRbnDZXFyDnbm/YlcmuhvsQJphzd4rm6RaXRyMC8
+   KHikbwxALgu3nZ99/a/wZdDqAya2v9lsu2m/RXxtFaB4LtkulLiTFfDeH
+   88Jg9Eu0aQdXdMZUec0uJLXNs+hTRdTNqjYQm/Jznb9sx8eBMr7JSoDAn
+   Ag70CQlUekr5GGA0f6Mum3sehc278A2UNYP1VyeTVu/sCA1zuzhDhihPj
+   k0l5Vv7UZtvK4R3fU8PzvP7gTEZ6XgBd5tk1kqIHSFA+8MuDB4aYe+tTa
+   ZMapLB5tyWDlG8NMqkDSuYAcqh6d799GvdiFKx6vtk/ZieZE2NqJfqnXe
+   w==;
+X-CSE-ConnectionGUID: NvalLvwZTPSgV45x37ZllQ==
+X-CSE-MsgGUID: tV+ZZE6CRVqBCvh50pz/Aw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5835521"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5835521"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 10:04:39 -0800
+X-CSE-ConnectionGUID: 9yuc4KrZQxmc21dO3lGMRg==
+X-CSE-MsgGUID: SUIDbX1VREKfvjoxaLxc/Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="15524272"
+Received: from dwoodwor-mobl2.amr.corp.intel.com (HELO [10.125.109.43]) ([10.125.109.43])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 10:04:37 -0800
+Message-ID: <3fd65f55-2656-4c9e-83bd-d0036ab57e13@intel.com>
+Date: Thu, 10 Dec 2026 10:04:35 -0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,171 +74,76 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v7 1/2] bpf: Fix kfunc implicit arg inject type
- detection to prevent invalid pointer deref
-To: <chenyuan_fl@163.com>
-CC: <ast@kernel.org>, <daniel@iogearbox.net>, <andrii@kernel.org>,
-	<martin.lau@linux.dev>, <eddyz87@gmail.com>, <yonghong.song@linux.dev>,
-	<ihor.solodrai@linux.dev>, <memxor@gmail.com>, Yuan Chen
-	<chenyuan@kylinos.cn>, Alexei Starovoitov <alexei.starovoitov@gmail.com>,
-	<bpf@vger.kernel.org>
-References: <20261123055708.684107-1-chenyuan_fl@163.com>
- <20261123055708.684107-2-chenyuan_fl@163.com>
- <DNCMCFPXCHIO.2EP1UER5UYFME@gmail.com>
+Subject: Re: [RFC PATCH bpf-next 2/5] x86/fpu: Implement user SIMD register
+ access
+To: Derek Parker <deparker@redhat.com>
+Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, tglx@kernel.org,
+ mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
+ mhiramat@kernel.org, oleg@redhat.com, peterz@infradead.org,
+ rostedt@goodmis.org, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261208213000.2441599-1-deparker@redhat.com>
+ <20261208213000.2441599-3-deparker@redhat.com>
+ <976d3d02-f650-48e3-ac15-79f15cb8bb8c@intel.com>
+ <0C0F079D-5C75-4817-930C-FFB061A35426@redhat.com>
+From: Dave Hansen <dave.hansen@intel.com>
 Content-Language: en-US
-From: Nirmoy Das <nirmoyd@nvidia.com>
-In-Reply-To: <DNCMCFPXCHIO.2EP1UER5UYFME@gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <0C0F079D-5C75-4817-930C-FFB061A35426@redhat.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: rnnvmail201.nvidia.com (10.129.68.8) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BY1PEPF0001AE18:EE_|EA3PR12MB326050:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3166ee95-1402-4e6d-8e8a-08df56e22325
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|82310400026|36860700016|1800799024|23010399003|4143699003|11063799006|261009223027099003|6133799003|3023799007|18002099003|22082099003|56012099006|261028144727099003|261102123227099003|261026121527099003|261026140227099003|261022075727099003|261021121427099003|261022105027099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	MQa22JgiW4kGIZ5iVgEQlsSD1su5WVIBmLuYwKlT6R3pO4PGKsg9rxCADyDuYVhiUhSsklxDWr6ztvW0eaBhSMHy/xK/yV3+fI9+PkUpNJGT7ETpSR65HXx8nsPDY0NvZPPRYnNNmznK6ZHPkmgjcb/aGZiul1CwrmBiKtD/76y7jITmbwnFCnCr7Kz26WeJG1P1p0/F9efatuyog9Y8saNlXYcN5Tz/hNI42UnKpK54aArDhF7imD05BtVBZFkUqxzlSaFtzBcvtYxb3omLm7S9JbO5o8JRHftHWbDiPk2nHmkht+9maZ0A8acCQfZ2l0piRXv3djjCQiqXH+flk99YgLSOfmwQkvLnTr06iEN+Vk2KzRGawQvbIULSqk30+RxMR5ADJmxgCg+2Gv1my73MD4HZJIOiU72CG099Py2BqgHh6OtFb9kZjFjiNqxAkOn58j0YR9A8tc6omw7INUFAIIFEtvFBakUnzUQtRY0RwFe0gQYkcCVf+9Qvgsqs3U4vlR/jCEIrXw9Ugu/RMhppPw+J00C8LUPo6B2s84TqASCm3N3H3Bo4mFgV+Rp8ZEMZwr9QNKWew0qaIKWBqnZ0Vnmx9ALnaDdPB7Pm4XSaoFPzVuCO0qKt8tA9Aqk3Dp5mLlEJ6a3iLR4mNhV+vJRJAuhzG4z3X1t7YL+SveDaERn1W05YOAhzSWNb6uG4kHzrv5Hc2YlZDqEx1bFdCw==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(1800799024)(23010399003)(4143699003)(11063799006)(261009223027099003)(6133799003)(3023799007)(18002099003)(22082099003)(56012099006)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021121427099003)(261022105027099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	LUGZfJdEpUhtX7I9k94UELp1/02TYtaSgAQYyzsIAXQHwvAvtreb4Kn1MlWJE+frmA/PT412sP1MwjwqVKAofIlHp1h5yeeKcHU4dkna5oM3R8rGvhuj5JJ+nA9wBZnLgr/xTbcMx8RsZaTgz3aWTwfdqGzmUJ/XVLZHKTycX6Z31ANMzcIJD7NpcYA+ksK2O9Rxq1Qhv+QVKi152DiPMLq0dbR6Iu9mNGy3w8sa62UVaZRScfL27kK1P6QOr0CEKMc21qZaOHzss18lt9BtL4Ty1Bgv5srzHgC1R4zKRMDsSkEEf7Yue3RSKR4nwtSGoHJILUm4flCf6zD0xO5boSoy0tskVj+0KoRTvhV8B7+3C3tbwbroOfylWlyPgcdnozc9eppTgxhr4/PHdE0i+y40p+Pxx55ukxobbssfKc4QXDqTAOI3awCI0b2uhcFY
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 17:22:16.1854
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3166ee95-1402-4e6d-8e8a-08df56e22325
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BY1PEPF0001AE18.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: EA3PR12MB326050
 
-Hi Yuan Chen,
+On 12/8/26 17:59, Derek Parker wrote:
+> Sorry for the mistake, and huge thanks for the quick review, which let
+> me catch and correct this.
 
-Could you please resend with AI reviews addressed.
+I'm curious, though. How did this mistake happen?
 
-Nirmoy
+For you, this might have been a one-off. But maintainers right now are
+seeing a collectively large number of these kinds of "mistakes".
 
-On 05.12.26 08:25, Alexei Starovoitov wrote:
-> On Mon Nov 23, 2026 at 5:57 AM UTC, chenyuan_fl wrote:
->> From: Yuan Chen <chenyuan@kylinos.cn>
->>
->> When a module kfunc declares an implicit struct bpf_prog_aux * argument,
->> the verifier must identify it so the kernel injects env->prog->aux into
->> the correct register at runtime.  The original check used
->> is_kfunc_arg_prog_aux() which calls btf_types_are_same() to compare the
->> module BTF type against vmlinux.
->>
->> Root Cause
->>
->> This issue was triggered by pahole 1.30 generating module BTF with
->> incorrect type information, which caused the kernel's distilled base BTF
->> deduplication for modules to fail.  As a result, the module retained its
->> own copy of struct bpf_prog_aux with a different BTF ID than vmlinux's
->> definition.  While pahole 1.31 fixed the BTF generation issue, the kernel
->> must be robust against such inconsistencies: a BTF mismatch should result
->> in a clean rejection, not a kernel crash or information disclosure.
->>
->> When the distilled base dedup fails and btf_types_are_same() cannot match
->> the module's bpf_prog_aux type against vmlinux's, is_kfunc_arg_prog_aux()
->> returned false and the code fell through silently without setting
->> arg_prog.  The kfunc then received whatever value was in the argument
->> register and dereferenced it as a bpf_prog_aux pointer, leading to:
->>
->>    BUG: kernel invalid pointer dereference, address: 00000000000009e2
->>    RIP: bpf_prog_get_assoc_struct_ops+0xa/0xc0
->>    RDI: 0x000000000000046d (stale register value)
->>
->> In the observed crash the stale value was the process PID, causing a
->> dereference within the unmapped NULL page.  However, an attacker able to
->> control the register value -- for example by writing a BPF program that
->> explicitly sets the argument register before calling a KF_IMPLICIT_ARGS
->> kfunc -- could redirect the dereference to arbitrary kernel memory,
->> turning this into an information disclosure.  The fix ensures the
->> verifier either validates and injects the correct bpf_prog_aux pointer,
->> or rejects the program outright -- no silent fallthrough that could be
->> exploited.
->>
->> Crash Stack Trace
->>
->>    PID: 1133     TASK: ffff8881057d3900  CPU: 3    COMMAND: "test_progs"
->>     #0 machine_kexec at ffffffff812f6e26
->>     #1 __crash_kexec at ffffffff8145a788
->>     #2 crash_kexec at ffffffff8145ac24
->>     #3 oops_end at ffffffff812bb67c
->>     #4 page_fault_oops at ffffffff813053a1
->>     #5 exc_page_fault at ffffffff828e60a1
->>     #6 asm_exc_page_fault at ffffffff810012a6
->>        [exception RIP: bpf_prog_get_assoc_struct_ops+10]
->>        RIP: ffffffff815c024a  RSP: ffffc90001b57e48  RFLAGS: 00010283
->>        RAX: ffff8881057d3900  RBX: ffffc90001b57e68  RCX: ffff8881057d3900
->>        RDX: 0000607d4d1768b8  RSI: 000000000000046d  RDI: 000000000000046d
->>     #7 bpf_kfunc_multi_st_ops_test_1_assoc at ffffffffc0013a85 [bpf_testmod]
->>     #8 bpf_trace_run2 at ffffffff814f8332
->>     #9 __traceiter_sys_enter at ffffffff81415f45
->>    #10 trace_syscall_enter at ffffffff81416735
->>    #11 do_syscall_64 at ffffffff828e06a1
->>
->> Fix
->>
->> Split the combined is_kfunc_arg_ignore() || is_kfunc_arg_implicit() check
->> in get_kfunc_arg_type() so that an implicit argument that was not
->> recognized by is_kfunc_arg_prog_aux() is rejected with -EFAULT instead of
->> silently skipped.  The non-bpf_prog_aux implicit arguments handled by
->> bpf_fixup_kfunc_call() (obj_new, percpu_obj_new, obj_drop,
->> percpu_obj_drop, refcount_acquire, list_push, rbtree_add) are explicitly
->> allowed.
->>
->> All other KF_IMPLICIT_ARGS kfuncs take a struct bpf_prog_aux * argument,
->> which is matched by the preceding is_kfunc_arg_prog_aux() check and
->> injected through insn_aux_data.arg_prog, so they never reach the new
->> rejection path.
->>
->> Suggested-by: Eduard Zingerman <eddyz87@gmail.com>
->> Acked-by: Eduard Zingerman <eddyz87@gmail.com>
->> Fixes: 64e1360524b9 ("bpf: Verifier support for KF_IMPLICIT_ARGS")
->> Signed-off-by: Yuan Chen <chenyuan@kylinos.cn>
->> ---
->>   kernel/bpf/verifier.c | 20 +++++++++++++++++++-
->>   1 file changed, 19 insertions(+), 1 deletion(-)
->>
->> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
->> --- a/kernel/bpf/verifier.c
->> +++ b/kernel/bpf/verifier.c
->> @@ -14055,8 +14055,26 @@ get_kfunc_arg_type(struct bpf_verifier_env *env, struct bpf_call_arg_meta *meta,
->>   	if (is_kfunc_arg_prog_aux(meta->btf, &args[arg]))
->>   		return ARG_PTR_TO_PROG_AUX;
->>   
->> -	if (is_kfunc_arg_ignore(meta->btf, &args[arg]) || is_kfunc_arg_implicit(meta, arg))
->> +	if (is_kfunc_arg_ignore(meta->btf, &args[arg]))
->>   		return ARG_IGNORE;
->> +
->> +	if (is_kfunc_arg_implicit(meta, arg)) {
->> +		/*
->> +		 * These kfuncs have non-prog_aux implicit arguments that
->> +		 * bpf_fixup_kfunc_call() patches up after verification.
->> +		 */
->> +		if (is_bpf_obj_new_kfunc(meta->func_id) ||
->> +		    is_bpf_percpu_obj_new_kfunc(meta->func_id) ||
->> +		    is_bpf_obj_drop_kfunc(meta->func_id) ||
->> +		    is_bpf_percpu_obj_drop_kfunc(meta->func_id) ||
->> +		    is_bpf_refcount_acquire_kfunc(meta->func_id) ||
->> +		    is_bpf_list_push_kfunc(meta->func_id) ||
->> +		    is_bpf_rbtree_add_kfunc(meta->func_id))
->> +			return ARG_IGNORE;
->> +		verbose(env, "%s unrecognized implicit argument, possible BTF mismatch\n",
->> +			reg_arg_name(env, argno));
->> +		return -EFAULT;
->> +	}
-> 
-> Still needed?
-> if so, rebase and resend
-> 
-> pw-bot: cr
-
+I'm wondering how we might help contributors so fewer of these occur
+since each of them takes valuable maintainer and reviewer time.
