@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913215;
-	b=AzCOiQ8X2K07LSgBD8FayHzGnPt9o5e8DVKQXfvP+sDworBcsZfAX57CNBLUMSc6z48Y
-	 o1gR/s8ZPbLOhhBPZaRnUtGhX69OyeNvDW/XTs6/W/+c7vWVTYwYHbX8Anr3vyDRKvlVq
-	 yxK4kySQR501JD3Y1JONFSgw4fmmIa43RUSNNl/KgROy/zTnPua7/UoXDeQ5bSxgHWSYe
-	 D7bXZSG1SqJBuKfhBzN4JEXM3lTfTD48RKv0MmtHcy/avkzBAzabWiRpLBEAn1YTLdU5f
-	 DBpEkAhC+7q3Zm73biy6E5s0UMqiB4Vw1810JPBxJ+waHKSV9Thu1+gt3V3kunyii6w==
+	t=1796913216;
+	b=OSfHLxDdMc7LSik0stQN9keLA6EQxAeMycxNi46nXRDq2Vo+APQh0lccwzYVxHAyvgKx
+	 +51DEQbAgq3esEeRdA6CQ/D9GTjumZ/U4FPui05/34Lg9kl4HfsDxrQul/FrqtEzWVRpD
+	 oq58XXYAKtTMT394lFxN8iqm0mgCUTmdVcAqqb7Floezgi0Z4DgSsdNNoFOiB5JhICNzD
+	 LxoGy7aaLQFrkg0EAWXuluKF5+0H7zOSXoNc+ng0Xf5sanq1QXApu6K55yDC6le8FyaGz
+	 ODCiliWtQAz28Hy90C/nkM/LKuMgniZ3+cMpWhcja9uhB2CbXseLmLus0BBU4T0NC8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913216;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KBdYCxzrcUoLPGu09QSsK/++trVPhgHpvGZnfbnZpRk=;
-	b=zz6zvFK5oChVtYnXNtKTqQBrZutPlujt/1HHWkcYzrwHWhRY8k0t6XGVpHjzlRbYefIs
-	 mRQ/oIw3JnFuVws4tedVZiN/Frj8m7QVcgQeMLt872dcq66qcQLvOczSOQZAHdjBQlrdr
-	 P6hFA7M/BOJ+tzsksEwcPjhxgJdBzIQp6VbU17GyeMnWX7eunOmSfUHLAZmSRNppjgMVb
-	 BoAIhvHlC6rZOdnIIu30KiRPqSAuNcn2tYF22qTdkw8k0JcRKKTVOaWZWo+XZl42KIxC2
-	 nfB8EgqY8WhPIzwomzjj960uw91BGpbui63TsNmbrd7aCJ5dHfD6cr/t/BYcnI1D+gg==
+	bh=+u4xYcirJfyr2cJJegupfNLFFBP964HvgdcGKscfl6g=;
+	b=ehlI13F1/wLGD1CuzXG6SVKMoVgIau+ZqtrIOwAalRjOXBcZz+BlOCB4lJNJuJFhngN2
+	 sEeZ+Lz/dwzpinMRGKHlY7w5iqbbYn0qoMDr/Pr5266FaRcyOIVUFCnuPsy7y2oon86B4
+	 6ipFnRNuNClTGwzHyRAbIhgMBD+8qtjm20bGIFdcDdnEc5NobNf2ju64si+nMB2UKwV9s
+	 WIFVqHzv3NMebujrtfwwa9+1QCFDMQu5ss+D1czf38HODhOWR3Z2B0QeajLNi71ibrlrz
+	 qHfJDo9Na2tcvY6MOt8WTV2UZgT2hJ/IN8afi+OKbgzxyrTNpq/cZc1jVLy8xIxrckw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4WQJcuc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5HM4bmR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CE24606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBE1606A32D
 	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 14:33:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4WQJcuc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EE1D1F00A04;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5HM4bmR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE99F1F0092B;
 	Thu, 10 Dec 2026 14:33:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796913215;
-	bh=KBdYCxzrcUoLPGu09QSsK/++trVPhgHpvGZnfbnZpRk=;
+	bh=+u4xYcirJfyr2cJJegupfNLFFBP964HvgdcGKscfl6g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R4WQJcucj1CV3vjUgdg34pGRkKvgFvOKkztXYzT8BdknFdKG+B+qmcPa+VFfa8pbt
-	 DgXx7HDKQhyMeWvgvbODSVpV1gDo6t+xOvYM+bEzpPcaAqgZBGgUmzUt7OCpfGUTfp
-	 4xFoqbBqmxY+LdI1wyngI/JocbEEM2CnWfgH5EFu7CRHRqr3EsH/tY+vNF+bhHrJbk
-	 iIFPchX6jUatkBumFduCTKD9676tGE/j7VQA59QRarkw0yAT3NRI2vRh9Tcm8iNM+P
-	 V4b8F2vS4hS0zmZxpOwLamsD66nirJSdjeSEChouGdWTtnhOfbqGAaA5pq+UE5Ja6z
-	 8y5oWp2pmguKQ==
-Message-ID: <sashiko-outbox-261290@kernel.org>
+	b=P5HM4bmRn3qID1ZY5nImnZ815Q/VILG7TzG7xKaXRtoErTpp/J4I1Pf0WAYGVFDap
+	 Ub3WGv2isBop4q7T1taYeJSkc9CxZhruRmPao/4hFyzqwG1CCESZZSy6VCe3kRh3dt
+	 DL1/stBkyQmLO+tXbBIyxbfwwgfdxSBSWRfnbyfAhjmlZ7XYPvn/SF7rtvA3+/gM8c
+	 wIYyeEp++imU/PpyBel0O7cmklTMOHqOswok4A7/accGiojlaxoUcnqBQawS93pEj0
+	 DYQQsLVIHIMLXql1ktH3LNBVVO5n4qM3rWs3bh0cWRcTR5W4Rj6p84Lv8kXNb0FnqF
+	 PujQ0rJ5Obp3Q==
+Message-ID: <sashiko-outbox-261298@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3 01/10] ice: replay UDP tunnel ports after a core
- or global reset
+Subject: Re: [PATCH net v3 09/10] ice: program multicast magic wake before
+ tearing down the main VSI
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Petr Oros" <poros@redhat.com>
 Cc: intel-wired-lan@lists.osuosl.org, bpf@vger.kernel.org
-In-Reply-To: <20261209143152.1367868-2-poros@redhat.com>
+In-Reply-To: <20261209143152.1367868-10-poros@redhat.com>
 References: <20261209143152.1367868-1-poros@redhat.com>
- <20261209143152.1367868-2-poros@redhat.com>
+ <20261209143152.1367868-10-poros@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,117 +61,80 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 14:33:34 +0000
+Date: Thu, 10 Dec 2026 14:33:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ice: udp_tunnel_nic_reset_ntf() runs too late in ice_rebuild()
-- [Medium] ice: use-after-free of vsi->netdev in ice_rebuild() racing
-  with ice_unload()
-- [Medium] ice: rtnl_lock() in ice_rebuild() deadlocks with
-  ice_dcbnl_devreset()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ice: ice_setup_mc_magic_wake() before ice_unload() races with
+  MAC and WoL
 --
 
-commit c6c0ecfa6e50a7e39b366e6d2d7e6d15910f6c47
+commit d816711f38bddc61499fcf5c2604682ade37a725
 Author: Petr Oros <poros@redhat.com>
 
-ice: replay UDP tunnel ports after a core or global reset
+ice: program multicast magic wake before tearing down the main VSI
 
-This commit calls udp_tunnel_nic_reset_ntf() under rtnl_lock() in
-ice_rebuild() for non-PFR resets when not in Safe Mode, so offloaded
-VXLAN and GENEVE ports are reprogrammed after the DDP package is
-reloaded.
+This commit moves the ice_setup_mc_magic_wake() call in ice_remove()
+earlier so it runs before ice_deinit() frees pf->vsi.
 
 > diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethe=
 rnet/intel/ice/ice_main.c
-> index 9644b25e79355..536251abb84e0 100644
+> index ea2bac7df4ac7..c698d8bfa79f1 100644
 > --- a/drivers/net/ethernet/intel/ice/ice_main.c
 > +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-> @@ -7802,6 +7802,19 @@ static void ice_rebuild(struct ice_pf *pf, enum ic=
-e_reset_req reset_type)
->  	if (vsi && vsi->netdev)
->  		netif_device_attach(vsi->netdev);
+> @@ -5394,6 +5394,8 @@ static void ice_remove(struct pci_dev *pdev)
+>  	if (!ice_is_safe_mode(pf))
+>  		ice_remove_arfs(pf);
 > =20
-> +	if (vsi && reset_type !=3D ICE_RESET_PFR && !ice_is_safe_mode(pf)) {
-> +		struct net_device *netdev;
+> +	ice_setup_mc_magic_wake(pf);
 > +
-> +		/* The netdev can be unregistered while this waits for RTNL,
-> +		 * so look it up only once the lock is held.
-> +		 */
-> +		rtnl_lock();
-> +		netdev =3D vsi->netdev;
-> +		if (netdev)
-> +			udp_tunnel_nic_reset_ntf(netdev);
-> +		rtnl_unlock();
-> +	}
-
-[Severity: High]
-Does calling udp_tunnel_nic_reset_ntf() here run too late in
-ice_rebuild()?
-
-On a non-PFR reset, ice_load_pkg() clears hw->tnl before
-ice_vsi_rebuild_by_type(pf, ICE_VSI_PF).  With any VXLAN or GENEVE
-switch rule present, ice_replay_vsi() -> ice_fill_adv_packet_tun()
-returns -EIO and aborts ice_rebuild() before reaching this call.
-
-ice_fdir_replay_fltrs() also skips ICE_FD_HW_SEG_TUN while hw->tnl is
-empty, leaving tunneled Flow Director rules missing in hardware until
-later deletion tries to remove them.  Enabling Rx before restoring
-boost TCAM entries also opens a window without inner-header RSS.
-
-Replaying UDP tunnel ports before ice_vsi_rebuild_by_type(pf,
-ICE_VSI_PF), once control queues and the DDP package are ready, would
-avoid these failures.
+>  	devl_lock(priv_to_devlink(pf));
+>  	ice_dealloc_all_dynamic_ports(pf);
+>  	ice_deinit_devlink(pf);
 
 [Severity: Medium]
-Can reading vsi->netdev under rtnl_lock() still hit a use-after-free
-when racing with ice_unload()?
+Can calling ice_setup_mc_magic_wake() before ice_unload() let netdev
+teardown or concurrent userspace callbacks overwrite the firmware WoL
+configuration?
 
-ice_devlink_reinit_down() calls ice_unload() before ice_deinit_dev()
-stops ice_service_task.  ice_unregister_netdev() drops rtnl_lock() with
-vsi->netdev still set, and ice_decfg_netdev() then calls free_netdev()
-without RTNL before clearing vsi->netdev:
+At this point vsi->netdev is still registered and ICE_DOWN is clear.
+When ice_unload() -> ice_unregister_netdev() fires NETDEV_UNREGISTER,
+a bonded slave with a non-permanent MAC calls ice_set_mac_address()
+via bond_slave_netdev_event() -> __bond_release_one().
 
-CPU0 (ice_service_task)           CPU1 (devlink reload)
-ice_rebuild()                     ice_devlink_reinit_down()
-                                    ice_unload()
-                                      ice_unregister_netdev()
-  rtnl_lock()  /* waits */              unregister_netdev()
-                                          ...
-                                          rtnl_unlock()
-  /* acquires rtnl_lock */            ice_decfg_netdev()
-  netdev =3D vsi->netdev                  free_netdev(vsi->netdev)
-  udp_tunnel_nic_reset_ntf(...)
-    dev->udp_tunnel_nic_info  <-- use-after-free
-                                        vsi->netdev =3D NULL
+Because ICE_DOWN is not set yet, ice_set_mac_address() sends
+ice_aq_manage_mac_write() with only ICE_AQC_MAN_MAC_UPDATE_LAA_WOL.
+That clears ICE_AQC_MAN_MAC_WR_MC_MAG_EN and
+ICE_AQC_MAN_MAC_WR_WOL_LAA_PFR_KEEP before the PF reset.
 
-Once unregister_netdev() sets reg_state to NETREG_UNREGISTERED,
-free_netdev() frees the net_device without taking RTNL, so
-__udp_tunnel_nic_reset_ntf() can dereference freed memory.
+While vsi->netdev remains registered, ice_setup_mc_magic_wake() also
+copies vsi->netdev->dev_addr without rtnl_lock() or
+netif_addr_lock_bh(), racing with concurrent ice_set_mac_address():
 
-[Severity: Medium]
-Can taking rtnl_lock() unconditionally in ice_rebuild() deadlock with
-ice_dcbnl_devreset()?
+CPU0                              CPU1
+ice_remove()
+  ice_setup_mc_magic_wake()
+    ether_addr_copy(...dev_addr)  ice_set_mac_address()
+                                    netif_addr_lock_bh(netdev)
+                                    eth_hw_addr_set(...)  <-- data race
+                                    netif_addr_unlock_bh(netdev)
+                                    ice_aq_manage_mac_write()
+                                      <-- overwrites WoL flags
+  ice_unload()
+    ice_unregister_netdev()
 
-ice_reset_subtask() clears the reset-in-progress bits only after
-ice_rebuild() returns.  RTM_SETDCB handlers run under rtnl_lock() even
-when the interface is down, and ice_dcbnl_devreset() loops indefinitely
-waiting for ice_is_reset_in_progress(pf->state) to clear:
+This can read a torn MAC address and lets the concurrent Manage MAC
+Write clobber the firmware WoL flags.
 
-CPU0 (ice_service_task)         CPU1 (RTM_SETDCB)
-ice_reset_subtask()             dcb_doit()
-  /* ICE_RESET_OICR_RECV set */   rtnl_lock()
-  ice_rebuild()                   ice_dcbnl_setets()
-    ...                             ice_pf_dcb_cfg()
-                                    ice_dcbnl_devreset()
-                                      while (ice_is_reset_in_progress())
-                                        usleep_range(...)  <-- spins forever
-    rtnl_lock()  <-- blocks forever
+Similarly, a concurrent ice_set_wol() can toggle pf->wol_ena between
+ice_setup_mc_magic_wake() and ice_unregister_netdev(), leaving firmware
+multicast magic wake out of sync with ice_set_wake() and ice_shutdown().
 
-This deadlocks rtnl_mutex system-wide until reboot, and newly exposes
-administratively down interfaces where ice_rebuild() did not previously
-take rtnl_lock().
+Calling ice_setup_mc_magic_wake() after ice_unregister_netdev()
+completes and before ice_decfg_netdev() frees vsi->netdev would avoid
+both the NETDEV_UNREGISTER overwrite and the concurrent netdev/ethtool
+races.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209143152.1367=
-868-1-poros@redhat.com?part=3D1
+868-1-poros@redhat.com?part=3D9
