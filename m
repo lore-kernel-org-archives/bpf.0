@@ -1,49 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869807;
-	b=Ov9zXYYXKWi+HGuPfDGrJkQP7daef6AOqL0ULaFDubrGO6bm93p8guu6vj3al41Humcb
-	 n8od3bKHkOgb7kv1CMVIrE0IVet5ve4kSvEeLLD+QGKwuBtmw0oQcz9+BpRbZzPpPRY6W
-	 Hiqk3fqm15YT2iOachB9z7xKRTToh+5QxvZ1GRBlJmp9/QU/6a/WI+EqDjWvgLaP9GnMl
-	 NJhlcjnqgg2k3rw4F5rt4dtPsJyJqDm14I+DXAcusphSOIuKMHxSL17dkU36A32VIOrhB
-	 90EK3c428xSuQmZLy7m6njs8aebAkbQu7PJ4eK/ZH2Jcwc31ODFHTaxaUM+zW/kdgKQ==
+	t=1796870129;
+	b=OJOYQK+qalEfRDTHwU92fC9C1vwGuHxEv2zVtmdXNCiDyPnmO1N47uHQHR8hwTIqAf0z
+	 MV7xyteQTmXKs330mnbBkbgi9+KWD+WNsYyDuCZXcAj6dVR4xdORPRK6nju/QUoPKyTC9
+	 at+UNQcBIWf7OF4cT2SATwwIy1eF0SLbeQrVY2zKP2jsty2F0ck5db0vfH9onmDQsf147
+	 rCRIC6bVRg4a/wqrotUocCQCpyKXq+nmqP08CnxSOFgGVx5i4Ig/AmOfj2/fQXvMzV3yJ
+	 72sZlCFBmaNL5taEKlyPqgJU5SuL+vzBFNiJYeoa1kwwXbWgxsgdcuYA8yepOX2hmfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869807;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=VfvLRE3CCOyoOIkL9aZnwFvxOpbUuYbHc2i+P6mV+Sk=;
-	b=B983FzfBYP8+zd7i/enC3AsMbUeNJL1TtM6TDHv1HLk5Oi3UJczZtquKIUUGnHiYB3Bm
-	 4MZpFFTJjb52BJIEm+Y6sUQkBUMgE3QvK3g/Fn1yMMaPDDun3N5GdgG4NiysqkxzAkurQ
-	 X7auKE7C8Kz93JtBuAEznGDagDd0gu56zshW5x2bXZYq+5sRwOfX4nDheJzr9pnbR7hqb
-	 WpDmv7LwBRpEJ4MelNFZILIVgck/Af2NupSW5t1D1y1VmuKjC3VE7xWMO58EgDeRTscVE
-	 uzR9vLqtOE9nMnp7x65zMznmUusxwdvkor4GWsdTBKtpc47siUro76591tOLNzzXr7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796870129;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
+	bh=ipU5Be+W46OYQnZrb0GvMw9Wfrp9sDY2n4+FzSkJ570=;
+	b=3NZ5Co6iGpzkr3UuMVMQTpLXLIVqujA3i8pNECaKSLZR++WjwuDE76YvCMm75F/MswyG
+	 M6Ak1vPJEK3iUylb3103OdXX9Alb2cHf+MN3V/yr2h5ADTkMwrll5EGQVPh+++fEYRc8n
+	 MDcjZnZnouPXJ2OASZ+vefUuVrSemQXgg1BbIE1/L1ozLuCqL/poJhgF15JQhvWiyKUpk
+	 UiO+mMxldn48ibEtOAj+mPc2KQFfQOyGeW4hZaSip2UdI5gn882mArHt3+Qw8LtaXNEhA
+	 2hPzrO341me2keUIhVivSdvMSrSutd97l1021nFi8k1qgM40ZDOw81U93edMwsnOlOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TiM5cJIk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jK+QpUYC;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63FB0606A31A;
-	Thu, 10 Dec 2026 02:30:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3ACE606A323
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 02:35:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3ACE606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TiM5cJIk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF13A1F0092B;
-	Thu, 10 Dec 2026 02:30:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796869807;
-	bh=VfvLRE3CCOyoOIkL9aZnwFvxOpbUuYbHc2i+P6mV+Sk=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=TiM5cJIkZZkCUiLeCo/iLOl6XMGZc+/o76wfw992QaDamWof1oHg7braaSjzx38db
-	 HnolMpEhK9OgYDMXOX61RNIjwyCrWm6xTlwcAp9DwN46uVNOqKmYu+FtcVzHsNzEID
-	 k0Y3BAjdV8qFMrnZlxQ5h7jt83noJ6+NZ4maJGZ8lTHzT5oJUEwAiZNc015I4oC/u6
-	 IGNSJ3XzxS4h8PFANJTXRA3KwRBB6AbmxSTByXrMz6Y4wpYGEvK1Km9bfd1fC5RdOF
-	 3RSkXPoz/9aTNVbcJl0o6rjxlVEYHGmhbhbCClLiMvkH19nCzzXE9a378h+7sxAepK
-	 4myr/BIhQD/lw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BD1380AA5D;
-	Thu, 10 Dec 2026 02:30:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jK+QpUYC
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f07a960666so14093295ad.1
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 18:35:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796870128; x=1797474928; darn=vger.kernel.org;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ipU5Be+W46OYQnZrb0GvMw9Wfrp9sDY2n4+FzSkJ570=;
+        b=jK+QpUYC6HGau+2jFJp/vD/1VfSb6utuazVqS66cYURKX4gmmv+l5jU3Er4KZ1+UVz
+         js7/lfglGxv0sTV2mb4bGMAZPytmEtNHBNvhga9rEmB8habnW0SM4vPRu93d2vJ81R7F
+         PZOjsJhkmiyYlfyhZw5F6g2sBl8RCy1yaTw/vqv/F7Gh53SfgXBeuTO7NithR5Qxd0LK
+         8iXU8MhgIpQoeHAww87jHtGo5myO4aYv5T2BbTUhp/13jjmGxfDpp4k+MpKSIeSRKTfk
+         V8b3OpE6ISL+txerZdMKiKtJanAjOP0KMusrqJiqb7B7M7oK7fYuuPflP/3xVVELT6sc
+         XVAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796870128; x=1797474928;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ipU5Be+W46OYQnZrb0GvMw9Wfrp9sDY2n4+FzSkJ570=;
+        b=arJ9Aty2I12gtrI7LO11Lg1SDvkclNYP0hyFUolMGkbBZqBlcU+957TVDWzRfCD8EW
+         dQmSRJsm2X94p/fkL6pPzvpSZ7kC0FKjWZg9kJc0EH0HBkjdO4XXOsPIIAOLJ7R04I2a
+         JJIRlBDCfMkwAhlGlpW13FsX/zt/wfyfntSRtMjdko3vb2LvIpN5+xw0rMpRguHrzOMW
+         vrkeuzUqy/6fhQPrCkLoIWvDXzMg7E+VMNYla/K6uPPZLG+86VDbYdGq6zLva3qKTKPO
+         j26Uf7a05CO+1QfgQUX5ZeWLlpgRwCjEDNyoF/GBMQDgYnZ8FRAbU0YR7TopXadQ/MJP
+         S37g==
+X-Forwarded-Encrypted: i=1; AL+hErFDxzW7DB6Pqfr+ST/BMxIKHu7dhnULfjgYoOxUW9n7eqCLOwJX3S/Yey4OkusFWLogwWY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFd/GEvK91kQhxqnRaaQB6G5BlHc5L5SsBi3sDFuA4ecMkxUhSk
+	5kp4RPBF7FnL9FNYHo20jc1Lmj+D9V7lCdEYILdgWUWPeFcKIFnIT8e1
+X-Gm-Gg: AZFdTZcFvgRjc1Q4L9Y3ep2XbKS9zNTwr7URU1fa9ZmgUS6JFQVf4LjoXQVbaQG2ijT
+	lpEyoqUuRHZ+n39X23PD32VdkT8liL2fubii4oCon4+iDybDKCSS8FI+32eHDzQjn4zl7z++dzb
+	rvlECcQZe0J27sLumqnnzEp7uvDiOOpnwNZ+jnUa6fMY8lyzI5YpigRSOK4eZ0cZ+r0WmRTxn5M
+	Q++L1MiZbTJLO21hrJwHQUCcnES83Ws/dAAIyvj0xme4VLisG8geOLtlEXPQaOoqF4P2SKX+nvB
+	OkDIZayFCW6rr3AukzrSC7ENoRDcOTS6CitYHLv/H/2V+n2l7Wf0AW3mz8XZriCQukwCv9ZRVCC
+	vDsrPqIiCeQ9raIsgmA/2gamvmtJciDcx4jHnI3G2tR8r7LiA1VpZVzRXPk8u3hJnhnxvmAjFMl
+	e9d5CluPgodq20w87Ns9AAjXHg5pqiJyrER5+mIpJQ1GbAI7aNayZSsmZK54mWepHeC3QICLa0A
+	lCaOaWz3MVOZswN8QBXh/skIW7uDHdAE5I04YCLb8atEtrOFw6ag7b1H5eQoUb0zYJPq6qxaOVi
+	q9zMBilmUyTT8IkwxB6NJCPcB6CmrjnMLFqD6N4hXn1j1KctLCKYCL56vJGO9d9MvK7OIlMkOSX
+	vSYAmj26RF/ZqcwL2bRxpYqjsJ9Ozyy6sy3U=
+X-Received: by 2002:a17:90a:2ce4:b0:3b5:aa21:c5e2 with SMTP id 98e67ed59e1d1-3b86f3c1854mr3875219a91.49.1796870127771;
+        Wed, 09 Dec 2026 18:35:27 -0800 (PST)
+Received: from localhost ([153.61.198.243])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1747456c8sm2535177a12.23.2026.12.09.18.35.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 18:35:27 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -52,64 +88,82 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2 0/2] gve,
- xsk: fix XDP removal after a config change and an uninitialized extack
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179686980565.2773679.5335980223788661921.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 02:30:05 +0000
-References: <20261204062857.730993-1-amaan.cheval@gmail.com>
-In-Reply-To: <20261204062857.730993-1-amaan.cheval@gmail.com>
-To: Amaan Cheval <amaan.cheval@gmail.com>
-Cc: netdev@vger.kernel.org, joshwash@google.com, hramamurthy@google.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
- bpf@vger.kernel.org, willemb@google.com, jeroendb@google.com,
- pkaligineedi@google.com, nktgrg@google.com, jordanrhee@google.com,
- przemyslaw.kitszel@intel.com, debarghyak@google.com, treapking@google.com,
- magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, horms@kernel.org,
- michal.kubiak@intel.com, anthony.l.nguyen@intel.com,
- aleksander.lobakin@intel.com
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 02:35:26 +0000
+Message-Id: <DNGPASIDQT7N.3MROT4Q5GP8LP@gmail.com>
+Subject: Re: [PATCH bpf-next v3 3/6] libbpf: Resolve kfunc variants by
+ prototype
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Andrii Nakryiko" <andrii.nakryiko@gmail.com>, "Eduard Zingerman"
+ <eddyz87@gmail.com>
+Cc: "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Alexei Starovoitov"
+ <ast@kernel.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Alan
+ Maguire" <alan.maguire@oracle.com>, "Emil Tsalapatis"
+ <emil@etsalapatis.com>, "Jiri Olsa" <jolsa@kernel.org>, "Song Liu"
+ <song@kernel.org>, "Tejun Heo" <tj@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, <bpf@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <sched-ext@lists.linux.dev>
+X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
+References: <20261124224811.16134-1-ihor.solodrai@linux.dev>
+ <20261124224811.16134-4-ihor.solodrai@linux.dev>
+ <a5ece3a1e01d2557b4b39fc89670df677e4f3b0f.camel@gmail.com>
+ <fe08250b-fd33-4bca-91de-f5307da63e01@linux.dev>
+ <040361ba259c6910bcb6c5d598e88bfd7433d874.camel@gmail.com>
+ <CAEf4BzZL+uGuvnEvHXLGW0=Nscknc9YH046_EV_Udu__P-gnag@mail.gmail.com>
+In-Reply-To: <CAEf4BzZL+uGuvnEvHXLGW0=Nscknc9YH046_EV_Udu__P-gnag@mail.gmail.com>
 
-Hello:
+On Wed Dec 9, 2026 at 10:45 PM UTC, Andrii Nakryiko wrote:
+> On Wed, Dec 9, 2026 at 8:53=E2=80=AFAM Eduard Zingerman <eddyz87@gmail.co=
+m> wrote:
+>>
+>> On Thu, 2026-12-03 at 21:51 -0700, Ihor Solodrai wrote:
+>>
+>> ...
+>>
+>> >                                           kfuncs  objects  kernels
+>> >    kernel types before v6.11                  15       43  v6.1-v6.10
+>> >      BPF selftests                            15       39
+>> >      bpfjailer, libbpf-rs, bpf-tutorial        5        4
+>> >    stacked ___v2___compat names                3       46  v7.2, bpf-n=
+ext
+>> >      tools/ and selftests/sched_ext            2       28
+>> >      scx repo                                  3       18
+>> >    bpf_cpumask_populate()                      1        3  v6.18, v7.2
+>> >      BPF selftests                             1        3
+>>
+>> Selftests are irrelevant in this context, the question is about
+>> programs in a wild. With selftests filtered out:
+>>
+>>                                            kfuncs  objects  kernels
+>>     kernel types before v6.11                   5        4  v6.1-v6.10
+>>       bpfjailer, libbpf-rs, bpf-tutorial        5        4
+>>     stacked ___v2___compat names                3       46  v7.2, bpf-ne=
+xt
+>>       tools/ and selftests/sched_ext            2       28
+>>       scx repo                                  3       18
+>>
+>> 6.11 was released two years ago. We can follow-up with bpfjailer
+>> internally, I don't think there are many external users.
+>> The scx breakage was agreed upon with scx folks.
+>>
+>> My preference would be to avoid accumulating name resolution rules if
+>> that can be avoided.
+>>
+>> Alexei, Andrii, what do you think about statistics above?
+>
+> yep, scx change was expected and agreed upon with Tejun back when we
+> were discussing this feature, I don't think we should be working
+> around scx.
+>
+> Generally speaking, we expect to have valid definitions of kfuncs
+> coming from recent enough vmlinux.h, so I think we should keep it
+> simple and not do any extra backwards-compat work arounds.
+>
+> I'd go with the proposal as is, and fix bpfjailer and others with
+> pre-6.11 kfunc definitions
 
-This series was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Fri,  4 Dec 2026 11:58:55 +0530 you wrote:
-> gve checks that the device configuration supports XDP on every ndo_bpf
-> call, including the ones that remove a program or disable an AF_XDP
-> zero-copy pool. Once the MTU has been raised past the XDP limit, removal
-> is refused, which the core does not expect: netlink removal fails, and a
-> bpf_link release leaves the program running in the driver.
-> 
-> Patch 1 runs the check only when a program is installed or a pool is
-> enabled. The bug was reproduced and the fix tested on gVNIC in GQI-QPL
-> mode (GCE n2-standard-4) on net and, as a backport, on Debian 13's
-> 6.12.117, and in DQO-RDA mode (c3-standard-4) on net; reproduce.sh is at
-> https://github.com/AmaanC/sticky-xdp
-> The GQI-QPL reproduce.sh run on net was repeated with the two patches of
-> this version applied. The DQO-RDA and pool disable results are from v1's
-> kernel, which had patch 1 and v1's gve change to the pool path; that
-> change did not touch the removal paths. The 6.12.117 backport had patch
-> 1 alone. In all of the above, net is at
-> commit ef3e21c61baa ("net/tcp-ao: fix reset key lookup for IPv4
-> segments on IPv6 listeners"), the base of this series.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net,v2,1/2] gve: do not verify the XDP configuration on program or pool removal
-    https://git.kernel.org/netdev/net/c/e6df06398b2c
-  - [net,v2,2/2] xsk: initialize the struct netdev_bpf passed to ndo_bpf
-    https://git.kernel.org/netdev/net/c/f973fc680174
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Ok. Fine by me.
 
