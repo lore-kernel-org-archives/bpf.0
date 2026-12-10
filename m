@@ -1,68 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921849;
-	b=cCr7WVIcYL/T1Msl3eXSPM65RVbEG2lFj1byT0ZkKOH6SFddpKTFs2EqGeFVAWSAxI34
-	 uPe5h5r0CjTMT4lnie8ybx7TZZs5wUrBrbQQD8HJkwqECM7CQ4gI8W6jNC5Nv2aSQHpNh
-	 ub1i1XaY3mKp0jSNpFMSD3+agcaO8IGc/4iipby0EuMW3FnE1l4oafSZ/mhHY9bvV1UQu
-	 VFB17U6t/ELd8iHyfwJ7CVz76FZm+mVx87LCrgyEj5qjCtXOdOd7EjrX2kJvsKN2MN7lj
-	 fqa6725lKuzKpG9aVdFxSO6smvBE7spRFtx/PvIdpHItDRGXRqPBtIS7phabBQvoXhw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921849;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=CzaiHFmZHjhbTQNS7zeyxHblhxAfaFP1sQwUGXWyVNc=;
-	b=pCjyMou0WRP/3rxqiV4v3QKpc9XcarpMBqNkFJxrtHdRZ/YAfkl4GUx0hxca73pEYB58
-	 cGww2IDOjUaWgrjL4zZ7z8BPBTC0XFUxD1y+PSbRv6u/a7c7e0g0OB0YKT35PX77KOt/0
-	 xvE55JrVNNn6bBmJuE2pKSsGgZGu57MuwGalYwUZwKISskmPC5WgJSvov3qo4pRqyU9xg
-	 O2vVRgZ2t4xqPXTm4o6f4vtmYZ8qdiIX/0RcQbGMtpw9qOKvheVLz5EM9F/iGIL6cKAjr
-	 e6QKYw113soQNpBvepnyUgN1cVeZB24WxZSVMHS436q3ywD1t6HnowpEpidPHNs2Ezw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.99
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796922046;
+	b=eCzlX0R2tgySPlpb6UYPX0LTtqnW5++gpU4tYSYzICchJ8q1YcnArT2bbrixJT94vaDm
+	 cHoz21pJ83BF1nYLjlnCx4bSPySKcf0kT/MMKxq3kRAUoe9a2ETW4qnvyixMLzFIoXUwt
+	 V1kUrdlz2wynll79XNsETXG1JsoHQg07fHazO2vKws/cf87XDyvnwCQtZXvaukRR/zE7J
+	 SuRpWjBC+/HxQxVqiZxngNwCyAxSnIaYC1xqa2Q7wl3j4fCuOIAYP3x67cr++13UzLBMj
+	 GNcpiEAxSfbayso84dwIe+F+qouQ/KEzOTudQWDpfBodDHLJ8Xb3G3RFBaWltOW/V8g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922046;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WaGPIdrCqW+RQs+VxZLKaKL7d0cfYyGLcntwufSKYaA=;
+	b=zoa/vedXe9h4ugkPAZUFFAW27GzoJW8Tr2KRd65S9yb/+ljg3lJUPkvLG42Mpm19pnKl
+	 jjIKw6pClHX3vBLaQrohvis30ernERUWloecq3qCv3hYFF0nv1Mp9thVpd+ojdqZuAdmq
+	 uQwU+5r4aQM5yxCneKM/f1EMyMJIIVnqgkA6E/qXh+B1gh6lqjK6UWosuP8UGlN3u64jj
+	 yyDwUmndsPvTQS6BzhLadQLi/CbJ4qNeDafjiUm0Sce04wFEKP5dIyobFoYnRPWJ+mfpc
+	 Ze5sGqx1+RI35VpxXmybSrFsgauFsCIWCCkQl/wYrWuKOnUi8C6mAu8YQYXbywwUBgg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mohEFPpa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5C9606A680;
-	Thu, 10 Dec 2026 16:57:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC5C9606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.198])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jlf4Z2vx1z1c1jf;
-	Fri, 11 Dec 2026 00:56:46 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id DCDF040576;
-	Fri, 11 Dec 2026 00:57:18 +0800 (CST)
-Received: from localhost.huawei.com (unknown [10.67.174.243])
-	by APP1 (Coremail) with UTF8SMTPA id cCh0CgD3LZXt2RprosU8Ag--.18013S2;
-	Fri, 11 Dec 2026 00:57:18 +0800 (CST)
-From: Xu Kuohai <xukuohai@huaweicloud.com>
-To: bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Barry Song <baohua@kernel.org>
-Subject: [PATCH bpf-next v2 0/3] bpf, arm64: Reduce instruction sync IPIs
-Date: Thu, 10 Dec 2026 16:29:56 +0000
-Message-ID: <cover.1796919881.git.xukuohai@huaweicloud.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E33F606A335
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 17:00:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E33F606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mohEFPpa
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c55995a9ca3so3758666b.1
+        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 09:00:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796922044; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jT9bQCIon28ENWK8aayp9XSiCTK42cik3eF6YpsfeT+q2uTB4X4zuoaqnuSu//n5GI
+         /sViNjnkP0F2blfPLre3Q3Ub28Xaeg/9+hDTrOj3ly8z5wWLjUogcDqk2VN5WHdkbO8s
+         id5/zQHPZ03MqPik+m+MNPGSMmbzGBL9ghAOzbedA51L0HrNo34kQAcG3GyLSWiCo0h9
+         6rG6r8uI9yARqj40qShFKC4QNjdeyTHnSYpSxNCJ9mPWnBYlKsudjl77reLRA0UywJRY
+         IRMN+sQ9XM/RdayS6VXxr4QJuBCawcs5LN2PhcyRJc5pqMHEdEK7UzTMQnqL6+BXPtI+
+         s5YQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WaGPIdrCqW+RQs+VxZLKaKL7d0cfYyGLcntwufSKYaA=;
+        fh=HSe0Kp6BWGp9mRLINam0Vmv7fyItiFL5a099APCsePU=;
+        b=YFZANMIPp5uWfShMiw6/pzM29hPzskXBrX14eO5SH/OeQzcFETiw8Rc7kzDb+CRqoB
+         d7iHRZM1D5eRCa+Hb5iIVpfviOm6wNUFiBNuXQ4IHxTtIbyoHlRoIKRE30rXv4F2L1NN
+         7R2CDlzY77pUQeUg4bpMM8qktET3C5Sg98+ku0RqFjpVUi02GgHPukKqTSx9TXV7eFXc
+         roTtLQsyjps7gLs6VcJbaSuvlPIsgoQRUF6TAy5bhLZyoCxgFAc+udOKw5AkN7D08GJ9
+         LEOugAoW/7mFtbWhQMTBJHLKRed163babMFHrhF50ebooNWLBC+SlHwZSTyzS794ljpi
+         obeg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796922044; x=1797526844; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WaGPIdrCqW+RQs+VxZLKaKL7d0cfYyGLcntwufSKYaA=;
+        b=mohEFPpa6lTQ+c+IIU+uP3gHkeV4VlmkyLh6SbX8NWvN9IXLxHfxGdDWLxWahzHspQ
+         1O/j4MVPxLd3TK0V+xLTptsB4QlTgP9sUDFkzjkx7EkzGZI4CCR2ENNeUpfH+mQxPjn7
+         kIu/Oi7H68CIE1w6CB6z8ZfBxnxeKYeaKodqBuPcBBiz4wcXA6bugBNPwJZDAuILpNp9
+         fuLhCcxyS/NyK+TwFg0l7IqsRdah+g8b/Nv8ylmxwdXd0/YPFk75O2u/StyyYZDPFezo
+         uvGdDCX5h+OQk6pEUAWvDGQN+9d9z7TCfB8A46AJD00qonTHXqKGWeMBB41nYVm1dxbE
+         VERA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796922044; x=1797526844;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WaGPIdrCqW+RQs+VxZLKaKL7d0cfYyGLcntwufSKYaA=;
+        b=2TLF/xL6v6yTkjqNer0gi/ns7btYg5GXOWWpSO/v5FwMdOKCi2RcI312T9KGFk5IJ0
+         pwJ9VZqtEB0mDV/kZQH+VKF4t8DfqzmlAwCxrRIIFSg8ADWETg7ELAFvxHlcaZqfLAk+
+         qkgOnXbZZJqRGot+V/NKDd5oYc4mE0MvtgdJbE6GuK158TrXd93Pt1FOV8J5Pw1rl8uB
+         K96/GW+mgGjdeqqPeqCF0jOYqQDJSPunjbXHMJTH7yylDWj2tz/wLScAYga5b/iUw+VH
+         hmU+c9XZlxt677xc/w5GPok2A0owQ1nCURVeTgUzaabus7cJ9R5Hc87iQoqDjEHjf5Po
+         IQFg==
+X-Forwarded-Encrypted: i=1; AL+hErEAbs7k5WF8xuOFLZ1BoN7DB+3aaEYq2ZI6IZuNmkqLk1+Nd8buYFFp/WHA1UQq1x8Qeeg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8LMWjXuBA2y5ZEzazWABzh2kxS/8bsOkcrUWGlFgdGGkY/7/g9
+	CxequEdunxSj0CgUFdMqyakaCG8adPD6676pI7vweyBkCIj11aheyOdCsncH0DjcJxTZH23ZJ9H
+	liyiZpFpCRCVrgI7q39ep0Tdimdz7hFMto9Is91Ja
+X-Gm-Gg: AZFdTZdoFZDRszVebCamSkh4BPMghdBJJvgJ7mxxE9yF/8iKeA2/aK/j9odfg4ZFYq4
+	pth8fVJ1vVf9WZdRxf/QbvCHJxyWc6XNkUV80zxZjLFRhWDtMqN602VolvgCBAbyc5/bk8pghNX
+	5fSgviREimL+FVid0g9J4SOznI0EhQZ5exImHT1xK9ihv5OYv1SmoflnNb4cCPh/gkEijYcnD+g
+	jCav776Zb29F4k2fJKs52m2kNGqo5lL8JpTRTcYcZGmYEws4e+ecsiv4OHsZn/J7JLT/hgYaNAL
+	mgQEUBPw1dETSdIFPfhnGUPjnuJ0dgdd77ozIy/vFUOz3q21rERNOWGbcVfCb6Lsw1kGLVOfGV7
+	82obSwJVBiYzxzOCZChtu4AGf/ooZNM0Tpv+LY911zC9jWmotux5CDQ2cwHyO6jPgh/2d61r2tX
+	jDND9aRh8hYQsDXkq+AHL3fT2Tj0GhsMEvqtI8wPUGfBTwpKrXfUaKmEi3Il52gGbD013AVL0de
+	dzxQLVVgOtxHJiwuePtqMu72OpP0z5XrQ==
+X-Received: by 2002:a17:907:8511:b0:c55:71c1:4ce3 with SMTP id
+ a640c23a62f3a-c55960f3f50mr480694666b.3.1796922043580; Thu, 10 Dec 2026
+ 09:00:43 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -72,145 +106,130 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgD3LZXt2RprosU8Ag--.18013S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxZFW8Jw4kJry3Jr4UCry3urg_yoW5tr1kpa
-	43Zw13Jr4kWrW7t3sxJ3y8WryfGw48t345Jry2q34Fyrs8AryUWr15KFyIyrWYkry3Ar1j
-	qrn8Kr15GryUuaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUv2b4IE77IF4wAFF20E14v26ryj6rWUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxV
-	AFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
-	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
-	Cjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0E
-	n4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I
-	0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVW8
-	ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcV
-	CY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAF
-	wI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa
-	7IU0s2-5UUUUU==
-X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
+References: <20261209163830.476066-1-jthoughton@google.com>
+ <20261209163830.476066-8-jthoughton@google.com> <20261210100636.08ecfdc4@pumpkin>
+In-Reply-To: <20261210100636.08ecfdc4@pumpkin>
+From: James Houghton <jthoughton@google.com>
+Date: Thu, 10 Dec 2026 12:00:06 -0500
+X-Gm-Features: Aa3M54pRkx-UmyKZIT17Za5989crNGevXwPO9_kKesc2zfqOxd69a7ulNPWyiPk
+Message-ID: <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
+Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when
+ current->mm is NULL
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, 
+	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
+	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
+	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On arm64, instruction sync broadcasts IPIs to all online CPUs. A BPF
-program with multiple subprograms can trigger this synchronization
-once for every subprogram during loading. Populating a struct_ops map
-triggers one broadcast per callback. Freeing a BPF image broadcasts
-to invalidate text that nothing can execute.
+On Thu, Dec 10, 2026 at 5:06=E2=80=AFAM David Laight
+<david.laight.linux@gmail.com> wrote:
+>
+> On Wed,  9 Dec 2026 16:38:27 +0000
+> James Houghton <jthoughton@google.com> wrote:
+>
+> > Accessing user memory from a task that has no mm is always a bug. This
+> > can happen from a kernel thread that is not using kthread_use_mm(), or
+> > from a task that has already gone through exit_mm() (e.g. when the last
+> > reference to a file is dropped from task_work at exit). KVM has had
+> > bugs of exactly this kind, and other drivers may have them too.
+> >
+> > Such an access does not reliably fail. The user portion of the address
+> > space belongs to whatever mm happens to be lazily loaded, if any. If
+> > the access faults, the fault handler refuses to handle it and the copy
+> > fails, but if the page is already mapped, the copy silently reads or
+> > writes another task's memory.
+> >
+> > Add uaccess_without_mm(), which warns and returns true when current->mm
+> > is NULL, and uaccess_should_fail(), which combines it with the existing
+> > should_fail_usercopy() fault injection check. Use uaccess_should_fail()
+> > in place of every should_fail_usercopy() call in the user copy helpers.
+> > The copy is then refused as if it had failed, so no access to user
+> > memory takes place.
+> >
+> > This covers copy_{to,from}_user() on all architectures, including with
+> > masked user access, the user-backed iov_iter copies and
+> > strncpy_from_user(). It also covers the unchecked
+> > __copy_{to,from}_user() and __copy_to_user_inatomic(), which rely on an
+> > access_ok() done beforehand, possibly from a different context: e.g.
+> > KVM checks a guest's memory slots when they are set up, and then
+> > accesses them from whichever task happens to run the vCPU, or to tear
+> > down the VM.
+>
+> These look like hot paths that really don't want all the extra memory
+> accesses and conditionals.
+> Remember should_fail_usercopy() is almost always compiled out so
+> can be ignored.
+>
+> I'm sure you can do static analysis to locate all the places where
+> copies can be done that aren't always in the context of expected
+> user process.
 
-For prog loading, batch the multiple subprog IPIs into one IPI after
-every subprog is JITed. For struct_ops, change the per-callback IPI to
-a per-page IPI, since a struct_ops map has at most 8 trampoline image
-pages. For the free path, the IPI is not needed since the freed image
-is not used by anyone before it is reallocated, and the reallocation
-path broadcasts its own IPI, so remove this unnecessary IPI on the
-free path.
+Let me respond to the static analysis point first, as that's the crux
+of this series.
 
-Patch 1 fixes a bug discovered by sashiko: a task can migrate between
-the local ISB and the IPI broadcast in flush_icache_range(), leaving
-the broadcasting CPU without a context sync.
+The KVM bug we hit in production (nested_flush_cached_shadow_vmcs12()
+-> kvm_write_guest_cached() -> __copy_to_user()) was not trivial to
+reason about *at all*. Several of us were staring directly at that
+copy knowing it had to be the culprit, yet we still couldn't see how
+it was corrupting another process's memory. It has many direct and
+indirect callers, and tracing which paths can be reached from a file
+->release() / exit_task_work() (or from io_uring cancellation,
+workqueues, BPF callbacks, etc.) is hard for both humans and static
+analyzers[1].
 
-Patch 2 does the batch IPI.
+And new bugs can always show up later. The consequences of getting
+this wrong are severe; user memory corruption is never acceptable. So
+leaving it up to static analysis to get it right is insufficient.
 
-Patch 3 removes the unnecessary IPI on the free path.
+If we could make "runnable without an mm" compile-time enforceable,
+then I could get behind the static analysis argument. might_sleep() is
+a useful preexisting analogue. If might_sleep() could be made
+compile-time-enforceable, then we could make the current->mm check
+compile-time-enforceable too.
 
-IPI broadcasts before and after this series:
+Now to address the performance concern:
 
-                                before  after
-  ----------------------------  ------  ------
-  load a prog with N subprogs   N       1
-  free it                       N       0
-  struct_ops map with M progs   M       1 per image page
-  update of a trampoline        1       1
+`current` is really hot (and is declared so, e.g.
+DECLARE_PER_CPU_CACHE_HOT() on x86). It's pretty much guaranteed to be
+in the L1 cache (or somewhere really fast to access, like arm64's
+SP_EL0 system register) if it's not in the register file already.
 
-N counts the main function.
+`current->mm` is *usually* hot, but it could be evicted from L1, like
+if we run user code for a long time without taking faults, context
+switching, or calling syscalls that do uaccess. If current->mm has
+been evicted, we're going to be pulling in lots of other cold cache
+lines anyway when running a syscall that does uaccess.
 
-Benchmarked the following cases on arm64 KVM guests with 16, 32 and 64
-vCPUs, latency in usecs,
+And the `if (current->mm)` conditional will be predicted correctly
+essentially 100% of the time. I'm really not concerned about that
+extra conditional branch.
 
-- prog load: load and close a socket-filter program with 64 subprogs in a
-  in a loop for 20 sec. Measure the bpf_prog_load() syscall latency.
+The microbenchmark results in the cover letter show no meaningful
+performance regression, and that was with v2, where the check was in
+access_ok()! I'm happy to try more microbenchmarks, but the results I
+have in the cover letter give me confidence that this new check,
+especially where it lives now, will not meaningfully regress
+performance.
 
-avg (us), lower is better:
+Thanks for the feedback, David. I'm curious if this argument has made
+you feel more comfortable with the series.
 
-              before  after
-  ----------  ------  ------
-  16 vCPU      10464    5449
-  32 vCPU      15305    5474
-  64 vCPU      24725    5657
+James
 
-p99 (us):
-
-              before  after
-  ----------  ------  ------
-  16 vCPU      19552   10040
-  32 vCPU      26080   13745
-  64 vCPU      35146   14333
-
-
-- struct_ops: create and destroy a struct_ops map with 4 callbacks in a
-  loop for 20 sec. Measure the bpf_map__attach_struct_ops() latency.
-
-
-avg (us):
-
-              before  after
-  ----------  ------  ------
-  16 vCPU        356     158
-  32 vCPU        620     236
-  64 vCPU       1373     395
-
-p99 (us):
-
-              before  after
-  ----------  ------  ------
-  16 vCPU        451     216
-  32 vCPU        789     326
-  64 vCPU       1593     480
-
-- cbpf filter churn: cpus/2 processes attach a cBPF filter to 256 sockets
-  and close them in a loop for 20 sec, while one more process attaches a
-  filter every msec. Measure the setsockopt(SO_ATTACH_FILTER) latency of
-  this once-per-msec process.
-
-avg (us):
-
-              before  after
-  ----------  ------  ------
-  16 vCPU        171     143
-  32 vCPU        276     242
-  64 vCPU        442     415
-
-p99 (us):
-
-              before  after
-  ----------  ------  ------
-  16 vCPU        364     207
-  32 vCPU       2586     679
-  64 vCPU       5353    1102
-
-v2:
-
-- Fix migration between isb and remote cpu synchronization (sashiko)
-- Switch per-struct_ops IPI to per-page IPI for struct_ops (Alexei)
-- Append benchmark numbers (Alexei)
-
-v1: https://lore.kernel.org/bpf/cover.1796545068.git.xukuohai@huawei.com/
-
-Xu Kuohai (3):
-  arm64: cacheflush: Avoid migration between ISB and sending IPIs
-  bpf, arm64: Batch instruction sync IPI for prog and trampoline images
-  bpf, arm64: Remove instruction sync when invalidating freed image
-
- arch/arm64/include/asm/cacheflush.h    | 35 ++++++++++++++++++++------
- arch/arm64/include/asm/text-patching.h |  3 ++-
- arch/arm64/kernel/patching.c           | 32 +++++++++++++++++++----
- arch/arm64/net/bpf_jit_comp.c          | 20 +++++++++++++--
- include/linux/bpf.h                    |  7 ++++++
- kernel/bpf/core.c                      |  8 ++++++
- kernel/bpf/dispatcher.c                |  1 +
- 7 files changed, 91 insertions(+), 15 deletions(-)
-
--- 
-2.43.0
-
+[1] I'm not really an expert in what static analyzers can do in 2026,
+but the call graphs can get very deep. KVM is full of indirect calls
+too.
