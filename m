@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796880036;
-	b=B/UpllSvA84YSRkogxrqvyyLSmfCXEADghrd95Nmc92evjITTl5KM5kRuNwRvQp4eNKX
-	 h+eIACu2MlhT5/nEAcf8gU5ERCphJxdVx5y6asq9BZZidnVj5mAE2FZZvVDvLfJJfR+N9
-	 736zebVtJCMm7AGjNuOlH/0MoRhmy3zf46tt6hQGPs2lHzGDmh6w2WG71ESNkyVxDRTsV
-	 G+hPC89RYucitutgr7MNnIHmFy8XHUiS9B5UsV2Lijx5suJyPUwP5+MjadjEuDPU2kd0+
-	 1yRI7CbEBX8TSE0O0g/18ac7nBaCHLYcuIHNu+6JndR6bm8JQ+9FqczUkKBbT2H+GKw==
+	t=1796880037;
+	b=hegOo/EQYoNhN3jONzLIanByPLQ0pc5J3b6tIfGwKQUlMjt64xMUP8mdfzJtbblDLvgh
+	 dO7ZDlWv6AfRIlSNKjg3rSep09EDEFFkoliqN/P/+mXaZq/DnMKvpRcFrLDknuIke3lnz
+	 DPOfUphEDvM6l26cM0NWjwk0iNH1S5sWw2uYhRZVFhHOUyarlGv0nOkAq+fhnKKDWydhC
+	 0Dxk0uCN3nt9Y4fnNbd75Bv2YBk9SERHhz4a7169EAnsWERAGo0XXUi/5wpWQ83/Cs3x/
+	 hnhMI9bzfaFQgUiIDDg3BJNJpPndkJwcpKr9UXW1zb20CRXM7lOsH7xsUEVEBalMhvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796880036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796880037;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=qBC/keh/0UzRrlGUpnkxNN6Bn3LrgeER+gUFIkRvkzI=;
-	b=s1URkZ7FBnQKqzutdlK93hvlo4k1m8DpnOYbjgRz6xKBrpzy/wxjvgl3Ax9HLbzyCMMh
-	 wVYIlHlGeFVwXMy3XgafRXBze5RFiWwDZXol6NARgAMlRwDAM1eKJLOpH/2TbK8hL3iUC
-	 70EBWezuEDsy6lPJwIqRSmbeNvh2nFx8E6On3keXFv8X3gnVejNlXI+CEklzu63Z21yLW
-	 3mf/DFMMPbZvtzjGV+wfTqQfEAIzxIHbSJhuq4s3tvcyydGdnGsdRV3zsroLTTB415ePg
-	 7rp+x3rX4+9SlU16Ua34Zk1AZQW1yi66xAi+jmEMZ8LQybw4BWEwmHFbjrXhWsh2B9w==
+	bh=iMjk36ZxEw0x50agVKaf/8BzKLfgcpm2ANiBOQE/1rM=;
+	b=C0oy7a9YGzpX930V0rwFGaLrCzTyi22d5zsQMUvu3mF0f+leqHzz72fXxJSJwbvX5pZd
+	 BOHJ/pr+jW29W+SEtORCFq5sORAxSIZ0bT8vF4fFA5KfXo2zZvo1kXesj7GFpzwWw0O13
+	 1nzvosDad/qVaUTDUZAPW8xQHefrgUvR0Ycl++NW0tZ9Qy6G6LeS5q+0pbzbogNDlrlu+
+	 Ly8/dpdz9vdE4+19WbZOOquu07mq+r+jYt12kXuaECJo2/c+2oSW5CqsE6zXzt8HNUnrw
+	 lBRrUhitgmVfmZdFboSaklhlBk2nJH9GqgOt0TxtB+hefhVgE7auvXMezIt869gs1Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qGAN42ZU;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EXXjrXDp;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0276606A31D
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 05:20:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0276606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D11606A32E
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 05:20:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25D11606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qGAN42ZU
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so1160743f8f.0
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 21:20:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EXXjrXDp
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso316466f8f.1
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 21:20:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796880034; x=1797484834; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796880035; x=1797484835; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qBC/keh/0UzRrlGUpnkxNN6Bn3LrgeER+gUFIkRvkzI=;
-        b=qGAN42ZUkq0/8uGabYYk/gzBO1sNh2sn690QJO3cJFvOy68UYovsw9Gm3dHm+fSuJC
-         s9nATMOJqu/B8Z0UJ8+Sg7KiVuUWgHilGtcKhjpMPEgXmDjbnPRBzojI66BsuVvRVZhs
-         pUJI+6I+0vmnKgiys6UwF7jeUZary1GycoTdFgO6zhiG+T3mtFvOt41aKqJmiNOYoVgv
-         p5HQ9sWxGNkxhbLt66H9RlawdNHzeQpl8BMJvM1zmjj8FsorDWvot/Ce2x9CD8C1xbjm
-         8wjipJc8ar9m8cCvOWzoPuMFhiVqDpKCgbKsZg2rGEiayfWLmIddjblZ86HflBx1Egs+
-         sfgQ==
+        bh=iMjk36ZxEw0x50agVKaf/8BzKLfgcpm2ANiBOQE/1rM=;
+        b=EXXjrXDpkQrZEddE9Lai3EJ6GqWmO+V36UrbPLkzK2kMhoNHzpdIkEEsGUVKcYfQ+X
+         nBNj2QItHNLq1iDiGU4q0C5tK67TuiR73ORMaMWZD3p2KQPhmnzpN6WUBI3/z5Z2qHjH
+         g3rKKhn1t0ekpOlud95n9ebNVsIcCRwmBm486ccjWcQ2SZIxohAc8NZL6Y01VbJSHsxZ
+         kG3AgW2gpfhkHxDlauDXMPpVQxDkViMvf7Tk4O8e3sGe53YCvo+r7OVEsvh3bTZNCeAZ
+         0n1fU2CwS6XLcsKOpJ1djeVTBvsiewSqw5ZOu8GqAIsefQriZ7KLEt509xlnZL2fmW9N
+         kE+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796880034; x=1797484834;
+        d=1e100.net; s=20260707; t=1796880035; x=1797484835;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qBC/keh/0UzRrlGUpnkxNN6Bn3LrgeER+gUFIkRvkzI=;
-        b=tZ7ina3Ddf2E+scG6V7cz8FzKT8oKgzkYx6G7K2+vor18mz713RGVSEqK/cokZNv68
-         vqtAE3SltDZJes2Jw9kKCpw6JD8dgO3YTqIMJo6T+csJ66avJBNUtuByk/JcUE5igJcB
-         2UCXl8/V6aoMlHEyxWkNjCVoHPmniA8OE1RaaTIhmoU5UXUPzMHuCxYtya6PKBJ+/9tw
-         Rr+mcGbmZagGa3PNbJbpqEyMz2L7nsX2DoBv/U60p+iwhmgBLgLd6MO0s60LXujBKy34
-         f/vWnOoiZCqM5A5cLj7kRApWrAU+Xbviikli2FYuTq5AYDZXa78EsFWdNCSlnj8xSESA
-         odgg==
-X-Gm-Message-State: AB4q+uGtd70l6DQwMmgF0uw6gyu07dHCJZA7VYAe3gLs2YPHPFM8NGTM
-	XshVhJ3L/Ml59wZLD9oo3WKBom7E3WY621mv7GgOCkVUgCfvFg1DVeBcEcaNKuwoUvyIwePh
-X-Gm-Gg: AZFdTZdBvH8wW1G3GNfpirWvsQNP/XjBUUr6rK1OWc3YEiqPcG2IttZg4krhr4ReKNi
-	P+W2EUCL2v0N69l2feqy76a1GE3Qw/3dJq5W9StUFExdRouLB5o7DntXFr+S9ek7lf9s63h/h+L
-	dKJL7isz4ACwcDjcRNNAGtl+PZ5smDYin8ThahhtAYUnqUiWSCg2Z8Xsg9RgvyvtHU3fFvbESBL
-	/VQw0PFgyg36RV1psFg4sRQe6M74w6lAUUwkvZX8l61KuNlENgMIjP+KcZjSY4dRvOSpA5h1jhd
-	rJ2IxuII8Q/kDEMiJoMD1MBiDdatgQY5gQ2XfRJXOTulS+NshDYkcybE3NiiHk0+iIbZjo5qyNG
-	G4t8JMz6+poFmV3SDJzDuGAzYx+NlsC14yN5dMZZ11eoDjYGd4yqC2XCsWuCDHvX0v7hk2+5Epm
-	mvVJTQ3fy7pyHsZZYQwlJmevU+w0PeQ/Jc5TcoSpWpjipB3eUsVNTMVI46p1ZuRzAyfZM6q/8GC
-	1T5cvX/gOcHICtUFnkD1v8NyFu+MTlf//ixXscVbmt/GK4lVl4Z71/81PUahKLPykxQukmApNHv
-	TzfyQCvxNhgbAy5pS+DBYnvtD1gG71z/LCMCT0cdQuy2cNQJrGrOcHy51orL1X3nlVgQ
-X-Received: by 2002:a05:6000:1847:b0:4a8:1b63:215d with SMTP id ffacd0b85a97d-4e0496ea9b4mr8477990f8f.27.1796880034240;
-        Wed, 09 Dec 2026 21:20:34 -0800 (PST)
+        bh=iMjk36ZxEw0x50agVKaf/8BzKLfgcpm2ANiBOQE/1rM=;
+        b=YbiUo49hOLqmAKxSMb5r4E0pP35tlr1IXvNAJZfzT+p9XttjREoiyUSbkzBfK5OSsq
+         AKw+GPdZjwjRcj/SX3gdb1oIEe9LNxC8C5h24id7PKFhEKlX7RJ4wdQzKGdZ2ruo60Ss
+         jUEl7j8Y2yJBE1uCwOfr4q1Ob4d82CAr4mT2+dT95fidlo1+F5t2+j7Hw2zrc/bU7kbp
+         HTplX/k1Ubq503aLObEsTcM47Veefcbw2H5naO3ZMvJVaieTxVvJQ80Au6lyNS3Tc0WN
+         63UylrfzGmcQyg32/w7hQ5O7cuuXrCfPILfFGybwgLkbcv5C8BODt18uZl2BmlY0qr5x
+         2IDg==
+X-Gm-Message-State: AB4q+uGcWT2XOI7z6JFHafRfHWtOeIkNlLggQDKXXkXKBYSZbRKje8gn
+	T3HwsHad/L1zz5PWMNca7Si6L+GubH250vBfSreKuzqDLrf2c9bc0I3EpzWvhtQ63g034EE1
+X-Gm-Gg: AZFdTZerp9eodxuga6O3NK9sBxLUZEI4fHHFediaqqAmsBQoVP05Cao42TCu1xJ4atp
+	nrKEGEAGKYRe2im/CtGYNNAqbgd4bVwgoVHTWmapEjdKq79BJTakDGjO9yMhUqWsoYYD4tn/R0q
+	PvSM0xQsbn6gnbO4DlKu6L/vTIS31uljtPej/s5OUZhmnpkHgNom1Kgt05Grl5BW9ny7kQS2qPh
+	M87HSXESDr5Eq6G2EuUA6w6wBWeqXiDayPCPq/ApZDRNGzvQ9SJQSNCrDG2vEhBjU1gEXD/k6oc
+	6M4uzjUsYVSDEniKXiLk1XOOpQZaNnNiPhJEFjIWt7C0WEnzFa/ceGWPOlJAP80FOATfT6X/GqT
+	2CeLS/byUlMthqqYBgxaBFULADaehaaUmw8CmJYZqXd84CKJj0b5gu+HZ4FQzukfIxj1j7NPepm
+	hOSmUnn1IGD+OEHRzFCHn2dthh4wO7W7zpJf3FxYznlt49+diSrUvGLRfHT7PVHo7WDWX2xBKSe
+	7dQyloyucgwTATc+MtEY6FKd0w/+7L8yIx2EOR4OCvI3fHtdMZXWp6c7snH2CUoHM+zpnRYKTBh
+	6iNibcSXPObHw+xsz/IaGbwI3YSd9br0TptEuqrR8MFTTDOGGaW/nnG26rDSHIvKH4jNrw==
+X-Received: by 2002:a05:6000:2984:20b0:491:eb12:e151 with SMTP id ffacd0b85a97d-4e1b7328076mr1998547f8f.4.1796880035536;
+        Wed, 09 Dec 2026 21:20:35 -0800 (PST)
 Received: from 164-37-236-41.. ([164.37.236.41])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a338d12sm10562283f8f.56.2026.12.09.21.20.32
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a338d12sm10562283f8f.56.2026.12.09.21.20.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 21:20:33 -0800 (PST)
+        Wed, 09 Dec 2026 21:20:35 -0800 (PST)
 From: =?UTF-8?q?Mehmet=20R=C4=B1fat=20=C3=96zkal?= <mehmetozkal12@gmail.com>
 To: bpf@vger.kernel.org
 Cc: andrii@kernel.org,
@@ -93,9 +93,9 @@ Cc: andrii@kernel.org,
 	emil@etsalapatis.com,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next 3/4] libbpf: Reject BTF with reference loops
-Date: Thu, 10 Dec 2026 08:20:14 +0300
-Message-ID: <20261210052021.119122-4-mehmetozkal12@gmail.com>
+Subject: [PATCH bpf-next 4/4] selftests/bpf: Test libbpf on invalid BTF
+Date: Thu, 10 Dec 2026 08:20:15 +0300
+Message-ID: <20261210052021.119122-5-mehmetozkal12@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210052021.119122-1-mehmetozkal12@gmail.com>
 References: <20261210052021.119122-1-mehmetozkal12@gmail.com>
@@ -111,121 +111,172 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A pointer, modifier, typedef, array or tag refers to another type, and a
-chain of such references has to end in a different kind or in void.
-btf_sanity_check() does not check this, so BTF in which such a chain
-comes back to itself, for example a PTR whose type is its own ID, is
-accepted by btf__parse(). Code that follows these chains recursively
-then never stops: "bpftool btf dump file X format c" on such a file
-overflows the stack in btf_dump_order_type(), and in bpftool's own
-btf_type_sort_name() when the output is sorted.
+Add a btf_invalid test with three subtests for the previous patches:
 
-Walk the reference chains once after the per-type checks, marking each
-type as on the current chain or done, and reject the BTF when a chain
-reaches a type that is still on it. Each type is visited a bounded
-number of times, so the check is linear in the number of types. Types
-of the base BTF are not walked again for split BTF: they cannot refer
-to split types.
+- func_proto_ret_type: BTF with a FUNC_PROTO whose return type ID does
+  not exist is rejected, a FUNC_PROTO returning void is not.
+- ref_loop: a PTR to itself and a CONST -> PTR -> CONST loop are
+  rejected, a struct that points to itself is not.
+- dump_zero_align: btf_dump prints a struct with a member of a size 0
+  INT after a gap, instead of dividing by zero.
 
-Tested with the vmlinux BTF and all 97 module BTFs of the test machine,
-which still load and dump.
+The BTF is built from raw bytes, as libbpf's btf__add_*() API refuses
+these types. The test needs no BPF program and no kernel support.
 
-The fix was written with the help of Claude Code, an AI coding
+Without the fixes, the first two subtests fail their assertions and the
+third dies with SIGFPE; with them, all pass.
+
+The test was written with the help of Claude Code, an AI coding
 assistant, and reviewed and tested by the author.
 
 Signed-off-by: Mehmet Rıfat Özkal <mehmetozkal12@gmail.com>
 ---
- tools/lib/bpf/btf.c | 70 ++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 69 insertions(+), 1 deletion(-)
+ .../selftests/bpf/prog_tests/btf_invalid.c    | 136 ++++++++++++++++++
+ 1 file changed, 136 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/btf_invalid.c
 
-diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
-index 189d0496d..25438adf0 100644
---- a/tools/lib/bpf/btf.c
-+++ b/tools/lib/bpf/btf.c
-@@ -820,6 +820,74 @@ static int btf_validate_type(const struct btf *btf, const struct btf_type *t, __
-  * kernel's validation and validates only properties of BTF that libbpf relies
-  * on to be correct (e.g., valid type IDs, valid string offsets, etc)
-  */
-+/* type that t refers to through a pointer, modifier, typedef, array or tag */
-+static bool btf_ref_next(const struct btf_type *t, __u32 *next)
+diff --git a/tools/testing/selftests/bpf/prog_tests/btf_invalid.c b/tools/testing/selftests/bpf/prog_tests/btf_invalid.c
+new file mode 100644
+index 000000000..ee0d32a25
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/btf_invalid.c
+@@ -0,0 +1,136 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <test_progs.h>
++#include <linux/btf.h>
++#include <bpf/btf.h>
++#include "../test_btf.h"
++
++/* raw BTF with the given types and strings, followed by the string section */
++static struct btf *btf_from_raw(const __u32 *types, __u32 types_len,
++				const char *strs, __u32 strs_len)
 +{
-+	switch (btf_kind(t)) {
-+	case BTF_KIND_PTR:
-+	case BTF_KIND_TYPEDEF:
-+	case BTF_KIND_VOLATILE:
-+	case BTF_KIND_CONST:
-+	case BTF_KIND_RESTRICT:
-+	case BTF_KIND_TYPE_TAG:
-+	case BTF_KIND_DECL_TAG:
-+		*next = t->type;
-+		return true;
-+	case BTF_KIND_ARRAY:
-+		*next = btf_array(t)->type;
-+		return true;
-+	default:
-+		return false;
-+	}
++	struct btf_header hdr = {
++		.magic = BTF_MAGIC,
++		.version = BTF_VERSION,
++		.hdr_len = sizeof(hdr),
++		.type_off = 0,
++		.type_len = types_len,
++		.str_off = types_len,
++		.str_len = strs_len,
++	};
++	char buf[512];
++	struct btf *btf;
++
++	if (sizeof(hdr) + types_len + strs_len > sizeof(buf))
++		return NULL;
++	memcpy(buf, &hdr, sizeof(hdr));
++	memcpy(buf + sizeof(hdr), types, types_len);
++	memcpy(buf + sizeof(hdr) + types_len, strs, strs_len);
++	btf = btf__new(buf, sizeof(hdr) + types_len + strs_len);
++	return libbpf_get_error(btf) ? NULL : btf;
 +}
 +
-+/*
-+ * A chain of such references has to end in another kind (or void). If it
-+ * comes back to itself, e.g. a PTR that points to itself, code that
-+ * follows the chain recursively (btf_dump, bpftool) never stops.
-+ */
-+static int btf_check_ref_loops(const struct btf *btf)
++static void test_func_proto_ret_type(void)
 +{
-+	__u32 i, id, next, start = btf->start_id, n = btf__type_cnt(btf);
-+	__u8 *state; /* 0: not seen, 1: on the chain being walked, 2: done */
-+	bool loop;
-+	int err = 0;
++	static const __u32 types[] = {
++		BTF_FUNC_PROTO_ENC(100, 0),	/* [1] returns type 100 */
++		BTF_PTR_ENC(1),			/* [2] */
++	};
++	static const __u32 ok_types[] = {
++		BTF_FUNC_PROTO_ENC(0, 0),	/* [1] returns void */
++		BTF_PTR_ENC(1),			/* [2] */
++	};
++	struct btf *btf;
 +
-+	if (n == start)
-+		return 0;
-+	state = calloc(n - start, 1);
-+	if (!state)
-+		return -ENOMEM;
++	btf = btf_from_raw(types, sizeof(types), "", 1);
++	ASSERT_NULL(btf, "bad_ret_type");
++	btf__free(btf);
 +
-+	for (i = start; i < n; i++) {
-+		loop = false;
-+		for (id = i; id >= start; id = next) {
-+			if (state[id - start] == 2)
-+				break;
-+			if (state[id - start] == 1) {
-+				loop = true;
-+				break;
-+			}
-+			state[id - start] = 1;
-+			if (!btf_ref_next(btf_type_by_id(btf, id), &next))
-+				break;
-+		}
-+		if (loop) {
-+			pr_warn("btf: type [%u]: reference loop\n", id);
-+			err = -EINVAL;
-+			break;
-+		}
-+		for (id = i; id >= start && state[id - start] == 1; id = next) {
-+			state[id - start] = 2;
-+			if (!btf_ref_next(btf_type_by_id(btf, id), &next))
-+				break;
-+		}
-+	}
-+
-+	free(state);
-+	return err;
++	btf = btf_from_raw(ok_types, sizeof(ok_types), "", 1);
++	ASSERT_OK_PTR(btf, "void_ret_type");
++	btf__free(btf);
 +}
 +
- static int btf_sanity_check(const struct btf *btf)
- {
- 	const struct btf_type *t;
-@@ -832,7 +900,7 @@ static int btf_sanity_check(const struct btf *btf)
- 		if (err)
- 			return err;
- 	}
--	return 0;
-+	return btf_check_ref_loops(btf);
- }
- 
- __u32 btf__type_cnt(const struct btf *btf)
++static void test_ref_loop(void)
++{
++	static const __u32 self_ptr[] = {
++		BTF_PTR_ENC(1),			/* [1] points to itself */
++	};
++	static const __u32 const_ptr[] = {
++		BTF_CONST_ENC(2),		/* [1] */
++		BTF_PTR_ENC(1),			/* [2] back to [1] */
++	};
++	static const __u32 struct_ptr[] = {
++		BTF_STRUCT_ENC(1, 1, 8),	/* [1] struct node */
++		BTF_MEMBER_ENC(6, 2, 0),	/*     struct node *next */
++		BTF_PTR_ENC(1),			/* [2] */
++	};
++	static const char strs[] = "\0node\0next";
++	struct btf *btf;
++
++	btf = btf_from_raw(self_ptr, sizeof(self_ptr), "", 1);
++	ASSERT_NULL(btf, "self_ptr");
++	btf__free(btf);
++
++	btf = btf_from_raw(const_ptr, sizeof(const_ptr), "", 1);
++	ASSERT_NULL(btf, "const_ptr_loop");
++	btf__free(btf);
++
++	/* a loop through a struct is fine */
++	btf = btf_from_raw(struct_ptr, sizeof(struct_ptr), strs, sizeof(strs));
++	ASSERT_OK_PTR(btf, "struct_ptr");
++	btf__free(btf);
++}
++
++static void dump_printf(void *ctx, const char *fmt, va_list args)
++{
++	vfprintf(ctx, fmt, args);
++}
++
++static void test_dump_zero_align(void)
++{
++	static const __u32 types[] = {
++		BTF_TYPE_INT_ENC(1, BTF_INT_SIGNED, 0, 8, 1),	/* [1] char */
++		BTF_TYPE_INT_ENC(6, 0, 0, 0, 0),		/* [2] z, size 0 */
++		BTF_STRUCT_ENC(8, 2, 8),			/* [3] struct s */
++		BTF_MEMBER_ENC(10, 1, 0),			/*     char a */
++		BTF_MEMBER_ENC(12, 2, 32),			/*     z b, after a gap */
++	};
++	static const char strs[] = "\0char\0z\0s\0a\0b";
++	struct btf_dump *d = NULL;
++	char *buf = NULL;
++	size_t buf_sz = 0;
++	FILE *f = NULL;
++	struct btf *btf;
++	int err;
++
++	btf = btf_from_raw(types, sizeof(types), strs, sizeof(strs));
++	if (!ASSERT_OK_PTR(btf, "btf"))
++		return;
++	f = open_memstream(&buf, &buf_sz);
++	if (!ASSERT_OK_PTR(f, "open_memstream"))
++		goto out;
++	d = btf_dump__new(btf, dump_printf, f, NULL);
++	if (!ASSERT_OK_PTR(d, "btf_dump__new"))
++		goto out;
++	/* divided by zero before the fix */
++	err = btf_dump__dump_type(d, 3);
++	ASSERT_OK(err, "dump_type");
++	fflush(f);
++	ASSERT_HAS_SUBSTR(buf, "struct s {", "dump");
++out:
++	btf_dump__free(d);
++	if (f)
++		fclose(f);
++	free(buf);
++	btf__free(btf);
++}
++
++void test_btf_invalid(void)
++{
++	if (test__start_subtest("func_proto_ret_type"))
++		test_func_proto_ret_type();
++	if (test__start_subtest("ref_loop"))
++		test_ref_loop();
++	if (test__start_subtest("dump_zero_align"))
++		test_dump_zero_align();
++}
 -- 
 2.43.0
 
