@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926600;
-	b=gkxp2W/I+GZDYdqLoiaL5m3oGdAVp9T5pkktujjx4KTcTwg2TAGghTAYqkZRtb3D6Oea
-	 s6h95UMH9h48mEuL5edOUH16arsf+RbhX2BjBHpAKlFZmCNK7ziptXYiSa9bpVlgJUQlU
-	 wd5lJweJNjtsnjfj9AJ7NZBUani3sWcnmjfp6wxNH+TojSwUh+4zBYHz5aDK3OddMw1V9
-	 7OAKGDlV+bg5CLAlBfkcMvbsFKQJQojpkWYQba05kAT7y68oJNiiz/0+CowBhKniGumE1
-	 /lKmOW4VoJuHU6WLtfQuaQodXEHJ7Hag1fsqWNBv4ZE1vICQDtzKnvOP0tDtYz2eWnQ==
+	t=1796926605;
+	b=tzi6XabOczNo3a9hBmnA5pDHuhvRJzexk3myR7Thf796PpRD8C6+EG46xQYJODwf//6M
+	 AkVZHoHYbcISS4rQxTmCBNwzGfUTeQJdTtHGewn3YL5Y2Ikt+YpvekJQRZj1osrr9+moI
+	 8XuaKpvw6YJ6GQunfObVhtYlD6ATDjkbpq85HT3pM23Gw0/3Mbk/lrfH44AsnQmiU32Pm
+	 CwCgReCuVJvtPvU1ruQ9XVE51kvNyF6XxIhLrY9ZRXtjfvQk60Ix5BwNo9C+7Vl87ID8d
+	 PldZD/IORJ2N4ZfsTuEvlWs0StXKnWpcuZBL9bwVI57bUQ6Kxw5TAGV2x53a0RVVDSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926605;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iawI+blgGyCXgah38V5i7pOl2UwwpRlNDBHDhFF7h5Y=;
-	b=K3DwTMKHUgfSth2evKj9rbvgUUj/+j8IWtHDUGK0z5xpCXppMy1OUiHm6FLbQ46382bJ
-	 RrJU5ixcHs9RTMLnjimVm6Rd2/aZwqdXQLOJvzlD9m/TvGa6ERledE0zrIlUdynlOdYC5
-	 N1knB0h+EsRWugVJMHGol3xBfGX3aAEVdN6CGy4chFCdooTd1uI68UxSBos5FhFEi6ymv
-	 mtxfIgXDeO7KbJOS32POFQEjBcc6gawmtSQAnxOBWcNE8/6nOz7Y90l7j/0tQ/Kk99fQu
-	 8BrE/3FkGMe4oTpNZyxyMTctFgj3mouy5h7IVHsTTiUxxRuBt4RKJz7BeGiv3+qddog==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HIJjUvpkpw/7uJLMeF3dUZuv+COMKL1e3bhHABuhokw=;
+	b=gq2O2PbiQWuKR1TMKYprLNTyhPCoW8uZko95hO9NMUKpfS+4jA+kxEYlVYgzrULmMJg8
+	 +ztIB4u94gksTitIgCmSrKPfNSZKlZ9/7vejc3PZoXy+mtffIjBjWpwoqLZYvHSg7IoNF
+	 TQfPurZx35gWlvu1rISrGXV3IVpja5kXmO8rwmwA7vr0RudALf/I7lDvJnrKS68TiJHu1
+	 7Q1tCWeYiIK7y0lyyEL5hK8960l3vPSNHmNXu2sTQlBpYxYNLdOl661tS5jfORtyJYBlS
+	 v1y+wyVsaqzEet2lP2+Est3xWsXM1LzScTNWWd1U3jWDmIjxgD2xMcVxaENkZUqkIBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NN6Z5roB;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vZdE9TMp;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB5D606A681
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 18:16:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AB5D606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F910606A681
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 18:16:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F910606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NN6Z5roB
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-89d6bd67045so730375b3a.0
-        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 10:16:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vZdE9TMp
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e18dfa8957so2075391b3a.3
+        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 10:16:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796926596; x=1797531396; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iawI+blgGyCXgah38V5i7pOl2UwwpRlNDBHDhFF7h5Y=;
-        b=NN6Z5roB9lYN6IKaLZSdlQ4MHgNK+nyJYWtt/pONNrobrPbVlmDa3uKZ0Jij5J163s
-         njzjKkdmAR3LOgtujcz/koApIJ8dSi6japRaPt0E3zf5RCzYQFpBKW8m/YBeTKMysvsk
-         26/W7cV/LJAYclzq984h80CuzZNg3eYQqJdUYy8GhRciTf5g8N2Xb6s6htgQQ8U2ad8s
-         /fbN406gQl8QFevnPepYYChJxHwlhfAKZxGiNYk4L7D1hCJqCeLchf6kV2X4UIwGzwht
-         7dQ5XkYdRevsbvEwFUo9zhpyGAHFrvFqciYq9K3b6FJJUqAjdjAx62TkxTDLYN9g1UFX
-         E0ww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796926596; x=1797531396;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796926604; x=1797531404; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iawI+blgGyCXgah38V5i7pOl2UwwpRlNDBHDhFF7h5Y=;
-        b=ZVeOHedmRaoBNnPjcK3p9uU1BZtaJkodGMLPxtnk67usZPyngtPtY2iFirPedcbPiO
-         WQBhfpFstVcemqV+V8wz+4bOzO3O3AfnihJmkrOXkIJ/41QS/dw/vzT9i/VwHsiuFuqT
-         UNn/eCq1fetYU6xz69Nev0FcpUxsMeEp07DNFXNiDlz18CUE9dSjDY3gHpTeCnjs717S
-         R8mSpxim8qpVPSjnuV7dGPFW/qZdN06XA4yLj5m/20FYHiNh6UCWlOUmvuv7kLR5J4oX
-         n/5KZdx5YFmVNUShDpZWbkvEgFQrGoiH+5PN7gZdY60YhRCTZlzmMNG2y3iPyVFc/fV7
-         NsAg==
-X-Forwarded-Encrypted: i=1; AL+hErGtnTxd6RzwRU5a8yBdW4jM6Ut2MOIij+/3H68Vu2ad2rx/95gR3GgXaZPNVDvpmUOGfL4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z96LrnCoXbducJdi+bZNeyylPHB0gUEc0B3xrWcOESz/WQ6/2+F
-	EUdPULX8E3V0ZMiZcbf44zibADZKq1sZ+wggI8xgwodGqaU0cB0cNEbO
-X-Gm-Gg: AZFdTZcy7nandQ8VORd7l+PJ2hshD6tWIvAvCi6GnGoGRIdHAdwhLAglEySONnOz6Xr
-	Xz4OQmDJrauAetd97pnU+ZDdBbc3UE7bYmrrMKP9DH0o5qGr/5/Ihqfb6LvTkRdeRuTc0PdQeRz
-	OpUo3YRgonFO9HxZYgn5bTM3Staj5vmRSigfyfBWokT02lWCYqrxrNGpzPr8KuYC3oIjSwmhRMI
-	DJFWaU7VVW9gig/Cvr4N2eKm4VdwTbYSpDWYnCyQVcRWm3uAYrkHbUj56lwymyb3OxE1us527YO
-	yC8Sl2LcVPl5xp7lWigmgIpZl/pmNlujed8yDoVKYxANPmgym/nkGRN8EGnUMIzjR6cdDgbjSaU
-	b16aCsuIBxcXFU+MQlOsotz0+dz9XNLu9X2ClCh9eWoWYOi4k+DSOxc6KtS7Jfqw0x+xHIRsTTT
-	k90YRcSze1SEG7ZXol/ZMtOK2Ds3vsp4fyH23RmLP5MYriIxFS+/J0BbbBO6a9R8PcFfNjg/Kk/
-	hfV0+szSg7CEgeKz06OOWtxzmlR2xje7YVHNXHaWwdr1jxTyWAJ91tOyoFY/DyBuLV585ExMvsE
-	3NB3sYoIxyr9F1GCo9+JuoMKmLm6l00AlQpO9z2CzIYV4ZBbxN7+oKf1wEaV4WWLoyCWqgsqsWy
-	QCubshJ8H/Vbcl0bboO//lAtx0lQ24zsCAgUbmsB2K21mRGZWxqckamToxbAw4mA0LhVzYWMhbw
-	==
-X-Received: by 2002:a05:6a00:349a:b0:8e0:bf84:7187 with SMTP id d2e1a72fcca58-8e66894c7camr2420567b3a.9.1796926596441;
-        Thu, 10 Dec 2026 10:16:36 -0800 (PST)
+        bh=HIJjUvpkpw/7uJLMeF3dUZuv+COMKL1e3bhHABuhokw=;
+        b=vZdE9TMpInNg1r0zoq+rwEC90BO7pmeBfTWnPz2wc88paBEFD+DvZtJaz02P1Dame9
+         rq18mvqJUcujPY4e3+2cCmg3oO/T1Z8Hz0qrQTFvXaadA/04U9y4bKowrsRJrRXnokGS
+         FCT0YLjG4jQ6E0tzxYJAXFteBtcnXBuPdBegsek66zz5Jq4xCajpxY+ZHRHpmekTkiYU
+         Y3o5i/FkZX+dQAsGoy1Gq7LDnQtyqQdZgcThE8JP3RTwX8JkVo5qj9LvSA6kBEOAkh2I
+         QJ2CGUzDlz435h8/Q9N3PqeqIUfd0pfAqXf3WvagftHln+tnmGTrJK+lyOAD95IKryQB
+         OOSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796926604; x=1797531404;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HIJjUvpkpw/7uJLMeF3dUZuv+COMKL1e3bhHABuhokw=;
+        b=O2Hc8VI4wDAAHqrtdrJVYT4srCFG6oVMYT/JntdM+Lb3GIJ/gysor8PNe/jfuup5fM
+         oYhvpCndMb0u8uG9tOxayBNZ+4m/xlLbEJbEtOvZMz0cU1KbI/bME8XeWrCKl5f0bPIr
+         G6HMzC4Rv2hU8MVgDbNQTPc0EFE6F8jlUdSdOsk/J/8DuG6eGGXx8cp7iqvxJB1UOLV9
+         C6Z2mpVNVovoJsJdhKFlf5MTeTnRthE/e2aFtKDLZcbuxTDD+1dtTkeeIhzjpquxWqCZ
+         lkmWRi7WI+6r+dOnCul1nsE//xY0bS7kts7816W3pVsXDIg/HPRRMc1azbq/pUns+9fw
+         +Acg==
+X-Forwarded-Encrypted: i=1; AL+hErGxJ7UzTIPBnQBuo4JAUmpl1IJJR07ePJ+yruJDy0i+B1V59R0lscip+9yb6M8AqHj+Xvo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGHmGavO+fEDOifOwZKnQDgR2ksff0OP7x9t/da3Uclb4mj0hL+
+	KcwVexKu0FoV5s8wyyJE6W9sS6ib96fZJhzBsr6oiRg8q6/rk1EmiXKR
+X-Gm-Gg: AZFdTZchzm6R4DMsiQyvx9kyAibL32U7FvKEmS42ou/R4jreR1Mrrh1nhNJRCwQGUJg
+	mXsBwW9KHl/V7+iPaZHsEcvtM2sv+9iFHYnfv+0U8x1v+0vSU+czscFq/OBqT3ckEuAc5HSOzdi
+	BUHaoDNq0MULn+sB1K882l+L+sKTekF604vd4cKe/yw23SPmgWjQYK9yCfZdFkBUBdts0FBFgbI
+	XWWbRpHCj+pw8gxM3Mg1tJpOoeVfP3oeq3hauRtBDK4GtelmFzCT/CuHulLV4kryE+j/SOS/3hH
+	ekLni0fYHjNQvSy48/BVwo2sD50FmeMERFrCJco/DOMi27jOObHwRjsNOS7GaPw2KJZ3xSdWEcd
+	AXXMayMqYOcBUzv2b4RnJ5Z3dANLpUjV/Eu3T9Q1a8ipaQgTKYRNLQnwUF9+mK+XmwgmNqjZIZI
+	d05PFW7R+v7mcCoaNpvh8Or7/k6nOqaXsTZ/4PARbOVRy/69GFO2f3BG4csiCNAtbrKJO8FUO4F
+	P0bIONtEepm+rgckczeUB16fur7jyhBtwgDw3sVIbywCxXpufbhzd4eTVgP0iB1ysplS42/1kNZ
+	BziNGnSMqaz36cc7dU/BEVCVKiCa/ezQ1JEL5ZopxIIxz/cYEImQkiyatsjJL5NZzjd/aeYlksm
+	zL1vhL2qHiwCmc2OZ6JrBqoAbRGTf2V45yNWVxApM/AG/B+xfpNw+
+X-Received: by 2002:a05:6a00:e8e:b0:8e1:21a1:75be with SMTP id d2e1a72fcca58-8e7c6112dd5mr380811b3a.46.1796926603636;
+        Thu, 10 Dec 2026 10:16:43 -0800 (PST)
 Received: from NV-9MNJ414.tailae2068.ts.net (2001-b011-2019-b2f0-1113-6111-8582-7f9b.dynamic-ip6.hinet.net. [2001:b011:2019:b2f0:1113:6111:8582:7f9b])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc95fe64sm4357915b3a.51.2026.12.10.10.16.30
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc95fe64sm4357915b3a.51.2026.12.10.10.16.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 10:16:35 -0800 (PST)
+        Thu, 10 Dec 2026 10:16:43 -0800 (PST)
 From: Yiwei Lin <s921975628@gmail.com>
 To: Steven Rostedt <rostedt@goodmis.org>,
 	Masami Hiramatsu <mhiramat@kernel.org>
@@ -109,10 +109,12 @@ Cc: Mark Rutland <mark.rutland@arm.com>,
 	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yiwei Lin <s921975628@gmail.com>
-Subject: [PATCH v2 0/3] tracing: Skip caller address lookups for untraced irq/preempt toggles
-Date: Fri, 11 Dec 2026 02:16:22 +0800
-Message-Id: <20261210181625.434538-1-s921975628@gmail.com>
+Subject: [PATCH v2 1/3] samples/bpf: Attach lathist to the preemptirq tracepoints
+Date: Fri, 11 Dec 2026 02:16:23 +0800
+Message-Id: <20261210181625.434538-2-s921975628@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261210181625.434538-1-s921975628@gmail.com>
+References: <20261210181625.434538-1-s921975628@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -124,41 +126,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The irq and preempt toggle hooks compute CALLER_ADDR1 / get_lock_parent_ip()
-before the tracepoint or the irqsoff/preemptoff tracer can check whether it
-is enabled. Where ftrace_return_address(n) is return_address(n) (arm64, arm,
-riscv, s390, ...) that is a stack walk on every toggle, even with
-current_tracer = nop.
+lathist uses kprobes on trace_preempt_off() and trace_preempt_on(). A
+following change skips those calls when no tracepoint or tracer needs
+them, so the kprobes would stop firing.
 
-On arm64 with FRAME_POINTER=y, IRQSOFF_TRACER=y and PREEMPT_TRACER=y
-(tracer = nop), perf showed arch_stack_walk at 9-11% of cycles under
-network and storage load, almost all from trace_hardirqs_on/off.
+Use the preempt_disable and preempt_enable tracepoints instead. They fire
+from the same functions, and attaching to them keeps those calls enabled.
 
-Patch 1 moves samples/bpf/lathist from kprobes on trace_preempt_on/off()
-to the preemptirq tracepoints, since patches 2-3 skip those calls when
-nothing consumes them.
+Signed-off-by: Yiwei Lin <s921975628@gmail.com>
+---
+ samples/bpf/lathist_kern.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Changes in v2:
-- Fix issues from the Sashiko review: keep closing an open irqsoff/
-  preemptoff section after the tracer stops, check the tracer type and
-  each tracepoint direction, keep the lockdep rcu_is_watching() check.
-- New patch 1 for samples/bpf/lathist.
-- Link to v1: https://lore.kernel.org/lkml/20261210154505.50598-1-s921975628@gmail.com/
-
-Yiwei Lin (3):
-  samples/bpf: Attach lathist to the preemptirq tracepoints
-  tracing: Skip CALLER_ADDR1 for untraced irq toggles
-  tracing: Skip get_lock_parent_ip() for untraced preempt toggles
-
- include/linux/ftrace.h          |  8 +++--
- kernel/sched/core.c             |  8 +++--
- kernel/softirq.c                | 11 +++++--
- kernel/trace/trace.h            |  8 +++++
- kernel/trace/trace_irqsoff.c    | 36 ++++++++++++++++++-----
- kernel/trace/trace_preemptirq.c | 52 ++++++++++++++++++++++++++++-----
- samples/bpf/lathist_kern.c      |  8 ++---
- 7 files changed, 105 insertions(+), 26 deletions(-)
-
+diff --git a/samples/bpf/lathist_kern.c b/samples/bpf/lathist_kern.c
+index 4adfcbbe6ef4c..4c5f25e5a5bf3 100644
+--- a/samples/bpf/lathist_kern.c
++++ b/samples/bpf/lathist_kern.c
+@@ -25,8 +25,8 @@ struct {
+ 	__uint(max_entries, MAX_CPU);
+ } my_map SEC(".maps");
+ 
+-SEC("kprobe/trace_preempt_off")
+-int bpf_prog1(struct pt_regs *ctx)
++SEC("tracepoint/preemptirq/preempt_disable")
++int bpf_prog1(void *ctx)
+ {
+ 	int cpu = bpf_get_smp_processor_id();
+ 	u64 *ts = bpf_map_lookup_elem(&my_map, &cpu);
+@@ -68,8 +68,8 @@ struct {
+ 	__uint(max_entries, MAX_CPU * MAX_ENTRIES);
+ } my_lat SEC(".maps");
+ 
+-SEC("kprobe/trace_preempt_on")
+-int bpf_prog2(struct pt_regs *ctx)
++SEC("tracepoint/preemptirq/preempt_enable")
++int bpf_prog2(void *ctx)
+ {
+ 	u64 *ts, cur_ts, delta;
+ 	int key, cpu;
 -- 
 2.34.1
 
