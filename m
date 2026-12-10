@@ -1,109 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936926;
-	b=NrIs7xO/SeBdTh2FmxSozEWNdzPeQrQQXW7DucpQfOcSSXkCzYW166n6c/eBmskByU4c
-	 oH0LOZ+4jxh5dzJ13WAB+aGUJRfyhisUCnvFau07Co7MrILhXXzrHZdzVuJQ879h+LYx8
-	 6TF0+YNqxVuQcYfDabtfpJM/Qm2kHsd4PvV8V6zPLpxvnYkSuAvQCMKQ0oVWRmbytzOHd
-	 b5iytQWpPEWuI4918W77s7HUDSBgCAOogEGXUnCVH63FBxOLBeiIhwcaqbBBDFKKdq6/F
-	 co1WAZr5necBMFdupuUBuGWGK5hUpDjoORMMlBtxXKQ67xXBeOPs3TTzBt386O28uRg==
+	t=1796938670;
+	b=3SaZEWSVyUDfdYTKAOCGb2rF0lEUu1vlYqn8GBWqZo8TP4G6YVihpVDsZ5sWLDYL2S+z
+	 U+JFY6kD22tn6VUMHgvXSBieOnOEW8L8uK9niE+HmLo8NWl3+vfxNa3fXuOGly7pmVAsv
+	 zedx5aNA+NC2T39M2b5A4Gl4meXk+PnJFPZYjsl4Qnf9ZWIj+ZMXUu/gtalbPe1rsNdC7
+	 yjAI3rluYfLAxTTBacrjcFE3j691H0tGlWQ5GHBxb/sSTbU9fKpY/zPu59VI1/3Ezjy91
+	 clx8M5QFrbCuZw/lGHI9Yf2Txm+dYSHpK90u+OR62IqGkOB5inOkQmwGU1dSgzZ5VuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936926;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kuVIf+fYVbj+UmChhwz7oHvS2kyHGFOK4jjd1IuwzB0=;
-	b=gqZYcT6DFqP5vh5G3LvTs1zdKU1iCvLslAxntGKVXtt8q2MJqY1kXunyKRpoqlhWQx0m
-	 2Vt7oMOkU8fUcCTawWo0CPx2GcUVo8GnWOM9zqWbvWG2MOYxPoWMcDMDVyFc0gc0rlw95
-	 z6o8b97vJe/vU/hG8lJEvFZ15TUvKyZk0beNZFoX9nGp2YKrgi8gg+AQqVPM8Pw6SB25w
-	 Q2MJd96AvtAqH+RK7uK6aVuijI6JO/an3Nzsgcq0uhivU+zc/UdTke48NPsI84/8BW8nE
-	 /SBnaVVMBdu9t4m/gYJ9CPQkiWm4xPaIFpU2TNWqbuUmwc7smIQfg0AXloVTQKmjG6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938670;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Scanned-By;
+	bh=Ch81eroVHDv4n9hD84pZXaIYabgwtRJgg6BMn/gz+Qo=;
+	b=Ah0v2IamPMwSvt84/QgGdyYDlOuJ+4JJR90ww6X973D1QaCk6a686Ue2y6WxEV8vI4y1
+	 /a4u6PoYDAnovQD7UHSmnRZRIcIuowgSnMAuiXkWI0tDNyMmLBxVRBPvk+xP+Giq06rNA
+	 MVMFwhKAtNPPMCF9v2lt6f+D4ViuAMbqBoqf3Rf2NLe3IgPQLDU+Hxy7To8x1YrsVoEl0
+	 lnM/Z8AqyZfSthqIyaGTQdKGOjci34u01c9VVAWl7Wa9rJT25zSc7WwjX0zczBlfQwfY/
+	 lp7957Xh5TzEFIv698R0dQfRuNCXHBs2SrXMqFY/9uzKjG141c2vTboJscer9I4WFdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=b2D5SSMC;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Hp6lHheX;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 162D8606A329
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 21:08:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 162D8606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FA3606A327
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 21:37:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1FA3606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=b2D5SSMC
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8b6b22be970so43786b3a.1
-        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 13:08:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796936925; x=1797541725; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kuVIf+fYVbj+UmChhwz7oHvS2kyHGFOK4jjd1IuwzB0=;
-        b=b2D5SSMC3OOFj5q/DSjfnZF/MMQGhpfn+xM7N1Lt9/uhwY0eVfHCvubIfojLd0+hq8
-         M3uebYR/WDntmv7/jl3Q3k3B7/2NFgYZAHB/u9EOSP+T99TXHVV5tFUmmZP8R3Q+pU8Y
-         y+olitmAH87AZFkWwB/8K/sp/ylu3Tpd154P/fTub4kq908M9NpuLLVKPGEM0YIypZti
-         Xqbuq0EmyApOGDq58eB+tMDs6569u5EOXIvthsGZxiPNeJ+Rjo7ouqKbRxgACa0I/osA
-         udM2k893Mc7tu7YjskMgKSxE2bVzyySM+yynUMK7DVqPSfT8tbGi6JPXZu8kUoM0Zl39
-         PsGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796936925; x=1797541725;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=kuVIf+fYVbj+UmChhwz7oHvS2kyHGFOK4jjd1IuwzB0=;
-        b=K84AakWBkvPZpZbQXRJTtZU9cWbkGHm7DmrdpZ9qxVClelf6vgjG/12i41g6rEGXP3
-         BOoOOZdvkFm37YdaMEL2TPkXWWKj4qY4Z9t4kVL8obufLc90WL/CNQOIY8xoq9vA5v/0
-         XyLk20/am4ur/RyD7GTDZqGneX3y+B+0PGx8sJZaYEFtZj5ukVmuPXTJx2rvDwASev67
-         yzWZqR5yEKSJTDU0aeaMk5dzu96CRaATn8q0gRlwbU8Pjqz7AQafPUfx2J8pxj1ST05S
-         HOsxSrJiJ4FepzqLQv+mxQJNJNNUqWvtH4jEtY6WaOgdgM2ap2c0NGNxxQhRk1oW41EN
-         iXHg==
-X-Forwarded-Encrypted: i=1; AL+hErEb0iOw2/UdDWksHEU6Bbn+/3BKtZZNGqVFydbgRewwN2B4qSfK252Wgk96UccCYnVm2V0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQ+8VfE/9ZZWZKLkBn9e8dVjirI9+wFSLVj/VtrtUBM5zBnLLb
-	fS2gQp+gqFslpOQKN8Xy/3TCcVtouH9plzVts47duE2a1dat3kQoITG3bYidRIyRIOw=
-X-Gm-Gg: AZFdTZeRxhevZ+q8P6fHxGUOrF8fjL6SnPD/Vz1xZT3NELsntzlhTAk4gamTvKBDX+T
-	vct2+tFIRs1pp6CRBt6Zx1kSHIOMFgX1nXC3Iu2ZyXiiYC5jwCKGIGSiOnrOwWLxNp9kU6Gjv2A
-	zIrGZLKwr3kso31wFuFQ33eurmKDgEzh70YPhkMutDQdCcPbdWFC3LO0RvGQIbjnnzErBKYX89t
-	62d8F8xp4cT7+B2w0rw92wQRE2bPVT+h90x7wGPPOUA8yfRF9JxlQSPwq5DaJ+OziNXF8P73o0Q
-	bVKjUt1JLqIzZcToEZkjazCL4WjHHN+jCe/rub6XqyrskvkkmCQ/wIu5IBGeDAbS7jsP1BPzBRj
-	174zkhV+5f7mqpszJs4KF6MgE5zyjZgu1WH4eOg19Hi0Z0HHGE+hmDS0+IcuoCGcIVGa0o1FzVm
-	u6hLf+GcAYzgskdeh/OLsyN/XuktBazf0VINHupRXEoKJlO9mT+7Rwf6zvc7EhLgOh3CnomA/C2
-	nF+9zlvW6pm+Z1fZdwvDvHu9l62RyoeTyMCfQyHZjtiyYq8rjHrAnkoHa1APt0QY3r2HRSRK3lt
-	gRCuf99QPQZW/J973IVZ7vB4cu/zCXZ4GTgd1Hyeag0=
-X-Received: by 2002:a05:6a00:2d87:b0:8e1:9cd4:ce41 with SMTP id d2e1a72fcca58-8e7c40b8f15mr745728b3a.9.1796936925195;
-        Thu, 10 Dec 2026 13:08:45 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:71::])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f283f41bsm155280b3a.44.2026.12.10.13.08.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 13:08:44 -0800 (PST)
-Date: Thu, 10 Dec 2026 13:08:43 -0800
-From: Joe Damato <joe@dama.to>
-To: Antonio Quartulli <antonio@mandelbit.com>
-Cc: netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
-	mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com,
-	cratiu@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
-	john.fastabend@gmail.com, sdf@fomichev.me,
-	linux-rdma@vger.kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org, bjorn@kernel.org
-Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides
- ahead in the linear MPWQE path
-Message-ID: <axsU29oM2Fg2kNeG@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>,
-	Antonio Quartulli <antonio@mandelbit.com>, netdev@vger.kernel.org,
-	saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com,
-	leon@kernel.org, dtatulea@nvidia.com, cratiu@nvidia.com,
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
-	daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
-	sdf@fomichev.me, linux-rdma@vger.kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org, bjorn@kernel.org
-References: <20261104195241.1883539-1-antonio@mandelbit.com>
- <axnLW8wP1VYcqxLT@devvm20253.cco0.facebook.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Hp6lHheX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796938668;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ch81eroVHDv4n9hD84pZXaIYabgwtRJgg6BMn/gz+Qo=;
+	b=Hp6lHheXHdRdplmSWD3t7xnCjmbxqfmhOZFCHOYJ/r7E5ETNq1suMePkHVm9i2ABf5lwWu
+	QU76me4CZw1f9oOqg34AuL8Y0oyHMBBU/HJMoNPWIT0SNWpt+CB01qfxkUHoeTdpgDrExD
+	jhtQ63rwG+u5ZHKUL/40JJnll5srkYA=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-571-rP-B1DXBPZWv62PtpbwPqg-1; Thu,
+ 10 Dec 2026 21:37:44 +0000
+X-MC-Unique: rP-B1DXBPZWv62PtpbwPqg-1
+X-Mimecast-MFC-AGG-ID: rP-B1DXBPZWv62PtpbwPqg_1796938661
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 86FFF180035E;
+	Thu, 10 Dec 2026 21:37:40 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5059030002D3;
+	Thu, 10 Dec 2026 21:37:39 +0000 (UTC)
+Date: Thu, 10 Dec 2026 16:37:38 -0500
+From: Stefan Hajnoczi <stefanha@redhat.com>
+To: Stjepan Poljak <stjepan.poljak@gmail.com>
+Cc: Stefano Garzarella <sgarzare@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, bpf@vger.kernel.org,
+	netdev@vger.kernel.org, virtualization@lists.linux.dev,
+	kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 0/2] vsock: Let the host load BPF programs into the
+ guest
+Message-ID: <20261210213738.GC401640@shajnocz.csb>
+References: <20261210185254.555018-1-stjepan.poljak@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -115,23 +99,195 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axnLW8wP1VYcqxLT@devvm20253.cco0.facebook.com>
+In-Reply-To: <20261210185254.555018-1-stjepan.poljak@gmail.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On Wed, Dec 09, 2026 at 01:42:53PM -0800, Joe Damato wrote:
-> On Wed, Nov 04, 2026 at 08:52:41PM +0100, Antonio Quartulli wrote:
-> > Without cache injection (DDIO/SDCI), the first accesses to a received
-> > packet's headers and skb_shared_info are DRAM misses, and the
-> > net_prefetch() in mlx5e_skb_from_cqe_mpwrq_linear() is too late to hide
-> > them. This caps the packet rate of a queue.
+On Thu, Dec 10, 2026 at 07:52:52PM +0100, Stjepan Poljak wrote:
+> This series lets a VMM trace a guest kernel with BPF from the host. The
+> host sends bpf() commands over vsock, a loader built into the guest
+> kernel runs them, and the host reads the programs' ring buffers
+> straight from guest memory. Nothing runs in guest userspace, and events
+> cost the guest no exits and no copies.
+> 
+> At boot, after the late initcalls, and if the command line has
+> bpf_loader.enable=1, a kernel thread connects to the host on vsock port
+> 191 and answers requests in turn: run a bpf() command through
+> kern_sys_bpf(), as the light skeletons do; give a ring buffer's pages;
+> or close an fd a command returned. The protocol is in
+> include/uapi/linux/vsock_bpf.h.
+> 
+> For example, to load an empty fentry program, Hearth sends a le32
+> length of 164, then this request:
+> 
+>    off  field                     value
+>      0  op                        1    VSOCK_BPF_OP_BPF
+>      4  arg                       5    BPF_PROG_LOAD
+>      8  attr_size                 112
+>     12  nr_bufs                   2
+>     16  bufs[0].attr_off, .len    8, 16    insns
+>     24  bufs[1].attr_off, .len    16, 4    license
+>     32  attr: prog_type           26   BPF_PROG_TYPE_TRACING
+>           insn_cnt                2
+>           insns, license          0    filled in by the guest
+>           expected_attach_type    24   BPF_TRACE_FENTRY
+>           attach_btf_id           the BTF ID of the traced function
+>    144  buffer 0                  r0 = 0; exit
+>    160  buffer 1                  "GPL"
+> 
+> The loader copies the attr into a zeroed union bpf_attr, points insns
+> and license at the buffers, and calls kern_sys_bpf(). A shorter attr
+> reads as zeroes, and a longer one is taken if its tail is zero, as with
+> bpf().
+> 
+> A whole session, for one tp_btf program that writes each exec's comm
+> to a ring buffer:
+> 
+>   host (VMM)                              guest
+>                                           kthread: connect(2, 191)
+>             <---- vsock REQUEST ---------
+>             ----- vsock RESPONSE ------->
+>   BPF_MAP_CREATE, RINGBUF 64 KiB  ------>  kern_sys_bpf()
+>             <---- map_fd ----------------
+>   OP_RINGBUF map_fd  ------------------->  bpf_map_get_pages(),
+>                                            keeps a map reference
+>             <---- 18 page addresses -----
+>   BPF_PROG_LOAD, insns + "GPL"  -------->  kern_sys_bpf()
+>             <---- prog_fd ---------------
+>   BPF_RAW_TRACEPOINT_OPEN prog_fd  ----->  kern_sys_bpf()
+>             <---- link_fd ---------------
+> 
+>                     events: no messages, no exits
+>                                           exec -> program runs,
+>                                           record in the ring buffer
+>   reads the producer position,
+>   the record, and writes the
+>   consumer position, all in
+>   guest memory
+> 
+>   OP_CLOSE link_fd  -------------------->  close_fd(): detached
+>             <---- 0 ---------------------
+>   OP_CLOSE prog_fd  -------------------->  close_fd(): freed
+>             <---- 0 ---------------------
+> 
+> Each request and reply is a le32 length and the struct, one at a time.
+> The ring buffer's pages stay allocated, for later programs too, until
+> the host closes map_fd.
+> 
+> Patch 1 adds map_get_pages, a map operation that gives the struct pages
+> mmap() would map, in the same order; ring buffers implement it. Patch 2
+> is the loader.
+> 
+> Tested on x86-64 under KVM with Hearth [1], a small Rust VMM whose
+> vsock device is the host end:
+> 
+>  - tp_btf, fentry and fexit programs, several at once, sharing a ring
+>    buffer;
+>  - ring buffers of 64 KiB, 4 MiB and 64 MiB;
+>  - loading, attaching, detaching and unloading programs while the
+>    guest runs, from Hearth's QMP monitor; a reload is the new programs
+>    loaded and attached, then the old ones unloaded, and a load the
+>    verifier rejects leaves the running ones as they were;
+>  - cost per event in the guest, against a 671 ns getppid(): an empty
+>    fentry program adds 27 ns, fexit 45 ns, tp_btf/sys_enter 57 ns.
+> 
+> Prior work: Leonardi et al. [3] inject BPF programs from the host
+> through a guest agent on virtio-serial, which forwards their events;
+> virtio-trace [4] spliced ftrace pages to the host through a guest
+> agent too; and Joel Fernandes suggested the VMM pass BPF programs to
+> the guest for paravirtualised scheduling [5]. I found no loader in the
+> guest kernel.
+> 
+> Why not an agent, then? It needs no kernel change, but needs a working
+> guest userspace, starts only after init, can be killed, and copies
+> every event out. Nor is the guest's userspace always the host's to
+> change, as Joel Fernandes noted for Android guests [6]. Here the guest
+> kernel cooperates once, by building the loader in.
 
-BTW: I just noticed this patch was originally submit over a month ago. I have
-no idea, but my guess is that it aged out of patchwork (?) and you may need to
-resend, but I really dunno.
+Someone who can use this feature has a great deal of knowledge and
+control over the guest. I think this should be done in guest userspace.
+Production kernels probably won't build in this feature for security
+reasons either way.
 
-Before resending, you may wanna collect all the tags from this thread (esp
-Dragos') update the commit msg to add all the tags and cite the various
-performance numbers reported by people as evidence for getting this
-applied.
+> Questions:
+> 
+>  1. vsock, or a dedicated virtio device? I wrote that first [2]; it
+>     works the same, but needs a device ID and VMMs that implement it.
 
-IDK though maybe the netdev maintainers are just waiting on ack from some one
-or something? Not sure, but if it were me I'd probably resend.
+A protocol that runs over vsock makes sense to me since it is much
+simpler than adding a new virtio device type and there is no need to
+interface with a kernel driver subsystem here (e.g. net, audio, block,
+etc).
+
+>  2. The guest runs what whoever listens on the host's port 191 sends.
+>     The loader is built in but off unless the command line enables it,
+>     and its port, settable with bpf_loader.port, stays in the reserved
+>     range, which with vhost-vsock only a privileged host process can
+>     bind. Is that enough or should it refuse to run in confidential
+>     guests (TDX, SEV-SNP)? I haven't explored this topic deeper.
+
+Confidential guest memory is mostly encrypted, so the host won't be able
+to communicate via memory unless additional steps are taken to make the
+shared pages accessible to the host.
+
+It wouldn't hurt to refuse to start the vsock listener in certain
+situations (e.g. confidential guests, kernel lockdown?) just as an
+additional layer of defense in case someone accidentially enables it
+(this applies also if this feature is implemented as a guest userspace
+process).
+
+>  3. Is map_get_pages the right interface? I have gone through several
+>     iterations here and I may be a bit out of my depth with all the
+>     solutions, so I kept this one as a fair compromise. A scatterlist
+>     sounds natural here, but would suit a dedicated virtio device
+>     (question 1) better than vsock.
+> 
+> Limitations: built in only, as kern_sys_bpf() is in the BPF_INTERNAL
+> namespace; fds inside a bpf() attr are not checked against those the
+> loader created; one connection, with no reconnect, so programs do not
+> survive live migration; the verifier log is not returned, as it is
+> written with copy_to_user().
+> 
+> The code and changelogs were written with an AI coding assistant
+> (Claude Opus 5.5, in Claude Code), from my design and directions; I
+> have reviewed the code line-by-line and made several improvements from
+> the original. I know vsock and virtio well, but had not worked with
+> BPF's kernel internals before, so there I relied on the assistant more
+> than I would like: map_get_pages, the use of kern_sys_bpf(), and the
+> handling of the attr and the fds deserve a closer look from BPF
+> reviewers. The idea for this came over a weekend when I was thinking
+> of a solution to more easily trace Hearth guests (something I do often
+> for my technical writing).
+> 
+> Above all, I would like to know whether there is interest in having
+> something like this upstream, before I invest more time in it.
+> 
+> [1] https://github.com/StjepanPoljak/Hearth/tree/vsock-bpf
+> [2] https://github.com/StjepanPoljak/linux-virtio-bpf/compare/v7.4-rc1...virtio-bpf-fentry
+> [3] https://doi.org/10.3390/fi18100555
+> [4] https://lore.kernel.org/all/20120724023657.6600.52706.stgit@ltc189.sdl.hitachi.co.jp/
+> [5] https://lore.kernel.org/all/CAEXW_YR5weKdRD3DfJCUPr4eyXtj=HgTqw0=oV_0Kh2VDVhDdg@mail.gmail.com/
+> [6] https://lore.kernel.org/all/6595bee6.e90a0220.57b35.76e9@mx.google.com/
+> 
+> Stjepan Poljak (2):
+>   bpf: Add a map_get_pages map operation
+>   vsock: Add an experimental BPF loader for the host
+> 
+>  .../admin-guide/kernel-parameters.txt         |  16 +
+>  include/linux/bpf.h                           |  10 +
+>  include/uapi/linux/vsock_bpf.h                |  78 +++++
+>  kernel/bpf/ringbuf.c                          |  16 +
+>  kernel/bpf/syscall.c                          |  12 +
+>  net/vmw_vsock/Kconfig                         |  11 +
+>  net/vmw_vsock/Makefile                        |   1 +
+>  net/vmw_vsock/bpf_loader.c                    | 308 ++++++++++++++++++
+>  8 files changed, 452 insertions(+)
+>  create mode 100644 include/uapi/linux/vsock_bpf.h
+>  create mode 100644 net/vmw_vsock/bpf_loader.c
+> 
+> 
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> -- 
+> 2.53.0
+> 
+> 
+
