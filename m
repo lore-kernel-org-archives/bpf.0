@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796929146;
-	b=fsmGNaPmZBe+gOFfaVN+jfyW1y4Lku+Q1JI5rZljeR50y3lgWMvOyDqqZexfrkmeqi7Z
-	 o0x4JY3sj8QdKnIeX1eFcIiGzuwV+TBR8J4uhRXtoBeuxcVFgNQ606RgUcXO/tYHlUr4+
-	 12bf/z4FHn5el4fIkUDxaHQrKB+ZNbi1rl65fYvKpOdxgTyUC+JbbtN/R5hqOIpHt9u1u
-	 o1b3KTrEBn2zUFppKRNXdtqrYJ6fR/PlzTFnGBFLU/EzzzCWTLyTocgyvJhVS5qBqbyRe
-	 C9zpKYRsMVSzTGVu1IOQKL2ZblNgS+KEIxYy9x0nPlplK8UpnSlDpZWoTNANwnoW8KA==
+	t=1796929143;
+	b=R8f6uWzou2t96mPgUeueh/Hyb+FO/Spk2L2h/kS2fOkFXG9Z9g+SFzkV0UQQnMNi5bwd
+	 8MrzsjFfjgokP4+mgwMrbnjmjiBRuuBKwpLefyjc1CYO396Z97kIwemrtprS4DF5j2FMb
+	 utQfaEQV42BgcjZqjU9ryzPONTsvE0s4Sq+88RyHuOGkSjoQfnn8xwjYc9mKssI8R+18c
+	 9Xnpoln5FXFv1U4fA49pQ5OO2AQBhN/3XbMSfCqUHnB3T0kpsF1Mi9d+3+qRRf3N6oDAF
+	 y3X7lrt6pBT3hJhLG4ncjC8Of4+xKQDyG8N999N5vErmjvdmi7DvOQN0xu2BMOfb3Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929143;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=6eqCDHwVZQ5X3I9GDlIV4SS+XfyfSRiEL435i1SmP0o=;
-	b=lVnNk4c3RAmd8tTocWeqh/2qGCH/K0H0mNueeAbvHGVo23B4Pmc+BXqkI7ZcjUOq/fTk
-	 f23OiUf3GUVkC3RmJDJ9B2vsZDeQaJYAq4DMMnc8uPALYm7uXAEjzIIzMfHojCajIgAoF
-	 LJ/HhCLn8vbF/xWlVTL0JTXEtmZhUpRTuSA0rx+6Moujh3qQAMYE8Qi/f54gaZ2wqEhWB
-	 5UccxLYq5LNlQFIgflF7RZqUkF+UU3+2MfsQwQCDFIbTlZfQ8l16FVkZLRoviy1+FPIXi
-	 a7PrjF8G0KM76Jvfl3nfjutDznLDd2Gc1fuWCUvUW/u6HqMU78JgXEXgZwA7EWxWxtA==
+	bh=7vLdnjFq/+EnxXNoCm1RLzg9t1fPssYxWLplPZ2paXc=;
+	b=L1c7NQOvXnFioin+MDrmTftnAiYWMc35MAgaAsUvNWMWWWxYr9x390yqcGtTlLHTc68d
+	 ujIcXuftK9oPC22HtaWasN+sSFf8FmzjH7FMWStKF1NM366a29PPSvXbj/V0aJGMKcvEd
+	 WdjY3L2+FkNfpHPEaRv9NLKdq9w5MJJcuMkOyBeVVLxTqStnAMsvgIkRrTH6M7EYM++Vu
+	 us6zWOiBv/Cd5ca3Dyd60Bdu1yphHCyF16KWkhPDDCvdk8GMlJbitL9sBEnIxZV4vdjoT
+	 yb33GiL0fyJ/qaGJdYS+QeAzCImMZ9tar7bxkTYH8qJm8aXvsqt9e0kYRFq16TjlW2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z6PMg3/n";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Rt8OySd/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9887C606A334;
-	Thu, 10 Dec 2026 18:59:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F25606A32D;
+	Thu, 10 Dec 2026 18:59:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6PMg3/n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42D071F00936;
-	Thu, 10 Dec 2026 18:59:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rt8OySd/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46F801F0092B;
+	Thu, 10 Dec 2026 18:59:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796929146;
-	bh=6eqCDHwVZQ5X3I9GDlIV4SS+XfyfSRiEL435i1SmP0o=;
+	s=k20260515; t=1796929142;
+	bh=7vLdnjFq/+EnxXNoCm1RLzg9t1fPssYxWLplPZ2paXc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Z6PMg3/n3Zxv6TiN+hctDAjj5rC+8fDRrlBQef7iLlRNoZzsn7PpQ8FIMtoqkWBEw
-	 d7MBVqd87/7DBiKCwDilsmLIVB6RUCgKWdihLGKiO05UL5piTqw8IgBXxdiNrVM56m
-	 DB9sGArXeNGPbFxfwRDJc8TiI2IKQTSJo5WhdJRdT7+bbBb/bPans97LNbDdjxlnOS
-	 romt189paAlPvTl+Pt5WrShdWgDWNEieear6u0IxkUzncXNHbLQAf2GAXl8kUMgKV3
-	 CTSu1TLZlKmEZAHXM0ltV/4fxsQI9RqUPH3glMLMetD2CzNTlSvPaWDpq6aCxhmQL3
-	 qppJS39ZApziw==
-Subject: Re: [PATCH net-next v2 05/10] selftests/bpf: Test passing metadata to
- sock_ops and LSM hooks
+	b=Rt8OySd/qvNLp9X0OFtvqArxGT+83Ky6HZ4nfIZafyWuXziw3uxkBv9C/6etiVyNj
+	 XrjWV36/9gTELJFEDLet9S/p98xtnh0C3u+5yr2+RJJvC2Rx6BWQRt+/5n5Nri5mpc
+	 tce0mu1ThPfeGzRV09WlhdjOq5nUmcOrZAy40cVdQY3rElX3OYsS9sMynUGv0MH8XC
+	 ry0EtydcvUJlKuZG7FG71GrdLQOUdGdgVrbS+9+qsKc2kjP4Vrca5n41Ov7K5yCAV5
+	 CaTPm+wjUmiWk8zANPYNi5+Ohb29DGw0wMkBG6eXpGCo+H1x/FhHrIdpuSr7BnOE/G
+	 lY/ffMT2CfgjA==
+Subject: Re: [PATCH net-next v2 03/10] selftests/bpf: Test passing metadata
+ across veth and GRE
 From: netdev-bot+sashiko@kernel.org
 To: jakub@cloudflare.com
 Cc: netdev@vger.kernel.org, ast@kernel.org, kuba@kernel.org, kuniyu@google.com,
@@ -51,11 +51,11 @@ Cc: netdev@vger.kernel.org, ast@kernel.org, kuba@kernel.org, kuniyu@google.com,
  song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
  emil@etsalapatis.com, davem@davemloft.net, horms@kernel.org, hawk@kernel.org,
  willemdebruijn.kernel@gmail.com, edumazet@kernel.org
-Date: Thu, 10 Dec 2026 18:59:04 +0000
-Message-ID: <179692914485.3148.12319433590766488890@kernel.org>
-In-Reply-To: <20261207-bpf-meta-gated-tracepoints-v2-5-2a3082d3420e@cloudflare.com>
-References: <20261207-bpf-meta-gated-tracepoints-v2-5-2a3082d3420e@cloudflare.com>
-X-sashiko-severity: Medium
+Date: Thu, 10 Dec 2026 18:59:00 +0000
+Message-ID: <179692914080.3148.1040312736033663979@kernel.org>
+In-Reply-To: <20261207-bpf-meta-gated-tracepoints-v2-3-2a3082d3420e@cloudflare.com>
+References: <20261207-bpf-meta-gated-tracepoints-v2-3-2a3082d3420e@cloudflare.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -68,257 +68,197 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] selftests/bpf: stack overflow on 32-bit userspace from void *
-  map key
-- [Low] In this patch, test_skb_trace__tcp_ingress() in
-  tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c adds…
-- [Low] test_skb_trace__tcp_ingress() in
-  tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c declares…
-- [Low] The comment on tc_meta_write_port() in
-  tools/testing/selftests/bpf/progs/test_xdp_meta.c says "Write metadata…
+- [Low] The new subtests' comments name a mechanism the tests do not use.
+- [Low] In progs/test_xdp_meta.c, the comment above tc_meta_read says
+  "Read test metadata stashed in the meta_map on the same hook".
+- [Low] bpf: 32-bit stack overflow in is_map_empty() and
+  reset_skb_trace_test_state()
 
 --
 
-selftests/bpf: Test passing metadata to sock_ops and LSM hooks
+selftests/bpf: Test passing metadata across veth and GRE
 
-This patch extends the metadata cross-hook tests to the TCP ingress path.
-A TC ingress program on loopback tags the skb. The stashed metadata is
-then read back from a sock_ops program at
-BPF_SOCK_OPS_PASSIVE_ESTABLISHED_CB and from the LSM
-inet_conn_established hook.
+This adds two subtests to skb_trace_basic. Both stash metadata at TC
+egress and read it back at TC ingress after the packet crosses device
+boundaries. survives_veth uses a veth pair between two netns, and
+survives_gre uses two gretap endpoints over loopback. The gated skb
+tracepoints reclaim the stash once the packet is freed.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/socket_helpers.h b/tools/testing/selftests/bpf/prog_tests/socket_helpers.h
-> index 4a570998612d3..1ed38628e4319 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/socket_helpers.h
-> +++ b/tools/testing/selftests/bpf/prog_tests/socket_helpers.h
-> @@ -3,6 +3,7 @@
->  #ifndef __SOCKET_HELPERS__
->  #define __SOCKET_HELPERS__
->  
-> +#include <error.h>
->  #include <sys/un.h>
->  #include <linux/vm_sockets.h>
->  
 > diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c b/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
-> index aa1935af10455..4d2ae0cb813cf 100644
+> index 6adbe31cdf707..c32b6e89d6360 100644
 > --- a/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
 > +++ b/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
-> @@ -3,6 +3,7 @@
->  #include <network_helpers.h>
->  #include <linux/ipv6.h>
->  #include <arpa/inet.h>
-> +#include "socket_helpers.h"
-
-[Severity: Low]
-This isn't a bug, but is anything from socket_helpers.h used in this
-patch?
-
-test_skb_trace__tcp_ingress() only calls start_server(),
-get_socket_local_port() and connect_to_fd(), which come from
-network_helpers.h, plus accept(), close() and usleep() from libc.
-
-The commit message also doesn't mention the <error.h> addition to the
-shared socket_helpers.h header. That addition makes the header
-self-contained for the FAIL_ERRNO / error_at_line() users.
-
-Later in the series, the sk_skb stream verdict test uses create_pair(),
-recv_timeout() and IO_TIMEOUT_SEC, so the final tree is fine. Would it be
-cleaner to move both the include and the <error.h> hunk into that later
-patch, where they are first needed?
-
->  #include "test_xdp_context_test_run.skel.h"
->  #include "test_xdp_meta.skel.h"
->  
-> @@ -1081,6 +1082,114 @@ static void test_skb_trace__udp(struct test_xdp_meta *skel, const char *name,
->  	netns_free(ns);
->  }
->  
-> +enum tcp_reader_type {
-> +	READER_SKOPS,
-> +	READER_LSM,
-> +};
-> +
-> +/* Test metadata passing across TC ingress -> TCP reader hook */
-> +static void test_skb_trace__tcp_ingress(struct test_xdp_meta *skel, const char *name,
-> +					enum tcp_reader_type reader)
-> +{
-> +	LIBBPF_OPTS(bpf_tc_hook, tc_hook,
-> +		    .ifindex = 1 /* IFINDEX_LO */,
-> +		    .attach_point = BPF_TC_INGRESS);
-> +	LIBBPF_OPTS(bpf_tc_opts, tc_opts, .handle = 1, .priority = 1);
-> +	struct bpf_link *reader_link = NULL, *copy_link = NULL;
 
 [ ... ]
 
-> +	close(conn_fd);
-> +cleanup_client:
-> +	close(client_fd);
-> +cleanup_reader:
-> +	bpf_link__destroy(copy_link);
+> @@ -749,6 +753,192 @@ static void test_skb_trace__tuntap(struct test_xdp_meta *skel)
+>  	bpf_link__destroy(link);
+>  }
+>
+> +/* Test if skb_ext survives veth cross-netns forward */
+> +static void test_skb_trace__veth(struct test_xdp_meta *skel)
 
 [Severity: Low]
-Is copy_link a leftover from an earlier version of this test?
+Is skb_ext the right term for this comment? These subtests don't seem to
+use an skb extension at all.
 
-In test_skb_trace__tcp_ingress() it is initialized to NULL and never
-assigned. That makes bpf_link__destroy(copy_link) a no-op on every run of
-the tc_to_lsm and tc_to_skops subtests. It is still unused at the end of
-the series. Could the variable and the destroy call be dropped?
+tc_meta_write()->write_meta() stores the metadata in meta_map, keyed by
+the skb pointer. It then tags the skb with bpf_trace_skb():
 
-> +	bpf_link__destroy(reader_link);
-> +cleanup_tc:
-> +	bpf_tc_hook_destroy(&tc_hook);
+tools/testing/selftests/bpf/progs/test_xdp_meta.c:write_meta() {
+	if (bpf_map_update_elem(map, &ctx, &meta_want, BPF_NOEXIST))
+		return;
+	if (bpf_trace_skb(ctx, 0))
+		return;
+    ...
+}
+
+tc_meta_read() looks the entry up with bpf_map_lookup_elem(&meta_map, &ctx).
+The tp_btf/skb_release program skb_free deletes it.
+
+The commit message gets this right ("Stash metadata ... relying on the
+gated skb tracepoints to reclaim the stash"). Also, veth forwarding and
+GRE encap/decap both scrub the skb, and scrubbing resets skb extensions.
+So an skb_ext based design would fail on exactly the paths these tests
+cover.
+
+test_skb_trace__gre() uses the same wording in three places:
+
+    /* Test if skb_ext survives GRE tunnel encap+decap */
+    /* Write skb_ext on TC egress on GRE tx */
+    /* Read skb_ext on TC ingress on GRE rx */
+
+Could these comments describe the meta_map stash and the bpf_trace_skb()
+tag instead? The wording is still there at the end of the series.
+
+> +{
+> +	LIBBPF_OPTS(bpf_tc_hook, tx_hook, .attach_point = BPF_TC_EGRESS);
+> +	LIBBPF_OPTS(bpf_tc_opts, tx_opts, .handle = 1, .priority = 1);
+> +	LIBBPF_OPTS(bpf_tc_hook, rx_hook, .attach_point = BPF_TC_INGRESS);
+> +	LIBBPF_OPTS(bpf_tc_opts, rx_opts, .handle = 1, .priority = 1);
 
 [ ... ]
 
-> diff --git a/tools/testing/selftests/bpf/progs/test_xdp_meta.c b/tools/testing/selftests/bpf/progs/test_xdp_meta.c
-> index cb0fb53d9a308..dfaa181e1cb67 100644
-> --- a/tools/testing/selftests/bpf/progs/test_xdp_meta.c
-> +++ b/tools/testing/selftests/bpf/progs/test_xdp_meta.c
-> @@ -763,6 +763,74 @@ int cgrp_meta_read(struct __sk_buff *ctx)
->  	return 1;
->  }
->  
-> +__be16 target_port;
+> +	rx_hook.ifindex = rx_ifindex;
+> +	ret = bpf_tc_hook_create(&rx_hook);
+> +	if (!ASSERT_OK(ret, "bpf_tc_hook_create rx"))
+> +		goto close;
 > +
-> +#define TCPV4_HDR_OFF	(sizeof(struct ethhdr) + sizeof(struct iphdr))
-> +#define TCPV4_SPORT_OFF	(TCPV4_HDR_OFF + offsetof(struct tcphdr, source))
-> +#define TCPV4_DPORT_OFF	(TCPV4_HDR_OFF + offsetof(struct tcphdr, dest))
-> +
-> +/* Write metadata on TCP packets to/from target_port */
-> +SEC("tc")
-> +int tc_meta_write_port(struct __sk_buff *ctx)
-> +{
-> +	__be16 sport, dport;
-> +
-> +	if (ctx->protocol != __bpf_constant_htons(ETH_P_IP))
-> +		return TC_ACT_UNSPEC;
-> +	if (bpf_skb_load_bytes(ctx, TCPV4_SPORT_OFF, &sport, sizeof(sport)))
-> +		return TC_ACT_UNSPEC;
+> +	rx_opts.prog_fd = bpf_program__fd(skel->progs.tc_meta_read);
+> +	ret = bpf_tc_attach(&rx_hook, &rx_opts);
+> +	if (!ASSERT_OK(ret, "bpf_tc_attach rx"))
+> +		goto close;
 
 [Severity: Low]
-The comment says this writes metadata on TCP packets, but does
-tc_meta_write_port() actually filter on TCP?
+In progs/test_xdp_meta.c, the comment above tc_meta_read() reads:
 
-The only check is ctx->protocol == ETH_P_IP. After that, two 16-bit
-words are read at fixed offsets that assume a 20-byte IPv4 header.
-Neither iph->protocol == IPPROTO_TCP nor iph->ihl == 5 is checked.
+    /* Read test metadata stashed in the meta_map on the same hook */
 
-So any IPv4 packet with matching bytes at those offsets would go through
-write_meta(), for example UDP to the same port number. A TCP packet with
-IP options would be read at the wrong offsets.
+That was true for the tuntap subtest. There, __test_tuntap() attaches
+tc_meta_write at prio 1 and tc_meta_read at prio 2 on the same
+BPF_TC_INGRESS hook of tap0.
 
-In the current subtests each run gets its own fresh netns, so the only
-loopback traffic is the test's own TCP connection. The later sk_skb
-stream verdict test reuses this program unchanged.
+In this subtest the reader is on BPF_TC_INGRESS of skb_trace_veth0 in
+the skb_trace_rx netns. The writer is on BPF_TC_EGRESS of skb_trace_veth1
+in the skb_trace_tx netns. test_skb_trace__gre() also splits them, with
+the writer on gre_tx egress and the reader on gre_rx ingress.
 
-Would it make sense to either add the IPPROTO_TCP / ihl checks, or
-reword the comment so it matches what the program checks?
-
-> +	if (bpf_skb_load_bytes(ctx, TCPV4_DPORT_OFF, &dport, sizeof(dport)))
-> +		return TC_ACT_UNSPEC;
-> +	if (sport != target_port && dport != target_port)
-> +		return TC_ACT_UNSPEC;
-> +
-> +	write_meta(ctx, &meta_map);
-> +
-> +	return TC_ACT_UNSPEC;
-> +}
+Should the tc_meta_read() comment be updated now that the program also
+runs on a different hook and device from the writer? It is unchanged at
+the end of the series.
 
 [ ... ]
 
-> @@ -1081,6 +1082,114 @@ static void test_skb_trace__udp(struct test_xdp_meta *skel, const char *name,
->  	netns_free(ns);
+> @@ -749,6 +753,192 @@ static void test_skb_trace__tuntap(struct test_xdp_meta *skel)
+>  	bpf_link__destroy(link);
 >  }
 >  
-> +enum tcp_reader_type {
-> +	READER_SKOPS,
-> +	READER_LSM,
-> +};
-> +
-> +/* Test metadata passing across TC ingress -> TCP reader hook */
-> +static void test_skb_trace__tcp_ingress(struct test_xdp_meta *skel, const char *name,
-> +					enum tcp_reader_type reader)
+> +/* Test if skb_ext survives veth cross-netns forward */
+> +static void test_skb_trace__veth(struct test_xdp_meta *skel)
 > +{
-> +	LIBBPF_OPTS(bpf_tc_hook, tc_hook,
-> +		    .ifindex = 1 /* IFINDEX_LO */,
-> +		    .attach_point = BPF_TC_INGRESS);
-> +	LIBBPF_OPTS(bpf_tc_opts, tc_opts, .handle = 1, .priority = 1);
-> +	struct bpf_link *reader_link = NULL, *copy_link = NULL;
-> +	struct bpf_link *tp_link = NULL;
-> +	struct netns_obj *ns = NULL;
-> +	int server_fd;
-> +	int cgroup_fd;
-> +	int client_fd;
-> +	int conn_fd;
-> +	int port;
+> +	LIBBPF_OPTS(bpf_tc_hook, tx_hook, .attach_point = BPF_TC_EGRESS);
+> +	LIBBPF_OPTS(bpf_tc_opts, tx_opts, .handle = 1, .priority = 1);
+> +	LIBBPF_OPTS(bpf_tc_hook, rx_hook, .attach_point = BPF_TC_INGRESS);
+> +	LIBBPF_OPTS(bpf_tc_opts, rx_opts, .handle = 1, .priority = 1);
+> +	struct netns_obj *rx_ns = NULL, *tx_ns = NULL;
+> +	struct bpf_link *put_link = NULL;
+> +	struct nstoken *nstoken = NULL;
+> +	int rx_ifindex, tx_ifindex;
 > +	int ret;
 > +	int i;
 > +
 > +	reset_skb_trace_test_state(skel);
 > +
-> +	ns = netns_new(name, true);
-> +	if (!ASSERT_OK_PTR(ns, "netns_new"))
+> +	put_link = bpf_program__attach(skel->progs.skb_free);
+> +	if (!ASSERT_OK_PTR(put_link, "put_attach"))
 > +		return;
 > +
-> +	tp_link = bpf_program__attach(skel->progs.skb_free);
-> +	if (!ASSERT_OK_PTR(tp_link, "tp_attach"))
-> +		goto cleanup_netns;
+> +	tx_ns = netns_new(SKB_TRACE_TX_NETNS, false);
+> +	if (!ASSERT_OK_PTR(tx_ns, "create tx_ns"))
+> +		goto close;
 > +
-> +	cgroup_fd = test__join_cgroup("/skb_ext_tcp");
-> +	if (!ASSERT_GE(cgroup_fd, 0, "join_cgroup"))
-> +		goto cleanup_tp;
+> +	rx_ns = netns_new(SKB_TRACE_RX_NETNS, false);
+> +	if (!ASSERT_OK_PTR(rx_ns, "create rx_ns"))
+> +		goto close;
 > +
-> +	server_fd = start_server(AF_INET, SOCK_STREAM, "127.0.0.1", 0, 0);
-> +	if (!ASSERT_GE(server_fd, 0, "start_server"))
-> +		goto cleanup_cgroup;
+> +	SYS(close, "ip link add " SKB_TRACE_RX_NAME " netns " SKB_TRACE_RX_NETNS
+> +	    " type veth peer name " SKB_TRACE_TX_NAME " netns " SKB_TRACE_TX_NETNS);
 > +
-> +	port = get_socket_local_port(server_fd);
-> +	if (!ASSERT_GE(port, 0, "get_port"))
-> +		goto cleanup_server;
+> +	/* Setup RX side: TC ingress reader */
+> +	nstoken = open_netns(SKB_TRACE_RX_NETNS);
+> +	if (!ASSERT_OK_PTR(nstoken, "setns rx_ns"))
+> +		goto close;
 > +
-> +	skel->bss->target_port = port;
+> +	SYS(close, "ip link set dev " SKB_TRACE_RX_NAME " up");
 > +
-> +	ret = bpf_tc_hook_create(&tc_hook);
-> +	if (!ASSERT_OK(ret, "bpf_tc_hook_create"))
-> +		goto cleanup_server;
+> +	rx_ifindex = if_nametoindex(SKB_TRACE_RX_NAME);
+> +	if (!ASSERT_GT(rx_ifindex, 0, "if_nametoindex rx"))
+> +		goto close;
 > +
-> +	tc_opts.prog_fd = bpf_program__fd(skel->progs.tc_meta_write_port);
-> +	ret = bpf_tc_attach(&tc_hook, &tc_opts);
-> +	if (!ASSERT_OK(ret, "bpf_tc_attach"))
-> +		goto cleanup_tc;
+> +	rx_hook.ifindex = rx_ifindex;
+> +	ret = bpf_tc_hook_create(&rx_hook);
+> +	if (!ASSERT_OK(ret, "bpf_tc_hook_create rx"))
+> +		goto close;
 > +
-> +	switch (reader) {
-> +	case READER_SKOPS:
-> +		reader_link = bpf_program__attach_cgroup(skel->progs.skops_meta_read,
-> +							 cgroup_fd);
-> +		if (!ASSERT_OK_PTR(reader_link, "attach_skops"))
-> +			goto cleanup_reader;
-> +		break;
-> +	case READER_LSM:
-> +		reader_link = bpf_program__attach_lsm(skel->progs.lsm_meta_read);
-> +		if (!ASSERT_OK_PTR(reader_link, "attach_lsm"))
-> +			goto cleanup_reader;
-> +		break;
-> +	}
+> +	rx_opts.prog_fd = bpf_program__fd(skel->progs.tc_meta_read);
+> +	ret = bpf_tc_attach(&rx_hook, &rx_opts);
+> +	if (!ASSERT_OK(ret, "bpf_tc_attach rx"))
+> +		goto close;
 > +
-> +	client_fd = connect_to_fd(server_fd, 0);
-> +	if (!ASSERT_GE(client_fd, 0, "connect"))
-> +		goto cleanup_reader;
+> +	close_netns(nstoken);
 > +
-> +	conn_fd = accept(server_fd, NULL, NULL);
-> +	if (!ASSERT_GE(conn_fd, 0, "accept"))
-> +		goto cleanup_client;
+> +	/* Setup TX side: TC egress writer */
+> +	nstoken = open_netns(SKB_TRACE_TX_NETNS);
+> +	if (!ASSERT_OK_PTR(nstoken, "setns tx_ns"))
+> +		goto close;
+> +
+> +	SYS(close, "ip link set dev " SKB_TRACE_TX_NAME " up");
+> +
+> +	tx_ifindex = if_nametoindex(SKB_TRACE_TX_NAME);
+> +	if (!ASSERT_GT(tx_ifindex, 0, "if_nametoindex tx"))
+> +		goto close;
+> +
+> +	tx_hook.ifindex = tx_ifindex;
+> +	ret = bpf_tc_hook_create(&tx_hook);
+> +	if (!ASSERT_OK(ret, "bpf_tc_hook_create tx"))
+> +		goto close;
+> +
+> +	tx_opts.prog_fd = bpf_program__fd(skel->progs.tc_meta_write);
+> +	ret = bpf_tc_attach(&tx_hook, &tx_opts);
+> +	if (!ASSERT_OK(ret, "bpf_tc_attach tx"))
+> +		goto close;
+> +
+> +	skel->bss->test_pass = false;
+> +
+> +	ret = send_test_packet(tx_ifindex);
+> +	if (!ASSERT_OK(ret, "send_test_packet"))
+> +		goto close;
 > +
 > +	/* Poll every 10 msec up to 1 sec */
 > +	for (i = 0; i < 100 && !skel->bss->test_pass; i++)
@@ -331,53 +271,134 @@ reword the comment so it matches what the program checks?
 > +	ASSERT_EQ(skel->bss->tracked_count, 0, "tracked_count");
 > +	ASSERT_TRUE(is_map_empty(skel->maps.meta_map), "stash drained");
 > +
-> +	close(conn_fd);
-> +cleanup_client:
-> +	close(client_fd);
-> +cleanup_reader:
-> +	bpf_link__destroy(copy_link);
-> +	bpf_link__destroy(reader_link);
-> +cleanup_tc:
-> +	bpf_tc_hook_destroy(&tc_hook);
-> +cleanup_server:
-> +	close(server_fd);
-> +cleanup_cgroup:
-> +	close(cgroup_fd);
-> +cleanup_tp:
-> +	bpf_link__destroy(tp_link);
-> +cleanup_netns:
+> +close:
+> +	bpf_link__destroy(put_link);
+> +	close_netns(nstoken);
+> +	netns_free(rx_ns);
+> +	netns_free(tx_ns);
+> +}
+> +
+> +/* Test if skb_ext survives GRE tunnel encap+decap */
+> +static void test_skb_trace__gre(struct test_xdp_meta *skel)
+> +{
+> +	LIBBPF_OPTS(bpf_tc_hook, tx_hook, .attach_point = BPF_TC_EGRESS);
+> +	LIBBPF_OPTS(bpf_tc_opts, tx_opts, .handle = 1, .priority = 1);
+> +	LIBBPF_OPTS(bpf_tc_hook, rx_hook, .attach_point = BPF_TC_INGRESS);
+> +	LIBBPF_OPTS(bpf_tc_opts, rx_opts, .handle = 1, .priority = 1);
+> +	struct bpf_link *put_link = NULL;
+> +	struct netns_obj *ns = NULL;
+> +	int tx_ifindex;
+> +	int rx_ifindex;
+> +	int ret;
+> +	int i;
+> +
+> +	reset_skb_trace_test_state(skel);
+> +
+> +	put_link = bpf_program__attach(skel->progs.skb_free);
+> +	if (!ASSERT_OK_PTR(put_link, "put_attach"))
+> +		return;
+> +
+> +	ns = netns_new("gre_test", true);
+> +	if (!ASSERT_OK_PTR(ns, "netns_new"))
+> +		goto close;
+> +
+> +	/* Setup: gre_tx -> lo -> gre_rx */
+> +	SYS(close, "ip link set lo up");
+> +	SYS(close, "ip link add gre_tx type gretap"
+> +	    " local 127.0.0.1 remote 127.0.0.2");
+> +	SYS(close, "ip link set gre_tx up");
+> +	SYS(close, "ip addr add 127.0.0.2/8 dev lo");
+> +	SYS(close, "ip link add gre_rx type gretap"
+> +	    " local 127.0.0.2 remote 127.0.0.1");
+> +	SYS(close, "ip link set gre_rx up");
+> +
+> +	/* Write skb_ext on TC egress on GRE tx */
+> +	tx_ifindex = if_nametoindex("gre_tx");
+> +	if (!ASSERT_GT(tx_ifindex, 0, "tx_ifindex"))
+> +		goto close;
+> +
+> +	tx_hook.ifindex = tx_ifindex;
+> +	ret = bpf_tc_hook_create(&tx_hook);
+> +	if (!ASSERT_OK(ret, "tx_hook_create"))
+> +		goto close;
+> +
+> +	tx_opts.prog_fd = bpf_program__fd(skel->progs.tc_meta_write);
+> +	ret = bpf_tc_attach(&tx_hook, &tx_opts);
+> +	if (!ASSERT_OK(ret, "tx_attach"))
+> +		goto close;
+> +
+> +	/* Read skb_ext on TC ingress on GRE rx */
+> +	rx_ifindex = if_nametoindex("gre_rx");
+> +	if (!ASSERT_GT(rx_ifindex, 0, "rx_ifindex"))
+> +		goto close;
+> +
+> +	rx_hook.ifindex = rx_ifindex;
+> +	ret = bpf_tc_hook_create(&rx_hook);
+> +	if (!ASSERT_OK(ret, "rx_hook_create"))
+> +		goto close;
+> +
+> +	rx_opts.prog_fd = bpf_program__fd(skel->progs.tc_meta_read);
+> +	ret = bpf_tc_attach(&rx_hook, &rx_opts);
+> +	if (!ASSERT_OK(ret, "rx_attach"))
+> +		goto close;
+> +
+> +	/* Then use send_test_packet on GRE tx */
+> +	skel->bss->test_pass = false;
+> +
+> +	ret = send_test_packet(tx_ifindex);
+> +	if (!ASSERT_OK(ret, "send_test_packet"))
+> +		goto close;
+> +
+> +	/* Poll every 10 msec up to 1 sec */
+> +	for (i = 0; i < 100 && !skel->bss->test_pass; i++)
+> +		usleep(10000);
+> +	ASSERT_TRUE(skel->bss->test_pass, "test_pass");
+> +
+> +	/* Wait for all tracked skbs to be freed */
+> +	for (i = 0; i < 100 && skel->bss->tracked_count > 0; i++)
+> +		usleep(10000);
+> +	ASSERT_EQ(skel->bss->tracked_count, 0, "tracked_count");
+> +	ASSERT_TRUE(is_map_empty(skel->maps.meta_map), "stash drained");
+> +
+> +close:
+> +	bpf_link__destroy(put_link);
 > +	netns_free(ns);
 > +}
 > +
->  void test_skb_trace_cross_hook(void)
+>  void test_skb_trace_basic(void)
 >  {
 >  	struct test_xdp_meta *skel = NULL;
 
-[Severity: Medium]
-This isn't new in this patch, but the new subtests also call
-reset_skb_trace_test_state() and is_map_empty(). Does the key buffer
-in those helpers match the size of the meta_map key?
+[Severity: Low]
+These new subtests add two more callers of reset_skb_trace_test_state()
+and is_map_empty(). Both helpers were added earlier in the series, and
+both look wrong for 32-bit builds of test_progs.
 
-On the BPF side, meta_map uses __type(key, struct __sk_buff *). BPF
-pointers are always 8 bytes, so libbpf sizes the map with key_size = 8.
-Both userspace helpers declare the key as void *key and pass &key to
-bpf_map_get_next_key() and bpf_map_delete_elem().
+meta_map in progs/test_xdp_meta.c is declared with
+__type(key, struct __sk_buff *). The BPF target is always 64-bit, so
+the map is created with key_size == 8 whatever the host is.
 
-On 32-bit userspace, sizeof(void *) is 4. map_get_next_key() in
-kernel/bpf/syscall.c does copy_to_user() of map->key_size bytes, so it
-writes 8 bytes into the 4-byte stack slot. bpf_map_delete_elem() then
-reads 4 bytes past it.
+On the userspace side, both helpers put a void *key on the stack and
+pass &key to bpf_map_get_next_key(). map_get_next_key() in
+kernel/bpf/syscall.c copies map->key_size bytes back into that buffer.
+With a 32-bit test_progs, sizeof(void *) is 4, so whenever meta_map has
+an entry the kernel writes 4 bytes past key. The same &key is then
+passed to bpf_map_delete_elem() in reset_skb_trace_test_state(), which
+reads 8 bytes from it.
 
-That corrupts the test_progs stack, or trips the stack protector,
-whenever meta_map is not empty when either helper runs. With these
-subtests that can happen at the start of tc_to_skops. tc_to_lsm closes
-conn_fd and client_fd while tc_meta_write_port is still attached, so
-the teardown segments can be stashed in meta_map.
+The happy path is fine because the map is empty. The problem shows up
+in exactly the cases these helpers exist for:
 
-Would declaring the key as __u64 in both helpers be enough here, or
-would you rather size the buffer from bpf_map__key_size()? Since the
-helpers come from an earlier patch in the series, the fix probably
-belongs there.
+- reset_skb_trace_test_state() draining entries left behind by an
+  earlier subtest.
+- is_map_empty() when the stash was not reclaimed and the "stash
+  drained" assertion is about to fail.
+
+In those cases test_progs can corrupt its own stack, or abort on the
+stack protector, instead of reporting a clean failure.
+
+Could key be declared as __u64 in both helpers, so it matches the BPF
+side key size? This is still present at the end of the series.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-bpf-meta-gated-tracepoints-v2-0-2a3082d3420e%40cloudflare.com
