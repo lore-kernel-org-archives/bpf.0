@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934816;
-	b=EpVFr3DJSTGndYMvU3FuX2bbdCxk+Xatuq+oaDm9Emcf37Zk57WFKEgv9dbU+xvOS+Qc
-	 6fVP2UhthGMdORs6I5N/hBqUUFLA/tkr3cG/Gxwm6UBuR5M1DkIEAF/A8QHx7edY+batl
-	 fwNPtIDk15kn1+zbKho/Yug7dvnx5T29Yrnvk+pknprLHb2jJho7KbkzK1sl2WMayncIZ
-	 PLXeMKrMyBZlmw4/hrbx6qXlWMLLticYrQsGZfulXuU4FBbuvz1iXD1uRtzRZCPQEM/Ds
-	 Yzk30WK3fzYKBFuxaBVX2wVWnh2BTXz9RNueRLen4aFAaSi7L6qV1oq1S6krbsRVGMw==
+	t=1796934820;
+	b=0YdceitmDzhhj155ghaMWOCBk2fKNfyFG9ygGtg0cEeR57d6P00MCGoI/DZDnFzWMKsu
+	 fSy9GOUpJtQyI2TZDGp4gXOTHKZU5tDF/BWtE+bpSpeaUN2evZyeG84F3g7SA6QIguj3L
+	 LfTxBcd+LVueoPXO7wLwVsUGeGCWPnWRINbTaUO4gKc5ym+UckkTksNosCrrpZFxh2Wl+
+	 /sR0hU0XUiBTF6udPJLinm/vrx04B4ZS1+0F/6NakY3iVt0exQXIYM+QA26Fden2VBqWq
+	 0hLCLg3e3XP0+/GAW7YqoAQxzxMjEXF2biQ1v+pB3FcuXhY02iwzPntonQ+qzWcspVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934820;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=JPfQHJBKuW+LlZknHAcF0/L5sZGHGoozwuvWUQ+HSpw=;
-	b=LOJ50BvyiGymiBlSqIMUMUqngSG8/bHFKRiepTP9eS/Mu/ytFBwo9+iVoE12v7zUtJUP
-	 ePoMns6Ztqd4uvKfgxYVRYbbKFXlZSW/ygLQ5AuqQqXLHyLlqz3tF0saW5ejZt0IXAUpE
-	 4RmJFwXTy+rXjATsdOseLIhStToJARS+omESFQKSSrBDRcmVzR82ha4qxfE+094fd75SZ
-	 lPYO1Sir1SBlXtZh9AjlVg/Fh7Br+hvLOcVSP3+aVWQqJKor0QIpivukP0f/wFjJfeNRj
-	 fKm9SF/QnvOC/9Xa9yK98nSDDIBp/qdiWMuztjJjIwUUp+9nLxL0uKhL5PdLYDeDArg==
+	bh=gMTDrBwh5nSJq8Irhv4RMbaI3qeAQ+oTqpcHy34axAc=;
+	b=5KCE15XuSgPWM+lKI4ro94A6WQenJU9KBpnB74Ad+IlNBxIAmnZXr36gRnIdh0fdRa6x
+	 MguLjaKJ+vlyspJYflA3DEnssq11bQiETegQsDE1V61rRtlYDuoYx0MOb+ch7takaD5Ud
+	 L8Eb9aEg6dFvAx04Tr430bO2vakXEd8hk75lVjUxpESD6D58TXFK1XicMCx8tVNqeZ7o0
+	 PZaFXN+gT1mNujCa4MbLypdPKt6s9QghbMmyGpGGaWF/z89uSG8/YpWk2yffhp6MfbmV0
+	 scfM10j8lH/RERoVPqdqSrJK+sJz9v1BSeyPMjs7NBwjwX+rdojt7Wg/+0dTEjpoZmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GlpHguyC;
-	arc=none smtp.remote-ip=95.215.58.131
-Received: from mta1.migadu.com (out-131.mta1.migadu.com [95.215.58.131])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=e4Wk9P8F;
+	arc=none smtp.remote-ip=91.218.175.61
+Received: from mta0.migadu.com (out-61.mta0.migadu.com [91.218.175.61])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1AA9606A31A
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 20:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1AA9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761E5606A330
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 20:33:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 761E5606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GlpHguyC
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=e4Wk9P8F
 X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=uaNaTk6IbVUjIjjTjMiE4D4ZSTrgd6wEtNBWfjNGzig=;
+DKIM-Signature: a=rsa-sha256; bh=xeqOLK+uhVGGOJCZSvXpCRhfwV7DDciQadB5fRGMXKU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796934814; v=1; x=1797539614;
- b=GlpHguyCf0X9j0AaIv56F6Iu6UKmu6JSkOXCol7GYN09TZ/jOpwiDlRPsKVI+bMgpiCkGvn3
- iQjZ4D/bM+OfQnexv2IopX2r3L7ZGo8q3y3xUNlmv932PXmS7A5oR7R4VNzD/4Af71xcMW1cTb6
- KGsR/tPogCzCBRW+6Cfdh370=
+ t=1796934817; v=1; x=1797539617;
+ b=e4Wk9P8FR6laruwt/18rvbcdijafHQ11LkyUbI85kLGN+O4z7A75TXH3olhlr6aWWhWGuUMx
+ KQ2t90eEbUX3in3L/XhwlVzixblOU4Y9PWaEPjLR5fAdkjE/Xnrm7nXPMH+/445Jbsx5GXmVdhx
+ KRyXrE8XDTY/+N3pbfmC6U0w=
 X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 902b94b48ec31228;
-	Thu, 10 Dec 2026 20:33:33 +0000
-X-Mizu-Trace-ID: 902b94b48ec31228
+Received: by smtp.migadu.com with ESMTPS id 4211b35b7e58e49d;
+	Thu, 10 Dec 2026 20:33:37 +0000
+X-Mizu-Trace-ID: 4211b35b7e58e49d
 X-Migadu-Flow: FLOW_OUT
 From: Ihor Solodrai <ihor.solodrai@linux.dev>
 To: Alexei Starovoitov <ast@kernel.org>,
@@ -62,9 +62,9 @@ Cc: Alan Maguire <alan.maguire@oracle.com>,
 	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	sched-ext@lists.linux.dev
-Subject: [PATCH bpf-next v4 4/6] selftests/bpf: Test kfunc variant selection by prototype
-Date: Thu, 10 Dec 2026 13:32:55 -0700
-Message-ID: <20261210203257.11814-5-ihor.solodrai@linux.dev>
+Subject: [PATCH bpf-next v4 5/6] resolve_btfids: Reject ambiguous kfunc variants
+Date: Thu, 10 Dec 2026 13:32:56 -0700
+Message-ID: <20261210203257.11814-6-ihor.solodrai@linux.dev>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261210203257.11814-1-ihor.solodrai@linux.dev>
 References: <20261210203257.11814-1-ihor.solodrai@linux.dev>
@@ -79,125 +79,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Register two kfunc variants in bpf_testmod that differ only in a struct
-pointee:
+libbpf fails to load a program if a kfunc declaration matches more
+than one kfunc variant. For example, libbpf doesn't distinguish
+integer widths. So a declaration of either of these matches both:
 
-  int bpf_kfunc_variant(struct task_struct *p);
-  int bpf_kfunc_variant___v2(struct file *p);
+  int bpf_foo(u32 flags);
+  int bpf_foo___v1(u64 flags);
 
-Check that a declaration of each resolves to it, and that a __weak
-declaration with struct inode * stays unresolved.
+Check the kfuncs registered in vmlinux or a module at build time, so
+that such a pair fails the build instead. Compare their prototypes
+with libbpf's matcher. Skip unregistered functions, so that code
+unrelated to kfuncs can't fail the build. libbpf alone catches
+matches with unregistered functions or between modules.
 
 Signed-off-by: Ihor Solodrai <ihor.solodrai@linux.dev>
+Acked-by: Eduard Zingerman <eddyz87@gmail.com>
 ---
- .../selftests/bpf/prog_tests/verifier.c       |  3 ++
- .../selftests/bpf/progs/kfunc_variants.c      | 32 +++++++++++++++++++
- .../selftests/bpf/test_kmods/bpf_testmod.c    | 12 +++++++
- .../bpf/test_kmods/bpf_testmod_kfunc.h        |  3 ++
- 4 files changed, 50 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/progs/kfunc_variants.c
+ tools/bpf/resolve_btfids/main.c | 68 +++++++++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/verifier.c b/tools/testing/selftests/bpf/prog_tests/verifier.c
-index 2a96a3fb6e62..09c800acca56 100644
---- a/tools/testing/selftests/bpf/prog_tests/verifier.c
-+++ b/tools/testing/selftests/bpf/prog_tests/verifier.c
-@@ -9,6 +9,7 @@
- #include "cap_helpers.h"
- #include "sysctl_helpers.h"
- #include "cb_refs.skel.h"
-+#include "kfunc_variants.skel.h"
- #include "verifier_aggregate_arg.skel.h"
- #include "verifier_aggregate_ret.skel.h"
- #include "verifier_alu_range.skel.h"
-@@ -227,6 +228,8 @@ void test_arena_kfunc_jit(void)               { RUN_TESTS(arena_kfunc_jit); }
- 
- void test_cb_refs(void)                       { RUN_TESTS(cb_refs); }
- 
-+void test_kfunc_variants(void)                { RUN_TESTS(kfunc_variants); }
-+
- void test_verifier_aggregate_arg(void)        { RUN_TESTS(verifier_aggregate_arg); }
- void test_verifier_aggregate_ret(void)        { RUN_TESTS(verifier_aggregate_ret); }
- void test_verifier_alu_range(void)            { RUN(verifier_alu_range); }
-diff --git a/tools/testing/selftests/bpf/progs/kfunc_variants.c b/tools/testing/selftests/bpf/progs/kfunc_variants.c
-new file mode 100644
-index 000000000000..a9c393ea9d82
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/kfunc_variants.c
-@@ -0,0 +1,32 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Copyright (c) 2026 Meta Platforms, Inc. and affiliates. */
-+
-+#include <vmlinux.h>
-+#include <bpf/bpf_helpers.h>
-+#include "bpf_misc.h"
-+#include "../test_kmods/bpf_testmod_kfunc.h"
-+
-+extern int bpf_kfunc_variant___none(struct inode *p) __weak __ksym;
-+
-+char _license[] SEC("license") = "GPL";
-+
-+SEC("syscall")
-+__retval(1)
-+int unsuffixed_name(void *ctx)
-+{
-+	return bpf_kfunc_variant(NULL);
-+}
-+
-+SEC("syscall")
-+__retval(2)
-+int kernel_variant(void *ctx)
-+{
-+	return bpf_kfunc_variant___v2(NULL);
-+}
-+
-+SEC("syscall")
-+__retval(0)
-+int no_match(void *ctx)
-+{
-+	return bpf_ksym_exists(bpf_kfunc_variant___none);
-+}
-diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
-index 7815dcc22576..dd1008e9ee2b 100644
---- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
-+++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
-@@ -1943,6 +1943,16 @@ __bpf_kfunc void bpf_kfunc_trigger_ctx_check(void)
- 	irq_work_queue(&ctx_check_irq);
+diff --git a/tools/bpf/resolve_btfids/main.c b/tools/bpf/resolve_btfids/main.c
+index bd65fb4cf51d..d0ed17fbbe82 100644
+--- a/tools/bpf/resolve_btfids/main.c
++++ b/tools/bpf/resolve_btfids/main.c
+@@ -1922,6 +1922,70 @@ static int sort_btf_by_name(struct btf *btf)
+ 	return err;
  }
  
-+__bpf_kfunc int bpf_kfunc_variant(struct task_struct *p__nullable)
++struct kfunc_variant {
++	const char *name;
++	size_t essent_len;
++	u32 id;
++};
++
++static int cmp_kfunc_variants(const void *lhs, const void *rhs)
 +{
-+	return 1;
++	const struct kfunc_variant *a = lhs, *b = rhs;
++	int ret = strncmp(a->name, b->name, min(a->essent_len, b->essent_len));
++
++	return ret ?: (a->essent_len > b->essent_len) - (a->essent_len < b->essent_len);
 +}
 +
-+__bpf_kfunc int bpf_kfunc_variant___v2(struct file *p__nullable)
++/* libbpf rejects a declaration that matches more than one kfunc variant */
++static int check_kfunc_variants(const struct btf *btf)
 +{
-+	return 2;
++	const struct btf *base = btf__base_btf(btf);
++	struct kfunc_variant *kfuncs = NULL;
++	u32 cnt = 0, cap = 0;
++	int err = 0;
++
++	for (u32 id = base ? btf__type_cnt(base) : 1; id < btf__type_cnt(btf); id++) {
++		const struct btf_type *t = btf__type_by_id(btf, id);
++		const char *name;
++
++		if (!btf_is_decl_tag(t) || btf_decl_tag(t)->component_idx != -1)
++			continue;
++		if (strcmp(btf__name_by_offset(btf, t->name_off), DECL_TAG_KFUNC) != 0)
++			continue;
++
++		err = ensure_mem(&kfuncs, &cap, cnt + 1);
++		if (err)
++			goto out;
++		name = btf__name_by_offset(btf, btf__type_by_id(btf, t->type)->name_off);
++		kfuncs[cnt++] = (struct kfunc_variant){
++			.name = name,
++			.essent_len = bpf_core_essential_name_len(name),
++			.id = t->type,
++		};
++	}
++	qsort(kfuncs, cnt, sizeof(*kfuncs), cmp_kfunc_variants);
++
++	for (u32 i = 0; i < cnt; i++) {
++		const struct btf_type *a = btf__type_by_id(btf, kfuncs[i].id);
++
++		for (u32 j = i + 1; j < cnt; j++) {
++			const struct btf_type *b;
++
++			if (cmp_kfunc_variants(&kfuncs[i], &kfuncs[j]) != 0)
++				break;
++			b = btf__type_by_id(btf, kfuncs[j].id);
++			if (btf_kfunc_proto_match(btf, a->type, btf, b->type) <= 0)
++				continue;
++			pr_err("ERROR: resolve_btfids: kfuncs %s and %s have matching prototypes\n",
++			       kfuncs[i].name, kfuncs[j].name);
++			err = -EINVAL;
++		}
++	}
++out:
++	free(kfuncs);
++	return err;
 +}
 +
- BTF_KFUNCS_START(bpf_testmod_check_kfunc_ids)
- BTF_ID_FLAGS(func, bpf_testmod_test_mod_kfunc, KF_SPINLOCK_SAFE)
- BTF_ID_FLAGS(func, bpf_kfunc_call_test1)
-@@ -2034,6 +2044,8 @@ BTF_ID_FLAGS(func, bpf_kfunc_implicit_arg, KF_IMPLICIT_ARGS)
- BTF_ID_FLAGS(func, bpf_kfunc_implicit_arg_legacy, KF_IMPLICIT_ARGS)
- BTF_ID_FLAGS(func, bpf_kfunc_implicit_arg_legacy_impl)
- BTF_ID_FLAGS(func, bpf_kfunc_trigger_ctx_check)
-+BTF_ID_FLAGS(func, bpf_kfunc_variant)
-+BTF_ID_FLAGS(func, bpf_kfunc_variant___v2)
- BTF_KFUNCS_END(bpf_testmod_check_kfunc_ids)
+ static int finalize_btf(struct object *obj)
+ {
+ 	struct btf *base_btf = obj->base_btf, *btf = obj->btf;
+@@ -1933,6 +1997,10 @@ static int finalize_btf(struct object *obj)
+ 		return err;
+ 	}
  
- static int bpf_testmod_ops_init(struct btf *btf)
-diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h b/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
-index 0a7df1798603..ce579eede88d 100644
---- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
-+++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
-@@ -381,4 +381,7 @@ void bpf_testmod_test_hardirq_fn(void);
- void bpf_testmod_test_softirq_fn(void);
- void bpf_kfunc_trigger_ctx_check(void) __ksym;
- 
-+int bpf_kfunc_variant(struct task_struct *p__nullable) __ksym;
-+int bpf_kfunc_variant___v2(struct file *p__nullable) __ksym;
++	err = check_kfunc_variants(obj->btf);
++	if (err)
++		return err;
 +
- #endif /* _BPF_TESTMOD_KFUNC_H */
+ 	if (obj->base_btf && obj->distill_base) {
+ 		err = btf__distill_base(obj->btf, &base_btf, &btf);
+ 		if (err) {
 -- 
 2.56.0
 
