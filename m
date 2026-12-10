@@ -1,55 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796875366;
-	b=cvI6Opo/3UlJlRbV2TQMhB0o7sNHXgo2jQdWVkbAXKFlmQ2K2eZ5u3j9AZPQNM+6cFY2
-	 8jkuqykhlRydtUMbBcUWYrZIEMfF4lcKzKom43krHHoUC28aUe1RPM0I8iqksAdkaZ8Lc
-	 QucC+oOS+OWWBAaNGMI5sS62GiD4qRwDWBusrmvUZ0moJ/mdCzOq+hBA13E6exgAJJUaK
-	 Nb/41JUXjPJQKjapaYHJ+oHUNtbJv4+9oMOpdSqdJY9nOPEZZNU+BO7xkCD/u+OAT8Fuk
-	 f7z5ZlVyUjefnU9uBLxwATiXF5SW+TTWJY/ZmyyielZeFONf3u55fkKfIucTeuq7hHQ==
+	t=1796875807;
+	b=aMpBmn86nK7tkA1Kx76v4scSCZL309tjyK0iEVLmGZVRiu/xvCbi5Tegh2w700VHtvmh
+	 a9paegGoz1HgcjrZjDDiqZcmd499nSA71dOH7v9XzTW3i1xXfAm/b2Now2PwFGvhYP9pJ
+	 zhR1nnmjg6FiRogwoamGw8qRf0R1uQu9MU89ygbUrT5/U78O51AI7KAqO0zuqSFUbYjVN
+	 EPJgglwwAjA7oFKR8mATyQkmuKM1zGJOS+y82ZZT9Eob+NAw74myT6GbR/2kMogGzLm0o
+	 xxVQw7rzmSkg6RVvNgNmNvPquBdsAHY/eCOP4wGdAj+OkDTneuU8s3ftli1aCwRKqAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796875366;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=QQErZ/fNd0zs07+b4E2d/LcIUQ9wUbPUPxtgNtCfLH4=;
-	b=ZYcrKm5cnGpwT5v3BgUxiOjKKlOrusKNKReVZYBEQJOEehwSd0E7tbaM7tW8/vp36ohj
-	 +q/0A7CbOXlbpi2SskfewgwBE5k7ycvd5hjsSKeGSR1b5evmJQ6TfvWiVJQGSxk42q+ek
-	 7kE/cyaDZxVUv1g4qu8Xsrxw9wuY7vKZRewdBTkMt4hnt0iz1ut/zI8GbEKnB5mfnBqR7
-	 mquMVRIOC/ZJt7dj42rvZPSg6c2H4Z80924UavGa2qW1g1cKV1BAwyY54xn3PRiRaiOR7
-	 jgRgrwsbvyyEGyy6Ql/dVXHz4wSM0d5hYAizKkgttIV0b9ZqhfcV5Fu1QbXkveYOQsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796875807;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=BxDJ3TJdlr7Z6bT0hpl9UH5fJXsKK+k7TD2WfqFngKs=;
+	b=47TIjThqe2CJkhNQvScNc1qJrUambU4xffFOim8dkD7SxZCE/CcqY8owJXttNKpeP2yE
+	 UQ2RqzT6iu8GePGijiXVpEbohRFwaZM2PaVpQKp2qOOU9RzINp5vwVlA7lFCO+K/Me+CJ
+	 lfLnHymW0mHN9g3i3/OXKxRgguo1efQ9Ijl3msSs9cy9hCoWqouZeNHY2BoRAQ3gCTwG+
+	 6A2ae1PQ5R7kblYVlCUuPYxV4hV00mAJIZu/wD1btfvcbrxHAlwpE478DyJHzhZ9bGeMz
+	 T4/9jzVql0MDHDMqEB+VB3wKnp0/+8VNHoEKMih+BZLbD8rMeJPFY3vizr9BhyYjuqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsDgKNnK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrBZq19F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85823606A31A
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 04:02:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C25606A329;
+	Thu, 10 Dec 2026 04:10:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsDgKNnK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C0201F00936;
-	Thu, 10 Dec 2026 04:02:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrBZq19F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E03431F00936;
+	Thu, 10 Dec 2026 04:10:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796875366;
-	bh=QQErZ/fNd0zs07+b4E2d/LcIUQ9wUbPUPxtgNtCfLH4=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=bsDgKNnK5422nJCtiNsqsOo1Jt2gqYdO72tj0Vuyrdm1ssNKdIMR6ygK4kRiXGYCw
-	 jPpYIWdWo/P04kh8tUk8Z/nONTBbvWxKGNizWNkqq2UQJV+IrqS4pycP88Bj2Mt3Yy
-	 bXX9jOK6eyE2gDxcwUUnA6uxdHuyGohm5VpugVUeBlzrlyqJbTJD44gepiqBvrFsn3
-	 fSGNvvgXXXsfo+dUQRe3KwY0K/qcZFI0AKfLln28pSjSlJqHBCzHSfjGe+X2eNQIHi
-	 DD/U+bM2YtWX6kqM9wmoDw77CM+7MeW4IQnlw15fO8J+otzSqPWc6shBh1fvnphWMc
-	 u/EW2UqEe0puQ==
-Message-ID: <sashiko-outbox-260127@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2] bpf: Do not trust arguments of
- post-callback tracepoints
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sanghyun Park" <sanghyun.park.cnu@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261210034842.2983439-2-sanghyun.park.cnu@gmail.com>
-References: <20261210034842.2983439-2-sanghyun.park.cnu@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796875807;
+	bh=BxDJ3TJdlr7Z6bT0hpl9UH5fJXsKK+k7TD2WfqFngKs=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=FrBZq19FGyqcnjX/XA6JzxGRq05hzfVrzAL/DDjl413x0JXMaWZlfkP9jfUEIF3JQ
+	 O1yBvPrtiOkpIiMvjOdy4Ui4jhnr2s01VF2cNNxqYroM3I6Aeo9oiqnbMQj6SLiVbm
+	 Fs++RAJPp+Zsozw5wSdo8Guf/N7XirnF1rFDtaYYTHAvN4M05pU0YkfN/vSeQZ51Dy
+	 WogFiDXjJfZAY/COSpA1AMpkInXjCMhQVavqwm012WF0wwoWmBcuCUabrxnhfc/fJ9
+	 pcBv88u1kA8+H/+LhROjjevoVRDrZprXZu9/MyD9Gz4Hd6Jm6Mxik0htypX2PfJWJ2
+	 mxJP99SlOw84w==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B92380AADD;
+	Thu, 10 Dec 2026 04:10:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,55 +53,50 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 04:02:45 +0000
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH bpf-next v2 0/3] bpf: Use GCC's __arena keyword for the
+ BPF
+ arena
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179687580565.2816439.237913146885692492.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 04:10:05 +0000
+References: <20261209222629.36046-1-vineet.gupta@linux.dev>
+In-Reply-To: <20261209222629.36046-1-vineet.gupta@linux.dev>
+To: Vineet Gupta <vineet.gupta@linux.dev>
+Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, martin.lau@linux.dev, eddyz87@gmail.com, memxor@gmail.com,
+ song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
+ emil@etsalapatis.com, qmo@kernel.org, tj@kernel.org, void@manifault.com,
+ arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev,
+ jose.marchesi@oracle.com, david.faust@oracle.com
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] bpf: Fixes trailer cites trace_qdisc_enqueue commit instead of
-  BPF commit
---
+Hello:
 
-commit a6e64f9b26a184141c5240e406bb1146a3e38f24
-Author: Sanghyun Park <sanghyun.park.cnu@gmail.com>
+This series was applied to bpf/bpf-next.git (master)
+by Alexei Starovoitov <ast@kernel.org>:
 
-> bpf: Do not trust arguments of post-callback tracepoints
->
-> Some tracepoints fire after a callback which may free one of their pointer
-> arguments. qdisc_enqueue and net_dev_xmit expose an skb after the qdisc or
-> driver callback; workqueue_execute_end, timer_expire_exit, and
-> hrtimer_expire_exit likewise expose work and timer objects after their
-> callbacks. Their normal probes only record addresses, but tp_btf programs
-> receive trusted typed pointers.
->
-> For qdisc_enqueue, CAKE consumes the original skb when it splits a GSO
-> packet, and a BPF qdisc can free it before returning success. A tracing
-> program can then pass the freed skb to bpf_dynptr_from_skb(), which reads
-> skb->len.
->
-> Mark these arguments untrusted. The verifier blocks calls that require a
-> trusted pointer, turns direct field reads into probed loads, and marks
-> pointers read from the argument untrusted. This uses the raw_tp_null_args
-> 0x4 bit added by commit 2c517088d2ef ("bpf: Do not trust the neighbour of
-> tp_btf/neigh_create"), which is also required for backports.
->
-> Fixes: 70713dddf3d2 ("net_sched: introduce tracepoint trace_qdisc_enqueue=
-()")
-> Signed-off-by: Sanghyun Park <sanghyun.park.cnu@gmail.com>
+On Wed,  9 Dec 2026 14:26:23 -0800 you wrote:
+> GCC as of 2026-11-30 supports BPF arena, with commit f5701b9ae408
+> ("bpf: support the arena address space [PR124974]") for GCC 17.
+> It supports this via the keyword based named address spaces vs.
+> clang's __attribute__((address_space(1))). To distinguish between
+> the two it advertises __BPF_FEATURE_ARENA vs. clang's
+> __BPF_FEATURE_ADDR_SPACE_CAST.
+> 
+> [...]
 
-[Severity: Low]
-Should the Fixes tag cite 838a10bd2ebf ("bpf: Augment raw_tp arguments
-with PTR_MAYBE_NULL") or 3f00c5239344 ("bpf: Allow trusted pointers to
-be passed to KF_TRUSTED_ARGS kfuncs") instead of 70713dddf3d2
-("net_sched: introduce tracepoint trace_qdisc_enqueue()")?
+Here is the summary with links:
+  - [bpf-next,v2,1/3] bpftool, selftests/bpf: Use GCC's __arena keyword for the BPF arena
+    https://git.kernel.org/bpf/bpf-next/c/6cb77df9583a
+  - [bpf-next,v2,2/3] sched_ext: Use GCC's __arena keyword for the BPF arena
+    (no matching commit)
+  - [bpf-next,v2,3/3] selftests/bpf: Run the arena tests with GCC's __arena keyword
+    https://git.kernel.org/bpf/bpf-next/c/f12ba71aa062
 
-70713dddf3d2 ("net_sched: introduce tracepoint trace_qdisc_enqueue()")
-only records the skb address and predates PTR_TRUSTED and
-raw_tp_null_args[], and the other four tracepoints predate it as well.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-Pointing Fixes at that 2021 networking commit directs automated stable
-backporting to kernels that lack the BPF infrastructure this patch
-updates.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210034842.2983=
-439-2-sanghyun.park.cnu@gmail.com?part=3D1
