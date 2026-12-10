@@ -1,73 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946044;
-	b=PMZ+NeH9oMq18UcD+KS162XjhmDjFL+7tBX8f8qwmNySbUVMtyHxYDAOA+7ydmW6L4SO
-	 wDR4lnPitixC45W+L9IMmXNKcFftBfONLHasYmY3VPz32nrYlaF97IcuDVpTkzOlagUG1
-	 yVvu4xtANE/z6YPB5CacHuV8ZDHm8lcObEFLeogalhY2Dz5hV1Zvj64P0/rrQFpidO0UK
-	 J3nJEO7CDMCDv+Bc4mDMI2vtkYcADBiqXXlJ25cPMT0LLzp+Jevx63D006QSNwf9Fu8vq
-	 /Tb/wc0wI5aXs45F+8m8bjXrNSr5RJ29dHzUyzsD/MKEvPbfu98tfHx7uUB78DTzpig==
+	t=1796946478;
+	b=JTSkv3fATl99E7a+FWpl0BDjYohW1I1WBXjUF52U9/BayZ79KhqRNL5S7BTqIkvx4qCl
+	 IclBBs8M5uxY2B8DFyKMcWHggD4QMYtKVCA7X/fuPSVCBZk9/Um9F1pgKi30dP2tOiD5i
+	 ZpeJNgUBlFSDVNFocAYXjf+s8DP2hCUztNryat7okVf9hGJs/EY5pl7AFZNCllX3M3lu1
+	 GrlfFwMVos/Jbbj4GMv7EJUqnVV/ZCQSGTh8TF+nS3+4z9FcoaeISOQfKW36K+BN/Tzr4
+	 fjECHmYfkcMBj6IXMkKpXCQqpLMliwZR8mmwA8Mk0qv3DB4YN0pTR/8Wkkbr7Hi6Iug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946044;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=ro4gQ6nV36lg4SCW0gd9JPh5pAH37FrgKR50aYFQIFo=;
-	b=uVxz4hkk+uQ+RVIgiZPL5bZCPz+CLG5ot7r0++RETlb/xAbHMl64lJ/3VfaPW/T0MnHg
-	 JnAo6XNeLtheH75Z2+LEYEwmaAJ/7U2P0EmwZ+y7em1wMRYkXespu3RDUnoaD/3queZoj
-	 9PPF/g7/Oe3GiOZGCjZWtuUTn4C5gyc16MUofJONcPh29RpIb+bw9opq+DZpx3TxnKG4f
-	 jLKIHttLxr4dnzT9A+vxxM6JaCRyJdcqzLHOlr2UZr734JLXsTOdTbbvu3d9VQvUl/HMf
-	 uglTNPoVmaLwLkJEEa/QCVORQj9n+tiLXpkUXOs+c6agSO7Wb9i7j1R1Rjo1L6EGuwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946478;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=j9UdVu+VqfGe+pEVSyuN8AaYall4pRHPz6fz+K5gi7o=;
+	b=15Bei8+ftaCnrrCFaXtR+6k0+ISy8AisbXRRpI4GucqGkr715fWYqzNpE5C43ZyEdJWM
+	 0U4vQ1aI6LByrkE0+5/UnXbN/RRVm2iD8uzNh32Gk/PRyoUr3QJ5Cn2em4jE5jFDYoTNE
+	 9IySKm/Qc4oWA1gK0IsZBxSN1wUoFKMgLyKypS6cDXlk8CAdFRtWIrYSbyrdCrFWxIaUW
+	 ivUrROOPi5gx3BLdIAEYTRo/vu6Mf1Tk46G7pPFLJ0/E0UWaU67EpxiVgQDAmdT6Lt5+4
+	 qYpGzBhUqJmVyi2JxHXt625QIG7RPtaa2QNUL7Eu3k7/TL0Z/cy7WauUZVLxjV5dLkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZA4+mWZI;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="z/CB57iW";
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 892E1606A33B
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 23:40:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 892E1606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183A8606A31A
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 23:47:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 183A8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZA4+mWZI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796946043;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ro4gQ6nV36lg4SCW0gd9JPh5pAH37FrgKR50aYFQIFo=;
-	b=ZA4+mWZIM+YGUCU6m5aEI+7+I71ReA5dXzNRQhd5It22LMPizfJ094SQ+xQXluQJ1+irKr
-	z0U5o6cZavPyeJvA5NM+gpewY0kC0HXh4YyV8kejDG5GvZX29oyrvNOAHzCAOg8DLDI9Wd
-	CK/UDeu3rVoh+6lMLPfdcOfh/XoZPvI=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-584-UHQkeZpRPsiuXp4Tt2ukDw-1; Thu,
- 10 Dec 2026 23:40:38 +0000
-X-MC-Unique: UHQkeZpRPsiuXp4Tt2ukDw-1
-X-Mimecast-MFC-AGG-ID: UHQkeZpRPsiuXp4Tt2ukDw_1796946038
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C9BE41956096;
-	Thu, 10 Dec 2026 23:40:37 +0000 (UTC)
-Received: from deparker-thinkpadp1gen2.rmtusca.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 049C81956086;
-	Thu, 10 Dec 2026 23:40:36 +0000 (UTC)
-From: Derek Parker <deparker@redhat.com>
-To: sashiko-reviews@lists.linux.dev,
-	bpf@vger.kernel.org
-Subject: Re: [PATCH bpf-next v2 2/2] selftests/bpf: Test reading user floating-point registers
-Date: Thu, 10 Dec 2026 15:40:36 -0800
-Message-ID: <20261210234036.2616538-1-deparker@redhat.com>
-In-Reply-To: <sashiko-outbox-262172@kernel.org>
-References: <sashiko-outbox-262172@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z/CB57iW
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f05b465cd1so463745ad.3
+        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 15:47:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796946477; x=1797551277; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=j9UdVu+VqfGe+pEVSyuN8AaYall4pRHPz6fz+K5gi7o=;
+        b=z/CB57iWatX1W3XKaL2CotOXsgZrGvCEF8UAFuh0S8siPomYEtzK/7nk20u/VMYBx6
+         rjlhLoGZ5DjOOxexaQEfXHhEWU73MlbBUeo2FucC9NU/3qYriqPJOfuOC2NG89Nract2
+         sy94YC5PzWmnWrz6ZpStcNZC9+iKuA3Xvgqry7hTaRy3JESakHO7ghUJ0+V78i0568Wf
+         OeyBtsVQWERZOxybN7hjuehXl8v+BXKHPVq0MvbDB7BUCEAtLT8NbzlE3jV8yGBnZ7Dm
+         +7L6iW7p8aLU5q5jZATkDU+N9gUVoo0hKkbQ+wVhzaZAErqPERSlMWFa0iUfGnM7zDhu
+         6kbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796946477; x=1797551277;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=j9UdVu+VqfGe+pEVSyuN8AaYall4pRHPz6fz+K5gi7o=;
+        b=IKrwudj3M/iPsl++hPXQtRL7BrW7UfLvM2hTLkjIrNhLo/m+HdOwvD006dA+fu1vx9
+         bDzC1bqeEolzE1R8BHTh4zAGMGlVLz70lBfViKHoLtQOLdeC4I3wdxd8y0nI2aDP48Kz
+         iCESJ100B6OXchpaLPScDkSokODFwAJR5edHdPsHQPiXKhAtmPox6+o+Ie0kdR4rypFS
+         ARVPlIpx1mFM3Zm9icupvyJ9WjeD8KMaxYxxmRMsU5zsHDgDQkFvJNv0A3XsDCCXL9Y4
+         Qz7JyX4xq1I9r08ycb8iyS3WYWAnd8ZwJrxmlukWejt4Tquh9HTFEubQfsR1G1Rz3eHb
+         VbJg==
+X-Forwarded-Encrypted: i=1; AL+hErFaCFvgKyv6OGtNTjQL8AAS+Rl8BUFTgKz7ymKdBW/ZFQAisOzUoxwVistYzO2VFAIv398=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEB7Jt8rqyE/XUB68yIF/4AB87msEPGPj8awoYqW+hen1VhfqSX
+	N6JAC5GEmoi9j7janrq8iZsQ19WaGme67gZr4uq89IU97HjzE2tPH0qx
+X-Gm-Gg: AZFdTZffGXTW36JhPPrHjrJvpcb2YY7CqqjX55XMmObGwvutn3dQxdAV/hTAaF/JT+z
+	ZVRlVriRoPVmsaU4ctKAxqhfxHY0yA+oTVMiNO+Nkah+OKbBxPsCi0sp8iKvpufgMJtU1YZix9z
+	+eXlNfz3aFOQ+fGlgE/r78gXAGYOzGf1RnB/4sEZHnIH7ZH6T7Hv3qqalUwADx8+afYeqUDdONH
+	dFt9CzPuuJAADhIfpwXwKBwNh+Vis5qgzTxAooNrI+yfl3P7qNNpxYOj4JUn4YfvN1AiRbDzQfF
+	YZcfbofvoMRIMX0QsTCYdiH+99/7E39yooI84hSoGiqoT/CeEgCWNYyTaGuThrgwdWmr1aRAm5K
+	jibsYft4GXLoee64+I3BSVPXB/Z5mtKK3yYIeUeFtfmGb1lNAIFd25SEzMSa1TdOHidZ0Ss4zYs
+	DWyU0CYw6ispTI3vbw/WLCs0eDFXqqijDOSMQm5zFVBvsYUWJzKJZ7SO9tx3QFjM1gwTpRYCZn4
+	qo1EdELAWpQQeKN6/KTtoHGFaZJ1PMv0SlG/lhbWf0kprHmvQIAjh1KpIrOXaQb1Ah3JmK95OG/
+	xK3dXr2YlANccosplpOBd+mgC5bilZxQVVynWvKWY4+CQSmoGkDfNHWQOehvXvyviP0zlajjK8N
+	2hV/qeEJonWGzadhnsoSHvhXG9PeoYOKB4PHhZQI=
+X-Received: by 2002:a17:903:8c4:b0:2ed:379:1592 with SMTP id d9443c01a7336-2f47bc32643mr9657535ad.26.1796946477339;
+        Thu, 10 Dec 2026 15:47:57 -0800 (PST)
+Received: from bogon ([43.128.120.24])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a44c6sm3031585ad.52.2026.12.10.15.47.49
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 15:47:55 -0800 (PST)
+From: Jason Xing <kerneljasonxing@gmail.com>
+To: willemb@google.com,
+	magnus.karlsson@intel.com,
+	maciej.fijalkowski@intel.com,
+	sdf@fomichev.me,
+	bjorn@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Jason Xing <kerneljasonxing@gmail.com>
+Subject: [PATCH net-next v2 0/8] xsk: reorganize struct xsk_buff_pool
+Date: Fri, 11 Dec 2026 07:47:35 +0800
+Message-ID: <20261210234743.71506-1-kerneljasonxing@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -77,14 +106,97 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-> Can subtest_async_cb() observe wq_done == 1 before the stores to wq_rc
-> and wq_val are visible on weakly-ordered architectures such as arm64?
+struct xsk_buff_pool is shared by the application thread calling
+sendmsg()/recvmsg() and the NAPI thread doing the Tx completion and Rx
+processing, but its members are laid out in the order they were added.
+As a result, read-mostly geometry fields that every packet needs sit
+on the same cache line as fields that the other CPU writes.
 
-Yes. v3 will set wq_done with __sync_fetch_and_add() and poll it with
-__atomic_load_n(..., __ATOMIC_ACQUIRE), as the ksock_wq test does.
+The worst case is cq_prod_lock. In copy mode the skb destructor on the
+NAPI CPU takes it for every completed packet, while the sending CPU
+reads unaligned, tx_sw_csum, tx_metadata_len and addrs from the same
+64 bytes in xp_raw_get_data() and __xsk_generic_xmit().
 
-Derek
+perf c2c on net-next shows this line as the hottest shared line of
+the whole xdpsock txonly -S run:
+
+  cache line            : xsk_buff_pool bytes 256-319
+  local HITM            : 2476 (15.9% of all local HITM)
+  loads (sending CPU)   : +0x27 unaligned     69.2%
+                          +0x28 tx_sw_csum    28.0%
+                          +0x24 tx_metadata_len, +0x25 cached_need_wakeup,
+                          +0x30 addrs, +0x08 chunk_size   <3%
+  stores (NAPI CPU)     : +0x38 cq_prod_lock, _raw_spin_lock_irqsave 99.99%
+
+With the application thread on the other NUMA node the same line shows
+1394 remote HITM at roughly 380 cycles each.
+
+After the series the pool no longer appears in the perf c2c HITM table
+in either mode: the cq_prod_lock line is only touched by the NAPI CPU
+and the read-mostly lines are only read.
+
+This series is derived from the previous work[1] that was discovered
+when implementing batch xmit. The whole idea was originally from tcp[2]
+which is beneficial for different workloads.
+
+[1]: https://lore.kernel.org/all/20260415082654.21026-13-kerneljasonxing@gmail.com/
+[2]: commit d5fed5addb2b ("tcp: reorganize tcp_sock fast path variables")
+
+Benchmark
+---------
+
+  Host      : 2 x Xeon Gold 6330 (Ice Lake), 2 NUMA nodes
+  NIC       : ConnectX-6 (mlx5), 100G, rx/tx ring 4096, queue 0
+  Workload  : xdpsock -i $IF -t {-S|-z} -s 64 -q 0, 5 s per round,
+              10 rounds, mean pps over the 10 rounds
+
+  copy mode (-S), application on cpu2 (remote NUMA node 0)
+    before : 1189320 pps
+    after  : 1265621 pps
+    delta  : +6.4%
+
+  copy mode (-S), application on cpu30 (same NUMA node as NAPI)
+    before : 2263538 pps
+    after  : 2289144 pps
+    delta  : +1.1%
+
+  zero-copy (-z), application on cpu2 (remote NUMA node 0)
+    before : 16.82 M pps
+    after  : 17.50 M pps
+    delta  : +4.0%
+
+  zero-copy (-z), application on cpu30 (same NUMA node as NAPI)
+    before : 19.99 M pps
+    after  : 20.38 M pps
+    delta  : +2.0%
+
+---
+V2
+Link: https://lore.kernel.org/all/20261209090933.58563-1-kerneljasonxing@gmail.com/
+1. correct the minor description in patch 2
+2. add acked-by tag from Magnus and reviewed-by tag from Björn
+
+Jason Xing (8):
+  xsk: drop unused control buffer fill helpers
+  xsk: group control path only members of xsk_buff_pool together
+  xsk: group the read-mostly members shared by Tx and Rx in
+    xsk_buff_pool
+  xsk: group the Tx read-mostly members of xsk_buff_pool
+  xsk: group the Rx read-mostly members of xsk_buff_pool
+  xsk: group the members of xsk_buff_pool written by the zero-copy NAPI
+    threads
+  xsk: put cq_prod_lock of xsk_buff_pool on its own cacheline
+  xsk: group the Rx read-write members of xsk_buff_pool
+
+ include/net/xdp_sock_drv.h  | 17 ---------
+ include/net/xsk_buff_pool.h | 70 +++++++++++++++++++++++--------------
+ net/xdp/xsk.c               | 50 ++++++++++++++++++++++++++
+ net/xdp/xsk_buff_pool.c     | 12 -------
+ 4 files changed, 94 insertions(+), 55 deletions(-)
+
+-- 
+2.43.7
 
