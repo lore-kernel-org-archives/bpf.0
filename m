@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909686;
-	b=5ZaFGDbDsb5LrTRQjB4ZYtlyJNGite1dM4chGdwL5/R5/spuNOKlD7LYEmrpMDJgnyyh
-	 NW48olodYBgt66LvBOc8yiGf/iLIGG7PFq9iF0tqHyL//f363I4l4UBI1ziOgINWdBovl
-	 HYtjbHPkDahmPl5ukej+OcHDq+0DVGjEC15sAioXck3VHon2VRadCjroqxBBuej1bhkT+
-	 mupwA9ug2e9UptbLjIKI5HsW4GsqWN77RvSb0th/fZUBEQUYBfegI6H7rMAJA/bjuBxbe
-	 /pgsxYbV320+e6huMv/3NAcgGJApD/GIJniWGx+65QY00/GULmqvobjWOq5pvAgLnZg==
+	t=1796909724;
+	b=5Ky7uadYb/StjuxQiD0R9FS73ParF4a1cv0muaxaJAvqcucwCYURK+yFzdMRMWENe8Lh
+	 r5YwD9gjPn2HL2NNuPOGtu44kcPO34WhlhH9ToBO6pc3J4i1E75bVaPswfGtOvyNG14gc
+	 xB+FT06OeD/WdI79Bdv0mieLm7obit9Ha8Hmv0ZLyaA/1QKBZBOoHVnfKuBxGXcCjxopg
+	 +VZ0D2DkmiSWNnQ/ZbAsVrZp3A8HAc1+TDWv4L1b9824jQh4tkZRoUL7FWz50d72AVGPP
+	 PN+1IoH6XliD6Kj9oB72wjxs8whaa7UjV4MMM6Ky/8aXH8AdH4l8ZXyd2S7zT1h+9FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909686;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type:Content-Transfer-Encoding;
-	bh=YQdHMfON6mj0AbAaFsDrpgkAW2/Shj5CbX0h+dNj9f0=;
-	b=df0ct91HFIx96oIAE047lpx7BEkDPYcCwE/mmhwkmL6/Mz5oZV+BNuEE8yhA+O4jGe0K
-	 k5Pvs0a9anPjHSttRI6WPfjsbVoJHrA5SaWgjB4gVMZs7nP0RLYEM/aNAqTLqj0AlORu6
-	 5lSYPjbp86zL33yv+yJrWfeQFiL8nEOb2l6SVG/vbeo7bNiktUzULg6gRUYCIpSOtihJf
-	 wWyA6YlkxRjEeKQ5VgwCZuk38AQtlYUy10oZkcYyCW3DqT7ksjh44yv0Dxql7M4mIQl9d
-	 s4Qvy6JF5t4oV5PheCU6WQr8ScyhogbTlsTfb3+NAeeHgTbc0+1qjmGymjLlGdysZrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909724;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/tQkHkEJiiQHJxhnG473q1ySwNy4LoL68f2YpbJqwRw=;
+	b=F2G4NGysriXVNt23cwRLVmKW8U6L6zq1J+LWK1gy0c2PAnuI+E5DFzGFR+HihV9Y1o+j
+	 g0DDIM/kgSx8Rc8ToDOE8HrLN2gTelrj7DFdA/TuF0QTkZuqR+hgk341Ia5FAL2b4g+ug
+	 pq9pTeZr/7k4lUcLfUOh9O4yxtW4Vw3vZ5PqpXgbtUaI+st44gTTkHoAlpUxEEq7JfEfF
+	 k4APoClcaPtmSbYhbU5Ut/AyO+a8zXkZe9oDA2CNgOPaRVZH5U1ZjdCIo5oHECa8+QsNw
+	 MyF5QM//3Cb56mEeoS7/EiqAUabHkC6PQex7xzVy8B5ACA3CmedIozaAOeBsfw+XqTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahuSj8Xl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D483606A31A
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 13:34:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D483606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8643f333126so1978148a34.1
-        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 05:34:46 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796909685; x=1797514485;
-        h=content-transfer-encoding:content-type:to:from:subject:message-id
-         :date:mime-version:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YQdHMfON6mj0AbAaFsDrpgkAW2/Shj5CbX0h+dNj9f0=;
-        b=O6d+2ElTlS/NabJSMy5N2p0emfdS68XgGbQE3bWn44E3+W+z8ZHNfWGF4C4ayUmGCq
-         OEhCEY3KBquKUvAi812EY+K8wCvXHGtheB5LuxbMcLX9P+lDg51LgodNqiUhGwlpV2tx
-         WbjsrqLG1tOR/Do2gJgcAkEJk3miTo9RtAQg/dnuZW5lw/FipfdJJWczsbvPlG//TbIq
-         mikoCh5DFKz3jzHlzSvE76ECCSUvInuYoEyrpQZ7yR32AcvbiN32oE7wbHIdlqWdhA5s
-         VQUtImOwg0bcUs8oq+YBWMe2fxbmiphILjvJk+ZCja9tmNzly32kIa/lvKWOk56sULGq
-         D9kg==
-X-Forwarded-Encrypted: i=1; AL+hErG9aNTGJTXrFeXzAOiEYHFfNs9x5s38OJMVJ/mLpHd/Qr+DXYqP0ss3d71ypEc4kogbww4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/rwtSTtb+RW67eQVXxVkDtVUxQYE5pl/nkFrndOEmGZpL4C7OC
-	VvzLSr8Nt06/fEh8EgdYdj27zqzhTZCl0jLNwUUH8oICsnNsxkavigSuQcMj6PK4kC0CV/am6Zg
-	RfV5lp3XSv8VBNsd6rIHzdiR2Mjwc61eN6cmcQWqB/T1GOUu9nfgVUeXpNyc=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2DD606A33B;
+	Thu, 10 Dec 2026 13:35:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahuSj8Xl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DC271F0092B;
+	Thu, 10 Dec 2026 13:35:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796909724;
+	bh=/tQkHkEJiiQHJxhnG473q1ySwNy4LoL68f2YpbJqwRw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ahuSj8XlSIrPp8i1d+2AYxurJsWeMjEfY6Vvkgo7lsV/U6miNQh1bhDJANA+rWbcv
+	 4plDyDAOFxHGlckIIMt5i/5s4QWAy/YPksjTPUKzXYzQtHAoETOcV0M0OXlPR8bzp7
+	 0pDEUMRCcrL9WtQZqlxgoeQAeGIO1ybIKwyVvJ+ajRMwdBsQYdr+jj1dOYGnoQdSEV
+	 Ngx4VydEbGHxdzSzhGJBHOt2vdacNOxtkSk1nUhfEafm463qqUOW/D/t2BIqeXKqaS
+	 l+FS7Ze8NR9KlSK0knLEPKkCV0m35ri/Bpq9XjPTvlsH07qsCSXCRNjQpgYV9Ypci8
+	 hKdUVuCxJOecg==
+Date: Thu, 10 Dec 2026 14:35:17 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Andrea Parri <parri.andrea@gmail.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Jan Kara <jack@suse.cz>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
+	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+	Anton Protopopov <a.s.protopopov@gmail.com>, linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-nfs@vger.kernel.org, linux-security-module@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [BUG] bpf: fs/xattr: bpf_set_dentry_xattr() hangs on path_link
+ and on inode_getxattr from nfsd
+Message-ID: <20261210-gefertigt-teleobjektiv-tendieren-cf52429a26e7@brauner>
+References: <20261205143944.45754-1-parri.andrea@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,360 +66,52 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c3ec:b0:4f4:d7:b16d with SMTP id
- 5614622812f47-57f93f5c1aemr5363461b6e.60.1796909685210; Thu, 10 Dec 2026
- 05:34:45 -0800 (PST)
-Date: Thu, 10 Dec 2026 05:34:45 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1aaa75.bf6e6ada.2ab8e1.0000.GAE@google.com>
-Subject: [syzbot] [netfilter?] possible deadlock in get_epoll_tfile_raw_ptr
-From: syzbot <syzbot+1237755f15774cab431f@syzkaller.appspotmail.com>
-To: andrii@kernel.org, ast@kernel.org, bpf@vger.kernel.org, 
-	daniel@iogearbox.net, eddyz87@gmail.com, emil@etsalapatis.com, fw@strlen.de, 
-	ihor.solodrai@linux.dev, jolsa@kernel.org, linux-kernel@vger.kernel.org, 
-	martin.lau@linux.dev, memxor@gmail.com, netdev@vger.kernel.org, 
-	netfilter-devel@vger.kernel.org, pablo@netfilter.org, sdf@fomichev.me, 
-	song@kernel.org, syzkaller-bugs@googlegroups.com, yonghong.song@linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261205143944.45754-1-parri.andrea@gmail.com>
 
-Hello,
+On Sat, Dec 05, 2026 at 03:39:43PM +0100, Andrea Parri wrote:
+> On 7.4-rc5 and next-20261204 (x86_64), a sleepable BPF LSM program that
+> calls bpf_set_dentry_xattr() hangs the calling task in the two cases
+> below.
 
-syzbot found the following issue on:
+Yes, that's a known problem. I've been describing that at LSFMM, at LPC
+and on the list multiple times now. We need a generic bpf solution for
+this to annotate locking contexts meaningfully.
 
-HEAD commit:    a05103f55401 Merge tag 'xsa544-tag' of git://git.kernel.or.=
-.
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/li=
-nux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=3D141eee7d580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=3D241ed059340ca5c=
-c
-dashboard link: https://syzkaller.appspot.com/bug?extid=3D1237755f15774cab4=
-31f
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: i386
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=3D1317d96d580000
+LSM hooks are called from all kinds of contexts. Whether the inode is
+locked when a hook runs isn't a property of the hook. It depends on the
+caller:
 
-The issue was bisected by AI to candidate commits (most relevant first):
+* nfsd calls vfs_getxattr() with the inode lock held shared
+* getxattr(2) calls it without
+* in path_link the source can be the very directory that filename_create() just locked
+* vfs_link() never locks a directory source because it fails with EPERM before that
 
-commit 97246d6d21c21fb4c5235770a21855e457096a96
-Author: Stanislav Fomichev <sdf@fomichev.me>
-Date:   Wed Mar 5 16:37:27 2025 +0000
+So with a BPF program like this loaded an unprivileged user gets an
+unkillable task that holds the inode lock of a directory forever with a
+single link() call.
 
-    net: hold netdev instance lock during ndo_bpf
+I warned about this.
 
-commit 4c975fd700022c90e61a46326e3444e08317876e
-Author: Stanislav Fomichev <sdf@fomichev.me>
-Date:   Tue Apr 1 16:34:43 2025 +0000
+IOW, any kfunc that takes the inode lock from a hook has to know the
+locking context of every caller of that hook. A static list that
+guesses it based on the hook can't do that.
 
-    net: hold instance lock during NETDEV_REGISTER/UP
+d_inode_locked_hooks was already wrong in the other direction which is
+what 35d442ed1f86 ("bpf: fs/xattr: don't assume the inode is locked in
+path_unlink/path_rmdir") fixed. Fixing up the list for these two cases
+just means the next report will be about the next hook.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=3D83ef94a3-68e1-487=
-d-a039-b6faf48282b3
+I repeat: We need a proper solution for this.
 
-AI-generated root cause summary:
-Lockdep detects a 6-lock circular dependency (`exec_update_lock` -> `ep->mt=
-x` ->
-`xs->mutex` -> `dev->lock` -> `nft_net->commit_mutex` -> procfs `inode->i_r=
-wsem`
--> `exec_update_lock`) caused by lock-hierarchy inversions across `kcmp` an=
-d
-`nf_tables`/`xt_bpf`. Specifically, `__do_sys_kcmp()` (`kernel/kcmp.c`) hol=
-ds
-`&sig->exec_update_lock` across `kcmp_epoll_target()` ->
-`get_epoll_tfile_raw_ptr()`, acquiring `&ep->mtx` even though `ep->mtx` is =
-an
-outer lock held across arbitrary `f_op->poll()` callbacks (such as
-`xsk_poll()`), and `fs/exec.c` requires VFS locks to sit above
-`exec_update_lock`. Meanwhile, `nf_tables_newrule()`
-(`net/netfilter/nf_tables_api.c`) holds `&nft_net->commit_mutex`=E2=80=94wh=
-ich is
-ordered below `&dev->lock` in netdevice notifiers=E2=80=94while `xt_bpf`
-(`__bpf_mt_check_path()` in `net/netfilter/xt_bpf.c`) resolves an arbitrary
-user-supplied path via `kern_path()`, ordering procfs `inode->i_rwsem` belo=
-w
-`commit_mutex` and closing the cycle via `proc_map_files_readdir()` ->
-`mm_access()`.
+These are kfuncs so we're free to restrict them!
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3D1237755f1=
-5774cab431f
+bpf_set_dentry_xattr() and bpf_remove_dentry_xattr() should only be
+callable from an explicit list of hooks where the VFS guarantees the
+locking on every path the same way bpf_fs_kfuncs_filter() already does
+it for bpf_inode_init_xattr().
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit=
-:
-Reported-by: syzbot+1237755f15774cab431f@syzkaller.appspotmail.com
+Everything else gets rejected at load time.
 
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz-executor111/5983 is trying to acquire lock:
-ffff88807e720860 (&ep->mtx){+.+.}-{4:4}, at: get_epoll_tfile_raw_ptr+0x80/0=
-x190 fs/eventpoll.c:2941
-
-but task is already holding lock:
-ffff88802e22e4b0 (&sig->exec_update_lock){++++}-{4:4}, at: kcmp_lock kernel=
-/kcmp.c:87 [inline]
-ffff88802e22e4b0 (&sig->exec_update_lock){++++}-{4:4}, at: __do_sys_kcmp ke=
-rnel/kcmp.c:159 [inline]
-ffff88802e22e4b0 (&sig->exec_update_lock){++++}-{4:4}, at: __se_sys_kcmp+0x=
-2b0/0x8f0 kernel/kcmp.c:135
-
-which lock already depends on the new lock.
-
-
-the existing dependency chain (in reverse order) is:
-
--> #5 (&sig->exec_update_lock){++++}-{4:4}:
-       down_read_killable+0x4b/0x3b0 kernel/locking/rwsem.c:1599
-       mm_access+0x4d/0x2c0 kernel/fork.c:1399
-       proc_map_files_readdir+0x355/0xa80 fs/proc/base.c:2398
-       iterate_dir+0x3db/0x880 fs/readdir.c:114
-       __do_sys_getdents64 fs/readdir.c:404 [inline]
-       __se_sys_getdents64+0xf1/0x280 fs/readdir.c:389
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x28a/0x6d0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x33/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
--> #4 (&sb->s_type->i_mutex_key#12){++++}-{4:4}:
-       down_read+0x45/0x320 kernel/locking/rwsem.c:1574
-       inode_lock_shared include/linux/fs.h:1044 [inline]
-       lookup_slow+0x46/0x80 fs/namei.c:1941
-       walk_component fs/namei.c:2288 [inline]
-       lookup_last fs/namei.c:2795 [inline]
-       path_lookupat+0x3f5/0x8c0 fs/namei.c:2819
-       filename_lookup+0x265/0x5d0 fs/namei.c:2848
-       kern_path+0x3d/0x150 fs/namei.c:3042
-       bpf_prog_get_type_path+0xa3/0x270 kernel/bpf/inode.c:647
-       __bpf_mt_check_path net/netfilter/xt_bpf.c:60 [inline]
-       bpf_mt_check_v1+0x156/0x360 net/netfilter/xt_bpf.c:84
-       xt_checkentry_match net/netfilter/x_tables.c:543 [inline]
-       xt_check_match+0x602/0xce0 net/netfilter/x_tables.c:576
-       __nft_match_init+0x66b/0x8c0 net/netfilter/nft_compat.c:561
-       nft_match_large_init+0xc0/0x150 net/netfilter/nft_compat.c:583
-       nf_tables_newexpr net/netfilter/nf_tables_api.c:3679 [inline]
-       nf_tables_newrule+0x179e/0x2880 net/netfilter/nf_tables_api.c:4497
-       nfnetlink_rcv_batch net/netfilter/nfnetlink.c:524 [inline]
-       nfnetlink_rcv_skb_batch net/netfilter/nfnetlink.c:647 [inline]
-       nfnetlink_rcv+0x1288/0x28c0 net/netfilter/nfnetlink.c:665
-       netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
-       netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1368
-       netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1927
-       sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
-       __sock_sendmsg net/socket.c:816 [inline]
-       __sys_sendto+0x435/0x5c0 net/socket.c:2281
-       __do_compat_sys_socketcall net/compat.c:-1 [inline]
-       __se_compat_sys_socketcall net/compat.c:422 [inline]
-       __ia32_compat_sys_socketcall+0x391/0xa50 net/compat.c:422
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x28a/0x6d0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x33/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
--> #3 (&nft_net->commit_mutex){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       nf_tables_netdev_event+0xad/0x160 net/netfilter/nft_chain_filter.c:4=
-16
-       call_netdevice_notifier net/core/dev.c:1954 [inline]
-       call_netdevice_register_notifiers net/core/dev.c:1962 [inline]
-       call_netdevice_register_net_notifiers+0x133/0x750 net/core/dev.c:199=
-5
-       register_netdevice_notifier+0x96/0x160 net/core/dev.c:2051
-       nft_chain_filter_netdev_init net/netfilter/nft_chain_filter.c:442 [i=
-nline]
-       nft_chain_filter_init+0x1d/0x80 net/netfilter/nft_chain_filter.c:468
-       nf_tables_module_init+0x25/0xd0 net/netfilter/nf_tables_api.c:12282
-       do_one_initcall+0x250/0x870 init/main.c:1432
-       do_initcall_level+0x10a/0x1a0 init/main.c:1494
-       do_initcalls+0x59/0xa0 init/main.c:1510
-       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
-       kernel_init+0x22/0x1d0 init/main.c:1635
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #2 (&dev->lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       netdev_lock include/linux/netdevice.h:2885 [inline]
-       netdev_lock_ops include/net/netdev_lock.h:42 [inline]
-       xsk_bind+0x331/0x1380 net/xdp/xsk.c:1645
-       __sys_bind_socket net/socket.c:1945 [inline]
-       __sys_bind+0x2d9/0x3f0 net/socket.c:1976
-       __do_compat_sys_socketcall net/compat.c:450 [inline]
-       __se_compat_sys_socketcall net/compat.c:422 [inline]
-       __ia32_compat_sys_socketcall+0x919/0xa50 net/compat.c:422
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x28a/0x6d0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x33/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
--> #1 (&xs->mutex){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       __xsk_generic_xmit net/xdp/xsk.c:1212 [inline]
-       xsk_generic_xmit+0x13b/0x4900 net/xdp/xsk.c:1330
-       xsk_poll+0x326/0x670 net/xdp/xsk.c:1458
-       sock_poll+0x341/0x460 net/socket.c:1515
-       vfs_poll include/linux/poll.h:82 [inline]
-       ep_item_poll fs/eventpoll.c:1344 [inline]
-       ep_insert+0x11da/0x1af0 fs/eventpoll.c:1943
-       do_epoll_ctl_file+0x8c2/0xee0 fs/eventpoll.c:2709
-       do_epoll_ctl fs/eventpoll.c:2756 [inline]
-       __do_sys_epoll_ctl fs/eventpoll.c:2773 [inline]
-       __se_sys_epoll_ctl+0x162/0x230 fs/eventpoll.c:2764
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x28a/0x6d0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x33/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
--> #0 (&ep->mtx){+.+.}-{4:4}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
-       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       get_epoll_tfile_raw_ptr+0x80/0x190 fs/eventpoll.c:2941
-       kcmp_epoll_target+0x14f/0x1f0 kernel/kcmp.c:117
-       __do_sys_kcmp kernel/kcmp.c:207 [inline]
-       __se_sys_kcmp+0x668/0x8f0 kernel/kcmp.c:135
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x28a/0x6d0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x33/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
-other info that might help us debug this:
-
-Chain exists of:
-  &ep->mtx --> &sb->s_type->i_mutex_key#12 --> &sig->exec_update_lock
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  rlock(&sig->exec_update_lock);
-                               lock(&sb->s_type->i_mutex_key#12);
-                               lock(&sig->exec_update_lock);
-  lock(&ep->mtx);
-
- *** DEADLOCK ***
-
-locks held by syz-executor111/5983: 1, on CPU#1:
- #0: ffff88802e22e4b0 (&sig->exec_update_lock){++++}-{4:4}, at: kcmp_lock k=
-ernel/kcmp.c:87 [inline]
- #0: ffff88802e22e4b0 (&sig->exec_update_lock){++++}-{4:4}, at: __do_sys_kc=
-mp kernel/kcmp.c:159 [inline]
- #0: ffff88802e22e4b0 (&sig->exec_update_lock){++++}-{4:4}, at: __se_sys_kc=
-mp+0x2b0/0x8f0 kernel/kcmp.c:135
-
-stack backtrace:
-CPU: 1 UID: 0 PID: 5983 Comm: syz-executor111 Not tainted syzkaller #0 PREE=
-MPT(full)=20
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Goo=
-gle 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
- check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
- __mutex_lock_common kernel/locking/mutex.c:646 [inline]
- __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
- get_epoll_tfile_raw_ptr+0x80/0x190 fs/eventpoll.c:2941
- kcmp_epoll_target+0x14f/0x1f0 kernel/kcmp.c:117
- __do_sys_kcmp kernel/kcmp.c:207 [inline]
- __se_sys_kcmp+0x668/0x8f0 kernel/kcmp.c:135
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x28a/0x6d0 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x33/0x70 arch/x86/entry/syscall_32.c:311
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-RIP: 0023:0xf7e9df1c
-Code: 90 85 d2 74 0a 89 ce 81 e6 ff 0f 00 00 89 32 85 c0 74 05 c1 e9 0c 89 =
-08 31 c0 5e 5d c3 90 0f 1f 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 9=
-0 90 90 90 90 90 90 90 90 90 90 90 90 90 90 58 b8
-RSP: 002b:00000000ffe6c8cc EFLAGS: 00000206 ORIG_RAX: 000000000000015d
-RAX: ffffffffffffffda RBX: 000000000000175f RCX: 000000000000175f
-RDX: 0000000000000007 RSI: 0000000000000003 RDI: 00000000ffe6c958
-RBP: 0000000000000010 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000206 R12: 0000000000000000
-R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
- </TASK>
-----------------
-Code disassembly (best guess):
-   0:	90                   	nop
-   1:	85 d2                	test   %edx,%edx
-   3:	74 0a                	je     0xf
-   5:	89 ce                	mov    %ecx,%esi
-   7:	81 e6 ff 0f 00 00    	and    $0xfff,%esi
-   d:	89 32                	mov    %esi,(%rdx)
-   f:	85 c0                	test   %eax,%eax
-  11:	74 05                	je     0x18
-  13:	c1 e9 0c             	shr    $0xc,%ecx
-  16:	89 08                	mov    %ecx,(%rax)
-  18:	31 c0                	xor    %eax,%eax
-  1a:	5e                   	pop    %rsi
-  1b:	5d                   	pop    %rbp
-  1c:	c3                   	ret
-  1d:	90                   	nop
-  1e:	0f 1f 00             	nopl   (%rax)
-  21:	51                   	push   %rcx
-  22:	52                   	push   %rdx
-  23:	55                   	push   %rbp
-  24:	89 e5                	mov    %esp,%ebp
-  26:	0f 34                	sysenter
-  28:	cd 80                	int    $0x80
-* 2a:	5d                   	pop    %rbp <-- trapping instruction
-  2b:	5a                   	pop    %rdx
-  2c:	59                   	pop    %rcx
-  2d:	c3                   	ret
-  2e:	90                   	nop
-  2f:	90                   	nop
-  30:	90                   	nop
-  31:	90                   	nop
-  32:	90                   	nop
-  33:	90                   	nop
-  34:	90                   	nop
-  35:	90                   	nop
-  36:	90                   	nop
-  37:	90                   	nop
-  38:	90                   	nop
-  39:	90                   	nop
-  3a:	90                   	nop
-  3b:	90                   	nop
-  3c:	90                   	nop
-  3d:	90                   	nop
-  3e:	58                   	pop    %rax
-  3f:	b8                   	.byte 0xb8
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisec=
-tion
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Song, or someone else on the BPF side, can you please take care of this?
