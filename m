@@ -1,112 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928572;
-	b=VjPaCWxcOdPU5SioRu8ljJZI/mYjUCA68srE2N62GZDhwlYDVunT3b/Q/MXv0y/kvUNV
-	 IcLrmzfHSgYZF5oV2fyttR8hFAVV8k5br/u2LZyQdxc46z0oTr7iSoi8aENhAKq09fQaA
-	 vQOz9yQO+KlQRWtQHsRTpNJ9Mo5lZnhvqnCDybXW2eS7z5EYZlV+ibs0wNuST7PvaMl0q
-	 PH8c4Fm6o/17f5mZX8FJxBYHdeoePUyUAf/XZAE4p/c05kuBkVcuLC7R831cuWo8by15a
-	 IWVbeL/k2RGf01Z8FAm1z0inu+WXUs8PUlo8TtWR8fhRJgUWPhzCR6HRRTpOnygPRrA==
+	t=1796928764;
+	b=Ah9C4IqjxquuoSAlGe5NJIfteoAP6ZiolrNogPjX6SSqwPNV2BZdjtdSXhQopYs6Zwd/
+	 2wnkBe4scB06u4IjvzPDhHLpZ9hxI6rdGgRSBiTlpI8YNjAiQwHi7LCwCn2fyADjrZlHW
+	 wzA8ktnMD5jnzRiA9cszhysNFWeU44dSLMayC3Yjku2k9kkr1mXui24fBHnOmJgvHLZSm
+	 DHywbPR1r61KWQerhYDwKbOlucA/kMF3DsMytzweLAUFwGh4soLcSAlzlrfAbku29T/hv
+	 m8kXvwucmhW0VHtgu5em5EuDk42YX91y1e08AawxoKNujVOHSj3c3bxnAPxDNUvSYdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928572;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1KxABoKVCGP2HYEB1ZzO2ZyFHoWz/ePFT5lo9odz4I4=;
-	b=TkoahaAto0Nl5DlKTte+e2RYu2AN9H5PZA8tZ1gguGNwQGBoC9f1Z97jfxZVdjd/sH5g
-	 yq2OVdnCk57VObyEaVe3FqFp/f62F6THFiNzwLOcz+z9w5n404EEK1oB9H2y4MbdIEmEY
-	 wiJfioOt1oXSIPZuHZyrS2Xw2LYU7tqtftI8z91a2BninhymQHF1Myr009Fo/XRQyZJPA
-	 B4t9k4k7LB+T1jsjLlxtkADYNHHq7BqnSJffNw/vntFOAbg6iZOzSXp95N5sJKks7QUBd
-	 4fBOs8t/w0LgE8WtRmwACfmTunkpKZsoKhU6FkH7xEZFzREa9RFZqJiNcpwdb0VtleA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928764;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2AFZXWnOOx9s514BDo9DvE+6VuXcPapPNYJD2Un9lHA=;
+	b=KWUVQp+GW/c8FhcTZljD2R01oRvTSw87TDjB1kwehSwLw9GJy8KZB18Po9ONl8vIklwu
+	 rfRYAa0M7VkqV56NB+Btgg5soxDHgmN7/5U/doTPeBrCmfUsvXsoG4O7siTyv5kJsnh6A
+	 nwlbD1I48fpHqu5gRf+GBEl3Gu8uMBQISjuCbcmW2JN2TjGA25YnzfIBFpkuGbGF1GUqO
+	 IyTe84vkfCvIifg00PyjmciTsvcd1qO4pmNSnrfRbnRGchnAyUdCW8QEaAdCrRbX8iA+1
+	 LDohC6iPprBT0sgv2FTcQzS4sPRKPjNkythAbVcHJ8kG4mKQMiNS1S/98bzzJo0k8Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YAhY/j/w";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=HarjGNyv;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0BCC2606A31D;
-	Thu, 10 Dec 2026 18:49:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4962F606A31A
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 18:52:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4962F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YAhY/j/w
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2CB1A1F0092B;
-	Thu, 10 Dec 2026 18:49:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928571;
-	bh=1KxABoKVCGP2HYEB1ZzO2ZyFHoWz/ePFT5lo9odz4I4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YAhY/j/wl3rComu/KAEDAAAMeFqXS484MfZrocdocS9ySuG9DDbvN0A49yxakJ5iO
-	 Q20ntG6eD6LyYHKEqQA+UphYeMQQVna2UIv2Vp6343X4fphm2jQtO7b1o2BL0fG1My
-	 HFr4QRhT6R4OhIfK9xu/qkXsU3YalB9DUyhuNTLY+ZjIV7O4F5SvuKZ35qIYK5OezH
-	 bS8iV31WbJaHsZDy197/BOZW2xaLytQT6Qbe5O16Lef0hYhbwWtMEPeI12RUZ90x9V
-	 M9w331AU2+wU9LT9FBtsGQliKxMx43wKFI4Vo5o+J1ptZBZAZA4sQLZV1FtLwlE1wN
-	 +85sjk4yUd0aQ==
-Date: Thu, 10 Dec 2026 20:49:27 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
-	containers@lists.linux.dev, linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=HarjGNyv
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5588e01920so225363666b.0
+        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 10:52:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudflare.com; s=google09082023; t=1796928763; x=1797533563; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2AFZXWnOOx9s514BDo9DvE+6VuXcPapPNYJD2Un9lHA=;
+        b=HarjGNyvxWmN7imkuv3I8ujVsubUEjwKEGUIFvBgp5s1Ybkg09Se5SYUI7+Fkt5l3j
+         RVliF4tdmEAlDMazEHHAl3pPpjbS78EKPrlZCAL8oLZlVyXWKRzsGMvx3rheYbsibOJO
+         ktqffjn5g3bePux8kFFrMC6Om3tZrmmGhmuJLKo/pV6MwSAobKTa02LwMUe3bDh9EwBg
+         r8WWH2GIcdLQEwD3gzY8GgO6hZp3dn1858/SWCl4kIZzy4FH6Fo1uh7CkBluWJI/PWah
+         GdWUlxEXrU6mDVpw7G/1HeqzpRP02ORSi2DMbLScE9CsQod4I79LyGGlS75d/OhQ8nrm
+         UDEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796928763; x=1797533563;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2AFZXWnOOx9s514BDo9DvE+6VuXcPapPNYJD2Un9lHA=;
+        b=h0FNsWt/CLdqNtVc98qEeoF5RSWHosZHS2amhtawjpzdpIYlj032N6cWRNW/+YFfFE
+         eDI73TXfzpyJJt9G0ABOaidOUBp/kiOuq9ewbpyz2rrjI92w242SkbPhCYkei0/S/w3Y
+         emmlmOP55/44DCVtyAgAxjoDtUC0WUEjsELy+W6jUsi7fz2BoMo+PEukWrmV/t58HxIT
+         aEZFgvF4MmXdvRPysNqrYgCHuKReUWdOdjgCvjLUEeCTcI+n1VPi2K7Xg4WjVOP79P+T
+         e424Nn7GWLQn+2EUAO7aqjhw3PQKiBV2X9MOPIncYSdVcuj0l/1d4jk3jSUH3phdw2NR
+         u70w==
+X-Forwarded-Encrypted: i=1; AL+hErFwcSrTynUX0QdI5QpK+X/Lo8i2qB/d+R8VXJpO4M7BNyiVZyHcl+YQh2bvxAX5lag+SAo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+kWNEsABtkYjDtkflzGYPtxbMektILKwjFI2xrodCrxO7QL70o
+	TfldJKzS+sPiBOXJ/RDu63joJ6IT3eRgfWrtcc/WG+RJ12ReoCIRqPVlZPMbmkbyp+c=
+X-Gm-Gg: AZFdTZeAnDir+kYEudBlt2+BCxzs3FKTOk72J4Tu/sN+5V9ChxwShxgl2021ipUMgsV
+	h2XiKEM5enKHmrTWu9UTe9rejmACiYgkYAiGEe2W5Zf/y4I9o5RVYSCH49o1BQJlDeLatmE/wf1
+	RSHF++jizx1+tMX24jr5B1ireltkt6mgZj6D2RUE+UBMJtz2KZmMKxJrcMiG4iyH1OJhvX8jPNk
+	0j2Vz4PcmrE525sFwYR9lIbFZLVt5PYbPQJboLq2911frKETFOZI0vrGVIEr4mWodxXaXH/nI1d
+	M8SnZYv+9tnhBGnN6rz+k9YyISvJijmXt4P9LXjk9fwjOUCJKahmeVI1lF/+q1jexGErjXR5ktg
+	c3n9iCG7F//uJ54/Q+vG1eSqJljyMgN7J1lQi+wtE4WB6LBukHdXfONjRs7WLFeNwtIFjsNL7QJ
+	XoRn4WYkPeqpxlsHRQpZj+UW1R2c/GgwjZyDguXdMmnav3WwLSjIP+sHrY7o0hGOzTLqOtq5buA
+	rKxYCunbOwHd8xQxwiaWCljzW6gVzESCerEkk+lFfawH6/pOfso6w0GgKKnBpBUpGQB7u3fZ0pa
+	1wus3sXVOAPkkSKxQoszFrgVCwevKfgze9r3S+OPq+WHeUY=
+X-Received: by 2002:a17:907:c09:b0:c55:6402:456d with SMTP id a640c23a62f3a-c55d117d5f1mr8693666b.20.1796928762661;
+        Thu, 10 Dec 2026 10:52:42 -0800 (PST)
+Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:b])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d096f0b8sm5239566b.38.2026.12.10.10.52.41
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 10:52:42 -0800 (PST)
+From: Tianyi Gao <tianyi@cloudflare.com>
+To: netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
 	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axr0NyxXtY4UpjH1@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	bpf@vger.kernel.org,
+	Naman Gulati <namangulati@google.com>,
+	kernel-team@cloudflare.com,
+	tianyi.gao@linux.dev,
+	Tianyi Gao <tianyi@cloudflare.com>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH net] veth: wait for in-flight XDP before unregistering rxq with GRO on
+Date: Thu, 10 Dec 2026 18:52:39 +0000
+Message-ID: <20261210185239.38424-1-tianyi@cloudflare.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -116,30 +108,78 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 01:50:55PM +0100, Christian Brauner wrote:
-> And stop brain-storming solutions on-list.
+veth_disable_xdp() clears rq->xdp_prog and then calls
+xdp_rxq_info_unreg(), which sets rxq->dev to NULL. RCU requires a grace
+period between the two steps. A NAPI poll may have loaded the old
+program before it was cleared, and the program still uses rxq->dev. With
+GRO off or the device down, veth_napi_del() calls synchronize_net() in
+between.
 
-Thanks for the response. I'll go this through and improve the test that
-I've been developing for artificial concurrent runs so that the state
-graph has chance to end up some of the conditions. By doing that the
-feature will improve along the way, or shows that it is not feasible.
+But when GRO is on and the device is up, veth_disable_xdp() skips
+veth_napi_del(), so nothing waits for a grace period. Then a program
+that reads ctx->ingress_ifindex, or calls a helper that uses rxq->dev
+such as bpf_fib_lookup(), dereferences a NULL pointer.
 
-I'll make the test itself run with mainline, with runfd, and later on
-with cells.  I can test runfd and cells even  with the same running
-kernel, which gives fourth test target.
+Call synchronize_net() in that case too.
 
-Some of the issues in this patch set that you mentioned have been fixed
-but it is not the main focal point anymore. It can passively improve
-in the process.
+Fixes: d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-206173@kernel.org/
+Link: https://lore.kernel.org/all/20260917185814.0f944e78@kernel.org/
+Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
+---
+Sashiko reported this in [1], Jakub pointed out the same race in [2],
+and I also mentioned it in [3].
 
-I have a few possible bugs written down that I need recheck outside of
-this feature (or actually source is yet to be confirmed). One of more
-obvious looking I posted already yesterday for vdso/timens, which popped
-up by reading call traces of test, not through failing test. Sent it
-just in case, not 100% sure but at least Sashiko confirmed it.
+I reproduced the race with pktgen flooding one end of a veth pair while
+an XDP program was attached and detached on the other end 3000 times.
+The program reads rxq->dev through bpf_cast_to_kern_ctx() and counts the
+NULLs. It saw rxq->dev == NULL in 83 of 23.8 million runs without this
+patch, and in none of 12.5 million runs with it. Tested on net at
+08d0d57c8b4e in an arm64 VM.
 
-Br, Jarkko
+On net at d7f2d9b6c7d0, which has the same veth.c, and on 6.12 and 6.18,
+a program that reads ctx->ingress_ifindex crashes the kernel with a NULL
+pointer dereference. With this patch, the same test runs without a
+crash.
+
+There is no selftest, as hitting the race needs a packet flood.
+
+Naman Gulati's pending patch [4] changes the same veth_gro_requested()
+check. The two patches apply in either order with git am -3. With [4]
+alone, the test above still saw rxq->dev == NULL in 406 of 10.8 million
+runs.
+
+In net-next, commit 774a5a756d20 ("veth: refactor NAPI enable paths")
+removed the last argument of the veth_disable_xdp_range() call after
+that check, so this patch does not apply there as is. git am -3 and the
+merge of net into net-next resolve it.
+
+[1] https://lore.kernel.org/all/sashiko-outbox-206173@kernel.org/
+[2] https://lore.kernel.org/all/20260917185814.0f944e78@kernel.org/
+[3] https://lore.kernel.org/all/20261105143356.17062-1-tianyi@cloudflare.com/
+[4] https://lore.kernel.org/all/20261210010619.2951903-1-namangulati@google.com/
+
+ drivers/net/veth.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index faa837acea7b..e9227315ad9f 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -1226,6 +1226,8 @@ static void veth_disable_xdp(struct net_device *dev)
+ 
+ 	if (!netif_running(dev) || !veth_gro_requested(dev))
+ 		veth_napi_del(dev);
++	else
++		synchronize_net();
+ 
+ 	veth_disable_xdp_range(dev, 0, dev->real_num_rx_queues, false);
+ }
+
+base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
+-- 
+2.56.0
+
