@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796929151;
-	b=s9rT5iooG0cDnr+GM3hW2a4RfWI7N7AhCOv+DOs3eDF++JWEzALDbaiSUXwVRdxwT+Dx
-	 K/b3BnOuXh1kINTAH9fiAt3vkBIiBcM7PoM41caOLbK23hNgMSTXx1xGhoOHXi5tCd30l
-	 h8vmInMhUWNf8QRE05MluVDvfRHa2fW+68f+V4Jj6GFcUdMFMSo/N2Sic9r/3jyZhzSsb
-	 BtqSLUPuKoaWaMH4bgcQJDztJeh8KhlUYL0U3AwFJHbfKqufEgqfK1OXXn8fPAYeZETJV
-	 w9JZfdiVn3LXrt90//FcRXcI3IHGs3IzUsOqlca2rTZ6XrAD+SEWD64+7rNoY3OK2mg==
+	t=1796929809;
+	b=EgaOYHrR1IO3SNsMwGcwinYefnmmSSZsZjmc+bSTG6BSSWDmsEW5NQaud596yQvWYjBO
+	 ckd2NjNxmkFW43dPt7pIB+/zbTkbIQ5W1yvk/X/510FA58mC2La9sPaPtuBRbKf44x+tC
+	 1+kLFvq4Ft7Dbwo2cnC6LGd/gs72/p6GKxS3NeZNgoaR4g5JG+ajWRzUxH8GC6yFfDzT7
+	 OKNywo3nEE2o6ElGKameOctzGtwiSdhFpvathwAyj0kTd9/U2Rxz90oqcVmW4xixUJPp1
+	 F/T8xsvLsvc4oeUk7mwC1n0CbU+KrMma1O0rW7ASKN0D0/EejYiMsarhvdMU8Lo4m1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929151;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=nrFyFskXrczGxd6rceROgapgE8i/tQU292TthY/T5vk=;
-	b=hslxIgr+W05I/E/9EVEM4zsUYo0QCOSVUty5VHPhzNPmg6RvVnE4Q/OcAnxI/xeS2JfZ
-	 xr2NbS+iFo9F/xezx9aSIUbVL4zJdooXrn5RabPYlvpLkmEiz0sC2o/dW5gAnnMvWMcUF
-	 ofK98CSrF3pmSScwVX8GTsoszBHW0bgHw0uHLHOc/AEzu4eIyNEeGd0PPAKdQkGQlWZpx
-	 tYrRb85c63q1T8BYRFJ/ObiyjAcmnGlgfJRrgrm12m6t7+1ivLdo2vJMl4fJ59mfH/uRI
-	 +ZCmLYQok87w05t5SQywV2zXIW/vWUCho8gLaib70mcJ4YKhWOUieAePPvZ00cGJ6kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929809;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=kEnBwj8LpsWvoRm/DgXt8naVS6DEePNn2zwHHfbB+xw=;
+	b=sgureCa2WgXIFx3GXBVfKMAI9Y5YSkDAjUG0KSfKCxTWAofatkGnihU7pLCArHkwr9yy
+	 9qhf2OtH3HUd5aVMspvOq88kZl3jMR7fKYGq940Rn3ibYVbExZ9DPHjqGZcuXfDciIGl0
+	 +EugJG8y0uNS9BhXfCbW1pDwBM+uf6l7Jn5VoX83NQPRaxeJuRU978GsoZxD7CVpT88V3
+	 KFLUaOYn3sKP5jvxvMW9dLvlktbpgVsjegbDLzWZQ7lEggP4WDUDL4M6bs4HNWIsaIDFv
+	 aL2N+J3gjbtaKZjrIKPGzZ2OpapRxgFriy7UVeDe3QVQWNqN6PGHi9GVaHalK5UoMpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPhK1zIc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQz6nN4Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 176CD606A31A;
-	Thu, 10 Dec 2026 18:59:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48892606A31A;
+	Thu, 10 Dec 2026 19:10:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPhK1zIc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F12521F0092B;
-	Thu, 10 Dec 2026 18:59:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQz6nN4Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E35EA1F0092B;
+	Thu, 10 Dec 2026 19:10:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796929150;
-	bh=nrFyFskXrczGxd6rceROgapgE8i/tQU292TthY/T5vk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QPhK1zIcrD68agg6KW3KVfdoxP8F9F7/tXEB2ktOI6gPS8snRrc1zxHTm711A/1eb
-	 mD5ec6ApUPTOUl0+0w9eoj0LOyvJZWVSTArQylNi98X55ugpYVbHy7oETZA0Y3BMYs
-	 kulqB0keJkb4HxKJn5gZrl/OjQscE9v3CgC4zXq0JiruFGM+JdfmIhdS4RnphwPEc0
-	 Ux6QRtzpjjIUBLVPSbnKLG1vQOSSSKqiVZsCC0Z2L1+ksMdGecwOwXyFIN9MVrHDKq
-	 K8Khm2TOnQQfFoOyLLW3hEE/7+SrFfkZQ3HQHFjDNdOowDYh5PyY3kPasHFzBtRmoj
-	 2I5XLcTVJ4w3w==
-Subject: Re: [PATCH net-next v2 07/10] selftests/bpf: Test passing metadata to
- netfilter hook
-From: netdev-bot+sashiko@kernel.org
-To: jakub@cloudflare.com
-Cc: netdev@vger.kernel.org, ast@kernel.org, kuba@kernel.org, kuniyu@google.com,
- pabeni@redhat.com, sdf@fomichev.me, bpf@vger.kernel.org,
- kernel-team@cloudflare.com, daniel@iogearbox.net, john.fastabend@gmail.com,
- andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
- song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
- emil@etsalapatis.com, davem@davemloft.net, horms@kernel.org, hawk@kernel.org,
- willemdebruijn.kernel@gmail.com, edumazet@kernel.org
-Date: Thu, 10 Dec 2026 18:59:08 +0000
-Message-ID: <179692914851.3148.6412623136765892627@kernel.org>
-In-Reply-To: <20261207-bpf-meta-gated-tracepoints-v2-7-2a3082d3420e@cloudflare.com>
-References: <20261207-bpf-meta-gated-tracepoints-v2-7-2a3082d3420e@cloudflare.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796929809;
+	bh=kEnBwj8LpsWvoRm/DgXt8naVS6DEePNn2zwHHfbB+xw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QQz6nN4ZLf8LZ+HUttUFrlr7uzidD12IOpIn/RsBos5Kf/PXEfw3fzyPfs0F2A32V
+	 BnHuuDoAj5tm49XiN3vC4HpqX2hz466t7XbRz+6yce3MHuFlUnfGvO1BDV3KL003kD
+	 FLOAXQJ9Pjh77QWzwfyK9z1oFGEXuKX5VlkD2++ISiRrLhuVgSHLFZEANMb6EMACzg
+	 +3wbv1wNBKrcdVtOkKG7/ZJrqRA3cqJWnYfR3WAFJiyaA3lo4OjZd6yk1XNhcXko4H
+	 p3T792nomOMsjTe9M8kyCZqLnNwRQaLfOyr1pKuLjVXJsN/goowqa68XdfzQ1qLUKM
+	 J2AiFE9TzSlkQ==
+Message-ID: <sashiko-outbox-261892@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 1/2] bpf: Add a map_get_pages map operation
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stjepan Poljak" <stjepan.poljak@gmail.com>
+Cc: bpf@vger.kernel.org, virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261210185254.555018-2-stjepan.poljak@gmail.com>
+References: <20261210185254.555018-1-stjepan.poljak@gmail.com>
+ <20261210185254.555018-2-stjepan.poljak@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -67,165 +61,58 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Thu, 10 Dec 2026 19:10:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] selftests/bpf: 32-bit stack overflow via void * key for 8-byte
-  meta_map
-- [Low] selftests/bpf: send_loopback_udp() ignores sendto() and
-  recvfrom() errors
-- [Low] selftests/bpf: write_meta() leaks meta_map entry on
-  bpf_trace_skb() error
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] bpf: inaccurate comment above ringbuf_map_get_pages()
 --
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c b/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
-> --- a/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
-> @@ -1274,6 +1275,78 @@ static void test_cgrp_egress_to_kfree_skb(struct test_xdp_meta *skel)
->  		close(cgroup_fd);
+commit 81f01811b6f989bc3402352fbd40fba93c242a2e
+Author: Stjepan Poljak <stjepan.poljak@gmail.com>
+
+bpf: Add a map_get_pages map operation
+
+This commit adds a map_get_pages operation to struct bpf_map_ops, exposed
+via bpf_map_get_pages(), and implements it for BPF ring buffer maps so
+callers can obtain their backing struct page pointers.
+
+> diff --git a/kernel/bpf/ringbuf.c b/kernel/bpf/ringbuf.c
+> index 447863ece26a3..1283c8b79e52f 100644
+> --- a/kernel/bpf/ringbuf.c
+> +++ b/kernel/bpf/ringbuf.c
+> @@ -241,6 +241,20 @@ static void bpf_ringbuf_free(struct bpf_ringbuf *rb)
+>  	bpf_map_area_free(pages);
 >  }
->  
-> +/* Test metadata passing across TC ingress -> netfilter hook */
-> +static void test_skb_trace__nf(struct test_xdp_meta *skel, const char *name)
+> =20
+> +/*
+> + * The consumer and producer position pages, then the data pages, each
+> + * once: rb->pages has them so from RINGBUF_PGOFF, and only the kernel's
+> + * mapping of them has the data pages twice.
+> + */
+> +static int ringbuf_map_get_pages(struct bpf_map *map, struct page **page=
+s, u32 max)
 > +{
-> +	LIBBPF_OPTS(bpf_tc_hook, tc_hook,
-> +		    .ifindex = 1 /* IFINDEX_LO */,
-> +		    .attach_point = BPF_TC_INGRESS);
-> +	LIBBPF_OPTS(bpf_tc_opts, tc_opts, .handle = 1, .priority = 1);
-> +	LIBBPF_OPTS(bpf_netfilter_opts, nf_opts,
-> +		    .pf = NFPROTO_IPV4,
-> +		    .hooknum = NF_INET_LOCAL_IN,
-> +		    .priority = 1);
-> +	struct bpf_link *reader_link = NULL;
-> +	struct bpf_link *tp_link = NULL;
-> +	struct netns_obj *ns = NULL;
-> +	int server_fd;
-> +	int ret;
-> +	int i;
+> +	struct bpf_ringbuf *rb =3D container_of(map, struct bpf_ringbuf_map, ma=
+p)->rb;
+> +	u32 n =3D rb->nr_pages - RINGBUF_PGOFF;
 > +
-> +	reset_skb_trace_test_state(skel);
-
-[Severity: Medium]
-meta_map uses a struct __sk_buff * key, which is always 8 bytes in
-the BPF ABI. This test calls reset_skb_trace_test_state() and
-is_map_empty(). Both keep the key in a void * on the stack and pass
-its address to bpf_map_get_next_key(), and reset also passes it to
-bpf_map_delete_elem().
-
-On a 32-bit userspace build that is a 4-byte slot. map_get_next_key()
-copies map->key_size bytes into it, overflowing the test_progs stack
-by 4 bytes, and the delete reads 4 bytes past it. This only bites
-when meta_map is non-empty, which is exactly the case these helpers
-exist to handle.
-
-Declaring key as __u64 in both helpers should fix it. Since the
-helpers come from an earlier patch in the series, the fix probably
-belongs there.
-
-> +
-> +	ns = netns_new(name, true);
-> +	if (!ASSERT_OK_PTR(ns, "netns_new"))
-> +		return;
-> +
-> +	tp_link = bpf_program__attach(skel->progs.skb_free);
-> +	if (!ASSERT_OK_PTR(tp_link, "tp_attach"))
-> +		goto cleanup_netns;
-> +
-> +	server_fd = start_server(AF_INET, SOCK_DGRAM, "127.0.0.1", 0, 0);
-> +	if (!ASSERT_GE(server_fd, 0, "start_server"))
-> +		goto cleanup_tp;
-> +
-> +	ret = bpf_tc_hook_create(&tc_hook);
-> +	if (!ASSERT_OK(ret, "bpf_tc_hook_create"))
-> +		goto cleanup_server;
-> +
-> +	tc_opts.prog_fd = bpf_program__fd(skel->progs.tc_meta_write);
-> +	ret = bpf_tc_attach(&tc_hook, &tc_opts);
-> +	if (!ASSERT_OK(ret, "bpf_tc_attach"))
-> +		goto cleanup_tc;
-> +
-> +	reader_link = bpf_program__attach_netfilter(skel->progs.nf_meta_read,
-> +						    &nf_opts);
-> +	if (!ASSERT_OK_PTR(reader_link, "attach_nf"))
-> +		goto cleanup_tc;
-> +
-> +	if (send_loopback_udp(server_fd))
-> +		goto cleanup_reader;
-> +
-> +	/* Poll every 10 msec up to 1 sec */
-> +	for (i = 0; i < 100 && !skel->bss->test_pass; i++)
-> +		usleep(10000);
-> +	ASSERT_TRUE(skel->bss->test_pass, "test_pass");
-> +
-> +	/* Wait for all tracked skbs to be freed */
-> +	for (i = 0; i < 100 && skel->bss->tracked_count > 0; i++)
-> +		usleep(10000);
-> +	ASSERT_EQ(skel->bss->tracked_count, 0, "tracked_count");
-> +	ASSERT_TRUE(is_map_empty(skel->maps.meta_map), "stash drained");
-> +
-> +cleanup_reader:
-> +	bpf_link__destroy(reader_link);
-> +cleanup_tc:
-> +	bpf_tc_hook_destroy(&tc_hook);
-> +cleanup_server:
-> +	close(server_fd);
-> +cleanup_tp:
-> +	bpf_link__destroy(tp_link);
-> +cleanup_netns:
-> +	netns_free(ns);
+> +	memcpy(pages, rb->pages + RINGBUF_PGOFF, min(n, max) * sizeof(*pages));
+> +	return n;
 > +}
-> +
->  void test_skb_trace_cross_hook(void)
->  {
->  	struct test_xdp_meta *skel = NULL;
 
 [Severity: Low]
-This isn't introduced here, but the new tc_to_nf subtest attaches
-tc_meta_write() and then asserts that meta_map is drained, so it
-inherits a problem in write_meta().
+Is this comment accurate about rb->pages and the mappings?
 
-write_meta() stashes ctx in meta_map with BPF_NOEXIST before calling
-bpf_trace_skb(). bpf_trace_skb() can fail, for example with -EBUSY
-because skb_shared() is true (an extra packet tap on lo is enough).
-In that case we return without deleting the entry and without
-bumping tracked_count.
+bpf_ringbuf_area_alloc() allocates rb->pages with
+nr_meta_pages + 2 * nr_data_pages entries and stores each data page twice;
+ringbuf_map_get_pages() copies each page once because rb->nr_pages records
+nr_meta_pages + nr_data_pages.
 
-skb->traced stays clear, so the skb_release tracepoint never fires
-for that skb and skb_free() never reaps the entry. The "stash
-drained" assertion then fails. Worse, if the slab address is later
-reused by a traced skb, skb_free() deletes the stale entry and
-decrements tracked_count without a matching increment.
+ringbuf_map_mmap_kern() and ringbuf_map_mmap_user() also pass the
+double-mapped rb_map->rb area to remap_vmalloc_range(), so userspace mmap()
+maps the data pages twice as well, not only the kernel mapping.
 
-Would it be simpler to call bpf_trace_skb() first and only stash the
-metadata once it succeeds? Alternatively, roll back with
-bpf_map_delete_elem() on failure.
-
-[Severity: Low]
-send_loopback_udp() comes from an earlier patch in the series, but
-this new caller relies on its return value to bail out. As far as I
-can see, the helper never reports a failure. The results of
-sendto() and recvfrom() are both discarded, and ret is set to 0
-unconditionally.
-
-So if sendto() fails, or the datagram is dropped after
-NF_INET_LOCAL_IN and recvfrom() times out, we fall through to the
-polling loops. The test then reports a test_pass timeout rather than
-the actual cause.
-
-test_skb_trace__lwt() later in the series checks both calls
-against TEST_PAYLOAD_LEN. Could send_loopback_udp() do the same and
-propagate an error, so that the goto cleanup_reader here is
-reachable?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-bpf-meta-gated-tracepoints-v2-0-2a3082d3420e%40cloudflare.com
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210185254.5550=
+18-1-stjepan.poljak@gmail.com?part=3D1
