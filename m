@@ -1,151 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.165.32
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796864182;
-	b=iWjboouU1pzEEyj9Vv/qIPbUr70InzRBTEbab+hUKj1gfX6fThIbHAcQWXKOfmarc8BP
-	 te5LoYSyxAGEgax8VTbuvLqpW+kgjEIh8w4afYiwjIpYs6mvfQcKgqspdGj2t1szIOZqX
-	 klsJp/VURJsaZ7xFvaaXcsPlam8NqUJ23gw1AKBTkA9jToJeTmNtQNAR4UC30Q3wN8dgu
-	 tBzjFY4VMxH2uPOC130KtbrHK4oiF7txOr9z7L+/woFr+4GkJAI43Vq0uvyk5gYXXoXru
-	 Ri2FqiNio8U8U56Vejz6ubTi4lRW9KHxLgLHBsnEI0p3syu4aVSAlrT4BrQ7ZQdE5dQ==
+	t=1796864392;
+	b=q0msQNR7ut0XOOp5KhE7okiJ4VMYwSwfybfwq8QlX4HLUSV+TnNL6wp7kwHaoboHuetl
+	 Ls4SL+M/OWnCfXEHl4bqrhE8FiYuAVtBuq0WK7e23N5ffTK92wbWn6gjyGtj1yisPBfL1
+	 pv5WnHrCEIsXkZ2GCr8xKCIwfszwf/XGvRWZcvbhwE0x1kNUMCSQtuAupq028UDWtsvUS
+	 mNlej70BfR+wX6zquDxIGMWYgH4JPJuPQdLTCdK5ZzASpiK9ZGs1V1m6e/R2Rd947VL/r
+	 x7mAttUujhILRpf1Xw6ugms2gTAxrUpfKGZgGoMBfirow28BW46tEbFhVEcQTUXhoCA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864182;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info;
-	bh=lNDIguksq/D9rd9gbHEJ90ez2c+XTL4cK0C4cb94GQs=;
-	b=kspDMjCc8WQ6kQuClbjO2KDRtu9xzgSvhyvfT762AKqAsGzqRdONtXQoC+smbcyYhw6a
-	 qNhOa+y57YVBggRhLLUMyoxCQkSrXDyI92+22h9LQY0sIA6YBt7XjmHLMJirUD2DrkDF9
-	 e2kyW7cvkqZJuggrFAyTS1s0O5VpW3cOprodpEepBwaS+idJspxB78ycmlqzn83p3VErt
-	 4rE9o93lfPu0XOJA+2ClVeQwS4Iw9g8fXzJ9dITEyPDL2zRwo/yOghqUfCF8+uVaLmUFK
-	 Ek31GI8S+hRoWYBDI1dLeajgVogBzwLqckH4+YNqzam1WEpVwXs2biy+mWwYKp5vB2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864392;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=xejAZHOop9pfdKvsbe498xV13RA3mlWEOfjDxZL8Upo=;
+	b=QKsQ83DfQrMb3K5xqVuU+uRW885bQD6TMjxAG3qlonJFEmyNHfqeMbo9WwSBJywEpNPJ
+	 mqRR4oo1HJv+oBb3PkHioP+RllvcZnWsaaJwdLkBy2BeGAES8RMRuylDNYtkTvviUlFHa
+	 SwAJ22LLaK2NSigrVLcYe77Egcm/RgkwpWB8MsoDevFo5cCsz8yKeRK768gJKszyxn7p6
+	 eyO9tDClEE6E5aSs3+2NQ2BntLp3peQ1x2jRWo8aLPet8J/64NnFCH95CuhQRblchnsJd
+	 6ar21C6ED4EIfGuGRr5/nlGvrX3r7yXcREOTr0XsU7pGxp39KvmkHQXk2pZZfNyuHoA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oracle.com;
-	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=3rNhWknh;
-	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=PJrTMJg6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.165.32
-Received: from mx0a-00069f02.pphosted.com (mx0a-00069f02.pphosted.com [205.220.165.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="k/77kdTu";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B300606A31A;
-	Thu, 10 Dec 2026 00:56:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B300606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CADB606A31A
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 00:59:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CADB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=3rNhWknh;
-	dkim=pass (1024-bit key, unprotected) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=PJrTMJg6
-Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ITdT42304347;
-	Thu, 10 Dec 2026 00:55:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	corp-2026-11-19; bh=lNDIguksq/D9rd9gbHEJ90ez2c+XTL4cK0C4cb94GQs=; b=
-	3rNhWknhpoTW/gw16zry8ddw/sUC6Y5lfgTpSU+5eRnk4CE+p5l+lUzsITg74+UI
-	6d65wBt2e1QO2Lsia3fXowN2QQI7XiMbTEStrx70J/Apjd8XTLPdIqp4zxmheRww
-	kWgomiZR3f1Xphazr4pr8pM/6AQLUMSnWjZCZBDAl1AYFcyFm2Lq9cU0K6wG07Jx
-	De4mHttSmORvEzESpJ0LCBAMQEAgw6NPWgVhVTtmcin+ZCN0RP4Cj+ggYJPrkp0W
-	shdTTOP8SyPrcJ1n197ZsOyxVaCkYd6cUvDzsDSXkD+ABNSrFnUX0QvdDV4npRrR
-	UK9UaJjM/uNoV+JYMOv3Sg==
-Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (iadpaimrmta01.appoci.oracle.com [130.35.100.223])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jcb5r7hyt-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 00:55:38 +0000 (GMT)
-Received: from pps.filterd (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
-	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9MaLg94085839;
-	Thu, 10 Dec 2026 00:55:37 GMT
-Received: from sa9pr02cu001.outbound.protection.outlook.com (mail-southcentralusazon11013042.outbound.protection.outlook.com [40.93.196.42])
-	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id 4jffx338wb-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
-	Thu, 10 Dec 2026 00:55:37 +0000 (GMT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QPAXFfZ10gX3F3oFLUFRfA48mQAGzyNDtxJAo7topzalqzNDPDBcWugHxRBgfgD1rtXFzzqOQcSw+5dfq1Mb6w1+bwWPlWRJYQE9jKiCKOiqsnf5d29N5VId9W3e+mhkWN3wlTAVqBH3Pmkf+ENtDfC7jxfSA95vcxUlW+viGctoBLIT7UblRBja5K3ktg4MYF5UowY4D9L84vdE+6NZxVtSnTgi3o1RYf9v7N8fr0lW+zJjKFy+vF7/pTye0kX8UJ63YfaEH4hsQl4VOmFAgEnbM6i6ot3qDBCRgLamdsWyE8lDIpsgH3J/j2hLVjprUksNsY+HpRdEMTHwnT7EDg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lNDIguksq/D9rd9gbHEJ90ez2c+XTL4cK0C4cb94GQs=;
- b=wZRp/gBXWVUWG7fGN1lv9K3lU5AbsjmhfzcGszQdOSVlbzMya6XhNEAN3cxys85AEhWY5WA6ri9aEj16s3+8gskFdva1R/Ihwx080wPhcMYZZERwMMj8HkFv0WQGfJve/6I5owljUiMNM/ieWwxqP0+wp+JM641eGeAyWErSlg4BySbKRWZqJwZQwKCfo5gHcxmvqGbY+TjdPhpXouvSg7Ce9IcEa4m+jn/1D0Nbq+mhKBBYemfCHQYs9OZwKkwNFw6HSZhgaWHG4icKywyoLFUNh8ljeeuUt4uX+87vClCY68rX1/9CxmlitDit4Qz867ZTMf0zEr5Cn5tLvUTHZg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k/77kdTu
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso1130567f8f.3
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 16:59:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796864391; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XDG0ZUg4jFaHspci86VkMn5I3BQgcErSFM9YOnzqPz6pQL7h0A5yls4/JS2AefJ5jm
+         l1UBlborYndkyz3pFbyH3lvq+QaMG3Rmn7nMQwWF5Hv8NDJoKGqjRjbABs4EG+NqDIBg
+         iQxGT8SDELhRiIbh3v01dktMVlYaJ9+w1G/VcWKQWFUGOeFs7u26ybet/tzzxeBld0Bi
+         dIh3kZv/Bb7MVG1ZLSS0VwAEE96BXcFmW6fx3oU69kVoI0Qz2ysCvFyDv0T4vAq5vQyJ
+         HjbLkyiBL1GX1EIpgVdvJY92C/0MEgJgEkHSuvFURNtCn1TT/sISbL4zMoxUtU80cE32
+         1eCA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=xejAZHOop9pfdKvsbe498xV13RA3mlWEOfjDxZL8Upo=;
+        fh=gKZCAMoSXhdcf0d5IJRRb32X3zX3fvurWnblb1j4DtY=;
+        b=AOYVAejSaWCJR+4I14lQ+FL38IV3jl9hip/iPECi3xjmQuLWmMZsPWMWRPIOaszDlZ
+         NNYox4Rkwz6BqDiv+ldVvL4xV+bz/W7aZK0xu6Mb7duU+eRILGKedYMVOhtKUj6uqcHf
+         gAw6zM2arHOnUa2omk0gbCNE5/j3+uZNOzARrx+WNYnFapr3RRfiOwZGevG4YNTUHXBT
+         e+r9sMo9BQpeYdPTKPQLi70hxnjdlxNarNGYLGHtsiVDyRwwc0/tGdFnmcCwdwU3UrUf
+         Tx+e8IRDNvD52UWjoS5z1bVayezbnvVb+sSXcfAtDkPQJbVPUQi+Dslut+FRDSZ7VIpj
+         cjMQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lNDIguksq/D9rd9gbHEJ90ez2c+XTL4cK0C4cb94GQs=;
- b=PJrTMJg697pkmWnZe6+8paMx+DDgtwCfgP+sp/L57TIG/Hsqs41CscxJWEaBvL9j3iNNt9SSNXrxzfMigBDYEdd2tjydnv1Wt7EF/SfmJagHZQHIwfO7Ah6JcpN4EL4EZzuhEwOhgc+APQvbx0UStui9250H9JiT9x9s+WdhIM4=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oracle.com;
-Received: from SN6PR10MB2557.namprd10.prod.outlook.com (2603:10b6:805:3f::22)
- by DS0PR10MB8080.namprd10.prod.outlook.com (2603:10b6:8:1f7::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Thu, 10 Dec
- 2026 00:55:32 +0000
-Received: from SN6PR10MB2557.namprd10.prod.outlook.com
- ([fe80::fbe3:8d9e:af79:5c73]) by SN6PR10MB2557.namprd10.prod.outlook.com
- ([fe80::fbe3:8d9e:af79:5c73%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 00:55:32 +0000
-From: Stephen Brennan <stephen.s.brennan@oracle.com>
-To: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
-        linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
-        linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-        linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>,
-        Andrew
- Morton <akpm@linux-foundation.org>,
-        Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-        Daniel Borkmann <daniel@iogearbox.net>,
-        Daniel Gomez <da.gomez@kernel.org>,
-        Eduard Zingerman <eddyz87@gmail.com>,
-        Emil Tsalapatis <emil@etsalapatis.com>,
-        Ihor Solodrai
- <ihor.solodrai@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
-        Jonathan Corbet
- <corbet@lwn.net>,
-        Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-        Luis
- Chamberlain <mcgrof@kernel.org>,
-        Martin KaFai Lau <martin.lau@linux.dev>,
-        Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
-        Petr Pavlu <petr.pavlu@suse.com>, Randy Dunlap <rdunlap@infradead.org>,
-        Sami Tolvanen <samitolvanen@google.com>, Shuah Khan <shuah@kernel.org>,
-        Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-        Yonghong Song <yonghong.song@linux.dev>
-Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux &
- module BTF
-In-Reply-To: <CAEf4BzbLi_0g=xPp9BkpzUkCxKiv4uFnz+T=YdV3K8R_v=ZQBQ@mail.gmail.com>
-References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
- <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com>
- <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
- <87jyli3tda.fsf@oracle.com>
- <CAEf4BzbLi_0g=xPp9BkpzUkCxKiv4uFnz+T=YdV3K8R_v=ZQBQ@mail.gmail.com>
-Date: Wed, 09 Dec 2026 16:55:29 -0800
-Message-ID: <87ecbq3qf2.fsf@oracle.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: PH8P221CA0005.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:510:2d8::10) To SN6PR10MB2557.namprd10.prod.outlook.com
- (2603:10b6:805:3f::22)
+        d=gmail.com; s=20260707; t=1796864391; x=1797469191; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xejAZHOop9pfdKvsbe498xV13RA3mlWEOfjDxZL8Upo=;
+        b=k/77kdTutOp1YXUr/X/TfpV6N8FBCbJzzSRXrAPUEmqv1X5zovLntfhB0Fv6opOgod
+         4j6cyAKj18luIt2v+IKOu/Jr2w1zLX0MWoT8MqbNSI4mlLS2hkXdrc12BQfrf+Hvr9TJ
+         2rOTlAmMU5ZK7XIjY6fDMHesQ9024sgco7srDXtF49EKNdN4T5IDxjzFQo7wtXgfrvUY
+         puCd6geu2vYN9uG4jHJzPvxPaJX/XyAdCNhx8R8i0ERkXgNQsAfRvuhyNPQXkgyCRCJv
+         zFoCC3LV3dNxSbTThgcQrvxLy91fJ+Y7p9gG3e4t1/q2ZNvfg4+M8+rcJS0jXxZp+IHj
+         GMdQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796864391; x=1797469191;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xejAZHOop9pfdKvsbe498xV13RA3mlWEOfjDxZL8Upo=;
+        b=TMtTLq7vQM436Eqgf10o1FbdeZvFqPPPGfnkP3UYqLqgn1DumFhnxo6qSQrnlA05KP
+         p9ZqNaoay5Z0MTWS5E682F0vBFJsIbmKKP5kA81pq/JiO3Z8NvHQrtKxlnLjYEWaNRs9
+         qBBeVLWaUGBoyLGa7jqMd2aBCAZ9j5lOsaAMoS7jHhoq3fFGiybZOeTwSsfS1HHTIUen
+         IzVQy8PxIKwPEMh3sQqPD+yTpZ8eB6CqIZ38xC03MuyeVlhpG1Hcy7Eoex2jMjQkvn7d
+         c7tuAfOt9EkmEnPt5n/nQYmVh6lJc81O9N4tr2ekMu+XxIYvD8xH9yHtMehBjudJ+2lB
+         lArg==
+X-Forwarded-Encrypted: i=1; AL+hErHKZ/h0QGpbVWaJ2mHueQZ0Q2MwrIKQky94roRyWD0gGLGIQ3oj0q4oTas7ZdsH0pfkrRs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+uvpDeAgtl/FgOyF9PXOA90kCpJ5/iPb6f+VlXX0pBiuh6Azhv
+	/ejnwfzW1mhp//c/cpPcNUQkf9UZsFvozehdje0LMx0HCtTWSjLV4gAKVN1kgbOz2eiv5LOOVUY
+	gyTxSwGl9pC3wOMRcNC06Its0hqoXPaY=
+X-Gm-Gg: AZFdTZeR19PHyCKn7vdlh/CDiHxApRizDBJRUeQw6IpPiQiyPwwgXRUoYqWdvzKVMr/
+	V0Sfv3c7Vz4f087sS2PGLcvwISL33OoJxGexw8WPO2YRz7v9c3mpVlaB1J4Nbh0CtLfxu/HcElW
+	mu3GzXtdofwJeDQFVKOMhKfvVp0fS7UhxQIfiyGhMJbXWwkIjZEheg2PbYpMzI/ZkDzbzSM1Wdl
+	MvnOT/nNBHk3zZp76W+JJN5YEYXBUinLjZ7UefjFOVxJ/+SPLdPr8cjCDB02jZ5Sj1FLPcJe5gl
+	I88QnYuq7w/9Mx1LVef5Y8hRWZLj2sQibNftg6NEL1/5I9q0eBdGa6RTm/cOs7Nk8M+OhbnZDW3
+	K5NCD0Lhpy8znE2dHSxgWAEig2BuRoeCVzWMIvwdzLivdafgsvNu6bopqNvU4pL1ZrgTrvInrQx
+	4kksZNd/wlYF64Og+/JlOFYGp+fO9JYcf8SDhK8n0=
+X-Received: by 2002:a05:600c:1986:b0:4bb:81b2:c801 with SMTP id
+ 5b1f17b1804b1-4bc0ed26b08mr80354955e9.20.1796864390708; Wed, 09 Dec 2026
+ 16:59:50 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -155,217 +105,172 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR10MB2557:EE_|DS0PR10MB8080:EE_
-X-MS-Office365-Filtering-Correlation-Id: fbf18071-8837-4313-5a4d-08df56584ab2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|366016|1800799024|23010399003|4143699003|5023799004|18002099003|261009223027099003|6133799003|22082099003|3023799007|10067099003|261102124527099003|261026121527099003|261021121427099003|56012099006|261022105027099003|261026140227099003|261022115727099003|261028144727099003|261102123227099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	YgqjOdJg2co7Miv+7Mul/HyC8E8xppPsaGQ/ZbGIhex6DNbshRJPdNt8GR2dKTys/wPZzgYB4xAIJP//nZB8f5nWyfrsMcp7wN4yVrcoj+zpM8SEey39VQqCnN3M3Fnjmdwxv9kmbsA/VXYlEuoc52XaC5163Aoj/pVXLipYbjQ1KPX4cCSZTa3BVM9MPgZWw9oC9yK031IPvm8DzI8XmUsJIFokEsjZzlz+8qcXw7XkMbaesdwYm9CAThvWWoLK9yUa6mmTp/TXCob2T8DXppQG8DgVxOJO5dm30dbrAm1q3Y6HyIdVJtYg4/kcP8ErRpp94qEBLP0RZ9cgUL5297P4QaJr7X6fzXdlze78dkOenZI3IfVziFGcoGIZVOsM+Y/80E3DA/VQfvf+rXI6mFTqUIwipfr5eoCdKLLDIRdvntyLWxcK21Rb3yjcyhB/DAsF6QiFozsvHzRo9lUYEujG9gvifmlsfM4+iyHFi+54aAy+wJOMToxhN/8VlL0OYqw/4dP3ph6/CgEIi10Z1f7X5aLTCAuFv9EdJZ70/1EcGUbt5+mRMjtIawGRrGrJxdpIltxVBYGsqFdhdmqO1ALyEQ6ftmRM35WOovPy9ETbIvFcr1T+A1FIyQeDjEgt
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR10MB2557.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(1800799024)(23010399003)(4143699003)(5023799004)(18002099003)(261009223027099003)(6133799003)(22082099003)(3023799007)(10067099003)(261102124527099003)(261026121527099003)(261021121427099003)(56012099006)(261022105027099003)(261026140227099003)(261022115727099003)(261028144727099003)(261102123227099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eWJRaUg5eS9RYjFweXUwTFc0MExDcktERFArdGNtYnVvZmkyNW0xOExDMXBa?=
- =?utf-8?B?ZkEybU1WL0xLUElKVW0vQmpobS9Ebkl0WnBtbmk0YmhXSldEUEo0eW5ock80?=
- =?utf-8?B?Tk5zRkE0Zks5bkVzcWE1Vkc3SVU5QVZxUXV3dE5qc0Zvd2lvRHNXR3htTFhx?=
- =?utf-8?B?UWZ0OUJKaGY1aFY3NlVCb1ZlTkFRTTdVT2RJYTFYVU9iaTc1MlFwVzFCUzdr?=
- =?utf-8?B?WjlRR25YVm00TW94WVZvUmdia3pqWmcrbWloVkNGMlVzTVpMbFhJUTRBNlI4?=
- =?utf-8?B?YVVlY3FFN2x0dnFibDZ1RFp3Ujd0WXJTNlc0T2YzME1nVXhVWHVGTis3Skxz?=
- =?utf-8?B?RnU3NFQ1eEpTVWRvdlc0bnF5bjlCRjY2VU43QzFTSWk5dDJ3NStCTVY2RUp3?=
- =?utf-8?B?UW1lMDRUVjVmYnVDWUxaM0M0UFNpRGhtbEp2a1FVREdSMGVjZ1BiMGVyNjVV?=
- =?utf-8?B?aGUvMnRCcnZCT0dqMWtLRTlDRmlzSkMvelcxbURyajB1K2VodmFlUlBnMjla?=
- =?utf-8?B?Z3JQWDNzaVlqckkyUXZZK2pkM1BQeHljdjJmRHF6YTIxZTBmbEJhOHRuS0lI?=
- =?utf-8?B?Z3BiVlFVNnVYdmRnczU2cDB0aGx2NEVqd0V2U2lXOUhTZnc0VTExOWs4UUZJ?=
- =?utf-8?B?WW9WTGZWWjQ2aHU3LzlMZ3RWN0hFS1ZVNlNtRStYZi9KdUhhOE9qV2syZVQ3?=
- =?utf-8?B?ZmZqY0FEeHdYbnArM3BJekt2a3FWTElsZDJnUURSbFJLN0Yra1VkeXdFVEF5?=
- =?utf-8?B?cTc4OVBBT0JBU0pxS1Jkek5XbTZGUVFyVXJOWGVrVTEvemlsckRBQUE4V1pV?=
- =?utf-8?B?aTJ3dUpQdEFXUGhkK2d2Zmp4MzFxbEdVbG1VRng5aDRqOE95blJBOFA5Sm82?=
- =?utf-8?B?UkJLMFdsWkladjh5NTVtMlRTZzQyTU96UUVuLzlQS3hPeXVCSHRRMVAyaTl0?=
- =?utf-8?B?aFlnSDdyeEdVNXp3TFZZamNmTXc5NUh6eDdDUzlCU0dXTDhLc2xUQlFHcGlp?=
- =?utf-8?B?dmRmMm1DSXcyYW5SN2I5M3ZiUDdYK2NTMWdnaVlmSGNzZ3laRFVpcEQyMFY4?=
- =?utf-8?B?VWROaXV3dnVwVHpsb2VNZ3hiWVFFR2hlUllZZ3JGSDdMZlJXRWgzQWwzL252?=
- =?utf-8?B?dXRSRE0rMERkTVZpcG5kWVZ4M3Z2bThDMGt6Z3AxbWVTNnlEckE1V2JPd3pl?=
- =?utf-8?B?Q2g3N3hWUDMvVGJMS2tFdllYSHNJNkdEV0lsTVdhS3NIR2hIUmpTOUZOQmJX?=
- =?utf-8?B?aitOQnlHMXZ5bFVOUzlnUGxQU0tteWxmMUcrMHhFL2R5OElEeVBHR29KeFRz?=
- =?utf-8?B?b01BY1hhdEdNVzFvWTNROUxuSVlsQTYxdm1lL2J6ck5ybVptMnZpK0hTMjBv?=
- =?utf-8?B?eTJqQ0xTM1lReVBMRzdNYUxYK2RuVCsxdlNGVzVVNXk2dlM2S2VkSFRwdzJQ?=
- =?utf-8?B?TmxqQjNOWEs2R0N4cVZ0VDRnMFBlTkJOOE9tdWhRbFM2RGdjZFhNT0F0Z2FJ?=
- =?utf-8?B?NERCVDVzMW5CLzFFNUxtcWtLdk9HY1RPdkx1czVjcEltOW1ZUndxaERVNmMv?=
- =?utf-8?B?MG00VmRNa2laZVBJOEhPdS9OTWI5azAyZW40ODBXVDNhOTdxdDFEb0cwMHl5?=
- =?utf-8?B?U0dtZlNVQmFlSVlvY3NtSW8yOWJQTlRvOUN6WDJqaGhXa2syNkdPMEtMcDlC?=
- =?utf-8?B?VWxES2tkRS95Uk9Iak5Nd3BwUHMxUEdUNmVqZ2J5ZFZQVkhBV3JQWTU3WEhh?=
- =?utf-8?B?ZzhBOUxTZnd5dFVjM1oyYkJzSVM5OGZJVlYra0l4TWtIT0FTY0dCTW1wVStQ?=
- =?utf-8?B?SGQvUllwbHVjSTB3N2pLSjlhR3ZZUU5HZnAzeTRYZTNuV2svUDB6cFJGcFNk?=
- =?utf-8?B?NG1VdGdUN0tJOWI0aDI5SlptYzFXdi9yU2NoRmJMTXRud0prOHgxdjhwcEhz?=
- =?utf-8?B?b1YxOCtGdUIvYXNESTMyUDVFZjI5TzlBQUJ1Y0VDc2h0UUFaTDJOT2dsNC9S?=
- =?utf-8?B?K1d3UGF0c2ptaEFNSnM0VzBkQUxEU3ZkQU9PYzArWUJIaVNHWlpDZ1dHeVhL?=
- =?utf-8?B?QlMxdE1rTTlTUzhMVGhOc0ZGMHk0UTlMMmd0YmZpNHJaNjJKeEpCeG1hN3p5?=
- =?utf-8?B?amZnNDlKT2pEQ3ZVTDNlelhmckswUmJOZm42YnhkSEJ2S1VtL1RIVS9HSnAr?=
- =?utf-8?B?U0NiMHc2NTQ2L1BHaGhmZDdMRjV2VkcybEdxcjJhTEdzcTR2NWU0NlBHS2tB?=
- =?utf-8?B?cC92a0ZuN0JZbkk5TWZFNGNpWXdUNCs4UE5XaXFwZHg4VzdmblREQ1FyVk95?=
- =?utf-8?B?czc3UVY1OGlnSUwrUEcybHRBaUlrb0Exc2J5TzhjSFR5WFJ3YjlpRmlyNHF6?=
- =?utf-8?Q?wISsGZZbC+mYw+Bc=3D?=
-X-Exchange-RoutingPolicyChecked:
-	TgveQk7uR4wtzp70z56f/UDTII7jEUiwRI4Xx1atFYhFVbzO+YfeRdZxy1zeTpe5Kq1zYYE6D2Z3bzvZ1/EJ0r31s+K/qjV58iBVfsGKWsw1W86ogV1/EfDiG+5z9rmGoLGiy3YRFjbbGp75uuAimQ5tSlgc802kXrZdJ9XJuXDnP4nZjOHkdvnp7EJFipdCl0t0tOQU5wxmXojhQfuOpNkSSPyopl75wYNeZMUyZ5KDqqDIFS2H4GtBIo/9N5qyXfSzurFcTv5BjyUiqx7v16wMMX2V+jAQ8kq0/duequx7ZZk5ifSFlVSIgb8VFOM5R4+IHvt6kX/hjur4LcVFGw==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	OFHKMgqn+RF1UAdpfCqgdhxdCMgVQiHMDjSOtLu/qjZIJ8C8l3zdNe+ZlVDYuoMG+SVW6wVXH19te2Gf7AvKUxlMXINAk++QJBnF79CMsH9QcIwHtBmmmQushCByp7ZxPg7/tP+KskRU2+9SzWPBAdwpqIZ/hQSpmhfOsocqETky//l8ZFDmXG46PBSNT2VAvNa9MuAcff6ssBXQXXhCQQhrM68CFXs3GKeEkWR44WwiAxzmkuIfFWM5SKJPgCSNC66lHKHn5xxio8H1JW+TKiMjqQIHPMYDFmnKUwf23ti19gkDIIiWuquO08l4yDZBlqQifc4mU0/RQvTeN5xY4vYz/J0dRqC43MCZFMjiintSxc+7CKNoL9Feigp+kHBv+tOZgfjwoJnefz1LFmx8gdaB7pLsYP27CrtXe2rTip4jZUMEVk2EYyB+yzrJ7DWtdEJ723vv4qOeq9zNo2paS5QUQ+CGL5HSHTMG/7SQqcmR7GIEA/vcu7abK+kvjLT+F1wusokuV+zEZlPE0jQMtEXyPdD7xZPWCnsIjhoEx4L5s4f7p8/K83onk58Dj9xdb3WBadqx9lm71q+VDx9GPwYIftDnCiuvkx4RMKnaSlk=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fbf18071-8837-4313-5a4d-08df56584ab2
-X-MS-Exchange-CrossTenant-AuthSource: SN6PR10MB2557.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 00:55:32.1703
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: dI3t+VZdww/i6lQEWcRpPDwK8pyJU9P3n7bLtX9TkK0KvzdtkGc39nUf1/bnQhHhl3CHKgLQvoDQwvoawgEMuS7mjDNodSMj6tlxYzx6d28=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR10MB8080
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
- lowpriorityscore=0 suspectscore=0 mlxscore=0 malwarescore=0 mlxlogscore=999
- adultscore=0 spamscore=0 phishscore=0 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.22.0-2612040000 definitions=main-2612100003
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAwMyBTYWx0ZWRfXwDuQuM+eL28h
- d89gWYJI1cwYDMF1ejgWh1KXUMbdKzmIFq+nWotKs9N8u7zV4gHH34blWRyU+BcZHDQW0mBG5I+
- arDPOA0pkdQhgqFEVtS7R5TgkArQzcoA+oU3xIX80ePc0y+Nbf7zWQb6nvO4crRdDrntNxYnAu+
- ylU8OgDhY2FeFyna6e5uB/bRJ75RTGipdgSFZMYQj7z8kttpWJYrsU5KdHEiYhe0hfQ+uR6ciUZ
- fslY4N1u5jrffL//A0agLy03JVy3SoIiS/qhhZ9MU7K9rJL4/icguad5TXOdtPZM4gFRelSz6BF
- CnoahExcf+mVWNA+F6aZ6meCwDYiheG0gHGkzJuDHcK/RHKcEikLtsA9GjDQaVrbB8tntz2+Gkh
- QZhnkCP1H8Bx+/gAVMP1XXhdr09bUv8qfNeLomwlXZVrPW2VIESMcfcbHyG/SXzZtKNSCE3jGU4
- MiDOjaYJSVcvIQZ/+ulJRGxaE4GMhVHDdi6fByV8=
-X-Proofpoint-GUID: z0f_-ycCN21KQuTpUmQizD7G82PF5-jc
-X-Authority-Analysis: v=2.4 cv=e4WT2qp/ c=1 sm=1 tr=0 ts=6b19f88a b=1 cx=c_pps
- a=zPCbziy225d3KhSqZt3L1A==:117 a=zPCbziy225d3KhSqZt3L1A==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=jiCTI4zE5U7BLdzWsZGv:22 a=7Gl3-_t3PgB9XO-mQDs3:22 a=UXIAUNObAAAA:8
- a=pGLkceISAAAA:8 a=yPCof4ZbAAAA:8 a=1HsjBagaRrfHttboGUEA:9 a=QEXdDO2ut3YA:10
- a=a1s67YnXd6TbAZZNj1wK:22 a=5yU3S35YU4bGjq-dph-N:22 a=Bho9c0fBagfJEIQBS7DQ:22
- cc=ntf awl=host:12100
-X-Proofpoint-ORIG-GUID: z0f_-ycCN21KQuTpUmQizD7G82PF5-jc
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAwMyBTYWx0ZWRfX10r9tN96uhMx
- 6GpyjdRaWiM6Ik3I1+1DxOqC0DwvrBrynXf4SmkcvckIsfNXK5mUpcdOa8w2PM3WHoGT/lKM3OB
- kvZ+sKZ2rc1+IUF8CcpAovRqSUz4JRmmB+co8DmKePdImxnq6NF5
+References: <20261202001344.2721429-12-wusamuel@google.com>
+In-Reply-To: <20261202001344.2721429-12-wusamuel@google.com>
+From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Date: Wed, 9 Dec 2026 16:59:38 -0800
+X-Gm-Features: Aa3M54r4I2TN8UU3IlkO4JVuTcNHwXpwXFIsLB8PzOmHk7aF0oy3rr9FisS3fJg
+Message-ID: <CAEf4BzZKN-dtQ1xzByrDY9HUwWzkcLTQ5MKk9kUAS9r3Y1WtfA@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v4 00/10] kallsyms: Add KALLSYMS_QUERY_BY_NAME
+ and KALLSYMS_QUERY_BY_ADDR ioctls
+To: Samuel Wu <wusamuel@google.com>
+Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+	Aaron Tomlin <atomlin@atomlin.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, Nathan Chancellor <nathan@kernel.org>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, david.laight.linux@gmail.com, 
+	akpm@linux-foundation.org, pmladek@suse.com, kernel-team@android.com, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-doc@vger.kernel.org, bpf@vger.kernel.org, linux-modules@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, llvm@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Andrii Nakryiko <andrii.nakryiko@gmail.com> writes:
-> On Wed, Dec 9, 2026 at 3:51=E2=80=AFPM Stephen Brennan
-> <stephen.s.brennan@oracle.com> wrote:
->> Andrii Nakryiko <andrii.nakryiko@gmail.com> writes:
->> > On Mon, Dec 7, 2026 at 8:17=E2=80=AFPM Alexei Starovoitov
->> > <alexei.starovoitov@gmail.com> wrote:
->> >>
->> >> On Mon, Dec 07, 2026 at 05:03 PM Stephen Brennan <stephen.s.brennan@o=
-racle.com> wrote:
->> >> > Since this extra BTF data is not expected to be frequently used, we=
- need
->> >> > a way to have it enabled without costing much system memory. We use=
- the
->> >> > same tristate approach as was introduced for BTF inline call site i=
-nfo:
->> >> > a new "vmlinux.global" sysfs file is created. The data itself can b=
-e
->> >> > built-in, or built as a module which is loaded on demand.
->> >>
->> >> Let's put the VARs into .BTF.inline instead.
->> >
->> > two different data sets for two different use cases, is it really a
->> > good idea to lump them together? I'm trying to understand what's the
->> > really disadvantage to separate vmlinux.global set of BTFs, and I
->> > don't see much. why not?
->>
->> I can't really speak to this. I'll let Alexei explain his reasoning.
->> I'm willing to go either way maintainers prefer. At this point I have
->> both approaches implemented and ready to share :)
->>
->> >> vmlinux.inline is loaded on demand already.
->> >> Then no need for the 2nd tristate, ko, ELF section and sysfs file.
->> >> The kernel code doesn't change, and the next kind of debug info can g=
-o
->> >> there too.
->> >>
->> >> Also drop DATASECs. kallsyms has the addresses.
->> >> Without the offsets there is nothing to dedup, nothing overlaps, and
->> >> kallsyms can stay where it is.
->> >>
->> >
->> > for static globals name is not unique, so having offset/address would
->> > allow to disambiguate them, no?
->>
->> Yes, though this isn't as helpful as you'd think. It does avoid type
->> mismatches. However, unless there is a way for a user to specify *which*
->> static global by that name they want, the user can't reliably look up
->> that variable anyway. Most of the time we lookup variables by name, not
->> memory address.
+On Tue, Dec 1, 2026 at 4:15=E2=80=AFPM Samuel Wu <wusamuel@google.com> wrot=
+e:
 >
-> user can at least enumerate all of them and have their type and
-> address.
-
-Internally yes, drgn would be aware of the multiple variables.
-drgn doesn't have an API to expose this data (variable lookups can only
-return one result), but it could be added.
-
-> you can imagine situations where what you got is address and
-> you'd like to figure out which global variable it overlaps with (if
-> any).
-
-Yes, this is the case for stuff like identify_address(), which looks up
-a symbol by memory address in an attempt to describe what your input
-address may be. That is with symbols, not variables ("Objects" in drgn's
-terminology), but the idea is similar, and it is definitely useful.
-
-https://drgn.readthedocs.io/en/latest/helpers.html#drgn.helpers.common.memo=
-ry.identify_address
-
-> also, why can't we encode CU path in DATASEC name or something along
-> those lines? or, you can have decl_tag attached to each VAR with
-> file:line info, or something.
+> /proc/kallsyms is the primary interface for userspace to query the kernel
+> symbol table. However, resolving even a handful of symbols or addresses
+> requires reading and parsing the entire text file, which is often several
+> megabytes and takes thousands of read() syscalls.
 >
-> all this is super custom convention, which is why having it in
-> separate vmlinux.globals would make it a bit more palatable, IMO
+> This patchseries adds two ioctl() commands to interface /proc/kallsyms:
+> 1. KALLSYMS_QUERY_BY_NAME: Finds a symbol by name, or by prefix with the
+>    KALLSYMS_QUERY_NAME_PREFIX flag. The default is to search vmlinux
+>    followed by modules, but userspace can specify a specific section with
+>    the optional query_module. Each call returns one match along with the
+>    match position, such that subsequent ioctl() calls can continue with a
+>    (position + 1) call.
+> 2. KALLSYMS_QUERY_BY_ADDR: Finds the symbol that covers query_addr. A
+>    caller that needs an exact match can compare input, query_addr, with
+>    the output, sym_addr.
+>
+> Both commands fill a shared struct kallsyms_query_sym, with fields:
+> address, size, and optional name and module buffers. Buffer lengths are
+> in/out; on -ENAMETOOLONG the required sizes are still returned. As with
+> the text file, return values adhere to the same permissions (such as at
+> open() time), otherwise the ioctls fails with -EPERM.
+>
+> For version compatibility, each struct carries its own size, so the
+> command values do not change when the structs grow.
+>
+> libbpf uses KALLSYMS_QUERY_BY_NAME to resolve typeless ksyms. It matches
+> exact names plus "<name>.llvm." prefixes, as well as indicates if there
+> is name ambiguity; this keeps the semantics identical, while still
+> getting the performance benefit.
+>
+> 1. libbpf typeless ksym (8CPU Cuttlefish VM, BPF):
+>    Metric                      Text parse  KALLSYMS_QUERY   Change
+>    --------------------------  ----------  ---------------  ------------
+>    Resolve 11 typeless ksyms   152.6 ms    4.41 ms          ~35x
+>
+> 2. Perfetto symbolization (8CPU x86-64 VM, 175k-line):
+>    Metric                      Text parse  KALLSYMS_QUERY   Change
+>    --------------------------  ----------  ---------------  -------
+>    Init                        131.0 ms    0.04 ms          ~3000x
+>    50k symbolizations          28.6 ms     3.5 ms           ~8x
+>    traced_probes VmRSS         15.0 MB     4.5 MB           -70%
+>    traced_probes VmHWM         23.7 MB     4.5 MB           -81%
+>
 
-I definitely like the idea of encoding CU filename in a DECL_TAG, only
-for VARs whose names are duplicated. I'd worry that including the info
-for ALL variables may be too much bloat.
+The series looks good to me and numbers are pretty great, looking
+forward to be able to use this everywhere.
 
-After all, this is runtime information that ideally provides the minimum
-necessary to unambiguously interpret the kernel.
+Not sure which tree this ought to go through, though?
 
-Anyway, I am interested in these extensions to BTF as well. But as I
-said, Oracle CTF hasn't fully handled these cases either, and it works
-quite well. Are you wanting to resolve the handling of duplicate
-variables before merging this?
+Either way, for the series:
 
-Thanks,
-Stephen
+Acked-by: Andrii Nakryiko <andrii@kernel.org>
 
->>
->> Drgn can disambiguate variables using the filename of the CU that
->> defines them[1]. This works for DWARF, but BTF doesn't have the
->> necessary info.  It would be interesting to add such information to the
->> BTF, if feasible. But I don't think it's necessary for this to be very
->> useful as-is. Oracle currently uses drgn with CTF, which doesn't have
->> the capability to disambiguate duplicate static globals either. It
->> hasn't posed a problem to us.
->>
->> [1]: https://drgn.readthedocs.io/en/latest/api_reference.html#drgn.Progr=
-am.variable
->>
->> Thanks,
->> Stephen
->>
->> >> The cost: a debugger that needs only the VARs loads 11.6 MiB more.
->> >> The name .inline doesn't fit then. It's new in 7.4, so it can still b=
-e
->> >> renamed. The diff doesn't do that.
->> >>
->> >> It replaces the whole series:
->> >>
->> >
->> > [...]
+> Note: Main reason v4 numbers are slower than v2 is that ambiguity
+> resolution in libbpf requires extra ioctl() calls.
+>
+> Patch overview:
+> - Patch 1: register existing PROCFS_IOCTL range in ioctl-number.rst
+> - Patch 2-3: Add linear scan for modules and BPF JIT symbols
+> - Patch 4-5: Add ioctls to QUERY_BY_NAME and QUERY_BY_ADDR
+> - Patch 6: Document new ioctls
+> - Patch 7: Sync new ioctl UAPI definitions into tools
+> - Patch 8: Add proc selftest for both ioctls
+> - Patch 9-10: Use QUERY_BY_NAME in libbpf and add BPF selftest
+>
+> Changes in v4:
+> - Added linear scan in bpf_kallsyms_query_name() and cond_resched() in
+>   kprobe loop (per bpf-ci)
+> - Renaming few functions and variables for consistency with existing
+>   convention (per Andrii and Petr)
+> - Return first error in kallsyms_copy_sym_to_user() (per Andrii)
+> - libbpf: dropped the local #ifndef (per Andrii)
+> - Rebase patchseries on bpf-next
+> - v3 link: https://lore.kernel.org/all/20261113221248.3535369-11-wusamuel=
+@google.com/
+>
+> Changes in v3:
+> - Add new and missing ioctls in ioctl-number.rst (Randy)
+> - Split into two ioctls() BY_NAME and BY_ADDR (Andrii, David)
+> - Add shared struct for both commands (Andrii)
+> - Add optional name and module inputs (Andrii)
+> - Encode size 0 in commands and keep the sizes in structs (Andrii)
+> - Add an optional module_filter (Andrii)
+> - BY_NAME searches vmlinux, modules, ftrace, BPF JIT and kprobes (Andrii)
+> - Add one-by-one pagination for BY_NAME (Andrii, David)
+> - Add prefix matching (David)
+> - Do not return hidden BPF JIT symbols (bpf-ci)
+> - libbpf: retain semantics (match ".llvm", fail on ambiguous matches) and
+>   fall back to text parser on error (bpf-ci, Andrii)
+> - Added module_kallsyms_find_name() as a separate patch
+> - Selftests: report skips with a reason (sashiko)
+> - v2 link: https://lore.kernel.org/all/20261023001603.560210-8-wusamuel@g=
+oogle.com/
+>
+> Changes in v2:
+> - Replaced the BPF syscall approach in libbpf with the more generalizable
+>   KALLSYMS_QUERY ioctl() on /proc/kallsyms, per Andrii
+> - Added KALLSYMS_QUERY_BY_ADDR for address-to-symbol lookup
+> - Added proc and bpf selftests and procfs documentation
+> - v1 link: https://lore.kernel.org/all/20261009130708.1370675-1-wusamuel@=
+google.com/
+>
+> Samuel Wu (10):
+>   Documentation: ioctl-number: Add PROCFS_IOCTL_MAGIC range 0x10-0x11
+>   module: Add module_kallsyms_query_name()
+>   bpf: Add bpf_kallsyms_query_name()
+>   kallsyms: Add KALLSYMS_QUERY_BY_NAME ioctl to /proc/kallsyms
+>   kallsyms: Add KALLSYMS_QUERY_BY_ADDR ioctl to /proc/kallsyms
+>   docs/procfs: Document KALLSYMS_QUERY_* ioctls on /proc/kallsyms
+>   tools: Copy KALLSYMS_QUERY_* definitions to linux/fs.h
+>   selftests/proc: Add KALLSYMS_QUERY_* ioctl tests
+>   libbpf: Resolve typeless ksyms via KALLSYMS_QUERY_BY_NAME ioctl
+>   selftests/bpf: Test typeless module ksym resolution
+>
+>  Documentation/filesystems/proc.rst            |   9 +
+>  .../userspace-api/ioctl/ioctl-number.rst      |   2 +
+>  include/linux/filter.h                        |  11 +
+>  include/linux/kallsyms.h                      |  10 +
+>  include/linux/module.h                        |  13 +
+>  include/uapi/linux/fs.h                       |  58 +++
+>  kernel/bpf/core.c                             |  25 ++
+>  kernel/kallsyms.c                             | 357 ++++++++++++++++++
+>  kernel/module/kallsyms.c                      |  57 +++
+>  tools/include/uapi/linux/fs.h                 |  58 +++
+>  tools/lib/bpf/libbpf.c                        |  69 +++-
+>  .../testing/selftests/bpf/prog_tests/ksyms.c  |   9 +
+>  .../testing/selftests/bpf/progs/test_ksyms.c  |   4 +
+>  tools/testing/selftests/proc/.gitignore       |   1 +
+>  tools/testing/selftests/proc/Makefile         |   1 +
+>  .../selftests/proc/proc-kallsyms-query.c      | 248 ++++++++++++
+>  16 files changed, 930 insertions(+), 2 deletions(-)
+>  create mode 100644 tools/testing/selftests/proc/proc-kallsyms-query.c
+>
+> base-commit: 595782f6799a3eeed50b3dd1fb954cc8ce3689ac
+> --
+> 2.56.1.911.g883d8bcb20-goog
+>
