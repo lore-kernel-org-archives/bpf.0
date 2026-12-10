@@ -1,77 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914664;
-	b=4hcht598KnBgh+fb9NnCwPAHkp8O2lx2Qgu183b4gNBqJuMoUJbmq4i2iwdo2NvCtxFL
-	 nldnUhmROx6tvOgoEJtv6yh6VPmn2RhDuX40uTZNr0brsiW3wQcWWdl6IXa3HxeRTwMvB
-	 m8snibFkja4ePsr3GOtdd+hUk5NiJnrHvB5zPCAQWJ7YjfmOA1XOIlCRsBITYhnJZCsx1
-	 MRWyGAI+MTPrAPbqdPDjhD6GP0qppNg1Y4rUaxzU3FG7xvMRl4SJQQcyz0QjUnjEYB82y
-	 O13IvJzgvWliXZFNfxwcjzfRTAufkKfSz8tHeR8fxk3WhkMLsDskxP0ESYEGxm1dCOw==
+	t=1796915160;
+	b=XXYPS88OXvLNVJuPKIwYSL6I6gkQqYIJYvgw722pEBO1ZI4/yOE17yXjAaNomWTPzl01
+	 pxM1Suf17WkTUL+Kjru0xZEmlhkAdMwOjLFDMHwz/Kr482SecMy29WxG01i50OH7XMsU+
+	 0p8gyNXy8kqRoG6B88uN99j1h0TDuG1mZ00Mr9Ve4h6zkJAF6I55jtNjmHDLj23xUeyBM
+	 KC7QsF+K7eFC1rbkLmC10IlTVBmVsvfvsikd+vIMjc+kI8VDK3lKrKcrLaECNTf56pwuT
+	 eA2sFT4Q+YvWSBP1bxstggHTBSLm6YepaORSWgoES81kleCt8R40gno6/t5yAWAXz6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914664;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bj15qmFoTmUePOeEBjBKv4poCVpdFb5QQIQEgo82IZE=;
-	b=4Z/lSbSU2TfVv3rfqU8Tgtq9wuQf+hS/NT10FzNRsSxMjQm7uhg7Uqv1+l6U4X0yeY8J
-	 TXzANrU7jWQkmE45syqFbC/JIiw3zWjNMNgZ8Nnv0k661YRrYbLIm5h4x1oEv5udvLldg
-	 FPqL+KVOIq7beiKamIuzKuAjdyhcVOJcKF0VN2nwVgRbuea270nqiRx7IBoI2/KT9pR5v
-	 ySALhAfpCPveeO/3G9d/rbmCfXqBUcqWRYZMFNkwQQg9niUinZwVbxHayZjFF8yhs/72T
-	 TIHbznHsyTtGrQ28QgHi1KHHE8oEplkxeH7tTdkEsutqWhNaTXjAVfsf+mtjCNf8mdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915160;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=j1l4CPK2eIjYELpgbn4OuStntOTiiCsh1fp2EdT67zg=;
+	b=XsshtcxksanQyzYlyE8xhI6y/4kIk86to622H5MHCdVRd/ohNmG7j7slnCcdMlTTW6MQ
+	 JJlXwzNAszrl6WmFhk+t9ioFRQdFNOMzcuTKipbrgKlhM0j6hRsEllw31wlC0P4Sk7xJy
+	 DTtz9GP+zGlR2eSVZgJxo1vmJGphT5og/6PxYgpgqrTdTv+mMHrzfMQUaRyOc91HQdHvh
+	 uYxiS0Yyi3cwe2AaOouVTpQ2Ved7z14NdLI22JcvpR9JaIgvcx9lgdalDNmHPoQHLiPl9
+	 qSMUQBGWOE2D16IL1KN32J0P46iT1NwhieBs/fUzhy3NbkAGHEY8IQCYSYmw9N4RN9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i6Vcsyfy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fo9btL/l";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DD2606A31D;
-	Thu, 10 Dec 2026 14:57:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C85A4606A31A;
+	Thu, 10 Dec 2026 15:06:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i6Vcsyfy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAFD91F00936;
-	Thu, 10 Dec 2026 14:57:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914663;
-	bh=bj15qmFoTmUePOeEBjBKv4poCVpdFb5QQIQEgo82IZE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i6VcsyfygVjO7St1VkmarRM4MkKrU+bR+Y3JNbJrEes1K7/g3ASUm5MX9lIgteI7H
-	 vVK3iYChMdeNN/1qcDSnBFQpyPLnGtzYJzevm3nKY0W2juVfcQ5Z8B4X7Fs9raWv7g
-	 uq2RNVk79YTMrjCKpaVP1laNK+tNID9GkaNxY0rY=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Hao Luo <haoluo@google.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Matt Bobrowski <mattbobrowski@google.com>,
-	Song Liu <song@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	bpf@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 310/592] bpf: Use RCU in all users of __module_text_address().
-Date: Thu, 10 Dec 2026 14:36:21 +0100
-Message-ID: <20261210134040.284346065@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fo9btL/l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 858A61F00936;
+	Thu, 10 Dec 2026 15:05:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796915160;
+	bh=j1l4CPK2eIjYELpgbn4OuStntOTiiCsh1fp2EdT67zg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fo9btL/lbYruCrpgKk8ek3Oxv3PulOGSYx1/4OAQSILGrCZ8j8fYXaD42Vle5n52P
+	 2fEa4HSL8bdahdXN/zb264c7qSj+cyFABF/9kNnyFXoIuMTSX5T63RC+Yuenlzabx6
+	 CHa8RSBu/rbxzpCxDHrumgFu4oLxBRQPR1vKWfyVptv0MdLFG675Mi1Q9TbiorvVbu
+	 g5ZmjfOAA9sGKf0S5N6M6f6RX5FCV8/+sU9EX0U9D5qxjZsGkCojx6MB1VLLX/pnDu
+	 v9nFd+VcJBSQPhw+e5+gTBUZKYdkhRRqkBanJ+r00ZkqgNHqEQKi5S7k73gdFCGSgT
+	 +CsyqsOkJ/ezw==
+Subject:
+ Re: [PATCH net] net: stmmac: reject XDP TX frames exceeding descriptor limits
+From: netdev-bot+sashiko@kernel.org
+To: lorenzo.bianconi@oss.qualcomm.com
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, boon.leong.ong@intel.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org
+Date: Thu, 10 Dec 2026 15:05:59 +0000
+Message-ID: <179691515908.3148.17619541300451427670@kernel.org>
+In-Reply-To: <20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624@oss.qualcomm.com>
+References: <20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624@oss.qualcomm.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -81,100 +66,147 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-------------------
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-[ Upstream commit 8c6eb7ca8600a2704b1fb7f1abe1f7c49a0d970a ]
+- [High] The patch fixes descriptor-length overflow in only one of
+  stmmac's two XDP transmit paths.
+- [Low] The new GMAC4/XGMAC check in stmmac_xdp_xmit_xdpf(),
+  xdp_get_frame_len(xdpf) > STMMAC_TX_MAX_FRAME_LEN (32767), can never…
 
-__module_address() can be invoked within a RCU section, there is no
-requirement to have preemption disabled.
+--
 
-Replace the preempt_disable() section around __module_address() with
-RCU.
+net: stmmac: reject XDP TX frames exceeding descriptor limits
 
-Cc: Alexei Starovoitov <ast@kernel.org>
-Cc: Andrii Nakryiko <andrii@kernel.org>
-Cc: Daniel Borkmann <daniel@iogearbox.net>
-Cc: Eduard Zingerman <eddyz87@gmail.com>
-Cc: Hao Luo <haoluo@google.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: John Fastabend <john.fastabend@gmail.com>
-Cc: KP Singh <kpsingh@kernel.org>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Matt Bobrowski <mattbobrowski@google.com>
-Cc: Song Liu <song@kernel.org>
-Cc: Stanislav Fomichev <sdf@fomichev.me>
-Cc: Steven Rostedt <rostedt@goodmis.org>
-Cc: Yonghong Song <yonghong.song@linux.dev>
-Cc: bpf@vger.kernel.org
-Cc: linux-trace-kernel@vger.kernel.org
-Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Acked-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://lore.kernel.org/r/20250129084751.tH6iidUO@linutronix.de
-Signed-off-by: Petr Pavlu <petr.pavlu@suse.com>
-Stable-dep-of: 3d6bc938760f ("bpf: Reject kprobe_multi links on coming modules")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- kernel/trace/bpf_trace.c | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+This patch adds stmmac_xdp_max_buf_len(), which returns the largest buffer
+length the current descriptor type and DMA mode allow. stmmac_xdp_xmit_xdpf()
+now drops any frame whose head or fragment exceeds that length, and rolls
+back the descriptors it has already programmed. On GMAC4/XGMAC it also
+rejects frames whose total length does not fit in the 15-bit TDES3
+packet-size field.
 
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index ac5799de7fc33..5de91891f8945 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -2338,10 +2338,9 @@ void bpf_put_raw_tracepoint(struct bpf_raw_event_map *btp)
- {
- 	struct module *mod;
- 
--	preempt_disable();
-+	guard(rcu)();
- 	mod = __module_address((unsigned long)btp);
- 	module_put(mod);
--	preempt_enable();
- }
- 
- static __always_inline
-@@ -2926,18 +2925,21 @@ static int get_modules_for_addrs(struct module ***mods, unsigned long *addrs, u3
- 	u32 i, err = 0;
- 
- 	for (i = 0; i < addrs_cnt; i++) {
-+		bool skip_add = false;
- 		struct module *mod;
- 
--		preempt_disable();
--		mod = __module_address(addrs[i]);
--		/* Either no module or we it's already stored  */
--		if (!mod || has_module(&arr, mod)) {
--			preempt_enable();
--			continue;
-+		scoped_guard(rcu) {
-+			mod = __module_address(addrs[i]);
-+			/* Either no module or it's already stored  */
-+			if (!mod || has_module(&arr, mod)) {
-+				skip_add = true;
-+				break; /* scoped_guard */
-+			}
-+			if (!try_module_get(mod))
-+				err = -EINVAL;
- 		}
--		if (!try_module_get(mod))
--			err = -EINVAL;
--		preempt_enable();
-+		if (skip_add)
-+			continue;
- 		if (err)
- 			break;
- 		err = add_module(&arr, mod);
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 39a65e9753ab9..7b30914702b68 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -5294,19 +5294,31 @@ static unsigned int stmmac_rx_buf2_len(struct stmmac_priv *priv,
+>  	return plen > len ? plen - len : 0;
+>  }
+>  
+> +static int stmmac_xdp_max_buf_len(struct stmmac_priv *priv)
+> +{
+> +	if (dwmac_is_xmac(priv->plat->core_type))
+> +		return BUF_SIZE_16KiB;
+> +
+> +	if (!priv->plat->enh_desc)
+> +		return BUF_SIZE_2KiB - 1;
+> +
+> +	return priv->descriptor_mode == STMMAC_RING_MODE ? BUF_SIZE_4KiB
+> +							 : BUF_SIZE_8KiB;
+> +}
+
+[Severity: High]
+Should this limit also apply to the AF_XDP zero-copy TX path?
+
+stmmac_xdp_xmit_zc() takes the length from the userspace descriptor. It
+passes that length straight through as both the buffer1 length and the
+total frame length:
+
+stmmac_xdp_xmit_zc() {
+    ...
+		if (!xsk_tx_peek_desc(pool, &xdp_desc))
+			break;
+    ...
+		stmmac_prepare_tx_desc(priv, tx_desc, 1, xdp_desc.len,
+				       false, priv->descriptor_mode, true, true,
+				       xdp_desc.len);
+    ...
+}
+
+Before that, the only length checks are the EST max_sdu check and the XSK
+core's chunk_size validation. xdp_umem_reg() allows a chunk_size up to
+PAGE_SIZE. stmmac_xdp_enable_pool() only enforces a minimum frame size.
+
+On normal descriptors in ring mode, a process with CAP_NET_RAW can bind a
+zero-copy socket and post a TX descriptor with len between 2048 and 4096.
+That length goes through:
+
+stmmac_xdp_xmit_zc()
+  stmmac_prepare_tx_desc()
+    ndesc_prepare_tx_desc()
+      norm_set_tx_desc_len_on_ring()
+
+norm_set_tx_desc_len_on_ring() moves the excess into the buffer2 size.
+However, this path never programs des3. ndesc_set_addr() only writes des2,
+and ndesc_release_tx_desc() and enh_desc_release_tx_desc() only clear
+des0/des1.
+
+Wouldn't the MAC then fetch buffer2 from address 0 or a stale address?
+That is the same ring-mode problem the commit message describes for
+redirected frames.
+
+In chain mode the length is masked instead. On normal descriptors, a
+2048-byte frame would become a zero-length buffer.
+
+Enhanced descriptors in ring mode and GMAC4/XGMAC also look affected when
+PAGE_SIZE is larger than 4096 or 16368, for example on 64K-page kernels.
+
+The subject is "reject XDP TX frames exceeding descriptor limits". Is it
+intended that the two XDP TX paths apply different limits to the same
+descriptor fields?
+
+[ ... ]
+
+> @@ -5321,6 +5333,16 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
+>  		return STMMAC_XDP_CONSUMED;
+>  	}
+>  
+> +	/* On GMAC4/XGMAC the total frame length is stored in the 15-bit
+> +	 * TDES3 packet-size field (TDES3_PACKET_SIZE_MASK/XGMAC_TDES3_FL).
+> +	 * Checking each buffer individually is not enough because their sum
+> +	 * can still overflow this field, for example for a multi-buffer frame
+> +	 * received via XDP redirect.
+> +	 */
+> +	if (dwmac_is_xmac(priv->plat->core_type) &&
+> +	    xdp_get_frame_len(xdpf) > STMMAC_TX_MAX_FRAME_LEN)
+> +		return STMMAC_XDP_CONSUMED;
+
+[Severity: Low]
+Can this check ever be the one that rejects a frame?
+
+The comment cites "a multi-buffer frame received via XDP redirect". For
+redirected frames, __xdp_enqueue() in kernel/bpf/devmap.c already does:
+
+	err = xdp_ok_fwd_dev(dev, xdp_get_frame_len(xdpf));
+
+That limits the total length to the stmmac MTU plus 18 bytes. While XDP is
+attached, the MTU is capped at ETH_DATA_LEN.
+
+A devmap egress program that runs later from bq_xmit_all() cannot grow the
+frags either. bpf_xdp_frags_increase_tail() returns -EOPNOTSUPP because the
+devmap rxq has frag_size == 0.
+
+XDP_TX frames are always linear, because stmmac_rx() drops rx_not_ls frames
+in XDP mode. The new len > max_buf_len check already limits the head to
+BUF_SIZE_16KiB.
+
+Together these keep the total well below 32767. If the check is only
+defensive, could the comment and the commit message say so? Both currently
+describe it as closing an overflow that can happen today:
+
+  On GMAC4/XGMAC the total frame length is additionally encoded in the
+  15-bit TDES3 packet-size field, which the per-buffer checks cannot bound.
+
+[ ... ]
+
 -- 
-2.53.0
-
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624%40oss.qualcomm.com
