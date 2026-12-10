@@ -1,111 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897642;
-	b=W3Fw6FePO6GJVswPebkT73V8ovmdy24IaS8nmdP5oWhDZl44V3NCS9DDv6OLj58viUib
-	 10Nh4qjXADuNdjND/rSqraQ+P/ga/TXMaclCP1O6Jv0guQKYuOo9kAGk3b1s6XBjUuftj
-	 NTqu0oLi/Ys3I387IOfYhGwZawDT5Zt4Q3KiJDPOR6UiycC/drtjW1YPrPYLoYPTm4XTC
-	 vFEZ48m0kSUFuXIIiGI5opju0s3g7Sgx+L9PZoVBe3R5V7kUHKKtN+iF3A3IAY/jmxGFX
-	 rXhm64rngC03jJqVuhmYaiBbhzA5o2h4HViRdbV07dRDBZpwglF9+Px+XZ4UU04wrkg==
+	t=1796897645;
+	b=mQGArdhxI9JXBRN02TbCT4EOegkO4uUAZihfH4AELxRPkCfaOWF4eJ2dW4bjSn/kJJLr
+	 sAes0wI39RagirjxEPg/UQDjpT/aEok7zhylvxVJDknSShwtHGxub5e2vz1BY5kFas9kQ
+	 a/mA2leFYSvD9tjZ4EqzfgTU1iK1lmrgqczvEV04WqressTY62Sexx/bfhbBj512MAXQd
+	 Q6MZJ9LCzydB3Ll3kAM53bf0Xa4f4UXGR7gn8GQ5aPGegYysLzYHkNsBsi8a5APakiI9D
+	 Gw/vjNdlhii38t3xsGtowSW/q5dzLm9KYvOARFibnH7V/FoPjPxZYyobjnXT2/06OQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897645;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=chcWc7BS2f+YFK4ofeu+nRyksBFvYSaerdsmrrXdpss=;
-	b=KjlYXcWcfBvZqxp3TYpm4oT2xB4nMw6U3CemPAoURV4ouHpfPjQFPnxU4hm0ZqD7d0JU
-	 sXbM7zKJ5vdaEw/QLL4lQfvuNyWezEXRtWLcc7bIJ17emBBzYhdZLBook94Xjvkn1Zggs
-	 Q3sloKra5SnyqJCjm432JgPwg3eKAm/+IQdj3kt6PMHQUpyjYUUNUPpNnD7FqYx5P06y7
-	 v+HdiV/v2ZqFj2owo2AOliWrhRgdwzo2oCyEIiCjmgpvBwX778vJ3kAF2DJiB4/dj0hba
-	 PyU3v/xh5iKyGQ5n8jt3nAqTx81tYPukvma73MH0p7poq4zzsMuZJM4zAnSniOcn8dg==
+	bh=Q8a1n6nnTdUJO0tidcO4+TYJOPl+0o00blqfxnZKAwc=;
+	b=a31RegAgX25YVkHRkalHwrZdVARJtHQisHqS/9ciPDJ7pwdqEfeLsrrEfSDIgYonu23I
+	 Hxt6aQHsCaCl0b8irFEXk00tU9t1UxsqxxQpYqgOJeEh+peHKxnShKHwTD0+KzwYYqPUB
+	 UBiwLerMFV0I0LcGeWH4I8QHYytj6hjwt0qvupFXGaXqTyOHyvfaVb+YpbmweJfFReQEb
+	 zVNXnRg6biWfLNBdHs4pmyaAgJmXvNL+mQXoUwkONDpdgnHhKCYmA8nwoTnOlOtX3vFI5
+	 jE/fCR+rsIcUC9PBRzPrMLJL/FHFGYSUiZvkqbybsVocMNQkqBPgzGFXAtk6Csyiy3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pumputis.org;
 	spf=pass smtp.mailfrom=pumputis.org;
-	dkim=pass header.d=pumputis.org header.i=@pumputis.org header.a=rsa-sha256 header.s=fm1 header.b=MiWrl2nI;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FTHUEOes;
+	dkim=pass header.d=pumputis.org header.i=@pumputis.org header.a=rsa-sha256 header.s=fm1 header.b=EobIW5ah;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dHVWxzay;
 	arc=none smtp.remote-ip=103.168.172.159
 Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89442606A339
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 10:14:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89442606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C646D606A68B
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 10:14:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C646D606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pumputis.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pumputis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pumputis.org header.i=@pumputis.org header.a=rsa-sha256 header.s=fm1 header.b=MiWrl2nI;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FTHUEOes
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id CF8911400074
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 05:14:00 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=pumputis.org header.i=@pumputis.org header.a=rsa-sha256 header.s=fm1 header.b=EobIW5ah;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dHVWxzay
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 0D705140016D
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 05:14:03 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Thu, 10 Dec 2026 05:14:00 -0500
+  by phl-compute-04.internal (MEProxy); Thu, 10 Dec 2026 05:14:03 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pumputis.org; h=
 	cc:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1796897640; x=
-	1796984040; bh=chcWc7BS2f+YFK4ofeu+nRyksBFvYSaerdsmrrXdpss=; b=M
-	iWrl2nIbvAzmji/RI+OEs1JPNUgjmvcwroTeshSO1LQIk2+fV/eSBjKzkmJB4s4M
-	7ht3l26m1oryfOMjxevIhvCP0YEd5Nvk+8248oPT03hZwRPq7N0EPv153Zcr8nIG
-	DnZOPN+95BS//l2zPB4NwwCZ8tqr+h4Fsovm1n1o43mH50wpz1sYxd3nkvCnu7VV
-	HFBnBamDVmPtSVB8bNkDg0tAIHnlGKl8tTaSEaTrd+sAo8E1nAHsMBxaJx09TdsH
-	oMIHYLdImnVHcX57ErXTRiOq++3R6eUUIfauX2TAyJqWOMbYQ7M8d6BURW83DrCs
-	/c5M/L6zQuCAgH8Ydwtkw==
+	:reply-to:subject:subject:to:to; s=fm1; t=1796897643; x=
+	1796984043; bh=Q8a1n6nnTdUJO0tidcO4+TYJOPl+0o00blqfxnZKAwc=; b=E
+	obIW5ahhEM4coHPDDbhS+mQhHI7mpyADpWPIEvvt/T2BWVhyhr0WguSJ9NLNR2Ap
+	CtwReXUmH8B9oQEMuUYkKtuao9HFjXmWmHnwomjLZczkCmZVIjTKwJW/n5hsuddu
+	L/sEongvVqV7lkpYpo0qAarqSMo/MKD+OqYjCRQ14J1Z6SzeYaFGZxUO5B2rPj0J
+	Ped8wzHk2YKCyF0wqPyHgJ0rLD/PubMoOEF3/X+PSAPZwjpSMFJt+jU6x4jfbSEe
+	gHyyyZVzyj7kUsBSDow0fQxjXgQXURdwYEeaajAEta1LmJaXXBKcPfjOOa8OHLK1
+	GbWPs96Nuxg7TtcnC7Saw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796897640; x=1796984040; bh=c
-	hcWc7BS2f+YFK4ofeu+nRyksBFvYSaerdsmrrXdpss=; b=FTHUEOes9+10RBZ0s
-	lCRmRK74FYX5IhyqO3RDhS6OyOkgUW77QlGX+7GkK2jjh7IGxwn2bW5Lir+x24Ag
-	k4JOdDGy6X+sYb1bOx4eYNW1MGwWLfiH5d7imziWYfilXSQSZ2BC1tYHRrT8DCL/
-	VEthrjFXvr/4LYLa0rmw5XVuz5E2Y4E7NolgAPed9jXGUk/3CA7dhb41e/A/wl9Z
-	xmfDKWO0OvsvL1HMoVqH8/eA09Z/WJJR9rPNrM6p7ShgDhFY/Vys2P4p4RZh7fI7
-	UafwFEstQgIxAHPMZtARauy7v/kZCoTPAjcS5nUabW879+x8XPK72QkgmN0IFVD+
-	L1w4A==
+	:x-me-sender:x-sasl-enc; s=fm1; t=1796897643; x=1796984043; bh=Q
+	8a1n6nnTdUJO0tidcO4+TYJOPl+0o00blqfxnZKAwc=; b=dHVWxzayyz/Cj4L/8
+	vb8T4XBuvX7iunNLk4OL/nLBY+Ahcy+0HWmGIvIy1cX765VCs2UCc7zkhu+sDPWT
+	qhCDxJy2PMjLtpl4KGS21r6fX9UymG6X1Zrf1sL5eQJ64nzO3Hjn3J5mnY6XtHJy
+	B6w4AF+MqxUZoa3yj/hILtJbN7YbSGw453VnLUYdikAYq/w2zXAOb0Jxq5s5EVj4
+	RMuE3wvtJs/CZIb89PgMvlazxDCgKexOpVDNyXZUPWB3wMloDP33OjV7x2EjiCpC
+	QIQAWsyCQx/8q4T0dn9w2km/dDnt8pcDsXr4vT0QxgMTisdQU0kaZ8hRZ+aMvY5U
+	L5YfQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pumputis.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796897640; d=pumputis.org;
+DKIM2-Signature: i=1; m=1; t=1796897643; d=pumputis.org;
 	mf=PG1hcnR5bmFzQHB1bXB1dGlzLm9yZz4=;
 	rt=PGJwZkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:jDcH6RT9USpVnGnLg7O9OROreJFB+pWlJjsufQ5e37dzumD
-	2qu8LEUkVjF9irUDinDxPd6mShXqVIESVX1Pd9o/+6Y+wnxGAPC9YXdpMLdcIe17
-	jrniaFbWTxyCxkggZqekVz+r1pqGBPe7c/KlEDUleY5eoQs2+xpmaXVm4BbepxlV
-	xgp86kertn5HS7+JTCIn+/IAXWiKapLD5cNnXZr5byT7oPRZCN7R0a9MxGng8X0+
-	KhzDLHR6Co/pk/9ZcvIQ5UY9dFDgFHXQFuMwse3RT85MSe+f38Xz7f/Tg+ccXj0X
-	NNhkKe3rZsQzH9Ce29qT6mpbc3tpIJQHxbuVg6g==;
+	s=fm1:rsa-sha256:iQplZt2I6uDOp8znKmmH5Z+Oh/gWEO0ZkyS2/u62ji2kGSr
+	lu2BEYJhQ47jABcMsPIfEg99pAueXL0w9EsyimAhNwT9NapV5B2qI5e+4PtqE1fl
+	SF+jBiIwOlk73Iq/d/vlfygfUwVBF8dmHDi9jlQ+E+TVcSOMyNicdm4joP9K5rSh
+	gsEb+W3qsAP1mpjab4Vn+mBKu3nhZIvkYQsYmAMJrXdTpHujVnpi6l/SFjo4U1QC
+	BC8EWf8WD7EsBY+ZUeaslENaDq/tp075KknEI2IsmaJ2AytfewsM7q1DvyLKvezI
+	Q8gX1GLz7c6+IIvMBY/aC+l+fumTM9l2S3YwYhw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:lIDJ2j5OrEmylJyJaMqCa5MnkbfW4v1V6hx5/P4bFb8=:KOh5fSIuvffcGZLpxGoy+z3WKLVLPha7v1G4R3ooCyo=;
-X-ME-Sender: <xms:aHsaaySx-C_sMXJ01NjIYfsVYTHWeSZGB_6aZUSomFpbKc86669WXg>
-    <xme:aHsaa-JCpLPD6OCTd6EWhqmveQKhG-y8yO6Dn6Y_FSFIjTOXvxGiBF3BbYm8MZNGn
-    LaG9gxjDo5Cs6ArcOlaxbVlyhyUm7dYT2uIVRDHsmyLS_JvAEt14NHg>
-X-ME-Received: <xmr:aHsaa8GnTzLEWRgbFd0mSB-YoLayA0_kj_vYI_FTk4U5M2B_Zz2gmYRq72GNZrcJXWXP1VKoctQ>
-X-ME-Proxy-Cause: dmFkZTGkTlen49H/Ysd81pnXZQnYAlbBtcp7dgrbbCAfdC7mdptltBs58qt2Y3jgwUCKvr
-    jso3cO/S/Tl5rhTKYBMisEHO2dfa2B5HgaC/w9e8jjVJP0P3vj36XIiaaYnBYIHTZfpKLv
-    uCowGAUob+Dt/oBhNuhO1KZcHP7k8IEzhoVZ38PE28MnS8jHMG9zrWnI1efedGmI+rTMLA
-    AhzY9RwTD6YhlgIKM+ECfLBqsH/5CdpJHG/GzUZ7QB3WHy960UGseGMjdVA6Uic7Jea16B
-    dObLy3NqHDnrMG095RVxGqxXgmrZJ2NyTdj6pDQhoQ52FHQUWWUFOinPYtqOmy73aw2OgH
-    PCIYVk6xzhkG4V6077hnjRoOCs4pshxjkdb0iBZ1RG6T+w9/XqYgI9H7ZwdJ6DtWGMq63S
-    7hkVaYaIMWo/NhWLsYqBDWlA8W6cN4uNcYDasylA0CL5O1ZKBNGyUuMp3hgi4y0HitaIqZ
-    uEy2rcUDOhxFJC9vfxlAga3smFQu60N8I6b3TQAkB0GthIWiOTSMqAr6KyEygLUcd47h0F
-    d+a006RvCMc1Nip3a5td82eNhSBgZEU0RTv0Fl2Zx3eykgIzf2K4b3vPK3rHFiC6S/PV/p
-    VQysIv0KAukIOuUPkhOEor4zNkw2NMdblUKMYDdBu+wnfDoOwTQO8DLjNuLA
-X-ME-Proxy: <xmx:aHsaa71y-2Xn_FJ5pNpAO_O84k5iJ-Lsc7Svoo-VZgxbhXMsCxF0Nw>
-    <xmx:aHsaa0KzS5qZat1RJQ8lWeuyY76_o2sEs-GIlzunq3YEc8tnCy34nQ>
-    <xmx:aHsaaw3ryj9frlRbGKQ7HQLwNE5Urho6JrNEs4d9gX0XAldE5L7oEw>
-    <xmx:aHsaa4mlfei2NpqYtojav2AEiEFok3ghNpR-2ivOEgs68VflQQjDmA>
-    <xmx:aHsaa-1UfhU-H2gw5qMP-J6AuzmfWL6Y-VXV6MlquNFTZSw7CgvjXr6H>
+Message-Instance: m=1; h=sha256:MgGmo8p7712STl20GHW4IZUDQKCP2UJ5dW7GnJV1I9w=:yn7dXWh1FSyetwEkgJj4qNe2NFz16piqC8ZnzpdD01E=;
+X-ME-Sender: <xms:ansaa3g01MUTcUhxCnYWNXYm3LHKrLecdesIOk-iDp76DJ11_OkWCA>
+    <xme:ansaa6aliKPhF7jbgoZsplpN0ZwwHvFcI2pIX1dymVDNcF-Iqph4qjm6Y66Y-pw8d
+    fwrs9IgqrWAjwr5zfg9bjTXBHgVHKRM6GdvOBtsJNnlXjX8Xr-dhqKD>
+X-ME-Received: <xmr:ansaazXN-Ys1X4y0YTH0MAx8c_MNV68zqnOgxiaGZZ2JaC_oWzRi104y9SI42E6dDLgGWPusESY>
+X-ME-Proxy-Cause: dmFkZTE0dG2BDEmT/WbU4rzDjDXsl+qvOU/DfZ7+16rqjIwmNX4EhPtqdaL73/vsH6E8JS
+    /FlTM8bgHF/S5cdEFkWc0Dcl+/eUBxwonrLzdKNezoGFUD4NCyq3tEiPPcUTJrIEmS0PIG
+    AyqcdVSlT4BOri1rkUc0Nuy7qaUvbvfJkbLslJpMiCCpoqK66zcM9lMEwEFBhHBAV4zb/m
+    1R9LH1MxZ2uNFL9CJYob9cmgY2nwtCCHpBFfkxiNYP4O3ttjMg4E/UoBmUl9CiDEhrPyuB
+    Z+iDf81uKyiVsNcdU36sm19B8CBGoK3RcUZsH2X5TPFcnkcmMER9rQFl/44uRaIJ2CudQi
+    33FQnxIx8xqXSiihLbBotklrtWebxOuZJ/xogrtqfDh6rEJ7LKou1A9n55pGQO+KJP4GwI
+    lHpaRvksMV1o0xcbsdWkh9LtiJHTIAi+5b6M1HmzHhQXALd4yT0tTIRpUDzKbIMzc5UPQ6
+    CqVAwEH9T5FAutDeSxR7qzp/SuCIrmc5TKDM9ytHgLfnbNPjT9yFkYLyuYNeV818yptQaP
+    80siY53AvJMTDx/GuXbpXjcqJk/kap/is/j7m01pjKF3vBFmN1Rh3L7omnTR2PesKYKtwp
+    Xetw0bwQA4yvoI6F34INSXeXyb8asDcHZELY1Wle2q5KGWe2l3p/28l58kag
+X-ME-Proxy: <xmx:ansaayGdA5D4J71aIQvR7uz9Pen_zD2gHtlPrOWYDZQfJJzl0LrtGQ>
+    <xmx:ansaa9aXC6I9Z_YOvC2Z58uyZTaxz_xrmw6qt1BKVZacQ5HOGjp6LQ>
+    <xmx:ansaaxE2TATMN-IfKcoavClVlDzPvH_NjuikuTEcTdWIVGMXPPfKUg>
+    <xmx:ansaaz0uoFwck3jT26oeQjSZXK3Zo9887VXKHE1N3rN9Tn0iHP9Wvg>
+    <xmx:a3saaxHpPXPai93oz_CPbCgmpbO7vttgSYzPfq2TnO-tPaNOxkwXSyao>
 Feedback-ID: i1781490e:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 05:13:58 -0500 (EST)
+ 10 Dec 2026 05:14:00 -0500 (EST)
 From: Martynas Pumputis <martynas@pumputis.org>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -120,9 +120,9 @@ Cc: ast@kernel.org,
 	jolsa@kernel.org,
 	Martynas Pumputis <martynas@pumputis.org>,
 	Anton Protopopov <a.s.protopopov@gmail.com>
-Subject: [PATCH bpf-next v2 3/4] bpf: Add open-coded iterator over BPF progs
-Date: Thu, 10 Dec 2026 11:13:42 +0100
-Message-ID: <20261210101343.753227-4-martynas@pumputis.org>
+Subject: [PATCH bpf-next v2 4/4] selftests/bpf: Test the BPF program iterator
+Date: Thu, 10 Dec 2026 11:13:43 +0100
+Message-ID: <20261210101343.753227-5-martynas@pumputis.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261210101343.753227-1-martynas@pumputis.org>
 References: <20261210101343.753227-1-martynas@pumputis.org>
@@ -137,142 +137,334 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add bpf_iter_bpf_prog_{new,next,destroy}(), which walk the program IDR
-like the bpf_prog seq iterator. next() returns a trusted
-struct bpf_prog * and holds a reference on it until the next call or
-destroy(), so the caller can e.g. call bpf_sys_bpf() to attach fentry to
-one of its functions.
-
-new() requires CAP_SYS_ADMIN, like BPF_PROG_GET_NEXT_ID, and fails with
--EPERM in async callbacks, where current is not the task that scheduled
-them.
-
-The walk takes prog_idr_lock with BH disabled, which is unsafe in NMI,
-so the kfuncs are registered for syscall programs only. KF_SLEEPABLE
-keeps them out of regions a program opens with bpf_local_irq_save() or
-bpf_preempt_disable(), and out of bpf_timer callbacks.
+A syscall program walks the programs, finds itself and reads its type,
+and can call bpf_sys_bpf() in the middle of the walk. Without
+CAP_SYS_ADMIN, new() fails with -EPERM and the walk is empty. It also
+fails in a bpf_wq callback, even though the kworker has CAP_SYS_ADMIN.
 
 Reviewed-by: Anton Protopopov <a.s.protopopov@gmail.com>
 Signed-off-by: Martynas Pumputis <martynas@pumputis.org>
 ---
- kernel/bpf/prog_iter.c | 94 +++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 93 insertions(+), 1 deletion(-)
+ .../testing/selftests/bpf/bpf_experimental.h  |  5 +
+ .../testing/selftests/bpf/prog_tests/iters.c  | 79 +++++++++++++++
+ .../selftests/bpf/progs/iters_bpf_prog.c      | 99 +++++++++++++++++++
+ .../bpf/progs/iters_bpf_prog_failure.c        | 82 +++++++++++++++
+ 4 files changed, 265 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/progs/iters_bpf_prog.c
+ create mode 100644 tools/testing/selftests/bpf/progs/iters_bpf_prog_failure.c
 
-diff --git a/kernel/bpf/prog_iter.c b/kernel/bpf/prog_iter.c
-index 85d8fcb56fb7..0ee8da60b0fb 100644
---- a/kernel/bpf/prog_iter.c
-+++ b/kernel/bpf/prog_iter.c
-@@ -1,6 +1,8 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /* Copyright (c) 2020 Facebook */
- #include <linux/bpf.h>
-+#include <linux/btf.h>
-+#include <linux/capability.h>
- #include <linux/fs.h>
- #include <linux/filter.h>
- #include <linux/kernel.h>
-@@ -97,10 +99,100 @@ static struct bpf_iter_reg bpf_prog_reg_info = {
- 	.seq_info		= &bpf_prog_seq_info,
- };
+diff --git a/tools/testing/selftests/bpf/bpf_experimental.h b/tools/testing/selftests/bpf/bpf_experimental.h
+index 92ed34e8233f..8c0aa644666f 100644
+--- a/tools/testing/selftests/bpf/bpf_experimental.h
++++ b/tools/testing/selftests/bpf/bpf_experimental.h
+@@ -356,6 +356,11 @@ extern int bpf_iter_kmem_cache_new(struct bpf_iter_kmem_cache *it) __weak __ksym
+ extern struct kmem_cache *bpf_iter_kmem_cache_next(struct bpf_iter_kmem_cache *it) __weak __ksym;
+ extern void bpf_iter_kmem_cache_destroy(struct bpf_iter_kmem_cache *it) __weak __ksym;
  
-+struct bpf_iter_bpf_prog {
-+	__u64 __opaque[2];
-+} __aligned(8);
++struct bpf_iter_bpf_prog;
++extern int bpf_iter_bpf_prog_new(struct bpf_iter_bpf_prog *it) __weak __ksym;
++extern struct bpf_prog *bpf_iter_bpf_prog_next(struct bpf_iter_bpf_prog *it) __weak __ksym;
++extern void bpf_iter_bpf_prog_destroy(struct bpf_iter_bpf_prog *it) __weak __ksym;
 +
-+struct bpf_iter_bpf_prog_kern {
-+	struct bpf_prog *prog;
-+	u32 id;
-+	bool done;
-+} __aligned(8);
-+
-+__bpf_kfunc_start_defs();
-+
-+/**
-+ * bpf_iter_bpf_prog_new() - Initialize an iterator over all loaded BPF programs
-+ * @it: The new bpf_iter_bpf_prog to be created
-+ *
-+ * Programs are returned in ID order. Each one is held by a reference until
-+ * the next call or bpf_iter_bpf_prog_destroy(), so the caller can sleep,
-+ * for example in bpf_sys_bpf(), while it looks at one.
-+ *
-+ * Return: 0 on success, -EPERM if the caller lacks CAP_SYS_ADMIN or runs in
-+ * an async callback. On failure, the walk is empty.
-+ */
-+__bpf_kfunc int bpf_iter_bpf_prog_new(struct bpf_iter_bpf_prog *it)
-+{
-+	struct bpf_iter_bpf_prog_kern *kit = (void *)it;
-+
-+	BUILD_BUG_ON(sizeof(*kit) > sizeof(*it));
-+	BUILD_BUG_ON(__alignof__(*kit) != __alignof__(*it));
-+
-+	kit->prog = NULL;
-+	kit->id = 0;
-+	kit->done = bpf_in_async_cb() || !capable(CAP_SYS_ADMIN);
-+	return kit->done ? -EPERM : 0;
-+}
-+
-+__bpf_kfunc struct bpf_prog *bpf_iter_bpf_prog_next(struct bpf_iter_bpf_prog *it)
-+{
-+	struct bpf_iter_bpf_prog_kern *kit = (void *)it;
-+
-+	if (kit->prog) {
-+		bpf_prog_put(kit->prog);
-+		kit->prog = NULL;
-+	}
-+	if (kit->done)
-+		return NULL;
-+
-+	kit->prog = bpf_prog_get_curr_or_next(&kit->id);
-+	if (!kit->prog) {
-+		kit->done = true;
-+		return NULL;
-+	}
-+	kit->id++;
-+	return kit->prog;
-+}
-+
-+__bpf_kfunc void bpf_iter_bpf_prog_destroy(struct bpf_iter_bpf_prog *it)
-+{
-+	struct bpf_iter_bpf_prog_kern *kit = (void *)it;
-+
-+	if (kit->prog)
-+		bpf_prog_put(kit->prog);
-+	kit->prog = NULL;
-+	kit->done = true;
-+}
-+
-+__bpf_kfunc_end_defs();
-+
-+/*
-+ * The IDR walk takes a BH-disabling spinlock, so these are for syscall
-+ * programs only, which run in process context. KF_SLEEPABLE keeps them out
-+ * of IRQ-, preempt- or BH-disabled regions and bpf_timer callbacks.
-+ * bpf_iter_bpf_prog_new() refuses all async callbacks, since current there
-+ * is not the task that scheduled them.
-+ */
-+BTF_KFUNCS_START(bpf_prog_iter_kfunc_ids)
-+BTF_ID_FLAGS(func, bpf_iter_bpf_prog_new, KF_ITER_NEW | KF_SLEEPABLE)
-+BTF_ID_FLAGS(func, bpf_iter_bpf_prog_next, KF_ITER_NEXT | KF_RET_NULL | KF_SLEEPABLE)
-+BTF_ID_FLAGS(func, bpf_iter_bpf_prog_destroy, KF_ITER_DESTROY | KF_SLEEPABLE)
-+BTF_KFUNCS_END(bpf_prog_iter_kfunc_ids)
-+
-+static const struct btf_kfunc_id_set bpf_prog_iter_kfunc_set = {
-+	.owner	= THIS_MODULE,
-+	.set	= &bpf_prog_iter_kfunc_ids,
-+};
-+
- static int __init bpf_prog_iter_init(void)
+ struct bpf_iter_dmabuf;
+ extern int bpf_iter_dmabuf_new(struct bpf_iter_dmabuf *it) __weak __ksym;
+ extern struct dma_buf *bpf_iter_dmabuf_next(struct bpf_iter_dmabuf *it) __weak __ksym;
+diff --git a/tools/testing/selftests/bpf/prog_tests/iters.c b/tools/testing/selftests/bpf/prog_tests/iters.c
+index c0b6082f345a..104313bf5fcb 100644
+--- a/tools/testing/selftests/bpf/prog_tests/iters.c
++++ b/tools/testing/selftests/bpf/prog_tests/iters.c
+@@ -21,6 +21,9 @@
+ #include "iters_css_task.skel.h"
+ #include "iters_css.skel.h"
+ #include "iters_task_failure.skel.h"
++#include "iters_bpf_prog.skel.h"
++#include "iters_bpf_prog_failure.skel.h"
++#include "cap_helpers.h"
+ 
+ static void subtest_num_iters(void)
  {
-+	int err;
-+
- 	bpf_prog_reg_info.ctx_arg_info[0].btf_id = *btf_bpf_prog_id;
--	return bpf_iter_reg_target(&bpf_prog_reg_info);
-+	err = bpf_iter_reg_target(&bpf_prog_reg_info);
-+	return err ?: register_btf_kfunc_id_set(BPF_PROG_TYPE_SYSCALL,
-+						&bpf_prog_iter_kfunc_set);
+@@ -295,6 +298,79 @@ static void subtest_css_iters(void)
+ 	iters_css__destroy(skel);
  }
  
- late_initcall(bpf_prog_iter_init);
++static void run_walk_progs(struct iters_bpf_prog *skel)
++{
++	LIBBPF_OPTS(bpf_test_run_opts, opts);
++	int err;
++
++	skel->bss->new_ret = 1;
++	skel->bss->nr_progs = 0;
++	skel->bss->found_self = 0;
++	err = bpf_prog_test_run_opts(bpf_program__fd(skel->progs.walk_progs), &opts);
++	ASSERT_OK(err, "test_run");
++}
++
++static void subtest_bpf_prog_iters(void)
++{
++	LIBBPF_OPTS(bpf_test_run_opts, opts);
++	struct bpf_prog_info info = {};
++	__u32 info_len = sizeof(info);
++	struct iters_bpf_prog *skel;
++	int err, fd, ret = 1;
++	__u64 old_caps;
++
++	skel = iters_bpf_prog__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
++		return;
++
++	err = bpf_prog_get_info_by_fd(bpf_program__fd(skel->progs.walk_progs),
++				      &info, &info_len);
++	if (!ASSERT_OK(err, "prog_get_info"))
++		goto cleanup;
++	skel->bss->self_id = info.id;
++
++	run_walk_progs(skel);
++	ASSERT_EQ(skel->bss->new_ret, 0, "new_ret");
++	ASSERT_GE(skel->bss->nr_progs, 2, "nr_progs");
++	ASSERT_EQ(skel->bss->found_self, 1, "found_self");
++	ASSERT_EQ(skel->bss->found_type, BPF_PROG_TYPE_SYSCALL, "found_type");
++
++	err = bpf_prog_test_run_opts(bpf_program__fd(skel->progs.open_while_held), &opts);
++	ASSERT_OK(err, "test_run_open");
++	fd = skel->data->self_fd;
++	if (ASSERT_OK_FD(fd, "self_fd")) {
++		struct bpf_prog_info fd_info = {};
++
++		info_len = sizeof(fd_info);
++		ASSERT_OK(bpf_prog_get_info_by_fd(fd, &fd_info, &info_len), "fd_get_info");
++		ASSERT_EQ(fd_info.id, info.id, "fd_prog_id");
++		close(fd);
++	}
++
++	/* Without CAP_SYS_ADMIN the walk is empty, as with BPF_PROG_GET_NEXT_ID. */
++	if (!ASSERT_OK(cap_disable_effective(1ULL << CAP_SYS_ADMIN, &old_caps),
++		       "cap_disable_effective"))
++		goto cleanup;
++	run_walk_progs(skel);
++	ASSERT_EQ(skel->bss->new_ret, -EPERM, "unpriv_new_ret");
++	ASSERT_EQ(skel->bss->nr_progs, 0, "unpriv_nr_progs");
++	ASSERT_OK(cap_enable_effective(old_caps, NULL), "cap_enable_effective");
++
++	/* In a bpf_wq callback, new() refuses, though the kworker is capable. */
++	err = bpf_prog_test_run_opts(bpf_program__fd(skel->progs.start_wq_walk), &opts);
++	if (!ASSERT_OK(err, "test_run_wq") || !ASSERT_OK(opts.retval, "start_wq_walk"))
++		goto cleanup;
++	for (int i = 0; i < 1000; i++) {
++		ret = __atomic_load_n(&skel->data->async_new_ret, __ATOMIC_RELAXED);
++		if (ret != 1)
++			break;
++		usleep(1000);
++	}
++	ASSERT_EQ(ret, -EPERM, "async_new_ret");
++cleanup:
++	iters_bpf_prog__destroy(skel);
++}
++
+ void test_iters(void)
+ {
+ 	RUN_TESTS(iters_state_safety);
+@@ -319,5 +395,8 @@ void test_iters(void)
+ 		subtest_css_task_iters();
+ 	if (test__start_subtest("css"))
+ 		subtest_css_iters();
++	if (test__start_subtest("bpf_prog"))
++		subtest_bpf_prog_iters();
+ 	RUN_TESTS(iters_task_failure);
++	RUN_TESTS(iters_bpf_prog_failure);
+ }
+diff --git a/tools/testing/selftests/bpf/progs/iters_bpf_prog.c b/tools/testing/selftests/bpf/progs/iters_bpf_prog.c
+new file mode 100644
+index 000000000000..a894007154d6
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/iters_bpf_prog.c
+@@ -0,0 +1,99 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include "vmlinux.h"
++#include <bpf/bpf_helpers.h>
++#include "bpf_misc.h"
++#include "bpf_experimental.h"
++#include "errno.h"
++
++char _license[] SEC("license") = "GPL";
++
++__u32 self_id;
++int new_ret;
++int nr_progs;
++int found_self;
++int found_type;
++int self_fd = -1;
++
++SEC("syscall")
++int walk_progs(void *ctx)
++{
++	struct bpf_iter_bpf_prog it;
++	struct bpf_prog *p;
++
++	new_ret = bpf_iter_bpf_prog_new(&it);
++	while ((p = bpf_iter_bpf_prog_next(&it))) {
++		nr_progs++;
++		if (p->aux->id != self_id)
++			continue;
++
++		found_self = 1;
++		found_type = p->type;
++	}
++	bpf_iter_bpf_prog_destroy(&it);
++	return 0;
++}
++
++/* No lock is held between next() calls, so the walk can call bpf_sys_bpf(). */
++SEC("syscall")
++int open_while_held(void *ctx)
++{
++	union bpf_attr attr = {};
++	struct bpf_prog *p;
++
++	bpf_for_each(bpf_prog, p) {
++		if (p->aux->id != self_id)
++			continue;
++		attr.prog_id = p->aux->id;
++		self_fd = bpf_sys_bpf(BPF_PROG_GET_FD_BY_ID, &attr,
++				      offsetofend(union bpf_attr, open_flags));
++		break;
++	}
++	return 0;
++}
++
++/*
++ * In a bpf_wq callback, current is a kworker, whose capabilities are not
++ * those of the task that scheduled it: new() refuses.
++ */
++struct wq_value {
++	struct bpf_wq work;
++};
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARRAY);
++	__uint(max_entries, 1);
++	__type(key, __u32);
++	__type(value, struct wq_value);
++} wq_map SEC(".maps");
++
++/* new() returns 0 or -EPERM: 1 means the callback has not run yet. */
++int async_new_ret = 1;
++
++static int walk_in_wq(void *map, int *key, void *value)
++{
++	struct bpf_iter_bpf_prog it;
++
++	async_new_ret = bpf_iter_bpf_prog_new(&it);
++	bpf_iter_bpf_prog_destroy(&it);
++	return 0;
++}
++
++SEC("syscall")
++int start_wq_walk(void *ctx)
++{
++	struct wq_value *value;
++	__u32 key = 0;
++	int err;
++
++	value = bpf_map_lookup_elem(&wq_map, &key);
++	if (!value)
++		return -ENOENT;
++	err = bpf_wq_init(&value->work, &wq_map, 0);
++	if (err)
++		return err;
++	err = bpf_wq_set_callback(&value->work, walk_in_wq, 0);
++	if (err)
++		return err;
++	return bpf_wq_start(&value->work, 0);
++}
+diff --git a/tools/testing/selftests/bpf/progs/iters_bpf_prog_failure.c b/tools/testing/selftests/bpf/progs/iters_bpf_prog_failure.c
+new file mode 100644
+index 000000000000..982de391a338
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/iters_bpf_prog_failure.c
+@@ -0,0 +1,82 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include "vmlinux.h"
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++#include "bpf_misc.h"
++#include "bpf_experimental.h"
++
++char _license[] SEC("license") = "GPL";
++
++/* The kfuncs are registered for syscall programs only. */
++SEC("?fentry.s/" SYS_PREFIX "sys_getpgid")
++__failure __msg("calling kernel function bpf_iter_bpf_prog_new is not allowed")
++int BPF_PROG(iter_bpf_prog_not_syscall)
++{
++	struct bpf_prog *p;
++
++	bpf_for_each(bpf_prog, p) {
++	}
++	return 0;
++}
++
++/* KF_SLEEPABLE keeps them out of bpf_timer callbacks. */
++struct timer_value {
++	struct bpf_timer timer;
++};
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARRAY);
++	__uint(max_entries, 1);
++	__type(key, __u32);
++	__type(value, struct timer_value);
++} timer_map SEC(".maps");
++
++static int walk_in_timer(void *map, int *key, struct bpf_timer *timer)
++{
++	struct bpf_prog *p;
++
++	bpf_for_each(bpf_prog, p) {
++	}
++	return 0;
++}
++
++SEC("?syscall")
++__failure __msg("program must be sleepable to call sleepable kfunc bpf_iter_bpf_prog_new")
++int iter_bpf_prog_in_timer_cb(void *ctx)
++{
++	struct timer_value *value;
++	__u32 key = 0;
++
++	value = bpf_map_lookup_elem(&timer_map, &key);
++	if (!value)
++		return 0;
++	bpf_timer_init(&value->timer, &timer_map, 1 /* CLOCK_MONOTONIC */);
++	bpf_timer_set_callback(&value->timer, walk_in_timer);
++	return 0;
++}
++
++/* destroy() drops the reference on the last program and ends the walk. */
++SEC("?syscall")
++__failure __msg("expected an initialized iter_bpf_prog")
++int iter_bpf_prog_next_after_destroy(void *ctx)
++{
++	struct bpf_iter_bpf_prog it;
++
++	bpf_iter_bpf_prog_new(&it);
++	bpf_iter_bpf_prog_destroy(&it);
++	bpf_iter_bpf_prog_next(&it);
++	return 0;
++}
++
++/* Every new() must be paired with destroy(). */
++SEC("?syscall")
++__failure __msg("Unreleased reference")
++int iter_bpf_prog_no_destroy(void *ctx)
++{
++	struct bpf_iter_bpf_prog it;
++
++	bpf_iter_bpf_prog_new(&it);
++	bpf_iter_bpf_prog_next(&it);
++	return 0;
++}
 -- 
 2.43.0
 
