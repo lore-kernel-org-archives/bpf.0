@@ -1,93 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938670;
-	b=3SaZEWSVyUDfdYTKAOCGb2rF0lEUu1vlYqn8GBWqZo8TP4G6YVihpVDsZ5sWLDYL2S+z
-	 U+JFY6kD22tn6VUMHgvXSBieOnOEW8L8uK9niE+HmLo8NWl3+vfxNa3fXuOGly7pmVAsv
-	 zedx5aNA+NC2T39M2b5A4Gl4meXk+PnJFPZYjsl4Qnf9ZWIj+ZMXUu/gtalbPe1rsNdC7
-	 yjAI3rluYfLAxTTBacrjcFE3j691H0tGlWQ5GHBxb/sSTbU9fKpY/zPu59VI1/3Ezjy91
-	 clx8M5QFrbCuZw/lGHI9Yf2Txm+dYSHpK90u+OR62IqGkOB5inOkQmwGU1dSgzZ5VuA==
+	t=1796939019;
+	b=5ONGyAab+5wToCvecCsYig+QBAl0eBxqbGIp/jf+3ZctwGKCUsDkk5h25H9K5tqRIDpq
+	 dNOggfrhM2fKTNxpsti2lLnOoIWXqnaJ7D6lBFsAjzfh6Fhl72UQNUQyN02d6/GXcexpY
+	 4yXtH5yarAm7XTkcd9tivipH0l1mO93AG4+zXsBKkg3vghQLCeSd0M47X4h9QBnYsRf0U
+	 AqQh0l5TtzDAFoHRiN36CV9CPl00i0Wzgow7PEq0mYdX4HgBSuFgAT9hx3XQCEU7wcBrV
+	 TLmL24Hp7CMqUyER8Ga/Y5hp8SLJMTSLDYqYCjocLnFxN26CoH48blsCjLu4tVomH+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938670;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Scanned-By;
-	bh=Ch81eroVHDv4n9hD84pZXaIYabgwtRJgg6BMn/gz+Qo=;
-	b=Ah0v2IamPMwSvt84/QgGdyYDlOuJ+4JJR90ww6X973D1QaCk6a686Ue2y6WxEV8vI4y1
-	 /a4u6PoYDAnovQD7UHSmnRZRIcIuowgSnMAuiXkWI0tDNyMmLBxVRBPvk+xP+Giq06rNA
-	 MVMFwhKAtNPPMCF9v2lt6f+D4ViuAMbqBoqf3Rf2NLe3IgPQLDU+Hxy7To8x1YrsVoEl0
-	 lnM/Z8AqyZfSthqIyaGTQdKGOjci34u01c9VVAWl7Wa9rJT25zSc7WwjX0zczBlfQwfY/
-	 lp7957Xh5TzEFIv698R0dQfRuNCXHBs2SrXMqFY/9uzKjG141c2vTboJscer9I4WFdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939019;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mKj1gAF34DpgwXrgvl+GtxSaGP/+nzhIBE8AMtzHzE4=;
+	b=XYPfUCyHUvNqvO5flCFnqFktLhpwei6jqE2AiF/Xo0MrkUb+uZNHcNWqYTuNk5fCImsc
+	 fYhc9lek9CXKkBn3tCvlZ2D0S3y6+yg/RgOO/5jLNkFsLzSFnCyvMGvXN0m4dCeqdbplI
+	 9mADsA+BSC6GJSCWnGpV/o9cUThKfMt8SBkbAEToRwJz2j6Iqpwh4KMmmeh4/2fYEQXgC
+	 WjQR2N5XOPaFk8h2oPVK4dlLmfQbLvzBkwtrmduvwTL/Zy4Mmz6pxdmRm0QK6R0U0elLq
+	 m0yOzBwxntzjgn/TeToddYkZX6Qu+Gp3R9jkD1QU8PxRQbFlT6htmKq30xf5SJN/ECw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Hp6lHheX;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S54hHE6m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FA3606A327
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 21:37:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1FA3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98FA606A31D;
+	Thu, 10 Dec 2026 21:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Hp6lHheX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796938668;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Ch81eroVHDv4n9hD84pZXaIYabgwtRJgg6BMn/gz+Qo=;
-	b=Hp6lHheXHdRdplmSWD3t7xnCjmbxqfmhOZFCHOYJ/r7E5ETNq1suMePkHVm9i2ABf5lwWu
-	QU76me4CZw1f9oOqg34AuL8Y0oyHMBBU/HJMoNPWIT0SNWpt+CB01qfxkUHoeTdpgDrExD
-	jhtQ63rwG+u5ZHKUL/40JJnll5srkYA=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-571-rP-B1DXBPZWv62PtpbwPqg-1; Thu,
- 10 Dec 2026 21:37:44 +0000
-X-MC-Unique: rP-B1DXBPZWv62PtpbwPqg-1
-X-Mimecast-MFC-AGG-ID: rP-B1DXBPZWv62PtpbwPqg_1796938661
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 86FFF180035E;
-	Thu, 10 Dec 2026 21:37:40 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5059030002D3;
-	Thu, 10 Dec 2026 21:37:39 +0000 (UTC)
-Date: Thu, 10 Dec 2026 16:37:38 -0500
-From: Stefan Hajnoczi <stefanha@redhat.com>
-To: Stjepan Poljak <stjepan.poljak@gmail.com>
-Cc: Stefano Garzarella <sgarzare@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Bobby Eshleman <bobbyeshleman@meta.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, bpf@vger.kernel.org,
-	netdev@vger.kernel.org, virtualization@lists.linux.dev,
-	kvm@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 0/2] vsock: Let the host load BPF programs into the
- guest
-Message-ID: <20261210213738.GC401640@shajnocz.csb>
-References: <20261210185254.555018-1-stjepan.poljak@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S54hHE6m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E2141F00A04;
+	Thu, 10 Dec 2026 21:43:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796939019;
+	bh=mKj1gAF34DpgwXrgvl+GtxSaGP/+nzhIBE8AMtzHzE4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=S54hHE6mR0iXXsJAmoDQFxj2KdVY8H/MMifSvWEQNjZmtpyq3foNh4jspMEYPy2c7
+	 Kk9Jc6GmohSQOGI+UcSmQpHTcCjRNhIm9sKZjj9W8Cifo9tx5+X+hhBU250ewVOqNC
+	 WZKrMyce219a8A5UsaHd5kflpOyJxf4O7tP+vS/SnEo/JIG5BYoHIknbuFPUmQZzCt
+	 4aecQwXiZnnXGFEGJGeiLidT1UD0fqOkl0KKWtY1+Xt2kCfr0f8uAexSH9W6anKrWo
+	 wxcVkunmbJi8tYOXVrdBALD0ZoYWsawV3dJ1NzTaiyZdY0lcbvGtXnfp7YUA5DvfQr
+	 u5IXByqa2oQ+g==
+Date: Thu, 10 Dec 2026 13:43:30 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+	samitolvanen@google.com, atomlin@atomlin.com,
+	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
+	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
+	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+Message-ID: <20261210214330.GA1983@quark>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261209030904.GC2380@sol>
+ <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -99,195 +77,133 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210185254.555018-1-stjepan.poljak@gmail.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+In-Reply-To: <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
 
-On Thu, Dec 10, 2026 at 07:52:52PM +0100, Stjepan Poljak wrote:
-> This series lets a VMM trace a guest kernel with BPF from the host. The
-> host sends bpf() commands over vsock, a loader built into the guest
-> kernel runs them, and the host reads the programs' ring buffers
-> straight from guest memory. Nothing runs in guest userspace, and events
-> cost the guest no exits and no copies.
+On Thu, Dec 10, 2026 at 10:33:38AM +0100, Roberto Sassu wrote:
+> On 12/9/2026 4:09 AM, Eric Biggers wrote:
+> > On Mon, Dec 07, 2026 at 03:45:40PM +0100, Roberto Sassu wrote:
+> > > Digest lists are retrieved from the default path, a file or a
+> > > directory set at build time and changeable at run time through sysfs.
+> > 
+> >  From what I understand from looking at the actual users of this API in
+> > your git repo (which were not sent out for some reason)
 > 
-> At boot, after the late initcalls, and if the command line has
-> bpf_loader.enable=1, a kernel thread connects to the host on vsock port
-> 191 and answers requests in turn: run a bpf() command through
-> kern_sys_bpf(), as the light skeletons do; give a ring buffer's pages;
-> or close an fd a command returned. The protocol is in
-> include/uapi/linux/vsock_bpf.h.
-> 
-> For example, to load an empty fentry program, Hearth sends a le32
-> length of 164, then this request:
-> 
->    off  field                     value
->      0  op                        1    VSOCK_BPF_OP_BPF
->      4  arg                       5    BPF_PROG_LOAD
->      8  attr_size                 112
->     12  nr_bufs                   2
->     16  bufs[0].attr_off, .len    8, 16    insns
->     24  bufs[1].attr_off, .len    16, 4    license
->     32  attr: prog_type           26   BPF_PROG_TYPE_TRACING
->           insn_cnt                2
->           insns, license          0    filled in by the guest
->           expected_attach_type    24   BPF_TRACE_FENTRY
->           attach_btf_id           the BTF ID of the traced function
->    144  buffer 0                  r0 = 0; exit
->    160  buffer 1                  "GPL"
-> 
-> The loader copies the attr into a zeroed union bpf_attr, points insns
-> and license at the buffers, and calls kern_sys_bpf(). A shorter attr
-> reads as zeroes, and a longer one is taken if its tail is zero, as with
-> bpf().
-> 
-> A whole session, for one tp_btf program that writes each exec's comm
-> to a ring buffer:
-> 
->   host (VMM)                              guest
->                                           kthread: connect(2, 191)
->             <---- vsock REQUEST ---------
->             ----- vsock RESPONSE ------->
->   BPF_MAP_CREATE, RINGBUF 64 KiB  ------>  kern_sys_bpf()
->             <---- map_fd ----------------
->   OP_RINGBUF map_fd  ------------------->  bpf_map_get_pages(),
->                                            keeps a map reference
->             <---- 18 page addresses -----
->   BPF_PROG_LOAD, insns + "GPL"  -------->  kern_sys_bpf()
->             <---- prog_fd ---------------
->   BPF_RAW_TRACEPOINT_OPEN prog_fd  ----->  kern_sys_bpf()
->             <---- link_fd ---------------
-> 
->                     events: no messages, no exits
->                                           exec -> program runs,
->                                           record in the ring buffer
->   reads the producer position,
->   the record, and writes the
->   consumer position, all in
->   guest memory
-> 
->   OP_CLOSE link_fd  -------------------->  close_fd(): detached
->             <---- 0 ---------------------
->   OP_CLOSE prog_fd  -------------------->  close_fd(): freed
->             <---- 0 ---------------------
-> 
-> Each request and reply is a le32 length and the struct, one at a time.
-> The ring buffer's pages stay allocated, for later programs too, until
-> the host closes map_fd.
-> 
-> Patch 1 adds map_get_pages, a map operation that gives the struct pages
-> mmap() would map, in the same order; ring buffers implement it. Patch 2
-> is the loader.
-> 
-> Tested on x86-64 under KVM with Hearth [1], a small Rust VMM whose
-> vsock device is the host end:
-> 
->  - tp_btf, fentry and fexit programs, several at once, sharing a ring
->    buffer;
->  - ring buffers of 64 KiB, 4 MiB and 64 MiB;
->  - loading, attaching, detaching and unloading programs while the
->    guest runs, from Hearth's QMP monitor; a reload is the new programs
->    loaded and attached, then the old ones unloaded, and a load the
->    verifier rejects leaves the running ones as they were;
->  - cost per event in the guest, against a 671 ns getppid(): an empty
->    fentry program adds 27 ns, fexit 45 ns, tp_btf/sys_enter 57 ns.
-> 
-> Prior work: Leonardi et al. [3] inject BPF programs from the host
-> through a guest agent on virtio-serial, which forwards their events;
-> virtio-trace [4] spliced ftrace pages to the host through a guest
-> agent too; and Joel Fernandes suggested the VMM pass BPF programs to
-> the guest for paravirtualised scheduling [5]. I found no loader in the
-> guest kernel.
-> 
-> Why not an agent, then? It needs no kernel change, but needs a working
-> guest userspace, starts only after init, can be killed, and copies
-> every event out. Nor is the guest's userspace always the host's to
-> change, as Joel Fernandes noted for Android guests [6]. Here the guest
-> kernel cooperates once, by building the loader in.
+> I haven't sent out the use cases patch set, due to the already high number
+> of patches in this patch set, and so that people focus on the actual
+> mechanism before looking at the rest. I can post them together with the next
+> version, if you prefer.
 
-Someone who can use this feature has a great deal of knowledge and
-control over the guest. I think this should be done in guest userspace.
-Production kernels probably won't build in this feature for security
-reasons either way.
+New kernel infrastructure needs to be submitted alongside its users,
+since otherwise it cannot be evaluated properly.
 
-> Questions:
+> > this feature opens the file /etc/digest_lists at runtime through LSM
+> > hooks for file operations (e.g., bprm_check, file_mmap).
+>
+> Yes, the Integrity Digest Cache internally reads a file or enumerates the
+> entries of a directory when its users query it from their LSM hooks (e.g.
+> bprm_check_security, mmap_file and file_post_open for IMA).
 > 
->  1. vsock, or a dedicated virtio device? I wrote that first [2]; it
->     works the same, but needs a device ID and VMMs that implement it.
+> > This seems like a very bad design choice that will cause a huge number
+> > of problems.
+> 
+> Could you please be more specific?
 
-A protocol that runs over vsock makes sense to me since it is much
-simpler than adding a new virtio device type and there is no need to
-interface with a kernel driver subsystem here (e.g. net, audio, block,
-etc).
+There are a lot of re-entrancy and locking hazards, which your patches
+go through a lot of trouble to try to work around (not very effectively)
+using hacks like the fake digest_cache_cred, mutex_lock_nested(),
+offloading to a workqueue, and disabling the cache in hooks called with
+mmap_lock held.
 
->  2. The guest runs what whoever listens on the host's port 191 sends.
->     The loader is built in but off unless the command line enables it,
->     and its port, settable with bpf_loader.port, stays in the reserved
->     range, which with vhost-vsock only a privileged host process can
->     bind. Is that enough or should it refuse to run in confidential
->     guests (TDX, SEV-SNP)? I haven't explored this topic deeper.
+The fixed path also doesn't work well with namespaces.
 
-Confidential guest memory is mostly encrypted, so the host won't be able
-to communicate via memory unless additional steps are taken to make the
-shared pages accessible to the host.
+Opening files from the kernel is almost never a good idea.
 
-It wouldn't hurt to refuse to start the vsock listener in certain
-situations (e.g. confidential guests, kernel lockdown?) just as an
-additional layer of defense in case someone accidentially enables it
-(this applies also if this feature is implemented as a guest userspace
-process).
+> > If this feature is really needed it should work via a "push" model
+> > instead, where userspace explicitly loads this data ahead of time via a
+> > UAPI for that purpose.  That's how everything else works.
+> 
+> That is how the old IMA Digest Lists/DIGLIM worked. Unfortunately, it is not
+> the most efficient design, because it forces you to load all the digest
+> lists in memory, since you don't know which ones will be used.
+> 
+> The Integrity Digest Cache solves this problem by loading the digest lists
+> on demand, and by making them evictable at any time together with the
+> inodes.
 
->  3. Is map_get_pages the right interface? I have gone through several
->     iterations here and I may be a bit out of my depth with all the
->     solutions, so I kept this one as a fair compromise. A scatterlist
->     sounds natural here, but would suit a dedicated virtio device
->     (question 1) better than vsock.
-> 
-> Limitations: built in only, as kern_sys_bpf() is in the BPF_INTERNAL
-> namespace; fds inside a bpf() attr are not checked against those the
-> loader created; one connection, with no reconnect, so programs do not
-> survive live migration; the verifier log is not returned, as it is
-> written with copy_to_user().
-> 
-> The code and changelogs were written with an AI coding assistant
-> (Claude Opus 5.5, in Claude Code), from my design and directions; I
-> have reviewed the code line-by-line and made several improvements from
-> the original. I know vsock and virtio well, but had not worked with
-> BPF's kernel internals before, so there I relied on the assistant more
-> than I would like: map_get_pages, the use of kern_sys_bpf(), and the
-> handling of the attr and the fds deserve a closer look from BPF
-> reviewers. The idea for this came over a weekend when I was thinking
-> of a solution to more easily trace Hearth guests (something I do often
-> for my technical writing).
-> 
-> Above all, I would like to know whether there is interest in having
-> something like this upstream, before I invest more time in it.
-> 
-> [1] https://github.com/StjepanPoljak/Hearth/tree/vsock-bpf
-> [2] https://github.com/StjepanPoljak/linux-virtio-bpf/compare/v7.4-rc1...virtio-bpf-fentry
-> [3] https://doi.org/10.3390/fi18100555
-> [4] https://lore.kernel.org/all/20120724023657.6600.52706.stgit@ltc189.sdl.hitachi.co.jp/
-> [5] https://lore.kernel.org/all/CAEXW_YR5weKdRD3DfJCUPr4eyXtj=HgTqw0=oV_0Kh2VDVhDdg@mail.gmail.com/
-> [6] https://lore.kernel.org/all/6595bee6.e90a0220.57b35.76e9@mx.google.com/
-> 
-> Stjepan Poljak (2):
->   bpf: Add a map_get_pages map operation
->   vsock: Add an experimental BPF loader for the host
-> 
->  .../admin-guide/kernel-parameters.txt         |  16 +
->  include/linux/bpf.h                           |  10 +
->  include/uapi/linux/vsock_bpf.h                |  78 +++++
->  kernel/bpf/ringbuf.c                          |  16 +
->  kernel/bpf/syscall.c                          |  12 +
->  net/vmw_vsock/Kconfig                         |  11 +
->  net/vmw_vsock/Makefile                        |   1 +
->  net/vmw_vsock/bpf_loader.c                    | 308 ++++++++++++++++++
->  8 files changed, 452 insertions(+)
->  create mode 100644 include/uapi/linux/vsock_bpf.h
->  create mode 100644 net/vmw_vsock/bpf_loader.c
-> 
-> 
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> -- 
-> 2.53.0
-> 
-> 
+Mutable files on a live filesystem should not be treated as an in-kernel
+security database.
 
+Your Documentation/filesystems/digest_cache/performance.rst cites
+~124000 files across 1883 packages on a Fedora VM.  A flat array of
+SHA-256 digests would be under 4 MiB, which is not prohibitive.
+
+If it seemed like it would take more, that is because the current
+proposal wastes a lot of memory by not just using a flat array.
+
+If it needs to scale to many millions of files on low-RAM systems, then
+technically it could be optimized using Merkle tree proofs.  But really
+it seems there is no need to even go there vs. simply using a flat
+array.
+
+> > The concept of dynamically loading "parsers" via a custom in-kernel
+> > re-implementation of modprobe also seems broken.  If they are so
+> > critical that they are needed for the real modprobe to work, then they
+> > should just be built into the kernel.
+> 
+> It is not a re-implementation of modprobe. It is an alternative way to
+> call the finit_module system call, with arguments allocated by the
+> kernel rather than user space.
+
+load_parser() hardcodes
+/lib/modules/<UTS_RELEASE>/kernel/fs/digest_cache/parsers/, manually
+guesses compression suffixes based on Kconfig options, opens the .ko
+file directly from the kernel, and invokes ksys_finit_module().
+
+That is a partial in-kernel re-implementation of modprobe (and one that
+also depends on whether whichever task happened to trigger the LSM hook
+has CAP_SYS_MODULE).
+
+> At the very beginning of the boot, modprobe cannot be used, because
+> there are no digest lists yet to appraise it and its shared libraries.
+> Loading the parser module directly from the kernel solves this, since
+> the parser module is verified with its own module signature and does
+> not need a digest list.
+> 
+> It would have been great to build all the required parsers into the
+> kernel, but Linus objected to parsing RPM files in the kernel [1]. This is
+> why I left the rpm parser [2] out, and allowed it to be loaded from a
+> separate kernel module, so that Linux distributions can keep their existing
+> RPM headers.
+> 
+> In case there was a misunderstanding in the discussion, the RPM parser does
+> not unpack packages or verify signatures: it only reads the file digests and
+> their algorithm from the RPM header that user space stores as a digest list.
+> The parser is minimal (about 200 lines) and was formally verified with
+> Frama-C.
+> 
+> Beyond appraising a full Linux distribution with the rpm parser, the
+> Integrity Digest Cache enables a variety of use cases, as I explained in
+> Documentation/filesystems/digest_cache/use_cases.rst (patch 20). I hope to
+> settle on a good way to support external parsers, so that we can focus more
+> on the Integrity Digest Cache benefits.
+> 
+> [1] https://lore.kernel.org/all/CAHk-=wiU24MGO7LZ1ZZYpQJr1+CSFG9VnB0Nyy4xZSSc_Zu0rg@mail.gmail.com/
+> [2] https://github.com/linux-integrity/digest-cache-tools/blob/dev/kernel-parsers/rpm/rpm.c
+
+As Christoph noted, adding in-tree hooks (let alone a custom in-kernel
+module loader) to support an out-of-tree module is a non-starter.
+
+More fundamentally, package-manager formats like RPM headers do not
+belong in the kernel at all, whether in-tree or out-of-tree.  If this
+feature is added, the kernel should accept a single, simple, flat binary
+digest-list format whose parser is tiny and always built in.
+
+Converting distribution metadata into that format belongs in userspace /
+build tooling, not in the kernel.
+
+In any case, the huge positive diffstat for these patches + their users
+(including many thousands of lines of documentation, which apparently it
+needs because it's so complex) strongly indicates that it's
+substantially overengineered.
+
+- Eric
