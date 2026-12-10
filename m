@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796929152;
-	b=ugxxjarbXg4dcbJPhq2+XAgXP1JTips4cCIP73E3aUbpsJ2QzCPHIAiubDi9TCs1yxyy
-	 YaH0Z0sYoK3M5lY2YRZPldYBmYcKswBllnvo7w0j1XThQQCVpiYPbgpBa0FHoVu6Q0TCy
-	 P4eRtQoumc1lGJtv5ZfZvhgYJ0VowIugW7V1WGj+mYzhjC3Q5txcbmiblwRLTMzlXMmEk
-	 bFNryDIR7/2iFBImJHcv2g2AeULdtVpNfuTAOnNnxajk52WVuwSRGxKWJoUrM/HfW5sKe
-	 6ny7isfswIEhpc1wxeMDwuCHamns5mPBCAC2vv8FEls/J3xCu50PPc1/5qSOekaLfiQ==
+	t=1796929148;
+	b=wx72lDEkooLXZJErVN0DxSqVZGnbrzYGOcs2BY6ZVPZFX3tJqjZ6mLSimXc6qPaywqTj
+	 PYdjPwheXcMXVriE6RxWjJPOuMh4k6JMRrxz5rXrblveeG7IQq+0jyHFuHvcIzJ3Xj0rP
+	 bJorkcA1sxA6XGqNWEcgvG51FH/tW7byZ/0+KaFrtVncXaVhe7rTrYwivantlV1WF5ePf
+	 Tlz8wI0fu4FJ0aiy/uQyziSCGRB1uIIkVNNe/NrSzuAVqvdgBJK3vvTrKPwoY/Kpjx7/q
+	 aOPcnkXydoyiB5jIlScL4UR016Up39ALGuTmU0ve4AwQm1fZiOZQpTg44k5o0TuQx4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929148;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=MRbbof56z7XHx+SbgiLA5QZZWis66iqNnnSQLyiwp+s=;
-	b=lR+XIjKc4gM1MUDt4uL8u5xDWc8Zk4Afw6Y9Q3WbmBkWnf6obKq6UFsrIih50K+dQXyc
-	 DAR7ws1O9nCPqq5fl8ywS1MlElTHPM+kfGIEk89l/HpVOgIeEWfdKMUZgoyX6p3R4HiIX
-	 10Kp2PnSMg0nKqTGIRKeqzTnFdl3aXCCGr6goW1u8iG9kVrGxkztk8GMrosQ4A3nNX432
-	 6IaqGjVuKBKX2pOdcsbzBU7l2we4wIS64Fyzl8g1doiE2lMdsV9+ecz2HqzVgFW5MHPNi
-	 VHBoAZ5CtZm/H39rCRZsSavQomtxv1ZKV+VfAxMpA6aWozvIIEPbiq3M69X2Fn/pLcg==
+	bh=SFfUZfuFFkULE2MTSPhbb3zh0WTJzlvExj+V2Ec/3hM=;
+	b=DMSX4vyePer1e9bzDnEjBs2RBhn2eC+wJFRl08h308S1sZdJ8abt6Ze00KNzZrbBRUYr
+	 GAe+3L++v5O+kE9hB1etej2VI7xcvy5mUqOyXWId1tDVOG+rPyGMsITcEwXalrKl2Y+w+
+	 bFANq3NpD0ctvroyjrcLfek/7IaKp/Vl46RHYnpRYGISNlw+rxtEcZBLebVwhOv2nt3kx
+	 miOyomv/+GqlHp9CD2amBc0Mwy33D2s+F6e9x+8J3FD5PGzIa3t7TjekwMOWEp0FCb+F7
+	 FRJYXpDdMzb9/6Kbb96TEayCCkxQzZfGFpC1JrlyYXiEG4MSqF8SETl4oLseHZTuQdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+BiUW7o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vjqf2UJo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B07A606A682;
-	Thu, 10 Dec 2026 18:59:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4539606A327;
+	Thu, 10 Dec 2026 18:59:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+BiUW7o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E94221F00A10;
-	Thu, 10 Dec 2026 18:59:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vjqf2UJo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FB4D1F0092B;
+	Thu, 10 Dec 2026 18:59:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796929152;
-	bh=MRbbof56z7XHx+SbgiLA5QZZWis66iqNnnSQLyiwp+s=;
+	s=k20260515; t=1796929148;
+	bh=SFfUZfuFFkULE2MTSPhbb3zh0WTJzlvExj+V2Ec/3hM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=U+BiUW7o7HhhpTtKlCzaO/ZXHLbJNC+GeiuiAovKkPN2pEmoVWyZVr+qcnA2FqCZQ
-	 ys2L2T05WWKO/q8iF9I+HlBNOcxDO5CLjjvmzzzZadJLAyO+LR6SXNZLksXDcNwBoW
-	 fThgN76IyT0AprCkQ50VvKF1rm37RdO2ozXbDsZFq/ESVagzs/HcV5/89tGWE5R9km
-	 dJ/mOAzUKSBA/KqwykFVIF5bNVRkyW1yvNnsOzQgEPFwIPzBvMsa7Ma11Msxft5Qlm
-	 Q0bC6uJxHmB1QxOtRB9voZumVFNk4pkXQpVxBSmmpX1+dY/1P4sRkPp9GUiLRhUNaQ
-	 1CgpEsApkgeaw==
-Subject: Re: [PATCH net-next v2 09/10] selftests/bpf: Test passing metadata to
- seg6local End.BPF hook
+	b=Vjqf2UJosKm01dikUsiSAft/BwPT5SRqiwkNz3hAGMRQ0g7d1ErVcYkk8w8hU56Gc
+	 hvshpTnS18CYffJLfIDydy1ex6A/Hkt8XdW/TPoLLGWnTcjgeTrXhrWtzPDnLZ30X3
+	 v9W2+Lpi2/G1CoUowlXcB7VpZmEzM1QpSh2J63kHWfkgndIriqYLuOTOWnujJC+Qx+
+	 PwRCbao+inyp+fnMO/AQgHFKplZ0HKAC7QneBpzpL+jaiBCuWKeafa+6kvS0b26IUH
+	 dvquYGLbjSS1Jq2fTNq02DEZABsfF+v+eqox61fII70YIR6TaOkcvL3Vgp9+YEb3A3
+	 v4fctGkx3FdVw==
+Subject: Re: [PATCH net-next v2 06/10] selftests/bpf: Test passing metadata to
+ kfree_skb tracepoint
 From: netdev-bot+sashiko@kernel.org
 To: jakub@cloudflare.com
 Cc: netdev@vger.kernel.org, ast@kernel.org, kuba@kernel.org, kuniyu@google.com,
@@ -51,11 +51,11 @@ Cc: netdev@vger.kernel.org, ast@kernel.org, kuba@kernel.org, kuniyu@google.com,
  song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
  emil@etsalapatis.com, davem@davemloft.net, horms@kernel.org, hawk@kernel.org,
  willemdebruijn.kernel@gmail.com, edumazet@kernel.org
-Date: Thu, 10 Dec 2026 18:59:10 +0000
-Message-ID: <179692915052.3148.638898733758921539@kernel.org>
-In-Reply-To: <20261207-bpf-meta-gated-tracepoints-v2-9-2a3082d3420e@cloudflare.com>
-References: <20261207-bpf-meta-gated-tracepoints-v2-9-2a3082d3420e@cloudflare.com>
-X-sashiko-severity: Medium
+Date: Thu, 10 Dec 2026 18:59:06 +0000
+Message-ID: <179692914661.3148.9305786931673781058@kernel.org>
+In-Reply-To: <20261207-bpf-meta-gated-tracepoints-v2-6-2a3082d3420e@cloudflare.com>
+References: <20261207-bpf-meta-gated-tracepoints-v2-6-2a3082d3420e@cloudflare.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -68,162 +68,111 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In test_skb_trace__seg6local()
-  (tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c),…
-- [Low] In test_skb_trace__seg6local(), two error paths jump to
-  cleanup_tc while the seg6_1 nstoken is still open: a failed…
-- [Low] A new comment in test_skb_trace__seg6local() (line 1572) says
-  "NS1: write skb_ext at TC egress on veth1, then send." The TC program…
-- [Low] Three new multi-line comments in test_skb_trace__seg6local() put
-  text on the same line as the opening '/*'.
+- [Low] The patch adds a BPF program, cgrp_meta_write_once()
+  (SEC("cgroup_skb/egress")), and its global flag write_once_done to…
+- [Low] Several new comments say the test writes and reads an skb
+  extension (skb_ext).
 
 --
 
-selftests/bpf: Test passing metadata to seg6local End.BPF hook
+selftests/bpf: Test passing metadata to kfree_skb tracepoint
 
-This adds a tc_to_seg6local subtest to skb_trace_cross_hook. TC egress in
-NS1 stashes metadata for the SRH-encapped packet. End.BPF in NS2 reads it
-back through a new lwt_seg6local program, and NS3 decapsulates and
-delivers the inner UDP packet.
+This patch adds a cgrp_egress_to_kfree_skb subtest to
+test_skb_trace_cross_hook. The subtest tags the skb at cgroup/skb egress
+and sends UDP to a closed loopback port so the packet is dropped. A
+tp_btf/kfree_skb program then reads the stashed metadata back.
 
 > diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c b/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
-> index f722f91aaf20a..90811cbe763ff 100644
+> index 4d2ae0cb813cf..8669753cf5456 100644
 > --- a/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
 > +++ b/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
-> @@ -1456,6 +1456,193 @@ static void test_skb_trace__lwt(struct test_xdp_meta *skel, const char *name,
-
-[ ... ]
-
-> +	SYS(cleanup_put, "ip -n seg6_1 -6 route add fd01::/16 dev veth1 via fb00::21");
-> +
-> +	/* NS2: seg6local End.BPF for fd01::1, then forward to NS3.
-> +	 * Use open_netns so the pinned prog on bpffs is accessible.
-> +	 */
-
-[Severity: Low]
-This isn't a bug, but the BPF selftests style puts the opening /* of a
-multi-line comment on its own line. The same goes for the "NS3: decap
-point + UDP server." and "NS1: write skb_ext at TC egress" comments further
-down. The block comment above test_skb_trace__seg6local() already uses the
-preferred form.
-
-> +	nstoken = open_netns("seg6_2");
-
-[ ... ]
-
-> +	/* NS1: write skb_ext at TC egress on veth1, then send.
-> +	 * TC egress fires after seg6 encap, on the encapped packet.
-> +	 */
+> @@ -1190,6 +1190,90 @@ static void test_skb_trace__tcp_ingress(struct test_xdp_meta *skel, const char *
+>  	netns_free(ns);
+>  }
+>  
+> +/*
+> + * Test skb_ext survival until skb free: cgroup/skb egress -> kfree_skb.
+> + * Send UDP to a closed port. The packet is dropped, triggering kfree_skb.
+> + */
 
 [Severity: Low]
-Is skb_ext the right name here? tc_meta_write goes through write_meta() in
-progs/test_xdp_meta.c. That function stashes the metadata in meta_map,
-keyed by the skb address, and then calls bpf_trace_skb():
+This isn't a bug, but is skb_ext the right term here? Nothing in this path
+seems to use an skb extension.
 
-	if (bpf_map_update_elem(map, &ctx, &meta_want, BPF_NOEXIST))
-		return;
-	if (bpf_trace_skb(ctx, 0))
-		return;
+The bpf_trace_skb() kfunc in net/core/filter.c only sets a single bit:
 
-There doesn't appear to be an skb extension involved.
+	if (skb_shared(skb))
+		return -EBUSY;
 
-> +	nstoken = open_netns("seg6_1");
-> +	if (!ASSERT_OK_PTR(nstoken, "open seg6_1"))
-> +		goto cleanup_server;
+	skb->traced = 1;
+
+The metadata itself is kept in meta_map, keyed by the skb pointer.
+write_meta() stores it there, and tp_kfree_meta_read() looks it up with
+bpf_map_lookup_elem(&meta_map, &skb).
+
+The new comments in progs/test_xdp_meta.c use the same wording:
+
+/* Write skb_ext from cgroup/skb egress */
+/* Write skb_ext from cgroup/skb egress -- only the first matching packet */
+/* Read skb_ext from tp_btf/kfree_skb -- tests survival until skb free */
+
+Could these comments say that the meta_map entry for a traced skb
+survives until kfree_skb, instead of referring to skb_ext? Comments from
+earlier patches in the series use the same wording, and it is still there
+at the tip of the series.
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/bpf/progs/test_xdp_meta.c b/tools/testing/selftests/bpf/progs/test_xdp_meta.c
+> index dfaa181e1cb67..8fd45bbe54242 100644
+> --- a/tools/testing/selftests/bpf/progs/test_xdp_meta.c
+> +++ b/tools/testing/selftests/bpf/progs/test_xdp_meta.c
+> @@ -848,4 +848,47 @@ int sk_filter_meta_read(struct __sk_buff *ctx)
+
+[ ... ]
+
+> +bool write_once_done;
 > +
-> +	tc_hook.ifindex = if_nametoindex("veth1");
-> +	if (!ASSERT_GT(tc_hook.ifindex, 0, "ifindex veth1"))
-> +		goto cleanup_nstoken;
+> +/* Write skb_ext from cgroup/skb egress -- only the first matching packet */
+> +SEC("cgroup_skb/egress")
+> +int cgrp_meta_write_once(struct __sk_buff *ctx)
+> +{
+> +	if (write_once_done || !is_test_packet_tc(ctx))
+> +		return 1;
 > +
-> +	ret = bpf_tc_hook_create(&tc_hook);
-> +	if (!ASSERT_OK(ret, "bpf_tc_hook_create"))
-> +		goto cleanup_nstoken;
+> +	write_meta(ctx, &meta_map);
+> +	write_once_done = true;
 > +
-> +	tc_opts.prog_fd = bpf_program__fd(skel->progs.tc_meta_write);
-> +	ret = bpf_tc_attach(&tc_hook, &tc_opts);
-> +	if (!ASSERT_OK(ret, "bpf_tc_attach"))
-> +		goto cleanup_tc;
-> +
-> +	client_fd = socket(AF_INET6, SOCK_DGRAM, 0);
-> +	if (!ASSERT_GE(client_fd, 0, "socket"))
-> +		goto cleanup_tc;
+> +	return 1;
+> +}
 
 [Severity: Low]
-Do these two gotos leak the seg6_1 nstoken? In the unwind sequence,
-cleanup_tc comes after cleanup_nstoken. So when bpf_tc_attach() or
-socket() fails, close_netns(nstoken) is skipped.
+Is cgrp_meta_write_once() meant to be used somewhere?
 
-The struct nstoken and its saved netns fd leak. The thread also returns
-from the subtest still inside seg6_1, even though "ip netns del seg6_1"
-has run. Any later subtests of test_skb_trace_cross_hook would start from
-that netns.
+The new subtest test_cgrp_egress_to_kfree_skb() only attaches
+skel->progs.cgrp_meta_write. At the tip of the series, cgrp_meta_write_once
+and write_once_done only appear in progs/test_xdp_meta.c. The commit
+message does not mention this program either. It is still verified and
+loaded on every test_xdp_meta__open_and_load(), but it never runs.
 
-Would goto cleanup_nstoken work for both? client_fd is still -1 at that
-point, so cleanup_client does nothing.
+If it is being kept for a later user, note that
+reset_skb_trace_test_state() does not clear write_once_done:
 
-> +
-> +	dst.sin6_family = AF_INET6;
-> +	dst.sin6_port = htons(1234);
-> +	inet_pton(AF_INET6, "fb01::2", &dst.sin6_addr);
-> +
-> +	bytes = sendto(client_fd, test_payload, TEST_PAYLOAD_LEN, 0,
-> +		       (void *)&dst, sizeof(dst));
-> +
-> +	close_netns(nstoken);
-> +	nstoken = NULL;
+	skel->bss->test_pass = false;
+	skel->bss->tracked_count = 0;
+	skel->bss->write_done = false;
 
-[ ... ]
+Once one subtest attaches it, write_once_done would stay set. Wouldn't
+every later subtest that shares the skeleton then silently skip tagging?
 
-> +cleanup_nstoken:
-> +	close_netns(nstoken);
-> +cleanup_client:
-> +	if (client_fd >= 0)
-> +		close(client_fd);
-> +cleanup_tc:
-> +	bpf_tc_hook_destroy(&tc_hook);
-
-[Severity: Medium]
-Which netns does bpf_tc_hook_destroy() run in here? tc_hook.ifindex was
-read with if_nametoindex("veth1") inside seg6_1, but by this point the
-thread has usually left seg6_1. On the success path, close_netns() runs
-right after sendto(), and cleanup_nstoken then restores the original
-netns. The same happens on the bpf_tc_hook_create() failure path, the
-sendto() failure path and the second open_netns("seg6_3") failure path.
-
-On those paths the destroy runs in the test_progs netns, but with an
-ifindex that belongs to seg6_1. For BPF_TC_EGRESS the call chain is:
-
-bpf_tc_hook_destroy()
-  __bpf_tc_detach(hook, NULL, true)
-
-That sends RTM_DELTFILTER in the caller's current netns. Only tcm_ifindex
-and the clsact egress parent are set, so it flushes every egress filter on
-that device.
-
-Ifindexes are allocated per netns, so veth1 probably gets a small index
-such as 2. In the host netns that is often the primary NIC. Can this
-delete clsact egress filters that another user or tool installed on that
-host device?
-
-The hook on seg6_1's veth1 itself is only removed when "ip netns del
-seg6_1" runs. test_skb_trace__lwt() avoids this problem by staying in its
-netns_new() namespace until bpf_tc_hook_destroy() has run.
-
-> +cleanup_server:
-> +	close(server_fd);
-
-[ ... ]
+Would it be simpler to drop cgrp_meta_write_once() and write_once_done
+from this patch?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-bpf-meta-gated-tracepoints-v2-0-2a3082d3420e%40cloudflare.com
