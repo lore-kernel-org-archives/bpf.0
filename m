@@ -1,99 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796887609;
-	b=u426Z5nFejUPnI/4zSKQb5QFxhqStCK4kMJUJnCV7rr/Yu9HoUZiw+msYU3582s3eBuJ
-	 8ajAaIKIjzeIU8iYxrkN73hMRnrqLCgDIAuB48LROopIJUKKWUmYnD6+AT/L65kN0SnzT
-	 PXfg95rfnb+gfcewQSuNK/+St0uVFrgcqaaBAIkUcbS/2CV5bVqNv0K5oEAnFleEdvW8P
-	 iZBYyyGkr6Mrl/4f1/OmnB2kXaNMtFjC7Hoz/LVa0fxsX6PFREmJgKmnbp+uks3xlWVBt
-	 sTEG5AE/IylPoZ4KwZc2W7uXYInCHDf62/YbXFHL1ETnwcsQSIiGosV8OWtXYOf/pCQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796887609;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Nvo2fmRF+wX7k2F4w1mAr/VVvkSXGS6U6qg3wR/GjeM=;
-	b=b2SkogzpjPHlut2QhVBpD8q6k1/GfYzjDQREFuAkyp0CjrmjPE7vaCpaPha0Gvm5sQ+X
-	 cAC1JqZQZ9bvArQSYyIvtla09/DL4Hgkp1GfZtsZiRsOZNJk8hBGoU3NjnNI93oNqxW5m
-	 2XCAhVey1McDAximbaf8ci/JPsQSIvRSUjPzJujKgzqsQfc/hIduoODC2VJzAixrHJJbz
-	 pZoaqkQg/WwA/F/jFONBPXUACsmQiwE8j/vGiQKOHZCIuRJlUnXWcxbX4lcwCEqwi46na
-	 PU4YqxqgtlY7H2V1gGwhVMU9H1BDIjTvPuF6/WMR3sIJzvp6qgW8nIeBUE+lQxtcqvw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vP+Pprfh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796888371;
+	b=zDiw9cqrMf3EfIcXKFDTCbYXzWpXJoHCd5ZX2pa7/R9OLi3fVtgKA7TYrc6a9cGFqnMk
+	 B4WhzsQv2m2HsrSCo0xdzw130xG5truaU7gqKTvKmIhrQWMlqlxfC4ygpsFvaYyyDSV2a
+	 DWiMfibbSN98oyEnNWqOsvRBO8R9/87PBohwq++63clhtrco8KFhsC+cKxe23O8P1lHQS
+	 3q1Syea3ijwkf8z0veY+dLZ+gScAdbHbUcjQLuM4ipbhEVsLasku3/DfFSLKt1jv9+aiB
+	 OJmibslQ2v3j5Ii/R000ZAQ2tEVWssu6ygk6L81ioCLk6d98Sx+zlXcobKFZwV2lmug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888371;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=lPUabu5zGTFdxiEjEFOe54osGaaN29fURCUJMctLbVs=;
+	b=3Msg2ItsXLjiHj/gPWaOSWPkmaRi397Z2aY3JKeJ4BQT3QRJTYF0Ge2z6WszGkrM2ae8
+	 tmQTM02L3fUZgEQFgxc9XvsQfMNOvvkkV7IP9FRAsf9C2Qy3Z8U8n8BSxTQBSdAKzhTu3
+	 aS9cd1encuzjEq3wswT18jJmjRf00+Ct81t7T+t4iQEgvOdzvZVPsdekahsD/Su3+hxdL
+	 4wUhSfJ34Ej16fSktPUtqgilRhBU/DM0HpfnUsjIp0tykZlWakNm9FVI3PPG++6MCR/h/
+	 DfeEw+Lusg7V5BT1w1hKL9rfCniOuSEgepIqDEBY+hyEW2kgJOEwdaBqFvbuyV5S75g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ca3zWkLz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 803CA606A31A
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 07:26:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 803CA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43088606A325;
+	Thu, 10 Dec 2026 07:39:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vP+Pprfh
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b03082c3d9so16564771fa.0
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 23:26:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796887608; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BKHcsYqxR1FhmL93SAbQ7uADPYmAFKkPvEm/m56DDJN9DWLxibSXstYQANTVjEOLtE
-         RxihhnC32QjaR48Ja3fVu6cjU23h7M2m4i4R2EK448tRgb38gAjL8zuJfcE4ezn9gvZt
-         Bf4QCAZr9OaHsoPcE8XVAFSwAqEvJeKS+rqYDkkMOZ8tSjdtUHNanKVZUGYl+rtNsPzH
-         aqhYDSwaFfEsgehIGlbNG8jUt7YHedWo+qo5fD0i+rRGv6NmtZc8wd/qnYgEyoUp0RG+
-         EMQmDjAGnFkQaFQmxwxxKCRb4SJHZSAdzN05BUPAiNQbXQ8xuVQI03AjCExxcesAYen/
-         G4Ew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Nvo2fmRF+wX7k2F4w1mAr/VVvkSXGS6U6qg3wR/GjeM=;
-        fh=90I0jHckSm0picEVhGTbNv9iRUSLCCmEKUuNubyNtVo=;
-        b=gdwoErf5clKtpu7xqblVoBxiH0hZhuA8lX9g1u8uavByDATlcZJPYi8j8pZ0nnnXXT
-         knolb3JBJVZRydFb7zk/a2vKYMcSxIQYS6RUapI5V/G8n5BJdr+id5X3JhhRPmVuFlX2
-         QyaLB9T5agrYsUlZQitPzsX0NkyHtXzO98/NmsHvDX8NF5LWxhsUu+uaNc1/ScvDg7q9
-         lncr9h4pM/5v0YCDLZZBiAFLOmwLVUV/r48aXqSYZLcYROUKtSS2iBxdNvisGWVji1Gq
-         OqFgVjiZ3ChJnPxs14O/2cQ7H9Jb6tkf1aI5koCt02Gcm6dIvCBbaEZ6mHXtcx1DLkKr
-         ohjw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796887608; x=1797492408; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Nvo2fmRF+wX7k2F4w1mAr/VVvkSXGS6U6qg3wR/GjeM=;
-        b=vP+PprfhqZB0r90Zt1Tp2UvFig5CJuuD5LIVX+UEVbTVc4iPpd/tmAgAfqKS8jZWsR
-         caVbgD4+Hv9tLgqu/r+7rYNj7kDQnG2T/sMVBQ9K5P8I6PbSVivuOQZP3IYHVqUlg4Us
-         ExUx/6vfH0Q1VUv/S5gJ96jelCOWYJtN72nYfygaZ2nctDLf7ZgQ3w6HTDE5ahHf3m6J
-         upWwFRr9cu81CedHF7JJPl46MAqg3CMWk4M49zP29lieQgGd5j11lmoYWg0uyq/aj3LA
-         l3RkUlKzN0Zky8KnXUE6UNbkFa+YL+rCIzzT1priyhZvgQBG+FnrGnO4g3MQW/33lvdj
-         4sPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796887608; x=1797492408;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Nvo2fmRF+wX7k2F4w1mAr/VVvkSXGS6U6qg3wR/GjeM=;
-        b=DdY3BShls6dV/jSRek0Ph1OOW5rBqPAJq34JPF9FMx7BVVN+BVj4PLjZ8I4/WlA3uC
-         k5wL0/vIJWAW6zEQejDDlJsU5fX6ssgMeLu8kdXro7okvytbZDRzNq+vvw2SDxte/X0V
-         f7IbvOav9IuIFKW0eMeDB+M9/h4b8yAPT4SbRjDg9yyfQ0WOahqrepW8Syfdrpl4sFsp
-         LwRmo8s1dr8SG1Y/Vc/Gef5pALH7C/ND1XXl3Q+MiPsH3OKCrcKYAKi665vxVJIqDOZf
-         zZyBqMm33egpio/0r+iuikWfknkh04+TGu5ViovChyC7pGH5X7DS4nwpWOXunzf/Hbeu
-         r5TA==
-X-Gm-Message-State: AB4q+uEzLstq+Kc2MZP+s+YjtnBmdBRAsj9jbhRfrl825gHgLOdTrOTF
-	u4pEp/SdvbRcE5SS3GDcMpkW+zpP37IL0YCFAzyevlw9psatl/ADEuadzJ7jKoRmm8vVIIzDYtT
-	xV/tLFRTdbaKgY0DOqTSIWG+xP+2JWteAgrWYX43REOvr
-X-Gm-Gg: AZFdTZfD7OUuP43hcPBgzvswhHdSA9tgC/wGnyxEjEhOTQaBDS3g4zGR7xT0l3w8TnH
-	nq4HaqNu46+o/ow7U9gPUJXKOBOFhUB82GSUqjipZJV/TuzzFIrkXP61SS1z2LVSExvCc7zzxgi
-	HjC6/j+Ugn/Ja/6s/wsupHPlRVKV+tAXBqTJVHgi4vXPKx6bOeWW3jOqd4w7TyCg7zLUzIEuEBu
-	GFjhqFTM6HTGsY3q/ZNFaP6/w8ECUqZCLPqznW8riaPT/roolxK+nMi1Rzi3mAALL/3evK6VHpB
-	qVLNvPb3gfgR9Uw8UkvwFICund6IZ8gi2rYb9cCWnlTXn9l+CChQWzsqM1dGtDe2w+yEkDegqEG
-	toriXOvVeCczXVpzum2lPtULAa1ywiM71NdXZOAA=
-X-Received: by 2002:a05:6512:31ce:b0:5c1:57c4:a756 with SMTP id
- 2adb3069b0e04-5c3b4a20a36mr1282151e87.9.1796887607420; Wed, 09 Dec 2026
- 23:26:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ca3zWkLz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38D801F0092B;
+	Thu, 10 Dec 2026 07:39:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796888370;
+	bh=lPUabu5zGTFdxiEjEFOe54osGaaN29fURCUJMctLbVs=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=ca3zWkLz12GReFBz/Djmwylp+dW4NphvNDSNrHBX80wwyrUnigDdky5h55IvgtH8K
+	 4El4fHMY/NUqBnA/is4NhAZIb3pLgE8dJK6Me7t5Sn6sVU60fvE5Q85S+rzmPY0MOE
+	 LUeWQlRCa1qaYQ3Vo0B9p/XX7m5ICuraYCFjGV+Qw9nTHkCnr+qxxxx59YkyQRPge6
+	 MG7wV/x4qsTGeKxPDE+hJNuCPpjBvZ5TqLUQKgMdTvD/tZHQAuTsbni7efb6HFqNqU
+	 PSuSloL+Q+5ebwLpLrBs2WwFuSOOAkrVNHuXwcTrCcPC2Wteo3ZnL983Q7CbFiGE2K
+	 Yn5tYq88GnoDw==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
+ aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, andrew+netdev@lunn.ch, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
+ horms@kernel.org, sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, intel-wired-lan@lists.osuosl.org,
+ clecigne@google.com, michal.swiatkowski@linux.intel.com,
+ sriram.yagnaraman@ericsson.com, kurt@linutronix.de,
+ michal.kubiak@intel.com, dtatulea@nvidia.com
+Subject: Re: [PATCH net v6 4/4] xsk: Keep the shared info of zero-copy
+ buffers in kernel memory
+In-Reply-To: <179685541005.3148.1714060539827476595@kernel.org>
+References: <20261209065904.1420738-5-bjorn@kernel.org>
+ <179685541005.3148.1714060539827476595@kernel.org>
+Date: Thu, 10 Dec 2026 08:39:27 +0100
+Message-ID: <87a4mdwpn4.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -103,53 +70,108 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210054909.2538182-1-dreamdiagnosis@gmail.com> <DNGTNG63145N.14SYCO0YQDQ5L@gmail.com>
-In-Reply-To: <DNGTNG63145N.14SYCO0YQDQ5L@gmail.com>
-From: Eishun Kondoh <dreamdiagnosis@gmail.com>
-Date: Thu, 10 Dec 2026 16:26:33 +0900
-X-Gm-Features: Aa3M54qQb0-6vmP2U0bg0O2LbLNcAY0TiuZnjsTi0XzFglNxZZipKxUbbubqKHw
-Message-ID: <CAMyJkE++EDA-jZKQ5zGdZtQN2ZZQObuuMy8_XKEmjmHc=potNA@mail.gmail.com>
-Subject: Re: [PATCH bpf 0/2] bpf: Report RCU-tasks quiescent states in percpu
- map alloc/free
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
-	eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, 
-	yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, 
-	ihor.solodrai@linux.dev, paulmck@kernel.org, riel@surriel.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Thanks for the review,
-sure, I will fix it in v2.
+Another day, another broken path!=20
 
-BR, Eishun
+netdev-bot+sashiko@kernel.org writes:
 
-2026=E5=B9=B412=E6=9C=8810=E6=97=A5(=E6=9C=A8) 15:00 Alexei Starovoitov <al=
-exei.starovoitov@gmail.com>:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
 >
-> On Thu, Dec 10, 2026 at 02:49 PM Eishun KONDOH (shun159) <dreamdiagnosis@=
-gmail.com> wrote:
-> > and hashtab. It does not touch bpf_fd_array_map_clear(), which Rik's
-> > patch handles.
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
 >
-> Rik's patch is not in bpf or bpf-next.
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
 >
-> > rcu_task_stall_timeout was 500 ms. 20 s per run:
+> - [Medium] This patch makes every XSk buffer resolve
+>   xdp_get_shared_info_from_buff() to one skb_shared_info per pool=E2=80=A6
 >
-> The default is 10 minutes. A 3 second grace period is not a stall.
-> It's not a fix. Drop the Fixes tags.
+> --
 >
-> > Not covered: htab_free_prealloced_fields() walks every element of a
-> > preallocated htab in the same way, but only for maps whose values have
-> > special fields (timers, kptrs, ...). It was not measured, so it is left
-> > for a follow-up. Non-percpu hash and LRU hash maps (4M entries created
-> > in 0.1 s) and the BPF_F_NO_PREALLOC hash path were not changed.
+> xsk: Keep the shared info of zero-copy buffers in kernel memory
 >
-> array_map_free() has the same loop. For a percpu map with a kptr
-> both loops run max_entries * num_possible_cpus() times.
-> The kworker is still a holdout there.
+> The skb_shared_info of zero-copy XSk buffers used to live in the UMEM
+> tailroom, which userspace can write. This commit moves it into a single
+> sinfo embedded in the xsk_buff_pool. Every XSk buffer now carries a new
+> XDP_FLAGS_SINFO_EXT flag, and for those buffers
+> xdp_get_shared_info_from_buff() returns rxq->ext_sinfo.
 >
-> Pls convert all alloc/free loops in arraymap.c and hashtab.c
-> in one patch and target bpf-next.
+>> diff --git a/include/net/xdp.h b/include/net/xdp.h
+>> index 07231adfb5f82..d0269a995b16e 100644
+>> --- a/include/net/xdp.h
+>> +++ b/include/net/xdp.h
 >
-> pw-bot: cr
+> [ ... ]
+>
+>> @@ -81,6 +85,12 @@ enum xdp_buff_flags {
+>>  	 * XDP program is not attached.
+>>  	 */
+>>  	XDP_FLAGS_FRAGS_UNREADABLE	=3D BIT(2),
+>> +	/* The shared info lives in &xdp_rxq_info.ext_sinfo, not at the end of
+>> +	 * the frame, as userspace may write the frame. The pool builds one
+>> +	 * such buffer at a time, so a consumer that uses the shared info
+>> +	 * later must copy what it needs.
+>> +	 */
+>> +	XDP_FLAGS_SINFO_EXT		=3D BIT(3),
+>>  };
+>>=20=20
+>>  struct xdp_buff {
+>> @@ -189,6 +199,9 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char=
+ *hard_start,
+>>  static inline struct skb_shared_info *
+>>  xdp_get_shared_info_from_buff(const struct xdp_buff *xdp)
+>>  {
+>> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
+>> +		return READ_ONCE(xdp->rxq)->ext_sinfo;
+>> +
+>>  	return (struct skb_shared_info *)xdp_data_hard_end(xdp);
+>>  }
+>
+> [Severity: Medium]
+> Does the "one multi-buffer packet at a time" premise hold for libeth XSk
+> XDP_TX? In one path a head buffer seems to keep XDP_FLAGS_HAS_FRAGS after
+> its packet is done. It is then freed later, while the pool is building a
+> different packet.
+
+Thanks. There are two issues here. The old libeth handoff bug belongs in
+a separate net fix. I will not address that in this series.
+
+What 4/4 needs to address is the new write to another packet's fragment
+count.
+
+Packet A arrives on a zero-copy RX queue and the XDP program returns
+XDP_TX. If libeth fails partway through handing A's buffers to TX, A's
+head can keep HAS_FRAGS. By the time TX frees A, RX may already be
+building packet B in the same pool:
+
+    RX builds B: 1000-byte head, one 500-byte fragment
+
+    TX frees A:
+        if A.HAS_FRAGS:
+            free(pool.rx_frag_list)  # Old bug: this can be B's list
+            sinfo(A).nr_frags =3D 0    # With 4/4, this clears B's count!
+            clear A.HAS_FRAGS
+
+The fragment list was already per pool before v6, so libeth could free
+the wrong list without this series.
+
+The count is different! Before v6, the reset only touched A's own
+metadata. With 4/4, B can end up with zero fragments but 500 fragment
+bytes. On XDP_PASS, the skb can then report 1500 bytes with only the
+1000-byte head attached.
+
+Delete the nr_frags reset in 4/4 and keep clearing HAS_FRAGS. Readers
+don't use the count once the flag is clear, and the first fragment
+initializes it again. That removes the new write and lets the two fixes
+land independently.
+
+I will do a v7 where the only change is the clearing of nr_frags.
+
+
+Bj=C3=B6rn
+
