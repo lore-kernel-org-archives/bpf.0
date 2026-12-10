@@ -1,85 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796870129;
-	b=OJOYQK+qalEfRDTHwU92fC9C1vwGuHxEv2zVtmdXNCiDyPnmO1N47uHQHR8hwTIqAf0z
-	 MV7xyteQTmXKs330mnbBkbgi9+KWD+WNsYyDuCZXcAj6dVR4xdORPRK6nju/QUoPKyTC9
-	 at+UNQcBIWf7OF4cT2SATwwIy1eF0SLbeQrVY2zKP2jsty2F0ck5db0vfH9onmDQsf147
-	 rCRIC6bVRg4a/wqrotUocCQCpyKXq+nmqP08CnxSOFgGVx5i4Ig/AmOfj2/fQXvMzV3yJ
-	 72sZlCFBmaNL5taEKlyPqgJU5SuL+vzBFNiJYeoa1kwwXbWgxsgdcuYA8yepOX2hmfQ==
+	t=1796870725;
+	b=uTjJWNJulytEWRfzMaq0+2hK5mif+m99RDb+XANZRj5JJj15D/i0qMcV4nptxK0h8C7f
+	 UPdlUgQqvMKO0EElQERUKTkde2AACtcEl/iUkbx0mxqpqJiT1Ta455hW4CF0KiL4eIooi
+	 kOlnDgobpN/04k30HQFpPvDfVUtQMpgvpfMLNeHnwctnvs8leo4rRUWorulZSRLC8hV8c
+	 4DTs+viPbGbYS0opkPEHZdpYv7SSX2gYYi4N6eAp9yk8DL8jjSsaKRXJqixeSl3M+HI7i
+	 VZ2EfbfOdKDxXJT1Vz10U7b+ju9QV5yPGQ7XDLj7ewIzPdjf0T6cZ3MoUCwleJpRVhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796870129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796870725;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=ipU5Be+W46OYQnZrb0GvMw9Wfrp9sDY2n4+FzSkJ570=;
-	b=3NZ5Co6iGpzkr3UuMVMQTpLXLIVqujA3i8pNECaKSLZR++WjwuDE76YvCMm75F/MswyG
-	 M6Ak1vPJEK3iUylb3103OdXX9Alb2cHf+MN3V/yr2h5ADTkMwrll5EGQVPh+++fEYRc8n
-	 MDcjZnZnouPXJ2OASZ+vefUuVrSemQXgg1BbIE1/L1ozLuCqL/poJhgF15JQhvWiyKUpk
-	 UiO+mMxldn48ibEtOAj+mPc2KQFfQOyGeW4hZaSip2UdI5gn882mArHt3+Qw8LtaXNEhA
-	 2hPzrO341me2keUIhVivSdvMSrSutd97l1021nFi8k1qgM40ZDOw81U93edMwsnOlOA==
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=j0+F0dCm7NdqA2en4/xZuOVjUUt9ITiSPyy5T8LeLoo=;
+	b=n/k14XHA5B4a0ge7jGYS4kpQXxR84RcBLc9We667ff9G64j7YcnAL7f6RV+0+Lh4O2do
+	 rhnlPd81V2zdVLtgsNj9Ajv8NfM98xINZWuqkkpaGOB09v95u8BkC6kch2ZP0mziAqPg8
+	 RpO92LhPcS7BWn3mp/Y2ka5aS41RG6XRvnRxgzXb8RaAGj0qja10/xHCLJzqnl0C+2NbK
+	 HoCSaRoxvOEJFAOHCXQ5kEvTaqLpcDiNquuI8N6RZu4/psg1uU+s5BkJvBm9Bw3l5jQ1A
+	 dXhnN0qVbjrbP5xaNBHjcznQYLK9BI1Wuax652eFoE5fKpWhuz/HNBue2G7101xpyGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jK+QpUYC;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n+A9H3Rr;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3ACE606A323
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 02:35:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3ACE606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5375606A31D
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 02:45:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5375606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jK+QpUYC
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f07a960666so14093295ad.1
-        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 18:35:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n+A9H3Rr
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b413997581so1136108a91.2
+        for <bpf@vger.kernel.org>; Wed, 09 Dec 2026 18:45:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796870128; x=1797474928; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ipU5Be+W46OYQnZrb0GvMw9Wfrp9sDY2n4+FzSkJ570=;
-        b=jK+QpUYC6HGau+2jFJp/vD/1VfSb6utuazVqS66cYURKX4gmmv+l5jU3Er4KZ1+UVz
-         js7/lfglGxv0sTV2mb4bGMAZPytmEtNHBNvhga9rEmB8habnW0SM4vPRu93d2vJ81R7F
-         PZOjsJhkmiyYlfyhZw5F6g2sBl8RCy1yaTw/vqv/F7Gh53SfgXBeuTO7NithR5Qxd0LK
-         8iXU8MhgIpQoeHAww87jHtGo5myO4aYv5T2BbTUhp/13jjmGxfDpp4k+MpKSIeSRKTfk
-         V8b3OpE6ISL+txerZdMKiKtJanAjOP0KMusrqJiqb7B7M7oK7fYuuPflP/3xVVELT6sc
-         XVAQ==
+        d=gmail.com; s=20260707; t=1796870724; x=1797475524; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=j0+F0dCm7NdqA2en4/xZuOVjUUt9ITiSPyy5T8LeLoo=;
+        b=n+A9H3RrL4vxYRaD2nJKkb0q5wNKS8WPL5vB78+ig2iHedoQKORwxjx2/mk3ToLSQR
+         qs6WX0vbciCMHktQIa6h/OpBQ/Ypn1ktVqsTmSa6BUnfL8MKHVk9+n/rABvNjVRsi1Wy
+         wgVMWuamCSeOs0eapmYVDEDuXbYkMRfHSUS87bibQ2HinpMGnlGkV/JKRGvjJgTsRahf
+         QUWgfvcfcFOCFM0bBd4KCoR5UdMTk0t7ffdpRQ+DEhRRItIJKbkdUq4q7HQFOSivMUMZ
+         UvxwiPovpr9tTV9JI5qdjLDEF8f4255CEi5+qPMvaKhc+/CBfpSH/1oc4kZjppC8t8U0
+         BGkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796870128; x=1797474928;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796870724; x=1797475524;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ipU5Be+W46OYQnZrb0GvMw9Wfrp9sDY2n4+FzSkJ570=;
-        b=arJ9Aty2I12gtrI7LO11Lg1SDvkclNYP0hyFUolMGkbBZqBlcU+957TVDWzRfCD8EW
-         dQmSRJsm2X94p/fkL6pPzvpSZ7kC0FKjWZg9kJc0EH0HBkjdO4XXOsPIIAOLJ7R04I2a
-         JJIRlBDCfMkwAhlGlpW13FsX/zt/wfyfntSRtMjdko3vb2LvIpN5+xw0rMpRguHrzOMW
-         vrkeuzUqy/6fhQPrCkLoIWvDXzMg7E+VMNYla/K6uPPZLG+86VDbYdGq6zLva3qKTKPO
-         j26Uf7a05CO+1QfgQUX5ZeWLlpgRwCjEDNyoF/GBMQDgYnZ8FRAbU0YR7TopXadQ/MJP
-         S37g==
-X-Forwarded-Encrypted: i=1; AL+hErFDxzW7DB6Pqfr+ST/BMxIKHu7dhnULfjgYoOxUW9n7eqCLOwJX3S/Yey4OkusFWLogwWY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFd/GEvK91kQhxqnRaaQB6G5BlHc5L5SsBi3sDFuA4ecMkxUhSk
-	5kp4RPBF7FnL9FNYHo20jc1Lmj+D9V7lCdEYILdgWUWPeFcKIFnIT8e1
-X-Gm-Gg: AZFdTZcFvgRjc1Q4L9Y3ep2XbKS9zNTwr7URU1fa9ZmgUS6JFQVf4LjoXQVbaQG2ijT
-	lpEyoqUuRHZ+n39X23PD32VdkT8liL2fubii4oCon4+iDybDKCSS8FI+32eHDzQjn4zl7z++dzb
-	rvlECcQZe0J27sLumqnnzEp7uvDiOOpnwNZ+jnUa6fMY8lyzI5YpigRSOK4eZ0cZ+r0WmRTxn5M
-	Q++L1MiZbTJLO21hrJwHQUCcnES83Ws/dAAIyvj0xme4VLisG8geOLtlEXPQaOoqF4P2SKX+nvB
-	OkDIZayFCW6rr3AukzrSC7ENoRDcOTS6CitYHLv/H/2V+n2l7Wf0AW3mz8XZriCQukwCv9ZRVCC
-	vDsrPqIiCeQ9raIsgmA/2gamvmtJciDcx4jHnI3G2tR8r7LiA1VpZVzRXPk8u3hJnhnxvmAjFMl
-	e9d5CluPgodq20w87Ns9AAjXHg5pqiJyrER5+mIpJQ1GbAI7aNayZSsmZK54mWepHeC3QICLa0A
-	lCaOaWz3MVOZswN8QBXh/skIW7uDHdAE5I04YCLb8atEtrOFw6ag7b1H5eQoUb0zYJPq6qxaOVi
-	q9zMBilmUyTT8IkwxB6NJCPcB6CmrjnMLFqD6N4hXn1j1KctLCKYCL56vJGO9d9MvK7OIlMkOSX
-	vSYAmj26RF/ZqcwL2bRxpYqjsJ9Ozyy6sy3U=
-X-Received: by 2002:a17:90a:2ce4:b0:3b5:aa21:c5e2 with SMTP id 98e67ed59e1d1-3b86f3c1854mr3875219a91.49.1796870127771;
-        Wed, 09 Dec 2026 18:35:27 -0800 (PST)
-Received: from localhost ([153.61.198.243])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1747456c8sm2535177a12.23.2026.12.09.18.35.27
+        bh=j0+F0dCm7NdqA2en4/xZuOVjUUt9ITiSPyy5T8LeLoo=;
+        b=NxJtk8iIxXU7O7qssqByX5ZxCbB8Gg3YPYF3wO4anLHSUYoB4yEVwUarJD9ownmTof
+         OKg51jLkSyntsODaq2ChyHr5ed09MQ0lnJL/0kbt4hRFazUxvY2zJMQV7xUgoSL8jBfv
+         4NV63sH+LVf1Xxy8JDdTN1BEp88+sg8JLgHtp6gwHlA/7IFFWissVD4BowoJaQtdInUz
+         1CrkwvAgJjuhpmJst8qmh2xmPifrCeSgUMvQKYZwcrr0Rxne2Lwkz2RV/74CNO0Q+l/7
+         jQPx2hJpa98iVlcclBd60v+SsmRS3QpKSHYm1lf87FdXiOsUDRX5ty22irx8Z9lNVQED
+         2O9g==
+X-Forwarded-Encrypted: i=1; AL+hErFStxYmShE1Nv8FbwOSnqMLoS5T/AJA6+MweVrBxwDBTtarVtxWkZQHBNl9aMmqLPumvvM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFX2l0+arjYvkbP5FbU4RGLBaLb01lpa040a2e2TmW35ZBckGnh
+	lDuggMLplgG2qdZEAbxiXUN350c37Jdg+BQ3kPpAH20jaZlY0VORxSAJ
+X-Gm-Gg: AZFdTZdgT5XNp9hQZhUSN2MR8/PgBK70gVtD9b/wsuiSVTbFyFn5dNtuu4pZSuJiaaS
+	Af8mnedEW/IcHUFQ5SBQ3mFee2erbA6CuvWDhb+L8r8u/gNYdPa/WQYOmKXz7eROzdcM7wYvf84
+	xlzqrhC9aPaCl3/VwJCn5QRTM7R3JQmUzZAZ4LRAGd78vJl/Ly+4ul8z3i7zYPKOCpE7daLj8Vs
+	m4AxDy5kmbBiVShRnWXW4P1F3aG6fprqh3ZxHk4JrIjL6eX09IQI6rWEq/TbS8CmKY5CcNt9w8d
+	C3zznA6jYjbpa7iZT2ZLUykNNgejwbGmk8VrykZ9SSd2rjbEYPTCuQtwhJLVmiGh+vBj/o/u5aA
+	RZh/J1e8v0Kinqlh/AcTodrXbdpArrfc+vpYl91U2u425r6+PsMie2trisFdePXD6vyCa6q1BFv
+	3pppuizrHB/bIAfe9rk43g5s4uRqrFFb52EjeJSVWKQFIiBu1uSMUknzirA4l1wg9LYchlKSKnZ
+	wDiwnWjpXWIgmeNYarbaN/21NwRf2zbhK2uECmELR8ms3mCwbqyxYNmpeV9Dlf3om2Q+kagGenS
+	RMP+UNkAYTbnvgSySRMGXmhX2JSeT4p4rfpXv4fCnjj13qBLQ/nUX+qaxA6siqqCQwLkjapLFXq
+	6OL3OgFe9wqEq/LKIxyPiwcdIK2t658KAzW8=
+X-Received: by 2002:a17:90a:e7c6:b0:3b0:9984:18c9 with SMTP id 98e67ed59e1d1-3b86f370f82mr4667701a91.11.1796870724088;
+        Wed, 09 Dec 2026 18:45:24 -0800 (PST)
+Received: from localhost ([153.61.198.244])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fb1d0e45sm2749587b3a.12.2026.12.09.18.45.23
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 18:35:27 -0800 (PST)
+        Wed, 09 Dec 2026 18:45:23 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 02:45:22 +0000
+Message-Id: <DNGPIED00U1D.RS3R2EGEE4H5@gmail.com>
+Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Quentin Monnet" <qmo@kernel.org>,
+ "Tejun Heo" <tj@kernel.org>, "David Vernet" <void@manifault.com>, "Andrea
+ Righi" <arighi@nvidia.com>, "Changwoo Min" <changwoo@igalia.com>,
+ <sched-ext@lists.linux.dev>, "Jose E . Marchesi"
+ <jose.marchesi@oracle.com>, "David Faust" <david.faust@oracle.com>
+Subject: Re: [PATCH bpf-next v2 2/3] sched_ext: Use GCC's __arena keyword
+ for the BPF arena
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Vineet Gupta" <vineet.gupta@linux.dev>, <bpf@vger.kernel.org>
+In-Reply-To: <20261209222629.36046-3-vineet.gupta@linux.dev>
+References: <20261209222629.36046-1-vineet.gupta@linux.dev> <20261209222629.36046-3-vineet.gupta@linux.dev>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -88,82 +108,16 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 02:35:26 +0000
-Message-Id: <DNGPASIDQT7N.3MROT4Q5GP8LP@gmail.com>
-Subject: Re: [PATCH bpf-next v3 3/6] libbpf: Resolve kfunc variants by
- prototype
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Andrii Nakryiko" <andrii.nakryiko@gmail.com>, "Eduard Zingerman"
- <eddyz87@gmail.com>
-Cc: "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Alexei Starovoitov"
- <ast@kernel.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Alan
- Maguire" <alan.maguire@oracle.com>, "Emil Tsalapatis"
- <emil@etsalapatis.com>, "Jiri Olsa" <jolsa@kernel.org>, "Song Liu"
- <song@kernel.org>, "Tejun Heo" <tj@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, <bpf@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <sched-ext@lists.linux.dev>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <20261124224811.16134-1-ihor.solodrai@linux.dev>
- <20261124224811.16134-4-ihor.solodrai@linux.dev>
- <a5ece3a1e01d2557b4b39fc89670df677e4f3b0f.camel@gmail.com>
- <fe08250b-fd33-4bca-91de-f5307da63e01@linux.dev>
- <040361ba259c6910bcb6c5d598e88bfd7433d874.camel@gmail.com>
- <CAEf4BzZL+uGuvnEvHXLGW0=Nscknc9YH046_EV_Udu__P-gnag@mail.gmail.com>
-In-Reply-To: <CAEf4BzZL+uGuvnEvHXLGW0=Nscknc9YH046_EV_Udu__P-gnag@mail.gmail.com>
+MIME-Version: 1.0
 
-On Wed Dec 9, 2026 at 10:45 PM UTC, Andrii Nakryiko wrote:
-> On Wed, Dec 9, 2026 at 8:53=E2=80=AFAM Eduard Zingerman <eddyz87@gmail.co=
-m> wrote:
->>
->> On Thu, 2026-12-03 at 21:51 -0700, Ihor Solodrai wrote:
->>
->> ...
->>
->> >                                           kfuncs  objects  kernels
->> >    kernel types before v6.11                  15       43  v6.1-v6.10
->> >      BPF selftests                            15       39
->> >      bpfjailer, libbpf-rs, bpf-tutorial        5        4
->> >    stacked ___v2___compat names                3       46  v7.2, bpf-n=
-ext
->> >      tools/ and selftests/sched_ext            2       28
->> >      scx repo                                  3       18
->> >    bpf_cpumask_populate()                      1        3  v6.18, v7.2
->> >      BPF selftests                             1        3
->>
->> Selftests are irrelevant in this context, the question is about
->> programs in a wild. With selftests filtered out:
->>
->>                                            kfuncs  objects  kernels
->>     kernel types before v6.11                   5        4  v6.1-v6.10
->>       bpfjailer, libbpf-rs, bpf-tutorial        5        4
->>     stacked ___v2___compat names                3       46  v7.2, bpf-ne=
-xt
->>       tools/ and selftests/sched_ext            2       28
->>       scx repo                                  3       18
->>
->> 6.11 was released two years ago. We can follow-up with bpfjailer
->> internally, I don't think there are many external users.
->> The scx breakage was agreed upon with scx folks.
->>
->> My preference would be to avoid accumulating name resolution rules if
->> that can be avoided.
->>
->> Alexei, Andrii, what do you think about statistics above?
->
-> yep, scx change was expected and agreed upon with Tejun back when we
-> were discussing this feature, I don't think we should be working
-> around scx.
->
-> Generally speaking, we expect to have valid definitions of kfuncs
-> coming from recent enough vmlinux.h, so I think we should keep it
-> simple and not do any extra backwards-compat work arounds.
->
-> I'd go with the proposal as is, and fix bpfjailer and others with
-> pre-6.11 kfunc definitions
+On Wed, Dec 09, 2026 at 02:26 PM Vineet Gupta <vineet.gupta@linux.dev> wrote:
+> -#if defined(__BPF_FEATURE_ADDR_SPACE_CAST) && !defined(BPF_ARENA_FORCE_ASM)
+> +#if defined(__BPF_FEATURE_ARENA) && !defined(BPF_ARENA_FORCE_ASM)
 
-Ok. Fine by me.
+This will conflict with sched_ext/for-7.5.
+Tejun changed the same line in commit 0a5e9cf2525f
+("sched_ext: Sync common and compat headers from the scx repo").
+
+Can gcc compile sched-ext?
+Is it a prep patch?
 
