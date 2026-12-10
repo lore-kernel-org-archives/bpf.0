@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890081;
-	b=1CJXFQzcaE41956WTbCVhGFx/IPrsSgpm4bnGibO3Ymhyj6BUAsKdIuU++ChSwkRYrxY
-	 zbY5ARHbsAJhPFX5oBiXy/Ly+gP4MBJcPWNVd8v/mXsDbxvZWlUN0f05sOqQXSj3qJtA1
-	 l+NRAyutyihT9olLaCavCUkc1G7mi91F/nIjryaCBfCYixxGQgIOZXqbiYAt8KjxFTd8O
-	 lihJZ3ubGIQvlXix48+O3U5Rg0KVCIM05r5SLYvaWVN4BELUXNh/XSWtFUBcd6EXDWNun
-	 Nkd2aNmVt8yjEeWX5iXV2CZWlT18mi8NxyvAIdzH/+E84zT4KKooWLyXfIwEv4oZsmw==
+	t=1796890082;
+	b=BPOmdZOEsXcD0is/nrJBwte5GS+TGZzmnQgO/dl2s1P6U+i4DKdQcHa091T2HLwpYsZL
+	 NgFBqOBwZeQCrGWaYeHvJnTiOLYNMG8AN3tsz+ef7q9kg0rmSRSE68GWW3/JzjUvuPI8c
+	 DjjpTyLzpHJJlqObCbGssbbm21Bc9EJDAug4TyJ2O9nsp0aFssDjLyBPKMK98SLKaGrdX
+	 Yw7T4iPuu14RriDuQb0DclVuv7NaPPexyNsJWhf8Ud9DrxHGFVPFEZOowc/iVDgGqiKQO
+	 j4X0rM/wwyc5txLGXz3AZk8Y2gDnyG1bXOC2+dgWc+ElD7MBGcxY7u1ghQsNODwkJug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890081;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890082;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=Nil4ebsJ8rOCVQRxOGx+ErPPVRf47eICiQH8QDr6cQY=;
-	b=BkxFytRFL5v0mrBa5TjiSiSUGw4+v+ymI18gpdd+802YJKd/d4U5JFONhNQAsVEEzH2v
-	 IwnCKLIIHRv2xRcLRc+CLEQLRTz7jcssm5xGh+98JYvN2Izu/w3qT+hAAAkh2BrEigfnb
-	 8LlKcdA2rSMvdpcIZFGXm0hPBkbdQGRjeM2D/NGZpQlGCIxAvhGdmlmeMWwIzwaDu52Rh
-	 NUVHz5JSzW/2vz+fFomTb5kf91ftjCDrh1tZbtuFrPgimGwDHVmb3tCdzEvBrn7RF/g/v
-	 4NJCw5Lv7L+3azUSW0M8n0cDrlZORIEm/BK/BRzS5x616Lj8wwQ3s8NhRiwMtckNTxw==
+	bh=28mhrWX5SuifxXB6XMFJQEC63FQtmqYf/uhEH27gmxE=;
+	b=YJyLAZn6Q9ivuM/+RSZ5O+1S/J1+VDa8/kyOsmTOrZWnmDD3RgrDVBUmO5BprSDNn5yk
+	 yPl3UgQy5TgXhkcNg5/ffEM35ItrSb2Vwuo5Kg86FCUNoJZEpTxi7gmy/Ust7RTQxcLB1
+	 bJQ2JROKpSeGiwWNF2nmaNvDswHcKEAzdN6o0GR8ZKr8VPDkaN9ItqFAA32KAIUbgvpY0
+	 EnSV+dvBFNGBvQpEzKCZtYZhE/QPOWKu1iCylPdyUoznbWsiKjCGdXLLGnGlQQXSqat6F
+	 1w+HuXjomZ20vjmYLkjUSE1tXPOfzVuYSiJrQCBlEeYzSBDR9SoW4OVYlEmiTloeJLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="mixqU/c4";
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YQbm9J1s;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9F0606A31A;
-	Thu, 10 Dec 2026 08:07:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D9F0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EE3E606A325;
+	Thu, 10 Dec 2026 08:07:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EE3E606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mixqU/c4
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YQbm9J1s
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Ni
-	l4ebsJ8rOCVQRxOGx+ErPPVRf47eICiQH8QDr6cQY=; b=mixqU/c4s55j2kL0XE
-	zQxE+amYX3hwd8SEqxP5HHurqhHgIqfEFGfZJ9//OvBVPzQWd/iaojeicnp9Z9m7
-	bP+6jbvGHH3JmWSmM+esmquwv9XL9AwkLNNIdB41zG1Jhyot1viyVWIYCsAYJhBD
-	GDEbNC7wM+v/dZMhkgjjyk9kw=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=28
+	mhrWX5SuifxXB6XMFJQEC63FQtmqYf/uhEH27gmxE=; b=YQbm9J1s9v5Zkgdk6G
+	mSTE2TehJ1ofcnJp0m1pkLnifjyZHPF6eL0oTrwlh1HUV2REqlnVND3kztmghnFe
+	qoA+T0VfPxVoRfwEa0NSDTpB7gTCQF/DyPwW0erOfUdc5W7XUtOPymTvmNj7XOQ/
+	699fPofzpPmlqeVXS3QAN8Yt8=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgB39UC1XRprNEd5LA--.29974S3;
-	Thu, 10 Dec 2026 16:07:20 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgB39UC1XRprNEd5LA--.29974S5;
+	Thu, 10 Dec 2026 16:07:21 +0800 (CST)
 From: Feng Yang <yangfeng59949@163.com>
 To: john.fastabend@gmail.com,
 	jakub@cloudflare.com,
@@ -57,9 +57,9 @@ To: john.fastabend@gmail.com,
 	ast@kernel.org
 Cc: netdev@vger.kernel.org,
 	bpf@vger.kernel.org
-Subject: [PATCH v2 1/3] bpf, sockmap: Do not stop forwarding on a skb without data
-Date: Thu, 10 Dec 2026 16:07:15 +0800
-Message-Id: <20261210080717.714793-2-yangfeng59949@163.com>
+Subject: [PATCH v2 3/3] selftests/bpf: Test empty UDP datagram through sockmap
+Date: Thu, 10 Dec 2026 16:07:17 +0800
+Message-Id: <20261210080717.714793-4-yangfeng59949@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261210080717.714793-1-yangfeng59949@163.com>
 References: <20261210080717.714793-1-yangfeng59949@163.com>
@@ -73,73 +73,198 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgB39UC1XRprNEd5LA--.29974S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF4fuw4xuFyfuw4rXF43KFg_yoW5JF4DpF
-	Z0yaykCF4DJrWjqws3tFWfJryY9w18JayUCryYy34Syan8Kry3Gr98K3WjvF15try8Ka4j
-	qr4DGayjyFnxG3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j5GYdUUUUU=
-X-CM-SenderInfo: p1dqww5hqjkmqzuzqiywtou0bp/xtbC8hjmX2saXbjFFgAA3U
+X-CM-TRANSID:PigvCgB39UC1XRprNEd5LA--.29974S5
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Gr1fXrWDAryfKryxWFWrAFb_yoWxWFyfpa
+	yvv3yjkF1xJr4YqwsYgF47Wr45Xr48A345KF42gr15ArsIkFn3Wr4xKa98tFn3trZ7XF18
+	urnxuayrtrW5GFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j74SrUUUUU=
+X-CM-SenderInfo: p1dqww5hqjkmqzuzqiywtou0bp/xtbCzxnmX2saXbn7KQAA3o
 
 From: Feng Yang <yangfeng@kylinos.cn>
 
-sk_psock_backlog() treats every non positive return from
-sk_psock_handle_skb() other than -EAGAIN as a hard error: it reports it
-on the socket and clears SK_PSOCK_TX_ENABLED, after which the psock
-drops everything until the socket is taken out of the map.
+Cover both ways an empty datagram reaches a sockmap UDP socket.
 
-A skb that carries no data returns zero from both directions and lands
-in that error path:
+Ingress, with a verdict program returning SK_PASS on the receiving
+socket: recv() must report it as a zero length read, with and without
+MSG_PEEK, and the socket must keep delivering the datagrams that follow
+instead of failing with EFAULT forever.
 
-  - egress: skb_send_sock() -> __skb_send_sock() walks the head, the
-    frags and the frag_list, but with len == 0 the first loop is skipped
-    and "if (!len) goto out" returns orig_len - len == 0 without ever
-    calling sendmsg();
+Egress, with a verdict program redirecting to a second socket: the
+redirect target must keep forwarding after the empty datagram, which
+used to stop it with EPIPE and SK_PSOCK_TX_ENABLED cleared.
 
-  - ingress: sk_psock_skb_ingress_enqueue() queues the message and
-    returns copied == len == 0.
-
-For UDP a single empty datagram is enough to trigger this. The verdict
-program passes or redirects a zero length skb, sk_psock_skb_redirect()
-queues it on the target's ingress_skb, and the target's psock is then
-stopped with sk_err set to EPIPE, which the application also sees on its
-next recvmsg(). With SK_PSOCK_TX_ENABLED cleared, sk_psock_verdict_apply()
-and sk_psock_skb_redirect() drop every later datagram, so one empty
-datagram from any peer ends the redirection for good.
-
-Treat a skb without data as fully processed and move on to the next one.
-Nothing is sent for it, which is what __skb_send_sock() already does, it
-has no way to emit a zero length sendmsg. Skip the egress send as well,
-so that an empty datagram cannot sit at the head of ingress_skb spinning
-on -EAGAIN while the target send buffer is full.
-
-Fixes: 604326b41a6f ("bpf, sockmap: convert to generic sk_msg interface")
 Signed-off-by: Feng Yang <yangfeng@kylinos.cn>
 ---
- net/core/skmsg.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../selftests/bpf/prog_tests/sockmap_basic.c  | 131 ++++++++++++++++++
+ .../bpf/progs/test_sockmap_pass_prog.c        |   8 ++
+ 2 files changed, 139 insertions(+)
 
-diff --git a/net/core/skmsg.c b/net/core/skmsg.c
-index 4089901a9581..bb90e873d2bd 100644
---- a/net/core/skmsg.c
-+++ b/net/core/skmsg.c
-@@ -651,6 +651,8 @@ static int sk_psock_handle_skb(struct sk_psock *psock, struct sk_buff *skb,
- 			       u32 off, u32 len, bool ingress)
+diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
+index 1fef6ec2ba7a..aaddb0daad05 100644
+--- a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
++++ b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
+@@ -1325,6 +1325,133 @@ static void test_sockmap_multi_channels(int sotype)
+ 	test_sockmap_pass_prog__destroy(skel);
+ }
+ 
++static void test_sockmap_udp_empty_datagram(void)
++{
++	int map, err, sent, recvd, zero = 0, srv = -1, cli = -1;
++	struct test_sockmap_pass_prog *skel = NULL;
++	char buf[8] = "01234567", rcv[8];
++
++	skel = test_sockmap_pass_prog__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
++		return;
++
++	err = create_pair(AF_INET, SOCK_DGRAM | SOCK_NONBLOCK, &srv, &cli);
++	if (!ASSERT_OK(err, "create_pair()"))
++		goto end;
++
++	map = bpf_map__fd(skel->maps.sock_map_rx);
++
++	err = bpf_prog_attach(bpf_program__fd(skel->progs.prog_skb_verdict),
++			      map, BPF_SK_SKB_STREAM_VERDICT, 0);
++	if (!ASSERT_OK(err, "bpf_prog_attach verdict"))
++		goto end;
++
++	err = bpf_map_update_elem(map, &zero, &srv, BPF_ANY);
++	if (!ASSERT_OK(err, "bpf_map_update_elem(srv)"))
++		goto end;
++
++	sent = xsend(cli, buf, sizeof(buf), 0);
++	if (!ASSERT_EQ(sent, sizeof(buf), "xsend(baseline)"))
++		goto end;
++
++	recvd = recv_timeout(srv, rcv, sizeof(rcv), 0, IO_TIMEOUT_SEC);
++	if (!ASSERT_EQ(recvd, sizeof(buf), "recv(baseline)") ||
++	    !ASSERT_OK(memcmp(buf, rcv, recvd), "baseline data mismatch"))
++		goto end;
++
++	sent = xsend(cli, buf, 0, 0);
++	if (!ASSERT_EQ(sent, 0, "xsend(empty)"))
++		goto end;
++
++	recvd = recv_timeout(srv, rcv, sizeof(rcv), MSG_PEEK, IO_TIMEOUT_SEC);
++	if (!ASSERT_EQ(recvd, 0, "recv(empty datagram, MSG_PEEK)"))
++		goto end;
++
++	recvd = recv_timeout(srv, rcv, sizeof(rcv), 0, IO_TIMEOUT_SEC);
++	if (!ASSERT_EQ(recvd, 0, "recv(empty datagram)"))
++		goto end;
++
++	sent = xsend(cli, buf, sizeof(buf), 0);
++	if (!ASSERT_EQ(sent, sizeof(buf), "xsend(data)"))
++		goto end;
++
++	recvd = recv_timeout(srv, rcv, sizeof(rcv), 0, IO_TIMEOUT_SEC);
++	if (!ASSERT_EQ(recvd, sizeof(buf), "recv(data after empty datagram)") ||
++	    !ASSERT_OK(memcmp(buf, rcv, recvd), "data mismatch"))
++		goto end;
++end:
++	if (srv >= 0)
++		close(srv);
++	if (cli >= 0)
++		close(cli);
++	test_sockmap_pass_prog__destroy(skel);
++}
++
++static void test_sockmap_udp_empty_datagram_redir(void)
++{
++	int map, err, sent, recvd, zero = 0, one = 1;
++	int c0 = -1, c1 = -1, p0 = -1, p1 = -1;
++	struct test_sockmap_pass_prog *skel = NULL;
++	char buf[8] = "01234567", rcv[8];
++
++	skel = test_sockmap_pass_prog__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
++		return;
++
++	err = create_socket_pairs(AF_INET, SOCK_DGRAM | SOCK_NONBLOCK,
++				  &c0, &c1, &p0, &p1);
++	if (!ASSERT_OK(err, "create_socket_pairs()"))
++		goto out;
++
++	map = bpf_map__fd(skel->maps.sock_map_rx);
++
++	err = bpf_prog_attach(bpf_program__fd(skel->progs.prog_skb_verdict_egress),
++			      map, BPF_SK_SKB_STREAM_VERDICT, 0);
++	if (!ASSERT_OK(err, "bpf_prog_attach verdict"))
++		goto end;
++
++	err = bpf_map_update_elem(map, &zero, &p0, BPF_ANY);
++	if (!ASSERT_OK(err, "bpf_map_update_elem(p0)"))
++		goto end;
++
++	err = bpf_map_update_elem(map, &one, &p1, BPF_ANY);
++	if (!ASSERT_OK(err, "bpf_map_update_elem(p1)"))
++		goto end;
++
++	sent = xsend(c0, buf, sizeof(buf), 0);
++	if (!ASSERT_EQ(sent, sizeof(buf), "xsend(baseline)"))
++		goto end;
++
++	recvd = recv_timeout(c1, rcv, sizeof(rcv), 0, IO_TIMEOUT_SEC);
++	if (!ASSERT_EQ(recvd, sizeof(buf), "recv(baseline via redirect)") ||
++	    !ASSERT_OK(memcmp(buf, rcv, recvd), "baseline data mismatch"))
++		goto end;
++
++	sent = xsend(c0, buf, 0, 0);
++	if (!ASSERT_EQ(sent, 0, "xsend(empty)"))
++		goto end;
++
++	sent = xsend(c0, buf, sizeof(buf), 0);
++	if (!ASSERT_EQ(sent, sizeof(buf), "xsend(data)"))
++		goto end;
++
++	recvd = recv_timeout(c1, rcv, sizeof(rcv), 0, IO_TIMEOUT_SEC);
++	if (!ASSERT_EQ(recvd, sizeof(buf), "recv on the redirect target") ||
++	    !ASSERT_OK(memcmp(buf, rcv, recvd), "data mismatch"))
++		goto end;
++end:
++	if (c0 >= 0)
++		close(c0);
++	if (c1 >= 0)
++		close(c1);
++	if (p0 >= 0)
++		close(p0);
++	if (p1 >= 0)
++		close(p1);
++out:
++	test_sockmap_pass_prog__destroy(skel);
++}
++
+ /* A socket in a sockmap without a verdict program keeps its ingress data
+  * in sk_receive_queue: FIONREAD must account for it.
+  */
+@@ -1438,4 +1565,8 @@ void test_sockmap_basic(void)
+ 		test_sockmap_multi_channels(SOCK_STREAM);
+ 	if (test__start_subtest("sockmap udp multi channels"))
+ 		test_sockmap_multi_channels(SOCK_DGRAM);
++	if (test__start_subtest("sockmap udp empty datagram"))
++		test_sockmap_udp_empty_datagram();
++	if (test__start_subtest("sockmap udp empty datagram redir"))
++		test_sockmap_udp_empty_datagram_redir();
+ }
+diff --git a/tools/testing/selftests/bpf/progs/test_sockmap_pass_prog.c b/tools/testing/selftests/bpf/progs/test_sockmap_pass_prog.c
+index ef9edca184ea..dd3cb7524e21 100644
+--- a/tools/testing/selftests/bpf/progs/test_sockmap_pass_prog.c
++++ b/tools/testing/selftests/bpf/progs/test_sockmap_pass_prog.c
+@@ -52,6 +52,14 @@ int prog_skb_verdict_ingress(struct __sk_buff *skb)
+ 	return bpf_sk_redirect_map(skb, &sock_map_rx, one, BPF_F_INGRESS);
+ }
+ 
++SEC("sk_skb/stream_verdict")
++int prog_skb_verdict_egress(struct __sk_buff *skb)
++{
++	int one = 1;
++
++	return bpf_sk_redirect_map(skb, &sock_map_rx, one, 0);
++}
++
+ SEC("sk_skb/stream_parser")
+ int prog_skb_verdict_ingress_strp(struct __sk_buff *skb)
  {
- 	if (!ingress) {
-+		if (!len)
-+			return 0;
- 		if (!sock_writeable(psock->sk))
- 			return -EAGAIN;
- 		return skb_send_sock(psock->sk, skb, off, len);
-@@ -732,6 +734,8 @@ static void sk_psock_backlog(struct work_struct *work)
- 						schedule_delayed_work(&psock->work, 1);
- 					goto end;
- 				}
-+				if (!ret && !len)
-+					break;
- 				/* Hard errors break pipe and stop xmit. */
- 				sk_psock_report_error(psock, ret ? -ret : EPIPE);
- 				sk_psock_clear_state(psock, SK_PSOCK_TX_ENABLED);
 -- 
 2.25.1
 
