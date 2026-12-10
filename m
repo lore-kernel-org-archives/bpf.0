@@ -1,73 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934823;
-	b=C2NNsOSKGHmhm4kfsU1CQC7dAxExH3CIYGWZK+NYpQk05AJ1ctDXQKWTwGI4MGCk6Z2n
-	 3nh+DmXgFxgf4CZdi6WAonhHa6sTys82eT0loDVUr2V/zBCg0vSUouvO9pZqg+r8Sd5rL
-	 FcV954aUG5YbBtvuOuAtIX/S07600R4oRyrW1u5KG/NKDvKXL+Nt1o1h6Tj9q8QPXo7U5
-	 Zje4Fvx8C8Sxp0zhYSppUiGjKVkf3yc5R/Xh+KtNftaNNSlp/1p0UOQP+qRnaTrC9Ir/j
-	 ivJqDVqg6WkG7uY0/oW4CdIYBqyqYEze5nHqB/WDaGicn055nzr60YvgusDzkR2v8Pg==
+	t=1796935030;
+	b=DnzNyRA1+Aqtv9gSQ0a8MwJyCJiBX+4mqVn2NW+u+9sGL/pWGDysbeL2nKOt5JZ4vjrw
+	 my5mrGUHx+as61ZzMu/L9YSN0RGjJCgMj4RU9IJNCzD8SBH8ZJtVZxliOkzGqfKJg227x
+	 m755fE1/6cpG56pAkuvLLKdksxk4ff9M0UuwEnnTI5DDTJu1AnypFq9xhMaa8YXZqF9l9
+	 P4fiwYpA/Sdgb6YE0AYh/44qgRyWF435JU3Q/OYFJsBkdcAmYJ3u9vn/o9IG871BYTLEg
+	 Z0abUcbcTUw3AxQ0c3kQLdyp4jJTYNzcxG5hBQFHhAnbbfCAv6lh53xsYSnuZGPLJ/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934823;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=B0dBlSbVmslcf7Ycw4WBZR5WmZcObhqd3E8owL2ViRM=;
-	b=MNwzJg9ajLi6OkXComUzeIazrns8v+o8dnRCPXgXNB8xDBqBxr1A1nXa96BqjZtURVgi
-	 IN1/0RDvesGI9o3JfyFDD6GNM6H9zSO5ZYBktOedbX9B1Man+oXW8YnPt3VNaFVMIrRi+
-	 /u+V/v9WGlKyTubAz/F8OZxfuFBUIo4vbTrE8J9nYMD2XWv79UrrmFk75LqVMrWrUf7q2
-	 Ww+RBoxU3fyOLWPJsON20RARp4XoPd7nB9fbbAaUgrLsOm5bDNzK9fUsc/j9jKEDO+CQD
-	 NvVqGSbESi3zANqtKqECvjTeIHtSOBs1X+NsrqRIAo5TaZMFPSbOBWmsQQLCLy3+0Mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935030;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=J9kBmYqLaNIIn0omuBhlvpvMwngkxn+ePmtB35K6FSo=;
+	b=bGC8W3S6DZQGFoyvDQ8BlkdAjDXlG1XuuDFiWTjfFvWxdTmLQ45z51N6TqInSU4WPIWI
+	 ac1t3e1Vn4CYPxROikDtO+2zHiHBSdu27A2R/iYjMMO1r3a3MyemPzh00rNejDGN30L3d
+	 +kkbKdiVmp6BOQSwa8vXUNyETb+VqvP/hRWyad73fXgyouKraas8Dc/it/LUfOohKtzk/
+	 CW2iszZYSIT4d6Rj02l7CCEmOVoq0TMUPYeqhk855qkVGko5US/J0u2xqXKhEpUGjnp2E
+	 O+edQInxXiEw8mG45eq0N7FH9iC4YZgDwOPJPQ5wnqkbxo8UClQMsC/2xfe8TvCkLXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="iS/hvqUA";
-	arc=none smtp.remote-ip=95.215.58.141
-Received: from mta1.migadu.com (out-141.mta1.migadu.com [95.215.58.141])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL+n+zKi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB46606A32D
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 20:33:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB46606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 45C30606A31A;
+	Thu, 10 Dec 2026 20:37:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iS/hvqUA
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Pg/lGADdaa/kA3+BttxEm3L5rWAOAZKK35A1EBo3aiw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796934821; v=1; x=1797539621;
- b=iS/hvqUA1QRsTmFWsg0PxJcGCEFmmcXBnqQkX+Np9BJfeuT5A3h035sYNePvqCq+jIzTwGfy
- 8qcmNOU+pILHr3p4RYD5KhHVfVLpxRP3v4jLyb3N1DSpuvjFL7ziuO8cqWDXFYqiTVDwY1v8ZWq
- eWp0SzvrykmxeFukBA+VxP5I=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2faae25c7202e50d;
-	Thu, 10 Dec 2026 20:33:41 +0000
-X-Mizu-Trace-ID: 2faae25c7202e50d
-X-Migadu-Flow: FLOW_OUT
-From: Ihor Solodrai <ihor.solodrai@linux.dev>
-To: Alexei Starovoitov <ast@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL+n+zKi
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 087761F00936;
+	Thu, 10 Dec 2026 20:37:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796935029;
+	bh=J9kBmYqLaNIIn0omuBhlvpvMwngkxn+ePmtB35K6FSo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AL+n+zKiiHOH2RDvhl4yHd1bl7lyqcbM/l2be7Pg2xSQyz2eC+DDp6PmlwTfOkQ3t
+	 1rGeWP/v0VKJcgr2gCnTyeZPN50AJx+qg4CKFAw0uAzJ5E1q292RpvmKkF4gjuMkiE
+	 ke3h9QqozLY1pCA3VpBHEhSD4PZ17UFFaMM0hk+z3vse8A9O0fhiw5w7LWGxfGzm2u
+	 aJTSSnf59sXlj1PVASXd+nn49K239lngyjwAN90lS72xvMFP8W+9ZXq4AQ5eF6uZi4
+	 Gqyh2vTQ+dEVlT12vFZrJJf4axfeW/XkTZKAjOvWeTSDdoNKD0ptiNjpUGcTM6wJkP
+	 aFtI5HdwiZbVQ==
+Date: Thu, 10 Dec 2026 22:37:05 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
 	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: Alan Maguire <alan.maguire@oracle.com>,
 	Emil Tsalapatis <emil@etsalapatis.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Song Liu <song@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	sched-ext@lists.linux.dev
-Subject: [PATCH bpf-next v4 6/6] docs/bpf: Describe how to change a kfunc's prototype
-Date: Thu, 10 Dec 2026 13:32:57 -0700
-Message-ID: <20261210203257.11814-7-ihor.solodrai@linux.dev>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261210203257.11814-1-ihor.solodrai@linux.dev>
-References: <20261210203257.11814-1-ihor.solodrai@linux.dev>
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+Message-ID: <axsNca3_e5hoHtJq@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <axirN3FwHMSZ1AYN@kernel.org>
+ <axit_jH7TaDSkzkE@kernel.org>
+ <axiyJGxQSObSNuj7@kernel.org>
+ <c37788b4-952b-4fef-a196-3ede47e4fb4c@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -77,130 +119,94 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c37788b4-952b-4fef-a196-3ede47e4fb4c@kernel.org>
 
-Add a section on changing a kfunc's prototype to the kfunc lifecycle
-expectations. libbpf now binds a ___-suffixed kfunc by prototype.
-resolve_btfids rejects kfuncs that libbpf can't tell apart. So kernel
-developers can keep BPF programs built against an old prototype
-loading, if they follow the rules in this section.
+On Thu, Dec 10, 2026 at 01:08:59PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/9/26 02:43, Jarkko Sakkinen wrote:
+> > On Wed, Dec 09, 2026 at 03:25:22AM +0200, Jarkko Sakkinen wrote:
+> >> On Wed, Dec 09, 2026 at 03:13:31AM +0200, Jarkko Sakkinen wrote:
+> >>>
+> >>> I can promise to provide 8 month window for as critical issues as this.
+> >>> This was the max wait-window.
+> >>>
+> >>> To have longer windows I would have to stop thinking or reading about
+> >>> anything. For me this was more like a frustrating itch than anything
+> >>> else.
+> >>>
+> >>> I would assume that it is very common sense to think kernel having two
+> >>> tracks for process containment:
+> >>>
+> >>> 1. A faster track to provide tools that are considered but do not
+> >>>    require anything massive for kernel that it already dos not have.
+> >>> 2. A slower track focused on making the management of containers better
+> >>>    and more secure. The faster track should aim not to cause any
+> >>>    bottelenecks over here.
+> >>>
+> >>> Just with vim, patching Chromium sandbox took me 15 minutes, and last
+> >>> time I've looked Chromium's source code was 2011. Trace derived
+> >>> sequence diagrams for anything I put this on hard to not get in
+> >>> balance. They look boringly same.
+> >>>
+> >>> This tells me that give it to bot and they can mass patch like hell.
+> >>
+> >> Try it with an agent harness. If you do use my tree over patch set for
+> >> up to date version, which is just bug fixes because uAPI is good.
+> > 
+> > Cells is neither enforced to use this. My Cells example was to
+> > only so what is imaginable rather than what I think it should
+> > be.
+> > 
+> > There are two possible futures here:
+> > 
+> > A. Cells would use runs.
+> > B. Calls would not use runs.
+> > 
+> > In the future B, it would be quite likely that Cells ought to be
+> > for more data center centric use cases and fbrun() at the other
+> > end. Nothing wrong in that.
+> > 
+> > Cells is not designed for what fbrun() is good at, and that goes
+> > in the both ways.
+> 
+> I suggest to stop talking to yourself on the mailing list.
+> 
+> It annoys people.
+> 
+> To the point that I will put you on my spamlist if this continues.
 
-Signed-off-by: Ihor Solodrai <ihor.solodrai@linux.dev>
----
- Documentation/bpf/kfuncs.rst | 100 +++++++++++++++++++++++++++++++++++
- 1 file changed, 100 insertions(+)
+I answered to Christian what I'll do with this but here's the
+summary because I can give you heads up how this will continue:
 
-diff --git a/Documentation/bpf/kfuncs.rst b/Documentation/bpf/kfuncs.rst
-index ab29552cddd7..414553bfbab2 100644
---- a/Documentation/bpf/kfuncs.rst
-+++ b/Documentation/bpf/kfuncs.rst
-@@ -801,6 +801,106 @@ procedure is followed for removal:
- 3. After the deprecation period the kfunc will be removed. At this point, BPF
-    programs calling the kfunc will be rejected by the verifier.
- 
-+3.2 Changing a kfunc's prototype
-+--------------------------------
-+
-+libbpf drops the last ``___suffix`` from the name of a kfunc declared in a BPF
-+program and from the names of functions in kernel and module BTF, as it does
-+for CO-RE type names. Among the functions with the same remaining name, it
-+binds the one with a prototype that matches the declaration. It searches module
-+BTF only if vmlinux has no function with that name, so a module can't add a
-+variant of a vmlinux kfunc. Types are compared kind by kind, and structs and
-+unions by name only:
-+
-+.. code-block:: c
-+
-+	typedef struct task_struct task_t;
-+
-+	/* these match */
-+	int bpf_foo(struct task_struct *p, u32 flags);
-+	int bpf_foo(const task_t *p, u64 flags);
-+	int bpf_foo(struct task_struct___local *p, int flags);
-+
-+	/* none of these match the ones above */
-+	int bpf_foo(struct file *p, u32 flags);
-+	int bpf_foo(struct task_struct *p);
-+	void bpf_foo(struct task_struct *p, u32 flags);
-+
-+If the old and new prototypes match, change the kfunc in place. Otherwise the
-+new prototype keeps the name. The old one stays available as ``<name>___v1``
-+for a deprecation period (``___v2`` for the next change, and so on). It is
-+usually a thin wrapper registered with the same flags:
-+
-+.. code-block:: c
-+
-+	__bpf_kfunc int bpf_foo(struct task_struct *p, u64 flags)
-+	{
-+		...
-+	}
-+
-+	/* bpf_foo() before flags was added */
-+	__bpf_kfunc int bpf_foo___v1(struct task_struct *p)
-+	{
-+		return bpf_foo(p, 0);
-+	}
-+
-+	BTF_ID_FLAGS(func, bpf_foo, KF_RCU)
-+	BTF_ID_FLAGS(func, bpf_foo___v1, KF_RCU)
-+
-+BPF programs built against either prototype then load:
-+
-+.. code-block:: c
-+
-+	/* built against the old prototype: binds bpf_foo___v1 */
-+	extern int bpf_foo(struct task_struct *p) __ksym;
-+
-+	/* built against the new prototype: binds bpf_foo */
-+	extern int bpf_foo(struct task_struct *p, u64 flags) __ksym;
-+
-+	/* the suffix doesn't select a kfunc: both bind bpf_foo___v1 */
-+	extern int bpf_foo___v1(struct task_struct *p) __ksym;
-+	extern int bpf_foo___local(struct task_struct *p) __ksym;
-+
-+	/* a stacked suffix binds nothing */
-+	extern int bpf_foo___v1___local(struct task_struct *p) __ksym;
-+
-+Only libbpf 1.9 and later look for ``bpf_foo___v1`` when resolving ``bpf_foo``.
-+Older libbpf and light skeletons see only ``bpf_foo``, as after an in-place
-+change.
-+
-+If two kfunc names differ only in the ``___`` suffix, their prototypes must not
-+match, not even for aliases. libbpf can't tell them apart. It fails to load a
-+program that declares either one, even as ``__weak``. For example, this widens
-+an offset to 64 bits and keeps the old prototype as ``bpf_bar___v1``:
-+
-+.. code-block:: c
-+
-+	__bpf_kfunc int bpf_bar(const struct bpf_dynptr *p, u64 offset);
-+
-+	/* bpf_bar() before offset was widened */
-+	__bpf_kfunc int bpf_bar___v1(const struct bpf_dynptr *p, u32 offset);
-+
-+``resolve_btfids`` rejects it::
-+
-+	ERROR: resolve_btfids: kfuncs bpf_bar and bpf_bar___v1 have matching prototypes
-+
-+Widening keeps the prototype matching, so do it in place instead. Drop
-+``bpf_bar___v1``. Programs built against the old prototype then bind
-+``bpf_bar``. ``resolve_btfids`` checks registered kfuncs within vmlinux or one
-+module. libbpf catches matches between modules when loading the program.
-+
-+Give the new prototype a name outside the family, not ``<name>___*``, if:
-+
-+- programs loaded by older libbpf or light skeletons must keep working, or
-+- the prototypes match but the change breaks callers, e.g. two integer
-+  parameters swap places.
-+
-+Older libbpf resolves ``bpf_foo___v1`` only from a declaration with a stacked
-+suffix, such as ``bpf_foo___v1___compat``, and light skeletons only from
-+``bpf_foo___v1`` itself. Don't rename a ``<name>___vN`` kfunc while programs
-+declaring it that way are in use. libbpf 1.9 and later bind by prototype, so a
-+rename doesn't affect them.
-+
- 4. Core kfuncs
- ==============
- 
--- 
-2.56.0
+1. Improve the test. I'm developing concurrent artificial runs,
+   improving failing case recovery, as I want to simulate also
+   that instead of collapse on assertion.
+   
+   I also want to add Cells into this over time.
+2. I'll fix the bugs that come along. One fix was sent, due
+   investigation of succesful run tho but it's a start.
+3. That will as a side-effect likely mature this feature; or
+   alternatively drive into conclusion that it's a no-go.
+4. The main cornern is not good, enterprise use of namespaces.
+   It's the large mass of myriadic, i.e. not high standards,
+   use of namespaces, which is progressively cheaper to
+   exploit.
 
+This is "v13" of the patch set series. which leads to some mainline
+bug fixes at worst at the other end of the spectrum, up to to subset of
+characteristics making sense for the mainline.
+
+It's good to maintain the branch, since feature is not huge, and do
+generally useful QA work around the topic, and also as it is based on
+non-conflicting choices with Cells, and can be compiled into same
+kernel (by tweaking only syscall numbers and cosmetic stuff).
+I.e., four test targets for edge cases.
+
+Just heads up for the spamlist decision but this is how it will
+go in the foreseeable future. In the process I learned a lot abot
+Cell's implementation and I'd hope to see some integrations for
+it but that's not my treat but I'm looking forward to try it
+out.
+
+Br, Jarkko
