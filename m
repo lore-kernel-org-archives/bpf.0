@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912463;
-	b=YYDawg7qiEk68uxreODvFamyPJqcFnDmc8ZIaqvNOp2otVxl3E+wdqf+WyL/cIDmeXwP
-	 n9tsmGE90fNnNVtrRU0Fy5K+iIizL+Jj+wxRPNQkcXqFB4bbOHutRU3ZY8xGSVfjU2Sx3
-	 DQOtqK3+ozky+J+c62Z+bsXg/W+sGd4dG6FsNVAvBa18omIEOaYgLMAZsQP8em/BjLy1o
-	 ch1Lt2BCfE6pOvO1Y5cFhQ6LbjrlQoJEeAW9mWL3mydyOKhqmL9pns2bxq0VzCEfJME1r
-	 oVxkBwaaVKEp3oseJbmx2G0BNsQOednDQRfvRyGmPF8qLyKf9eCtaJ81Hsq01KiECCA==
+	t=1796913215;
+	b=AzCOiQ8X2K07LSgBD8FayHzGnPt9o5e8DVKQXfvP+sDworBcsZfAX57CNBLUMSc6z48Y
+	 o1gR/s8ZPbLOhhBPZaRnUtGhX69OyeNvDW/XTs6/W/+c7vWVTYwYHbX8Anr3vyDRKvlVq
+	 yxK4kySQR501JD3Y1JONFSgw4fmmIa43RUSNNl/KgROy/zTnPua7/UoXDeQ5bSxgHWSYe
+	 D7bXZSG1SqJBuKfhBzN4JEXM3lTfTD48RKv0MmtHcy/avkzBAzabWiRpLBEAn1YTLdU5f
+	 DBpEkAhC+7q3Zm73biy6E5s0UMqiB4Vw1810JPBxJ+waHKSV9Thu1+gt3V3kunyii6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913215;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=NVdyj3lLDZ8B/2KQtjRmltVU/8E6TgY9ep/GDZZDfYA=;
-	b=fFzwu50ZOY45y8oHfhd50d+L7V6621ptYARX7c/r1FF2RSU38cTv/deGIu8CLdhbY7yW
-	 EusbsrrMTKDPF/craPE+WmRX9MvPpg3nRW4yhWrF0MEad4BrLW8vNXzMlVZaqTxCjHeFW
-	 KcwsC9GheqqGQJMcoLp6ag8G0S/sOF5I6dyPix6HSvsnROQNihbAvualzz8nLqBbrj4oM
-	 2eo5Fi4LQ73zSu8CNAOTPpFLKAOm5LjIxcExdFlYrbulbmaqRSn3V9e9ARdk1W88QRF8y
-	 ScxAvRnTbSKF71zCTLnankIBqjmQO5AGj4NQ2+fVDMcpObIh1IhJUVFWriJmdheWKyw==
+	bh=KBdYCxzrcUoLPGu09QSsK/++trVPhgHpvGZnfbnZpRk=;
+	b=zz6zvFK5oChVtYnXNtKTqQBrZutPlujt/1HHWkcYzrwHWhRY8k0t6XGVpHjzlRbYefIs
+	 mRQ/oIw3JnFuVws4tedVZiN/Frj8m7QVcgQeMLt872dcq66qcQLvOczSOQZAHdjBQlrdr
+	 P6hFA7M/BOJ+tzsksEwcPjhxgJdBzIQp6VbU17GyeMnWX7eunOmSfUHLAZmSRNppjgMVb
+	 BoAIhvHlC6rZOdnIIu30KiRPqSAuNcn2tYF22qTdkw8k0JcRKKTVOaWZWo+XZl42KIxC2
+	 nfB8EgqY8WhPIzwomzjj960uw91BGpbui63TsNmbrd7aCJ5dHfD6cr/t/BYcnI1D+gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUoNhmRz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4WQJcuc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67AFB606A31A
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 14:21:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CE24606A31A
+	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 14:33:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUoNhmRz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E5C1F00936;
-	Thu, 10 Dec 2026 14:21:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4WQJcuc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EE1D1F00A04;
+	Thu, 10 Dec 2026 14:33:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912463;
-	bh=NVdyj3lLDZ8B/2KQtjRmltVU/8E6TgY9ep/GDZZDfYA=;
+	s=k20260515; t=1796913215;
+	bh=KBdYCxzrcUoLPGu09QSsK/++trVPhgHpvGZnfbnZpRk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GUoNhmRzk7o5fIyvd/aQtLxdoZo5+IOj5pafe0jOc9rYob3Dl8VY+jIkWkqq2QIGq
-	 eCO/WMDuB9UUIlHJoWJEdj8TmaUZWocYZevqPAhw9CcxJfbz5Omk0p5Zr9pCwG53uI
-	 GQ2Ufjer4iUArWU0ZZp3ip7UpyXZviP6eyB3/Furf/dST69woarwAxLlrPUZr0rR0y
-	 2ccJNFcmn8HV8m0sxcMwPP/SDHQmEMF44I47Hrw7QJkNVDMfTZI9ib/+K8F4bwZo1S
-	 iYAtuwgB9PEtA2Kty48hWLGL7RHBLj7yX3j2pDWiXHfFIz6vK12ZH4oxzt/NnhaPeT
-	 MZIG1QxDjGpwQ==
-Message-ID: <sashiko-outbox-261260@kernel.org>
+	b=R4WQJcucj1CV3vjUgdg34pGRkKvgFvOKkztXYzT8BdknFdKG+B+qmcPa+VFfa8pbt
+	 DgXx7HDKQhyMeWvgvbODSVpV1gDo6t+xOvYM+bEzpPcaAqgZBGgUmzUt7OCpfGUTfp
+	 4xFoqbBqmxY+LdI1wyngI/JocbEEM2CnWfgH5EFu7CRHRqr3EsH/tY+vNF+bhHrJbk
+	 iIFPchX6jUatkBumFduCTKD9676tGE/j7VQA59QRarkw0yAT3NRI2vRh9Tcm8iNM+P
+	 V4b8F2vS4hS0zmZxpOwLamsD66nirJSdjeSEChouGdWTtnhOfbqGAaA5pq+UE5Ja6z
+	 8y5oWp2pmguKQ==
+Message-ID: <sashiko-outbox-261290@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH vfs.bpf 1/3] bpf: Let sleepable LSM programs read xattrs
- on more hooks
+Subject: Re: [PATCH net v3 01/10] ice: replay UDP tunnel ports after a core
+ or global reset
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Anton Protopopov" <a.s.protopopov@gmail.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261210140734.994655-2-a.s.protopopov@gmail.com>
-References: <20261210140734.994655-1-a.s.protopopov@gmail.com>
- <20261210140734.994655-2-a.s.protopopov@gmail.com>
+To: "Petr Oros" <poros@redhat.com>
+Cc: intel-wired-lan@lists.osuosl.org, bpf@vger.kernel.org
+In-Reply-To: <20261209143152.1367868-2-poros@redhat.com>
+References: <20261209143152.1367868-1-poros@redhat.com>
+ <20261209143152.1367868-2-poros@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,245 +61,117 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 14:21:02 +0000
+Date: Thu, 10 Dec 2026 14:33:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] bpf: eCryptfs xattr reads deadlock on newly sleepable LSM hooks
-- [High] bpf: overlayfs xattr reads bypass read_only_lsm_hooks via
-  inode_getxattr
-- [High] bpf: read-only LSM hooks leave bpf_copy_from_user*() unfiltered
-- [Medium] bpf: bpf_fs_kfuncs_filter() breaks non-sleepable LSM async
-  callbacks
-- [Low] bpf: bpf_lsm_func_proto() needlessly blocks non-sleepable
-  bpf_get_stack()
+- [High] ice: udp_tunnel_nic_reset_ntf() runs too late in ice_rebuild()
+- [Medium] ice: use-after-free of vsi->netdev in ice_rebuild() racing
+  with ice_unload()
+- [Medium] ice: rtnl_lock() in ice_rebuild() deadlocks with
+  ice_dcbnl_devreset()
 --
 
-commit 6a5ec40a6421b0ab29c5a86426c7d0e37a177598
-Author: Anton Protopopov <a.s.protopopov@gmail.com>
+commit c6c0ecfa6e50a7e39b366e6d2d7e6d15910f6c47
+Author: Petr Oros <poros@redhat.com>
 
-bpf: Let sleepable LSM programs read xattrs on more hooks
+ice: replay UDP tunnel ports after a core or global reset
 
-This commit adds six inode LSM hooks to sleepable_lsm_hooks so sleepable
-LSM programs can read xattrs on them, and introduces read_only_lsm_hooks
-to block locking filesystem kfuncs, IMA hash helpers, file dynptrs, and
-stack helpers on those hooks.
+This commit calls udp_tunnel_nic_reset_ntf() under rtnl_lock() in
+ice_rebuild() for non-PFR resets when not in Safe Mode, so offloaded
+VXLAN and GENEVE ports are reprogrammed after the DDP package is
+reloaded.
 
-> diff --git a/fs/bpf_fs_kfuncs.c b/fs/bpf_fs_kfuncs.c
-> index 35ccd98a4de64..7f2bd909ddc50 100644
-> --- a/fs/bpf_fs_kfuncs.c
-> +++ b/fs/bpf_fs_kfuncs.c
-
-[ ... ]
-
-> @@ -539,8 +546,12 @@ static int bpf_fs_kfuncs_filter(const struct bpf_pro=
-g *prog, u32 kfunc_id)
->  			return -EACCES;
->  		return 0;
->  	}
-> -	if (prog->type =3D=3D BPF_PROG_TYPE_LSM)
-> +	if (prog->type =3D=3D BPF_PROG_TYPE_LSM) {
-> +		if (btf_id_set_contains(&bpf_fs_kfunc_locking_ids, kfunc_id) &&
-> +		    bpf_lsm_is_read_only_hook(prog))
-> +			return -EACCES;
->  		return 0;
+> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethe=
+rnet/intel/ice/ice_main.c
+> index 9644b25e79355..536251abb84e0 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_main.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
+> @@ -7802,6 +7802,19 @@ static void ice_rebuild(struct ice_pf *pf, enum ic=
+e_reset_req reset_type)
+>  	if (vsi && vsi->netdev)
+>  		netif_device_attach(vsi->netdev);
+> =20
+> +	if (vsi && reset_type !=3D ICE_RESET_PFR && !ice_is_safe_mode(pf)) {
+> +		struct net_device *netdev;
+> +
+> +		/* The netdev can be unregistered while this waits for RTNL,
+> +		 * so look it up only once the lock is held.
+> +		 */
+> +		rtnl_lock();
+> +		netdev =3D vsi->netdev;
+> +		if (netdev)
+> +			udp_tunnel_nic_reset_ntf(netdev);
+> +		rtnl_unlock();
 > +	}
 
+[Severity: High]
+Does calling udp_tunnel_nic_reset_ntf() here run too late in
+ice_rebuild()?
+
+On a non-PFR reset, ice_load_pkg() clears hw->tnl before
+ice_vsi_rebuild_by_type(pf, ICE_VSI_PF).  With any VXLAN or GENEVE
+switch rule present, ice_replay_vsi() -> ice_fill_adv_packet_tun()
+returns -EIO and aborts ice_rebuild() before reaching this call.
+
+ice_fdir_replay_fltrs() also skips ICE_FD_HW_SEG_TUN while hw->tnl is
+empty, leaving tunneled Flow Director rules missing in hardware until
+later deletion tries to remove them.  Enabling Rx before restoring
+boost TCAM entries also opens a window without inner-header RSS.
+
+Replaying UDP tunnel ports before ice_vsi_rebuild_by_type(pf,
+ICE_VSI_PF), once control queues and the DDP package are ready, would
+avoid these failures.
+
 [Severity: Medium]
-Should this check prog->sleepable like common_kfunc_filter() and
-bpf_lsm_func_proto() do?
+Can reading vsi->netdev under rtnl_lock() still hit a use-after-free
+when racing with ice_unload()?
 
-All three kfuncs in bpf_fs_kfunc_locking_ids are KF_SLEEPABLE, so a
-non-sleepable LSM program cannot call them synchronously in the hook body,
-but it can call them from an async bpf_wq or bpf_task_work callback that
-runs outside the LSM hook without holding the caller's locks.  Omitting
-prog->sleepable causes a verifier regression (-EACCES) for previously
-accepted non-sleepable LSM programs on these six hooks that offload calls
-such as bpf_real_data_inode() to async callbacks.
+ice_devlink_reinit_down() calls ice_unload() before ice_deinit_dev()
+stops ice_service_task.  ice_unregister_netdev() drops rtnl_lock() with
+vsi->netdev still set, and ice_decfg_netdev() then calls free_netdev()
+without RTNL before clearing vsi->netdev:
 
-[ ... ]
+CPU0 (ice_service_task)           CPU1 (devlink reload)
+ice_rebuild()                     ice_devlink_reinit_down()
+                                    ice_unload()
+                                      ice_unregister_netdev()
+  rtnl_lock()  /* waits */              unregister_netdev()
+                                          ...
+                                          rtnl_unlock()
+  /* acquires rtnl_lock */            ice_decfg_netdev()
+  netdev =3D vsi->netdev                  free_netdev(vsi->netdev)
+  udp_tunnel_nic_reset_ntf(...)
+    dev->udp_tunnel_nic_info  <-- use-after-free
+                                        vsi->netdev =3D NULL
 
-> diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-> index f58dce888ff4a..9e92fa6b342af 100644
-> --- a/kernel/bpf/bpf_lsm.c
-> +++ b/kernel/bpf/bpf_lsm.c
+Once unregister_netdev() sets reg_state to NETREG_UNREGISTERED,
+free_netdev() frees the net_device without taking RTNL, so
+__udp_tunnel_nic_reset_ntf() can dereference freed memory.
 
-[ ... ]
+[Severity: Medium]
+Can taking rtnl_lock() unconditionally in ice_rebuild() deadlock with
+ice_dcbnl_devreset()?
 
-> @@ -300,6 +301,11 @@ bpf_lsm_func_proto(enum bpf_func_id func_id, const s=
-truct bpf_prog *prog)
->  			return &bpf_unlocked_sk_getsockopt_proto;
->  		return NULL;
->  #endif
-> +	case BPF_FUNC_get_stack:
-> +	case BPF_FUNC_get_task_stack:
-> +		if (prog->sleepable && bpf_lsm_is_read_only_hook(prog))
-> +			return NULL;
-> +		fallthrough;
->  	default:
->  		return tracing_prog_func_proto(func_id, prog);
->  	}
+ice_reset_subtask() clears the reset-in-progress bits only after
+ice_rebuild() returns.  RTM_SETDCB handlers run under rtnl_lock() even
+when the interface is down, and ice_dcbnl_devreset() loops indefinitely
+waiting for ice_is_reset_in_progress(pf->state) to clear:
 
-[Severity: Low]
-Does BPF_FUNC_get_stack need to be blocked here?
+CPU0 (ice_service_task)         CPU1 (RTM_SETDCB)
+ice_reset_subtask()             dcb_doit()
+  /* ICE_RESET_OICR_RECV set */   rtnl_lock()
+  ice_rebuild()                   ice_dcbnl_setets()
+    ...                             ice_pf_dcb_cfg()
+                                    ice_dcbnl_devreset()
+                                      while (ice_is_reset_in_progress())
+                                        usleep_range(...)  <-- spins forever
+    rtnl_lock()  <-- blocks forever
 
-Unlike BPF_FUNC_get_task_stack, LSM programs do not use a sleepable
-bpf_get_stack() variant: tracing_prog_func_proto() ->
-raw_tp_prog_func_proto() always returns bpf_get_stack_proto_raw_tp, which
-calls __bpf_get_stack(..., false /* !may_fault */).  It never sleeps,
-never calls __kernel_read(), and never takes an inode lock, so dropping
-case BPF_FUNC_get_stack: and updating the commit message and comment to
-refer only to bpf_get_task_stack() would avoid needlessly rejecting
-bpf_get_stack() on these hooks.
-
-[ ... ]
-
-> @@ -333,18 +339,24 @@ BTF_ID(func, bpf_lsm_file_open)
->  BTF_ID(func, bpf_lsm_file_post_open)
->  BTF_ID(func, bpf_lsm_file_receive)
-> =20
-> +BTF_ID(func, bpf_lsm_inode_copy_up)
->  BTF_ID(func, bpf_lsm_inode_create)
-> +BTF_ID(func, bpf_lsm_inode_file_setattr)
->  BTF_ID(func, bpf_lsm_inode_free_security)
->  BTF_ID(func, bpf_lsm_inode_getattr)
->  BTF_ID(func, bpf_lsm_inode_getxattr)
-> +BTF_ID(func, bpf_lsm_inode_link)
-> +BTF_ID(func, bpf_lsm_inode_mkdir)
->  BTF_ID(func, bpf_lsm_inode_mknod)
->  BTF_ID(func, bpf_lsm_inode_need_killpriv)
->  BTF_ID(func, bpf_lsm_inode_post_setxattr)
->  BTF_ID(func, bpf_lsm_inode_post_removexattr)
->  BTF_ID(func, bpf_lsm_inode_readlink)
-> +BTF_ID(func, bpf_lsm_inode_remove_acl)
->  BTF_ID(func, bpf_lsm_inode_removexattr)
->  BTF_ID(func, bpf_lsm_inode_rename)
->  BTF_ID(func, bpf_lsm_inode_rmdir)
-> +BTF_ID(func, bpf_lsm_inode_set_acl)
->  BTF_ID(func, bpf_lsm_inode_setattr)
->  BTF_ID(func, bpf_lsm_inode_setxattr)
->  BTF_ID(func, bpf_lsm_inode_symlink)
-
-[Severity: High]
-Can reading an xattr via bpf_get_file_xattr() or bpf_get_dentry_xattr() on
-these hooks self-deadlock on eCryptfs?
-
-On eCryptfs, __vfs_getxattr() dispatches through ecryptfs_xattr_get() ->
-ecryptfs_getxattr_lower(), which unconditionally acquires exclusive
-inode_lock(lower_inode).  When updating an ACL or fileattr on an eCryptfs
-file (for example, when a sleepable LSM program inspects the calling
-binary's label via bpf_get_task_exe_file(current) and
-bpf_get_file_xattr()), lower_inode->i_rwsem is already held exclusively:
-
-ecryptfs_set_acl()
-  vfs_set_acl(&nop_mnt_idmap, lower_dentry, ...)
-    inode_lock(lower_inode)
-    security_inode_set_acl()
-      bpf_lsm_inode_set_acl()
-        bpf_get_file_xattr()
-          __vfs_getxattr()
-            ecryptfs_getxattr_lower()
-              inode_lock(lower_inode)  <-- self-deadlock
-
-This permanently hangs the task in TASK_UNINTERRUPTIBLE state while
-holding exclusive inode locks on both the eCryptfs inode and its lower
-inode (and two threads locking different lower inodes while reading each
-other's eCryptfs xattrs can also ABBA-deadlock).
-
-[ ... ]
-
-> +BTF_SET_START(read_only_lsm_hooks)
-> +BTF_ID(func, bpf_lsm_inode_copy_up)
-> +BTF_ID(func, bpf_lsm_inode_file_setattr)
-> +BTF_ID(func, bpf_lsm_inode_link)
-> +BTF_ID(func, bpf_lsm_inode_mkdir)
-> +BTF_ID(func, bpf_lsm_inode_remove_acl)
-> +BTF_ID(func, bpf_lsm_inode_set_acl)
-> +BTF_SET_END(read_only_lsm_hooks)
-
-[Severity: High]
-Can overlayfs xattr reads bypass read_only_lsm_hooks by re-entering
-bpf_lsm_inode_getxattr?
-
-When a program on one of these hooks calls bpf_get_dentry_xattr() or
-bpf_get_file_xattr() on an overlayfs dentry or file (always the case for
-inode_copy_up), __vfs_getxattr() reaches ovl_xattr_get(), which calls
-vfs_getxattr() rather than __vfs_getxattr().  That synchronously invokes
-security_inode_getxattr() while the outer hook's locks (OVL_I(inode)->lock,
-inode->i_rwsem, or IMA iint->mutex) are still held:
-
-ovl_copy_up_start()
-  mutex_lock(&OVL_I(inode)->lock)
-  security_inode_copy_up()
-    bpf_lsm_inode_copy_up()
-      bpf_get_dentry_xattr()
-        ovl_xattr_get()
-          vfs_getxattr()
-            security_inode_getxattr()
-              bpf_lsm_inode_getxattr()  <-- not in read_only_lsm_hooks
-                bpf_real_data_inode()   <-- self-deadlock on ovl lock
-
-Because bpf_prog_check_recur() returns false for BPF_PROG_TYPE_LSM and
-bpf_lsm_inode_getxattr is in sleepable_lsm_hooks but not in
-read_only_lsm_hooks, a sleepable program on inode_getxattr can call the
-blocked setters, bpf_real_data_inode(), or IMA hash helpers and
-self-deadlock on the outer hook's locks.
-
-[ ... ]
-
-> diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-> index 58e357302850e..3b0e1f9208d78 100644
-> --- a/kernel/bpf/helpers.c
-> +++ b/kernel/bpf/helpers.c
-
-[ ... ]
-
-> @@ -5247,9 +5248,20 @@ BTF_ID_FLAGS(func, bpf_dynptr_file_discard, KF_REL=
-EASE)
->  BTF_ID_FLAGS(func, bpf_timer_cancel_async)
->  BTF_KFUNCS_END(common_btf_ids)
-> =20
-> +BTF_ID_LIST_SINGLE(bpf_dynptr_from_file_ids, func, bpf_dynptr_from_file)
-> +
-> +static int common_kfunc_filter(const struct bpf_prog *prog, u32 kfunc_id)
-> +{
-> +	if (kfunc_id =3D=3D bpf_dynptr_from_file_ids[0] && prog->sleepable &&
-> +	    bpf_lsm_is_read_only_hook(prog))
-> +		return -EACCES;
-> +	return 0;
-> +}
-
-[Severity: High]
-Can the unfiltered sleepable bpf_copy_from_user*() kfuncs and helpers
-still deadlock on lower_inode->i_rwsem from read_only_lsm_hooks?
-
-common_kfunc_filter() blocks only bpf_dynptr_from_file(), leaving all
-eight KF_SLEEPABLE bpf_copy_from_user*() kfuncs in common_btf_ids allowed,
-and bpf_lsm_func_proto() likewise leaves BPF_FUNC_copy_from_user and
-BPF_FUNC_copy_from_user_task allowed on sleepable read_only_lsm_hooks.
-When a program on inode_set_acl, inode_remove_acl, or inode_file_setattr
-faults on a non-resident page of an eCryptfs mapping backed by XFS (or
-OrangeFS), the page fault reads the lower file via kernel_read() and
-self-deadlocks on lower_inode->i_rwsem:
-
-ecryptfs_set_acl()
-  vfs_set_acl(&nop_mnt_idmap, lower_dentry, ...)
-    inode_lock(lower_inode)
-    security_inode_set_acl()
-      bpf_lsm_inode_set_acl()
-        bpf_copy_from_user*()
-          filemap_fault()
-            ecryptfs_read_folio()
-              ecryptfs_read_lower()
-                kernel_read(lower_file, ...)
-                  xfs_file_buffered_read()
-                    xfs_ilock_iocb(..., XFS_IOLOCK_SHARED)  <-- deadlock
-
-Faulting on a FUSE mapping or userfaultfd inside bpf_copy_from_user*()
-while holding exclusive inode_lock(), OVL_I(inode)->lock, or IMA
-iint->mutex also lets userspace indefinitely stall or ABBA-deadlock those
-locks.
+This deadlocks rtnl_mutex system-wide until reboot, and newly exposes
+administratively down interfaces where ice_rebuild() did not previously
+take rtnl_lock().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210140734.9946=
-55-1-a.s.protopopov@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209143152.1367=
+868-1-poros@redhat.com?part=3D1
