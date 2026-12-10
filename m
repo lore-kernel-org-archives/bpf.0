@@ -1,73 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897786;
-	b=NIoFK7EeiwtfYxTWNBwjkHVWydBkC5XtJQC7NO8uXwz6HIU/59GErUlpRHqVsvLJfTDD
-	 8I/zJfxVrxTo03gMV7+nTg6ltsV49oK1gV7vQZnVTCBpIcoxnnRkSrvR2tKb4TGE8/sk3
-	 0r52pipWmVL/UdpEGTBwySUfM5OQvPimBwsdY652r3Z2NDYugy2awFLu4J0CcEtb1Fyqv
-	 LUdEdAcsAKJB6uVvQ+nT655XjFVDKIlEx1Ytob5E6rrQnbO/qVvcClS0oq8ZjSL8XInRO
-	 urjCc33nTzOD8S7qXKmbjKbf7oSFi2cSjGIrt1YLNjhCy6Gfx2XfJSYR9QgJqI5pveg==
+	t=1796897916;
+	b=UP6ZSUE6i3vQAuMX9MbQdwS8rhQPWyfAkD5LawPIa4z8eEXeIa8hYAjv5OZAP8f4t7sM
+	 uaXzStRKR5f1YtmrmXyxiaYU+6HHSmBCP8M6OAnhS0v1jyJ+uQwVUP7CjObtUG66jpD5L
+	 j7EgXOwp/97mLkhTgQNRP3100bofkXT5Jd7ALYqz9IFHi5mwJDroIsI9vQGOz4womXHUK
+	 qKg+HBqeM5dYKnygdX5sZZjrYV5da7wb0kh0t4myHen+txs0JR0APtVtYNgJC/4yBaaG+
+	 rJ123+YeDGWEwgukoYQZjvANR0nYHFAQrYwU4fWZZ21pCUc8s9KgWp/pmRZ2N+q8TOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897786;
-	h=DMARC-Filter:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=7jP3t+mAB0g/CdIRmKA4XXU/v6y/y+2Arz0mfmbVPUQ=;
-	b=Z+3mkBd1hfyiv8vW7w4d2CynxHfb3b1Djk70ylIliWVFMZdGTdtFFqRx/vLP0RG0K9NO
-	 SS4nUoAY6lmbzCoGsYdFu8LcqrdgmS2RG1AyiUj2ZgyBBHBs19gYI8xmt6J8CRQD/3eps
-	 bPJgcpv9b0I376Z24sslzhMP9NImeg4dq7FUDzazrdjo80eKSTnL68RDsScBA3e0Jbsg6
-	 L2Vczqv5kDQFHOvkfxvAa9/n92SRsECMawVMV7B2U5/sL1tDObAf3wY4CWMqG+irBPcd4
-	 A13NxyX6J0HJ41J4WbtFV/hKds0QVmIW+RcqRYXowYjuRoZ/Iqvd6gN75q8EIx+2uoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897916;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EG4xXgWnhkDqdKVKLYTsLOGqXQv2u33/juzeeFU3qBk=;
+	b=35LA0LeGtMf6ZXi/MiZYzrQW/0UAA1n7QXP1edv/+IRPXMr4Czu+qHvO9h7iRlOA17Qo
+	 Y+gt5QIv5/uM/U+5a/FAcdOrQqVnOK2YFZ9BNDpETIqjFJkgnPGTozJ5UqxhKCTqd/7hy
+	 5F7OlyNXQGuYfSeABg2eHT+lK2g7BpJYrEjym2X8ETdcH49G5w2wPttIUPTYb9t8bmRFc
+	 3aWJL52qnCjcLtuPJQVJ/ycC8P3yTVrqt5MqeBF5f/az2RDP5dCNQMHy7xoUrg9JSRoDy
+	 W8pg5HmwdRlEDPHEXEz3ZurinJyRYRsfdEYIimQDXohPmYWSlv8CP7k78qIrnL/3UQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=korsgaard.com;
-	spf=pass smtp.mailfrom=korsgaard.com;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=pkCvtfBQ;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUDZUfcp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1340606A33E
-	for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 10:16:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1340606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=korsgaard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=korsgaard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0DB606A33E;
+	Thu, 10 Dec 2026 10:18:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=pkCvtfBQ
-DKIM-Signature: a=rsa-sha256; b=pkCvtfBQB8XErfrnLppO0yejz5VLx9v15plqZdT2XTf8ysZVVWmQHmN9//eOwpohhUF+GadK126quL3gkCNFR97dzIbhP744On45UkXvfXiOpD35LI4Mzl0lQtQXF+C30lfG8bIBAQK90tzTHwrv1ucl/jTL5DXCr6P2WyRbYmCyaz+6nk5uoxfF8tI7KcJIXMG1oIvemexqytKGyjEM/uGWJ/PWUFba21altEc1yQzkTRX86jbLqa1Yg80GOWyXFlhRUzQpz1dRrmwYaypo/gWEMst20OB0nv94AvFIasrUArrMFi71tnMHlE+MLqCxf4gcXkRcP2Fn6zO/pUnzsA==; s=purelymail2; d=purelymail.com; v=1; bh=e5dBii7Uru5x6u07gyu8AX68vlgm4y3mHEbI0oTfq8w=; h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 21632:4007:null:purelymail
-X-Pm-Original-To: bpf@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 500741295;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Thu, 10 Dec 2026 10:15:49 +0000 (UTC)
-Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
-	(envelope-from <peter@korsgaard.com>)
-	id 1xbbBk-00000002qJP-0QT2;
-	Thu, 10 Dec 2026 11:15:48 +0100
-From: Peter Korsgaard <peter@korsgaard.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Jiri Kosina <jikos@kernel.org>,  Benjamin Tissoires
- <bentiss@kernel.org>,  Filipe =?utf-8?Q?La=C3=ADns?= <lains@riseup.net>,
-  Bastien Nocera
- <hadess@hadess.net>,  Ping Cheng <ping.cheng@wacom.com>,  Jason Gerecke
- <jason.gerecke@wacom.com>,  Viresh Kumar <vireshk@kernel.org>,  Johan
- Hovold <johan@kernel.org>,  Alex Elder <elder@kernel.org>,  Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>,  Sasha Levin
- <sashal@kernel.org>,  "Mario Limonciello (AMD)" <superm1@kernel.org>,
-  Kwok Kin Ming <kenkinming2002@gmail.com>,  linux-input@vger.kernel.org,
-  linux-kernel@vger.kernel.org,  linux-usb@vger.kernel.org,
-  greybus-dev@lists.linaro.org,  linux-staging@lists.linux.dev,
-  bpf@vger.kernel.org,  stable@vger.kernel.org,  Jiri Kosina
- <jkosina@suse.com>
-Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
-In-Reply-To: <20261210091803.GX12361@kernel.org> (Lee Jones's message of "Thu,
-	10 Dec 2026 09:18:03 +0000")
-References: <20260601083642.908433-1-lee@kernel.org>
-	<20260601083642.908433-3-lee@kernel.org>
-	<877bhhy1tg.fsf@dell.be.48ers.dk> <20261210091803.GX12361@kernel.org>
-Date: Thu, 10 Dec 2026 11:15:47 +0100
-Message-ID: <87tsklwiek.fsf@dell.be.48ers.dk>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUDZUfcp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B97F1F0092B;
+	Thu, 10 Dec 2026 10:18:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796897916;
+	bh=EG4xXgWnhkDqdKVKLYTsLOGqXQv2u33/juzeeFU3qBk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=WUDZUfcpG3GkIyFD+51xR8ZHcenuhdRjOAGsm0eBhuA93+Se8ATJk5h6OlI98kbGd
+	 /V2YyzxA3Hp9Yf8WfDmcJ8AXDmFkkytu0GXdEor0Z8hsE4qkjLkkje09qUfijJj23m
+	 A/aOjPoOWmBhUjGu/G6Jx5AGP13//kA+1nfC6wWFAl3ERF56FdGFAtAC1dNB63nlJE
+	 PLC1/GjcGCxfO75SMtf0s+QeaKoNhE5ReyZ/pcfzpZgIJehpLK637gc67/RvxO7Jk0
+	 5RRs5IGayDPMbFBUvXt17ySFSXE4fIbkJc9dd/e5UyXZdWiBXORKXQMtVJlpxLvybe
+	 nI0YkPnXwvFkg==
+Message-ID: <991b57d2-6d62-4bdf-b718-50bd049b0e37@kernel.org>
+Date: Thu, 10 Dec 2026 10:18:26 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -77,33 +51,83 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module
+ BTF
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Cc: Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Jiri Olsa <jolsa@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
+ Randy Dunlap <rdunlap@infradead.org>, Sami Tolvanen
+ <samitolvanen@google.com>, Shuah Khan <shuah@kernel.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+ <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com>
+ <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
+ <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
->>>>> "Lee" == Lee Jones <lee@kernel.org> writes:
+On 12/10/26 2:23 AM, Alexei Starovoitov wrote:
+> On Wed, Dec 09, 2026 at 03:14 PM Andrii Nakryiko <andrii.nakryiko@gmail.com> wrote:
+>>> Let's put the VARs into .BTF.inline instead.
+>>
+>> two different data sets for two different use cases, is it really a
+>> good idea to lump them together? I'm trying to understand what's the
+>> really disadvantage to separate vmlinux.global set of BTFs, and I
+>> don't see much. why not?
+> 
+> In my mind BTF for inline and for globals is for user space debuggers
+> or in case of inline for libbpf re: Jiri's series.
+> 
+> The kernel doesn't use them.
+> So I don't buy size concern of combining two together.
+> 2Mbyte or 13Mbyte mmaped is the same thing for user space.
+> 
+> Also if we start forking such inline vs global now it won't scale.
+> resolve_btfid, sysfs, build system even packaing would need
+> to be aware of such things.
+> Then CI test matrix and kconfig multipliers
+> I'd rather rename vmlinux.inline to .extra of whatever name
+> and keep adding all future things to it.
+> 
 
-Hi,
+That works for me; probably best to do it soon before tooling
+starts to make use of it with current name. We'd need to do it
+for bpf tree not bpf-next to ensure hits 7.4 too I think?> 
+>>> Also drop DATASECs. kallsyms has the addresses.
+>>> Without the offsets there is nothing to dedup, nothing overlaps, and
+>>> kallsyms can stay where it is.
+>>
+>> for static globals name is not unique, so having offset/address would
+>> allow to disambiguate them, no?
+> 
+> idead of encoding file/CU in BTF makes sense to me.
+> 
+> I mainly didn't like datasec because of dedup special cases.
+> If you feel dedup concerns are overblown, then sure.
+> 
+> but vmlinux.global, vmlinux.macros (I'd love if we could store
+> #defines into BTF somehow), and all other future BTF extensions
+> for debugging and for userspace should go into one.
 
- >> What happened to this? I do not see it in linux-6.12.y yet, and without
- >> this USB HID devices sending reports shorter than their report
- >> descriptors are broken since commit 0a3fe972a7 ("HID: core: Mitigate
- >> potential OOB by removing bogus memset()") was backported (in v6.12.114).
- >> 
- >> Same for linux-6.6.y since v6.6.160.
-
- > How are you looking?  I see it everywhere.
-
-Yes, sorry about the noise - I got confused by the fact that this got
-backported before the commit it references in its Fixes tag.
-
-I started looking because I have a HID (-abusing) device that sometimes
-sends short reports, and those are now dropped with:
-
-hid-generic 0003:0600:01CA.002D: Event data for report 125 was too short (1023 vs 31)
-
-On Debian 13 (v6.12.121) but NOT on Ubuntu 7.0.0-43 (which is 7.0.14
-based).
-
-Any ideas?
-
--- 
-Bye, Peter Korsgaard
+macros would be great; especially great would be if we could
+convert numeric strings into numeric enum values and get CO-RE 
+support (as we have done manually in many cases).
