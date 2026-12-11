@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989415;
-	b=2xsAigeCBHU23BBFLlBJQ1fiH6FpkAGzP7bIrj/had22ZcuHFK72OryXI3GRrRNwa4zu
-	 42xqNqYHX3ZAswh9HIzsFwGenPgaca008cu7ReMc8nneE9Hs6nYBPzsU06N9IKxTmkaQO
-	 0ziHsjBhuYmGuiRLYTGkBEoDZK2r6sgmzubN4x5zC9CBilQfAdb6uQPnvi5ZkbN3I10kM
-	 PUVpbWyvzfKnEx8CwMsNjPkzbrUQaBWJ4vLiHzO5faXEGuNGwCsjadO6neRWnXTLVZCXK
-	 lHtszqQDuQ/06B7OpCZjbjMEmgmPxE56Z3KsGgTcN6bZOVdT793O4gKxpSeKxR08N2g==
+	t=1796989416;
+	b=DQyZ7jAZMmzIQ4KMUcpPEVc95bpR5w51vpZXUzFM8ypGDx+o2a0t9N3XeWNqXic+ZuLC
+	 NZ54XZfQq6EVb63SfqT5rd1egHZaWDLgIi7Oa79ONGi6aR71gZsz81P5pPTaMx0ts1Q6a
+	 bYYnDqcQ55Mpez0VAITK+RtMhhTo8ZLEoAlo/3JCjmnZ/LKQ0qFX+DCBfpVimES6ZAYNl
+	 x7YOO82m9L7OPTJEJaBctXG7xwKJHu69dMwSLDXphnSVgqEE5LWh21yf59VV5v7drJSGO
+	 EQu0cVnCkQbkp/4D3yDlB7dUo54H3TEkRFNfeI2XttAEiL/7p2fmMxRGKzSzeHX0cIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989416;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=HFO/A4kZWidlpVgPrSTBLzmMhVh/EhinyKVAWsaQRhI=;
-	b=ANPk6pPORk9qAqxEGdCbJ+KtVIgC/NiWy9IEHpFDvTpoKvCPK/z60UNYT/7Gf6ST3iRw
-	 A7XQYoMC+RFM0Rn0hi3rGmwqHGcDetO1yfFKFmHs/12H3U3DZhPJtxAcNlxYB66qOPpuc
-	 5UuUW8DE5mmpYy0D30RPui3CXeczM2PfkGlvDwBDojU5ilILyt4SVtFWcQxkxJf6bXtX5
-	 FlvHe92MDgti3wubyr9aQzkWpdTIGS8X4MWUuAR77b2yW+TLW4LdMmPsP7K2Ip38A7O57
-	 QjhERWlT5sEz8oegbKdpm0My1zeFB0+HoL2AA2X9+8f2HalTHY57LDDvUqIAwkRkqWg==
+	bh=dc8JQt7gfUVcmLOxBcdQ55T+gxaqZulkRxNM9gu6VpM=;
+	b=eE0Dtqt5+IPDW/kZxrufMCWfF9W1NzzPuJHkmoshrTHIPTePemySuGJ3AODXb2v0LxnM
+	 wPizjtof9bBlcgPHrhlTMa8IRMIp79qQXUAJKGyJ9fnaUn5d0tOaZFKvQ/ef+9zDmx04F
+	 +W0j/tlf8CWAQAm2dNN30VDRIh03VHkrs4KFG1wAw857YHiirrwkFaVi9Rm+NTnY99s1y
+	 1qa3eU35YMkJ11UBWkoDBvSuXKPAmBv3u5Pdyp5CzEE/Yitdd+1ycFGFURlj2TH3MMtQB
+	 msoJdaAGuhfpFQSJR4n3PD8jKu3IX9yKgHYUl1yhXF7ouLclyUuXE8U51pcT4cxCz2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QO6nWx1S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsrOaCcW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C26606A31A;
-	Fri, 11 Dec 2026 11:43:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BAF1606A33E;
+	Fri, 11 Dec 2026 11:43:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QO6nWx1S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36EA21F0092B;
-	Fri, 11 Dec 2026 11:43:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsrOaCcW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB3351F0093B;
+	Fri, 11 Dec 2026 11:43:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989414;
-	bh=HFO/A4kZWidlpVgPrSTBLzmMhVh/EhinyKVAWsaQRhI=;
+	s=k20260515; t=1796989415;
+	bh=dc8JQt7gfUVcmLOxBcdQ55T+gxaqZulkRxNM9gu6VpM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QO6nWx1S43Q1LCXISDgns//oPoLgJzviJlxE5athMFX9MxJBhoQsNnYJxNx/4ZKub
-	 jhYX3vsqjvSHaN3cVfkysfhRwAddpzc+qRUiMFffuornJfFpxM4bO2je1svUtRWi75
-	 lhPMa53Q6TsHRn/99V3C+btT9eXuJdzLq8TB71v7JpLjCqnTxdcNAk4MsYujHqzsih
-	 NuUXQo4SoGLVolvx+C6vjcEJWxUPTRfKlDy3D9TGNqyyffZ5+7zRkB1/8x+Dwa13Oe
-	 ItxCk0XpFEBJX5r0AJ5F/Zzq08laQSiuv3n169AxP4hoN0kpI9Qgf4EqVRdsWAi4hf
-	 Mo3pXhMpvj42Q==
-Subject: Re: [PATCH net-next 2/4] eth: mpnic: report per-skb Rx hashes
+	b=QsrOaCcWUY6HV8Bi+mZQpzFfPlFPtpDlT/3MR4H45Xu60iVeKFFtbiVj5y2W3l8gD
+	 9rjePYKEBona4CgzsWMVmn2eWQFR4a3d98Jy3DBe758bgcDcGZFJY9dE68OLj5HHHI
+	 BUXzGX4KzVVqwJjI38lX3RhmfqavH1xaUjOe7zsla8+P6H8ITTIYl9+waQJCeWbU3w
+	 j5LDL+vSYd/2Ys3xca69rKoQwDq5eSTskVIg9u+85sWxXbfrG6jNgzsQsnBjvIEDsO
+	 jC93mSTdzOYuCE+ZqnCBrknbUR/FgMILbgTwold/NiqdW8UemKc9QDY+cypL6qBkWP
+	 +snBDnPCqSBUQ==
+Subject: Re: [PATCH net-next 3/4] eth: mpnic: support configuring the RSS key
+ and indirection table
 From: netdev-bot+sashiko@kernel.org
 To: daniel.zahka@gmail.com
 Cc: alexanderduyck@fb.com, kuba@kernel.org, kernel-team@meta.com,
@@ -49,10 +50,10 @@ Cc: alexanderduyck@fb.com, kuba@kernel.org, kernel-team@meta.com,
  sdf@fomichev.me, dimitri.daskalakis1@gmail.com, mohsin.bashr@gmail.com,
  edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  bpf@vger.kernel.org, daskald@meta.com
-Date: Fri, 11 Dec 2026 11:43:32 +0000
-Message-ID: <179698941267.3148.15430380908599657479@kernel.org>
-In-Reply-To: <20261209-mpnic-rss-v1-2-76f5baa71327@gmail.com>
-References: <20261209-mpnic-rss-v1-2-76f5baa71327@gmail.com>
+Date: Fri, 11 Dec 2026 11:43:34 +0000
+Message-ID: <179698941452.3148.17148695991827861403@kernel.org>
+In-Reply-To: <20261209-mpnic-rss-v1-3-76f5baa71327@gmail.com>
+References: <20261209-mpnic-rss-v1-3-76f5baa71327@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -72,85 +73,102 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] mpnic_rx_hash() in drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-  only ever reports PKT_HASH_TYPE_L4 or PKT_HASH_TYPE_NONE.
+- [Low] The ethtool RSS key interface added by this patch reports and
+  accepts a key longer than what the driver programs into the hardware.
 
 --
 
-eth: mpnic: report per-skb Rx hashes
+eth: mpnic: support configuring the RSS key and indirection table
 
-This commit turns on NETIF_F_RXHASH for mpnic. It fills in the skb hash
-from the 32b RSS hash in the Rx metadata completion descriptor.
-mpnic_rss_write() builds a bitmap of RCD packet types that are hashed on
-the full 4-tuple, and mpnic_rx_hash() uses it to decide when to report
-PKT_HASH_TYPE_L4.
+This patch adds ethtool ops to the mpnic driver so the RSS key and
+indirection table can be read and replaced with ethtool -x / -X. Only the
+Toeplitz hash function is accepted. It also makes mpnic_rss_indir_size()
+non-static so the ethtool code can use it.
 
-> diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-> index 90bb37fab8cad..c5b606e390901 100644
-> --- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-> +++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-> @@ -831,6 +831,21 @@ static void mpnic_rx_csum(u64 rcd, struct sk_buff *skb,
->  	}
->  }
->  
-> +static void mpnic_rx_hash(u64 rcd, struct sk_buff *skb)
+> diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c b/drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c
+> new file mode 100644
+> index 0000000000000..a299dd785f128
+> --- /dev/null
+> +++ b/drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c
+
+[ ... ]
+
+> +static u32 mpnic_get_rxfh_key_size(struct net_device *netdev)
 > +{
-> +	unsigned int pkt_type = FIELD_GET(MPNIC_RCD_META_PKT_TYPE, rcd);
-> +	struct mpnic_net *mpn = netdev_priv(skb->dev);
-> +	enum pkt_hash_types type = PKT_HASH_TYPE_NONE;
+> +	return MPNIC_RSS_KEY_BYTES;
+> +}
+
+[ ... ]
+
+> +static int mpnic_get_rxfh(struct net_device *netdev,
+> +			  struct ethtool_rxfh_param *rxfh)
+> +{
+> +	struct mpnic_net *mpn = netdev_priv(netdev);
+> +	u32 size = mpnic_rss_indir_size(mpn->num_rx_queues);
 > +
-> +	if (unlikely(!(skb->dev->features & NETIF_F_RXHASH)))
-> +		return;
+> +	rxfh->hfunc = ETH_RSS_HASH_TOP;
 > +
-> +	if (READ_ONCE(mpn->rss_l4_hash_mask) & BIT(pkt_type))
-> +		type = PKT_HASH_TYPE_L4;
+> +	if (rxfh->key)
+> +		memcpy(rxfh->key, mpn->rss_key, sizeof(mpn->rss_key));
+
+[ ... ]
+
+> +static int mpnic_set_rxfh(struct net_device *netdev,
+> +			  struct ethtool_rxfh_param *rxfh,
+> +			  struct netlink_ext_ack *extack)
+> +{
+> +	struct mpnic_net *mpn = netdev_priv(netdev);
 > +
-> +	skb_set_hash(skb, FIELD_GET(MPNIC_RCD_META_RSS_HASH, rcd), type);
+> +	if (rxfh->hfunc != ETH_RSS_HASH_NO_CHANGE &&
+> +	    rxfh->hfunc != ETH_RSS_HASH_TOP) {
+> +		NL_SET_ERR_MSG_MOD(extack, "Only Toeplitz hash is supported");
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+> +	if (rxfh->key)
+> +		memcpy(mpn->rss_key, rxfh->key, sizeof(mpn->rss_key));
 
 [Severity: Low]
-When the driver already knows the hash layer, should this also report
-PKT_HASH_TYPE_L3 (and PKT_HASH_TYPE_L2)?
+Does the key size reported to userspace match what the hardware is
+actually programmed with?
 
-As written, mpnic_rx_hash() only ever picks PKT_HASH_TYPE_L4 or
-PKT_HASH_TYPE_NONE.
+mpnic_get_rxfh_key_size() returns MPNIC_RSS_KEY_BYTES, which is
+MPNIC_RSS_KEY_QWORDS * 8 = 56 bytes (448 bits). This memcpy() stores all 56
+user bytes in mpn->rss_key. However, mpnic_rss_write() masks the last qword
+before it writes it:
 
-mpnic_pkt_hash_opt[] maps the IPV4, IPV6, V6V4 and V6V6 packet types to
-MPNIC_IPV4_HASH_OPT and MPNIC_IPV6_HASH_OPT. mpnic_rss_init() sets both
-of those to an L3 hash:
-
-drivers/net/ethernet/meta/mpnic/mpnic_rpc.c:mpnic_rss_init() {
+drivers/net/ethernet/meta/mpnic/mpnic_rpc.c:mpnic_rss_write() {
     ...
-	u32 l3 = RXH_IP_SRC | RXH_IP_DST;
-    ...
-	mpn->rss_flow_hash[MPNIC_ETHER_HASH_OPT] = RXH_L2DA;
-	mpn->rss_flow_hash[MPNIC_IPV4_HASH_OPT] = l3;
-	mpn->rss_flow_hash[MPNIC_IPV6_HASH_OPT] = l3;
-    ...
+	for (int i = 0; i < MPNIC_RSS_KEY_QWORDS; i++) {
+		key = get_unaligned_le64(&mpn->rss_key[i * 8]);
+		if (i == MPNIC_RSS_KEY_QWORDS - 1)
+			key &= MPNIC_RSS_KEY_LAST_MASK;
+		mpnic_wr64(mpd, MPNIC_RSS_KEYS(0, i), key);
+	}
 }
 
-So those frames get PKT_HASH_TYPE_NONE, which skbuff.h describes as
-"Undefined type". The same is true for OTHER frames, which are hashed on
-RXH_L2DA.
+MPNIC_RSS_KEY_LAST_MASK is CSR_GENMASK(41, 0), so the device receives
+6 * 64 + 42 = 426 key bits. Bits 2-7 of byte 53 and all of bytes 54-55 are
+dropped without any error.
 
-The comment above enum pkt_hash_types says "A driver should set the most
-specific hash possible". It only allows a less specific type if the
-driver "can't unambiguously determine" the layer.
+mpnic_get_rxfh() returns the cached mpn->rss_key, so after
+ethtool -X <dev> hkey ... the output of ethtool -x includes those bits in
+the active key, even though the hardware never got them.
 
-mpnic_rss_write() already walks rss_flow_hash[] to build
-rss_l4_hash_mask. Could it build L3 and L2 masks the same way? For
-comparison, fbnic_skb_hash_type() in the fbnic driver reports L4, L3 and
-L2.
+Hashing itself is not affected. The largest input hashed here is the IPv6
+4-tuple (36 bytes), and a Toeplitz hash over it reads at most 320 key bits,
+so the dropped bits are never used. The only effect is that the readback
+does not match the device. The later patch "eth: mpnic: support configuring
+the RSS hash fields" does not change this code.
 
-skb_set_hash() only checks for type == PKT_HASH_TYPE_L4, and mpnic does
-not implement xmo_rx_hash. That means the resulting skb hash fields are
-the same either way. The only effect is that the reported type is less
-specific than it could be.
+Could the driver advertise the real key width, mask the cached copy in
+mpnic_set_rxfh() so the readback matches the hardware, or reject keys that
+set bits in the unsupported range with an extack message?
 
-The later patches in the series don't change mpnic_rx_hash(), so this is
-still the case at the end of the series.
-
-> +}
-> +
+> +	if (rxfh->indir) {
+> +		for (int i = 0; i < rxfh->indir_size; i++)
+> +			mpn->rss_indir[i] = rxfh->indir[i];
+> +	}
 
 [ ... ]
 
