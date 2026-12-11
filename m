@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992503;
-	b=zz0NACOYGMlYVp5bqsr2gdTu8S5JQGYoqqC4/0jwfU9b8JxBmIq4WstJbGVaPMVAGK9g
-	 hNQiFPzfdbcPUHLBOjaq/rfwjnVrakBE0zxovPfhS4zIxwEOnxrtqagUDtt6CGpugHUHu
-	 vetkQfuFpw4SGlJUfdiJ+aeLuptPu8BWfpJvYGuB858DjN7GsnpBbKbLv7mTOU7HmAGoG
-	 cTIfWDAlM6gHQZq/x+wXSw6CZLlwqJbqUs3caCdFzdjHQgr4oQVJwn7SMeTNdjvggHOIR
-	 obNfZ8M1sFnNDt1MOVsukfLcppowBCvNIJwVvx/2kU8ncKAFTJxgwjn6DGoHr1N6Ewg==
+	t=1796992504;
+	b=JRHoAF2h7wakngFHl+ga7tLOUBSvMFekKxHz0w587pBQURSRJrQNxFb68hCJtu7lCIYD
+	 6XjepI1x/8FdoKYEs7lI8MhSUmsMeEYzcVsZYSPqzN+2uUvVcEuh182mh3G5Wh8lInTaT
+	 emVjAlB/4B9sveb9liFsUj78Y5p+6HSOjSSnFCOIAqvgjzQm7lbvmdq9JDWX2zo6jSC5D
+	 yYFGvy/Slvap78o62F9uax0vYykxpZOJSrLjJ5rv9uBxH0x8xXDDolp0x4Iqu2ETmxXdH
+	 px5b4m6kyGdQI44Lqscruk3TcH2mZQWFcokL7dlaTdAmOtL+7rY3hN27+/XfWikCbjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992504;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cGVuKTomL+uZRv8dmFGF69X11WvJIDDS6LQU9EZHgyI=;
-	b=A+F7/lUEi7A22aTWjq8DWtv+fwlxle6VQ+m0j6ApbZxC1fAfRIf19AH4mHPYkIBMUdd+
-	 Ea+uGxzwjbRQHa+dJKA7AzA2HYKudGVKyLmf6Oqwt39AD3CUi3/20LfuN4fNbl/JU+5LH
-	 JO0US5XrD+DrV2bmRB0/h6uNUALub+S0DjZI1o6+daGaLDPEPW968zqTuPNt+sj8oEH3k
-	 gr2Gff7HWakss3eprHmnWRLfD8XEUGYOVh9TiiiOIYhlEtzYonYtA+HluAP5iL17Fm0BG
-	 f5QnSxrmGBXBqm8ZNI3myyPsLQd5C6Wf5jqvLJCuiwyUwXcvZSNkRLHHgYCdoviAsIg==
+	bh=Dtt8A62stN1EFNtHwjS4Iw56MldG2yjDwWmtGd04wRc=;
+	b=AgmVDJ3md8VCSa95U561l9L8dwA5ZbHYyrV6wDCB0toXkItlk3C1Ik7g5+IKsGFOMz7a
+	 pbHXm9mzWMIZMouGaqUOpzXgypULpAW3cOgQpXBQt3tCDmE+gOU3XsdlYfLl8dBvl4uAb
+	 c6YB0zpu1nE++4o0LCXYKfu05LRKv8zWtV3MxZMJSJdKfKFyJ4VheNe9m8q94Q5JEDYX0
+	 5A+fic2Jprd834vvWhyFkmdeMjhYYVULGr3VHvHfDqxXA8FOb3HQIxNuOxHCW/V4X3kV0
+	 quT19JHMQQiraMXz9F6kRsbIjD9LHk2pih5dNhUQjbfCdLx3OC+94D96kEQbN9A2LtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=blackwall.org;
 	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=mbrKF67X;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=e1v5TjaY;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBC8B606A688
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 12:35:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBC8B606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0419E606A69A
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 12:35:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0419E606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=mbrKF67X
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48dee593f18so601142f8f.3
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 04:35:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=e1v5TjaY
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so10221745e9.1
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 04:35:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1796992501; x=1797597301; darn=vger.kernel.org;
+        d=blackwall.org; s=google; t=1796992502; x=1797597302; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cGVuKTomL+uZRv8dmFGF69X11WvJIDDS6LQU9EZHgyI=;
-        b=mbrKF67XyKGrTjMay7jTPt1isSXvLX9kV1rJSkIgYAmDkkhq4U+rpwJjvADuoEIpMW
-         5dRTFJdaPkLTONQCRT/MeahZNCLqqU25v0Qx6LFIbglsw3Uyo9bXrEmA2M13VOdNPY6c
-         MfvWnWnAn6uPiBnlFNmeIjxDLr7Xdk4T8XHcvCuc8ATQUWvbOIW1MzPSInhUCaF/7htv
-         jcYVmSnesvUWJj2tzULBL67/cs0mEzlB0vQoSrq1b3eAD9z+wDP+wYL/brCPFPgNvrmN
-         a9E7TOuSgDw/2kJ0z4W86GKzHvH4ft6EyoK4QS238NmarYxlSNf3xr+pTYdnLWXlc2iH
-         ToAA==
+        bh=Dtt8A62stN1EFNtHwjS4Iw56MldG2yjDwWmtGd04wRc=;
+        b=e1v5TjaYZC/PWICdNhk2bIbsD+awAUF70CmFDIRr42BR9RCNG2RV8oPcQH1fBeBfoM
+         2vdzxePKs0mtSTtegSntTJ4KVrePZJliRHqAfQEO/UP7f7YRJKXNSQ1my7BFcGUrXA5I
+         n031utMTr5FBrxMXyn0CQweTnowjxoAC4k1Z1VE46BdRxfFtULDlRoPAFpGrwwQKmRKE
+         93CYDRboebFwl+Bv8fcDKEYkgz7/efPBW+LDRdS7qhK0KeawB41DH/jA9XQDJnFWfkfu
+         inajPWvbQIbZBGrzcBhfhdqhY+8jh5xw10cPfAW6Zihmvckd0phNSU/gYmBxeo1uBf/0
+         PERw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796992501; x=1797597301;
+        d=1e100.net; s=20260707; t=1796992502; x=1797597302;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cGVuKTomL+uZRv8dmFGF69X11WvJIDDS6LQU9EZHgyI=;
-        b=XZ4ZSGa4dMiHf9zn9gyw+JbWXdZjlTcKWe3ICX5mvo+Eg5lAaZlhr53YjcV/ApIYXm
-         TqdNdfac6LbCtI7kLH9X/pvHYlbHK/8Exdtva+KReswfVnkWyOwKMwXx55xWB4EX/cFr
-         6lENYGhwLAeNkPe2zDWh1r7qKxDp5a/U6QDHjRHqSjs4z/IivUkO83tk5oYRIlFv15lR
-         fFRQSxfq/6We4K8VkOA2TiEYnMUSqEVBQSi4nADONJthAuyHThNo3OFv1iH4dqHIAASi
-         AhE2bB7mzjBzbJ4DQ0v+F5ZjeuiKlD8sm7mEbRoy3jolDd7do5Smvib9YXDD2ZL7rKm3
-         jy4g==
-X-Gm-Message-State: AB4q+uHduG6X4qlfgEV67JYbqHcnKAIBRw2pQP4cqZmFvAGM7i5jE/j4
-	whahJOlHR86wg+BHkAtcExhm2GV455dRawqws2ozSB7glg+RjjE8mVEEX8SlMPs6hLIoaWuryW9
-	U8bqoxdQ=
-X-Gm-Gg: AZFdTZf85hTJC2ISMj/CQXm+nwm3fbeiAR0BFcAIj4yDam54eFektO7dZvS4emhH4Gf
-	29kz9eASPonz+J2Mr3o0Gy9Pf3hmKveV1PKkZmSL5FXchZ6cVf8FCa9fh3XahngG+hWDTnsQG0r
-	whfZxjBexGB24yHdumXOptl7B2gW08dqcso9kmAYHqs3bAj5pEoQgtkaC+wcLU/dP92bry6NkCW
-	AtIPPs+9GqRL0Z6NaxZYtddIIjnWaX53YO2hOHs65GG+hirQAKBqZuVrtWlLN2u/7vzpPftz/mh
-	aRodndc5DdybCa7/mgs7xzmemrEN//IX/TPDUcnYhTclXe5MTi/TgpAX0xcIO13WEsf4Bv3ebRi
-	KbqfA+vrsry2pIx4GQP743isqaqcs2UNdS3+c/fCu/gjHhFbX2R/TLRSgMKgCmmc879RjkkrA2n
-	/FGq8D1bRH5Xlv7O7BMAtTLUQ8W/L+RWsLtTL9/q6Xzp/Ekg+F9kSkNSmc9wfg3kseVLItdd6WL
-	GzNgVL46YeaJJta8dT61PYKjGphLvNmtZ0doUZml8VKFGRpSCbsLT5VLL8F+iCJUKaWBnNpg1IY
-	xeqdQ664qurZUhkNGLC2XFrx62jWa1Wv/4Ew2ZnnERvEDNmkr9Q=
-X-Received: by 2002:a5d:4c49:0:b0:4dc:87ee:2aa8 with SMTP id ffacd0b85a97d-4e33e88012cmr3030422f8f.21.1796992501213;
-        Fri, 11 Dec 2026 04:35:01 -0800 (PST)
+        bh=Dtt8A62stN1EFNtHwjS4Iw56MldG2yjDwWmtGd04wRc=;
+        b=mqefF1r/bChe5N2Fdx4RY/0D4aIoJ2/T641Di2IV0aRhi4gUXTRoX6TFT+OjfK5ZNN
+         fWqYosb4z0b6EQrFTL4DWoHYPjR9jvmtyE59GauA9E7Kp/h/D7dD34qkP/nlKNzCb8Nm
+         g2prxKPkfEs/eocZ8htyJIL8ADfFsdyVmVy35ngp8EaXeaz7AKJtJiESFm2uWUFa34aA
+         MlpBjADxJoyer/W/sYga2eM4oNUsEGXKtyPtaPjtDBXvTGh6KMDf1jgsep3rOzP32det
+         LXFVn60kPMMMXmKYQdxn/hWnhUlQ6W/vnFCMwx9fbmQk5O87AqVlue9evo8fM6GgZYUx
+         QgTQ==
+X-Gm-Message-State: APuU4Z9UTceOocNcuICYSivzZWKBkRGGB8caoEySaz+f7wBWwvUTfgEa
+	qMOJLX4AKccXgDbbbzrbyW9hAHrsKA3Po/JM+PEl0YgD+keeQTOgnT2Fpi3/DsO1U1vn2w5pAE/
+	YjyzbtO8=
+X-Gm-Gg: AZFdTZdkoScj6GIagAlyT3cUWp7dos28XnF16rV8tPt0ThGqwNxLKe5owrYbXJMPmkc
+	NXxwGX9w2FWtSj+7z0GQK4pLP84YUsDLoNE/NKw5DzLBcGtsXvk5eejfQjeQOTn9QLjTDLenYUX
+	ro1nnjrHFi9dft9wD3nuxGlI6pmBBJCbC5fPnCrnMYoqS6xxml3aPVH8ED55cedkSO4ewaC7Fjj
+	mDYtPYRFL3bkUG1NMP1NHltKR4eUQv+8n0y54vNcMgIvYxQJJb2FeoOa5DP6hwm12LFAdW+ewN+
+	8IqYZ8Bl+IahMUXdhlB/S6qQEKNWnJji+C3CZ7TPkqVjqDLKwX8QOUKXfw2CBlD+UXlPiCAd3+s
+	jizvgqQQhZ10Yx/sFTmTIqXuiLJGrkZxm600kFepJpeKsWDbIyp0kgKbH8kIv8C9mdTkIkfpL/A
+	NfqvOJH2h+/Wwi+miCGTXYC3EVje/cKQrZNqXeZTPnrnwjM9h2/GWtGmBd2nfuNFJYCZoajffnv
+	AWpRNO7pCVwS4eLiLHbx4ckLru/aVEC1tm315uN4IX54TiiJfbA9pcem6JN4YcRezXR0EVy6sj0
+	COjMqudqjpI4LA6DKMwKPGLdj+HWg3OVAy8Teyzs+9FbZun948A=
+X-Received: by 2002:a05:600c:8b6c:b0:4bc:2439:4d7 with SMTP id 5b1f17b1804b1-4bc27a31ecamr51264265e9.29.1796992502482;
+        Fri, 11 Dec 2026 04:35:02 -0800 (PST)
 Received: from localhost (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e33f5f9596sm5179049f8f.7.2026.12.11.04.35.00
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e341e7af27sm4731074f8f.26.2026.12.11.04.35.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 04:35:00 -0800 (PST)
+        Fri, 11 Dec 2026 04:35:01 -0800 (PST)
 From: Nikolay Aleksandrov <razor@blackwall.org>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -91,9 +91,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	netdev@vger.kernel.org,
 	Nikolay Aleksandrov <razor@blackwall.org>
-Subject: [PATCH bpf-next 02/15] net: track XDP activity through the installed program
-Date: Fri, 11 Dec 2026 14:30:31 +0200
-Message-ID: <20261211123044.4037985-3-razor@blackwall.org>
+Subject: [PATCH bpf-next 03/15] bpf: skip unload events for programs that were never published
+Date: Fri, 11 Dec 2026 14:30:32 +0200
+Message-ID: <20261211123044.4037985-4-razor@blackwall.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261211123044.4037985-1-razor@blackwall.org>
 References: <20261211123044.4037985-1-razor@blackwall.org>
@@ -108,174 +108,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A later patch installs a wrapper program in the driver or in
-dev->xdp_prog, while the legacy program stays in dev->xdp_state. Use
-the installed program for single-buffer accounting and dispatcher
-updates, and add dev_xdp_is_active() for the generic/native exclusion
-and program counting.
+Programs created inside the kernel without going through BPF_PROG_LOAD
+never get an ID and never emit a PERF_BPF_EVENT_PROG_LOAD record or a
+load audit message. Releasing one through bpf_prog_put() still emits an
+unload record with ID zero.
 
-rtnetlink reports the program ID from the attachment state. In generic
-mode it falls back to dev->xdp_prog, which is set first, so the
-notification sent when the first attach disables LRO or GRO_HW still
-carries the ID. The wrapper has no ID and is never reported; a mode
-with only multi links will show as attached without one.
+This is needed for XDP multi links, which install an internal wrapper
+program in drivers that hold and release it with bpf_prog_put(), so
+every chain teardown would log a bogus "prog-id=0 op=UNLOAD" audit
+record and unregister a perf ksymbol for the wrapper's runner.
 
-No functional change.
+Only emit the unload notifications for programs that have an ID. This
+lets a kernel-created program be refcounted by drivers like any other
+program without producing unmatched unload events.
 
 Signed-off-by: Nikolay Aleksandrov <razor@blackwall.org>
 ---
- include/linux/netdevice.h |  1 +
- net/core/dev.c            | 24 ++++++++++++++++++++----
- net/core/rtnetlink.c      | 35 ++++++++++++++---------------------
- 3 files changed, 35 insertions(+), 25 deletions(-)
+Notes to Sashiko:
+ - No Fixes: tag for commit 69fd337a975c ("bpf: per-cgroup lsm
+   flavor"). The ID-less cgroup LSM shim gets the same benefit, but
+   this is deliberately not tagged as a fix.
 
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 76fa36f1c52b..81c6deb33f5b 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -4445,6 +4445,7 @@ struct sk_buff *dev_hard_start_xmit(struct sk_buff *skb, struct net_device *dev,
- int bpf_xdp_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
- 			struct netlink_ext_ack *extack);
- u8 dev_xdp_prog_count(struct net_device *dev);
-+bool dev_xdp_is_active(struct net_device *dev, enum bpf_xdp_mode mode);
- int netif_xdp_propagate(struct net_device *dev, struct netdev_bpf *bpf);
- int dev_xdp_propagate(struct net_device *dev, struct netdev_bpf *bpf);
- u8 dev_xdp_sb_prog_count(struct net_device *dev);
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 0f9d7de90e1f..237c6c9fa477 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -10523,13 +10523,28 @@ static struct bpf_prog *dev_xdp_prog(struct net_device *dev,
- 	return dev->xdp_state[mode].prog;
- }
+ kernel/bpf/syscall.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 596d85c3dd4b..0ffed7345e68 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -2521,8 +2521,10 @@ static void bpf_prog_put_deferred(struct work_struct *work)
  
-+static struct bpf_prog *dev_xdp_installed(struct net_device *dev,
-+					  enum bpf_xdp_mode mode)
-+{
-+	if (mode == XDP_MODE_SKB)
-+		return netdev_ops_lock_dereference(dev->xdp_prog, dev);
-+	return dev_xdp_prog(dev, mode);
-+}
-+
-+bool dev_xdp_is_active(struct net_device *dev, enum bpf_xdp_mode mode)
-+{
-+	if (mode == XDP_MODE_SKB)
-+		return rcu_access_pointer(dev->xdp_prog);
-+	return dev->xdp_state[mode].prog || dev->xdp_state[mode].link;
-+}
-+
- u8 dev_xdp_prog_count(struct net_device *dev)
- {
- 	u8 count = 0;
- 	int i;
- 
- 	for (i = 0; i < __MAX_XDP_MODE; i++)
--		if (dev->xdp_state[i].prog || dev->xdp_state[i].link)
-+		if (dev_xdp_is_active(dev, i))
- 			count++;
- 	return count;
- }
-@@ -10542,7 +10557,7 @@ u8 dev_xdp_sb_prog_count(struct net_device *dev)
- 	int i;
- 
- 	for (i = 0; i < __MAX_XDP_MODE; i++) {
--		prog = dev_xdp_prog(dev, i);
-+		prog = dev_xdp_installed(dev, i);
- 		if (prog && !prog->aux->xdp_has_frags)
- 			count++;
- 	}
-@@ -10603,7 +10618,7 @@ static int dev_xdp_validate(struct net_device *dev, enum bpf_xdp_mode mode,
- 					       ? XDP_MODE_DRV : XDP_MODE_SKB;
- 		bool offload = mode == XDP_MODE_HW;
- 
--		if (!offload && dev_xdp_prog(dev, other_mode)) {
-+		if (!offload && dev_xdp_is_active(dev, other_mode)) {
- 			NL_SET_ERR_MSG(extack, "Native and generic XDP can't be active at the same time");
- 			return -EEXIST;
- 		}
-@@ -10647,6 +10662,7 @@ static int dev_xdp_install(struct net_device *dev, enum bpf_xdp_mode mode,
- 			   bpf_op_t bpf_op, struct netlink_ext_ack *extack,
- 			   u32 flags, struct bpf_prog *prog)
- {
-+	struct bpf_prog *old = dev_xdp_installed(dev, mode);
- 	struct netdev_bpf xdp;
- 	int err;
- 
-@@ -10676,7 +10692,7 @@ static int dev_xdp_install(struct net_device *dev, enum bpf_xdp_mode mode,
- 	}
- 
- 	if (mode != XDP_MODE_HW)
--		bpf_prog_change_xdp(dev_xdp_prog(dev, mode), prog);
-+		bpf_prog_change_xdp(old, prog);
- 
- 	return 0;
- }
-diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
-index e141340172ce..78356815f9e5 100644
---- a/net/core/rtnetlink.c
-+++ b/net/core/rtnetlink.c
-@@ -1792,31 +1792,24 @@ static u32 rtnl_xdp_prog_skb(struct net_device *dev)
- 	return res;
- }
- 
--static u32 rtnl_xdp_prog_drv(struct net_device *dev)
--{
--	return dev_xdp_prog_id(dev, XDP_MODE_DRV);
--}
--
--static u32 rtnl_xdp_prog_hw(struct net_device *dev)
--{
--	return dev_xdp_prog_id(dev, XDP_MODE_HW);
--}
--
- static int rtnl_xdp_report_one(struct sk_buff *skb, struct net_device *dev,
- 			       u32 *prog_id, u8 *mode, u8 tgt_mode, u32 attr,
--			       u32 (*get_prog_id)(struct net_device *dev))
-+			       enum bpf_xdp_mode xdp_mode)
- {
- 	u32 curr_id;
- 	int err;
- 
--	curr_id = get_prog_id(dev);
--	if (!curr_id)
-+	curr_id = dev_xdp_prog_id(dev, xdp_mode);
-+	if (!curr_id && xdp_mode == XDP_MODE_SKB)
-+		curr_id = rtnl_xdp_prog_skb(dev);
-+	if (curr_id) {
-+		*prog_id = curr_id;
-+		err = nla_put_u32(skb, attr, curr_id);
-+		if (err)
-+			return err;
-+	} else if (!dev_xdp_is_active(dev, xdp_mode)) {
- 		return 0;
--
--	*prog_id = curr_id;
--	err = nla_put_u32(skb, attr, curr_id);
--	if (err)
--		return err;
+ 	aux = container_of(work, struct bpf_prog_aux, work);
+ 	prog = aux->prog;
+-	perf_event_bpf_event(prog, PERF_BPF_EVENT_PROG_UNLOAD, 0);
+-	bpf_audit_prog(prog, BPF_AUDIT_UNLOAD);
++	if (prog->aux->id) {
++		perf_event_bpf_event(prog, PERF_BPF_EVENT_PROG_UNLOAD, 0);
++		bpf_audit_prog(prog, BPF_AUDIT_UNLOAD);
 +	}
- 
- 	if (*mode != XDP_ATTACHED_NONE)
- 		*mode = XDP_ATTACHED_MULTI;
-@@ -1840,15 +1833,15 @@ static int rtnl_xdp_fill(struct sk_buff *skb, struct net_device *dev)
- 	prog_id = 0;
- 	mode = XDP_ATTACHED_NONE;
- 	err = rtnl_xdp_report_one(skb, dev, &prog_id, &mode, XDP_ATTACHED_SKB,
--				  IFLA_XDP_SKB_PROG_ID, rtnl_xdp_prog_skb);
-+				  IFLA_XDP_SKB_PROG_ID, XDP_MODE_SKB);
- 	if (err)
- 		goto err_cancel;
- 	err = rtnl_xdp_report_one(skb, dev, &prog_id, &mode, XDP_ATTACHED_DRV,
--				  IFLA_XDP_DRV_PROG_ID, rtnl_xdp_prog_drv);
-+				  IFLA_XDP_DRV_PROG_ID, XDP_MODE_DRV);
- 	if (err)
- 		goto err_cancel;
- 	err = rtnl_xdp_report_one(skb, dev, &prog_id, &mode, XDP_ATTACHED_HW,
--				  IFLA_XDP_HW_PROG_ID, rtnl_xdp_prog_hw);
-+				  IFLA_XDP_HW_PROG_ID, XDP_MODE_HW);
- 	if (err)
- 		goto err_cancel;
- 
+ 	bpf_prog_free_id(prog);
+ 	__bpf_prog_put_noref(prog, true);
+ }
 -- 
 2.47.3
 
