@@ -1,96 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797031896;
-	b=RaM54Ni2Y4MZpSapApLiRvCxeJtHfLDWj457xKZxE4F7zZp6i5jPPNtP6HQEBd/POo//
-	 wS1UO2dOHxuZnbACMuN05iyph3k9WiT10Vh72LT574Z9evzBKByBp9FOQ2xrvfGp9dP0B
-	 TS01Gd58AA655ypmi5zuzqI4irQpS+QJU00GbHarE5wxhQLQQz0dI6KRw3oAUpYWusKyT
-	 V4br4GEiRg9GDJWYsjncm3cRDOE5Vc2wmr5TBSUYDUb+jGbsjlP80pl698Oqkwecefdys
-	 QgOI+XB9jFhbr57QW+2ESDHvBjyCmK78ZSr9aTJgNnRuiSXCstK938+MDm/LkNoqaXQ==
+	t=1797032180;
+	b=yI64g8auIVoGijKtiyFDoZ/nF+XYmPsIQXQfIW7NT4w7MemMrrdRSDasR4ZeO/XpGUyW
+	 xWJpPDaBnaaNLAQkDoFbsKbELYW6OuJQIeMcI71ajUJWE6fSD2hNGgZQ1WBI9ux+j0H2s
+	 SGn0srRtX4/OHZZdlPQ8ovmnHUjeJx59bBs0se1FJIYe6xEl74HAPCA0NkQ8Dwn6HRMG3
+	 PKElc8eBhQigPDQnbbgcAxeLrq4PgP1zuqDaum9VBI0cCiwRHt2r6mtAVxsXQ5XwK75t/
+	 Ib6DkVq1wHQrZHm1910HtcaGrJEqA5zm44hteR+kEq5Vi0uGOPhdTxSbprcaIAefd7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797031896;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=EgTo+B4sGfE5oetp9rwv7xpARH/ugU70OJV3n/1CaBk=;
-	b=3KEOaL+4erDyg/buoBs7CfZh5TrKvIuc9qF5PHYuQnoWn6vhMEKUiJzBefc4x6Z3weQN
-	 e+lp9Q34s0eM0f7g4U3skJsfEMvol1ZIVhAHVxVNuCl3KHxhsT/1vG+LR5V18INkmcVMK
-	 MVQQbtnfWsvGyu9rNl1QhGjDIkGjBGbw+lpXWojdlX37mpBDAAMIkYswAvtJtJcxqD6Ar
-	 UeOYZXB5pGum1I1C6FhTvx54eR3LJ6I1wea22nsdYg1osR/vV3BFm7y3mO4yGNuNWRJ/a
-	 2tskgZiXkkO2nO6lOjO1MRlW1pvBTFO54sefsEh6vSsCzjEvGmbXxjxkGlFGKdAQrxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032180;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=y4JYO9E1y5KSu1JEXbsGRsO6r99c5OfjDqoWXHUX5JA=;
+	b=Q/ugqsuTkScNdt46rgS3AjmXWfnEUs1UI4E7nMlk1QVBR2vpD7YK7oD9trm8QUy7w8c+
+	 l2n5QxHoY48qE5Ic4LlXRFWrt2+IZiqTzHdhVG1LLfM/kfshrYI550jOhfi85H9ubMrWX
+	 0+wmGy4EqjSOKuc3eIqgfTxevTNTomGAIlSIAA0xcbD5EkE7pMoUCkUAlqDYIdaVe/8ZY
+	 UWf2BRV4sb8Uh7RxIS5bNhkTKZxz9VM/fuUWvoK7Ugnp7MxUAh6lRi9AU5am/RZYi8Jmj
+	 jnwSnlJ5qLNlT8iWQgkhTHKweaewEbtl7+a+CBGawqFLnwM/EiYbsurQM7/RgrK+vOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Yq902yc/";
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2iRqXru;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DA9606A31D
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 23:31:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88DA9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F25F8606A31A;
+	Fri, 11 Dec 2026 23:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yq902yc/
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f0634667aaso6864225ad.0
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 15:31:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797031896; x=1797636696; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EgTo+B4sGfE5oetp9rwv7xpARH/ugU70OJV3n/1CaBk=;
-        b=Yq902yc/NzDXahXhyelvU7jvjaqpaHKpK6MYOICq2ZGkoPQxgxPtlr/tn+x6lb6gv+
-         SFcM++USaNvgM14UEwKVUH9aL2RoeODT3/0fsFqC3/FSFye3ZUu5GC1G7Fny/UjF+vO7
-         Pzg2OWl+UZQIBSUqyQK/zgjJyOqc5s+3PBttt3givfezkt1zDBjL15m4XbXgjIozaa0u
-         vd2It9QGSTxy4A8EBvEbhAMwrGNAIbfWT9XgZfc0V0RSxqMssEkwTswROigN08IM4EpZ
-         fNigOZvsbFvWipBKFgfcoumNHy9/+XUHFdoywk9HHxLpKZ9ye7orGaqIhD04ZsZ4V01e
-         hKNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797031896; x=1797636696;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EgTo+B4sGfE5oetp9rwv7xpARH/ugU70OJV3n/1CaBk=;
-        b=LuusPbU7Pn+HJE7RrJGb3aTPlpTyjgFhuKfx8GYPoTqWx+1EPi46J8lEuLLhuDF0WD
-         09FCN6EZzkVoL/WgHxqAwTar9+aCFDbmn2Sy48Q85ca0Lxw5hyQONvzhau00R1PRNXKX
-         tkAapWoGVGtynqSD5OE7cpJzmCnqOb+AH0AGwwnFegtedmzHdQCgtllGllXMxku18tpy
-         tTy1gWgqHX6ua1RxDQOYO63SlbIdA+0ko8Z0m78zJ+mJmh/Jw0L3KK2uwZGItAOKDCH6
-         NRT/ODETLJo4iR7vfpVqH8jRA0j6Fq92Z3vFc86x+8W18B2Ighd1mZ1wQYc1g5X6OFCg
-         yiHg==
-X-Gm-Message-State: AB4q+uHHA2r4YFnjkdVTJVZbhSEQrnNQqPmY8C68uqgBYefyLC9+IPf1
-	fvW53a/EOAcG3qmMUPj4rxHvdu4VbW5XSupDXS9g9S0uuddI1v3KR8evRRvK0Q==
-X-Gm-Gg: AZFdTZdqyXD98jhUSVSwLWAQjslvmJpTw+x18KSqb1fueSp2EnXMKZSKRBEpD57IGWe
-	kSBENeftP/i3YQlwfv5bvAUn0Va2F5EJ9dUWEijd+ByePrtVzWNjPG1JKmNQJH3G2g9DbRcrRw3
-	mkKMmYCPdjmO5/DS2ViPjWkHk0wst8okOhHSp7U6tF9ClvnOUBmxZn5sIuIIBWPVNZr9+fOQtZO
-	vPp+az4ZqqUrtZLGo2TeGeLXFlltdlnimZbqG1huRIQiRUqQU2caIRlas2HJpTow3Ts7w5VsmVP
-	/cngAie0payKwLdaSuUAcXflIHXQOVdxsad0QALPzmJL1AgyIq2FBtbcXi6/Ov2sFB9WfnUamXF
-	TirOxVhvuVv9+Y+4iu2pc+wfFLeY5qLrlL1UFHMp0hsRDE+Ht+oE7pgauXEEWst8Cf30m82L2Js
-	ps+m+6YRBUn29TDbbBkIhe5ASHKzuQt+7DuOPY1HtKfe5Jl4rHL1zKJEyy9b0OCILG9EmzHZrP5
-	rWRtduuMiUyf5jQW3wuFeMHIFyyD/vsmBYYciTUjJ9B1hMp/73615rBJEKs/STwRavmt2HtK7OS
-	tVNFkljkyURozKdgxlHUQBcdywmE8d6XrBa4LVpgdHzUOAfIhKOzUQ9NXGY0wSJgDunkZB8SXX2
-	q7r/BIL6sz7GWXJOoWEPyHFVm1ICLOQy+vEYSH5/x3f8uZizOt7cp4/Dlf9H7C0R7EpsLyDQE9E
-	AmS1jd5K9QfeF93HRDiCaACg==
-X-Received: by 2002:a17:902:ce8f:b0:2ef:dc41:8a2d with SMTP id d9443c01a7336-2f49ac71d68mr5549765ad.3.1797031895611;
-        Fri, 11 Dec 2026 15:31:35 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.254])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d8d597csm27461795ad.4.2026.12.11.15.31.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 15:31:35 -0800 (PST)
-From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-To: bpf@vger.kernel.org
-Cc: daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com
-Subject: [PATCH bpf-next 2/2] selftests/bpf: Test a misaligned atomic on PTR_TO_MEM
-Date: Fri, 11 Dec 2026 23:31:27 +0000
-Message-ID: <20261211233127.703146-2-alexei.starovoitov@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261211233127.703146-1-alexei.starovoitov@gmail.com>
-References: <20261211233127.703146-1-alexei.starovoitov@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2iRqXru
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88E861F01563;
+	Fri, 11 Dec 2026 23:36:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797032179;
+	bh=y4JYO9E1y5KSu1JEXbsGRsO6r99c5OfjDqoWXHUX5JA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=e2iRqXruhbmFXjuudktsUUWITgc3W9LLr6b2UAq2ggLOyWASfvHPEYDgBMTsFLm4e
+	 1RkLUqJa6UNqFkvZ/5boeGiWFxLoJXQs6aZJj+AigkICojCZpY3TYxwJ11QsU0MJf9
+	 u3l6JkQT+56upbLDylqfueY0DdBCyTfB0PThhKvHZxw9TLV/wZ5wCuy/PMzd3eLgXL
+	 fy6vBJLYS6LmLj22B3xc+bFjn+m3x0Di9kurbiP8U8faX+DmUxikGFRhWlpAF/X2OU
+	 hKNvazqa3Pd0EhrrYdJlHwUr/jf78OsHWvmJUCy2rq2qzGIGUwVWTavR6EIkCWA7hy
+	 DL6Bp3gtXzM1g==
+Date: Fri, 11 Dec 2026 16:36:12 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Stephen Brennan <stephen.s.brennan@oracle.com>
+Cc: bpf@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-modules@vger.kernel.org,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Alan Maguire <almagui@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Nicolas Schier <nsc@kernel.org>,
+	Omar Sandoval <osandov@osandov.com>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>
+Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
+Message-ID: <20261211233612.GB2970819@ax162>
+References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -100,49 +77,45 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
 
-From: Alexei Starovoitov <ast@kernel.org>
+Hi Stephen,
 
-Pass a misaligned pointer to a global function that does an atomic add.
-Without the previous patch it's an oops on arm64, and on x86 with split
-lock detection.
+On Fri, Dec 11, 2026 at 10:46:55AM -0800, Stephen Brennan wrote:
+> Note that the config name is changed without a transitional step to
+> migrate old configurations. Users who built a config on the old
+> BTF_INLINE name will need to update it.
 
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
----
- .../selftests/bpf/progs/verifier_xadd.c       | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
+Just as an FYI (since I understand that it would not be as necessary if
+this lands in 7.4), this would be quite easy with the transitional
+keyword in Kconfig, in case you were not aware.
 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_xadd.c b/tools/testing/selftests/bpf/progs/verifier_xadd.c
-index 7bde3da2f36e..f5c8b7d339b1 100644
---- a/tools/testing/selftests/bpf/progs/verifier_xadd.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_xadd.c
-@@ -26,6 +26,28 @@ __naked void xadd_w_check_unaligned_stack(void)
- "	::: __clobber_all);
- }
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index c17b521b7b62..47004133d8ae 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -322,6 +322,10 @@ config DEBUG_INFO_DWARF5
  
-+char buf[128] __attribute__((aligned(64)));
+ endchoice # "Debug information"
+ 
++config DEBUG_INFO_BTF_INLINE
++	tristate
++	transitional
 +
-+__noinline int fetch_inc(__u64 *p)
-+{
-+	__u64 val = 1;
-+
-+	if (p)
-+		asm volatile ("%[val] = atomic_fetch_add((u64 *)(%[p] + 0), %[val]);"
-+			      : [val]"+r"(val) : [p]"r"(p) : "memory");
-+	return val;
-+}
-+
-+/* The insn crosses a cache line. It runs, or it faults and is skipped. Both fetch 0. */
-+SEC("tc")
-+__description("xadd/dw check unaligned mem")
-+__arch_x86_64 __arch_arm64 __load_if_JITed()
-+__success __retval(0)
-+int xadd_dw_check_unaligned_mem(void *ctx)
-+{
-+	return fetch_inc((__u64 *)(buf + 60));
-+}
-+
- SEC("tc")
- __description("xadd/w check unaligned map")
- __failure __msg("misaligned value access off")
+ if DEBUG_INFO
+ 
+ config DEBUG_INFO_REDUCED
+@@ -431,7 +435,7 @@ config DEBUG_INFO_BTF_MODULES
+ 
+ config DEBUG_INFO_BTF_EXTRA
+ 	tristate "Provide additional BTF data in .BTF.extra sections"
+-	default n
++	default DEBUG_INFO_BTF_INLINE
+ 	depends on DEBUG_INFO_BTF && PAHOLE_HAS_INLINE && SYSFS
+ 	select DEBUG_INFO_BTF_MODULES if MODULES
+ 	help
+-- 
+Cheers,
+Nathan
