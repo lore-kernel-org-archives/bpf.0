@@ -1,87 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797029921;
-	b=ng5zqrFOB1fpPaA8MrZO5rHIFqh6JdEWmOpn4K6cIr3JJqWCLkliMfSHomQY1BZ1+gM1
-	 CppvhXioUBYLS2fhgCbdl/eeyZ0x1y9C6oghSu1u27mi1jG/nU+22ccsEeXExnnNMLTEw
-	 ly5VM/Ti59OZNQupxYdI0dWkllCZBjnl9W+lyOtxScPa8/0CptnACd2Tu4thoskALPqsx
-	 foAcKxmLcllXUfpzxPJKirvomfMV7ezczIYBL7/BAYGLSh+jNWqz7XXdNK3pqWHcuh8n/
-	 gETq2YunbicOTk3yBf1w6uz1b6GBeyjkiy9drrsLVY3X3njjBAYEdaE69NdvxSKciow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797029921;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797030435;
+	b=s6kgRsZAiO+LRiZgDt9GkQdEoMGWQFfDSGJ1aJWswTpRZV3S1kivAHi8MIHX9D3xdpOU
+	 UeCtyYNpm4lLQczSFuCRzCfGCxOEugCHfjhq0Vm0u2ZidePemIhPT8eBd7UdxdhyhwvDm
+	 89yEMubAh1bInPdbNx++S8EZ7y02CH1DgnrjEAMiSTgpuYZC83bc55noIBXrOF4R/2RaJ
+	 PDVA8NNaa4UNij1vlrwlGgOW7ZuEyMPkiqDpt1HzQKHLH+M/IqqPe/r15zOWE1JFvS1ND
+	 zEWufhJjPocqsfdV5ltzxh6315GPu5n6OrKusFwB6mnNN2cxCE4iMosiCX6njNegcTg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797030435;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GDyFAZWzl1HQq3CPzqZfLXs8t5uyE+5TshHCy0O8eA4=;
-	b=Vjg47oVrNHUH5Q5MxkkhrkukIM5GDrPiCr0nH6uQ27ANT4OIa8UvS/sVYBVZyQbnRWL+
-	 vxocy7urY6uflFQfioVvdWF2ljEHF5fDTTKd30BW4U0h98t8/0Np0uXVrBTiIaI6fYYK4
-	 k1AvDLdKUsdMwE77MZ1st8xlc6TIqLSUQV2uYzfrxdBLq2jWdGbmkPRGz5Oc9ejxPPBPn
-	 EIqFXqf60SmZUdQI/CaV/uS0UYDThA0ZbdsYmeywaYT/nZsysbG9KKogh86wXRskYxnv0
-	 j7aujljo6pWmITax+bjf03qSBXSKGN5sAwgSdtO7LwNVhCU/sWVDIPZjs9xAU9SIVAA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=evMb6PtY;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MpBhELa3d1Xd01bV6kvhZJ+uOQIHwOjDHIU9tp5yRTQ=;
+	b=ljdls17NxIYZfYTr9E7zgOoWDP9k1C+E9nKEYLdnoLieykRcLXGdxJdZHqFvWIuzivOq
+	 iB+6uTAUU4xzF/suO6dIkDtu4Z7HL1D/21FMdn/HQ9LKn8EArhABAEECnV4WoPJMDKAto
+	 An4f2k2mGBHWSNhX/mC3NtGv8Cvby9aDRvldjNgy9uDgbPgKhIAEUCysxaqpvqvsw8WkN
+	 DB+xfxaBAd2AGuzsaoEtnmTtqZpxxQIkHlx9ZGQ8gAV0fUX0M80H5Q4rTainQrIhDabdQ
+	 c9agpl3J9vc9kCDkQCWiSc9nBLnfgMoCOe3KYg6nLBm9jGobCe8/dORg3ZKyoZluDZw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FkxCOGOd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 042AD606A31D
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 22:58:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 042AD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BDD2606A31D
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 23:07:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BDD2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=evMb6PtY
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so16403755e9.1
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 14:58:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FkxCOGOd
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so952266f8f.3
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 15:07:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797030433; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qA+J8YdVXqh+dJlA/+dQbMFjOuPlUDC7Yy6+gz/5AplnKELdaw49e65vpas44xsgCn
+         b0LCCudwgW84+I8AgpdD5qmO60+pw5DLNW0QzOYcYi0wD+PDLo6vL9LAcDUMK5c1xCdg
+         6K4ppPi290kE//gKA1vBUhrs/9XIzAztpb8bOhrPVQ13sMirrnMRx0Srg2/owTnRODu6
+         s9xda1c6oruI+rbL2nmqcGsiINd8rJF4LZdpGM8wXzQ8v9pMgNwgPokeDSkm+wypjVF3
+         C5J6jUcg+N13Lixg1GZQduw/mxkaGypWZimSiSfeMj2BQF0Lrq+3MgHRNVSHDpAoHdq0
+         WVhA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=MpBhELa3d1Xd01bV6kvhZJ+uOQIHwOjDHIU9tp5yRTQ=;
+        fh=pcwb7StdxtC3eAW/QOq7Fl/A+NNn+Wobou4JnqC6qE0=;
+        b=FViVetxG+JX/fLRjZwqB95LHzct9xSkrB9RN8Ogx0gsY9DjFo11sjkGTuDiSAi8P1i
+         A3jczjPU824y16FThZhGzhNkdkJJ8ESEZtDLhMoTcqhktTvkTkouJS3d6Hz9eGJTFI0N
+         K9KdKsLYc75XsZMdopVIFcC+Ot5UHrQHV1o2/KmBJC+uklIye+BWPdukLdldNH9TOe4E
+         HUnh8aYB6KZ9vNa/gLnFcoKAtba4fAryACNnhFHtnhkSDIPwkU/Dg4Sg1nbsufHYYngM
+         yNs83co5obSLAyWPRZCIZpjxWeTiUhlkpLNAw2vkK5HVSLw63tcZU6aIOp30VFWkY17l
+         BiXg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797029919; x=1797634719; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GDyFAZWzl1HQq3CPzqZfLXs8t5uyE+5TshHCy0O8eA4=;
-        b=evMb6PtYkdJ5v92JXLrzDx3KUrIDOyj7dp4iyzhAkLXCxk1T8TVO4CkjK7SUFYv/gX
-         0kcjCODpyBgxuMMEs2z3PcKZABMceubiaGtFbim8x/xc4GgLStSSPH2pu2+W/mWWkk9u
-         Esio0AcbP/Fhz006vKm+wcVAE028t24hWAPhHtVAtgrFqTu53yMLWesYtCNiPSF/IpFM
-         youovIaZGI/lk7CXvNpxsVDu4+BTXvWF1s2Pvw/U80JCN3NCl19zqg4GDVALR+TBs8vM
-         c4GRINtAoNgKre3m7e2yOJceAiewkQwtPnISZglOtyyvEcbpN2FG6TmbOr8BKGLH1MHH
-         TbGg==
+        d=gmail.com; s=20260707; t=1797030433; x=1797635233; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MpBhELa3d1Xd01bV6kvhZJ+uOQIHwOjDHIU9tp5yRTQ=;
+        b=FkxCOGOd21avqxGkMClvdyo8pjWVtfpkuGiHMN518cgRATaTyOgEbl7fkY9PGx+Q5v
+         0hLgO4IJqDUCMBbRcVWOzDluklfoiH61eMuqTRlxUbuTBCVdoHl4Zj+CqthqKdvhOY60
+         QxA/2NGu5Od2+xDxigjEiYYXR6jeZzS808RCkysNgkeEWcrJBlbUZh1yJSHQ6U4dp97s
+         kSnleT70btv800Q6WFfTRRBAfA1/+ruxih+g1mOxUVWa6/877qogVJ6Q/JdwXm+aVJla
+         RZAjHQ1Wb3CxLTlK7eekBspDO9Uko8o0IMwz+a/yFFMPQL3xUVcjfcWMcDiZG9Ue8PP4
+         ZRhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797029919; x=1797634719;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GDyFAZWzl1HQq3CPzqZfLXs8t5uyE+5TshHCy0O8eA4=;
-        b=M/K+ugFGPVKur00f4LhLiTV5dlR6V8jLEZYy8F8fwdQv1Ysn6rm1aAgr5PKnB+0C3z
-         mDeZ+yJ/1Dta9CmHzjDTi5tlBFdd43ycBM4WsMwFYiIsfptfv1L1rcmV2GVBwuORLAgS
-         CCeUTY7D52Uo/DRgPUj6p6hTaX8Pysm9FNzWUlbdLMVcZb8hQNNFiZ0fSbtxuxDAfjks
-         YQm7Usc3kPhJoxqVQYIFhU8v66+NeManoqEQlWDV8zMwyLFE/cnPZDIfjeX4TM8AsYcg
-         5TWozorPWHYAWLzn45IPXNasCtaVJ1CELagzU2LUgmSJ8VgpaOfJSectryFJzBKRrpP1
-         J+Dg==
-X-Forwarded-Encrypted: i=1; AL+hErG9ozcQ9weTtYLp8s7qFZRJNAS7P/CHCBPbhrkVjhfap0UfIwFFLjySTj6mFQS5nZfJS2g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/FsPHmPc5mZQ//VQZhUjuCZu75tBul2EOMkDqnYtUn0vYqgYfU
-	45UbIJuefawI9x3MUsomi8MTB2aGY08rmXbmz1b5+FIG3LkGrTfMtHDvVMcksbRh7Yc=
-X-Gm-Gg: AZFdTZe9ythzEqfZ5VLktwd9UgVI8LTAW824U70z+wiuoZ/XDxN7pS19zHk7D0Fb+7c
-	rqdEwca6pg0GbrFaVtJ6FD9g8OibKEZtcZ8TSrlojlohnefUMcrpwKp2E8aqMHiBvt0gVaE3eWl
-	fAnNdUllMKzxQXftyZwuMxKUMzms17B8KeVaAC1/MQrNlBs4dh/P5u3v3lQ9GlCx0yjrqwElTvU
-	mp7k52PhWhwoxXCET3+oJdvCFpiemA+F3g+tb01exEHPabghv6jg8O0u42JaJcn9VZUWxHBDvyk
-	Y1v+wAI4UoBX95J1/e+XeI6FdFZTa+9NFv5otEc+q5rC6R4/P1TknzLM+w7cM1Zae1JvFkvhUDO
-	a3IHUEYX9DSJz0VEioDXABT6gzvQFVEGMj+C++g3XL7c4Hlw93QJKQg4vTYNPqwdILVfXCV4YLL
-	vhrU9iQhamTmP/whs/iPCL5ilbOgxikCcDn6CHOP0f8C4CTmUbuxiwsjqReFv6EwV4lDhrRUTRM
-	gxPpkWiIKa6KRGO1wU6V07JJewJhbKKBeOwpt9qiQD8g8xR4mVvNUpIOeVu9GLTyjcgEfIPNcc6
-	Gt34l53QLD6fRbGN+Q//5gUyyD4qbgr5J+Fo6c6nQgHVtYoCC0ZH3mDylK4U
-X-Received: by 2002:a05:600c:310e:b0:4bc:2ae7:6d9f with SMTP id 5b1f17b1804b1-4bc2ae77037mr70089565e9.24.1797029918886;
-        Fri, 11 Dec 2026 14:58:38 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e33f6ee10csm7938770f8f.3.2026.12.11.14.58.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 14:58:38 -0800 (PST)
-Message-ID: <792a37f9-147c-4215-8b47-5b4480140304@blackwall.org>
-Date: Sat, 12 Dec 2026 00:58:37 +0200
+        d=1e100.net; s=20260707; t=1797030433; x=1797635233;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MpBhELa3d1Xd01bV6kvhZJ+uOQIHwOjDHIU9tp5yRTQ=;
+        b=2o0pFLFtTVL5wVjzoKdMV5SVKqtpl/Bxt01O/NqT1U+qDfTOGYTWt6H/4ModF43QnJ
+         ugsZ1h4QknMMVBvUWSP/fnU7Ir8GC3OYVQDOvqBSIyk6QEwavSKnA5GX/2J90a+ToW6t
+         gS6uWgpO7cKGMQ+t9C8fH60wZ49XQrCzIIZnaGzc9R/fYp3NmBKGC5LjlWgrsM97SuQW
+         M8VRajzvRoc8QDBqrKGVHtDHLssVlvbgjRRVJSw0SAuHyNZpl5+ay4YNOXURiM/2dNAi
+         88QYWCBFYGbKQ744fON3oZ0nodgX9aEc44xp9fctqVnKWfA7dctWgYNImEp92ZTDFv6g
+         snVw==
+X-Forwarded-Encrypted: i=1; AL+hErGRjUoeSAFxNyT8gw8B63f8tbWGq4RRddyz9uCSoHZfwm1UUHi7CroBnuuotLnMT6qp5+Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHX6cUPV5IL5IrDsSdvuNMIyq2wvikLfz+61cNYUiVYHsVq5QKu
+	I+Q8sgNOCqmlU5L+x/+JB618tqCk2PFmFRR87rr9dPWhxEC7HZzZGR5XwudA8VkFaqfRYrPe20y
+	AFz5DV/A5R7Iva1Kn8htFFdjXKJdpnCg=
+X-Gm-Gg: AZFdTZdKFDQnGUXom6VgTyrE9eoYqWK6z8VwJvpJ2RUNIkDSp3stA6y8GqeYeVzPa8n
+	pK94r5qoigwvwepMZ38Zb0LvtCxrzIrU/LbWJw3vmrF87g2x96yEVUsNJMHO+zgx2TAMW36BcE3
+	roOTUm2yXP2M/Ow2gMfhAzsKDF6fPUa1DYzf8CQ7NhN6S61HEgQImnJ+1ozDlG8QAEnI6XpHcOx
+	dNxOY5eXwYFpLwRsxJywJrUSHlgnyFNDRk+eEntU6vX9HQ5NZswKv+B/2fEP1jTQYnugY9OSfMP
+	7Bnc7G0zJsCnZTadIGIy0PTbHivUnTQluhzCTgQrLTNX8VhPLM8sSbG+LqtBcnfsCv06i9WC1jc
+	5et5MIINJoGN/rNEuOgprNbNhySGe9TB04uNdQf9I15ygBAH0ece66kT8HY755HwSv56KcBp9Ym
+	kCAiswOpp1BORQjvdkOeilbrAv+heM/ZVdTU+AJoRE
+X-Received: by 2002:a05:6000:490e:b0:4ce:31be:15d with SMTP id
+ ffacd0b85a97d-4e33ddecd6fmr8539038f8f.11.1797030432413; Fri, 11 Dec 2026
+ 15:07:12 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,89 +105,64 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 00/15] bpf, xdp: multi-program XDP attachment
-Content-Language: en-US, bg
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: Daniel Borkmann <daniel@iogearbox.net>, Jakub Kicinski <kuba@kernel.org>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
- <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
-References: <20261211123044.4037985-1-razor@blackwall.org>
- <DNI7XRXJC8DD.1YDP0NO26JNQQ@gmail.com>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <DNI7XRXJC8DD.1YDP0NO26JNQQ@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261201230247.73877-1-andrii@kernel.org> <20261201230247.73877-2-andrii@kernel.org>
+ <20261203141343.GA3019743@e132581.arm.com>
+In-Reply-To: <20261203141343.GA3019743@e132581.arm.com>
+From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Date: Fri, 11 Dec 2026 15:07:00 -0800
+X-Gm-Features: Aa3M54oUAUgHIKX3mIZauGS0XHYedFJkPloUwbXWThFMRhXPjyIWduAxZaoVxhA
+Message-ID: <CAEf4BzZw_j6eMiU57ORewuEYcyA=BSgzQM_8_t2hwg+TsBcPfg@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v3 1/3] arm64: perf: Don't report the caller
+ twice in caller-regs callchains
+To: Leo Yan <leo.yan@arm.com>
+Cc: Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, catalin.marinas@arm.com, 
+	will@kernel.org, mark.rutland@arm.com, linux-perf-users@vger.kernel.org, 
+	peterz@infradead.org, jolsa@kernel.org, rostedt@goodmis.org, 
+	Alexei Starovoitov <ast@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/12/2026 23:24, Alexei Starovoitov wrote:
-> On Fri, Dec 11, 2026 at 04:30 AM Nikolay Aleksandrov <razor@blackwall.org> wrote:
->> 7. A JIT-generated direct-call image, built in kernel/bpf/mprog.c.
->>     Calling every member indirectly costs a retpoline or an IBT/FineIBT
->>     check per program. The image calls the members directly and stops
-> 
->>    programs   C loop   direct-call image
->>           1   17.7 ns             9.6 ns
->>           2   30.0 ns            13.4 ns
->>           4   65.2 ns            21.3 ns
->>           6   95.1 ns            30.3 ns
->>
->> A single legacy program without the wrapper costs 3.3 ns, unchanged by
-> 
-> multi-prog xdp prog is a neat way to implement mprog,
-> but do we really need an image? can you benchmark diff below?
-> It's a loop over progs, but it's simpler and maybe perf is similar?
-> 
-> XDP has the dispatcher for direct calls. The C loop uses it already:
-> 
->    act = __bpf_prog_run(snapshot->progs[i], ctx, BPF_DISPATCHER_FUNC(xdp));
-> 
-> But nothing calls bpf_prog_change_xdp(NULL, member).
-> So every member misses in the dispatcher and takes the retpoline.
-> The cost of one prog, from your numbers:
-> 
->    call                          ns per prog
->    ----------------------------  ------------------------
->    dispatcher miss (C loop)      (95.1 - 17.7) / 5 = 15.5
->    image                         (30.3 -  9.6) / 5 =  4.1
->    dispatcher hit (legacy prog)                       3.3
-> 
-> Also every device takes two dispatcher slots: the wrapper and the image.
-> BPF_DISPATCHER_MAX is 48, so one prog on 24 veths fills the dispatcher.
-> Today that takes one slot. With the diff below it takes two.
-> 
-> Lets add the members to the dispatcher.
-> Then the wrapper can walk bpf_mprog_entry like tcx_run() does.
-> No need for patches 4 and 5 and the snapshots.
-> 
+On Thu, Dec 3, 2026 at 6:13=E2=80=AFAM Leo Yan <leo.yan@arm.com> wrote:
+>
+> On Tue, Dec 01, 2026 at 03:02:45PM -0800, Andrii Nakryiko wrote:
+> > perf_arch_fetch_caller_regs() sets regs->pc to the return address of
+> > the function it is used in (CALLER_ADDR0) and points regs->regs[29] at
+> > that function's own frame record, whose saved LR is that same return
+> > address.
+>
+> > Mark these regs on arm64 by setting pstate to PSR_MODE_EL1t, which
+> > exceptions taken from the kernel never have (the kernel runs in EL1h,
+> > or EL2h with VHE). For regs with that mode, kunwind_stack_walk() steps
+> > to the frame record at x29 before reporting anything, so the unwind
+> > starts from the LR saved there and regs->pc is not reported.
+>
+> I tested this patch and confirmed it fixes the issue.
+>
+> ...
+>
+> > +/* PSR_MODE_EL1t marks these regs for kunwind_stack_walk() */
+> >  #define perf_arch_fetch_caller_regs(regs, __ip) { \
+> >       (regs)->pc =3D (__ip);    \
+> >       (regs)->regs[29] =3D (unsigned long) __builtin_frame_address(0); =
+\
+> >       (regs)->sp =3D current_stack_pointer; \
+> > -     (regs)->pstate =3D PSR_MODE_EL1h; \
+> > +     (regs)->pstate =3D PSR_MODE_EL1t; \
+> >  }
+>
+> It seems to me that the issue comes from a mismatch between the IP and
+> the frame pointer. Could we update the interface to pass them as a pair?
+>
+>   perf_arch_fetch_caller_regs(regs, caller_ip, caller_fp)
+>
+> I've read Will's comment on v1, so I'll wait to hear which approach he
+> prefers. If go with this version, please feel free to add my test tag:
+>
+> Tested-by: Leo Yan <leo.yan@arm.com>
+>
 
-You're right that the members miss the dispatcher so the cover
-compared the image with the worst case. I measured your loop with the
-members registered same setup (ns per packet, 1/2/4/6 programs):
+Thanks, Leo! Also a gentle ping to arm64 maintainers, does this look good?
 
-   loop, members in dispatcher   9.0  13.4  22.1  31.1
-   v1 image                     10.8  14.3  21.8  29.6
-   image w/o redirect clear      9.0  10.9  15.2  19.0
-
-(note that the gap grows with the number of programs)
-  
-So against v1 the loop matches but v1's image paid a call to
-xdp_clear_redirect() per member. Without it the image costs ~2ns
-per extra program against ~4.4 for the loop (the loop goes through
-the dispatcher function, its static call and compare tree for every
-member and it depends on free dispatcher slots, once those run out
-it costs 15.6/26.1/47.4/69.1)
-  
-I think v2 should keep the image and take the rest - the query reports
-only the links with no mode, BPF_XDP_LEGACY_PROG, the query helper patch and
-the CAP_NET_ADMIN check are gone, xdp_clear_redirect is dropped,
-XDP_NEXT is accepted as the bpf_redirect_map fallback and the
-chain is freed when removing the wrapper fails. If you'd still rather
-start without the image, I can drop patches 4,5 and the snapshots and
-bring it back together with tcx/netkit.
-
-Cheers,
-  Nik
-
+> Thanks,
+> Leo
