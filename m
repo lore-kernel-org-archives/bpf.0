@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980431;
-	b=tC9NwrlwTN5/glIYaOjWi1ONQ7Q9z7fzm+OzFcxcsMPEK75EBuP7qBynCW9c9uXKcWbr
-	 QptbsUR9vyna1qu54wFyITnZPHJ2pmMYKgSDUZJpqlcGWDD6MRYK8WxovxRA5zcJsvECa
-	 W0IbApJC/J/Apj1tSKYGW30XMlaVxoXvDvBdPcgILlXzWp3f+CBd4fOgGRM5UG1RfgIc7
-	 l9P3+a1JioD5pNzjgIawPqKHZ6qA+jBR7bSUh4I9PUSF54fs60Jj5CYtVj7Kwtky4dlme
-	 KD7bpeolp5fVb5FjX1XEksFdccI+EE8LjPSdu9DxUTwf8tgu37vcYMjXzH/se4D5mWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980431;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jEIypB5JT8Z1yudhG/FlPk8tJemGT9g04zuSduVOwXY=;
-	b=gQrN/Hwe0yGlTlkju/7uwC8B27wzt8F5ii8ejAgKGh33kMgMvH529o6UNFLhzJtrTAZH
-	 /fl2LbFnZEOTQ0OZL4TG6Kp/kS6hXHq9uhwavS1objssT5zcYTyXNT6ZairNFkAz8ZlcK
-	 fUiQd9gp1OP8UVrQarn0dReJuje2KthfOvgiaCnZW4LPndmE14oHNkH5//RTXddfD51hA
-	 EzO5YGH8l1WgXnJwuO1TTJedMBmg9CcHDcyi64MJoWywbUrPidMuTaOWs2YyZSapSka+E
-	 0fj0QkqQFDhlF/SeMGfKmEvE1it4c4YjkuSwK5dCpIwffRs+sPfmKtiWj6cQMMLFEtQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBx42KSt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796980949;
+	b=alcfwbrbyAcSJjApIkakHSwrFoM4bfjWB422yQxn0LSR4YCmubMcMO4wilACjPAeltBp
+	 aa5T0XfsZqKQVQEJ+9c2k8o8rUsbDyQ4k3PsGcEGTegg148mdRaJTIv6FQNEivpbaGkic
+	 HURn6GPxpjSqUi6sssmV79f1TQbpfTKAhwCBI4uPus06Nw9g3vfgWKVDBCELhTMUNii7u
+	 8qwhUxhvzByispB/KVRAcD2T03G3WU07PWM6YW4Z2oHSMH7uAEVK/Jwf6SEdG/bfbSgsA
+	 vzabSbapiV3PSTVqT7d3kPKAvKELfDd/pslp/Pprff3ketg1PvK5sN35vfNcPy8O2WA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980949;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=Gd3YkXEhkOmOlgEfRaYq4ORaCa2YGkFNJCpq9AXRdpA=;
+	b=r4y72QBUn/0FNRORPMUokVCNj8/r1v5KeQigMPMbeeMiasJ9XyLQNDJRz/GaS3flw+zk
+	 4hj8Cvm5YBG02nKikPqjVALo/AOBo5SmXQm55Fn9IcvwN7xFjX29n6I3vp6Yp07AddOgI
+	 YNiYeHBIpxri8U3/D4JMnxyFYEElAtVWb8ZAhgBNsrDAce5p7tZqE5EElyHemEXw/Hzvh
+	 PY8CpYK7QAvNyLEzYp7TUecIrjHHkYqBfP5hzboC4sdPX7qrQhyKG7ltt1d9IgQ6kCxoe
+	 U6U9xXIU+KLIWpr9Mm177tsx1LTays0Una8BKpuwBmnLkkipLEhGExWWm/X6czTW39w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chODC2Su;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.47
+Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62EFC606A33B
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 09:13:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED3DC606A31A
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 09:22:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED3DC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBx42KSt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D69F1F0092B;
-	Fri, 11 Dec 2026 09:13:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796980431;
-	bh=jEIypB5JT8Z1yudhG/FlPk8tJemGT9g04zuSduVOwXY=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=KBx42KStoSCF+JIzSSao+GyzoaHd4EzBHvDrwnWFioxr8z50fl8LO2n1W96lXtxsB
-	 j1ljZfFBtqzpxtfiARibNbEFucojp2+xBwEn6PX3wQDBKNWw0kr9nXD+csKEa84W1w
-	 QurUmIK4nHfbsdBCfcATLC3Uak5KOznxWZ3oulviO4rqFHIKptdudnbrRqjMeNKM7l
-	 21dd12+Lj9aE0/VUJzewk6A9jtZ2UqQpwuigNxsVQsL1vVh5pEdyieYDejq6nCgknk
-	 qyZS2iYV5ZUto6paHXrWF/0NaU8gjtjXHbCjQKogJSyt+CdwtHzCFct4lYmgvO4IMD
-	 olk1/Kp2e64qg==
-Message-ID: <sashiko-outbox-262970@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v3] bpf: Report RCU-tasks quiescent states in
- array and hash map alloc/free loops
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?RWlzaHVuIEtPTkRPSCAoc2h1bjE1OSk=?= <dreamdiagnosis@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261211085720.3408761-1-dreamdiagnosis@gmail.com>
-References: <20261211085720.3408761-1-dreamdiagnosis@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chODC2Su
+Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-86288992de5so304869a34.1
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 01:22:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796980948; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Riq7dXPSd0EBu/ULOlxdcmmMsNYiZxZO1GicBOfHuLw2uW7VxHZZGf7Ge8Eibl/PDD
+         LnSejkkIRAw1osTUUiAEwuzYhPQss7IqByQJcEcm2Py59H1kheWgu1WZWG793VbULyH/
+         ymGoo38byq6lbwvHRZqY/jGYi422lS8hpaRC7x8keCdSfzbRqOIAUtH9DpBB73IWPyDr
+         doxYiwQ1vXud0y/jjVvgBD30ZOVYbKScXURDO+imEoeY5T4FN2/QT2czm2UswDLhBbXu
+         W5ij/ghjDt/oBHOlrIskJTEflVY5kMqZ0+QgFefGf/iCa4N6IXPahsKsjrta6nMYg9L/
+         wcaQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Gd3YkXEhkOmOlgEfRaYq4ORaCa2YGkFNJCpq9AXRdpA=;
+        fh=uA360uvxR9S0K/Y4Lovo7aIaGlBwzVBnnb2BKWupr/4=;
+        b=cJQfDIOpqovVUZMu9ar+ArhiTFebhFEyWud0y3CMjj0tbtSdttG9HBKaZvCGvEQdni
+         PzOsuAg4ozK+vwfbQFrgpc7ZPmrPzrCdomNfhNb3ScI6IjLHNXZSHc4RsqGXS3pYlhp8
+         xqQAzTdqO7yboLjHB0CWQSJEInu1k29D7slrVcVtHbsMjVdBx0CPq/8Nhax4HRZ6eTWt
+         4oP2VM4h5xX/CBbbX3SS9vijnngmy6nEVUdoZ2F2j2sIvfpT/rmbUlwBQwfVroDxbZtJ
+         XRR9bvvgf2bOC5KjHgnOEsK3oGpfHZTwOo1I6h8qoAAvFmtP1ckG9pifQ2V26aFEzcqP
+         8A3A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796980948; x=1797585748; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gd3YkXEhkOmOlgEfRaYq4ORaCa2YGkFNJCpq9AXRdpA=;
+        b=chODC2SuIB3Xm4sBVlWS/9vXFUFfTlWrqwNNUpK0P2eG9OEmKPOhIa8nvIasz7aQGV
+         cUiToQLnkA4lIFHgdi4B/xBXU3k5vegyle27X4cvtuupqzIN5RgNrk0raSFzhfBoZLTD
+         3tiZN/zJTST1jMpXqwP+N0K3rKQ6DZt63x9qZ5/JxvzNkxohQIZHuTxhPAYn/wIpYXBj
+         kJSmZMHr/y50XTR/v3Q9nvzpYHfytb7lJ1MPd7LqDZIsjwwtZwILaqGuUiodZTwn/Nhu
+         O0NXga6csAl2xDp4JeVwaCUQdfEWwgJaEqOvtm7rPRl9uYvIFWjUr1eQdFdFMeF3WT3j
+         Ynpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796980948; x=1797585748;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Gd3YkXEhkOmOlgEfRaYq4ORaCa2YGkFNJCpq9AXRdpA=;
+        b=15tIJFiVUQHlFrTKgSKRVcyqJAvxdE1QnV3ldcag71Nd+JCHnRES/Bfr4gbR8ni6ZE
+         3nNKuI4h7+poZ2aiXfPM3StakpoVr5S9yo5GFMw+z8ilBq9fuk6Rcqg0DL85IHYd4l8a
+         LTQAZqW6HTwLjvDz3HPBWZ/+6QdIUr5WdmDArQlc50IaHhm0FDahh/y/HHGY+X7KPFG0
+         6MNHQKiAoWa1E468a6bhLObBLcuyMvP9zmnIW9W5qIODZEOYOwLg9Dg74K8TAJIhwpfv
+         EIZ7ft7/b+ay0439/2LUeGgFGfMzLOdiaMfPHlnxqumvU/bZu0zgDp/M9c+3Opa+s2c/
+         W2cw==
+X-Gm-Message-State: APuU4Z8x9SASWfX/+owLXIhDWX/VJGvtkVSNnNf/Q6xoADv4RCGhmjgM
+	NJvmZu5wO0IH2oXBeoxm2hIOrXmcoKjAFJOqJGq4yYN9nKDfM0Fab56J/QNEOKYfpXpVCjuf3VD
+	l1h+hFW4JTD8tV1vz4HSAa9uOdloQfG0zWCpKC/dsRA==
+X-Gm-Gg: AZFdTZdS91evTXKSiHLB5OofCVwF2S5kejgqI9C0i1GRU7vRnnEvcEgp21vjOvyIq7w
+	7ilBeI3b9qFjkOuPUw5jivjnjt/PBB8q+VV8VjnPbg2Ofv0pKc8NEJcA0GylQuQ16dxIDz9E1yf
+	KK20HxNvnmihWKa69Y5yOKmII8/z8iOJc69mbvix3uw9WtEHPh8XMhdk2Gkv33H0yynLtWiXSdR
+	EcjA3o3V8y7LE6ln5pQzR3jNahUsIfpmcSiVAkq9v7x+57oDbrG66EGoHsMMJJzwLmQkRBPqiK4
+	TTMWdFcKBYY3TnCaT9ppq5ZWEq0+W7psklMwAqQKhTytwb3zzWM6TimwW5CXOIDMnzKKHFWysW3
+	wetHtdJVokb0hN11VZHznm+cPppkIvxS5E3o9pHnPsjIb4+ngWVttb4nRPR9kWPV0flwsjA==
+X-Received: by 2002:a05:6830:25c1:b0:85f:6f:6c39 with SMTP id
+ 46e09a7af769-86460853311mr765554a34.13.1796980948005; Fri, 11 Dec 2026
+ 01:22:28 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,71 +102,22 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 09:13:50 +0000
+References: <20261211085720.3408761-1-dreamdiagnosis@gmail.com> <sashiko-outbox-262970@kernel.org>
+In-Reply-To: <sashiko-outbox-262970@kernel.org>
+From: Eishun Kondoh <dreamdiagnosis@gmail.com>
+Date: Fri, 11 Dec 2026 18:22:16 +0900
+X-Gm-Features: Aa3M54qh6SAf1n_lZY2BMySjiWX8cLBWcfEdDI_7sJmhX4-0gxR3F0Rj2qz-L_c
+Message-ID: <CAMyJkE+gN2SaoREcapOAQ3cGoAe0QUcQLKekGyn06oPH9+FigA@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v3] bpf: Report RCU-tasks quiescent states in
+ array and hash map alloc/free loops
+To: sashiko-reviews@lists.linux.dev
+Cc: bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] bpf: per-element rhashtable stop/start causes ht->lock thrash
-  and O(K^2) walk
---
+> [Severity: Medium]
+You're right about the lock cost,
+so I'll batch it in the next version; the O(K^2) part shouldn't matter
+in practice,
+because the load factor keeps chains short
 
-commit 7981d9cc9fc8d8e15f5469ed712313dffc78c480
-Author: Eishun KONDOH (shun159) <dreamdiagnosis@gmail.com>
-
-bpf: Report RCU-tasks quiescent states in array and hash map alloc/free loo=
-ps
-
-This commit converts array and hash map allocation and teardown loops in
-arraymap.c and hashtab.c to call cond_resched_tasks_rcu_qs(), and
-unconditionally stops and restarts the rhashtable walk after every
-element in rhtab_map_free_internal_structs().
-
-Link: https://lore.kernel.org/bpf/20260715215314.44423f47@fangorn/
-
-> diff --git a/kernel/bpf/hashtab.c b/kernel/bpf/hashtab.c
-> index 3117339da751f..c2dd1387cd439 100644
-> --- a/kernel/bpf/hashtab.c
-> +++ b/kernel/bpf/hashtab.c
-
-[ ... ]
-
-> @@ -3380,11 +3383,9 @@ static void rhtab_map_free_internal_structs(struct=
- bpf_map *map)
-> =20
->  		bpf_map_free_internal_structs(map, rhtab_elem_value(elem, map->key_siz=
-e));
-> =20
-> -		if (need_resched()) { /* Avoid stalls on large maps */
-> -			rhashtable_walk_stop(&iter);
-> -			cond_resched();
-> -			rhashtable_walk_start(&iter);
-> -		}
-> +		rhashtable_walk_stop(&iter);
-> +		cond_resched_tasks_rcu_qs();
-> +		rhashtable_walk_start(&iter);
->  	}
-> =20
->  	rhashtable_walk_stop(&iter);
-
-[Severity: Medium]
-Does calling rhashtable_walk_stop() and rhashtable_walk_start() after
-every element regress teardown performance and ht->lock contention on
-large BPF_MAP_TYPE_RHASH maps?
-
-rhashtable_walk_stop() acquires ht->lock to link the walker onto
-tbl->walkers.  rhashtable_walk_start() -> rhashtable_walk_start_check()
-acquires ht->lock again to unlink it, then rescans the bucket chain from
-the head of iter->slot to iter->p to recompute iter->skip.
-
-On close() of a populated rhash map with timer, workqueue, or task_work
-fields, this turns lockless O(K) per-bucket RCU traversal into 2N
-ht->lock acquisitions and O(K^2) rescans, contending with rehash workers
-and concurrent walkers.
-
-Batching the stop, cond_resched_tasks_rcu_qs(), and start sequence with
-a periodic element counter (or need_resched()) would report Tasks RCU
-quiescent states without per-element lock thrashing or quadratic walks.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211085720.3408=
-761-1-dreamdiagnosis@gmail.com?part=3D1
+BR, Eishun
