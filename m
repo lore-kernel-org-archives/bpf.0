@@ -1,79 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796965008;
-	b=AIyTLt0fD7EC+4CNgtCiKTCW/xKrOWJAiLkXTIBKtXW6DKFtyu1LUkhaSN7bKt9CJCKL
-	 TeIH3HZKoGA/NVuKo8GO/3LkkONnxooq8AD7wh5upbeMezwc2SDSeSX+LwTR+MKcC/vLp
-	 APJL2c6xugnwPMkxQ1mKUQLk5/vuZ2c5EFx1Li1g8WZrtgzA9EnF9Wgb22ibF18UmaTTy
-	 BskotcaE3bK+/j6a5OmpKiBJhnH3Ih6BwCxhztyTsZ61KL2pK6GB+6EcpXYoNMPkonxlP
-	 dHpBc50I+huiuzTVVNAI8xmgP2Z0iZ0KzNvhRWmNJVyo+4DdsSWXwglrphZvxxOkbfA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965008;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=qRXKP02SfQu4tc9Va1/tETHmXAq806fGF62l6/vaPgw=;
-	b=fzm3Ioj7CYGqELM1kY2IAalK28DxOxIakCSAlA3kOpvKOjruuIYC50g2Lwjh7uO3KHMI
-	 +qvkSLYGsFirlnW7R9383Itb8eGbmjMsRlst2T+ClTEfBlQzxqaZXRHQeJBfs3PVn62BS
-	 MjQGdwNaH6yCm/+Gj30xJQf0og0aefmGQmRw1eXZ7CFb8AQFrkBrOOjeJ8nBsAyE2nCbL
-	 +c0l9jw5UoTMgP4xGkTqO+xdmbxPRIQPdEKx02MSiMXj8I7TEmogUa9wVFjzGzFbXibQo
-	 qR0W1UpdMV6MF/3NOLMso8oYJxz3W9pIooHsWTJ07hUglmN5QeP3NiI6HiDMT2LydzA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnM85yzZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796965025;
+	b=LgxcxRv3iosrd/EVkY/DE9BZxjmboKdZLNNsOXeY8Mt5WfmrKJRvnSAjLfbEz9I1Jyp7
+	 A9Z/23guTv6qheVE945S7X1FvVpUnP5ot3uegpN8gnkagjYvw3uBviV0zTmJQm1H0ntfD
+	 06wDt7To/pM7pF1xTn+jlrb8ll8SFQPFxDjyjqPCQ0NQjli/gK0xCEY25WdN1IKNt6vHl
+	 cWiMiQ4rfOMBbeTuzT6pbe/uH+4E/NWT1505dhY640my1ZmXKlj3qYCcXJWNv73yOQAOI
+	 LSRlmR++BufliAfr9f/ors0MGgFOsTKjDA1tsHOt0aFNbkvSKSQpI6uifzdUhm6DxrQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965025;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=BxNE0ZNxoH+9IEjNDNGTxtu13QS1jDeiD45jtljSYQM=;
+	b=VLV1kS97IkNoxpn7lkvtlB/8Z35HfqLFbJfIcX1vH9IvvcEIRMSQYz713Y2e5e+nlviQ
+	 X1U2btwfQoHYiAH77tWjKx06p9vVk+AQU0IZNFCCSlOS667HfcKa1AuKobC5Yl2S+CNfS
+	 QmLx2t5qVaJ1QWbaC0ff0tN+YagPc9EpypBFRPk1/rxS76h3dutaN/BT9KvASdgcTfodr
+	 9s1CTK7ezuyOYUrPcRwUhVsAJD4A2uKnq83r4RqgFQR8ZOGF6U89JclkhGcKE3Vfoz7MV
+	 065LLqUTRjfaPj2WbQknpRQJlHRhALO1bAvRPtTdbmkRtl+iUEXRmozgsy7DXra2Fug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M312Vlg+;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C957606A31A;
-	Fri, 11 Dec 2026 04:56:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE9A606A325;
+	Fri, 11 Dec 2026 04:57:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FE9A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnM85yzZ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796965007;
-	b=OlI+oKVAKrepTA8KGy+BXwvdsw6F1Km4k5LsHOOb61+sTSsNdLsnat6LuM/RUe3o+n2l
-	 TcxsAV0AbDeCnS2UvVH428k2dMr1BHJx7Al2C13AT72huBWToxIrA+PnMGsXunkwhy8bb
-	 Nwul2V91qIPQRzgtwuxiEawgtc9F29KybE+QY88vQiFrshmSCKWAf3PYmQWhAax72oTNA
-	 tnxcB01BT2ELS/GdDLiXS2pj3X/7gH+3Uoic2+WKncB+DQRet6lslEgQvLgW3yJ8p4Cwg
-	 XU2Tbu2aQSPy/2XdUVlY6CLNKRUv3B/EmSLRM4HYc3dV6HISE+6nJjVmNZen+hZV4mg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796965007;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=qRXKP02SfQu4tc9Va1/tETHmXAq806fGF62l6/vaPgw=;
-	b=MlC+h5wRuM5eSvybeZzEXdGfrDYxuHnMqcaojCiaXPr55ucSP9sFFxvCNnnpOvR4BRmk
-	 65HJVFKDlOUYxNYLaIDPI8WpL7d6NDgp/NJgKvdtx1IwqVkjFu3nayk5g1yborLtikxxr
-	 6ljf8bmSjmckeOBzRiczvv3d76aaktshRZGRah0TYnwCz31BBApWECAHV3/D2Ll61vzl3
-	 duaNuz0ROXvO6wjafPKyWqr47tOn/cLPwtIbrwzNi3rPmQO87kU10ocHnqWy4jma0E54a
-	 k0uCHxhsx8JU4/JgRs5y37rz4gCrJVKbqXn1BBeo1qePe1o7/BDi0dwTFfIzgsJ9+tw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 403711F00A04;
-	Fri, 11 Dec 2026 04:56:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796965007;
-	bh=qRXKP02SfQu4tc9Va1/tETHmXAq806fGF62l6/vaPgw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=hnM85yzZAQNtaksYFLFEK911D5gKYvIFixkzMJpZkdtf69/IZQEMcRWhyiJjRPyxn
-	 saaIKcLhYjYLmqGueGhhmyux9g3TRIoGQZlMhB3e1cMj6ZdtrwABWWU12oLugDSmbC
-	 0lPtOHaK8NTc2kSaTK4DJqHMAV9CzZ+OUiD2Fx3VUsDRHoZMKeFIemQzy0nmOW+XBc
-	 dkCAtC2ebC58GdJije9Ixrrpxou49d3w/MUNHi33g7//izft9EiRYHj40/LzjS5KXk
-	 I5f+FN4ZAXSvzoBn2gT7IWboajTlwwQ2Lh50OjfoY20H9rGX/RX9RV6TKNNg3xX1o/
-	 8YSjIXmvr/qXQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C5CB5524D8;
-	Fri, 11 Dec 2026 04:56:46 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 11 Dec 2026 04:50:32 +0000
-Subject: [PATCH 6.18.y] bpf: Reject non-negative offsets in
- stack_slot_obj_get_spi()
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M312Vlg+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796965026; x=1828501026;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=BxNE0ZNxoH+9IEjNDNGTxtu13QS1jDeiD45jtljSYQM=;
+  b=M312Vlg+og/JGAV1JTYI8viIImELueOxzvVqSdnQSkgw8fC8DBpUD1QT
+   7vQCpF4BvV5uaLdCG8oolYzUCyNKe1fMeXEKF8mtUifjIYbrqNO817IYs
+   V2QZDfqTHO/TbgG7fE7CT7XVca2y4/xJ6V0882GJJDGX8xmKLGbym/ytM
+   qjWQYxiUyrjVlviXhKsXvdG4CzJAdmz3FKmPDQUc2V+h6voFg2MbSXwKZ
+   Ue+MT4qL5QTQa1g7XOX6pCiIyd05coYtJ48yzXMpDztt0xqDGFDarfySp
+   1veQIf9D2hYSO7ZJ7q51Vs/SlZDj/2dtzQGVn19MntwSw6XAgsWNA7KQJ
+   g==;
+X-CSE-ConnectionGUID: bErmQOXDSC+kz6Oo5pO3ug==
+X-CSE-MsgGUID: GnF8LOW2SqOwh2pGueoq3A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5906569"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5906569"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 20:56:37 -0800
+X-CSE-ConnectionGUID: M4HGvEDGRTK6Ursn551luw==
+X-CSE-MsgGUID: Zc3h1VlcR6+mzEBiN5IO9g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15539506"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa008.jf.intel.com with ESMTP; 10 Dec 2026 20:56:32 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbsgH-000000008Pn-0LQT;
+	Fri, 11 Dec 2026 04:56:29 +0000
+Date: Fri, 11 Dec 2026 12:56:17 +0800
+From: kernel test robot <lkp@intel.com>
+To: Xu Kuohai <xukuohai@huaweicloud.com>, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Cc: oe-kbuild-all@lists.linux.dev, Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Barry Song <baohua@kernel.org>
+Subject: Re: [PATCH bpf-next v2 3/3] bpf, arm64: Remove instruction sync when
+ invalidating freed image
+Message-ID: <20261211124145.UvIgFAdW-lkp@intel.com>
+References: <ab1180edf5f7b1292ad730016ad70ad5324e3279.1796919881.git.xukuohai@huaweicloud.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -83,96 +96,38 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-bpf-618-v1-1-1cbdb34e795e@certik.com>
-X-B4-Tracking: v=1; b=H4sIABeBG2sC/y2Myw7CIBAAf6XZs1tdDivxV4wHHovFGGigGk3Tf
- xfU40wms0KVEqXCaVihyDPWmFMD2g3gJpOugtE3BnVQTIoI7RyQSWPw2qgjGWbN0Oq5SIiv7+k
- MPJIe33D5+fqwN3FL3/TSmipoi0lu6qpK8kvOd+x+/9/Dtn0A/S8Nz5sAAAA=
-X-Change-ID: 20261211-bpf-618-fd8a271a6686
-To: stable@vger.kernel.org
-Cc: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>, 
- Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796964631; l=2763;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=GwR/rBR+KCpqw5Q0LkjPVUA3J/8EhYROQPVQheZhJE0=;
- b=4U8hF3yrTOu7FA4/J9+HaWPElG+W1oGCCD0GCQSuHJYykbRjmxtjfA6QMsc+8eR3b9UcN8hza
- F2/CMd4e6sZDbQ0R36w2uDrQQejmFTBDYAgvD2icv4M+WbRROhKki8Y
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ab1180edf5f7b1292ad730016ad70ad5324e3279.1796919881.git.xukuohai@huaweicloud.com>
 
-From: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
+Hi Xu,
 
-commit 79a9172f3ab4ad8392c5e5c8944b9b7710ade620 upstream.
+kernel test robot noticed the following build warnings:
 
-bpf_get_spi() computes (-off - 1) / BPF_REG_SIZE using C division,
-which truncates toward zero. For off == 0, this produces spi 0, the
-same index used by the valid stack slot at fp-8.
+[auto build test WARNING on bpf-next/master]
+[also build test WARNING on arm64/for-next/core bpf/master linus/master v7.4-rc6 next-20261210]
+[cannot apply to linux-review/Xu-Kuohai/bpf-Defer-instruction-sync-to-the-end-of-load-time/20261206-092342 bpf-next/net]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-stack_slot_obj_get_spi() currently checks alignment and the resulting
-spi bounds, but does not reject the non-negative offset itself. It can
-therefore validate a PTR_TO_STACK register holding fp+0 against an
-iterator stored at fp-8 even though the runtime receives the actual fp+0
-pointer. An effectful iterator kfunc can then interpret memory outside
-the BPF stack as iterator state.
+url:    https://github.com/intel-lab-lkp/linux/commits/Xu-Kuohai/arm64-cacheflush-Avoid-migration-between-ISB-and-sending-IPIs/20261210-162957
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git master
+patch link:    https://lore.kernel.org/r/ab1180edf5f7b1292ad730016ad70ad5324e3279.1796919881.git.xukuohai%40huaweicloud.com
+patch subject: [PATCH bpf-next v2 3/3] bpf, arm64: Remove instruction sync when invalidating freed image
+config: arm64-defconfig (https://download.01.org/0day-ci/archive/20261211/20261211124145.UvIgFAdW-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211124145.UvIgFAdW-lkp@intel.com/reproduce)
 
-Reject non-negative offsets before converting the offset to an spi. All
-valid stack objects begin at a negative offset from the frame pointer.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261211124145.UvIgFAdW-lkp@intel.com/
 
-Fixes: 06accc8779c1 ("bpf: add support for open-coded iterator loops")
-Signed-off-by: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Reviewed-by: Sun Jian <sun.jian.kdev@gmail.com>
-Link: https://lore.kernel.org/bpf/20260920210423.345636-2-xyx2021@mail.ustc.edu.cn
-[ adapted to 6.18.y: context only, off already includes reg->off here ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-Only the context differs: in 6.18.y off is computed as
-reg->off + reg->var_off.value, so the new off >= 0 check covers the
-same effective stack offset that is passed to __get_spi(). The changed
-line is the upstream one.
+All warnings (new ones prefixed by >>):
 
-Tested on v6.18.67:
-- x86_64 W=1 build of kernel/bpf/verifier.o, base vs patched, no
-  warnings; bzImage builds for both
-- booted base and patched kernels under QEMU/KVM with BTF and loaded
-  a program that creates a numbers iterator at fp-8 and passes fp+0
-  to bpf_iter_num_next(): the base verifier accepts it, the patched
-  one rejects it with "cannot pass in iter at an offset=0". The
-  program was not run.
+>> Warning: arch/arm64/kernel/patching.c:193 expecting prototype for aarch64_insn_set(). Prototype was for aarch64_insn_set_nosync() instead
 
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
----
- kernel/bpf/verifier.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index c21799fbaf34..8a364090da9a 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -683,7 +683,7 @@ static int stack_slot_obj_get_spi(struct bpf_verifier_env *env, struct bpf_reg_s
- 	}
- 
- 	off = reg->off + reg->var_off.value;
--	if (off % BPF_REG_SIZE) {
-+	if (off >= 0 || off % BPF_REG_SIZE) {
- 		verbose(env, "cannot pass in %s at an offset=%d\n", obj_kind, off);
- 		return -EINVAL;
- 	}
-
----
-base-commit: 18432203ad73e7a43af5a25973d8c8f0746a8121
-change-id: 20261211-bpf-618-fd8a271a6686
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
-
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
