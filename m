@@ -1,107 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796976877;
-	b=IZ3n0GfbAC0KA8ZzXz758n6rVDDLbNSrHIcZ1UWDBQw0NEdeteidOBC5g/ZAB0i1ErjN
-	 ru8kocmWxtj843OUjcsA+ttxcUwq52tBRqvtTLrJwtD4YIsylWtroeW0NJH0YdPbegNcv
-	 8bLp58JM8PF1FHA62feqQIJRbOqJFt8VwnENnr6Th23pDUamXJGwHSiKBPVFMkL3j4rJu
-	 CKSHARWas/wmOtdtRHfs2Cgdvwvrhnh3o6BB0Q7P1CzX1XmV8WMwy1Hpyuw9rzBb9YQd3
-	 SOioSlWT+VXb8RcMJK/hcsEf0+rn3/vg790PC5AYakxfXHYB85VMt3r1bDyep5Mr0vw==
+	t=1796977453;
+	b=DFvNeQxG1QYKCj04mhuvE8h9c2jeKhKJX4KfOy9oulyT5XS8JxOVb+Te4cm2GuEZJN10
+	 jq4jfaVDS6HXRnZs3f0FkkerPnWnhpi3nXqsb7UoZSD3X6YMG8s7Zg423Bk1XSH3IrCLc
+	 XyBAQgKnjmXEXq6KCxlyyVGg8Lm0ZdYy7Ygb1vEYyfuVaCkGYo/i1q3dcDlUFU2aOfBIz
+	 /pWMPsED4pp9EvIVAPxn5Ro6PTfHy/+lrsFFj2gDgt8BnFVOPjFHpEelY4LURq4Zp6yFR
+	 aYDS4f9u8WFosV4pac2ReQLMS1P3p+sBL4Z2XNDTRax4RnVmYtoivZcTi2OaOIjMXPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796976877;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vApiVJhAx2qDzkgy3tqNeWNi+abWjHE8U9uov9u45Ic=;
-	b=DLdeIvYUfOhmxLYtNflTOnCbkcQxZetQPodJASqoHq28aREqR/ANgyrH+qmOhABj91VV
-	 SMAGlO5A9Tn0BX+TXwil5HzAJ3ThfR7ZOIvHwYFbbhYoemsqBYE7G2NOVkklHsK2Q+Er9
-	 qUPUNfzwviGQuViOcX9DtYo7EYQgrTVR6N4qc+9GC+yWlqgInmEcbHlpjpUtoZcYauf+4
-	 Ad4nONmEmp0yNAYGlgGQB/vU+VRapcvR/1xmgW9Q/cvO9gcV74HOLTQNwbK23KqOaXDMi
-	 zAh8017759X8a7o5O5awZn/a6x4ZD2v85kWgGQSeyohMb7M3Mufh5yqD3Ltxd1U2M4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977453;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=yGHfnbd3hSs3TdzgaSUKFfSHPtwxZRRxitNDQvDg0ts=;
+	b=EV9WE48dS56xeQm+WerFcd4qSEeHaRPz8hm7RMrBI0moIXZDl1T50+6lJlJTF/Wsxc3S
+	 mBys8ETaTItI4EByPGQI03rfBmN1fCGmx8EpAvfpyI5D3Ii7jrAqBPiTZ8yCs5Y96xS9F
+	 DqktopfQzsvPPd2iFM2uEWQnET7lA+aosM0r7vfIKLEfBsvu59M5Z6LJYtjQlzBYaHZVs
+	 887jz4sTlSnE9ZXwbYlnwEi2pSyUOKsbrZJqFrpwlpRxS6bxXEzx1+WqqppKmc/nVjhUh
+	 KQ1dO25EB3E5+BRtGAinIam3W1XYOnEECkT1g7yC7du6ZepP7h7YNXKr8qHSkmWWKrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PzW956DR;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OBWwiaMM;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=CDVkb+ZF;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DGRJF3Qx;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69816606A31D
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 08:14:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69816606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3073D606A31A;
+	Fri, 11 Dec 2026 08:24:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3073D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PzW956DR;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OBWwiaMM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796976876;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=CDVkb+ZF;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DGRJF3Qx
+Date: Fri, 11 Dec 2026 09:24:09 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796977451;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=vApiVJhAx2qDzkgy3tqNeWNi+abWjHE8U9uov9u45Ic=;
-	b=PzW956DR689tOiA8mRtAnLI6y2/cT14Dip23WaIVd02oVxDa0e6tc4L3CHDmK1D6ImYi6r
-	AzoFkm79pR6mLniPNlwXqGc0KYCGeYlysnePkergVhiRC4/CRV/iOCKn2f3gnBzTs84KbZ
-	k5r4ItWq2jIeoQuzUfDNgia5C2/7eUk=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-611-eMZq1IwWO0iFPkUNOF81qg-1; Fri, 11 Dec 2026 08:14:34 +0000
-X-MC-Unique: eMZq1IwWO0iFPkUNOF81qg-1
-X-Mimecast-MFC-AGG-ID: eMZq1IwWO0iFPkUNOF81qg_1796976874
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4a589b28bddso390747f8f.0
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 00:14:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796976873; x=1797581673; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vApiVJhAx2qDzkgy3tqNeWNi+abWjHE8U9uov9u45Ic=;
-        b=OBWwiaMMNvTJO32sMuEugLCslSBVi/1ts39AZAItBbAVzTE4wEr9reeHdwkuD2OUFi
-         HxiWaiZzww++Ufm6dGpw6JCXLY2c8zzcKVlUeUh9wSS+v3jitlDG0ARTIDAr27bOixgK
-         hPGwMuCG1LDytjUcvW+TDxIcvpv1j7wtq05HChCYdB/ZAg9AZ946yn8K+eKeqBvI9vSQ
-         wg24WdYT3KwIsvthaNiMaRgt5fTT5OsubS4LgrzXmKk9v7LtwXh1rnsGbR2WzJi8Z/+0
-         IqPk6c6tWKLYqAdbe2dRaLq8CN427gggE9jTWHmjqyDqRmjd8f8UYh4gZR3+G2lnaDjf
-         DNMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796976873; x=1797581673;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vApiVJhAx2qDzkgy3tqNeWNi+abWjHE8U9uov9u45Ic=;
-        b=mRpGlNzZ4Yo6H++27NtGWIudMOLZ0JnQtGE7GG4EoD0q1p2KifkkPNXs/M2utUZWw7
-         kSB2pE9q0Z9hAgwX7KYqRDz5QhQJvhEUoOVaqk6zAJTwl6zDIfJoshgjAjkYNFa8XSAm
-         8Z/lTVUveq2A0vbu7uAAGelYzzMMuyYzs9xXduz9tRMwXzGRfwwr3x9iJFGDv0xnADPm
-         8LQmSiNBatzOmy1gJ4zCsXt6eSWnlYw5FdkwpC9h7tVXs7OGMU714Ri7R2qBvc0Hh90W
-         M967yAPshWNEizWRrCC5hK+701Y16kvLbcRknVWulIreQCS/2162LUoNku1sGmo53o/h
-         nO7A==
-X-Forwarded-Encrypted: i=1; AL+hErHPvy9D5bLAj9OfFgvfw0P8qOZ15foLNB6thnAdAEILnXQGzHqb+DyH4SUjkGDsVop140I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8+7aEn7Bg+rpkymIrmSod279HWgVXH6J1zUpHEjUc7aNjZPm4
-	NuXP8JBlxb5+VhFJk0RSrDnhU6lGA8rozkwRbeTJIj2TTh+RVm34JvsjBK93vSq0TL5jGDmfxEm
-	HG5uSSET53bobr3jiU3PO/dcVX1C+Xhro+/GAwWKwVTRXxOZ5iBN1VA==
-X-Gm-Gg: AZFdTZeVyrluI/zoZdxm3zBqklc6UDethg342jJziXEIAHKng/+dwM4McRbBZdXgOI9
-	F457mzbPFKqF751ycIODma4Oo/LMcASh0Le0VyK4Qtr4bARSN5GhyoJELTIuDfqIDoEI126zDoH
-	poDhY7FsmjDWsGIBNCm8EguhhjRjQWMffit7Jx0fPKJnkWE8oUChcOQ5XsC6HEeXGoWbxN6yt26
-	5miQueQc7rDfp8QskiAJzp92PR1Q2mtt4teP/Ayu2KkdZ5vTg6WIAIoHo6r+7t1HOIuQueabYqV
-	wgStLl+3VhY5tkv/PUDMNYkQ4QO3VchCeq+7KOW6SHx/1gIVKCY+6lpU1CDt02vIxy1uAPuXc0J
-	VAQ8SDmFT2PujijZaeW0T6T//ah8S2MMInCDFUaOW0X2vpzynvsnfOTMus9Jr0evY4f00NUewDZ
-	MdOKQNyxjvvgq5ZYXFYcFZSaPd38/AFpXQ0m/wM48hSdrr
-X-Received: by 2002:adf:ef09:0:b0:4a6:4f35:1bdb with SMTP id ffacd0b85a97d-4e33db0dfd4mr2469213f8f.39.1796976873495;
-        Fri, 11 Dec 2026 00:14:33 -0800 (PST)
-X-Received: by 2002:adf:ef09:0:b0:4a6:4f35:1bdb with SMTP id ffacd0b85a97d-4e33db0dfd4mr2469139f8f.39.1796976873035;
-        Fri, 11 Dec 2026 00:14:33 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b75afsm3591890f8f.53.2026.12.11.00.14.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 00:14:32 -0800 (PST)
-Message-ID: <336ade9d-f559-427b-84fa-c41dc019239e@redhat.com>
-Date: Fri, 11 Dec 2026 09:14:30 +0100
+	bh=yGHfnbd3hSs3TdzgaSUKFfSHPtwxZRRxitNDQvDg0ts=;
+	b=CDVkb+ZFLvnS4sMFBlN/Iw0E81vJRNIqKve6YhSunM+LojLDrx4bopOYAHax/GGg1mcoIR
+	CeaxRH9stSK7gut1YVYM5MibmOEJC9+Wji7BVgqfZL4QIUBojxxwge4JRY9AiCVm8FuxGP
+	ofZcyJSxg8JZ5smQn8oXNSYI0TyNlPn5XiLFIBX/wOYImlnhgHZW90LCQd+pemq7nxVJc8
+	gb+NYISBoivQNi7lcD969EoTqUHeySfh7TjRfykrsF+yPx7uiMWa8Y45Uf/xNV6k4ZZD/i
+	VkUX/oXHmEQ9BrlT50cbgmaGhAe0uxVSQljPbWexqiucu2xWzcXn68AfmiJqtQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796977451;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yGHfnbd3hSs3TdzgaSUKFfSHPtwxZRRxitNDQvDg0ts=;
+	b=DGRJF3QxQn5ixb2hhovmkEGgZNvNhiJ1EuYcn+behvM62DnM1LGOeMov+D0AbLakdfv6i5
+	yoCynzEDgchYWBCw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: fcarli@gmail.com
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org,
+	Toshiaki Makita <toshiaki.makita1@gmail.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v2] veth: disable preemption between the NAPI mark
+ and its wake-up
+Message-ID: <20261211082409.6xSGvS9N@linutronix.de>
+References: <20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -111,48 +86,30 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides
- ahead in the linear MPWQE path
-To: Joe Damato <joe@dama.to>, Antonio Quartulli <antonio@mandelbit.com>,
- netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
- mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com, cratiu@nvidia.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, linux-rdma@vger.kernel.org,
- bpf@vger.kernel.org, linux-kernel@vger.kernel.org, bjorn@kernel.org
-References: <20261104195241.1883539-1-antonio@mandelbit.com>
- <axnLW8wP1VYcqxLT@devvm20253.cco0.facebook.com>
- <axsU29oM2Fg2kNeG@devvm20253.cco0.facebook.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <axsU29oM2Fg2kNeG@devvm20253.cco0.facebook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com>
 
-On 12/10/26 22:08, Joe Damato wrote:
-> On Wed, Dec 09, 2026 at 01:42:53PM -0800, Joe Damato wrote:
->> On Wed, Nov 04, 2026 at 08:52:41PM +0100, Antonio Quartulli wrote:
->>> Without cache injection (DDIO/SDCI), the first accesses to a received
->>> packet's headers and skb_shared_info are DRAM misses, and the
->>> net_prefetch() in mlx5e_skb_from_cqe_mpwrq_linear() is too late to hide
->>> them. This caps the packet rate of a queue.
-> 
-> BTW: I just noticed this patch was originally submit over a month ago. I have
-> no idea, but my guess is that it aged out of patchwork (?) and you may need to
-> resend, but I really dunno.
-> 
-> Before resending, you may wanna collect all the tags from this thread (esp
-> Dragos') update the commit msg to add all the tags and cite the various
-> performance numbers reported by people as evidence for getting this
-> applied.
-> 
-> IDK though maybe the netdev maintainers are just waiting on ack from some one
-> or something? Not sure, but if it were me I'd probably resend.
+On 2026-12-07 15:12:39 [+0100], Florent Carli via B4 Relay wrote:
+> From: Florent Carli <fcarli@gmail.com>
+>=20
+> On PREEMPT_RT the callers of __veth_xdp_flush() are preemptible: the
+> BH-disabled sections of the transmit path leave preemption enabled
+> there. A producer can be preempted after napi_schedule_prep() has
+> marked the peer's NAPI as scheduled, before __napi_schedule() wakes it
+> up. Every later producer then sees rx_notify_masked or
+=E2=80=A6
+> Fixes: 948d4f214fde ("veth: Add driver XDP")
+> Cc: stable@vger.kernel.org # 6.12.x
+> Signed-off-by: Florent Carli <fcarli@gmail.com>
 
-We are simply more far behind the PW backlog than ever due to various reasons.
+Starting with "Reproducer,=E2=80=A6" it gets to the reproducing part and the
+latency delays which with plenty of busy RT tasks can exceed it.  The
+key part is that you have SCHED_OTHER task and mix it with real-time
+tasks on the same "device". With real hardware you have threaded
+interrupt doing the wake up.
 
-After a couple of weeks patches are archived by PW and fall-off our radar. If
-this is still relevant, it need to be re-submitted.
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-/P
+Sebastian
