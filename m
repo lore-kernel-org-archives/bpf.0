@@ -1,87 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995944;
-	b=0F25e0jq/pYiNJg1kGpXc+Iw4WWWNwi1ZPdTmwbframvDICUY+EADcfXSj0Gslha0smt
-	 3Bg3ArW3UVuuSpFzZSiAPNkMi0tDtaOQclMxjWaEhAy6+7m6s7DFQyJmRNuWUtUKlMqMh
-	 UlO5eyTAmRezi2Xs/ytl1eUo3uGTY2LfodZKFV5v073+JMfvtemsC9CwM5zpXsPaS32ZH
-	 VWX8eFAeFWEzNTv0EunH1WYo3XzCnONwLYATAOlr9ryVPhssEsSrnHnQ3d+UKRO/UyMtN
-	 64SEhXCecFfbJuI+xQ2+AdNJX6gOs0CEmVIF+VlQEjUGkc6adZxti2/KLAqkEIUL/9w==
+	t=1796995967;
+	b=oZornq9YJIWGxWHwtuXcaPZB16ffkFC+A8JdBmjka5Gv2136QgKfbVe6QAKjp/dLfXCd
+	 l6BQ49TaF7ZkXySiXjmIrlGY88Jbg0fCO5+CDmYcRVtB+gpdHA1dBc/I9g6JxJhkM6DRa
+	 KCYccxYuhTmPFxHDZzhjf9RWNCsxhvl3r62Q+r/U/SGWzRtr/y6LH518Eu0hlGXH6G6qb
+	 g01I/kC7+b/Sl3im8Ymo+WoYW9SMoOVBeUxOlhPzMNsynaD2hZBEfZDDHRvopU14jcVf3
+	 ZDKSU0VVfc4JHuAnoB3QO7WdvwqOnV6coaPbFbbHRNCNm+Uo3R3hXF+D7kf+cx3cbGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995944;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=RdU90Xbfr5vZGjiD3jQEH8F83VXS4I2aLgBZk4NLb+I=;
-	b=mKI/D1GvKz/ibzZzFB+Xznvo0b7SUPkyi0Gkoj1IBgqcSjnT5bqQi1K+TY8yiFseP4uR
-	 vzUbMCJeWNskiBHAsrlNJU2WY6pUX/5OnVs1uArbTYgbYFk/8HuPHclBJakDgGjzB/9i6
-	 j3OMV8s/rPPuqb71nNHUs8KxiPpyehLwe4YpNJ9N4O7iONoahRin3WvPojMhDhI+nQVBn
-	 jyb3p7TzUJgJPt6AbLzDNTP7CnF1QBPcvJRoYGEQ+zs3VxnT3SayHRNsQzf9kN8Dj7rWW
-	 uFRePLTmTJLy2nJLD143g+cUX56/HGwSu4+0V++9icRX/08lcXbMUEQWFK6olUVd1CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995967;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=xK4U2QOhAXw42HMxTVFtmVpfj+c3IukCqXjFsbj5AnI=;
+	b=xCd0jHPd1zR58RVX0F8H9qXoqazCjhp9xko0h9zZeU8m+40KG86ZKRfkif7wbyxFVbWn
+	 bSAWS44ODB/sOqzNZ7vlwL2L2fjo5MTMwjmTHNC1fXSXk4u9rkNhPh1LRrYnnphnFvBR/
+	 OjbHmb01UeHcPT+adlFg7tymWqlmLhc83m/2IZ9x/KXYra7TfgP+yrrzjs+ig+gl3jNTS
+	 vX+dcwbq3nFGfAhUwqhXGmhF+O4bdUEeGYUmueNef/LX6nM3CNPkCTXxMlz+uohide3Ys
+	 vE05byc+JC5u3e+V7cw5jfzW4Iq0HiPsHtfdtOK5fvbYYVbR9BITHbQZd65ILHs7u2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=KrYGtgYQ;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSt56VMz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59115606A682
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 13:32:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59115606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01DFA606A31D;
+	Fri, 11 Dec 2026 13:32:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=KrYGtgYQ
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so6452405e9.1
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 05:32:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1796995943; x=1797600743; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :to:content-language:subject:user-agent:mime-version:date:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RdU90Xbfr5vZGjiD3jQEH8F83VXS4I2aLgBZk4NLb+I=;
-        b=KrYGtgYQiDMi8Ut49VDJ3bK80wCNhPH7rg52LM5WyxexQvA0ApNg0MDGmNHw5bOjyZ
-         OaH+XIK6vmieMuXtgYZHupnznPIpcC/lClC9WJ/zNTNJgbWPUNOIu05XHg44QTzGGQqj
-         e2t2FurEWyEP6hnbjvCwXO5gXyV+FeHjKFDWt5YbFaINSiAzHQPC54jj268A85ymHrwL
-         EJDrRDBBZrAcdLj3oITSj1d05991qpK5IBQTrbJtN8t8kUOzmP0Kx9xJzmekw+xGTpwo
-         cPbmWI2OrcLbrE54+RyRET9gHbm9P2S8+TC6vxMFossO/2B7GY3W6hd4NAZ8fkQscQvZ
-         TAtQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796995943; x=1797600743;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :to:content-language:subject:user-agent:mime-version:date:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=RdU90Xbfr5vZGjiD3jQEH8F83VXS4I2aLgBZk4NLb+I=;
-        b=RHMyAWHzkI1LDKTebG4LTpTZ+YO2LJq0WfdGeffQsp6vL7vHCUIQa3vGTSsRBpXZZL
-         GJ0ujfL1Mn+uYveHA5tHJp7rJpG7D2m41Nyi5xHyAW7u0k0XLqHgrX6/n7A6dKvhM07E
-         lchB1NcOKW4oMLg0ShS2nXuWVe+ma6LG9nuxR5zuPzeEgIldT3guUxpaEG8inga4hFiF
-         jX3/oFIEKbsQPpNObHNtavalpWWm/FufVWiaqVdu5H1lTlNh2/z6R0+xNFQmvAKkAXs2
-         A1gb1bkdbFDLQWvPUIkmLgJHOLMtIjDh+r7nyrDJjKNirlzPptUGWyK7A7XUqJHKWkqF
-         6qJw==
-X-Forwarded-Encrypted: i=1; AL+hErFXpe6BkECtkTO+7rHFecfN++irMgZwXbMam7QY/YLS855XTc8hAJCmNajPD1eSYO1FcfM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/VK6J8ZP7P/EWDasWWCpGcuGy0RgU6Z8/xfNYPI8J+2HL6Zf9D
-	g5W5yiZHEsH88kYvr3mPOVsPxjwRj7f2o3naYu9EspSPjbzRv4Z2NIDC6Gcd7kR4Dj/81+XGcva
-	iCUH7Rpk=
-X-Gm-Gg: AZFdTZeL01WreTeI2E7Gh8Of+tGCt0jUOAjiaJechmLBPz2GcbnkMMZzlTEMA4aAQbt
-	7t6u58xd1GGq4HTDLDF+/mTy6A+SSOzR2XsZ0MtTvk45AehEvzkZHbTizIG3nc3HOeI5sFd3cXs
-	dcKNMyEdknJmOTAU+S5r1bLb4aIa+kiLDjAmntIsfjqqx3LYQp4H0QHw3Kzb8Sf5nVd5c3uTqkB
-	S/UIbO0VsVW90jSGWfTI8b7kAmslD2EIhOL+xIGMqX0/sWY5yt4Cxsh53zycQUwBfDHzbqscVq2
-	kHmlMWFrfKExPOovllFJhzW6waHXPBOujHurJ0K1sxUFIXc4JgQPNidb4bPSa3L0ne7dC/O31Tc
-	W7nyPPEPFnbaOjuVFe6rctPwoxoaYdyFUsjEAdo6ROkmCqFwNnlacyaiFMBtvqD1fB8BjRTVhE1
-	FgwxQrE30fFCOZHDom5NrRJ0wCVWAyyrAzBTyIFUgXbOKPzVtU/ObzTJY971EZG79U0Zoa9rqVg
-	1V6hfk0Skl/msBcVUolUvNzeV8TSiUDVJPQ/WyOq4TkoWjn6mFMIk7+kQgiKf/W8uLMXd1rT16Z
-	FIxeofUW1Eshx2Z8DHkiHfcoGhDYR9Ij7irIfk9S0+bB8KCpN6aXDeQ0g6E=
-X-Received: by 2002:a7b:c344:0:b0:4bc:1c8b:64b5 with SMTP id 5b1f17b1804b1-4bc2c04aa10mr27684885e9.3.1796995942766;
-        Fri, 11 Dec 2026 05:32:22 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3ea11bea0sm2658986f8f.5.2026.12.11.05.32.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 05:32:21 -0800 (PST)
-Message-ID: <66a51f63-f3e2-4adb-934e-97ea8a86f2ac@blackwall.org>
-Date: Fri, 11 Dec 2026 15:32:19 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSt56VMz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E4A71F0092B;
+	Fri, 11 Dec 2026 13:32:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796995966;
+	bh=xK4U2QOhAXw42HMxTVFtmVpfj+c3IukCqXjFsbj5AnI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VSt56VMz3A5Sq+NWujXKeQc4ou51BBDnZzgC4Dz0mkwMjsjqK49c0uFWHjGokmeIN
+	 2v2BhhnSau4VKDQTBG0AxEOT0nNpoACBJJ4prvKmD/oToFdNnuewrT8ObMQ7/Y8GR0
+	 V7HsS/XOXqMtEWWa0tWJ/E6bKjJZiQgHMkFTyl8h9+dMbWAEL7grwOtSHtiWA+094u
+	 Fmw+gbXSeM2eAhHM/FoaRJBJGUkRzW3EY3remqMPB12o/uPfCG4MT4zkfI91cgUukb
+	 2HmqiGFiun9C/fbJoCBZiuAxAgvDvdkNRcq5BXeiKxmIXQgqIVDmtodZHwpQhYBMs0
+	 LGXfpNjKW5zPw==
+Date: Fri, 11 Dec 2026 07:32:41 -0600
+From: "Serge Hallyn (AMD)" <sergeh@kernel.org>
+To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
+Cc: Casey Schaufler <casey@schaufler-ca.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	James Morris <jmorris@namei.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>,
+	Paul Moore <paul@paul-moore.com>, Serge Hallyn <serge@hallyn.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Christian Brauner <brauner@kernel.org>,
+	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>,
+	apparmor@lists.ubuntu.com, bpf@vger.kernel.org,
+	kernel-team@cloudflare.com, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
+Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
+ guarding an LSM's policy
+Message-ID: <axv7eWPSk_vGAD6_@shallyn-amd>
+References: <20261117101845.2523770-1-mic@digikod.net>
+ <20261117101845.2523770-2-mic@digikod.net>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,135 +70,189 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 08/15] net: run the legacy XDP program after
- multi links
-Content-Language: en-US, bg
-To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
-References: <20261211123044.4037985-1-razor@blackwall.org>
- <20261211123044.4037985-9-razor@blackwall.org>
- <sashiko-outbox-263486@kernel.org>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <sashiko-outbox-263486@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261117101845.2523770-2-mic@digikod.net>
 
-On 11/12/2026 15:18, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] net: xdp_mprog_detach_link() retains wrapper when only legacy
->    XDP remains
-> - [Medium] net: SKB xdp_mprog wrapper permanently drops xdp_has_frags on
->    legacy prog
-> - [Low] bpf: non-standard multi-line comment style in
->    xdp_mprog_snapshot_build()
-> --
+On Tue, Nov 17, 2026 at 11:18:38AM +0100, Mickaël Salaün wrote:
+> AppArmor, Smack and SELinux check the capabilities that guard their own
+> policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
+> Smack's ptrace rule) with cap_capable(), usually followed by their own
+> internal check.  They use cap_capable() instead of capable() on purpose:
+> other stacked LSMs should not have to authorize these capabilities,
+> which may mean something else for their security model.  This also hides
+> these capability uses from LSMs that restrict capability use in general:
+> a Landlock domain that denies CAP_MAC_ADMIN does not prevent a process
+> from managing AppArmor policy.
 > 
-> commit 92743024c83e2941d1df63f4aceee1107a53cff8
-> Author: Nikolay Aleksandrov <razor@blackwall.org>
+> Add security_capable_lsm() for these checks, and a capable_lsm hook that
+> it calls after cap_capable().  Only LSMs that implement this new hook
+> see these checks, so LSMs that only implement the capable hook are still
+> not asked about another LSM's policy, and the calling LSM's own capable
+> hook is not called.  The hook gets the LSM_ID_* of the LSM whose policy
+> the capability guards, so that BPF LSM programs can tell these checks
+> apart, and so that an LSM calling the helper can recognize its own
+> checks.  Landlock implements this hook in the next commit.
 > 
-> net: run the legacy XDP program after multi links
+> The new hook changes nothing for current users of the capable hook, and
+> only adds a new BPF LSM attach point.  Calling every capable hook except
+> the caller's would not keep this property: BPF LSM programs attached to
+> the capable hook would start seeing, and could deny, these checks after
+> a kernel update, and the other MAC LSMs would be asked about another
+> LSM's policy again.  A new CAP_OPT_* flag for these checks would have
+> the same effect on BPF LSM programs, and would require every MAC LSM to
+> explicitly ignore the flagged checks.
 > 
-> This commit allows a legacy XDP program to coexist with XDP multi links
-> in the same mode by running the legacy program at the tail of the multi
-> chain snapshot and keeping the wrapper installed until both are removed.
-> 
->> diff --git a/net/core/xdp_mprog.c b/net/core/xdp_mprog.c
->> index bc59e6045b0b3..b03f715746670 100644
->> --- a/net/core/xdp_mprog.c
->> +++ b/net/core/xdp_mprog.c
-> 
-> [ ... ]
-> 
->> @@ -106,6 +109,13 @@ xdp_mprog_snapshot_build(struct xdp_mprog *chain, struct bpf_mprog_entry *entry)
->>   	next->count = 0;
->>   	bpf_mprog_foreach_prog(entry, fp, prog)
->>   		next->progs[next->count++] = prog;
->> +	if (legacy)
->> +		next->progs[next->count++] = legacy;
->> +	/* Preserve legacy verdicts, including an invalid return value that
->> +	 * happens to equal XDP_NEXT
->> +	 */
-> 
-> [Severity: Low]
-> This isn't a bug, but BPF/XDP code uses the multi-line comment style with
-> the opening /* on its own line rather than text on the same line.
-> 
+> Cc: Casey Schaufler <casey@schaufler-ca.com>
+> Cc: Günther Noack <gnoack@google.com>
+> Cc: John Johansen <john.johansen@canonical.com>
+> Cc: KP Singh <kpsingh@kernel.org>
+> Cc: Matt Bobrowski <matt@bobrowski.net>
+> Cc: Paul Moore <paul@paul-moore.com>
+> Cc: Serge Hallyn <serge@hallyn.com>
 
-Both block comment styles are accepted since commit 82b8000c28b5
-("net: drop special comment style"), this file follows the style
-most of net/core uses.
+Sorry about the delay.  Minor request below:
 
-> [ ... ]
+> Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+> Signed-off-by: Mickaël Salaün <mic@digikod.net>
+> ---
+>  include/linux/lsm_hook_defs.h |  2 ++
+>  include/linux/security.h      |  9 +++++++
+>  security/security.c           | 47 +++++++++++++++++++++++++++++++++++
+>  3 files changed, 58 insertions(+)
 > 
->> @@ -289,9 +304,10 @@ void xdp_mprog_detach_link(struct net_device *dev, struct bpf_xdp_link *link)
->>   					  &link->link, 0, 0, 0)))
->>   		return;
->>   
->> -	empty = !bpf_mprog_total(entry);
->> +	legacy = dev_xdp_prog(dev, mode);
->> +	empty = !bpf_mprog_total(entry) && !legacy;
->>   	if (!empty) {
->> -		next = xdp_mprog_snapshot_build(chain, entry);
->> +		next = xdp_mprog_snapshot_build(chain, entry, legacy);
->>   		xdp_mprog_publish(chain, next);
->>   	}
->>   	chain->entry = entry;
-> 
-> [Severity: Medium]
-> Should xdp_mprog_detach_link() try to reinstall the legacy program directly
-> into the driver when the last multi link detaches, rather than keeping
-> chain->wrapper installed permanently?
-> 
-> After a transient multi link attaches and detaches alongside a legacy XDP
-> program, every RX packet permanently pays a double BPF_DISPATCHER(xdp)
-> dispatch, RCU dereference, and trampoline (or a retpoline indirect call
-> plus two discarded sched_clock() calls when bpf_stats_enabled_key is on).
-> 
-> Because BPF_DISPATCHER(xdp) deduplicates by struct bpf_prog pointer across
-> 48 global slots, each retained wrapper holds two slots (chain->wrapper and
-> snapshot->image) even when devices share one legacy program, exhausting
-> all slots across 24 devices with zero multi links left.
-> 
-> Eventual legacy teardown also incurs three synchronous RCU grace periods
-> under rtnl_lock instead of one.  Trying to reinstall legacy via
-> dev_xdp_install() and falling back to the 1-program snapshot only on
-> driver error would avoid this regression.
-> 
+> diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
+> index 87d9d06710cb..dc24e19f7eea 100644
+> --- a/include/linux/lsm_hook_defs.h
+> +++ b/include/linux/lsm_hook_defs.h
+> @@ -43,6 +43,8 @@ LSM_HOOK(int, 0, capset, struct cred *new, const struct cred *old,
+>  	 const kernel_cap_t *permitted)
+>  LSM_HOOK(int, 0, capable, const struct cred *cred, struct user_namespace *ns,
+>  	 int cap, unsigned int opts)
+> +LSM_HOOK(int, 0, capable_lsm, const struct cred *cred,
+> +	 struct user_namespace *ns, int cap, unsigned int opts, u64 lsm_id)
+>  LSM_HOOK(int, 0, quotactl, int cmds, int type, int id, const struct super_block *sb)
+>  LSM_HOOK(int, 0, quota_on, struct dentry *dentry)
+>  LSM_HOOK(int, 0, syslog, int type)
+> diff --git a/include/linux/security.h b/include/linux/security.h
+> index 40831fab5470..1e89bc1fec17 100644
+> --- a/include/linux/security.h
+> +++ b/include/linux/security.h
+> @@ -352,6 +352,8 @@ int security_capable(const struct cred *cred,
+>  		       struct user_namespace *ns,
+>  		       int cap,
+>  		       unsigned int opts);
+> +int security_capable_lsm(const struct cred *cred, struct user_namespace *ns,
+> +			 int cap, unsigned int opts, u64 lsm_id);
+>  int security_quotactl(int cmds, int type, int id, const struct super_block *sb);
+>  int security_quota_on(struct dentry *dentry);
+>  int security_syslog(int type);
+> @@ -710,6 +712,13 @@ static inline int security_capable(const struct cred *cred,
+>  	return cap_capable(cred, ns, cap, opts);
+>  }
+>  
+> +static inline int security_capable_lsm(const struct cred *cred,
+> +				       struct user_namespace *ns, int cap,
+> +				       unsigned int opts, u64 lsm_id)
+> +{
+> +	return cap_capable(cred, ns, cap, opts);
+> +}
+> +
+>  static inline int security_quotactl(int cmds, int type, int id,
+>  				     const struct super_block *sb)
+>  {
+> diff --git a/security/security.c b/security/security.c
+> index 4727b8347fc4..36365fac5801 100644
+> --- a/security/security.c
+> +++ b/security/security.c
+> @@ -664,6 +664,9 @@ int security_capset(struct cred *new, const struct cred *old,
+>   * credentials.  @cap contains the capability <include/linux/capability.h>.
+>   * @opts contains options for the capable check <include/linux/security.h>.
+>   *
+> + * An LSM checking a capability that guards its own policy uses
+> + * security_capable_lsm() instead.
+> + *
+>   * Return: Returns 0 if the capability is granted.
+>   */
+>  int security_capable(const struct cred *cred,
+> @@ -674,6 +677,50 @@ int security_capable(const struct cred *cred,
+>  	return call_int_hook(capable, cred, ns, cap, opts);
+>  }
+>  
+> +/**
+> + * security_capable_lsm() - Check a capability that guards an LSM's policy
+> + * @cred: credentials to examine
+> + * @ns: user namespace
 
-Right, the wrapper was kept so that releasing the last link cannot
-fail. I'll reinstall the legacy program directly when the last link
-goes and keep the wrapper only if the driver refuses it.
+Patchset looks good, my only objection is about '@ns' here.  It should
+be renamed to target_ns, and the description clarified, e.g.
 
-> [Severity: Medium]
-> Can detaching the last XDP_MODE_SKB multi link leave a legacy
-> xdp_has_frags program permanently without fragment support?
-> 
-> net/core/xdp_mprog.c:xdp_mprog_install() {
-> 	...
-> 	chain->wrapper->aux->xdp_has_frags = mode == XDP_MODE_DRV &&
-> 					    next->progs[0]->aux->xdp_has_frags;
-> 	...
-> }
-> 
-> Once a multi link attaches in XDP_MODE_SKB alongside a legacy
-> xdp_has_frags program, chain->wrapper is installed into dev->xdp_prog with
-> xdp_has_frags cleared and stays there even after all multi links detach
-> (despite generic_xdp_install() being infallible).
-> 
-> As a result, skb_cow_data_for_xdp() returns -EINVAL and
-> netif_skb_check_for_xdp() permanently falls back from skb_pp_cow_data() to
-> pskb_expand_head(..., GFP_ATOMIC) plus skb_linearize() on every nonlinear,
-> cloned, or short-headroom SKB.
-> 
-> dev_xdp_sb_prog_count() also sees the wrapper and reports 1, causing
-> ethnl_set_rings() to reject ETHTOOL_TCP_DATA_SPLIT_ENABLED even when no
-> multi links remain attached.
-> 
+	* @target_ns: the user namespace being accessed
 
-While multi links exist, generic chains see linear packets by design,
-as documented. The lasting effect comes from the retained wrapper.
-With the legacy program reinstalled on the last detach, it gets its
-fragment support and the header data split check back.
+Since all users so far pass init_user_ns, I was considering asking that
+it be dropped and assumed, but I suspect that could actually be more
+confusing in the context of other capabilities code.  And I have a
+vague feeling apparmor may one day pass something different.  But I'm
+fine either way.
 
+Meanwhile,
 
+Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
+
+for 2-6.
+
+Also,
+
+> + * @cap: capability requested
+> + * @opts: capability check options
+> + * @lsm_id: LSM_ID_* of the LSM whose policy the capability guards
+> + *
+> + * Check whether @cred has the @cap capability, when @cap guards the policy of
+
+... "Check whether @cred has the @cap capability against user namespace @target_ns,"
+
+thanks,
+-serge
+
+> + * the LSM identified by @lsm_id (e.g. CAP_MAC_ADMIN to manage this policy).
+> + * @cap is first checked with commoncap, and then the LSMs implementing the
+> + * capable_lsm hook may restrict this use of @cap.  LSMs that only implement the
+> + * capable hook are not asked, so they do not have to authorize capabilities
+> + * that guard another LSM's policy.
+> + *
+> + * Callers: An LSM uses this function instead of cap_capable() or capable() for
+> + * a capability that guards its own policy, with its own LSM_ID_* as @lsm_id,
+> + * and then makes its own decision, without calling its own capable hook.  This
+> + * function must not be used for other capability checks.
+> + *
+> + * Implementations: A capable_lsm hook can only deny a capability that commoncap
+> + * granted.  It may be called in atomic context, including with interrupts
+> + * disabled or from an interrupt handler (e.g. Smack's SIGIO check), and @cred
+> + * might be another task's credentials (e.g. a ptrace tracer or a SIGIO
+> + * recipient).  An LSM that restricts capability use in general should implement
+> + * both the capable and the capable_lsm hooks.  This function calls every
+> + * capable_lsm hook, so an LSM implementing this hook and calling this function
+> + * should ignore checks for its own @lsm_id.
+> + *
+> + * Return: Returns 0 if the capability is granted, or a negative error code
+> + * (e.g. -EPERM) otherwise.
+> + */
+> +int security_capable_lsm(const struct cred *cred, struct user_namespace *ns,
+> +			 int cap, unsigned int opts, u64 lsm_id)
+> +{
+> +	int rc;
+> +
+> +	rc = cap_capable(cred, ns, cap, opts);
+> +	if (rc)
+> +		return rc;
+> +
+> +	return call_int_hook(capable_lsm, cred, ns, cap, opts, lsm_id);
+> +}
+> +
+>  /**
+>   * security_quotactl() - Check if a quotactl() syscall is allowed for this fs
+>   * @cmds: commands
+> -- 
+> 2.56.0
+> 
