@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006581;
-	b=f3mAwS/MW834RwUZMS0qBMBnhR7NHI3gexpChw+yzbE31QirzZG0gugP3EC3q7rLaUDx
-	 DKvewSVku3uCQYWcLNTw189euqLEcGNOBC59unF7JXgqYx3tU7ICKg2JEptetmd9LX4lb
-	 JEkbwWkhh4np4YKAe1VS/YyrSd6vnwohPCD4j0km43gF3437IdhGCr8O7G+nFLh7pX95t
-	 IGFYg1qQAuq/EEcINjceGi9oWGnJTStq9RDsrGCy5CDRz1Z5qh6oGZtUx+qP584QwuES0
-	 fTaOhXvMS7xN2snsGYXV68ZWXe/uyV3ZQJ4v2Uk2E3Cm6YwBtLou9/uZuIiAFpJSjhA==
+	t=1797006686;
+	b=2cY3JVcsDaeAxI4Icgm4UTHjEPvXsyBa27aGWSZo0FH8uGWpAF2Kxd5i3vmOLgoKV3Pf
+	 mFOX9hz57TZSKoKi27I0GFPdyA8HM39YMFeZYaiZhmcGpqnPXCYFHYxgXou5GcJEarYw9
+	 m0TcWFlgakoM+gGppp3yDPKMqFq4CTKFxVWPevUekE1uPp1Aj/U0+qGGUQ3/rZ5InDbW8
+	 VfoBckCgCpYJDCYehPNOhRzi+C2j6XyzTQFgltfI8TO6bHcWKcnpLEmN+imkmims7XQNu
+	 cSmX7jhOua6qJMeojoHney4DoRk787az+jJz7yS25u7++x1vqKO5EASGi7Ind1Xuvlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006581;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ibui8QvzSymp+pNKz/qvfIWitLC4PnDkdwWO6Dze0+s=;
-	b=s0JJxt8uCUnh1KQPIyIDTIqGwFbp0BDoVuNemqfJ32ADR4YJTCHHSCQXsnw+Z/0B34+t
-	 N3lYKxNz36a8SUnS8Dx0IL8liouG5DCtc6ntFGJJojjQayOGArf9bC80D/KENEvZZPcE+
-	 HTCp2dxTR3KbRjagCBcsYM7gqQY32w7+h36a80csgCKbeEL+pWnX8I8WyiDSBoovy0pQ8
-	 wHeUdUiBzYImpC+S1OC2h0tsZw02zlK8M9QlJZl2LPgceychc88HmhCN3N8Zd+H3ofuCe
-	 59ZlwI6EODq2iR9NNgE66deXiThOk7TqEb7+i+C3JVMUk8lMNjaRhbXmeOCCFqXetFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006686;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=BZS1wjbpKL6rCdTTDB5l1ypudpKbQZwQNpCsM6EkjuA=;
+	b=nns7bJKpp8gFZ+jxtt4UwnQPwVEpYq2fTMGVscvdhCs/9N5zn0UzBu7ZQFdiOTbU0bsu
+	 G+HBpbcYfbzZXD2W3Az+fKAfAoq7Lp2azbsalpiwvQTo8U0Aer+HSOoZJBYDhLe/Pl96c
+	 4zOLCMC//LAJt9XrHqqqT0ALfYpmqmZa4Kie6ZOv2G+TQA7O6Jk5NF7IcQwJ234JB7lIS
+	 W6XXKV2nakpN+yH6lTK/0XM29XHm0sW4nekpUmzNwWf+kmoGYxu1S6Xh02OxnmZ8BHEsQ
+	 a/aiLEoaPAVDAZNvm9PsHqvi3qz1aMsqqOYdorGUWZUloRwRs3Zd14svadaWKQqa6RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED0YXu8R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Anetaf7K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6836606A31D
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 16:29:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EDE8606A325
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 16:31:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED0YXu8R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90B921F01566;
-	Fri, 11 Dec 2026 16:29:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Anetaf7K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A44B1F01562;
+	Fri, 11 Dec 2026 16:31:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006581;
-	bh=ibui8QvzSymp+pNKz/qvfIWitLC4PnDkdwWO6Dze0+s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ED0YXu8Rp2QLmHKf5/kqpPLpqdFPxf3rIkNgM6yDhUNEPCEkCMfp/Q8z/UziNqYSz
-	 kCRj6B1Q+10UrxDWHKwvyLZNGeSLdduYhMOITiOx6AccV81qb2DSLK0WKye2bR+4RT
-	 BLbfjYMgfnTkY+kUDFGMb5ac1XftjI+k+h18NgBlxA+tIIrl6N1RUitE4kjBWlEYCv
-	 P5SqyjjZuBJKXQo2aO02fmjgJjyzJvsWyQDRBVPnkYgEaMN1J9D/msMOzC0TKJIjDZ
-	 pmgsujhH8HUgXVQFAWLcNTZYbhha3PLCI3ne3bb08xTZc/KKx4kNV+GZQjkScBFwXf
-	 biZvkIooVBYkQ==
-Message-ID: <sashiko-outbox-263958@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 2/2] selftests/bpf: test bpf_file_readahead()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Josef Bacik" <josef@bacik.io>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261210-b4-bpf-file-readahead-v1-2-16e5cdd35dfd@bacik.io>
-References: <20261210-b4-bpf-file-readahead-v1-0-16e5cdd35dfd@bacik.io>
- <20261210-b4-bpf-file-readahead-v1-2-16e5cdd35dfd@bacik.io>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797006686;
+	bh=BZS1wjbpKL6rCdTTDB5l1ypudpKbQZwQNpCsM6EkjuA=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=Anetaf7KonBPzaTojj9Uj3fad7TtBBsCyqpjVRWBCT6690CJOClp1bylXOpfEULEl
+	 6vc+z7BnoLD6stJ9iyULcFaOsXCtRfSJht4i0xVLMGtQhLkf4t4KhSG/F6JC60nHvd
+	 mlDNNXJzNMMRW7A1DI2gapGAVBbL3ZiJGELWEVIx+Vp7y6CHO8M7TTqZjoZzgs8XyI
+	 /1cRTzQK91L333UBsUXzBa7OsRMqGck5T4itWOwmykJWGvxJlNHzv5UB8J8AxGvYTP
+	 nUg578VpgVEu0KVxkldqNdWpGIghxY74ZlI3DDJY8pLNhLo47RLWfW2sbS4gHiyDSd
+	 kPIR9gND0FV2w==
+Content-Type: multipart/mixed; boundary="===============2876063073487641536=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,82 +49,47 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 16:29:41 +0000
+Message-Id: <59808fe126e92b679932ccadda8cbc75e7c04dd2b556ed20f4c8430688b37beb@mail.kernel.org>
+In-Reply-To: <0ba733cd6b577538a96aeb7a01e19743dbc321f7.1796973424.git.memxor@gmail.com>
+References: <0ba733cd6b577538a96aeb7a01e19743dbc321f7.1796973424.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v2 10/11] selftests/bpf: Fix stack_arg may_goto test for JITs without unwinding
+From: bot+bpf-ci@kernel.org
+To: memxor@gmail.com,bpf@vger.kernel.org
+Cc: bot+bpf-ci@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Fri, 11 Dec 2026 16:31:24 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/bpf: double unlink of temp file path in
-  readahead_test_file()
---
+--===============2876063073487641536==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 934fc41147a62a3774802bfd2348a663b0d9db8d
-Author: Josef Bacik <josef@bacik.io>
+> selftests/bpf: Fix stack_arg may_goto test for JITs without unwinding
 
-selftests/bpf: test bpf_file_readahead()
+TL;DR: Commit message only: the Fixes: tag points at a commit in the same
+series, so its SHA may not be stable. Consider folding this into the patch
+that added the test.
 
-This commit adds selftests for bpf_file_readahead(), including a test
-that drops a file from the page cache and triggers readahead until the
-BPF program can read it, along with negative tests for invalid arguments
-and non-sleepable contexts.
+> selftests/bpf: Fix stack_arg may_goto test for JITs without unwinding
+>
+> stack_arg_may_goto_timeout_in_callee expects the callee to be cancelled
+> when its may_goto runs out of time, so that the tc program returns 2 and
+> the packet is dropped. The test is built for x86-64, arm64 and riscv64.
+> The riscv64 JIT supports the timed may_goto and stack arguments, but not
+> bpf_jit_supports_unwind(), so a subprog cannot be cancelled there.
+> [ ... ]
+> Fixes: 16a4ef70ff73 ("bpf: Cancel the program when the time of its own may_goto is up")
+> [ ... ]
+> Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/file_reader.c b/tools=
-/testing/selftests/bpf/prog_tests/file_reader.c
-> index e59c6c87e9d56..ee22694bccb94 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/file_reader.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/file_reader.c
+The Fixes: tag points at 16a4ef70ff73, which is part of this same series and
+added the test being fixed.  Since that SHA is not stable once the series is
+applied, would it make more sense to fold this change into the patch that
+introduced the test and drop the Fixes: tag?
 
-[ ... ]
 
-> +static int readahead_test_file(const char *dir, void **whole, const char=
- **why)
-> +{
-> +	struct statfs sfs;
-> +	char path[64];
-> +	void *map;
-> +	int fd, i;
-> +
-> +	*whole =3D MAP_FAILED;
-> +	snprintf(path, sizeof(path), "%s/file_reader_readahead_XXXXXX", dir);
-> +	fd =3D mkstemp(path);
-> +	if (fd < 0) {
-> +		*why =3D "can't make a file";
-> +		return -1;
-> +	}
-> +	*why =3D "can't write the file";
-> +	if (write(fd, file_contents, sizeof(file_contents)) !=3D sizeof(file_co=
-ntents) ||
-> +	    fsync(fd) || fstatfs(fd, &sfs))
-> +		goto unsuitable;
-> +	unlink(path);
-> +	/* the program is given an overlayfs file, whose own mapping never hold=
-s a page */
-> +	*why =3D "overlayfs stores a file's pages in the underlying file";
-> +	if (sfs.f_type =3D=3D OVERLAYFS_SUPER_MAGIC)
-> +		goto unsuitable;
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-[ ... ]
-
-> +unsuitable:
-> +	unlink(path);
-> +	if (*whole !=3D MAP_FAILED)
-> +		munmap(*whole, sizeof(file_contents));
-> +	*whole =3D MAP_FAILED;
-> +	close(fd);
-> +	return -1;
-> +}
-
-[Severity: Low]
-Can the unsuitable label call unlink(path) a second time after path was
-already unlinked?
-
-Every suitability check after the first unlink(path) jumps to unsuitable
-and unlinks path again.  When dir is /tmp, another process could reuse
-that name in the meantime (for instance during the POSIX_FADV_WILLNEED
-wait loop) and have its file deleted since test_progs runs as root.
-
-Unlinking path right after mkstemp() succeeds and dropping unlink(path)
-from the unsuitable label would avoid the double unlink.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-b4-bpf-fil=
-e-readahead-v1-0-16e5cdd35dfd@bacik.io?part=3D2
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48823654858
+--===============2876063073487641536==--
