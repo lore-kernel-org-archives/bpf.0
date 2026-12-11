@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992511;
-	b=ck0QjL0DX8VkmKLIkCAyoSrDAJJh2N1Qf3UU/6Jqpng6l7Nq+vvajAq6gwE+eXGRESBo
-	 oQor6iyMJGpUDBBy0M6fVlGbLXBjWYCXepPfNr1qj2S7xbareN7tsfLmKIxYpIkXGY7Sp
-	 a0d/f/Z5+t2bxGoLS99vAygdGGQb1HnzotWF3+Usuve5M+8B4dU3hpFYKyPUVX+y3v4Fx
-	 xr1cyKNFTMHF/ZOqBGWFEflVZq9/U312vHv4K16/8O5u357WHzulRPLjPFAFYxSfUk6ta
-	 CwJsUhyC/sUFNxmqAy/HxNSXdM5cprtdTcoybMs8EUGm+4XlRTw8EO6GXjqJMUfyZSg==
+	t=1796992513;
+	b=MHhgC3MBu2ASX0bDl6g3qbxvjks30OycAWCkwIXATwrqqYhCMUxYgNAzlRffstK8fBLC
+	 +buD5ATye7b0OJfGRWIt1oOR8A2vaTBeN5U8HfmhN5MjhAVonQvfUM20+Iko2BpTVm07r
+	 zXWpdAB9w4xkSZ4WInWr8tDSkaep/BcPH5J6NLB4gUxtFyuwOW2xkbq+3Eaj88emBDHsL
+	 DM6X23JIJrURW2dgIV/y3H1Sac0FPRR5cx3EQo2N2axWQMKSPWIg596PSMtgjTTTL/9W9
+	 cBkKOxJpeZ289P3zjJsocSaCzdom0Rt1h6I3T2T7kYbqO0uhJ7nObepEwUcmqy8Ldog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992513;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3WmFdK6HrE6XSsd2wABiwwEzPS4pe5Pc6ESyB6nTESo=;
-	b=XdhkRlZqDLCIpYXrl1Vgz4zNknxHgFLqa4zLB8j2UVhUsHh9sCmkTG9bIgT3jv8LApXJ
-	 QBURRi3EfaMmrWkCXe+aIqlhC22V/jKRth2Zk8/7BMj1Ld8NVt75f18sF7g2Lju7+oORB
-	 KsLSzv8bEnCLalZlhsxentH8ka2UYdmkcbqSjWktQ4FlZr034FASbKHLv8f2tVkfUNOSN
-	 w/zEimlw52zwzsnp5HPm/q90OtdEuNy10Dx/QSCsveRJCAYh1yTn5DIbKuCEiMiHpkMaE
-	 ZZ2iNw7CYbf6QAGmjtWQzn6bm4HWSsZjKFFBnyXcVTo+j22oQxa//MAWv8+xJL+NXTg==
+	bh=7hh35cgB5llKswE3VizO6Qa+EsuTShr+rL3Q+ZzZPGc=;
+	b=eW8lAJ+OlqGOdv1HLzg132kiTp2d9djcN03eGelq2DbZnNyAStu0CEnnoa5zZWSK9X0s
+	 AXGGTamOQG/bdbMJpgTeYLWQMHyaydlPCE2fsQDmtUMv8T988qfxXbB5u1wfS4kD1IdQd
+	 M0LRq9JsjoFy4WgT4Q/GgGGjZ2bQCWcLDA1H/zC5vaUG47JkPS//ZiSH2y7moTPgAr+x5
+	 kEdF0kjlbeOce+oaeClogdb+FmTZlTUrh3U4tD69Qa9QlKO6l8S1PrDETxqBv83WgIuW8
+	 bisnutCSth6SBo5mbXdBRzULkQv6XQGxpTDgIa6Gzj5+JSzyPtzzfeilc8AkYloTrwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=blackwall.org;
 	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=LjDEc6sc;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=B4lkSUk4;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305E4606A329
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 12:35:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 305E4606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA78760A2600
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 12:35:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA78760A2600
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=LjDEc6sc
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso699735f8f.3
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 04:35:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=B4lkSUk4
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-48e47347279so499795f8f.1
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 04:35:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1796992509; x=1797597309; darn=vger.kernel.org;
+        d=blackwall.org; s=google; t=1796992511; x=1797597311; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3WmFdK6HrE6XSsd2wABiwwEzPS4pe5Pc6ESyB6nTESo=;
-        b=LjDEc6sc6Q1T6xzHR14pteMye3UIIJO492MU5RcGgUrHHjdkHZ1n9/PmCnCM/4T7uU
-         IfHyOd3FeYwVtHsf8JLL7Vts93e/P/wf5/fbL/+rIL/OoTTWC4Cq8UzeHTTbwkEO9gMy
-         iH/rZePsq0E7BWmvffh9lirScPV2wtOWEIdtvRH0fm6PjvW72SNVpeVusVXnUZ/8YRjA
-         hBmS8/3WjA3bfDf/m8jDiymIcPq75BEeaw0dZRCeIF3tVk+MeKYiJfNwBF3bmdrjyMGa
-         MxFarUoYOc2L2iS37Cuyrk6FMb5qnYMOTw1C4JCjiVu+qVfxprfhdaNpUev6v8V+eJ4K
-         m/aA==
+        bh=7hh35cgB5llKswE3VizO6Qa+EsuTShr+rL3Q+ZzZPGc=;
+        b=B4lkSUk4inMgfNHrnizyJPPFBvICJqjl6Q4wi2xMc7K5rfpKqFGnUJS4m/W7D36PRH
+         PD6vbTvIAS5Ai/so27tvov/1JDDPIoUleR4WU29OqIw8qni/GoZyskEseMPEmtWFcnRN
+         w+g0YSk25dg+mjgfH8q+VTv0k5cGcCaW6QQfkjFH7JU4WXCFmQS7uZPj9EUNTb3ElhHd
+         TTqFtoDiT7iiQ6kS4hQL2jc0FjgfisOdr5CSmVJ65gMgCjFAs0vdlzfdYaV0JqoBv6Jo
+         u8+n3nzLMOaENwpxoqJr3cGJlKpt3tm1iMNA9J7YFElHtNguSSY206LlxQylKsf6fDQV
+         zXGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796992509; x=1797597309;
+        d=1e100.net; s=20260707; t=1796992511; x=1797597311;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3WmFdK6HrE6XSsd2wABiwwEzPS4pe5Pc6ESyB6nTESo=;
-        b=kmcBtcQuXmRUC3vrZwy1ErvjCDIZTmtSzGxgFameLhZSHiKOn39TC3WDs1nax2qmNe
-         dUqeEDj7NTlUhAv44V31i/GXagNov/wMYG7/d/IhHgMq7/VXrToA66RPupw4K0YjXtLp
-         fcxBWYWz4Gxf1dur+xdMJyRd3+CfWyVlVrsAltOp+KgN+70SNotP6gA+5Dqys3dCt6ll
-         +Jep0mEKVTbJ9zYQUppgpn0EdShxZMcB+8JRFBPVkU8c+n2eh6govAixFWf/9I8km7qK
-         F6V/FcIuMLAeiDED3DBW2KbFWFXapOGSJ3kqFiYcWu3PLYNGy1XCOC9e+XYC1fxXCyuH
-         qfFg==
-X-Gm-Message-State: AB4q+uFC7vbx0PA2zlyXfJSE0pAjtQ0fwcuChk3mEOJhGX7SfRMn3elL
-	VPMaV1HB32DBD5hn6/QKfUIjVGCpi1iPTnuPsJA6I+zoz9xV1jIzrgWLtoMTFYhhsSc62Bv0it3
-	0czz10js=
-X-Gm-Gg: AZFdTZfvLfr3y2zx7dz+okIzAq6vMwRthVauPOK3F/2jZIRpK4TzTpqTgqnWFuIzAme
-	sFE+Me9CZ+0RYWtnSsJEfarE3AW7gnJbjNyc54XYB8ZHtzVZXLBikFEB4QPsq9pSG7NH6zxXc5j
-	fAVklk0CqIadSagrhyk39psul1u4OI3DtNLMUSMIKVZMz25VwLUBoo6JDH/khlpcnTRr7AiUzNF
-	0vO7I97i22If2jbnO+pG+Fx3Yaj1yAL3B9C+yjMmOxnBO7QbWCT+ReRBGPsfl2vHcLhjcUVr0JL
-	sqM48IPB7W1NtARkeNmF6Em9LthbE658CT4CIO+FumqZNc3S2rj6sU7+EQ0OTDizdFIHvXIRM6s
-	pdtYgS0XEeGStmLZBqv/OHA8Y0wQ+ZfEE+3D6U+6WVpbMKqsyG422f3uLJ8v2GLGwpUeEOWnNgH
-	qhcyIsPtLznR7s0Oer0Ms/ihybe2g2Ut2xYMLHGJBhfaH+MFwX0QfWETcIwEgi4bRFCtPv9dYDd
-	ntBXIGC2Nf81ZqL4/xI40WN+GmqIjLSSY7r9XndemL8HAAjJG4U1EN3IDn4FV7vR++4/s7gMU/5
-	3qzz9vWf6mrg00SkndTU5pQNdsYfK5YSFVVR+i9l0Y+1t2DxR5g=
-X-Received: by 2002:a05:6000:2482:b0:4aa:bcd2:c3ff with SMTP id ffacd0b85a97d-4e33e3b6b4dmr4654128f8f.31.1796992509431;
-        Fri, 11 Dec 2026 04:35:09 -0800 (PST)
+        bh=7hh35cgB5llKswE3VizO6Qa+EsuTShr+rL3Q+ZzZPGc=;
+        b=CmhKoeapYUd3qHhHQCeC0T1z1kxrEO50ryBAWOpyvZ640u3/RG8j+Uj60WR7ZEXA5N
+         nbu6GRA7TeUYsATnNihIYLEBDkdvdt98Yq1x3piD+4v7y2ZXPbwVtWxBR8wiVKQwV4lX
+         gzs9M2q9/JoQG8jLzDYX0gDC/zDn8qP1Kk8ZKkQzTfPXioXddM0IWNnvkeEduoYaqKRP
+         noWkjq1sSplpmiCS3rMGuVibpzqgXl3UM07D3MjL/Ry4qH+DQc4ZmgBn7xQ2WOQZOtsf
+         ymw4lZhUpQJ0rFIHjiSiAJqVz/a3m93qp+wUru+aV3tOAtGRHWf1NbLCmM5zZJ1pRP5l
+         YtaQ==
+X-Gm-Message-State: APuU4Z+egeb4Gx20FcKRBT/jRDUul975dvV0mU0wAqQcEiJSrMMAP7YQ
+	LKp+m33T3ckJADpDIpBocpkFb5cira204j3G9Yj+/7kwTPvHSRrivNcrZ3svL32AqlDjK6/iVUg
+	P9dxwaZg=
+X-Gm-Gg: AZFdTZfUeaOmQpzrdKplJrivfF9jyYrRfxPiJeNfMRNdiLhvu+MTEuWHSNAnHxB+qnY
+	dET/Imq3BkE29e5XuHMfBtBBst32NksYWspu9+GFmpPBuh7LvpDAr9wF4ApIcOckpJLGuJ5k7XN
+	J/BVFsVguigew5IYW7LlegO+2QevTi6PSXNxHCOImnxVOguV6UsV8RRJZsS4T2ZsB0xQX+HLqIE
+	9Clj7xQoa7mHPCQRxc7HwSTBe/s8Wge6zuhenXV/IbnOXnGQxoDo+JBSbFhLYCZQTOvp6Jr/VIg
+	XWijUFOI8IZKZd36T4PAKdencuIoczfxCPYoRIooMOfpz6cHpqps91+oV2F27OE/EvKYJ4M/cxl
+	G0UO3Xq4rMcTHTiZg64vcAk9OorDIHQLJE9Wv62q0FbcL5B2U3D4nUH7Z6NOVF/G/R6fcw6Vvkj
+	WPYE3bF76NGpC+eC5yhEvzwqFf9UjzicnPJxK4Q+mU1yLhlRsQyvu2D48Iv9gN5uOG8hIVVFcfs
+	PGlHNgMmduh/nUFtSCKCx28W0lUt+wFnhJAFIrDwoFxH7eyIoJhVUBldKJzKeVwqeCkn9ZHJPFs
+	DVW75ewBOqHQIUPTDn8ImEC2yvz3BiamCkmlUAEHFSuTIoENVic=
+X-Received: by 2002:a05:600c:c176:b0:4bc:2f03:544 with SMTP id 5b1f17b1804b1-4bc2f0308b0mr17983485e9.2.1796992511283;
+        Fri, 11 Dec 2026 04:35:11 -0800 (PST)
 Received: from localhost (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e341f72807sm4891824f8f.30.2026.12.11.04.35.08
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bc2a4b80e4sm45223875e9.12.2026.12.11.04.35.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 04:35:08 -0800 (PST)
+        Fri, 11 Dec 2026 04:35:10 -0800 (PST)
 From: Nikolay Aleksandrov <razor@blackwall.org>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -91,9 +91,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	netdev@vger.kernel.org,
 	Nikolay Aleksandrov <razor@blackwall.org>
-Subject: [PATCH bpf-next 08/15] net: run the legacy XDP program after multi links
-Date: Fri, 11 Dec 2026 14:30:37 +0200
-Message-ID: <20261211123044.4037985-9-razor@blackwall.org>
+Subject: [PATCH bpf-next 09/15] bpf: factor out per-member mprog query writes
+Date: Fri, 11 Dec 2026 14:30:38 +0200
+Message-ID: <20261211123044.4037985-10-razor@blackwall.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261211123044.4037985-1-razor@blackwall.org>
 References: <20261211123044.4037985-1-razor@blackwall.org>
@@ -108,363 +108,124 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Let the legacy program, attached through netlink or a BPF_XDP link,
-share a device and mode with multi links instead of failing with
-EBUSY. It runs after the links and keeps its verdict semantics:
-whatever it returns is the final verdict, including a return value
-equal to XDP_NEXT, which drivers treat as an invalid action. A program
-cannot be both a multi link and the legacy program of the same mode,
-and its native fragment support must match the chain.
+XDP multi reports the same per-member fields as tcx and netkit, but
+also reports a legacy program that is not stored in the mprog entry and
+marks it with a program flag.
 
-While a chain is installed, attaching, replacing or removing the legacy
-program only rebuilds the snapshot and does not call the driver. The
-first multi link attached next to a legacy program installs the wrapper
-in its place, with the legacy program at the tail. The wrapper now
-stays installed until the last link and the legacy program are gone.
-Releasing the BPF_XDP link of the legacy program cannot fail either, so
-a driver that refuses to remove the wrapper then leaves it running an
-empty snapshot, as on release of the last multi link.
+Factor out the per-member copy into bpf_mprog_query_member() and let
+the caller pass the program flags to report.
+
+No functional change for tcx and netkit.
 
 Signed-off-by: Nikolay Aleksandrov <razor@blackwall.org>
 ---
-Notes to Sashiko:
- - XDP_FLAGS_UPDATE_IF_NOEXIST succeeds with multi links attached and
-   no legacy program. By design: the flags only apply to the legacy
-   program, which replaces nothing; documented in xdp-multi.rst.
- - A driver refusing to remove the wrapper on release of the legacy
-   program's BPF_XDP link leaves an empty chain installed, as for the
-   last multi link. Attaching and detaching again retries the removal.
- - A netlink XDP detach with only multi links attached succeeds and
-   leaves the chain running. By design, see the previous patch;
-   documented in xdp-multi.rst.
- - Updating the legacy program's BPF_XDP link while a chain exists
-   does not run dev_xdp_check_upper(), as without a chain. Netlink
-   attach checks it in dev_xdp_attach() before xdp_mprog_set_legacy().
+ include/linux/bpf_mprog.h |  3 +++
+ kernel/bpf/mprog.c        | 55 ++++++++++++++++++++++++---------------
+ 2 files changed, 37 insertions(+), 21 deletions(-)
 
- net/core/dev.c       | 21 ++++++-----
- net/core/xdp_mprog.c | 90 ++++++++++++++++++++++++++++++++++++--------
- net/core/xdp_mprog.h | 21 ++++++++++-
- 3 files changed, 106 insertions(+), 26 deletions(-)
-
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 6a11b4c85861..31d0fd57bec1 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -10699,14 +10699,15 @@ int dev_xdp_install(struct net_device *dev, enum bpf_xdp_mode mode,
- static void dev_xdp_uninstall(struct net_device *dev)
- {
- 	struct bpf_xdp_link *link;
--	struct bpf_prog *prog;
- 	enum bpf_xdp_mode mode;
-+	struct bpf_prog *prog;
- 	bpf_op_t bpf_op;
-+	bool multi;
+diff --git a/include/linux/bpf_mprog.h b/include/linux/bpf_mprog.h
+index 4c774c8508ee..a6b45e9da3c5 100644
+--- a/include/linux/bpf_mprog.h
++++ b/include/linux/bpf_mprog.h
+@@ -351,6 +351,9 @@ int bpf_mprog_detach(struct bpf_mprog_entry *entry,
+ 		     struct bpf_prog *prog, struct bpf_link *link,
+ 		     u32 flags, u32 id_or_fd, u64 revision);
  
- 	ASSERT_RTNL();
++int bpf_mprog_query_member(const union bpf_attr *attr, u32 index,
++			   const struct bpf_prog *prog,
++			   const struct bpf_link *link, u32 prog_flags);
+ int bpf_mprog_query(const union bpf_attr *attr, union bpf_attr __user *uattr,
+ 		    struct bpf_mprog_entry *entry);
  
- 	for (mode = XDP_MODE_SKB; mode < __MAX_XDP_MODE; mode++) {
--		xdp_mprog_destroy(dev, mode);
-+		multi = xdp_mprog_destroy(dev, mode);
- 		prog = dev_xdp_prog(dev, mode);
- 		if (!prog)
- 			continue;
-@@ -10715,7 +10716,9 @@ static void dev_xdp_uninstall(struct net_device *dev)
- 		if (!bpf_op)
- 			continue;
- 
--		WARN_ON(dev_xdp_install(dev, mode, bpf_op, NULL, 0, NULL));
-+		if (!multi)
-+			WARN_ON(dev_xdp_install(dev, mode, bpf_op, NULL, 0,
-+						NULL));
- 
- 		/* auto-detach link from net device */
- 		link = dev_xdp_link(dev, mode);
-@@ -10750,11 +10753,8 @@ static int dev_xdp_replace_legacy(struct net_device *dev,
- {
- 	bpf_op_t bpf_op;
- 
--	if (dev_xdp_mprog(dev, mode)) {
--		NL_SET_ERR_MSG(extack,
--			       "Can't attach an XDP program while XDP multi links are attached");
--		return -EBUSY;
--	}
-+	if (dev_xdp_mprog(dev, mode))
-+		return xdp_mprog_set_legacy(dev, mode, prog, extack);
- 
- 	bpf_op = dev_xdp_bpf_op(dev, mode);
- 	if (!bpf_op) {
-@@ -10870,7 +10870,10 @@ static int dev_xdp_detach_link(struct net_device *dev,
- 	if (dev_xdp_link(dev, mode) != link)
- 		return -EINVAL;
- 
--	WARN_ON(dev_xdp_replace_legacy(dev, mode, NULL, 0, NULL));
-+	if (dev_xdp_mprog(dev, mode))
-+		xdp_mprog_release_legacy(dev, mode);
-+	else
-+		WARN_ON(dev_xdp_replace_legacy(dev, mode, NULL, 0, NULL));
- 	dev_xdp_set_link(dev, mode, NULL);
- 	return 0;
- }
-diff --git a/net/core/xdp_mprog.c b/net/core/xdp_mprog.c
-index bc59e6045b0b..b03f71574667 100644
---- a/net/core/xdp_mprog.c
-+++ b/net/core/xdp_mprog.c
-@@ -13,6 +13,7 @@ struct xdp_mprog_snapshot {
- 	struct bpf_prog *progs[BPF_MPROG_MAX];
- 	struct bpf_prog *image;
- 	u32 count;
-+	u32 end;
- };
- 
- struct xdp_mprog {
-@@ -23,7 +24,9 @@ struct xdp_mprog {
- 	struct bpf_prog *wrapper;
- };
- 
--static const struct xdp_mprog_snapshot xdp_mprog_empty;
-+static const struct xdp_mprog_snapshot xdp_mprog_empty = {
-+	.end = XDP_PASS,
-+};
- 
- static unsigned int xdp_mprog_offset(void)
- {
-@@ -57,7 +60,7 @@ static unsigned int xdp_mprog_run(const void *ctx, const struct bpf_insn *insns)
- 			return act;
- 		xdp_clear_redirect();
- 	}
--	return XDP_PASS;
-+	return snapshot->end;
+diff --git a/kernel/bpf/mprog.c b/kernel/bpf/mprog.c
+index b756931a00c8..7838cabc61ff 100644
+--- a/kernel/bpf/mprog.c
++++ b/kernel/bpf/mprog.c
+@@ -395,18 +395,44 @@ int bpf_mprog_detach(struct bpf_mprog_entry *entry,
+ 	return ret;
  }
  
- struct bpf_prog *xdp_mprog_wrapper(const struct xdp_mprog *chain)
-@@ -90,13 +93,13 @@ static struct xdp_mprog *xdp_mprog_alloc(void)
- }
- 
- static struct xdp_mprog_snapshot *
--xdp_mprog_snapshot_build(struct xdp_mprog *chain, struct bpf_mprog_entry *entry)
-+xdp_mprog_snapshot_build(struct xdp_mprog *chain, struct bpf_mprog_entry *entry,
-+			 struct bpf_prog *legacy)
+-int bpf_mprog_query(const union bpf_attr *attr, union bpf_attr __user *uattr,
+-		    struct bpf_mprog_entry *entry)
++int bpf_mprog_query_member(const union bpf_attr *attr, u32 index,
++			   const struct bpf_prog *prog,
++			   const struct bpf_link *link, u32 prog_flags)
  {
- 	const struct xdp_mprog_snapshot *old = rtnl_dereference(chain->active);
- 	struct bpf_mprog_jit_opts opts = {
- 		.on_next = xdp_clear_redirect,
- 		.next = XDP_NEXT,
--		.end = XDP_PASS,
- 	};
- 	struct xdp_mprog_snapshot *next;
- 	const struct bpf_mprog_fp *fp;
-@@ -106,6 +109,13 @@ xdp_mprog_snapshot_build(struct xdp_mprog *chain, struct bpf_mprog_entry *entry)
- 	next->count = 0;
- 	bpf_mprog_foreach_prog(entry, fp, prog)
- 		next->progs[next->count++] = prog;
-+	if (legacy)
-+		next->progs[next->count++] = legacy;
-+	/* Preserve legacy verdicts, including an invalid return value that
-+	 * happens to equal XDP_NEXT
-+	 */
-+	next->end = legacy ? XDP_NEXT : XDP_PASS;
-+	opts.end = next->end;
- 	next->image = bpf_mprog_compile(next->progs, next->count, &opts);
- 	return next;
- }
-@@ -183,6 +193,7 @@ static int xdp_mprog_validate(struct net_device *dev, enum bpf_xdp_mode mode,
- 			      struct netlink_ext_ack *extack)
- {
- 	struct xdp_mprog *chain = dev_xdp_mprog(dev, mode);
-+	struct bpf_prog *peer;
- 	int err;
- 
- 	err = dev_xdp_validate(dev, mode, extack, prog);
-@@ -192,8 +203,9 @@ static int xdp_mprog_validate(struct net_device *dev, enum bpf_xdp_mode mode,
- 	/* The installed wrapper fixes the driver's fragment capability even
- 	 * when replacing the only member
- 	 */
--	if (mode == XDP_MODE_DRV && chain &&
--	    chain->wrapper->aux->xdp_has_frags != prog->aux->xdp_has_frags) {
-+	peer = chain ? chain->wrapper : dev_xdp_prog(dev, mode);
-+	if (mode == XDP_MODE_DRV && peer &&
-+	    peer->aux->xdp_has_frags != prog->aux->xdp_has_frags) {
- 		NL_SET_ERR_MSG(extack,
- 			       "Native XDP chain requires matching fragment support");
- 		return -EINVAL;
-@@ -210,6 +222,7 @@ int xdp_mprog_attach_link(struct net_device *dev, struct bpf_xdp_link *link,
- 	u32 flags = attr->link_create.flags;
- 	struct xdp_mprog_snapshot *next;
- 	struct bpf_mprog_entry *entry;
-+	struct bpf_prog *legacy;
- 	struct xdp_mprog *chain;
- 	bool new_chain;
- 	int err;
-@@ -232,10 +245,11 @@ int xdp_mprog_attach_link(struct net_device *dev, struct bpf_xdp_link *link,
- 		return -EINVAL;
- 	}
- 
--	if (dev_xdp_prog(dev, mode)) {
-+	legacy = dev_xdp_prog(dev, mode);
-+	if (prog == legacy) {
- 		NL_SET_ERR_MSG(extack,
--			       "Can't attach XDP multi link while an XDP program is attached");
--		return -EBUSY;
-+			       "Program is already attached as the legacy XDP program");
-+		return -EEXIST;
- 	}
- 	err = xdp_mprog_validate(dev, mode, prog, extack);
- 	if (err)
-@@ -258,7 +272,7 @@ int xdp_mprog_attach_link(struct net_device *dev, struct bpf_xdp_link *link,
- 	if (err)
- 		goto out_free;
- 
--	next = xdp_mprog_snapshot_build(chain, entry);
-+	next = xdp_mprog_snapshot_build(chain, entry, legacy);
- 	if (new_chain) {
- 		err = xdp_mprog_install(dev, mode, chain, next, extack);
- 		if (err)
-@@ -282,6 +296,7 @@ void xdp_mprog_detach_link(struct net_device *dev, struct bpf_xdp_link *link)
- 	struct xdp_mprog *chain = dev_xdp_mprog(dev, mode);
- 	struct xdp_mprog_snapshot *next;
- 	struct bpf_mprog_entry *entry;
-+	struct bpf_prog *legacy;
- 	bool empty;
- 
- 	if (WARN_ON_ONCE(!chain) ||
-@@ -289,9 +304,10 @@ void xdp_mprog_detach_link(struct net_device *dev, struct bpf_xdp_link *link)
- 					  &link->link, 0, 0, 0)))
- 		return;
- 
--	empty = !bpf_mprog_total(entry);
-+	legacy = dev_xdp_prog(dev, mode);
-+	empty = !bpf_mprog_total(entry) && !legacy;
- 	if (!empty) {
--		next = xdp_mprog_snapshot_build(chain, entry);
-+		next = xdp_mprog_snapshot_build(chain, entry, legacy);
- 		xdp_mprog_publish(chain, next);
- 	}
- 	chain->entry = entry;
-@@ -307,8 +323,12 @@ int xdp_mprog_update_link(struct net_device *dev, struct bpf_xdp_link *link,
- 	struct xdp_mprog *chain = dev_xdp_mprog(dev, mode);
- 	struct xdp_mprog_snapshot *next;
- 	struct bpf_mprog_entry *entry;
-+	struct bpf_prog *legacy;
- 	int err;
- 
-+	legacy = dev_xdp_prog(dev, mode);
-+	if (prog == legacy)
-+		return -EEXIST;
- 	err = xdp_mprog_validate(dev, mode, prog, NULL);
- 	if (err)
- 		return err;
-@@ -317,14 +337,53 @@ int xdp_mprog_update_link(struct net_device *dev, struct bpf_xdp_link *link,
- 			       link->link.prog, BPF_F_REPLACE, 0, 0);
- 	if (err)
- 		return err;
--	next = xdp_mprog_snapshot_build(chain, entry);
-+	next = xdp_mprog_snapshot_build(chain, entry, legacy);
- 	xdp_mprog_publish(chain, next);
- 	chain->entry = entry;
- 	bpf_mprog_commit(entry);
- 	return 0;
- }
- 
--void xdp_mprog_destroy(struct net_device *dev, enum bpf_xdp_mode mode)
-+int xdp_mprog_set_legacy(struct net_device *dev, enum bpf_xdp_mode mode,
-+			 struct bpf_prog *prog, struct netlink_ext_ack *extack)
-+{
-+	struct xdp_mprog *chain = dev_xdp_mprog(dev, mode);
-+	int err;
+ 	u32 __user *uprog_flags, *ulink_flags;
+ 	u32 __user *uprog_id, *ulink_id;
++	u32 id = prog->aux->id;
++	const u32 flags = 0;
 +
-+	if (prog) {
-+		if (bpf_mprog_exists(chain->entry, prog)) {
-+			NL_SET_ERR_MSG(extack,
-+				       "Program is already attached as an XDP multi link");
-+			return -EEXIST;
-+		}
-+		err = xdp_mprog_validate(dev, mode, prog, extack);
-+		if (err)
-+			return err;
-+	} else if (!bpf_mprog_total(chain->entry)) {
-+		err = xdp_mprog_uninstall(dev, mode, extack);
-+		if (!err)
-+			xdp_mprog_free(dev, mode, chain);
-+		return err;
-+	}
-+	xdp_mprog_publish(chain,
-+			  xdp_mprog_snapshot_build(chain, chain->entry, prog));
++	uprog_id = u64_to_user_ptr(attr->query.prog_ids);
++	uprog_flags = u64_to_user_ptr(attr->query.prog_attach_flags);
++	ulink_id = u64_to_user_ptr(attr->query.link_ids);
++	ulink_flags = u64_to_user_ptr(attr->query.link_attach_flags);
++	if (copy_to_user(uprog_id + index, &id, sizeof(id)))
++		return -EFAULT;
++	if (uprog_flags &&
++	    copy_to_user(uprog_flags + index, &prog_flags, sizeof(prog_flags)))
++		return -EFAULT;
++	id = link ? link->id : 0;
++	if (ulink_id && copy_to_user(ulink_id + index, &id, sizeof(id)))
++		return -EFAULT;
++	if (ulink_flags &&
++	    copy_to_user(ulink_flags + index, &flags, sizeof(flags)))
++		return -EFAULT;
 +	return 0;
 +}
 +
-+void xdp_mprog_release_legacy(struct net_device *dev, enum bpf_xdp_mode mode)
++int bpf_mprog_query(const union bpf_attr *attr, union bpf_attr __user *uattr,
++		    struct bpf_mprog_entry *entry)
 +{
-+	struct xdp_mprog *chain = dev_xdp_mprog(dev, mode);
-+	struct xdp_mprog_snapshot *next;
-+
-+	if (!bpf_mprog_total(chain->entry)) {
-+		xdp_mprog_remove(dev, mode, chain);
-+		return;
-+	}
-+	next = xdp_mprog_snapshot_build(chain, chain->entry, NULL);
-+	xdp_mprog_publish(chain, next);
-+}
-+
-+bool xdp_mprog_destroy(struct net_device *dev, enum bpf_xdp_mode mode)
- {
- 	struct xdp_mprog *chain = dev_xdp_mprog(dev, mode);
- 	const struct bpf_mprog_fp *fp;
-@@ -333,7 +392,7 @@ void xdp_mprog_destroy(struct net_device *dev, enum bpf_xdp_mode mode)
- 	struct bpf_tuple tuple;
+ 	struct bpf_mprog_fp *fp;
+ 	struct bpf_mprog_cp *cp;
+ 	struct bpf_prog *prog;
+ 	const u32 flags = 0;
+-	u32 id, count = 0;
+ 	u64 revision = 1;
+ 	int i, ret = 0;
++	u32 count = 0;
++	int err;
  
- 	if (!chain)
--		return;
-+		return false;
- 
- 	bpf_mprog_foreach_tuple(chain->entry, fp, cp, tuple) {
- 		link = container_of(tuple.link, struct bpf_xdp_link, link);
-@@ -342,4 +401,5 @@ void xdp_mprog_destroy(struct net_device *dev, enum bpf_xdp_mode mode)
- 	if (xdp_mprog_uninstall(dev, mode, NULL))
- 		bpf_prog_change_xdp(chain->wrapper, NULL);
- 	xdp_mprog_free(dev, mode, chain);
-+	return true;
- }
-diff --git a/net/core/xdp_mprog.h b/net/core/xdp_mprog.h
-index f08e27bd1b8f..403b12043102 100644
---- a/net/core/xdp_mprog.h
-+++ b/net/core/xdp_mprog.h
-@@ -33,7 +33,10 @@ int xdp_mprog_attach_link(struct net_device *dev, struct bpf_xdp_link *link,
- void xdp_mprog_detach_link(struct net_device *dev, struct bpf_xdp_link *link);
- int xdp_mprog_update_link(struct net_device *dev, struct bpf_xdp_link *link,
- 			  struct bpf_prog *prog);
--void xdp_mprog_destroy(struct net_device *dev, enum bpf_xdp_mode mode);
-+int xdp_mprog_set_legacy(struct net_device *dev, enum bpf_xdp_mode mode,
-+			 struct bpf_prog *prog, struct netlink_ext_ack *extack);
-+void xdp_mprog_release_legacy(struct net_device *dev, enum bpf_xdp_mode mode);
-+bool xdp_mprog_destroy(struct net_device *dev, enum bpf_xdp_mode mode);
- #else
- static inline struct bpf_prog *xdp_mprog_wrapper(const struct xdp_mprog *chain)
- {
-@@ -60,9 +63,23 @@ static inline int xdp_mprog_update_link(struct net_device *dev,
- 	return -EOPNOTSUPP;
- }
- 
--static inline void xdp_mprog_destroy(struct net_device *dev,
-+static inline int xdp_mprog_set_legacy(struct net_device *dev,
-+				       enum bpf_xdp_mode mode,
-+				       struct bpf_prog *prog,
-+				       struct netlink_ext_ack *extack)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline void xdp_mprog_release_legacy(struct net_device *dev,
-+					    enum bpf_xdp_mode mode)
-+{
-+}
-+
-+static inline bool xdp_mprog_destroy(struct net_device *dev,
- 				     enum bpf_xdp_mode mode)
- {
-+	return false;
- }
- #endif
- 
+ 	if (attr->query.query_flags || attr->query.attach_flags)
+ 		return -EINVAL;
+@@ -420,11 +446,8 @@ int bpf_mprog_query(const union bpf_attr *attr, union bpf_attr __user *uattr,
+ 		return -EFAULT;
+ 	if (copy_to_user(&uattr->query.count, &count, sizeof(count)))
+ 		return -EFAULT;
+-	uprog_id = u64_to_user_ptr(attr->query.prog_ids);
+-	uprog_flags = u64_to_user_ptr(attr->query.prog_attach_flags);
+-	ulink_id = u64_to_user_ptr(attr->query.link_ids);
+-	ulink_flags = u64_to_user_ptr(attr->query.link_attach_flags);
+-	if (attr->query.count == 0 || !uprog_id || !count)
++	if (!attr->query.count || !count ||
++	    !u64_to_user_ptr(attr->query.prog_ids))
+ 		return 0;
+ 	if (attr->query.count < count) {
+ 		count = attr->query.count;
+@@ -435,19 +458,9 @@ int bpf_mprog_query(const union bpf_attr *attr, union bpf_attr __user *uattr,
+ 		prog = READ_ONCE(fp->prog);
+ 		if (!prog)
+ 			break;
+-		id = prog->aux->id;
+-		if (copy_to_user(uprog_id + i, &id, sizeof(id)))
+-			return -EFAULT;
+-		if (uprog_flags &&
+-		    copy_to_user(uprog_flags + i, &flags, sizeof(flags)))
+-			return -EFAULT;
+-		id = cp->link ? cp->link->id : 0;
+-		if (ulink_id &&
+-		    copy_to_user(ulink_id + i, &id, sizeof(id)))
+-			return -EFAULT;
+-		if (ulink_flags &&
+-		    copy_to_user(ulink_flags + i, &flags, sizeof(flags)))
+-			return -EFAULT;
++		err = bpf_mprog_query_member(attr, i, prog, cp->link, 0);
++		if (err)
++			return err;
+ 		if (i + 1 == count)
+ 			break;
+ 	}
 -- 
 2.47.3
 
