@@ -1,102 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797021753;
-	b=xflz/yenKJKFyppr+yMzR+GY4V0juSesFjuMArY5F5hg8Mtqh/JJQ9EFeXbJXeiB5srk
-	 rX5AzxI1EsxZ1pzTyvkNqb6H7ciVPd9l77VAgMH/MZMmEytHy7dfHfHGz76S6q0AYXFL0
-	 0awgUgVuaoOkNQs5ofI5EVHIamcodM8ELFWF5xXA4Jaf/P0xxmai5+WXg+fMs2eLYy1zq
-	 XzzIz68Sj3fT0Ok+d+nVb4t057ScY6BDOtUlRe1Aua/1fCXSmLk5JI+SYY87wRLLJ9dTl
-	 XKzP5G1zrRhpiaoTLyvuaW+RTw8WlWEbbKrcomasUF9GsvowBVZLR4uCYPxyyQGxG0A==
+	t=1797022699;
+	b=dEE/3wMvT9NNmMmhxAZrSuu06txC5CQSjeWWCKAGduoHbdJe7CQvk3iTjLAcl7qFx4mB
+	 1TnK8pD3XBD/A1qbZv+/a86USx3WuZTiw6kCEZIRARTxXeogGOGNHFnksHe7lIg3lPK9A
+	 8Imv0E95EKK3XHqRITu8H0LpPKfhz+2CeJgewgYIiWw8pA6Uutkh3cq1UlVTV29UhWcJh
+	 rtwTltIFEOs/WzouJ+JE44wgU852fa8qs8upJDa/Ngl2y03x7j/gP+NxXmq+9AaO40BfS
+	 KeD3W0UaxmCQPdouvBi4tVDjuqiBtqt9lrB6aTebYuHW7GCTv5FjqXsJFPQutO1tdAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797022699;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QGCnXJCOUftLOMqjPZXDZivQF2KYWkuYclysFR7zFcY=;
-	b=xO5M3SHegGklNhzpSYaREftmZZ/wMt55qK9tEpDLaWDCCP+0ZKwcmj6M+uNX+0rO1C8k
-	 5jro9Ky6/GBRYHZIyB8QdLc/ZlhDKsEOsxHkiuSKgHo+MXQR2W1pm2nkxStZtS6oixf5g
-	 KfOMelhQCC+wx0rmm2IZfG4h3mvfcATJYJuxNGp2TKqaHNZVQKBr0UJWebSqBFB6v27nn
-	 yT6lEonUHs+UrqSwOFFNxjLsQ6gept8QzXl7a3fAmNkseVWXMZfEGa8ix4cDQDw0Cj8kh
-	 vn4Z/li3O2FpJGQkMXQ7GCK25X11YOXBPc3C6Zk1DQabGKUNJzDUwMMCJAtdzdR5Fdg==
+	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=c6ZNwns8acYADFd28kChWoINXlgjyf6kiajJjpH6I08=;
+	b=qSGgtfiGsEBsuFQCtW7axwCb6HcKgibLkZ+iscfLDQreoXZNAuPcdP+YLxFFbF1PBq7K
+	 8CSrR22OxXPMYGLaQE+4kfw5p7Bco8GnyRKZgOXSbFF78S4GdQ3kJ/f1ZFhvpPjM5cmJB
+	 CJpYAMeSZ5I86gdf6fvNYxIwys7wSyBr8ImWd4daHumTRLZTukJbOf3RJzw0lTrpjqh5a
+	 lRLLS/5EmpOsOqsRvImENqpUuKF5vbEfX1CyI5T/28NDOQeoz1We/In0i8DNAyRDbyRwd
+	 dQda/DaDUSDzCGmYfBEaeKnsbYZZSqSir2yNuObQbWA6AOVwPxq+qLnXBJrh3cCOFVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDJzmBwW;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nHHyigLa;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A306D606A31D
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 20:42:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A306D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC5E606A31D
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 20:58:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACC5E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDJzmBwW
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc31b98c91so1701825e9.2
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 12:42:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nHHyigLa
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso713011a91.2
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 12:58:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797021751; x=1797626551; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QGCnXJCOUftLOMqjPZXDZivQF2KYWkuYclysFR7zFcY=;
-        b=BDJzmBwW74CdHj3sfG0YYm9S65pTPPDg0J8qwiuL1pBb1ExuHQKqrfHhvQfWBd0xmd
-         QbBzJ0GBX9zl4mY/YPGRGb4VgD8T1b44V0iVoKcdvcnlfz/ThWmiKqn3Uvc/yApNaMBU
-         saJio8SIuIbzchZe/vs1LXLRT4pOlOIrFNs3mlbt2vUUFiXYXZpMgAMO7J/69S8aPRzK
-         mdve0gP1GCAMVwONESJKTnKkoHcNzH13Is6/vCOwFBoLsHpfbK45lga/+Y7tjiuEUqRB
-         hQXg99XPw47L5wF/IMd04y8BF7g1ikBzgZDghC04yDi51X1pquYZ6Jgua3n6SNmvvRy3
-         aywg==
+        d=gmail.com; s=20260707; t=1797022698; x=1797627498; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=c6ZNwns8acYADFd28kChWoINXlgjyf6kiajJjpH6I08=;
+        b=nHHyigLaiEJV5ossrXA7uTURAnmg9ScVSnPksyXFkV7ohwGs6abAsf9BYnULZoLI2Q
+         iGYTDbeK9ALrdYnutDLVxtCZjabFfkC9amTCK9yk2ERnQsVgu/sdQ0p4quMtIv9Mw8sL
+         2Ittt5ifI8iPCLptbYz8+b+0LZY17jGM/gKzVeOe6HEwcdCSwvj4psIuFu/9DoCmOaXv
+         9df7EWXx4XxoPJvL04j4f0OvD/eBrLij+4YsKdkuljAcshWdatPQwOlGmT0Q2CmoJ2zl
+         BfzRKn4Bozm6IONq0wLM2M6zP1p5WzjGvxbistEPifHSKjRR+w+FnHnZlds+ax4CGY/v
+         aRUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797021751; x=1797626551;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QGCnXJCOUftLOMqjPZXDZivQF2KYWkuYclysFR7zFcY=;
-        b=zbV2rviXeoZBlKRewJ+CCw1Pqh2jNHzug5QrIwrridsxm7IkF9KhP/lBFyHgASjm2w
-         lNxlJCMxNx3cy15C1Y8pzP+Zg6PaFBOQySXjLV6MzG+4lpGTNY3ausrrS+lSn+3+2HyY
-         O7u9bKDRuz4pvRJXaHQrh6Q3BSTKXPG0H4Jyo8n1UoLEf+D1/ckesCmQ7T6+inh+j01V
-         tL4u9HQIR+gA62CPI0GzOWyZ6PJFdtoCdbyScm/oiNdlz2tO/UtL4P5Fyj8yqGkuNPvn
-         beS/Vzjzi9yZ2+yX4MW3OPoRchzngaoQZB4xCRakT/soQjpXW3UY6ga8djQOqfOBWZvd
-         +itA==
-X-Forwarded-Encrypted: i=1; AL+hErG1xd66B63YMbHQdqANbeb5VZsrf9GjixtO6ybJtMmwG2DhyOwKOh+kbhbCaZYV95exBdY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/G/EduS2WFEmlYf7FVDBmhJnSL6NxP+rZH9PqVRRCwymyH5EMe
-	gC142CTsGdOlsT3Qh2pJlHpM00UKEJSUAjGJZc2TXHuMUyBtfuS1M+wO
-X-Gm-Gg: AZFdTZecO1rF0Eb7YXd+Div01YFOa/ZTVpjBL1HhwTqrQgak8YtkKu4386vt+BmN9rS
-	pyl2z03Ncq0cGmsv3i21x1DwAKY15TK1/nQvs6EYfnt82LAWfAn+y5zSDgHppg/C+h0cnQaOHK/
-	falXTruOgvLEnqlECOrsZSw/ToNVmT2gAo8zEe/f24TtnO9jc1H76fgwPY0deoRMPHZ2dA1lWhT
-	8twz5TXlugRDDRCb4nWYUnrQGGno7H7rTK6VeyDw5J6gOUMFt4YaMxZ0EcK5LCi1+qQFs+/vMgG
-	l+8aI4QeePf3ItPWTxp69EFAkkf+T0dEVU+4HuSLk5pxdTVNYacliAeJqm7sL0S6t4Qx4YwheYq
-	LUIl3Xuo2aD5omL4bGlX0eKQFt4uTScam8IptD8TAeDDVQppQKAya36ztk0tY8tt1X5SnURd6Py
-	md8CQXTrP602FsgVaI0ahlgZqR98ooqAQgQEtWCXqKJ5eKU5a+jXRFdgyzZpVyiVnRdN29Nmr6F
-	dJR+2zTtX+LsUN0i5QlDg/4S+u+xGvlMX3U7UC3A1ZrK5DsxynhAp40uxhRVT2BPr1uuxA8ruYH
-	+1NYnK3deOl2laz8aNxSLm9Xm7CsqmOYNLLVOguQAFfzBep4li3661We7ie3q61KE7QGOWsgna8
-	LNzQZG/d3O81NHZgwEtp9bMpPJ+h6
-X-Received: by 2002:a05:600d:15:b0:4bc:245f:67ac with SMTP id 5b1f17b1804b1-4bc27a3df80mr76691115e9.30.1797021750785;
-        Fri, 11 Dec 2026 12:42:30 -0800 (PST)
-Received: from fedora.router.cpe (mail.yektanet.ir. [81.90.152.2])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7acc02sm73007035e9.14.2026.12.11.12.42.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 12:42:30 -0800 (PST)
-From: shirzady1934 <shirzady.1934@gmail.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	shirzady1934 <shirzady.1934@gmail.com>
-Subject: [PATCH net] net/sched: act_mirred: orphan a prefetched socket before redirect
-Date: Sat, 12 Dec 2026 00:12:25 +0330
-Message-ID: <20261211204225.478672-1-shirzady.1934@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1797022698; x=1797627498;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c6ZNwns8acYADFd28kChWoINXlgjyf6kiajJjpH6I08=;
+        b=f8Gou0RpyNB0uRzz7fcjD0/Y7I3VCdFWWzIusHhkWYjbxd3K2K2ePxqP4zBU4Mm4Dy
+         Cf+FJZufzT5phQzXMdfdfGvs0p6BVGB65PwMc0KQIYA/MUgp1I7rOObLzAvbFJyJAkX7
+         atsC9BcmPCj7lMLhmy60cXMIpv/dJFoNNrAYDTFSpZOV22s7M8Z7NUyOHqBTWYE/o4Uf
+         QShn9qocum8tQme3TuYL6roQxvK3J4/xBXh2IMIQoKC8nFOu4cXaWD1eJHB4HLIkG16s
+         3hn3YoAnlBCgxXd62FtHO27bFnpUnmq06k9fY5B1o15WG9HZABGJUDrBp6KLHBX31YD1
+         fAKA==
+X-Forwarded-Encrypted: i=1; AL+hErHIPQ9ekNDdnzs6TM9Y4RXuH74ltNrGn6b3S7Qj/FUOLgBddggpUfM/u9LYimRpjXEucZw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwQj2XitCJUWQv3fi7Mw6i3TEwQttSXEiKTyHhY1ZWWjF6xKdC
+	YcT4ysejp5DZLfyjTSLObCm+zLKF1Q7+TwFQ7ObhvWsizIhhXqI44mhe
+X-Gm-Gg: AZFdTZdARtygnQsJDHQ4emmnbEcQ5O2PgI7NvHkcB3kwbNiJSO9UD/w3Kz1mck52URC
+	/uGxZKQBhoI63jRqG9Lu4/Vy4VyCfz/LFMXvdn0A/ziywEqFycgR/Nj/NaU2foXJBApPlkylWe2
+	5APzjkI9QwaLy491cMudptCzJ9UNXfnrDpOTGPeIopgDMzM05A+p4sKju5ncUUhq306OV4VntC1
+	YlVqD1+DHtULoJr75jcmWKL+Dq0/EzZHSiUW9vw9XvrVRPleb7kPrNeAN6BBjpszT+XAWVP8Lw4
+	J9M2FCemZ8PFPetXB5Ekhr0R077DdNDrBzmHmzS4YTIZzM6c0B1SmsPhELmhB1MdHKCdUFID4SE
+	/S/67tzQ1c27AhXSm4X3Q/bC3QKwjqL9ane45p8fU/uGTSfd7x7+v8lo2LOO48k1GxMBfiLQNQ1
+	c0WOvwrkJb4cRMflZeU/mCvVekdgoLf2j4AvTiXmYziFAvOdpf3rR28kHbFEyY3EKl0o01s2hbU
+	CwY6GMRUKoSH13m1QB+jf22JFgxqfjz5j+7gP6TXWxegmCZsU1RY5y4PLvsuvuEckR8/WBBfPHl
+	3EOwmScVaqMnPhmSuIjGc+hXggw24BNwP5xw9bMoz2lW9j5ookaAtPl+Ijo5LnsV23CRM0hDctq
+	jWpISpEGclh0UuanEpPSLijvz8f1qzgp4Dd8=
+X-Received: by 2002:a17:90b:4a91:b0:3b4:f260:72c7 with SMTP id 98e67ed59e1d1-3b8ba7fcd10mr3185937a91.31.1797022697799;
+        Fri, 11 Dec 2026 12:58:17 -0800 (PST)
+Received: from localhost ([153.61.198.248])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf507f8esm5213021a91.14.2026.12.11.12.58.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 12:58:17 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 11 Dec 2026 20:58:16 +0000
+Message-Id: <DNI7DQ8UF870.6JYY2O97MU52@gmail.com>
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, <bpf@vger.kernel.org>
+Cc: "BPF CI" <bot+bpf-ci@kernel.org>, "Andrii Nakryiko" <andrii@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, <kkd@meta.com>, <kernel-team@meta.com>
+Subject: Re: [PATCH bpf-next v2 01/11] bpf: Try a hand-over when a frame
+ holds more than a pad can release
+In-Reply-To: <086d9f0ac7fd62035340cf7f54a6b76fcb0ad661.1796973424.git.memxor@gmail.com>
+References: <cover.1796973424.git.memxor@gmail.com> <086d9f0ac7fd62035340cf7f54a6b76fcb0ad661.1796973424.git.memxor@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -106,82 +103,20 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-bpf_sk_assign() can attach an RCU-borrowed listener to an skb at tc
-ingress. Such a socket is held without a refcount and is only valid
-within the RCU read-side section.
+On Fri, Dec 11, 2026 at 08:03 AM Kumar Kartikeya Dwivedi <memxor@gmail.com> wrote:
+>     /* eight iterators live on the stack */
+>     t = bpf_task_from_pid(1);
+>     if (t)
+>             wait_and_release(t);    /* loops, then bpf_task_release(t) */
 
-act_mirred reinserts the original skb when the redirect action can be
-reinserted (dont_clone), rather than a clone. tcf_mirred_forward() can
-then queue that original skb: dev_queue_xmit() for an egress target, or
-netif_rx() for an egress -> ingress redirect. The queued skb, and its
-sock_pfree() destructor, can run after the borrowed socket has been
-freed, i.e. a use-after-free.
+Patch 11 alone fixes this prog:
 
-skb_do_redirect() orphans a prefetched skb for exactly this reason, see
-commit 23eac23279b6 ("bpf: Orphan prefetched sk on skb_do_redirect"), and
-the tc bpf action orphans one when its verdict is not TC_ACT_OK. The
-mirred redirect path does neither on the reinserted original. A clone
-never carries a socket (skb_clone() clears skb->sk), so only the
-reinserted original needs orphaning.
+  visit_refs()       9 refs <= 64, no BPF_CONFLICT_TOO_MUCH
+    ref_ent(t)       t has no location -> plan->no_place
+  conflict_of_ref()  true, the next pass hands t over
 
-Orphan a prefetched socket before forwarding, as the sibling paths do.
+After that this patch matters only for a frame that holds more than
+64 resources.
 
-Verified with KASAN (generic): a cls_bpf filter on loopback ingress
-assigns a listener to SYNs via bpf_sk_assign() and chains a "mirred
-egress redirect" action to a device with a plug root qdisc, which
-buffers the redirected skb indefinitely (netem cannot be used for this,
-it orphan_partial()s the skb at enqueue time). Closing the listener,
-waiting out the RCU grace period and then releasing the plug frees the
-skb afterwards; without this change KASAN reports slab-use-after-free
-in sock_pfree() from skb_release_head_state(), with it there is no
-report.
-
-I investigated this issue with the help of an AI assistant. Prompted to
-compare the tc/bpf forwarding paths that can carry a socket prefetched by
-bpf_sk_assign(), it identified that the mirred reinsert path, unlike
-skb_do_redirect() and the tc bpf action, does not orphan it, and drafted
-this change; the KASAN reproducer described above was also written with
-its help. I chose the approach, reviewed the code, and verified the fix on
-a KASAN kernel myself.
-
-Fixes: 7ae215d23c12 ("bpf: Don't refcount LISTEN sockets in sk_assign()")
-Cc: stable@vger.kernel.org
-Signed-off-by: shirzady1934 <shirzady.1934@gmail.com>
----
- net/sched/act_mirred.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/net/sched/act_mirred.c b/net/sched/act_mirred.c
-index 1c98e4d81e..2505967334 100644
---- a/net/sched/act_mirred.c
-+++ b/net/sched/act_mirred.c
-@@ -19,6 +19,7 @@
- #include <linux/if_arp.h>
- #include <net/net_namespace.h>
- #include <net/netlink.h>
-+#include <net/sock.h>
- #include <net/dst.h>
- #include <net/pkt_sched.h>
- #include <net/pkt_cls.h>
-@@ -297,6 +298,16 @@ static int tcf_mirred_to_dev(struct sk_buff *skb, struct tcf_mirred *m,
- 			goto err_cant_do;
- 	}
- 
-+	/* When the original skb is reinserted (dont_clone), a redirect can
-+	 * queue it (dev_queue_xmit(), or netif_rx() for egress -> ingress) and
-+	 * outlive the RCU protection of a socket prefetched via bpf_sk_assign()
-+	 * at ingress, which may be an RCU-borrowed listener held without a
-+	 * refcount. Orphan it before forwarding, as skb_do_redirect() does.
-+	 * A clone never carries a socket.
-+	 */
-+	if (skb_to_send == skb && skb_sk_is_prefetched(skb_to_send))
-+		skb_orphan(skb_to_send);
-+
- 	/* All mirred/redirected skbs should clear previous ct info */
- 	nf_reset_ct(skb_to_send);
- 	if (want_ingress && !at_ingress) /* drop dst for egress -> ingress */
--- 
-2.56.1
-
+drop this patch ?
