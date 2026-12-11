@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005054;
-	b=HkUxNENT/CwjpE1Uy5XhBaPkOY0DuJgLefF0BKlMo+23w1NnL/Wjr5V99c9UwPSp57Vg
-	 Pqc5pXnNUzLjMftBQOGSH8Pminti6fA/pP2MOwm1Fuz9DG5LCwduSBfjUw+hukxPNyPX3
-	 2Gl/jR6M0oW57zKT71TQwpkmHJeGXFH53IHoQ73bGRloQ6Zzh+Swu+XsvOhOKqwhF1Q/q
-	 kOXXSRDSr91wabBort8Zgnp1q3C20X0v2uHJfcJqFaOu7qiVqZEfLGxoADbsxASic06jI
-	 s9FRfqj7A9QhjO2zDwWwIL8h8xN2AIQ1f43ru+kCtBCu/U3hMbYHAN5vlQgGhUtPX6g==
+	t=1797005056;
+	b=pI7kC3IWfFvxbfwVUFkq5WpNywzfFEAZjAajCWs6KwsXfQeRzD/vaIMj45B+Zb4hvf7l
+	 4JyHNXA6KLngbczwF47oqLb8Ta8zxGGtOC+JPnBVPXKgsqOkAZxWCWkNH5OdDMHkgf7lv
+	 fSfaYUph9wBLaBuD7z9R8l5qf4dhDUzVRSg5S2l44hWuIgoZaAqUVFP3WLA1/s1SxGrS4
+	 4x0MCJYVZS4HvzR9tuFw6zwootl3GL/7dqe5Xvbw54NnCEuNOSFWBjHXZRcHiT9W4eo/v
+	 O/zXb5HFcK2/IkeAMplG0BhS0pGto8ea3apyFhFuc2r+SzXKQpSU3F2TmlF05PEgb0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005056;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=WL6NPf6T50NWF9m//M8kLsSng+57/waCuEheIt0lH+I=;
-	b=CoFW3Z+fuUGW/DJQaycb29aWcgT2/kcYZbffMnCqMRttZnZBEYR5UA05hg/oe2pY/+b3
-	 HWnHg6YtUfD1ObJPqIlllnkbrxBask7L9sFmUcFQR+3tdgRMWKAMVdgiJ0sc3GBFacJQS
-	 n939jQROQ7yxk8aOgu5CsV0iDOa3iWD5yjo27s8BXQ84PUFvZOwwaoLTfVY2/xJzBWsVW
-	 bCbkWvZYWeO61SKF/e3hP6Woyk+4d52e/siDaqJWFbKiXutzoCL7UsSHylm4a/loeD3MH
-	 ObcqkVnY2MsPWOsPJ/MnZntPlgAIr8bKDgOjEO3h+EnGRHrCEOUOubZqzKaoS2dohMA==
+	bh=FHi5jxz52s07yex+uIXoZkmDkzvF5LS7XT/t7cPGwwk=;
+	b=pEZBkFFBP/uQJl+TuJ7mZDyFb17+asj/hoYrg7x5wzKHgkzwltnlHsfOYqcBldpsjm/c
+	 N/Y4lYDQZSHwMbBpZxiOVhzl38c33PrfyoPxqsgvhGdW7Cq7Dy2vq5tJ/gd1rtE7v+gmX
+	 Be5g+KkHx3U7FoFqn90j/7nGmoGY1MNjGJ27bLeqh/H0Ex+KvzDuEDOOCy6lnpL1ioa0K
+	 ShDZFnM1lvamDOK+h6Bi2HboJ4AVshArJ/VqX2cJeqd3+na5G9OTFYT/XPYg7tMvnEgOt
+	 eFiCwXqaCOPltjX3Cd8sTnMV6WeM/jgY4alzFMMR/jIFbE3ZU8GV8QdhqPQNPsFB1oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rb8X4sME;
-	arc=none smtp.remote-ip=74.125.231.203
-Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uz+zr1cR;
+	arc=none smtp.remote-ip=74.125.231.200
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C08B606A31A
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 16:04:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C08B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B35D8606A31A
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 16:04:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B35D8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rb8X4sME
-Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-5725b4210ffso478962b6e.1
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 08:04:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uz+zr1cR
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-53c4858eb76so466182b6e.1
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 08:04:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797005053; x=1797609853; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797005055; x=1797609855; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WL6NPf6T50NWF9m//M8kLsSng+57/waCuEheIt0lH+I=;
-        b=rb8X4sMEJv0JLqgABsSVa2rl92Rrc+SpU9R6TzlLMVwZwzMal7vCFy5Iv/nEWoS+ho
-         tFAh/Id5rbchCJCHPik2dhwKV2tkfpCQr8HeqlJlgKNRz1Z+RkPf1j/bO6SUaYzx4PRz
-         HNV3W8EUqH1SFi1+CE9OU0u1gF0ZV+3UWWajt2qWkP4f6KQqVbcXugINZ90gHqVbMB40
-         PyiQ++rcZhg7uUJBsEdiFqCHloCmRw3zGfl2bVxUvekyowtHqG2dkqCFL5FeK1OpTJcx
-         6qZ/MO4W+Cs0DAWABdkF0eHbNFeHinDAQCtaz2jALZ8wkVIF0dlyDACsvf86SqNKaUgL
-         gBFA==
+        bh=FHi5jxz52s07yex+uIXoZkmDkzvF5LS7XT/t7cPGwwk=;
+        b=uz+zr1cRfQ0Mu0AwsqpVQhmmOeka6QB1wG7XvGM6HDaYymWKDzhrOl8OI6eVcHbLDg
+         wzxiz8FapSzr+kld4CN5DeANSBKlEBawMd1HjS3t+3XIwEtTqU0/q2oVLDXeN+pGtdl9
+         6FsCuripaxQWjXkTKhhU4Fx66Gw8U/aeceee6PHRwL5ETfRlI8i1xAx9uRpLteXTHDjh
+         LsOIUY6bvn39/z2yTgEALGT73E8Bpors0v65ceklht7GJk8HzhPILo5NBp+r57LyWDUg
+         14NWsZMeO3o51mrQkzBRf+I5Dwuv/Z0u0biGupbr4l2noRHsd72SV/ghNfTLFXGlGj94
+         IH+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005053; x=1797609853;
+        d=1e100.net; s=20260707; t=1797005055; x=1797609855;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WL6NPf6T50NWF9m//M8kLsSng+57/waCuEheIt0lH+I=;
-        b=26a0jmBZGqR/fV8Q8M+wWLIFf9iopHFLjghUh+p59YaprUBB/LTKE5tf543x9P4E3G
-         cjMqI5+sl9mcfH5jvgtWJXv5LGVz2r9yw/PQjrxqMPugSt4TWAoUueyjjcjRvgX7d9lI
-         KqJbYfcnMFCuDwVfDEvHDUjKfmmzujNdwSICvWhseRJ/J30ZRi0VJgR+JTIXx+evjvIM
-         MjiiOjQCbUKwNWDW/aGjeP7PLbkcbnUBmBKuomm6g1X5PO/GyMHc+AqN7VhSGPshpYZP
-         BAGU8ZWHS4MRYw8Ch+jdoI5IU4+yajLtoHImkoqwA+D5b83233JknZsyJmR/szK6/19N
-         ivkw==
-X-Gm-Message-State: APuU4Z+Tx3XCYMSW1rhIEWxMBjmXLBJwWXQMFSrgQX0SPVeQPBy+dnh/
-	V36l1mxGRdeWHHm48CWmX4iaZGnBRV0qABmoCcvBBXkeAEmAs5YXz/edt+/Fu2+yuDU=
-X-Gm-Gg: AZFdTZdhU+J9IEcDS8K7f4GGwH7laAlSFtxLyy855XfSbsL2Koy/wgsQOPoUudT7//0
-	HoAavsw+lassLP4Y2CGfRczVwQvmAqDBg7X2qiXKXwdx1b1YSTUvAcINRywHrorelhAAqeFJTGH
-	WOtzFOXpxURGzr4YRlQZb60uV4rUvsgGZb5PGlhnKTuc1y9UCkusW4dl1ZTzOnj5AmFf6HmaO/s
-	0cG30AA/oRjA7t96ex6MBBpfzEjW8ndNz0816X1l5y9i1N8pzYxTp6mazUww+umJj9iwi/EbJ6F
-	USnWx2rQQ3ydUrbW+R/4NHTWh9H2QmLQ+02bkrzh4NUmZU9VtIknHw90hs0hauctxfua5SpvDDc
-	fKgjrIySqtnPIh27A8fxx1aZO37qgBPku1WSDoSeAkSY6NfkpCF38F6NcWZuBEUOv14UroQSO5k
-	DsZcuuAuX8dgOxrt7z+49q/q2zZ/V6r0g35mR/CwJABFPZd+WHjtQmZxf3D4TW8WXeHYyF2rAf1
-	m2Lg8NH/08e02J2lqpiHvoW+u308kEKlQEEXW4ls6Re6VzmRa2VmR1G4w+5rS9UnL9gcQp8vDri
-	n+Wsy2UVEdlWdcHbnLqI2pVJA2rbSbaVlsWU/arwNoOtZR3f+EtVSDpmGd5VNCFyuOu4zcmkmsP
-	Wl5/W95c0UUrMcLmBQncnqWcdDKNH4ntkJ2k=
-X-Received: by 2002:a05:6808:19a2:b0:4f5:eaac:517a with SMTP id 5614622812f47-57fc5f8247emr3659341b6e.1.1797005053276;
-        Fri, 11 Dec 2026 08:04:13 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:d::])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57fce0dffd9sm1276209b6e.7.2026.12.11.08.04.11
+        bh=FHi5jxz52s07yex+uIXoZkmDkzvF5LS7XT/t7cPGwwk=;
+        b=2yYVguwKPuQaXICwFTl4TMbmWbplt3mf3aBmWDr+5za0rCWiv934q2ZFZnk8z1Suep
+         +YMFQI8TvVJK0iAzFRPwMqiBsQ2sNQLV1bl814PwkcThlfPFjh7IkhxArVj+/hU6oJJl
+         9RlAB6hn/0s4N+hPMIYGNb7Oswr+2HUIqgPHBeUEbIuyfgXtJFWm6H5BQ1JIdxpVNi+T
+         2Cw0DkEjcqNK6u9X4Pr4yptyq8/pY85pMAbQRWEOaRKnXITzfylOcDYKmp32aQ33cSzO
+         NWEKuNja8/Q5wJPBH3rAb+VQvUl5C9uJovCk2/1Cn5ruabV9o2RsA4q9N+W6khj4R61N
+         Ksvw==
+X-Gm-Message-State: APuU4Z/kPKIoOXkdBxJBln199UxaT28KkLKWMYiOPzcthAv55in4G7sq
+	Qz56vqRBIKMoQaNhY+1p3i7oxJbo50RJKveICq9nDCrH1nTM7dVueyha4tCUSBU6yNI=
+X-Gm-Gg: AZFdTZemvG9tsr7iXgJsJ543jShTZFXKCfoS+/vDO/Cek8jyfqb1rSMsjZ4IRFam5jT
+	4s25PUlIdUEgqA3wcUvrnO5eb2hYihVbT2uc80vWk+2rmougLDkw2jHgFg69vYBgRzKLLl0ad6A
+	A7RNjOypEjTURmK6t/7I2DcJNK6bas5hgu5cmm5R+o9MO4sImdxLuhbYELd5vclial5bRRZA56Y
+	1RabKY0+xOE5J/sDFUxx8rJ/hTGkdrJo+6JzqjjXSD2AC4nBON7iXl6FZ6oSx9JiOG2rQtnXQWv
+	T9i40OscQyPG3aUvRB9s6HpmsKs3QiPwRaNTc3x7bpcW0Z/Kg8NGgu95Pi3B1gHtUnxB1kSMBpH
+	008CAvkl3rfJ7YkWp+dkx3Ppk70YXBuRW0fsH3I869b/jFS+06JtaEKkyJRgE7ymJ5vZJM4OMEW
+	YQ5tOlN/eL3TuFlWpMgpQgJCRQVT80QPE5NK0uQJLd6BJCZTQErOEG1rAUhKbiW1VQv8z4sak3f
+	vDsJKCT1Qga48cjhrsJtP0didsmv9RFZ6WNLd0DuKI52e2LpdynXFSkIMvUugbOKGcymjaeKSbl
+	nYdqFTWyBlAIv7qkzONFgnf2qhU1P68r+0xNM4U6zfLuCfvf/aSXq2zWYxbhBswa6jZxM0zYu+y
+	fjTl0pqpRp9Dcyuk0NZc85qDjUkcB/nAegZnB+Og8sJ61s4/zmiJhV/mevA==
+X-Received: by 2002:a05:6808:4fdf:b0:4d6:9335:d534 with SMTP id 5614622812f47-57fc62a0b52mr3592326b6e.65.1797005054658;
+        Fri, 11 Dec 2026 08:04:14 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:54::])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fadd20afd1sm2103133fac.6.2026.12.11.08.04.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:04:12 -0800 (PST)
+        Fri, 11 Dec 2026 08:04:14 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: BPF CI <bot+bpf-ci@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Andrii Nakryiko <andrii@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -90,9 +89,9 @@ Cc: BPF CI <bot+bpf-ci@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v2 09/11] HID: bpf: Fail the operation when the kernel cancels a program
-Date: Fri, 11 Dec 2026 17:03:52 +0100
-Message-ID: <36ac8304be44c90f3c21d0cd093e07ef612e1fa0.1796973424.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v2 10/11] selftests/bpf: Fix stack_arg may_goto test for JITs without unwinding
+Date: Fri, 11 Dec 2026 17:03:53 +0100
+Message-ID: <0ba733cd6b577538a96aeb7a01e19743dbc321f7.1796973424.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1796973424.git.memxor@gmail.com>
 References: <cover.1796973424.git.memxor@gmail.com>
@@ -105,95 +104,50 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3689; h=from:subject:message-id; bh=a2nQnxRNiGhv9HqSjFmWrrGz1OQPyU/rrHxPyuZGtmE=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVt6caGTTfz6TrHSevGvX759aFWZ9tj521HHQzndySp107nO +MzuKGVhEONikBVTZCn5v4/J+ETl70DbZdwwc1iZQIYwcHEKwES6VBkZdh7oud4/XXtB2IsLZastUw 9wXatRkHsk/3wb77cn5/ZnzGBk2NpT5ho6+9yJRTJv+joPma+csnan9+wfqiYXr06a9WSHCBsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1955; h=from:subject:message-id; bh=q/IiLDUEFfIX//YMhxa98uVD6bVFUKZbgy7XCWzFlt4=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVt6caGS45IDNXLPo9sKXXKTipmORDwNDj3Yun7WS+4JK43j Pqp2lLIwiHExyIopspT838dkfKLyd6DtMm6YOaxMIEMYuDgFYCJu6Qz/lLrSj0dE71P6t0r3l/AqvU vb1a59WnNkxtzzraVNn6x2+DH8Yl76bXOFI/98EwvNH2eTHlU9PzFLbvoW19S3W0piJF3u8wIA
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-When the kernel cancels a hid_bpf_ops program, for example because a
-loop in it ran out of time, the program returns 0. For hid-core 0 means
-success, so it carries on with a buffer that the program may have
-rewritten only in part. A fixup of the report descriptor shows the
-problem:
+stack_arg_may_goto_timeout_in_callee expects the callee to be cancelled
+when its may_goto runs out of time, so that the tc program returns 2 and
+the packet is dropped. The test is built for x86-64, arm64 and riscv64.
 
-  SEC("struct_ops.s/hid_rdesc_fixup")
-  int BPF_PROG(fixup, struct hid_bpf_ctx *hid_ctx)
-  {
-          __u8 *data = hid_bpf_get_data(hid_ctx, 0, 4096);
-          ...
-          data[4] = 0x42;
-          while (spin)            <- the program is cancelled here
-                  ;
-          return 0;
-  }
+The riscv64 JIT supports the timed may_goto and stack arguments, but not
+bpf_jit_supports_unwind(), so a subprog cannot be cancelled there.
+Instead, the may_goto of the callee takes its jump, the callee loads its
+arguments, and the program returns 876, which is what the test expected
+before programs could be cancelled.
 
-The device is probed with a descriptor that has the new byte, but none
-of the changes that the program was going to make after it.
+cond_break5 and the subprog subtests of may_goto_far rely on the same
+behaviour and only run on x86-64 and arm64. Restrict this test in the
+same way.
 
-Implement ->cancelled_retval() for hid_bpf_ops and return -ECANCELED for
-every member, so that a cancelled program fails the operation it was
-called for:
-
- - hid_rdesc_fixup: call_hid_bpf_rdesc_fixup() frees the copy of the
-   descriptor that the program wrote to instead of handing it to
-   hid-core, and the device keeps its own descriptor, as it does without
-   a program.
- - hid_device_event: dispatch_hid_bpf_device_event() calls no further
-   program and __hid_input_report() drops the event, instead of passing
-   the copy of the report on to the driver and to hidraw. No return
-   value makes hid-core use the report as the device sent it.
- - hid_hw_request: __hid_hw_raw_request() does not send the request to
-   the device, and the caller of hid_hw_raw_request() or of the hidraw
-   ioctl gets -ECANCELED.
- - hid_hw_output_report: the same in __hid_hw_output_report(). hidraw
-   and hid-input fall back to SET_REPORT only on -ENOSYS, so the report
-   does not reach the device some other way.
-
-A program that calls bpf_throw() still returns the value that it throws.
-
-Fixes: 8a8910aa6ccf ("bpf: Let a struct_ops say what a cancelled program returns")
+Fixes: 16a4ef70ff73 ("bpf: Cancel the program when the time of its own may_goto is up")
 Reported-by: BPF CI <bot+bpf-ci@kernel.org>
-Cc: Benjamin Tissoires <bentiss@kernel.org>
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- drivers/hid/bpf/hid_bpf_struct_ops.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ tools/testing/selftests/bpf/progs/verifier_stack_arg.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/hid/bpf/hid_bpf_struct_ops.c b/drivers/hid/bpf/hid_bpf_struct_ops.c
-index c90b68956cb3..3152509c864e 100644
---- a/drivers/hid/bpf/hid_bpf_struct_ops.c
-+++ b/drivers/hid/bpf/hid_bpf_struct_ops.c
-@@ -277,6 +277,23 @@ static void hid_bpf_unreg(void *kdata, struct bpf_link *link)
- 	hid_put_device(hdev);
- }
+diff --git a/tools/testing/selftests/bpf/progs/verifier_stack_arg.c b/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
+index b6cf910dc1bc..66b608da53b1 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
++++ b/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
+@@ -984,10 +984,13 @@ static long spins_then_reads_8args(long a, long b, long c, long d, long e, long
  
-+/*
-+ * What a program returns when the kernel cancels it, which ends the program
-+ * early, for example at a loop that runs out of time. The program may have
-+ * rewritten part of the buffer that hid-core goes on with after 0. So every
-+ * member returns an error, and the operation that it was called for fails:
-+ *
-+ * ->hid_rdesc_fixup()		the device keeps its own report descriptor.
-+ * ->hid_device_event()		the event is dropped.
-+ * ->hid_hw_request()		the request is not sent to the device, and its
-+ *				caller gets the error.
-+ * ->hid_hw_output_report()	the same for the output report.
-+ */
-+static int hid_bpf_cancelled_retval(const struct bpf_prog *prog)
-+{
-+	return -ECANCELED;
-+}
-+
- static int __hid_bpf_device_event(struct hid_bpf_ctx *ctx, enum hid_report_type type, u64 source)
+ /*
+  * The callee is unwound when the time is up: it does not get to the loads of its args, which
+- * are behind the jump of may_goto, and tc drops the packet.
++ * are behind the jump of may_goto, and tc drops the packet. Only the JITs that can cancel a
++ * subprog do that.
+  */
+ SEC("tc")
+ __description("stack_arg: the time of may_goto is up, the callee with args in the stack is unwound")
++__arch_x86_64
++__arch_arm64
+ __success __retval(2)
+ __naked void stack_arg_may_goto_timeout_in_callee(void)
  {
- 	return 0;
-@@ -310,6 +327,7 @@ static struct bpf_struct_ops bpf_hid_bpf_ops = {
- 	.verifier_ops = &hid_bpf_verifier_ops,
- 	.init = hid_bpf_ops_init,
- 	.check_member = hid_bpf_ops_check_member,
-+	.cancelled_retval = hid_bpf_cancelled_retval,
- 	.init_member = hid_bpf_ops_init_member,
- 	.reg = hid_bpf_reg,
- 	.unreg = hid_bpf_unreg,
 -- 
 2.53.1-Meta
 
