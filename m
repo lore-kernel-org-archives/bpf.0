@@ -1,101 +1,101 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797013634;
-	b=I98Y1dgb8WdG+1yOWn+X/CBl9/fygMV1kAWx9assM3W+Vj6ivZyA4yCjpIw6oM4d5+eC
-	 +JrzSDm1BVR8p4ZPwRWWxeytpW3LhEJQxWV2rZ4yrnwV0XsKcoY05QWCCesbHIguuCPol
-	 9wLR19rHNtBmcqSZQsazvrDeCE82s3zHO8wb57jQLy8wBdWIXJP4nkgmf/gPsSPeFz65I
-	 ML9RI91Blv7yKtM5mlB/ga6e2CfAOg0cdoItsU3QE/LN70JSmU9D7yZg6QfRPm3X+sw++
-	 uHOnsPXBQ29RlCcKl10bksXG9zJsKOUVvLShpxbU0W+168WS0As/3nuW13Gk5XQFjew==
+	t=1797013665;
+	b=fvU/JgMLJW8dDmuT2TyGRlII2vmHi4Dq9M821RzkSf6rf6BugDctTl6S7T56vG1e0mzw
+	 I3rlGHFJbftzCjmKf21r+kvU78TJoa5nGTliaiu2JavkqIzOV+hH8jIqfB6dPvd8XQkwJ
+	 xLshs1JD+F9HOlnIjuQSP/41VnSlXrVGbuOevRGrUi/TYykUGrKwpM88q/ub/z8jqIHdn
+	 Zz5cb92FrUBpqFGWQCN4H9mVOEfEgmg4JqrnfzpnbemHHzjl/SeTlqUmJOrzLHbKUNe3z
+	 bmCj3RXAK/8nOCCy513rP4SIlYKUyiHwZlXhs+af4PHj6mVhUwW6pFDfLL07geGuIvQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013665;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=WqJFANYl9QvwNOjkx41IGYlz29qB5lKeAuVxkbvHIQw=;
-	b=xo6MSfRkiWcFp98GT+4m6KWQRZpqcdfD8Kf4v1J+SrTAT4tlV089YCBXGO0l+bs/YWSn
-	 zV2kmU4rWRtpnnBw2YPFgciI23RiGQOS8sJw98Ork++DpEWgO7s9146rzA26ZUN0SuaKW
-	 xzbJ1sA56Ahx36M/XzFMe0Awn/yV2gGIr+mzRGdyo4ATGnVWHUUiRxjXAcmpQfnLwNcu2
-	 qFRTw63lGGZNjMJGAln996oamknlionv306L0SAwJYGNSO243TM6ibrwVvtJXiD6+JUSV
-	 kWZpcGZGT+0mGAO0/Qv9JvGzXCeuN0j3oLiFLEg1X+h2rduWwmHp3EfMawSn0y8/zuw==
+	bh=IodGmahmUuwoi+NNcq9sqzNSMhophr7vDrwIGMy00UM=;
+	b=BqxKIJOK8ONw7707Du22rFTpwMlTvknah2ekNq/HZtB7xwKKnthj1T6yAIQWcgbSKRG4
+	 rImHShOO+7YHooE4/KfQmFdcdi8V88WwfuUncz8p/7i0wBHh0wf6Z348j+EyR+576MaT3
+	 JDVIFJRWjhI+zDlPdRnOf+IRx/DEWWDl4x8tGmuRL9WX3mvfF+MOxqDcrAWjc7ihmqqXn
+	 72FdjI6q8wE1eR40Ao4GvccKojW0ztbUjOuHF3diUAPXtn2m7+Pouj6EDll64GV7fZB/T
+	 //aYSpx2k457UKaqOQq+aKZXaeeQK4OBxCSdsC2ukmU2cdPZxgJtVKFYKU836vOR7yQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WBwV3Zds;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scS1LXpI;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.43
 Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D21606A31A
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 18:27:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D21606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C65B606A330
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 18:27:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C65B606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WBwV3Zds
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so7017195e9.1
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 10:27:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797013632; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scS1LXpI
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so7264075e9.1
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 10:27:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797013664; cv=none;
         d=google.com; s=arc-20260327;
-        b=ohlEwhIIxfTcVzeQZ+1ZsxfV+nx/Cw87JQqEs5ORISAdAwgvqjnjg2fPq8ritU8dF/
-         7npeWl7FKUFMaret4yRUZE6N2vP+cO+My1f4jC+4nuvjVS/HJYKEHB67Ad3aLSEliFTU
-         8NeqXt7RPQa6SZmDHQ+cqlwHROLihGIeUPjNFxE09eTxJeMUqENgTMkvIG2Z0VQPV4mK
-         Z4zipPtiAk7p5IJOKizNtXEnVFilJGDxNhyKjPXbAbhPO/bzjk90aCPfnory+OAeXysk
-         h66ww80d9XyMcDLgZ0ZNYCb1mWrhjH23zuhq49Wl9t9bzeNpsAzGLDNGCSmRfpMXk95T
-         ZuwQ==
+        b=M3GnYWf5q2/UzWthfv0AqzPt1kB2VJ9Dfg+xbO55QwjJLgUDG9Q92iz7yt05CZx57C
+         MngSyW1SfhBrLjPcLciCoVameXKIIP7Z7ElKSQrcVVzJoMG/9X33gxdul+XBu7Gg4TAH
+         on2uUC2FqqbQ5lre8IzesCBV+ahWwi36b8jpSFN7KAtdmEKozfwn7eE1gct4kSy988e9
+         RjPdY+b6IFp4+kzHGMrHmLTRWq+9uAmOz8kA7eZ+oArAjQZkbtIhfsBkaQKxRdUffKs9
+         z5Td2d+OJh0lF6gnOk0QMF6h40I28Cu7exw1TLeNh0kJPs+zamvkCprgqvDgZxjhGAOk
+         20dA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=WqJFANYl9QvwNOjkx41IGYlz29qB5lKeAuVxkbvHIQw=;
-        fh=ozF5ln0xZG9MEaYb8ERD+bt4xY6TxqSHBQvWQriRFnA=;
-        b=BtsUrcxUkFNdoD3OqEYDmGjR3HJpGX1IfwXyo997goKLpYjXhrt27VNHI5bFbObxRV
-         DtnyrnldymxZdDiAvTqGXLJEsoAsDFy0Iq6jpVIoISrtl/ADgBB7HiMXTgqHqN8UmW2F
-         8haP8yoZx3M24SmOP5uBE6owxVli4u23E3EKQbhMd0M6CaxqyA8vmhZLRheG8M31egpu
-         NAl6C8AFqUx/boDJW9sa2e416SFK/F+v1WDYaaP0lOf2H5sHljt4BPM+e2YP1uoFBG42
-         68b7FnSxwjRyaB6mQQZycA50hZpVAgPYmUwteQ3buLHJhYA6G7NCUUGuhkH2lxkEjdI8
-         H7nw==;
+        bh=IodGmahmUuwoi+NNcq9sqzNSMhophr7vDrwIGMy00UM=;
+        fh=okXu56vHB+dX8tfsnjT4nGrmmonxXwV+q1zfgrbyTMI=;
+        b=QTgm7+Wp0fkf+XEbieF7015dxBJHmJRIPmgt8+5HqOtLfFsT1T3Ci8RMFS7uP8imB9
+         yzjympZu6skG5xHst3hAFaZS2ZjdKinrZG8Hz1qKgig3oey1Jbvlu9ighH1FAip+YVu/
+         6I20RO2CClLnll8HtXHRxOPD67zam3v1i6haRYUN6F+J0ukX1LFZ2pdY2p93R38f6vsl
+         TNyWZsA1h/56v9m+r4SVdu8NVl4ktItJaQEx299Ivkl5N8lUSYzeI5278RHsFEaa1zL2
+         x6PaAVPms2Vo4zdSmYVmq/fwQgOLXUOnuBVRu/ubUYIu7+L6WyDE/EV+MoyOY1p87eMp
+         Dt2A==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797013632; x=1797618432; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797013664; x=1797618464; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=WqJFANYl9QvwNOjkx41IGYlz29qB5lKeAuVxkbvHIQw=;
-        b=WBwV3ZdshOo9HzYNgjT/WgmN9Sj20HWiGRLjOc+UpJ5yMiWXB6CuFwUPnlMBizW5yS
-         uESEkHAgFgYmY83h79ObuATI9d00qvFa5dZCOHWfANVA4oEgZCm2GSCpQxX3pOaIR0h1
-         4tz5j6zhvRrH8ZJsyjQw1N3B4O2YblSnSIw7SG1qHrLSgsNQ/7mPPNAE4gby5AQtlSjC
-         3R5GgB2QSy1D3CpPkRqDBWNKX7BlECGI9xF3ZJ11Z4l0f9UTVBmMJryGrFw1JS/zd0Zc
-         mcmm6QTHncESBk4kxm0+F+NbNAWG6NOZAlFzELCJ7i5l6V0RLi9+pNsbNF6XBgcq1uKz
-         14JQ==
+        bh=IodGmahmUuwoi+NNcq9sqzNSMhophr7vDrwIGMy00UM=;
+        b=scS1LXpIVvkRf2J1OrLz7Ita5zuLHSi5c/iiFdfyUNCfCykD0xd1i3f4H/dWdYihS4
+         mgSr1BfsBnYpKyJkW8nBhXWMMdh9nl0AL0ey7/OURBUDFto/cO2rGXksr7dnDS6hhIpn
+         b9eq8Mp9nnqlYRoRA3eH/5hNDKeNEg7YC7zMTud2JhteGHGnF9ZMThbbQ/NvJLG9ltId
+         g0wN2DEf2Yl9iLsnQDrKdMNoxyopi5un2Q47zRozbGVDwM/OMUNmOGovW1ae7Iup41BJ
+         smIYX4Hcx1qJ3k6GXaaM7XJJo/TJ3JIP8Iicm27CT20mWoOpQSRgy5Pbp+RyjC8q3D6c
+         WfwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013632; x=1797618432;
+        d=1e100.net; s=20260707; t=1797013664; x=1797618464;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WqJFANYl9QvwNOjkx41IGYlz29qB5lKeAuVxkbvHIQw=;
-        b=hs6E3GOQtSINTVrYiWf88cPG84ndig4Ba+8df8LD7X8mrJDTSJs9sLDty8UvyYoGND
-         UiJYa3DgKXz2NDCdDLFEaNT4A71qW6R6WqjiQEh2BqL2NErIA7yjiiQlasWmIrnCzJpi
-         j6CFbYJ+G+idzB0ikBlHIGeCbNaobo6ncWOHOVJMd7B7pT04Q6dzhiLUrv0P5OWfzVq2
-         Qd6q+SPmmpfptRg3vBYqKug51658y9h6inkRBt0SeJ9chGQBy4n725634PoiMVNwWpXD
-         zE+e/X+VDqogj5MidjHIMrmhBUsrmHIuA08tT/BOT0HJ0fMACMJjOcuXFDy85K00pWy8
-         PRTg==
-X-Forwarded-Encrypted: i=1; AL+hErGgw0FQVmC6SispmBmASFTgL8ouRwybLaUw69LzMlcthOiwqTXsiIZpsFu+g4xC42q8TlE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9QY4Y9CielFi1gskvjAaGii2iQHxfqxzNYMxVIzDBLYmH9K5Xc
-	/Wr9/0uTxSy5ODvO837zrjJFLe7NYexi6sc6a/KaCxmBILsYu/yt33owC0wweEon2cW1wWuUPax
-	twcwptTH+yBIGg6bJXIi3cMaQjnhD8YY=
-X-Gm-Gg: AZFdTZdG04erjgVM0tkZH8IWCiqPo++iWA37xYLJezn8mtxoN0Wb8X2xgmnMvO/R7Uq
-	9tYJuNrGeqHkkiuG/Lf6rvNwHyXonL214DIaZFffCJ4Efs8d7XGX0LB9b3xQCcAUk2H3GsZ1gqY
-	vQUvxDEH1DMJirXnLz46mBZ1RDKsEZqCTluZ+43IiotonvjXa8YbHIaCESwyAiqOjTZwck8L2ar
-	eYD7IBDe1V9cY6PvnCQg7WbzgmsbgStKF3E+gE7N2r+9uoDw4M/UsbXqNEj6TgDjaWse0GHcKdJ
-	s/3NIpgJTNfilFyJa1bRYRzt5AHhf9iC/S6m9yyD0zNedVYJ3VUcHv8UisW3cjNroIC/ufH6+eJ
-	0hdfhpb6JjYXbjJZ2gLdSaP1kBirtUgcC4RS+8mE1kjF7cFk4hDfjoWf6dlojPLW4gUT6MMWJga
-	sWmREyZ6luM+xnibtgUCADTR7/18l89HpwStZQYnI=
-X-Received: by 2002:a05:600c:c176:b0:4bc:2f03:544 with SMTP id
- 5b1f17b1804b1-4bc2f0308b0mr43864495e9.2.1797013631883; Fri, 11 Dec 2026
- 10:27:11 -0800 (PST)
+        bh=IodGmahmUuwoi+NNcq9sqzNSMhophr7vDrwIGMy00UM=;
+        b=o8BmlBjAfTJj0bN+l5hA1TdwOR2wcLholMT5yt9MlC3IHpr6V8FlDmSKwCwfdfAjGw
+         zA3VTqYnzhuXUY7B9ZyZ+hLKo59aj82IuTzLj9Tw7Su+7BZUesfDdwm365yCma5icleR
+         myQ9De6NPk9Ud+HtMVXeOrkyivFIqhFcVZXH47W8tHLYiTf6Q1LAMUesfk+OH8nnOpdB
+         eloizIyWOzi1xWnyOHTI+r+SoRf0A5KjDvc5pwfYDNEzLVwUoXFpZKUKjTDlC2ieTn9j
+         3tBcCrpNmAtBZ8xw378IxF2uqUSMfSWCjLOF/PN9LzUYb6m2Qa+R30TpkPCNF7vuMwmY
+         VIUA==
+X-Forwarded-Encrypted: i=1; AL+hErFZ+hF0UrzZ502mNLgDzJ1BCws3xVcjCQ7T1q6ujooe5f7flFyah7MnKNm1ePrSCjKXXVA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/oInWKx0wTRsiczMbYCd2aBVJ10GHyMQYX+Z/kEDCejj2m6sL
+	BduLdGGTYzplZc3DPTnW463H5EDXNH4/cCl/btQQn8fWwd8i6POXN1lorHBLYy3nQjSAqmxGWmz
+	zZstnqQ0bkUKVfSWkoEZVlmnYp0qh7GM=
+X-Gm-Gg: AZFdTZeEnKGx829FVGV50I9zzhTXUoWERHRzIcfPDz6/8G9o9dS2oiczOkgV3I4gnUy
+	oiItZt3FRDIkzaz/mOs+K1rBv4DpiIGUvz8mq5psGYqKBx5ZNdAib5X4+pQs8UYTLb9n6v2iAVx
+	7vTyhOoGS3bwQgjLS0AwO70GsX1ow68+pz0PumgORsJCd6a6SACNm1tf7BpPal55B8ig3Tq4qx4
+	s3FX7s83cu9WAkTInnbXZy3iShIGMC9/FKpRMbjHrm4P/frSkI7llmoTZitugLyYht7C3R6KrZK
+	F+uVjwgHS5rdAVjyra00Cs+COBF5E6uK2BI3N/hWqOVCYSVybb6OskQDAZ0QD2rHSoSN6ADJXGs
+	83Ybzf+eSVTxfSknTZsXdqiIpiLgZ2WE0DdXRLsV//KLU0i3xqm+Ey2bOHMzEvK22/K6RNlWxLJ
+	twTMVbEepmH4wZ97RUzVi9Apd+/yM8s2P5rfNEYMxWcxEr8TXSYsIdgNNqzaVa
+X-Received: by 2002:a05:600c:8010:b0:4bc:2553:87af with SMTP id
+ 5b1f17b1804b1-4bc27a4d92amr68946435e9.33.1797013663689; Fri, 11 Dec 2026
+ 10:27:43 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,154 +105,59 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207162225.83915-1-a.s.protopopov@gmail.com>
- <20261207162225.83915-2-a.s.protopopov@gmail.com> <CAEf4BzYbRSDBWTWbyYA5z47fJHpq-gGbSnvd8v6igi1Tn3ruCQ@mail.gmail.com>
- <CAGn_itywDOF=Tvfjg_5sb7JkmFPgpRtbrUaW1ShJZDqO5g_EuA@mail.gmail.com>
- <CAEf4Bzb9fxHw5r+Kb+zwnfQscs=vOAERaEgk91E_+C4dHNJ8_Q@mail.gmail.com>
- <CAGn_itwA2Z3uVMB3Trq_64mJeuxZ0sHdKUkegLmiAmdPh5X1nw@mail.gmail.com>
- <CAEf4Bzae_Gu2FdJ0c9ExPN_Ef-D3Vp7aeaGJd_KPeQ06SrGtXA@mail.gmail.com>
- <axp3GQQnzpJ4FOcK@krava> <CAGn_ityMVyePDcazRaFctjCtA-X2pWwqOhq1AVk4KGu_UuVnKA@mail.gmail.com>
-In-Reply-To: <CAGn_ityMVyePDcazRaFctjCtA-X2pWwqOhq1AVk4KGu_UuVnKA@mail.gmail.com>
+References: <20261202001344.2721429-12-wusamuel@google.com>
+ <CAEf4BzZKN-dtQ1xzByrDY9HUwWzkcLTQ5MKk9kUAS9r3Y1WtfA@mail.gmail.com>
+ <CAG2Kctpx=dB6SvS812Ex+u20MhYqExMHu=jAb+0ix14L3=8HMw@mail.gmail.com> <20261210-unbeschadet-vagabunden-trugbild-319ad196026e@brauner>
+In-Reply-To: <20261210-unbeschadet-vagabunden-trugbild-319ad196026e@brauner>
 From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Date: Fri, 11 Dec 2026 10:27:00 -0800
-X-Gm-Features: Aa3M54qYkVh0syyU12nt8tD87zJ4VnrKmiPG2pR7l4Syp4rZs9DkAlfHShUcISQ
-Message-ID: <CAEf4BzbsqhL2Mz5v+hWuyZpQCPSd03+hARfPH+F8BxoN9qtpYQ@mail.gmail.com>
-Subject: Re: [PATCH v3 bpf-next 1/5] bpf: Use the prototype of a module
- function for a vmlinux ID
-To: Anton Protopopov <a.s.protopopov@gmail.com>
-Cc: Jiri Olsa <olsajiri@gmail.com>, bpf@vger.kernel.org, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+Date: Fri, 11 Dec 2026 10:27:32 -0800
+X-Gm-Features: Aa3M54p__EgNFNCAsHF2U11xt8-pkK9VikJwdJMFLnCFsEB1SIxgQHjE-QY2Z0I
+Message-ID: <CAEf4BzbVhQRvc4B8CWjnKKrnRf=vVy2ANmSgsCoA471Ha_2gwA@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v4 00/10] kallsyms: Add KALLSYMS_QUERY_BY_NAME
+ and KALLSYMS_QUERY_BY_ADDR ioctls
+To: Christian Brauner <brauner@kernel.org>
+Cc: Samuel Wu <wusamuel@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
 	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
 	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Emil Tsalapatis <emil@etsalapatis.com>, 
-	Ihor Solodrai <ihor.solodrai@linux.dev>, John Fastabend <john.fastabend@gmail.com>, 
-	Viktor Malik <vmalik@redhat.com>
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+	Aaron Tomlin <atomlin@atomlin.com>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, david.laight.linux@gmail.com, 
+	pmladek@suse.com, kernel-team@android.com, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-modules@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	llvm@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 5:10=E2=80=AFAM Anton Protopopov
-<a.s.protopopov@gmail.com> wrote:
+On Thu, Dec 10, 2026 at 2:35=E2=80=AFPM Christian Brauner <brauner@kernel.o=
+rg> wrote:
 >
-> On Thu, Dec 10, 2026 at 10:55=E2=80=AFAM Jiri Olsa <olsajiri@gmail.com> w=
-rote:
-> >
-> > On Wed, Dec 09, 2026 at 04:47:20PM -0800, Andrii Nakryiko wrote:
-> > > On Wed, Dec 9, 2026 at 12:44=E2=80=AFPM Anton Protopopov
-> > > <a.s.protopopov@gmail.com> wrote:
-> > > >
-> > > > On Wed, Dec 9, 2026 at 7:45=E2=80=AFPM Andrii Nakryiko
-> > > > <andrii.nakryiko@gmail.com> wrote:
-> > > > >
-> > > > > On Mon, Dec 7, 2026 at 11:56=E2=80=AFPM Anton Protopopov
-> > > > > <a.s.protopopov@gmail.com> wrote:
-> > > > > >
-> > > > > > On Tue, Dec 8, 2026 at 12:20=E2=80=AFAM Andrii Nakryiko
-> > > > > > <andrii.nakryiko@gmail.com> wrote:
-> > > > > > >
-> > > > > > > On Mon, Dec 7, 2026 at 8:10=E2=80=AFAM Anton Protopopov
-> > > > > > > <a.s.protopopov@gmail.com> wrote:
-> > > > > > > >
-> > > > > > > > A program can be loaded with the BTF of a module and the ID=
- of a
-> > > > > > > > vmlinux function. It then attaches to the function of the s=
-ame name
-> > > > > > > > in the module, but with the prototype of the vmlinux one. W=
-hen the
-> > > > > > > > two prototypes differ the program reads the arguments as wr=
-ong
-> > > > > > > > types. And if the module function takes more arguments the
-> > > > > > > > trampoline doesn't save them, so the BPF programs can clobb=
-er them.
-> > > > > > > > libbpf passes such an ID for "mod:func" when vmlinux has a =
-function
-> > > > > > > > of that name.
-> > > > > > >
-> > > > > > > I'm sorry if I'm being slow, but I'm trying to understand why=
- we do
-> > > > > > > this workaround in the kernel if it should be userspace speci=
-fying
-> > > > > > > correct target type? I get the situations with dedup reusing =
-FUNC type
-> > > > > > > from vmlinux BTF, if their protos really match. In that case =
-we should
-> > > > > > > get module BTF FD + vmlinux type ID, it's still correct, righ=
-t?
-> > > > > >
-> > > > > > Right. That case doesn't change. The module has no FUNC of that=
- name,
-> > > > > > so the vmlinux ID stays.
-> > > > > >
-> > > > > > > And if user erroneously specified module BTF FD + vmlinux BTF=
- ID
-> > > > > > > *while* module's FUNC is unique and actually is in module BTF=
- itself,
-> > > > > > > isn't that an error? Why are we trying to fix it up for user?
-> > > > > >
-> > > > > > It is an error, and v1 and v2 refused it. But libbpf itself mak=
-es this
-> > > > > > pair for "mod:func" since 8f8a024272f3, because its lookup sear=
-ches
-> > > > > > the types of vmlinux first. So every binary with a libbpf from =
-the
-> > > > > > last years passes the vmlinux ID when vmlinux has a function of=
- that
-> > > > > > name.
-> > > > >
-> > > > > We pretty much always had an assumption that updating libbpf to t=
-he
-> > > > > latest non-buggy version is what people will/should do, so whatev=
-er
-> > > > > libbpf bugs there are we'd just fix them in libbpf and not try to=
- work
-> > > > > around in the kernel. I still think it's a sensible approach.
-> > > >
-> > > > Yes, but any loader (not only libbpf) can pass a vmlinux ID with th=
-e
-> > > > BTF of a module, and then the kernel attaches a program with a
-> > > > prototype which doesn't match the function. So the kernel has to
-> > > > refuse the pair or fix it in any case.
-> > >
-> > > yeah, I'm in the refuse camp, if that wasn't clear...
-> >
-> > so only users that attach with "mod:func" to a module function which
-> > has a vmlinux function of the same name would break, right? and only
-> > when the module has its own FUNC for it, the deduped ones keep working.=
-.
-> > are there many of those?
-> >
-> > maybe we could ease it up and check the prototype of the vmlinux func
-> > ID against the module one first, instead of just refusing it, so:
-> >
-> >   - accept if the module has no FUNC of its own of that name
-> >   - accept if the module has its own FUNC and its prototype is the
-> >     same as the vmlinux one apart from parameter names.. either ID
-> >     then gives the same verifier types and the same trampoline
-> >   - refuse otherwise
-> >
-> >
-> > fwiw it seems like refusing wouldn't break cilium/ebpf because it
-> > never passes a vmlinux id together with module BTF
-> >
-> > iiuc it looks the function up in vmlinux BTF first and if it's there,
-> > it loads the program against vmlinux, with no module BTF fd.. modules
-> > are searched only when vmlinux has no function of that name, and then
-> > it passes the module BTF fd with the module's own ID
-> >
-> > the downside is it can't attach to a module function that has the same
-> > name as a vmlinux one, but that's a separate problem
+> On Wed, Dec 09, 2026 at 05:56:35PM -0800, Samuel Wu wrote:
+> > Christian, Andrew: with Reviewed-by from Randy on patch 1 and Petr on
+> > patch 2, would you be okay with the remaining non-bpf patches (patches
+> > 4-6, 8; fs.h, kallsyms.c, selftests/proc) going through bpf-next with
+> > your ack?
 >
-> Is this safe to assume that everyone is agree that pahole/libbpf needs
-> to be patched to not dedup module functions against vmlinux? Then the
-> decision becomes "(foo, foo_id) can be attached iff they belong to the
-> same object". If yes, then I can first do this, wait until it settles,
-> then respin this series with more restrictions and without
-> transformation.
+> That won't work. vfs-7.5.procfs gives /proc/kallsyms its own
+> file_operations for exactly these ioctls and drops ->proc_ioctl() and
+> ->proc_compat_ioctl() completely:
+>
+>   7627a0f7e81b ("kallsyms: give /proc/kallsyms its own file_operations")
+>   340f92d82f0f ("proc: drop ->proc_ioctl() and ->proc_compat_ioctl()")
+>
+> So 4 and 5 don't build on top of it. Both commits are in the middle of
+> the procfs conversion so there's no small stable branch I could hand
+> out either.
+>
+> Let's split it instead. Please rebase 1-6 and 8 onto vfs-7.5.procfs and
+> I'll take them through the vfs tree. The rest can go via bpf-next once
+> the kernel side is in mainline.
 
-It would be good to quickly prototype this and see what does it take
-in terms of API changes throughout libbpf (dedup API) and pahole, and
-how many modules and functions are we talking about. I presume not
-that much, but having some data points to go off of would be a better
-conversation starter...
-
->
-> > jirka
+yeah, works for me, thanks!
