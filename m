@@ -1,72 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007411;
-	b=KgLK34B/HhzugBIEoy2gbxVly+fPVoaM9yV0/fDdVv78DDsE7bDakiYCPvr9ROx9nh5Z
-	 ri0b+PqW8h4oMJUNOGhzYRSskUCuT7X/YF2yzNkAhidUU537Pff4csMVDKf3jjcPDZkJU
-	 XwEQtMTwgfCPlA/d+R6uoTjy3F/1zxKp1Imy0ChFyK8UzJ7PEVnPKnhdhvMKE/O/+aXwy
-	 T2pkk99Wp7KUjJih4HuPIEFzg8DPGzYlSqmOGaVtN+/wJvL4WUQPzBEy3QULb8G5YDk78
-	 RI41i8po+gU4FC/zYeX21bS6ODMi2lg8i8ac7cll+jgrAyoP94/X/FZauiUVAF8SQcA==
+	t=1797007767;
+	b=DYd0mxtVFxUcVgSSUrOkVGz/qEapN2XeDY8dqEXnvJk2P2G1Cp2bohs+NAdnVs1zWFiJ
+	 7PLZu8JfUzPY+bRW1CuG3zYFb59weh/PIEzW80o00QeujTKzzxPSKtYsLYdiZCa61NL66
+	 /dmaIApI+dxNMPYL+1j/r4+lAyil680e6hCgsidOnGBof2ccY+aZLdxIlQcBteFaXQhht
+	 96zw7kiQXTxn9lXo1tTOuKuDALLCLK0DCUqUtWOYRv0XclgHU5whkzKeAdagvu8OnFKr6
+	 X5xwMi5qP8ipU1MbwsrRfM08ciIJymtt1/I0415IlMtpgVbPRzGDeuXnCdVTk/PVsmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007411;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Y3ZXLkQ0TPkJW0Nx5rV1feI5tnXdROUlhoy3d67iDbg=;
-	b=3vI12/1yVh6OHnef2OtPr4tdK1VBsU/dzGt7UGptYYGnqoXMCF6peIARmfFmIHPp0V9P
-	 YQNjKQhoG/h8rfqrr7g2NYOKdwQmptNYjK5otb3pE7w3086tkbv1yjb5lTGZfkZYvdIT9
-	 c02q/qydXqDj/EZawjs0CrWNyNAzM00nmioziV28IuP8R3fsUdKvIN1QDDJzyI8he9YFw
-	 1nKLai037COKYOrVj6kpMkc54mbE8EwlGrtyP6XbbqxZKGL+tj1vFh58Sa9zB0vtnNB8c
-	 xGZQMU05P3GhueQ8z3m7cQ3mEgPRBlEP3RNohNBpZh2QpSyT78ik2+Rg+7mBThHESqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007767;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=229P4Y+qD1Xe/AftypLEXcnYltnfLRPFCvPm/M1Iwp4=;
+	b=2xX7pGLrcqKSW9gGVmHYP6blaBi8+HwdzEquKlah8xelUapcOgUeI15slcPBYtVCeBJB
+	 BHv0zunflJGzbjO2UO01aSq+rzbvZSS5hE4w70tq16r+iJdiEvraENJpef1S0dYuAh+hJ
+	 Z7uvRPpCEnKykbWaQsJud4f/SItBqUcah/qrBWWs6GgQHmKS5vnZxQzUhT+tKXeLrtGH+
+	 kvbz6hBTsHXYZtPn3fBBoeiWQGD/Q5ASOIu+tyacr8glHkmTVG+/LabsvdH2FhDONToOE
+	 XVqFVLaJXo7uH3hBvOpahAhd5mKi7By90l1k5duKAPZeWKK9dsyx+STodOflyamOXyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=pass smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=XtPXZ9a4;
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYJvtgSO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C09E4606A329;
-	Fri, 11 Dec 2026 16:43:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C09E4606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 684CF606A330
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 16:49:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=XtPXZ9a4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1797007407; bh=pJWst2mzbQsYHRYr5Gh5HscjteMqXoptbKeM6Kuk8QM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=XtPXZ9a4WMKssNwlTrZ1B+3hizy5WUADALYAJmfi7mkFgQqLuC2zdqtTGkqDOEHQP
-	 MQZpBbdph6WvZY9fNP7ZAAXJsVRoZ2b2ztmA29CBKKmlkAPlqitUbiQ7Lk2xVKsGgm
-	 UVNcZ8ICySifcb6HXydXDbTOqSOeycduZTXx4pnDlFyVh+HnmKqhpCrEdvmZ1i3y4x
-	 odSpcCtgcmEKGWoWx3CKsmY5qDySN7Ijrpf/ydOGt8LUry4ZguOZrKT6Z8JAMXP4WC
-	 CHmgc2UjwLCbHY3tpncwZa0CGfOAFHJ5hz/4upn3xqRaO5+icpt7xc6a5laSg+V9Ct
-	 3wiZh5BAIiKWg==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id 96CE91177; Fri, 11 Dec 2026 10:43:27 -0600 (CST)
-Date: Fri, 11 Dec 2026 10:43:27 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Paul Moore <paul@paul-moore.com>
-Cc: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Casey Schaufler <casey@schaufler-ca.com>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	James Morris <jmorris@namei.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>,
-	apparmor@lists.ubuntu.com, bpf@vger.kernel.org,
-	kernel-team@cloudflare.com, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
-Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
- guarding an LSM's policy
-Message-ID: <axwoL9x/q2WJSkvN@hallyn.com>
-References: <20261117101845.2523770-1-mic@digikod.net>
- <20261117101845.2523770-2-mic@digikod.net>
- <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
- <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYJvtgSO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED9CB1F01566;
+	Fri, 11 Dec 2026 16:49:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797007767;
+	bh=229P4Y+qD1Xe/AftypLEXcnYltnfLRPFCvPm/M1Iwp4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eYJvtgSOK2fYad8DlSvHxBKzwOG9d/O35WpHEl6vhpFojcIvsijYvq+p7+iKvpEku
+	 3+Su8MNmU+A4i2oJHMCM8+9PK9n5uWdUXqujTNR6lWw7sEjm18q4mPZWthQ+c/tZvh
+	 bJmbed1AuPi5pft90S6oRjsQM1LWXNhvbUznYbJBedpBdGKbr8eQPVjr/UdCK7ibp8
+	 2SPWHN6yY4csh90kC4Dn+htW6sSes4aOZdjssyiOLbTBVMQBExgTutnLp/7RBBZeeJ
+	 HZZVNHth+zxDJmikmE4Is197DuxEiUPEG1LjY4G6dDKVHPZed8bbGdT8AP2tPVSO/3
+	 C2C6TAfC7893w==
+Message-ID: <sashiko-outbox-264006@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v3] bpf: Preserve interpreter stack depth for
+ tail calls
+Reply-To: sashiko-reviews@lists.linux.dev
+To: langston@galois.com
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261211163317.4035150-1-langston@galois.com>
+References: <20261211163317.4035150-1-langston@galois.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -76,73 +60,40 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
+Date: Fri, 11 Dec 2026 16:49:26 +0000
 
-On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
-> On Fri, Dec 11, 2026 at 10:47 AM Paul Moore <paul@paul-moore.com> wrote:
-> > On Tue, Nov 17, 2026 at 5:18 AM Mickaël Salaün <mic@digikod.net> wrote:
-> > >
-> > > AppArmor, Smack and SELinux check the capabilities that guard their own
-> > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
-> > > Smack's ptrace rule) with cap_capable(), usually followed by their own
-> > > internal check.  They use cap_capable() instead of capable() on purpose:
-> > > other stacked LSMs should not have to authorize these capabilities,
-> > > which may mean something else for their security model.  This also hides
-> > > these capability uses from LSMs that restrict capability use in general:
-> > > a Landlock domain that denies CAP_MAC_ADMIN does not prevent a process
-> > > from managing AppArmor policy.
-> > >
-> > > Add security_capable_lsm() for these checks, and a capable_lsm hook that
-> > > it calls after cap_capable().  Only LSMs that implement this new hook
-> > > see these checks, so LSMs that only implement the capable hook are still
-> > > not asked about another LSM's policy, and the calling LSM's own capable
-> > > hook is not called.  The hook gets the LSM_ID_* of the LSM whose policy
-> > > the capability guards, so that BPF LSM programs can tell these checks
-> > > apart, and so that an LSM calling the helper can recognize its own
-> > > checks.  Landlock implements this hook in the next commit.
-> > >
-> > > The new hook changes nothing for current users of the capable hook, and
-> > > only adds a new BPF LSM attach point.  Calling every capable hook except
-> > > the caller's would not keep this property: BPF LSM programs attached to
-> > > the capable hook would start seeing, and could deny, these checks after
-> > > a kernel update, and the other MAC LSMs would be asked about another
-> > > LSM's policy again.  A new CAP_OPT_* flag for these checks would have
-> > > the same effect on BPF LSM programs, and would require every MAC LSM to
-> > > explicitly ignore the flagged checks.
-> > >
-> > > Cc: Casey Schaufler <casey@schaufler-ca.com>
-> > > Cc: Günther Noack <gnoack@google.com>
-> > > Cc: John Johansen <john.johansen@canonical.com>
-> > > Cc: KP Singh <kpsingh@kernel.org>
-> > > Cc: Matt Bobrowski <matt@bobrowski.net>
-> > > Cc: Paul Moore <paul@paul-moore.com>
-> > > Cc: Serge Hallyn <serge@hallyn.com>
-> > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-> > > Signed-off-by: Mickaël Salaün <mic@digikod.net>
-> > > ---
-> > >  include/linux/lsm_hook_defs.h |  2 ++
-> > >  include/linux/security.h      |  9 +++++++
-> > >  security/security.c           | 47 +++++++++++++++++++++++++++++++++++
-> > >  3 files changed, 58 insertions(+)
-> >
-> > My apologies, you had a couple of patchsets in flight with similar
-> > names and when I was clearing out my review queue I mistakenly thought
-> > this was superseeded by the patchset below (based solely on the name).
-> > I'll try to get to this today, this weekend, or early next week.
-> >
-> > https://lore.kernel.org/linux-security-module/20261118145217.2551053-1-mic@digikod.net
-> 
-> I'm quickly skimming the code and descriptions and I thought I would
-> put this out for a quick sanity check: this patchset allows any LSM
-> that registers a security_capable_lsm() to enforce policy on other
-> LSMs when those LSMs call security_capable_lsm()?  Is that correct?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] bpf: commit message omits affected non-subprog-tailcall JIT
+  architectures
+--
 
-Yes.
+commit db8b83b52d2dcf58ccbd38a029b021b2358f295d
+Author: Langston Barrett <langston@galois.com>
 
-I was wondering whether there would be objections on those grounds.  But
-it's what landmark needs (well, wants).
+bpf: Preserve interpreter stack depth for tail calls
 
--serge
+This commit keeps the larger of prog->aux->stack_depth and
+subprogs[0].stack_depth when finalizing stack_depth in
+bpf_do_misc_fixups().
+
+> This affects kernels built with the interpreter, i.e. with
+> CONFIG_BPF_JIT_ALWAYS_ON=3Dn, when net.core.bpf_jit_enable=3D0 or on
+> architectures without a JIT. x86_64 and arm64 always use the JIT.
+
+[Severity: Low]
+Is this impact description accurate for JIT-enabled kernels?
+
+In bpf_do_misc_fixups(), reserving MAX_BPF_STACK is guarded by
+!bpf_allow_tail_call_in_subprogs(env).  That also holds when
+net.core.bpf_jit_enable=3D1 on JIT architectures without
+bpf_jit_supports_subprog_tailcalls() (x86_32, arm32, sparc64, etc.).
+
+Those JITs size the caller's frame from prog->aux->stack_depth and skip
+the callee prologue on tail calls (e.g. build_prologue() in
+arch/sparc/net/bpf_jit_comp_64.c), so the stack-out-of-bounds bug and
+this fix also affect JIT-enabled kernels on those architectures.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211163317.4035=
+150-1-langston@galois.com?part=3D1
