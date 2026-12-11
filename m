@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796953873;
-	b=NCJxFI4lXDDk1BOQ4KcHDZf9GR4yCGE9opisMUUo6nWal2mqMfDSYIUpDIP4id25Ol+5
-	 gQRta3CoKK/Yak2II7M1A1L7rilCHqtZA7IOQZZQWM7ZuRSVwxDWvIzPb/CJ5ydu/LL5w
-	 NOuXC4MAbOTSc6KSB4Yhhwl/X9/wV830aB1izURMKsdVZ0It0sxrkwpK8iMGwFGqTV0SR
-	 k3O7/wfssSX+HAh5T2KxpwD7svLVHtF1zGP62GxG7MazLUAUZCSfiqJvpNsVNV/3nenaX
-	 5ZOMrluHG3xJ4yjBzt+rugJ2ZkRiKjKSypsXR370TvAHAchDNyYme3Zhx0iriuM0NRg==
+	t=1796953965;
+	b=kJlqIrH2kDlZth8cQ+ttWGoPVcgVeiQRaKQs2k34ElKV7xj93Oo9wlO0rpuOVYurVAnz
+	 Lg4WmYRSeD1yS5LH45b5Tvg+nvsAU621mcQwVmGOBbkXlqA4VQwZxQUKTj48dWdc8uUeg
+	 g1EpJqVuslQC990VvU6Ioi/jqxieMfDU2ag8ywzvcshaIyeAWffE9LgzIeg1N7oNufdFy
+	 T5vBIyGWS6BiLNszLdQj2hN0c1dFSujc8O3uV0S7ag8OhbINAqJYLn1j+HPsvOL/CvTx9
+	 mfxKzYiEE7d1Z9HMP6RclU4imUyVxG6wtC18AWzh2vHct1wWkNkfJkooiRhadbJhC2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953873;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953965;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=niyJIFUni9rmE2/XpQx6LDqxBBqmVMLM/nuuztog+Pk=;
-	b=GS/vmNycCrrcMfw7Szu0QEKdtuKYIryI8SlzpnfNGOVlC1KCFohWdYy3DYFgY55zmgFL
-	 MGxFR5bgKNmYItz6x3A3l09CuLbIwWv5OXioiXxtkVSyqBBR64RT4jwfDAGJuyZrTfvEw
-	 KL3C7a4UBRsIN+kp0ae5J1pegBBUTtKBp1XN1S73YaW5fGkP2OJ/o1n0Bsx4JTBvCtQ1I
-	 hkbslTEVt7gK9GGTk92Q8NUvsiI6SpBNtfKHTVDLmduGSNg/ABbnUygMNLXoKb+SrozJk
-	 FcDAKqt6pntxXqL83YXTdWd+94AVjfP/yMa+dC20MZoBxzvtmwSYXIYineYKK+5Gr/Q==
+	bh=XKNsgY8gp7qUwhUi/kKwDo0JnWSOiuTSITdkZ9EuJQc=;
+	b=Fh2xUW9b8ATu3UemAK39X5872RsOx6trJAKELD5l7QhF0cG2kP2Kt+qdNo6/hFvx7tWE
+	 NJ/TYG4DdCiLJHjzfsTcWrOzsDuQ0ktxNlnsMDxY1dXnEMoQxHAi+Vzfj0JW42KGxYSSy
+	 ygTbmFsCQAS5soYyjlPcCPfenx4oR6JCJD+2VCFz3h0ZlxMPGMM7gRaeOL6Rj1Z6IyUdX
+	 xJs59LdeVkJNUl5ohzC0ZO0rAbWOGoizlswlPtTDSyxT/IEWyODNqLoJ5iO5q1YoUYHqH
+	 J+J+UUNBTfkcVJjBlMnBpezJw2QW0fMXu/GlK3or8/rpTTGVERPd11hlPfwIYiFj2QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QH+ZlQP/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1RL9tNH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42718606A331;
-	Fri, 11 Dec 2026 01:51:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A179606A31D;
+	Fri, 11 Dec 2026 01:52:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QH+ZlQP/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A08D21F0093B;
-	Fri, 11 Dec 2026 01:51:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1RL9tNH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 727871F0093B;
+	Fri, 11 Dec 2026 01:52:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796953872;
-	bh=niyJIFUni9rmE2/XpQx6LDqxBBqmVMLM/nuuztog+Pk=;
+	s=k20260515; t=1796953965;
+	bh=XKNsgY8gp7qUwhUi/kKwDo0JnWSOiuTSITdkZ9EuJQc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QH+ZlQP/U0mR9ToMGLzP4XTcHTOZHmAGnfG6CQm0IGDyTQCeDP1bG/+/uVZPmQkXV
-	 HGRcr4uq9NjsLe3cAGFUNS4PWRCvE0nnabYfkSN2UhIuhinVopJjyvtj46NGmiSaGR
-	 G71TKLZY1GVn0Qq97rslC2mkFbKym9eTTiwKkxV51PS30+M5cLhxXZUfWMNZvZA1GF
-	 hsEOhyf6atqHq/9AP9KaCyDAt85n2gCahoI1mC73DRzyt6aYXZiNw6TemKnEhY7FyQ
-	 YHEJqD4Z4Y9Nq+/u/CQgFVkOsxV7MOhyI6rtRxLNOB7Arcge3eFL0vsk32kZqSXUX3
-	 WNd3OKguwzkIA==
-Message-ID: <sashiko-outbox-262321@kernel.org>
+	b=X1RL9tNHyjUdjQIlU3vnFgUJ7AASiq9q+CPO0Lh2khfwYeXvefp0NUA7od/PLdcXT
+	 P7QuQ25l7QT7DGNMHctr7ptD7powFvpcbW2WbBRISYRKty0atbG/lVPAhbfkRTF2M2
+	 zftbQ5L92BnAQwdpqvoc0WiGB6yclSNLAz6hqnW0QpJSfUauq/Fbw8gaU4mgHsf0Dl
+	 GJphvpnllH8ZtpAf/pK9fMXRPv6Pgqdvr54CPFUbs9CD1RKCuCJ+d2eKnZprizWwie
+	 qsBC+8dfaaaTbqeeGYQ5s0R4bsTfdjC6KawRt9mjCVCGn2J0mJHWWI5X+Unf0+kBJ+
+	 Ez0kcEY0sWbwQ==
+Message-ID: <sashiko-outbox-262324@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 4/8] kallsyms: Add KALLSYMS_QUERY_BY_NAME ioctl to
- /proc/kallsyms
+Subject: Re: [PATCH v5 8/8] selftests/proc: Add KALLSYMS_QUERY_* ioctl tests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Samuel Wu" <wusamuel@google.com>
 Cc: bpf@vger.kernel.org, linux-modules@vger.kernel.org, "Petr Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261211013215.2443888-14-wusamuel@google.com>
+In-Reply-To: <20261211013215.2443888-18-wusamuel@google.com>
 References: <20261211013215.2443888-10-wusamuel@google.com>
- <20261211013215.2443888-14-wusamuel@google.com>
+ <20261211013215.2443888-18-wusamuel@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,110 +60,123 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 01:51:12 +0000
+Date: Fri, 11 Dec 2026 01:52:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] kallsyms: kallsyms_copy_sym_to_user() masks -EFAULT with
-  -ENAMETOOLONG
-- [Medium] kallsyms: kallsyms_query_name() does O(S) module size scan on
-  every match
+- [Low] selftests/proc: main() and scan_text() bypass kselftest
+  reporting wrappers
+- [Low] selftests/proc: main() silently skips module test without skip
+  reason
+- [Low] selftests/proc: scan_text() may pick unresolvable livepatch
+  module symbols
+- [Low] selftests/proc: scan_text() can select freed init or L0* module
+  symbols
+- [Low] selftests/proc: scan_text() omits L0* prefix from plain_name
+  filter
 --
 
-commit 4b40a9c8365e9fa8a5a3b27eadb07716263b46b4
+commit a5133d130c43516dec4925df67631ed0471e3061
 Author: Samuel Wu <wusamuel@google.com>
 
-kallsyms: Add KALLSYMS_QUERY_BY_NAME ioctl to /proc/kallsyms
+selftests/proc: Add KALLSYMS_QUERY_* ioctl tests
 
-This commit adds the KALLSYMS_QUERY_BY_NAME ioctl to /proc/kallsyms to look=
- up
-kernel, module, ftrace, BPF, and kprobe symbols by exact name or prefix.
+This commit adds the proc-kallsyms-query selftest to exercise the
+KALLSYMS_QUERY_BY_NAME and KALLSYMS_QUERY_BY_ADDR ioctls against
+/proc/kallsyms, and hooks it into tools/testing/selftests/proc/Makefile
+and .gitignore.
 
-> diff --git a/kernel/kallsyms.c b/kernel/kallsyms.c
-> index 053e99ca14449..b3833babd498d 100644
-> --- a/kernel/kallsyms.c
-> +++ b/kernel/kallsyms.c
+> diff --git a/tools/testing/selftests/proc/proc-kallsyms-query.c b/tools/t=
+esting/selftests/proc/proc-kallsyms-query.c
+> new file mode 100644
+> index 0000000000000..10c75a8ec457e
+> --- /dev/null
+> +++ b/tools/testing/selftests/proc/proc-kallsyms-query.c
+> @@ -0,0 +1,248 @@
 
 [ ... ]
 
-> +/*
-> + * Both strings are always tried and *ksym is always copied back (so
-> + * -ENAMETOOLONG returns the required sizes); the first error is preserv=
-ed.
-> + */
-> +static int kallsyms_copy_sym_to_user(u64 usym, u64 usym_len,
-> +				     struct kallsyms_query_sym *ksym,
-> +				     const struct kallsyms_sym_match *m)
-> +{
-> +	size_t copy_sz =3D min_t(size_t, usym_len, sizeof(*ksym));
-> +	int err, ret;
-> +
-> +	ksym->sym_addr =3D m->addr;
-> +	ksym->sym_size =3D m->size;
-> +
-> +	ret =3D kallsyms_copy_str_to_user(ksym->sym_name, &ksym->sym_name_len, =
-m->name);
-> +	err =3D kallsyms_copy_str_to_user(ksym->sym_module, &ksym->sym_module_l=
-en, m->modname);
-> +	ret =3D ret ?: err;
-> +
-> +	if (copy_to_user(u64_to_user_ptr(usym), ksym, copy_sz))
-> +		ret =3D ret ?: -EFAULT;
-> +
-> +	return ret;
+> +		module =3D n =3D=3D 4 && strcmp(mod, "bpf") &&
+> +			 strncmp(mod, "__builtin__", strlen("__builtin__"));
+
+[Severity: Low]
+Can this match a freed module __init function retained by ftrace?
+
+When an active ftrace tracer retains freed init symbols,
+ftrace_mod_get_kallsym() emits them in /proc/kallsyms with type 'T' and the
+module's real name rather than "__builtin__ftrace".
+
+If no loaded module has core text symbols (such as an init-only module),
+scan_text() picks that symbol for ref.mod_addr.  KALLSYMS_QUERY_BY_ADDR
+resolves it via ftrace_mod_address_lookup(), while KALLSYMS_QUERY_BY_NAME
+with query_module only searches KSYM_SEC_MODULE and fails with -ENOENT.
+
+> +		text =3D type =3D=3D 't' || type =3D=3D 'T';
+> +		plain_name =3D name[0] !=3D '.' && name[0] !=3D '$';
+
+[Severity: Low]
+Should plain_name also exclude the "L0" prefix from
+is_ignored_kernel_symbol()?
+
+For a livepatch module (where is_core_symbol() keeps the full symtab) or a
+module in MODULE_STATE_COMING, /proc/kallsyms can emit local "L0" text
+labels such as those generated on LoongArch.
+
+find_kallsyms_symbol() skips is_ignored_kernel_symbol() entries during
+KALLSYMS_QUERY_BY_ADDR, so selecting one as ref.mod_addr causes by_addr() to
+fail the exact address assertion.
+
+[ ... ]
+
+> +		} else if (module && text && plain_name && !ref.mod_addr) {
+> +			ref.mod_addr =3D addr;
+> +			strcpy(ref.mod, mod);
+> +		}
+
+[Severity: Low]
+Can picking the first matching module text symbol fail when a livepatch
+module is loaded?
+
+is_core_symbol() returns true unconditionally for livepatch modules, keeping
+their .init.text symbols (such as livepatch_mod_init) in core_kallsyms even
+after do_init_module() removes init memory from mod_tree and frees it.
+
+Because newly loaded modules are prepended to the modules list, scan_text()
+can pick that freed init address for ref.mod_addr, which
+KALLSYMS_QUERY_BY_ADDR cannot resolve via __module_address().
+
+[ ... ]
+
+> +	/* Module symbol: BY_ADDR and BY_NAME with query_module agree */
+> +	if (ref.mod_addr) {
+
+[Severity: Low]
+Should this report an explicit skip with a reason string when ref.mod_addr
+is 0?
+
+On a kernel built with CONFIG_MODULES=3Dn or with no loaded modules exposing
+text symbols, the module symbol test is silently omitted instead of
+reporting why it was skipped.
+
+[ ... ]
+
+> +	close(fd);
+> +	return 0;
 > +}
 
-[Severity: Medium]
-Can an earlier -ENAMETOOLONG mask a subsequent -EFAULT here?
+[Severity: Low]
+Should this test report results through the kselftest.h or
+kselftest_harness.h wrappers instead of raw assert() and a bare return 0?
 
-If sym_name is too small and usym points to read-only memory (which
-kallsyms_copy_sym_from_user() only reads), the final copy_to_user()
-faults, yet ret =3D ret ?: -EFAULT still returns -ENAMETOOLONG.  Copying
-sym_module can similarly mask -EFAULT behind an earlier -ENAMETOOLONG.
+The test includes kselftest.h only for ksft_exit_skip() (without calling
+ksft_print_header()), aborts on setup failures like fopen() in scan_text()
+with assert() instead of ksft_test_result_error(), and emits no KTAP header,
+plan, or pass/fail results on normal runs.
 
-That violates the struct kallsyms_query_sym contract that -ENAMETOOLONG
-updates *_len in userspace, leaving a retrying caller with stale buffer
-lengths.  Should -EFAULT take precedence over -ENAMETOOLONG?
-
-[ ... ]
-
-> +	for (; sec < end_sec; sec++, idx =3D 0) {
-> +		if (sec =3D=3D KSYM_SEC_VMLINUX)
-> +			err =3D kallsyms_query_name_vmlinux(&idx, q, m);
-> +		else if (sec =3D=3D KSYM_SEC_MODULE)
-> +			err =3D module_kallsyms_query_name(&idx, q, &m->addr, m->name, m->mod=
-name);
-> +		else
-> +			err =3D kallsyms_query_name_other(sec, &idx, q, m);
-> +		if (!err) {
-> +			/* A lookup that lands inside another symbol gives no size */
-> +			m->size =3D 0;
-> +			if (kallsyms_lookup_size_offset(m->addr, &size, &offset) && !offset)
-> +				m->size =3D size;
-> +			*pos =3D ((u64)sec << 32) | idx;
-> +			return 0;
-> +		}
-> +	}
-
-[Severity: Medium]
-Does calling kallsyms_lookup_size_offset() on every match turn module
-prefix queries into O(K * S) work?
-
-For module addresses, kallsyms_lookup_size_offset() calls
-module_address_lookup() -> find_kallsyms_symbol(), which linearly scans
-the entire module symbol table under rcu_read_lock() and copies the name
-into an unused stack buffer.
-
-Iterating K matches via KALLSYMS_QUERY_NAME_PREFIX in a module with S
-symbols then rescans all S entries on every match, defeating the
-single-pass search in module_kallsyms_query_name() and making prefix
-queries on large modules slower than reading /proc/kallsyms.
-
-For BPF matches, bpf_kallsyms_query_name() already has struct bpf_ksym
-with ksym->start and ksym->end, so this also repeats the lookup.  Should
-per-section helpers return known sizes directly, or should sym_size be
-opt-in so callers that only need addresses and names avoid the scan?
+Splitting the cases into FIXTURE()/TEST_F() with ASSERT_*/EXPECT_* (or
+ksft_test_result_*() with ksft_finished()) would match the kselftest
+conventions used by recent proc selftests.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211013215.2443=
-888-10-wusamuel@google.com?part=3D4
+888-10-wusamuel@google.com?part=3D8
