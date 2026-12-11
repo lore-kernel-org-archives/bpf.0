@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992518;
-	b=n/M4q5BhDEvjmjKdMts5GQ0cyHNs5mi4poIcb73GbdjYi6vWBZHtSzIxy0Oe8BO0hw8u
-	 CCm0GKwMtVre+mhuwU+ONvfrDPFxfZVPqObwYy0oBk0ANhXUDSzrg99gKNyFHFHkuZ7zD
-	 BSylQ+G9L+DlpIo9Atqm0zOnj5yKSYa4hhIGXNjERYEvzUeFvMnj2KNNDozXvfTjbjF7M
-	 JPe+xfF95Wdso8DuAi3uOZ/cIBuTPFhuFysGkYbsmfMS5Xcf5yV/P+D3A7BOlmYvmVb6e
-	 Pa5UrVdgGqheAACXuZM49L6730GEH0dzFDRkplT76P9NHcs1O2pWqE/F66LbM3MGAdA==
+	t=1796992520;
+	b=Kdiql3Bie6IRC/tQFRQ2FMNpUkcrysSFMqrnS26+W8/YYHB3wDnMNCrx9Yel3MJm5Vwj
+	 grE/UFcfOdJcYQfFrlxbZ6CMX7MC5AgGMBVRQPUzUQzG9KkkosHJ6jCKswTQ6f5upPWH8
+	 t+upiEYfPPoov6fjWARHshJoMpStOpLZV9m8zrahB1gTCq4zn/x1ttzrb/CjRPV98yZUo
+	 jGzS8qBMTlpjLprnjkgCb3UFW+qiTzVlNrfFktMhVisB2//tytQim4nmr9EyOr/M4rGtN
+	 6SKpj8sNGaufxZWVy+rdccXJYqS5O+vTXo+xqXsx5ey8R5Gy/F7r7oSgJehf/7nrjqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992520;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=HrZnvxdOK2XWJ0Fsl21tx18WX5fj51lkVjFEZorqHhg=;
-	b=ZeqnRZ9tvYAHba8ZNB2Mmac67rXmUH81M+lLm3qDN1t/IwDKUXxDzYMDzU4S99MYaIhK
-	 CVZ+f7JUD/1OONxkF6mxWAczwEZ4gnR4U1NM0eDWZePqpU8AB/CMh6E8ZeibCewW4wQFW
-	 +R6LEvixUAXl++diD8Hw8Zlom8TfFZxQDZzSX0bBLbP5F0I/JORygjkFms1jNfwzpsEie
-	 H164G9aHC/8W2nCWfC7kQhX13sGhmDtsL+S8vpAulasghs3U+mmZZgf2ISJptppCIfIRD
-	 wMYzmzWzubTdoFTg606VAZf5Wq1UT2a0S/xXyB43xc3LAep6cjVgD4umPCK56QgOsug==
+	bh=rHSy5cdGAShF9rnefHtpVgrxvHQKjZkKBHL1Zhf8IrI=;
+	b=AekWYB6uy3iVFdtMu72ftxsyByavdWzo7va7aIP8AAWhEQlF41T4yLbKvr2b+c47EWgS
+	 AjJZGkUcJUalSLFrZBmasTRMIzCZByiOfNPaELKMuKmd4gGPjKKL5N2WT4w5ex/uM/+g9
+	 rAs69Rqg5RUZ7inovgjIC+F2fRhAbxiG07h3ULrqveHRkHdgYsCCp1fF4fHhFz50DzTol
+	 SXLb9r0hPlxxslRGspB09DA3SulEa0u9TsD8tB5chd93SoYuISwVu7xW83p69QDgrnQZk
+	 TXa6CKZ7gAzPpAJq2tj2NeyehtZT1hwcp3bBRZEkfkbPSnukwVwzGvNo3cjRPwQ2/vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=blackwall.org;
 	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=TeZ14dTo;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=YNRvpKpF;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9339606A6B4
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 12:35:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9339606A6B4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB65B606A692
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 12:35:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB65B606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=TeZ14dTo
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so7167705e9.1
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 04:35:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=YNRvpKpF
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so8835205e9.1
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 04:35:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1796992516; x=1797597316; darn=vger.kernel.org;
+        d=blackwall.org; s=google; t=1796992518; x=1797597318; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HrZnvxdOK2XWJ0Fsl21tx18WX5fj51lkVjFEZorqHhg=;
-        b=TeZ14dTo8zEz0ZCkdDNwOHfhBpNUXfJVipvDFxo1pSIq88kz6sHeCSNm1HMS+FHJRE
-         4xCIFiHYBXawT3uBeGlDsnTcSwqvl2ctirVq78EKwMPlH1A7V65LbKKpKdM1mcIhQMUj
-         gPUfrdibbvL7GDo5rESm/WNXaRhejXNs9oScAEyzKByPnpkkYb94iqYHYRh+40OdVOkY
-         Z5vW1jZcfjqjWKJqU6AT5iTrwycuBeVRye5AcGGNGbtBx1pageUpFEgtJK75PaK3w8q4
-         kPSmMlP5UMoGEJoH4SfqEpm2wA5C+6lAwMEIr4QiY7R3U9WPRqgkD2nK05XvEfnMv9Zj
-         0jQw==
+        bh=rHSy5cdGAShF9rnefHtpVgrxvHQKjZkKBHL1Zhf8IrI=;
+        b=YNRvpKpFysypTNbZVVRYX5R5s6mKDMPTDjmxImiGb/aYO64vGntuqpgfNDZw5kf7Pw
+         dvvtUND5sQjDpz5W0ItSn2o6vqQsx5Bbsn7S8UCYQO97VkqMDpK9S5X48IMHqYyvCTfp
+         FYCLIvk/5L6v7UdMQH+Ut9XQPhEmmBUAtahD2086cHg++gTekqKV5PE/JGqEBZdQ72yR
+         Tu28zjnv/a0ExVJbFcVmoG0dymPSVvgiUSh1AMIxh1Ri6n5RfOGvI5H/aTqxWLlnxKp2
+         SRKtc2l34dCK/ahLqsEbybWgSFVoWT1t6w9grgFWtGay2/4ZhjovY5iEbrt0Tfcr65hP
+         4UTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796992516; x=1797597316;
+        d=1e100.net; s=20260707; t=1796992518; x=1797597318;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HrZnvxdOK2XWJ0Fsl21tx18WX5fj51lkVjFEZorqHhg=;
-        b=cqSo6ucJVM//YEk7/020zk/bWJ4C2XForJGQ4QJvZ6Zj0H5/TTm0DXwwS5SqL063gP
-         A1WP/mH60yJAihJbNJvZl2f2LuVqpGQLgO/wWguMAh7hRAodQUDHGUoiFOYoOTOIrc5T
-         WZSbwUppLaCvxxnVQfLSVWuVQqX4C6cKQONmqnll7d+DXqVIDVh60SZ/kGdavsYGviGf
-         vP2rjFggN9lI7Jd2SGERgQgr3fui087fLMNlHfN2hQFIwYOUUHHYsJqjsYfabQC3EHBr
-         n2euo0jzCNIGNAgGZRKMir0MmP/IMnjeiy4IYujTndEb72RAHotFYrmttcbjbtHxnTbR
-         hH6w==
-X-Gm-Message-State: APuU4Z/TFeAHOJiPF4CY/1gy95MocoFR+7zNHP2dreDt9ibpcrU8zDFj
-	ntGF/N3Bj69qAOtjYp69ZJ115h4Mce7hrtvpMVn7wCliF5fHPrUt9zePRcQJBLJAnNU3PCbS2I4
-	vkQP5saY=
-X-Gm-Gg: AZFdTZeMCrjln2v8spndkkS/FviRFQMSyDPGQ0KMSbYlKk3HIQusNcPL+Vn7AkfKgfd
-	d3X7C+h4zdBloY4W3zABXPaLSInLO1EmiZ9gvP1kfgGE0xM180e15PmLdV7BCQnN1NaYxR7mo+c
-	tw65cangKPcYz3HCNg9O6/egfIKL7x1ihLArce82nni+HleN6/DmwwbYzEWQ+E/kLBaeviCEGyC
-	BsujXPK7hVBH/5QuZ2iFM0gS4Z9juM+lCn+aBbw71UDM6HtfuM7jGoJy90mfSaNxwSQ0CE/JAQM
-	vcuChRwPUPPfFSQGoUtqWtmPpqjWndJ/WJN6rpzhD1YGUxkNHATzGW+7HVD5iqpa/IcvRHz49x9
-	T+JGH9Uu0niKGN3BQGEwAc0ZMJxzgvWbqIKiKX5w2QuaPRNvJIAD8l/SwbQf/TKa/WKU9psd2yf
-	1BbCJhEKXlVq1nGnJxQUC1/iFOtWedItXz8oLLEXQauk9mnkmlXGEWKuWEeKhm6msGuvfrGzlIw
-	UfkWhR2iV4WyFqdccFZYbzQN7m8MekVM9Ilzw/VaJ2Fh2zrn7RT0upkfPPx7CJnhxysGOqT8EXM
-	CIS2ejxjPoTKkvWBHMf4q+Pi5/RLgWVOY/F1DtneiHuBpg1atco=
-X-Received: by 2002:a05:600c:8b0e:b0:4bc:2bf9:ed2c with SMTP id 5b1f17b1804b1-4bc2bf9eeb5mr28133465e9.4.1796992516068;
-        Fri, 11 Dec 2026 04:35:16 -0800 (PST)
+        bh=rHSy5cdGAShF9rnefHtpVgrxvHQKjZkKBHL1Zhf8IrI=;
+        b=fsN1BUTNP//EbEtPhXrmITM+W8cU1hQSxib5pGl3zV7rNqoYMUzLsj/AMm0IlCZgGN
+         KxYe64hCLIl+he4x/qKk/iEx3TYAI9DPj0ozFE6hwxGl9hf+MqIDT1PAOzyc/UNbZjoX
+         EjB5ebgnCyMHWQLz7lUpHi2kVydw+B+4qmjVfKkazJ1jXu4DKOEUVIprpFEaMN1PGBng
+         biAJkDiWN5dYsIwpDg/iF/DCGGUkdZA206+l30PsxqWdxUYlMRUokqQwVOxeANG9U7zX
+         MKYaNJUgpveAtpm3hctzRT/bW95exsDoqmf9MwxjFHK+CQxJ1pWYbgxSjSnsDKklCuEL
+         ioRw==
+X-Gm-Message-State: APuU4Z/hnCE972F6ye20bnF+/7hK5lM0SJDZqijGWIavP+OsblLq8bWv
+	ENtY1MrCRwVlRppU6StIxDh0j9h3RkU1a22yu1b7SOwfxqB7nEeD+5JSLjTEHfTjl73UL4+MavI
+	Pz1PU9Lg=
+X-Gm-Gg: AZFdTZe5jOmH9oOmabBjuoZKFeEvr7KCvs2FsbzbA6sydiJVa6yHsv+VJFuuo5+ASFf
+	tfrP1LZbo0R3xuCxeuFJFELEgS6PEOTH1ZfhpLnrsW5ex/l1hYP2/ntteiLNay4f8Oet38bclnW
+	MSx3e1URC6JTi5hyU/yaen6VEu08/pjIvUssHZ0CAGwgn7LSjLK6x7QuQqkzMOAE5LHHSqlEhtA
+	klcnzkhOZKaogjyJy1uRd8QDu1ocwG28bWqwD0eKPQL+LtG23PohK+T8/9FIXh6HTq9nwdrB65s
+	s0hMBBKvxRP+51V1Qfm5dgpG9Uy+dTzKJ3ZHvgPKi6mCFQ2umdxN9zMQ33CA4VxMQFk2miS/yhT
+	DOn7m+SyxNlsvz0AghobAewCt/34e4TU4CRcV8fgJMMQ62YX906iSZnJ+dWIHAuBDulB4+X9Ntd
+	b7Rqp/oojGPmnY/77G5cXYD67MsFs2Pqn17zcppQLw4wLkjQoAy/EIizIhcg199reaCdq3mu2jl
+	D/BjaIfI1Fg6wt7avfWat9Xmmj4UEgyDgkYIdgvc484TMtuwiv0plTDHhw5t53GkU07bt0eKm26
+	Q16CqZ6PJIhLC8YbdwfKM3jf1OH3AjcC0fldji6C9Xw2C/KFgM4=
+X-Received: by 2002:a05:600c:45d5:b0:4bb:7bee:5496 with SMTP id 5b1f17b1804b1-4bc27a12d52mr48777745e9.13.1796992518004;
+        Fri, 11 Dec 2026 04:35:18 -0800 (PST)
 Received: from localhost (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e341f72807sm4892426f8f.30.2026.12.11.04.35.15
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e3418b3661sm5545993f8f.20.2026.12.11.04.35.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 04:35:15 -0800 (PST)
+        Fri, 11 Dec 2026 04:35:16 -0800 (PST)
 From: Nikolay Aleksandrov <razor@blackwall.org>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -91,9 +91,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	netdev@vger.kernel.org,
 	Nikolay Aleksandrov <razor@blackwall.org>
-Subject: [PATCH bpf-next 12/15] libbpf: support XDP multi links
-Date: Fri, 11 Dec 2026 14:30:41 +0200
-Message-ID: <20261211123044.4037985-13-razor@blackwall.org>
+Subject: [PATCH bpf-next 13/15] bpftool: show XDP multi attachments
+Date: Fri, 11 Dec 2026 14:30:42 +0200
+Message-ID: <20261211123044.4037985-14-razor@blackwall.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261211123044.4037985-1-razor@blackwall.org>
 References: <20261211123044.4037985-1-razor@blackwall.org>
@@ -108,226 +108,251 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Applications need a way to create XDP multi links without building
-BPF_LINK_CREATE by hand, as bpf_program__attach_tcx() provides for tcx.
-Add bpf_program__attach_xdp_multi() and pass the relative program or
-link, expected revision and mode for BPF_XDP_INGRESS link creation.
-Name the new attach type.
+Show the attach type and mode of XDP links, and list XDP multi
+attachments per device and mode in bpftool net, skipping devices whose
+only attachment is the legacy program already shown in the xdp section.
+Leave devices with only multi links out of the xdp section, which would
+otherwise show them without a program.
 
-SEC("xdp") programs are loaded with expected_attach_type BPF_XDP, but a
-multi link is created with BPF_XDP_INGRESS, so split
-bpf_program_attach_fd() into bpf_program_attach_fd_type(), which takes
-the attach type explicitly.
+For example, with a native legacy program and three native multi links
+on veth0, xdp_monitor attached last with BPF_F_BEFORE xdp_ddos, and a
+generic multi link on veth1:
 
-The mode is required. A tcx program gets its direction from its attach
-type, but an XDP program carries no mode, so the caller passes
-XDP_FLAGS_SKB_MODE or XDP_FLAGS_DRV_MODE in opts. The kernel rejects
-NULL opts or a zero mode with EINVAL. Placing the mode last in
-bpf_xdp_multi_opts matches bpf_link_create_opts.
+  $ bpftool net show
+  xdp:
+  veth0(12) driver id 13
+
+  xdp_multi:
+  veth1(11) xdp_ingress/generic xdp_sample prog_id 12 link_id 6
+  veth0(12) xdp_ingress/driver xdp_monitor prog_id 9 link_id 5
+  veth0(12) xdp_ingress/driver xdp_ddos prog_id 10 link_id 3
+  veth0(12) xdp_ingress/driver xdp_lb prog_id 11 link_id 4
+  veth0(12) xdp_ingress/driver xdp_firewall prog_id 13 prog_flags 1
+  [...]
+
+  $ bpftool link show
+  [...]
+  5: xdp  prog 9
+          ifindex veth0(12)  attach_type xdp_ingress  mode driver
+          pids loader(340)
+  6: xdp  prog 12
+          ifindex veth1(11)  attach_type xdp_ingress  mode generic
+          pids loader(340)
 
 Signed-off-by: Nikolay Aleksandrov <razor@blackwall.org>
 ---
 Notes to Sashiko:
- - A NULL prog with ifindex 0 dereferences prog->name in the warning.
-   Same as bpf_program__attach_tcx(); libbpf attach APIs do not take
-   NULL programs.
- - NULL opts pass mode 0, which the kernel rejects with EINVAL. The
-   mode is required on purpose, as an XDP program carries no mode;
-   documented in xdp-multi.rst.
- - No pr_warn() for mode 0; the kernel's EINVAL is deliberate and the
-   mode requirement is documented in xdp-multi.rst.
- - expected_revision does not cover replacing the legacy program. By
-   design: the revision guards multi link placement, and the legacy
-   program sits at a fixed tail that cannot be a BPF_F_BEFORE or
-   BPF_F_AFTER reference; documented in xdp-multi.rst.
+ - An ifindex reused between the netlink dump and the query can show a
+   new device's links under the old name. Pre-existing display race,
+   same as __show_dev_tc_bpf() for tcx and netkit.
 
- tools/lib/bpf/bpf.c      | 17 ++++++++++++
- tools/lib/bpf/bpf.h      |  6 +++++
- tools/lib/bpf/libbpf.c   | 57 ++++++++++++++++++++++++++++++++++++----
- tools/lib/bpf/libbpf.h   | 15 +++++++++++
- tools/lib/bpf/libbpf.map |  1 +
- 5 files changed, 91 insertions(+), 5 deletions(-)
+ .../bpftool/Documentation/bpftool-link.rst    |  5 +++
+ .../bpf/bpftool/Documentation/bpftool-net.rst | 18 ++++++----
+ tools/bpf/bpftool/link.c                      | 34 +++++++++++++++++--
+ tools/bpf/bpftool/net.c                       | 30 ++++++++++++++--
+ tools/bpf/bpftool/netlink_dumper.c            |  3 +-
+ 5 files changed, 77 insertions(+), 13 deletions(-)
 
-diff --git a/tools/lib/bpf/bpf.c b/tools/lib/bpf/bpf.c
-index 363e997b327a..447f758497ea 100644
---- a/tools/lib/bpf/bpf.c
-+++ b/tools/lib/bpf/bpf.c
-@@ -953,6 +953,23 @@ int bpf_link_create(int prog_fd, int target_fd,
- 		if (!OPTS_ZEROED(opts, tcx))
- 			return libbpf_err(-EINVAL);
+diff --git a/tools/bpf/bpftool/Documentation/bpftool-link.rst b/tools/bpf/bpftool/Documentation/bpftool-link.rst
+index 6f09d4405ed8..6b5db55bbac7 100644
+--- a/tools/bpf/bpftool/Documentation/bpftool-link.rst
++++ b/tools/bpf/bpftool/Documentation/bpftool-link.rst
+@@ -41,6 +41,11 @@ bpftool link { show | list } [*LINK*]
+     Output will start with link ID followed by link type and zero or more named
+     attributes, some of which depend on type of link.
+ 
++    XDP links report their attach type and, while attached, their interface
++    and mode on kernels that supply this information. Multi links use the
++    **xdp_ingress** attach type. Use **bpftool net show** to see a multi
++    link's position in the chain.
++
+     Since Linux 5.8 bpftool is able to discover information about processes
+     that hold open file descriptors (FDs) against BPF links. On such kernels
+     bpftool will automatically emit this information as well.
+diff --git a/tools/bpf/bpftool/Documentation/bpftool-net.rst b/tools/bpf/bpftool/Documentation/bpftool-net.rst
+index 22da07087e42..e060632ce56e 100644
+--- a/tools/bpf/bpftool/Documentation/bpftool-net.rst
++++ b/tools/bpf/bpftool/Documentation/bpftool-net.rst
+@@ -50,13 +50,17 @@ bpftool net { show | list } [ dev *NAME* ]
+     tools, e.g., iproute2.
+ 
+     The current output will start with all xdp program attachments, followed by
+-    all tcx, netkit, then tc class/qdisc bpf program attachments, then
+-    flow_dissector and finally netfilter programs. Both xdp programs and
+-    tcx/netkit/tc programs are ordered based on ifindex number. If multiple bpf
+-    programs attached to the same networking device through **tc**, the order
+-    will be first all bpf programs attached to tcx, netkit, then tc classes,
+-    then all bpf programs attached to non clsact qdiscs, and finally all bpf
+-    programs attached to root and clsact qdisc.
++    xdp multi attachments, all tcx, netkit, then tc class/qdisc bpf program
++    attachments, then flow_dissector and finally netfilter programs. Both xdp
++    programs and tcx/netkit/tc programs are ordered based on ifindex number. If
++    multiple bpf programs attached to the same networking device through **tc**,
++    the order will be first all bpf programs attached to tcx, netkit, then tc
++    classes, then all bpf programs attached to non clsact qdiscs, and finally
++    all bpf programs attached to root and clsact qdisc.
++
++    XDP multi attachments are listed in execution order. A legacy program that
++    runs after the multi links is included, with **BPF_XDP_LEGACY_PROG** (1) in
++    its **prog_flags**.
+ 
+ bpftool net attach *ATTACH_TYPE* *PROG* dev *NAME* [ overwrite | prepend ]
+     Attach bpf program *PROG* to network interface *NAME* with type specified
+diff --git a/tools/bpf/bpftool/link.c b/tools/bpf/bpftool/link.c
+index 546b9e257ce7..0e987c166fb0 100644
+--- a/tools/bpf/bpftool/link.c
++++ b/tools/bpf/bpftool/link.c
+@@ -3,6 +3,7 @@
+ 
+ #include <errno.h>
+ #include <linux/err.h>
++#include <linux/if_link.h>
+ #include <linux/netfilter.h>
+ #include <linux/netfilter_arp.h>
+ #include <linux/perf_event.h>
+@@ -579,6 +580,20 @@ show_perf_event_event_json(struct bpf_link_info *info, json_writer_t *wtr)
+ 		free((void *)perf_config);
+ }
+ 
++static const char *xdp_mode_name(__u32 mode)
++{
++	switch (mode) {
++	case XDP_FLAGS_SKB_MODE:
++		return "generic";
++	case XDP_FLAGS_DRV_MODE:
++		return "driver";
++	case XDP_FLAGS_HW_MODE:
++		return "offload";
++	default:
++		return NULL;
++	}
++}
++
+ static int show_link_close_json(int fd, struct bpf_link_info *info)
+ {
+ 	struct bpf_prog_info prog_info;
+@@ -641,9 +656,17 @@ static int show_link_close_json(int fd, struct bpf_link_info *info)
+ 		jsonw_uint_field(json_wtr, "map_id", info->sockmap.map_id);
+ 		show_link_attach_type_json(info->sockmap.attach_type, json_wtr);
  		break;
-+	case BPF_XDP_INGRESS:
-+		relative_fd = OPTS_GET(opts, xdp.relative_fd, 0);
-+		relative_id = OPTS_GET(opts, xdp.relative_id, 0);
-+		if (relative_fd && relative_id)
-+			return libbpf_err(-EINVAL);
-+		if (relative_id) {
-+			attr.link_create.xdp.relative_id = relative_id;
-+			attr.link_create.flags |= BPF_F_ID;
-+		} else {
-+			attr.link_create.xdp.relative_fd = relative_fd;
-+		}
-+		attr.link_create.xdp.expected_revision =
-+			OPTS_GET(opts, xdp.expected_revision, 0);
-+		attr.link_create.xdp.mode = OPTS_GET(opts, xdp.mode, 0);
-+		if (!OPTS_ZEROED(opts, xdp))
-+			return libbpf_err(-EINVAL);
-+		break;
- 	case BPF_NETKIT_PRIMARY:
- 	case BPF_NETKIT_PEER:
- 		relative_fd = OPTS_GET(opts, netkit.relative_fd, 0);
-diff --git a/tools/lib/bpf/bpf.h b/tools/lib/bpf/bpf.h
-index dcda58ea9cb2..23993a222001 100644
---- a/tools/lib/bpf/bpf.h
-+++ b/tools/lib/bpf/bpf.h
-@@ -474,6 +474,12 @@ struct bpf_link_create_opts {
- 			__u32 relative_id;
- 			__u64 expected_revision;
- 		} tcx;
-+		struct {
-+			__u32 relative_fd;
-+			__u32 relative_id;
-+			__u64 expected_revision;
-+			__u32 mode;
-+		} xdp;
- 		struct {
- 			__u32 relative_fd;
- 			__u32 relative_id;
-diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-index 11768129e5db..15507dab65d9 100644
---- a/tools/lib/bpf/libbpf.c
-+++ b/tools/lib/bpf/libbpf.c
-@@ -123,6 +123,7 @@ static const char * const attach_type_name[] = {
- 	[BPF_XDP_DEVMAP]		= "xdp_devmap",
- 	[BPF_XDP_CPUMAP]		= "xdp_cpumap",
- 	[BPF_XDP]			= "xdp",
-+	[BPF_XDP_INGRESS]		= "xdp_ingress",
- 	[BPF_SK_REUSEPORT_SELECT]	= "sk_reuseport_select",
- 	[BPF_SK_REUSEPORT_SELECT_OR_MIGRATE]	= "sk_reuseport_select_or_migrate",
- 	[BPF_PERF_EVENT]		= "perf_event",
-@@ -15050,11 +15051,11 @@ static int attach_lsm(const struct bpf_program *prog, long cookie, struct bpf_li
- }
- 
- static struct bpf_link *
--bpf_program_attach_fd(const struct bpf_program *prog,
--		      int target_fd, const char *target_name,
--		      const struct bpf_link_create_opts *opts)
-+bpf_program_attach_fd_type(const struct bpf_program *prog, int target_fd,
-+			   const char *target_name,
-+			   enum bpf_attach_type attach_type,
-+			   const struct bpf_link_create_opts *opts)
- {
--	enum bpf_attach_type attach_type;
- 	struct bpf_link *link;
- 	int prog_fd, link_fd;
- 
-@@ -15069,7 +15070,6 @@ bpf_program_attach_fd(const struct bpf_program *prog,
- 		return libbpf_err_ptr(-ENOMEM);
- 	link->detach = &bpf_link__detach_fd;
- 
--	attach_type = bpf_program__expected_attach_type(prog);
- 	link_fd = bpf_link_create(prog_fd, target_fd, attach_type, opts);
- 	if (link_fd < 0) {
- 		link_fd = -errno;
-@@ -15083,6 +15083,17 @@ bpf_program_attach_fd(const struct bpf_program *prog,
- 	return link;
- }
- 
-+static struct bpf_link *
-+bpf_program_attach_fd(const struct bpf_program *prog,
-+		      int target_fd, const char *target_name,
-+		      const struct bpf_link_create_opts *opts)
-+{
-+	enum bpf_attach_type type = bpf_program__expected_attach_type(prog);
+-	case BPF_LINK_TYPE_XDP:
++	case BPF_LINK_TYPE_XDP: {
++		const char *mode = xdp_mode_name(info->xdp.mode);
 +
-+	return bpf_program_attach_fd_type(prog, target_fd, target_name, type,
-+					  opts);
+ 		show_link_ifindex_json(info->xdp.ifindex, json_wtr);
++		if (info->xdp.attach_type)
++			show_link_attach_type_json(info->xdp.attach_type,
++						   json_wtr);
++		if (mode)
++			jsonw_string_field(json_wtr, "mode", mode);
+ 		break;
++	}
+ 	case BPF_LINK_TYPE_STRUCT_OPS:
+ 		jsonw_uint_field(json_wtr, "map_id",
+ 				 info->struct_ops.map_id);
+@@ -1087,10 +1110,17 @@ static int show_link_close_plain(int fd, struct bpf_link_info *info)
+ 		printf("map_id %u  ", info->sockmap.map_id);
+ 		show_link_attach_type_plain(info->sockmap.attach_type);
+ 		break;
+-	case BPF_LINK_TYPE_XDP:
++	case BPF_LINK_TYPE_XDP: {
++		const char *mode = xdp_mode_name(info->xdp.mode);
++
+ 		printf("\n\t");
+ 		show_link_ifindex_plain(info->xdp.ifindex);
++		if (info->xdp.attach_type)
++			show_link_attach_type_plain(info->xdp.attach_type);
++		if (mode)
++			printf("mode %s  ", mode);
+ 		break;
++	}
+ 	case BPF_LINK_TYPE_KPROBE_MULTI:
+ 		show_kprobe_multi_plain(info);
+ 		break;
+diff --git a/tools/bpf/bpftool/net.c b/tools/bpf/bpftool/net.c
+index dba28755d284..9e493003c084 100644
+--- a/tools/bpf/bpftool/net.c
++++ b/tools/bpf/bpftool/net.c
+@@ -461,8 +461,9 @@ static int __show_dev_tc_bpf_name(__u32 id, char *name, size_t len)
+ 	return ret;
+ }
+ 
+-static void __show_dev_tc_bpf(const struct ip_devname_ifindex *dev,
+-			      const enum bpf_attach_type loc)
++static void __show_dev_mprog(const struct ip_devname_ifindex *dev,
++			     const enum bpf_attach_type loc,
++			     __u32 query_flags, const char *kind)
+ {
+ 	__u32 prog_flags[64] = {}, link_flags[64] = {}, i, j;
+ 	__u32 prog_ids[64] = {}, link_ids[64] = {};
+@@ -475,15 +476,19 @@ static void __show_dev_tc_bpf(const struct ip_devname_ifindex *dev,
+ 	optq.link_ids = link_ids;
+ 	optq.link_attach_flags = link_flags;
+ 	optq.count = ARRAY_SIZE(prog_ids);
++	optq.query_flags = query_flags;
+ 
+ 	ret = bpf_prog_query_opts(dev->ifindex, loc, &optq);
+ 	if (ret)
+ 		return;
++	if (loc == BPF_XDP_INGRESS && optq.count == 1 &&
++	    (prog_flags[0] & BPF_XDP_LEGACY_PROG))
++		return;
+ 	for (i = 0; i < optq.count; i++) {
+ 		NET_START_OBJECT;
+ 		NET_DUMP_STR("devname", "%s", dev->devname);
+ 		NET_DUMP_UINT("ifindex", "(%u)", (unsigned int)dev->ifindex);
+-		NET_DUMP_STR("kind", " %s", attach_loc_strings[loc]);
++		NET_DUMP_STR("kind", " %s", kind);
+ 		ret = __show_dev_tc_bpf_name(prog_ids[i], prog_name,
+ 					     sizeof(prog_name));
+ 		if (!ret)
+@@ -514,6 +519,20 @@ static void __show_dev_tc_bpf(const struct ip_devname_ifindex *dev,
+ 	}
+ }
+ 
++static void __show_dev_tc_bpf(const struct ip_devname_ifindex *dev,
++			      const enum bpf_attach_type loc)
++{
++	__show_dev_mprog(dev, loc, 0, attach_loc_strings[loc]);
 +}
 +
- struct bpf_link *
- bpf_program__attach_cgroup(const struct bpf_program *prog, int cgroup_fd)
- {
-@@ -15170,6 +15181,42 @@ bpf_program__attach_tcx(const struct bpf_program *prog, int ifindex,
- 	return bpf_program_attach_fd(prog, ifindex, "tcx", &link_create_opts);
- }
- 
-+struct bpf_link *
-+bpf_program__attach_xdp_multi(const struct bpf_program *prog, int ifindex,
-+			      const struct bpf_xdp_multi_opts *opts)
++static void show_dev_xdp_multi(const struct ip_devname_ifindex *dev)
 +{
-+	LIBBPF_OPTS(bpf_link_create_opts, link_create_opts);
-+	__u32 relative_id;
-+	int relative_fd;
-+
-+	if (!OPTS_VALID(opts, bpf_xdp_multi_opts))
-+		return libbpf_err_ptr(-EINVAL);
-+
-+	relative_id = OPTS_GET(opts, relative_id, 0);
-+	relative_fd = OPTS_GET(opts, relative_fd, 0);
-+
-+	if (!ifindex) {
-+		pr_warn("prog '%s': target netdevice ifindex cannot be zero\n",
-+			prog->name);
-+		return libbpf_err_ptr(-EINVAL);
-+	}
-+	if (relative_fd && relative_id) {
-+		pr_warn("prog '%s': relative_fd and relative_id cannot be set at the same time\n",
-+			prog->name);
-+		return libbpf_err_ptr(-EINVAL);
-+	}
-+
-+	link_create_opts.xdp.expected_revision =
-+		OPTS_GET(opts, expected_revision, 0);
-+	link_create_opts.xdp.relative_fd = relative_fd;
-+	link_create_opts.xdp.relative_id = relative_id;
-+	link_create_opts.xdp.mode = OPTS_GET(opts, mode, 0);
-+	link_create_opts.flags = OPTS_GET(opts, flags, 0);
-+
-+	return bpf_program_attach_fd_type(prog, ifindex, "xdp_multi",
-+					  BPF_XDP_INGRESS, &link_create_opts);
++	__show_dev_mprog(dev, BPF_XDP_INGRESS, XDP_FLAGS_SKB_MODE,
++			 "xdp_ingress/generic");
++	__show_dev_mprog(dev, BPF_XDP_INGRESS, XDP_FLAGS_DRV_MODE,
++			 "xdp_ingress/driver");
 +}
 +
- struct bpf_link *
- bpf_program__attach_netkit(const struct bpf_program *prog, int ifindex,
- 			   const struct bpf_netkit_opts *opts)
-diff --git a/tools/lib/bpf/libbpf.h b/tools/lib/bpf/libbpf.h
-index 56300be81016..23e310617cbf 100644
---- a/tools/lib/bpf/libbpf.h
-+++ b/tools/lib/bpf/libbpf.h
-@@ -973,6 +973,21 @@ LIBBPF_API struct bpf_link *
- bpf_program__attach_netkit(const struct bpf_program *prog, int ifindex,
- 			   const struct bpf_netkit_opts *opts);
+ static void show_dev_tc_bpf(struct ip_devname_ifindex *dev)
+ {
+ 	__show_dev_tc_bpf(dev, BPF_TCX_INGRESS);
+@@ -967,6 +986,11 @@ static int do_show(int argc, char **argv)
+ 	NET_END_ARRAY("\n");
  
-+struct bpf_xdp_multi_opts {
-+	size_t sz;
-+	__u32 flags;
-+	__u32 relative_fd;
-+	__u32 relative_id;
-+	__u64 expected_revision;
-+	__u32 mode;
-+	size_t :0;
-+};
-+#define bpf_xdp_multi_opts__last_field mode
+ 	if (!ret) {
++		NET_START_ARRAY("xdp_multi", "%s:\n");
++		for (i = 0; i < dev_array.used_len; i++)
++			show_dev_xdp_multi(&dev_array.devices[i]);
++		NET_END_ARRAY("\n");
 +
-+LIBBPF_API struct bpf_link *
-+bpf_program__attach_xdp_multi(const struct bpf_program *prog, int ifindex,
-+			      const struct bpf_xdp_multi_opts *opts);
-+
- struct bpf_cgroup_opts {
- 	/* size of this struct, for forward/backward compatibility */
- 	size_t sz;
-diff --git a/tools/lib/bpf/libbpf.map b/tools/lib/bpf/libbpf.map
-index 2f257707db6c..e666d942d87f 100644
---- a/tools/lib/bpf/libbpf.map
-+++ b/tools/lib/bpf/libbpf.map
-@@ -477,6 +477,7 @@ LIBBPF_1.8.0 {
- LIBBPF_1.9.0 {
- 	global:
- 		bpf_get_next_id_opts;
-+		bpf_program__attach_xdp_multi;
- 		bpf_program__load;
- 		bpf_program__load_strategy;
- 		bpf_program__set_load_strategy;
+ 		NET_START_ARRAY("tc", "%s:\n");
+ 		for (i = 0; i < dev_array.used_len; i++) {
+ 			show_dev_tc_bpf(&dev_array.devices[i]);
+diff --git a/tools/bpf/bpftool/netlink_dumper.c b/tools/bpf/bpftool/netlink_dumper.c
+index 0a3c7e96c797..6006ba0848cb 100644
+--- a/tools/bpf/bpftool/netlink_dumper.c
++++ b/tools/bpf/bpftool/netlink_dumper.c
+@@ -39,7 +39,8 @@ static int do_xdp_dump_one(struct nlattr *attr, unsigned int ifindex,
+ 		return 0;
+ 
+ 	mode = libbpf_nla_getattr_u8(tb[IFLA_XDP_ATTACHED]);
+-	if (mode == XDP_ATTACHED_NONE)
++	if (mode == XDP_ATTACHED_NONE ||
++	    (mode != XDP_ATTACHED_MULTI && !tb[IFLA_XDP_PROG_ID]))
+ 		return 0;
+ 
+ 	NET_START_OBJECT;
 -- 
 2.47.3
 
