@@ -1,79 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983024;
-	b=qbL9vpjiu1XJ77C+2eYX6IDF3GLtWNaUrytxaMWo95WZZBW+iJ8L5eTJNs5XW+usoxJI
-	 DgIKFYQrEODLn/1P2brxl0nnDkKTnUCIWtvL/ozprtK+DrnYo3cTsKGJqVVgRxyrR5bCx
-	 Nwoa+xhRcoR7T1kgXJES5CdYA0mvpkUzknZwwcOVpixuBeqUcE5g5OPRVoi6BTm2SzuAn
-	 jNDGElVD4UrUzK3iPc/WC02N+1sdYym94HiNITUB27IEqYlBN+/BqqpGGEuUUPPMp4U2W
-	 IkTAFymVg0+PxCvTxpJp1kppMnWkKZDD6ZORUZofd5A6PL1/cgNAy3iMTsQ9jy1SVhw==
+	t=1796983695;
+	b=Gu7PMQqk30g5b6PqwtUowebRUNWp4tPZsaPv1GWiR2kL9AY1I0ulkf+DwBIhT5DMN0A9
+	 3NMAtIOY9qBgOLVZ6gzctXqTGksWIrLwnUoyU2OlyvN4ZaKntvkVwdFxYEcFuEt7w1dai
+	 r038gAOlRPJi8ImTcel7hxHE9/1HhZx009uwFUmnXlKcaCsB9k5SRDqq/HOHiaq6dFh6D
+	 heifbcNZJg955JkvkrY3TN9xsDN+2V7Yo0QaqZi06Jf6H28lnMloIYTJ3rpuDbI8hGABm
+	 b+LqfDPnwut/Twxpif6lL1ftuH3EuUhMRFXb5jEof4bm/Sa68aWDLVH3FLyl4bjjJqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983024;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3eAet7oOS0pGr6dsH5Ydd4ZA2Fsz7eIdUm7u2fcyTEM=;
-	b=ZoQaxctL0q40ywsDgCIVBxCe4HCYz7XjO6S2BG4geNq2uL8hRGxOAAZPU5Uhp7GrfYJP
-	 U+7+m4MFY87LoP2DPtdGU/eIvJzvVSaIxoT0tJWGbiPFagDmY6xw9bqYInjvawnr+4ZUP
-	 iNlc4x9UMlNvbCrnnENyvfW2pxUPuS6q+Nhxz+rh8qClVV8AmUH10sPwWVKQU0lPX+1Y/
-	 1EznETboue6anzMKpXB1a8/CiEmRmNQy2f3lJuOaxAQMp6odM3yFkNUDNHD5KSNyBNeMt
-	 sA9DUJUeqRTkb9MDIR7sj+uzPH6F0Sz/g7eKZo8pKWhsg7qH9LKVbVRyx78MrwanM7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983695;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=aQrYFoHKf4hx9RVgogeWIxgWATSpbQqaJHo5QiyyO+E=;
+	b=c1KBB2g/QVtmL23DfJbmx6ky41gixLOOBlk+NWBJ2+/5t6Tnex1yzNLQrJDAfDFhv2h4
+	 WBbQmkv/pywnLXtAHz8KvzrG1stWGsXzlJ/SEIG5cj87RICsyzCMZSw+AddfGG4CWiF+5
+	 VPx2iXW90ALxwwswTfkme/Y4BSeIHNcMQjk2w8mYJ6aPVDWPlowC6msTa20EtxLz98QsT
+	 TkFF9ttw7hQL10JKSlZEaTtKl+v8Cc5l7OEeMh58YHuWmPcuuQqfhSkZQKe/jG4ST9cyF
+	 BzXNC8BrJagUQStYStCL4MqafuAps/Ui3oNUJ/mTpCZVHwIWxkfixMVB23NeF5HXDMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bwk6F72s;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JxhYeuxd;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YU2+7fpR;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B8D606A687;
-	Fri, 11 Dec 2026 09:57:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC851606A31D
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 10:08:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC851606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bwk6F72s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F93D1F0092B;
-	Fri, 11 Dec 2026 09:57:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796983024;
-	bh=3eAet7oOS0pGr6dsH5Ydd4ZA2Fsz7eIdUm7u2fcyTEM=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Bwk6F72sAxcmmui/eCmXRMY62BVwA5yWsAWTo5vT4cL1ag/bUc0zUud3d3LSAfqXI
-	 aCI1OjIOlF7MvuGqcLEnDwRcOIaMneP3vwlK26dd0p5VKkkV6kqcXkKGYZoL+jr72+
-	 bpCww4nF5CGjPfFonMK6mkYNKCnoNoOqFy/dol82lVFW5CFz0EeqzRBpX4izNqd9f4
-	 AjOgPPb73eDvnmijYUus/Hm/dt2Jt94FLAIvEsnIOF9uHtSVteVzOogJJEnnLuUwYi
-	 1hcTSFg4tJtGHEXmQ6CKx+86NCbCZuniaRgxxM+HnOswPOg38ZyvAR/1Fa+MWsgF9A
-	 O6tFsfLou8R3w==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Dragos Tatulea <dtatulea@nvidia.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
- <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
- <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, John
- Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi
- <memxor@gmail.com>, Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
- <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
- Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
- <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
- <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
- <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- netdev@vger.kernel.org, bpf@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai
- <ihor.solodrai@linux.dev>, David Wei <dw@davidwei.uk>, Tao Cui
- <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, kernel-team@meta.com,
- "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
- linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v2 11/15] net/mlx5e: Receive into XDP-only
- memory providers
-In-Reply-To: <dac74101-03f4-4469-a84e-0c2320e624c4@nvidia.com>
-References: <20261204162723.755897-1-bjorn@kernel.org>
- <20261204162723.755897-12-bjorn@kernel.org>
- <dac74101-03f4-4469-a84e-0c2320e624c4@nvidia.com>
-Date: Fri, 11 Dec 2026 10:57:01 +0100
-Message-ID: <87bj6sp2c2.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JxhYeuxd;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YU2+7fpR
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pnL2904601
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 10:08:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=aQrYFoHKf4hx9RVgogeWIxgW
+	ATSpbQqaJHo5QiyyO+E=; b=JxhYeuxdg4+No/d6LeTf35DEDOUmy5WOB/2WLG1P
+	p1WTlJWtW5PhUJ87XDMXpm+MDSH4McMT0FfVaD/FNqKDmwAVLxHlZM+8Ss7fgEeD
+	nLGk94aVO3vICrnNwoZTKsOVJG14145ePz/5f5JgYDEQMhwCq9CfQGgg7iXySxYC
+	L8aGlEvkWfXMkKtjcqBXyPIrgyNlYYXS/PMq4NZruyFJClrkwBHab5PHBkwfiUhU
+	ieekT9Ybmo0ttJS2T4U1yIey98A9okDkfwcn8Op3kkSDN9iYqYVi/LEhr+cwSb2H
+	3+zLenwcN/NWYmtOA5wThtDmDf3XOydBflrAxZIQ/yA+0Q==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6bp9xrd-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 10:08:13 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-53639e47be2so12958781cf.3
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 02:08:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796983693; x=1797588493; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aQrYFoHKf4hx9RVgogeWIxgWATSpbQqaJHo5QiyyO+E=;
+        b=YU2+7fpRmuAmSoascjaQ28YVoIJmWy4YFDPW4H6IyZZskeChqruHGt8T3+S45fP9+H
+         jG78v/NBrR+xTts4ulInmRSmw8es7p7XYX69PvIbSf1FLGucWc0R+R9QXbVL8hXYSqI2
+         7ilaZvU85Iw7TOu8y9JXY7ZCx2ivmt+1rL3MZOOpS6XL1zLwa5dHu1IpCtk//ZbaI0w9
+         9BYWhhbOyVCle9TrZ7eg8427eXivyNRuZagmc7vDXsnOjMGj4wm5foztDUgCeHGcrzGI
+         FX3/4LcOV2uDXxnYTUBZYEY8QFVsQwhPZGY305z366OvtUWk/Lt6QpJ75h8qu3mjIJIS
+         Tnlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796983693; x=1797588493;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aQrYFoHKf4hx9RVgogeWIxgWATSpbQqaJHo5QiyyO+E=;
+        b=tCQ+kGZQmCL6GLOy9H0bvB/Ztl+xzycWWU1mhHiaeNtCSXRGPAYksN7hnxDO7bVved
+         7reja82iZnC73tSdCcS7MKsxNb8Rvp7yuN+cKZde+B2ck1fDvUqgawjDqBbSvrSqWy9l
+         MokJBM1lZX+a7buqvYyTI4Sn4S2WZi4ikMOe8BUFN9vQkKpi8tGy5td0NDLdw5GUYK5G
+         EVOhmcXOVwHOTENqLSeI4XhoaF9RFyYYkGY4CRd94gELtDXaTyfRPo1B5pfsx1pJrymQ
+         1dyjbDwTH75oHwSyUHgn9EU17SUcKnOLx67MIn8BFdulAPF1XgDEWse8c+4+ILsWe5Bi
+         LFXQ==
+X-Forwarded-Encrypted: i=1; AL+hErHC0lAIQCGqz4gI0yFQwdPk96TpQk5WUs8/lGO8oEz32fhe685Onk1Leol2Tjsjj+UnwIA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9IZqkhaf19ZsNu6DW4U+2Kp79NDWi/jnNMNgioR1FNlC+y6/RH
+	C58B/spf0QXSyBcLPypvScSfRJq1c9UW4BTIUOUG6sr9UbpB8R7qeXmx+xj1jUSjLMvfnF/AeL4
+	oP+FVaSwaqMV2oB8iRT6XctDsVPAv6UMOGAkE6rN5pTYr3za8IqtlJsA=
+X-Gm-Gg: AZFdTZcZLWSVdSk1ToEknmi++TgQ0hBSKimS0ABWMuYVEyBlYf9s7NZ3122v4r5rfNn
+	FDYuVwbm70dB44LwSaOzmvU7AK6sTGhGZlqHziay4AuaAxe6v8k7oi1do3+xe4O/sDYNEFvpfrL
+	qwPVLZkjKwQuHY3qczDwzZcAZoRAqsEkwIEMxQtjE4NU3RXCXsDB0Rs5LM5BJVbuKAJdGYEDVt/
+	5SgBBBgP2y7Bucq2m1+67Uyf9KgO1TCESHbofUjszFM+ZcrvJBgZp7QEN9qzNGXDxXM5FvN++o5
+	nHzZ78/vcazfGEXeZLGo5FXLs+9i83mRkh/ovFMKA4Gb6YoKvYkZfOoLxVWCoUE63JdlpsDAyAh
+	XYuIcYpdrllfcUVJeMWomKrnLWncTC+w4ztIj7ggueLxylZPlpGraq7tZTiDrfLE=
+X-Received: by 2002:a05:622a:514:b0:55c:fa5a:b232 with SMTP id d75a77b69052e-55e98f90824mr34122061cf.4.1796983692617;
+        Fri, 11 Dec 2026 02:08:12 -0800 (PST)
+X-Received: by 2002:a05:622a:514:b0:55c:fa5a:b232 with SMTP id d75a77b69052e-55e98f90824mr34121471cf.4.1796983691827;
+        Fri, 11 Dec 2026 02:08:11 -0800 (PST)
+Received: from localhost ([130.25.105.85])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d7a70sm31132705e9.14.2026.12.11.02.08.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 02:08:10 -0800 (PST)
+Date: Fri, 11 Dec 2026 11:08:10 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: Willem de Bruijn <willemb@google.com>
+Cc: netdev-bot+sashiko@kernel.org, maxime.chevallier@bootlin.com,
+        andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+        kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
+        alexandre.torgue@foss.st.com, ast@kernel.org, daniel@iogearbox.net,
+        hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
+        Jose.Abreu@synopsys.com, boon.leong.ong@intel.com, horms@kernel.org,
+        andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+        martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+        jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+        matthew.gerlach@altera.com, boon.khai.ng@altera.com,
+        linux@armlinux.org.uk, netdev@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org,
+        nb@tipi-net.de
+Subject: Re: [PATCH net-next v14 5/5] net: stmmac: rework stmmac_rx to
+ support XDP rx multi-buff
+Message-ID: <axvLiv-43_HshDfR@lore-desk>
+References: <20261204-stmmac-rx-mb-v14-5-5506796fd39e@oss.qualcomm.com>
+ <179646788378.3146.10539328034123068463@kernel.org>
+ <axRasA7KMW4sZXZ2@lore-desk>
+ <willemb.2f46da59961e7@google.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -83,166 +133,187 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="iFR8AsUpzzPfx968"
+Content-Disposition: inline
+In-Reply-To: <willemb.2f46da59961e7@google.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MCBTYWx0ZWRfX4ujtZ5n17JeQ
+ Xk+Eex9NjgRaY55Z47Tb9+zYO0AOljRyZ6d62pJwymw9EWBz4w1fnZ8WEKT2cR7ypX1YFjstM56
+ 8inWULjhPWbJYTRw7SXg/x2ZLSTpGQo=
+X-Proofpoint-GUID: JrAApXsYU1_zESOJuxmnCadg3_1gWVnZ
+X-Proofpoint-ORIG-GUID: JrAApXsYU1_zESOJuxmnCadg3_1gWVnZ
+X-Authority-Analysis: v=2.4 cv=f7Tdl+yM c=1 sm=1 tr=0 ts=6b1bcb8d cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=bSV2TVCEIAMJUSO_y3MA:9 a=wPNLvfGTeEIA:10
+ a=7HlFlqkj_jDOleyuSIcA:9 a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MCBTYWx0ZWRfX0NkPQja2SMtL
+ 01Rtguu04K+fP/pWE/xe+QEZ6BW/rzBoMtJ/nS6h3ka18m58v1Uq1NWU++kwKCodrSwNnGXAWc5
+ YA+xYda1Y9oYbDtirndlSfd3C7xOLqkqdH7BP7pfCFFw5XXRe7aRDZhIIx1tvZTMdObTAyWp9bQ
+ hFCQ0BrYQFEEsqGFUylrov/yi2hTmWvOfBNiR5N/WBI0XorD2XdX/k2EmykaVEqxR0WeXBJGXSD
+ xLvS08D/ZE+BfGXe9sNOonbhMQcD5U/8og8yPk9it7PnIiu8x3oKsd7G4A49WQZ/eQOoFaoIYxB
+ A1x610oNQbox7QL1w7s3ovlwfJGQ9vkK0M0F2uFYXBLjXyDK7JZ7LUK49X6IxbmkH+NleUbvccq
+ Ynbom7a70QdKxBEp+Q28UyVONPTTiCG6MtFlqh/2WFTAo2norbYvpKLu+xJG2ahS9EQYQ1HrnuR
+ rYOdcmatD3spQuM/AjA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
+ malwarescore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110040
+
+--iFR8AsUpzzPfx968
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-Dragos!
+On Dec 10, Willem de Bruijn wrote:
+> Lorenzo Bianconi wrote:
+> > > Thank you for your contribution! Sashiko AI review found 2 potential
+> > > issue(s) to consider.
+> > >=20
+> > > Critical: 0 =B7 High: 0 (1) =B7 Medium: 1 =B7 Low: 1
+> > >=20
+> > > If you believe none of the issues are legitimate, please reply to each
+> > > issue of Medium severity or higher and explain why the AI is wrong.
+> > > If any of them are legitimate and you plan to respin, please let patc=
+hwork
+> > > know by including "pw-bot: cr" as a separate line at the end of your =
+reply
+> > > (one such reply per series is enough).
+> > >=20
+> > > - [Medium] TX descriptor buffer-length field overflow on XDP_TX of a
+> > >   tail-grown fragment.
+> > > - [Low] net: stmmac: stale xdp_frags_truesize after
+> > >   xdp_buff_shrink_tail()
+> > >=20
+> > > Pre-existing issues:
+> > > - [High] Concurrent lockless page_pool direct recycling from a differ=
+ent
+> > >   NAPI context.
+> > >=20
+> > > --
+> > >=20
+> > > net: stmmac: rework stmmac_rx to support XDP rx multi-buff
+> > >=20
+> > > This commit reworks stmmac_rx() to collect every descriptor of a frame
+> > > in an xdp_buff kept in rx_q->state, so the XDP program sees the whole
+> > > frame, including any fragments. Fragmented frames only go to programs
+> > > loaded with BPF_F_XDP_HAS_FRAGS, and the skb is built with
+> > > xdp_build_skb_from_buff(). The xdp_rxq is now registered with the
+> > > page_pool page size as frag_size, so bpf_xdp_adjust_tail() can grow
+> > > fragments.
+> > >=20
+> > > > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/dr=
+ivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > > > index c429cb9e1ccbe..0edc92d5fb306 100644
+> > > > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > > > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > >=20
+> > > [ ... ]
+> > >=20
+> > > > @@ -2351,6 +2349,10 @@ static int __alloc_dma_rx_desc_resources(str=
+uct stmmac_priv *priv,
+> > > >  		goto err_free_buf_pool;
+> > > >  	}
+> > > > =20
+> > > > +	rx_q->queue_index =3D queue;
+> > > > +	rx_q->priv_data =3D priv;
+> > > > +	rx_q->napi_skb_frag_size =3D PAGE_SIZE << pp_params.order;
+> > > > +
+> > > >  	if (priv->extend_desc)
+> > > >  		rx_q->dma_erx =3D addr;
+> > > >  	else
+> > > > @@ -2362,7 +2364,8 @@ static int __alloc_dma_rx_desc_resources(stru=
+ct stmmac_priv *priv,
+> > > >  	else
+> > > >  		napi_id =3D ch->rx_napi.napi_id;
+> > > > =20
+> > > > -	ret =3D xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_i=
+d);
+> > > > +	ret =3D __xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi=
+_id,
+> > > > +				 rx_q->napi_skb_frag_size);
+> > >=20
+> > > [Severity: Medium]
+> > > Registering a frag_size here turns on bpf_xdp_frags_increase_tail() f=
+or
+> > > this rxq. Can a frags-capable program now grow a fragment beyond what=
+ a
+> > > single TX descriptor can describe?
+> > >=20
+> > > stmmac_rx() attaches the buf2 payload as a fragment at offset 0:
+> > >=20
+> > >     if (!stmmac_build_xdp_frags(priv, rx_q, buf2_len,
+> > >                                 buf->sec_page, 0,
+> > >                                 dma_dir, &ctx.xdp)) {
+> > >=20
+> > > This happens on any core with buf2 capability (GMAC4/XGMAC), not only
+> > > with SPH. GMAC4 also sets GMAC_CONFIG_JE, so frames longer than
+> > > dma_buf_sz can use buf2 or several descriptors even at MTU 1500.
+> > >=20
+> > > With frag_size equal to PAGE_SIZE << order, bpf_xdp_adjust_tail() can
+> > > grow the last fragment to the full page_pool page. That is 16384 bytes
+> > > on 16K-page kernels and up to about 64K on 64K-page kernels.
+> > >=20
+> > > If the program then returns XDP_TX, stmmac_xdp_xmit_xdpf() puts each
+> > > fragment into one descriptor and never checks the length:
+> > >=20
+> > >     int len =3D frag ? skb_frag_size(frag) : xdpf->len;
+> > >     ...
+> > >     stmmac_prepare_tx_desc(priv, desc, !i, len, false, ...
+> > >=20
+> > > The descriptor helpers then mask the length to 14 bits:
+> > >=20
+> > > dwmac4_rd_prepare_tx_desc():
+> > >     p->des2 |=3D cpu_to_le32(len & TDES2_BUFFER1_SIZE_MASK);
+> > >=20
+> > > dwxgmac2_prepare_tx_desc():
+> > >     p->des2 |=3D cpu_to_le32(len & XGMAC_TDES2_B1L);
+> > >=20
+> > > Wouldn't a 16384-byte fragment be programmed as a 0-byte buffer, and
+> > > larger ones wrap modulo 16K? The descriptor would then disagree with =
+the
+> > > mapped length and with the total frame length in TDES3. That could put
+> > > truncated or malformed frames on the wire, or cause TX DMA errors.
+> > >=20
+> > > On 64K-page kernels the linear head could already hit this before this
+> > > patch. The fragment case is new.
+> > >=20
+> > > Should frag_size be capped, or should stmmac_xdp_xmit_xdpf() reject
+> > > buffers over the hardware per-buffer limit?
+> >=20
+> > This issue is real, but it has not been introduced by this patch since =
+we can
+> > have the same issue even on the head of the xdp_buff, not just on the f=
+ragment.
+> > I think we should fix it with a dedicated patch.
+>=20
+> This appears to not hold with 16K pages, running GMAC4 or XGMAC (14-bit
+> TDES2_BUFFER1_SIZE_MASK / XGMAC_TDES2_B1L, max 16383 bytes)
+>=20
+> (Not sure how likely such a config is with this device.)
 
-Dragos Tatulea <dtatulea@nvidia.com> writes:
+I guess this issue is already fixed in the following patch:
+https://lore.kernel.org/netdev/20261210-stmmac_xdp_tx_unmap_fix-v2-1-d0f3cd=
+5d5ebe@oss.qualcomm.com/
 
-> On 04.12.26 17:27, Bj=C3=B6rn T=C3=B6pel wrote:
->> mlx5 still refuses queue restarts with an XDP program, and its page
->> pools take no provider next to XDP.
->>=20
->> Let striding RQs with a program take XDP-only providers, and accept
->> queue restarts with one, as other providers refuse XDP. Binds on the
->> cyclic RQ fail, as it would spin on a short FILL ring.
->>=20
->> While a queue has such a provider, refuse with -EBUSY:
->> - a switch to the cyclic RQ;
->> - PTP RX, TX port timestamps and HTB offload, as queue restarts clone
->>   no channel under them, so unbind would fail and binds fail with
->>   -EOPNOTSUPP;
->> - growing the RQs of a device that is down, which would fail the next
->>   open.
->>=20
->> A devlink eswitch mode change bypasses these checks, leaving the queue
->> on system pages that the socket drops.
->>=20
->> At MTU 1500, the linear RQ puts one packet per 4 KiB chunk. The
->> nonlinear RQ puts every byte in fragments, so its head reaches the
->> socket only with metadata. A bind or unbind pauses all channels
->> briefly.
->>=20
->> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
->> ---
->>=20
->> Notes (v2changes):
->>     Changes in v2:
->>     - Move the skip of the wait for posted WQEs to patch 10, and use the
->>       net/mlx5e prefix.
->>     - Let only striding RQs take XDP-only providers. The cyclic RQ posts
->>       whole bulks only, and would spin on a short FILL ring (Sashiko).
->>     - Refuse a switch from the striding RQ to the cyclic one, PTP RX, TX
->>       port timestamps and HTB offload while a queue has such a provider,
->>       and growing the RQs while the device is down (Sashiko).
->>     - The message covers the nonlinear RQ and its empty heads (Sashiko),
->>       and says what users see.
->>=20
->>  .../net/ethernet/mellanox/mlx5/core/en_main.c | 62 ++++++++++++++++++-
->>  .../net/ethernet/mellanox/mlx5/core/en_rx.c   | 10 +--
->>  2 files changed, 64 insertions(+), 8 deletions(-)
->>=20
->> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers=
-/net/ethernet/mellanox/mlx5/core/en_main.c
->> index a76ba297c9a9..74a2ae37a587 100644
->> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
->> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
->> @@ -1012,6 +1012,13 @@ static int mlx5e_alloc_rq(struct mlx5e_params *pa=
-rams,
->>=20=20
->>  		pp_params.order     =3D pool_order;
->>  		pp_params.flags     =3D PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV;
->> +		/* Trap and PTP RQs use queue 0 too, without a program. A
->> +		 * cyclic RQ posts whole bulks only, and would spin in NAPI
->> +		 * on a short FILL ring.
->> +		 */
->> +		if (params->xdp_prog &&
->> +		    rq->wq_type =3D=3D MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ)
->> +			pp_params.flags |=3D PP_FLAG_ALLOW_XDP_ONLY_NETMEM;
->>  		pp_params.pool_size =3D pool_size;
->>  		pp_params.nid       =3D node;
->>  		pp_params.dev       =3D rq->pdev;
->> @@ -3609,6 +3616,46 @@ int mlx5e_safe_switch_params(struct mlx5e_priv *p=
-riv,
->>  	bool old_first;
->>  	int err;
->>=20=20
->> +	/* An XDP-only memory provider takes a striding RQ, and the socket
->> +	 * that installed it would lose its queue without a word, also when
->> +	 * the device opens later
->> +	 */
->> +	if (priv->channels.params.rq_wq_type =3D=3D
->> +	    MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ &&
->> +	    params->rq_wq_type !=3D MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ &&
->> +	    mlx5e_has_xdp_only_mp(priv, priv->netdev->real_num_rx_queues)) {
->> +		netdev_warn(priv->netdev,
->> +			    "Cannot leave the striding RQ while a queue has an XDP-only memo=
-ry provider\n");
->> +		return -EBUSY;
->> +	}
->> +
-> This belongs in set_pflag_rx_striding_rq(). It will also be simpler
-> there.
->
->> +	/* mlx5e_queue_mem_alloc() clones no channel while PTP is on, so the
->> +	 * provider of any queue could not go: its unbind restarts the queue
->> +	 */
->> +	if (((params->ptp_rx && !priv->channels.params.ptp_rx) ||
->> +	     (MLX5E_GET_PFLAG(params, MLX5E_PFLAG_TX_PORT_TS) &&
->> +	      !MLX5E_GET_PFLAG(&priv->channels.params,
->> +			       MLX5E_PFLAG_TX_PORT_TS))) &&
->> +	    mlx5e_has_xdp_only_mp(priv, priv->netdev->real_num_rx_queues)) {
->> +		netdev_warn(priv->netdev,
->> +			    "Cannot turn on PTP while a queue has an XDP-only memory provide=
-r\n");
->> +		return -EBUSY;
->> +	}
->> +
-> Do check in callers. Note that turning CQE compression on can also turn
-> on ptp_rx.
->
->
->> +	/* Closed channels open no RQ that would let the provider check a
->> +	 * larger page pool, so the device would fail to open later
->> +	 */
->> +	if (!test_bit(MLX5E_STATE_OPENED, &priv->state) &&
->> +	    params->rq_wq_type =3D=3D MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ &&
->> +	    mlx5e_mpwqe_get_log_rq_size(priv->mdev, params, NULL) >
->> +	    mlx5e_mpwqe_get_log_rq_size(priv->mdev, &priv->channels.params,
->> +					NULL) &&
->> +	    mlx5e_has_xdp_only_mp(priv, priv->netdev->real_num_rx_queues)) {
->> +		netdev_warn(priv->netdev,
->> +			    "Cannot grow the RQs while the device is down and a queue has an=
- XDP-only memory provider\n");
->> +		return -EBUSY;
->> +	}
->> +
-> I'd just block ringparam changes mlx5e_ethtool_set_ringparam(). Could it
-> even be pushed to core?
->
->>  	reset &=3D test_bit(MLX5E_STATE_OPENED, &priv->state);
->>  	if (!reset)
->>  		return mlx5e_switch_priv_params(priv, params, preactivate, context);
->> @@ -4166,11 +4213,21 @@ static int mlx5e_setup_tc(struct net_device *dev=
-, enum tc_setup_type type,
->>  		err =3D mlx5e_setup_tc_mqprio(priv, type_data);
->>  		mutex_unlock(&priv->state_lock);
->>  		return err;
->> -	case TC_SETUP_QDISC_HTB:
->> +	case TC_SETUP_QDISC_HTB: {
->> +		struct tc_htb_qopt_offload *htb_qopt =3D type_data;
->> +
->> +		/* As for PTP, see mlx5e_safe_switch_params() */
->> +		if (htb_qopt->command =3D=3D TC_HTB_CREATE &&
->> +		    mlx5e_has_xdp_only_mp(priv, dev->real_num_rx_queues)) {
->> +			NL_SET_ERR_MSG_MOD(htb_qopt->extack,
->> +					   "Cannot offload HTB while a queue has an XDP-only memory provid=
-er");
->> +			return -EBUSY;
->> +		}
-> Should be in mlx5e_htb_setup_tc() in the case TC_HTB_CREATE. This way it
-> is also locked properly.
->
-> It would also be nice to have the `if (mlx5e_has_xdp_only_mp())
-> netdev_warn/NL_SET_ERR` wrapped in a function.
->
-> My LLM suggests to use dev_get_min_mp_channel_count() (not yet exported)
-> instead of mlx5e_has_xdp_only_mp() because this applies to all queues
-> with memory providers.
-
-Thank you for all the input! I will try to address all of them in the
-next version!
+Regards,
+Lorenzo
 
 
-Bj=C3=B6rn
+--iFR8AsUpzzPfx968
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxvLigAKCRA6cBh0uS2t
+rLb8AQCsHAgHRxKR4+PUcRabyp3DDWxhNOGKQ1V7y9Hq8/PLHQD/QQwta4G2IHyG
+uwV/EjvzeSavk6YBAKlYvftaAd9fDgs=
+=MmgW
+-----END PGP SIGNATURE-----
+
+--iFR8AsUpzzPfx968--
