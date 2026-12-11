@@ -1,88 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797026594;
-	b=Ru2sO67IGhOTOBTkhrIt0GLlEyfX59u19puewbfXfbgK33rP6bHunDEadXJlToUdC6PI
-	 +BXOxQ8e4KDTMJT5IKGV1WZ1091f2feMT9o4TlrzS83avS7EsroGjSjDby0NFP1sq8+8Y
-	 wLBO2M8Ry8pY1MQH/QKJOYsmw67LNwksaEZ6DEc8GWgsMky0jfDTQe7DGQf6xr/UmXgJj
-	 CqWgquN6HSKevlbagJmIIZKGq6sry0zdO8qq2+SjOdkZiiV6w0ulKwTcfejk0GmEdT8o+
-	 kWwwifzlQEE4WzE5eMcW4XTi/doYzUjMW1C3vqkboIIfbEvVYXHMZgBP0ir22FIkZbw==
+	t=1797027013;
+	b=rdMKxlaZRDZk7iwqITTRCLsrmGSHxXe/hofoaanfsonaTK7fny5IEhxMwLtL3AnfpG+y
+	 hasB2yBnLFitSjVbDf14EKE8j93xEX7aB9VEaZcqSVDDDeHyizEzdcnnFJa+/LOMEIy2r
+	 OrTlKF2wJ85ABS3l6YJn3A4GheV0rs8t+QgmXgUTs72mQD9vxCebcQnp/AcCSG2aLtV3W
+	 4ecGzEp7IzKwRE7w+L7GsOkXSFUulvkBaOnicnHSgbOytrpxVzG/89Nhtv7jhgoaTO928
+	 FkI65m5jnCCf6YeWIK4W2oAoH0cJ92tirb90L2qD/jKWj9Y7KynmYEuFn2PbOMGVpFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797026594;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Z0NuiWqth3uIVr962EqgL1nZ7VTxgBcNHgh8VOGUIZQ=;
-	b=KGnkaB842XbjqvXkle5sB6aL+LDvGjkoal/UpauuiHTKETJapXbuyNC2rUNVaaHOOFKk
-	 igq1G93l8zjQJ84uotS0+8OhGGjr8Qw84wmN7njA8JkpVoY3gkQa1ToQ3JWU0I8N6o8g/
-	 EsBH/j0qmHC7hOswvxYFu5WdiUWmpxKh8fK0l/t2gWJIeq2BOD2NKcUfv/ElGk8Z5Pb/j
-	 lrIz1CuULU/8tOKPLRwqT/QUm8mrC836bCYMVLleFHatZF/8+3dN3w7r4tPoGQfdnIyQn
-	 MOmOmqdZfrCJRCkWtLKrmS7VbhT5oKV7n9O/Zymuk+x2zFyCPSy8ZrgijjLaCzKwj3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027013;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=JDoG7YWBKX7OoLCopqcbgTuGd4H9csmsBTAiNd7S9pQ=;
+	b=sFayqCBok3So0mmoEnhXYAnhBEkAyyYlkM+hhnmNJsStw94hCdsIo5yMc7Lkohqoy5Ac
+	 cA+2lFk54oixKK0a7rzizeZEUB0UkZVeq8rieeyhqxNp8KXMQnJBqQeylEk+Hm9nmFXPj
+	 Wg9Vvm8myyKMnunHGauxTeGKL6VBVcxftN/9e3gERiE1YRt1W19OkHh/BfWP08vhbwM8u
+	 m7KVTAMUz2SA7OqMtAvhljVbFpzjchXcGe4BaXurJeDx07aH5O6zZYywtp1k8EAZw4Yor
+	 w5jQNiZts1qtknF16CQ84ggzy0H7uMFckZmsCB7DEnXUn8bio41RrsM7T/RDSNUjh0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=GXI1VKOg;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDz6IkcX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88C31606A6A9
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 22:03:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88C31606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8FF9606A331;
+	Fri, 11 Dec 2026 22:10:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=GXI1VKOg
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc309cb7afso4204785e9.2
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 14:03:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797026593; x=1797631393; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Z0NuiWqth3uIVr962EqgL1nZ7VTxgBcNHgh8VOGUIZQ=;
-        b=GXI1VKOgXYa/cPncogYMlmehgL7pBbGIREFmE9r9RbotaMLBHmz0WG+/g7KHq9P9ux
-         OTmLcu9lDOOsvJemZapsoXHEb1hBv2cIHIbYIr/Y6aSeCiG6aj1Xj+ttgeJOrwWdeQVl
-         fASLU4QrC0KHkqwnK1pyvrWN1vXLq38v645pLtoEt58IhlALgiwJ5VnF7y6K9c/hNmK2
-         GkQfgM/ZAE8+USxyjLQq/zsrhbnKqOQsUlY0a3F2vULQH4yG1n1YCrJI6FZPDQ7rKcg9
-         HgoaF0s0EuniaXwmaMaU5dCrWg/n7Zrz3RSRtx/R27PA3jOyL/e2EOVvQ8oLRmHqEgkp
-         PGdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797026593; x=1797631393;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Z0NuiWqth3uIVr962EqgL1nZ7VTxgBcNHgh8VOGUIZQ=;
-        b=kDMZeCBs3G+dAPkkMWtCYskMEOCJ80qMKLhlaaGPPB3Rx9jngJ6dcq9vkc/ueRSkUA
-         ggcgWvC6f0brYEMqgyDdbyw1twMSIxOHMc1CbCAzWwvafJa4GR/ydY2SQrGY8ilNjngu
-         9+fr+DO13Bif4kGDiNx9qthruRNmfx6UcPMrRWgvJWhCslU7zeOE7m4cl7pDngXKqgmL
-         KG4KmIbqEb3GIvUG8R6aMeCDCpVgueQOxDdFU/2/aPidJ3OSPPbbXIfULzDaI7WuKi98
-         EAbUKnukXVAWMwnv/hIYJJOfqdyzYs8AogA/m84HD6ln9MfgB/8EBEPTnxhBjQaVy+Ay
-         SarQ==
-X-Forwarded-Encrypted: i=1; AL+hErFEpwmBwSiJTUDN8GyJ6g9XxfLusZi29DBNZh5TlY8nCD0aQ17jSgKPYenCRr1kVD57ORA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8XpxMFmXVwuc6zv+MX/ONUH9zkc/5hz3awFZ2ASoAD2l2i+jCt
-	vxLGafMdAUmeS9IkoiZRa5nySbQWdVOZcLlrcs3BqwEqAAhrtnaxpReiGjVylm4aXog=
-X-Gm-Gg: AZFdTZd2I9GbJkjoM54xOvFE2Axmanv/lfSBIpILp+Lb5uJK7x9L1TQHDkRIhwSqsHy
-	Rd1TsmRcmLbONt1sS27SKryX0R9GkwSkO8U64L7GvhXbL1gmjLO+ED3HGYfRMBRUgOwtXUKlTv/
-	oYxogT/PfV82xhBkfl8xwGaM+sfqGGsSghKwmRPPDAlsnKGY0aiHZKTDAJU027nXxrXPeJJG7Ss
-	RaSqkdryR1h+eTU3VQYBYx+sGNGLWMXhrH4co+DeNlnBP0eT6/0upGaW4e04Jwqe3S2XVKJSTpl
-	C7kW+jJHGuRncLc89718nqi7dAu0355MpC4oh4jOVyW2Q0t/DDB+5s2ChB4xQneWLqVq2mkDXN8
-	dfDoLZrOjtbRSQNzjKDVwuPOSXThPTIoDt7OHCpdAdV0BodY/CKWdfHcmUXirT+iIIzZ5xEGgs8
-	LUmWH1Zh2N75K/0Vs0HJzMkBCY1ajVt05Gar5OsQjkAaec/nVErxdbN0agxzlTZ3QLdKI5cKur/
-	YxD8AcMdqHFT336OlplU4k4Q4XXJ8HSSbcEhUlAUsAhBisJ13Q21/Hd39ShmiUlvJ2ueNd75Jm1
-	OAyBnuS+YQO7JsQrbbSqb62wdsRL0SdGd2tVSoswWWEWbbOEDoW67VApA3x32pDoKiddh+GUQ2Z
-	fmDvkpQ==
-X-Received: by 2002:a05:600c:4e8c:b0:4bc:2633:65a7 with SMTP id 5b1f17b1804b1-4bc279fdd3amr85076035e9.7.1797026592913;
-        Fri, 11 Dec 2026 14:03:12 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b33eesm8138225f8f.9.2026.12.11.14.03.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 14:03:12 -0800 (PST)
-Message-ID: <f50e410e-7baf-4c3c-a0fd-4928a4f2f776@blackwall.org>
-Date: Sat, 12 Dec 2026 00:03:11 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDz6IkcX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 653071F01569;
+	Fri, 11 Dec 2026 22:10:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797027013;
+	bh=JDoG7YWBKX7OoLCopqcbgTuGd4H9csmsBTAiNd7S9pQ=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=IDz6IkcXvS0mQ96kpgYeEGtfgHju5il4LfdqtOyHeSQFX5jG4Mu4kkpGDLOhiHp4C
+	 9E3f11wpMGIWAlgknMgYt5wFJfjSfjtZi1rvO2j8Iwi53cvSeS8r2Qt1K/lr3OpmFt
+	 vrePBPfepPC7bhuRonkby5rTCKakmEV3KFpB8TNzrcRXdABq4i/ncBWmrfmdOTzGpw
+	 zKsMiXH/jOt0C+k7I0Rg0u0ufAWRUrlyX682e+/kgv2leCf+SlJSxpx6itvapbmzB6
+	 usZdO1T+kH/QFea0rCLN/Xys0TUfG9924ATtL2Mnt4WZIzW5GzR6F5sKOmPHYHmb9e
+	 Y0nH/KkNG7knQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B983808236;
+	Fri, 11 Dec 2026 22:10:13 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -92,47 +53,43 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 08/15] net: run the legacy XDP program after
- multi links
-Content-Language: en-US, bg
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: Daniel Borkmann <daniel@iogearbox.net>, Jakub Kicinski <kuba@kernel.org>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
- <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
-References: <20261211123044.4037985-1-razor@blackwall.org>
- <20261211123044.4037985-9-razor@blackwall.org>
- <DNI7SEZFDT74.3PEQE9A49QXXM@gmail.com>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <DNI7SEZFDT74.3PEQE9A49QXXM@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] tun: release BPF program reference when attaching it
+ fails
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179702701189.976783.11018396782740980618.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 22:10:11 +0000
+References: <20261208051013.17645-1-yigejiang86@gmail.com>
+In-Reply-To: <20261208051013.17645-1-yigejiang86@gmail.com>
+To: Yige Jiang <yigejiang86@gmail.com>
+Cc: willemdebruijn.kernel@gmail.com, jasowangio@gmail.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, gregkh@linuxfoundation.org,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, xuanzheyu6@gmail.com
 
-On 11/12/2026 23:17, Alexei Starovoitov wrote:
-> On Fri, Dec 11, 2026 at 04:30 AM Nikolay Aleksandrov <razor@blackwall.org> wrote:
->> -	empty = !bpf_mprog_total(entry);
->> +	legacy = dev_xdp_prog(dev, mode);
->> +	empty = !bpf_mprog_total(entry) && !legacy;
-> 
-> The cover says that a device with only a legacy prog has no wrapper.
-> Not quite. Say another app attaches a link and exits.
-> legacy != NULL makes empty == false, so the wrapper stays:
-> 
->    legacy prog                       before the link  after it is gone
->    --------------------------------  ---------------  ----------------
->    cost per packet (your numbers)    3.3 ns           9.6 ns
->    prog_id in xdp tracepoints        its ID           0
->    native: replace xdp by xdp.frags  ok               EINVAL
->    generic xdp.frags: jumbo skb      page_pool copy   linearized
-> 
-> Only a detach of the legacy prog undoes that.
-> Pls give the legacy prog back to the driver when the last link is gone.
+Hello:
 
-Yep, earlier Sashiko flagged the same issue and it is already fixed for the next version.
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Thanks,
-  Nik
+On Tue,  8 Dec 2026 13:10:13 +0800 you wrote:
+> tun_set_ebpf() takes a reference on the BPF program with
+> bpf_prog_get_type() and passes it to __tun_set_ebpf(). If allocating the
+> struct tun_prog wrapper fails there, __tun_set_ebpf() returns -ENOMEM
+> without taking ownership of the program, and tun_set_ebpf() returns the
+> error without dropping the reference. The program is then never freed,
+> even after its file descriptor is closed and the device is destroyed.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net] tun: release BPF program reference when attaching it fails
+    https://git.kernel.org/netdev/net-next/c/b609913d011f
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
