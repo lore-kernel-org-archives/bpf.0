@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991909;
-	b=tPvvOGz3oqTc+HZb2OJAGiN+OkUUn4DcaWFELqp2NEVNYtwvVwk1S5/ymzPCvSu46r/E
-	 NL5WCM3E/+DDk8XcbX3kBMLCB7POm6bNC6QIB3wpffWWwO6ft6akjdOV6mPEyzFkf2156
-	 u2MzQGuq9wm+c4C2YuUqPf4/GXSNJ6iOiOu0on6NoPGu0o/+v+oaY0b32pLJS4UfUKTC6
-	 LUARVXNwInZBq6xbWahFQb/7vTj7t5ZUFtvWPq6180sKjxfpU+CyWmOcKZDHhwdHZYW31
-	 dzZ4B5IGu5U+wSE9uTlix8yvZyTKtohzTIfTTtt3Mi+8ZLHyy+wwinY1qwZn0fwTytA==
+	t=1796992085;
+	b=vluY2LZvNG08ie/RLIc91f/g29uHPE8teLiG/MTJGZs3Uy0Y9tNMhhC75OJoU4IC57xK
+	 zgqdwmjymdsU0AKTSfYtYR3BqH6ATJvzdkT21bWfWPRgjkc/Mv9Q4kbgzdNNQvEwuNyS8
+	 9tYVcU3knzgT60vQBXPPavNX7R83SCZuR2f9Hk1hIArLw+j+pgZehbjkotxSox9DIk9Ja
+	 lJEHf0BXPX5jDv0xq0aghMukg3AEFQlAkv/uTtJC/q/pTCrasTrhEO/L9sLT/6GL30TOh
+	 ErVPVyL4AqyuTcrjFiVa3S6LayuUqtpFI20tH6L1m8320jAIrUMhxPkm6Ql2f+q9dfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991909;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992085;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
 	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=qelzLOwLpNYg1lftV7K7WiIeH2kWWtmqlr75M0ZKjeo=;
-	b=WWXXAA8olbnw11PgkJ1RUI5V5gIgSfrHJsvyJJhCQRSHoC5oQrU/XikjrCZZAHVNK3Y3
-	 DbiDlDfmsWfMErvD9kce0Obr/9kktf6Q0AGmbViUAD4/LpaQ4/nJmIjM0g8rSVlSYBZcX
-	 9majCTj1ZhxBuVKXbXkQOXdhNbgANkdALEUo1HHrcG89rmxAwMUs3Godyqurw0yJaAuES
-	 3FlAEs41+7PDm9MmTy+hU1GW6VV0QWb/+PB852SRaeyClRW0/HLSxbm7SBZageV05TkrK
-	 rP9lR+7RmAvG/0z3LqMk2+4zgbaG+rDB65qL7Ut4PIiRwv/pd+Cz2/JssUsvlp2HLhA==
+	bh=YFcSm8yGL7aKkZGUAwPvhhihCTfChez79QJnPTgedQk=;
+	b=plNJ6Fzu6e9tNBQGnRBWpzk1KhzTnkQUiNoqB1d/uod0T860KGU4MXTb8CAWBQ/1Ji48
+	 ii7aVe2Mf8akHjoLn6VgKmHKYRXWHE18F59XVenXKZCKmeFfvBNsjNK5iySBPHI0fl9Oq
+	 8MjAEhyN2fGSLKdCgVxOnDazcbR2xYfNUeAcCI23KtvAX0VSzwCK1S35bMPExfD0x9Ou9
+	 3/E/pqwCB+25omnn/DAllki5yHkMkaN6tD6uGOL+7N5p8gFCZIyMI/yHUC+VC/1C1Oq52
+	 XmlXhCxSbJqV2RNO/mDIeghMEor9ct+fOlz2JRV/m5nkMmgjMyvYRR86CSLDOQ8krQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V6L+Cm5G;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gZg+0l40;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 167CC606A31A
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 12:25:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 167CC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA090606A6A0
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 12:28:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA090606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V6L+Cm5G
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-93f269e335eso101909885a.3
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 04:25:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gZg+0l40
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55e717f7c9fso7764791cf.1
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 04:28:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796991908; x=1797596708; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796992084; x=1797596884; darn=vger.kernel.org;
         h=in-reply-to:references:to:from:subject:cc:message-id:date
          :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=qelzLOwLpNYg1lftV7K7WiIeH2kWWtmqlr75M0ZKjeo=;
-        b=V6L+Cm5Gnup9gnfY6ajfJk9ak1dy/Bx24mhf1cHyST4vf3lEAvy3p1/f+RpjWEoFB8
-         sn3eTAx8jQF0CMDLfug40r7FNSfh4OxXxS9kXTsEbIGEet1+Gf6xXfvrH1EANEwszvMg
-         oQ++IYmK47d02ajuRwyMRpRE7+6G5VUqRve/rWVo4zSSp+Ycx/Pwuh1MgvWamymhbO2F
-         jNi0U2vCvE9R7TZFDuEEtCPpYqBSU3B2lbCqVWo2QQK0LqiM9aNoVjJ2TK7wBtawfmPX
-         Ceeq5ZRGS0Q2bZRyob1KtcWiChkAbj3jolQe2JedF8xvgRSVM+s5DcCGNwwes2yUSCa9
-         C8fA==
+        bh=YFcSm8yGL7aKkZGUAwPvhhihCTfChez79QJnPTgedQk=;
+        b=gZg+0l40dWnfBwwF3Uv6YZC8GOnZF0lc4um/DG0wuspzrg2GWV+Nn+zSL9NcMff+LB
+         xuIRo3sC3n8yXMxQOQaabb71Tv/CYMWK0rq8vV9lsnp7Z4ReWZJrtUcFoQl1OMlTEU7/
+         nD8uYJbVBeGyCtSczh66TLgmpLl2X97coozf2FRkPHx4ck0f5AiKIbtn+FlpyTIpJb+a
+         kPxo4kT517bEIWK3Umg4sYxoDZjshNPZzmBIOEppcjvShT4Ik0gRwP0xYvkQFvFBeOJ4
+         mTpr5gNriJaUkBD9rhnbQEEvP1YhvHOkTuUCJLEpPrJuoQmB33nUFWKrx/nTFA22vvuA
+         dDkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796991908; x=1797596708;
+        d=1e100.net; s=20260707; t=1796992084; x=1797596884;
         h=in-reply-to:references:to:from:subject:cc:message-id:date
          :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qelzLOwLpNYg1lftV7K7WiIeH2kWWtmqlr75M0ZKjeo=;
-        b=QpiTLPSDk2pkT27MEO7NEweRnDfQ9xkaIVIQJjnG5T8VZ/9RtYMUyGW8/iWdXaZMLC
-         BtDmxfuBvVZo9hcl7KwEKB8e+xeAyP52aMrQ+yrns6zd8+bSfTmN7tL7MlvqJCY3AMgd
-         vN6Z1aJ/3pB61pUwY1ji7d52gZ3n4+Fc2ktOJ9KxYqL75hRJQ10nf9xtfwVzu2fKVxbS
-         AvK8/utamt2rUpwG4CrLpK/q5iYFF4/K3R4oCnzi7k+yLBJHruznhLZVqn+IXFFgvjd5
-         qn3kGJnRpvqxbKjy02f2YS33zk+iBzExyV67tKsNSl4d3pEKq7AzvvOsfChDo0brn+cl
-         dVrw==
-X-Forwarded-Encrypted: i=1; AL+hErHXpVvl1jSgqkybMsa2UriaBr0gnepwY8TIgX2j5ppWoDg1ng1tZWsYMcMbLLdMgaDD+To=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gZa7fFJoI3rqSWpfty/cypr1GadwLXOmlOaJ7SJtoGoty8+1W
-	Cex0xHopt2O+B2acQAZ2R914C/Whn5Pr8Iss7dLjh/IAl2El4Zu3MizX
-X-Gm-Gg: AZFdTZdaLGydn8VF7ClMTj6x/XKSqL+5k1QGEvsaDmwDb2A03pFdeayV+lCpP+iIId2
-	Ufb9KetATJoRl9kKy8RzTpP00Rkc6bXFI+Pq8HdeexQL3mQj09iQYgSMFLDBWwZ+NIAd9hHzHG8
-	3CXd66hw39sQ7rNp3Ygw29iCXc0z8bsQHGhal2J9O4b7efYf3OjS1rxl+zhLZnJpMYrMI8gNyIs
-	kGeXuSKuZB3bo94xp3REMMBxJqA65wnEWP5pZB6dYygwKneie7hSyrnDABmaNiRDzFcFKoabWmk
-	R32PT92Y0DcCUr3LzMa+efP+XIBccLNF7hbE8T6JL6IdaIMjUK5yQXwrsCrWNgsvbeawrOtiY8c
-	FKhJ0iEf2dR8KuIdix6/PdnNgnEKgKY/3SpBWo4dgglkA7mhkhcG7KTH5ZTPPPZ797dDvsCplcy
-	zIVq/HSBPYN+lsJNAuPgAdKoeAg5U/d4D9pZXaDq0GqsdgrWZ1gZHFEI/8p/WIusZOHqMKqXcsP
-	HZr7tE+t2hti6CpDPNU3uPUf/rjYXwSMxOG8b7KxFEriiQcHm3SorI0BVc7C8CRe/xYpE0AWqZx
-	PxefEX+mPEgvN9h0GKIJnTWkbLldBqBblQ==
-X-Received: by 2002:a05:620a:1729:b0:93e:bcbf:4ad with SMTP id af79cd13be357-94ae6e5ac4amr316029585a.33.1796991907966;
-        Fri, 11 Dec 2026 04:25:07 -0800 (PST)
+        bh=YFcSm8yGL7aKkZGUAwPvhhihCTfChez79QJnPTgedQk=;
+        b=sQBIRWGLwsLnUNy9T5bOCFsaZfYiKeqnS1ElQt359+4rGc2+WN1G9/hKkFNzsi+AyO
+         PeGwHBE0tozP4Sf9f+EAtguhmWGCuYz2mRb+yewLW866HUsRnyU6UYX53gSjikQUztev
+         Qqndbh0FvjTnXBpByz/MV2qPmlmSELL/YMy1IUHvvE4euzR7EPPTMUmZcT6vwexht7lG
+         zZrcYxdXAPxER6wDZS5IZwhbpP9Ye2k/euFlqvRHbwedy+b+nd+t6asiOziYo2AqsxCC
+         PLSk97csNsIcn1MIHnXMcDQdW6z+tItw5LFfqwJvBg5z3xuMhNXryIiyYdAap8PL75Ah
+         uoTQ==
+X-Forwarded-Encrypted: i=1; AL+hErHNSKSQnkZqd6wMFxUKgEPsqENmAM65j/PTAuxJTV59jb41KRemxIUFkrewtaUDJBFbjl0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9E4Ie/B8wrR/xMzmYY/5d2OPymfhTLPqTqm0BgC0pjWW+ckwy6
+	UXDqTqGgHE3cdY0y8/8q/edVwvFYV3BhaX+3JLGSUtZufP1RPRnOWMoA
+X-Gm-Gg: AZFdTZeW5P0TLfW6+jzXu7bwTC/KBc/nWSV41JLIlp+3yVskcMarUzpQK4sb77G1tSj
+	DVMN3WZPeZU5Ob58ph987T0ghbSmP3CIV/sxxwoXrXusoux5JPyNXC8wAx3sek76XT1gc3/FY0z
+	MvTsEtc1AVjG2iX+Akn3BZfBfOPIHHJBG7rDNC4rlynS9GBiiO8TRBHE2ShOrrA7ovOqbXKgNG6
+	8qdbu02D2YU2fDqTWyIuza64oJx4N7ZJrYsezh9anWrP36ysG/ihAGnLjps7oVJU1Abm0K1SG3E
+	MmRGDPhvinEGU81H4mYkWSGr9+Kyy3Yr78pEuZeh+dpmpZNqgoYZ+nX1MLO+zze8LA3zfVfYc64
+	xhZSLQ+duAuPQmUl9y+DXPxpLQ9cGzz42EY6aluabo+K91RVtNjPSneM4mtsusbB3XjQ3t5Mta2
+	iZ3eye1pgXI+Egy8o/Vn3CEph9mfR2B5gI+7KpM2JxAAHEoUIRGPwhFrtvCx9fFs84yeru0zOia
+	z8oJvKYhQgUpKRDX7IptQVGgwKFn5KRRxsuMqHLM/AeoV0mVBhgEnbsQnHj1klU3CMueJrKszie
+	pBKEi4ySwXx32fz1NsC//oySC3Y2JvPLyA==
+X-Received: by 2002:a05:622a:1ba8:b0:55d:3201:308f with SMTP id d75a77b69052e-55e990a4487mr43965551cf.9.1796992083924;
+        Fri, 11 Dec 2026 04:28:03 -0800 (PST)
 Received: from localhost ([2600:4040:9399:4000:e553:72e5:7d37:c7ef])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae50f6394sm221869285a.39.2026.12.11.04.25.06
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f19e72sm20161046d6.43.2026.12.11.04.28.02
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 04:25:07 -0800 (PST)
+        Fri, 11 Dec 2026 04:28:03 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -90,8 +90,8 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 07:25:06 -0500
-Message-Id: <DNHWGTD06MPP.TSWQ79XENVBI@gmail.com>
+Date: Fri, 11 Dec 2026 07:28:02 -0500
+Message-Id: <DNHWJ27LE8HW.3P2D42WC5XEZB@gmail.com>
 Cc: <alexanderduyck@fb.com>, <kuba@kernel.org>, <kernel-team@meta.com>,
  <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <pabeni@redhat.com>,
  <ast@kernel.org>, <daniel@iogearbox.net>, <hawk@kernel.org>,
@@ -99,13 +99,14 @@ Cc: <alexanderduyck@fb.com>, <kuba@kernel.org>, <kernel-team@meta.com>,
  <dimitri.daskalakis1@gmail.com>, <mohsin.bashr@gmail.com>,
  <edumazet@kernel.org>, <linux-kernel@vger.kernel.org>,
  <netdev@vger.kernel.org>, <bpf@vger.kernel.org>, <daskald@meta.com>
-Subject: Re: [PATCH net-next 2/4] eth: mpnic: report per-skb Rx hashes
+Subject: Re: [PATCH net-next 3/4] eth: mpnic: support configuring the RSS
+ key and indirection table
 From: "Daniel Zahka" <daniel.zahka@gmail.com>
 To: <netdev-bot+sashiko@kernel.org>, <daniel.zahka@gmail.com>
 X-Mailer: aerc 0.21.0-threadmapfix
-References: <20261209-mpnic-rss-v1-2-76f5baa71327@gmail.com>
- <179698941267.3148.15430380908599657479@kernel.org>
-In-Reply-To: <179698941267.3148.15430380908599657479@kernel.org>
+References: <20261209-mpnic-rss-v1-3-76f5baa71327@gmail.com>
+ <179698941452.3148.17148695991827861403@kernel.org>
+In-Reply-To: <179698941452.3148.17148695991827861403@kernel.org>
 
 On Fri Dec 11, 2026 at 6:43 AM EST, netdev-bot+sashiko wrote:
 > Thank you for your contribution! Sashiko AI review found more severe
@@ -115,92 +116,114 @@ se
 >
 > Low priority / nit picks for your consideration:
 >
-> - [Low] mpnic_rx_hash() in drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
->   only ever reports PKT_HASH_TYPE_L4 or PKT_HASH_TYPE_NONE.
+> - [Low] The ethtool RSS key interface added by this patch reports and
+>   accepts a key longer than what the driver programs into the hardware.
 >
 > --
 >
-> eth: mpnic: report per-skb Rx hashes
+> eth: mpnic: support configuring the RSS key and indirection table
 >
-> This commit turns on NETIF_F_RXHASH for mpnic. It fills in the skb hash
-> from the 32b RSS hash in the Rx metadata completion descriptor.
-> mpnic_rss_write() builds a bitmap of RCD packet types that are hashed on
-> the full 4-tuple, and mpnic_rx_hash() uses it to decide when to report
-> PKT_HASH_TYPE_L4.
+> This patch adds ethtool ops to the mpnic driver so the RSS key and
+> indirection table can be read and replaced with ethtool -x / -X. Only the
+> Toeplitz hash function is accepted. It also makes mpnic_rss_indir_size()
+> non-static so the ethtool code can use it.
 >
->> diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/=
-ethernet/meta/mpnic/mpnic_txrx.c
->> index 90bb37fab8cad..c5b606e390901 100644
->> --- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
->> +++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
->> @@ -831,6 +831,21 @@ static void mpnic_rx_csum(u64 rcd, struct sk_buff *=
-skb,
->>  	}
->>  }
->> =20
->> +static void mpnic_rx_hash(u64 rcd, struct sk_buff *skb)
+>> diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c b/drivers/n=
+et/ethernet/meta/mpnic/mpnic_ethtool.c
+>> new file mode 100644
+>> index 0000000000000..a299dd785f128
+>> --- /dev/null
+>> +++ b/drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c
+>
+> [ ... ]
+>
+>> +static u32 mpnic_get_rxfh_key_size(struct net_device *netdev)
 >> +{
->> +	unsigned int pkt_type =3D FIELD_GET(MPNIC_RCD_META_PKT_TYPE, rcd);
->> +	struct mpnic_net *mpn =3D netdev_priv(skb->dev);
->> +	enum pkt_hash_types type =3D PKT_HASH_TYPE_NONE;
+>> +	return MPNIC_RSS_KEY_BYTES;
+>> +}
+>
+> [ ... ]
+>
+>> +static int mpnic_get_rxfh(struct net_device *netdev,
+>> +			  struct ethtool_rxfh_param *rxfh)
+>> +{
+>> +	struct mpnic_net *mpn =3D netdev_priv(netdev);
+>> +	u32 size =3D mpnic_rss_indir_size(mpn->num_rx_queues);
 >> +
->> +	if (unlikely(!(skb->dev->features & NETIF_F_RXHASH)))
->> +		return;
+>> +	rxfh->hfunc =3D ETH_RSS_HASH_TOP;
 >> +
->> +	if (READ_ONCE(mpn->rss_l4_hash_mask) & BIT(pkt_type))
->> +		type =3D PKT_HASH_TYPE_L4;
+>> +	if (rxfh->key)
+>> +		memcpy(rxfh->key, mpn->rss_key, sizeof(mpn->rss_key));
+>
+> [ ... ]
+>
+>> +static int mpnic_set_rxfh(struct net_device *netdev,
+>> +			  struct ethtool_rxfh_param *rxfh,
+>> +			  struct netlink_ext_ack *extack)
+>> +{
+>> +	struct mpnic_net *mpn =3D netdev_priv(netdev);
 >> +
->> +	skb_set_hash(skb, FIELD_GET(MPNIC_RCD_META_RSS_HASH, rcd), type);
+>> +	if (rxfh->hfunc !=3D ETH_RSS_HASH_NO_CHANGE &&
+>> +	    rxfh->hfunc !=3D ETH_RSS_HASH_TOP) {
+>> +		NL_SET_ERR_MSG_MOD(extack, "Only Toeplitz hash is supported");
+>> +		return -EOPNOTSUPP;
+>> +	}
+>> +
+>> +	if (rxfh->key)
+>> +		memcpy(mpn->rss_key, rxfh->key, sizeof(mpn->rss_key));
 >
 > [Severity: Low]
-> When the driver already knows the hash layer, should this also report
-> PKT_HASH_TYPE_L3 (and PKT_HASH_TYPE_L2)?
+> Does the key size reported to userspace match what the hardware is
+> actually programmed with?
 >
-> As written, mpnic_rx_hash() only ever picks PKT_HASH_TYPE_L4 or
-> PKT_HASH_TYPE_NONE.
+> mpnic_get_rxfh_key_size() returns MPNIC_RSS_KEY_BYTES, which is
+> MPNIC_RSS_KEY_QWORDS * 8 =3D 56 bytes (448 bits). This memcpy() stores al=
+l 56
+> user bytes in mpn->rss_key. However, mpnic_rss_write() masks the last qwo=
+rd
+> before it writes it:
 >
-> mpnic_pkt_hash_opt[] maps the IPV4, IPV6, V6V4 and V6V6 packet types to
-> MPNIC_IPV4_HASH_OPT and MPNIC_IPV6_HASH_OPT. mpnic_rss_init() sets both
-> of those to an L3 hash:
->
-> drivers/net/ethernet/meta/mpnic/mpnic_rpc.c:mpnic_rss_init() {
+> drivers/net/ethernet/meta/mpnic/mpnic_rpc.c:mpnic_rss_write() {
 >     ...
-> 	u32 l3 =3D RXH_IP_SRC | RXH_IP_DST;
->     ...
-> 	mpn->rss_flow_hash[MPNIC_ETHER_HASH_OPT] =3D RXH_L2DA;
-> 	mpn->rss_flow_hash[MPNIC_IPV4_HASH_OPT] =3D l3;
-> 	mpn->rss_flow_hash[MPNIC_IPV6_HASH_OPT] =3D l3;
->     ...
+> 	for (int i =3D 0; i < MPNIC_RSS_KEY_QWORDS; i++) {
+> 		key =3D get_unaligned_le64(&mpn->rss_key[i * 8]);
+> 		if (i =3D=3D MPNIC_RSS_KEY_QWORDS - 1)
+> 			key &=3D MPNIC_RSS_KEY_LAST_MASK;
+> 		mpnic_wr64(mpd, MPNIC_RSS_KEYS(0, i), key);
+> 	}
 > }
 >
-> So those frames get PKT_HASH_TYPE_NONE, which skbuff.h describes as
-> "Undefined type". The same is true for OTHER frames, which are hashed on
-> RXH_L2DA.
+> MPNIC_RSS_KEY_LAST_MASK is CSR_GENMASK(41, 0), so the device receives
+> 6 * 64 + 42 =3D 426 key bits. Bits 2-7 of byte 53 and all of bytes 54-55 =
+are
+> dropped without any error.
 >
-> The comment above enum pkt_hash_types says "A driver should set the most
-> specific hash possible". It only allows a less specific type if the
-> driver "can't unambiguously determine" the layer.
+> mpnic_get_rxfh() returns the cached mpn->rss_key, so after
+> ethtool -X <dev> hkey ... the output of ethtool -x includes those bits in
+> the active key, even though the hardware never got them.
 >
-> mpnic_rss_write() already walks rss_flow_hash[] to build
-> rss_l4_hash_mask. Could it build L3 and L2 masks the same way? For
-> comparison, fbnic_skb_hash_type() in the fbnic driver reports L4, L3 and
-> L2.
+> Hashing itself is not affected. The largest input hashed here is the IPv6
+> 4-tuple (36 bytes), and a Toeplitz hash over it reads at most 320 key bit=
+s,
+> so the dropped bits are never used. The only effect is that the readback
+> does not match the device. The later patch "eth: mpnic: support configuri=
+ng
+> the RSS hash fields" does not change this code.
 >
-> skb_set_hash() only checks for type =3D=3D PKT_HASH_TYPE_L4, and mpnic do=
-es
-> not implement xmo_rx_hash. That means the resulting skb hash fields are
-> the same either way. The only effect is that the reported type is less
-> specific than it could be.
->
-> The later patches in the series don't change mpnic_rx_hash(), so this is
-> still the case at the end of the series.
+> Could the driver advertise the real key width, mask the cached copy in
+> mpnic_set_rxfh() so the readback matches the hardware, or reject keys tha=
+t
+> set bits in the unsupported range with an extack message?
 >
 
-The idea is that this is more work than is necessary, considering the
-stack distills the type down into l4 or not anyway.
+The real key width is 426b, so it won't be divisible by 8b anyway. At
+that point, we thought it was easier to just store the 8B aligned size
+which makes writing to the hw a bit simpler.
 
->> +}
->> +
+>> +	if (rxfh->indir) {
+>> +		for (int i =3D 0; i < rxfh->indir_size; i++)
+>> +			mpn->rss_indir[i] =3D rxfh->indir[i];
+>> +	}
 >
 > [ ... ]
 
