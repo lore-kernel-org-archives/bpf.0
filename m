@@ -1,63 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007181;
-	b=a7+8ETl5TWidCNl/4j++PVI/rSUHNAsiREkzjTDHts04aComLGG5FFVBGgvvHJic9dlK
-	 vBbHtxJcglue1SsXyKYMkHVF1fHuVnutucVbocmV6lh0YYM7RmYzuImBviEwlbv2xJEqF
-	 BFFTvnuKJWYOylH0b1mQR6GH5quqIwRsrHGsibksKH/HqZ88YG1LUxGLK5GnEvnHRGg99
-	 /u+3E9cyeSHpDAL5prP25h9HZVp1cH2r1QLEGKJD2wa35G0DRKepGP90dvNjRMy879bLj
-	 y3m47blHeBkn2eKyopEKDZi6VrPd3Pj8ACELHAzpz52ZITfLzgcQMDzfdHKLtqd/afQ==
+	t=1797007411;
+	b=KgLK34B/HhzugBIEoy2gbxVly+fPVoaM9yV0/fDdVv78DDsE7bDakiYCPvr9ROx9nh5Z
+	 ri0b+PqW8h4oMJUNOGhzYRSskUCuT7X/YF2yzNkAhidUU537Pff4csMVDKf3jjcPDZkJU
+	 XwEQtMTwgfCPlA/d+R6uoTjy3F/1zxKp1Imy0ChFyK8UzJ7PEVnPKnhdhvMKE/O/+aXwy
+	 T2pkk99Wp7KUjJih4HuPIEFzg8DPGzYlSqmOGaVtN+/wJvL4WUQPzBEy3QULb8G5YDk78
+	 RI41i8po+gU4FC/zYeX21bS6ODMi2lg8i8ac7cll+jgrAyoP94/X/FZauiUVAF8SQcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007181;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/CCfA2YA4hsBNmaDllikXSVPVSKcBGudXLcnmZO9WqY=;
-	b=Lf6au8PE93IamauUauUi4tZm7vsVCPubsHho1e67wGQWWn7RnzXJjxZicx+b+l4d/XP4
-	 6qS0gpRDzO843B7+tEzML+qkZPIsMxLnvTrWL+UzQvspJUwPFQtZpI3cbzADLDRzqbvQf
-	 WNd+O/QPtMM6pHS2bVdupPHW0mp+YizZPbalkazRGqPUXZxiNPs80coe/CTt6/nesKd2n
-	 sFLafpTvk0YvmO+Sv4rlzDK8fN60Ss5CaXaJugMct5Xi0dR/JnvPIcKjo4cslbc96wQhD
-	 XAZLtF/70nW1biHOXkdMUv/FCMK6giPb2Zi73z6msi6FylmiagibHzhghluG4BonSuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007411;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Y3ZXLkQ0TPkJW0Nx5rV1feI5tnXdROUlhoy3d67iDbg=;
+	b=3vI12/1yVh6OHnef2OtPr4tdK1VBsU/dzGt7UGptYYGnqoXMCF6peIARmfFmIHPp0V9P
+	 YQNjKQhoG/h8rfqrr7g2NYOKdwQmptNYjK5otb3pE7w3086tkbv1yjb5lTGZfkZYvdIT9
+	 c02q/qydXqDj/EZawjs0CrWNyNAzM00nmioziV28IuP8R3fsUdKvIN1QDDJzyI8he9YFw
+	 1nKLai037COKYOrVj6kpMkc54mbE8EwlGrtyP6XbbqxZKGL+tj1vFh58Sa9zB0vtnNB8c
+	 xGZQMU05P3GhueQ8z3m7cQ3mEgPRBlEP3RNohNBpZh2QpSyT78ik2+Rg+7mBThHESqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4iRRUgl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hallyn.com;
+	spf=pass smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=XtPXZ9a4;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36FAC606A329;
-	Fri, 11 Dec 2026 16:39:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C09E4606A329;
+	Fri, 11 Dec 2026 16:43:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C09E4606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4iRRUgl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A77F1F01563;
-	Fri, 11 Dec 2026 16:39:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007181;
-	bh=/CCfA2YA4hsBNmaDllikXSVPVSKcBGudXLcnmZO9WqY=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=J4iRRUglC6fgTlcdQVLRNAQwlmCKPQfxguvO0ZFf8jiPgkmCyJxFUJXwoJE3eX/mU
-	 zg7Coihh3VwrYe7W4N1PMZxE8L67/FvsdiCiCbof0hzTc9UME4kOvVR34K3y0k9VOs
-	 L+JSY/7CMll3emhSZ4APomqRt569VVC5EvCpULI/zK9MDAqYgdp0ynh1gYe/GdJ/i5
-	 xA5JNxzHiHupqw4dHgAEv79BVEXm34htZ8OePQ9rIruDBODhpJOBOlXajTR4ax9gvz
-	 fKSQEAeJyovRHvvZ71cjQ02GH1XwhrnC+djTqLKvGbB7ZLmXaVMWs1gdOVvqkZtHMQ
-	 SzEJt6h8/2RrQ==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Dragos Tatulea <dtatulea@nvidia.com>, Saeed Mahameed
- <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
- <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>, Daniel
- Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>, netdev@vger.kernel.org,
- bpf@vger.kernel.org
-Cc: Stanislav Fomichev <sdf@fomichev.me>, linux-rdma@vger.kernel.org
-Subject: Re: [PATCH net 1/2] net/mlx5e: RX, Count frags freed by XDP on
- every path for striding RQ
-In-Reply-To: <3fd8dea2-ff48-4c46-b49a-6a0b99364fda@nvidia.com>
-References: <20261210192746.3190572-1-bjorn@kernel.org>
- <20261210192746.3190572-2-bjorn@kernel.org>
- <3fd8dea2-ff48-4c46-b49a-6a0b99364fda@nvidia.com>
-Date: Fri, 11 Dec 2026 17:39:37 +0100
-Message-ID: <8733s3u5yu.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=XtPXZ9a4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1797007407; bh=pJWst2mzbQsYHRYr5Gh5HscjteMqXoptbKeM6Kuk8QM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=XtPXZ9a4WMKssNwlTrZ1B+3hizy5WUADALYAJmfi7mkFgQqLuC2zdqtTGkqDOEHQP
+	 MQZpBbdph6WvZY9fNP7ZAAXJsVRoZ2b2ztmA29CBKKmlkAPlqitUbiQ7Lk2xVKsGgm
+	 UVNcZ8ICySifcb6HXydXDbTOqSOeycduZTXx4pnDlFyVh+HnmKqhpCrEdvmZ1i3y4x
+	 odSpcCtgcmEKGWoWx3CKsmY5qDySN7Ijrpf/ydOGt8LUry4ZguOZrKT6Z8JAMXP4WC
+	 CHmgc2UjwLCbHY3tpncwZa0CGfOAFHJ5hz/4upn3xqRaO5+icpt7xc6a5laSg+V9Ct
+	 3wiZh5BAIiKWg==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id 96CE91177; Fri, 11 Dec 2026 10:43:27 -0600 (CST)
+Date: Fri, 11 Dec 2026 10:43:27 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Paul Moore <paul@paul-moore.com>
+Cc: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Casey Schaufler <casey@schaufler-ca.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	James Morris <jmorris@namei.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Christian Brauner <brauner@kernel.org>,
+	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>,
+	apparmor@lists.ubuntu.com, bpf@vger.kernel.org,
+	kernel-team@cloudflare.com, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
+Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
+ guarding an LSM's policy
+Message-ID: <axwoL9x/q2WJSkvN@hallyn.com>
+References: <20261117101845.2523770-1-mic@digikod.net>
+ <20261117101845.2523770-2-mic@digikod.net>
+ <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
+ <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -68,51 +77,72 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
 
-Dragos Tatulea <dtatulea@nvidia.com> writes:
+On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
+> On Fri, Dec 11, 2026 at 10:47 AM Paul Moore <paul@paul-moore.com> wrote:
+> > On Tue, Nov 17, 2026 at 5:18 AM Mickaël Salaün <mic@digikod.net> wrote:
+> > >
+> > > AppArmor, Smack and SELinux check the capabilities that guard their own
+> > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
+> > > Smack's ptrace rule) with cap_capable(), usually followed by their own
+> > > internal check.  They use cap_capable() instead of capable() on purpose:
+> > > other stacked LSMs should not have to authorize these capabilities,
+> > > which may mean something else for their security model.  This also hides
+> > > these capability uses from LSMs that restrict capability use in general:
+> > > a Landlock domain that denies CAP_MAC_ADMIN does not prevent a process
+> > > from managing AppArmor policy.
+> > >
+> > > Add security_capable_lsm() for these checks, and a capable_lsm hook that
+> > > it calls after cap_capable().  Only LSMs that implement this new hook
+> > > see these checks, so LSMs that only implement the capable hook are still
+> > > not asked about another LSM's policy, and the calling LSM's own capable
+> > > hook is not called.  The hook gets the LSM_ID_* of the LSM whose policy
+> > > the capability guards, so that BPF LSM programs can tell these checks
+> > > apart, and so that an LSM calling the helper can recognize its own
+> > > checks.  Landlock implements this hook in the next commit.
+> > >
+> > > The new hook changes nothing for current users of the capable hook, and
+> > > only adds a new BPF LSM attach point.  Calling every capable hook except
+> > > the caller's would not keep this property: BPF LSM programs attached to
+> > > the capable hook would start seeing, and could deny, these checks after
+> > > a kernel update, and the other MAC LSMs would be asked about another
+> > > LSM's policy again.  A new CAP_OPT_* flag for these checks would have
+> > > the same effect on BPF LSM programs, and would require every MAC LSM to
+> > > explicitly ignore the flagged checks.
+> > >
+> > > Cc: Casey Schaufler <casey@schaufler-ca.com>
+> > > Cc: Günther Noack <gnoack@google.com>
+> > > Cc: John Johansen <john.johansen@canonical.com>
+> > > Cc: KP Singh <kpsingh@kernel.org>
+> > > Cc: Matt Bobrowski <matt@bobrowski.net>
+> > > Cc: Paul Moore <paul@paul-moore.com>
+> > > Cc: Serge Hallyn <serge@hallyn.com>
+> > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+> > > Signed-off-by: Mickaël Salaün <mic@digikod.net>
+> > > ---
+> > >  include/linux/lsm_hook_defs.h |  2 ++
+> > >  include/linux/security.h      |  9 +++++++
+> > >  security/security.c           | 47 +++++++++++++++++++++++++++++++++++
+> > >  3 files changed, 58 insertions(+)
+> >
+> > My apologies, you had a couple of patchsets in flight with similar
+> > names and when I was clearing out my review queue I mistakenly thought
+> > this was superseeded by the patchset below (based solely on the name).
+> > I'll try to get to this today, this weekend, or early next week.
+> >
+> > https://lore.kernel.org/linux-security-module/20261118145217.2551053-1-mic@digikod.net
+> 
+> I'm quickly skimming the code and descriptions and I thought I would
+> put this out for a quick sanity check: this patchset allows any LSM
+> that registers a security_capable_lsm() to enforce policy on other
+> LSMs when those LSMs call security_capable_lsm()?  Is that correct?
 
-> On 10.12.26 20:27, Bj=C3=B6rn T=C3=B6pel wrote:
->> An XDP program frees frags of a multi-buffer packet with
->> bpf_xdp_adjust_tail() or bpf_xdp_pull_data(), and each freed frag puts
->> one reference of its page. The striding RQ counts the frags of a
->> packet only when XDP transmits, redirects or passes it with frags
->> left, and drains the rest of each page's bias at WQE release. If the
->> program then drops the packet, if its transmit or redirect fails, or
->> if it frees every frag and passes the packet, the release drains one
->> reference too many, and the page never returns to its pool:
->>=20
->>   WARNING: include/net/page_pool/helpers.h:305 at mlx5e_free_rx_mpwqe+0x=
-1a4/0x1b0
->>    mlx5e_dealloc_rx_mpwqe+0x32/0x60
->>    mlx5e_free_rx_descs+0xeb/0x1a0
->>    mlx5e_close_queues+0xcb/0x300
->>=20
->> Count every frag of such a packet, and when the packet goes nowhere,
->> put the frags it still holds, as XDP_TX would. Do the same when
->> building its skb fails. Drops that free no frag stay as they are.
->>=20
->> Found by an AI code review agent, in its review of another series. On
->> ConnectX-7 at MTU 5000, programs that pulled 100-byte packets into the
->> linear part and passed or dropped them, or cut 4500-byte packets to 64
->> bytes and dropped them, warned 7 to 100 times per 100 packets at the
->> next channel close. With this patch, none, also at 5000 packets/s, and
->> plain XDP_PASS, XDP_DROP and XDP_TX work as before.
->>=20
->> Fixes: f52ac7028bec ("net/mlx5e: RX, Add XDP multi-buffer support in Str=
-iding RQ")
->> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
-> Thanks for the fix! I had it as well queued for submission. You beat us
-> to it :).
+Yes.
 
-Ha! We're running the same LLM... ;-)
+I was wondering whether there would be objections on those grounds.  But
+it's what landmark needs (well, wants).
 
-> Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
->
-> If sashiko mentions a truesize counting issue, we have a fix for that
-> as well.
-
-Noted! TY!
-
-
-Bj=C3=B6rn
+-serge
