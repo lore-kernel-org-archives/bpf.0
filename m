@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000218;
-	b=W3ySQvtWpCJVf74ZwVQBzxgl3mrN1fljU2BjwzDZSKTkMUvQdsehXE4BoQTRtDH17ncY
-	 ZQIpijM3+i8E6UgBDoEGEgUAi6ZVB9OBihCA57B54JCgqZ1Jb1iTNqcRRnKZ/mc4WnEyq
-	 0ln7KW1I+XWfNySrcHab0ayepK5V9c3AzNX1ZyuU+kPaCJ4AqiJm7Ea95AsXcpymYo9Du
-	 K9MBL1JepQXlUZvF7kzJQP4V9ZM7BX/1lM3SbR0wLF1nzmqY3kWLtF69/G+aFvwMRm4FS
-	 dL3x+nt2rFwU0XrFzP4gTh2cSQY9qllRd5wmD0Q7PfZqU3d3QO8B4pL8BybA7UZhdCQ==
+	t=1797000228;
+	b=nm0hjalmOJh6iJdYhjY9eJzVpfaygxvt3zU0IiMU9/KcYMd23BiHwGyLVeEK91ATAs2j
+	 kHk84CAIYDxQhwev5AmwpFk1uAe8SGH7pdelwbTIRkYaJTeckgyEr8+xhYl4K/ENovP+r
+	 DPCPrcUDwPghmYEQnC14SvvMLekaGjujVGUm+RiePJ3ZFDkSoNge04xCDF3HKhzaIURuN
+	 y0+d5TCiZBSEOVWqsc+BvLtMqeqOpWyqz57cTSqz6ZgzSgYrW35xS1JVdYtw6QdSxEeOl
+	 UKKzA3SLIgS2MGyXZtpBJr2Tw6GeSwP3dNBNaLvPOjV3PZaROX/fajfzz0Rb2/LywMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000228;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=C9Eoj59YtQglZiLIzRQGbhvMnQo03dGQSykPpByhzx8=;
-	b=WjeybqgPnBfE3w9zf/WcX8IQaJ/pwIxw95eRABa/2uDV4/H3XXoy3Lz+gcEnZdduH486
-	 FwQHXzZ6RugxBH/smfPtUTWJnLbvavSvYByE1mqtVgZsakG07DQBzwtIojkDoCTJwEamu
-	 5FFGhoVut16VAtwQr2lQq2/CD0MN8ZVEBPn1Iz3iIvMgfu50TS9zw6xNWioVlDoYA1RvF
-	 M4xCuiPTzE8Op0Rl3wfmDxGLp7sx4oUB55qh43ozWpa+8irdApshQAX4ck+RtVRMR1zpG
-	 8LHwO7VMO7IGc/Xv8wFhqx+w8XS6JqXfjdrv1+L9D+DQeQGPp+kCsaRBwfX55r2Sxfg==
+	bh=+UjKQYauARotJBN7hJYur2oX+sIzFSpgImDBgMhWu50=;
+	b=W/FsqKD/CIphzpXvC3PQNBXd/aQM/ozjGg9XToAtNbXH9sPs6mX/aSCwy5syCBOF4wGN
+	 EQcvng3tDaIh450G18F7DPwbAjl2HACcK4ws0XyhxYfLNybKiOJb8yl0FEsNk5HcUy3T2
+	 HtJoL8SKuZrf/KBu/7a3uxwQ1vecPk2/CftGeIXUlEstr9JvqyfGI2Gxr0PUyr0rE5SYa
+	 u9JVt9r2nxSR6/K7M3hsF+auYHAihzQLFKf5nJWnv1K+fb5ZIRoIMtUxzazZeApph/hq0
+	 9fxApy53eDMeYTYD1YR3VBKqODtZUP4Hdo315XxdzaC7Zlxf/PA/r0Ej5JuRV56gs5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Cn7f1Dru;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JRUMwGkE;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB7D606A31D
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 14:43:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AB7D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCC6606A335
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 14:43:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACCC6606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Cn7f1Dru
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JRUMwGkE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797000218;
+	s=mimecast20190719; t=1797000227;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=C9Eoj59YtQglZiLIzRQGbhvMnQo03dGQSykPpByhzx8=;
-	b=Cn7f1DruQBhYTEO6y7PouuYwEfNLU6JFJnurdV3oJAO+jf7Q4IMZ437liVkotvAvAp9iq5
-	iplBtHhsYKZAD+UCXSnQA6i7lYIOLRseY2g1q8Q7Sr3HZtP9iq6t6V8miiammpMGO+7/dG
-	Yd5SVCTiFEyAi23RSWjR9JL0yN5+3p4=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=+UjKQYauARotJBN7hJYur2oX+sIzFSpgImDBgMhWu50=;
+	b=JRUMwGkEOI7kmBFZ/HGFzlzkEBVirmLf40pMnLEUcnXXotrnOIXPE/QFpG4gyJGJ9RKP1S
+	WiqTxV7bBTFDg07eKk4TWzwm2dHaMzYPymCkY+Q+hjNayLfZlp22OFXH5dZjPncuTRP3N+
+	AZ7pPHPjBeSLbJOk/3SzzqMkg94uX6Q=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-36-jcqApY9XMCO50_X_NvmMww-1; Fri,
- 11 Dec 2026 14:43:33 +0000
-X-MC-Unique: jcqApY9XMCO50_X_NvmMww-1
-X-Mimecast-MFC-AGG-ID: jcqApY9XMCO50_X_NvmMww_1797000211
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-31-w-f7awEqOKW4Lw9IU2wikA-1; Fri,
+ 11 Dec 2026 14:43:40 +0000
+X-MC-Unique: w-f7awEqOKW4Lw9IU2wikA-1
+X-Mimecast-MFC-AGG-ID: w-f7awEqOKW4Lw9IU2wikA_1797000217
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 954371800471;
-	Fri, 11 Dec 2026 14:43:30 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 44CED19560B1;
+	Fri, 11 Dec 2026 14:43:37 +0000 (UTC)
 Received: from vmalik-thinkpadx1carbongen11.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1BC8330000E7;
-	Fri, 11 Dec 2026 14:43:23 +0000 (UTC)
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 0087E30000E7;
+	Fri, 11 Dec 2026 14:43:30 +0000 (UTC)
 From: Viktor Malik <vmalik@redhat.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Anna-Maria Behnsen <anna-maria@linutronix.de>,
 	Frederic Weisbecker <frederic@kernel.org>,
 	Viktor Malik <vmalik@redhat.com>
-Subject: [PATCH bpf-next v2 3/4] x86/bugs: Implement local IBPB flush for BPF classic programs
-Date: Fri, 11 Dec 2026 15:42:55 +0100
-Message-ID: <3c1faf2bd1b1d66fbbbc1d67db2f612824a66efe.1796999810.git.vmalik@redhat.com>
+Subject: [PATCH bpf-next v2 4/4] x86/bugs: Limit BPF broadcast IBPB flush to housekeeping CPUs
+Date: Fri, 11 Dec 2026 15:42:56 +0100
+Message-ID: <474fdf75ca65ef2f28a6b44814744c945a563867.1796999810.git.vmalik@redhat.com>
 In-Reply-To: <cover.1796999810.git.vmalik@redhat.com>
 References: <cover.1796999810.git.vmalik@redhat.com>
 X-Mailing-List: bpf@vger.kernel.org
@@ -105,59 +105,47 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-The previous patch added the generic bpf_arch_pred_flush_local() hook,
-which nohz_full CPUs use to flush their own indirect branch predictors
-before running an unprivileged classic BPF program.
+nohz_full CPUs now issue IBPB flushes before every unprivileged cBPF
+program execution. Therefore, they do not need the broadcast flushes on
+BPF JIT allocation, which may cause undesirable latencies on nohz_full
+workloads.
 
-Implement it on x86 as bpf_arch_ibpb_local(), which issues IBPB on the
-local CPU only, in contrast to bpf_arch_ibpb() which broadcasts the
-flush to all CPUs via on_each_cpu().
+Limit the broadcast flushes to housekeeping CPUs.
 
-Same as for bpf_arch_ibpb(), the hardening is only applied when BPF JIT
-is enabled and the BPF dispatcher is not using the retpoline sequence.
-
+Fixes: a3af84b0fa00 ("x86/bugs: Enable IBPB flush on BPF JIT allocation")
 Signed-off-by: Viktor Malik <vmalik@redhat.com>
 ---
- arch/x86/include/asm/nospec-branch.h | 1 +
- arch/x86/kernel/cpu/bugs.c           | 6 ++++++
- 2 files changed, 7 insertions(+)
+ arch/x86/kernel/cpu/bugs.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
-index 1abeb9af000b..a1d52fc13e88 100644
---- a/arch/x86/include/asm/nospec-branch.h
-+++ b/arch/x86/include/asm/nospec-branch.h
-@@ -444,6 +444,7 @@ extern void write_ibpb(void);
- 
- #ifdef CONFIG_BPF_JIT
- extern void bpf_arch_ibpb(void);
-+extern void bpf_arch_ibpb_local(void);
- #endif
- 
- #ifdef CONFIG_X86_64
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 4ced10c6ba0d..5355078da285 100644
+index 5355078da285..6008bdadffd3 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
-@@ -2261,6 +2261,11 @@ void bpf_arch_ibpb(void)
- 	on_each_cpu(__bpf_arch_ibpb, NULL, 1);
+@@ -13,6 +13,7 @@
+ #include <linux/module.h>
+ #include <linux/nospec.h>
+ #include <linux/prctl.h>
++#include <linux/sched/isolation.h>
+ #include <linux/sched/smt.h>
+ #include <linux/pgtable.h>
+ #include <linux/bpf.h>
+@@ -2256,9 +2257,14 @@ static void __bpf_arch_ibpb(void *unused)
+ 	write_ibpb();
  }
  
-+void bpf_arch_ibpb_local(void)
++static bool bpf_ibpb_needed(int cpu, void *unused)
 +{
-+	__bpf_arch_ibpb(NULL);
++	return housekeeping_cpu(cpu, HK_TYPE_KERNEL_NOISE);
 +}
 +
- static bool __init cpu_wants_ibpb_bpf(void)
+ void bpf_arch_ibpb(void)
  {
- 	/* A genuine retpoline already neutralizes ring0 indirect predictions */
-@@ -2351,6 +2356,7 @@ static void __init spectre_v2_apply_mitigation(void)
- #ifdef CONFIG_BPF_JIT
- 	if (cpu_wants_ibpb_bpf()) {
- 		static_call_update(bpf_arch_pred_flush, bpf_arch_ibpb);
-+		static_call_update(bpf_arch_pred_flush_local, bpf_arch_ibpb_local);
- 		static_branch_enable(&bpf_pred_flush_enabled);
- 		pr_info("Enabling IBPB for BPF\n");
- 	}
+-	on_each_cpu(__bpf_arch_ibpb, NULL, 1);
++	on_each_cpu_cond(bpf_ibpb_needed, __bpf_arch_ibpb, NULL, 1);
+ }
+ 
+ void bpf_arch_ibpb_local(void)
 -- 
 2.56.1
 
