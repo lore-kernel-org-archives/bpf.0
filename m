@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.161
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796988511;
-	b=ZnkeYk1iU3AwA33D1MPzbLvDYlGKU/Q8F6/32XaCQ/9BmvdvwP+o3BvB5Lk+O0buSi8v
-	 9BZf5ldBCCTvtZTcYX3m+Cqe95Y3R2z9QCBx3JNoTcatEI8bnBVTjeE7wlp8EPiVc7n27
-	 4va8srWvTP7tTdvI38OK8EWOhhmIUnX4nR67pS8vO5USuOPJ+t6bWySFvb6GH2t3XpbwC
-	 oZNSCgNBiXjU8QXSPK2PAuq0Vl+OYz+z14b+7Yx3H+2rwlZaioaGZpUuelv7NOOZENAcP
-	 QdpAXobnvCh3bS8LF6TfIrz5o0nPkshSFVLsL4S5Ncfr+f0J3MaRX54foVM+ok9Dbww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796988511;
-	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
-	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
-	 X-SimpleLogin-Want-Signing;
-	bh=tHK18VAsGHa6BzM+lg9R7v4grPC3KDTM/b3kEh349+Y=;
-	b=zXxoYDXX1sPV8pPJGL/h47/jN1QIOl5+VQW8ie7IItP29rwosxCCIsgWTSRfIMtB+n1E
-	 xmknyvO+9GGSf21HC36Ib3ruPe7JYuZ46yyAeFSpfcrcYDawqNG4jU5zVNmFakOws7B63
-	 TMl6e4VwClp5VtevyRhcTh6HrcGV+ZDey3KKK31eg1+4lyur4F0xw8U/keS+pBtRD0A3g
-	 7m9uKHAUpXAkWwzq2csEAlnLOWgq9RbCX7ck/qGGV0JY5MJQMGnQ4HbYXyRhxgMn4BBN9
-	 fj5WjrmL2hEjLjJk9TV4u05WFPnGplOv73Pd6qfPu/GpAGy9UsAR8O6s6ItDV4ie7lg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eldare.de;
-	spf=pass smtp.mailfrom=eldare.de;
-	dkim=pass header.d=eldare.de header.i=@eldare.de header.a=rsa-sha256 header.s=dkim header.b=pYnYhlgk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.161
-Received: from mail-200161.simplelogin.co (mail-200161.simplelogin.co [176.119.200.161])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796989415;
+	b=2xsAigeCBHU23BBFLlBJQ1fiH6FpkAGzP7bIrj/had22ZcuHFK72OryXI3GRrRNwa4zu
+	 42xqNqYHX3ZAswh9HIzsFwGenPgaca008cu7ReMc8nneE9Hs6nYBPzsU06N9IKxTmkaQO
+	 0ziHsjBhuYmGuiRLYTGkBEoDZK2r6sgmzubN4x5zC9CBilQfAdb6uQPnvi5ZkbN3I10kM
+	 PUVpbWyvzfKnEx8CwMsNjPkzbrUQaBWJ4vLiHzO5faXEGuNGwCsjadO6neRWnXTLVZCXK
+	 lHtszqQDuQ/06B7OpCZjbjMEmgmPxE56Z3KsGgTcN6bZOVdT793O4gKxpSeKxR08N2g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989415;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HFO/A4kZWidlpVgPrSTBLzmMhVh/EhinyKVAWsaQRhI=;
+	b=ANPk6pPORk9qAqxEGdCbJ+KtVIgC/NiWy9IEHpFDvTpoKvCPK/z60UNYT/7Gf6ST3iRw
+	 A7XQYoMC+RFM0Rn0hi3rGmwqHGcDetO1yfFKFmHs/12H3U3DZhPJtxAcNlxYB66qOPpuc
+	 5UuUW8DE5mmpYy0D30RPui3CXeczM2PfkGlvDwBDojU5ilILyt4SVtFWcQxkxJf6bXtX5
+	 FlvHe92MDgti3wubyr9aQzkWpdTIGS8X4MWUuAR77b2yW+TLW4LdMmPsP7K2Ip38A7O57
+	 QjhERWlT5sEz8oegbKdpm0My1zeFB0+HoL2AA2X9+8f2HalTHY57LDDvUqIAwkRkqWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QO6nWx1S;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C6E606A31A
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 11:28:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3C6E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=eldare.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eldare.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C26606A31A;
+	Fri, 11 Dec 2026 11:43:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=eldare.de header.i=@eldare.de header.a=rsa-sha256 header.s=dkim header.b=pYnYhlgk
-ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1796988508;
-	cv=none; b=AioSfET96VOWNx7+ThRx9joBMZkjLwKm4MoxL1GXYSmJ0OQUyL0JJOosTpdMJIgRqz7XWPK+tsFwqIHLs2Tx6z9qYdSODrtjc6lPsX365eVT3wPBKmW3+q53k/BtMTSRCPtXiXzuhXW4F1glWO82EHoJilx/a7YngnJn4Pl/H4nwIIktxpNto0WhvT51C0D+r5wRF9etXGuztF6+Q/dFiA7OZOUJBhpk5aqowVz9mrJeWtksbN2sYLUlZQzYuLD/pRRysiyNS/EiqpMGDb0b1Pn4/74AtsYYXRvFyHYr4AWrrUJuzKtNkzDdmG25IK5NMaiz5jZbdbPvg8Z7PXArzQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
-	t=1796988508; c=relaxed/simple;
-	bh=tHK18VAsGHa6BzM+lg9R7v4grPC3KDTM/b3kEh349+Y=;
-	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=PVfV4EoZUAPo/ibA5CQlUk8t5uhLqMUwTp/lNf+XxCxFVLreybtRrBtSHLh6mHdgkMlXpaF0Yvf87rmv5XFLeHHTxBt/s/yJ7MwCAVHvbTXHQXQQEwg6ugEQFF8Ma30KRGX5jU2VC1rHJQAT5Ko7D9BWAKse31Knr63vlTec2ftHFoPXj6po03N6cxq//kXc1FTlwvNKkR/RAdT9crHe2iOsOg0pwDcbsPsV1nykdiqn8yDaJbjbrZPg3SiMdkRI+JHt1lcM49uMsTnpHnNaDf9/kxSVfn9d9a7FAA5N1ln/EUHZWLIePLYrCwyUMl4klqC3mObXzo0dQvxfqhbIUg==
-ARC-Authentication-Results: i=1; mail.protonmail.ch
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eldare.de; s=dkim;
-	t=1796988508;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=tHK18VAsGHa6BzM+lg9R7v4grPC3KDTM/b3kEh349+Y=;
-	b=pYnYhlgkYW2inx4T7uc6gJ5inji4NsNrVZz+Ce67XcEHkBfvUBAP+Y5ZC+T7zsByq3AP3G
-	HlkWQFoKXM6YkbmENSyF3/NZIIizmbfYwl1//Px0dAyBSZaSRULNKnUHQxyNXI1oWtXv9Y
-	KyTU/6M1homPQunriD5rxt2U2vwksJI=
-Date: Fri, 11 Dec 2026 11:28:22 +0000
-Subject: Re: [PATCH net v6 2/2] vsock/bpf: release sock lock while waiting for
- data in recvmsg
-In-Reply-To: <awRnkbbxYUw-ihGb@sgarzare-redhat>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QO6nWx1S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36EA21F0092B;
+	Fri, 11 Dec 2026 11:43:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796989414;
+	bh=HFO/A4kZWidlpVgPrSTBLzmMhVh/EhinyKVAWsaQRhI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=QO6nWx1S43Q1LCXISDgns//oPoLgJzviJlxE5athMFX9MxJBhoQsNnYJxNx/4ZKub
+	 jhYX3vsqjvSHaN3cVfkysfhRwAddpzc+qRUiMFffuornJfFpxM4bO2je1svUtRWi75
+	 lhPMa53Q6TsHRn/99V3C+btT9eXuJdzLq8TB71v7JpLjCqnTxdcNAk4MsYujHqzsih
+	 NuUXQo4SoGLVolvx+C6vjcEJWxUPTRfKlDy3D9TGNqyyffZ5+7zRkB1/8x+Dwa13Oe
+	 ItxCk0XpFEBJX5r0AJ5F/Zzq08laQSiuv3n169AxP4hoN0kpI9Qgf4EqVRdsWAi4hf
+	 Mo3pXhMpvj42Q==
+Subject: Re: [PATCH net-next 2/4] eth: mpnic: report per-skb Rx hashes
+From: netdev-bot+sashiko@kernel.org
+To: daniel.zahka@gmail.com
+Cc: alexanderduyck@fb.com, kuba@kernel.org, kernel-team@meta.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, pabeni@redhat.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, dimitri.daskalakis1@gmail.com, mohsin.bashr@gmail.com,
+ edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, daskald@meta.com
+Date: Fri, 11 Dec 2026 11:43:32 +0000
+Message-ID: <179698941267.3148.15430380908599657479@kernel.org>
+In-Reply-To: <20261209-mpnic-rss-v1-2-76f5baa71327@gmail.com>
+References: <20261209-mpnic-rss-v1-2-76f5baa71327@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,48 +65,94 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: jrmmhm.kernel@eldare.de
-To: Stefano Garzarella <sgarzare@redhat.com>,Michal Luczaj
- <mhal@rbox.co>,Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: virtualization@lists.linux.dev,netdev@vger.kernel.org,bpf@vger.kernel.org
-Message-ID: <179698850856.7.5057621115579806184.1852399732@eldare.de>
-References: <20261114-kbh3-1-022-fix-v2-v6-0-96b6029bbffa@eldare.de>
- <20261114-kbh3-1-022-fix-v2-v6-2-96b6029bbffa@eldare.de>
- <awRnkbbxYUw-ihGb@sgarzare-redhat>
-X-SimpleLogin-Type: Reply
-X-SimpleLogin-EmailLog-ID: 1852399743
-X-SimpleLogin-Want-Signing: yes
 
-Stefano, Michal, Bobby,
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-I have less time for kernel work than I hoped, so I'm stopping here and
-won't send the follow-ups I announced.
+Low priority / nit picks for your consideration:
 
-Michal, Bobby: the READ_ONCE()/WRITE_ONCE() patch for the lockless
-accesses that my v3 to v6 covers left for later probably fits best with
-the work on the lockless transport resets you are discussing [1].
+- [Low] mpnic_rx_hash() in drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+  only ever reports PKT_HASH_TYPE_L4 or PKT_HASH_TYPE_NONE.
 
-Stefano: the two comments you asked for on v6 won't come from me
-either. The one at the wait loop would have said that a failed second
-connect() can leave vsk->transport NULL. Michal wrote that Bobby's
-connect() fix [2] makes that case moot [3], and I read it the same way,
-so I don't think that one is needed any more.
+--
 
-Bobby: I offered a patch for the unix case I described under the
-ingress_skb patch [4] and won't get to it after all. I have a draft fix
-and a reproducer; both are available if someone wants to pick this up.
+eth: mpnic: report per-skb Rx hashes
 
-Thanks for the reviews,
-Jerome
+This commit turns on NETIF_F_RXHASH for mpnic. It fills in the skb hash
+from the 32b RSS hash in the Rx metadata completion descriptor.
+mpnic_rss_write() builds a bitmap of RCD packet types that are hashed on
+the full 4-tuple, and mpnic_rx_hash() uses it to decide when to report
+PKT_HASH_TYPE_L4.
 
-[1] https://lore.kernel.org/all/dfab1b84-d45f-462f-9dd2-1b7636709019@rbox.c=
-o/
-[2] https://lore.kernel.org/netdev/20261130-vsock-connect-close-v3-1-7a9abc=
-4e3474@meta.com/
-[3] https://lore.kernel.org/all/6bdfe6f7-aba8-4fb8-ac24-62fe020e1422@rbox.c=
-o/
-[4] https://lore.kernel.org/all/179628461880.7.9850109758188110811.18292544=
-61@eldare.de/
+> diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+> index 90bb37fab8cad..c5b606e390901 100644
+> --- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+> +++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+> @@ -831,6 +831,21 @@ static void mpnic_rx_csum(u64 rcd, struct sk_buff *skb,
+>  	}
+>  }
+>  
+> +static void mpnic_rx_hash(u64 rcd, struct sk_buff *skb)
+> +{
+> +	unsigned int pkt_type = FIELD_GET(MPNIC_RCD_META_PKT_TYPE, rcd);
+> +	struct mpnic_net *mpn = netdev_priv(skb->dev);
+> +	enum pkt_hash_types type = PKT_HASH_TYPE_NONE;
+> +
+> +	if (unlikely(!(skb->dev->features & NETIF_F_RXHASH)))
+> +		return;
+> +
+> +	if (READ_ONCE(mpn->rss_l4_hash_mask) & BIT(pkt_type))
+> +		type = PKT_HASH_TYPE_L4;
+> +
+> +	skb_set_hash(skb, FIELD_GET(MPNIC_RCD_META_RSS_HASH, rcd), type);
 
+[Severity: Low]
+When the driver already knows the hash layer, should this also report
+PKT_HASH_TYPE_L3 (and PKT_HASH_TYPE_L2)?
+
+As written, mpnic_rx_hash() only ever picks PKT_HASH_TYPE_L4 or
+PKT_HASH_TYPE_NONE.
+
+mpnic_pkt_hash_opt[] maps the IPV4, IPV6, V6V4 and V6V6 packet types to
+MPNIC_IPV4_HASH_OPT and MPNIC_IPV6_HASH_OPT. mpnic_rss_init() sets both
+of those to an L3 hash:
+
+drivers/net/ethernet/meta/mpnic/mpnic_rpc.c:mpnic_rss_init() {
+    ...
+	u32 l3 = RXH_IP_SRC | RXH_IP_DST;
+    ...
+	mpn->rss_flow_hash[MPNIC_ETHER_HASH_OPT] = RXH_L2DA;
+	mpn->rss_flow_hash[MPNIC_IPV4_HASH_OPT] = l3;
+	mpn->rss_flow_hash[MPNIC_IPV6_HASH_OPT] = l3;
+    ...
+}
+
+So those frames get PKT_HASH_TYPE_NONE, which skbuff.h describes as
+"Undefined type". The same is true for OTHER frames, which are hashed on
+RXH_L2DA.
+
+The comment above enum pkt_hash_types says "A driver should set the most
+specific hash possible". It only allows a less specific type if the
+driver "can't unambiguously determine" the layer.
+
+mpnic_rss_write() already walks rss_flow_hash[] to build
+rss_l4_hash_mask. Could it build L3 and L2 masks the same way? For
+comparison, fbnic_skb_hash_type() in the fbnic driver reports L4, L3 and
+L2.
+
+skb_set_hash() only checks for type == PKT_HASH_TYPE_L4, and mpnic does
+not implement xmo_rx_hash. That means the resulting skb hash fields are
+the same either way. The only effect is that the reported type is less
+specific than it could be.
+
+The later patches in the series don't change mpnic_rx_hash(), so this is
+still the case at the end of the series.
+
+> +}
+> +
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-mpnic-rss-v1-0-76f5baa71327%40gmail.com
