@@ -1,100 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797024786;
-	b=YufwWtIKVvXZKUy3gNdA15U+FFtX0e+RQI+rOZad1MCW0xyJVVCI3qvgLVsoioCHUxnz
-	 P8Bq5zGq6NDi1gwntVf6hBF3OxusJGEx7Jbes6CjVaN+cJqrTGytu0TnQAHStaNoQV2uc
-	 G1/V0bApZT6lVAQQeF6pEgkMmXDK2lT4dKXbWQr/zxQHvNIu+nGJzeKWzi+pM/OAQG4Dz
-	 L6Kx31oJguip4VEko/DjvTldJqzMad34MNYEZfFSm3B+RYBQlAcns1Si7CC4S7/72PY6Z
-	 CT/W9HkUjPaB/1+6G9EOYEVq1xjUHHy92Sr0hmMhwWLu6yMtWDE4B894xXE1t/XM07g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024786;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gTtmzRi+145HU7bY7Fy8B4tomoPNnqNltjzpfpjTkRg=;
-	b=GXuskYLxYmCJpKB9jR2XJFS+qQkgsajtJFwf7wkAmJ88S0XIz0zLcD2wLWhs02yecrO7
-	 0mEjC8+ro1zP16I/dK+r1uIVIBU0CbmSVpMEyzo8jBo/uN4r0B3RCcWsc5egJPmF7bZIV
-	 0Q1TfUiBTL8zfzy977AttIPYMawzO9Ig56ZYnK+Cg9RdNwzR3h96WTgd2N8qPZg4dfdWs
-	 FYmUpT6bcTwmE+TpV7OKlLagIPTGIxKr2Mb7SVJGAGrdr0uRiE2hq5IZi8CsWJYZm6izQ
-	 klQ+8tWdInKcTWtB7Klq0q5+16CePeuttDOFwNR9gzJfEySDtDzc4aDj7zHg6t7suVw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V0Axz33X;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.25
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797025549;
+	b=sUDdnOMgnp0svOnq4qTrM3KYMVZdGhydFXpsa75bNwmJDjuzTOpVHxrxQD3F7DuZDFZD
+	 NIqA5dXROypOxtGa4me+Ior689i/1fZu+j5n36etsRnx3jGt64aabohDAEhzA6wMBamv2
+	 7XtAGeCU1dIzNeB8aPLunEaKW4URh/flISTcBkQcd9G9Ks6IOkv4KtcQ3emzyx0DKC3vg
+	 aIkxYuyqXKM9CmrCvZxI+mlZfECK5l1+0VsLBzgECetR6WgGfxMdyAov6WEZl4+hyX8Ti
+	 zgrLFOcAK6GVrA862y6XRL2xC0LEbyGt6fEiwdmh1xq83GWWMFjQPlmpKD/NqNgXRSw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025549;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=f/mwMvJ1cmtpqKrY9Zk7jf6+FUlp7Bc6qCPmAMIJhXo=;
+	b=A/s7v+WbqQWF16QC2xDCsU7L088m309mCdXJ13XCCsiMDuY2x5jufEDvUV3Y99ADxEgH
+	 q/CqYvOqHYgpNfbYP7QLBqBQna7cQduMGK5e1iIlcTMtwNvM65GbNEh8o7HS51q1NdOMY
+	 jdeXWH1P7HxzMwSrhwCwEs5csodW7ayn4vvsTuUa2NbQHl55SmydvHCE0LjiVNiy1YAOW
+	 vWTnUDD76c+AR8q00ELDgveGLlWkP3iLuSp1eQzNJ6YBVkzeOXjvEOxyoNHTXDfSOTiux
+	 5PKbXeIlCxOZZ/5b+6nLEXQVRU1ovYYvZxK8XNexhNP6uuP49z12Ztn0bygEJQ5YJtQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="e/mS/23K";
+	arc=none smtp.remote-ip=95.215.58.25
+Received: from mta1.migadu.com (out-25.mta1.migadu.com [95.215.58.25])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B5F8606A31D
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 21:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B5F8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C6E7606A31D
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 21:45:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C6E7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V0Axz33X
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so1126737f8f.1
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 13:33:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797024785; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HCGir+XAKTtGX0KpDdAj4vGmuuyrErizqP7Ishk8c9H+iScuG2ioH9eRj6dm0zyJF2
-         Lw/kD0sfOWlPzV4hRYF7uKBd4seil2jbbP95Zf2vtgo8vZz/nc6Gnd6Xg26jr4/qnj5y
-         aBvIFcAKnozVZ64Ku77zJD7PZEWn9buc/qHf/h81EDP9WFJv/J5Wcn1SKZn850rDH8AN
-         cKJky1E+nD/ZfTovo34jzdq5mUkBjx7s3LzjfmxSsi639brKn3fjVM6CKu3z8sR24mp1
-         C+RLCfVyEGkFyzJnuJCHs6dZTq4DbkJSV3eA4Xjm5taUNUW71nhPF6y91LT3Ujtem1mb
-         1VrQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=gTtmzRi+145HU7bY7Fy8B4tomoPNnqNltjzpfpjTkRg=;
-        fh=oNiFMTaH04NSprbpyEQ2yI6tK7dITrtnmYdK5kl1/6g=;
-        b=S6/j/9l9arHK6JskxV6tOd1aK1p1EjhpxYlusA5F+RTXpvslj8kJu2LGoD+Qcg5fJb
-         3LYevtiqFQNMUS4oEsoaoSkYSieZB89W/CksgeZJ2NJ9vPiASlh1OlZeZvnkaPbkMbby
-         5F6l1v4aDMMhv8kigjoeO0Ys5W6IdAeu3WnEvhaHgVZsySfwNSUP39V2anit2fvyYbUx
-         3/r6SgPb4PaUkgkyYAilSyBPx7FW1xRkiBMo1smSjC8vaWgUb0JC8yEKxaSdjQweF0CJ
-         Fv66XN++MZP7qbiz4y8zJOjTdEVx3T+dUWS1VbM088HgCA5qPv4sEXOLuGKpP12UtM1Z
-         OlUA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797024785; x=1797629585; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gTtmzRi+145HU7bY7Fy8B4tomoPNnqNltjzpfpjTkRg=;
-        b=V0Axz33XsxfkmeGG8kK1Q/GxZl83yf280ZtDtTokeNazaOT2TIJ/ZzhFffFY7GOgBi
-         KULmL44TOkY0Nb5AHgzjnBYR79QEt1HCauwvYDVVHEMNW5FJUfCzZdz9gS+DrltiPLQv
-         3JAz6jFe/01IL26A9Gachhw2WDfQlKjs4vvj/GXUC9ONwamfy8Bp00Gl2/0wv/Liqp4z
-         PpX2RrWjgLHNcvGF75Op6QpSKIF1Md/2paDnOPlq78baxg28lMe9RhJMvjOA++vOIvjf
-         aJ7w9bUCUN4U5ntx9Revu8iUjxmj2T4FUPFkj/zy5nNAcrwdxWlLJW+dmfc/OXEbI9No
-         3nbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797024785; x=1797629585;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gTtmzRi+145HU7bY7Fy8B4tomoPNnqNltjzpfpjTkRg=;
-        b=MCgPs72F+bSVItnOSDJ0WGVWq5vOVfP59bKlqSUrEMAaCwKSh3KuaI9LALluC94g9G
-         BBmxW9dU2tkMYCLEBGrhEKTCIP5BbMEkF/CKJ9Fn8gJuHqMrBEL0ApCfwdJFw4pAjpZY
-         Z+ag6+BkFuO7Mscgbs8BT6e7Rd8Txy4a2OZoS97dUqEYUl8N+1g9VNhFvq0LOAxiOHem
-         YSyuMKvAUsbtis1wgha1WyC8v1MdftgiY7NmEOiu0lwN4I6PMQ835tAP4pC1kMGakjf+
-         st2aLuCr9Q5REYtqJUU8ozukoUVgxrf7nToqUWcSGNtW9S3GArQNsUKyfZhcVn0CyaaT
-         FdcA==
-X-Forwarded-Encrypted: i=1; AL+hErF04JBhlUU2GA7ZYLI9S9tiVPGtD/DxMjFFPMuvYdgcDRPbFNCVvIK2/vlETWQCs+jOYeM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2lyS4Cv8TxxGsYd5Q1BZaGiIV1XLLhNAzpVOimY64moMq9HXI
-	sx0e9ae/ctw1k1nhi2TYtoo+AswokNwudT5Vc4mpdWE8Be4ASATUBeYuDY2OkS0aFJxT/SukaTi
-	ifqq10nWD02m7/PEyErqQUayXKfgWpA7bqRxZIu4v
-X-Gm-Gg: AZFdTZd478siNijvYiVdwbdQLrAJUNp/ldXkphRL3FFiQj3FzXNG/fwRHYYknRfJpou
-	QR1raeD88ChMLTDJdRBCRmGv30ez3HVtBs26NXU179gwsPL2VmErS3MIdx4ouKItAnsnXM9FF2+
-	OyosXjpQ50hv3EUpzsmjAXNPYYuKvax7tBcKe3C9z14/caBaKBWe8g3x0/kqf145Nx2Hu0TdChb
-	xzX/wbnOz/80JLESfv72aXty+X4PKNK6QuM4d6M/DJyxCvzeYLh6cdQsMhJ96r2gPtz0swSBwCP
-	kYkJKypkxfxFabRXmm29dg1hT+TbXpLgVdN0khEjbOwNBsagv0Sc3bEkTSm7eKTen83g5aQrThM
-	hZGHSAqk+QmZsjPJbVGbeIj6rqKe2hgUz2lYvzcSgSVjEozRMLKXj2rKdevM=
-X-Received: by 2002:a05:6000:4a16:b0:4c6:e973:cf27 with SMTP id
- ffacd0b85a97d-4e33e9768a8mr6894033f8f.35.1797024784184; Fri, 11 Dec 2026
- 13:33:04 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=e/mS/23K
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=3ZopICf6g5RUEIRlwDA6m+l2lzsEoAoqRu7LLOu8RKM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797025545; v=1; x=1797630345;
+ b=e/mS/23Ki5hcCmQImcih9G26myj1u8xMDjPUMDamPsFVE54NJg5k+VlZHAFaFUe0HnAL2QC7
+ 7dRCmTwSNNQENtLZazap/z13Ix+2Sejn1J3i3KDxPsw+cTMZLVQW+6ov4CRjSYMP/6/s+OrPPlg
+ vpwFUSzooFr61WbkKMhZWzTc=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 088ca5e86d901910;
+	Fri, 11 Dec 2026 21:45:45 +0000
+X-Mizu-Trace-ID: 088ca5e86d901910
+X-Migadu-Flow: FLOW_OUT
+From: Yonghong Song <yonghong.song@linux.dev>
+To: bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	kernel-team@fb.com,
+	Yonghong Song <yonghong.song@linux.dev>
+Subject: [PATCH bpf-next] selftests/bpf: Fix arena_htab segfault when the program fails
+Date: Fri, 11 Dec 2026 13:45:37 -0800
+Message-ID: <20261211214537.41110-1-yonghong.song@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,80 +67,89 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209183232.2129429-1-bgardon@google.com> <DNGS5BHFVOCI.3MUJ9QDFC4NVE@gmail.com>
- <CANgfPd85VR3FzhhVPk37C0bo7LKysLOCNMU4sO6DHBBzisGKNg@mail.gmail.com> <DNI70OZ3KVNY.3POOM468KFCKI@gmail.com>
-In-Reply-To: <DNI70OZ3KVNY.3POOM468KFCKI@gmail.com>
-From: Ben Gardon <bgardon@google.com>
-Date: Fri, 11 Dec 2026 13:32:53 -0800
-X-Gm-Features: Aa3M54o2Thpo1Uz6vJAK1jdV1kd_KiNxuBGBg8-X7dvNGamZuD7jQL-XXd1qLao
-Message-ID: <CANgfPd_tK9B612LuPzASVa4EobadbAgRTW=9dUkOH7hpxUHLeA@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v5 00/13] mm: BPF OOM
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: chris@chrisdown.name, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Tejun Heo <tj@kernel.org>, JP Kobryn <jp.kobryn@linux.dev>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
-	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
-	Yafang Shao <laoar.shao@gmail.com>, Lian Wang <lianux.mm@gmail.com>, benbwgardon@gmail.com, 
-	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 12:41=E2=80=AFPM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
->
-> On Fri, Dec 11, 2026 at 11:31 AM Ben Gardon <bgardon@google.com> wrote:
-> > Is ManagedOOMPreference the primary usecase you care about? I ask
-> > because I want to understand how you envision this being used, given
-> > that the policy in this series is invoked reactively in response to a
-> > kernel OOM versus in response to PSI or some other system. (Though
-> > such triggers could certainly be added in a subsequent series.)
->
-> It was an example.
-> What I sense between the lines in your response that you want to land
-> infrastructure first and truly useful bpf_oom is a follow up ?
-> I think we need both from the day one.
-> Production worthy bpf_oom will give high confidence that kernel side
-> struct-ops are solid.
-> I want that bpf_oom to continue being developed in the tree
-> after it lands.
+When the program of arena_htab fails, test_progs crashes:
 
-I was mostly trying to break things up to make them more reviewable,
-but your desire for it to be actually useful from the get-go is very
-understandable.
-I'll remerge the series. It'll wind up being quite long, but certainly
-more useful.
+  test_arena_htab_llvm:PASS:arena_htab__open_and_load 0 nsec
+  test_arena_htab_llvm:PASS:ret 0 nsec
+  test_arena_htab_llvm:FAIL:retval unexpected error: 4294967171 (errno 95)
+  #7/1     arena_htab/arena_htab_llvm:FAIL
+  #7       arena_htab:FAIL
+  Caught signal #11!
+  Stack trace:
+  ./test_progs(crash_handler+0x1f)[0x559d940cd13f]
+  /usr/lib/libc.so.6(+0x3e710)[0x7f40b878b710]
+  ./test_progs(+0x546e4)[0x559d93b156e4]
+  ./test_progs(+0x540d5)[0x559d93b150d5]
+  ./test_progs(serial_test_arena_htab+0x1b)[0x559d93b14c9b]
+  ...
+  Segmentation fault (core dumped)
 
->
-> > I'm somewhat inclined to only handle the ManagedOOMPreference
-> > initially, and add the pgscan_delta stuff in a later commit running
-> > proactively off PSI hooks or a timer. WDYT?
->
-> I don't quite get why you want to push pgscan_delta to later.
-> It doesn't sound complicated reading your discussion with Chris...
+Both subtests check the return value of bpf_prog_test_run_opts() and
+the retval of the program, but go on either way and walk the hash
+table at htab_for_user. The program sets htab_for_user only at its
+end, so after a failure it is still NULL, and test_arena_htab_common()
+dereferences it.
 
-Probably it will just be a separate patch.
+Here the program fails because the kernel cancels it. Since
+commit 16a4ef70ff73 ("bpf: Cancel the program when the time of its own may_goto is up"),
+a program whose may_goto runs out of its 250ms is cancelled instead of
+leaving the loop, and a cancelled syscall program returns -ECANCELED,
+the 4294967171 above. The first loop of arena_htab inserts 100000
+elements into an arena that is full after about 9000, and each failed
+insert still allocates and frees a page in bpf_arena_alloc_pages().
+The program runs for about 30ms normally and for about 160ms on a
+kernel with lock debugging (LOCKDEP, PROVE_LOCKING, LOCK_STAT and
+others). On a busy host it can then take longer than 250ms and be
+cancelled.
 
-> But I'm ok with delaying it, but, again, bpf_oom needs to production
-> worthy. Something you're proud of. Something you would recommend
-> people run in production. Maybe for one specific case,
-> but it needs to be real and thought through.
->
-> > I'm nervous to take on the potential maintenance / compatibility
-> > overhead of claiming parity with or, similarity to, systemd oomd.  Is
-> > that valuable or would calling this just managed_oom_preference_policy
-> > be adequate initially?
->
-> Similarity is valuable imo. People already know how systemd-oomd picks
-> a victim. No need to promise parity.
+Skip the walk when the run or the retval fails. The subtests then
+report the failure, and test_progs goes on with the other tests:
 
-Ack. I did like the ability for folks to use existing configs.
+  test_arena_htab_llvm:PASS:arena_htab__open_and_load 0 nsec
+  test_arena_htab_llvm:PASS:ret 0 nsec
+  test_arena_htab_llvm:FAIL:retval unexpected error: 4294967171 (errno 95)
+  #7/1     arena_htab/arena_htab_llvm:FAIL
+  test_arena_htab_asm:PASS:arena_htab_asm__open_and_load 0 nsec
+  test_arena_htab_asm:PASS:ret 0 nsec
+  test_arena_htab_asm:FAIL:retval unexpected error: 4294967171 (errno 95)
+  #7/2     arena_htab/arena_htab_asm:FAIL
 
->
+Signed-off-by: Yonghong Song <yonghong.song@linux.dev>
+---
+ tools/testing/selftests/bpf/prog_tests/arena_htab.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/tools/testing/selftests/bpf/prog_tests/arena_htab.c b/tools/testing/selftests/bpf/prog_tests/arena_htab.c
+index 91ccf0402980..c8f92f1152ab 100644
+--- a/tools/testing/selftests/bpf/prog_tests/arena_htab.c
++++ b/tools/testing/selftests/bpf/prog_tests/arena_htab.c
+@@ -49,8 +49,8 @@ static void test_arena_htab_llvm(void)
+ 
+ 	/* bpf prog will allocate more pages */
+ 	ret = bpf_prog_test_run_opts(bpf_program__fd(skel->progs.arena_htab_llvm), &opts);
+-	ASSERT_OK(ret, "ret");
+-	ASSERT_OK(opts.retval, "retval");
++	if (!ASSERT_OK(ret, "ret") || !ASSERT_OK(opts.retval, "retval"))
++		goto out;
+ 	if (skel->bss->skip) {
+ 		printf("%s:SKIP:compiler doesn't support arena_cast\n", __func__);
+ 		test__skip();
+@@ -74,10 +74,11 @@ static void test_arena_htab_asm(void)
+ 		return;
+ 
+ 	ret = bpf_prog_test_run_opts(bpf_program__fd(skel->progs.arena_htab_asm), &opts);
+-	ASSERT_OK(ret, "ret");
+-	ASSERT_OK(opts.retval, "retval");
++	if (!ASSERT_OK(ret, "ret") || !ASSERT_OK(opts.retval, "retval"))
++		goto out;
+ 	htab = skel->bss->htab_for_user;
+ 	test_arena_htab_common(htab);
++out:
+ 	arena_htab_asm__destroy(skel);
+ }
+ 
+-- 
+2.53.1-Meta
+
