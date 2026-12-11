@@ -1,94 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796948670;
-	b=3Ejvx5ymWz1ExrROOIFFroOh00lkdJCKs3f53IH51kmBe+xFk3XvZgOYMUHMhintEZvU
-	 4fJO0ICa5Cv1/j1BIW6em6LSNa67X66sSUIB+8CRF7OjYU5R5HTeOAskJWo9sPb/YFKJw
-	 lLgHLd/0EBYHFpd1OcnVrVmydrs7Tl84euyxcKIuysT5WVlwhjspedS7W3XS2487AaoaN
-	 Cd4drkMpqnK6c01YVJTgEm7z1WOz1WzbVd5lJ0C9URMpwh6Hn5iGrLMVdq7QrjcGmIpA+
-	 WkzDLY1iRAV19aP4YObzxy/Gt0z4PfJxn5XxB4lhyUAq6plkkRpzEFfv3b5rlQooMTg==
+	t=1796952790;
+	b=Bk+9jgh2JKAwWun9d0q/Zb+VF7dg/10jc9qgQUDHai7SImpCG6ERIXLdBKcDThjJTVzN
+	 k+tvj1GCAIRFuKRmD8lUTnGHbJJnKOa9JpzSIlU5b8vYT0g0zCUgf4Z4LVsj4Ob8zGHe8
+	 2DqmbNXu4TDnMrNaXc9XrQOx3VDvfxN4V5sovAm9WGB6MxIjZbeeFz8e2k+RxGIJ6kJwP
+	 C4OR1YIpZ4ZPLPup3MLvq2DPi1WcrxfkEDlpA4NE2KR5C6zFQqNIrtavXvoPqAKBtHVxT
+	 XTg+SA7+5SSkysYt50PFKDA08+BB9QslHeaopru5Vx6Pq0dWpRMZExJht1z59Xe/mhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796948670;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=7yEcz+r0A8cqqFY6IaYKKpzjocb8C+ofod8XLmasXtc=;
-	b=baH7Y2s6rjbhL2I0+6UdUV9VCLGeD82DYc4oRWkl72WjYDSU6quOJDowAbIR/iG2ffGQ
-	 Fc5LZmWjXhjj5QFzEU11a8PvlXiAtBLvFTx9SaB/y4sN9rSCcJ2Qdx8e8QxUL65CHuFnA
-	 RS3pcMxBLBkoly2G+EfB62VzaMjp/kChWpqHG4eYQxzhFM3J9xcIZ3xyNASfFNuDQ3h4J
-	 e/IqSKtBU/I6dRkF5kxguBJdHDdoc+c4vWcKMpEi3i1w4A6aa4Gt14q9disj8PkNip83i
-	 oWcHr8Tof3EqcJzqRtHqUPrJUAF10Lu+iuq0dFTideXT0sFKgsJ5bFPJlIgRxDcZA/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952790;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=YOwZ+sVz7+b0r3M/b3KfBUMHhM0vkhQsVtw4Y4kQ9QM=;
+	b=qL8iZYB5N2a0PDMuu1HW9dho76xZQ5RPUf3PVEuGP563Vk6RlqpT3LKzhZSNjXkQaLUy
+	 FTMpYtQ4pNxo2Xb6f9RspjSfJ6tqmS5JNSOVyTXCOvup8socDK/ayeOEAH26kHa95jkAT
+	 4vzzIBM+CoWaF9pkCf847j2atbsDHs2eexc7/RJ/eJyKowplqoyY7KUy0V9f7Sb/kNfgG
+	 h7DMEK214q5Y39UeboF2YgjU23A34FPYMadRnAkH3POWwPacHqYZ5m3FU5rLJjldPmVPb
+	 kxfF/qdVGmh5rdVQJRQWyI0mLxA8QbJC/sak/TIvUx/JWUCIzikQ86UtQT5FtuMbXNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XmUGAljE;
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nc5RYnIE;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B3D606A31D
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 00:24:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3B3D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829D7606A32F
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 01:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 829D7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XmUGAljE
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so202533a91.3
-        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 16:24:29 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796948669; x=1797553469;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7yEcz+r0A8cqqFY6IaYKKpzjocb8C+ofod8XLmasXtc=;
-        b=nvaZh9hlICSlYCO42Ol602qZkCLAGTJ6bpV/9KfBvpGnb0Isi/KFdL3qyQe6gPbybI
-         +UzzNBuyStUxSBfRTQ1ru2d21gSP30diG2aLZ/Q8h9x/b1e8KcFnYvAXfCImIEWVg+zf
-         4jXfz4Vjy0BXgcIxAsixKfrmbrWYOWNjp+GbxNiCtN44kfi23wrtkfRZu8NDcx3RnhdV
-         n0NT5nhrG+TjpF5i+gotN/f4xef6yamegBKluD25j5Xdc/GVB85UKdiJfdQ2sQpWXhc0
-         XuuIOhj5osvWNDt9AwVoZS0WZANHoQD7NS3CghQ/XAGSoh2ohLHm20dz5kc1PrlRQbS5
-         G67w==
-X-Forwarded-Encrypted: i=1; AL+hErHLGpuO5xbuAYpqz1cnXAepAaqXiShSt5vewlH8M4w93AuFWEbp3+nVfJh4pMPWSvVPv6g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeuyNovDAHsB3kg/Rt729Fe4d0uZCQWAflRKZGXAf/7RKjS+iG
-	+0xiErx9RyaskBy9oxsevZgiD8gr0xy6v+E0VWjOl1l4PI3YmP+FLzhXGeYhRnSSqaqFE1ER0Fh
-	b7tgGo4K315uoU9s5MB6AKnHSbcrCNGBIqFS147vFXgZCjo1f+A8uIW16KT/Yg0adEK79DUl8AV
-	xfdkY24VfKwxfAKvdejDhdnEStRiw+QuLaBZpSdCramimFjGDsmyV3AyLFk3wMEjv4FN1npNd/H
-	RyUhRo=
-X-Gm-Gg: AZFdTZcP2lzBunWxzcxVf9LpanskPJJz9C2h7rO+8ehtev7IryxBXfD8DqQNuDMgLQz
-	hE8idJe66aN5fE0cMmjyMmaJfhtJ4Fx5/cj61QF6X7RUO5EjAFF0f89lZxBcqKKMBpRIgdBVRGe
-	CgJQ7nPrp49ljMHPSmw43f2RCJeaexLq8Fb/vbzSeGMZzAuOyAt+k6jU50rnDzs7Tgyjowc8d7C
-	z+KHlxZbouGJjrv7pLtu/dlTBKwJXB/b9uY4yFKVC1Uujg1YjA1TPhRCLkkYSXcav44LHG+82rZ
-	BXHJazGYNVsCBQVkkC4korYpkKU5hVk0HzuF+d4CrP8OvGdnbhAPPjJmngC+K9joab4ZG+FCEVv
-	FOVjjxox58fxAOpvzm+YQsWo3w+0p48X6Vwml76/419mpEov9Q7hSFfLrbvlt3tEMP3dhKycOWC
-	1PvK3RqbvJ9GQzCSbN3kH2BBr9KK7y6lgwWOhD8g==
-X-Received: by 2002:a17:90b:3c41:b0:3b5:cf2c:be6 with SMTP id 98e67ed59e1d1-3b8ba82bfc0mr540185a91.64.1796948669069;
-        Thu, 10 Dec 2026 16:24:29 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-125.dlp.protect.broadcom.com. [144.49.247.125])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bf0498bbsm175178a91.5.2026.12.10.16.24.28
-        for <bpf@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 10 Dec 2026 16:24:29 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c50c9af44d6so17346366b.1
-        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 16:24:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nc5RYnIE
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-384c78aa0dbso429432eec.0
+        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 17:33:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796948667; x=1797553467; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796952789; x=1797557589; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YOwZ+sVz7+b0r3M/b3KfBUMHhM0vkhQsVtw4Y4kQ9QM=;
+        b=Nc5RYnIEs9tp8Yu3pd9RhTSXJfqZaPGwukdSOxJgWLeMwdnxihqlNidPuMNsTTXPfU
+         0In0Igyxrb7DDSSBrOkT6qznGFttwuW9DY56VoK+kHqUPfmEVfGh0YhY2rbvNcyMVwdx
+         d7Eh+as1AiITmNjGlWSVX1UcJYbRYKp9m7/ZKvI0i4zhFzLIVIsxjm85CzhhC4Ekswso
+         HJ06fDYr5ZWvtPTLa6gAOJOfrFIK0qF2yBVntgZQD6BDWQ32HTjivHmgjS+lqFycOkWV
+         q0x9VSIvVCpRF481GQwInpD9DPmYmmz8eWms4u1s6SHB2AAUWfEYl0GRvsNV15avWfNp
+         y0Pg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796952789; x=1797557589;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7yEcz+r0A8cqqFY6IaYKKpzjocb8C+ofod8XLmasXtc=;
-        b=XmUGAljEKhdWbaLVDVbfy9thB/36LuF39lXuYh9M/953tjkCbgmr4+O9GNm403M+Tj
-         v3Ey+PcRBgKhlgQDDjcZKU5R1wW+WyebxRCugn1GJeUqsPom4WP5qev7ogxezZNCUX15
-         5w1R6YXkeYSxzVD6BAUe+j/wnlM4nh96ZPNlw=
-X-Forwarded-Encrypted: i=1; AL+hErGbEWYcqFirwGTFVzS/vCL6LEYMXKwkUa02pVWJ8DLRHyU62Up1qqJgrOdjlZ5NhMt+nkQ=@vger.kernel.org
-X-Received: by 2002:a17:906:4fc4:b0:c55:a2bc:f847 with SMTP id a640c23a62f3a-c55d6f1110fmr3781466b.0.1796948666990;
-        Thu, 10 Dec 2026 16:24:26 -0800 (PST)
-X-Received: by 2002:a17:906:4fc4:b0:c55:a2bc:f847 with SMTP id
- a640c23a62f3a-c55d6f1110fmr3779266b.0.1796948666604; Thu, 10 Dec 2026
- 16:24:26 -0800 (PST)
+        bh=YOwZ+sVz7+b0r3M/b3KfBUMHhM0vkhQsVtw4Y4kQ9QM=;
+        b=YoAlAUAjZSsAKevb896Wlz2fNXOtbRkx7Wwouo4j2AjqM1LvXvQLPOtlNY0isk837Q
+         GbOJgzimBipf3+CQ4qSKf3pj9ccC5bpudj7RTBzmzRO3WMKtgg1oy6mmHGmoTpkCOLUf
+         HQnCDl54+xwCPA9stz3NrmarECp6KipK4DOseVAKMr7zeSP9gUKH6yZ42yrM6msIixPn
+         8JyjU35BoPAGKufwFOoaSXcvQ2qEpEVIQrG4jCMAcaMLvwlnjw7v78x3nhLdnVkjMhWb
+         BsUZvoIHwV+PbGB+lgO6AJhIl60xqtzhamDHQLt5yMmq1G36el8oFwW5i9Rl/0eLvvJa
+         7YBA==
+X-Forwarded-Encrypted: i=1; AL+hErE6fsdK6W4jsb+orOAywxoZhrTe/5hRQfUO89giDnDQsFFv0o/MDBReoTntlpgesCIqNDo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOkdcZv3zD1+Zth6gAdNgFr37y3I3RmtTshn2Bp5h1YJbZ4HlV
+	5wNMdOTO0cYrtq3So10lHn+WhwEwmjokNyuq6Iobmp1ZWY9RxCxSYF5jQxOlhV9D9XXTlkh+BRt
+	zLTHZatOv0vf5eg==
+X-Received: from dyblz41.prod.google.com ([2002:a05:7301:1629:b0:36a:209:2e4])
+ (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7300:ca1:b0:386:acf5:b4b5 with SMTP id 5a478bee46e88-389e3639548mr985784eec.23.1796952788215;
+ Thu, 10 Dec 2026 17:33:08 -0800 (PST)
+Date: Thu, 10 Dec 2026 17:32:12 -0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -97,154 +75,147 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261210165050.3047125-1-bjorn@kernel.org>
-In-Reply-To: <20261210165050.3047125-1-bjorn@kernel.org>
-From: Michael Chan <michael.chan@broadcom.com>
-Date: Thu, 10 Dec 2026 16:24:13 -0800
-X-Gm-Features: Aa3M54rq900A85h73_w5GiydI3TYYqemxY728kqTq-wEJ9O3pLfE-gCwUIstMKU
-Message-ID: <CACKFLinvtg0NjUgg45oar3uTnwCnypH=LCvf2uyUf_sGRDxGZQ@mail.gmail.com>
-Subject: Re: [PATCH net v2 0/3] bnxt_en: Fixes for queue restarts
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: Pavan Chebbi <pavan.chebbi@broadcom.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	John Fastabend <john.fastabend@gmail.com>, netdev@vger.kernel.org, bpf@vger.kernel.org, 
-	Stanislav Fomichev <sdf@fomichev.me>, Ajit Khaparde <ajit.khaparde@broadcom.com>, 
-	Somnath Kotur <somnath.kotur@broadcom.com>, 
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>, Simon Horman <horms@kernel.org>, 
-	David Wei <dw@davidwei.uk>
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="000000000000fcaa18066250b668"
-
---000000000000fcaa18066250b668
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211013215.2443888-10-wusamuel@google.com>
+Subject: [PATCH v5 0/8] kallsyms: Add KALLSYMS_QUERY_BY_NAME and
+ KALLSYMS_QUERY_BY_ADDR ioctls
+From: Samuel Wu <wusamuel@google.com>
+To: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	John Fastabend <john.fastabend@gmail.com>, Luis Chamberlain <mcgrof@kernel.org>, 
+	Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez <da.gomez@kernel.org>, 
+	Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
+Cc: Samuel Wu <wusamuel@google.com>, kernel-team@android.com, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-doc@vger.kernel.org, bpf@vger.kernel.org, linux-modules@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 8:51=E2=80=AFAM Bj=C3=B6rn T=C3=B6pel <bjorn@kernel=
-.org> wrote:
->
-> Fixes for bnxt queue restarts, which upstream does when TPH moves the
-> steering tag of a queue's IRQ, see bnxt_tph_update(). Patch 1 stops a
-> restart with XDP from resetting BQL of TX queue 0, which crashes in
-> dql_completed(). Patch 2 stops it from allocating aggregation rings the
-> device does not use, which makes firmware refuse the next ring
-> reservation. Patch 3 returns the fragments of XDP_TX frames that are
-> in flight when a restart frees the TX ring.
->
-> The test machines have TPH enabled but no ACPI steering tags, so IRQ
-> moves restart no queue. All three were reproduced on BCM57504 NICs
-> with a test-only debugfs hook that restarts an RX queue the same way,
-> and are fixed by this series, also with KASAN, kmemleak and lockdep.
->
-> I found these while adding AF_XDP memory providers to bnxt, which
-> restart queues on socket bind.
+/proc/kallsyms is the primary interface for userspace to query the kernel
+symbol table. However, resolving even a handful of symbols or addresses
+requires reading and parsing the entire text file, which is often several
+megabytes and takes thousands of read() syscalls.
 
-For the series:
-Reviewed-by: Michael Chan <michael.chan@broadcom.com>
+This series (rebased onto vfs-7.5.procfs) adds two ioctl() commands to
+/proc/kallsyms:
+1. KALLSYMS_QUERY_BY_NAME: Finds a symbol by name, or by prefix with the
+   KALLSYMS_QUERY_NAME_PREFIX flag. The default is to search vmlinux
+   followed by modules, but userspace can specify a specific section with
+   the optional query_module. Each call returns one match along with the
+   match position, such that subsequent ioctl() calls can continue with a
+   (position + 1) call.
+2. KALLSYMS_QUERY_BY_ADDR: Finds the symbol that covers query_addr. A
+   caller that needs an exact match can compare input, query_addr, with
+   the output, sym_addr.
 
---000000000000fcaa18066250b668
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+Both commands fill a shared struct kallsyms_query_sym, with fields:
+address, size, and optional name and module buffers. Buffer lengths are
+in/out; on -ENAMETOOLONG the required sizes are still returned. As with
+the text file, return values adhere to the same permissions (such as at
+open() time), otherwise the ioctls fails with -EPERM.
 
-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
-DPVtLUtep/P3evQuAtTQRaKedjamBcUpJ7qUhBuv/Z07LlLIlB/vfNSPWe1V+njTezc8m3VfvNEC
-qEpXasPSfDgfcuUhcPR+7++oUDaTt9iqGFOjwiURxx08pL6ogSuiT41O4Xu7msabnUE6RY0O0xR5
-5UGwbpC1QSmnBq7TAy8oQg/nNw4vowEh3S2lmjdHCOdR270Ygd7jet8WQKa5ia4ZK4QdkS8+5uLt
-rMMRyM3QurndiZZJBipjPvEWJR/+jod8867f3n0CAwEAAaOCAd0wggHZMA4GA1UdDwEB/wQEAwIF
-oDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3Nl
-Y3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEF
-BQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1Ud
-IAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIB
-FiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAy
-hjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJAYDVR0R
-BB0wG4EZbWljaGFlbC5jaGFuQGJyb2FkY29tLmNvbTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNV
-HSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAdBgNVHQ4EFgQUJbO/Fi7RhZHYmATVQf6NlAH2
-qUcwDQYJKoZIhvcNAQELBQADggIBABcLQEF8mPE9o6GHJd52vmHFsKsf8vRmdMEouFxrW+GhXXzg
-2/AqqhXeeFZki82D6/5VAPkeVcgDeGZ43Bv89GHnjh/Vv0iCUGHgClZezpWdKCAXkn698xoh1+Wx
-K/c/SHMqGWfBSVm1ygKAWkmzJLF/rd4vUE0pjvZVBpNSVkjXgc80dTZcs7OvoFnt14UgvjuYe+Ia
-H/ux6819kbi0Tmmj5LwSZW8GXw3zcPmAyEYc0ZDCZk9QckL5yPzMlTAsy0Q+NMVpJ8onLj/mHgTk
-Ev8zt1OUE8MlXZj2+wgVY+az2T8rGmqRU2iOzRlJnc86qVwuwjL9AA9v4R13Yt8zYyA7jL0NiBNP
-WaOSajKBB5Z/4ZVtcvOMILD1+G+CVZX7GUWERT9NRXw/SyIEMU59lFbuvy4zxe3+RbOleCgp3pze
-q8HE2p9rkOJT3MkCNLxe+ij4RytIvPQXACsZeLdfTDUnjeXCDDJ9KugVhuqMelAZc4NissPz8FOn
-2NK++r5/QamlFqYRhsFxSBIvhkh2Q/hD3/zy4j17Yf/FUje5uyg03FblSBOk2WYpRpXEuCpyn5pb
-bYVIzfhQJgwGfO+L8BAeZIFjO1QL3s/zzn+RBlTl4wdDzh8L9eS+QEDhMcSsqb4fFRDbsoVuRjpx
-R5MunSUzk4GcmmM19m7oHhPGeKwIMYICVzCCAlMCAQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UE
-ChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMfR2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0Eg
-MjAyMwIMZh03KTi4m/vsqWZxMA0GCWCGSAFlAwQCAQUAoIHHMC8GCSqGSIb3DQEJBDEiBCAHXWW3
-MbtVZIlM0ATAt6w0gV/H0Bl9V/p1wQJL9X7FZzAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwG
-CSqGSIb3DQEJBTEPFw0yNjEyMTEwMDI0MjdaMFwGCSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEq
-MAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCG
-SAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQBNH6vzUpQLyx2buUTT5WHS7dLTuSPSryh36o0GZYFe
-Fd1eUbk/IQQYJoA2HIt89Dogj/Yf8NwWfttwt2HvEk5pQ+SvYrE4144c2ebKfTl2uFA4XvdrAwAq
-7Gq53EevJ2kqQuzhr/JFicfN0xfRI6OPu81tr9ypuzHut6foNYX6vkUt8HFY+Q7wl8ADcfiYPOGA
-kktwWVN7RZIoKeMHA+5qagemN+ce8Tz1ZFlDMpMge99IgWSgUfncQobpUp+PO1wYxqX3YrNJr6Ye
-AtV+hKVv5ZNxLfI4nQVhi0CEhpk9meNmzXVBMsWT0lPUQH2cG8KNzK/0KPElTohnG8ivhRa3
---000000000000fcaa18066250b668--
+For version compatibility, each struct carries its own size, so the
+command values do not change when the structs grow.
+
+1. libbpf typeless ksym (8CPU Cuttlefish VM, BPF):
+   Metric                      Text parse  KALLSYMS_QUERY   Change
+   --------------------------  ----------  ---------------  ------------
+   Resolve 11 typeless ksyms   152.6 ms    4.41 ms          ~35x
+
+2. Perfetto symbolization (8CPU x86-64 VM, 175k-line):
+   Metric                      Text parse  KALLSYMS_QUERY   Change
+   --------------------------  ----------  ---------------  -------
+   Init                        131.0 ms    0.04 ms          ~3000x
+   50k symbolizations          28.6 ms     3.5 ms           ~8x
+   traced_probes VmRSS         15.0 MB     4.5 MB           -70%
+   traced_probes VmHWM         23.7 MB     4.5 MB           -81%
+
+Patch overview:
+- Patch 1: register existing PROCFS_IOCTL range in ioctl-number.rst
+- Patch 2-3: Add linear scan for modules and BPF JIT symbols
+- Patch 4-5: Add ioctls to QUERY_BY_NAME and QUERY_BY_ADDR
+- Patch 6: Document new ioctls
+- Patch 7: Sync new ioctl UAPI definitions into tools
+- Patch 8: Add proc selftest for both ioctls
+
+Per Christian's suggestion, this v5 splits out kernel changes for rebasing
+onto vfs-7.5.procfs (includes dependency patch 7 to sync proc selftest
+in patch 8). The libbpf and selftests/bpf patches (patches 9-10 from v4)
+will be sent to bpf-next once this series lands.
+
+Changes in v5:
+- Split out patches 1-8 and rebased onto vfs-7.5.procfs (Christian)
+- Adapted patch 4 to /proc/kallsyms's new file_operations
+- Added Andrii's Acked-by to all 8 patches
+- Patches 9-10 (libbpf + selftests/bpf) deferred to bpf-next once the
+  VFS branch lands in mainline
+- v4 link: https://lore.kernel.org/all/20261202001344.2721429-12-wusamuel@google.com/
+
+Changes in v4:
+- Added linear scan in bpf_kallsyms_query_name() and cond_resched() in
+  ftrace/kprobe loop (per bpf-ci)
+- Renamed functions and variables for consistency with existing
+  conventions (per Andrii and Petr)
+- Preserved first error in kallsyms_copy_sym_to_user() (per Andrii)
+- v3 link: https://lore.kernel.org/all/20261113221248.3535369-11-wusamuel@google.com/
+
+Changes in v3:
+- Add new and missing ioctls in ioctl-number.rst (Randy)
+- Split into two ioctls() BY_NAME and BY_ADDR (Andrii, David)
+- Add shared struct for both commands (Andrii)
+- Add optional name and module inputs (Andrii)
+- Encode size 0 in commands and keep the sizes in structs (Andrii)
+- Add an optional module_filter (Andrii)
+- BY_NAME searches vmlinux, modules, ftrace, BPF JIT and kprobes (Andrii)
+- Add one-by-one pagination for BY_NAME (Andrii, David)
+- Add prefix matching (David)
+- Do not return hidden BPF JIT symbols (bpf-ci)
+- Added module_kallsyms_find_name() as a separate patch
+- Selftests: report skips with a reason (sashiko)
+- v2 link: https://lore.kernel.org/all/20261023001603.560210-8-wusamuel@google.com/
+
+Changes in v2:
+- Replaced the BPF syscall approach in libbpf with the more generalizable
+  KALLSYMS_QUERY ioctl() on /proc/kallsyms, per Andrii
+- Added KALLSYMS_QUERY_BY_ADDR for address-to-symbol lookup
+- Added proc and bpf selftests and procfs documentation
+- v1 link: https://lore.kernel.org/all/20261009130708.1370675-1-wusamuel@google.com/
+
+Samuel Wu (8):
+  Documentation: ioctl-number: Add PROCFS_IOCTL_MAGIC range 0x10-0x11
+  module: Add module_kallsyms_query_name()
+  bpf: Add bpf_kallsyms_query_name()
+  kallsyms: Add KALLSYMS_QUERY_BY_NAME ioctl to /proc/kallsyms
+  kallsyms: Add KALLSYMS_QUERY_BY_ADDR ioctl to /proc/kallsyms
+  docs/procfs: Document KALLSYMS_QUERY_* ioctls on /proc/kallsyms
+  tools: Copy KALLSYMS_QUERY_* definitions to linux/fs.h
+  selftests/proc: Add KALLSYMS_QUERY_* ioctl tests
+
+ Documentation/filesystems/proc.rst            |   9 +
+ .../userspace-api/ioctl/ioctl-number.rst      |   2 +
+ include/linux/filter.h                        |  11 +
+ include/linux/kallsyms.h                      |  10 +
+ include/linux/module.h                        |  13 +
+ include/uapi/linux/fs.h                       |  58 +++
+ kernel/bpf/core.c                             |  25 ++
+ kernel/kallsyms.c                             | 355 ++++++++++++++++++
+ kernel/module/kallsyms.c                      |  57 +++
+ tools/include/uapi/linux/fs.h                 |  58 +++
+ tools/testing/selftests/proc/.gitignore       |   1 +
+ tools/testing/selftests/proc/Makefile         |   1 +
+ .../selftests/proc/proc-kallsyms-query.c      | 248 ++++++++++++
+ 13 files changed, 848 insertions(+)
+ create mode 100644 tools/testing/selftests/proc/proc-kallsyms-query.c
+
+
+base-commit: 9cf8c00eb41ff7cbedf3a3ee9ba77fd49d7dfb06
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
