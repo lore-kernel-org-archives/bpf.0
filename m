@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006686;
-	b=2cY3JVcsDaeAxI4Icgm4UTHjEPvXsyBa27aGWSZo0FH8uGWpAF2Kxd5i3vmOLgoKV3Pf
-	 mFOX9hz57TZSKoKi27I0GFPdyA8HM39YMFeZYaiZhmcGpqnPXCYFHYxgXou5GcJEarYw9
-	 m0TcWFlgakoM+gGppp3yDPKMqFq4CTKFxVWPevUekE1uPp1Aj/U0+qGGUQ3/rZ5InDbW8
-	 VfoBckCgCpYJDCYehPNOhRzi+C2j6XyzTQFgltfI8TO6bHcWKcnpLEmN+imkmims7XQNu
-	 cSmX7jhOua6qJMeojoHney4DoRk787az+jJz7yS25u7++x1vqKO5EASGi7Ind1Xuvlw==
+	t=1797006690;
+	b=qL7MfNXOT40rX5qgBtyPZc7CYjHNsCr9/zHAx58zHSju88WU/obhEH+ZWtRs50vsk2zt
+	 E54ICbmwkVa7+WypX4kFgX4QlHJ7k5BKCFDIJVhmFR3hjxvPhbhnwUOYCjitvW4g7rGOp
+	 TvkiFHABAu6lXetluylWr3ULEpfJXE9R5ubLbAjXf5hh+ueOwKqSavEq9twygz6sxPkWe
+	 vfVaN14ni6T4j7cXzm6CUxMdOq4qDMa5BG9eYU0aoUykE7oJWKaxLBwY5AQa24cqfp0iK
+	 2O6Mlzhj4a67sAL2pRn3IIiaPf/El/cD47cR2jq5I6Y8AVRPOPxpDUZog6Jfe7WMJGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006690;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=BZS1wjbpKL6rCdTTDB5l1ypudpKbQZwQNpCsM6EkjuA=;
-	b=nns7bJKpp8gFZ+jxtt4UwnQPwVEpYq2fTMGVscvdhCs/9N5zn0UzBu7ZQFdiOTbU0bsu
-	 G+HBpbcYfbzZXD2W3Az+fKAfAoq7Lp2azbsalpiwvQTo8U0Aer+HSOoZJBYDhLe/Pl96c
-	 4zOLCMC//LAJt9XrHqqqT0ALfYpmqmZa4Kie6ZOv2G+TQA7O6Jk5NF7IcQwJ234JB7lIS
-	 W6XXKV2nakpN+yH6lTK/0XM29XHm0sW4nekpUmzNwWf+kmoGYxu1S6Xh02OxnmZ8BHEsQ
-	 a/aiLEoaPAVDAZNvm9PsHqvi3qz1aMsqqOYdorGUWZUloRwRs3Zd14svadaWKQqa6RQ==
+	bh=NqKyEZO10bS0dX/2zedWy1zggWEkClZ6bp6cTsThc7I=;
+	b=Wo851+w22heXdDBUh5nE6FtFxpaxYaJ15uYdEwgZPIjlTVdnQvdF6hM1yfLJmtppBFiM
+	 cM3KVBrzVRGoMaTlVFaDrmUGkTlBT9NUVwKGFngG1ATeBbOp2u17WL7WGHdsJKWuyErMu
+	 M6jItdkuQaSYxDHj9CkxdkX2kG8HlVMaBzJh8de/KEq/t5jo6Hf6f7cVKPfQrrK8uirrb
+	 1iN/DCZggbey0X86pdpPtRtBFNbHLAKIB/NPVvvecUqHwV5k+Q4ViHjNjFTGtXEf05Dnn
+	 ghlUHYyZD7sV8XfugaPJ4Wfn+3Xl/318fJ9tpkt9g5ytNqp+05esDQra8HgZoHjyZlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Anetaf7K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xi0gumMh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EDE8606A325
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 16:31:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3635B606A31A
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 16:31:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Anetaf7K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A44B1F01562;
-	Fri, 11 Dec 2026 16:31:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xi0gumMh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 215601F01563;
+	Fri, 11 Dec 2026 16:31:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006686;
-	bh=BZS1wjbpKL6rCdTTDB5l1ypudpKbQZwQNpCsM6EkjuA=;
+	s=k20260515; t=1797006689;
+	bh=NqKyEZO10bS0dX/2zedWy1zggWEkClZ6bp6cTsThc7I=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Anetaf7KonBPzaTojj9Uj3fad7TtBBsCyqpjVRWBCT6690CJOClp1bylXOpfEULEl
-	 6vc+z7BnoLD6stJ9iyULcFaOsXCtRfSJht4i0xVLMGtQhLkf4t4KhSG/F6JC60nHvd
-	 mlDNNXJzNMMRW7A1DI2gapGAVBbL3ZiJGELWEVIx+Vp7y6CHO8M7TTqZjoZzgs8XyI
-	 /1cRTzQK91L333UBsUXzBa7OsRMqGck5T4itWOwmykJWGvxJlNHzv5UB8J8AxGvYTP
-	 nUg578VpgVEu0KVxkldqNdWpGIghxY74ZlI3DDJY8pLNhLo47RLWfW2sbS4gHiyDSd
-	 kPIR9gND0FV2w==
-Content-Type: multipart/mixed; boundary="===============2876063073487641536=="
+	b=Xi0gumMhTDSwTTRE9PrrUsueMue+pmI2URqRt4RgKaZemNaCSsB1m2uQzBf4iJTu9
+	 bM7afc2rWyjsC34eOW40gtPb8+s3M1bazhTepB0ma87L2IwUF+AhFL6xPG2Ad+NjGC
+	 nsweBi0Xf/6ElUkk2mRN/hWppReCbjFOUvFGbsukZTfGaBjAU2/jTA/MM1sLFi0n9b
+	 T8oJcgBatmJ+7P8vEMiFJmmAMh/z+pqbuyE7po5UJjMSRTa1rsE3+Dk3IV/Vn+tz3K
+	 nTAT4TIwLxu098OxK2Yc9amiwWokRxfO+GBSGEOisRlE2NAfcGOwwGY82Ui/F7SltY
+	 8ec+EwrvUzkFg==
+Content-Type: multipart/mixed; boundary="===============6934611910495304886=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,42 +49,45 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <59808fe126e92b679932ccadda8cbc75e7c04dd2b556ed20f4c8430688b37beb@mail.kernel.org>
-In-Reply-To: <0ba733cd6b577538a96aeb7a01e19743dbc321f7.1796973424.git.memxor@gmail.com>
-References: <0ba733cd6b577538a96aeb7a01e19743dbc321f7.1796973424.git.memxor@gmail.com>
-Subject: Re: [PATCH bpf-next v2 10/11] selftests/bpf: Fix stack_arg may_goto test for JITs without unwinding
+Message-Id: <721b3ae5ab73656596208b44fceb8c311c2cef0a3889b437d1376f24f31ff0b5@mail.kernel.org>
+In-Reply-To: <17d3b877820d993b91d1b404a9ad43cb6820acbc.1796973424.git.memxor@gmail.com>
+References: <17d3b877820d993b91d1b404a9ad43cb6820acbc.1796973424.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v2 08/11] bpf: Drop the unused state argument of sub_no_slots()
 From: bot+bpf-ci@kernel.org
 To: memxor@gmail.com,bpf@vger.kernel.org
-Cc: bot+bpf-ci@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Fri, 11 Dec 2026 16:31:24 +0000 (UTC)
+Cc: ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Fri, 11 Dec 2026 16:31:28 +0000 (UTC)
 
---===============2876063073487641536==
+--===============6934611910495304886==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> selftests/bpf: Fix stack_arg may_goto test for JITs without unwinding
+> bpf: Drop the unused state argument of sub_no_slots()
 
-TL;DR: Commit message only: the Fixes: tag points at a commit in the same
-series, so its SHA may not be stable. Consider folding this into the patch
-that added the test.
+TL;DR: Commit message only: this pure cleanup has a Fixes: tag, which could
+get it picked up for stable. Suggests dropping the tag and noting "No
+functional change."
 
-> selftests/bpf: Fix stack_arg may_goto test for JITs without unwinding
+>     bpf: Drop the unused state argument of sub_no_slots()
 >
-> stack_arg_may_goto_timeout_in_callee expects the callee to be cancelled
-> when its may_goto runs out of time, so that the tc program returns 2 and
-> the packet is dropped. The test is built for x86-64, arm64 and riscv64.
-> The riscv64 JIT supports the timed may_goto and stack arguments, but not
-> bpf_jit_supports_unwind(), so a subprog cannot be cancelled there.
-> [ ... ]
-> Fixes: 16a4ef70ff73 ("bpf: Cancel the program when the time of its own may_goto is up")
-> [ ... ]
-> Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+>     sub_no_slots() takes the verifier state that made a subprog lose its
+>     hidden slots, but never uses it. It only sets the groups in no_slots of
+>     the subprog. Remove the argument, and the part of the comment that
+>     describes it.
+>
+>     Fixes: 61b90f8c27ec ("bpf: Let hidden slots follow what a subprog does for its caller")
+>     Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-The Fixes: tag points at 16a4ef70ff73, which is part of this same series and
-added the test being fixed.  Since that SHA is not stable once the series is
-applied, would it make more sense to fold this change into the patch that
-introduced the test and drop the Fixes: tag?
+This isn't a bug, but this change does not fix a behavioural problem, so
+should it carry a Fixes: tag?
+
+The unused parameter has been there since 61b90f8c27ec and the patch makes
+no functional change.  Stable and AUTOSEL tooling select commits by that
+tag, so a pure cleanup could be picked up as a fix.
+
+Could the Fixes: line be dropped and the message say "No functional change."
+instead?
 
 
 ---
@@ -92,4 +95,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48823654858
---===============2876063073487641536==--
+--===============6934611910495304886==--
