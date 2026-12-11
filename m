@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796969569;
-	b=LI6M94nvkY8zMNDlx19Da1KLxz/s+nTGcbnnp3rF01UMUXxUalhkDIdIlimIuBUbBam6
-	 HM4FenQ1RR3ZWTR0sAE9EDK9N3/DUtfnlXU/EhXalelb+zOKttpVSI50lp1nW4Hl4sypi
-	 C7PSXacWkAcE60NIH0FYs5IPtCSw1E6XSq3F3zlPV+BqdZv+SpbAob/45/fIQFjSHu5d3
-	 4XNYtU3NSVul1lYPuGkliS78uhIo3OvI88IVSMLMbxOF1TwHA2GLx2yf4yoLHWxizhGU9
-	 UxfmP2DnEysRAmMlJRoZ0DVmeRIW6aTCIACAgxbGQkS1nCF7VrQ5Sg/xMPO9tQrWOjw==
+	t=1796970557;
+	b=VHj04sX1h1J6I/FYLDYZXkHkmvepVzxqx6VHtfcG5gBCCRfblyMsoWR/DZyImD+MugrT
+	 mlyPTXp47Tvh92+WhiZ6k/Xu/q1WSU6IlDWwJNvml4Pg1Luf/eYuP70Zi4aWZPl+rC4Ci
+	 d79C6SwH87SqKGq+TecRDSxJmoKUCZYkTj/rUhVcoWg/QqcCgUpQggfFnMSrpeOvM6b8g
+	 UZHnCK3cWPgI9rCYdbh08b2UtKOWkwRPpj3b95NYSw4cl2MDKAiv/sAZ8x+8ootLXqvbZ
+	 ITTPx6EsUQ6OoIcq7ZwgoerUKLIyI8zvSfvzUiDCIp61jq+zpuMqdiOh/7/90RnZSnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969569;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=AgRKjrYHR3lsdUFuHzAL356pkQkAcb8Nybwcp/id9ow=;
-	b=11OA0soPfk5SLb6SNQZyXd76fHPE7JY3WQULyMzfq5QhLV1AG9rG2KblAdEF3NFHgkdc
-	 FFQl2kMju0nGg9yocLvrMxqlJFRpgwR6pQZR+tmz21rHWLUFqTPod2LBI5APSHCenReBV
-	 WNWscJezg9GCk63c89rR9UtD2RpV2JX3aKz6zDmoaQxE8+6x2+6YWmksgXum7UcdgepZS
-	 c95fPqpMhk8bXmFtL0hYNg8SCBZzAP8G5rsODn5Og23Ynhz7CRMLeXHGtc5DZk6jwYALh
-	 WbnT0W+BvTl7ev8Y9/r2HYVI5H4vs30H682HjizcwmWJ7lulS9zoxmGWxniH8ZPWdHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970557;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=S91KT5EMV8Qnup3OJMOMqWGLgSug+fxFow/jlujUbOQ=;
+	b=Halx47HwacAixunZdV4EedSetd1x7sL3ZI3HL+4q9YS0JO7lrsperViIaXLfp26ePA6J
+	 1HwfhEHedVqdxlsYRCERMzXsVl7J4e/Qg4lSdseDa34ljKvkfeElN54OdaihDToQNOyuX
+	 IRliOG16YpIo2ckXhPmLv3quRabWUoigaVgBnvURYMEZT1Tq7yfeMtwH/ifhMdZ1P++bo
+	 7q/Ubxydti2snC7dG1WiysssX1rrmWQXtvhuykXF6kfoTXyz6FsqK0WR8x+R1tkBxO8vw
+	 2qmId2ZRqZ4sxyg3YJHCGQkw1FmkF6AVn0EddB+yruDyfxZfqswDTZWQ2JhYDPufU0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bT2BM/0u";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nSf/z7xr";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BEA7606A698
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 06:12:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6887E606A680
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 06:29:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bT2BM/0u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D368A1F0093B;
-	Fri, 11 Dec 2026 06:12:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSf/z7xr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 837FB1F0093B;
+	Fri, 11 Dec 2026 06:29:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796969568;
-	bh=AgRKjrYHR3lsdUFuHzAL356pkQkAcb8Nybwcp/id9ow=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=bT2BM/0uP7BntgnCiXoqKvKcn06LtPPu8pFA/tza59ehP/HeSgRTuIN0V0bnr78CT
-	 gsHAv8IyDVpH0zJk0rWyz/PYl39zgDlMhy+Y/l5rROPwTDdfIP6DpL1vy/ov/Xzeb2
-	 cMt3gU9hOSC2nCgRVuqCjqhvz0mbW5hf/bMRlzf8ztKGs6UZ3f8XxIQhnb4VAiEdKy
-	 qBow186UqqXy3ZovJjBxoyHZS90er9niqEAFENYjJXCeFMhiL7ojSJGjnCWsEL29h7
-	 Oyi3xG69Nd0QoEgupHQlTBTAziKCRjgSdQF2jGhlDKtNW0f2xYYsJ0j1nJE9Hmns4p
-	 YjJn4E59cfblg==
-Message-ID: <sashiko-outbox-262638@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v1 12/12] bpf: Let a landing pad make 64
- releases
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <1dece004eb013f52a057998f1388c53ea2adeed9.1796968068.git.memxor@gmail.com>
-References: <cover.1796968068.git.memxor@gmail.com>
- <1dece004eb013f52a057998f1388c53ea2adeed9.1796968068.git.memxor@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796970557;
+	bh=S91KT5EMV8Qnup3OJMOMqWGLgSug+fxFow/jlujUbOQ=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=nSf/z7xr+uXcQ3kMkCcR5ZtEoN06aGpaf7v0n7nVH6sWGOm3+6i+OOlFC8pca5Zja
+	 jrooyew72UmaZukL7HFx2ewH6F07SsvClZUOoatpSgdfSKkoq+9W9+vy1YALkCgw+Y
+	 SpxWITsInH1jiAymWvhFI+q3uQsH/EaJuklm7SQCDOob8KGUDzDwuLWNPYE5Nss6TE
+	 3qHL1+q5Fnw8H2OajMba/vnE7S2BAKTZjYgt1La4Kr5u4GwbecHY4djo79tqFpe3cB
+	 ym4h7yaYsogpf1OC4kCtWoGSBV7nitkWqZYbw4anb/D3IdCBijrmTeFhu2l3jc4eJa
+	 Rk4GDNO4kk9uw==
+Content-Type: multipart/mixed; boundary="===============4431527113583327767=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,71 +49,79 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 06:12:48 +0000
+Message-Id: <7173bcd2e8bfc9ee0922adeb99630165f44c1d1b69d2aa6c5e48b7409460bcfa@mail.kernel.org>
+In-Reply-To: <bc4323c2686c263da4552f092ce038f1b7a534a2.1796968068.git.memxor@gmail.com>
+References: <bc4323c2686c263da4552f092ce038f1b7a534a2.1796968068.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v1 01/12] bpf: Ask for a hand-over when a frame holds too much at a call
+From: bot+bpf-ci@kernel.org
+To: memxor@gmail.com,bpf@vger.kernel.org
+Cc: bot+bpf-ci@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Fri, 11 Dec 2026 06:29:15 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] bpf: uncharged O(N^2) loops in visit_refs() and unguarded
-  scan in put_before()
---
+--===============4431527113583327767==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 47b94a5e053145b1a5d36fab4aa9a5090cde73fd
-Author: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+> bpf: Ask for a hand-over when a frame holds too much at a call
 
-bpf: Let a landing pad make 64 releases
-
-This commit raises the maximum number of releases per landing pad
-(BPF_PAD_MAX_ENTS) from 8 to 64, moves the ordering bitmap into
-struct bpf_pad_ent, dynamically grows plan->ents, and optimizes
-order_ents().
+TL;DR: Comment nit only: the env->ref_conflict comment in struct
+bpf_verifier_env looks stale, since conflict_of_ref() now also returns true
+for BPF_CONFLICT_TOO_MUCH. Not a bug.
 
 > diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
-> index 59759bb75b8f0..4ed9cd9c46afc 100644
 > --- a/kernel/bpf/pads.c
 > +++ b/kernel/bpf/pads.c
 
 [ ... ]
 
-> @@ -1185,13 +1188,15 @@ static struct bpf_pad_ent *add_ent(struct bpf_pad=
-_plan *plan, const struct bpf_p
+> @@ -2751,13 +2751,16 @@ static u8 plan_needs_slots(struct bpf_verifier_env *env, const struct bpf_pad_pl
+>  /*
+>   * Is the pad of @plan impossible because of a reference, BPF_PAD_GROUP_REFS: no location holds the
+>   * pointer, or nothing tells whether it is held? 'no_place' is always about a pointer. Otherwise the
+> - * reason is that of the first release at which settle_plan() stopped.
+> + * reason is that of the first release at which settle_plan() stopped. A frame that holds more than
+> + * a pad releases counts too: it holds one reference less if its call hands a pointer over.
 >   */
->  static bool put_before(struct bpf_pad_plan *plan, int a, int b)
+>  static bool conflict_of_ref(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan)
 >  {
-> +	struct bpf_pad_ent *ents =3D plan->ents;
 >  	int i;
-> =20
-> -	if (plan->before[b] & BIT(a))
-> +	BUILD_BUG_ON(BPF_PAD_MAX_ENTS > BITS_PER_TYPE(ents->before));
-> +	if (ents[b].before & BIT_ULL(a))
->  		return false;
->  	for (i =3D 0; i < plan->nr_ents; i++)
-> -		if (i =3D=3D a || (plan->before[i] & BIT(a)))
-> -			plan->before[i] |=3D BIT(b) | plan->before[b];
-> +		if (i =3D=3D a || (ents[i].before & BIT_ULL(a)))
-> +			ents[i].before |=3D BIT_ULL(b) | ents[b].before;
->  	return true;
->  }
+>  
+>  	switch (plan->conflict) {
+> +	case BPF_CONFLICT_TOO_MUCH:
+> +		return true;
+>  	case BPF_CONFLICT_NO_PLACE:
+>  		return plan->no_place;
 
-[Severity: Medium]
-Should put_before() return early when (ents[a].before & BIT_ULL(b)) is
-already set, and should bpf_pad_visit() or visit_refs() charge env->cost
-with bpf_add_cost()?
+This isn't a bug, but the comment on env->ref_conflict in struct
+bpf_verifier_env now looks stale:
 
-put_before() maintains transitive closure, so when ents[a].before already
-has bit b set, the loop is a no-op.  With before inside 128-byte
-struct bpf_pad_ent and BPF_PAD_MAX_ENTS at 64, a repeat state visit holding
-64 locks runs up to 4,032 strided reads and redundant writes.
+	/*
+	 * The last pass with an error had a landing pad that has no location for a reference,
+	 * cannot tell whether it is held, or can call nothing that releases what the frame holds,
+	 * see bpf_pads_note_causes(). Only then has try_more() more to try than a hand-over.
+	 */
+	bool ref_conflict;
 
-Raising BPF_PAD_MAX_ENTS to 64 also scales the O(N^2) loops in visit_refs()
-by 64x on every state visit via check_arena_site() or unwind_frame().
-Beyond the two-pass held_ent()/match_ent() and lock-ordering loops, it runs
-an unconditional nr_ents * nr_ents child-ref loop (up to 4,096 iterations).
+note_causes() sets it with:
 
-Neither bpf_pad_visit() nor visit_refs() calls bpf_add_cost().  An arena
-access or unwind site holding 64 resources pays only BPF_COST_INSN (128)
-while doing thousands of scan steps per visit, undercharging env->cost and
-degrading verification latency.
+	env->ref_conflict |= conflict_of_ref(env, plan) ||
+			     plan->conflict == BPF_CONFLICT_NO_RELEASE;
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796968068.gi=
-t.memxor@gmail.com?part=3D12
+and conflict_of_ref() now returns true for BPF_CONFLICT_TOO_MUCH at every
+site kind, not only at calls.
+
+A TOO_MUCH conflict therefore also enables take_refs() and the take-back in
+try_more(), so "Only then has try_more() more to try than a hand-over" is no
+longer accurate.
+
+The comment on conflict_of_ref() was updated, but this one was not.  Should
+it mention the case where a frame holds more than a pad releases too?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48725723569
+--===============4431527113583327767==--
