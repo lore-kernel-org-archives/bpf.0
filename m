@@ -1,98 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797022821;
-	b=YRA2KXSfqwbOPyb4EyAJH7d8tgKOaAzTugLeXicbakNsphCormTu1g2JpmlNQxzkNrUS
-	 Ut9tUylDjuR5HjNMZn1g0Ribw3ggGdpaeQGP19FLo/h8uHzJUaKPsV1XY1UWM0ORL7r5S
-	 3NYPeU4SqM2UjfLHqFXn9lpDdWh7mkPgNYH94AFAiQpzX+K2kgHPnF/NaLYSdsszNnaxL
-	 IYDSRnc2NS/YbXv/h2VHLRpO6BJYC8Jau7h1+al0LSySJUlK4jMxSjvGz71isiMKUFZJ1
-	 6kBv20kHU/dZWxQyP+bkb6hjm9nige3O8pXmNMKeEkgnPo6POwZLlOH85xBwVJ1l3FA==
+	t=1797022913;
+	b=pDhZIlA7OW4LizKHVceJ8B0TauoR4KHq+Ap6zzmuboczpfuZmpJWUo2BVCq/k6L/Kwd4
+	 c/iRn/fUIxj13atz/GrdpaAPGQXtSzMapQIiszujLk44OINcAKJEqIqEX9qjniKnD5bvJ
+	 R7kNYG4XjplhZ1V6FZ12Emsd6LLBXJjoJCDK++cV6V7G6ef1FV/BV15A/ynrHeZ0hGyyq
+	 NMHgvuAoQbGG+fEsOoOvVYc6uOTLXVeJkXP1pkVJqCYf0FTRLjZBE2YFX4XF2u1r+tkA7
+	 q+Z6u4JdnqYsTGjDX2Aw5uRd4SHugfeYsThaEqDeSrpvIT3ryRKwhPBUUADAcsqd83w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797022821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797022913;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
+	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
 	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=EyDw87OZa0qXaT10HCoLDAqnvxCNznVis3j6bgY/vWM=;
-	b=kUsGDstwyAJYgScdR6ZYp5d7Ubmabywd+T81ZTfqhb0v49Wf7Zk07dxhJKU7+s5Vq0m+
-	 XyuLtDjajUGgQ9oyKYDIncgXnSre+pdWhF3BH3yasGvuq2fztyrUA25CjpRBtk3UiW4e8
-	 PRHYCJ6Z8qelDWIxEq4n0Hay06+bl1mu6qcp519C3VO9lQ17PyL90tTuERKcHXJovsXKR
-	 dfhHoICFXlyaVLD/iRTpYX97Wb1JrxEjCwPfInn3kvcr9rEF3USIO7q3LhO9lGmFdukG3
-	 CSNsYA6m9PjW265wv2H5Sb2UjKYjqpaquGO9V0ozvTx1w4AFO6pm89C6U5ovjby4Ctg==
+	bh=nTKwHOTw6KYIUHvF8ALYcYh7ayaT9JcO0TL/7ZlORvA=;
+	b=hh/JAbwaBjhP3aLby5JeyrHkMhYhG426eT/YSgUmW4viaTOq89fn3JhkAVYCm6JYALWq
+	 Vkr4S3rKS/TI79avtJMtg7JUU0fSZQsXoSm94ABHI5MMGaEn/udtKbvklTyds1/fKfGqm
+	 P2Jd/A+85akFQ6IQY0oeAZkxcQUaVSokUnRFe/WdgQFHGssSvOaQuGrV8a1Fw0P/QOJVE
+	 T3pGGdJNRVB7p6uRQwgs8URbf/5Aeo+9H1/iw8G9eAilPVzJ85YrOeP9NxbYC0/++SNuH
+	 xcLIB6cPnuYs2Teq3aI9CTBvT3DTUkxIm11kiRS+LK9pzlFY/xpbv+J148Ut2Gk0b8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WPpdKfAh;
-	arc=none smtp.remote-ip=209.85.221.180
-Received: from mail-vk1-f180.google.com (mail-vk1-f180.google.com [209.85.221.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZsU232lV;
+	arc=none smtp.remote-ip=209.85.221.174
+Received: from mail-vk1-f174.google.com (mail-vk1-f174.google.com [209.85.221.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F06606A32F
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 21:00:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78F06606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C51606A31A
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 21:01:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97C51606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WPpdKfAh
-Received: by mail-vk1-f180.google.com with SMTP id 71dfb90a1353d-5f034f191cbso747452e0c.1
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 13:00:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZsU232lV
+Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5f01ca4b3d9so460057e0c.0
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 13:01:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797022820; x=1797627620; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EyDw87OZa0qXaT10HCoLDAqnvxCNznVis3j6bgY/vWM=;
-        b=WPpdKfAhRN2IjmGGa2TkAgFMdt5fGLuq6t2sKvxZ8ME/S9dXi3nEU1CSetyctS1a55
-         62BRVblUbuzpmDMflTx6SHQhlAGbXm9itCyFz9AZ/RanSt9n1EBUEppQpIU2Raw5Hsnl
-         DAN5+Er769FpLxOwFpDtjBVfoF3ttoAV0mIgF86IeIzH/3D/ZDpkmX0HnJexhVavUANM
-         4oBhJaws7/uWY4Ol2m1K5zULVs5JX6TKlrNbhzCcTaoTLqaZHZg/4xsUUC8GB5oWWngj
-         qugMIiPge51dx1RrGOGvhw0pKYvw70mauOiOYmna+a99/wG/vuc+0VQTsn5gcXjHnsOh
-         R0qQ==
+        d=gmail.com; s=20260707; t=1797022911; x=1797627711; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nTKwHOTw6KYIUHvF8ALYcYh7ayaT9JcO0TL/7ZlORvA=;
+        b=ZsU232lV8NfDGUQX03V96IyyLW98rOM0lxhCXPnnwC0MGILjYiRwv2pVpdnKI5CLPz
+         ikkN7JnNNIAY6zyOycx4EcqvRT9WKUTxkPBXJNci82fE6+UJOvyNXx2uLaOzlfxbsO6O
+         68Mi4+lQ1XSxqbVs/lpDUfXxMMH0wetXKS+ts6TSSUH/ssjk+M4wPR7256d7XmBf7A7Q
+         qQbD7njhTNrKwKPNuiwyY4iAPeFYjZ0Leo4o+onnEprR4CrX0+BQ+QZE5sQswwbCzpd4
+         i1/CcnMETRJ0k6jqE99NXb3SS8ZlzJkguw+1ixH0GK0nVKobjFoKk9mWnvCp17O9huSq
+         auEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797022820; x=1797627620;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1797022911; x=1797627711;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EyDw87OZa0qXaT10HCoLDAqnvxCNznVis3j6bgY/vWM=;
-        b=jEyiVZr7yo+ODS6jq/jZ+GZ/qkumOwQCCZ8Uv4KmlGye9CF+5+SmzFoGsUGrLsXJIm
-         YaIOOPSAmp3SKG3xPMxYga6q4zae2apd3Ma4aOR/HpkPe4Unu9jZUFqnBQZtS+UYsaI7
-         cpWqb+39EaqZn3mwCGDKWbKH05zaf77m1bZOQjrhonxBM3e/Q3yMxKdjbBVacy/fG7Lx
-         dyGdV9L7GEXt4LhJAp00uNYRZWFWcWqJk6FSvoMgYwSDaF0zKvZuAhus2gqqQu+xRlWD
-         VcyLikRV0dLgEEe5gYQCIOEBKrsF+pYifpk+UXbxvKo0IcjuSGWk9fISChb/A0wHYR0h
-         We2g==
-X-Forwarded-Encrypted: i=1; AL+hErGZaMIK+is3w4Fpo0In00E308aFmpsKqhoeWtaGYPPnVNnjx/3xHYX7AKTO6KgrJHHK1nI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGE6pRihg6IspUwsOeTiOMSO3CXBqKOriFRvTNw4xhDj0yGsauI
-	DJ1Yh1gTRxrBm7bmwIH0oe43gbD2ye3dl2A/WquS+12WCwN7s1SAUYzM
-X-Gm-Gg: AZFdTZeJWjyBj1tZ2vECnGTI/9Aqjm6uH+mSWNNu++93AvumAkxTMJqZxnm6n858C+a
-	ZwGnv6AdN6gdpfMMYBeeWqQEXqJ9vv70FjxEwkyG++xA56ZEaH6Bew2fQ7bTG6Ol/pRCbB/CM5S
-	HqEVgr3DD32weJ+PclId3PKTZKb2RuqRUnza4is8fPiNlLK8zUlGfuAnQQ5a8zf7BcI0vKWqMfS
-	TJiZhYEpY2ZCs6ktTrFadz98SFpYiiNDfm9BlG51kiBW9jg700lCSpm8DelBBRhWypw/+EPUR1k
-	PIrY/gkR6PnvRO63ASjMTS4dIgspEHYNGX3mH26ODZNuqC4jS3zsw8VCAUV3adZGzg4ApDp5cTl
-	Q99GnndmVEnndt+QVpel9fLuur6yL6ROM5KEuE0fzf3M3t+K0Y+kvFGNiazJEZiS9Zj7QkzPmdy
-	pt26qlfiJyWVWn3wAfoqviT+kTc/SvYksjGrB8ydaXXnaCh4htpul8hXcSBq29hktRvoWHwSiCM
-	27fyaoiD9daOidR/1EUr45axp65i0StnQlEqbqM9lY8wpk3Psgb7yDoI4eqxFNW0qdm+ytNwHRy
-	c/XvgTy3FjquzysGx/BK8XXlFpbTn/tEMzodc5IP5/CpPgC0ofXwyh9I6NOqNnOlCC6CTkr8XQQ
-	pOiPWsRuBko/JMkw3XmJrx8/G1pAjBgfpRw==
-X-Received: by 2002:a05:6122:1d05:b0:5e9:5e79:aa5 with SMTP id 71dfb90a1353d-5f17cb6d8e9mr167642e0c.7.1797022819910;
-        Fri, 11 Dec 2026 13:00:19 -0800 (PST)
+        bh=nTKwHOTw6KYIUHvF8ALYcYh7ayaT9JcO0TL/7ZlORvA=;
+        b=OC8u42COX7u66Q32yea9Ji9SqnXyLjDFJuV5yWM+GymPfqey9qgfPTgVqx5AAC/m7W
+         A+REs4oAIUBve9V8PV3AdmRrrzJIsEcJ/RXo/g9eH5BWMQ2f4N5NICeLDtaS+T1KTmJO
+         obyBTUIvgm0BmXdeZIvfCB5LQP+F9hWvhkgsFgll9XIftkhmBTqXrHDHgbXOWH8YdvtJ
+         bDA/V6DBq5frISO11DWDMuM6jGSgeaJbbez3JY+NKY8laPSIAg3wSyk+ERvSGqbANXO0
+         AJ6JwuUCC/PTPYj3JfYuAdR3hbyFo7o5xna21Xku/2wqUnVGpiSi+M1unFdv4hbRxsyF
+         uJWQ==
+X-Forwarded-Encrypted: i=1; AL+hErEBN6x9/FjHYHnjQDwe6YpQ3VZhU/GGFbxdJ1L41iigCVvIwIrgH33zcVvo12zk75w1Q1c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqt9Ehx2cB0iqgwuJKS9gFS1n4ektAUPGFJwSP2rHnnoNp0Nwx
+	U2/ntkC3ZgymxtQ5WoNJiVfJOCNbb4P/4XUMb2m75lkpkwjS19eclZRc
+X-Gm-Gg: AZFdTZcezx9Ub6mkO58FwLQoGgizo70rj2wE1aspfTClXOTlGkw6b6Zkp9N9TKG/pov
+	TePoRx7y7WiOBWou+6Cxz7tGVR5XT8njJBuGARCxg0SUAkmTF3KrsaYDooVZ07cGaYvwTSZiFHV
+	01kOODed8H38fXQXF6jAdLVKGVdSZwCYSdmERzOxTk1exwbNR9SqyAI4JNnCSLv1hnktxmU7y7x
+	BJ1dSBzsmpEiQSFHG58owZQx4+E4aGSKZVDbD8yij4JKWg8hLmW/Z9uGz3/zYotg7sJyWXzTYYh
+	IscyKtaeatscqv1+ujh1HZLwmGr9Rb02Pb/vH+c+zKVGZt18DCCdw3YLNADskU7sIsIOEYz3J/N
+	4FtvFiu0KXxJ/K0UpKvnz4u0XoQvrowiCQpz1mcJE7s4KBdkhXMa4/giQg/nykMmzest/KzppzP
+	TDYfYdKG9gBP6piIhojkpBhpL3yb6oAcBq515G5cKmSVkf6fbqOYHqEGNNDKXpMQp2M7nFfsTM8
+	YgyhXCKII+CQslho5emHk1vqub7egxaWIAGGF7p/SiFB16Rrw4pAyAgMPzCg1k1cgsXDdSgjbLs
+	dNX2RsY9dgLb5pKFzRb/QFuoOvP9w0BQBAKRzQ5r0C5FMiq/6rf7ExwjcCbaukXTE6zWebKAQs0
+	D1uWBbEqfQHtvGkJ2SEmf4nJspgJD8qAWPw==
+X-Received: by 2002:a05:6122:6081:b0:5ea:d14a:ef8f with SMTP id 71dfb90a1353d-5f0675aed35mr3364844e0c.4.1797022911361;
+        Fri, 11 Dec 2026 13:01:51 -0800 (PST)
 Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f17c4cadadsm191570e0c.3.2026.12.11.13.00.18
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f17c647ff6sm186960e0c.14.2026.12.11.13.01.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 13:00:19 -0800 (PST)
+        Fri, 11 Dec 2026 13:01:50 -0800 (PST)
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 12:59:56 -0800
-Message-Id: <DNI7EZU0O3KQ.H5YS074BDGA2@gmail.com>
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+Date: Fri, 11 Dec 2026 13:01:47 -0800
+Message-Id: <DNI7GF67S327.1HYJV68UQ23MH@gmail.com>
 To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, <bpf@vger.kernel.org>
 Cc: "Andrii Nakryiko" <andrii@kernel.org>, "Daniel Borkmann"
  <daniel@iogearbox.net>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
  Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
  <ihor.solodrai@linux.dev>, <kkd@meta.com>, <kernel-team@meta.com>
-Subject: Re: [PATCH bpf-next v2 11/11] bpf: Raise the limit of releases in a
- landing pad to 64
-In-Reply-To: <b5a1a3625aaa7d1daff6398896daab5f68144cb3.1796973424.git.memxor@gmail.com>
-References: <cover.1796973424.git.memxor@gmail.com> <b5a1a3625aaa7d1daff6398896daab5f68144cb3.1796973424.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v2 00/11] Follow ups for cancellations
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+In-Reply-To: <cover.1796973424.git.memxor@gmail.com>
+References: <cover.1796973424.git.memxor@gmail.com>
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -105,252 +104,24 @@ Precedence: list
 MIME-Version: 1.0
 
 On Fri, Dec 11, 2026 at 08:03 AM Kumar Kartikeya Dwivedi <memxor@gmail.com> wrote:
-> Everything that is sized by the limit grows with it. A pad can have up
-> to 408 insns before the one that leaves the frame, and the stores for
-> the hidden slots at one call up to 589, so the buffers that
-> bpf_insert_sites() allocates for a load grow from 22 KB to 123 KB. A
+> A bunch of miscellaneous fixups and improvements.
 
-... and every prog pays for it, even a prog without pads.
-118 KB of that is pad_aux. collect_pads() writes to it and nothing
-reads it. Let's drop pad_aux
+veristat shows no verdict changes.
+17 builds of bpfjailer and krie progs take 1 to 29 fewer insns.
+One selftest regresses:
 
-> function can have 64 hidden slots if its stack has room for them, and
+  prog                              insns                  states
+  --------------------------------  ---------------------  -------------
+  res_spin_lock_test_held_lock_max  30645 -> 47714 (+56%)  8817 -> 13354
 
-That can take the verifier far over BPF_MAX_MEM (2 GB).
-Say a function has 33 slots and 500K arena accesses in an RCU section:
+Its loops hold up to 34 locks, so I think it's patch 11.
+visit_refs() no longer fails at the 9th lock.
+I think it's fine. Just flagging.
 
-  subprog_take_slots()
-    for each of 500K plans
-      plan_take_slots()     ents[] grows to 8 KB
-      charge_plan()         adds it to env->mem, doesn't check max_mem
+The original series also has a kCFI bug. With JIT off a cancelled
+sched_ext prog fails the type check of this indirect call:
 
-That's 4 GB. The loop needs bpf_check_limits().
+  ___bpf_prog_run()              expects u64 (u64, u64, u64, u64, u64)
+    bpf_prog_report_cancelled()  is      u64 (struct bpf_prog_aux *)
 
-> +	/* few frames hold much: the array starts with room for 8 and doubles */
-> +	if (plan->nr_ents == plan->max_ents) {
-
-No need for max_ents, I think.
-krealloc() keeps the same object until its kmalloc bucket is full.
-
-> +	/* each reference was matched against the releases, and each release against the others */
-> +	bpf_add_cost(env, (pos + plan->nr_ents) * plan->nr_ents, BPF_COST_SCAN);
-
-ref_ent() also walks the stack for every reference.
-That's still not charged, it seems.
-
-The diff below has all four changes. Memory use:
-
-                            today     this patch  diff below
-  ------------------------  --------  ----------  ----------
-  every prog load           22 KB     123 KB      5 KB
-  ents[] with one release   1 KB      1 KB        128 bytes
-  500K sites with 33 slots  rejected  4 GB        -E2BIG
-
-collect_pads() is quadratic, so it gets a resched point too.
-The diff is on top of this patch.
-
-diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
---- a/include/linux/bpf_verifier.h
-+++ b/include/linux/bpf_verifier.h
-@@ -621,7 +621,6 @@ struct bpf_pad_plan {
- 	u8 no_place;
- 	u8 no_irq_place;		/* the same for irq flags in the stack of a caller */
- 	u8 nr_ents;
--	u8 max_ents;			/* the room in 'ents', see add_ent() */
- 	bool ordered;			/* see order_ents() */
- 	struct bpf_pad_ent *ents;	/* oldest first. The pad releases the last one first. */
- 	struct bpf_pad_nulls nulls;	/* in all states so far */
-diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
---- a/kernel/bpf/fixups.c
-+++ b/kernel/bpf/fixups.c
-@@ -630,7 +630,7 @@ static int emit_pad(struct bpf_verifier_env *env, int s, const struct bpf_pad_pl
- 	int cb = env->exception_callback_subprog;
- 	int n = 0;
- 
--	n += bpf_pad_insns(env, plan, s, buf + n, aux + n);
-+	n += bpf_pad_insns(env, plan, s, buf, aux);
- 	if (bpf_subprog_is_main(env, s) && cb) {
- 		bool cancels = bpf_subprog_cancels(&env->subprog_info[cb]);
- 
-@@ -762,11 +762,10 @@ static struct bpf_pad_plan *unvisited_plan(struct bpf_verifier_env *env, int i,
- 
- /*
-  * The landing pads of the sites of subprog @s go after its last insn. Sites whose pads have the
-- * same insns share one. @new and @new_aux have room for a pad. Returns the insns in @pads and
-- * their number.
-+ * same insns share one. @new has room for a pad. Returns the insns in @pads and their number.
-  */
- static int collect_pads(struct bpf_verifier_env *env, int s, struct bpf_insn *new,
--			struct bpf_insn_aux_data *new_aux, struct bpf_insn **pads)
-+			struct bpf_insn **pads)
- {
- 	int last = env->subprog_info[s + 1].start - 1, cnt = 0, i, n, pad, len;
- 	struct bpf_insn_aux_data *aux = env->insn_aux_data;
-@@ -794,7 +793,9 @@ static int collect_pads(struct bpf_verifier_env *env, int s, struct bpf_insn *ne
- 			if (verifier_bug_if(!plan->used || plan->conflict, env,
- 					    "the landing pad of insn %d was not settled", i))
- 				return -EFAULT;
--			n = emit_pad(env, s, plan, new, new_aux);
-+			if (bpf_must_abort())
-+				return -EINTR;
-+			n = emit_pad(env, s, plan, new, NULL);
- 			for (pad = bpf_pad_can_be_shared(plan) ? 0 : cnt; pad < cnt; pad += len) {
- 				for (len = 1; buf[pad + len - 1].code != (BPF_JMP | BPF_EXIT);
- 				     len++)
-@@ -1018,7 +1019,7 @@ static int insert_slot_stores(struct bpf_verifier_env *env, struct bpf_insn *buf
- int bpf_insert_sites(struct bpf_verifier_env *env)
- {
- 	struct bpf_insn patch[2] = { BPF_RAW_INSN(BPF_JMP | BPF_JCOND, 0, 0, 0, 0) };
--	struct bpf_insn_aux_data *aux = env->insn_aux_data, *pad_aux;
-+	struct bpf_insn_aux_data *aux = env->insn_aux_data;
- 	struct bpf_insn *pads = NULL, *new, *insn;
- 	const struct bpf_pad_plan *plan;
- 	struct bpf_subprog_info *sub;
-@@ -1029,8 +1030,7 @@ int bpf_insert_sites(struct bpf_verifier_env *env)
- 	added = kvzalloc_objs(int, env->subprog_cnt, BPF_VERIFIER_GFP);
- 	new = kvzalloc_objs(*new, max(BPF_PAD_MAX_INSNS + 2, BPF_PAD_MAX_SLOT_INSNS),
- 			    BPF_VERIFIER_GFP);
--	pad_aux = kvzalloc_objs(*pad_aux, BPF_PAD_MAX_INSNS + 2, BPF_VERIFIER_GFP);
--	if (!added || !new || !pad_aux) {
-+	if (!added || !new) {
- 		err = -ENOMEM;
- 		goto out;
- 	}
-@@ -1041,7 +1041,7 @@ int bpf_insert_sites(struct bpf_verifier_env *env)
- 				     env->subprog_info[0].can_cancel;
- 	for (s = 0; s < env->subprog_cnt && !err; s++) {
- 		sub = &env->subprog_info[s];
--		cnt = collect_pads(env, s, new, pad_aux, &pads);
-+		cnt = collect_pads(env, s, new, &pads);
- 		if (cnt < 0) {
- 			err = cnt;
- 			break;
-@@ -1104,7 +1104,6 @@ int bpf_insert_sites(struct bpf_verifier_env *env)
- out:
- 	kvfree(added);
- 	kvfree(new);
--	kvfree(pad_aux);
- 	kvfree(pads);
- 	return err;
- }
-diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
---- a/kernel/bpf/pads.c
-+++ b/kernel/bpf/pads.c
-@@ -379,7 +379,7 @@ static void charge_plan(struct bpf_verifier_env *env, struct bpf_pad_plan *plan)
- {
- 	u32 bytes = sizeof(*plan);
- 
--	bytes += plan->max_ents * sizeof(*plan->ents);
-+	bytes += kmalloc_size_roundup(plan->nr_ents * sizeof(*plan->ents));
- 	if (plan->nr_callees)
- 		bytes += roundup_pow_of_two(plan->nr_callees) * sizeof(*plan->callee);
- 	env->mem += bytes - (s64)plan->bytes;
-@@ -501,7 +501,7 @@ static int copy_plans(struct bpf_verifier_env *env, struct bpf_pad_plan **to,
- 		env->mem += plan->bytes;
- 		(*to)->next = NULL;
- 		(*to)->ents = !plan->ents ? NULL :
--			kmemdup_array(plan->ents, plan->max_ents, sizeof(*plan->ents),
-+			kmemdup_array(plan->ents, plan->nr_ents, sizeof(*plan->ents),
- 				      BPF_VERIFIER_GFP);
- 		(*to)->callee = !plan->callee ? NULL :
- 			kmemdup_array(plan->callee, roundup_pow_of_two(plan->nr_callees),
-@@ -1155,17 +1155,13 @@ static struct bpf_pad_ent *match_ent(const struct bpf_pad_plan *plan, const stru
- static struct bpf_pad_ent *add_ent(struct bpf_pad_plan *plan, const struct bpf_pad_ent *new,
- 				   int pos)
- {
--	int i, room = max(2 * plan->max_ents, 8);
- 	struct bpf_pad_ent *ent;
-+	int i;
- 
--	/* few frames hold much: the array starts with room for 8 and doubles */
--	if (plan->nr_ents == plan->max_ents) {
--		ent = krealloc_array(plan->ents, room, sizeof(*ent), BPF_VERIFIER_GFP);
--		if (!ent)
--			return NULL;
--		plan->ents = ent;
--		plan->max_ents = room;
--	}
-+	ent = krealloc_array(plan->ents, plan->nr_ents + 1, sizeof(*ent), BPF_VERIFIER_GFP);
-+	if (!ent)
-+		return NULL;
-+	plan->ents = ent;
- 	ent = &plan->ents[pos];
- 	memmove(ent + 1, ent, (plan->nr_ents++ - pos) * sizeof(*ent));
- 	*ent = *new;
-@@ -1316,6 +1312,7 @@ static int visit_refs(struct bpf_verifier_env *env, struct bpf_pad_plan *plan,
- 				continue;
- 			if (held_ent(plan, i))
- 				continue;
-+			bpf_add_cost(env, bpf_xreg_cnt(st), BPF_COST_SCAN);
- 			err = ref_ent(env, &new, st, insn_idx, ref);
- 			/* no location: a hidden slot may hold it, see plan_needs_slots() */
- 			if (ref->type == REF_TYPE_PTR &&
-@@ -2262,8 +2259,10 @@ static int load_handle(struct bpf_verifier_env *env, struct bpf_insn *buf,
- 		map = env->used_maps[place->at];
- 		map->ops->map_direct_value_addr(map, &addr, -place->delta);
- 		addr -= place->delta;
--		aux[n].map_index = place->at;
--		aux[n].map_off = -place->delta;
-+		if (aux) {
-+			aux[n].map_index = place->at;
-+			aux[n].map_off = -place->delta;
-+		}
- 		buf[n++] = BPF_RAW_INSN(BPF_LD | BPF_DW | BPF_IMM, reg, BPF_PSEUDO_MAP_VALUE, 0,
- 					(u32)addr);
- 		buf[n++] = BPF_RAW_INSN(0, 0, 0, 0, addr >> 32);
-@@ -2317,12 +2316,13 @@ static int pad_enters(const struct bpf_pad_plan *plan, enum bpf_pad_class class)
- 	return max(-plan->sections[class], 0) + plan->outside[class];
- }
- 
--/* Emit the releases of @plan whose turn it is, the last one first. Returns the number of insns. */
-+/* Emit at @n the releases of @plan whose turn it is, the last one first. Returns the new @n. */
- static int release_ents(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan,
--			enum pad_turn turn, struct bpf_insn *buf, struct bpf_insn_aux_data *aux)
-+			enum pad_turn turn, struct bpf_insn *buf, struct bpf_insn_aux_data *aux,
-+			int n)
- {
- 	const struct bpf_pad_ent *ent;
--	int i, arg, first, n = 0;
-+	int i, arg, first;
- 
- 	for (i = plan->nr_ents - 1; i >= 0; i--) {
- 		ent = &plan->ents[i];
-@@ -2330,9 +2330,9 @@ static int release_ents(struct bpf_verifier_env *env, const struct bpf_pad_plan
- 			continue;
- 		first = n;
- 		for (arg = 0; arg < BPF_PAD_MAX_ARGS && ent->nr_cands[arg]; arg++)
--			n += load_handle(env, &buf[n], &aux[n], BPF_REG_1 + arg, &ent->cand[arg][0],
--					 !arg && ent_is_tested(ent));
--		if (is_obj_drop(&ent->release))
-+			n += load_handle(env, &buf[n], aux ? &aux[n] : NULL, BPF_REG_1 + arg,
-+					 &ent->cand[arg][0], !arg && ent_is_tested(ent));
-+		if (aux && is_obj_drop(&ent->release))
- 			aux[n].kptr_struct_meta = btf_find_struct_meta(env->prog->aux->btf,
- 								       ent->obj_type);
- 		buf[n++] = ent->release;
-@@ -2408,12 +2408,12 @@ int bpf_pad_insns(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan,
- 			buf[n++] = BPF_STX_MEM(BPF_DW, BPF_REG_FP, BPF_REG_2,
- 					       value_off + BPF_REG_SIZE);
- 	}
--	n += release_ents(env, plan, PAD_TURN_RCU_ITERS, &buf[n], &aux[n]);
--	n += release_ents(env, plan, PAD_TURN_LOCKS, &buf[n], &aux[n]);
-+	n = release_ents(env, plan, PAD_TURN_RCU_ITERS, buf, aux, n);
-+	n = release_ents(env, plan, PAD_TURN_LOCKS, buf, aux, n);
- 	for (class = 0; class < BPF_PAD_NR_SECTIONS; class++)
- 		for (i = 0; i < pad_leaves(plan, class); i++)
- 			buf[n++] = release_call(class);
--	n += release_ents(env, plan, PAD_TURN_POINTERS, &buf[n], &aux[n]);
-+	n = release_ents(env, plan, PAD_TURN_POINTERS, buf, aux, n);
- 	/* the sections of the callers: last, a release of a pointer may sleep */
- 	for (class = 0; class < BPF_PAD_NR_SECTIONS; class++)
- 		for (i = 0; i < pad_enters(plan, class); i++)
-@@ -2970,6 +2970,7 @@ static int subprog_take_slots(struct bpf_verifier_env *env, int s, int group)
- 			err = plan_has_slots(plan) ?
- 			      plan_take_slots(plan, group, notes, nr, all_ptrs) : 0;
- 			charge_plan(env, plan);
-+			err = err ?: bpf_check_limits(env);
- 			if (err)
- 				return err;
- 		}
-
-pw-bot: cr
+make bpf_prog_report_cancelled() a BPF_CALL_1() ?
