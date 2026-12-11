@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796968254;
-	b=jYG4ewUq+vvpJyTGKsy5zH7/7gKWD4sFH/qlFne1frkBB17akGDoy7akkNFmfQCvBn3U
-	 dNkzHEjQjAB7jlzezosf6WHT8uebaQn8znbUvAkqjwmuWeQFzJhDCI6viGG9AclR5Ik2e
-	 QwX3unUS5mzFGJ6Q6SSPAfqjHBVh32BLobrtno1B3TKoKzdWLBQWRb2O8F4bPm3fBKlMw
-	 psIE0ainOvQp8fzZJ6TsMBC9VGkZYrtzLbiHRdqneQ/vBdz1EzqhJFaD+qLWMKuPWMuE4
-	 jxPHS1JgxMqJUusLtuyCQMrAvm8pxsMzP2zDPx1Lcfj8amyPYVJarITPZLN4sIegQqA==
+	t=1796968257;
+	b=EKr47y7s+PQeexzgIwMS63uyji4dPAYY2kVEVWtNLO+Ig3vEeQrr6eOZpKfE0AJfiFHl
+	 iK3bgKAW9uvqGvCDN4p1Jhf3uaUWPqSODNcHvUtjHEr7i4T5TCdZCmUiqzTSvV+iDIQYH
+	 84UAoCAbXdi9YOd2U3leRXYVLxThQtAJGlZ68Gysrb8Nide4fkBVVi85SpGWCjUr8NYwD
+	 jfhtjkLxMMZsggmvtLxIVlKJaQIXhXV00OchVSvRdo3Kpz6HP/qwSmxWL72rNhScnIy6k
+	 5K6fOv49N2Jg+cyjgT7UHKLq5UqDOAne6KRW3hsqZ5bTrCNz1TCqV8CmxNJ8Lldw0Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796968254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796968257;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=Wyx8bDT2dzjYJVaM0i1szvfSaMOZ2p0gXaE867kI71U=;
-	b=u0zk6Ybdqz9gFxVzL7laevQ0wgMWmJIcqXj67K4Qold8/6Redn2wKd36E1liJEyxqxo1
-	 wDQjA2c0RNewawVULtLes1M/EOn0HlKK8Z+NeP45eMIxctO3/sL2qOaThl0b0F7vARazZ
-	 OX7H3/ehbg6jXDPGbBTbq9sQPdwzTJwVgAcLJxYM9n4DtidgZGir5+U9SQLPL4AvwIkz5
-	 j4/10EUOtNzXtpibjNYyJoh0EQi8ROVPTflEwPTNAWmh7cjd9rPFdAN5cy0mSZBJtJu7U
-	 f2qOUvq8/eIebayFip5PhkVxwXX1Bg8AIQPM/ACy/x79R74zI7rzA9C59IUFa8vFBww==
+	bh=Mg/EgKsmkSqcgF8Z8jNcvvOz6cqowkN6pUQINFOywHQ=;
+	b=VCWZl5BED4XFcMSkU05id7nRuyHLdHQN0YLw89MDhpNIiEXRYrFu5kpR/Gk5iP/yQdSI
+	 q+mO0c+v7XE0FtVi547i8poD36qadgB4xc0FrmbXcIQWSwDQ3z9KaPpmPcs0O2m6+/pdc
+	 P7HEM9ywnmCogYM7HaTeUOBFPAn2f0to5bIAaOctGxBJfyYl3CKCR5dWSy3IcdChRz/RD
+	 rbdUJiyWc8Vcg88EIh0A2KtAxLy/JENGMSqXUNl9xDO3yH/tyfHmDq7j+8Sh9bs03AzYO
+	 jQMCDI7vNTFkcB3eQTqLtQ9zXGRTxm0U5G/sQoGQlPjnQz2xa0DEk/2r4OnEPWaOskQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eKS4cEgW;
-	arc=none smtp.remote-ip=74.125.231.128
-Received: from mail-oo2-f0.google.com (mail-oo2-f0.google.com [74.125.231.128])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nZ852nep;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF6CF606A31A
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 05:50:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF6CF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC974606A31D
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 05:50:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC974606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eKS4cEgW
-Received: by mail-oo2-f0.google.com with SMTP id 006d021491bc7-71af372c22cso130055eaf.1
-        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 21:50:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nZ852nep
+Received: by mail-oo2-f10.google.com with SMTP id 006d021491bc7-716d85c01f6so240490eaf.0
+        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 21:50:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796968253; x=1797573053; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796968256; x=1797573056; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Wyx8bDT2dzjYJVaM0i1szvfSaMOZ2p0gXaE867kI71U=;
-        b=eKS4cEgWZ/6aVbytvl5tqGWo4HPlBX5XBbA9KeQTdVCKZ1GSKHuJROtae3lpENnWTh
-         1naRFoS/TqrL3fteyona+oiuRkhDhMCH9U0z/0hl4mjF8NO1cfUC+2JI3BR5Ykjm2XZG
-         ICAJZZQwqFlaHI9pPq2Z3qaGWFepis0STyetWI5oWSVdVn4QDvQk5WvBTewGEbTBnzzc
-         REiIxgYSGYbDyikiizWfz3Pi2r9TqFt7vnjVWTLg772Api8hIZuXrlGBr/G2GrnwS93S
-         0rhWI2duBex87+FNbU0gi6Dkw3dTkm0Bfemb0MJ3eSuLqurBd0r8axtox3DCe5QfzZI/
-         wltw==
+        bh=Mg/EgKsmkSqcgF8Z8jNcvvOz6cqowkN6pUQINFOywHQ=;
+        b=nZ852nepGsCH37IY4grQaiqJzGNq0SUfUeOidnTM4hxnRgKrycxdjgrY+xuTkj6lX0
+         Gkp9rel2sfyIOGKyO7VhasqwfwBtB6VuWoOgLOq4VlD7CKP7bEGGqwKsmq/J2l5ZxMyp
+         5JAOH/Dqha9iCakZlLrV1sIcCkHNe9YZX/3iLXpbguO7NQEFVkyY+atiD3S9+NeG7KPl
+         lgk1o2lDyNsQY37jw0ngXWqRCpOwAn0PSugAz/tNhp9A6cFCYD3yWsm4Uu0sjO1+HtwM
+         e3ZbgHSaaimkPus6Mr5Wjddw58FwXZZbU4/zgsfSvOZ7IGC5LqX25A0f6ezT0tY+LBS+
+         FTHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796968253; x=1797573053;
+        d=1e100.net; s=20260707; t=1796968256; x=1797573056;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Wyx8bDT2dzjYJVaM0i1szvfSaMOZ2p0gXaE867kI71U=;
-        b=mA35y9Vcw1ObRBEJlJSmneATR39GxefnIkjEXkaoNIdeQ0C9wjZtVlV2Cw5oiLkUNv
-         m5NraTECnUNWSzxtKzk74HzqQn5S2JwKVuQh8c2djq6mm4zetHTpFplFMtOj6r2gq8jR
-         Hr7Xpb4+ISrGBSaGehUDrZ4ZzqHzxIevW6shyOWN6+YblzBqM6BKWzQT3ELNBqqaLV1s
-         jifNq6aPYox7LQnupOmcxVLuhPGAWbhm34vzXhOb+s/3IY8JMGjJKE386ucfUqKXJI2d
-         TmFa0ZPW1nxHN4cOwS73kcxOxw9P5KvX87yu6QDJO7ipj1oGs9MCVYzS+uOvZU15YgQX
-         7vUA==
-X-Gm-Message-State: APuU4Z+iCcViQeCpvuxoDn4MZkc/BlZ6/nNnAzkGstN3vx0KpVgxWcim
-	8JXxicO35oxZCEN6KrLF4NAA1oAU5Do3T5UbYC3FaZvlcn+Ugm2HA5Vt4J815JrkH30=
-X-Gm-Gg: AZFdTZeen+waAgMIJDm2+TVnqD9KNiyV91sSUzsnEB95SqAu6+tX2sHOxfxlN29XUm2
-	yzKTzSHrfGIKJiKDBQ6xY74XCEkbcOaovMlcolEYASK+fIHT6w4rfA92byek7eSXaUyew2dALUS
-	cOeyhVjhV0D47Cai424zZhNc6K+03/HX2o4W3M2mRaDw1WvLuWmcnb9uahvVtWCyU9QSTxuWJ1p
-	yv97+ogZW+AQIOjQmVM9POQkovm9/62G1yP1ml/FME8mV0na67FPpeuCEsKmkW9G58dYuGYLRGu
-	7WIz065X7Z3Lt7oYsPt9nmhoGh/LJqBvqeOLuX7q2n3orSx5+9+KuEfgKCZKK0hHklro1pzViM0
-	hozlrcMJJWCMVC9No6xm8QZvbh4w7j99YX3yrDrdJJ6SMLsUqsi4AH9wsozl4DPqsQUrPHygcpe
-	0zUMYicd/tjmOvhWNrLmuSQkQsTJPHg8RTVaSN5/7fiZ/ejhJDjkAZLQkJwbYqe05WMwxRO7FpW
-	4a3S4T4FIMMWzPAOD1idLae9JI3YUNkgo+d4GMad6CJ9I3B2WBgg+9b/v742i0LgZ5dCRfbHqjz
-	8OMzwFNfUosDJBx5gx/02jRg0YndLxeKLWaIf7Qg4448rLFUt7mPCiK2D3eIYvfeZWET0ghNRdl
-	S0tvrE6OJl+R4NfEZzoCvVuZBitF6wqc9Cd2P
-X-Received: by 2002:a05:6820:1a0c:b0:71a:eb63:f390 with SMTP id 006d021491bc7-71c4cf803d6mr1053523eaf.57.1796968252842;
-        Thu, 10 Dec 2026 21:50:52 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:71::])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c507bcca3sm760324eaf.9.2026.12.10.21.50.50
+        bh=Mg/EgKsmkSqcgF8Z8jNcvvOz6cqowkN6pUQINFOywHQ=;
+        b=bkdz2lW+25lYHAM/Nb15ld37AioQo9m2m1PCCEzAE9nKeZLRauoA6FTzOTreUgKpZN
+         lbff5UQMpzM7gmEU8fWzaGt6+ydzL1++F44XLl3X4PouZ5LLwYe4Y2Y2PzTF/xbdrwu8
+         dCETuR020P5JISGiPgl6F8PKDqPgwhkFWIrqV0t9BPSRQBsAA69OsdLE9IWyntSu18BX
+         DjlJTwfCqXK4u1Q2FAZo5EJhl+Fr10QWkVXw97WqXIE+2Jpptka33otDAxuREJHKnkwE
+         PLI/0VpCn4xvsZGJeg0wSI1ZYBbx37Hns9CKgUPBiJpHzSp25t3mjwkYP+bLDZ3Qxrkw
+         BLPQ==
+X-Gm-Message-State: APuU4Z+PMPtsXTKjK/O6BdlS7dQTK2YrRAKyVi+iKNRjR0+zkoQ9u6uy
+	RNWss0GdbR+qyCb51o4/KkIO4a8vyo7/4CgtR/TGY1qE9/H7sxHGnyfz9B6rp8SJ+TM=
+X-Gm-Gg: AZFdTZe+dxnkf8DohW0NCCGS4fE5hLlrSqXCin8ZoNN0T/pe4V6ReWoAVwiAzO6CwXR
+	eIHsu5PuAyZd1hiX6+laaMigz0+rryr3iuefhXrCQXuSkzklD0higUJ5OlN8u187TL76q9iMEhd
+	CoKGP0kQAhWAPoor/6AAJZRzoSjmkHXRVgfmaesDt3Ia4CeqSbaKkX7ZAcpOrLodwqMb4egeuwY
+	OZJQgjX00qxX/46vFCXXqVPrqrniXrww6TJgfxH/oDUrQ7pdlYeJSKCTa4SEh/NlyDc8fq4w6Ft
+	2I6x3F8BSRIvxWgoTD3V8x5QFdBU1Z+jBqUh0ESTm+UvGa2YIjD4UhJcz6RYZP1Rw3pTxvwD1T1
+	DuFIzUuuVtFYfVaQmoZPZBSYPJ2hGkn8lv696zax/V2f/iVqs8M3nXiL3HUxaNcaj99HqA4IpVa
+	xOsCYiaaKH6Vd/wyZ/JmWru1mE7eK2UxzqdMPsxUrgGhjh7Npke5zsSpUbvpw2xPIeG6NEO214Z
+	OPbQu9n+RgYC0VK/L8C3ldnPV3S55JjNxsZSCxlqY+y+ZM75jwLPvfKsJIYBIroaxNXHSjVioSz
+	5yFpCASQzGVhMLxMxm6t+xPBBnJOQ9Ujg/XnaUcFdWpiJe7nEL+jQdVY86GfP5wlexNLGD0x2el
+	ZOGELvt89O+1/g0+dJqzNqMj1MvVkAzEJaBnDSExg+O5JAtK0VsnNHZwRqf8=
+X-Received: by 2002:a05:6820:820:b0:716:bfdc:a07f with SMTP id 006d021491bc7-71c4cf1bd19mr1303006eaf.15.1796968255785;
+        Thu, 10 Dec 2026 21:50:55 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:51::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86460d0f9cfsm603740a34.13.2026.12.10.21.50.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 21:50:51 -0800 (PST)
+        Thu, 10 Dec 2026 21:50:54 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
-Cc: BPF CI <bot+bpf-ci@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Alexei Starovoitov <ast@kernel.org>,
 	Andrii Nakryiko <andrii@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
 	Eduard Zingerman <eddyz87@gmail.com>,
@@ -89,9 +88,9 @@ Cc: BPF CI <bot+bpf-ci@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 07/12] bpf: Do not blame a missing unwind label for every stuck callback
-Date: Fri, 11 Dec 2026 06:50:22 +0100
-Message-ID: <0ee5e770467a66d5f44665ade18535500a79688b.1796968068.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 08/12] bpf: Drop the unused state argument of sub_no_slots()
+Date: Fri, 11 Dec 2026 06:50:23 +0100
+Message-ID: <05073c58dd61acc874b327b4363cae72e5f96c2a.1796968068.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1796968068.git.memxor@gmail.com>
 References: <cover.1796968068.git.memxor@gmail.com>
@@ -104,65 +103,98 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2565; h=from:subject:message-id; bh=qFFBvJ9kFz2fSQKkMcf6KfNv/1KACsOyXzQNxmKUesQ=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVu6r1V7u1uhlVRA7FWzf+xhK5Z3Wiw9xFJ7dbfz0o7t6bcm XSnqKGVhEONikBVTZCn5v4/J+ETl70DbZdwwc1iZQIYwcHEKwETktzIybP+rVDjtohT/pm7OF+a7+T S2nujpOBWzXGIG042SR4lJzIwMH3y33L3QfjhqKtPzRQyPvkz/8mN9xDf/spdLF+z/ufBADAMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3776; h=from:subject:message-id; bh=en0tZqZjvnZVzJd89BVZ8AfcV2PS/JSvc6JTznwx3X0=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVu6ry3YTyNdfZte2qYdGs7bP+6u/fDjl5DI4ReTHO5+MNXg 69/ZUcrCIMbFICumyFLyfx+T8YnK34G2y7hh5rAygQxh4OIUgInsZ2f4p7b+6YG8548YOB0CusUyhe UUd+UaRxzy5+xW3Hfm+0WPrwz/60/KPLDMLKthE9nguZ/lY/okEdM9Hv1Ss1m0VpfNFdLmAgA=
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-At log level 2 the verifier names the functions that cannot be cancelled.
-For the comparator of bpf_rbtree_add() on a node with a list head, the
-line is:
+sub_no_slots() takes the state that made a subprog lose its hidden slots
+and does nothing with it: it only sets the groups in no_slots of the
+subprog. Drop the argument and the half of the comment that names it.
 
-  func#1 cannot unwind, the call at 14 has no landing pad for it: its
-  may_goto jumps, its arena accesses are skipped
-
-bpf_rbtree_add() has an unwind label. It drops the node there, and the
-comparator is marked because the destructor of the list head must not run
-under the lock of the tree. subprog_cannot_unwind() records
-BPF_STUCK_NO_PAD for this comparator as it does for the callback of a
-helper without a label, and the comment of the value knows only the
-helper.
-
-Say what holds for both, in the comment and in the log:
-
-  func#1 cannot unwind, the call at 14 cannot pass on a callback that
-  unwinds: its may_goto jumps, its arena accesses are skipped
-
-Fixes: 06fee2f8f7ce ("bpf: Log why a call is a site and which functions cannot be cancelled")
-Reported-by: BPF CI <bot+bpf-ci@kernel.org>
+Fixes: 61b90f8c27ec ("bpf: Let hidden slots follow what a subprog does for its caller")
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- include/linux/bpf_verifier.h | 3 ++-
- kernel/bpf/pads.c            | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ kernel/bpf/pads.c | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index 95190c5a5cdf..3871696c701c 100644
---- a/include/linux/bpf_verifier.h
-+++ b/include/linux/bpf_verifier.h
-@@ -522,7 +522,8 @@ enum bpf_pad_conflict {
- 
- /* How a subprog was found to be one that cannot be cancelled, see 'stuck' of bpf_subprog_info */
- enum bpf_stuck_by {
--	BPF_STUCK_NO_PAD = 1,	/* a call passes it to a helper that has no unwind label for it */
-+	/* a call passes it to a helper or kfunc that cannot pass on a callback that unwinds */
-+	BPF_STUCK_NO_PAD = 1,
- 	BPF_STUCK_CALLED,	/* a frame that cannot be cancelled calls it */
- 	/* a frame of it that cannot be cancelled reached its own may_goto or access to arena */
- 	BPF_STUCK_AT_SITE,
 diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
-index 95a3a86d1297..a348fcc26853 100644
+index a348fcc26853..1646a2e79378 100644
 --- a/kernel/bpf/pads.c
 +++ b/kernel/bpf/pads.c
-@@ -3784,7 +3784,8 @@ static void print_stuck(struct bpf_verifier_env *env, int s)
- 	verbose(env, "func#%d cannot unwind", s);
- 	switch (sub->stuck_by) {
- 	case BPF_STUCK_NO_PAD:
--		verbose(env, ", the call at %u has no landing pad for it", sub->stuck_insn);
-+		verbose(env, ", the call at %u cannot pass on a callback that unwinds",
-+			sub->stuck_insn);
- 		break;
- 	case BPF_STUCK_CALLED:
- 		verbose(env, ", func#%d calls it at %u and cannot unwind", by, sub->stuck_insn);
+@@ -1372,9 +1372,8 @@ static int visit_refs(struct bpf_verifier_env *env, struct bpf_pad_plan *plan,
+ 	return 0;
+ }
+ 
+-/* @sub gets no hidden slots for @groups, for what @st did */
+-static void sub_no_slots(struct bpf_subprog_info *sub, const struct bpf_verifier_state *st,
+-			 u8 groups)
++/* @sub gets no hidden slots for @groups */
++static void sub_no_slots(struct bpf_subprog_info *sub, u8 groups)
+ {
+ 	sub->no_slots |= groups;
+ }
+@@ -1391,7 +1390,7 @@ static void took_locks_no_slots(struct bpf_verifier_env *env, const struct bpf_v
+ 
+ 	for (f = 0; took; f++, took >>= 1)
+ 		if (took & 1)
+-			sub_no_slots(&env->subprog_info[st->frame[f]->subprogno], st,
++			sub_no_slots(&env->subprog_info[st->frame[f]->subprogno],
+ 				     BIT(BPF_PAD_GROUP_LOCKS));
+ }
+ 
+@@ -1416,7 +1415,7 @@ void bpf_pad_states_meet(struct bpf_verifier_env *env, const struct bpf_verifier
+ 		fb = b->frame[j];
+ 		sub = &env->subprog_info[a->frame[j - 1]->subprogno];
+ 		if (fa->took_arg != fb->took_arg)
+-			sub_no_slots(sub, a, BIT(BPF_PAD_GROUP_REFS));
++			sub_no_slots(sub, BIT(BPF_PAD_GROUP_REFS));
+ 		if (fa->args_off != fb->args_off ||
+ 		    memcmp(fa->arg_refs, fb->arg_refs, sizeof(fa->arg_refs)))
+ 			sub->arg_refs_differ = true;
+@@ -1612,7 +1611,7 @@ static void left_of_caller(struct bpf_verifier_env *env, enum bpf_pad_class clas
+ {
+ 	const struct bpf_verifier_state *st = env->cur_state;
+ 
+-	sub_no_slots(&env->subprog_info[st->frame[st->curframe]->subprogno], st, BIT(class));
++	sub_no_slots(&env->subprog_info[st->frame[st->curframe]->subprogno], BIT(class));
+ }
+ 
+ /*
+@@ -2127,13 +2126,13 @@ void bpf_pad_note_return(struct bpf_verifier_env *env, const struct bpf_verifier
+ 			sub->no_slots |= GENMASK(BPF_PAD_NR_GROUPS - 1, 0);
+ 		for (i = 0; i < BPF_PAD_NR_SECTIONS; i++)
+ 			if (frame_sections(st, i))
+-				sub_no_slots(sub, st, BIT(i));
++				sub_no_slots(sub, BIT(i));
+ 		for (i = 0; i < nr; i++)
+-			sub_no_slots(sub, st, BIT(class_group(ref_class(&ref[i]))));
++			sub_no_slots(sub, BIT(class_group(ref_class(&ref[i]))));
+ 		took_locks_no_slots(env, st, callee->took_locks & BIT(caller->frameno));
+ 		/* the same for a reference that the frame has released for the caller */
+ 		if (callee->took_arg)
+-			sub_no_slots(sub, st, BIT(BPF_PAD_GROUP_REFS));
++			sub_no_slots(sub, BIT(BPF_PAD_GROUP_REFS));
+ 		goto out;
+ 	}
+ 	for (i = 0; i < nr; i++) {
+@@ -2161,7 +2160,7 @@ void bpf_pad_note_return(struct bpf_verifier_env *env, const struct bpf_verifier
+ 			section_ent(&ent, i);
+ 			note_acquire(env, sub, call_idx, &ent, 0, max(before, 0), true, true);
+ 		} else if (d) {
+-			sub_no_slots(sub, st, BIT(i));
++			sub_no_slots(sub, BIT(i));
+ 		}
+ 	}
+ 
+@@ -2174,7 +2173,7 @@ void bpf_pad_note_return(struct bpf_verifier_env *env, const struct bpf_verifier
+ 			     count_refs(st, caller->entry_refs, callee->entry_refs,
+ 					BPF_PAD_GROUP_LOCKS), true, true);
+ 	} else if (nr_locks) {
+-		sub_no_slots(sub, st, BIT(BPF_PAD_GROUP_LOCKS));
++		sub_no_slots(sub, BIT(BPF_PAD_GROUP_LOCKS));
+ 	}
+ 	if (callee->took_locks & BIT(caller->frameno))
+ 		takes |= BIT(BPF_PAD_GROUP_LOCKS);
 -- 
 2.53.1-Meta
 
