@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982069;
-	b=V2Bj8bKDDg6PTlyfdu4A03h1iqR+/BIVEB7GcOOQnc1KC8xnvtaJlfP3W8Js/Q7Q7fI0
-	 hqzTb8pkf3lxsgwsxWMotsyFtY7T92OADzZlYP2B1SdQEvpHPU4aVR5490Sw6fTOEc9cf
-	 B4aJ7nCOpzIjar4bzF+2t2fRcpwRCVnyGO6yCBNu1Wr/+BnQ5RMUjXxICkMco3+2/4KLg
-	 XcVZcNhm0j96O1tBhxfNh/9BrTxiXirJFk4K9UCiLdlhhzBAbc+KOAYVdLaNgHvn7QEsk
-	 7XF6ErkDEckA+uvID5pjrsie+iK8yCtgHeyNRsvhndTN+VZ4CnXDs2yTFIREJhXe8fQ==
+	t=1796982164;
+	b=Gr6d6lQfP1J3twtXjbg3+Dgf88TFX7Fq4WR+Vv5om4KZZtxP1TaSeahfsarsws89Qvv9
+	 F+Jq6pIRzAqYr2Ga3dCZTnuj/kVfR6f1hj+EE6WaHSSmU4f+oaEFN4qjvs+GKuRpSwkBE
+	 fUn/cDKqvrSFQDCA2E4KpUbVzOnbUNz9e/13Stn+dTXkVnDe6XK4dehf+9A8L82HhiKXk
+	 jdHwRvLOEMbJSDHNKy0//nf2cWIcaQWLU0nfyxXk7Z5LklMhShwPeE72iYmdnM5ZYRigc
+	 aNFbqDsucPjwefyGU+IlnINtVJAKke69Dozpb5BSK76bSSc85FonBxyCwhPxan6cArA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982069;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=JZBXHo+dauGFgreeX1KalFhh8YW01YtWoeOd59UMXlY=;
-	b=gs5yMGn4kE9ROa41S7Z64gLYSTbF08g2oCrOWW+bHwxpGYmwHp+m3+EQ5lSqg2nxai1s
-	 4zIe5e4v7r11vB9yW9XlR6Oz2fyNvCYUqe2aA2wpEt5JvtsEcp3HkmjRffEOnh50DWMwr
-	 6yG0gOrIyVRG64I9wd87vu0JaHu9KcSL6WGGycBoNQfA/DYRByf/8+xemDUOtbP7GWiew
-	 1wiQuLcpiCx9bj+zdRgy8Cy4KB+T/AUV8500/iVqS4qf54D7EA8vvlBRaOwBf3aT5ib4U
-	 nUMaY7N8dhr4Lb4YwTse2cDoj6juTDFAizXVeustYn8vuk82V4OeM3OVFHLA6RMJrhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796982164;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=0XK+5kiQdudpfjCsAVD04V4jgvNZ2DQu/ytXOqXR9ps=;
+	b=jQpKI2in02DpSVvFZicrmE4hJv5Cuqy+6T04+2+BFvNgmoFs0fS5P4taHOVqJrwgOFW7
+	 5rXqfZd5RrmUf3ObKBSardqW4ZlxASUelxTmSh2v8QQWZDOtliIimPxJCcpjGYowooP7Q
+	 mpZ2opXZAWm9a3W5023Lhbru1aozCzaRYz/34HuuUMqVGaMeVkpYt956H0aU5SVXUC6Hd
+	 9Nw/lbMWuqdfpbpf8jmcSTING8yKRr/jYqosjxrcu2CeWc0//z4UbYZ8MaerZtXsVlo3H
+	 mRGwSjhLwuLrtLXKzV7sili9p0fyBJZONbO+qGn0ooFLI20XRjedF/6jXQl4Ys/H3zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KO5Dyv+K;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=qMxtdcK0;
+	arc=none smtp.remote-ip=195.10.208.61
+Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC34F606A31D
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 09:41:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC34F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44911606A6A7;
+	Fri, 11 Dec 2026 09:42:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44911606A6A7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KO5Dyv+K
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 30A564E41968
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 09:41:07 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id DC08460223;
-	Fri, 11 Dec 2026 09:41:06 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D8B4811ED003E;
-	Fri, 11 Dec 2026 10:40:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796982065; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=JZBXHo+dauGFgreeX1KalFhh8YW01YtWoeOd59UMXlY=;
-	b=KO5Dyv+KFDfOVfXCv2LZIujNhY8gbEvyXlzdcFqa2KI9lDHHndD412a2c56bv9zQDx0bIk
-	TwUjP+Kl+qon6/KHwNwAuDFNH37A1gAJKEtp/d+1pptzzDb/nYxqJSXkWWGIyfKkUdpqYq
-	W39cMYPaxzpR6ZGugOXZwgqx1LkzhTNKWthT/cQVtYNhK6X2RZMGgu2OIhZcVUFHZvjQD5
-	DWpbdIldhW2zB8Xg9Y2A0gK4gE/do8GAJ+1HTk+HFl54cO01/EWOxQ4MlMzqjEbYvuiZdB
-	CCk7jDXgpHbHKz0+whKcAJeNFm0JfbocKpFQsYQYUhXY3RU2yuhneaJq6CsCOw==
-Message-ID: <84048069-8688-419a-9383-78b14d35db0a@bootlin.com>
-Date: Fri, 11 Dec 2026 10:40:58 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=qMxtdcK0
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jm4PD3R7SzLmgv;
+	Fri, 11 Dec 2026 10:42:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796982160;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0XK+5kiQdudpfjCsAVD04V4jgvNZ2DQu/ytXOqXR9ps=;
+	b=qMxtdcK0m78pbfNAMPkz24gTrWa9hJgtLHRRzeCDeh6TUbxDhHF5Fla8oHmiHm2wukyPeE
+	qA7ChJaaBY65mx3mzahPiRw+LYNrtInXax+SQtZQpa79PqL4rhPP+/KBd5lBqH4wWAnT9W
+	0sSCA0J7kEmAGscVwIRWEA7XwtVRLPgVkkqBOXg+X4UrUf21gh7K4yMK+oVqGWC5zHzSUh
+	LH1mQLEtEhIWfxu42XkjBj6v/4CE/ZP1Jn0RBquoEnKEWhJN4You+PpJoi0bTThk/kF5MX
+	IOH+aWfPr1UYo39LVglgJoaG365gfZI6DYQMeZM6p2ZUxCAnNnXqE8p7FC8nAg==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+Message-ID: <c2fd8da3-af2f-4fa5-9f44-ee929e00e7d3@mandelbit.com>
+Date: Fri, 11 Dec 2026 10:42:38 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -63,126 +66,68 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] net: stmmac: bound XDP and XSK TX buffers to the
- descriptor length limits
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Ong Boon Leong <boon.leong.ong@intel.com>, Chen-Yu Tsai <wens@kernel.org>
-Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- bpf@vger.kernel.org
-References: <20261210-stmmac_xdp_tx_unmap_fix-v2-1-d0f3cd5d5ebe@oss.qualcomm.com>
+Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides
+ ahead in the linear MPWQE path
+To: Paolo Abeni <pabeni@redhat.com>, Joe Damato <joe@dama.to>,
+ netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
+ mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com, cratiu@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, linux-rdma@vger.kernel.org,
+ bpf@vger.kernel.org, linux-kernel@vger.kernel.org, bjorn@kernel.org
+References: <20261104195241.1883539-1-antonio@mandelbit.com>
+ <axnLW8wP1VYcqxLT@devvm20253.cco0.facebook.com>
+ <axsU29oM2Fg2kNeG@devvm20253.cco0.facebook.com>
+ <336ade9d-f559-427b-84fa-c41dc019239e@redhat.com>
 Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <20261210-stmmac_xdp_tx_unmap_fix-v2-1-d0f3cd5d5ebe@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+From: Antonio Quartulli <antonio@mandelbit.com>
+Organization: Mandelbit SRL
+In-Reply-To: <336ade9d-f559-427b-84fa-c41dc019239e@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-Rspamd-Queue-Id: 4jm4PD3R7SzLmgv
 
-Hi Lorenzo,
+On 11/12/2026 09:14, Paolo Abeni wrote:
+>> BTW: I just noticed this patch was originally submit over a month ago. 
+>> I have
+>> no idea, but my guess is that it aged out of patchwork (?) and you may 
+>> need to
+>> resend, but I really dunno.
+>>
+>> Before resending, you may wanna collect all the tags from this thread 
+>> (esp
+>> Dragos') update the commit msg to add all the tags and cite the various
+>> performance numbers reported by people as evidence for getting this
+>> applied.
+>>
+>> IDK though maybe the netdev maintainers are just waiting on ack from 
+>> some one
+>> or something? Not sure, but if it were me I'd probably resend.
+> 
+> We are simply more far behind the PW backlog than ever due to various 
+> reasons.
+> 
+> After a couple of weeks patches are archived by PW and fall-off our 
+> radar. If
+> this is still relevant, it need to be re-submitted.
 
-On 12/10/26 17:48, Lorenzo Bianconi wrote:
-> The XDP TX paths program each buffer into a single TX descriptor and
-> store its length in the buffer1 length field. The width of that field,
-> and whether a second buffer is usable, depends on the descriptor type and
-> DMA mode:
-> 
->  - GMAC4/XGMAC use a 14-bit B1L; the driver caps it at BUF_SIZE_16KiB.
->  - Legacy enhanced descriptors use 13 bits in chain mode, capped at
->    BUF_SIZE_8KiB. In ring mode a buffer larger than BUF_SIZE_4KiB is split
->    into buffer1/buffer2, but the XDP paths never program des3 (the buffer2
->    DMA address), so the DMA would read buffer2 from a stale or zero
->    address.
->  - Legacy normal descriptors only have 11 bits (BUF_SIZE_2KiB - 1), and
->    ring mode has the same buffer2 problem.
-> 
-> Neither TX path enforces these limits. Lengths that are too large are
-> silently truncated (chain mode, GMAC4/XGMAC) or misprogrammed (ring mode):
-> 
->  - stmmac_xdp_xmit_xdpf(): an XDP_TX program can grow a frame with
->    bpf_xdp_adjust_tail() up to the RX page size, which exceeds the
->    normal-descriptor limit with 4K pages and every limit with 64K pages.
->    A devmap egress program can grow the head of a redirected frame the
->    same way, up to the source device's frame size, after the MTU check
->    in xdp_ok_fwd_dev() has already run.
->  - stmmac_xdp_xmit_zc(): the length comes from the userspace XSK
->    descriptor, which the XSK core only bounds by the UMEM chunk size
->    (up to PAGE_SIZE).
-> 
-> In stmmac_xdp_xmit_xdpf(), check the head and every fragment against the
-> maximum buffer length for the current descriptor setup. If one does not
-> fit, drop the frame and roll back the descriptors already programmed. On
-> GMAC4/XGMAC, also reject frames whose total length does not fit in the
-> 15-bit TDES3 packet-size field, as a defensive check.
-> 
-> For AF_XDP zero-copy, dropping single descriptors in the TX loop would
-> desynchronize the in-order XSK completion accounting. Instead, refuse in
-> stmmac_xdp_enable_pool() any pool whose chunk size is larger than the
-> maximum buffer length. Binding then fails with -EOPNOTSUPP, for example
-> with 4K chunks on normal descriptors.
-> 
-> Fixes: be8b38a722e6 ("net: stmmac: Add support for XDP_TX action")
-> Fixes: 132c32ee5bc0 ("net: stmmac: Add TX via XDP zero-copy socket")
-> Fixes: 74c553648fb8 ("net: stmmac: add XDP multi-buff support for TX side")
-> Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-> ---
-> Changes in v2:
-> - Add missing TX max buffer length check in AF_XDP path.
-> - Link to v1: https://lore.kernel.org/r/20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624@oss.qualcomm.com
-> ---
->  drivers/net/ethernet/stmicro/stmmac/common.h      |  3 +++
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 33 ++++++++++++++++++++---
->  drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c  | 10 +++++++
->  drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.h  |  1 +
->  4 files changed, 44 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
-> index a972bee66504..d7eea0629806 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-> @@ -525,6 +525,9 @@ struct dma_features {
->  #define BUF_SIZE_4KiB 4096
->  #define BUF_SIZE_2KiB 2048
->  
-> +/* Maximum frame length encoded in the TDES3 packet size field (GMAC4/XGMAC) */
-> +#define STMMAC_TX_MAX_FRAME_LEN	GENMASK(14, 0)
-> +
->  /* Power Down and WOL */
->  #define PMT_NOT_SUPPORTED 0
->  #define PMT_SUPPORTED 1
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 39a65e9753ab..e446a289480c 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -5294,19 +5294,31 @@ static unsigned int stmmac_rx_buf2_len(struct stmmac_priv *priv,
->  	return plen > len ? plen - len : 0;
->  }
->  
-> +int stmmac_xdp_max_buf_len(struct stmmac_priv *priv)
-> +{
-> +	if (dwmac_is_xmac(priv->plat->core_type))
-> +		return BUF_SIZE_16KiB;
-> +
-> +	if (!priv->plat->enh_desc)
-> +		return BUF_SIZE_2KiB - 1;
-> +
-> +	return priv->descriptor_mode == STMMAC_RING_MODE ? BUF_SIZE_4KiB
-> +							 : BUF_SIZE_8KiB;
-> +}
+The patch [1] is in Awaiting Upstream state since almost the beginning.
 
-This conflicts with Chen-Yu's work, we shouldn't need to do the "- 1" thing
-anymore :
+I am assuming Jakub set it as such, because he expects any of the 
+sub-maintainers (Saed, Leon, Tariq or Mark?) to pick it up and send it 
+through a PR?
 
-https://lore.kernel.org/netdev/20261208145335.2357050-1-wens@kernel.org/
+If not, I can just respin.
 
-Can you look at his work see if this works well with this current patch, and
-maybe rebase onto that ?
+Regards,
 
-Maxime
+[1] 
+https://patchwork.kernel.org/project/netdevbpf/patch/20261104195241.1883539-1-antonio@mandelbit.com/
+
+-- 
+Antonio Quartulli
+
+CEO and Co-Founder
+Mandelbit Srl
+https://www.mandelbit.com
+
