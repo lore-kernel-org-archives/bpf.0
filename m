@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797003314;
-	b=A021/fks0ufFplmkxBO/ZyuCLEkYVM6rLSTlTO8CXaoT1Whz026k1UBq7TZeCJMjpiDG
-	 yO6bFhoG17/zDpLzadImTX+TI7v3STD1aIyTrV1zAVsksG7mMJ+kvMSygFZYa12hlwsLZ
-	 7VStUIKrfkaq02qFb5UJe0iPj/qYNmxj+6iQnVkH0Of0+6/SsxRHdY9ZYYZw946aspH7P
-	 6U9wN3/8Uo2XXeShU6Xn2tPg+hSQh7YpGsKC6t+RGQ2ovTV3FE0MZGD5uCke1mabJXRxM
-	 V5OEOo66AZF/Yx73xIIJRpxCcVJCkfxqP9efzASx0c/JFhh0hbMDT/D2x7L5Po83YnQ==
+	b=PWciejKXPNd9GcheMR+YNpKNexnW41qsf9ePfWfI0zrZ0UslB9HWCe8Jz+QlAwu65UbD
+	 G67HbMnj3Q1hwhOlpT6/BtReeWK3SdMMHha4jksvTaHJhgBZ+N4uD1PCk1b9lGFh2GpIu
+	 W2JakCmmrDwzPj+OTQOdix66n4qwtuXRx208D3WxADdncQ5XU1nMu5KSoadsZytHm0/LB
+	 mV4ey9J58IA/FCKmrGwIndrs1tDGFMbynarlingFHJAbHJkV2e2m8NuPahcT1OTp54yeF
+	 PBG1x85fT0NynxB3WE66IjnktHCfRDX14P/4O0Xr+OJPESE6+DdOP7YVbNhgog2cWjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797003314;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=fs/Lm5Dz14S0Wp6HP1aPPcKpUwyXpeaQPu3193Z2Qhw=;
-	b=OkWGuEKUwxKf33yUZnkYdAdX61U3DXsL8Jv7LUugGmcsR9SF1mHLsgjDbVoRBantWalY
-	 jZgAD8JzifhPi0SYixulLgbWUMeUJwFPyBzBRkrLMA8iCFISobbF9d3gbOTDp3Y/brWMJ
-	 HasRtDtrA6RTKnp42gG63Ra4ILWiT0x7aa5JxM+vPzA/PEN/Xwx8fIk3RFDt9V0/ik1at
-	 7XwOkCEKIeZIfj77qURyOZ89Ryui0XwTejC29q80ozDHcN6vnZtPUN+l6VmztopxeDc5P
-	 /HS0iG4Ob74wrIjoEhEs0e3jTKTvCRAtC3pzkVTTs5XfaaxyfeoVAW41gpZ+hhHJHCA==
+	bh=1jBiMe9Yl44ImRs6xfyozS5psy/jPmA/NqN/7ncI2Bs=;
+	b=3vVhAezci6p9TpFzdis9XpR3AtW67dhaEdwlLxFp9V9N9Y/5Y4h3se1yVYgWBOuBPz6+
+	 pgvCdCUGQZTCnHeB53vAN/RhHnPvtkYt4/DSOokzmcSWre27KqhMVKuCZiA9IJRcfoa8t
+	 p5Da6h/DWNIC6VAd6l4ZadMIq95AaTe4W1KT4aABv5vWRJm3Mncx3VZbeUZHsLncJ4eba
+	 n+Mp71uW3/r6231z1b2lZiP+R6F9gsm3F3a/Fg68Hrbcc4fqRiU4rM1p28zQ8PT0ZPWat
+	 fVsOuY8XvbAsgEkLsv5haLxtA+I44vhusJG8JaVmL8ns9TB01pnxXlaGfUTGazvDOQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxTlFJfc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J52Ewu01;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A05D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D99E2606A32D
 	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 15:35:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxTlFJfc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD5B51F01565;
-	Fri, 11 Dec 2026 15:35:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J52Ewu01
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BC021F01563;
+	Fri, 11 Dec 2026 15:35:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797003313;
-	bh=fs/Lm5Dz14S0Wp6HP1aPPcKpUwyXpeaQPu3193Z2Qhw=;
+	s=k20260515; t=1797003314;
+	bh=1jBiMe9Yl44ImRs6xfyozS5psy/jPmA/NqN/7ncI2Bs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AxTlFJfcN00tKjW3XlJZTvjX7KgnXMQWNvYB9XFQ0n83Ulls3ixYJGcvP3ab0bpVw
-	 aA8bPRIo+iEiDnSW8kE5LPt/9XGhDIbhXx2K8w7rw/GyStJac4ANKlVX+W8DsIiF0v
-	 iIvvJj2qiYy2mtMUEGCZy/gpZJ5m8sbxtAnwU7+CV+ZSxXtX7Rq+/RDX4/zFvMtl1E
-	 TYSaRP7MCKeaUwxu3uCtrszT3YhK9Mt8oZva8QkuQJORXeTFpfK/eo/3wzKYy7jOaf
-	 rhKiWlJU41+4n4h4mjd0uRhsHIv/JyBi+RTROj8xM7Bwmpr2m0iEpnqpDu1MJkHmH+
-	 e+Q7pquOGaCKg==
-Message-ID: <sashiko-outbox-263836@kernel.org>
+	b=J52Ewu01bZHb0x3Zs474HGiGCwtIluet1DoiCb7qb+E5SWxpkaldYyZK8Pj/QQVgB
+	 89IYkXMHTB6MN6EFEN8+XQ8XnyEaZ8mZi/Ho5G0lzIwsk7D8HS2Mh9hjePnV0bqyeZ
+	 TfJKfcblFFCSqiAM7PMTs8fNsEEVCWbEZH7ru4/ifuiqEjowh2eLprfB/zWHI5cClr
+	 Rp1arkfHRecnv7k1DTmgGxW+Fnqh38HHL0MOLPScqhUZOK56eSeYi8/6q5OL+u5y1E
+	 iuwqcs1Axx4MGx/kXj4VTh5oHgtQssA9t8wTV4WwjI9vwsQO1wPssZlV4q4X3rT+/n
+	 ICvuHd9M5FxVA==
+Message-ID: <sashiko-outbox-263837@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v8 5/6] igb: resume the device before changing XDP
- or XSK settings
+Subject: Re: [PATCH net v8 6/6] igb: only allow runtime PM if the device can
+ wake up
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Antonio Quartulli" <antonio@mandelbit.com>, intel-wired-lan@lists.osuosl.org
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261210153450.1913294-6-antonio@mandelbit.com>
+In-Reply-To: <20261210153450.1913294-7-antonio@mandelbit.com>
 References: <20261210153450.1913294-1-antonio@mandelbit.com>
- <20261210153450.1913294-6-antonio@mandelbit.com>
+ <20261210153450.1913294-7-antonio@mandelbit.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,111 +61,76 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 15:35:13 +0000
+Date: Fri, 11 Dec 2026 15:35:14 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] igb: unchecked pm_runtime_get_sync() in igb_xdp() races with
-  runtime resume
+- [Low] igb: TOCTOU race between pci_dev_run_wake() check and
+  igb_runtime_suspend()
 --
 
-commit 6775289fe60ea8433c638fbb2a6296dcf3491d36
+commit 4b371c361ad5a5eced376c561f667c399da24e33
 Author: Antonio Quartulli <antonio@mandelbit.com>
 
-igb: resume the device before changing XDP or XSK settings
+igb: only allow runtime PM if the device can wake up
 
-This commit resumes the device with pm_runtime_get_sync() for the duration
-of igb_xdp(), and adds checks in igb_xdp_setup(), igb_change_mtu(), and
-igb_xsk_pool_setup() to handle rings without resources after a failed
-resume or while the interface is down.
+This commit adds igb_schedule_runtime_suspend() to check
+pci_dev_run_wake() before calling pm_schedule_suspend(), avoiding runtime
+suspend on devices that cannot signal wake-up from D3.
 
 > diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethe=
 rnet/intel/igb/igb_main.c
-> index 6800aea1a9beb..2907a78b97c9b 100644
+> index 2907a78b97c9b..8bd2f504be38d 100644
 > --- a/drivers/net/ethernet/intel/igb/igb_main.c
 > +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-[ ... ]
-> @@ -2943,16 +2967,30 @@ static int igb_xdp_setup(struct net_device *dev, =
-struct netdev_bpf *bpf)
->  static int igb_xdp(struct net_device *dev, struct netdev_bpf *xdp)
->  {
->  	struct igb_adapter *adapter =3D netdev_priv(dev);
-> +	int err;
-> +
-> +	/* The rings only exist while the device is resumed, and resuming
-> +	 * rebuilds them without RTNL. If resuming fails, the device stays
-> +	 * detached, with rings that have no resources: igb_xdp_setup() and
-> +	 * igb_xsk_pool_setup() check for that.
-> +	 */
-> +	pm_runtime_get_sync(&adapter->pdev->dev);
-> =20
->  	switch (xdp->command) {
->  	case XDP_SETUP_PROG:
-> -		return igb_xdp_setup(dev, xdp);
-> +		err =3D igb_xdp_setup(dev, xdp);
-> +		break;
->  	case XDP_SETUP_XSK_POOL:
-> -		return igb_xsk_pool_setup(adapter, xdp->xsk.pool,
-> -					  xdp->xsk.queue_id);
-> +		err =3D igb_xsk_pool_setup(adapter, xdp->xsk.pool,
-> +					 xdp->xsk.queue_id);
-> +		break;
->  	default:
-> -		return -EINVAL;
-> +		err =3D -EINVAL;
->  	}
-> +
-> +	pm_runtime_put(&adapter->pdev->dev);
-> +
-> +	return err;
+> @@ -5658,6 +5658,15 @@ static void igb_watchdog(struct timer_list *t)
+>  	schedule_work(&adapter->watchdog_task);
 >  }
+> =20
+> +/* A device that can't wake up wouldn't notice the link coming back while
+> + * runtime suspended
+> + */
+> +static void igb_schedule_runtime_suspend(struct igb_adapter *adapter)
+> +{
+> +	if (pci_dev_run_wake(adapter->pdev))
+> +		pm_schedule_suspend(&adapter->pdev->dev, MSEC_PER_SEC * 5);
+> +}
+> +
+>  static void igb_watchdog_task(struct work_struct *work)
+>  {
+>  	struct igb_adapter *adapter =3D container_of(work,
 
-[Severity: Medium]
-Can ignoring the return value of pm_runtime_get_sync() still let
-igb_xdp_setup() and igb_xsk_pool_setup() race with a concurrent
-__igb_resume()?
+[Severity: Low]
+Can pci_dev_run_wake() become false between this check and the actual
+runtime suspend?
 
-On any resume callback error, rpm_resume() resets runtime_status back to
-RPM_SUSPENDED without setting dev->power.runtime_error, and wakes waiters:
+On a device that can wake up from D3hot but not D3cold, root enabling
+d3cold_allowed via sysfs can race with igb_schedule_runtime_suspend():
 
-drivers/base/power/runtime.c:rpm_resume() {
-    ...
-	retval =3D rpm_callback(callback, dev);
-	if (retval) {
-		__update_runtime_status(dev, RPM_SUSPENDED);
-		pm_runtime_cancel_pending(dev);
-		dev_pm_enable_wake_irq_check(dev, false);
-	}
-    ...
-}
+CPU0                                  CPU1
+igb_schedule_runtime_suspend()
+  pci_dev_run_wake(pdev) -> true
+                                      d3cold_allowed_store()
+                                        pdev->d3cold_allowed =3D 1
+                                        pm_runtime_resume(dev) /* no-op */
+  pm_schedule_suspend(dev, ...)
+  ... (5s later) ...
+  igb_runtime_suspend()
+    __igb_shutdown() -> 0
+  pci_finish_runtime_suspend()
+    pci_dev_run_wake() -> false
+    __pci_enable_wake(..., false)     <-- D3cold without wake-up
 
-Because the usage_count held by pm_runtime_get_sync() only blocks suspend
-and not another resume, a non-RTNL caller such as writing "on" to sysfs
-power/control (via pm_runtime_forbid()) can immediately re-enter
-__igb_resume() while igb_xdp() proceeds under RTNL:
+Because runtime_status is still RPM_ACTIVE and no suspend timer is armed
+when d3cold_allowed_store() runs, pm_runtime_resume() returns immediately.
+igb_runtime_suspend() does not re-check pci_dev_run_wake(), so the device
+enters D3cold without wake-up and misses link-up until manually resumed.
 
-CPU0 (RTNL held)                  CPU1 (no RTNL)
-igb_xdp()
-  pm_runtime_get_sync() fails
-    status -> RPM_SUSPENDED
-                                  pm_runtime_forbid() -> __igb_resume()
-                                    igb_init_interrupt_scheme()
-                                      igb_set_interrupt_capability()
-                                        num_rx_queues =3D rss_queues
-  igb_xdp_setup()
-    adapter->rx_ring[0]->desc  <-- NULL pointer dereference
-                                      igb_alloc_q_vectors()
-                                        adapter->rx_ring[i] =3D ...
-
-The same race can dereference a NULL rx_ring in igb_xsk_pool_enable() and
-igb_xsk_pool_disable(), or let igb_xsk_pool_disable() call
-xsk_pool_dma_unmap() while a retrying __igb_resume() -> __igb_open()
-configures the ring with that pool.
-
-Checking the return value of pm_runtime_get_sync() to bail out on enable or
-attach, and serializing failed-resume cleanup against __igb_resume() with a
-driver-private lock ordered below RTNL and runtime PM, would avoid this.
+Re-checking pci_dev_run_wake() in igb_runtime_suspend() and returning
+-EBUSY would close this window, since a d3cold_allowed_store() arriving
+once RPM_SUSPENDING is set waits in rpm_resume() and immediately resumes
+the device.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210153450.1913=
-294-1-antonio@mandelbit.com?part=3D5
+294-1-antonio@mandelbit.com?part=3D6
