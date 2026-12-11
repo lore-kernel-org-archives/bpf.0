@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796952828;
-	b=moV+nKF25K8TJMlPiAR8dY/POba5dLyXI3Pz6RnGzSiYQDxRM3fLv3qVWQsGk5B4e4iM
-	 5u4d2G5UjSuV16ErURPFLnpwWorSniucz6CUSGDTtvkoX3damFSw0cyK+aDuN3s0hgh3d
-	 CjYreWzZc5TtxU8e6hqP70pIfme6KRDKxQYD6UybZZZfLrxj1E/kHWfScbWmM4hrbRSKF
-	 AbhCESRYJCYnnvplZcB7kbcqWC4AdLv33Hm9vWfU/F+QBhw0JjhdAmEkSttYIbWfp3v91
-	 VpyMFehpD03BBhi7fWLY/YKSx10SBecRI+tM9M8o5L0c0a12pRa4NCzcSh2s3con11w==
+	t=1796952834;
+	b=IcIqLUHXwdjlM/PFf6gazi+f6MAR3z8iHguMZJ0l/5EPKRAZ0H+Ekrzwxg9maVT0ugZN
+	 zSAQGps8hP8UwJg5JnWg1UjwfNzCttibK37baHwejJvSJyVe0cn9ZHPOXsULY6QlA52uk
+	 pT936p/Mdh0gvtPRLj81h6n/eSxRJY1ugf7LTPc4k+/RIZye2v2eGPy5gM4ivw58NyTlw
+	 0WGH6gAgqztAVKcu1Xnabju72hNrhNeSlge0bhEpiVj8UtyZ702yW758q/c8jEnCl5YtW
+	 F5h8DN0Q4Z4KKKXqlqm524Fumrchbi5ENciuJY48dLuLjYtEVRyC05yueyxIS8U0Avw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796952828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952834;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=9w8wt8xr9jzzaepazKSBXUbYFe7g42PJq9iM/4bU+i4=;
-	b=5dV3gGXrPQtCZKSr3+OGAE53PL1KsFk97iblY8cX0vOVp6St0Vij4Me2K1vY+Ke8Ds02
-	 6S3+9lwu/wz/YLrQ3eFchzaURv2Yo5Lwz4z3bkDASjeDrSBP7NwS33trRpy9Ty1M2cqiG
-	 62xYNF8fFflOVyIaxzJSf3zJylInmvunsud1rkUbZsOuveG7zyBq8NGA2zjs3+ND6FxYM
-	 5Ju3z3gTVKb0nojiCSgt2ofSfP8xB6b+PolzyLiV/YkERLVCxq/k//wl2cqNnXqs+Syb4
-	 eJHOKew+eChdWDWeXDbx8GQwqO8cayr1D+lBSHsScfV9B3j8ebXGT+Dde8XKALS9h5g==
+	bh=UMLGeSUOIeobTd7ht62Y5dU0851AAbdGpMkGLtZ8E/A=;
+	b=WgAtOsGHHKm1ygAIfoq2md1EU5nu00X47FJZTXwtCUwmFBlBpQflDM+J3OnnzJjGqeD4
+	 bM/VtE90TsguhPhGjUw38TIKPGYxdh4mQAgzgAQEuXYy1OhYagfZqtUCiC+d7PWGxTkwF
+	 yn9PwibhDEdIUJ0stfvi+Ax2diozfVxwfXXMeuMRmrjikJZnZm2Qfm1PczpqI+WyMAwdD
+	 wssXwYk61vROzW+Q55dvhsy40ZGTUw3tsUFlR7/5cvl5h2fdvfVQg2RN0mB8juaX2czRS
+	 WLQWpsQLDpt1cff1gTT3Nh7b/HG1Cc7WIsTNP0vvCyjzEqWN6FkGQS3TL23DA822LIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kg7Bk9Ez;
-	arc=none smtp.remote-ip=209.85.160.71
-Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=R8H+pqgj;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1039F606A331
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 01:33:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1039F606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC8B606A31A
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 01:33:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EC8B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kg7Bk9Ez
-Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-492f39f29c4so262169fac.1
-        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 17:33:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=R8H+pqgj
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-574f8578e48so562144b6e.2
+        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 17:33:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796952827; x=1797557627; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796952832; x=1797557632; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9w8wt8xr9jzzaepazKSBXUbYFe7g42PJq9iM/4bU+i4=;
-        b=kg7Bk9EzOAXgixn7Kq5+97vsMV5ExeZnLZDRv2i4T0axJobHiGex8Xw+u8w6Kq+RX4
-         IKrHiSk95rNo9JhGr6pr8a5WVNCKOIjG0tFgNnaM3xzCHagr0ojsIVHEG8A+pyMKNuC5
-         GXQHZKaKVoA7xvE2wIz093u8Kchf3zeQeGHxKpHV2xwwCkHDLLhU2tBui81sccGrmeGF
-         RQ1S83Oo7LpdNL4bFOJGaAtCsKF4Q2tD1ZJ+EIC2pc8ihkIKn/yrGq4EVoe0Xf0wP9ln
-         q3EdmPy1+9QX+96oyLPIM/TKlpr+8Q5rL5THc5Qp0XAijxpJgmIC4aVVY0/dvmuFlRsh
-         9FCw==
+        bh=UMLGeSUOIeobTd7ht62Y5dU0851AAbdGpMkGLtZ8E/A=;
+        b=R8H+pqgjBb+rgGjfL5DUcY93Q0CAxVVlVtINc+WPGPgmOuutZnBDo+VBcmqlx3Tzqc
+         ZtG9Tnth/18gQYNYXSx1MJB1+7OQTGOiSYQO971v+CYrY9gTnF7qdnEtEubh0mlgDM08
+         KJ5JqJAjBbZa3wELCoTeFGEACuW+4hXY8cth230QwuCNRc2kUZXFlaRunJsJFO6B0LnB
+         v2iw4juH1K2wWGSEjhZGpL7G403dEfiXCVtA1OtFIH4s2wWjuUEA8LmT2CCqW22cKgD/
+         Fejx6CZCozRYOSaKdhvLgYVmDH2KiH6ncacJoGUKv/3CTnYgagMWZyhLjAtkz8hfm7u5
+         ZsRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796952827; x=1797557627;
+        d=1e100.net; s=20260707; t=1796952832; x=1797557632;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9w8wt8xr9jzzaepazKSBXUbYFe7g42PJq9iM/4bU+i4=;
-        b=iIkN7UK8WSTCqbCZLNMhuJ4uw5MRhoJGSKPVK3dnfqTwJVQVYZ7Wc+TDwCvMN7osoH
-         27kpgVYN4Q6Vk8F5oHI2j7XRcioOnmC4AV51fPE/uGYXIvvKA40ROi9RPEugORAIl20V
-         zUxPtbgLW9hZpnPBZx4y0DuPMIAV9DJMRNptrtQYXXI3Mi9OCt4bEmaPgoS9tLop+iKU
-         4Mdwtn3bYnL0xZOzm0USApdZOvHV1lQIaFnt4vgT4WppLfS1iQ49ZFAdivKIiIKjevBG
-         veqe6CI0d6eoSX/BttqhvBkt+TDqZtCdOoWGLkvpUYT3HYDLdt7gUrzMYzCB/9iXbyTo
-         SMkA==
-X-Forwarded-Encrypted: i=1; AL+hErENwJlSfzSolUw98tnKxNV/L25Sf97jiWCFRdfas/RYRZowRoj95pg3l703ggChirBPans=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEV0vJBgkxcA+M2sZZUoi/idM2F6zC6+EphjlX5bKFtsVHIEe8Q
-	fCiArNigLvemh9ikPqmchCSJ2rJumlb++Nwa32p8YjEsWN6YFwgDTUXuks6bJq0DCBiQWPbLihT
-	Mn37YCCuQLhZn8Q==
-X-Received: from oatr28-n1.prod.google.com ([2002:a05:6870:739c:10b0:4f6:c50:6194])
+        bh=UMLGeSUOIeobTd7ht62Y5dU0851AAbdGpMkGLtZ8E/A=;
+        b=DuXQYyMV8rvR4nWyp3BR144iK8E2O2lWG9v5rdZW7xlUPZ/s2mDnGchEw82KiV3rJD
+         oiF4X6YvYqc9farkftlgWOeJLmteQC1skEIUSkcW7rsuMulwZ2B6zUVC//J00q25da1P
+         Wkwk0tj7JTEU58tXU6KSwEX5OGHFil25NzbbCErHEHWY/qYNZXo52a3zPA97awISgXrP
+         0AlJQ3knB/d9aQQTN4JcTWqmUVx+wQH8b+X7QgWstg2+hPDsfkHtu4iDbM4/SqX+2xY8
+         mpGp+0IcshJiEpR1rxVElHKs5L6iJL3LSz9HNuDxvqcOUPZkwcd+K92s/E9ByN+5hefk
+         COlg==
+X-Forwarded-Encrypted: i=1; AL+hErEUEiBGOuvM2OEvAa0O/ymmP9OYuyNS/s6/xa/ysB7G8vVOetOUKYKHFOsoRcpVhdrWWnw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9lt3pO/4qnBj40SJoBixhU1uKd51Yto1XuHGpFFoGtRmWpzJRU
+	GDDthZ3kNRmyZClXLURW0x1QDLsZbyASs+Gpw9o7/kCSnwiuoVdDZF3qIUOISE2bkkctrdd7eE8
+	koLltdBRj/7Axnw==
+X-Received: from iocou8-n2.prod.google.com ([2002:a05:6602:c308:20b0:9c7:67b2:21c8])
  (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6871:329c:b0:48f:e107:8e47 with SMTP id 586e51a60fabf-4fac4d33297mr957144fac.40.1796952826714;
- Thu, 10 Dec 2026 17:33:46 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:32:14 -0800
+ 2002:a05:6808:6710:b0:567:fd8f:403b with SMTP id 5614622812f47-57fc632b575mr1396383b6e.42.1796952832196;
+ Thu, 10 Dec 2026 17:33:52 -0800 (PST)
+Date: Thu, 10 Dec 2026 17:32:15 -0800
 In-Reply-To: <20261211013215.2443888-10-wusamuel@google.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -81,20 +81,20 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261211013215.2443888-10-wusamuel@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211013215.2443888-12-wusamuel@google.com>
-Subject: [PATCH v5 2/8] module: Add module_kallsyms_query_name()
+Message-ID: <20261211013215.2443888-13-wusamuel@google.com>
+Subject: [PATCH v5 3/8] bpf: Add bpf_kallsyms_query_name()
 From: Samuel Wu <wusamuel@google.com>
 To: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
 	Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
 	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
 	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Aaron Tomlin <atomlin@atomlin.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
+	John Fastabend <john.fastabend@gmail.com>, Luis Chamberlain <mcgrof@kernel.org>, 
+	Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez <da.gomez@kernel.org>, 
+	Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
 Cc: Samuel Wu <wusamuel@google.com>, kernel-team@android.com, 
 	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
 	linux-doc@vger.kernel.org, bpf@vger.kernel.org, linux-modules@vger.kernel.org, 
@@ -102,148 +102,91 @@ Cc: Samuel Wu <wusamuel@google.com>, kernel-team@android.com,
 Content-Type: text/plain; charset="UTF-8"
 
 KALLSYMS_QUERY_BY_NAME, added later in this series, needs to find a
-symbol name or prefix across module symbols in one pass.
-module_get_kallsym() walks the module list from the head and runs an
-export bsearch() for every symbol index.
+symbol name or prefix across BPF JIT symbols in one pass.
+bpf_get_kallsym() walks bpf_kallsyms from the head on each call, which
+is O(N^2) and can trigger rcu_tasks stalls and timeouts.
 
-Add module_kallsyms_query_name(), and put the shared query struct in
-linux/kallsyms.h, so we have a more efficient linear walk.
+Add bpf_kallsyms_query_name() to scan bpf_kallsyms in a single O(N) RCU
+pass, matching existing kallsyms linear scans.
 
-Reviewed-by: Petr Pavlu <petr.pavlu@suse.com>
 Acked-by: Andrii Nakryiko <andrii@kernel.org>
 Signed-off-by: Samuel Wu <wusamuel@google.com>
 ---
- include/linux/kallsyms.h | 10 +++++++
- include/linux/module.h   | 13 +++++++++
- kernel/module/kallsyms.c | 57 ++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 80 insertions(+)
+ include/linux/filter.h | 11 +++++++++++
+ kernel/bpf/core.c      | 25 +++++++++++++++++++++++++
+ 2 files changed, 36 insertions(+)
 
-diff --git a/include/linux/kallsyms.h b/include/linux/kallsyms.h
-index d5dd54c53ace..58958e4ef182 100644
---- a/include/linux/kallsyms.h
-+++ b/include/linux/kallsyms.h
-@@ -24,6 +24,16 @@
- struct cred;
- struct module;
- 
-+/*
-+ * Exact or prefix name query, optionally filtered to one module.
-+ * Callers select "vmlinux" separately instead of passing it in modname.
-+ */
-+struct kallsyms_name_query {
-+	const char *name;
-+	size_t cmp_len;		/* bytes to compare; includes NUL if exact */
-+	const char *modname;	/* module name, or NULL for any module */
-+};
-+
- static inline int is_kernel_text(unsigned long addr)
- {
- 	if (__is_kernel_text(addr))
-diff --git a/include/linux/module.h b/include/linux/module.h
-index 76f4f3596477..b5ea9698cea9 100644
---- a/include/linux/module.h
-+++ b/include/linux/module.h
-@@ -42,6 +42,7 @@ struct modversion_info {
- 
- struct module;
- struct exception_table_entry;
+diff --git a/include/linux/filter.h b/include/linux/filter.h
+index 4f0cd67caccb..e82de30f883b 100644
+--- a/include/linux/filter.h
++++ b/include/linux/filter.h
+@@ -38,6 +38,7 @@ struct xdp_buff;
+ struct sock_reuseport;
+ struct ctl_table;
+ struct ctl_table_header;
 +struct kallsyms_name_query;
  
- struct module_kobject {
- 	struct kobject kobj;
-@@ -978,6 +979,10 @@ int lookup_module_symbol_attrs(unsigned long addr,
-  */
- int module_get_kallsym(unsigned int symnum, unsigned long *value, char *type,
- 		       char *name, char *module_name, int *exported);
-+int module_kallsyms_query_name(unsigned int *symnum,
-+			       const struct kallsyms_name_query *q,
-+			       unsigned long *value, char *name,
-+			       char *module_name);
+ /* ArgX, context and stack frame pointer register positions. Note,
+  * Arg1, Arg2, Arg3, etc are used as argument mappings of function
+@@ -1572,6 +1573,9 @@ int bpf_address_lookup(unsigned long addr, unsigned long *size,
+ bool is_bpf_text_address(unsigned long addr);
+ int bpf_get_kallsym(unsigned int symnum, unsigned long *value, char *type,
+ 		    char *sym);
++int bpf_kallsyms_query_name(unsigned int *symnum,
++			    const struct kallsyms_name_query *q,
++			    unsigned long *value, char *sym);
+ struct bpf_prog *bpf_prog_ksym_find(unsigned long addr);
  
- /* Look for this name: can be of form module:name. */
- unsigned long module_kallsyms_lookup_name(const char *name);
-@@ -1016,6 +1021,14 @@ static inline int module_get_kallsym(unsigned int symnum, unsigned long *value,
+ void bpf_prog_kallsyms_add(struct bpf_prog *fp);
+@@ -1629,6 +1633,13 @@ static inline int bpf_get_kallsym(unsigned int symnum, unsigned long *value,
  	return -ERANGE;
  }
  
-+static inline int module_kallsyms_query_name(unsigned int *symnum,
-+					     const struct kallsyms_name_query *q,
-+					     unsigned long *value, char *name,
-+					     char *module_name)
++static inline int bpf_kallsyms_query_name(unsigned int *symnum,
++					  const struct kallsyms_name_query *q,
++					  unsigned long *value, char *sym)
 +{
 +	return -ENOENT;
 +}
 +
- static inline unsigned long module_kallsyms_lookup_name(const char *name)
+ static inline struct bpf_prog *bpf_prog_ksym_find(unsigned long addr)
  {
- 	return 0;
-diff --git a/kernel/module/kallsyms.c b/kernel/module/kallsyms.c
-index 1ff8ce857d92..3f0edbce43be 100644
---- a/kernel/module/kallsyms.c
-+++ b/kernel/module/kallsyms.c
-@@ -406,6 +406,63 @@ int module_get_kallsym(unsigned int symnum, unsigned long *value, char *type,
- 	return -ERANGE;
+ 	return NULL;
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index 0b8456f2dce9..bd46465ee639 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -834,6 +834,31 @@ int bpf_get_kallsym(unsigned int symnum, unsigned long *value, char *type,
+ 	return ret;
  }
  
-+/**
-+ * module_kallsyms_query_name - Query a module symbol by name or prefix
-+ * @symnum: in: index to start at; out: index of the match. The index
-+ *          counts the symbols of the searched modules in list order.
-+ * @q: name query; if @q->modname is set, only that module is searched
-+ * @value: set to the symbol address
-+ * @name: set to the symbol name (KSYM_NAME_LEN bytes)
-+ * @module_name: set to the module name (MODULE_NAME_LEN bytes)
-+ *
-+ * Undefined (SHN_UNDEF) symbols are skipped.
-+ *
-+ * Return: 0 on a match, or -ENOENT.
-+ */
-+int module_kallsyms_query_name(unsigned int *symnum,
-+			       const struct kallsyms_name_query *q,
-+			       unsigned long *value, char *name,
-+			       char *module_name)
++int bpf_kallsyms_query_name(unsigned int *symnum,
++			    const struct kallsyms_name_query *q,
++			    unsigned long *value, char *sym)
 +{
-+	unsigned int start = *symnum;
-+	unsigned int sym_base = 0;
-+	struct module *mod;
++	struct bpf_ksym *ksym;
++	unsigned int it = 0;
++
++	if (!bpf_jit_kallsyms_enabled())
++		return -ENOENT;
 +
 +	guard(rcu)();
-+	list_for_each_entry_rcu(mod, &modules, list) {
-+		struct mod_kallsyms *kallsyms;
-+		unsigned int i = 0;
-+
-+		if (mod->state == MODULE_STATE_UNFORMED)
++	list_for_each_entry_rcu(ksym, &bpf_kallsyms, lnode) {
++		if (it < *symnum || strncmp(ksym->name, q->name, q->cmp_len)) {
++			it++;
 +			continue;
-+		if (q->modname && strcmp(q->modname, mod->name))
-+			continue;
-+
-+		kallsyms = rcu_dereference(mod->kallsyms);
-+		if (start > sym_base)
-+			i = start - sym_base;
-+		for (; i < kallsyms->num_symtab; i++) {
-+			const Elf_Sym *sym = &kallsyms->symtab[i];
-+			const char *symname = kallsyms_symbol_name(kallsyms, i);
-+
-+			if (sym->st_shndx == SHN_UNDEF)
-+				continue;
-+			if (strncmp(symname, q->name, q->cmp_len))
-+				continue;
-+
-+			*value = kallsyms_symbol_value(sym);
-+			strscpy(name, symname, KSYM_NAME_LEN);
-+			strscpy(module_name, mod->name, MODULE_NAME_LEN);
-+			*symnum = sym_base + i;
-+			return 0;
 +		}
-+		if (q->modname)
-+			break;
-+		sym_base += kallsyms->num_symtab;
++
++		strscpy(sym, ksym->name, KSYM_NAME_LEN);
++		*value = ksym->start;
++		*symnum = it;
++		return 0;
 +	}
 +	return -ENOENT;
 +}
 +
- /* Given a module and name of symbol, find and return the symbol's value */
- static unsigned long __find_kallsyms_symbol_value(struct module *mod, const char *name)
+ int bpf_jit_add_poke_descriptor(struct bpf_prog *prog,
+ 				struct bpf_jit_poke_descriptor *poke)
  {
 -- 
 2.56.1.987.g2ec0ab4260-goog
