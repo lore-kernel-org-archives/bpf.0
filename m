@@ -1,99 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796958213;
-	b=Sv8HUuKVQxqcyRDuDD5X/OvoIbZVQTiW26yvfIv5gAc/84ey8WkK8eIS9ST2NeH5rfWr
-	 ZJ4LfPJq9Wl+DJ+TImaVkXpAo9itzjqAVPDNENV9G5tRxWRvzYMlJVeS1RIwjr0aTHhr4
-	 Ltjypg0KIEeIhd1NCI7/BAuFESy3XpTZc4kPPmOm3IutTLbDp7ThcEQwLtSwKEiQ5LIFx
-	 LcKYyaX5enng3ws/ARX6U409rQvw+DExzicFWPeOPX07dkt3we4pRLsEzNhv08v2CtuY2
-	 oJnOsqQq7oCfVrR6WrROFIW6zwq71IKGZHBwsXaA9/AHzI6/Bt1h5Gll4+OlqK8Darg==
+	t=1796959333;
+	b=DRyKiCwuQUGhNHIl3fOqB3yloKBPGn5f8dRA1Q4tHy7QIu+HzDVFV3lwbL5H/RiXSean
+	 +iIbD71us61LDudhwPzXyoJ73STV/F2iRipwaK2l22SCbbvyEA1e15nSLrs1lAOW/TrL5
+	 JIiv6M+mp/4fPfKEtxSw+B+7rem+qKdXbww9OXDLiNcwLEdRkGafp577ICz2J1SyAzhMC
+	 Cft9k8qmQ4ct8THSJSA49tEnfxq0eunjZ+prnTI01/1FUfe+0L7zVM/obIF7tteVxYnUN
+	 ASPdQ7/PgviEyutqBggGAhqyksZYbjPohW+a3YNRaeb7sfAgX+PCV8bMKU3HiuXGIvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796958213;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=otrfbtCMLXrg5ojRhKcbCHHOOjAGa3D71Mda8KLQLIM=;
-	b=tjzj1QYoeExZScT9+5LCuvf/RKQ9nSdPp/99s/1ki2bKanEp8Fj2wfVIghKsdIMM3dkV
-	 1uiRCF2xXAEs3sX+v+0or8bIQgnJyZCWw1NqCvFnWRt86JvHfzz1NG5cvi57dSvCWbr01
-	 SSlRzeHlIW7Tv5YYcu/f+tNsVdF89dz2TiaFxj9cSVKCb4wqXotvpLJkeBnxv9CrfTrIG
-	 vpxbKkGgei4wNpzfJ20FsxlpqMicvq/2VSr0dzZAr1EMisekWE4jPAdcH6si/umnmtgX0
-	 rVvf9S+Yov3B2l9LO9fgX8bVzEg3oUoUC4s1H4o+XyrGhYN554HfB6O+i5UIpVnFFeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959333;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=CrMhIhxhc3/0696TuC4HnmbW6Ihc8vDLqzis2gLIWGM=;
+	b=fVToZT4u7hToi7eeHKdA9KtkicZmXkCRKGazvHrxKxrFY4ayLzHXJBM/rfvt4ZCFO3kT
+	 vneBHp7zPdJIYd56mKrmeGpvq1fZ2amUbVak6L1jmBq9SyTmybzA8IjV9nE+9hMcMVCbB
+	 4y5DdQcVxa8t9J8hIhntdkwYZpmbMHitZp16i213Scdej4Cwgs8NEgB09mtA5WpP3zlYu
+	 AAcIkoDznurHcVOJa6T2eTPEbVTXYHQz2WPGb2br7JKjws8G163c8Xbyme0dnISJu01oR
+	 60NqZUV3Yoygyz+vYBqsnamrnTCZNFbPECNsyQWctuzAE+6IX6cRKZPD0iSuXuJFsfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwiPJSjF;
-	arc=none smtp.remote-ip=209.85.222.50
-Received: from mail-ua1-f50.google.com (mail-ua1-f50.google.com [209.85.222.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4C4606A31A
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 03:03:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C4C4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwiPJSjF
-Received: by mail-ua1-f50.google.com with SMTP id a1e0cc1a2514c-99075306daaso260520241.3
-        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 19:03:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796958212; x=1797563012; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=otrfbtCMLXrg5ojRhKcbCHHOOjAGa3D71Mda8KLQLIM=;
-        b=IwiPJSjFxqPoiTn9Y9tNN+qj6uB4gB/F3ScE5riuoTzOji5iRHwd1bDYktYGUg//Pz
-         b4k/RnMNtmwrv/0GhKx+Y2bNJybb9YkrelGbbV4+RsxwEMHCE5AWPg4rK2jdXIf5ygAr
-         nmp/4Cuz6BqLQyVOPH7axcMY6XE4PRs2o8H+o1OMDvXY8ciTbfLuA3+bDNr+a2TnVgMw
-         y0ZwI5HWMwvUbf/VCOVgwXJeehMkrzG2zr+gse6AlhoFyTJBypFAgWGY9qQgBKJASKgn
-         NEFC90y8IBmgBQtxo7GbqC8ohD2npEGikkT+9OgAwe4G3AUwlCUc3Lx3D8V1XKix19vq
-         UeZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796958212; x=1797563012;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=otrfbtCMLXrg5ojRhKcbCHHOOjAGa3D71Mda8KLQLIM=;
-        b=0qGl0vJZTx5kJWc4p8KgzOs1lsrY0QJ9Q0+N69pmp8TWxWBcoTI7l0Jdyx0Ga+El80
-         ePftXBsWYRNSHV6VGGHden852Qrx1QLZnuUb+JfL0VfzkDfFJXsHBBcJbhajP1qDHrR0
-         j3n/FZCyHZP5cw2LeOBh0sJ6OdqbmRb3yKsde3yUCW/oWIrSqIWrIb0mnMyFro9Cy39w
-         cg2fHWjDPCPs3AWgufwTWv+Y75jNMB8NLNQdr2QHH/XgZaQuXqAKObj148236NxfIFmU
-         1JACFxOMOkvcp0YXcXVielMGCMGopJeXaAndVqG7YZz3eFpdarCcZf8u5hblBx/nkf7n
-         yfZg==
-X-Forwarded-Encrypted: i=1; AL+hErFBIYDYbUh4Fqnwn9fnSb56BQ/asJEjMgvwXkmICC2RdRKCE3L/Wh+seG9AnM98fz8YCBY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgIIgCZwlTKtmfTyffQx8zGAUHuL5iTHKVbtY9ii6RJDrzhK9O
-	OsOSdZcENLSXO5/P0Y7wXMfW0YZgqp+RU9fBOf0SQvvdaxNu25vr7sLF
-X-Gm-Gg: AZFdTZfWw6MtYHLtHBR9NV5GAAOQA8KwdGpXFOPxWXkA/zj6bRxxsYyE7Y5WU/98rxR
-	EEXFKkgUQxFrCtLoEB85qG/Fc/c0DCwfMy/G034O1IceLYlU+udxg1bBvxmb1EOu08Ujn7klph/
-	PvjQBFr/n8o9PBI868vlGzv0CZdiNytPbcttsabXPRAhvlOb09nptbHamJ3UXruIDgk1Cjt+VZH
-	4J//W7W1nB2E11aOvU/MaxVU9H0AV9JFZ0BiJqnCfAIqMaIBWXnH/yx3fjmaiX9URQ18DsPYCsE
-	3TgIYfpS/96yhQX9jnF3i0WL1P4SWbp//4OIpjcS/9brT1yznCuq5yFCqAZmLKnfSs9qVGg2C6+
-	l8HxOoWhemfNAU/1OmQ3Wz+ZHejmOU3lV8zc6XbVzKnnjz10Mik6nsVAWruLAvZwb973wL3KaN9
-	7cwCQOqmeCTNoSmZqztGxVzBuWExJTnYFbFn+VRAKimDLySkB5c1Ne4R5fBKnryYonR5yhvNOGt
-	orsgo7cheEuFHkJxU6CKE8xKsdfg1q0U+mp+avBfcauuaJYUmQlXKW00sl0G4s+F8HYtxVxKiOR
-	26DpjAU5xijZ+3NPxYvGvn//6SljQTFGINylewdOGJ39Bz4SiNlGnjZpq7RtR7HKO1u3Trf4JRD
-	yojR1LKn9lIWhD4euVdeFzSCAMYRda+joVg==
-X-Received: by 2002:a05:6102:1606:b0:7db:1e51:2732 with SMTP id ada2fe7eead31-7db73362b16mr911408137.27.1796958212028;
-        Thu, 10 Dec 2026 19:03:32 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a12d2a46a7sm527445241.3.2026.12.10.19.03.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 19:03:31 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 19:03:28 -0800
-Message-Id: <DNHKISSS4Q6E.3Q31EK5U19VXX@gmail.com>
-Cc: <kpsingh@kernel.org>, <matt@bobrowski.net>, <daniel@iogearbox.net>,
- <andrii@kernel.org>, <eddyz87@gmail.com>, <memxor@gmail.com>,
- <martin.lau@linux.dev>, <song@kernel.org>, <yonghong.song@linux.dev>,
- <jolsa@kernel.org>, <emil@etsalapatis.com>, <ihor.solodrai@linux.dev>
-Subject: Re: [PATCH bpf] bpf,lsm: Drop inode_free_security from
- sleepable_lsm_hooks
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Sechang Lim" <rhkrqnwk98@gmail.com>, <bpf@vger.kernel.org>
-In-Reply-To: <20261207075954.1032730-1-rhkrqnwk98@gmail.com>
-References: <20261207075954.1032730-1-rhkrqnwk98@gmail.com>
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C4D606A31A;
+	Fri, 11 Dec 2026 03:22:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15C4D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jlvxX0cr7z1rrBR;
+	Fri, 11 Dec 2026 11:21:36 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.252])
+	by mail.maildlp.com (Postfix) with ESMTP id 8F2E140573;
+	Fri, 11 Dec 2026 11:22:07 +0800 (CST)
+Received: from [10.67.111.192] (unknown [10.67.111.192])
+	by APP3 (Coremail) with UTF8SMTPA id _Ch0CgD38VBebBtrFR1yAg--.8040S2;
+	Fri, 11 Dec 2026 11:22:07 +0800 (CST)
+Message-ID: <633ad590-0974-4c14-8f86-09557eb5970e@huaweicloud.com>
+Date: Fri, 11 Dec 2026 11:22:06 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -103,16 +51,91 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v2 1/3] arm64: cacheflush: Avoid migration
+ between ISB and sending IPIs
+Content-Language: en-US
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Cc: Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Puranjay Mohan <puranjay@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ Marek Szyprowski <m.szyprowski@samsung.com>, Barry Song <baohua@kernel.org>
+References: <cover.1796919881.git.xukuohai@huaweicloud.com>
+ <1cf5a326c24d15fcebd1821878f1cc6b90647df4.1796919881.git.xukuohai@huaweicloud.com>
+ <DNHCF6T3UC1E.EYEELB7HPFZZ@gmail.com>
+From: Xu Kuohai <xukuohai@huaweicloud.com>
+In-Reply-To: <DNHCF6T3UC1E.EYEELB7HPFZZ@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:_Ch0CgD38VBebBtrFR1yAg--.8040S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZF43Kr1fXF17KF18Gw43trb_yoW8XFWDpr
+	WSqr4j9ws7Ww4Ikws7Wa1UZFyrZr47tFyrtryrWr13A345G3W2grWfK3W0vFWrur4ruF1a
+	yr4jq34rtFn8ZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvjb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I
+	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
+	wI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
+	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5
+	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
+	0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
+	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUIa
+	0PDUUUU
+X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
 
-On Sun, Dec 06, 2026 at 11:59 PM Sechang Lim <rhkrqnwk98@gmail.com> wrote:
-> @@ -334,7 +334,6 @@ BTF_ID(func, bpf_lsm_file_post_open)
->  BTF_ID(func, bpf_lsm_file_receive)
+On 12/11/2026 4:42 AM, Alexei Starovoitov wrote:
+> On Thu, Dec 10, 2026 at 08:29 AM Xu Kuohai <xukuohai@huaweicloud.com> wrote:
+>> flush_icache_range() ends its cache maintenance with a local ISB in
+>> caches_clean_inval_pou(), then calls kick_all_cpus_sync() so every
+>> other CPU refetches the text. The task can migrate between the ISB
+>> and the IPI broadcast. In this case, the CPU that broadcasts the
+>> IPIs misses both: the ISB ran on the old CPU, and the IPI skips the
+>> sender. It can execute stale instructions it fetched before.
+> 
+> Not quite. There is no scheduling point between isb and get_cpu().
+> An irq can preempt the task there, but its eret syncs the new CPU:
+> 
+>    CPU 0                       CPU 1
+>    caches_clean_inval_pou()
+>      isb
+>    irq
+>      preempt_schedule_irq()
+>                                eret    <- context sync
+
+Surprising to know that eret can execute on a different CPU than the
+IRQ entry. I wrongly thought preempt_schedule_irq() is called after
+the eret instruction. I disassembled vmlinux and saw the control flow
+matches the diagram.
+
+>                                kick_all_cpus_sync()
+>                                  smp_call_function_many_cond()
+>                                    this_cpu = get_cpu()
+> 
+> The other CPUs sync the same way. The IPI callback has no isb:
+> 
+>    smp_call_function(do_nothing, NULL, 1);
+> 
+> A migration without eret needs a tracer in that window.
+> That's just sashiko dreaming.
+> Jump label patching has the same window.
+> 
+> Drop this patch.
+> Or send it separately to arm64 folks.
+> flush_icache_range() needs a lot more eyes.
 >
->  BTF_ID(func, bpf_lsm_inode_create)
-> -BTF_ID(func, bpf_lsm_inode_free_security)
 
-I'm not going to accept patches that fix one bug and
-ignore another ten in the same spot.
-Do your home work better.
+OK, I'll drop it in the next version and switch to the code you
+suggested for patch 2.
 
-pw-bot: cr
+> pw-bot: cr
+
