@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001159;
-	b=Qeb07YJmqoBZ7pOgjxUvJiAysWAdhydJkfemyW4YkLmIrsHIulF8E1WwXCq7DsV9NPpG
-	 LKlkedAjoddmkgsytlE/gaDOn2Hjuy9y8+EzUkquMmH+P8jWVSvqkj4xK/4gTwpHp/9zU
-	 WrT2DP20yTKVkw5UiJDp06uCACdsIWHrvXFgcbQkQOcTSgq2+t30Q1EhR9nHs+XJb/LJi
-	 9QVdx4KBMTb1cg1W0mkXWU8FdxBT/RFIUtTlsLUJCocYCX1dy0P0DEdQX0106J35KdlKv
-	 sCCXktl1oUCGOPJknRtclY27/Ub3jmaiMU9twVLqODNfJQa8hLLgGdPtWIAslg3rKCg==
+	t=1797001332;
+	b=P5NQChqm5S5WBTmX2oQstxorZtsfw5ygy0Ov/a07XZr+bzUf7gQk0EUrlp63LBO0GcY9
+	 FySF0PZu+HL8rAaDIVJiXO9TIFNFBmAdzQWvdZa+FqHwoAYJ2uHqbgB3bGdKYbETr+fEa
+	 +i7hAR7CDL6wewNI67DTgJJKgNPUr/VC/LUEpBTdnAt65SNLKIsdaCXaSIaVS/mEg1Xnc
+	 yxXWw26n5oUqfA/jxNtOxVgMHQF1kT2qdczXWrVSQgdHMQWzhgwmu4N+LWmMZnS3B5Jrb
+	 HmkR0/POpe8UwldXTXYI+6c8nM51i6du4fzbbJ4Cx/bctwAsgryDyVvYq3/86h6sTzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001159;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001332;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=08wlpKZ/SAN0hNeeWlvqFo/lYx0K9wMMMOgh0jmAHrM=;
-	b=MnxaERMEHNmJHXy2iKs9eoM8COaco+MiBWsYrCDerPpMwD4x6wu9X3urCilOlk/QaGam
-	 x6AxV2jkxVSo11gvADLFvp7jMKlNHvKoVMq0N3s9rf68W2NNCpF/jddrpT/PcHEaNJsyX
-	 WwppTzSMW4uEhQkT7VVw57yiH4yu4TYtm7uUeA3QjjwO/EMR445ljPpmamG5X/gEw7snS
-	 Cw2oZPo8vYqWrPH9uNrn5wT2ROhHTFir6xY9LEfcLtRTts/aXc8hozR/z2nX0EPNtyczs
-	 Qy9dRIKGWuvUrAikqa7LN7SmWl03ICGZzPmpu6diEzIgaGa/jpljJ7FHMtLrVfZe1fg==
+	bh=8hingIUecDvd4TDjgx9irRFF1vPJDatqUtlJOYWAR80=;
+	b=hXXvbfa1JzzrJfBOg5bA8UUp3ZtflqPpxMtESv0zTrcxSpLRHdO4GlmD1Z9/QWIS4u3H
+	 5NIAkcze61biOLtblKGHuCcGDt6NzUV/vOZitaKh24Xs7CmdAgg7EbtcDy9cbr/ZWIuEK
+	 HrEtRoZ55+/FnZ7Tvng8P+Ctxw+HTJNADRnmrnyeZpUEzhugBr7Yk15hnSeVy9f0BbSTo
+	 zKofoX7Lp9WNTF9g2H8rT7Ja8cxoypYw9AbuoNpi+gvVDI6poUYfrneUbsv4ynfHjmK2Q
+	 xYRRLyl3IeCGE+8JFmMNUEgmma2XiezWrIeuWlypTMAofhI/saE6dFPm0bbeR/ij8VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRi1BtRz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AKHJ89kB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22762606A31A
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 14:59:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD2DF606A31A
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 15:02:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRi1BtRz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CDCB1F01562;
-	Fri, 11 Dec 2026 14:59:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AKHJ89kB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9754E1F01563;
+	Fri, 11 Dec 2026 15:02:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797001158;
-	bh=08wlpKZ/SAN0hNeeWlvqFo/lYx0K9wMMMOgh0jmAHrM=;
+	s=k20260515; t=1797001332;
+	bh=8hingIUecDvd4TDjgx9irRFF1vPJDatqUtlJOYWAR80=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=YRi1BtRz/r77rPEqypYId0fp7x37dHzGFPSnQGCTTAv8sQ7Vu703JKJoZL17Eqn9I
-	 PPOuTyjltRlw8fhEe+ZOQ8hZrQ+HuPimHVSBRV9dNeFLV4yjH7hb2FmUa6Gx8SCq6i
-	 aOBW2DJ/tgPVOj3M6XsIt/jSxzTUjdsTGNwlvmz0/USSJ6jRXBkwlE1jlsSNVBrIci
-	 W7WKIsbSRGgJ1+Sd3x6h+nXJ/6yWam4OkOO76879cBRz3Xq6hbGYpBaAD7SOvnCI3L
-	 hC5V6oMlAtRp3hUFa3OOOqmjbDqeauBZ0aRwkYuCD8N7pBU68ftX0jrRcQ0p5aXgAA
-	 VIAnhwHKSb2Ag==
-Message-ID: <sashiko-outbox-263756@kernel.org>
+	b=AKHJ89kBl6eODPrLL6gGM4wF8SY3IlpXmm8kUDOT0kruay3jdP7kEvZuh8JtgJyrv
+	 jjtI5h3HEIGEh9YepVfv0EzNEadUR2yb9LY1lKtNU+oRi29KbC33dwp0AVFDNp4yUj
+	 AZ+wWP72ES4l6rGaV9o3Rg9c/OULbQIxBApBI51WLyY35rP7ITZhu8gE26wq0cIWUr
+	 uOA+asqEVQLvngT5m4WrJQs6ze8vFg6ZGUjQSBgNbhg+YPA49ycKlvT+/WjNtAMHcf
+	 6IweuCK2Xl+k6hsAGws9CVPShgB+aFG/tURSrfadRGuNDZAYpeShG2KtJTdQJua6G+
+	 gTbvIAakw9XIw==
+Message-ID: <sashiko-outbox-263765@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2 2/4] bpf: Flush branch predictors before
- classic progs on nohz_full CPUs
+Subject: Re: [PATCH bpf-next v2 3/4] x86/bugs: Implement local IBPB flush
+ for BPF classic programs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Viktor Malik" <vmalik@redhat.com>, bpf@vger.kernel.org
-In-Reply-To: <32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik@redhat.com>
+In-Reply-To: <3c1faf2bd1b1d66fbbbc1d67db2f612824a66efe.1796999810.git.vmalik@redhat.com>
 References: <cover.1796999810.git.vmalik@redhat.com>
- <32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik@redhat.com>
+ <3c1faf2bd1b1d66fbbbc1d67db2f612824a66efe.1796999810.git.vmalik@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,101 +60,110 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 14:59:18 +0000
+Date: Fri, 11 Dec 2026 15:02:12 +0000
 
 Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Critical] bpf: write to read-only prog page in bpf_prepare_filter()
+- [Critical] bpf: bpf_prepare_filter() writes to read-only struct
+  bpf_prog
 - [High] bpf: missing CONFIG_BPF_JIT=3Dn stub for bpf_flush_pred_local()
-  breaks build
-- [High] bpf: bpf_flush_pred_local() forward declaration omits
-  __always_inline
-- [Medium] bpf: gating nohz_full flush on unpriv_cbpf leaves stale-BTB
-  mitigation gap
-- [Medium] bpf: bpf_flush_pred_local() adds hot-path overhead on
-  non-nohz_full systems
+- [Medium] x86/bugs: unconditional write_ibpb() per cBPF run on
+  nohz_full CPUs
+- [Medium] bpf: hot-path branch and cacheline overhead on non-nohz_full
+  x86 CPUs
+- [Medium] bpf: bpf_flush_pred_local() declared inline after being
+  called
 --
 
-commit 8d803a38d08fd6c71d853a47b1385662adbe1626
+commit 9e0c80762a41fa9b46492d05eb2440e96e1a3b38
 Author: Viktor Malik <vmalik@redhat.com>
 
-bpf: Flush branch predictors before classic progs on nohz_full CPUs
+x86/bugs: Implement local IBPB flush for BPF classic programs
 
-This commit adds a bpf_arch_pred_flush_local() static call hook and calls
-bpf_flush_pred_local() in __bpf_prog_run() to flush local branch
-predictors before running unprivileged classic BPF programs on nohz_full
-CPUs.
+This commit implements bpf_arch_ibpb_local() on x86 to issue a local IBPB
+flush and registers it with the bpf_arch_pred_flush_local static call during
+Spectre v2 mitigation setup when BPF JIT is enabled and retpoline sequences
+are not in use.
 
-> diff --git a/include/linux/filter.h b/include/linux/filter.h
-> index c70b9f5400804..dbcdd077eb7ed 100644
-> --- a/include/linux/filter.h
-> +++ b/include/linux/filter.h
-> @@ -959,6 +959,8 @@ typedef unsigned int (*bpf_dispatcher_fn)(const void =
-*ctx,
->  					  unsigned int (*bpf_func)(const void *,
->  								   const struct bpf_insn *));
+> diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
+> index 4ced10c6ba0db..5355078da285b 100644
+> --- a/arch/x86/kernel/cpu/bugs.c
+> +++ b/arch/x86/kernel/cpu/bugs.c
+> @@ -2261,6 +2261,11 @@ void bpf_arch_ibpb(void)
+>  	on_each_cpu(__bpf_arch_ibpb, NULL, 1);
+>  }
 > =20
-> +static void bpf_flush_pred_local(const struct bpf_prog *prog);
-
-[Severity: High]
-Should this forward declaration include __always_inline?
-
-__bpf_prog_run() calls bpf_flush_pred_local() immediately below, while the
-definition later in this header uses static __always_inline.  GCC emits a
-"declared inline after being called" warning for every translation unit
-that includes include/linux/filter.h, which breaks builds with
-CONFIG_WERROR=3Dy.
-
-> +
->  static __always_inline u32 __bpf_prog_run(const struct bpf_prog *prog,
->  					  const void *ctx,
->  					  bpf_dispatcher_fn dfunc)
-> @@ -966,6 +968,7 @@ static __always_inline u32 __bpf_prog_run(const struc=
-t bpf_prog *prog,
->  	u32 ret;
-> =20
->  	cant_migrate();
-> +	bpf_flush_pred_local(prog);
-
-[Severity: High]
-Does this break builds when CONFIG_BPF_JIT is disabled?
-
-__bpf_prog_run() calls bpf_flush_pred_local() unconditionally, but its
-only definition is inside #ifdef CONFIG_BPF_JIT and the #else block has no
-stub.  With CONFIG_BPF=3Dy and CONFIG_BPF_JIT=3Dn, Clang fails with an
-undefined internal function error and GCC fails to link translation units
-that call __bpf_prog_run().
-
-[ ... ]
-
-> @@ -1695,8 +1698,23 @@ typedef void (*bpf_jit_fill_hole_t)(void *area, un=
-signed int size);
-
-[ ... ]
-
->  DECLARE_STATIC_KEY_FALSE(bpf_pred_flush_enabled);
-> =20
-> +void __bpf_flush_pred_local(void);
-> +
-> +static __always_inline void bpf_flush_pred_local(const struct bpf_prog *=
-prog)
+> +void bpf_arch_ibpb_local(void)
 > +{
-> +	if (static_branch_unlikely(&bpf_pred_flush_enabled) && prog->unpriv_cbp=
-f)
-> +		__bpf_flush_pred_local();
+> +	__bpf_arch_ibpb(NULL);
 > +}
+> +
+
+[Severity: Medium]
+Should bpf_arch_ibpb_local() avoid issuing write_ibpb() when no BPF JIT pack
+memory has been recycled since this CPU last flushed?
+
+__bpf_flush_pred_local() calls bpf_arch_pred_flush_local() on every
+unprivileged cBPF run on a nohz_full CPU.  In seccomp_run_filters(), each
+stacked filter issues a serializing WRMSR to MSR_IA32_PRED_CMD (plus RSB
+stuffing with X86_BUG_IBPB_NO_RET) even when zero JIT memory was reused.
+
+Comparing a per-CPU last-flushed generation against a global generation
+incremented on bpf_prog_pack_alloc() flushes would skip redundant flushes.
+
+[ ... ]
+
+> @@ -2351,6 +2356,7 @@ static void __init spectre_v2_apply_mitigation(void)
+>  #ifdef CONFIG_BPF_JIT
+>  	if (cpu_wants_ibpb_bpf()) {
+>  		static_call_update(bpf_arch_pred_flush, bpf_arch_ibpb);
+> +		static_call_update(bpf_arch_pred_flush_local, bpf_arch_ibpb_local);
+>  		static_branch_enable(&bpf_pred_flush_enabled);
+>  		pr_info("Enabling IBPB for BPF\n");
+>  	}
+
+[Severity: Medium]
+Does sharing bpf_pred_flush_enabled for bpf_flush_pred_local() add permanent
+hot-path overhead on x86 systems without nohz_full?
+
+With bpf_pred_flush_enabled active whenever cpu_wants_ibpb_bpf() is true,
+every __bpf_prog_run() (e.g. XDP via bpf_prog_run_xdp()) takes the cold
+static_branch_unlikely() jump and loads cacheline 0 for prog->unpriv_cbpf
+(while bpf_func and insnsi are in cacheline 1).
+
+Unprivileged cBPF runs also make an out-of-line call to
+__bpf_flush_pred_local() only to return immediately on housekeeping CPUs.
+
+Since housekeeping_init() runs before arch_cpu_finalize_init(), gating
+bpf_flush_pred_local() on a separate static key enabled only when
+housekeeping_enabled(HK_TYPE_KERNEL_NOISE) is true would keep non-nohz_full
+systems at zero overhead.
+
+[Severity: High]
+In earlier commit "bpf: Flush branch predictors before classic progs on
+nohz_full CPUs", does include/linux/filter.h break builds with
+CONFIG_BPF_JIT=3Dn?
+
+__bpf_prog_run() unconditionally forward-declares and calls
+bpf_flush_pred_local(), while its only definition is inside #ifdef
+CONFIG_BPF_JIT and the #else section omits a stub.  Any translation unit
+calling __bpf_prog_run() fails to compile and link when CONFIG_BPF_JIT is
+disabled (for example on x86_32 or with CONFIG_BPF_SYSCALL=3Dn).
+
+[Severity: Medium]
+In that same commit "bpf: Flush branch predictors before classic progs on
+nohz_full CPUs", is bpf_flush_pred_local() in include/linux/filter.h
+declared inline after being called?
+
+The forward declaration before __bpf_prog_run() is plain static void, while
+the definition later in the file uses static __always_inline.  GCC warns on
+this mismatch, which fails builds under CONFIG_WERROR=3Dy and risks skipping
+inlining in __bpf_prog_run(); marking the forward declaration static
+__always_inline or moving the definition above __bpf_prog_run() avoids it.
 
 [Severity: Critical]
-Can setting fp->unpriv_cbpf in bpf_prepare_filter() write to a read-only
-page and oops the kernel?
-
-In commit "bpf: Track unprivileged classic BPF programs",
-bpf_prepare_filter() sets fp->unpriv_cbpf after bpf_migrate_filter()
-returns.  When CONFIG_BPF_JIT_ALWAYS_ON is disabled and !fp->jited (for
-example with bpf_jit_enable=3D0 or JIT fallback to the interpreter), the
-call chain bpf_migrate_filter() -> bpf_prog_select_runtime() ->
-__bpf_prog_select_runtime() -> bpf_prog_lock_ro() marks the struct
-bpf_prog pages read-only with set_memory_ro():
+In earlier commit "bpf: Track unprivileged classic BPF programs", can
+bpf_prepare_filter() write to read-only struct bpf_prog memory?
 
 net/core/filter.c:bpf_prepare_filter() {
 	...
@@ -163,68 +172,17 @@ net/core/filter.c:bpf_prepare_filter() {
 
 	if (!IS_ERR(fp))
 		fp->unpriv_cbpf =3D !ns_capable_noaudit(&init_user_ns, CAP_SYS_ADMIN);
-
-	return fp;
+	...
 }
 
-Any unprivileged user loading a classic BPF filter via seccomp() or
-SO_ATTACH_FILTER then triggers a write-protection page fault on the
-read-only vmalloc page.  Setting fp->unpriv_cbpf before bpf_jit_compile()
-and bpf_migrate_filter() avoids this while keeping the flag across
-bpf_prog_realloc() and bpf_prog_clone_create().
+When CONFIG_BPF_JIT_ALWAYS_ON=3Dn and !fp->jited, bpf_migrate_filter() ->
+bpf_prog_select_runtime() -> bpf_prog_lock_ro() marks struct bpf_prog
+read-only via set_memory_ro().  An unprivileged setsockopt(SO_ATTACH_FILTER)
+then faults on the write to fp->unpriv_cbpf and triggers a kernel oops.
 
-[Severity: Medium]
-Does gating the local flush on prog->unpriv_cbpf leave a mitigation gap on
-nohz_full CPUs once broadcast flushes omit them?
-
-A privileged BPF program on a nohz_full CPU can train the BTB for the
-indirect call in __bpf_prog_run() to a JIT slot address and then be freed.
-If an unprivileged user on a housekeeping CPU loads a crafted cBPF program
-that reuses that slot, the broadcast flush skips the nohz_full CPU.  When
-the nohz_full CPU later runs another privileged BPF program
-(unpriv_cbpf =3D=3D 0), bpf_flush_pred_local() skips the local flush, so the
-stale BTB entry can still speculatively jump to the unprivileged cBPF
-gadget.
-
-> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-> index 29a5dc200028a..83cb10ab902ad 100644
-> --- a/kernel/bpf/core.c
-> +++ b/kernel/bpf/core.c
-
-[ ... ]
-
-> @@ -1203,6 +1205,18 @@ DEFINE_STATIC_CALL_NULL(bpf_arch_pred_flush, bpf_a=
-rch_pred_flush);
->   * static branch instead of repeatedly querying the static call target.
->   */
->  DEFINE_STATIC_KEY_FALSE(bpf_pred_flush_enabled);
-> +EXPORT_SYMBOL_GPL(bpf_pred_flush_enabled);
-> +
-> +/*
-> + * Flush the local CPU's branch predictors before running an unprivileged
-> + * classic program on an isolated (nohz_full) CPU.
-> + */
-> +void __bpf_flush_pred_local(void)
-> +{
-> +	if (!housekeeping_cpu(raw_smp_processor_id(), HK_TYPE_KERNEL_NOISE))
-> +		static_call_cond(bpf_arch_pred_flush_local)();
-> +}
-> +EXPORT_SYMBOL_GPL(__bpf_flush_pred_local);
-
-[Severity: Medium]
-Does gating bpf_flush_pred_local() on bpf_pred_flush_enabled add
-unnecessary hot-path overhead when nohz_full is not in use?
-
-On x86_64 systems with eIBRS or AutoIBRS, bpf_pred_flush_enabled is
-enabled at boot regardless of nohz_full.  Every __bpf_prog_run() call
-then takes the cold static_branch_unlikely jump and reads
-prog->unpriv_cbpf (pulling cacheline 0 of struct bpf_prog in addition to
-cacheline 1 where bpf_func lives), and every unprivileged cBPF run makes
-an out-of-line call to __bpf_flush_pred_local() only to return on
-housekeeping_cpu().  Using a separate static key enabled only when
-housekeeping_enabled(HK_TYPE_KERNEL_NOISE) is true would keep the
-non-nohz_full fast path to a single NOP.
+Setting fp->unpriv_cbpf before bpf_jit_compile() and bpf_migrate_filter()
+avoids writing after the pages are locked read-only.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796999810.gi=
-t.vmalik@redhat.com?part=3D2
+t.vmalik@redhat.com?part=3D3
