@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007778;
-	b=PW3Z1Iey/KDA1AytiTeVNYLmFozY6uWD7dmVzod/pm9bRKTnPqqe7S0i1bLmooblYWfK
-	 Z/DkBzd9mYDcR8wlk+d0YQAaOCYaKN7sKvHydvxNQ/PLZfNiXosA9zxRpcE5h0JyT/uUe
-	 zrn4lNbzOqOrvs6b3zKeTIj5GruhgrxL+HkBgltTjR/0aBb7HGO/RioVPrzIiNERU8RHh
-	 CRiFC1qElY6q+QF1Xb0uDXIM58k/H4XTLJKdoVzPCqjFkYRD0mmatVFaCJlUx0L7VNU2c
-	 I8qFivEHQDa6Gmrt8wMyKWCRLB20rUdI8iG1LPVQOV77w6lXjSfKcayzR8VNuDb31Lg==
+	t=1797008789;
+	b=lp97mb/jYzfFfVH4AghR46E7qGIJZGPpmcVZl+6Z4bmJ5QU3eNhwuz+jluNKJaR0l2g/
+	 DzP3LRyqlNjRq9R5OloiKSsCg3RjfCkXv61V1OCFPcMEQAR7+jaBvo6QVpil5BMxy3OWh
+	 W6iESvTPpOGVT89pBtSBk455FqW0fct/eyg23DgpTQUxxRJK0iwufCg2SqhU/TdPJVigk
+	 YyAQTypVGcg3a1Xu5YnRvDSUlCzwLqhYqMEsZTxqXxEme673JLKmZs6mDZYqI8dqHbzy7
+	 7b1R3tqDgm9OSuYoH7ORExzjTni7Ui1V4kSqblQqFavp35TFrbmY4jtgqN1TNg6dVPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007778;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZtjVfxV5APr17WS5Bb7gzs5EfBHHSRQxLRlWFgBMV3s=;
-	b=ib97n2pSUdhz6i9BgjG6xrJ2D2/5N8cD1Sg4o1WIoXjuTZnBDSR5RrInWUOMv0pcQ3Yc
-	 AJ8oWNzs9kaVY9qxNv/e4867HYXMTAZ15u9b62aRiobMtfp0Odc8hl6qb+S56vsfvpVOa
-	 awWwLYVhDnDBABNXpK9IpI4BugvLtzuF9XSk1OXrRZ8vnudtAFXE8sb38J7WdOGJxlEw6
-	 izrrkEaE2X0f81W9CkVicabomM8XrJK3VRsjT7al5kL+fkaUti3si3BCPxAciWX1Gn57N
-	 qjtIpC5VismtvYbvcCQ6Px76gEeJDVaFHlSGQhCLnQ0/9Ot64wRLtFYyt6GpIaddc9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008789;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=9VXZirjKvmO6R9W8qPZQFyUB/zoE/xVPOM1gf/DjZu4=;
+	b=ftSt6JVCTHEQAA+Me3cjt3bMXGjiY94mrDn03QKsj9N8dSpxEdtkKrPwS93ogBecDJ93
+	 QZG1KJXlYqFZe2+XMMCFsWOTUkmWPA6z+8YpL/gCJ7Io1kSL7b5uTz/vDz+GaAqbAIiIQ
+	 Ea9VsK7hKGRuzOM6CVDfO7vY4z+3r1U1iLGF8cbojYFhXTFoVk2DRCo/aYDdpfl5Oe2dc
+	 nwzFO6lLNwNxC3LCa/6US3B5XIk1TnT+YjxsP+UtnLp3doGy8YVFkR3eQllLpcj3nVLwX
+	 QVnkIRpmy0sNM4AXkKPNABmLd9KNVCR9ogv7t0ySeubRYuqCI12V1k/s/YewLC0T/Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jhhtb+Fr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXmNkOnD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E781A606A31A
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 16:49:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E216B606AE96
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 17:06:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jhhtb+Fr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81F751F01562;
-	Fri, 11 Dec 2026 16:49:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXmNkOnD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A87291F01562;
+	Fri, 11 Dec 2026 17:06:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007777;
-	bh=ZtjVfxV5APr17WS5Bb7gzs5EfBHHSRQxLRlWFgBMV3s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Jhhtb+Fr6IBED8BOZ4wpjRTR46B8tZXjz/C7vaBDl0t04PzVd891A4CfL61/KjBY6
-	 WODE81QSvrHroO7p2Kl2uWIrcj6nwOMZY7L5fl3xt6C0o0SM6eamZKil8jWEt4bkLa
-	 PaBJ/RUlgMfRpZJDZu5pMPfcEeod2u12QOKFv3qlas7m648Rrvadx0eLlE8IPjyZjX
-	 UJGIygJNkOMBhqCCdnk/NavQOz9NBXGOjLsyHBMt+ZtU5z5OLukiYDpsD+8bYRdxOz
-	 QuyIzRIdPvBBRVBWRuJgIIINeocMCjU69WXnXBg/6sQ58agkleV4/XXb64VdZhDiNy
-	 ZW2qc1VoF5JWQ==
-Message-ID: <sashiko-outbox-264007@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2] net: stmmac: bound XDP and XSK TX buffers to the
- descriptor length limits
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lorenzo Bianconi" <lorenzo.bianconi@oss.qualcomm.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261210-stmmac_xdp_tx_unmap_fix-v2-1-d0f3cd5d5ebe@oss.qualcomm.com>
-References: <20261210-stmmac_xdp_tx_unmap_fix-v2-1-d0f3cd5d5ebe@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797008788;
+	bh=9VXZirjKvmO6R9W8qPZQFyUB/zoE/xVPOM1gf/DjZu4=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=NXmNkOnDW/bcugxDXm7qhztoNPYUZt7MkUkVFGBifXTsV3b32/QFFQTPQXzTwwJeg
+	 uS3M/iYFln730nscIpeRcTa7qsznnrCEPqNbTRDUmn1ahPgxAznY0XbCqj4I+ojJTw
+	 CKl2y8eXyd4oH35odp85Bz0eTpVOV0CuZPsNVFYSEjS19+bcT2EtS1/zVSi27QgI83
+	 ZJtfLygshRdvg0iWtaUmUvRiYfd7z+9+xQKoQyzXGVFpC/65g9FiWIQbcqx47DSS7X
+	 XFEjuY6s2uTBYNMWQJNB1kh62ralfnFH2vyhhtmbbJO6paj9+UG7GxV66EAOmkvpRV
+	 LqwzGiq6M/FkQ==
+Content-Type: multipart/mixed; boundary="===============8571025404872065899=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,62 +49,121 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 16:49:37 +0000
+Message-Id: <733ae866a896a8629f88b252a1c9bf32c71febb8f812f5508b7000b36f4e94ed@mail.kernel.org>
+In-Reply-To: <20261211163317.4035150-1-langston@galois.com>
+References: <20261211163317.4035150-1-langston@galois.com>
+Subject: Re: [PATCH bpf-next v3] bpf: Preserve interpreter stack depth for tail calls
+From: bot+bpf-ci@kernel.org
+To: langston@galois.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com
+Cc: langston@galois.com,bpf@vger.kernel.org,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,langston.barrett@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Fri, 11 Dec 2026 17:06:26 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] net: stmmac: NETDEV_XDP_ACT_XSK_ZEROCOPY advertised on normal
-  descriptors
---
+--===============8571025404872065899==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 340e33b0d2ba648d549a4ce0ea9edfcc13f61a45
-Author: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+> bpf: Preserve interpreter stack depth for tail calls
 
-net: stmmac: bound XDP and XSK TX buffers to the descriptor length limits
+TL;DR:
+- Possible stack out-of-bounds write remains in the interpreter if the JIT
+  fails and falls back (pre-existing, not introduced here)
+- Changelog (and maybe subject) should mention the fix also covers 32-bit JITs
 
-This commit adds a helper returning the maximum TX descriptor buffer length
-for the active stmmac descriptor format and enforces it in
-stmmac_xdp_xmit_xdpf() and stmmac_xdp_enable_pool().  On GMAC4/XGMAC it
-also rejects XDP frames exceeding the 15-bit TDES3 packet-size field.
+> A tail call reuses the caller's stack space. The verifier initially
+> reserves MAX_BPF_STACK for a tail caller, but this value is later
+> overwritten. In the interpreter, a tail callee can then perform OOB
+> writes to the kernel stack.
+>
+> [ ... ]
+>
+> This affects kernels built with the interpreter, i.e. with
+> CONFIG_BPF_JIT_ALWAYS_ON=n, when net.core.bpf_jit_enable=0 or on
+> architectures without a JIT. x86_64 and arm64 always use the JIT.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c b/drivers/n=
-et/ethernet/stmicro/stmmac/stmmac_xdp.c
-> index 9af9e0cb366c3..eef424b3fdf66 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c
-> @@ -25,6 +25,16 @@ static int stmmac_xdp_enable_pool(struct stmmac_priv *=
-priv,
->  	if (frame_size < ETH_FRAME_LEN + VLAN_HLEN * 2)
->  		return -EOPNOTSUPP;
-> =20
-> +	/* stmmac_xdp_xmit_zc() programs each XSK TX descriptor into a single
-> +	 * DMA buffer, and the XSK core only bounds the descriptor length by
-> +	 * the chunk size. Make sure a full chunk fits in the descriptor
-> +	 * buffer1 length field, otherwise the length would be truncated
-> +	 * (chain mode, GMAC4/XGMAC) or spill into an unprogrammed buffer2
-> +	 * (ring mode).
-> +	 */
-> +	if (xsk_pool_get_chunk_size(pool) > stmmac_xdp_max_buf_len(priv))
-> +		return -EOPNOTSUPP;
+The stated impact covers only the interpreter, but the overwrite fixed here
+also affected JITed programs on arches whose JIT does not implement
+bpf_jit_supports_subprog_tailcalls().  On those arches
+bpf_allow_tail_call_in_subprogs() is false, so the MAX_BPF_STACK
+reservation was also overwritten for JITed tail callers.
 
-[Severity: Medium]
-Should stmmac_dvr_probe() stop advertising NETDEV_XDP_ACT_XSK_ZEROCOPY on
-legacy normal-descriptor hardware?
+Several of these JITs size the caller frame from prog->aux->stack_depth and
+run the tail callee inside it, because the tail call jumps past the
+callee's prologue:
 
-On normal descriptors (!dwmac_is_xmac() and !priv->plat->enh_desc),
-stmmac_xdp_max_buf_len() returns BUF_SIZE_2KiB - 1 (2047).  Since
-xdp_umem_reg() requires at least XDP_UMEM_MIN_CHUNK_SIZE (2048), every
-valid AF_XDP UMEM pool is now rejected with -EOPNOTSUPP.
+- x86_32: emit_prologue(&prog, bpf_prog->aux->stack_depth), and
+  emit_bpf_tail_call() adds prologue_size and jumps.
+- arm32: _STACK_SIZE = ctx->prog->aux->stack_depth + SCRATCH_SIZE, and
+  emit_bpf_tail_call() does 'goto *(prog->bpf_func + prologue_size)'.
 
-stmmac_dvr_probe() still unconditionally sets NETDEV_XDP_ACT_XSK_ZEROCOPY
-in ndev->xdp_features, advertising zero-copy support where binding can
-never succeed.  Gating that bit on stmmac_xdp_max_buf_len(priv) >=3D
-XDP_UMEM_MIN_CHUNK_SIZE would keep the reported features accurate.
+So since 011832b97b31 a tail callee with a larger stack also wrote below
+the caller's JIT frame on these 32-bit arches, and this patch fixes that
+too.  Could the changelog (and possibly the subject, which says
+"interpreter") mention the JIT case?
 
-The commit message also says binding fails "for example with 4K chunks on
-normal descriptors", whereas every valid UMEM chunk size is rejected on
-normal descriptors.
+> diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
+> index 82eb9185c3a8..15c48bb84cdc 100644
+> --- a/kernel/bpf/fixups.c
+> +++ b/kernel/bpf/fixups.c
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-stmmac_xdp=
-_tx_unmap_fix-v2-1-d0f3cd5d5ebe@oss.qualcomm.com?part=3D1
+[ ... ]
+
+> @@ -4078,7 +4078,8 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
+>  	if (ret)
+>  		return ret;
+>  	prog = env->prog;
+> -	prog->aux->stack_depth = subprogs[0].stack_depth;
+> +	prog->aux->stack_depth = max_t(u32, prog->aux->stack_depth,
+> +				       subprogs[0].stack_depth);
+
+This isn't introduced by this patch, but it looks like a path the fix
+leaves open in the same interpreter configuration
+(CONFIG_BPF_JIT_ALWAYS_ON=n).
+
+The new max_t() keeps MAX_BPF_STACK only when the tail-call branch stored
+it, and that branch stores it only when !bpf_allow_tail_call_in_subprogs(),
+which is:
+
+    return env->prog->jit_requested &&
+           bpf_jit_supports_subprog_tailcalls();
+
+So the decision depends on whether the JIT was requested, not on whether
+the program ends up JITed.  Consider an arch whose JIT supports subprog
+tail calls but does not force JIT_ALWAYS_ON (riscv64, s390, powerpc64,
+loongarch), running with bpf_jit_enable=1.  A single-function tail caller
+then keeps prog->aux->stack_depth = subprogs[0].stack_depth.
+
+__bpf_prog_select_runtime() calls bpf_prog_select_interpreter() before it
+tries the JIT, and that picks interpreters[] from this small depth:
+
+    u32 stack_depth = max_t(u32, fp->aux->stack_depth, 1);
+    u32 idx = (round_up(stack_depth, 32) / 32) - 1;
+
+If the JIT then fails, the program falls back to that interpreter, since
+nothing sets jit_required for tail calls:
+
+    if (!fp->jited && jit_needed) { *err = -ENOTSUPP; return fp; }
+
+The JIT can fail when bpf_jit_charge_modmem() returns -EPERM for a
+!bpf_capable() loader once bpf_jit_limit is exceeded, when an allocation
+fails in bpf_int_jit_compile(), or when constant blinding fails.
+__bpf_prog_map_compatible() only requires the prog array owner to be
+non-JITed as well, and nothing compares stack depths.
+
+Can an interpreted callee with a 512-byte stack then be tail called from an
+interpreter frame sized for the caller alone?  ___bpf_prog_run() handles
+JMP_TAIL_CALL with 'insn = prog->insnsi; goto select_insn;' on the same
+stack[] array, which would give the same stack-out-of-bounds write this
+commit fixes.
+
+Should the reservation (or the interpreter selection) also cover a program
+that falls back from the JIT, e.g. by keying on the tail call itself rather
+than on jit_requested?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48828503655
+--===============8571025404872065899==--
