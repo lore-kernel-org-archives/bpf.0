@@ -1,45 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006690;
-	b=qL7MfNXOT40rX5qgBtyPZc7CYjHNsCr9/zHAx58zHSju88WU/obhEH+ZWtRs50vsk2zt
-	 E54ICbmwkVa7+WypX4kFgX4QlHJ7k5BKCFDIJVhmFR3hjxvPhbhnwUOYCjitvW4g7rGOp
-	 TvkiFHABAu6lXetluylWr3ULEpfJXE9R5ubLbAjXf5hh+ueOwKqSavEq9twygz6sxPkWe
-	 vfVaN14ni6T4j7cXzm6CUxMdOq4qDMa5BG9eYU0aoUykE7oJWKaxLBwY5AQa24cqfp0iK
-	 2O6Mlzhj4a67sAL2pRn3IIiaPf/El/cD47cR2jq5I6Y8AVRPOPxpDUZog6Jfe7WMJGw==
+	t=1797006820;
+	b=cegtWkI2l0wt/3iOpXvT+q/by3KKQTAbTXcoH5vyf8CL5s1NC+Qows7wgxcpGFJ10wR9
+	 Dc24paYAavNDV/oJyWnchmhRSb+zFTNDMYmh6+A452ZT2UA2bbSEKLnMSka/1as/Eqj54
+	 dYmT2Z91W3qBOBsNUJ6YXZJAfM3x7yDEtelc+/wylxrnsHqIyroOLXivv6c1utFZ22G/g
+	 JGMBj8d8M2QW1ostLt2cJ6PmAn/DF+kU7ok8az1dA0XqGY5TUF0CUy4DaOiM76sfJWoGS
+	 86pexMITxwVF+zHdFNcVw0ULxY79wJoEghI9uDZZch5xZoIjZiYJ0KJaOGXMi3s2bgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006690;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=NqKyEZO10bS0dX/2zedWy1zggWEkClZ6bp6cTsThc7I=;
-	b=Wo851+w22heXdDBUh5nE6FtFxpaxYaJ15uYdEwgZPIjlTVdnQvdF6hM1yfLJmtppBFiM
-	 cM3KVBrzVRGoMaTlVFaDrmUGkTlBT9NUVwKGFngG1ATeBbOp2u17WL7WGHdsJKWuyErMu
-	 M6jItdkuQaSYxDHj9CkxdkX2kG8HlVMaBzJh8de/KEq/t5jo6Hf6f7cVKPfQrrK8uirrb
-	 1iN/DCZggbey0X86pdpPtRtBFNbHLAKIB/NPVvvecUqHwV5k+Q4ViHjNjFTGtXEf05Dnn
-	 ghlUHYyZD7sV8XfugaPJ4Wfn+3Xl/318fJ9tpkt9g5ytNqp+05esDQra8HgZoHjyZlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006820;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SfEAq6GWm1nY5gR0O66MmPBGgfP3Yzf3lioXP9JhSzc=;
+	b=crsliUPtJ7R9XAPXvbDmFDlklA9ero8rtLRMU1RX8AzQPBzqyGOYLacQIKWqMmE9dq26
+	 aaplYR5vxJM+sWrMdNR5AqJ3ujgXOdoEbBQhbh+Faqyxg2D7de5dIwHE0ZlqL/aWCEqI6
+	 AuYAqCMpzIpZfREDSKLVINqr2EvhkKEFuvySms7WRRMklJEbLg7WwXnCTZJ67lqzkpx62
+	 Dpex703VEZblJYMY2ZRwuv/Tp4530ph32KWOjlzssenpLRZl8VruG4qgrwUbBZVQCyVwf
+	 dN3q1J9dRLvXrj3MapjWMBmGl/idM6FBZnwbpKquan6JqoVmkVoKdL/4oCs88dLUrvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xi0gumMh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=galois.com;
+	spf=pass smtp.mailfrom=galois.com;
+	dkim=pass header.d=galois.com header.i=@galois.com header.a=rsa-sha256 header.s=google header.b=EDG4u6T2;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3635B606A31A
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 16:31:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9157606A33B
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 16:33:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9157606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=galois.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=galois.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xi0gumMh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 215601F01563;
-	Fri, 11 Dec 2026 16:31:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006689;
-	bh=NqKyEZO10bS0dX/2zedWy1zggWEkClZ6bp6cTsThc7I=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Xi0gumMhTDSwTTRE9PrrUsueMue+pmI2URqRt4RgKaZemNaCSsB1m2uQzBf4iJTu9
-	 bM7afc2rWyjsC34eOW40gtPb8+s3M1bazhTepB0ma87L2IwUF+AhFL6xPG2Ad+NjGC
-	 nsweBi0Xf/6ElUkk2mRN/hWppReCbjFOUvFGbsukZTfGaBjAU2/jTA/MM1sLFi0n9b
-	 T8oJcgBatmJ+7P8vEMiFJmmAMh/z+pqbuyE7po5UJjMSRTa1rsE3+Dk3IV/Vn+tz3K
-	 nTAT4TIwLxu098OxK2Yc9amiwWokRxfO+GBSGEOisRlE2NAfcGOwwGY82Ui/F7SltY
-	 8ec+EwrvUzkFg==
-Content-Type: multipart/mixed; boundary="===============6934611910495304886=="
+	dkim=pass (2048-bit key, unprotected) header.d=galois.com header.i=@galois.com header.a=rsa-sha256 header.s=google header.b=EDG4u6T2
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so714594a91.0
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 08:33:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=galois.com; s=google; t=1797006819; x=1797611619; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SfEAq6GWm1nY5gR0O66MmPBGgfP3Yzf3lioXP9JhSzc=;
+        b=EDG4u6T20WiET/AfBo+0bO3z9n7cX5CJzzs/YsKNxuen/YoH+NDrnJr+EZ+UuhtpuL
+         ADG9e7+XbeyQ+yh/upjxriLePfJ/JhTdqBCFyqq/mHNhTdBSL1K99E89YItacvUSWx0y
+         udVSC5tpDPKRAxCFC8uy6c8VreEAAsecQrDJxVtEPIh5vz2Imnk8yfXbze/RcuUeyY9v
+         sic41nBGyW1ByoAy91msu0sT+5iUsjk6JmkcbTBVW/oNu1DRlNGkYRONEkQj0eSe4xmh
+         CY74vA5KgppRq+4mJVlHo+EHI/z/qK7acGIOEyl8pdnBFfgTaviDIkKgMPs4tNbxhesq
+         w9/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797006819; x=1797611619;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SfEAq6GWm1nY5gR0O66MmPBGgfP3Yzf3lioXP9JhSzc=;
+        b=sUhjkTs6Io4b/NGkuP/MyhvnVlliPcEYuIZJcHrRmrEkaQuGLfbRYvzGjYjUgKCYEE
+         d8XUC5jQ3E71ndVSXWrVBLJr/sN/xlz2XgJAiJzVi2nobegEbsunJJWsorB4r78PcqG4
+         QzDbNzNkpbQ5iYBC/NFlHv8+uo2759qR6ZZqLjtSAqKgVZZo+1JUMuX1PXIpuBC8qB+N
+         8ED/rWve1BPSHC6QJggY/SDbALE9aG4A6nKdtJh9By4UDgz4TacI6j7yw721PmKC2SJR
+         gMyvtWi2drmgaDzBxNLRvjQH6dXBCf7hcDVae/E5bF7Eetv9usyo3rFqt0mHw4M3g7TB
+         8zAA==
+X-Forwarded-Encrypted: i=1; AL+hErGcWrLbe+lJq3M8UrSZHjLQma8UzdRiZh8+M2G7Rok9wSfkIHx6HpBECzZZmDY/Y0hESDc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpLWNuYJzztrSfM6vRsbRhVR4ECqEz2jqSzV4YTjPieLbAcCOV
+	V+LsFcb+4Q1q6wEGpefkjFxZ3XuCqhZuyE1N474jby5Z6xA9jtlqui1z2R7aEm1hYJs=
+X-Gm-Gg: AZFdTZc5+1OwSVlWQPdnVosksKjnLYPGfDn/6YsY3ueoTCENjm2B8Wn4MbLULp99Neh
+	wguCrLrNqaqCIMj33o9/GoEMZt1Karovr2r+tplSoEKbdLFbj6OYw7Gs+JdlBq1IKuWDU0VqgNR
+	SzPymtp1GCswQiJLuSwVi0diRiCkgZJc/2PCe5iXDxnwNYYgGKx/BH6Ho5fGj7zGvF85b1NJvFg
+	G84yIJmW1lvJIOryJhDTDDRfW3I+L5fL9Kol/Lhv3iD0x8k+5/zy6WG70kEw9erCpWAf6376yVm
+	OUER052DU+cwjUEo/Mmp6kpW21d1GwsxxZ2savCgJ2KJIl/upWbG4SEQsEbf4f8blhNRC1CXhKw
+	K5HDtMsjZzIyXphL3Lexy/aAgzCY3n9SYfVdWoL/3pGpq3wqhzZONgj4bNkpD4VnfyS3FekTU0b
+	9oTMGO8hHTu0Q1woDg6+mznXbXVBko8z/mDQ2mJRsL0p1TEpU4IPWaFQ6JHo2diUdNmJt/sL6cZ
+	rDZo1kn7i3jj0wWliYAR5sXCsh7ou06B8eYLQIEYX8bee+ypWt6oRsKd1hau7NMGNlM84ho5MOj
+	w2WwE5Iz2j2iSwV+/hSJ62lzdtjqZPC0iyB9hIzK+37KK4d6Wuhsx5uE0MjB3sjEvkgOMaGPHK7
+	KmJOPquj5ce5QCoNQjlvPmlibSmgXUZ4DX/UxnPwn3Hca1usOYHzw1hSl9IBJeQVFNU92NcB3CH
+	4zFUhMSPWQregSvm9EI4LeCraK078mVukZ/Oxz9rSFCgkSKpTACErpQ40mb4hBxjZzD0PGeHeJI
+	ILXJEHGebmv9wxKDLQB1LKxStvvIWrOcOnx1gIH4ANF0/VM/AK28qvUcJeY2qxIAjDSlQ==
+X-Received: by 2002:a17:90b:2e52:b0:3b8:af5a:a9e5 with SMTP id 98e67ed59e1d1-3b8ba6d6825mr2694660a91.10.1797006819050;
+        Fri, 11 Dec 2026 08:33:39 -0800 (PST)
+Received: from langston-ubuntu.galois.com ([2607:f0db:500:3::2])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf0c5c0bsm4425068a91.16.2026.12.11.08.33.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:33:38 -0800 (PST)
+From: langston@galois.com
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Langston Barrett <langston@galois.com>,
+	bpf@vger.kernel.org,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Langston Barrett <langston.barrett@gmail.com>
+Subject: [PATCH bpf-next v3] bpf: Preserve interpreter stack depth for tail calls
+Date: Fri, 11 Dec 2026 16:33:15 +0000
+Message-ID: <20261211163317.4035150-1-langston@galois.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,50 +108,79 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <721b3ae5ab73656596208b44fceb8c311c2cef0a3889b437d1376f24f31ff0b5@mail.kernel.org>
-In-Reply-To: <17d3b877820d993b91d1b404a9ad43cb6820acbc.1796973424.git.memxor@gmail.com>
-References: <17d3b877820d993b91d1b404a9ad43cb6820acbc.1796973424.git.memxor@gmail.com>
-Subject: Re: [PATCH bpf-next v2 08/11] bpf: Drop the unused state argument of sub_no_slots()
-From: bot+bpf-ci@kernel.org
-To: memxor@gmail.com,bpf@vger.kernel.org
-Cc: ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Fri, 11 Dec 2026 16:31:28 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
 
---===============6934611910495304886==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+From: Langston Barrett <langston@galois.com>
 
-> bpf: Drop the unused state argument of sub_no_slots()
+A tail call reuses the caller's stack space. The verifier initially
+reserves MAX_BPF_STACK for a tail caller, but this value is later
+overwritten. In the interpreter, a tail callee can then perform OOB
+writes to the kernel stack.
 
-TL;DR: Commit message only: this pure cleanup has a Fixes: tag, which could
-get it picked up for stable. Suggests dropping the tag and noting "No
-functional change."
+  BUG: KASAN: stack-out-of-bounds in ___bpf_prog_run+0x9f52/0xb4a0
+  Write of size 8 at addr ffa0000000c8f638 by task test_progs/118
+  Call Trace:
+   ___bpf_prog_run+0x9f52/0xb4a0
+   __bpf_prog_run32+0xc3/0x100
+   bpf_test_run+0x428/0xaa0
+   bpf_prog_test_run_skb+0x11e4/0x2e40
 
->     bpf: Drop the unused state argument of sub_no_slots()
->
->     sub_no_slots() takes the verifier state that made a subprog lose its
->     hidden slots, but never uses it. It only sets the groups in no_slots of
->     the subprog. Remove the argument, and the part of the comment that
->     describes it.
->
->     Fixes: 61b90f8c27ec ("bpf: Let hidden slots follow what a subprog does for its caller")
->     Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+This affects kernels built with the interpreter, i.e. with
+CONFIG_BPF_JIT_ALWAYS_ON=n, when net.core.bpf_jit_enable=0 or on
+architectures without a JIT. x86_64 and arm64 always use the JIT.
+Loading the programs generally requires privileges, but once attached,
+e.g. as a socket filter, they may run on packets received from the
+network.
 
-This isn't a bug, but this change does not fix a behavioural problem, so
-should it carry a Fixes: tag?
+Keep the larger depth when finalizing the main program's stack depth.
 
-The unused parameter has been there since 61b90f8c27ec and the patch makes
-no functional change.  Stable and AUTOSEL tooling select commits by that
-tag, so a pure cleanup could be picked up as a fix.
+The bug was found by Claude Opus 5.5, which also helped write and test
+this fix.
 
-Could the Fixes: line be dropped and the message say "No functional change."
-instead?
-
-
+Fixes: 011832b97b31 ("bpf: Introduce may_goto instruction")
+Signed-off-by: Langston Barrett <langston.barrett@gmail.com>
 ---
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+Testing, on x86_64 with KASAN under QEMU.
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48823654858
---===============6934611910495304886==--
+- A reproducer (a caller with no stack tail-calls a target that stores
+  to all of MAX_BPF_STACK) triggers the KASAN report above with
+  net.core.bpf_jit_enable=0, and returns the expected result with this
+  patch.
+- test_verifier: all pass with and without the patch.
+
+I didn't add a selftest, because the standard selftest configs all
+enable CONFIG_BPF_JIT_ALWAYS_ON, so it would pass with or without this
+patch. I can add one if it's wanted.
+
+v2 -> v3:
+- Rebase onto bpf-next and send inline as [PATCH bpf-next] (Alexei)
+- Describe the impact and how the bug was found in the changelog
+
+v1 -> v2:
+- Add commit message, Signed-off-by and Fixes tags (Sashiko)
+
+v2: https://lore.kernel.org/bpf/CAJgWQAoKc=wUghUkbzJvNQs+voLH-MgsUqzDmtyG+FQeUpkeMw@mail.gmail.com/
+v1: https://lore.kernel.org/bpf/CAJgWQApi88Ad7cPOFLLFgCc9pk0CURQ8K5KFpxHGZeujn-x7qg@mail.gmail.com/
+
+ kernel/bpf/fixups.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
+index 82eb9185c..15c48bb84 100644
+--- a/kernel/bpf/fixups.c
++++ b/kernel/bpf/fixups.c
+@@ -4078,7 +4078,8 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
+ 	if (ret)
+ 		return ret;
+ 	prog = env->prog;
+-	prog->aux->stack_depth = subprogs[0].stack_depth;
++	prog->aux->stack_depth = max_t(u32, prog->aux->stack_depth,
++				       subprogs[0].stack_depth);
+ 
+ 	/* Since poke tab is now finalized, publish aux to tracker. */
+ 	for (i = 0; i < prog->aux->size_poke_tab; i++) {
+
+base-commit: b44c1fbc3808f72bebf59bad1cc1a00594b7d715
+-- 
+2.43.0
+
