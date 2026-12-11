@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005042;
-	b=j0AKELgXl0fHxLtf0QW4Au8o77GJ8FZkTnnKt/I/03osMNIZ9rHHxbOo93w+Jv+xMMc0
-	 D1yZ2vvp/imR25tY6vy5O5Qh9OShn69jIy9ln2CweF1TkWwMZ4PnGyVfCFvmYy4rRg53I
-	 3SDpKxIGT5XyDIo60tknuvM8MyF6RBqAWsS3kHR7v+mcxqyQfgVf2qohWhn763ApHlefR
-	 R2YeQCt8u77miTgnlWxSK5j7gmvR+CnlGmrQrTtMJhgs7liT6g+NBy3+L7Wy6Hwi1QuYm
-	 uWqjktpBW6vu0yxFQqqRZg8cV38Si743Rzb6o5sADBxXVofvgTT3Q9tJ/l4YP8mMouA==
+	t=1797005045;
+	b=XbsQpqEA8zr65HhVPC/kEt045e1BI940wS+4CYL7QwedibXjD/ErDZIOoFA8KyA2yqIp
+	 2MoblTg1JLmYR3+H33MmohkXJesk+pExYAsLkrfUmWKj/0UxtOiJSsWCzYBqPmERn+epO
+	 T1O7MOxtawjSabvBghw1pDdlPOJhmXmRaE5hsFryyFvLkKi7QlMy7vyJvnT8DclGooVCh
+	 k4YEOFquXseuHqYmOsG1ik9afniH3nF9UPWjMfhTW6aFmyub+6I/U2BKN9aS+5+BF8/FR
+	 U+wmNHEcCDlhrnPdl6ykVgvi3lBRZ2L2hZ6p+bJTKlKx2fNavUn4QEVzdPqxEU0EvkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005045;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=FlvtLYub+FVlneNsfnb/iUpACRT+W9qO+ZiphfbXo+Y=;
-	b=vbzaAIIr2BcdsH1qX4LQ96/wec6Hze3504mgATPzSLQMPef4kQI2YPQtke7eGTPp2ppG
-	 7EIlEBYzUKIPzqfnwc+Jaw8XLkCpGlPZY3+ul/+weLxPjZ/4Nop/LpARDQ2cC7KDnCP76
-	 bFP4QhyJI33w0pGLa0Fi3qdhvhS8eg9LgtacGRh+1Tl1Rjpos2FPC93DZFCzJ2GAx/BAG
-	 YqmR//TWfTobNK8T20pQTJk+oyaU8j+szvFUMg7Az2WuXLODLvi43EtcZgssiiFQ7gjyB
-	 myDIxEzC6pK+0Bnz2XHKG7zIwgNn+U8q/Jh6PStLGtevR2kPXGIIwF0gijgEp2MN2+w==
+	bh=Ale+DpQ3Be30635ND0cNPum8oZDFHGRHPchHemERU10=;
+	b=Zucy4aMypAgGd2YB1fQhEq7gN/EI9WNxZ5FfD18mCF63wqLyZM7CzmRUvwPhcTF9XhvU
+	 +29kr6E5R8L5Upg/Gnb7P/gCpxJZuE/D92FBkFy5Xi5CseyUovRCBUz89+K5m94+VAFjV
+	 vo45Gdr/A3r1Yr6zm4nHL6avMS00nblJRT+ml71+D6OUKlEQRCLLQy166jT8fOHeStFQF
+	 B82eDz8zXv4pFfGeJtbww1pGwBUxlfBGCypGNL6QTMa+ZSR3F/yFSfnA93o3t95eRZpdz
+	 wPEJsiisAOcsyeM6EVztWVXsENJ3Hh1SkJdDfYz/IdP8I1TSEoH3PU6xRpMvSVsCqpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pVSh8x5j;
-	arc=none smtp.remote-ip=74.125.231.130
-Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lC4mtQW2;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CF7606A32E
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 16:04:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77CF7606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C00606A31A
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 16:04:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20C00606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pVSh8x5j
-Received: by mail-oo2-f2.google.com with SMTP id 46e09a7af769-862a5ac28e9so360049a34.1
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 08:04:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lC4mtQW2
+Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-864455b5ab8so299749a34.0
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 08:04:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797005041; x=1797609841; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797005044; x=1797609844; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FlvtLYub+FVlneNsfnb/iUpACRT+W9qO+ZiphfbXo+Y=;
-        b=pVSh8x5jqWzQk+w9Lk+Ie6mv9bqe8i0PJfK+Ioj93fIFc9RlqhZVWw0C3GuSCFhzhc
-         RAS6XsfNyEvWgTylq5d0lDDHMbY/Gt/j84+8ri0kTyTjdOW3jbDuPbzbB3rp2n+SvGSo
-         lr//BBoFkQkiHoEpoI0uyMVB2m+Md0E2i2nIwEj3yl+PjnEPlPWc46WrpVdyhY6GPgS8
-         vWWWcTb2wGU7e0ESLleD35W9YDv6plTe4HqZau9M//lO5hqT+QAzPJ53OHzD1tD1zUGP
-         feL3Yeagz7z25GYlK0p9vAMBP+Yd3VQpY/eXzackra/Udd185Ljl9UF+G8DELo7SWRLx
-         QqkA==
+        bh=Ale+DpQ3Be30635ND0cNPum8oZDFHGRHPchHemERU10=;
+        b=lC4mtQW2Gb0dHcjbjRy7Cxfd4fPaavviZD8ZEzIPTye+rMbdKdqnSG1a2qtUuf+Md0
+         gMW9Kkc8V6Ukf5HD9nxfBMXZ7UZX8E3wMrh97wSdQzuFb9n8w7r7or/ndUiGfMWmCuuE
+         QRCINLH4v+8ai+Y/keihzlnQjz0OJOz4xkwAY7R5VYj5yh6cyOVNeXZMlvtEWpcUuJTI
+         jtiUPZ3K6QKdqTzqAGNR2PAV2SwoVzbqEmDjHWa2Y/6G6b465IcDCYccfL9Fq0YzbzX0
+         63hXhLdUKsx86Dh6IMwDOWcaOxV0nKGSzd/FE/BGEm8yx3z/oKs4nQ4+IBbUgdGpeIZw
+         5K5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005041; x=1797609841;
+        d=1e100.net; s=20260707; t=1797005044; x=1797609844;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FlvtLYub+FVlneNsfnb/iUpACRT+W9qO+ZiphfbXo+Y=;
-        b=wNMb//kytu6RC6t2Ci3hd4kW7uZZl9nry89bF5A+luk9K9ST9pddDSICfkAjPBPBXj
-         byBLDpoTNO0QZQ/sW5KeFfB3A7+yXHadXLUp8RSDjdd+IsZzJDmHSn7D6HYxnfcmZKIx
-         YNvjYVMvzym9tmgs2ASChi6Vh69JHY5xGMmr3bbERLjAbJ7zw6IWdE3woAv0xjZbEnIx
-         UR0mBUlT2bL1dqzAGr5Q/9QsRU+9ZuQ65E27hgDSUSltLWJ0sJzY3K9jwm64gxmnVMLi
-         e3LSojnTdnLUNgCxKtAsG1mB8sCs3C76/E+uD0dyAlj5nDJPsXYffdOlFNdVOti3WW1M
-         Wdnw==
-X-Gm-Message-State: APuU4Z+G6aMTdFyRbcx29c/1l/3fYzjCLr9osEPR47fYCtYL3X7vI5Fk
-	dQuHfaDNBjs10gF2vLFLTcuCjDZLXVH5wPOmuOPagCqjbFIuQsUpLlirUoJNkA6L+Wk=
-X-Gm-Gg: AZFdTZczngfKrfb1RNByvS3CCRMP43W9AkjU6TtHdmez7olcNEN1zJB2QSAtUYCZjCF
-	FXqnbZX1jFqrTysL58EnPOb6/ksnl+OcInZu/RMGegk92CxMLJh9PLnVZaIde7Gg1h59cu6M63N
-	zl01Ec3v6gT+CN6i9CBkcJI3KpTOsLuo47BKIS/Fw00QyOc90lcjhK/hrqEideZ0MI8FwlJVy3H
-	f+sUkjx8Nb2AS0d/EJPbYsZ85REx71VX1xf7IflkAZHzEyd8qgH/kAWU/Uh6bNi8y32e0wBZX0s
-	j7Oz/ZkmiAdt6KXA5/XLvH3zZv7Ohsya8D2ckgCYa38fZSmMPZNsWvMJToRPN902OhUkwaqkv7g
-	uLWEKQJEPuVLWIt0ZF/W//UKWnVYzjUQYyHB1tHZLOB7wCpiyrIHcdDhv3Iz8SBTBcniFxOZhfF
-	YKP0zpOLkU4nRjKBBvkHUno7N4pUTRWOo9Z1y527Li5DUcaLypNdFY4YRfH7UuQB0iaDaP/2XLc
-	clx/XC43YPbngrXIqvTEE2hGK0cdzQ0IqmUcg4v04lxUsfeqwCLg5RKipaIb56rAiOf8BBiYwsk
-	HQVQRAR0xkM5wApTU90nA9uIgRTUHbR+VDS2I4k7UrDHnHQgbARCwSH2S+/jvIY25k2KADTnf4S
-	juO4DDGUI9vsebwi2Df21vK4OxqRnAouq0LmK
-X-Received: by 2002:a05:6830:314b:b0:862:9239:b5f4 with SMTP id 46e09a7af769-8645bf9765dmr3497491a34.28.1797005041342;
-        Fri, 11 Dec 2026 08:04:01 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:6::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86460cd24f9sm1729497a34.5.2026.12.11.08.04.00
+        bh=Ale+DpQ3Be30635ND0cNPum8oZDFHGRHPchHemERU10=;
+        b=so9n0lPvIGLdsUJ4V/O6XHhkKUhF1sM3MTT+A9MzDHn2r7ktZaoyJcwxq3L6GjGQKX
+         gI64lXRxo5wE5J5ubHhStlzHDO/Eiqhivbkup8hedmG2QAn6OLY6mlbNMlfkXsoo84Ev
+         fWsguzEkbaOgrwzt0zEWA5fEDTX+Flb247DILkZq//Epp+vdjpDKFXtJfNQwKXFvL9Ue
+         pq1676nkSxF4mmIynNQLF0g5puyVjqV9fyAhNeRWVzwf1iOkkiCyDbA+Lak7Gr4G4wW9
+         pkxhp9ybiW8j9DnS5aLUrHvBbVR3bjdTGkBwTt8czWdGCZMqyWSkKRte2QUCDE0Uk3t9
+         euww==
+X-Gm-Message-State: APuU4Z+puG8O0EeD5l0Fk4xU8gplinvIP1tZ3lVg70xAAV9nxJqkDl+k
+	s4AO2ms+j/XJfHK40IFtuzFAlw803g3EIhyXFvTqZZwKn+02JwpqHwmhnDEdPdziN2I=
+X-Gm-Gg: AZFdTZdpq3l9I95y/pNvcroovT8YuPYFx+ir6jvoVhF55kVpf69OfR84PKDR+Dh3W6y
+	xCsGMvqW2Km3YjLqLZrTtGyNAPF01rKqWM1s/OXRDwW1DZGjBnLEjGJ5O5XIy79dL82RIosl5zw
+	ZZT+zHEBNSz5pdRPete1Qe8qCfgEq6z0ywehnxdzuK6FjJe7Ey+VnxzeyH4zjBS11ROO4VrcWot
+	c7+mvdSY+z3ZFDXnj/SWQjFRxB/uXZaITpaRXUocpwHjnAFyVliZ3s4qiFbYFfMcf5xtzzTSzeV
+	aaaTofQqaGTgjZFoDZSNMPa0ePhZgjZmoQ7qAndoWQ2AGUZ9URv1GoFUEU5Id8G3NS/w3QLyDq7
+	8/p5vtQc3BySWPfhmcyYAbzsvMNV2jySRptB+e5rAGKZl1guTm2ECdK1tHOGkOLPuzCnUonY6NH
+	VuZSTlHi3A75kSBTdEqMNVn5VlclMI9JI8yUEEKwO2w0ORrTYIXv5E1islQ9dqXqE7PDgdN/jqV
+	6WKxqKbUvE5eHNH56DAu2WVzA1ERq4tOKPcdW8Xz3ivDkRNSZhHa/pr9zZYpA6u6yYooVShR/yd
+	AfiMRntbzGVKr1u4m8wn4gQ4aPG8PCQQPHZ2kdqD7NN8+lUd3paWLt8/rrNAbvALZCqSNZOyhPJ
+	O+FrUL/F5baihTwbfx8KRiIHpDzG9J5xlVYxW
+X-Received: by 2002:a05:6830:43a1:b0:864:3d56:9f48 with SMTP id 46e09a7af769-8645bd0c651mr3646527a34.1.1797005043638;
+        Fri, 11 Dec 2026 08:04:03 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:41::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86460876070sm1984454a34.0.2026.12.11.08.04.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:04:00 -0800 (PST)
+        Fri, 11 Dec 2026 08:04:02 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Sashiko <sashiko-bot@kernel.org>,
@@ -89,9 +89,9 @@ Cc: Sashiko <sashiko-bot@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v2 03/11] bpf: Mark R0 as a scalar after a void global subprog unwinds
-Date: Fri, 11 Dec 2026 17:03:46 +0100
-Message-ID: <e5b34856a96011b31be49f6b4661c7697df31cc2.1796973424.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v2 04/11] bpf: Don't mark R2 live at a bpf_throw() call that ends a subprog
+Date: Fri, 11 Dec 2026 17:03:47 +0100
+Message-ID: <f64a6f331a3edf7043ee6af9d3aa587018036ab4.1796973424.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1796973424.git.memxor@gmail.com>
 References: <cover.1796973424.git.memxor@gmail.com>
@@ -104,62 +104,74 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2268; h=from:subject:message-id; bh=89ayJN8bi+qWI6ai3vwQL/Kq4mFXdlE+MHsy4bXcac4=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVt6ccHbolqVicdKD+0qDnnd9zX4X/bq/TO5/rfeit3/9LzO Ydv3HaUsDGJcDLJiiiwl//cxGZ+o/B1ou4wbZg4rE8gQBi5OAZgIrzzD/5j/OoUtiU+TdLoZgxn2C0 3n+vJZc4VHVH7Kfu55dWWs7xgZrgXaGWfOnXfAXaJj7R+zp5Kcjx5wubNZ53LG8E9MyZ7KCAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2844; h=from:subject:message-id; bh=3qafnkRMjbG0CEwTMAOxs5Ci5OeKklM0MHljeRQ0y3w=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVt6ceG634927pl7O/3jga/7gk5f/ipQ4v6fL1p03gb3L7e/ 5G4/0FHKwiDGxSArpshS8n8fk/GJyt+Btsu4YeawMoEMYeDiFICJVHxjZPi7PPKG8EEbgavu7+5rfL lY72MQ8kphpx/72bzXcg/9XxUw/NP57eJxwad18Zcz21Ry91zIMBC/UFEQ0SZeMGmzw53uUj4A
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-When a global subprog leaves with unwind_exit, the landing pad at the
-unwind_goto of its caller may read R0. If the subprog returns void and
-the program does not call bpf_throw(), the verifier rejects that read:
+After the dataflow, bpf_compute_live_registers() marks R0, and R2 for a
+subprog that returns a register pair, as live at exit_idx of each
+subprog, because unwind_frame() compares states there. When a subprog
+has no exit insn, exit_idx is its first call to bpf_throw().
 
-    void g(void)              main:
-      r0 = 5                    call g
-      unwind_exit               unwind_goto pad
-                                r0 = 0
-                                exit
-                           pad: r0 += 10
-                                exit
+If that call is also the first insn of the subprog, R2 ends up live at
+its entry. Only hand-written bytecode looks like this:
 
-    4: (07) r0 += 10
-    R0 !read_ok
+  __int128 f(u64 cookie)
+  4: call bpf_throw
+  5: goto pc-1
 
-The same happens with a static function in between that has no
-unwind_goto, because the landing pad that the verifier adds there passes
-R0 on.
+  Program dump (loop_header? idom insn#: live_regs_before):
+       -1   4: 012...6789 (85) call bpf_throw
 
-R0 holds a scalar at that point. The verifier checks this at the
-unwind_exit of a global subprog, also for one that returns void, and
-Documentation/bpf/verifier.rst says that the callers of a global
-function see a scalar. But check_func_call() marks R0 in the state that
-it pushes for the unwinding path only when the program has bpf_throw().
-Otherwise R0 stays uninitialized after a call to a void function.
+A register that is live at the first insn of a static function is taken
+to be one of its arguments, so f() is treated as if it reads R2. Its
+BTF, which declares one argument, is marked unreliable, and a call that
+happens to have a stack pointer in R2 is verified in the frames of the
+caller, with that pointer as an argument, instead of on its own.
 
-Mark R0 as an unknown scalar in every program. The state that is pushed
-for a cancellation gets the mark as well, which is harmless: without
-bpf_throw() the pad after the call sets R0 itself.
+No state needs R2 at that call. compute_insn_live_regs() keeps R2-R5
+dead at a call to bpf_throw() for the same reason, a cancelled frame
+leaves with 0 in R2, and a state on the program's own unwinding path
+gets R0 and R2 from bpf_frame_live_regs().
 
-Fixes: e935c59c3ff1 ("bpf: Let landing pads pass on the value of unwind_exit")
+Mark R2 live only when exit_idx is an exit insn.
+
+Fixes: 1672958500c7 ("bpf: Let a state leave its frame at may_goto without an exit insn")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- kernel/bpf/verifier.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ kernel/bpf/liveness.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index fc5015bbf18f..cbaae1a444c0 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -12706,9 +12706,7 @@ static int check_func_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
- 				return PTR_ERR(branch);
- 			branch->unwound = bpf_unwound_mark(kernel, false);
- 			/* R0 has the value of the unwinding, also after a void function. */
--			if (env->has_throw)
--				mark_reg_unknown(env, branch->frame[branch->curframe]->regs,
--						 BPF_REG_0);
-+			mark_reg_unknown(env, branch->frame[branch->curframe]->regs, BPF_REG_0);
- 		}
+diff --git a/kernel/bpf/liveness.c b/kernel/bpf/liveness.c
+index 628f6f2d407e..948f19eefd9b 100644
+--- a/kernel/bpf/liveness.c
++++ b/kernel/bpf/liveness.c
+@@ -3007,11 +3007,19 @@ int bpf_compute_live_registers(struct bpf_verifier_env *env)
+ 		 */
+ 		insn_aux[i].zext_dst = def32 >= 0 && (mask_hi(out) & BIT(def32));
+ 	}
+-	/* unwind_frame() compares states at this exit of the subprog, which may be dead code */
+-	for (i = 0; i < env->subprog_cnt; i++)
+-		if (env->subprog_info[i].exit_idx != U32_MAX)
+-			insn_aux[env->subprog_info[i].exit_idx].live_regs_before |=
+-				BIT(BPF_REG_0) | (bpf_ret_reg_pair(env, i) ? BIT(BPF_REG_2) : 0);
++	/*
++	 * unwind_frame() compares states at this exit of the subprog, which may be dead code. At a
++	 * call of bpf_throw() that stands for the exit R2 stays dead, see compute_insn_live_regs().
++	 */
++	for (i = 0; i < env->subprog_cnt; i++) {
++		u32 exit_idx = env->subprog_info[i].exit_idx;
++
++		if (exit_idx == U32_MAX)
++			continue;
++		insn_aux[exit_idx].live_regs_before |= BIT(BPF_REG_0);
++		if (bpf_ret_reg_pair(env, i) && insns[exit_idx].code == (BPF_JMP | BPF_EXIT))
++			insn_aux[exit_idx].live_regs_before |= BIT(BPF_REG_2);
++	}
  
- 		/* continue with next insn after call */
+ 	/*
+ 	 * Forward pass: resolve stack access through FP-derived pointers.
 -- 
 2.53.1-Meta
 
