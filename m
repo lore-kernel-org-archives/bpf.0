@@ -1,98 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796980949;
-	b=alcfwbrbyAcSJjApIkakHSwrFoM4bfjWB422yQxn0LSR4YCmubMcMO4wilACjPAeltBp
-	 aa5T0XfsZqKQVQEJ+9c2k8o8rUsbDyQ4k3PsGcEGTegg148mdRaJTIv6FQNEivpbaGkic
-	 HURn6GPxpjSqUi6sssmV79f1TQbpfTKAhwCBI4uPus06Nw9g3vfgWKVDBCELhTMUNii7u
-	 8qwhUxhvzByispB/KVRAcD2T03G3WU07PWM6YW4Z2oHSMH7uAEVK/Jwf6SEdG/bfbSgsA
-	 vzabSbapiV3PSTVqT7d3kPKAvKELfDd/pslp/Pprff3ketg1PvK5sN35vfNcPy8O2WA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980949;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=Gd3YkXEhkOmOlgEfRaYq4ORaCa2YGkFNJCpq9AXRdpA=;
-	b=r4y72QBUn/0FNRORPMUokVCNj8/r1v5KeQigMPMbeeMiasJ9XyLQNDJRz/GaS3flw+zk
-	 4hj8Cvm5YBG02nKikPqjVALo/AOBo5SmXQm55Fn9IcvwN7xFjX29n6I3vp6Yp07AddOgI
-	 YNiYeHBIpxri8U3/D4JMnxyFYEElAtVWb8ZAhgBNsrDAce5p7tZqE5EElyHemEXw/Hzvh
-	 PY8CpYK7QAvNyLEzYp7TUecIrjHHkYqBfP5hzboC4sdPX7qrQhyKG7ltt1d9IgQ6kCxoe
-	 U6U9xXIU+KLIWpr9Mm177tsx1LTays0Una8BKpuwBmnLkkipLEhGExWWm/X6czTW39w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chODC2Su;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796980967;
+	b=JxHHDLxh6f72pKi7Jh3matF+5izZl1zmdmNtk6PWhoQ5tsvnTx/QibKwTATJu7Z/dAXr
+	 ZENx7tjRgBlIBFWDRp0OOCIPAZew2ryA5mw2Q0+RGPool/HEATIrq3iBG9AstzWe8nr8f
+	 GDstBZnbdl4is56nj7mY/1icYJoJCmVwkbx5uxTPSILhKl+s/mDYKOVxf6uma5HeVrq/d
+	 5nSv1mop/RS1E03vJ4Cxlz0zk0gF1plhvu6Q8rJIVpcmRgNPaJjKq0QOflYesUFNjPSyf
+	 iXVawfY2sK0lX33Ggcap6rqvQP3VeONrxNp2mqu6qFtxEnTWR9vFiij+ku2DNaxhZvA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980967;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Yo1nLbKB0SEaznVP+Jlws9Uwcph/DxglHBLoJdRRViE=;
+	b=yNkCvCrrSrmUtG3E1uU8EgcArXl+vvAnt3YOMuFgrfzLIx2ve8xAAVVJawqrtX/GtuKP
+	 3EglSVSiRRSnvcmwyBxm2hkPSlA1TcX+6EMiE39jKER48MLhRXrfQbaftXJXGMSmeiqf/
+	 4uBEbM0N2JfH4oezMDMq6bM78R91BcHXP6J7X1ERP9ldScCAOWWttyxLz5B/J7XuWuI1/
+	 JGoXlpaZcHUutvhqBVtD1x2yZbcFguIc49zYCmQ11U36R35Hg0cdeIaE0s+HcQH/YGeC4
+	 o3AVEV3u3D5vn4gePAFRrIyShqVWB1epNLWqAXRmUxET9mtX0x2H5RY2hZXrF+UWOEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=tu-dortmund.de;
+	spf=pass smtp.mailfrom=tu-dortmund.de;
+	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=KdLa+nVh;
+	arc=none smtp.remote-ip=129.217.128.51
+Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED3DC606A31A
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 09:22:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED3DC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62775606A31A;
+	Fri, 11 Dec 2026 09:22:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62775606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chODC2Su
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-86288992de5so304869a34.1
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 01:22:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796980948; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Riq7dXPSd0EBu/ULOlxdcmmMsNYiZxZO1GicBOfHuLw2uW7VxHZZGf7Ge8Eibl/PDD
-         LnSejkkIRAw1osTUUiAEwuzYhPQss7IqByQJcEcm2Py59H1kheWgu1WZWG793VbULyH/
-         ymGoo38byq6lbwvHRZqY/jGYi422lS8hpaRC7x8keCdSfzbRqOIAUtH9DpBB73IWPyDr
-         doxYiwQ1vXud0y/jjVvgBD30ZOVYbKScXURDO+imEoeY5T4FN2/QT2czm2UswDLhBbXu
-         W5ij/ghjDt/oBHOlrIskJTEflVY5kMqZ0+QgFefGf/iCa4N6IXPahsKsjrta6nMYg9L/
-         wcaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Gd3YkXEhkOmOlgEfRaYq4ORaCa2YGkFNJCpq9AXRdpA=;
-        fh=uA360uvxR9S0K/Y4Lovo7aIaGlBwzVBnnb2BKWupr/4=;
-        b=cJQfDIOpqovVUZMu9ar+ArhiTFebhFEyWud0y3CMjj0tbtSdttG9HBKaZvCGvEQdni
-         PzOsuAg4ozK+vwfbQFrgpc7ZPmrPzrCdomNfhNb3ScI6IjLHNXZSHc4RsqGXS3pYlhp8
-         xqQAzTdqO7yboLjHB0CWQSJEInu1k29D7slrVcVtHbsMjVdBx0CPq/8Nhax4HRZ6eTWt
-         4oP2VM4h5xX/CBbbX3SS9vijnngmy6nEVUdoZ2F2j2sIvfpT/rmbUlwBQwfVroDxbZtJ
-         XRR9bvvgf2bOC5KjHgnOEsK3oGpfHZTwOo1I6h8qoAAvFmtP1ckG9pifQ2V26aFEzcqP
-         8A3A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796980948; x=1797585748; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gd3YkXEhkOmOlgEfRaYq4ORaCa2YGkFNJCpq9AXRdpA=;
-        b=chODC2SuIB3Xm4sBVlWS/9vXFUFfTlWrqwNNUpK0P2eG9OEmKPOhIa8nvIasz7aQGV
-         cUiToQLnkA4lIFHgdi4B/xBXU3k5vegyle27X4cvtuupqzIN5RgNrk0raSFzhfBoZLTD
-         3tiZN/zJTST1jMpXqwP+N0K3rKQ6DZt63x9qZ5/JxvzNkxohQIZHuTxhPAYn/wIpYXBj
-         kJSmZMHr/y50XTR/v3Q9nvzpYHfytb7lJ1MPd7LqDZIsjwwtZwILaqGuUiodZTwn/Nhu
-         O0NXga6csAl2xDp4JeVwaCUQdfEWwgJaEqOvtm7rPRl9uYvIFWjUr1eQdFdFMeF3WT3j
-         Ynpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796980948; x=1797585748;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Gd3YkXEhkOmOlgEfRaYq4ORaCa2YGkFNJCpq9AXRdpA=;
-        b=15tIJFiVUQHlFrTKgSKRVcyqJAvxdE1QnV3ldcag71Nd+JCHnRES/Bfr4gbR8ni6ZE
-         3nNKuI4h7+poZ2aiXfPM3StakpoVr5S9yo5GFMw+z8ilBq9fuk6Rcqg0DL85IHYd4l8a
-         LTQAZqW6HTwLjvDz3HPBWZ/+6QdIUr5WdmDArQlc50IaHhm0FDahh/y/HHGY+X7KPFG0
-         6MNHQKiAoWa1E468a6bhLObBLcuyMvP9zmnIW9W5qIODZEOYOwLg9Dg74K8TAJIhwpfv
-         EIZ7ft7/b+ay0439/2LUeGgFGfMzLOdiaMfPHlnxqumvU/bZu0zgDp/M9c+3Opa+s2c/
-         W2cw==
-X-Gm-Message-State: APuU4Z8x9SASWfX/+owLXIhDWX/VJGvtkVSNnNf/Q6xoADv4RCGhmjgM
-	NJvmZu5wO0IH2oXBeoxm2hIOrXmcoKjAFJOqJGq4yYN9nKDfM0Fab56J/QNEOKYfpXpVCjuf3VD
-	l1h+hFW4JTD8tV1vz4HSAa9uOdloQfG0zWCpKC/dsRA==
-X-Gm-Gg: AZFdTZdS91evTXKSiHLB5OofCVwF2S5kejgqI9C0i1GRU7vRnnEvcEgp21vjOvyIq7w
-	7ilBeI3b9qFjkOuPUw5jivjnjt/PBB8q+VV8VjnPbg2Ofv0pKc8NEJcA0GylQuQ16dxIDz9E1yf
-	KK20HxNvnmihWKa69Y5yOKmII8/z8iOJc69mbvix3uw9WtEHPh8XMhdk2Gkv33H0yynLtWiXSdR
-	EcjA3o3V8y7LE6ln5pQzR3jNahUsIfpmcSiVAkq9v7x+57oDbrG66EGoHsMMJJzwLmQkRBPqiK4
-	TTMWdFcKBYY3TnCaT9ppq5ZWEq0+W7psklMwAqQKhTytwb3zzWM6TimwW5CXOIDMnzKKHFWysW3
-	wetHtdJVokb0hN11VZHznm+cPppkIvxS5E3o9pHnPsjIb4+ngWVttb4nRPR9kWPV0flwsjA==
-X-Received: by 2002:a05:6830:25c1:b0:85f:6f:6c39 with SMTP id
- 46e09a7af769-86460853311mr765554a34.13.1796980948005; Fri, 11 Dec 2026
- 01:22:28 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=KdLa+nVh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
+	s=unimail; t=1796980916;
+	bh=Yo1nLbKB0SEaznVP+Jlws9Uwcph/DxglHBLoJdRRViE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=KdLa+nVh/5XgkkYSsgqB4IuxqBY5vWYe75K7+JOUf2ejZcS4J3b1MKxNexe2H0TjJ
+	 6R868fBzWHz4SS4jNGAfBSxoWK1tH3H1aUcwOgoffdZidWAD6jES8VBQ6VuHkwv58e
+	 4GRtx8xRkcT6FNlviUprc9zVFYmzwJTZVkIyvTM4=
+Received: from [129.217.186.248] ([129.217.186.248])
+	(authenticated bits=0)
+	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BB9LrBx006460
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 10:21:53 +0100 (CET)
+Message-ID: <7466e19f-8b66-428c-ac01-44607b3af40e@tu-dortmund.de>
+Date: Fri, 11 Dec 2026 10:21:53 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -102,22 +56,51 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211085720.3408761-1-dreamdiagnosis@gmail.com> <sashiko-outbox-262970@kernel.org>
-In-Reply-To: <sashiko-outbox-262970@kernel.org>
-From: Eishun Kondoh <dreamdiagnosis@gmail.com>
-Date: Fri, 11 Dec 2026 18:22:16 +0900
-X-Gm-Features: Aa3M54qh6SAf1n_lZY2BMySjiWX8cLBWcfEdDI_7sJmhX4-0gxR3F0Rj2qz-L_c
-Message-ID: <CAMyJkE+gN2SaoREcapOAQ3cGoAe0QUcQLKekGyn06oPH9+FigA@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v3] bpf: Report RCU-tasks quiescent states in
- array and hash map alloc/free loops
-To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v8 0/4] veth: add Byte Queue Limits (BQL) support
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
+        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
+        linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+        bpf@vger.kernel.org, Chris Arges <carges@cloudflare.com>,
+        Mike Freemon <mfreemon@cloudflare.com>,
+        =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+        Breno Leitao <leitao@debian.org>, kernel-team@cloudflare.com,
+        David Laight <david.laight.linux@gmail.com>
+References: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
+Content-Language: en-US
+From: Simon Schippers <simon.schippers@tu-dortmund.de>
+In-Reply-To: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> [Severity: Medium]
-You're right about the lock cost,
-so I'll batch it in the next version; the O(K^2) part shouldn't matter
-in practice,
-because the load factor keeps chains short
+On 12/8/26 20:05, Simon Schippers wrote:
+> This series adds BQL (Byte Queue Limits) to the veth driver, reducing
+> latency by dynamically limiting in-flight packets in the ptr_ring and
+> moving buffering into the qdisc where AQM algorithms can act on it.
 
-BR, Eishun
+Hi,
+
+I will handle the Gemini review [1] in v9, and I will wait for the
+Claude review before sending it:
+
+- 4 of the 6 Mediums are the same race (a flush undoing the sysfs reset
+  of coal_step_shift), handled by one smp_mb() in the slow path of the
+  flush, __dql_completed_batched().
+- byte_queue_limits/limit: bql_set_limit() now rejects writes on devices
+  with coalescing, as the 0444 mode can be changed with chmod.
+- veth keeps one unit per packet, as discussed in this thread, now
+  documented in the ABI. qdisc_avail_bulklimit() should not matter:
+  try_bulk_dequeue_skb() subtracts skb->len from the BQL units left, so
+  it dequeues fewer packets than the limit allows, never more. Before
+  BQL it was 0 on veth, so there was no bulk dequeue at all.
+
+[1] https://sashiko.dev/#/patchset/20261208190531.72492-1-simon.schippers@tu-dortmund.de
+
+Thanks,
+Simon
+
