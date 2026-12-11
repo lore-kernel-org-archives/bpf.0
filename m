@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797019565;
-	b=DYr4jr95exHPCUjAitqFZ1UzcZ+VdWcMhLAX1cTLpuBhrYJu76zJhAM20IutiwiWFbF2
-	 OG1YYUb10wFgcblO+SXTk99iq+FFOkvJ7qlmFdMMVCtrgxsdKyImOiBcdgLmqwDKyRots
-	 1OfIJSrl3IYdturQrdtmTBRbURcsVk5xNmzbtGhnlT6HN+DZfk0Z4rAMboAJbLYegybd9
-	 fG9utND1nBB09NmXM2+AajQwhcZpdz1vY3lbucEjo16kNvCZwG4rlSvXgk2/wAHrhe714
-	 68tHjtRgrPJaouXiBGfAsZmm0/G46LpR+3mCLxNwvxzjR33vLSqeTkitYoYi/lwrylA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797019565;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+wvzpmoBnsS/pXLV37cot6PTurFYksB4+uDam2AwJRQ=;
-	b=A2vq1hoFo12Psy4146viVu5vXRWBZtBERfMkzH0RUjCMm+RNaPnL3opEQ/HGaTMmF7iG
-	 /6dyHi7gOPzu9H2Q/4Sfaplb1T4DxDcl9mgU9VJ7xZVQKxtw460XhH5GrcGpQ3bVUveUZ
-	 zwyPviJazIDeaDEW3i5VS/1K8dWKl0JSEsX7M5j2cdOpiez37bkkRvwV5OSRHU74A8KOZ
-	 W0wE1xUDcWTrp7Oummm7ZzshKGt24BpyJNeYzxLjE2xmebrDuyYcPcupVWNQJMjRviI6T
-	 yobUT+9+XV9vliXVz9R41IB17bthR2kjdaFEX5JYu4YPBCvY7iwFRJMJoShJZ/9t5pg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gu9CnkJ3;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797019667;
+	b=VNZ7m1WcaAU5uqD+FTjqJIR0BbYI/LFI37ISNn8HDZU69M6PYaQsa0Qob7PFlvk4TePg
+	 Qmw/XHm5IeGCQUE270wRIHny/w6Sn2lv5uD1Ge3QxZWb1Mz/1V4Azvoc7mRuwykp6Tfvw
+	 yAJ9Qe4SPOvXJOsks2Lk6Oy0330fihfSpRd4NbWWwpx+Ywu3DN1KaAfHBjhKK9PLkrapE
+	 Tl62aqyXkJ0sC03oWEPhJhKp/1dPCYU0esWsLx+9ozD50K7VGh/0RNWzK03fUVl6PcKJL
+	 cNk6/xZN6OGgLX+e7as84hpzUEn/mjVbbwu3v2XasimScmTXLvVsLZdNEHdSCLAJv7A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797019667;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+i8hxMDge5YvxwqUimcS5y5YjJ/9YZInYVD3yw7tflo=;
+	b=q24+hJN/wCHuvyD3xiDYatS15Ke1EaUNiDTW5pgV++OEjfuNxQA8Bssxu6OTeLf6xkaD
+	 zs6yOh/cOlGLicx9ADWJEZ54HBE7JDPu1k+TiYjAtscj555bcIiTr/mmQgDuSgMNFYirs
+	 10VvvdEVYgViOQHMNL5lmwg7DNG6eRlv/Ji3NjnO3+QRadT8bOQOL8rTLMY8SQRQ2d3GV
+	 NxE+JBSRG89FOkkuiRA9JMNypnxFI8x64wErj9Tp0B7XHfEFaV0kSCDC6ZBAGYsoRTzCp
+	 iJqNBqOTV8hnLXmXPZ6zgoU5mk/b61/S3kq5TFd5pVXEGqIGupYhn6DztgUWJVaKtwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TGJbjBVt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088F6606A31D
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 20:06:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 088F6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F1BF606A31D
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 20:07:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F1BF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gu9CnkJ3
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TGJbjBVt
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc29f6040eso8392805e9.0
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 12:07:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797019665; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rd3+i1ZJrhnbhMC+w/6TsMKhOjvre5Wu50WGnCuICVDVV+B0zqjpartOPWdTw15FOO
+         laE7EHM7kqOh0qCh30dIRU/4MLniYVr3kYHJmAA597OskIBSCHLk6PK+j8a7ZN0rFT3i
+         ugQkqb/VtDHeCUxxrMOk/BopA1x44GxWXFnb9kDzVrty684eDvhAQnE+igEGMfTDy099
+         xo3Q915xgBfk9ZfP/q1Bwh1aaplCPcuQG+wDHJXP2xpY+cr/tzEScCe1pBC5LC6l8ID/
+         jM+xhac2Xl0GsJ/VKo1aSn932nTmiBMRrZNj9uehywqX65vU+B2pSpmzrgk6sV7ewnsI
+         LwoQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+i8hxMDge5YvxwqUimcS5y5YjJ/9YZInYVD3yw7tflo=;
+        fh=BVPWDId8OO7eLm/v3rFuv21Xk9IDsmrBD6N/sfqFEmA=;
+        b=B5TXvPmrRJz846/HcY1kzbMxTrPiQCYNvVUEpX4RMufQElj59TNAxy9PU4QglgacKV
+         GBflqVDc+Q8OHI3Pd4rqpj9pv92wSm4PgwVjTsdKtCl+126uFMro9W/rOB0AtAQDzu3X
+         zIUxpgspFnqYgKOCzLtXNBKR4OHSLwiRDXAjfHSdGHv/PWQjmS6NI8so4KYqKJ53BSmJ
+         0lIhce8HevYMKU2ZFopqOVAcrBLArMvPXxTEMl8y9v27x5C/jWicm0ImfhO6QBAZrtaZ
+         ZFJmaym7e+jts261kQm90mmTqcKLCn6SPYttpZY9lD6NGqBkMex6LYw9jJB+rcBfrEQm
+         RGDA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797019564; x=1828555564;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=+wvzpmoBnsS/pXLV37cot6PTurFYksB4+uDam2AwJRQ=;
-  b=gu9CnkJ3ypv5bTbA5lQgKuZw4czylZ8ZC6W9soRreARwFYIp/zMl9QQ2
-   dkJ7cRJ9ZEOg2/wP75ZPUJ0fI6gWWn0wLyYbQgHSgqEQjKgVkiHD2vOrw
-   0GF16EW5fqR4HucLYw4u0XSiGuiHHGzPIiyd6mHmHhZ7Mi+xIgwc8GYVE
-   cn+QcRqmStSf5X8pAarJXDS27s2FKWVmcT7kVRTTMrAYTTGN+YAfAecRR
-   VcnvQGp3g1WNiWXYqUPnWtZwrPICcIAPs2mF60aqJNERi3FLCLasbSQTz
-   O1M8k6wV8KA8CqsjFPdPNn7JWxg0WZWX8z0oQVmz6/sMP5MoUlOCNqAcD
-   g==;
-X-CSE-ConnectionGUID: eqp+nSl4TGSXktNK1bxw7Q==
-X-CSE-MsgGUID: EEqQ/ndDQDquZZQbjyFpMw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5934441"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="5934441"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 12:06:03 -0800
-X-CSE-ConnectionGUID: 0OQIDplRSeizIVj+8leFIA==
-X-CSE-MsgGUID: NpPtV/BOTlmTcnfwTCkvxA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="15751395"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa004.jf.intel.com with ESMTP; 11 Dec 2026 12:05:58 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xc6sM-00000000B6R-1hWr;
-	Fri, 11 Dec 2026 20:05:54 +0000
-Date: Sat, 12 Dec 2026 04:05:21 +0800
-From: kernel test robot <lkp@intel.com>
-To: Viktor Malik <vmalik@redhat.com>, bpf@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Thomas Gleixner <tglx@kernel.org>, Borislav Petkov <bp@alien8.de>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Tomas Glozar <tglozar@redhat.com>,
-	Anna-Maria Behnsen <anna-maria@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Viktor Malik <vmalik@redhat.com>
-Subject: Re: [PATCH bpf-next v2 2/4] bpf: Flush branch predictors before
- classic progs on nohz_full CPUs
-Message-ID: <20261212035416.pFDJhwUd-lkp@intel.com>
-References: <32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik@redhat.com>
+        d=google.com; s=20260707; t=1797019665; x=1797624465; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+i8hxMDge5YvxwqUimcS5y5YjJ/9YZInYVD3yw7tflo=;
+        b=TGJbjBVtV1i6tGtUaaN5GzDUVDrb0i+9tNVL8ZWTYMsxLyOre2y+dWRBDuLCfM4nfE
+         +zkDe/oEfclk0gHiLhZH9AYd2EoljWwLp+EdqfAMXv+3DvaScfP3sAz1xaOno0d/WNkt
+         Hzl9phDMFcdm6PoSY58wgqnLYA3ooPxCKEbceV9KR90Y2RXd0yIXtXVp3PCn+818EFFw
+         Bw8P48+dtcNK5TWQTSPs9tJs8dWKGufgtI3MU2HK7ljko9PIWtZVjc4Nw5LhW7PqQEwg
+         gURPql+28l600wE+e7MUKt62VwTAzzgIIZA8sV8jLKLuZwhKlGUDqm7eX5slbQZLm9rI
+         UWLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797019665; x=1797624465;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+i8hxMDge5YvxwqUimcS5y5YjJ/9YZInYVD3yw7tflo=;
+        b=rLAEku2wAocrID/ljclWHnfsQazn0QlHPrUw/YD207WK4AtRMIPXxYhPUf20i6wM5N
+         eyDJaRQG/377za/NpgkV8JRPqcaSXa+8jM23O3hNktohwIIF63L3eQjgjEqtupFnHvE4
+         XkONwfbfiBCvLhmADh8T7Y7iK5kn7wgoryos1g/u+7xhEkO0t4CS0tjKzAJtCBHFh+1f
+         pu+YzDfYfw1qQmAuf4N8CzoiUJdGl+QX0KznthbHvxXD8e5QVvTwq50iA6BSIDRjRtBa
+         pQqie0I/XeXzpFE7WYOqEUE9bgSWERc8j0Zh5OwTmyybfZU/6wwJ0FZKd+plPw8b72/G
+         uxDg==
+X-Forwarded-Encrypted: i=1; AL+hErEnSUJZRtSzKHy5C+h21BtFqlYoBIdlhIhiC1RNJBcnKgtTSmSRFGb9R3HrGm+iXgWwWIY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+25gPI+KIhbofeXT8Aw4CCCcFflV0i6xJp4j5XA9pU/2g2E3ko
+	aVY8vyfIqtDtJnsOE2M9IE418fUQMD6QNOK5CABJ+ifoL4hAfRRBLbNuvQ55L87CzlzM+ziUaHJ
+	MlmC4r81Xvyt0BYzdidw4RThF631EyC/W0PHpi449
+X-Gm-Gg: AZFdTZemAKW5dwL6deCK1wXg96YSdOV4wtTd0vHnH9GJ8JgMTrIYjK+DHBZfN24c8p0
+	+P8dTbbYFfKd7n1+hR8W5j67l/BDjXxrx00Ko7f/LGH84V16Z4IZdYndwIK6MGgW1MLczR2hqzp
+	t9GYvoXXKbFsW8q5YDo8KZHC+L12pFIOX7FFBmGX7W1+Qa6PdsbtnFySMsW35bFjxjuTQ9k649/
+	j9/q8k5nR3YeeVGFYqL3A1A/H2bgVxpfuArb1cs4ZaShD3tFkQkKoB94sLt0WUxU1DXfZ6Nf/oT
+	4dTTM5Ph6K/KsgjVMKFycwG7umPXBy2rvuUuQm5rKdCEJ7+Kpi63V5tc7ekc0G7cLo2eTJX8eS9
+	Gq8iz21ZmrIs1afiy4pR+HuqQpwklVVWNlQPHqq8KyLcLJrxBTwa47Y0/2r8=
+X-Received: by 2002:a05:600c:6994:b0:4bc:26ab:abc9 with SMTP id
+ 5b1f17b1804b1-4bc27a12ee3mr75442695e9.19.1797019664950; Fri, 11 Dec 2026
+ 12:07:44 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,57 +104,94 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik@redhat.com>
+References: <20261209183232.2129429-1-bgardon@google.com> <20261209183232.2129429-10-bgardon@google.com>
+ <axpCEDE0qg3Q4EhS@chrisdown.name>
+In-Reply-To: <axpCEDE0qg3Q4EhS@chrisdown.name>
+From: Ben Gardon <bgardon@google.com>
+Date: Fri, 11 Dec 2026 12:07:33 -0800
+X-Gm-Features: Aa3M54ope1H6Ph3h_BmwrJvn3eoeX0J35DxeGHuHWhazBQaklig4WpKJBjYzAQk
+Message-ID: <CANgfPd9JqJuBnbGB26rj9SFVDJ45iWsoP-z3mpKDOKnPxk50kg@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v5 09/13] bpf, preload: add systemd-oomd style
+ BPF OOM policy source
+To: Chris Down <chris@chrisdown.name>
+Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Tejun Heo <tj@kernel.org>, JP Kobryn <jp.kobryn@linux.dev>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
+	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
+	Yafang Shao <laoar.shao@gmail.com>, Lian Wang <lianux.mm@gmail.com>, benbwgardon@gmail.com, 
+	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Viktor,
+On Wed, Dec 9, 2026 at 10:09=E2=80=AFPM Chris Down <chris@chrisdown.name> w=
+rote:
+>
+> Hi Ben,
+>
+> I thought I'd chip in from systemd(-oomd) side. Given the title I get the
+> impression there's an attempt to instil some amount of similarity, so I
+> thought I'd have a brief look through and go over a few things I saw that
+> are a little different :-)
 
-kernel test robot noticed the following build warnings:
+Thank you for taking a look! I added you on my reply to Alexei in the
+cover letter too. I was not super familiar with systemd oomd so your
+perspective is very helpful.
 
-[auto build test WARNING on bpf-next/master]
+>
+> Ben Gardon writes:
+> >+static __u64 oomd_pgscan_delta(__u64 cgid, __u64 pgscan)
+> >+{
+> >+      __u64 *last =3D bpf_map_lookup_elem(&oomd_pgscan_state, &cgid);
+> >+      __u64 delta =3D pgscan;
+>
+> This is a little different than how systemd-oomd does things. In oomd we
+> rank by reclaim over about ~the last second. Here the window is since the
+> last relevant OOM. So that has an interesting effect I would imagine, tha=
+t
+> an idle cgroup with old reclaim history is much more likely to get killed
+> first.
+>
+> I suspect you want instead to have the policy have its own periodic sampl=
+e,
+> eg. from a bpf_timer.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Viktor-Malik/bpf-Track-unprivileged-classic-BPF-programs/20261211-154253
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git master
-patch link:    https://lore.kernel.org/r/32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik%40redhat.com
-patch subject: [PATCH bpf-next v2 2/4] bpf: Flush branch predictors before classic progs on nohz_full CPUs
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261212/20261212035416.pFDJhwUd-lkp@intel.com/config)
-compiler: clang version 21.1.8 (https://github.com/llvm/llvm-project 2078da43e25a4623cab2d0d60decddf709aaea28)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212035416.pFDJhwUd-lkp@intel.com/reproduce)
+Good point and you are probably right. This wouldn't be too
+complicated to add and just cache in a BPF map. I'll extract the
+consideration of reclaim history to a separate patch to make things
+simpler.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261212035416.pFDJhwUd-lkp@intel.com/
+>
+> >+ * Terminate an eligible task in the chosen cgroup. When memory.oom.gro=
+up is
+> >+ * enabled on chosen (or an ancestor), bpf_oom_kill_process() delegates
+> >+ * recursive group termination to the kernel OOM handler; otherwise it
+> >+ * terminates an eligible task in the chosen leaf cgroup, retrying up t=
+o
+>
+> Hmm, don't you want oom.group semantics? We also do that on OOMPolicy=3Dk=
+ill.
 
-All warnings (new ones prefixed by >>):
+I'm not 100% sure what you mean. We do honor oom.group=3D1, it's just
+that the kernel handles it, the same way oom.group is usually handled.
+The divergence here from systemd oomd is that if oom.group is 0, we
+only terminate a single process versus systemd oomd terminates an
+entire leaf cgroup.
+Not sure there's an obvious answer as to which is better in this case.
 
-   In file included from kernel/extable.c:14:
->> include/linux/filter.h:962:13: warning: function 'bpf_flush_pred_local' has internal linkage but is not defined [-Wundefined-internal]
-     962 | static void bpf_flush_pred_local(const struct bpf_prog *prog);
-         |             ^
-   include/linux/filter.h:971:2: note: used here
-     971 |         bpf_flush_pred_local(prog);
-         |         ^
-   1 warning generated.
+>
+> >+ * - user-space-only systemd inputs such as ManagedOOMPreference/xattrs=
+ can be
+> >+ *   supplied through oomd_policies, keyed by cgroup id;
+>
+> I suspect like systemd-oomd you will want to only honour these on
+> root-owned cgroups, or users can omit their own delegated subtrees.
 
-
-vim +/bpf_flush_pred_local +962 include/linux/filter.h
-
-   951	
-   952	extern struct mutex nf_conn_btf_access_lock;
-   953	extern int (*nfct_btf_struct_access)(struct bpf_verifier_log *log,
-   954					     const struct bpf_reg_state *reg,
-   955					     int off, int size);
-   956	
-   957	typedef unsigned int (*bpf_dispatcher_fn)(const void *ctx,
-   958						  const struct bpf_insn *insnsi,
-   959						  unsigned int (*bpf_func)(const void *,
-   960									   const struct bpf_insn *));
-   961	
- > 962	static void bpf_flush_pred_local(const struct bpf_prog *prog);
-   963	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Good point, I will remedy that!
