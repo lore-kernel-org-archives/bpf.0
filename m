@@ -1,101 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991824;
-	b=KkaNrCU0ekqFNVSybDOk8ZuNuljHLglDpQJlw+rA2WN9NFc5JlNZLxtQ0NLJHf5noZIT
-	 ylX7l+h8BX3klOK35MkVy5BWhwbf+4zWygpFNOHynIN917QFgMPX4C6shldx/YKX4YFTw
-	 FadvNO/vRn6RBgO54NQgSR9tSHHkoosNpJRcpy8j3A4ruUIAnbjCU6guFCvBbRPR9o2oG
-	 GiObF47tn10Pzu3ayvCtM9IRZ0AgGkxYwHQNb7X9ChaV7ZModDDeACAJqt00IBTiQ62Qu
-	 VYBupQCvb5dIxIRnLl/bM7rfqgHOVUhtGUrYR2aGuTgqCztplOnQ4W+6NbnxZHd1gxQ==
+	t=1796991909;
+	b=tPvvOGz3oqTc+HZb2OJAGiN+OkUUn4DcaWFELqp2NEVNYtwvVwk1S5/ymzPCvSu46r/E
+	 NL5WCM3E/+DDk8XcbX3kBMLCB7POm6bNC6QIB3wpffWWwO6ft6akjdOV6mPEyzFkf2156
+	 u2MzQGuq9wm+c4C2YuUqPf4/GXSNJ6iOiOu0on6NoPGu0o/+v+oaY0b32pLJS4UfUKTC6
+	 LUARVXNwInZBq6xbWahFQb/7vTj7t5ZUFtvWPq6180sKjxfpU+CyWmOcKZDHhwdHZYW31
+	 dzZ4B5IGu5U+wSE9uTlix8yvZyTKtohzTIfTTtt3Mi+8ZLHyy+wwinY1qwZn0fwTytA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991909;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=NL/5oDlN1C+FAUZIUKJOkpRY7Pczeft6Al6Xvol550Y=;
-	b=LOjGt+WsLy8Z0ljaN6VEdIk9Sk3OUJX83lQWKNwpAUlOvk5Xe1zFAFysdDsYVmlq/WuQ
-	 kS6t9iduqYTMR+hTwEzBDmdHSKOBdvZG52R4iLHHp5PcblEr0jbsFaLmOVEmQL5ANW3+k
-	 Hw8vdb27127WK1+ZkIZ8kPWTgqXyyQka0RtxGi4nFkCkxlRBFH768rq7psDzhZQJrLWL7
-	 3CqOhjKl0S6iUs96XDhodqWgZ2IPYc3sojGtoIixsRTpmJRg/ksoseA8/z/b2XBsyagrX
-	 97q54QBrOtgf3/Qye92yuv25/LhQT2q4s92w/72vG3aPe0+jr4RcgmmgNmQU1bG5khw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=qelzLOwLpNYg1lftV7K7WiIeH2kWWtmqlr75M0ZKjeo=;
+	b=WWXXAA8olbnw11PgkJ1RUI5V5gIgSfrHJsvyJJhCQRSHoC5oQrU/XikjrCZZAHVNK3Y3
+	 DbiDlDfmsWfMErvD9kce0Obr/9kktf6Q0AGmbViUAD4/LpaQ4/nJmIjM0g8rSVlSYBZcX
+	 9majCTj1ZhxBuVKXbXkQOXdhNbgANkdALEUo1HHrcG89rmxAwMUs3Godyqurw0yJaAuES
+	 3FlAEs41+7PDm9MmTy+hU1GW6VV0QWb/+PB852SRaeyClRW0/HLSxbm7SBZageV05TkrK
+	 rP9lR+7RmAvG/0z3LqMk2+4zgbaG+rDB65qL7Ut4PIiRwv/pd+Cz2/JssUsvlp2HLhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ldO73GCN;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V6L+Cm5G;
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24BE6606A331
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 12:23:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24BE6606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 167CC606A31A
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 12:25:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 167CC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ldO73GCN
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso346926a91.1
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 04:23:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V6L+Cm5G
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-93f269e335eso101909885a.3
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 04:25:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796991823; x=1797596623; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NL/5oDlN1C+FAUZIUKJOkpRY7Pczeft6Al6Xvol550Y=;
-        b=ldO73GCN74HAJIo4SL7Wu8wvj/oRLWyvG4VIHLy+ba3HH7SdV19lOkTM4cm74WdY/Y
-         hl7OxRiO6+KkpJ2gvaJ5gK1V02GqGz8sIQ5GxD+3ZpoWjyUDZOL0uoLFiaehgRUFtk3D
-         sb8QAI+hxEyJve7d78Lkd3lv/YvA2u5NOktW2w2sK5dbOfkASxNZhaiyXXkNxICVPYhk
-         jb1nj62Slfw4rZ8Jl6bHns0qjnn/suKcYUu0KyKQCCfrKzaK96Y7x4x1FIqrsw4KDRk/
-         zO4ozdNTL4OH6/We9FSLsd+8Xgf8ErwuoPs9syW3owJ/mkJ0f31IxaRA1ZPdDGE9ACr+
-         EZ0g==
+        d=gmail.com; s=20260707; t=1796991908; x=1797596708; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qelzLOwLpNYg1lftV7K7WiIeH2kWWtmqlr75M0ZKjeo=;
+        b=V6L+Cm5Gnup9gnfY6ajfJk9ak1dy/Bx24mhf1cHyST4vf3lEAvy3p1/f+RpjWEoFB8
+         sn3eTAx8jQF0CMDLfug40r7FNSfh4OxXxS9kXTsEbIGEet1+Gf6xXfvrH1EANEwszvMg
+         oQ++IYmK47d02ajuRwyMRpRE7+6G5VUqRve/rWVo4zSSp+Ycx/Pwuh1MgvWamymhbO2F
+         jNi0U2vCvE9R7TZFDuEEtCPpYqBSU3B2lbCqVWo2QQK0LqiM9aNoVjJ2TK7wBtawfmPX
+         Ceeq5ZRGS0Q2bZRyob1KtcWiChkAbj3jolQe2JedF8xvgRSVM+s5DcCGNwwes2yUSCa9
+         C8fA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796991823; x=1797596623;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NL/5oDlN1C+FAUZIUKJOkpRY7Pczeft6Al6Xvol550Y=;
-        b=PzFknhWsZ+D9VEzr6hPD6vlemA4nEISyT08eYj/ada2gbPPNo7i7gQbrwGV6165RPF
-         jG3h/MUAu2ugm2uKNXe1eILxmba1G0dQo9ectkWRLluUCKfS/uIOZO9s2zqo5kCOeT2q
-         ZrubgvJdWRdBbtOG/WVqmttr14fvXPJQrYG997n8kPD8u2/iDF+IvoHXe1AVZOeFzDlv
-         B79k8OC9hqvAf69QOleAX4WatBQ2n3v8v3OTLJepPM0I71J+eHfj/kxfhYLmX8b2bnGb
-         FDtsaYuyl34uZ5LWHSRiGDEuJ4NCLV253fww/D3Cuhphzr/Jy6ECCqkCJ4xpi9FM5hpY
-         EJnw==
-X-Gm-Message-State: AB4q+uE66xUv7leQ48MEgzCb1efmiPqFgQTBdXgvq9mLJ4ZHOD5rN4Le
-	QUbMZu9qiKA6DbpQ8AfVWhnZUKXubCMAUl/zdkUgQJMkSW0RAFYsjjsHMCm4UT35BKU=
-X-Gm-Gg: AZFdTZeKs0EB7h+UURJJKNWS2PiavuJ+If4U9G0vJnuC9GrK08tqltdhtycGX5mdzJK
-	52dXcRpR2uxsVD93UsZO/K+9rI1nO6x+GF1/4zZHB5JvCWnO22KtO15H4JqTGBQQ2+PYJ+P+//O
-	4TPO2QytYkH/vsTQ3Gpzq1MMNRrRq8P/Gkpl0GH3E1HoF69nNo5eqPbaj/th3YDeXD6P9DRjvwi
-	H+wlZqqxt5s2ML8w5fo4uBmy5iPfOuAyCZ/VuDBhgTe4lvwidOy7FR6gzQw5FA2rgviBb2O740F
-	tRTEP//Hfp0c6JcE7KHRBPfqMIxi7e8dyL+9/VHO1vulc04MXy7CJDayi2MWg2GnC+VZLGSOVsa
-	W+Sz52CZWCnFb3soCt69C4fnTQzbMqCl8Bera7QgeFjzN7cL1PMi/W7aCxbQjBDlHANJbxGl1nw
-	o+t86EwNSTU8BcjCUu/ICMSENWlYhjj6MmppA5kyzQhbxoP27G9R0xBxQnYfKtkSiWMSiW/X7QX
-	mfTeCugimlnh+Asv+ODuHcW0ji1/IJDb9fXW0Q4wv8TvfL1BYd3Fp0PMZf1HwJfygBKEBRgLz19
-	oIRL7P7C5/o/2y9Xi3GOD8/WhzMMjVx83EwQKIYH5qWAEc0AFgM9JkzFXa0qWbUq98tHtDj/Zv/
-	1QztbxZx1bwck8/Q39+K8lg==
-X-Received: by 2002:a17:90b:568e:b0:3b0:e388:d9c9 with SMTP id 98e67ed59e1d1-3b8c2f2757bmr882161a91.12.1796991823214;
-        Fri, 11 Dec 2026 04:23:43 -0800 (PST)
-Received: from shun159.localdomain (softbank126147000098.bbtec.net. [126.147.0.98])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc421227sm2103299a91.3.2026.12.11.04.23.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 04:23:42 -0800 (PST)
-From: "Eishun KONDOH (shun159)" <dreamdiagnosis@gmail.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	paulmck@kernel.org,
-	riel@surriel.com,
-	"Eishun KONDOH (shun159)" <dreamdiagnosis@gmail.com>
-Subject: [PATCH bpf-next v4] bpf: Report RCU-tasks quiescent states in array and hash map alloc/free loops
-Date: Fri, 11 Dec 2026 21:23:26 +0900
-Message-ID: <20261211122326.3545814-1-dreamdiagnosis@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796991908; x=1797596708;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qelzLOwLpNYg1lftV7K7WiIeH2kWWtmqlr75M0ZKjeo=;
+        b=QpiTLPSDk2pkT27MEO7NEweRnDfQ9xkaIVIQJjnG5T8VZ/9RtYMUyGW8/iWdXaZMLC
+         BtDmxfuBvVZo9hcl7KwEKB8e+xeAyP52aMrQ+yrns6zd8+bSfTmN7tL7MlvqJCY3AMgd
+         vN6Z1aJ/3pB61pUwY1ji7d52gZ3n4+Fc2ktOJ9KxYqL75hRJQ10nf9xtfwVzu2fKVxbS
+         AvK8/utamt2rUpwG4CrLpK/q5iYFF4/K3R4oCnzi7k+yLBJHruznhLZVqn+IXFFgvjd5
+         qn3kGJnRpvqxbKjy02f2YS33zk+iBzExyV67tKsNSl4d3pEKq7AzvvOsfChDo0brn+cl
+         dVrw==
+X-Forwarded-Encrypted: i=1; AL+hErHXpVvl1jSgqkybMsa2UriaBr0gnepwY8TIgX2j5ppWoDg1ng1tZWsYMcMbLLdMgaDD+To=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/gZa7fFJoI3rqSWpfty/cypr1GadwLXOmlOaJ7SJtoGoty8+1W
+	Cex0xHopt2O+B2acQAZ2R914C/Whn5Pr8Iss7dLjh/IAl2El4Zu3MizX
+X-Gm-Gg: AZFdTZdaLGydn8VF7ClMTj6x/XKSqL+5k1QGEvsaDmwDb2A03pFdeayV+lCpP+iIId2
+	Ufb9KetATJoRl9kKy8RzTpP00Rkc6bXFI+Pq8HdeexQL3mQj09iQYgSMFLDBWwZ+NIAd9hHzHG8
+	3CXd66hw39sQ7rNp3Ygw29iCXc0z8bsQHGhal2J9O4b7efYf3OjS1rxl+zhLZnJpMYrMI8gNyIs
+	kGeXuSKuZB3bo94xp3REMMBxJqA65wnEWP5pZB6dYygwKneie7hSyrnDABmaNiRDzFcFKoabWmk
+	R32PT92Y0DcCUr3LzMa+efP+XIBccLNF7hbE8T6JL6IdaIMjUK5yQXwrsCrWNgsvbeawrOtiY8c
+	FKhJ0iEf2dR8KuIdix6/PdnNgnEKgKY/3SpBWo4dgglkA7mhkhcG7KTH5ZTPPPZ797dDvsCplcy
+	zIVq/HSBPYN+lsJNAuPgAdKoeAg5U/d4D9pZXaDq0GqsdgrWZ1gZHFEI/8p/WIusZOHqMKqXcsP
+	HZr7tE+t2hti6CpDPNU3uPUf/rjYXwSMxOG8b7KxFEriiQcHm3SorI0BVc7C8CRe/xYpE0AWqZx
+	PxefEX+mPEgvN9h0GKIJnTWkbLldBqBblQ==
+X-Received: by 2002:a05:620a:1729:b0:93e:bcbf:4ad with SMTP id af79cd13be357-94ae6e5ac4amr316029585a.33.1796991907966;
+        Fri, 11 Dec 2026 04:25:07 -0800 (PST)
+Received: from localhost ([2600:4040:9399:4000:e553:72e5:7d37:c7ef])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae50f6394sm221869285a.39.2026.12.11.04.25.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 04:25:07 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,316 +87,120 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 11 Dec 2026 07:25:06 -0500
+Message-Id: <DNHWGTD06MPP.TSWQ79XENVBI@gmail.com>
+Cc: <alexanderduyck@fb.com>, <kuba@kernel.org>, <kernel-team@meta.com>,
+ <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <pabeni@redhat.com>,
+ <ast@kernel.org>, <daniel@iogearbox.net>, <hawk@kernel.org>,
+ <john.fastabend@gmail.com>, <sdf@fomichev.me>,
+ <dimitri.daskalakis1@gmail.com>, <mohsin.bashr@gmail.com>,
+ <edumazet@kernel.org>, <linux-kernel@vger.kernel.org>,
+ <netdev@vger.kernel.org>, <bpf@vger.kernel.org>, <daskald@meta.com>
+Subject: Re: [PATCH net-next 2/4] eth: mpnic: report per-skb Rx hashes
+From: "Daniel Zahka" <daniel.zahka@gmail.com>
+To: <netdev-bot+sashiko@kernel.org>, <daniel.zahka@gmail.com>
+X-Mailer: aerc 0.21.0-threadmapfix
+References: <20261209-mpnic-rss-v1-2-76f5baa71327@gmail.com>
+ <179698941267.3148.15430380908599657479@kernel.org>
+In-Reply-To: <179698941267.3148.15430380908599657479@kernel.org>
 
-Several loops in arraymap.c and hashtab.c walk every element of a map,
-and for per-CPU maps every possible CPU of each element, while the map
-is allocated or freed. They only call cond_resched() between
-iterations. That does not report a Tasks RCU quiescent state: it is a
-no-op under PREEMPT and PREEMPT_LAZY, and where it does reschedule, the
-switch counts as a preemption. The task running the loop (the
-BPF_MAP_CREATE caller, the kworker in bpf_map_free_deferred(), or the
-task dropping the last user reference) stays an RCU Tasks holdout until
-the loop ends. Every synchronize_rcu_tasks() caller waits for it,
-including ftrace_shutdown() under ftrace_lock, and BPF trampoline
-images freed with call_rcu_tasks() pile up in the meantime.
+On Fri Dec 11, 2026 at 6:43 AM EST, netdev-bot+sashiko wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in ca=
+se
+> you want to address the nit picks below when you respin.
+>
+> Low priority / nit picks for your consideration:
+>
+> - [Low] mpnic_rx_hash() in drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+>   only ever reports PKT_HASH_TYPE_L4 or PKT_HASH_TYPE_NONE.
+>
+> --
+>
+> eth: mpnic: report per-skb Rx hashes
+>
+> This commit turns on NETIF_F_RXHASH for mpnic. It fills in the skb hash
+> from the 32b RSS hash in the Rx metadata completion descriptor.
+> mpnic_rss_write() builds a bitmap of RCD packet types that are hashed on
+> the full 4-tuple, and mpnic_rx_hash() uses it to decide when to report
+> PKT_HASH_TYPE_L4.
+>
+>> diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/=
+ethernet/meta/mpnic/mpnic_txrx.c
+>> index 90bb37fab8cad..c5b606e390901 100644
+>> --- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+>> +++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+>> @@ -831,6 +831,21 @@ static void mpnic_rx_csum(u64 rcd, struct sk_buff *=
+skb,
+>>  	}
+>>  }
+>> =20
+>> +static void mpnic_rx_hash(u64 rcd, struct sk_buff *skb)
+>> +{
+>> +	unsigned int pkt_type =3D FIELD_GET(MPNIC_RCD_META_PKT_TYPE, rcd);
+>> +	struct mpnic_net *mpn =3D netdev_priv(skb->dev);
+>> +	enum pkt_hash_types type =3D PKT_HASH_TYPE_NONE;
+>> +
+>> +	if (unlikely(!(skb->dev->features & NETIF_F_RXHASH)))
+>> +		return;
+>> +
+>> +	if (READ_ONCE(mpn->rss_l4_hash_mask) & BIT(pkt_type))
+>> +		type =3D PKT_HASH_TYPE_L4;
+>> +
+>> +	skb_set_hash(skb, FIELD_GET(MPNIC_RCD_META_RSS_HASH, rcd), type);
+>
+> [Severity: Low]
+> When the driver already knows the hash layer, should this also report
+> PKT_HASH_TYPE_L3 (and PKT_HASH_TYPE_L2)?
+>
+> As written, mpnic_rx_hash() only ever picks PKT_HASH_TYPE_L4 or
+> PKT_HASH_TYPE_NONE.
+>
+> mpnic_pkt_hash_opt[] maps the IPV4, IPV6, V6V4 and V6V6 packet types to
+> MPNIC_IPV4_HASH_OPT and MPNIC_IPV6_HASH_OPT. mpnic_rss_init() sets both
+> of those to an L3 hash:
+>
+> drivers/net/ethernet/meta/mpnic/mpnic_rpc.c:mpnic_rss_init() {
+>     ...
+> 	u32 l3 =3D RXH_IP_SRC | RXH_IP_DST;
+>     ...
+> 	mpn->rss_flow_hash[MPNIC_ETHER_HASH_OPT] =3D RXH_L2DA;
+> 	mpn->rss_flow_hash[MPNIC_IPV4_HASH_OPT] =3D l3;
+> 	mpn->rss_flow_hash[MPNIC_IPV6_HASH_OPT] =3D l3;
+>     ...
+> }
+>
+> So those frames get PKT_HASH_TYPE_NONE, which skbuff.h describes as
+> "Undefined type". The same is true for OTHER frames, which are hashed on
+> RXH_L2DA.
+>
+> The comment above enum pkt_hash_types says "A driver should set the most
+> specific hash possible". It only allows a less specific type if the
+> driver "can't unambiguously determine" the layer.
+>
+> mpnic_rss_write() already walks rss_flow_hash[] to build
+> rss_l4_hash_mask. Could it build L3 and L2 masks the same way? For
+> comparison, fbnic_skb_hash_type() in the fbnic driver reports L4, L3 and
+> L2.
+>
+> skb_set_hash() only checks for type =3D=3D PKT_HASH_TYPE_L4, and mpnic do=
+es
+> not implement xmo_rx_hash. That means the resulting skb hash fields are
+> the same either way. The only effect is that the reported type is less
+> specific than it could be.
+>
+> The later patches in the series don't change mpnic_rx_hash(), so this is
+> still the case at the end of the series.
+>
 
-For a 4M-entry per-CPU array or hash map on a 2-CPU VM, BPF_MAP_CREATE
-spends about 2 s in the allocation loop and the deferred free about
-1 s in the free loop. If the value has special fields such as kptrs,
-array_map_free() and htab_free_prealloced_fields() first walk
-max_entries * num_possible_cpus() values, and only then free the
-per-CPU memory in a second loop.
+The idea is that this is more work than is necessary, considering the
+stack distills the type down into l4 or not anyway.
 
-Use cond_resched_tasks_rcu_qs() in these loops, as commit 7f1e33230b7c
-("bpf: Report RCU-tasks quiescent states in do_check()") and commit
-85136bf22404 ("bpf: Avoid soft lockup in __htab_map_lookup_and_delete_batch()")
-did:
-
- - arraymap.c: bpf_array_alloc_percpu(), bpf_array_free_percpu(),
-   both special field loops in array_map_free(),
-   array_map_free_internal_structs() and bpf_fd_array_map_clear(). The
-   non-per-CPU loop in array_map_free() and the one in
-   array_map_free_internal_structs() had no resched point at all. Rik
-   van Riel posted the bpf_fd_array_map_clear() change first [1], and it
-   is folded in here.
-
- - hashtab.c: htab_init_buckets(), prealloc_init(), htab_free_elems(),
-   htab_free_prealloced_fields(), htab_free_prealloced_internal_structs(),
-   delete_all_elements(), fd_htab_map_free() (which had no resched point
-   at all), htab_free_malloced_internal_structs() and
-   rhtab_map_free_internal_structs().
-
-   In htab_free_malloced_internal_structs(), cond_resched_rcu() is a
-   no-op under PREEMPT_RCU, so it becomes rcu_read_unlock(),
-   cond_resched_tasks_rcu_qs() and rcu_read_lock(). No element is
-   referenced across buckets.
-
-   rhtab_map_free_internal_structs() only left the walk when
-   need_resched() was set, which a preemptible walker rarely sees: it
-   is preempted as soon as the flag is set. It now also leaves the walk
-   every 64 elements, and calls cond_resched_tasks_rcu_qs() there.
-   Each rhashtable_walk_stop()/rhashtable_walk_start() pair takes
-   ht->lock, so this is not done after every element.
-
-Measured on bpf-next b44c1fbc3808, x86_64, preempt=full, QEMU/KVM
-with 2 vCPUs. A 4M-entry per-CPU map (value_size 8) is created and
-closed in a loop while fexit or fentry on bpf_fentry_test1() is attached
-and detached in another loop. With fexit, live bpf_trampoline_* ksyms
-are counted every 100 ms. With fentry, the function tracer of a tracefs
-instance is toggled and "echo nop > current_tracer"
-(ftrace_shutdown() -> synchronize_rcu_tasks()) is timed. 20 s per run:
-
-                                     before            after
-  percpu_array
-    live trampoline images avg/max   402 / 715         70 / 115
-    tracer disable avg/max           1.63 / 2.88 s     0.20 / 0.33 s
-    fentry attach/detach in 20 s     50                354
-  percpu_hash
-    live trampoline images avg/max   357 / 649         72 / 115
-    tracer disable avg/max           1.50 / 2.76 s     0.20 / 0.26 s
-    fentry attach/detach in 20 s     54                324
-
-To isolate the deferred free, the attacher was paused during each
-BPF_MAP_CREATE and only the 6 s after close() were measured. Before
-the patch, the maximum number of live images rose to 201-227, and the
-tracer disable took up to 0.85 s. After it, the maximum stayed at
-126-134, and the tracer disable at 0.21-0.22 s.
-
-The time to create a map does not change (1.9-2.3 s for 4M entries).
-
-Cc: "Paul E. McKenney" <paulmck@kernel.org>
-Cc: Rik van Riel <riel@surriel.com>
-Link: https://lore.kernel.org/bpf/20260715215314.44423f47@fangorn/ [1]
-Signed-off-by: Eishun KONDOH (shun159) <dreamdiagnosis@gmail.com>
----
-v3 -> v4:
- - rhtab_map_free_internal_structs(): leave the walk every 64 elements
-   or when need_resched() is set, not after every element, to avoid an
-   ht->lock round trip per element (sashiko). need_resched() alone is
-   not enough under PREEMPT, where the walker is preempted as soon as
-   the flag is set, so the element counter is kept. close() of the last
-   fd of an 8M-entry rhash map with a bpf_timer value takes 0.8-1.15 s
-   before this patch, 2.7-3.0 s with v3 and 0.9-1.1 s with v4.
-
-v2 -> v3:
- - array_map_free_internal_structs(): add cond_resched_tasks_rcu_qs() to
-   the map_release_uref walk, which had no resched point (sashiko).
- - rhtab_map_free_internal_structs(): stop the walk and report a
-   quiescent state after every element instead of only on
-   need_resched(), which is rarely seen under PREEMPT.
- - List the whole-map loops that are left alone, and why.
-
-v1 -> v2:
- - Squash into one patch and retarget bpf-next (Alexei).
- - Drop the Fixes tags (Alexei).
- - Convert all alloc/free loops in arraymap.c and hashtab.c, including
-   array_map_free(), htab_free_prealloced_fields() and
-   bpf_fd_array_map_clear(), whose earlier patch from Rik was not
-   applied (Alexei).
- - array_map_free() and fd_htab_map_free(): add a resched point to
-   the non-per-CPU special field loop and to the bucket loop, which had
-   none.
- - htab_free_malloced_internal_structs(): replace cond_resched_rcu(),
-   a no-op under PREEMPT_RCU, with an explicit unlock/qs/lock.
- - Report tracer-disable latency and image backlog instead of stall
-   reports.
-
-Not changed:
- - rhtab_map_free() frees through rhashtable_free_and_destroy() in
-   lib/rhashtable.c, outside these two files.
- - fd_array_map_free() only checks that every slot is NULL.
- - perf_event_fd_array_release() walks under rcu_read_lock(), and perf
-   event arrays are usually sized to the number of CPUs.
- - bpf_for_each_array_elem() and bpf_for_each_hash_elem() are helpers
-   called from BPF programs, not alloc/free paths.
-
-v1: https://lore.kernel.org/bpf/20261210054909.2538182-1-dreamdiagnosis@gmail.com/
-v2: https://lore.kernel.org/bpf/20261211071834.3327922-1-dreamdiagnosis@gmail.com/
-v3: https://lore.kernel.org/bpf/20261211085720.3408761-1-dreamdiagnosis@gmail.com/
-
- kernel/bpf/arraymap.c | 16 ++++++++++------
- kernel/bpf/hashtab.c  | 32 +++++++++++++++++++++-----------
- 2 files changed, 31 insertions(+), 17 deletions(-)
-
-diff --git a/kernel/bpf/arraymap.c b/kernel/bpf/arraymap.c
-index ff13a7449dd1..100aef6ce90f 100644
---- a/kernel/bpf/arraymap.c
-+++ b/kernel/bpf/arraymap.c
-@@ -27,7 +27,7 @@ static void bpf_array_free_percpu(struct bpf_array *array)
- 
- 	for (i = 0; i < array->map.max_entries; i++) {
- 		free_percpu(array->pptrs[i]);
--		cond_resched();
-+		cond_resched_tasks_rcu_qs();
- 	}
- }
- 
-@@ -44,7 +44,7 @@ static int bpf_array_alloc_percpu(struct bpf_array *array)
- 			return -ENOMEM;
- 		}
- 		array->pptrs[i] = ptr;
--		cond_resched();
-+		cond_resched_tasks_rcu_qs();
- 	}
- 
- 	return 0;
-@@ -499,8 +499,10 @@ static void array_map_free_internal_structs(struct bpf_map *map)
- 	if (!bpf_map_has_internal_structs(map))
- 		return;
- 
--	for (i = 0; i < array->map.max_entries; i++)
-+	for (i = 0; i < array->map.max_entries; i++) {
- 		bpf_map_free_internal_structs(map, array_map_elem_ptr(array, i));
-+		cond_resched_tasks_rcu_qs();
-+	}
- }
- 
- /* Called when map->refcnt goes to zero, either from workqueue or from syscall */
-@@ -517,12 +519,14 @@ static void array_map_free(struct bpf_map *map)
- 
- 				for_each_possible_cpu(cpu) {
- 					bpf_obj_free_fields(map->record, per_cpu_ptr(pptr, cpu));
--					cond_resched();
-+					cond_resched_tasks_rcu_qs();
- 				}
- 			}
- 		} else {
--			for (i = 0; i < array->map.max_entries; i++)
-+			for (i = 0; i < array->map.max_entries; i++) {
- 				bpf_obj_free_fields(map->record, array_map_elem_ptr(array, i));
-+				cond_resched_tasks_rcu_qs();
-+			}
- 		}
- 	}
- 
-@@ -1098,7 +1102,7 @@ static void bpf_fd_array_map_clear(struct bpf_map *map, bool need_defer)
- 
- 	for (i = 0; i < array->map.max_entries; i++) {
- 		__fd_array_map_delete_elem(map, &i, need_defer);
--		cond_resched();
-+		cond_resched_tasks_rcu_qs();
- 	}
- }
- 
-diff --git a/kernel/bpf/hashtab.c b/kernel/bpf/hashtab.c
-index 3117339da751..0a4f33faf807 100644
---- a/kernel/bpf/hashtab.c
-+++ b/kernel/bpf/hashtab.c
-@@ -174,7 +174,7 @@ static void htab_init_buckets(struct bpf_htab *htab)
- 	for (i = 0; i < htab->n_buckets; i++) {
- 		INIT_HLIST_NULLS_HEAD(&htab->buckets[i].head, i);
- 		raw_res_spin_lock_init(&htab->buckets[i].raw_lock);
--		cond_resched();
-+		cond_resched_tasks_rcu_qs();
- 	}
- }
- 
-@@ -339,7 +339,7 @@ static void htab_free_prealloced_internal_structs(struct bpf_htab *htab)
- 		elem = get_htab_elem(htab, i);
- 		bpf_map_free_internal_structs(&htab->map,
- 					      htab_elem_value(elem, htab->map.key_size));
--		cond_resched();
-+		cond_resched_tasks_rcu_qs();
- 	}
- }
- 
-@@ -366,14 +366,14 @@ static void htab_free_prealloced_fields(struct bpf_htab *htab)
- 
- 			for_each_possible_cpu(cpu) {
- 				bpf_obj_free_fields(htab->map.record, per_cpu_ptr(pptr, cpu));
--				cond_resched();
-+				cond_resched_tasks_rcu_qs();
- 			}
- 		} else {
- 			bpf_obj_free_fields(htab->map.record,
- 					    htab_elem_value(elem, htab->map.key_size));
--			cond_resched();
-+			cond_resched_tasks_rcu_qs();
- 		}
--		cond_resched();
-+		cond_resched_tasks_rcu_qs();
- 	}
- }
- 
-@@ -390,7 +390,7 @@ static void htab_free_elems(struct bpf_htab *htab)
- 		pptr = htab_elem_get_ptr(get_htab_elem(htab, i),
- 					 htab->map.key_size);
- 		free_percpu(pptr);
--		cond_resched();
-+		cond_resched_tasks_rcu_qs();
- 	}
- free_elems:
- 	bpf_map_area_free(htab->elems);
-@@ -449,7 +449,7 @@ static int prealloc_init(struct bpf_htab *htab)
- 			goto free_elems;
- 		htab_elem_set_ptr(get_htab_elem(htab, i), htab->map.key_size,
- 				  pptr);
--		cond_resched();
-+		cond_resched_tasks_rcu_qs();
- 	}
- 
- skip_percpu_elems:
-@@ -1824,7 +1824,7 @@ static void delete_all_elements(struct bpf_htab *htab)
- 			hlist_nulls_del_rcu(&l->hash_node);
- 			htab_elem_free(htab, l);
- 		}
--		cond_resched();
-+		cond_resched_tasks_rcu_qs();
- 	}
- }
- 
-@@ -1843,7 +1843,9 @@ static void htab_free_malloced_internal_structs(struct bpf_htab *htab)
- 			bpf_map_free_internal_structs(&htab->map,
- 						      htab_elem_value(l, htab->map.key_size));
- 		}
--		cond_resched_rcu();
-+		rcu_read_unlock();
-+		cond_resched_tasks_rcu_qs();
-+		rcu_read_lock();
- 	}
- 	rcu_read_unlock();
- }
-@@ -2882,6 +2884,7 @@ static void fd_htab_map_free(struct bpf_map *map)
- 
- 			map->ops->map_fd_put_ptr(map, ptr, false);
- 		}
-+		cond_resched_tasks_rcu_qs();
- 	}
- 
- 	htab_map_free(map);
-@@ -3351,11 +3354,18 @@ static int rhtab_map_check_btf(struct bpf_map *map, const struct btf *btf,
- 			       round_up(map->key_size, 8));
- }
- 
-+/*
-+ * Elements to process between quiescent states in the rhtab internal
-+ * structs walk. Each stop/start pair takes ht->lock, so batch it.
-+ */
-+#define RHTAB_FREE_RESCHED_BATCH 64
-+
- static void rhtab_map_free_internal_structs(struct bpf_map *map)
- {
- 	struct bpf_rhtab *rhtab = container_of(map, struct bpf_rhtab, map);
- 	struct rhashtable_iter iter;
- 	struct rhtab_elem *elem;
-+	unsigned int cnt = 0;
- 
- 	if (!bpf_map_has_internal_structs(map))
- 		return;
-@@ -3380,9 +3390,9 @@ static void rhtab_map_free_internal_structs(struct bpf_map *map)
- 
- 		bpf_map_free_internal_structs(map, rhtab_elem_value(elem, map->key_size));
- 
--		if (need_resched()) { /* Avoid stalls on large maps */
-+		if (need_resched() || !(++cnt % RHTAB_FREE_RESCHED_BATCH)) {
- 			rhashtable_walk_stop(&iter);
--			cond_resched();
-+			cond_resched_tasks_rcu_qs();
- 			rhashtable_walk_start(&iter);
- 		}
- 	}
--- 
-2.56.1
+>> +}
+>> +
+>
+> [ ... ]
 
