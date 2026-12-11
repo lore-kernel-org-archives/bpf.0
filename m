@@ -1,56 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995102;
-	b=ZpxMtIdhS42nbTOeg7TD3S22XRPGJ4QWLkR76G2yEmXuFGgxPz+5/ldiNjfrRXnRtTeM
-	 y6BIBxaZVlDphGt0l0SFfuKThwGxnejr8WcZNYk8t5tFq2t5RJQXjXhT95mT3Q66ED1dv
-	 PCJSfbIo5meuD8ciAs9+i2kdKzkJbAcF/RfVsA7kWg298y6zlRzT0lSMGUnb8hI/hgpqL
-	 XLTNz+nGtKsUnChwlZUP9f5rmk3NN5rEXXfCYfVQD3tcUop81tJ2Gp5kgsriesFjYGN6G
-	 glzahZrCQ1X2Lueki/HB2uqvkOIt5Qx/ONI3Xx0tXBEDpiwTzqfy3yyIOyjYHPkY6rw==
+	t=1796995609;
+	b=lyRpbKicHLea29iZtPJuNMey4iej4btX9BvSOlJKN5fnC2LMcBshvSXDTq3aAQocwoC/
+	 FNv7JJESh4myAWa9Q3sHUjyp3emVs3p5UfT58ETTt80NQxnyHuTrQbUOxYhN0csb4USzJ
+	 uWzPSemtL/Zhe328mC3UjYeLuuvDbsDh4k26ekOAkylyvfwPdrcb4qbRWm2+nEvDJ56X4
+	 1Q9DIL9TZekk/5ihK2oJAA8bQLNuosq7bJuRvg944YaPSy5zUAPA7NU+cSBXImqHqeToR
+	 mOgwqy4UhqWO0C3RcFYHNuNJqqR35LxktBSyee0oU8GRiiZyH/m6FBClDflFEX/LNlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995102;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7uiOMcAc2e7y4wtvRb2GStKNRpOt/7V0N1IHKdJQVNk=;
-	b=pfQUioRiBMejmnmmrViUDNtPC7dRe9UYXkWKymA8/7OHO6g8JLDVh0B4Q9YBGQUGLyNE
-	 hSdQsUZj6kQnxjSA5S929iiR9FDCPzyXqFw7Sqz9DZhm+8VGaYBasjPXm1Bh7/sixzncc
-	 48LnT4qSvkPaIdIy1DgVtRFVvJK+W73aycqIlyqfclC9znEgDfaLt6zTuHZwedNX0UIet
-	 wX9INoZQCtEN7pZVIcLYmfjnrFPkyW/Q6Unb0/A1RDgfLJY9+x6iteGTSUwPxzukD9sDO
-	 m5hQtUdQUZR296LjCelLsMvKi8Nx6miSc+yj0zjrihVNP38t4k1Cox8EiMsP+u5Gttw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995609;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=EQ6obpPT5esyRqMNDnV2bDuo07EL4hJTxi26BaTAzYk=;
+	b=tUkV12EMcN4YyQTPmu27eBBdqCx32i93l5dAolVJbY7Rhw5HD+0pdU1dur/S+bVRcdvx
+	 DEAoOauB857ImnafjodaW+BvZDs9KNNKuJBUlBsVxZIc2ATaP4o2hf1p+Vmp6QhskbwSk
+	 ogVDd8moGe3WHGvhnJgpZn3SI6gYPJBw+TiBhDJXlSB/TbdmQ+fAehj0Ps/ge0yLVZY9F
+	 kQyLbXQCydd5o/StouUZwvEKe+ZBXsLODrbR9p48SgTdl2aCMUdL8qVFas4cqtys5Bk9a
+	 tJFSIVInxDT1k9rE/pJKRt0aQziXTQnFwBRaWZybW1xSIGaiv8psIZ2ykCjbUeKJC5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mndV7BDU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA722606A31D
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 13:18:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mndV7BDU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BA8B1F0092B;
-	Fri, 11 Dec 2026 13:18:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796995102;
-	bh=7uiOMcAc2e7y4wtvRb2GStKNRpOt/7V0N1IHKdJQVNk=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=mndV7BDUzbxZA9FLOv1G2PZ8LOa9InNp7PXjo1X5fB3aydAwGKX734XmE4l6KexUE
-	 N33PxyCOuMJp/fhf6B7xcXRfInTGkIatQxrMChnd+s/f3nuPxe/I47i0gCHmDfV7LD
-	 thxugXKB9qtg+ZkBe11p1BO9hHclVS+Zzl8FjF59wc+VH231ZzVB/NvoVwFACtzji6
-	 cDBN78pXiq8tR0zqtJjOIwfMczHnMpouPshRgdnLe1UeKEQaeE2zrkjLM7UIkamtxe
-	 EYkKtVrMqyFt0mvw0v1PnHD0l4TjbHtY9JofRiOmJFIUQOFrrdScUlKvz9oUorfBEl
-	 t8ZtUUW9y0hZg==
-Message-ID: <sashiko-outbox-263486@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 08/15] net: run the legacy XDP program after
- multi links
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nikolay Aleksandrov" <razor@blackwall.org>, bpf@vger.kernel.org
-In-Reply-To: <20261211123044.4037985-9-razor@blackwall.org>
-References: <20261211123044.4037985-1-razor@blackwall.org>
- <20261211123044.4037985-9-razor@blackwall.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 892A2606A31A;
+	Fri, 11 Dec 2026 13:26:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 892A2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jm9M25vnWz1rqX6;
+	Fri, 11 Dec 2026 21:26:06 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id 1387440576;
+	Fri, 11 Dec 2026 21:26:39 +0800 (CST)
+Received: from localhost.huawei.com (unknown [10.67.174.243])
+	by APP1 (Coremail) with UTF8SMTPA id cCh0CgDn0JcN+htrtwytAg--.47950S2;
+	Fri, 11 Dec 2026 21:26:38 +0800 (CST)
+From: Xu Kuohai <xukuohai@huaweicloud.com>
+To: bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Subject: [PATCH bpf-next v3] bpf, arm64: Reduce instruction sync IPIs
+Date: Fri, 11 Dec 2026 12:59:14 +0000
+Message-ID: <20261211125914.3246905-1-xukuohai@huaweicloud.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,111 +70,323 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 13:18:21 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:cCh0CgDn0JcN+htrtwytAg--.47950S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3JFWfuFWxtrykXw47Ar1fZwb_yoWfKrWfpF
+	nxZryfJr4kWr4jy3s7Jw4UXr1fGwsaqry7GrZrCa40ya4UZryDWrn3KF10vFW5Cry2kr4F
+	vr4qqFW3WryUJFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvFb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxV
+	AFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2
+	j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7x
+	kEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kK
+	e7AKxVW8ZVWrXwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c
+	02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_
+	WrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
+	CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
+	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvj
+	xUIa0PDUUUU
+X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] net: xdp_mprog_detach_link() retains wrapper when only legacy
-  XDP remains
-- [Medium] net: SKB xdp_mprog wrapper permanently drops xdp_has_frags on
-  legacy prog
-- [Low] bpf: non-standard multi-line comment style in
-  xdp_mprog_snapshot_build()
---
+From: Xu Kuohai <xukuohai@huawei.com>
 
-commit 92743024c83e2941d1df63f4aceee1107a53cff8
-Author: Nikolay Aleksandrov <razor@blackwall.org>
+On arm64, instruction sync broadcasts IPIs to all online CPUs. A BPF
+program with multiple subprograms can trigger this synchronization
+once for every subprogram during loading. Populating a struct_ops map
+triggers one broadcast per callback. Freeing a BPF image broadcasts
+to invalidate text that nothing can execute.
 
-net: run the legacy XDP program after multi links
+For prog loading, batch the multiple subprog IPIs into one IPI after
+all subprogs are JITed
 
-This commit allows a legacy XDP program to coexist with XDP multi links
-in the same mode by running the legacy program at the tail of the multi
-chain snapshot and keeping the wrapper installed until both are removed.
+For struct_ops, change the per-callback IPI to a per-page IPI, since
+a struct_ops map has at most 8 trampoline image pages.
 
-> diff --git a/net/core/xdp_mprog.c b/net/core/xdp_mprog.c
-> index bc59e6045b0b3..b03f715746670 100644
-> --- a/net/core/xdp_mprog.c
-> +++ b/net/core/xdp_mprog.c
+For the free path, the IPI is not needed since the freed image is not
+used by anyone before it is reallocated, and the reallocation path
+sends its own IPI, so remove this unnecessary IPI on the free path.
 
-[ ... ]
+IPI broadcasts before and after:
 
-> @@ -106,6 +109,13 @@ xdp_mprog_snapshot_build(struct xdp_mprog *chain, st=
-ruct bpf_mprog_entry *entry)
->  	next->count =3D 0;
->  	bpf_mprog_foreach_prog(entry, fp, prog)
->  		next->progs[next->count++] =3D prog;
-> +	if (legacy)
-> +		next->progs[next->count++] =3D legacy;
-> +	/* Preserve legacy verdicts, including an invalid return value that
-> +	 * happens to equal XDP_NEXT
-> +	 */
+                                before  after
+  ----------------------------  ------  ------
+  load a prog with N subprogs   N       1
+  free it                       N       0
+  struct_ops map with M progs   M       1 per image page
+  update of a trampoline        1       1
 
-[Severity: Low]
-This isn't a bug, but BPF/XDP code uses the multi-line comment style with
-the opening /* on its own line rather than text on the same line.
+N counts the main prog.
 
-[ ... ]
+Benchmarked the following cases on arm64 KVM guests with 16, 32 and 64
+vCPUs, latency in usecs,
 
-> @@ -289,9 +304,10 @@ void xdp_mprog_detach_link(struct net_device *dev, s=
-truct bpf_xdp_link *link)
->  					  &link->link, 0, 0, 0)))
->  		return;
-> =20
-> -	empty =3D !bpf_mprog_total(entry);
-> +	legacy =3D dev_xdp_prog(dev, mode);
-> +	empty =3D !bpf_mprog_total(entry) && !legacy;
->  	if (!empty) {
-> -		next =3D xdp_mprog_snapshot_build(chain, entry);
-> +		next =3D xdp_mprog_snapshot_build(chain, entry, legacy);
->  		xdp_mprog_publish(chain, next);
->  	}
->  	chain->entry =3D entry;
+- prog load: load and close a socket-filter program with 64 subprogs in a
+  loop for 20 sec. Measure the bpf_prog_load() syscall latency.
 
-[Severity: Medium]
-Should xdp_mprog_detach_link() try to reinstall the legacy program directly
-into the driver when the last multi link detaches, rather than keeping
-chain->wrapper installed permanently?
+avg (us), lower is better:
 
-After a transient multi link attaches and detaches alongside a legacy XDP
-program, every RX packet permanently pays a double BPF_DISPATCHER(xdp)
-dispatch, RCU dereference, and trampoline (or a retpoline indirect call
-plus two discarded sched_clock() calls when bpf_stats_enabled_key is on).
+              before  after
+  ----------  ------  ------
+  16 vCPU     10323   5384
+  32 vCPU     15433   5457
+  64 vCPU     24812   5735
 
-Because BPF_DISPATCHER(xdp) deduplicates by struct bpf_prog pointer across
-48 global slots, each retained wrapper holds two slots (chain->wrapper and
-snapshot->image) even when devices share one legacy program, exhausting
-all slots across 24 devices with zero multi links left.
+p99 (us):
 
-Eventual legacy teardown also incurs three synchronous RCU grace periods
-under rtnl_lock instead of one.  Trying to reinstall legacy via
-dev_xdp_install() and falling back to the 1-program snapshot only on
-driver error would avoid this regression.
+              before  after
+  ----------  ------  ------
+  16 vCPU     19512   9733
+  32 vCPU     25967   13342
+  64 vCPU     34967   15382
 
-[Severity: Medium]
-Can detaching the last XDP_MODE_SKB multi link leave a legacy
-xdp_has_frags program permanently without fragment support?
+- struct_ops: create and destroy a struct_ops map with 4 callbacks in a
+  loop for 20 sec. Measure the bpf_map__attach_struct_ops() latency.
 
-net/core/xdp_mprog.c:xdp_mprog_install() {
-	...
-	chain->wrapper->aux->xdp_has_frags =3D mode =3D=3D XDP_MODE_DRV &&
-					    next->progs[0]->aux->xdp_has_frags;
-	...
-}
+avg (us):
 
-Once a multi link attaches in XDP_MODE_SKB alongside a legacy
-xdp_has_frags program, chain->wrapper is installed into dev->xdp_prog with
-xdp_has_frags cleared and stays there even after all multi links detach
-(despite generic_xdp_install() being infallible).
+              before  after
+  ----------  ------  ------
+  16 vCPU     343     160
+  32 vCPU     636     227
+  64 vCPU     1322    381
 
-As a result, skb_cow_data_for_xdp() returns -EINVAL and
-netif_skb_check_for_xdp() permanently falls back from skb_pp_cow_data() to
-pskb_expand_head(..., GFP_ATOMIC) plus skb_linearize() on every nonlinear,
-cloned, or short-headroom SKB.
+p99 (us):
 
-dev_xdp_sb_prog_count() also sees the wrapper and reports 1, causing
-ethnl_set_rings() to reject ETHTOOL_TCP_DATA_SPLIT_ENABLED even when no
-multi links remain attached.
+              before  after
+  ----------  ------  ------
+  16 vCPU     464     217
+  32 vCPU     757     319
+  64 vCPU     1769    464
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211123044.4037=
-985-1-razor@blackwall.org?part=3D8
+- cbpf filter churn: cpus/2 processes attach a cBPF filter to 256 sockets
+  and close them in a loop for 20 sec, while one more process attaches a
+  filter every msec. Measure the setsockopt(SO_ATTACH_FILTER) latency of
+  this once-per-msec process.
+
+avg (us):
+
+              before  after
+  ----------  ------  ------
+  16 vCPU     186     140
+  32 vCPU     292     232
+  64 vCPU     487     415
+
+p99 (us):
+
+              before  after
+  ----------  ------  ------
+  16 vCPU     554     184
+  32 vCPU     2945    401
+  64 vCPU     6762    988
+
+Signed-off-by: Xu Kuohai <xukuohai@huawei.com>
+---
+
+v3:
+
+- Drop the cacheflush migration-fix patch, switch to Alexei's
+  suggested code (Alexei)
+- Squash into a single patch to avoid needless churn
+- Recollect benchmark numbers
+
+v2: https://lore.kernel.org/bpf/cover.1796919881.git.xukuohai@huaweicloud.com/
+
+- Fix migration between isb and remote cpu synchronization (sashiko)
+- Switch per-struct_ops IPI to per-page IPI for struct_ops (Alexei)
+- Append benchmark numbers (Alexei)
+
+v1: https://lore.kernel.org/bpf/cover.1796545068.git.xukuohai@huawei.com/
+
+---
+ arch/arm64/include/asm/text-patching.h |  3 ++-
+ arch/arm64/kernel/patching.c           | 20 +++++++++++++++-----
+ arch/arm64/net/bpf_jit_comp.c          | 15 +++++++++++++--
+ include/linux/bpf.h                    |  5 +++++
+ kernel/bpf/core.c                      |  8 ++++++++
+ kernel/bpf/dispatcher.c                |  1 +
+ 6 files changed, 44 insertions(+), 8 deletions(-)
+
+diff --git a/arch/arm64/include/asm/text-patching.h b/arch/arm64/include/asm/text-patching.h
+index 587bdb91ab7a..33d4ebe9686c 100644
+--- a/arch/arm64/include/asm/text-patching.h
++++ b/arch/arm64/include/asm/text-patching.h
+@@ -8,8 +8,9 @@ int aarch64_insn_read(void *addr, u32 *insnp);
+ int aarch64_insn_write(void *addr, u32 insn);
+ 
+ int aarch64_insn_write_literal_u64(void *addr, u64 val);
+-void *aarch64_insn_set(void *dst, u32 insn, size_t len);
++void *aarch64_insn_set_nosync(void *dst, u32 insn, size_t len);
+ void *aarch64_insn_copy(void *dst, void *src, size_t len);
++void *aarch64_insn_copy_nosync(void *dst, void *src, size_t len);
+ 
+ int aarch64_insn_patch_text_nosync(void *addr, u32 insn);
+ int aarch64_insn_patch_text(void *addrs[], u32 insns[], int cnt);
+diff --git a/arch/arm64/kernel/patching.c b/arch/arm64/kernel/patching.c
+index 09f019c6547a..ab49656a808a 100644
+--- a/arch/arm64/kernel/patching.c
++++ b/arch/arm64/kernel/patching.c
+@@ -126,7 +126,7 @@ static void *__text_poke(text_poke_f func, void *addr, void *src, size_t len)
+ 	}
+ 	raw_spin_unlock_irqrestore(&patch_lock, flags);
+ 
+-	flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
++	caches_clean_inval_pou((uintptr_t)addr, (uintptr_t)addr + len);
+ 
+ 	return addr;
+ }
+@@ -144,14 +144,15 @@ static void text_poke_memset(void *dst, void *src, size_t patched, size_t len)
+ }
+ 
+ /**
+- * aarch64_insn_copy - Copy instructions into (an unused part of) RX memory
++ * aarch64_insn_copy_nosync - Copy instructions into (an unused part of) RX memory
+  * @dst: address to modify
+  * @src: source of the copy
+  * @len: length to copy
+  *
+  * Useful for JITs to dump new code blocks into unused regions of RX memory.
++ * The caller has to sync all CPUs before the new instructions can run.
+  */
+-noinstr void *aarch64_insn_copy(void *dst, void *src, size_t len)
++noinstr void *aarch64_insn_copy_nosync(void *dst, void *src, size_t len)
+ {
+ 	/* A64 instructions must be word aligned */
+ 	if ((uintptr_t)dst & 0x3)
+@@ -160,15 +161,24 @@ noinstr void *aarch64_insn_copy(void *dst, void *src, size_t len)
+ 	return __text_poke(text_poke_memcpy, dst, src, len);
+ }
+ 
++noinstr void *aarch64_insn_copy(void *dst, void *src, size_t len)
++{
++	dst = aarch64_insn_copy_nosync(dst, src, len);
++	if (dst)
++		kick_all_cpus_sync();
++	return dst;
++}
++
+ /**
+- * aarch64_insn_set - memset for RX memory regions.
++ * aarch64_insn_set_nosync - memset for RX memory regions.
+  * @dst: address to modify
+  * @insn: value to set
+  * @len: length of memory region.
+  *
+  * Useful for JITs to fill regions of RX memory with illegal instructions.
++ * Other CPUs are not forced to refetch. Nothing is supposed to run there.
+  */
+-noinstr void *aarch64_insn_set(void *dst, u32 insn, size_t len)
++noinstr void *aarch64_insn_set_nosync(void *dst, u32 insn, size_t len)
+ {
+ 	if ((uintptr_t)dst & 0x3)
+ 		return NULL;
+diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
+index 0b4c2d5601ea..09bc07f1e8f3 100644
+--- a/arch/arm64/net/bpf_jit_comp.c
++++ b/arch/arm64/net/bpf_jit_comp.c
+@@ -355,7 +355,7 @@ static void jit_fill_hole(void *area, unsigned int size)
+ 
+ int bpf_arch_text_invalidate(void *dst, size_t len)
+ {
+-	if (!aarch64_insn_set(dst, AARCH64_BREAK_FAULT, len))
++	if (!aarch64_insn_set_nosync(dst, AARCH64_BREAK_FAULT, len))
+ 		return -EINVAL;
+ 
+ 	return 0;
+@@ -3440,11 +3440,18 @@ bool bpf_jit_supports_arena_args(void)
+ 
+ void *bpf_arch_text_copy(void *dst, void *src, size_t len)
+ {
+-	if (!aarch64_insn_copy(dst, src, len))
++	if (!aarch64_insn_copy_nosync(dst, src, len))
+ 		return ERR_PTR(-EINVAL);
+ 	return dst;
+ }
+ 
++void bpf_arch_text_synchronize(void)
++{
++	/* The task may have migrated since the last text copy */
++	isb();
++	kick_all_cpus_sync();
++}
++
+ u64 bpf_jit_alloc_exec_limit(void)
+ {
+ 	return VMALLOC_END - VMALLOC_START;
+@@ -4114,6 +4121,8 @@ void arch_free_bpf_trampoline(void *image, unsigned int size)
+ 
+ int arch_protect_bpf_trampoline(void *image, unsigned int size)
+ {
++	/* All trampolines of the image are copied and none of them runs yet */
++	bpf_arch_text_synchronize();
+ 	return 0;
+ }
+ 
+@@ -4147,6 +4156,8 @@ int arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *ro_image,
+ 	if (ret)
+ 		goto out;
+ 	ret = prepare_trampoline(&ctx, im, tnodes, func_addr, m, &aaux, flags);
++	if (ret < 0)
++		goto out;
+ 
+ 	if (ret > 0 && validate_code(&ctx) < 0) {
+ 		ret = -EINVAL;
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index f475e4fe0aca..20af961a013c 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -4525,7 +4525,12 @@ int bpf_arch_text_poke(void *ip, enum bpf_text_poke_type old_t,
+ void bpf_arch_poke_desc_update(struct bpf_jit_poke_descriptor *poke,
+ 			       struct bpf_prog *new, struct bpf_prog *old);
+ 
++/*
++ * Other CPUs may still hold old insns after bpf_arch_text_copy().
++ * Call bpf_arch_text_synchronize() once before the new text can run.
++ */
+ void *bpf_arch_text_copy(void *dst, void *src, size_t len);
++void bpf_arch_text_synchronize(void);
+ int bpf_arch_text_invalidate(void *dst, size_t len);
+ 
+ struct btf_id_set;
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index 29a5dc200028..3304c5d622c9 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -194,6 +194,10 @@ void bpf_prog_jit_attempt_done(struct bpf_prog *prog)
+ 
+ 	bpf_free_kfunc_tab(prog->aux->kfunc_tab);
+ 	prog->aux->kfunc_tab = NULL;
++
++	/* Once for the images of all subprogs */
++	if (prog->jited)
++		bpf_arch_text_synchronize();
+ }
+ 
+ /* The jit engine is responsible to provide an array
+@@ -4099,6 +4103,10 @@ void * __weak bpf_arch_text_copy(void *dst, void *src, size_t len)
+ 	return ERR_PTR(-ENOTSUPP);
+ }
+ 
++void __weak bpf_arch_text_synchronize(void)
++{
++}
++
+ int __weak bpf_arch_text_invalidate(void *dst, size_t len)
+ {
+ 	return -ENOTSUPP;
+diff --git a/kernel/bpf/dispatcher.c b/kernel/bpf/dispatcher.c
+index 79f0c222c583..a49c3d3a1bcd 100644
+--- a/kernel/bpf/dispatcher.c
++++ b/kernel/bpf/dispatcher.c
+@@ -121,6 +121,7 @@ static void bpf_dispatcher_update(struct bpf_dispatcher *d, int prev_num_progs)
+ 			return;
+ 		if (IS_ERR(bpf_arch_text_copy(new, tmp, PAGE_SIZE / 2)))
+ 			return;
++		bpf_arch_text_synchronize();
+ 	}
+ 
+ 	__BPF_DISPATCHER_UPDATE(d, new ?: (void *)&bpf_dispatcher_nop_func);
+-- 
+2.43.0
+
