@@ -1,45 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008789;
-	b=lp97mb/jYzfFfVH4AghR46E7qGIJZGPpmcVZl+6Z4bmJ5QU3eNhwuz+jluNKJaR0l2g/
-	 DzP3LRyqlNjRq9R5OloiKSsCg3RjfCkXv61V1OCFPcMEQAR7+jaBvo6QVpil5BMxy3OWh
-	 W6iESvTPpOGVT89pBtSBk455FqW0fct/eyg23DgpTQUxxRJK0iwufCg2SqhU/TdPJVigk
-	 YyAQTypVGcg3a1Xu5YnRvDSUlCzwLqhYqMEsZTxqXxEme673JLKmZs6mDZYqI8dqHbzy7
-	 7b1R3tqDgm9OSuYoH7ORExzjTni7Ui1V4kSqblQqFavp35TFrbmY4jtgqN1TNg6dVPQ==
+	t=1797008830;
+	b=IV901eD1E+5uCdz0SrmvGjlGwQugM/fkBqOem/T8xdeWuG4GATEVCi8Xs2XD48hh7jba
+	 LaJrdQ3K5Our9fiErhPxBA0cWmlVfymAbENUGJ8IhWyv9ASudIQtcbVZy55SnyYAlAYB3
+	 1ORErFacdX1rkrNyBxRmLCLCEzaHYkSh28C2B4MNxhlt6xj2C/sdSPGwSKQSWbt8vCv8K
+	 THUAQ+otsy4dw1zTm//w+2jUD4+aGZ11PixSVAGqqhIsU8uRRw4d7c6sfnfXAQoqB0uUL
+	 w9FfRFT0dOm0BogbD1D6o9eyk4ngeghRZqGV3rG+L55KmyuDu7i5bI3YXowYdtdTnIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008789;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=9VXZirjKvmO6R9W8qPZQFyUB/zoE/xVPOM1gf/DjZu4=;
-	b=ftSt6JVCTHEQAA+Me3cjt3bMXGjiY94mrDn03QKsj9N8dSpxEdtkKrPwS93ogBecDJ93
-	 QZG1KJXlYqFZe2+XMMCFsWOTUkmWPA6z+8YpL/gCJ7Io1kSL7b5uTz/vDz+GaAqbAIiIQ
-	 Ea9VsK7hKGRuzOM6CVDfO7vY4z+3r1U1iLGF8cbojYFhXTFoVk2DRCo/aYDdpfl5Oe2dc
-	 nwzFO6lLNwNxC3LCa/6US3B5XIk1TnT+YjxsP+UtnLp3doGy8YVFkR3eQllLpcj3nVLwX
-	 QVnkIRpmy0sNM4AXkKPNABmLd9KNVCR9ogv7t0ySeubRYuqCI12V1k/s/YewLC0T/Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008830;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vTnKIH058iESST3wvQfV5IiS/3NT+IX2o8he808u0Ao=;
+	b=vh6VPHu77yxUvC1Rq6rmkxTM9Fx8GK4xyR1qhu5Mgp85qVz0Zh0AA6rVFVMhHXw+V0pb
+	 JKLSSWTwn5qOFoCt/2WYECVvR/XcglHz3oiyBWpo3e1xaSQduSJo5jsZdcP6tu+ZyPRlf
+	 ldBCxH8ULR68gxdELXJyXCV6ildKzt73WgCKUaegF1ELAi1Qb9hIhsFsw6FREvHcwkXoi
+	 jC3Ax+VoDnTGtlg5wL8zOw7c1AhbS9X0y5v+i2B7dI3qtusLAoDrOE2Hobnkvy2OHGV4u
+	 Fj4O1Zpvbhw6ai5RkLCvFBLzepqcnIQvuw4Phr24OPiGytW8k5iF1kMFvHM7HN3TMmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXmNkOnD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HV+EQbnc;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JW7ZfiDN;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E216B606AE96
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 17:06:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ACC2606A339
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 17:07:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ACC2606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXmNkOnD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A87291F01562;
-	Fri, 11 Dec 2026 17:06:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008788;
-	bh=9VXZirjKvmO6R9W8qPZQFyUB/zoE/xVPOM1gf/DjZu4=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=NXmNkOnDW/bcugxDXm7qhztoNPYUZt7MkUkVFGBifXTsV3b32/QFFQTPQXzTwwJeg
-	 uS3M/iYFln730nscIpeRcTa7qsznnrCEPqNbTRDUmn1ahPgxAznY0XbCqj4I+ojJTw
-	 CKl2y8eXyd4oH35odp85Bz0eTpVOV0CuZPsNVFYSEjS19+bcT2EtS1/zVSi27QgI83
-	 ZJtfLygshRdvg0iWtaUmUvRiYfd7z+9+xQKoQyzXGVFpC/65g9FiWIQbcqx47DSS7X
-	 XFEjuY6s2uTBYNMWQJNB1kh62ralfnFH2vyhhtmbbJO6paj9+UG7GxV66EAOmkvpRV
-	 LqwzGiq6M/FkQ==
-Content-Type: multipart/mixed; boundary="===============8571025404872065899=="
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HV+EQbnc;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JW7ZfiDN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797008829;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vTnKIH058iESST3wvQfV5IiS/3NT+IX2o8he808u0Ao=;
+	b=HV+EQbncyjLfwHfFSpAsbuajW0H/8mnV0tjIBfn70Tqmsw8ogXCml7dnkuZrSPWf12jX66
+	VbMmjLl6W5/5X5VGm4g1jcmx0vwe5vYItM5HpUXK0KKlaPXF5RIwZRQUFmCTJvoa81gN27
+	L0unJuq2nxg8mlT6tHkhB5XpakEn8pM=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-27-_l2vfknfNzKq6XeivIHkYA-1; Fri, 11 Dec 2026 17:07:07 +0000
+X-MC-Unique: _l2vfknfNzKq6XeivIHkYA-1
+X-Mimecast-MFC-AGG-ID: _l2vfknfNzKq6XeivIHkYA_1797008826
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4cdb04d7ecaso879566f8f.1
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 09:07:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797008826; x=1797613626; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vTnKIH058iESST3wvQfV5IiS/3NT+IX2o8he808u0Ao=;
+        b=JW7ZfiDN/I73J+qRKaSiYFqsJUSiBlJxT14HLF9u4WZPNkUtertqyFkJpPtHrUEV9r
+         zDOy0uTKZ+F7gaofaT5BpeoTANsE8Rd6zs50Fa0qWzIW3Kcp5rGUIpXmXpxa/om3OHcU
+         dee6HCTL0OjYPI3GQxYyZ5QhwAMPOvWOHW5M+DFo+KswVuOxNMo4Ri10AhxKUrGhywte
+         vKIpVeUCe3vfWjGXzBR5hc4T3RkN7yMHZBY9o6mpj0O9YAwB8ulW9456GdOZTsccIRgp
+         XgwEFLhhyCGxZ81rohFWNOtzrXIarQoWC4aDki6ANqA4UvjAhMBvDLwB46nDWtbgzxFe
+         WWnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797008826; x=1797613626;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vTnKIH058iESST3wvQfV5IiS/3NT+IX2o8he808u0Ao=;
+        b=S+wPBdFudO9VyHKZMBODvM9mCZDUJGP8CpvpNWoAs60P82HJkcxgN6tugieSWveISV
+         8RE7PyNlh11g8QQQEcuoZtPerOfl9CcGscubXdWZdUFn1fdveNpK20Vg7TWIsIZVhNxu
+         LRzUrLxvM1buaEgDWKZOJaQ4knFUuwlPpqbk2GHpOCGhgcIb9IYY/WY5ZbRNrBxZJsT8
+         l4nlnwEXSRfC6XnPWqw+GULQ1Xd7/42C+8Le35r51XiLEKiI7RLxUxZ8ZfsaCN217aMD
+         afI3yZBtdnmu7fw8IVjZpqkpYPcGmgpEdnL6/0km+8Eg8XqARVqDZsyzSyfUL9nAMpzx
+         R0vg==
+X-Forwarded-Encrypted: i=1; AL+hErF4WkS8rGLX48d0Mc98cCrWEz5NZHMAiBeaCR+r9QcQvlH/ghMRXqmQYcD+E+yYeS6SwLI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxOQq3GJzkzpTHM9mavMCqJeIgk92GfI69Ohbx4hx3J3PAtkZH
+	xfLGHt4kVg+4F417KDhJY+ZfbwJxIOiQhneaUAw/sWCje9DMMykCW8PAQKuq1h4s3TFHa7F4+/G
+	m13u7Cf9PMCr2EG8xbzjiSmzdVAuUYz0QVX8IXfTTz2d0KBgeabiUhg==
+X-Gm-Gg: AZFdTZeG4+E+fxdO8Nk+NMmJl8wf+dAMQ+tuqrQ+wn7DyrpYz0XHPyOgz9bdQPWdtiq
+	aYqzQyhKOvc3KN6i+MID/1+BghZ3eY6AvG/gGiMWqCpNSX6RgPLJGb0wuNxUObLrz3Xv85UAo6a
+	vdD21GQ/1lH64x8eNFCoA63s8GWmve2qmwDWGnctYeoi2KEo262jw427X/zRjsK5sH/O5Foku26
+	IDf+/bxxiTI/dHweUjYj8mDSLlxqzNXVSxL1juWXy6LJxKAbf0QfVK2dz0eFfHjf8RehqqN6Mc2
+	U2x8BIWy2bbzQZraMtxXP7qfJ05IlJEeHw0kNHCEbn3ghHSmOIR6O9JdiGRxNipfvLfddvo7ss3
+	b85tPNvUEDhZ79JGAqPYAD/y8t8kNx5qIlEHSmWDcSCkeE6pTkJNsu91Oc/IPk7eCChhibtaml5
+	HGuf0SHZvP1XeFALwP60AQ6gvPXAYhdtYd03nVGAXcxGWB
+X-Received: by 2002:adf:e007:0:20b0:4be:385b:afde with SMTP id ffacd0b85a97d-4e33f316b4emr4580152f8f.46.1797008825972;
+        Fri, 11 Dec 2026 09:07:05 -0800 (PST)
+X-Received: by 2002:adf:e007:0:20b0:4be:385b:afde with SMTP id ffacd0b85a97d-4e33f316b4emr4580094f8f.46.1797008825488;
+        Fri, 11 Dec 2026 09:07:05 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b730asm6521464f8f.57.2026.12.11.09.07.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 09:07:05 -0800 (PST)
+Message-ID: <1f852390-76aa-4d09-a0a7-d76659198dde@redhat.com>
+Date: Fri, 11 Dec 2026 18:07:03 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,121 +111,56 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <733ae866a896a8629f88b252a1c9bf32c71febb8f812f5508b7000b36f4e94ed@mail.kernel.org>
-In-Reply-To: <20261211163317.4035150-1-langston@galois.com>
-References: <20261211163317.4035150-1-langston@galois.com>
-Subject: Re: [PATCH bpf-next v3] bpf: Preserve interpreter stack depth for tail calls
-From: bot+bpf-ci@kernel.org
-To: langston@galois.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com
-Cc: langston@galois.com,bpf@vger.kernel.org,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,langston.barrett@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Fri, 11 Dec 2026 17:06:26 +0000 (UTC)
-
---===============8571025404872065899==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides
+ ahead in the linear MPWQE path
+To: Antonio Quartulli <antonio@mandelbit.com>, Joe Damato <joe@dama.to>,
+ netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
+ mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com, cratiu@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, linux-rdma@vger.kernel.org,
+ bpf@vger.kernel.org, linux-kernel@vger.kernel.org, bjorn@kernel.org
+References: <20261104195241.1883539-1-antonio@mandelbit.com>
+ <axnLW8wP1VYcqxLT@devvm20253.cco0.facebook.com>
+ <axsU29oM2Fg2kNeG@devvm20253.cco0.facebook.com>
+ <336ade9d-f559-427b-84fa-c41dc019239e@redhat.com>
+ <c2fd8da3-af2f-4fa5-9f44-ee929e00e7d3@mandelbit.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <c2fd8da3-af2f-4fa5-9f44-ee929e00e7d3@mandelbit.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-> bpf: Preserve interpreter stack depth for tail calls
+On 12/11/26 10:42, Antonio Quartulli wrote:
+> On 11/12/2026 09:14, Paolo Abeni wrote:
+>>> BTW: I just noticed this patch was originally submit over a month ago. I have
+>>> no idea, but my guess is that it aged out of patchwork (?) and you may need to
+>>> resend, but I really dunno.
+>>>
+>>> Before resending, you may wanna collect all the tags from this thread (esp
+>>> Dragos') update the commit msg to add all the tags and cite the various
+>>> performance numbers reported by people as evidence for getting this
+>>> applied.
+>>>
+>>> IDK though maybe the netdev maintainers are just waiting on ack from some one
+>>> or something? Not sure, but if it were me I'd probably resend.
+>>
+>> We are simply more far behind the PW backlog than ever due to various reasons.
+>>
+>> After a couple of weeks patches are archived by PW and fall-off our radar. If
+>> this is still relevant, it need to be re-submitted.
+> 
+> The patch [1] is in Awaiting Upstream state since almost the beginning.
+> 
+> I am assuming Jakub set it as such, because he expects any of the sub-maintainers (Saed, Leon, Tariq or Mark?) to pick it up and send it through a PR?
+> 
+> If not, I can just respin.
+IDK who changed that patch status initially. In any case it feel out
+our radar due to the mentioned time limit.
 
-TL;DR:
-- Possible stack out-of-bounds write remains in the interpreter if the JIT
-  fails and falls back (pre-existing, not introduced here)
-- Changelog (and maybe subject) should mention the fix also covers 32-bit JITs
+I see it's acked by nvidia and still reachable in PW, so I applied it.
 
-> A tail call reuses the caller's stack space. The verifier initially
-> reserves MAX_BPF_STACK for a tail caller, but this value is later
-> overwritten. In the interpreter, a tail callee can then perform OOB
-> writes to the kernel stack.
->
-> [ ... ]
->
-> This affects kernels built with the interpreter, i.e. with
-> CONFIG_BPF_JIT_ALWAYS_ON=n, when net.core.bpf_jit_enable=0 or on
-> architectures without a JIT. x86_64 and arm64 always use the JIT.
+/P
 
-The stated impact covers only the interpreter, but the overwrite fixed here
-also affected JITed programs on arches whose JIT does not implement
-bpf_jit_supports_subprog_tailcalls().  On those arches
-bpf_allow_tail_call_in_subprogs() is false, so the MAX_BPF_STACK
-reservation was also overwritten for JITed tail callers.
-
-Several of these JITs size the caller frame from prog->aux->stack_depth and
-run the tail callee inside it, because the tail call jumps past the
-callee's prologue:
-
-- x86_32: emit_prologue(&prog, bpf_prog->aux->stack_depth), and
-  emit_bpf_tail_call() adds prologue_size and jumps.
-- arm32: _STACK_SIZE = ctx->prog->aux->stack_depth + SCRATCH_SIZE, and
-  emit_bpf_tail_call() does 'goto *(prog->bpf_func + prologue_size)'.
-
-So since 011832b97b31 a tail callee with a larger stack also wrote below
-the caller's JIT frame on these 32-bit arches, and this patch fixes that
-too.  Could the changelog (and possibly the subject, which says
-"interpreter") mention the JIT case?
-
-> diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-> index 82eb9185c3a8..15c48bb84cdc 100644
-> --- a/kernel/bpf/fixups.c
-> +++ b/kernel/bpf/fixups.c
-
-[ ... ]
-
-> @@ -4078,7 +4078,8 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
->  	if (ret)
->  		return ret;
->  	prog = env->prog;
-> -	prog->aux->stack_depth = subprogs[0].stack_depth;
-> +	prog->aux->stack_depth = max_t(u32, prog->aux->stack_depth,
-> +				       subprogs[0].stack_depth);
-
-This isn't introduced by this patch, but it looks like a path the fix
-leaves open in the same interpreter configuration
-(CONFIG_BPF_JIT_ALWAYS_ON=n).
-
-The new max_t() keeps MAX_BPF_STACK only when the tail-call branch stored
-it, and that branch stores it only when !bpf_allow_tail_call_in_subprogs(),
-which is:
-
-    return env->prog->jit_requested &&
-           bpf_jit_supports_subprog_tailcalls();
-
-So the decision depends on whether the JIT was requested, not on whether
-the program ends up JITed.  Consider an arch whose JIT supports subprog
-tail calls but does not force JIT_ALWAYS_ON (riscv64, s390, powerpc64,
-loongarch), running with bpf_jit_enable=1.  A single-function tail caller
-then keeps prog->aux->stack_depth = subprogs[0].stack_depth.
-
-__bpf_prog_select_runtime() calls bpf_prog_select_interpreter() before it
-tries the JIT, and that picks interpreters[] from this small depth:
-
-    u32 stack_depth = max_t(u32, fp->aux->stack_depth, 1);
-    u32 idx = (round_up(stack_depth, 32) / 32) - 1;
-
-If the JIT then fails, the program falls back to that interpreter, since
-nothing sets jit_required for tail calls:
-
-    if (!fp->jited && jit_needed) { *err = -ENOTSUPP; return fp; }
-
-The JIT can fail when bpf_jit_charge_modmem() returns -EPERM for a
-!bpf_capable() loader once bpf_jit_limit is exceeded, when an allocation
-fails in bpf_int_jit_compile(), or when constant blinding fails.
-__bpf_prog_map_compatible() only requires the prog array owner to be
-non-JITed as well, and nothing compares stack depths.
-
-Can an interpreted callee with a 512-byte stack then be tail called from an
-interpreter frame sized for the caller alone?  ___bpf_prog_run() handles
-JMP_TAIL_CALL with 'insn = prog->insnsi; goto select_insn;' on the same
-stack[] array, which would give the same stack-out-of-bounds write this
-commit fixes.
-
-Should the reservation (or the interpreter selection) also cover a program
-that falls back from the JIT, e.g. by keying on the tail call itself rather
-than on jit_requested?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48828503655
---===============8571025404872065899==--
+/P
