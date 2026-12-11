@@ -1,98 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796954061;
-	b=qzInkOsETOYMdDpeOdutk4yWWaK2G+RV333iBBlKCs0abs2sA2ZT3VLk8UYBDTOfpi0E
-	 jcfRY67skoPRIgeLFXwI5dJ4Pw6yYfykh0i753brXLP1zgadC2/1uW7d0U2dVJZ6m7dmh
-	 5L/fOMqZWceJSqzmbmaADvVANiSbnOuNJSXe/eE/TZpR/ZcZtxC76uiqeDFII4gzodm1O
-	 GGVI8gFuDXG4VLAxg6bzggYFxu1PRNhHLigwbK4BXEBMDm5JHW/dPZVsrskzOyV1lxqnW
-	 QjJCTFQAigPqdAxCygjDERMk20Zu5VU5Xf0RgVWBGZrla7j/agk4leUL2XBcajQEa9A==
+	t=1796957259;
+	b=FrbyXHl+jkKX2N+GkOftILV55qZ435Pl+TIYyQVMeSVFXSOET99NEQuBBjdVROOizjRo
+	 7vzOe0jbEnRx+bm8ahBRkWTR1Dd0/ysrPvj4loHrzrKC0HaW8zImjurFS0AdA2/qzUA0s
+	 9rK74iFW5tNbiU2hvrRHUsmR8GeRv5ndXAvfgwJSYZNCJG/GiJzZ2YS4hmI1SkQ3V4FK0
+	 bJAOHDyDFI2YvfKNPjpZkp3V+oIfP67aZHsAZScRriVXBPJ4TbfGtWia+nYf+X+eKGiHL
+	 EmcTODVfstz/wvjicVrpPwEZTuNlEEjkXqIfl9FlGJgco/fh3aW0NxxRXz6Pt/37xBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796954061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957259;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=u1K4PA9WsPk2sfqg9JRKW9v0e8grFbIdIM3kgDBbG50=;
-	b=3rt3h6Dicw9Pvnl5L2WH62zFpkLPbplOQuwKPj5ziTz2CAxHD3TcLRdOCLXEfNnjCsbx
-	 zpGNuBBd7rcGetGUWhLglRTTT4Rqyjzs3ZSOpNxJJWPWXZJ3zVBk02utV774GjzTKj2ET
-	 UBiMcdy2h2jRz/xEwSqPG/BxRpRYFf7EYLNOcjlt7eAMUW7b+YEqCvi9UWBYjtyXQjkm0
-	 rw4BBSjmfj+UBAlxSE2R7fSx6IcQ5aY5BExBQIsx54tYFy87xio3z/UaLioLG9UUsDXlh
-	 iOpmbRmfxLeZRN/UzyH72ac+pfpwaPai67JZT/rzBh6BYQM5YT6bdE5N5KEnnEscO0g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=2v2PfINDQ8tJVyv60+dWBRlzTmQfEYa9OrYckRDr3ow=;
+	b=iTLiiLdz1uz5K6CHcbAEzsNS3v2c7z0D3rZ3T/F44uON8IIE/gnskW+aAAcW5KL3Vo7G
+	 UW91C5p8F2jGKmeCz7Pfvq4esI1FjTniDSnFrjBIIA5UPuvtHdJ6jQZEQPQdJ3HPBKkZS
+	 fas/nrHawfkptfw/USqznZWB6nyClGlk1j4FYFLlTE4R07PbwP55TLhN9DilUr1sEEUww
+	 dA3yq4Q/5M2nTiQqZxf89J/T0t0Za3oODdKqUKPzq+IeOlNG70iVYiVMn/dOYhPX92kmt
+	 +gVhbVBvZ1l/doLkDvqi1b4rB2h/U0+rWp/yktRKh96wHgI45FdwXLX8rbE0GMNs3KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vpq5tgKD;
-	arc=none smtp.remote-ip=209.85.222.44
-Received: from mail-ua1-f44.google.com (mail-ua1-f44.google.com [209.85.222.44])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n9QGq1js;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC6E5606A31A
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 01:54:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC6E5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63FD8606A31A
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 02:47:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63FD8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vpq5tgKD
-Received: by mail-ua1-f44.google.com with SMTP id a1e0cc1a2514c-99b49d6a5caso67771241.2
-        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 17:54:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n9QGq1js
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921db6a9009so7289346d6.3
+        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 18:47:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796954059; x=1797558859; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u1K4PA9WsPk2sfqg9JRKW9v0e8grFbIdIM3kgDBbG50=;
-        b=Vpq5tgKD2tY3PhWxXEyxg+Z6+WVzUPaDD4RJsNhDVL/akJpTb2iWdcK9EQ37BN2i8Q
-         TpPrWuJdBaHJOUAkRNZQnxeCAkTg5wnce1BKHa0keoqNiT/uG1WCcTT2v7hs22V1rRBU
-         o49T0EaMFHhqJaEmTCai88Cg1SoL9zLg77crrWmrLKvhBA4vOwrf/C2dEXLFZUMSGqsG
-         5pAgkars3uLFXQiYQYrhk+s9snvwB2tGqEZ+qZ9ia9B8jqhSdyV/bcbN3GZiJxO2Kk63
-         ZHMLq7/C+DCa5PW0qNIc8/yqsrioas20VpGUIDYBkVBhl9LS67mHn0xPzmbyobR4ggEh
-         q7dw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796954059; x=1797558859;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796957258; x=1797562058; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=u1K4PA9WsPk2sfqg9JRKW9v0e8grFbIdIM3kgDBbG50=;
-        b=Mtz40Uvc0iSZkYBBsmZSjjYFGDAsEt+B/Dg7yLeBSt1UL+WYO/Evgo3f+u36Oy3XFw
-         UZFeFuNJ/zvYN4gIPqkMhn/npwbjHDNUYbwrF909vlUIF4iuRmymnJDVHG5HZd4mE2rd
-         y77i7VbRmm2P04ROBxNBS0kB0eGm37EWPV57VbBDAOVvTF5DyAUBcnSrn6sXoMzDkJDP
-         N9fjL9Eq17G2K1sLlybas086uCJjRmqxx6I8ULAb2ckckBjEPaJrt3rFzntmaq+oAO0B
-         m47LLRBpXNuI+yFV1ZFPZsUlRSrIkKR9ADCbLFb8q4EqvjM5496V1YQDiCoVzlrwwxo8
-         u3EQ==
-X-Forwarded-Encrypted: i=1; AL+hErG0LrLQD4w4JMvEgldqNIUWWCQ1clhAgxmqY7SWCOT7npMD2jlIXKYYBd5yIbZXgcNHXFA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1y38vaXb+yzhYAVNP2L5o3BCoPyThk2ks8uOqbdO0l9HvYYNc
-	oDIbreg/ya03joSGKCO8Szdbp3L/Ipxq5mtSTyxe2KiekXzocLT3UNLv
-X-Gm-Gg: AZFdTZdYCichBGEOWz8mwFTmCs2jHXvkv54p5G/q6VC9//tQRJ7dLhq0bEdXD+cINUe
-	7HLuPRLnruKisdB2l7nnMVKEN6e8IV6CNGc4LxQCvxAcHey0UyssjE4psSWyrB7nvjzwVR5uSOL
-	woFvUCSlHuRubmzAMzFdxGcEDadZm/25BN0fIjnhUohYFXVnBXelRNtVeusGyGghHzkF9VUFbLF
-	PL+9rBkvwIroBOJCFG2GU+/KSEoM83gI2TDk9cD96vXVpFie3u6aO98sV2L2b5Hruq4H19mKChG
-	+1eDT8tG59eBuc6GrkMIXNsd80c6RzfZAJCHd0GpEu4TmubiqN9DJBnDWlNrm6sn1NJcXAF6vpl
-	lFSKgC3fylgmNel6WDEcfSJjQq3yQV6Ll2S2caMl94g3cPHKH9IrYk8C/pqfIXyIuSBYCr4V6EL
-	CgmY4mTdT59Hq9zlE6ekPofCHqYpjJ6DxRh2dAuhq4Gs9JNfV8aUcG1Jv7dVW2TsCk/R9fXDzJl
-	DDJ1gkM+KKq6SvfKQT3Ilcfpukj2G5up0BXTIECb9OUfxKqC2SkV7KinEOKovsfWn4rD1OmYIuR
-	QL4iTP8PQD595nghs0Ds7XxrihH3xsp1j62XqHbKBzBTTgjjJ9Ik7RjdIiZBVL6FwiTkE75hE26
-	hAMCmvME3tKe8yzc7yV9xTnzOCVlh5Ts4DA==
-X-Received: by 2002:a05:6122:4fa8:b0:5ef:cbcb:3e68 with SMTP id 71dfb90a1353d-5f0676f7c34mr1190325e0c.23.1796954059414;
-        Thu, 10 Dec 2026 17:54:19 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f06aa7f4f7sm65819e0c.17.2026.12.10.17.54.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:54:18 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 17:54:04 -0800
-Message-Id: <DNHJ1NYTXG9P.3KAX7S9STYTGY@gmail.com>
-To: "Derek Parker" <deparker@redhat.com>, <bpf@vger.kernel.org>
-Cc: <daniel@iogearbox.net>, <andrii@kernel.org>, <eddyz87@gmail.com>,
- <memxor@gmail.com>, <song@kernel.org>, <jolsa@kernel.org>,
- <oleg@redhat.com>
-Subject: Re: [PATCH bpf-next v2 1/2] bpf: Add kfunc to read user
- floating-point registers
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-In-Reply-To: <20261210223553.2612208-2-deparker@redhat.com>
-References: <20261210223553.2612208-1-deparker@redhat.com> <20261210223553.2612208-2-deparker@redhat.com>
-Content-Transfer-Encoding: 8bit
+        bh=2v2PfINDQ8tJVyv60+dWBRlzTmQfEYa9OrYckRDr3ow=;
+        b=n9QGq1js+/1a7yexpDklpLeyw4X9SsoCzdkxdLVB0oLcz3i9dYiP5g28LLT6XL7W9D
+         CbWYLUoZdhiANPCPVj7KGeWzIi7xPg//LNjb3Jr8ORuhdrLN8gcLJTgCyzvvQoHWWm3A
+         esAoLGJuK1QEw/EJPAOML9AuAvmAtL3Dr2kQVOATxplmHivM580pQZHZ90apiiL6CdBU
+         75GYEP7FEnaSb05ogIPzVTZ3OjJkFonCjA6EBrD4QpFsGpa9O9IXuXKtW8dupConbe/N
+         deSpnkbquSfEjVr/Ak8yjHVYwXvnoSikZMcwwEhrWfURpbJQ+0cHTzOY3Lav2MrLsPoX
+         bK5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796957258; x=1797562058;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2v2PfINDQ8tJVyv60+dWBRlzTmQfEYa9OrYckRDr3ow=;
+        b=mE2eG4ybyl51+6ZJkoqd1re7Ao04mNwN6kdOokIB33I2BTC+uKeoDOdWC0oUjIQeQS
+         h4Fb4vOt+4wTrFLDXLr2mITWAt1ujZ4Hj3B7CIZocAbNKBfUb+17u+WpAON/KbvbXg2O
+         rko2v3FqQbG4gqiumLKegkGQ6uzckWxPBxmwTJvaaWPZXe2kk7+iBVSfM/KNbunObViB
+         0JVbeZaTnAxcD8t5O8HzFCzjRVqhsEuyJK/9ztXbmiH/Yf8INOatdPLJgVEO603wpV4J
+         6Snr5Ojnz2WAdXdyYokfLZiUFqB+BjrZPT99GMoQ6gz1wxM7zjCAW/nB/0LGfpeY9qlY
+         vXrQ==
+X-Forwarded-Encrypted: i=1; AL+hErG1QwPqBIexGoPJb0wZ7oWpBDhLeJXvWVFvX7UOv7z5PjnlzSoQXbn0TDWKtohgDMBP6ZI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsWT6S51CX15TocYzotNosMV0/H4Z4L4xCNDv7eB91Mv1r0i8/
+	qW9YdQG8UiN4W63ayUsbVcs3AhbjBMp4arwDvTLQTiWExcLAQMhAfbc+HyL5unadHkfKK+iEb6f
+	UH+teh7DAaQ==
+X-Received: from qvbmu18.prod.google.com ([2002:a05:6214:3292:b0:921:c527:e9f9])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:419c:b0:921:6595:a2c6
+ with SMTP id 6a1803df08f44-923e52d70b1mr16539696d6.21.1796957258127; Thu, 10
+ Dec 2026 18:47:38 -0800 (PST)
+Date: Thu, 10 Dec 2026 21:47:37 -0500
+In-Reply-To: <20261204-stmmac-rx-mb-v14-1-5506796fd39e@oss.qualcomm.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -101,25 +77,81 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261204-stmmac-rx-mb-v14-0-5506796fd39e@oss.qualcomm.com> <20261204-stmmac-rx-mb-v14-1-5506796fd39e@oss.qualcomm.com>
+Message-ID: <willemb.16ee6251f9e7@google.com>
+Subject: Re: [PATCH net-next v14 1/5] net: stmmac: selftests: Prevent RXC from
+ being disabled in LPI
+From: Willem de Bruijn <willemb@google.com>
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>, 
+	Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Jose Abreu <Jose.Abreu@synopsys.com>, 
+	Ong Boon Leong <boon.leong.ong@intel.com>, Simon Horman <horms@kernel.org>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Matthew Gerlach <matthew.gerlach@altera.com>, Boon Khai Ng <boon.khai.ng@altera.com>, 
+	Russell King <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	bpf@vger.kernel.org, Peilin He <he.peilin@zte.com.cn>
+Content-Type: text/plain; charset="utf-8"
 
-On Thu, Dec 10, 2026 at 02:35 PM Derek Parker <deparker@redhat.com> wrote:
-> +__bpf_kfunc int bpf_get_user_fpregs(void *dst__uninit, u32 dst__sz)
-> +{
-> +	const struct user_regset *regset;
-> +
-> +	memset(dst__uninit, 0, dst__sz);
+Lorenzo Bianconi wrote:
+> From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> 
+> RXC is critical to the RX path and some register banks in stmmac, so
+> it is blocked from being disabled in LPI when we know we're going
+> to need that clock.
+> 
+> During selftests, we're in MAC loopback so the PHY may enter LPI and
+> stop its RXC. This will prevent the RX path from properly receiving
+> the looped-back packets, hence failing the selftests.
+> 
+> As NETIF_F_VLAN_FEATURES may be empty on some platforms once the
+> software VLAN stripping is removed, the phylink config attribute
+> 'eee_rx_clk_stop_enable' may no longer be unconditionally set to
+> false, hence allowing RXC to be disabled during LPI on platforms
+> that don't have any VLAN features. This is already the case for
+> CONFIG_VLAN_8021Q=n builds.
+> 
+> Fixes: 091810dbded9 ("net: stmmac: Introduce selftests support")
+> Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> Signed-off-by: Peilin He <he.peilin@zte.com.cn>
 
-No need for memset.
-The return value tells the prog how many bytes are valid.
-A kfunc can leave the rest of an __uninit buffer as is, on error too.
+This lacks your Signed-off-by.
 
-> +	if (!IS_ENABLED(CONFIG_HAVE_ARCH_TRACEHOOK))
-> +		return -EOPNOTSUPP;
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
+> index df696e2c1528..41a8493cf9dd 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
+> @@ -1940,12 +1940,14 @@ void stmmac_selftest_run(struct net_device *dev,
+>  		return;
+>  	}
+>  
+> +	phylink_rx_clk_stop_block(priv->phylink);
+>  	for (i = 0; i < count; i++) {
+>  		ret = stmmac_selftests[i].fn(priv);
+>  		if (ret && (ret != -EOPNOTSUPP))
+>  			etest->flags |= ETH_TEST_FL_FAILED;
+>  		buf[i] = ret;
+>  	}
+> +	phylink_rx_clk_stop_unblock(priv->phylink);
+>  
+>  	stmmac_set_mac_loopback(priv, priv->ioaddr, false);
+>  }
+> 
+> -- 
+> 2.56.1
+> 
 
-It's dead code.
-Only m68k and microblaze don't select HAVE_ARCH_TRACEHOOK.
-They have no kprobes and no uprobes, so they don't build bpf_trace.c.
-Pls drop it.
 
-pw-bot: cr
